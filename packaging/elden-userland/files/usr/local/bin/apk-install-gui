@@ -5,10 +5,12 @@
 #   双击 .apk 若没有 MIME 关联就只能开终端。本脚本用 zenity（设备已有）做三件事：
 #     ① 选包（双击触发时 $1 已是文件，直接用它）② 装（cell 内 adb，serial 自动挑）
 #     ③ 结果/日志弹窗。
+#   `--menu` 另给一个「卸载已安装应用」入口（列表来自 `droidloomctl applications`，由
+#   `apk-manager.desktop` 拉起）；`--uninstall` 直接进卸载。
 # 判据（人工，≤3 次点击）：双击 .apk → 确认弹窗 → 「安装」→ 完成弹窗 → 应用网格出现图标。
 #
 # 环境变量：
-#   APK_INSTALL_GUI_DRY=1   只打印将要执行的命令后退出（供自测/门用，不弹窗）
+#   APK_INSTALL_GUI_DRY=1   只打印将要执行的命令后退出（供自测/门用，不弹窗；--menu/--uninstall 同样生效）
 #   APK_INSTALL_SERIAL      覆盖 adb serial（默认 auto = 从 `adb devices` 挑唯一一台）
 set -u
 TOOL=${APK_INSTALL_TOOL:-/usr/lib/elden/apk-install/apk_install.py}
@@ -17,6 +19,59 @@ SERIAL=${APK_INSTALL_SERIAL:-auto}
 if [ ! -f "$TOOL" ]; then
 	echo "apk-install-gui: 缺工具 $TOOL（先跑 deploy-desktop-shell.sh）" >&2
 	exit 1
+fi
+
+# `--menu`（由 apk-manager.desktop 拉起）先让人选「装」还是「卸」；双击 .apk 时不会有这个参数。
+MODE=install
+case "${1:-}" in
+	--menu)
+		ACTION=$(zenity --list --title="安卓应用" --text="要做什么？" --column="动作" --hide-header \
+			"安装 APK…" "卸载已安装的应用…" 2>/dev/null) || exit 0
+		case "$ACTION" in
+			卸载*) MODE=uninstall ;;
+			*) MODE=install ;;
+		esac
+		set --
+		;;
+	--uninstall) MODE=uninstall; set -- ;;
+esac
+
+if [ "$MODE" = uninstall ]; then
+	if [ "${APK_INSTALL_GUI_DRY:-0}" = 1 ]; then
+		# 干跑：不弹任何窗口（无 DISPLAY 时 zenity 必失败），只打印将要执行的命令模板 + 现有列表
+		printf 'python3 %s uninstall <pkg> --serial %s --execute\n' "$TOOL" "$SERIAL"
+		droidloomctl applications 2>/dev/null \
+			| sed -n 's/^[^[:space:]]\+[[:space:]]\+\([A-Za-z0-9_.]\+\)\/[^[:space:]]*/  candidate: \1/p' | head -10
+		exit 0
+	fi
+	# 列表来自 droidloomctl applications（本地，不经 ssh）；选一行 -> 取包名 -> 确认 -> 卸
+	# 每行 "<包名> <显示名>"：`droidloomctl applications` 的格式是 "<显示名> <包>/<Activity>"
+	LIST=$(droidloomctl applications 2>/dev/null \
+		| sed -n 's/^\([^[:space:]]\+\)[[:space:]]\+\([A-Za-z0-9_.]\+\)\/[^[:space:]]*/\2 \1/p')
+	[ -n "$LIST" ] || { zenity --error --title="读不到应用列表" --no-wrap \
+		--text="droidloomctl applications 没有输出（cell 未起？）" 2>/dev/null; exit 1; }
+	PICK=$(printf '%s\n' "$LIST" | zenity --list --title="卸载安卓应用" --text="选择要卸载的应用" \
+		--column="包名" --column="名称" --print-column=1 2>/dev/null) || exit 0
+	PKG=$(printf '%s' "$PICK" | awk '{print $1}' | cut -d/ -f1)
+	[ -n "$PKG" ] || exit 0
+	CMD="python3 $TOOL uninstall $PKG --serial $SERIAL --execute"
+	if [ "${APK_INSTALL_GUI_DRY:-0}" = 1 ]; then
+		printf '%s\n' "$CMD"
+		exit 0
+	fi
+	zenity --question --title="卸载 $PKG？" --no-wrap \
+		--text="将卸载 $PKG（应用数据一并删除；要保数据请用命令行 --keep-data）。继续？" 2>/dev/null || exit 0
+	LOG=$(mktemp "${TMPDIR:-/tmp}/apk-uninstall-gui.XXXXXX")
+	( python3 "$TOOL" uninstall "$PKG" --serial "$SERIAL" --execute > "$LOG" 2>&1; echo "rc=$?" >> "$LOG" ) &
+	while kill -0 $! 2>/dev/null; do echo "# 正在卸载 $PKG…"; sleep 2; done \
+		| zenity --progress --title="卸载中" --no-cancel --auto-close --pulsate 2>/dev/null
+	if grep -q '^rc=0$' "$LOG"; then
+		zenity --info --title="完成" --no-wrap --text="已卸载 $PKG。" 2>/dev/null; rc=0
+	else
+		zenity --text-info --title="卸载失败" --filename="$LOG" 2>/dev/null; rc=1
+	fi
+	rm -f "$LOG"
+	exit $rc
 fi
 
 APK=${1:-}

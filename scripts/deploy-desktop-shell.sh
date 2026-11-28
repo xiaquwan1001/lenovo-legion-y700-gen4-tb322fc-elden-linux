@@ -976,16 +976,20 @@ echo "== 21) 双击 .apk 图形入口（apk-install-gui + MIME 关联，#T51）=
 APK_TOOL_SRC=$ROOT/tools/apk-install/apk_install.py
 APK_GUI_SRC=$ROOT/packaging/elden-userland/files/usr/local/bin/apk-install-gui
 APK_DESK_SRC=$ROOT/packaging/elden-userland/files/usr/share/applications/apk-install.desktop
+APK_MGR_SRC=$ROOT/packaging/elden-userland/files/usr/share/applications/apk-manager.desktop
 APK_TOOL_DST=/usr/lib/elden/apk-install/apk_install.py
 APK_GUI_DST=/usr/local/bin/apk-install-gui
 APK_DESK_DST=/usr/share/applications/apk-install.desktop
-if [ -f "$APK_TOOL_SRC" ] && [ -f "$APK_GUI_SRC" ] && [ -f "$APK_DESK_SRC" ]; then
+APK_MGR_DST=/usr/share/applications/apk-manager.desktop
+if [ -f "$APK_TOOL_SRC" ] && [ -f "$APK_GUI_SRC" ] && [ -f "$APK_DESK_SRC" ] && [ -f "$APK_MGR_SRC" ]; then
 	_t=$(sha256sum "$APK_TOOL_SRC" | cut -d' ' -f1)
 	_g=$(sha256sum "$APK_GUI_SRC" | cut -d' ' -f1)
 	_d=$(sha256sum "$APK_DESK_SRC" | cut -d' ' -f1)
 	_rt=$("${SSH[@]}" "sha256sum $APK_TOOL_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
 	_rg=$("${SSH[@]}" "sha256sum $APK_GUI_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
 	_rd=$("${SSH[@]}" "sha256sum $APK_DESK_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+	_rm=$("${SSH[@]}" "sha256sum $APK_MGR_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+	_m=$([ -f "$APK_MGR_SRC" ] && sha256sum "$APK_MGR_SRC" | cut -d' ' -f1)
 	_mime=$("${SSH[@]}" 'xdg-mime query default application/vnd.android.package-archive 2>/dev/null' 2>/dev/null || true)
 	if [ "$MODE" = check ]; then
 		[ "$_rt" = "$_t" ] && ok "apk_install.py 与仓内一致（$APK_TOOL_DST）" \
@@ -994,6 +998,8 @@ if [ -f "$APK_TOOL_SRC" ] && [ -f "$APK_GUI_SRC" ] && [ -f "$APK_DESK_SRC" ]; th
 			|| no "apk-install-gui 缺或与仓内不一致（设备 ${_rg:-缺}）⇒ 重跑本脚本"
 		[ "$_rd" = "$_d" ] && ok "apk-install.desktop 与仓内一致" \
 			|| no "apk-install.desktop 缺或与仓内不一致（设备 ${_rd:-缺}）⇒ 重跑本脚本"
+		[ "$_rm" = "$_m" ] && ok "apk-manager.desktop 与仓内一致（应用网格入口）" \
+			|| no "apk-manager.desktop 缺或与仓内不一致（设备 ${_rm:-缺}）⇒ 重跑本脚本"
 		[ "$_mime" = apk-install.desktop ] && ok "MIME 默认处理器 = apk-install.desktop" \
 			|| no "MIME 默认处理器 = ${_mime:-未设}（要 apk-install.desktop）"
 		if "${SSH[@]}" 'python3 /usr/lib/elden/apk-install/apk_install.py --self-test >/tmp/apk-st.log 2>&1'; then
@@ -1007,6 +1013,7 @@ if [ -f "$APK_TOOL_SRC" ] && [ -f "$APK_GUI_SRC" ] && [ -f "$APK_DESK_SRC" ]; th
 		[ "$_rt" = "$_t" ] || { "${SCP[@]}" "$APK_TOOL_SRC" "$TAB:$APK_TOOL_DST" && "${SSH[@]}" "chmod 644 $APK_TOOL_DST" && fix "已装 $APK_TOOL_DST" || no "装 $APK_TOOL_DST 失败"; }
 		[ "$_rg" = "$_g" ] || { "${SCP[@]}" "$APK_GUI_SRC" "$TAB:$APK_GUI_DST" && "${SSH[@]}" "chmod 755 $APK_GUI_DST" && fix "已装 $APK_GUI_DST" || no "装 $APK_GUI_DST 失败"; }
 		[ "$_rd" = "$_d" ] || { "${SCP[@]}" "$APK_DESK_SRC" "$TAB:$APK_DESK_DST" && "${SSH[@]}" "chmod 644 $APK_DESK_DST" && fix "已装 $APK_DESK_DST" || no "装 $APK_DESK_DST 失败"; }
+		[ "$_rm" = "$_m" ] || { "${SCP[@]}" "$APK_MGR_SRC" "$TAB:$APK_MGR_DST" && "${SSH[@]}" "chmod 644 $APK_MGR_DST" && fix "已装 $APK_MGR_DST" || no "装 $APK_MGR_DST 失败"; }
 		"${SSH[@]}" 'update-desktop-database /usr/share/applications >/dev/null 2>&1 || true; xdg-mime default apk-install.desktop application/vnd.android.package-archive' \
 			&& fix "已设 MIME 默认处理器（application/vnd.android.package-archive）" || no "设 MIME 默认处理器失败"
 		_mime=$("${SSH[@]}" 'xdg-mime query default application/vnd.android.package-archive 2>/dev/null' 2>/dev/null || true)

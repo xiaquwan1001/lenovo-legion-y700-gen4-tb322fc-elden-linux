@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Android apps
+Name[zh_CN]=安卓应用
+Comment=Install or uninstall Android applications in the droidloom cell
+Comment[zh_CN]=安装或卸载 droidloom cell 里的安卓应用
+Exec=/usr/local/bin/apk-install-gui --menu
+Icon=package-x-generic
+Terminal=false
+Categories=System;PackageManager;
+StartupNotify=false

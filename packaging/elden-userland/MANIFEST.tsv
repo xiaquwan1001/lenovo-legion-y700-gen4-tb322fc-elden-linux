@@ -28,7 +28,7 @@ dst	kind	sha256	size	mode	repo_src
 /etc/xdg/autostart/elden-waydroid.desktop	config	84969f19d03b4541e1f1b5a3af5e909b1d4ff0747c3e187b353eca65aa67bc77	808	644	files/etc/xdg/autostart/elden-waydroid.desktop
 /init	init	47af5f7d5400f52b944ffd8d5517e38dfa99531667a5cc2f18919209f6e7a539	34584	755	files/init
 /usr/lib/elden/apk-install/apk_install.py	python	10a0d25c6194c8d89c4d60a77dc29b81dfc8ad61612d18e3d3438adc309e090f	68228	644	files/usr/lib/elden/apk-install/apk_install.py
-/usr/local/bin/apk-install-gui	script	ec5ba0d75ae59ca0becfe9fc9f1fc12ed4292ee7d6683d7dc94a3383a7055457	2610	755	files/usr/local/bin/apk-install-gui
+/usr/local/bin/apk-install-gui	script	55a068cde06f5234ad24022650e30dd1809ae3a77057bf5f52391ea32273c51e	5462	755	files/usr/local/bin/apk-install-gui
 /usr/local/bin/bwrap	script	79b77b2f375039b2d361a603cbd7d587f110c2be8b09655938e25ed563a5064f	236	755	files/usr/local/bin/bwrap
 /usr/local/bin/elden-hapticd	elf	aca55cb143fd0506991e8031fe059b8213f8fc7f5a3e08fa0eef34d645a47bf3	729312	755	-
 /usr/local/bin/elden-ime-focusd	elf	8bfab82e2d872cd51c2dfd0842142307a6f0a6ceed5b19dc6448d0aebc73dab4	73416	755	-
@@ -96,6 +96,7 @@ dst	kind	sha256	size	mode	repo_src
 /usr/local/sbin/wd-restart.sh	script	166cca88642b85c74e1b4e7fc812a2d761bf962a5e3dbae46da33dd473fc0c6b	816	755	files/usr/local/sbin/wd-restart.sh
 /usr/local/sbin/wifi-scan-refresh.sh	script	c50e42c8f45b2071d2d04cf58106c738a716122b1d89648fc636b4b09fbce233	4524	755	files/usr/local/sbin/wifi-scan-refresh.sh
 /usr/share/applications/apk-install.desktop	script	9729709db2791adf0f75f7ec2c35402f48fb3a80ba2be98bd1ed0de9d775eadf	405	644	files/usr/share/applications/apk-install.desktop
+/usr/share/applications/apk-manager.desktop	script	15269ea60aa8e4fa1c3f29684d0db5629946b18e4407069cbfa5f847849d1833	348	644	files/usr/share/applications/apk-manager.desktop
 /usr/share/applications/elden-keyboard-settings.desktop	data	916273cb7b1e85fb75b5475884e9cf162d6b2a5c91240bc96ea860fdbf9125e4	265	644	files/usr/share/applications/elden-keyboard-settings.desktop
 /usr/share/elden-pinyin/META.json	data	0a335765af01671246672ff1809de19f7ea4d4aee42fd5e7d7a3f1b4895569c7	139	644	files/usr/share/elden-pinyin/META.json
 /usr/share/elden-pinyin/shards/a.json	data	065b56eeabdb422fbb4bd5aeddbfaa08cfd194da9b6ea4df065e97050fac5f84	31552	644	files/usr/share/elden-pinyin/shards/a.json

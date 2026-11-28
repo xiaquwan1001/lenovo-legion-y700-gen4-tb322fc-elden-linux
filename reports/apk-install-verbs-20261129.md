@@ -145,3 +145,44 @@ $ scripts/deploy-desktop-shell.sh --check      # 装后
 
 设备侧同步：`/usr/lib/elden/apk-install/apk_install.py` 已更新（MANIFEST 同行 sha/size 同步，`packaging/verify --offline` FAIL=0），
 `deploy-desktop-shell.sh --check` §21 五件全绿（含设备上 `--self-test` 13/13）。
+
+---
+
+## 9. 追加：卸载入口接进图形界面（`apk-manager.desktop`，2026-11-29）
+
+| 件 | 行为 |
+|---|---|
+| `apk-install-gui --menu` | zenity 二选一（安装 APK… / 卸载已安装的应用…）——由新桌面入口 `apk-manager.desktop` 拉起（**可见**，应用网格里点得到；`apk-install.desktop` 仍 `NoDisplay=true` 只当 MIME 处理器） |
+| `--uninstall` / 菜单选「卸载」 | 列表来自 `droidloomctl applications`（本地，不经 ssh），每行 `<包名> <显示名>`；选中 → 二次确认（明说「数据一并删除，要保数据用命令行 `--keep-data`」）→ 进度 → 结果 |
+| `APK_INSTALL_GUI_DRY=1` | 两条路径都只打印**将执行**的命令（卸载分支还列出候选包名），不弹任何窗口 —— 因为无 DISPLAY 时 zenity 必失败，干跑必须绕开它 |
+
+**实测（设备侧干跑）**：
+```
+$ APK_INSTALL_GUI_DRY=1 /usr/local/bin/apk-install-gui --uninstall
+python3 /usr/lib/elden/apk-install/apk_install.py uninstall <pkg> --serial auto --execute
+  candidate: com.ProjectMoon.LimbusCompany
+  candidate: com.android.documentsui
+  candidate: com.android.settings
+  …（共 6 个）
+
+$ droidloomctl applications | sed -n 's/^\([^[:space:]]\+\)[[:space:]]\+\([A-Za-z0-9_.]\+\)\/[^[:space:]]*/\2 \1/p'
+com.ProjectMoon.LimbusCompany LimbusCompany
+com.android.documentsui Files
+com.android.settings Settings
+```
+（解析修过一次：原先直接把 `<包>/<Activity>` 当包名，`uninstall` 会拿整个组件串去卸 —— 现在列表与选中值都是**纯包名**。）
+
+`deploy-desktop-shell.sh §21` 扩到 **6 件判据**（原 5 件 + `apk-manager.desktop` sha）：
+```
+$ scripts/deploy-desktop-shell.sh --check
+  ok    apk_install.py 与仓内一致（/usr/lib/elden/apk-install/apk_install.py）
+  ok    apk-install-gui 与仓内一致
+  ok    apk-install.desktop 与仓内一致
+  ok    apk-manager.desktop 与仓内一致（应用网格入口）
+  ok    MIME 默认处理器 = apk-install.desktop
+  ok    设备上 --self-test 绿（13/13 hard checks + reversal=PASS -> SELF-TEST PASS）
+结果: 达标（MISS=0）
+```
+`packaging/verify.sh --offline` = **FAIL=0**（MANIFEST 新增 `apk-manager.desktop` 一行）。
+
+**未做**：真点一次「卸载」或「安装」（要用户手指 + 会真删/真覆盖应用）；菜单/列表的视觉排版也没人看过。
