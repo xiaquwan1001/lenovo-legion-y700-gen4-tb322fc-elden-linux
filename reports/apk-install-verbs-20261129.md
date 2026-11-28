@@ -130,3 +130,18 @@ $ scripts/deploy-desktop-shell.sh --check      # 装后
 
 **未做**：真双击装一个包（要用户手指 + 一个真 apk；1.34 GB 的 limbus 走 USB-NCM 很慢）。
 程序内选择器/进度条的视觉细节也没人看过 ⇒ 列为待目视项。
+
+---
+
+## 8. 追加：`plan --ssh` 的输出不再误导（2026-11-29）
+
+之前 `plan` 打的是**主机路径 + 未包装命令**，而 `--execute --ssh` 实际会先 scp 上平板再把路径换成平板侧路径 ⇒
+读者照 plan 抄命令会在平板上找不到文件。现在：
+
+- `build_plan(..., ssh=)` 把 `command_line` 直接渲染成 **wrap_remote 后**的形态（`timeout … ssh <host> 'adb …'`）；
+- 头部新增 `executed on: ssh elden（serial=10.177.0.2:5555）`；
+- ssh 模式下多一行 `note:` 说明「`--execute` 会先 scp 到 `--remote-dir`（默认 `/tmp/apk-install`），随后命令里的路径换成平板侧路径」；
+- 自测加 **T13**（local 形态 = `droidloomctl install …` / ssh 形态 = `timeout … ssh elden …`，且 `device.executed_on` 两态正确）⇒ `--self-test` **13/13 + R1**。
+
+设备侧同步：`/usr/lib/elden/apk-install/apk_install.py` 已更新（MANIFEST 同行 sha/size 同步，`packaging/verify --offline` FAIL=0），
+`deploy-desktop-shell.sh --check` §21 五件全绿（含设备上 `--self-test` 13/13）。

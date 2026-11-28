@@ -376,7 +376,7 @@ class PlanError(RuntimeError):
 
 
 def build_plan(inputs, serial="10.177.0.2:5555", device_abis=("arm64-v8a",),
-               sha256sums=None, droidloomctl="droidloomctl", tmp_root=None):
+               sha256sums=None, droidloomctl="droidloomctl", tmp_root=None, ssh=None):
     apks, extracted, dirs = collect_apks(inputs, tmp_root=tmp_root)
     if not apks:
         raise PlanError("没有找到任何 .apk")
@@ -423,7 +423,7 @@ def build_plan(inputs, serial="10.177.0.2:5555", device_abis=("arm64-v8a",),
                 "size": m["size"],
             } for m in members],
             "command": argv,
-            "command_line": " ".join(shlex.quote(a) for a in argv),
+            "command_line": " ".join(shlex.quote(a) for a in wrap_remote(argv, ssh)),
             "warnings": warnings,
         })
 
@@ -432,7 +432,8 @@ def build_plan(inputs, serial="10.177.0.2:5555", device_abis=("arm64-v8a",),
         "schema": SCHEMA,
         "verb": "plan",
         "inputs": [os.path.abspath(os.path.expanduser(i)) for i in inputs],
-        "device": {"serial": serial, "abis": list(device_abis)},
+        "device": {"serial": serial, "abis": list(device_abis), "ssh": ssh,
+                   "executed_on": ("ssh %s" % ssh) if ssh else "this host"},
         "apk_count": len(apks),
         "extracted": extracted,
         "sha256sums": sums,
@@ -450,7 +451,8 @@ def cmd_plan(args):
     try:
         plan = build_plan(args.inputs, serial=args.serial,
                           device_abis=tuple(args.device_abi.split(",")) if args.device_abi else (),
-                          sha256sums=args.sha256sums, tmp_root=args.tmp_root)
+                          sha256sums=args.sha256sums, tmp_root=args.tmp_root,
+                          ssh=getattr(args, "ssh", None))
     except (PlanError, AxmlError, zipfile.BadZipFile, OSError) as exc:
         if args.json:
             print(json.dumps({"schema": SCHEMA, "verb": "plan", "ok": False,
@@ -468,6 +470,11 @@ def cmd_plan(args):
 def render_plan(plan):
     out = []
     out.append("inputs: %s" % ", ".join(plan["inputs"]))
+    out.append("executed on: %s（serial=%s）" % (plan["device"].get("executed_on", "this host"),
+                                               plan["device"]["serial"]))
+    if plan["device"].get("ssh"):
+        out.append("note: ssh 模式 —— `--execute` 会先把下面这些 apk scp 到 `--remote-dir`"
+                   "（默认 /tmp/apk-install），再把命令里的路径换成平板侧路径")
     for rec in plan["extracted"]:
         out.append("extracted %s -> %s (%d apk)"
                    % (rec["archive"], rec["extracted_dir"], len(rec["members"])))
@@ -611,7 +618,8 @@ def cmd_install(args):
     args.serial = serial
     plan = build_plan(args.inputs, serial=args.serial,
                       device_abis=tuple(args.device_abi.split(",")) if args.device_abi else (),
-                      sha256sums=args.sha256sums, tmp_root=args.tmp_root)
+                      sha256sums=args.sha256sums, tmp_root=args.tmp_root,
+                      ssh=getattr(args, "ssh", None))
     if not plan["ok"]:
         if args.json:
             print(json.dumps(plan, ensure_ascii=False, indent=2))
@@ -1349,6 +1357,20 @@ class SelfTest:
             return ok_parse and all(results) and explicit_ok, "parse=%s auto=%s explicit=%s" % (
                 ok_parse, results, explicit_ok)
         self.check("T12", "serial=auto 挑机（0/多台拒绝，1 台接受）", t12)
+
+        # T13 plan 的 ssh 形态：command_line 必须是 wrap_remote 后的形态，device.executed_on 写明
+        def t13():
+            d = self.fx_single()
+            p_local = build_plan([d], serial="10.177.0.2:5555")
+            p_ssh = build_plan([d], serial="10.177.0.2:5555", ssh="elden")
+            local_cmd = p_local["packages"][0]["command_line"]
+            ssh_cmd = p_ssh["packages"][0]["command_line"]
+            ok = (local_cmd.startswith("droidloomctl install")
+                  and ssh_cmd.startswith("timeout -k 5 1800 ssh elden")
+                  and p_ssh["device"]["executed_on"] == "ssh elden"
+                  and p_local["device"]["executed_on"] == "this host")
+            return ok, "local=%s… ssh=%s…" % (local_cmd[:20], ssh_cmd[:34])
+        self.check("T13", "plan 的 ssh 形态（command_line/executed_on）", t13)
 
         # 兔子上位自证：把「对的」改成「错的」，三道门各自必须变红
         def reversal():
