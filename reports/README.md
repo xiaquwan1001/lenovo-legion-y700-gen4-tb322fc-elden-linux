@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：787
+- 报告总数：788
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -74,6 +74,7 @@
 | `t9` | 3 | `t9-sampler-restored-20261121.md` |
 | `tablet` | 3 | `tablet-night-runner-dryrun-20261031.md` |
 | `todo` | 3 | `todo-next-20261118.md` |
+| `apk` | 2 | `apk-install-verbs-20261129.md` |
 | `aw86927` | 2 | `aw86927-series-20261027.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
 | `code` | 2 | `code-boundary-preinject-20261031.md` |
@@ -113,7 +114,6 @@
 | `BOUNDARY` | 1 | `BOUNDARY-2026-10-10-clean-base.md` |
 | `Q24` | 1 | `Q24-Q28-INDEX.md` |
 | `a` | 1 | `a-slot-h5-three-way-20261121.md` |
-| `apk` | 1 | `apk-install-mvp-20261128.md` |
 | `arch` | 1 | `arch-audit-20261127.md` |
 | `assets` | 1 | `assets-inventory-20261023.md` |
 | `autonomous` | 1 | `autonomous-test-cycle-20261125.md` |
@@ -1018,6 +1018,11 @@
 - `todo-reconcile-20261117.md` — 待办对账 — `todo-inventory-20261113.md` → 2026-11-17 真实状态
 - `todo-inventory-20261113.md` — 当前待办 + 待测 全量清单（2026-11-13）
 
+## `apk`（2）
+
+- `apk-install-verbs-20261129.md` — T51 第 4 步：`apk_install.py` 真装/卸载动词 + ssh 拓扑 + doctor §34 门（2026-11-29）
+- `apk-install-mvp-20261128.md` — APK 安装 MVP 第 1–3 步落地（plan / install-dry-run / verify）（2026-11-28）
+
 ## `aw86927`（2）
 
 - `aw86927-series-20261027.md` — U4：`aw86927` 固件波形能力 5 提交上游系列草案（2026-10-27）
@@ -1209,10 +1214,6 @@
 ## `a`（1）
 
 - `a-slot-h5-three-way-20261121.md` — 安卓 a 槽：H5 三发对照（2026-11-21 下午，上机，全部失败且现象一致）
-
-## `apk`（1）
-
-- `apk-install-mvp-20261128.md` — APK 安装 MVP 第 1–3 步落地（plan / install-dry-run / verify）（2026-11-28）
 
 ## `arch`（1）
 

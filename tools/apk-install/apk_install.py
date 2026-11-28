@@ -9,7 +9,11 @@
   * 分片判定：单包 base.apk → `droidloomctl install <apk>`；
     base + config.* / feature 分片 → 组**恰好一条** `adb -s <serial> install-multiple`，
     顺序 = base → config.<abi> → 其余 config.* → data/asset(feature) 包。
-  * `install` 默认 dry-run（只打印）。真正执行必须显式 `--execute`（本 MVP 不做）。
+  * `install` 默认 dry-run（只打印）；`--execute` 真执行，**装完必须能查到包名**（cell adb
+    `pm list packages <pkg>` 命中），否则判失败（防「命令 rc=0 但界面没应用」假绿）；
+    `--no-postcheck` 可跳过（离线/夹具场景）。
+  * `uninstall <pkg>` 默认 dry-run；前置 = 该包在 cell 里存在（查不到/查不了就拒绝，fail-closed），
+    `--execute` 后必须查不到该包才算成功。`--keep-data` → `adb uninstall -k`。
   * `verify` 校验 .desktop + 图标的三种一致性，支持 `--ssh <host>` 只读取设备现役数据，
     或 `--applications/--desktop-dir/--icon-dir` 读本地夹具。
   * `--self-test` 用**内置夹具**（自己用 AXML 写入器造的 mini apk + 假 desktop）自测，
@@ -20,6 +24,9 @@
   ./apk_install.py plan ~/apk-20261125/limbus --json
   ./apk_install.py plan ~/apk-20261125/xhs/base.apk
   ./apk_install.py install ~/apk-20261125/limbus            # dry-run
+  ./apk_install.py install ~/apk-20261125/limbus --execute   # 真装 + 装完查包名
+  ./apk_install.py uninstall com.example.game                # dry-run
+  ./apk_install.py uninstall com.example.game --keep-data --execute
   ./apk_install.py verify --ssh elden --json
   ./apk_install.py verify --applications apps.txt \\
       --desktop-dir ~/.local/share/applications --icon-dir ~/.local/share/icons/hicolor/128x128/apps
@@ -481,6 +488,77 @@ def render_plan(plan):
 # 6. install（默认 dry-run）
 # --------------------------------------------------------------------------
 
+PKG_NAME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$")
+
+
+RUNNER = subprocess.run  # 自测可替换（不碰设备）
+
+
+def wrap_remote(argv, ssh_host=None, timeout=1800):
+    """把「设备上的命令」包成主机侧可执行形式。
+
+    cell 的 adb 端点（`10.177.0.2:5555`）与 `droidloomctl` **只在平板本机上可达**
+    （项目口径：adb 只用于 droidloom cell 内部），所以主机侧要跑这些命令必须经
+    `ssh <host> '<cmd>'`。ssh_host=None 时按原样返回（本机/夹具）。
+    """
+    if not ssh_host:
+        return list(argv)
+    remote = " ".join(shlex.quote(a) for a in argv)
+    return ["timeout", "-k", "5", str(timeout), "ssh", ssh_host, remote]
+
+
+def remote_apk_path(remote_dir, local_path):
+    """本地 apk → 平板上同名路径（只换目录，不做花活）。"""
+    return remote_dir.rstrip("/") + "/" + os.path.basename(local_path)
+
+
+def copy_apks_to_remote(apks, ssh_host, remote_dir, runner=None, timeout=3600):
+    """把 apk 传上平板（cell adb 与 droidloomctl 只在平板本机可达）。
+
+    返回 {local: remote}；任何一步失败抛 RuntimeError（fail-closed，不装半套）。
+    """
+    runner = runner or RUNNER
+    mk = ["timeout", "-k", "5", "120", "ssh", ssh_host, "mkdir -p " + shlex.quote(remote_dir)]
+    proc = runner(mk, capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise RuntimeError("平板侧建目录失败：%s" % (proc.stderr.strip() or proc.returncode))
+    mapping = {}
+    for local in apks:
+        remote = remote_apk_path(remote_dir, local)
+        scp = ["timeout", "-k", "5", str(timeout), "scp", "-q",
+               os.path.expanduser(local), "%s:%s" % (ssh_host, remote)]
+        proc = runner(scp, capture_output=True, text=True)
+        if proc.returncode != 0:
+            raise RuntimeError("传 %s 上平板失败：%s" % (local, proc.stderr.strip()))
+        mapping[local] = remote
+    return mapping
+
+
+def installed_packages(serial, package=None, runner=None, timeout=120, ssh=None):
+    """`adb -s <serial> shell pm list packages [<pkg>]` → set。异常/超时返回 None。"""
+    runner = runner or RUNNER
+    inner = ["adb", "-s", serial, "shell", "pm", "list", "packages"]
+    if package:
+        inner.append(package)
+    argv = wrap_remote(inner, ssh, timeout)
+    try:
+        proc = runner(argv, capture_output=True, text=True)
+    except OSError:
+        return None
+    if proc.returncode != 0:
+        return None
+    return {line.strip()[len("package:"):] for line in proc.stdout.splitlines()
+            if line.strip().startswith("package:")}
+
+
+def check_installed(packages, package):
+    """packages = installed_packages() 的结果。fail-closed：读不到就报错。"""
+    if packages is None:
+        return {"ok": False, "reason": "unavailable", "package": package}
+    return {"ok": package in packages, "reason": "present" if package in packages else "absent",
+            "package": package, "count": len(packages)}
+
+
 def cmd_install(args):
     plan = build_plan(args.inputs, serial=args.serial,
                       device_abis=tuple(args.device_abi.split(",")) if args.device_abi else (),
@@ -493,18 +571,44 @@ def cmd_install(args):
                   file=sys.stderr)
             print(render_plan(plan), file=sys.stderr)
         return 1
+    copied = {}
+    if args.ssh and args.execute and not args.no_copy:
+        apks = [sp["file"] for pkg in plan["packages"] for sp in pkg["splits"]]
+        if apks and not all(os.path.exists(os.path.expanduser(a)) for a in apks):
+            print("apk-install install: 输入里含不存在的文件 ⇒ 传上平板会失败，拒绝继续",
+                  file=sys.stderr)
+            return 1
+        try:
+            copied = copy_apks_to_remote(apks, args.ssh, args.remote_dir)
+        except RuntimeError as exc:
+            print("apk-install install: %s" % exc, file=sys.stderr)
+            return 1
     results = []
     for pkg in plan["packages"]:
         if not args.execute:
             results.append({"package": pkg["package"], "mode": pkg["mode"],
-                            "executed": False, "command_line": pkg["command_line"]})
+                            "executed": False,
+                            "command_line": " ".join(shlex.quote(a) for a in
+                                                     wrap_remote(pkg["command"], args.ssh))})
             continue
-        argv = pkg["command"] if args.as_is else pkg["command"]
-        proc = subprocess.run(argv, capture_output=True, text=True)
-        results.append({"package": pkg["package"], "mode": pkg["mode"], "executed": True,
-                        "argv": argv, "returncode": proc.returncode,
-                        "stdout": proc.stdout.strip(), "stderr": proc.stderr.strip()})
-    ok = all((not r["executed"]) or r.get("returncode") == 0 for r in results)
+        command = list(pkg["command"])
+        if copied:
+            command = [copied.get(a, a) for a in command]
+        argv = wrap_remote(command, args.ssh)
+        proc = RUNNER(argv, capture_output=True, text=True)
+        rec = {"package": pkg["package"], "mode": pkg["mode"], "executed": True,
+               "argv": argv, "returncode": proc.returncode,
+               "stdout": proc.stdout.strip(), "stderr": proc.stderr.strip()}
+        if copied:
+            rec["remote_argv"] = argv
+        # 装完必须能在 cell 里查到包名（否则“命令 rc=0 但界面没应用”这类假绿会被当成成功）
+        if not args.no_postcheck:
+            rec["postcheck"] = check_installed(
+                installed_packages(args.serial, ssh=args.ssh), pkg["package"])
+        results.append(rec)
+    ok = all((not r["executed"]) or (r.get("returncode") == 0
+                                     and (args.no_postcheck or r["postcheck"]["ok"]))
+             for r in results)
     if args.json:
         print(json.dumps({"schema": SCHEMA, "verb": "install", "dry_run": not args.execute,
                           "ok": ok, "plan": plan, "results": results},
@@ -512,9 +616,77 @@ def cmd_install(args):
     else:
         print("DRY-RUN（未执行，加 --execute 才真装）" if not args.execute else "EXECUTED")
         for r in results:
-            print("  $ " + r["command_line"] if not r["executed"]
-                  else "  $ %s -> rc=%s" % (" ".join(shlex.quote(a) for a in r["argv"]),
-                                            r["returncode"]))
+            if not r["executed"]:
+                print("  $ " + r["command_line"])
+                continue
+            print("  $ %s -> rc=%s" % (" ".join(shlex.quote(a) for a in r["argv"]),
+                                       r["returncode"]))
+            pc = r.get("postcheck")
+            if pc:
+                print("    postcheck %s: %s%s" % (
+                    pc["package"], pc["reason"],
+                    "" if pc["ok"] else
+                    " ⇒ 装完查不到包名（cell adb 不可达或真是失败），判失败"))
+    return 0 if ok else 1
+
+
+# --------------------------------------------------------------------------
+# 6b. uninstall：cell 内 `adb uninstall`，默认 dry-run、目标不存在即拒绝
+# --------------------------------------------------------------------------
+
+def build_uninstall_argv(serial, package, keep_data=False, ssh=None):
+    inner = ["adb", "-s", serial, "uninstall"]
+    if keep_data:
+        inner.append("-k")
+    inner.append(package)
+    return wrap_remote(inner, ssh, timeout=300)
+
+
+def cmd_uninstall(args):
+    pkg = args.package.strip()
+    if not PKG_NAME_RE.match(pkg):
+        msg = "包名不合法：%r（要形如 com.example.app）" % pkg
+        if args.json:
+            print(json.dumps({"schema": SCHEMA, "verb": "uninstall", "ok": False,
+                              "error": msg}, ensure_ascii=False, indent=2))
+        else:
+            print("apk-install uninstall: FAIL: %s" % msg, file=sys.stderr)
+        return 2
+    pre = check_installed(installed_packages(args.serial, ssh=args.ssh), pkg)
+    if not pre["ok"]:
+        msg = ("目标包不在 cell 里（%s）⇒ 拒绝卸载" % pre["reason"]
+               if pre["reason"] == "absent" else
+               "查不到 cell 的应用列表（cell 没起 / adb 不可达）⇒ 拒绝卸载")
+        if args.json:
+            print(json.dumps({"schema": SCHEMA, "verb": "uninstall", "ok": False,
+                              "precheck": pre, "error": msg}, ensure_ascii=False, indent=2))
+        else:
+            print("apk-install uninstall: FAIL: %s" % msg, file=sys.stderr)
+        return 1
+    argv = build_uninstall_argv(args.serial, pkg, keep_data=args.keep_data,
+                                ssh=args.ssh)
+    line = " ".join(shlex.quote(a) for a in argv)
+    if not args.execute:
+        if args.json:
+            print(json.dumps({"schema": SCHEMA, "verb": "uninstall", "dry_run": True,
+                              "ok": True, "precheck": pre, "command_line": line},
+                             ensure_ascii=False, indent=2))
+        else:
+            print("DRY-RUN（未执行，加 --execute 才真卸）: %s" % line)
+        return 0
+    proc = RUNNER(argv, capture_output=True, text=True)
+    after = check_installed(installed_packages(args.serial, ssh=args.ssh), pkg)
+    ok = proc.returncode == 0 and after["ok"] is False and after["reason"] == "absent"
+    rec = {"schema": SCHEMA, "verb": "uninstall", "dry_run": False, "ok": ok,
+           "package": pkg, "argv": argv, "returncode": proc.returncode,
+           "stdout": proc.stdout.strip(), "stderr": proc.stderr.strip(),
+           "precheck": pre, "postcheck": after}
+    if args.json:
+        print(json.dumps(rec, ensure_ascii=False, indent=2))
+    else:
+        print("$ %s -> rc=%s" % (line, proc.returncode))
+        print("  %s" % (proc.stdout.strip() or proc.stderr.strip()))
+        print("  卸载后 %s: %s%s" % (pkg, after["reason"], "" if ok else " ⇒ 判失败"))
     return 0 if ok else 1
 
 
@@ -1009,6 +1181,90 @@ class SelfTest:
                 bad[0]["checks"]["package_listed"] if bad else "-")
         self.check("T6", "包名不存在样本 -> 判红一条", t6)
 
+        # T7 uninstall 命令组装（keep-data → -k；包名必须原样出现在最后）
+        def t7():
+            a = build_uninstall_argv("10.177.0.2:5555", "com.example.game")
+            b = build_uninstall_argv("10.177.0.2:5555", "com.example.game", keep_data=True)
+            ok = (a[-1] == "com.example.game" and "-k" not in a and a[:3] == ["adb", "-s",
+                  "10.177.0.2:5555"] and "uninstall" in a
+                  and b[-1] == "com.example.game" and "-k" in b)
+            return ok, "argv=%s keep=%s" % (" ".join(a[-3:]), " ".join(b[-3:]))
+        self.check("T7", "uninstall 命令组装（含 -k 分支）", t7)
+
+        # T8 fail-closed：查不到 cell 列表 / 包不存在 ⇒ 拒绝，不构造卸载
+        def t8():
+            unavailable = check_installed(None, "com.example.game")
+            absent = check_installed({"com.other.app"}, "com.example.game")
+            present = check_installed({"com.example.game", "com.other.app"}, "com.example.game")
+            ok = (unavailable["ok"] is False and unavailable["reason"] == "unavailable"
+                  and absent["ok"] is False and absent["reason"] == "absent"
+                  and present["ok"] is True)
+            return ok, "unavailable=%s absent=%s present=%s" % (
+                unavailable["reason"], absent["reason"], present["ok"])
+        self.check("T8", "uninstall 前置 fail-closed（读不到/不存在都拒绝）", t8)
+
+        # T9 空跑真流程：假 runner（不碰设备）—— dry-run 只打印、--execute 后必须查不到包
+        def t9():
+            global RUNNER
+            calls = []
+
+            class P:
+                def __init__(self, rc, out=""):
+                    self.returncode, self.stdout, self.stderr = rc, out, ""
+
+            state = {"installed": True}
+
+            def fake(argv, capture_output=True, text=True):
+                calls.append(argv)
+                if argv[-3:] == ["pm", "list", "packages"]:
+                    return P(0, "package:com.example.game\n" if state["installed"] else "")
+                if "uninstall" in argv:
+                    state["installed"] = False
+                    return P(0, "Success")
+                return P(0, "")
+
+            saved = RUNNER
+            RUNNER = fake
+            try:
+                ns = argparse.Namespace(package="com.example.game", serial="s", keep_data=False,
+                                        execute=False, json=True, ssh=None)
+                import io
+                import contextlib
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    rc_dry = cmd_uninstall(ns)
+                ns.execute = True
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc_exec = cmd_uninstall(ns)
+                # 卸载后二次调用必须拒绝（包已不在）
+                with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+                    rc_again = cmd_uninstall(ns)
+                ok = rc_dry == 0 and rc_exec == 0 and rc_again == 1 and not state["installed"]
+                return ok, "dry=%s exec=%s again=%s calls=%d" % (rc_dry, rc_exec, rc_again, len(calls))
+            finally:
+                RUNNER = saved
+        self.check("T9", "uninstall 端到端（假 runner）：dry-run/execute/重复卸载拒绝", t9)
+
+        # T10 ssh 包装：远程形态必须是 `timeout … ssh <host> 'adb -s S uninstall pkg'`
+        def t10():
+            a = build_uninstall_argv("S", "com.example.game", ssh="elden")
+            remote = a[-1]
+            ok = (a[-2] == "elden" and a[0] == "timeout" and remote.startswith("adb -s S uninstall")
+                  and remote.endswith("com.example.game")
+                  and shlex.split(remote) == ["adb", "-s", "S", "uninstall", "com.example.game"])
+            pm = wrap_remote(["adb", "-s", "S", "shell", "pm", "list", "packages"], "elden")
+            return (ok and pm[-2] == "elden"
+                    and pm[-1] == "adb -s S shell pm list packages"), "remote=%r" % remote
+        self.check("T10", "ssh 包装（平板本机才有 cell adb）", t10)
+
+        # T11 ssh 模式路径映射（本地 apk → 平板同名路径，只换目录）
+        def t11():
+            m = remote_apk_path("/tmp/apk-install/", "/home/u/apk/base.apk")
+            n = remote_apk_path("/data/tmp", "split_config.arm64_v8a.apk")
+            return (m == "/tmp/apk-install/base.apk"
+                    and n == "/data/tmp/split_config.arm64_v8a.apk"), "m=%s n=%s" % (m, n)
+        self.check("T11", "ssh 模式 apk 路径映射", t11)
+
         # 兔子上位自证：把「对的」改成「错的」，三道门各自必须变红
         def reversal():
             lines = []
@@ -1045,7 +1301,34 @@ class SelfTest:
             bad = [e for e in rep["entries"] if not e["pass"]]
             size_red = len(bad) == 1 and "icon_size_ok" in bad[0]["failed"]
             lines.append("icon<1KiB->red=%s" % size_red)
-            return all([bad_order, wm_red, size_red]), "; ".join(lines)
+            # (d) 装完查不到包名 -> install 必须判失败（防 rc=0 假绿）
+            global RUNNER
+            saved = RUNNER
+
+            class P:
+                def __init__(self, rc, out=""):
+                    self.returncode, self.stdout, self.stderr = rc, out, ""
+
+            def fake_absent(argv, capture_output=True, text=True):
+                if "install" in argv or "install-multiple" in argv:
+                    return P(0, "Success")
+                return P(0, "")
+
+            RUNNER = fake_absent
+            try:
+                ns = argparse.Namespace(inputs=[os.path.join(self.root, "single")],
+                                        serial="s", device_abi="arm64-v8a", sha256sums=None,
+                                        tmp_root=None, execute=True, as_is=False,
+                                        no_postcheck=False, json=True, ssh=None)
+                import io
+                import contextlib
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc_install = cmd_install(ns)
+            finally:
+                RUNNER = saved
+            post_red = rc_install == 1
+            lines.append("postcheck-absent->red=%s" % post_red)
+            return all([bad_order, wm_red, size_red, post_red]), "; ".join(lines)
         self.check("R1", "兔子上位反例（改对为错，门必须变红）", reversal)
 
         hard = [r for r in self.results if r["id"].startswith("T")]
@@ -1075,7 +1358,7 @@ def add_common(p):
 def main(argv=None):
     ap = argparse.ArgumentParser(
         prog="apk-install",
-        description="droidloom APK 安装 MVP：plan / install(dry-run) / verify")
+        description="droidloom APK 安装 MVP：plan / install / uninstall / verify")
     ap.add_argument("--self-test", action="store_true", help="跑内置夹具自测后退出")
     sub = ap.add_subparsers(dest="verb")
 
@@ -1088,6 +1371,21 @@ def main(argv=None):
     add_common(p_inst)
     p_inst.add_argument("--execute", action="store_true", help="真的执行（默认 dry-run 只打印）")
     p_inst.add_argument("--as-is", action="store_true", help="（预留）按原样执行不额外改参数")
+    p_inst.add_argument("--no-postcheck", action="store_true",
+                        help="装完不查包名（默认要查：cell adb `pm list packages` 必须命中）")
+    p_inst.add_argument("--ssh", default=None,
+                        help="在 <host> 上执行（cell adb/droidloomctl 只在平板本机可达）")
+    p_inst.add_argument("--remote-dir", default="/tmp/apk-install",
+                        help="ssh 模式下 apk 传到平板后的目录（默认 /tmp/apk-install）")
+    p_inst.add_argument("--no-copy", action="store_true",
+                        help="ssh 模式下不传文件（假设 apk 已在平板同路径上）")
+
+    p_un = sub.add_parser("uninstall", help="卸载一个包（默认 dry-run；目标不存在即拒绝）")
+    p_un.add_argument("package", help="包名，形如 com.example.app")
+    add_common(p_un)
+    p_un.add_argument("--keep-data", action="store_true", help="保留应用数据（adb uninstall -k）")
+    p_un.add_argument("--execute", action="store_true", help="真的执行（默认 dry-run 只打印）")
+    p_un.add_argument("--ssh", default=None, help="在 <host> 上执行（同上）")
 
     p_ver = sub.add_parser("verify", help=".desktop + 图标 一致性校验")
     p_ver.add_argument("--ssh", default=None, help="只读取设备数据：ssh <host>")
@@ -1103,7 +1401,8 @@ def main(argv=None):
     if not args.verb:
         ap.print_help()
         return 2
-    return {"plan": cmd_plan, "install": cmd_install, "verify": cmd_verify}[args.verb](args)
+    return {"plan": cmd_plan, "install": cmd_install, "uninstall": cmd_uninstall,
+            "verify": cmd_verify}[args.verb](args)
 
 
 if __name__ == "__main__":

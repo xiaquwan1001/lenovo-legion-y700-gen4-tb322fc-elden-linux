@@ -1,0 +1,81 @@
+# T51 第 4 步：`apk_install.py` 真装/卸载动词 + ssh 拓扑 + doctor §34 门（2026-11-29）
+
+> 上一轮（11-28）只到 `plan`/`verify` + `install` 的 dry-run。本轮补：**真装（含装后校验）**、**卸载（fail-closed）**、
+> **ssh 拓扑**（cell adb 与 `droidloomctl` 只在平板本机可达 ⇒ 主机侧必须经 `ssh <host>`，且 apk 得先传上去），
+> 并把整件接进 `check-doctor` §34 防回归。
+
+## 1. 做了什么（`tools/apk-install/apk_install.py`）
+
+| 动词 | 行为 | 判据 |
+|---|---|---|
+| `install` | 默认 dry-run；`--execute` 真跑，**装完必须能在 cell 里查到包名**（`adb -s <serial> shell pm list packages <pkg>` 命中），否则整体判失败；`--no-postcheck` 可跳 | rc=0 当且仅当「命令 rc=0 且 postcheck present」 |
+| `install --ssh <host>` | 先把 apk `scp` 到 `<host>/<--remote-dir>`（默认 `/tmp/apk-install`，只换目录名），再把命令里的路径换成平板侧路径后执行；`--no-copy` 表示「文件已在平板」 | 传完逐个 `scp -q`，任一步非 0 即中止（不装半套） |
+| `uninstall <pkg>` | 默认 dry-run；**前置 = 该包在 cell 里存在**（查不到 → `absent` 拒绝；cell adb 不可达 → `unavailable` 也拒绝，fail-closed）；`--execute` 后必须**查不到**该包才算成功；`--keep-data` → `adb uninstall -k`；包名先过 `PKG_NAME_RE`（`rm -rf /` 这类直接 rc=2） | 见 §2 实测 |
+| `wrap_remote()` | 统一的「设备侧命令 → 主机侧可执行」包装：`timeout -k 5 <t> ssh <host> '<argv 逐字 quote>'` | T10 断言 remote 串逐字 |
+
+## 2. 实测（真设备，只读路径）
+
+```
+$ ./apk_install.py uninstall com.ProjectMoon.LimbusCompany --ssh elden
+DRY-RUN（未执行，加 --execute 才真卸）: timeout -k 5 300 ssh elden 'adb -s 10.177.0.2:5555 uninstall com.ProjectMoon.LimbusCompany'
+
+$ ./apk_install.py uninstall com.example.nothere --ssh elden
+apk-install uninstall: FAIL: 目标包不在 cell 里（absent）⇒ 拒绝卸载          # rc=1
+
+$ ./apk_install.py uninstall 'rm -rf /'
+apk-install uninstall: FAIL: 包名不合法：'rm -rf /'（要形如 com.example.app）  # rc=2
+
+$ ./apk_install.py uninstall com.xingin.xhs --keep-data --ssh elden
+DRY-RUN: timeout -k 5 300 ssh elden 'adb -s 10.177.0.2:5555 uninstall -k com.xingin.xhs'
+
+$ ./apk_install.py install ~/apk-20261125/limbus --ssh elden      # dry-run
+  $ timeout -k 5 1800 ssh elden 'adb -s 10.177.0.2:5555 install-multiple -r /home/…/base.apk /home/…/split_config.arm64_v8a.apk /home/…/split_UnityDataAssetPack.apk'
+```
+
+**传输链路实测**（4 KiB 随机探针，不装任何应用；验完即删）：
+```
+copy_apks_to_remote(["/tmp/tiny-apk-probe.bin"], "elden", "/tmp/apk-install")
+→ {'/tmp/tiny-apk-probe.bin': '/tmp/apk-install/tiny-apk-probe.bin'}
+local  sha256 331113be…8c9a
+remote sha256 331113be…8c9a      # MATCH
+$ ssh elden 'rm -rf /tmp/apk-install'   # 已清
+```
+
+**回归**：`verify --ssh elden` 仍 **6/6**（rednote/Trime/Settings/LimbusCompany/Files/Keyboard，图标最小 1252 B）；
+`plan ~/apk-20261125/limbus` 仍 `versionCode=487 / 1.118.0`、三 split 一条 `install-multiple`。
+
+## 3. 自测（`--self-test`，纯本地夹具 + 假 runner，不碰设备）
+
+`RESULT 11/11 hard checks + reversal=PASS`：
+
+| id | 判据 |
+|---|---|
+| T1–T4 | 分片判定 / SHA256SUMS 逐字 + 篡改必红 / 6 条 desktop 一致性 6/6 |
+| T5–T6 | 缺 Icon 样本判红 / 包名不存在判红 |
+| **T7** | `uninstall` 命令组装（`-k` 只进卸载段） |
+| **T8** | `uninstall` 前置 fail-closed（`unavailable`/`absent`/`present` 三态） |
+| **T9** | 端到端（假 runner）：dry-run=0 / execute=0 / **重复卸载必拒（rc=1）** |
+| **T10** | ssh 包装：remote 串 = `adb -s S uninstall pkg` 逐字 |
+| **T11** | ssh 模式 apk 路径映射（只换目录） |
+| R1 | 兔子上位四连：顺序反 / wmclass 错 / 图标 <1 KiB / **装完查不到包名** ⇒ 都必须判红 |
+
+## 4. 门（防回归）
+
+新增 **`scripts/doctor/34-apk-install.sh`**（接进 `check-doctor` 的 `ALL` 与 `FAST`）：
+跑工具自带 `--self-test`，要求 `rc=0` 且输出里出现 R1 的反例串（`order-reversed->red=True`、`postcheck-absent->red=True`），
+否则「门绿了也不算数」。三态：rc=0 ok / rc=1 FAIL（附前 5 条 FAIL 行）/ 其它 rc = warn「未核」。
+
+```
+$ bash scripts/check-doctor.sh --only 34
+== 34. apk-install 自测门（plan/install/uninstall/verify + 兔子上位反例） ==（0.058s）
+  [ok]   自测全绿（11/11 hard checks + reversal=PASS -> SELF-TEST PASS）
+  [ok]   反作弊通过（R1 四连反例都在，且都判红；FAIL 行 = 0）
+$ bash scripts/check-doctor.sh --fast     # 34 节含在内，总墙钟 3.111s（预算 6s）
+```
+
+## 5. 未做 / 边界
+
+- **没有真装/真卸一个真应用**：真装会把 limbus `1.118.0` 覆盖到现役应用上（含 1.34 GB `UnityDataAssetPack` 走 USB-NCM，慢且会打断正在跑的游戏），
+  真卸会动用户数据 ⇒ 留给用户在窗口里按需跑；本轮只证到「命令形态 + 前置/后置判据 + 传输链路 sha 一致」。
+- **GUI 前端 / 双击 `.apk` 关联 / cell 默认路由**（T51 的另三块）未做。
+- 缓存与幂等：`--remote-dir` 里的文件不做「已存在且 sha 相同就跳过」，每次都传（后续可加）。
