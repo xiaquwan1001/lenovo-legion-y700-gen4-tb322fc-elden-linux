@@ -10,6 +10,7 @@
   H3  ssh/scp 命令行缺 `BatchMode`                      （首次连接等密码提示，#584 同族）
   H4  `pkill -f`/`pgrep -f` 用裸字面量                  （自匹配杀自己，技能 pkill-self-match）
   H5  `… | tee|tail|head` 的**下一行**取 `$?`           （管道 rc 恒为最后一段，PITFALLS #669）
+  H6  往 `/sys/class/remoteproc/*/state` **写** stop/start（本板实测 = 整机复位，PITFALLS #773）
 
 豁免：`versions/shell-hygiene-baseline.txt`（一行一个 `path:规则号`，带理由注释）。
 用法：scripts/check-shell-hygiene.py [--strict] [--file F] [--verbose]
@@ -29,6 +30,10 @@ SSHCMD = re.compile(r"\b(ssh|scp)\b")
 PKGREP = re.compile(r"\b(pkill|pgrep)\b[^|;]*\s-f\b")
 PIPE_LAST = re.compile(r"\|\s*(tee|tail|head)\b")
 DOLLARQ = re.compile(r"\$\?")
+# H6：remoteproc 的 state 只能读不能写 —— 本板 `echo stop > …/remoteproc0/state` 会整机复位
+#    （2026-11-29 踩到，PITFALLS #773）。只认「有重定向/tee 指向 state」的写法，`cat` 不在射程内。
+REMOTEPROC_STATE = re.compile(r"remoteproc[^\s]*/state")
+WRITE_REDIRECT = re.compile(r"(>>?\s*\S*remoteproc|\btee\b[^|]*remoteproc)", re.I)
 
 def is_comment_or_print(line):
     s = line.strip()
@@ -93,13 +98,17 @@ def main():
                         files.append(os.path.join(dp, fn))
         files.sort()
 
-    hits = {k: [] for k in ("H1", "H2", "H3", "H4", "H5")}
+    hits = {k: [] for k in ("H1", "H2", "H3", "H4", "H5", "H6")}
     for path in files:
         rel = os.path.relpath(path, ROOT)
         if rel == SELF:
             continue
         lines = list(logical_lines(path))
         for idx, (ln, body) in enumerate(lines):
+            # H6 必须在「echo/printf 文案剥离」**之前**判：`echo stop > …/state` 正是 echo 行。
+            if body.strip() and not body.strip().startswith("#") \
+                    and REMOTEPROC_STATE.search(body) and (">" in body or WRITE_REDIRECT.search(body)):
+                hits["H6"].append((rel, ln, body.strip()[:120]))
             if not body.strip() or is_comment_or_print(body):
                 continue
             m = re.search(CMD, body)
@@ -126,7 +135,7 @@ def main():
         print(f"  BASELINE FAIL {b}")
     total = unwaived = 0
     print(f"== 设备命令静态卫生：{len(files)} 个 .sh/.bash ==")
-    for k in ("H1", "H2", "H3", "H4", "H5"):
+    for k in ("H1", "H2", "H3", "H4", "H5", "H6"):
         waived = [h for h in hits[k] if f"{h[0]}:{k}" in base and f"{h[0]}:{h[1]}:{k}" not in base]
         live = [h for h in hits[k] if f"{h[0]}:{h[1]}:{k}" not in base and f"{h[0]}:{k}" not in base]
         total += len(live); unwaived += len(live)

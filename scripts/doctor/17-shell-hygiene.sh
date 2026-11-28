@@ -20,6 +20,16 @@ elif _hy=$(timeout 120 python3 "$HELPERS/check-shell-hygiene.py" --verbose 2>&1)
     ok "豁免确实在生效（空表时 rc≠0）"
   fi
   rm -f "$_tmpb"
+  # 反作弊②：H6（往 remoteproc 的 state 写 stop/start）必须真会红 —— 2026-11-29 实测该写法
+  #   在本板会整机复位（PITFALLS #773），是「一条命令丢一台设备」级别的，门必须能拦住。
+  _tmph=$(mktemp "${TMPDIR:-/tmp}/h6-probe.XXXXXX.sh")
+  printf '#!/bin/sh\necho stop > /sys/class/remoteproc/remoteproc0/state\ncat /sys/class/remoteproc/remoteproc0/state\n' > "$_tmph"
+  if timeout 120 python3 "$HELPERS/check-shell-hygiene.py" --file "$_tmph" --strict --baseline "$_tmpb" >/dev/null 2>&1; then
+    bad "H6 反作弊失败：含「echo stop > …/remoteproc0/state」的样本没被判红（门空转）"
+  else
+    ok "H6 反作弊通过（remoteproc state 写 stop/start 的反样本判红）"
+  fi
+  rm -f "$_tmph"
 else
   bad "未豁免的设备命令卫生命中：$(printf '%s' "$_hy" | grep '^    ' | head -3 | awk -F: '{print $1":"$2}' | tr '\n' ' ')"
 fi

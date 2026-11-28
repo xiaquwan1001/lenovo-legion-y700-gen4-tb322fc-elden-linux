@@ -40,3 +40,7 @@
   - 复位后必须复核：`systemctl --failed` 空、`droidloomctl status` = `Android is ready`、greetd/phosh 会话回来、
     `iio-sensor-proxy` 有 accel 数据（本次均在 5 min 内自愈）。
 - **取证件**：`reports/sensors-attach-flap-pdleak-20261129.md` §3。
+
+**机器守护（2026-11-29 同日补）**：`scripts/check-shell-hygiene.py` 新增 **H6** 规则 —— 往
+`/sys/class/remoteproc/*/state` **写** `stop`/`start`（`>` 重定向或 `tee` 两种写法都算，`cat` 不算）即命中；
+`check-doctor §17` 增加对应反作弊（临时反样本必须判红）。当前全仓 H6 = **0 处**（`scripts/probe-camera-sensors.sh` 只 `cat` 读）。
