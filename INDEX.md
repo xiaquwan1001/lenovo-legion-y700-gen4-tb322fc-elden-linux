@@ -3,10 +3,19 @@
 > **入口。** 新会话：**§0（现在一页）→ §2「入口阶梯」**（含时间序权重）→ 需要细节再进对应文档/专题档案。
 > **唯一入口 = 本文件**；根目录 = 入口 `INDEX.md` + 项目身份 `AGENTS.md` + 公开 `README`/`PROGRESS`（**公开门面，agent 默认不读**），**7 个角度文件夹**（`DEVICE/` `TASKS/` `RESOURCES/` `RUNBOOK-BRINGUP/` `PITFALLS/` `SESSIONS/` `HISTORY/`），各自 `README.md`（策展 SSOT）+ `sessions/`（会话进度）；标准见 §2。
 > 2026-10-03：git 纳管 + 文档收敛（12→6）；自检 `scripts/check-doctor.sh`；不再有 SQLite/生成物。
+> **★ 2026-11-29 06:0x–07:0x CST（无人值守轮：昨夜断电未提交件补齐 + 传感器链 33 h 静默死亡定因）**：
+> ① **昨夜两件已补提交**（`f818ed9a7`）：L1 `§7 叙事下沉`（`TASKS/sessions/2026-11-28-TASKS-5-7-叙事下沉.md`，UPSTREAM §7 头 3 行 268 B）+ L0 第二轮通信快照 `reports/comms-track-20261128-c.md` §7；`reports/README.md` 重生成、门 FAIL=0。
+> ② **传感器链静默死亡 33 h（本轮发现）**：`elden-sensorspd` 用 `Type=oneshot`+`TimeoutStartSec=180` 把**长驻** `hexagonrpcd` 每 **190 s** 杀一次（自 2026-11-27 20:53 起累计 **533 次**），每次泄漏一个 DSP PD；PD 槽耗尽后所有 attach 返回 DSP 错误码 28（`ENOSPC`）⇒ 传感器实际已死，T52/T53 当时的判据成立（之后才坏）。**只能 reboot 清**（`remoteproc stop` 会整机复位，`PITFALLS #773`）。已修：unit 改 `Type=simple` + `RestartPreventExitStatus=4` + 限速移到 `[Unit]`（写在 `[Service]` 被 systemd 忽略），设备已同步（`9d7e4f64…`）；验收 `running/0/success`、`etime>180 s`、`HasAccelerometer=true`、`Accel sent by driver`。`reports/sensors-attach-flap-pdleak-20261129.md`、`PITFALLS #772`、`TASKS/NEXT.md` **T54**。
+> ③ **T49 余项收口（宿主侧）**：`layout/0004`（keypad.ui 布局菜单键 + `PosKeypad::layout-menu-requested`）+ `po/0005`（`zh_CN` 11 条全译，`Keypad`→小键盘）；父代理独立复核补丁 dry-run 全绿、产物 sha `75e2a199…`、max GLIBC 2.34；**设备已装新件**（旧件 `.bak-20261129` = `361e393b…`），`ime-single-stack.sh` C1–C9 仍全绿，生效待下次会话/OSK 重启（`pkill` 会「画得出按不动」）。`reports/osk-t49-keypad-menu-20261129.md`。
+> ④ **§7 M 系列对 mainline 现查**（`reports/upstream-m-series-recon-20261129.md`）：mainline 与 linux-next 均 `7.4.0-rc4`，**真进 mainline 的我方提交 = 0**；进维护者树+next = 3 枚/1 系列（wl2868c 在 `broonie/regulator` + linux-next，torvalds 404）；上游替我们做掉 1 件（M12 ↔ `be5e7367bceb`）。**漂移 5 条**待父代理合并进 §7（M2 两件静默 32/12 天、M3-DTS 行停在 v9 而 v10 已实发、M4 缺 camss v2 在审、M6 缺 Dmitry `Reviewed-by`、`M3-6` WCN7861 从未投且无台账行）。
+> ⑤ **台账漂移清单**（`doc-audit` 只读 lane）：P1 ×8 / P2 ×11，本轮已就地修 ②-1（T1 已发却挂「需用户点头」）/②-2（D13 三处说法 ＋ D13.md 补「上游顺序裁决」节）/②-3（N4/N5 硬件解码已解）/②-4..②-7（INDEX §0 三处自相矛盾 + TASKS/README 路由表硬数字）；余项见 `.pi/plans/2026-11-29-台账漂移清单.md`。
+> ⑥ **补记（11-28 已收口但 §0 未记账）**：D14 反向接法结项（`reports/d14-reverse-wiring-20261128.md`）· T45 phoc 0.46 交叉编上机（`reports/build-env-cross-vs-podman-20261128.md`）· T44 四件 Ubuntu 路线打通（`reports/t44-ubuntu-build-scoping-20261128.md`）· T51 apk 基础设施 1–3 步（`reports/apk-install-mvp-20261128.md`）· T40 iris colorspace v3 10:36 实发（MID `<20261128023628.24408-1-…>`）· T42 fork 生态评估（`reports/droidloom-fork-survey-20261128.md`）· T48 `#763` 由 upstream 0.1.0-52 修掉（`reports/droidloom-upgrade-52-763-20261128.md`）。
+> ⑦ **设备现态**：见 `DEVICE/README.md` §1.1 ★现态（本轮 ssh 实测更新）；本轮发生过一次整机复位（06:0x），复位后自愈。
+
 
 ---
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-11-28 23:2x CST（父代理 ssh 逐件实测：**在机 = vk197**（`boot_b` sha `6341a981…`、`/dev/fastrpc-adsp` 在、`systemctl --failed`=0、19 个 video）+ 当天 19:00–22:3x 六件收口（T43/T46/T47/T49/T50/T52/T53）已入账；G2 主路线 = droidloom，Waydroid 未初始化））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-11-29 07:0x CST（父代理 ssh 逐件实测：**在机 = vk197**（`boot_b` sha `6341a981…`、`/dev/fastrpc-adsp` 在、`systemctl --failed`=0、19 个 video）+ 当天 19:00–22:3x 六件收口（T43/T46/T47/T49/T50/T52/T53）已入账；G2 主路线 = droidloom，Waydroid 未初始化））
 
 > **★ 2026-11-28 晚轮（19:00–23:2x 收口，父代理实测核对）**：
 > ① **T52 传感器结项**：mount matrix 终值 `diag(-1,1,-1)`（三轮目视联立：竖屏由 y、横屏由 x 决定）；平放 `AccelerometerTilt` = **face-up**；`iio-sensor-proxy 3.9-3elden`（0001 claim 竞态 + 0002 ALS deadband + 0003 平滑）⇒ 背光写入 **0 次/90 s**、`ambient-enabled` 已回 true。
@@ -18,9 +27,9 @@
 > ⑦ **设备现态（本轮 ssh 实测）**：`uname` = `7.3.1-debug-vk189-suspend-g4da9a8b69fc8-dirty`，`boot_b` = **vk197**（`6341a981…`，`versions/vk-registry.tsv` 已记账），`qbootctl` `_b` 全 1；`/dev/video*` 19、`lsmod` 51、`/` 25 G/190 G、`fastrpc-adsp`+`cdsp` 均在；`Waydroid is not initialized`。⇒ `DEVICE/README.md` §1.1 旧「现态 = vk192」已按本条改写（同轮）。
 
 > **★ 2026-11-28 09:3x CST（T32 层次结论 + D13 手势放宽 + T33 gmobile 素材 + 默认 IME 回退）**：
-> ① **T32 收口**：droidloom 里「软键盘不出」在**宿主投影层**——图形 Android IME（Trime/Fossify 都复现）在 cell 内 `mInputShown=true`/`mImeWindowVis=3`、`adb screencap` 能看到键盘，但宿主 `grim` 无键盘（架构 `docs/architecture.md:419`「headless input method never shows a window」）。**`default_input_method` 已回退 `com.android.droidloom.ime/.HostInputMethod`**（宿主 phosh OSK，用户真机确认可输入）；残留 = 宿主 OSK 无中文 / 让 Trime 可见需上游特性。**T30 的验收是假绿**（`adb screencap` 判据）。`reports/trime-droidloom-keyboard-20261128.md`、`PITFALLS #753`。
+> ① **T32 收口**：droidloom 里「软键盘不出」在**宿主投影层**——图形 Android IME（Trime/Fossify 都复现）在 cell 内 `mInputShown=true`/`mImeWindowVis=3`、`adb screencap` 能看到键盘，但宿主 `grim` 无键盘（架构 `docs/architecture.md:419`「headless input method never shows a window」）。**`default_input_method` 已回退 `com.android.droidloom.ime/.HostInputMethod`**（宿主 phosh OSK，用户真机确认可输入）；~~残留 = 宿主 OSK 无中文~~ **已解决（2026-11-28 09:5x，见下 ⑤：宿主 OSK 的 RIME completer 桥接）** / 让图形 IME 可见需上游特性（droidloom #69）。**T30 的验收是假绿**（`adb screencap` 判据）。`reports/trime-droidloom-keyboard-20261128.md`、`PITFALLS #753`。
 > ② **D13 落地**：lisgd 加 `-r 45` + 按分类链绑 `DU/DLUR/LR/ULDR`（左）/`DU/UD/URDL/RL/DRUL`（右）；`tools/uinput-touch` 新增 `hold-arc`。上机验收：左弧 44.7° / 右弧 315.1° / 原死区 20.8° 均触发并关窗，中部竖划不误触，水平 90° 无回归；`deploy --check` MISS=0、`verify --offline` FAIL=0、镜像门 35 对/0 漂移。残留 = lisgd 不 `EVIOCGRAB` ⇒ Firefox 误滚动，吞事件路线待裁。`reports/d13-gesture-leniency-20261128.md`。
-> ③ **T33 素材**：gmobile 条目键 = DT compatible **`lenovo,elden`**（`lenovo,elden.json`），只能重编 `libgmobile`/上游 MR；几何 = 1904×3040、8.8" 16:10、无挖孔、原厂有硬件圆角（`vendor.display.enable_rounded_corner=1`），唯一缺值 = 圆角半径（测量协议 + 候选带 96–136 px）。草稿 JSON + 构建步骤 + 验收 5 条：`reports/gmobile-panel-entry-prep-20261128.md`。
+> ③ **T33 素材**：gmobile 条目键 = DT compatible **`lenovo,elden`**（`lenovo,elden.json`），只能重编 `libgmobile`/上游 MR；几何 = 1904×3040、8.8" 16:10、无挖孔、原厂有硬件圆角（`vendor.display.enable_rounded_corner=1`），~~唯一缺值 = 圆角半径（测量协议 + 候选带 96–136 px）~~ **作废（2026-11-28 09:5x）**：半径 = 原厂 persist dump 实测 **80 px**，`!131` 已提、本机 T34 已装（`border-radius=80`）。草稿 JSON + 构建步骤 + 验收 5 条：`reports/gmobile-panel-entry-prep-20261128.md`。
 > ④ **D10 增量**：**Dmitry Baryshkov 给 M6 DSI-PHY v3 `Reviewed-by`**（11-27T22:26+0200）；其余面零新回复（PR #31 / droidloom #48/#65 无变化）。`reports/comms-track-20261128.md` 末节。
 > ⑤ **用户裁决后追加（2026-11-28 09:5x）**：① **中文输入已闭环（自研路线）** —— 宿主 `phosh-osk-stub` 的 RIME completer 经 droidloom text-input 桥把中文 commit 进 Android，实测「关于提取」入框（`reports/trime-droidloom-keyboard-20261128.md` §4.1）；② **droidloom issue #69** 已提（图形 IME 不投影到宿主，请求文档化 + 评估支持，<https://github.com/denialwm/droidloom/issues/69>）；③ **gmobile MR !131** 已提（`lenovo,elden.json`，`corner-radii=[80,80,80,80]`，半径取自原厂 Android persist dump，<https://gitlab.gnome.org/World/Phosh/gmobile/-/merge_requests/131>）；④ **phoc #125** 已回证据帖（lisgd 不吞事件的实测边界 + phoc 内实现提议，note `2948914`）。台账 `reports/upstream-userland-20261128.md`。
 > ⑥ **本轮的未做项已登记待办**（2026-11-28 收尾）：**T34** 本机编 `libgmobile` 带条目并验收顶栏内缩（需先备 sysroot）、**T35** phoc 边缘侧滑返回上游 MR（等 #125 定形状；含「封装 + 逐级返回意图」设计目标）、**T36** D13 人手验收 3 项、**T37** 三处上游线程跟进（gmobile !131 / droidloom #69 / phoc #125）、**T38** 小红书数字键盘输入一个数字即自隐且再唤不出（已复现，待单变量分离）。
@@ -86,8 +95,7 @@
 > ⑤ **D24 第二轮（主机侧）**：上游 open **33**、fork **29**；四条缺陷只有 1 条被既有 issue 覆盖（`#48`）；**「宿主缺 `denial_text_input_panel_manager_v1`」被否证**（上游用普通 `zwp_text_input_v3`）⇒ 改 T3 判据；
 > 裁决 = **不整包跟 fork，只 cherry-pick 4 条 patch**（`patches/local/`）+ **先把 49 升到上游 51 再判 IME**（`4df8af9`）。`reports/droidloom-upstream-cluster-20261127.md`。
 > ⑥ 收尾门：`check-doctor` **FAIL=0 / WARN=3**（三条 C 类存量：源树不可核 67 行、账本登记例外、身份表降级一致）；`docs-health` **0/0/0**；
-> `check-progress-counts` **G1 36/37 · G2 10/13**；`reports-orphan-check --check` **rc=0（710/710）**；`git fsck` rc=0。
-> **2026-11-28 现态更正**：`reports-orphan-check --check` 复跑 **rc=1**（TOTAL 756–757、有指针 98.4%、**孤儿 12–13**）；缺的角度层指针与两条判据 bug 已登记 **T39**，逐篇清单 = `.pi/plans/2026-11-28-doc-drift.md` M2。
+> `check-progress-counts` **G1 36/37 · G2 10/13**；~~`reports-orphan-check --check` rc=0（710/710）~~ / ~~2026-11-28 复跑 rc=1（TOTAL 756–757、孤儿 12–13，已登记 T39）~~ ⇒ **现态（2026-11-29 复跑）= rc=0 / TOTAL 782 / 孤儿 0**（T39 已收口，判据统一进 doctor §33）；`git fsck` rc=0。
 
 > **⚠ 2026-11-27 20:1x 现态**：设备被换到内核 `7.3.1-debug-vk189-suspend-g4da9a8b69fc8-dirty`（`build/daily` 直出）后 **`/dev/fastrpc-adsp` 不存在**
 > （该 DTB 缺 adsp fastrpc 的 `qcom,non-secure-domain` = G1-34 的已知回归形态）⇒ **传感器当前不起**；`elden-sensorspd` 已改 oneshot + 有界等待，
