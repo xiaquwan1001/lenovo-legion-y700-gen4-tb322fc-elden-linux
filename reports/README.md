@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：782
+- 报告总数：784
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -23,8 +23,8 @@
 | `comm` | 12 | `comm-triage-20261127-b.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `ime` | 11 | `ime-single-stack-20261124.md` |
+| `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `mobian` | 10 | `mobian-phosh-upstream-20261125.md` |
-| `sensors` | 10 | `sensors-orientation-als-20261128.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
@@ -96,6 +96,7 @@
 | `local` | 2 | `local-cleanup-q24-q28-20261015.md` |
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
+| `osk` | 2 | `osk-t49-keypad-menu-20261129.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `repo` | 2 | `repo-slim-candidates-20261125.md` |
@@ -186,7 +187,6 @@
 | `odirect` | 1 | `odirect-sha-gate-20261120.md` |
 | `onkernel` | 1 | `onkernel-20261123-h2.md` |
 | `optional` | 1 | `optional-9-applycheck-20261113.md` |
-| `osk` | 1 | `osk-stub-keypad-return-20261128.md` |
 | `outlook` | 1 | `outlook-mail-tooling-20261128.md` |
 | `p1` | 1 | `p1-upstream-dsi-20261013.md` |
 | `p2b` | 1 | `p2b-retest-20261014.md` |
@@ -602,6 +602,20 @@
 - `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
 - `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
 
+## `sensors`（11）
+
+- `sensors-attach-flap-pdleak-20261129.md` — 传感器链 33 小时静默死亡：`elden-sensorspd` 每 190 s 杀一次 → DSP PD 泄漏 → ENOSPC（2026-11-29 父代理现场）
+- `sensors-orientation-als-20261128.md` — 传感器姿态（ACCEL_MOUNT_MATRIX）/ ALS 迟滞 / 代理 claim 竞态 — 2026-11-28（lane S2，接续中断的上轮）
+- `sensors-t52-deploy-20261128.md` — T52 上机部署记录：iio-sensor-proxy 补丁 + ACCEL_MOUNT_MATRIX 改值（2026-11-28）
+- `sensors-692-attach-crash-serial-20261127.md` — `#692` 上机两发（2026-11-27）+ **串口第一次抓到崩溃现场**：Linux 看到了 ADSP fatal error 并进入 SSR recovery，随后 ms 级整机复位
+- `sensors-692-file-root-20261127.md` — `#692` 又推进两层：`-R` 文件树布局对上了，但**给 DSP 的 sensor config/registry 全是 0 字节占位**（+ 一条会毁掉二进制的采集坑）
+- `sensors-692-real-configs-20261127.md` — `#692` 突破：换上**真 vendor sensor 配置**后，`-s` 不再复位整机（ADSP 存活）
+- `sensors-adsp-pd-pdr-20261127.md` — 传感器 #692 后续① 收口：「补齐 ADSP 的 PD 依赖」不是主线缺口（lane 报告 + 父代理上机复核）
+- `sensors-ssc-persistent-20261127.md` — 传感器"开机自动恢复"落地 + 一个已知堆损坏（`free(): invalid next size`）
+- `sensors-ssc-restored-20261127.md` — ★ 传感器回来了：主线 Linux 上 SSC 三属性全 true + `ssccli` 出真值（2026-11-27 收口）
+- `sensors-692-backport-test-20261126.md` — 工单 S2 — fastrpc SENSORS_PD 回移试验核（传感器 #692 根因假设检验）· 2026-11-26
+- `sensors-hexagonrpcd-20261126.md` — 工单 S：`hexagonrpcd -s` 开机即硬崩的根因分析与落地路线（2026-11-26）
+
 ## `mobian`（10）
 
 - `mobian-phosh-upstream-20261125.md` — Mobian/phosh 上游化进度 + 通信增量复扫（D10）— 2026-11-25
@@ -614,19 +628,6 @@
 - `mobian-daily-pkgs-20261107.md` — Debian sid + Phosh 日用必备包清单调研（2026-11-07）
 - `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
 - `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
-
-## `sensors`（10）
-
-- `sensors-orientation-als-20261128.md` — 传感器姿态（ACCEL_MOUNT_MATRIX）/ ALS 迟滞 / 代理 claim 竞态 — 2026-11-28（lane S2，接续中断的上轮）
-- `sensors-t52-deploy-20261128.md` — T52 上机部署记录：iio-sensor-proxy 补丁 + ACCEL_MOUNT_MATRIX 改值（2026-11-28）
-- `sensors-692-attach-crash-serial-20261127.md` — `#692` 上机两发（2026-11-27）+ **串口第一次抓到崩溃现场**：Linux 看到了 ADSP fatal error 并进入 SSR recovery，随后 ms 级整机复位
-- `sensors-692-file-root-20261127.md` — `#692` 又推进两层：`-R` 文件树布局对上了，但**给 DSP 的 sensor config/registry 全是 0 字节占位**（+ 一条会毁掉二进制的采集坑）
-- `sensors-692-real-configs-20261127.md` — `#692` 突破：换上**真 vendor sensor 配置**后，`-s` 不再复位整机（ADSP 存活）
-- `sensors-adsp-pd-pdr-20261127.md` — 传感器 #692 后续① 收口：「补齐 ADSP 的 PD 依赖」不是主线缺口（lane 报告 + 父代理上机复核）
-- `sensors-ssc-persistent-20261127.md` — 传感器"开机自动恢复"落地 + 一个已知堆损坏（`free(): invalid next size`）
-- `sensors-ssc-restored-20261127.md` — ★ 传感器回来了：主线 Linux 上 SSC 三属性全 true + `ssccli` 出真值（2026-11-27 收口）
-- `sensors-692-backport-test-20261126.md` — 工单 S2 — fastrpc SENSORS_PD 回移试验核（传感器 #692 根因假设检验）· 2026-11-26
-- `sensors-hexagonrpcd-20261126.md` — 工单 S：`hexagonrpcd -s` 开机即硬崩的根因分析与落地路线（2026-11-26）
 
 ## `b5`（9）
 
@@ -1124,6 +1125,11 @@
 - `modular-driver-audit-20261026.md` — modular-driver-audit — 7.3 日常线（build/vk151）驱动模块化第二层审计
 - `modular-mobian-transition-20261026.md` — 驱动模块化 × Alpine→Mobian 迁移：交界面核对与落点改判（2026-10-26 续）
 
+## `osk`（2）
+
+- `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
+- `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
+
 ## `pstore`（2）
 
 - `pstore-ram-initrd-guard-20261116.md` — pstore/ram 拒绝与 initrd 重叠的 zone —— 落地与门禁（2026-11-16）
@@ -1496,10 +1502,6 @@
 ## `optional`（1）
 
 - `optional-9-applycheck-20261113.md` — 可选 9 条逐枚 `git apply --check`（B11，2026-11-13）
-
-## `osk`（1）
-
-- `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
 
 ## `outlook`（1）
 

@@ -1,20 +1,35 @@
 [Unit]
 Description=hexagonrpcd (patched: flat -R tree + write overlay) for elden SSC sensors
 After=local-fs.target
+# Bounded flap protection only: an attach that fails for a *transient* reason may
+# be retried a few times, then the unit goes visibly failed instead of looping.
 StartLimitIntervalSec=300
 StartLimitBurst=3
 
 [Service]
 # The FastRPC node only exists when the running kernel's DTB has the ADSP
 # fastrpc non-secure-domain node (see PITFALLS #741 / TASKS G1-34).  Never
-# enter a restart loop when it is missing: wait a bounded time, then finish
-# successfully without attaching (a later boot with a fixed kernel will do it).
-Type=oneshot
-RemainAfterExit=yes
+# enter a restart loop when it is missing: the helper waits a bounded 90 s, then
+# exits 0 without attaching (a later boot with a fixed kernel will do it).
+#
+# IMPORTANT (PITFALLS #772, 2026-11-29): hexagonrpcd is a **long-lived server**,
+# not a one-shot attach.  It stays up after the attach handshake to serve the
+# DSP's HexagonFS requests.  The old `Type=oneshot` + `TimeoutStartSec=180` killed
+# a *healthy* daemon every ~190 s; each kill left the DSP-side PD allocated (the
+# kernel cannot tear it down), so 533 kill/restart cycles on 2026-11-27..29
+# exhausted the ADSP PD slots and every later attach returned ENOSPC(28) — the
+# sensors were dead ~33 h and only a reboot cleared it.  Hence Type=simple:
+# startup "completion" never kills the server.
+Type=simple
+TimeoutStartSec=120
+TimeoutStopSec=15
 ExecStart=/usr/local/sbin/elden-sensorspd-start
-TimeoutStartSec=180
+# ENOSPC(28) = DSP PD slots exhausted (PITFALLS #772): retrying is useless and
+# leaks one more PD each time, so it must not restart.  Everything else gets the
+# bounded number of retries configured above.  Manual recovery after ENOSPC:
+# reboot (a remoteproc `stop` resets the whole tablet too, see the report).
 Restart=on-failure
-RestartPreventExitStatus=1
+RestartPreventExitStatus=4
 RestartSec=10
 User=fastrpc
 Group=fastrpc

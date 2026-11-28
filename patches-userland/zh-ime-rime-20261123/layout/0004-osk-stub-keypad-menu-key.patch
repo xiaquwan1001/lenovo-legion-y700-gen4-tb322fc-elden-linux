@@ -1,0 +1,144 @@
+--- a/src/ui/keypad.ui
++++ b/src/ui/keypad.ui
+@@ -262,6 +262,31 @@
+             <property name="top-attach">3</property>
+           </packing>
+         </child>
++        <child>
++          <object class="GtkButton" id="btn_layout_menu">
++            <property name="visible">1</property>
++            <property name="focus-on-click">0</property>
++            <property name="relief">none</property>
++            <property name="tooltip-text" translatable="yes">Keyboard Layout</property>
++            <signal name="clicked" handler="on_layout_menu_clicked" object="PosKeypad" swapped="yes"/>
++            <style>
++              <class name="sys"/>
++            </style>
++            <child>
++              <object class="GtkImage" id="image_layout_menu">
++                <property name="visible">1</property>
++                <property name="pixel-size">16</property>
++                <property name="margin">3</property>
++                <property name="icon-name">layout-menu-symbolic</property>
++              </object>
++            </child>
++          </object>
++          <packing>
++            <property name="left-attach">0</property>
++            <property name="top-attach">4</property>
++            <property name="width">4</property>
++          </packing>
++        </child>
+       </object>
+     </child>
+   </template>
+--- a/src/ui/input-surface.ui
++++ b/src/ui/input-surface.ui
+@@ -58,6 +58,7 @@
+                     <property name="visible">1</property>
+                     <signal name="done" handler="on_keypad_done" object="PosInputSurface" swapped="yes"/>
+                     <signal name="key" handler="on_osk_key_symbol" object="PosInputSurface" swapped="yes"/>
++                    <signal name="layout-menu-requested" handler="on_keypad_layout_menu_requested" object="PosInputSurface" swapped="yes"/>
+                   </object>
+                 </child>
+               </object>
+--- a/src/pos-keypad.c
++++ b/src/pos-keypad.c
+@@ -34,6 +34,7 @@
+ enum {
+   KEY,
+   DONE,
++  LAYOUT_MENU_REQUESTED,
+   LAST_SIGNAL
+ };
+ static int signals[LAST_SIGNAL];
+@@ -63,6 +64,13 @@
+ 
+ 
+ static void
++on_layout_menu_clicked (PosKeypad *self)
++{
++  g_signal_emit (self, signals[LAYOUT_MENU_REQUESTED], 0);
++}
++
++
++static void
+ symbol_clicked (PosKeypad *self, const char *key)
+ {
+   g_signal_emit (self, signals[KEY], 0, key);
+@@ -284,6 +292,19 @@
+                   G_SIGNAL_RUN_LAST,
+                   0, NULL, NULL, NULL,
+                   G_TYPE_NONE, 0);
++  /**
++   * PosKeypad::layout-menu-requested:
++   *
++   * The user asked for the layout menu to be shown. The keypad itself does not
++   * know about the available layouts, so the embedder is expected to pop up its
++   * layout menu.
++   */
++  signals[LAYOUT_MENU_REQUESTED] =
++    g_signal_new ("layout-menu-requested",
++                  G_OBJECT_CLASS_TYPE (object_class),
++                  G_SIGNAL_RUN_LAST,
++                  0, NULL, NULL, NULL,
++                  G_TYPE_NONE, 0);
+ 
+   g_type_ensure (POS_TYPE_KEYPAD_BUTTON);
+ 
+@@ -300,6 +321,7 @@
+   gtk_widget_class_bind_template_callback (widget_class, on_done_clicked);
+   gtk_widget_class_bind_template_callback (widget_class, on_enter_clicked);
+   gtk_widget_class_bind_template_callback (widget_class, on_hash_clicked);
++  gtk_widget_class_bind_template_callback (widget_class, on_layout_menu_clicked);
+   gtk_widget_class_bind_template_callback (widget_class, on_zero_long_pressed);
+ 
+   gtk_widget_class_set_css_name (widget_class, "pos-keypad");
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -665,6 +665,37 @@
+ }
+ 
+ 
++static void
++on_keypad_layout_menu_requested (PosInputSurface *self, PosKeypad *keypad)
++{
++  GActionGroup *group;
++  GtkAllocation alloc;
++
++  g_return_if_fail (POS_IS_INPUT_SURFACE (self));
++  g_return_if_fail (POS_IS_KEYPAD (keypad));
++
++  /* Upstream's keypad has no layout menu key; the one we add in keypad.ui asks
++   * us to show the same layout menu the OSK layouts use, so layouts (including
++   * the keypad itself for numeric purposes) are reachable from the keypad too.
++   */
++  pos_input_surface_submit_current_preedit (self);
++
++  group = gtk_widget_get_action_group (GTK_WIDGET (self), "win");
++  if (group == NULL) {
++    g_warning ("No 'win' action group, cannot show layout menu");
++    return;
++  }
++
++  /* The popover is set relative to the keypad, so point at the middle of its
++   * bottom edge (i.e. at the layout menu key we added). */
++  gtk_widget_get_allocation (GTK_WIDGET (keypad), &alloc);
++  g_action_group_activate_action (group, "menu",
++                                  g_variant_new ("(ii)",
++                                                 alloc.width / 2,
++                                                 MAX (alloc.height - 1, 0)));
++}
++
++
+ /* menu button */
+ 
+ 
+@@ -1593,6 +1624,7 @@
+ 
+   gtk_widget_class_bind_template_callback (widget_class, on_keypad_symbol_pressed);
+   gtk_widget_class_bind_template_callback (widget_class, on_keypad_done);
++  gtk_widget_class_bind_template_callback (widget_class, on_keypad_layout_menu_requested);
+ 
+   gtk_widget_class_bind_template_callback (widget_class, on_latched_modifiers_changed);
+   gtk_widget_class_bind_template_callback (widget_class, on_num_shortcuts_changed);

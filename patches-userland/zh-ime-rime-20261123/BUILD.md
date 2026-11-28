@@ -15,7 +15,8 @@
 | 4 | `haptic/0001-osk-stub-keypress-haptic-hook.patch` | 每键 `ffrumble`（`ELDEN_OSK_HAPTIC_DEV` 未设 = 上游行为） |
 | 5 | `layout/0002-osk-stub-terminal-arrows.patch` | terminal 布局方向键 + Home/End |
 | 6 | `layout/0003-osk-stub-keypad-menu-return.patch` | 数字键盘「ABC」切到字母后**回不到数字面板**（T49）：布局菜单在数字用途下多一项 **Keypad**，`select-layout "keypad"` 把 deck 切回 `self->keypad`；顺带修 `menu_activated` 在可见 child 不是 `PosOskWidget` 时的类型误用。见 `reports/osk-stub-keypad-return-20261128.md` |
-
+| 7 | `layout/0004-osk-stub-keypad-menu-key.patch` | 数字键盘**自带布局菜单键**（T49 余项 ③）：`keypad.ui` 多一行图标键（`layout-menu-symbolic`，跨 4 列），`PosKeypad::layout-menu-requested` → `PosInputSurface` 在 keypad 坐标 `(w/2, h-1)` 激活 `win.menu`；不改动任何既有键的 `attach` 与 `pos-keypad.c` 按键映射。见 `reports/osk-t49-keypad-menu-20261129.md` |
+| 8 | `po/0005-osk-stub-zh-CN-translation.patch` | 新增 `po/zh_CN.po`（11 条全译，`Keypad`→**小键盘**、`Keyboard Layout`→**键盘布局**）+ `po/LINGUAS` 加 `zh_CN` + `po/POTFILES.in` 补 `src/ui/keypad.ui`（否则 tooltip 不抽取）。**与其它补丁无先后依赖**，可单独丢弃 |
 `0004`/`0003` 都能 `git apply`/`patch -p1`；`haptic`/`layout` 若报
 `Reversed (or previously applied)` = 树里已有，**不是失败**（用 `--dry-run` 先看）。
 
@@ -27,7 +28,8 @@ SRC=/tmp/osks/phosh-osk-stub-0.46.0           # 上游 0.46.0 原树
 W=/tmp/osk-src; B=/tmp/osk-build
 rm -rf "$W" "$B"; cp -a "$SRC" "$W"; cd "$W"
 for p in $P/rime/0003-*.patch $P/rime/0004-*.patch $P/rime/0005-*.patch \
-         $P/haptic/0001-*.patch $P/layout/0002-*.patch $P/layout/0003-*.patch; do
+         $P/haptic/0001-*.patch $P/layout/0002-*.patch $P/layout/0003-*.patch \
+         $P/layout/0004-*.patch $P/po/0005-*.patch; do
   patch -p1 -N < "$p" || echo "!! 检查 $p（Reversed = 已打过）"
 done
 export PKG_CONFIG_LIBDIR=/tmp/trixie-sysroot/root/usr/lib/aarch64-linux-gnu/pkgconfig:/tmp/trixie-sysroot/root/usr/share/pkgconfig
