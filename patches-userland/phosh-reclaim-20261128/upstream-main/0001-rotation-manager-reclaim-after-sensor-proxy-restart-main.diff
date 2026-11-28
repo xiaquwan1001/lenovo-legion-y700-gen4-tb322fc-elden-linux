@@ -1,0 +1,239 @@
+--- a/src/rotation-manager.c
++++ b/src/rotation-manager.c
+@@ -53,6 +53,12 @@
+   PhoshMonitorTransform    prelock_transform;
+   gboolean                 blanked;
+ 
++  /* Watch for iio-sensor-proxy coming and going on the system bus */
++  gboolean                 sensor_proxy_owner_seen;
++  guint                    sensor_proxy_watch_id;
++  guint                    claim_retry_id;
++  guint                    claim_retry_left;
++
+   GSettings               *settings;
+   gboolean                 orientation_locked;
+ 
+@@ -384,6 +390,174 @@
+ }
+ 
+ 
++#define IIO_SENSOR_PROXY_DBUS_NAME "net.hadess.SensorProxy"
++/*seconds to wait between claim retries after the proxy reappeared*/
++#define CLAIM_RETRY_INTERVAL_SEC 1
++#define CLAIM_RETRY_COUNT 5
++
++static void
++cancel_claim_retry (PhoshRotationManager *self)
++{
++  g_clear_handle_id (&self->claim_retry_id, g_source_remove);
++  self->claim_retry_left = 0;
++}
++
++
++/**
++ * get_has_accelerometer_direct:
++ * @self: The #PhoshRotationManager
++ *
++ * Read HasAccelerometer from the sensor proxy bypassing the #GDBusProxy
++ * property cache: when the name owner changes, GDBusProxy drops its cached
++ * properties and only repopulates them from the next PropertiesChanged
++ * signal.  #iio-sensor-proxy doesn't resend HasAccelerometer unless the
++ * sensor set changes, so the cached value stays unset and the generated
++ * getter returns %FALSE for the rest of the session.
++ *
++ * Returns: %TRUE if the proxy reports an accelerometer
++ */
++static gboolean
++get_has_accelerometer_direct (PhoshRotationManager *self)
++{
++  g_autoptr (GVariant) ret = NULL;
++  g_autoptr (GError) err = NULL;
++  GVariant *value;
++  gboolean has_accel;
++
++  if (!self->sensor_proxy_manager)
++    return FALSE;
++
++  ret = g_dbus_proxy_call_sync (G_DBUS_PROXY (self->sensor_proxy_manager),
++                                "org.freedesktop.DBus.Properties.Get",
++                                g_variant_new ("(ss)",
++                                               "net.hadess.SensorProxy",
++                                               "HasAccelerometer"),
++                                G_DBUS_CALL_FLAGS_NONE,
++                                1000, NULL, &err);
++  if (!ret) {
++    g_debug ("Failed to read HasAccelerometer: %s", err->message);
++    return FALSE;
++  }
++
++  g_variant_get (ret, "(v)", &value);
++  has_accel = g_variant_get_boolean (value);
++  g_variant_unref (value);
++  g_debug ("Read HasAccelerometer: %s", has_accel ? "yes" : "no");
++  return has_accel;
++}
++
++
++/**
++ * on_claim_retry:
++ * @data: The #PhoshRotationManager
++ *
++ * Re-evaluate whether the accelerometer should be claimed.  Used after the
++ * sensor proxy reappeared on the bus: a freshly started #iio-sensor-proxy only
++ * exports its properties once it finished discovering the sensors, so right
++ * after the name owner showed up HasAccelerometer can still be unset.
++ *
++ * Returns: %G_SOURCE_REMOVE once the claim succeeded or the retries are used up
++ */
++static gboolean
++on_claim_retry (gpointer data)
++{
++  PhoshRotationManager *self = data;
++
++  g_return_val_if_fail (PHOSH_IS_ROTATION_MANAGER (self), G_SOURCE_REMOVE);
++
++  if (!self->sensor_proxy_manager || self->claim_retry_left == 0) {
++    self->claim_retry_id = 0;
++    return G_SOURCE_REMOVE;
++  }
++
++  self->claim_retry_left--;
++
++  if (get_has_accelerometer_direct (self)) {
++    /* The cached properties are stale (see get_has_accelerometer_direct()), so
++     * don't rely on set_mode()'s has-accelerometer check here. */
++    if (self->mode != PHOSH_ROTATION_MANAGER_MODE_SENSOR) {
++      self->mode = PHOSH_ROTATION_MANAGER_MODE_SENSOR;
++      g_object_notify_by_pspec (G_OBJECT (self), props[PROP_MODE]);
++    }
++    claim_or_release_accelerometer (self);
++  }
++
++  g_debug ("Claim retry: mode: %d, claimed: %d", self->mode, self->claimed);
++
++  if (self->claimed || self->claim_retry_left == 0) {
++    self->claim_retry_id = 0;
++    return G_SOURCE_REMOVE;
++  }
++
++  return G_SOURCE_CONTINUE;
++}
++
++
++static void
++schedule_claim_retry (PhoshRotationManager *self)
++{
++  if (self->claim_retry_id)
++    return;
++
++  self->claim_retry_left = CLAIM_RETRY_COUNT;
++  self->claim_retry_id = g_timeout_add_seconds (CLAIM_RETRY_INTERVAL_SEC,
++                                                on_claim_retry,
++                                                self);
++}
++
++
++/**
++ * on_sensor_proxy_name_appeared:
++ *
++ * The sensor proxy (re)appeared on the system bus.  #iio-sensor-proxy can be
++ * restarted (e.g. by package upgrades or after configuration changes).  When
++ * that happens the property values we watch (HasAccelerometer,
++ * AccelerometerOrientation) can stay the same, so the notify handlers might
++ * never fire and the accelerometer wouldn't be claimed again although the
++ * claim died with the old proxy instance.
++ */
++static void
++on_sensor_proxy_name_appeared (GDBusConnection *connection,
++                               const gchar     *name,
++                               const gchar     *name_owner,
++                               gpointer         data)
++{
++  PhoshRotationManager *self = data;
++
++  g_return_if_fail (PHOSH_IS_ROTATION_MANAGER (self));
++
++  g_debug ("Sensor proxy %s appeared (owner: %s)", name, name_owner);
++
++  if (!self->sensor_proxy_owner_seen) {
++    /* Initial owner; constructed() already ran the claim logic. */
++    self->sensor_proxy_owner_seen = TRUE;
++    return;
++  }
++
++  /* A claim we made against the previous proxy instance is gone with that
++   * instance, so don't try to release it - just re-claim. */
++  self->claimed = FALSE;
++  schedule_claim_retry (self);
++}
++
++
++static void
++on_sensor_proxy_name_vanished (GDBusConnection *connection,
++                               const gchar     *name,
++                               gpointer         data)
++{
++  PhoshRotationManager *self = data;
++
++  g_return_if_fail (PHOSH_IS_ROTATION_MANAGER (self));
++
++  g_debug ("Sensor proxy %s vanished", name);
++
++  /* The claim died with the proxy instance, don't try to release it. */
++  self->claimed = FALSE;
++  cancel_claim_retry (self);
++}
++
++
+ static void
+ on_monitor_configured (PhoshRotationManager   *self,
+                        PhoshMonitor           *monitor)
+@@ -506,6 +680,16 @@
+                             "notify::has-accelerometer",
+                             (GCallback) on_has_accelerometer_changed,
+                             self);
++
++  /* The proxy can be restarted underneath us; its property values need not
++   * change then, so watch the bus name to re-claim the sensor afterwards. */
++  self->sensor_proxy_watch_id = g_bus_watch_name (G_BUS_TYPE_SYSTEM,
++                                                  IIO_SENSOR_PROXY_DBUS_NAME,
++                                                  G_BUS_NAME_WATCHER_FLAGS_NONE,
++                                                  on_sensor_proxy_name_appeared,
++                                                  on_sensor_proxy_name_vanished,
++                                                  self,
++                                                  NULL);
+   on_has_accelerometer_changed (self, NULL, self->sensor_proxy_manager);
+ }
+ 
+@@ -515,6 +699,13 @@
+ {
+   PhoshRotationManager *self = PHOSH_ROTATION_MANAGER (object);
+ 
++  cancel_claim_retry (self);
++
++  if (self->sensor_proxy_watch_id) {
++    g_bus_unwatch_name (self->sensor_proxy_watch_id);
++    self->sensor_proxy_watch_id = 0;
++  }
++
+   g_cancellable_cancel (self->cancel);
+   g_clear_object (&self->cancel);
+ 
+@@ -637,11 +828,12 @@
+   self->orientation_locked = locked;
+   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ORIENTATION_LOCKED]);
+ 
+-  /* We don't need accel if orientation locked and vice versa */
+-  if (self->claimed == self->orientation_locked)
+-    claim_or_release_accelerometer (self);
+-  else
+-    match_orientation (self);
++  /* We don't need accel if orientation locked and vice versa.  Don't derive
++   * that from `self->claimed` - it can be stale (e.g. after the sensor proxy
++   * restarted), so always let claim_or_release_accelerometer() decide and
++   * re-apply the sensor orientation when we (still) have the sensor. */
++  claim_or_release_accelerometer (self);
++  match_orientation (self);
+ }
+ 
+ gboolean

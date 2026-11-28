@@ -121,8 +121,7 @@
      `ClaimAccelerometer`」的单元测试；
   2. commit message 里把「代理重启导致 claim 丢失」的复现写清（`systemctl restart iio-sensor-proxy`），
      并加 `Fixes:`/issue 链接（若先开 issue）。
-- 注意：本补丁基于 0.46 语境；`main` 上 `claim_or_release_accelerometer()` 语义一致，
-  但**未在 `main` 编译验证**（本轮只编 0.46）。MR 前应在 `main` 上 rebase 并跑一次 `ninja -C build`。
+- ~~未在 `main` 编译验证~~ → **已在 `main` 端口并全量编译通过**（2026-11-28 23:0x，见 §12）。
 
 ## 7. 未做 / 风险
 
@@ -262,3 +261,36 @@ phosh 侧日志（`G_MESSAGES_DEBUG=phosh-rotation-manager`）：
   `PhoshSensorProxyManager`**（4 个消费者重新注入），代价是改 shell 生命周期，未做。
 - 同步 `Properties.Get`（timeout 1 s）在 timeout 回调里；上游 review 可能要求改异步，属风格问题。
 - 上游 MR 仍未提（§6 清单照旧）；提之前需在 `main` rebase + 补回归测试。
+
+## 12. 上游 `main` 端口 + 全量编译（2026-11-28 23:0x）
+
+**结论**：补丁已端口到上游 `main`（`726bf75`，GLib ≥ 2.80 的 0.59.0 开发线）并在**完整树**上编译通过（714 步，`-j6`）。
+产物 `_build/src/phosh` sha256 `8b1d7efc…d028`，含三个新标记串（`appeared (owner`/`Read HasAccelerometer`/`Claim retry`），
+`GLIBC_2.39`（设备 2.41，可跑，但**本轮没在设备上跑 `main` 件** —— 版本跨太大，只做编译验证）。
+
+| 步骤 | 结果 |
+|---|---|
+| 取源 | `glab api …/repository/archive.tar.gz?sha=main` ⇒ `phosh-main-726bf753…`（1 671 685 B），`rotation-manager.c` 761 行 |
+| 0001（0.46 语境）能否套 | `patch --fuzz=3` 大部分 hunk 可套但 **handler 位置/上下文已变**（Hunk #2/#3 FAILED）⇒ 不可直接复用 |
+| 端口方式 | 用 0.46 **终版**（0002 的内容）作为文本源，按 `main` 的 `constructed()`/`dispose()`/struct 上下文重贴 5 处（struct 字段、watch+retry 块、bus watch 注册、unwatch+取消重试、`set_orientation_locked()` 保持原样） |
+| 端口产物 | `patches-userland/phosh-reclaim-20261128/upstream-main/0001-rotation-manager-reclaim-after-sensor-proxy-restart-main.diff`（239 行，+198/−?），`patch -p1` 对 tarball **dry-run 通过** |
+| 依赖门槛 | `main` 要 `dconf ≥ 0.49`（trixie 只有 0.40）、`libqrcodegen-dev`（trixie 有 1.8.0）⇒ 在 sysroot 副本里把 `dconf.pc` `Version` 写成 0.49（**仅编译验证用**，API 未变）并补 `libqrcodegen-dev` 闭包 5 个 deb |
+| 另一个已登记的坑复现 | `PKG_CONFIG_SYSROOT_DIR` 会把 `.pc` 的工具变量前缀化 ⇒ `glib-compile-resources`/`glib-compile-schemas` 变成 sysroot 里的 arm64 件（`qemu-aarch64: Could not open /lib/ld-linux-aarch64.so.1`），解法同 `BUILD.md` §3：把宿主的这两个工具覆盖进 sysroot `/usr/bin`（**注意**：后续再用 `add-debs.sh` 解包会把覆盖冲掉，需重做） |
+| 编译 | `meson setup _build --cross-file … -Dphoc_tests=disabled -Dman=false -Dtests=false -Dgtk_doc=false -Dintrospection=false -Dbindings-lib=false` + `ninja -C _build -j6` ⇒ **714/714 步 rc=0**（含 `subprojects/libcall-ui`、`gvc` 两个 subproject） |
+
+**仍未做（MR 前）**：① 回归测试（`tests/` 里 `PhoshSensorProxyManager` 注入点是现成的，需写「切 name owner ⇒ 期望一次 claim」）；
+② 在 `main` 上真机跑一次（0.59 与设备 phoc/phosh 0.46 差一代，风险不在补丁而在栈）；③ 开 issue / 提 MR 本身（通道 `glab api --hostname gitlab.gnome.org` 已验证可读可写）。
+
+**可重放（端口 + 编译）**：
+
+```sh
+cd /tmp && mkdir pmsrc && cd pmsrc && glab api --hostname gitlab.gnome.org \
+  'projects/World%2FPhosh%2Fphosh/repository/archive.tar.gz?sha=main' > main.tar.gz && tar xzf main.tar.gz
+cd phosh-main-*/ && patch -p1 < ~/y700-elden/patches-userland/phosh-reclaim-20261128/upstream-main/0001-*.diff
+# sysroot：/tmp/mainsys = 0.46 那轮的 sysroot 副本 + libdconf-dev + libqrcodegen-dev 闭包；dconf.pc Version 改 0.49.0；
+#         宿主 glib-compile-resources / glib-compile-schemas 覆盖进 /tmp/mainsys/usr/bin
+meson setup _build --cross-file /tmp/cross-main.ini --buildtype=release \
+  -Dphoc_tests=disabled -Dman=false -Dtests=false -Dgtk_doc=false -Dintrospection=false -Dbindings-lib=false
+ninja -C _build -j6      # 714 步
+strings _build/src/phosh | grep -c 'appeared (owner'   # 1
+```

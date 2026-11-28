@@ -111,3 +111,34 @@ max `GLIBC_2.38`（设备 glibc 2.41）；`.deb` 内 `/usr/libexec/phosh` 含只
 见 `scripts/deploy-phosh-reclaim.sh`（`--check` 只读 / `CONFIRM=yes --apply` / `--rollback`）。
 上机口径（2026-11-28 21:0x）：`--check` → `CONFIRM=yes --apply` → `systemctl restart greetd`（一次）→
 重启代理验判据，结果 = `reports/phosh-reclaim-patch-20261128.md` §11（PASS）。
+
+## 7. 上游 `main` 端口（2026-11-28 实测，编译通过）
+
+产物：`upstream-main/0001-rotation-manager-reclaim-after-sensor-proxy-restart-main.diff`（对着上游 `main` 树，
+`patch -p1` 直接可用；对 `0.46` 的 0002 **不能**直接套 `main`，handler 位置/上下文都变了）。
+
+```sh
+cd /tmp && mkdir pmsrc && cd pmsrc && glab api --hostname gitlab.gnome.org \
+  'projects/World%2FPhosh%2Fphosh/repository/archive.tar.gz?sha=main' > main.tar.gz && tar xzf main.tar.gz
+cd phosh-main-*/ && patch -p1 < ~/y700-elden/patches-userland/phosh-reclaim-20261128/upstream-main/0001-*.diff
+```
+
+两处与 0.46 不同的**环境**门槛（都在 sysroot 副本里解决，不改仓库 sysroot）：
+
+1. `main` 要求 `dconf ≥ 0.49`，trixie 只有 0.40 ⇒ 编译验证时把 sysroot 副本的 `dconf.pc` `Version` 改成 `0.49.0`
+   （头文件/符号未变，仅骗过 meson）；真发布要在 sid/trixie-backports 上编。
+2. 缺 `libqrcodegen-dev`（wifi-hotspot 插件要）⇒ 用 `add-debs.sh libqrcodegen-dev` 补（5 个 deb 闭包）。
+3. 老坑复现：`PKG_CONFIG_SYSROOT_DIR` 前缀化工具变量 ⇒ `glib-compile-resources`/`glib-compile-schemas`
+   变成 arm64 件（`qemu-aarch64: Could not open '/lib/ld-linux-aarch64.so.1'`）。
+   解法同 §3 第 1 条，**注意 `add-debs.sh` 再解包会把它冲掉**，编之前确认 `file sysroot/usr/bin/glib-compile-resources` 是 x86-64。
+
+编译（实测 714 步 rc=0）：
+
+```sh
+meson setup _build --cross-file /tmp/cross-main.ini --buildtype=release \
+  -Dphoc_tests=disabled -Dman=false -Dtests=false -Dgtk_doc=false -Dintrospection=false -Dbindings-lib=false
+ninja -C _build -j6
+strings _build/src/phosh | grep -c 'appeared (owner'      # 1
+```
+
+**未做**：回归测试（`tests/` 有 `PhoshSensorProxyManager` 注入点）、真机跑 `main` 件、开 issue / 提 MR。
