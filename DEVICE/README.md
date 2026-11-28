@@ -33,7 +33,11 @@
 ### 1.1 内核与软件基线
 
 > **注（2026-11-20 批二，A4 判「三代口径叠写」）**：本节按时间**倒序**叠写，★/★★/★★★ 只是不同年代的标记层；**现态 = 日期最新的最顶条目**，其下所有旧条目（含旧「现态」字样）均为历史沿革，读现态不需要往下看。冲突时按 `INDEX.md` §2 时间序裁决。
-- ★**现态（2026-11-20 23:10 更新，压过下面全部；在机 vk192）= b 槽主启 Linux（开关机可重复验证）+ PC 声音默认转发到平板**：
+- ★**现态（2026-11-28 23:2x 父代理 ssh 实测更新，压过下面全部；在机 vk197）**：`boot_b` = `6341a981…`（= `out/boot-elden-vk197.img` 经 `flash-b.sh` 签名件，`versions/vk-registry.tsv` vk197 行已记账），`qbootctl` = `_b` Active/Successful/Bootable 全 1；
+  内核 `7.3.1-debug-vk189-suspend-g4da9a8b69fc8-dirty`（= vk195/vk196/vk197 同一 Image，DT 为 vk197 版）；**ADSP fastrpc 已在**（`/dev/fastrpc-adsp` + `fastrpc-cdsp`，vk197 的 DT `non-secure-domain` 生效）、传感器三属性 true（`HasAccelerometer`=true / `AccelerometerOrientation`="normal"）；
+  `/` = `/dev/sda17` 190 G / 25 G 已用（14%）/ `systemctl --failed` = **0 units**；`/dev/video*` **19** 个（iris 板级已开）；`iio-sensor-proxy 3.9-3elden`、phosh `9c01c259…`(+elden3)、phoc `5a68963c…`、phosh-osk-stub `361e393b…`、droidloomd `de0f1dca…` 五件 sha 与各自报告一致（2026-11-28 T45/T49/T50/T53 收口件）。
+  **注意**：本节以下「在机 vk192」等条目 = 历史时点（2026-11-20 及更早），不再是现态；`Waydroid` 现态 = **未初始化**（`waydroid status` = not initialized，G2 主路线已改 droidloom）。
+- **历史（2026-11-20 23:10 时为现态；在机 vk192）= b 槽主启 Linux（开关机可重复验证）+ PC 声音默认转发到平板**：
   `qbootctl` = `_b` **Active/Successful/Bootable 全 1**（`qbootctl.service` enabled ⇒ 每发自动 mark-successful，
   不再抽 retry）；内核 `7.3.1-debug-vk189-suspend-00005-g4bdf1711b5c0`；`/` = `/dev/sda17` 190 G / **1260 包** / Mesa **26.1.6**；
   三进程 `greetd+phoc+phosh(+osk)`；`wlan0` 出网 + `usb0` 192.168.7.1 SSH；六件 mask 在位、`systemctl --failed` 空；**三次冷起均 ~25 s 直进 Linux**。

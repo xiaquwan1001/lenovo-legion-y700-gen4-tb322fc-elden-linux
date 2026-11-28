@@ -6,7 +6,16 @@
 
 ---
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-11-28（19:0x CST：**G2 主路线已改判 = droidloom，Waydroid 降冷备（用户裁决）**；phosh 三封维护者回复已处置 + 协议层邮件已发；apk 基础设施可行性出 T51；设备侧 Waydroid 实测**未初始化**））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-11-28 23:2x CST（父代理 ssh 逐件实测：**在机 = vk197**（`boot_b` sha `6341a981…`、`/dev/fastrpc-adsp` 在、`systemctl --failed`=0、19 个 video）+ 当天 19:00–22:3x 六件收口（T43/T46/T47/T49/T50/T52/T53）已入账；G2 主路线 = droidloom，Waydroid 未初始化））
+
+> **★ 2026-11-28 晚轮（19:00–23:2x 收口，父代理实测核对）**：
+> ① **T52 传感器结项**：mount matrix 终值 `diag(-1,1,-1)`（三轮目视联立：竖屏由 y、横屏由 x 决定）；平放 `AccelerometerTilt` = **face-up**；`iio-sensor-proxy 3.9-3elden`（0001 claim 竞态 + 0002 ALS deadband + 0003 平滑）⇒ 背光写入 **0 次/90 s**、`ambient-enabled` 已回 true。
+> ② **T53 phosh 重 claim 结项**：`0002` = `g_bus_watch_name` + 1 s×5 重试 + 每次显式 `Properties.Get`（绕开 `GDBusProxy` 缓存）；判据 = 只 `restart iio-sensor-proxy` 不重启会话 ⇒ 2 s 内 `Claimed accelerometer`、`ClaimAccelerometer` 15→16、phosh PID 不变。divert+hold 在位，`/usr/libexec/phosh` sha `9c01c259…ebeb80`。上游 `main` 端口已编译过 714 步，MR 前仍需回归。
+> ③ **T47 sysroot 三步机械化**：`rootfs/sysroot-trixie.pkgs`（72 项）+ `scripts/sysroot-add.sh`（零 root，冷启 2m11s / 662 包）+ `rootfs/sysroot-trixie.lock`（600 条，`--check` 双向）。端到端 = 新 sysroot 全新 build dir 交叉编 phoc，`NEEDED` 逐项一致。
+> ④ **T49 OSK Keypad 回程**：补丁 0003（布局菜单在 NUMBER/DIGITS/PIN/PHONE 下多一项 `Keypad`）已装，sha `361e393b…de71d`，`ime-single-stack.sh` C1–C9 全绿；**残留 = 真手指点一次的验收 + `po/zh_CN` 标签**。
+> ⑤ **T50 第一动作完成**：droidloom 升 image `0.1.0-52` ⇒ `#763`（号段框逐键丢字）复判**已修**（`138 0013 8000` 11 位全落 + Settings 对照）；升级抹本地 patch 的坑已修（`droidloomd` 从 `source-52` 重打重编，sha `de0f1dca…6501`，`PITFALLS #768`）。
+> ⑥ **T43/T46**：T38 数字键盘缓解补丁 0002 已装（`7d5f4303…`，单次手指点号段框即出数字键盘）；`droidloom-cell.desktop` 修好 `restart greetd` 后不自启（真重启验过、cell ready）。
+> ⑦ **设备现态（本轮 ssh 实测）**：`uname` = `7.3.1-debug-vk189-suspend-g4da9a8b69fc8-dirty`，`boot_b` = **vk197**（`6341a981…`，`versions/vk-registry.tsv` 已记账），`qbootctl` `_b` 全 1；`/dev/video*` 19、`lsmod` 51、`/` 25 G/190 G、`fastrpc-adsp`+`cdsp` 均在；`Waydroid is not initialized`。⇒ `DEVICE/README.md` §1.1 旧「现态 = vk192」已按本条改写（同轮）。
 
 > **★ 2026-11-28 09:3x CST（T32 层次结论 + D13 手势放宽 + T33 gmobile 素材 + 默认 IME 回退）**：
 > ① **T32 收口**：droidloom 里「软键盘不出」在**宿主投影层**——图形 Android IME（Trime/Fossify 都复现）在 cell 内 `mInputShown=true`/`mImeWindowVis=3`、`adb screencap` 能看到键盘，但宿主 `grim` 无键盘（架构 `docs/architecture.md:419`「headless input method never shows a window」）。**`default_input_method` 已回退 `com.android.droidloom.ime/.HostInputMethod`**（宿主 phosh OSK，用户真机确认可输入）；残留 = 宿主 OSK 无中文 / 让 Trime 可见需上游特性。**T30 的验收是假绿**（`adb screencap` 判据）。`reports/trime-droidloom-keyboard-20261128.md`、`PITFALLS #753`。
