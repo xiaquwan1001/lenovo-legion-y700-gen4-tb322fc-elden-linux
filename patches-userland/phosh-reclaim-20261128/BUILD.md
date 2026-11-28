@@ -164,4 +164,11 @@ strings _build/src/phosh | grep -c 'appeared (owner'      # 1
 2. 修 `/opt/elden/arm64-sid` 的 pc 路径（把 `glib-compile-schemas` 等 build-tool 变量改指 aarch64 侧），
    或在 meson **native file** 里 override 这几个 build tool（`glib_compile_schemas`/`glib_compile_resources`/`glib_mkenums`）。
 
+**② 的现成草稿已入仓**（2026-11-29，只差一次 `meson setup` 验证）：
+- `rootfs/cross-aarch64-phosh-main.ini`（sid arm64 sysroot 交叉文件，含 `sys_root` 与 pkgconfig 路径）
+- `rootfs/native-phosh-main-sid.ini`（把 glib 家族 build tool 指回 sysroot 的 aarch64 版）
+- `rootfs/tools/sid-arm64-tool.sh` / `rootfs/tools/cc-aarch64-sid.sh`（qemu-binfmt 执行 sysroot 工具 / 带 `--sysroot` 的 cc）
+- 用法：`ELDEN_SID_SYSROOT=/opt/elden/arm64-sid meson setup _b_main --cross-file rootfs/cross-aarch64-phosh-main.ini --native-file rootfs/native-phosh-main-sid.ini -Dman=false -Dgtk_doc=false -Dtests=false`
+- **未验证**：本轮没有跑 setup（避免为验证环境再花一大段），下次直接跑上面这条命令即可判「② 是否成立」。
+
 在此之前，T53 的「MR 前仍需回归测试」= **BLOCKED（环境）**，别把它当「还没跑」。
