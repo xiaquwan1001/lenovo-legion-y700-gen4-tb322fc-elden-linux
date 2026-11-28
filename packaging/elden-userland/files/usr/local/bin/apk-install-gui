@@ -21,6 +21,56 @@ if [ ! -f "$TOOL" ]; then
 	exit 1
 fi
 
+# parse_apps —— `droidloomctl applications` 的原始文本 → 每行 "<包名> <显示名>"
+# 输入格式：`<显示名> <包名>/<Activity>`（名称段可能有空格，故按「含 '/' 的那一段」切）。
+# 纯函数（只读 stdin），`--selftest` 直接喂夹具。
+parse_apps() {
+	sed -n 's/^\([^[:space:]]\+\)[[:space:]]\+\([A-Za-z0-9_.]\+\)\/[^[:space:]]*/\2 \1/p'
+}
+
+# selftest —— 机器判据（不弹窗、不碰设备）：纯函数 + 两条干跑模板 + fail-closed
+selftest() {
+	_fail=0
+	_ok() { printf 'PASS  %s — %s\n' "$1" "$2"; }
+	_no() { printf 'FAIL  %s — %s\n' "$1" "$2"; _fail=$((_fail + 1)); }
+
+	_out=$(printf '%s\n' \
+		'LimbusCompany com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity' \
+		'Settings com.android.settings/com.android.settings.Settings' \
+		'listed 6 Android applications' \
+		'' | parse_apps)
+	_want='com.ProjectMoon.LimbusCompany LimbusCompany
+com.android.settings Settings'
+	if [ "$_out" = "$_want" ]; then _ok T1 "parse_apps 正常样本"; else _no T1 "parse_apps 输出=$(printf '%s' "$_out" | tr '\n' ';')"; fi
+
+	if printf '%s\n' 'X com.a.b/com.a.b.Main' | parse_apps | grep -q '/'; then
+		_no T2 "parse_apps 输出仍含 '/'（会把组件串当包名去卸）"
+	else _ok T2 "parse_apps 只输出纯包名"; fi
+
+	# 自测用 `sh "$0"`：仓库里的副本可能还没置可执行位（设备上是 755），直接用 "$0" 会 Permission denied
+	_d_inst=$(APK_INSTALL_GUI_DRY=1 APK_INSTALL_TOOL="$TOOL" sh "$0" /tmp/fake.apk 2>/dev/null)
+	_d_un=$(APK_INSTALL_GUI_DRY=1 APK_INSTALL_TOOL="$TOOL" sh "$0" --uninstall 2>/dev/null | head -1)
+	case "$_d_inst" in
+		*"apk_install.py install"*"--serial"*"--execute"*) _ok T3a "安装干跑模板" ;;
+		*) _no T3a "安装干跑模板=$(printf '%s' "$_d_inst" | head -1)" ;;
+	esac
+	case "$_d_un" in
+		*"apk_install.py uninstall"*"--serial"*"--execute"*) _ok T3b "卸载干跑模板" ;;
+		*) _no T3b "卸载干跑模板=$_d_un" ;;
+	esac
+
+	if APK_INSTALL_TOOL=/nonexistent/apk_install.py sh "$0" /tmp/fake.apk >/dev/null 2>&1; then
+		_no T4 "缺工具时仍返回 0"
+	else _ok T4 "缺工具时拒跑（rc≠0）"; fi
+
+	if [ "$_fail" -eq 0 ]; then printf 'SELFTEST PASS (4/4)\n'; return 0; fi
+	printf 'SELFTEST FAIL (%d failed)\n' "$_fail"; return 1
+}
+
+case "${1:-}" in
+	--selftest) selftest; exit $? ;;
+esac
+
 # `--menu`（由 apk-manager.desktop 拉起）先让人选「装」还是「卸」；双击 .apk 时不会有这个参数。
 MODE=install
 case "${1:-}" in
@@ -40,14 +90,12 @@ if [ "$MODE" = uninstall ]; then
 	if [ "${APK_INSTALL_GUI_DRY:-0}" = 1 ]; then
 		# 干跑：不弹任何窗口（无 DISPLAY 时 zenity 必失败），只打印将要执行的命令模板 + 现有列表
 		printf 'python3 %s uninstall <pkg> --serial %s --execute\n' "$TOOL" "$SERIAL"
-		droidloomctl applications 2>/dev/null \
-			| sed -n 's/^[^[:space:]]\+[[:space:]]\+\([A-Za-z0-9_.]\+\)\/[^[:space:]]*/  candidate: \1/p' | head -10
+		droidloomctl applications 2>/dev/null | parse_apps | awk '{print "  candidate: " $1}' | head -10
 		exit 0
 	fi
 	# 列表来自 droidloomctl applications（本地，不经 ssh）；选一行 -> 取包名 -> 确认 -> 卸
 	# 每行 "<包名> <显示名>"：`droidloomctl applications` 的格式是 "<显示名> <包>/<Activity>"
-	LIST=$(droidloomctl applications 2>/dev/null \
-		| sed -n 's/^\([^[:space:]]\+\)[[:space:]]\+\([A-Za-z0-9_.]\+\)\/[^[:space:]]*/\2 \1/p')
+	LIST=$(droidloomctl applications 2>/dev/null | parse_apps)
 	[ -n "$LIST" ] || { zenity --error --title="读不到应用列表" --no-wrap \
 		--text="droidloomctl applications 没有输出（cell 未起？）" 2>/dev/null; exit 1; }
 	PICK=$(printf '%s\n' "$LIST" | zenity --list --title="卸载安卓应用" --text="选择要卸载的应用" \

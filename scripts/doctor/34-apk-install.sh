@@ -38,6 +38,20 @@ $(sed -n 's/^FAIL /     /p' "$OUT" | head -5)" ;;
   *) warnf "自测异常退出（rc=$_rc，超时 124 / 崩溃？）—— T51 判据本轮**未核**，不要当成 PASS" ;;
 esac
 
+# 图形入口脚本的自测（纯本地：解析函数 + 两条干跑模板 + fail-closed；不弹窗、不碰设备）
+GUI="$ROOT/packaging/elden-userland/files/usr/local/bin/apk-install-gui"
+if [ -f "$GUI" ]; then
+  if _g=$(APK_INSTALL_TOOL="$TOOL" timeout 60 sh "$GUI" --selftest 2>&1); then
+    ok "图形入口 apk-install-gui --selftest 全绿（$(printf '%s' "$_g" | sed -n 's/^SELFTEST //p' | head -1)）"
+  else
+    bad "图形入口 apk-install-gui --selftest 判红：$(printf '%s' "$_g" | grep '^FAIL' | head -3 | tr '\n' ' ')→ 单跑 APK_INSTALL_TOOL=$TOOL sh $GUI --selftest"
+  fi
+  grep -q 'parse_apps' "$GUI" && ok "GUI 有 parse_apps 纯函数（列表解析可被自测覆盖）" \
+    || bad "GUI 缺 parse_apps（列表解析又散回内联 sed，自测覆盖不到）"
+else
+  bad "缺图形入口脚本 $GUI"
+fi
+
 # 反作弊：自测里必须真的出现「兔子」反例串，否则说明 R1 被删/被短路（门会恒绿）
 if grep -q 'postcheck-absent->red=True' "$OUT" && grep -q 'order-reversed->red=True' "$OUT"; then
   ok "反作弊通过（R1 四连反例都在，且都判红；FAIL 行 = ${_rev}）"

@@ -186,3 +186,25 @@ $ scripts/deploy-desktop-shell.sh --check
 `packaging/verify.sh --offline` = **FAIL=0**（MANIFEST 新增 `apk-manager.desktop` 一行）。
 
 **未做**：真点一次「卸载」或「安装」（要用户手指 + 会真删/真覆盖应用）；菜单/列表的视觉排版也没人看过。
+
+---
+
+## 10. 追加：GUI 脚本自己的自测（`--selftest`，机器判据，2026-11-29）
+
+图形入口以前只有「人工目视」一条判据（要手指、要显示器），脚本里的解析逻辑改错了没人发现。现在：
+
+| 判据 | 内容 |
+|---|---|
+| T1 | `parse_apps` 正常样本（含名称段、非包行、空行）→ 期望逐字输出 `<包名> <显示名>` |
+| T2 | **回归 2026-11-29 修过的真 bug**：输出里不许再出现 `包/Activity` 整串（否则 `uninstall` 会拿组件串去卸） |
+| T3a/T3b | 两条干跑模板必须含 `apk_install.py install|uninstall` + `--serial` + `--execute` |
+| T4 | 缺工具时必须 rc≠0（fail-closed） |
+
+跑法（不需要设备、不弹窗）：`APK_INSTALL_TOOL=$PWD/tools/apk-install/apk_install.py sh …/apk-install-gui --selftest` ⇒ **SELFTEST PASS (4/4)**。
+
+**反作弊（门会红）**：把 `parse_apps` 的 sed 改回「整串」写法 ⇒ `SELFTEST FAIL (2 failed)`（T1+T2），还原即 PASS。
+
+接线：`check-doctor §34` 增两条 —— `apk-install-gui --selftest` 必须绿、脚本里必须存在 `parse_apps` 纯函数
+（防有人又把解析散回内联 `sed`，那样自测就覆盖不到）。
+
+设备侧：新脚本已装（MANIFEST 同行 sha/size/mode 同步），设备上同一自测 **4/4 绿**；`deploy §21 --check` 六件全绿。

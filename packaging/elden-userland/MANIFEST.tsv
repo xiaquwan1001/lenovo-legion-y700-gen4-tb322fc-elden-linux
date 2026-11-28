@@ -28,7 +28,7 @@ dst	kind	sha256	size	mode	repo_src
 /etc/xdg/autostart/elden-waydroid.desktop	config	84969f19d03b4541e1f1b5a3af5e909b1d4ff0747c3e187b353eca65aa67bc77	808	644	files/etc/xdg/autostart/elden-waydroid.desktop
 /init	init	47af5f7d5400f52b944ffd8d5517e38dfa99531667a5cc2f18919209f6e7a539	34584	755	files/init
 /usr/lib/elden/apk-install/apk_install.py	python	10a0d25c6194c8d89c4d60a77dc29b81dfc8ad61612d18e3d3438adc309e090f	68228	644	files/usr/lib/elden/apk-install/apk_install.py
-/usr/local/bin/apk-install-gui	script	55a068cde06f5234ad24022650e30dd1809ae3a77057bf5f52391ea32273c51e	5462	755	files/usr/local/bin/apk-install-gui
+/usr/local/bin/apk-install-gui	script	af28f46c665f9ed826bebf6dd316186f1a0ad254a43b70f79de528e4843880c0	7678	755	files/usr/local/bin/apk-install-gui
 /usr/local/bin/bwrap	script	79b77b2f375039b2d361a603cbd7d587f110c2be8b09655938e25ed563a5064f	236	755	files/usr/local/bin/bwrap
 /usr/local/bin/elden-hapticd	elf	aca55cb143fd0506991e8031fe059b8213f8fc7f5a3e08fa0eef34d645a47bf3	729312	755	-
 /usr/local/bin/elden-ime-focusd	elf	8bfab82e2d872cd51c2dfd0842142307a6f0a6ceed5b19dc6448d0aebc73dab4	73416	755	-
