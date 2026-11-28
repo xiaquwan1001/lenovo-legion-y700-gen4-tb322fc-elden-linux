@@ -20,3 +20,14 @@
 - **验收**：`droidloomctl status` = `Android is ready`；`sha256sum /usr/bin/droidloomd` = 自编件
   （`de0f1dca…6501`，`grep -c forward-signals` = 0）；判据②「没有 `/usr/local/bin/unshare` shim 也能起」仍成立。
 - **关联**：`PITFALLS #763`（同轮验证的 IME 修复）、`TASKS/NEXT.md` T2/T50、`reports/droidloom-upgrade-52-763-20261128.md`。
+
+---
+
+## 补充（2026-11-29）：**不止 `droidloomd`/`package-helper`，4 个 runtime 件也会被覆盖**
+
+- `droidloom-runtime-0.1.0-52-aarch64.pkg.tar.zst` 里的 `usr/bin/droidloom-{wayland,audio,devices,gpu-server}` 与设备上被覆盖后的 sha **逐字相同**（`wayland 01e3d30c…`），
+  而 **T43/T38 的两条 `text_input` 补丁是打在 `droidloom-wayland` 上的** ⇒ 52 升级把这条本机缓解一并抹掉，且 52 源码里仍未含该修法
+  （`build/droidloom-52-src/graphics/droidloom-wayland/src/text_input.rs:243` 依旧 `Some(editor.task) == focused_task`）。
+- 判据（升级后必查）：`ssh elden-root sha256sum /usr/bin/droidloom-wayland` 是否等于 52 包内原件；等于 ⇒ 补丁已丢。
+- 修法：从 52 源树重打两贴（`0001` 可直接用；`0002` 对 52 上下文 **hunk FAILED**，需重生成 = `0002b-…-for-52.patch`）后只重编/只换 `droidloom-wayland`，
+  其余 3 件留 52 原件（我方无补丁、换了也无差异）。全过程 + 回滚命令 = `reports/droidloom-52-wayland-t38-rebuild-20261129.md`。

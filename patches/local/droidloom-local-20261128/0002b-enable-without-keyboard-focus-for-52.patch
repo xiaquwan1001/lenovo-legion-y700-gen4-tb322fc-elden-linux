@@ -1,0 +1,18 @@
+--- a/graphics/droidloom-wayland/src/text_input.rs
++++ b/graphics/droidloom-wayland/src/text_input.rs
+@@ -245,7 +245,14 @@
+         let desired = self.editor.filter(|editor| {
+             editor.active
+                 && editor.task != 0
+-                && Some(editor.task) == focused_task
++                // T43b (local): the host OSK is a layer surface that holds the
++                // compositor keyboard focus while mapped, so the Android client
++                // waiting for text input is not the focused task. Requiring the
++                // task to be focused deadlocks as soon as the OSK has ever been
++                // shown (no enable => no OSK => never focused again). `entered`
++                // already ties the request to this client's own text-input
++                // surface, so accept "no focused Android task" as well.
++                && focused_task.is_none_or(|task| task == editor.task)
+                 && self.entered.is_some()
+         });
+         // T38 (#65), break ① of the causal chain: Android's `showSoftInput`
