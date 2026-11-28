@@ -14,6 +14,7 @@
 | 3 | `rime/0005-osk-stub-rime-completer-always-active.patch` | 自组词 completer（name=`rime`）恒活跃 ⇒ 候选条常显（`PITFALLS #709` 的 11-24 更新） |
 | 4 | `haptic/0001-osk-stub-keypress-haptic-hook.patch` | 每键 `ffrumble`（`ELDEN_OSK_HAPTIC_DEV` 未设 = 上游行为） |
 | 5 | `layout/0002-osk-stub-terminal-arrows.patch` | terminal 布局方向键 + Home/End |
+| 6 | `layout/0003-osk-stub-keypad-menu-return.patch` | 数字键盘「ABC」切到字母后**回不到数字面板**（T49）：布局菜单在数字用途下多一项 **Keypad**，`select-layout "keypad"` 把 deck 切回 `self->keypad`；顺带修 `menu_activated` 在可见 child 不是 `PosOskWidget` 时的类型误用。见 `reports/osk-stub-keypad-return-20261128.md` |
 
 `0004`/`0003` 都能 `git apply`/`patch -p1`；`haptic`/`layout` 若报
 `Reversed (or previously applied)` = 树里已有，**不是失败**（用 `--dry-run` 先看）。
@@ -26,7 +27,7 @@ SRC=/tmp/osks/phosh-osk-stub-0.46.0           # 上游 0.46.0 原树
 W=/tmp/osk-src; B=/tmp/osk-build
 rm -rf "$W" "$B"; cp -a "$SRC" "$W"; cd "$W"
 for p in $P/rime/0003-*.patch $P/rime/0004-*.patch $P/rime/0005-*.patch \
-         $P/haptic/0001-*.patch $P/layout/0002-*.patch; do
+         $P/haptic/0001-*.patch $P/layout/0002-*.patch $P/layout/0003-*.patch; do
   patch -p1 -N < "$p" || echo "!! 检查 $p（Reversed = 已打过）"
 done
 export PKG_CONFIG_LIBDIR=/tmp/trixie-sysroot/root/usr/lib/aarch64-linux-gnu/pkgconfig:/tmp/trixie-sysroot/root/usr/share/pkgconfig
@@ -55,3 +56,29 @@ scripts/ime-single-stack.sh        # C1–C8 全绿；C8 = 震动在位
 ```
 
 回退件：`/root/osk-stub-backup-20261124`（sha256 `cde21b9c…`，2026-11-24 之前的在机件）。
+
+## 2026-11-28 追加：`0003`（数字键盘回不去）—— 重编与验证
+
+```sh
+# 顺序同 §1，末尾多一枚 0003；0003 是对「已打前 5 枚」的树出的，直接套 pristine 会 offset -14（内容一致）
+cd /tmp/osk-src && patch -p1 -N < $P/layout/0003-osk-stub-keypad-menu-return.patch
+export PKG_CONFIG_LIBDIR=/tmp/trixie-sysroot/root/usr/lib/aarch64-linux-gnu/pkgconfig:/tmp/trixie-sysroot/root/usr/share/pkgconfig
+export PKG_CONFIG_SYSROOT_DIR=/tmp/trixie-sysroot/root
+ninja -C /tmp/osk-build          # 增量 15 步
+```
+
+出厂自检（实测）：
+
+| 判据 | 值 |
+|---|---|
+| `sha256sum /tmp/osk-build/src/phosh-osk-stub` | `361e393b8f4c649a37be81a6e083dfd3bd7ab69568f8fcb11af226e10a4de71d`（设备现装件同 sha） |
+| `strings … \| grep -c ELDEN_OSK_HAPTIC` | **3**（震动钩子没丢，`PITFALLS #654/#682` 的判据） |
+| `strings … \| grep -c Rime` | 28（RIME completer 在） |
+| `objdump -p \| grep NEEDED` | 含 `librime.so.1`（设备有该库） |
+| max GLIBC | `GLIBC_2.34` ≤ 设备 2.41 |
+| `scripts/ime-single-stack.sh` | **C1–C9 全 OK（FAIL=0）** |
+
+部署/回滚：`sudo -n install -m755 … /usr/bin/phosh-osk-stub` + `sudo -n pkill -x phosh-osk-stub`（phosh 会按需重拉）；
+回滚件 `/root/osk-stub-backup-20261128/phosh-osk-stub`（sha256 `b374154f…c509b4`，本枚之前那件）。
+**注意**：`/usr/bin/phosh-osk-stub` 有 divert + `apt-mark hold`，但 `.dpkg-dist` 当前不在位（原件从未落回），
+回滚若要走发行版件只能 `apt-get install --reinstall phosh-osk-stub`（`PITFALLS #654`）。
