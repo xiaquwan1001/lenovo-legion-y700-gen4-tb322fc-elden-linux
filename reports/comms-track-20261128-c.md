@@ -385,3 +385,57 @@ curl -sS https://lore.kernel.org/{all,coresight}/<MID>/t.mbox.gz   # 404 反例�
 | **himalaya 配置缺陷修复** | `cp ~/.config/himalaya/config.toml{,.bak-20261128}` + `sed -i 's\|"Sent Items"\|"Sent"\|'` | `mailbox.alias.sent = "Sent"`（原文件备份 `.bak-20261128`）；`himalaya envelope list --mailbox sent` 直接可用（17 封，末封我方 SMTP 自测）；`scripts/read-mail-outlook.sh --check` 仍 5/5 PASS、`--selftest` 5/5 PASS（脚本内的 sed 修正对已是 `Sent` 的配置变成 no-op，向后兼容） |
 
 - 因此 §4 的「需用户放行」三项现已全部关闭：① Akinola = 不回（已标垃圾）② outlook `4737` 标 junk = 已完成 ③ iris v3 无追加动作。
+
+---
+
+## §7 增量快照（第二轮 L0 通信跟踪，≈2026-11-28T16:10Z，只读，未外发）
+
+> 本节由本轮（后续 L0 lane）追加。工具事实：gitlab.gnome.org 对 curl 直连回 406/401、MR/issue HTML 页有 Client Challenge CAPTCHA；可用入口 = API 的 `merge_requests?iids[]=` 端点 + issue 页面，经 headless Firefox（web_fetch provider=browser）。lore HTML 面仍 403（Anubis），`/<list>/<MID>/t.mbox.gz` 本轮对目标 MID 权威回 404。
+
+### 7.1 USTC INBOX（`read-mail-ustc.py --days 2`，keyring 凭据可用，未 SKIP；INBOX 83 封 SINCE 26-Nov）
+
+正文用一次性只读脚本按序号取（`/tmp/fetch-bodies.py`，`BODY.PEEK[]`，未改已读态）。2026-11-28T00:00Z 后与本方相关的新信按线程归并：
+
+| 线程 | 谁 | 结论 / 要我方做什么 |
+|---|---|---|
+| `[PATCH v8 0/2] sm8750-lenovo-elden`（`[10493]`，11-28 13:56 +0800，`<CAH2e8h5UCUz0hv203SsZROm_fTRptUzT96Y=ZBNozvD7ntweEg@mail.gmail.com>`，In-Reply-To 我方 v8 cover） | **Pengyu Luo**（原系列作者） | **明确放行**：同意并入我方系列、**不要 Co-developed-by**（"A reference to my original submission would be sufficient"）、他不参与后续维护（已毕业、995）。→ v9 封里把「if a trailer is preferred, say which」一段改成致谢/引用即可 |
+| `[PATCH v3] drm/msm/dsi/phy: PLL_SYSTEM_MUXES`（`[10489]`，11-27 22:26 +0200，Dmitry Baryshkov） | Dmitry | **Reviewed-by 已给**（正文末尾逐字：`Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>`）。→ 无动作，等应用 |
+| TNOC periphid 2/2（`[10470]`，11-27，sashiko-bot） | sashiko AI review | `[Low]`：建议补 `Fixes: ebd1eb365cae ("arm64: qcom: dts: sm8750: add coresight nodes")`。→ 可选 v2 补 Fixes |
+| wayland-devel 投递（`[10497]` 09:49:42Z，mailman 回执） | mailman | **信被扣审**：`Is being held … The message is not from a list member`（Subject 与我方留档逐字一致）。→ 见 7.3 |
+| wayland-devel 订阅（`[10501]`/`[10502]` 12:40:14Z） | mailman | 确认信已到：`confirm a15e2def57fd3bf40476ffd332fa24e117724406` → `wayland-devel-request@lists.freedesktop.org`。**本轮不发**（禁外发），需用户/下批放行 |
+
+Junk 20 封均为 libcamera 列表流量（早于 28 日、非我方线程），无行动项。`--replies-only`（对既有 OUR_IDS）0 封。
+
+### 7.2 四个上游线程现态（全部只读 GET）
+
+| 对象 | 现查（逐字字段） | 判 |
+|---|---|---|
+| **gmobile `!131`**（`api/v4/projects/22559/merge_requests?iids[]=131`） | `state=opened` · `draft=false` · `detailed_merge_status=mergeable` · `sha=4865aa8de663cd51be06c1e91da7c51de4b5338f`（= 4865aa8，09:39 force-push）· `user_notes_count=2` · 无 assignee/reviewer · `updated_at=2026-11-28T09:39:36Z`。Pipeline：`merge_requests/131/pipelines` → sha 4865aa8 **status=success**（pipeline 1154835，09:41:47Z 完成） | 无维护者表态；notes API 匿名 401，2 条 note 内容读不到（时间戳看 09:39 为我方 push 触发）。**等** |
+| **droidloom `#69`**（github API + HTML） | `state=open` · `comments=0` · `updated_at=2026-11-28T01:55:36Z` | 无维护者表态。**等** |
+| **phoc `#125`** | `state=opened` · `updated_at=2026-11-28T09:42:12Z`；HTML 页 activity 末条 = **我方** `xuqianhui1001` "Data point from a device"（13 hours ago） | note 2948914/2949030 之后**无新回复**、无维护者表态。**等** |
+| **phoc `!829`**（`api/v4/projects/16763/merge_requests?iids[]=829`） | `state=opened` · **`draft=true`**（`detailed_merge_status=draft_status`）· `sha=c2d2bf38e362a34f54b1895f5287842af33451fe` · `user_notes_count=2` · 无 reviewer · `updated_at=09:42:08Z`（我方描述更新） | 无 review。**等**（与 wayland-devel 协议讨论联动） |
+
+### 7.3 wayland-devel lore 归档复核（MID `<179585895673.2877352.14872169215361909869@mail.ustc.edu.cn>`）
+
+```bash
+$ curl -sS -o /tmp/out.bin -w 'HTTP %{http_code} bytes=%{size_download}\n' -L \
+    "https://lore.kernel.org/wayland-devel/<MID>/"      # HTTP 403 bytes=146（Anubis 挑战页）
+$ curl -sS -o /tmp/t.mbox -w 'HTTP %{http_code} bytes=%{size_download}\n' -L \
+    "https://lore.kernel.org/wayland-devel/<MID>/t.mbox.gz"
+# HTTP 404 bytes=9 → body "Not Found"（gzip: not in gzip format）
+```
+
+- **未进归档**：`t.mbox.gz` = HTTP 404（mbox 端点不走 Anubis，404 为权威判据）；Subject 是否被改写**无法核对**（信不在归档）。
+- 审核队列侧可查到的事实（§7.1 INBOX 正文）：09:49Z mailman **"held because: The message is not from a list member"**；12:40Z 订阅确认信已下发。即投递（09:42Z）早于订阅流程 ~11 h，信先进扣审队列；待办 = ① 回订阅确认（token 见 §7.1，属外发须放行）② 扣审信等 moderator 放行（订阅生效后或手动批）。**本轮只读，未重发。**
+- 留档对照：`out/mail-20261128/navigation-intent-01.txt` Subject 与 mailman 回执逐字一致；MID 与 Sent Items `[401]`（`Sat, 28 Nov 2026 17:42:36 +0800`）一致。
+
+### 7.4 结论行
+
+| 项 | 判 | 父代理动作 |
+|---|---|---|
+| INBOX 新信 | **有变化**（4 线程：Pengyu 放行 / Dmitry R-b / sashiko Low / wayland 扣审+订阅确认） | Pengyu → v9 措辞；DSI PHY 只等应用；sashiko Fixes 可选 |
+| gmobile !131 | 无变化（pipeline success，维护者 0 表态） | 等 |
+| droidloom #69 | 无变化（0 评论） | 等 |
+| phoc #125 | 无变化（仅我方跟帖） | 等 |
+| phoc !829 | 无变化（仍 Draft、无 review） | 等 |
+| wayland-devel lore | **未归档**（mbox 404），信在 mailman 扣审 | **需动作**：回订阅确认（外发，须放行）；之后观察 moderator 是否自动放行，再定是否重发 |
