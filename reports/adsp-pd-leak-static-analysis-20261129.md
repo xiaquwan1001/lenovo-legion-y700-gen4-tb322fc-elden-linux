@@ -23,6 +23,24 @@
 | **C2** | **sensors PD 是单例、有 attach 上限**（DSP 侧 `sns_pd` 只允许 N 次 attach 生命周期），RELEASE 不解配额 | 只有 sensors PD 出问题；root PD（`INIT_ATTACH`）在同一时刻也报 ENOSPC —— 但两者都经同一 DSP 侧 PD 管理器 | 复位后连续做 `attach → 立即 close` 若干次（不经 rpcd 常驻），看第几次开始 ENOSPC ⇒ 得**确切上限数字** |
 | **C3** | **`msg->client_id = 0`（kernel 路径）使 DSP 把 attach/release 记在「client 0」上，配对语义错位** | 代码事实；`args[0]` 里 client_id 与消息头不一致，DSP 若按消息头记账就会全部记到 0 号 | 对照：用非 kernel 路径（用户态 `FASTRPC_IOCTL_INVOKE`）做一次 attach 语义等价操作，看 DSP 计数是否不同 —— 需要 DSP 侧日志 |
 
+## 2b. 2026-11-29 06:5x 实测（设备现态，6 次循环，**未触发泄漏**）
+
+在真机上做了两种「不正常退出」的小样本（每次 `reset-failed` 清 start-limit，避免撞我自己的 `StartLimitBurst=3/300s`）：
+
+| 循环 | 做法 | 结果 |
+|---|---|---|
+| 1–3 | `systemctl stop`（优雅 close）→ `start` | 每次都 attach 成功（`attachfail=0`），`SubState=running` |
+| 4–5 | 同上前提下连续第 4/5 次 start | `Failed with result 'start-limit-hit'` —— **这是新 unit 的限速生效**，不是 ENOSPC；`reset-failed` 后立刻又能 attach |
+| 6–8 | `start` 后 **1 s 内 `kill -9` MainPID**（打断 attach 窗口）→ 再 start | 三次都 `killed pid=… (during attach)`；最后一次 start 仍 **attach 成功**（`attachfail=0`） |
+
+当前状态：`SubState=running`、`HasAccelerometer=true`、`systemctl --failed` 空。
+
+**怎么读这组数据**（重要，别过度解读）：
+- 它证明**低次数下两种退出都不泄漏**，所以「任何一次 close/kill 都漏一个」这种强命题**不成立**；
+- 它**不能**证伪「每 kill 一次漏一个、槽位几百个」——6 次循环离 533 次的量级差两个数量级；
+- 判别 C2（配额上限）唯一可读的信号就是「第几次开始 ENOSPC」，而**这个实验必然把传感器打到坏**（只能 reboot 清），
+  ⇒ **不在无人值守窗口里做**。要做就排一次「预计需要一次 reboot」的计划窗：连续 attach/kill 直到 ENOSPC，记下次数 = 槽位容量。
+
 **本轮能确定的**：C1/C2/C3 都**没有被证伪**；本文**不主张**「这是内核 bug」，也不据此发上游邮件。
 
 ## 3. 给上游提问（备料，未发）
