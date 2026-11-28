@@ -79,3 +79,14 @@ $ bash scripts/check-doctor.sh --fast     # 34 节含在内，总墙钟 3.111s�
   真卸会动用户数据 ⇒ 留给用户在窗口里按需跑；本轮只证到「命令形态 + 前置/后置判据 + 传输链路 sha 一致」。
 - **GUI 前端 / 双击 `.apk` 关联 / cell 默认路由**（T51 的另三块）未做。
 - 缓存与幂等：`--remote-dir` 里的文件不做「已存在且 sha 相同就跳过」，每次都传（后续可加）。
+
+---
+
+## 6. 追加（同轮）：`--serial auto` = 从 `adb devices` 里挑**唯一**一台
+
+- 原默认写死 `10.177.0.2:5555`；换 cell / 多 cell / 设备重编号时会「装到不确定的设备上」。
+- 现在默认 `--serial auto`（仍认 `$APK_INSTALL_SERIAL` 覆盖）：`resolve_serial()` 读 `adb devices`（经 `--ssh` 时在平板上读），
+  **0 台 / 多台都报错退出（rc=2）**，只有恰好 1 台 `state=device` 才用；显式给 serial 则不查设备。
+- 自测 **T12** 覆盖三态（1 台接受 / 多台拒 / 0 台拒）+ 显式 serial 直通 ⇒ `--self-test` 现 **12/12 + R1**。
+- 设备实测：`uninstall com.ProjectMoon.LimbusCompany --serial auto --ssh elden` ⇒ 自动解析成 `adb -s 10.177.0.2:5555 uninstall …`；
+  `plan ~/apk-20261125/limbus --ssh elden` 同样解析成功（`mode=adb-install-multiple`）。

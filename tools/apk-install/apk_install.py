@@ -442,6 +442,11 @@ def build_plan(inputs, serial="10.177.0.2:5555", device_abis=("arm64-v8a",),
 
 
 def cmd_plan(args):
+    serial, err = resolve_serial(args.serial, ssh=getattr(args, "ssh", None))
+    if err:
+        print("apk-install plan: %s" % err, file=sys.stderr)
+        return 2
+    args.serial = serial
     try:
         plan = build_plan(args.inputs, serial=args.serial,
                           device_abis=tuple(args.device_abi.split(",")) if args.device_abi else (),
@@ -534,6 +539,45 @@ def copy_apks_to_remote(apks, ssh_host, remote_dir, runner=None, timeout=3600):
     return mapping
 
 
+ADB_DEVICES_RE = re.compile(r"^(?P<serial>\S+)\t(?P<state>device|recovery|sideload|bootloader)$")
+
+
+def parse_adb_devices(text):
+    """`adb devices` 输出 → [(serial, state)]（跳过表头与空行）。"""
+    out = []
+    for line in (text or "").splitlines():
+        line = line.rstrip()
+        if not line or line.startswith("List of devices") or line.startswith("* daemon"):
+            continue
+        parts = line.split()
+        if len(parts) == 2:
+            out.append((parts[0], parts[1]))
+    return out
+
+
+def resolve_serial(serial, ssh=None, runner=None, timeout=120):
+    """serial == 'auto' 时从 `adb devices` 里挑**唯一**的 device 条目（多台/零台都报错，
+    避免“装到不确定的设备上”）。返回 (serial, error)。"""
+    if serial and serial != "auto":
+        return serial, None
+    runner = runner or RUNNER
+    argv = wrap_remote(["adb", "devices"], ssh, timeout)
+    try:
+        proc = runner(argv, capture_output=True, text=True)
+    except OSError as exc:
+        return None, "跑 adb devices 失败：%s" % exc
+    if proc.returncode != 0:
+        return None, "adb devices rc=%s：%s" % (proc.returncode, (proc.stderr or "").strip())
+    devices = parse_adb_devices(proc.stdout)
+    ready = [s for s, st in devices if st == "device"]
+    if not ready:
+        return None, "没有可用设备（adb devices 里 0 个 state=device；cell 没起？）"
+    if len(ready) > 1:
+        return None, "有 %d 台设备可选（%s）⇒ 不自动挑，请显式 --serial" % (len(ready),
+                                                                     ", ".join(ready))
+    return ready[0], None
+
+
 def installed_packages(serial, package=None, runner=None, timeout=120, ssh=None):
     """`adb -s <serial> shell pm list packages [<pkg>]` → set。异常/超时返回 None。"""
     runner = runner or RUNNER
@@ -560,6 +604,11 @@ def check_installed(packages, package):
 
 
 def cmd_install(args):
+    serial, err = resolve_serial(args.serial, ssh=args.ssh)
+    if err:
+        print("apk-install install: %s" % err, file=sys.stderr)
+        return 2
+    args.serial = serial
     plan = build_plan(args.inputs, serial=args.serial,
                       device_abis=tuple(args.device_abi.split(",")) if args.device_abi else (),
                       sha256sums=args.sha256sums, tmp_root=args.tmp_root)
@@ -643,6 +692,11 @@ def build_uninstall_argv(serial, package, keep_data=False, ssh=None):
 
 
 def cmd_uninstall(args):
+    serial, err = resolve_serial(args.serial, ssh=args.ssh)
+    if err:
+        print("apk-install uninstall: %s" % err, file=sys.stderr)
+        return 2
+    args.serial = serial
     pkg = args.package.strip()
     if not PKG_NAME_RE.match(pkg):
         msg = "包名不合法：%r（要形如 com.example.app）" % pkg
@@ -1265,6 +1319,37 @@ class SelfTest:
                     and n == "/data/tmp/split_config.arm64_v8a.apk"), "m=%s n=%s" % (m, n)
         self.check("T11", "ssh 模式 apk 路径映射", t11)
 
+        # T12 serial=auto 的挑机判据（0 台/多台都拒，1 台才接受）
+        def t12():
+            one = parse_adb_devices("List of devices attached\n10.177.0.2:5555\tdevice\n")
+            two = parse_adb_devices("List of devices attached\nA\tdevice\nB\tdevice\n")
+            none = parse_adb_devices("List of devices attached\n")
+            ok_parse = one == [("10.177.0.2:5555", "device")] and len(two) == 2 and none == []
+            # resolve_serial 走假 runner：三种输出
+            global RUNNER
+            saved = RUNNER
+
+            class P:
+                def __init__(self, rc, out):
+                    self.returncode, self.stdout, self.stderr = rc, out, ""
+
+            results = []
+            for out, expect in (("List of devices attached\n10.177.0.2:5555\tdevice\n", "10.177.0.2:5555"),
+                                ("List of devices attached\nA\tdevice\nB\tdevice\n", None),
+                                ("List of devices attached\n", None)):
+                RUNNER = lambda argv, capture_output=True, text=True, _o=out: P(0, _o)
+                try:
+                    got, err = resolve_serial("auto")
+                finally:
+                    RUNNER = saved
+                results.append(got == expect and (err is None) == (expect is not None))
+            # 显式 serial 不查设备
+            got, err = resolve_serial("10.9.9.9:5555")
+            explicit_ok = got == "10.9.9.9:5555" and err is None
+            return ok_parse and all(results) and explicit_ok, "parse=%s auto=%s explicit=%s" % (
+                ok_parse, results, explicit_ok)
+        self.check("T12", "serial=auto 挑机（0/多台拒绝，1 台接受）", t12)
+
         # 兔子上位自证：把「对的」改成「错的」，三道门各自必须变红
         def reversal():
             lines = []
@@ -1348,8 +1433,8 @@ class SelfTest:
 
 def add_common(p):
     p.add_argument("--json", action="store_true", help="只输出 JSON")
-    p.add_argument("--serial", default=os.environ.get("APK_INSTALL_SERIAL", "10.177.0.2:5555"),
-                   help="adb serial（默认 $APK_INSTALL_SERIAL 或 10.177.0.2:5555）")
+    p.add_argument("--serial", default=os.environ.get("APK_INSTALL_SERIAL", "auto"),
+                   help="adb serial；填 auto = 让工具从 `adb devices` 里挑唯一一台（多台/零台都报错）")
     p.add_argument("--device-abi", default="arm64-v8a", help="逗号分隔，默认 arm64-v8a")
     p.add_argument("--sha256sums", default=None, help="显式指定 SHA256SUMS（默认在输入目录里找）")
     p.add_argument("--tmp-root", default=None, help=".apks/.xapk 解包临时目录的父目录")
@@ -1365,6 +1450,7 @@ def main(argv=None):
     p_plan = sub.add_parser("plan", help="解析包并输出分片判定 + 命令行")
     p_plan.add_argument("inputs", nargs="+", help="apk 文件 / 目录 / .xapk / .apks")
     add_common(p_plan)
+    p_plan.add_argument("--ssh", default=None, help="在 <host> 上解析 serial（--serial auto 时）")
 
     p_inst = sub.add_parser("install", help="组命令并（默认 dry-run）打印/执行")
     p_inst.add_argument("inputs", nargs="+")
