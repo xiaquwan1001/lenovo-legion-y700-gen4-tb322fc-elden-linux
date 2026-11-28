@@ -70,3 +70,44 @@ sudo -u <uid> XDG_RUNTIME_DIR=/run/user/<uid> systemctl --user restart droidloom
 - **001 未落地**：`WifiProvisioning.java` 属 Android systemui，要跑 droidloom 的包构建器（podman + AOSP 缓存 + Arch ARM sysroot，上游文档 `docs/BUILDING.md`）才出 `image` 包，**>1 GiB 下载红线**，本轮不碰。⇒ 跨重启的「Wi-Fi 被永久禁用」仍会发生（T2 的 001 与 issue #48 主因都等它）。
 - 004 覆盖的 `before/remove`（镜像 setup）路径未单独跑；只做了「装上 + 文件路径存在性」核对。
 - 镜像/runtime 的 pacman 元数据没改（我们只替换了 3 个二进制文件，`/usr/share/droidloom/package.json` 仍记 release 51 原件 sha）。
+
+## 6. 对 `source-52` 重打（2026-11-28 实测，升级后**必做**）
+
+> 背景与踩坑全链 = `PITFALLS #768`、`reports/droidloom-upgrade-52-763-20261128.md` §2–§3。
+> 一句话：`/usr/bin/droidloomd` 与 `/usr/lib/droidloom/droidloom-package-helper` 是 002/003/004 的**承接件**，
+> 任何 `tar` 覆盖（升级**或**回滚到旧 release）都会换成上游原件 ⇒ cell 起不来。
+
+```sh
+tar xf droidloom-source-0.1.0-52.tar.gz -C ~/elden-cache/build      # → droidloom-52-src/
+cd ~/elden-cache/build/droidloom-52-src
+P=~/y700-elden/patches/local/droidloom-local-20261127
+patch -p1 --fuzz=0 < $P/002-remove-forward-signals.patch      # 52 上 fuzz=0 通过
+patch -p1 --fuzz=2 < $P/003-host-resolvers-in-lease.patch      # 仍需 fuzz=2，且必须在 002 之后
+patch -p1 --fuzz=0 < $P/004-runuser-sbin-path.patch            # 52 上 fuzz=0 通过
+export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc PKG_CONFIG_ALLOW_CROSS=1 \
+       CC_aarch64_unknown_linux_gnu=aarch64-linux-gnu-gcc CXX_aarch64_unknown_linux_gnu=aarch64-linux-gnu-g++
+cargo build --release --locked --target aarch64-unknown-linux-gnu \
+      -p droidloom-supervisor -p droidloom-package-support -j6    # 26.8 s；droidloomd 是 supervisor 包的 bin
+```
+
+产物（2026-11-28 22:23 实测，已上机）：
+
+| 文件（`target/aarch64-unknown-linux-gnu/release/`） | sha256 | 判据 |
+|---|---|---|
+| `droidloomd` | `de0f1dca2462295bca19fffce2cf6f718672ec6baf4fb7701574e0e122976501` | `grep -c forward-signals` = **0**；`GLIBC_2.39` ≤ 设备 2.41 |
+| `droidloom-package-helper` | `bc83de75eb21f766850ce6a2c230719ae37c18c59479b22b6434802da23bb005` | `runuser` 指向 `/usr/sbin` |
+
+部署/备份（本轮实际命令）：
+
+```sh
+sudo -n mkdir -p /root/droidloom-backup-20261128-52img
+sudo -n cp -a /usr/bin/droidloomd /usr/lib/droidloom/droidloom-package-helper /root/droidloom-backup-20261128-52img/
+sudo -n install -m755 droidloomd /usr/bin/droidloomd
+sudo -n install -m755 droidloom-package-helper /usr/lib/droidloom/droidloom-package-helper
+sudo -n systemctl restart droidloomd.service && systemctl --user -M xuqianhui1001@.host start droidloom.service
+```
+
+验收：`droidloomctl status` = `Android is ready`、`sha256sum /usr/bin/droidloomd` = 上面那件、**无 `/usr/local/bin/unshare` shim 也能起**（判据②不回归）。
+
+⚠️ 升级只需 image 时**不要**顺手解 runtime 包：`runtime-51` 与 `runtime-52` 的 `usr/bin/*` 逐字节相同，
+覆盖等于把补丁件换回原件，白折腾一轮（`PITFALLS #768`）。

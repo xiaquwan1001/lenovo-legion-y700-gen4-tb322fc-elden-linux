@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：778
+- 报告总数：779
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -13,7 +13,7 @@
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `mail` | 30 | `mail-inbox-20261121.md` |
-| `droidloom` | 25 | `droidloom-eb-main-compare-20261128.md` |
+| `droidloom` | 26 | `droidloom-eb-main-compare-20261128.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `upstream` | 25 | `upstream-userland-20261128.md` |
 | `doc` | 20 | `doc-audit-20261125.md` |
@@ -388,11 +388,12 @@
 - `mail-triage-20261017.md` — 邮箱通道验证 + 新邮件分诊（2026-10-17）
 - `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
-## `droidloom`（25）
+## `droidloom`（26）
 
 - `droidloom-eb-main-compare-20261128.md` — T42 残留：EvilBorsch eb/main 三条 commit vs 我方 00{2,3,4} 逐 hunk 对比（2026-11-28）
 - `droidloom-fork-survey-20261128.md` — droidloom 社区分支/分叉生态调查（2026-11-28）
 - `droidloom-osk-keypad-hide-20261128.md` — 新发现/回归记录（2026-11-28 收尾轮，用户真机报告）
+- `droidloom-upgrade-52-763-20261128.md` — droidloom 0.1.0-51 → 0.1.0-52（image）+ 本地 patch 重打 + `#763` 复判 —— T50 下一步第一动作
 - `droidloom-local-patches-20261127.md` — droidloom 本地 patch 备料 — 2026-11-27（D24 lane）
 - `droidloom-release-download-verify-20261127.md` — droidloom release 资产下载验证 + 「rayburst 报无效」取证（2026-11-27，父代理亲测）
 - `droidloom-t2-patches-t5-ime-20261127.md` — droidloom 本地 patch 落地（T2）+ 真重启后 IME 持久性（T5）—— 2026-11-27 深夜，上机
