@@ -36,8 +36,13 @@ if [ -n "${_of_tree:-}" ] && command -v pahole >/dev/null 2>&1; then
   _off=$(pahole -C device "$_of_tree/vmlinux" 2>/dev/null | awk '/struct device_node \* +of_node/{gsub(/\*/,"",$(NF-2)); print $(NF-2)}' | tr -d ';')
   if [ -n "$_off" ]; then
     ok "$_of_tree vmlinux: struct device.of_node @ $_off（部署的模块必须读同一偏移）"
+  elif ! readelf -S "$_of_tree/vmlinux" 2>/dev/null | grep -q '\.BTF'; then
+    # 没有 .BTF 段 ⇒ pahole 本来就读不了（2026-11-29 实测 build/daily/vmlinux：
+    #   `libbpf: failed to find '.BTF' ELF section`）。这不是「偏移核对失败」，
+    #   而是「该树的调试信息形态不支持」，结论仍然是【未核】——措辞必须让人看得出区别。
+    warnf "$_of_tree/vmlinux 无 .BTF 段（该树未开 CONFIG_DEBUG_INFO_BTF）⇒ struct device.of_node 偏移**未核**，不是核过没问题；要核就换开 BTF 的树或 nm/objdump 走 dwarf"
   else
-    warnf "$_of_tree/vmlinux 取不到 of_node 偏移（pahole 无该成员？）"
+    warnf "$_of_tree/vmlinux 有 .BTF 但取不到 of_node 成员（pahole 版本/成员改名？）⇒ **未核**"
   fi
 else
   [ -n "${_of_tree:-}" ] && warnf "缺 pahole 或 $_of_tree/vmlinux → 跳过 of_node 偏移核对"
