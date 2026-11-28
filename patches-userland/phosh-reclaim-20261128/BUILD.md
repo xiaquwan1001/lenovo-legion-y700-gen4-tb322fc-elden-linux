@@ -142,3 +142,26 @@ strings _build/src/phosh | grep -c 'appeared (owner'      # 1
 ```
 
 **未做**：回归测试（`tests/` 有 `PhoshSensorProxyManager` 注入点）、真机跑 `main` 件、开 issue / 提 MR。
+
+---
+
+## 8. 上游 `main` 的构建/回归**当前在本机不可复现**（2026-11-29 实测，重要）
+
+上一节记的「完整 main 树编译通过 714 步」是**当时那套临时环境**的一次性结论；那套 sysroot 状态已随 `/tmp` 清理消失，
+本轮（2026-11-29）按本文件口径重跑，撞到两道**环境级**障碍，都不是补丁的问题：
+
+| 尝试 | 结果 |
+|---|---|
+| 原生 x86 编（`meson setup -Dtests=true`） | `Dependency "dconf" not found`（宿主没装 `libdconf-dev`；装它要 root） |
+| 交叉编用 `out/sysroot-trixie-arm64`（T45 那套） | `dconf 0.40 < '>= 0.49'` —— phosh `main` 已经要吃 **sid 级** dconf，trixie sysroot 不够 |
+| 交叉编用 `/opt/elden/arm64-sid`（239 个 .pc） | 过了 dconf，但死在 `gio-2.0` 的 `glib_compile_schemas`：pc 里写的是 `/usr/lib/x86_64-linux-gnu/glib-2.0/glib-compile-schemas`（该 chroot 是混装/宿主工具混入的「distributor issue」）⇒ meson 直接拒绝 |
+
+补丁本身没问题：`patches-userland/phosh-reclaim-20261128/upstream-main/0001-…-main.diff` 对
+`/tmp/phosh-src/phosh`（`main` @ `726bf75 Merge branch 'audio-manager' into 'main'`）`git apply --check` **rc=0**。
+
+**要在 MR 前跑回归，前置 = 一次环境整备（二选一）**：
+1. 给 trixie sysroot 补 `dconf ≥ 0.49`（从 sid 取 `libdconf-dev`/`libdconf1`）+ 复跑 `meson setup`；或
+2. 修 `/opt/elden/arm64-sid` 的 pc 路径（把 `glib-compile-schemas` 等 build-tool 变量改指 aarch64 侧），
+   或在 meson **native file** 里 override 这几个 build tool（`glib_compile_schemas`/`glib_compile_resources`/`glib_mkenums`）。
+
+在此之前，T53 的「MR 前仍需回归测试」= **BLOCKED（环境）**，别把它当「还没跑」。
