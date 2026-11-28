@@ -1,0 +1,93 @@
+# trixie arm64 交叉编 sysroot 的**唯一包清单**（T47 第 1 步，2026-11-28）
+#
+# 谁用：`scripts/sysroot-add.sh`（零 root，apt -o Dir= 覆盖；闭包自动解析 + 写 lock）。
+# 历史写法（`scripts/sysroot-add-debs.sh` / `sysroot-add-droidloom-deps.sh`，都要 root + chroot）**已降级为遗留**，
+# 只在「要跑 arm64 发行版用户态」时才用（见 reports/build-env-cross-vs-podman-20261128.md §5）。
+#
+# 格式：`<pkg>` 一行一个；`#` 开头为注释；`#@group <名>` 只作分组标记（脚本忽略）。
+# 版本**不写在这里**：真源 = `rootfs/sysroot-trixie.lock`（脚本按需刷新），清单只表达「要什么」。
+#
+# 判据（加包后）：`bash scripts/sysroot-add.sh --check` ⇒ 每个 `.pc` 都能在 sysroot 里 `pkg-config --modversion` 出值，
+# 且 lock 与 sysroot/debs 里的实际版本逐条一致（漂了 rc=1）。
+
+#@group base —— glibc/内核头（所有交叉编都需要）
+libc6
+libc6-dev
+linux-libc-dev
+libffi-dev
+libffi8
+libpcre2-dev
+libpcre2-8-0
+zlib1g
+zlib1g-dev
+
+#@group glib —— libgmobile / phosh / osk-stub 共同基线
+libglib2.0-dev
+libglib2.0-0t64
+libgio-2.0-dev
+libjson-glib-dev
+libjson-glib-1.0-0
+
+#@group phoc —— phoc 0.46 / main 交叉编（wlroots 0.18 是 Debian 在版）
+libwlroots-0.18-dev
+libwayland-dev
+libwayland-client0
+libwayland-server0
+libwayland-cursor0
+libwayland-egl1
+wayland-protocols
+libwayland-bin
+libpixman-1-dev
+libpixman-1-0
+libinput-dev
+libinput10
+libxkbcommon-dev
+libxkbcommon0
+libudev-dev
+libudev1
+libseat-dev
+libseat1
+libdisplay-info-dev
+libdisplay-info2
+libdrm-dev
+libdrm2
+libgbm-dev
+libgbm1
+libegl-dev
+libegl1
+libgles-dev
+libgles1
+libgles2
+libgl-dev
+libgl1
+mesa-common-dev
+
+#@group phosh —— phosh 0.46 / main 交叉编（20 个 -dev 闭包，见 patches-userland/phosh-reclaim-20261128/BUILD.md §2）
+libappstream-dev
+libecal2.0-dev
+libedataserver1.2-dev
+libgcr-3-dev
+gsettings-desktop-schemas-dev
+libfeedback-dev
+libhandy-1-dev
+libnm-dev
+libpolkit-agent-1-dev
+libsoup-3.0-dev
+libmm-glib-dev
+libsecret-1-dev
+libupower-glib-dev
+libgnome-bluetooth-3.0-dev
+libcallaudio-dev
+libpulse-dev
+libpam0g-dev
+libadwaita-1-dev
+libevince-dev
+libgmobile-dev
+libgnome-desktop-3-dev
+libdconf-dev
+libqrcodegen-dev
+
+#@group droidloom —— droidloom-{wayland,audio,devices,gpu-server} 的 C 依赖（T44；不走 Arch sysroot）
+libpipewire-0.3-dev
+libspa-0.2-dev
+libpipewire-0.3-0t64

@@ -29,9 +29,18 @@ export PKG_CONFIG_LIBDIR="$SYSROOT/usr/lib/aarch64-linux-gnu/pkgconfig:$SYSROOT/
 export PKG_CONFIG_SYSROOT_DIR="$SYSROOT"   # 让 .pc 里的 /usr 前缀落进 sysroot（构建工具也跟着走 sysroot/usr/bin）
 
 cd "$SRC"
+# cross 文件里的 sys_root 必须与实际 SYSROOT 一致：meson 会给 pkg-config 变量再前缀一次 sys_root，
+# 不一致时 `wayland-protocols.pc` 的 pkgdatadir 会变成 <SYSROOT>/<sys_root>/usr/share/...（双重前缀，2026-11-28 实测）。
+CROSS=${CROSS:-$REPO/rootfs/cross-aarch64-phoc.ini}
+if ! grep -q "sys_root = '$SYSROOT'" "$CROSS" 2>/dev/null; then
+  CROSS=$(mktemp /tmp/cross-phoc-XXXX.ini)
+  sed "s|^sys_root = .*|sys_root = '$SYSROOT'|" "$REPO/rootfs/cross-aarch64-phoc.ini" > "$CROSS"
+  sed -i "s|^pkg_config_libdir = .*|pkg_config_libdir = '$SYSROOT/usr/lib/aarch64-linux-gnu/pkgconfig:$SYSROOT/usr/share/pkgconfig'|" "$CROSS"
+  echo "=== 生成匹配的 cross 文件：$CROSS（sys_root=$SYSROOT）"
+fi
 if [ ! -d "$BUILDDIR" ]; then
   echo "=== meson setup ($BUILDDIR)"
-  meson setup "$BUILDDIR" --cross-file "$REPO/rootfs/cross-aarch64-phoc.ini" \
+  meson setup "$BUILDDIR" --cross-file "$CROSS" \
     --buildtype=release -Dembed-wlroots=disabled -Dxwayland=enabled -Dtests=false -Dgtk_doc=false
 fi
 echo "=== ninja"

@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：780
+- 报告总数：781
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -209,6 +209,7 @@
 | `shellcheck` | 1 | `shellcheck-fix-20261120.md` |
 | `sn` | 1 | `sn-anchoring-audit-20261113.md` |
 | `ssot` | 1 | `ssot-merge-20261105-round2.md` |
+| `sysroot` | 1 | `sysroot-t47-zeroroot-20261128.md` |
 | `t44` | 1 | `t44-ubuntu-build-scoping-20261128.md` |
 | `t5` | 1 | `t5-q24-dataset-20261020.md` |
 | `t8` | 1 | `t8-elden-wake-check-20261127.md` |
@@ -1586,6 +1587,10 @@
 ## `ssot`（1）
 
 - `ssot-merge-20261105-round2.md` — SSOT 并入第二轮回执
+
+## `sysroot`（1）
+
+- `sysroot-t47-zeroroot-20261128.md` — T47：交叉编 sysroot 三步机械化（清单 / 零 root / 闭包+lock）—— 已落地并端到端验证
 
 ## `t44`（1）
 
