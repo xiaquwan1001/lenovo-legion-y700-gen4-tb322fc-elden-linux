@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：785
+- 报告总数：786
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -35,8 +35,8 @@
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
+| `comms` | 7 | `comms-track-20261129.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
-| `comms` | 6 | `comms-track-20261128-b.md` |
 | `device` | 6 | `device-window-20261121-night.md` |
 | `disk` | 6 | `disk-audit-20261126.md` |
 | `phosh` | 6 | `phosh-gestures-assessment-20261128.md` |
@@ -745,6 +745,16 @@
 - `camera-ae-helper-20261017.md` — 相机 AE 上游正解落地：libcamera sensor helper（s5kjns / gc08a8）
 - `camera-vk127-20261017.md` — 相机在 vk127（M1-7.3 重放线）上跑通 + 容器侧 camera provider 缺口
 
+## `comms`（7）
+
+- `comms-track-20261129.md` — D10 通信跟踪（2026-11-29 06:0x–06:3x CST，只读为主；一处外发已报备）
+- `comms-track-20261128-b.md` — D10 通信跟踪（D10 lane 增量快照，只读）— 邮件三箱 + lore + 用户态上游现查
+- `comms-track-20261128-c.md` — D10 通信跟踪（只读增量快照 `-c`）— outlook/himalaya 首扫 + USTC 复核 + 用户态现查
+- `comms-track-20261128-d.md` — D10 通信跟踪（只读增量 `-d`）— outlook/USTC 双箱 + 在飞系列现查 + phoc MR !829
+- `comms-track-20261128.md` — D10 通信跟踪（窗口 `2026-11-26T22:02Z` → `2026-11-27T22:17Z`）— 邮件 / lore / Mobian / phosh / GitHub（只读）
+- `comms-track-20261127-c.md` — 通信跟踪 D10-c 增量（窗口 `2026-11-27T03:20Z` → `2026-11-27T12:32Z`）— 只读
+- `comms-track-20261127.md` — D10 通信跟踪（2026-11-27，只读快照）— 邮件 / GitLab / GitHub / 其他
+
 ## `waydroid`（7）
 
 - `waydroid-proxy-err-20261030.md` — Waydroid 容器内浏览器 `ERR_PROXY_CONNECTION_FAILED` — 只读取证
@@ -754,15 +764,6 @@
 - `waydroid-camera-provider-64bit-20261018.md` — Waydroid 容器侧 camera provider：64-bit 自编 + 烘进 vendor.img（vk127，2026-10-18）
 - `waydroid-haptics-20261013.md` — Waydroid 马达透传（vibrator HAL → aw86927 FF）— 2026-10-13 实测
 - `waydroid-sensors-next-20261011.md` — 调查：Waydroid 传感器『下一步到底做什么』（2026-10-11，只读）
-
-## `comms`（6）
-
-- `comms-track-20261128-b.md` — D10 通信跟踪（D10 lane 增量快照，只读）— 邮件三箱 + lore + 用户态上游现查
-- `comms-track-20261128-c.md` — D10 通信跟踪（只读增量快照 `-c`）— outlook/himalaya 首扫 + USTC 复核 + 用户态现查
-- `comms-track-20261128-d.md` — D10 通信跟踪（只读增量 `-d`）— outlook/USTC 双箱 + 在飞系列现查 + phoc MR !829
-- `comms-track-20261128.md` — D10 通信跟踪（窗口 `2026-11-26T22:02Z` → `2026-11-27T22:17Z`）— 邮件 / lore / Mobian / phosh / GitHub（只读）
-- `comms-track-20261127-c.md` — 通信跟踪 D10-c 增量（窗口 `2026-11-27T03:20Z` → `2026-11-27T12:32Z`）— 只读
-- `comms-track-20261127.md` — D10 通信跟踪（2026-11-27，只读快照）— 邮件 / GitLab / GitHub / 其他
 
 ## `device`（6）
 
