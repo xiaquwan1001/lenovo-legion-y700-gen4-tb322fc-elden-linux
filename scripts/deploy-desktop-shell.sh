@@ -28,6 +28,8 @@
 #   d) `grim` 截图 > 20 KB（黑底转圈那种只有 ~33 KB 且**没有顶栏**，靠人眼/字节双门，
 #      脚本只判字节；顶栏判据见 PITFALLS 新增条）
 #   e) 「返回」关窗链在位（§15）：`wm.keybindings close` 解析后含 'XF86Back' + lisgd + uinput-back
+#   f) 传感器 FastRPC 服务不重启-loop（§20）：unit 与仓内一致 + `Type=simple` + `RestartPreventExitStatus` 含 4
+#      + `SubState=running` 且 `NRestarts=0` + 本 boot 无 `Could not attach to FastRPC node`（PITFALLS #772/#773）
 #
 # 回归门：scripts/doctor/22-desktop-chain.py（check-doctor §22）静态校验「包集/服务/坑号/手册步」
 #   四者不漂移——例如有人从 PKGS 里删掉 udev 或 phosh-osk-stub，§22 立刻 FAIL。
@@ -926,6 +928,42 @@ if [ -f "$SPS_SCRIPT" ] && [ -f "$SPS_UNIT" ]; then
 		{ [ "$_sps_sha" = "$SPS_SHA" ] && [ "$_sps_usha" = "$SPS_USHA" ] && [ "$_sps_en" = enabled ]; } \
 			&& ok "同步器就绪（两件 sha 一致 + enabled）" || no "装完仍不达标（${_sps_en:-?}）"
 		[ "$_sps_acc" = true ] && ok "HasAccelerometer=true" || no "HasAccelerometer=${_sps_acc:-?}（同步器要等 SSC 出数，最多 150 s）"
+	fi
+fi
+
+# 20) 传感器 FastRPC 服务不许「每 190 s 被杀一次」（2026-11-29，PITFALLS #772）
+#   现场：unit 用 Type=oneshot + TimeoutStartSec 把**长驻** hexagonrpcd 杀掉 → 逐次泄漏一个 DSP PD，
+#   533 次后 ADSP 拒 attach（ENOSPC）、传感器静默死 ~33 h，而 `systemctl --failed` 与三属性判据当时都看不出。
+#   判据五件：unit 与仓内逐字节一致 / Type=simple / RestartPreventExitStatus 含 4 / SubState=running 且 NRestarts=0 /
+#   本 boot 无 "Could not attach to FastRPC node"。
+echo "== 20) 传感器 FastRPC 服务不重启-loop（elden-sensorspd，#772）=="
+SSD_UNIT=$ROOT/packaging/elden-userland/files/etc/systemd/system/elden-sensorspd.service
+SSD_DST=/etc/systemd/system/elden-sensorspd.service
+if [ -f "$SSD_UNIT" ]; then
+	SSD_SHA=$(sha256sum "$SSD_UNIT" | cut -d' ' -f1)
+	_ssd_sha=$("${SSH[@]}" "sha256sum $SSD_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+	_ssd_type=$("${SSH[@]}" "systemctl show -p Type --value elden-sensorspd.service 2>/dev/null" 2>/dev/null || true)
+	_ssd_rp=$("${SSH[@]}" "systemctl show -p RestartPreventExitStatus --value elden-sensorspd.service 2>/dev/null" 2>/dev/null || true)
+	_ssd_sub=$("${SSH[@]}" "systemctl show -p SubState --value elden-sensorspd.service 2>/dev/null" 2>/dev/null || true)
+	_ssd_nr=$("${SSH[@]}" "systemctl show -p NRestarts --value elden-sensorspd.service 2>/dev/null" 2>/dev/null || true)
+	_ssd_att=$("${SSH[@]}" 'journalctl -b -u elden-sensorspd.service --no-pager 2>/dev/null | grep -c "Could not attach to FastRPC node"' 2>/dev/null || true)
+	if [ "$MODE" = check ]; then
+		[ "$_ssd_sha" = "$SSD_SHA" ] && ok "elden-sensorspd.service 与仓内一致" \
+			|| no "elden-sensorspd.service 缺或与仓内不一致（设备 ${_ssd_sha:-缺}）⇒ 重跑本脚本"
+		[ "$_ssd_type" = simple ] && ok "Type=simple（常驻服务不该有启动超时判据）" \
+			|| no "Type=${_ssd_type:-?}（要 simple：oneshot+TimeoutStartSec 会每 ~190 s 杀掉长驻 rpcd，PITFALLS #772）"
+		case " $_ssd_rp " in *" 4 "*) ok "RestartPreventExitStatus 含 4（ENOSPC 不重试）" ;;
+			*) no "RestartPreventExitStatus=${_ssd_rp:-?}（要含 4：DSP PD 耗尽时重试只会再漏一个 PD）" ;; esac
+		{ [ "$_ssd_sub" = running ] && [ "${_ssd_nr:-x}" = 0 ]; } && ok "SubState=running 且 NRestarts=0（没有静默重启 loop）" \
+			|| no "SubState=${_ssd_sub:-?} / NRestarts=${_ssd_nr:-?}（要 running / 0）"
+		[ "${_ssd_att:-x}" = 0 ] && ok "本 boot 无 'Could not attach to FastRPC node'" \
+			|| no "本 boot 有 ${_ssd_att:-?} 条 attach 失败（ENOSPC ⇒ DSP PD 耗尽，只能 reboot，PITFALLS #773）"
+	else
+		if [ "$_ssd_sha" != "$SSD_SHA" ]; then
+			"${SCP[@]}" "$SSD_UNIT" "$TAB:$SSD_DST" && "${SSH[@]}" "chmod 644 $SSD_DST; systemctl daemon-reload" && fix "已装 $SSD_DST" || no "装 $SSD_DST 失败"
+		fi
+		_ssd_sha=$("${SSH[@]}" "sha256sum $SSD_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+		[ "$_ssd_sha" = "$SSD_SHA" ] && ok "elden-sensorspd.service 已与仓内一致" || no "装完仍不一致（${_ssd_sha:-?}）"
 	fi
 fi
 

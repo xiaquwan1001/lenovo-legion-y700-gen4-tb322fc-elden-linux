@@ -67,6 +67,8 @@ Accel sent by driver (quirk applied): 0, 1, 9
 
 ## 6. 未做 / 待后续
 
-- **doctor 侧没有「NRestarts 不许长」判据**：本轮暴露的正是「unit 全绿但进程每 190 s 死一次」。可加一条（`scripts/deploy-desktop-shell.sh` 或 doctor 新增门）：`systemctl show -p NRestarts elden-sensorspd` 必须 0 且 `SubState=running` 持续 ≥ 300 s。未做（避免同一轮改门 + 改被测件）。
+- ~~doctor 侧没有「NRestarts 不许长」判据~~ **已补（2026-11-29 同轮，被测件先落地再上门）**：`scripts/deploy-desktop-shell.sh` 新增 **§20**，判据五件 =
+  unit 与仓内逐字节一致 / `Type=simple` / `RestartPreventExitStatus` 含 4 / `SubState=running` 且 `NRestarts=0` / 本 boot 无 `Could not attach to FastRPC node`。
+  实测：`--check` 全绿（MISS=0）；**反作弊**（判据改成 `oneshot` 的副本）= `MISS  Type=simple（…PITFALLS #772）`、`结果: 未达标（MISS=1）` ⇒ 门会红。
 - **DSP PD 槽位容量未知**：不知道 ADSP 一共给几个 sens PD；本轮 533 次泄漏才耗尽 ⇒ 单次数级 ≥ 数百。未测量（需要 DSP 侧日志/固件文档）。
 - 内核侧可否在 AP 侧断开时回收 DSP PD（`fastrpc_release` 路径是否该发 destroy PD）—— 属上游可讨论点，未调研。
