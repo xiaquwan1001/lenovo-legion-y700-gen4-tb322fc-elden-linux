@@ -12,6 +12,7 @@
 > ⑥ **补记（11-28 已收口但 §0 未记账）**：D14 反向接法结项（`reports/d14-reverse-wiring-20261128.md`）· T45 phoc 0.46 交叉编上机（`reports/build-env-cross-vs-podman-20261128.md`）· T44 四件 Ubuntu 路线打通（`reports/t44-ubuntu-build-scoping-20261128.md`）· T51 apk 基础设施 1–3 步（`reports/apk-install-mvp-20261128.md`）· T40 iris colorspace v3 10:36 实发（MID `<20261128023628.24408-1-…>`）· T42 fork 生态评估（`reports/droidloom-fork-survey-20261128.md`）· T48 `#763` 由 upstream 0.1.0-52 修掉（`reports/droidloom-upgrade-52-763-20261128.md`）。
 > ⑦ **设备现态**：见 `DEVICE/README.md` §1.1 ★现态（本轮 ssh 实测更新）；本轮发生过一次整机复位（06:0x），复位后自愈。
 > ⑩ **T29 U1–U6 上游件起草完成（无一件可投）**：6 目录 / 14 文件（每份 README 三问门齐、mr-draft 均带 AI 披露）⇒ U1 已提交（gmobile `!131`，仅 review 跟进）· U2 动机被用户 11-28 裁决否掉 · U3/U4/U6a 卡一次设备窗量化 · U6b 不发（无证据）· U5 HOLD（等协议层）。`reports/phosh-u1-u6-drafts-20261129.md`、`patches/upstream/phosh-u*-20261129/`。
+> ⑪b **报告/门现值（2026-11-29 收尾现查）**：`reports/` **790 篇 / 孤儿 0**（`reports-orphan-check --check` rc=0）、`docs-health` 0/0/0（170 文档）、`check-progress-counts` G1 36/37 · G2 10/13、`packaging/verify --offline` FAIL=0、用户态镜像门 同 sha 配对 35 / 漂移 0。
 > ⑪ **T51 双击 `.apk` 图形入口 + cell 默认路由收口**：`apk-install-gui`（zenity）+ `apk-install.desktop`（MIME 关联）+ `deploy-desktop-shell.sh §21` 五件判据（反作弊实测篡改 ⇒ MISS=1）；`--serial auto` 从 `adb devices` 挑唯一一台（0/多台都拒）。`reports/apk-install-verbs-20261129.md`。
 > ⑨ **droidloom `droidloom-wayland` 52 重编回填（T43/T38 补丁）**：52 升级把 4 个 runtime 件整体覆盖 ⇒ `/usr/bin/droidloom-wayland` = 52 原件 `01e3d30c…`，**T43 的两条 `text_input` 补丁随之丢失**（52 源码仍未含该修法）。已从 52 源树重打两贴（`0002` 对 52 上下文 hunk FAILED ⇒ 重生成 `0002b-…-for-52.patch`）、只重编该件并上机替换（新件 `19105ad1…` / 7 955 824 B / GLIBC 2.39，备份 52 原件在 `/root/droidloom-backup-20261129/`）：`cargo test` 101+8 passed、cell `Android is ready`、adb 在线、journal 无 error。其余 3 件留 52 原件（我方无补丁）。`reports/droidloom-52-wayland-t38-rebuild-20261129.md`、`PITFALLS #768` 补充节。
 > ⑧ **D10 通信（本轮父代理自跑；子代理卡在 keyring 锁的 IMAP 上已停）**：**droidloom `#65` 上游已关单**（维护者经机器人：正是 0.1.0-52 的 `b30e8d8` 修掉，要求升级重测）⇒ 已按「默认外发 + 报备」回帖实测（号段框 11 位逐键全落 + Settings 6 字对照，comment `7246731211`）；`#69`/`#48`、gmobile `!131`、phoc `!829`/`#125` 全无变化；**USTC INBOX 本轮未读（无图形会话 ⇒ keyring 锁）**，wayland-devel 那封仍 lore 404（待回订阅确认）。工具事实：`gitlab.gnome.org` API **必须 `curl --noproxy '*'`**（走本机代理一律 406）。`reports/comms-track-20261129.md`。
@@ -19,7 +20,7 @@
 
 ---
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-11-29 07:0x CST（父代理 ssh 逐件实测：**在机 = vk197**（`boot_b` sha `6341a981…`、`/dev/fastrpc-adsp` 在、`systemctl --failed`=0、19 个 video）+ 当天 19:00–22:3x 六件收口（T43/T46/T47/T49/T50/T52/T53）已入账；G2 主路线 = droidloom，Waydroid 未初始化））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-11-29 07:0x CST（父代理 ssh 逐件实测：**在机 = vk197**（`boot_b` sha `6341a981…`、`/dev/fastrpc-adsp` 在、`systemctl --failed`=0、19 个 video）+ 当天 19:00–22:3x 七件收口（T43/T46/T47/T49/T50/T52/T53）已入账；G2 主路线 = droidloom，Waydroid 未初始化））
 
 > **★ 2026-11-28 晚轮（19:00–23:2x 收口，父代理实测核对）**：
 > ① **T52 传感器结项**：mount matrix 终值 `diag(-1,1,-1)`（三轮目视联立：竖屏由 y、横屏由 x 决定）；平放 `AccelerometerTilt` = **face-up**；`iio-sensor-proxy 3.9-3elden`（0001 claim 竞态 + 0002 ALS deadband + 0003 平滑）⇒ 背光写入 **0 次/90 s**、`ambient-enabled` 已回 true。
@@ -96,7 +97,7 @@
 > 教训入库 `PITFALLS #745`。索引 10 篇在 `TASKS/sessions/2026-11-27-reports索引-*.md`。
 > ④ **D10 复扫（窗口 11-27T01:10Z→03:2xZ）**：人类 **0** / 机器人 **0** / 我方新增欠账 **0**；四个在飞系列**内容级全未进树**（next-20261126 `a9c48428cbd8`、torvalds 7.4.0-rc4）；
 > `hexagonrpc` PR #31 = OPEN / `MERGEABLE`+`UNSTABLE`、+1279−81/17 文件/6 提交、reviews 0/comments 0、**`Build+test` 5 次全 `action_required`**（首次贡献待维护者批准，非我方问题）。全账 `reports/comm-triage-20261127-b.md`。
-> ⑤ **D24 第二轮（主机侧）**：上游 open **33**、fork **29**；四条缺陷只有 1 条被既有 issue 覆盖（`#48`）；**「宿主缺 `denial_text_input_panel_manager_v1`」被否证**（上游用普通 `zwp_text_input_v3`）⇒ 改 T3 判据；
+> ⑤ **D24 第二轮（主机侧）**：上游 open **33**、fork **29**（2026-11-27 窗口；11-28 复查为 **32**，`reports/droidloom-fork-survey-20261128.md`）；四条缺陷只有 1 条被既有 issue 覆盖（`#48`）；**「宿主缺 `denial_text_input_panel_manager_v1`」被否证**（上游用普通 `zwp_text_input_v3`）⇒ 改 T3 判据；
 > 裁决 = **不整包跟 fork，只 cherry-pick 4 条 patch**（`patches/local/`）+ **先把 49 升到上游 51 再判 IME**（`4df8af9`）。`reports/droidloom-upstream-cluster-20261127.md`。
 > ⑥ 收尾门：`check-doctor` **FAIL=0 / WARN=3**（三条 C 类存量：源树不可核 67 行、账本登记例外、身份表降级一致）；`docs-health` **0/0/0**；
 > `check-progress-counts` **G1 36/37 · G2 10/13**；~~`reports-orphan-check --check` rc=0（710/710）~~ / ~~2026-11-28 复跑 rc=1（TOTAL 756–757、孤儿 12–13，已登记 T39）~~ ⇒ **现态（2026-11-29 复跑）= rc=0 / TOTAL 782 / 孤儿 0**（T39 已收口，判据统一进 doctor §33）；`git fsck` rc=0。
