@@ -1,0 +1,41 @@
+# build evidence 2026-11-28T20:45:57+08:00 (host Linux 7.0.0-44-generic, Ubuntu 26.04; cross target Debian 13 trixie arm64)
+## meson/ninja
+1.10.1
+1.13.2
+## setup: 370 log lines, rc=0
+## ninja: 533 steps, rc=0
+[532/533] Linking target calendar-server/phosh-calendar-server
+[533/533] Linking target tools/plugin-prefs
+
+## artifact
+-rw-r--r-- 1 xuqianhui xuqianhui 681824 Nov 28 20:45 phosh_0.46.0-3+deb13u1+elden1_arm64.deb
+Version: 0.46.0-3+deb13u1+elden1
+    2012 bytes,    19 lines      control
+    5349 bytes,    71 lines      md5sums
+
+## /usr/libexec/phosh (in deb)
+pkg/usr/libexec/phosh: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, inter
+da9b0a278365b7d31addc40ff769b28c597bc9be99c3cf0c69e21b99d18e63ce  pkg/usr/libexec/phosh
+marker string count: 1
+max GLIBC: GLIBC_2.38
+
+## NEEDED vs Debian original
+IDENTICAL
+
+## deb content (libexec)
+drwxr-xr-x root/root         0 2026-11-28 20:45 ./usr/libexec/
+-rwxr-xr-x root/root   2102320 2026-11-28 20:45 ./usr/libexec/phosh
+-rwxr-xr-x root/root     67920 2025-09-11 14:58 ./usr/libexec/phosh-calendar-server
+
+## debs fetched into throwaway sysroot copy: 556 (258M)
+## sysroot copy size: 1.6G
+
+## ---- 2026-11-28 21:2x 增量重建（0002 / +elden3）----
+ninja -C _build -j6: 4 步 rc=0（rotation-manager.c 重编 + 静态库/so/phosh 链接；无 -Wdeclaration-after-statement 警告）
+deb:   phosh_0.46.0-3+deb13u1+elden3_arm64.deb  sha256 02c78b2aa22496822eb59eb3a8fc0406e226d16b2d449108099ba735fa56fb75
+bin:   usr/libexec/phosh                          sha256 9c01c2593ea78dd1567f213c808a944beb97f948f8821346cb535247edebeb80
+strings: 'appeared (owner' => 1, 'Read HasAccelerometer' => 1, 'Claim retry' => 1
+NEEDED vs Debian orig: same set (libgdk_pixbuf-2.0 排序位不同)
+max GLIBC: GLIBC_2.38
+设备现装件 sha256（现查）= 9c01c2593ea78dd1567f213c808a944beb97f948f8821346cb535247edebeb80（21:10 apply）
+上机判据（21:11）= restart iio-sensor-proxy 后 2 s 重新 claim：ClaimAccelerometer 15 -> 16，phosh PID 378280 未变

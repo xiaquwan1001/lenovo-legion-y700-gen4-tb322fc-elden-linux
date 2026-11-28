@@ -1,0 +1,118 @@
+From 3a733a8fe2a1007440dcc7c678c8b8619fc425a8 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 28 Nov 2026 20:35:47 +0800
+Subject: [PATCH] rotation-manager: Re-claim accelerometer after sensor proxy
+ restart
+
+PhoshRotationManager only watches notify::has-accelerometer and
+notify::accelerometer-orientation of the net.hadess.SensorProxy
+GDBusProxy.  When iio-sensor-proxy is restarted the D-Bus name owner
+changes but both property values usually stay the same, so no notify
+handler runs.  self->claimed stays TRUE although the claim died with
+the old proxy instance, and the accelerometer is never claimed again in
+that session: automatic rotation silently stops until phosh is
+restarted.
+
+Watch notify::g-name-owner as well: reset our claimed bookkeeping
+(without trying to release a claim we no longer hold) and re-run the
+claim logic for the current mode/orientation-lock/blank state whenever a
+new owner appears.
+
+While at it tighten the early-out in set_orientation_locked(): deriving
+'do we need the sensor' from self->claimed == locked misses the case
+where the two drifted apart (exactly what happens after a proxy
+restart), so unconditionally let claim_or_release_accelerometer() decide
+and re-apply the orientation afterwards.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Assisted-by: pi coding agent (LLM)
+---
+ src/rotation-manager.c | 58 ++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 53 insertions(+), 5 deletions(-)
+
+diff --git a/src/rotation-manager.c b/src/rotation-manager.c
+index e9863b4..ddb6aa0 100644
+--- a/src/rotation-manager.c
++++ b/src/rotation-manager.c
+@@ -374,6 +374,47 @@ on_accelerometer_orientation_changed (PhoshRotationManager    *self,
+ }
+ 
+ 
++/**
++ * on_sensor_proxy_name_owner_changed:
++ * @self: The #PhoshRotationManager
++ * @pspec: The #GParamSpec of the changed property
++ * @sensor_proxy_manager: The #PhoshSensorProxyManager
++ *
++ * The sensor proxy can be restarted (e.g. by package upgrades or after
++ * configuration changes).  When that happens the D-Bus name owner changes
++ * but the property values we watch (HasAccelerometer, AccelerometerOrientation)
++ * can stay the same, so neither notify handler fires and we would never
++ * re-claim the accelerometer although the claim died with the old proxy
++ * instance.
++ *
++ * Reset our bookkeeping and re-run the claim logic for the current state.
++ */
++static void
++on_sensor_proxy_name_owner_changed (PhoshRotationManager    *self,
++                                    GParamSpec              *pspec,
++                                    PhoshSensorProxyManager *sensor_proxy_manager)
++{
++  g_autofree gchar *name_owner = NULL;
++
++  g_return_if_fail (PHOSH_IS_ROTATION_MANAGER (self));
++  g_return_if_fail (self->sensor_proxy_manager == sensor_proxy_manager);
++
++  name_owner = g_dbus_proxy_get_name_owner (G_DBUS_PROXY (sensor_proxy_manager));
++  g_debug ("Sensor proxy name owner changed: %s", name_owner ? name_owner : "none");
++
++  /* A claim we made against the previous proxy instance is gone, so don't try to
++   * release it - just forget it and re-claim below if we still want the sensor. */
++  self->claimed = FALSE;
++
++  /* Proxy is gone, ClaimAccelerometer would only fail; the claim is re-done
++   * when a name owner shows up again. */
++  if (!name_owner)
++    return;
++
++  claim_or_release_accelerometer (self);
++}
++
++
+ static void
+ on_monitor_configured (PhoshRotationManager   *self,
+                        PhoshMonitor           *monitor)
+@@ -499,6 +540,12 @@ phosh_rotation_manager_constructed (GObject *object)
+                             "notify::has-accelerometer",
+                             (GCallback) on_has_accelerometer_changed,
+                             self);
++
++  /* The proxy can be restarted underneath us; re-claim the sensor then. */
++  g_signal_connect_swapped (self->sensor_proxy_manager,
++                            "notify::g-name-owner",
++                            (GCallback) on_sensor_proxy_name_owner_changed,
++                            self);
+   on_has_accelerometer_changed (self, NULL, self->sensor_proxy_manager);
+ }
+ 
+@@ -630,11 +677,12 @@ phosh_rotation_manager_set_orientation_locked (PhoshRotationManager *self, gbool
+   self->orientation_locked = locked;
+   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ORIENTATION_LOCKED]);
+ 
+-  /* We don't need accel if orientation locked and vice versa */
+-  if (self->claimed == self->orientation_locked)
+-    claim_or_release_accelerometer (self);
+-  else
+-    match_orientation (self);
++  /* We don't need accel if orientation locked and vice versa.  Don't derive
++   * that from `self->claimed` - it can be stale (e.g. after the sensor proxy
++   * restarted), so always let claim_or_release_accelerometer() decide and
++   * re-apply the sensor orientation when we (still) have the sensor. */
++  claim_or_release_accelerometer (self);
++  match_orientation (self);
+ }
+ 
+ gboolean
+-- 
+2.53.0
+
