@@ -1,0 +1,30 @@
+# U1 变更文本草案（**未 apply、未编译**）
+#
+# 用途：把「上游 main 形态」的两处改动以 diff 文本留档，便于 review 时对照 MR 内容。
+# 基线文本来自上游 main 的同目录既有条目形态（fairphone,fp5.json / !129 的写法），
+# 未在本仓 clone main 树 ⇒ **paths/context 行不是 main 的真实上下文，不能直接 git apply**。
+# 真正已提交的件在上游分支 xuqianhui1001/gmobile:lenovo-elden-panel（MR !131, sha 4865aa8）。
+
+--- /dev/null
++++ b/data/devices/display-panels/lenovo,elden.json
+@@ -0,0 +1,8 @@
++{
++  "name": "Lenovo Legion Y700 Gen4",
++  "x-res": 1904,
++  "y-res": 3040,
++  "corner-radii": [80, 80, 80, 80],
++  "width": 119,
++  "height": 189,
++  "cutouts": []
++}
+--- a/data/gmobile.gresources.xml
++++ b/data/gmobile.gresources.xml
+@@
++    <file preprocess="json-stripblanks">devices/display-panels/lenovo,elden.json</file>
+
+# 数值出处（review 会被问的三条）
+#  corner-radii : 原厂 Android persist dump 的 WindowManager 状态
+#                 backup/HA2EXB0E-16+512/unique/part-persist.bin
+#                 RoundedCorner{position=TopLeft, radius=80, center=Point(80,80)} 及其余三角
+#  1904x3040    : /sys/class/drm/card0-DSI-1/modes（设备现查）
+#  width/height : 8.8" + 16:10 推算 → 118.6 x 189.4 mm（四舍五入 119/189），误差 <1%

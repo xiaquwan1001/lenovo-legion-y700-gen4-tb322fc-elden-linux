@@ -24,8 +24,11 @@ dst	kind	sha256	size	mode	repo_src
 /etc/udev/rules.d/70-elden-dma-heap.rules	udev-rule	4fa512367f7602581703e977f4ca1eaed42199faf8ae15f1a7f47986daced955	50	644	files/etc/udev/rules.d/70-elden-dma-heap.rules
 /etc/udev/rules.d/81-libssc-elden.rules	udev-rule	b3a408488fe91669f29caf0095e30e8d308d8930c28eefbeca99514dcac25c39	1808	644	files/etc/udev/rules.d/81-libssc-elden.rules
 /etc/udev/rules.d/99-elden-serial-mm-ignore.rules	config	a12e21917078fe42eeffb78facdda4672a5619b79486e1b9ca5a8725ef4d570c	611	644	files/etc/udev/rules.d/99-elden-serial-mm-ignore.rules
+/etc/xdg/autostart/droidloom-cell.desktop	autostart	b4d8ad156063e510f6a67dcf188130b0a0199ce3e3f89957d70f5dcb788089e5	379	644	files/etc/xdg/autostart/droidloom-cell.desktop
 /etc/xdg/autostart/elden-waydroid.desktop	config	84969f19d03b4541e1f1b5a3af5e909b1d4ff0747c3e187b353eca65aa67bc77	808	644	files/etc/xdg/autostart/elden-waydroid.desktop
 /init	init	47af5f7d5400f52b944ffd8d5517e38dfa99531667a5cc2f18919209f6e7a539	34584	755	files/init
+/usr/lib/elden/apk-install/apk_install.py	python	60b6c4d5f0c4666e1f8537d57d5a3559b06c98c13bcf4ede897b4cc5e97c4aab	66723	644	files/usr/lib/elden/apk-install/apk_install.py
+/usr/local/bin/apk-install-gui	script	ec5ba0d75ae59ca0becfe9fc9f1fc12ed4292ee7d6683d7dc94a3383a7055457	2610	755	files/usr/local/bin/apk-install-gui
 /usr/local/bin/bwrap	script	79b77b2f375039b2d361a603cbd7d587f110c2be8b09655938e25ed563a5064f	236	755	files/usr/local/bin/bwrap
 /usr/local/bin/elden-hapticd	elf	aca55cb143fd0506991e8031fe059b8213f8fc7f5a3e08fa0eef34d645a47bf3	729312	755	-
 /usr/local/bin/elden-ime-focusd	elf	8bfab82e2d872cd51c2dfd0842142307a6f0a6ceed5b19dc6448d0aebc73dab4	73416	755	-
@@ -62,6 +65,7 @@ dst	kind	sha256	size	mode	repo_src
 /usr/local/sbin/elden-keyboard-apply	script	12f3c93ee1685de774d6b4871b337eb22654148f3c8da138ebb3d6d3390f3f6c	2746	755	files/usr/local/sbin/elden-keyboard-apply
 /usr/local/sbin/elden-powerlog-mark.sh	script	b935b179eea5315c86899823f750d29853a774b1f3a5875510782b44a02fd505	1107	755	files/usr/local/sbin/elden-powerlog-mark.sh
 /usr/local/sbin/elden-powerlog.initd	script	cbb0bff806333d4ce7db22780bba7e727f4232577714884e722a091c655e686b	1039	755	files/usr/local/sbin/elden-powerlog.initd
+/usr/local/sbin/elden-sensorproxy-sync.sh	script	3ddfaa2fec9e1e0fa6296a5d0bfc2a6a388cdc06f70ddc54492cc621ad918349	1844	755	files/usr/local/sbin/elden-sensorproxy-sync.sh
 /usr/local/sbin/elden-sensorspd-start	script	f453885d8f4e5141839bc5efa3e898c3337be422126ac5b068f928ddf38d8860	570	755	files/usr/local/sbin/elden-sensorspd-start
 /usr/local/sbin/elden-session-root	script	1190def52f4942b50bdc5c69811c21ff8303c324635677a6899d0008d10927e7	552	755	files/usr/local/sbin/elden-session-root
 /usr/local/sbin/elden-session-user	script	015fbb3ba59619bbc40968464c380f2a27119a878b589045038c36331d98abf9	3704	755	files/usr/local/sbin/elden-session-user
@@ -91,7 +95,7 @@ dst	kind	sha256	size	mode	repo_src
 /usr/local/sbin/wd-ctl.sh	script	1f6e7af9918fa8c6d34e5e2d7f3d0f103efe28adda8471b32a91cac38302a91d	5203	755	files/usr/local/sbin/wd-ctl.sh
 /usr/local/sbin/wd-restart.sh	script	166cca88642b85c74e1b4e7fc812a2d761bf962a5e3dbae46da33dd473fc0c6b	816	755	files/usr/local/sbin/wd-restart.sh
 /usr/local/sbin/wifi-scan-refresh.sh	script	c50e42c8f45b2071d2d04cf58106c738a716122b1d89648fc636b4b09fbce233	4524	755	files/usr/local/sbin/wifi-scan-refresh.sh
-/usr/local/sbin/elden-sensorproxy-sync.sh	script	3ddfaa2fec9e1e0fa6296a5d0bfc2a6a388cdc06f70ddc54492cc621ad918349	1844	755	files/usr/local/sbin/elden-sensorproxy-sync.sh
+/usr/share/applications/apk-install.desktop	script	9729709db2791adf0f75f7ec2c35402f48fb3a80ba2be98bd1ed0de9d775eadf	405	644	files/usr/share/applications/apk-install.desktop
 /usr/share/applications/elden-keyboard-settings.desktop	data	916273cb7b1e85fb75b5475884e9cf162d6b2a5c91240bc96ea860fdbf9125e4	265	644	files/usr/share/applications/elden-keyboard-settings.desktop
 /usr/share/elden-pinyin/META.json	data	0a335765af01671246672ff1809de19f7ea4d4aee42fd5e7d7a3f1b4895569c7	139	644	files/usr/share/elden-pinyin/META.json
 /usr/share/elden-pinyin/shards/a.json	data	065b56eeabdb422fbb4bd5aeddbfaa08cfd194da9b6ea4df065e97050fac5f84	31552	644	files/usr/share/elden-pinyin/shards/a.json
@@ -117,4 +121,3 @@ dst	kind	sha256	size	mode	repo_src
 /usr/share/elden-pinyin/shards/x.json	data	a0f9f0b7f01e921a988f6f55966ee5ad822fc64416f00e573cc41ae0d2e267f1	131215	644	files/usr/share/elden-pinyin/shards/x.json
 /usr/share/elden-pinyin/shards/y.json	data	8d32a48a1530519ff7791bd1f60a357e84b5acba676d2d2229c1e3d056054658	166992	644	files/usr/share/elden-pinyin/shards/y.json
 /usr/share/elden-pinyin/shards/z.json	data	9f86024fcd819a2a19085157f367e41457883e95d3361fcfca9f33f0afe1217d	178416	644	files/usr/share/elden-pinyin/shards/z.json
-/etc/xdg/autostart/droidloom-cell.desktop	autostart	b4d8ad156063e510f6a67dcf188130b0a0199ce3e3f89957d70f5dcb788089e5	379	644	files/etc/xdg/autostart/droidloom-cell.desktop

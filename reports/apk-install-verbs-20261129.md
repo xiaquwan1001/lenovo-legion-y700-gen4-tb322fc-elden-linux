@@ -90,3 +90,43 @@ $ bash scripts/check-doctor.sh --fast     # 34 节含在内，总墙钟 3.111s�
 - 自测 **T12** 覆盖三态（1 台接受 / 多台拒 / 0 台拒）+ 显式 serial 直通 ⇒ `--self-test` 现 **12/12 + R1**。
 - 设备实测：`uninstall com.ProjectMoon.LimbusCompany --serial auto --ssh elden` ⇒ 自动解析成 `adb -s 10.177.0.2:5555 uninstall …`；
   `plan ~/apk-20261125/limbus --ssh elden` 同样解析成功（`mode=adb-install-multiple`）。
+
+---
+
+## 7. 追加（同轮）：双击 `.apk` 图形入口 + MIME 关联（T51 的「双击关联」项）
+
+设备事实先查：`zenity` 在、PyGObject GTK3 可导入、`notify-send` 不在 ⇒ 用 zenity 做对话框。
+
+| 件 | 落点 | 作用 |
+|---|---|---|
+| `tools/apk-install/apk_install.py` | `/usr/lib/elden/apk-install/apk_install.py`（644） | 工具本体（设备侧用本地 adb，不带 `--ssh`） |
+| `packaging/elden-userland/files/usr/local/bin/apk-install-gui` | `/usr/local/bin/apk-install-gui`（755） | zenity 三对话框：选包 → 计划确认 → 进度 → 结果；`APK_INSTALL_GUI_DRY=1` 只打印命令（供门/自测） |
+| `packaging/elden-userland/files/usr/share/applications/apk-install.desktop` | `/usr/share/applications/`（644） | `MimeType=application/vnd.android.package-archive`，`Exec=…%f`，`NoDisplay=true`（不进网格） |
+
+注册与判据：`update-desktop-database` + `xdg-mime default apk-install.desktop application/vnd.android.package-archive`。
+
+**`deploy-desktop-shell.sh` 新增 §21**（幂等，判据四件 + 一件自检）：
+```
+$ scripts/deploy-desktop-shell.sh --check      # 装后
+== 21) 双击 .apk 图形入口（apk-install-gui + MIME 关联，#T51）==
+  ok    apk_install.py 与仓内一致（/usr/lib/elden/apk-install/apk_install.py）
+  ok    apk-install-gui 与仓内一致
+  ok    apk-install.desktop 与仓内一致
+  ok    MIME 默认处理器 = apk-install.desktop
+  ok    设备上 --self-test 绿（12/12 hard checks + reversal=PASS -> SELF-TEST PASS）
+结果: 达标（MISS=0）
+```
+**反作弊（门会红）**：往设备上的 `apk-install-gui` 追加一行注记后
+```
+  MISS  apk-install-gui 缺或与仓内不一致（设备 0b94bb06…）⇒ 重跑本脚本
+结果: 未达标（MISS=1）
+```
+重跑 deploy（不带 `--check`）即恢复，再 `--check` 回到 MISS=0。
+
+其它实测：`APK_INSTALL_GUI_DRY=1 /usr/local/bin/apk-install-gui /tmp/fake/app.apk`
+→ `python3 /usr/lib/elden/apk-install/apk_install.py install "/tmp/fake/app.apk" --serial auto --execute`；
+`desktop-file-validate` = rc=0（仅一条 Categories 可扩展的 hint）。
+`MANIFEST.tsv` 补 3 行（工具源同步进 `files/usr/lib/elden/apk-install/`），`packaging/verify.sh --offline` = **FAIL=0**。
+
+**未做**：真双击装一个包（要用户手指 + 一个真 apk；1.34 GB 的 limbus 走 USB-NCM 很慢）。
+程序内选择器/进度条的视觉细节也没人看过 ⇒ 列为待目视项。

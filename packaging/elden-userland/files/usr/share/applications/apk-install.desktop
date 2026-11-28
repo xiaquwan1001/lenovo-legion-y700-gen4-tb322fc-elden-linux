@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Install Android app
+Name[zh_CN]=安装安卓应用
+Comment=Install an APK / XAPK / APKS into the droidloom cell
+Comment[zh_CN]=把 APK / XAPK / APKS 装进 droidloom cell
+Exec=/usr/local/bin/apk-install-gui %f
+Icon=package-x-generic
+Terminal=false
+Categories=System;PackageManager;
+MimeType=application/vnd.android.package-archive;
+NoDisplay=true
+StartupNotify=false

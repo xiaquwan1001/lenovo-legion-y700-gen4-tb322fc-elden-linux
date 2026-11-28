@@ -1,0 +1,65 @@
+# U2 变更文本草案 —— **伪 diff（PSEUDO-DIFF，不可 `git apply`）**
+#
+# 原因：本 lane 未 clone phosh `main`，也没有在树上生成 hunk（纪律：只写文本、不编译）。
+# 行号与上下文取自本机 /tmp/ph046/phosh-0.46.0（0.46.0 上游 tarball），main 上会漂移
+# （报告记 main 的 PHOSH_HOME_DRAG_THRESHOLD 在 home.c:37，本机 0.46 在 :31）。
+# 用途：只表达「改哪几处、改成什么」；真做 MR 时必须在 main 树上重生 diff 并走 CI。
+
+--- a/data/mobi.phosh.shell.gschema.xml
++++ b/data/mobi.phosh.shell.gschema.xml
+@@
+   <!-- 参照同文件已有的 osk-unfold-delay（0.46 tarball :110-118）形态：
+        type="d" + 范围写在 description 里（GSettings 无范围约束能力） -->
++    <key name="home-drag-threshold" type="d">
++      <default>0.3</default>
++      <summary>Home bar drag threshold</summary>
++      <description>
++        Fraction of the output height the home bar must be dragged up before
++        the overview unfolds. Valid values are [0.1,0.6]. Lower values unfold
++        sooner.
++      </description>
++    </key>
++    <key name="animation-speed" type="d">
++      <default>1.0</default>
++      <summary>Animation duration multiplier</summary>
++      <description>
++        Multiplier applied to shell animation durations (revealer, app grid
++        transitions). 1.0 is the built-in timing, larger is slower. This does
++        not replace org.gnome.desktop.interface enable-animations.
++        Valid values are [0.25,4.0].
++      </description>
++    </key>
+--- a/src/home.c
++++ b/src/home.c
+@@
+-#define PHOSH_HOME_DRAG_THRESHOLD 0.3
++/* Default; overridden by mobi.phosh.shell home-drag-threshold */
++#define PHOSH_HOME_DRAG_THRESHOLD_DEFAULT 0.3
+@@
+-                       "threshold", PHOSH_HOME_DRAG_THRESHOLD,
++                       "threshold", priv->drag_threshold,
+@@
+   g_settings_bind (settings, "osk-unfold-delay",
+                    self->osk_toggle_long_press, "delay-factor",
+                    G_SETTINGS_BIND_GET);
++  g_settings_bind (settings, "home-drag-threshold",
++                   self, "drag-threshold",
++                   G_SETTINGS_BIND_GET);
+--- a/src/revealer.c
++++ b/src/revealer.c
+@@
+-  self->transition_duration = 400;
++  self->transition_duration = PHOSH_ANIMATION_SPEED (400);
+--- a/src/app-grid.c
++++ b/src/app-grid.c
+@@
+-  hdy_deck_set_transition_duration (HDY_DECK (priv->deck), 200);
++  hdy_deck_set_transition_duration (HDY_DECK (priv->deck),
++                                    PHOSH_ANIMATION_SPEED (200));
+
+# 未决设计点（必须在 issue/MR 里让维护者定，别自己拍）
+#  1. animation-speed 的落点：直接在各处乘，还是集中在 src/animation.c 的 duration 换算里
+#     （后者更干净，但 revealer/deck 不走 PhoshAnimation ⇒ 需要新 helper）。
+#  2. home-drag-threshold 是「占屏高比例」还是「px」：比例更稳（分辨率无关），但与
+#     PHOSH_HOME_BAR_HEIGHT（px）混用，要先统一单位口径。
+#  3. 与 phoc #385（底部下拉 reachability）抢同一片底部区域 ⇒ 上游若要同时做，需先约定优先级。

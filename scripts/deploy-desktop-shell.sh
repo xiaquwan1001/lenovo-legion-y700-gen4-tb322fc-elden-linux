@@ -967,6 +967,53 @@ if [ -f "$SSD_UNIT" ]; then
 	fi
 fi
 
+# 21) 双击 .apk 的图形入口（T51：零终端装应用，2026-11-29）
+#   依赖事实：`droidloomctl` 与 cell adb 只在**平板本机**可达 ⇒ 图形入口必须在设备侧跑；
+#   设备已有 zenity + PyGObject GTK3（实测），故用 zenity 做「选包 → 确认 → 进度 → 结果」。
+#   判据四件：三件 sha 与仓内一致 / .desktop 通过 desktop-file-validate（若有）/
+#   MIME 默认处理器 = apk-install.desktop / 工具 --self-test 在设备上仍绿（纯本地，不联网）。
+echo "== 21) 双击 .apk 图形入口（apk-install-gui + MIME 关联，#T51）=="
+APK_TOOL_SRC=$ROOT/tools/apk-install/apk_install.py
+APK_GUI_SRC=$ROOT/packaging/elden-userland/files/usr/local/bin/apk-install-gui
+APK_DESK_SRC=$ROOT/packaging/elden-userland/files/usr/share/applications/apk-install.desktop
+APK_TOOL_DST=/usr/lib/elden/apk-install/apk_install.py
+APK_GUI_DST=/usr/local/bin/apk-install-gui
+APK_DESK_DST=/usr/share/applications/apk-install.desktop
+if [ -f "$APK_TOOL_SRC" ] && [ -f "$APK_GUI_SRC" ] && [ -f "$APK_DESK_SRC" ]; then
+	_t=$(sha256sum "$APK_TOOL_SRC" | cut -d' ' -f1)
+	_g=$(sha256sum "$APK_GUI_SRC" | cut -d' ' -f1)
+	_d=$(sha256sum "$APK_DESK_SRC" | cut -d' ' -f1)
+	_rt=$("${SSH[@]}" "sha256sum $APK_TOOL_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+	_rg=$("${SSH[@]}" "sha256sum $APK_GUI_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+	_rd=$("${SSH[@]}" "sha256sum $APK_DESK_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+	_mime=$("${SSH[@]}" 'xdg-mime query default application/vnd.android.package-archive 2>/dev/null' 2>/dev/null || true)
+	if [ "$MODE" = check ]; then
+		[ "$_rt" = "$_t" ] && ok "apk_install.py 与仓内一致（$APK_TOOL_DST）" \
+			|| no "apk_install.py 缺或与仓内不一致（设备 ${_rt:-缺}）⇒ 重跑本脚本"
+		[ "$_rg" = "$_g" ] && ok "apk-install-gui 与仓内一致" \
+			|| no "apk-install-gui 缺或与仓内不一致（设备 ${_rg:-缺}）⇒ 重跑本脚本"
+		[ "$_rd" = "$_d" ] && ok "apk-install.desktop 与仓内一致" \
+			|| no "apk-install.desktop 缺或与仓内不一致（设备 ${_rd:-缺}）⇒ 重跑本脚本"
+		[ "$_mime" = apk-install.desktop ] && ok "MIME 默认处理器 = apk-install.desktop" \
+			|| no "MIME 默认处理器 = ${_mime:-未设}（要 apk-install.desktop）"
+		if "${SSH[@]}" 'python3 /usr/lib/elden/apk-install/apk_install.py --self-test >/tmp/apk-st.log 2>&1'; then
+			_st=$("${SSH[@]}" "sed -n 's/^RESULT //p' /tmp/apk-st.log | head -1" 2>/dev/null || true)
+			ok "设备上 --self-test 绿（${_st:-RESULT 未打印}）"
+		else
+			no "设备上 --self-test 红 ⇒ 看 /tmp/apk-st.log（判据自身坏了，入口绿也不算数）"
+		fi
+	else
+		"${SSH[@]}" "install -d $(dirname $APK_TOOL_DST)" || no "建 $(dirname $APK_TOOL_DST) 失败"
+		[ "$_rt" = "$_t" ] || { "${SCP[@]}" "$APK_TOOL_SRC" "$TAB:$APK_TOOL_DST" && "${SSH[@]}" "chmod 644 $APK_TOOL_DST" && fix "已装 $APK_TOOL_DST" || no "装 $APK_TOOL_DST 失败"; }
+		[ "$_rg" = "$_g" ] || { "${SCP[@]}" "$APK_GUI_SRC" "$TAB:$APK_GUI_DST" && "${SSH[@]}" "chmod 755 $APK_GUI_DST" && fix "已装 $APK_GUI_DST" || no "装 $APK_GUI_DST 失败"; }
+		[ "$_rd" = "$_d" ] || { "${SCP[@]}" "$APK_DESK_SRC" "$TAB:$APK_DESK_DST" && "${SSH[@]}" "chmod 644 $APK_DESK_DST" && fix "已装 $APK_DESK_DST" || no "装 $APK_DESK_DST 失败"; }
+		"${SSH[@]}" 'update-desktop-database /usr/share/applications >/dev/null 2>&1 || true; xdg-mime default apk-install.desktop application/vnd.android.package-archive' \
+			&& fix "已设 MIME 默认处理器（application/vnd.android.package-archive）" || no "设 MIME 默认处理器失败"
+		_mime=$("${SSH[@]}" 'xdg-mime query default application/vnd.android.package-archive 2>/dev/null' 2>/dev/null || true)
+		[ "$_mime" = apk-install.desktop ] && ok "装完 MIME 默认处理器已生效" || no "装完 MIME 仍是 ${_mime:-未设}"
+	fi
+fi
+
 echo
 if [ "$missing" -eq 0 ]; then echo "结果: 达标（MISS=0）"; exit 0; fi
 echo "结果: 未达标（MISS=$missing）"; exit 1

@@ -1,0 +1,60 @@
+#!/bin/sh
+# apk-install-gui — 双击 .apk 的图形入口（phosh 桌面，零终端）。
+#
+# 为什么存在（T51）：`droidloomctl install` 只在**平板本机**可用，而用户手上是桌面；
+#   双击 .apk 若没有 MIME 关联就只能开终端。本脚本用 zenity（设备已有）做三件事：
+#     ① 选包（双击触发时 $1 已是文件，直接用它）② 装（cell 内 adb，serial 自动挑）
+#     ③ 结果/日志弹窗。
+# 判据（人工，≤3 次点击）：双击 .apk → 确认弹窗 → 「安装」→ 完成弹窗 → 应用网格出现图标。
+#
+# 环境变量：
+#   APK_INSTALL_GUI_DRY=1   只打印将要执行的命令后退出（供自测/门用，不弹窗）
+#   APK_INSTALL_SERIAL      覆盖 adb serial（默认 auto = 从 `adb devices` 挑唯一一台）
+set -u
+TOOL=${APK_INSTALL_TOOL:-/usr/lib/elden/apk-install/apk_install.py}
+SERIAL=${APK_INSTALL_SERIAL:-auto}
+
+if [ ! -f "$TOOL" ]; then
+	echo "apk-install-gui: 缺工具 $TOOL（先跑 deploy-desktop-shell.sh）" >&2
+	exit 1
+fi
+
+APK=${1:-}
+if [ -z "$APK" ]; then
+	APK=$(zenity --file-selection --title="选择要安装的 APK / .xapk / .apks" \
+		--file-filter="Android 包 (*.apk *.xapk *.apks) | *.apk *.xapk *.apks" 2>/dev/null) || exit 0
+	[ -n "$APK" ] || exit 0
+fi
+
+CMD="python3 $TOOL install \"$APK\" --serial $SERIAL --execute"
+if [ "${APK_INSTALL_GUI_DRY:-0}" = 1 ]; then
+	printf '%s\n' "$CMD"
+	exit 0
+fi
+
+# 计划先给人看一眼（包名/版本/分片数），拒绝装错包
+PLAN=$(python3 "$TOOL" plan "$APK" --serial "$SERIAL" 2>&1) || {
+	zenity --error --title="解析失败" --no-wrap --text="$PLAN" 2>/dev/null
+	exit 2
+}
+zenity --question --title="安装 Android 应用？" --no-wrap \
+	--text="$(printf '%s' "$PLAN" | sed -n '3,8p')\n\n将写入 droidloom cell（保留数据 -r）。继续？" \
+	2>/dev/null || exit 0
+
+LOG=$(mktemp "${TMPDIR:-/tmp}/apk-install-gui.XXXXXX")
+# 安装可能很久（分片包可达 GB 级）：后台跑 + 不定量进度条，结束后看返回码
+( python3 "$TOOL" install "$APK" --serial "$SERIAL" --execute > "$LOG" 2>&1; echo "rc=$?" >> "$LOG" ) &
+while kill -0 $! 2>/dev/null; do
+	echo "# 正在安装 $(basename "$APK")…"
+	sleep 2
+done | zenity --progress --title="安装中" --no-cancel --auto-close --pulsate 2>/dev/null
+
+if grep -q '^rc=0$' "$LOG"; then
+	zenity --info --title="完成" --no-wrap --text="安装成功。应用图标会出现在网格里。\n\n$(grep -E 'postcheck' "$LOG" | head -2)" 2>/dev/null
+	rc=0
+else
+	zenity --text-info --title="安装失败" --filename="$LOG" 2>/dev/null
+	rc=1
+fi
+rm -f "$LOG"
+exit $rc
