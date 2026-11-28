@@ -71,4 +71,4 @@ Accel sent by driver (quirk applied): 0, 1, 9
   unit 与仓内逐字节一致 / `Type=simple` / `RestartPreventExitStatus` 含 4 / `SubState=running` 且 `NRestarts=0` / 本 boot 无 `Could not attach to FastRPC node`。
   实测：`--check` 全绿（MISS=0）；**反作弊**（判据改成 `oneshot` 的副本）= `MISS  Type=simple（…PITFALLS #772）`、`结果: 未达标（MISS=1）` ⇒ 门会红。
 - **DSP PD 槽位容量未知**：不知道 ADSP 一共给几个 sens PD；本轮 533 次泄漏才耗尽 ⇒ 单次数级 ≥ 数百。未测量（需要 DSP 侧日志/固件文档）。
-- 内核侧可否在 AP 侧断开时回收 DSP PD（`fastrpc_release` 路径是否该发 destroy PD）—— 属上游可讨论点，未调研。
+- ~~内核侧可否在 AP 侧断开时回收 DSP PD~~ **已静态核对（2026-11-29）**：`fastrpc_device_release()` 在**每次** close 都会发 `FASTRPC_RMID_INIT_RELEASE`（载荷 = `fl->client_id`，`fl->client_id` 在 open 时就由 `fastrpc_session_alloc()` 赋值）⇒ 「AP 侧漏了 release」这条假说不成立。泄漏机制仍未确证，三条候选（attach 中途被 kill 的乱序 / sensors PD 单例配额 / kernel 路径 `msg->client_id = 0` 的记账错位）与各自的判别实验见 `reports/adsp-pd-leak-static-analysis-20261129.md`。

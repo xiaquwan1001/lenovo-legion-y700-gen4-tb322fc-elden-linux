@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：789
+- 报告总数：790
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -114,6 +114,7 @@
 | `BOUNDARY` | 1 | `BOUNDARY-2026-10-10-clean-base.md` |
 | `Q24` | 1 | `Q24-Q28-INDEX.md` |
 | `a` | 1 | `a-slot-h5-three-way-20261121.md` |
+| `adsp` | 1 | `adsp-pd-leak-static-analysis-20261129.md` |
 | `arch` | 1 | `arch-audit-20261127.md` |
 | `assets` | 1 | `assets-inventory-20261023.md` |
 | `autonomous` | 1 | `autonomous-test-cycle-20261125.md` |
@@ -1215,6 +1216,10 @@
 ## `a`（1）
 
 - `a-slot-h5-three-way-20261121.md` — 安卓 a 槽：H5 三发对照（2026-11-21 下午，上机，全部失败且现象一致）
+
+## `adsp`（1）
+
+- `adsp-pd-leak-static-analysis-20261129.md` — ADSP PD 泄漏：AP 侧 attach/release 是对称的，那槽位是怎么被占满的？（2026-11-29 静态分析）
 
 ## `arch`（1）
 

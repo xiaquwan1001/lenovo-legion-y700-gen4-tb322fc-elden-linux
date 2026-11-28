@@ -1,0 +1,44 @@
+# ADSP PD 泄漏：AP 侧 attach/release 是对称的，那槽位是怎么被占满的？（2026-11-29 静态分析）
+
+> 来源：`reports/sensors-attach-flap-pdleak-20261129.md`（现场：533 次 kill/restart 之后所有 attach 返回 DSP `ENOSPC(28)`，只有 reboot 能清）。
+> 本文只做**内核侧静态核对**，回答一个具体问题：**AP 侧释放路径到底有没有把 DSP 的 PD 释放掉？**
+> 结论先行：**代码路径是对称的**（close ⇒ `FASTRPC_RMID_INIT_RELEASE`），所以「AP 侧漏了 release」这条最直觉的假说不成立；
+> 真正的机制本轮**未能确证**（缺 DSP 侧可见性），本文把三条候选与各自的判别实验写清楚，供后续一次设备窗或上游提问使用。
+
+## 1. 代码路径（`build/daily/drivers/misc/fastrpc.c`，= 在机内核 `7.3.1-debug-vk189-suspend` 源）
+
+| 步骤 | 位置 | 事实 |
+|---|---|---|
+| open | `fastrpc_device_open()` `:1757` | `fastrpc_session_alloc()` 里 **`fl->client_id = i + 1`**（`session_idx + 1`，注释写明「any non-zero ID will work」） |
+| attach | `fastrpc_init_attach(fl, pd)` `:1842` | `fl->pd = pd`；发 `FASTRPC_RMID_INIT_ATTACH`，`client_id` 放在 `args[0]` |
+| invoke 发送 | `fastrpc_invoke_send()` `:1264-1268` | `msg->client_id = fl->client_id`，**但 `if (kernel) msg->client_id = 0;`** ⇒ 内核发起的 invoke（attach/release 都是 `kernel=true`）在消息头里 client_id 恒 **0**，真正的 client_id 只走 `args[0]` 载荷 |
+| release | `fastrpc_device_release()` `:1737` | **先调 `fastrpc_release_current_dsp_process(fl)`**（`:1721`，发 `FASTRPC_RMID_INIT_RELEASE`，载荷 = `fl->client_id`），再 `list_del` + `fastrpc_session_free` + `fastrpc_user_put` |
+| 结论 | — | **只要 fd 关闭，AP 侧一定发过 RELEASE**。因此「kill 之后没人 release」不成立 —— kill 只会让 close 更快发生 |
+
+## 2. 那为什么槽位会被占满？三条候选（按可解释度排序）
+
+| # | 候选机制 | 支持它的事实 | 判别实验（一次设备窗即可） |
+|---|---|---|---|
+| **C1** | **attach 中途被 kill ⇒ DSP 侧「已计数、未完成」**：`INIT_ATTACH` 是同步 RPC，`TimeoutStartSec` 的 `SIGTERM`→`SIGKILL` 落在 attach 未返回时；RELEASE 与 ATTACH 在 DSP 侧**乱序**（或 RELEASE 在 attach 尚未建立 PD 时被当成 no-op）⇒ 计数只增不减 | 现场是「进程被 systemd 定时杀掉」而非正常退出；且 533 次后**所有** attach 都 ENOSPC（= 计数到顶），重启（DSP 复位）即恢复 | 让 `hexagonrpcd-patched` 正常一次性 attach 后**主动** `kill -TERM`（不经 systemd 超时），再 attach：若仍能 attach ⇒ 正常退出不泄漏，C1 成立度高 |
+| **C2** | **sensors PD 是单例、有 attach 上限**（DSP 侧 `sns_pd` 只允许 N 次 attach 生命周期），RELEASE 不解配额 | 只有 sensors PD 出问题；root PD（`INIT_ATTACH`）在同一时刻也报 ENOSPC —— 但两者都经同一 DSP 侧 PD 管理器 | 复位后连续做 `attach → 立即 close` 若干次（不经 rpcd 常驻），看第几次开始 ENOSPC ⇒ 得**确切上限数字** |
+| **C3** | **`msg->client_id = 0`（kernel 路径）使 DSP 把 attach/release 记在「client 0」上，配对语义错位** | 代码事实；`args[0]` 里 client_id 与消息头不一致，DSP 若按消息头记账就会全部记到 0 号 | 对照：用非 kernel 路径（用户态 `FASTRPC_IOCTL_INVOKE`）做一次 attach 语义等价操作，看 DSP 计数是否不同 —— 需要 DSP 侧日志 |
+
+**本轮能确定的**：C1/C2/C3 都**没有被证伪**；本文**不主张**「这是内核 bug」，也不据此发上游邮件。
+
+## 3. 给上游提问（备料，未发）
+
+若日后要提，问题形状应当是（而不是「你们的驱动有 bug」）：
+
+> *On SM8750 (ADSP sensor PD), after N attach/release cycles the DSP returns ENOSPC(28) for `FASTRPC_IOCTL_INIT_ATTACH_SNS`.
+> `fastrpc_release_current_dsp_process()` is reached on every close, so the AP side looks symmetric. Is there a documented
+> limit on sensor-PD attach lifecycles, and is `INIT_RELEASE` after an interrupted (killed mid-RPC) attach expected to
+> decrement it? Which DSP-side counter/log would show it?*
+
+需要随附的证据：本目录报告的 533 次计数与 journal 原文、`client_id` 走 `args[0]` 与 `msg->client_id = 0` 的代码引用（本文 §1）。
+**前提**：先把 C1/C2 的判别实验做掉（一次设备窗），否则提问会带着未验证的猜测。
+
+## 4. 与工程处置的关系（不变）
+
+- 现场修法仍是 unit 侧（`Type=simple` + `RestartPreventExitStatus=4` + 限速进 `[Unit]`）= `PITFALLS #772`，**不依赖**本文结论；
+- **复位只能 reboot**（`PITFALLS #773`）；
+- 机器判据 = `deploy-desktop-shell.sh §20`（五件）+ doctor §22 新增的锚点校验（`#772` 的两条锚点在 deploy 脚本里，删了立刻红）。

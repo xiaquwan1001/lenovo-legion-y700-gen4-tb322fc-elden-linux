@@ -109,6 +109,11 @@ ANCHORS = [
     ('#684', TSYNC, 'date -u -s', 'HTTP Date 头落到系统时钟（NTP 全失败时）'),
     ('#685', SCRIPT, 'usb0-host-route', '默认路由常驻自愈'),
     ('#685', SCRIPT, 'resolved.conf.d', 'resolved 上游 DNS'),
+    # 2026-11-29 新增：传感器 FastRPC 服务不许重启-loop（#772）—— 这一坑的静默性极强：
+    #   unit 全绿、三属性 true，但进程每 190 s 被杀一次，逐次泄漏 DSP PD，最后 attach 全 ENOSPC。
+    #   判据锚点必须在 deploy 脚本里（§20），删了它 grep 立刻红。
+    ('#772', SCRIPT, 'elden-sensorspd.service', '传感器 FastRPC 服务判据（§20 的五件之一）'),
+    ('#772', SCRIPT, 'RestartPreventExitStatus', 'ENOSPC 不许重试（每次重试再漏一个 DSP PD）'),
 ]
 
 
