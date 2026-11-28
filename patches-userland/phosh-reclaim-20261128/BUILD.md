@@ -145,7 +145,7 @@ strings _build/src/phosh | grep -c 'appeared (owner'      # 1
 
 ---
 
-## 8. 上游 `main` 的构建/回归**当前在本机不可复现**（2026-11-29 实测，重要）
+## 8. 上游 `main` 的构建/回归环境（2026-11-29 二次验证 **已跑通**；初版曾记「不可复现」，保留沿革）
 
 上一节记的「完整 main 树编译通过 714 步」是**当时那套临时环境**的一次性结论；那套 sysroot 状态已随 `/tmp` 清理消失，
 本轮（2026-11-29）按本文件口径重跑，撞到两道**环境级**障碍，都不是补丁的问题：
@@ -164,11 +164,44 @@ strings _build/src/phosh | grep -c 'appeared (owner'      # 1
 2. 修 `/opt/elden/arm64-sid` 的 pc 路径（把 `glib-compile-schemas` 等 build-tool 变量改指 aarch64 侧），
    或在 meson **native file** 里 override 这几个 build tool（`glib_compile_schemas`/`glib_compile_resources`/`glib_mkenums`）。
 
-**② 的现成草稿已入仓**（2026-11-29，只差一次 `meson setup` 验证）：
-- `rootfs/cross-aarch64-phosh-main.ini`（sid arm64 sysroot 交叉文件，含 `sys_root` 与 pkgconfig 路径）
+**② 方案已跑通（2026-11-29 二次验证，环境可用）**：
+- `rootfs/cross-aarch64-phosh-main.ini`（sid arm64 sysroot 交叉文件，含 `sys_root`、pkgconfig 路径、`exe_wrapper`）
 - `rootfs/native-phosh-main-sid.ini`（把 glib 家族 build tool 指回 sysroot 的 aarch64 版）
 - `rootfs/tools/sid-arm64-tool.sh` / `rootfs/tools/cc-aarch64-sid.sh`（qemu-binfmt 执行 sysroot 工具 / 带 `--sysroot` 的 cc）
-- 用法：`ELDEN_SID_SYSROOT=/opt/elden/arm64-sid meson setup _b_main --cross-file rootfs/cross-aarch64-phosh-main.ini --native-file rootfs/native-phosh-main-sid.ini -Dman=false -Dgtk_doc=false -Dtests=false`
-- **未验证**：本轮没有跑 setup（避免为验证环境再花一大段），下次直接跑上面这条命令即可判「② 是否成立」。
+- `rootfs/tools/qemu-aarch64-sid.sh`（跑测试的目标机 wrapper，见下「关键发现」）
 
-在此之前，T53 的「MR 前仍需回归测试」= **BLOCKED（环境）**，别把它当「还没跑」。
+**实测（`/tmp/phosh-src/phosh` @ `726bf75`，2026-11-29 07:4x）**：
+
+| 步骤 | 命令 | 结果 |
+|---|---|---|
+| 配置（无测试） | `meson setup _b_main … -Dtests=false` | ✅ rc=0，324 targets |
+| 全量编译 | `ninja -j8` | ✅ **718/718**，`src/phosh` = ELF ARM aarch64 |
+| 配置（含测试） | `meson setup _b_test … -Dtests=true` | ✅ rc=0 |
+| 全量编译 | `ninja -j8` | ✅ **975/975**（含 47 个测试二进制） |
+| 跑测试 | `xvfb-run -a meson test -j4` | ✅ **45 OK / 2 FAIL**（2 FAIL 都是环境缺失，非代码，见下） |
+
+**关键发现（第一版草稿漏了，会让回归假绿）**：cross file 有 `needs_exe_wrapper = true` 却**没定义 `exe_wrapper`** 时，
+meson 会把**所有目标机测试判 `SKIP`（exit status 77）**——第一轮看到「37 SKIP / 9 OK」像是全过，其实一条 mv 测试都没跑。
+补 `exe_wrapper = rootfs/tools/qemu-aarch64-sid.sh` 后才真跑（45→OK）。**凡是用 cross file 跑测试，务必确认 exe_wrapper 在位、SKIP 数不异常高。**
+
+**2 个 FAIL 都是环境缺失（诚实 SKIP，非补丁问题）**：
+1. `tools - phosh:check-deprecated-ui-props` exit 127 —— 宿主没装 `xmlstarlet`（装它要 root）；
+2. `unit - phosh:camera-manager` SIGABRT —— `Failed to create PipeWire context`（本机无 PipeWire runtime）。
+
+**可复现命令（T53 回归门）**：
+```sh
+cd /tmp/phosh-src/phosh   # main @ 726bf75；仓库不镜像源码，用时现 clone
+ELDEN_SID_SYSROOT=/opt/elden/arm64-sid xvfb-run -a -s "-screen 0 1024x768x24" \
+  meson setup _b_test --cross-file /home/xuqianhui/y700-elden/rootfs/cross-aarch64-phosh-main.ini \
+    --native-file /home/xuqianhui/y700-elden/rootfs/native-phosh-main-sid.ini \
+    -Dman=false -Dgtk_doc=false -Dtests=true
+ninja -C _b_test -j8
+ELDEN_SID_SYSROOT=/opt/elden/arm64-sid xvfb-run -a -s "-screen 0 1024x768x24" meson test -C _b_test -j4
+```
+判据（门）= `ninja` 全绿 + `meson test` 的 FAIL 只允许上面 2 个环境缺失项、SKIP 数 = 0。
+
+**补丁进场后的回归（2026-11-29 已跑）**：`git apply` `upstream-main/0001-…-main.diff` 到同一 `main@726bf75` → `ninja -C _b_test` rc=0（recompile `rotation-manager.c`）→ `meson test` **45 OK / 2 FAIL**（与未打补丁同值，2 FAIL 仍是 camera-manager/pipewire + check-deprecated/xmlstarlet）⇒ **补丁零回归**。
+
+> **Xvfb 串行跑**：`-j4` 并行实测碰到一次 `cannot open display :99`（共享 Xvfb 竞态，单跑 3/3 通过）——要权威数字用 `-j1`，或每测试单独 `xvfb-run`。`-j1` 全量 ~30s。
+
+⇒ T53 的「MR 前仍需回归测试」= **已做（环境 UNBLOCKED + 补丁零回归）**。剩余上游动作 = main 件真机跑 + 开 issue/MR（需真机与投递窗口，非本轮）。
