@@ -1,0 +1,55 @@
+From: Guido Günther <agx@sigxcpu.org>
+Subject: [PATCH 2/2] layer-shell-effects: Compensate for offset when accepting drag gesture
+
+Backport of upstream phoc MR !828 (head sha 3e432b38f032cfadeeec8e401a0fc289c77a4bef,
+milestone Phosh 0.60.0, Closes: https://gitlab.gnome.org/World/Phosh/phoc/-/work_items/374)
+to the device-in-version phoc 0.46.0.
+
+Applied verbatim (byte-identical diff body, provenance header added);
+`patch -p1 --dry-run --fuzz=0` is clean on the pristine 0.46.0 tree.
+Verified against the 0.46 code path: the accept call site and the drag
+struct match upstream main at the time of !828.
+
+Upstream MR: https://gitlab.gnome.org/World/Phosh/phoc/-/merge_requests/828
+---
+diff --git a/src/layer-shell-effects.c b/src/layer-shell-effects.c
+index 515f635d10bb325268efd0fb17888e0ebee3e248..c7e8a4900b6e9b308575d88c53210863bc89f851 100644
+--- a/src/layer-shell-effects.c
++++ b/src/layer-shell-effects.c
+@@ -63,6 +63,9 @@ struct _PhocDraggableLayerSurface {
+   struct {
+     /* Margin at gesture start */
+     int      start_margin;
++    /* Gesture offset when the drag got accepted */
++    double   accept_off_x;
++    double   accept_off_y;
+     /* Threshold until drag is accepted */
+     int      pending_accept;
+     /* Threshold until drag is rejected */
+@@ -1430,6 +1433,8 @@ phoc_draggable_layer_surface_drag_start (PhocDraggableLayerSurface *drag_surface
+ 
+   drag_surface->drag.pending_accept = 0;
+   drag_surface->drag.pending_reject = 0;
++  drag_surface->drag.accept_off_x = 0;
++  drag_surface->drag.accept_off_y = 0;
+ 
+   apply_state (drag_surface, PHOC_DRAGGABLE_SURFACE_STATE_PENDING);
+   return drag_surface->state;
+@@ -1519,7 +1524,16 @@ phoc_draggable_layer_surface_drag_update (PhocDraggableLayerSurface *drag_surfac
+     return drag_surface->state;
+   }
+ 
+-  accept_drag (drag_surface, off_x, off_y);
++  /* Start moving from the position at which the gesture got accepted. Otherwise
++   * we'd jump by the accept threshold. */
++  if (drag_surface->state == PHOC_DRAGGABLE_SURFACE_STATE_PENDING) {
++    drag_surface->drag.accept_off_x = off_x;
++    drag_surface->drag.accept_off_y = off_y;
++  }
++
++  accept_drag (drag_surface,
++               off_x - drag_surface->drag.accept_off_x,
++               off_y - drag_surface->drag.accept_off_y);
+ 
+   return drag_surface->state;
+ }
