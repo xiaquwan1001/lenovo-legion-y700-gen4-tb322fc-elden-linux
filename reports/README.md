@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：852
+- 报告总数：853
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -26,9 +26,9 @@
 | `ime` | 11 | `ime-single-stack-20261124.md` |
 | `mobian` | 11 | `mobian-lts-mr-prep-20261129.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
+| `comms` | 10 | `comms-track-20261129-b.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
-| `comms` | 9 | `comms-track-20261129-b.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
@@ -671,6 +671,19 @@
 - `sensors-692-backport-test-20261126.md` — 工单 S2 — fastrpc SENSORS_PD 回移试验核（传感器 #692 根因假设检验）· 2026-11-26
 - `sensors-hexagonrpcd-20261126.md` — 工单 S：`hexagonrpcd -s` 开机即硬崩的根因分析与落地路线（2026-11-26）
 
+## `comms`（10）
+
+- `comms-track-20261129-b.md` — D10 通信跟踪 · 2026-11-29 第二轮（lane A，只读）
+- `comms-track-20261129-c.md` — D10 通信跟踪 · 2026-11-29 晚第三轮（lane D10，只读 + 起草，零投递）
+- `comms-track-20261129-e.md` — D10 通信跟踪 · 2026-11-29 第三轮（lane D10，只读增量 `-e`）
+- `comms-track-20261129.md` — D10 通信跟踪（2026-11-29 06:0x–06:3x CST，只读为主；一处外发已报备）
+- `comms-track-20261128-b.md` — D10 通信跟踪（D10 lane 增量快照，只读）— 邮件三箱 + lore + 用户态上游现查
+- `comms-track-20261128-c.md` — D10 通信跟踪（只读增量快照 `-c`）— outlook/himalaya 首扫 + USTC 复核 + 用户态现查
+- `comms-track-20261128-d.md` — D10 通信跟踪（只读增量 `-d`）— outlook/USTC 双箱 + 在飞系列现查 + phoc MR !829
+- `comms-track-20261128.md` — D10 通信跟踪（窗口 `2026-11-26T22:02Z` → `2026-11-27T22:17Z`）— 邮件 / lore / Mobian / phosh / GitHub（只读）
+- `comms-track-20261127-c.md` — 通信跟踪 D10-c 增量（窗口 `2026-11-27T03:20Z` → `2026-11-27T12:32Z`）— 只读
+- `comms-track-20261127.md` — D10 通信跟踪（2026-11-27，只读快照）— 邮件 / GitLab / GitHub / 其他
+
 ## `b5`（9）
 
 - `b5-apss-wdt-static-review-20261126.md` — B5 APSS Watchdog 备料静态复核（2026-11-26）
@@ -694,18 +707,6 @@
 - `camss-v3-reply-draft-20261029.md` — camss 线程回信（2026-10-29，**已发送**）
 - `camss-v3-vs-upstream-v6-20261029.md` — camss v3 候选 × 上游高通 v6 逐枚对照 — 2026-10-29
 - `camss-upstream-response-20261028.md` — camss（M4）上游回信与元数据整改 — 2026-10-28
-
-## `comms`（9）
-
-- `comms-track-20261129-b.md` — D10 通信跟踪 · 2026-11-29 第二轮（lane A，只读）
-- `comms-track-20261129-e.md` — D10 通信跟踪 · 2026-11-29 第三轮（lane D10，只读增量 `-e`）
-- `comms-track-20261129.md` — D10 通信跟踪（2026-11-29 06:0x–06:3x CST，只读为主；一处外发已报备）
-- `comms-track-20261128-b.md` — D10 通信跟踪（D10 lane 增量快照，只读）— 邮件三箱 + lore + 用户态上游现查
-- `comms-track-20261128-c.md` — D10 通信跟踪（只读增量快照 `-c`）— outlook/himalaya 首扫 + USTC 复核 + 用户态现查
-- `comms-track-20261128-d.md` — D10 通信跟踪（只读增量 `-d`）— outlook/USTC 双箱 + 在飞系列现查 + phoc MR !829
-- `comms-track-20261128.md` — D10 通信跟踪（窗口 `2026-11-26T22:02Z` → `2026-11-27T22:17Z`）— 邮件 / lore / Mobian / phosh / GitHub（只读）
-- `comms-track-20261127-c.md` — 通信跟踪 D10-c 增量（窗口 `2026-11-27T03:20Z` → `2026-11-27T12:32Z`）— 只读
-- `comms-track-20261127.md` — D10 通信跟踪（2026-11-27，只读快照）— 邮件 / GitLab / GitHub / 其他
 
 ## `m3v5`（9）
 

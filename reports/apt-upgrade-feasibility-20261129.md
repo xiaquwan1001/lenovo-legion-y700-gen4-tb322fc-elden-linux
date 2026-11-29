@@ -117,3 +117,20 @@
 - 本报告待挂索引（孤儿门 `scripts/reports-orphan-check.py --check` 会 FAIL）：建议挂 `TASKS/GAPS.md` §5（新增 Q 行，结论一行 + 指回本报告）或 `TASKS/NEXT.md` 升级相关条目；**由父代理裁决落点**，本 lane 未改任何索引文档。
 - 设备留态：熄屏空闲（原状）、phoc=1、greetd active、droidloom user 服务 active、`systemctl --failed` 空、设备锁已归还。
 - 原始日志：`reports/artifacts/apt-upgrade-feasibility-20261129/`（step1-snapshot / step2-network / step2b-lists-names / step3-update-main / step4a-upgrade-dryrun / step4bc-dryruns / step4d-security(+full) / step5-policy / step5-kernel-droidloom-locate / step5-droidloom-{service,ldd,owners,owners2} / step5-baseline / step5-dpms / step5-grim-baseline / step7-zerochange）。
+
+## 7. 父代理独立复核（2026-11-29 19:2x–19:3x，全部只读）
+
+口径：不改设备任何状态，`Dir::State::Lists`/`Dir::Cache` 重定向到 `/tmp` 后现取 lists，跑完删临时目录。
+
+| 复核项 | 父代理读数 | 与 lane 结论 |
+|---|---|---|
+| `apt -s upgrade`（现态 sources） | `Inst` **99** / `Remv` **0** / rc=0 | 一致 |
+| sources 补 `trixie-updates` + `trixie-security` 两行（临时 SourceList）后 `-s upgrade` | `Inst` **113** / `Remv` **0** | lane 的 93 = **只加 security 一档**；差额 20 件 = `trixie-updates` 独占的点版本更新。**结论不变（0 删除）** |
+| security 通道的两个大跳 | `libwebkit2gtk-4.1-0` `2.52.6-1~deb13u1 → 2.54.3-1~deb13u1`（`Debian-Security:13`）、`openssl 3.5.7→3.5.9` | 逐条复现 |
+| 自编件不被冲 | `phoc` installed=candidate=**0.46.0-1**（dpkg 状态 `hi`）；`phosh` **0.59.0-elden1**（priority 100）> archive 0.46.0-3+deb13u1；`mesa-libgallium` installed=candidate=**26.1.6-1~bpo13+1** | 一致 |
+| divert / 缓存 / 根分区 | 3 处（phoc→`.dpkg-dist`、phosh-osk-stub→`.dpkg-dist`、libgmobile.so.0→`.dpkg-dist`）/ archives **1419** / `/` = **ext4** | 一致 |
+| 设备在机态 | phoc/phosh 0.59.0 进程各 1、cell `Android is ready`（release 54）、adb `10.177.0.2` 在线 | 与 T66/T64 判据一致 |
+
+**父代理追加的两条结论（并入 §4 前置）**：
+1. 现状 sources **同时缺 `trixie-updates` 与 `trixie-security`**（`/etc/apt/sources.list` 只有 `trixie main contrib non-free` + backports + mozilla）⇒ 只补 security 仍会漏 `13.8` 点版本更新；建议两行一起补（USTC 镜像的 `debian-security trixie-security` 实测可达、签名正常，`update` rc=0）。
+2. 因此「A 档」的准确数字 = **113 升 / 0 删 / 0 暂缓**（不是 93）；93 只是 security 单通道口径。
