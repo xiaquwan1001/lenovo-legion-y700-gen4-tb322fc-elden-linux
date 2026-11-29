@@ -36,3 +36,13 @@
 - `apt autoremove` 现在会删 **5** 个包（升级后残留的旧依赖）；本轮**未执行**，等一次无事窗口再单独跑并复核。
 - `packages.mozilla.org` 不可达（外部网络面），Firefox 走该源的话本轮不会更新。
 - 未做全量人工回归（仅脚本判据）；`webkit2gtk 2.52.6→2.54.3` 建议下次有人用浏览器时顺手目视一次。
+
+## 4. 升级的真实副作用（当场发现并处理）
+- **`wireless-regdb` 2026.09.03-1~deb13u1** 在本次 116 包里被升 —— 它替换了设备上 4 个我们记账的固件文件：
+  `/lib/firmware/regulatory.db{,-debian,-upstream}`、`regulatory.db.p7s{,-debian,-upstream}`。
+  check-doctor §36「设备固件台账漂移」当场变红（4 条 sha 不一致），**这是门的正确行为**，不是升级坏了。
+- 处置 = **重定基**（不是回滚）：`versions/firmware-manifest.tsv` 四行更新为新 sha（`regulatory.db*` = `7e236cae…`/6348 B、
+  `.p7s-debian` = `a9917847…`/1118 B、`.p7s-upstream` = `50332f0d…`/1085 B），note 注明来源包与 `-debian`/`-upstream` 现同内容
+  （`/etc/alternatives/regulatory.db` → `-debian`）。重跑 doctor §36 = 绿。
+- 教训（值得记住）：**apt 升级会动 `dpkg -S` 之外的"手工拷贝"名字**（`-debian`/`-upstream` 后缀是项目自造的并列副本），
+  所以「apt 只碰包管文件」这个假设对本机固件目录不成立；升级后必跑 §36。
