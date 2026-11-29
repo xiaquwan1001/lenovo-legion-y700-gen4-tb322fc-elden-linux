@@ -413,3 +413,9 @@ vk197	num_ne_tag	vk197 = vk196 的 DTB 变体（`Image.gz` 与 vk195/196 逐字�
 #   vk198 = 正式基线（已刷 boot_b），736-replay = 同日零写盘验证件，两者都是同一棵树同一 trio 的正常产物。
 vk198	uts_dup	正式基线件与同日验证件 736-replay 共享 UTS 串（刻意不改 LOCALVERSION 的设计后果），本体无错	uts=7.3.6-debug-vk189-suspend-g563bea0f74a5 payload=49321ae0b923 src=563bea0f74a5 refs=branch:baseline-736,v7.3.6-base flags=src_missing|kbin_shared2|uts_dup2
 736-replay	uts_dup	同上的另一方：零写盘验证件，被 vk198 牵连成 uts_dup2，本体无错	uts=7.3.6-debug-vk189-suspend-g563bea0f74a5 payload=503b41279d0f src=563bea0f74a5 refs=branch:baseline-736,v7.3.6-base flags=src_missing|uts_dup2
+
+# ★2026-11-29 晚：chip id 0x44050001 线三个件同源同 UTS（a6726a2def8f），刻意不改 LOCALVERSION。
+#   vk199 = 正式基线（已刷 boot_b）；736-chipid = 同日零写盘正例件；736-dtsonly = 同日零写盘「DT 单边回退」阴性对照件。
+vk199	uts_dup	正式基线件与同日 736-chipid/736-dtsonly 共享 UTS 串（设计后果），本体无错	uts=7.3.6-debug-vk189-suspend-ga6726a2def8f src=a6726a2def8f refs=branch:chipid-44050001
+736-chipid	uts_dup	同上的另一方：零写盘正例件，被 vk199 牵连成 uts_dup2，本体无错	uts=7.3.6-debug-vk189-suspend-ga6726a2def8f src=a6726a2def8f
+736-dtsonly	uts_dup	同上的另一方：零写盘阴性对照件（DT 回退 5000 + catalog 5001），本体无错	uts=7.3.6-debug-vk189-suspend-ga6726a2def8f src=a6726a2def8f

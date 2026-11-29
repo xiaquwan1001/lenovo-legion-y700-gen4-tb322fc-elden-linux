@@ -136,3 +136,6 @@ vk189	boot-elden-vk189.img	4da9a8b69fc8-dirty
 vk190	boot-elden-vk190.img	4da9a8b69fc8-dirty
 vk192	boot-elden-vk192.img	4bdf1711b5c0
 vk64	boot-elden-vk64.img	d02658e63cf6
+# ★2026-11-29 晚：`vk199` = 7.3.6 + chip id 0x44050001（分支 chipid-44050001 = a6726a2de），已刷 boot_b；
+#   736-chipid / 736-dtsonly = 同日零写盘 A/B 件，与 vk199 同源同 UTS（刻意不改 LOCALVERSION）。
+vk199	boot-elden-vk199.img	a6726a2def8f

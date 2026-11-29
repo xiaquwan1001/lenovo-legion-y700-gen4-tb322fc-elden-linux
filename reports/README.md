@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：853
+- 报告总数：856
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -42,11 +42,11 @@
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `device` | 6 | `device-window-20261121-night.md` |
 | `disk` | 6 | `disk-audit-20261126.md` |
+| `phoc` | 6 | `phoc-059-device-bundle-20261129.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `dwc3` | 5 | `dwc3-v16-20261125.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
-| `phoc` | 5 | `phoc-059-device-bundle-20261129.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
@@ -186,6 +186,7 @@
 | `mailbox` | 1 | `mailbox-cleanup-20261102.md` |
 | `mainline` | 1 | `mainline-upstream-audit-20261122.md` |
 | `mdss` | 1 | `mdss-int2-evidence-20261113.md` |
+| `mesa` | 1 | `mesa-a830-chipid-build-20261129.md` |
 | `migration` | 1 | `migration-rebuild-audit-20261017.md` |
 | `misc` | 1 | `misc-20261117.md` |
 | `moonlight` | 1 | `moonlight-client-deploy-20261127.md` |
@@ -239,6 +240,7 @@
 | `vk151` | 1 | `vk151-daily-candidate-20261023.md` |
 | `vk172` | 1 | `vk172-modular-v2-build-20261026.md` |
 | `vk198` | 1 | `vk198-736-persist-20261129.md` |
+| `vk199` | 1 | `vk199-5001-persist-20261129.md` |
 | `voice` | 1 | `voice-input-feasibility-20261129.md` |
 | `warn` | 1 | `warn-remediation-20261125.md` |
 | `wifi` | 1 | `wifi-scan-stale-20261019.md` |
@@ -848,6 +850,15 @@
 - `disk-cleanup-20261116.md` — 磁盘清理第二轮执行账 — 2026-11-16（承接 `reports/disk-cleanup-20261115.md`）
 - `disk-cleanup-20261115.md` — 磁盘清理评估与执行账 — 2026-11-15（第二轮，承接 `.pi/reports/disk-audit-2026-11-15.md`）
 
+## `phoc`（6）
+
+- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
+- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
+- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
+- `phoc-ime-popup-mr-20261129.md` — phoc IME popup MR 底稿（T28 P2）— 2026-11-29
+- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
+- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
+
 ## `build`（5）
 
 - `build-env-cross-vs-podman-20261128.md` — 交叉编 sysroot vs podman：长期手动管理负担评估（2026-11-28，用户提问）
@@ -879,14 +890,6 @@
 - `gpu-truth-20261129.md` — GPU 真值取证：sm8750 elden 在机（7.3.1 vk189 / a830 catalog）B1/B3/B4/B5/B6/B7 读数
 - `gpu-truth-external-20261129.md` — Adreno 830 chip id / speedbin 真值：外部 + 本地双路取证（主机 lane N，零设备）
 - `gpu-minfreq-ab-20261125.md` — GPU `min_freq` 525 → 160 MHz 的 A/B：**无收益**（2026-11-25 21:05，设备窗）
-
-## `phoc`（5）
-
-- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
-- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
-- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
-- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
-- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
 ## `tasks`（5）
 
@@ -1568,6 +1571,10 @@
 
 - `mdss-int2-evidence-20261113.md` — MDSS/INT2 三问取证（B3）— 2026-11-13
 
+## `mesa`（1）
+
+- `mesa-a830-chipid-build-20261129.md` — 主机侧构建报告 — Mesa 26.1.6 + A830v1 chip-id（T70 / lane mesa-a830）
+
 ## `migration`（1）
 
 - `migration-rebuild-audit-20261017.md` — 换机后「可重建进度」审计（2026-10-17）
@@ -1779,6 +1786,10 @@
 ## `vk198`（1）
 
 - `vk198-736-persist-20261129.md` — vk198 = 7.3.6 正式进 boot_b（含 chip id 决策反转与 slim-ramdisk 陷阱）（2026-11-29 晚，父代理）
+
+## `vk199`（1）
+
+- `vk199-5001-persist-20261129.md` — vk199 = 7.3.6 + Adreno 830v1（chip id `0x44050001`）进 boot_b（T70 收口，2026-11-29 晚，父代理）
 
 ## `voice`（1）
 

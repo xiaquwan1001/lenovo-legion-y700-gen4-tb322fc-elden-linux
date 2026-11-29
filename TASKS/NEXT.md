@@ -85,10 +85,10 @@
 | **T58** | 输入法语音输入（A：stevia 0.59 speech 回移；B：pw-record+whisper 临时链） | 🟡 A 需重编 osk-stub；B 需一次设备窗 | `TASKS/next/T58.md` |
 | **T60** | phosh 系 0.46→0.59 对齐（已由 T66 整批上机） | ✅ 2026-11-29 晚收口（父代理复跑 ime-single-stack C1–C9 FAIL=0） | `TASKS/next/T60.md` |
 | **T67** | 内核 LTS 重放（仅作 Mobian MR 前置）：主机侧已出件、未上机 | 🟡 主机侧已出件 + MR 备料齐；未上机（T41 前置） | `TASKS/next/T67.md` |
-| **T69** | 跟上游内核差量（a830 已进 mainline：A 类可删 ~330 行 / B 类 8 处适配） | 🟡 ①②已出件；B1/B3 待上机读真值 | `TASKS/next/T69.md` |
-| **T70** | Mesa 26.1.6 缺 Adreno 830v1 表项 ⇒ 解锁 GPU chip id 0x44050001 | ⬜ 未开工（主机侧备料已齐） | `TASKS/next/T70.md` |
+| **T69** | 跟上游内核差量（a830 已进 mainline：A 类可删 ~330 行 / B 类 8 处适配） | 🟡 B1 chip id 已上机（vk199）；B3 speedbin 待取 fuse | `TASKS/next/T69.md` |
+| **T70** | Mesa 缺 Adreno 830v1 表项 ⇒ 解锁 GPU chip id 0x44050001 | ✅ 2026-11-29 晚收口（5001 上机 + vk199 持久化，830v1 硬件渲染） | `TASKS/next/T70.md` |
 | **T56** | §7 M 系列 5 条漂移已逐行合并 | 🟡 五行已合并；①补 ping/作废重做待用户裁决 | `TASKS/next/T56.md` |
-| **T71** | 设备 apt 更新（安全档）：可行性已过，等一次写窗 | 🆕 评估完成（113 升/0 删，2 前置） | `TASKS/next/T71.md` |
+| **T71** | 设备 apt 更新（安全档）：可行性已过，等一次写窗 | 🆕 评估完成（113 升/0 删，2 前置；Mesa 已 hold+divert 不受影响） | `TASKS/next/T71.md` |
 | **T37** | 四处上游线程跟进（常设 D10 顺带）：gmobile !131 review、droidloom #69 表态、phoc… | 🟡 常设跟踪；!829 归档待核、协议结论后回 | `TASKS/next/T37.md` |
 
 > **路由（2026-11-29 拆分）**：开放项正文（原行逐字）= `TASKS/next/T##.md`（索引 `TASKS/next/README.md`）；已收口行（本轮 19 行 + 前批 29 行）= `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` / `2026-11-29-§4.0a收口项下沉.md`。历史引用 `TASKS/NEXT.md T##` / §4.0a 由此跳转。
