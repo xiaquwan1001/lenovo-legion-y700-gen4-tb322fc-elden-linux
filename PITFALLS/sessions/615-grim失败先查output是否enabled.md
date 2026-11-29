@@ -1,0 +1,14 @@
+# #783 `grim`/screencopy 失败先查 output 是否 enabled —— idle 关屏态下 screencopy 必然失败，且 `wlr-randr --off` 会让 phoc 退出
+
+- **日期**：2026-11-29（T28 弹窗件验收，父代理误判 → 子代理更正 → 父代理独立复核）
+- **误判经过**：打补丁的 phoc bundle 上机后 `grim` 连续 3 次 `failed to copy output DSI-1`；换回在役 wrapper 后立刻成功
+  ⇒ 父代理判「0002 渲染补丁破坏 screencopy」并回滚。**这个因果是假的**：当时设备 DSI-1 处于 **idle 关屏态（`wlr-randr` 显示 `Enabled: no`）**，
+  而换 wrapper 的同时把屏点亮了 ⇒ 两个变量一起变。
+- **真判据（子代理实测 + 父代理复核）**：
+  - `wlr-randr | grep -m1 Enabled` = `no` 时，**在役件（无任何补丁）的 grim 同样失败**；
+  - `wlr-randr --output DSI-1 --on` 后：在役件 `grim` = 102 546 B；补丁 bundle `grim` = 102 917 / 147 596 B（连拍，间隔 >10 s）；
+    父代理复核 = 147 407 / 143 457 B，`/proc/pid/exe` = 补丁 bundle，cell `Android is ready` ⇒ **补丁无缺陷**。
+- **第二个更好笑的坑**：想主动复现关屏态时用 `wlr-randr --output DSI-1 --off`，**phoc 直接退出**（`failed to create display`），
+  greetd 自动重启会话 —— 比 grim 失败严重得多。⇒ **禁止**用 `--off` 造关屏条件，只能等自然 idle 或跳过。
+- **纪律**：任何「截图/录屏失败」先分三步查：① `wlr-randr` 的 `Enabled`；② `pgrep -c phoc` 与 `/proc/<pid>/exe`（哪份件在跑）；
+  ③ 才怀疑补丁。换件与改屏态**一次只变一个变量**。
