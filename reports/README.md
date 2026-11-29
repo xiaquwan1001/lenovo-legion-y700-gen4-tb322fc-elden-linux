@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：818
+- 报告总数：820
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -65,6 +65,7 @@
 | `gmobile` | 3 | `gmobile-075-elden-deploy-20261129.md` |
 | `grub` | 3 | `grub-rehash-20261115.md` |
 | `hexagonrpcd` | 3 | `hexagonrpcd-heap-oob-20261127.md` |
+| `kernel` | 3 | `kernel-replay-assets-20261129.md` |
 | `kexec` | 3 | `kexec-target-boots-20261024.md` |
 | `linux` | 3 | `linux-latest-alignment-route-20261129.md` |
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
@@ -90,11 +91,11 @@
 | `dts` | 2 | `dts-v10-sashiko-20261126.md` |
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
+| `firmware` | 2 | `firmware-manifest-20261129.md` |
 | `g3` | 2 | `g3-steam-screenshot-paths-20261029.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
 | `iris` | 2 | `iris-backport-1222157-20261127.md` |
-| `kernel` | 2 | `kernel-rebase-cost-20261107.md` |
 | `lanes` | 2 | `lanes-consolidated-20261101.md` |
 | `local` | 2 | `local-cleanup-q24-q28-20261015.md` |
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
@@ -159,7 +160,6 @@
 | `evidence` | 1 | `evidence-channel-20261126.md` |
 | `f1` | 1 | `f1-f3-wcn-firstprobe-20261014.md` |
 | `firefox` | 1 | `firefox-crash-20261125.md` |
-| `firmware` | 1 | `firmware-gate-a2-20261127.md` |
 | `front` | 1 | `front-camera-flash-20261019.md` |
 | `fs` | 1 | `fs-dedup-20261127.md` |
 | `g0` | 1 | `g0-fstype-zero-write-20261025.md` |
@@ -986,6 +986,12 @@
 - `hexagonrpcd-overlay-hexagonfs-20261127.md` — hexagonrpcd 可写 overlay：整理成上游 PR #31 并在 hexagonfs 层次上机复验
 - `hexagonrpcd-writable-overlay-20261127.md` — ★ 可写 overlay 落地：DSP 的 registry 写入**真落盘**（+ 传感器仍全绿）
 
+## `kernel`（3）
+
+- `kernel-replay-assets-20261129.md` — 内核可重放资产重建（R1.0，P1 lane）— 2026-11-29
+- `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
+- `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
+
 ## `kexec`（3）
 
 - `kexec-target-boots-20261024.md` — kexec 目标其实**启动到了用户态**：冷/暖/kexec 这条轴的真正断点在 GIC ITS，不在显示 — 2026-10-24
@@ -1124,6 +1130,11 @@
 - `fastrpc-nonsecure-evidence-20261113.md` — fastrpc「为什么不能只写 non-secure 一行」证据包（B7）
 - `fastrpc-flood-rootcause-20261022.md` — fastrpc `-22` 刷屏根因：模块树 ABI 与内核不匹配（2026-10-22）
 
+## `firmware`（2）
+
+- `firmware-manifest-20261129.md` — 固件台账落地（firmware-manifest）— P3 lane，2026-11-29
+- `firmware-gate-a2-20261127.md` — 固件能力集合 → 机器门禁（A2 落地）— 2026-11-27
+
 ## `g3`（2）
 
 - `g3-steam-screenshot-paths-20261029.md` — G3 Steam 判据②「截图」路径清单 + captive-portal 绕过草案（2026-10-29，纯主机）
@@ -1143,11 +1154,6 @@
 
 - `iris-backport-1222157-20261127.md` — Q36 硬件解码打通 —— backport 上游 iris 系列 1222157（2026-11-27 晚，上机）
 - `iris-decode-static-20261127.md` — iris 硬件解码失败 —— 静态代码判读（Q36 / T25，2026-11-27）
-
-## `kernel`（2）
-
-- `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
-- `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
 
 ## `lanes`（2）
 
@@ -1424,10 +1430,6 @@
 ## `firefox`（1）
 
 - `firefox-crash-20261125.md` — 「Firefox 刚刚崩溃」取证：**不是 Firefox 的 bug，是合成器/会话先死了**（2026-11-25）
-
-## `firmware`（1）
-
-- `firmware-gate-a2-20261127.md` — 固件能力集合 → 机器门禁（A2 落地）— 2026-11-27
 
 ## `front`（1）
 

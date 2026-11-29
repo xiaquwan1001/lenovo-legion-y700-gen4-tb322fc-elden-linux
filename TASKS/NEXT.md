@@ -106,6 +106,8 @@
 > - `reports/align-kernel-inventory-20261129.md` — 内核域事实：在机 7.3.1 vs mainline 7.4-rc4 / stable 7.3.6
 > - `reports/align-userland-inventory-20261129.md` — 用户态/发行版版本差距（trixie 包上限 0.46）
 > - `reports/align-firmware-inventory-20261129.md` — 固件来源判定（43 M 全部手工注入）+ 上游 tag `20261124`
+> - `reports/kernel-replay-assets-20261129.md` — R1.0 内核可重放资产（pristine 7.3.6 + 3 枚 payload 序列，`git am` 已复验）
+> - `reports/firmware-manifest-20261129.md` — P3 固件台账（121 件 / 48.2 MB，双向门 `scripts/firmware-audit.sh`）
 
 | # | 待办 | 判据（怎么算做完） | 阻塞/前置 | 指针 |
 |---|---|---|---|---|
