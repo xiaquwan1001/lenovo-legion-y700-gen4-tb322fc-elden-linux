@@ -1,0 +1,13 @@
+Booting                                            OKAY [ 10.107s]
+Finished. Total time: 10.614s
+ssh up ~10s
+uts=7.3.6-debug-vk189-suspend-ga6726a2def8f
+card0=1
+drm_total=6
+gen80000=3
+gmu_fw=1
+gpu_devfreq=1
+cur_freq=160000000
+dsi=connected
+vermagic_fail=0
+failed_units=0

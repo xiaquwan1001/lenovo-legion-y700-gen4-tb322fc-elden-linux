@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：849
+- 报告总数：850
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -45,6 +45,7 @@
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `dwc3` | 5 | `dwc3-v16-20261125.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
+| `gpu` | 5 | `gpu-chipid-align-20261129.md` |
 | `phoc` | 5 | `phoc-059-device-bundle-20261129.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
@@ -52,7 +53,6 @@
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
-| `gpu` | 4 | `gpu-chipid-align-20261129.md` |
 | `host` | 4 | `host-stability-20261023.md` |
 | `out` | 4 | `out-android-purge-20261126.md` |
 | `phosh059` | 4 | `phosh059-deps-completion-20261129.md` |
@@ -869,6 +869,14 @@
 - `git-tree-merge-20261111.md` — 内核 git 树合并/差分分析（geekidos-linux × wt/reb-731）— 2026-11-11
 - `git-tree-consolidation-20261103.md` — 2026-11-03 本地 git 树精简合并 + 损坏镜像重建
 
+## `gpu`（5）
+
+- `gpu-chipid-align-20261129.md` — GPU chip id 对齐：a830 `0x44050000` → `0x44050001`（2026-11-29，主机 lane O）
+- `gpu-chipid-recheck-20261129.md` — GPU chip id 复核：4/4「回归」是模块 vermagic 错配，不是 chip id（2026-11-29 晚，父代理）
+- `gpu-truth-20261129.md` — GPU 真值取证：sm8750 elden 在机（7.3.1 vk189 / a830 catalog）B1/B3/B4/B5/B6/B7 读数
+- `gpu-truth-external-20261129.md` — Adreno 830 chip id / speedbin 真值：外部 + 本地双路取证（主机 lane N，零设备）
+- `gpu-minfreq-ab-20261125.md` — GPU `min_freq` 525 → 160 MHz 的 A/B：**无收益**（2026-11-25 21:05，设备窗）
+
 ## `phoc`（5）
 
 - `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
@@ -920,13 +928,6 @@
 - `g7-routeA-dtfix-20261123.md` — G7 路线 A · DTS devlink 环修复（g7a2 · rev2）—— 2026-11-23
 - `g7-routeA-20261121.md` — G7 上机件 · 路线 A（`7.4-rc3` + dwc3 v11 pristine + daily 使能面，只动 DTS）— 2026-11-21（主机侧）
 - `g7-routeA-ondevice-20261121.md` — G7 上机实测 #1 —— 路线 A 件（`boot-elden-g7a.img`）· 2026-11-21 23:13–23:35 CST
-
-## `gpu`（4）
-
-- `gpu-chipid-align-20261129.md` — GPU chip id 对齐：a830 `0x44050000` → `0x44050001`（2026-11-29，主机 lane O）
-- `gpu-truth-20261129.md` — GPU 真值取证：sm8750 elden 在机（7.3.1 vk189 / a830 catalog）B1/B3/B4/B5/B6/B7 读数
-- `gpu-truth-external-20261129.md` — Adreno 830 chip id / speedbin 真值：外部 + 本地双路取证（主机 lane N，零设备）
-- `gpu-minfreq-ab-20261125.md` — GPU `min_freq` 525 → 160 MHz 的 A/B：**无收益**（2026-11-25 21:05，设备窗）
 
 ## `host`（4）
 

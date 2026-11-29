@@ -1,5 +1,10 @@
 # GPU chip id 对齐：a830 `0x44050000` → `0x44050001`（2026-11-29，主机 lane O）
 
+> **★2026-11-29 晚修正：本文件末尾「§上机 A/B 4/4 失败 ⇒ 不采用」的结论作废。**
+> 真因是设备上 `7.3.6-…-ga6726a2def8f` 模块目录被整目录拷贝成 `…-g563bea0f74a5` 的件
+> （vermagic 错配，95 条 `version magic` 拒绝），与 chip id 无关。修好模块后**同一镜像 2/2 正常**，
+> **本件采用**。复核报告：`reports/gpu-chipid-recheck-20261129.md`；PITFALLS #779。
+
 ## 结论
 7.3.6 树里 a830 的 chip id 写的是 `0x44050000`，与硬件真值 `0x44050001` 不符
 （四路证据见父代理取证：configure-ubuntu.sh:114 实测日志、Mesa freedreno_devices.py、
@@ -94,7 +99,7 @@ b8bd34abb4581a807ba948ad1afa4238fc19172ddd3b0c5a8a6905e6d7040cd1  out/boot-elden
 
 ---
 
-## §上机 A/B（2026-11-29 18:0x，父代理实跑，**结论：本件不可采用**）
+## §上机 A/B（2026-11-29 18:0x，父代理实跑，**结论已被推翻，见文首修正**：失败是模块 vermagic 错配，不是 chip id）
 
 | 镜像 | 引导次数 | `/sys/class/drm/` 有 card0 | `dmesg | grep -c gen80000` | GPU devfreq |
 |---|---|---|---|---|

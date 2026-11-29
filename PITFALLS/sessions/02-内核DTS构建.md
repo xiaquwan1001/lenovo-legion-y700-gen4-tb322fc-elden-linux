@@ -62,3 +62,26 @@
 **判据/替代**：① GPU chip id **不要指望硬件寄存器**——本内核 `drivers/gpu/drm/msm/adreno/adreno_device.c:142 find_chipid()` 只从 DT compatible `qcom,adreno-%08x` 解析，在机上读到的值 = DT 回声；要硬件真值只能走厂商工具/合法 nvmem consumer。② speedbin fuse 也走内核 nvmem consumer（DT `qcom,gpu-speed-bin` 之类），不裸读 qfprom 节点。③ 读任何 MMIO 前先确认该电源域已上电（GX/GMU），否则 dead read。
 
 **指针**：`reports/gpu-truth-20261129.md` §0（三次重启的逐条命令与恢复证据）。
+
+## #779 模块目录按 UTS 目录名整目录拷贝/改名 ⇒ vermagic 全盘不匹配，伪装成「GPU/显示回归」
+
+**结论**：`.ko` 的 vermagic 里嵌着**编译时**的 `UTS_RELEASE`（含 git describe 后缀）。换了 commit / 改了
+`LOCALVERSION` 之后只跑 `make Image.gz` **不会重编模块**，树里 1505 个 `.ko` 仍是旧 UTS 串；若再把这棵旧模块树
+按新 UTS 目录名拷到设备（`cp -r` / `tar` 改名），内核会逐条拒载：一次启动 **95 条**
+`<mod>: version magic '…-g<旧>' should be '…-g<新>'`。症状伪装成硬件/驱动回归——provider 模块
+（`icc_bwmon`/`camcc_sm8750`/时钟域）全拒载 ⇒ `3d37000.gmu` 起不来 ⇒ `gcc/gxclkctl/gpucc: sync_state()
+pending due to 3d37000.gmu` ⇒ msm 组件主驱动等不齐、无 `card0`。2026-11-29 GPU chip id 对齐件就是这样被判成
+「4/4 崩」（`reports/gpu-chipid-recheck-20261129.md`）。
+
+**判据**：① `modinfo -F vermagic <任一 .ko>` == `uname -r`；② `journalctl -b -o cat | grep -c 'version magic'` == 0；
+③ 模块目录 mtime 比内核构建时间新、且与另一 UTS 目录**字节相同** = 拷贝痕迹。
+
+**修法**：`touch include/generated/utsrelease.h && make -jN modules`（只重链 `.mod.o`/`.ko`，本机 1505 个 <45 s）
+后 `modules_install` 到独立暂存目录，再整目录下发；**不要**用另一个 UTS 的目录改名顶替。
+
+**别踩的推导**：`journalctl | grep -iE 'msm|adreno|gmu'` 只看到 GPU 关键字就下结论——真正的判据行是
+`version magic`（不在 GPU 关键字里）。同理 `disp_cc_mdss_pclk* orphan reparent -110` /
+`msm_dsi … device link (0x180)` 在**成功件里也出现**，是良性噪声。
+
+**指针**：`reports/gpu-chipid-recheck-20261129.md`（含 2/2 复测 + 阴性对照）、PITFALLS #262（LOCALVERSION 改动
+同理）、`reports/artifacts/gpu-chipid-recheck-20261129/`（4 次引导的原始判据输出）。
