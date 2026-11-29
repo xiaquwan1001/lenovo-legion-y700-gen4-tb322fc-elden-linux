@@ -183,3 +183,4 @@
 - Limbus 取证面：`reports/limbus-hkr-fields-20261129.md`（`.hkr` 23 键字段面与 172 条 bind 分类）、`reports/limbus-syscall-20261129.md`（kprobe 抓到判定线程与 `/proc/self/mounts` 读取）。
 - Limbus 结论面：`reports/limbus-mounts-experiment-20261129.md`（zygote `unshare(CLONE_NEWNS)` 使宿主侧 bind 判决不可行）、`reports/limbus-selinux-enforcing-20261129.md`（SELinux enforcing 在本栈不可达的三层判据）。
 - 通信：`reports/comm-track-20261129b.md`（D10 窗口内人类新信 0、GitLab 增量与我方需回应清单）。
+- **2026-11-29 用户放行（三条）**：① **允许切 Android 槽读 GPU fuse 真值**（若需 root 先预部署再切；已派 lane M，零分区写、只 `--set-active`）；② **battmgr v3 可投**（已派投递 lane，按 §7 发完即报备）；③ **GPU 真值的兜底通道** = 酷安搜索 / 自动化 Firefox 用用户 XDA 账号查同机型的 Adreno 830 实测（`~/pi-firefox/profile` 现无 xda cookie，届时需用户登录一次；`~/pi-firefox/headed` 残留标记已清，避免在 `:0` 弹窗）。
