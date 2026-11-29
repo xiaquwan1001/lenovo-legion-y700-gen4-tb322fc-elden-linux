@@ -128,3 +128,22 @@ ssh elden 'systemctl --user restart droidloom-audio.service droidloom-devices.se
 - 重编非确定性：三件 sha 与设备 52 原件不同但源同 0.1.0-52；如需逐字节对账，需同环境同目录重编，本轮不做。
 - gpu-server 的运行形态（无独立 systemd unit，由 droidloom.service 侧拉起）按设备 `systemctl --user
   list-units "droidloom*"` 现态推断，重启清单已把 `droidloom.service` 覆盖进去。
+
+## 7. 执行记录：三件已替换上机（2026-11-29 11:2x CST，用户裁决「可以替换」）
+
+> 前置：父代理复核确认 lane 产物 sha/GLIBC 与设备在役件逐一对应（§3/§4），替换后即回滚可用。
+
+| 步骤 | 命令要点 | 结果 |
+|---|---|---|
+| 备份 | `sudo cp -a /usr/bin/droidloom-{audio,devices,gpu-server} /root/droidloom-backup-20261129-2/` | 三件 sha = 原件 `a9f10f4e…`/`e820cc09…`/`93ae4f17…`（`sudo sh -c sha256sum` 复核） |
+| 传输 | `scp` → `/tmp/dl-new-20261129/` | 三件 sha 与本地产物逐字一致（`ccceb770…`/`669cdf25…`/`c17a5141…`） |
+| 安装 | `sudo install -m 755 -o root -g root` → `/usr/bin/` | `sha256sum /usr/bin/…` 三项 = 新件 |
+| 重启 | `systemctl --user restart droidloom-audio.service droidloom-devices.service`（间隔 2 s）→ `droidloom.service` | 三个 unit `active`、`NRestarts=0`、`--failed` 空 |
+| 验收 | `droidloomctl status` / `adb devices` / journal 5 min | `Android is ready`；`10.177.0.2:5555 device`；`-p warning` 0 条 |
+| 进程核对 | `ps -o etime` | audio/devices/wayland 三进程 `00:55`（新起） |
+
+**已知常态（非回归）**：`droidloom-devices` 每 2 s 打 `no cameras from braun` / 启动打一次 `no vibrator from hapticd` / `no fingerprint reader from fprintd`
+（`ServiceUnknown`）；替换**前**（09:10:08、10:31:27）日志逐字相同 ⇒ 属环境无这些 D-Bus 服务的既有基线，与本次替换无关。
+
+**回滚（如需）**：`sudo install -m 755 -o root -g root /root/droidloom-backup-20261129-2/droidloom-{audio,devices,gpu-server} /usr/bin/`
+后按同序重启三个 unit；备份 sha 见上表。

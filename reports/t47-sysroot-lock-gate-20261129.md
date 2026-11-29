@@ -92,4 +92,4 @@ lane C 交付后在主仓独立复跑，发现并修了两件事（属「worker 
 
 **复跑判据（父代理）**：`check-doctor.sh --only 35` = `FAIL=0 WARN=3`（debs 不完整 / `libhandy-1.pc` 缺件 / sysroot 根属主）；
 全量 `check-doctor.sh` = `FAIL=0 WARN=8`；`35-sysroot-lock.sh --selftest` rc=0。
-**剩余需用户**：① `sudo chown -R xuqianhui out/sysroot-trixie-arm64`（或重建）；② 重建时补 `libhandy-1-dev`（`find` 确认 sysroot 里无 `libhandy-1.pc`）。
+**2026-11-29 11:3x 已做（用户裁决「做推荐项」）**：① `sudo chown -R xuqianhui:xuqianhui out/sysroot-trixie-arm64` ⇒ `find -user root` = 0；② `apt-get -o Dir=<sysroot>/.apt download libhandy-1-{0,dev}` + `dpkg-deb -x` 解包 ⇒ `usr/lib/aarch64-linux-gnu/pkgconfig/libhandy-1.pc`（Version 1.8.3，与 lock `1.8.3-2` 前缀一致）。复跑 `--only 35` = **FAIL=0 WARN=1**（只剩 debs 缓存不完整 25/662 的诚实 WARN）。

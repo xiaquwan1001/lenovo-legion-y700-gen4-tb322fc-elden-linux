@@ -188,3 +188,9 @@ $ gh api repos/linux-msm/hexagonrpc/pulls/31 → open  rev_c=2  +1163-81  f=13  
 ```
 
 > 工作区状态：`git status --porcelain` = **2 个未跟踪文件** —— 本文件 + `reports/droidloom-52-remainder-20261129.md`（**另一 lane 的产物，非本 lane 写入**）；暂存区 0 项。
+
+## 8. 父代理处置（2026-11-29 11:4x CST）
+
+- **§6.1 wayland-devel**：按用户裁决「只是待审核就先等」⇒ **不重发**。证据：USTC INBOX `[10497]` `Sat, 28 Nov 2026 09:49:42 +0000`（= `Your message to wayland-devel@lists.freedesktop.org awaits moderator approval`），订阅确认 `[10510]` `Sun, 29 Nov 2026 00:28:49 +0000`（Welcome）。下轮观察点 = 该 MID 在 lore 出现与否。
+- **§6.2 hexagonrpc PR #31**：父代理 `gh api repos/linux-msm/hexagonrpc/pulls/31` 复核 = `open/mergeable=true/unstable`、`+1163/−81`、13 文件/7 提交、`head a23886a`；review comments = `flamingradian 2026-11-28T16:55:55Z` + 我方 `2026-11-29T00:26:47Z`。结论：回复已到位，无需补动作。
+- **§6.3 D10 回填**：已在 `TASKS/dim/D10.md` 追加「2026-11-29 二轮复扫」段（含本节裁决）。
