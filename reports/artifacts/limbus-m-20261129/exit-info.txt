@@ -1,0 +1,100 @@
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 2026-11-29 05:14:25.866
+  package: com.ProjectMoon.LimbusCompany
+    Historical Process Exit for uid=10105
+        ApplicationExitInfo #0:
+          timestamp=2026-11-29 05:18:18.989 pid=16411 realUid=10105 packageUid=10105 definingUid=10105 user=0
+          process=com.ProjectMoon.LimbusCompany reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=14
+          importance=400 pss=0.00 rss=0.00 state=empty trace=null
+          description=null
+          anrInfo=null
+        ApplicationExitInfo #1:
+          timestamp=2026-11-29 05:18:08.603 pid=16127 realUid=10105 packageUid=10105 definingUid=10105 user=0
+          process=com.ProjectMoon.LimbusCompany reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=14
+          importance=100 pss=0.00 rss=0.00 state=empty trace=null
+          description=null
+          anrInfo=null
+        ApplicationExitInfo #2:
+          timestamp=2026-11-29 05:18:06.893 pid=16220 realUid=90000 packageUid=10105 definingUid=10105 user=0
+          process=com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+          importance=400 pss=0.00 rss=0.00 state=empty trace=null
+          description=isolated not needed
+          anrInfo=null
+        ApplicationExitInfo #3:
+          timestamp=2026-11-29 05:17:31.620 pid=15759 realUid=10105 packageUid=10105 definingUid=10105 user=0
+          process=com.ProjectMoon.LimbusCompany reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=14
+          importance=400 pss=0.00 rss=0.00 state=empty trace=null
+          description=null
+          anrInfo=null
+        ApplicationExitInfo #4:
+          timestamp=2026-11-29 05:17:21.159 pid=15489 realUid=10105 packageUid=10105 definingUid=10105 user=0
+          process=com.ProjectMoon.LimbusCompany reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=14
+          importance=100 pss=0.00 rss=0.00 state=empty trace=null
+          description=null
+          anrInfo=null
+        ApplicationExitInfo #5:
+          timestamp=2026-11-29 05:17:19.512 pid=15585 realUid=90000 packageUid=10105 definingUid=10105 user=0
+          process=com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+          importance=400 pss=0.00 rss=0.00 state=empty trace=null
+          description=isolated not needed
+          anrInfo=null
+        ApplicationExitInfo #6:
+          timestamp=2026-11-29 05:15:27.978 pid=14661 realUid=10105 packageUid=10105 definingUid=10105 user=0
+          process=com.ProjectMoon.LimbusCompany reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=14
+          importance=230 pss=0.00 rss=0.00 state=empty trace=null
+          description=null
+          anrInfo=null
+        ApplicationExitInfo #7:
+          timestamp=2026-11-29 05:14:35.407 pid=14359 realUid=10105 packageUid=10105 definingUid=10105 user=0
+          process=com.ProjectMoon.LimbusCompany reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=14
+          importance=400 pss=0.00 rss=0.00 state=empty trace=null
+          description=null
+          anrInfo=null
+        ApplicationExitInfo #8:
+          timestamp=2026-11-29 05:14:27.758 pid=14281 realUid=10105 packageUid=10105 definingUid=10105 user=0
+          process=com.ProjectMoon.LimbusCompany reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=14
+          importance=230 pss=0.00 rss=0.00 state=empty trace=null
+          description=null
+          anrInfo=null
+        ApplicationExitInfo #9:
+          timestamp=2026-11-29 05:14:24.602 pid=13349 realUid=10105 packageUid=10105 definingUid=10105 user=0
+          process=com.ProjectMoon.LimbusCompany reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=14
+          importance=100 pss=0.00 rss=0.00 state=empty trace=null
+          description=null
+          anrInfo=null
+        ApplicationExitInfo #10:
+          timestamp=2026-11-29 05:14:22.889 pid=13585 realUid=90000 packageUid=10105 definingUid=10105 user=0
+          process=com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+          importance=400 pss=0.00 rss=0.00 state=empty trace=null
+          description=isolated not needed
+          anrInfo=null
+        ApplicationExitInfo #11:
+          timestamp=2026-11-29 05:04:44.933 pid=8709 realUid=10105 packageUid=10105 definingUid=10105 user=0
+          process=com.ProjectMoon.LimbusCompany reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=14
+          importance=230 pss=0.00 rss=0.00 state=empty trace=null
+          description=null
+          anrInfo=null
+        ApplicationExitInfo #12:
+          timestamp=2026-11-29 05:04:28.914 pid=8500 realUid=10105 packageUid=10105 definingUid=10105 user=0
+          process=com.ProjectMoon.LimbusCompany reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=14
+          importance=400 pss=0.00 rss=0.00 state=empty trace=null
+          description=null
+          anrInfo=null
+        ApplicationExitInfo #13:
+          timestamp=2026-11-29 05:04:18.466 pid=7951 realUid=10105 packageUid=10105 definingUid=10105 user=0
+          process=com.ProjectMoon.LimbusCompany reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=14
+          importance=100 pss=0.00 rss=0.00 state=empty trace=null
+          description=null
+          anrInfo=null
+        ApplicationExitInfo #14:
+          timestamp=2026-11-29 05:04:16.805 pid=8046 realUid=90000 packageUid=10105 definingUid=10105 user=0
+          process=com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+          importance=400 pss=0.00 rss=0.00 state=empty trace=null
+          description=isolated not needed
+          anrInfo=null
+        ApplicationExitInfo #15:
+          timestamp=2026-11-29 05:00:33.379 pid=6741 realUid=10105 packageUid=10105 definingUid=10105 user=0
+          process=com.ProjectMoon.LimbusCompany reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=14
+          importance=400 pss=0.00 rss=0.00 state=empty trace=null
+          description=null
+          anrInfo=null

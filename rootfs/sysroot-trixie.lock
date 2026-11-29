@@ -1,5 +1,5 @@
 # trixie arm64 sysroot 版本锁（T47；由 scripts/sysroot-add.sh 生成，勿手改）
-# 格式：<pkg>=<version>   —— 与 <SYSROOT>/debs/<pkg>_<version>_arm64.deb 一一对应（生成路径不写死，避免跨机器噪声）
+# 格式：<pkg>=<version>   —— 与 <SYSROOT>/debs/<pkg>_<version>_<arm64|all>.deb 一一对应（生成路径不写死，避免跨机器噪声）
 adduser=3.152
 adwaita-icon-theme=48.1-1
 at-spi2-common=2.56.2-1+deb13u2

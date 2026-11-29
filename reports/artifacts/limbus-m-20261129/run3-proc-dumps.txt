@@ -1,0 +1,241 @@
+########## PRE at 05:17:16.899834956
+--- cell zygote comm on host ---
+ 175467 webview_zygote
+ 185094 zygote
+PID_SEEN 05:17:17.978882761 pid=206963 loops=46
+########## DUMP A0 pid=206963 at 05:17:17.979403389
+--- status(sel) ---
+Name:	n.LimbusCompany
+State:	R (running)
+Pid:	206963
+PPid:	174834
+TracerPid:	0
+Threads:	11
+SigQ:	0/59534
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000080001204
+SigIgn:	0000000000000001
+SigCgt:	0000006e400084f8
+CapEff:	0000000000000000
+Seccomp:	2
+Seccomp_filters:	1
+--- task comms ---
+206963 n.LimbusCompany
+206972 Signal Catcher
+206974 perfetto_hprof_
+206975 Jit thread pool
+206976 HeapTaskDaemon
+206977 ReferenceQueueD
+206978 FinalizerDaemon
+206979 FinalizerWatchd
+206981 binder:15489_1
+206982 binder:15489_2
+206983 binder:15489_3
+206990 FileObserver
+--- maps: count + suspicious ---
+/tmp/lm-run3.sh: 行 18: /proc/206963/maps: 权限不够
+4
+/data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/lib/arm64/libcovault-appsec.so
+/data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/lib/arm64/libil2cpp.so
+########## DUMP A1 pid=206963 at 05:17:18.421139539
+--- status(sel) ---
+Name:	n.LimbusCompany
+State:	R (running)
+Pid:	206963
+PPid:	174834
+TracerPid:	0
+Threads:	37
+SigQ:	0/59534
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000080001204
+SigIgn:	0000000000000001
+SigCgt:	0000006e400084f8
+CapEff:	0000000000000000
+Seccomp:	2
+Seccomp_filters:	1
+--- task comms ---
+206963 n.LimbusCompany
+206972 Signal Catcher
+206974 perfetto_hprof_
+206975 Jit thread pool
+206976 HeapTaskDaemon
+206977 ReferenceQueueD
+206978 FinalizerDaemon
+206979 FinalizerWatchd
+206981 binder:15489_1
+206982 binder:15489_2
+206983 binder:15489_3
+206990 FileObserver
+207021 n.LimbusCompany
+207025 Thread-4
+207027 n.LimbusCompany
+207028 Thread-12
+207029 SharedPreferenc
+207035 Thread-3
+207036 n.LimbusCompany
+207065 n.LimbusCompany
+207066 n.LimbusCompany
+207067 Thread-5
+207076 binder:15489_4
+207086 Thread-3
+207089 pool-4-thread-1
+207090 
+207091 ScionFrontendAp
+207092 Firebase Backgr
+207093 Firebase Blocki
+207094 Measurement Wor
+207095 Firebase Backgr
+207096 Firebase Blocki
+207097 pool-8-thread-1
+207098 Firebase Backgr
+207099 Firebase Backgr
+207105 OkHttp Connecti
+207106 queued-work-loo
+--- maps: count + suspicious ---
+/tmp/lm-run3.sh: 行 18: /proc/206963/maps: 权限不够
+4
+/data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/lib/arm64/libcovault-appsec.so
+/data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/lib/arm64/libil2cpp.so
+/data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/lib/arm64/libunity.so
+########## DUMP A2 pid=206963 at 05:17:19.566153611
+--- status(sel) ---
+Name:	n.LimbusCompany
+State:	S (sleeping)
+Pid:	206963
+PPid:	174834
+TracerPid:	0
+Threads:	115
+SigQ:	0/59534
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000080001204
+SigIgn:	0000000000000001
+SigCgt:	0000006e608094fc
+CapEff:	0000000000000000
+Seccomp:	2
+Seccomp_filters:	1
+--- task comms ---
+206963 n.LimbusCompany
+206972 Signal Catcher
+206974 perfetto_hprof_
+206975 Jit thread pool
+206976 HeapTaskDaemon
+206977 ReferenceQueueD
+206978 FinalizerDaemon
+206979 FinalizerWatchd
+206981 binder:15489_1
+206982 binder:15489_2
+206983 binder:15489_3
+206990 FileObserver
+207025 Thread-4
+207028 Thread-12
+207029 SharedPreferenc
+207036 n.LimbusCompany
+207065 n.LimbusCompany
+207066 n.LimbusCompany
+207067 Thread-5
+207076 binder:15489_4
+207086 Thread-3
+207089 pool-4-thread-1
+207091 ScionFrontendAp
+207092 Firebase Backgr
+207093 Firebase Blocki
+207094 Measurement Wor
+207095 Firebase Backgr
+207096 Firebase Blocki
+207097 pool-8-thread-1
+207098 Firebase Backgr
+207099 Firebase Backgr
+207105 OkHttp Connecti
+207106 queued-work-loo
+207126 n.LimbusCompany
+207127 DefaultDispatch
+207128 DefaultDispatch
+207129 DefaultDispatch
+207132 TracingMuxer
+207143 UnityMain
+207151 pool-5-thread-1
+207153 Thread-11
+207161 ProtoLogBackgro
+207162 hwuiTask0
+207163 hwuiTask1
+207180 SurfaceSyncGrou
+207203 binder:15489_5
+207204 AssetGarbageCol
+207205 AssetGarbageCol
+207206 AssetGarbageCol
+207207 AssetGarbageCol
+207208 AssetGarbageCol
+207209 AssetGarbageCol
+207210 AssetGarbageCol
+207215 AssetPackBackgr
+207246 GC Finalizer
+207301 Job.Worker 0
+207302 Thread-19
+207303 Job.Worker 2
+207304 Job.Worker 3
+207305 Job.Worker 4
+207306 Thread-20
+207307 Job.Worker 6
+207308 Background Job.
+207309 Thread-15
+207310 Thread-16
+207311 Background Job.
+207312 Background Job.
+207313 Background Job.
+207314 Background Job.
+207315 Background Job.
+207316 Background Job.
+207317 Background Job.
+207318 Background Job.
+207319 Background Job.
+207320 Background Job.
+207321 Background Job.
+207322 Background Job.
+207324 Background Job.
+207325 BatchDeleteObje
+207326 Loading.AsyncRe
+207342 com.Pro:disk$0
+207346 com.Pr:traceq0
+207347 ANGLE-GC
+207351 Thread-14
+207364 AChoreographer_
+207366 Thread-13
+207367 UnityMain
+207437 binder:15489_5
+207452 Thread-4
+207453 Loading.Preload
+207454 CloudJob.Worker
+207455 UnityMain
+207456 Thread-17
+207457 IL2CPP Threadpo
+207458 Thread-18
+207462 UnityChoreograp
+207468 CCodecWatchdog
+207469 CodecLooper
+207470 CodecLooper
+207474 Profile Saver
+207476 NDK MediaCodec_
+207477 CodecLooper
+207479 CodecLooper
+207480 Thread-14
+207481 IL2CPP Threadpo
+207482 ANGLE-Worker
+207483 ANGLE-Worker
+207484 ANGLE-Worker
+207485 ANGLE-Worker
+207486 ANGLE-Worker
+207487 ANGLE-Worker
+207488 ANGLE-Worker
+207489 ANGLE-Worker
+207490 Filter0
+207491 Filter1
+--- maps: count + suspicious ---
+/tmp/lm-run3.sh: 行 18: /proc/206963/maps: 权限不够
+4
+/data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/lib/arm64/libcovault-appsec.so
+/data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/lib/arm64/libil2cpp.so
+/data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/lib/arm64/libunity.so
+PID_GONE 05:17:21.190267381 lifetime= pid=206963

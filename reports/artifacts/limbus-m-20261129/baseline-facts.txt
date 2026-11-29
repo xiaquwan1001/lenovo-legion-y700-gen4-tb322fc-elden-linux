@@ -1,0 +1,10 @@
+# baseline facts at 2026年 11月 29日 星期日 05:19:38 UTC
+Disabled
+cat: /sys/fs/selinux/enforce: No such file or directory
+permissive
+green
+user
+0
+release-keys
+/data/adb directory root:root 700
+171

@@ -11,6 +11,11 @@
 #     ⇒ 必须内嵌 **并且** 先套 Debian 的 `debian/patches/Apply-upstream-patches.patch`（给内嵌树加该 API）；
 #   · 内嵌静态后 phoc 自包含（NEEDED 里没有 libwlroots），与设备在版二进制形态一致。
 #
+# ★2026-11-29 更正（本条曾误导 lane L 的版本判断）：设备已回落到 **phoc 0.46.0-1（trixie，wlroots 0.18.2-3）
+#   + 自编件（源码 0.46 + edge-swipe 补丁）**，不是 0.58/0.59；本脚本的 sid chroot + 内嵌 wlroots 0.20 路径
+#   只作历史参考，当前构建走 `scripts/build-phoc-cross.sh`（sysroot 交叉编）。设备在版版本用
+#   `dpkg-query -W phoc` / `scripts/phosh-gesture-metrics.sh` 现查，**不要在本文件写死**。
+#
 # 用法：sudo bash scripts/build-phoc-arm64.sh
 # 产物：out/phoc-syncobj-arm64-<日期>/phoc-0.58.0-syncobj（替换设备 /usr/bin/phoc）
 set -euo pipefail

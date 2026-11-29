@@ -157,7 +157,8 @@ write_lock() {
 			case "$f" in *_arm64.deb|*_all.deb) ;; *) continue ;; esac
 			b=${f%.deb}; arch=${b##*_}; nv=${b%_*}
 			ver=${nv##*_}; name=${nv%_*}
-			[ "$name" = "dpkg" ] && continue   # apt 自己的工具包，不属依赖
+			# 2026-11-29 父代理修：原此处跳过 dpkg ⇒ debs 有件而 lock 无行，§35 门必然 FAIL（口径不一致）。
+			#   debs 里有一件就写一行锁，不区分「工具包」与「依赖包」。
 			printf '%s=%s\n' "$name" "$ver"
 		done) | sort -u
 	} > "$tmp"
@@ -180,7 +181,6 @@ check_lock() {
 		case "$f" in *_arm64.deb|*_all.deb) ;; *) continue ;; esac
 		b=${f%.deb}; arch=${b##*_}; nv=${b%_*}
 		ver=${nv##*_}; name=${nv%_*}
-		[ "$name" = "dpkg" ] && continue
 		echo "$name=$ver"
 	 done) | while IFS='=' read -r n v; do
 		[ -n "${have[$n]:-}" ] || { echo "  !! sysroot 里有但 lock 没有：$n=$v"; }
