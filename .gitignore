@@ -25,6 +25,7 @@
 !/tools/uinput-back-build.sh
 !/tools/uinput-touch.c
 !/tools/uinput-touch-build.sh
+!/tools/voice-stt/
 !/tools/apk-install/
 /tools/gunyah-modules/*/*.dtb
 /tools/gunyah-modules/*/*.bin
