@@ -1,0 +1,28 @@
+# vk-kernel-identity-retired.tsv — out/ 已**真删**镜像的退役登记表（2026-11-29，lane H）
+#
+# 口径：
+#   * 本表 = 「表里有行、out/ 无文件」的豁免账：scripts/vk-identity.py 的 §5d 门对每条
+#     悬空身份表行查本表——在表内 = 已知退役（不 FAIL，§5d 报退役清单）；不在 = 真丢件
+#     （FAIL，判别力保留：换机/误删必须显式报红）。
+#   * 新鲜度门（C）退役感知：双侧剔除退役行 + 剥跨件聚合 flag（kbin_sharedN/uts_dupN，
+#     按当时全场镜像算的计数，退役后必然变；属可重算派生聚合，不损失判别力）。
+#   * versions/vk-kernel-identity.tsv 的行**永不抽走、永不重生成**（禁令见
+#     .pi/memory/MEMORY.md 2026-10-17 / PITFALLS #751）；本表是它的 companion，不是替代。
+#   * 与 out-archive.py 的 mv 归档不同：退役件不在任何扫描目录（out/ 与 backup/out-history-*）。
+#   * 授权：用户 2026-11-29「仓库减重可以按照时间顺序保留最近几版，其余删除」；
+#     执行与保留判据见 reports/repo-slim-exec-20261129.md「A 批第二轮（真删）」。
+#
+# 列：image <TAB> date <TAB> reason <TAB> sha256 <TAB> deleted_by <TAB> bytes <TAB> uts <TAB> kbin_sha
+#   sha256 = 整镜像文件 sha（O_DIRECT 直读，纪律见 MEMORY.md 2026-11-05「页缓存位翻转」条）；
+#   uts/kbin_sha = 抄自 versions/vk-kernel-identity.tsv 对应行（源提交即 uts 内 g<sha> 串）。
+image	date	reason	sha256	deleted_by	bytes	uts	kbin_sha
+boot-elden-vk184.img	2026-11-29	superseded-20261129-repo-slim	1de2f13ae8b529edf3ecce8f047d8c2085f2267a250455a33eadd607c6ac2403	lane H	85594112	7.3.1-debug-vk184-00002-g4da9a8b69fc8	c76bc2e8e75a
+boot-elden-vk185-adsp.img	2026-11-29	superseded-20261129-repo-slim	3fa8f7bbb1b7031967d67e29c0624338b3449cc5e6be83cab6eb345fd204b441	lane H	85594112	7.3.1-debug-vk184-00003-gec74c4795a43	c95a73bd7d25
+boot-elden-vk187.img	2026-11-29	superseded-20261129-repo-slim	7197997b00161077ec31a0e11e676f259d59afe16e8d898c2bb25f5fb4501a72	lane H	85692416	7.3.1-debug-vk187-00002-g4da9a8b69fc8	d2a8bbc7f8c4
+boot-elden-vk187b.img	2026-11-29	superseded-20261129-repo-slim	7be34b3d7fc240c798ed9f2e1d76113a09139f4a0c9462179001b4c091cb9fe5	lane H	85692416	7.3.1-debug-vk184-00002-g4da9a8b69fc8	1d11e81557b4
+boot-elden-vk188.img	2026-11-29	superseded-20261129-repo-slim	335f0c82f05bf2febb6857f9a5cd9ca2dc4a921baeebd8d6a85b41783cb07ce4	lane H	85696512	7.3.1-debug-vk188-sysfbfb-00002-g4da9a8b69fc8-dirty	0cdb7a45f8f0
+boot-elden-vk188b.img	2026-11-29	superseded-20261129-repo-slim	da8250d092461463ecc7eaec3853ea21b4ae3931e06a446dc305f5d35e5f9a09	lane H	85696512	7.3.1-debug-vk188-sysfbfb-00002-g4da9a8b69fc8-dirty	0cdb7a45f8f0
+boot-elden-vk190.img	2026-11-29	superseded-20261129-repo-slim	54e84588c8fa1db90495c2ef9fac5c2e5491a4c159fd792d7cf7c39301d2ec8d	lane H	85819392	7.3.1-debug-vk189-suspend-00002-g4da9a8b69fc8-dirty	511e16a14300
+boot-elden-vk194.img	2026-11-29	superseded-20261129-repo-slim	d7e239ef7c6333abb1f45ffabe5fce41745066d93ae382476c4d86b65010bd20	lane H	85815296	7.3.1-debug-vk189-suspend-g4da9a8b69fc8	45c68e6c0ff0
+boot-elden-vk195.img	2026-11-29	superseded-20261129-repo-slim	d702a93f211a61c305298a380ac6fc5edb2425906251cea97afa42196172aa92	lane H	85815296	7.3.1-debug-vk189-suspend-g4da9a8b69fc8-dirty	dfc2c31071d4
+boot-elden-vk196.img	2026-11-29	superseded-20261129-repo-slim	d702a93f211a61c305298a380ac6fc5edb2425906251cea97afa42196172aa92	lane H	85815296	7.3.1-debug-vk189-suspend-g4da9a8b69fc8-dirty	dfc2c31071d4

@@ -106,7 +106,100 @@
 - `runs/laneBootAnalyze` 266M / `laneDeviceV3` 226M（lane 收尾口径）
 - `backup/git-slim-20261113` 2.0G（layout.tsv 恢复配方在引）
 
-## 6. 复现命令
+## 6. A 批第二轮（真删）—— lane H，2026-11-29 深夜
+
+> 上一轮 §2 A 批的结论「身份表拆分机制需要单独立项」由本轮落地：先给 §5d 门加「退役」机制
+> （`scripts/vk-identity.py` 退役感知 + `--selftest`），再按时间序真删 `out/*.img`。
+> **不是 zst**：boot img 内部已压缩（上轮实测 zst -19 仅省 ~1%），本轮直接 `rm`。
+> 未 commit（按派工单红线）；`backup/`、设备、身份表本体均未动。
+
+### 6.1 门侧机制（先做，带自测）
+
+- 新增 `versions/vk-kernel-identity-retired.tsv`（表头 `image/date/reason/sha256/deleted_by/bytes/uts/kbin_sha`，
+  后三列为审计补充列）：out/ 里真删的镜像逐件登记。
+- `scripts/vk-identity.py`：① `retired_images()` 读退役表；② `fresh()` 退役感知——双侧剔除退役行 +
+  双侧剥跨件聚合 flag（`kbin_sharedN`/`uts_dupN`，按「当时全场镜像」算的计数，退役后必然变；
+  属可重算派生聚合，剥掉不损失判别力——kbin_sha/src_sha/UTS 等逐件事实列仍逐字节比对）；
+  ③ `gate_lines()` 新增悬空行对账：表有行、扫描无文件且在 retired 表 ⇒ OK（报退役件数+逐件
+  basename，供审账）；不在 ⇒ FAIL（真丢件仍红）。`versions/vk-kernel-identity.tsv` 本体一行未动。
+- 自测：`python3 scripts/vk-identity.py --selftest`（临时沙箱树，不碰真实 out/）：
+  (a) 删件+登记 retired ⇒ C=0 无 FAIL（且验证聚合 3→2 必须剥离，否则红）；
+  (b) 删件不登记 ⇒ C=1 且 §5d FAIL 点名（阴性对照）；(c) 篡改内核一字节 ⇒ C=1。七条断言全 PASS。
+
+### 6.2 保留集与判据
+
+| 判据 | 件 |
+|---|---|
+| 在役/回滚 | vk199、vk198、vk197 |
+| 最近 3 个 vk 号（registry 日期序，vk199/198/197 已在上面） | —（无增量） |
+| out-archive.py KEEP 表 | boot-elden.img、vk172/173/181-daily/182-camssv3/183-fastrpc/189/192、m3v5-onboard/-b/f2、m3v5-daily、uefi-20261104 四件 |
+| bootslot-b/ 现存 5 件 | 上轮 B 批保留集，本轮不动 |
+| 活路径引用（判不准→保留） | `boot-elden-736-{chipid,dtsonly,replay}.img`：TASKS/next/T69（未收口 🟡）与 INDEX.md 2026-11-29 块的**阴性对照/对照件**，任务仍开放 ⇒ 保留；`out/dtbo-dummy.img`：RUNBOOK-BRINGUP 三处活刷写命令 + DEVICE/README §1.1 回退路径 ⇒ 保留（4 KiB，删无收益） |
+| .manifest | 全部 241 件保留（身份账） |
+
+### 6.3 删除清单（10 件，~819 MiB）
+
+| basename | bytes | 整件 sha256（O_DIRECT） | vk 号 |
+|---|---|---|---|
+| boot-elden-vk184.img | 85594112 | 1de2f13ae8b5…c2403 | vk184 |
+| boot-elden-vk185-adsp.img | 85594112 | 3fa8f7bbb1b7…4b441 | vk185-adsp |
+| boot-elden-vk187.img | 85692416 | 7197997b0016…01a72 | vk187 |
+| boot-elden-vk187b.img | 85692416 | 7be34b3d7fc2…cb9fe5 | vk187b |
+| boot-elden-vk188.img | 85696512 | 335f0c82f05b…7ce4 | vk188 |
+| boot-elden-vk188b.img | 85696512 | da8250d09246…f9a09 | vk188b |
+| boot-elden-vk190.img | 85819392 | 54e84588c8fa…2ec8d | vk190 |
+| boot-elden-vk194.img | 85815296 | d7e239ef7c63…0bd20 | vk194 |
+| boot-elden-vk195.img | 85815296 | d702a93f211a…1aa92 | vk195 |
+| boot-elden-vk196.img | 85815296 | d702a93f211a…1aa92（与 vk196 逐字节同） | vk196 |
+
+reason=`superseded-20261129-repo-slim`，deleted_by=`lane H`；逐件账（含 UTS/kbin_sha）见
+`versions/vk-kernel-identity-retired.tsv`。
+
+### 6.4 文档指针改动（只改指针，不改结论/数字）
+
+- `DEVICE/README.md` §1.1 vk192 行：「旧件备份 `out/boot-elden-vk190.img` `54e84588…`」→「旧件备份已退役：`versions/vk-kernel-identity-retired.tsv` 内 `boot-elden-vk190.img` `54e84588…`」
+- `DEVICE/README.md` §1.1 11-13 清理行：「宿主留档 `out/boot-elden-vk185-adsp.img`」→「宿主留档已退役：`versions/vk-kernel-identity-retired.tsv` 内 `boot-elden-vk185-adsp.img`」
+- `TASKS/G2.md` C12 行 ×2：`out/boot-elden-vk187b.img` → `boot-elden-vk187b.img`（已退役：`versions/vk-kernel-identity-retired.tsv`）
+
+（`reports/*`、`TASKS/sessions/*` 的历史叙述引用不在 check-doc-assets 扫描面，未改；
+`scripts/grub-bootfiles.sh` 默认路径指向已退役的 vk184 —— 属历史脚本默认值，不在本轮授权的
+指针可改面，列为遗留。）
+
+### 6.5 门禁矩阵与收益
+
+| 时点 | check-doctor | check-doc-assets | vk-identity C | out-archive dry-run |
+|---|---|---|---|---|
+| 动手前基线 | FAIL=0 WARN=5 | PASS(852, missing=0) | 0 | — |
+| 门加退役机制后（retired 表空） | FAIL=0 WARN=5 | PASS | 0 | — |
+| retired 表已写、删件前 | FAIL=0 WARN=5 | PASS | 0 | — |
+| **删 10 件后（收尾）** | **FAIL=0 WARN=5** | **PASS(852, missing=0)** | **0**（§5d 新增 OK：退役 10 件逐件列出） | 0 个新 ARCHIVE 候选，无异常 |
+
+- `out/` 体量：13G→13G（du 粒度）；`out/*.img` 33→23 件，现存 .img 合计 1.50 GiB。
+- `df -h /`：删前 671G 已用 / 219G 可用 → 删后 670G 已用 / 220G 可用（+1G，约 819 MiB 为本批真删，
+  其余为舍入与并发 lane 写入）。
+- 自测：`python3 scripts/repo-slim.py --selftest` PASS（本批未改该脚本）。
+
+### 6.6 复现命令（本轮）
+
+```bash
+python3 scripts/vk-identity.py --selftest                 # 退役门三断言（沙箱）
+timeout 900 python3 scripts/vk-identity.py --all | grep '^C'   # 应 C 0
+timeout 900 python3 scripts/vk-identity.py --all | grep '^G\tOK\t已退役'   # 退役清单
+bash scripts/check-doctor.sh                              # FAIL=0 WARN=5
+bash scripts/check-doc-assets.sh                          # PASS missing=0
+python3 scripts/out-archive.py                            # dry-run，0 新候选
+```
+
+### 6.7 遗留 / 风险
+
+- `scripts/grub-bootfiles.sh`、`scripts/boot-img-cmdline.py` 内含指向已退役件的默认路径
+  （历史脚本默认值，非文档指针），运行会 fallback/报错 —— 需后续 lane 决定改默认值或标历史。
+- 退役件**不可回取**（真删，未归档）：vk187b 复用实验若需重跑须按 vk-registry note 重打
+  （registry 行未动，配方在）。
+- `versions/vk-kernel-identity.tsv` 悬空行 10 条永久保留（退役账），恢复源树后重核时它们
+  仍按退役口径豁免 —— 若未来要重建某件，应先从 retired 表移除该行。
+
+## 7. 复现命令（原 A–F 轮，保留）
 
 ```bash
 python3 scripts/repo-slim.py                                   # 候选/引用 dry-run（默认不动盘）
@@ -120,7 +213,7 @@ bash scripts/check-doc-assets.sh
 timeout 900 python3 scripts/vk-identity.py --all | grep ^C     # §5d 新鲜度（应 0）
 ```
 
-## 7. 残余风险
+## 8. 残余风险
 
 1. **bootslot-b/wt 旧件需要时得先解 zst**：`bash backup/<dir>/ROLLBACK.sh`（全量）或单件
    `zstd -d backup/bootslot-b-archive-20261129-zst/boot_b-vk152.img.zst -o bootslot-b/boot_b-vk152.img`。

@@ -14,6 +14,7 @@ registry 号、manifest 记录、内核仓 ref 状态四列对齐，输出 TSV�
         scripts/vk-identity.py --gate     # check-doctor §5d 用：输出 OK/WARN/FAIL<TAB>消息
         scripts/vk-identity.py --all      # check-doctor 用：单次全量扫描同时产出
                                           # §5 版本账(L\t…)、§5d 门禁(G\t…)、新鲜度(C\t0|1|2)
+        scripts/vk-identity.py --selftest # 退役门自测（临时沙箱树，不碰真实 out/ 与身份表）
         scripts/vk-identity.py --src-archive-write   # 源树不在盘时重生成「已档」登记表
 
 命名/溯源规则（2026-10-08 生效，只约束生效时刻之后新打的镜像）：
@@ -68,6 +69,15 @@ TSV = os.path.join(ROOT, 'versions', 'vk-kernel-identity.tsv')
 # 源树「已档/已删」登记表（companion of TSV）：见 src_archive() 与文件头注释。
 SRC_ARCHIVE = os.path.join(ROOT, 'versions', 'kernel-src-archive.tsv')
 INFLIGHT = os.path.join(ROOT, 'versions', 'vk-identity-inflight.txt')
+# 退役登记表（2026-11-29 lane H）：out/ 里**真删**的镜像逐件登记（image/date/reason/sha256/
+# deleted_by）。与 out-archive.py 的「mv 归档」不同，退役件**不在任何扫描目录里**（不在 out/、
+# 也不在 backup/out-history-*），所以 out_images() 扫不到 ⇒ 身份表里它的行会「悬空」。
+# 门对悬空行的口径：在 retired 表里 = 已知退役（不 FAIL，§5d 报退役清单）；不在 = 真丢件
+# （FAIL，判别力保留）。新鲜度比对同步退役感知：双侧剔除退役行 + 剥掉跨件耦合的聚合 flag
+# （kbin_sharedN/uts_dupN 是按「当时全部在场镜像」算的，退役后剩余行的计数值必然变——
+# 剥的是**可从全场重算的派生聚合**，kbin_sha/src_sha/UTS 等逐件事实列仍逐字节比对，
+# 篡改任一件 sha 依旧判红）。**身份表本身永不重生成**（禁令见 MEMORY.md 2026-10-17/11-05）。
+RETIRED = os.path.join(ROOT, 'versions', 'vk-kernel-identity-retired.tsv')
 
 COLS = ['build', 'image', 'reg', 'img_uts', 'kbin_sha', 'src_sha', 'src_ref',
         'src_tag', 'tree_head', 'tree_state', 'flag']
@@ -105,6 +115,25 @@ def load_registry():
             if m:
                 nums.add(int(m.group(1)))
     return nums
+
+
+def retired_images():
+    """versions/vk-kernel-identity-retired.tsv → 已退役镜像 basename 集合（第 1 列 image）。
+
+    表头注释行（#）与表头行（image\t…）跳过；文件不存在 = 没有退役件（旧行为不变）。
+    """
+    out = set()
+    try:
+        with open(RETIRED, errors='replace') as fh:
+            for line in fh:
+                if line.startswith('#') or not line.strip():
+                    continue
+                cols = line.rstrip('\n').split('\t')
+                if cols and cols[0].strip() and cols[0].strip() != 'image':
+                    out.add(cols[0].strip())
+    except OSError:
+        pass
+    return out
 
 
 def inflight_patterns():
@@ -616,16 +645,52 @@ def gate_lines(rows, skip_names):
                     % ' '.join(sorted(set(unreg)))))
     else:
         out.append(('OK', 'registry 覆盖所有 ≥vk51 的现存构建号'))
+    # 退役对账（2026-11-29 lane H）：身份表有行、扫描（out/ + backup/out-history-*）里无文件的
+    # 悬空行分两路——在 retired 登记表里 = 已知退役（OK，报逐件 basename 供审账，不 FAIL）；
+    # 不在 = 真丢件（FAIL：表↔盘失去对账，换机/误删必须显式报红，不得静默）。
+    retired = retired_images()
+    scanned = {r[1] for r in rows}
+    table_imgs = set()
+    try:
+        with open(tsv_path(), errors='replace') as fh:
+            for line in fh:
+                p = line.rstrip('\n').split('\t')
+                if len(p) > 1 and p[1] and p[1] != 'image':
+                    table_imgs.add(p[1])
+    except OSError:
+        pass
+    missing = table_imgs - scanned - skip_names
+    gone_ok = sorted(missing & retired)
+    gone_bad = sorted(missing - retired)
+    if gone_bad:
+        out.append(('FAIL', '身份表有行但镜像文件缺失且未登记退役'
+                            '（真丢件；若是按计划删除，先补 versions/vk-kernel-identity-retired.tsv）→ %s'
+                    % ' '.join(gone_bad)))
+    if gone_ok:
+        out.append(('OK', '已退役镜像 %d 件（out/ 无文件，逐件登记见 '
+                          'versions/vk-kernel-identity-retired.tsv；身份表行保持原状不抽走）：%s'
+                    % (len(gone_ok), ' '.join(gone_ok))))
     return out
+
+
+def tsv_path():
+    return TSV
 
 
 def fresh(text, skip_names, tsv=TSV, degraded=False):
     """text 与已提交 vs TSV 的逐行比对（过滤在途与无版本号当前拷贝）。
 
+    退役感知（2026-11-29 lane H）：retired 表非空时，双侧剔除退役件所在行（退役件不在
+    任何扫描目录，新扫描自然没有它的行），并双侧剥掉跨件耦合的聚合 flag
+    （kbin_sharedN/uts_dupN 是按当时全场镜像算的计数，退役后剩余行的计数必然变化；
+    这两个 flag 是**派生聚合**，可从全场重算，剥掉不损失判别力——kbin_sha/src_sha/UTS/
+    image 等逐件事实列仍逐字节比对，篡改任一件 sha 依旧判红，删未登记件依旧判红）。
+
     degraded=True = 源树不在盘时的**降级比对**：只比不依赖源树的列（见 _offline_line）。
     这不是「比对通过」，而是「可离线核对的部分没漂」；调用方（--all 的 C=2 与 check-doctor）
     有义务把它报告成「降级」而不是「一致」。
     """
+    retired = retired_images()
     old = open(tsv).read() if os.path.exists(tsv) else ''
 
     def keep(line):
@@ -636,11 +701,24 @@ def fresh(text, skip_names, tsv=TSV, degraded=False):
         # 内容跟着最新一次构建漂。拿它比新鲜度等于「谁最后构建谁让表过期」，是打错对象
         # （行照生成、§5d 仍以 unversioned WARN 提请收口），故排除在比对之外。
         return p[1] not in skip_names and p[0] != '(unversioned)'
+
+    def aggstrip(line):
+        """剥跨件聚合 flag（kbin_sharedN/uts_dupN）；其余逐字保留。"""
+        p = line.split('\t')
+        if len(p) < 11:
+            return line
+        flags = [f for f in p[10].split('|')
+                 if not (f.startswith('kbin_shared') or f.startswith('uts_dup'))]
+        return '\t'.join(p[:10] + ['|'.join(flags)])
     # 注：这里原先写成 `[keep(l) for l in ...]` —— 把过滤谓词当映射用，a/b 变成**布尔列表**，
     # 于是“行数相同但内容不同”永远相等 → 新鲜度门对内容漂移**完全空转**（只能报新增/减少）。
     # 2026-10-08 二次对账发现并改为真过滤；负向验证：往表里注入一个假 kbin 必须 rc=1。
     a = [l for l in old.split('\n', 1)[1].splitlines() if l and keep(l)]
     b = [l for l in text.split('\n', 1)[1].splitlines() if l and keep(l)]
+    if retired:
+        a = [aggstrip(l) for l in a if l.split('\t')[1] not in retired]
+        b = [aggstrip(l) for l in b if len(l.split('\t')) > 1
+             and l.split('\t')[1] not in retired]
     if degraded:
         a = [_offline_line(l) for l in a]
         b = [_offline_line(l) for l in b]
@@ -747,8 +825,91 @@ def ledger_lines():
     return out
 
 
+def _selftest():
+    """退役门自测（2026-11-29 lane H）：在临时沙箱树里验证三条正反断言。
+
+    沙箱 = VK_ROOT 指向的临时目录（out/ + versions/），用子进程跑本脚本的 --all，
+    不触碰真实 out/ 与真实身份表。三断言：
+      (a) 删一件且登记 retired ⇒ C=0、§5d 无 FAIL、报退役清单（绿）；
+      (b) 删一件不登记 ⇒ C=1 且 §5d FAIL 点名缺失件（红，阴性对照，判别力还在）；
+      (c) 改某件内核一字节（kbin_sha 变）⇒ C=1（红：篡改仍抓到）。
+    另验证聚合 flag 剥离必要性：三件同内核，删一件后剩余行 kbin_shared 3→2，
+    若不剥聚合 flag (a) 必红（这正是上一 lane 拆表失败的根因）。
+    """
+    import gzip
+    import struct
+    import tempfile
+
+    root = tempfile.mkdtemp(prefix='vkid-selftest-')
+    os.makedirs(os.path.join(root, 'out'))
+    os.makedirs(os.path.join(root, 'versions'))
+    files = {}
+    for name in ('boot-elden-a.img', 'boot-elden-b.img', 'boot-elden-c.img'):
+        # 三件**同内核**（同 UTS 同 kbin）⇒ 表里三行都带 kbin_shared3|uts_dup3，
+        # 专门用来验证退役后聚合计数值变化的剥离逻辑。
+        blob = b'Linux version 9.9.9-selftest-dummy SMP\n'
+        gz = gzip.compress(blob)
+        img = b'ANDROID!' + struct.pack('<I', len(gz)) + b'\0' * (4096 - 12) + gz
+        p = os.path.join(root, 'out', name)
+        open(p, 'wb').write(img)
+        files[name] = img
+
+    env = dict(os.environ, VK_ROOT=root, VK_PAYLOAD_CACHE='off')
+
+    def run(*args):
+        r = subprocess.run([sys.executable, os.path.abspath(__file__)] + list(args),
+                           capture_output=True, text=True, env=env)
+        return r.returncode, r.stdout, r.stderr
+
+    def check(name, cond):
+        print('%s %s' % ('PASS' if cond else 'FAIL', name))
+        if not cond:
+            raise SystemExit('selftest FAILED at: %s' % name)
+
+    # 基线：三件齐全，先在本沙箱生成身份表（沙箱表，非真实表）。
+    rc, tbl, _ = run()
+    assert rc == 0, tbl
+    open(os.path.join(root, 'versions', 'vk-kernel-identity.tsv'), 'w').write(tbl)
+    rc, allout, _ = run('--all')
+    check('baseline: C=0 且 §5d 无 FAIL',
+          '\nC\t0\n' in '\n' + allout and '\nG\tFAIL' not in '\n' + allout)
+
+    retired = os.path.join(root, 'versions', 'vk-kernel-identity-retired.tsv')
+    open(retired, 'w').write('image\tdate\treason\tsha256\tdeleted_by\n')
+
+    # (a) 删 a 且登记 retired ⇒ 绿；聚合计数 3→2 必须被剥离，否则这里就红。
+    os.remove(os.path.join(root, 'out', 'boot-elden-a.img'))
+    open(retired, 'a').write('boot-elden-a.img\t2026-11-29\tselftest\tdeadbeef\tlane H\n')
+    rc, allout, _ = run('--all')
+    check('(a) 删件+登记 retired ⇒ C=0 无 FAIL',
+          '\nC\t0\n' in '\n' + allout and '\nG\tFAIL' not in '\n' + allout)
+    check('(a) §5d 报退役清单含 basename', 'boot-elden-a.img' in allout and '\nG\tOK' in '\n' + allout)
+
+    # (b) 删 b 不登记 ⇒ 红（真丢件）。
+    os.remove(os.path.join(root, 'out', 'boot-elden-b.img'))
+    rc, allout, _ = run('--all')
+    check('(b) 删件不登记 ⇒ C=1', '\nC\t1\n' in '\n' + allout)
+    check('(b) §5d FAIL 点名缺失件', '\nG\tFAIL' in '\n' + allout and 'boot-elden-b.img' in allout)
+
+    # (c) 复原 b（排除 (b) 的因），改 c 的内核一字节 ⇒ 仍红（篡改抓到）。
+    open(os.path.join(root, 'out', 'boot-elden-b.img'), 'wb').write(files['boot-elden-b.img'])
+    blob2 = b'Linux version 9.9.9-selftest-dummX SMP\n'          # 一字节改动
+    gz2 = gzip.compress(blob2)
+    open(os.path.join(root, 'out', 'boot-elden-c.img'), 'wb').write(
+        b'ANDROID!' + struct.pack('<I', len(gz2)) + b'\0' * (4096 - 12) + gz2)
+    rc, allout, _ = run('--all')
+    check('(c) 篡改内核一字节 ⇒ C=1（身份表未重生成）', '\nC\t1\n' in '\n' + allout)
+
+    import shutil
+    shutil.rmtree(root, ignore_errors=True)
+    print('selftest OK（沙箱 %s 已清理）' % root)
+    return 0
+
+
 def main():
     args = sys.argv[1:]
+    if '--selftest' in args:
+        return _selftest()
     if args == ['--src-archive-write']:
         # 从**已提交的 TSV**（不是本次扫描）生成登记表：这是「清理前就已在账上」的证据，
         # 不能用当前扫描结果（它会把 missing 写进去，等于自己给自己发豁免）。
