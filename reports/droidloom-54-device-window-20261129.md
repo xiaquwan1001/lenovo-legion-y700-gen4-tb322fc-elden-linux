@@ -61,3 +61,24 @@ ssh elden-root 'cat /usr/share/droidloom/package.json'   # release 字段 = 对�
 1. **T59 卡在「缺 54 的 runtime 包」**：需要上游 release 54 的 runtime tar（或整包），否则 54 宿主件只能备着。
 2. `PITFALLS #768` 的同源元数据问题仍在：`/usr/share/droidloom/package.json` 记 `release: 51` 而设备跑 52 件（本轮回滚后仍如此）——用它当「对端代次」判据时要意识到它本身就是过期的。
 3. 回滚备份保留在 `/root/droidloom-backup-20261129-54/`（8 件 52 原件），下一轮上 54 时可作二次回退点。
+
+---
+
+## 6. 追记（2026-11-29 15:0x）：**54 已成功上机**
+
+用户裁决「安卓无用户数据」后按 `scripts/droidloom-54-upgrade.sh` 执行，过程中踩了两个真实坑并修好脚本：
+
+| # | 现象 | 根因 | 修法 |
+|---|---|---|---|
+| 1 | `cell is stopped` + `Wayland connection failure: Could not find wayland compositor` | 脚本以 root 跑，`systemctl --user` 打到 **root 的 user manager**（无合成器），不是桌面用户 `xuqianhui1001` | 脚本加 `usys()`（`runuser -u $TARGET_USER -- env XDG_RUNTIME_DIR=/run/user/1001 … systemctl --user`），ctl/journal/grim 判据同改 |
+| 2 | 回滚后又报 `droidloomctl: open image: No such file or directory` | 脚本 `rm -rf $LIB/images` 整目录替换；但 **image-54 包只带 `vendor.raw.img`**，`system.img/product.img/system_ext.img` 来自 base 包 ⇒ 被删空 | 脚本改为「runtime 整目录替换 + images 只覆盖包内实际带的文件」，并加缺失告警 |
+
+恢复办法（已做）：从第一份备份（真正的 52 态）把三个只读系统镜像拷回 `images/images/`，保留 54 的 `vendor.raw.img` 与 54 runtime。
+
+**最终状态（现查）**：
+- `package.json` = `release: 54`；宿主件 = 我方带补丁 54 件（wayland `ab19b24b…` / droidloomd `c2e50dbc…` / supervisor `6de3bc27…`）
+- `droidloomd` active；cell `Android is ready`；`adb devices` = `10.177.0.2:5555 device`；`systemctl --failed` 空
+- 屏幕实拍/截图：`grim` 81,852 B（锁屏，时间 14:57）⇒ 合成器正常
+- 备份：`/root/droidloom-backup-54-20261129-145403`（真 52 回滚点）；`…-145517.NOT-A-ROLLBACK-POINT`（第二次尝试时误存的 54 态，已改名防误用）
+
+**口径更新（重要）**：droidloom 的「release 升级」= **宿主件 + runtime + image 三件套**；`image-54` 是**增量包**（只带可写 `vendor.raw.img`），只读系统镜像来自 base 包，**不能随 image 包替换而删除**。

@@ -100,6 +100,14 @@ kernel-replay.sh verify <boot.img># mkbootimg --selftest + qemu-full-chain-smoke
 
 ---
 
+## 3.5 用户裁决（2026-11-29，本节压过上面所有「待裁」字样）
+
+| 项 | 裁决 | 落地动作 |
+|---|---|---|
+| P5 内核长期基线 | **落 LTS**（日常 7.2.y + 主线 worktree 旁挂做上游化） | `reports/kernel-lts-replay-20261129.md`（7.2.15 重放） |
+| R3 用户态路线 | **走 B：尽量能升就升**（gsd 49 / schemas / phosh 0.59 / stevia 0.59 / phoc 0.59 逐个上） | `reports/phosh059-stage-*.md`、`reports/phosh-059-build-20261129.md`、`reports/stevia-059-build-20261129.md`、`reports/phoc-059-device-bundle-20261129.md` |
+| droidloom 54 换系统镜像 | **允许**（安卓侧无用户数据） | `scripts/droidloom-54-upgrade.sh`、`reports/droidloom-54-pkg-prep-20261129.md` |
+
 ## 4. 优先级与工作量（建议执行顺序）
 
 | 序 | 动作 | 值 | 成本 | 需设备 |

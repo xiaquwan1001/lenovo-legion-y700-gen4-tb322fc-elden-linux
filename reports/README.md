@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：822
+- 报告总数：832
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
-| `droidloom` | 31 | `droidloom-52-remainder-20261129.md` |
+| `droidloom` | 32 | `droidloom-52-remainder-20261129.md` |
 | `upstream` | 31 | `upstream-backlog-audit-20261129.md` |
 | `mail` | 30 | `mail-inbox-20261121.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
@@ -22,8 +22,8 @@
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `comm` | 12 | `comm-triage-20261127-b.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
+| `phosh` | 12 | `phosh-059-alignment-feasibility-20261129.md` |
 | `ime` | 11 | `ime-single-stack-20261124.md` |
-| `phosh` | 11 | `phosh-059-alignment-feasibility-20261129.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `mobian` | 10 | `mobian-phosh-upstream-20261125.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
@@ -43,6 +43,7 @@
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `dwc3` | 5 | `dwc3-v16-20261125.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
+| `phoc` | 5 | `phoc-059-device-bundle-20261129.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
@@ -50,8 +51,10 @@
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
 | `host` | 4 | `host-stability-20261023.md` |
+| `kernel` | 4 | `kernel-lts-replay-20261129.md` |
 | `limbus` | 4 | `limbus-appsealing-20261129.md` |
 | `out` | 4 | `out-android-purge-20261126.md` |
+| `phosh059` | 4 | `phosh059-deps-completion-20261129.md` |
 | `progress` | 4 | `progress-audit-20261118.md` |
 | `q32` | 4 | `q32-matrix-20261024.md` |
 | `research` | 4 | `research-next-20261102.md` |
@@ -65,7 +68,6 @@
 | `gmobile` | 3 | `gmobile-075-elden-deploy-20261129.md` |
 | `grub` | 3 | `grub-rehash-20261115.md` |
 | `hexagonrpcd` | 3 | `hexagonrpcd-heap-oob-20261127.md` |
-| `kernel` | 3 | `kernel-replay-assets-20261129.md` |
 | `kexec` | 3 | `kexec-target-boots-20261024.md` |
 | `linux` | 3 | `linux-latest-alignment-route-20261129.md` |
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
@@ -76,6 +78,7 @@
 | `sensor` | 3 | `sensor-claim-verify-20261126.md` |
 | `session` | 3 | `session-plan-20261121-night.md` |
 | `stale` | 3 | `stale-alpine-audit-docs-20261119.md` |
+| `stevia` | 3 | `stevia-059-build-20261129.md` |
 | `t9` | 3 | `t9-sampler-restored-20261121.md` |
 | `tablet` | 3 | `tablet-night-runner-dryrun-20261031.md` |
 | `todo` | 3 | `todo-next-20261118.md` |
@@ -101,14 +104,11 @@
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
 | `osk` | 2 | `osk-t49-keypad-menu-20261129.md` |
-| `phoc` | 2 | `phoc-u3u4-device-window-20261129.md` |
-| `phosh059` | 2 | `phosh059-gsd49-feasibility-20261129.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `repo` | 2 | `repo-slim-candidates-20261125.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
 | `shutdown` | 2 | `shutdown-console-spam-20261125.md` |
-| `stevia` | 2 | `stevia-keypad-upstream-20261129.md` |
 | `t14` | 2 | `t14-s3s4s6-offline-verify-20261114.md` |
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
@@ -228,6 +228,7 @@
 | `twrp` | 1 | `twrp-parity-edl-dload-20261020.md` |
 | `u3` | 1 | `u3-rpmhpd-presync-floor-20261027.md` |
 | `u4` | 1 | `u4-aw86927-sramwindow-20261027.md` |
+| `upgrade` | 1 | `upgrade-wave-20261129.md` |
 | `vbmeta` | 1 | `vbmeta-b-resign-20261121.md` |
 | `vk129` | 1 | `vk129-abi-fix-verified-20261020.md` |
 | `vk151` | 1 | `vk151-daily-candidate-20261023.md` |
@@ -363,11 +364,12 @@
 - `q28-dossier-B-mail-external.md` — Q28 类现象 — 邮件与外部资料档（B 卷）
 - `q28-dossier-C-device-evidence.md` — Q28 dossier-C —— 设备实测证据（watchdog 日志 / journal 全 boot / dmesg / sysfs）
 
-## `droidloom`（31）
+## `droidloom`（32）
 
 - `droidloom-52-remainder-20261129.md` — droidloom 0.1.0-52 余下三件重编（audio / devices / gpu-server，lane D 主机侧，2026-11-29）
 - `droidloom-52-wayland-t38-rebuild-20261129.md` — droidloom 0.1.0-52 重编 `droidloom-wayland`（T38/T43 两条 text_input 补丁回填）+ 上机替换（2026-11-29）
 - `droidloom-54-device-window-20261129.md` — droidloom 52→54 上机（2026-11-29，父代理）— **被 image 侧 input wire ABI 8 vs 9 挡住，已回滚**
+- `droidloom-54-pkg-prep-20261129.md` — droidloom 54 整包上机备料（2026-11-29，主机侧 lane）
 - `droidloom-54-rebuild-20261129.md` — droidloom 0.1.0-54 主机侧重编与验证（lane J，2026-11-29）
 - `droidloom-osk-backspace-20261129.md` — droidloom 里 OSK 退格失效（XHS 号段框）——三层定因、两枚补丁（2026-11-29）
 - `droidloom-eb-main-compare-20261128.md` — T42 残留：EvilBorsch eb/main 三条 commit vs 我方 00{2,3,4} 逐 hunk 对比（2026-11-28）
@@ -605,6 +607,21 @@
 - `m3-missing-support-matrix-20261013.md` — M3 缺口矩阵 — 板 DTS 依赖项的上游支持面（2026-10-13）
 - `m3-series-plan-20261013.md` — M3 板支持系列 — 拆分计划与验收口径（2026-10-13）
 
+## `phosh`（12）
+
+- `phosh-059-alignment-feasibility-20261129.md` — phosh 系 0.59 对齐可行性（lane K，实测，2026-11-29）
+- `phosh-059-build-20261129.md` — phosh 0.59 本体交叉编 — 一页结果（2026-11-29）
+- `phosh-gesture-visual-hostprep-20261129.md` — phosh 手势量化主机侧备料 + phoc 交叉编 + T28 P2 决策材料 — 2026-11-29
+- `phosh-main-cross-env-20261129.md` — phosh `main` 交叉编/回归环境跑通 + T53 补丁零回归（2026-11-29 无人值守轮）
+- `phosh-u1-u6-drafts-20261129.md` — U1–U6 上游件草案包（T29 上游化六件） — 2026-11-29
+- `phosh-upgrade-decision-20261129.md` — 决策：phosh 系组件包要不要全部更新到最新（2026-11-29，父代理综合 K/L/M/N 四条 lane）
+- `phosh-gestures-assessment-20261128.md` — T29 上游化评估（主机侧那半）· phosh/phoc 手势导航交互 + 视觉效果
+- `phosh-ime-popup-research-20261128.md` — phosh/phoc「输入法弹窗 / 键盘意图」上游化调研 — 2026-11-28
+- `phosh-reclaim-patch-20261128.md` — phosh 0.46：SensorProxy 重启后重新 claim 加速度计 —— 补丁 + 交叉编可装件
+- `phosh-replies-20261128.md` — phosh/gmobile 三封维护者回复处置 + 协议层讨论起头（2026-11-28）
+- `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
+- `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
+
 ## `ime`（11）
 
 - `ime-single-stack-20261124.md` — 中文输入法「键盘唤不起来」——根因 + 单栈收敛（2026-11-24 二轮设备窗）
@@ -618,20 +635,6 @@
 - `ime-phosh-fcitx5-invest-20261110.md` — 主机侧调研：Phosh(phoc) × fcitx5 × OSK 共存可行性（2026-11-10）
 - `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
 - `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
-
-## `phosh`（11）
-
-- `phosh-059-alignment-feasibility-20261129.md` — phosh 系 0.59 对齐可行性（lane K，实测，2026-11-29）
-- `phosh-gesture-visual-hostprep-20261129.md` — phosh 手势量化主机侧备料 + phoc 交叉编 + T28 P2 决策材料 — 2026-11-29
-- `phosh-main-cross-env-20261129.md` — phosh `main` 交叉编/回归环境跑通 + T53 补丁零回归（2026-11-29 无人值守轮）
-- `phosh-u1-u6-drafts-20261129.md` — U1–U6 上游件草案包（T29 上游化六件） — 2026-11-29
-- `phosh-upgrade-decision-20261129.md` — 决策：phosh 系组件包要不要全部更新到最新（2026-11-29，父代理综合 K/L/M/N 四条 lane）
-- `phosh-gestures-assessment-20261128.md` — T29 上游化评估（主机侧那半）· phosh/phoc 手势导航交互 + 视觉效果
-- `phosh-ime-popup-research-20261128.md` — phosh/phoc「输入法弹窗 / 键盘意图」上游化调研 — 2026-11-28
-- `phosh-reclaim-patch-20261128.md` — phosh 0.46：SensorProxy 重启后重新 claim 加速度计 —— 补丁 + 交叉编可装件
-- `phosh-replies-20261128.md` — phosh/gmobile 三封维护者回复处置 + 协议层讨论起头（2026-11-28）
-- `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
-- `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
 ## `sensors`（11）
 
@@ -839,6 +842,14 @@
 - `git-tree-merge-20261111.md` — 内核 git 树合并/差分分析（geekidos-linux × wt/reb-731）— 2026-11-11
 - `git-tree-consolidation-20261103.md` — 2026-11-03 本地 git 树精简合并 + 损坏镜像重建
 
+## `phoc`（5）
+
+- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
+- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
+- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
+- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
+- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
+
 ## `tasks`（5）
 
 - `tasks-5-7-sink-20261128.md` — §5/§7 D6 残留叙事下沉：搬 1 块（GAPS 0 块），三道台账门全绿
@@ -890,6 +901,13 @@
 - `host-mem-stress-bios-round2-20261020.md` — 新 BIOS 轮（调内存稳定性）压测结论：**未修好**，且拿到 DRAM 级硬证据
 - `host-memory-bitflip-rootcause-20261020.md` — 宿主「静默文件损坏」真因 = 内存页缓存位翻转（非磁盘）
 
+## `kernel`（4）
+
+- `kernel-lts-replay-20261129.md` — 内核 LTS 基线重放（R1.2，7.2.15）— 2026-11-29
+- `kernel-replay-assets-20261129.md` — 内核可重放资产重建（R1.0，P1 lane）— 2026-11-29
+- `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
+- `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
+
 ## `limbus`（4）
 
 - `limbus-appsealing-20261129.md` — Limbus Company（安卓版）在 droidloom 下启动即被 AppSealing 杀掉 —— 定因与通路（2026-11-29）
@@ -903,6 +921,13 @@
 - `out-status-ledger-20261120.md` — out/ 造件生命周期账本（out-status.py + versions/out-artifacts.tsv）— 2026-11-20
 - `out-uefi-trim-20261106.md` — `out/r21-sbstop` 处置：先记指纹与可复现性缺口（2026-11-06）→ **同日已执行清仓**
 - `out-archive-20261105.md` — `out/` 历史镜像归档执行（2026-11-05）—— 114 件 / 7.66 GiB
+
+## `phosh059`（4）
+
+- `phosh059-deps-completion-20261129.md` — phosh 0.59 上机依赖凑齐 — 2026-11-29
+- `phosh059-gsd49-feasibility-20261129.md` — phosh 0.59 硬前置 gsd ≥49 能否在 trixie 运行库上自建（交叉编）—— P4 可行性 lane（2026-11-29）
+- `phosh059-podman-feasibility-20261129.md` — phosh 0.59 全对齐真实可行性 —— rootless podman (sid/forky arm64) 实测
+- `phosh059-stage-20261129.md` — phosh 0.59 前置件打包 stage —— 三件交付 + 升级顺序/回滚矩阵 + phosh 本体剩余依赖表（2026-11-29）
 
 ## `progress`（4）
 
@@ -987,12 +1012,6 @@
 - `hexagonrpcd-overlay-hexagonfs-20261127.md` — hexagonrpcd 可写 overlay：整理成上游 PR #31 并在 hexagonfs 层次上机复验
 - `hexagonrpcd-writable-overlay-20261127.md` — ★ 可写 overlay 落地：DSP 的 registry 写入**真落盘**（+ 传感器仍全绿）
 
-## `kernel`（3）
-
-- `kernel-replay-assets-20261129.md` — 内核可重放资产重建（R1.0，P1 lane）— 2026-11-29
-- `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
-- `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
-
 ## `kexec`（3）
 
 - `kexec-target-boots-20261024.md` — kexec 目标其实**启动到了用户态**：冷/暖/kexec 这条轴的真正断点在 GIC ITS，不在显示 — 2026-10-24
@@ -1052,6 +1071,12 @@
 - `stale-alpine-audit-docs-20261119.md` — 文档层「过时 Alpine 件」审计（只读，2026-11-19）
 - `stale-alpine-audit-scripts-20261119.md` — 过时 Alpine 条目审计 — 脚本/可执行层（2026-11-19，只读）
 - `stale-cleanup-b-docs-20261119.md` — 文档层「过时 Alpine 件」清理（B/C 类落地，2026-11-19）
+
+## `stevia`（3）
+
+- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
+- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
+- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
 
 ## `t9`（3）
 
@@ -1181,16 +1206,6 @@
 - `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
 - `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
 
-## `phoc`（2）
-
-- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
-- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
-
-## `phosh059`（2）
-
-- `phosh059-gsd49-feasibility-20261129.md` — phosh 0.59 硬前置 gsd ≥49 能否在 trixie 运行库上自建（交叉编）—— P4 可行性 lane（2026-11-29）
-- `phosh059-podman-feasibility-20261129.md` — phosh 0.59 全对齐真实可行性 —— rootless podman (sid/forky arm64) 实测
-
 ## `pstore`（2）
 
 - `pstore-ram-initrd-guard-20261116.md` — pstore/ram 拒绝与 initrd 重叠的 zone —— 落地与门禁（2026-11-16）
@@ -1215,11 +1230,6 @@
 
 - `shutdown-console-spam-20261125.md` — 关机/重启末尾「一大串蓝色控制台输出」取证与归因（2026-11-25）
 - `shutdown-greetd-hang-plan-20261030.md` — 关机被 greetd.service 卡 90 s — 根因排序 + 修复方案 + 验证计划
-
-## `stevia`（2）
-
-- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
-- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
 
 ## `t14`（2）
 
@@ -1704,6 +1714,10 @@
 ## `u4`（1）
 
 - `u4-aw86927-sramwindow-20261027.md` — U4：`aw86927` SRAM 窗口从 C 内常数提升为 **per-chip 数据表**（2026-10-27）
+
+## `upgrade`（1）
+
+- `upgrade-wave-20261129.md` — 升级波次总账（2026-11-29 收尾）— 六路并行产物 + 上机进度
 
 ## `vbmeta`（1）
 
