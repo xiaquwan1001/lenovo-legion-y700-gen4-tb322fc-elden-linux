@@ -118,6 +118,7 @@
 - 状态词只允许「未解 / 未证实 / 未上机」；失败与半成品必落盘。
 - **汇报渠道（用户 2026-10-31 定）：后续进度一律在微信端汇报** —— 微信请求按 `wechat-system-rules` 写（先结论、短段落、无表格/无嵌套、需要拍板时用正文编号提问并结束本轮）；**落盘与 SSOT 纪律不变**（微信回报只是索引，不是收尾）。发起请求来自电脑 TUI 时仍按 TUI 格式回答，不强行套用微信排版。
 - **收尾的定义（不是写总结）**：① 产物/证据落文件（`reports/`、`sessions/`、`patches/`）；② 同步 SSOT（`DEVICE`/`TASKS`/`PITFALLS` 口径）；③ 设备留在安全态并写明；④ `scripts/check-doctor.sh` **FAIL=0**（含 §10 HISTORY 对账、§11 钩子生效性、**§33 reports/ 孤儿真值门**；落后先跑 `scripts/gen-history.sh`）—— **reports/ 孤儿只以专职门 `python3 scripts/reports-orphan-check.py --check`（doctor §33，FAIL 级）为准，§8f 只是粗筛（只 WARN、绿了不算无孤儿）**；⑤ `git commit` 且工作区干净。五项做完才叫收尾；只回一段总结 = **未收尾**（2026-10-18 实例：上一会话收了尾前先写了总结就停）。
+  ⑥ **磁盘减重（可选，按需）**：仓库体量盘点与归档走 `scripts/repo-slim.py`（默认 dry-run、**绝不 rm**、`--domain out|backup|wt|runs`、`--selftest` 阴性对照；`--apply` 需 `--confirm-zero-ref`）——注意 **mv 到 `backup/` 在同盘上净释放 0 字节**，真回收 = `tar.zst` 后由用户裁定删原件；清单口径见 `.pi/plans/2026-11-29-仓库精简清单-b.md`。
 
 ---
 

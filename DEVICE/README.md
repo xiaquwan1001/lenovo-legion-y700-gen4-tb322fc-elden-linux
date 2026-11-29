@@ -29,11 +29,13 @@
 - **判据**：idle 熄屏时 `dpms=On` / `bl_power=0` / `status=connected` **三条 sysfs 全指向「亮」**，`adb screencap` 也可能返回成功图（140 KB）⇒ **唯一判据 = 合成器出帧**（`grim` 成功且 PNG > 60 KB）。详见 `PITFALLS #735`。
 - **唤醒**：`ssh elden 'elden-wake'`（用户）或 `ssh elden-root 'touch /run/elden-wake.trigger'`（服务 `elden-wake.path`，enabled）。脚本 SSOT = `scripts/wake-screen.sh`（`--check` / `--selftest`）；报告 = `reports/panel-wake-service-20261126.md`。
 - **纪律**：任何「取不到画面/复验失败」的结论之前，先唤醒再看一眼，否则会把熄屏误判成功能坏。
+- **设备侧命令口径（现役 Debian 13 trixie 根）**：哪些 Alpine/busybox 期写法已过时或**会打爆设备**（`wlr-randr --off` 让 phoc 退出、`pkill -f` 自匹配、`apk`/`rc-service`/`/root/glibc-rootfs` 废路径…）逐条审计 = `reports/in-device-stale-commands-audit-20261129.md`（有害 6 / 过时 9 / 废路径 4 组，含改法）。
 
 ### 1.1 内核与软件基线
 
 > **注（2026-11-20 批二，A4 判「三代口径叠写」）**：本节按时间**倒序**叠写，★/★★/★★★ 只是不同年代的标记层；**现态 = 日期最新的最顶条目**，其下所有旧条目（含旧「现态」字样）均为历史沿革，读现态不需要往下看。冲突时按 `INDEX.md` §2 时间序裁决。
-- ★**现态（2026-11-29 20:1x 父代理 ssh 实测更新，压过下面全部；在机 vk198 = 7.3.6）**：`boot_b` = `998d7d64…`（= `out/boot-elden-vk198.img` 经 `flash-b.sh` 签名后的 96 MiB 件；未签件 sha `1edd2f3e…`，`versions/vk-registry.tsv` vk198 行已记账），`qbootctl` 槽 = `_b`；
+- ★**现态（2026-11-29 21:0x 父代理 ssh 实测：`uname -r` + `sha256sum /dev/disk/by-partlabel/boot_b` 对 `versions/vk-registry.tsv` vk199 行，压过下面全部）**：`boot_b` sha **`f2e66809…3b04`** = `out/boot-elden-vk199.img`（85 848 064 B，`90bbd750…f97f`）经 `flash-b.sh` 自签件；内核 **`7.3.6-debug-vk189-suspend-ga6726a2def8f`**（树 `build/replay-20261129/pristine-7.3.6` 分支 `chipid-44050001`，与 vk198 的 `563bea0f7` 只差 3 行 GPU chip id）；**`Vulkan device: Adreno (TM) 830v1`**（自编 Mesa `libgallium-26.1.6-1~bpo13+1.so` + `dpkg-divert` 2 处 + `apt-mark hold` 3 包；PITFALLS #781）；ramdisk 仍须全量（PITFALLS #780）。账 = `reports/vk199-5001-persist-20261129.md`、`versions/vk-registry.tsv` vk199 行；回滚件 = `out/boot-elden-vk198.img`、`bootslot-b/boot_b-device-20261129-vk197.img`。
+- **历史（2026-11-29 20:1x 时为现态；在机 vk198 = 7.3.6）**：`boot_b` = `998d7d64…`（= `out/boot-elden-vk198.img` 经 `flash-b.sh` 签名后的 96 MiB 件；未签件 sha `1edd2f3e…`，`versions/vk-registry.tsv` vk198 行已记账），`qbootctl` 槽 = `_b`；
   内核 **`7.3.6-debug-vk189-suspend-g563bea0f74a5`**（日常线 = `build/replay-20261129/pristine-7.3.6` 分支 `baseline-736`，`patches/current-tree` 已指向该树；7.3.1 的 `build/daily` 降为历史树）；**chip id 仍是 `0x44050000`**（`0x44050001` 内核侧 2/2 可用但 Mesa 26.1.6 不认，见 `reports/vk198-736-persist-20261129.md` §1）；
   `systemctl --failed` = 0、`phoc` 在、DSI-1 connected、`gen80000`×3 + `Loaded GMU firmware v5.1.25`、`remoteproc` 2 + `/dev/fastrpc-*` 3 + 声卡 2、`HasAccelerometer`=true、`wlan0` 有 IPv4、adb 在线、`version magic` 0 条、0 trace；`/lib/modules/7.3.6-debug-vk189-suspend-g563bea0f74a5` 1505 .ko（vermagic 对账 0 错）。
   **★7.3.6 基线件必须用全量 ramdisk**（`out/ramdisk-vk181-working.cpio.gz`，与 vk197 同件）：slim busybox initramfs 下 remoteproc 见不到 `/lib/firmware` ⇒ 无 ADSP/CDSP/传感器/声卡而桌面照常（PITFALLS #780）。回滚件 = `bootslot-b/boot_b-device-20261129-vk197.img`（`6341a981…`）。
@@ -401,7 +403,7 @@ timeout 10 ssh -o BatchMode=yes -o ConnectTimeout=5 root@192.168.7.1 'uname -r' 
 |---|---|---|
 | Linux rootfs（Debian 13 最小根 + 桌面 + Mesa + 工具） | 装开后 **15–20 GB**（为 Alpine 期实测口径；Debian 档待按 `df /` 现测回填） | 现测：`/` 已扩到 190 GiB（`resize2fs`，2026-11-19） |
 | Waydroid（system+vendor+data+ART 缓存） | **30–50 GB**（压缩镜像 1.25 GB 在手） | `~/下载/` GAPPS `system.zip` 1.17 G + `vendor.zip` 77 M |
-| x86 转译 chroot（Ubuntu base + Wine prefix） | **10–15 GB** | `pkgs-x86/`，PoC 已跑通 |
+| x86 转译 chroot（Ubuntu base + Wine prefix） | **10–15 GB** | **需重灌**；依据：Alpine 期 PoC 已跑通但**环境已清空**（`/root/glibc-rootfs`、`pkgs-x86/` 均不在设备/仓内，2026-11-29 实测），重建脚本 = `scripts/win-x86-{rootfs,run}.sh`（在仓） |
 | guest VM 镜像（Debian / Android / Windows ARM） | **每镜像 20–60 GB** | AOSP AVF `custom_vm.md` 建议 ≥10 GB（2026-11-20 注：AOSP 上游文档，不在本仓；需要时看 AOSP `device/generic/avf` 文档）；Windows 更大 |
 | 设备侧构建（内核树 + 模块 + ccache） | **25–40 GB** | 主机树 605 M + AOSP 树（体量见 `../RESOURCES/README.md` §2.3；AOSP 不在设备侧） |
 | 基准/压测/日志（pstore、perf、worker 日志） | **5–15 GB** | `logs/agent-logs-2026-10-02/`（已删）曾 80 M/天 |

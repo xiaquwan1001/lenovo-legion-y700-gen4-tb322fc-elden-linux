@@ -1,6 +1,12 @@
 #!/bin/bash
 # deploy-zh-ime.sh — 部署「触屏唤起的中文输入法」到设备（幂等）
 #
+# ⚠ STALE 2026-11-29（lane C 审计，两处，行为级：只登记不改）：
+#   ① `:33` 依赖检查用 `apk list -I`——现役 Debian trixie 根无 apk ⇒ 恒 MISS，照抄提示的
+#      `apk add` 会失败；应换 `dpkg -s <pkg>` + `apt install`。
+#   ② `:95` `pkill -f elden-ime-focusd` 裸字面量自匹配（技能 pkill-self-match）：若经 ssh
+#      远端执行，模式会命中本条 ssh 命令行。应改为 `pkill -x elden-ime-focusd` 或 `[f]` 括号技巧。
+#
 # 目标栈（2026-10-20 实测通过）：
 #   squeekboard   触屏键盘 + 占 Wayland input-method 槽位 + 实现 sm.puri.OSK0（可 SetVisible 唤起/折叠）
 #   fcitx5 + Rime 中文引擎（--disable waylandim，不抢槽位）

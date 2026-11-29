@@ -2,10 +2,11 @@
 # bench-run.sh — 设备侧 CPU/GPU/内存/磁盘 基准（task-7，工具自适应，缺少的自动跳过）
 #
 # 设计：只用设备上已有的工具（mesa-demos / vulkan-tools 已在 rootfs）；
-#       可选增强工具用 apk 装：sysbench stress-ng vkmark fio 7zip iperf3。
+#       可选增强工具：Alpine 期用 apk 装；现役 Debian 13 trixie 根用
+#       `apt install -y sysbench stress-ng fio p7zip-full iperf3`（vkmark 自编，见 bench-install.sh 头注）。
 #       全程记录温度/频点，结束时打印摘要；原始日志留在 OUTDIR。
 #
-# 用法（设备上 root，Alpine busybox sh）：
+# 用法（设备上 root，Debian trixie sh；Alpine 期为 busybox sh）：
 #   sh bench-run.sh                 # 标准一轮（约 2-3 分钟）
 #   DUR=30 sh bench-run.sh          # 每项时长
 #   ONLY=cpu sh bench-run.sh        # 只跑某类（cpu|mem|disk|gles|vk|all）

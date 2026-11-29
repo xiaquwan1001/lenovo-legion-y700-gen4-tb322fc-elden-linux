@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：860
+- 报告总数：863
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -39,10 +39,10 @@
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
+| `phoc` | 7 | `phoc-059-device-bundle-20261129.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `device` | 6 | `device-window-20261121-night.md` |
 | `disk` | 6 | `disk-audit-20261126.md` |
-| `phoc` | 6 | `phoc-059-device-bundle-20261129.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `dwc3` | 5 | `dwc3-v16-20261125.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
@@ -66,6 +66,7 @@
 | `c3` | 3 | `c3-spic-verdict-20261115.md` |
 | `driver` | 3 | `driver-gap-device-audit-20261127.md` |
 | `external` | 3 | `external-scan-20261112.md` |
+| `g3` | 3 | `g3-claim-audit-20261129.md` |
 | `gmobile` | 3 | `gmobile-075-elden-deploy-20261129.md` |
 | `grub` | 3 | `grub-rehash-20261115.md` |
 | `hexagonrpcd` | 3 | `hexagonrpcd-heap-oob-20261127.md` |
@@ -99,7 +100,6 @@
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
 | `firmware` | 2 | `firmware-manifest-20261129.md` |
-| `g3` | 2 | `g3-steam-screenshot-paths-20261029.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
 | `iris` | 2 | `iris-backport-1222157-20261127.md` |
@@ -175,6 +175,7 @@
 | `hide` | 1 | `hide-android-partitions-20261119.md` |
 | `hwdec` | 1 | `hwdec-iris-sm8750-feasibility-20261127.md` |
 | `iio` | 1 | `iio-proxy-patches-20261128.md` |
+| `in` | 1 | `in-device-stale-commands-audit-20261129.md` |
 | `init` | 1 | `init-systemd-vs-openrc-20261011.md` |
 | `joonhoe` | 1 | `joonhoe-kim-contact-20261019.md` |
 | `kaanapali` | 1 | `kaanapali-tnoc-periphid-20261127.md` |
@@ -824,6 +825,16 @@
 - `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
 - `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
 
+## `phoc`（7）
+
+- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
+- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
+- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
+- `phoc-ime-popup-mr-20261129.md` — phoc IME popup MR 底稿（T28 P2）— 2026-11-29
+- `phoc-ime-popup-probe-20261129.md` — phoc IME popup 探针 lane 报告 — 2026-11-29 晚
+- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
+- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
+
 ## `waydroid`（7）
 
 - `waydroid-proxy-err-20261030.md` — Waydroid 容器内浏览器 `ERR_PROXY_CONNECTION_FAILED` — 只读取证
@@ -851,15 +862,6 @@
 - `disk-cleanup-20261119-validation-impact.md` — 2026-11-19 磁盘清理对「验证面」的影响与处置
 - `disk-cleanup-20261116.md` — 磁盘清理第二轮执行账 — 2026-11-16（承接 `reports/disk-cleanup-20261115.md`）
 - `disk-cleanup-20261115.md` — 磁盘清理评估与执行账 — 2026-11-15（第二轮，承接 `.pi/reports/disk-audit-2026-11-15.md`）
-
-## `phoc`（6）
-
-- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
-- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
-- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
-- `phoc-ime-popup-mr-20261129.md` — phoc IME popup MR 底稿（T28 P2）— 2026-11-29
-- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
-- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
 ## `build`（5）
 
@@ -1022,6 +1024,12 @@
 - `external-scan-20261112.md` — 外部动向扫描 2026-11-12（窗口：2026-11-09 → 2026-11-12 16:35 CST）
 - `external-scan-20261112b.md` — 外部动向扫描 2026-11-12b（窗口：2026-11-12 16:35 CST → 2026-11-12 17:35 CST）
 - `external-scan-20261109.md` — 外部动向扫描 2026-11-09（窗口：2026-11-08 → 2026-11-09 14:30 CST）
+
+## `g3`（3）
+
+- `g3-claim-audit-20261129.md` — G3 说法核实（Alpine 期残留判定）— 2026-11-29 · lane D（只读）
+- `g3-steam-screenshot-paths-20261029.md` — G3 Steam 判据②「截图」路径清单 + captive-portal 绕过草案（2026-10-29，纯主机）
+- `g3-steam-20261028.md` — G3 第一批：Steam 客户端起到登录界面（2026-10-28，持设备）
 
 ## `gmobile`（3）
 
@@ -1204,11 +1212,6 @@
 
 - `firmware-manifest-20261129.md` — 固件台账落地（firmware-manifest）— P3 lane，2026-11-29
 - `firmware-gate-a2-20261127.md` — 固件能力集合 → 机器门禁（A2 落地）— 2026-11-27
-
-## `g3`（2）
-
-- `g3-steam-screenshot-paths-20261029.md` — G3 Steam 判据②「截图」路径清单 + captive-portal 绕过草案（2026-10-29，纯主机）
-- `g3-steam-20261028.md` — G3 第一批：Steam 客户端起到登录界面（2026-10-28，持设备）
 
 ## `hw`（2）
 
@@ -1530,6 +1533,10 @@
 ## `iio`（1）
 
 - `iio-proxy-patches-20261128.md` — iio-sensor-proxy 3.9：claim 竞态 + ALS 抖动 两条补丁与 arm64 deb（2026-11-28，lane S2 后续）
+
+## `in`（1）
+
+- `in-device-stale-commands-audit-20261129.md` — 在机（trixie）「过时/有害命令」审计 + 安全修正（lane C，2026-11-29 晚）
 
 ## `init`（1）
 

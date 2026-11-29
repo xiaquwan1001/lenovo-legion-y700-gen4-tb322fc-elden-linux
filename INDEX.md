@@ -20,7 +20,7 @@
 
 ---
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-11-29 20:2x CST（父代理 ssh 逐件实测：**在机 = vk198 = 7.3.6**（`boot_b` 自签件 `998d7d64…`、`uname -r` = `7.3.6-debug-vk189-suspend-g563bea0f74a5`、`--failed`=0、phoc 在、`gen80000`×3+GMU、remoteproc 2+fastrpc 3+声卡 2、HasAccelerometer、adb 在线）｜上一轮 07:0x 时在机曾是 vk197（`boot_b` sha `6341a981…`）；当天 19:00–22:3x 七件收口（T43/T46/T47/T49/T50/T52/T53）已入账；G2 主路线 = droidloom，Waydroid 未初始化））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-11-29 21:2x CST（父代理 ssh 逐件实测：**在机 = vk199 = 7.3.6 + Adreno 830v1（chip id `0x44050001`）**（`boot_b` 自签件 sha `f2e66809…3b04`（`sha256sum /dev/disk/by-partlabel/boot_b` 现测）、`uname -r` = `7.3.6-debug-vk189-suspend-ga6726a2def8f`、`--failed`=0、phoc 在、`Vulkan device: Adreno (TM) 830v1`、remoteproc 2+fastrpc 3+声卡 2、adb 在线）；账 = `reports/vk199-5001-persist-20261129.md`、`versions/vk-registry.tsv` vk199 行｜同日 20:2x 时在机曾是 vk198（`g563bea0f74a5`）、07:0x 时 vk197（`6341a981…`）；当天 19:00–22:3x 七件收口（T43/T46/T47/T49/T50/T52/T53）已入账；G2 主路线 = droidloom，Waydroid 未初始化））
 
 > **★ 2026-11-29 晚二段（18:4x–20:2x CST，父代理单线；7.3.6 正式进 boot_b = vk198）**：
 > ① **日常内核 = vk198 = 7.3.6 已持久进 boot_b**：`out/boot-elden-vk198.img`（85 848 064 B，sha `1edd2f3e…`；自签 96 MiB 件 `998d7d64…`，readback 一致）经 `scripts/flash-b.sh` 写入，重启实测 `uname -r` = `7.3.6-debug-vk189-suspend-g563bea0f74a5`，判据全绿（`failed=0` / phoc / DSI connected / `gen80000`×3 + GMU v5.1.25 / remoteproc 2 + `/dev/fastrpc-*` 3 + 声卡 2 / `HasAccelerometer`=true / wlan0 有 IPv4 / adb 在线 / 0 条 `version magic` / 0 trace）。两项决策落定：**b 槽沿用既有自签 AVB 链**（§26 门 PASS）、**不做 LOCALVERSION 重命名**（git describe 已可区分；构建号 = vk198）。`patches/current-tree` → `build/replay-20261129/pristine-7.3.6`（分支 `baseline-736`），`build/daily`(7.3.1) 降为历史树。回滚件 `bootslot-b/boot_b-device-20261129-vk197.img`。

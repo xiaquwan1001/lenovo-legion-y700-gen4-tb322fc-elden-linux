@@ -1,4 +1,8 @@
 #!/bin/sh
+# ⛔ RETIRED 2026-11-29（lane C 审计）：本脚本为 Alpine/OpenRC 根专用（/etc/init.d/qbootctl +
+#   rc-update/rc-service）。现役 Debian 13 trixie 根（systemd PID1）无 apk/OpenRC，`[ -e /etc/init.d/qbootctl ]`
+#   第一步即 exit 1；槽标记由 distro 的 qbootctl.service 负责（`qbootctl -m b`，见 PITFALLS #126 与
+#   reports/script-cleanup-audit-20261112.md P1）。Debian 根新建后勿再跑本脚本。
 # fix-ab-mark-successful.sh — 让设备每次启动都把自己所在的 A/B 槽标记为「启动成功」。
 #
 # 为什么（2026-10-11 实测，PITFALLS #181）：

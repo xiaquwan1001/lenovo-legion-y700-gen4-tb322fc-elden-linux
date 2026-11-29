@@ -1,5 +1,8 @@
 #!/bin/sh
 # wd-net-baseline.dev.sh — RUN ON DEVICE (as root). 起 Waydroid 并取容器网络基线(A)。
+# ⛔ RETIRED 2026-11-29（lane C 审计）：一次性 dev 件；且 `:9` `rc-service waydroid-container start`
+#   为 OpenRC 语法，现役 Debian trixie 根（systemd）无 rc-service ⇒ 前置步骤恒失败、后续测量
+#   在错误前提下跑。现役等效 = `systemctl start waydroid-container`。判据存档见 reports/wd-net-baseline-20261011.md。
 # 会话必须以 user 1000 起（root 会 D-Bus 跨 UID NoReply）。零写盘、不刷机。
 set -u
 echo "kernel=$(uname -r) date=$(date '+%F %T')"

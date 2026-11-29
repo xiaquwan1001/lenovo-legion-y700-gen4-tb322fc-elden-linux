@@ -1,6 +1,11 @@
 #!/bin/bash
 # waydroid-haptics-setup.sh — 部署「Waydroid 马达透传」桥（TASKS §6 ⑤）
 #
+# ⚠ STALE 2026-11-29（lane C 审计，行为级：只登记不改）：`:41` `rc-update show/add elden-hapticd`
+#   为 OpenRC 语法，现役 Debian trixie 根（systemd）无 rc-update ⇒ 该行恒失败/永不启用。
+#   现役等效 = hapticd 已由 `elden-hapticd.service`（systemd，rootfs/debian/stage.sh:412）管：
+#   `systemctl enable --now elden-hapticd`。同族 apk 期路径已由 reports/stale-alpine-audit-scripts-20261119.md 登记。
+#
 # 原理
 #   容器里的 waydroid vibrator HAL（android.hardware.vibrator@1.0-service.waydroid）
 #   只会写 AOSP 的 LED-trigger 路径：

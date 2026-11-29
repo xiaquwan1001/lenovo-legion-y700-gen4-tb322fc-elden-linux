@@ -1,5 +1,7 @@
 #!/bin/bash
 # win-x86-run.sh — 在设备 glibc-rootfs chroot 内运行 Win-x86（Box64+Wine）命令
+# ⛔ STALE 2026-11-29（lane C 审计）：默认 `WINE_ROOTFS=/root/glibc-rootfs` 2026-10-28 实测已不存在；
+#   复跑前需先用 win-x86-rootfs.sh 重建，或显式 `WINE_ROOTFS=<路径>`。
 # 自带 fork 风暴防护（cgroup v2 pids 上限 + 超时 + cgroup 全清）。
 #
 # 用法（设备上以 root 运行）：

@@ -1,5 +1,7 @@
 #!/bin/sh
 # openrc-enable.sh — switch the TB322FC (elden) persistent root from the ad-hoc
+# ⛔ RETIRED 2026-11-29（lane C 审计）：Alpine/OpenRC 专用（本脚本目的就是启用 OpenRC）；
+#   现役 Debian 13 trixie 根 = systemd PID1，勿跑。历史沿革见 reports/script-cleanup-audit-20261112.md P2。
 # "/init starts every service by hand" model to native Alpine OpenRC.
 #
 # WHY: /init (PID1, a shell) + /usr/local/sbin/start-desktop.sh hand-start
