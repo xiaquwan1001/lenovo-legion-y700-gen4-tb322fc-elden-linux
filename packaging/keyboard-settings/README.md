@@ -8,11 +8,11 @@
 1. **震动强度/时长**：写 `/etc/elden-keyboard.conf`（`HAPTIC_MS`/`HAPTIC_MAG`），
    并调用 `elden-keyboard-apply` 把值并进 `/etc/environment`
    （`ELDEN_OSK_HAPTIC_MS`/`ELDEN_OSK_HAPTIC_MAG`）；`ELDEN_OSK_HAPTIC_DEV` 只读展示。
-2. **词库引擎切换**：`gsettings sm.puri.phosh.osk.Completers default`（`rime|pipe|none`），
+2. **词库引擎切换**：`gsettings mobi.phosh.osk.Completers default`（`rime|pipe|none`），
    实时生效。
-   > 注意：schema id 是 `sm.puri.phosh.osk.Completers`（设计文档 §1.2、
+   > 注意：schema id 是 `mobi.phosh.osk.Completers`（0.59 起改名；旧 `sm.puri.phosh.osk`（设计文档 §1.2、
    > `scripts/ime-single-stack.sh` C2、`out/osk-stub-rime-userdir-20261124/
-   > sm.puri.phosh.osk.gschema.xml:71` 三处一致），不是派工单草稿里的 `sm.puri.OSK0`。
+   > mobi.phosh.osk.gschema.xml` 三处一致），不是派工单草稿里的 `sm.puri.OSK0`。
 
 ## 文件清单
 
@@ -61,13 +61,13 @@ rm -f /usr/local/bin/elden-keyboard-settings /usr/share/applications/elden-keybo
 - 应用能启动，标题「键盘设置」，两组（震动/输入引擎）；
 - 改震动 → `/etc/elden-keyboard.conf` 更新 → `elden-keyboard-apply --check` 显示新值 →
   （root/pkexec）后 `/etc/environment` 出现对应 `ELDEN_OSK_HAPTIC_*=…`；重登后
-  `tr '\0' '\n' < /proc/$(pidof phosh-osk-stub)/environ | grep ELDEN_OSK_HAPTIC` 与设置一致；
-- 切引擎 → `gsettings get sm.puri.phosh.osk.Completers default` 立即变化，osk 补全行为变化。
+  `tr '\0' '\n' < /proc/$(pidof phosh-osk-stevia)/environ | grep ELDEN_OSK_HAPTIC` 与设置一致；
+- 切引擎 → `gsettings get mobi.phosh.osk.Completers default` 立即变化，osk 补全行为变化。
 
 ## 为什么 v1 不做按键声音与自定义功能键
 
 - **按键声音**：0.46 源码无任何 sound/click 代码（设计文档 §1.3 grep 取证）；零补丁路径
   依赖 feedbackd 主题且 PoC-0（震动三角定位）尚未测通 feedbackd 链路，可行性未证实，不冒进。
-- **自定义功能键**：`sm.puri.phosh.osk.Terminal shortcuts` 虽是 gsettings 实时项，但属于
+- **自定义功能键**：`mobi.phosh.osk.Terminal shortcuts` 虽是 gsettings 实时项，但属于
   「快捷键条」功能面，与本 v1 的两项正交，刻意不扩张范围（防 scope creep）。
 - 二者都留给 PoC-0/PoC-2 之后的 v2。

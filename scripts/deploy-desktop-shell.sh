@@ -4,8 +4,8 @@
 # 为什么有这个脚本（2026-11-19）：11-19 下午的 root = 6 GiB minbase（Debian 13 trixie，165 包，
 # 没有 udev/桌面包）。手工把桌面拉起来时踩到四个点，全部在此固化：
 #   ① 缺 `udev` → 模块零加载（该坑已在 11-19 另一条 session 落账；本脚本 2b) 已机械化）
-#   ② `phosh` 0.46 的 gnome-session 会话**必须**有 `sm.puri.OSK0`（Debian 包名
-#      `phosh-osk-stub`），缺它 = `Unable to find required component 'sm.puri.OSK0'`
+#   ② `phosh` 0.59 的 gnome-session 会话**必须**有 `sm.puri.OSK0`（overlay 件名
+#      `phosh-osk-stevia`，Exec 见 /usr/local/share/applications/sm.puri.OSK0.desktop），缺它 = `Unable to find required component 'sm.puri.OSK0'`
 #      → `gnome-session-failed` → 屏上只有黑底转圈；
 #   ③ Debian trixie 的 Mesa 25.0.7 freedreno 不认识 Adreno 830
 #      （`MESA: error: fd_pipe_new2: unsupported GPU id 0x0 / chip id 0xe844050000`）
@@ -24,7 +24,7 @@
 #   a2) systemd-udevd = active + /dev/dri/card0 + /dev/fb0 + DPU 聚合 bound（PITFALLS #681：
 #      装有 udev 但服务没起来 = 零模块加载，症状与「显示链坏」无法区分）
 #   b) 桌面用户 xuqianhui1001 存在；/usr/local/sbin/elden-session-user 与仓内逐字节相同
-#   c) `systemctl is-active greetd` = active；`phoc`+`phosh`+`phosh-osk-stub` 三进程在
+#   c) `systemctl is-active greetd` = active；`phoc`+`phosh`+`phosh-osk-stevia` 三进程在
 #   d) `grim` 截图 > 20 KB（黑底转圈那种只有 ~33 KB 且**没有顶栏**，靠人眼/字节双门，
 #      脚本只判字节；顶栏判据见 PITFALLS 新增条）
 #   e) 「返回」关窗链在位（§15）：`wm.keybindings close` 解析后含 'XF86Back' + lisgd + uinput-back
@@ -345,7 +345,7 @@ else no "graphical.target 未激活（queue 有 job 在跑/等；先看 systemct
 echo "== 9) 会话现态 =="
 
 if [ "$MODE" = check ]; then
-	"${SSH[@]}" 'systemctl is-active greetd; ps -eo comm 2>/dev/null | grep -cE "^(phoc|phosh|phosh-osk-stub)$"' | paste -sd' ' - | {
+	"${SSH[@]}" 'systemctl is-active greetd; ps -eo comm 2>/dev/null | grep -cE "^(phoc|phosh|phosh-osk-st(ub|evi))$"' | paste -sd' ' - | {
 		read -r act n
 		[ "$act" = active ] && ok "greetd active" || no "greetd=$act"
 		[ "${n:-0}" -ge 3 ] && ok "phoc/phosh/osk 三进程在（$n）" || no "会话进程数=$n（<3）"
@@ -353,7 +353,7 @@ if [ "$MODE" = check ]; then
 else
 	"${SSH[@]}" 'systemctl reset-failed greetd 2>/dev/null; systemctl enable greetd >/dev/null 2>&1; systemctl restart greetd; sleep 20; systemctl is-active greetd'
 	act=$("${SSH[@]}" 'systemctl is-active greetd')
-	n=$("${SSH[@]}" 'ps -eo comm 2>/dev/null | grep -cE "^(phoc|phosh|phosh-osk-stub)$"')
+	n=$("${SSH[@]}" 'ps -eo comm 2>/dev/null | grep -cE "^(phoc|phosh|phosh-osk-st(ub|evi))$"')
 	[ "$act" = active ] && ok "greetd active" || no "greetd=$act（journalctl -u greetd）"
 	[ "${n:-0}" -ge 3 ] && ok "会话进程在（$n）" || no "会话进程数=$n（<3）"
 	"${SSH[@]}" 'runuser -u xuqianhui1001 -- env XDG_RUNTIME_DIR=/run/user/1001 WAYLAND_DISPLAY=wayland-0 grim /tmp/desk-deploy.png' &&
@@ -502,7 +502,7 @@ fi
 # ---------------------------------------------------------------------------
 # 14) 输入法候选后端（RIME / B 案件）—— PITFALLS #713
 # 为什么要有：B 案 rime 件装好后「打字零候选」的**唯一**原因是
-#   `sm.puri.phosh.osk.Completers.Rime user-data` 是空串 ⇒ 我们的 completer 把空值原样塞给
+#   `mobi.phosh.osk.Completers.Rime user-data` 是空串 ⇒ 我们的 completer 把空值原样塞给
 #   `RimeTraits.user_data_dir` ⇒ librime 每次 `deployment_tasks.cc:90 Error creating user data dir:`，
 #   schema 从未建成。UI 上没有任何报错，只有 journal 里那一行（冒号后为空 = 空路径指纹）。
 # 判据三件（缺一即 MISS）：
@@ -524,13 +524,13 @@ else
 	ime_dir="/home/$IME_RIME_U/.local/share/rime"
 	ime_state=$("${SSH[@]}" "c=0
 [ -d '$ime_dir' ] && [ \"\$(stat -c %U '$ime_dir')\" = '$IME_RIME_U' ] || c=\$((c+1))
-v=\$(su -l $IME_RIME_U -c 'XDG_RUNTIME_DIR=/run/user/$IME_RIME_UID DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$IME_RIME_UID/bus gsettings get sm.puri.phosh.osk.Completers.Rime user-data' 2>/dev/null | tr -d \"'\")
+v=\$(su -l $IME_RIME_U -c 'XDG_RUNTIME_DIR=/run/user/$IME_RIME_UID DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$IME_RIME_UID/bus gsettings get mobi.phosh.osk.Completers.Rime user-data' 2>/dev/null | tr -d \"'\")
 [ \"\$v\" = '$ime_dir' ] || c=\$((c+1))
 ls '$ime_dir'/build/*.prism.bin >/dev/null 2>&1 || c=\$((c+1))
 ske=\$(su -l $IME_RIME_U -c 'XDG_RUNTIME_DIR=/run/user/$IME_RIME_UID DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$IME_RIME_UID/bus gsettings get org.gnome.desktop.a11y.applications screen-keyboard-enabled' 2>/dev/null | tr -d \"'\")
 [ \"\$ske\" = true ] || c=\$((c+1))
 echo \$c" 2>/dev/null || echo 9)
-	ime_set=$("${SSH[@]}" "su -l $IME_RIME_U -c 'XDG_RUNTIME_DIR=/run/user/$IME_RIME_UID DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$IME_RIME_UID/bus gsettings get sm.puri.phosh.osk.Completers.Rime user-data' 2>/dev/null" 2>/dev/null || true)
+	ime_set=$("${SSH[@]}" "su -l $IME_RIME_U -c 'XDG_RUNTIME_DIR=/run/user/$IME_RIME_UID DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$IME_RIME_UID/bus gsettings get mobi.phosh.osk.Completers.Rime user-data' 2>/dev/null" 2>/dev/null || true)
 fi
 echo "== 14) 输入法候选后端（RIME；#713：user-data 空串 ⇒ 候选静默为空）=="
 if [ "${ime_state:-9}" = 0 ]; then
@@ -539,9 +539,9 @@ elif [ "$MODE" = check ]; then
 	no "RIME 候选后端未就绪（缺件数=${ime_state:-9}，gsettings user-data=${ime_set:-查不到}，应为 ${ime_dir:-?}）"
 else
 	"${SSH[@]}" "install -d -o $IME_RIME_U -g $IME_RIME_U '$ime_dir'
-su -l $IME_RIME_U -c 'XDG_RUNTIME_DIR=/run/user/$IME_RIME_UID DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$IME_RIME_UID/bus gsettings set sm.puri.phosh.osk.Completers.Rime user-data $ime_dir'
+su -l $IME_RIME_U -c 'XDG_RUNTIME_DIR=/run/user/$IME_RIME_UID DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$IME_RIME_UID/bus gsettings set mobi.phosh.osk.Completers.Rime user-data $ime_dir'
 su -l $IME_RIME_U -c 'XDG_RUNTIME_DIR=/run/user/$IME_RIME_UID DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$IME_RIME_UID/bus gsettings set org.gnome.desktop.a11y.applications screen-keyboard-enabled true'
-pkill -x phosh-osk-stub || true" >/dev/null 2>&1 || true
+pkill -x phosh-osk-stevia || true" >/dev/null 2>&1 || true
 	fix "RIME 候选后端已配（目录+属主+gsettings；osk-stub 已重启，phosh 按需重拉后 build/ 会出现）"
 fi
 

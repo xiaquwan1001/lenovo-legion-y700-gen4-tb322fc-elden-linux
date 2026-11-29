@@ -1,11 +1,11 @@
 #!/bin/bash
-# ime-single-stack.sh — 把「中文输入法」在设备上收敛成**单一栈**（phosh-osk-stub + RIME completer）
+# ime-single-stack.sh — 把「中文输入法」在设备上收敛成**单一栈**（phosh-osk-stevia（0.59，/usr/local overlay）+ RIME completer）
 #
 # 为什么要有（2026-11-24 设备窗轮，用户报「输入法键盘无法唤起」）：
 #   项目里同时存在两套 IME 部署路径，且都在 `daily-baseline.sh` 里被"保住"：
 #     ① 老路 fcitx5（`--disable waylandim`）+ fcitx5-ime-toggle + fcitx5-indicator +
 #        `elden-ime-focusd`（kimpanel → `sm.puri.OSK0.SetVisible`）+ `GTK_IM_MODULE=fcitx`；
-#     ② 新路 phosh-osk-stub（我们的 divert+hold 自编件）+ B 案 RIME completer（`Completers=rime`，
+#     ② 新路 phosh-osk-stevia（0.59 overlay 件；T66 起替代 stub）+ B 案 RIME completer（`Completers=rime`，
 #        中文候选在 OSK 内产生，不需要 fcitx）。
 #   两者在 `zwp_input_method_v2`（每个 seat 只允许一个 client）上互斥，且退出/进入不互知：
 #     * 从应用网格点 `Fcitx 5` ⇒ fcitx5 以**默认**参数起（waylandim 已加载）⇒ 抢走 IM 槽；
@@ -27,7 +27,7 @@
 #   C4 会话里没有 fcitx5 进程 / unit 未 enable      （IM 槽不被抢）
 #   C5 fcitx5-indicator / elden-ime-focusd 未 active（老路的两个常驻件）
 #   C6 应用网格里 `org.fcitx.Fcitx5.desktop` 已 NoDisplay（误点即毁键盘）
-#   C7 osk-stub 在跑、持有 sm.puri.OSK0、本 boot 无 `Input method unavailable`
+#   C7 osk-stevia 在跑、持有 sm.puri.OSK0、本 boot 无 `Input method unavailable`
 #
 # 回退：`--rollback` 只做「解除 mask + 恢复 wants 链接 + 删 NoDisplay 覆盖」，
 #       不动 osk-stub（它本来就在），也不改 gsettings（两栈都要求 user-data 非空）。
@@ -118,22 +118,25 @@ EOS
 	fix "C1 已用 system-db+lock 钉住 screen-keyboard-enabled=true（dconf-cli 缺失时自动装）"
 fi
 
-# ------------------------------------------------------------------ C2 候选后端 = rime
-COMP=$(as_user "gsettings get sm.puri.phosh.osk.Completers default" 2>/dev/null | tr -d "'")
+# ------------------------------------------------------------------ C2 候选后端 = pipe（0.59 起；引擎名判 mobi.phosh.osk.Completers default）
+# 0.59 无 in-tree Rime completer（stevia-059-build-20261129.md §3 选 (a)）：中文候选走 pipe 引擎
+# （pos-completer-manager.c:92 只认名字 "pipe"），后端命令 = /usr/local/bin/elden-pinyin-completer。
+COMP=$(as_user "gsettings get mobi.phosh.osk.Completers default" 2>/dev/null | tr -d "'")
 case "$COMP" in
-	*rime*) ok "C2 Completers default=$COMP" ;;
-	*) if [ "$MODE" = check ]; then no "C2 Completers default=${COMP:-查不到}（应为 rime）"
-	   else as_user "gsettings set sm.puri.phosh.osk.Completers default 'rime'" >/dev/null && fix "C2 已设 Completers=rime"; fi ;;
+	pipe) ok "C2 Completers default=pipe" ;;
+	*) if [ "$MODE" = check ]; then no "C2 Completers default=${COMP:-查不到}（应为 pipe；0.59 manager 只认 pipe，'rime' 等旧值 = 无候选）"
+	   else as_user "gsettings set mobi.phosh.osk.Completers default 'pipe'" >/dev/null && fix "C2 已设 Completers=pipe"; fi ;;
 esac
 
-# ------------------------------------------------------------------ C3 RIME user-data
-UD=$(as_user "gsettings get sm.puri.phosh.osk.Completers.Rime user-data" 2>/dev/null | tr -d "'")
-if [ -n "$UD" ] && S "test -d '$UD'" 10 >/dev/null 2>&1; then ok "C3 Rime user-data=$UD（目录在）"
-elif [ "$MODE" = check ]; then no "C3 Rime user-data=${UD:-查不到}（空串 ⇒ #713：用户词典不持久化）"
+# ------------------------------------------------------------------ C3 pipe 后端命令在位（0.59 起；schema 无 Completers.Rime，词典由 elden-pinyin 词库承担）
+PCMD=$(as_user "gsettings get mobi.phosh.osk.Completers.Pipe command" 2>/dev/null | tr -d "'")
+if [ -n "$PCMD" ] && S "test -x '$PCMD'" 10 >/dev/null 2>&1; then
+	ok "C3 Pipe command=$PCMD（可执行）"
+elif [ "$MODE" = check ]; then
+	no "C3 Pipe command=${PCMD:-查不到}（缺或不可执行 ⇒ 无中文候选）"
 else
-	S "install -d -o $U -g ${G:-$U} $HOME_DIR/.local/share/rime" 20 >/dev/null 2>&1 || true
-	as_user "gsettings set sm.puri.phosh.osk.Completers.Rime user-data $HOME_DIR/.local/share/rime" >/dev/null \
-		&& fix "C3 已设 user-data=$HOME_DIR/.local/share/rime"
+	as_user "gsettings set mobi.phosh.osk.Completers.Pipe command /usr/local/bin/elden-pinyin-completer" >/dev/null \
+		&& fix "C3 已设 Pipe command=/usr/local/bin/elden-pinyin-completer"
 fi
 
 # ------------------------------------------------------------------ C4 fcitx5 不在会话里
@@ -193,10 +196,10 @@ EOS
 fi
 
 # ------------------------------------------------------------------ C7 osk-stub 健康
-OSK=$(cnt "ps -eo comm | grep -cx phosh-osk-stub")
+OSK=$(cnt "ps -eo comm | grep -cx 'phosh-osk-st\(ub\|evi\)'")
 # 只看**当前实例**的日志：历史上（本 boot 早些时候）留下的 'Input method unavailable' 不算数，
 # 否则一旦发生过就永远 FAIL（本轮实测踩过）。
-OSKPID=$(cnt "ps -eo pid,comm | awk '\$2==\"phosh-osk-stub\"{print \$1}' | head -1")
+OSKPID=$(cnt "ps -eo pid,comm | awk '\$2~ /^phosh-osk-st/{print \$1}' | head -1")
 OWN=$(as_user "busctl --user list --no-legend 2>/dev/null | grep '^sm.puri.OSK0 ' | awk '{print \$2}'" 2>/dev/null | tr -d '\r\n')
 if [ -n "$OSKPID" ]; then
 	UNAV=$(cnt "journalctl -b _PID=$OSKPID --no-pager 2>/dev/null | grep -c 'Input method unavailable'")
@@ -204,11 +207,11 @@ else
 	UNAV='?'
 fi
 if [ "$OSK" -ge 1 ] 2>/dev/null && [ -n "$OWN" ] && [ "$UNAV" = 0 ]; then
-	ok "C7 osk-stub 在跑（pid=$OWN）、持有 sm.puri.OSK0、本 boot 无 'Input method unavailable'"
+	ok "C7 osk-stevia 在跑（pid=$OWN）、持有 sm.puri.OSK0、本 boot 无 'Input method unavailable'"
 elif [ "$MODE" = check ]; then
 	no "C7 osk-stub 异常（进程=$OSK owner=${OWN:-无} 'Input method unavailable' 次数=${UNAV:-?}）"
 else
-	S "pkill -x phosh-osk-stub" 12 >/dev/null 2>&1 || true
+	S "pkill -x phosh-osk-stevia" 12 >/dev/null 2>&1 || true
 	sleep 2
 	as_user "gdbus call --session -d sm.puri.OSK0 -o /sm/puri/OSK0 -m sm.puri.OSK0.SetVisible true" >/dev/null 2>&1 || true
 	fix "C7 已重启 osk-stub（phosh 会在需要键盘时按需重拉）"
@@ -218,33 +221,29 @@ fi
 # 2026-11-24 教训：重编 osk-stub 时只乘了 0003/0004/0005、**漏了** haptic 0001 与 layout 0002，
 # 结果「震动悄无声息地没了」，而文档还写着"未上机"。判据 = 装的那颗二进制里必须有钩子字符串
 # + 会话环境有开关 + 马达 FF 节点在。
-HAPBIN=$(cnt "strings /usr/bin/phosh-osk-stub 2>/dev/null | grep -c ELDEN_OSK_HAPTIC")
-HAPENV=$(cnt "grep -c '^ELDEN_OSK_HAPTIC_DEV=' /etc/environment")
+# 0.59 起 haptic/sound 补丁作废（上游 lfb 已吸收，stevia-059-build-20261129.md §1）：判据改 lfb 链 =
+# 二进制 lfb 符号在 + lfb 主题在位（feedbackd themes）+ 马达 FF 节点在。ELDEN_OSK_HAPTIC_* 链已废弃。
+HAPBIN=$(cnt "strings /usr/local/bin/phosh-osk-stevia 2>/dev/null | grep -c lfb_event_trigger_feedback_async")
+HAPENV=$(cnt "test -f /usr/share/feedbackd/themes/default.json && echo 1")
 HAPDEV=$(cnt "test -e /dev/input/event2 && echo yes || echo no")
 if [ "${HAPBIN:-0}" -ge 1 ] 2>/dev/null && [ "${HAPENV:-0}" -ge 1 ] 2>/dev/null && [ "$HAPDEV" = yes ]; then
-	ok "C8 每键震动在位（二进制含钩子、/etc/environment 有开关、/dev/input/event2 在）"
+	ok "C8 每键震动链在位（0.59 lfb：二进制含 lfb 触发符、default.json 主题在、/dev/input/event2 在）"
 elif [ "$MODE" = check ]; then
-	no "C8 每键震动缺失（二进制钩子字符串=${HAPBIN:-?} /etc/environment 行=${HAPENV:-?} event2=${HAPDEV:-?}）⇒ 重编 osk-stub 时漏了 haptic 0001；重编按 patches-userland/zh-ime-rime-20261123/BUILD.md 全乘"
+	no "C8 每键震动链缺失（lfb 符号=${HAPBIN:-?} 主题=${HAPENV:-?} event2=${HAPDEV:-?}）⇒ 需 feedbackd-common 主题 + event2；震动手感为人工判据"
 else
-	warn "C8 每键震动缺失：需按 BUILD.md 重编（脚本不自动重编）"
+	warn "C8 震动链缺失：装 feedbackd-common（主题）/核对 event2（脚本不自动修马达）"
 fi
 
-# ------------------------------------------------------------------ C9 候选条可翻页（RIME page_size）
-# 2026-11-25：候选条改成 GtkScrolledWindow + ‹ › 翻页（0006 patch），但每页候选数由 RIME 的
-# `menu/page_size` 决定（默认 5 ⇒ 「固定 5 个、剩下的看不到」）。用户级 custom 文件把它抬到 20。
-PSF=/home/$U/.local/share/rime/default.custom.yaml
-PS=$(cnt "grep -s 'menu/page_size' $PSF | head -1")
-if echo "${PS:-}" | grep -qE 'page_size:\s*([1-9][0-9]|[6-9])\b'; then
-	ok "C9 RIME 每页候选数已抬（$PSF: $PS）"
+# ------------------------------------------------------------------ C9 每页候选数（0.59 起 = pipe 引擎的 ELDEN_PINYIN_LIMIT；Rime page_size 不再适用）
+# elden-pinyin-completer 每次 spawn 读 ELDEN_PINYIN_LIMIT（默认 9）；/etc/environment 写 20 抬到翻页量级。
+PS=$(cnt "grep -s '^ELDEN_PINYIN_LIMIT=' /etc/environment | head -1")
+if echo "${PS:-}" | grep -qE 'ELDEN_PINYIN_LIMIT=([1-9][0-9]|[6-9])\b'; then
+	ok "C9 每页候选数已抬（/etc/environment: $PS）"
 elif [ "$MODE" = check ]; then
-	no "C9 候选每页仍是默认 5（${PS:-缺 $PSF}）⇒ 候选条翻页按钮只能翻出 5 个一组；写 menu/page_size: 20"
+	no "C9 每页候选数仍是默认 9（${PS:-/etc/environment 无 ELDEN_PINYIN_LIMIT}）⇒ 写 ELDEN_PINYIN_LIMIT=20"
 else
-	S --stdin 40 <<EOS
-install -d -o $U -g ${G:-$U} /home/$U/.local/share/rime
-printf 'patch:\n  menu/page_size: 20\n' > $PSF
-chown $U:${G:-$U} $PSF
-EOS
-	fix "C9 已写 $PSF（menu/page_size: 20；osk-stub 下次启动生效）"
+	S "grep -qs '^ELDEN_PINYIN_LIMIT=' /etc/environment || printf 'ELDEN_PINYIN_LIMIT=20\n' >> /etc/environment" 20 >/dev/null 2>&1 || true
+	fix "C9 已写 /etc/environment（ELDEN_PINYIN_LIMIT=20；下次会话登录生效，或重启 greetd）"
 fi
 
 echo

@@ -4,7 +4,7 @@
 范围（仅两项，勿扩张）：
   1. 震动强度/时长：写 /etc/elden-keyboard.conf 并调用 elden-keyboard-apply
      把值同步进 /etc/environment（ELDEN_OSK_HAPTIC_{MS,MAG}；DEV 只读展示）。
-  2. 词库引擎切换：gsettings sm.puri.phosh.osk.Completers default
+  2. 词库引擎切换：gsettings mobi.phosh.osk.Completers default
      （rime | pipe | none），实时生效，但换引擎细化参数需重启 osk-stub。
 
 v1 硬约束：不在应用里重启会话 / greetd / phosh。
@@ -26,8 +26,8 @@ APPLY_PATH = "/usr/local/sbin/elden-keyboard-apply"
 
 # 设计文档（.pi/plans/2026-11-25-keyboard-settings-gui.md §1.2）+ C2 判据
 # （scripts/ime-single-stack.sh:121）+ gschema 取证（out/osk-stub-rime-userdir-20261124/
-# sm.puri.phosh.osk.gschema.xml:71）确认 schema id 是 sm.puri.phosh.osk.Completers。
-GSCHEMA = "sm.puri.phosh.osk.Completers"
+# mobi.phosh.osk.gschema.xml；0.59 起改名自 sm.puri.phosh.osk.Completers。
+GSCHEMA = "mobi.phosh.osk.Completers"
 GKEY = "default"
 ENGINES = ["rime", "pipe", "none"]
 ENGINE_LABELS = {"rime": "RIME（拼音词库）", "pipe": "pipe（外部补全器）", "none": "none（无补全）"}

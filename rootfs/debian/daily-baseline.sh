@@ -139,7 +139,7 @@ else miss "缺 CJK 字体（fonts-noto-cjk）"; fi
 
 # ---------------------------------------------------------------- 3 输入法
 # ★2026-11-24 单栈裁决（PITFALLS #716，用户报「输入法键盘无法唤起」当日实测）：
-#   默认 IME 栈 = **phosh-osk-stub（我们的 divert+hold 自编件）+ B 案 RIME completer**，
+#   默认 IME 栈 = **phosh-osk-stevia（0.59 overlay 件；T66 起）+ B 案 RIME completer**，
 #   fcitx5 整套（unit 自启 / indicator / toggle / focusd）退为 `--rollback` 资源、**默认不启用**。
 #   原因两条且都实测：① 应用网格里点 `Fcitx 5` = 用默认参数起 fcitx5（waylandim 已加载）⇒ 抢
 #   `zwp_input_method_v2` 槽 ⇒ osk-stub 只印 `Input method unavailable`、键盘永久不弹；
@@ -147,7 +147,7 @@ else miss "缺 CJK 字体（fonts-noto-cjk）"; fi
 #   收敛工具 = `scripts/ime-single-stack.sh --check|--apply|--rollback`；要回老路则
 #   `IME_STACK=fcitx bash daily-baseline.sh`（或直接跑 ime-single-stack.sh --rollback）。
 IME_STACK=${IME_STACK:-osk}
-say "[3. 输入法（单栈=$IME_STACK：osk = phosh-osk-stub + RIME completer；fcitx = 老路）]"
+say "[3. 输入法（单栈=$IME_STACK：osk = phosh-osk-stevia + RIME completer；fcitx = 老路）]"
 # 2026-11-21 用户裁决（落实 11-15 台账 T4）：**GTK_IM_MODULE 一律不设**。
 #   依据 = `PITFALLS #618`：GTK 走 im-fcitx5.so 时客户端**不发** `zwp_text_input_v3.enable`
 #   ⇒ phoc 收不到 ⇒ 虚拟键盘不自动弹；代价 = GTK 应用内无 fcitx 组词（#653 实测本栈 GTK3
