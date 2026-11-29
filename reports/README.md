@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：866
+- 报告总数：868
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -21,9 +21,9 @@
 | `android` | 16 | `android-compat-route-decision-20261128.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `comm` | 13 | `comm-track-20261129b.md` |
+| `phosh` | 13 | `phosh-appmenu-20261130.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `mobian` | 12 | `mobian-issue-20261129.md` |
-| `phosh` | 12 | `phosh-059-alignment-feasibility-20261129.md` |
 | `ime` | 11 | `ime-single-stack-20261124.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `comms` | 10 | `comms-track-20261129-b.md` |
@@ -159,6 +159,7 @@
 | `dt` | 1 | `dt-vk197-adsp-iris-20261127.md` |
 | `dup` | 1 | `dup-check-20261125.md` |
 | `e3` | 1 | `e3-wcn-dyndbg-20261014.md` |
+| `edge` | 1 | `edge-swipe-orientation-20261130.md` |
 | `edl` | 1 | `edl-toolchain-survey-20261101.md` |
 | `elden` | 1 | `elden-v10-vin-supply-20261126.md` |
 | `esp` | 1 | `esp-gpt-apply-automation-20261118.md` |
@@ -604,6 +605,22 @@
 - `comm-triage-20261123-b.md` — D10 通信跟踪（b 轮，下午）2026-11-23
 - `comm-triage-20261123.md` — D10 通信跟踪（邮件 + Mobian/phosh GitLab）2026-11-23
 
+## `phosh`（13）
+
+- `phosh-appmenu-20261130.md` — phosh 应用网格长按菜单：「标记为适合移动应用」+「卸载」（2026-11-30）
+- `phosh-059-alignment-feasibility-20261129.md` — phosh 系 0.59 对齐可行性（lane K，实测，2026-11-29）
+- `phosh-059-build-20261129.md` — phosh 0.59 本体交叉编 — 一页结果（2026-11-29）
+- `phosh-gesture-visual-hostprep-20261129.md` — phosh 手势量化主机侧备料 + phoc 交叉编 + T28 P2 决策材料 — 2026-11-29
+- `phosh-main-cross-env-20261129.md` — phosh `main` 交叉编/回归环境跑通 + T53 补丁零回归（2026-11-29 无人值守轮）
+- `phosh-u1-u6-drafts-20261129.md` — U1–U6 上游件草案包（T29 上游化六件） — 2026-11-29
+- `phosh-upgrade-decision-20261129.md` — 决策：phosh 系组件包要不要全部更新到最新（2026-11-29，父代理综合 K/L/M/N 四条 lane）
+- `phosh-gestures-assessment-20261128.md` — T29 上游化评估（主机侧那半）· phosh/phoc 手势导航交互 + 视觉效果
+- `phosh-ime-popup-research-20261128.md` — phosh/phoc「输入法弹窗 / 键盘意图」上游化调研 — 2026-11-28
+- `phosh-reclaim-patch-20261128.md` — phosh 0.46：SensorProxy 重启后重新 claim 加速度计 —— 补丁 + 交叉编可装件
+- `phosh-replies-20261128.md` — phosh/gmobile 三封维护者回复处置 + 协议层讨论起头（2026-11-28）
+- `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
+- `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
+
 ## `m3`（12）
 
 - `m3-v5-selfcontained-20261031.md` — M3 v5 系列自足性门禁 + cover letter — 2026-10-31
@@ -633,21 +650,6 @@
 - `mobian-daily-pkgs-20261107.md` — Debian sid + Phosh 日用必备包清单调研（2026-11-07）
 - `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
 - `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
-
-## `phosh`（12）
-
-- `phosh-059-alignment-feasibility-20261129.md` — phosh 系 0.59 对齐可行性（lane K，实测，2026-11-29）
-- `phosh-059-build-20261129.md` — phosh 0.59 本体交叉编 — 一页结果（2026-11-29）
-- `phosh-gesture-visual-hostprep-20261129.md` — phosh 手势量化主机侧备料 + phoc 交叉编 + T28 P2 决策材料 — 2026-11-29
-- `phosh-main-cross-env-20261129.md` — phosh `main` 交叉编/回归环境跑通 + T53 补丁零回归（2026-11-29 无人值守轮）
-- `phosh-u1-u6-drafts-20261129.md` — U1–U6 上游件草案包（T29 上游化六件） — 2026-11-29
-- `phosh-upgrade-decision-20261129.md` — 决策：phosh 系组件包要不要全部更新到最新（2026-11-29，父代理综合 K/L/M/N 四条 lane）
-- `phosh-gestures-assessment-20261128.md` — T29 上游化评估（主机侧那半）· phosh/phoc 手势导航交互 + 视觉效果
-- `phosh-ime-popup-research-20261128.md` — phosh/phoc「输入法弹窗 / 键盘意图」上游化调研 — 2026-11-28
-- `phosh-reclaim-patch-20261128.md` — phosh 0.46：SensorProxy 重启后重新 claim 加速度计 —— 补丁 + 交叉编可装件
-- `phosh-replies-20261128.md` — phosh/gmobile 三封维护者回复处置 + 协议层讨论起头（2026-11-28）
-- `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
-- `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
 ## `ime`（11）
 
@@ -1472,6 +1474,10 @@
 ## `e3`（1）
 
 - `e3-wcn-dyndbg-20261014.md` — E3：WCN(WCN7861 Peach) 首探失败 —— dyndbg 时序取证（2026-10-14）
+
+## `edge`（1）
+
+- `edge-swipe-orientation-20261130.md` — 边缘侧滑返回：手势跟随屏幕方向（transform 90/180/270）
 
 ## `edl`（1）
 

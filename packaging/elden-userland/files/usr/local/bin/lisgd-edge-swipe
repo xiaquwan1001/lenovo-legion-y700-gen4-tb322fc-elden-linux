@@ -1,5 +1,6 @@
 #!/bin/sh
-# lisgd-edge-swipe — 边缘侧滑返回（D13 路线①）：监听触摸屏 evdev，左边缘内滑 = KEY_BACK。
+# lisgd-edge-swipe — 边缘侧滑返回（D13 路线①）：监听触摸屏 evdev，"视觉侧边向内滑" = KEY_BACK，
+# 并且**跟随屏幕方向**（显示 transform 90/180/270 时自动换物理边、换 lisgd 方向档）。
 #
 # 为什么不用 phoc 内部手势：上游 phoc issue #125（2020 开到现在）没有实现，也没有在审 MR；
 # 零改动的做法 = lisgd 判边缘滑动 → 跑 `uinput-back`（只广告 KEY_BACK 的 uinput 设备）→
@@ -9,8 +10,300 @@
 #
 # 不硬编码任何设备节点/分辨率：节点按输入设备名从 /proc/bus/input/devices 找，
 # 分辨率从 DRM 的 modes 读；两者都可用环境变量覆盖（调试用）。
+#
+# ── 屏幕方向（2026-11-30 新增）────────────────────────────────────────────────
+# 用户真机反馈：屏幕转到 landscape（phoc transform 90/270）后
+#   ① 用户眼里的"侧边"是**物理短边**（面板 1904x3040，侧边变成 T/B），
+#   ② 滑动方向向量被整体旋转 90°，同一个"向内滑"落到 lisgd 的**另一个 45° 档**。
+# 只换边号不够：方向集合必须跟着一起转。本脚本用一张表把
+#   「用户视觉方向（度）→ 物理边 / lisgd 方向档」
+# 算出来，transform 变化时用新参数**重启 lisgd 子进程**（supervisor 形式）。
+#
+# 关键坐标事实（决定了实现方式，别改）：
+#   lisgd 自己 open evdev 读**面板物理坐标**（不经过合成器），坐标范围恒为面板 native
+#   1904x3040，与 phoc 的 transform 无关。因此：
+#     · `-w/-h` **永远传物理面板尺寸**（1904x3040）。若按"视觉尺寸"传 3040x1904，
+#       lisgd 的 get_x_transformed() 会把两个轴按不同比例缩放（1.596x / 0.626x），
+#       角度被压扁 ⇒ 45° 档全部错位（比不转更糟）。
+#     · 跟随屏幕方向只需改 `-g` 里的「物理边 + 方向档」。
+#   transform 语义权威来源：wayland.xml wl_output.transform（值 1=90 = 把画面内容逆时针转 90°），
+#   以及 wlroots util/transform.c + lisgd 自身 `-o` 的 swipereorient()/edgereorient()
+#   （per turn: L→T、R→B、T→R、B→L；LR→UD、UD→RL …）——三者互相印证，见
+#   reports/edge-swipe-orientation-20261130.md §2。
+#
+# 方向来源：wlr-randr（主）> ELDEN_TRANSFORM（覆盖）。读不到 ⇒ 保守退化 transform=normal
+# 并打一行 warn 到 stderr（= 2026-11-28 之前的旧行为，绝不静默套错映射）。
 set -eu
 
+PROG=lisgd-edge-swipe
+
+# ══════════════════════════════════════════════════════════════════════════════
+# 1. 映射表（唯一真源；运行期与 --selftest 共用，禁止在其他地方另写 if 链）
+# ══════════════════════════════════════════════════════════════════════════════
+#
+# lisgd 方向档（45° 一格，-r 45 时相邻档区间重叠，按 lisgd 内部 if/else 链**先命中者**切分）：
+#   0=DU(上)      45=DLUR(右上)  90=LR(右)     135=ULDR(右下)
+#   180=UD(下)    225=URDL(左下) 270=RL(左)    315=DRUL(左上)
+# 度数定义（lisgd 源码）：degrees = atan2(dx, -dy) ⇒ 0° = 物理 -y，90° = 物理 +x。
+# 轴向度数 → 物理边：0°=T(上, y=0) 90°=R(右, x=W) 180°=B(下, y=H) 270°=L(左, x=0)
+dir_name() {
+	case "$1" in
+		0) echo DU ;; 45) echo DLUR ;; 90) echo LR ;; 135) echo ULDR ;;
+		180) echo UD ;; 225) echo URDL ;; 270) echo RL ;; 315) echo DRUL ;;
+		*) echo "dir_name: 非法方向档 $1" >&2; return 1 ;;
+	esac
+}
+
+dir_edge() {
+	case "$1" in
+		0) echo T ;; 90) echo R ;; 180) echo B ;; 270) echo L ;;
+		*) echo "dir_edge: 不是轴向度数 $1" >&2; return 1 ;;
+	esac
+}
+
+# transform 归一化。输入：wlr-randr 的 `Transform:` 文本 / ELDEN_TRANSFORM / 数字。
+# 输出：normal|90|180|270。flipped 变体（phoc 在本机型不会产生）**显式不支持** ⇒ 返回 2。
+transform_normalize() {
+	case "$1" in
+		normal|0) echo normal ;;
+		90|1) echo 90 ;;
+		180|2) echo 180 ;;
+		270|3) echo 270 ;;
+		flipped*|4|5|6|7) return 2 ;;
+		'') return 1 ;;
+		*) return 1 ;;
+	esac
+}
+
+# transform → k： 物理度数 = (视觉度数 + k) % 360
+#   normal: 0     90: 270(-90)     180: 180     270: 90
+# 推导（reports/edge-swipe-orientation-20261130.md §2）：
+#   transform=90 ⇒ 合成器把画面逆时针转 90° 显示 ⇒ 用户视觉"上"= 面板 -x（物理左）
+#   ⇒ 视觉右(90°) 落到物理 DU(0°) ⇒ k = 0-90 = 270。
+rot_k() {
+	case "$1" in
+		normal) echo 0 ;; 90) echo 270 ;; 180) echo 180 ;; 270) echo 90 ;;
+		*) return 1 ;;
+	esac
+}
+
+# 视觉语义（与 transform 无关，用户眼里的东西）：
+#   视觉左边缘向内滑 = 向视觉右（90°）；视觉右边缘向内滑 = 向视觉左（270°）。
+# 边缘容忍集（视觉度数）沿用 2026-11-28 D13 放宽后的口径：
+#   左边缘接受「所有非向左」的档（315°..180°）= 0/45/90/135
+#   右边缘接受「所有非向右」的档（135°..45°） = 0/180/225/270/315（含 0=向上，历史行为）
+# 换成物理：每档度数 +k，边 = dir_edge((视觉边度数 + k) % 360)。
+VIS_LEFT_BUCKETS="0 45 90 135"
+VIS_RIGHT_BUCKETS="0 180 225 270 315"
+VIS_LEFT_EDGE_DIR=270  # 视觉「左边缘」这条边的方位角
+VIS_RIGHT_EDGE_DIR=90  # 视觉「右边缘」这条边的方位角
+
+# gesture_specs <transform> — 输出当前 transform 下每条 -g 的 "物理边 方向档 命令"（每行一条）。
+# 这是**唯一**生成手势表的地方：运行期据此拼 -g，--selftest 也校验这份输出。
+gesture_specs() {
+	_tr=$1
+	_k=$(rot_k "$_tr") || return 1
+	_edges=${ELDEN_SWIPE_EDGES:-LR}
+	case "$_edges" in
+	*L*)
+		_le=$(dir_edge $(( (VIS_LEFT_EDGE_DIR + _k) % 360 )))
+		for _d in $VIS_LEFT_BUCKETS; do
+			printf '%s %s %s\n' "$_le" "$(dir_name $(( (_d + _k) % 360 )))" "$BACK_L"
+		done
+		;;
+	esac
+	case "$_edges" in
+	*R*)
+		_re=$(dir_edge $(( (VIS_RIGHT_EDGE_DIR + _k) % 360 )))
+		for _d in $VIS_RIGHT_BUCKETS; do
+			printf '%s %s %s\n' "$_re" "$(dir_name $(( (_d + _k) % 360 )))" "$BACK_R"
+		done
+		;;
+	esac
+}
+
+# ══════════════════════════════════════════════════════════════════════════════
+# 2. --selftest：纯函数 + 坐标仿真，不碰设备、不启 lisgd（本任务的机器判据）
+# ══════════════════════════════════════════════════════════════════════════════
+# 判据（对 normal/90/180/270 各跑一遍）：
+#   A. 「视觉左边缘向内滑（视觉向 90°）」必须命中一条 -g，且命令 = 左马达包装
+#   B. 「视觉右边缘向内滑（视觉向 270°）」必须命中一条 -g，且命令 = 右马达包装
+#   C. 「视觉顶边向内滑（视觉向 180°，向下）」**不得**命中任何 -g
+#   D. 「视觉底边向内滑（视觉向 0°，向上）」**不得**命中任何 -g
+# 判定不是查表比表（那样是自证），而是：把视觉轨迹用 transform 对应的
+# 「视觉→面板」仿射变换（与 §1 的度数表**独立**的一条代码路径）投到面板坐标，
+# 再用一份 lisgd 分类器复刻（atan2(dx,-dy) + 20px 边带 + 45° 档）算出实际
+# (物理边, 方向档)，最后拿去 -g 表里查。查得到/查不到 ⇒ PASS/FAIL。
+selftest() {
+	_st_fail=0
+	_want_l=0
+	_want_r=0
+	case "${ELDEN_SWIPE_EDGES:-LR}" in
+	*L*) _want_l=1 ;;
+	esac
+	case "${ELDEN_SWIPE_EDGES:-LR}" in
+	*R*) _want_r=1 ;;
+	esac
+
+	# --- 1) transform 归一化（解析层）---
+	echo "== transform 归一化 =="
+	for _pair in "normal:normal" "0:normal" "90:90" "1:90" "180:180" "2:180" "270:270" "3:270"; do
+		_in=${_pair%%:*}
+		_want=${_pair##*:}
+		_got=$(transform_normalize "$_in" || true)
+		if [ "$_got" = "$_want" ]; then
+			printf '  [ok]   %-8s -> %s\n' "$_in" "$_got"
+		else
+			printf '  [FAIL] %-8s -> "%s"（应为 %s）\n' "$_in" "$_got" "$_want"
+			_st_fail=$((_st_fail + 1))
+		fi
+	done
+	for _bad in "flipped" "flipped-90" "4" "garbage" ""; do
+		set +e
+		transform_normalize "$_bad"
+		_rc=$?
+		set -e
+		if [ "$_rc" -ne 0 ]; then
+			printf '  [ok]   %-12s -> 拒绝(rc=%s)\n' "${_bad:-<空>}" "$_rc"
+		else
+			printf '  [FAIL] %-12s -> 被接受（应拒绝）\n' "${_bad:-<空>}"
+			_st_fail=$((_st_fail + 1))
+		fi
+	done
+
+	# --- 2) 映射表（人类可读打印 = 报告 §3 的表格来源）---
+	echo
+	echo "== 映射表（物理边 ↔ 用户视觉边 ↔ lisgd 方向档） =="
+	for _tr in normal 90 180 270; do
+		_k=$(rot_k "$_tr")
+		printf 'transform=%-6s k=%-3s | ' "$_tr" "$_k"
+		printf '视觉L=%s 视觉R=%s 视觉T=%s 视觉B=%s | 档: ' \
+			"$(dir_edge $(( (VIS_LEFT_EDGE_DIR + _k) % 360 )))" \
+			"$(dir_edge $(( (VIS_RIGHT_EDGE_DIR + _k) % 360 )))" \
+			"$(dir_edge $(( (0 + _k) % 360 )))" \
+			"$(dir_edge $(( (180 + _k) % 360 )))"
+		gesture_specs "$_tr" | awk '{printf "%s-%s ", $1, $2}'
+		echo
+	done
+
+	# --- 3) 坐标仿真（行为层：几何 → 分类器 → -g 表）---
+	echo
+	echo "== 行为仿真（视觉轨迹 → 面板坐标 → lisgd 分类器 → -g 表） =="
+	for _tr in normal 90 180 270; do
+		gesture_specs "$_tr" | awk -v tr="$_tr" -v lcmd="$BACK_L" -v rcmd="$BACK_R" \
+			-v wantl="$_want_l" -v wantr="$_want_r" -v thresh="${ELDEN_SWIPE_THRESHOLD:-60}" '
+		function to_panel(x, y) {          # 视觉坐标 → 面板物理坐标（仿射，独立于度数表）
+			if (tr == "normal")      { PX = x;       PY = y }
+			else if (tr == "180")    { PX = PW - x;  PY = PH - y }
+			else if (tr == "90")     { PX = y;       PY = PH - x }
+			else if (tr == "270")    { PX = PW - y;  PY = x }
+		}
+		function visw() { return (tr == "90" || tr == "270") ? PH : PW }
+		function vish() { return (tr == "90" || tr == "270") ? PW : PH }
+		function edge_of(x, y) {           # lisgd gesturecalculateedge()（中点起步 ⇒ 不会落角）
+			if (x <= EZ) return "L"
+			if (x >= PW - EZ) return "R"
+			if (y <= EZ) return "T"
+			if (y >= PH - EZ) return "B"
+			return "-"
+		}
+		function dir_of(dx, dy,   d, idx) { # lisgd gesturecalculateswipe()（-r 45 的 45° 切分）
+			d = atan2(dx, -dy) * 180 / PI
+			if (d < 0) d += 360
+			idx = int((d + 22.5) / 45) % 8
+			return DNAME[idx]
+		}
+		function tcase(label, x0v, y0v, x1v, y1v, want, wantcmd,   e, d, i, n, f, m, cmd, ok) {
+			to_panel(x0v, y0v); px0 = PX; py0 = PY
+			to_panel(x1v, y1v); px1 = PX; py1 = PY
+			e = edge_of(px0, py0)
+			d = dir_of(px1 - px0, py1 - py0)
+			dist = sqrt((px1 - px0) ^ 2 + (py1 - py0) ^ 2)
+			m = 0; cmd = ""
+			for (i = 1; i <= nline; i++) {
+				if (TEDGE[i] == e && TDIR[i] == d) { m = 1; cmd = TCMD[i] }
+			}
+			ok = (m == want) && (want == 0 || cmd == wantcmd)
+			printf "  %s transform=%-6s %-22s 面板(%d,%d)->(%d,%d) 边=%s 档=%s dist=%d -> %s\n", \
+				(ok ? "[ok]  " : "[FAIL]"), tr, label, px0, py0, px1, py1, e, d, dist, \
+				(m ? "命中(" cmd ")" : "未命中")
+			if (!ok) fails++
+			if (dist < thresh) { printf "  [FAIL] %s 注入距离 %d < -t %d 阈值\n", label, dist, thresh; fails++ }
+		}
+		BEGIN { PI = 3.14159265358979; PW = 1904; PH = 3040; EZ = 20; fails = 0; nline = 0
+			DNAME[0]="DU"; DNAME[1]="DLUR"; DNAME[2]="LR"; DNAME[3]="ULDR"
+			DNAME[4]="UD"; DNAME[5]="URDL"; DNAME[6]="RL"; DNAME[7]="DRUL" }
+		{ nline++; TEDGE[nline] = $1; TDIR[nline] = $2; TCMD[nline] = $3 }
+		END {
+			vw = visw(); vh = vish()
+			# A/B：视觉左右边缘向内滑（起点贴边 4px，中点，终点向内 300px）
+			tcase("视觉L边 向内滑(向右)", 4, vh / 2, 304, vh / 2, wantl, lcmd)
+			tcase("视觉R边 向内滑(向左)", vw - 4, vh / 2, vw - 304, vh / 2, wantr, rcmd)
+			# C/D：视觉顶/底边向内滑（必须不触发）
+			tcase("视觉T边 向内滑(向下)", vw / 2, 4, vw / 2, 304, 0, "")
+			tcase("视觉B边 向内滑(向上)", vw / 2, vh - 4, vw / 2, vh - 304, 0, "")
+			exit (fails > 0)
+		}' || _st_fail=$((_st_fail + 1))
+	done
+
+	# --- 4) 回归：档位数量与默认手感参数 ---
+	echo
+	echo "== 回归（默认参数 / 表规模） =="
+	_n=$(gesture_specs normal | grep -c . || true)
+	_nwant=$(( _want_l * 4 + _want_r * 5 ))
+	if [ "$_n" -eq "$_nwant" ]; then
+		echo "  [ok]   ELDEN_SWIPE_EDGES=${ELDEN_SWIPE_EDGES:-LR} 时 -g 条数 = $_n（左 $_want_l*4 + 右 $_want_r*5）"
+	else
+		echo "  [FAIL] -g 条数 = $_n（应为 $_nwant）"
+		_st_fail=$((_st_fail + 1))
+	fi
+	case "${ELDEN_SWIPE_EDGES:-LR}" in
+	L | R | LR) echo "  [ok]   ELDEN_SWIPE_EDGES=${ELDEN_SWIPE_EDGES:-LR}（默认 LR，向后兼容）" ;;
+	*)
+		echo "  [FAIL] ELDEN_SWIPE_EDGES=${ELDEN_SWIPE_EDGES:-} 不是 L/R/LR 组合"
+		_st_fail=$((_st_fail + 1))
+		;;
+	esac
+
+	# 显式环境变量覆盖时的解析副产物（ELDEN_TRANSFORM=90 之类要能看到它被认下）
+	if [ -n "${ELDEN_TRANSFORM:-}" ]; then
+		echo
+		echo "== ELDEN_TRANSFORM=${ELDEN_TRANSFORM} 的解析结果 =="
+		set +e
+		_t=$(transform_normalize "$ELDEN_TRANSFORM")
+		_rc=$?
+		set -e
+		if [ "$_rc" -eq 0 ]; then
+			echo "  [ok]   -> transform=$_t k=$(rot_k "$_t")，运行期手势表："
+			gesture_specs "$_t" | awk '{printf "         -g 1,%s,%s,*,R,%s\n", $1, $2, $3}'
+		elif [ "$_rc" -eq 2 ]; then
+			echo "  [FAIL] flipped 变体不支持（会让位图镜像，单靠换边换档表达不了）"
+			_st_fail=$((_st_fail + 1))
+		else
+			echo "  [FAIL] 无法识别的 ELDEN_TRANSFORM（运行期会直接报错退出）"
+			_st_fail=$((_st_fail + 1))
+		fi
+	fi
+
+	echo
+	if [ "$_st_fail" -eq 0 ]; then
+		echo "SELFTEST: PASS"
+		return 0
+	fi
+	echo "SELFTEST: FAIL（$_st_fail 项）"
+	return 1
+}
+
+if [ "${1:-}" = "--selftest" ]; then
+	BACK_L=${ELDEN_BACK_CMD_L:-/usr/local/bin/elden-swipe-back-left}
+	BACK_R=${ELDEN_BACK_CMD_R:-/usr/local/bin/elden-swipe-back-right}
+	selftest
+	exit $?
+fi
+
+# ══════════════════════════════════════════════════════════════════════════════
+# 3. 运行期：触摸节点 / 面板几何 / 回调
+# ══════════════════════════════════════════════════════════════════════════════
 TOUCH_NAME=${ELDEN_TOUCH_NAME:-NVTCapacitiveTouchScreen}
 NODE=${ELDEN_TOUCH_NODE:-}
 
@@ -23,24 +316,29 @@ if [ -z "$NODE" ]; then
 fi
 
 if [ -z "$NODE" ] || [ ! -e "$NODE" ]; then
-	echo "lisgd-edge-swipe: 找不到触摸屏节点（name=$TOUCH_NAME，NODE=${NODE:-空}）" >&2
+	echo "$PROG: 找不到触摸屏节点（name=$TOUCH_NAME，NODE=${NODE:-空}）" >&2
 	echo "  复核：grep -A6 'N: Name=\"$TOUCH_NAME\"' /proc/bus/input/devices" >&2
 	exit 1
 fi
 
+# 面板物理尺寸（= lisgd 内部坐标空间，见文件头）。DRM modes 给的是**物理**分辨率，
+# 与 transform 无关，因此这里不随方向变化。
 GEOM=${ELDEN_SCREEN_GEOM:-}
 if [ -z "$GEOM" ]; then
 	for m in /sys/class/drm/card*-*/modes; do
 		[ -r "$m" ] || continue
 		g=$(head -1 "$m" 2>/dev/null | cut -d' ' -f1)
 		case "$g" in
-			*[0-9]x[0-9]*) GEOM=$g; break ;;
+		*[0-9]x[0-9]*) GEOM=$g; break ;;
 		esac
 	done
 fi
 case "$GEOM" in
-	*[0-9]x[0-9]*) ;;
-	*) echo "lisgd-edge-swipe: 读不到面板分辨率（ELDEN_SCREEN_GEOM=WxH 可覆盖）" >&2; exit 1 ;;
+*[0-9]x[0-9]*) ;;
+*)
+	echo "$PROG: 读不到面板分辨率（ELDEN_SCREEN_GEOM=WxH 可覆盖）" >&2
+	exit 1
+	;;
 esac
 W=${GEOM%%x*}
 H=${GEOM##*x}
@@ -51,48 +349,245 @@ BACK_CMD=${ELDEN_BACK_CMD:-/usr/local/bin/elden-swipe-back}
 BACK_L=${ELDEN_BACK_CMD_L:-/usr/local/bin/elden-swipe-back-left}
 BACK_R=${ELDEN_BACK_CMD_R:-/usr/local/bin/elden-swipe-back-right}
 if [ ! -x "$BACK_CMD" ]; then
-	echo "lisgd-edge-swipe: $BACK_CMD 不存在/不可执行；先跑 tools/uinput-back-build.sh 并部署" >&2
+	echo "$PROG: $BACK_CMD 不存在/不可执行；先跑 tools/uinput-back-build.sh 并部署" >&2
 	exit 1
 fi
 
 if ! command -v lisgd >/dev/null 2>&1; then
-	echo "lisgd-edge-swipe: 未安装 lisgd（Debian trixie: apt-get install -y lisgd）" >&2
+	echo "$PROG: 未安装 lisgd（Debian trixie: apt-get install -y lisgd）" >&2
 	exit 1
 fi
 
-echo "lisgd-edge-swipe: node=$NODE geom=${W}x${H} threshold=${ELDEN_SWIPE_THRESHOLD:-60} timeout=${ELDEN_SWIPE_TIMEOUT_MS:-800}ms leniency=${ELDEN_SWIPE_LENIENCY:-45} cmd=$BACK_CMD"
-
-# 手势表（2026-11-28 按用户真机反馈放宽：拇指弧形轨迹不被当“必须水平”）：
-#   lisgd 按**最近 45° 档**分类（-r <度> 是每档的宽容度，默认 15°、上限 45°）：
-#   0=DU(上) 45=DLUR(右上) 90=LR(右) 135=ULDR(右下) 180=UD(下)
-#   225=URDL(左下) 270=RL(左) 315=DRUL(左上)；**每档取第一个命中的**（if/else 链）。
-#   -r 15 时 15°–30° 是死区（拇指弧线弦角）⇒ 设 -r 45 后全场无死区，
-#   但相邻档位区间会重叠 ⇒ 按分类链实际切分（每档 45°）绑定，避免“一个动作多条命令”：
-#     左边缘（向右/上/下）= DU + DLUR + LR + ULDR  ⇒ 覆盖 315°..180°（排除向左 180..315）
-#     右边缘（向左/上/下）= UD + URDL + RL + DRUL + DU ⇒ 覆盖 135°..45°（排除向右 45..135）
-#   两侧都要时用 ELDEN_SWIPE_EDGES 控制（默认 LR = 左右都开；=L 只左；=R 只右）。
+# 手感参数默认值**不变**（60/800/45/LR），可被环境变量覆盖（/etc/conf.d/lisgd-edge-swipe）。
 LENIENCY=${ELDEN_SWIPE_LENIENCY:-45}
 case "$LENIENCY" in
-	''|*[!0-9]*) echo "lisgd-edge-swipe: ELDEN_SWIPE_LENIENCY=$LENIENCY 不是数字" >&2; exit 1 ;;
+'' | *[!0-9]*)
+	echo "$PROG: ELDEN_SWIPE_LENIENCY=$LENIENCY 不是数字" >&2
+	exit 1
+	;;
 esac
 [ "$LENIENCY" -ge 1 ] && [ "$LENIENCY" -le 45 ] || {
-	echo "lisgd-edge-swipe: ELDEN_SWIPE_LENIENCY 必须在 1..45（lisgd 上限 45），现值 $LENIENCY" >&2; exit 1
+	echo "$PROG: ELDEN_SWIPE_LENIENCY 必须在 1..45（lisgd 上限 45），现值 $LENIENCY" >&2
+	exit 1
 }
-GARGS=""
 case "${ELDEN_SWIPE_EDGES:-LR}" in
-	*L*)
-		for g in DU DLUR LR ULDR; do GARGS="$GARGS -g 1,$g,L,*,R,$BACK_L"; done ;;
+*L* | *R*) ;;
+*)
+	echo "$PROG: ELDEN_SWIPE_EDGES=${ELDEN_SWIPE_EDGES:-} 不含 L/R" >&2
+	exit 1
+	;;
 esac
-case "${ELDEN_SWIPE_EDGES:-LR}" in
-	*R*)
-		for g in DU UD URDL RL DRUL; do GARGS="$GARGS -g 1,$g,R,*,R,$BACK_R"; done ;;
+case "${ELDEN_SWIPE_THRESHOLD:-60}" in
+'' | *[!0-9]*)
+	echo "$PROG: ELDEN_SWIPE_THRESHOLD 必须是整数像素" >&2
+	exit 1
+	;;
 esac
-[ -n "$GARGS" ] || { echo "lisgd-edge-swipe: ELDEN_SWIPE_EDGES=${ELDEN_SWIPE_EDGES} 不含 L/R" >&2; exit 1; }
-# shellcheck disable=SC2086  # GARGS 需要按空格拆成多组 -g
-exec lisgd \
-	-d "$NODE" \
-	-w "$W" -h "$H" \
-	-r "$LENIENCY" \
-	-t "${ELDEN_SWIPE_THRESHOLD:-60}" \
-	-m "${ELDEN_SWIPE_TIMEOUT_MS:-800}" \
-	$GARGS
+case "${ELDEN_SWIPE_TIMEOUT_MS:-800}" in
+'' | *[!0-9]*)
+	echo "$PROG: ELDEN_SWIPE_TIMEOUT_MS 必须是整数毫秒" >&2
+	exit 1
+	;;
+esac
+THRESHOLD=${ELDEN_SWIPE_THRESHOLD:-60}
+TIMEOUT=${ELDEN_SWIPE_TIMEOUT_MS:-800}
+# 轮询间隔：派工单要求 ≤2 s（旋转后最长 2 s 内手势仍按旧方向）
+POLL_S=${ELDEN_TRANSFORM_POLL_S:-2}
+case "$POLL_S" in
+'' | *[!0-9]*)
+	echo "$PROG: ELDEN_TRANSFORM_POLL_S=$POLL_S 不是数字" >&2
+	exit 1
+	;;
+esac
+if [ "$POLL_S" -lt 1 ] || [ "$POLL_S" -gt 2 ]; then
+	echo "$PROG: ELDEN_TRANSFORM_POLL_S 必须在 1..2（旋转跟随要求 ≤2 s），现值 $POLL_S" >&2
+	exit 1
+fi
+
+# ══════════════════════════════════════════════════════════════════════════════
+# 4. 方向来源：wlr-randr（主）> ELDEN_TRANSFORM（覆盖）；读不到 ⇒ normal + warn
+# ══════════════════════════════════════════════════════════════════════════════
+# 注：phoc 关掉输出（DPMS off / 锁屏灭屏）时 wlr-randr **不打印 Transform 行**
+#     （实测：只到 `Enabled: no` 就接 Modes），所以运行期读失败时保持**上次已知**值，
+#     而不是回落到 normal——否则每次灭屏都会白重启一次 lisgd 并错位换边。
+candidate_displays() {
+	if [ -n "${WAYLAND_DISPLAY:-}" ] && [ -n "${XDG_RUNTIME_DIR:-}" ]; then
+		printf '%s|%s\n' "$XDG_RUNTIME_DIR" "$WAYLAND_DISPLAY"
+		return 0
+	fi
+	for _d in "${XDG_RUNTIME_DIR:-}" "/run/user/$(id -u)" /run/user/* /run/phosh; do
+		[ -n "$_d" ] && [ -d "$_d" ] || continue
+		for _w in "$_d"/wayland-*; do
+			[ -S "$_w" ] || continue
+			printf '%s|%s\n' "$_d" "${_w##*/}"
+		done
+	done
+}
+
+read_transform_wlrrandr() {
+	if ! command -v wlr-randr >/dev/null 2>&1; then
+		return 1
+	fi
+	TO=""
+	if command -v timeout >/dev/null 2>&1; then
+		TO="timeout 3"
+	fi
+	candidate_displays | while IFS='|' read -r _rt _wd; do
+		# shellcheck disable=SC2086  # $TO 需要拆成 "timeout 3"
+		_t=$(XDG_RUNTIME_DIR="$_rt" WAYLAND_DISPLAY="$_wd" $TO wlr-randr 2>/dev/null |
+			awk '
+				/^[^[:space:]]/ { hdr++ }
+				/^[[:space:]]*Enabled:[[:space:]]*yes/ { en[hdr] = 1 }
+				/^[[:space:]]*Transform:[[:space:]]/ { tr[hdr] = $2 }
+				END {
+					for (i = 1; i <= hdr; i++) if (en[i] && tr[i] != "") { print tr[i]; exit }
+					for (i = 1; i <= hdr; i++) if (tr[i] != "") { print tr[i]; exit }
+				}' |
+			head -1)
+		if [ -n "$_t" ]; then
+			printf '%s\n' "$_t"
+			return 0
+		fi
+	done
+}
+
+# resolved: 成功时写 RT_TRANSFORM 并返回 0；失败返回 1（调用方决定 warn/保持）
+resolve_transform() {
+	_raw=${ELDEN_TRANSFORM:-}
+	if [ -n "$_raw" ]; then
+		set +e
+		_t=$(transform_normalize "$_raw")
+		_rc=$?
+		set -e
+		if [ "$_rc" -ne 0 ]; then
+			echo "$PROG: ELDEN_TRANSFORM=$_raw 无法识别（支持 normal/90/180/270；flipped 变体不支持）" >&2
+			exit 1
+		fi
+		RT_TRANSFORM=$_t
+		RT_SRC="ELDEN_TRANSFORM"
+		return 0
+	fi
+	_raw=$(read_transform_wlrrandr) || return 1
+	[ -n "$_raw" ] || return 1
+	set +e
+	_t=$(transform_normalize "$_raw")
+	_rc=$?
+	set -e
+	case "$_rc" in
+	0)
+		RT_TRANSFORM=$_t
+		RT_SRC="wlr-randr"
+		return 0
+		;;
+	2)
+		if [ "${_bad_transform_warned:-}" != "$_raw" ]; then
+			echo "$PROG: 检测到 flipped 变体（Transform: $_raw），本脚本不支持镜像（会错位），退化 transform=normal" >&2
+			_bad_transform_warned=$_raw
+		fi
+		RT_TRANSFORM=normal
+		RT_SRC="fallback(flipped)"
+		return 0
+		;;
+	*)
+		if [ "${_bad_transform_warned:-}" != "$_raw" ]; then
+			echo "$PROG: wlr-randr 报的 Transform: $_raw 无法识别，退化 transform=normal" >&2
+			_bad_transform_warned=$_raw
+		fi
+		RT_TRANSFORM=normal
+		RT_SRC="fallback(unknown)"
+		return 0
+		;;
+	esac
+}
+
+# ══════════════════════════════════════════════════════════════════════════════
+# 5. supervisor：起 lisgd 子进程；transform 变化时用新 -g 重启；TERM/INT 干净收尾
+# ══════════════════════════════════════════════════════════════════════════════
+lisgd_pid=""
+sleep_pid=""
+
+stop_lisgd() {
+	if [ -n "$lisgd_pid" ]; then
+		kill -TERM "$lisgd_pid" 2>/dev/null || true
+		# wait 保证「旧 lisgd 已退出」之后才允许起新的 ⇒ 不会两个实例并存
+		wait "$lisgd_pid" 2>/dev/null || true
+		lisgd_pid=""
+	fi
+}
+
+on_signal() {
+	if [ -n "$sleep_pid" ]; then
+		kill "$sleep_pid" 2>/dev/null || true
+	fi
+	stop_lisgd
+	echo "$PROG: 收到终止信号，已停止 lisgd（transform=$RT_TRANSFORM）" >&2
+	exit 0
+}
+trap on_signal TERM INT
+
+start_lisgd() { # $1 = transform
+	_tr=$1
+	# 唯一手势表来源：gesture_specs（heredoc 保证循环在**当前** shell 里跑，不用管道子 shell）
+	_gargs=""
+	while read -r _e _d _c; do
+		_gargs="$_gargs -g 1,$_e,$_d,*,R,$_c"
+	done <<EOF
+$(gesture_specs "$_tr")
+EOF
+	echo "$PROG: node=$NODE geom=${W}x${H} transform=$_tr(src=$RT_SRC) threshold=$THRESHOLD timeout=${TIMEOUT}ms leniency=$LENIENCY edges=${ELDEN_SWIPE_EDGES:-LR} cmd=$BACK_CMD"
+	echo "$PROG: 手势表 transform=$_tr:$_gargs"
+	# shellcheck disable=SC2086  # $_gargs 必须按空格拆成多个 -g 组（命令是绝对路径，无空格）
+	lisgd -d "$NODE" -w "$W" -h "$H" -r "$LENIENCY" -t "$THRESHOLD" -m "$TIMEOUT" $_gargs &
+	lisgd_pid=$!
+}
+
+RT_TRANSFORM=""
+RT_SRC=""
+_bad_transform_warned=""
+if ! resolve_transform; then
+	echo "$PROG: 读不到屏幕方向（wlr-randr 无 Transform / 无 WAYLAND_DISPLAY 候选），保守退化 transform=normal（旧行为；layout 屏幕时手势会错位）" >&2
+	RT_TRANSFORM=normal
+	RT_SRC="fallback(no-source)"
+fi
+
+start_lisgd "$RT_TRANSFORM"
+
+_warned_unreadable=0
+while :; do
+	_prev_src=$RT_SRC
+	_prev=$RT_TRANSFORM
+	if resolve_transform; then
+		_warned_unreadable=0
+	elif [ -n "${ELDEN_TRANSFORM:-}" ]; then
+		: # 覆盖值不会失败（resolve_transform 直接 exit）
+	else
+		if [ "$_warned_unreadable" -eq 0 ]; then
+			echo "$PROG: 本次轮询读不到 transform（灭屏/输出 disabled？），保持上次已知 transform=$RT_TRANSFORM" >&2
+			_warned_unreadable=1
+		fi
+		RT_TRANSFORM=$_prev
+		RT_SRC=$_prev_src
+	fi
+
+	if [ "$RT_TRANSFORM" != "$_prev" ]; then
+		echo "$PROG: 屏幕方向变化 $_prev -> $RT_TRANSFORM（src=$RT_SRC），重启 lisgd"
+		stop_lisgd
+		start_lisgd "$RT_TRANSFORM"
+	fi
+
+	# 后台 sleep + wait：信号能**立刻**打断（dash 的前台外部命令会拖到 sleep 结束才跑 trap）
+	sleep "$POLL_S" &
+	sleep_pid=$!
+	wait "$sleep_pid" 2>/dev/null || true
+	sleep_pid=""
+
+	if ! kill -0 "$lisgd_pid" 2>/dev/null; then
+		set +e
+		wait "$lisgd_pid" 2>/dev/null
+		_rc=$?
+		set -e
+		lisgd_pid=""
+		echo "$PROG: lisgd 子进程退出（rc=$_rc），本 supervisor 一并退出（交给 systemd Restart=always）" >&2
+		exit "$_rc"
+	fi
+done
