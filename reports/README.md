@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：868
+- 报告总数：869
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -20,7 +20,7 @@
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `android` | 16 | `android-compat-route-decision-20261128.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
-| `comm` | 13 | `comm-track-20261129b.md` |
+| `comm` | 14 | `comm-track-20261130.md` |
 | `phosh` | 13 | `phosh-appmenu-20261130.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `mobian` | 12 | `mobian-issue-20261129.md` |
@@ -589,8 +589,9 @@
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
 
-## `comm`（13）
+## `comm`（14）
 
+- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
 - `comm-track-20261129b.md` — D10 通信跟踪 · 2026-11-29 第三轮（lane C，只读）
 - `comm-triage-20261127-b.md` — 通信复扫 D10-b（窗口 `2026-11-27T01:10Z` → `2026-11-27T03:29Z`）— 只读
 - `comm-triage-20261127-c.md` — 通信跟踪 D10-c（窗口 `2026-11-27T03:29Z` → `2026-11-27T04:07Z`）— 只读
