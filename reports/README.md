@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：856
+- 报告总数：858
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -84,6 +84,7 @@
 | `tablet` | 3 | `tablet-night-runner-dryrun-20261031.md` |
 | `todo` | 3 | `todo-next-20261118.md` |
 | `apk` | 2 | `apk-install-verbs-20261129.md` |
+| `apt` | 2 | `apt-upgrade-applied-20261129.md` |
 | `aw86927` | 2 | `aw86927-series-20261027.md` |
 | `battmgr` | 2 | `battmgr-v17-rebase-20261129.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
@@ -124,7 +125,6 @@
 | `a` | 1 | `a-slot-h5-three-way-20261121.md` |
 | `a830` | 1 | `a830-upstream-diff-20261129.md` |
 | `adsp` | 1 | `adsp-pd-leak-static-analysis-20261129.md` |
-| `apt` | 1 | `apt-upgrade-feasibility-20261129.md` |
 | `arch` | 1 | `arch-audit-20261127.md` |
 | `assets` | 1 | `assets-inventory-20261023.md` |
 | `autonomous` | 1 | `autonomous-test-cycle-20261125.md` |
@@ -243,6 +243,7 @@
 | `vk199` | 1 | `vk199-5001-persist-20261129.md` |
 | `voice` | 1 | `voice-input-feasibility-20261129.md` |
 | `warn` | 1 | `warn-remediation-20261125.md` |
+| `wayland` | 1 | `wayland-protocols-issue-20261129.md` |
 | `wifi` | 1 | `wifi-scan-stale-20261019.md` |
 | `woa` | 1 | `woa-gunyah-survey-20261024.md` |
 | `zh` | 1 | `zh-ime-touch-chinese-20261020.md` |
@@ -1128,6 +1129,11 @@
 - `apk-install-verbs-20261129.md` — T51 第 4 步：`apk_install.py` 真装/卸载动词 + ssh 拓扑 + doctor §34 门（2026-11-29）
 - `apk-install-mvp-20261128.md` — APK 安装 MVP 第 1–3 步落地（plan / install-dry-run / verify）（2026-11-28）
 
+## `apt`（2）
+
+- `apt-upgrade-applied-20261129.md` — 设备 apt 升级已执行（A 档「安全优先」推荐方案，2026-11-29 晚，父代理）
+- `apt-upgrade-feasibility-20261129.md` — 板子 apt upgrade 可行性（设备侧只读评估，2026-11-29）
+
 ## `aw86927`（2）
 
 - `aw86927-series-20261027.md` — U4：`aw86927` 固件波形能力 5 提交上游系列草案（2026-10-27）
@@ -1322,10 +1328,6 @@
 ## `adsp`（1）
 
 - `adsp-pd-leak-static-analysis-20261129.md` — ADSP PD 泄漏：AP 侧 attach/release 是对称的，那槽位是怎么被占满的？（2026-11-29 静态分析）
-
-## `apt`（1）
-
-- `apt-upgrade-feasibility-20261129.md` — 板子 apt upgrade 可行性（设备侧只读评估，2026-11-29）
 
 ## `arch`（1）
 
@@ -1798,6 +1800,10 @@
 ## `warn`（1）
 
 - `warn-remediation-20261125.md` — 收尾 WARN 治理（2026-11-25 晚）—— 6 条 → 3 条，每条都给复现/取舍
+
+## `wayland`（1）
+
+- `wayland-protocols-issue-20261129.md` — wayland-protocols 讨论 issue 投递报备（2026-11-29）
 
 ## `wifi`（1）
 

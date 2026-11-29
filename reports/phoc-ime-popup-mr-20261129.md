@@ -35,6 +35,41 @@
 - 设备侧未测（本轮禁设备）；上机前跑 TESTPLAN T0 阴性对照。
 - 未声称修 fcitx5 候选窗（fcitx5 waylandim 不消费 popup）。
 
+## 2026-11-29 晚重编 + 上机（PITFALLS #782 修复）
+
+### 构建环境修法（全部在 `build/sync-phoc-20261129/` 内）
+
+- 新建 `_pkggen-trixie/`（272 个 `.pc`，从 `out/sysroot-trixie-arm64` 重新生成、绝对前缀；wayland-server 1.23.1 / libdrm 2.4.124 / pixman 0.44；零 `sysroot-sid` 字样）。`_pkggen/` 原件未动。
+- `_tools/pkg-config-host.sh` 改为：`_opt/wayland` → `_opt/pixman` → `_opt/xlibs` → `_pkgconfig` → `_pkggen-trixie` → `_opt/xserver`。
+- `_opt/wayland/`：lane 本地私有 wayland 1.26（含 server/client/cursor/egl、libdrm 2.4.134、xkbcommon 1.13.1 + 协议头），来源 = sid sysroot `/opt/elden/arm64-sid`（libwayland-*0 1.26.0-1、libdrm2 2.4.134-3、libxkbcommon0 1.13.1-1），带 `.pc`。
+- 交叉 ini：`c_link_args` 加 `_opt/wayland/lib`，无任何 sysroot-sid 路径。
+- **定因修正**：wlroots 0.20.x 硬性要求 `wayland-server >=1.24`（`types/wlr_fixes.c` 用 `wl_fixes_interface`、`types/wlr_compositor.c` 用 `wl_resource_post_error_vargs`，均不在 trixie 1.23.1 内），「纯 trixie 1.23 链接」不可行。trixie pkg-config 门改为「路径可审计」，运行时按在役 phoc059 同款**私有 bundle** 形态部署。
+
+### 重编
+
+- `_b-t28b`：`meson setup`（cross-file `_cross-aarch64-phoc-lane.ini`，-Dtests=false -Dgtk_doc=false -Dman=false -Dembed-wlroots=enabled，static）+ `ninja src/phoc` rc=0。构建槽位 take/drop 两次均正常（id 201442-2800100）。
+- 产物 `_b-t28b/src/phoc`：8,906,384 B，sha256 `7acff84d046b…6048415`（patchelf --remove-rpath 后）；NEEDED 无 `libwlroots*`（静态嵌入）；max GLIBC **2.38 ≤ 2.41**；RUNPATH 清零；`strings | grep -c zwp_input_popup_surface_v2` = **9**，`get_input_popup_surface` 在位。
+
+### qemu 预检（硬门）
+
+- `qemu-aarch64 -L out/sysroot-trixie-arm64 -E LD_LIBRARY_PATH=_opt/wayland/lib _b-t28b/src/phoc --version` → `Phoc 0.59.0 - Phone compositor`，rc=0，**无 symbol lookup error**。
+- `LD_DEBUG=libs`：libwayland-server.so.0 / libdrm.so.2 均命中 `_opt/wayland/lib`（bundle），**未出现 `sysroot-sid` 路径**。
+
+### 上机（设备窗，串行）
+
+- **部署形态**（在役 phoc059 同款，T66 受支持形态）：bundle 落 `/usr/local/lib/phoc-ime-20261129/`（phoc + libwayland-{server,client,cursor,egl}.so.0 1.26.0 + libdrm.so.2 2.4.134 + libxkbcommon.so.0 1.13.1，SHA256SUMS 7/7 校验过）；`/usr/bin/phoc` 换 wrapper `exec env LD_LIBRARY_PATH=/usr/local/lib/phoc-ime-20261129 …`。**在役件备份**：`/root/phoc-backup-20261129/phoc.wrapper-20261129-2017`（原 wrapper sha `4fe305a7…`），phoc059 bundle 未动。
+- **T0 阴性对照**（在役件，`WAYLAND_DEBUG=1 grim`，56 个 registry global）→ **无 `zwp_input_popup_surface_v2`** ✓（注：该对象本就不是 registry global，而是 `zwp_input_method_v2.get_input_popup_surface` 工厂创建；TESTPLAN T0/T1 措辞按此理解）。
+- **T1**：换新件后 registry global 55+ 项含 `zwp_input_method_manager_v2`/`zwp_text_input_manager_v3`；新件二进制内 `zwp_input_popup_surface_v2`(9) + `get_input_popup_surface`(3) + `wl_resource_instance_of(...zwp_input_popup_surface_v2_interface...)` 在位 ✓（协议级 global 列表无法直接列出该工厂对象）。
+- **T7**：无 popup 使用下 phoc 稳定运行、journal 无 warning/error/crash ✓。
+- **桌面回归**：phoc 进程 = 新 bundle 真身（`/proc/pid/exe` 确认）、greetd active ✓；**cell `droidloomctl status` = `Android is ready`** ✓；**grim 截屏 ✗ —— 但在役件基线同样失败**（`zwlr_screencopy_frame_v1.failed()`，预在问题，与本补丁无关）。
+- **T2/T3/T5 未跑**：需实现 popup 的 IM 客户端（TESTPLAN §T5 的 20 行探针未及实现），本轮时间盒内不做。
+- **最终在役**：✅ 新件在役，未回滚。回滚路径 = `cp -a /root/phoc-backup-20261129/phoc.wrapper-20261129-2017 /usr/bin/phoc && systemctl restart greetd`。
+
+### 部署形态边界（供 PITFALLS #782 措辞修正）
+
+- 本项目**允许**私有 bundle（`/usr/local/lib/phoc*/` + wrapper）携带非 trixie 库（在役 phoc 即此形态）。
+- **禁止**把依赖非 trixie 库的单文件直接装 `/usr/bin/`/`/usr/lib/` —— 这才是 #782 上机失败的真实根因。
+
 ## 复现命令
 
 ```sh
