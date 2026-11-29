@@ -104,7 +104,7 @@ kernel-replay.sh verify <boot.img># mkbootimg --selftest + qemu-full-chain-smoke
 
 | 项 | 裁决 | 落地动作 |
 |---|---|---|
-| P5 内核长期基线 | **落 LTS**（日常 7.2.y + 主线 worktree 旁挂做上游化） | `reports/kernel-lts-replay-20261129.md`（7.2.15 重放） |
+| P5 内核长期基线 | ~~**落 LTS**（日常 7.2.y + 主线 worktree 旁挂做上游化）~~ **2026-11-29 晚用户更正**：**日常开发走最新内核**（当前 = latest stable 点版本），**LTS 只在往 Mobian 提 MR 时切换并验证一次**；LTS 不是日常基线 | 日常 = 7.3.6 重放补齐（Image/modules/零写盘上机）；Mobian MR = `reports/kernel-lts-replay-20261129.md`（7.2.15 重放，仅在 MR 前验证） |
 | R3 用户态路线 | **走 B：尽量能升就升**（gsd 49 / schemas / phosh 0.59 / stevia 0.59 / phoc 0.59 逐个上） | `reports/phosh059-stage-*.md`、`reports/phosh-059-build-20261129.md`、`reports/stevia-059-build-20261129.md`、`reports/phoc-059-device-bundle-20261129.md` |
 | droidloom 54 换系统镜像 | **允许**（安卓侧无用户数据） | `scripts/droidloom-54-upgrade.sh`、`reports/droidloom-54-pkg-prep-20261129.md` |
 
@@ -117,7 +117,7 @@ kernel-replay.sh verify <boot.img># mkbootimg --selftest + qemu-full-chain-smoke
 | P2 | stevia pipe completer 实验 → stevia 0.59 决策 | 桌面栈第 2 级；同时决定 RIME 597 行去留 | 0.5–1 人日 | 否 |
 | P3 | `versions/firmware-manifest.tsv` + `scripts/firmware-audit.sh` | 固件从「黑盒手工」变可审计 | 0.5 人日（纯只读采集） | 是（只读） |
 | P4 | phosh 0.59 前置评估（gsd 49 能否在 trixie 库上编） | 决定「等 forky」还是「自建 gsd」 | 0.5 人日 | 否 |
-| P5 | **内核长期基线落 LTS 的裁决**（7.2.y 日常 + 7.4/7.5 旁挂） | 与 Mobian 路线同向；减少冲突裁决频次 | 决策 + 一次重放（复用 P1 资产） | 否 |
+| P5 | ~~内核长期基线落 LTS~~ **已裁：日常走最新，LTS 仅 Mobian MR 期验证** ⇒ 动作改为「7.3.6 重放补齐 + 每次 MR 前跑一次 LTS 验证」 | 日常不被 LTS 拖住；MR 期仍符合 Mobian LTS 要求 | 7.3.6 一次全量编（复用 P1 资产） | 否（日常）/ 是（仅上机验证） |
 
 ---
 
