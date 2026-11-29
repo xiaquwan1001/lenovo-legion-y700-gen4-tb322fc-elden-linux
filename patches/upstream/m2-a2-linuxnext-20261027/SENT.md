@@ -12,3 +12,11 @@
 - 相关线程既有往来：2026-10-23 我方已回 Konrad 三封（`179275354818…` / `179276336012…` / `179276342356…`），
   其中包含「no vendor sources 说得太绝对」的更正；Konrad 同日给出 `android_kernel_lenovo_sm8750` 仓库。
 - 待办：盯 review（Sebastian / Konrad）；形状备选与答复话术见 `REPLY-kaanapali.md`
+
+## 2026-11-29 08:39 CST ping（用户裁决「先补 ping，不行再重做」）
+
+- 回复原线程（`In-Reply-To` = 原 MID），提醒仍适用于 master 7.4-rc4（现查 `qcom_battmgr.c` 仍无条件报 `POWER_NOW`）。
+- MID：`179591275081.1950356.3705166610865085128@mail.ustc.edu.cn`
+- lore 复核：`/all/<MID>/t.mbox.gz` → **200 / 133800 B**（线程全 mbox）
+- 收件人：To linux-pm；Cc sre、Konrad、linux-arm-msm、lkml
+- 若 ping 后仍无回应 ⇒ 下一步「作废重做」：rebase 到 7.4-rc4 + 重跑门禁（用户 2026-11-29 裁决顺序）。

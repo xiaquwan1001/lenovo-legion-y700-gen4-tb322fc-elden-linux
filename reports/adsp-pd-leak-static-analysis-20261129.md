@@ -60,3 +60,29 @@
 - 现场修法仍是 unit 侧（`Type=simple` + `RestartPreventExitStatus=4` + 限速进 `[Unit]`）= `PITFALLS #772`，**不依赖**本文结论；
 - **复位只能 reboot**（`PITFALLS #773`）；
 - 机器判据 = `deploy-desktop-shell.sh §20`（五件）+ doctor §22 新增的锚点校验（`#772` 的两条锚点在 deploy 脚本里，删了立刻红）。
+
+## 2c. 2026-11-29 08:4x 有界循环实验（用户授权设备窗，root 直跑 attach→kill）
+
+**做法**：以 root 直接跑 `hexagonrpcd-patched -f /dev/fastrpc-adsp -d adsp -s -R /var/lib/hrpcd-root/ -O /var/lib/hexagonrpc`，
+每次起后常驻 ~1.0 s 再 `kill -9`，循环封顶 700 次，检测日志出现 `Could not attach` / `No space left` 即停。
+（脚本 `/tmp/pdloop2.sh`；关键坑：`runuser -u fastrpc -- … &` 的 `$!` 是 runuser，kill 只杀 runuser，
+daemon 变孤儿持 listener ⇒ 后续实例 `Could not register ADSP default listener` 即退；改 root 直跑 + `kill -9 $pid` 才干净。）
+
+**结果**：
+
+| 项 | 值 |
+|---|---|
+| 停在第 | **第 236 次** |
+| 该次错误逐字 | `Could not attach to FastRPC node: Invalid argument`（**EINVAL，不是 ENOSPC(28)**） |
+| 停后单次 attach | **成功**（rc=137 即 timeout 杀掉常驻进程，日志无错误）⇒ EINVAL 是**瞬态**，非持久耗尽 |
+| 236 次全程 | **从未出现 `No space left on device`(ENOSPC)** |
+| 设备收尾 | `elden-sensorspd` running / NRestarts=0；accel 实测出值；overlay 属主仍 fastrpc:fastrpc（无 root 污染） |
+
+**判读**：
+
+- **C2（sensors PD 有小配额）未获支持**：连续 236 次 attach/kill **没有**触发 ENOSPC ⇒ 若真有「N 次上限」，N ≥ 237。
+- **「每 kill 漏一个」的强命题在被测区间不成立**（否则 236 次后应已接近/触发，而 attach 仍成功）。
+- 第 236 次的 **EINVAL 更像「上一个被 kill 的 daemon 的 listener/session 尚未回收」的竞态**（1 s 间隔太紧），
+  与原始现场的「533 次定时杀（间隔 190 s）后 ENOSPC」不是同一现象 —— 本轮**未复现**原 ENOSPC。
+- 因此 **PD 槽位容量仍未知**（需真正跑到 ENOSPC，或 DSP 侧计数）；但已把下界推到「≥237 次 attach/kill 不竭」。
+- 原始 533→ENOSPC 的机制仍只有三条候选（C1 乱序 / C2 配额 / C3 client_id 记账）；本轮**不增删候选**，只补一条负结果。
