@@ -1,0 +1,24 @@
+event0
+event1
+event2
+event3
+event4
+event5
+event6
+event7
+event8
+input0
+input1
+input3
+input4
+input5
+input59
+input6
+input7
+input8
+mice
+mouse0
+mouse1
+mouse2
+NVTCapacitiveTouchScreen
+cat: /sys/class/input/input5/device/name: 没有那个文件或目录

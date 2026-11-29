@@ -1,0 +1,7 @@
+---phosh-lock---
+11月 29 20:17:49 elden phosh[13534]: Failed to send locked hint: GDBus.Error:org.freedesktop.DBus.Error.NotSupported: Session does not support lock screen.
+11月 29 20:24:37 elden phosh[13534]: Failed to send locked hint: GDBus.Error:org.freedesktop.DBus.Error.NotSupported: Session does not support lock screen.
+11月 29 20:58:20 elden phosh[52607]: Failed to send locked hint: GDBus.Error:org.freedesktop.DBus.Error.NotSupported: Session does not support lock screen.
+11月 29 21:13:06 elden phosh[55179]: Failed to send locked hint: GDBus.Error:org.freedesktop.DBus.Error.NotSupported: Session does not support lock screen.
+11月 29 21:20:37 elden phosh[55179]: Failed to send locked hint: GDBus.Error:org.freedesktop.DBus.Error.NotSupported: Session does not support lock screen.
+11月 29 22:03:35 elden phosh[72363]: Failed to send locked hint: GDBus.Error:org.freedesktop.DBus.Error.NotSupported: Session does not support lock screen.

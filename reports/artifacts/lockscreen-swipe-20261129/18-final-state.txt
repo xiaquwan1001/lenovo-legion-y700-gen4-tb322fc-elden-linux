@@ -1,0 +1,8 @@
+---state---
+1
+/usr/local/lib/phoc-ime-20261129/phoc
+7acff84d046b312e
+95262 /usr/local/bin/phosh-osk-stevia --allow-replacement
+uint32 300
+Waiting for Droidloom to respond; another request may be in progress (up to 250 seconds).
+cell u1001 is running from /etc/droidloom/cell.json; Android is ready

@@ -175,6 +175,8 @@
 
 ### 2.3 主机大容量资产（占盘大户，勿误删）
 
+> **2026-11-29 仓库减重执行轮**（用户授权「保留最近几版、其余删除」）：执行账 + 保留集/删除集判据 + 每批门禁矩阵 = `../reports/repo-slim-exec-20261129.md`；工具 = `scripts/repo-slim.py`（dry-run 默认）、`scripts/zst-archive-20261129.py`（zst 归档 + 全件反验）。已落地：`bootslot-b/` 15 件、`wt/` 的 `vmlinux*` 三件 → zst 后删原件（净释放 ~2.6 GiB）；`out/*.img` 批次因 §5d 身份表耦合已回滚，退役机制另立项。
+
 > **2026-11-02 起**：设备的可重建工作区也归项目内 `external/`（`mesa-out`/`lc-cross`/`alpine-sysroot`/`phoc-work`/`aosp-vndk33`），
 > 原 `~/` 路径保留**同名软链**（文档与 cross-file 里的绝对路径不用改）；`external/` 与 `wt/` 均 gitignore。
 

@@ -1,0 +1,8 @@
+DSI-1 "(null) (null) (DSI-1)"
+  Make: (null)
+  Model: (null)
+  Serial: (null)
+  Physical size: 118x190 mm
+  Enabled: yes
+  Modes:
+    1904x3040 px, 165.000000 Hz (preferred, current)

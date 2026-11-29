@@ -1,0 +1,6 @@
+72224 /usr/local/lib/phoc-ime-20261129/phoc -v -S -C /usr/share/phosh/phoc.ini -E gnome-session --session=phosh
+-rwxr-xr-x 1 root root 257 11月29日 20:58 /usr/bin/phoc
+/usr/local/lib/phoc-ime-20261129/phoc
+7acff84d046b312ebc574dffb706a96ad77ac8ea937973c84abf20e0d6048415  /usr/local/lib/phoc-ime-20261129/phoc
+d5d86efe46b91f79b34585fa3d4d50df47c4bfef914a65a4ff259be931c408da  /usr/bin/phoc
+7acff84d046b312ebc574dffb706a96ad77ac8ea937973c84abf20e0d6048415  /usr/local/lib/phoc-ime-20261129/phoc

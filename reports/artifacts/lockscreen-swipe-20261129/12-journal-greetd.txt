@@ -1,0 +1,20 @@
+11月 29 20:57:35 elden systemd[1]: Started greetd.service - Greeter daemon (patched: respawn + after seatd/elogind).
+11月 29 20:57:35 elden greetd[49688]: pam_unix(greetd-greeter:session): session opened for user xuqianhui1001(uid=1001) by xuqianhui1001(uid=0)
+11月 29 20:58:12 elden systemd[1]: Stopping greetd.service - Greeter daemon (patched: respawn + after seatd/elogind)...
+11月 29 20:58:13 elden systemd[1]: greetd.service: Deactivated successfully.
+11月 29 20:58:13 elden systemd[1]: Stopped greetd.service - Greeter daemon (patched: respawn + after seatd/elogind).
+11月 29 20:58:13 elden systemd[1]: Starting greetd.service - Greeter daemon (patched: respawn + after seatd/elogind)...
+11月 29 20:58:13 elden systemd[1]: Started greetd.service - Greeter daemon (patched: respawn + after seatd/elogind).
+11月 29 20:58:13 elden greetd[52522]: pam_unix(greetd-greeter:session): session opened for user xuqianhui1001(uid=1001) by xuqianhui1001(uid=0)
+11月 29 20:58:34 elden systemd[1]: Stopping greetd.service - Greeter daemon (patched: respawn + after seatd/elogind)...
+11月 29 20:58:35 elden systemd[1]: greetd.service: Deactivated successfully.
+11月 29 20:58:35 elden systemd[1]: Stopped greetd.service - Greeter daemon (patched: respawn + after seatd/elogind).
+11月 29 20:58:35 elden systemd[1]: Starting greetd.service - Greeter daemon (patched: respawn + after seatd/elogind)...
+11月 29 20:58:35 elden systemd[1]: Started greetd.service - Greeter daemon (patched: respawn + after seatd/elogind).
+11月 29 20:58:35 elden greetd[55106]: pam_unix(greetd-greeter:session): session opened for user xuqianhui1001(uid=1001) by xuqianhui1001(uid=0)
+11月 29 21:24:42 elden systemd[1]: Stopping greetd.service - Greeter daemon (patched: respawn + after seatd/elogind)...
+11月 29 21:24:43 elden systemd[1]: greetd.service: Deactivated successfully.
+11月 29 21:24:43 elden systemd[1]: Stopped greetd.service - Greeter daemon (patched: respawn + after seatd/elogind).
+11月 29 21:24:43 elden systemd[1]: Starting greetd.service - Greeter daemon (patched: respawn + after seatd/elogind)...
+11月 29 21:24:43 elden systemd[1]: Started greetd.service - Greeter daemon (patched: respawn + after seatd/elogind).
+11月 29 21:24:43 elden greetd[72207]: pam_unix(greetd-greeter:session): session opened for user xuqianhui1001(uid=1001) by xuqianhui1001(uid=0)

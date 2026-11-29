@@ -1,0 +1,36 @@
+11月 29 21:24:44 elden apexd-bootstrap: Failed to open /sys/block/loop42/queue/nr_requests: Read-only file system
+11月 29 21:24:44 elden apexd-bootstrap: Failed to open /sys/block/loop41/queue/nr_requests: Read-only file system
+11月 29 21:24:44 elden apexd-bootstrap: Failed to open /sys/block/loop33/queue/nr_requests: Read-only file system
+11月 29 21:24:44 elden apexd-bootstrap: Failed to open /sys/block/loop35/queue/nr_requests: Read-only file system
+11月 29 21:24:44 elden apexd-bootstrap: Failed to open /sys/block/loop37/queue/nr_requests: Read-only file system
+11月 29 21:24:44 elden apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop31/queue/scheduler: Read-only file system
+11月 29 21:24:44 elden apexd-bootstrap: Failed to open /sys/block/loop31/queue/nr_requests: Read-only file system
+11月 29 21:24:44 elden apexd-bootstrap: Failed to open /sys/block/loop34/queue/nr_requests: Read-only file system
+11月 29 21:24:44 elden apexd-bootstrap: Failed to open /sys/block/loop32/queue/nr_requests: Read-only file system
+11月 29 21:24:44 elden apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop45/queue/scheduler: Read-only file system
+11月 29 21:24:44 elden apexd-bootstrap: Failed to open /sys/block/loop45/queue/nr_requests: Read-only file system
+11月 29 21:24:44 elden apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop46/queue/scheduler: Read-only file system
+11月 29 21:24:44 elden apexd-bootstrap: Failed to open /sys/block/loop46/queue/nr_requests: Read-only file system
+11月 29 21:24:44 elden apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop47/queue/scheduler: Read-only file system
+11月 29 21:24:44 elden apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop48/queue/scheduler: Read-only file system
+11月 29 21:24:44 elden apexd-bootstrap: Failed to open /sys/block/loop48/queue/nr_requests: Read-only file system
+11月 29 21:24:44 elden apexd-bootstrap: Failed to open /sys/block/loop47/queue/nr_requests: Read-only file system
+11月 29 21:24:45 elden servicemanager: Caller(pid=137,uid=9999,sid=u:r:droidloom_unconfined:s0) Found android.hardware.security.secureclock.ISecureClock/default in device VINTF manifest.
+11月 29 21:24:45 elden apexd: Found pre-installed APEX /system/apex/com.android.devicelock.apex
+11月 29 21:24:45 elden apexd: Found "/apex/com.android.devicelock@1" backed by file /system/apex/com.android.devicelock.apex
+11月 29 21:24:45 elden UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_Accessibility_uprobe_dispatch_gesture id 1434
+11月 29 21:24:45 elden UprobeStatsBpfLoad: map /sys/fs/bpf/uprobestats/map_DisruptiveApp_BindServiceLocked_output_buf id 970
+11月 29 21:24:45 elden UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_DisruptiveApp_uprobe_bind_service_locked id 1449
+11月 29 21:24:46 elden servicemanager: Caller(pid=408,uid=1000,sid=u:r:droidloom_unconfined:s0) Could not find android.hardware.oemlock.IOemLock/default in the VINTF manifest. No alternative instances declared in VINTF.
+11月 29 21:24:47 elden unknown: [com.android.devicelock] Success
+11月 29 21:24:47 elden unknown: [com.android.providers.blockednumber] Success
+11月 29 21:24:47 elden unknown: [com.android.devicelockcontroller] Success
+11月 29 22:00:22 elden systemd[1]: Starting fake-hwclock-save.service - Save the current clock...
+11月 29 22:00:22 elden systemd[1]: fake-hwclock-save.service: Deactivated successfully.
+11月 29 22:00:22 elden systemd[1]: Finished fake-hwclock-save.service - Save the current clock.
+11月 29 20:17:49 elden phosh[13534]: Failed to send locked hint: GDBus.Error:org.freedesktop.DBus.Error.NotSupported: Session does not support lock screen.
+11月 29 20:24:37 elden phosh[13534]: Failed to send locked hint: GDBus.Error:org.freedesktop.DBus.Error.NotSupported: Session does not support lock screen.
+11月 29 20:58:20 elden phosh[52607]: Failed to send locked hint: GDBus.Error:org.freedesktop.DBus.Error.NotSupported: Session does not support lock screen.
+11月 29 21:13:06 elden phosh[55179]: Failed to send locked hint: GDBus.Error:org.freedesktop.DBus.Error.NotSupported: Session does not support lock screen.
+11月 29 21:20:37 elden phosh[55179]: Failed to send locked hint: GDBus.Error:org.freedesktop.DBus.Error.NotSupported: Session does not support lock screen.
+11月 29 22:03:35 elden phosh[72363]: Failed to send locked hint: GDBus.Error:org.freedesktop.DBus.Error.NotSupported: Session does not support lock screen.

@@ -1,0 +1,40 @@
+[  944.128276] [  T14327] DROIDLOOM_INPUT_ABI=00009;
+[  944.128295] [  T14327]  DROIDLOOM_TASK_BACKEND_ABI=5; DROIDLOOM_DIRECT_INPUT_ABI=1; DROIDLOOM_NATIVE_INPUT_ABI=2;
+[  945.573507] [  T14161] servicemanager: Caller(pid=408,uid=1000,sid=u:r:droidloom_unconfined:s0) Could not find android.hardware.input.processor.IInputProcessor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  946.150736] [  T14876] Unknown input method com.android.droidloom.ime/.HostInputMethod cannot be enabled for user #0
+[  946.308165] [  T14878] [com.android.inputdevices] Success
+[  946.344271] [  T14878] [com.android.inputmethod.latin] Success
+[  946.937200] [  T14161] servicemanager: Caller(pid=408,uid=1000,sid=u:r:droidloom_unconfined:s0) Could not find android.hardware.input.processor.IInputProcessor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  972.819320] [  T16137] input: ydotoold virtual device as /devices/virtual/input/input18
+[  972.819533] [  T13973] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[  972.819614] [  T13973] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[  993.039508] [  T16363] input: ydotoold virtual device as /devices/virtual/input/input19
+[  993.039742] [  T13973] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[  993.039840] [  T13973] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 1187.265896] [  T26834] input: ydotoold virtual device as /devices/virtual/input/input20
+[ 1187.266118] [  T13973] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 1187.266198] [  T13973] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 1206.395333] [  T27077] input: ydotoold virtual device as /devices/virtual/input/input21
+[ 1206.395554] [  T13973] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 1206.395635] [  T13973] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 1377.182018] [  T28350] input: ydotoold virtual device as /devices/virtual/input/input22
+[ 1377.182245] [  T13973] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 1377.182349] [  T13973] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 1427.439486] [  T28786] input: ydotoold virtual device as /devices/virtual/input/input23
+[ 1427.439753] [  T13973] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 1427.439835] [  T13973] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 2454.899947] [  T36197] input: ydotoold virtual device as /devices/virtual/input/input24
+[ 2454.900205] [  T13973] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 2454.900281] [  T13973] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 2469.781412] [  T36367] input: ydotoold virtual device as /devices/virtual/input/input25
+[ 2469.781699] [  T13973] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 2469.781778] [  T13973] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 2475.085281] [  T13584] rfkill: input handler enabled
+[ 2475.627553] [    T688] novatek-nvt36xxx-spi spi0.0: panel prepared: scheduling firmware upload
+[ 2475.628578] [  T30322] novatek-nvt36xxx-spi spi0.0: host-downloading 4 partitions with cascade auto-copy
+[ 2475.628596] [  T30322] novatek-nvt36xxx-spi spi0.0: chip identified: starting firmware download
+[ 2475.825479] [  T30322] novatek-nvt36xxx-spi spi0.0: firmware SRAM transfer complete
+[ 2475.825945] [  T30322] novatek-nvt36xxx-spi spi0.0: cascade auto-copy complete
+[ 2475.826907] [  T30322] novatek-nvt36xxx-spi spi0.0: firmware boot-ready asserted
+[ 2475.838880] [  T30322] novatek-nvt36xxx-spi spi0.0: firmware version 1a.01 event protocol f1 PID 6097
+[ 2476.886805] [  T36650] rfkill: input handler disabled

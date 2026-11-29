@@ -1,0 +1,4 @@
+Failed to issue method call: Session does not support lock screen.
+rc=1
+Active=yes
+LockedHint=no

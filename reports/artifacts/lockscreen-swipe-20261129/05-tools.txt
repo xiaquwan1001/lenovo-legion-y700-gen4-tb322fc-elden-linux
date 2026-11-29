@@ -1,0 +1,6 @@
+/usr/bin/libinput
+/usr/bin/libinput
+|/ 错误?=(无)/须重装(R) (状态，错误：大写=故障)
+||/ 名称           版本             体系结构     描述
++++-==============-================-============-=======================================================================
+ii  libinput-tools 1.28.1-1+deb13u1 arm64        input device management and event handling library - command line tools

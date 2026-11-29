@@ -6,6 +6,8 @@
 
 ## 结论
 
+> **★2026-11-29 22:0x 更正（lane E 复测 + 父代理复核）= 本报告「phoc 从不发 `im.activate`」作废**：在**新 greeter 会话（21:24:43 起）+ IM 座位空闲 + 已有聚焦 text-input** 的条件下，`im.activate` 与 `bind` **同毫秒到达**（`[7512.295] im.activate (serial done=0)`），popup 创建+提交被 phoc **全链接受**，T2 = **协议层 PASS ×2**、T5 destroy = PASS；新结论 = 先前失败是**会话/座位时序条件**，不是补丁不发 activate。仍未闭合的是**可视层**（两张 grim md5 完全相同 `b0f24e9f`，屏上无 popup）与 **T3**（`text_input_rectangle` 未到达）。证据 `reports/artifacts/lockscreen-swipe-20261129/popup-t2t3t5/{t2b.log,t2c.log,t2b-popup.png}`；后续定因 = `reports/phoc-ime-popup-visible-20261129.md`。下表保留原始判定（历史）。
+
 | 用例 | 结论 | 一句话 |
 |---|---|---|
 | T2（popup 创建+映射） | **未证实** | 探针成功 bind IM（协议行在案），但 phoc 从未发 `im.activate` ⇒ popup 无法创建 |

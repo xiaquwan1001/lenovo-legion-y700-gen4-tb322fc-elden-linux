@@ -1,0 +1,5 @@
+drwxr-xr-x 2 root root    4096 11月29日 15:34 phoc059
+drwxr-xr-x 2 root root    4096 11月29日 20:17 phoc-ime-20261129
+总计 8
+drwxr-xr-x 2 root root 4096 11月29日 20:17 phoc-ime-20261129
+-rwxr-xr-x 1 root root  237 11月29日 19:48 phoc.wrapper

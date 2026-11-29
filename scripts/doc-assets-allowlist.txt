@@ -29,3 +29,4 @@ reports/artifacts/uefi-20261107R42-p47/	2026-11-26 整理轮 B4 已 tar.zst 归�
 reports/artifacts/uefi-20261107R41-p46/	2026-11-26 整理轮 B4 已 tar.zst 归档到 archive/artifacts/（清单 archive/artifacts/MANIFEST.tsv，zstd -t + 逐文件 sha 核过）
 reports/artifacts/uefi-20261107R43-p48/	2026-11-26 整理轮 B4 已 tar.zst 归档到 archive/artifacts/（清单 archive/artifacts/MANIFEST.tsv，zstd -t + 逐文件 sha 核过）
 reports/artifacts/uefi-20261107R44-p50/	2026-11-26 整理轮 B4 已 tar.zst 归档到 archive/artifacts/（清单 archive/artifacts/MANIFEST.tsv，zstd -t + 逐文件 sha 核过）
+bootslot-b/boot_b-vk185.img	2026-11-29 仓库减重（用户授权「按时间顺序保留最近几版，其余删除」）：原件 zstd -19 归档 backup/bootslot-b-archive-20261129-zst/boot_b-vk185.img.zst 后删（见该目录 MANIFEST.tsv/ROLLBACK.sh 与 reports/repo-slim-exec-20261129.md）；TASKS/sessions/2026-11-07-7.3.1重基与UEFI-p37.md、TASKS/sessions/2026-11-14-TASKS-4-沿革下沉.md、DEVICE/sessions/2026-11-19-§1.1历史快照三轮下沉.md 为历史原文，回退活路径已改写 DEVICE/README.md §1.1

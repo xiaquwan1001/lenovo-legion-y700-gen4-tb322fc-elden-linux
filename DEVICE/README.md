@@ -172,7 +172,7 @@
     **2026-11-13 清理**：`\boot\boot2.img`（vk185-adsp，宿主留档 `out/boot-elden-vk185-adsp.img`）已删、`menu.cfg` 对应行一并去掉
     ⇒ FAT `fsck.vfat -n` 干净、avail **97 MiB**（清理前 13 MiB）。现菜单 = `vk190 / Mu fastboot / Power off`。
     注：现用槽是 b ⇒ 这条 ESP 链只在 `set_active a` 后才会被走，先当**备用/对照**路径。
-  - **回退**：`fastboot flash boot_b bootslot-b/boot_b-vk185.img`（或 `backup/HA2EXB0E-16+512/boot_b-before-vk185-20261107.img`）+ `fastboot oem ... ` → 回 vk185（无 s2idle）；
+  - **回退**：`fastboot flash boot_b backup/bootslot-b-archive-20261129-zst/boot_b-vk185.img.zst`（**先 `zstd -d` 解开**，见该目录 `ROLLBACK.sh`；或 `backup/HA2EXB0E-16+512/boot_b-before-vk185-20261107.img`）+ `fastboot oem ... ` → 回 vk185（无 s2idle）；2026-11-29 仓库减重把 `bootslot-b/` 旧件压成 `.zst` 后删了原件。
     ESP 旧件 `backup/HA2EXB0E-16+512/esp-boot.img-before-vk190-20261113.img`（= vk184 `27bd6ddd…`）。
   - **传感器链路前置**：ADSP fastrpc 必须带 `qcom,non-secure-domain`（vk190 起日常线才有；判据 = `/proc/device-tree/soc@0/remoteproc@6800000/glink-edge/fastrpc/qcom,non-secure-domain` 存在，**别用 `strings dtb` 计数**，见 `PITFALLS #639`）。
   - **构建门禁口径（2026-11-13 变更）**：ABI 参考 = `patches/config-daily-c2-suspend-20261113`（含 `CONFIG_SUSPEND=y`），

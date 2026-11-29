@@ -1,0 +1,6 @@
+  2 1001 xuqianhui1001 -     1181  manager       -    no  -
+285 1001 xuqianhui1001 seat0 72207 greeter       tty7 yes -
+331    0 root          -     93257 manager-early -    no  -
+345    0 root          -     93707 user          -    no  -
+72363 /usr/libexec/phosh
+72533 /usr/local/bin/phosh-osk-stevia --allow-replacement
