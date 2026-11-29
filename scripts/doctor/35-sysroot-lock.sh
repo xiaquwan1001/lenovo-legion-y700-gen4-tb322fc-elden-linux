@@ -103,6 +103,7 @@ run_check() {
 
   # ---- b) lock → 清单/闭包 ----
   local debf b dn dv dv_arch nv
+  local debs_n=0 debs_incomplete=0
   if [ -n "$sysroot_d" ] && [ -d "$sysroot_d/debs" ]; then
     local -A DEBS=()
     for debf in "$sysroot_d"/debs/*.deb; do
@@ -119,13 +120,28 @@ run_check() {
         rc=1
       fi
     done
+    # debs 只是「闭包曾经完整下载」的缓存，会被清理/半途删（本仓库 2026-11-29 实测只剩 25/662 件）。
+    # deb 缓存 ≪ lock 条数时无法反证「死条目」：缺件可能只是缓存不全 ⇒ 只判 WARN，不判 FAIL（防恒红误报）；
+    # 反向（debs 有而 lock 无/版本不一致）仍判 FAIL，因为那是 lock 真的半途失效。
+    debs_n=${#DEBS[@]}
+    if [ "$debs_n" -lt $(( lock_total * 9 / 10 )) ]; then
+      debs_incomplete=1
+    fi
     for name in "${ORDER[@]}"; do
       if [ -z "${DEBS[$name]+x}" ] && [ -z "${PKGS_SET[$name]+x}" ]; then
-        bad "lock 死条目（不在清单、debs 里也没件）：$name=${LOCK[$name]}"
-        extra_fail=$((extra_fail + 1)); rc=1
+        if [ "$debs_incomplete" = 1 ]; then
+          extra_warn=$((extra_warn + 1))
+        else
+          bad "lock 死条目（不在清单、debs 里也没件）：$name=${LOCK[$name]}"
+          extra_fail=$((extra_fail + 1)); rc=1
+        fi
       fi
     done
-    ok "lock ↔ debs：lock $lock_total 条 ↔ debs ${#DEBS[@]} 件，死条目 $extra_fail"
+    if [ "$debs_incomplete" = 1 ]; then
+      warnf "debs 缓存不完整（$debs_n 件 ≪ lock $lock_total 条）⇒ 闭包/死条目核验降级：$extra_warn 条 lock 行不在清单也无 deb 件，无法区分『缓存被清理』与『死条目』，不判 FAIL 也不判 ok（要核就补 debs 后重跑）"
+    else
+      ok "lock ↔ debs：lock $lock_total 条 ↔ debs $debs_n 件，死条目 $extra_fail"
+    fi
   else
     for name in "${ORDER[@]}"; do
       [ -n "${PKGS_SET[$name]+x}" ] || extra_warn=$((extra_warn + 1))

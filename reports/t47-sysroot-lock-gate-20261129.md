@@ -75,3 +75,21 @@ git -C /home/xuqianhui/y700-elden diff main lane/l3-doctor-20261129 -- scripts/
 cd <worktree> && bash scripts/check-doctor.sh --only 35        # rc=1，FAIL=2 = linux-libc-dev/wayland-protocols（真阳性）
 bash scripts/doctor/35-sysroot-lock.sh --selftest              # rc=0
 ```
+
+## 6. 父代理复核与补丁（2026-11-29 11:1x CST）
+
+lane C 交付后在主仓独立复跑，发现并修了两件事（属「worker 自报成功不可信」的落实，不是 lane 的错）：
+
+1. **lock 已补齐 arch:all 62 条**（600→662）：lane 只修了 `sysroot-add.sh` 的 `write_lock`/`check_lock`，lock 本体留待有网轮次。
+   父代理用脚本内**同一套** `apt-get -o Dir=<sysroot>/.apt` 私有根跑 `install -s --no-install-recommends`（72 项清单 ⇒ 662 条 `Inst`），
+   取版本后只追加缺的 62 条（epoch 按 deb 文件名口径写 `%3a`），排序沿用 `LC_ALL=en_US.UTF-8 sort`。
+   **diff = +62 行 / −0 行**，门 `--only 35` 从 `FAIL=2` 转 `FAIL=0`。不跑 `--lock-only` 的理由：`debs/` 只剩 25 件，`--lock-only`
+   会把它写成 87 条（比现状更糟）。
+2. **新增 debs 完整度闸（门的第二个真缺陷）**：lane 只在无 sysroot 的 worktree 自测，没覆盖「主仓有 sysroot 但 debs 缓存被清理」的现场——
+   原判据 b 会把 637 条闭包成员判 `FAIL`（恒红误报）。改为：`debs 件数 < lock 条数×90%` ⇒ 死条目核验降级为 WARN 并明说「无法区分缓存被清理与死条目」；
+   `debs 有而 lock 无/版本不一致` 仍判 FAIL（那才是 lock 真的半途失效）。
+   反作弊复验：`LOCK=/tmp/bad.lock`（改 `libglib2.0-dev=9.9.9-1`）⇒ 2×FAIL；`SYSROOT=/tmp/fakesys`（debs 里放 `zzz-nosuch_1.0-1_arm64.deb`）⇒ `FAIL: debs 有而 lock 无`。
+
+**复跑判据（父代理）**：`check-doctor.sh --only 35` = `FAIL=0 WARN=3`（debs 不完整 / `libhandy-1.pc` 缺件 / sysroot 根属主）；
+全量 `check-doctor.sh` = `FAIL=0 WARN=8`；`35-sysroot-lock.sh --selftest` rc=0。
+**剩余需用户**：① `sudo chown -R xuqianhui out/sysroot-trixie-arm64`（或重建）；② 重建时补 `libhandy-1-dev`（`find` 确认 sysroot 里无 `libhandy-1.pc`）。

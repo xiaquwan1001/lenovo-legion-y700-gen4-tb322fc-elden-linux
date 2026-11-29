@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：793
+- 报告总数：796
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -13,8 +13,8 @@
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `mail` | 30 | `mail-inbox-20261121.md` |
-| `droidloom` | 28 | `droidloom-52-wayland-t38-rebuild-20261129.md` |
-| `upstream` | 26 | `upstream-m-series-recon-20261129.md` |
+| `droidloom` | 29 | `droidloom-52-remainder-20261129.md` |
+| `upstream` | 27 | `upstream-m-series-advance-20261129.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `doc` | 20 | `doc-audit-20261125.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
@@ -31,12 +31,12 @@
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
+| `comms` | 8 | `comms-track-20261129-b.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `phosh` | 8 | `phosh-main-cross-env-20261129.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
-| `comms` | 7 | `comms-track-20261129.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `device` | 6 | `device-window-20261121-night.md` |
 | `disk` | 6 | `disk-audit-20261126.md` |
@@ -392,8 +392,9 @@
 - `mail-triage-20261017.md` — 邮箱通道验证 + 新邮件分诊（2026-10-17）
 - `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
-## `droidloom`（28）
+## `droidloom`（29）
 
+- `droidloom-52-remainder-20261129.md` — droidloom 0.1.0-52 余下三件重编（audio / devices / gpu-server，lane D 主机侧，2026-11-29）
 - `droidloom-52-wayland-t38-rebuild-20261129.md` — droidloom 0.1.0-52 重编 `droidloom-wayland`（T38/T43 两条 text_input 补丁回填）+ 上机替换（2026-11-29）
 - `droidloom-osk-backspace-20261129.md` — droidloom 里 OSK 退格失效（XHS 号段框）——三层定因、两枚补丁（2026-11-29）
 - `droidloom-eb-main-compare-20261128.md` — T42 残留：EvilBorsch eb/main 三条 commit vs 我方 00{2,3,4} 逐 hunk 对比（2026-11-28）
@@ -423,8 +424,9 @@
 - `droidloom-build-device-plan-20261030.md` — droidloom 真实构建 + 上机计划（2026-10-31）
 - `droidloom-feasibility-plan-20261030.md` — droidloom 可行性规划（2026-10-30）
 
-## `upstream`（26）
+## `upstream`（27）
 
+- `upstream-m-series-advance-20261129.md` — 上游 M 系列推进（lane B：只备料/现查/起草，**零投递**）—— 2026-11-29
 - `upstream-m-series-recon-20261129.md` — 上游化 M1–M12 台账对账（2026-11-29，只读 lane）
 - `upstream-userland-20261128.md` — 2026-11-28 用户态上游/外发台账（droidloom issue + gmobile MR + phoc #125 证据回帖）
 - `upstream-coresight-fixes-20261127.md` — reboot2 退役 + Coresight 两处上游缺陷（已投）+ vk196 持久化部署 — 2026-11-27
@@ -706,6 +708,17 @@
 - `userland-dark-brightness-verify-20261011.md` — 桌面用户态收口：深色/主题（G1-26/27）与亮度滑块（G1-28）—— 上机复核（2026-10-11）
 - `userland-display-scale-refresh-20261011.md` — 用户态显示修正：刷新率固定 165 Hz + 非整数缩放显示 100%（2026-10-11）
 
+## `comms`（8）
+
+- `comms-track-20261129-b.md` — D10 通信跟踪 · 2026-11-29 第二轮（lane A，只读）
+- `comms-track-20261129.md` — D10 通信跟踪（2026-11-29 06:0x–06:3x CST，只读为主；一处外发已报备）
+- `comms-track-20261128-b.md` — D10 通信跟踪（D10 lane 增量快照，只读）— 邮件三箱 + lore + 用户态上游现查
+- `comms-track-20261128-c.md` — D10 通信跟踪（只读增量快照 `-c`）— outlook/himalaya 首扫 + USTC 复核 + 用户态现查
+- `comms-track-20261128-d.md` — D10 通信跟踪（只读增量 `-d`）— outlook/USTC 双箱 + 在飞系列现查 + phoc MR !829
+- `comms-track-20261128.md` — D10 通信跟踪（窗口 `2026-11-26T22:02Z` → `2026-11-27T22:17Z`）— 邮件 / lore / Mobian / phosh / GitHub（只读）
+- `comms-track-20261127-c.md` — 通信跟踪 D10-c 增量（窗口 `2026-11-27T03:20Z` → `2026-11-27T12:32Z`）— 只读
+- `comms-track-20261127.md` — D10 通信跟踪（2026-11-27，只读快照）— 邮件 / GitLab / GitHub / 其他
+
 ## `m4`（8）
 
 - `m4-camss-v2-20261031.md` — M4 camss v2（v2 0/2）— 撕 2/3、按 Loic 形状重构 3/3（存量修复，不含 SM8750 enable）
@@ -759,16 +772,6 @@
 - `camera-linux-vk127-20261018.md` — Linux 侧相机在 7.3 vk127 上出流成功 + 冷起无桌面（greetd 崩）修复（2026-10-18）
 - `camera-ae-helper-20261017.md` — 相机 AE 上游正解落地：libcamera sensor helper（s5kjns / gc08a8）
 - `camera-vk127-20261017.md` — 相机在 vk127（M1-7.3 重放线）上跑通 + 容器侧 camera provider 缺口
-
-## `comms`（7）
-
-- `comms-track-20261129.md` — D10 通信跟踪（2026-11-29 06:0x–06:3x CST，只读为主；一处外发已报备）
-- `comms-track-20261128-b.md` — D10 通信跟踪（D10 lane 增量快照，只读）— 邮件三箱 + lore + 用户态上游现查
-- `comms-track-20261128-c.md` — D10 通信跟踪（只读增量快照 `-c`）— outlook/himalaya 首扫 + USTC 复核 + 用户态现查
-- `comms-track-20261128-d.md` — D10 通信跟踪（只读增量 `-d`）— outlook/USTC 双箱 + 在飞系列现查 + phoc MR !829
-- `comms-track-20261128.md` — D10 通信跟踪（窗口 `2026-11-26T22:02Z` → `2026-11-27T22:17Z`）— 邮件 / lore / Mobian / phosh / GitHub（只读）
-- `comms-track-20261127-c.md` — 通信跟踪 D10-c 增量（窗口 `2026-11-27T03:20Z` → `2026-11-27T12:32Z`）— 只读
-- `comms-track-20261127.md` — D10 通信跟踪（2026-11-27，只读快照）— 邮件 / GitLab / GitHub / 其他
 
 ## `waydroid`（7）
 
