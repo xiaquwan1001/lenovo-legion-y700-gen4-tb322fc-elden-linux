@@ -54,3 +54,11 @@
 **别踩的推导**：`/usr/bin/coreutils` 也是 **uutils 多调用二进制**（`coreutils 0.10.0 (multi-call binary)`），拿它当「GNU 对照」会得出「GNU 也坏」的错结论（本项目 2026-11-29 亲历并纠正）。
 
 **指针**：`reports/kbuild-dtbinst-race-20261129.md`（含 §父代理纠正与再纠正）、`probes/kbuild-dtbinst-race/repro.sh`（`--selftest`/`--kernel-tree`，带 `-j1` 阴性对照）。
+
+## #778 本机裸读 GPU aperture / qfprom nvmem 会直接把设备打 panic 重启
+
+**结论**：7.3.1 vk189 上 **`busybox devmem 0x3d0_0210..`（GPU aperture，GX 掉电）与 `od` 裸读 `/sys/bus/nvmem/devices/qfprom0/nvmem` 均触发 external abort → panic 重启**（2026-11-29 一次取证里连打 3 次；`panic=15` 自动恢复，无数据损坏）。第一次 `devmem 0x3d00210` 返回 `0x00000000`（掉电读 0，无效）已是不该继续的信号。
+
+**判据/替代**：① GPU chip id **不要指望硬件寄存器**——本内核 `drivers/gpu/drm/msm/adreno/adreno_device.c:142 find_chipid()` 只从 DT compatible `qcom,adreno-%08x` 解析，在机上读到的值 = DT 回声；要硬件真值只能走厂商工具/合法 nvmem consumer。② speedbin fuse 也走内核 nvmem consumer（DT `qcom,gpu-speed-bin` 之类），不裸读 qfprom 节点。③ 读任何 MMIO 前先确认该电源域已上电（GX/GMU），否则 dead read。
+
+**指针**：`reports/gpu-truth-20261129.md` §0（三次重启的逐条命令与恢复证据）。
