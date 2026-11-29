@@ -406,3 +406,10 @@ vk194	num_ne_tag	vk194 = build/daily HEAD `4da9a8b69fc8`；**tag `vk184` 就打�
 vk195	num_ne_tag	vk195 = vk194 + `CONFIG_CORESIGHT_TPDA=m` + `sm8750.dtsi` 的 tn periphid（工作区改动，dest 未提交 ⇒ UTS 带 `-dirty`）。`num_ne_tag(vk184)` 与 vk194 同因（tag vk184 与 daily HEAD 同一提交，`git describe` 报 vk184）；两发都只作零写盘上机验证、**未写任何槽位**，身份由 kernel_payload 锚定（2026-11-27）	uts=7.3.1-debug-vk189-suspend-g4da9a8b69fc8-dirty payload=pending
 vk196	num_ne_tag	vk196 的 UTS/tag 与 vk194/vk195 同因（tag `vk184` 打在 daily 基点 `4da9a8b69fc8` 上，`git describe` 报 vk184）；payload 与 vk195 相同（`dfc2c31071d4`）⇒ 模块树共用；差别只在 coresight 两模块的 modalias（2026-11-27）	uts=7.3.1-debug-vk189-suspend-g4da9a8b69fc8-dirty payload=dfc2c31071d4 src=4da9a8b69fc8 dirty
 vk197	num_ne_tag	vk197 = vk196 的 DTB 变体（`Image.gz` 与 vk195/196 逐字节相同 ⇒ `kbin_shared4`），工作区改动未提交 ⇒ UTS 带 `-dirty`；`num_ne_tag(vk184)` 与 vk194/vk195/vk196 同因（tag `vk184` 打在 daily 基点 `4da9a8b69fc8` 上，`git describe` 报 vk184）。差异 = DT 三处（ADSP fastrpc non-secure + `&iris` okay + 沿用 TNOC periphid），见 `reports/dt-vk197-adsp-iris-20261127.md`	uts=7.3.1-debug-vk189-suspend-g4da9a8b69fc8-dirty payload=dfc2c31071d4 src=4da9a8b69fc8 dirty vk197
+# ★2026-11-29 晚（vk198）：日常基线抬 7.3.6 时**刻意不改 LOCALVERSION**（交接曾建议改；实际决定 = 不改，
+#   git describe 后缀已能区分，改名只会多一次整套 /lib/modules 重部署，PITFALLS #262/#779）。
+#   后果 = 同一源提交 563bea0f7 的两个不同二进制共享 UTS `7.3.6-debug-vk189-suspend-g563bea0f74a5`
+#   （Image 带构建时间戳 ⇒ payload sha 不同：vk198 49321ae0… vs 736-replay 503b4127…）⇒ uts_dup2。
+#   vk198 = 正式基线（已刷 boot_b），736-replay = 同日零写盘验证件，两者都是同一棵树同一 trio 的正常产物。
+vk198	uts_dup	正式基线件与同日验证件 736-replay 共享 UTS 串（刻意不改 LOCALVERSION 的设计后果），本体无错	uts=7.3.6-debug-vk189-suspend-g563bea0f74a5 payload=49321ae0b923 src=563bea0f74a5 refs=branch:baseline-736,v7.3.6-base flags=src_missing|kbin_shared2|uts_dup2
+736-replay	uts_dup	同上的另一方：零写盘验证件，被 vk198 牵连成 uts_dup2，本体无错	uts=7.3.6-debug-vk189-suspend-g563bea0f74a5 payload=503b41279d0f src=563bea0f74a5 refs=branch:baseline-736,v7.3.6-base flags=src_missing|uts_dup2

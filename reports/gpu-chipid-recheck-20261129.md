@@ -81,9 +81,17 @@ tar -C …/modules-fixed/lib -cf - modules/7.3.6-…-ga6726a2def8f | ssh elden-r
 上游从 hw 真值（`0x44050001`，四路证据见 `reports/gpu-truth-external-20261129.md`）出发，两侧都是 5001。
 **采用 5001 = 往上游形状靠拢**，也是将来 7.4 整段切 `a8xx_catalog.c` 的前置。
 
+## 4 判定与采用（★当轮晚间修订：内核侧通过，但用户态 Mesa 不支持 5001）
+
+> **修订（2026-11-29 20:0x）**：本文 §4 原写「采用 5001」。持久刷进 boot_b（vk198 首版）后实测
+> **桌面起不来**：Mesa 26.1.6 把 a830 的 `0xffff44050001`（= Adreno 830v1 的 drm/msm 形态）当未知 GPU
+> ⇒ `MESA: error: fd_pipe_new2:49: unsupported GPU id 0x0 / chip id 0xe844050001`、phoc 无 EGL 后端、
+> greetd 6 s 一循环。**内核侧 5001 无问题（本文 §2 的 2/2 成立）**，卡在用户态。
+> ⇒ 日常基线回 `0x44050000`（vk198 正式件），5001 待 Mesa 补丁（`a830-chip-id.patch`）上机后再切。
+> 细节与复跑：`reports/vk198-736-persist-20261129.md` §1。
+
 ## 4 判定与采用
-- **采用**：`build/replay-20261129/pristine-7.3.6` 分支 `chipid-44050001`（`a6726a2def8f`）三行改动
-  即为后续日常基线的一部分；`out/boot-elden-736-chipid.img` 与 `…-replay.img` 功能等价，**正式基线取
+- **保留待用（Mesa 到位后切换）**：`build/replay-20261129/pristine-7.3.6` 分支 `chipid-44050001`（`a6726a2def8f`）三行改动；`out/boot-elden-736-chipid.img` 与 `…-replay.img` 功能等价，**正式基线取
   chipid 版**（只差这三行）。
 - **不采用**：`out/boot-elden-736-dtsonly.img`（阴性对照件，仅留档证明判据有判别力）。
 - **判据口径修正**：以后判 GPU 在不在，用 `dmesg | grep -c gen80000` + `dmesg | grep 'Loaded GMU firmware'`

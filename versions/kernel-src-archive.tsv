@@ -58,6 +58,9 @@ build	image	src_sha
 # ★2026-11-29 晚：`736-dtsonly` = chip id 阴性对照件（DT 5000 + catalog 5001，只为证明判据有判别力，
 #   不进基线）。同树同 sha（a6726a2def8f），仅 DTB 单边回退，故与 736-chipid 同源登记。
 736-dtsonly	boot-elden-736-dtsonly.img	a6726a2def8f
+# ★2026-11-29 晚：`vk198` = 7.3.6 日常基线（分支 baseline-736 = 563bea0f7），已刷 boot_b。
+#   源树在 build/replay-20261129/pristine-7.3.6（非 `linux/` 约定路径）⇒ 同 736-* 口径登记「暂不可核」。
+vk198	boot-elden-vk198.img	563bea0f74a5
 dtbo1	boot-elden-dtbo1.img	24223e44ad80-dirty
 dtbo2	boot-elden-dtbo2.img	24223e44ad80-dirty
 dtbo3	boot-elden-dtbo3.img	24223e44ad80-dirty

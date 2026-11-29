@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：850
+- 报告总数：851
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -237,6 +237,7 @@
 | `vk129` | 1 | `vk129-abi-fix-verified-20261020.md` |
 | `vk151` | 1 | `vk151-daily-candidate-20261023.md` |
 | `vk172` | 1 | `vk172-modular-v2-build-20261026.md` |
+| `vk198` | 1 | `vk198-736-persist-20261129.md` |
 | `voice` | 1 | `voice-input-feasibility-20261129.md` |
 | `warn` | 1 | `warn-remediation-20261125.md` |
 | `wifi` | 1 | `wifi-scan-stale-20261019.md` |
@@ -1768,6 +1769,10 @@
 ## `vk172`（1）
 
 - `vk172-modular-v2-build-20261026.md` — vk172（模块化 v2）构建结果（2026-10-26）
+
+## `vk198`（1）
+
+- `vk198-736-persist-20261129.md` — vk198 = 7.3.6 正式进 boot_b（含 chip id 决策反转与 slim-ramdisk 陷阱）（2026-11-29 晚，父代理）
 
 ## `voice`（1）
 

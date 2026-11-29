@@ -1,0 +1,16 @@
+uts=7.3.6-debug-vk189-suspend-g563bea0f74a5
+boot=327b7d55-11f3-40e7-9ff8-2587521174df
+failed=0
+phoc=1
+greetd=active
+card0=1 dsi=connected
+gen80000=3 gmu=1
+gpu_freqs=1
+remoteproc=2 fastrpc=3 cards=2
+accel=b true
+wlan=1 wifi_ip=114.214.233.60/22
+video=51 inputs=9
+vermagic_fail=0
+trace=0
+adb=1
+cellsvc=active

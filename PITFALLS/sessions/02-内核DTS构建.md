@@ -85,3 +85,26 @@ pending due to 3d37000.gmu` ⇒ msm 组件主驱动等不齐、无 `card0`。202
 
 **指针**：`reports/gpu-chipid-recheck-20261129.md`（含 2/2 复测 + 阴性对照）、PITFALLS #262（LOCALVERSION 改动
 同理）、`reports/artifacts/gpu-chipid-recheck-20261129/`（4 次引导的原始判据输出）。
+
+## #780 slim busybox initramfs 启动件缺 ADSP/CDSP/传感器/声卡 —— 而桌面照常绿
+
+**结论**：`scripts/build-boot.sh` 的 `RAMDISK_KIND=busybox`（`out/initramfs-slim.cpio.gz`，1.1 MB）只够
+「起机 + 桌面」，**remoteproc 上升时 `/lib/firmware` 还不可见**（rootfs 是全量 ramdisk 才在初始根里）⇒
+`Direct firmware load for qcom/sm8750/cdsp.mdt failed with error -2` ⇒ ADSP/CDSP 都不起来 ⇒
+`/dev/fastrpc-adsp` 不存在 ⇒ `elden-sensorspd`/`iio-sensor-proxy` inactive、`/dev/apr` 无、`/proc/asound/cards`
+空。**同时** phoc/桌面/cell 全正常、`systemctl --failed` = 0 ⇒ 拿「桌面绿」当全部验收会放过半残件
+（2026-11-29 vk198 首刷就是这么错过的）。
+
+**判据**（全量 ramdisk 与 slim 件的分水岭，逐条现查）：
+`ls /sys/class/remoteproc/ | wc -l` 与 `mount` 后 ADSP/CDSP 是否 running、`ls /dev/fastrpc* | wc -l`、
+`grep -c . /proc/asound/cards`、`busctl get-property net.hadess.SensorProxy /net/hadess/SensorProxy
+net.hadess.SensorProxy HasAccelerometer`、`ls /sys/class/video4linux | wc -l`。
+
+**修法**：持久/日常件一律显式给全量 ramdisk：`RAMDISK=out/ramdisk-vk181-working.cpio.gz
+VERSION=<vk> bash scripts/build-boot.sh`（本机 vk197/vk198 同件，镜像 85 MB 级；slim 件 22 MB）。
+`slim` 只用于「只想看内核能不能起」的零写盘试探，**别刷 boot_b**。
+
+**别踩的推导**：`/lib/firmware/qcom/sm8750/` 里 `adsp.mdt`/`cdsp.mdt` 明明在盘 ⇒ 不是固件缺失，是**时序**；
+`fastboot boot` 的 RAM 件与持久件用同一份 ramdisk 时判据才可平移。
+
+**指针**：`reports/vk198-736-persist-20261129.md` §2、`versions/vk-registry.tsv` vk198 行。

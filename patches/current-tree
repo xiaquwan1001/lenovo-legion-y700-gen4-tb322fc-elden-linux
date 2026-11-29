@@ -11,4 +11,8 @@
 #   UTS 7.3.1-debug-vk189-suspend-g4da9a8b69fc8）+ patches/config-daily-c3-uinput-20261113；
 #   门禁 = check-modular-config.sh 3 PASS、build-kernel.sh Image.gz 编译通过（符号守卫 OK）。
 #   复建命令见 reports/warn-remediation-20261125.md §2。
-build/daily
+# 2026-11-29 晚（vk198，T68 收口）：日常线抬到 **7.3.6 latest stable** —— 指针改到
+#   `build/replay-20261129/pristine-7.3.6`（分支 `baseline-736` = 563bea0f7，chip id 0x44050000，
+#   因 Mesa 26.1.6 不认 a830 的 0xffff44050001；见 reports/vk198-736-persist-20261129.md）。
+#   `build/daily`（7.3.1 + payload v2）保留为历史树，不再是在机内核来源。
+build/replay-20261129/pristine-7.3.6
