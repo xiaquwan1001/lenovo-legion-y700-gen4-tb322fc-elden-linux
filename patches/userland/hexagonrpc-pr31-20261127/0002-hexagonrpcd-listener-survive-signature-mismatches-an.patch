@@ -1,7 +1,7 @@
 From 63d872ad8ca6cb343881823d5bba4e80b68767ff Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Fri, 27 Nov 2026 11:00:50 +0800
-Subject: [PATCH 2/6] hexagonrpcd: listener: survive signature mismatches and
+Subject: [PATCH 2/7] hexagonrpcd: listener: survive signature mismatches and
  larger inbufs
 
 Two changes that were needed to get the sensors PD attached:

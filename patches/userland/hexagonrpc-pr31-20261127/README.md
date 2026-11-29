@@ -2,7 +2,7 @@
 
 - 上游 PR：**https://github.com/linux-msm/hexagonrpc/pull/31**（ready for review，2026-11-27）
 - 分支：`xiaquwan1001/hexagonrpc:writable-overlay`，基线 `linux-msm/hexagonrpc` **`da7a374`**
-- 本目录 = `git format-patch da7a374..<分支>` 原文（6 个提交，可直接 `git am`），与 PR 逐字一致（`5aed5eb`）
+- 本目录 = `git format-patch da7a374..<分支>` 原文（**7 个提交**，可直接 `git am`），与 PR 逐字一致（`a23886a`）
 - 工作区：`~/src/hexagonrpc-pr`（本机）；旧草稿 `../hexagonrpc-write-20261127/` 已被本目录取代（保留作证据）
 
 ## 与旧草稿（0001+0002）的区别
@@ -36,4 +36,16 @@
 1. ~~`'w'` 是否应 `O_TRUNC`~~ → **已 A/B 定案：不截断**（PITFALLS #744）。
 2. 未声明 ftell/flen/fileExists/ftrunc/mkdir/rmdir（签名属猜测）。
 3. CI `Build+test` = `action_required`（首次贡献需维护者批准跑 workflow）；DCO 已 pass。
-4. 维护者若要求把提交 rebase 到 #21 分支，直接 `git rebase` 本目录的 6 个 patch 即可。
+4. 维护者若要求把提交 rebase 到 #21 分支，直接 `git rebase` 本目录的 7 个 patch 即可。
+
+## 2026-11-29 维护者 review 回应（flamingradian，`discussion_r4729400857`）
+
+- **意见**：`hexagonfs_overlay_ops` 是「一个新文件类型，复杂到要单独一个文件（`overlay.c`），而且因为它唯一能写所以用到整个 fs」——建议复用既有的文件类型（`hexagonfs.c:275`）。
+- **改法（提交 `0007` = `a23886a`）**：删掉新文件类型，改为补齐既有 `hexagonfs_mapped_ops`：
+  - `hexagonfs_mapped_ops` 补 `write`/`fsync`（作用在它已持有的 fd 上），`O_RDWR` 打开时 `stat()` 报可写；
+  - 新增 `hexagonfs_mapped_open()`（按绝对物理路径经同一类型打开）；
+  - overlay = 第二个物理位置：`-R` 文件 copy-up 到 `-O`，用 `hexagonfs_mapped_open()` 打开 overlay 副本；读回同样走它。**无新文件类型**。
+  - overlay 路径/copy-up 助手并入 `hexagonfs.c`，删 `overlay.c`/`overlay.h`/`hexagonfs_overlay.c`（净 **-116 行**）。
+- **验证**：`ninja` 原生零告警、`meson test` **4/4**（含 overlay：copy-up / overlay-first 回读 / rename / remove / `-EPERM`）；`aarch64-linux-gnu-gcc` 交叉编零告警。行为不变。
+- 外发：已在该 review 线程回帖（AI 披露 + 改动摘要 + 测试证据）。
+

@@ -1,7 +1,7 @@
 From 5aed5eb5ddea07b6f87a0a58bffc4c52b39774d3 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Fri, 27 Nov 2026 11:00:50 +0800
-Subject: [PATCH 6/6] tests: cover the writable overlay
+Subject: [PATCH 6/7] tests: cover the writable overlay
 
 Add a test that exercises the path the sensors PD takes: open a file for
 writing (copy-up from the read-only tree), write, fsync, read it back and

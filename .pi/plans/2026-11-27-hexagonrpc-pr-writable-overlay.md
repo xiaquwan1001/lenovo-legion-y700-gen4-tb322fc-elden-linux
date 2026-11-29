@@ -96,3 +96,10 @@
 1. 本仓补 `packaging/elden-userland/files/etc/tmpfiles.d/hexagonrpc.conf`（`d /var/lib/hexagonrpc 0755 fastrpc fastrpc -`），避免装机时踩上面那条坑。
 2. `'w'` 的 `O_TRUNC` A/B：改一行 + 交叉编译 + 部署 + 重启看 registry 是否仍正确（两轮重启，约 10 min）。
 3. 看 PR #31 / #21 有无维护者回复（异步）。
+
+## 7. 2026-11-29 维护者 review 回应（flamingradian）
+
+- **意见（PR #31 `hexagonrpcd/hexagonfs.c:275`，`discussion_r4729400857`）**：新文件类型 `hexagonfs_overlay_ops` 复杂到要单独 `overlay.c`，且因为「唯一能写」被用到整个 fs ⇒ 建议复用既有文件类型。
+- **已改（提交 `a23886a`，第 7 个 patch）**：删新类型，补 `hexagonfs_mapped_ops` 的 `write`/`fsync` + 新增 `hexagonfs_mapped_open()`；overlay 变成「第二个物理位置 + copy-up」，路径助手并入 `hexagonfs.c`，删 `overlay.c`/`overlay.h`/`hexagonfs_overlay.c`（净 -116 行）。
+- **验证**：原生 `meson test` 4/4（含 overlay 用例）、零告警；aarch64 交叉编零告警；行为不变。
+- **外发**：已回帖（AI 披露 + 改动摘要 + 证据）；补丁导出与 README 已同步（`patches/userland/hexagonrpc-pr31-20261127/`）。

@@ -1,7 +1,7 @@
 From 7e5f067cccc4ded3db1886c81b7b0a648c14c05c Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Fri, 27 Nov 2026 11:00:50 +0800
-Subject: [PATCH 3/6] hexagonrpcd: serve DSP writes from a copy-up overlay
+Subject: [PATCH 3/7] hexagonrpcd: serve DSP writes from a copy-up overlay
 
 The mapped HexagonFS backend is read-only, so a firmware that rewrites its
 sensor registry on attach either fails or gets a silent lie.  Add a writable

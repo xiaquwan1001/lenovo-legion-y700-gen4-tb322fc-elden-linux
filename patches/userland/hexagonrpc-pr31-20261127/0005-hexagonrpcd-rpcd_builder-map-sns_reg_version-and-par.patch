@@ -1,7 +1,7 @@
 From 894ef56f9d3f9241bfbde6d72e6a2e4ea6beb0d5 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Fri, 27 Nov 2026 11:00:50 +0800
-Subject: [PATCH 5/6] hexagonrpcd: rpcd_builder: map sns_reg_version and
+Subject: [PATCH 5/7] hexagonrpcd: rpcd_builder: map sns_reg_version and
  parsed_file_list.csv
 
 The sensors PD reads these two files next to the registry, so serve them from
