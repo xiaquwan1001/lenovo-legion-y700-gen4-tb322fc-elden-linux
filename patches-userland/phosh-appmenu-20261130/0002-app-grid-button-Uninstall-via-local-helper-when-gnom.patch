@@ -1,0 +1,82 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: elden lane <lane@invalid>
+Date: Mon, 30 Nov 2026 06:06:45 +0800
+Subject: [PATCH 2/2] app-grid-button: Uninstall via local helper when
+ gnome-software is absent
+
+With no gnome-software installed, phosh_util_have_gnome_software()
+returns FALSE, so both the uninstall and view-details actions stay
+disabled and "hidden-when=action-disabled" hides the Uninstall entry
+from the app grid menu entirely. On images that ship a local uninstall
+helper, that leaves users without any way to remove an application.
+
+Keep the gnome-software path untouched, but when gnome-software is
+missing and "elden-app-uninstall" is found in PATH, enable the uninstall
+action and spawn that helper with the desktop file id instead of going
+through the AppStream/metainfo lookup. View Details stays disabled: it
+has no meaning without gnome-software.
+
+Assisted-by: AI
+---
+ src/app-grid-button.c | 34 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+
+diff --git a/src/app-grid-button.c b/src/app-grid-button.c
+index b08618b..c53b8b4 100644
+--- a/src/app-grid-button.c
++++ b/src/app-grid-button.c
+@@ -519,6 +519,24 @@ view_details_activated (GSimpleAction *action,
+ }
+ 
+ 
++static void
++spawn_elden_app_uninstall (PhoshAppGridButton *self, const char *app_id)
++{
++  PhoshAppGridButtonPrivate *priv = phosh_app_grid_button_get_instance_private (self);
++  const char *argv[] = { "elden-app-uninstall", app_id, NULL };
++  g_autoptr (GError) err = NULL;
++
++  if (g_spawn_async (NULL, (char **) argv, NULL, G_SPAWN_SEARCH_PATH,
++                     NULL, NULL, NULL, &err))
++    return;
++
++  g_warning ("Failed to run 'elden-app-uninstall %s': %s", app_id, err->message);
++  phosh_shell_show_notification_for_app (phosh_shell_get_default (),
++                                         priv->info,
++                                         _("Can't uninstall application"));
++}
++
++
+ static void
+ uninstall_activated (GSimpleAction *action,
+                      GVariant      *parameter,
+@@ -531,6 +549,15 @@ uninstall_activated (GSimpleAction *action,
+   const char *app_id = g_app_info_get_id (priv->info);
+   g_return_if_fail (app_id);
+ 
++  /* Without gnome-software fall back to the local helper (packaging/
++   * elden-userland), which resolves the desktop file to its dpkg package
++   * and uninstalls it behind a confirmation dialog.  See
++   * patches-userland/phosh-appmenu-20261130/ for the device side. */
++  if (!phosh_util_have_gnome_software (FALSE)) {
++    spawn_elden_app_uninstall (self, app_id);
++    return;
++  }
++
+   appstream_id = phosh_metainfo_get_data_id (phosh_metainfo_cache_get_default (), app_id);
+   if (!appstream_id) {
+     phosh_shell_show_notification_for_app (shell,
+@@ -802,6 +829,13 @@ phosh_app_grid_button_init (PhoshAppGridButton *self)
+ 
+     act = g_action_map_lookup_action (priv->action_map, "manage-hidden-apps");
+     g_simple_action_set_enabled (G_SIMPLE_ACTION (act), TRUE);
++
++    /* No gnome-software, but the elden helper can still uninstall: keep
++     * uninstall enabled independently of the AppStream cache. */
++    if (g_find_program_in_path ("elden-app-uninstall")) {
++      act = g_action_map_lookup_action (priv->action_map, "uninstall");
++      g_simple_action_set_enabled (G_SIMPLE_ACTION (act), TRUE);
++    }
+   }
+ 
+   g_type_ensure (PHOSH_TYPE_CLAMP);

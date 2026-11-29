@@ -98,12 +98,15 @@ static void touch_up(void) {
 }
 
 int main(int argc, char **argv) {
-	if (argc < 4) { fprintf(stderr, "usage: %s tap X Y | swipe X1 Y1 X2 Y2 [steps] | hold-swipe X1 Y1 X2 Y2 [attach_ms] [steps] | hold-arc X1 Y1 X2 Y2 [attach_ms] [steps] [bow]\n"
+	if (argc < 4) { fprintf(stderr, "usage: %s tap X Y | long-press X Y [hold_ms] | swipe X1 Y1 X2 Y2 [steps] | hold-swipe X1 Y1 X2 Y2 [attach_ms] [steps] | hold-arc X1 Y1 X2 Y2 [attach_ms] [steps] [bow]\n"
+		"  long-press: 按下后保持 hold_ms（默认 800 ms）再抬起（GTK 的 touch-only 长按手势只能这样触发）\n"
 		"  hold-swipe: 建好设备后先等 attach_ms（默认 6000）让 lisgd 之类的 daemon 认到该 evdev 节点，再发 swipe\n"
 		"  hold-arc:   同上，但轨迹是弦 + 法向 bow（默认 25%% 弦长）的二次贝塞尔曲线\n", argv[0]); return 2; }
+	int longpress = !strcmp(argv[1], "long-press");
+	int hold_ms = (longpress && argc > 4) ? atoi(argv[4]) : 800;
 	int hold = !strcmp(argv[1], "hold-swipe") || !strcmp(argv[1], "hold-arc");
 	int arc = !strcmp(argv[1], "hold-arc");
-	int swipe = hold || !strcmp(argv[1], "swipe");
+	int swipe = hold || (!longpress && !strcmp(argv[1], "swipe"));
 	int x1 = atoi(argv[2]), y1 = atoi(argv[3]);
 	int x2 = swipe ? atoi(argv[4]) : 0, y2 = swipe ? atoi(argv[5]) : 0;
 	int steps = (swipe && !hold && argc > 6) ? atoi(argv[6]) : 12;
@@ -140,7 +143,7 @@ int main(int argc, char **argv) {
 			touch_move(px, py);
 			usleep(20000);
 		}
-	} else usleep(60000);
+	} else usleep(longpress ? hold_ms * 1000 : 60000);
 	touch_up();
 	usleep(120000);
 	ioctl(fd, UI_DEV_DESTROY);

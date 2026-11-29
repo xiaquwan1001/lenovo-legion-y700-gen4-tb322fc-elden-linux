@@ -1,0 +1,400 @@
+#!/bin/sh
+# elden-app-uninstall - uninstall the dpkg package behind a .desktop file
+#
+# phosh's app-grid "Uninstall" menu entry normally asks gnome-software to do
+# the job.  The elden image does not ship gnome-software, so phosh 0.59 (with
+# patches-userland/phosh-appmenu-20261130/ applied) calls this helper instead:
+#
+#   elden-app-uninstall <desktop-file-id>     e.g. firefox-esr.desktop
+#
+# Flow: resolve the desktop id to a real .desktop path below the XDG data
+# dirs -> ask dpkg which package owns it -> refuse for protected packages ->
+# run a simulated removal and refuse if it touches a protected package or
+# removes more than $MAX_REMOVALS packages -> ask the user (zenity, 30 s
+# timeout) -> `sudo -n apt-get remove -y <pkg>` -> report the result.
+#
+# Usage:
+#   elden-app-uninstall [--dry-run] <desktop-file-id>|</abs/path.desktop>
+#   elden-app-uninstall --selftest
+#
+# Exit codes: 0 = uninstalled, or --dry-run printed a feasible plan;
+#             1 = failed / usage error / refused (reason on stderr);
+#             2 = desktop file not found or not owned by a dpkg package.
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+set -u
+
+PROG=elden-app-uninstall
+MAX_REMOVALS=${ELDEN_UNINSTALL_MAX_REMOVALS:-3}
+DIALOG_TIMEOUT=${ELDEN_UNINSTALL_DIALOG_TIMEOUT:-30}
+
+# Never remove these.  One shell glob per line, matched against the full
+# package name with `case`.  Rationale per group: losing any of these makes
+# the device unbootable / unusable without a serial console, so the cost of a
+# false refusal is much lower than the cost of a false removal.
+# Keep this list readable - one group per paragraph, `#` lines are ignored.
+PROTECTED_PKGS='
+# session / compositor / on-screen keyboard
+phosh
+phosh-*
+phoc
+phoc-*
+phosh-osk*
+mobi*
+# elden / vendor glue and the helper itself
+elden*
+droidloom*
+firmware-*
+# kernels, init, boot chain
+linux-image*
+linux-headers*
+linux-libc-dev
+systemd
+systemd-*
+udev
+initramfs-tools*
+u-boot*
+grub-*
+# package management itself
+apt
+apt-*
+dpkg
+dpkg-*
+libc6
+libc6-*
+libc-bin
+debconf
+# graphics / display / input stack
+mesa*
+libgl*
+libegl*
+libgles*
+wlroots*
+wayland*
+libwayland*
+libdrm*
+libinput*
+xkb*
+libgtk-3*
+libgtk-4*
+libglib2.0*
+# networking
+network-manager
+modemmanager
+wpasupplicant
+iwd
+systemd-networkd
+libnss*
+libssl*
+# shell / core utilities needed to fix things from a terminal
+bash
+busybox
+coreutils
+util-linux
+util-linux-*
+sudo
+openssh-server
+ssh
+# graphical dialog the uninstall path itself depends on
+zenity
+libzenity*
+'
+
+log()  { printf '%s: %s\n' "$PROG" "$*" >&2; }
+die()  { log "$*"; exit 1; }
+
+# --- pure helpers (exercised by --selftest, no package manager involved) ---
+
+# find_desktop_file <id-or-path>
+# Print the absolute path of the .desktop file named by a desktop file id,
+# searching the XDG data dirs; return 1 when nothing matches.
+find_desktop_file() {
+  _id=$1
+  case $_id in
+    */*) [ -f "$_id" ] && { printf '%s\n' "$_id"; return 0; }; return 1 ;;
+  esac
+
+  for _d in "${XDG_DATA_HOME:-${HOME:-/root}/.local/share}" /usr/local/share /usr/share; do
+    if [ -f "$_d/applications/$_id" ]; then
+      printf '%s\n' "$_d/applications/$_id"
+      return 0
+    fi
+  done
+
+  _old_ifs=$IFS
+  IFS=:
+  for _d in ${XDG_DATA_DIRS:-}; do
+    if [ -n "$_d" ] && [ -f "$_d/applications/$_id" ]; then
+      IFS=$_old_ifs
+      printf '%s\n' "$_d/applications/$_id"
+      return 0
+    fi
+  done
+  IFS=$_old_ifs
+  return 1
+}
+
+# parse_dpkg_search  (stdin = `dpkg -S <path>` output)
+# Emit the unique package names, dropping dpkg diagnostics and architecture
+# qualifiers ("pkg:amd64: /path" -> "pkg").
+parse_dpkg_search() {
+  while IFS= read -r _line; do
+    case $_line in
+      'dpkg-query:'*|'dpkg:'*|'diversion by'*|'local diversion'*) continue ;;
+    esac
+    _pkg=${_line%%: *}
+    [ "$_pkg" = "$_line" ] && continue     # no ": " separator => not an owner line
+    _pkg=${_pkg%%:*}
+    case $_pkg in ''|*' '*) continue ;; esac
+    printf '%s\n' "$_pkg"
+  done | awk '!seen[$0]++'
+}
+
+# pkg_is_protected <pkg> - 0 when the package matches the protection list.
+pkg_is_protected() {
+  _pkg=$1
+  _hit=1
+  _old_ifs=$IFS
+  IFS='
+'
+  for _pat in $PROTECTED_PKGS; do
+    case $_pat in ''|'#'*) continue ;; esac
+    # glob match against the package name, exactly as written in the list
+    # shellcheck disable=SC2254
+    case $_pkg in $_pat) _hit=0; break ;; esac
+  done
+  IFS=$_old_ifs
+  return $_hit
+}
+
+# sim_removed_pkgs  (stdin = `apt-get remove -s` output)
+# Emit one package name per planned removal ("Remv <pkg> [<ver>]" lines).
+sim_removed_pkgs() {
+  awk '$1 == "Remv" { print $2 }'
+}
+
+# removal_count_ok <n> - 0 when 1 <= n <= MAX_REMOVALS.
+removal_count_ok() {
+  [ "$1" -ge 1 ] && [ "$1" -le "$MAX_REMOVALS" ]
+}
+
+# --- dialogs / execution ---------------------------------------------------
+
+have_dialog() {
+  command -v zenity >/dev/null 2>&1 && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]
+}
+
+confirm_dialog() {
+  _text=$1
+  if ! have_dialog; then
+    log "no graphical dialog available (zenity + DISPLAY) - refusing"
+    return 1
+  fi
+  # Cancel and the 30 s timeout both end up as a non-zero exit => refuse.
+  zenity --question --title="Uninstall package" --text="$_text" \
+         --timeout="$DIALOG_TIMEOUT" 2>/dev/null
+}
+
+show_error() {
+  if have_dialog; then
+    zenity --error --title="Uninstall failed" --text="$1" 2>/dev/null
+  fi
+  log "$1"
+}
+
+show_info() {
+  if have_dialog; then
+    zenity --info --title="Uninstall finished" --text="$1" 2>/dev/null
+  fi
+  log "$1"
+}
+
+# --- main flow -------------------------------------------------------------
+
+usage() {
+  cat <<EOF
+Usage: $PROG [--dry-run] <desktop-file-id>|</abs/path.desktop>
+       $PROG --selftest
+EOF
+}
+
+main_uninstall() {
+  _dry_run=$1
+  _id=$2
+
+  [ -n "$_id" ] || { usage >&2; exit 1; }
+
+  _path=$(find_desktop_file "$_id") || {
+    show_error "Desktop file '$_id' not found in the XDG data dirs."
+    exit 2
+  }
+  log "desktop file: $_path"
+
+  command -v dpkg >/dev/null 2>&1 || die "dpkg not available"
+
+  _owners=$(dpkg -S "$_path" 2>/dev/null | parse_dpkg_search)
+  _n_owners=$(printf '%s\n' "$_owners" | awk 'NF' | wc -l)
+  if [ "$_n_owners" -eq 0 ]; then
+    show_error "'$_path' is not owned by any dpkg package (flatpak or local install?)."
+    exit 2
+  fi
+  if [ "$_n_owners" -gt 1 ]; then
+    show_error "Multiple packages claim '$_path', refusing: $(printf '%s' "$_owners" | tr '\n' ' ')"
+    exit 1
+  fi
+  _pkg=$_owners
+  log "owning package: $_pkg"
+
+  if pkg_is_protected "$_pkg"; then
+    show_error "Refusing to remove protected package '$_pkg'."
+    exit 1
+  fi
+
+  command -v apt-get >/dev/null 2>&1 || die "apt-get not available"
+
+  _sim=$(LC_ALL=C apt-get remove -s -y "$_pkg" 2>&1) || {
+    show_error "Simulated removal of '$_pkg' failed: $(printf '%s' "$_sim" | tail -n 3 | tr '\n' ' ')"
+    exit 1
+  }
+  _removals=$(printf '%s\n' "$_sim" | sim_removed_pkgs)
+  _n_removals=$(printf '%s\n' "$_removals" | awk 'NF' | wc -l)
+  log "simulated removals ($_n_removals): $(printf '%s' "$_removals" | tr '\n' ' ')"
+
+  _bad=
+  for _r in $_removals; do
+    if pkg_is_protected "$_r"; then _bad="$_bad $_r"; fi
+  done
+  if [ -n "$_bad" ]; then
+    show_error "Refusing: removal would also drop protected package(s):$_bad"
+    exit 1
+  fi
+  if ! removal_count_ok "$_n_removals"; then
+    show_error "Refusing: removal would touch $_n_removals packages (limit $MAX_REMOVALS): $(printf '%s' "$_removals" | tr '\n' ' ')"
+    exit 1
+  fi
+
+  _plan="Package: $_pkg
+Also removed: $(printf '%s' "$_removals" | tr '\n' ' ')
+
+Run 'apt-get remove -y $_pkg' now? This cannot be undone from here."
+
+  if [ "$_dry_run" -eq 1 ]; then
+    printf 'package: %s\n' "$_pkg"
+    printf 'removals %s: %s\n' "$_n_removals" "$(printf '%s' "$_removals" | tr '\n' ' ')"
+    printf '# would run: sudo -n apt-get remove -y %s\n' "$_pkg"
+    exit 0
+  fi
+
+  if ! command -v sudo >/dev/null 2>&1 || ! sudo -n true 2>/dev/null; then
+    show_error "sudo -n is not usable, cannot uninstall '$_pkg'."
+    exit 1
+  fi
+
+  confirm_dialog "$_plan" || { log "cancelled by user (or timed out)"; exit 1; }
+
+  if _out=$(LC_ALL=C sudo -n apt-get remove -y "$_pkg" 2>&1); then
+    show_info "Removed '$_pkg'."
+    exit 0
+  fi
+
+  show_error "Removing '$_pkg' failed: $(printf '%s' "$_out" | tail -n 5 | tr '\n' ' ')"
+  exit 1
+}
+
+# --- selftest --------------------------------------------------------------
+
+ST_FAILS=0
+ST_CHECKS=0
+
+st_ok()   { ST_CHECKS=$((ST_CHECKS + 1)); printf 'ok   - %s\n' "$1"; }
+st_fail() { ST_CHECKS=$((ST_CHECKS + 1)); ST_FAILS=$((ST_FAILS + 1)); printf 'FAIL - %s\n' "$1"; }
+
+expect_eq() { # <what> <want> <got>
+  if [ "$2" = "$3" ]; then st_ok "$1"; else st_fail "$1 (want '$2', got '$3')"; fi
+}
+
+selftest() {
+  _tmp=$(mktemp -d) || { log "mktemp failed"; exit 1; }
+  trap 'rm -rf "$_tmp"' EXIT INT TERM
+
+  # 1. desktop id -> path (no package manager involved)
+  mkdir -p "$_tmp/xdg/applications" "$_tmp/data/applications"
+  : > "$_tmp/xdg/applications/fixture.desktop"
+  : > "$_tmp/data/applications/extra.desktop"
+  expect_eq "find desktop id via XDG_DATA_HOME" \
+    "$_tmp/xdg/applications/fixture.desktop" \
+    "$(XDG_DATA_HOME="$_tmp/xdg" HOME="$_tmp/nohome" find_desktop_file fixture.desktop)"
+  expect_eq "find desktop id via XDG_DATA_DIRS" \
+    "$_tmp/data/applications/extra.desktop" \
+    "$(XDG_DATA_HOME="$_tmp/empty" XDG_DATA_DIRS="$_tmp/data" HOME="$_tmp/nohome" \
+       find_desktop_file extra.desktop)"
+  expect_eq "find desktop id by absolute path" \
+    "$_tmp/xdg/applications/fixture.desktop" \
+    "$(find_desktop_file "$_tmp/xdg/applications/fixture.desktop")"
+  if XDG_DATA_HOME="$_tmp/empty" XDG_DATA_DIRS="$_tmp/data" HOME="$_tmp/nohome" \
+       find_desktop_file absent.desktop >/dev/null 2>&1; then
+    st_fail "missing desktop id must not resolve"
+  else
+    st_ok "missing desktop id must not resolve"
+  fi
+
+  # 2. dpkg -S output -> package name (fixture text, dpkg never runs)
+  _fixture='firefox-esr: /usr/share/applications/firefox-esr.desktop
+org.example.Bar:amd64: /usr/share/applications/bar.desktop
+firefox-esr: /usr/share/applications/firefox-esr.desktop
+dpkg-query: no path found matching pattern /nope.desktop'
+  expect_eq "parse dpkg -S owners (dedup, strip :arch)" \
+    "firefox-esr org.example.Bar" \
+    "$(printf '%s\n' "$_fixture" | parse_dpkg_search | sort | tr '\n' ' ' | sed 's/ $//')"
+
+  # 3. protection list
+  for _p in phosh phoc phosh-osk-stub linux-image-6.12-elden droidloom-51 \
+            apt apt-utils dpkg libc6 systemd udev libgtk-3-0 network-manager \
+            modemmanager zenity sudo bash; do
+    if pkg_is_protected "$_p"; then st_ok "protected: $_p"; else st_fail "protected: $_p"; fi
+  done
+  for _p in firefox-esr org.example.Bar vim htop git; do
+    if pkg_is_protected "$_p"; then st_fail "not protected: $_p"; else st_ok "not protected: $_p"; fi
+  done
+
+  # 4. Remv parsing + threshold
+  _sim='Reading package lists...
+Building dependency tree...
+The following packages will be REMOVED:
+  firefox-esr firefox-esr-l10n
+Remv firefox-esr [1.0]
+Remv firefox-esr-l10n [1.0]
+Inst some-dependency [1.0]'
+  expect_eq "sim_removed_pkgs picks Remv lines only" \
+    "firefox-esr firefox-esr-l10n" \
+    "$(printf '%s\n' "$_sim" | sim_removed_pkgs | tr '\n' ' ' | sed 's/ $//')"
+  for _n in 1 2 3; do
+    if removal_count_ok "$_n"; then st_ok "removal_count_ok $_n"; else st_fail "removal_count_ok $_n"; fi
+  done
+  for _n in 0 4 17; do
+    if removal_count_ok "$_n"; then st_fail "removal_count_ok $_n must reject"; else st_ok "removal_count_ok $_n must reject"; fi
+  done
+
+  printf 'selftest: %s (%s checks)\n' \
+    "$([ "$ST_FAILS" -eq 0 ] && echo PASS || echo FAIL)" "$ST_CHECKS"
+  [ "$ST_FAILS" -eq 0 ]
+}
+
+# --- entry point -----------------------------------------------------------
+
+case ${1:-} in
+  --selftest) selftest; exit $? ;;
+  --help|-h)  usage; exit 0 ;;
+  --dry-run)
+    [ $# -ge 2 ] || { usage >&2; exit 1; }
+    main_uninstall 1 "$2"
+    ;;
+  '')
+    usage >&2
+    exit 1
+    ;;
+  *)
+    main_uninstall 0 "$1"
+    ;;
+esac

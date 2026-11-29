@@ -1,0 +1,221 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: elden lane <lane@invalid>
+Date: Mon, 30 Nov 2026 06:06:45 +0800
+Subject: [PATCH 1/2] app-grid-button: Add "Mark/Unmark as Mobile Friendly"
+ menu entries
+
+phosh already lets users mark non-adaptive apps as adaptive for the
+mobile app grid via the mobi.phosh.shell force-adaptive strv, but the
+only way to edit it is gsettings on a terminal. Expose it in the app
+grid button's long-press menu: "Mark as Mobile Friendly" adds the
+button's desktop file id to force-adaptive, "Unmark as Mobile Friendly"
+removes it.
+
+Exactly one of the two entries is enabled: marking is disabled for apps
+whose desktop file already advertises itself as adaptive
+(X-Purism-FormFactor mobile; / X-KDE-FormFactor handset;) since it would
+be a no-op, and both stay disabled when the GAppInfo has no desktop file
+id to store (fail-safe). The app grid already watches
+changed::force-adaptive and refilters, so no extra notification is
+needed.
+
+Assisted-by: AI
+---
+ src/app-grid-button.c     | 134 ++++++++++++++++++++++++++++++++++++++
+ src/ui/app-grid-button.ui |  10 +++
+ 2 files changed, 144 insertions(+)
+
+diff --git a/src/app-grid-button.c b/src/app-grid-button.c
+index 3f0faae..b08618b 100644
+--- a/src/app-grid-button.c
++++ b/src/app-grid-button.c
+@@ -20,6 +20,8 @@
+ #include "shell-priv.h"
+ #include "util.h"
+ 
++#define PHOSH_SHELL_SCHEMA_ID "mobi.phosh.shell"
++
+ /**
+  * PhoshAppGridButton:
+  *
+@@ -370,6 +372,128 @@ favorite_add_activated (GSimpleAction *action,
+ }
+ 
+ 
++/*
++ * "Mobile friendly" == adaptive in phosh terms: the app grid's
++ * filter_adaptive() already honours the mobi.phosh.shell force-adaptive
++ * strv, so marking/unmarking an app only means adding/removing the
++ * button's desktop file id from that list.  The app grid listens to
++ * changed::force-adaptive and refilters itself, hence no extra
++ * notification is needed here.
++ */
++static gboolean
++app_info_is_natively_adaptive (GAppInfo *info)
++{
++  g_autofree char *form_factor = NULL;
++  g_autofree char *downcased = NULL;
++
++  if (!G_IS_DESKTOP_APP_INFO (info))
++    return FALSE;
++
++  /* Mirror app-grid.c::filter_adaptive(): same keys, same case-insensitive
++   * substring match, without pulling in the GNU strcasestr(). */
++  form_factor = g_desktop_app_info_get_string (G_DESKTOP_APP_INFO (info),
++                                               "X-Purism-FormFactor");
++  if (form_factor) {
++    downcased = g_ascii_strdown (form_factor, -1);
++    if (g_strstr_len (downcased, -1, "mobile;"))
++      return TRUE;
++  }
++
++  g_clear_pointer (&form_factor, g_free);
++  g_clear_pointer (&downcased, g_free);
++  form_factor = g_desktop_app_info_get_string (G_DESKTOP_APP_INFO (info),
++                                               "X-KDE-FormFactor");
++  if (form_factor) {
++    downcased = g_ascii_strdown (form_factor, -1);
++    if (g_strstr_len (downcased, -1, "handset;"))
++      return TRUE;
++  }
++
++  return FALSE;
++}
++
++
++/*
++ * Enable exactly one of the Mark/Unmark actions (or neither): marking is
++ * pointless when the desktop file already advertises itself as adaptive,
++ * and both stay disabled when the GAppInfo carries no desktop file id we
++ * could store in force-adaptive (fail-safe).
++ */
++static void
++update_mobile_friendly_actions (PhoshAppGridButton *self)
++{
++  PhoshAppGridButtonPrivate *priv = phosh_app_grid_button_get_instance_private (self);
++  g_autoptr (GSettings) settings = g_settings_new (PHOSH_SHELL_SCHEMA_ID);
++  g_auto (GStrv) force_adaptive = NULL;
++  const char *app_id = priv->info ? g_app_info_get_id (priv->info) : NULL;
++  gboolean is_forced;
++  GAction *act;
++
++  force_adaptive = g_settings_get_strv (settings, "force-adaptive");
++  is_forced = app_id && force_adaptive &&
++              g_strv_contains ((const char * const *) force_adaptive, app_id);
++
++  act = g_action_map_lookup_action (priv->action_map, "mobile-friendly-add");
++  g_simple_action_set_enabled (G_SIMPLE_ACTION (act),
++                               app_id && !is_forced &&
++                               !app_info_is_natively_adaptive (priv->info));
++
++  act = g_action_map_lookup_action (priv->action_map, "mobile-friendly-remove");
++  g_simple_action_set_enabled (G_SIMPLE_ACTION (act), app_id && is_forced);
++}
++
++
++static void
++mobile_friendly_set (PhoshAppGridButton *self, gboolean add)
++{
++  PhoshAppGridButtonPrivate *priv = phosh_app_grid_button_get_instance_private (self);
++  g_autoptr (GSettings) settings = g_settings_new (PHOSH_SHELL_SCHEMA_ID);
++  g_auto (GStrv) force_adaptive = NULL;
++  g_autoptr (GPtrArray) strv = NULL;
++  const char *app_id = priv->info ? g_app_info_get_id (priv->info) : NULL;
++
++  g_return_if_fail (app_id);
++
++  force_adaptive = g_settings_get_strv (settings, "force-adaptive");
++
++  strv = g_ptr_array_new_with_free_func (g_free);
++  for (guint i = 0; force_adaptive && force_adaptive[i]; i++) {
++    if (g_strcmp0 (force_adaptive[i], app_id) == 0)
++      continue;
++    g_ptr_array_add (strv, g_strdup (force_adaptive[i]));
++  }
++  if (add)
++    g_ptr_array_add (strv, g_strdup (app_id));
++  g_ptr_array_add (strv, NULL);
++
++  g_debug ("%s '%s' %s force-adaptive", add ? "Adding" : "Removing",
++           app_id, add ? "to" : "from");
++  if (!g_settings_set_strv (settings, "force-adaptive",
++                            (const char * const *) strv->pdata))
++    g_warning ("Failed to update force-adaptive for '%s'", app_id);
++
++  update_mobile_friendly_actions (self);
++}
++
++
++static void
++mobile_friendly_add_activated (GSimpleAction *action,
++                               GVariant      *parameter,
++                               gpointer       data)
++{
++  mobile_friendly_set (PHOSH_APP_GRID_BUTTON (data), TRUE);
++}
++
++
++static void
++mobile_friendly_remove_activated (GSimpleAction *action,
++                                  GVariant      *parameter,
++                                  gpointer       data)
++{
++  mobile_friendly_set (PHOSH_APP_GRID_BUTTON (data), FALSE);
++}
++
++
+ static void
+ spawn_gnome_software (const char *action, const char *app_id)
+ {
+@@ -611,6 +735,8 @@ static GActionEntry entries[] =
+   { .name = "favorite-add", .activate = favorite_add_activated },
+   { .name = "view-details", .activate = view_details_activated },
+   { .name = "uninstall", .activate = uninstall_activated },
++  { .name = "mobile-friendly-add", .activate = mobile_friendly_add_activated },
++  { .name = "mobile-friendly-remove", .activate = mobile_friendly_remove_activated },
+   { .name = "hide", .activate = hide_activated },
+   { .name = "manage-hidden-apps", .activate = manage_hidden_apps_activated },
+   { .name = "folder-add", .activate = folder_add_activated, .parameter_type = "s" },
+@@ -661,6 +787,12 @@ phosh_app_grid_button_init (PhoshAppGridButton *self)
+   act = g_action_map_lookup_action (priv->action_map, "manage-hidden-apps");
+   g_simple_action_set_enabled (G_SIMPLE_ACTION (act), FALSE);
+ 
++  /* Only one of Mark/Unmark is ever enabled; set_app_info() decides. */
++  act = g_action_map_lookup_action (priv->action_map, "mobile-friendly-add");
++  g_simple_action_set_enabled (G_SIMPLE_ACTION (act), FALSE);
++  act = g_action_map_lookup_action (priv->action_map, "mobile-friendly-remove");
++  g_simple_action_set_enabled (G_SIMPLE_ACTION (act), FALSE);
++
+   if (have_gnome_software) {
+     act = g_action_map_lookup_action (priv->action_map, "uninstall");
+     g_object_bind_property (metainfo_cache, "ready", act, "enabled", G_BINDING_SYNC_CREATE);
+@@ -825,6 +957,8 @@ phosh_app_grid_button_set_app_info (PhoshAppGridButton *self,
+     gtk_widget_set_sensitive (GTK_WIDGET (self), FALSE);
+   }
+ 
++  update_mobile_friendly_actions (self);
++
+   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_APP_INFO]);
+ }
+ 
+diff --git a/src/ui/app-grid-button.ui b/src/ui/app-grid-button.ui
+index 5c0553e..ebe7400 100644
+--- a/src/ui/app-grid-button.ui
++++ b/src/ui/app-grid-button.ui
+@@ -42,6 +42,16 @@
+         <attribute name="action">app-btn.view-details</attribute>
+         <attribute name="hidden-when">action-disabled</attribute>
+       </item>
++      <item>
++        <attribute name="label" translatable="yes">Mark as Mobile Friendly</attribute>
++        <attribute name="action">app-btn.mobile-friendly-add</attribute>
++        <attribute name="hidden-when">action-disabled</attribute>
++      </item>
++      <item>
++        <attribute name="label" translatable="yes">Unmark as Mobile Friendly</attribute>
++        <attribute name="action">app-btn.mobile-friendly-remove</attribute>
++        <attribute name="hidden-when">action-disabled</attribute>
++      </item>
+       <item>
+         <attribute name="label" translatable="yes">Uninstall</attribute>
+         <attribute name="action">app-btn.uninstall</attribute>
