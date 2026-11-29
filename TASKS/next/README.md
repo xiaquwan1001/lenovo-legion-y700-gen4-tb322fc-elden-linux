@@ -1,0 +1,25 @@
+# §4.0a 开放项索引（T 系列；由 `TASKS/NEXT.md` §4.0a 拆分，2026-11-29）
+
+> 本目录每个 `T##.md` = 拆分前 §4.0a「现役待办」表的**原行逐字**。
+> 派发入口仍是 `TASKS/NEXT.md` §4.0a 短表；已收口行（19 行）逐字在 `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md`。
+
+| # | 一句话状态 | 文件 |
+|---|---|---|
+| **T55** | 🟡 两枚补丁已上机；余 = 真手指按 ⌫ 验收 | `TASKS/next/T55.md` |
+| **T7** | ⏸ upstream-gated（上游合入后再续） | `TASKS/next/T7.md` |
+| **T44** | 🟡 52 余三件已重编上机；余 = 真手指/输入实 | `TASKS/next/T44.md` |
+| **T49** | 🟡 补丁已编已装；生效需下一次会话/OSK 重 | `TASKS/next/T49.md` |
+| **T51** | 🟡 工具链已落地；余 = 用户目视 + 真装/真卸 | `TASKS/next/T51.md` |
+| **T41** | ⏸ 外部审批（GitLab 账号用户申请中） | `TASKS/next/T41.md` |
+| **T28** | 🟡 决策已定（开写 P2）；待协议层结论后启 | `TASKS/next/T28.md` |
+| **T29** | 🟡 六件已起草；余 = 设备窗一次精确定位拖 | `TASKS/next/T29.md` |
+| **T35** | ⏸ 等 phoc #125 维护者回复（MR 已转 Draft） | `TASKS/next/T35.md` |
+| **T36** | ⏳ 需用户 + 设备窗（人手验收 3 项） | `TASKS/next/T36.md` |
+| **T57** | 🟡 判据指到 /proc/self/mounts；矩阵已降为备选 | `TASKS/next/T57.md` |
+| **T58** | 🟡 A 需重编 osk-stub；B 需一次设备窗 | `TASKS/next/T58.md` |
+| **T60** | 🟡 0.59 对齐已评估；分层升级未执行 | `TASKS/next/T60.md` |
+| **T67** | 🟡 主机侧已出件 + MR 备料齐；未上机（T41 前 | `TASKS/next/T67.md` |
+| **T69** | 🟡 ①②已出件；B1/B3 待上机读真值 | `TASKS/next/T69.md` |
+| **T70** | ⬜ 未开工（主机侧备料已齐） | `TASKS/next/T70.md` |
+| **T56** | 🟡 五行已合并；①补 ping/作废重做待用户裁 | `TASKS/next/T56.md` |
+| **T37** | 🟡 常设跟踪；!829 归档待核、协议结论后回 | `TASKS/next/T37.md` |

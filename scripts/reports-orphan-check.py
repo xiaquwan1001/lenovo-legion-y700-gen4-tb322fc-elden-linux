@@ -97,11 +97,13 @@ def corpus_files(root, scale):
                 if os.path.isfile(p) and name.endswith('.md'):
                     out.append(p)
         if scale == 'all':
-            sdir = os.path.join(d, 'sessions')
-            for dp, _dns, fns in os.walk(sdir):
-                for fn in sorted(fns):
-                    if fn.endswith('.md') or fn.endswith('.md.gz'):
-                        out.append(os.path.join(dp, fn))
+            # 2026-11-29：§4.0a 拆分后开放项原行在 TASKS/next/*.md（与 dim 同理属章节正文）
+            for sub in ('sessions', 'next'):
+                sdir = os.path.join(d, sub)
+                for dp, _dns, fns in os.walk(sdir):
+                    for fn in sorted(fns):
+                        if fn.endswith('.md') or fn.endswith('.md.gz'):
+                            out.append(os.path.join(dp, fn))
     return out
 
 

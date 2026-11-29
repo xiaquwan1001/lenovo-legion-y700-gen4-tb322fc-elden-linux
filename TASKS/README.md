@@ -37,7 +37,7 @@
 |---|---|---|---|
 | §1 | `TASKS/G1.md` | G1 任务分解（Linux 功能完整 + 原厂固件；34 KB） | `## 1. G1 任务分解…` |
 | §2 · §3 | `TASKS/G2.md` | G2 任务分解 + 已作废/合并的旧任务线（23 KB） | `## 2. G2 任务分解…` |
-| §4 | `TASKS/NEXT.md` + `TASKS/dim/` | 下一步与「维度总表」短表（体积现查 `wc -c TASKS/NEXT.md`）；24 个维度的现状/开放项/需设备/指针在 `TASKS/dim/D##.md`（拆分前原行逐字，索引 `TASKS/dim/README.md`） | `## 4. 下一步…` |
+| §4 | `TASKS/NEXT.md` + `TASKS/dim/` + `TASKS/next/` | 下一步与「维度总表」短表（体积现查 `wc -c TASKS/NEXT.md`）；24 个维度的现状/开放项/需设备/指针在 `TASKS/dim/D##.md`（拆分前原行逐字，索引 `TASKS/dim/README.md`）；§4.0a 开放项原行逐字在 `TASKS/next/T##.md`（索引 `TASKS/next/README.md`），已收口行在 `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` | `## 4. 下一步…` |
 | §5 | `TASKS/GAPS.md` | 查漏补缺（GAPS / Q 表；32 KB） | `## 5. 查漏补缺…` |
 | §6 | `TASKS/ANDROID-COMPAT.md` | G2 安卓兼容方案（ANDROID-COMPAT；14 KB） | `## 6. G2 安卓兼容方案…` |
 | §7 | `TASKS/UPSTREAM.md` | 上游化任务（M 系列台账；26 KB） | `## 7. 上游化任务…` |

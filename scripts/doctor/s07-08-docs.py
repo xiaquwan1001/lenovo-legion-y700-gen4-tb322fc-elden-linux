@@ -271,6 +271,9 @@ TBL_DOCS = ['TASKS/README.md', 'TASKS/G1.md', 'TASKS/G2.md', 'TASKS/NEXT.md',
 # 维度文件（TASKS/dim/D##.md）= §4.0 原行逐字搬家，表格结构同样要管
 TBL_DOCS += [os.path.relpath(p, root)
              for p in sorted(glob.glob(os.path.join(root, 'TASKS/dim/D*.md')))]
+# §4.0a 开放项（2026-11-29 拆分）= §4.0a 原行逐字搬家，表格结构同样要管
+TBL_DOCS += [os.path.relpath(p, root)
+             for p in sorted(glob.glob(os.path.join(root, 'TASKS/next/*.md')))]
 for rel in TBL_DOCS:
     p = os.path.join(root, rel)
     if not os.path.isfile(p):
