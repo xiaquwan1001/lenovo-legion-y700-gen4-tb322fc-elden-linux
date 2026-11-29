@@ -46,7 +46,10 @@ surface 合成到屏幕；squeekboard/fcitx5 是 IM 侧，只能创建 popup，�
 | # | 文件 | 动点 | 上游状态 |
 |---|---|---|---|
 | 1 | `0001-input-method-Add-support-for-input-popup-surfaces.patch` | 新文件 `src/input-popup.{c,h}`（仿 `drag-icon.c`）：消费 `new_popup_surface`、按 focused text-input 的 `cursor_rectangle` 定位（夹在输出内、越界翻转）、回发 `text_input_rectangle`；relay 挂 popup 链表 + `new_popup_surface`/destroy 监听；`relay_send_im_done` 的 TODO 兑现一半 | 无（phoc#77 无人认领） |
-| 2 | `0002-output-render-Render-input-popup-surfaces.patch` | `output.c` 新增 `phoc_output_input_popups_for_each_surface`（frame callback/damage 迭代）+ fullscreen scanout 时有 mapped popup 则禁用；`render.c` 在 overlay 层前渲染 popup | 无 |
+| 2 | `0002-output-render-Render-input-popup-surfaces.patch` | `output.c` 新增 `phoc_output_input_popups_for_each_surface`（damage 迭代）+ fullscreen scanout 时有 mapped popup 则禁用；`render.c` 在 overlay 层前渲染 popup | 无 |
+| 3 | `0003-output-Include-input-popups-in-the-generic-surface-i.patch` | **补 0002 的缺口**：`phoc_output_for_each_surface()`（frame-done 分发，`output.c`）漏了 input popups ⇒ 等 frame callback 再首绘的 IM（Squeekboard 类）永不首绘。2 行：在 drag-icons 之后加 `phoc_output_input_popups_for_each_surface()` | 无 |
+
+> 0003 的来源与实证：`reports/phoc-ime-popup-visible-20261129.md` §1.5/§2.1（补丁 dry-run rc=0、ninja 560/560、产物 sha256 与 max GLIBC 见该报告）。
 
 两份头均带 `Assisted-by: claude-sonnet-4-5-20250929 (Anthropic)`；**无
 `Signed-off-by`**（作者由用户核对后加）。

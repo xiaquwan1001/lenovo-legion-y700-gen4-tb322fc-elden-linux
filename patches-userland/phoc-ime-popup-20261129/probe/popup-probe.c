@@ -82,17 +82,21 @@ handle_sigterm(int sig)
 }
 
 /* ---- shm checkerboard buffer ---- */
-static const int W = 320, H = 96;
+static const int W = 600, H = 200;
 
 static void
 draw_checkerboard(uint32_t *px)
 {
 	for (int y = 0; y < H; y++)
 		for (int x = 0; x < W; x++) {
-			int c = ((x / 16) + (y / 16)) & 1;
-			/* magenta / white checkerboard, ARGB8888 */
-			px[y * W + x] = c ? 0xFF00FF00 : 0xFFFF00FF;
+			int c = ((x / 20) + (y / 20)) & 1;
+			/* true magenta / white checkerboard, ARGB8888 */
+			px[y * W + x] = c ? 0xFFFFFFFF : 0xFFFF00FF;
 		}
+	/* opaque white 48x48 square in the top-left corner: position marker */
+	for (int y = 0; y < 48; y++)
+		for (int x = 0; x < 48; x++)
+			px[y * W + x] = 0xFFFFFFFF;
 }
 
 static void
@@ -146,6 +150,7 @@ create_popup(void)
 	wl_surface_attach(surface, buffer, 0, 0);
 	wl_surface_damage(surface, 0, 0, W, H);
 	wl_surface_commit(surface);
+	wl_display_flush(display);   /* without this the requests sit in the client buffer forever */
 	popup_created = 1;
 	ts_log("T2-EVIDENCE", "popup requested (get_input_popup_surface) + buffer attached + committed %dx%d", W, H);
 }
@@ -177,6 +182,7 @@ im_handle_activate(void *data, struct zwp_input_method_v2 *m)
 	}
 	/* respond to the activate with commit so compositor sees our serial */
 	zwp_input_method_v2_commit(im, done_serial);
+	wl_display_flush(display);
 	create_popup();
 }
 
@@ -191,6 +197,7 @@ im_handle_deactivate(void *data, struct zwp_input_method_v2 *m)
 		kbgrab = NULL;
 	}
 	zwp_input_method_v2_commit(im, done_serial);
+	wl_display_flush(display);
 }
 
 static void
