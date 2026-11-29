@@ -91,3 +91,31 @@ Kami mendeteksi adanya mode USB Debugging yang aktif. ...      # 印尼语：USB
 2. ~~未做 strings~~ **已做（§2.1）**：模拟器检测 + USB 调试检测 + /proc maps 检测三条面；**名字比对表未解**（无 `cuttlefish` 明文，可能在加密表/dex）。
 3. 未测「其它 AppSealing 游戏」是否同样（样本 1）。
 4. 未验证「换真机 fingerprint 后 Unity 能否起来」（Unity 1.34 GB asset 首启耗时、且需要网络下载资源；网络现状 = Firefox 报「须先登录此网络」⇒ **可能有第二个阻塞（网络认证）**，需先解决网络再判游戏本身）。
+
+## 9. ★更正（2026-11-29 13:2x CST，lane M 实测 + 父代理复核）：真判据是 **Root_Detection**，不是模拟器检测
+
+**本文 §1/§3 的「模拟器检测（`aosp_cf` 产品名）」定因已被证伪。** 证据（`reports/limbus-logo-exit-20261129.md`、`reports/artifacts/limbus-m-20261129/`）：
+
+| 项 | 实测 |
+|---|---|
+| 命中字段 | `.sealing_reports/.../*.hkr` **14 份全部 `Root_Detection = 1`**；`Emulator_Detection` **42 次全空**（父代理 `grep -ac` 复核：`Emulator_Detection = ` 42 次、非空 0 次） |
+| 错误码语义 | `ErrCode = 20059`；`.so.hkr` 解码串 = `[20059] Launching the App on rooting device is not allowed. The APP will be closed.` |
+| 时间线 | +0.154 s 判定 → Unity 正常渲染（+2.55 首帧月牙 logo / +2.99 完整 PROJECT MOON）→ **+3.247 s 退出**；4 次运行「判定→死亡」= 3.093/3.139/3.152 s（极差 59 ms） |
+| `status=14` 归属 | **AppSealing 自挂看门狗**：反汇编 `mov w0,#0xe; signal@plt; alarm@plt`，运行时 3 次采样 `SigCgt` 不含 SIGALRM ⇒ 不是外部 kill、不是 ANR |
+| 已证伪假说 | H1 USB 调试（`adb_enabled=0` 后仍 20059）、H2 调试器/hook（`TracerPid=0`、frida/magisk 0 命中）、H3「第二道检测」（判定→死亡间 0 条新日志） |
+
+**父代理本轮补测（2026-11-29 13:29–13:31）**：删掉 Magisk 特征目录 `/data/adb`
+（宿主 `/var/lib/droidloom/users/1001/data/data/adb`，空目录、root 700）后再 launch ⇒
+logcat 仍 `E AppSealing: !!!!!!!!!!! Kill Process [20059]`、exit-info 仍 `status=14`（05:29:57 pid 22046）
+⇒ **`/data/adb` 单变量不成立**（`.str` 报告出现 `ErrCode=-1` 是写报告时序误导，不是判据变化）。目录已恢复（`drwx------ root root`）。
+
+**剩余嫌疑（按可能性）**：
+1. **`getenforce = Disabled`**（cell 内实测；真机 user build 是 `Enforcing`）—— 最典型 root/篡改信号；
+2. **mountinfo 171 条 bind-mount 源指向宿主**（`/usr/lib/droidloom`、`/dev/sda17` 等）—— 容器特征；
+3. 其它未单测的 root 原语（`/su`、`test-keys`、`ro.debuggable` —— 后两者已被 droidloom 的 `app_properties` 强制掩盖）。
+
+**下一步（M 已给）**：有 root 面用 `strace -f -e trace=openat,stat,access,execve` 跑一次拿判据清单；
+或单变量把 cell 以 SELinux **enforcing** 启动（droidloom 自带 `libdroidloom_selinux_compat.so`），只看 `Root_Detection` 是否还 =1（需 cell 重启，父代理做）。
+
+**对 §5 解法的影响**：**改 `ro.product.*` 的 prop 伪装线整体降级**（不是命中面，且实测引入 PM 解析副作用，见
+`reports/limbus-prop-experiment-20261129.md`）；A 路（改 image）只在「要改的是 SELinux/挂载/root 原语」时说才有意义。

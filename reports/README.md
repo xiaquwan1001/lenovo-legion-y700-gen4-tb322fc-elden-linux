@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：806
+- 报告总数：810
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -23,13 +23,13 @@
 | `comm` | 12 | `comm-triage-20261127-b.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `ime` | 11 | `ime-single-stack-20261124.md` |
+| `phosh` | 11 | `phosh-059-alignment-feasibility-20261129.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `mobian` | 10 | `mobian-phosh-upstream-20261125.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
-| `phosh` | 9 | `phosh-gesture-visual-hostprep-20261129.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `comms` | 8 | `comms-track-20261129-b.md` |
@@ -50,6 +50,7 @@
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
 | `host` | 4 | `host-stability-20261023.md` |
+| `limbus` | 4 | `limbus-appsealing-20261129.md` |
 | `out` | 4 | `out-android-purge-20261126.md` |
 | `progress` | 4 | `progress-audit-20261118.md` |
 | `q32` | 4 | `q32-matrix-20261024.md` |
@@ -63,7 +64,6 @@
 | `grub` | 3 | `grub-rehash-20261115.md` |
 | `hexagonrpcd` | 3 | `hexagonrpcd-heap-oob-20261127.md` |
 | `kexec` | 3 | `kexec-target-boots-20261024.md` |
-| `limbus` | 3 | `limbus-appsealing-20261129.md` |
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
 | `m2` | 3 | `m2-a2-vendor-qbg-20261028.md` |
 | `m8ab` | 3 | `m8ab-readback-bootb-20261031.md` |
@@ -196,6 +196,7 @@
 | `patch` | 1 | `patch-delivery-audit-20261107.md` |
 | `patches` | 1 | `patches-uefi-grading-20261106.md` |
 | `pcie` | 1 | `pcie-l2-static-20261020.md` |
+| `phosh059` | 1 | `phosh059-podman-feasibility-20261129.md` |
 | `pmic` | 1 | `pmic-pon-reset-reason-20261127.md` |
 | `power` | 1 | `power-on-demand-20261125.md` |
 | `project` | 1 | `project-audit-20261111.md` |
@@ -615,6 +616,20 @@
 - `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
 - `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
 
+## `phosh`（11）
+
+- `phosh-059-alignment-feasibility-20261129.md` — phosh 系 0.59 对齐可行性（lane K，实测，2026-11-29）
+- `phosh-gesture-visual-hostprep-20261129.md` — phosh 手势量化主机侧备料 + phoc 交叉编 + T28 P2 决策材料 — 2026-11-29
+- `phosh-main-cross-env-20261129.md` — phosh `main` 交叉编/回归环境跑通 + T53 补丁零回归（2026-11-29 无人值守轮）
+- `phosh-u1-u6-drafts-20261129.md` — U1–U6 上游件草案包（T29 上游化六件） — 2026-11-29
+- `phosh-upgrade-decision-20261129.md` — 决策：phosh 系组件包要不要全部更新到最新（2026-11-29，父代理综合 K/L/M/N 四条 lane）
+- `phosh-gestures-assessment-20261128.md` — T29 上游化评估（主机侧那半）· phosh/phoc 手势导航交互 + 视觉效果
+- `phosh-ime-popup-research-20261128.md` — phosh/phoc「输入法弹窗 / 键盘意图」上游化调研 — 2026-11-28
+- `phosh-reclaim-patch-20261128.md` — phosh 0.46：SensorProxy 重启后重新 claim 加速度计 —— 补丁 + 交叉编可装件
+- `phosh-replies-20261128.md` — phosh/gmobile 三封维护者回复处置 + 协议层讨论起头（2026-11-28）
+- `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
+- `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
+
 ## `sensors`（11）
 
 - `sensors-attach-flap-pdleak-20261129.md` — 传感器链 33 小时静默死亡：`elden-sensorspd` 每 190 s 杀一次 → DSP PD 泄漏 → ENOSPC（2026-11-29 父代理现场）
@@ -689,18 +704,6 @@
 - `m6-dsi-errmask0-20261031.md` — M6 第 5 步：DSI ERR_INT_MASK0 字段布局交叉定名（2026-10-31）
 - `m6-debian-candidate-boot-nousb-20261026.md` — M6 首次上机：Debian 目标根候选镜像 `fastboot boot` 后设备**全程无 USB**（未收口）
 - `m6-switch-root-breakpoint-resolved-20261026.md` — M6 / T19 断点已解：不是 switch_root 内部，是 Debian 根缺 `switch_root` symlink
-
-## `phosh`（9）
-
-- `phosh-gesture-visual-hostprep-20261129.md` — phosh 手势量化主机侧备料 + phoc 交叉编 + T28 P2 决策材料 — 2026-11-29
-- `phosh-main-cross-env-20261129.md` — phosh `main` 交叉编/回归环境跑通 + T53 补丁零回归（2026-11-29 无人值守轮）
-- `phosh-u1-u6-drafts-20261129.md` — U1–U6 上游件草案包（T29 上游化六件） — 2026-11-29
-- `phosh-gestures-assessment-20261128.md` — T29 上游化评估（主机侧那半）· phosh/phoc 手势导航交互 + 视觉效果
-- `phosh-ime-popup-research-20261128.md` — phosh/phoc「输入法弹窗 / 键盘意图」上游化调研 — 2026-11-28
-- `phosh-reclaim-patch-20261128.md` — phosh 0.46：SensorProxy 重启后重新 claim 加速度计 —— 补丁 + 交叉编可装件
-- `phosh-replies-20261128.md` — phosh/gmobile 三封维护者回复处置 + 协议层讨论起头（2026-11-28）
-- `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
-- `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
 ## `scripts`（9）
 
@@ -883,6 +886,13 @@
 - `host-mem-stress-bios-round2-20261020.md` — 新 BIOS 轮（调内存稳定性）压测结论：**未修好**，且拿到 DRAM 级硬证据
 - `host-memory-bitflip-rootcause-20261020.md` — 宿主「静默文件损坏」真因 = 内存页缓存位翻转（非磁盘）
 
+## `limbus`（4）
+
+- `limbus-appsealing-20261129.md` — Limbus Company（安卓版）在 droidloom 下启动即被 AppSealing 杀掉 —— 定因与通路（2026-11-29）
+- `limbus-logo-exit-20261129.md` — Limbus Company（安卓）「看到 logo 动画后退出」—— 精确时间线、分层证据与假说裁决（2026-11-29，lane M）
+- `limbus-prop-experiment-20261129.md` — limbus prop 伪装实验（2026-11-29 12:3x–12:5xCST）：6 个键全部生效，但引入 PM 解析副作用
+- `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
+
 ## `out`（4）
 
 - `out-android-purge-20261126.md` — out/ Android 镜像构建工作区删除账（2026-11-26，用户授权）
@@ -966,12 +976,6 @@
 - `kexec-target-boots-20261024.md` — kexec 目标其实**启动到了用户态**：冷/暖/kexec 这条轴的真正断点在 GIC ITS，不在显示 — 2026-10-24
 - `kexec-vk147-display-inherit-20261023.md` — kexec 到 vk147（Q11 / C12 复跑）+ display unbind 副作用 — 2026-10-23
 - `kexec-plan-20261021.md` — kexec（Q11）可执行实验方案 — 2026-10-21
-
-## `limbus`（3）
-
-- `limbus-appsealing-20261129.md` — Limbus Company（安卓版）在 droidloom 下启动即被 AppSealing 杀掉 —— 定因与通路（2026-11-29）
-- `limbus-prop-experiment-20261129.md` — limbus prop 伪装实验（2026-11-29 12:3x–12:5xCST）：6 个键全部生效，但引入 PM 解析副作用
-- `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
 
 ## `m12`（3）
 
@@ -1560,6 +1564,10 @@
 ## `pcie`（1）
 
 - `pcie-l2-static-20261020.md` — T9 阻塞项静态分析：qcom-pcie L2 进入超时（主机侧只读，未上机）
+
+## `phosh059`（1）
+
+- `phosh059-podman-feasibility-20261129.md` — phosh 0.59 全对齐真实可行性 —— rootless podman (sid/forky arm64) 实测
 
 ## `pmic`（1）
 
