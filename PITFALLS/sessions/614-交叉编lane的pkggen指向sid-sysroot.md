@@ -14,3 +14,16 @@
 - **修**：为 trixie 目标重新生成 `_pkggen`（或把 trixie 的 `usr/lib/aarch64-linux-gnu/pkgconfig` 排在 `_pkggen` 之前），
   `c_link_args` 不许出现 `sysroot-sid-arm64`；把上面的 qemu 预检写进所有「自编件上机」流程。
 - **附带**：`readelf -d` 的 NEEDED **条数**没有判别力 —— 要看**符号**。
+
+- **★2026-11-29 晚更正（子代理硬事实反驳，父代理采纳）**：本条的**真实边界不是「禁链 sid 库」**，而是
+  「**依赖非 trixie 库的件不许单文件装进 `/usr/bin`、`/usr/lib`**」。事实链：wlroots 0.20 的 `meson.build`
+  硬性要求 `wayland-server >= 1.24`，且真用 1.24 新符号（`types/wlr_fixes.c` 的 `wl_fixes_interface`、
+  `types/wlr_compositor.c` 的 `wl_resource_post_error_vargs`）⇒ trixie 的 1.23.1 **数学上**编不过，
+  所以「pkg-config 全解析到 trixie」对 phoc 0.59 这条链不成立。
+  **在役 phoc 从 T66 起就是私有 bundle 形态**：`/usr/bin/phoc` 是 wrapper（`exec env LD_LIBRARY_PATH=/usr/local/lib/phoc059 …`），
+  真身与 sid 的 `libwayland-server.so.0`(1.26)/`libdrm.so.2` 等 2.6 MB 私有库都在 `/usr/local/lib/phoc059/`，桌面+cell 全绿。
+  所以正确做法 = **新 bundle 独立目录 + wrapper + 备份在役件**（`/usr/local/lib/phoc-ime-*/`），
+  上一版失败只因为把新件单文件装到 `/usr/bin/phoc` 而没带私有库。
+- **判据修正**：上机前预检要**模拟设备 bundle**——
+  `qemu-aarch64 -L out/sysroot-trixie-arm64 -E LD_LIBRARY_PATH=<bundle 库目录> <bin> --version` 无 `symbol lookup error`，
+  且 `LD_DEBUG=libs` 显示命中 bundle 内库（出现宿主 `sysroot-sid` 路径即判红）。
