@@ -1,0 +1,44 @@
+--- a/graphics/droidloom-wayland/src/main.rs
++++ b/graphics/droidloom-wayland/src/main.rs
+@@ -2408,6 +2408,14 @@
+         Ok(())
+     }
+ 
++    /// Route key events to the task the host keyboard entered; a touch moves
++    /// Android's focus without moving the compositor's, so the surface that
++    /// enabled text input is the fallback that keeps on-screen keyboard keys on
++    /// the editor the user touched.
++    fn key_target(&self) -> Option<TaskObjectId> {
++        self.focused.or(self.text_input.entered)
++    }
++
+     fn set_focus(&mut self, object: Option<TaskObjectId>) -> Result<(), PresenterError> {
+         if self.focused == object {
+             return Ok(());
+@@ -3202,7 +3210,7 @@
+         {
+             self.activation.input(serial, data.seat(), surface);
+         }
+-        if let Some(object) = self.focused
++        if let Some(object) = self.key_target()
+             && let Err(error) = self
+                 .input_time(input_time::Device::Keyboard, event.time)
+                 .and_then(|time| {
+@@ -3230,7 +3238,7 @@
+         event: KeyEvent,
+     ) {
+         self.clipboard.serial(serial);
+-        if let Some(object) = self.focused
++        if let Some(object) = self.key_target()
+             && let Err(error) = self
+                 .input_time(input_time::Device::Keyboard, event.time)
+                 .and_then(|time| {
+@@ -3258,7 +3266,7 @@
+         event: KeyEvent,
+     ) {
+         self.clipboard.serial(serial);
+-        if let Some(object) = self.focused
++        if let Some(object) = self.key_target()
+             && let Err(error) = self
+                 .input_time(input_time::Device::Keyboard, event.time)
+                 .and_then(|time| {

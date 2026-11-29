@@ -1,0 +1,36 @@
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -423,7 +423,12 @@
+       return;
+   }
+ 
+-  if (g_str_has_prefix (symbol, "KEY_")) {
++  if (g_strcmp0 (symbol, "KEY_BACKSPACE") == 0) {
++    /* Same as the keypad path: delete through the input method, so the
++     * compositor forwards an edit instead of a keystroke whose code only the
++     * virtual keyboard's private keymap explains. */
++    pos_input_method_delete_surrounding_text (self->input_method, 1, 0, TRUE);
++  } else if (g_str_has_prefix (symbol, "KEY_")) {
+     pos_vk_driver_key_down (self->keyboard_driver, symbol, POS_KEYCODE_MODIFIER_NONE);
+     pos_vk_driver_key_up (self->keyboard_driver, symbol);
+   } else {
+@@ -617,7 +622,18 @@
+ 
+   if (pos_input_method_get_active (self->input_method)) {
+     pos_input_surface_submit_current_preedit (self);
+-    pos_input_method_send_string (self->input_method, symbol, TRUE);
++    /* Editing keys are not text: sending their name as a string types the
++     * literal "KEY_BACKSPACE"/"KEY_ENTER".  Backspace is deleted through the
++     * input method so text-input-only clients (e.g. nested compositors) apply
++     * it as an edit; other editing keys stay keystrokes. */
++    if (g_strcmp0 (symbol, "KEY_BACKSPACE") == 0) {
++      pos_input_method_delete_surrounding_text (self->input_method, 1, 0, TRUE);
++    } else if (g_str_has_prefix (symbol, "KEY_")) {
++      pos_vk_driver_key_down (self->keyboard_driver, symbol, POS_KEYCODE_MODIFIER_NONE);
++      pos_vk_driver_key_up (self->keyboard_driver, symbol);
++    } else {
++      pos_input_method_send_string (self->input_method, symbol, TRUE);
++    }
+   } else {
+     pos_vk_driver_key_down (self->keyboard_driver, symbol, POS_KEYCODE_MODIFIER_NONE);
+     pos_vk_driver_key_up (self->keyboard_driver, symbol);

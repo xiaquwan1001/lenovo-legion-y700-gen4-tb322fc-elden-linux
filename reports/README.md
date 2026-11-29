@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：791
+- 报告总数：792
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -13,7 +13,7 @@
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `mail` | 30 | `mail-inbox-20261121.md` |
-| `droidloom` | 27 | `droidloom-52-wayland-t38-rebuild-20261129.md` |
+| `droidloom` | 28 | `droidloom-52-wayland-t38-rebuild-20261129.md` |
 | `upstream` | 26 | `upstream-m-series-recon-20261129.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `doc` | 20 | `doc-audit-20261125.md` |
@@ -391,9 +391,10 @@
 - `mail-triage-20261017.md` — 邮箱通道验证 + 新邮件分诊（2026-10-17）
 - `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
-## `droidloom`（27）
+## `droidloom`（28）
 
 - `droidloom-52-wayland-t38-rebuild-20261129.md` — droidloom 0.1.0-52 重编 `droidloom-wayland`（T38/T43 两条 text_input 补丁回填）+ 上机替换（2026-11-29）
+- `droidloom-osk-backspace-20261129.md` — droidloom 里 OSK 退格失效（XHS 号段框）——三层定因、两枚补丁（2026-11-29）
 - `droidloom-eb-main-compare-20261128.md` — T42 残留：EvilBorsch eb/main 三条 commit vs 我方 00{2,3,4} 逐 hunk 对比（2026-11-28）
 - `droidloom-fork-survey-20261128.md` — droidloom 社区分支/分叉生态调查（2026-11-28）
 - `droidloom-osk-keypad-hide-20261128.md` — 新发现/回归记录（2026-11-28 收尾轮，用户真机报告）
