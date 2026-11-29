@@ -1,0 +1,524 @@
+From b18a472b0d43d6cd24b99fdee3f03312bd039726 Mon Sep 17 00:00:00 2001
+From: elden lane <lane@invalid>
+Date: Sun, 29 Nov 2026 19:32:15 +0800
+Subject: [PATCH 1/2] input-method: Add support for input popup surfaces
+
+phoc does not implement zwp_input_popup_surface_v2 (issue #77, open
+since 2019-09-20), so popup surfaces requested by input methods
+(candidate word lists, long-press menus) are never created and never
+shown.
+
+Track the input method's popup surfaces, position them near the
+text-input cursor rectangle (clamped to the output of the focused
+view) and forward the text-input rectangle back to the input method
+as required by the protocol.
+
+Assisted-by: claude-sonnet-4-5-20250929 (Anthropic)
+---
+ src/input-method-relay.c | 102 +++++++++++++++++-
+ src/input-method-relay.h |  15 +++
+ src/input-popup.c        | 218 +++++++++++++++++++++++++++++++++++++++
+ src/input-popup.h        |  54 ++++++++++
+ src/meson.build          |   2 +
+ 5 files changed, 390 insertions(+), 1 deletion(-)
+ create mode 100644 src/input-popup.c
+ create mode 100644 src/input-popup.h
+
+diff --git a/src/input-method-relay.c b/src/input-method-relay.c
+index 9811eac..a6e1b10 100644
+--- a/src/input-method-relay.c
++++ b/src/input-method-relay.c
+@@ -5,6 +5,7 @@
+ #include "seat.h"
+ #include "server.h"
+ #include "input-method-relay.h"
++#include "input-popup.h"
+ 
+ #include "text-input-unstable-v3-protocol.h"
+ 
+@@ -111,6 +112,28 @@ handle_im_commit (struct wl_listener *listener, void *data)
+ }
+ 
+ 
++static void
++relay_update_popups (PhocInputMethodRelay *relay)
++{
++  PhocInputPopup *popup;
++
++  wl_list_for_each (popup, &relay->popups, link)
++    phoc_input_popup_update_position (popup);
++}
++
++
++static void
++relay_handle_new_popup (struct wl_listener *listener, void *data)
++{
++  PhocInputMethodRelay *relay = wl_container_of (listener, relay, input_method_new_popup);
++  struct wlr_input_popup_surface_v2 *wlr_popup = data;
++
++  g_debug ("New input method popup %p", wlr_popup);
++
++  phoc_input_popup_create (relay, wlr_popup);
++}
++
++
+ static void
+ handle_im_keyboard_grab_destroy (struct wl_listener *listener, void *data)
+ {
+@@ -183,6 +206,7 @@ handle_im_destroy (struct wl_listener *listener, void *data)
+   wl_list_remove (&relay->input_method_destroy.link);
+   wl_list_remove (&relay->input_method_commit.link);
+   wl_list_remove (&relay->input_method_grab_keyboard.link);
++  wl_list_remove (&relay->input_method_new_popup.link);
+ }
+ 
+ 
+@@ -223,7 +247,10 @@ relay_send_im_done (PhocInputMethodRelay *relay, struct wlr_text_input_v3 *input
+                                            input->current.content_type.purpose);
+   }
+   wlr_input_method_v2_send_done (input_method);
+-  /* TODO: pass intent, display popup size */
++  relay_update_popups (relay);
++  /* The popup's position is derived from the text input cursor
++   * rectangle which we also forward to the input method via
++   * wlr_input_popup_surface_v2_send_text_input_rectangle(). */
+ }
+ 
+ 
+@@ -497,6 +524,9 @@ relay_handle_new_input_method (struct wl_listener *listener, void *data)
+   wl_signal_add (&relay->input_method->events.commit, &relay->input_method_commit);
+   relay->input_method_commit.notify = handle_im_commit;
+ 
++  wl_signal_add (&relay->input_method->events.new_popup_surface, &relay->input_method_new_popup);
++  relay->input_method_new_popup.notify = relay_handle_new_popup;
++
+   wl_signal_add (&relay->input_method->events.grab_keyboard, &relay->input_method_grab_keyboard);
+   relay->input_method_grab_keyboard.notify = handle_im_grab_keyboard;
+ 
+@@ -519,6 +549,7 @@ phoc_input_method_relay_init (PhocSeat *seat, PhocInputMethodRelay *relay)
+   g_assert (PHOC_IS_SEAT (seat));
+   relay->seat = seat;
+   wl_list_init (&relay->text_inputs);
++  wl_list_init (&relay->popups);
+ 
+   relay->text_input_new.notify = relay_handle_new_text_input;
+   wl_signal_add (&desktop->text_input->events.new_text_input, &relay->text_input_new);
+@@ -531,8 +562,77 @@ phoc_input_method_relay_init (PhocSeat *seat, PhocInputMethodRelay *relay)
+ void
+ phoc_input_method_relay_destroy (PhocInputMethodRelay *relay)
+ {
++  PhocInputPopup *popup, *tmp;
++
+   wl_list_remove (&relay->text_input_new.link);
+   wl_list_remove (&relay->input_method_new.link);
++
++  /* Popups belong to the input method client but we must not leave
++   * dangling listeners behind */
++  wl_list_for_each_safe (popup, tmp, &relay->popups, link) {
++    wl_list_remove (&popup->surface_commit.link);
++    wl_list_remove (&popup->map.link);
++    wl_list_remove (&popup->unmap.link);
++    wl_list_remove (&popup->destroy.link);
++    wl_list_remove (&popup->link);
++    free (popup);
++  }
++}
++
++
++/**
++ * phoc_input_method_relay_get_focused:
++ * @relay: The input method relay
++ *
++ * Get the wlr text input that currently has keyboard focus.
++ *
++ * Returns: (transfer none) (nullable): The focused text input
++ */
++struct wlr_text_input_v3 *
++phoc_input_method_relay_get_focused (PhocInputMethodRelay *relay)
++{
++  PhocTextInput *text_input = relay_get_focused_text_input (relay);
++
++  return text_input ? text_input->input : NULL;
++}
++
++
++/**
++ * phoc_input_method_relay_for_each_popup:
++ * @relay: The input method relay
++ * @iterator: The iterator
++ * @user_data: User data passed to the iterator
++ *
++ * Iterate over the input popups of this relay.
++ */
++void
++phoc_input_method_relay_for_each_popup (PhocInputMethodRelay  *relay,
++                                        PhocInputPopupIterator iterator,
++                                        void                  *user_data)
++{
++  PhocInputPopup *popup;
++
++  wl_list_for_each (popup, &relay->popups, link)
++    iterator (popup, user_data);
++}
++
++
++/**
++ * phoc_input_method_relay_has_mapped_popup:
++ * @relay: The input method relay
++ *
++ * Returns: %TRUE if the relay has a currently mapped input popup
++ */
++bool
++phoc_input_method_relay_has_mapped_popup (PhocInputMethodRelay *relay)
++{
++  PhocInputPopup *popup;
++
++  wl_list_for_each (popup, &relay->popups, link) {
++    if (phoc_input_popup_is_mapped (popup))
++      return true;
++  }
++  return false;
+ }
+ 
+ /**
+diff --git a/src/input-method-relay.h b/src/input-method-relay.h
+index 9f93afb..1de97a1 100644
+--- a/src/input-method-relay.h
++++ b/src/input-method-relay.h
+@@ -5,6 +5,9 @@
+ #include <wlr/types/wlr_subcompositor.h>
+ #include "seat.h"
+ 
++typedef struct _PhocInputPopup PhocInputPopup;
++typedef void (*PhocInputPopupIterator)(PhocInputPopup *popup, void *user_data);
++
+ G_BEGIN_DECLS
+ 
+ /**
+@@ -31,7 +34,10 @@ typedef struct _PhocInputMethodRelay {
+ 
+   struct wl_listener text_input_new;
+ 
++  struct wl_list     popups;      /* PhocInputPopup::link */
++
+   struct wl_listener input_method_new;
++  struct wl_listener input_method_new_popup;
+   struct wl_listener input_method_commit;
+   struct wl_listener input_method_grab_keyboard;
+   struct wl_listener input_method_destroy;
+@@ -47,6 +53,15 @@ bool phoc_input_method_relay_is_enabled (PhocInputMethodRelay *relay,
+                                          struct wlr_surface   *surface);
+ void phoc_input_method_relay_im_submit  (PhocInputMethodRelay *self,
+                                          struct wlr_surface   *surface);
++struct wlr_text_input_v3 *
++     phoc_input_method_relay_get_focused (PhocInputMethodRelay *relay);
++void phoc_input_method_relay_for_each_popup (PhocInputMethodRelay  *relay,
++                                             PhocInputPopupIterator iterator,
++                                             void                  *user_data);
++bool phoc_input_method_relay_has_mapped_popup (PhocInputMethodRelay *relay);
++
++PhocInputPopup *phoc_input_popup_create (PhocInputMethodRelay              *relay,
++                                         struct wlr_input_popup_surface_v2 *popup);
+ 
+ 
+ G_END_DECLS
+diff --git a/src/input-popup.c b/src/input-popup.c
+new file mode 100644
+index 0000000..b22a014
+--- /dev/null
++++ b/src/input-popup.c
+@@ -0,0 +1,218 @@
++/*
++ * Copyright (C) 2026 The Phosh Developers
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#define G_LOG_DOMAIN "phoc-input-popup"
++
++#include "phoc-config.h"
++
++#include "seat.h"
++#include "input-method-relay.h"
++#include "input-popup.h"
++#include "output.h"
++#include "server.h"
++#include "view.h"
++
++#include <wlr/types/wlr_output_layout.h>
++#include <wlr/util/box.h>
++
++static void
++phoc_input_popup_damage_whole (PhocInputPopup *self)
++{
++  PhocDesktop *desktop = phoc_server_get_desktop (phoc_server_get_default ());
++  PhocOutput *output;
++  struct wlr_box output_box;
++  int lx = self->x, ly = self->y;
++
++  wl_list_for_each (output, &desktop->outputs, link) {
++    wlr_output_layout_get_box (desktop->layout, output->wlr_output, &output_box);
++    phoc_output_damage_from_surface (output,
++                                     phoc_input_popup_get_wlr_surface (self),
++                                     lx - output_box.x, ly - output_box.y,
++                                     TRUE);
++  }
++}
++
++static void
++phoc_input_popup_handle_surface_commit (struct wl_listener *listener, void *data)
++{
++  PhocInputPopup *self = wl_container_of (listener, self, surface_commit);
++
++  phoc_input_popup_update_position (self);
++}
++
++
++static void
++phoc_input_popup_handle_map (struct wl_listener *listener, void *data)
++{
++  PhocInputPopup *self = wl_container_of (listener, self, map);
++
++  phoc_input_popup_update_position (self);
++  phoc_input_popup_damage_whole (self);
++}
++
++
++static void
++phoc_input_popup_handle_unmap (struct wl_listener *listener, void *data)
++{
++  PhocInputPopup *self = wl_container_of (listener, self, unmap);
++
++  phoc_input_popup_damage_whole (self);
++}
++
++
++static void
++phoc_input_popup_handle_destroy (struct wl_listener *listener, void *data)
++{
++  PhocInputPopup *self = wl_container_of (listener, self, destroy);
++
++  phoc_input_popup_damage_whole (self);
++
++  wl_list_remove (&self->link);
++  wl_list_remove (&self->surface_commit.link);
++  wl_list_remove (&self->map.link);
++  wl_list_remove (&self->unmap.link);
++  wl_list_remove (&self->destroy.link);
++  free (self);
++}
++
++
++void
++phoc_input_popup_update_position (PhocInputPopup *self)
++{
++  struct wlr_text_input_v3 *text_input;
++  struct wlr_surface *focused, *root;
++  PhocView *view;
++  PhocOutput *output;
++  struct wlr_box cursor, output_box;
++  int ax, ay, width, height;
++
++  text_input = phoc_input_method_relay_get_focused (self->relay);
++  if (!text_input)
++    return;
++
++  focused = text_input->focused_surface;
++  if (!focused)
++    return;
++
++  root = wlr_surface_get_root_surface (focused);
++  view = phoc_view_from_wlr_surface (root);
++  if (!view)
++    return;
++
++  cursor = text_input->current.cursor_rectangle;
++  /* Anchor: the cursor rectangle in layout coordinates. We approximate
++   * the offset of the focused surface within the view with the view's
++   * box which is correct for toplevel surfaces. */
++  ax = view->box.x + cursor.x;
++  ay = view->box.y + cursor.y;
++
++  width = self->popup->surface->current.width;
++  height = self->popup->surface->current.height;
++
++  output = phoc_view_get_output (view);
++  if (!output) {
++    self->x = ax;
++    self->y = ay + cursor.height;
++    return;
++  }
++
++  wlr_output_layout_get_box (phoc_server_get_desktop (phoc_server_get_default ())->layout,
++                             output->wlr_output, &output_box);
++
++  /* Default: below the cursor rectangle */
++  self->x = ax;
++  self->y = ay + cursor.height;
++
++  /* Keep the popup within the output */
++  if (self->x + width > output_box.x + output_box.width)
++    self->x = output_box.x + output_box.width - width;
++  if (self->x < output_box.x)
++    self->x = output_box.x;
++
++  if (self->y + height > output_box.y + output_box.height)
++    self->y = ay - height; /* flip above the cursor */
++  if (self->y < output_box.y)
++    self->y = output_box.y;
++
++  /* Reply with the text input rectangle relative to the popup surface */
++  struct wlr_box rect = {
++    .x = ax - self->x,
++    .y = ay - self->y,
++    .width = cursor.width,
++    .height = cursor.height,
++  };
++  wlr_input_popup_surface_v2_send_text_input_rectangle (self->popup, &rect);
++
++  phoc_input_popup_damage_whole (self);
++}
++
++
++PhocInputPopup *
++phoc_input_popup_create (PhocInputMethodRelay              *relay,
++                         struct wlr_input_popup_surface_v2 *popup)
++{
++  PhocInputPopup *self = g_new0 (PhocInputPopup, 1);
++
++  g_assert (relay);
++  g_assert (popup);
++
++  self->relay = relay;
++  self->popup = popup;
++
++  self->surface_commit.notify = phoc_input_popup_handle_surface_commit;
++  wl_signal_add (&popup->surface->events.commit, &self->surface_commit);
++  self->map.notify = phoc_input_popup_handle_map;
++  wl_signal_add (&popup->surface->events.map, &self->map);
++  self->unmap.notify = phoc_input_popup_handle_unmap;
++  wl_signal_add (&popup->surface->events.unmap, &self->unmap);
++  self->destroy.notify = phoc_input_popup_handle_destroy;
++  wl_signal_add (&popup->events.destroy, &self->destroy);
++
++  wl_list_insert (&relay->popups, &self->link);
++
++  phoc_input_popup_update_position (self);
++
++  return self;
++}
++
++
++/**
++ * phoc_input_popup_is_mapped:
++ * @self: (nullable): The popup to check
++ *
++ * Check if an input popup is currently mapped
++ *
++ * Returns: %TRUE if the popup is currently mapped, otherwise %FALSE
++ */
++gboolean
++phoc_input_popup_is_mapped (PhocInputPopup *self)
++{
++  return self && self->popup->surface->mapped;
++}
++
++
++int
++phoc_input_popup_get_x (PhocInputPopup *self)
++{
++  g_assert (self);
++  return self->x;
++}
++
++
++int
++phoc_input_popup_get_y (PhocInputPopup *self)
++{
++  g_assert (self);
++  return self->y;
++}
++
++
++struct wlr_surface *
++phoc_input_popup_get_wlr_surface (PhocInputPopup *self)
++{
++  g_assert (self);
++  return self->popup->surface;
++}
+diff --git a/src/input-popup.h b/src/input-popup.h
+new file mode 100644
+index 0000000..bd19e48
+--- /dev/null
++++ b/src/input-popup.h
+@@ -0,0 +1,54 @@
++/*
++ * Copyright (C) 2026 The Phosh Developers
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#include <wlr/types/wlr_input_method_v2.h>
++#include <wlr/types/wlr_compositor.h>
++
++#include <glib.h>
++
++#pragma once
++
++G_BEGIN_DECLS
++
++typedef struct _PhocInputPopup PhocInputPopup;
++typedef struct _PhocInputMethodRelay PhocInputMethodRelay;
++
++typedef void (*PhocInputPopupIterator)(PhocInputPopup *popup, void *user_data);
++
++/**
++ * PhocInputPopup:
++ *
++ * The popup surface an input method requests via
++ * `zwp_input_popup_surface_v2` (e.g. to display candidate words or a
++ * long-press menu). We position it near the cursor rectangle of the
++ * currently focused text input and keep it within the bounds of the
++ * output the focused view is on.
++ */
++struct _PhocInputPopup {
++  PhocInputMethodRelay              *relay;
++  struct wlr_input_popup_surface_v2 *popup;
++
++  /* Position in layout coordinates */
++  int                                x, y;
++
++  struct wl_listener                 surface_commit;
++  struct wl_listener                 map;
++  struct wl_listener                 unmap;
++  struct wl_listener                 destroy;
++
++  struct wl_list                     link; /* PhocInputMethodRelay::popups */
++};
++
++PhocInputPopup  *phoc_input_popup_create (PhocInputMethodRelay              *relay,
++                                          struct wlr_input_popup_surface_v2 *popup);
++void             phoc_input_popup_update_position (PhocInputPopup *self);
++gboolean          phoc_input_popup_is_mapped (PhocInputPopup *self);
++int               phoc_input_popup_get_x (PhocInputPopup *self);
++int               phoc_input_popup_get_y (PhocInputPopup *self);
++struct wlr_surface *
++                  phoc_input_popup_get_wlr_surface (PhocInputPopup *self);
++
++G_END_DECLS
+diff --git a/src/meson.build b/src/meson.build
+index 715af84..6bcf4a6 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -67,6 +67,8 @@ sources = files(
+   'input-device.h',
+   'input-method-relay.c',
+   'input-method-relay.h',
++  'input-popup.c',
++  'input-popup.h',
+   'input.c',
+   'input.h',
+   'keybindings.c',
+-- 
+2.53.0
+

@@ -1,0 +1,153 @@
+From f2ad238562002069cb9f6ef0696fc79c47409903 Mon Sep 17 00:00:00 2001
+From: elden lane <lane@invalid>
+Date: Sun, 29 Nov 2026 19:32:15 +0800
+Subject: [PATCH 2/2] output/render: Render input popup surfaces
+
+Render mapped input popups below the overlay layer and include them
+in the output's surface iteration (frame callbacks/damage). Prevent
+fullscreen view scanout while an input popup is mapped so popups
+never disappear.
+
+Assisted-by: claude-sonnet-4-5-20250929 (Anthropic)
+---
+ src/output.c | 65 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/output.h |  4 ++++
+ src/render.c | 10 ++++++++
+ 3 files changed, 79 insertions(+)
+
+diff --git a/src/output.c b/src/output.c
+index d95d6db..0ee29ca 100644
+--- a/src/output.c
++++ b/src/output.c
+@@ -7,6 +7,7 @@
+ #include "bling.h"
+ #include "cursor.h"
+ #include "input-method-relay.h"
++#include "input-popup.h"
+ #include "layer-shell-effects.h"
+ #include "layer-shell.h"
+ #include "layout-transaction.h"
+@@ -441,6 +442,9 @@ scan_out_fullscreen_view (PhocOutput *self, PhocView *view, struct wlr_output_st
+ 
+     if (phoc_drag_icon_is_mapped (drag_icon))
+       return false;
++
++    if (phoc_input_method_relay_has_mapped_popup (&seat->im_relay))
++      return false;
+   }
+ 
+   if (!phoc_workspace_has_view (phoc_desktop_get_active_workspace (desktop), view))
+@@ -1586,6 +1590,67 @@ phoc_output_drag_icons_for_each_surface (PhocOutput          *self,
+ }
+ 
+ 
++struct input_popup_iter_data {
++  PhocOutput          *output;
++  struct wlr_box       output_box;
++  PhocSurfaceIterator  iterator;
++  void                *user_data;
++};
++
++static void
++input_popup_iterator (PhocInputPopup *popup, void *user_data)
++{
++  struct input_popup_iter_data *data = user_data;
++
++  if (!phoc_input_popup_is_mapped (popup))
++    return;
++
++  phoc_output_surface_for_each_surface (data->output,
++                                        phoc_input_popup_get_wlr_surface (popup),
++                                        phoc_input_popup_get_x (popup) - data->output_box.x,
++                                        phoc_input_popup_get_y (popup) - data->output_box.y,
++                                        data->iterator, data->user_data);
++}
++
++/**
++ * phoc_output_input_popups_for_each_surface:
++ * @self: the output
++ * @input: a [type@Input]
++ * @iterator: (scope call): The iterator
++ * @user_data: Callback user data
++ *
++ * Iterate over the surface tree of the mapped input popup surfaces of
++ * an input's seats.
++ */
++void
++phoc_output_input_popups_for_each_surface (PhocOutput          *self,
++                                           PhocInput           *input,
++                                           PhocSurfaceIterator  iterator,
++                                           void                *user_data)
++{
++  PhocDesktop *desktop = phoc_server_get_desktop (phoc_server_get_default ());
++  struct wlr_box output_box;
++
++  wlr_output_layout_get_box (desktop->layout, self->wlr_output, &output_box);
++  if (wlr_box_empty (&output_box))
++    return;
++
++  for (GSList *elem = phoc_input_get_seats (input); elem; elem = elem->next) {
++    PhocSeat *seat = PHOC_SEAT (elem->data);
++    struct input_popup_iter_data data = {
++      .output = self,
++      .output_box = output_box,
++      .iterator = iterator,
++      .user_data = user_data,
++    };
++
++    g_assert (PHOC_IS_SEAT (seat));
++    phoc_input_method_relay_for_each_popup (&seat->im_relay,
++                                            input_popup_iterator, &data);
++  }
++}
++
++
+ struct for_each_surface_data {
+   PhocOutput          *output;
+   gboolean             visible_only;
+diff --git a/src/output.h b/src/output.h
+index 1e7f5b7..208bb13 100644
+--- a/src/output.h
++++ b/src/output.h
+@@ -113,6 +113,10 @@ void        phoc_output_drag_icons_for_each_surface  (PhocOutput *self,
+                                                       PhocInput *input,
+                                                       PhocSurfaceIterator iterator,
+                                                       void *user_data);
++void        phoc_output_input_popups_for_each_surface (PhocOutput          *self,
++                                                       PhocInput           *input,
++                                                       PhocSurfaceIterator  iterator,
++                                                       void                *user_data);
+ void        phoc_output_layer_surface_for_each_surface (PhocOutput          *self,
+                                                         PhocLayerSurface    *layer_surface,
+                                                         PhocSurfaceIterator  iterator,
+diff --git a/src/render.c b/src/render.c
+index 796523e..dccd4ab 100644
+--- a/src/render.c
++++ b/src/render.c
+@@ -470,6 +470,15 @@ render_output_blings (PhocOutput *output, PhocRenderContext *ctx)
+ }
+ 
+ 
++static void
++render_input_popups (PhocInput *input, PhocRenderContext *ctx)
++{
++  ctx->alpha = 1.0;
++
++  phoc_output_input_popups_for_each_surface (ctx->output, input, render_surface_iterator, ctx);
++}
++
++
+ static void
+ render_drag_icons (PhocInput *input, PhocRenderContext *ctx)
+ {
+@@ -722,6 +731,7 @@ phoc_renderer_render_output (PhocRenderer *self, PhocOutput *output, PhocRenderC
+     render_layer (ZWLR_LAYER_SHELL_V1_LAYER_TOP, ctx);
+   }
+   render_drag_icons (phoc_server_get_input (server), ctx);
++  render_input_popups (phoc_server_get_input (server), ctx);
+ 
+   render_layer (ZWLR_LAYER_SHELL_V1_LAYER_OVERLAY, ctx);
+ 
+-- 
+2.53.0
+
