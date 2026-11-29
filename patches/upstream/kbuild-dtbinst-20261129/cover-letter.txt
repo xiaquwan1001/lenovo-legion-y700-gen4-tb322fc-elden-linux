@@ -1,0 +1,129 @@
+STATUS: NOT SENT (decided 2026-11-29, see SENT.md) -- local hardening candidate only.
+The root cause is the uutils install(1) implementation (<= 0.10.0); GNU install
+is unaffected (verified against real GNU 9.5 and 9.7, and via
+src/install.c's make_dir_parents() path), so upstream linux-kbuild would
+treat this as not-our-bug. Kept for reference/local use only.
+
+From: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>
+To: Nathan Chancellor <nathan@kernel.org>,
+    Nicolas Schier <nsc@kernel.org>
+Cc: linux-kbuild@vger.kernel.org
+Subject: [PATCH] kbuild: fix parallel dtbs_install race on leading directory creation
+
+Hello Nathan, hello Nicolas,
+
+Disclaimer / AI disclosure: this report and the attached patch were drafted
+with the assistance of an LLM (coding agent); the author has reviewed and
+edited the text, and the measurements, decisions and findings below are the
+author's own. Every claim is accompanied by a command that reproduces it.
+
+Problem
+-------
+
+Each dtbs_install recipe runs:
+
+    cmd_dtb_install = install -D -m 0644 $< $@
+
+scripts/Makefile.dtbinst (v7.4-rc4, line 20). install -D implicitly creates
+the leading directories of the destination. Under `make dtbs_install -jN`,
+several recipes can concurrently observe the same missing destination
+directory; the mkdir performed inside install(1) then fails with EEXIST for
+the loser and the whole make aborts:
+
+    install: cannot create directory '.../usr/lib/linux-image-7.2-sm8750/qcom': File exists
+
+Observed impact: `scripts/package/builddeb` runs `dtbs_install` as its first
+step under `set -e`, so the race aborts Debian package builds with truncated
+(deb) outputs.
+
+Evidence (all commands reproducible)
+------------------------------------
+
+Host: Debian/Ubuntu-class x86_64 host, /usr/bin/install = uutils coreutils
+0.10.0 (`install --version | head -1` -> "install (uutils coreutils) 0.10.0",
+`dpkg -S $(command -v install)` -> rust-coreutils), ext4 root filesystem.
+GNU install is NOT affected by this race: verified with GNU coreutils 9.7
+(/usr/bin/gnuinstall, 1200 concurrent installs via xargs -P40 x3 = 12000/12000,
+0 mkdir failures; kernel dtbs_install -j10 x3 = 0 failures) and with a real
+GNU coreutils 9.5 binary (podman ubuntu:plucky, same shape, 10 rounds =
+12000/12000, 0 failures). Source: GNU src/install.c create leading
+directories via make_ancestor()/gnulib make_dir_parents(), which treats an
+already-created directory as success; diff v9.5..v9.7 does not touch this
+path.
+
+Root cause cross-reference: the same defect was reported upstream in the
+uutils project and has been fixed there
+(https://github.com/uutils/coreutils/issues/14862, "install -D isn't
+concurrency-safe", issue closed = fixed in newer uutils). The host that
+produced the failures ships uutils 0.10.0, which predates that fix. This
+patch makes kbuild not depend on that install(1) implementation detail.
+
+1. Real tree, pre-patch. In a 7.2.15 arm64 tree with dtbs already built
+   (arch/arm64/boot/dts/dtbs-list has 1983 entries):
+
+       make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
+            dtbs_install INSTALL_DTBS_PATH=/tmp/dst -j10
+
+   Repeated 6 times (fresh INSTALL_DTBS_PATH each time, dst removed before
+   each round): 5 of 6 rounds failed (fresh 2026-11-29 rerun; an earlier
+   run failed 2/6 -- the race is probabilistic). Error line of a failing
+   round:
+
+       install: cannot create directory '/tmp/dtbinst-dst-3/amazon'
+
+   The Debian packaging lane that hit this in practice failed the same way
+   (`install: cannot create directory
+   'debian/linux-image-7.2-sm8750/usr/lib/linux-image-7.2-sm8750/allwinner'`)
+   and only became stable once the packaging step was forced to -j1.
+
+2. Syscall-level confirmation (same tree, strace -f -e trace=mkdirat):
+
+       2496162 mkdirat(3, "amlogic", 0755) = 0
+       2496159 mkdirat(3, "amlogic", 0755) = -1 EEXIST
+
+   Two concurrent install processes race on the same leading directory;
+   the EEXIST loser treats it as a fatal error.
+
+3. Standalone reproducer (no kernel tree needed): 40 vendor directories x
+   30 dummy dtb files installed via the same recipe pattern, driven by
+   `make -j16`, 10 rounds:
+
+       -j16: 9/10 rounds failed, e.g.
+             install: cannot create directory '.../dst-8/v19'
+       -j1 :  0/3  rounds failed (negative control)
+       GNU install (/usr/bin/gnuinstall, GNU coreutils 9.7): -j16 x 60 rounds,
+             0 failed
+
+Fix
+---
+
+Make the directory creation explicit and idempotent instead of relying on
+install(1) to create leading directories. `mkdir -p` tolerates a concurrent
+creator (EEXIST is ignored), so the implicit, racy leading-directory
+creation inside install(1) never runs:
+
+    -      cmd_dtb_install = install -D -m 0644 $< $@
+    +      cmd_dtb_install = mkdir -p $(dir $@) && install -D -m 0644 $< $@
+
+Validation after the patch:
+
+  - same real tree as (1), -j10 x 6 rounds: 0/6 failed, all 1983 dtbs and
+    dtbo overlays installed (1841 .dtb + 142 .dtbo, matching dtbs-list);
+    with GNU install, unpatched -j10 x 3 rounds also 0/3 failed;
+  - same real tree, -j1 x 3 rounds: 0/3 failed (semantics unchanged);
+  - standalone reproducer, -j16 x 10 rounds: 0/10 failed, 1200/1200 files
+    installed;
+  - `perl scripts/checkpatch.pl --strict` on the patch:
+    "total: 0 errors, 0 warnings, 0 checks, 11 lines checked".
+
+The change only adds an idempotent mkdir prefix; -j1 behaviour, install
+modes and everything outside dtbs_install are untouched. The Linux-side
+bug is that the recipe relies on install(1) tolerating the EEXIST race,
+which kbuild should not depend on: GNU install does tolerate it, but
+uutils coreutils (default on recent Ubuntu releases) aborted until uutils
+fixed it upstream.
+
+Testing details, scripts and raw logs are available on request.
+
+Thanks,
+Xu Qianhui

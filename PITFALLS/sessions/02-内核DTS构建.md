@@ -42,3 +42,15 @@
 ## 索引回填（编号 262）：607 内核 LOCALVERSION 一改，设备上整棵模块树就「消失」
 
 **#262** 症状伪装成「GPU/显示坏了」：模块目录按 `uname -r` 精确匹配，LOCALVERSION 变了 ⇒ `/lib/modules/<新UTS>` 为空 ⇒ DRM 组件集不齐。判据：`ls /lib/modules/$(uname -r)` 非空 + `dmesg | grep -E 'probe deferring'`。原文：reports/droidloom-feasibility-20261110.md
+
+## #777 本机 `install` 是 uutils coreutils ⇒ `make dtbs_install -jN` 与 `builddeb` 会假失败
+
+**结论**：Ubuntu 25.x 本机 `/usr/bin/install` 是 **rust-coreutils（uutils）0.10.0**，其 `install -D` 的前导目录创建**不容忍并发 EEXIST**；`scripts/Makefile.dtbinst` 的 `cmd_dtb_install = install -D -m 0644 $< $@` 在 `-j10` 下多个 recipe 同时 mkdir 同一目录 ⇒ 输家 abort、`make` 整体失败；`scripts/package/builddeb`（`set -eu`）第一步就是 `dtbs_install` ⇒ **出过 388 KB / 23 KB 的废 deb**，看着像打包脚本坏了。
+
+**判据（先确认用的是哪家）**：`install --version | head -1` → `install (uutils coreutils)` = uutils；`dpkg -S $(command -v install)` → `rust-coreutils` = uutils；GNU 侧 `src/install.c` 走 `make_ancestor()`/gnulib `make_dir_parents()`，**容忍并发 EEXIST**（真 GNU 9.5/9.7 实测 `-j16`×60 轮 0 失败；uutils 同命令 9/10 轮失败）。
+
+**规避**（三选一）：① 打包段 `DEB_BUILD_OPTIONS=parallel=1`；② recipe 前置 `mkdir -p $(dir $@) && install -D …`（幂等，本地补丁候选 `patches/upstream/kbuild-dtbinst-20261129/`，**决定不投上游**：根因在 userland 且 uutils 上游 #14862 已修）；③ 换回 GNU `install`。
+
+**别踩的推导**：`/usr/bin/coreutils` 也是 **uutils 多调用二进制**（`coreutils 0.10.0 (multi-call binary)`），拿它当「GNU 对照」会得出「GNU 也坏」的错结论（本项目 2026-11-29 亲历并纠正）。
+
+**指针**：`reports/kbuild-dtbinst-race-20261129.md`（含 §父代理纠正与再纠正）、`probes/kbuild-dtbinst-race/repro.sh`（`--selftest`/`--kernel-tree`，带 `-j1` 阴性对照）。

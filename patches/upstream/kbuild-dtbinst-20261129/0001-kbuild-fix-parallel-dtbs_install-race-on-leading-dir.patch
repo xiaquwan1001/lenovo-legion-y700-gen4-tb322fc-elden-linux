@@ -1,0 +1,73 @@
+From f5c6d6f180e6787921f5d8381a8b3ab06cdeb110 Mon Sep 17 00:00:00 2001
+From: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sun, 29 Nov 2026 16:34:35 +0800
+Subject: [PATCH] kbuild: fix parallel dtbs_install race on leading directory
+ creation
+
+Each dtbs_install recipe runs `install -D -m 0644 $< $@`, which
+implicitly creates the leading directories of the destination. With
+`make dtbs_install -jN`, several recipes can concurrently observe the
+same missing destination directory, and the mkdir performed inside
+install(1) then fails with EEXIST for the loser:
+
+  install: cannot create directory '.../qcom': File exists
+
+The failure is not theoretical: installing the arm64 dtbs of a 7.2.15
+tree with -j10 failed in 5 out of 6 rounds on the reporter's machine
+(uutils coreutils 0.10.0 install, ext4; strace shows two concurrent
+install processes doing mkdirat() on the same missing directory, the
+EEXIST loser aborting the whole make; the same tree with GNU install
+(GNU coreutils 9.7) passes -j10 x 3 rounds). scripts/package/builddeb
+runs dtbs_install as its first step under `set -e`, so the race aborts
+Debian package builds.
+
+The failure comes from the install(1) implementation, not from make: GNU
+install tolerates a concurrent creator of the leading directory (its
+make_ancestor()/make_dir_parents() path treats an already-created
+directory as success), while uutils coreutils aborts on EEXIST. The
+same defect was reported and fixed on the uutils side
+(https://github.com/uutils/coreutils/issues/14862); affected versions
+(default "install" on recent Ubuntu releases) are still in wide use, and
+kbuild should not depend on which install(1) implementation is on PATH.
+Make the directory creation an explicit, idempotent `mkdir -p $(dir $@)`
+prefix of the recipe: mkdir -p tolerates a concurrent creator (EEXIST is
+ignored), so the implicit, racy leading-directory creation inside
+install(1) never runs.
+
+Validation, all on the reporter's machine:
+
+  - real 7.2.15 arm64 tree, dtbs_install -j10 x 6 rounds after the
+    patch: 0/6 failed, all 1983 dtbs/dtbo overlays installed; before
+    the patch the same command failed 5/6 rounds (uutils 0.10.0), and
+    passed 3/3 rounds with GNU install;
+  - dtbs_install -j1 x 3 rounds: 0/3 failed (semantics unchanged);
+  - standalone reproducer (40 dirs x 30 dummy dtbs via the same recipe
+    pattern), make -j16 x 10 rounds: 9/10 failed before the patch,
+    0/10 after, all 1200 files installed; -j1: 0/3 failed both ways.
+
+Reported-by: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>
+Link: https://github.com/uutils/coreutils/issues/14862
+Signed-off-by: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>
+---
+ scripts/Makefile.dtbinst | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/scripts/Makefile.dtbinst b/scripts/Makefile.dtbinst
+index 9d920419a62cf..b9b2984f52b39 100644
+--- a/scripts/Makefile.dtbinst
++++ b/scripts/Makefile.dtbinst
+@@ -17,7 +17,10 @@ include $(srctree)/scripts/Kbuild.include
+ dst := $(INSTALL_DTBS_PATH)
+ 
+ quiet_cmd_dtb_install = INSTALL $@
+-      cmd_dtb_install = install -D -m 0644 $< $@
++# mkdir -p is idempotent and tolerates a concurrent creator (EEXIST), unlike
++# some install implementations, whose leading-directory creation fails when
++# two parallel recipes race on the same missing directory.
++      cmd_dtb_install = mkdir -p $(dir $@) && install -D -m 0644 $< $@
+ 
+ $(dst)/%: $(obj)/%
+ 	$(call cmd,dtb_install)
+-- 
+2.53.0
+
