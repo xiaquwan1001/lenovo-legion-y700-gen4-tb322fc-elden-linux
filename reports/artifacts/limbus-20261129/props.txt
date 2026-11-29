@@ -1,0 +1,16 @@
+ro.build.type=user
+ro.debuggable=0
+ro.build.tags=release-keys
+ro.product.name=aosp_cf_arm64_only_phone
+ro.build.flavor=aosp_cf_arm64_only_phone-user
+ro.build.fingerprint=Lenovo/aosp_cf_arm64_only_phone/droidloom:17/CP2A.260605.016/15885347:user/release-keys
+ro.hardware=droidloom
+ro.boot.hardware=droidloom
+ro.boot.verifiedbootstate=green
+ro.boot.flash.locked=
+ro.boot.vbmeta.device_state=
+ro.boot.veritymode=enforcing
+ls: /system/xbin/su: No such file or directory
+ls: /system/bin/su: No such file or directory
+ls: /dev/goldfish_pipe: No such file or directory
+ls: /dev/qemu_pipe: No such file or directory

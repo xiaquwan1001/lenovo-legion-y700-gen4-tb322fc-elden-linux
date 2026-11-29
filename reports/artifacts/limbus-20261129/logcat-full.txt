@@ -1,0 +1,103 @@
+Waiting for Droidloom to respond; another request may be in progress (up to 250 seconds).
+--------- beginning of main
+11-29 03:30:19.012  2411  2451 E FirebaseCrashlytics: Settings request failed.
+11-29 03:30:19.012  2411  2450 D DesktopExperienceFlags: Toggle override initialized to: false
+11-29 03:30:19.012  2411  2411 I FirebaseInitProvider: FirebaseApp initialization successful
+11-29 03:30:19.012  2411  2450 I FA      : App measurement initialized, version: 114010
+11-29 03:30:19.012  2411  2450 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+11-29 03:30:19.012  2411  2450 I FA      : To enable faster debug mode event logging run:
+11-29 03:30:19.012  2411  2450 I FA      :   adb shell setprop debug.firebase.analytics.app com.ProjectMoon.LimbusCompany
+11-29 03:30:19.013  2411  2449 I FirebaseCrashlytics: Saved version control info
+11-29 03:30:19.016  2411  2449 W InstallationId: Error getting authentication token.
+11-29 03:30:19.016  2411  2449 W InstallationId: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+11-29 03:30:19.016  2411  2449 W InstallationId: 	at com.google.firebase.installations.remote.FirebaseInstallationServiceClient.createFirebaseInstallation(FirebaseInstallationServiceClient.java:209)
+11-29 03:30:19.016  2411  2449 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.registerFidWithServer(FirebaseInstallations.java:533)
+11-29 03:30:19.016  2411  2449 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(FirebaseInstallations.java:387)
+11-29 03:30:19.016  2411  2449 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com-google-firebase-installations-FirebaseInstallations(FirebaseInstallations.java:372)
+11-29 03:30:19.016  2411  2449 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+11-29 03:30:19.016  2411  2449 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$1.run(SequentialExecutor.java:117)
+11-29 03:30:19.016  2411  2449 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(SequentialExecutor.java:229)
+11-29 03:30:19.016  2411  2449 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(SequentialExecutor.java:174)
+11-29 03:30:19.016  2411  2449 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+11-29 03:30:19.016  2411  2449 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+11-29 03:30:19.016  2411  2449 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+11-29 03:30:19.016  2411  2449 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+11-29 03:30:19.016  2411  2449 W InstallationId: 	at java.lang.Thread.run(Thread.java:1572)
+11-29 03:30:19.016  2411  2446 D SessionConfigFetcher: Fetching settings from server.
+11-29 03:30:19.016  2411  2450 W GooglePlayServicesUtil: com.ProjectMoon.LimbusCompany requires the Google Play Store, but it is missing.
+11-29 03:30:19.016  2411  2450 W FA      : Service invalid
+11-29 03:30:19.016  2411  2451 E SessionConfigFetcher: Error failing to fetch the remote configs: Unable to resolve host "firebase-settings.crashlytics.com": No address associated with hostname
+11-29 03:30:19.016  2411  2449 D LifecycleServiceBinder: Binding service to application.
+11-29 03:30:19.018  2411  2411 D SessionLifecycleService: Service bound to new client on process 2411
+11-29 03:30:19.018  2411  2411 D SessionLifecycleClient: Connected to SessionLifecycleService. Queue size 0
+11-29 03:30:19.018  2411  2462 D SessionLifecycleService: App has not yet foregrounded. Using previously stored session.
+11-29 03:30:19.018  2411  2462 D SessionLifecycleService: Client android.os.Messenger@db8370f bound at 8390849. Clients: 1
+11-29 03:30:19.020  2411  2450 W JobInfo : Job 'com.ProjectMoon.LimbusCompany/com.google.android.gms.measurement.AppMeasurementJobService#122316432' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+11-29 03:31:10.993  2569  2569 I Zygote  : Process 2569 created for com.ProjectMoon.LimbusCompany
+11-29 03:31:10.993  2569  2569 I n.LimbusCompany: Using generational CollectorTypeCC GC.
+11-29 03:31:10.995  2569  2569 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-29 03:31:10.999  2569  2569 W n.LimbusCompany: Failed to find entry 'classes.dex': Entry not found
+11-29 03:31:10.999  2569  2569 W n.LimbusCompany: Failed to find entry 'classes.dex': Entry not found
+11-29 03:31:10.999  2569  2569 D nativeloader: Configuring clns-9 for other apk /data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/base.apk:/data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/split_UnityDataAssetPack.apk:/data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/split_config.arm64_v8a.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/lib/arm64:/data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/base.apk!/lib/arm64-v8a:/data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/split_UnityDataAssetPack.apk!/lib/arm64-v8a:/data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/split_config.arm64_v8a.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.ProjectMoon.LimbusCompany
+11-29 03:31:11.000  2569  2569 V GraphicsEnvironment: Currently set values for:
+11-29 03:31:11.000  2569  2569 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-29 03:31:11.000  2569  2569 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-29 03:31:11.000  2569  2569 V GraphicsEnvironment: com.ProjectMoon.LimbusCompany is not listed in per-application setting
+11-29 03:31:11.001  2569  2569 V GraphicsEnvironment: No ANGLE packages installed.
+11-29 03:31:11.001  2569  2569 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-29 03:31:11.002  2569  2569 D AppSealing: [JAVA] AppSealingLoader ...........................................
+11-29 03:31:11.002  2569  2569 I AppSealing: BUILD VERSION : 2.35.1.0
+11-29 03:31:11.002  2569  2569 I AppSealing:       DATE    : Sep 22 2025 03:34:21
+11-29 03:31:11.002  2569  2569 I AppSealing: ASBA:0xfffc79600000
+11-29 03:31:11.013  2569  2569 I AppSealing: Initiate AppSealing Security : ARM64 (Core Version = C220605-002)
+11-29 03:31:11.014  2569  2569 D nativeloader: Load /data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/lib/arm64/libcovault-appsec.so using class loader ns clns-9 (caller=/data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/base.apk): ok
+11-29 03:31:11.053  2569  2583 I         :  
+11-29 03:31:11.058  2569  2569 W n.LimbusCompany: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+11-29 03:31:11.138  2569  2593 E AppSealing: !!!!!!!!!!! Kill Process ..........................[20059]
+11-29 03:31:11.434  2569  2569 W n.LimbusCompany: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+11-29 03:31:11.434  2569  2569 W n.LimbusCompany: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+11-29 03:31:11.451  2569  2569 D SessionsDependencies: Dependency to CRASHLYTICS added.
+11-29 03:31:11.452  2569  2569 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+11-29 03:31:11.463  2569  2569 D FirebaseSessions: Initializing Firebase Sessions SDK.
+11-29 03:31:11.465  2569  2569 D nativeloader: Load /data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/lib/arm64/libcrashlytics.so using class loader ns clns-9 (caller=/data/app/~~RmaVZYV_c_yCfp-Lz1n8qw==/com.ProjectMoon.LimbusCompany-xPZaFFK6AItflHz_Qcp7qQ==/base.apk): ok
+11-29 03:31:11.466  2569  2569 I FirebaseCrashlytics: Initializing Firebase Crashlytics 19.4.0 for com.ProjectMoon.LimbusCompany
+11-29 03:31:11.470  2569  2569 D SessionsDependencies: Subscriber CRASHLYTICS registered.
+11-29 03:31:11.470  2569  2609 W GooglePlayServicesUtil: com.ProjectMoon.LimbusCompany requires the Google Play Store, but it is missing.
+11-29 03:31:11.470  2569  2609 E DynamiteModule: Invalid GmsCore APK, remote loading disabled.
+11-29 03:31:11.470  2569  2609 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:136 and remote module com.google.android.gms.measurement.dynamite:0
+11-29 03:31:11.470  2569  2609 I DynamiteModule: Selected local version of com.google.android.gms.measurement.dynamite
+11-29 03:31:11.470  2569  2609 E DynamiteModule: Invalid GmsCore APK, remote loading disabled.
+11-29 03:31:11.473  2569  2612 E FirebaseCrashlytics: Settings request failed.
+11-29 03:31:11.473  2569  2569 I FirebaseInitProvider: FirebaseApp initialization successful
+11-29 03:31:11.473  2569  2613 D DesktopExperienceFlags: Toggle override initialized to: false
+11-29 03:31:11.474  2569  2613 I FA      : App measurement initialized, version: 114010
+11-29 03:31:11.474  2569  2613 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+11-29 03:31:11.474  2569  2613 I FA      : To enable faster debug mode event logging run:
+11-29 03:31:11.474  2569  2613 I FA      :   adb shell setprop debug.firebase.analytics.app com.ProjectMoon.LimbusCompany
+11-29 03:31:11.474  2569  2611 I FirebaseCrashlytics: Saved version control info
+11-29 03:31:11.477  2569  2614 W InstallationId: Error getting authentication token.
+11-29 03:31:11.477  2569  2614 W InstallationId: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+11-29 03:31:11.477  2569  2614 W InstallationId: 	at com.google.firebase.installations.remote.FirebaseInstallationServiceClient.createFirebaseInstallation(FirebaseInstallationServiceClient.java:209)
+11-29 03:31:11.477  2569  2614 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.registerFidWithServer(FirebaseInstallations.java:533)
+11-29 03:31:11.477  2569  2614 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(FirebaseInstallations.java:387)
+11-29 03:31:11.477  2569  2614 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com-google-firebase-installations-FirebaseInstallations(FirebaseInstallations.java:372)
+11-29 03:31:11.477  2569  2614 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+11-29 03:31:11.477  2569  2614 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$1.run(SequentialExecutor.java:117)
+11-29 03:31:11.477  2569  2614 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(SequentialExecutor.java:229)
+11-29 03:31:11.477  2569  2614 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(SequentialExecutor.java:174)
+11-29 03:31:11.477  2569  2614 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+11-29 03:31:11.477  2569  2614 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+11-29 03:31:11.477  2569  2614 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+11-29 03:31:11.477  2569  2614 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+11-29 03:31:11.477  2569  2614 W InstallationId: 	at java.lang.Thread.run(Thread.java:1572)
+11-29 03:31:11.477  2569  2614 D SessionConfigFetcher: Fetching settings from server.
+11-29 03:31:11.478  2569  2612 E SessionConfigFetcher: Error failing to fetch the remote configs: Unable to resolve host "firebase-settings.crashlytics.com": No address associated with hostname
+11-29 03:31:11.478  2569  2619 I TRuntime.CctTransportBackend: Making request to: https://firebaselogging-pa.googleapis.com/v1/firelog/legacy/batchlog
+11-29 03:31:11.478  2569  2611 D LifecycleServiceBinder: Binding service to application.
+11-29 03:31:11.478  2569  2569 D SessionLifecycleService: Service bound to new client on process 2569
+11-29 03:31:11.479  2569  2569 D SessionLifecycleClient: Connected to SessionLifecycleService. Queue size 0
+11-29 03:31:11.479  2569  2626 D SessionLifecycleService: App has not yet foregrounded. Using previously stored session.
+11-29 03:31:11.479  2569  2626 D SessionLifecycleService: Client android.os.Messenger@ed93a73 bound at 8443310. Clients: 1
+11-29 03:31:11.479  2569  2613 W GooglePlayServicesUtil: com.ProjectMoon.LimbusCompany requires the Google Play Store, but it is missing.
+11-29 03:31:11.479  2569  2613 W FA      : Service invalid
+11-29 03:31:11.482  2569  2613 W JobInfo : Job 'com.ProjectMoon.LimbusCompany/com.google.android.gms.measurement.AppMeasurementJobService#122316432' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.

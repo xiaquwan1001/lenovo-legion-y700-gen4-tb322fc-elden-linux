@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：796
+- 报告总数：797
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -93,6 +93,7 @@
 | `iris` | 2 | `iris-backport-1222157-20261127.md` |
 | `kernel` | 2 | `kernel-rebase-cost-20261107.md` |
 | `lanes` | 2 | `lanes-consolidated-20261101.md` |
+| `limbus` | 2 | `limbus-appsealing-20261129.md` |
 | `linux` | 2 | `linux-to-bl-vendor-reset-20261123.md` |
 | `local` | 2 | `local-cleanup-q24-q28-20261015.md` |
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
@@ -172,7 +173,6 @@
 | `kaanapali` | 1 | `kaanapali-tnoc-periphid-20261127.md` |
 | `lane` | 1 | `lane-reboot2-audit-20261014.md` |
 | `libc` | 1 | `libc-musl-vs-glibc-20261011.md` |
-| `limbus` | 1 | `limbus-appsealing-20261126.md` |
 | `ltbox` | 1 | `ltbox-evaluation-20261118.md` |
 | `m5` | 1 | `m5-dm-default-key-20261013.md` |
 | `mailbox` | 1 | `mailbox-cleanup-20261102.md` |
@@ -1121,6 +1121,11 @@
 - `lanes-consolidated-20261101.md` — 2026-11-01 四 lane 收口 + 设备现状（整理件）
 - `lanes-20261027-verified.md` — 三条 lane 收口：编排者独立复核（2026-10-27，模型 `custom-nexavlinks-com/deepseek-v4.1-flash`）
 
+## `limbus`（2）
+
+- `limbus-appsealing-20261129.md` — Limbus Company（安卓版）在 droidloom 下启动即被 AppSealing 杀掉 —— 定因与通路（2026-11-29）
+- `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
+
 ## `linux`（2）
 
 - `linux-to-bl-vendor-reset-20261123.md` — Linux → BL 软路径：**一直可用**，此前的「只能物理键」结论被推翻（2026-11-23）
@@ -1454,10 +1459,6 @@
 ## `libc`（1）
 
 - `libc-musl-vs-glibc-20261011.md` — 调查：宿主 rootfs 是否需要从 musl(Alpine) 切 glibc（2026-10-11）
-
-## `limbus`（1）
-
-- `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
 
 ## `ltbox`（1）
 
