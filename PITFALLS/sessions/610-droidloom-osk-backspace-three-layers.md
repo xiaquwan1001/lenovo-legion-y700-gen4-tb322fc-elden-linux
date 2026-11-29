@@ -29,7 +29,8 @@
     其它 `KEY_*` 仍走 vk ⇒ 绕开 ② 的私有 keycode。
   - **`delete_surrounding_text` 长度单位是字节**（`text-input-unstable-v3.xml:388`）⇒ 只可靠删单字节字符；
     CJK 逐字退格仍走 ②（未根治，需按 keymap 翻 keysym）。
-- **上游已投（2026-11-29，§7 默认放行口径）**：droidloom #74（键路由，附 `WAYLAND_DEBUG` 取证 + `key_target()` 补丁）、#75（raw evdev 码 vs 私有 keymap，建议按 keysym 翻 Android keycode）；`phosh-osk-stub`/stevia 的 keypad 字面量 bug **上游 main 已修**（`on_keypad_key_symbol()` → `pos_input_surface_submit_symbol()`），故不另开。台账 `out/gh-20261129/SENT.md`。
+- **上游已投（2026-11-29，§7 默认放行口径）**：droidloom #74（键路由，附 `WAYLAND_DEBUG` 取证 + `key_target()` 补丁）、#75（raw evdev 码 vs 私有 keymap，建议按 keysym 翻 Android keycode）。台账 `out/gh-20261129/SENT.md`。
+- **★2026-11-29 更正（本条原写「stevia keypad 字面量 bug 上游 main 已修，故不另开」= 错）**：上游修的只是**另一条** handler（keypad 布局键 `on_keypad_key_symbol()` → `pos_input_surface_submit_symbol()`）；**数字键盘按钮这条 `on_keypad_symbol_pressed()` 在 v0.59.0 仍然未修**（`src/pos-keypad.c:109` 发 `KEY_BACKSPACE` → `pos_input_method_send_string()`）。⇒ 已按上游 0.59 实发 **issue #127 + MR !344**（`World/Phosh/stevia`，2026-11-29T05:54/05:55Z，v2 = 走共用提交路径而不是 `delete_surrounding_text(1,0)`，理由见 `#775`）。`patches-userland/stevia-keypad-backspace-20261129/SENT.md`。
 - **验收现状**：①③ 的补丁已上机（droidloom `eee93d5b…`、osk-stub `52dcd4c3…`，备份均在 `/root/*-20261129*`）；
   **待一次真手指**点 `⌫`（注入到不了 OSK；见 `#761`）。回滚见 `reports/droidloom-osk-backspace-20261129.md` §4。
 - **取证件**：`reports/droidloom-osk-backspace-20261129.md`。

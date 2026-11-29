@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：810
+- 报告总数：818
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -28,11 +28,11 @@
 | `mobian` | 10 | `mobian-phosh-upstream-20261125.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
+| `comms` | 9 | `comms-track-20261129-b.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
-| `comms` | 8 | `comms-track-20261129-b.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
@@ -57,13 +57,16 @@
 | `research` | 4 | `research-next-20261102.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
+| `align` | 3 | `align-firmware-inventory-20261129.md` |
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
 | `c3` | 3 | `c3-spic-verdict-20261115.md` |
 | `driver` | 3 | `driver-gap-device-audit-20261127.md` |
 | `external` | 3 | `external-scan-20261112.md` |
+| `gmobile` | 3 | `gmobile-075-elden-deploy-20261129.md` |
 | `grub` | 3 | `grub-rehash-20261115.md` |
 | `hexagonrpcd` | 3 | `hexagonrpcd-heap-oob-20261127.md` |
 | `kexec` | 3 | `kexec-target-boots-20261024.md` |
+| `linux` | 3 | `linux-latest-alignment-route-20261129.md` |
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
 | `m2` | 3 | `m2-a2-vendor-qbg-20261028.md` |
 | `m8ab` | 3 | `m8ab-readback-bootb-20261031.md` |
@@ -88,13 +91,11 @@
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
 | `g3` | 2 | `g3-steam-screenshot-paths-20261029.md` |
-| `gmobile` | 2 | `gmobile-panel-entry-prep-20261128.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
 | `iris` | 2 | `iris-backport-1222157-20261127.md` |
 | `kernel` | 2 | `kernel-rebase-cost-20261107.md` |
 | `lanes` | 2 | `lanes-consolidated-20261101.md` |
-| `linux` | 2 | `linux-to-bl-vendor-reset-20261123.md` |
 | `local` | 2 | `local-cleanup-q24-q28-20261015.md` |
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
@@ -105,6 +106,7 @@
 | `repo` | 2 | `repo-slim-candidates-20261125.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
 | `shutdown` | 2 | `shutdown-console-spam-20261125.md` |
+| `stevia` | 2 | `stevia-keypad-upstream-20261129.md` |
 | `t14` | 2 | `t14-s3s4s6-offline-verify-20261114.md` |
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
@@ -681,6 +683,18 @@
 - `camss-v3-vs-upstream-v6-20261029.md` — camss v3 候选 × 上游高通 v6 逐枚对照 — 2026-10-29
 - `camss-upstream-response-20261028.md` — camss（M4）上游回信与元数据整改 — 2026-10-28
 
+## `comms`（9）
+
+- `comms-track-20261129-b.md` — D10 通信跟踪 · 2026-11-29 第二轮（lane A，只读）
+- `comms-track-20261129-e.md` — D10 通信跟踪 · 2026-11-29 第三轮（lane D10，只读增量 `-e`）
+- `comms-track-20261129.md` — D10 通信跟踪（2026-11-29 06:0x–06:3x CST，只读为主；一处外发已报备）
+- `comms-track-20261128-b.md` — D10 通信跟踪（D10 lane 增量快照，只读）— 邮件三箱 + lore + 用户态上游现查
+- `comms-track-20261128-c.md` — D10 通信跟踪（只读增量快照 `-c`）— outlook/himalaya 首扫 + USTC 复核 + 用户态现查
+- `comms-track-20261128-d.md` — D10 通信跟踪（只读增量 `-d`）— outlook/USTC 双箱 + 在飞系列现查 + phoc MR !829
+- `comms-track-20261128.md` — D10 通信跟踪（窗口 `2026-11-26T22:02Z` → `2026-11-27T22:17Z`）— 邮件 / lore / Mobian / phosh / GitHub（只读）
+- `comms-track-20261127-c.md` — 通信跟踪 D10-c 增量（窗口 `2026-11-27T03:20Z` → `2026-11-27T12:32Z`）— 只读
+- `comms-track-20261127.md` — D10 通信跟踪（2026-11-27，只读快照）— 邮件 / GitLab / GitHub / 其他
+
 ## `m3v5`（9）
 
 - `m3v5-repack-20261031.md` — M3v5 补齐投递形态（cover + base-commit）—— 2026-10-31
@@ -728,17 +742,6 @@
 - `userland-auto-rotation-toggle-20261011.md` — 用户态新增：自动旋转开/关快速设置磁贴（2026-10-11）
 - `userland-dark-brightness-verify-20261011.md` — 桌面用户态收口：深色/主题（G1-26/27）与亮度滑块（G1-28）—— 上机复核（2026-10-11）
 - `userland-display-scale-refresh-20261011.md` — 用户态显示修正：刷新率固定 165 Hz + 非整数缩放显示 100%（2026-10-11）
-
-## `comms`（8）
-
-- `comms-track-20261129-b.md` — D10 通信跟踪 · 2026-11-29 第二轮（lane A，只读）
-- `comms-track-20261129.md` — D10 通信跟踪（2026-11-29 06:0x–06:3x CST，只读为主；一处外发已报备）
-- `comms-track-20261128-b.md` — D10 通信跟踪（D10 lane 增量快照，只读）— 邮件三箱 + lore + 用户态上游现查
-- `comms-track-20261128-c.md` — D10 通信跟踪（只读增量快照 `-c`）— outlook/himalaya 首扫 + USTC 复核 + 用户态现查
-- `comms-track-20261128-d.md` — D10 通信跟踪（只读增量 `-d`）— outlook/USTC 双箱 + 在飞系列现查 + phoc MR !829
-- `comms-track-20261128.md` — D10 通信跟踪（窗口 `2026-11-26T22:02Z` → `2026-11-27T22:17Z`）— 邮件 / lore / Mobian / phosh / GitHub（只读）
-- `comms-track-20261127-c.md` — 通信跟踪 D10-c 增量（窗口 `2026-11-27T03:20Z` → `2026-11-27T12:32Z`）— 只读
-- `comms-track-20261127.md` — D10 通信跟踪（2026-11-27，只读快照）— 邮件 / GitLab / GitHub / 其他
 
 ## `m4`（8）
 
@@ -935,6 +938,12 @@
 - `主机侧-B17-20261117.md` — 主机侧 B17 — 分诊盲区（2026-11-17）
 - `主机侧-B18-20261117.md` — 主机侧 B18：libcamera 闪光灯通路 + 闪光灯 NTC 热区（2026-11-17）
 
+## `align`（3）
+
+- `align-firmware-inventory-20261129.md` — 平板固件与引导链「对齐最新上游」事实清单（只读盘点，2026-11-29）
+- `align-kernel-inventory-20261129.md` — 2026-11-29 内核对齐最新上游 — 只读盘点（事实清单，不做决策）
+- `align-userland-inventory-20261129.md` — 用户态对齐最新上游 —— 只读盘点（2026-11-29）
+
 ## `bootloader`（3）
 
 - `bootloader-slotguid-brick-20261121.md` — 设备停在 BL 的真根因：`ValidateSlotGuids: BootableSlot _b does not have valid guids`（2026-11-21 晚）
@@ -959,6 +968,12 @@
 - `external-scan-20261112b.md` — 外部动向扫描 2026-11-12b（窗口：2026-11-12 16:35 CST → 2026-11-12 17:35 CST）
 - `external-scan-20261109.md` — 外部动向扫描 2026-11-09（窗口：2026-11-08 → 2026-11-09 14:30 CST）
 
+## `gmobile`（3）
+
+- `gmobile-075-elden-deploy-20261129.md` — gmobile 0.7.5 + elden 面板条目 上机（2026-11-29，父代理）
+- `gmobile-panel-entry-prep-20261128.md` — T33 素材 — 自建 gmobile `lenovo,elden` 显示面板条目（圆角/刘海避让）
+- `gmobile-t34-build-deploy-20261128.md` — T34 — 本机编 `libgmobile` 带 `lenovo,elden` 面板条目并验收（2026-11-28）
+
 ## `grub`（3）
 
 - `grub-rehash-20261115.md` — arm64 standalone GRUB：LoadFile2 填 buffer 后回读校验（grub-rehash 一发）
@@ -976,6 +991,12 @@
 - `kexec-target-boots-20261024.md` — kexec 目标其实**启动到了用户态**：冷/暖/kexec 这条轴的真正断点在 GIC ITS，不在显示 — 2026-10-24
 - `kexec-vk147-display-inherit-20261023.md` — kexec 到 vk147（Q11 / C12 复跑）+ display unbind 副作用 — 2026-10-23
 - `kexec-plan-20261021.md` — kexec（Q11）可执行实验方案 — 2026-10-21
+
+## `linux`（3）
+
+- `linux-latest-alignment-route-20261129.md` — 平板 Linux 逐层对齐最新上游 —— 路线（2026-11-29，父代理）
+- `linux-to-bl-vendor-reset-20261123.md` — Linux → BL 软路径：**一直可用**，此前的「只能物理键」结论被推翻（2026-11-23）
+- `linux-to-fastboot-20261121.md` — Linux → fastboot（BL）软路径：三条臂全灭，现役 vk192 只能物理键
 
 ## `m12`（3）
 
@@ -1108,11 +1129,6 @@
 - `g3-steam-screenshot-paths-20261029.md` — G3 Steam 判据②「截图」路径清单 + captive-portal 绕过草案（2026-10-29，纯主机）
 - `g3-steam-20261028.md` — G3 第一批：Steam 客户端起到登录界面（2026-10-28，持设备）
 
-## `gmobile`（2）
-
-- `gmobile-panel-entry-prep-20261128.md` — T33 素材 — 自建 gmobile `lenovo,elden` 显示面板条目（圆角/刘海避让）
-- `gmobile-t34-build-deploy-20261128.md` — T34 — 本机编 `libgmobile` 带 `lenovo,elden` 面板条目并验收（2026-11-28）
-
 ## `hw`（2）
 
 - `hw-capability-drivers-20261127.md` — 硬件能力集合 × 驱动面审计（lane A）— 2026-11-27
@@ -1137,11 +1153,6 @@
 
 - `lanes-consolidated-20261101.md` — 2026-11-01 四 lane 收口 + 设备现状（整理件）
 - `lanes-20261027-verified.md` — 三条 lane 收口：编排者独立复核（2026-10-27，模型 `custom-nexavlinks-com/deepseek-v4.1-flash`）
-
-## `linux`（2）
-
-- `linux-to-bl-vendor-reset-20261123.md` — Linux → BL 软路径：**一直可用**，此前的「只能物理键」结论被推翻（2026-11-23）
-- `linux-to-fastboot-20261121.md` — Linux → fastboot（BL）软路径：三条臂全灭，现役 vk192 只能物理键
 
 ## `local`（2）
 
@@ -1192,6 +1203,11 @@
 
 - `shutdown-console-spam-20261125.md` — 关机/重启末尾「一大串蓝色控制台输出」取证与归因（2026-11-25）
 - `shutdown-greetd-hang-plan-20261030.md` — 关机被 greetd.service 卡 90 s — 根因排序 + 修复方案 + 验证计划
+
+## `stevia`（2）
+
+- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
+- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
 
 ## `t14`（2）
 

@@ -1,0 +1,48 @@
+From 32d3f319196a39e4416cd184dfe89598fa5d16c3 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sun, 29 Nov 2026 13:54:53 +0800
+Subject: [PATCH] pos-input-surface: Don't submit "KEY_BACKSPACE" as text from
+ the keypad
+
+PosKeypad's backspace emits the key *name* "KEY_BACKSPACE" as a symbol
+(src/pos-keypad.c:109).  When an input method is active,
+on_keypad_symbol_pressed() forwards that symbol to
+pos_input_method_send_string(), so the literal string "KEY_BACKSPACE" is
+committed into the text field instead of deleting the character before
+the cursor.  The virtual-keyboard path (no active IM) is unaffected
+since there the symbol maps to a key code via the virtual keyboard's
+keymap.
+
+Route it through the shared submit path instead: that path already turns
+"KEY_BACKSPACE" into a key event (and honours word-wise deletion on long
+press), so the client deletes as usual.
+
+Closes: https://gitlab.gnome.org/World/Phosh/stevia/-/issues/127
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Assisted-by: pi coding agent (LLM)
+---
+ src/pos-input-surface.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/src/pos-input-surface.c b/src/pos-input-surface.c
+index 621c177..f01c7b9 100644
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -827,7 +827,13 @@ on_keypad_symbol_pressed (PosInputSurface *self, const char *symbol, PosKeypad *
+ 
+   if (pos_input_method_get_active (self->input_method)) {
+     pos_input_surface_submit_current_preedit (self);
+-    pos_input_method_send_string (self->input_method, symbol, TRUE);
++    /* "KEY_BACKSPACE" is a key name, not text: sending it as a string types
++     * the literal "KEY_BACKSPACE".  Let the common submit path turn it into
++     * a key event so the client deletes as usual. */
++    if (g_strcmp0 (symbol, "KEY_BACKSPACE") == 0)
++      pos_input_surface_submit_symbol (self, symbol);
++    else
++      pos_input_method_send_string (self->input_method, symbol, TRUE);
+   } else {
+     pos_vk_driver_key_down (self->keyboard_driver, symbol, POS_KEYCODE_MODIFIER_NONE);
+     pos_vk_driver_key_up (self->keyboard_driver, symbol);
+-- 
+2.53.0
+
