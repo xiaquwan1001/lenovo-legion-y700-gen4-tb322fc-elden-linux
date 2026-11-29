@@ -33,7 +33,7 @@ dst	kind	sha256	size	mode	repo_src
 /usr/local/bin/elden-hapticd	elf	aca55cb143fd0506991e8031fe059b8213f8fc7f5a3e08fa0eef34d645a47bf3	729312	755	-
 /usr/local/bin/elden-ime-focusd	elf	8bfab82e2d872cd51c2dfd0842142307a6f0a6ceed5b19dc6448d0aebc73dab4	73416	755	-
 /usr/local/bin/elden-ime-toggle	script	900b27b1564b4e7880e72961f2c00e96fe365e06a2391dc4e8f6b3d701909d12	1737	755	files/usr/local/bin/elden-ime-toggle
-/usr/local/bin/elden-keyboard-settings	script	eaa018e25cf4cff36eefbd79c53b8fcf76f1f381723b003e575e70bd6739eea5	10993	755	files/usr/local/bin/elden-keyboard-settings
+/usr/local/bin/elden-keyboard-settings	script	eb5b06fab3db7d2aea38c07f953d4a05ec8770972b43f9ed1c19c9824946f959	11060	755	files/usr/local/bin/elden-keyboard-settings
 /usr/local/bin/elden-pinyin-completer	script	d7392e918163692d034f9451ebff3504ae544a9a571ba6330112f5472e3c4cec	8938	755	files/usr/local/bin/elden-pinyin-completer
 /usr/local/bin/elden-swipe-back	script	4702d9691e2faa7f5396829609590e2e7c00068d5f6b700d55c8338c030c9524	1885	755	files/usr/local/bin/elden-swipe-back
 /usr/local/bin/elden-swipe-back-left	script	7729fb070e13d3f3c5da0303511983d52c2eceab21dad20a166d89d5a50b7819	327	755	files/usr/local/bin/elden-swipe-back-left

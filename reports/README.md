@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：832
+- 报告总数：846
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -20,12 +20,12 @@
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `android` | 16 | `android-compat-route-decision-20261128.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
-| `comm` | 12 | `comm-triage-20261127-b.md` |
+| `comm` | 13 | `comm-track-20261129b.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `phosh` | 12 | `phosh-059-alignment-feasibility-20261129.md` |
 | `ime` | 11 | `ime-single-stack-20261124.md` |
+| `mobian` | 11 | `mobian-lts-mr-prep-20261129.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
-| `mobian` | 10 | `mobian-phosh-upstream-20261125.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
 | `comms` | 9 | `comms-track-20261129-b.md` |
@@ -33,10 +33,12 @@
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
+| `limbus` | 8 | `limbus-appsealing-20261129.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
+| `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `device` | 6 | `device-window-20261121-night.md` |
 | `disk` | 6 | `disk-audit-20261126.md` |
@@ -51,8 +53,6 @@
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
 | `host` | 4 | `host-stability-20261023.md` |
-| `kernel` | 4 | `kernel-lts-replay-20261129.md` |
-| `limbus` | 4 | `limbus-appsealing-20261129.md` |
 | `out` | 4 | `out-android-purge-20261126.md` |
 | `phosh059` | 4 | `phosh059-deps-completion-20261129.md` |
 | `progress` | 4 | `progress-audit-20261118.md` |
@@ -96,6 +96,7 @@
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
 | `firmware` | 2 | `firmware-manifest-20261129.md` |
 | `g3` | 2 | `g3-steam-screenshot-paths-20261029.md` |
+| `gpu` | 2 | `gpu-truth-20261129.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
 | `iris` | 2 | `iris-backport-1222157-20261127.md` |
@@ -120,6 +121,7 @@
 | `BOUNDARY` | 1 | `BOUNDARY-2026-10-10-clean-base.md` |
 | `Q24` | 1 | `Q24-Q28-INDEX.md` |
 | `a` | 1 | `a-slot-h5-three-way-20261121.md` |
+| `a830` | 1 | `a830-upstream-diff-20261129.md` |
 | `adsp` | 1 | `adsp-pd-leak-static-analysis-20261129.md` |
 | `arch` | 1 | `arch-audit-20261127.md` |
 | `assets` | 1 | `assets-inventory-20261023.md` |
@@ -127,6 +129,7 @@
 | `b1` | 1 | `b1-csiphy-recheck-20261113.md` |
 | `b2` | 1 | `b2-camss-0003-recheck-20261113.md` |
 | `backup` | 1 | `backup-triage-20261118.md` |
+| `battmgr` | 1 | `battmgr-v17-rebase-20261129.md` |
 | `beacon` | 1 | `beacon-recheck-20261110.md` |
 | `best` | 1 | `best-state-and-gap-20261122.md` |
 | `bigfile` | 1 | `bigfile-verdict-20261120.md` |
@@ -166,7 +169,6 @@
 | `g0` | 1 | `g0-fstype-zero-write-20261025.md` |
 | `g1` | 1 | `g1-23-windows-20261026.md` |
 | `gesture` | 1 | `gesture-animation-feasibility-20261128.md` |
-| `gpu` | 1 | `gpu-minfreq-ab-20261125.md` |
 | `greetd` | 1 | `greetd-stop-verify-20261031.md` |
 | `hexagonrpc` | 1 | `hexagonrpc-upstream-registry-write-20261127.md` |
 | `hide` | 1 | `hide-android-partitions-20261119.md` |
@@ -175,6 +177,7 @@
 | `init` | 1 | `init-systemd-vs-openrc-20261011.md` |
 | `joonhoe` | 1 | `joonhoe-kim-contact-20261019.md` |
 | `kaanapali` | 1 | `kaanapali-tnoc-periphid-20261127.md` |
+| `kbuild` | 1 | `kbuild-dtbinst-race-20261129.md` |
 | `lane` | 1 | `lane-reboot2-audit-20261014.md` |
 | `libc` | 1 | `libc-musl-vs-glibc-20261011.md` |
 | `ltbox` | 1 | `ltbox-evaluation-20261118.md` |
@@ -217,6 +220,7 @@
 | `t44` | 1 | `t44-ubuntu-build-scoping-20261128.md` |
 | `t47` | 1 | `t47-sysroot-lock-gate-20261129.md` |
 | `t5` | 1 | `t5-q24-dataset-20261020.md` |
+| `t66` | 1 | `t66-desktop-059-device-20261129.md` |
 | `t8` | 1 | `t8-elden-wake-check-20261127.md` |
 | `task` | 1 | `task-inventory-20261107.md` |
 | `tf` | 1 | `tf-g16-retest-20261026.md` |
@@ -577,8 +581,9 @@
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
 
-## `comm`（12）
+## `comm`（13）
 
+- `comm-track-20261129b.md` — D10 通信跟踪 · 2026-11-29 第三轮（lane C，只读）
 - `comm-triage-20261127-b.md` — 通信复扫 D10-b（窗口 `2026-11-27T01:10Z` → `2026-11-27T03:29Z`）— 只读
 - `comm-triage-20261127-c.md` — 通信跟踪 D10-c（窗口 `2026-11-27T03:29Z` → `2026-11-27T04:07Z`）— 只读
 - `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
@@ -636,6 +641,20 @@
 - `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
 - `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
 
+## `mobian`（11）
+
+- `mobian-lts-mr-prep-20261129.md` — Mobian 上游 MR 备料（LTS 7.2.15 内核 deb + `mobian-sm8750-7.2` 分支候选）— 2026-11-29
+- `mobian-phosh-upstream-20261125.md` — Mobian/phosh 上游化进度 + 通信增量复扫（D10）— 2026-11-25
+- `mobian-nextpr-prep-20261124.md` — Mobian 下一个可交付件备料（不投、不推）— 2026-11-24
+- `mobian-firstmr-20261123.md` — Mobian 第一件 MR 备料完成 —— droid-juicer `configs/lenovo,elden.toml` 成品化（2026-11-23）
+- `mobian-upstream-audit-b-20261123.md` — Mobian 侧上游化方向审计（B lane，只读）— 2026-11-23
+- `mobian-mr-plan-20261122.md` — Mobian 第一件可提交物 —— 可执行 MR 方案（droid-juicer + mobian-recipes）2026-11-22
+- `mobian-upstream-firstpr-20261121.md` — Mobian 上游化第一件可交付 + 6.18 LTS 可落性静态评估 — 2026-11-21
+- `mobian-daily-baseline-20261107.md` — Mobian(Debian sid) 日用用户态基线补齐 — 2026-11-07
+- `mobian-daily-pkgs-20261107.md` — Debian sid + Phosh 日用必备包清单调研（2026-11-07）
+- `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
+- `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
+
 ## `sensors`（11）
 
 - `sensors-attach-flap-pdleak-20261129.md` — 传感器链 33 小时静默死亡：`elden-sensorspd` 每 190 s 杀一次 → DSP PD 泄漏 → ENOSPC（2026-11-29 父代理现场）
@@ -649,19 +668,6 @@
 - `sensors-ssc-restored-20261127.md` — ★ 传感器回来了：主线 Linux 上 SSC 三属性全 true + `ssccli` 出真值（2026-11-27 收口）
 - `sensors-692-backport-test-20261126.md` — 工单 S2 — fastrpc SENSORS_PD 回移试验核（传感器 #692 根因假设检验）· 2026-11-26
 - `sensors-hexagonrpcd-20261126.md` — 工单 S：`hexagonrpcd -s` 开机即硬崩的根因分析与落地路线（2026-11-26）
-
-## `mobian`（10）
-
-- `mobian-phosh-upstream-20261125.md` — Mobian/phosh 上游化进度 + 通信增量复扫（D10）— 2026-11-25
-- `mobian-nextpr-prep-20261124.md` — Mobian 下一个可交付件备料（不投、不推）— 2026-11-24
-- `mobian-firstmr-20261123.md` — Mobian 第一件 MR 备料完成 —— droid-juicer `configs/lenovo,elden.toml` 成品化（2026-11-23）
-- `mobian-upstream-audit-b-20261123.md` — Mobian 侧上游化方向审计（B lane，只读）— 2026-11-23
-- `mobian-mr-plan-20261122.md` — Mobian 第一件可提交物 —— 可执行 MR 方案（droid-juicer + mobian-recipes）2026-11-22
-- `mobian-upstream-firstpr-20261121.md` — Mobian 上游化第一件可交付 + 6.18 LTS 可落性静态评估 — 2026-11-21
-- `mobian-daily-baseline-20261107.md` — Mobian(Debian sid) 日用用户态基线补齐 — 2026-11-07
-- `mobian-daily-pkgs-20261107.md` — Debian sid + Phosh 日用必备包清单调研（2026-11-07）
-- `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
-- `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
 
 ## `b5`（9）
 
@@ -747,6 +753,17 @@
 - `userland-dark-brightness-verify-20261011.md` — 桌面用户态收口：深色/主题（G1-26/27）与亮度滑块（G1-28）—— 上机复核（2026-10-11）
 - `userland-display-scale-refresh-20261011.md` — 用户态显示修正：刷新率固定 165 Hz + 非整数缩放显示 100%（2026-10-11）
 
+## `limbus`（8）
+
+- `limbus-appsealing-20261129.md` — Limbus Company（安卓版）在 droidloom 下启动即被 AppSealing 杀掉 —— 定因与通路（2026-11-29）
+- `limbus-hkr-fields-20261129.md` — Limbus AppSealing 取证字段考古 + 宿主 bind-mount 分类（2026-11-29，G lane 只读）
+- `limbus-logo-exit-20261129.md` — Limbus Company（安卓）「看到 logo 动画后退出」—— 精确时间线、分层证据与假说裁决（2026-11-29，lane M）
+- `limbus-mounts-experiment-20261129.md` — Limbus mounts 假说判决实验（2026-11-29，lane I2 重派版）
+- `limbus-prop-experiment-20261129.md` — limbus prop 伪装实验（2026-11-29 12:3x–12:5xCST）：6 个键全部生效，但引入 PM 解析副作用
+- `limbus-selinux-enforcing-20261129.md` — Limbus 线下一步：SELinux enforcing 单变量 —— 结论 = 本栈上不可行，无宿主侧开关（2026-11-29）
+- `limbus-syscall-20261129.md` — Limbus AppSealing 判据「系统调用层」取证（内核 kprobe 观测，2026-11-29，设备 lane H）
+- `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
+
 ## `m4`（8）
 
 - `m4-camss-v2-20261031.md` — M4 camss v2（v2 0/2）— 撕 2/3、按 Loic 形状重构 3/3（存量修复，不含 SM8750 enable）
@@ -789,6 +806,16 @@
 - `camera-linux-vk127-20261018.md` — Linux 侧相机在 7.3 vk127 上出流成功 + 冷起无桌面（greetd 崩）修复（2026-10-18）
 - `camera-ae-helper-20261017.md` — 相机 AE 上游正解落地：libcamera sensor helper（s5kjns / gc08a8）
 - `camera-vk127-20261017.md` — 相机在 vk127（M1-7.3 重放线）上跑通 + 容器侧 camera provider 缺口
+
+## `kernel`（7）
+
+- `kernel-736-boot-verify-20261129.md` — 7.3.6 日常基线 · 零写盘上机验证（T68 收尾，2026-11-29）
+- `kernel-736-dev-baseline-20261129.md` — kernel-736-dev-baseline-20261129 — 在机开发基线跟上 latest stable 7.3.6
+- `kernel-lts-replay-20261129.md` — 内核 LTS 基线重放（R1.2，7.2.15）— 2026-11-29
+- `kernel-replay-assets-20261129.md` — 内核可重放资产重建（R1.0，P1 lane）— 2026-11-29
+- `kernel-upstream-delta-20261129.md` — 最新上游内核源码增量调研（对齐我们的工作面）— 2026-11-29
+- `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
+- `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
 
 ## `waydroid`（7）
 
@@ -900,20 +927,6 @@
 - `host-file-corruption-20261020.md` — 宿主机构建环境「静默文件损坏」取证（2026-10-19/20）
 - `host-mem-stress-bios-round2-20261020.md` — 新 BIOS 轮（调内存稳定性）压测结论：**未修好**，且拿到 DRAM 级硬证据
 - `host-memory-bitflip-rootcause-20261020.md` — 宿主「静默文件损坏」真因 = 内存页缓存位翻转（非磁盘）
-
-## `kernel`（4）
-
-- `kernel-lts-replay-20261129.md` — 内核 LTS 基线重放（R1.2，7.2.15）— 2026-11-29
-- `kernel-replay-assets-20261129.md` — 内核可重放资产重建（R1.0，P1 lane）— 2026-11-29
-- `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
-- `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
-
-## `limbus`（4）
-
-- `limbus-appsealing-20261129.md` — Limbus Company（安卓版）在 droidloom 下启动即被 AppSealing 杀掉 —— 定因与通路（2026-11-29）
-- `limbus-logo-exit-20261129.md` — Limbus Company（安卓）「看到 logo 动画后退出」—— 精确时间线、分层证据与假说裁决（2026-11-29，lane M）
-- `limbus-prop-experiment-20261129.md` — limbus prop 伪装实验（2026-11-29 12:3x–12:5xCST）：6 个键全部生效，但引入 PM 解析副作用
-- `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
 
 ## `out`（4）
 
@@ -1166,6 +1179,11 @@
 - `g3-steam-screenshot-paths-20261029.md` — G3 Steam 判据②「截图」路径清单 + captive-portal 绕过草案（2026-10-29，纯主机）
 - `g3-steam-20261028.md` — G3 第一批：Steam 客户端起到登录界面（2026-10-28，持设备）
 
+## `gpu`（2）
+
+- `gpu-truth-20261129.md` — GPU 真值取证：sm8750 elden 在机（7.3.1 vk189 / a830 catalog）B1/B3/B4/B5/B6/B7 读数
+- `gpu-minfreq-ab-20261125.md` — GPU `min_freq` 525 → 160 MHz 的 A/B：**无收益**（2026-11-25 21:05，设备窗）
+
 ## `hw`（2）
 
 - `hw-capability-drivers-20261127.md` — 硬件能力集合 × 驱动面审计（lane A）— 2026-11-27
@@ -1283,6 +1301,10 @@
 
 - `a-slot-h5-three-way-20261121.md` — 安卓 a 槽：H5 三发对照（2026-11-21 下午，上机，全部失败且现象一致）
 
+## `a830`（1）
+
+- `a830-upstream-diff-20261129.md` — Adreno 830 / sm8750 GPU：本地补丁 vs 上游 mainline 对表去重（lane J，只读分析）
+
 ## `adsp`（1）
 
 - `adsp-pd-leak-static-analysis-20261129.md` — ADSP PD 泄漏：AP 侧 attach/release 是对称的，那槽位是怎么被占满的？（2026-11-29 静态分析）
@@ -1310,6 +1332,10 @@
 ## `backup`（1）
 
 - `backup-triage-20261118.md` — backup-triage-20261118 — backup/ 整理归类、去重、精简合并（dry-run，未删任何东西）
+
+## `battmgr`（1）
+
+- `battmgr-v17-rebase-20261129.md` — battmgr M2-A2 rebase 到 v7.4-rc4（v3 重生成）—— 2026-11-29
 
 ## `beacon`（1）
 
@@ -1467,10 +1493,6 @@
 
 - `gesture-animation-feasibility-20261128.md` — Research: phoc/phosh 线「边缘返回手势动画」可行性（D13 后续，2026-11-28）
 
-## `gpu`（1）
-
-- `gpu-minfreq-ab-20261125.md` — GPU `min_freq` 525 → 160 MHz 的 A/B：**无收益**（2026-11-25 21:05，设备窗）
-
 ## `greetd`（1）
 
 - `greetd-stop-verify-20261031.md` — greetd 关机卡死修复现状核对（2026-10-31）
@@ -1502,6 +1524,10 @@
 ## `kaanapali`（1）
 
 - `kaanapali-tnoc-periphid-20261127.md` — kaanapali（SM8850）TNOC periphid —— 缺口真、上游已覆盖 ⇒ **停手，不发系列** — 2026-11-27
+
+## `kbuild`（1）
+
+- `kbuild-dtbinst-race-20261129.md` — `Makefile.dtbinst` 高并行 mkdir 竞态 — 根因、复现与上游 patch 候选（2026-11-29）
 
 ## `lane`（1）
 
@@ -1670,6 +1696,10 @@
 ## `t5`（1）
 
 - `t5-q24-dataset-20261020.md` — T5 / Q24 —— 给 Taniya Das 的三件套数据集（2026-10-20 采集，已投递）
+
+## `t66`（1）
+
+- `t66-desktop-059-device-20261129.md` — T66 桌面栈 0.59 整批上机（lane A，2026-11-29 15:1x–15:5x）—— 全部判据达成
 
 ## `t8`（1）
 

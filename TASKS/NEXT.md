@@ -176,3 +176,10 @@
 - TF 卡（G1-6/Q10）已收口出列；**Q28 补采样与 Q32 已于 2026-10-24 收口**，其余「需要 POR」项全部关闭 ⇒ 现无待取 POR 样本；判据备查 → 归档。
 ---
 
+
+## 4.9 2026-11-29 第二批产出指针（供孤儿门与后续会话检索）
+
+- 桌面与内核：`reports/t66-desktop-059-device-20261129.md`（桌面栈 0.59 整批上机的逐步命令、判据与单件回滚矩阵）、`reports/kernel-736-dev-baseline-20261129.md`（7.3.6 日常基线重放出件与 `.ko` 1505 对照）、`reports/kernel-736-boot-verify-20261129.md`（零写盘 `fastboot boot` 上机判据与回退 vk189 证据）。
+- Limbus 取证面：`reports/limbus-hkr-fields-20261129.md`（`.hkr` 23 键字段面与 172 条 bind 分类）、`reports/limbus-syscall-20261129.md`（kprobe 抓到判定线程与 `/proc/self/mounts` 读取）。
+- Limbus 结论面：`reports/limbus-mounts-experiment-20261129.md`（zygote `unshare(CLONE_NEWNS)` 使宿主侧 bind 判决不可行）、`reports/limbus-selinux-enforcing-20261129.md`（SELinux enforcing 在本栈不可达的三层判据）。
+- 通信：`reports/comm-track-20261129b.md`（D10 窗口内人类新信 0、GitLab 增量与我方需回应清单）。

@@ -50,7 +50,10 @@
 #   全账 = reports/warn-remediation-20261125.md
 # 影响面与处理记录：reports/disk-cleanup-20261119-validation-impact.md
 #
+# ★2026-11-29：`736-replay` 行 = 日常基线 7.3.6 重放件（T68）。其源树在 `build/replay-20261129/pristine-7.3.6`
+#   （非 `linux/` 约定路径，vk-identity 的扫描源看不到该 sha）⇒ 登记为「暂不可核」。
 build	image	src_sha
+736-replay	boot-elden-736-replay.img	563bea0f74a5
 dtbo1	boot-elden-dtbo1.img	24223e44ad80-dirty
 dtbo2	boot-elden-dtbo2.img	24223e44ad80-dirty
 dtbo3	boot-elden-dtbo3.img	24223e44ad80-dirty
