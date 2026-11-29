@@ -36,8 +36,8 @@ echo "## phosh-gesture-metrics $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
 # --- 0) 版本与运行形态 ------------------------------------------------------
 if have dpkg; then
-  emit PHOC_VERSION "$(dpkg -l phoc 2>/dev/null | awk '/^ii/{print $3}')" "0.46.0-1（设备在版，device-probe.log 2026-11-27）"
-  emit PHOSH_VERSION "$(dpkg -l phosh 2>/dev/null | awk '/^ii/{print $3}')" "0.46.0-3+deb13u1"
+  emit PHOC_VERSION "$(dpkg-query -W -f='${Version}' phoc 2>/dev/null)" "0.46.0-1（设备在版，device-probe.log 2026-11-27）"
+  emit PHOSH_VERSION "$(dpkg-query -W -f='${Version}' phosh 2>/dev/null)" "0.46.0-3+deb13u1"
   emit WLROOTS_VERSION "$(dpkg -l 'libwlroots-0.18' 2>/dev/null | awk '/^ii/{print $3}')" "0.18.2-3"
 fi
 
@@ -52,10 +52,15 @@ if [ -n "$MODE_FILE" ]; then
   emit PANEL_MODE "$MODE" "1904x3040（U1 几何真值）"
   W="$(echo "$MODE" | sed 's/^\([0-9]*\)x.*/\1/')"
   H="$(echo "$MODE" | sed 's/^[0-9]*x\([0-9]*\).*/\1/')"
-  RR="$(echo "$MODE" | sed 's/^[0-9]*x[0-9]* \([0-9]*\).*/\1/')"
+  # 刷新率：modes 文件只有分辨率；优先 wlr-randr 的 `… , 60.000000 Hz (current…)`，其次 mode 串里的 @60，最后诚实 UNKNOWN
+  RR=""
+  if have wlr-randr; then
+    RR="$(wlr-randr 2>/dev/null | awk '/current/{for(i=1;i<=NF;i++) if($i=="Hz"){print $(i-1); exit}}')"
+  fi
+  [ -n "$RR" ] || RR="$(echo "$MODE" | sed -n 's/.*@\([0-9.]*\).*/\1/p')"
   emit PANEL_WIDTH_PX "${W:-?}" "1904"
   emit PANEL_HEIGHT_PX "${H:-?}" "3040"
-  emit PANEL_REFRESH_HZ "${RR:-?}" "60（面板块度未知项之一，U4-R4）"
+  emit PANEL_REFRESH_HZ "${RR:-UNKNOWN}" "60（面板刷新率，U4-R4）"
   emit PANEL_MODE_FILE "$MODE_FILE" "card0-DSI-1"
 else
   emit PANEL_MODE "UNKNOWN" "1904x3040@60"
