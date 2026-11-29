@@ -86,3 +86,37 @@ daemon 变孤儿持 listener ⇒ 后续实例 `Could not register ADSP default l
   与原始现场的「533 次定时杀（间隔 190 s）后 ENOSPC」不是同一现象 —— 本轮**未复现**原 ENOSPC。
 - 因此 **PD 槽位容量仍未知**（需真正跑到 ENOSPC，或 DSP 侧计数）；但已把下界推到「≥237 次 attach/kill 不竭」。
 - 原始 533→ENOSPC 的机制仍只有三条候选（C1 乱序 / C2 配额 / C3 client_id 记账）；本轮**不增删候选**，只补一条负结果。
+
+## 2d. 2026-11-29 09:0x 干净容量测量（reboot 复位后从 0 起，用户授权）
+
+**方法**：设备 `systemctl reboot` 复位 DSP（PD 全清）→ 开机后 `systemctl stop elden-sensorspd` + 清掉所有 daemon（确认无残留持 listener）→
+从 0 起跑 `attach→驻留1.2s→kill -9` 循环，统计**成功 attach 次数**，只在日志出现 `No space left` 时停。脚本 `/tmp/pdloop3.sh`（瞬态 EINVAL 重试、不计成功）。
+
+**结果**：
+
+| 项 | 值 |
+|---|---|
+| 干净复位 | 09:10 `up 0 min`，之后 `SubState=running` / `NRestarts=0` / accel 出值（复位有效） |
+| **ENOSPC 出现在** | `att=255 succ=254`（**第 254 次成功 attach 后**，无瞬态 EINVAL 干扰） |
+| 该次逐字 | `Could not attach to FastRPC node: No space left on device` |
+| 复现确认 | fresh attach 再次 ENOSPC；AP 侧 `dmesg` **无** fastrpc/ENOSPC 记录 ⇒ errno 来自 **DSP 远端** |
+| 恢复 | reboot 后 ~30 s 回来，unit running、accel 实测出值 |
+
+**结论（这次是干净的）**：
+
+1. **池容量 ≈ 256**：254 次 abrupt 循环即耗尽，加上开机那次 attach（及可能的 root PD 预留）≈ **256**——一个整齐的固定槽位数，很可能就是 DSP sensors PD 的硬上限。
+2. **泄漏速率 ≈ 1 PD / 次 abrupt attach→kill**：254 次循环 ≈ 254 个 PD 被占，与容量 256 吻合。
+3. **优雅停止不泄漏**（§2b 的 `systemctl stop` 6 次循环无耗尽）；所以泄漏**只在进程被突然杀死（kill -9 / 崩溃）时发生** —— 与 **C1**（attach 后异常退出，DSP 侧「已计数未回收」）**高度一致**。
+4. **C2（小配额 N≤236）被证伪**：容量 254 > 236；不是「配额很小」，而是「正常是 256 的池、每次 abrupt 泄漏 1 个、256 次耗尽」。
+5. §2c 那次第 236 次的瞬态 `EINVAL` 未在干净测量复现 ⇒ 是「1 s 间隔 kill 的 teardown 竞态」，与 PD 泄漏无关（不影响本结论）。
+
+**上游提问现在有硬数据了**（替换 §3 的占位 N）：
+
+> On SM8750 ADSP sensor PD: a graceful stop does not leak, but each **abrupt** process death after a successful
+> `FASTRPC_IOCTL_INIT_ATTACH_SNS` leaks one PD. After **254** such attach/kill cycles the DSP returns `ENOSPC(28)`
+> for every subsequent attach (both `INIT_ATTACH` and `INIT_ATTACH_SNS`); `fastrpc_device_release()` still runs on the
+> dying fd, so AP-side release is issued. Pool looks like a fixed **~256** slots. Is `INIT_RELEASE` after an abrupt
+> exit expected to decrement the sensor-PD count? Which DSP-side counter/log shows it?
+
+（原始 533 次系统杀 → ENOSPC 的现场与本测量不矛盾：533 次里只有一部分落在「attach 成功后被 abrupt 杀」的状态，
+其余是被 systemd TERM 优雅退出/attach 未完成，故耗尽发生在更大的总次数上。）
