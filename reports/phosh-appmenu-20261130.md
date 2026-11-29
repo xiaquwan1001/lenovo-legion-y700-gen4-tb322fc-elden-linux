@@ -146,3 +146,11 @@ appmenu `0001`、appmenu `0002`（全部干净，offsets 见 ninja 日志）→ 
 
 **未做（诚实）**：点「是(Y)」真正删除（会真删用户软件，留待用户需要时按一次；判据 = `dpkg -l <pkg>` 变 `rc` + 图标消失）；
 gnome-software 存在时的那条原路径未回归（本镜像没装 gnome-software，回归需要临时装它，收益低）。
+
+### 8.3 编期副作用（诚实记录）
+
+- 交叉编要求 `out/sysroot-sid-arm64` 下 **56 个 `.pc`** 从 `prefix=/usr` 改成 sysroot 绝对路径（首轮 ninja 就是因
+  `-I/usr/include/glib-2.0` 找不到 `glibconfig.h` 失败的）；原件备份 `out/phosh-appmenu-20261130/pc-originals-before-prefix-fix.tar.gz`，
+  与既有 233 个 `.pc` 同口径，共享 trixie sysroot 与 `sysroot.lock` 未动（`35-sysroot-lock` 门 PASS）。
+- `/usr/libexec/phosh` 仍是**文件级替换**（包 `phosh` 已 `apt-mark hold`，未做 `dpkg-divert`）；下次若要重装 deb，
+  记得再用同一套补丁重编，否则 appmenu 两项会静默消失（回滚件在 `/root/phosh-backup-20261130/`）。
