@@ -76,7 +76,7 @@
 | **T44** | droidloom 用户态「直接 Ubuntu 编译」立项 | 🟡 52 余三件已重编上机；余 = 真手指/输入实测 | `TASKS/next/T44.md` |
 | **T49** | 宿主 OSK 数字键盘没有「切回 9 键」入口 | 🟡 补丁已编已装；生效需下一次会话/OSK 重启 | `TASKS/next/T49.md` |
 | **T51** | 自建原生 apk 包管理器（工具链已落地） | 🟡 工具链已落地；余 = 用户目视 + 真装/真卸一次 | `TASKS/next/T51.md` |
-| **T41** | Debian GitLab 账号 / Mobian 上游化通道（外部审批阻塞） | ⏸ 外部审批（GitLab 账号用户申请中） | `TASKS/next/T41.md` |
+| **T41** | Mobian 上游化通道 | 🟡 账号已批；qcom-linux issue #61 已开（等分支名/payload 形态），MR 未开 | `TASKS/next/T41.md` |
 | **T28** | phosh：输入法弹窗「键盘意图」上游化 | 🟡 决策已定（开写 P2）；待协议层结论后启动 | `TASKS/next/T28.md` |
 | **T29** | phosh 手势交互/视觉打磨 + 上游化（U1–U6 已起草，逐件待裁） | 🟡 六件已起草；余 = 设备窗一次精确定位拖拽 | `TASKS/next/T29.md` |
 | **T35** | D13 吞事件 + 返回动画走上游 | ⏸ 等 phoc #125 维护者回复（MR 已转 Draft） | `TASKS/next/T35.md` |

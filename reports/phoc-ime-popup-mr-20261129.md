@@ -80,3 +80,68 @@ meson setup _b --cross-file ../../build/sync-phoc-20261129/_cross-aarch64-phoc-l
 ninja -C _b src/phoc   # rc=0
 file _b/src/phoc && readelf -d _b/src/phoc | grep NEEDED
 ```
+
+## 2026-11-29 深夜 screencopy 修复（结论：无缺陷，假相关证伪）
+
+### ① 父代理的「3/3 失败 + 换 wrapper 就好」如何被证伪
+
+设备在 `greetd` 会话闲置约 15 min 后，phoc 会把 DSI-1 置 off（`wlr-randr`:
+`Enabled: no`，电源/空闲策略），此时任何构建的 phoc 上 grim 都报
+`failed to copy output DSI-1`（screencopy 拿不到已禁用输出的 frame）。
+当晚的实验序列是「新 bundle 3 连败 → 换回在役 wrapper + `systemctl restart
+greetd` → grim 立即成功」——重启会话顺带把 output 重新拉起（Enabled: yes），
+grim 自然恢复。失败与 patch 完全不相关，是**关屏态 + 换 wrapper 顺带点屏**
+的假相关。
+
+### ② 本轮实测读数（四条，均 ssh root@192.168.7.1）
+
+1. **在役 phoc059，关屏态**（`Enabled: no`）：grim → `failed to copy output
+   DSI-1`（复现，/tmp/base1 失败）——「在役件也会失败」直接否定「新件缺陷」。
+2. **在役 phoc059，点亮后**（`wlr-randr --output DSI-1 --on`）：grim =
+   **102 546 B** ✓。
+3. **0001+0002 full bundle**（wrapper → `/usr/local/lib/phoc-ime-20261129`，
+   `/proc/pid/exe` 确认真身）：重启后 `Enabled: yes`，grim 连续 2 次（间隔
+   >10 s）= **102 917 / 147 596 B** ✓。
+4. 父代理独立复核：**147 407 / 143 457 B** ✓（其采纳更正）。
+
+### ③ 结论与验收（T0/T1/T7/T8）
+
+- **结论：0001/0002 无 screencopy 缺陷，未改任何补丁文件**（故 `--fuzz=0`
+  状态不变：2/2 CLEAN，对 pristine `4931414`）。二分（only-0001 分支）按父
+  裁决 A 省略——「谁弄坏的」已被证伪为「没人弄坏」。
+- **T0**（阴性对照，wrapper → phoc059，`WAYLAND_DEBUG=1 grim` 抓 registry）：
+  global 含 `zwp_input_method_manager_v2`/`zwp_text_input_manager_v3`，
+  **无** popup 相关 interface ✓；screencopy 同场正常（140 323 B）。
+- **T1**（wrapper → 新 bundle）：registry `zwp_input_method_manager_v2` 在位；
+  popup surface 为 IM 工厂对象（非 global），二进制证据
+  `strings phoc | grep -c zwp_input_popup_surface_v2` = 9 ✓。
+- **T7**：无 IM 客户端场景下 journal（greetd unit）warn/error/crash 计数 = 0，
+  `pgrep -c phoc` = 1 ✓。
+- **T8**（新增用例，见 TESTPLAN.md）：`Enabled: yes` 前置下 grim 3 连拍 =
+  **104 469 / 104 182 / 102 031 B**（间隔 ≥10 s）；`foot
+  --working-directory=/tmp` 聚焦后第 4 张 = **96 769 B**（md5 与无窗口帧不同）
+  ✓ —— 4/4 >60 KB。
+- **cell**：`droidloomctl status` = `Android is ready`（新 bundle 在役下复验）✓。
+
+### 在役形态与回滚
+
+在役形态 = **bundle + wrapper**：`/usr/bin/phoc`（wrapper，sha
+`d5d86efe…`）→ `exec env LD_LIBRARY_PATH=/usr/local/lib/phoc-ime-20261129 …
+/usr/local/lib/phoc-ime-20261129/phoc`。备份（本轮新增）：
+`/root/phoc-backup-20261129-2/{phoc.wrapper, phoc-ime-20261129/}`。回滚三行：
+
+```sh
+cp -a /root/phoc-backup-20261129-2/phoc.wrapper /usr/bin/phoc
+systemctl restart greetd
+sha256sum /usr/bin/phoc   # 应为 4fe305a74114921fd75061496b88ac00e681392f68ab33cf6184fb9a1a708b9b
+```
+
+（原 wrapper sha `4fe305a7…` 指向在役 phoc059 bundle；phoc059 与
+phoc-ime-20261129 两个 bundle 目录均原样保留。）
+
+### 纪律注
+
+- **禁止**用 `wlr-randr --output DSI-1 --off` 复现关屏：实测会令 phoc 退出、
+  greetd 重启（`failed to create display`），破坏面比 grim 失败更大。关屏态
+  只能等自然 idle。
+- 验收 grim 前必须先查 `wlr-randr | grep Enabled`（= yes），否则读数无效。
