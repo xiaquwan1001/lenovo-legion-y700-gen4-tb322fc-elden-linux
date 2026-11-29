@@ -43,7 +43,20 @@ ssh elden-root 'cat /usr/share/droidloom/package.json'   # release 字段 = 对�
 # 3) 只有「宿主件 release == runtime release」才允许上机
 ```
 
-## 4. 残留与下一步
+## 4. 缺口不是「没有件」，而是「要动 Android 系统镜像」
+
+上游 release 资产**齐全**（2026-11-29 现查 `gh release view -R denialwm/droidloom`，已下载留档到 `~/elden-cache/out/droidloom-54-pkgs/`）：
+
+| 包 | 大小 | sha256 | 内容（实测 tar -tf） | 备注 |
+|---|---|---|---|---|
+| `droidloom-runtime-0.1.0-54-aarch64.pkg.tar.zst` | 11,259,312 | `de387aaf…66c651` | `usr/bin/*` 9 个宿主件 + `usr/share/droidloom/package.json`（`release: 54`） | 宿主件我们有自己的**带补丁 54 编件**，可用它不用包内件 |
+| `droidloom-image-0.1.0-54-aarch64.pkg.tar.zst` | 67,582,604 | `a012ed42…79043f` | `usr/lib/droidloom/{images,runtime}/`（解包 1.2 G） | **协议对端就在这里的 `runtime/framework`（services.jar + oat）** |
+
+设备侧现状对照：`/usr/lib/droidloom/runtime` 119 M（= 52/51 代）、`images/` 2.4 G（`system.img` 959 M / `vendor.raw.img` 1 G / `product.img` 232 M / `system_ext.img` 258 M，`vendor.raw.img` mtime 11-27 = 本地生成的可写层）。
+
+⇒ **上 54 = 换 Android 系统镜像**，牵动 `images/*.img`（含可写 vendor 层），必须先把「用户 Android 数据在哪、怎么备份」定清楚（`storage/` 只有 1.1 M，应用数据大概率在 `vendor.raw.img` 或 cell 的 userdata 分区）。这已超出「换宿主件」的风险档，本轮不做，交用户窗口拍板。
+
+## 5. 残留与下一步
 
 1. **T59 卡在「缺 54 的 runtime 包」**：需要上游 release 54 的 runtime tar（或整包），否则 54 宿主件只能备着。
 2. `PITFALLS #768` 的同源元数据问题仍在：`/usr/share/droidloom/package.json` 记 `release: 51` 而设备跑 52 件（本轮回滚后仍如此）——用它当「对端代次」判据时要意识到它本身就是过期的。

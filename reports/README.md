@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：821
+- 报告总数：822
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -102,6 +102,7 @@
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
 | `osk` | 2 | `osk-t49-keypad-menu-20261129.md` |
 | `phoc` | 2 | `phoc-u3u4-device-window-20261129.md` |
+| `phosh059` | 2 | `phosh059-gsd49-feasibility-20261129.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `repo` | 2 | `repo-slim-candidates-20261125.md` |
@@ -198,7 +199,6 @@
 | `patch` | 1 | `patch-delivery-audit-20261107.md` |
 | `patches` | 1 | `patches-uefi-grading-20261106.md` |
 | `pcie` | 1 | `pcie-l2-static-20261020.md` |
-| `phosh059` | 1 | `phosh059-podman-feasibility-20261129.md` |
 | `pmic` | 1 | `pmic-pon-reset-reason-20261127.md` |
 | `power` | 1 | `power-on-demand-20261125.md` |
 | `project` | 1 | `project-audit-20261111.md` |
@@ -1186,6 +1186,11 @@
 - `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
 - `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
+## `phosh059`（2）
+
+- `phosh059-gsd49-feasibility-20261129.md` — phosh 0.59 硬前置 gsd ≥49 能否在 trixie 运行库上自建（交叉编）—— P4 可行性 lane（2026-11-29）
+- `phosh059-podman-feasibility-20261129.md` — phosh 0.59 全对齐真实可行性 —— rootless podman (sid/forky arm64) 实测
+
 ## `pstore`（2）
 
 - `pstore-ram-initrd-guard-20261116.md` — pstore/ram 拒绝与 initrd 重叠的 zone —— 落地与门禁（2026-11-16）
@@ -1583,10 +1588,6 @@
 ## `pcie`（1）
 
 - `pcie-l2-static-20261020.md` — T9 阻塞项静态分析：qcom-pcie L2 进入超时（主机侧只读，未上机）
-
-## `phosh059`（1）
-
-- `phosh059-podman-feasibility-20261129.md` — phosh 0.59 全对齐真实可行性 —— rootless podman (sid/forky arm64) 实测
 
 ## `pmic`（1）
 
