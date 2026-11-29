@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：792
+- 报告总数：793
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -212,6 +212,7 @@
 | `ssot` | 1 | `ssot-merge-20261105-round2.md` |
 | `sysroot` | 1 | `sysroot-t47-zeroroot-20261128.md` |
 | `t44` | 1 | `t44-ubuntu-build-scoping-20261128.md` |
+| `t47` | 1 | `t47-sysroot-lock-gate-20261129.md` |
 | `t5` | 1 | `t5-q24-dataset-20261020.md` |
 | `t8` | 1 | `t8-elden-wake-check-20261127.md` |
 | `task` | 1 | `task-inventory-20261107.md` |
@@ -1610,6 +1611,10 @@
 ## `t44`（1）
 
 - `t44-ubuntu-build-scoping-20261128.md` — T44 · droidloom 用户态「直接 Ubuntu/Debian 编译」立项评估（2026-11-28）
+
+## `t47`（1）
+
+- `t47-sysroot-lock-gate-20261129.md` — T47 收尾：sysroot lock 一致门接入 check-doctor（§35）+ arch:all 漏锁真 bug 修复
 
 ## `t5`（1）
 

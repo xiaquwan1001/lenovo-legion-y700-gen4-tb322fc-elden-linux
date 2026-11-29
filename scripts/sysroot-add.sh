@@ -149,11 +149,14 @@ write_lock() {
 	local tmp; tmp=$(mktemp)
 	{
 		echo "# trixie arm64 sysroot 版本锁（T47；由 scripts/sysroot-add.sh 生成，勿手改）"
-		echo "# 格式：<pkg>=<version>   —— 与 <SYSROOT>/debs/<pkg>_<version>_arm64.deb 一一对应（生成路径不写死，避免跨机器噪声）"
-		(cd "$SYSROOT/debs" && for f in *_arm64.deb; do
+		echo "# 格式：<pkg>=<version>   —— 与 <SYSROOT>/debs/<pkg>_<version>_<arm64|all>.deb 一一对应（生成路径不写死，避免跨机器噪声）"
+		# 2026-11-29 修（lane C §35 门抓到的真 bug）：原只 glob *_arm64.deb ⇒ arch:all 包
+		#   （linux-libc-dev、wayland-protocols 等 62 个）全部漏出 lock，清单覆盖判定必然红。
+		(cd "$SYSROOT/debs" && for f in *.deb; do
 			[ -e "$f" ] || continue
-			b=${f%_arm64.deb}
-			ver=${b##*_}; name=${b%_*}
+			case "$f" in *_arm64.deb|*_all.deb) ;; *) continue ;; esac
+			b=${f%.deb}; arch=${b##*_}; nv=${b%_*}
+			ver=${nv##*_}; name=${nv%_*}
 			[ "$name" = "dpkg" ] && continue   # apt 自己的工具包，不属依赖
 			printf '%s=%s\n' "$name" "$ver"
 		done) | sort -u
@@ -172,17 +175,20 @@ check_lock() {
 	done < "$LOCK"
 	local -A disk=()
 	(cd "$SYSROOT/debs" 2>/dev/null || true
-	 for f in *_arm64.deb; do
+	 for f in *.deb; do
 		[ -e "$f" ] || continue
-		b=${f%_arm64.deb}; ver=${b##*_}; name=${b%_*}
+		case "$f" in *_arm64.deb|*_all.deb) ;; *) continue ;; esac
+		b=${f%.deb}; arch=${b##*_}; nv=${b%_*}
+		ver=${nv##*_}; name=${nv%_*}
 		[ "$name" = "dpkg" ] && continue
 		echo "$name=$ver"
 	 done) | while IFS='=' read -r n v; do
 		[ -n "${have[$n]:-}" ] || { echo "  !! sysroot 里有但 lock 没有：$n=$v"; }
 	 done
 	for n in "${!have[@]}"; do
-		local pat="$SYSROOT/debs/${n}_${have[$n]}_arm64.deb"
-		[ -e "$pat" ] || { echo "  !! lock 里有但 sysroot 缺件：${n}=${have[$n]}"; rc=1; }
+		# arch:all 包落盘为 <pkg>_<ver>_all.deb，两种都认（2026-11-29 lane C §35）
+		local pat_arm="$SYSROOT/debs/${n}_${have[$n]}_arm64.deb" pat_all="$SYSROOT/debs/${n}_${have[$n]}_all.deb"
+		[ -e "$pat_arm" ] || [ -e "$pat_all" ] || { echo "  !! lock 里有但 sysroot 缺件：${n}=${have[$n]}"; rc=1; }
 	done
 	return $rc
 }

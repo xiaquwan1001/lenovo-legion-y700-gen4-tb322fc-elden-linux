@@ -48,6 +48,7 @@
 #   32-userland-mirror.sh 用户态镜像一致性门（files↔scripts/rootfs 漂移 + verify.sh --offline）[全量]
 #   33-reports-orphan.sh reports/ 孤儿真值门（角度层语料 + 反作弊；§8f 只是粗筛）[全量]
 #   34-apk-install.sh tools/apk-install 自测门（plan/install/uninstall/verify + 兔子上位四连反例）[全量+fast]
+#   35-sysroot-lock.sh sysroot lock 一致门（pkgs↔lock↔sysroot/debs 三方对账 + 反作弊三连，T47）[全量+fast]
 #
 # 验收用环境变量（正常使用无需设置）：
 #   ELF_ROOT=<dir>        被检查的树（默认 = 本脚本上一级）—— A/B 时指向主仓
@@ -64,7 +65,7 @@ SEC_TIMEOUT="${ELF_SEC_TIMEOUT:-600}"
 export ROOT HELPERS
 
 # 子门清单：按输出顺序排列（数字 = 与旧版 §N 对齐）。
-ALL="04-retired.sh 05-vk.sh 05e-manifest.sh 05f-abi.sh 06-hygiene.sh s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 12-modular.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 20-rootfs-image.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 24-scripts-index.sh 25-out-status.sh 26-vbmeta-b-chain.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 29-out-candidate-sha.sh 30-tasks-routing.py 31-reports-index.sh 32-userland-mirror.sh 33-reports-orphan.sh 34-apk-install.sh"
+ALL="04-retired.sh 05-vk.sh 05e-manifest.sh 05f-abi.sh 06-hygiene.sh s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 12-modular.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 20-rootfs-image.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 24-scripts-index.sh 25-out-status.sh 26-vbmeta-b-chain.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 29-out-candidate-sha.sh 30-tasks-routing.py 31-reports-index.sh 32-userland-mirror.sh 33-reports-orphan.sh 34-apk-install.sh 35-sysroot-lock.sh"
 # 2026-11-28 加 33（doc-drift 审计 S7）：同一「reports/ 无孤儿」判据曾有两套实现、结论相反 ——
 #   §8f（s07-08-docs.py）语料 = 全仓任意 md/sh/py/tsv（连 reports/README.md 这个机器全量目录都算
 #   指针）⇒ 恒 [ok] 判别力≈0；专职门 reports-orphan-check.py 用角度层语料 + 反作弊 ⇒ 同时刻 rc=1。
@@ -82,7 +83,9 @@ ALL="04-retired.sh 05-vk.sh 05e-manifest.sh 05f-abi.sh 06-hygiene.sh s07-08-docs
 # 文档/索引提交与内核 .config 无关，那 3.2 s 是纯浪费；手改 .config 的拦截交给收尾轮全量 doctor。
 # 2026-11-07 加 s16（PITFALLS #548）：TASKS §0 手写数字漂移门，只读两个文件 ~0.04 s，纳入 fast。
 # 2026-11-14 加 15（M1）：INDEX §0 核对日期落后于最新会话证据 ⇒ WARN（时间序裁决的门，见 INDEX §2）。
-FAST="s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 30-tasks-routing.py 34-apk-install.sh"
+# 2026-11-29 加 35（T47 / 工具门禁债）：sysroot lock 一致门（pkgs↔lock↔debs；无 sysroot 时闭包核验与
+#   .pc 抽检诚实 SKIP 为 warn，不判 FAIL；纯文本 + 夹具自检 ~0.1 s，纳入 fast）。详见子门头注释。
+FAST="s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 30-tasks-routing.py 34-apk-install.sh 35-sysroot-lock.sh"
 
 PROFILE=full
 ONLY=""

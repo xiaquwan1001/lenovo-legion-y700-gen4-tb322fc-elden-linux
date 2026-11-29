@@ -459,6 +459,7 @@ git log --oneline -10
 | | `scripts/build-phoc046-trixie.sh` | 在 Debian 13 trixie arm64 chroot 里编「设备在版 phoc 0.46 + 补丁」（动态 libwlroots-0.18、glibc 2.41），产物 `out/phoc-046-edge-swipe-arm64-<日期>/`——上机验证上游 MR 前的设备件。 |
 | | `scripts/build-phoc-cross.sh` | **无 root/无 chroot** 交叉编 phoc（0.46 设备版或上游树）到 trixie arm64：`rootfs/cross-aarch64-phoc.ini` + sysroot，判据 NEEDED/GLIBC 与 chroot 版对照——子代理也能编。 |
 | | `scripts/sysroot-add-debs.sh` | 通用：把 trixie arm64 的任意 deb 解进 sysroot（含 /lib 绝对路径链接修正），为交叉编补依赖——`sysroot-add-droidloom-deps.sh` 的泛化版。 |
+| sysroot lock 门（T47 收尾 2026-11-29） | `scripts/doctor/35-sysroot-lock.sh` | `rootfs/sysroot-trixie.pkgs ↔ .lock ↔ sysroot/debs` 三方对账门（check-doctor §35，`--only 35` 单跑）：防 lock 手改/漂移/半途写入假绿；判定语义、反作弊三连实测与 arch:all 漏锁修复记录见 `reports/t47-sysroot-lock-gate-20261129.md`，lock 重生成入口 = `bash scripts/sysroot-add.sh --lock-only`。 |
 | | `scripts/build-phoc-mr-arm64.sh` | 在 Debian sid arm64 chroot 里编 **phoc MR 分支**并取产物/元数据（`out/phoc-edge-swipe-arm64-<日期>/`）——给上游 MR 补架构编译证据时（换 SRC/OUT 环境变量即可复用）。 |
 | | `scripts/glycin-bwrap-shim.sh` | 在 bwrap 前装 shim 让 glycin 判定沙箱不可用、退直跑 loader——修 gdk-pixbuf 2.44 断言杀 phosh 时。 |
 | 上游 / 词库 | `scripts/lore-fetch-raw.py` | 按 Message-ID 直接从 lore 取 raw（自动过 Anubis PoW）——需要上游邮件原文/附件补丁。 |
