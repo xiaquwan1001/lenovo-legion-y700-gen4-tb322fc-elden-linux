@@ -185,3 +185,6 @@
 - 通信：`reports/comm-track-20261129b.md`（D10 窗口内人类新信 0、GitLab 增量与我方需回应清单）。
 - **2026-11-29 Android 槽读 fuse 通道关闭**：切 `boot_a` 后 Android 起不来/反复崩，用户物理重置 BL；设备已 `--set-active=b` 回 Linux（`uname -r` vk189、`--failed`=0）。`/sys/fs/pstore/` **空**（0 文件）⇒ 无崩溃现场可留。替代路线 = 厂商 kgsl/Mesa 静态表 + 酷安/XDA 实机线索（lane N），或先修好 Android 槽。
 - **2026-11-29 用户放行（三条）**：① **允许切 Android 槽读 GPU fuse 真值**（若需 root 先预部署再切；已派 lane M，零分区写、只 `--set-active`）；② **battmgr v3 可投**（已派投递 lane，按 §7 发完即报备）；③ **GPU 真值的兜底通道** = 酷安搜索 / 自动化 Firefox 用用户 XDA 账号查同机型的 Adreno 830 实测（`~/pi-firefox/profile` 现无 xda cookie，届时需用户登录一次；`~/pi-firefox/headed` 残留标记已清，避免在 `:0` 弹窗）。
+- 上游增量与 GPU：`reports/kernel-upstream-delta-20261129.md`（v7.3→v7.4-rc4 与我们的 6 条差量）、`reports/a830-upstream-diff-20261129.md`（A 可删 330 行 / B 8 处 / C 5 项保留）。
+- GPU 真值三篇：`reports/gpu-truth-20261129.md`（在机 7 问 7 答，含 3 次 panic 披露）、`reports/gpu-truth-external-20261129.md`（四路证据定 chip id / speedbin 收窄）、`reports/gpu-chipid-align-20261129.md`（对齐件构建与**上机 A/B 4/4 失败**的判据）。
+- battmgr：`reports/battmgr-v17-rebase-20261129.md`（v3 生成与门禁）、`reports/battmgr-v17-send-20261129.md`（投递记录 MID/lore/收件人）。

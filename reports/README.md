@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：846
+- 报告总数：849
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -52,6 +52,7 @@
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
+| `gpu` | 4 | `gpu-chipid-align-20261129.md` |
 | `host` | 4 | `host-stability-20261023.md` |
 | `out` | 4 | `out-android-purge-20261126.md` |
 | `phosh059` | 4 | `phosh059-deps-completion-20261129.md` |
@@ -84,6 +85,7 @@
 | `todo` | 3 | `todo-next-20261118.md` |
 | `apk` | 2 | `apk-install-verbs-20261129.md` |
 | `aw86927` | 2 | `aw86927-series-20261027.md` |
+| `battmgr` | 2 | `battmgr-v17-rebase-20261129.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
 | `code` | 2 | `code-boundary-preinject-20261031.md` |
 | `d16` | 2 | `d16-sensorproxy-sync-20261127.md` |
@@ -96,7 +98,6 @@
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
 | `firmware` | 2 | `firmware-manifest-20261129.md` |
 | `g3` | 2 | `g3-steam-screenshot-paths-20261029.md` |
-| `gpu` | 2 | `gpu-truth-20261129.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
 | `iris` | 2 | `iris-backport-1222157-20261127.md` |
@@ -129,7 +130,6 @@
 | `b1` | 1 | `b1-csiphy-recheck-20261113.md` |
 | `b2` | 1 | `b2-camss-0003-recheck-20261113.md` |
 | `backup` | 1 | `backup-triage-20261118.md` |
-| `battmgr` | 1 | `battmgr-v17-rebase-20261129.md` |
 | `beacon` | 1 | `beacon-recheck-20261110.md` |
 | `best` | 1 | `best-state-and-gap-20261122.md` |
 | `bigfile` | 1 | `bigfile-verdict-20261120.md` |
@@ -921,6 +921,13 @@
 - `g7-routeA-20261121.md` — G7 上机件 · 路线 A（`7.4-rc3` + dwc3 v11 pristine + daily 使能面，只动 DTS）— 2026-11-21（主机侧）
 - `g7-routeA-ondevice-20261121.md` — G7 上机实测 #1 —— 路线 A 件（`boot-elden-g7a.img`）· 2026-11-21 23:13–23:35 CST
 
+## `gpu`（4）
+
+- `gpu-chipid-align-20261129.md` — GPU chip id 对齐：a830 `0x44050000` → `0x44050001`（2026-11-29，主机 lane O）
+- `gpu-truth-20261129.md` — GPU 真值取证：sm8750 elden 在机（7.3.1 vk189 / a830 catalog）B1/B3/B4/B5/B6/B7 读数
+- `gpu-truth-external-20261129.md` — Adreno 830 chip id / speedbin 真值：外部 + 本地双路取证（主机 lane N，零设备）
+- `gpu-minfreq-ab-20261125.md` — GPU `min_freq` 525 → 160 MHz 的 A/B：**无收益**（2026-11-25 21:05，设备窗）
+
 ## `host`（4）
 
 - `host-stability-20261023.md` — 宿主机稳定性排查记录（2026-10-23）：从 Godot 崩溃一路查到 CPU 侧
@@ -1119,6 +1126,11 @@
 - `aw86927-series-20261027.md` — U4：`aw86927` 固件波形能力 5 提交上游系列草案（2026-10-27）
 - `aw86927-series-v2-20261027.md` — aw86927 系列 v2（无固件路径）构建与门禁（2026-10-27 晚）
 
+## `battmgr`（2）
+
+- `battmgr-v17-rebase-20261129.md` — battmgr M2-A2 rebase 到 v7.4-rc4（v3 重生成）—— 2026-11-29
+- `battmgr-v17-send-20261129.md` — battmgr M2-A2 v3 投递报告 —— 2026-11-29
+
 ## `c1`（2）
 
 - `c1-noworkaround-20261013.md` — C1 端到端验收：去 workaround 后容器原生出网（vk126-c1）— 2026-10-13
@@ -1178,11 +1190,6 @@
 
 - `g3-steam-screenshot-paths-20261029.md` — G3 Steam 判据②「截图」路径清单 + captive-portal 绕过草案（2026-10-29，纯主机）
 - `g3-steam-20261028.md` — G3 第一批：Steam 客户端起到登录界面（2026-10-28，持设备）
-
-## `gpu`（2）
-
-- `gpu-truth-20261129.md` — GPU 真值取证：sm8750 elden 在机（7.3.1 vk189 / a830 catalog）B1/B3/B4/B5/B6/B7 读数
-- `gpu-minfreq-ab-20261125.md` — GPU `min_freq` 525 → 160 MHz 的 A/B：**无收益**（2026-11-25 21:05，设备窗）
 
 ## `hw`（2）
 
@@ -1332,10 +1339,6 @@
 ## `backup`（1）
 
 - `backup-triage-20261118.md` — backup-triage-20261118 — backup/ 整理归类、去重、精简合并（dry-run，未删任何东西）
-
-## `battmgr`（1）
-
-- `battmgr-v17-rebase-20261129.md` — battmgr M2-A2 rebase 到 v7.4-rc4（v3 重生成）—— 2026-11-29
 
 ## `beacon`（1）
 

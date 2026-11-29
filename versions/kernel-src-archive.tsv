@@ -54,6 +54,7 @@
 #   （非 `linux/` 约定路径，vk-identity 的扫描源看不到该 sha）⇒ 登记为「暂不可核」。
 build	image	src_sha
 736-replay	boot-elden-736-replay.img	563bea0f74a5
+736-chipid	boot-elden-736-chipid.img	a6726a2def8f
 dtbo1	boot-elden-dtbo1.img	24223e44ad80-dirty
 dtbo2	boot-elden-dtbo2.img	24223e44ad80-dirty
 dtbo3	boot-elden-dtbo3.img	24223e44ad80-dirty
