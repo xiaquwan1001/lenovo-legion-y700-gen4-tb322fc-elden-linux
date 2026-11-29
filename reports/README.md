@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：858
+- 报告总数：859
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -89,6 +89,7 @@
 | `battmgr` | 2 | `battmgr-v17-rebase-20261129.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
 | `code` | 2 | `code-boundary-preinject-20261031.md` |
+| `coolapk` | 2 | `coolapk-publish-20261129.md` |
 | `d16` | 2 | `d16-sensorproxy-sync-20261127.md` |
 | `d19` | 2 | `d19-apss-wdt-prep-20261125.md` |
 | `d3` | 2 | `d3-ime-userdir-fallback-20261124.md` |
@@ -144,7 +145,6 @@
 | `cloud` | 1 | `cloud-backup-manifest-20261016.md` |
 | `consolidation` | 1 | `consolidation-20261014.md` |
 | `container` | 1 | `container-audio-20261011.md` |
-| `coolapk` | 1 | `coolapk-publish-20261123.md` |
 | `coresight` | 1 | `coresight-list-subscribe-20261127.md` |
 | `counts` | 1 | `counts-gate-20261107.md` |
 | `d1` | 1 | `d1-host-side-20261123.md` |
@@ -1154,6 +1154,11 @@
 - `code-boundary-preinject-20261031.md` — code-boundary 投递前静态门禁独立复核 — 2026-10-31
 - `code-style-and-duty-overlap-audit-20261030.md` — 代码风格 / 上游规范 / 职责重复 / 需求对齐 审计（L5）
 
+## `coolapk`（2）
+
+- `coolapk-publish-20261129.md` — 酷安发布记录（2026-11-29 第二轮）
+- `coolapk-publish-20261123.md` — 酷安发布记录（2026-11-23）
+
 ## `d16`（2）
 
 - `d16-sensorproxy-sync-20261127.md` — D16 收尾：把「传感器出数后再起 iio-sensor-proxy」固化成单元（2026-11-27 晚，父代理上机）
@@ -1404,10 +1409,6 @@
 ## `container`（1）
 
 - `container-audio-20261011.md` — 容器内音频（Waydroid）打通 — 2026-10-11
-
-## `coolapk`（1）
-
-- `coolapk-publish-20261123.md` — 酷安发布记录（2026-11-23）
 
 ## `coresight`（1）
 

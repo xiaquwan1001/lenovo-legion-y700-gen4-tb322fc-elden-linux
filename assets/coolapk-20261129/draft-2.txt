@@ -1,0 +1,13 @@
+【上游投递小结】同一天四条，都带证据和 AI 辅助披露
+
+最近除了把机器跑通，也在往上游送东西。今天（11-29）落地的：
+
+· linux-pm：USB SDP 供电限流那条补丁 v3 已投（cover 里逐条答了上一轮 review 的 changelog 要求），patchwork 已收录。
+· stevia（原 phosh-osk-stub）：数字键盘的退格键会把 KEY_BACKSPACE 当正文提交 —— 提了 issue #127 + MR !344，维护者回了"问题在别处"，我们按代码路径 + 两组复现逐条回应，CI 已通过。
+· wayland-protocols：触屏边缘手势做"返回"这件事该落在哪一层（协议 / keysym / 工具包）—— 开了一个讨论 issue #343，把三种候选形状和取舍写清楚了。
+· gmobile：本机面板条目（Lenovo Legion Y700 Gen4，1904×3040、硬件圆角 80px）MR !131 在 review。
+· droidloom（安卓容器）：输入法丢失 task 的 #65 已被上游修掉并关单，我方升到新版本后实测确认。
+
+原则很简单：能复现的证据、逐条回应、写明 AI 辅助不冒功。写错的地方也会公开更正——仓库里 "被推翻的结论" 都是留档的。
+
+github.com/xiaquwan1001/lenovo-legion-y700-gen4-tb322fc-elden-linux

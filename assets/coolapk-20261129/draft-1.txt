@@ -1,0 +1,16 @@
+【Y700 四代跑纯主线 Linux】GPU 终于走硬件了：Adreno 830v1 认上，桌面 Vulkan 硬件渲染
+
+这轮把两件事一起做掉了：
+
+1）内核抬到 stable 7.3.6（构建号 vk198 → 现在在跑的 vk199）。同时把 GPU 的 chip id 从我们早期自洽但错的值 0x44050000 改回硬件/上游真值 0x44050001。
+2）Mesa 26.1.6（Debian backport 件）回移一行 a830v1 表项，turnip 同步换掉。现在 phoc 日志是 `Vulkan device: 'Adreno (TM) 830v1'`，桌面是真的走这颗 GPU 的 Vulkan 渲染，不再是软渲染兜底。
+
+踩到两个值得记的坑（都已写进仓库 PITFALLS）：
+· 只改表项、不写 Debian 的版本化 soname → 桌面照样亮、截图也正常（假绿），但走 gbm 的安卓容器起不来。判据不能只看"桌面在"。
+· 交叉编环境里 pkg-config 偷偷指向了 sid 的库（wayland 1.26），设备只有 1.23 → 上机才炸。现在上机前一律用 qemu + 目标 sysroot 预跑一次。
+
+顺带做了设备 apt 安全升级：116 个包升级、0 卸载，自编的 Mesa/phoc 和内核都不受影响（divert + hold 挡住）。也发现 apt 会连带覆盖我们手工放的固件副本，台账已重定基。
+
+现在的状态（都是脚本判据，不是感觉）：failed=0、显示 DSI connected、GPU GMU v5.1.25、传感器/声卡/触屏/相机都在、安卓容器 ready + adb 在线、dmesg 0 trace。截图是刚在设备上拍的桌面。
+
+代码、DTS、踩坑、被推翻的结论都公开：github.com/xiaquwan1001/lenovo-legion-y700-gen4-tb322fc-elden-linux
