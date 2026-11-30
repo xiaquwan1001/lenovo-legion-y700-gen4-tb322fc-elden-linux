@@ -1127,6 +1127,58 @@ if [ -f "$KBD_SRC" ] && [ -f "$KBD_DESK_SRC" ]; then
 	fi
 fi
 
+echo "== 25) 语音链（Stevia 语音键 → elden-vosk-bridge → whisper，T58）=="
+#   2026-11-30 三处设备侧手工改动必须能重放：① 桥件（段内 partial + 可 kill 子进程 + 默认 min(8,cpu) 线程）
+#   ② user unit（ELDEN_VOSK_PARTIAL=1 / PARTIAL_MODEL=base-q8_0 / ELDEN_VOSK_MODEL=small-q8_0 / PARTIAL_INTERVAL=1.2）
+#   ③ 三个模型件（终稿 small-q8_0、partial base-q8_0、对照 base-q5_1）—— 模型大件不进仓，只校验 sha。
+VB_SRC=$ROOT/packaging/elden-userland/extra/usr/local/bin/elden-vosk-bridge
+VU_SRC=$ROOT/packaging/elden-userland/extra/usr/lib/systemd/user/elden-vosk-bridge.service
+VB_DST=/usr/local/bin/elden-vosk-bridge
+VU_DST=/usr/lib/systemd/user/elden-vosk-bridge.service
+VMD=/var/lib/elden/voice
+# 期望模型 sha（父代理 2026-11-30 设备实测：small-q8_0 1670 ms / base-q8_0 577–608 ms / base-q5_1 900–963 ms）
+VM_SMALL_Q8=49c8fb02b65e6049d5fa6c04f81f53b867b5ec9540406812c643f177317f779f
+VM_BASE_Q8=c577b9a86e7e048a0b7eada054f4dd79a56bbfa911fbdacf900ac5b567cbb7d9
+VM_BASE_Q5=422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898
+if [ -f "$VB_SRC" ] && [ -f "$VU_SRC" ]; then
+	_vb=$(sha256sum "$VB_SRC" | cut -d' ' -f1)
+	_vu=$(sha256sum "$VU_SRC" | cut -d' ' -f1)
+	_rvb=$("${SSH[@]}" "sha256sum $VB_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+	_rvu=$("${SSH[@]}" "sha256sum $VU_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+	if [ "$MODE" = check ]; then
+		[ "$_rvb" = "$_vb" ] && ok "elden-vosk-bridge 与仓内一致（$VB_DST）" \
+			|| no "elden-vosk-bridge 缺或与仓内不一致（设备 ${_rvb:-缺}）⇒ 重跑本脚本"
+		[ "$_rvu" = "$_vu" ] && ok "elden-vosk-bridge.service 与仓内一致（含 partial 环境变量）" \
+			|| no "unit 缺或与仓内不一致（设备 ${_rvu:-缺}）⇒ 重跑本脚本"
+	else
+		[ "$_rvb" = "$_vb" ] || { "${SCP[@]}" "$VB_SRC" "$TAB:$VB_DST" && "${SSH[@]}" "chmod 755 $VB_DST" && fix "已装 $VB_DST" || no "装 $VB_DST 失败"; }
+		[ "$_rvu" = "$_vu" ] || { "${SCP[@]}" "$VU_SRC" "$TAB:$VU_DST" && "${SSH[@]}" "chmod 644 $VU_DST; systemctl --user daemon-reload >/dev/null 2>&1 || su -l $DEV_USER -c 'XDG_RUNTIME_DIR=/run/user/$DEV_UID systemctl --user daemon-reload' >/dev/null 2>&1 || true" && fix "已装 $VU_DST 并 daemon-reload" || no "装 $VU_DST 失败"; }
+	fi
+	# ② 模型件：存在 + sha（缺哪个就把该模型补上；仓内不带 190–264 MB 二进制）
+	_miss_models=""
+	for _pair in "small-q8_0.bin:$VM_SMALL_Q8" "base-q5_1.bin:$VM_BASE_Q5"; do
+		_mn=${_pair%%:*}; _ms=${_pair##*:}
+		_rs=$("${SSH[@]}" "sha256sum $VMD/$_mn 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+		if [ "$_rs" = "$_ms" ]; then ok "模型 $VMD/$_mn sha 一致"; else _miss_models="$_miss_models $_mn"; no "模型 $VMD/$_mn 缺或 sha 不符（设备 ${_rs:-缺}）⇒ 从 ~/elden-cache/models/voice-20261130/ 推上去"; fi
+	done
+	_RBASEQ8=$("${SSH[@]}" "sha256sum $VMD/base-q8_0.bin 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+	[ "$_RBASEQ8" = "$VM_BASE_Q8" ] && ok "模型 $VMD/base-q8_0.bin sha 一致（partial 用件）" \
+		|| no "模型 $VMD/base-q8_0.bin 缺或 sha 不符（设备 ${_RBASEQ8:-缺}）⇒ partial 会退回 ELDEN_VOSK_MODEL 或禁用"
+	# ③ 服务与配置面：active + --selftest + print-config 的四个关键值
+	_st=$("${SSH[@]}" "su -l $DEV_USER -c 'XDG_RUNTIME_DIR=/run/user/$DEV_UID HOME=/home/$DEV_USER systemctl --user is-active elden-vosk-bridge'" 2>/dev/null || true)
+	[ "$_st" = "active" ] && ok "elden-vosk-bridge 用户服务 active" || no "elden-vosk-bridge 用户服务非 active（现为 ${_st:-未知}）"
+	_sv=$("${SSH[@]}" "su -l $DEV_USER -c 'XDG_RUNTIME_DIR=/run/user/$DEV_UID HOME=/home/$DEV_USER $VB_DST --selftest' 2>&1 | tail -1" 2>/dev/null || true)
+	case "$_sv" in
+		"RESULT PASS"*) ok "桥件 --selftest 绿（${_sv}）" ;;
+		*) no "桥件 --selftest 红或未跑（${_sv:-无输出}）" ;;
+	esac
+	# 环境变量真源 = systemd unit（`--print-config` 只反映进程环境，用 su -l 跑会看不到 unit 的 Environment=）
+	_pc=$("${SSH[@]}" "su -l $DEV_USER -c 'XDG_RUNTIME_DIR=/run/user/$DEV_UID HOME=/home/$DEV_USER systemctl --user show elden-vosk-bridge -p Environment'" 2>/dev/null || true)
+	for _kv in 'ELDEN_VOSK_PARTIAL=1' 'ELDEN_VOSK_MODEL=/var/lib/elden/voice/small-q8_0.bin' 'ELDEN_VOSK_PARTIAL_MODEL=/var/lib/elden/voice/base-q8_0.bin' 'ELDEN_VOSK_PARTIAL_INTERVAL=1.2'; do
+		printf '%s' "$_pc" | grep -Fq "$_kv" && ok "unit Environment 含 $_kv" || no "unit Environment 缺 $_kv（unit 被改回默认？）"
+	done
+fi
+
 echo
 if [ "$missing" -eq 0 ]; then echo "结果: 达标（MISS=0）"; exit 0; fi
 echo "结果: 未达标（MISS=$missing）"; exit 1
