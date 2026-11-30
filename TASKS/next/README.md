@@ -33,3 +33,4 @@
 | **T78** | ✅ 已上机 pms 0.55.0-elden1；面板实测正常；余 = 震动手感调校 | `TASKS/next/T78.md` |
 | **T79** | 🟡 整改已落地（语境提取报告 + 技能 + 4 MR 审计 + p-m-s 落点草稿）；余 = issue 标签面/草案投递 | `TASKS/next/T79.md` |
 | **T80** | 🟡 设备自动化盘点 + `device-ctl` 已落地；余 = 接入日常 + 6 类真空 | `TASKS/next/T80.md` |
+| **T81** | ⬜ 部署路径裸 `scp` → `device-ctl put`（sha 两侧校验 + 原子 mv） | `TASKS/next/T81.md` |
