@@ -192,3 +192,23 @@ build-slot drop
 - **父代理独立复跑**：`git -C build/pms-0.59.0 apply --check <patch>` = **rc=0**（7 个文件全绿）。
 - **未做**：完整 `meson compile`（缺 15 个 dev 包，见 §1；不许自行 `apt install`）与 UI 目视（需设备窗/人在场）。
 - 结论：**可作为 draft MR 的备件，投递前仍需用户过目正文**（T79）。
+
+## 9. 完整编译：为什么这一轮仍没做（2026-12-01 07:5x，用户「全部允许」后现查）
+
+试过「装齐依赖再编」，结论 = **主机上装不齐**，所以**没有**动 `apt install`（避免无产出的系统改动）：
+
+| 缺的 pkg-config 模块 | 对应 Debian/Ubuntu 包 | 可用性（`apt-cache policy`） |
+|---|---|---|
+| `accountsservice` `json-glib-1.0` `libfeedback-0.0` `libnm` `libportal{,-gtk4}` `polkit-gobject-1` `yaml-0.1` `gsound` `gnome-desktop-4` `gmobile` `libgvc` `libcellbroadcast-0.0` | `libaccountsservice-dev` `libjson-glib-dev` `libfeedback-dev` `libnm-dev` `libportal{,-gtk4}-dev` `libpolkit-gobject-1-dev` `libyaml-dev` `libgsound-dev` `libgnome-desktop-4-dev` `libgmobile-dev` `libgvc-dev` `libcellbroadcast-dev` | **全部有候选**（可装） |
+| **`phosh-plugins` ≥0.54 / `phosh-settings` ≥0.40** | 只有 Ubuntu 的 `libphosh-0.45-dev` | **装不上**：`dpkg -c libphosh-0.45-dev_0.54.0-1_amd64.deb` 只提供 `libphosh-0.45.pc`，**没有** `phosh-plugins.pc` / `phosh-settings.pc`（这两个 .pc 由 phosh 源码树内部生成，发行版不打进 dev 包） |
+
+⇒ 要做到「主机完整 `meson compile` 绿」，必须**先在主机编一份 phosh（≥0.54）**把两个 .pc 装出来，或者进容器
+（仓内 `reports/build-env-cross-vs-podman-20261128.md` 的路线）。两条都比「一份 draft MR 的编译级验证」贵得多，
+且**真正的目标环境是设备**（设备栈 GTK 4.18.6 / adw 1.7.6 ⇒ 连 0.59 都跑不了，见 `reports/pms-0.59-build-20261130.md` §2）。
+
+**已做的替代验证（真实、可复核）**：新 TU 在真实 meson/ninja 工程里编过（§3.1，`RC=0`，0 warning）；
+`gtk4-builder-tool validate` 对两个 .ui 返回「找不到模板父类型 MsPanel/AdwApplicationWindow」= 预期（模板类未注册），
+**不作为判据**。UI 行为验证仍需：设备窗目视，或主机装 phosh 后起 `phosh-mobile-settings`。
+
+**下一轮若要做完整编译**：① 主机编 phosh 0.54+（出 `phosh-plugins.pc`/`phosh-settings.pc`）或 ② 用 podman 容器（trixie+adw1.9 backport）。
+两条都要单独立项，别顺手做。

@@ -1,8 +1,8 @@
 # aw88461 v2（G-E1 第二轮）—— 针对 sashiko-bot 自动评审的整改件
 
-> **状态（2026-12-01 06:3x）：备件 + 门禁全绿，未发出。** 本机现在只有 `gdm-greeter` 会话 ⇒ login keyring `KeyringLocked`，
-> `git send-email` 取不到 SMTP 密码（`could not read Password`），当次 `SEND.sh` 未捕获 stderr。
-> **需用户**：登录桌面后 `bash SEND.sh --yes`（脚本已补 `2>&1`）。发完回填 `out/mail-20261201/SENT.md` §7。
+> **状态（2026-12-01 07:47:45+0800）：✅ 已发出，3 封全 `Result: 250`。** cover MID `<20261130234745.1063224-1-xiaqinghuan@mail.ustc.edu.cn>`，
+> 日志 `logs/sent-20261201-074745.txt`（含 `2>&1`，`grep -c 'Result: 250'` = 3）。06:12 那次失败是 login keyring 锁（`PITFALLS #803`），
+> 用户登录后同一条命令即通。档案（patchwork/lore）索引有延迟，复核结果回填 `out/mail-20261201/SENT.md` §7。
 
 - **v1 已实发**：`../aw88461-20261201/`，2026-11-30T23:28:37+0800，3 封全 `Result: 250`；
   cover MID `<20261130152838.979263-1-xiaqinghuan@mail.ustc.edu.cn>`；patchwork `15038341`（1/2）/`15038342`（2/2）= `new`；
