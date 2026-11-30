@@ -31,6 +31,7 @@
 > **D10 l 轮（2026-11-30）**：`reports/comm-track-20261130-l.md` —— 仍零增量；patchwork linuxtv `/checks/` 恢复可读（v3 的 12 条 checks 全 success）。
 > **D10 m 轮（2026-11-30）**：`reports/comm-track-20261130-m.md` —— 仍零增量；GNOME 反面复现为**间歇**（l 轮 406、m 轮 200，节点未变）⇒ 遇 406 先重试/换出口，不要当成 token 或节点固定问题。
 > **D10 n/o 轮（2026-11-30，子代理无 shell 时的父代理补轮 + 恢复工具后的正式轮）**：`reports/comm-track-20261130-n.md`（邮件两封待动作判完：Pengyu 已回信闭环、Jie Gan 无需回；三 PAT 全 200）与 `reports/comm-track-20261130-o.md`（**唯一真增量 = fd.o #343 多出我方占位 note**；salsa 真实 project path 修正为 `Mobian-team/devices/kernels/qcom-linux`；补记 DSI-PHY v3 的 Dmitry `Reviewed-by`）。
+> **D10 p 轮（2026-11-30，窗口 6 h，真增量 6 条）**：`reports/comm-track-20261130-p.md` —— `agx` 在 fd.o `wayland-protocols#343` 否掉「手势进协议/阈值进协议」、主张 intent-only + `xdg-nav`（对方已回两条，我方 `12:29Z` 收敛为 intent-only 等 ack）；wayland-devel 首条人类回复（同一结论）**需回**；`phosh!2013` 被 `guidog` 关闭并点名「human-in-the-loop / 削噪音」；我方据此开 `p-m-s#143`。
 > **★2026-11-26 拆分**：本表只留「号 / 维度 / 状态 / 详情」；**开放项、需设备、权威指针逐行在 `TASKS/dim/D##.md`**
 > （每份 = 拆分前原行逐字；索引 = `TASKS/dim/README.md`）。要看某维度的现状全文就点进去，别在本表里塞长文。
 

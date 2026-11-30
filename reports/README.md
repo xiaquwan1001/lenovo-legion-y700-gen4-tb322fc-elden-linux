@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：931
+- 报告总数：933
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -15,7 +15,7 @@
 | `upstream` | 35 | `upstream-context-mining-20261130.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `mail` | 30 | `mail-inbox-20261121.md` |
-| `comm` | 28 | `comm-track-20261130-b.md` |
+| `comm` | 29 | `comm-track-20261130-b.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `doc` | 21 | `doc-health-list-20261130.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
@@ -122,6 +122,7 @@
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
 | `t58` | 2 | `t58-miss2-20261130.md` |
+| `t81` | 2 | `t81-deploy-put-20261130.md` |
 | `v4l2` | 2 | `v4l2-compliance-overlap-20261128.md` |
 | `v4l2loopback` | 2 | `v4l2loopback-73-upgrade-20261112.md` |
 | `vk127` | 2 | `vk127-sampling-20261017.md` |
@@ -239,7 +240,6 @@
 | `t51` | 1 | `t51-gui-duplicate-decision-20261130.md` |
 | `t66` | 1 | `t66-desktop-059-device-20261129.md` |
 | `t8` | 1 | `t8-elden-wake-check-20261127.md` |
-| `t81` | 1 | `t81-deploy-put-20261130.md` |
 | `task` | 1 | `task-inventory-20261107.md` |
 | `tf` | 1 | `tf-g16-retest-20261026.md` |
 | `thermal` | 1 | `thermal-baseline-20261125.md` |
@@ -498,7 +498,7 @@
 - `mail-triage-20261017.md` — 邮箱通道验证 + 新邮件分诊（2026-10-17）
 - `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
-## `comm`（28）
+## `comm`（29）
 
 - `comm-track-20261130-b.md` — D10 通信跟踪 · 2026-11-30（b 轮，常设 lane：**只读，零投递 / 零回帖 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130-c.md` — D10 通信跟踪 · 2026-11-30（c 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
@@ -514,6 +514,7 @@
 - `comm-track-20261130-m.md` — D10 通信跟踪 · 2026-11-30（m 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130-n.md` — D10 通信跟踪 · n 轮（2026-11-30 14:2x–14:4x）
 - `comm-track-20261130-o.md` — D10 通信跟踪 · o 轮（2026-11-30 06:37–06:46Z / 本地 14:37–14:46）
+- `comm-track-20261130-p.md` — D10 通信跟踪 · p 轮（窗口 `2026-11-30T06:45Z → 12:50Z`，≈6 h）
 - `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
 - `comm-track-20261129b.md` — D10 通信跟踪 · 2026-11-29 第三轮（lane C，只读）
 - `comm-triage-20261127-b.md` — 通信复扫 D10-b（窗口 `2026-11-27T01:10Z` → `2026-11-27T03:29Z`）— 只读
@@ -1385,6 +1386,11 @@
 - `t58-miss2-20261130.md` — T58 工单 S — 销掉 `deploy-desktop-shell.sh --check` 的两处存量 MISS（2026-11-30）
 - `t58-voice-rtf-partial-20261130.md` — T58 二阶段 —— 端侧 RTF 优化候选 + 「真 partial」可行性判定（2026-11-30，主机侧 lane）
 
+## `t81`（2）
+
+- `t81-deploy-put-20261130.md` — T81 进度：部署路径裸 `scp` → `device-ctl put`（§16 键盘设置 + §13 ab-mark-successful）
+- `t81-review-20261130.md` — T81 独立复核（commit `c009918cb` + `5c338bf37`）— 2026-11-30
+
 ## `v4l2`（2）
 
 - `v4l2-compliance-overlap-20261128.md` — v4l2-compliance 3 贴（已发系列 1224591）Fixes/Cc-stable/残项核定（2026-11-28，限时简报）
@@ -1857,10 +1863,6 @@
 ## `t8`（1）
 
 - `t8-elden-wake-check-20261127.md` — T8：`elden-wake` 纳入 `deploy-desktop-shell.sh --check`（2026-11-27）
-
-## `t81`（1）
-
-- `t81-deploy-put-20261130.md` — T81 进度：部署路径裸 `scp` → `device-ctl put`（§16 键盘设置 + §13 ab-mark-successful）
 
 ## `task`（1）
 
