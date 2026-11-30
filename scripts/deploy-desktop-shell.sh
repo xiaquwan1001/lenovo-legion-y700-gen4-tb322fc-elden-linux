@@ -50,8 +50,8 @@ SCP=(scp -o StrictHostKeyChecking=no -o ConnectTimeout="$T" -o BatchMode=yes -q)
 # 设备锁已由本脚本持有（lib-device-lock 的 HELD 变量已 export）⇒ put 不会再抢锁。失败必须让调用方停（显式 || return）。
 put_file() { # put_file <src> <dst> <mode> [owner]
 	[ -f "$1" ] || { echo "put_file: 本地缺 $1" >&2; return 1; }
-	"$ROOT/scripts/device-ctl" put "$1" "$2" --mode "$3" ${4:+--owner "$4"} >/dev/null 2>&1 \
-		|| { echo "put_file: put 失败 $1 -> $2" >&2; return 1; }
+	"$ROOT/scripts/device-ctl" put "$1" "$2" --mode "$3" ${4:+--owner "$4"} >/dev/null \
+		|| { echo "put_file: put 失败 $1 -> $2（具体原因见上一行 device-ctl stderr）" >&2; return 1; }
 	return 0
 }
 SESS_USER=$ROOT/packaging/elden-userland/files/usr/local/sbin/elden-session-user
