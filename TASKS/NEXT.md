@@ -43,7 +43,7 @@
 | **D9** | 主机稳定性与取证 | — | `TASKS/dim/D9.md` |
 | **D11** | 设备发热 / 功耗 | — | `TASKS/dim/D11.md` |
 | **D12** | 会话整体重启风险（Firefox「崩溃」真因） | ✅ | `TASKS/dim/D12.md` |
-| **D13** | Phosh 边缘侧滑返回手势 | 🟡 **手感已正常（用户 2026-11-28 确认）；剩余 = 动画 + 事件不透传，二者都归 phoc** ⇒ 上游 MR **已转 `Draft:`**（维护者裁「`back` 在 Linux 无概念 ⇒ 先立 Wayland 协议/工具包层，代码后补」，见 T35/T37） | `TASKS/dim/D13.md` |
+| **D13** | Phosh 边缘侧滑返回手势 | 🟡 **手感已正常（用户 2026-11-28 确认；★2026-11-30 追加：横竖屏转换场景真手指验收通过）；剩余 = 动画 + 事件不透传，二者都归 phoc** ⇒ 上游 MR **已转 `Draft:`**（维护者裁「`back` 在 Linux 无概念 ⇒ 先立 Wayland 协议/工具包层，代码后补」，见 T35/T37） | `TASKS/dim/D13.md` |
 | **D14** | 数据线(SDP) 充电限流 100 mA ⇒ 净放电 | ✅（2026-11-28 ③ 反向接法上机结项：PD 9 V/1.3 A 供电成立，顺手修 `charge-watch` 两处误动作） | `TASKS/dim/D14.md` |
 | **D15** | 每次输入测试都拉起新的 Firefox 窗（用户 2026-11-25 报） | 🟢 | `TASKS/dim/D15.md` |
 | **D16** | 我们自己 patch 过的 systemd 单元没部署到设备（`verify.sh` 的 5 条 FAIL 背后） | ✅（2026-11-27 晚：传感器竞态固化成 `elden-sensorproxy-sync` + deploy §19 四件判据，真重启与失败路径双验） | `TASKS/dim/D16.md` |
@@ -55,7 +55,7 @@
 | **D22** | 核实「传感器驱动有问题」这个说法（用户 2026-11-26 要求单独 lane 核实） | ✅ | `TASKS/dim/D22.md` |
 | **D23** | 崩溃取证通道（用户 2026-11-26「先修取证」） | ⛔ | `TASKS/dim/D23.md` |
 | **D24** | droidloom 附属仓库整理 + 上游缺陷/社区分叉评估（用户 2026-11-26 设常设 lane；**首轮已收口 2026-11-26，待办见行内**） | 🟡 | `TASKS/dim/D24.md` |
-| **D25** | 应用网格长按菜单：标记「适合移动应用」+ 卸载（用户 2026-11-30 需求；**两项已在机可用，开放项见行内**） | 🟡 | `TASKS/dim/D25.md` |
+| **D25** | 应用网格长按菜单：标记「适合移动应用」+ 卸载（用户 2026-11-30 需求；**两项在机可用 + 真删已验证 + 标记项已投上游 !2013**） | ✅ 2026-11-30 收口（用户实测卸载 Zutty 真删；标记项 MR [phosh !2013](https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/2013) pipeline 18/18 绿） | `TASKS/dim/D25.md` |
 
 **维度互斥/依赖**：D1 必须先于 D7（ESP 在机的面）；D3④ 与 D1 共用一次上机窗；D4 与 D1 争同一收发窗口（**分时**）；D2 的 G7 与 D4 不可同轮（都要 a/b 槽控制权）。
 
@@ -81,7 +81,7 @@
 | **T28** | phosh：输入法弹窗「键盘意图」上游化 | 🟡 决策已定（开写 P2）；待协议层结论后启动 | `TASKS/next/T28.md` |
 | **T29** | phosh 手势交互/视觉打磨 + 上游化（U1–U6 已起草，逐件待裁） | 🟡 六件已起草；余 = 设备窗一次精确定位拖拽 | `TASKS/next/T29.md` |
 | **T35** | D13 吞事件 + 返回动画走上游 | ⏸ 等 phoc #125 维护者回复（MR 已转 Draft） | `TASKS/next/T35.md` |
-| **T36** | D13 人手验收 3 项 | ⏳ 需用户 + 设备窗（人手验收 3 项） | `TASKS/next/T36.md` |
+| **T36** | D13 人手验收 3 项 | 🟡 **1/3 已过（2026-11-30 用户确认横竖屏转换时侧边栏返回手势正常）**；余 2 项（OSK 弹出时左缘滑动 / 全屏视频内滑动）需用户目视 | `TASKS/next/T36.md` |
 | **T57** | Limbus 被 AppSealing 判 root（判据指到 /proc/self/mounts） | 🟡 判据指到 /proc/self/mounts；矩阵已降为备选 | `TASKS/next/T57.md` |
 | **T58** | 输入法语音输入（A：stevia 0.59 speech 回移；B：pw-record+whisper 临时链） | 🟡 A 需重编 osk-stub；B 需一次设备窗 | `TASKS/next/T58.md` |
 | **T60** | phosh 系 0.46→0.59 对齐（已由 T66 整批上机） | ✅ 2026-11-29 晚收口（父代理复跑 ime-single-stack C1–C9 FAIL=0） | `TASKS/next/T60.md` |
@@ -91,6 +91,7 @@
 | **T56** | §7 M 系列 5 条漂移已逐行合并 | 🟡 五行已合并；①补 ping/作废重做待用户裁决 | `TASKS/next/T56.md` |
 | **T71** | 设备 apt 更新（安全档） | ✅ 2026-11-29 晚已执行（116 升/0 删；自编件与内核不受影响） | `TASKS/next/T71.md` |
 | **T37** | 四处上游线程跟进（常设 D10 顺带）：gmobile !131 review、droidloom #69 表态、phoc… | 🟡 常设跟踪；!829 归档待核、协议结论后回 | `TASKS/next/T37.md` |
+| **T72** | 自编 phoc 0.59 的 Xwayland 路径被编成构建 staging 目录 ⇒ 设备无 X11（本机已用「装 xwayland + 软链」临时规避，需会话重启生效） | 🟡 本机规避已落；正解 = 重编带 `-Dxwayland-path=/usr/bin/Xwayland` | `TASKS/next/T72.md` |
 
 > **路由（2026-11-29 拆分）**：开放项正文（原行逐字）= `TASKS/next/T##.md`（索引 `TASKS/next/README.md`）；已收口行（本轮 19 行 + 前批 29 行）= `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` / `2026-11-29-§4.0a收口项下沉.md`。历史引用 `TASKS/NEXT.md T##` / §4.0a 由此跳转。
 

@@ -4,23 +4,23 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：869
+- 报告总数：873
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
+| `droidloom` | 33 | `droidloom-upstream-lane-20261130.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
-| `droidloom` | 32 | `droidloom-52-remainder-20261129.md` |
 | `upstream` | 31 | `upstream-backlog-audit-20261129.md` |
 | `mail` | 30 | `mail-inbox-20261121.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `doc` | 20 | `doc-audit-20261125.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `android` | 16 | `android-compat-route-decision-20261128.md` |
+| `comm` | 15 | `comm-track-20261130-b.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
-| `comm` | 14 | `comm-track-20261130.md` |
 | `phosh` | 13 | `phosh-appmenu-20261130.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `mobian` | 12 | `mobian-issue-20261129.md` |
@@ -43,8 +43,8 @@
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `device` | 6 | `device-window-20261121-night.md` |
 | `disk` | 6 | `disk-audit-20261126.md` |
+| `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
-| `dwc3` | 5 | `dwc3-v16-20261125.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
@@ -107,6 +107,7 @@
 | `lanes` | 2 | `lanes-consolidated-20261101.md` |
 | `local` | 2 | `local-cleanup-q24-q28-20261015.md` |
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
+| `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
 | `osk` | 2 | `osk-t49-keypad-menu-20261129.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
@@ -189,7 +190,6 @@
 | `mailbox` | 1 | `mailbox-cleanup-20261102.md` |
 | `mainline` | 1 | `mainline-upstream-audit-20261122.md` |
 | `mdss` | 1 | `mdss-int2-evidence-20261113.md` |
-| `mesa` | 1 | `mesa-a830-chipid-build-20261129.md` |
 | `migration` | 1 | `migration-rebuild-audit-20261017.md` |
 | `misc` | 1 | `misc-20261117.md` |
 | `moonlight` | 1 | `moonlight-client-deploy-20261127.md` |
@@ -340,6 +340,42 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
+## `droidloom`（33）
+
+- `droidloom-upstream-lane-20261130.md` — droidloom 常设 lane 第三轮（D24）：本地改动漂移清单 + 升级保改动机制 + 上游跟进草稿（2026-11-30）
+- `droidloom-52-remainder-20261129.md` — droidloom 0.1.0-52 余下三件重编（audio / devices / gpu-server，lane D 主机侧，2026-11-29）
+- `droidloom-52-wayland-t38-rebuild-20261129.md` — droidloom 0.1.0-52 重编 `droidloom-wayland`（T38/T43 两条 text_input 补丁回填）+ 上机替换（2026-11-29）
+- `droidloom-54-device-window-20261129.md` — droidloom 52→54 上机（2026-11-29，父代理）— **被 image 侧 input wire ABI 8 vs 9 挡住，已回滚**
+- `droidloom-54-pkg-prep-20261129.md` — droidloom 54 整包上机备料（2026-11-29，主机侧 lane）
+- `droidloom-54-rebuild-20261129.md` — droidloom 0.1.0-54 主机侧重编与验证（lane J，2026-11-29）
+- `droidloom-osk-backspace-20261129.md` — droidloom 里 OSK 退格失效（XHS 号段框）——三层定因、两枚补丁（2026-11-29）
+- `droidloom-eb-main-compare-20261128.md` — T42 残留：EvilBorsch eb/main 三条 commit vs 我方 00{2,3,4} 逐 hunk 对比（2026-11-28）
+- `droidloom-fork-survey-20261128.md` — droidloom 社区分支/分叉生态调查（2026-11-28）
+- `droidloom-osk-keypad-hide-20261128.md` — 新发现/回归记录（2026-11-28 收尾轮，用户真机报告）
+- `droidloom-upgrade-52-763-20261128.md` — droidloom 0.1.0-51 → 0.1.0-52（image）+ 本地 patch 重打 + `#763` 复判 —— T50 下一步第一动作
+- `droidloom-local-patches-20261127.md` — droidloom 本地 patch 备料 — 2026-11-27（D24 lane）
+- `droidloom-release-download-verify-20261127.md` — droidloom release 资产下载验证 + 「rayburst 报无效」取证（2026-11-27，父代理亲测）
+- `droidloom-t2-patches-t5-ime-20261127.md` — droidloom 本地 patch 落地（T2）+ 真重启后 IME 持久性（T5）—— 2026-11-27 深夜，上机
+- `droidloom-trime-default-20261127.md` — droidloom：Trime 落成默认中文输入法（T30）—— 2026-11-27 深夜，纯 adb 无人值守
+- `droidloom-upgrade-51-ime-20261127.md` — droidloom 0.1.0-49 → 0.1.0-51 升级 + 占位 IME 复判（T15/T3 收口，2026-11-27 晚，父代理上机）
+- `droidloom-upstream-cluster-20261127.md` — droidloom 上游缺陷聚类 + 社区分叉评估（D24 第二轮，主机侧，2026-11-27）
+- `droidloom-cell-network-20261126.md` — droidloom cell 无网根因（工单 D2）——U2 平板，2026-11-26
+- `droidloom-deploy-20261126.md` — droidloom 部署（工单 D）——U2 平板 TB322FC，2026-11-26
+- `droidloom-display-sizing-20261126.md` — droidloom 小红书「画面不全 / 同意弹窗被截断」定位（2026-11-26，父代理上机）
+- `droidloom-ime-keyboard-20261126.md` — droidloom 输入法：「输入第一个字符后键盘缩回、再也唤不出」（2026-11-26，父代理上机取证 + adb 自动化复现）
+- `droidloom-real-ime-20261126.md` — droidloom 真 IME 绕行（工单 D6）——Fossify Keyboard 装进 cell，三轮连续输入验收通过（2026-11-26）
+- `droidloom-upstream-lane-20261126.md` — droidloom 附属仓库整理 + 上游缺陷/社区分叉评估（D24 常设 lane，首轮 2026-11-26）
+- `droidloom-app-compat-20261125.md` — droidloom 应用兼容三问（GMS / Limbus Company / 小红书）——2026-11-25 静态取证
+- `droidloom-source-build-20261125.md` — droidloom 源码本地克隆与编译（2026-11-25 收尾轮）
+- `droidloom-l2-phoc-syncobj-20261111.md` — C12 L2：phoc 广告 `wp_linux_drm_syncobj_manager_v1`（主机侧全链打通 + aarch64 产物就位）
+- `droidloom-notifications-abi-20261111.md` — droidloom 通知通道 ABI 死循环定位（静态分析，2026-11-11）
+- `droidloom-status-20261111.md` — droidloom 现状与下一步（2026-11-11 盘点）
+- `droidloom-warn-20261111.md` — droidloom 告警收尾：doctor 全表 + invalid Android frame 定位（2026-11-11）
+- `droidloom-feasibility-20261110.md` — Waydroid 网络现状定案 + droidloom 可行性复评（2026-11-10，设备实测）
+- `droidloom-feasibility-20261108.md` — droidloom 可行性复核（2026-11-08）——在线增量 + 四门槛判定
+- `droidloom-build-device-plan-20261030.md` — droidloom 真实构建 + 上机计划（2026-10-31）
+- `droidloom-feasibility-plan-20261030.md` — droidloom 可行性规划（2026-10-30）
+
 ## `q28`（33）
 
 - `q28-ab-rig-20261116.md` — Q28 A/B 台架（a 槽 UEFI/GRUB）：搭台过程与 2026-11-16 18:19 卡死事件排查
@@ -375,41 +411,6 @@
 - `q28-dossier-A-project-history.md` — Q28 内部史料档案（A 卷 · 项目史）
 - `q28-dossier-B-mail-external.md` — Q28 类现象 — 邮件与外部资料档（B 卷）
 - `q28-dossier-C-device-evidence.md` — Q28 dossier-C —— 设备实测证据（watchdog 日志 / journal 全 boot / dmesg / sysfs）
-
-## `droidloom`（32）
-
-- `droidloom-52-remainder-20261129.md` — droidloom 0.1.0-52 余下三件重编（audio / devices / gpu-server，lane D 主机侧，2026-11-29）
-- `droidloom-52-wayland-t38-rebuild-20261129.md` — droidloom 0.1.0-52 重编 `droidloom-wayland`（T38/T43 两条 text_input 补丁回填）+ 上机替换（2026-11-29）
-- `droidloom-54-device-window-20261129.md` — droidloom 52→54 上机（2026-11-29，父代理）— **被 image 侧 input wire ABI 8 vs 9 挡住，已回滚**
-- `droidloom-54-pkg-prep-20261129.md` — droidloom 54 整包上机备料（2026-11-29，主机侧 lane）
-- `droidloom-54-rebuild-20261129.md` — droidloom 0.1.0-54 主机侧重编与验证（lane J，2026-11-29）
-- `droidloom-osk-backspace-20261129.md` — droidloom 里 OSK 退格失效（XHS 号段框）——三层定因、两枚补丁（2026-11-29）
-- `droidloom-eb-main-compare-20261128.md` — T42 残留：EvilBorsch eb/main 三条 commit vs 我方 00{2,3,4} 逐 hunk 对比（2026-11-28）
-- `droidloom-fork-survey-20261128.md` — droidloom 社区分支/分叉生态调查（2026-11-28）
-- `droidloom-osk-keypad-hide-20261128.md` — 新发现/回归记录（2026-11-28 收尾轮，用户真机报告）
-- `droidloom-upgrade-52-763-20261128.md` — droidloom 0.1.0-51 → 0.1.0-52（image）+ 本地 patch 重打 + `#763` 复判 —— T50 下一步第一动作
-- `droidloom-local-patches-20261127.md` — droidloom 本地 patch 备料 — 2026-11-27（D24 lane）
-- `droidloom-release-download-verify-20261127.md` — droidloom release 资产下载验证 + 「rayburst 报无效」取证（2026-11-27，父代理亲测）
-- `droidloom-t2-patches-t5-ime-20261127.md` — droidloom 本地 patch 落地（T2）+ 真重启后 IME 持久性（T5）—— 2026-11-27 深夜，上机
-- `droidloom-trime-default-20261127.md` — droidloom：Trime 落成默认中文输入法（T30）—— 2026-11-27 深夜，纯 adb 无人值守
-- `droidloom-upgrade-51-ime-20261127.md` — droidloom 0.1.0-49 → 0.1.0-51 升级 + 占位 IME 复判（T15/T3 收口，2026-11-27 晚，父代理上机）
-- `droidloom-upstream-cluster-20261127.md` — droidloom 上游缺陷聚类 + 社区分叉评估（D24 第二轮，主机侧，2026-11-27）
-- `droidloom-cell-network-20261126.md` — droidloom cell 无网根因（工单 D2）——U2 平板，2026-11-26
-- `droidloom-deploy-20261126.md` — droidloom 部署（工单 D）——U2 平板 TB322FC，2026-11-26
-- `droidloom-display-sizing-20261126.md` — droidloom 小红书「画面不全 / 同意弹窗被截断」定位（2026-11-26，父代理上机）
-- `droidloom-ime-keyboard-20261126.md` — droidloom 输入法：「输入第一个字符后键盘缩回、再也唤不出」（2026-11-26，父代理上机取证 + adb 自动化复现）
-- `droidloom-real-ime-20261126.md` — droidloom 真 IME 绕行（工单 D6）——Fossify Keyboard 装进 cell，三轮连续输入验收通过（2026-11-26）
-- `droidloom-upstream-lane-20261126.md` — droidloom 附属仓库整理 + 上游缺陷/社区分叉评估（D24 常设 lane，首轮 2026-11-26）
-- `droidloom-app-compat-20261125.md` — droidloom 应用兼容三问（GMS / Limbus Company / 小红书）——2026-11-25 静态取证
-- `droidloom-source-build-20261125.md` — droidloom 源码本地克隆与编译（2026-11-25 收尾轮）
-- `droidloom-l2-phoc-syncobj-20261111.md` — C12 L2：phoc 广告 `wp_linux_drm_syncobj_manager_v1`（主机侧全链打通 + aarch64 产物就位）
-- `droidloom-notifications-abi-20261111.md` — droidloom 通知通道 ABI 死循环定位（静态分析，2026-11-11）
-- `droidloom-status-20261111.md` — droidloom 现状与下一步（2026-11-11 盘点）
-- `droidloom-warn-20261111.md` — droidloom 告警收尾：doctor 全表 + invalid Android frame 定位（2026-11-11）
-- `droidloom-feasibility-20261110.md` — Waydroid 网络现状定案 + droidloom 可行性复评（2026-11-10，设备实测）
-- `droidloom-feasibility-20261108.md` — droidloom 可行性复核（2026-11-08）——在线增量 + 四门槛判定
-- `droidloom-build-device-plan-20261030.md` — droidloom 真实构建 + 上机计划（2026-10-31）
-- `droidloom-feasibility-plan-20261030.md` — droidloom 可行性规划（2026-10-30）
 
 ## `upstream`（31）
 
@@ -571,6 +572,24 @@
 - `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
 - `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
 
+## `comm`（15）
+
+- `comm-track-20261130-b.md` — D10 通信跟踪 · 2026-11-30（b 轮，常设 lane：**只读，零投递 / 零回帖 / 零 MR / 零订阅变更 / 零 commit**）
+- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
+- `comm-track-20261129b.md` — D10 通信跟踪 · 2026-11-29 第三轮（lane C，只读）
+- `comm-triage-20261127-b.md` — 通信复扫 D10-b（窗口 `2026-11-27T01:10Z` → `2026-11-27T03:29Z`）— 只读
+- `comm-triage-20261127-c.md` — 通信跟踪 D10-c（窗口 `2026-11-27T03:29Z` → `2026-11-27T04:07Z`）— 只读
+- `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
+- `comm-triage-20261126-d10.md` — D10 通信 lane 复扫（2026-11-25T11:25Z → 2026-11-26T04:20Z）— 只读
+- `comm-triage-20261126-d11.md` — 通信复扫 D11（2026-11-26T04:20Z → 05:55Z + GitLab 面）— 只读
+- `comm-triage-20261126.md` — 通信 lane 增量复扫（2026-11-25 01:45Z → 2026-11-25 22:11Z）— B4，只读
+- `comm-triage-20261125.md` — 通信 lane 增量复扫（2026-11-24 08:00Z → 2026-11-25 01:45Z）— D10，只读
+- `comm-triage-20261124-c.md` — 通信 lane 复扫（2026-11-24 03:0xZ / 11:0x CST）— D10 只读
+- `comm-triage-20261124-d.md` — 通信 lane 复扫（2026-11-24 11:5x CST）— D10 只读，第 2 轮
+- `comm-triage-20261124-e.md` — 通信 lane 复扫（2026-11-24 05:00Z → 08:30Z）— E 轮，只读
+- `comm-triage-20261123-b.md` — D10 通信跟踪（b 轮，下午）2026-11-23
+- `comm-triage-20261123.md` — D10 通信跟踪（邮件 + Mobian/phosh GitLab）2026-11-23
+
 ## `m1`（15）
 
 - `m1-u6-pas-dtbfw-leak-20261027.md` — U6 终审：`qcom_q6v5_pas` 的 DTB 固件在成功路径泄漏（D6 丢弃依据被推翻）
@@ -588,23 +607,6 @@
 - `m1-rebase-7.3rc7-execution-20261013.md` — M1 重基到 7.3-rc7：解冲突与系列完成执行报告（2026-10-13）
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
-
-## `comm`（14）
-
-- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
-- `comm-track-20261129b.md` — D10 通信跟踪 · 2026-11-29 第三轮（lane C，只读）
-- `comm-triage-20261127-b.md` — 通信复扫 D10-b（窗口 `2026-11-27T01:10Z` → `2026-11-27T03:29Z`）— 只读
-- `comm-triage-20261127-c.md` — 通信跟踪 D10-c（窗口 `2026-11-27T03:29Z` → `2026-11-27T04:07Z`）— 只读
-- `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
-- `comm-triage-20261126-d10.md` — D10 通信 lane 复扫（2026-11-25T11:25Z → 2026-11-26T04:20Z）— 只读
-- `comm-triage-20261126-d11.md` — 通信复扫 D11（2026-11-26T04:20Z → 05:55Z + GitLab 面）— 只读
-- `comm-triage-20261126.md` — 通信 lane 增量复扫（2026-11-25 01:45Z → 2026-11-25 22:11Z）— B4，只读
-- `comm-triage-20261125.md` — 通信 lane 增量复扫（2026-11-24 08:00Z → 2026-11-25 01:45Z）— D10，只读
-- `comm-triage-20261124-c.md` — 通信 lane 复扫（2026-11-24 03:0xZ / 11:0x CST）— D10 只读
-- `comm-triage-20261124-d.md` — 通信 lane 复扫（2026-11-24 11:5x CST）— D10 只读，第 2 轮
-- `comm-triage-20261124-e.md` — 通信 lane 复扫（2026-11-24 05:00Z → 08:30Z）— E 轮，只读
-- `comm-triage-20261123-b.md` — D10 通信跟踪（b 轮，下午）2026-11-23
-- `comm-triage-20261123.md` — D10 通信跟踪（邮件 + Mobian/phosh GitLab）2026-11-23
 
 ## `phosh`（13）
 
@@ -868,6 +870,15 @@
 - `disk-cleanup-20261116.md` — 磁盘清理第二轮执行账 — 2026-11-16（承接 `reports/disk-cleanup-20261115.md`）
 - `disk-cleanup-20261115.md` — 磁盘清理评估与执行账 — 2026-11-15（第二轮，承接 `.pi/reports/disk-audit-2026-11-15.md`）
 
+## `dwc3`（6）
+
+- `dwc3-v17-rebase-20261130.md` — dwc3 v16 → v17 rebase 到 v7.4-rc5（2026-11-30）
+- `dwc3-v16-20261125.md` — dwc3 v16 备料处置报告（2026-11-25）——**未投递，等放行**
+- `dwc3-g7-prep-20261121.md` — dwc3 v11 · G7 上机件备料（2026-11-21，主机侧）
+- `dwc3-v11-20261121.md` — dwc3 v11：sashiko 4 条逐条判定 + 改补丁 + 门禁（2026-11-21）
+- `dwc3-v10-plan-20261120.md` — dwc3 v9 → v10 备料方案（lane D，2026-11-20）
+- `dwc3-v9-plan-20261111.md` — dwc3 系列 v9 重构方案（Rob Herring 结构性反对 → port@0 双 endpoint + gpio-mux）
+
 ## `build`（5）
 
 - `build-env-cross-vs-podman-20261128.md` — 交叉编 sysroot vs podman：长期手动管理负担评估（2026-11-28，用户提问）
@@ -875,14 +886,6 @@
 - `build-residue-verify-20261125.md` — `build/` 对象残渣可重建性 —— 只读复核（2026-11-25）
 - `build-kernel-dsi-guard-20261124.md` — D5⑤：build-kernel.sh DSI 守卫 pristine 上游树假阳性 — 修复回执（2026-11-24）
 - `build-stage-no-danger-units-20261120.md` — lane C：构建器 stage 不装危险件（P0-2，2026-11-20）
-
-## `dwc3`（5）
-
-- `dwc3-v16-20261125.md` — dwc3 v16 备料处置报告（2026-11-25）——**未投递，等放行**
-- `dwc3-g7-prep-20261121.md` — dwc3 v11 · G7 上机件备料（2026-11-21，主机侧）
-- `dwc3-v11-20261121.md` — dwc3 v11：sashiko 4 条逐条判定 + 改补丁 + 门禁（2026-11-21）
-- `dwc3-v10-plan-20261120.md` — dwc3 v9 → v10 备料方案（lane D，2026-11-20）
-- `dwc3-v9-plan-20261111.md` — dwc3 系列 v9 重构方案（Rob Herring 结构性反对 → port@0 双 endpoint + gpio-mux）
 
 ## `git`（5）
 
@@ -1254,6 +1257,11 @@
 - `m8-rsc-ownership-20261031.md` — M8 RSC 归属静态取证：RSC/RSCC 是否属于 MDSS 可复位域（2026-10-31）
 - `m8-dispcc-v2-20261029.md` — M8 dispcc v2：复位落点迁到显示侧（msm_mdss_reset）— 2026-10-29
 
+## `mesa`（2）
+
+- `mesa-egl-rebuild-20261130.md` — Mesa 26.1.6 aarch64 重编（EGL 平台配全修复）— 2026-11-30
+- `mesa-a830-chipid-build-20261129.md` — 主机侧构建报告 — Mesa 26.1.6 + A830v1 chip-id（T70 / lane mesa-a830）
+
 ## `modular`（2）
 
 - `modular-driver-audit-20261026.md` — modular-driver-audit — 7.3 日常线（build/vk151）驱动模块化第二层审计
@@ -1595,10 +1603,6 @@
 ## `mdss`（1）
 
 - `mdss-int2-evidence-20261113.md` — MDSS/INT2 三问取证（B3）— 2026-11-13
-
-## `mesa`（1）
-
-- `mesa-a830-chipid-build-20261129.md` — 主机侧构建报告 — Mesa 26.1.6 + A830v1 chip-id（T70 / lane mesa-a830）
 
 ## `migration`（1）
 
