@@ -1,0 +1,94 @@
+diff --git a/runtime/droidloom-supervisor/src/development.rs b/runtime/droidloom-supervisor/src/development.rs
+index 90ee581..01ed0bd 100644
+--- a/runtime/droidloom-supervisor/src/development.rs
++++ b/runtime/droidloom-supervisor/src/development.rs
+@@ -37,6 +37,7 @@ const ANDROID_SHARED_STORAGE_ROOT: &str = "data/media/0";
+ const ANDROID_MEDIA_RW_ID: u32 = 1023;
+ const MEDIA_PROVIDER_PACKAGE: &str = "com.android.providers.media.module";
+ const DEVELOPMENT_SYSTEM_LOWER: &str = "system-lower";
++const REMOVED_APP_MASK_SOURCE: &str = "compat/removed-app";
+ const BINDERFS_NAME_MAX: usize = 255;
+ const BINDERFS_DEVICE_NAME_BYTES: usize = BINDERFS_NAME_MAX + 1;
+ const ANDROID_DENIAL_SOCKET: &str = "dev/socket/droidloom/denial";
+@@ -861,6 +862,7 @@ fn cleanup_runtime_directory(spec: &CellSpec) -> Result<(), DevelopmentError> {
+ pub fn enter_development_cell(spec: &CellSpec) -> Result<(), DevelopmentError> {
+     validate_development_inputs(spec)?;
+     make_mounts_private()?;
++    neutralize_sysfs_superblock_source()?;
+     let root = spec.runtime_dir.join("root");
+     let system_lower = spec.runtime_dir.join(DEVELOPMENT_SYSTEM_LOWER);
+     mount_read_only_image(&spec.image_dir.join("images/system.img"), &system_lower)?;
+@@ -902,6 +904,9 @@ pub fn enter_development_cell(spec: &CellSpec) -> Result<(), DevelopmentError> {
+         bind_mount(&init, &init, false)?;
+     }
+     for file_override in &spec.android_file_overrides {
++        if is_removed_app_mask(&file_override.source) {
++            continue;
++        }
+         let relative_target = file_override.target.strip_prefix("/").map_err(|_| {
+             DevelopmentError::InvalidInput(format!(
+                 "{} is not an absolute Android override target",
+@@ -1014,7 +1019,7 @@ pub fn enter_development_cell(spec: &CellSpec) -> Result<(), DevelopmentError> {
+             // properties are guaranteed to exist. Give the package-owned
+             // init adaptation an unambiguous early-boot marker instead.
+             .env(DROIDLOOM_CELL_MARKER_ENV, "1")
+-            .env("PATH", "/system/bin:/system/xbin:/vendor/bin:/vendor/xbin")
++            .env("PATH", "/system/bin:/vendor/bin:/vendor/xbin")
+             .env("ANDROID_ROOT", "/system")
+             .env("ANDROID_DATA", "/data")
+             .env("ANDROID_STORAGE", "/storage")
+@@ -1025,6 +1030,16 @@ pub fn enter_development_cell(spec: &CellSpec) -> Result<(), DevelopmentError> {
+     Err(io_error("exec Android init", error))
+ }
+ 
++// The base image hides a fixed set of stock apps by binding an empty
++// `compat/removed-app` directory over each app directory. Every such mask is
++// one more cell-only mount point on /system, so leave them out: the affected
++// apps reappear instead of being hidden.
++fn is_removed_app_mask(source: &Path) -> bool {
++    source
++        .to_str()
++        .is_some_and(|path| path.ends_with(REMOVED_APP_MASK_SOURCE))
++}
++
+ fn arm_android_init_parent_death() -> Result<(), DevelopmentError> {
+     // `unshare --kill-child` cannot run its exit handler after SIGKILL. Keep a
+     // kernel-enforced link from Android PID 1 to that exact namespace owner so
+@@ -1111,6 +1126,37 @@ fn make_mounts_private() -> Result<(), DevelopmentError> {
+     mount_syscall(None, Path::new("/"), None, "rprivate")
+ }
+ 
++// `ip netns exec` remounts sysfs with the network-namespace name as the
++// superblock source, so every subtree projected out of it (CPU discovery,
++// power supply, virtual block) reports that name as its source in the mount
++// tables Android reads. Replace the superblock with an identical, neutrally
++// named one before any subtree is projected: content, root and flags are
++// unchanged, only the reported source differs.
++fn neutralize_sysfs_superblock_source() -> Result<(), DevelopmentError> {
++    let sys = Path::new("/sys");
++    let sys_c = c_string(sys.as_os_str().as_bytes())?;
++    // SAFETY: `sys_c` is a NUL-terminated path that outlives the call.
++    let result = unsafe { libc::umount2(sys_c.as_ptr(), libc::MNT_DETACH) };
++    if result != 0 {
++        return Err(io_error(
++            "detach the network-namespace sysfs superblock",
++            io::Error::last_os_error(),
++        ));
++    }
++    mount_syscall(
++        Some(OsStr::new("sysfs")),
++        sys,
++        Some("sysfs"),
++        "ro,nosuid,nodev,noexec",
++    )?;
++    if !sys.join("devices").is_dir() {
++        return Err(DevelopmentError::InvalidInput(
++            "replacement sysfs mount does not expose /sys/devices".to_owned(),
++        ));
++    }
++    Ok(())
++}
++
+ fn mount_image(
+     filesystem: &str,
+     image: &Path,

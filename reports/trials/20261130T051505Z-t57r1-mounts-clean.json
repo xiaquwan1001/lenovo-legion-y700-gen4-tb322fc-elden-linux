@@ -1,0 +1,18 @@
+{
+  "label": "t57r1-mounts-clean",
+  "ts": "2026-11-30T05:15:05Z",
+  "vk": "",
+  "image": "build/droidloom-54-src/target/aarch64-unknown-linux-gnu/release/droidloomd",
+  "image_sha256": "2f44f1b0ab1ebf51a9f319bd829ad22d3e2c708828bd7866b0079539f6c56d8d",
+  "manifest": "",
+  "kernel_uts": "",
+  "kernel_payload_sha256": "",
+  "config_sha256": "",
+  "dtb_packed_sha256": "",
+  "reset_type": "warm",
+  "deploy": "in-place /usr/bin/{droidloomd,droidloom-supervisor} swap + systemctl restart droidloomd + user droidloom.service restart",
+  "probe": "appsealing-kill",
+  "verdict": "NEGATIVE",
+  "log_dir": "reports/artifacts/t57-r1-20261130",
+  "note": "R1 mounts cleanup (O1 sysfs s_id neutralized / O2 PATH without /system/xbin / O3 removed-app masks dropped): mounts droidloom 92->31, Kill Process still 3, RDD=1 ErrCode=20059, rolled back to c2e50dbc/6de3bc27"
+}

@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：904
+- 报告总数：906
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -16,7 +16,7 @@
 | `upstream` | 31 | `upstream-backlog-audit-20261129.md` |
 | `mail` | 30 | `mail-inbox-20261121.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
-| `comm` | 23 | `comm-track-20261130-b.md` |
+| `comm` | 24 | `comm-track-20261130-b.md` |
 | `doc` | 21 | `doc-health-list-20261130.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `android` | 16 | `android-compat-route-decision-20261128.md` |
@@ -85,6 +85,7 @@
 | `session` | 3 | `session-plan-20261121-night.md` |
 | `stale` | 3 | `stale-alpine-audit-docs-20261119.md` |
 | `stevia` | 3 | `stevia-059-build-20261129.md` |
+| `t57` | 3 | `t57-mounts-next-experiment-20261130.md` |
 | `t9` | 3 | `t9-sampler-restored-20261121.md` |
 | `tablet` | 3 | `tablet-night-runner-dryrun-20261031.md` |
 | `todo` | 3 | `todo-next-20261118.md` |
@@ -118,7 +119,6 @@
 | `t14` | 2 | `t14-s3s4s6-offline-verify-20261114.md` |
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
-| `t57` | 2 | `t57-mounts-next-experiment-20261130.md` |
 | `v4l2` | 2 | `v4l2-compliance-overlap-20261128.md` |
 | `v4l2loopback` | 2 | `v4l2loopback-73-upgrade-20261112.md` |
 | `vk127` | 2 | `vk127-sampling-20261017.md` |
@@ -515,7 +515,7 @@
 - `q24-stageA-20261012.md` — Q24 阶段 A（安全采集）实测 + 设备挂死事件（2026-10-12）
 - `q24-repro-20261011.md` — Q24 复现 + RPMh 现场取证（2026-10-11）
 
-## `comm`（23）
+## `comm`（24）
 
 - `comm-track-20261130-b.md` — D10 通信跟踪 · 2026-11-30（b 轮，常设 lane：**只读，零投递 / 零回帖 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130-c.md` — D10 通信跟踪 · 2026-11-30（c 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
@@ -526,6 +526,7 @@
 - `comm-track-20261130-h.md` — D10 通信跟踪 · 2026-11-30（h 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130-i.md` — D10 通信跟踪 · 2026-11-30（i 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130-j.md` — D10 通信跟踪 · 2026-11-30（j 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
+- `comm-track-20261130-k.md` — D10 通信跟踪 · 2026-11-30（k 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
 - `comm-track-20261129b.md` — D10 通信跟踪 · 2026-11-29 第三轮（lane C，只读）
 - `comm-triage-20261127-b.md` — 通信复扫 D10-b（窗口 `2026-11-27T01:10Z` → `2026-11-27T03:29Z`）— 只读
@@ -1173,6 +1174,12 @@
 - `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
 - `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
 
+## `t57`（3）
+
+- `t57-mounts-next-experiment-20261130.md` — T57 下一步判别性实验设计：mounts 文本 vs `getenforce=Disabled`（2026-11-30，纯主机侧）
+- `t57-r0-selinux-refuted-20261130.md` — T57 R0 实测：AppSealing 判定线程**完全不看 SELinux**，唯一脏输入就是 mounts 文本（2026-11-30，设备只读 tracing）
+- `t57-r1-mounts-20261130.md` — T57 R1 实测：mounts 文本被洗干净后 AppSealing 照杀 ⇒ **mounts 被排除**（2026-11-30，设备写操作，已回滚）
+
 ## `t9`（3）
 
 - `t9-sampler-restored-20261121.md` — T9 资源采样器在重建根后消失 —— 本轮恢复 + 固化 + 首条真数据
@@ -1340,11 +1347,6 @@
 
 - `t38-keypad-rootcause-20261128.md` — T38 定因（2026-11-28 第三阶段）：`commit_string("8")` 是干净的 —— 空格来自小红书分组格式；「收回」= droidloom 在 Android 侧 IME 被 IMMS 收起后 `disable()` 了宿主 text-input
 - `t38-keypad-split-20261128.md` — T38 单变量实验（2026-11-28 第二阶段）：数字键盘自隐 / 再唤不出，拆出两个独立结论
-
-## `t57`（2）
-
-- `t57-mounts-next-experiment-20261130.md` — T57 下一步判别性实验设计：mounts 文本 vs `getenforce=Disabled`（2026-11-30，纯主机侧）
-- `t57-r0-selinux-refuted-20261130.md` — T57 R0 实测：AppSealing 判定线程**完全不看 SELinux**，唯一脏输入就是 mounts 文本（2026-11-30，设备只读 tracing）
 
 ## `v4l2`（2）
 
