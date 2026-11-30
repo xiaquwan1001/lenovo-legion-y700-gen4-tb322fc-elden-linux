@@ -1,0 +1,7 @@
+tag	model	thr	vad	rep	wav	load_ms	mel_ms	encode_ms	decode_ms	total_ms	wall_ms	text
+prefix4	tiny-q5_1	8	on	1	prefix-4s.wav	28.56	3.14	179.99	1.74	350.86	368	欢迎大家给体验打磨院推出的语 
+prefix4	tiny-q5_1	8	on	2	prefix-4s.wav	32.40	2.87	173.81	1.91	394.36	409	欢迎大家给体验打磨院推出的语 
+prefix4	tiny-q5_1	8	on	3	prefix-4s.wav	28.47	3.32	180.88	2.50	340.52	360	欢迎大家给体验打磨院推出的语 
+prefix6	tiny-q5_1	8	on	1	prefix-6s.wav	56.41	3.83	161.91	0.00	449.09	469	欢迎大家给体验打磨院推出的银石边模型 
+prefix6	tiny-q5_1	8	on	2	prefix-6s.wav	32.92	3.67	229.20	0.00	548.96	571	欢迎大家给体验打磨院推出的银石边模型 
+prefix6	tiny-q5_1	8	on	3	prefix-6s.wav	50.55	3.54	209.51	0.00	543.15	569	欢迎大家给体验打磨院推出的银石边模型 

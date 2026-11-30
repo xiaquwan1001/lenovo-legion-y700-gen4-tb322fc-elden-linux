@@ -1,0 +1,29 @@
+tag	model	vad	wav	n	total_med	total_min	total_max	enc_med	dec_med	load_med	RTF	CER	text
+full	tiny-q5_1	on	zh1_16k.wav	3	269	269	285	119	0	27	0.049	7/19=36.8%	欢迎大家给体验打磨院推出的银石边模型
+full	base-q5_1	on	zh1_16k.wav	3	461	436	471	241	2	34	0.083	4/19=21.1%	欢迎大家来体验达莫远推出的运营识别模型
+full	small-q5_1	on	zh1_16k.wav	3	1298	1274	1521	893	5	72	0.234	2/19=10.5%	欢迎大家来体验打磨院推出的语音识别模型
+full	small-q8_0	on	zh1_16k.wav	3	1079	1061	1193	657	6	95	0.195	1/19=5.3%	欢迎大家来体验打摩院推出的语音识别模型
+full	base-f16	on	zh1_16k.wav	3	455	434	462	201	5	61	0.082	4/19=21.1%	欢迎大家来体验达莫院推出的云食别模型
+full-novad	tiny-q5_1	off	zh1_16k.wav	3	228	226	232	116	1	28	0.041	6/19=31.6%	欢迎大家来体验打磨院推出的银石边模型
+full-novad	base-q5_1	off	zh1_16k.wav	3	427	424	430	255	0	36	0.077	3/19=15.8%	欢迎大家来体验大魔院推出的遗音识别模型
+full-novad	small-q5_1	off	zh1_16k.wav	3	1258	1248	1543	902	5	70	0.227	2/19=10.5%	欢迎大家来体验打磨院推出的语音识别模型
+full-novad	small-q8_0	off	zh1_16k.wav	3	1053	1049	1067	663	7	94	0.190	2/19=10.5%	欢迎大家来体验打磨院推出的语音识别模型
+prefix4	base-q5_1	on	prefix-4s.wav	3	409	407	410	242	2	36	0.102	8/19=42.1%	欢迎大家来体验打模院推出的于
+prefix6	base-q5_1	on	prefix-6s.wav	3	470	459	471	242	2	35	0.078	4/19=21.1%	欢迎大家来体验达莫远推出的运营识别模型
+prefix4	small-q5_1	on	prefix-4s.wav	3	1213	1210	1356	884	5	72	0.303	11/19=57.9%	歡迎大家來體驗打磨院推出的語音
+prefix6	small-q5_1	on	prefix-6s.wav	3	1299	1277	1322	877	5	72	0.216	2/19=10.5%	欢迎大家来体验打磨院推出的语音识别模型
+
+== 端侧换算（T58 k 因子法）==
+model	bytes	host_total_med	k_total_ms	O(m)_ms	proj_ms	proj_s	O400_s	O1000_s	band_pm20_pct_s
+tiny-q5_1	32152673	269	661	314	975	0.98	1.01	0.94	0.78-1.17
+base-q5_1	59707625	461	1130	369	1500	1.50	1.56	1.44	1.20-1.80
+small-q5_1	190085487	1298	3182	630	3812	3.81	3.98	3.64	3.05-4.57
+small-q8_0	264464607	1079	2646	779	3425	3.42	3.57	3.28	2.74-4.11
+base-f16	147951465	455	1115	546	1660	1.66	1.72	1.60	1.33-1.99
+
+== partial 单次（4s/6s 前缀，-t 8 --vad，主机中位 → 端侧）==
+model	wav	host_total_med	enc_med	proj_ms	proj_s	band±20%
+base-q5_1	prefix-4s.wav	409	242	1372	1.37	1.10-1.65
+base-q5_1	prefix-6s.wav	470	242	1523	1.52	1.22-1.83
+small-q5_1	prefix-4s.wav	1213	884	3605	3.61	2.88-4.33
+small-q5_1	prefix-6s.wav	1299	877	3815	3.81	3.05-4.58

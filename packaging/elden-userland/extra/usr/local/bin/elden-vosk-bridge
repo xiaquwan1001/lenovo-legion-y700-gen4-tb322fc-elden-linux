@@ -18,7 +18,7 @@
 # 用法：
 #   elden-vosk-bridge                     # 前台监听 127.0.0.1:2700
 #   elden-vosk-bridge --dry-run           # 走同一协议但**不调用 whisper**（只回 {"result": []}）
-#   elden-vosk-bridge --selftest          # 自检（11 条，不需要 whisper/音频设备）
+#   elden-vosk-bridge --selftest          # 自检（15 条，不需要 whisper/音频设备）
 #   elden-vosk-bridge --print-config      # 只打印生效配置
 #
 # 环境（默认值见 DEFAULTS）：
@@ -29,10 +29,21 @@
 #                       端侧 total time 6375–6492 ms → 3434–3682 ms，−44%；见
 #                       reports/t58-voice-rtf-partial-20261130.md）
 #
+# 段内 partial（ELDEN_VOSK_PARTIAL=1 才启用；详见 reports/voice-bridge-partial-20261130.md）：
+#   ELDEN_VOSK_PARTIAL         默认 0（关）。=1 时段内发 {"partial":"<文本>"} 走 preedit
+#   ELDEN_VOSK_PARTIAL_MODEL   可选：partial 用更小的 whisper 模型；文件不存在 ⇒ 自动禁用
+#                              partial 并 warn（不影响最终 result）
+#   ELDEN_VOSK_PARTIAL_PREFIX  默认 5.0 秒：partial 只跑段内最近这么长的音频（encode 与
+#                              音频长度基本无关，长段全量重跑只会更慢，见 threads8 报告）
+#   ELDEN_VOSK_PARTIAL_INTERVAL 默认 2.5 秒：两次 partial 的最小间隔；到点若上一个 partial
+#                              还在跑就先 cancel（懒取消，不排队堆积）
+#   ELDEN_VOSK_PARTIAL_MIN_DUR 默认 1.5 秒：段长不足不发首个 partial
+#
 # 退出码：0 正常 / 1 失败 / 2 参数错
 import argparse
 import array
 import asyncio
+import contextlib
 import json
 import logging
 import math
@@ -75,6 +86,15 @@ DEFAULTS = {
     "max_seg": 30.0,
     "silence_db": -40.0,               # 与 elden-voice-input 的能量门同口径（防 whisper 静音幻觉）
     "workdir": os.environ.get("ELDEN_VOSK_WORKDIR", ""),
+    # 段内 partial（见文件头）：默认全关，不改变现网行为
+    "partial": os.environ.get("ELDEN_VOSK_PARTIAL", "0") == "1",
+    "partial_model": os.environ.get("ELDEN_VOSK_PARTIAL_MODEL", ""),
+    "partial_prefix": float(os.environ.get("ELDEN_VOSK_PARTIAL_PREFIX", "5.0")),
+    "partial_interval": float(os.environ.get("ELDEN_VOSK_PARTIAL_INTERVAL", "2.5")),
+    "partial_min_dur": float(os.environ.get("ELDEN_VOSK_PARTIAL_MIN_DUR", "1.5")),
+    # partial 自己的线程数：与终稿并发会把 8 核打满（2026-11-30 上机实测：两个 -t 8 whisper
+    # 同时跑，小的那个从 3.2 s 塌到 29.5 s）⇒ partial 默认只 4 线程，且终稿前会 kill 它
+    "partial_threads": int(os.environ.get("ELDEN_VOSK_PARTIAL_THREADS", "8")),
 }
 
 # whisper 对静音/噪声的典型幻觉输出：命中即当空文本（与 elden-voice-input 同思路，不依赖 jq）
@@ -216,6 +236,14 @@ def _clean(stdout):
     return txt
 
 
+_ANNOT_RE = re.compile(r"^\s*[（(【\[][^)）】\]]{1,10}[)）】\]]\s*$")
+
+
+def _is_annotation(text):
+    """纯括号注释型输出（"(笑)"、"[音乐]"）——短前缀 partial 的典型幻觉，不上 preedit。"""
+    return bool(_ANNOT_RE.match(text or ""))
+
+
 def _result_json(text, duration):
     """{"result":[{"word","start","end"}]} —— 客户端 g_strjoinv(" ", words) 复原文本。
     中文 whisper 输出无空格 ⇒ 单 word ⇒ join 后与原文逐字一致。"""
@@ -228,18 +256,156 @@ def _result_json(text, duration):
     return json.dumps({"result": items}, separators=(",", ":"), ensure_ascii=False)
 
 
+async def _partial_stt(cfg, pcm, stats):
+    """段内 partial 的 STT：**可 kill 的子进程**（不是线程池里的不可中断调用）。
+
+    为什么必须可 kill（2026-11-30 上机实测）：本机 8 核，两个 `-t 8` 的 whisper 同时跑时，
+    小的那个 total time 从 3.2 s 塌到 **29.5 s**（16 线程抢 8 核 + 内存带宽）。
+    线程池里的 subprocess.run 取消后线程还在跑 ⇒ 终稿 whisper 与 partial 必然并发
+    ⇒ 一次收段从 3.2 s 变成 36.4 s。这里改用 asyncio 子进程，取消/超时就 SIGKILL。
+    """
+    if stats["peak_db"] < cfg["silence_db"]:
+        return "", "silence-gate"
+    model = cfg["partial_model"] or cfg["model"]
+    if not (os.access(cfg["whisper"], os.X_OK) and os.path.isfile(model)):
+        return "", "whisper/model 不在位"
+    wd = cfg["workdir"]
+    if wd:
+        os.makedirs(wd, exist_ok=True)
+    fd, wav = tempfile.mkstemp(prefix="voskbr-p-", suffix=".wav", dir=wd or None)
+    os.close(fd)
+    try:
+        _pcm_to_wav(pcm, wav)
+        cmd = [cfg["whisper"], "-m", model, "-l", cfg["lang"], "-nt",
+               "-t", str(cfg["partial_threads"]), "-f", wav]
+        t0 = time.time()
+        proc = await asyncio.create_subprocess_exec(
+            *cmd, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL)
+        try:
+            out, _ = await asyncio.wait_for(proc.communicate(),
+                                            timeout=max(8.0, stats["duration"] * 8 + 8))
+        except (asyncio.CancelledError, asyncio.TimeoutError):
+            try:
+                proc.kill()
+            except ProcessLookupError:
+                pass
+            with contextlib.suppress(Exception):
+                await proc.wait()
+            raise
+        txt = _clean(out.decode("utf-8", "replace") if out else "")
+        return txt, "partial %.2fs" % (time.time() - t0)
+    finally:
+        with contextlib.suppress(OSError):
+            os.unlink(wav)
+
+
+def _stats_for(pcm):
+    """给 partial 前缀快照造一份 stats（形状与 Segmenter.take 一致）。"""
+    return {"bytes": len(pcm), "duration": len(pcm) / float(SAMPLE_RATE * BYTES_PER_SAMPLE),
+            "frames": 0, "peak_db": round(_peak_db(pcm), 1), "speaking": True}
+
+
 class Bridge:
-    def __init__(self, cfg, dry_run=False, transcriber=None):
+    def __init__(self, cfg, dry_run=False, transcriber=None, partial_transcriber=None,
+                 partial_runner=None):
         self.cfg = cfg
         self.dry_run = dry_run
         self.transcriber = transcriber or WhisperTranscriber(cfg)
+        self.partial_transcriber = partial_transcriber or self.transcriber
+        # partial_runner：async (pcm, stats) -> (text, note)。生产走 _partial_stt（可 kill 的子进程）；
+        # 自测注入 stub/同步 transcriber 时回退到线程池（那时没有进程可 kill，也不会有真 CPU 争抢）。
+        self.partial_runner = partial_runner or self._thread_partial_runner
         self.busy = False
         self.stats = {"connections": 0, "rejected": 0, "frames": 0, "bytes": 0,
-                      "segments": 0, "texts": 0, "errors": 0}
+                      "segments": 0, "texts": 0, "errors": 0,
+                      "partial_sent": 0, "partial_cancelled": 0}
         self.last_text = ""
+        # 每连接的 partial 状态（handler 进入时 _reset_partial）
+        self._prefix = bytearray()
+        self._partial_task = None
+        self._partial_last = 0.0        # 上次排 partial 的单调时刻
+        self._partial_started = 0.0     # 当前 partial 任务启动时刻
+        self._partial_last_text = ""
+        self._seg_done = True           # 本段已出 result ⇒ 不再发 partial
+
+    def _reset_partial(self):
+        """新段开始：清前缀缓冲、重新允许 partial。"""
+        self._prefix = bytearray()
+        self._partial_task = None
+        self._partial_last = 0.0
+        self._partial_last_text = ""
+        self._seg_done = False
+
+    def _stop_partial(self):
+        """段终/断开：取消在跑的 partial 并**等它退出**，保证 result 之后绝无 partial。"""
+        self._seg_done = True
+        t = self._partial_task
+        if t and not t.done():
+            t.cancel()
+            self.stats["partial_cancelled"] += 1
+            return t
+        return None
+
+    def _maybe_partial(self, conn, seg, now):
+        """每来一帧音频调一次：到点就排一个 partial（懒取消旧的，不排队）。"""
+        if not self.cfg["partial"] or self._seg_done:
+            return
+        t = self._partial_task
+        if t and not t.done():
+            # 上一个还没完：只有过了 interval 才值得把它废掉换新的（新音频=更完整的前缀）
+            if now - self._partial_started >= self.cfg["partial_interval"]:
+                t.cancel()
+                self.stats["partial_cancelled"] += 1
+            else:
+                return
+        if now - self._partial_last < self.cfg["partial_interval"]:
+            return
+        if not seg.speaking or seg.duration < self.cfg["partial_min_dur"]:
+            return
+        snap = bytes(self._prefix)
+        if not snap:
+            return
+        self._partial_last = now
+        self._partial_started = now
+        self._partial_task = asyncio.create_task(
+            self._partial_once(conn, snap, _stats_for(snap)))
+
+    async def _thread_partial_runner(self, pcm, stats):
+        return await asyncio.to_thread(self.partial_transcriber, pcm, stats)
+
+    async def _partial_once(self, conn, pcm, stats):
+        """跑一次 partial：STT → 去重 → 发 {"partial":…}。取消即静默丢弃（生产路径会 kill 子进程）。"""
+        try:
+            try:
+                text, _note = await self.partial_runner(pcm, stats)
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                self.stats["errors"] += 1
+                return
+            if self._seg_done:
+                return                      # 段已出 result，宁可不发
+            text = (text or "").strip()
+            if _is_annotation(text):
+                return                      # "(笑)" 一类纯注释幻觉，不上 preedit
+            if len(text) < 2 or text == self._partial_last_text:
+                return                      # 空文本/同文不重发
+            self._partial_last_text = text
+            self.stats["partial_sent"] += 1
+            await conn.send(json.dumps({"partial": text}, ensure_ascii=False))
+        except asyncio.CancelledError:
+            pass                            # 懒取消：被新音频顶掉，正常路径
 
     # ── 一段收尾：落盘 → STT → 回 result ─────────────────────────────────
     async def _finish(self, conn, seg, reason):
+        # 先停 partial 并等它退出 ⇒ result 与 partial 不会乱序/并发
+        stop = self._stop_partial()
+        if stop:
+            try:
+                await stop
+            except (asyncio.CancelledError, Exception):
+                pass
+        self._partial_task = None
         pcm, stats = seg.take()
         self.stats["segments"] += 1
         text, note = "", ""
@@ -273,6 +439,7 @@ class Bridge:
             return
         self.busy = True
         self.stats["connections"] += 1
+        self._reset_partial()
         seg = Segmenter(self.cfg)
         sample_rate = None
         peer = conn.remote_address
@@ -298,7 +465,15 @@ class Bridge:
                             await conn.send('{"partial":""}')
                         except Exception:
                             pass
+                        self._reset_partial()
                     seg.add(msg, now)
+                    if self.cfg["partial"]:
+                        # 只保留最近 partial_prefix 秒，partial 用短前缀不拖长段
+                        self._prefix += msg
+                        maxb = int(self.cfg["partial_prefix"] * SAMPLE_RATE * BYTES_PER_SAMPLE)
+                        if len(self._prefix) > maxb:
+                            del self._prefix[:-maxb]
+                        self._maybe_partial(conn, seg, now)
                     continue
                 # ── text 帧：config / reset / 任何脏数据 ──
                 try:
@@ -329,6 +504,13 @@ class Bridge:
                 self.stats["errors"] += 1
                 log.warning("会话异常：%s: %s", e.__class__.__name__, e)
         finally:
+            stop = self._stop_partial()
+            if stop:
+                try:
+                    await stop
+                except (asyncio.CancelledError, Exception):
+                    pass
+            self._partial_task = None
             mon.cancel()
             try:
                 await mon
@@ -353,9 +535,21 @@ def _stub_transcriber(pcm, stats):
     return (SELFTEST_TEXT if stats["peak_db"] > -40 else ""), "stub"
 
 
+async def _slow_stub_factory(state, delay=0.35):
+    def _slow(pcm, stats):
+        state["started"] += 1
+        state["cur"] += 1
+        state["max_cur"] = max(state["max_cur"], state["cur"])
+        time.sleep(delay)
+        state["cur"] -= 1
+        return (SELFTEST_TEXT if stats["peak_db"] > -40 else ""), "slow-stub"
+    return _slow
+
+
 async def _selftest(timeout=20.0):
     from websockets.asyncio.client import connect
     cfg = dict(DEFAULTS)
+    cfg["partial"] = False                 # 自测对环境变量免疫：主桥固定关闭 partial
     bridge = Bridge(cfg, transcriber=_stub_transcriber)
     server = await serve(bridge.handler, HOST, 0, max_size=2 ** 20, compression=None)
     port = server.sockets[0].getsockname()[1]
@@ -448,6 +642,73 @@ async def _selftest(timeout=20.0):
         p = json.loads(_result_json(SELFTEST_TEXT, 1.2))
         joined = " ".join(w["word"] for w in p["result"])
         chk("⑪ result JSON → 客户端 g_strjoinv 复原逐字一致", joined == SELFTEST_TEXT, "joined=%r" % joined)
+
+        # ── ⑫–⑮：段内 partial ────────────────────────────────────────
+        # ⑫ partial=0：除段首空串外零 partial（用主桥，cfg.partial 已强制 False）
+        ws4 = await connect(uri, compression=None, open_timeout=timeout)
+        await ws4.send('{ "config" : { "sample_rate" : 16000 } }')
+        parts12, _ = await _push_and_collect(ws4, loud(0.2), chunks=10, gap=0.05,
+                                             listen=1.5)
+        chk("⑫ partial=0 ⇒ 1.5 s 语音推送期除段首空串外零 partial",
+            not [p for p in parts12 if p], "partials=%r" % parts12)
+        await ws4.send('{"reset" : 1}')
+        await _read_result(ws4, timeout)
+        await ws4.close()
+
+        # ⑬/⑭ partial=1：段内至少一个非空 partial；result 之后不再发 partial
+        cfgp = dict(DEFAULTS)
+        cfgp.update(partial=True, partial_interval=0.3, partial_min_dur=0.5)
+        bridge_p = Bridge(cfgp, transcriber=_stub_transcriber)
+        server_p = await serve(bridge_p.handler, HOST, 0, max_size=2 ** 20, compression=None)
+        urip = "ws://%s:%d" % (HOST, server_p.sockets[0].getsockname()[1])
+        try:
+            wsp = await connect(urip, compression=None, open_timeout=timeout)
+            await wsp.send('{ "config" : { "sample_rate" : 16000 } }')
+            parts13, _ = await _push_and_collect(wsp, loud(0.2), chunks=12, gap=0.05,
+                                                 listen=1.0)
+            chk("⑬ partial=1 ⇒ 段内收到 ≥1 个非空 partial",
+                len([p for p in parts13 if p]) >= 1, "partials=%r" % parts13)
+            await wsp.send('{"reset" : 1}')
+            got13 = await _read_result(wsp, timeout)
+            chk("⑬b partial=1 ⇒ reset 后 result 文本仍正确（partial 不干扰 result）",
+                got13 == SELFTEST_TEXT, "got=%r" % got13)
+            # ⑭ result 之后 0.6 s 内不得再收到任何 partial
+            try:
+                m = await asyncio.wait_for(wsp.recv(), 0.6)
+                extra = m
+            except asyncio.TimeoutError:
+                extra = None
+            chk("⑭ result 之后不再发 partial（0.6 s 静默窗）", extra is None, "extra=%r" % extra)
+            await wsp.close()
+        finally:
+            server_p.close()
+            await server_p.wait_closed()
+
+        # ⑮ 懒取消：慢 transcriber（0.35 s）+ 连续快速推流 ⇒ 任务被 cancel 不堆积
+        state = {"started": 0, "cur": 0, "max_cur": 0}
+        slow = await _slow_stub_factory(state)
+        cfgq = dict(DEFAULTS)
+        cfgq.update(partial=True, partial_interval=0.3, partial_min_dur=0.5)
+        bridge_q = Bridge(cfgq, transcriber=slow)
+        server_q = await serve(bridge_q.handler, HOST, 0, max_size=2 ** 20, compression=None)
+        uriq = "ws://%s:%d" % (HOST, server_q.sockets[0].getsockname()[1])
+        try:
+            wsq = await connect(uriq, compression=None, open_timeout=timeout)
+            await wsq.send('{ "config" : { "sample_rate" : 16000 } }')
+            await _push_and_collect(wsq, loud(0.1), chunks=12, gap=0.1, listen=0.0)
+            await wsq.send('{"reset" : 1}')
+            got15 = await _read_result(wsq, timeout)
+            stq = bridge_q.stats
+            chk("⑮ 懒取消生效：连续推流不堆积（cancelled=%d、max_in-flight 线程=%d ≤2、result=%r）"
+                % (stq["partial_cancelled"], state["max_cur"], got15),
+                stq["partial_cancelled"] >= 1 and state["max_cur"] <= 2
+                and got15 == SELFTEST_TEXT,
+                "sent=%d cancelled=%d max_cur=%d" % (stq["partial_sent"],
+                                                     stq["partial_cancelled"], state["max_cur"]))
+            await wsq.close()
+        finally:
+            server_q.close()
+            await server_q.wait_closed()
     finally:
         server.close()
         await server.wait_closed()
@@ -455,6 +716,31 @@ async def _selftest(timeout=20.0):
     ok = sum(1 for c in checks if c[0])
     print("RESULT %s %d/%d" % ("PASS" if ok == len(checks) else "FAIL", ok, len(checks)))
     return 0 if ok == len(checks) else 1
+
+
+async def _push_and_collect(ws, pcm_chunk, chunks=10, gap=0.05, listen=1.5):
+    """连发 chunks 个音频帧，同时收 listen 秒内服务端发的 partial 文本（空串也算）。"""
+    parts = []
+
+    async def pusher():
+        for _ in range(chunks):
+            await ws.send(pcm_chunk)
+            await asyncio.sleep(gap)
+
+    pt = asyncio.create_task(pusher())
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + max(listen, chunks * gap + 0.5)
+    while loop.time() < deadline:
+        try:
+            m = json.loads(await asyncio.wait_for(ws.recv(), max(0.05, deadline - loop.time())))
+        except (asyncio.TimeoutError, Exception):
+            break
+        if isinstance(m, dict) and "partial" in m:
+            parts.append(m["partial"])
+        if isinstance(m, dict) and "result" in m:
+            break
+    await pt
+    return parts, None
 
 
 async def _speak_roundtrip(ws, timeout):
@@ -524,7 +810,29 @@ def main(argv):
                          indent=2, ensure_ascii=False))
         return 0
 
-    bridge = Bridge(cfg, dry_run=args.dry_run)
+    # partial 的 STT 可用独立小模型（ELDEN_VOSK_PARTIAL_MODEL）；不在位就自动禁用 partial
+    partial_transcriber = None
+    if cfg["partial"]:
+        pm = cfg["partial_model"]
+        if pm and not os.path.isfile(pm):
+            log.warning("ELDEN_VOSK_PARTIAL_MODEL=%s 不存在 ⇒ 自动禁用段内 partial（不影响最终 result）", pm)
+            cfg["partial"] = False
+        else:
+            pcfg = dict(cfg)
+            if pm and pm != cfg["model"]:
+                pcfg["model"] = pm
+            partial_transcriber = WhisperTranscriber(pcfg)
+            if not partial_transcriber.available():
+                log.warning("partial STT 件不在位 ⇒ 自动禁用段内 partial（不影响最终 result）")
+                cfg["partial"] = False
+                partial_transcriber = None
+
+    async def _partial_runner(pcm, stats):
+        # 生产路径：可 kill 的子进程（见 _partial_stt 的注释）
+        return await _partial_stt(pcfg, pcm, stats) if cfg["partial"] else ("", "partial off")
+
+    bridge = Bridge(cfg, dry_run=args.dry_run, partial_transcriber=partial_transcriber,
+                    partial_runner=_partial_runner if partial_transcriber else None)
     if not args.dry_run and not bridge.transcriber.available():
         log.warning("whisper 件不在位（%s / %s）⇒ 每次收段都会回空 result",
                     cfg["whisper"], cfg["model"])

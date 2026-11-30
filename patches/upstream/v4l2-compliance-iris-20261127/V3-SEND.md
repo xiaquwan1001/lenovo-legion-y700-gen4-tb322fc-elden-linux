@@ -1,4 +1,11 @@
-# v3（iris colorspace 单贴）：只改 commit message，**未发**
+# v3（iris colorspace 单贴）：只改 commit message —— **★2026-11-30 更正：v2 与 v3 都已实发**（本文原写「未发」是 11-28 早期状态）
+
+> **实际投递事实（2026-11-30 父代理从 lore 线程 mbox 逐字复核）**：v1 线程 `20261127152024.2149804-1-xiaqinghuan@mail.ustc.edu.cn` 现共 **7 封**：
+> cover + 1/3 + 2/3 + 3/3（11-27）、Bryan O'Donoghue `<6505dda0-f534-4705-bcea-ecf5f6b9ec30@kernel.org>`（11-27T16:04:09Z，"add Fixes: and Cc: stable"）、
+> **`[PATCH v2]` `<20261128003737.1300698-1-xiaqinghuan@mail.ustc.edu.cn>`（11-28T08:37:37+0800）**、
+> **`[PATCH v3]` `<20261128023628.24408-1-xiaqinghuan@mail.ustc.edu.cn>`（11-28T10:36:28+0800）**。
+> patchwork linuxtv 状态（2026-11-30 现查）：`2/3 changes-requested`（174907）/ **`v2 superseded`（175033）** / **`v3 under-review`（175036，delegate `0xB0D` = Bryan）**。
+> 之后 **0 封人类回复**（v3 静默 ≈2 天，不催）。⇒ 本轮**不需要再发任何东西**；原文下面「未发」段落仅作当时记录。
 
 - **产物**：`0003-v3-fill-default-colorspace.patch`（新文件；`0002-v2-…patch` 与 `SENT.md` 既有段落一字未动，
   v2 sha256 复跑仍 `35816a1bc7db3db9…`）
