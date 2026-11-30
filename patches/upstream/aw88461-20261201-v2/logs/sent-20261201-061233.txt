@@ -1,0 +1,3 @@
+0000-cover-letter.patch
+0001-ASoC-dt-bindings-awinic-aw88395-add-the-AW88461-vari.patch
+0002-ASoC-codecs-aw88461-add-the-Awinic-AW88461-speaker-a.patch

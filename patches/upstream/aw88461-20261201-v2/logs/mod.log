@@ -1,0 +1,21 @@
+make[1]: 进入目录“/tmp/aw88461-v2/tree/sound/soc/codecs”
+  LD [M]  snd-soc-aw88461.o
+  MODPOST Module.symvers
+WARNING: /tmp/aw88461-v2/b/Module.symvers is missing.
+         Modules may not have dependencies or modversions.
+         You may get many unresolved symbol errors.
+         You can set KBUILD_MODPOST_WARN=1 to turn errors into warning
+         if you want to proceed at your own risk.
+WARNING: modpost: snd-soc-adau7002.ko: symbol 'devm_kmalloc' undefined!
+WARNING: modpost: snd-soc-adau7002.ko: symbol 'platform_driver_unregister' undefined!
+WARNING: modpost: snd-soc-adau7002.ko: symbol 'devm_snd_soc_register_component' undefined!
+WARNING: modpost: snd-soc-adau7002.ko: symbol 'device_property_read_u32_array' undefined!
+WARNING: modpost: snd-soc-adau7002.ko: symbol 'snd_soc_dapm_regulator_event' undefined!
+WARNING: modpost: snd-soc-adau7002.ko: symbol 'snd_soc_dapm_to_component' undefined!
+WARNING: modpost: snd-soc-adau7002.ko: symbol '__platform_driver_register' undefined!
+WARNING: modpost: snd-soc-adau7002.ko: symbol 'msleep' undefined!
+WARNING: modpost: snd-soc-ak4613.ko: symbol '__udelay' undefined!
+WARNING: modpost: snd-soc-ak4613.ko: symbol 'regcache_cache_only' undefined!
+WARNING: modpost: suppressed 3108 unresolved symbol warnings because there were too many)
+  LD [M]  snd-soc-aw88461.ko
+make[1]: 离开目录“/tmp/aw88461-v2/tree/sound/soc/codecs”

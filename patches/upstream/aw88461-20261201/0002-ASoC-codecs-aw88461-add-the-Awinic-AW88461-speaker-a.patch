@@ -15,13 +15,18 @@ volume ramp in both directions.  That sequencing runs from a work item
 because the PCM trigger callback itself runs in atomic context.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Assisted-by: LLM
 ---
  sound/soc/codecs/Kconfig   |  13 +
  sound/soc/codecs/Makefile  |   2 +
  sound/soc/codecs/aw88461.c | 547 +++++++++++++++++++++++++++++++++++++
  3 files changed, 562 insertions(+)
  create mode 100644 sound/soc/codecs/aw88461.c
+
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
 
 diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
 index ba59dab..e4642e2 100644

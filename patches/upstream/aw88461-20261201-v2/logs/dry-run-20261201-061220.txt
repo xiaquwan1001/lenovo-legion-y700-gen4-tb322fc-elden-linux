@@ -1,0 +1,115 @@
+0000-cover-letter.patch
+0001-ASoC-dt-bindings-awinic-aw88395-add-the-AW88461-vari.patch
+0002-ASoC-codecs-aw88461-add-the-Awinic-AW88461-speaker-a.patch
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<broonie@kernel.org>
+RCPT TO:<lgirdwood@gmail.com>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<wangweidong.a@awinic.com>
+RCPT TO:<perex@perex.cz>
+RCPT TO:<tiwai@suse.com>
+RCPT TO:<linux-sound@vger.kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<alsa-devel@alsa-project.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	wangweidong.a@awinic.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	alsa-devel@alsa-project.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] ASoC: aw88461: add the Awinic AW88461 speaker amplifier
+Date: Tue,  1 Dec 2026 06:12:18 +0800
+Message-ID: <20261130221220.163968-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<broonie@kernel.org>
+RCPT TO:<lgirdwood@gmail.com>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<wangweidong.a@awinic.com>
+RCPT TO:<perex@perex.cz>
+RCPT TO:<tiwai@suse.com>
+RCPT TO:<linux-sound@vger.kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<alsa-devel@alsa-project.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	wangweidong.a@awinic.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	alsa-devel@alsa-project.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 1/2] ASoC: dt-bindings: awinic,aw88395: add the AW88461 variant
+Date: Tue,  1 Dec 2026 06:12:19 +0800
+Message-ID: <20261130221220.163968-2-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130221220.163968-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261130221220.163968-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<broonie@kernel.org>
+RCPT TO:<lgirdwood@gmail.com>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<wangweidong.a@awinic.com>
+RCPT TO:<perex@perex.cz>
+RCPT TO:<tiwai@suse.com>
+RCPT TO:<linux-sound@vger.kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<alsa-devel@alsa-project.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	wangweidong.a@awinic.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	alsa-devel@alsa-project.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 2/2] ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver
+Date: Tue,  1 Dec 2026 06:12:20 +0800
+Message-ID: <20261130221220.163968-3-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130221220.163968-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261130221220.163968-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK

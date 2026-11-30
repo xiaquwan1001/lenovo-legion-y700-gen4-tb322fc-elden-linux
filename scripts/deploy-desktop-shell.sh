@@ -749,6 +749,8 @@ fi
 #   ① 四个文件在位（app / apply / .desktop / conf），且 app 的 sha 与仓内一致（防半装）
 #   ② `elden-keyboard-apply --check` rc=0（conf 可解析、能算出要写的键值）
 #   ③ 应用 import 得动 GTK4 + Adw（缺 gir1.2-gtk-4.0 / gir1.2-adw-1 时界面起不来，且报错只在 stderr）
+#   ⚠ 2026-12-01：本节的 .desktop（D18 v0）已 `NoDisplay=true`（网格入口让给 §23 的 v1：两代同 Name=键盘设置），
+#   **件仍必须在位**（判据①不看可见性），可见性由 §23 ⑤ 断言。
 KS_DIR=$ROOT/packaging/elden-userland/files
 KS_APP_SHA=$(sha256sum "$KS_DIR/usr/local/bin/elden-keyboard-settings" 2>/dev/null | awk '{print $1}')
 _ks_bad=$("${SSH[@]}" 'for f in /usr/local/bin/elden-keyboard-settings /usr/local/sbin/elden-keyboard-apply /usr/share/applications/elden-keyboard-settings.desktop /etc/elden-keyboard.conf; do [ -e "$f" ] || echo "MISS $f"; done; command -v python3 >/dev/null || echo "MISS python3"' 2>/dev/null || true)
@@ -1131,6 +1133,41 @@ if [ -f "$VI_BIN_SRC" ] && [ -f "$VI_DESK_SRC" ]; then
 	fi
 fi
 
+# >>> kbd-grid-dedup（§23 ⑤ 的工具；主机侧自测见下方注释，设备侧由 §23 ⑤ 调用）
+#   「应用网格里有几个可见的『键盘设置』」= 扫 XDG 两个 applications 目录里这两个基名，跳过
+#   NoDisplay=true 的件，输出 `VISIBLE<TAB>Name<TAB>路径`。背景（2026-12-01）：D18 v0
+#   （`elden-keyboard-settings`，写 /etc/environment，已废）与 v1（`elden-kbd-settings`）两代 GUI
+#   的 .desktop 都叫「键盘设置」⇒ 网格并排两个同名图标；v0 那份（files/…/elden-keyboard-settings.desktop）
+#   置 NoDisplay=true 保留件不删（§16 仍靠它判四件在位），网格只留 v1。
+#   自测（主机侧、无设备）：本段只吃 $KBD_GRID_DIRS ⇒ 造两棵临时树用同一段程序判红/绿：
+#     eval "$(sed -n '/^KBD_GRID_DIRS=/,/^# <<< kbd-grid-dedup/p' scripts/deploy-desktop-shell.sh)"
+#     out=$(printf '%s\n' "$KBD_GRID_PROG" | KBD_GRID_DIRS="<dirA> <dirB>" sh); kbd_grid_verdict "$out"; echo rc=$?
+KBD_GRID_DIRS=${KBD_GRID_DIRS:-/usr/share/applications /usr/local/share/applications}
+KBD_GRID_PROG='
+for d in $KBD_GRID_DIRS; do
+	for n in elden-kbd-settings elden-keyboard-settings; do
+		f=$d/$n.desktop
+		[ -f "$f" ] || continue
+		nd=$(sed -n "s/^NoDisplay[[:space:]]*=[[:space:]]*//p" "$f" | tail -1)
+		case "$nd" in [Tt]rue) continue ;; esac
+		nm=$(sed -n "s/^Name[[:space:]]*=[[:space:]]*//p" "$f" | tail -1)
+		printf "VISIBLE\t%s\t%s\n" "$nm" "$f"
+	done
+done'
+# kbd_grid_verdict <KBD_GRID_PROG 的输出> ⇒ rc=0 且打印「可见 1 个：<路径>」，否则打印原因并 rc=1
+kbd_grid_verdict() {
+	local vis dup
+	vis=$(printf '%s\n' "$1" | grep -c '^VISIBLE')
+	dup=$(printf '%s\n' "$1" | awk -F'\t' '/^VISIBLE/{print $2}' | sort | uniq -d | paste -sd, -)
+	if [ "$vis" = 1 ] && [ -z "$dup" ]; then
+		printf '可见 1 个：%s\n' "$(printf '%s\n' "$1" | awk -F'\t' '/^VISIBLE/{print $3}')"
+		return 0
+	fi
+	printf '可见 %s 个（要求恰好 1）；重复 Name=：%s\n' "$vis" "${dup:-无}"
+	return 1
+}
+# <<< kbd-grid-dedup
+
 # 23) 自研「键盘设置」GUI（D18 v1：震动强度 / 按键声音；2026-11-30）
 #   ⚠️ 节号说明：同日另一 lane 的「语音输入」抢先占了 §22（本文件里已在其上方）⇒ 本节取 §23。
 #   控制面事实（reports/d18-kbd-settings-v1-20261130.md §1）：Stevia 0.59 的按键反馈**只**走
@@ -1139,9 +1176,11 @@ fi
 #   ⇒ /etc/environment 那套（0.46 osk-stub 自打补丁）已废；唯一活写入面 =
 #   gsettings `org.sigxcpu.feedbackd`：max-haptic-strength（震动强度）/ profile（按键声音档位）。
 #   两件是「设备上本来没有」的新增件，故源在 extra/（不进 files/ 逐字比对）。
-#   判据四件：① 两件 sha 与仓内一致；② 设备上 `--selftest` 绿（改后必回滚，终态=原值）；
+#   判据五件：① 两件 sha 与仓内一致；② 设备上 `--selftest` 绿（改后必回滚，终态=原值）；
 #   ③ .desktop 过 desktop-file-validate 且 update-desktop-database rc=0（应用网格识别）；
-#   ④ `--dry-run` rc=0 且认出控制面 schema（schema 漂走 = 本件失效，必须先发现）。
+#   ④ `--dry-run` rc=0 且认出控制面 schema（schema 漂走 = 本件失效，必须先发现）；
+#   ⑤ 应用网格里「键盘设置」**可见**条目恰好 1 个且可见条目 Name= 不撞（2026-12-01 加，见下方
+#      kbd-grid-dedup 段：D18 v0/v1 两代 .desktop 同 Name，v0 已置 NoDisplay=true）。
 echo "== 23) 自研「键盘设置」GUI（elden-kbd-settings，D18 v1）=="
 KBD_SRC=$ROOT/packaging/elden-userland/extra/usr/local/bin/elden-kbd-settings
 KBD_DESK_SRC=$ROOT/packaging/elden-userland/extra/usr/share/applications/elden-kbd-settings.desktop
@@ -1189,6 +1228,13 @@ if [ -f "$KBD_SRC" ] && [ -f "$KBD_DESK_SRC" ]; then
 		ok "--dry-run 认出控制面（org.sigxcpu.feedbackd）"
 	else
 		no "--dry-run 未认出控制面（feedbackd schema 漂了 / 导入失败）⇒ $(printf '%s' "$_dr" | tail -2 | tr '\n' ' ')"
+	fi
+	# ⑤ 应用网格里「键盘设置」只有一个可见条目（两代 .desktop 同 Name；v0 已置 NoDisplay=true）
+	_grid=$(printf '%s\n' "$KBD_GRID_PROG" | "${SSH[@]}" "KBD_GRID_DIRS='$KBD_GRID_DIRS' sh -s" 2>/dev/null || true)
+	if _gv=$(kbd_grid_verdict "$_grid"); then
+		ok "应用网格「键盘设置」可见条目唯一（$_gv）"
+	else
+		no "应用网格「键盘设置」重复或缺失（$_gv）⇒ 旧代 .desktop 应带 NoDisplay=true；改完重跑本脚本装新件"
 	fi
 fi
 

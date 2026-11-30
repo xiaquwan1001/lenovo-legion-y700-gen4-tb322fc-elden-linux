@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：940
+- 报告总数：943
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -25,9 +25,9 @@
 | `mobian` | 14 | `mobian-fork-ci-diagnosis-20261130.md` |
 | `ime` | 12 | `ime-059-schema-align-20261130.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
+| `device` | 11 | `device-probe-20261201.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `comms` | 10 | `comms-track-20261129-b.md` |
-| `device` | 10 | `device-automation-inventory-20261130.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
@@ -92,6 +92,7 @@
 | `apk` | 2 | `apk-install-verbs-20261129.md` |
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
 | `aw86927` | 2 | `aw86927-series-20261027.md` |
+| `aw88461` | 2 | `aw88461-sashiko-review-20261201.md` |
 | `battmgr` | 2 | `battmgr-v17-rebase-20261129.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
 | `code` | 2 | `code-boundary-preinject-20261031.md` |
@@ -138,7 +139,6 @@
 | `assets` | 1 | `assets-inventory-20261023.md` |
 | `atspi` | 1 | `atspi-probe-20261130.md` |
 | `autonomous` | 1 | `autonomous-test-cycle-20261125.md` |
-| `aw88461` | 1 | `aw88461-upstream-prep-20261201.md` |
 | `b1` | 1 | `b1-csiphy-recheck-20261113.md` |
 | `b2` | 1 | `b2-camss-0003-recheck-20261113.md` |
 | `backup` | 1 | `backup-triage-20261118.md` |
@@ -159,6 +159,7 @@
 | `coresight` | 1 | `coresight-list-subscribe-20261127.md` |
 | `counts` | 1 | `counts-gate-20261107.md` |
 | `d1` | 1 | `d1-host-side-20261123.md` |
+| `d10` | 1 | `d10-monitor-20261201.md` |
 | `d13` | 1 | `d13-gesture-leniency-20261128.md` |
 | `d14` | 1 | `d14-reverse-wiring-20261128.md` |
 | `daily` | 1 | `daily-linux-deploy-20261122.md` |
@@ -712,6 +713,20 @@
 - `m3-missing-support-matrix-20261013.md` — M3 缺口矩阵 — 板 DTS 依赖项的上游支持面（2026-10-13）
 - `m3-series-plan-20261013.md` — M3 板支持系列 — 拆分计划与验收口径（2026-10-13）
 
+## `device`（11）
+
+- `device-probe-20261201.md` — 设备只读取证 — GPU speedbin / 音频 aw88461 / 健康速览（2026-12-01）
+- `device-automation-inventory-20261130.md` — 设备自动化调试/控制能力盘点（TB322FC / elden）
+- `device-ctl-20261130.md` — device-ctl — 平板统一控制 CLI（工单 B 落地报告）
+- `device-ctl-integration-20261130.md` — 工单 G：`scripts/device-ctl` 接入清单（只读盘点，2026-11-30）
+- `device-regression-20261130.md` — 统一设备回归入口 `scripts/device-regression.sh`（2026-11-30）
+- `device-window-20261121-night.md` — 设备窗口清单（2026-11-21 夜，待用户放行）
+- `device-status-20261119.md` — 设备可用性核查：U2 `HA2EXB0E` —— 「ABL 内存类硬件故障 / 全原厂态等送修 ⇒ 不再上机」作废（2026-11-19）
+- `device-session-20261116-vk192.md` — vk192 上机 + 持久化（2026-11-16）
+- `device-session-20261113-vk191.md` — 设备会话 — 2026-11-13 夜：vk191 ramdisk 零写盘验证 + s2idle 复测
+- `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
+- `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
+
 ## `sensors`（11）
 
 - `sensors-attach-flap-pdleak-20261129.md` — 传感器链 33 小时静默死亡：`elden-sensorspd` 每 190 s 杀一次 → DSP PD 泄漏 → ENOSPC（2026-11-29 父代理现场）
@@ -738,19 +753,6 @@
 - `comms-track-20261128.md` — D10 通信跟踪（窗口 `2026-11-26T22:02Z` → `2026-11-27T22:17Z`）— 邮件 / lore / Mobian / phosh / GitHub（只读）
 - `comms-track-20261127-c.md` — 通信跟踪 D10-c 增量（窗口 `2026-11-27T03:20Z` → `2026-11-27T12:32Z`）— 只读
 - `comms-track-20261127.md` — D10 通信跟踪（2026-11-27，只读快照）— 邮件 / GitLab / GitHub / 其他
-
-## `device`（10）
-
-- `device-automation-inventory-20261130.md` — 设备自动化调试/控制能力盘点（TB322FC / elden）
-- `device-ctl-20261130.md` — device-ctl — 平板统一控制 CLI（工单 B 落地报告）
-- `device-ctl-integration-20261130.md` — 工单 G：`scripts/device-ctl` 接入清单（只读盘点，2026-11-30）
-- `device-regression-20261130.md` — 统一设备回归入口 `scripts/device-regression.sh`（2026-11-30）
-- `device-window-20261121-night.md` — 设备窗口清单（2026-11-21 夜，待用户放行）
-- `device-status-20261119.md` — 设备可用性核查：U2 `HA2EXB0E` —— 「ABL 内存类硬件故障 / 全原厂态等送修 ⇒ 不再上机」作废（2026-11-19）
-- `device-session-20261116-vk192.md` — vk192 上机 + 持久化（2026-11-16）
-- `device-session-20261113-vk191.md` — 设备会话 — 2026-11-13 夜：vk191 ramdisk 零写盘验证 + s2idle 复测
-- `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
-- `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
 
 ## `b5`（9）
 
@@ -1242,6 +1244,11 @@
 - `aw86927-series-20261027.md` — U4：`aw86927` 固件波形能力 5 提交上游系列草案（2026-10-27）
 - `aw86927-series-v2-20261027.md` — aw86927 系列 v2（无固件路径）构建与门禁（2026-10-27 晚）
 
+## `aw88461`（2）
+
+- `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
+- `aw88461-upstream-prep-20261201.md` — aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
+
 ## `battmgr`（2）
 
 - `battmgr-v17-rebase-20261129.md` — battmgr M2-A2 rebase 到 v7.4-rc4（v3 重生成）—— 2026-11-29
@@ -1463,10 +1470,6 @@
 
 - `autonomous-test-cycle-20261125.md` — 自主测试闭环：BL ⇄ Linux 双腿验证 + `scripts/autotest-cycle.sh`（2026-11-25）
 
-## `aw88461`（1）
-
-- `aw88461-upstream-prep-20261201.md` — aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
-
 ## `b1`（1）
 
 - `b1-csiphy-recheck-20261113.md` — B1 复核：camss CSIPHY 2.4.0 对账（实证，2026-11-13 夜）
@@ -1546,6 +1549,10 @@
 ## `d1`（1）
 
 - `d1-host-side-20261123.md` — D1 主机侧：hexagonrpcd 不进构建器 + 时间基线自愈（2026-11-23）
+
+## `d10`（1）
+
+- `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
 
 ## `d13`（1）
 

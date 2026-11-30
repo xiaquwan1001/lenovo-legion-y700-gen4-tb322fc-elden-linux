@@ -1,0 +1,50 @@
+From 4b5e4214a42bad007f39869c48937e79bcb3c0b4 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Tue, 1 Dec 2026 06:06:24 +0800
+Subject: [PATCH v2 1/2] ASoC: dt-bindings: awinic,aw88395: add the AW88461
+ variant
+
+The AW88461 belongs to the same Awinic amplifier family as the AW88395 but
+is always wired to a reset GPIO and always needs an ACF firmware image, so
+those two properties are made mandatory for this compatible only.  The part
+has no phase-sync input, so awinic,sync-flag is rejected for it.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+ .../devicetree/bindings/sound/awinic,aw88395.yaml     | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml b/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
+index b9abb10..20a74e9 100644
+--- a/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
++++ b/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
+@@ -23,6 +23,7 @@ properties:
+       - awinic,aw88261
+       - awinic,aw88395
+       - awinic,aw88399
++      - awinic,aw88461
+ 
+   reg:
+     maxItems: 1
+@@ -60,6 +61,16 @@ required:
+ 
+ allOf:
+   - $ref: dai-common.yaml#
++  - if:
++      properties:
++        compatible:
++          const: awinic,aw88461
++    then:
++      required:
++        - reset-gpios
++        - firmware-name
++      properties:
++        awinic,sync-flag: false
+   - if:
+       properties:
+         compatible:

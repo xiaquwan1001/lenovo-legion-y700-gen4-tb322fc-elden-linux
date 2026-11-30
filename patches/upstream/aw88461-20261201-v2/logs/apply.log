@@ -1,0 +1,7 @@
+# apply gate (worktree @ v7.4-rc3)
+aebb72744764 Linux 7.4-rc3
+ .../devicetree/bindings/sound/awinic,aw88395.yaml  |  11 +
+ sound/soc/codecs/Kconfig                           |  14 +
+ sound/soc/codecs/Makefile                          |   2 +
+ sound/soc/codecs/aw88461.c                         | 645 +++++++++++++++++++++
+ 4 files changed, 672 insertions(+)

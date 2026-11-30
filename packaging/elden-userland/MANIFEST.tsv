@@ -97,7 +97,7 @@ dst	kind	sha256	size	mode	repo_src
 /usr/local/sbin/wifi-scan-refresh.sh	script	c50e42c8f45b2071d2d04cf58106c738a716122b1d89648fc636b4b09fbce233	4524	755	files/usr/local/sbin/wifi-scan-refresh.sh
 /usr/share/applications/apk-install.desktop	script	9729709db2791adf0f75f7ec2c35402f48fb3a80ba2be98bd1ed0de9d775eadf	405	644	files/usr/share/applications/apk-install.desktop
 /usr/share/applications/apk-manager.desktop	script	15269ea60aa8e4fa1c3f29684d0db5629946b18e4407069cbfa5f847849d1833	348	644	files/usr/share/applications/apk-manager.desktop
-/usr/share/applications/elden-keyboard-settings.desktop	data	916273cb7b1e85fb75b5475884e9cf162d6b2a5c91240bc96ea860fdbf9125e4	265	644	files/usr/share/applications/elden-keyboard-settings.desktop
+/usr/share/applications/elden-keyboard-settings.desktop	data	db82cfd7b419e166586e929aa97aa4366230f78596e2da0b24d7415d895c4d2c	658	644	files/usr/share/applications/elden-keyboard-settings.desktop
 /usr/share/elden-pinyin/META.json	data	0a335765af01671246672ff1809de19f7ea4d4aee42fd5e7d7a3f1b4895569c7	139	644	files/usr/share/elden-pinyin/META.json
 /usr/share/elden-pinyin/shards/a.json	data	065b56eeabdb422fbb4bd5aeddbfaa08cfd194da9b6ea4df065e97050fac5f84	31552	644	files/usr/share/elden-pinyin/shards/a.json
 /usr/share/elden-pinyin/shards/b.json	data	bb0c459911d2f776024ab46fad9bf7f4095d8af350c6880a875c9cb63de56b6b	135360	644	files/usr/share/elden-pinyin/shards/b.json

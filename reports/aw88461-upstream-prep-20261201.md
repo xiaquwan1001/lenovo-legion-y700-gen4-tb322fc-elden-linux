@@ -1,6 +1,7 @@
 # aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
 
-**状态：纯本地备料，未投递、未发信。** 产物 = `patches/upstream/aw88461-20261201/`（2 枚补丁 + `README.md` + `GATES.md` + `logs/`）。
+**状态（2026-12-01 06:0x 现查更新）：v1 已于 2026-11-30T23:28+0800 实发（3 封 250，cover `<20261130152838.979263-1>`；lore/patchwork 已归档）；sashiko-bot 5 条自动评审 → v2 整改件 `patches/upstream/aw88461-20261201-v2/`（过全门禁，发送受阻于 keyring 锁）。**
+> 本文以下正文保留 v1 备料时的原始读数（547 行驱动等）；v2 后的数字以 `patches/upstream/aw88461-20261201-v2/README.md` 与 `reports/aw88461-sashiko-review-20261201.md` 为准。 产物 = `patches/upstream/aw88461-20261201/`（2 枚补丁 + `README.md` + `GATES.md` + `logs/`）。
 任务来源 = `TASKS/UPSTREAM.md` 末节缺口台账 **G-E1**（`awinic,aw88461`；上游 `sound/soc/codecs/aw88461.c` 404）。
 
 > **★父代理独立复核（2026-11-30T14:1xZ）**：`wc -l` = 547 / `sha256sum` 前缀 `ba583b08` ✓；在独立 worktree（`mainline/master` = `fe6ff8d5d675c`，7.4.0-rc5）上 `git apply --check` **2/2 rc=0**、apply 后 `aw88461.c` 与 binding yaml 与 `build/daily` **逐字节相同**（`diff -q` 空）、`checkpatch --strict --ignore BAD_SIGN_OFF` = **0E/1W**（W = MAINTAINERS 提示，与报告一致）。
