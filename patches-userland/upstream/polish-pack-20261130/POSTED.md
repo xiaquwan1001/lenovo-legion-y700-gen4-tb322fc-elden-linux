@@ -47,3 +47,34 @@ curl -s -H "PRIVATE-TOKEN: $TOKEN" ".../merge_requests/2005/notes?sort=asc" | jq
 
 - `out/mail-20261130/SENT.md` 记的 fd.o `wayland-protocols#343` 实质回复（note `3818229`，2026-11-30T07:37:24Z）属**更早的一次用户手工投递**，已在 SENT 里报备；fd.o 无 PAT ⇒ 只能网页复核。
 - 本目录除 `POSTED.md`（本文件）与 `stevia-closeout/`（草案）外无新增；**没有任何 API 写操作**。
+
+## 五、2026-11-30 21:2x 用户授权后由父代理用 API/CLI 完成的两条（网页操作反复失败，代理通道正常）
+
+### 5.1 `stevia!344` 关闭 + 把落点问题搬到 `stevia#127`
+
+| 动作 | 接口 | 结果 |
+|---|---|---|
+| 关闭评论 | `POST /projects/19269/merge_requests/344/notes` | note **`2951812`**，`2026-11-30T13:24:06.408Z`，正文 = 关闭+指向 #127 |
+| 关闭 MR | `PUT /projects/19269/merge_requests/344`，`state_event=close` | `state=closed`，`closed_at=2026-11-30T13:24:09.988Z`，`sha=32d3f319`（未改代码） |
+| 落点追问 | `POST /projects/19269/issues/127/notes` | note **`2951813`**，`13:24:18.804Z`，9 行 / 836 字符（含 `Assisted-by:`） |
+
+> 与草案的差异：草案原本要「新开一条 placement issue」，实际改为**复用已存在的 #127**（同一 bug 的 issue，11-29 就开着）——
+> 这是 `reports/upstream-open-issues-dedupe-20261130.md` 的纪律，也是 guidog「cut down the noise」的直接落实。
+> 文件 `stevia-closeout/{close-comment,issue-body,issue-title}` 仍在，`README.md` 已写明方案 A（复用 #127）是推荐路径。
+
+### 5.2 `phosh!2005` 的 commit 补 `Assisted-by:` 并压短（force-push）
+
+- 通道：`git clone https://oauth2:<PAT>@gitlab.gnome.org/xuqianhui1001/phosh.git`（fork，`source_project_id=41528`），
+  `git commit --amend -F`，`git push --force-with-lease=monitor-power-mode-unavailable:5300355a30f4…`。
+- **代码零改动**：amend 前后 `HEAD^{tree}` 都是 `bcdc8d63a1dbe701b1cf6f3995a575bda09cff3c`（同值即证）。
+- 提交信息：**1401 字符 / 21 行 → 875 字符 / 18 行**，新增 `Assisted-by: pi coding agent (LLM); reviewed and edited by the author.`，
+  保留 `Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>`（末行；tag 顺序 = Assisted-by 后接 Signed-off-by）。
+- 新 sha **`1cee9e7e`**，MR `updated_at=2026-11-30T13:25:19.296Z`，`state=opened`、`draft=false`、
+  描述仍是 740 字符 / 9 行（未被这次 push 改动）；新 pipeline `1155875` = `running`（旧 sha 的 `1152598` = success）。
+- 复核命令：`GET /projects/16747/merge_requests/2005`（sha/描述）、`GET …/2005/commits`（`Assisted-by`/`Signed-off-by` 均 True）、
+  `GET …/2005/pipelines`（`1155875 running`）。
+
+### 5.3 通道备注（给下次省时间）
+
+GNOME API 本时段对同一 URL **间歇**返回 `406`（走代理）或 `502`（直连），同一命令隔几秒即 200；实测 10 连发全 200。
+⇒ 判据是「重试后 200」，**不要**把 406/502 当 token 失效或项目不可见。脚本 `/tmp/glapi.sh`（5 次重试、代理）本轮临时用，未入库。
