@@ -181,3 +181,5 @@ $S 'ls /sys/fs/pstore/'
 ```
 
 **禁做（本轮教训）**：`cat`/`od`/`dd` `/sys/bus/nvmem/devices/qfprom0/nvmem`；`devmem` 碰 GPU aperture；`cat /sys/kernel/debug/dri/*/gpu`。
+
+> 本次复位事故已在 `PITFALLS #778` 行登记（2026-12-01 第 4 次复现，条目位置 `PITFALLS/README.md` #778）。

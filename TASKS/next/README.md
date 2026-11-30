@@ -19,9 +19,9 @@
 | **T58** | 🟡 A 需重编 osk-stub；B 需一次设备窗 | `TASKS/next/T58.md` |
 | **T60** | 🟡 0.59 对齐已评估；分层升级未执行 | `TASKS/next/T60.md` |
 | **T67** | 🟡 主机侧已出件 + MR 备料齐；未上机（T41 前 | `TASKS/next/T67.md` |
-| **T69** | 🟡 ①②已出件；B1/B3 待上机读真值 | `TASKS/next/T69.md` |
+| **T69** | 🟡 ①②已出件；B1/B3 真值已取（B3 已做 = fuse `0xe8` ⇒ speedbin 2）；chip id 5000/5001 口径待裁 | `TASKS/next/T69.md` |
 | **T70** | ⬜ 未开工（主机侧备料已齐） | `TASKS/next/T70.md` |
-| **T56** | 🟡 五行已合并；①补 ping/作废重做待用户裁 | `TASKS/next/T56.md` |
+| **T56** | 🟢 已结项（事实消解）：五行已合并；① 待裁二元因 A2 v3 已于 2026-11-29T09:19Z 实投而不复存在 | `TASKS/next/T56.md` |
 | **T37** | 🟡 常设跟踪；!829 归档待核、协议结论后回 | `TASKS/next/T37.md` |
 | **T71** | ✅ 2026-11-29 晚已执行（116 升/0 删；自编件与内核不受影响） | `TASKS/next/T71.md` |
 | **T72** | ✅ 规避→**正解已落地**（wrapper `WLR_XWAYLAND`）：两轮会话重启后 `xdpyinfo` 通、软链已删 | `TASKS/next/T72.md` |

@@ -89,9 +89,9 @@
 | **T58** | 输入法语音输入（A：stevia 0.59 speech 回移；B：pw-record+whisper 临时链） 🟡 无人 E2E PASS + OSK 语音键桥协议级 PASS（Whisper RTF 0.62）；余 = ① 真人口述一句上屏 ② completion 模式输入框上真点一次（需人/解锁会话）；中文流式 partial 已在桥侧做通 | `TASKS/next/T58.md` |
 | **T60** | phosh 系 0.46→0.59 对齐（已由 T66 整批上机） | ✅ 2026-11-29 晚收口（父代理复跑 ime-single-stack C1–C9 FAIL=0） | `TASKS/next/T60.md` |
 | **T67** | 内核 LTS 重放（仅作 Mobian MR 前置）：主机侧已出件、未上机 | 🟡 主机侧已出件 + MR 备料齐（deb 40.8 MB / 1494 .ko）；未上机（只作 Mobian MR 前置）；**原「T41 前置」已解除**（账号已批、fork 分支已推） | `TASKS/next/T67.md` |
-| **T69** | 跟上游内核差量（a830 已进 mainline：A 类可删 ~330 行 / B 类 8 处适配） | 🟡 B1 chip id 已上机（vk199）；B3 speedbin 待取 fuse | `TASKS/next/T69.md` |
+| **T69** | 跟上游内核差量（a830 已进 mainline：A 类可删 ~330 行 / B 类 8 处适配） | 🟡 B1 chip id 已上机（vk199）；**B3 已做（2026-12-01 只读取证：fuse `0xe8`=232 ⇒ speedbin 2，`supported_hw=BIT(2)`）**；chip id 5000/5001 口径待裁 | `TASKS/next/T69.md` |
 | **T70** | Mesa 缺 Adreno 830v1 表项 ⇒ 解锁 GPU chip id 0x44050001 | ✅ 2026-11-29 晚收口（5001 上机 + vk199 持久化，830v1 硬件渲染） | `TASKS/next/T70.md` |
-| **T56** | §7 M 系列 5 条漂移已逐行合并 | 🟡 五行已合并；①补 ping/作废重做待用户裁决 | `TASKS/next/T56.md` |
+| **T56** | §7 M 系列 5 条漂移已逐行合并 | 🟢 已结项（事实消解）：五行已合并；~~①补 ping/作废重做待用户裁决~~ → 2026-12-01 收敛 = A2 v3 已于 2026-11-29T09:19Z 实投（`reports/battmgr-v17-send-20261129.md`，MID `20261129091917.1324744-1`）⇒ 二元不再存在；余 = 等维护者，12-09 时间闸后再议 ping | `TASKS/next/T56.md` |
 | **T71** | 设备 apt 更新（安全档） | ✅ 2026-11-29 晚已执行（116 升/0 删；自编件与内核不受影响） | `TASKS/next/T71.md` |
 | **T37** | 四处上游线程跟进（常设 D10 顺带）：gmobile !131 review、droidloom #69 表态、phoc… | 🟡 常设跟踪；已投 fd.o #343（opened）+ 酷安 2 篇；gmobile `!131` 标题已对齐；`stevia!344` 已 closed 搬 #127；余 = `phoc!829` 归档复核（等协议层结论）+ `phoc#125` 搬运待裁。**手势协议外部参考与 keysym 否决记录**（pointer-gestures 三阶段先例、phoc `layer_surface_effects_v1`、river、at-spi）= `reports/gesture-protocol-references-20261201.md` | `TASKS/next/T37.md` |
 | **T72** | 自编 phoc 0.59 的 Xwayland 路径被编成构建 staging 目录 ⇒ 设备无 X11 | ✅ 2026-11-30 收口：正解 = wrapper 加 `WLR_XWAYLAND=/usr/bin/Xwayland`（phoc 0.59 **无** `xwayland-path` meson 选项，`XWAYLAND_PATH` 编在 wlroots 0.20 subproject）；`xwayland` 已进 `deploy-desktop-shell.sh` PKGS、`verify.sh` 加 F3 判据、规避软链已删、两轮重启复核 | `TASKS/next/T72.md` |
