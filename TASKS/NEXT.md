@@ -53,7 +53,7 @@
 | **D16** | 我们自己 patch 过的 systemd 单元没部署到设备（`verify.sh` 的 5 条 FAIL 背后） | ✅（2026-11-27 晚：传感器竞态固化成 `elden-sensorproxy-sync` + deploy §19 四件判据，真重启与失败路径双验） | `TASKS/dim/D16.md` |
 | **D17** | 开机早期两个 A/B 守护单元都踩「块设备还没枚举」 | ✅（2026-11-28 父代理复核本 boot journal：`qbootctl-mark: slot b marked successful (after 0 x 2s wait)` + `ab-mark-successful` 读到 `_b` 零写盘幂等，无 FAIL 单元） | `TASKS/dim/D17.md` |
 | **D18** | 自研「键盘设置」GUI（用户 2026-11-25 提：震动强度 / 词库引擎 / 按键声音 / 自定义功能键） | 🟡 | `TASKS/dim/D18.md` |
-> **D18 上游化评估（2026-11-30）**：`reports/d18-upstream-eval-20261130.md` —— 震动强度的 udev 规则在 Debian sid `feedbackd 0.8.11-1` 里已有（我们的只是 trixie 0.8.2 的 workaround）；按键声音是上游内容缺口；词库引擎/功能键该去贡献 MR 而非新开 issue。
+> **D18 上游化评估（2026-11-30）**：`reports/d18-upstream-eval-20261130.md` —— 震动强度的 udev 规则在 Debian sid `feedbackd 0.8.11-1` 里已有（我们的只是 trixie 0.8.2 的 workaround）；按键声音是上游内容缺口；词库引擎/功能键该去贡献 MR 而非新开 issue。 **落地**：设备 feedbackd 已升 0.8.11-1 并删掉本机 udev workaround（`reports/feedbackd-0811-upgrade-20261130.md`）。
 | **D20** | 下载通道（rayburst/aria2）GitHub release 302+SAS hang | 🟢 过时（2026-11-28 用户裁决：不再跟踪，删待办项；原取证留档） | `TASKS/dim/D20.md` |
 | **D19** | 无人值守上机闭环（BL ⇄ Linux） | ✅ | `TASKS/dim/D19.md` |
 | **D21** | Gunyah 线现状 （拓展项，用户 2026-11-26 要求「至少一个 lane 负责 gunyah」） | ✅ | `TASKS/dim/D21.md` |

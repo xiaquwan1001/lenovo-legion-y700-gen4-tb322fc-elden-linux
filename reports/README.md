@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：908
+- 报告总数：909
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -169,6 +169,7 @@
 | `esp` | 1 | `esp-gpt-apply-automation-20261118.md` |
 | `evidence` | 1 | `evidence-channel-20261126.md` |
 | `f1` | 1 | `f1-f3-wcn-firstprobe-20261014.md` |
+| `feedbackd` | 1 | `feedbackd-0811-upgrade-20261130.md` |
 | `firefox` | 1 | `firefox-crash-20261125.md` |
 | `front` | 1 | `front-camera-flash-20261019.md` |
 | `fs` | 1 | `fs-dedup-20261127.md` |
@@ -1554,6 +1555,10 @@
 ## `f1`（1）
 
 - `f1-f3-wcn-firstprobe-20261014.md` — WCN 首探修法：内核内自动重发（F1/F2/F3，2026-10-14/15）
+
+## `feedbackd`（1）
+
+- `feedbackd-0811-upgrade-20261130.md` — 设备 feedbackd 0.8.2 → 0.8.11 升级：删掉我们的 aw86927 udev workaround（2026-11-30，设备写操作）
 
 ## `firefox`（1）
 

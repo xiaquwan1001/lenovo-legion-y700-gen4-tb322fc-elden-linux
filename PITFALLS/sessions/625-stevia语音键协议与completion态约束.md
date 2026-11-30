@@ -40,3 +40,12 @@
 - ⇒ `/etc/udev/rules.d/99-elden-haptics.rules` 属**本机 workaround**；设备升到 feedbackd ≥0.8.5 后应删除并复核
   `udevadm info /sys/class/input/event2 | grep FEEDBACKD_TYPE` 仍为 `vibra`（那时由 `72-feedbackd.rules` 提供）。
 - Debian 无 trixie-backports 版本（`sources.debian.org` 现查：`trixie 0.8.2-1` / `forky,sid 0.8.11-1`）。
+
+### ★2026-11-30 已落地：workaround 退役
+
+设备上把 `feedbackd`/`feedbackd-common` 从 trixie `0.8.2-1` 升到 sid `0.8.11-1`（依赖模拟 0 卸载，件已备份
+`/root/feedbackd-backup-20261130/`），然后 **删掉 `/etc/udev/rules.d/99-elden-haptics.rules`**：
+`udevadm info /sys/class/input/event2` 仍给 `FEEDBACKD_TYPE=vibra` + `TAGS=:uaccess:`（由包内
+`/usr/lib/udev/rules.d/72-feedbackd.rules` 提供），feedbackd 仍持有 event2/event3，`ffrumble /dev/input/event2 200 0x8000`
+= `rumble ON id=0`、`fbcli -E button-pressed` 无报错。`scripts/deploy-haptic-sound.sh` 已改成「设备包内规则命中即 SKIP 并删本机件」。
+全账 = `reports/feedbackd-0811-upgrade-20261130.md`。

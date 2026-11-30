@@ -42,12 +42,23 @@ EOF
 deploy() {
 	S_alive || { echo "设备不在 Linux（$TAB）"; exit 1; }
 	echo "== 1. udev 规则（写前留证）"
+	# 2026-11-30：feedbackd >= 0.8.5 的 /usr/lib/udev/rules.d/72-feedbackd.rules 已自带
+	# `ATTRS{name}=="aw86927-haptics"`（Debian sid 0.8.11-1 起）⇒ 那就**不要再写本机规则**
+	# （重复规则会让「升级后自动回归上游」这件事失真）。判据用包内文件内容，不看版本号字符串。
+	if S "grep -qs aw86927-haptics /usr/lib/udev/rules.d/72-feedbackd.rules"; then
+		echo "SKIP: 上游 feedbackd 已覆盖 aw86927（/usr/lib/udev/rules.d/72-feedbackd.rules）"
+		S "rm -f $RULE" >/dev/null 2>&1 || true
+		S "udevadm control --reload-rules && udevadm trigger --subsystem-match=input --action=change"
+		check_rule || exit 1
+		echo "== 1b. 跳过本机规则，继续按键音"
+	else
 	S "ls -l /etc/udev/rules.d/ | tail -3"
 	S "cat > $RULE" <<EOF
 $(rule_body)
 EOF
 	S "udevadm control --reload-rules && udevadm trigger --subsystem-match=input --action=change"
 	check_rule || exit 1
+	fi
 
 	echo "== 2. button-pressed.oga（写前留证）"
 	S "ls -l $SND 2>&1; ls -l /usr/share/sounds/freedesktop/stereo/ | head -3"
