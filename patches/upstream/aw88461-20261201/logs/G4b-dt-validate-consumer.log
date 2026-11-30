@@ -1,0 +1,10 @@
+---- consumer-ok
+rc=0
+---- consumer-no-fw
+consumer-no-fw.dtb: amplifier@34 (awinic,aw88461): 'firmware-name' is a required property
+	from schema $id: http://devicetree.org/schemas/sound/awinic,aw88395.yaml
+rc=0
+---- consumer-syncflag
+consumer-syncflag.dtb: amplifier@34 (awinic,aw88461): False schema does not allow True
+	from schema $id: http://devicetree.org/schemas/sound/awinic,aw88395.yaml
+rc=0

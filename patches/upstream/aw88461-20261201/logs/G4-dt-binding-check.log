@@ -1,0 +1,8 @@
+make[1]: 进入目录“/tmp/aw88461-prep/build”
+  SCHEMA  Documentation/devicetree/bindings/processed-schema.json
+  CHKDT   /tmp/aw88461-prep/tree/Documentation/devicetree/bindings
+  LINT    /tmp/aw88461-prep/tree/Documentation/devicetree/bindings
+  STYLE   /tmp/aw88461-prep/tree/Documentation/devicetree/bindings
+  DTEX    Documentation/devicetree/bindings/sound/awinic,aw88395.example.dts
+  DTC [C] Documentation/devicetree/bindings/sound/awinic,aw88395.example.dtb
+make[1]: 离开目录“/tmp/aw88461-prep/build”

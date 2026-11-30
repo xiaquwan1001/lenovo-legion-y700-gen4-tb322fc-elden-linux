@@ -1,0 +1,29 @@
+/dts-v1/;
+
+/ {
+	model = "test";
+	compatible = "test,test";
+	#address-cells = <1>;
+	#size-cells = <1>;
+
+	gpio: gpio {
+		gpio-controller;
+		#gpio-cells = <2>;
+	};
+
+	i2c {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		amplifier@34 {
+			compatible = "awinic,aw88461";
+			reg = <0x34>;
+			#sound-dai-cells = <0>;
+			reset-gpios = <&gpio 120 1>;
+			firmware-name = "awinic/y700-gen4-speakers.bin";
+			awinic,sync-flag;
+			awinic,audio-channel = <0>;
+			sound-name-prefix = "Left";
+		};
+	};
+};

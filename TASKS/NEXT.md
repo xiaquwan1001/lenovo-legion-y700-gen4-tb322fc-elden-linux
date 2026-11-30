@@ -32,6 +32,7 @@
 > **D10 m 轮（2026-11-30）**：`reports/comm-track-20261130-m.md` —— 仍零增量；GNOME 反面复现为**间歇**（l 轮 406、m 轮 200，节点未变）⇒ 遇 406 先重试/换出口，不要当成 token 或节点固定问题。
 > **D10 n/o 轮（2026-11-30，子代理无 shell 时的父代理补轮 + 恢复工具后的正式轮）**：`reports/comm-track-20261130-n.md`（邮件两封待动作判完：Pengyu 已回信闭环、Jie Gan 无需回；三 PAT 全 200）与 `reports/comm-track-20261130-o.md`（**唯一真增量 = fd.o #343 多出我方占位 note**；salsa 真实 project path 修正为 `Mobian-team/devices/kernels/qcom-linux`；补记 DSI-PHY v3 的 Dmitry `Reviewed-by`）。
 > **D10 p 轮（2026-11-30，窗口 6 h，真增量 6 条）**：`reports/comm-track-20261130-p.md` —— `agx` 在 fd.o `wayland-protocols#343` 否掉「手势进协议/阈值进协议」、主张 intent-only + `xdg-nav`（对方已回两条，我方 `12:29Z` 收敛为 intent-only 等 ack）；wayland-devel 首条人类回复（同一结论）**需回**；`phosh!2013` 被 `guidog` 关闭并点名「human-in-the-loop / 削噪音」；我方据此开 `p-m-s#143`。
+> **D10 q 轮（2026-11-30，窗口 `12:50Z→14:05Z`，真增量 4 条）**：`reports/comm-track-20261130-q.md` —— **唯一人类消息 = `guidog` 在 `stevia#127` 的方法论批评**（指「happens always」被其证伪，要求 Wayland trace + 最小复现客户端）**需回且需用户过目措辞**；另 3 条为我方状态变更（关 `stevia!344`、`phosh!2005` rebase 推、回 #127）。patchwork 通道恢复（p 轮 Anubis 全挡已作废）并发现 pstore `M11` 状态变 `handled-elsewhere` 而内容级未进树（矛盾，待查，不据此重投）。
 > **★2026-11-26 拆分**：本表只留「号 / 维度 / 状态 / 详情」；**开放项、需设备、权威指针逐行在 `TASKS/dim/D##.md`**
 > （每份 = 拆分前原行逐字；索引 = `TASKS/dim/README.md`）。要看某维度的现状全文就点进去，别在本表里塞长文。
 
@@ -62,7 +63,7 @@
 | **D21** | Gunyah 线现状 （拓展项，用户 2026-11-26 要求「至少一个 lane 负责 gunyah」） | ✅ | `TASKS/dim/D21.md` |
 | **D22** | 核实「传感器驱动有问题」这个说法（用户 2026-11-26 要求单独 lane 核实） | ✅ | `TASKS/dim/D22.md` |
 | **D23** | 崩溃取证通道（用户 2026-11-26「先修取证」） | ⛔ | `TASKS/dim/D23.md` |
-| **D24** | droidloom 附属仓库整理 + 上游缺陷/社区分叉评估（用户 2026-11-26 设常设 lane；**首轮已收口 2026-11-26，待办见行内**） | 🟡 | `TASKS/dim/D24.md` |
+| **D24** | droidloom 附属仓库整理 + 上游缺陷/社区分叉评估（用户 2026-11-26 设常设 lane；**首轮已收口 2026-11-26，待办见行内**） | 🟡 第三轮已收口（J1 5/6 在位、004 已补回、上游 55 零成本）；横竖屏根因已锁 ⇒ 上游 #79 + 本机 `T73`；余 = 升级 55 前先修 `droidloom-54-upgrade.sh` 的 004 判据 | `TASKS/dim/D24.md` |
 | **D25** | 应用网格长按菜单：标记「适合移动应用」+ 卸载（用户 2026-11-30 需求；**两项在机可用 + 真删已验证 + 标记项已投上游 !2013**） | ✅ 2026-11-30 收口（用户实测卸载 Zutty 真删；标记项 MR [phosh !2013](https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/2013) pipeline 18/18 绿） | `TASKS/dim/D25.md` |
 
 **维度互斥/依赖**：D1 必须先于 D7（ESP 在机的面）；D3④ 与 D1 共用一次上机窗；D4 与 D1 争同一收发窗口（**分时**）；D2 的 G7 与 D4 不可同轮（都要 a/b 槽控制权）。
@@ -81,33 +82,33 @@
 |---|---|---|---|
 | — | **已收口 48 项（前批 29 + 本批 19：T6、T38、T46–T48、T50、T52–T55、T59、T61–T66、T68）原文逐字下沉** | ✅ | `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` |
 | **T55** | droidloom #65 已关单；余 = 真手指按 ⌫ 验收 | 🟡 两枚补丁已上机；余 = 真手指按 ⌫ 验收 | `TASKS/next/T55.md` |
-| **T7** | 上游 DTS v11 已备料，等上游合入后继续 | ⏸ upstream-gated（上游合入后再续） | `TASKS/next/T7.md` |
+| **T7** | 上游 DTS v10 在飞（v11 仅 cover 备料） | ⏸ upstream-gated（v10 在飞，v11 仅 cover 备料、不可发）；观察判据 = 至 2026-12-10 仍静默且 `qcom.yaml` 未取件 ⇒ 发一封 ping | `TASKS/next/T7.md` |
 | **T44** | droidloom 用户态「直接 Ubuntu 编译」立项 | 🟡 52 余三件已重编上机；余 = 真手指/输入实测 | `TASKS/next/T44.md` |
-| **T49** | 宿主 OSK 数字键盘没有「切回 9 键」入口 | 🟡 补丁已编已装；生效需下一次会话/OSK 重启 | `TASKS/next/T49.md` |
-| **T51** | 自建原生 apk 包管理器（工具链已落地） | 🟡 工具链已落地；余 = 用户目视 + 真装/真卸一次 | `TASKS/next/T51.md` |
-| **T41** | Mobian 上游化通道 | 🟡 账号已批；qcom-linux issue #61 已开（等分支名/payload 形态），MR 未开 | `TASKS/next/T41.md` |
-| **T28** | phosh：输入法弹窗「键盘意图」上游化 | 🟡 决策已定（开写 P2）；待协议层结论后启动 | `TASKS/next/T28.md` |
-| **T29** | phosh 手势交互/视觉打磨 + 上游化（U1–U6 已起草，逐件待裁） | 🟡 六件已起草；余 = 设备窗一次精确定位拖拽 | `TASKS/next/T29.md` |
+| **T49** | 宿主 OSK 数字键盘没有「切回 9 键」入口 | 🟡 功能已在 0.59 件上等价存在（`^Keypad$`=1，在机 = Stevia 0.59.0）；余 = **真手指**在数字键盘按布局菜单 → `Keypad` → 回数字面板（在 0.59 上做，别再测 0.46） | `TASKS/next/T49.md` |
+| **T51** | 自建原生 apk 包管理器（工具链已落地） | 🟡 基建全落地（`--self-test` 12/12、双击装/卸 GUI + §21 六件判据、`--serial auto`）；未开放的只剩人工项 = GUI 目视一次 + 真装/真卸一个真应用（需用户窗口，1.34 GB 传输） | `TASKS/next/T51.md` |
+| **T41** | Mobian 上游化通道 | 🟡 账号/分支就绪：fork `mobian-sm8750-7.2`=48bccc69 已推（基线 v7.2.15，+41197/−719），issue #61 已追问 MR 目标分支/LTS 代次/Source 命名/quilt-vs-树内；余 = 等维护者回复后开 MR | `TASKS/next/T41.md` |
+| **T28** | phosh：输入法弹窗「键盘意图」上游化 | 🟡 P2 件已出并留在役（T2/T5 协议层 PASS ×2）；未闭合 = 可视层（屏上无 popup）+ T3 `text_input_rectangle` 未达；余 = 人工解锁一次后按报告「一条龙」复跑 | `TASKS/next/T28.md` |
+| **T29** | phosh 手势交互/视觉打磨 + 上游化（U1–U6 已起草，逐件待裁） | ✅ 2026-11-30 收口（U1 已投 gmobile !131 且标题对齐 commit 前缀、U2 用户否掉、U3/U4 `pending_accept`=48 设备 px 已取齐并在机验证、U5 挂协议层、U6b 不发） | `TASKS/next/T29.md` |
 | **T35** | D13 吞事件 + 返回动画走上游 | ⏸ 等 phoc #125 维护者回复（MR 已转 Draft） | `TASKS/next/T35.md` |
 | **T36** | D13 人手验收 3 项 | 🟡 **1/3 已过（2026-11-30 用户确认横竖屏转换时侧边栏返回手势正常）**；余 2 项（OSK 弹出时左缘滑动 / 全屏视频内滑动）需用户目视 | `TASKS/next/T36.md` |
-| **T57** | Limbus 被 AppSealing 判 root（判据指到 /proc/self/mounts） | 🟡 判据指到 /proc/self/mounts；矩阵已降为备选 | `TASKS/next/T57.md` |
-| **T58** | 输入法语音输入（A：stevia 0.59 speech 回移；B：pw-record+whisper 临时链） | 🟡 A 需重编 osk-stub；B 需一次设备窗 | `TASKS/next/T58.md` |
+| **T57** | Limbus 被 AppSealing 判 root（判据指到 /proc/self/mounts） | 🟡 R0/R1 两轮阴性已排除 SELinux 与 mounts 文本；剩余候选按可测性 = ① bionic 属性面（共享内存，syscall 不可见）② `/proc/self/maps` 品牌串 ③ popen 子进程 / A 类文件内容 | `TASKS/next/T57.md` |
+| **T58** | 输入法语音输入（A：stevia 0.59 speech 回移；B：pw-record+whisper 临时链） | 🟡 无人 E2E PASS + OSK 语音键桥协议级 PASS（Whisper RTF 0.62）；余 = ① 真人口述一句上屏 ② completion 模式输入框上真点一次（需人/解锁会话）；中文流式 partial 已在桥侧做通 | `TASKS/next/T58.md` |
 | **T60** | phosh 系 0.46→0.59 对齐（已由 T66 整批上机） | ✅ 2026-11-29 晚收口（父代理复跑 ime-single-stack C1–C9 FAIL=0） | `TASKS/next/T60.md` |
-| **T67** | 内核 LTS 重放（仅作 Mobian MR 前置）：主机侧已出件、未上机 | 🟡 主机侧已出件 + MR 备料齐；未上机（T41 前置） | `TASKS/next/T67.md` |
+| **T67** | 内核 LTS 重放（仅作 Mobian MR 前置）：主机侧已出件、未上机 | 🟡 主机侧已出件 + MR 备料齐（deb 40.8 MB / 1494 .ko）；未上机（只作 Mobian MR 前置）；**原「T41 前置」已解除**（账号已批、fork 分支已推） | `TASKS/next/T67.md` |
 | **T69** | 跟上游内核差量（a830 已进 mainline：A 类可删 ~330 行 / B 类 8 处适配） | 🟡 B1 chip id 已上机（vk199）；B3 speedbin 待取 fuse | `TASKS/next/T69.md` |
 | **T70** | Mesa 缺 Adreno 830v1 表项 ⇒ 解锁 GPU chip id 0x44050001 | ✅ 2026-11-29 晚收口（5001 上机 + vk199 持久化，830v1 硬件渲染） | `TASKS/next/T70.md` |
 | **T56** | §7 M 系列 5 条漂移已逐行合并 | 🟡 五行已合并；①补 ping/作废重做待用户裁决 | `TASKS/next/T56.md` |
 | **T71** | 设备 apt 更新（安全档） | ✅ 2026-11-29 晚已执行（116 升/0 删；自编件与内核不受影响） | `TASKS/next/T71.md` |
-| **T37** | 四处上游线程跟进（常设 D10 顺带）：gmobile !131 review、droidloom #69 表态、phoc… | 🟡 常设跟踪；!829 归档待核、协议结论后回 | `TASKS/next/T37.md` |
-| **T72** | 自编 phoc 0.59 的 Xwayland 路径被编成构建 staging 目录 ⇒ 设备无 X11（本机已用「装 xwayland + 软链」临时规避，需会话重启生效） | 🟡 规避**已过会话重启实测**（`xdpyinfo` 通、Xwayland lazy 起停）；正解 = 重编带 `-Dxwayland-path=/usr/bin/Xwayland` + 写进 deploy 依赖节 | `TASKS/next/T72.md` |
-| **T79** | 上游评审风格整改（guidog 关闭 phosh!2013 并点名：先问落点 / 砍噪声 / 人工把关） | 🟡 已落地 3/4：语境提取报告 + 技能 `upstream-pr-etiquette` + 4 MR 审计 + 评审归档表；余 = issue 标签面 / 3 份重写草案投递 | `TASKS/next/T79.md` |
-| **T80** | 设备自动化调试/控制基础设施（消灭「只能物理按钮/真人手指」） | 🟡 盘点 + `scripts/device-ctl` 已落地（selftest 8/8、实机 `ps`/`grab` 通）；余 = 接入日常脚本 + 6 类真空 | `TASKS/next/T80.md` |
-| **T81** | 部署脚本的裸 `scp` 切 `device-ctl put`（#800 防呆下沉到部署路径） | ⬜ 立项：范围 §16/§13/§25/`--install-uinput` 四处 + 阴性对照判据 | `TASKS/next/T81.md` |
+| **T37** | 四处上游线程跟进（常设 D10 顺带）：gmobile !131 review、droidloom #69 表态、phoc… | 🟡 常设跟踪；已投 fd.o #343（opened）+ 酷安 2 篇；gmobile `!131` 标题已对齐；`stevia!344` 已 closed 搬 #127；余 = `phoc!829` 归档复核（等协议层结论）+ `phoc#125` 搬运待裁 | `TASKS/next/T37.md` |
+| **T72** | 自编 phoc 0.59 的 Xwayland 路径被编成构建 staging 目录 ⇒ 设备无 X11 | ✅ 2026-11-30 收口：正解 = wrapper 加 `WLR_XWAYLAND=/usr/bin/Xwayland`（phoc 0.59 **无** `xwayland-path` meson 选项，`XWAYLAND_PATH` 编在 wlroots 0.20 subproject）；`xwayland` 已进 `deploy-desktop-shell.sh` PKGS、`verify.sh` 加 F3 判据、规避软链已删、两轮重启复核 | `TASKS/next/T72.md` |
+| **T79** | 上游评审风格整改（guidog 关闭 phosh!2013 并点名：先问落点 / 砍噪声 / 人工把关） | 🟡 5 件已落地：语境提取报告 + 技能 `upstream-pr-etiquette` + 4 MR 审计 + 评审归档表 + issue 标签面；**投递已由用户手工完成并复核**（`p-m-s#143` 落地、`stevia!344` closed 且搬 #127、`phosh!2005` 描述+commit trailer 齐）；余 = `phoc#125` 搬运/关 MR 待裁 | `TASKS/next/T79.md` |
+| **T80** | 设备自动化调试/控制基础设施（消灭「只能物理按钮/真人手指」） | 🟡 `device-ctl` v2+put/get（selftest 72/72）+ `device-regression.sh`（--ui 10 PASS）+ P1 接入 4 文件已落地；GTK4 行激活真空已打穿；余 = AT-SPI 语义点选试点 + 剩余 5 类真空（**其中 4 类明确需人**） | `TASKS/next/T80.md` |
+| **T81** | 部署脚本的裸 `scp` 切 `device-ctl put`（#800 防呆下沉到部署路径） | ✅ 2026-11-30 20:36 结项：§16/§13/§25/`--install-uinput` 四处全切；`deploy --check` MISS=0、6 件设备 sha 与仓内对齐、两处阴性对照（0 字节源 ⇒ 该节 `no`、旧件不被破坏） | `TASKS/next/T81.md` |
 | **T73** | droidloom 旋转后合成空间/窗口不跟随（用户 2026-11-30 报）：上游 issue **#79** + 候选修复已贴；本机补丁已出件 | 🟡 补丁出件（抽取单测 3/3）；**未上机**（composer 是 Soong-only，本机无 AOSP 树）；PR 通道被拒 | `TASKS/next/T73.md` |
-| **T74** | 凭据真源 = keyring：fd.o/GNOME/salsa 三个 PAT 都在位且 200；fd.o #343 回帖被 spam 风控挡 | 🟡 凭据已核（同轮可读；记忆已落）；余 = 回帖渠道（等账号老化/网页手发） | `TASKS/next/T74.md` |
+| **T74** | 凭据真源 = keyring：fd.o/GNOME/salsa 三个 PAT 都在位且 200；fd.o #343 回帖被 spam 风控挡 | 🟡 凭据已核（三面 200）；**fd.o #343 实质回复已投出**（网页路径 note `3818137` + API note `3818229`，07:37Z，报备 `out/mail-20261130/SENT.md`）；余 = 等对方回应 + 出 `wp_navigation_intent_v1` interface XML RFC | `TASKS/next/T74.md` |
 | **T75** | 状态栏下拉亮度条偶发丢色（调节正常） | ✅ **结案：设计行为**（自动亮度开 ⇒ `has-origin=FALSE` ⇒ 不画填充；上游 `cfb5bf4c` 有意） | `TASKS/next/T75.md` |
-| **T76** | 设置交互（实为 gnome-control-center 48.4）：首行恒高光 / 切页延迟 / 点太快只高亮不切换 | 🟡 ① 已实测 = GTK `:hover` 残留（设计）；② = 面板每次同步重建（源码直证）；③ = GTK 8px 拖动阈值丢激活（源码直证，待实测）；余 = 解锁后量化 | `TASKS/next/T76.md` |
-| **T77** | 震动强度 UI 入口 | ✅ **入口已恢复**：应用网格「Mobile Settings → Feedback → Haptic strength」；控制面 `feedbackd max-haptic-strength`(0–1)；第二入口自研「键盘设置」 | `TASKS/next/T77.md` |
+| **T76** | 设置交互（实为 gnome-control-center 48.4）：首行恒高光 / 切页延迟 / 点太快只高亮不切换 | 🟡 ① `:hover` 残留（设计）② 面板每次同步重建（源码直证，**毫秒数未采**）③ **已结案 = 8 px 拖动阈值**（25/25 不丢，阳性对照会红）；余 = ② 毫秒数（需重启 cc）+ 真手指/OSK layer | `TASKS/next/T76.md` |
+| **T77** | 震动强度 UI 入口 | ✅ **入口已恢复**：应用网格「Mobile Settings → Feedback → Haptic strength」；控制面 `feedbackd max-haptic-strength`(0–1)；第二入口自研「键盘设置」；未做小项 = 应用网格重复「键盘设置」两份 .desktop（删旧份或 NoDisplay，并改 `deploy §23` 判据为「只有一份」） | `TASKS/next/T77.md` |
 | **T78** | 装/自编 `phosh-mobile-settings`（震动强度面板缺席的真因） | ✅ **已上机 `0.55.0-elden1`**；用户实测 Feedback 面板正常；余 = 震动等级手感（用户「后面调」） | `TASKS/next/T78.md` |
 
 > **路由（2026-11-29 拆分）**：开放项正文（原行逐字）= `TASKS/next/T##.md`（索引 `TASKS/next/README.md`）；已收口行（本轮 19 行 + 前批 29 行）= `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` / `2026-11-29-§4.0a收口项下沉.md`。历史引用 `TASKS/NEXT.md T##` / §4.0a 由此跳转。
