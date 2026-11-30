@@ -94,6 +94,9 @@ usage: scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
   assert-window <ERE>      断言某 toplevel 存在（对 windows 输出 grep -E；命中打印命中行 rc=0；
                            0 个 toplevel 一律 rc=1——空输出不能证明「窗口在」）
   unlock                   锁屏则注入 Space(57) 并轮询 ≤15 s 复查；未锁屏 rc=0（本机无密码，不输 PIN）
+                           ⚠ 已知边界：greeter/锁屏态下 logind 的 LockedHint 恒 no（Class=greeter 是本机正常桌面），
+                           只有 ScreenSaver.GetActive 更准但它在 greeter 会话里报权限错 ⇒ 不确定时用 lock-state 看原始值
+  lock-state               只打印锁屏判定原始证据：state=<yes|no|unknown> + LockedHint + ActiveSession/Class
   assert-color X Y R G B [tol]
                            断言 (X,Y) 像素 ≈ RGB（每通道容差 tol，默认 16）；失败打印实际值。
                            坐标空间 = grab 落盘 PNG 的像素（本机 3040x1902），不是 logical 坐标
@@ -358,11 +361,22 @@ cmd_assert_window() {
 # 一次往返的锁屏探针：uid 的每个会话的 LockedHint + 会话 bus 上的 ScreenSaver.GetActive
 probe_locked_cmd() {
 	printf '%s' "loginctl show-session \$(loginctl list-sessions --no-legend 2>/dev/null | awk '\$2==$DEV_UID {print \$1}') -p LockedHint 2>/dev/null; "
+	# ★2026-11-30 修正：greeter/锁屏时 `LockedHint=no`（用户会话还没接管 seat）⇒ 只看 LockedHint 会误报
+	#「already unlocked」（实测：cc 在 greeter 后面，点不动）。补一行「seat0 当前活跃会话的 UID」。
+	# 注意：greeter 会话的 UID 也是 1001（CLASS=greeter），所以判据必须用 Class 而不是 UID。
+	printf '%s' "S=\$(loginctl show-seat seat0 -p ActiveSession 2>/dev/null | cut -d= -f2); [ -n \"\$S\" ] && echo ActClass=\$(loginctl show-session \"\$S\" -p Class 2>/dev/null | cut -d= -f2); "
 	printf '%s' "$AS_USER gdbus call --session --dest org.gnome.ScreenSaver --object-path /org/gnome/ScreenSaver --method org.gnome.ScreenSaver.GetActive 2>/dev/null"
 }
 
 # lock_state <探针输出> -> yes（锁屏）/ no / unknown；LockedHint 优先于 GetActive
 lock_state() {
+	# 2026-11-30 实测：本机 LockedHint 在 greeter/lockscreen 下恒 no、ScreenSaver.GetActive 在 greeter 会话里报权限错
+	# ⇒ 只看 token 无法区分「真解锁」与「锁屏/greeter」；需要更强判据时用 `a11y-dump --grep 解锁` 或截图目视。
+	# 注意：本机桌面就跑在 CLASS=greeter 的会话里（实测 4405/greeter 是正 desktop，屏幕可见 app grid）
+	# ⇒ **不能用 Class 判锁屏**；这一行只当诊断信息用（unlock --status 会打出来）。
+	case "$1" in
+	*ActClass=greeter*) : ;;
+	esac
 	case "$1" in
 	*LockedHint=yes*) echo yes ;;
 	*LockedHint=no*) echo no ;;
@@ -370,6 +384,17 @@ lock_state() {
 	*GetActive*'false'*) echo no ;;
 	*) echo unknown ;;
 	esac
+}
+
+cmd_lock_state() {
+	[ $# -eq 0 ] || die_usage "lock-state（不接受参数）"
+	local probe raw
+	probe=$(probe_locked_cmd)
+	if [ "$DRY" = 1 ]; then rrun "$probe" 15; return 0; fi
+	need_device
+	raw=$(rrun "$probe" 15 2>/dev/null || true)
+	printf 'state=%s\n' "$(lock_state "$raw")"
+	printf '%s\n' "$raw" | sed -n 's/^/raw: /p'
 }
 
 cmd_unlock() {
@@ -903,6 +928,7 @@ grab) cmd_grab "${ARGS[@]}" ;;
 windows) cmd_windows "${ARGS[@]}" ;;
 assert-window) cmd_assert_window "${ARGS[@]}" ;;
 unlock) cmd_unlock "${ARGS[@]}" ;;
+lock-state) cmd_lock_state "${ARGS[@]}" ;;
 assert-color) cmd_assert_color "${ARGS[@]}" ;;
 a11y-dump) cmd_a11y_dump "${ARGS[@]}" ;;
 a11y-act) cmd_a11y_act "${ARGS[@]}" ;;

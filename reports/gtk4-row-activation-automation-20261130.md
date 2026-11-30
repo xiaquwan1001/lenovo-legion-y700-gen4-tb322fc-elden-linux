@@ -35,12 +35,36 @@ bash scripts/device-ctl ps gnome-control-c
 bash scripts/device-ctl windows          # → org.gnome.Settings: 设置
 ```
 
-### 2.1 `device-ctl unlock` 会误报 "already unlocked"
+### 2.1 `device-ctl unlock` 在 greeter 态会误报 "already unlocked"（★父代理复核后已查明边界并加诊断）
 
 `LockedHint=no`，但屏幕实际是 **phosh greeter / 锁屏**（`grim` 出来是"16:50 + 向上滑动以解锁"）。
 判据冲突：`gdbus org.gnome.ScreenSaver.GetActive` 在 greeter 会话里连不上（`无法连接：权限不够`），
 `loginctl` 侧 `LockedHint=no` ⇒ 现有的 `lock_state()` 只能判 `no`。**本轮没有改 `device-ctl`**（不在工单范围），
 只在报告里记账：解锁仍以"能否看到 cc 内容"为准，`ydotool key 57`（Space）能把 greeter 叫过去。
+
+
+#### ★2.1.1 父代理复核（2026-11-30 18:2x）：这不是 logind 的 bug，而是本机桌面跑在 greeter 会话里
+
+实测证据（`scripts/device-ctl ssh 'loginctl …'`）：
+
+```
+$ loginctl list-sessions --no-legend
+  4405 1001 xuqianhui1001 seat0 1059334 greeter  tty7 yes -
+$ loginctl show-seat seat0 -p ActiveSession      → ActiveSession=4405
+$ loginctl show-session 4405 -p Class -p LockedHint -p State
+Class=greeter   LockedHint=no   State=active
+```
+
+而此刻屏幕是**正常桌面**（`grim` 出的是 app grid，窗口可点）。⇒ 本机 phosh 桌面就跑在 `CLASS=greeter` 的会话里，
+**不能用 Class 判锁屏**；`LockedHint` 在锁屏/未锁屏下都给 `no`；`org.gnome.ScreenSaver.GetActive` 在锁屏(greeter 前台)时报
+「无法连接：权限不够」、解锁后正常返回 `(false,)`。
+结论：**当前没有单一可信信号**，`unlock` 的「already unlocked」在 greeter 态是错的，**别把它当判据**。
+
+处置（本轮已落）：
+- `scripts/device-ctl` 新增 **`lock-state`**：打印 `state=<yes|no|unknown>` + 原始 `LockedHint` / `ActClass`，供人/agent 判断；
+  `unlock` 的 usage 里明写这条边界与「不确定时用 `lock-state`」。
+- 需要硬判据时用语义面：锁屏上有「向上滑动以解锁」节点 ⇒ `device-ctl a11y-dump --grep 解锁`（解锁态实测 0 命中）。
+- 真 PIN/人脸仍按 T79 裁决留人工。
 
 ### 2.2 起 cc 必须带桌面身份（工单给的那条会直接退出）
 
