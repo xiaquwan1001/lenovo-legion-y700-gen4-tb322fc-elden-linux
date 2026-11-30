@@ -1,0 +1,76 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: y700-elden lane <dev@local>
+Date: Sun, 30 Nov 2026 00:00:00 +0800
+Subject: [PATCH] composer: let the composition display extent follow the
+ latest configure
+
+SurfaceFlinger is told the display size from latest_configure()
+(getDisplayAttribute) and the display is re-announced on every changed
+host configure (refresh()), but pin_android_display_extent() froze the
+composition divisor at the first configure via get_or_insert(). After a
+host output rotation the two spaces diverge and every layer is scaled
+with a stale aspect ratio until the cell restarts. Assign the extent
+from each configure instead, and update the regression test to assert
+the following behaviour plus a negative case for size jitter.
+
+Fixes: #79
+Signed-off-by: y700-elden lane <dev@local>
+Assisted-by: AI
+---
+diff --git a/graphics/droidloom-composer-aidl/src/denial.rs b/graphics/droidloom-composer-aidl/src/denial.rs
+index d6dba2b..aa23079 100644
+--- a/graphics/droidloom-composer-aidl/src/denial.rs
++++ b/graphics/droidloom-composer-aidl/src/denial.rs
+@@ -1132,9 +1132,11 @@ struct TaskChannel {
+     surfaceflinger_present_fence: Option<std::os::fd::OwnedFd>,
+     /// Dedicated completion timeline and last point for frames without GPU work.
+     headless_completion: Option<(AndroidTaskTimelines, u64)>,
+-    /// SurfaceFlinger display space pinned by the first hotplug configure.
+-    /// Denial may resize or scale the target independently, while Android
+-    /// layer frames remain in this stable coordinate space.
++    /// SurfaceFlinger display space, following the latest hotplug configure.
++    /// `service.rs` re-announces the display on every changed configure and
++    /// reports WIDTH/HEIGHT from the latest configure, so the composition
++    /// divisor must track the same configure or the two spaces diverge
++    /// (e.g. after a host output rotation).
+     android_display_extent: Option<(u32, u32)>,
+     /// Latest geometry generation and its one outstanding allocation request.
+     target_demand: RenderTargetDemand,
+@@ -1194,7 +1196,10 @@ fn pin_android_display_extent(
+             "invalid Android display extent".to_owned(),
+         ));
+     }
+-    extent.get_or_insert((width, height));
++    // SurfaceFlinger reloads the display mode on every changed configure
++    // (service.rs refresh/getDisplayAttribute), so the composition extent
++    // must follow the latest configure instead of freezing at the first.
++    *extent = Some((width, height));
+     Ok(())
+ }
+ 
+@@ -1203,11 +1208,23 @@ mod tests {
+     use super::pin_android_display_extent;
+ 
+     #[test]
+-    fn android_display_extent_remains_the_hotplug_size() {
++    fn android_display_extent_follows_the_latest_configure() {
+         let mut extent = None;
+         pin_android_display_extent(&mut extent, 480, 800).expect("initial configure");
+-        pin_android_display_extent(&mut extent, 1264, 2684).expect("host-scale configure");
+         assert_eq!(extent, Some((480, 800)));
++        pin_android_display_extent(&mut extent, 1264, 2684).expect("rotated configure");
++        assert_eq!(extent, Some((1264, 2684)));
++    }
++
++    #[test]
++    fn android_display_extent_survives_size_jitter_and_serial_regression() {
++        let mut extent = None;
++        pin_android_display_extent(&mut extent, 3040, 1904).expect("landscape configure");
++        pin_android_display_extent(&mut extent, 1904, 3040).expect("portrait configure");
++        pin_android_display_extent(&mut extent, 3040, 1904).expect("back to landscape");
++        pin_android_display_extent(&mut extent, 634, 634).expect("scale-1.0 jitter");
++        pin_android_display_extent(&mut extent, 1902, 1902).expect("scale refresh");
++        assert_eq!(extent, Some((1902, 1902)));
+     }
+ 
+     #[test]
