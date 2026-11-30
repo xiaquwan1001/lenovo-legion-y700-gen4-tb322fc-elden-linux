@@ -6,6 +6,10 @@
 > **`[PATCH v3]` `<20261128023628.24408-1-xiaqinghuan@mail.ustc.edu.cn>`（11-28T10:36:28+0800）**。
 > patchwork linuxtv 状态（2026-11-30 现查）：`2/3 changes-requested`（174907）/ **`v2 superseded`（175033）** / **`v3 under-review`（175036，delegate `0xB0D` = Bryan）**。
 > 之后 **0 封人类回复**（v3 静默 ≈2 天，不催）。⇒ 本轮**不需要再发任何东西**；原文下面「未发」段落仅作当时记录。
+>
+> **★2026-11-30 再补一条好消息**：patchwork linuxtv `175036` 的 **`check=success`**（v2 当时是
+> `ERROR: Fails one or more mandatory checkpatch tests`）⇒ **v3 的 commit-message 重写确实解决了 media CI 的 checkpatch 判定**；
+> `state=under-review`、delegate `bryan.odonoghue@linaro.org` 未变，**0 人类回复**（A 轮独立复核，2026-11-30T04:1xZ）。
 
 - **产物**：`0003-v3-fill-default-colorspace.patch`（新文件；`0002-v2-…patch` 与 `SENT.md` 既有段落一字未动，
   v2 sha256 复跑仍 `35816a1bc7db3db9…`）
