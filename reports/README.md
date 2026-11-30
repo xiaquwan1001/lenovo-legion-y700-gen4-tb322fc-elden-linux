@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：926
+- 报告总数：927
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -106,6 +106,7 @@
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
 | `firmware` | 2 | `firmware-manifest-20261129.md` |
+| `gtk4` | 2 | `gtk4-row-activation-automation-20261130.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
 | `lanes` | 2 | `lanes-consolidated-20261101.md` |
@@ -179,7 +180,6 @@
 | `g1` | 1 | `g1-23-windows-20261026.md` |
 | `gesture` | 1 | `gesture-animation-feasibility-20261128.md` |
 | `greetd` | 1 | `greetd-stop-verify-20261031.md` |
-| `gtk4` | 1 | `gtk4-row-activation-automation-20261130.md` |
 | `haptic` | 1 | `haptic-sound-fix-20261130.md` |
 | `hexagonrpc` | 1 | `hexagonrpc-upstream-registry-write-20261127.md` |
 | `hide` | 1 | `hide-android-partitions-20261119.md` |
@@ -1302,6 +1302,11 @@
 - `firmware-manifest-20261129.md` — 固件台账落地（firmware-manifest）— P3 lane，2026-11-29
 - `firmware-gate-a2-20261127.md` — 固件能力集合 → 机器门禁（A2 落地）— 2026-11-27
 
+## `gtk4`（2）
+
+- `gtk4-row-activation-automation-20261130.md` — GTK4 列表行激活自动化：指针点击与键盘导航都能过，`uinput-touch` 与 `ydotool click` 不能
+- `gtk4-row-tap-interval-20261130.md` — 连点间隔实测：真指针 60/100/250/500 ms 共 25 次，第二下点击**一次没丢**；>8 px 拖动才丢
+
 ## `hw`（2）
 
 - `hw-capability-drivers-20261127.md` — 硬件能力集合 × 驱动面审计（lane A）— 2026-11-27
@@ -1612,10 +1617,6 @@
 ## `greetd`（1）
 
 - `greetd-stop-verify-20261031.md` — greetd 关机卡死修复现状核对（2026-10-31）
-
-## `gtk4`（1）
-
-- `gtk4-row-activation-automation-20261130.md` — GTK4 列表行激活自动化：指针点击与键盘导航都能过，`uinput-touch` 与 `ydotool click` 不能
 
 ## `haptic`（1）
 
