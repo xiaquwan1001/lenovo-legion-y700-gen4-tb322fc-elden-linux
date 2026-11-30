@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：901
+- 报告总数：903
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -16,7 +16,7 @@
 | `upstream` | 31 | `upstream-backlog-audit-20261129.md` |
 | `mail` | 30 | `mail-inbox-20261121.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
-| `comm` | 22 | `comm-track-20261130-b.md` |
+| `comm` | 23 | `comm-track-20261130-b.md` |
 | `doc` | 21 | `doc-health-list-20261130.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `android` | 16 | `android-compat-route-decision-20261128.md` |
@@ -230,6 +230,7 @@
 | `t47` | 1 | `t47-sysroot-lock-gate-20261129.md` |
 | `t5` | 1 | `t5-q24-dataset-20261020.md` |
 | `t51` | 1 | `t51-gui-duplicate-decision-20261130.md` |
+| `t57` | 1 | `t57-mounts-next-experiment-20261130.md` |
 | `t58` | 1 | `t58-voice-rtf-partial-20261130.md` |
 | `t66` | 1 | `t66-desktop-059-device-20261129.md` |
 | `t8` | 1 | `t8-elden-wake-check-20261127.md` |
@@ -514,7 +515,7 @@
 - `q24-stageA-20261012.md` — Q24 阶段 A（安全采集）实测 + 设备挂死事件（2026-10-12）
 - `q24-repro-20261011.md` — Q24 复现 + RPMh 现场取证（2026-10-11）
 
-## `comm`（22）
+## `comm`（23）
 
 - `comm-track-20261130-b.md` — D10 通信跟踪 · 2026-11-30（b 轮，常设 lane：**只读，零投递 / 零回帖 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130-c.md` — D10 通信跟踪 · 2026-11-30（c 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
@@ -524,6 +525,7 @@
 - `comm-track-20261130-g.md` — D10 通信跟踪 · 2026-11-30（g 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130-h.md` — D10 通信跟踪 · 2026-11-30（h 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130-i.md` — D10 通信跟踪 · 2026-11-30（i 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
+- `comm-track-20261130-j.md` — D10 通信跟踪 · 2026-11-30（j 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
 - `comm-track-20261129b.md` — D10 通信跟踪 · 2026-11-29 第三轮（lane C，只读）
 - `comm-triage-20261127-b.md` — 通信复扫 D10-b（窗口 `2026-11-27T01:10Z` → `2026-11-27T03:29Z`）— 只读
@@ -1791,6 +1793,10 @@
 ## `t51`（1）
 
 - `t51-gui-duplicate-decision-20261130.md` — T51 GUI lane 产物裁决：不建议采用（与 2026-11-29 已上机的 zenity 入口重复）
+
+## `t57`（1）
+
+- `t57-mounts-next-experiment-20261130.md` — T57 下一步判别性实验设计：mounts 文本 vs `getenforce=Disabled`（2026-11-30，纯主机侧）
 
 ## `t58`（1）
 

@@ -26,7 +26,7 @@
 >
 > **★常设 lane（用户 2026-11-23 定，硬规则）**：每轮并行派发**至少一条通信 lane（D10）** —— 查邮件 INBOX + 我方在 **Mobian（gitlab.com/mobian1/*、salsa.debian.org/Mobian-team/*、droid-juicer MR）** 与 **phosh/phoc（gitlab.gnome.org/World/Phosh/*）** 的 MR/issue 回复；**只读，不回复不外发**（发信/推 MR 仍按 §7 逐次放行）。
 > **D10 最近读数（g/h 轮，2026-11-30）**：`reports/comm-track-20261130-g.md`（人类新信 0 / dwc3 v17 trailer 全 0 / GNOME 七件 0 新 note）、`reports/comm-track-20261130-h.md`（**人类新信 1 = fd.o wayland-protocols#343 首条回复 orowith2os 03:41:42Z，threshold-based + 不绑 xdg-shell**；回帖草稿 `out/mail-20261130/fdo-343-reply.md`，fd.o 无 PAT 待用户投递）+ `reports/mobian-fork-ci-diagnosis-20261130.md`（salsa fork 分支 CI 红的定因 = Mobian 包装与 Debian 通用 salsa-ci 不兼容，非内容问题）。
-> **D10 i 轮（2026-11-30）**：`reports/comm-track-20261130-i.md` —— 九项必查零增量；iris colorspace v3 的 media CI checkpatch 已由 fail 转 **success**（patchwork `175036` 仍 `under-review`）。
+> **D10 i 轮（2026-11-30）**：`reports/comm-track-20261130-i.md` —— 九项必查零增量；iris colorspace v3 的 media CI checkpatch 已由 fail 转 **success**（patchwork `175036` 仍 `under-review`）。 后续 j 轮 `reports/comm-track-20261130-j.md`：九项仍零增量，且 **GNOME 面改走 `-x http://127.0.0.1:7890`（直连已 7/7 406）**。
 > **★2026-11-26 拆分**：本表只留「号 / 维度 / 状态 / 详情」；**开放项、需设备、权威指针逐行在 `TASKS/dim/D##.md`**
 > （每份 = 拆分前原行逐字；索引 = `TASKS/dim/README.md`）。要看某维度的现状全文就点进去，别在本表里塞长文。
 
