@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：898
+- 报告总数：899
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -34,10 +34,10 @@
 | `phoc` | 9 | `phoc-xwayland-path-fix-20261130.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
+| `voice` | 9 | `voice-bridge-partial-20261130.md` |
 | `limbus` | 8 | `limbus-appsealing-20261129.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
-| `voice` | 8 | `voice-bridge-partial-20261130.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
@@ -794,6 +794,18 @@
 - `userland-dark-brightness-verify-20261011.md` — 桌面用户态收口：深色/主题（G1-26/27）与亮度滑块（G1-28）—— 上机复核（2026-10-11）
 - `userland-display-scale-refresh-20261011.md` — 用户态显示修正：刷新率固定 165 Hz + 非整数缩放显示 100%（2026-10-11）
 
+## `voice`（9）
+
+- `voice-bridge-partial-20261130.md` — 语音桥段内 partial（纯主机侧）—— 实现与自测
+- `voice-bridge-partial-device-20261130.md` — 语音桥段内 partial 上机：发现并修掉 36 s 收段退化（并发塌陷），现已默认开（2026-11-30）
+- `voice-bridge-threads8-20261130.md` — 语音桥线程 4→8：端侧 STT 6.4 s → 3.5 s（−44%），已上机（2026-11-30）
+- `voice-input-deploy-20261130.md` — 语音输入链正式落位设备 + 桌面入口首跑 —— 报告（2026-11-30）
+- `voice-input-e2e-20261130.md` — 语音输入端到端（无人验证）+ 设备侧一键入口 —— lane 报告（2026-11-30）
+- `voice-models-bench-20261130.md` — 语音模型换件评估 —— 小模型跑段内 partial / 更准模型出终稿（2026-11-30，**纯主机侧** lane）
+- `voice-models-ondevice-20261130.md` — 语音模型按设备实测换件：终稿 small-q8_0（快 2.1×）、partial base-q8_0（单次 0.6 s）（2026-11-30）
+- `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
+- `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
+
 ## `limbus`（8）
 
 - `limbus-appsealing-20261129.md` — Limbus Company（安卓版）在 droidloom 下启动即被 AppSealing 杀掉 —— 定因与通路（2026-11-29）
@@ -826,17 +838,6 @@
 - `script-redundancy-audit-20261112.md` — 脚本冗余审计：reboot → fastboot 入口 + 其它脚本过时缺陷（lane E）
 - `script-tidy-20261106.md` — 脚本 / 工具整理（2026-11-06 第四轮）
 - `script-audit-20261105.md` — 脚本工具审计与提速（2026-11-05）
-
-## `voice`（8）
-
-- `voice-bridge-partial-20261130.md` — 语音桥段内 partial（纯主机侧）—— 实现与自测
-- `voice-bridge-partial-device-20261130.md` — 语音桥段内 partial 上机：发现并修掉 36 s 收段退化（并发塌陷），现已默认开（2026-11-30）
-- `voice-bridge-threads8-20261130.md` — 语音桥线程 4→8：端侧 STT 6.4 s → 3.5 s（−44%），已上机（2026-11-30）
-- `voice-input-deploy-20261130.md` — 语音输入链正式落位设备 + 桌面入口首跑 —— 报告（2026-11-30）
-- `voice-input-e2e-20261130.md` — 语音输入端到端（无人验证）+ 设备侧一键入口 —— lane 报告（2026-11-30）
-- `voice-models-bench-20261130.md` — 语音模型换件评估 —— 小模型跑段内 partial / 更准模型出终稿（2026-11-30，**纯主机侧** lane）
-- `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
-- `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
 
 ## `wl2868c`（8）
 

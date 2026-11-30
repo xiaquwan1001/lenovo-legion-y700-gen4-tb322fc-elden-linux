@@ -20,7 +20,12 @@ ExecStart=/usr/local/bin/elden-vosk-bridge
 # 段内 partial（2026-11-30 上机验过：base-q5_1 处理 5 s 前缀 ≈1.0–1.3 s，2.5 s 一次，
 # 终稿前 kill；两个 whisper 并发会把 8 核打满：大的从 3.2 s 塌到 29.5 s，见 _partial_stt 注释）
 Environment=ELDEN_VOSK_PARTIAL=1
-Environment=ELDEN_VOSK_PARTIAL_MODEL=/var/lib/elden/voice/base-q5_1.bin
+Environment=ELDEN_VOSK_PARTIAL_MODEL=/var/lib/elden/voice/base-q8_0.bin
+# 终稿模型：small-q8_0 —— 设备上比 small-q5_1 快 2.1×（1670 ms vs 3598 ms，-t 8，5 次），
+# 原因是 q8_0 走 int8 dot-product（本机 DOTPROD=1），q5_1 反量化更贵；主机上只快 25%，别用主机数推设备。
+Environment=ELDEN_VOSK_MODEL=/var/lib/elden/voice/small-q8_0.bin
+# partial 单次（base-q8_0，5 s 前缀，-t 8）= 577–608 ms ⇒ 间隔可以收紧到 1.2 s（实测 2.5 s 时 5 s 语音只出 2 次）
+Environment=ELDEN_VOSK_PARTIAL_INTERVAL=1.2
 # whisper RTF 0.62（-t 8）⇒ 30 s 长段约 19 s；给足余量
 # whisper 在设备上 RTF≈1.15；一段最长 30 s ⇒ 单次转写可达 ~35 s，别让 watchdog 抢先
 Restart=on-failure
