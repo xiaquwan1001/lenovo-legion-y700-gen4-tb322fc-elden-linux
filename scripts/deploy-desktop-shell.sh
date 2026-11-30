@@ -1262,8 +1262,8 @@ if [ -f "$VB_SRC" ] && [ -f "$VU_SRC" ]; then
 		[ "$_rvu" = "$_vu" ] && ok "elden-vosk-bridge.service 与仓内一致（含 partial 环境变量）" \
 			|| no "unit 缺或与仓内不一致（设备 ${_rvu:-缺}）⇒ 重跑本脚本"
 	else
-		[ "$_rvb" = "$_vb" ] || { "${SCP[@]}" "$VB_SRC" "$TAB:$VB_DST" && "${SSH[@]}" "chmod 755 $VB_DST" && fix "已装 $VB_DST" || no "装 $VB_DST 失败"; }
-		[ "$_rvu" = "$_vu" ] || { "${SCP[@]}" "$VU_SRC" "$TAB:$VU_DST" && "${SSH[@]}" "chmod 644 $VU_DST; systemctl --user daemon-reload >/dev/null 2>&1 || su -l $DEV_USER -c 'XDG_RUNTIME_DIR=/run/user/$DEV_UID systemctl --user daemon-reload' >/dev/null 2>&1 || true" && fix "已装 $VU_DST 并 daemon-reload" || no "装 $VU_DST 失败"; }
+		[ "$_rvb" = "$_vb" ] || { put_file "$VB_SRC" "$VB_DST" 755 && fix "已装 $VB_DST（put 两侧 sha 对齐）" || no "装 $VB_DST 失败（put 未过：旧件未被破坏）"; }
+		[ "$_rvu" = "$_vu" ] || { put_file "$VU_SRC" "$VU_DST" 644 && "${SSH[@]}" "systemctl --user daemon-reload >/dev/null 2>&1 || su -l $DEV_USER -c 'XDG_RUNTIME_DIR=/run/user/$DEV_UID systemctl --user daemon-reload' >/dev/null 2>&1 || true" && fix "已装 $VU_DST 并 daemon-reload" || no "装 $VU_DST 失败"; }
 	fi
 	# ② 模型件：存在 + sha（缺哪个就把该模型补上；仓内不带 190–264 MB 二进制）
 	_miss_models=""

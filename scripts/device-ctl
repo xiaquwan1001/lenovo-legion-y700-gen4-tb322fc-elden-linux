@@ -731,19 +731,16 @@ EOF
 
 cmd_install_uinput() {
 	local bin=$ROOT/out/tools/uinput-touch
-	local rtmp=/tmp/uinput-touch-install.$$
-	if [ "$DRY" = 1 ]; then
-		printf '[dry-run] scp %s %s:%s\n' "$bin" "$TAB" "$rtmp"
-		rrun "install -m 0755 $rtmp /usr/local/bin/uinput-touch" 15
-		return 0
-	fi
+	local dst=/usr/local/bin/uinput-touch
 	if [ ! -x "$bin" ]; then
 		echo "device-ctl: 本地缺 $bin（先跑 tools/uinput-touch-build.sh 交叉编译；本命令不自动构建）" >&2
 		return 1
 	fi
-	need_device
-	rscp "$bin" "$rtmp" 60 || return 1
-	rrun "install -m 0755 $rtmp /usr/local/bin/uinput-touch && rm -f $rtmp && uinput-touch 2>&1 | head -1" 20
+	# T81：「最小权限 + 防呆」——不再 scp 到 /tmp 再 install，而是直接走 put（两侧 sha256 + 原子 mv），
+	# 少一步 install 也就少一个「文件没到但 install 跑了」的窗口。
+	cmd_put "$bin" "$dst" --mode 755 || return 1
+	[ "$DRY" = 1 ] && return 0
+	rrun "uinput-touch 2>&1 | head -1" 20
 	return $?
 }
 
