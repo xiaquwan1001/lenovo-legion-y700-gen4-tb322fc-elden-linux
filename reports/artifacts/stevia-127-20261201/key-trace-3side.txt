@@ -1,0 +1,47 @@
+stevia#127 - 最小复现取证的「三侧同一次按键」逐字片段
+设备: elden (TB322FC) / phoc 0.59.0+IME-popup 补丁 / phosh-osk-stevia 0.59.0 (pristine build, 见报告 §1)
+客户端: /tmp/entry-127.py --purpose digits --text 12 --cursor end --fullscreen
+时间基准: 三侧时钟不同源 ⇒ 用「事件顺序 + 毫秒」对齐; OSK 侧 WAYLAND_DEBUG 打的是 UTC,
+          journald 打的是本地 CST (UTC+8), 客户端 WAYLAND_DEBUG 是任意毫秒基准 (相对值)。
+          OSK 侧 14:50:36.627 == journald 22:50:36.627 (同一事件, 差 8h)。
+
+=== (1) 文本输入被启用 → 合成器把 text_input 交给 OSK 的 input method ===
+[journald]  journalctl --user -b, pid 1565578 (pristine stevia):
+22:50:27.562  pos-input-method-DEBUG: handle_activate
+22:50:27.562  pos-input-surface-DEBUG: IM active: 1
+22:50:27.562  pos-input-surface-DEBUG: Showing keyboard: 1, 0
+[OSK 侧协议]  /tmp/stevia-127-wl.log
+[14:50:27.562213] {Default Queue} zwp_input_method_v2#48.activate()
+[14:50:27.562247] {Default Queue} zwp_input_method_v2#48.surrounding_text("12", 2, 0)
+[14:50:27.562270] {Default Queue} zwp_input_method_v2#48.content_type(0, 2)      # purpose=2 (digits) ⇒ keypad
+[14:50:27.562278] {Default Queue} zwp_input_method_v2#48.done()
+[客户端协议]  /tmp/wl-client.log  (zwp_text_input_v3#59)
+[2278556.431] {Default Queue} zwp_text_input_v3#59.enter(wl_surface#46)
+[2278556.433] {Default Queue}  -> zwp_text_input_v3#59.enable()
+[2278556.440] {Default Queue}  -> zwp_text_input_v3#59.set_surrounding_text("12", 2, 0)
+[2278556.446] {Default Queue}  -> zwp_text_input_v3#59.set_content_type(0, 2)    # 同一个 purpose=2
+[2278556.461] {Default Queue}  -> zwp_text_input_v3#59.commit()
+
+=== (2) 按数字键盘的 "6" —— 走 input_method, commit_string("6") ===
+[journald] 22:50:33.998  pos-input-surface-DEBUG: Key: '6' symbol
+[OSK 侧] [14:50:33.998552] -> zwp_input_method_v2#48.commit_string("6")
+         [14:50:33.998576] -> zwp_input_method_v2#48.commit(23)
+         然后收到 [14:50:34.002714] zwp_input_method_v2#48.surrounding_text("126", 3, 3)
+[客户端] [2284993.982] zwp_text_input_v3#59.commit_string("6")     # 合成器把 IM 的 commit 转发给客户端
+         [2284995.109]  -> zwp_text_input_v3#59.set_surrounding_text("126", 3, 3)
+
+=== (3) 按数字键盘的 ⌫ —— 不走 input_method, 走 zwp_virtual_keyboard key 174 (KEY_BACKSPACE) ===
+[journald] 22:50:36.627  pos-input-surface-DEBUG: Key: 'KEY_BACKSPACE' symbol
+                     pos-input-method-DEBUG: handle_surrounding_text: '12', cursor 2, anchor: 2
+                     pos-input-method-DEBUG: handle_text_change_cause: cause: 1
+[OSK 侧] [14:50:36.627577] -> zwp_virtual_keyboard_v1#47.modifiers(0, 0, 0, 0)
+         [14:50:36.627599] -> zwp_virtual_keyboard_v1#47.key(454000, 174, 1)
+         [14:50:36.627612] -> zwp_virtual_keyboard_v1#47.key(454000, 174, 0)
+         [14:50:36.627624] -> zwp_virtual_keyboard_v1#47.modifiers(0, 0, 0, 0)
+[客户端] [2287623.366] wl_keyboard#44.key(462, 454000, 174, 1)     # 同一条键事件被合成器转给客户端
+         [2287623.480] wl_keyboard#44.key(463, 454000, 174, 0)
+         [2287624.569]  -> zwp_text_input_v3#59.set_surrounding_text("12", 2, 2)
+[entry-127 stdout] TEXT ... '12'      (按前是 "126")
+
+关键点：整整一份 5841 行的 OSK 侧 WAYLAND_DEBUG 里 **没有出现过**
+`zwp_input_method_v2#48.commit_string("KEY_BACKSPACE")`（grep 计数 = 0，见报告 §4 命令）。

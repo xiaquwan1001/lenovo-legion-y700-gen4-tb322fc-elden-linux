@@ -24,6 +24,33 @@ updated: "2026-11-30"
 4. **长度**：描述 ≤ **1200 字符 / 30 行**（同仓 merged 中位 95–189 字符；我们历史 883–3934）。
 5. **人工过一遍**：逐字读，删掉营销句、自造术语、四级标题模板（`## Problem/## Root cause/...`）。
 
+### 1.6 投前查重（**硬门，2026-12-01 加；不跑必重工**）
+
+> 事故：`p-m-s#143`（2026-11-30 开）被 `guidog` 关闭 —— 「See **#26**, it should have everything you ask here.
+> It also links to a (closed) draft MR.」而 **#26 是 2023-05-23 由他自己开的同题 issue**，还连着
+> 已关闭的 draft `!78 Draft: Create new Applications panel`（2023-10-05）。根因 = 我们的 issue 面扫描
+> 只看「**最近 100 条（按 updated_at）**」，三年前提出、后来没人动的 issue 根本不在样本里。
+
+**规则**：开 issue 或 MR 之前，**必须**跑一次全量查重，四条同时满足：
+
+| # | 要求 | 为什么 |
+|---|---|---|
+| 1 | **时间范围 = 不限**（仓创建至今，可回溯到 2010 年代），不是「2020 后」也不是「近 3 年」 | 同题老 issue 常因无人推进而 `updated_at` 极旧，正是被窗口过滤掉的那批 |
+| 2 | **`state=all`，必须翻 closed** | 标准答案往往就是「See #NN（closed）」；关闭的 draft MR 也是既有设计意图 |
+| 3 | **同义词 ≥ 3 组**（例：`force-adaptive` / `adaptive` / `mobile friendly`；`back gesture` / `navigation` / `edge swipe`） | 我们与维护者的用词不一致是漏查主因 |
+| 4 | **issue 与 MR 两边、**且**邻近仓都要查**（p-m-s↔phosh↔phoc↔gmobile） | 功能常先在他仓实现，或反过来 |
+
+**工具（已内置）**：
+
+```bash
+HTTPS_PROXY=127.0.0.1:7890 scripts/upstream-context-mining.py \
+  --project World/Phosh/phosh-mobile-settings --find "force-adaptive,adaptive,mobile friendly"
+# 有命中 ⇒ rc=1，并列出「类型/号/创建日期/最后活动/状态/标题」；命中里有同题件 ⇒ 去那件里补充，不开新件。
+```
+
+**命中之后怎么写**：不开新 issue，去老件里**增量发言**（只说「现在缺什么、我能补什么」）；
+若老件已给出设计意图，只问**剩下的未知**，并把「我已读过 #NN / !NN」写在首句（证明不是重复劳动）。
+
 ### 2. 三句式「先问后写」模板（新功能必须先发 issue，再写代码）
 ```
 I'd like to add <一句话功能> to <组件 X>, because <用户可见问题 / 为什么不是别的层>.
@@ -32,7 +59,7 @@ live in <Y> (e.g. p-m-s / gmobile / protocol layer)?  If yes, I'd put it in <具
 ```
 - 只问一个决定，不夹带实现细节与长论证；≤ 6 行。
 - 实例：`patches-userland/phosh-appmenu-20261130/pms-placement.md`（p-m-s 落点，27 行草稿）。
-- 投前用 `scripts/upstream-context-mining.py --project <proj> --n 20 --state closed --quotes` 看同类 issue/MR 被拒的理由。
+- 投前用 §1.6 的全量查重硬门（`--find "同义词1,同义词2,同义词3"`，state=all、不限时间）；要看**被拒理由**再叠 `--n 20 --state closed --quotes`。
 
 ### 3. 评审回复四分类自查（每次外发前逐条打勾）
 | 类别 | 症状（维护者会怎么说） | 自查动作 |

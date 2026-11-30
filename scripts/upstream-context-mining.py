@@ -87,6 +87,29 @@ def get(path, params=None):
         return json.loads(r.read().decode())
 
 
+def get_paged(path, params=None, max_pages=30):
+    """分页拉全量（2026-12-01 加：原来只用 per_page=n 取最新 N 条 ⇒ 老 issue 看不见，
+    直接导致 p-m-s#143 重复了 2023-05 的 #26）。max_pages 只是防跑飞的硬上限。"""
+    out, page = [], 1
+    while page <= max_pages:
+        p = dict(params or {})
+        p.update({"per_page": 100, "page": page})
+        chunk = get(path, p)
+        if not chunk:
+            break
+        out.extend(chunk)
+        if len(chunk) < 100:
+            break
+        page += 1
+    return out
+
+
+def full_history(since):
+    """默认下限：不设限（项目创建至今）。GitLab 仓最早可到 2010 年代，任何「只查近几年」
+    都是事故源；传 since 时按 created_at 过滤。"""
+    return (lambda d: (d.get("created_at") or "") >= since) if since else (lambda d: True)
+
+
 def cached(project, iid, kind="notes"):
     os.makedirs(CACHE, exist_ok=True)
     p = os.path.join(CACHE, f"{project.replace('/', '_')}-{iid}-{kind}.json")
@@ -177,12 +200,19 @@ def mine(project, n, state, show_quotes):
               f"建议硬线 ≤ {max(1200, mid * 4)} 字符 / ≤ 30 行。")
 
 
-def mine_issues(project, n, state, show_quotes):
-    """issue 面：label 分布 + 维护者回复的纠正分类（T79 未做项）。"""
+def mine_issues(project, n, state, show_quotes, since=None):
+    """issue 面：label 分布 + 维护者回复的纠正分类（T79 未做项）。
+
+    2026-12-01 修正：改为**分页拉全量**（原为 `per_page=n` 取 updated_at 最新 N 条，
+    会漏掉多年前提出、后来没人动的 issue ⇒ 重复提交；事故 = p-m-s#143 撞 2023-05 的 #26）。
+    """
     import collections
     enc = urllib.parse.quote(project, safe="")
-    issues = get(f"/projects/{enc}/issues",
-                 {"state": state, "per_page": n, "order_by": "updated_at"})
+    issues = [i for i in get_paged(f"/projects/{enc}/issues",
+                                   {"state": state, "order_by": "created_at", "sort": "asc"})
+              if full_history(since)(i)]
+    if n:
+        issues = issues[-n:]
     labels = collections.Counter()
     rows, per_cat = [], {}
     for it in issues:
@@ -196,7 +226,7 @@ def mine_issues(project, n, state, show_quotes):
                      "desc_chars": len(desc), "notes": len(mn), "cats": sorted(hits)})
         for c in hits:
             per_cat.setdefault(c, []).append((it["iid"], mn))
-    print(f"## {project} — issues state={state}, 取 {len(rows)} 条\n")
+    print(f"## {project} — issues state={state}（全量历史，since={since or '不限'}), 取 {len(rows)} 条\n")
     print("| issue | 标题 | 状态 | label | 描述字符 | 维护者note | 命中纠正类别 |")
     print("|---|---|---|---|---|---|---|")
     for r in rows:
@@ -261,6 +291,50 @@ def selftest():
     print("selftest: ok")
 
 
+def find_dupes(project, terms, since=None):
+    """投前查重硬门（2026-12-01 加，起因 = p-m-s#143 撞上 2023-05 的 #26）。
+
+    与 mine_issues 的区别：mine_issues 是「挖维护者口径」的采样；本函数是**开 issue/MR 前的
+    重复性检查** —— 不限时间（除非传 since）、state=all（**必须包含 closed**，标准答案往往
+    就是「See #NN」）、多组同义词各跑一次。有命中就 rc=1（当门用）。
+    """
+    enc = urllib.parse.quote(project, safe="")
+    seen, rows = set(), []
+    for t in terms:
+        for kind, path in (("issue", "issues"), ("MR", "merge_requests")):
+            try:
+                chunk = get_paged(f"/projects/{enc}/{path}",
+                                  {"search": t, "state": "all", "in": "title,description"},
+                                  max_pages=10)
+            except Exception as e:  # 单个查询失败不让整门静默
+                print(f"  ! {kind} search '{t}' 失败：{e}")
+                continue
+            for it in chunk:
+                key = (kind, it["iid"])
+                if key in seen or not full_history(since)(it):
+                    continue
+                seen.add(key)
+                rows.append({"kind": kind, "iid": it["iid"], "title": it["title"],
+                             "state": it["state"], "created": (it.get("created_at") or "")[:10],
+                             "updated": (it.get("updated_at") or "")[:10], "term": t})
+    rows.sort(key=lambda r: r["created"])
+    print(f"## {project} — 查重（terms={terms}, state=all, since={since or '不限'}, "
+          f"命中 {len(rows)} 个对象）\n")
+    if rows:
+        print("| 类型 | 号 | 创建 | 最后活动 | 状态 | 标题 | 命中词 |")
+        print("|---|---|---|---|---|---|---|")
+        for r in rows:
+            mark = "#" if r["kind"] == "issue" else "!"
+            print(f"| {r['kind']} | {mark}{r['iid']} | {r['created']} | {r['updated']} | "
+                  f"{r['state']} | {r['title'][:52]} | {r['term']} |")
+        print("\n判读：**逐个点开看**，尤其是 closed（标准答案常是「See #NN」）；"
+              "命中里有同题件 ⇒ 去那件里补充，不开新件。")
+    else:
+        print("无命中。仍需人工确认：① 同义词换过 ≥3 组了吗 ② issue **和** MR 两边都查了吗 "
+              "③ 邻近仓查过吗（功能常在别的仓实现）")
+    return 1 if rows else 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--project")
@@ -270,6 +344,10 @@ def main():
     ap.add_argument("--self-notes", metavar="IID", help="打印单个 MR 的维护者 note 全文")
     ap.add_argument("--self-issue", metavar="IID", help="打印单个 issue 的维护者 note 全文")
     ap.add_argument("--issues", action="store_true", help="挖 issue 面（label 分布 + 维护者回复）")
+    ap.add_argument("--since", metavar="YYYY-MM-DD",
+                    help="只看该日期之后的件（默认不限 = 项目创建至今；查重必须留空）")
+    ap.add_argument("--find", metavar="TERM[,TERM...]",
+                    help="开 issue/MR 前的查重硬门（state=all、全历史；有命中 rc=1）")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -280,8 +358,13 @@ def main():
         return show_notes(a.project, int(a.self_issue), "issue")
     if not a.project:
         ap.error("--project 必需")
+    if a.find:
+        terms = [t.strip() for t in a.find.split(",") if t.strip()]
+        if not terms:
+            ap.error("--find 需要至少一个关键词（多个用逗号分隔）")
+        return find_dupes(a.project, terms, a.since)
     if a.issues:
-        return mine_issues(a.project, a.n, a.state, a.quotes)
+        return mine_issues(a.project, a.n, a.state, a.quotes, a.since)
     mine(a.project, a.n, a.state, a.quotes)
 
 
