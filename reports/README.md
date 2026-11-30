@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：903
+- 报告总数：904
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -118,6 +118,7 @@
 | `t14` | 2 | `t14-s3s4s6-offline-verify-20261114.md` |
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
+| `t57` | 2 | `t57-mounts-next-experiment-20261130.md` |
 | `v4l2` | 2 | `v4l2-compliance-overlap-20261128.md` |
 | `v4l2loopback` | 2 | `v4l2loopback-73-upgrade-20261112.md` |
 | `vk127` | 2 | `vk127-sampling-20261017.md` |
@@ -230,7 +231,6 @@
 | `t47` | 1 | `t47-sysroot-lock-gate-20261129.md` |
 | `t5` | 1 | `t5-q24-dataset-20261020.md` |
 | `t51` | 1 | `t51-gui-duplicate-decision-20261130.md` |
-| `t57` | 1 | `t57-mounts-next-experiment-20261130.md` |
 | `t58` | 1 | `t58-voice-rtf-partial-20261130.md` |
 | `t66` | 1 | `t66-desktop-059-device-20261129.md` |
 | `t8` | 1 | `t8-elden-wake-check-20261127.md` |
@@ -1341,6 +1341,11 @@
 - `t38-keypad-rootcause-20261128.md` — T38 定因（2026-11-28 第三阶段）：`commit_string("8")` 是干净的 —— 空格来自小红书分组格式；「收回」= droidloom 在 Android 侧 IME 被 IMMS 收起后 `disable()` 了宿主 text-input
 - `t38-keypad-split-20261128.md` — T38 单变量实验（2026-11-28 第二阶段）：数字键盘自隐 / 再唤不出，拆出两个独立结论
 
+## `t57`（2）
+
+- `t57-mounts-next-experiment-20261130.md` — T57 下一步判别性实验设计：mounts 文本 vs `getenforce=Disabled`（2026-11-30，纯主机侧）
+- `t57-r0-selinux-refuted-20261130.md` — T57 R0 实测：AppSealing 判定线程**完全不看 SELinux**，唯一脏输入就是 mounts 文本（2026-11-30，设备只读 tracing）
+
 ## `v4l2`（2）
 
 - `v4l2-compliance-overlap-20261128.md` — v4l2-compliance 3 贴（已发系列 1224591）Fixes/Cc-stable/残项核定（2026-11-28，限时简报）
@@ -1793,10 +1798,6 @@
 ## `t51`（1）
 
 - `t51-gui-duplicate-decision-20261130.md` — T51 GUI lane 产物裁决：不建议采用（与 2026-11-29 已上机的 zenity 入口重复）
-
-## `t57`（1）
-
-- `t57-mounts-next-experiment-20261130.md` — T57 下一步判别性实验设计：mounts 文本 vs `getenforce=Disabled`（2026-11-30，纯主机侧）
 
 ## `t58`（1）
 
