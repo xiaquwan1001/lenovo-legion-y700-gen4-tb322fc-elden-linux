@@ -131,3 +131,19 @@ gh api repos/linux-msm/hexagonrpc/pulls/31 --jq '"\(.state) \(.updated_at) \(.he
 4. `navigation-intent` 的**旧 MID 件**仍在 moderator 队列：若之后被放行，列表会出现内容相同的第二份（已在 SENT.md 预判，无需动作）。
 
 **产物**：`/home/xuqianhui/y700-elden/reports/comm-track-20261130.md`（本文件）
+
+---
+
+## §9 父代理补记：keyring/PAT 解锁后的**直接读数**（2026-11-30 07:0x，取代本文 §0-②/§4 的「推断」）
+
+用户已登录图形会话并把 GNOME GitLab PAT 放进 keyring，两条通道当场恢复；本节是用**读到的内容**复核 §1 的结论。
+
+| 项 | 复核实测 | 与 lane 结论 |
+|---|---|---|
+| USTC IMAP | `mail.ustc.edu.cn:993`，keyring `smtp/xiaqinghuan@mail.ustc.edu.cn` 取密码 **0.10 s**；`SELECT INBOX` + `SINCE 30-Nov-2026` = **0 封**；`SINCE 28-Nov` 33 封全为 GitLab 流水线通知 / wayland-devel 订阅回执 / 教务通知 / libcamera 列表件 | 一致（人类新信 0） |
+| outlook（himalaya） | `scripts/read-mail-outlook.sh --days 2 --mailbox all`：三箱最新 = **11-29 19:50 +08** 的 GitLab 账号通知（PAT/SSH/2FA，用户建号回执） | 一致（人类新信 0） |
+| GNOME GitLab API | 直连 **406**；`7890` 混合端口「自动选择」节点也 **406**；切 **香港WAP-优化2** 后 **200**（`PUT http://127.0.0.1:9090/proxies/节点选择 -d '{"name":"香港WAP-优化2"}'`） | 补上 lane 说的「无 PAT ⇒ 读不到正文」 |
+| notes 正文 | phoc `#125` 13 / `!829` 2 / phosh `!2005` 3 / stevia `#127` 0 / `!344` 2 / gmobile `!131` 2 —— **末条全部是我方**（11-28 09:42Z / 11-29 09:02Z） | 一致（0 条需我方动作） |
+| 4 个 MR 的 CI | 全部 **success**：phoc `!829` `c2d2bf38`、phosh `!2005` `5300355a`、stevia `!344` `32d3f319`、gmobile `!131` `4865aa8d` | 新增信息（stevia 早前 `2620a215` 的失败流水线已被 `32d3f319` 取代） |
+
+结论不变：**0 条需我方动作、0 条投递**；唯一待外部的是 Mobian `#61`（等 `tiol` 回分支名/payload 形态）与 phoc `#125`（等 guidog 定 "back" 层位）。

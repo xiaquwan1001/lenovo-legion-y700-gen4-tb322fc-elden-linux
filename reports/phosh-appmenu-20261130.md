@@ -144,8 +144,11 @@ appmenu `0001`、appmenu `0002`（全部干净，offsets 见 ninja 日志）→ 
 | 5 | 长按 Zutty → 点 `卸载` | helper 起来并做模拟：进程表 `elden-app-uninstall zutty.desktop` → `zenity --question --text=Package: zutty … apt-get remove -y zutty`；屏幕出现确认框（截图 `uninstall-confirm-dialog.png`，按钮 否(N)/是(Y)） |
 | 6 | 不确认，等 30 s 超时 | zenity 退出、helper 退出；`dpkg -l zutty` 仍 `ii  zutty 0.16.2…` ⇒ **未确认 = 不删**（fail-safe 生效） |
 
-**未做（诚实）**：点「是(Y)」真正删除（会真删用户软件，留待用户需要时按一次；判据 = `dpkg -l <pkg>` 变 `rc` + 图标消失）；
-gnome-software 存在时的那条原路径未回归（本镜像没装 gnome-software，回归需要临时装它，收益低）。
+**7｜2026-11-30 用户实测「点是(Y)」真删 = PASS**：长按 Zutty → `卸载` → 确认框点「是(Y)」后，父代理独立复核设备读数
+`dpkg -l zutty` = **没有找到与该模式匹配的软件包**、`/usr/share/applications/zutty.desktop` **已不存在**、
+`dpkg -l | grep -c ^ii` **1657 → 1656** ⇒ 卸载全链（认包 → 保护名单 → 模拟 → 确认 → `sudo -n apt-get remove`）真实生效。
+
+**仍未做（诚实）**：gnome-software 存在时的那条上游原路径未回归（本镜像没装 gnome-software，回归需临时装它，收益低）。
 
 ### 8.3 编期副作用（诚实记录）
 
