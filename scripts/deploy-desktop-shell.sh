@@ -64,7 +64,7 @@ warn() { printf '  WARN  %s\n' "$*"; WARN=$((WARN + 1)); }
 fix()  { printf '  FIX   %s\n' "$*"; }
 
 # 设备锁（2026-11-30 修矛盾 2：下方纪律声称走 device-lock，实测 0 调用 ⇒ 两个 agent 同时跑
-# --check 会互撞）。lib 内部先查 DEVICE_LOCK_HELD ⇒ 已持锁的调用方不会被自锁。
+# --check 会互撞）。lib 内部先查已持锁标记 ⇒ 已持锁的调用方不会被自锁。
 . "$ROOT/scripts/lib-device-lock.sh"
 device_lock_acquire
 

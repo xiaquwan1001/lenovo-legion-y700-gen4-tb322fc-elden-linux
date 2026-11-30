@@ -273,7 +273,7 @@ case "$cmd" in
 		# P2-10：NOROUTE 分支只写 README，不留槽属性/getvar 现场 ⇒ 判读缺一半。
 		# 2026-11-30：等 SSH 回来改走 device-ctl wait-ssh（统一设备锁 + timeout -k + cmd.log；
 		# reports/device-ctl-integration-20261130.md 候选 #1）。本 run 已持锁并 export
-		# DEVICE_LOCK_HELD=1（:242）⇒ device-ctl 继承后不自锁。rc 语义不变：0=up，非 0=NOROUTE。
+		# 已持锁标记由 lib 导出（:242 的 device_lock_acquire）⇒ device-ctl 继承后不自锁；rc 语义不变：0=up，非 0=NOROUTE。
 		_wait=${MAXWAIT:-300}
 		ok=0
 		timeout -k 5 $(( _wait + 60 )) "$ROOT/scripts/device-ctl" wait-ssh "$_wait" && ok=1
