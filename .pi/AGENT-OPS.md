@@ -76,6 +76,7 @@
   取锁（`lib-device-lock.sh`）+ `timeout -k` + `out/device-ctl/<ts>/cmd.log` 一体，`--dry-run`/`--selftest` 离线可验。
   新脚本不得再手写裸 ssh 轮询、grim 失败唤醒逻辑（唯一实现 = `cmd_grab`）或坐标盲点：能用 `assert-window`/`assert-color`/`a11y-*` 断言的就不用「人看」。
   **语义不得降级**：`grab` 成功 ≠ 桌面正常；`assert-window` 只证 toplevel 存在 ≠ 输入链通（`TASKS/next/T80.md`、`PITFALLS #799`）。
+  **日常一次过 = `scripts/device-regression.sh --quick`**（9 项只读，5.8 s；`--ui` 加 GTK4 行激活项；退码 0/1/3 + `--json`），别再逐条手敲。
 - **报告必须被引用**：新落盘的 `reports/*.md` **不得成为孤儿** —— 至少从对应角度的 `README.md`
   （如 `TASKS/README.md` §5 的 Q 行）或 `PITFALLS` 条目链过去；否则结论会随文件沉底
   （2026-10-15 实例：`reports/q24-causal-audit-20261015.md` 既未入 git 也无人引用）。

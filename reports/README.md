@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：927
+- 报告总数：928
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -27,9 +27,9 @@
 | `ime` | 11 | `ime-single-stack-20261124.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `comms` | 10 | `comms-track-20261129-b.md` |
+| `device` | 10 | `device-automation-inventory-20261130.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
-| `device` | 9 | `device-automation-inventory-20261130.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
 | `phoc` | 9 | `phoc-xwayland-path-fix-20261130.md` |
@@ -731,6 +731,19 @@
 - `comms-track-20261127-c.md` — 通信跟踪 D10-c 增量（窗口 `2026-11-27T03:20Z` → `2026-11-27T12:32Z`）— 只读
 - `comms-track-20261127.md` — D10 通信跟踪（2026-11-27，只读快照）— 邮件 / GitLab / GitHub / 其他
 
+## `device`（10）
+
+- `device-automation-inventory-20261130.md` — 设备自动化调试/控制能力盘点（TB322FC / elden）
+- `device-ctl-20261130.md` — device-ctl — 平板统一控制 CLI（工单 B 落地报告）
+- `device-ctl-integration-20261130.md` — 工单 G：`scripts/device-ctl` 接入清单（只读盘点，2026-11-30）
+- `device-regression-20261130.md` — 统一设备回归入口 `scripts/device-regression.sh`（2026-11-30）
+- `device-window-20261121-night.md` — 设备窗口清单（2026-11-21 夜，待用户放行）
+- `device-status-20261119.md` — 设备可用性核查：U2 `HA2EXB0E` —— 「ABL 内存类硬件故障 / 全原厂态等送修 ⇒ 不再上机」作废（2026-11-19）
+- `device-session-20261116-vk192.md` — vk192 上机 + 持久化（2026-11-16）
+- `device-session-20261113-vk191.md` — 设备会话 — 2026-11-13 夜：vk191 ramdisk 零写盘验证 + s2idle 复测
+- `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
+- `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
+
 ## `b5`（9）
 
 - `b5-apss-wdt-static-review-20261126.md` — B5 APSS Watchdog 备料静态复核（2026-11-26）
@@ -754,18 +767,6 @@
 - `camss-v3-reply-draft-20261029.md` — camss 线程回信（2026-10-29，**已发送**）
 - `camss-v3-vs-upstream-v6-20261029.md` — camss v3 候选 × 上游高通 v6 逐枚对照 — 2026-10-29
 - `camss-upstream-response-20261028.md` — camss（M4）上游回信与元数据整改 — 2026-10-28
-
-## `device`（9）
-
-- `device-automation-inventory-20261130.md` — 设备自动化调试/控制能力盘点（TB322FC / elden）
-- `device-ctl-20261130.md` — device-ctl — 平板统一控制 CLI（工单 B 落地报告）
-- `device-ctl-integration-20261130.md` — 工单 G：`scripts/device-ctl` 接入清单（只读盘点，2026-11-30）
-- `device-window-20261121-night.md` — 设备窗口清单（2026-11-21 夜，待用户放行）
-- `device-status-20261119.md` — 设备可用性核查：U2 `HA2EXB0E` —— 「ABL 内存类硬件故障 / 全原厂态等送修 ⇒ 不再上机」作废（2026-11-19）
-- `device-session-20261116-vk192.md` — vk192 上机 + 持久化（2026-11-16）
-- `device-session-20261113-vk191.md` — 设备会话 — 2026-11-13 夜：vk191 ramdisk 零写盘验证 + s2idle 复测
-- `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
-- `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
 
 ## `m3v5`（9）
 
