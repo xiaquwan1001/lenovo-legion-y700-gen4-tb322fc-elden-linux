@@ -21,6 +21,8 @@
 #   scripts/device-ctl assert-window <ERE>         # 断言某个 toplevel 在（grep -E 命中 rc=0）
 #   scripts/device-ctl unlock                      # 锁屏则注入 Space 并轮询 ≤15 s；未锁屏 rc=0
 #   scripts/device-ctl assert-color X Y R G B [tol]# 像素颜色断言（坐标 = grab 那张 PNG 的像素）
+#   scripts/device-ctl put <本地文件> <设备绝对路径> [--mode 755] [--owner root:root]   # 写设备文件（#800 防呆）
+#   scripts/device-ctl get <设备绝对路径> <本地路径>    # 读设备文件（两侧 sha256 校验）
 #   scripts/device-ctl wait-ssh [secs]
 #   scripts/device-ctl wait-fastboot [secs]
 #   scripts/device-ctl boot-bootloader [--yes]     # 软路径进 bootloader（会重启；无 --yes → rc=3）
@@ -31,7 +33,10 @@
 #   scripts/device-ctl a11y-act NAME [--app APP] [--yes]   # 按名字点；无 --yes ⇒ rc=3
 #   scripts/device-ctl assert-a11y NAME [--app APP]        # 存在性断言（命中 0 / 未命中 1）
 #
-# 退出码：0 成功；1 执行失败/设备不可达；2 用法错误/未知子命令；3 需要确认（未给 --yes）。
+# 退出码：0 成功；1 执行失败/设备不可达/sha256 校验不通过；2 用法错误/未知子命令/非法参数（含 put 的 0 字节源文件）；
+#         3 需要确认（未给 --yes）。
+#
+# 设备写文件一律走 `put`（scp + 两侧 sha256 + 原子 mv），**不要**用 `ssh 'cat > f'`（PITFALLS #800）。
 #
 # 纪律：
 #   * 所有设备访问经 scripts/lib-device-lock.sh（fd 9 持锁到进程退出）。
@@ -113,6 +118,11 @@ usage: scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
   arc   X1 Y1 X2 Y2 [ms]   弧形滑动（uinput-touch hold-arc，默认 bow=25% 弦长）
   key <name|KEYCODE>       ydotool key（space=57 back=158 enter=28 esc=1 tab=15）
   type <text>              ydotool type
+  put <本地文件> <设备绝对路径> [--mode 755] [--owner root:root]
+                           写设备文件（#800 防呆）：空源文件 rc=2 → scp 到 <dst>.dctl-new（同目录 ⇒ mv 原子）
+                           → 设备侧 sha256 对齐本地 → 可选 chmod/chown → mv -f → 再 sha256 复核 → 打印 put: sha/size
+  get <设备绝对路径> <本地路径>
+                           读设备文件：scp 回 → 两侧 sha256 比对 → 打印 size/sha；本地父目录自动建
   wait-ssh [secs]          轮询直到 SSH 通（默认 30 s）
   wait-fastboot [secs]     轮询直到 fastboot 上线（默认 90 s）
   boot-bootloader          Linux → bootloader（会重启；无 --yes 时只打印并 rc=3）
@@ -122,6 +132,9 @@ usage: scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
   --dry-run                只打印将执行的远端命令，不连设备、不写日志
   --yes                    确认破坏性/会重启的动作（boot-bootloader、a11y-act）
 
+设备写文件不要用 `ssh 'cat > 文件'`：`ssh -n` 不转发 stdin ⇒ 静默写 0 字节且全 rc=0（PITFALLS #800）。
+用 `put`/`get`：判据是字节数 + sha256 两侧对齐，不是「命令没报错」。
+
 环境：TAB（默认 root@192.168.7.1）、DEV_UID（默认 1001）、LOCK_WAIT、S_TIMEOUT、DEVICE_CTL_OUT（日志根，默认 out/device-ctl）、
       UNLOCK_WAIT（unlock 复查上限，默认 15 s）、DEVICE_CTL_PX_PNG（assert-color 离线接缝：跳过取像素、直接读该 PNG；仅自检用）、
       ATSPI_PROBE（a11y 子命令的实现路径，默认 scripts/atspi-probe.sh；自检用桩）、ATSPI_TIMEOUT（外层上限，默认 300 s）
@@ -129,7 +142,9 @@ usage: scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
 
 a11y 子命令的设备锁由 scripts/atspi-probe.sh 内部获取（外层不重复持锁，否则自锁等满 LOCK_WAIT）。
 
-退出码：0 成功；1 执行失败；2 用法错误/未知子命令；3 需要 --yes 确认（或 a11y-act 白名单拒）。
+退出码：0 成功；1 执行失败（含 put/get 的 sha256 校验不通过）；
+        2 用法错误/未知子命令/非法参数（--mode 非八进制、非绝对路径、put 的源文件 0 字节或不存在）；
+        3 需要 --yes 确认（或 a11y-act 白名单拒）。
         a11y 子命令的 4/5/6 来自 atspi-probe（无匹配/bus 不通/节点无动作）原样透传。
 EOF
 }
@@ -173,6 +188,17 @@ rscp() {
 	fi
 	logcmd "scp $TAB:$remote $localf"
 	timeout -k 5 "$tmo" scp -q $SSH_OPTS "$TAB:$remote" "$localf"
+}
+
+# rscp_up <本地路径> <远端路径> [timeout] —— 上传（#800 的唯一写通道：先到远端临时名，再 mv 原子落位）
+rscp_up() {
+	local localf=$1 remote=$2 tmo=${3:-60}
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] scp %s %s:%s\n' "$localf" "$TAB" "$remote"
+		return 0
+	fi
+	logcmd "scp $localf $TAB:$remote"
+	timeout -k 5 "$tmo" scp -q $SSH_OPTS "$localf" "$TAB:$remote"
 }
 
 is_uint() { case "$1" in ''|*[!0-9]*) return 1 ;; *) return 0 ;; esac; }
@@ -721,6 +747,132 @@ cmd_install_uinput() {
 	return $?
 }
 
+# --------------------------------------------------------------------------- put / get（#800 的工具级防呆）
+#
+# #800：`device-ctl ssh '<cmd>'` 走 `ssh -n`，**不转发 stdin** ⇒ `cat > 文件`读到 EOF，造 0 字节文件且全 rc=0
+# （实测把设备上的键盘设置程序写空）。写设备文件于是**只允许**走 put：
+#   本地非空门（0 字节 rc=2）→ scp 到 <dst>.dctl-new（同目录，mv 才能原子）→ 设备侧 sha256 对齐本地
+#   （不等 ⇒ rc=1 并删 .dctl-new，dst 未动）→ 可选 chmod/chown → mv -f → 再 sha256 复核 → 打印 put: ...
+# 判据是「字节数 + sha256 两侧对齐」，不是「命令没报错」。
+
+is_octal_mode() { case "$1" in ''|*[!0-7]*) return 1 ;; esac; [ "${#1}" -ge 3 ] && [ "${#1}" -le 4 ]; }
+is_owner_spec() { case "$1" in ''|*[!A-Za-z0-9_.:-]*) return 1 ;; *) return 0 ;; esac; }
+
+# 两侧 sha256：用 `cut -c1-64` 而不是 `cut -d' ' -f1`，避免远端命令里再嵌一层引号
+remote_sha() { rrun "sha256sum -- $(shq "$1") | cut -c1-64" 15 2>/dev/null | tr -d '[:space:]'; }
+local_sha() { sha256sum -- "$1" 2>/dev/null | cut -c1-64; }
+
+cmd_put() {
+	local src="" dst="" mode="" owner=""
+	while [ $# -gt 0 ]; do
+		case "$1" in
+		--mode) mode=${2:?--mode 需要值}; shift ;;
+		--owner) owner=${2:?--owner 需要值}; shift ;;
+		-*) die_usage "put <本地文件> <设备绝对路径> [--mode 755] [--owner root:root]（未知参数 '$1'）" ;;
+		*)
+			if [ -z "$src" ]; then src=$1
+			elif [ -z "$dst" ]; then dst=$1
+			else die_usage "put 只接受两个位置参数（多余 '$1'）"; fi ;;
+		esac
+		shift
+	done
+	[ -n "$src" ] && [ -n "$dst" ] || die_usage "put <本地文件> <设备绝对路径> [--mode 755] [--owner root:root]"
+	[ -z "$mode" ] || is_octal_mode "$mode" || die_usage "put: --mode 必须是 3–4 位八进制（如 755/0755），收到 '$mode'"
+	[ -z "$owner" ] || is_owner_spec "$owner" || die_usage "put: --owner 形如 root:root（收到 '$owner'）"
+	case "$dst" in /*) : ;; *) die_usage "put: 设备路径必须是绝对路径（收到 '$dst'）" ;; esac
+	[ -e "$src" ] || die_usage "put: 本地文件不存在（$src）"
+	[ -f "$src" ] || die_usage "put: 不是普通文件（$src）"
+	local size lsha new
+	size=$(wc -c <"$src")
+	if [ "${size:-0}" -eq 0 ]; then
+		# #800 的源头闸：0 字节源文件在设备上就是「静默写空」，不交给 scp 去试
+		echo "device-ctl: 拒绝 put 0 字节源文件（$src）：设备侧会变成空文件（PITFALLS #800）" >&2
+		return 2
+	fi
+	lsha=$(local_sha "$src")
+	[ -n "$lsha" ] || { echo "device-ctl: 本地 sha256sum 失败（$src）" >&2; return 1; }
+	new="$dst.dctl-new"
+	if [ "$DRY" = 1 ]; then
+		rscp_up "$src" "$new"
+		rrun "sha256sum -- $(shq "$new") | cut -c1-64" 15
+		[ -n "$mode" ] && rrun "chmod $mode -- $(shq "$new")" 15
+		[ -n "$owner" ] && rrun "chown $owner -- $(shq "$new")" 15
+		rrun "mv -f -- $(shq "$new") $(shq "$dst")" 15
+		rrun "sha256sum -- $(shq "$dst") | cut -c1-64" 15
+		printf '[dry-run] put: %s sha=%s size=%s\n' "$dst" "$lsha" "$size"
+		return 0
+	fi
+	need_device
+	if ! rscp_up "$src" "$new" 60; then
+		echo "device-ctl: scp 上传失败（$src → $TAB:$new）" >&2
+		rrun "rm -f -- $(shq "$new")" 10 >/dev/null 2>&1 || true
+		return 1
+	fi
+	local rsha
+	rsha=$(remote_sha "$new")
+	if [ "$rsha" != "$lsha" ]; then
+		echo "device-ctl: sha256 校验失败（上传后 $new：设备 ${rsha:-<空>} ≠ 本地 $lsha）；已删 $new，$dst 未动" >&2
+		rrun "rm -f -- $(shq "$new")" 10 >/dev/null 2>&1 || true
+		return 1
+	fi
+	# chmod/chown 做在临时名上（一个往返），随后 mv -f 原子覆盖
+	local land=""
+	[ -z "$mode" ] || land="chmod $mode -- $(shq "$new")"
+	[ -z "$owner" ] || land="${land:+$land && }chown $owner -- $(shq "$new")"
+	land="${land:+$land && }mv -f -- $(shq "$new") $(shq "$dst")"
+	if ! rrun "$land" 20; then
+		echo "device-ctl: 落位失败（chmod/chown/mv）；$new 留在设备上待排查，$dst 可能仍是旧内容" >&2
+		return 1
+	fi
+	rsha=$(remote_sha "$dst")
+	if [ "$rsha" != "$lsha" ]; then
+		echo "device-ctl: 落位后 sha256 复核失败（$dst：设备 ${rsha:-<空>} ≠ 本地 $lsha）" >&2
+		return 1
+	fi
+	printf 'put: %s sha=%s size=%s\n' "$dst" "$rsha" "$size"
+}
+
+cmd_get() {
+	local remote="" localf=""
+	while [ $# -gt 0 ]; do
+		case "$1" in
+		-*) die_usage "get <设备绝对路径> <本地路径>（未知参数 '$1'）" ;;
+		*)
+			if [ -z "$remote" ]; then remote=$1
+			elif [ -z "$localf" ]; then localf=$1
+			else die_usage "get 只接受两个位置参数（多余 '$1'）"; fi ;;
+		esac
+		shift
+	done
+	[ -n "$remote" ] && [ -n "$localf" ] || die_usage "get <设备绝对路径> <本地路径>"
+	case "$remote" in /*) : ;; *) die_usage "get: 设备路径必须是绝对路径（收到 '$remote'）" ;; esac
+	local ldir
+	ldir=$(dirname -- "$localf")
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] mkdir -p %s\n' "$ldir"
+		rscp "$remote" "$localf"
+		rrun "sha256sum -- $(shq "$remote") | cut -c1-64" 15
+		printf '[dry-run] get: 两侧 sha256 比对后打印 %s 的 size/sha\n' "$localf"
+		return 0
+	fi
+	need_device
+	mkdir -p "$ldir"
+	if ! rscp "$remote" "$localf" 60; then
+		echo "device-ctl: scp 下载失败（$TAB:$remote → $localf）" >&2
+		return 1
+	fi
+	local rsha lsha size
+	rsha=$(remote_sha "$remote")
+	lsha=$(local_sha "$localf")
+	size=$(wc -c <"$localf" 2>/dev/null || echo 0)
+	if [ -z "$rsha" ] || [ "$rsha" != "$lsha" ]; then
+		echo "device-ctl: sha256 校验失败（$localf：本地 ${lsha:-<空>} ≠ 设备 ${rsha:-<空>}）" >&2
+		return 1
+	fi
+	[ "${size:-0}" -ne 0 ] || echo "device-ctl: 警告：$remote 在设备上是 0 字节（#800 的典型产物；与设备内容一致但多半不是本意）" >&2
+	printf 'get: %s sha=%s size=%s\n' "$localf" "$lsha" "$size"
+}
+
 # --------------------------------------------------------------------------- 自检
 
 selftest() {
@@ -777,16 +929,35 @@ selftest() {
 	cat >"$stubdir/ssh" <<'EOS'
 #!/bin/bash
 # 调用序桩：STUB_SSH_LOCK_SEQ=1 时第 1 次调用报锁屏、之后报已解锁（= unlock 的锁定分支）
+# STUB_CALL_LOG：统一调用日志（scp/ssh 都追，put/get 用来断言命令序列）
+# STUB_SHA：任何带 sha256sum 的远端命令的回答（put/get 的两侧校验用）
+[ -n "${STUB_CALL_LOG:-}" ] && printf 'ssh %s\n' "$*" >>"$STUB_CALL_LOG"
 if [ "${STUB_SSH_LOCK_SEQ:-0}" = 1 ]; then
 	n=$(cat "$STUB_SSH_SEQ_FILE" 2>/dev/null || echo 0)
 	echo $((n + 1)) >"$STUB_SSH_SEQ_FILE"
 	if [ "$n" = 0 ]; then echo 'LockedHint=yes'; else echo 'LockedHint=no'; fi
 	exit 0
 fi
+case "$*" in
+*sha256sum*) printf '%s\n' "${STUB_SHA:-}"; exit "${STUB_SHA_RC:-0}" ;;
+esac
 printf '%s\n' "${STUB_SSH_OUT:-}"
 exit "${STUB_SSH_RC:-0}"
 EOS
 	chmod +x "$stubdir/ssh"
+	# scp 桩：只记录 argv；STUB_SCP_MODE=get 时把 STUB_SCP_SRC 复制到最后一个参数
+	# （get 的本地 sha 由真 sha256sum 算，所以必须落下真文件才能证明「两侧对齐」不是空话）
+	cat >"$stubdir/scp" <<'EOS'
+#!/bin/bash
+[ -n "${STUB_CALL_LOG:-}" ] && printf 'scp %s\n' "$*" >>"$STUB_CALL_LOG"
+if [ "${STUB_SCP_MODE:-}" = get ]; then
+	last=''
+	for a in "$@"; do last=$a; done
+	cp -- "$STUB_SCP_SRC" "$last"
+fi
+exit "${STUB_SCP_RC:-0}"
+EOS
+	chmod +x "$stubdir/scp"
 	PATH=$stubdir:$PATH
 	DEVICE_LOCK=$tmproot/dev.lock
 	export PATH DEVICE_LOCK
@@ -895,6 +1066,114 @@ EOS
 	check "a11y-act-argc" 2 'a11y-act' a11y-act
 	check "assert-a11y-argc" 2 'assert-a11y' assert-a11y
 	check "a11y-dump-bad-opt" 2 'a11y-dump' a11y-dump --nope
+
+	# ---- put/get（#800 工具级防呆）的离线用例：scp/ssh 都换成本地桩，完全离线；
+	#      核心判据 = 「0 字节源不交给 scp」「sha 不等不落位」「落位序列 scp→sha→mv→sha」。 ----
+	local clog=$tmproot/calls.log psrc=$tmproot/put-src gsrc=$tmproot/get-src
+	printf 'console keymap payload\n' >"$psrc"
+	printf 'remote payload for get\n' >"$gsrc"
+	: >"$tmproot/empty"
+	loghas() { # loghas <名字> <固定串>：调用日志里必须有
+		total=$((total + 1))
+		if grep -qF -- "$2" "$clog" 2>/dev/null; then
+			pass=$((pass + 1)); echo "[selftest] $1 PASS"
+		else
+			echo "[selftest] $1 FAIL (调用日志缺 '$2')"
+			sed 's/^/           | /' "$clog" 2>/dev/null
+		fi
+	}
+	loghasnt() { # loghasnt <名字> [固定串]：固定串为空时断言「桩一次都没被调用」
+		total=$((total + 1))
+		if [ -z "${2:-}" ]; then
+			if [ -s "$clog" ]; then
+				echo "[selftest] $1 FAIL (桩不应被调用：$(cat "$clog"))"
+			else
+				pass=$((pass + 1)); echo "[selftest] $1 PASS"
+			fi
+			return
+		fi
+		if grep -qF -- "$2" "$clog" 2>/dev/null; then
+			echo "[selftest] $1 FAIL (调用日志不应包含 '$2')"
+			sed 's/^/           | /' "$clog"
+		else
+			pass=$((pass + 1)); echo "[selftest] $1 PASS"
+		fi
+	}
+	order_ok() { # order_ok <名字> <pat1> <pat2> ...：各固定串首次出现的行号必须严格递增
+		total=$((total + 1))
+		local nm=$1 last=0 p ln seq=""
+		shift
+		for p in "$@"; do
+			ln=$(grep -nF -- "$p" "$clog" 2>/dev/null | head -1 | cut -d: -f1)
+			if [ -z "$ln" ] || [ "$ln" -le "$last" ]; then
+				echo "[selftest] $nm FAIL (顺序错/缺失：'$p' ln=${ln:-none}，上一条 ln=$last)"
+				sed 's/^/           | /' "$clog" 2>/dev/null
+				return
+			fi
+			last=$ln; seq="$seq $ln"
+		done
+		pass=$((pass + 1)); echo "[selftest] $nm PASS (ln:$seq)"
+	}
+	STUB_CALL_LOG=$clog STUB_SCP_RC=0 STUB_SHA_RC=0
+	STUB_SHA=$(sha256sum "$psrc" | cut -c1-64)
+	export STUB_CALL_LOG STUB_SCP_RC STUB_SHA STUB_SHA_RC
+	# ① 0 字节源文件：rc=2 且 scp/ssh 一次都不被调用（#800 的源头闸）
+	: >"$clog"
+	check "put-empty-src-rc2" 2 '#800' put "$tmproot/empty" /tmp/dctl-empty
+	loghasnt "put-empty-src-no-call"
+	# ② --dry-run 只打印，不调桩
+	: >"$clog"
+	check "put-dry-run" 0 '.dctl-new' --dry-run put "$psrc" /tmp/dctl-dry
+	loghasnt "put-dry-run-no-call"
+	# ③ sha 不等 ⇒ rc=1，且清理 .dctl-new（dst 不动）
+	: >"$clog"
+	STUB_SHA=00000000000000000000000000000000000000000000000000000000000000ff
+	check "put-sha-mismatch-rc1" 1 'sha256 校验失败' put "$psrc" /tmp/dctl-mismatch
+	loghas "put-sha-mismatch-cleanup" "rm -f -- '/tmp/dctl-mismatch.dctl-new'"
+	# ④ happy path：序列必须是 scp(.dctl-new) → sha → mv -f → sha(dst)，并打印 put: sha/size
+	: >"$clog"
+	STUB_SHA=$(sha256sum "$psrc" | cut -c1-64)
+	check "put-happy-path" 0 "put: /tmp/dctl-ok sha=$STUB_SHA size=$(wc -c <"$psrc")" put "$psrc" /tmp/dctl-ok
+	order_ok "put-happy-order" \
+		"dctl-ok.dctl-new" \
+		"sha256sum -- '/tmp/dctl-ok.dctl-new'" \
+		"mv -f -- '/tmp/dctl-ok.dctl-new' '/tmp/dctl-ok'" \
+		"sha256sum -- '/tmp/dctl-ok' |"
+	# ⑤ --mode/--owner 落在临时名上（mv 之前）
+	: >"$clog"
+	check "put-mode-owner" 0 'put: ' put "$psrc" /tmp/dctl-mo --mode 755 --owner root:root
+	loghas "put-mode-chmod" "chmod 755 -- '/tmp/dctl-mo.dctl-new'"
+	loghas "put-owner-chown" "chown root:root -- '/tmp/dctl-mo.dctl-new'"
+	# ⑥ 非法参数（全部 rc=2，且不取锁/不调桩）
+	: >"$clog"
+	check "put-bad-mode" 2 '--mode' put "$psrc" /tmp/dctl-badmode --mode 999
+	check "put-bad-owner" 2 '--owner' put "$psrc" /tmp/dctl-badowner --owner 'ro ot'
+	check "put-argc" 2 'put <本地文件>' put "$psrc"
+	check "put-relative-dst" 2 '绝对路径' put "$psrc" tmp/relative
+	check "put-missing-src" 2 '本地文件不存在' put "$tmproot/nosuch" /tmp/dctl-nosrc
+	loghasnt "put-bad-args-no-call"
+	# ⑦ get：scp 回 + 两侧 sha 比对 + 本地父目录自动建
+	: >"$clog"
+	STUB_SCP_MODE=get STUB_SCP_SRC=$gsrc STUB_SHA=$(sha256sum "$gsrc" | cut -c1-64)
+	export STUB_SCP_MODE STUB_SCP_SRC STUB_SHA
+	local gdst=$tmproot/dl/nested/got.txt
+	check "get-happy-path" 0 "get: $gdst sha=$STUB_SHA size=$(wc -c <"$gsrc")" get /tmp/dctl-src "$gdst"
+	total=$((total + 1))
+	if [ -s "$gdst" ] && [ "$(sha256sum "$gdst" | cut -c1-64)" = "$STUB_SHA" ]; then
+		pass=$((pass + 1)); echo "[selftest] get-parent-mkdir-and-bytes PASS"
+	else
+		echo "[selftest] get-parent-mkdir-and-bytes FAIL ($gdst 未创建或内容不符)"
+	fi
+	loghas "get-scp-download" 'scp -q'
+	# ⑧ get 两侧 sha 不等 ⇒ rc=1
+	STUB_SHA=1111111111111111111111111111111111111111111111111111111111111111
+	export STUB_SHA
+	check "get-sha-mismatch-rc1" 1 'sha256 校验失败' get /tmp/dctl-src "$tmproot/dl/bad.txt"
+	# ⑨ get --dry-run 不调桩；用法错 rc=2
+	: >"$clog"
+	check "get-dry-run" 0 '/tmp/x/y' --dry-run get /tmp/dctl-src /tmp/x/y
+	loghasnt "get-dry-run-no-call"
+	check "get-argc" 2 'get <设备绝对路径>' get /tmp/dctl-src
 	rm -rf "$tmproot"
 	echo "== device-ctl selftest $pass/$total PASS =="
 	[ "$pass" = "$total" ]
@@ -934,6 +1213,8 @@ a11y-dump) cmd_a11y_dump "${ARGS[@]}" ;;
 a11y-act) cmd_a11y_act "${ARGS[@]}" ;;
 assert-a11y) cmd_assert_a11y "${ARGS[@]}" ;;
 tap|swipe|arc) cmd_touch "$SUB" "${ARGS[@]}" ;;
+put) cmd_put "${ARGS[@]}" ;;
+get) cmd_get "${ARGS[@]}" ;;
 key) cmd_key "${ARGS[@]}" ;;
 type) cmd_type "${ARGS[@]}" ;;
 wait-ssh) cmd_wait_ssh "${ARGS[@]}" ;;

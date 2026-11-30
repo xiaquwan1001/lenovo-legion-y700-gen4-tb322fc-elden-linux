@@ -22,3 +22,5 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /tmp/x   # = �
 - 若确实要走 `device-ctl ssh` 传内容：改用 `ssh -T` 直连（不经 `-n`），或在设备侧用 `base64 -d`（内容仍需从 argv 传，注意 shell 元字符）。
 
 **同族**：`PITFALLS #790`（`wl-copy --paste-once` 无消费者立即退出 ⇒ 剪贴板空）—— 都是「命令 rc=0 但什么都没发生」。
+
+**工具已封装**：2026-11-30 起写/读设备文件走 `scripts/device-ctl put|get`（空源 rc=2 → `scp` 到 `<dst>.dctl-new` → 两侧 `sha256sum` 对齐 → `mv -f` → 再复核；见 `reports/device-ctl-20261130.md` §10）。

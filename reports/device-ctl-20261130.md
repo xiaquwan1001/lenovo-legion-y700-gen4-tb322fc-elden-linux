@@ -632,3 +632,143 @@ bash scripts/device-ctl a11y-act 多任务                         # 实机：GT
 
 坐标口径核对：`grab` 出图 **3040×1902**（`Scale 3` + `Transform 90`），`PIL` 取 `(700,296)` = `(46,46,50,255)`，与 `assert-color` 报值一致 ⇒ 两者同一坐标系，不存在「截图与断言各用一套坐标」的漂移。
 （注：T75 亮度条那条判据需要先展开快速设置面板才有那个像素，本轮未展开面板，故只做「同图内阳性/阴性对照」，不冒充复现 T75。）
+
+## 10. 工单 V — `put`/`get`：把 #800 变成工具级防呆（2026-11-30 追加）
+
+- 背景：`PITFALLS #800` / `PITFALLS/sessions/632-device-ctl ssh不转发stdin-cat写空文件.md`。
+  `device-ctl ssh '<cmd>'` 走 `ssh -n`（**不转发 stdin**）⇒ `cat > f` 读到 EOF，造 **0 字节文件**，
+  而 `cat`/`mv`/`chmod` **全 rc=0**；实测把设备上的 `/usr/local/bin/elden-keyboard-settings` 写成空文件（靠 `cp -a` 备份恢复）。
+  结论：设备写文件不能靠「命令没报错」判，必须有工具级的字节/sha 闸门。
+- 本轮改动（只三个文件）：`scripts/device-ctl`（两个子命令 + 24 条自检）、`scripts/device-ctl-selftest.sh`（入口说明/`-h` 行号）、
+  `PITFALLS/sessions/632-*.md`（末尾一行「工具已封装」）。未 git commit，未改其它脚本。
+
+### 10.1 子命令表
+
+| 子命令 | 作用 | 宿主侧步骤 | 设备侧动作 | 锁 | 退出码 |
+|---|---|---|---|---|---|
+| `put <本地文件> <设备绝对路径> [--mode 755] [--owner root:root]` | 把本地文件**原子**写到设备 | 存在/普通文件/非空校验 → 本地 `sha256sum` → `scp` 上传到 `<dst>.dctl-new` | `sha256sum .dctl-new` →（可选）`chmod`/`chown` → `mv -f .dctl-new <dst>` → `sha256sum <dst>` | 是 | 0 成功；1 scp/校验/落位失败；2 用法错、非绝对路径、源缺失、`--mode`/`--owner` 非法、**源 0 字节** |
+| `get <设备绝对路径> <本地路径>` | 把设备文件取回并与设备侧对账 | `mkdir -p`（本地父目录）→ `scp` 下载 → 两侧 `sha256sum` | `sha256sum <remote>` | 是 | 0 成功；1 scp/校验失败；2 用法错/非绝对路径 |
+
+`--dry-run` 对两者都只在**取锁之前**打印将执行的 `scp`/`ssh` 命令（含目标 sha/size），不连设备、不建日志目录。
+两侧 sha256 的取法统一为 `sha256sum -- <path> | cut -c1-64`（不嵌 `cut -d' '`，避免远端命令里再套一层引号）。
+
+### 10.2 安全闸（四道，全部可离线断言）
+
+| 闸 | 实现 | 失败表现 |
+|---|---|---|
+| ① 空源拒绝（#800 源头） | `wc -c` 为 0 ⇒ **在取锁/调 scp 之前** `return 2`，stderr 打 `拒绝 put 0 字节源文件…（PITFALLS #800）` | rc=2，设备上**连 `.dctl-new` 都不会出现** |
+| ② sha256 两侧校验 | 上传后设备侧 sha ≠ 本地 sha ⇒ `return 1` 并删 `<dst>.dctl-new`（`dst` 一个字节都不动）；落位后再算一次 `sha256sum <dst>` 复核 | rc=1；`dst` 保持旧内容 |
+| ③ 原子 mv | 先写同目录的 `<dst>.dctl-new`，再 `mv -f` 覆盖 ⇒ 覆盖瞬间是原子 rename，不存在「半截文件被读到」的窗口；`chmod`/`chown` 也做在临时名上（一个往返） | `mv` 失败 ⇒ rc=1 并保留 `.dctl-new` 待排查 |
+| ④ 清理 | 上传失败 / sha 不平 / `get` 无共享态：`rm -f -- <dst>.dctl-new`（失败路径也清）；成功路径由 `mv` 消掉临时名 | 设备上不留 `.dctl-new` |
+
+`get` 的额外交互：设备侧文件是 **0 字节**时仍 rc=0（内容确实一致），但 stderr 打一行警告——「0 字节是 #800 的典型产物」。
+
+### 10.3 实测输出（原始）
+
+a) 离线自检（48 → **72** 条，新增 24 条）
+
+```
+$ bash scripts/device-ctl --selftest; echo rc=$?
+...
+[selftest] put-empty-src-rc2 PASS (rc=2)
+[selftest] put-empty-src-no-call PASS
+[selftest] put-dry-run PASS (rc=0)
+[selftest] put-dry-run-no-call PASS
+[selftest] put-sha-mismatch-rc1 PASS (rc=1)
+[selftest] put-sha-mismatch-cleanup PASS
+[selftest] put-happy-path PASS (rc=0)
+[selftest] put-happy-order PASS (ln: 1 2 3 4)
+[selftest] put-mode-owner PASS (rc=0)
+[selftest] put-mode-chmod PASS
+[selftest] put-owner-chown PASS
+[selftest] put-bad-mode PASS (rc=2)
+[selftest] put-bad-owner PASS (rc=2)
+[selftest] put-argc PASS (rc=2)
+[selftest] put-relative-dst PASS (rc=2)
+[selftest] put-missing-src PASS (rc=2)
+[selftest] put-bad-args-no-call PASS
+[selftest] get-happy-path PASS (rc=0)
+[selftest] get-parent-mkdir-and-bytes PASS
+[selftest] get-scp-download PASS
+[selftest] get-sha-mismatch-rc1 PASS (rc=1)
+[selftest] get-dry-run PASS (rc=0)
+[selftest] get-dry-run-no-call PASS
+[selftest] get-argc PASS (rc=2)
+== device-ctl selftest 72/72 PASS ==
+rc=0
+```
+
+b) `--dry-run`（只打印，不连设备）
+
+```
+$ bash scripts/device-ctl --dry-run put /etc/hostname /tmp/x
+[dry-run] scp /etc/hostname root@192.168.7.1:/tmp/x.dctl-new
+[dry-run] ssh -n root@192.168.7.1 'sha256sum -- '\''/tmp/x.dctl-new'\'' | cut -c1-64'
+[dry-run] ssh -n root@192.168.7.1 'mv -f -- '\''/tmp/x.dctl-new'\'' '\''/tmp/x'\'''
+[dry-run] ssh -n root@192.168.7.1 'sha256sum -- '\''/tmp/x'\'' | cut -c1-64'
+[dry-run] put: /tmp/x sha=7f6d9c3936d8f9597f116f788c1402a3c201b452b24c04c63c7ac98e05a98608 size=10
+rc=0
+```
+
+c) 真机安全验证（**只写 `/tmp`**；源件 = 仓内 `packaging/elden-userland/files/usr/local/bin/elden-keyboard-settings`，12333 B）
+
+```
+$ bash scripts/device-ctl put packaging/elden-userland/files/usr/local/bin/elden-keyboard-settings /tmp/put-test --mode 755
+[lock] acquired（1 pid=533217）
+put: /tmp/put-test sha=7d14d18ff7624e7a15545c148ff8c4da38eb34f1463b4c15884e0e7efb79961c size=12333
+rc=0
+
+$ ssh root@192.168.7.1 'sha256sum /tmp/put-test; wc -c /tmp/put-test; ls -l /tmp/put-test; ls -l /tmp/put-test.dctl-new'
+7d14d18ff7624e7a15545c148ff8c4da38eb34f1463b4c15884e0e7efb79961c  /tmp/put-test
+12333 /tmp/put-test
+-rwxr-xr-x 1 root root 12333 11月30日 19:34 /tmp/put-test          # --mode 755 生效
+ls: 无法访问 '/tmp/put-test.dctl-new': 没有那个文件或目录           # 临时名已被 mv 消掉
+
+$ sha256sum packaging/elden-userland/files/usr/local/bin/elden-keyboard-settings
+7d14d18ff7624e7a15545c148ff8c4da38eb34f1463b4c15884e0e7efb79961c  # 与设备侧逐字符相同
+
+$ bash scripts/device-ctl get /tmp/put-test /tmp/dctl-gettest/a/b/put-test-back
+[lock] acquired（1 pid=540573）
+get: /tmp/dctl-gettest/a/b/put-test-back sha=7d14d18ff7624e7a15545c148ff8c4da38eb34f1463b4c15884e0e7efb79961c size=12333
+rc=0
+
+$ cmp /tmp/dctl-gettest/a/b/put-test-back packaging/elden-userland/files/usr/local/bin/elden-keyboard-settings
+cmp: 字节级一致                                                    # get 回来与仓内源件逐字节相同（父目录自动建）
+
+$ ssh root@192.168.7.1 'rm -f /tmp/put-test*'
+clean_rc=0
+```
+
+d) 阴性对照：0 字节源必须被拒
+
+```
+$ : > /tmp/empty; wc -c /tmp/empty
+0 /tmp/empty
+
+$ bash scripts/device-ctl put /tmp/empty /tmp/put-test-empty; echo rc=$?
+device-ctl: 拒绝 put 0 字节源文件（/tmp/empty）：设备侧会变成空文件（PITFALLS #800）
+rc=2
+
+$ ssh root@192.168.7.1 'ls -l /tmp/put-test-empty /tmp/put-test-empty.dctl-new'
+ls: 无法访问 '/tmp/put-test-empty': 没有那个文件或目录
+ls: 无法访问 '/tmp/put-test-empty.dctl-new': 没有那个文件或目录
+gone_rc=2                                                          # 设备上什么都没被创建/覆盖
+```
+
+### 10.4 断言判别力自证（变异测试：改坏实现，自检必须变红）
+
+| 变异 | 期望 | 实测 |
+|---|---|---|
+| 把「源 0 字节」判据改成不可能成立（`-eq 99999`） | `put-empty-src-*` 变红 | `put-empty-src-rc2 FAIL (rc=1 want=2)`；`put-empty-src-no-call FAIL (桩不应被调用：scp … /empty root@…:/tmp/dctl-empty.dctl-new)`；70/72 |
+| 把上传后的 sha 比较短路成 `if false` | `put-sha-mismatch-*` 变红 | `put-sha-mismatch-rc1 FAIL (输出缺 'sha256 校验失败')`、`put-sha-mismatch-cleanup FAIL (调用日志缺 'rm -f -- ...')`；70/72 |
+| 把 `mv` 提到 sha 校验之前 | `put-happy-order` 变红 | `put-happy-order FAIL (顺序错/缺失：'mv -f …' ln=2，上一条 ln=3)`；71/72 |
+
+三次变异后 `cp` 回原件，`sha256sum scripts/device-ctl` = `f578cd82…27d0f`（与变异前一致），当前全绿 72/72。
+
+### 10.5 与 #800 的关系
+
+- #800 是**认知**层面的坑（「命令 rc=0 ≠ 文件写对了」）；本次把它升级成**工具**层面的闸：
+  正确通道不再是「记得用 scp 再手动 sha256sum」，而是 `device-ctl put` 一条命令——空源、sha 不平、非原子覆盖三种翻车形态都在工具里被挡住。
+- `put` 内部用的仍是 `ssh -n`，但**只用来跑 `sha256sum`/`chmod`/`chown`/`mv` 这类不吃 stdin 的命令**；文件内容一律走 `scp`（不走 stdin）⇒ 不会碰 `ssh -n` 的那个断面。
+- `--help` 与环境小节已写明：`设备写文件不要用 ssh 'cat > 文件'`（stdin 不转发 ⇒ 静默 0 字节，PITFALLS #800），并写明「判据是字节数 + sha256 两侧对齐，不是命令没报错」。
+- 已知边界：`put` 不判设备侧「路径父目录是否存在」（`scp` 会报错 ⇒ rc=1，不静默）；`--owner`/`--mode` 只做格式校验，值本身是否存在由设备侧 `chown` 决定（失败 ⇒ rc=1，`dst` 未动）。
