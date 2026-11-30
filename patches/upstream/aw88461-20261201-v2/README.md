@@ -2,7 +2,7 @@
 
 > **状态（2026-12-01 07:47:45+0800）：✅ 已发出，3 封全 `Result: 250`。** cover MID `<20261130234745.1063224-1-xiaqinghuan@mail.ustc.edu.cn>`，
 > 日志 `logs/sent-20261201-074745.txt`（含 `2>&1`，`grep -c 'Result: 250'` = 3）。06:12 那次失败是 login keyring 锁（`PITFALLS #803`），
-> 用户登录后同一条命令即通。档案（patchwork/lore）索引有延迟，复核结果回填 `out/mail-20261201/SENT.md` §7。
+> 用户登录后同一条命令即通。**patchwork 已收录**：`15039558`（[v2,1/2]）/ `15039559`（[v2,2/2]），均 `state=new`，v1 两枚转 `superseded`，两枚 v2 的 comments 现为 0（sashiko 可能再来一轮）。全账 = `out/mail-20261201/SENT.md` §7。
 
 - **v1 已实发**：`../aw88461-20261201/`，2026-11-30T23:28:37+0800，3 封全 `Result: 250`；
   cover MID `<20261130152838.979263-1-xiaqinghuan@mail.ustc.edu.cn>`；patchwork `15038341`（1/2）/`15038342`（2/2）= `new`；
