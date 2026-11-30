@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：883
+- 报告总数：886
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -18,7 +18,7 @@
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `doc` | 21 | `doc-health-list-20261130.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
-| `comm` | 17 | `comm-track-20261130-b.md` |
+| `comm` | 18 | `comm-track-20261130-b.md` |
 | `android` | 16 | `android-compat-route-decision-20261128.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `phosh` | 13 | `phosh-appmenu-20261130.md` |
@@ -86,6 +86,7 @@
 | `t9` | 3 | `t9-sampler-restored-20261121.md` |
 | `tablet` | 3 | `tablet-night-runner-dryrun-20261031.md` |
 | `todo` | 3 | `todo-next-20261118.md` |
+| `voice` | 3 | `voice-input-deploy-20261130.md` |
 | `apk` | 2 | `apk-install-verbs-20261129.md` |
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
 | `aw86927` | 2 | `aw86927-series-20261027.md` |
@@ -121,7 +122,6 @@
 | `v4l2loopback` | 2 | `v4l2loopback-73-upgrade-20261112.md` |
 | `vk127` | 2 | `vk127-sampling-20261017.md` |
 | `vk163` | 2 | `vk163-modular-20261026.md` |
-| `voice` | 2 | `voice-input-e2e-20261130.md` |
 | `wd` | 2 | `wd-net-baseline-20261011.md` |
 | `BOUNDARY` | 1 | `BOUNDARY-2026-10-10-clean-base.md` |
 | `Q24` | 1 | `Q24-Q28-INDEX.md` |
@@ -175,6 +175,7 @@
 | `g1` | 1 | `g1-23-windows-20261026.md` |
 | `gesture` | 1 | `gesture-animation-feasibility-20261128.md` |
 | `greetd` | 1 | `greetd-stop-verify-20261031.md` |
+| `haptic` | 1 | `haptic-sound-fix-20261130.md` |
 | `hexagonrpc` | 1 | `hexagonrpc-upstream-registry-write-20261127.md` |
 | `hide` | 1 | `hide-android-partitions-20261119.md` |
 | `hwdec` | 1 | `hwdec-iris-sm8750-feasibility-20261127.md` |
@@ -558,11 +559,12 @@
 - `gunyah-vmm-first-attempt-20261024.md` — Gunyah VMM 第一步（2026-10-24 深夜）：用户态 harness 打通到 `VM_INIT`，RM 返回 **IRQ_INUSE(0x10)**
 - `gunyah-roadmap-20261021.md` — Gunyah 虚拟化线（拓展项）资产盘点 + 事实核查 + 分阶段规划
 
-## `comm`（17）
+## `comm`（18）
 
 - `comm-track-20261130-b.md` — D10 通信跟踪 · 2026-11-30（b 轮，常设 lane：**只读，零投递 / 零回帖 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130-c.md` — D10 通信跟踪 · 2026-11-30（c 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130-d.md` — D10 通信跟踪 · 2026-11-30（d 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
+- `comm-track-20261130-e.md` — D10 通信跟踪 · 2026-11-30（e 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
 - `comm-track-20261129b.md` — D10 通信跟踪 · 2026-11-29 第三轮（lane C，只读）
 - `comm-triage-20261127-b.md` — 通信复扫 D10-b（窗口 `2026-11-27T01:10Z` → `2026-11-27T03:29Z`）— 只读
@@ -1161,6 +1163,12 @@
 - `todo-reconcile-20261117.md` — 待办对账 — `todo-inventory-20261113.md` → 2026-11-17 真实状态
 - `todo-inventory-20261113.md` — 当前待办 + 待测 全量清单（2026-11-13）
 
+## `voice`（3）
+
+- `voice-input-deploy-20261130.md` — 语音输入链正式落位设备 + 桌面入口首跑 —— 报告（2026-11-30）
+- `voice-input-e2e-20261130.md` — 语音输入端到端（无人验证）+ 设备侧一键入口 —— lane 报告（2026-11-30）
+- `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
+
 ## `apk`（2）
 
 - `apk-install-verbs-20261129.md` — T51 第 4 步：`apk_install.py` 真装/卸载动词 + ssh 拓扑 + doctor §34 门（2026-11-29）
@@ -1335,11 +1343,6 @@
 
 - `vk163-modular-20261026.md` — vk163 — 驱动模块化在 7.3 日常线落地（上机验证通过）
 - `vk163-por-boot-latency-20261026.md` — vk163 真 POR 冷起：启动时延拆解与两处修复（2026-10-26）
-
-## `voice`（2）
-
-- `voice-input-e2e-20261130.md` — 语音输入端到端（无人验证）+ 设备侧一键入口 —— lane 报告（2026-11-30）
-- `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
 
 ## `wd`（2）
 
@@ -1553,6 +1556,10 @@
 ## `greetd`（1）
 
 - `greetd-stop-verify-20261031.md` — greetd 关机卡死修复现状核对（2026-10-31）
+
+## `haptic`（1）
+
+- `haptic-sound-fix-20261130.md` — 震动不生效 + 按键音不响：修复回执（2026-11-30）
 
 ## `hexagonrpc`（1）
 

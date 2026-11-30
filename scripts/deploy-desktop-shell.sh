@@ -1044,7 +1044,10 @@ if [ -f "$VI_BIN_SRC" ] && [ -f "$VI_DESK_SRC" ]; then
 		command -v desktop-file-validate >/dev/null 2>&1 \
 			&& desktop-file-validate "$VI_DESK_SRC" && ok ".desktop 语法合法（desktop-file-validate）" \
 			|| no ".desktop 语法不合法或缺 desktop-file-validate"
-		if "${SSH[@]}" 'su -l '$DEV_USER' -c /usr/local/bin/elden-voice-input --selftest >/tmp/voice-st.log 2>&1'; then
+		# ★2026-11-30 实修：命令串必须整体引起来（同 §23 写法）。裸写 `su -l <u> -c /usr/local/bin/… --selftest`
+		#   会让 su 把 --selftest 当成**自己的**选项 ⇒ 设备侧固定报 `su: 未识别的选项 "--selftest"`，
+		#   本节永远 MISS（与部署无关，/tmp/voice-st.log 原文为证）。
+		if "${SSH[@]}" "su -l $DEV_USER -c '/usr/local/bin/elden-voice-input --selftest' >/tmp/voice-st.log 2>&1"; then
 			_st=$("${SSH[@]}" "sed -n 's/^RESULT //p' /tmp/voice-st.log | head -1" 2>/dev/null || true)
 			ok "设备上 --selftest 绿（${_st:-RESULT 未打印}）"
 		else
@@ -1058,7 +1061,7 @@ if [ -f "$VI_BIN_SRC" ] && [ -f "$VI_DESK_SRC" ]; then
 		_rb=$("${SSH[@]}" "sha256sum $VI_BIN_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
 		_rd=$("${SSH[@]}" "sha256sum $VI_DESK_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
 		{ [ "$_rb" = "$_b" ] && [ "$_rd" = "$_d" ]; } && ok "装完两件 sha 一致" || no "装完仍不一致（${_rb:-缺}/${_rd:-缺}）"
-		"${SSH[@]}" "su -l $DEV_USER -c /usr/local/bin/elden-voice-input --selftest >/tmp/voice-st.log 2>&1" \
+		"${SSH[@]}" "su -l $DEV_USER -c '/usr/local/bin/elden-voice-input --selftest' >/tmp/voice-st.log 2>&1" \
 			&& ok "装完 --selftest 绿" || no "装完 --selftest 红 ⇒ 看 /tmp/voice-st.log"
 	fi
 fi

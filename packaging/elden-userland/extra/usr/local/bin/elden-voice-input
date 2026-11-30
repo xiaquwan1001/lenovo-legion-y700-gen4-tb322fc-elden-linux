@@ -68,7 +68,13 @@ cmd_run() {
 		[ -f "$_wav" ] || fail "无此文件: $_wav"
 	else
 		log "录音 ${REC_SEC}s（pw-record 16 kHz 单声道）…"
-		pw-record --rate 16000 --channels 1 --format s16 "$WAV" || fail "pw-record 失败"
+		# pw-record 没有 --duration/时长选项（设备实测 --help 只到 --target/--latency/--rate 等）
+		# ⇒ 裸跑会永远录下去（2026-11-30 gtk-launch 实测：315 s / 10 MB 仍在跑）⇒ 用 timeout 到点收。
+		# timeout 到点 SIGTERM 的 rc=124 = 正常录满，不算失败；其余 rc 才算失败。
+		timeout "$REC_SEC" pw-record --rate 16000 --channels 1 --format s16 "$WAV"
+		_rc=$?
+		[ "$_rc" = 0 ] || [ "$_rc" = 124 ] || fail "pw-record 失败（rc=$_rc）"
+		[ -s "$WAV" ] || fail "录音为空（$WAV）"
 		_wav=$WAV
 	fi
 	_mv=$(silence_gate "$_wav") && _sg=0 || _sg=$?
