@@ -29,3 +29,14 @@
 **面板按钮点击未做**（缺 completion 模式靶子 + 需真人/解锁会话），whisper 非流式 ⇒ 本桥只发空 `partial`。
 
 **指针**：`reports/osk-voice-vosk-bridge-20261130.md`、`TASKS/next/T58.md`。
+
+---
+
+## 附：`#791` 的 udev 规则只是 trixie 的 workaround（2026-11-30 父代理核实）
+
+- Debian **sid `feedbackd 0.8.11-1`** 的 `data/72-feedbackd.rules` **已含** `ATTRS{name}=="aw86927-haptics"`（父代理从
+  `sources.debian.org/data/main/f/feedbackd/0.8.11-1/data/72-feedbackd.rules` 取原文，`grep -c aw86927` = 1）；
+  trixie 在役 `0.8.2-1` 的 `data/90-feedbackd.rules` = **0 命中**（只覆盖 `platform-vibrator` 与 `drv2624:haptics`）。
+- ⇒ `/etc/udev/rules.d/99-elden-haptics.rules` 属**本机 workaround**；设备升到 feedbackd ≥0.8.5 后应删除并复核
+  `udevadm info /sys/class/input/event2 | grep FEEDBACKD_TYPE` 仍为 `vibra`（那时由 `72-feedbackd.rules` 提供）。
+- Debian 无 trixie-backports 版本（`sources.debian.org` 现查：`trixie 0.8.2-1` / `forky,sid 0.8.11-1`）。

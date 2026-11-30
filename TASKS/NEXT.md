@@ -28,6 +28,7 @@
 > **D10 最近读数（g/h 轮，2026-11-30）**：`reports/comm-track-20261130-g.md`（人类新信 0 / dwc3 v17 trailer 全 0 / GNOME 七件 0 新 note）、`reports/comm-track-20261130-h.md`（**人类新信 1 = fd.o wayland-protocols#343 首条回复 orowith2os 03:41:42Z，threshold-based + 不绑 xdg-shell**；回帖草稿 `out/mail-20261130/fdo-343-reply.md`，fd.o 无 PAT 待用户投递）+ `reports/mobian-fork-ci-diagnosis-20261130.md`（salsa fork 分支 CI 红的定因 = Mobian 包装与 Debian 通用 salsa-ci 不兼容，非内容问题）。
 > **D10 i 轮（2026-11-30）**：`reports/comm-track-20261130-i.md` —— 九项必查零增量；iris colorspace v3 的 media CI checkpatch 已由 fail 转 **success**（patchwork `175036` 仍 `under-review`）。
 > **D10 j/k 两轮（2026-11-30）**：`reports/comm-track-20261130-j.md` + `reports/comm-track-20261130-k.md` 仍零增量；GNOME 面已固定走代理端口 7890（直连 406）。
+> **D10 l 轮（2026-11-30）**：`reports/comm-track-20261130-l.md` —— 仍零增量；patchwork linuxtv `/checks/` 恢复可读（v3 的 12 条 checks 全 success）。
 > **★2026-11-26 拆分**：本表只留「号 / 维度 / 状态 / 详情」；**开放项、需设备、权威指针逐行在 `TASKS/dim/D##.md`**
 > （每份 = 拆分前原行逐字；索引 = `TASKS/dim/README.md`）。要看某维度的现状全文就点进去，别在本表里塞长文。
 
@@ -52,6 +53,7 @@
 | **D16** | 我们自己 patch 过的 systemd 单元没部署到设备（`verify.sh` 的 5 条 FAIL 背后） | ✅（2026-11-27 晚：传感器竞态固化成 `elden-sensorproxy-sync` + deploy §19 四件判据，真重启与失败路径双验） | `TASKS/dim/D16.md` |
 | **D17** | 开机早期两个 A/B 守护单元都踩「块设备还没枚举」 | ✅（2026-11-28 父代理复核本 boot journal：`qbootctl-mark: slot b marked successful (after 0 x 2s wait)` + `ab-mark-successful` 读到 `_b` 零写盘幂等，无 FAIL 单元） | `TASKS/dim/D17.md` |
 | **D18** | 自研「键盘设置」GUI（用户 2026-11-25 提：震动强度 / 词库引擎 / 按键声音 / 自定义功能键） | 🟡 | `TASKS/dim/D18.md` |
+> **D18 上游化评估（2026-11-30）**：`reports/d18-upstream-eval-20261130.md` —— 震动强度的 udev 规则在 Debian sid `feedbackd 0.8.11-1` 里已有（我们的只是 trixie 0.8.2 的 workaround）；按键声音是上游内容缺口；词库引擎/功能键该去贡献 MR 而非新开 issue。
 | **D20** | 下载通道（rayburst/aria2）GitHub release 302+SAS hang | 🟢 过时（2026-11-28 用户裁决：不再跟踪，删待办项；原取证留档） | `TASKS/dim/D20.md` |
 | **D19** | 无人值守上机闭环（BL ⇄ Linux） | ✅ | `TASKS/dim/D19.md` |
 | **D21** | Gunyah 线现状 （拓展项，用户 2026-11-26 要求「至少一个 lane 负责 gunyah」） | ✅ | `TASKS/dim/D21.md` |
