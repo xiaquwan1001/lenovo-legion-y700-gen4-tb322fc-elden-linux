@@ -1,0 +1,411 @@
+#!/bin/bash
+# device-ctl — 平板（TB322FC/elden）宿主机侧统一控制 CLI
+#
+# 目的：把日常「只能物理按键」的操作（点按/滑动/解锁/截图/重启进 fastboot/看进程）
+#       收敛成一条命令，全部经 device-lock 串行化，全部有 dry-run 与离线自检。
+#
+# 用法（宿主侧运行）：
+#   scripts/device-ctl --help
+#   scripts/device-ctl --selftest                 # 离线自检（不碰设备）
+#   scripts/device-ctl --dry-run tap 950 2200     # 只打印将执行的远端命令
+#
+#   scripts/device-ctl ssh '<任意远端命令...>'     # 逃生口（经 device-lock）
+#   scripts/device-ctl ps phosh                    # ps -eo comm 精确匹配（grep -x 语义）
+#   scripts/device-ctl grab [out.png]              # 远端 grim → scp 回（默认 out/device-ctl/<ts>/grab.png）
+#   scripts/device-ctl tap X Y                     # uinput-touch tap
+#   scripts/device-ctl swipe X1 Y1 X2 Y2 [ms]      # uinput-touch swipe（ms→steps，每步 20 ms）
+#   scripts/device-ctl arc   X1 Y1 X2 Y2 [ms]      # uinput-touch hold-arc（ms→steps）
+#   scripts/device-ctl key <space|back|enter|esc|tab|KEYCODE>
+#   scripts/device-ctl type <text>                 # ydotool type
+#   scripts/device-ctl wait-ssh [secs]
+#   scripts/device-ctl wait-fastboot [secs]
+#   scripts/device-ctl boot-bootloader [--yes]     # 软路径进 bootloader（会重启；无 --yes → rc=3）
+#   scripts/device-ctl --install-uinput            # 把 out/tools/uinput-touch 部署到设备（不自动构建）
+#
+# 退出码：0 成功；1 执行失败/设备不可达；2 用法错误/未知子命令；3 需要确认（未给 --yes）。
+#
+# 纪律：
+#   * 所有设备访问经 scripts/lib-device-lock.sh（fd 9 持锁到进程退出）。
+#   * 所有远端调用用 `timeout -k` 包住；每条执行的命令落 out/device-ctl/<ts>/cmd.log。
+#   * 进程匹配用 `ps -eo comm | grep -x`（不用 -f，避免命令行自匹配；PITFALLS 设备侧写法同源）。
+#   * tap/swipe/arc 依赖设备端 /usr/local/bin/uinput-touch，缺失时报错并提示 --install-uinput（不自动装）。
+set -u
+
+SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+
+# 单一实现来源：SSH 选项/TAB 默认、软路径重启、设备锁全部复用现有库
+. "$ROOT/scripts/lib-ssh.sh"
+. "$ROOT/scripts/lib-device-lock.sh"
+
+# lib-soft-bootloader.sh 在**加载时**会用自己的 $1 判 --selftest（并 exit），
+# 因此只能在函数里加载（函数内 $1 为空），不能顶层 source。
+load_soft_bl() {
+	[ "${SOFT_BL_LOADED:-0}" = 1 ] && return 0
+	. "$ROOT/scripts/lib-soft-bootloader.sh"
+	SOFT_BL_LOADED=1
+}
+
+DEV_UID=${DEV_UID:-1001}
+RUN_DIR=${RUN_DIR:-/run/user/$DEV_UID}
+WAYLAND_DISP=${WAYLAND_DISP:-wayland-0}
+TS=$(date +%Y%m%d-%H%M%S)
+OUTROOT=${DEVICE_CTL_OUT:-$ROOT/out/device-ctl}
+LOGDIR=$OUTROOT/$TS
+
+# 以桌面用户身份跑远端命令的前缀（grim/ydotool 都需要合成器会话环境）
+AS_USER="setpriv --reuid=$DEV_UID --regid=$DEV_UID --init-groups env HOME=$RUN_DIR XDG_RUNTIME_DIR=$RUN_DIR WAYLAND_DISPLAY=$WAYLAND_DISP YDOTOOL_SOCKET=$RUN_DIR/.ydotool_socket"
+
+DRY=0
+YES=0
+
+usage() {
+	cat <<'EOF'
+device-ctl — 平板（TB322FC/elden）统一控制 CLI（宿主侧运行）
+
+usage: scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
+
+子命令：
+  help | --help            本帮助
+  --selftest               离线自检（usage/未知子命令 rc=2、dry-run、boot-bootloader 确认门）
+  ssh <cmd...>             远端逃生口（经 device-lock）
+  ps <pattern>             ps -eo comm 精确匹配（grep -x 语义；不用 -f）
+  grab [out.png]           远端 grim 截图并 scp 回来（默认 out/device-ctl/<ts>/grab.png）
+  tap X Y                  点按（uinput-touch tap）
+  swipe X1 Y1 X2 Y2 [ms]   直线滑动（ms 换算 steps = ms/20，默认 240 ms）
+  arc   X1 Y1 X2 Y2 [ms]   弧形滑动（uinput-touch hold-arc，默认 bow=25% 弦长）
+  key <name|KEYCODE>       ydotool key（space=57 back=158 enter=28 esc=1 tab=15）
+  type <text>              ydotool type
+  wait-ssh [secs]          轮询直到 SSH 通（默认 30 s）
+  wait-fastboot [secs]     轮询直到 fastboot 上线（默认 90 s）
+  boot-bootloader          Linux → bootloader（会重启；无 --yes 时只打印并 rc=3）
+  --install-uinput         把 out/tools/uinput-touch 部署到设备 /usr/local/bin（不自动构建）
+
+全局选项：
+  --dry-run                只打印将执行的远端命令，不连设备、不写日志
+  --yes                    确认破坏性/会重启的动作（boot-bootloader）
+
+环境：TAB（默认 root@192.168.7.1）、DEV_UID（默认 1001）、LOCK_WAIT、S_TIMEOUT、DEVICE_CTL_OUT（日志根，默认 out/device-ctl）
+日志：out/device-ctl/<ts>/cmd.log
+
+退出码：0 成功；1 执行失败；2 用法错误/未知子命令；3 需要 --yes 确认。
+EOF
+}
+
+die_usage() { echo "device-ctl: $*" >&2; usage >&2; exit 2; }
+
+# 远端 shell 单引号转义
+shq() { printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"; }
+
+logcmd() {
+	printf '[%s] %s\n' "$(date '+%F %T')" "$*" >>"$LOG"
+}
+
+# need_device — 建立日志目录并取得设备锁（所有真正碰设备的子命令在动作前调用）
+need_device() {
+	mkdir -p "$LOGDIR"
+	LOG=$LOGDIR/cmd.log
+	: >>"$LOG"
+	logcmd "== device-ctl $SUB ${ARGS[*]:-} =="
+	device_lock_acquire || { echo "device-ctl: 设备锁获取失败（另一 agent 持有？）" >&2; exit 1; }
+	echo "[lock] acquired（$DEVICE_LOCK_HELD pid=$$）" >&2
+}
+
+# rrun <远端命令> [timeout]  —— 统一远端执行口（timeout -k 包住；dry-run 只打印）
+rrun() {
+	local cmd=$1 tmo=${2:-$S_TIMEOUT}
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] ssh -n %s %s\n' "$TAB" "$(shq "$cmd")"
+		return 0
+	fi
+	logcmd "ssh -n $TAB :: $cmd"
+	timeout -k 5 "$tmo" ssh -n $SSH_OPTS "$TAB" "$cmd"
+}
+
+# rscp <远端路径> <本地路径> [timeout]
+rscp() {
+	local remote=$1 localf=$2 tmo=${3:-30}
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] scp %s:%s %s\n' "$TAB" "$remote" "$localf"
+		return 0
+	fi
+	logcmd "scp $TAB:$remote $localf"
+	timeout -k 5 "$tmo" scp -q $SSH_OPTS "$TAB:$remote" "$localf"
+}
+
+is_uint() { case "$1" in ''|*[!0-9]*) return 1 ;; *) return 0 ;; esac; }
+
+# --------------------------------------------------------------------------- 子命令
+
+cmd_ps() {
+	local pat=${1:-}
+	[ -n "$pat" ] || die_usage "ps 需要 <pattern>"
+	local cmd="ps -eo comm | grep -x -- $(shq "$pat")"
+	if [ "$DRY" = 1 ]; then rrun "$cmd" 15; return 0; fi
+	need_device
+	rrun "$cmd" 15
+	local rc=$?
+	if [ "$rc" = 1 ] && [ "$DRY" = 0 ]; then
+		echo "device-ctl: 无进程精确匹配 '$pat'（rc=1）" >&2
+	fi
+	return $rc
+}
+
+cmd_grab() {
+	local out=${1:-$LOGDIR/grab.png}
+	local rtmp="/tmp/device-ctl-grab-$$.png"
+	local body='R=$1; grim "$R" || { ydotool mousemove -- 520 520; ydotool mousemove -- 480 480; sleep 1; grim "$R"; }; test -s "$R"'
+	local cmd="$AS_USER bash -c $(shq "$body") _ $rtmp"
+	if [ "$DRY" = 1 ]; then
+		rrun "$cmd" 30
+		rscp "$rtmp" "$out" 60
+		return 0
+	fi
+	need_device
+	mkdir -p "$(dirname "$out")"
+	if ! rrun "$cmd" 30; then
+		echo "device-ctl: 远端 grim 失败（屏可能已熄/合成器不出帧；wake-screen.sh 可先唤醒）" >&2
+		rrun "rm -f $rtmp" 10 >/dev/null 2>&1 || true
+		return 1
+	fi
+	if ! rscp "$rtmp" "$out" 60; then
+		echo "device-ctl: scp 失败（$TAB:$rtmp → $out）" >&2
+		return 1
+	fi
+	rrun "rm -f $rtmp" 10 >/dev/null 2>&1 || true
+	printf 'grabbed: %s (%s bytes)\n' "$out" "$(wc -c <"$out" 2>/dev/null || echo 0)"
+}
+
+# cmd_touch tap|swipe|arc ...
+cmd_touch() {
+	local kind=$1
+	shift
+	local call n
+	case "$kind" in
+	tap)
+		[ $# -eq 2 ] || die_usage "tap X Y"
+		is_uint "$1" && is_uint "$2" || die_usage "tap: 坐标必须是整数"
+		call="uinput-touch tap $1 $2" ;;
+	swipe|arc)
+		[ $# -ge 4 ] && [ $# -le 5 ] || die_usage "$kind X1 Y1 X2 Y2 [ms]"
+		for n in "$1" "$2" "$3" "$4"; do is_uint "$n" || die_usage "$kind: 坐标必须是整数"; done
+		local ms=${5:-240} steps
+		is_uint "$ms" && [ "$ms" -gt 0 ] || die_usage "$kind: ms 必须是正整数"
+		steps=$((ms / 20)); [ "$steps" -ge 1 ] || steps=1
+		if [ "$kind" = swipe ]; then
+			call="uinput-touch swipe $1 $2 $3 $4 $steps"
+		else
+			# hold-arc 是 uinput-touch 里唯一带贝塞尔轨迹的形态；attach_ms=0 = 不等 daemon
+			call="uinput-touch hold-arc $1 $2 $3 $4 0 $steps"
+		fi ;;
+	*) die_usage "内部错误：未知 touch 类型 $kind" ;;
+	esac
+	# 缺失时报错 + 指向 --install-uinput，不自动装
+	local guarded="if command -v uinput-touch >/dev/null 2>&1; then $call; else echo 'device-ctl: 设备端缺 uinput-touch（/usr/local/bin/uinput-touch）' >&2; exit 127; fi"
+	if [ "$DRY" = 1 ]; then rrun "$guarded" 30; return 0; fi
+	need_device
+	rrun "$guarded" 30
+	local rc=$?
+	if [ "$rc" = 127 ]; then
+		echo "device-ctl: 装它：先 tools/uinput-touch-build.sh 交叉编译，再 $SELF --install-uinput" >&2
+		return 1
+	fi
+	return $rc
+}
+
+cmd_key() {
+	local k=${1:-}
+	[ -n "$k" ] || die_usage "key <space|back|enter|esc|tab|KEYCODE>"
+	case "$k" in
+	space) k=57 ;;
+	back|backspace) k=158 ;;
+	enter|return) k=28 ;;
+	esc|escape) k=1 ;;
+	tab) k=15 ;;
+	esac
+	is_uint "$k" || die_usage "key: 未知键名 '$k'（可用 space/back/enter/esc/tab 或数字 keycode）"
+	local cmd="$AS_USER ydotool key $k:1 $k:0"
+	if [ "$DRY" = 1 ]; then rrun "$cmd" 15; return 0; fi
+	need_device
+	rrun "$cmd" 15
+}
+
+cmd_type() {
+	local text="$*"
+	[ -n "$text" ] || die_usage "type <text>"
+	local cmd="$AS_USER ydotool type -- $(shq "$text")"
+	if [ "$DRY" = 1 ]; then rrun "$cmd" 30; return 0; fi
+	need_device
+	rrun "$cmd" 30
+}
+
+cmd_ssh() {
+	[ $# -ge 1 ] || die_usage "ssh <cmd...>"
+	if [ "$DRY" = 1 ]; then
+		rrun "$*" 60
+		return 0
+	fi
+	need_device
+	logcmd "ssh -n $TAB :: $*"
+	timeout -k 5 "${S_TIMEOUT:-10}" ssh -n $SSH_OPTS "$TAB" "$@"
+}
+
+cmd_wait_ssh() {
+	local secs=${1:-30} t=0
+	is_uint "$secs" || die_usage "wait-ssh [secs]"
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] while [ $t -lt %s ]; do ssh -n %s true && exit 0; sleep 2; done\n' "$secs" "$TAB"
+		return 0
+	fi
+	need_device
+	while [ "$t" -lt "$secs" ]; do
+		if [ "$(rrun 'echo up' 8 2>/dev/null)" = up ]; then
+			echo "ssh up（${t}s，$TAB）"
+			return 0
+		fi
+		sleep 2; t=$((t + 2))
+	done
+	echo "device-ctl: ${secs}s 内 SSH 未通（$TAB）" >&2
+	return 1
+}
+
+cmd_wait_fastboot() {
+	local secs=${1:-${SOFT_BL_WAIT:-90}} t=0
+	is_uint "$secs" || die_usage "wait-fastboot [secs]"
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] while [ $t -lt %s ]; do fastboot devices | grep fastboot && exit 0; sleep 3; done\n' "$secs"
+		return 0
+	fi
+	need_device
+	load_soft_bl
+	while [ "$t" -lt "$secs" ]; do
+		if sb_fb_alive; then
+			echo "fastboot up（${t}s）"
+			return 0
+		fi
+		sleep 3; t=$((t + 3))
+	done
+	echo "device-ctl: ${secs}s 内 fastboot 未上线" >&2
+	return 1
+}
+
+cmd_boot_bootloader() {
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] ssh -n %s %s   # 实际执行前会用 sb_reboot_cmd 探测 systemd 形态\n' \
+			"$TAB" "$(shq 'sync; systemctl reboot --reboot-argument=bootloader')"
+		return 0
+	fi
+	if [ "$YES" != 1 ]; then
+		cat >&2 <<EOF
+device-ctl: boot-bootloader 会让设备重启离开 Linux（破坏性=否，但会中断当前工作）。
+  将执行：ssh $TAB 'sync; systemctl reboot [--reboot-argument=bootloader]'
+  判据：PITFALLS #712（软路径）；失败文案见 scripts/lib-soft-bootloader.sh
+  确认后重跑：$SELF --yes boot-bootloader
+EOF
+		return 3
+	fi
+	need_device
+	load_soft_bl
+	logcmd "soft_to_bootloader ${SOFT_BL_WAIT:-90}"
+	soft_to_bootloader "${SOFT_BL_WAIT:-90}"
+	local rc=$?
+	[ "$rc" = 0 ] || bl_phys_hint >&2
+	return $rc
+}
+
+cmd_install_uinput() {
+	local bin=$ROOT/out/tools/uinput-touch
+	local rtmp=/tmp/uinput-touch-install.$$
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] scp %s %s:%s\n' "$bin" "$TAB" "$rtmp"
+		rrun "install -m 0755 $rtmp /usr/local/bin/uinput-touch" 15
+		return 0
+	fi
+	if [ ! -x "$bin" ]; then
+		echo "device-ctl: 本地缺 $bin（先跑 tools/uinput-touch-build.sh 交叉编译；本命令不自动构建）" >&2
+		return 1
+	fi
+	need_device
+	rscp "$bin" "$rtmp" 60 || return 1
+	rrun "install -m 0755 $rtmp /usr/local/bin/uinput-touch && rm -f $rtmp && uinput-touch 2>&1 | head -1" 20
+	return $?
+}
+
+# --------------------------------------------------------------------------- 自检
+
+selftest() {
+	local pass=0 total=0 out rc name want
+	# 用临时输出根，才能断言「dry-run 不创建日志目录」
+	local tmproot
+	tmproot=$(mktemp -d /tmp/device-ctl-selftest.XXXXXX)
+	export DEVICE_CTL_OUT=$tmproot/out
+	try() { total=$((total + 1)); out=$(bash "$SELF" "$@" 2>&1); rc=$?; }
+	check() { # check <名字> <want_rc> <grep模式|-> <args...>
+		name=$1; want=$2; local pat=$3
+		shift 3
+		try "$@"
+		if [ "$rc" != "$want" ]; then
+			echo "[selftest] $name FAIL (rc=$rc want=$want)"
+			printf '%s\n' "$out" | sed 's/^/           | /'
+			return
+		fi
+		if [ "$pat" != - ] && ! printf '%s\n' "$out" | grep -q -- "$pat"; then
+			echo "[selftest] $name FAIL (输出缺 '$pat')"
+			printf '%s\n' "$out" | sed 's/^/           | /'
+			return
+		fi
+		pass=$((pass + 1)); echo "[selftest] $name PASS (rc=$rc)"
+	}
+	check "help" 0 'usage:' --help
+	check "no-args-usage" 2 'usage:'
+	check "unknown-subcommand" 2 'usage:' no-such-subcommand
+	check "dry-run-tap" 0 'uinput-touch tap 100 200' --dry-run tap 100 200
+	check "dry-run-grab" 0 'grim' --dry-run grab
+	check "dry-run-boot-bootloader" 0 'reboot' --dry-run boot-bootloader
+	check "boot-bootloader-needs-yes" 3 'yes' boot-bootloader
+	# dry-run 不得写日志/碰设备（DEVICE_CTL_OUT 指到临时根，断言它没被创建）
+	total=$((total + 1))
+	if [ -e "$DEVICE_CTL_OUT" ]; then
+		echo "[selftest] dry-run-no-logdir FAIL (不应创建 $DEVICE_CTL_OUT)"
+	else
+		pass=$((pass + 1)); echo "[selftest] dry-run-no-logdir PASS"
+	fi
+	rm -rf "$tmproot"
+	echo "== device-ctl selftest $pass/$total PASS =="
+	[ "$pass" = "$total" ]
+}
+
+# --------------------------------------------------------------------------- 解析
+
+SUB=""
+ARGS=()
+for a in "$@"; do
+	case "$a" in
+	--dry-run) DRY=1 ;;
+	--yes|-y) YES=1 ;;
+	--selftest) [ -n "$SUB" ] || SUB=selftest ;;
+	-h|--help) [ -n "$SUB" ] || SUB=help ;;
+	*)
+		if [ -z "$SUB" ]; then SUB=$a; else ARGS+=("$a"); fi ;;
+	esac
+done
+
+LOG=/dev/null
+
+case "${SUB:-}" in
+'' ) usage >&2; exit 2 ;;
+help) usage; exit 0 ;;
+--install-uinput) cmd_install_uinput ;;
+selftest) selftest; exit $? ;;
+ssh) cmd_ssh "${ARGS[@]}" ;;
+ps) cmd_ps "${ARGS[@]}" ;;
+grab) cmd_grab "${ARGS[@]}" ;;
+tap|swipe|arc) cmd_touch "$SUB" "${ARGS[@]}" ;;
+key) cmd_key "${ARGS[@]}" ;;
+type) cmd_type "${ARGS[@]}" ;;
+wait-ssh) cmd_wait_ssh "${ARGS[@]}" ;;
+wait-fastboot) cmd_wait_fastboot "${ARGS[@]}" ;;
+boot-bootloader) cmd_boot_bootloader ;;
+*) echo "device-ctl: 未知子命令 '$SUB'" >&2; usage >&2; exit 2 ;;
+esac
+exit $?

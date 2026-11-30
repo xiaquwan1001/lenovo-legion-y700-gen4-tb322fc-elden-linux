@@ -99,7 +99,8 @@
 | **T71** | 设备 apt 更新（安全档） | ✅ 2026-11-29 晚已执行（116 升/0 删；自编件与内核不受影响） | `TASKS/next/T71.md` |
 | **T37** | 四处上游线程跟进（常设 D10 顺带）：gmobile !131 review、droidloom #69 表态、phoc… | 🟡 常设跟踪；!829 归档待核、协议结论后回 | `TASKS/next/T37.md` |
 | **T72** | 自编 phoc 0.59 的 Xwayland 路径被编成构建 staging 目录 ⇒ 设备无 X11（本机已用「装 xwayland + 软链」临时规避，需会话重启生效） | 🟡 规避**已过会话重启实测**（`xdpyinfo` 通、Xwayland lazy 起停）；正解 = 重编带 `-Dxwayland-path=/usr/bin/Xwayland` + 写进 deploy 依赖节 | `TASKS/next/T72.md` |
-| **T79** | 上游评审风格整改（guidog 关闭 phosh!2013 并点名：先问落点 / 砍噪声 / 人工把关） | ⬜ 已记录原话与四条可检查要求；余 = 出「上游提交风格清单」+ 复核在跑 MR | `TASKS/next/T79.md` |
+| **T79** | 上游评审风格整改（guidog 关闭 phosh!2013 并点名：先问落点 / 砍噪声 / 人工把关） | 🟡 已落地 3/4：语境提取报告 + 技能 `upstream-pr-etiquette` + 4 MR 审计 + 评审归档表；余 = issue 标签面 / 3 份重写草案投递 | `TASKS/next/T79.md` |
+| **T80** | 设备自动化调试/控制基础设施（消灭「只能物理按钮/真人手指」） | 🟡 盘点 + `scripts/device-ctl` 已落地（selftest 8/8、实机 `ps`/`grab` 通）；余 = 接入日常脚本 + 6 类真空 | `TASKS/next/T80.md` |
 | **T73** | droidloom 旋转后合成空间/窗口不跟随（用户 2026-11-30 报）：上游 issue **#79** + 候选修复已贴；本机补丁已出件 | 🟡 补丁出件（抽取单测 3/3）；**未上机**（composer 是 Soong-only，本机无 AOSP 树）；PR 通道被拒 | `TASKS/next/T73.md` |
 | **T74** | 凭据真源 = keyring：fd.o/GNOME/salsa 三个 PAT 都在位且 200；fd.o #343 回帖被 spam 风控挡 | 🟡 凭据已核（同轮可读；记忆已落）；余 = 回帖渠道（等账号老化/网页手发） | `TASKS/next/T74.md` |
 | **T75** | 状态栏下拉亮度条偶发丢色（调节正常） | ✅ **结案：设计行为**（自动亮度开 ⇒ `has-origin=FALSE` ⇒ 不画填充；上游 `cfb5bf4c` 有意） | `TASKS/next/T75.md` |
