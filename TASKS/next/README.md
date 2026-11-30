@@ -23,3 +23,6 @@
 | **T70** | ⬜ 未开工（主机侧备料已齐） | `TASKS/next/T70.md` |
 | **T56** | 🟡 五行已合并；①补 ping/作废重做待用户裁 | `TASKS/next/T56.md` |
 | **T37** | 🟡 常设跟踪；!829 归档待核、协议结论后回 | `TASKS/next/T37.md` |
+| **T71** | ✅ 2026-11-29 晚已执行（116 升/0 删；自编件与内核不受影响） | `TASKS/next/T71.md` |
+| **T72** | ✅ 规避→**正解已落地**（wrapper `WLR_XWAYLAND`）：两轮会话重启后 `xdpyinfo` 通、软链已删 | `TASKS/next/T72.md` |
+| **T73** | 🟡 上游 #79 + 候选修复已贴；本机补丁出件（单测 3/3）**未上机**（composer Soong-only） | `TASKS/next/T73.md` |

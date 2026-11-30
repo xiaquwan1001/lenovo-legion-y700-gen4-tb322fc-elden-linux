@@ -447,6 +447,21 @@ elif [ -n "$LOCAL_ROOT" ] || ssh -o BatchMode=yes -o ConnectTimeout=6 "$SSH_TARG
   [ "$drift" = 0 ] && [ "$gone" = 0 ] && ok "$checked 条与设备逐字一致（含渲染单元；根画像 $ROOT_PROFILE）"
   [ "$skipped" -gt 0 ] && ok "$skipped 条 openrc 专属路径（/etc/init.d、/etc/local.d）在 systemd 根上不适用（预期）"
 
+  # F3. Xwayland 基线（2026-11-30，PITFALLS #787 / T72）：二进制在位 +
+  #     拉起一个 X 客户端（xdpyinfo）后 socket 可达；lazy 模式下无客户端时 socket 可能刚消失，
+  #     故不判「X0 一定在」而判 xdpyinfo 通。
+  if xwpath=$(ssh -o BatchMode=yes -o ConnectTimeout=6 "$SSH_TARGET" "command -v Xwayland 2>/dev/null"); [ -n "$xwpath" ]; then
+    ok "F3 Xwayland 二进制在位：$xwpath"
+    if ssh -o BatchMode=yes -o ConnectTimeout=6 "$SSH_TARGET" \
+       "sudo -u xuqianhui1001 DISPLAY=:0 xdpyinfo >/dev/null 2>&1 || su -s /bin/sh xuqianhui1001 -c 'DISPLAY=:0 xdpyinfo >/dev/null 2>&1'"; then
+      ok "F3 会话内 X 客户端（xdpyinfo :0）可达"
+    else
+      fail "F3 Xwayland 在位但会话内 xdpyinfo 不通（phoc 未能拉起 Xwayland？见 PITFALLS #787）"
+    fi
+  else
+    fail "F3 设备上无 Xwayland 二进制（apt install xwayland；PITFALLS #787）"
+  fi
+
   # ELF 漂移只提示（重编会改 sha，不代表功能漂移）
   awk -F'\t' 'NR>1 && $2=="elf"{print $1"\t"$3}' "$HERE/MANIFEST.tsv" | while IFS=$'\t' read -r d h; do
     got=$(printf '%s\n' "$d" | fetch_shas | cut -f1)

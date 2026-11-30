@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：875
+- 报告总数：879
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -16,10 +16,10 @@
 | `upstream` | 31 | `upstream-backlog-audit-20261129.md` |
 | `mail` | 30 | `mail-inbox-20261121.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
-| `doc` | 20 | `doc-audit-20261125.md` |
+| `doc` | 21 | `doc-health-list-20261130.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `android` | 16 | `android-compat-route-decision-20261128.md` |
-| `comm` | 15 | `comm-track-20261130-b.md` |
+| `comm` | 16 | `comm-track-20261130-b.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `phosh` | 13 | `phosh-appmenu-20261130.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
@@ -31,11 +31,11 @@
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
+| `phoc` | 9 | `phoc-xwayland-path-fix-20261130.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `limbus` | 8 | `limbus-appsealing-20261129.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
-| `phoc` | 8 | `phoc-059-device-bundle-20261129.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
@@ -70,6 +70,7 @@
 | `gmobile` | 3 | `gmobile-075-elden-deploy-20261129.md` |
 | `grub` | 3 | `grub-rehash-20261115.md` |
 | `hexagonrpcd` | 3 | `hexagonrpcd-heap-oob-20261127.md` |
+| `iris` | 3 | `iris-rc5-adaptation-20261130.md` |
 | `kexec` | 3 | `kexec-target-boots-20261024.md` |
 | `linux` | 3 | `linux-latest-alignment-route-20261129.md` |
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
@@ -103,7 +104,6 @@
 | `firmware` | 2 | `firmware-manifest-20261129.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
-| `iris` | 2 | `iris-backport-1222157-20261127.md` |
 | `lanes` | 2 | `lanes-consolidated-20261101.md` |
 | `local` | 2 | `local-cleanup-q24-q28-20261015.md` |
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
@@ -509,8 +509,9 @@
 - `q24-stageA-20261012.md` — Q24 阶段 A（安全采集）实测 + 设备挂死事件（2026-10-12）
 - `q24-repro-20261011.md` — Q24 复现 + RPMh 现场取证（2026-10-11）
 
-## `doc`（20）
+## `doc`（21）
 
+- `doc-health-list-20261130.md` — 文档/工具卫生清单 — 2026-11-30（只读巡检；**只出清单，未改任何其它文件**）
 - `doc-audit-20261125.md` — 文档审计（只读 SSOT 核实 lane）— 2026-11-25
 - `doc-audit-20261123.md` — 文档卫生审计（D6 lane C 重派）— 2026-11-23
 - `doc-audit-night-20261121.md` — 文档与踩坑精简（D6 lane）— 死指针 / 重复段 / 索引漂移 — 2026-11-21 夜
@@ -574,9 +575,10 @@
 - `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
 - `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
 
-## `comm`（15）
+## `comm`（16）
 
 - `comm-track-20261130-b.md` — D10 通信跟踪 · 2026-11-30（b 轮，常设 lane：**只读，零投递 / 零回帖 / 零 MR / 零订阅变更 / 零 commit**）
+- `comm-track-20261130-c.md` — D10 通信跟踪 · 2026-11-30（c 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
 - `comm-track-20261129b.md` — D10 通信跟踪 · 2026-11-29 第三轮（lane C，只读）
 - `comm-triage-20261127-b.md` — 通信复扫 D10-b（窗口 `2026-11-27T01:10Z` → `2026-11-27T03:29Z`）— 只读
@@ -745,6 +747,18 @@
 - `m6-debian-candidate-boot-nousb-20261026.md` — M6 首次上机：Debian 目标根候选镜像 `fastboot boot` 后设备**全程无 USB**（未收口）
 - `m6-switch-root-breakpoint-resolved-20261026.md` — M6 / T19 断点已解：不是 switch_root 内部，是 Debian 根缺 `switch_root` symlink
 
+## `phoc`（9）
+
+- `phoc-xwayland-path-fix-20261130.md` — phoc 0.59 Xwayland 路径修正（T72 / PITFALLS #787）— 2026-11-30
+- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
+- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
+- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
+- `phoc-ime-popup-mr-20261129.md` — phoc IME popup MR 底稿（T28 P2）— 2026-11-29
+- `phoc-ime-popup-probe-20261129.md` — phoc IME popup 探针 lane 报告 — 2026-11-29 晚
+- `phoc-ime-popup-visible-20261129.md` — phoc IME popup「协议层过、可视层不出现」+ T3 定因与修复验证（lane G）
+- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
+- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
+
 ## `scripts`（9）
 
 - `scripts-ref-audit-20261127.md` — reports/scripts-ref-audit-20261127.md — `scripts/` 引用面收口（T14 / `arch-audit-20261127.md` A7）
@@ -790,17 +804,6 @@
 - `m4-csiphy-vendor-provenance-20261027.md` — M4 取证：从厂商 `camera.ko` 里取出 CSIPHY 2.4.0 的寄存器图（R1/R2）
 - `m4-skewcal-ab-20261027.md` — M4 R1 · SKEW_CAL A/B（设备侧热换模块，csiphy 3ph sm8750 lane 表）
 - `m4-camss-project-20261013.md` — M4 立项 — camss（B8）拆解方案 + 板级 DTS/binding 面包（2026-10-13）
-
-## `phoc`（8）
-
-- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
-- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
-- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
-- `phoc-ime-popup-mr-20261129.md` — phoc IME popup MR 底稿（T28 P2）— 2026-11-29
-- `phoc-ime-popup-probe-20261129.md` — phoc IME popup 探针 lane 报告 — 2026-11-29 晚
-- `phoc-ime-popup-visible-20261129.md` — phoc IME popup「协议层过、可视层不出现」+ T3 定因与修复验证（lane G）
-- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
-- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
 ## `script`（8）
 
@@ -1059,6 +1062,12 @@
 - `hexagonrpcd-overlay-hexagonfs-20261127.md` — hexagonrpcd 可写 overlay：整理成上游 PR #31 并在 hexagonfs 层次上机复验
 - `hexagonrpcd-writable-overlay-20261127.md` — ★ 可写 overlay 落地：DSP 的 registry 写入**真落盘**（+ 传感器仍全绿）
 
+## `iris`（3）
+
+- `iris-rc5-adaptation-20261130.md` — iris 本机件重放到 v7.4-rc5 —— 改/删/等绝对值（2026-11-30，主机侧，无设备）
+- `iris-backport-1222157-20261127.md` — Q36 硬件解码打通 —— backport 上游 iris 系列 1222157（2026-11-27 晚，上机）
+- `iris-decode-static-20261127.md` — iris 硬件解码失败 —— 静态代码判读（Q36 / T25，2026-11-27）
+
 ## `kexec`（3）
 
 - `kexec-target-boots-20261024.md` — kexec 目标其实**启动到了用户态**：冷/暖/kexec 这条轴的真正断点在 GIC ITS，不在显示 — 2026-10-24
@@ -1238,11 +1247,6 @@
 
 - `integrity-h2-20261111.md` — H2 完整性巡检报告 — 2026-11-11
 - `integrity-audit-20261105.md` — 全仓数据完整性校验报告（lane V，2026-11-05）
-
-## `iris`（2）
-
-- `iris-backport-1222157-20261127.md` — Q36 硬件解码打通 —— backport 上游 iris 系列 1222157（2026-11-27 晚，上机）
-- `iris-decode-static-20261127.md` — iris 硬件解码失败 —— 静态代码判读（Q36 / T25，2026-11-27）
 
 ## `lanes`（2）
 

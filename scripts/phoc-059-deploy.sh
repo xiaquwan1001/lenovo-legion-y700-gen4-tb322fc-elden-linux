@@ -121,7 +121,9 @@ do_install() {
     cat > /usr/bin/phoc.new <<EOF
 #!/bin/sh
 # phoc 0.59 wrapper（phoc-059-deploy.sh 生成）— 私有 sid 运行库走 LD_LIBRARY_PATH，不改全局
-exec env LD_LIBRARY_PATH=$LIBDIR\${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH} $LIBDIR/phoc "\$@"
+# 2026-11-30: wlroots 0.20 编译期 XWAYLAND_PATH 来自 staging 的 xwayland.pc（PITFALLS #787；
+# phoc 0.59 无 xwayland-path meson 选项），运行期用 WLR_XWAYLAND 覆盖为设备在役 Xwayland。
+exec env LD_LIBRARY_PATH=$LIBDIR\${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH} WLR_XWAYLAND=/usr/bin/Xwayland $LIBDIR/phoc "\$@"
 EOF
     chmod 0755 /usr/bin/phoc.new || die "chmod wrapper 失败"
     mv -f /usr/bin/phoc.new /usr/bin/phoc || die "替换 wrapper 失败"

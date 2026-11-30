@@ -20,7 +20,7 @@
 #
 # 判据（--check 退出码 0 = 已达标）：
 #   a) 包齐：udev phosh phoc greetd seatd gnome-session-bin phosh-osk-stub libglib2.0-bin
-#      gnome-settings-daemon upower dbus-x11
+#      gnome-settings-daemon upower dbus-x11 xwayland（2026-11-30 加，PITFALLS #787）
 #   a2) systemd-udevd = active + /dev/dri/card0 + /dev/fb0 + DPU 聚合 bound（PITFALLS #681：
 #      装有 udev 但服务没起来 = 零模块加载，症状与「显示链坏」无法区分）
 #   b) 桌面用户 xuqianhui1001 存在；/usr/local/sbin/elden-session-user 与仓内逐字节相同
@@ -47,7 +47,7 @@ SSH=(ssh -o StrictHostKeyChecking=no -o ConnectTimeout="$T" -o ConnectionAttempt
 SCP=(scp -o StrictHostKeyChecking=no -o ConnectTimeout="$T" -o BatchMode=yes -q)
 SESS_USER=$ROOT/packaging/elden-userland/files/usr/local/sbin/elden-session-user
 ENSURE_USER=$ROOT/rootfs/debian/ensure-desktop-user.sh
-PKGS="udev phosh phoc greetd seatd gnome-session-bin phosh-osk-stub libglib2.0-bin gnome-settings-daemon upower dbus-x11"
+PKGS="udev phosh phoc greetd seatd gnome-session-bin phosh-osk-stub libglib2.0-bin gnome-settings-daemon upower dbus-x11 xwayland" # xwayland: 2026-11-30 加入（PITFALLS #787：自编 phoc 的 Xwayland 基线依赖，不该靠临时装）
 MODE=run
 case "${1:-}" in
 	--check) MODE=check ;;
