@@ -549,21 +549,43 @@ if [ -z "$IME_RIME_U" ] || [ -z "$IME_RIME_UID" ]; then
 	ime_state=9; ime_dir=""; ime_set=""
 else
 	ime_dir="/home/$IME_RIME_U/.local/share/rime"
-	ime_state=$("${SSH[@]}" "c=0
+	# 2026-11-30：stevia 0.59 起没有 `Completers.Rime` 这个 schema（只有 `Completers` / `Completers.Pipe`），
+	# 原判据① 会把「schema 不存在」当成「user-data 错」⇒ 永久 MISS=1。改为先探 schema：
+	# 找不到就跳过 RIME 两项，只判目录/产物/键盘使能（N/A 不是坏）。
+	ime_state=$("${SSH[@]}" "c=0; R=0
+gsettings list-schemas 2>/dev/null | grep -qx 'mobi.phosh.osk.Completers.Rime' && R=1
 [ -d '$ime_dir' ] && [ \"\$(stat -c %U '$ime_dir')\" = '$IME_RIME_U' ] || c=\$((c+1))
-v=\$(su -l $IME_RIME_U -c 'XDG_RUNTIME_DIR=/run/user/$IME_RIME_UID DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$IME_RIME_UID/bus gsettings get mobi.phosh.osk.Completers.Rime user-data' 2>/dev/null | tr -d \"'\")
-[ \"\$v\" = '$ime_dir' ] || c=\$((c+1))
+if [ \$R = 1 ]; then
+  v=\$(su -l $IME_RIME_U -c 'XDG_RUNTIME_DIR=/run/user/$IME_RIME_UID DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$IME_RIME_UID/bus gsettings get mobi.phosh.osk.Completers.Rime user-data' 2>/dev/null | tr -d \"'\")
+  [ \"\$v\" = '$ime_dir' ] || c=\$((c+1))
+fi
 ls '$ime_dir'/build/*.prism.bin >/dev/null 2>&1 || c=\$((c+1))
 ske=\$(su -l $IME_RIME_U -c 'XDG_RUNTIME_DIR=/run/user/$IME_RIME_UID DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$IME_RIME_UID/bus gsettings get org.gnome.desktop.a11y.applications screen-keyboard-enabled' 2>/dev/null | tr -d \"'\")
 [ \"\$ske\" = true ] || c=\$((c+1))
-echo \$c" 2>/dev/null || echo 9)
+echo \$c \$R" 2>/dev/null || echo 9 0)
 	ime_set=$("${SSH[@]}" "su -l $IME_RIME_U -c 'XDG_RUNTIME_DIR=/run/user/$IME_RIME_UID DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$IME_RIME_UID/bus gsettings get mobi.phosh.osk.Completers.Rime user-data' 2>/dev/null" 2>/dev/null || true)
 fi
 echo "== 14) 输入法候选后端（RIME；#713：user-data 空串 ⇒ 候选静默为空）=="
-if [ "${ime_state:-9}" = 0 ]; then
+# 2026-11-30：ime_state 现在是「<缺件数> <rime_schema_present 0|1>」
+IME_RIME_CNT=${ime_state%% *}
+case "${ime_state:-9 0}" in *" 0") IME_RIME_NA=1 ;; *) IME_RIME_NA=0 ;; esac
+if [ "$IME_RIME_NA" = 1 ]; then
+	# stevia 0.59 起没有 Completers.Rime schema（只有 Completers / Completers.Pipe）⇒ 原判据① N/A。
+	# 仍判三件：目录属主 / build 产物 / 键盘使能（#713 的实质）。
+	if [ "${IME_RIME_CNT:-9}" = 0 ]; then
+		[ "$MODE" = check ] && ok "RIME 后端 N/A（stevia 0.59 无 Completers.Rime schema）；目录/产物/键盘使能三件齐"
+	elif [ "$MODE" = check ]; then
+		no "RIME 相关件缺 ${IME_RIME_CNT} 项（目录属主 / build/*.prism.bin / screen-keyboard-enabled，见 #713；Completers.Rime 已 N/A）"
+	else
+		"${SSH[@]}" "install -d -o $IME_RIME_U -g $IME_RIME_U '$ime_dir'
+su -l $IME_RIME_U -c 'XDG_RUNTIME_DIR=/run/user/$IME_RIME_UID DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$IME_RIME_UID/bus gsettings set org.gnome.desktop.a11y.applications screen-keyboard-enabled true'
+pkill -x phosh-osk-stevia || true" >/dev/null 2>&1 || true
+		fix "RIME 后端已配（目录+属主+键盘使能；Completers.Rime 在 0.59 下 N/A）"
+	fi
+elif [ "${ime_state:-9}" = 0 ]; then
 	ok "RIME 候选后端就绪（$ime_dir 属主正确、gsettings 指它、build/*.prism.bin 在、screen-keyboard-enabled=true）"
 elif [ "$MODE" = check ]; then
-	no "RIME 候选后端未就绪（缺件数=${ime_state:-9}，gsettings user-data=${ime_set:-查不到}，应为 ${ime_dir:-?}）"
+	no "RIME 候选后端未就绪（缺件数=${IME_RIME_CNT:-9}，gsettings user-data=${ime_set:-查不到}，应为 ${ime_dir:-?}）"
 else
 	"${SSH[@]}" "install -d -o $IME_RIME_U -g $IME_RIME_U '$ime_dir'
 su -l $IME_RIME_U -c 'XDG_RUNTIME_DIR=/run/user/$IME_RIME_UID DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$IME_RIME_UID/bus gsettings set mobi.phosh.osk.Completers.Rime user-data $ime_dir'

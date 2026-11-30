@@ -1,0 +1,7 @@
+[lock] acquired（1 pid=135691）
+state=no
+raw: LockedHint=no
+raw: 
+raw: LockedHint=no
+raw: ActClass=greeter
+--> [PASS] state=no（原始证据见 lock-state.log）

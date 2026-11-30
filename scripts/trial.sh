@@ -11,11 +11,20 @@
 #                                 （默认 b；--a-slot 线必须用 --slot a，否则门形同虚设）
 #                                 退码 0=OK，3=WARN，1=FAIL；--fix 则先 mark-successful <slot>
 #   record --label L --image IMG --reset por|cold|warm --verdict V
-#          [--deploy D] [--probe P] [--logdir DIR] [--note ...]
+#          [--deploy D] [--probe regression|q28|raw|none] [--logdir DIR] [--note ...]
+#          [--regression-json FILE] [--regression-rc N]
 #                                 写一条机器可读 record（JSON + index.tsv），不碰设备
-#   run --label L --image IMG --reset T [--deploy none|fastboot-boot] [--probe q28|raw]
-#          [--note ...] [--force] [--a-slot] [--max-wait SEC]
+#                                 --regression-json/-rc：把 device-regression.sh 的 JSON 原文与退码
+#                                 交给 record（离线补写/重放用；run 自动填，不需要手给）
+#   run --label L --image IMG --reset T [--deploy none|fastboot-boot]
+#          [--probe regression|q28|raw|none] [--note ...] [--force] [--a-slot] [--max-wait SEC]
 #                                 门 → 部署 → 探针 → 落 record（完整编排）
+#                                 --probe regression：跑 scripts/device-regression.sh --quick --json，
+#                                 **替掉** q28/raw（一次实验只跑一套 probe，否则时长翻倍）；
+#                                 逐项结果写进 record：probe_regression（原文 JSON 对象）+
+#                                 probe_pass/fail/skip（顶层计数，便于 grep）+ probe_ok；
+#                                 退码语义：rc=1（有 FAIL）⇒ probe_ok=false，**不改 verdict**（只在 note 写）；
+#                                 rc=3（设备不可达）⇒ probe_skipped="unreachable"
 #                                 --a-slot：目标 = a 槽（UEFI/flashed 形态）⇒ 前置「a 槽 dtbo 清零」门：
 #                                 先跑 scripts/uefi-a-slot-prepare.sh --check（只读）；非 READY 则**幂等调用**
 #                                 uefi-a-slot-prepare.sh（备份 + 写 32 MiB 全 0 + 读回校验）再复检；
@@ -28,6 +37,8 @@
 #
 # 约定：reset 必须显式声明；verdict 只允许在 record 里出现。
 # Env: TAB(root@192.168.7.1) OUT(=<repo>/out) TRIALS_DIR(=<repo>/reports/trials)
+#      DEVICE_REGRESSION(=<repo>/scripts/device-regression.sh；--probe regression 调用的脚本，自检桩用)
+#      TRIAL_LIB_ONLY=1 只定义函数不进主流程（selftest 用桩跑 regression_probe，不碰设备）
 set -uo pipefail
 ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
 OUT=${OUT:-$ROOT/out}
@@ -63,13 +74,37 @@ sha_direct() {   # sha_direct <文件> → 64 位 sha256；文件不存在 → �
 # 测试接缝：ODIRECT_SHA_LIB_ONLY=1 ⇒ 只定义函数、不进主流程（反例用例不碰设备）
 [ "${ODIRECT_SHA_LIB_ONLY:-0}" = 1 ] && { return 0 2>/dev/null || exit 0; }
 
-usage() { sed -n '2,26p' "$0"; }
+# usage = 头部注释块（新增/改动注释行不需要同步行号；同 device-regression.sh 口径）
+usage() { sed -n '2,/^set -uo pipefail/p' "$0" | grep '^#' | sed 's/^# \{0,1\}//'; }
 
 require_reset() {
 	case "${1:-}" in
 		por|cold|warm) return 0 ;;
 		*) echo "[trial] ❌ --reset 必须是 por|cold|warm（暖复位样本对复位敏感问题无效，见 PITFALLS #166）" >&2; exit 2 ;;
 	esac
+}
+
+# --probe 合法集：regression(统一回归) / q28 / raw(=只落 env+dmesg) / none
+# 未知值一律 rc=2（旧版只 warn 并按 raw 记录 ⇒ 打错字的 probe 会静默变成一次「raw 实验」）
+require_probe() {
+	case "${1:-}" in
+		none|raw|q28|regression) return 0 ;;
+		*) echo "[trial] ❌ --probe 必须是 regression|q28|raw|none（regression = 跑 scripts/device-regression.sh --quick --json 并把逐项 PASS/FAIL/SKIP 写进 record）" >&2; exit 2 ;;
+	esac
+}
+
+# ---------------------------------------------------------------- regression 探针
+# 被调脚本（自检用接缝：填一个桩路径即可离线跑，桩不需要可执行位——这里用 bash 调）
+REGRESSION=${DEVICE_REGRESSION:-$ROOT/scripts/device-regression.sh}
+
+# regression_probe <logdir> ⇒ 设 REG_FILE / REG_RC（逐项计数与 probe_ok 由 write_record 从 JSON 取，单一来源）
+regression_probe() {
+	local dir=$1 rc=0
+	REG_FILE=$dir/regression.json
+	DEVICE_REGRESSION_OUT=${DEVICE_REGRESSION_OUT:-$dir/device-regression} \
+		bash "$REGRESSION" --quick --json >"$REG_FILE" 2>"$dir/regression.err" || rc=$?
+	REG_RC=$rc
+	return 0
 }
 
 # 从 manifest 取字段（值里可能含 '='，用 sub 剥掉键）
@@ -145,17 +180,45 @@ write_record() {
 	json=$(LABEL="$LABEL" TS="$(ts)" VK="$(_vk "$IMAGE")" IMAGE="$IMAGE" IMG_SHA="$img_sha" \
 		MANIFEST="$mf" UTS="$kernel_uts" KPAYLOAD="$kernel_payload" CONFIG_SHA="$config_sha" \
 		DTB_SHA="$dtb_sha" RESET="$RESET" DEPLOY="$DEPLOY" PROBE="$PROBE" VERDICT="$VERDICT" \
-		LOGDIR="$LOGDIR" NOTE="$NOTE" python3 - <<'PY'
+		LOGDIR="$LOGDIR" NOTE="$NOTE" REG_FILE="${REG_FILE:-}" REG_RC="${REG_RC:-}" python3 - <<'PY'
 import json, os
 k = {k.lower(): v for k, v in os.environ.items()}
-print(json.dumps({
+d = {
     "label": k["label"], "ts": k["ts"], "vk": k["vk"],
     "image": k["image"], "image_sha256": k["img_sha"], "manifest": k["manifest"],
     "kernel_uts": k["uts"], "kernel_payload_sha256": k["kpayload"],
     "config_sha256": k["config_sha"], "dtb_packed_sha256": k["dtb_sha"],
     "reset_type": k["reset"], "deploy": k["deploy"], "probe": k["probe"],
     "verdict": k["verdict"], "log_dir": k["logdir"], "note": k["note"],
-}, ensure_ascii=False, indent=2))
+}
+# --probe regression：逐项结果直接进 record（顶层计数便于 grep；原文 JSON 嵌成对象）
+# 非 regression 实验不加这些键 ⇒ 旧 record 的 schema 不变
+reg_rc = k.get("reg_rc", "")
+if k.get("reg_file") or reg_rc:
+    reg = None
+    if k.get("reg_file"):
+        try:
+            with open(k["reg_file"], encoding="utf-8") as f:
+                reg = json.load(f)
+        except Exception:
+            reg = None  # 原文仍在 probe_regression_json 指的日志里
+    d["probe_regression"] = reg
+    d["probe_regression_json"] = k.get("reg_file", "")
+    summary = (reg or {}).get("summary") or {}
+    for key in ("pass", "fail", "skip"):
+        v = summary.get(key)
+        d["probe_" + key] = v if isinstance(v, int) else None
+    # 退码语义：0=全 PASS（允许 SKIP）/ 1=有 FAIL / 3=设备不可达 —— verdict 只能由原判据决定
+    d["probe_ok"] = {"0": True, "1": False}.get(reg_rc)
+    if reg_rc == "3":
+        d["probe_skipped"] = "unreachable"
+    suffix = {
+        "1": "regression 有 FAIL（probe_ok=false）—— verdict 仍由原判据决定，逐项见 probe_regression",
+        "3": "regression 设备不可达（rc=3）⇒ probe_skipped=unreachable",
+    }.get(reg_rc) or ("regression 退码 %s（非 0/1/3）" % reg_rc if reg_rc not in ("", "0") else "")
+    if suffix:
+        d["note"] = (d["note"] + "；" if d["note"] else "") + suffix
+print(json.dumps(d, ensure_ascii=False, indent=2))
 PY
 )
 	printf '%s\n' "$json" > "$rec"
@@ -169,6 +232,9 @@ PY
 }
 
 _vk() { basename "${1:-}" .img | grep -oE 'vk[0-9]+[A-Za-z0-9._-]*' | head -1; }
+
+# 测试接缝：TRIAL_LIB_ONLY=1 ⇒ 源入后只得到函数、不进主流程（selftest 用桩跑 regression_probe，离线）
+[ "${TRIAL_LIB_ONLY:-0}" = 1 ] && { return 0 2>/dev/null || exit 0; }
 
 # ---------------------------------------------------------------- subcommands
 cmd=${1:-}; shift || true
@@ -188,6 +254,7 @@ case "$cmd" in
 
 	record)
 		LABEL=""; IMAGE=""; RESET=""; VERDICT=""; DEPLOY="none"; PROBE="none"; LOGDIR=""; NOTE=""
+		REG_FILE=""; REG_RC=""
 		while [ $# -gt 0 ]; do
 			case "$1" in
 				--label) LABEL=$2; shift ;;
@@ -196,6 +263,8 @@ case "$cmd" in
 				--verdict) VERDICT=$2; shift ;;
 				--deploy) DEPLOY=$2; shift ;;
 				--probe) PROBE=$2; shift ;;
+				--regression-json) REG_FILE=$2; shift ;;
+				--regression-rc) REG_RC=$2; shift ;;
 				--logdir) LOGDIR=$2; shift ;;
 				--note) NOTE=$2; shift ;;
 			esac
@@ -204,6 +273,7 @@ case "$cmd" in
 		[ -n "$LABEL" ] || { echo "[trial] ❌ record 需要 --label" >&2; exit 2; }
 		[ -n "$VERDICT" ] || { echo "[trial] ❌ record 需要 --verdict" >&2; exit 2; }
 		require_reset "$RESET"
+		require_probe "$PROBE"
 		write_record ;;
 
 	run)
@@ -227,6 +297,7 @@ case "$cmd" in
 		done
 		[ -n "$LABEL" ] && [ -n "$IMAGE" ] || { echo "[trial] ❌ run 需要 --label 与 --image" >&2; exit 2; }
 		require_reset "$RESET"
+		require_probe "$PROBE"   # 参数错必须在碰设备/取锁之前落地（rc=2）
 		if [ "$ASLOT" = 1 ]; then
 			st=$(bash "$ROOT/scripts/uefi-a-slot-prepare.sh" --check 2>/dev/null | grep -oE 'STATUS=[A-Z_]+' | head -1)
 			if [ "$st" != "STATUS=READY" ] && [ "$ASLOT_PREP" = 1 ]; then
@@ -308,8 +379,14 @@ case "$cmd" in
 				VERDICT=$(grep -oE 'VERDICT=[A-Z]+' "$LOGDIR/probe.txt" | head -1 | cut -d= -f2)
 				[ -n "$VERDICT" ] || VERDICT="UNKNOWN"
 				;;
+			regression)
+				# 默认**替掉** q28/raw：一次实验只跑一套 probe（两套都跑 ⇒ 时长翻倍）
+				regression_probe "$LOGDIR"
+				echo "[trial] regression rc=$REG_RC  JSON=$REG_FILE"
+				echo "[trial] 逐项：$(grep -oE '"summary":\{[^}]*\}' "$REG_FILE" | head -1)"
+				# rc=1/3 不改 verdict（verdict 只由原判据决定）；probe_ok / probe_skipped 与 note 由 write_record 落盘
+				;;
 			none) : ;;
-			*) echo "[trial] 未知 --probe $PROBE（按 raw 记录）" >&2 ;;
 		esac
 		write_record ;;
 
@@ -326,6 +403,94 @@ case "$cmd" in
 		if TRIALS_DIR=$tmp bash "$0" record --label x --image i --reset bogus --verdict GOOD >/dev/null 2>&1; then
 			echo "selftest FAIL: 非法 reset 未被拒"; exit 1
 		fi
+
+		# ---- --probe 合法集：regression 与 q28|raw|none 共存；非法值 rc=2
+		for p in regression q28 raw none; do
+			TRIALS_DIR=$tmp bash "$0" record --label "p-$p" --image i --reset por --verdict GOOD --probe "$p" >/dev/null \
+				|| { echo "selftest FAIL: --probe $p 被拒"; exit 1; }
+		done
+		if TRIALS_DIR=$tmp bash "$0" record --label x --image i --reset por --verdict GOOD --probe bogus >/dev/null 2>&1; then
+			echo "selftest FAIL: 非法 probe 未被拒（record）"; exit 1
+		fi
+		# run 侧：参数错必须在碰设备/取锁之前落地 ⇒ 这条不该产生任何设备访问
+		if TRIALS_DIR=$tmp bash "$0" run --label x --image i --reset por --probe bogus >"$tmp/run-bogus.txt" 2>&1; then
+			echo "selftest FAIL: 非法 probe 未被拒（run）"; exit 1
+		fi
+		grep -q -- '--probe 必须是 regression' "$tmp/run-bogus.txt" \
+			|| { echo "selftest FAIL: run 非法 probe 的报错不对"; cat "$tmp/run-bogus.txt"; exit 1; }
+		echo "selftest OK probe: regression|q28|raw|none 均接受，非法值 rc=2"
+
+		# ---- regression_probe：库模式 + 桩（离线；不碰设备、不刷写）
+		cat >"$tmp/stub-regression.sh" <<'SH'
+#!/bin/sh
+printf '%s\n' "$*" >"$STUB_ARGS"
+printf '%s\n' '{"device":"TB322FC/elden","rc":1,"ok":false,"logdir":"stub","summary":{"pass":7,"fail":1,"skip":1},"checks":[{"name":"ssh","status":"PASS","detail":"up"},{"name":"topbar-color","status":"FAIL","detail":"pixel mismatch"}]}'
+exit 1
+SH
+		mkdir -p "$tmp/reg-run"
+		(
+			export TRIAL_LIB_ONLY=1 STUB_ARGS=$tmp/stub-args.txt
+			DEVICE_REGRESSION=$tmp/stub-regression.sh
+			. "$0"
+			regression_probe "$tmp/reg-run"
+			[ "$REG_RC" = 1 ] || { echo "selftest FAIL: regression_probe 未透传退码 REG_RC=$REG_RC"; exit 1; }
+			[ -s "$REG_FILE" ] || { echo "selftest FAIL: regression_probe 未落 regression.json"; exit 1; }
+		) || exit 1
+		grep -qx -- '--quick --json' "$tmp/stub-args.txt" \
+			|| { echo "selftest FAIL: 未用 --quick --json 调 device-regression（实调：$(cat "$tmp/stub-args.txt")）"; exit 1; }
+		echo "selftest OK regression_probe: 桩 rc=1 ⇒ REG_RC=1，实调参数 --quick --json"
+
+		# ---- record 字段：probe_regression 原文 + 顶层计数 + probe_ok/note；verdict 不被擅改
+		TRIALS_DIR=$tmp bash "$0" record --label reg-fail --image i --reset por --verdict GOOD \
+			--probe regression --regression-json "$tmp/reg-run/regression.json" --regression-rc 1 >/dev/null \
+			|| { echo "selftest FAIL: record --probe regression"; exit 1; }
+		f2=$(ls "$tmp"/*-reg-fail.json 2>/dev/null | head -1)
+		[ -n "$f2" ] || { echo "selftest FAIL: 无 reg-fail record"; exit 1; }
+		python3 - "$f2" <<'PY' || { echo "selftest FAIL: regression 字段"; exit 1; }
+import json, sys
+d = json.load(open(sys.argv[1]))
+assert d["probe"] == "regression", d
+assert d["verdict"] == "GOOD", d            # rc=1 不得擅改 verdict
+assert d["probe_ok"] is False, d
+assert (d["probe_pass"], d["probe_fail"], d["probe_skip"]) == (7, 1, 1), d
+assert d["probe_regression"]["checks"][1]["status"] == "FAIL", d   # 逐项状态在记录里
+assert d["probe_regression_json"].endswith("regression.json"), d
+assert "regression 有 FAIL" in d["note"], d
+assert "probe_skipped" not in d, d
+print("selftest OK regression json:", d["label"], "pass/fail/skip=%s/%s/%s" % (d["probe_pass"], d["probe_fail"], d["probe_skip"]), "probe_ok=", d["probe_ok"])
+PY
+		TRIALS_DIR=$tmp bash "$0" record --label reg-noroute --image i --reset por --verdict NOROUTE \
+			--probe regression --regression-json "$tmp/reg-run/regression.json" --regression-rc 3 >/dev/null \
+			|| { echo "selftest FAIL: record rc=3"; exit 1; }
+		f3=$(ls "$tmp"/*-reg-noroute.json 2>/dev/null | head -1)
+		python3 - "$f3" <<'PY' || { echo "selftest FAIL: rc=3 语义"; exit 1; }
+import json, sys
+d = json.load(open(sys.argv[1]))
+assert d["probe_skipped"] == "unreachable", d
+assert d["probe_ok"] is None, d
+assert d["verdict"] == "NOROUTE", d
+print("selftest OK regression rc=3: probe_skipped=", d["probe_skipped"])
+PY
+		# 反例：JSON 缺失 ⇒ 不崩，计数 null、原文路径仍在
+		TRIALS_DIR=$tmp bash "$0" record --label reg-missing --image i --reset por --verdict RAW \
+			--probe regression --regression-json "$tmp/nonexistent.json" --regression-rc 0 >/dev/null \
+			|| { echo "selftest FAIL: 缺失 JSON 时 record 崩了"; exit 1; }
+		f4=$(ls "$tmp"/*-reg-missing.json 2>/dev/null | head -1)
+		python3 - "$f4" <<'PY' || { echo "selftest FAIL: 缺失 JSON 语义"; exit 1; }
+import json, sys
+d = json.load(open(sys.argv[1]))
+assert d["probe_regression"] is None, d
+assert d["probe_pass"] is None and d["probe_ok"] is True, d
+print("selftest OK regression 缺 JSON: probe_regression=null，原文路径=", d["probe_regression_json"])
+PY
+		# 旧 record（不带 regression 参数）不得凭空多出这些键
+		python3 - "$f1" <<'PY' || exit 1
+import json, sys
+d = json.load(open(sys.argv[1]))
+for key in ("probe_regression", "probe_ok", "probe_pass", "probe_skipped"):
+    assert key not in d, (key, d)
+print("selftest OK 旧 record schema 不变")
+PY
 		echo "selftest PASS" ;;
 
 	*)

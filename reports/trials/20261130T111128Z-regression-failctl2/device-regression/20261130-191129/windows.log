@@ -1,0 +1,2 @@
+[lock] acquired（1 pid=92793）
+--> [SKIP] 0 个 toplevel ⇒ SKIP 不判 FAIL：空输出既不能证明「窗口在」，也不能证明「桌面坏了」

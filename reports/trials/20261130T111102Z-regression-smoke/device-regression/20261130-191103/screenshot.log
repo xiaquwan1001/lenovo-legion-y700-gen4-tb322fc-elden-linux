@@ -1,0 +1,3 @@
+[lock] acquired（1 pid=90504）
+grabbed: /home/xuqianhui/y700-elden/reports/trials/20261130T111102Z-regression-smoke/device-regression/20261130-191103/grab.png (83328 bytes)
+--> [PASS] grab.png 83328 B > 20000（只证出帧，不证「桌面正常」）

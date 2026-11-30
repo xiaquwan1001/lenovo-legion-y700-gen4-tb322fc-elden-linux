@@ -1,0 +1,86 @@
+{
+  "label": "regression-failctl",
+  "ts": "2026-11-30T11:11:24Z",
+  "vk": "",
+  "image": "out/boot-elden-736-chipid.img",
+  "image_sha256": "b8bd34abb4581a807ba948ad1afa4238fc19172ddd3b0c5a8a6905e6d7040cd1",
+  "manifest": "out/boot-elden-736-chipid.manifest",
+  "kernel_uts": "Linux version 7.3.6-debug-vk189-suspend-ga6726a2def8f",
+  "kernel_payload_sha256": "c010009722ecc7e837997a25723efaadb522c84d7548d414a0d55d8e806b76bc",
+  "config_sha256": "22cc3294d0571bbadfe7956041ccce963ed31b4c33c3c92622eb46c99a05eb3f",
+  "dtb_packed_sha256": "8d1468a4d6e0b29a1bd9e9f7b7b76d447cd422bf576bb1c7dc5aa77d89ed8968",
+  "reset_type": "warm",
+  "deploy": "none",
+  "probe": "regression",
+  "verdict": "RAW",
+  "log_dir": "/home/xuqianhui/y700-elden/reports/trials/20261130T111118Z-regression-failctl",
+  "note": "",
+  "probe_regression": {
+    "device": "TB322FC/elden",
+    "rc": 0,
+    "ok": true,
+    "logdir": "/home/xuqianhui/y700-elden/reports/trials/20261130T111118Z-regression-failctl/device-regression/20261130-191119",
+    "summary": {
+      "pass": 8,
+      "fail": 0,
+      "skip": 2
+    },
+    "checks": [
+      {
+        "name": "ssh",
+        "status": "PASS",
+        "detail": "ssh up（0s，root@192.168.7.1）"
+      },
+      {
+        "name": "session",
+        "status": "PASS",
+        "detail": "phoc=1 phosh=1 phosh-osk-stevia=1"
+      },
+      {
+        "name": "failed-units",
+        "status": "PASS",
+        "detail": "systemctl --failed = 0"
+      },
+      {
+        "name": "windows",
+        "status": "SKIP",
+        "detail": "0 个 toplevel ⇒ SKIP 不判 FAIL：空输出既不能证明「窗口在」，也不能证明「桌面坏了」"
+      },
+      {
+        "name": "screenshot",
+        "status": "PASS",
+        "detail": "grab.png 83328 B > 20000（只证出帧，不证「桌面正常」）"
+      },
+      {
+        "name": "topbar-color",
+        "status": "PASS",
+        "detail": "(2400,20) 标定 (1,2,3) tol=16（无窗/壁纸态）· pixel (2400,20) = (0,0,0); want (1,2,3); tol 16; |Δ| = (1,2,3)"
+      },
+      {
+        "name": "a11y",
+        "status": "PASS",
+        "detail": "phosh 动作节点 209 个 ≥ 5"
+      },
+      {
+        "name": "audio",
+        "status": "PASS",
+        "detail": "Sink 含 Speaker: 51. 内置音频 Speaker playback       [vol: 0.42]"
+      },
+      {
+        "name": "lock-state",
+        "status": "PASS",
+        "detail": "state=no（原始证据见 lock-state.log）"
+      },
+      {
+        "name": "ui-row",
+        "status": "SKIP",
+        "detail": "未跑（--ui 才跑；会开 cc、约 1–2 分钟）"
+      }
+    ]
+  },
+  "probe_regression_json": "/home/xuqianhui/y700-elden/reports/trials/20261130T111118Z-regression-failctl/regression.json",
+  "probe_pass": 8,
+  "probe_fail": 0,
+  "probe_skip": 2,
+  "probe_ok": true
+}

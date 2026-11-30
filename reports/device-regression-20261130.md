@@ -302,3 +302,110 @@ selftest bash -n rc=0
    另：`scripts/doctor/17-shell-hygiene.sh`（设备命令静态卫生）本轮跑过 = 全绿（新脚本无裸 ssh / 无缺 `timeout` / 无 `pkill -f`）。
 3. 第 6 项若想更硬：改成「顶栏区域多像素/直方图」而不是单像素（单像素对壁纸/主题变化敏感）。
    本轮受工单约束（`assert-color` 单点 + tol 16）未扩。
+
+---
+
+## 9. 2026-11-30 11:1x 工单 T：接进实验闸门 `scripts/trial.sh --probe regression`
+
+- 工单：**T**（只改 `scripts/trial.sh` + 本报告末尾 + `TASKS/next/T80.md` 末尾；不 commit、不刷写、不改槽、不重启）
+- 结论一句话：**一次设备实验（`trial.sh run`）现在能带一整套统一回归**，
+  逐项 `PASS/FAIL/SKIP` 落进 trial record（`probe_regression` 原文 + 顶层计数 + `probe_ok`），退码语义与 `verdict` 分离。
+
+### 9.1 用法
+
+```sh
+scripts/trial.sh run --label <L> --image <IMG> --reset warm --deploy none --probe regression
+scripts/trial.sh record --label <L> --image <IMG> --reset warm --verdict RAW \
+    --probe regression --regression-json <logdir>/regression.json --regression-rc 1   # 离线补写/重放
+```
+
+| 项 | 行为 |
+|---|---|
+| `--probe regression` | 跑 `scripts/device-regression.sh --quick --json`，**替掉** `q28`/`raw`（一次实验只跑一套 probe，不双跑） |
+| 合法值 | `regression|q28|raw|none`（**非法值一律 rc=2**；旧版只 warn 并按 `raw` 记录 ⇒ 打错字会静默变成一次「raw 实验」） |
+| 调用接缝 | `DEVICE_REGRESSION=<path>` 换被调脚本（自检桩用）；日志根默认落到 trial 的 `LOGDIR/device-regression/` |
+| 自检接缝 | `TRIAL_LIB_ONLY=1` ⇒ 源入只定义函数、不进主流程（selftest 用桩跑 `regression_probe`，离线） |
+
+record 里的字段（**只有 `--probe regression` 才有；旧 record schema 不变**，selftest 有反例断言）：
+
+| 字段 | 含义 |
+|---|---|
+| `probe` | `"regression"`（保持字符串，旧消费者不受影响） |
+| `probe_regression` | device-regression 的 JSON **原文对象**（含 `checks[]` 逐项 `name/status/detail`） |
+| `probe_regression_json` | 原文所在文件（`LOGDIR/regression.json`，逐字节就是 stdout） |
+| `probe_pass` / `probe_fail` / `probe_skip` | 顶层计数（整数，便于 `grep`/`jq` 直接取） |
+| `probe_ok` | `rc=0 → true`（允许 SKIP）/ `rc=1 → false` / `rc=3 → null`（不可达，不计对错） |
+| `probe_skipped` | 仅 `rc=3` 出现，值 `"unreachable"` |
+| `note` | `rc=1` 追加「regression 有 FAIL（probe_ok=false）—— verdict 仍由原判据决定」；`rc=3` 追加「设备不可达」 |
+
+**退码语义（关键口径）**：`probe_ok=false` **不**改 `verdict`——`verdict` 仍只由原有判据（`RAW` / q28 的 `VERDICT=` / `NOROUTE`）决定，
+probe 的好坏只在 `probe_ok` + `note` 里表达。理由：`FAIL` 可能是「屏熄/换 UI 态/换壁纸」这类与本次实验目标无关的项（见 §7），
+让它改写实验结论就是假红；反过来「probe 全绿」也不等于本次实验成功。
+
+### 9.2 实测（真机，只读 probe；`--deploy none`，未刷写/未改槽/未重启）
+
+```
+$ bash -n scripts/trial.sh && echo 'bash -n OK'
+bash -n OK
+
+$ bash scripts/trial.sh selftest
+selftest OK json: selftest vk64
+selftest OK index: 2 行
+selftest OK probe: regression|q28|raw|none 均接受，非法值 rc=2
+selftest OK regression_probe: 桩 rc=1 ⇒ REG_RC=1，实调参数 --quick --json
+selftest OK regression json: reg-fail pass/fail/skip=7/1/1 probe_ok= False
+selftest OK regression rc=3: probe_skipped= unreachable
+selftest OK regression 缺 JSON: probe_regression=null，原文路径= …/nonexistent.json
+selftest OK 旧 record schema 不变
+selftest PASS          # rc=0
+```
+
+正例（真机 8 PASS / 0 FAIL / 2 SKIP，7.4 s）：
+
+```
+$ bash scripts/trial.sh run --label regression-smoke --image out/boot-elden-736-chipid.img \
+    --reset warm --deploy none --probe regression
+[trial] GATE=WARN 读不到 boot_b 槽属性（slot-attr.py 缺失？）line=''      # 存量：设备侧无 slot-attr.py
+[lock] acquired（1 pid=90265）
+ssh up（0s，root@192.168.7.1）
+[trial] regression rc=0  JSON=…/reports/trials/20261130T111102Z-regression-smoke/regression.json
+[trial] 逐项："summary":{"pass":8,"fail":0,"skip":2}
+[trial] RECORD=…/reports/trials/20261130T111109Z-regression-smoke.json
+[trial] VERDICT=RAW  reset=warm vk=
+real  0m7.430s
+
+record 关键字段（reports/trials/20261130T111109Z-regression-smoke.json）：
+  label: regression-smoke   reset_type: warm   deploy: none
+  probe: "regression"      verdict: "RAW"       probe_ok: true
+  probe_pass: 8  probe_fail: 0  probe_skip: 2   probe_skipped: <absent>
+  probe_regression.summary: {'pass': 8, 'fail': 0, 'skip': 2}
+  checks: PASS ssh / PASS session / PASS failed-units / SKIP windows / PASS screenshot /
+          PASS topbar-color / PASS a11y / PASS audio / PASS lock-state / SKIP ui-row(未开 --ui)
+```
+
+负对照（把两个顶栏标定都改成远处颜色 ⇒ `rc=1`；**verdict 仍是 RAW**）：
+
+```
+$ TOPBAR_PIXEL="2400 20 200 10 10" TOPBAR_PIXEL_ALT="2400 20 10 200 10" \
+  bash scripts/trial.sh run --label regression-failctl3 --image out/boot-elden-736-chipid.img \
+    --reset warm --deploy none --probe regression
+[trial] regression rc=1  JSON=…/20261130T111216Z-regression-failctl3/regression.json
+[trial] 逐项："summary":{"pass":7,"fail":1,"skip":2}
+[trial] VERDICT=RAW  reset=warm vk=
+
+{'probe': 'regression', 'verdict': 'RAW', 'probe_ok': False, 'probe_pass': 7, 'probe_fail': 1, 'probe_skip': 2,
+ 'note': 'regression 有 FAIL（probe_ok=false）—— verdict 仍由原判据决定，逐项见 probe_regression'}
+probe_skipped absent? True
+```
+
+第一次负对照（`TOPBAR_PIXEL=2400 20 1 2 3`）**没红**——原因不是接线错，而是 `assert-color` 的 tol=16：
+当前帧顶栏是 `(0,0,0)`，`(1,2,3)` 的逐通道 Δ ≤ 16 ⇒ **PASS**（记录 `regression-failctl{,2}` 保留作证据）。
+⇒ 以后想造 topbar-color 的负对照，标定值必须离实测像素 **> tol**。
+
+### 9.3 本轮遗留 / 注意
+
+- **`index.tsv` 没加列**：顶层计数只进 `*.json`（TSV 加列会破既有 `awk`/`rg` 读法；需要时从 record JSON 取）。
+- `rc=3` 只做了离线（selftest 桩）验证，**未在真机上伪造不可达**（断 SSH 会动设备状态，工单禁止）。
+- `run` 的 `GATE=WARN`（设备侧缺 `slot-attr.py`）是本工单之前就有的存量现象，不在本次范围。
+- 设备侧产物：`LOGDIR/regression.json`（stdout 原文）+ `LOGDIR/regression.err` + `LOGDIR/device-regression/<ts>/`
+  （每项 `.log` 与 `grab.png`）——一处 trial 目录即可回放整套判据。
