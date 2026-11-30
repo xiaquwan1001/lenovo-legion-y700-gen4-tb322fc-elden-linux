@@ -173,6 +173,12 @@ gmobile!131  Assisted-by: pi coding agent (LLM)
 | stevia!344 | **没有**（`scan`=0；只有散文免责 `This merge request was prepared with AI assistance…`，不是 trailer） | **有**（`32d3f319`，但 trailer 顺序是 SOB → Assisted-by） | **改描述**（1 次 PUT）；commit 不动（顺序问题只登记，见 §4 ②） | 追加文本 B；comment C2（见 §3.2） |
 | gmobile!131 | **有**（末行） | **有** | **不动**（审计已判「合格，不要再动」） | 无 |
 
+> **★2026-11-30 20:2x 状态更正（API 现取）**：上表的「描述也没有」已过时 —— `phosh!2005` 的描述
+> 已由用户手工替换为带 `Assisted-by:` 的 740 字符 / 9 行版本（`updated_at=2026-11-30T11:56:56.788Z`），
+> **现在只差 commit**（`5300355a`，1401 字符 / 21 行，`Assisted-by` 出现 0 次；补齐需 force-push，待用户裁决）。
+> 复核全账 = `polish-pack-20261130/POSTED.md`。
+
+
 即：**需要改描述的 2 条**（phosh!2005、stevia!344），**需要补 commit 的 1 条**（phosh!2005，
 force-push，只给建议），**完全不动 2 条**（phoc!829、gmobile!131）。
 
