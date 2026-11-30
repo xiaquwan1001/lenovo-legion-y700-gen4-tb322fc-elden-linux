@@ -29,6 +29,7 @@
 > **D10 i 轮（2026-11-30）**：`reports/comm-track-20261130-i.md` —— 九项必查零增量；iris colorspace v3 的 media CI checkpatch 已由 fail 转 **success**（patchwork `175036` 仍 `under-review`）。
 > **D10 j/k 两轮（2026-11-30）**：`reports/comm-track-20261130-j.md` + `reports/comm-track-20261130-k.md` 仍零增量；GNOME 面已固定走代理端口 7890（直连 406）。
 > **D10 l 轮（2026-11-30）**：`reports/comm-track-20261130-l.md` —— 仍零增量；patchwork linuxtv `/checks/` 恢复可读（v3 的 12 条 checks 全 success）。
+> **D10 m 轮（2026-11-30）**：`reports/comm-track-20261130-m.md` —— 仍零增量；GNOME 反面复现为**间歇**（l 轮 406、m 轮 200，节点未变）⇒ 遇 406 先重试/换出口，不要当成 token 或节点固定问题。
 > **★2026-11-26 拆分**：本表只留「号 / 维度 / 状态 / 详情」；**开放项、需设备、权威指针逐行在 `TASKS/dim/D##.md`**
 > （每份 = 拆分前原行逐字；索引 = `TASKS/dim/README.md`）。要看某维度的现状全文就点进去，别在本表里塞长文。
 
