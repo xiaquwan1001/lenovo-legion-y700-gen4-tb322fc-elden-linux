@@ -30,4 +30,5 @@
 | **T75** | ✅ 结案：自动亮度开 ⇒ 不画填充（上游有意） | `TASKS/next/T75.md` |
 | **T76** | 🟡 实为 cc 48.4；①hover 残留已实测，②③源码直证，待解锁量化 | `TASKS/next/T76.md` |
 | **T77** | 🟡 上游有 Feedback 面板；设备没装 pms ⇒ 看不到 | `TASKS/next/T77.md` |
-| **T78** | ✅ 已上机 pms 0.55.0-elden1；deploy §24 全 ok | `TASKS/next/T78.md` |
+| **T78** | ✅ 已上机 pms 0.55.0-elden1；面板实测正常；余 = 震动手感调校 | `TASKS/next/T78.md` |
+| **T79** | ⬜ 上游风格整改（guidog 关 !2013：先问落点/砍噪声/人工把关） | `TASKS/next/T79.md` |

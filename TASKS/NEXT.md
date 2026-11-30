@@ -99,12 +99,13 @@
 | **T71** | 设备 apt 更新（安全档） | ✅ 2026-11-29 晚已执行（116 升/0 删；自编件与内核不受影响） | `TASKS/next/T71.md` |
 | **T37** | 四处上游线程跟进（常设 D10 顺带）：gmobile !131 review、droidloom #69 表态、phoc… | 🟡 常设跟踪；!829 归档待核、协议结论后回 | `TASKS/next/T37.md` |
 | **T72** | 自编 phoc 0.59 的 Xwayland 路径被编成构建 staging 目录 ⇒ 设备无 X11（本机已用「装 xwayland + 软链」临时规避，需会话重启生效） | 🟡 规避**已过会话重启实测**（`xdpyinfo` 通、Xwayland lazy 起停）；正解 = 重编带 `-Dxwayland-path=/usr/bin/Xwayland` + 写进 deploy 依赖节 | `TASKS/next/T72.md` |
+| **T79** | 上游评审风格整改（guidog 关闭 phosh!2013 并点名：先问落点 / 砍噪声 / 人工把关） | ⬜ 已记录原话与四条可检查要求；余 = 出「上游提交风格清单」+ 复核在跑 MR | `TASKS/next/T79.md` |
 | **T73** | droidloom 旋转后合成空间/窗口不跟随（用户 2026-11-30 报）：上游 issue **#79** + 候选修复已贴；本机补丁已出件 | 🟡 补丁出件（抽取单测 3/3）；**未上机**（composer 是 Soong-only，本机无 AOSP 树）；PR 通道被拒 | `TASKS/next/T73.md` |
 | **T74** | 凭据真源 = keyring：fd.o/GNOME/salsa 三个 PAT 都在位且 200；fd.o #343 回帖被 spam 风控挡 | 🟡 凭据已核（同轮可读；记忆已落）；余 = 回帖渠道（等账号老化/网页手发） | `TASKS/next/T74.md` |
 | **T75** | 状态栏下拉亮度条偶发丢色（调节正常） | ✅ **结案：设计行为**（自动亮度开 ⇒ `has-origin=FALSE` ⇒ 不画填充；上游 `cfb5bf4c` 有意） | `TASKS/next/T75.md` |
 | **T76** | 设置交互（实为 gnome-control-center 48.4）：首行恒高光 / 切页延迟 / 点太快只高亮不切换 | 🟡 ① 已实测 = GTK `:hover` 残留（设计）；② = 面板每次同步重建（源码直证）；③ = GTK 8px 拖动阈值丢激活（源码直证，待实测）；余 = 解锁后量化 | `TASKS/next/T76.md` |
 | **T77** | 震动强度 UI 入口 | ✅ **入口已恢复**：应用网格「Mobile Settings → Feedback → Haptic strength」；控制面 `feedbackd max-haptic-strength`(0–1)；第二入口自研「键盘设置」 | `TASKS/next/T77.md` |
-| **T78** | 装/自编 `phosh-mobile-settings`（震动强度面板缺席的真因） | ✅ **已上机 `0.55.0-elden1`**（0.59 需 GTK4.22+adw1.9 不可行；0.46 缺 schema 崩溃）；`deploy §24` 7 条全 ok；余 = 解锁后目视 Feedback 面板 | `TASKS/next/T78.md` |
+| **T78** | 装/自编 `phosh-mobile-settings`（震动强度面板缺席的真因） | ✅ **已上机 `0.55.0-elden1`**；用户实测 Feedback 面板正常；余 = 震动等级手感（用户「后面调」） | `TASKS/next/T78.md` |
 
 > **路由（2026-11-29 拆分）**：开放项正文（原行逐字）= `TASKS/next/T##.md`（索引 `TASKS/next/README.md`）；已收口行（本轮 19 行 + 前批 29 行）= `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` / `2026-11-29-§4.0a收口项下沉.md`。历史引用 `TASKS/NEXT.md T##` / §4.0a 由此跳转。
 
