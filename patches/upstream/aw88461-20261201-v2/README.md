@@ -68,3 +68,14 @@ bash SEND.sh --yes    # 真发
 | `0002-*.patch` | driver **645 行** + Kconfig（14 行，含 `imply`）+ Makefile（2 行） |
 | `SEND.sh` | 投递脚本（默认 dry-run；v1 对照断言在脚本内） |
 | `logs/` | apply / checkpatch / 编译 / dry-run 原始输出 |
+
+## 4. 设备侧同步（**本轮未做，下一轮 kernel 构建前必做**）
+
+| 树 | `sound/soc/codecs/aw88461.c` | 说明 |
+|---|---|---|
+| `elden-cache/build/daily` | **v2 内容**（sha256 `249084c6…`，645 行） | 驱动开发树，已更新 |
+| `elden-cache/build/replay-20261129/pristine-7.3.6` | **v1 内容**（sha256 `ba583b08…`，547 行） | **设备在跑的 7.3.6 基线树**，仍是带 `faulted` 永久锁死 bug 的版本 |
+
+- 有意**没有**直接改 `pristine-7.3.6`：那棵树被 `versions/kernel-src-archive.tsv` 与 doctor 的树身份门按 sha 记账，改了会让身份核验失真。
+- 下一轮要出内核件时：把 v2 的 `aw88461.c` 落到该树的新分支（如 `baseline-736+aw88461-v2`），按正常 `scripts/build-kernel.sh` 出 vk，并在 `versions/vk-registry.tsv` 记一行；**判据** = `modinfo` 里 `aw88461` 模块存在、设备两颗 `9-0034`/`9-0037` probe 成功、播放不哑（用户态设一次 `Playback Volume` 前后对比）。
+- 触发时机 = aw88461 v2 上游有回应（或下一次有人摸内核件时顺带），**不是**本轮阻塞项。

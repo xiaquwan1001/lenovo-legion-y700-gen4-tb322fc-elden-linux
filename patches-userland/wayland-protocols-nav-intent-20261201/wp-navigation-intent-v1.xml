@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<protocol name="navigation_intent_v1">
+  <copyright>
+    Copyright © 2026 the y700-elden project authors
+
+    Permission is hereby granted, free of charge, to any person obtaining a
+    copy of this software and associated documentation files (the "Software"),
+    to deal in the Software without restriction, including without limitation
+    the rights to use, copy, modify, merge, publish, distribute, sublicense,
+    and/or sell copies of the Software, and to permit persons to whom the
+    Software is furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice (including the next
+    paragraph) shall be included in all copies or substantial portions of the
+    Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+    THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+    FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+    DEALINGS IN THE SOFTWARE.
+  </copyright>
+
+  <description summary="navigation intent from edge gestures">
+    This protocol lets a compositor tell a client that the user is asking to
+    go back, without taking the decision away from the client.
+
+    On a touchscreen, swiping in from the screen edge is the conventional way
+    to go back. The compositor is the only party that can claim such a touch
+    sequence, because otherwise the surface underneath keeps scrolling while
+    the gesture is in progress. But the compositor is also the party that knows
+    least about what "back" means: only the client knows whether it has a
+    history to go back to, and what to do when it does not.
+
+    So recognition stays with the compositor and the decision stays with the
+    client. The protocol carries the intent and nothing else: no key event, no
+    action list, no recognition constants. When and how fast a gesture counts as
+    a navigation intent is entirely up to the compositor, and clients must not
+    depend on any particular policy.
+
+    Two different kinds of information cross the boundary, and they have
+    different scopes:
+
+    - Availability is per-toplevel state. Whether a view can go back at all
+      describes a navigation stack, not a surface, so it is reported once per
+      toplevel (see the capabilities event).
+    - Gesture delivery is per-surface. A false start may be consumed by a
+      popup, an input-method surface or a child surface before it ever reaches
+      the toplevel surface, so the events are delivered on an object created
+      for a wl_surface, the same object pattern as wp_fractional_scale_v1.
+
+    Both are carried by the same wp_navigation_intent_v1 object: an object
+    created for a surface of a toplevel reports the capabilities of that
+    toplevel and delivers the gesture events that land on that surface.
+  </description>
+
+  <interface name="wp_navigation_intent_manager_v1" version="1">
+    <description summary="global for navigation intents">
+      A global interface used to create navigation intent objects for
+      surfaces.
+    </description>
+
+    <request name="destroy" type="destructor">
+      <description summary="destroy the navigation intent manager">
+        Destroy the wp_navigation_intent_manager_v1 object. Objects created
+        through it remain valid.
+      </description>
+    </request>
+
+    <enum name="error">
+      <entry name="navigation_intent_exists" value="0"
+        summary="the surface already has a navigation intent object associated"/>
+    </enum>
+
+    <request name="get_navigation_intent">
+      <description summary="extend surface interface for navigation intents">
+        Create an add-on object for the given wl_surface to receive navigation
+        intents delivered to that surface, and the navigation capabilities of
+        the toplevel that surface belongs to.
+
+        If the wl_surface already has a wp_navigation_intent_v1 object
+        associated with it, the navigation_intent_exists protocol error is
+        raised.
+      </description>
+      <arg name="id" type="new_id" interface="wp_navigation_intent_v1"
+           summary="the new navigation intent interface id"/>
+      <arg name="surface" type="object" interface="wl_surface"
+           summary="the surface"/>
+    </request>
+  </interface>
+
+  <interface name="wp_navigation_intent_v1" version="1">
+    <description summary="navigation intent for a surface">
+      An additional interface to a wl_surface object which lets the compositor
+      deliver navigation intents to the client, and tells the client whether
+      the toplevel the surface belongs to has anywhere to navigate back to.
+
+      A gesture cycle consists of a begin event, zero or more update events and
+      exactly one end event. There is at most one gesture cycle per surface at
+      a time, so update events belong to the most recent begin event.
+
+      Clients must not treat a gesture as committed before the end event with
+      cancelled set to 0 has been received. A gesture that is cancelled must
+      leave no visible state behind.
+
+      If the compositor has no navigation intent to offer for this surface (for
+      example the surface belongs to no toplevel, or the client opted out by
+      destroying this object), no events are sent.
+    </description>
+
+    <request name="destroy" type="destructor">
+      <description summary="remove navigation intent handling for surface">
+        Destroy the navigation intent object. No further events will be sent
+        for this surface. This does not claim or release any touch sequence;
+        it only tells the compositor that this surface does not want
+        navigation intents.
+      </description>
+    </request>
+
+    <enum name="capability" bitfield="true">
+      <description summary="navigation capabilities of a toplevel"/>
+      <entry name="can_go_back" value="1"
+        summary="the toplevel has somewhere to go back to"/>
+    </enum>
+
+    <event name="capabilities">
+      <description summary="navigation capabilities of the toplevel">
+        Describes what the toplevel this surface belongs to can currently do.
+        This is per-toplevel state, not per-surface state: every object created
+        for a surface of the same toplevel reports the same value, and the value
+        changes when the client's navigation stack changes.
+
+        The compositor sends this event once when the object is created, and
+        again whenever the value changes. A client that has no history to go
+        back to gets an empty (zero) set of flags.
+
+        What the client does with an intent it cannot honour is up to the
+        client; the compositor does not fall back to any action of its own.
+      </description>
+      <arg name="flags" type="uint" enum="capability"
+           summary="bitmask of capability values"/>
+    </event>
+
+    <event name="begin">
+      <description summary="navigation gesture begins">
+        The compositor has recognised the start of a gesture that asks to go
+        back. Sending this event does not mean the gesture will complete.
+
+        The compositor applies whatever recognition policy it likes (edge
+        width, gesture distance, speed) before sending this event; none of that
+        policy is visible in the protocol, and clients must not infer it from
+        the serial or from the progress values that follow.
+      </description>
+      <arg name="serial" type="uint"
+           summary="serial identifying this gesture cycle"/>
+    </event>
+
+    <event name="update">
+      <description summary="navigation gesture progress">
+        Progress of the current gesture cycle. The value is 0.0 at the start of
+        the gesture and 1.0 when the compositor considers the gesture
+        completed; it is not guaranteed to be monotonic, and it says nothing
+        about the distance travelled on screen.
+
+        A client may use the progress to drive its own preview or to decide
+        whether the gesture has gone far enough for its purposes. Clients that
+        do not care about progress can ignore this event entirely.
+      </description>
+      <arg name="progress" type="fixed"
+           summary="progress in the range 0.0 to 1.0"/>
+    </event>
+
+    <event name="end">
+      <description summary="navigation gesture ends">
+        The gesture cycle identified by serial is over. It ends either because
+        the user completed it or because it was cancelled, for example by the
+        compositor, by a competing grab, or because the surface went away.
+
+        If cancelled is non-zero the client must undo any state it changed
+        while handling this cycle and must not navigate. If cancelled is zero
+        the user completed the gesture and the client should go back if it can.
+      </description>
+      <arg name="serial" type="uint"
+           summary="serial from the corresponding begin event"/>
+      <arg name="cancelled" type="int"
+           summary="1 if the gesture was cancelled, 0 otherwise"/>
+    </event>
+  </interface>
+</protocol>
