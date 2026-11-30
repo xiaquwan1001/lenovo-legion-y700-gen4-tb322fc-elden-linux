@@ -26,6 +26,11 @@
 #   scripts/device-ctl boot-bootloader [--yes]     # 软路径进 bootloader（会重启；无 --yes → rc=3）
 #   scripts/device-ctl --install-uinput            # 把 out/tools/uinput-touch 部署到设备（不自动构建）
 #
+# a11y（AT-SPI；实现 = scripts/atspi-probe.sh，默认 dry-run）：
+#   scripts/device-ctl a11y-dump [--grep NAME] [--actions-only] [--app APP]   # 读树，输出/rc 透传
+#   scripts/device-ctl a11y-act NAME [--app APP] [--yes]   # 按名字点；无 --yes ⇒ rc=3
+#   scripts/device-ctl assert-a11y NAME [--app APP]        # 存在性断言（命中 0 / 未命中 1）
+#
 # 退出码：0 成功；1 执行失败/设备不可达；2 用法错误/未知子命令；3 需要确认（未给 --yes）。
 #
 # 纪律：
@@ -61,6 +66,11 @@ WAYLAND_DISP=${WAYLAND_DISP:-wayland-0}
 TS=$(date +%Y%m%d-%H%M%S)
 OUTROOT=${DEVICE_CTL_OUT:-$ROOT/out/device-ctl}
 LOGDIR=$OUTROOT/$TS
+# a11y 子命令的唯一实现 = scripts/atspi-probe.sh（宿主侧包装：scp .py + 设备锁 + timeout；
+# 退出码 0 ok / 2 用法 / 3 白名单拒绝 / 4 无匹配 / 5 a11y bus 不通 / 6 节点无动作=GTK4 行）。
+# 它自己取设备锁，因此 a11y 子命令外层**不**再取锁（同 flock 由子进程等则会自锁 LOCK_WAIT）。
+ATSPI_PROBE=${ATSPI_PROBE:-$ROOT/scripts/atspi-probe.sh}
+ATSPI_TIMEOUT=${ATSPI_TIMEOUT:-300}
 
 # 以桌面用户身份跑远端命令的前缀（grim/ydotool 都需要合成器会话环境）
 AS_USER="setpriv --reuid=$DEV_UID --regid=$DEV_UID --init-groups env HOME=$RUN_DIR XDG_RUNTIME_DIR=$RUN_DIR WAYLAND_DISPLAY=$WAYLAND_DISP YDOTOOL_SOCKET=$RUN_DIR/.ydotool_socket"
@@ -87,6 +97,14 @@ usage: scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
   assert-color X Y R G B [tol]
                            断言 (X,Y) 像素 ≈ RGB（每通道容差 tol，默认 16）；失败打印实际值。
                            坐标空间 = grab 落盘 PNG 的像素（本机 3040x1902），不是 logical 坐标
+  a11y-dump [--grep NAME] [--actions-only] [--app APP]
+                           读设备 AT-SPI 树（scripts/atspi-probe.sh）；输出与退出码原样透传
+  a11y-act <NAME> [--app APP] [--yes]
+                           按名字点一个 AT-SPI 动作（DoAction 0）；无 --yes 只打印将点击的节点并 rc=3。
+                           probe 的 rc 原样透传：3=白名单拒（非 phosh/关闭类/非点击）、4=无匹配、
+                           5=a11y bus 不通、6=节点无动作（GTK4 行，#799）
+  assert-a11y <NAME> [--app APP]
+                           断言 a11y 树里有名字含 NAME 的节点（a11y-dump --grep 非空输出 ⇒ rc=0）
   tap X Y                  点按（uinput-touch tap）
   swipe X1 Y1 X2 Y2 [ms]   直线滑动（ms 换算 steps = ms/20，默认 240 ms）
   arc   X1 Y1 X2 Y2 [ms]   弧形滑动（uinput-touch hold-arc，默认 bow=25% 弦长）
@@ -99,13 +117,17 @@ usage: scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
 
 全局选项：
   --dry-run                只打印将执行的远端命令，不连设备、不写日志
-  --yes                    确认破坏性/会重启的动作（boot-bootloader）
+  --yes                    确认破坏性/会重启的动作（boot-bootloader、a11y-act）
 
 环境：TAB（默认 root@192.168.7.1）、DEV_UID（默认 1001）、LOCK_WAIT、S_TIMEOUT、DEVICE_CTL_OUT（日志根，默认 out/device-ctl）、
-      UNLOCK_WAIT（unlock 复查上限，默认 15 s）、DEVICE_CTL_PX_PNG（assert-color 离线接缝：跳过取像素、直接读该 PNG；仅自检用）
-日志：out/device-ctl/<ts>/cmd.log
+      UNLOCK_WAIT（unlock 复查上限，默认 15 s）、DEVICE_CTL_PX_PNG（assert-color 离线接缝：跳过取像素、直接读该 PNG；仅自检用）、
+      ATSPI_PROBE（a11y 子命令的实现路径，默认 scripts/atspi-probe.sh；自检用桩）、ATSPI_TIMEOUT（外层上限，默认 300 s）
+日志：out/device-ctl/<ts>/cmd.log；a11y 子命令另落 out/atspi-probe/<ts>/（probe 自己的产物）
 
-退出码：0 成功；1 执行失败；2 用法错误/未知子命令；3 需要 --yes 确认。
+a11y 子命令的设备锁由 scripts/atspi-probe.sh 内部获取（外层不重复持锁，否则自锁等满 LOCK_WAIT）。
+
+退出码：0 成功；1 执行失败；2 用法错误/未知子命令；3 需要 --yes 确认（或 a11y-act 白名单拒）。
+        a11y 子命令的 4/5/6 来自 atspi-probe（无匹配/bus 不通/节点无动作）原样透传。
 EOF
 }
 
@@ -171,7 +193,17 @@ cmd_ps() {
 cmd_grab() {
 	local out=${1:-$LOGDIR/grab.png}
 	local rtmp="/tmp/device-ctl-grab-$$.png"
-	local body='R=$1; grim "$R" || { ydotool mousemove -- 520 520; ydotool mousemove -- 480 480; sleep 1; grim "$R"; }; test -s "$R"'
+	# 熄屏叫醒的常量（grim 失败 ⇒ 注入两次真实指针移动 ⇒ 重抓一次）。
+	# 设备侧同一套动作的另一份实现在 scripts/wake-screen.sh 的 do_wake（那份是 /usr/local/bin/elden-wake
+	# 的源件，deploy-desktop-shell.sh §18 ④ 按 sha 逐字节比对，改动要连带重跑 deploy）——坐标同源
+	# （520,520 / 480,480），但稳定/重试策略**不同**：本处两次移动之间不等待、移动后 sleep 1 重抓一次；
+	# wake-screen.sh 间插 sleep 0.3 并最多 10 次 ×0.5 s 探测 + 60 KB 字节门。
+	# 去重方案（未实施，见 reports/device-ctl-integration-20261130.md 尾节）：让 wake-screen.sh 长出一个
+	# 「只扫一次」的原子口径，本处改为远端调用它，常量只留在 wake-screen.sh。
+	local wake_x1=520 wake_y1=520 wake_x2=480 wake_y2=480 wake_settle=1
+	local body
+	body=$(printf 'R=$1; grim "$R" || { ydotool mousemove -- %d %d; ydotool mousemove -- %d %d; sleep %d; grim "$R"; }; test -s "$R"' \
+		"$wake_x1" "$wake_y1" "$wake_x2" "$wake_y2" "$wake_settle")
 	local cmd="$AS_USER bash -c $(shq "$body") _ $rtmp"
 	if [ "$DRY" = 1 ]; then
 		rrun "$cmd" 30
@@ -441,6 +473,137 @@ cmd_assert_color() {
 	return 1
 }
 
+# --------------------------------------------------------------------------- a11y 子命令（AT-SPI）
+#
+# 用途：注入触摸点不动 GTK4 列表行（PITFALLS #799），但 a11y 树里每个控件都有名字，phosh 的
+# GTK3/St 按钮还带「点击」动作。这三个子命令把 scripts/atspi-probe.sh 接进统一入口：
+#   a11y-dump   读树（只读）；a11y-act 按名字点一个动作（--yes 才真点）；assert-a11y 存在性断言。
+# 安全闸三道：① 外层无 --yes ⇒ 只跑 probe 的 dry-run 且 rc=3；② probe 内白名单（只 app=phosh 的
+# 点击类动作、名字/动作含 关闭/close/退出/quit 一律拒）⇒ rc=3 原样透传；③ 节点无动作（GTK4 行）⇒ rc=6。
+
+a11y_log_init() {
+	mkdir -p "$LOGDIR"
+	LOG=$LOGDIR/cmd.log
+	: >>"$LOG"
+	logcmd "== device-ctl $SUB ${ARGS[*]:-} =="
+}
+
+# probe_call <args...> —— 唯一调用口：stdout/stderr/rc 全部原样透传（不吞不改）
+probe_call() {
+	[ -x "$ATSPI_PROBE" ] || { echo "device-ctl: 缺 $ATSPI_PROBE（atspi-probe.sh 不在位）" >&2; return 1; }
+	a11y_log_init
+	local errf=$LOGDIR/atspi-probe.stderr rc probe_out
+	logcmd "$ATSPI_PROBE ${*}"
+	timeout -k 5 "$ATSPI_TIMEOUT" bash "$ATSPI_PROBE" "$@" 2>"$errf"
+	rc=$?
+	cat "$errf" >&2
+	# atspi-probe.sh 最后一行 `cat "$OUTDIR/stderr.txt" 2>/dev/null >&2` 重定向顺序写反了
+	# （fd2 先指 /dev/null，再把 fd1 dup 到 fd2 ⇒ 设备侧原文掉进 /dev/null），所以这里从它
+	# 自己打印的 `out=<dir>` 里取回目录、把设备侧 stderr 补出来（只补，不改 rc）。
+	probe_out=$(sed -n 's/^\[atspi-probe\] out=\([^ ]*\) rc=.*/\1/p' "$errf" | tail -1)
+	if [ -n "$probe_out" ] && [ -s "$probe_out/stderr.txt" ] \
+		&& ! grep -qF -f "$probe_out/stderr.txt" "$errf"; then
+		cat "$probe_out/stderr.txt" >&2
+	fi
+	return "$rc"
+}
+
+# a11y_parse_dump_args [--grep NAME] [--actions-only] [--app APP] —— 子命令参数 → probe argv（A11Y_ARGS）
+a11y_parse_dump_args() {
+	A11Y_ARGS=(--list)
+	while [ $# -gt 0 ]; do
+		case "$1" in
+		--grep) A11Y_ARGS+=(--grep "${2:?--grep 需要值}"); shift ;;
+		--actions-only) A11Y_ARGS+=(--actions-only) ;;
+		--app) A11Y_ARGS+=(--app "${2:?--app 需要值}"); shift ;;
+		*) die_usage "a11y-dump [--grep NAME] [--actions-only] [--app APP]（未知参数 '$1'）" ;;
+		esac
+		shift
+	done
+}
+
+cmd_a11y_dump() {
+	a11y_parse_dump_args "$@"
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] %s %s   # stdout/stderr/rc 原样透传\n' "$ATSPI_PROBE" "${A11Y_ARGS[*]}"
+		return 0
+	fi
+	probe_call "${A11Y_ARGS[@]}"
+}
+
+cmd_a11y_act() {
+	local name="" app=""
+	while [ $# -gt 0 ]; do
+		case "$1" in
+		--app) app=${2:?--app 需要值}; shift ;;
+		-*) die_usage "a11y-act <NAME> [--app APP] [--yes]（未知参数 '$1'）" ;;
+		*) if [ -n "$name" ]; then die_usage "a11y-act 只接受一个 NAME（多余 '$1'）"; fi; name=$1 ;;
+		esac
+		shift
+	done
+	[ -n "$name" ] || die_usage "a11y-act <NAME> [--app APP] [--yes]"
+	local arg=(--name "$name")
+	[ -n "$app" ] && arg+=(--app "$app")
+	if [ "$YES" != 1 ]; then
+		# 未确认：不传 --apply（probe 自己就是 dry-run，不会发 DoAction），打印将点击的节点后 rc=3
+		if [ "$DRY" = 1 ]; then
+			printf '[dry-run] %s %s   # 将点击的节点：去掉 --dry-run 才真读一次树（仍不点击）\n' \
+				"$ATSPI_PROBE" "${arg[*]}"
+		else
+			local prc=0
+			probe_call "${arg[@]}" || prc=$?
+			if [ "$prc" = 0 ]; then
+				echo "device-ctl: 上面 node:/actions:/chosen: 三行就是要点击的节点（未发 DoAction）" >&2
+			fi
+		fi
+		cat >&2 <<EOF
+device-ctl: a11y-act 会真的向设备发 AT-SPI DoAction(0)（点一下屏上的控件）。
+  将执行：$ATSPI_PROBE ${arg[*]} --apply
+  闸门：probe 内白名单只放 app=phosh 的点击类动作（关闭/close/退出/quit 一律拒，rc=3）
+  确认后重跑：$SELF --yes a11y-act $name${app:+ --app $app}
+EOF
+		return 3
+	fi
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] %s %s --apply   # stdout/stderr/rc 原样透传\n' "$ATSPI_PROBE" "${arg[*]}"
+		return 0
+	fi
+	# rc=3（白名单拒绝）/4（无匹配）/5（bus 不通）/6（无动作）全部原样透传
+	probe_call "${arg[@]}" --apply
+}
+
+cmd_assert_a11y() {
+	local name="" app=""
+	while [ $# -gt 0 ]; do
+		case "$1" in
+		--app) app=${2:?--app 需要值}; shift ;;
+		-*) die_usage "assert-a11y <NAME> [--app APP]（未知参数 '$1'）" ;;
+		*) if [ -n "$name" ]; then die_usage "assert-a11y 只接受一个 NAME（多余 '$1'）"; fi; name=$1 ;;
+		esac
+		shift
+	done
+	[ -n "$name" ] || die_usage "assert-a11y <NAME> [--app APP]"
+	local argv=(--grep "$name")
+	[ -n "$app" ] && argv+=(--app "$app")
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] %s --list %s   # 本地：输出非空 ⇒ rc=0\n' "$ATSPI_PROBE" "${argv[*]}"
+		return 0
+	fi
+	local out rc=0
+	out=$(cmd_a11y_dump "${argv[@]}") || rc=$?
+	if [ "$rc" != 0 ]; then
+		echo "device-ctl: a11y-dump 失败（rc=$rc；4=无匹配 5=bus 不通 6=无动作），断言无从判断" >&2
+		return "$rc"
+	fi
+	if [ -z "$out" ]; then
+		# list 模式对「grep 无命中」也返回 0 ⇒ 空输出不能证明「控件在」（同 assert-window）
+		echo "device-ctl: 断言失败：a11y 树里无名字含 '$name' 的节点（probe 空输出）" >&2
+		return 1
+	fi
+	printf '%s\n' "$out"
+	return 0
+}
+
 cmd_ssh() {
 	[ $# -ge 1 ] || die_usage "ssh <cmd...>"
 	if [ "$DRY" = 1 ]; then
@@ -570,6 +733,10 @@ selftest() {
 	check "dry-run-assert-window" 0 'grep -E' --dry-run assert-window '.*'
 	check "dry-run-unlock" 0 'ydotool key 57:1 57:0' --dry-run unlock
 	check "dry-run-assert-color" 0 'frame.png' --dry-run assert-color 10 20 1 2 3
+	# a11y 子命令的 dry-run（均只打印，不连设备）
+	check "dry-run-a11y-dump" 0 'atspi-probe' --dry-run a11y-dump --grep 设置 --actions-only
+	check "dry-run-a11y-act-needs-yes" 3 '将点击的节点' --dry-run a11y-act 关闭
+	check "dry-run-assert-a11y" 0 'atspi-probe' --dry-run assert-a11y 设置
 	# dry-run 不得写日志/碰设备（DEVICE_CTL_OUT 指到临时根，断言它没被创建）
 	total=$((total + 1))
 	if [ -e "$DEVICE_CTL_OUT" ]; then
@@ -630,6 +797,79 @@ EOS
 	check "assert-color-tolerance-over" 1 '颜色断言失败' assert-color 0 0 117 150 200 16
 	unset DEVICE_CTL_PX_PNG
 	check "assert-color-argc" 2 'assert-color' assert-color 0 0 100 150
+
+	# ---- a11y（AT-SPI）子命令的离线用例：atspi-probe.sh 换成 $stubdir 里的桩，
+	#      桩把收到的 argv 记到文件 ⇒ 可断言「--apply / --actions-only 有没有真传」。
+	#      本段全部离线：桩不连设备，ssh 桩也已在 PATH 上。 ----
+	local probe=$stubdir/atspi-probe.sh pargs=$tmproot/probe-args
+	cat >"$probe" <<'EOS'
+#!/bin/bash
+# atspi-probe.sh 的离线桩：记 argv 到 $STUB_PROBE_ARGS，按 STUB_PROBE_OUT/RC 作答，绝不连设备
+[ -n "${STUB_PROBE_ARGS:-}" ] && printf '%s\n' "$*" >>"$STUB_PROBE_ARGS"
+printf '%s\n' "${STUB_PROBE_OUT:-}"
+[ "${STUB_PROBE_RC:-0}" = 0 ] || echo "stub-fail rc=$STUB_PROBE_RC" >&2
+exit "${STUB_PROBE_RC:-0}"
+EOS
+	chmod +x "$probe"
+	ATSPI_PROBE=$probe
+	export ATSPI_PROBE STUB_PROBE_ARGS=$pargs STUB_PROBE_OUT STUB_PROBE_RC
+	# argv 断言：最后一条调用必须等于 expect_argv 的第一个参数，且不含第二个（为空则略）
+	argv_is() { # argv_is <名字> <want 全串> [forbid 子串]
+		total=$((total + 1))
+		local got
+		got=$(tail -1 "$pargs" 2>/dev/null)
+		if [ "$got" != "$2" ]; then
+			echo "[selftest] $1 FAIL (argv='$got' want='$2')"
+			return
+		fi
+		if [ -n "${3:-}" ] && case "$got" in *"$3"*) true ;; *) false ;; esac; then
+			echo "[selftest] $1 FAIL (argv 不得含 '$3'：'$got')"
+			return
+		fi
+		pass=$((pass + 1)); echo "[selftest] $1 PASS (argv='$got')"
+	}
+	STUB_PROBE_OUT='3|phosh|push button|设置|点击|10,20,30,40' STUB_PROBE_RC=0
+	# ① 全局 --dry-run 不调用 probe（先断言桩一次都没被调用）
+	check "a11y-dry-run-no-call" 0 'atspi-probe' --dry-run a11y-dump
+	total=$((total + 1))
+	if [ -e "$pargs" ]; then
+		echo "[selftest] a11y-dry-run-no-probe-call FAIL (桩被调用了：$(cat "$pargs"))"
+	else
+		pass=$((pass + 1)); echo "[selftest] a11y-dry-run-no-probe-call PASS"
+	fi
+	# ② a11y-dump 参数透传 + 输出原样
+	check "a11y-dump-stub" 0 'push button|设置' a11y-dump --grep 设置 --actions-only
+	argv_is "a11y-dump-argv-passthrough" '--list --grep 设置 --actions-only'
+	# ③ a11y-dump 的 rc 原样透传（5 = a11y bus 不通）
+	STUB_PROBE_RC=5
+	check "a11y-dump-rc-passthrough" 5 'stub-fail rc=5' a11y-dump --grep 设置
+	STUB_PROBE_RC=0
+	# ④ a11y-act 无 --yes：跑了 probe 的 dry-run（不传 --apply）却退 3
+	STUB_PROBE_OUT=$'node: app=phosh role=push button name=设置\nactions: 点击\nchosen: 点击 (index 0)'
+	check "a11y-act-no-yes-rc3" 3 'chosen: 点击' a11y-act 设置
+	argv_is "a11y-act-no-yes-no-apply" '--name 设置' '--apply'
+	# ⑤ a11y-act --yes：真传 --apply（rc 透传）
+	check "a11y-act-yes" 0 'chosen: 点击' --yes a11y-act 设置
+	argv_is "a11y-act-yes-passes-apply" '--name 设置 --apply'
+	# ⑥ a11y-act --yes 时 probe 的 rc=3（白名单拒绝）原样透传
+	STUB_PROBE_RC=3
+	check "a11y-act-yes-rc3-passthrough" 3 'stub-fail rc=3' --yes a11y-act 关闭
+	argv_is "a11y-act-yes-refused-argv" '--name 关闭 --apply'
+	STUB_PROBE_RC=0
+	# ⑦ --app 同时作用于 dump/act
+	check "a11y-act-app" 0 'chosen: 点击' --yes a11y-act 设置 --app phosh
+	argv_is "a11y-act-app-passed" '--name 设置 --app phosh --apply'
+	# ⑧ assert-a11y：命中 ⇒ 0；未命中（空输出、rc=0）⇒ 1；probe 报错 ⇒ rc 透传
+	check "assert-a11y-hit" 0 '设置' assert-a11y 设置
+	STUB_PROBE_OUT=''
+	check "assert-a11y-miss" 1 '断言失败' assert-a11y nosuch
+	STUB_PROBE_RC=5
+	check "assert-a11y-probe-error" 5 'rc=5' assert-a11y 设置
+	STUB_PROBE_RC=0
+	# ⑨ 用法错：缺 NAME / 未知选项
+	check "a11y-act-argc" 2 'a11y-act' a11y-act
+	check "assert-a11y-argc" 2 'assert-a11y' assert-a11y
+	check "a11y-dump-bad-opt" 2 'a11y-dump' a11y-dump --nope
 	rm -rf "$tmproot"
 	echo "== device-ctl selftest $pass/$total PASS =="
 	[ "$pass" = "$total" ]
@@ -664,6 +904,9 @@ windows) cmd_windows "${ARGS[@]}" ;;
 assert-window) cmd_assert_window "${ARGS[@]}" ;;
 unlock) cmd_unlock "${ARGS[@]}" ;;
 assert-color) cmd_assert_color "${ARGS[@]}" ;;
+a11y-dump) cmd_a11y_dump "${ARGS[@]}" ;;
+a11y-act) cmd_a11y_act "${ARGS[@]}" ;;
+assert-a11y) cmd_assert_a11y "${ARGS[@]}" ;;
 tap|swipe|arc) cmd_touch "$SUB" "${ARGS[@]}" ;;
 key) cmd_key "${ARGS[@]}" ;;
 type) cmd_type "${ARGS[@]}" ;;

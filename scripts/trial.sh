@@ -174,6 +174,10 @@ _vk() { basename "${1:-}" .img | grep -oE 'vk[0-9]+[A-Za-z0-9._-]*' | head -1; }
 cmd=${1:-}; shift || true
 case "$cmd" in
 	gate)
+		# 设备锁：gate 只读槽属性，但两个 agent 同时 gate 会与刷写/实验互相踩（reports/device-ctl-integration-20261130.md
+		# 候选 #8）。已持锁时库自己跳过（看 lib 导出的持锁标记；run 子命令在下面同一库取的锁）；
+		# 退码映射不变：gate 仍只用 0/3/1 表 OK/WARN/FAIL（不换成 device-ctl 的 0/1/2/3）。
+		. "$ROOT/scripts/lib-device-lock.sh"; device_lock_acquire
 		fix=0; gslot=b
 		while [ $# -gt 0 ]; do case "$1" in
 			--fix) fix=1 ;;

@@ -64,6 +64,11 @@ live in <Y> (e.g. p-m-s / gmobile / protocol layer)?  If yes, I'd put it in <具
 在 `patches-userland/upstream/review-log.md` 追加：`日期 | MR | 类别(四分类之一) | 维护者原话片段 | 我们改了什么`。
 下次投前把同类历史行读一遍 —— 这就是「把每次评审回复变成 checklist」的机械部分。
 
+### 6. 外发放行口径（2026-11-30 用户裁决）
+- **P2（准备件、证据、脚本、草案）一律自主做**；**投递一律 hold**。
+- 每份外发文本必须经**用户人工润色 + 精简**（直接对应 guidog 的「去掉 verbosity」），并由用户逐字确认后才发。
+- 待发件统一放 `patches-userland/upstream/polish-pack-<日期>/`：README 操作单 + 可整段粘贴的描述 + 待发 comment + 润色清单。
+
 ## Verification
 1. `scripts/upstream-context-mining.py --selftest` → `selftest: ok`。
 2. 新 MR 描述：`awk 'END{print NR}'` ≤ 30 且 `wc -m` ≤ 1200；首段含「放哪 + 为什么」。

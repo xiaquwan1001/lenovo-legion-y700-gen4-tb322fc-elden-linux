@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：924
+- 报告总数：925
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `droidloom` | 35 | `droidloom-rotation-20261130.md` |
-| `upstream` | 34 | `upstream-context-mining-20261130.md` |
+| `upstream` | 35 | `upstream-context-mining-20261130.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `mail` | 30 | `mail-inbox-20261121.md` |
 | `comm` | 28 | `comm-track-20261130-b.md` |
@@ -389,11 +389,12 @@
 - `droidloom-build-device-plan-20261030.md` — droidloom 真实构建 + 上机计划（2026-10-31）
 - `droidloom-feasibility-plan-20261030.md` — droidloom 可行性规划（2026-10-30）
 
-## `upstream`（34）
+## `upstream`（35）
 
 - `upstream-context-mining-20261130.md` — 上游语境提取：guidog 的批评到底该怎么落实（T79，2026-11-30）
 - `upstream-issues-mining-20261130.md` — 上游 issue 面语境提取 + **官方 GenAI 政策**（T79 补齐，2026-11-30）
 - `upstream-open-issues-dedupe-20261130.md` — 提 MR 前先查的历史诉求台账（phosh / phoc / phosh-mobile-settings，2026-11-30）
+- `upstream-verbosity-targets-20261130.md` — 上游「不 blurp」的量化靶子 — 工单 P（2026-11-30）
 - `upstream-backlog-audit-20261129.md` — 驱动上游化备料总账审计（lane E，2026-11-29，只读 + 只起草）
 - `upstream-m-series-advance-20261129.md` — 上游 M 系列推进（lane B：只备料/现查/起草，**零投递**）—— 2026-11-29
 - `upstream-m-series-recon-20261129.md` — 上游化 M1–M12 台账对账（2026-11-29，只读 lane）

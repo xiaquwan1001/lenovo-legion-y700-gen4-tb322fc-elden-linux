@@ -308,3 +308,282 @@ rc=0
 - `--check` 新增的 grab 会在**设备**上写 `/tmp/desk-check.png`，且 `grim` 失败时 `device-ctl grab` 会注入一次 `ydotool mousemove` 叫醒屏（原 `--check` 无此扰动，无持久影响；表 1 候选 #2 已登记同类副作用）。
 - 三个脚本新加调用全部套了 `timeout -k`；`deploy-desktop-shell.sh` 现**自己持锁** ⇒ `--check` 与 `run` 都会等 `LOCK_WAIT`（默认 300 s）而不是硬闯。
 - `reports/device-ctl-20261130.md` 在 `git diff --stat` 里出现，是**并发 worker** 的未提交改动（§8 章节），本工单未触碰、也未 commit。
+
+---
+
+## 附录 D — 候选 #6 / #11 去重执行记录（2026-11-30 本轮，只读 + 宿主侧改动）
+
+范围 = 工单允许改的三件（`scripts/deploy-desktop-shell.sh`、`scripts/wake-screen.sh`、`scripts/device-ctl` 的 `cmd_grab`）+ 本文件追加。**未 commit、未改设备**。
+
+### D.1 候选 #6（`deploy-desktop-shell.sh` §9 的 `ps` 往返）before → after
+
+先说时间差：#6 写作时（表 1 行）§9 `--check` 分支已是**一次往返**——`b7ce39c37`（P1 接入那轮）就把
+`systemctl is-active greetd; ps -eo comm | grep -cE … | paste -sd' ' -` 合成一条了。因此本轮真正能合并的
+只剩 `run` 分支：
+
+```
+改前（run 分支，§9 = 3 次 ssh）：
+  372  "${SSH[@]}" 'systemctl reset-failed greetd … restart greetd; sleep 20; systemctl is-active greetd'
+  373  act=$("${SSH[@]}" 'systemctl is-active greetd')
+  374  n=$("${SSH[@]}" 'ps -eo comm 2>/dev/null | grep -cE "^(phoc|phosh|phosh-osk-st(ub|evi))$"')
+
+改后（run 分支，§9 = 2 次 ssh；373+374 → 一条，写法与 --check 分支逐字同源）：
+  372  （未变）
+  376  "${SSH[@]}" 'systemctl is-active greetd; ps -eo comm … | grep -cE "^(phoc|phosh|phosh-osk-st(ub|evi))$"' | paste -sd' ' - | {
+  377    read -r act n
+  378    [ "$act" = active ] && ok "greetd active" || no "greetd=$act（journalctl -u greetd）"
+  379    [ "${n:-0}" -ge 3 ] && ok "会话进程在（$n）" || no "会话进程数=$n（<3）"
+  380  }
+```
+
+- **文案与阈值一字未改**：`greetd active` / `greetd=$act（journalctl -u greetd）` / `会话进程在（$n）` / `会话进程数=$n（<3）`，阈值仍 `≥3`。
+- **顺带修掉的隐性问题**：原来 `act` 与 `n` 是两次取样，中间有窗口（进程可能在两次之间起落）；合并后 = 同一时刻的**同一份**会话现态。
+- 计数语义不变：远端仍是 `ps -eo comm | grep -cE`（PITFALLS 设备侧口径，不用 `-f`）；`grep -c` 命中 0 时远端 rc=1 也不影响（宿主侧 `paste`/`read` 只看文本）。
+
+### D.2 候选 #11（`wake-screen.sh` vs `cmd_grab` 的唤醒段）—— 判定：设备侧脚本，**不硬改**
+
+**它是设备侧脚本，不是宿主侧脚本**（工单要求「先判断它在哪跑」）：
+
+1. 判据读设备本地 `/sys/class/drm/card0-DSI-1/{dpms,status}`、`/sys/class/backlight/*/bl_power`、`/run/user/1001/.ydotool_socket`；
+2. 用 `setpriv --reuid=1001` + `grim` + `ydotool` 在**设备**上执行（宿主上既无这些 sysfs 也无合成器会话）；
+3. 更硬的证据：它被 `deploy-desktop-shell.sh` §18 当作**设备件 SSOT** —— `EW_SRC=$ROOT/scripts/wake-screen.sh`，
+   `scp` 到设备 `/usr/local/bin/elden-wake`，判据 ④ = 设备件 sha **逐字节等于仓内脚本**（本轮 `--check` 实测：
+   `ok /usr/local/bin/elden-wake 在位可执行且与 scripts/wake-screen.sh 一致`）。`scripts/README.md:126` 同口径。
+
+⇒ 两条硬结论：
+
+- **`wake-screen.sh` 不可能调宿主侧统一入口**：`device-ctl` 是宿主侧 CLI（`lib-ssh.sh` + `lib-device-lock.sh`），
+  设备上只有它的对端，没有 `scripts/`；反过来设备侧唤醒也不需要 SSH（它本身就是 SSH 唤醒的**服务端**，见 `elden-wake.path`）。
+- **改 `wake-screen.sh` 会当场把门变红**：§18 ④ 是 sha 相等判据 ⇒ 仓内一改、设备副本即不等 ⇒ 下一次 `--check` 多一条 MISS，
+  直到重跑 `deploy-desktop-shell.sh`（`run`，写设备）。本轮纪律是「不改设备 + MISS 数不变」，所以**不动该文件**（`git diff scripts/wake-screen.sh` 为空）。
+  这也正是工单第 3 条说的「两份必要」的现实约束，不是偷懒。
+
+因此本轮对 #11 的落地 = **在 `cmd_grab` 里做零语义变更的小重构 + 把漂移写成可查的注释**（不改行为）：
+
+```
+local wake_x1=520 wake_y1=520 wake_x2=480 wake_y2=480 wake_settle=1   # 新：常量有名
+body=$(printf 'R=$1; grim "$R" || { ydotool mousemove -- %d %d; … }' …)  # 生成的远端串与改前逐字节相同
+```
+
+逐字节等价已实测（改前取 `git show HEAD:scripts/device-ctl` 里的字面串，改后取 `printf` 渲染结果）：
+
+```
+OLD=R=$1; grim "$R" || { ydotool mousemove -- 520 520; ydotool mousemove -- 480 480; sleep 1; grim "$R"; }; test -s "$R"
+NEW=R=$1; grim "$R" || { ydotool mousemove -- 520 520; ydotool mousemove -- 480 480; sleep 1; grim "$R"; }; test -s "$R"
+IDENTICAL
+$ scripts/device-ctl --dry-run grab /tmp/dry.png    # 远端命令串（与改前一致）
+[dry-run] ssh -n root@192.168.7.1 'setpriv … bash -c '\''R=$1; grim "$R" || { ydotool mousemove -- 520 520; ydotool mousemove -- 480 480; sleep 1; grim "$R"; }; test -s "$R"'\'' _ /tmp/device-ctl-grab-2677005.png'
+```
+
+**两份实现到底差多少**（写进 `cmd_grab` 注释，下一轮别再靠猜）：
+
+| 维度 | `device-ctl cmd_grab`（宿主侧内联） | `wake-screen.sh do_wake`（设备侧 SSOT） |
+|---|---|---|
+| 触发 | 首次 `grim` 失败（`|| { … }`） | 先 `framebuffer_ok` 预判，失败才注入 |
+| 指针注入 | `520 520` → `480 480`，两次之间**不等待** | `520 520` → `sleep 0.3` → `480 480` |
+| 稳定/重试 | `sleep 1` 后**重抓一次** | 最多 **10 次 × 0.5 s** 循环探测 |
+| 判据 | `test -s`（非空 PNG） | `framebuffer_ok` = grim 成功 **且 > 60 000 B**（粗筛全黑） |
+| 失败返回 | rc=1 + 「屏幕可能已熄」提示 | rc=3（唤醒后仍不出帧 ⇒ 不是 idle 熄屏） |
+
+⇒ 现在**不是**同一套常量：坐标同源，但 sleep/重试/字节门三处不同（上表）。把它们「提到一处」的具体方案（下一轮，需逐条批准）：
+
+1. **给 `wake-screen.sh` 加一个只扫一次的原子口径**（`--sweep`：只做两次 `ydotool mousemove`（含 0.3 s 间隔）+ 打印 `sweep ok`，
+   不 grim、不做字节门、不重试），常量（`520 520` / `480 480` / 间隔 / 重试上限）**只留在它里面**，仍由此文件承载、仍受 §18 sha 门保护。
+2. **`cmd_grab` 改成远端调用它**：`R=$1; grim "$R" || { /usr/local/bin/elden-wake --sweep; sleep 1; grim "$R"; }; test -s "$R"` ——
+   宿主侧不再持有坐标常量，漂移面归零。
+3. **落地代价（必须写进批准单）**：① `wake-screen.sh` 一改 ⇒ §18 ④ sha 门变红，必须同轮跑一次 `deploy-desktop-shell.sh`（`run`，写设备）；
+   ② `grab` 从「只依赖 `ydotool`」变成「依赖设备件 `/usr/local/bin/elden-wake`」⇒ 老根/半装根上 `grab` 会直接失败，
+   故方案 2 要带一条显式降级：`command -v elden-wake >/dev/null || { 内联旧串 + 打一行 stderr 说明降级 }`（降级窗口本身即漂移窗口，须在报告登记）。
+4. **不建议的方案**：直接让 `cmd_grab` 调 `elden-wake`（默认模式）——它的 `framebuffer_ok` 60 KB 字节门 + 10×0.5 s 重试会
+   改变 `grab` 的耗时与成功判据（`grab` 是 P1 已验证路径，改语义等于重新验收），且真熄屏时会多花 ~5 s。本轮据此否决。
+
+### D.3 验证（原始输出）
+
+```
+$ for f in scripts/deploy-desktop-shell.sh scripts/wake-screen.sh scripts/device-ctl; do bash -n "$f"; echo "$f rc=$?"; done
+scripts/deploy-desktop-shell.sh rc=0
+scripts/wake-screen.sh rc=0
+scripts/device-ctl rc=0
+$ sh -n scripts/wake-screen.sh; echo rc=$?
+rc=0
+
+$ bash scripts/deploy-desktop-shell.sh --check 2>&1 | grep -E '== 9\)|greetd|三进程|截图'
+== 5) greetd appliance 配置 ==
+  ok    greetd drop-in 在
+== 9) 会话现态 ==
+  ok    greetd active
+  ok    phoc/phosh/osk 三进程在（3）
+  ok    截图 323938B（/tmp/desk-check.png；字节门只是代理，顶栏仍需人看）
+```
+
+改前 / 改后同一命令的 `--check` 结果对比（`/tmp/check-before.log` vs `/tmp/check-after.log`，只把截图字节数归一化后 `diff`）：
+
+```
+$ diff <(sed 's/[0-9]\+B（/NB（/' /tmp/check-before.log | sed 's#/tmp/desk-check.png#/tmp/X#') \
+       <(sed 's/[0-9]\+B（/NB（/' /tmp/check-after.log  | sed 's#/tmp/desk-check.png#/tmp/X#'); echo rc=$?
+rc=0                               # 除截图字节数外，125 行输出一字不差
+改前：MISS=2  rc=1（A/B mark-successful、RIME 候选后端 —— 与本轮无关的两条存量）
+改后：MISS=2  rc=1（同样两条，文本一字不差）
+```
+
+`run` 分支不跑（写设备：restart greetd / mask unit），改为**只读单测那条合并后的往返**（同一条 ssh 串，设备在线）：
+
+```
+$ "${SSH[@]}" 'systemctl is-active greetd; ps -eo comm 2>/dev/null | grep -cE "^(phoc|phosh|phosh-osk-st(ub|evi))$"' \
+    | paste -sd' ' - | { read -r act n; … }
+parsed: act=[active] n=[3]
+ok greetd active
+ok 会话进程在（3）
+```
+
+`device-ctl` 未受影响：
+
+```
+$ scripts/device-ctl --selftest 2>&1 | tail -1
+== device-ctl selftest 26/26 PASS ==
+```
+
+### D.4 残留 / 风险
+
+1. **`run` 分支的合并只做了等价单测，没有端到端跑**（它会 restart greetd + mask unit ⇒ 写设备，本轮禁止）。杀掉的唯一「只有 run 才走到」的风险是 `set -uo pipefail` 下管道进 `{ }` 的变量可见性 —— 该形态已在 `--check` 分支跑了多轮（本轮也跑到），且 `ok`/`no` 在同一 shell 内累加 `missing`（实测 MISS=2 两边相等即证）。
+2. **`--check` 总耗时波动**（改前 24.5 s / 改后 34.4 s）来自 `device-ctl grab` 的远端取帧 + scp（熄屏时会先唤醒），**与本次 `ps` 合并无关**（改前改后 §9 的 `--check` 分支往返数都是 1）。
+3. **#11 仍是两份实现**（本轮只登记未消重）：坐标同源、策略不同（D.2 表）。消重方案见 D.2 第 1–3 条，落地要连带一次 `deploy-desktop-shell.sh run`（§18 sha 门）。
+4. `wake-screen.sh` **零改动**（`git diff` 为空）⇒ 设备 `/usr/local/bin/elden-wake` 的 sha 门仍绿；本轮未跑它的 `--selftest` 也就不构成遗漏（任务单要求「若改了才跑」）。
+5. **工作区里 `scripts/device-ctl` 还有别的 worker 的改动**（a11y 三子命令 `a11y-dump`/`a11y-act`/`assert-a11y`，`git diff` 的 5 个 hunk 中 4 个不是本轮的）。本轮在该文件里**只动了 `cmd_grab` 一个 hunk**（`git diff -U0 scripts/device-ctl` 里 `@@ -174 +196,11 @@ cmd_grab()`），其余逐字是别人未提交的工作；`--selftest 26/26` 是含这些改动一起跑出来的。
+   同理 `reports/device-ctl-integration-20261130.md` 的追加只到本附录 D 为止（上文的 A/B/C 附录不是本轮产物）。
+
+---
+
+## 附录 D — 工单 O：P2 剩余项落地（2026-11-30，候选 #8/#9/#10/#12）
+
+范围 = 表 1 的 P2 行中**不依赖并发 worker 文件**的四行。改动 = 3 脚本（`scripts/trial.sh`、`scripts/ime-candidates-check.sh`、`scripts/autotest-cycle.sh`）+ 1 脚本文字（`scripts/ime-single-stack.sh`）+ 本节。**未 commit、未 stage、未刷写设备**；`scripts/device-ctl` 与 `scripts/deploy-desktop-shell.sh` **一字未动**（其他 worker 在改，`git status` 里它们的 ` M` 是别人未提交的改动）。
+
+### D.1 逐处 before → after
+
+| # | 文件（改前 → 改后） | before | after |
+|---|---|---|---|
+| 8 | `scripts/trial.sh` `gate)` 分支（`:176` 后新增 4 行注释 + 1 行取锁） | `gate` 子命令**不取锁**，直接 `S 'echo up'` + `S 'python3 …/slot-attr.py show'`（`device_gate` @82/92）；只有 `run` 在 `:242` 取锁 | `. "$ROOT/scripts/lib-device-lock.sh"; device_lock_acquire`（库内先查 `DEVICE_LOCK_HELD` ⇒ 与 `run` 嵌套不自锁）。**判据与退码映射一字未改**：仍 0=OK / 3=WARN / 1=FAIL，**没有**换成 device-ctl 的 0/1/2/3。取锁失败落 `[lock] device busy` + rc=1（= FAIL 侧，与「不能读槽属性就不算绿」一致） |
+| 9 | `scripts/ime-candidates-check.sh:83` → `:86-96` | `out=$(timeout 60 ssh -o BatchMode=yes -o ConnectTimeout=8 "$HOST" "$remote" 2>&1)` | `fetch_remote()`：未显式覆盖 HOST（`HOST_SET` 空）或 `HOST = TAB` → `S_TIMEOUT=60 "$ROOT/scripts/device-ctl" ssh "$remote"`（获设备锁 + `timeout -k` + `out/device-ctl/<ts>/cmd.log` 留证）；**HOST 被 env/`-H` 显式覆盖且 ≠ TAB → 保留原裸 ssh**（device-ctl 只认 `TAB`，换过去会静默查错目标；注释已写明原因）。`S_TIMEOUT=60` 保住原来的 60 s 单次预算（device-ctl 默认 10 s，直接换会把体检判成超时）。远端脚本正文、所有 PASS/FAIL/WARN/DEFER 判据与阈值**一字未动** |
+| 10 | `scripts/autotest-cycle.sh:67` | `linux_up() { [ "$(dev_run 'echo up' 12 2>/dev/null)" = up ]; }`（每 3 s 一次单发 ssh） | `linux_up() { timeout -k 5 90 "$ROOT/scripts/device-ctl" wait-ssh 12 >/dev/null 2>&1; }`（单次探针预算仍 12 s）。外层 `while waited < BOOT_TMO` / `sleep 3` / `state()` / `probe_builtin` / 「回落 BL vs 无通道」判读**一字未改**。`:101` 已 `device_lock_acquire` 且 export ⇒ 子进程 device-ctl 不自锁；`--state`（早于取锁）由 device-ctl 自己取 |
+| 12 | `scripts/ime-single-stack.sh:252` | `echo "人工判据（唯一无法自动判的一条）：解锁桌面 → 点任意输入框 → 键盘应弹出；打 nihao 应出候选。"` | 拆成「机器旁证 + 人看判据」两行：`scripts/device-ctl unlock && scripts/device-ctl assert-window 'osk|OSK'`，紧跟一行 ★「这只证 osk toplevel 在、**不**证键盘真弹出/按键进入应用——输入框不收键/候选窗不出它照样 PASS」；人看部分原句保留。**判据强度不变**（`ok/no/fail` 计数、`FAIL=0` 出口条件、C1–C9 全部原样） |
+
+每处都加了指向本报告候选号的注释（`#8`/`#9`/`#10`/`#12` 见对应 diff 注释行）。
+
+### D.2 实测（原始输出，2026-11-30，设备在线 = `7.3.6-debug-vk189-suspend`，本机宿主侧）
+
+a) 语法（四脚本）
+
+```
+$ for f in scripts/trial.sh scripts/ime-candidates-check.sh scripts/autotest-cycle.sh scripts/ime-single-stack.sh; do bash -n "$f" && echo "OK $f"; done; echo rc=$?
+OK scripts/trial.sh
+OK scripts/ime-candidates-check.sh
+OK scripts/autotest-cycle.sh
+OK scripts/ime-single-stack.sh
+rc=0
+```
+
+b) `trial.sh selftest`（离线，不碰设备）
+
+```
+$ bash scripts/trial.sh selftest; echo rc=$?
+selftest OK json: selftest vk64
+selftest OK index: 2 行
+selftest PASS
+rc=0
+```
+
+c) `autotest-cycle.sh`（无 `--dry-run` 子命令 ⇒ 用 `--help` + 真跑只读的 `--state` 覆盖 `linux_up()`）
+
+```
+$ bash scripts/autotest-cycle.sh --help >/dev/null; echo rc=$?
+rc=0
+
+$ bash scripts/autotest-cycle.sh --state; echo rc=$?
+state=linux
+7.3.6-debug-vk189-suspend-ga6726a2def8f
+#4 SMP PREEMPT Sun Nov 29 19:50:30 CST 2026
+up 20 hours, 53 minutes
+rc=0
+```
+
+（`--state` 走的就是新 `linux_up()`；对应留证 = `out/device-ctl/<ts>/cmd.log` 里 `== device-ctl wait-ssh 12 ==` + `ssh -n root@192.168.7.1 :: echo up`。）
+
+d) `ime-candidates-check.sh --help` + 真跑 + **与 HEAD 版输出逐行等价**
+
+```
+$ bash scripts/ime-candidates-check.sh --help; echo rc=$?
+# ime-candidates-check.sh — 中文候选窗「可出候选」判据的只读体检（2026-11-15 立）
+#
+# 用途：一条命令现查「这一版设备到底满不满足出候选词的三件套」。
+#      判据来源 = PITFALLS #618（GTK_IM_MODULE 遮蔽）/ #619（新 IC 取 Items/0 + 必须 CurrentUI=kimpanel）
+#                / #653（focusd State==0 闸门）/ #660（fcitx5 两条启动路径 / profile 写回）
+#      台账 = TASKS/sessions/2026-11-15-IME候选回归台账.md
+#
+# 只读：不发 D-Bus 请求、不启停 unit、不写 profile、不碰 /sys。
+#       （注意：任何 `fcitx5-remote` 调用都可能 D-Bus 拉起 fcitx5 —— 本脚本一律不调它，见 #660）
+#       （同样禁 `busctl --user status <name>`：对 org.kde.impanel 这类名会触发 D-Bus 激活，
+#         而 .service 里 Exec 没带 --disable waylandim → 拉起第二个实例（2026-11-15 实测发生）。
+#         查 owner 一律用 `busctl --user list`（走 ListNames，不激活）。）
+#
+# 用法：scripts/ime-candidates-check.sh [-H ssh目标] [-q]
+#   默认 HOST=elden-root；-q 只打汇总行。exit 0 = 全部 PASS，1 = 有 FAIL。
+#   取远端体检输出默认走 scripts/device-ctl ssh（设备锁 + timeout -k + out/device-ctl/<ts>/cmd.log）；
+#   -H 或 env HOST 覆盖成其它目标（≠ TAB）时走原裸 ssh。
+rc=0
+
+$ bash scripts/ime-candidates-check.sh -q; echo rc=$?
+WARN  systemd unit ExecStart 取不到               -
+WARN  org.kde.impanel 无 owner（kimpanel 未注册） (busctl list 无此名)
+WARN  systemd unit fcitx5 非 active                 inactive（进程在跑即可，但两条启动路径不一致）
+---
+汇总: PASS=4 FAIL=0 DEFER=5  （策略 OSK_FIRST=1；判据正文 = PITFALLS #618/#619/#653/#660）
+      DEFER = 2026-11-21 用户裁决「先要键盘能弹、中文组词延后」下暂不判的项；要旧口径用 OSK_FIRST=0 重跑
+rc=0
+
+$ git show HEAD:scripts/ime-candidates-check.sh > /tmp/ime-head.sh
+$ bash /tmp/ime-head.sh -q > /tmp/ime-head.out 2>&1; echo head_rc=$?
+head_rc=0
+$ bash scripts/ime-candidates-check.sh -q > /tmp/ime-new.out 2>&1; diff /tmp/ime-head.out /tmp/ime-new.out && echo "DIFF=空（输出等价）"
+DIFF=空（输出等价）
+```
+
+（新路径的留证：`out/device-ctl/20261130-165337/cmd.log`，102 行 = 整段远端体检脚本原文。）
+
+e) `trial.sh gate`：退码映射不变 + 真拿到锁
+
+```
+$ bash scripts/trial.sh gate; echo rc=$?
+[trial] GATE=WARN 读不到 boot_b 槽属性（slot-attr.py 缺失？）line=''
+rc=3                       # WARN 仍是 3；HEAD 版同一条 rc=3（下面 f 项）
+
+$ L=/tmp/elden-device-root_192_168_7_1.lock; ( flock -x 9; sleep 8 ) 9>>"$L" & sleep 1; LOCK_WAIT=2 bash scripts/trial.sh gate; echo rc=$?
+[lock] device busy — another agent holds it
+rc=1                       # 别人持锁 ⇒ 拒跑（FAIL 侧），不再硬闯读槽属性
+
+$ DEVICE_LOCK_HELD=1 bash scripts/trial.sh gate >/dev/null; echo rc=$?
+rc=3                       # 已持锁（run/autotest 嵌套）⇒ 库自己跳过，不自锁死
+```
+
+f) HEAD 对照（证明 gate 行为差异只有「加锁」，判据/退码没漂）
+
+```
+$ git show HEAD:scripts/trial.sh > /tmp/trial-head.sh
+$ bash /tmp/trial-head.sh gate; echo rc=$?
+[trial] GATE=WARN 读不到 boot_b 槽属性（slot-attr.py 缺失？）line=''
+rc=3
+```
+
+### D.3 仍然是人工的部分（本轮**未**机器化，判据强度未升）
+
+1. **`assert-window 'osk|OSK'` 之外的输入链**（候选 #12）：键盘真弹出、按键进入应用、候选窗出词——三件都仍是人看。机器那行只证 wlrctl toplevel 存在；PITFALLS #755/#760/#799 已证注入触摸到不了宿主 OSK 层/列表行不激活，**禁止**把它写成「输入可用」。
+2. **解锁**：`device-ctl unlock` 只解「无密码锁屏」（注入 Space）；PIN/人脸仍必须人（T79 裁决）。
+3. **`trial.sh gate --fix` 仍写设备槽属性**：加锁只解决并发写撞车，不改变「该不该 fix」的人判断；`GATE=WARN/FAIL` 的处置（救援、换槽）仍由人做。
+4. **槽属性读不到的根因仍要人修**（见 D.4 第 1 条）。
+5. **`ime-candidates-check.sh` 的 -H 自定义目标路径**：裸 ssh，无设备锁——刻意保留（device-ctl 只认 TAB），修它需要 device-ctl 支持 `--target`，不在本工单范围。
+
+### D.4 残留风险 / 本轮顺手发现
+
+1. **设备侧 `slot-attr.py` 现在是坏的**（`python3 /usr/local/sbin/slot-attr.py show` → `Traceback … main()`，pre-existing，**与本轮改动无关**）⇒ `trial.sh gate` 恒 `GATE=WARN`（rc=3）。HEAD 版与改后版同一条输出，已用 f) 项对照确认是存量问题；修它属另一件事。
+2. `ime-candidates-check.sh` 的 `-q` 真跑时 `PASS=4 FAIL=0 DEFER=5` 与 HEAD 完全一致，但**新路径会等设备锁**：另一 agent 持锁时最长等 `LOCK_WAIT`（默认 300 s）而不是 60 s 硬超时 ⇒ 「FAIL 不可达」文案已改成同时提示「设备锁等待超时」并指向 cmd.log。
+3. `autotest-cycle.sh` 的 `linux_up()` 现在单次最坏 ~20 s（wait-ssh 12 s 内每 2 s 一探，每次 rrun 上限 8 s）+ 外层 `timeout -k 5 90`；外层轮询粒度仍是 3 s，`BOOT_TMO` 语义不变但**总耗时上限略松**（与原来「每次 ssh ConnectTimeout=5 一次」相比逐步探得更密）。
+4. 每个 `linux_up()` 都建一个 `out/device-ctl/<ts>/` 日志目录（`--state`、每轮轮询各一次）⇒ `out/` 会多出小目录（已 gitignore，`.gitignore:48 /out/*`）。

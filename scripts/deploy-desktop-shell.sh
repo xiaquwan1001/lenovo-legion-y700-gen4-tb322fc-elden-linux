@@ -370,10 +370,14 @@ if [ "$MODE" = check ]; then
 	fi
 else
 	"${SSH[@]}" 'systemctl reset-failed greetd 2>/dev/null; systemctl enable greetd >/dev/null 2>&1; systemctl restart greetd; sleep 20; systemctl is-active greetd'
-	act=$("${SSH[@]}" 'systemctl is-active greetd')
-	n=$("${SSH[@]}" 'ps -eo comm 2>/dev/null | grep -cE "^(phoc|phosh|phosh-osk-st(ub|evi))$"')
-	[ "$act" = active ] && ok "greetd active" || no "greetd=$act（journalctl -u greetd）"
-	[ "${n:-0}" -ge 3 ] && ok "会话进程在（$n）" || no "会话进程数=$n（<3）"
+	# 2026-11-30：greetd 状态与三进程计数合成**一次往返**（写法同 --check 分支：远端先打 is-active
+	# 再打计数，宿主侧 `paste -sd' '` 并成一行再 read）。原来是两条 ssh ⇒ 同一份「会话现态」两次取样的
+	# 时间窗还不一致（进程可能在两次之间起落）。
+	"${SSH[@]}" 'systemctl is-active greetd; ps -eo comm 2>/dev/null | grep -cE "^(phoc|phosh|phosh-osk-st(ub|evi))$"' | paste -sd' ' - | {
+		read -r act n
+		[ "$act" = active ] && ok "greetd active" || no "greetd=$act（journalctl -u greetd）"
+		[ "${n:-0}" -ge 3 ] && ok "会话进程在（$n）" || no "会话进程数=$n（<3）"
+	}
 	# 截图通道走 device-ctl grab（内部已含「grim 失败 → ydotool mousemove 唤醒 → 重抓」+ timeout -k
 	# + cmd.log）；判据仍是本地字节门 >20 KB，不变。字节门是代理量，非黑底转圈仍需人看。
 	if timeout -k 5 120 "$ROOT/scripts/device-ctl" grab /tmp/desk-deploy.png; then

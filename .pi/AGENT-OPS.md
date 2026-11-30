@@ -72,6 +72,10 @@
 - **先查本地既有结论**：引导链（BL/AVB/降级/GPT/EDL）及反复出现的问题，先 `grep` 技能 `references/` + `archive/topics/` + `PITFALLS`；命中则本轮只做「确认或推翻」，差量重推（`PITFALLS` #87）。
 - **判据在设备侧**：主机侧构建/编译/能进 BDS 一律只算「未上机验证」；**无设备证据不得写「已修复/已解决」**（`PITFALLS` §0 纪律 4）。间歇性故障**单次样本无效**（须同口径量化 + 单变量 + 长时窗）。
 - **上机结论必须落 record**：一次设备实验 = `scripts/trial.sh` 一条机器可读记录（`reports/trials/`）；**无 record 不得写 verdict**；`--reset` 类型必填（`por`/`cold`/`warm`），复位敏感问题（如 Q28）禁暖复位样本。构建产物身份由打包前硬门 `scripts/assert-kernel-sane.sh` + `check-doctor §5e` 保证。
+- **设备验证统一入口 = `scripts/device-ctl`**（`wait-ssh / grab / windows / assert-window / assert-color / ps / tap / swipe / arc / key / type / unlock / a11y-dump / a11y-act`）：
+  取锁（`lib-device-lock.sh`）+ `timeout -k` + `out/device-ctl/<ts>/cmd.log` 一体，`--dry-run`/`--selftest` 离线可验。
+  新脚本不得再手写裸 ssh 轮询、grim 失败唤醒逻辑（唯一实现 = `cmd_grab`）或坐标盲点：能用 `assert-window`/`assert-color`/`a11y-*` 断言的就不用「人看」。
+  **语义不得降级**：`grab` 成功 ≠ 桌面正常；`assert-window` 只证 toplevel 存在 ≠ 输入链通（`TASKS/next/T80.md`、`PITFALLS #799`）。
 - **报告必须被引用**：新落盘的 `reports/*.md` **不得成为孤儿** —— 至少从对应角度的 `README.md`
   （如 `TASKS/README.md` §5 的 Q 行）或 `PITFALLS` 条目链过去；否则结论会随文件沉底
   （2026-10-15 实例：`reports/q24-causal-audit-20261015.md` 既未入 git 也无人引用）。

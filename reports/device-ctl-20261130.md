@@ -396,3 +396,227 @@ bash scripts/device-ctl assert-window 'nosuch-app-id'; echo rc=$?   # 期望 rc=
 bash scripts/device-ctl unlock; echo rc=$?                     # 未锁屏 → "already unlocked"、rc=0
 bash scripts/device-ctl grab /tmp/ref.png && bash scripts/device-ctl assert-color 1500 900 34 34 38 8
 ```
+
+## 9. 工单 K：a11y（AT-SPI）三子命令接入
+
+- 日期：2026-11-30
+- 只动了：`scripts/device-ctl`（新增 a11y 段 + usage/退出码/环境变量 + `--selftest` 22 条）、
+  `scripts/device-ctl-selftest.sh`（只改文件头注释与 `-h` 的 sed 行范围）、本报告（末尾追加）。
+- 未 git commit；未跑 `a11y-act … --yes`（下文「未实测」第 1 条）。
+
+### 9.1 目的与接入点
+
+`scripts/atspi-probe.sh` 已能按名字读设备 AT-SPI 树并按名字点动作（默认 dry-run，`--apply` 过白名单）。
+本轮把它接进统一入口，好处只有一个：**同一个设备锁、同一套 rc 口径、同一份 `--selftest`**——
+验收脚本不必再记两条命令的路径与语义。
+
+三子命令都经 `probe_call()` 走 `scripts/atspi-probe.sh`，实现只有一份（沿用「不造第二个轮子」约定）。
+
+### 9.2 子命令表
+
+| 子命令 | 语义 | 设备侧动作 | 退出码 |
+|---|---|---|---|
+| `a11y-dump [--grep NAME] [--actions-only] [--app APP]` | 读 a11y 树（`depth\|app\|role\|name\|actions\|extents` 每行一节点） | 只读 | probe 原样：0/2/5（+ 无匹配时 list 仍 0，靠空输出判） |
+| `a11y-act <NAME> [--app APP] [--yes]` | 按名字对**第一个**匹配节点发 `DoAction(0)` | 无 `--yes`：**不点**，只读一次树并打印将点击的节点；有 `--yes`：可能真点 | 无 `--yes` ⇒ **3**；有 `--yes` ⇒ probe 原样（3 白名单拒 / 4 无匹配 / 5 bus 不通 / 6 无动作） |
+| `assert-a11y <NAME> [--app APP]` | 用 `a11y-dump --grep NAME` 的输出做存在性断言 | 只读 | 命中 0 / 未命中 1 / probe 报错原样（4/5/6） |
+
+参数翻译是显式的（不 `eval`、不拼字符串）：
+
+| 子命令参数 | 下发给 probe 的 argv |
+|---|---|
+| `a11y-dump --grep X --actions-only --app A` | `--list --grep X --actions-only --app A` |
+| `a11y-act X`（无 `--yes`） | `--name X`（probe 自己就是 dry-run，**不带 `--apply`**） |
+| `a11y-act X --yes` | `--name X --apply` |
+| `assert-a11y X --app A` | 内部调 `a11y-dump --grep X --app A` ⇒ `--list --grep X --app A` |
+
+### 9.3 安全闸（三道，全部有离线用例）
+
+| 闸 | 在哪 | 表现 | 证据 |
+|---|---|---|---|
+| ① 外层确认门 | `device-ctl`（`YES != 1`） | 只跑 probe 的 dry-run（**不传 `--apply`**），打印将点击的节点 + 重跑命令，`rc=3`（与 `boot-bootloader` 同约定） | `a11y-act-no-yes-rc3` / `a11y-act-no-yes-no-apply`（argv 断言里**不得**出现 `--apply`） |
+| ② probe 内白名单 | `scripts/atspi-probe.py` `whitelist_verdict()` | 只放 `app=phosh` 的「点击/click/press」动作；名字或动作名含 `关闭/close/退出/quit` 一律拒；`--apply` 时拒 ⇒ `rc=3` **原样透传** | `a11y-act-yes-rc3-passthrough`；实机：`a11y-act 关闭` 打印 `whitelist: REFUSED — '关闭' names a window-closing/quitting verb` |
+| ③ 无动作节点 | `atspi-probe.py` `cmd_action()` | 匹配到但 `GetActions()` 为空 ⇒ `rc=6`（GTK4 行，#799） | 实机：`a11y-act 多任务` 的 probe 行 `rc=6` |
+
+另外两道实现级别的约束：
+
+- **不重复持锁**：`scripts/atspi-probe.sh` 自己经 `scripts/device-lock.sh` 取锁；a11y 子命令**不**调
+  `need_device()`（同一 flock 由子进程等会自锁到 `LOCK_WAIT` 超时）。日志目录与 `cmd.log` 由
+  `a11y_log_init()` 建，只写日志不取锁。
+- **`--dry-run` 不碰设备**：三个子命令的 dry-run 分支都在 `probe_call()` 之前返回，`--selftest` 用
+  「桩一次都没被调用」+「临时 `DEVICE_CTL_OUT` 未被创建」两条断言把这件事钉住。
+
+### 9.4 验收 1：`--selftest`（48/48，必须 rc=0）
+
+```
+$ bash scripts/device-ctl --selftest; echo rc=$?
+...
+[selftest] dry-run-a11y-dump PASS (rc=0)
+[selftest] dry-run-a11y-act-needs-yes PASS (rc=3)
+[selftest] dry-run-assert-a11y PASS (rc=0)
+[selftest] a11y-dry-run-no-call PASS (rc=0)
+[selftest] a11y-dry-run-no-probe-call PASS
+[selftest] a11y-dump-stub PASS (rc=0)
+[selftest] a11y-dump-argv-passthrough PASS (argv='--list --grep 设置 --actions-only')
+[selftest] a11y-dump-rc-passthrough PASS (rc=5)
+[selftest] a11y-act-no-yes-rc3 PASS (rc=3)
+[selftest] a11y-act-no-yes-no-apply PASS (argv='--name 设置')
+[selftest] a11y-act-yes PASS (rc=0)
+[selftest] a11y-act-yes-passes-apply PASS (argv='--name 设置 --apply')
+[selftest] a11y-act-yes-rc3-passthrough PASS (rc=3)
+[selftest] a11y-act-yes-refused-argv PASS (argv='--name 关闭 --apply')
+[selftest] a11y-act-app PASS (rc=0)
+[selftest] a11y-act-app-passed PASS (argv='--name 设置 --app phosh --apply')
+[selftest] assert-a11y-hit PASS (rc=0)
+[selftest] assert-a11y-miss PASS (rc=1)
+[selftest] assert-a11y-probe-error PASS (rc=5)
+[selftest] a11y-act-argc PASS (rc=2)
+[selftest] assert-a11y-argc PASS (rc=2)
+[selftest] a11y-dump-bad-opt PASS (rc=2)
+== device-ctl selftest 48/48 PASS ==
+rc=0
+$ bash scripts/device-ctl-selftest.sh; echo rc=$?
+== device-ctl selftest 48/48 PASS ==
+rc=0
+```
+
+基线 26 条 + 本轮 22 条 = 48（要求 ≥34）。全部离线：`scripts/atspi-probe.sh` 换成 `$tmproot/bin/atspi-probe.sh`
+桩（把收到的 argv 落盘，于是能断言 `--apply` 到底传没传），`ssh` 用既有桩，`DEVICE_LOCK`/`DEVICE_CTL_OUT` 指到 `mktemp -d`。
+
+### 9.5 验收 2：`--dry-run a11y-act 关闭`
+
+```
+$ bash scripts/device-ctl --dry-run a11y-act 关闭; echo rc=$?
+[dry-run] /home/xuqianhui/y700-elden/scripts/atspi-probe.sh --name 关闭   # 将点击的节点：去掉 --dry-run 才真读一次树（仍不点击）
+device-ctl: a11y-act 会真的向设备发 AT-SPI DoAction(0)（点一下屏上的控件）。
+  将执行：/home/xuqianhui/y700-elden/scripts/atspi-probe.sh --name 关闭 --apply
+  闸门：probe 内白名单只放 app=phosh 的点击类动作（关闭/close/退出/quit 一律拒，rc=3）
+  确认后重跑：/home/xuqianhui/y700-elden/scripts/device-ctl --yes a11y-act 关闭
+rc=3
+```
+
+### 9.6 验收 3：实机只读（未跑任何 `--yes`）
+
+树规模与工单背景一致（816 节点 / 211 个带动作；随后设备自己换了前台，第二次快照 759 / 193 —— **a11y 树是动态的**）：
+
+```
+$ bash scripts/device-ctl a11y-dump --actions-only | head -5
+4|phosh|button|关闭|点击|-2147483648,-2147483648,26,26
+8|phosh|button|管理隐藏的应用|点击|-2147483648,-2147483648,1,1
+8|phosh|button|添加到收藏夹(F)|点击|-2147483648,-2147483648,1,1
+8|phosh|button|卸载|点击|-2147483648,-2147483648,1,1
+8|phosh|button|隐藏应用程序|点击|-2147483648,-2147483648,1,1
+[atspi-probe] out=out/atspi-probe/20261130-170314 rc=0
+
+$ bash scripts/device-ctl assert-a11y 设置; echo rc=$?
+[atspi-probe] out=out/atspi-probe/20261130-170303 rc=0
+1|gnome-control-center|window|设置|window.close,window.minimize,win.show-help-overlay,window.toggle-maximized,default.activate|0,0,1013,587
+7|gnome-control-center|group|设置|-|0,0,253,587
+rc=0
+
+$ bash scripts/device-ctl assert-a11y 不存在的控件; echo rc=$?
+[atspi-probe] out=out/atspi-probe/20261130-170205 rc=0
+device-ctl: 断言失败：a11y 树里无名字含 '不存在的控件' 的节点（probe 空输出）
+rc=1
+```
+
+白名单与「无动作」两条拒绝路径的实机形态（都是**只读**：这两次都没有 `--apply`）：
+
+```
+$ bash scripts/device-ctl a11y-act 关闭          # 屏幕上真有一个 phosh「关闭」按钮
+node: app=phosh role=button name=关闭 bus=:1.145 path=/org/a11y/atspi/accessible/18 extents=-2147483648,-2147483648,26,26
+actions: 点击
+chosen: 点击 (index 0)
+whitelist: REFUSED — '关闭' names a window-closing/quitting verb ('关闭')
+dry-run: nothing sent (add --apply to fire DoAction 0)
+[atspi-probe] out=out/atspi-probe/20261130-170137 rc=0
+device-ctl: 上面 node:/actions:/chosen: 三行就是要点击的节点（未发 DoAction）
+...（确认门文案）...
+rc=3
+
+$ bash scripts/device-ctl a11y-act 多任务            # GTK4 列表行（group，GetActions=[]）
+[atspi-probe] out=out/atspi-probe/20261130-170314 rc=6
+node: app=gnome-control-center role=group name=多任务 ... extents=0,0,760,587
+atspi-probe: node exposes no AT-SPI actions (GTK4 row: PITFALLS #799)
+rc=3        # 外层仍是「未确认」，probe 的 6 在 stderr 那行里可见
+
+$ bash scripts/device-ctl a11y-dump --app gnome-control --grep 多任务
+7|gnome-control-center|group|多任务|-|0,0,760,587      # 注意第 5 列 = '-'（无动作）
+```
+
+### 9.7 a11y-act 能做什么 / 不能做什么
+
+**能**（闸门允许的唯一形态）：`app=phosh` 且选中动作名含「点击/click/press」、节点名与动作名都不含
+`关闭/close/退出/quit`。实测这些是真能点的：phosh 的「解锁」按钮（锁屏页）、应用图标/网格项、通知与
+菜单里的操作项、快速设置里的开关（凡是 phosh 用 GTK3/St 画的、带 `点击` 动作的控件）。
+
+**不能**（都是实现事实，不是配置问题）：
+
+1. **GTK4 应用的列表行**（`gnome-control-center`、`gnome-text-editor` 等）：行控件 `Action.GetActions()`
+   返回 `[]`，probe `rc=6`。这就是 PITFALLS #799 的同一个根因——触摸注入也点不动它们。实测
+   `7|gnome-control-center|group|多任务|-|…` 与 `7|…|group|设置|-|…`（第 5 列 `-`）。
+   要操作这类界面，只能走到更外层的可动作控件（例如窗口级 `window.close` 这种，但见第 2 条），
+   或改用「键盘导航 + 回车」（`device-ctl key tab` / `key enter`）那条注入路线。
+2. **非 phosh 应用**：`a11y-act 设置` 命中的是 `gnome-control-center` 的窗口节点，它**第一个**动作是
+   `window.close` —— 白名单按 app 拒掉（`app='gnome-control-center' is not 'phosh'`）。
+   这条是刻意的：`DoAction(0)` 只发「第 0 个动作」，而 GTK 窗口的第 0 个动作常常是 `window.close`，
+   放任它就是「一条命令关窗口」。
+3. **嵌套控件/深层行**：probe 默认 `--max-depth 8`；更深的节点看不到（probe 支持 `--max-depth`，但
+   `device-ctl` 这一层没透传该参数——需要时直接调 `scripts/atspi-probe.sh`）。
+4. **多匹配只点第一个**：`a11y-act` 语义 = 「第一个名字含 NAME 的可动作节点」。软键盘/多个同名按钮时会
+   点错对象；要指定请用更长的 `NAME`（子串匹配，大小写不敏感）或加 `--app`。
+5. **不是坐标点击**：`DoAction` 走的是应用自己的动作处理，不产生触摸事件；如果某个控件只认触摸
+   （无 AT-SPI 动作），这里点不动，仍要回到 `device-ctl tap X Y`。
+6. **看不到容器内**（droidloom/Waydroid 的安卓窗口）：AT-SPI 树里没有它们的节点（同 `assert-window`
+   的边界，#755 同源）。
+
+### 9.8 未实测 / 已知限制（本节新增）
+
+1. **没有跑过 `a11y-act … --yes`**（工单 K 明确禁止）：因此「`DoAction(0)` 真的让 UI 前进一格」这一步
+   在**本轮没有端到端实测**。已有的背书：probe 单独使用时曾实测成功（工单 K 背景：816 节点/211 带动作
+   + 按名字点动作）；本轮证明了 argv 里确实带 `--apply`、白名单拒绝时 rc 原样 3。
+   下一轮要做这件事，最省事的靶子是**锁屏页的「解锁」按钮**（点了最多就是把屏解开，可逆、无需重登）。
+2. **`scripts/atspi-probe.sh` 有一个既有的重定向 bug（不在本工单可改范围，未修）**：
+   最后一行 `cat "$OUTDIR/stderr.txt" 2>/dev/null >&2` 的重定向顺序写反了（fd2 先指 `/dev/null`，
+   再把 fd1 dup 到 fd2 ⇒ 设备侧 stderr 全进 `/dev/null`）。后果 = probe 的**一切设备侧报错文案**（白名单
+   拒因、无匹配、GTK4 无动作）都不显示，只剩一个 rc。
+   `device-ctl` 这一层已兜住：`probe_call()` 从 probe 自己打印的 `[atspi-probe] out=<dir> rc=<rc>` 里取回
+   目录，把 `<dir>/stderr.txt` 补到 stderr（只补不改 rc；用 `grep -qF -f` 防止上游修好后重复两遍）。
+   证据（修 bug 前这两行是不出现的）：
+   ```
+   $ bash scripts/device-ctl a11y-act 没有这个控件
+   [atspi-probe] out=out/atspi-probe/20261130-170110 rc=4
+   atspi-probe: no accessible named like '没有这个控件' (app=None) within depth 8
+   ...
+   ```
+   **建议**：另开一条小工单把 `atspi-probe.sh` 那行改成 `cat "$OUTDIR/stderr.txt" >&2`（一行），
+   然后删掉 `probe_call()` 里的兜底（有 `grep -qF -f` 守卫，不删也不会重复输出）。
+3. **`assert-a11y` 单发可能假阴**：实测有一次 `assert-a11y 设置` 在窗口重映射的瞬间拿到空输出 ⇒ `rc=1`，
+   几秒后同一命令 `rc=0`。单发断言天然有竞态；要稳就重试（本轮未加 `--retry`，按「不加投机脚手架」的
+   约定留给真正需要的工单）。
+4. **`assert-a11y` 命中会打印所有匹配行**：phosh 会把同一个菜单项重复注册在多个 app 子树里，实测
+   `assert-a11y 添加到收藏夹` 一次打印 35 行完全相同的内容（tree 里确实有 35 个同名节点）。
+   这是「原样输出」的代价；只想要 rc 就 `>/dev/null`，想看要点 `| head`。
+5. **`a11y-dump` 的 `--grep` 无命中仍 rc=0**（probe 的 list 语义）：所以 `assert-a11y` 不能只看 rc，
+   必须看「输出非空」——本轮就是按这个判的（与 `assert-window` 的「0 个 toplevel 不能证明窗口在」同源）。
+6. **`--max-depth`/`--json`/`--bus` 未透传**：`device-ctl` 这层只收敛了日常三件（读/点/断言）。
+   需要 JSON 或深度调参时直接 `scripts/atspi-probe.sh`（`probe_call` 的注释里写了它的完整 rc 口径）。
+7. **`ATSPI_TIMEOUT`（外层 300 s）与 probe 内部时限的关系**：probe 自己 `LOCAL_TIMEOUT=120 +
+  LOCK_WAIT=120`，最坏情况会顶到 240 s；外层给到 300 s 是为了不抢在 probe 自己报超时之前砍它。
+   如果设备忙到超过 300 s，`timeout` 杀掉后 rc=124，`device-ctl` 原样返回。
+
+### 9.9 本节复核命令清单
+
+```
+bash scripts/device-ctl --selftest; echo rc=$?                 # 期望 48/48 PASS、rc=0
+bash scripts/device-ctl-selftest.sh; echo rc=$?                # 同上（入口脚本）
+bash scripts/device-ctl --dry-run a11y-dump --grep 设置        # 只打印，不连设备
+bash scripts/device-ctl --dry-run a11y-act 关闭; echo rc=$?    # 期望 rc=3（确认门）
+bash scripts/device-ctl --dry-run assert-a11y 设置             # 只打印
+bash scripts/device-ctl a11y-dump --actions-only | head -5      # 实机：带动作的节点
+bash scripts/device-ctl assert-a11y 设置; echo rc=$?            # 实机：命中 0（窗口在时）
+bash scripts/device-ctl assert-a11y 设置 --app gnome-control   # 实机：--app 子串过滤（命中同样 rc=0）
+bash scripts/device-ctl assert-a11y 不存在的控件; echo rc=$?    # 实机：未命中 1
+bash scripts/device-ctl a11y-act 关闭                           # 实机：白名单 REFUSED（不发 DoAction，rc=3）
+bash scripts/device-ctl a11y-act 多任务                         # 实机：GTK4 行，probe rc=6（stderr 那行可见）
+# 不要跑：bash scripts/device-ctl --yes a11y-act <NAME>        # 会真的点
+```

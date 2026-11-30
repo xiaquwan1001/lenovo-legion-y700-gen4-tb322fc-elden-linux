@@ -7,6 +7,8 @@
 #   * boot-bootloader 无 --yes ⇒ rc=3
 #   * --dry-run 不创建日志目录（不碰设备）
 #   * 断言类（window/color/lock）的命中、未命中、用法错、容差边界（离线：ssh 换成本地桩）
+#   * a11y 三子命令（dump/act/assert）的 rc 与 argv 透传：无 --yes 退 3、--yes 才传 --apply、
+#     probe 的 3/4/5/6 原样透传、--dry-run 不调用 probe（离线：atspi-probe.sh 换成 $tmproot/bin 的桩）
 #
 # 用法：bash scripts/device-ctl-selftest.sh [-v]
 set -u
@@ -15,7 +17,7 @@ VERBOSE=0
 case "${1:-}" in
 '') : ;;
 -v|--verbose) VERBOSE=1 ;;
--h|--help) sed -n '2,9p' "$0"; exit 0 ;;
+-h|--help) sed -n '2,13p' "$0"; exit 0 ;;
 *) echo "device-ctl-selftest.sh: 未知参数 $1" >&2; exit 2 ;;
 esac
 

@@ -64,7 +64,11 @@ dev_run() { timeout -k 5 "${2:-60}" "${SSH_OPTS[@]}" "$1"; }
 
 # ---- 状态判定（先判后动，不猜）----
 fb_sn() { local d; d=$(timeout -k 2 8 "$FB" devices 2>/dev/null) || true; case "$d" in *"$SER"*) return 0 ;; *) return 1 ;; esac; }
-linux_up() { [ "$(dev_run 'echo up' 12 2>/dev/null)" = up ]; }
+# 判据 = ssh 能 echo up；单次探针预算 12 s 原样。改走 device-ctl wait-ssh：统一设备锁 + timeout -k +
+# out/device-ctl/<ts>/cmd.log（reports/device-ctl-integration-20261130.md 候选 #10）。
+# 外层轮询 / BOOT_TMO / probe 逻辑一字未改；本进程 :101 已持锁（lib 导出持锁标记），子进程不自锁
+# ⇒ device-ctl 继承后不自锁（--state 早于取锁时由 device-ctl 自己取）。
+linux_up() { timeout -k 5 90 "$ROOT/scripts/device-ctl" wait-ssh 12 >/dev/null 2>&1; }
 
 state() {
 	if fb_sn; then echo fastboot; elif linux_up; then echo linux; else echo none; fi
