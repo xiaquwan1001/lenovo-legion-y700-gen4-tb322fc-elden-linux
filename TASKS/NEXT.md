@@ -92,6 +92,7 @@
 | **T71** | 设备 apt 更新（安全档） | ✅ 2026-11-29 晚已执行（116 升/0 删；自编件与内核不受影响） | `TASKS/next/T71.md` |
 | **T37** | 四处上游线程跟进（常设 D10 顺带）：gmobile !131 review、droidloom #69 表态、phoc… | 🟡 常设跟踪；!829 归档待核、协议结论后回 | `TASKS/next/T37.md` |
 | **T72** | 自编 phoc 0.59 的 Xwayland 路径被编成构建 staging 目录 ⇒ 设备无 X11（本机已用「装 xwayland + 软链」临时规避，需会话重启生效） | 🟡 本机规避已落；正解 = 重编带 `-Dxwayland-path=/usr/bin/Xwayland` | `TASKS/next/T72.md` |
+| **T73** | droidloom 旋转后合成空间/窗口不跟随（用户 2026-11-30 报）：上游 issue **#79** 已发；本机补丁 = extent 跟随最近 configure | 🟡 issue 已发；本机补丁 lane 进行中 | `TASKS/next/T73.md` |
 
 > **路由（2026-11-29 拆分）**：开放项正文（原行逐字）= `TASKS/next/T##.md`（索引 `TASKS/next/README.md`）；已收口行（本轮 19 行 + 前批 29 行）= `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` / `2026-11-29-§4.0a收口项下沉.md`。历史引用 `TASKS/NEXT.md T##` / §4.0a 由此跳转。
 
