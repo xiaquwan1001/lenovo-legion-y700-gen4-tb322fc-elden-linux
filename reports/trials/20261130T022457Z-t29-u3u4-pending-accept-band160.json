@@ -1,0 +1,18 @@
+{
+  "label": "t29-u3u4-pending-accept-band160",
+  "ts": "2026-11-30T02:24:57Z",
+  "vk": "",
+  "image": "",
+  "image_sha256": "(absent)",
+  "manifest": "",
+  "kernel_uts": "",
+  "kernel_payload_sha256": "",
+  "config_sha256": "",
+  "dtb_packed_sha256": "",
+  "reset_type": "warm",
+  "deploy": "none",
+  "probe": "raw",
+  "verdict": "REPRO+U3: folded OSK handle, 160 device px (8px/step x20): same knee; geometry after accept = folded_y(619) + (off - accept_off) => 613/611/608/605/603 exactly => phoc !828 compensation active on device (no 19-logical-px jump)",
+  "log_dir": "reports/t29-u3u4-pending-accept-20261130.md",
+  "note": ""
+}

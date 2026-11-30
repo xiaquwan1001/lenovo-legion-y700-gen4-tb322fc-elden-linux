@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：879
+- 报告总数：883
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -18,8 +18,8 @@
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `doc` | 21 | `doc-health-list-20261130.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
+| `comm` | 17 | `comm-track-20261130-b.md` |
 | `android` | 16 | `android-compat-route-decision-20261128.md` |
-| `comm` | 16 | `comm-track-20261130-b.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `phosh` | 13 | `phosh-appmenu-20261130.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
@@ -121,6 +121,7 @@
 | `v4l2loopback` | 2 | `v4l2loopback-73-upgrade-20261112.md` |
 | `vk127` | 2 | `vk127-sampling-20261017.md` |
 | `vk163` | 2 | `vk163-modular-20261026.md` |
+| `voice` | 2 | `voice-input-e2e-20261130.md` |
 | `wd` | 2 | `wd-net-baseline-20261011.md` |
 | `BOUNDARY` | 1 | `BOUNDARY-2026-10-10-clean-base.md` |
 | `Q24` | 1 | `Q24-Q28-INDEX.md` |
@@ -151,6 +152,7 @@
 | `d1` | 1 | `d1-host-side-20261123.md` |
 | `d13` | 1 | `d13-gesture-leniency-20261128.md` |
 | `d14` | 1 | `d14-reverse-wiring-20261128.md` |
+| `d18` | 1 | `d18-kbd-settings-v1-20261130.md` |
 | `daily` | 1 | `daily-linux-deploy-20261122.md` |
 | `desktop` | 1 | `desktop-chain-gate-20261119.md` |
 | `determinism` | 1 | `determinism-gap-and-q28-plan-20261023.md` |
@@ -222,6 +224,7 @@
 | `sn` | 1 | `sn-anchoring-audit-20261113.md` |
 | `ssot` | 1 | `ssot-merge-20261105-round2.md` |
 | `sysroot` | 1 | `sysroot-t47-zeroroot-20261128.md` |
+| `t29` | 1 | `t29-u3u4-pending-accept-20261130.md` |
 | `t44` | 1 | `t44-ubuntu-build-scoping-20261128.md` |
 | `t47` | 1 | `t47-sysroot-lock-gate-20261129.md` |
 | `t5` | 1 | `t5-q24-dataset-20261020.md` |
@@ -244,7 +247,6 @@
 | `vk172` | 1 | `vk172-modular-v2-build-20261026.md` |
 | `vk198` | 1 | `vk198-736-persist-20261129.md` |
 | `vk199` | 1 | `vk199-5001-persist-20261129.md` |
-| `voice` | 1 | `voice-input-feasibility-20261129.md` |
 | `warn` | 1 | `warn-remediation-20261125.md` |
 | `wayland` | 1 | `wayland-protocols-issue-20261129.md` |
 | `wifi` | 1 | `wifi-scan-stale-20261019.md` |
@@ -556,6 +558,26 @@
 - `gunyah-vmm-first-attempt-20261024.md` — Gunyah VMM 第一步（2026-10-24 深夜）：用户态 harness 打通到 `VM_INIT`，RM 返回 **IRQ_INUSE(0x10)**
 - `gunyah-roadmap-20261021.md` — Gunyah 虚拟化线（拓展项）资产盘点 + 事实核查 + 分阶段规划
 
+## `comm`（17）
+
+- `comm-track-20261130-b.md` — D10 通信跟踪 · 2026-11-30（b 轮，常设 lane：**只读，零投递 / 零回帖 / 零 MR / 零订阅变更 / 零 commit**）
+- `comm-track-20261130-c.md` — D10 通信跟踪 · 2026-11-30（c 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
+- `comm-track-20261130-d.md` — D10 通信跟踪 · 2026-11-30（d 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
+- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
+- `comm-track-20261129b.md` — D10 通信跟踪 · 2026-11-29 第三轮（lane C，只读）
+- `comm-triage-20261127-b.md` — 通信复扫 D10-b（窗口 `2026-11-27T01:10Z` → `2026-11-27T03:29Z`）— 只读
+- `comm-triage-20261127-c.md` — 通信跟踪 D10-c（窗口 `2026-11-27T03:29Z` → `2026-11-27T04:07Z`）— 只读
+- `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
+- `comm-triage-20261126-d10.md` — D10 通信 lane 复扫（2026-11-25T11:25Z → 2026-11-26T04:20Z）— 只读
+- `comm-triage-20261126-d11.md` — 通信复扫 D11（2026-11-26T04:20Z → 05:55Z + GitLab 面）— 只读
+- `comm-triage-20261126.md` — 通信 lane 增量复扫（2026-11-25 01:45Z → 2026-11-25 22:11Z）— B4，只读
+- `comm-triage-20261125.md` — 通信 lane 增量复扫（2026-11-24 08:00Z → 2026-11-25 01:45Z）— D10，只读
+- `comm-triage-20261124-c.md` — 通信 lane 复扫（2026-11-24 03:0xZ / 11:0x CST）— D10 只读
+- `comm-triage-20261124-d.md` — 通信 lane 复扫（2026-11-24 11:5x CST）— D10 只读，第 2 轮
+- `comm-triage-20261124-e.md` — 通信 lane 复扫（2026-11-24 05:00Z → 08:30Z）— E 轮，只读
+- `comm-triage-20261123-b.md` — D10 通信跟踪（b 轮，下午）2026-11-23
+- `comm-triage-20261123.md` — D10 通信跟踪（邮件 + Mobian/phosh GitLab）2026-11-23
+
 ## `android`（16）
 
 - `android-compat-route-decision-20261128.md` — droidloom vs Waydroid 路线裁决材料（Y700 四代 TB322FC，主线 Linux + Phosh）
@@ -574,25 +596,6 @@
 - `android-super-format-20261118.md` — super 封装格式、工具链与精简额度（S1）
 - `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
 - `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
-
-## `comm`（16）
-
-- `comm-track-20261130-b.md` — D10 通信跟踪 · 2026-11-30（b 轮，常设 lane：**只读，零投递 / 零回帖 / 零 MR / 零订阅变更 / 零 commit**）
-- `comm-track-20261130-c.md` — D10 通信跟踪 · 2026-11-30（c 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
-- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
-- `comm-track-20261129b.md` — D10 通信跟踪 · 2026-11-29 第三轮（lane C，只读）
-- `comm-triage-20261127-b.md` — 通信复扫 D10-b（窗口 `2026-11-27T01:10Z` → `2026-11-27T03:29Z`）— 只读
-- `comm-triage-20261127-c.md` — 通信跟踪 D10-c（窗口 `2026-11-27T03:29Z` → `2026-11-27T04:07Z`）— 只读
-- `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
-- `comm-triage-20261126-d10.md` — D10 通信 lane 复扫（2026-11-25T11:25Z → 2026-11-26T04:20Z）— 只读
-- `comm-triage-20261126-d11.md` — 通信复扫 D11（2026-11-26T04:20Z → 05:55Z + GitLab 面）— 只读
-- `comm-triage-20261126.md` — 通信 lane 增量复扫（2026-11-25 01:45Z → 2026-11-25 22:11Z）— B4，只读
-- `comm-triage-20261125.md` — 通信 lane 增量复扫（2026-11-24 08:00Z → 2026-11-25 01:45Z）— D10，只读
-- `comm-triage-20261124-c.md` — 通信 lane 复扫（2026-11-24 03:0xZ / 11:0x CST）— D10 只读
-- `comm-triage-20261124-d.md` — 通信 lane 复扫（2026-11-24 11:5x CST）— D10 只读，第 2 轮
-- `comm-triage-20261124-e.md` — 通信 lane 复扫（2026-11-24 05:00Z → 08:30Z）— E 轮，只读
-- `comm-triage-20261123-b.md` — D10 通信跟踪（b 轮，下午）2026-11-23
-- `comm-triage-20261123.md` — D10 通信跟踪（邮件 + Mobian/phosh GitLab）2026-11-23
 
 ## `m1`（15）
 
@@ -1333,6 +1336,11 @@
 - `vk163-modular-20261026.md` — vk163 — 驱动模块化在 7.3 日常线落地（上机验证通过）
 - `vk163-por-boot-latency-20261026.md` — vk163 真 POR 冷起：启动时延拆解与两处修复（2026-10-26）
 
+## `voice`（2）
+
+- `voice-input-e2e-20261130.md` — 语音输入端到端（无人验证）+ 设备侧一键入口 —— lane 报告（2026-11-30）
+- `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
+
 ## `wd`（2）
 
 - `wd-net-baseline-20261011.md` — Waydroid 容器网络 (A) 基线 — 日常内核下容器出网可达（2026-10-11）
@@ -1453,6 +1461,10 @@
 ## `d14`（1）
 
 - `d14-reverse-wiring-20261128.md` — D14③ 反向接法上机（数据线插短边 + PD 插长边）：PD 供电成立，顺手修掉 `charge-watch` 两处误动作（2026-11-28）
+
+## `d18`（1）
+
+- `d18-kbd-settings-v1-20261130.md` — D18 — 自研「键盘设置」GUI v1（宿主件 + 已上机）：四类控制面现查 + `elden-kbd-settings`
 
 ## `daily`（1）
 
@@ -1738,6 +1750,10 @@
 
 - `sysroot-t47-zeroroot-20261128.md` — T47：交叉编 sysroot 三步机械化（清单 / 零 root / 闭包+lock）—— 已落地并端到端验证
 
+## `t29`（1）
+
+- `t29-u3u4-pending-accept-20261130.md` — T29 U3/U4 缺失半边：`pending_accept` 拐点取到（设备窗 2026-11-30 10:07–10:22 CST）
+
 ## `t44`（1）
 
 - `t44-ubuntu-build-scoping-20261128.md` — T44 · droidloom 用户态「直接 Ubuntu/Debian 编译」立项评估（2026-11-28）
@@ -1825,10 +1841,6 @@
 ## `vk199`（1）
 
 - `vk199-5001-persist-20261129.md` — vk199 = 7.3.6 + Adreno 830v1（chip id `0x44050001`）进 boot_b（T70 收口，2026-11-29 晚，父代理）
-
-## `voice`（1）
-
-- `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
 
 ## `warn`（1）
 

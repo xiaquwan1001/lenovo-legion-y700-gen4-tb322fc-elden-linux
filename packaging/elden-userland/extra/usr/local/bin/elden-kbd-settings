@@ -1,0 +1,851 @@
+#!/usr/bin/env python3
+"""elden-kbd-settings — Elden「键盘设置」v1（GTK4 + libadwaita，纯本地 GUI）。
+
+设备事实（2026-11-30 在机现查，证据见 reports/d18-kbd-settings-v1-20261130.md §1）：
+  * 屏上键盘 = **Stevia 0.59.0**（/usr/local/bin/phosh-osk-stevia，sha256 49555dc7…）。
+    它的按键反馈**只**走 libfeedback：
+    `src/pos-input-surface.c:220-222` = lfb_event_new("button-pressed") +
+    lfb_event_set_important(TRUE) + lfb_event_trigger_feedback_async()。
+  * 0.59 二进制里 `ELDEN_OSK_*` 字符串 **0 命中** ⇒ /etc/environment 那套（0.46 phosh-osk-stub
+    的自打补丁 haptic/sound）在 0.59 上已废。唯一活的控制面 =
+    gsettings schema `org.sigxcpu.feedbackd`（feedbackd 0.8.2，会话总线 D-Bus 激活）：
+      - max-haptic-strength  (d, 0.0–1.0)             → 震动强度上限（按键 VibraPattern 按它缩放）
+      - profile              (enum full|quiet|silent)  → 按键声音开关：full=声音+震动 /
+                                                         quiet=仅震动（不发声）/ silent=全关
+      - theme                (s)                       → feedbackd 主题（本版只读展示）
+  * 词库引擎 = gsettings `mobi.phosh.osk.Completers default`（0.59 内置 pipe|hunspell|''）——
+    本版**只读**展示：切走会断现有拼音链路（pipe → /usr/local/bin/elden-pinyin-completer），
+    细化参数需上游。
+  * 自定义功能键：0.59 **无运行期入口**（grid 键编译进 gresource，改布局需重编）⇒ 需上游，本版不做。
+
+写前备份：`~/.config/elden-kbd-settings/values.json.bak`
+（每个键**首次被本应用改写前**的原值 + 最近 200 条变更历史；`--restore` 可整批回退）。
+
+用法：
+  elden-kbd-settings                       # GUI
+  elden-kbd-settings --dry-run             # 只读：打印控制面现状与可写性，不写任何值
+  elden-kbd-settings --get                 # 只读：JSON 快照
+  elden-kbd-settings --selftest            # 无头自检（改→回读→回滚；非法值拒绝；备份生成）
+  elden-kbd-settings --set haptic=0.6      # 脚本化写入（同样先备份；0.0–1.0 或 0–100 百分比）
+  elden-kbd-settings --set profile=quiet   # full|quiet|silent
+  elden-kbd-settings --restore             # 从备份回退到首次改写前的原值
+"""
+
+import glob
+import json
+import math
+import os
+import pwd
+import shutil
+import subprocess
+import sys
+import time
+
+import gi
+
+gi.require_version("Gio", "2.0")
+from gi.repository import Gio  # noqa: E402
+
+APP_ID = "org.elden.KbdSettings"
+APP_NAME = "键盘设置"
+CONF_DIR_NAME = "elden-kbd-settings"
+BACKUP_NAME = "values.json.bak"
+BACKUP_VERSION = 1
+
+# ---- 唯一活控制面：feedbackd ----
+FB_SCHEMA = "org.sigxcpu.feedbackd"
+K_HAPTIC = "max-haptic-strength"
+K_PROFILE = "profile"
+K_THEME = "theme"
+HAPTIC_MIN, HAPTIC_MAX = 0.0, 1.0
+PROFILES = ("full", "quiet", "silent")
+PROFILE_LABELS = {
+    "full": "完整（声音 + 震动）",
+    "quiet": "仅震动（不发声）",
+    "silent": "全关（无声音无震动）",
+}
+
+# ---- 只读展示 ----
+OSK_SCHEMA = "mobi.phosh.osk.Completers"
+K_COMPLETER = "default"
+K_PIPE_CMD = "command"  # mobi.phosh.osk.Completers.Pipe
+SOUND_EFFECT = "/usr/share/sounds/freedesktop/stereo/button-pressed.oga"
+
+
+class SettingsError(RuntimeError):
+    """schema 缺失 / 写入后回读不一致。"""
+
+
+# ---------------------------------------------------------------- 路径与备份
+def home_dir():
+    try:
+        return pwd.getpwuid(os.getuid()).pw_dir
+    except (KeyError, OSError):
+        return os.path.expanduser("~")
+
+
+def config_dir():
+    return os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.join(home_dir(), ".config"),
+                        CONF_DIR_NAME)
+
+
+def backup_path():
+    return os.path.join(config_dir(), BACKUP_NAME)
+
+
+def _empty_backup():
+    return {"version": BACKUP_VERSION, "app": "elden-kbd-settings",
+            "originals": {}, "history": []}
+
+
+def load_backup():
+    try:
+        with open(backup_path(), "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+    except FileNotFoundError:
+        return _empty_backup()
+    except (OSError, ValueError):
+        return _empty_backup()
+    if not isinstance(data, dict):
+        return _empty_backup()
+    data.setdefault("version", BACKUP_VERSION)
+    data.setdefault("originals", {})
+    data.setdefault("history", [])
+    if not isinstance(data["originals"], dict):
+        data["originals"] = {}
+    if not isinstance(data["history"], list):
+        data["history"] = []
+    return data
+
+
+def save_backup(data):
+    d = config_dir()
+    os.makedirs(d, mode=0o700, exist_ok=True)
+    tmp = backup_path() + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=2, sort_keys=True)
+        fh.write("\n")
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, backup_path())
+
+
+def record_backup(schema_id, key, old, new):
+    """写前备份：首次改写某键时留下**原值**，并追加一条历史。返回备份文件路径。"""
+    data = load_backup()
+    ident = "%s/%s" % (schema_id, key)
+    data["originals"].setdefault(ident, old)
+    data["history"].append({
+        "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "key": ident, "from": old, "to": new,
+    })
+    data["history"] = data["history"][-200:]
+    data.setdefault("originals_ts", {})
+    if isinstance(data.get("originals_ts"), dict):
+        data["originals_ts"].setdefault(ident, time.strftime("%Y-%m-%dT%H:%M:%S%z"))
+    save_backup(data)
+    return backup_path()
+
+
+# ---------------------------------------------------------------- schema 访问
+def have_schema(schema_id):
+    src = Gio.SettingsSchemaSource.get_default()
+    if src is None:
+        return False
+    return src.lookup(schema_id, True) is not None
+
+
+def open_settings(schema_id):
+    if not have_schema(schema_id):
+        raise SettingsError("缺 gsettings schema %s（本机不是 0.59 桌面？）" % schema_id)
+    return Gio.Settings.new(schema_id)
+
+
+def fb_settings():
+    return open_settings(FB_SCHEMA)
+
+
+def read_haptic(settings=None):
+    s = settings or fb_settings()
+    return float(s.get_double(K_HAPTIC))
+
+
+def read_profile(settings=None):
+    s = settings or fb_settings()
+    return s.get_string(K_PROFILE)
+
+
+def read_theme(settings=None):
+    s = settings or fb_settings()
+    return s.get_string(K_THEME)
+
+
+def read_completer():
+    try:
+        return open_settings(OSK_SCHEMA).get_string(K_COMPLETER)
+    except SettingsError:
+        return None
+
+
+def read_pipe_command():
+    try:
+        return open_settings(OSK_SCHEMA + ".Pipe").get_string(K_PIPE_CMD)
+    except SettingsError:
+        return None
+
+
+# ---------------------------------------------------------------- 校验
+def validate_haptic(value):
+    """震动强度：只接受 0.0–1.0 的有限实数；0–100 的整数/小数按百分比折算。"""
+    if isinstance(value, bool) or value is None:
+        raise ValueError("震动强度必须是数字：%r" % (value,))
+    if isinstance(value, str):
+        text = value.strip().rstrip("%")
+        try:
+            num = float(text)
+        except ValueError:
+            raise ValueError("震动强度必须是数字：%r" % (value,))
+        if "%" in value or abs(num) > 1.0:
+            num = num / 100.0
+    else:
+        try:
+            num = float(value)
+        except (TypeError, ValueError):
+            raise ValueError("震动强度必须是数字：%r" % (value,))
+    if not math.isfinite(num):
+        raise ValueError("震动强度必须是有限数：%r" % (value,))
+    if not (HAPTIC_MIN <= num <= HAPTIC_MAX):
+        raise ValueError("震动强度越界：%s（允许 %s–%s）" % (num, HAPTIC_MIN, HAPTIC_MAX))
+    return round(num, 3)
+
+
+def validate_profile(value):
+    if not isinstance(value, str) or value not in PROFILES:
+        raise ValueError("反馈档位非法：%r（允许 %s）" % (value, "/".join(PROFILES)))
+    return value
+
+
+# ---------------------------------------------------------------- 写入（备份 → 写 → 回读）
+def apply_haptic(value, dry_run=False):
+    """返回 (原值, 写入后回读值, 是否真写)。非法值抛 ValueError，回读不符抛 SettingsError。"""
+    s = fb_settings()
+    old = read_haptic(s)
+    new = validate_haptic(value)
+    if dry_run:
+        return old, new, False
+    record_backup(FB_SCHEMA, K_HAPTIC, old, new)
+    s.set_double(K_HAPTIC, new)
+    Gio.Settings.sync()
+    got = read_haptic(s)
+    if abs(got - new) > 1e-6:
+        raise SettingsError("回读不符：写了 %s，读到 %s" % (new, got))
+    return old, got, True
+
+
+def apply_profile(value, dry_run=False):
+    s = fb_settings()
+    old = read_profile(s)
+    new = validate_profile(value)
+    if dry_run:
+        return old, new, False
+    record_backup(FB_SCHEMA, K_PROFILE, old, new)
+    s.set_string(K_PROFILE, new)
+    Gio.Settings.sync()
+    got = read_profile(s)
+    if got != new:
+        raise SettingsError("回读不符：写了 %s，读到 %s" % (new, got))
+    return old, got, True
+
+
+def restore_from_backup(dry_run=False):
+    """把备份里的原值逐条写回（仍走校验 + 回读）。返回 [(key, old_now, restored_or_planned, wrote)]。"""
+    data = load_backup()
+    originals = data.get("originals") or {}
+    out = []
+    for ident, value in sorted(originals.items()):
+        schema_id, _, key = ident.rpartition("/")
+        if not schema_id:
+            continue
+        if schema_id == FB_SCHEMA and key == K_HAPTIC:
+            old, got, wrote = apply_haptic(value, dry_run=dry_run)
+        elif schema_id == FB_SCHEMA and key == K_PROFILE:
+            old, got, wrote = apply_profile(value, dry_run=dry_run)
+        else:
+            continue
+        out.append((ident, old, got, wrote))
+    return out
+
+
+# ---------------------------------------------------------------- 硬件现状探测（只读）
+def haptic_backend_bound():
+    """feedbackd 是否真的拿到一个 vibra 输入节点（udev 属性 FEEDBACKD_TYPE=vibra）。
+
+    True / False / None(无法判定)。现机实测 False：aw86927-haptics 的
+    ID_PATH=platform-a98000.i2c 不匹配 /usr/lib/udev/rules.d/90-feedbackd.rules。
+    """
+    if shutil.which("udevadm") is None:
+        return None
+    seen = False
+    for dev in sorted(glob.glob("/dev/input/event*")):
+        seen = True
+        try:
+            r = subprocess.run(["udevadm", "info", "-q", "property", "-n", dev],
+                               capture_output=True, text=True, timeout=3)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        if "FEEDBACKD_TYPE=vibra" in (r.stdout or ""):
+            return True
+    return False if seen else None
+
+
+def sound_effect_available():
+    return os.path.exists(SOUND_EFFECT)
+
+
+def trigger_test_feedback():
+    """真实触发一次 button-pressed（走 D-Bus → feedbackd），与 OSK 按键同一条链。"""
+    if shutil.which("fbcli") is None:
+        return False, "找不到 fbcli（feedbackd 未装）"
+    try:
+        r = subprocess.run(["fbcli", "-E", "button-pressed", "-t", "1"],
+                           capture_output=True, text=True, timeout=8)
+    except (OSError, subprocess.SubprocessError) as e:
+        return False, "fbcli 调用失败：%s" % e
+    if r.returncode != 0:
+        return False, "fbcli rc=%s：%s" % (r.returncode, (r.stderr or r.stdout).strip())
+    return True, "已触发"
+
+
+# ---------------------------------------------------------------- 只读/脚本模式
+def snapshot():
+    return {
+        "schema": FB_SCHEMA,
+        "keys": {
+            K_HAPTIC: read_haptic(),
+            K_PROFILE: read_profile(),
+            K_THEME: read_theme(),
+        },
+        "readonly": {
+            "completer_default": read_completer(),
+            "completer_pipe_command": read_pipe_command(),
+        },
+        "hardware": {
+            "haptic_backend_bound": haptic_backend_bound(),
+            "sound_effect_present": sound_effect_available(),
+        },
+        "backup": {"path": backup_path(), "present": os.path.exists(backup_path())},
+    }
+
+
+def cmd_get():
+    print(json.dumps(snapshot(), ensure_ascii=False, indent=2, sort_keys=True))
+    return 0
+
+
+def cmd_dry_run():
+    snap = snapshot()
+    bound = snap["hardware"]["haptic_backend_bound"]
+    print("[dry-run] 控制面 = gsettings %s（不写任何值）" % FB_SCHEMA)
+    print("  max-haptic-strength = %s\t可写，范围 %s–%s（震动强度）"
+          % (snap["keys"][K_HAPTIC], HAPTIC_MIN, HAPTIC_MAX))
+    print("  profile             = %r\t可写，%s（按键声音开关）"
+          % (snap["keys"][K_PROFILE], "|".join(PROFILES)))
+    print("  theme               = %r\t只读展示" % (snap["keys"][K_THEME],))
+    print("  震动后端已绑定      = %s" % {True: "是", False: "否", None: "无法判定"}[bound])
+    print("  音效文件 %s = %s" % (SOUND_EFFECT, "在" if snap["hardware"]["sound_effect_present"] else "缺"))
+    print("[dry-run] 只读：completer default = %r，pipe command = %r"
+          % (snap["readonly"]["completer_default"], snap["readonly"]["completer_pipe_command"]))
+    print("[dry-run] 备份文件 = %s（%s）"
+          % (backup_path(), "已存在" if snap["backup"]["present"] else "尚未生成"))
+    print("[dry-run] 未写任何值；退出 0")
+    return 0
+
+
+def cmd_set(pairs):
+    wrote = []
+    for pair in pairs:
+        if "=" not in pair:
+            print("参数格式：--set haptic=0.6 | --set profile=quiet", file=sys.stderr)
+            return 2
+        key, _, value = pair.partition("=")
+        key = key.strip().lower()
+        try:
+            if key in ("haptic", "max-haptic-strength", "strength", "震动"):
+                old, got, _ = apply_haptic(value)
+            elif key in ("profile", "声音", "sound"):
+                old, got, _ = apply_profile(value)
+            else:
+                print("未知键：%s（支持 haptic / profile）" % key, file=sys.stderr)
+                return 2
+        except ValueError as e:
+            print("拒绝写入：%s" % e, file=sys.stderr)
+            return 2
+        except SettingsError as e:
+            print("写入失败：%s" % e, file=sys.stderr)
+            return 3
+        wrote.append("%s: %r → %r" % (key, old, got))
+    for line in wrote:
+        print("ok  " + line)
+    print("备份：%s" % backup_path())
+    return 0
+
+
+def cmd_restore():
+    try:
+        rows = restore_from_backup()
+    except (ValueError, SettingsError) as e:
+        print("回退失败：%s" % e, file=sys.stderr)
+        return 3
+    if not rows:
+        print("备份里没有可回退的键（%s）" % backup_path())
+        return 0
+    for ident, old, got, _ in rows:
+        print("restore  %s: %r → %r" % (ident, old, got))
+    return 0
+
+
+# ---------------------------------------------------------------- 自检
+class _Count:
+    def __init__(self):
+        self.pass_n = 0
+        self.fail = []
+
+    def check(self, name, fn):
+        try:
+            detail = fn() or ""
+            self.pass_n += 1
+            print("  ok    %s%s" % (name, ("  (%s)" % detail) if detail else ""))
+            return True
+        except Exception as e:  # noqa: BLE001 - 自检要全量报告，不中断
+            self.fail.append((name, str(e)))
+            print("  FAIL  %s  (%s)" % (name, e))
+            return False
+
+
+def cmd_selftest():
+    print("SELFTEST elden-kbd-settings v1  (backup=%s)" % backup_path())
+    c = _Count()
+
+    def t_deps():
+        gi.require_version("Gtk", "4.0")
+        gi.require_version("Adw", "1")
+        from gi.repository import Adw, Gtk  # noqa: F401
+        return "GTK4 %s / Adw %s 可导入" % (
+            Gtk.get_major_version() + Gtk.get_minor_version() / 100.0,
+            ".".join(str(x) for x in (Adw.MAJOR_VERSION, Adw.MINOR_VERSION)))
+
+    def t_schemas():
+        for sid in (FB_SCHEMA, OSK_SCHEMA, OSK_SCHEMA + ".Pipe"):
+            if not have_schema(sid):
+                raise AssertionError("缺 schema %s" % sid)
+        return "feedbackd + completers 三个 schema 均在"
+
+    def t_read():
+        h = read_haptic()
+        p = read_profile()
+        if not isinstance(h, float):
+            raise AssertionError("max-haptic-strength 不是 float：%r" % (h,))
+        if not (HAPTIC_MIN <= h <= HAPTIC_MAX):
+            raise AssertionError("max-haptic-strength 越界：%r" % (h,))
+        if p not in PROFILES:
+            raise AssertionError("profile 不在枚举内：%r" % (p,))
+        return "haptic=%s profile=%r" % (h, p)
+
+    orig = {}
+    def t_snapshot():
+        orig["haptic"] = read_haptic()
+        orig["profile"] = read_profile()
+        return "原值快照 haptic=%s profile=%r（结束时必须回到这里）" % (orig["haptic"], orig["profile"])
+
+    def t_reject_haptic_high():
+        before = read_haptic()
+        try:
+            apply_haptic(1.5)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("1.5 应被拒绝")
+        after = read_haptic()
+        if after != before:
+            raise AssertionError("拒绝路径仍改了值：%r → %r" % (before, after))
+        return "1.5 被拒且值未变"
+
+    def t_reject_haptic_neg():
+        try:
+            apply_haptic(-0.1)
+        except ValueError:
+            return "-0.1 被拒"
+        raise AssertionError("-0.1 应被拒绝")
+
+    def t_reject_haptic_text():
+        for bad in ("abc", "", None, True, float("nan")):
+            try:
+                apply_haptic(bad)
+            except ValueError:
+                continue
+            raise AssertionError("%r 应被拒绝" % (bad,))
+        return "abc / 空串 / None / True / NaN 全部被拒"
+
+    def t_reject_profile():
+        before = read_profile()
+        try:
+            apply_profile("bogus")
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("bogus 应被拒绝")
+        if read_profile() != before:
+            raise AssertionError("拒绝路径仍改了 profile")
+        return "bogus 被拒且值未变"
+
+    def t_backup_created():
+        # 触发一次真写（会生成备份），随后回滚
+        before = read_haptic()
+        probe = 0.25 if abs(before - 0.25) > 1e-6 else 0.75
+        apply_haptic(probe)
+        try:
+            if not os.path.exists(backup_path()):
+                raise AssertionError("备份文件未生成：%s" % backup_path())
+            data = load_backup()
+            ident = "%s/%s" % (FB_SCHEMA, K_HAPTIC)
+            if ident not in data.get("originals", {}):
+                raise AssertionError("备份缺 originals[%s]" % ident)
+            st = os.stat(backup_path())
+            if st.st_mode & 0o077:
+                raise AssertionError("备份文件权限过宽：%o" % (st.st_mode & 0o777))
+            return "%s（%d B，originals=%d，history=%d）" % (
+                backup_path(), st.st_size, len(data["originals"]), len(data["history"]))
+        finally:
+            apply_haptic(before)
+
+    def t_roundtrip_haptic():
+        before = read_haptic()
+        probe = 0.42 if abs(before - 0.42) > 1e-6 else 0.58
+        old, got, wrote = apply_haptic(probe)
+        try:
+            if not wrote:
+                raise AssertionError("没有真写")
+            if abs(got - probe) > 1e-6:
+                raise AssertionError("回读 %r != 写入 %r" % (got, probe))
+            return "%r → %r → 回读 %r" % (old, probe, got)
+        finally:
+            apply_haptic(before)
+
+    def t_roundtrip_percent():
+        before = read_haptic()
+        target = 0.6 if abs(before - 0.6) > 1e-6 else 0.4
+        old, got, _ = apply_haptic("60%" if abs(target - 0.6) < 1e-9 else "40%")
+        try:
+            if abs(got - target) > 1e-6:
+                raise AssertionError("百分比折算错：'60%%' → %r（期望 %r）" % (got, target))
+            return "百分比输入 '..%%' → %r" % (got,)
+        finally:
+            apply_haptic(before)
+
+    def t_roundtrip_profile():
+        before = read_profile()
+        probe = "quiet" if before != "quiet" else "full"
+        old, got, wrote = apply_profile(probe)
+        try:
+            if not wrote or got != probe:
+                raise AssertionError("回读 %r != 写入 %r" % (got, probe))
+            return "%r → %r → 回读 %r" % (old, probe, got)
+        finally:
+            apply_profile(before)
+
+    def t_final_restored():
+        h, p = read_haptic(), read_profile()
+        if abs(h - orig["haptic"]) > 1e-6:
+            raise AssertionError("haptic 未回滚：%r != %r" % (h, orig["haptic"]))
+        if p != orig["profile"]:
+            raise AssertionError("profile 未回滚：%r != %r" % (p, orig["profile"]))
+        return "终值 haptic=%s profile=%r（= 原值）" % (h, p)
+
+    def t_backup_restore_path():
+        # --restore 的解析/校验路径必须能在不改值的前提下跑通（dry_run=True 不写）
+        rows = restore_from_backup(dry_run=True)
+        if not rows:
+            raise AssertionError("备份为空，--restore 无可回退项")
+        return "dry-run 回退 %d 项（例如 %s）" % (len(rows), rows[0][0])
+
+    def t_hardware_probe():
+        bound = haptic_backend_bound()
+        return "震动后端绑定=%s；音效文件=%s" % (
+            {True: "是", False: "否", None: "无法判定"}[bound],
+            "在" if sound_effect_available() else "缺")
+
+    for name, fn in (
+        ("依赖：GTK4 + libadwaita 可导入", t_deps),
+        ("schema 齐备（feedbackd + completers）", t_schemas),
+        ("读值：haptic 在 0–1、profile 在枚举内", t_read),
+        ("快照：记录原值", t_snapshot),
+        ("非法值拒绝：haptic=1.5 且值不变", t_reject_haptic_high),
+        ("非法值拒绝：haptic=-0.1", t_reject_haptic_neg),
+        ("非法值拒绝：haptic=abc/空/None/True/NaN", t_reject_haptic_text),
+        ("非法值拒绝：profile=bogus 且值不变", t_reject_profile),
+        ("写前备份文件生成（含 originals/0600）", t_backup_created),
+        ("回读：haptic 写→回读一致→回滚", t_roundtrip_haptic),
+        ("回读：百分比输入折算", t_roundtrip_percent),
+        ("回读：profile 写→回读一致→回滚", t_roundtrip_profile),
+        ("--restore 路径可用（dry-run）", t_backup_restore_path),
+        ("硬件现状探测不抛异常", t_hardware_probe),
+        ("终态 = 原值（无残留改动）", t_final_restored),
+    ):
+        c.check(name, fn)
+
+    total = c.pass_n + len(c.fail)
+    if c.fail:
+        print("SELFTEST FAIL %d/%d（失败：%s）"
+              % (c.pass_n, total, "; ".join(n for n, _ in c.fail)))
+        return 1
+    print("SELFTEST PASS %d/%d" % (c.pass_n, total))
+    return 0
+
+
+# ---------------------------------------------------------------- GUI
+def run_gui(argv):
+    gi.require_version("Gtk", "4.0")
+    gi.require_version("Adw", "1")
+    from gi.repository import Adw, GLib, Gtk  # noqa: E402
+
+    class KbdSettingsWindow(Adw.ApplicationWindow):
+        def __init__(self, app):
+            super().__init__(application=app, title=APP_NAME,
+                             default_width=440, default_height=680)
+            self.set_icon_name("input-keyboard")
+
+            self._scale_src = 0
+            self._combo_guard = False
+
+            toolbar = Adw.ToolbarView()
+            overlay = Adw.ToastOverlay()
+            overlay.set_child(toolbar)
+            self.toast = overlay
+            self.set_content(overlay)
+
+            toolbar.add_top_bar(Adw.HeaderBar())
+
+            bound = haptic_backend_bound()
+            if bound is False:
+                banner = Adw.Banner(title="震动后端未绑定：设置会保存，但本机当前不会震（需 udev 规则/上游）")
+                banner.set_revealed(True)
+                toolbar.add_top_bar(banner)
+
+            page = Adw.PreferencesPage()
+            toolbar.set_content(page)
+
+            page.add(self._group_haptic(bound))
+            page.add(self._group_sound())
+            page.add(self._group_engine())
+            page.add(self._group_func_keys())
+            page.add(self._group_rollback())
+
+        # -- 组 1：震动强度
+        def _group_haptic(self, bound):
+            g = Adw.PreferencesGroup(
+                title="震动强度",
+                description="按键震感 = feedbackd 的 max-haptic-strength（0–100%），"
+                            "屏幕键盘每个键的 VibraPattern 都按它缩放。")
+            row = Adw.ActionRow(title="强度", subtitle="0% – 100%")
+            scale = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 0, 100, 5)
+            scale.set_hexpand(True)
+            scale.set_size_request(200, -1)
+            scale.set_draw_value(True)
+            scale.set_valign(Gtk.Align.CENTER)
+            try:
+                scale.set_value(round(read_haptic() * 100))
+            except SettingsError:
+                pass
+            scale.connect("value-changed", self._on_scale)
+            row.add_suffix(scale)
+            g.add(row)
+            self.scale = scale
+
+            trow = Adw.ActionRow(title="测试马达", subtitle="触发一次 button-pressed（与按键同一条链）")
+            btn = Gtk.Button(label="试一下")
+            btn.set_valign(Gtk.Align.CENTER)
+            btn.connect("clicked", self._on_test_haptic)
+            trow.add_suffix(btn)
+            g.add(trow)
+
+            srow = Adw.ActionRow(
+                title="震动后端",
+                subtitle={True: "已绑定马达节点（按键会震）",
+                          False: "未绑定：udev 不认 aw86927-haptics（ID_PATH=platform-a98000.i2c），"
+                                 "feedbackd 拿不到 vibra 设备",
+                          None: "无法判定（udevadm 不可用）"}[bound])
+            srow.add_suffix(Gtk.Label(label={True: "ok", False: "缺失", None: "?"}[bound],
+                                      css_classes=["dim-label"]))
+            g.add(srow)
+            return g
+
+        def _on_scale(self, scale):
+            if self._combo_guard:
+                return
+            if self._scale_src:
+                GLib.source_remove(self._scale_src)
+                self._scale_src = 0
+
+            def commit():
+                self._scale_src = 0
+                pct = int(round(scale.get_value()))
+                try:
+                    old, got, _ = apply_haptic(pct)
+                except (ValueError, SettingsError) as e:
+                    self._toast("写入失败：%s" % e, True)
+                    return False
+                self._toast("震动强度 %d%%（原 %.0f%%；已备份原值）" % (pct, old * 100))
+                return False
+
+            self._scale_src = GLib.timeout_add(300, commit)
+
+        def _on_test_haptic(self, _btn):
+            ok, msg = trigger_test_feedback()
+            if ok and haptic_backend_bound() is False:
+                self._toast("已发出反馈请求，但后端未绑定 ⇒ 预期无震感（见上方黄条）", True)
+            else:
+                self._toast(msg, not ok)
+
+        # -- 组 2：按键声音
+        def _group_sound(self):
+            g = Adw.PreferencesGroup(
+                title="按键声音",
+                description="按键音与震动共用一个「反馈档位」（feedbackd profile）。"
+                            "档位是全局的：来电/闹钟的提示也会跟着变。")
+            try:
+                cur = read_profile()
+            except SettingsError:
+                cur = PROFILES[0]
+            combo = Adw.ComboRow(title="反馈档位", subtitle="full / quiet / silent")
+            combo.set_model(Gtk.StringList.new([PROFILE_LABELS[p] for p in PROFILES]))
+            combo.set_selected(PROFILES.index(cur) if cur in PROFILES else 0)
+            combo.connect("notify::selected", self._on_profile)
+            g.add(combo)
+            self.combo = combo
+
+            present = sound_effect_available()
+            grow = Adw.ActionRow(
+                title="音效文件",
+                subtitle=(SOUND_EFFECT if present
+                          else "缺 %s ⇒ 即使档位=完整，目前也不会有按键音（部署项）" % SOUND_EFFECT))
+            grow.add_suffix(Gtk.Label(label="在" if present else "缺", css_classes=["dim-label"]))
+            g.add(grow)
+            return g
+
+        def _on_profile(self, combo, _pspec):
+            if self._combo_guard:
+                return
+            idx = combo.get_selected()
+            if idx < 0 or idx >= len(PROFILES):
+                return
+            target = PROFILES[idx]
+            try:
+                old, got, _ = apply_profile(target)
+            except (ValueError, SettingsError) as e:
+                self._toast("写入失败：%s" % e, True)
+                self._combo_guard = True
+                try:
+                    combo.set_selected(PROFILES.index(old) if old in PROFILES else 0)
+                finally:
+                    self._combo_guard = False
+                return
+            self._toast("反馈档位 → %s（原 %s；已备份原值）" % (got, old))
+
+        # -- 组 3：词库引擎（只读）
+        def _group_engine(self):
+            g = Adw.PreferencesGroup(
+                title="词库引擎（只读）",
+                description="本版只展示不改：切走 pipe 会断现有拼音链路，细化参数（词库目录/候选数）需上游。")
+            r1 = Adw.ActionRow(title="当前引擎", subtitle="gsettings %s default" % OSK_SCHEMA)
+            r1.add_suffix(Gtk.Label(label=str(read_completer() or "（读取失败）"),
+                                    css_classes=["dim-label"]))
+            g.add(r1)
+            r2 = Adw.ActionRow(title="pipe 补全器命令", subtitle="mobi.phosh.osk.Completers.Pipe command")
+            r2.add_suffix(Gtk.Label(label=str(read_pipe_command() or "（未设置）"),
+                                    css_classes=["dim-label"]))
+            g.add(r2)
+            r3 = Adw.ActionRow(title="可切换范围", subtitle="pipe / hunspell / 空（0.59 内置两种）")
+            r3.add_suffix(Gtk.Label(label="需上游", css_classes=["dim-label"]))
+            g.add(r3)
+            return g
+
+        # -- 组 4：自定义功能键
+        def _group_func_keys(self):
+            g = Adw.PreferencesGroup(title="自定义功能键", description="本版不做。")
+            r = Adw.ActionRow(
+                title="本机无法在运行期增删/改键",
+                subtitle="Stevia 0.59 的 grid 键编译进 gresource，改布局要重编 phosh-osk-stevia；"
+                         "无 gsettings/配置文件入口")
+            r.add_suffix(Gtk.Label(label="需上游", css_classes=["dim-label"]))
+            g.add(r)
+            return g
+
+        # -- 组 5：回退
+        def _group_rollback(self):
+            g = Adw.PreferencesGroup(
+                title="回退",
+                description="每次写入前都把原值记进备份文件；下面的命令可整批写回。")
+            r1 = Adw.ActionRow(title="备份文件", subtitle=backup_path())
+            r1.add_suffix(Gtk.Label(label="在" if os.path.exists(backup_path()) else "尚未生成",
+                                    css_classes=["dim-label"]))
+            g.add(r1)
+            r2 = Adw.ActionRow(title="回退命令", subtitle="elden-kbd-settings --restore")
+            g.add(r2)
+            r3 = Adw.ActionRow(title="脚本化取值", subtitle="elden-kbd-settings --get | --dry-run | --selftest")
+            g.add(r3)
+            return g
+
+        def _toast(self, msg, is_err=False):
+            t = Adw.Toast(title=msg, timeout=5)
+            if is_err:
+                t.set_priority(Adw.ToastPriority.HIGH)
+            self.toast.add_toast(t)
+
+    class KbdSettingsApp(Adw.Application):
+        def __init__(self):
+            super().__init__(application_id=APP_ID)
+
+        def do_activate(self):
+            win = self.props.active_window or KbdSettingsWindow(self)
+            win.present()
+            # 不把焦点交给任何输入件：否则一开窗屏上键盘就弹出来挡住半屏（2026-11-25 真机踩过）。
+            GLib.idle_add(self._clear_focus, win)
+
+        @staticmethod
+        def _clear_focus(win):
+            win.set_focus(None)
+            return False
+
+    return KbdSettingsApp().run([sys.argv[0]] + list(argv))
+
+
+# ---------------------------------------------------------------- main
+def main(argv):
+    args = list(argv[1:])
+    try:
+        if not args:
+            return run_gui([])
+        if args[0] in ("-h", "--help"):
+            print(__doc__)
+            return 0
+        if args[0] == "--selftest":
+            return cmd_selftest()
+        if args[0] == "--dry-run":
+            return cmd_dry_run()
+        if args[0] == "--get":
+            return cmd_get()
+        if args[0] == "--restore":
+            return cmd_restore()
+        if args[0] == "--set":
+            if len(args) < 2:
+                print("用法：--set haptic=0.6 | --set profile=quiet", file=sys.stderr)
+                return 2
+            return cmd_set(args[1:])
+        print("未知参数：%s（-h 看用法）" % args[0], file=sys.stderr)
+        return 2
+    except SettingsError as e:
+        print("错误：%s" % e, file=sys.stderr)
+        return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

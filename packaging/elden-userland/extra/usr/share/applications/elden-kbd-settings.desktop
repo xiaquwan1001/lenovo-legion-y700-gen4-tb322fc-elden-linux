@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=键盘设置
+Name[zh_CN]=键盘设置
+GenericName=Keyboard Settings
+Comment=震动强度 / 按键声音 / 词库引擎（Stevia 0.59 控制面）
+Exec=elden-kbd-settings
+TryExec=elden-kbd-settings
+Icon=input-keyboard
+Terminal=false
+StartupNotify=true
+NoDisplay=false
+Categories=Settings;HardwareSettings;
+Keywords=keyboard;vibrate;haptic;sound;osk;
+X-GNOME-UsesNotifications=false
+X-KDE-Weight=50

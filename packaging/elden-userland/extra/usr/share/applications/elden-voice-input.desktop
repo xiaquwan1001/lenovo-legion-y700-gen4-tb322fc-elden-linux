@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Voice input
+Name[zh_CN]=语音输入
+Comment=Speak → offline speech-to-text → paste into focused field (whisper.cpp + wl-copy + Ctrl+V)
+Comment[zh_CN]=说话 → 离线语音转文字 → 粘贴进当前输入框（whisper.cpp + wl-copy + Ctrl+V）
+Exec=/usr/local/bin/elden-voice-input
+Icon=audio-input-microphone
+Terminal=false
+Categories=Utility;Accessibility;
+Keywords=voice;speech;stt;dictation;语音;听写;
+StartupNotify=false
+X-Purism-FormFactor=Workstation;Mobile;

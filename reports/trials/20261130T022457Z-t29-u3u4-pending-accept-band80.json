@@ -1,0 +1,18 @@
+{
+  "label": "t29-u3u4-pending-accept-band80",
+  "ts": "2026-11-30T02:24:57Z",
+  "vk": "",
+  "image": "",
+  "image_sha256": "(absent)",
+  "manifest": "",
+  "kernel_uts": "",
+  "kernel_payload_sha256": "",
+  "config_sha256": "",
+  "dtb_packed_sha256": "",
+  "reset_type": "warm",
+  "deploy": "none",
+  "probe": "raw",
+  "verdict": "PENDING_ACCEPT_CROSSED: folded OSK handle, 80 device px up-drag (8px/step x10): off -15.99 pending_accept -15 state 1 (below); off -18.65 pending_accept -18 => accept, next update state 2 (DRAGGING); knee in (15.99,18.65] logical px",
+  "log_dir": "reports/t29-u3u4-pending-accept-20261130.md",
+  "note": ""
+}

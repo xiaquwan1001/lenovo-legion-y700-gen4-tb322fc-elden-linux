@@ -1,0 +1,18 @@
+{
+  "label": "t29-u3u4-pending-accept-band120",
+  "ts": "2026-11-30T02:24:57Z",
+  "vk": "",
+  "image": "",
+  "image_sha256": "(absent)",
+  "manifest": "",
+  "kernel_uts": "",
+  "kernel_payload_sha256": "",
+  "config_sha256": "",
+  "dtb_packed_sha256": "",
+  "reset_type": "warm",
+  "deploy": "none",
+  "probe": "raw",
+  "verdict": "REPRO: folded OSK handle, 120 device px (8px/step x15): identical knee -15.99(-15,state1) / -18.65(-18,accept) / -21.31(state2); post-drag OSK back to folded (grim md5 identical)",
+  "log_dir": "reports/t29-u3u4-pending-accept-20261130.md",
+  "note": ""
+}

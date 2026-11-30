@@ -1021,6 +1021,109 @@ if [ -f "$APK_TOOL_SRC" ] && [ -f "$APK_GUI_SRC" ] && [ -f "$APK_DESK_SRC" ] && 
 	fi
 fi
 
+# 22) 语音输入一键入口（elden-voice-input，2026-11-30）
+#   链路：pw-record / --wav → whisper.cpp（STT）→ wl-copy → ydotool Ctrl+V（详见 reports/voice-input-e2e-20261130.md）。
+#   静音门：max_volume < -40 dB ⇒ exit 2 不上屏（防 whisper 静音幻觉「哦」）。
+#   判据四件：两件源文件在 + sha 与仓内一致 / .desktop 通过 desktop-file-validate（主机侧）/
+#   设备上 --selftest 绿（RESULT PASS）/ 不碰 phosh/OSK（本节零依赖改它们）。
+echo "== 22) 语音输入一键入口（elden-voice-input + .desktop）=="
+VI_BIN_SRC=$ROOT/packaging/elden-userland/extra/usr/local/bin/elden-voice-input
+VI_DESK_SRC=$ROOT/packaging/elden-userland/extra/usr/share/applications/elden-voice-input.desktop
+VI_BIN_DST=/usr/local/bin/elden-voice-input
+VI_DESK_DST=/usr/share/applications/elden-voice-input.desktop
+if [ -f "$VI_BIN_SRC" ] && [ -f "$VI_DESK_SRC" ]; then
+	_b=$(sha256sum "$VI_BIN_SRC" | cut -d' ' -f1)
+	_d=$(sha256sum "$VI_DESK_SRC" | cut -d' ' -f1)
+	_rb=$("${SSH[@]}" "sha256sum $VI_BIN_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+	_rd=$("${SSH[@]}" "sha256sum $VI_DESK_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+	if [ "$MODE" = check ]; then
+		[ "$_rb" = "$_b" ] && ok "elden-voice-input 与仓内一致（$VI_BIN_DST）" \
+			|| no "elden-voice-input 缺或与仓内不一致（设备 ${_rb:-缺}）⇒ 重跑本脚本"
+		[ "$_rd" = "$_d" ] && ok "elden-voice-input.desktop 与仓内一致" \
+			|| no "elden-voice-input.desktop 缺或与仓内不一致（设备 ${_rd:-缺}）⇒ 重跑本脚本"
+		command -v desktop-file-validate >/dev/null 2>&1 \
+			&& desktop-file-validate "$VI_DESK_SRC" && ok ".desktop 语法合法（desktop-file-validate）" \
+			|| no ".desktop 语法不合法或缺 desktop-file-validate"
+		if "${SSH[@]}" 'su -l '$DEV_USER' -c /usr/local/bin/elden-voice-input --selftest >/tmp/voice-st.log 2>&1'; then
+			_st=$("${SSH[@]}" "sed -n 's/^RESULT //p' /tmp/voice-st.log | head -1" 2>/dev/null || true)
+			ok "设备上 --selftest 绿（${_st:-RESULT 未打印}）"
+		else
+			no "设备上 --selftest 红 ⇒ 看 /tmp/voice-st.log（STT 件不在位也会计 FAIL，先推 whisper-cli/模型）"
+		fi
+	else
+		[ "$_rb" = "$_b" ] || { "${SCP[@]}" "$VI_BIN_SRC" "$TAB:$VI_BIN_DST" && "${SSH[@]}" "chmod 755 $VI_BIN_DST" && fix "已装 $VI_BIN_DST" || no "装 $VI_BIN_DST 失败"; }
+		[ "$_rd" = "$_d" ] || { "${SCP[@]}" "$VI_DESK_SRC" "$TAB:$VI_DESK_DST" && "${SSH[@]}" "chmod 644 $VI_DESK_DST" && fix "已装 $VI_DESK_DST" || no "装 $VI_DESK_DST 失败"; }
+		"${SSH[@]}" 'update-desktop-database /usr/share/applications >/dev/null 2>&1 || true' \
+			&& fix ".desktop 数据库已刷新（应用网格应出现「语音输入」）" || no "刷新 desktop 数据库失败"
+		_rb=$("${SSH[@]}" "sha256sum $VI_BIN_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+		_rd=$("${SSH[@]}" "sha256sum $VI_DESK_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+		{ [ "$_rb" = "$_b" ] && [ "$_rd" = "$_d" ]; } && ok "装完两件 sha 一致" || no "装完仍不一致（${_rb:-缺}/${_rd:-缺}）"
+		"${SSH[@]}" "su -l $DEV_USER -c /usr/local/bin/elden-voice-input --selftest >/tmp/voice-st.log 2>&1" \
+			&& ok "装完 --selftest 绿" || no "装完 --selftest 红 ⇒ 看 /tmp/voice-st.log"
+	fi
+fi
+
+# 23) 自研「键盘设置」GUI（D18 v1：震动强度 / 按键声音；2026-11-30）
+#   ⚠️ 节号说明：同日另一 lane 的「语音输入」抢先占了 §22（本文件里已在其上方）⇒ 本节取 §23。
+#   控制面事实（reports/d18-kbd-settings-v1-20261130.md §1）：Stevia 0.59 的按键反馈**只**走
+#   libfeedback（`src/pos-input-surface.c:220-222` = lfb_event_new("button-pressed") +
+#   set_important + trigger_feedback_async），0.59 二进制里 `ELDEN_OSK_*` **0 命中**
+#   ⇒ /etc/environment 那套（0.46 osk-stub 自打补丁）已废；唯一活写入面 =
+#   gsettings `org.sigxcpu.feedbackd`：max-haptic-strength（震动强度）/ profile（按键声音档位）。
+#   两件是「设备上本来没有」的新增件，故源在 extra/（不进 files/ 逐字比对）。
+#   判据四件：① 两件 sha 与仓内一致；② 设备上 `--selftest` 绿（改后必回滚，终态=原值）；
+#   ③ .desktop 过 desktop-file-validate 且 update-desktop-database rc=0（应用网格识别）；
+#   ④ `--dry-run` rc=0 且认出控制面 schema（schema 漂走 = 本件失效，必须先发现）。
+echo "== 23) 自研「键盘设置」GUI（elden-kbd-settings，D18 v1）=="
+KBD_SRC=$ROOT/packaging/elden-userland/extra/usr/local/bin/elden-kbd-settings
+KBD_DESK_SRC=$ROOT/packaging/elden-userland/extra/usr/share/applications/elden-kbd-settings.desktop
+KBD_DST=/usr/local/bin/elden-kbd-settings
+KBD_DESK_DST=/usr/local/share/applications/elden-kbd-settings.desktop
+if [ -f "$KBD_SRC" ] && [ -f "$KBD_DESK_SRC" ]; then
+	_k=$(sha256sum "$KBD_SRC" | cut -d' ' -f1)
+	_kd=$(sha256sum "$KBD_DESK_SRC" | cut -d' ' -f1)
+	_rk=$("${SSH[@]}" "sha256sum $KBD_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+	_rkd=$("${SSH[@]}" "sha256sum $KBD_DESK_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+	if [ "$MODE" = check ]; then
+		[ "$_rk" = "$_k" ] && ok "elden-kbd-settings 与仓内一致（$KBD_DST）" \
+			|| no "elden-kbd-settings 缺或与仓内不一致（设备 ${_rk:-缺}）⇒ 重跑本脚本"
+		[ "$_rkd" = "$_kd" ] && ok "elden-kbd-settings.desktop 与仓内一致（应用网格入口）" \
+			|| no "elden-kbd-settings.desktop 缺或与仓内不一致（设备 ${_rkd:-缺}）⇒ 重跑本脚本"
+	else
+		if [ "$_rk" != "$_k" ]; then
+			"${SCP[@]}" "$KBD_SRC" "$TAB:$KBD_DST" && "${SSH[@]}" "chmod 755 $KBD_DST" && fix "已装 $KBD_DST" || no "装 $KBD_DST 失败"
+		fi
+		if [ "$_rkd" != "$_kd" ]; then
+			"${SCP[@]}" "$KBD_DESK_SRC" "$TAB:$KBD_DESK_DST" && "${SSH[@]}" "chmod 644 $KBD_DESK_DST; update-desktop-database /usr/local/share/applications >/dev/null 2>&1 || true" \
+				&& fix "已装 $KBD_DESK_DST 并刷新 desktop 数据库" || no "装 $KBD_DESK_DST 失败"
+		fi
+		_rk=$("${SSH[@]}" "sha256sum $KBD_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+		_rkd=$("${SSH[@]}" "sha256sum $KBD_DESK_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+		[ "$_rk" = "$_k" ] && ok "elden-kbd-settings 已与仓内一致" || no "装完仍不一致（${_rk:-?}）"
+		[ "$_rkd" = "$_kd" ] && ok "elden-kbd-settings.desktop 已与仓内一致" || no "装完仍不一致（${_rkd:-?}）"
+	fi
+	# ② 设备上自检（会话用户 + 会话总线；--selftest 自己负责「改→回读→回滚」并打印终态=原值）
+	_st=$("${SSH[@]}" "su -l $DEV_USER -c 'XDG_RUNTIME_DIR=/run/user/$DEV_UID HOME=/home/$DEV_USER $KBD_DST --selftest' 2>&1" 2>/dev/null || true)
+	_stline=$(printf '%s\n' "$_st" | grep -E '^SELFTEST (PASS|FAIL)' | tail -1)
+	case "$_stline" in
+		"SELFTEST PASS"*) ok "设备上 --selftest 绿（${_stline#SELFTEST }）" ;;
+		*) no "设备上 --selftest 红或未跑（${_stline:-无输出}）⇒ 输出：$(printf '%s' "$_st" | tail -3 | tr '\n' ' ')" ;;
+	esac
+	# ③ .desktop 被识别（desktop-file-validate 接受 + update-desktop-database rc=0）
+	_dj=$("${SSH[@]}" "desktop-file-validate $KBD_DESK_DST >/tmp/kbd-dfv.log 2>&1; echo DFV=\$?; update-desktop-database /usr/local/share/applications >/dev/null 2>&1; echo UDD=\$?" 2>/dev/null || true)
+	case "$_dj" in
+		*DFV=0*UDD=0*) ok ".desktop 通过 desktop-file-validate 且 desktop 数据库刷新 rc=0" ;;
+		*) no ".desktop 校验/入库失败（$(printf '%s' "$_dj" | tr '\n' ' ')）⇒ 看设备 /tmp/kbd-dfv.log" ;;
+	esac
+	# ④ 控制面 schema 还在（Stevia 升级到改 schema 名/删键时，本件会静默失效 ⇒ 必须先发现）
+	_dr=$("${SSH[@]}" "su -l $DEV_USER -c 'XDG_RUNTIME_DIR=/run/user/$DEV_UID HOME=/home/$DEV_USER $KBD_DST --dry-run' 2>&1" 2>/dev/null || true)
+	if printf '%s' "$_dr" | grep -q '控制面 = gsettings org.sigxcpu.feedbackd'; then
+		ok "--dry-run 认出控制面（org.sigxcpu.feedbackd）"
+	else
+		no "--dry-run 未认出控制面（feedbackd schema 漂了 / 导入失败）⇒ $(printf '%s' "$_dr" | tail -2 | tr '\n' ' ')"
+	fi
+fi
+
 echo
 if [ "$missing" -eq 0 ]; then echo "结果: 达标（MISS=0）"; exit 0; fi
 echo "结果: 未达标（MISS=$missing）"; exit 1
