@@ -620,3 +620,15 @@ bash scripts/device-ctl a11y-act 关闭                           # 实机：白
 bash scripts/device-ctl a11y-act 多任务                         # 实机：GTK4 行，probe rc=6（stderr 那行可见）
 # 不要跑：bash scripts/device-ctl --yes a11y-act <NAME>        # 会真的点
 ```
+
+## 9. 判据自证（父代理独立跑，2026-11-30 18:x）
+
+新增断言类子命令必须有**判别力**，不能恒 PASS。按 `criterion-self-proof`（阴性控制 + 阳性对照）在真机上各跑一次：
+
+| 断言 | 阳性（期望命中） | 阴性（期望拒绝） |
+|---|---|---|
+| `assert-color` | `assert-color 700 296 46 46 50` → `pixel (700,296) = (46,46,50); Δ=(0,0,0)` rc=**0** | `assert-color 700 296 200 136 0` → `Δ=(154,90,50)` rc=**1** |
+| `assert-window` | `assert-window 'Settings\|设置\|phosh'` rc=**0** | `assert-window 'nonexistent-xyz-20261130'` rc=**1** |
+
+坐标口径核对：`grab` 出图 **3040×1902**（`Scale 3` + `Transform 90`），`PIL` 取 `(700,296)` = `(46,46,50,255)`，与 `assert-color` 报值一致 ⇒ 两者同一坐标系，不存在「截图与断言各用一套坐标」的漂移。
+（注：T75 亮度条那条判据需要先展开快速设置面板才有那个像素，本轮未展开面板，故只做「同图内阳性/阴性对照」，不冒充复现 T75。）
