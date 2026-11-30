@@ -1,0 +1,25 @@
+# T58 二阶段：4 候选 5 复跑（主机 x86，--vad 固定开，fixture zh1_16k.wav 5.547 s，2026-11-30 11:2x CST）
+# 命令形状：whisper-cli -m models/ggml-<m>.bin -t <n> -l zh -nt -sns --vad -vm /tmp/silero2.bin -f wav/zh1_16k.wav
+# 取 whisper_print_timings 的 total time
+small-q5_1-t4(现役/anchor) 5 median=2294 min=2146 max=2741
+small-q5_1-t8             5 median=1426 min=1284 max=1652
+small-q8_0-t8             5 median=1085 min=1077 max=1482
+base-q5_1-t8              5 median=471  min=448  max=472
+
+# 换算（端侧播放时间 = k*主机total + O(模型体积)，O=250ms+size/500MBps；k=(6325ms-O_anchor)/2294）
+# O_anchor=400 -> k=2.583 | O_anchor=700 -> k=2.452 | O_anchor=1000 -> k=2.321
+--- k=2.583 (O=400)
+small-q5_1 -t4 --vad (现役/anchor)   host= 2294  k*host= 5925  O= 630  预测端侧= 6.56 s  RTF=1.18
+small-q5_1 -t8 --vad                 host= 1426  k*host= 3683  O= 630  预测端侧= 4.31 s  RTF=0.78
+small-q8_0 -t8 --vad                 host= 1085  k*host= 2802  O= 779  预测端侧= 3.58 s  RTF=0.65
+base-q5_1 -t8 --vad                  host=  471  k*host= 1217  O= 369  预测端侧= 1.59 s  RTF=0.29
+--- k=2.452 (O=700，报告采用)
+small-q5_1 -t4 --vad (现役/anchor)   host= 2294  k*host= 5625  O= 630  预测端侧= 6.26 s  RTF=1.13
+small-q5_1 -t8 --vad                 host= 1426  k*host= 3497  O= 630  预测端侧= 4.13 s  RTF=0.74
+small-q8_0 -t8 --vad                 host= 1085  k*host= 2660  O= 779  预测端侧= 3.44 s  RTF=0.62
+base-q5_1 -t8 --vad                  host=  471  k*host= 1155  O= 369  预测端侧= 1.52 s  RTF=0.27
+--- k=2.321 (O=1000)
+small-q5_1 -t4 --vad (现役/anchor)   host= 2294  k*host= 5325  O= 630  预测端侧= 5.96 s  RTF=1.07
+small-q5_1 -t8 --vad                 host= 1426  k*host= 3310  O= 630  预测端侧= 3.94 s  RTF=0.71
+small-q8_0 -t8 --vad                 host= 1085  k*host= 2519  O= 779  预测端侧= 3.30 s  RTF=0.59
+base-q5_1 -t8 --vad                  host=  471  k*host= 1093  O= 369  预测端侧= 1.46 s  RTF=0.26

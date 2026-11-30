@@ -1,0 +1,31 @@
+# T58 二阶段：stevia 0.59 「真 partial」源码证据（只读，未改；副本 md5 33ed5944c4e122ead625785e1ef202cd）
+# 树：build/sync-stevia-20261129（= ~/elden-cache/build/sync-stevia-20261129）
+src/pos-speech-input.c:34    #define VOSK_CHUNK_SIZE 4000          => 4000B = 125 ms @16k mono s16
+src/pos-speech-input.c:90    gboolean silence = FALSE;            => 定义后从未赋值（现无静音门控）
+src/pos-speech-input.c:108   if (self->buffer->len >= VOSK_CHUNK_SIZE && !silence) {
+src/pos-speech-input.c:109     soup_websocket_connection_send_binary (self->conn, ...);  => 边录边发
+src/pos-speech-input.c:126   gst_parse_launch_full ("pulsesrc name=mic ! ... S16LE,channels=1,rate=16000 ! appsink"
+src/pos-speech-input.c:183   if (json_object_has_member (obj, "partial")) {   => {"partial":str} -> PARTIAL 信号
+src/pos-speech-input.c:187     if (g_set_str (&self->partial, partial_text))
+src/pos-speech-input.c:193   if (json_object_has_member (obj, "result")) {    => {"result":[{word,start,end}]} -> TEXT 信号
+src/pos-speech-input.c:213     g_clear_pointer (&self->partial, g_free);       => final 到来清 partial
+src/pos-speech-input.c:304   /* Ask the server for the result ... keeps the connection open */
+src/pos-speech-input.c:311     vosk_websocket_send_text (self, "{\"reset\" : 1}");  => 关麦才收段，不 close
+src/pos-speech-input.c:459   pos_speech_input_set_enabled: enable->open_websocket / disable->flush
+src/pos-input-surface.c:2404 on_speech_input_text: 非 completion mode 直接 return
+src/pos-input-surface.c:2412   pos_input_method_send_string (self->input_method, text, TRUE);   => commit_string + commit
+src/pos-input-surface.c:2419 on_speech_input_partial:
+src/pos-input-surface.c:2425   if (gm_str_is_null_or_empty (text)) return;   <= ★ 空 partial 到不了 preedit 层
+src/pos-input-surface.c:2432   pos_input_method_send_preedit (self->input_method, text, pos, pos, TRUE);
+src/pos-input-surface.c:2462 { .name = "speech-input", .state = "false", .change_state = speech_input_change_state }
+src/pos-input-surface.c:2384 on_speech_input_usable_changed: 非 completion/不可见 => 强制 state=false
+src/pos-input-surface.c:548  pos_input_method_send_preedit (self->input_method, "", 0, 0, FALSE);  <= 树内现成「清 preedit」惯用法
+data/mobi.phosh.osk.gschema.xml: 13 keys, grep -n 'speech|microphone|vosk' = 0 命中（无 speech 专用键）
+
+# 我们这侧（缺口）：packaging/elden-userland/extra/usr/local/bin/elden-vosk-bridge
+:290-292  段首只发一次 {"partial":""}（客户端空串提前 return => 纯占位，无 preedit）
+:213-222  _result_json -> {"result":[{word,start,end}]}
+:297-317  text 帧只处理 config / reset
+:62-74    DEFAULTS: threads=4（ELDEN_VOSK_THREADS）
+:114-158  Segmenter.add/should_flush/take（peak dB VAD，silence_tail 0.9 s，max_seg 30 s）
+=> 判定：上游是流式 partial 设计；本机桥无段内 partial => 设备上「说完+0.9 s 静音尾才一次性出字」

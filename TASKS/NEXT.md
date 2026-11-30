@@ -25,6 +25,7 @@
 > **★历次 §4 增量叙事（11-21 → 11-25，6 块）已下沉**：逐字原文在 `TASKS/sessions/2026-11-27-TASKS-4-久积叙事下沉.md`；当前待办只读本表与 §4.0a。
 >
 > **★常设 lane（用户 2026-11-23 定，硬规则）**：每轮并行派发**至少一条通信 lane（D10）** —— 查邮件 INBOX + 我方在 **Mobian（gitlab.com/mobian1/*、salsa.debian.org/Mobian-team/*、droid-juicer MR）** 与 **phosh/phoc（gitlab.gnome.org/World/Phosh/*）** 的 MR/issue 回复；**只读，不回复不外发**（发信/推 MR 仍按 §7 逐次放行）。
+> **D10 最近两轮读数（g 轮，2026-11-30）**：`reports/comm-track-20261130-g.md`（人类新信 0 / dwc3 v17 trailer 全 0 / GNOME 七件 0 新 note）+ `reports/mobian-fork-ci-diagnosis-20261130.md`（salsa fork 分支 CI 红的定因 = Mobian 包装与 Debian 通用 salsa-ci 不兼容，非内容问题）。
 > **★2026-11-26 拆分**：本表只留「号 / 维度 / 状态 / 详情」；**开放项、需设备、权威指针逐行在 `TASKS/dim/D##.md`**
 > （每份 = 拆分前原行逐字；索引 = `TASKS/dim/README.md`）。要看某维度的现状全文就点进去，别在本表里塞长文。
 
