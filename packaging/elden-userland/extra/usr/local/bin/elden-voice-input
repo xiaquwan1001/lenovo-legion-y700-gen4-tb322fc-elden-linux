@@ -16,39 +16,94 @@
 #   VOICE_INPUT_BIN   默认 /tmp/voice-whisper-cli   （由 tools/voice-stt/voice-stt.sh e2e --device-local 推送；
 #                     正式部署应放 /var/lib/elden/voice/whisper-cli）
 #   VOICE_INPUT_MODEL 默认 /tmp/voice-model.bin
-#   VOICE_INPUT_DB    静音门阈值，默认 -40 dB（max_volume 低于它 ⇒ 不转写不上屏，exit 2）
 #   VOICE_INPUT_WL    Wayland socket 名，默认 wayland-0（su -l 登录环境给的 wayland-1 是错的，2026-11-30 实测）
 #
-# 退出码：0 成功上屏 / 2 判定静音（无语音，刻意不上屏）/ 1 其它失败
+# 防幻觉三道闸（2026-11-30，见 reports/voice-vad-antihallucination-20261130.md）：
+#   ① 底噪自适应能量门 noise_gate：录完先按 10 ms 帧算 RMS，取 10 分位 = 噪声地板 floor，
+#      阈值 = max(floor + VOICE_INPUT_NOISE_OFFSET[默认 8 dB], VOICE_INPUT_NOISE_ABS[默认 −50 dB] 绝对下限)。
+#      max_volume < 阈值 ⇒ 无语音，exit 2（旧版固定 −40 dB 挡不住真实底噪 −15…−38 dB ⇒ 幻觉上屏，已废）。
+#   ② whisper 侧 VAD：whisper-cli --vad -vm <silero ggml>（默认 /var/lib/elden/voice/vad.bin），
+#      无语音段直接不送解码器；另加 -sns 抑制非语音 token。
+#   ③ 结果闸 result_gate：转写命中幻觉黑名单（VOICE_INPUT_HALLUC_RE）或 token 概率几何均值
+#      < VOICE_INPUT_MIN_P（默认 0.7）⇒ 判幻觉，不上屏，exit 2。不做语义模型过滤，保持可解释。
+#
+# 退出码：0 成功上屏 / 2 判定无语音或幻觉（刻意不上屏）/ 1 其它失败
 set -u
 
 BIN=${VOICE_INPUT_BIN:-/tmp/voice-whisper-cli}
 MODEL=${VOICE_INPUT_MODEL:-/tmp/voice-model.bin}
-DB=${VOICE_INPUT_DB:--40}
 WL=${VOICE_INPUT_WL:-wayland-0}
 REC_SEC=${VOICE_INPUT_SECONDS:-6}
+# 三道闸参数（可配）
+NOISE_OFFSET=${VOICE_INPUT_NOISE_OFFSET:-8}    # 阈值 = 噪声地板 + 8 dB
+NOISE_ABS=${VOICE_INPUT_NOISE_ABS:--50}        # 绝对下限：地板过低（数字静音）时兜底
+MIN_P=${VOICE_INPUT_MIN_P:-0.7}                # token 概率几何均值低于此 ⇒ 判幻觉
+VAD=${VOICE_INPUT_VAD:-1}                      # 1 = 启用 whisper VAD（需 VAD_MODEL 或默认路径在位）
+VAD_MODEL=${VOICE_INPUT_VAD_MODEL:-}
+HALLUC_RE=${VOICE_INPUT_HALLUC_RE:-'字幕製作|字幕制作|貝爾|贝尔|請不吝點贊|请不吝点赞|謝謝觀看|谢谢观看|明見萬里|明见万里|訂閱|订阅|感謝收看|感谢收看'}
 WAV=/tmp/voice-input.wav
 XTMP=/tmp/voice-input.txt
 
 fail() { echo "ERROR: $*" >&2; exit 1; }
 log() { echo "voice-input: $*"; }
 
-# 静音幻觉门：whisper 会把静音段幻觉成「哦」，必须先过能量门。
-# stdout = max_volume 读数；静音（< $DB）时 exit 2。
-silence_gate() {
-	[ -f "$1" ] || { echo "max_volume=no-such-file" >&2; return 1; }
-	_mv=$(ffmpeg -hide_banner -i "$1" -af volumedetect -f null - 2>&1 \
-		| sed -n 's/.*max_volume: \(-\?[0-9.]*\) dB/max_volume=\1/p' | tail -1)
-	[ -n "$_mv" ] || { echo "max_volume=unreadable"; return 0; }
-	echo "$_mv"
-	awk -v v="${_mv#max_volume=}" -v t="$DB" 'BEGIN{exit !(v < t)}' && return 2
-	return 0
+# ① 底噪自适应能量门。
+# 实现：ffmpeg 按 160 样本（16 kHz ⇒ 10 ms）分帧，astats 逐帧 RMS_level 经 ametadata 打到 stdout；
+# floor = 全帧 RMS 的 10 分位；thresh = max(floor+NOISE_OFFSET, NOISE_ABS)；max_volume < thresh ⇒ exit 2。
+# stdout 输出 "floor=… thresh=… max=…" 读数（供 fixture 报告取证）；探测失败 ⇒ 放行并告警（与旧版口径一致）。
+noise_gate() {
+	[ -f "$1" ] || { echo "gate=no-such-file" >&2; return 1; }
+	_rms=$(ffmpeg -hide_banner -nostats -i "$1" -map 0:a \
+		-af "asetnsamples=160,astats=metadata=1:reset=1,ametadata=mode=print:key=lavfi.astats.Overall.RMS_level:file=-" \
+		-f null - 2>/dev/null \
+		| sed -n 's/.*RMS_level=\(-\?[0-9.]*\)/\1/p' | sed 's/^-inf$/-999/')
+	[ -n "$_rms" ] || { echo "gate=unreadable"; return 0; }
+	_readings=$(printf '%s\n' "$_rms" | sort -g | awk -v off="$NOISE_OFFSET" -v abs="$NOISE_ABS" '
+		{v[NR]=$1}
+		END{
+			fl=v[int(NR*0.1)+1]; if (fl < -900) fl = v[1];
+			mx=v[NR];
+			th=fl+off; if (th < abs) th = abs;
+			printf "floor=%.1f thresh=%.1f max=%.1f", fl, th, mx;
+			exit (mx < th) ? 2 : 0
+		}')
+	_rc=$?
+	echo "$_readings"
+	return $_rc
 }
 
+# ②+③ STT + 结果闸。stdout = 文本；return 0 过闸 / 2 幻觉黑名单 / 3 置信度低 / 1 失败。
 stt() {
 	[ -x "$BIN" ] || fail "whisper-cli 不在位（$BIN）；主机跑 tools/voice-stt/voice-stt.sh e2e --device-local 可推送测试件，正式部署放 /var/lib/elden/voice/"
 	[ -f "$MODEL" ] || fail "模型不在位（$MODEL）"
-	"$BIN" -m "$MODEL" -l zh -nt -f "$1" 2>/dev/null | grep -v '^$' | tr -d '\r'
+	_vadflags=""
+	if [ "$VAD" = 1 ]; then
+		if [ -z "$VAD_MODEL" ]; then
+			for _c in /var/lib/elden/voice/vad.bin /tmp/vad.bin; do
+				[ -f "$_c" ] && VAD_MODEL=$_c && break
+			done
+		fi
+		[ -n "$VAD_MODEL" ] && _vadflags="--vad -vm $VAD_MODEL" \
+			|| log "VAD 模型不在位（/var/lib/elden/voice/vad.bin）⇒ 本轮跳过 VAD（仅剩①③两道闸）"
+	fi
+	if command -v jq >/dev/null 2>&1; then
+		# -ojf：逐 token 带 p（概率）⇒ 置信度 = token p 的几何均值（2026-11-30 实测：真语音 ≈0.99，幻觉 ≈0.52）
+		_oj=$(mktemp /tmp/voice-input-oj.XXXXXX)
+		# stdout 丢弃：-ojf 模式下 whisper 仍会把纯文本打到 stdout，不弃会混进 command substitution（实测成重复文本）
+		"$BIN" -m "$MODEL" -l zh -nt -sns $_vadflags -ojf -of "$_oj" -f "$1" >/dev/null 2>&1
+		_j=$_oj.json
+		_text=$(jq -r '[.transcription[].text] | join("")' "$_j" 2>/dev/null | tr -d '\r' | sed 's/[(_（\[]*\[_\?[A-Za-z_0-9]*_\]\([)）\]]*\)//g')
+		_conf=$(jq -r '[.transcription[].tokens[].p] | if length==0 then 0 else (map(log) | add/length | exp) end' "$_j" 2>/dev/null)
+		rm -f "$_oj" "$_j"
+		echo "$_text" | grep -qE "$HALLUC_RE" && return 2
+		awk -v c="${_conf:-0}" -v t="$MIN_P" 'BEGIN{exit !(c < t)}' && return 3
+		printf '%s' "$_text" | grep -v '^$'
+		return 0
+	fi
+	# 无 jq 的退化路径：纯 stdout，无置信度闸（黑名单仍在 caller 之外丢失 ⇒ 告警）
+	log "jq 不在位 ⇒ 无置信度闸（降级）"
+	"$BIN" -m "$MODEL" -l zh -nt $_vadflags -f "$1" 2>/dev/null | grep -v '^$' | tr -d '\r'
+	return 0
 }
 
 inject() {
@@ -77,11 +132,17 @@ cmd_run() {
 		[ -s "$WAV" ] || fail "录音为空（$WAV）"
 		_wav=$WAV
 	fi
-	_mv=$(silence_gate "$_wav") && _sg=0 || _sg=$?
-	[ "$_sg" = 2 ] && { echo "SILENT $_mv ⇒ 无语音，不上屏（exit 2）"; exit 2; }
-	log "silence-gate: $_mv（阈值 ${DB} dB）⇒ 有语音"
-	_text=$(stt "$_wav")
-	[ -n "${_text:-}" ] || { log "空转写 ⇒ 不注入"; exit 1; }
+	# ① 底噪自适应能量门
+	_gd=$(noise_gate "$_wav") && _sg=0 || _sg=$?
+	[ "$_sg" = 2 ] && { echo "NO-SPEECH $_gd（floor+${NOISE_OFFSET}dB，下限 ${NOISE_ABS}dB）⇒ 不转写、不上屏（exit 2）"; exit 2; }
+	[ "$_sg" = 0 ] || { echo "NOISE-GATE WARN: $_gd（探测失败，放行）"; }
+	log "noise-gate: $_gd ⇒ 能量过门"
+	# ②③ STT + 结果闸
+	_stt_rc=0
+	_text=$(stt "$_wav") || _stt_rc=$?
+	[ "$_stt_rc" = 2 ] && { log "结果闸：命中幻觉黑名单 ⇒ 不上屏（exit 2）"; exit 2; }
+	[ "$_stt_rc" = 3 ] && { log "结果闸：置信度低于 $MIN_P ⇒ 疑似幻觉，不上屏（exit 2）"; exit 2; }
+	[ "$_stt_rc" = 0 ] && [ -n "${_text:-}" ] || { log "空转写（VAD 判无语音/能量太低）⇒ 不上屏（exit 2）"; exit 2; }
 	log "STT: [$_text]"
 	[ "${_dry:-0}" = 1 ] && { log "(dry-run，未注入)"; return 0; }
 	inject "$_text"
@@ -96,7 +157,7 @@ cmd_selftest() {
 	chk_not() { _l=$1; shift; if "$@" >/dev/null 2>&1; then echo "  FAIL  $_l（应为反例）"; ST_FAIL=$((ST_FAIL + 1)); else echo "  ok    $_l"; fi; }
 	# 1-3 依赖件
 	chk "1 pw-record 在 PATH"            sh -c 'command -v pw-record'
-	chk "2 ffmpeg 在 PATH（静音门用）"    sh -c 'command -v ffmpeg'
+	chk "2 ffmpeg 在 PATH（噪声门用）"    sh -c 'command -v ffmpeg'
 	chk "3 wl-copy + ydotool 在 PATH"    sh -c 'command -v wl-copy && command -v ydotool'
 	# 4-5 STT 引擎件（测试推送 /tmp 或正式 /var/lib/elden/voice 均可）
 	chk "4 whisper-cli 可执行件在位"      test -x "$BIN" -o -x /var/lib/elden/voice/whisper-cli
@@ -106,11 +167,12 @@ cmd_selftest() {
 	chk "7 Wayland socket 在位"          test -S "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/$WL"
 	# 8 fixture wav 在位（--wav 无人验证入口的输入件）
 	chk "8 fixture wav 在位（/tmp 或 voice-stt 产物）" sh -c 'test -f /tmp/voice-stt-fixture.wav || test -f /tmp/voice-input.wav'
-	# 9-11 静音门行为（ffmpeg 现造样本，主机/设备都能跑）
+	# 9-11 底噪自适应门行为（ffmpeg 现造样本，主机/设备都能跑）
+	#      第 10 条改用「0.2s 有声/0.2s 无声」的门控正弦：纯持续正弦的地板≈峰值，会被自适应门正确拦下。
 	_sd=$(mktemp -d)
-	chk    "9 静音门：纯静音 wav ⇒ exit 2"  sh -c "ffmpeg -loglevel error -y -f lavfi -i anullsrc=r=16000:cl=mono -t 1 -c:a pcm_s16le '$_sd/s.wav' && $0 __gate_only '$_sd/s.wav' >/dev/null 2>&1; test \$? -eq 2"
-	chk    "10 静音门：正弦 1 kHz 有声 ⇒ 过门" sh -c "ffmpeg -loglevel error -y -f lavfi -i 'sine=frequency=1000:duration=1' -ar 16000 -ac 1 -c:a pcm_s16le '$_sd/t.wav' && $0 __gate_only '$_sd/t.wav' >/dev/null 2>&1; test \$? -eq 0"
-	chk_not "11 静音门：不存在的文件应失败"   sh -c "$0 __gate_only '$_sd/none.wav'"
+	chk    "9 噪声门：纯静音 wav ⇒ exit 2"  sh -c "ffmpeg -loglevel error -y -f lavfi -i anullsrc=r=16000:cl=mono -t 1 -c:a pcm_s16le '$_sd/s.wav' && $0 __gate_only '$_sd/s.wav' >/dev/null 2>&1; test \$? -eq 2"
+	chk    "10 噪声门：门控正弦（有声段）⇒ 过门" sh -c "ffmpeg -loglevel error -y -f lavfi -i \"sine=frequency=1000:duration=1,volume='if(lt(mod(t,0.4),0.2),1,0)':eval=frame\" -ar 16000 -ac 1 -c:a pcm_s16le '$_sd/t.wav' && $0 __gate_only '$_sd/t.wav' >/dev/null 2>&1; test \$? -eq 0"
+	chk_not "11 噪声门：不存在的文件应失败"   sh -c "$0 __gate_only '$_sd/none.wav'"
 	rm -rf "$_sd"
 	# 12-13 参数健壮性
 	chk_not "12 --wav 缺文件名应失败"       sh -c "$0 --wav"
@@ -119,8 +181,8 @@ cmd_selftest() {
 	echo "RESULT FAIL ($ST_FAIL checks failed)"; return 1
 }
 
-# 内部钩子：selftest 第 9-11 条复用 silence_gate 本体（保证自检验的就是跑的那份代码）
-if [ "${1:-}" = "__gate_only" ]; then shift; silence_gate "$@" >/dev/null; exit $?; fi
+# 内部钩子：selftest 第 9-11 条复用 noise_gate 本体（保证自检验的就是跑的那份代码）
+if [ "${1:-}" = "__gate_only" ]; then shift; noise_gate "$@" >/dev/null; exit $?; fi
 
 WAVFILE=""; _dry=0; _clear=0
 while [ $# -gt 0 ]; do
@@ -130,7 +192,7 @@ while [ $# -gt 0 ]; do
 		--clear)    _clear=1; shift ;;
 		--seconds)  REC_SEC=${2:?--seconds 需要数字}; shift 2 ;;
 		--selftest) cmd_selftest; exit $? ;;
-		-h|--help)  sed -n '2,28p' "$0"; exit 0 ;;
+		-h|--help)  sed -n '2,42p' "$0"; exit 0 ;;
 		*) fail "未知参数 $1" ;;
 	esac
 done

@@ -1,0 +1,541 @@
+#!/usr/bin/env python3
+# elden-vosk-bridge —— 把 Stevia 0.59 自带的「语音输入」接到 whisper.cpp
+#
+# 协议**逐行抄自** Stevia 0.59 源码 `src/pos-speech-input.c`（不按 vosk 文档臆测）：
+#   · :32  VOSK_SERVER_URL "http://127.0.0.1:2700"    客户端主动连 ws://127.0.0.1:2700
+#   · :33  SAMPLE_RATE "16000"
+#   · :34  VOSK_CHUNK_SIZE 4000                       ≥4000 字节才发一帧（=125 ms @16k mono S16LE）
+#   · :108/:109 达到阈值即 send_binary（裸 PCM，无包头）
+#   · :270 连上后先发 text：{ "config" : { "sample_rate" : 16000 } }
+#   · :311 关闭语音输入时发 text：{"reset" : 1}（**不发 close**，连接保持）
+#   · :183/:184  服务端 → text {"partial": "<str>"} ⇒ 走 preedit
+#   · :193-:210  服务端 → text {"result": [{"word":s,"start":f,"end":f}, …]}
+#                ⇒ 客户端 g_strjoinv(" ", words) 得到最终文本，走 commit
+#   · :129  录音管道 pulsesrc → S16LE,1ch,16000，故本桥收的就是这一格式
+#
+# 因此本桥 = 「2700 端口上的伪 vosk server」：收 PCM → 分段 → whisper.cpp → 回 result。
+#
+# 用法：
+#   elden-vosk-bridge                     # 前台监听 127.0.0.1:2700
+#   elden-vosk-bridge --dry-run           # 走同一协议但**不调用 whisper**（只回 {"result": []}）
+#   elden-vosk-bridge --selftest          # 自检（11 条，不需要 whisper/音频设备）
+#   elden-vosk-bridge --print-config      # 只打印生效配置
+#
+# 环境（默认值见 DEFAULTS）：
+#   ELDEN_VOSK_WHISPER  默认 /var/lib/elden/voice/whisper-cli
+#   ELDEN_VOSK_MODEL    默认 /var/lib/elden/voice/model.bin
+#   ELDEN_VOSK_LANG     默认 zh（whisper -l；协议本身不带语言字段，只能这里配）
+#   ELDEN_VOSK_THREADS  默认 4
+#
+# 退出码：0 正常 / 1 失败 / 2 参数错
+import argparse
+import array
+import asyncio
+import json
+import logging
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import wave
+
+try:
+    from websockets.asyncio.server import serve
+except ImportError:  # pragma: no cover - 缺库时给一句人话
+    sys.stderr.write("elden-vosk-bridge: 缺 python3-websockets（apt-get install -y python3-websockets）\n")
+    raise SystemExit(2)
+
+log = logging.getLogger("elden-vosk-bridge")
+
+# ── 协议常量（对应 pos-speech-input.c 的行号见文件头）────────────────────────
+HOST = "127.0.0.1"
+PORT = 2700
+SAMPLE_RATE = 16000
+BYTES_PER_SAMPLE = 2
+CHUNK_BYTES = 4000                     # :34 VOSK_CHUNK_SIZE
+
+DEFAULTS = {
+    "whisper": os.environ.get("ELDEN_VOSK_WHISPER", "/var/lib/elden/voice/whisper-cli"),
+    "model": os.environ.get("ELDEN_VOSK_MODEL", "/var/lib/elden/voice/model.bin"),
+    "lang": os.environ.get("ELDEN_VOSK_LANG", "zh"),
+    "threads": int(os.environ.get("ELDEN_VOSK_THREADS", "4")),
+    # 分段：语音后静音 SILENCE_TAIL 秒 ⇒ 收一段；reset 立即收段
+    "min_seg": 0.40,
+    "silence_tail": 0.90,
+    "max_seg": 30.0,
+    "silence_db": -40.0,               # 与 elden-voice-input 的能量门同口径（防 whisper 静音幻觉）
+    "workdir": os.environ.get("ELDEN_VOSK_WORKDIR", ""),
+}
+
+# whisper 对静音/噪声的典型幻觉输出：命中即当空文本（与 elden-voice-input 同思路，不依赖 jq）
+HALLUC_RE = re.compile(r"^\s*[\[(（【]?\s*(blank_audio|silence|music|inaudible|"
+                       r"字幕由|请不吝点赞|订阅|谢谢观看|感谢观看)", re.I)
+
+
+def _db(peak):
+    return 20.0 * math.log10(peak / 32768.0) if peak > 0 else -999.0
+
+
+def _peak_db(pcm):
+    """S16LE 裸 PCM 的峰值 dBFS（array 的 min/max 在 C 里跑，够快）。"""
+    n = len(pcm) // BYTES_PER_SAMPLE
+    if n == 0:
+        return -999.0
+    a = array.array("h")
+    a.frombytes(pcm[:n * BYTES_PER_SAMPLE])
+    if sys.byteorder == "big":
+        a.byteswap()
+    return _db(max(max(a), -min(a)))
+
+
+def _pcm_to_wav(pcm, path, rate=SAMPLE_RATE):
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(BYTES_PER_SAMPLE)
+        w.setframerate(rate)
+        w.writeframes(pcm)
+
+
+class Segmenter:
+    """把 4000 字节一帧的裸 PCM 攒成「一段」，用峰值能量做 VAD。"""
+
+    def __init__(self, cfg):
+        self.cfg = cfg
+        self.reset()
+
+    def reset(self):
+        self.buf = bytearray()
+        self.carry = b""                    # 奇数帧跨帧补齐
+        self.last_voice = None
+        self.speaking = False               # 本段是否见过语音
+        self.frames = 0
+        self.bytes_total = 0
+
+    def add(self, pcm, now):
+        if self.carry:
+            pcm = self.carry + pcm
+            self.carry = b""
+        if len(pcm) % BYTES_PER_SAMPLE:
+            self.carry = pcm[-1:]
+            pcm = pcm[:-1]
+        if not pcm:
+            return
+        self.buf += pcm
+        self.frames += 1
+        self.bytes_total += len(pcm)
+        if _peak_db(pcm) > self.cfg["silence_db"]:
+            self.last_voice = now
+            self.speaking = True
+
+    @property
+    def duration(self):
+        return len(self.buf) / float(SAMPLE_RATE * BYTES_PER_SAMPLE)
+
+    def should_flush(self, now):
+        if not self.buf:
+            return False
+        if self.duration >= self.cfg["max_seg"]:
+            return True
+        if not self.speaking:
+            # 一整段都是静音：攒够 1 个 tail 就丢掉（回空 result，免得养大缓冲）
+            return self.duration >= self.cfg["silence_tail"]
+        if self.duration < self.cfg["min_seg"]:
+            return False
+        return (now - (self.last_voice or now)) >= self.cfg["silence_tail"]
+
+    def take(self):
+        pcm = bytes(self.buf)
+        stats = {"bytes": len(pcm), "duration": round(self.duration, 2),
+                 "frames": self.frames, "peak_db": round(_peak_db(pcm), 1),
+                 "speaking": self.speaking}
+        self.reset()
+        return pcm, stats
+
+
+class WhisperTranscriber:
+    def __init__(self, cfg):
+        self.cfg = cfg
+
+    def available(self):
+        return os.access(self.cfg["whisper"], os.X_OK) and os.path.isfile(self.cfg["model"])
+
+    def __call__(self, pcm, stats):
+        """返回 (文本, 说明)。文本 '' = 空/静音。"""
+        if stats["peak_db"] < self.cfg["silence_db"]:
+            return "", "silence-gate(peak %.1f dB < %.0f dB)" % (stats["peak_db"], self.cfg["silence_db"])
+        if not self.available():
+            return "", "whisper 件不在位（%s / %s）" % (self.cfg["whisper"], self.cfg["model"])
+        wd = self.cfg["workdir"]
+        if wd:
+            os.makedirs(wd, exist_ok=True)
+        fd, wav = tempfile.mkstemp(prefix="voskbr-", suffix=".wav", dir=wd or None)
+        os.close(fd)
+        try:
+            _pcm_to_wav(pcm, wav)
+            cmd = [self.cfg["whisper"], "-m", self.cfg["model"],
+                   "-l", self.cfg["lang"], "-nt", "-t", str(self.cfg["threads"]), "-f", wav]
+            t0 = time.time()
+            try:
+                out = subprocess.run(cmd, capture_output=True, text=True,
+                                     timeout=max(30.0, stats["duration"] * 8 + 30))
+            except subprocess.TimeoutExpired:
+                return "", "whisper 超时（%.0fs 音频）" % stats["duration"]
+            txt = _clean(out.stdout)
+            return txt, "whisper %.1fs → %r (rc=%d)" % (time.time() - t0, txt[:60], out.returncode)
+        finally:
+            try:
+                os.unlink(wav)
+            except OSError:
+                pass
+
+
+def _clean(stdout):
+    keep = []
+    for line in stdout.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        if re.match(r"^(whisper_|ggml_|main:|system_info|error:|failed)", line):
+            continue
+        keep.append(line)
+    txt = " ".join(keep).strip()
+    txt = re.sub(r"[\[(（【]\s*(BLANK_AUDIO|Silence|Music|inaudible)\s*[\])）】]", "", txt, flags=re.I)
+    txt = txt.strip()
+    if HALLUC_RE.match(txt):
+        return ""
+    return txt
+
+
+def _result_json(text, duration):
+    """{"result":[{"word","start","end"}]} —— 客户端 g_strjoinv(" ", words) 复原文本。
+    中文 whisper 输出无空格 ⇒ 单 word ⇒ join 后与原文逐字一致。"""
+    words = text.split()
+    if not words:
+        return json.dumps({"result": []}, separators=(",", ":"))
+    step = (duration or 0.01) / len(words)
+    items = [{"word": w, "start": round(i * step, 2), "end": round((i + 1) * step, 2)}
+             for i, w in enumerate(words)]
+    return json.dumps({"result": items}, separators=(",", ":"), ensure_ascii=False)
+
+
+class Bridge:
+    def __init__(self, cfg, dry_run=False, transcriber=None):
+        self.cfg = cfg
+        self.dry_run = dry_run
+        self.transcriber = transcriber or WhisperTranscriber(cfg)
+        self.busy = False
+        self.stats = {"connections": 0, "rejected": 0, "frames": 0, "bytes": 0,
+                      "segments": 0, "texts": 0, "errors": 0}
+        self.last_text = ""
+
+    # ── 一段收尾：落盘 → STT → 回 result ─────────────────────────────────
+    async def _finish(self, conn, seg, reason):
+        pcm, stats = seg.take()
+        self.stats["segments"] += 1
+        text, note = "", ""
+        if self.dry_run:
+            note = "dry-run：不调用 whisper"
+        elif not stats["speaking"] or stats["duration"] < self.cfg["min_seg"]:
+            note = "太短/无语音（%.2fs），回空 result" % stats["duration"]
+        else:
+            try:
+                text, note = await asyncio.to_thread(self.transcriber, pcm, stats)
+            except Exception as e:                      # 任何 STT 爆炸都不许带走连接
+                self.stats["errors"] += 1
+                text, note = "", "STT 异常：%s" % e
+        payload = _result_json(text, stats["duration"])
+        log.info("segment[%s] %.2fs peak=%sB %sdB frames=%d → %s | %s",
+                 reason, stats["duration"], stats["bytes"], stats["peak_db"],
+                 stats["frames"], payload[:120], note)
+        try:
+            await conn.send(payload)
+        except Exception:
+            return
+        if text:
+            self.stats["texts"] += 1
+            self.last_text = text
+
+    async def handler(self, conn):
+        if self.busy:
+            self.stats["rejected"] += 1
+            log.warning("第二连接被拒（%s）：同一时刻只服务一个 stevia 连接", conn.remote_address)
+            await conn.close(1013, "busy")
+            return
+        self.busy = True
+        self.stats["connections"] += 1
+        seg = Segmenter(self.cfg)
+        sample_rate = None
+        peer = conn.remote_address
+        log.info("连接建立 %s", peer)
+
+        async def monitor():
+            """每 100 ms 判一次分段（接收循环里不能阻塞）。"""
+            while True:
+                await asyncio.sleep(0.1)
+                if seg.should_flush(time.time()):
+                    await self._finish(conn, seg, "vad")
+
+        mon = asyncio.create_task(monitor())
+        try:
+            async for msg in conn:
+                now = time.time()
+                if isinstance(msg, bytes):
+                    self.stats["frames"] += 1
+                    self.stats["bytes"] += len(msg)
+                    if not seg.buf and not seg.carry:
+                        # 段首：清掉上一段可能残留的 preedit（partial 空串；客户端对空串直接 return）
+                        try:
+                            await conn.send('{"partial":""}')
+                        except Exception:
+                            pass
+                    seg.add(msg, now)
+                    continue
+                # ── text 帧：config / reset / 任何脏数据 ──
+                try:
+                    obj = json.loads(msg)
+                except Exception:
+                    self.stats["errors"] += 1
+                    log.warning("非 JSON text 帧（%d 字节）已忽略：%r", len(msg), msg[:80])
+                    continue
+                if not isinstance(obj, dict):
+                    self.stats["errors"] += 1
+                    log.warning("JSON 根不是对象，已忽略：%r", msg[:80])
+                    continue
+                if "config" in obj:
+                    c = obj.get("config")
+                    sample_rate = c.get("sample_rate") if isinstance(c, dict) else None
+                    log.info("收到 config: %s（协议实际只有 sample_rate；本桥固定 16 kHz）", msg[:120])
+                    if sample_rate not in (None, SAMPLE_RATE, str(SAMPLE_RATE)):
+                        log.warning("客户端声明采样率 %r ≠ %d：按 %d 处理", sample_rate, SAMPLE_RATE, SAMPLE_RATE)
+                    continue
+                if "reset" in obj:
+                    log.info("收到 reset: %s ⇒ 收段并回最终 result（连接保持，客户端不会发 close）", msg[:80])
+                    await self._finish(conn, seg, "reset")
+                    continue
+                self.stats["errors"] += 1
+                log.warning("未知 text 帧已忽略：%r", msg[:120])
+        except Exception as e:                          # 客户端粗暴断开等
+            if e.__class__.__name__ not in ("ConnectionClosed", "ConnectionClosedOK", "ConnectionClosedError"):
+                self.stats["errors"] += 1
+                log.warning("会话异常：%s: %s", e.__class__.__name__, e)
+        finally:
+            mon.cancel()
+            try:
+                await mon
+            except (asyncio.CancelledError, Exception):
+                pass
+            # 连接断了但还有没结算的音频：尽力收一段（只记日志，客户端已走）
+            if seg.buf and seg.speaking and seg.duration >= self.cfg["min_seg"]:
+                try:
+                    await self._finish(conn, seg, "eof")
+                except Exception:
+                    pass
+            self.busy = False
+            log.info("连接关闭 %s（累计 %s）", peer, self.stats)
+
+
+# ── 自检 ───────────────────────────────────────────────────────────────────
+SELFTEST_TEXT = "大家好这是桥自检"
+
+
+def _stub_transcriber(pcm, stats):
+    """selftest 用的假 STT：不依赖 whisper/模型，稳定返回固定文本。"""
+    return (SELFTEST_TEXT if stats["peak_db"] > -40 else ""), "stub"
+
+
+async def _selftest(timeout=20.0):
+    from websockets.asyncio.client import connect
+    cfg = dict(DEFAULTS)
+    bridge = Bridge(cfg, transcriber=_stub_transcriber)
+    server = await serve(bridge.handler, HOST, 0, max_size=2 ** 20, compression=None)
+    port = server.sockets[0].getsockname()[1]
+    uri = "ws://%s:%d" % (HOST, port)
+    checks = []
+
+    def chk(name, cond, detail=""):
+        checks.append((bool(cond), name, detail))
+        print("%s  %s%s" % ("PASS" if cond else "FAIL", name, ("  [%s]" % detail) if detail else ""))
+
+    def loud(seconds=1.0, amp=8000):
+        n = int(SAMPLE_RATE * seconds)
+        a = array.array("h", [int(amp * math.sin(2 * math.pi * 440 * i / SAMPLE_RATE)) for i in range(n)])
+        return a.tobytes()
+
+    try:
+        # 1) 握手 + config 帧
+        ws = await connect(uri, compression=None, open_timeout=timeout)
+        await ws.send('{ "config" : { "sample_rate" : 16000 } }')
+        chk("① 握手 + config 帧（原样抄自 pos-speech-input.c:270）", True)
+
+        # 2) {"partial":""} 段首应答
+        await ws.send(loud(0.1))
+        m = json.loads(await asyncio.wait_for(ws.recv(), timeout))
+        chk("② 段首回 {\"partial\":\"\"}（客户端空串直接 return，安全）", m == {"partial": ""}, json.dumps(m)[:40])
+
+        # 3) 脏 text 帧不崩（非 UTF-8 由 websockets 层挡，这里打非 JSON / 非对象 / 未知键）
+        for bad in ("not json", '{"junk":1}', "[1,2,3]", '"str"', "{"):
+            await ws.send(bad)
+        await ws.send("x" * 100000)                      # 100 KB 单帧
+        await ws.send(b"\x00\x01\x02")                   # 奇数长度二进制
+        await ws.send(b"")                               # 空二进制帧
+        await ws.send('{ "config" : { "sample_rate" : 16000 } }')
+        alive = await _speak_roundtrip(ws, timeout)
+        chk("③ 5 种脏 text 帧 + 100KB 帧 + 奇数/空二进制帧后连接仍活", alive == SELFTEST_TEXT,
+            "got=%r" % alive)
+
+        # 4) 语音 → result 含正确文本（reset 触发收段）
+        await ws.send(loud(1.0))
+        await ws.send('{"reset" : 1}')
+        got = await _read_result(ws, timeout)
+        chk("④ 语音 + {\"reset\":1} ⇒ result 文本 = %r" % SELFTEST_TEXT,
+            got == SELFTEST_TEXT, "got=%r" % got)
+
+        # 5) 空音频（无语音）→ 空 result
+        await ws.send(b"\x00\x00" * 16000 * 2)           # 2 s 纯 0
+        await ws.send('{"reset" : 1}')
+        got = await _read_result(ws, timeout)
+        chk("⑤ 纯静音 ⇒ {\"result\":[]}（客户端不 emit text）", got == "", "got=%r" % got)
+
+        # 6) 无 reset 也能靠 VAD 收段（模拟 stevia 一直开着麦克风）
+        await ws.send(loud(1.0))
+        await asyncio.sleep(cfg["silence_tail"] + 0.6)
+        got = await _read_result(ws, timeout)
+        chk("⑥ 不发 reset、仅靠 %0.1fs 静音尾 ⇒ VAD 自动收段出文本" % cfg["silence_tail"],
+            got == SELFTEST_TEXT, "got=%r" % got)
+
+        # 7) 并发第二连接被拒（1013）
+        ws2 = await connect(uri, compression=None, open_timeout=timeout)
+        try:
+            await asyncio.wait_for(ws2.recv(), 5)
+            code = None
+        except Exception as e:
+            code = getattr(e, "code", None) or getattr(e, "rcvd", None)
+            code = getattr(code, "code", code)
+        closed = ws2.state.name != "OPEN" or code is not None
+        chk("⑦ 并发第二条连接被拒（close 1013 busy）", closed, "code=%s state=%s" % (code, ws2.state.name))
+        await ws2.close()
+
+        # 8) 第一条连接不受影响
+        got = await _speak_roundtrip(ws, timeout)
+        chk("⑧ 拒掉第二条后第一条仍可用", got == SELFTEST_TEXT, "got=%r" % got)
+        await ws.close()
+
+        # 9) 断开后槽位释放，可重连
+        await asyncio.sleep(0.3)
+        ws3 = await connect(uri, compression=None, open_timeout=timeout)
+        ok3 = await _speak_roundtrip(ws3, timeout)
+        chk("⑨ 前一连接断开后新连接可接入（busy 槽位释放）", ok3 == SELFTEST_TEXT, "got=%r" % ok3)
+        await ws3.close()
+
+        # 10) 服务端计数自洽
+        await asyncio.sleep(0.3)          # 等最后一条连接的 finally 跑完
+        st = dict(bridge.stats)
+        chk("⑩ 统计自洽（connections=%d ≥1、rejected=%d=1、segments=%d ≥4）"
+            % (st["connections"], st["rejected"], st["segments"]),
+            st["connections"] >= 2 and st["rejected"] == 1 and st["segments"] >= 4, json.dumps(st))
+
+        # 11) 纯函数：result JSON 复原文本（模拟客户端 g_strjoinv(" ", words)）
+        p = json.loads(_result_json(SELFTEST_TEXT, 1.2))
+        joined = " ".join(w["word"] for w in p["result"])
+        chk("⑪ result JSON → 客户端 g_strjoinv 复原逐字一致", joined == SELFTEST_TEXT, "joined=%r" % joined)
+    finally:
+        server.close()
+        await server.wait_closed()
+
+    ok = sum(1 for c in checks if c[0])
+    print("RESULT %s %d/%d" % ("PASS" if ok == len(checks) else "FAIL", ok, len(checks)))
+    return 0 if ok == len(checks) else 1
+
+
+async def _speak_roundtrip(ws, timeout):
+    """推 0.6 s 语音 + reset，返回 result 文本（用来判「连接还活着且能出文本」）。"""
+    n = int(SAMPLE_RATE * 0.6)
+    a = array.array("h", [int(8000 * math.sin(2 * math.pi * 440 * i / SAMPLE_RATE)) for i in range(n)])
+    await ws.send(a.tobytes())
+    await ws.send('{"reset" : 1}')
+    return await _read_result(ws, timeout)
+
+
+async def _roundtrip(ws, pcm):
+    await ws.send(pcm)
+    try:
+        m = await asyncio.wait_for(ws.recv(), 3)
+        return True
+    except Exception:
+        return False
+
+
+async def _read_result(ws, timeout, want_partial_first=True):
+    """读到第一条含 result 的帧为止。"""
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + timeout
+    while loop.time() < deadline:
+        try:
+            m = json.loads(await asyncio.wait_for(ws.recv(), max(0.1, deadline - loop.time())))
+        except asyncio.TimeoutError:
+            return None
+        except Exception:
+            return None
+        if isinstance(m, dict) and "result" in m:
+            return " ".join(w.get("word", "") for w in m["result"])
+    return None
+
+
+def main(argv):
+    ap = argparse.ArgumentParser(add_help=True, description="Stevia 0.59 语音输入 → whisper.cpp 桥")
+    ap.add_argument("--listen", default="%s:%d" % (HOST, PORT))
+    ap.add_argument("--whisper", default=DEFAULTS["whisper"])
+    ap.add_argument("--model", default=DEFAULTS["model"])
+    ap.add_argument("--lang", default=DEFAULTS["lang"])
+    ap.add_argument("--threads", type=int, default=DEFAULTS["threads"])
+    ap.add_argument("--silence-db", type=float, default=DEFAULTS["silence_db"])
+    ap.add_argument("--silence-tail", type=float, default=DEFAULTS["silence_tail"])
+    ap.add_argument("--min-seg", type=float, default=DEFAULTS["min_seg"])
+    ap.add_argument("--workdir", default=DEFAULTS["workdir"])
+    ap.add_argument("--dry-run", action="store_true", help="不调用 whisper-cli，只走协议并回空 result")
+    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--print-config", action="store_true")
+    ap.add_argument("-v", "--verbose", action="store_true")
+    args = ap.parse_args(argv)
+
+    logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
+                        format="%(asctime)s %(levelname)s %(message)s", stream=sys.stderr)
+
+    if args.selftest:
+        return asyncio.run(_selftest())
+
+    host, _, port = args.listen.rpartition(":")
+    cfg = dict(DEFAULTS)
+    cfg.update(whisper=args.whisper, model=args.model, lang=args.lang, threads=args.threads,
+               silence_db=args.silence_db, silence_tail=args.silence_tail,
+               min_seg=args.min_seg, workdir=args.workdir)
+    if args.print_config:
+        print(json.dumps({"listen": "%s:%s" % (host or HOST, port), "dry_run": args.dry_run, **cfg},
+                         indent=2, ensure_ascii=False))
+        return 0
+
+    bridge = Bridge(cfg, dry_run=args.dry_run)
+    if not args.dry_run and not bridge.transcriber.available():
+        log.warning("whisper 件不在位（%s / %s）⇒ 每次收段都会回空 result",
+                    cfg["whisper"], cfg["model"])
+    log.info("监听 ws://%s:%s（stevia pos-speech-input.c 里写死的 VOSK_SERVER_URL），"
+             "16 kHz mono S16LE，%d B/帧；whisper=%s model=%s lang=%s dry_run=%s",
+             host or HOST, port, CHUNK_BYTES, cfg["whisper"], cfg["model"], cfg["lang"], args.dry_run)
+
+    async def run():
+        async with serve(bridge.handler, host or HOST, int(port), max_size=2 ** 20, compression=None):
+            await asyncio.Future()
+
+    try:
+        asyncio.run(run())
+    except KeyboardInterrupt:
+        log.info("退出（%s）", bridge.stats)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

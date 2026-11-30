@@ -1,0 +1,27 @@
+[Unit]
+# elden-vosk-bridge —— Stevia 0.59 自带「语音输入」的 STT 后端
+#
+# 为什么需要它：Stevia 0.59 的 src/pos-speech-input.c 把 VOSK_SERVER_URL 写死成
+# http://127.0.0.1:2700（:32），启动即对该地址发起 WebSocket 连接并推 16 kHz mono
+# S16LE PCM（:129/:109），等 {"result":[{"word",…}]}（:193-:210）。本机没有 vosk，
+# 本桥在同一端口扮演「伪 vosk server」，把音频段落盘后交给 whisper.cpp。
+#
+# 为什么是 **user** 单元：它只用 TCP + /var/lib/elden/voice 下的 whisper 件，不需要
+# root；跟着桌面会话生命周期走（会话没了 OSK 也没了，桥留着没意义）。
+#
+# 装法：install -D -m644 本文件 /usr/lib/systemd/user/elden-vosk-bridge.service
+#       systemctl --user daemon-reload && systemctl --user enable --now elden-vosk-bridge
+Description=Stevia speech input -> whisper.cpp bridge (fake vosk server on 127.0.0.1:2700)
+Documentation=file:///usr/local/bin/elden-vosk-bridge
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/elden-vosk-bridge
+# whisper 在设备上 RTF≈1.15；一段最长 30 s ⇒ 单次转写可达 ~35 s，别让 watchdog 抢先
+Restart=on-failure
+RestartSec=2
+TimeoutStartSec=15
+TimeoutStopSec=10
+
+[Install]
+WantedBy=default.target

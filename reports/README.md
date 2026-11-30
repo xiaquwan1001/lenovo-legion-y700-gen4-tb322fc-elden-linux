@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：886
+- 报告总数：890
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -18,12 +18,12 @@
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `doc` | 21 | `doc-health-list-20261130.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
-| `comm` | 18 | `comm-track-20261130-b.md` |
+| `comm` | 19 | `comm-track-20261130-b.md` |
 | `android` | 16 | `android-compat-route-decision-20261128.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
+| `mobian` | 13 | `mobian-fork-push-20261130.md` |
 | `phosh` | 13 | `phosh-appmenu-20261130.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
-| `mobian` | 12 | `mobian-issue-20261129.md` |
 | `ime` | 11 | `ime-single-stack-20261124.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `comms` | 10 | `comms-track-20261129-b.md` |
@@ -60,6 +60,7 @@
 | `q32` | 4 | `q32-matrix-20261024.md` |
 | `research` | 4 | `research-next-20261102.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
+| `voice` | 4 | `voice-input-deploy-20261130.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
@@ -76,6 +77,7 @@
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
 | `m2` | 3 | `m2-a2-vendor-qbg-20261028.md` |
 | `m8ab` | 3 | `m8ab-readback-bootb-20261031.md` |
+| `osk` | 3 | `osk-voice-vosk-bridge-20261130.md` |
 | `pitfalls` | 3 | `pitfalls-condense-20261122.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
 | `repo` | 3 | `repo-slim-exec-20261129.md` |
@@ -86,7 +88,6 @@
 | `t9` | 3 | `t9-sampler-restored-20261121.md` |
 | `tablet` | 3 | `tablet-night-runner-dryrun-20261031.md` |
 | `todo` | 3 | `todo-next-20261118.md` |
-| `voice` | 3 | `voice-input-deploy-20261130.md` |
 | `apk` | 2 | `apk-install-verbs-20261129.md` |
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
 | `aw86927` | 2 | `aw86927-series-20261027.md` |
@@ -110,7 +111,6 @@
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
-| `osk` | 2 | `osk-t49-keypad-menu-20261129.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
@@ -559,12 +559,13 @@
 - `gunyah-vmm-first-attempt-20261024.md` — Gunyah VMM 第一步（2026-10-24 深夜）：用户态 harness 打通到 `VM_INIT`，RM 返回 **IRQ_INUSE(0x10)**
 - `gunyah-roadmap-20261021.md` — Gunyah 虚拟化线（拓展项）资产盘点 + 事实核查 + 分阶段规划
 
-## `comm`（18）
+## `comm`（19）
 
 - `comm-track-20261130-b.md` — D10 通信跟踪 · 2026-11-30（b 轮，常设 lane：**只读，零投递 / 零回帖 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130-c.md` — D10 通信跟踪 · 2026-11-30（c 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130-d.md` — D10 通信跟踪 · 2026-11-30（d 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130-e.md` — D10 通信跟踪 · 2026-11-30（e 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
+- `comm-track-20261130-f.md` — D10 通信跟踪 · 2026-11-30（f 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
 - `comm-track-20261129b.md` — D10 通信跟踪 · 2026-11-29 第三轮（lane C，只读）
 - `comm-triage-20261127-b.md` — 通信复扫 D10-b（窗口 `2026-11-27T01:10Z` → `2026-11-27T03:29Z`）— 只读
@@ -617,6 +618,22 @@
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
 
+## `mobian`（13）
+
+- `mobian-fork-push-20261130.md` — Mobian fork 推送尝试 — 2026-11-30
+- `mobian-issue-20261129.md` — Mobian 上游化：qcom-linux issue #61 已开（2026-11-29 深夜，父代理）
+- `mobian-lts-mr-prep-20261129.md` — Mobian 上游 MR 备料（LTS 7.2.15 内核 deb + `mobian-sm8750-7.2` 分支候选）— 2026-11-29
+- `mobian-phosh-upstream-20261125.md` — Mobian/phosh 上游化进度 + 通信增量复扫（D10）— 2026-11-25
+- `mobian-nextpr-prep-20261124.md` — Mobian 下一个可交付件备料（不投、不推）— 2026-11-24
+- `mobian-firstmr-20261123.md` — Mobian 第一件 MR 备料完成 —— droid-juicer `configs/lenovo,elden.toml` 成品化（2026-11-23）
+- `mobian-upstream-audit-b-20261123.md` — Mobian 侧上游化方向审计（B lane，只读）— 2026-11-23
+- `mobian-mr-plan-20261122.md` — Mobian 第一件可提交物 —— 可执行 MR 方案（droid-juicer + mobian-recipes）2026-11-22
+- `mobian-upstream-firstpr-20261121.md` — Mobian 上游化第一件可交付 + 6.18 LTS 可落性静态评估 — 2026-11-21
+- `mobian-daily-baseline-20261107.md` — Mobian(Debian sid) 日用用户态基线补齐 — 2026-11-07
+- `mobian-daily-pkgs-20261107.md` — Debian sid + Phosh 日用必备包清单调研（2026-11-07）
+- `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
+- `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
+
 ## `phosh`（13）
 
 - `phosh-appmenu-20261130.md` — phosh 应用网格长按菜单：「标记为适合移动应用」+「卸载」（2026-11-30）
@@ -647,21 +664,6 @@
 - `m3-6-wireless-slice-20261013.md` — M3-6 无线片：就绪化 + M4 无线立项建议（2026-10-13）
 - `m3-missing-support-matrix-20261013.md` — M3 缺口矩阵 — 板 DTS 依赖项的上游支持面（2026-10-13）
 - `m3-series-plan-20261013.md` — M3 板支持系列 — 拆分计划与验收口径（2026-10-13）
-
-## `mobian`（12）
-
-- `mobian-issue-20261129.md` — Mobian 上游化：qcom-linux issue #61 已开（2026-11-29 深夜，父代理）
-- `mobian-lts-mr-prep-20261129.md` — Mobian 上游 MR 备料（LTS 7.2.15 内核 deb + `mobian-sm8750-7.2` 分支候选）— 2026-11-29
-- `mobian-phosh-upstream-20261125.md` — Mobian/phosh 上游化进度 + 通信增量复扫（D10）— 2026-11-25
-- `mobian-nextpr-prep-20261124.md` — Mobian 下一个可交付件备料（不投、不推）— 2026-11-24
-- `mobian-firstmr-20261123.md` — Mobian 第一件 MR 备料完成 —— droid-juicer `configs/lenovo,elden.toml` 成品化（2026-11-23）
-- `mobian-upstream-audit-b-20261123.md` — Mobian 侧上游化方向审计（B lane，只读）— 2026-11-23
-- `mobian-mr-plan-20261122.md` — Mobian 第一件可提交物 —— 可执行 MR 方案（droid-juicer + mobian-recipes）2026-11-22
-- `mobian-upstream-firstpr-20261121.md` — Mobian 上游化第一件可交付 + 6.18 LTS 可落性静态评估 — 2026-11-21
-- `mobian-daily-baseline-20261107.md` — Mobian(Debian sid) 日用用户态基线补齐 — 2026-11-07
-- `mobian-daily-pkgs-20261107.md` — Debian sid + Phosh 日用必备包清单调研（2026-11-07）
-- `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
-- `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
 
 ## `ime`（11）
 
@@ -1006,6 +1008,13 @@
 - `suspend-pcie-l2-blocker-20261020.md` — suspend 待不住的真根因：`qcom-pcie` L2 进入超时 ⇒ WiFi 重探 ⇒ 立即唤醒（2026-10-20）
 - `suspend-enable-vk128-vk129-fail-20261018.md` — 开启 CONFIG_SUSPEND 的两次尝试都失败（vk128 / vk129）——2026-10-18 晚
 
+## `voice`（4）
+
+- `voice-input-deploy-20261130.md` — 语音输入链正式落位设备 + 桌面入口首跑 —— 报告（2026-11-30）
+- `voice-input-e2e-20261130.md` — 语音输入端到端（无人验证）+ 设备侧一键入口 —— lane 报告（2026-11-30）
+- `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
+- `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
+
 ## `主机侧`（4）
 
 - `主机侧-B13-20261117.md` — 主机侧 B13 — 脚本欠账清理（2026-11-17）
@@ -1103,6 +1112,12 @@
 - `m8ab-restart-20261030.md` — M8 A/B 续测（2026-10-30）：基线臂三发正常，坏发未复现
 - `m8ab-build-20261029.md` — M8 v2 真机 A/B 两镜像臂构建报告（lane G，2026-10-29）
 
+## `osk`（3）
+
+- `osk-voice-vosk-bridge-20261130.md` — OSK 自带语音输入键接活（Stevia 0.59 → whisper.cpp 桥）—— lane 报告（2026-11-30）
+- `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
+- `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
+
 ## `pitfalls`（3）
 
 - `pitfalls-condense-20261122.md` — PITFALLS 踩坑库精简（降噪，不删知识）— 2026-11-22
@@ -1162,12 +1177,6 @@
 - `todo-next-20261118.md` — 下一步单一可执行清单（2026-11-18 版）
 - `todo-reconcile-20261117.md` — 待办对账 — `todo-inventory-20261113.md` → 2026-11-17 真实状态
 - `todo-inventory-20261113.md` — 当前待办 + 待测 全量清单（2026-11-13）
-
-## `voice`（3）
-
-- `voice-input-deploy-20261130.md` — 语音输入链正式落位设备 + 桌面入口首跑 —— 报告（2026-11-30）
-- `voice-input-e2e-20261130.md` — 语音输入端到端（无人验证）+ 设备侧一键入口 —— lane 报告（2026-11-30）
-- `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
 
 ## `apk`（2）
 
@@ -1283,11 +1292,6 @@
 
 - `modular-driver-audit-20261026.md` — modular-driver-audit — 7.3 日常线（build/vk151）驱动模块化第二层审计
 - `modular-mobian-transition-20261026.md` — 驱动模块化 × Alpine→Mobian 迁移：交界面核对与落点改判（2026-10-26 续）
-
-## `osk`（2）
-
-- `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
-- `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
 
 ## `pstore`（2）
 

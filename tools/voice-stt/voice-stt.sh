@@ -20,8 +20,11 @@
 #   voice-stt.sh e2e --wav <file>           # 跳过录音，直接用现成 wav 跑完整链（可无人验证）
 #   voice-stt.sh e2e --wav <f> --device-local  # wav 推到设备，在设备本地跑 aarch64 whisper-cli（测真机延迟）
 #
-# 静音幻觉门：任何进 STT 的 wav 先过 ffmpeg volumedetect，max_volume < $SILENCE_DB（默认 -40 dB）
-#   ⇒ 判「无语音」，不转写、不上屏，exit 2（防 whisper 把静音幻觉成「哦」再粘进输入框）。
+# 防幻觉三道闸（2026-11-30 改造，详见 reports/voice-vad-antihallucination-20261130.md）：
+#   ① 底噪自适应能量门 noise_gate：10 ms 帧 RMS 的 10 分位 = 噪声地板，阈值 = max(地板+OFFSET, 绝对下限)；
+#      旧版固定 −40 dB 只等于「数字静音」，真实底噪 −15…−38 dB 直接放行 ⇒ whisper 幻觉「字幕製作:貝爾」上屏。
+#   ② whisper 侧 VAD：--vad -vm <silero ggml>（VOICE_STT_VAD_MODEL），无语音段不送解码器。
+#   ③ 结果闸：命中幻觉黑名单（VOICE_STT_HALLUC_RE）⇒ 不上屏，exit 2。
 #
 # 硬约束：设备侧只写 /tmp；不装包、不写系统目录；所有 ssh 都套 timeout。
 set -eu
@@ -32,7 +35,10 @@ DEV=${VOICE_STT_DEV:-192.168.7.1}
 DEV_USER=${VOICE_STT_USER:-xuqianhui1001}
 DEV_UID=${VOICE_STT_UID:-1001}
 MODEL=${VOICE_STT_MODEL:-$W/models/ggml-small-q5_1.bin}
-SILENCE_DB=${VOICE_STT_SILENCE_DB:--40}   # max_volume 低于此值判静音（dB）
+NOISE_OFFSET=${VOICE_STT_NOISE_OFFSET:-8}   # 阈值 = 噪声地板 + 8 dB
+NOISE_ABS=${VOICE_STT_NOISE_ABS:--50}       # 绝对下限（防数字静音时地板过低）
+VAD_MODEL=${VOICE_STT_VAD_MODEL:-/tmp/silero2.bin}  # silero VAD ggml（主机测试件路径）
+HALLUC_RE=${VOICE_STT_HALLUC_RE:-'字幕製作|字幕制作|貝爾|贝尔|請不吝點贊|请不吝点赞|謝謝觀看|谢谢观看|明見萬里|明见万里|訂閱|订阅|感謝收看|感谢收看'}
 WHISPER=${VOICE_STT_BIN:-$W/x86/bin/whisper-cli}
 SSH="ssh -o ConnectTimeout=8 root@$DEV"
 DEVENV="export XDG_RUNTIME_DIR=/run/user/$DEV_UID WAYLAND_DISPLAY=${VOICE_STT_WL:-wayland-0};"   # 2026-11-30 实测：su -l 登录环境给 wayland-1，实际 socket 是 wayland-0，不显式设则连不上
@@ -53,20 +59,34 @@ cmd_build() {
 	aarch64-linux-gnu-objdump -T "$W/arm64/bin/whisper-cli" | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1
 }
 
-# 静音幻觉门：stdout 输出 max_volume 读数（形如 "max_volume=-55.5"），静音时 exit 2。
-# 判据：静音 wav ⇒ exit 2 且不进入转写/注入。容忍 ffmpeg 探测失败（读数空 = 放行并告警）。
-silence_gate() {
-	mv=$(ffmpeg -hide_banner -i "$1" -af volumedetect -f null - 2>&1 | sed -n 's/.*max_volume: \(-\?[0-9.]*\) dB/max_volume=\1/p' | tail -1)
-	if [ -z "$mv" ]; then echo "max_volume=unreadable" >&2; return 0; fi
-	echo "$mv"
-	awk -v v="${mv#max_volume=}" -v t="$SILENCE_DB" 'BEGIN{exit !(v < t)}' && return 2
-	return 0
+# 底噪自适应门：stdout 输出 "floor=… thresh=… max=…"；无语音（max < 阈值）时 exit 2。
+# 判据：静音/纯底噪 wav ⇒ exit 2 且不进入转写/注入。容忍 ffmpeg 探测失败（读数空 = 放行并告警）。
+noise_gate() {
+	_rms=$(ffmpeg -hide_banner -nostats -i "$1" -map 0:a \
+		-af "asetnsamples=160,astats=metadata=1:reset=1,ametadata=mode=print:key=lavfi.astats.Overall.RMS_level:file=-" \
+		-f null - 2>/dev/null \
+		| sed -n 's/.*RMS_level=\(-\?[0-9.]*\)/\1/p' | sed 's/^-inf$/-999/')
+	if [ -z "$_rms" ]; then echo "gate=unreadable" >&2; return 0; fi
+	_readings=$(printf '%s\n' "$_rms" | sort -g | awk -v off="$NOISE_OFFSET" -v abs="$NOISE_ABS" '
+		{v[NR]=$1}
+		END{
+			fl=v[int(NR*0.1)+1]; if (fl < -900) fl = v[1];
+			mx=v[NR];
+			th=fl+off; if (th < abs) th = abs;
+			printf "floor=%.1f thresh=%.1f max=%.1f", fl, th, mx;
+			exit (mx < th) ? 2 : 0
+		}')
+	_rc=$?
+	echo "$_readings"
+	return $_rc
 }
 
 cmd_transcribe() {
 	wav=${1:?用法: transcribe <wav> [model]}; [ -f "$wav" ] || die "无此文件: $wav"
 	model=${2:-$MODEL}
-	"$WHISPER" -m "$model" -l zh -nt -f "$wav" 2>/dev/null | grep -v '^$'
+	_vadflags=""
+	[ -f "$VAD_MODEL" ] && _vadflags="--vad -vm $VAD_MODEL"
+	"$WHISPER" -m "$model" -l zh -nt -sns $_vadflags -f "$wav" 2>/dev/null | grep -v '^$'
 }
 
 cmd_device_record() {
@@ -125,9 +145,9 @@ cmd_e2e() {
 		ffmpeg -hide_banner -loglevel error -y -i "$wav" -ar 16000 -ac 1 -c:a pcm_s16le "$wav.16k.wav"
 		wav=$wav.16k.wav
 	fi
-	# 静音幻觉门（fixture 与真录音都过）：静音 ⇒ 不转写不上屏，exit 2
-	mv=$(silence_gate "$wav") || { echo "SILENT $mv ⇒ 不转写、不上屏（exit 2）"; exit 2; }
-	echo "silence-gate: $mv (阈值 $SILENCE_DB dB) ⇒ 有语音"
+	# ① 底噪自适应门（fixture 与真录音都过）：无语音 ⇒ 不转写不上屏，exit 2
+	mv=$(noise_gate "$wav") || { echo "NO-SPEECH $mv ⇒ 不转写、不上屏（exit 2）"; exit 2; }
+	echo "noise-gate: $mv (地板+${NOISE_OFFSET}dB，下限 ${NOISE_ABS}dB) ⇒ 能量过门"
 
 	if [ "$devlocal" = 1 ]; then
 		# 设备本地：推 whisper-cli + 模型 + wav 到 /tmp（设备只写 /tmp）
@@ -138,7 +158,7 @@ cmd_e2e() {
 		timeout -k 5 30 $SSH "chmod 755 /tmp/voice-whisper-cli"
 		XFER=$(( $(ts) - XFER0 ))
 		STT0=$(ts)
-		text=$(timeout -k 5 300 $SSH "su -l $DEV_USER -c 'XDG_RUNTIME_DIR=/run/user/$DEV_UID /tmp/voice-whisper-cli -m /tmp/voice-model.bin -l zh -nt -f /tmp/voice-stt-fixture.wav 2>/dev/null'" | grep -v '^$' | tr -d '\r')
+		text=$(timeout -k 5 300 $SSH "su -l $DEV_USER -c 'XDG_RUNTIME_DIR=/run/user/$DEV_UID /tmp/voice-whisper-cli -m /tmp/voice-model.bin -l zh -nt -sns --vad -vm /var/lib/elden/voice/vad.bin -f /tmp/voice-stt-fixture.wav 2>/dev/null'" | grep -v '^$' | tr -d '\r')
 		STT=$(( $(ts) - STT0 ))
 		XFER=$(( XFER + 0 ))
 	else
@@ -146,6 +166,11 @@ cmd_e2e() {
 		text=$(cmd_transcribe "$wav" | tr -d '\r')
 		STT=$(( $(ts) - STT0 ))
 		XFER=0
+	fi
+	# ③ 结果闸：黑名单/空文本 ⇒ 不上屏，exit 2
+	if [ -z "$text" ] || echo "$text" | grep -qE "$HALLUC_RE"; then
+		echo "RESULT-GATE: 空转写或命中幻觉黑名单 [$text] ⇒ 不上屏（exit 2）"
+		exit 2
 	fi
 	echo "STT: [$text]"
 	echo "TIMING ms: STT=$STT XFER=$XFER"
