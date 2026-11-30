@@ -46,6 +46,14 @@ DEV_USER=${DEV_USER:-xuqianhui1001}
 DEV_UID=${DEV_UID:-1001}
 SSH=(ssh -o StrictHostKeyChecking=no -o ConnectTimeout="$T" -o ConnectionAttempts=1 -o BatchMode=yes -b 0 "$TAB")
 SCP=(scp -o StrictHostKeyChecking=no -o ConnectTimeout="$T" -o BatchMode=yes -q)
+# 落件统一走 device-ctl put（PITFALLS #800 / T81）：空源拒绝、两侧 sha256 对齐、<dst>.dctl-new 原子 mv。
+# 设备锁已由本脚本持有（lib-device-lock 的 HELD 变量已 export）⇒ put 不会再抢锁。失败必须让调用方停（显式 || return）。
+put_file() { # put_file <src> <dst> <mode> [owner]
+	[ -f "$1" ] || { echo "put_file: 本地缺 $1" >&2; return 1; }
+	"$ROOT/scripts/device-ctl" put "$1" "$2" --mode "$3" ${4:+--owner "$4"} >/dev/null 2>&1 \
+		|| { echo "put_file: put 失败 $1 -> $2" >&2; return 1; }
+	return 0
+}
 SESS_USER=$ROOT/packaging/elden-userland/files/usr/local/sbin/elden-session-user
 ENSURE_USER=$ROOT/rootfs/debian/ensure-desktop-user.sh
 PKGS="udev phosh phoc greetd seatd gnome-session-bin phosh-osk-stub libglib2.0-bin gnome-settings-daemon upower dbus-x11 xwayland" # xwayland: 2026-11-30 加入（PITFALLS #787：自编 phoc 的 Xwayland 基线依赖，不该靠临时装）
@@ -507,9 +515,12 @@ if [ "${ABC_STATE:-9}" = 0 ] && [ -n "$ABC_SHA_LOCAL" ] && [ "$ABC_SHA_DEV" = "$
 elif [ "$MODE" = check ]; then
 	no "A/B mark-successful 未就绪（缺件数=$ABC_STATE，脚本 sha 设备=${ABC_SHA_DEV:-无} 仓内=${ABC_SHA_LOCAL:-无}，active 槽 _${ABC_SLOT:-?}）"
 else
-	timeout -k 3 60 scp "$ROOT/scripts/fix-ab-mark-successful.sh" "$TAB:/usr/local/sbin/ab-mark-successful" >/dev/null 2>&1 || true
-	timeout -k 3 60 scp "$ROOT/rootfs/debian/units-extra/ab-mark-successful.service" \
-		"$TAB:/etc/systemd/system/ab-mark-successful.service" >/dev/null 2>&1 || true
+	_abc_rc=0
+	put_file "$ROOT/scripts/fix-ab-mark-successful.sh" /usr/local/sbin/ab-mark-successful 755 || { _abc_rc=1; no "§13 put 失败（脚本 sha 未对齐/0 字节；设备旧件未被破坏）"; }
+	put_file "$ROOT/rootfs/debian/units-extra/ab-mark-successful.service" /etc/systemd/system/ab-mark-successful.service 644 || { _abc_rc=1; no "§13 put 失败（unit 未落，后续 enable 一步全不做）"; }
+	if [ "$_abc_rc" != 0 ]; then
+		no "A/B mark-successful 落件失败（put 未通过 ⇒ 不 chmod / 不 daemon-reload / 不 enable）"
+	else
 	"${SSH[@]}" 'set -e
 chmod 755 /usr/local/sbin/ab-mark-successful
 systemctl daemon-reload
@@ -519,6 +530,7 @@ systemctl is-enabled ab-mark-successful.service
 systemctl show -p Result --value ab-mark-successful.service' \
 		&& fix "A/B mark-successful 已装（enable --now + 当场跑一次；日志 journalctl -u ab-mark-successful）" \
 		|| no "A/B mark-successful 安装失败（journalctl -u ab-mark-successful）"
+	fi
 	ABC_SHA_DEV=$("${SSH[@]}" 'sha256sum /usr/local/sbin/ab-mark-successful 2>/dev/null | awk "{print \$1}"' 2>/dev/null || true)
 	ABC_SLOT=$("${SSH[@]}" 'qbootctl -a 2>/dev/null | sed -n "s/.*_\([ab]\)[[:space:]]*$/\1/p" | head -1' 2>/dev/null || true)
 	[ "$ABC_SHA_DEV" = "$ABC_SHA_LOCAL" ] \
@@ -752,12 +764,16 @@ elif [ "$MODE" = check ]; then
 	[ "$_ks_gi" != 0 ] && no "缺 GTK4/Adw 的 gir（apt install gir1.2-gtk-4.0 gir1.2-adw-1 python3-gi-cairo）"
 else
 	"${SSH[@]}" 'DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends gir1.2-gtk-4.0 gir1.2-adw-1 python3-gi-cairo >/tmp/apt-gtk4.log 2>&1' || true
-	"${SCP[@]}" "$KS_DIR/usr/local/bin/elden-keyboard-settings" "$TAB:/usr/local/bin/elden-keyboard-settings" &&
-	"${SCP[@]}" "$KS_DIR/usr/local/sbin/elden-keyboard-apply" "$TAB:/usr/local/sbin/elden-keyboard-apply" &&
-	"${SCP[@]}" "$KS_DIR/usr/share/applications/elden-keyboard-settings.desktop" "$TAB:/usr/share/applications/elden-keyboard-settings.desktop" &&
-	"${SCP[@]}" "$KS_DIR/etc/elden-keyboard.conf" "$TAB:/etc/elden-keyboard.conf" &&
-	"${SSH[@]}" 'chmod 755 /usr/local/bin/elden-keyboard-settings /usr/local/sbin/elden-keyboard-apply; chmod 644 /etc/elden-keyboard.conf /usr/share/applications/elden-keyboard-settings.desktop' &&
-		fix "已装键盘设置四件（app/apply/.desktop/conf）" || no "装键盘设置失败"
+	_ks_rc=0
+	put_file "$KS_DIR/usr/local/bin/elden-keyboard-settings" /usr/local/bin/elden-keyboard-settings 755 || { _ks_rc=1; no "§16 app put 失败（sha 未对齐/0 字节；旧件未被破坏）"; }
+	put_file "$KS_DIR/usr/local/sbin/elden-keyboard-apply" /usr/local/sbin/elden-keyboard-apply 755 || { _ks_rc=1; no "§16 apply put 失败"; }
+	put_file "$KS_DIR/usr/share/applications/elden-keyboard-settings.desktop" /usr/share/applications/elden-keyboard-settings.desktop 644 || { _ks_rc=1; no "§16 .desktop put 失败"; }
+	put_file "$KS_DIR/etc/elden-keyboard.conf" /etc/elden-keyboard.conf 644 || { _ks_rc=1; no "§16 conf put 失败"; }
+	if [ "$_ks_rc" = 0 ]; then
+		fix "已装键盘设置四件（app/apply/.desktop/conf；均经 put 两侧 sha256 对齐 + 原子 mv）"
+	else
+		no "装键盘设置失败（四件中至少一件 put 未通过，已落件的旧内容不受影响）"
+	fi
 fi
 
 

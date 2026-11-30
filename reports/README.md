@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：930
+- 报告总数：931
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -239,6 +239,7 @@
 | `t51` | 1 | `t51-gui-duplicate-decision-20261130.md` |
 | `t66` | 1 | `t66-desktop-059-device-20261129.md` |
 | `t8` | 1 | `t8-elden-wake-check-20261127.md` |
+| `t81` | 1 | `t81-deploy-put-20261130.md` |
 | `task` | 1 | `task-inventory-20261107.md` |
 | `tf` | 1 | `tf-g16-retest-20261026.md` |
 | `thermal` | 1 | `thermal-baseline-20261125.md` |
@@ -1856,6 +1857,10 @@
 ## `t8`（1）
 
 - `t8-elden-wake-check-20261127.md` — T8：`elden-wake` 纳入 `deploy-desktop-shell.sh --check`（2026-11-27）
+
+## `t81`（1）
+
+- `t81-deploy-put-20261130.md` — T81 进度：部署路径裸 `scp` → `device-ctl put`（§16 键盘设置 + §13 ab-mark-successful）
 
 ## `task`（1）
 

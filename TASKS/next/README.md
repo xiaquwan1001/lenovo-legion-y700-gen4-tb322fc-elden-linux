@@ -31,6 +31,6 @@
 | **T76** | 🟡 实为 cc 48.4；①hover 残留已实测，②③源码直证，待解锁量化 | `TASKS/next/T76.md` |
 | **T77** | 🟡 上游有 Feedback 面板；设备没装 pms ⇒ 看不到 | `TASKS/next/T77.md` |
 | **T78** | ✅ 已上机 pms 0.55.0-elden1；面板实测正常；余 = 震动手感调校 | `TASKS/next/T78.md` |
-| **T79** | 🟡 整改已落地（语境提取报告 + 技能 + 4 MR 审计 + p-m-s 落点草稿）；余 = issue 标签面/草案投递 | `TASKS/next/T79.md` |
+| **T79** | 🟡 整改已落地（语境提取报告 + 技能 + 4 MR 审计 + p-m-s 落点草稿）；**2026-11-30 20:2x 用户手工投递 3 件已复核**（phosh!2005 描述 / p-m-s#143；stevia!344 与 phosh commit 各差一步） | `TASKS/next/T79.md` |
 | **T80** | 🟡 设备自动化盘点 + `device-ctl` 已落地；余 = 接入日常 + 6 类真空 | `TASKS/next/T80.md` |
-| **T81** | ⬜ 部署路径裸 `scp` → `device-ctl put`（sha 两侧校验 + 原子 mv） | `TASKS/next/T81.md` |
+| **T81** | 🟡 §16 键盘设置 4 件 + §13 ab-mark-successful 2 件已切 `put_file`（`--check` MISS=0、阴性对照红/绿双验）；余 §25 两件 + `--install-uinput` | `TASKS/next/T81.md` |

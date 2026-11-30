@@ -1,0 +1,1 @@
+Keypad backspace commits literal "KEY_BACKSPACE" with an input method active
