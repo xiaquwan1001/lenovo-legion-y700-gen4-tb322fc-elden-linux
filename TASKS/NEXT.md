@@ -25,14 +25,7 @@
 > **★历次 §4 增量叙事（11-21 → 11-25，6 块）已下沉**：逐字原文在 `TASKS/sessions/2026-11-27-TASKS-4-久积叙事下沉.md`；当前待办只读本表与 §4.0a。
 >
 > **★常设 lane（用户 2026-11-23 定，硬规则）**：每轮并行派发**至少一条通信 lane（D10）** —— 查邮件 INBOX + 我方在 **Mobian（gitlab.com/mobian1/*、salsa.debian.org/Mobian-team/*、droid-juicer MR）** 与 **phosh/phoc（gitlab.gnome.org/World/Phosh/*）** 的 MR/issue 回复；**只读，不回复不外发**（发信/推 MR 仍按 §7 逐次放行）。
-> **D10 最近读数（g/h 轮，2026-11-30）**：`reports/comm-track-20261130-g.md`（人类新信 0 / dwc3 v17 trailer 全 0 / GNOME 七件 0 新 note）、`reports/comm-track-20261130-h.md`（**人类新信 1 = fd.o wayland-protocols#343 首条回复 orowith2os 03:41:42Z，threshold-based + 不绑 xdg-shell**；回帖草稿 `out/mail-20261130/fdo-343-reply.md`，fd.o 无 PAT 待用户投递）+ `reports/mobian-fork-ci-diagnosis-20261130.md`（salsa fork 分支 CI 红的定因 = Mobian 包装与 Debian 通用 salsa-ci 不兼容，非内容问题）。
-> **D10 i 轮（2026-11-30）**：`reports/comm-track-20261130-i.md` —— 九项必查零增量；iris colorspace v3 的 media CI checkpatch 已由 fail 转 **success**（patchwork `175036` 仍 `under-review`）。
-> **D10 j/k 两轮（2026-11-30）**：`reports/comm-track-20261130-j.md` + `reports/comm-track-20261130-k.md` 仍零增量；GNOME 面已固定走代理端口 7890（直连 406）。
-> **D10 l 轮（2026-11-30）**：`reports/comm-track-20261130-l.md` —— 仍零增量；patchwork linuxtv `/checks/` 恢复可读（v3 的 12 条 checks 全 success）。
-> **D10 m 轮（2026-11-30）**：`reports/comm-track-20261130-m.md` —— 仍零增量；GNOME 反面复现为**间歇**（l 轮 406、m 轮 200，节点未变）⇒ 遇 406 先重试/换出口，不要当成 token 或节点固定问题。
-> **D10 n/o 轮（2026-11-30，子代理无 shell 时的父代理补轮 + 恢复工具后的正式轮）**：`reports/comm-track-20261130-n.md`（邮件两封待动作判完：Pengyu 已回信闭环、Jie Gan 无需回；三 PAT 全 200）与 `reports/comm-track-20261130-o.md`（**唯一真增量 = fd.o #343 多出我方占位 note**；salsa 真实 project path 修正为 `Mobian-team/devices/kernels/qcom-linux`；补记 DSI-PHY v3 的 Dmitry `Reviewed-by`）。
-> **D10 p 轮（2026-11-30，窗口 6 h，真增量 6 条）**：`reports/comm-track-20261130-p.md` —— `agx` 在 fd.o `wayland-protocols#343` 否掉「手势进协议/阈值进协议」、主张 intent-only + `xdg-nav`（对方已回两条，我方 `12:29Z` 收敛为 intent-only 等 ack）；wayland-devel 首条人类回复（同一结论）**需回**；`phosh!2013` 被 `guidog` 关闭并点名「human-in-the-loop / 削噪音」；我方据此开 `p-m-s#143`。
-> **D10 q 轮（2026-11-30，窗口 `12:50Z→14:05Z`，真增量 4 条）**：`reports/comm-track-20261130-q.md` —— **唯一人类消息 = `guidog` 在 `stevia#127` 的方法论批评**（指「happens always」被其证伪，要求 Wayland trace + 最小复现客户端）**需回且需用户过目措辞**；另 3 条为我方状态变更（关 `stevia!344`、`phosh!2005` rebase 推、回 #127）。patchwork 通道恢复（p 轮 Anubis 全挡已作废）并发现 pstore `M11` 状态变 `handled-elsewhere` 而内容级未进树（矛盾，待查，不据此重投）。
+> **D10 逐轮读数 → `TASKS/dim/D10.md`**（2026-11-30 的 g/h/i/j/k/l/m/n/o/p/q 各轮：窗口、判定词、全账路径都在该文件的「复扫轮次读数」表；本表不复述，避免两处漂移。**常设 lane 硬规则见上一行**）。
 > **★2026-11-26 拆分**：本表只留「号 / 维度 / 状态 / 详情」；**开放项、需设备、权威指针逐行在 `TASKS/dim/D##.md`**
 > （每份 = 拆分前原行逐字；索引 = `TASKS/dim/README.md`）。要看某维度的现状全文就点进去，别在本表里塞长文。
 
@@ -99,9 +92,9 @@
 | **T70** | Mesa 缺 Adreno 830v1 表项 ⇒ 解锁 GPU chip id 0x44050001 | ✅ 2026-11-29 晚收口（5001 上机 + vk199 持久化，830v1 硬件渲染） | `TASKS/next/T70.md` |
 | **T56** | §7 M 系列 5 条漂移已逐行合并 | 🟡 五行已合并；①补 ping/作废重做待用户裁决 | `TASKS/next/T56.md` |
 | **T71** | 设备 apt 更新（安全档） | ✅ 2026-11-29 晚已执行（116 升/0 删；自编件与内核不受影响） | `TASKS/next/T71.md` |
-| **T37** | 四处上游线程跟进（常设 D10 顺带）：gmobile !131 review、droidloom #69 表态、phoc… | 🟡 常设跟踪；已投 fd.o #343（opened）+ 酷安 2 篇；gmobile `!131` 标题已对齐；`stevia!344` 已 closed 搬 #127；余 = `phoc!829` 归档复核（等协议层结论）+ `phoc#125` 搬运待裁 | `TASKS/next/T37.md` |
+| **T37** | 四处上游线程跟进（常设 D10 顺带）：gmobile !131 review、droidloom #69 表态、phoc… | 🟡 常设跟踪；已投 fd.o #343（opened）+ 酷安 2 篇；gmobile `!131` 标题已对齐；`stevia!344` 已 closed 搬 #127；余 = `phoc!829` 归档复核（等协议层结论）+ `phoc#125` 搬运待裁。**手势协议外部参考与 keysym 否决记录**（pointer-gestures 三阶段先例、phoc `layer_surface_effects_v1`、river、at-spi）= `reports/gesture-protocol-references-20261201.md` | `TASKS/next/T37.md` |
 | **T72** | 自编 phoc 0.59 的 Xwayland 路径被编成构建 staging 目录 ⇒ 设备无 X11 | ✅ 2026-11-30 收口：正解 = wrapper 加 `WLR_XWAYLAND=/usr/bin/Xwayland`（phoc 0.59 **无** `xwayland-path` meson 选项，`XWAYLAND_PATH` 编在 wlroots 0.20 subproject）；`xwayland` 已进 `deploy-desktop-shell.sh` PKGS、`verify.sh` 加 F3 判据、规避软链已删、两轮重启复核 | `TASKS/next/T72.md` |
-| **T79** | 上游评审风格整改（guidog 关闭 phosh!2013 并点名：先问落点 / 砍噪声 / 人工把关） | 🟡 5 件已落地：语境提取报告 + 技能 `upstream-pr-etiquette` + 4 MR 审计 + 评审归档表 + issue 标签面；**投递已由用户手工完成并复核**（`p-m-s#143` 落地、`stevia!344` closed 且搬 #127、`phosh!2005` 描述+commit trailer 齐）；余 = `phoc#125` 搬运/关 MR 待裁 | `TASKS/next/T79.md` |
+| **T79** | 上游评审风格整改（guidog 关闭 phosh!2013 并点名：先问落点 / 砍噪声 / 人工把关） | 🟡 5 件已落地：语境提取报告 + 技能 `upstream-pr-etiquette` + 4 MR 审计 + 评审归档表 + issue 标签面；**投递已由用户手工完成并复核**（`p-m-s#143` 落地、`stevia!344` closed 且搬 #127、`phosh!2005` 描述+commit trailer 齐）；余 = `phoc#125` 搬运/关 MR 待裁；**历史回帖逐条归档（9 对象 / 12 条，真值非「30+」）= `reports/t79-reply-archive-20261201.md`，表在 `patches-userland/upstream/review-log.md`** | `TASKS/next/T79.md` |
 | **T80** | 设备自动化调试/控制基础设施（消灭「只能物理按钮/真人手指」） | 🟡 `device-ctl` v2+put/get（selftest 72/72）+ `device-regression.sh`（--ui 10 PASS）+ P1 接入 4 文件已落地；GTK4 行激活真空已打穿；余 = AT-SPI 语义点选试点 + 剩余 5 类真空（**其中 4 类明确需人**） | `TASKS/next/T80.md` |
 | **T81** | 部署脚本的裸 `scp` 切 `device-ctl put`（#800 防呆下沉到部署路径） | ✅ 2026-11-30 20:36 结项：§16/§13/§25/`--install-uinput` 四处全切；`deploy --check` MISS=0、6 件设备 sha 与仓内对齐、两处阴性对照（0 字节源 ⇒ 该节 `no`、旧件不被破坏） | `TASKS/next/T81.md` |
 | **T73** | droidloom 旋转后合成空间/窗口不跟随（用户 2026-11-30 报）：上游 issue **#79** + 候选修复已贴；本机补丁已出件 | 🟡 补丁出件（抽取单测 3/3）；**未上机**（composer 是 Soong-only，本机无 AOSP 树）；PR 通道被拒 | `TASKS/next/T73.md` |

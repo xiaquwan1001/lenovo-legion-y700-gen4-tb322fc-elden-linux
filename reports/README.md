@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：936
+- 报告总数：939
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -106,6 +106,7 @@
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
 | `firmware` | 2 | `firmware-manifest-20261129.md` |
+| `gesture` | 2 | `gesture-protocol-references-20261201.md` |
 | `gtk4` | 2 | `gtk4-row-activation-automation-20261130.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
@@ -181,7 +182,6 @@
 | `fs` | 1 | `fs-dedup-20261127.md` |
 | `g0` | 1 | `g0-fstype-zero-write-20261025.md` |
 | `g1` | 1 | `g1-23-windows-20261026.md` |
-| `gesture` | 1 | `gesture-animation-feasibility-20261128.md` |
 | `greetd` | 1 | `greetd-stop-verify-20261031.md` |
 | `haptic` | 1 | `haptic-sound-fix-20261130.md` |
 | `hexagonrpc` | 1 | `hexagonrpc-upstream-registry-write-20261127.md` |
@@ -197,6 +197,7 @@
 | `libc` | 1 | `libc-musl-vs-glibc-20261011.md` |
 | `lockscreen` | 1 | `lockscreen-swipe-diag-20261129.md` |
 | `ltbox` | 1 | `ltbox-evaluation-20261118.md` |
+| `m11` | 1 | `m11-pstore-state-probe-20261201.md` |
 | `m5` | 1 | `m5-dm-default-key-20261013.md` |
 | `mailbox` | 1 | `mailbox-cleanup-20261102.md` |
 | `mainline` | 1 | `mainline-upstream-audit-20261122.md` |
@@ -240,6 +241,7 @@
 | `t5` | 1 | `t5-q24-dataset-20261020.md` |
 | `t51` | 1 | `t51-gui-duplicate-decision-20261130.md` |
 | `t66` | 1 | `t66-desktop-059-device-20261129.md` |
+| `t79` | 1 | `t79-reply-archive-20261201.md` |
 | `t8` | 1 | `t8-elden-wake-check-20261127.md` |
 | `task` | 1 | `task-inventory-20261107.md` |
 | `tf` | 1 | `tf-g16-retest-20261026.md` |
@@ -1309,6 +1311,11 @@
 - `firmware-manifest-20261129.md` — 固件台账落地（firmware-manifest）— P3 lane，2026-11-29
 - `firmware-gate-a2-20261127.md` — 固件能力集合 → 机器门禁（A2 落地）— 2026-11-27
 
+## `gesture`（2）
+
+- `gesture-protocol-references-20261201.md` — 手势/导航意图协议：外部参考与「keysym 方案」否决记录（2026-12-01）
+- `gesture-animation-feasibility-20261128.md` — Research: phoc/phosh 线「边缘返回手势动画」可行性（D13 后续，2026-11-28）
+
 ## `gtk4`（2）
 
 - `gtk4-row-activation-automation-20261130.md` — GTK4 列表行激活自动化：指针点击与键盘导航都能过，`uinput-touch` 与 `ydotool click` 不能
@@ -1631,10 +1638,6 @@
 
 - `g1-23-windows-20261026.md` — G1-23 残留复核：三个长时窗（2026-10-26，日常线 vk163）
 
-## `gesture`（1）
-
-- `gesture-animation-feasibility-20261128.md` — Research: phoc/phosh 线「边缘返回手势动画」可行性（D13 后续，2026-11-28）
-
 ## `greetd`（1）
 
 - `greetd-stop-verify-20261031.md` — greetd 关机卡死修复现状核对（2026-10-31）
@@ -1694,6 +1697,10 @@
 ## `ltbox`（1）
 
 - `ltbox-evaluation-20261118.md` — LTBox 评估：校验逻辑能否抽成 CLI / 接 MCP（R5）
+
+## `m11`（1）
+
+- `m11-pstore-state-probe-20261201.md` — M11 pstore `state=handled-elsewhere` 定因（probe，2026-11-30T14:1xZ 现查）
 
 ## `m5`（1）
 
@@ -1866,6 +1873,10 @@
 ## `t66`（1）
 
 - `t66-desktop-059-device-20261129.md` — T66 桌面栈 0.59 整批上机（lane A，2026-11-29 15:1x–15:5x）—— 全部判据达成
+
+## `t79`（1）
+
+- `t79-reply-archive-20261201.md` — T79 ② 历史回帖逐条归档：数字结论（T79，2026-11-30T14:3xZ UTC）
 
 ## `t8`（1）
 
