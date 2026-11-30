@@ -30,6 +30,7 @@
 > **D10 j/k 两轮（2026-11-30）**：`reports/comm-track-20261130-j.md` + `reports/comm-track-20261130-k.md` 仍零增量；GNOME 面已固定走代理端口 7890（直连 406）。
 > **D10 l 轮（2026-11-30）**：`reports/comm-track-20261130-l.md` —— 仍零增量；patchwork linuxtv `/checks/` 恢复可读（v3 的 12 条 checks 全 success）。
 > **D10 m 轮（2026-11-30）**：`reports/comm-track-20261130-m.md` —— 仍零增量；GNOME 反面复现为**间歇**（l 轮 406、m 轮 200，节点未变）⇒ 遇 406 先重试/换出口，不要当成 token 或节点固定问题。
+> **D10 n/o 轮（2026-11-30，子代理无 shell 时的父代理补轮 + 恢复工具后的正式轮）**：`reports/comm-track-20261130-n.md`（邮件两封待动作判完：Pengyu 已回信闭环、Jie Gan 无需回；三 PAT 全 200）与 `reports/comm-track-20261130-o.md`（**唯一真增量 = fd.o #343 多出我方占位 note**；salsa 真实 project path 修正为 `Mobian-team/devices/kernels/qcom-linux`；补记 DSI-PHY v3 的 Dmitry `Reviewed-by`）。
 > **★2026-11-26 拆分**：本表只留「号 / 维度 / 状态 / 详情」；**开放项、需设备、权威指针逐行在 `TASKS/dim/D##.md`**
 > （每份 = 拆分前原行逐字；索引 = `TASKS/dim/README.md`）。要看某维度的现状全文就点进去，别在本表里塞长文。
 
@@ -99,6 +100,11 @@
 | **T37** | 四处上游线程跟进（常设 D10 顺带）：gmobile !131 review、droidloom #69 表态、phoc… | 🟡 常设跟踪；!829 归档待核、协议结论后回 | `TASKS/next/T37.md` |
 | **T72** | 自编 phoc 0.59 的 Xwayland 路径被编成构建 staging 目录 ⇒ 设备无 X11（本机已用「装 xwayland + 软链」临时规避，需会话重启生效） | 🟡 规避**已过会话重启实测**（`xdpyinfo` 通、Xwayland lazy 起停）；正解 = 重编带 `-Dxwayland-path=/usr/bin/Xwayland` + 写进 deploy 依赖节 | `TASKS/next/T72.md` |
 | **T73** | droidloom 旋转后合成空间/窗口不跟随（用户 2026-11-30 报）：上游 issue **#79** + 候选修复已贴；本机补丁已出件 | 🟡 补丁出件（抽取单测 3/3）；**未上机**（composer 是 Soong-only，本机无 AOSP 树）；PR 通道被拒 | `TASKS/next/T73.md` |
+| **T74** | 凭据真源 = keyring：fd.o/GNOME/salsa 三个 PAT 都在位且 200；fd.o #343 回帖被 spam 风控挡 | 🟡 凭据已核（同轮可读；记忆已落）；余 = 回帖渠道（等账号老化/网页手发） | `TASKS/next/T74.md` |
+| **T75** | 状态栏下拉亮度条偶发丢色（调节正常） | ✅ **结案：设计行为**（自动亮度开 ⇒ `has-origin=FALSE` ⇒ 不画填充；上游 `cfb5bf4c` 有意） | `TASKS/next/T75.md` |
+| **T76** | 设置交互（实为 gnome-control-center 48.4）：首行恒高光 / 切页延迟 / 点太快只高亮不切换 | 🟡 ① 已实测 = GTK `:hover` 残留（设计）；② = 面板每次同步重建（源码直证）；③ = GTK 8px 拖动阈值丢激活（源码直证，待实测）；余 = 解锁后量化 | `TASKS/next/T76.md` |
+| **T77** | 震动强度 UI 入口 | ✅ **入口已恢复**：应用网格「Mobile Settings → Feedback → Haptic strength」；控制面 `feedbackd max-haptic-strength`(0–1)；第二入口自研「键盘设置」 | `TASKS/next/T77.md` |
+| **T78** | 装/自编 `phosh-mobile-settings`（震动强度面板缺席的真因） | ✅ **已上机 `0.55.0-elden1`**（0.59 需 GTK4.22+adw1.9 不可行；0.46 缺 schema 崩溃）；`deploy §24` 7 条全 ok；余 = 解锁后目视 Feedback 面板 | `TASKS/next/T78.md` |
 
 > **路由（2026-11-29 拆分）**：开放项正文（原行逐字）= `TASKS/next/T##.md`（索引 `TASKS/next/README.md`）；已收口行（本轮 19 行 + 前批 29 行）= `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` / `2026-11-29-§4.0a收口项下沉.md`。历史引用 `TASKS/NEXT.md T##` / §4.0a 由此跳转。
 

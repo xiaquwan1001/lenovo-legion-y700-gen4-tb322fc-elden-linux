@@ -1127,6 +1127,52 @@ if [ -f "$KBD_SRC" ] && [ -f "$KBD_DESK_SRC" ]; then
 	fi
 fi
 
+echo "== 24) 移动设置（phosh-mobile-settings 0.55.0-elden1，T78：震动强度 UI 的唯一系统入口）=="
+#   为什么是 0.55 而不是 0.59：pms 0.56+ 要求 gtk4>=4.22 / libadwaita>=1.9，trixie 只有 4.18.6/1.7.6，
+#   且 0.59 用了 `AdwSidebar`/`GtkSvg`/`adw_view_stack_page_set_section_title` 等真 API（不是版本门误报）⇒
+#   0.55.0 是最后一个与设备栈完全对齐的上游版本；它的 Feedback 面板与 0.59 是同一个
+#   `AdwSpinRow#haptic_strenth_row`，写同一个 `org.sigxcpu.feedbackd max-haptic-strength`。
+#   0.46（trixie 仓库版）**不可用**：绑 `sm.puri.phosh.plugins`，而 phosh 0.59 已改名 `mobi.phosh.shell.plugins` ⇒ 启动即 GLib-GIO-ERROR。
+PMS_DEB=$ROOT/out/pms-0.55.0-elden1/phosh-mobile-settings_0.55.0-elden1_arm64.deb
+PMS_VER=0.55.0-elden1
+if [ -f "$PMS_DEB" ]; then
+	_pv=$("${SSH[@]}" "dpkg-query -W -f='\${Version}' phosh-mobile-settings 2>/dev/null" || true)
+	_pb=$("${SSH[@]}" "test -x /usr/bin/phosh-mobile-settings && echo yes" || true)
+	_pd=$("${SSH[@]}" "test -f /usr/share/applications/mobi.phosh.MobileSettings.desktop && echo yes" || true)
+	_pg=$("${SSH[@]}" "test -f /usr/share/glib-2.0/schemas/mobi.phosh.MobileSettings.gschema.xml && echo yes" || true)
+	_ph=$("${SSH[@]}" "strings /usr/bin/phosh-mobile-settings 2>/dev/null | grep -c max-haptic-strength" || true)
+	_pk=$("${SSH[@]}" "gsettings list-keys org.sigxcpu.feedbackd 2>/dev/null | grep -cx max-haptic-strength" || true)
+	if [ "$MODE" = check ]; then
+		[ "$_pv" = "$PMS_VER" ] && ok "phosh-mobile-settings 版本 = $PMS_VER" \
+			|| no "phosh-mobile-settings 版本 ${_pv:-未装}（期望 $PMS_VER）⇒ 重跑本脚本"
+		[ "$_pb" = yes ] && ok "二进制 /usr/bin/phosh-mobile-settings 在位" || no "/usr/bin/phosh-mobile-settings 缺"
+		[ "$_pd" = yes ] && ok "应用网格入口 mobi.phosh.MobileSettings.desktop 在位" || no "MobileSettings.desktop 缺（应用网格看不到「移动设置」）"
+		[ "$_pg" = yes ] && ok "gschema 件 mobi.phosh.MobileSettings 在位" || no "gschema 件缺（启动会 GLib-GIO-ERROR）"
+		case "$_ph" in ''|0) no "二进制里 grep max-haptic-strength = ${_ph:-0}（Feedback 面板写入路径丢）";; *) ok "二进制含 max-haptic-strength（$_ph 处）";; esac
+		case "$_pk" in ''|0) no "gsettings 缺 org.sigxcpu.feedbackd max-haptic-strength（feedbackd 降级/未装）";; *) ok "gsettings 有 max-haptic-strength 键";; esac
+	else
+		if [ "$_pv" != "$PMS_VER" ]; then
+			"${SCP[@]}" "$PMS_DEB" "$TAB:/tmp/pms-elden.deb" \
+				&& "${SSH[@]}" "dpkg -i /tmp/pms-elden.deb >/tmp/pms-install.log 2>&1 || apt-get -y -f install >>/tmp/pms-install.log 2>&1; glib-compile-schemas /usr/share/glib-2.0/schemas >/dev/null 2>&1; update-desktop-database /usr/share/applications >/dev/null 2>&1; rm -f /tmp/pms-elden.deb" \
+				&& fix "已装 phosh-mobile-settings $PMS_VER" \
+				|| no "装 pms 失败（看设备 /tmp/pms-install.log；回退 = apt-get remove phosh-mobile-settings）"
+			_pv=$("${SSH[@]}" "dpkg-query -W -f='\${Version}' phosh-mobile-settings 2>/dev/null" || true)
+		fi
+		[ "$_pv" = "$PMS_VER" ] && ok "装完版本 = $PMS_VER" || no "装完版本仍为 ${_pv:-缺}"
+	fi
+	# 会话用户能看到它（Desktop 文件权限/前缀不是 root-only）；UI 是否真显示只能人眼（Screenshot 判据见 T78）
+	# 注：上游 .desktop 的 `OnlyShowIn=Phosh;` 会被 desktop-file-validate 判「unregistered value」——那是上游用私有值，
+	# 且正是我们要的行为（只在 Phosh 里显示）；只把它过滤掉，其余任何报错仍算 MISS。
+	_rd=$("${SSH[@]}" "su -l $DEV_USER -c 'desktop-file-validate /usr/share/applications/mobi.phosh.MobileSettings.desktop 2>&1 | grep -v 'unregistered value \"Phosh\"' | head -3; echo RC=\${PIPESTATUS[0]:-0}'" || true)
+	if printf '%s' "$_rd" | grep -qvE '^RC='; then
+		no "MobileSettings.desktop 校验失败（$(printf '%s' "$_rd" | tr '\n' ' ' | cut -c1-200)）"
+	else
+		ok "MobileSettings.desktop 无致命校验错误（仅上游 OnlyShowIn=Phosh 私有值，已白名单）"
+	fi
+else
+	no "缺 $PMS_DEB（先出件：源码与 0.55 构建配方见 reports/pms-0.59-build-20261130.md）"
+fi
+
 echo "== 25) 语音链（Stevia 语音键 → elden-vosk-bridge → whisper，T58）=="
 #   2026-11-30 三处设备侧手工改动必须能重放：① 桥件（段内 partial + 可 kill 子进程 + 默认 min(8,cpu) 线程）
 #   ② user unit（ELDEN_VOSK_PARTIAL=1 / PARTIAL_MODEL=base-q8_0 / ELDEN_VOSK_MODEL=small-q8_0 / PARTIAL_INTERVAL=1.2）

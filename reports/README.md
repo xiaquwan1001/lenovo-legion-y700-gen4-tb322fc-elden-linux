@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：910
+- 报告总数：917
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -15,14 +15,14 @@
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `upstream` | 31 | `upstream-backlog-audit-20261129.md` |
 | `mail` | 30 | `mail-inbox-20261121.md` |
-| `comm` | 26 | `comm-track-20261130-b.md` |
+| `comm` | 28 | `comm-track-20261130-b.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `doc` | 21 | `doc-health-list-20261130.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `android` | 16 | `android-compat-route-decision-20261128.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
+| `phosh` | 15 | `phosh-appmenu-20261130.md` |
 | `mobian` | 14 | `mobian-fork-ci-diagnosis-20261130.md` |
-| `phosh` | 13 | `phosh-appmenu-20261130.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `ime` | 11 | `ime-single-stack-20261124.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
@@ -145,6 +145,7 @@
 | `c9` | 1 | `c9-cases-20261013.md` |
 | `cam` | 1 | `cam-vk189-baseline-20261124.md` |
 | `capbatch` | 1 | `capbatch-vk194-20261127.md` |
+| `cc` | 1 | `cc-interaction-deep-20261130.md` |
 | `closeout` | 1 | `closeout-q29-backlight-camera-20261023.md` |
 | `cloud` | 1 | `cloud-backup-manifest-20261016.md` |
 | `consolidation` | 1 | `consolidation-20261014.md` |
@@ -213,6 +214,7 @@
 | `patches` | 1 | `patches-uefi-grading-20261106.md` |
 | `pcie` | 1 | `pcie-l2-static-20261020.md` |
 | `pmic` | 1 | `pmic-pon-reset-reason-20261127.md` |
+| `pms` | 1 | `pms-0.59-build-20261130.md` |
 | `power` | 1 | `power-on-demand-20261125.md` |
 | `project` | 1 | `project-audit-20261111.md` |
 | `py` | 1 | `py-static-scan-20261120.md` |
@@ -247,6 +249,7 @@
 | `u4` | 1 | `u4-aw86927-sramwindow-20261027.md` |
 | `upgrade` | 1 | `upgrade-wave-20261129.md` |
 | `vbmeta` | 1 | `vbmeta-b-resign-20261121.md` |
+| `vibration` | 1 | `vibration-strength-ui-20261130.md` |
 | `vk129` | 1 | `vk129-abi-fix-verified-20261020.md` |
 | `vk151` | 1 | `vk151-daily-candidate-20261023.md` |
 | `vk172` | 1 | `vk172-modular-v2-build-20261026.md` |
@@ -488,7 +491,7 @@
 - `mail-triage-20261017.md` — 邮箱通道验证 + 新邮件分诊（2026-10-17）
 - `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
-## `comm`（26）
+## `comm`（28）
 
 - `comm-track-20261130-b.md` — D10 通信跟踪 · 2026-11-30（b 轮，常设 lane：**只读，零投递 / 零回帖 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130-c.md` — D10 通信跟踪 · 2026-11-30（c 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
@@ -502,6 +505,8 @@
 - `comm-track-20261130-k.md` — D10 通信跟踪 · 2026-11-30（k 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130-l.md` — D10 通信跟踪 · 2026-11-30（l 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
 - `comm-track-20261130-m.md` — D10 通信跟踪 · 2026-11-30（m 轮，常设 lane：**只读，零投递 / 零回帖 / 零评论 / 零 MR / 零订阅变更 / 零 commit**）
+- `comm-track-20261130-n.md` — D10 通信跟踪 · n 轮（2026-11-30 14:2x–14:4x）
+- `comm-track-20261130-o.md` — D10 通信跟踪 · o 轮（2026-11-30 06:37–06:46Z / 本地 14:37–14:46）
 - `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
 - `comm-track-20261129b.md` — D10 通信跟踪 · 2026-11-29 第三轮（lane C，只读）
 - `comm-triage-20261127-b.md` — 通信复扫 D10-b（窗口 `2026-11-27T01:10Z` → `2026-11-27T03:29Z`）— 只读
@@ -629,6 +634,24 @@
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
 
+## `phosh`（15）
+
+- `phosh-appmenu-20261130.md` — phosh 应用网格长按菜单：「标记为适合移动应用」+「卸载」（2026-11-30）
+- `phosh-brightness-slider-color-20261130.md` — phosh 亮度条「丢色」结案报告（brightness slider has no fill）
+- `phosh-settings-interaction-20261130.md` — 用户态交互调查：gnome-control-center 48.4 侧栏「hover 残留 / 切页延迟 / 快点丢切换」（实为 gnome-control-center 48.4，非 phosh 快速设置）
+- `phosh-059-alignment-feasibility-20261129.md` — phosh 系 0.59 对齐可行性（lane K，实测，2026-11-29）
+- `phosh-059-build-20261129.md` — phosh 0.59 本体交叉编 — 一页结果（2026-11-29）
+- `phosh-gesture-visual-hostprep-20261129.md` — phosh 手势量化主机侧备料 + phoc 交叉编 + T28 P2 决策材料 — 2026-11-29
+- `phosh-main-cross-env-20261129.md` — phosh `main` 交叉编/回归环境跑通 + T53 补丁零回归（2026-11-29 无人值守轮）
+- `phosh-u1-u6-drafts-20261129.md` — U1–U6 上游件草案包（T29 上游化六件） — 2026-11-29
+- `phosh-upgrade-decision-20261129.md` — 决策：phosh 系组件包要不要全部更新到最新（2026-11-29，父代理综合 K/L/M/N 四条 lane）
+- `phosh-gestures-assessment-20261128.md` — T29 上游化评估（主机侧那半）· phosh/phoc 手势导航交互 + 视觉效果
+- `phosh-ime-popup-research-20261128.md` — phosh/phoc「输入法弹窗 / 键盘意图」上游化调研 — 2026-11-28
+- `phosh-reclaim-patch-20261128.md` — phosh 0.46：SensorProxy 重启后重新 claim 加速度计 —— 补丁 + 交叉编可装件
+- `phosh-replies-20261128.md` — phosh/gmobile 三封维护者回复处置 + 协议层讨论起头（2026-11-28）
+- `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
+- `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
+
 ## `mobian`（14）
 
 - `mobian-fork-ci-diagnosis-20261130.md` — salsa fork `mobian-sm8750-7.2` 的 CI 为什么红 —— 定因（2026-11-30，主机侧，零外部写入）
@@ -645,22 +668,6 @@
 - `mobian-daily-pkgs-20261107.md` — Debian sid + Phosh 日用必备包清单调研（2026-11-07）
 - `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
 - `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
-
-## `phosh`（13）
-
-- `phosh-appmenu-20261130.md` — phosh 应用网格长按菜单：「标记为适合移动应用」+「卸载」（2026-11-30）
-- `phosh-059-alignment-feasibility-20261129.md` — phosh 系 0.59 对齐可行性（lane K，实测，2026-11-29）
-- `phosh-059-build-20261129.md` — phosh 0.59 本体交叉编 — 一页结果（2026-11-29）
-- `phosh-gesture-visual-hostprep-20261129.md` — phosh 手势量化主机侧备料 + phoc 交叉编 + T28 P2 决策材料 — 2026-11-29
-- `phosh-main-cross-env-20261129.md` — phosh `main` 交叉编/回归环境跑通 + T53 补丁零回归（2026-11-29 无人值守轮）
-- `phosh-u1-u6-drafts-20261129.md` — U1–U6 上游件草案包（T29 上游化六件） — 2026-11-29
-- `phosh-upgrade-decision-20261129.md` — 决策：phosh 系组件包要不要全部更新到最新（2026-11-29，父代理综合 K/L/M/N 四条 lane）
-- `phosh-gestures-assessment-20261128.md` — T29 上游化评估（主机侧那半）· phosh/phoc 手势导航交互 + 视觉效果
-- `phosh-ime-popup-research-20261128.md` — phosh/phoc「输入法弹窗 / 键盘意图」上游化调研 — 2026-11-28
-- `phosh-reclaim-patch-20261128.md` — phosh 0.46：SensorProxy 重启后重新 claim 加速度计 —— 补丁 + 交叉编可装件
-- `phosh-replies-20261128.md` — phosh/gmobile 三封维护者回复处置 + 协议层讨论起头（2026-11-28）
-- `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
-- `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
 ## `m3`（12）
 
@@ -1461,6 +1468,10 @@
 
 - `capbatch-vk194-20261127.md` — 能力集合 · 配置批构建（vk194）— 2026-11-27
 
+## `cc`（1）
+
+- `cc-interaction-deep-20261130.md` — cc-interaction-deep — gnome-control-center 48.4 侧栏三现象硬证据补齐（2026-11-30）
+
 ## `closeout`（1）
 
 - `closeout-q29-backlight-camera-20261023.md` — 收尾三项（2026-10-23 晚，无需物理 POR）：Q29 Mesa bind、背光下限、容器相机通路
@@ -1733,6 +1744,10 @@
 
 - `pmic-pon-reset-reason-20261127.md` — V2 取证（`#692`/`#737` 复位源）：PMIC PON reason 通道在本机**不存在**，且它判不了根因
 
+## `pms`（1）
+
+- `pms-0.59-build-20261130.md` — pms 交付：**phosh-mobile-settings 0.55.0-elden1**（0.59.0 因 GTK≥4.22 + libadwaita≥1.9 不可行）
+
 ## `power`（1）
 
 - `power-on-demand-20261125.md` — 按需使用节点 + 休眠：在既有 PM 方案之上的增量深化（TB322FC · 主线 7.3.1 · vk189）
@@ -1868,6 +1883,10 @@
 ## `vbmeta`（1）
 
 - `vbmeta-b-resign-20261121.md` — b 槽自签 AVB「债」还清（主机侧）：vbmeta_b 重签 + 生成器 + 门
+
+## `vibration`（1）
+
+- `vibration-strength-ui-20261130.md` — 震动强度有没有 UI 入口？——逐项盘点 + 三条落地路线
 
 ## `vk129`（1）
 

@@ -26,3 +26,8 @@
 | **T71** | ✅ 2026-11-29 晚已执行（116 升/0 删；自编件与内核不受影响） | `TASKS/next/T71.md` |
 | **T72** | ✅ 规避→**正解已落地**（wrapper `WLR_XWAYLAND`）：两轮会话重启后 `xdpyinfo` 通、软链已删 | `TASKS/next/T72.md` |
 | **T73** | 🟡 上游 #79 + 候选修复已贴；本机补丁出件（单测 3/3）**未上机**（composer Soong-only） | `TASKS/next/T73.md` |
+| **T74** | 🟡 三个上游 GitLab PAT 已在 keyring 且通；余 = fd.o #343 回帖被 spam 风控挡 | `TASKS/next/T74.md` |
+| **T75** | ✅ 结案：自动亮度开 ⇒ 不画填充（上游有意） | `TASKS/next/T75.md` |
+| **T76** | 🟡 实为 cc 48.4；①hover 残留已实测，②③源码直证，待解锁量化 | `TASKS/next/T76.md` |
+| **T77** | 🟡 上游有 Feedback 面板；设备没装 pms ⇒ 看不到 | `TASKS/next/T77.md` |
+| **T78** | ✅ 已上机 pms 0.55.0-elden1；deploy §24 全 ok | `TASKS/next/T78.md` |
