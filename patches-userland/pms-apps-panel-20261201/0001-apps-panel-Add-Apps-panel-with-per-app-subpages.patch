@@ -1,0 +1,545 @@
+From 16690cc82a47566cdfdcd3f22560f87b53aba159 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Tue, 1 Dec 2026 06:30:16 +0800
+Subject: [PATCH] apps-panel: Add "Apps" panel with per-app subpages
+
+phosh can force apps adaptive for the mobile app grid via the
+mobi.phosh.shell force-adaptive strv, but only from a terminal. Add an
+"Apps" panel where each app opens a subpage with a "Mobile Friendly"
+switch and a reset row, leaving room for per-app notification controls
+later. No new key, no polkit action and no shell changes are involved.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Assisted-by: pi coding agent (LLM)
+---
+ src/meson.build                   |   2 +
+ src/mobile-settings.gresource.xml |   1 +
+ src/ms-apps-panel.c               | 373 ++++++++++++++++++++++++++++++
+ src/ms-apps-panel.h               |  17 ++
+ src/ms-main.c                     |   2 +
+ src/ui/ms-apps-panel.ui           |  30 +++
+ src/ui/ms-window.ui               |  22 ++
+ 7 files changed, 447 insertions(+)
+ create mode 100644 src/ms-apps-panel.c
+ create mode 100644 src/ms-apps-panel.h
+ create mode 100644 src/ui/ms-apps-panel.ui
+
+diff --git a/src/meson.build b/src/meson.build
+index 4576a16..620f1de 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -17,6 +17,8 @@ mobile_settings_sources = [
+   'ms-alerts-panel.h',
+   'ms-application.c',
+   'ms-application.h',
++  'ms-apps-panel.c',
++  'ms-apps-panel.h',
+   'ms-audio-device-row.c',
+   'ms-audio-device-row.h',
+   'ms-audio-device.c',
+diff --git a/src/mobile-settings.gresource.xml b/src/mobile-settings.gresource.xml
+index 2e6eac5..7341621 100644
+--- a/src/mobile-settings.gresource.xml
++++ b/src/mobile-settings.gresource.xml
+@@ -3,6 +3,7 @@
+   <gresource prefix="/mobi/phosh/MobileSettings">
+     <file>style.css</file>
+     <file>ui/ms-about-panel.ui</file>
++    <file>ui/ms-apps-panel.ui</file>
+     <file>ui/ms-alerts-panel.ui</file>
+     <file>ui/ms-audio-device-row.ui</file>
+     <file>ui/ms-cb-message-row.ui</file>
+diff --git a/src/ms-apps-panel.c b/src/ms-apps-panel.c
+new file mode 100644
+index 0000000..230e41c
+--- /dev/null
++++ b/src/ms-apps-panel.c
+@@ -0,0 +1,373 @@
++/*
++ * Copyright (C) 2026 Qianhui Xu
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#define G_LOG_DOMAIN "ms-apps-panel"
++
++#include "mobile-settings-config.h"
++
++#include "ms-apps-panel.h"
++
++#include <glib/gi18n.h>
++
++/* The mobile grid's notion of "mobile friendly" is phosh's force-adaptive list */
++#define PHOSH_SHELL_SCHEMA_ID "mobi.phosh.shell"
++#define FORCE_ADAPTIVE_KEY    "force-adaptive"
++
++/**
++ * MsAppsPanel:
++ *
++ * Per-app settings. Each app is a row that opens a subpage of its own so
++ * further per-app settings (e.g. notification controls) can be added there
++ * later. Right now the subpage holds the "Mobile Friendly" switch, which
++ * edits phosh's `mobi.phosh.shell` `force-adaptive` strv, and a reset row.
++ */
++struct _MsAppsPanel {
++  MsPanel              parent;
++
++  GSettings           *settings;
++
++  AdwToastOverlay     *toast_overlay;
++  AdwNavigationView   *nav_view;
++  AdwPreferencesGroup *apps_group;
++
++  /* The currently open per-app subpage (if any) */
++  AdwNavigationPage   *app_page;
++  AdwSwitchRow        *mobile_friendly_switch;
++  AdwActionRow        *reset_row;
++  char                *app_id;
++
++  /* Guards the gsettings -> switch -> gsettings round trip */
++  gboolean             updating;
++};
++
++G_DEFINE_TYPE (MsAppsPanel, ms_apps_panel, MS_TYPE_PANEL)
++
++
++static gboolean
++app_force_adaptive_get (MsAppsPanel *self, const char *app_id)
++{
++  g_auto (GStrv) force_adaptive = NULL;
++
++  if (!app_id)
++    return FALSE;
++
++  force_adaptive = g_settings_get_strv (self->settings, FORCE_ADAPTIVE_KEY);
++  if (!force_adaptive)
++    return FALSE;
++
++  return g_strv_contains ((const char * const *) force_adaptive, app_id);
++}
++
++
++static void
++app_force_adaptive_set (MsAppsPanel *self, const char *app_id, gboolean force_adaptive)
++{
++  g_autoptr (GPtrArray) strv = g_ptr_array_new_with_free_func (g_free);
++  g_auto (GStrv) old = NULL;
++
++  g_return_if_fail (app_id);
++
++  old = g_settings_get_strv (self->settings, FORCE_ADAPTIVE_KEY);
++
++  for (guint i = 0; old && old[i]; i++) {
++    if (g_strcmp0 (old[i], app_id) == 0)
++      continue;
++
++    g_ptr_array_add (strv, g_strdup (old[i]));
++  }
++
++  if (force_adaptive)
++    g_ptr_array_add (strv, g_strdup (app_id));
++
++  g_ptr_array_add (strv, NULL);
++
++  g_debug ("%s '%s' %s %s", force_adaptive ? "Adding" : "Removing", app_id,
++           force_adaptive ? "to" : "from", FORCE_ADAPTIVE_KEY);
++
++  if (!g_settings_set_strv (self->settings,
++                            FORCE_ADAPTIVE_KEY,
++                            (const char * const *) strv->pdata))
++    g_warning ("Failed to update %s for '%s'", FORCE_ADAPTIVE_KEY, app_id);
++}
++
++
++static void
++update_app_page (MsAppsPanel *self)
++{
++  gboolean force_adaptive;
++
++  if (!self->app_page || !self->app_id)
++    return;
++
++  force_adaptive = app_force_adaptive_get (self, self->app_id);
++
++  self->updating = TRUE;
++  adw_switch_row_set_active (self->mobile_friendly_switch, force_adaptive);
++  /* The reset row only makes sense once there's an override to drop */
++  gtk_widget_set_visible (GTK_WIDGET (self->reset_row), force_adaptive);
++  self->updating = FALSE;
++}
++
++
++static void
++on_force_adaptive_changed (MsAppsPanel *self)
++{
++  update_app_page (self);
++}
++
++
++static void
++on_mobile_friendly_changed (MsAppsPanel *self)
++{
++  gboolean active;
++
++  if (self->updating || !self->app_id)
++    return;
++
++  active = adw_switch_row_get_active (self->mobile_friendly_switch);
++  app_force_adaptive_set (self, self->app_id, active);
++}
++
++
++static void
++on_reset_row_activated (MsAppsPanel *self)
++{
++  AdwToast *toast;
++
++  if (!self->app_id)
++    return;
++
++  app_force_adaptive_set (self, self->app_id, FALSE);
++
++  toast = adw_toast_new (_("Mobile friendly override removed"));
++  adw_toast_overlay_add_toast (self->toast_overlay, toast);
++}
++
++
++static void
++on_page_popped (MsAppsPanel *self, AdwNavigationPage *page)
++{
++  if (page != self->app_page)
++    return;
++
++  self->mobile_friendly_switch = NULL;
++  self->reset_row = NULL;
++  g_clear_pointer (&self->app_id, g_free);
++  g_clear_pointer (&self->app_page, g_object_unref);
++}
++
++
++static void
++add_app_page (MsAppsPanel *self, GAppInfo *info)
++{
++  const char *app_id = g_app_info_get_id (info);
++  const char *name = g_app_info_get_display_name (info);
++  AdwPreferencesGroup *group, *notifications;
++  AdwPreferencesPage *prefs_page;
++  AdwNavigationPage *page;
++  AdwToolbarView *toolbar_view;
++  AdwHeaderBar *header_bar;
++  AdwActionRow *row;
++  GtkWidget *image;
++
++  prefs_page = ADW_PREFERENCES_PAGE (adw_preferences_page_new ());
++
++  group = ADW_PREFERENCES_GROUP (adw_preferences_group_new ());
++  adw_preferences_group_set_title (group, _("Mobile Friendly"));
++  adw_preferences_group_set_description (
++    group,
++    _("Show this app in the mobile app grid even if its desktop file does not declare mobile support."));
++
++  self->mobile_friendly_switch = ADW_SWITCH_ROW (adw_switch_row_new ());
++  adw_preferences_row_set_title (ADW_PREFERENCES_ROW (self->mobile_friendly_switch),
++                                 _("Mobile Friendly"));
++  adw_action_row_set_subtitle (ADW_ACTION_ROW (self->mobile_friendly_switch),
++                               _("Show in the mobile app grid"));
++  adw_preferences_group_add (group, GTK_WIDGET (self->mobile_friendly_switch));
++
++  self->reset_row = ADW_ACTION_ROW (adw_action_row_new ());
++  adw_preferences_row_set_title (ADW_PREFERENCES_ROW (self->reset_row), _("Reset to Default"));
++  adw_action_row_set_subtitle (self->reset_row,
++                               _("Remove the mobile friendly override for this app"));
++  image = gtk_image_new_from_icon_name ("edit-clear-symbolic");
++  gtk_widget_set_valign (image, GTK_ALIGN_CENTER);
++  adw_action_row_add_suffix (self->reset_row, image);
++  adw_preferences_group_add (group, GTK_WIDGET (self->reset_row));
++
++  /* Placeholder for the per-app notification controls that will move here */
++  notifications = ADW_PREFERENCES_GROUP (adw_preferences_group_new ());
++  adw_preferences_group_set_title (notifications, _("Notifications"));
++
++  row = ADW_ACTION_ROW (adw_action_row_new ());
++  adw_preferences_row_set_title (ADW_PREFERENCES_ROW (row), _("Notification Settings"));
++  adw_action_row_set_subtitle (row, _("Per-app notification controls will live here."));
++  gtk_list_box_row_set_activatable (GTK_LIST_BOX_ROW (row), FALSE);
++  adw_preferences_group_add (notifications, GTK_WIDGET (row));
++
++  adw_preferences_page_add (prefs_page, group);
++  adw_preferences_page_add (prefs_page, notifications);
++
++  header_bar = ADW_HEADER_BAR (adw_header_bar_new ());
++  adw_header_bar_set_title_widget (header_bar,
++                                   GTK_WIDGET (adw_window_title_new (name, NULL)));
++
++  toolbar_view = ADW_TOOLBAR_VIEW (adw_toolbar_view_new ());
++  adw_toolbar_view_add_top_bar (toolbar_view, GTK_WIDGET (header_bar));
++  adw_toolbar_view_set_content (toolbar_view, GTK_WIDGET (prefs_page));
++
++  page = adw_navigation_page_new (GTK_WIDGET (toolbar_view), name);
++
++  g_free (self->app_id);
++  self->app_id = g_strdup (app_id);
++  self->app_page = g_object_ref_sink (page);
++
++  g_signal_connect_object (self->mobile_friendly_switch,
++                           "notify::active",
++                           G_CALLBACK (on_mobile_friendly_changed),
++                           self,
++                           G_CONNECT_SWAPPED);
++  g_signal_connect_object (self->reset_row,
++                           "activated",
++                           G_CALLBACK (on_reset_row_activated),
++                           self,
++                           G_CONNECT_SWAPPED);
++
++  adw_navigation_view_push (self->nav_view, page);
++
++  update_app_page (self);
++}
++
++
++static void
++on_app_row_activated (GtkWidget *row, MsAppsPanel *self)
++{
++  GAppInfo *info = g_object_get_data (G_OBJECT (row), "app-info");
++
++  g_return_if_fail (G_IS_APP_INFO (info));
++
++  add_app_page (self, info);
++}
++
++
++static gint
++app_info_cmp (gconstpointer a, gconstpointer b)
++{
++  GAppInfo *info_a = *(GAppInfo * const *) a;
++  GAppInfo *info_b = *(GAppInfo * const *) b;
++
++  return g_utf8_collate (g_app_info_get_display_name (info_a),
++                         g_app_info_get_display_name (info_b));
++}
++
++
++static void
++add_app_row (MsAppsPanel *self, GAppInfo *info)
++{
++  AdwActionRow *row;
++  GtkWidget *image;
++  GIcon *icon;
++
++  row = ADW_ACTION_ROW (adw_action_row_new ());
++  adw_preferences_row_set_title (ADW_PREFERENCES_ROW (row),
++                                 g_app_info_get_display_name (info));
++  g_object_set_data_full (G_OBJECT (row), "app-info", g_object_ref (info), g_object_unref);
++
++  icon = g_app_info_get_icon (info);
++  if (icon) {
++    image = gtk_image_new_from_gicon (icon);
++    gtk_image_set_icon_size (GTK_IMAGE (image), GTK_ICON_SIZE_LARGE);
++    adw_action_row_add_prefix (row, image);
++  }
++
++  image = gtk_image_new_from_icon_name ("go-next-symbolic");
++  adw_action_row_add_suffix (row, image);
++
++  g_signal_connect_object (row, "activated", G_CALLBACK (on_app_row_activated), self, 0);
++
++  adw_preferences_group_add (self->apps_group, GTK_WIDGET (row));
++}
++
++
++static void
++load_apps (MsAppsPanel *self)
++{
++  g_autoptr (GPtrArray) infos = g_ptr_array_new_with_free_func (g_object_unref);
++  GList *iter, *apps;
++
++  apps = g_app_info_get_all ();
++
++  for (iter = apps; iter; iter = iter->next) {
++    GAppInfo *info = G_APP_INFO (iter->data);
++
++    /* Only apps we could store in force-adaptive are listed */
++    if (!g_app_info_get_id (info) || !g_app_info_should_show (info))
++      continue;
++
++    g_ptr_array_add (infos, g_object_ref (info));
++  }
++
++  g_list_free_full (apps, g_object_unref);
++
++  g_ptr_array_sort (infos, app_info_cmp);
++
++  for (guint i = 0; i < infos->len; i++)
++    add_app_row (self, g_ptr_array_index (infos, i));
++}
++
++
++static void
++ms_apps_panel_dispose (GObject *object)
++{
++  MsAppsPanel *self = MS_APPS_PANEL (object);
++
++  self->mobile_friendly_switch = NULL;
++  self->reset_row = NULL;
++  g_clear_pointer (&self->app_id, g_free);
++  g_clear_pointer (&self->app_page, g_object_unref);
++  g_clear_object (&self->settings);
++
++  G_OBJECT_CLASS (ms_apps_panel_parent_class)->dispose (object);
++}
++
++
++static void
++ms_apps_panel_class_init (MsAppsPanelClass *klass)
++{
++  GObjectClass *object_class = G_OBJECT_CLASS (klass);
++  GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
++
++  object_class->dispose = ms_apps_panel_dispose;
++
++  gtk_widget_class_set_template_from_resource (widget_class,
++                                               "/mobi/phosh/MobileSettings/"
++                                               "ui/ms-apps-panel.ui");
++
++  gtk_widget_class_bind_template_child (widget_class, MsAppsPanel, toast_overlay);
++  gtk_widget_class_bind_template_child (widget_class, MsAppsPanel, nav_view);
++  gtk_widget_class_bind_template_child (widget_class, MsAppsPanel, apps_group);
++}
++
++
++static void
++ms_apps_panel_init (MsAppsPanel *self)
++{
++  gtk_widget_init_template (GTK_WIDGET (self));
++
++  self->settings = g_settings_new (PHOSH_SHELL_SCHEMA_ID);
++
++  g_signal_connect_object (self->settings,
++                           "changed::" FORCE_ADAPTIVE_KEY,
++                           G_CALLBACK (on_force_adaptive_changed),
++                           self,
++                           G_CONNECT_SWAPPED);
++  g_signal_connect_object (self->nav_view,
++                           "popped",
++                           G_CALLBACK (on_page_popped),
++                           self,
++                           G_CONNECT_SWAPPED);
++
++  load_apps (self);
++}
+diff --git a/src/ms-apps-panel.h b/src/ms-apps-panel.h
+new file mode 100644
+index 0000000..942aa18
+--- /dev/null
++++ b/src/ms-apps-panel.h
+@@ -0,0 +1,17 @@
++/*
++ * Copyright (C) 2026 Qianhui Xu
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#pragma once
++
++#include "ms-panel.h"
++
++G_BEGIN_DECLS
++
++#define MS_TYPE_APPS_PANEL (ms_apps_panel_get_type ())
++
++G_DECLARE_FINAL_TYPE (MsAppsPanel, ms_apps_panel, MS, APPS_PANEL, MsPanel)
++
++G_END_DECLS
+diff --git a/src/ms-main.c b/src/ms-main.c
+index 50c7993..568f8fc 100644
+--- a/src/ms-main.c
++++ b/src/ms-main.c
+@@ -14,6 +14,7 @@
+ #include "mobile-settings-resources.h"
+ #include "ms-about-panel.h"
+ #include "ms-alerts-panel.h"
++#include "ms-apps-panel.h"
+ #include "ms-compositor-panel.h"
+ #include "ms-convergence-panel.h"
+ #include "ms-features-panel.h"
+@@ -34,6 +35,7 @@ ms_init_types (void)
+ {
+   g_type_ensure (MS_TYPE_ABOUT_PANEL);
+   g_type_ensure (MS_TYPE_ALERTS_PANEL);
++  g_type_ensure (MS_TYPE_APPS_PANEL);
+   g_type_ensure (MS_TYPE_COMPOSITOR_PANEL);
+   g_type_ensure (MS_TYPE_CONVERGENCE_PANEL);
+   g_type_ensure (MS_TYPE_FEATURES_PANEL);
+diff --git a/src/ui/ms-apps-panel.ui b/src/ui/ms-apps-panel.ui
+new file mode 100644
+index 0000000..5bb383d
+--- /dev/null
++++ b/src/ui/ms-apps-panel.ui
+@@ -0,0 +1,30 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<interface>
++  <requires lib="gtk" version="4.0"/>
++  <requires lib="libadwaita" version="1.0"/>
++  <template class="MsAppsPanel" parent="MsPanel">
++    <property name="child">
++      <object class="AdwToastOverlay" id="toast_overlay">
++        <property name="child">
++          <object class="AdwNavigationView" id="nav_view">
++            <child>
++              <object class="AdwNavigationPage">
++                <property name="title" translatable="yes">Apps</property>
++                <property name="child">
++                  <object class="AdwPreferencesPage">
++                    <child>
++                      <object class="AdwPreferencesGroup" id="apps_group">
++                        <property name="title" translatable="yes">Applications</property>
++                        <property name="description" translatable="yes">Mark an app as mobile friendly so it shows up in the mobile app grid even when its desktop file does not declare mobile support.</property>
++                      </object>
++                    </child>
++                  </object>
++                </property>
++              </object>
++            </child>
++          </object>
++        </property>
++      </object>
++    </property>
++  </template>
++</interface>
+diff --git a/src/ui/ms-window.ui b/src/ui/ms-window.ui
+index 8afa8a0..631df56 100644
+--- a/src/ui/ms-window.ui
++++ b/src/ui/ms-window.ui
+@@ -147,6 +147,28 @@
+                       </object>
+                     </child>
+ 
++                    <child>
++                      <object class="AdwViewStackPage">
++                        <property name="title" translatable="yes">Apps</property>
++                        <property name="name">apps</property>
++                        <property name="icon-name">applications-symbolic</property>
++                        <property name="child">
++                          <object class="MsAppsPanel" id="apps_page">
++                            <property name="keywords">
++                              <object class="GtkStringList">
++                                <items>
++                                  <item translatable="yes">Applications</item>
++                                  <item translatable="yes">Mobile Friendly</item>
++                                  <item translatable="yes">Adaptive</item>
++                                  <item translatable="yes">Notifications</item>
++                                </items>
++                              </object>
++                            </property>
++                          </object>
++                        </property>
++                      </object>
++                    </child>
++
+                     <child>
+                       <object class="AdwViewStackPage">
+                         <property name="title" translatable="yes">Feedback</property>
+-- 
+2.53.0
+

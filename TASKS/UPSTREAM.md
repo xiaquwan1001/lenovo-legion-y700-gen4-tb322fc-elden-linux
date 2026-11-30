@@ -42,6 +42,7 @@
 
 > **★2026-12-01 12-09 到期件备料（子代理出件 + 父代理独立复跑）**：`reports/upstream-rebase-prep-20261201.md` —— A2/P3/M1-U6/M4-c 四件已重放到 mainline **7.4-rc5**（`fe6ff8d5d675c`）、`git apply --check` 全 rc=0、`checkpatch --strict` 0 ERROR、内容级三树仍全未进树；**口径更正三条** = ① A2 v3 已投（非待重投）⇒ 12-09 动作是 ping ② M4-c 不是「零人类回复」，Loic Poulain 11-02 有实质回帖 ⇒ 先回他再 ping ③ M1-U6 从未 ping 过。备料目录 `patches/upstream/rebase-20261201/`。G-E1 功放（aw88461）备料见 `reports/aw88461-upstream-prep-20261201.md`，件在 `patches/upstream/aw88461-20261201/`（2 枚，apply/checkpatch/编/`dt_binding_check` 全过，未投）。
 > **★2026-12-01 06:0x 无人值守轮（G-E1 状态变更）**：v1 实发（2026-11-30T23:28，3×250）昨天未报备，本轮已回读档案补记（lore `linux-sound` 4 命中 / patchwork 两枚 new）；`sashiko-bot` 5 条自动评审逐条核到代码行后 **全部成立**，整改件 = `patches/upstream/aw88461-20261201-v2/`（apply 2/2、checkpatch 0E、arm64 编译 0 warning）；**v2 未发出**（login keyring `KeyringLocked`，`git send-email` 拿不到 SMTP 密码）⇒ 需用户登录后一条命令。详见 `reports/aw88461-sashiko-review-20261201.md`。
+> **★2026-12-01 07:1x 12-09 到期批次漂移核对（只读）**：A2 v3 / P3 / M1-U6 / M4-c 共 **5 枚补丁 / 5 个文件**，其 old blob 与 torvalds/master 当前（`19cc08c1a6a65`，2026-11-30T22:28Z 取）**逐位相同 ⇒ 0 漂移，照旧可投、零 rebase**（`git ls-remote` 父代理复核 master 同 sha）。全账 = `reports/upstream-drift-20261201.md`。
 
 ### 缺口台账与口径更正（2026-11-29 lane E 审计新增）
 | 号 | 缺口 | 上游现状（内容级） | 本板现状 | 最小提交形状 / 下一步 |

@@ -4,14 +4,14 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：943
+- 报告总数：944
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
-| `upstream` | 36 | `upstream-rebase-prep-20261201.md` |
+| `upstream` | 37 | `upstream-drift-20261201.md` |
 | `droidloom` | 35 | `droidloom-rotation-20261130.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `comm` | 30 | `comm-track-20261130-b.md` |
@@ -357,8 +357,9 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
-## `upstream`（36）
+## `upstream`（37）
 
+- `upstream-drift-20261201.md` — 12-09 到期件 · 上游漂移核对（只读，2026-11-30 lane）
 - `upstream-rebase-prep-20261201.md` — M 系列 12-09 到期件 · rebase 备料（2026-12-01 lane，纯本地，零投递）
 - `upstream-context-mining-20261130.md` — 上游语境提取：guidog 的批评到底该怎么落实（T79，2026-11-30）
 - `upstream-issues-mining-20261130.md` — 上游 issue 面语境提取 + **官方 GenAI 政策**（T79 补齐，2026-11-30）

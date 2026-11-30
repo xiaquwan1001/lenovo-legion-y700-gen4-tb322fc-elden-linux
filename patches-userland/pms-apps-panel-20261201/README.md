@@ -55,3 +55,9 @@ needed: it toggles the existing force-adaptive list. I'll open a draft MR and pi
 1. 过一遍 §2 正文（可只改一句）。
 2. 发 note 到 <https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/issues/26>（`discussions.json` 匿名只读、发帖需 token ⇒ 解锁 keyring 后由用户或 agent 发）。
 3. 发完回填：note id / 时间 / 字符数 → 本文件 §2 下方，并同步 `TASKS/next/T79.md` 待办行。
+
+## 5. 实现状态（2026-12-01，draft 只落本机）
+
+**已实现 + 已编译（新增 TU 双栈各编过一次，`ms-apps-panel.c` 在真实 meson/ninja 工程里产出 `.o`，0 warning/0 error）/ 未目视（整树 `meson compile` 缺 13+ 个 `-dev` 包、本机无 `mobi.phosh.shell` schema，起窗与设备生效均需人在场）。**
+出件 = `0001-apps-panel-Add-Apps-panel-with-per-app-subpages.patch`（单 commit，基于 `build/pms-0.59.0`，`git apply --check` 干净；sha256 见 `BUILD.md`/交付回复）；
+构建与自测原始输出、缺什么依赖、需上机验什么 → `BUILD.md`。
