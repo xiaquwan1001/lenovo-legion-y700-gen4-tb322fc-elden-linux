@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：929
+- 报告总数：930
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -23,8 +23,8 @@
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `phosh` | 15 | `phosh-appmenu-20261130.md` |
 | `mobian` | 14 | `mobian-fork-ci-diagnosis-20261130.md` |
+| `ime` | 12 | `ime-059-schema-align-20261130.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
-| `ime` | 11 | `ime-single-stack-20261124.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `comms` | 10 | `comms-track-20261129-b.md` |
 | `device` | 10 | `device-automation-inventory-20261130.md` |
@@ -675,6 +675,21 @@
 - `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
 - `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
 
+## `ime`（12）
+
+- `ime-059-schema-align-20261130.md` — 工单 U：IME 判据与 stevia 0.59 schema 对齐（2026-11-30）
+- `ime-single-stack-20261124.md` — 中文输入法「键盘唤不起来」——根因 + 单栈收敛（2026-11-24 二轮设备窗）
+- `ime-native-audit-20261123.md` — 原生（Linux 侧）输入法现状审计 + 上机前备料清单（2026-11-23）
+- `ime-rime-backend-20261123.md` — RIME 候选后端 + OSK 震动 + 方向键 —— lane H 收尾报告（2026-11-23）
+- `ime-osk-zh-matrix-20261122.md` — 「键盘弹出」×「中文组词上屏」×「候选窗」——本栈可行路径决策矩阵（2026-11-22）
+- `ime-osk-zero-to-usable-20261121.md` — 从零把「虚拟键盘 + 中文输入 + 候选窗」做到可用 —— 一页 RUNBOOK（考古整理，2026-11-21）
+- `ime-osk-firefox-rootcause-20261112.md` — OSK 不弹的真根因：不是 phoc，是 `GTK_IM_MODULE=fcitx` —— Firefox 实测收口（2026-11-11 晚）
+- `ime-osk-lifecycle-20261112.md` — OSK（虚拟键盘）自动弹出/收起 — 失效面取证与最小处置（2026-11-12）
+- `ime-osk-pop-20261111.md` — IME OSK 不弹 — 上机最小判别链（2026-11-11）
+- `ime-phosh-fcitx5-invest-20261110.md` — 主机侧调研：Phosh(phoc) × fcitx5 × OSK 共存可行性（2026-11-10）
+- `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
+- `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
+
 ## `m3`（12）
 
 - `m3-v5-selfcontained-20261031.md` — M3 v5 系列自足性门禁 + cover letter — 2026-10-31
@@ -689,20 +704,6 @@
 - `m3-6-wireless-slice-20261013.md` — M3-6 无线片：就绪化 + M4 无线立项建议（2026-10-13）
 - `m3-missing-support-matrix-20261013.md` — M3 缺口矩阵 — 板 DTS 依赖项的上游支持面（2026-10-13）
 - `m3-series-plan-20261013.md` — M3 板支持系列 — 拆分计划与验收口径（2026-10-13）
-
-## `ime`（11）
-
-- `ime-single-stack-20261124.md` — 中文输入法「键盘唤不起来」——根因 + 单栈收敛（2026-11-24 二轮设备窗）
-- `ime-native-audit-20261123.md` — 原生（Linux 侧）输入法现状审计 + 上机前备料清单（2026-11-23）
-- `ime-rime-backend-20261123.md` — RIME 候选后端 + OSK 震动 + 方向键 —— lane H 收尾报告（2026-11-23）
-- `ime-osk-zh-matrix-20261122.md` — 「键盘弹出」×「中文组词上屏」×「候选窗」——本栈可行路径决策矩阵（2026-11-22）
-- `ime-osk-zero-to-usable-20261121.md` — 从零把「虚拟键盘 + 中文输入 + 候选窗」做到可用 —— 一页 RUNBOOK（考古整理，2026-11-21）
-- `ime-osk-firefox-rootcause-20261112.md` — OSK 不弹的真根因：不是 phoc，是 `GTK_IM_MODULE=fcitx` —— Firefox 实测收口（2026-11-11 晚）
-- `ime-osk-lifecycle-20261112.md` — OSK（虚拟键盘）自动弹出/收起 — 失效面取证与最小处置（2026-11-12）
-- `ime-osk-pop-20261111.md` — IME OSK 不弹 — 上机最小判别链（2026-11-11）
-- `ime-phosh-fcitx5-invest-20261110.md` — 主机侧调研：Phosh(phoc) × fcitx5 × OSK 共存可行性（2026-11-10）
-- `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
-- `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
 
 ## `sensors`（11）
 

@@ -573,7 +573,7 @@ if [ "$IME_RIME_NA" = 1 ]; then
 	# stevia 0.59 起没有 Completers.Rime schema（只有 Completers / Completers.Pipe）⇒ 原判据① N/A。
 	# 仍判三件：目录属主 / build 产物 / 键盘使能（#713 的实质）。
 	if [ "${IME_RIME_CNT:-9}" = 0 ]; then
-		[ "$MODE" = check ] && ok "RIME 后端 N/A（stevia 0.59 无 Completers.Rime schema）；目录/产物/键盘使能三件齐"
+		[ "$MODE" = check ] && ok "RIME 后端 N/A（mobi.phosh.osk 无 Completers.Rime；旧名 sm.puri.phosh.osk.Completers.Rime 仍在但 0.59 不读）；目录/产物/键盘使能三件齐"
 	elif [ "$MODE" = check ]; then
 		no "RIME 相关件缺 ${IME_RIME_CNT} 项（目录属主 / build/*.prism.bin / screen-keyboard-enabled，见 #713；Completers.Rime 已 N/A）"
 	else

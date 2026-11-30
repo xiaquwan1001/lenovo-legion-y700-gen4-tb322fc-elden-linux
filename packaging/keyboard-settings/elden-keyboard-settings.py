@@ -25,10 +25,16 @@ CONF_PATH = "/etc/elden-keyboard.conf"
 APPLY_PATH = "/usr/local/sbin/elden-keyboard-apply"
 
 # 设计文档（.pi/plans/2026-11-25-keyboard-settings-gui.md §1.2）+ C2 判据
-# （scripts/ime-single-stack.sh:121）+ gschema 取证（out/osk-stub-rime-userdir-20261124/
-# mobi.phosh.osk.gschema.xml；0.59 起改名自 sm.puri.phosh.osk.Completers。
+# （scripts/ime-single-stack.sh C2）+ gschema 取证（out/osk-stub-rime-userdir-20261124/
+# mobi.phosh.osk.gschema.xml；0.59 起改名自 sm.puri.phosh.osk.Completers）。
 GSCHEMA = "mobi.phosh.osk.Completers"
 GKEY = "default"
+# 引擎列表按**运行时 schema 现态**定，不按版本号：
+#   0.46（phosh-osk-stub）的 schema 带 `Completers.Rime`（含 C3 的 `user-data` 键）⇒ rime 项可用；
+#   0.59（stevia）只剩 `Completers` / `Completers.Pipe`（stevia-059 README §4/§5-C3）⇒ rime 项隐藏，
+#   UI 里看到的就是 pipe。rime 的代码路径保留：换回 0.46 divert 件后探测到 schema，该项自动重现。
+RIME_SCHEMA = GSCHEMA + ".Rime"
+PIPE_SCHEMA = GSCHEMA + ".Pipe"
 ENGINES = ["rime", "pipe", "none"]
 ENGINE_LABELS = {"rime": "RIME（拼音词库）", "pipe": "pipe（外部补全器）", "none": "none（无补全）"}
 
@@ -82,6 +88,26 @@ def set_engine(value):
         ["gsettings", "set", GSCHEMA, GKEY, value],
         check=True, capture_output=True, text=True, timeout=5,
     )
+
+
+def list_schemas():
+    """`gsettings list-schemas` 的集合；查不到返回空集（此时 UI 只列 none）。"""
+    try:
+        out = subprocess.run(
+            ["gsettings", "list-schemas"],
+            check=True, capture_output=True, text=True, timeout=5,
+        ).stdout
+    except (OSError, subprocess.SubprocessError):
+        return set()
+    return set(out.split())
+
+
+def available_engines(schemas=None):
+    """按 schema 现态过滤 ENGINES：缺 `Completers.Rime`（0.59）就不列 rime，缺 Pipe 就不列 pipe。"""
+    if schemas is None:
+        schemas = list_schemas()
+    return [e for e in ENGINES
+            if e == "none" or (RIME_SCHEMA if e == "rime" else PIPE_SCHEMA) in schemas]
 
 
 def write_conf(vals):
@@ -179,10 +205,11 @@ class SettingsWindow(Adw.ApplicationWindow):
         g2 = Adw.PreferencesGroup(title="输入引擎", description="切换实时生效；"
                                   "更换引擎细化参数（词库目录/每页候选）后需重启会话才对 osk-stub 生效。")
         cur = read_engine()
+        self.engines = available_engines()
         self.engine_row = Adw.ComboRow(title="补全引擎")
-        self.engine_row.set_model(Gtk.StringList.new([ENGINE_LABELS[e] for e in ENGINES]))
-        if cur in ENGINES:
-            self.engine_row.set_selected(ENGINES.index(cur))
+        self.engine_row.set_model(Gtk.StringList.new([ENGINE_LABELS[e] for e in self.engines]))
+        if cur in self.engines:
+            self.engine_row.set_selected(self.engines.index(cur))
         g2.add(self.engine_row)
 
         eff2 = Adw.ActionRow(title="当前生效值（gsettings）")
@@ -233,7 +260,7 @@ class SettingsWindow(Adw.ApplicationWindow):
         self._toast("已写入并同步；重新登录后生效")
 
     def on_apply_engine(self, _btn):
-        engine = ENGINES[self.engine_row.get_selected()]
+        engine = self.engines[self.engine_row.get_selected()]
         try:
             set_engine(engine)
         except (OSError, subprocess.SubprocessError) as e:

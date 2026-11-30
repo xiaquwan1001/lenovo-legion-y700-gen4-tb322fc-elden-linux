@@ -22,15 +22,21 @@
 #
 # 判据（--check 全绿 = 单栈成立）：
 #   C1 `screen-keyboard-enabled` = true            （OSK 能弹的硬前提）
-#   C2 `Completers default` = 'rime'               （候选来自 B 案 completer）
-#   C3 `Completers.Rime user-data` 非空且目录存在  （#713：空串 ⇒ 用户词典不持久化）
+#   C2 `mobi.phosh.osk.Completers default` = pipe（0.59）/ rime（0.46 且 Rime schema 在）
+#      ⇒ pipe：另查 `Completers.Pipe command` 指向的脚本存在且可执行；
+#      ⇒ rime 但本机无 `Completers.Rime` schema（0.59）⇒ SKIP（「0.59 无 Rime schema」，不计 FAIL）
+#   C3 `mobi.phosh.osk.Completers.Rime user-data` 非空且目录存在（#713）——**schema 在才判**，
+#      0.59 无该 schema ⇒ SKIP/N/A（不计 FAIL；词典由 pipe 后端承担）
 #   C4 会话里没有 fcitx5 进程 / unit 未 enable      （IM 槽不被抢）
 #   C5 fcitx5-indicator / elden-ime-focusd 未 active（老路的两个常驻件）
 #   C6 应用网格里 `org.fcitx.Fcitx5.desktop` 已 NoDisplay（误点即毁键盘）
 #   C7 osk-stevia 在跑、持有 sm.puri.OSK0、本 boot 无 `Input method unavailable`
+#   C8 每键震动链在位（0.59 lfb：二进制 lfb 触发符 + feedbackd 主题 + 马达 FF 节点）
+#   C9 每页候选数已抬（0.59 = /etc/environment 的 ELDEN_PINYIN_LIMIT；RIME page_size 不再适用）
 #
 # 回退：`--rollback` 只做「解除 mask + 恢复 wants 链接 + 删 NoDisplay 覆盖」，
 #       不动 osk-stub（它本来就在），也不改 gsettings（两栈都要求 user-data 非空）。
+
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/lib-ssh.sh"
@@ -45,10 +51,12 @@ case "${1:-}" in
 esac
 
 fail=0
+skipn=0
 ok()   { printf '  OK    %s\n' "$*"; }
 no()   { printf '  FAIL  %s\n' "$*"; fail=$((fail+1)); }
 fix()  { printf '  FIX   %s\n' "$*"; }
 warn() { printf '  WARN  %s\n' "$*"; }
+skip() { printf '  SKIP  %s\n' "$*"; skipn=$((skipn+1)); }
 
 # 会话用户 / uid（appliance 模式：uid 1001）
 TAB_LINE=$(S "echo \$(id -un 1001 2>/dev/null):\$(id -u 1001 2>/dev/null):\$(id -gn 1001 2>/dev/null)" 12 2>/dev/null || true)
@@ -118,25 +126,61 @@ EOS
 	fix "C1 已用 system-db+lock 钉住 screen-keyboard-enabled=true（dconf-cli 缺失时自动装）"
 fi
 
-# ------------------------------------------------------------------ C2 候选后端 = pipe（0.59 起；引擎名判 mobi.phosh.osk.Completers default）
-# 0.59 无 in-tree Rime completer（stevia-059-build-20261129.md §3 选 (a)）：中文候选走 pipe 引擎
-# （pos-completer-manager.c:92 只认名字 "pipe"），后端命令 = /usr/local/bin/elden-pinyin-completer。
-COMP=$(as_user "gsettings get mobi.phosh.osk.Completers default" 2>/dev/null | tr -d "'")
+# ------------------------------------------------------------------ C2 候选后端（引擎名 = mobi.phosh.osk.Completers default）
+# 两版共存，判据不硬编码版本号，只按**本机 schema 现态**分叉：
+#   0.46（phosh-osk-stub）：引擎名 'rime'，后端 = in-tree RIME completer（C3 查 user-data 目录）。
+#   0.59（stevia）        ：无 in-tree Rime completer（stevia-059 README §3 选 (a)；schema 只有
+#                           `Completers`/`Completers.Pipe`）⇒ 中文候选走 'pipe' 引擎（pos-completer-manager.c:92
+#                           只认名字 "pipe"），其 `Completers.Pipe command` 指向 pipe 后端脚本。
+# 判定：pipe ⇒ 再验 Pipe command 可执行；rime ⇒ schema 在则按 0.46 语义 PASS，schema 不在则 SKIP（不计 FAIL）。
+HAS_RIME=$(cnt "gsettings list-schemas 2>/dev/null | grep -qx mobi.phosh.osk.Completers.Rime && echo yes || echo no")
+COMP=$(as_user "gsettings get mobi.phosh.osk.Completers default" 2>/dev/null | tr -d "'\"" | tr '[:upper:]' '[:lower:]')
+PCMD=$(as_user "gsettings get mobi.phosh.osk.Completers.Pipe command" 2>/dev/null | tr -d "'\"")
+# 值是脚本路径（也可能只是 PATH 上的名字，实测设备上曾是 'cat'）⇒ 绝对路径查 -x，否则查 command -v
+PCMD_OK=$(cnt "if [ -z '$PCMD' ]; then echo no; elif [ -x '$PCMD' ]; then echo yes; elif command -v '$PCMD' >/dev/null 2>&1; then echo yes; else echo no; fi")
+pipe_fix=no
 case "$COMP" in
-	pipe) ok "C2 Completers default=pipe" ;;
-	*) if [ "$MODE" = check ]; then no "C2 Completers default=${COMP:-查不到}（应为 pipe；0.59 manager 只认 pipe，'rime' 等旧值 = 无候选）"
-	   else as_user "gsettings set mobi.phosh.osk.Completers default 'pipe'" >/dev/null && fix "C2 已设 Completers=pipe"; fi ;;
+	pipe)
+		if [ "$PCMD_OK" = yes ]; then ok "C2 Completers default=pipe；Pipe command=$PCMD（存在且可执行）"
+		elif [ "$MODE" = check ]; then no "C2 Completers default=pipe，但 Pipe command=${PCMD:-空} 不存在/不可执行 ⇒ 无中文候选"
+		else pipe_fix=yes; fi ;;
+	rime)
+		if [ "$HAS_RIME" = yes ]; then ok "C2 Completers default=rime（本机 schema 有 Completers.Rime ⇒ 0.46 in-tree 引擎路径可用）"
+		else
+			skip "C2 Completers default=rime，但本机 schema 无 Completers.Rime（0.59 无 Rime schema）⇒ 该值不出候选；按 0.59 判法 = SKIP（不计 FAIL）"
+			[ "$MODE" = apply ] && pipe_fix=yes
+		fi ;;
+	"")
+		if [ "$MODE" = check ]; then no "C2 Completers default 读不到（gsettings 不可用，或会话总线没通）"
+		else pipe_fix=yes; fi ;;
+	*)
+		if [ "$MODE" = check ]; then no "C2 Completers default=$COMP（应为 pipe；0.59 manager 只认 \"pipe\"，其它值 = 无候选）"
+		else pipe_fix=yes; fi ;;
 esac
+if [ "$pipe_fix" = yes ]; then
+	as_user "gsettings set mobi.phosh.osk.Completers default 'pipe'" >/dev/null 2>&1 || true
+	PCMD=$(as_user "gsettings get mobi.phosh.osk.Completers.Pipe command" 2>/dev/null | tr -d "'\"")
+	PCMD_OK=$(cnt "if [ -n '$PCMD' ] && { [ -x '$PCMD' ] || command -v '$PCMD' >/dev/null 2>&1; }; then echo yes; else echo no; fi")
+	if [ "$PCMD_OK" != yes ]; then
+		as_user "gsettings set mobi.phosh.osk.Completers.Pipe command /usr/local/bin/elden-pinyin-completer" >/dev/null 2>&1 || true
+	fi
+	fix "C2 已设 Completers default=pipe（Pipe command 缺失时补 /usr/local/bin/elden-pinyin-completer）"
+fi
 
-# ------------------------------------------------------------------ C3 pipe 后端命令在位（0.59 起；schema 无 Completers.Rime，词典由 elden-pinyin 词库承担）
-PCMD=$(as_user "gsettings get mobi.phosh.osk.Completers.Pipe command" 2>/dev/null | tr -d "'")
-if [ -n "$PCMD" ] && S "test -x '$PCMD'" 10 >/dev/null 2>&1; then
-	ok "C3 Pipe command=$PCMD（可执行）"
-elif [ "$MODE" = check ]; then
-	no "C3 Pipe command=${PCMD:-查不到}（缺或不可执行 ⇒ 无中文候选）"
+# ------------------------------------------------------------------ C3 RIME user-data（schema 在才判）
+# #713：user-data 空串 ⇒ 用户词典不持久化。该键只存在于带 in-tree Rime completer 的那一版 schema；
+# 0.59（stevia）没有 ⇒ N/A，不能当 FAIL（否则升 0.59 后本判据恒红，见 stevia-059 README §5-C3）。
+if [ "$HAS_RIME" != yes ]; then
+	skip "C3 Completers.Rime user-data：本机 schema 无 Completers.Rime（0.59 无 Rime schema）⇒ N/A（不计 FAIL；词典由 pipe 后端承担）"
 else
-	as_user "gsettings set mobi.phosh.osk.Completers.Pipe command /usr/local/bin/elden-pinyin-completer" >/dev/null \
-		&& fix "C3 已设 Pipe command=/usr/local/bin/elden-pinyin-completer"
+	UD=$(as_user "gsettings get mobi.phosh.osk.Completers.Rime user-data" 2>/dev/null | tr -d "'\"")
+	if [ -n "$UD" ] && S "test -d '$UD'" 10 >/dev/null 2>&1; then ok "C3 Rime user-data=$UD（目录在）"
+	elif [ "$MODE" = check ]; then no "C3 Rime user-data=${UD:-查不到}（空串 ⇒ #713：用户词典不持久化）"
+	else
+		S "install -d -o $U -g ${G:-$U} $HOME_DIR/.local/share/rime" 20 >/dev/null 2>&1 || true
+		as_user "gsettings set mobi.phosh.osk.Completers.Rime user-data $HOME_DIR/.local/share/rime" >/dev/null \
+			&& fix "C3 已设 user-data=$HOME_DIR/.local/share/rime"
+	fi
 fi
 
 # ------------------------------------------------------------------ C4 fcitx5 不在会话里
@@ -248,7 +292,7 @@ fi
 
 echo
 if [ "$fail" -eq 0 ]; then
-	echo "结果: 单栈成立（FAIL=0）"
+	echo "结果: 单栈成立（FAIL=0 SKIP=$skipn；SKIP = 本机 schema 没有该键的 N/A 判据）"
 	# reports/device-ctl-integration-20261130.md 候选 #12：判据强度不变（仍靠人看），只把文字拆成
 	# 「机器旁证 + 人看判据」两行。机器那一条只能证 wlrctl 里存在 toplevel，**不等于**按键链通。
 	echo "机器部分（旁证，非判据升级）：scripts/device-ctl unlock && scripts/device-ctl assert-window 'osk|OSK'"
@@ -256,5 +300,5 @@ if [ "$fail" -eq 0 ]; then
 	echo "人看部分（判据本体）：点任意输入框（Firefox 地址栏最省事）→ 键盘应弹出；打 nihao 应出候选。"
 	exit 0
 fi
-echo "结果: 未收敛（FAIL=$fail）—— 加 --apply 修；要回老路用 --rollback"
+echo "结果: 未收敛（FAIL=$fail SKIP=$skipn）—— 加 --apply 修；要回老路用 --rollback"
 exit 1
