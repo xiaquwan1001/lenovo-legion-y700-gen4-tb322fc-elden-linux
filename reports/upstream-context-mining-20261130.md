@@ -111,7 +111,15 @@ scripts/upstream-context-mining.py --selftest                                   
 | ③ 提 PR 前用**一句话对齐**（在 issue 里问落点） | **已做模板**：技能 `upstream-pr-etiquette` §2（三句式：落点 / 原因 / 是否可行）；**已实例化**：`patches-userland/phosh-appmenu-20261130/pms-placement.md`（p-m-s 落点 issue 草稿，27 行） | 新功能类 MR 的 issue 里必须先有这一句，才有代码 |
 | ④ 把每次评审回复**归档成 checklist**（归属错误 / 复用 / 描述太长 / 缺测试） | **已做**：技能 §3 四分类自查表（每类含「症状 → 自检命令 → 常见维护者原话」）；**待做**：把历史评审回复按四类归档进 `patches-userland/upstream/review-log.md`（新增回帖时追加一行） | 每次回帖后 1 行归档；下个 MR 投前逐条打勾 |
 
-### 4.1 关键冲突与裁决（必须让用户知道）
+### 4.1 ★更正（2026-11-30 17:x）：项目已有书面 GenAI 政策，本节早先口径偏保守
+
+后续在 issue 面挖到 **`phosh#1353`「LLM policy」** → guidog 指向
+**`https://codeberg.org/Phosh/phosh-dev-site/pulls/15`「Add contributing guidelines」**（PR open，head `91925bb5…`）：
+政策要求 **`Assisted-by:` 同时写进 commit 与 MR 描述**、人工须能完全解释代码、禁止 AI 生成媒体。
+⇒ 下面「GitLab 正文不写 AI」**改为「正文末一行 `Assisted-by:`（不写段落）」**；其余（不写 AI 腔长文、人工重写）不变。
+原文与五条要点：`reports/upstream-issues-mining-20261130.md` §0。
+
+### 4.2 原早先口径（保留作沿革，已被上节取代）
 
 维护者**明确要求「不要 AI」**（`phoc!820` 2026-10-18、`phosh!2005` 2026-11-14、`phosh!2013` 2026-11-30），
 而项目 `AGENTS.md` 2026-10-31 条要求**上游发信必须如实披露 AI 辅助**。两者只在内核邮件列表侧不冲突（那里披露是被接受的做法），**在 phosh/phoc/p-m-s GitLab 侧冲突**。

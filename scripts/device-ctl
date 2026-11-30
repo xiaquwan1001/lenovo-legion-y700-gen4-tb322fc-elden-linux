@@ -17,6 +17,10 @@
 #   scripts/device-ctl arc   X1 Y1 X2 Y2 [ms]      # uinput-touch hold-arc（ms→steps）
 #   scripts/device-ctl key <space|back|enter|esc|tab|KEYCODE>
 #   scripts/device-ctl type <text>                 # ydotool type
+#   scripts/device-ctl windows                     # wlrctl toplevel list（原样输出）
+#   scripts/device-ctl assert-window <ERE>         # 断言某个 toplevel 在（grep -E 命中 rc=0）
+#   scripts/device-ctl unlock                      # 锁屏则注入 Space 并轮询 ≤15 s；未锁屏 rc=0
+#   scripts/device-ctl assert-color X Y R G B [tol]# 像素颜色断言（坐标 = grab 那张 PNG 的像素）
 #   scripts/device-ctl wait-ssh [secs]
 #   scripts/device-ctl wait-fastboot [secs]
 #   scripts/device-ctl boot-bootloader [--yes]     # 软路径进 bootloader（会重启；无 --yes → rc=3）
@@ -29,6 +33,10 @@
 #   * 所有远端调用用 `timeout -k` 包住；每条执行的命令落 out/device-ctl/<ts>/cmd.log。
 #   * 进程匹配用 `ps -eo comm | grep -x`（不用 -f，避免命令行自匹配；PITFALLS 设备侧写法同源）。
 #   * tap/swipe/arc 依赖设备端 /usr/local/bin/uinput-touch，缺失时报错并提示 --install-uinput（不自动装）。
+#   * 断言类（windows/assert-window/unlock/assert-color）只判「可观察事实」，不承诺窗口内容正确；
+#     windows/assert-window 用 wlrctl（wlr-foreign-toplevel），assert-color 用 grim 整帧 + 宿主 python3+PIL 裁像素。
+#   * assert-color 不用 grim -g 取单像素：grim 1.4.0 的 -g 是 slurp 口径 "X,Y WxH"（"1x1+X+Y" 实测 invalid geometry），
+#     且其坐标是 logical（×scale、带 Transform 90）⇒ 单像素会与 grab 的 PNG 坐标差一个换算层；改用整帧本地裁像素。
 set -u
 
 SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
@@ -47,6 +55,7 @@ load_soft_bl() {
 }
 
 DEV_UID=${DEV_UID:-1001}
+UNLOCK_WAIT=${UNLOCK_WAIT:-15}
 RUN_DIR=${RUN_DIR:-/run/user/$DEV_UID}
 WAYLAND_DISP=${WAYLAND_DISP:-wayland-0}
 TS=$(date +%Y%m%d-%H%M%S)
@@ -71,6 +80,13 @@ usage: scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
   ssh <cmd...>             远端逃生口（经 device-lock）
   ps <pattern>             ps -eo comm 精确匹配（grep -x 语义；不用 -f）
   grab [out.png]           远端 grim 截图并 scp 回来（默认 out/device-ctl/<ts>/grab.png）
+  windows                  列 toplevel（wlrctl toplevel list；每行原样输出）
+  assert-window <ERE>      断言某 toplevel 存在（对 windows 输出 grep -E；命中打印命中行 rc=0；
+                           0 个 toplevel 一律 rc=1——空输出不能证明「窗口在」）
+  unlock                   锁屏则注入 Space(57) 并轮询 ≤15 s 复查；未锁屏 rc=0（本机无密码，不输 PIN）
+  assert-color X Y R G B [tol]
+                           断言 (X,Y) 像素 ≈ RGB（每通道容差 tol，默认 16）；失败打印实际值。
+                           坐标空间 = grab 落盘 PNG 的像素（本机 3040x1902），不是 logical 坐标
   tap X Y                  点按（uinput-touch tap）
   swipe X1 Y1 X2 Y2 [ms]   直线滑动（ms 换算 steps = ms/20，默认 240 ms）
   arc   X1 Y1 X2 Y2 [ms]   弧形滑动（uinput-touch hold-arc，默认 bow=25% 弦长）
@@ -85,7 +101,8 @@ usage: scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
   --dry-run                只打印将执行的远端命令，不连设备、不写日志
   --yes                    确认破坏性/会重启的动作（boot-bootloader）
 
-环境：TAB（默认 root@192.168.7.1）、DEV_UID（默认 1001）、LOCK_WAIT、S_TIMEOUT、DEVICE_CTL_OUT（日志根，默认 out/device-ctl）
+环境：TAB（默认 root@192.168.7.1）、DEV_UID（默认 1001）、LOCK_WAIT、S_TIMEOUT、DEVICE_CTL_OUT（日志根，默认 out/device-ctl）、
+      UNLOCK_WAIT（unlock 复查上限，默认 15 s）、DEVICE_CTL_PX_PNG（assert-color 离线接缝：跳过取像素、直接读该 PNG；仅自检用）
 日志：out/device-ctl/<ts>/cmd.log
 
 退出码：0 成功；1 执行失败；2 用法错误/未知子命令；3 需要 --yes 确认。
@@ -239,6 +256,191 @@ cmd_type() {
 	rrun "$cmd" 30
 }
 
+# --------------------------------------------------------------------------- 断言类子命令
+#
+# 目的：把「看一眼屏」的验收变成可断言的 rc —— 窗口在不在（wlrctl）、锁没锁（loginctl）、
+# 某个坐标的像素是不是这个色（grim 单像素）。全部只读或半破坏（unlock 会注入 Space）。
+
+# windows_raw [timeout] —— 远端 wlrctl toplevel list（stdout 原样）；缺 wlrctl 时远端 exit 127
+windows_raw() {
+	local guarded="command -v wlrctl >/dev/null 2>&1 || { echo 'device-ctl: 设备端缺 wlrctl（应有 /usr/bin/wlrctl）' >&2; exit 127; }; $AS_USER wlrctl toplevel list"
+	rrun "$guarded" "${1:-15}"
+}
+
+cmd_windows() {
+	[ $# -eq 0 ] || die_usage "windows（不接受参数）"
+	if [ "$DRY" = 1 ]; then windows_raw; return 0; fi
+	need_device
+	local rc=0
+	windows_raw || rc=$?
+	case "$rc" in
+	0) return 0 ;;
+	127)
+		echo "device-ctl: 设备端缺 wlrctl（退出码 127）；装它：apt install wlrctl" >&2
+		return 1 ;;
+	*)
+		echo "device-ctl: wlrctl toplevel list 失败（rc=$rc；SSH 不通或合成器不在）" >&2
+		return 1 ;;
+	esac
+}
+
+cmd_assert_window() {
+	[ $# -eq 1 ] || die_usage "assert-window <ERE>"
+	local re=$1 out rc=0 grc
+	if [ "$DRY" = 1 ]; then
+		windows_raw
+		printf '[dry-run] 本地：printf <上述输出> | grep -E -- %s\n' "$(shq "$re")"
+		return 0
+	fi
+	need_device
+	out=$(windows_raw) || rc=$?
+	if [ "$rc" = 127 ]; then
+		echo "device-ctl: 设备端缺 wlrctl（退出码 127）；装它：apt install wlrctl" >&2
+		return 1
+	fi
+	if [ "$rc" != 0 ]; then
+		echo "device-ctl: wlrctl toplevel list 失败（rc=$rc；SSH 不通或合成器不在）" >&2
+		return 1
+	fi
+	if [ -z "$out" ]; then
+		# 0 个 toplevel 时 wlrctl 无输出；此时任何 ERE（含 '.*'）都不能算「窗口在」
+		echo "device-ctl: 断言失败：当前 0 个 toplevel（wlrctl 无输出，窗口都不在）" >&2
+		return 1
+	fi
+	printf '%s\n' "$out" | grep -E -- "$re" >/dev/null 2>&1
+	grc=$?
+	case "$grc" in
+	0)
+		printf '%s\n' "$out" | grep -E -- "$re"
+		return 0 ;;
+	1)
+		echo "device-ctl: 断言失败：无 toplevel 匹配 /$re/（当前 $(printf '%s\n' "$out" | grep -c .) 个）" >&2
+		printf '%s\n' "$out" | sed 's/^/  current: /' >&2
+		return 1 ;;
+	*)
+		echo "device-ctl: '$re' 不是合法 ERE（grep rc=$grc）" >&2
+		return 2 ;;
+	esac
+}
+
+# 一次往返的锁屏探针：uid 的每个会话的 LockedHint + 会话 bus 上的 ScreenSaver.GetActive
+probe_locked_cmd() {
+	printf '%s' "loginctl show-session \$(loginctl list-sessions --no-legend 2>/dev/null | awk '\$2==$DEV_UID {print \$1}') -p LockedHint 2>/dev/null; "
+	printf '%s' "$AS_USER gdbus call --session --dest org.gnome.ScreenSaver --object-path /org/gnome/ScreenSaver --method org.gnome.ScreenSaver.GetActive 2>/dev/null"
+}
+
+# lock_state <探针输出> -> yes（锁屏）/ no / unknown；LockedHint 优先于 GetActive
+lock_state() {
+	case "$1" in
+	*LockedHint=yes*) echo yes ;;
+	*LockedHint=no*) echo no ;;
+	*GetActive*'true'*) echo yes ;;
+	*GetActive*'false'*) echo no ;;
+	*) echo unknown ;;
+	esac
+}
+
+cmd_unlock() {
+	[ $# -eq 0 ] || die_usage "unlock（不接受参数）"
+	local probe inject t=0 state
+	probe=$(probe_locked_cmd)
+	inject="$AS_USER ydotool key 57:1 57:0"
+	if [ "$DRY" = 1 ]; then
+		rrun "$probe" 15
+		rrun "$inject" 15
+		printf '[dry-run] 轮询 ≤%ss 复查 LockedHint（每 1 s 一次 ssh）\n' "$UNLOCK_WAIT"
+		return 0
+	fi
+	need_device
+	state=$(lock_state "$(rrun "$probe" 15 2>/dev/null || true)")
+	case "$state" in
+	no)
+		echo "already unlocked"
+		return 0 ;;
+	unknown)
+		echo "device-ctl: 无法判定锁屏状态（loginctl 无 uid $DEV_UID 会话，ScreenSaver.GetActive 也不可用）；不盲注入" >&2
+		return 1 ;;
+	esac
+	# 锁屏：本机会话无密码（passwd -S = NP），Space 即翻到 UNLOCK 页解锁；不输 PIN（T79 裁决：PIN 留人工）
+	echo "locked（注入 Space；本会话 passwd -S=NP，不输 PIN）" >&2
+	rrun "$inject" 15 || { echo "device-ctl: ydotool key 57 注入失败（ydotoold socket？）" >&2; return 1; }
+	while [ "$t" -le "$UNLOCK_WAIT" ]; do
+		state=$(lock_state "$(rrun "$probe" 15 2>/dev/null || true)")
+		if [ "$state" = no ]; then
+			echo "unlocked（${t}s）"
+			return 0
+		fi
+		sleep 1
+		t=$((t + 1))
+	done
+	echo "device-ctl: ${UNLOCK_WAIT}s 内仍锁屏（LockedHint=yes）；若屏上要求 PIN/人脸，按 T79 裁决留人工" >&2
+	return 1
+}
+
+# 宿主侧像素解码：python3 + PIL（宿主实测 PIL 13.0.0）；缺 PIL 时报错而不是静默退化成“不匹配”
+# 坐标口径 = 与 grab 落盘那帧同一像素空间（物理 3040x1902）；grim -g 的坐标是 logical
+# （本机 Transform 90 / Scale 3），故不下发区域参数、由宿主裁像素，避免坐标口径歧义。
+pixel_rgb() { # pixel_rgb <png> <x> <y> -> "R G B"
+	python3 - "$1" "$2" "$3" <<'PY'
+import sys
+try:
+    from PIL import Image
+except ImportError:
+    sys.exit("device-ctl: 宿主缺 python3-pil（apt install python3-pil）；assert-color 需要它")
+im = Image.open(sys.argv[1]).convert("RGB")
+x, y = int(sys.argv[2]), int(sys.argv[3])
+w, h = im.size
+if not (0 <= x < w and 0 <= y < h):
+    sys.exit("device-ctl: 坐标 (%d,%d) 越界，本次帧 %dx%d" % (x, y, w, h))
+print(*im.getpixel((x, y)))
+PY
+}
+
+cmd_assert_color() {
+	[ $# -eq 5 ] || [ $# -eq 6 ] || die_usage "assert-color <x> <y> <r> <g> <b> [tolerance]"
+	local x=$1 y=$2 er=$3 eg=$4 eb=$5 tol=${6:-16} n png=${DEVICE_CTL_PX_PNG:-}
+	for n in "$x" "$y" "$er" "$eg" "$eb" "$tol"; do is_uint "$n" || die_usage "assert-color: 参数必须是非负整数"; done
+	for n in "$er" "$eg" "$eb"; do [ "$n" -le 255 ] || die_usage "assert-color: RGB 通道 0..255"; done
+	if [ -z "$png" ]; then
+		local cmd="$AS_USER grim -"
+		png=$LOGDIR/frame.png
+		if [ "$DRY" = 1 ]; then
+			printf '[dry-run] ssh -n %s %s   # stdout 直落 %s\n' "$TAB" "$(shq "$cmd")" "$png"
+			printf '[dry-run] 本地 python3+PIL 取 (%s,%s) 像素，逐通道 |Δ| ≤ %s\n' "$x" "$y" "$tol"
+			return 0
+		fi
+		need_device
+		mkdir -p "$LOGDIR"
+		# 不像 grab 那样注入 mousemove 唤醒：挪指针会改 hover 像素，污染被断言的画面
+		if ! rrun "$cmd" 30 >"$png"; then
+			rm -f "$png"
+			echo "device-ctl: 远端 grim 取帧失败（屏可能已熄：#464 DPMS Off；先 scripts/wake-screen.sh 或 device-ctl grab 唤醒）" >&2
+			return 1
+		fi
+	fi
+	local actual
+	if ! actual=$(pixel_rgb "$png" "$x" "$y" 2>&1); then
+		echo "$actual" >&2
+		return 1
+	fi
+	local ar ag ab dr dg db
+	read -r ar ag ab <<<"$actual"
+	if [ -z "${ab:-}" ]; then
+		echo "device-ctl: 解码 $png 失败（输出：$actual）" >&2
+		return 1
+	fi
+	dr=$((ar - er)); dr=${dr#-}
+	dg=$((ag - eg)); dg=${dg#-}
+	db=$((ab - eb)); db=${db#-}
+	printf 'pixel (%s,%s) = (%s,%s,%s); want (%s,%s,%s); tol %s; |Δ| = (%s,%s,%s)\n' \
+		"$x" "$y" "$ar" "$ag" "$ab" "$er" "$eg" "$eb" "$tol" "$dr" "$dg" "$db"
+	if [ "$dr" -le "$tol" ] && [ "$dg" -le "$tol" ] && [ "$db" -le "$tol" ]; then
+		return 0
+	fi
+	echo "device-ctl: 颜色断言失败（(${ar},${ag},${ab}) 超出 (${er},${eg},${eb}) ±${tol}）" >&2
+	return 1
+}
+
 cmd_ssh() {
 	[ $# -ge 1 ] || die_usage "ssh <cmd...>"
 	if [ "$DRY" = 1 ]; then
@@ -363,6 +565,11 @@ selftest() {
 	check "dry-run-grab" 0 'grim' --dry-run grab
 	check "dry-run-boot-bootloader" 0 'reboot' --dry-run boot-bootloader
 	check "boot-bootloader-needs-yes" 3 'yes' boot-bootloader
+	# 新增断言类子命令的 dry-run（均只打印，不连设备）
+	check "dry-run-windows" 0 'wlrctl toplevel list' --dry-run windows
+	check "dry-run-assert-window" 0 'grep -E' --dry-run assert-window '.*'
+	check "dry-run-unlock" 0 'ydotool key 57:1 57:0' --dry-run unlock
+	check "dry-run-assert-color" 0 'frame.png' --dry-run assert-color 10 20 1 2 3
 	# dry-run 不得写日志/碰设备（DEVICE_CTL_OUT 指到临时根，断言它没被创建）
 	total=$((total + 1))
 	if [ -e "$DEVICE_CTL_OUT" ]; then
@@ -370,6 +577,59 @@ selftest() {
 	else
 		pass=$((pass + 1)); echo "[selftest] dry-run-no-logdir PASS"
 	fi
+
+	# ---- 断言类子命令的离线用例：ssh 换成桩（打桩法，同 lib-soft-bootloader.sh --selftest），
+	#      DEVICE_LOCK 指到临时文件，因此完全离线。 ----
+	local stubdir=$tmproot/bin png=$tmproot/px.png
+	mkdir -p "$stubdir"
+	cat >"$stubdir/ssh" <<'EOS'
+#!/bin/bash
+# 调用序桩：STUB_SSH_LOCK_SEQ=1 时第 1 次调用报锁屏、之后报已解锁（= unlock 的锁定分支）
+if [ "${STUB_SSH_LOCK_SEQ:-0}" = 1 ]; then
+	n=$(cat "$STUB_SSH_SEQ_FILE" 2>/dev/null || echo 0)
+	echo $((n + 1)) >"$STUB_SSH_SEQ_FILE"
+	if [ "$n" = 0 ]; then echo 'LockedHint=yes'; else echo 'LockedHint=no'; fi
+	exit 0
+fi
+printf '%s\n' "${STUB_SSH_OUT:-}"
+exit "${STUB_SSH_RC:-0}"
+EOS
+	chmod +x "$stubdir/ssh"
+	PATH=$stubdir:$PATH
+	DEVICE_LOCK=$tmproot/dev.lock
+	export PATH DEVICE_LOCK
+	export STUB_SSH_OUT='org.gnome.Settings: 设置' STUB_SSH_RC=0
+	check "windows-stub" 0 'org.gnome.Settings: 设置' windows
+	check "assert-window-hit" 0 'org.gnome.Settings: 设置' assert-window 'Settings|设置'
+	check "assert-window-miss" 1 '断言失败' assert-window 'phosh|firefox|nosuch'
+	check "assert-window-bad-ere" 2 'ERE' assert-window '['
+	STUB_SSH_OUT=''
+	check "assert-window-no-toplevel" 1 '0 个 toplevel' assert-window '.*'
+	STUB_SSH_RC=127
+	check "windows-missing-wlrctl" 1 '缺 wlrctl' windows
+	STUB_SSH_OUT='LockedHint=no' STUB_SSH_RC=0
+	check "unlock-already-unlocked" 0 'already unlocked' unlock
+	STUB_SSH_OUT=''
+	check "unlock-unknown-state" 1 '无法判定' unlock
+	# unlock 的锁定分支（离线）：第 1 次探针 yes → 注入 Space → 复查 no
+	STUB_SSH_LOCK_SEQ=1 STUB_SSH_SEQ_FILE=$tmproot/seq1
+	export STUB_SSH_LOCK_SEQ STUB_SSH_SEQ_FILE
+	check "unlock-locked-then-open" 0 'unlocked' unlock
+	# 一直锁着：UNLOCK_WAIT=1 → 有界轮询后 rc=1
+	STUB_SSH_LOCK_SEQ=0 STUB_SSH_OUT='LockedHint=yes'
+	UNLOCK_WAIT=1
+	export UNLOCK_WAIT
+	check "unlock-still-locked" 1 '仍锁屏' unlock
+	# 1×1 已知色 PNG（(100,150,200)）；宿主有 PIL 才能生成/解码
+	python3 -c 'from PIL import Image; Image.new("RGB", (1, 1), (100, 150, 200)).save("'"$png"'")' 2>/dev/null \
+		|| echo "[selftest] warn: 宿主缺 python3-pil，assert-color 用例会按预期失败"
+	DEVICE_CTL_PX_PNG=$png
+	export DEVICE_CTL_PX_PNG
+	check "assert-color-hit" 0 'want (100,150,200)' assert-color 0 0 100 150 200
+	check "assert-color-tolerance-edge" 0 '|Δ| = (16,0,0)' assert-color 0 0 116 150 200 16
+	check "assert-color-tolerance-over" 1 '颜色断言失败' assert-color 0 0 117 150 200 16
+	unset DEVICE_CTL_PX_PNG
+	check "assert-color-argc" 2 'assert-color' assert-color 0 0 100 150
 	rm -rf "$tmproot"
 	echo "== device-ctl selftest $pass/$total PASS =="
 	[ "$pass" = "$total" ]
@@ -400,6 +660,10 @@ selftest) selftest; exit $? ;;
 ssh) cmd_ssh "${ARGS[@]}" ;;
 ps) cmd_ps "${ARGS[@]}" ;;
 grab) cmd_grab "${ARGS[@]}" ;;
+windows) cmd_windows "${ARGS[@]}" ;;
+assert-window) cmd_assert_window "${ARGS[@]}" ;;
+unlock) cmd_unlock "${ARGS[@]}" ;;
+assert-color) cmd_assert_color "${ARGS[@]}" ;;
 tap|swipe|arc) cmd_touch "$SUB" "${ARGS[@]}" ;;
 key) cmd_key "${ARGS[@]}" ;;
 type) cmd_type "${ARGS[@]}" ;;

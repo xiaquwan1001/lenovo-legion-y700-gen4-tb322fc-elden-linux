@@ -1,5 +1,9 @@
 # 上游评审回复归档（四分类）
 
+> **投前硬门（政策级，2026-11-30）**：`Assisted-by: pi coding agent (LLM)` 必须出现在 **commit 尾 + MR 描述末**；
+> 人工须能完全解释每处改动；**禁 AI 生成媒体**（图/视频/音频）。政策原文 = `phosh#1353` →
+> `codeberg.org/Phosh/phosh-dev-site/pulls/15`；逐字要点 = `reports/upstream-issues-mining-20261130.md` §0。
+>
 > 用途：把每次维护者的纠正变成下次投前的自查项（技能 `.pi/skills/upstream-pr-etiquette/SKILL.md` §5）。
 > 四分类：`归属` / `复用` / `过长` / `缺证据`（另设 `流程` 记 DCO/commit message 类）。
 > 追加规则：每次回帖后 1 行；原话只截关键句（逐字，不改写）；指向证据文件。

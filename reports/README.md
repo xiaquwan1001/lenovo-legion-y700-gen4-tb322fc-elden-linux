@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：920
+- 报告总数：923
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -13,7 +13,7 @@
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `droidloom` | 35 | `droidloom-rotation-20261130.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
-| `upstream` | 32 | `upstream-context-mining-20261130.md` |
+| `upstream` | 33 | `upstream-context-mining-20261130.md` |
 | `mail` | 30 | `mail-inbox-20261121.md` |
 | `comm` | 28 | `comm-track-20261130-b.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
@@ -29,13 +29,13 @@
 | `comms` | 10 | `comms-track-20261129-b.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
+| `device` | 9 | `device-automation-inventory-20261130.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
 | `phoc` | 9 | `phoc-xwayland-path-fix-20261130.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
-| `device` | 8 | `device-automation-inventory-20261130.md` |
 | `limbus` | 8 | `limbus-appsealing-20261129.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
@@ -132,6 +132,7 @@
 | `adsp` | 1 | `adsp-pd-leak-static-analysis-20261129.md` |
 | `arch` | 1 | `arch-audit-20261127.md` |
 | `assets` | 1 | `assets-inventory-20261023.md` |
+| `atspi` | 1 | `atspi-probe-20261130.md` |
 | `autonomous` | 1 | `autonomous-test-cycle-20261125.md` |
 | `b1` | 1 | `b1-csiphy-recheck-20261113.md` |
 | `b2` | 1 | `b2-camss-0003-recheck-20261113.md` |
@@ -424,9 +425,10 @@
 - `q28-dossier-B-mail-external.md` — Q28 类现象 — 邮件与外部资料档（B 卷）
 - `q28-dossier-C-device-evidence.md` — Q28 dossier-C —— 设备实测证据（watchdog 日志 / journal 全 boot / dmesg / sysfs）
 
-## `upstream`（32）
+## `upstream`（33）
 
 - `upstream-context-mining-20261130.md` — 上游语境提取：guidog 的批评到底该怎么落实（T79，2026-11-30）
+- `upstream-issues-mining-20261130.md` — 上游 issue 面语境提取 + **官方 GenAI 政策**（T79 补齐，2026-11-30）
 - `upstream-backlog-audit-20261129.md` — 驱动上游化备料总账审计（lane E，2026-11-29，只读 + 只起草）
 - `upstream-m-series-advance-20261129.md` — 上游 M 系列推进（lane B：只备料/现查/起草，**零投递**）—— 2026-11-29
 - `upstream-m-series-recon-20261129.md` — 上游化 M1–M12 台账对账（2026-11-29，只读 lane）
@@ -750,6 +752,18 @@
 - `camss-v3-vs-upstream-v6-20261029.md` — camss v3 候选 × 上游高通 v6 逐枚对照 — 2026-10-29
 - `camss-upstream-response-20261028.md` — camss（M4）上游回信与元数据整改 — 2026-10-28
 
+## `device`（9）
+
+- `device-automation-inventory-20261130.md` — 设备自动化调试/控制能力盘点（TB322FC / elden）
+- `device-ctl-20261130.md` — device-ctl — 平板统一控制 CLI（工单 B 落地报告）
+- `device-ctl-integration-20261130.md` — 工单 G：`scripts/device-ctl` 接入清单（只读盘点，2026-11-30）
+- `device-window-20261121-night.md` — 设备窗口清单（2026-11-21 夜，待用户放行）
+- `device-status-20261119.md` — 设备可用性核查：U2 `HA2EXB0E` —— 「ABL 内存类硬件故障 / 全原厂态等送修 ⇒ 不再上机」作废（2026-11-19）
+- `device-session-20261116-vk192.md` — vk192 上机 + 持久化（2026-11-16）
+- `device-session-20261113-vk191.md` — 设备会话 — 2026-11-13 夜：vk191 ramdisk 零写盘验证 + s2idle 复测
+- `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
+- `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
+
 ## `m3v5`（9）
 
 - `m3v5-repack-20261031.md` — M3v5 补齐投递形态（cover + base-commit）—— 2026-10-31
@@ -821,17 +835,6 @@
 - `voice-models-ondevice-20261130.md` — 语音模型按设备实测换件：终稿 small-q8_0（快 2.1×）、partial base-q8_0（单次 0.6 s）（2026-11-30）
 - `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
 - `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
-
-## `device`（8）
-
-- `device-automation-inventory-20261130.md` — 设备自动化调试/控制能力盘点（TB322FC / elden）
-- `device-ctl-20261130.md` — device-ctl — 平板统一控制 CLI（工单 B 落地报告）
-- `device-window-20261121-night.md` — 设备窗口清单（2026-11-21 夜，待用户放行）
-- `device-status-20261119.md` — 设备可用性核查：U2 `HA2EXB0E` —— 「ABL 内存类硬件故障 / 全原厂态等送修 ⇒ 不再上机」作废（2026-11-19）
-- `device-session-20261116-vk192.md` — vk192 上机 + 持久化（2026-11-16）
-- `device-session-20261113-vk191.md` — 设备会话 — 2026-11-13 夜：vk191 ramdisk 零写盘验证 + s2idle 复测
-- `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
-- `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
 
 ## `limbus`（8）
 
@@ -1418,6 +1421,10 @@
 ## `assets`（1）
 
 - `assets-inventory-20261023.md` — 资产盘点与台账对账（2026-10-23）
+
+## `atspi`（1）
+
+- `atspi-probe-20261130.md` — AT-SPI 语义点选工具（`scripts/atspi-probe.*`）— 建置与实测
 
 ## `autonomous`（1）
 

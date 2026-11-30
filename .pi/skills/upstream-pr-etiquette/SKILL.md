@@ -42,12 +42,23 @@ live in <Y> (e.g. p-m-s / gmobile / protocol layer)?  If yes, I'd put it in <具
 | **描述太长 / 噪声** | 「blurp」「less verbose」「cut down the noise」「is it AI created?」 | 压到 ≤1200 字符：删背景综述、删自证过程、留 why + 复用了什么 + 测试结果 |
 | **缺测试 / 缺证据** | 「add a test」「could you add a screenshot」「backtrace?」 | 贴截图（`grim`）、`coredumpctl` 栈、CI job 链接、复现命令 3 行内 |
 
-### 4. AI 披露口径（本仓特有冲突，按此执行）
-- **World/Phosh/* GitLab**：正文**不写** AI 段落/「as an AI」叙述；commit 尾保留一行 `Assisted-by: pi coding agent (LLM)`；
-  文字必须由人重写过（维护者反对的是「talk to AI」式长文与 AI 腔，未反对 `Assisted-by:`）。
-- **内核邮件列表**：仍按 `AGENTS.md` 2026-10-31 条如实披露（作者本人校对 + 可复现证据 + 逐条回应）。
-- 被直接问到时如实回答，一句话，不展开。
-- 用户裁决优先：若用户改口径，改本节 + `reports/upstream-context-mining-20261130.md` §4.1。
+### 4. AI 披露口径（**按官方 GenAI 政策**，不是猜测）
+政策出处：`phosh#1353`（LLM policy）→ **`https://codeberg.org/Phosh/phosh-dev-site/pulls/15`「Add contributing guidelines」**
+（`content/docs/development/contributing-guidelines.md`，2026-10-29 更新；PR 仍 open，但维护者以它为准，立即执行）。
+五条原文要点（逐字见 `reports/upstream-issues-mining-20261130.md` §0）：
+
+1. **所有 genAI 使用必须披露**：写明工具与「AI 辅助到什么程度」；`Assisted-by:` 行要加到
+   **相关 commit 与 MR 描述**（不是只加 commit）。
+2. **人必须能完全解释提交的代码** —— 离开 AI 就讲不清 ⇒ 不要提交。
+3. issue/讨论可用 AI，但**必须人工复查并删冗余**（政策点名「genAI very good at being overly verbose and including noise」）。
+4. **禁止 AI 生成媒体**（图/视频/音频）；文本与代码可以。
+5. 许可必须站得住（DCO 强要求）。
+
+执行口径（本仓补充，只收紧不放松）：
+- `Assisted-by: pi coding agent (LLM)` —— commit 尾 + MR 描述末尾**各一行**；**不写**免责段落/AI 腔长文。
+- 证据只用真机产物（`grim` 截图、`coredumpctl` 栈、CI job），不用生成图。
+- 内核邮件列表仍按 `AGENTS.md` 2026-10-31 条完整披露（作者本人校对 + 可复现证据 + 逐条回应）。
+- 投前自查加一句：**「不看 AI 输出，我能口述每处改动的为什么吗？」** 不能 ⇒ 回去读懂再投。
 
 ### 5. 评审回复归档（每次回帖后 1 行）
 在 `patches-userland/upstream/review-log.md` 追加：`日期 | MR | 类别(四分类之一) | 维护者原话片段 | 我们改了什么`。

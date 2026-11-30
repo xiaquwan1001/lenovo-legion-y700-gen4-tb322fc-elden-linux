@@ -8,6 +8,7 @@
 用法：
   scripts/upstream-context-mining.py --project World/Phosh/phosh --n 20
   scripts/upstream-context-mining.py --project World/Phosh/phoc --n 20 --state closed
+  scripts/upstream-context-mining.py --project World/Phosh/phosh --issues --n 30
   scripts/upstream-context-mining.py --self-notes phoc-820      # 单 MR 的维护者 note 全文
   scripts/upstream-context-mining.py --selftest                 # 离线自检（无网络）
 
@@ -91,11 +92,15 @@ def cached(project, iid, kind="notes"):
     p = os.path.join(CACHE, f"{project.replace('/', '_')}-{iid}-{kind}.json")
     if os.path.exists(p):
         return json.load(open(p))
+    enc = urllib.parse.quote(project, safe="")
     if kind == "notes":
-        d = get(f"/projects/{urllib.parse.quote(project, safe='')}/merge_requests/{iid}/notes",
-                {"per_page": 100, "sort": "asc"})
+        d = get(f"/projects/{enc}/merge_requests/{iid}/notes", {"per_page": 100, "sort": "asc"})
+    elif kind == "issue-notes":
+        d = get(f"/projects/{enc}/issues/{iid}/notes", {"per_page": 100, "sort": "asc"})
+    elif kind == "issue":
+        d = get(f"/projects/{enc}/issues/{iid}")
     else:
-        d = get(f"/projects/{urllib.parse.quote(project, safe='')}/merge_requests/{iid}")
+        d = get(f"/projects/{enc}/merge_requests/{iid}")
     json.dump(d, open(p, "w"))
     return d
 
@@ -172,9 +177,58 @@ def mine(project, n, state, show_quotes):
               f"建议硬线 ≤ {max(1200, mid * 4)} 字符 / ≤ 30 行。")
 
 
-def show_notes(project, iid):
-    mr = cached(project, iid, "mr")
-    notes = cached(project, iid, "notes")
+def mine_issues(project, n, state, show_quotes):
+    """issue 面：label 分布 + 维护者回复的纠正分类（T79 未做项）。"""
+    import collections
+    enc = urllib.parse.quote(project, safe="")
+    issues = get(f"/projects/{enc}/issues",
+                 {"state": state, "per_page": n, "order_by": "updated_at"})
+    labels = collections.Counter()
+    rows, per_cat = [], {}
+    for it in issues:
+        for l in (it.get("labels") or []):
+            labels[l] += 1
+        mn = maintainer_notes(it, cached(project, it["iid"], "issue-notes"))
+        hits = classify([t for _u, t in mn])
+        desc = it.get("description") or ""
+        rows.append({"iid": it["iid"], "title": it["title"], "state": it["state"],
+                     "labels": ",".join(it.get("labels") or []) or "—",
+                     "desc_chars": len(desc), "notes": len(mn), "cats": sorted(hits)})
+        for c in hits:
+            per_cat.setdefault(c, []).append((it["iid"], mn))
+    print(f"## {project} — issues state={state}, 取 {len(rows)} 条\n")
+    print("| issue | 标题 | 状态 | label | 描述字符 | 维护者note | 命中纠正类别 |")
+    print("|---|---|---|---|---|---|---|")
+    for r in rows:
+        print(f"| #{r['iid']} | {r['title'][:52]} | {r['state']} | {r['labels']} | "
+              f"{r['desc_chars']} | {r['notes']} | {','.join(r['cats']) or '—'} |")
+    if labels:
+        print("\n### label 分布（本次样本内）\n")
+        print("| label | issue 数 |")
+        print("|---|---|")
+        for l, c in labels.most_common():
+            print(f"| {l} | {c} |")
+    if per_cat:
+        meaning = {c: (m, f) for c, _rx, m, f in CATEGORIES}
+        print("\n### 维护者回复的纠正类别（按命中 issue 数）\n")
+        print("| 类别 | 含义 | 命中 issue 数 | 该怎么改 |")
+        print("|---|---|---|---|")
+        for cat, lst in sorted(per_cat.items(), key=lambda kv: -len(kv[1])):
+            print(f"| {cat} | {meaning[cat][0]} | {len(lst)} | {meaning[cat][1]} |")
+        if show_quotes:
+            for cat, lst in sorted(per_cat.items(), key=lambda kv: -len(kv[1]))[:4]:
+                iid, notes = lst[0]
+                rx = [r for c, r, _m, _f in CATEGORIES if c == cat][0]
+                for _u, t in notes:
+                    m = re.search(rx, t, re.I)
+                    if m:
+                        print(f"\n- `{cat}` 例 #{iid}: …{t[max(0, m.start()-40):m.start()+160]}…")
+                        break
+
+
+def show_notes(project, iid, kind="mr"):
+    mr = cached(project, iid, kind)
+    notes = cached(project, iid, "notes" if kind == "mr" else "issue-notes")
     print(f"## {project}!{iid} — {mr['title']} ({mr['state']})")
     print(f"description: {len(mr.get('description') or '')} chars / "
           f"{(mr.get('description') or '').count(chr(10))+1} lines\n")
@@ -214,14 +268,20 @@ def main():
     ap.add_argument("--state", default="merged", choices=["merged", "closed", "opened", "all"])
     ap.add_argument("--quotes", action="store_true")
     ap.add_argument("--self-notes", metavar="IID", help="打印单个 MR 的维护者 note 全文")
+    ap.add_argument("--self-issue", metavar="IID", help="打印单个 issue 的维护者 note 全文")
+    ap.add_argument("--issues", action="store_true", help="挖 issue 面（label 分布 + 维护者回复）")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
     if a.self_notes:
         return show_notes(a.project, int(a.self_notes))
+    if a.self_issue:
+        return show_notes(a.project, int(a.self_issue), "issue")
     if not a.project:
         ap.error("--project 必需")
+    if a.issues:
+        return mine_issues(a.project, a.n, a.state, a.quotes)
     mine(a.project, a.n, a.state, a.quotes)
 
 

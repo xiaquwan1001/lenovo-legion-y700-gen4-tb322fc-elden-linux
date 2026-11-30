@@ -190,3 +190,203 @@ bash scripts/device-ctl ps phosh                                    # 期望输�
 bash scripts/device-ctl grab /tmp/device-ctl-smoke.png; ls -l /tmp/device-ctl-smoke.png
 bash scripts/device-ctl boot-bootloader; echo rc=$?                 # 期望 rc=3（确认门），不重启
 ```
+
+---
+
+## 8. 工单 E：断言类子命令（`windows` / `assert-window` / `unlock` / `assert-color`）
+
+- 日期/轮次：2026-11-30（同一报告续写；上文 §0–§7 为工单 B 原文，未删改）
+- 只动了三个文件：`scripts/device-ctl`（扩展）、`scripts/device-ctl-selftest.sh`（入口注释 + `-h` 行号）、本报告（本节）。
+- 未 git commit；未改设备分区/配置/包；设备侧只做了只读查询 + 一次正常 `unlock` 判定（未锁屏分支）。
+- ⚠ 本节新增子命令后，**上文 §1 的「8 项」与 §7 的「期望 8/8 PASS」已被 26/26 取代**（§7 原文保留作沿革，现数看 §8.3）。
+
+### 8.1 目的：把「看一眼屏」的验收变成 rc
+
+工单 B 的 8 条子命令解决「能不能做一个动作」，本轮的 4 条解决「怎么**不用人看屏**就知道做成了」：
+
+| 子命令 | 参数 | 设备侧动作 | rc 语义 | 锁 |
+|---|---|---|---|---|
+| `windows` | 无 | `setpriv … wlrctl toplevel list`（每次一行 `app_id: 标题` 原样输出） | 0 有输出；1 wlrctl 缺失（远端 127）/ 执行失败；2 多给参数 | 是 |
+| `assert-window <ERE>` | 1 个 ERE | 同上取列表，宿主 `grep -E` | 0 命中（打印命中行）；1 未命中（打印当前列表）/ 0 个 toplevel；2 非 ERE 或多给参数 | 是 |
+| `unlock` | 无 | 探针 = `loginctl show-session $(uid 会话…) -p LockedHint` + `gdbus … ScreenSaver.GetActive`；锁定则 `ydotool key 57:1 57:0`，每 1 s 复查 ≤15 s | 0 已解锁（`already unlocked`）或解锁成功（`unlocked（Ns）`）；1 无法判定 / 15 s 内仍锁屏；2 多给参数 | 是 |
+| `assert-color X Y R G B [tol]` | 5–6 个非负整数（RGB ≤255，tol 默认 16） | `grim -`（整帧）到本地临时 PNG，宿主 `python3 + PIL` 取 `(X,Y)` 像素 | 0 每通道 `\|Δ\| ≤ tol`；1 越界/取帧失败/超容差（打印实际值）；2 参数不合法 | 是 |
+
+纪律沿用现有约定：全部经 `device_lock_acquire`（fd 9）、全部远端调用包 `timeout -k 5 <tmo>`、每条执行落 `out/device-ctl/<ts>/cmd.log`；`--dry-run` 对 4 条新子命令都只打印命令（不连设备、不建日志目录，selftest 有断言）。
+
+### 8.2 实现决定（都有实测依据）
+
+1. **`assert-color` 不用 `grim -g` 取单像素，改为整帧 + 本地裁像素。**
+   设备实测（`grim 1.4.0+ds-2+b2`）：
+   - `grim -g 1x1+10+10` / `-g 10x10` / `-g 100x100+200+300` 全部 `invalid geometry`，`-g` 的语法是 slurp 口径 **`X,Y WxH`**（`-g '100,100 1x1'` → rc=0）。
+   - 该坐标是 **logical**：`-g '100,100 1x1'` 返回的是 **3×3** PNG（输出被 `Scale: 3.000000` 放大；`-s 1` 才得 1×1），与本机 `Transform: 90` 叠加后，坐标还会和 `grab` 的 PNG（3040×1902，物理）差一层换算。
+   - 于是断言坐标口径直接定为**与 `grab` 那张 PNG 同一像素空间**：`grim -` 整帧 → PIL 取 `(X,Y)`。代价 = 每次断言一次整帧传输（实测 325 080 B、约 1 s，与 `grab` 同量级），换来「坐标不用心算 scale/transform」。
+   - 交叉核对：`grim -g '100,100 1x1'` 的 3×3 全为 `(40,40,44)`，同一帧 PNG 的 `(300,300)` 也是 `(40,40,44)` ⇒ `物理 = logical × 3` 在本机成立（结论只用于报告，代码不依赖它）。
+2. **解码方案 = 宿主 `python3 + PIL`（实测 PIL 13.0.0 在位）。** 未实现 `xxd`/自解 PNG 兜底：缺 PIL 时 `pixel_rgb` 直接退出并打印 `apt install python3-pil`，不会静默把「解不出来」当「颜色不匹配」。
+3. **锁屏判定以 `loginctl` 为准，`gdbus` 只当次选。** 设备实测：探针一条命令返回 3 个 `LockedHint=no`（uid 1001 的 3 个会话），而 `gdbus call --session … ScreenSaver.GetActive` 在同样环境下**无输出且 rc=1**（`XDG_RUNTIME_DIR` 已注入）⇒ 若只信 `GetActive` 会得到 `unknown`。故解析优先级 `LockedHint=yes/no` > `GetActive`，两者都没有才报 `unknown`（rc=1，**不盲注入**）。
+   `unlock` 不输任何 PIN：本机 `passwd -S xuqianhui1001` = `NP`（§0 结论 4），锁屏 = 翻页，`Space`(57) 即解；PIN/人脸按 T79 裁决留人工。
+4. **`assert-color` 不做 grab 那种 mousemove 唤醒。** `grab` 首次 `failed to copy output DSI-1` 后会 `ydotool mousemove` 唤醒再抓；断言场景不能这么做——挪指针会改 hover 像素，等于自己污染被断言的画面。屏熄时直接 rc=1 并提示先 `wake-screen.sh` / `grab` 唤醒（实测见 §8.5 最后一例）。
+5. **0 个 toplevel 一律 rc=1。** `wlrctl` 在无窗口时输出为空，此时任何 ERE（含 `.*`）匹到「空行」都会假绿；`assert-window` 显式先判空，避免「窗口都不在却断言成功」。
+
+### 8.3 验收 1：`--selftest`（26/26，必须 rc=0）
+
+```
+$ bash scripts/device-ctl --selftest; echo rc=$?
+[selftest] help PASS (rc=0)
+[selftest] no-args-usage PASS (rc=2)
+[selftest] unknown-subcommand PASS (rc=2)
+[selftest] dry-run-tap PASS (rc=0)
+[selftest] dry-run-grab PASS (rc=0)
+[selftest] dry-run-boot-bootloader PASS (rc=0)
+[selftest] boot-bootloader-needs-yes PASS (rc=3)
+[selftest] dry-run-windows PASS (rc=0)
+[selftest] dry-run-assert-window PASS (rc=0)
+[selftest] dry-run-unlock PASS (rc=0)
+[selftest] dry-run-assert-color PASS (rc=0)
+[selftest] dry-run-no-logdir PASS
+[selftest] windows-stub PASS (rc=0)
+[selftest] assert-window-hit PASS (rc=0)
+[selftest] assert-window-miss PASS (rc=1)
+[selftest] assert-window-bad-ere PASS (rc=2)
+[selftest] assert-window-no-toplevel PASS (rc=1)
+[selftest] windows-missing-wlrctl PASS (rc=1)
+[selftest] unlock-already-unlocked PASS (rc=0)
+[selftest] unlock-unknown-state PASS (rc=1)
+[selftest] unlock-locked-then-open PASS (rc=0)
+[selftest] unlock-still-locked PASS (rc=1)
+[selftest] assert-color-hit PASS (rc=0)
+[selftest] assert-color-tolerance-edge PASS (rc=0)
+[selftest] assert-color-tolerance-over PASS (rc=1)
+[selftest] assert-color-argc PASS (rc=2)
+== device-ctl selftest 26/26 PASS ==
+rc=0
+```
+
+新增 18 条（原有 8 条不变）全部**离线**：`ssh` 被换成 `$tmproot/bin/ssh` 桩（同 `lib-soft-bootloader.sh --selftest` 的打桩法），`DEVICE_LOCK` 指到临时文件，`DEVICE_CTL_OUT` 指到临时根 ⇒ 不碰设备、不碰真锁、不写仓库。
+
+| 要求项 | 对应断言 |
+|---|---|
+| `windows`（`--dry-run` + 真实桩） | `dry-run-windows`（含 `wlrctl toplevel list`）、`windows-stub`（桩输出 `org.gnome.Settings: 设置`，rc=0）、`windows-missing-wlrctl`（桩 rc=127 → rc=1 + 「缺 wlrctl」） |
+| `assert-window` 命中 / 未命中 | `assert-window-hit`（rc=0 且打印命中行）、`assert-window-miss`（rc=1 + 「断言失败」+ 当前列表）、`assert-window-bad-ere`（`[` → rc=2）、`assert-window-no-toplevel`（空输出 → rc=1） |
+| `unlock` 已解锁分支（假响应） | `unlock-already-unlocked`（桩 `LockedHint=no` → `already unlocked`/rc=0）、`unlock-unknown-state`（空响应 → rc=1「无法判定」） |
+| `unlock` 锁定分支（假响应，计数桩） | `unlock-locked-then-open`（第 1 次探针 `yes` → 注入 → 复查 `no` → `unlocked（0s）`/rc=0）、`unlock-still-locked`（`UNLOCK_WAIT=1` 恒 `yes` → rc=1「仍锁屏」） |
+| `assert-color` 容差边界 | `assert-color-hit`（帧像素 `(100,150,200)` vs 同值/tol16）、`assert-color-tolerance-edge`（`\|Δ\|=16`、tol16 → rc=0）、`assert-color-tolerance-over`（`\|Δ\|=17` → rc=1） |
+| 未知/多余参数退 2 | `unknown-subcommand`（原有）+ `assert-color-argc`（少给参数 rc=2）+ 手工核对：`windows extra`/`assert-window a b`/`assert-color 1 2 300 4 5`/`assert-color 1 2 3 4 5 x`/`unlock 5` 全 rc=2 |
+
+`assert-color` 的离线用例走 `DEVICE_CTL_PX_PNG=<已知 1×1 PNG>` 这个**测试接缝**（跳过取帧、直接读该 PNG），因此容差边界是对**生产解码路径**（同一 `pixel_rgb`）做的，不是在测另一段逻辑。
+
+### 8.4 验收 2：`--dry-run`（新子命令都只打印）
+
+```
+$ bash scripts/device-ctl --dry-run windows; echo rc=$?
+[dry-run] ssh -n root@192.168.7.1 'command -v wlrctl >/dev/null 2>&1 || { echo '\''device-ctl: 设备端缺 wlrctl（应有 /usr/bin/wlrctl）'\'' >&2; exit 127; }; setpriv --reuid=1001 --regid=1001 --init-groups env HOME=/run/user/1001 XDG_RUNTIME_DIR=/run/user/1001 WAYLAND_DISPLAY=wayland-0 YDOTOOL_SOCKET=/run/user/1001/.ydotool_socket wlrctl toplevel list'
+rc=0
+```
+
+采样其余三条：
+
+```
+$ bash scripts/device-ctl --dry-run assert-window 'phosh|Settings|设置'
+[dry-run] ssh -n root@192.168.7.1 '… wlrctl toplevel list'
+[dry-run] 本地：printf <上述输出> | grep -E -- 'phosh|Settings|设置'
+$ bash scripts/device-ctl --dry-run unlock
+[dry-run] ssh -n root@192.168.7.1 'loginctl show-session $(loginctl list-sessions --no-legend 2>/dev/null | awk '\''$2==1001 {print $1}'\'') -p LockedHint 2>/dev/null; setpriv … gdbus call --session --dest org.gnome.ScreenSaver … GetActive 2>/dev/null'
+[dry-run] ssh -n root@192.168.7.1 'setpriv … ydotool key 57:1 57:0'
+[dry-run] 轮询 ≤15s 复查 LockedHint（每 1 s 一次 ssh）
+$ bash scripts/device-ctl --dry-run assert-color 1500 900 34 34 38
+[dry-run] ssh -n root@192.168.7.1 'setpriv … grim -'   # stdout 直落 <repo>/out/device-ctl/<ts>/frame.png
+[dry-run] 本地 python3+PIL 取 (1500,900) 像素，逐通道 |Δ| ≤ 16
+```
+
+### 8.5 验收 3：实机（只读 + 一次解锁判定）
+
+设备现态：`root@192.168.7.1` 可达，内核 `7.3.6-debug-vk189-suspend-ga6726a2def8f`，`wlrctl`/`grim`/`loginctl` 均在位（`/usr/bin/…`），`wayland-0` 存在。
+
+```
+$ bash scripts/device-ctl windows; echo rc=$?
+[lock] acquired（1 pid=2164322）
+org.gnome.Settings: 设置
+rc=0
+
+$ bash scripts/device-ctl assert-window 'phosh|Settings|设置'; echo rc=$?
+[lock] acquired（1 pid=2164361）
+org.gnome.Settings: 设置
+rc=0
+
+$ bash scripts/device-ctl assert-window 'nosuch-app-id'; echo rc=$?     # 阴性对照
+[lock] acquired（1 pid=2136635）
+device-ctl: 断言失败：无 toplevel 匹配 /nosuch-app-id/（当前 1 个）
+  current: org.gnome.Settings: 设置
+rc=1
+
+$ bash scripts/device-ctl unlock; echo rc=$?
+[lock] acquired（1 pid=2164385）
+already unlocked
+rc=0
+```
+
+探针原文（同一命令手工跑，证明 `unlock` 判定的输入）：
+
+```
+$ ssh … 'loginctl show-session $(loginctl list-sessions --no-legend | awk '$2==1001 {print $1}') -p LockedHint; setpriv … gdbus call --session … GetActive'
+LockedHint=no
+
+LockedHint=no
+
+LockedHint=no
+（gdbus 那条无输出、rc=1 ⇒ 只靠 GetActive 会判 unknown，见 §8.2-3）
+```
+
+`assert-color`（屏亮时实测；参考帧 `grab` → `/tmp/dc-ref.png`，3040×1902，`(1500,900)` = `(34,34,38)`）：
+
+```
+$ bash scripts/device-ctl assert-color 1500 900 34 34 38 8; echo rc=$?
+[lock] acquired（1 pid=2118655）
+pixel (1500,900) = (34,34,38); want (34,34,38); tol 8; |Δ| = (0,0,0)
+rc=0
+
+$ bash scripts/device-ctl assert-color 1500 900 50 50 54 16; echo rc=$?   # |Δ|=16 = tol 边界
+pixel (1500,900) = (34,34,38); want (50,50,54); tol 16; |Δ| = (16,16,16)
+rc=0
+
+$ bash scripts/device-ctl assert-color 1500 900 51 51 55 16; echo rc=$?   # |Δ|=17 越界
+pixel (1500,900) = (34,34,38); want (51,51,55); tol 16; |Δ| = (17,17,17)
+rc=1
+device-ctl: 颜色断言失败（(34,34,38) 超出 (51,51,55) ±16）
+```
+
+屏熄（idle 后 `DPMS: Off`）时的行为——不唤醒、直接 rc=1 + 提示（本轮最后一跑正好是这个态）：
+
+```
+$ bash scripts/device-ctl assert-color 1500 900 34 34 38 8; echo rc=$?
+[lock] acquired（1 pid=2166629）
+failed to copy output DSI-1
+device-ctl: 远端 grim 取帧失败（屏可能已熄：#464 DPMS Off；先 scripts/wake-screen.sh 或 device-ctl grab 唤醒，再重跑）
+rc=1
+```
+
+> 副作用声明：为拿到 `assert-color` 的正例，本轮跑过一次 `device-ctl grab /tmp/dc-ref.png`（`grab` 自带 `ydotool mousemove` 唤醒）⇒ 屏被点亮过一次；此后屏又自己 idle 熄掉。未锁屏、未改任何设置。
+
+### 8.6 未实测 / 已知限制（本节新增部分）
+
+1. **`unlock` 的真实「锁定 → 解锁」未在设备上跑**：要造锁屏就得 `loginctl lock-session`，一旦我们的注入失效就把用户挡在锁屏外（只能人手），风险不成比例。真机只验了 `already unlocked` 分支；锁定分支由**计数桩离线覆盖**（`unlock-locked-then-open`：探针先 `yes` 后 `no`，日志可证是三段式 `探针 → ydotool key 57 → 探针`）。注入链本身有 T76 的 `Space` 实测背书（§4「矛盾与缺失证据」条目）。
+2. **`unlock` 的成功判据是 `LockedHint`，不是「画面已翻页」**：若屏已熄而锁屏仍在，`loginctl` 状态与 `grim` 画面可能短暂不一致；要做画面级判据请串 `assert-color`/`grab`。
+3. **`assert-color` 每断言一次整帧**（约 325 KB）：高帧率轮询不划算；要连拍做差分应走 `grab` + 本地 PIL，不要循环 `assert-color`。
+4. **`assert-window` 依赖 wlr-foreign-toplevel**：只看得见 phoc 管理的 toplevel，**看不见 layer-shell 上的 OSK/锁屏页**（#755 同源），也读不到容器内（droidloom cell）的窗口 —— 容器侧仍走 `adb shell uiautomator dump`。
+5. **`windows`/`assert-window` 的文本口径**：`app_id: 标题` 由设备侧 `wlrctl` 决定（本地化标题随语言变，如 `设置`）；ERE 里带中文时注意 ssh 传输是 UTF-8 原样（本轮实测命中）。
+6. **`unlock` 不处理「需要 PIN」的将来态**：本机 `passwd -S=NP`；若以后设了 PIN，`unlock` 只会发 Space 然后 15 s 后 rc=1（报「仍锁屏」），按 T79 裁决留人工，不尝试输 PIN。
+
+### 8.7 本节复核命令清单
+
+```
+bash scripts/device-ctl --selftest; echo rc=$?                 # 期望 26/26 PASS、rc=0
+bash scripts/device-ctl-selftest.sh; echo rc=$?                # 同上（入口脚本）
+bash scripts/device-ctl --dry-run windows                      # 只打印
+bash scripts/device-ctl --dry-run assert-window '.*'
+bash scripts/device-ctl --dry-run unlock
+bash scripts/device-ctl --dry-run assert-color 1500 900 34 34 38
+bash scripts/device-ctl windows; echo rc=$?                    # 期望一行 "app_id: 标题"、rc=0
+bash scripts/device-ctl assert-window 'phosh|Settings|设置'; echo rc=$?
+bash scripts/device-ctl assert-window 'nosuch-app-id'; echo rc=$?   # 期望 rc=1（阴性对照）
+bash scripts/device-ctl unlock; echo rc=$?                     # 未锁屏 → "already unlocked"、rc=0
+bash scripts/device-ctl grab /tmp/ref.png && bash scripts/device-ctl assert-color 1500 900 34 34 38 8
+```
