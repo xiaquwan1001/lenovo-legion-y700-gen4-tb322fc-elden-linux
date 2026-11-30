@@ -149,3 +149,162 @@ grep -c device_lock scripts/deploy-desktop-shell.sh                             
 grep -c 'SSH\[@\]' scripts/deploy-desktop-shell.sh                                                   # 177
 ls scripts/check-device.sh                                                                           # 不存在
 ```
+
+---
+
+## 附录 C — 「已接入」节（2026-11-30 执行记录，P1 5 处全落地）
+
+本节只记**实际落地的 diff 与实测**；上面表 1 的判据强度分级仍然有效（P1 全是 A/B 档，无一处把「必须人看」升级成机器断言）。改动 = 4 文件（+ 本报告）：`scripts/trial.sh`、`scripts/deploy-desktop-shell.sh`、`scripts/zero-to-desktop-check.sh`、`RUNBOOK-BRINGUP/ZERO-TO-DESKTOP.md`。**未 commit、未刷写设备。**
+
+### C.1 逐处 before → after（一行式）
+
+| # | 文件:行（改前 → 改后） | before | after |
+|---|---|---|---|
+| 1 | `scripts/trial.sh:274-275` → `:275-279` | `_it=$((_wait/5)); ok=0; for _ in $(seq 1 "$_it"); do [ "$(S 'echo up' 6)" = up ] && { ok=1; break; }; sleep 5; done` | `timeout -k 5 $(( _wait + 60 )) "$ROOT/scripts/device-ctl" wait-ssh "$_wait" && ok=1`（rc 语义不变：0=up，非 0 → 原 `VERDICT=NOROUTE` 分支一字未改；`DEVICE_LOCK_HELD=1` 由 `:242` 继承 ⇒ 不自锁） |
+| 2 | `scripts/deploy-desktop-shell.sh:359-361` → `:378-384` | `ssh runuser … grim /tmp/desk-deploy.png && stat -c %s && [ >20000 ]` | `timeout -k 5 120 device-ctl grab /tmp/desk-deploy.png` 成功 → 本地 `wc -c` 字节门 > 20000；device-ctl 失败 → 原样 `no "grim 截图失败"` |
+| 3 | `scripts/deploy-desktop-shell.sh` check 分支（`:348-352` 后新增 `:362-371`） | 只查 greetd + 三进程（**无截图**，与 `:28` 判据表/手册矛盾 1） | 加 `device-ctl grab /tmp/desk-check.png` + 字节门：`sz>20000` → `ok "截图 ${sz}B…"`；否则 `warn "截图过小/失败…"`。**不新增任何 `no`** ⇒ `--check` 红色判据集不变（新增 `warn()` + `WARN` 计数，末尾只在 `WARN>0` 时打一行提醒，**不进 `missing`、不改退出码**） |
+| 4 | `scripts/deploy-desktop-shell.sh:59`（MODE 解析后）新增 | 只有注释声称走 device-lock（`grep -c device_lock` = 0，矛盾 2） | `. "$ROOT/scripts/lib-device-lock.sh"; device_lock_acquire`（用库现有 API，lib 内先查 `DEVICE_LOCK_HELD` ⇒ 嵌套调用不自锁） |
+| 5 | `scripts/zero-to-desktop-check.sh:83` → `:84-89` | `if ! out=$("${SSH[@]}" 'uname -r; …')` 作可达性门（全脚本 0 处锁） | 前置 `timeout -k 5 330 "$ROOT/scripts/device-ctl" wait-ssh 20`，不通 → 原样 `exit 3`；**后面那条 `SSH` 取 uname/os-release 一字未改** |
+| 6 | `RUNBOOK-BRINGUP/ZERO-TO-DESKTOP.md:262` → `:263-265` | `scp root@192.168.7.1:/tmp/desk-deploy.png /tmp/desk.png` | `TS=$(date +%Y%m%d-%H%M%S); scripts/device-ctl grab "out/zero-to-desktop-$TS.png"` + 明写「★grab 成功 ≠ 非黑底转圈，PNG 仍需人看」 |
+
+阈值含义**一律未改**：trial 的 `MAXWAIT`（默认 300 s，`--max-wait` 可调）、截图的 20 000 B 门、`--check` 的 MISS 集合、zero-to-desktop 的 exit 3 / MISS 计数全部原样。
+
+### C.2 实测（原始输出，2026-11-30 本机 + 设备在线 root@192.168.7.1）
+
+a) 语法
+
+```
+$ bash -n scripts/trial.sh scripts/deploy-desktop-shell.sh scripts/zero-to-desktop-check.sh; echo rc=$?
+rc=0
+```
+
+b) trial 离线自测（不碰设备）
+
+```
+$ bash scripts/trial.sh selftest; echo rc=$?
+selftest OK json: selftest vk64
+selftest OK index: 2 行
+selftest PASS
+rc=0
+```
+
+c) zero-to-desktop `--dry-run`
+
+```
+$ bash scripts/zero-to-desktop-check.sh --dry-run | tail -5; echo rc=$?
+  S10 日用基线（49 包 MISS=0，委托 daily-baseline） [主机] bash scripts/mobian-daily-baseline.sh --check
+  S11 桌面壳（greetd+三进程+截图，委托 deploy-desktop-shell） [主机] bash scripts/deploy-desktop-shell.sh --check
+  S12 GPU（phoc 打开 renderD128）                [设备] ls -l /proc/$(pidof phoc)/fd 2>/dev/null | grep -c renderD128
+
+  8 步；真跑请去掉 --dry-run（只读，不改设备）
+rc=0
+```
+
+d) deploy `--check`（只读路径；run 路径会写设备，按要求**未跑**。设备在线 ⇒ 真实走了 §9 新截图门）
+
+```
+$ bash scripts/deploy-desktop-shell.sh --check 2>&1 | tail -12; echo rc=${PIPESTATUS[0]}
+  ok    elden-vosk-bridge 用户服务 active
+  ok    桥件 --selftest 绿（RESULT PASS 16/16）
+  ok    unit Environment 含 ELDEN_VOSK_PARTIAL=1
+  ok    unit Environment 含 ELDEN_VOSK_MODEL=/var/lib/elden/voice/small-q8_0.bin
+  ok    unit Environment 含 ELDEN_VOSK_PARTIAL_MODEL=/var/lib/elden/voice/base-q8_0.bin
+  ok    unit Environment 含 ELDEN_VOSK_PARTIAL_INTERVAL=1.2
+
+结果: 未达标（MISS=2）
+rc=1
+```
+
+新 §9 判据实测（同一跑）：
+
+```
+== 9) 会话现态 ==
+  ok    greetd active
+  ok    phoc/phosh/osk 三进程在（3）
+  ok    截图 325645B（/tmp/desk-check.png；字节门只是代理，顶栏仍需人看）
+```
+
+**MISS 数 before/after 相等**（用 `git show HEAD:scripts/deploy-desktop-shell.sh` 存到 `/tmp` 跑同一 `--check`）：
+
+```
+改前：MISS  A/B mark-successful 未就绪（…脚本 sha 设备=5e36a428… 仓内=1792037…）
+改前：MISS  RIME 候选后端未就绪（缺件数=1，gsettings user-data=查不到…）
+改前：结果: 未达标（MISS=2）      rc=1
+改后：同上两行 MISS，一字不差；结果: 未达标（MISS=2）  rc=1
+```
+
+warn 分支（把 check 分支的 grab 换成 `false` 的 `/tmp` 副本跑，验证「不转红」）：
+
+```
+== 9) 会话现态 ==
+  ok    greetd active
+  WARN  截图失败（grab 非 0）— 不代表桌面坏，但请人看
+提醒: 1 条 WARN（不影响达标判定与退出码；多为需人看的代理判据）
+结果: 未达标（MISS=2）           # MISS 仍是原来的 2，warn 没进 missing
+```
+
+新接入的 device-ctl 判据本身：
+
+```
+$ scripts/device-ctl --selftest | tail -1
+== device-ctl selftest 26/26 PASS ==
+$ scripts/device-ctl wait-ssh 10; echo rc=$?
+[lock] acquired（1 pid=…）
+ssh up（0s，root@192.168.7.1）
+rc=0
+$ scripts/device-ctl grab /tmp/desk-deploy.png; echo rc=$?; wc -c </tmp/desk-deploy.png
+[lock] acquired（1 pid=…）
+grabbed: /tmp/desk-deploy.png (323918 bytes)
+rc=0
+323918
+```
+
+设备锁真的生效（另一个进程持锁 + `LOCK_WAIT=2`）：
+
+```
+$ ( flock 9; sleep 6 ) 9>/tmp/elden-device-root_192_168_7_1.lock & sleep 1
+$ LOCK_WAIT=2 bash scripts/deploy-desktop-shell.sh --check; echo rc=$?
+[lock] device busy — another agent holds it
+rc=1
+$ DEVICE_LOCK_HELD=1 LOCK_WAIT=1 scripts/device-ctl wait-ssh 5; echo rc=$?   # trial.sh run 的形态
+ssh up（0s，root@192.168.7.1）
+rc=0                                            # 已持锁 ⇒ 不等待、不自锁
+```
+
+e) 改动面
+
+```
+$ git diff --stat
+ RUNBOOK-BRINGUP/ZERO-TO-DESKTOP.md |  4 +++-
+ reports/device-ctl-20261130.md     |  8 +++++++-     ← 并发 worker 的未提交改动（本工单未碰）
+ scripts/deploy-desktop-shell.sh    | 38 +++++++++++++++++++++++++++++++-------
+ scripts/trial.sh                   |  8 ++++++--
+ scripts/zero-to-desktop-check.sh   |  7 +++++++
+ 5 files changed, 54 insertions(+), 11 deletions(-)
+
+$ git diff --cached --stat      # 空（未 stage、未 commit）
+```
+
+§22 静态门回归（链件/坑号/手册步不漂移）：
+
+```
+$ python3 scripts/doctor/22-desktop-chain.py | tail -3; echo rc=$?
+  [ok]   反作弊自检：未改副本 FAIL=0（门不是死门）
+  [ok]   反作弊自检通过（5/5）
+rc=0
+```
+
+### C.3 哪些判据仍然必须人看（本轮**没有**机器化）
+
+1. **屏上是不是真桌面**：`--check` / `run` / 手册第 6 步的字节门（>20 KB）只是「非黑底」的**代理量**，黑底转圈 ~33 KB 与正常 60–97 KB 有重叠区 ⇒ 顶栏出没出来、有没有转圈，仍要人看 PNG。
+2. **解锁 / 手势**：`/dev/uinput` 通道在，但 `uinput-touch` 能点不能滑（#760），解锁手势仍只能真手指（表 2 B4）；`device-ctl unlock` 只解「无密码锁屏」，PIN/人脸绝对留人（T79）。
+3. **手感/帧率/触觉强度**：`glmark2` 分数 ≠ 流畅度（B5），FF 只能证「节点在、触发返回 0」（B6）——本工单一个字都没动它们。
+4. **冷起样本（POR）**：`trial.sh run --reset por` 的物理断电仍是用户动作；本轮只把「部署后等 SSH 回来」换成 wait-ssh，**不触碰** POR 语义。
+5. **trial.sh `gate` 子命令仍然不持锁**（表 1 候选 #8 / P2）：本轮按 approved 范围不动它 ⇒ 两个 agent 同时 `gate` 仍会并发读槽属性（只读，风险低）。
+6. **`zero-to-desktop-check.sh` 后半段仍裸 `SSH`**：可达性门拿了锁但进程退出即释放 ⇒ 后续 8 步不持锁（原来就没有）；如需全程串行化是另一处改造（P2）。
+
+### C.4 已知副作用 / 残留
+
+- `--check` 新增的 grab 会在**设备**上写 `/tmp/desk-check.png`，且 `grim` 失败时 `device-ctl grab` 会注入一次 `ydotool mousemove` 叫醒屏（原 `--check` 无此扰动，无持久影响；表 1 候选 #2 已登记同类副作用）。
+- 三个脚本新加调用全部套了 `timeout -k`；`deploy-desktop-shell.sh` 现**自己持锁** ⇒ `--check` 与 `run` 都会等 `LOCK_WAIT`（默认 300 s）而不是硬闯。
+- `reports/device-ctl-20261130.md` 在 `git diff --stat` 里出现，是**并发 worker** 的未提交改动（§8 章节），本工单未触碰、也未 commit。

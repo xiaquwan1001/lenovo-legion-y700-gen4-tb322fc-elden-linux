@@ -9,7 +9,7 @@
 
 - 入口总数：**394**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
 - 分组：门禁 99 / 设备操作 114 / 造件 77 / 取证 54 / 一次性 3 / 公共库 8 / 其它 39
-- 引用数为 0 的孤立件：**2**（判定口径见下）
+- 引用数为 0 的孤立件：**0**（判定口径见下）
 
 ## 判据（怎么读这张表）
 
@@ -45,7 +45,7 @@
 | `scripts/doctor/19-slotattr-selftest.sh` | §19 槽位属性工具自检（委托 slot-attr.py --selftest） | 4 |
 | `scripts/doctor/20-rootfs-image.sh` | §20 磁盘根镜像「起得来 / 登得入」写前门（委托 scripts/rootfs-image-check.py） | 4 |
 | `scripts/doctor/21-write-precheck.sh` | §21 写前预检两道门（委托 scripts/gpt-preflight.py / dump-verdict.py） | 7 |
-| `scripts/doctor/22-desktop-chain.py` | check-doctor §22：「零到桌面」链路的静态一致性门。 | 15 |
+| `scripts/doctor/22-desktop-chain.py` | check-doctor §22：「零到桌面」链路的静态一致性门。 | 16 |
 | `scripts/doctor/23-out-manifest.sh` | §23 out/ 造件「报告↔镜像」账本门（委托 scripts/out-manifest-check.py）。 | 6 |
 | `scripts/doctor/24-scripts-index.sh` | §24 scripts/README.md 索引新鲜度门（委托 scripts/gen-scripts-index.py --check）。 | 4 |
 | `scripts/doctor/25-out-status.sh` | §25 out/ 造件生命周期账本门（委托 scripts/out-status.py --check）。 | 4 |
@@ -84,7 +84,7 @@
 | `scripts/check-userland-mirror.sh` | 用户态镜像一致性门（arch-audit-20261127 A9/A10） | 21 |
 | `scripts/deploy-bt-suspend-guard.sh` | 把 BT suspend 保护钩子部署到设备并验证。 | 10 |
 | `scripts/deploy-haptic-sound.sh` | 部署/自检「aw86927 震动 + 按键音」两件本地补件。 | 10 |
-| `scripts/device-ctl` | 平板（TB322FC/elden）宿主机侧统一控制 CLI | 81 |
+| `scripts/device-ctl` | 平板（TB322FC/elden）宿主机侧统一控制 CLI | 145 |
 | `scripts/device-ctl-selftest.sh` | device-ctl 的离线自检入口（不碰设备；check-doctor / 提交前跑） | 5 |
 | `scripts/driver-snapshot-diff.sh` | 比对两次 driver-snapshot.sh 的输出，按「变了什么」排序输出。 | 10 |
 | `scripts/dump-verdict.py` | 「这次 dump 失败了吗？还是分区真的不存在？」的唯一判据。 | 16 |
@@ -94,11 +94,11 @@
 | `scripts/gpt-preflight.py` | 写盘前的 GPT「快照复验」（纯主机、无 USB、不碰设备）。 | 18 |
 | `scripts/hide-android-partitions-selftest.sh` | 离线自测（全部在 /tmp 沙盒里跑，不碰 /etc、不碰设备） | 7 |
 | `scripts/host-net-proxy.sh` | 把主机的本地代理暴露给设备（USB-NCM 侧），幂等 | 36 |
-| `scripts/ime-candidates-check.sh` | 中文候选窗「可出候选」判据的只读体检（2026-11-15 立） | 18 |
+| `scripts/ime-candidates-check.sh` | 中文候选窗「可出候选」判据的只读体检（2026-11-15 立） | 20 |
 | `scripts/kbuild-sanity.sh` | build-sanity.sh — 构建前后 mandatory 健康门（内核/任意 git 树）。 | 29 |
 | `scripts/lib-dump-verdict.sh` | EDL/`dd` dump 的**三值判定**（present / absent / error）单一真源。 | 2 |
 | `scripts/mail-draft-check.py` | 投递前静态核对 `send-mail-ustc.py` 草稿（离线，零网络）。 | 26 |
-| `scripts/mobian-daily-baseline.sh` | 把 Debian/Mobian 目标根补齐到「日用可用」（幂等；主机侧驱动） | 37 |
+| `scripts/mobian-daily-baseline.sh` | 把 Debian/Mobian 目标根补齐到「日用可用」（幂等；主机侧驱动） | 38 |
 | `scripts/out-archive.py` | out/*.img 归档器 —— out/ 只留在用件与取证件，历史镜像 mv 到 backup/out-history-<date>/。 | 65 |
 | `scripts/out-manifest-check.py` | out/ 造件「报告↔镜像」账本门（2026-11-20，arch-audit P0#2） | 14 |
 | `scripts/phosh059-stage-check.sh` | phosh059-stage-check.sh - offline dependency check for the phosh 0.59 stage dir. | 7 |
@@ -111,21 +111,21 @@
 | `scripts/doctor/s16-tasks-counts.py` | check-doctor §16：TASKS §0 手写数字 ↔ 计数脚本自动比对。 | 17 |
 | `scripts/serial-console.sh` | 设备串口控制台（/dev/ttyACM0）的**唯一仲裁入口** | 2 |
 | `scripts/sleep-policy.sh` | 设备「待机策略」开关：待机（关屏）时是否允许 SSH/网络继续可用 | 3 |
-| `scripts/slot-switch.sh` | A/B 槽位「一键往返切换 + 槽属性自检」（../TASKS/README.md §2 C7） | 66 |
+| `scripts/slot-switch.sh` | A/B 槽位「一键往返切换 + 槽属性自检」（../TASKS/README.md §2 C7） | 67 |
 | `scripts/t14-rebuild.sh` | RETIRED 2026-11-27：T14 Mobian 换根重建 recipe 可执行化，T14 已收口，配方权威在 reports/t14-userland-recipe-20261111.md §3；配方：reports/t14-userland-recipe-20261111.md；可复核：reports/scripts-index-20261120.md | 5 |
 | `scripts/test-bt-guard.sh` | 对 50-elden-bt-guard 做注入式单元测试（不需要真机、不动本机 BT） | 6 |
 | `scripts/test-init-preflight.sh` | `initramfs/init` 的 preflight 回归测试（免 root、离线） | 6 |
 | `scripts/test-lib-wait.sh` | scripts/lib-wait.sh + lib-ssh.sh 的自检（不需要设备） | 9 |
 | `scripts/to-bootloader.sh` | 主机侧「Linux → bootloader」驱动 + 判据（配套设备侧 elden-to-bootloader） | 27 |
-| `scripts/trial.sh` | 统一的「一次设备实验」闸门与记录（无 record 不得写 verdict）。 | 106 |
+| `scripts/trial.sh` | 统一的「一次设备实验」闸门与记录（无 record 不得写 verdict）。 | 123 |
 | `scripts/uefi-boot-trial.sh` | 一次「UEFI 异类载荷 fastboot boot」上机实验的全过程取证（G1-29 线） | 31 |
 | `scripts/uefi-fv-strings.py` | 在 UEFI FD 的**内层（LZMA 压缩的）FVMAIN** 里搜 ASCII 字串。 | 20 |
-| `scripts/upstream-context-mining.py` | 从 GitLab 的 merged / closed MR + 评审 note 里做「语境提取」。 | 14 |
+| `scripts/upstream-context-mining.py` | 从 GitLab 的 merged / closed MR + 评审 note 里做「语境提取」。 | 21 |
 | `scripts/verify-tree-integrity.py` | 校验某个 git 工作树/仓库里所有 tracked 文件的内容完整性。 | 18 |
 | `scripts/vk-identity.py` | 构建号(vkN/语义名) ↔ 内核二进制 ↔ 内核源提交 的对齐表生成器。 | 122 |
-| `scripts/wake-screen.sh` | 让 SSH 会话可以直接把平板屏幕从「合成器熄屏」状态叫回来。 | 22 |
+| `scripts/wake-screen.sh` | 让 SSH 会话可以直接把平板屏幕从「合成器熄屏」状态叫回来。 | 25 |
 | `scripts/wd-c1-verify.dev.sh` | RETIRED 2026-11-27：vk103 netd per-network 路由验证的一次性设备侧执行件，C1 已收口；可复核：reports/stale-alpine-audit-scripts-20261119.md | 8 |
-| `scripts/zero-to-desktop-check.sh` | 「起机 → 桌面」这一段（RUNBOOK S5–S12）的一条命令自检 | 18 |
+| `scripts/zero-to-desktop-check.sh` | 「起机 → 桌面」这一段（RUNBOOK S5–S12）的一条命令自检 | 30 |
 | `scripts/zst-archive-20261129.py` | lane F 一次性减重执行器（zstd -19 归档 + 全件反向验证 + 删原件）。 | 3 |
 
 ## 设备操作（114）
@@ -134,15 +134,15 @@
 |---|---|---|
 | `scripts/acm-sh.py` | 通过 USB ACM 的 OOB root shell（/dev/ttyACM1）在设备上跑命令。 | 9 |
 | `scripts/android-ksu-flash.sh` | 刷/回退「KernelSU(LKM) init_boot + 自洽 vbmeta_a」（TB322FC / elden / 259） | 15 |
-| `scripts/arm-window-hunt.sh` | RETIRED 2026-11-27：坏发窗口多臂交替的一次性取证执行器，配方与结论在 reports/ 显示臂相关报告；可复核：reports/scripts-hardening-2-20261121.md | 35 |
+| `scripts/arm-window-hunt.sh` | RETIRED 2026-11-27：坏发窗口多臂交替的一次性取证执行器，配方与结论在 reports/ 显示臂相关报告；可复核：reports/scripts-hardening-2-20261121.md | 37 |
 | `scripts/as-client-deploy.sh` | 把 Audio Share 的 Linux 客户端（deb 包：as-client + GUI + 图标 + user unit）装到平板 | 1 |
 | `scripts/ath12k-load.sh` | ★★★ RETIRED（2026-11-22 脚本审计批 1，reports/scripts-audit-20261122.md §3）★★★ | 55 |
 | `scripts/ath12k-retry.sh` | ath12k (WCN7861 "Peach") boot-time re-probe. | 63 |
 | `scripts/audio-alsa-init.sh` | put the Lenovo-Y700-Gen4 (TB322FC/elden) sound card into | 24 |
-| `scripts/autotest-cycle.sh` | 「BL → 零写盘上机 → 跑测试 → 回 BL」的自主循环驱动（可无人值守连跑） | 24 |
+| `scripts/autotest-cycle.sh` | 「BL → 零写盘上机 → 跑测试 → 回 BL」的自主循环驱动（可无人值守连跑） | 26 |
 | `scripts/bl-preunlock-evidence.sh` | 解锁前（locked 状态）零风险取证 + 解锁申请表所需参数打印。 | 11 |
 | `scripts/bl-unlock.sh` | ⚠ 适用前提（2026-10-03 定稿）：**只有 ROM ≤ 1.1.11.073/.076 才存在解锁命令**； | 12 |
-| `scripts/bt-link-test.sh` | BR/EDR 数据链路只读诊断（y700-elden / WCN7861 Brahma v2） | 14 |
+| `scripts/bt-link-test.sh` | BR/EDR 数据链路只读诊断（y700-elden / WCN7861 Brahma v2） | 15 |
 | `scripts/bt-up.sh` | bring up Bluetooth at boot on the TB322FC (elden). | 23 |
 | `scripts/build-hapticd.sh` | 交叉编译 elden-hapticd（Waydroid 马达透传宿主 daemon） | 13 |
 | `scripts/cam-loopback.sh` | 把 mainline 相机（libcamera 软 ISP）转发到一个 v4l2loopback 节点。 | 49 |
@@ -152,7 +152,7 @@
 | `scripts/charge-ctl.sh` | battery / charger control for TB322FC (elden), qcom-battmgr. | 42 |
 | `scripts/charge-watch.sh` | keep the qcom-battmgr charger settings applied. | 72 |
 | `scripts/deploy-camera-modules.sh` | 收口指针（script-redundancy-audit S15 + B13 §2，2026-11-17）：设备侧模块 tar 的**传输/备份/解包/depmod/读回校验** | 28 |
-| `scripts/deploy-desktop-shell.sh` | 把「minbase 根」补成能起 Phosh 桌面的 appliance（主机侧驱动，幂等） | 207 |
+| `scripts/deploy-desktop-shell.sh` | 把「minbase 根」补成能起 Phosh 桌面的 appliance（主机侧驱动，幂等） | 231 |
 | `scripts/deploy-iio-sensor-proxy-patches.sh` | install / verify / roll back the patched | 15 |
 | `scripts/deploy-modules.sh` | 把 `<构建树>/lib/modules/<UTS>` 部署到设备 `/lib/modules/<UTS>` | 50 |
 | `scripts/deploy-phosh-reclaim.sh` | 把带「SensorProxy 重启后重新 claim 加速度计」补丁的 phosh | 6 |
@@ -162,11 +162,11 @@
 | `scripts/deploy-v4l2loopback.sh` | 为**当前在机内核**（读设备 uname -r）构建并部署 v4l2loopback | 21 |
 | `scripts/deploy-zh-ime.sh` | 部署「触屏唤起的中文输入法」到设备（幂等） | 40 |
 | `scripts/dev-userdata-relabel.sh` | 设备侧（POSIX sh）：把 Android userdata（sda16）就地转成 Linux 数据分区 | 14 |
-| `scripts/device-lock.sh` | serialize exclusive access to the tablet across concurrent agents. | 133 |
-| `scripts/device-window-collect.sh` | RETIRED 2026-11-27：2026-10-31 执行单配套的一次性窗口取证采集包，产物已在 reports/artifacts/device-window-20261031/；可复核：reports/script-audit-ssh-20261118.md | 20 |
+| `scripts/device-lock.sh` | serialize exclusive access to the tablet across concurrent agents. | 136 |
+| `scripts/device-window-collect.sh` | RETIRED 2026-11-27：2026-10-31 执行单配套的一次性窗口取证采集包，产物已在 reports/artifacts/device-window-20261031/；可复核：reports/script-audit-ssh-20261118.md | 21 |
 | `scripts/dpms-watch.sh` | Sample the panel / compositor state once a second into /root/dpms-watch.log. | 13 |
-| `scripts/driver-snapshot.sh` | 一次上机采集「尽可能多驱动」的状态快照，供两次启动（A/B）之间做 diff。 | 13 |
-| `scripts/droidloom-54-upgrade.sh` | droidloom 52→54 整包升级（宿主件 + runtime + images + package.json） | 14 |
+| `scripts/driver-snapshot.sh` | 一次上机采集「尽可能多驱动」的状态快照，供两次启动（A/B）之间做 diff。 | 14 |
+| `scripts/droidloom-54-upgrade.sh` | droidloom 52→54 整包升级（宿主件 + runtime + images + package.json） | 15 |
 | `scripts/edl-peek.sh` | RETIRED 2026-11-27：本机 loader 无 peek 支持必然失败（PITFALLS #486 定案，脚本头已注明），DDR 回读走 reports/uefi-ddr-fallback-plan-20261101.md §1.4 路径；替代：fastboot boot Linux + probes/blackbox；可复核：reports/ltbox-evaluation-20261118.md | 11 |
 | `scripts/elden-powerlog.initd` | write a durable marker when OpenRC enters the shutdown | 26 |
 | `scripts/elden-to-bootloader.sh` | 设备侧「Linux → bootloader(fastboot)」单一入口（POSIX sh，可独立跑） | 17 |
@@ -185,10 +185,10 @@
 | `scripts/gpt-surgery-tb322fc.py` | shrink `userdata` and append partition(s) on the | 42 |
 | `scripts/greetd-initial-session.sh` | TB322FC session "path A": greetd [initial_session] | 21 |
 | `scripts/host-arm64-chroot.sh` | 在主机上建一个 **arm64 Debian(sid) 构建 chroot**，并可选在里面编 sensord | 16 |
-| `scripts/ime-single-stack.sh` | 把「中文输入法」在设备上收敛成**单一栈**（phosh-osk-stevia（0.59，/usr/local overlay）+ RIME completer） | 54 |
+| `scripts/ime-single-stack.sh` | 把「中文输入法」在设备上收敛成**单一栈**（phosh-osk-stevia（0.59，/usr/local overlay）+ RIME completer） | 58 |
 | `scripts/install-serial-logger.sh` | 一次性装一个常驻的串口日志服务（需 sudo）。 | 10 |
 | `scripts/keep-awake.sh` | 临时：把会话的熄屏/挂起全部关掉（Q24：相机模块加载后熄屏有硬复位风险）。 | 20 |
-| `scripts/kexec-boot.sh` | hot-reload a new kernel WITHOUT fastboot/ABL/AVB. | 34 |
+| `scripts/kexec-boot.sh` | hot-reload a new kernel WITHOUT fastboot/ABL/AVB. | 35 |
 | `scripts/kexec-bs-cycle.sh` | RETIRED 2026-11-27：kexec 掉电二分单轮执行器，二分已收敛，配方与结论在 reports/ kexec 系列报告；可复核：reports/script-redundancy-audit-20261112.md | 28 |
 | `scripts/kexec-diag-test.sh` | RETIRED 2026-11-27：vk65-m{0..3} 诊断内核定位 kexec 掉电阶段的一次性执行器，结论已落 reports/；可复核：reports/script-audit-ssh-20261118.md | 10 |
 | `scripts/linux-gpt-apply.sh` | 把一对 GPT 表（主表 6 扇区 + 备表 5 扇区）写进指定 LUN，**写后读回对账**。 | 57 |
@@ -205,10 +205,10 @@
 | `scripts/oob-gs1-activate.sh` | RETIRED 2026-11-27：USB gadget acm.GS1 的一次性激活件（设备侧已激活完成，initramfs/usb-gadget 已含 GS1）；可复核：reports/audit-20261119/A3-scripts-audit.tsv | 7 |
 | `scripts/package-camera-modules.sh` | build out/camera-modules-<KV>.tar.gz from a | 14 |
 | `scripts/payload-modules-load.sh` | load the modularized payload drivers (ATH12K, QDSP6 | 39 |
-| `scripts/phoc-059-deploy.sh` | phoc 0.59 上机部署/回滚脚本（y700-elden / TB322FC） | 22 |
-| `scripts/phosh-gesture-metrics.sh` | phosh/phoc 手势量化「实测侧」只读采集（设备侧执行） | 12 |
+| `scripts/phoc-059-deploy.sh` | phoc 0.59 上机部署/回滚脚本（y700-elden / TB322FC） | 23 |
+| `scripts/phosh-gesture-metrics.sh` | phosh/phoc 手势量化「实测侧」只读采集（设备侧执行） | 13 |
 | `scripts/probe-camera-sensors.sh` | TB322FC (elden/SM8750) 相机 + 传感器 只读探测 | 11 |
-| `scripts/q26-recheck.sh` | Q26 vk62 单变量复核（主机侧，零写盘 fastboot boot）。 | 33 |
+| `scripts/q26-recheck.sh` | Q26 vk62 单变量复核（主机侧，零写盘 fastboot boot）。 | 34 |
 | `scripts/recover-lun4-slotguid.sh` | 修「ABL 报 ValidateSlotGuids: BootableSlot _<x> does not have valid guids ⇒ 掉 fastboot」。 | 6 |
 | `scripts/rootfs-minbase-build.sh` | 最小 Debian 根（GPT-minimal 路线的 A6 前置件）驱动脚本 | 14 |
 | `scripts/serial-capture.sh` | 等 USB 串口节点出现后把内容落盘（给「设备 boot 起来但不知道卡在哪」用） | 9 |
@@ -223,10 +223,10 @@
 | `scripts/sleep-bisect.sh` | ★ LEGACY（2026-11-23 头注落地，D5 批 4 / reports/scripts-hardening-4-20261123.md §2）： | 24 |
 | `scripts/sleep-cumulative.sh` | ★ LEGACY（2026-11-23 头注落地，D5 批 4 / reports/scripts-hardening-4-20261123.md §2）：同 sleep-bisect.sh | 17 |
 | `scripts/sleep-sweep.sh` | 主机侧自动扫掠：设 camera.conf → 反复重启 → 每次真实熄屏 → 记 存活/掉电。 | 30 |
-| `scripts/slot-attr.py` | read/patch the A/B slot metadata stored in the GPT | 303 |
+| `scripts/slot-attr.py` | read/patch the A/B slot metadata stored in the GPT | 304 |
 | `scripts/slotboot-run.sh` | RETIRED 2026-11-27：P2 槽位正常启动路径单次上机（2026-11-01），产物在 reports/artifacts/uefi-slotboot-20261101；可复核：reports/lanes-consolidated-20261101.md | 22 |
 | `scripts/start-desktop.sh` | Phosh (Wayland) desktop on the TB322FC panel. | 76 |
-| `scripts/to-fastboot.sh` | reliable Linux → fastboot（软路径，唯一实现见 scripts/lib-soft-bootloader.sh） | 116 |
+| `scripts/to-fastboot.sh` | reliable Linux → fastboot（软路径，唯一实现见 scripts/lib-soft-bootloader.sh） | 117 |
 | `scripts/uefi-a-slot-prepare.sh` | 让 **a 槽**能跑自研件（G1-29 flashed 形态的前置；幂等） | 40 |
 | `scripts/uefi-flashed-trial.sh` | flashed 形态（写 boot_a）一发的**免屏计时判据**取证（G1-29 线） | 42 |
 | `scripts/uefi-usb-gap.py` | 用 USB 出现/消失时刻给「fastboot boot 之后到底发生了什么」计时。 | 7 |
@@ -262,7 +262,7 @@
 | `scripts/android-super.py` | read/inspect Android dynamic-partition ("super") images. | 66 |
 | `scripts/apply-kernel-fragment.sh` | 把配置片段合并进内核树 .config，并导出新快照 | 40 |
 | `scripts/asset-install-linux.sh` | 把 assets/android-20261119/ 里的原厂安卓资产装到 Linux 桌面 | 20 |
-| `scripts/b3b-session-retry.sh` | RETIRED 2026-11-27：B3-b 用户态重启会话对照，单次实验，判据与结果在 reports/q28-b1-firstsample-20261015.md；可复核：reports/script-cleanup-audit-20261112.md | 9 |
+| `scripts/b3b-session-retry.sh` | RETIRED 2026-11-27：B3-b 用户态重启会话对照，单次实验，判据与结果在 reports/q28-b1-firstsample-20261015.md；可复核：reports/script-cleanup-audit-20261112.md | 11 |
 | `scripts/bench-install.sh` | 设备侧：安装可选基准工具（需要网络） | 14 |
 | `scripts/boot-img-cmdline.py` | 从一个已存在的 boot.img 里取出 kernel/ramdisk/dtb， | 50 |
 | `scripts/bootimg-replace-kernel.py` | 只替换 Android boot image 的内核段，其余逐字节保留。 | 18 |
@@ -336,8 +336,8 @@
 | `scripts/abl-log.sh` | 从在机 Linux 读 ABL/PBL 启动日志（logfs 分区里的 UEFILOG1.TXT） | 17 |
 | `scripts/android-lpdump.py` | 只读解析 Qualcomm 线刷包里的「分段 super」（LP metadata + extents）。 | 17 |
 | `scripts/arm-console-run.sh` | 零写盘启动一个显示臂，用串口内核控制台取证（不依赖 SSH）。 | 39 |
-| `scripts/atspi-probe.py` | read/act on the device's AT-SPI accessibility tree (runs ON the device). | 0 |
-| `scripts/atspi-probe.sh` | host-side wrapper for scripts/atspi-probe.py (AT-SPI tree on the tablet). | 0 |
+| `scripts/atspi-probe.py` | read/act on the device's AT-SPI accessibility tree (runs ON the device). | 13 |
+| `scripts/atspi-probe.sh` | host-side wrapper for scripts/atspi-probe.py (AT-SPI tree on the tablet). | 20 |
 | `scripts/b5-u2-atomic-timeline.sh` | RETIRED 2026-11-27：B5/U2 原子回调时序取证门，一次性取证，判据在 reports/b5-per-soc-cfg-design-20261027.md；可复核：reports/artifacts/tablet-offload-20261030/l2a-dep-grep-3.log | 12 |
 | `scripts/backup-triage.sh` | backup/ 去重与分级处置（默认 dry-run） | 7 |
 | `scripts/bb-magic-scan.py` | DDR 窗口魔数扫描（0xA5A5A5A5 连续段）。 | 5 |
@@ -348,12 +348,12 @@
 | `scripts/cache-audit.sh` | 缓存/工作区台账核对（versions/cache-ledger.tsv ↔ 磁盘 ↔ 软链指向） | 6 |
 | `scripts/deskstack-sample.sh` | RETIRED 2026-11-27：A 臂熄屏状态机单次采样包，2026-11-14 对照已做完，配方在 reports/ 桌面栈对照报告；可复核：reports/scripts-index-20261120.md | 5 |
 | `scripts/devlogs.sh` | runtime log capture for feature bring-up/verification. | 17 |
-| `scripts/display-drop-forensics.sh` | 设备侧「桌面显示栈自发掉线」一次抓全 | 5 |
+| `scripts/display-drop-forensics.sh` | 设备侧「桌面显示栈自发掉线」一次抓全 | 6 |
 | `scripts/f2fs-host-bench.sh` | f2fs vs ext4 的主机 loop 台架（G1，零设备写盘） | 5 |
 | `scripts/fb-survey.py` | 事后从 DRAM 读回 splash_region，还原 shim 的「整屏纯色」执行轨迹。 | 6 |
 | `scripts/g7-mux-probe.sh` | 读「USB HS 数据 mux 的选择线（TLMM GPIO29）」，给 G7 的「换口 → mux 切换」判据用 | 5 |
 | `scripts/grubfat-inspect.sh` | 引导链取证（四代 TB322FC / 三代 TB321FU 通用，可参考 BOOTCHAIN-2026-10-05） | 13 |
-| `scripts/gui-freeze-watch.sh` | 抓 PITFALLS #106「进 GUI 后整机卡死」的现行。 | 9 |
+| `scripts/gui-freeze-watch.sh` | 抓 PITFALLS #106「进 GUI 后整机卡死」的现行。 | 11 |
 | `scripts/gui-stress.sh` | 给 PITFALLS #106「进桌面后整机卡死」造**真实** GUI/GPU 负载。 | 8 |
 | `scripts/iterate.sh` | 统一迭代入口（日常用它；已于 2026-11 取代并删除根目录 build.sh/pack.sh/cycle.sh）。 | 71 |
 | `scripts/kmsgspy.sh` | capture kernel log to disk with line buffering + frequent sync, so the last | 11 |
@@ -362,12 +362,12 @@
 | `scripts/n5b-vk64-death-rate.sh` | N5b：在 vk64（7.2 血统）RAM 内核上重复 | 45 |
 | `scripts/out-candidate-sha.py` | 「上机候选件」的 sha 账目门（out/ 生命周期账本 ↔ 件 ↔ 记录）。 | 8 |
 | `scripts/out-status.py` | out/ 造件生命周期账本门（2026-11-20，arch-audit P1#6） | 16 |
-| `scripts/q28-clkdiag.sh` | 设备侧**只读**取证：一次冷起后立刻跑，用来区分 | 19 |
+| `scripts/q28-clkdiag.sh` | 设备侧**只读**取证：一次冷起后立刻跑，用来区分 | 20 |
 | `scripts/q28-coldboot-collect.sh` | RETIRED 2026-11-27：等一次真 POR 冷起并归档 q28-clkdiag 的一次性取证执行器，产物已在 reports/artifacts/；可复核：reports/主机侧-B13-20261117.md | 13 |
-| `scripts/q28-devprobe.sh` | 设备端三态判定 Q28 冷起显示结果。POSIX sh。 | 61 |
+| `scripts/q28-devprobe.sh` | 设备端三态判定 Q28 冷起显示结果。POSIX sh。 | 62 |
 | `scripts/q28-devprobe2.sh` | device-side Q28 classification, L1/L2-separated (POSIX sh). | 56 |
-| `scripts/q28-disp-ab-sample.sh` | RETIRED 2026-11-27：Q28 显示初始化补丁 A/B 冷起采样执行器，各臂样本已做完，配方在 reports/q28-disp-init-ab-20261022.md；可复核：reports/q28-v2-mdss-reset-20261023.md | 11 |
-| `scripts/q28-por-rounds.sh` | 取 N 发**真实 POR 冷起**的 Q28 同口径样本（每发 = 用户一次断电开机）。 | 34 |
+| `scripts/q28-disp-ab-sample.sh` | RETIRED 2026-11-27：Q28 显示初始化补丁 A/B 冷起采样执行器，各臂样本已做完，配方在 reports/q28-disp-init-ab-20261022.md；可复核：reports/q28-v2-mdss-reset-20261023.md | 12 |
+| `scripts/q28-por-rounds.sh` | 取 N 发**真实 POR 冷起**的 Q28 同口径样本（每发 = 用户一次断电开机）。 | 37 |
 | `scripts/q28-watchdog.sh` | 主机侧管理：把 Q28 运营兜底看门狗装到设备/开关/查状态。 | 67 |
 | `scripts/q32-boot-evidence.sh` | Q32（暖起 vs 冷起）**只读取证**：把「本次启动的复位深度」与 | 12 |
 | `scripts/qemu-full-chain-smoke.sh` | QEMU 复刻「AAVMF → GRUB → EFI-stub → vk188 内核 → 串口 dmesg」全链 | 24 |
@@ -377,7 +377,7 @@
 | `scripts/suspend-boot-panic-capture.sh` | 把「CONFIG_SUSPEND=y 后启动即死」(vk128/vk129) 变成可判定的 panic 栈 | 9 |
 | `scripts/suspend-resource-sample.sh` | 待机/唤醒的「间接资源测量」采样器（设备侧，POSIX sh） | 26 |
 | `scripts/t2-stock-lun45.sh` | ★ STALE 头注（2026-11-23，D5 批 4 / reports/scripts-hardening-4-20261123.md §2）：**保留为取证指针，不归档**。 | 25 |
-| `scripts/t5-q24-capture.sh` | RETIRED 2026-11-27：给 Taniya Das 的三件套一次性采集（2026-10 交付完成），产物已随上游线程存档；可复核：reports/script-cleanup-audit-20261112.md | 8 |
+| `scripts/t5-q24-capture.sh` | RETIRED 2026-11-27：给 Taniya Das 的三件套一次性采集（2026-10 交付完成），产物已随上游线程存档；可复核：reports/script-cleanup-audit-20261112.md | 9 |
 | `scripts/tf-stress.sh` | TF 卡（SDHCI/SDC2）写稳定性压测（在设备上以 root 运行） | 7 |
 | `scripts/thermal-stress.sh` | 温控压测驱动（在设备上运行） | 15 |
 | `scripts/thermal-watch.sh` | 用户态温控监控守护 (SM8750 / TB322FC "elden") | 26 |
@@ -400,14 +400,14 @@
 
 | 入口 | 用途 | 引用 |
 |---|---|---|
-| `scripts/lib-boot-ready.sh` | 「复位/进 fastboot 前的系统就绪门」（host 侧，经 SSH 判定当前运行的系统） | 34 |
-| `scripts/lib-device-lock.sh` | the SINGLE source of the tablet device lock. | 57 |
-| `scripts/lib-fastboot.sh` | fastboot / ssh 设备调用的安全封装（2026-11-09 工具挂死调查产物） | 32 |
+| `scripts/lib-boot-ready.sh` | 「复位/进 fastboot 前的系统就绪门」（host 侧，经 SSH 判定当前运行的系统） | 35 |
+| `scripts/lib-device-lock.sh` | the SINGLE source of the tablet device lock. | 64 |
+| `scripts/lib-fastboot.sh` | fastboot / ssh 设备调用的安全封装（2026-11-09 工具挂死调查产物） | 33 |
 | `scripts/lib-hosttools.sh` | 主机侧外部工具（fastboot / adb）落点解析（2026-11-21） | 16 |
 | `scripts/lib-serial-source.sh` | 串口日志的唯一采集实现（被 suspend/n5b 等采集脚本 source）。 | 12 |
-| `scripts/lib-soft-bootloader.sh` | Linux → bootloader 软路径（唯一实现；2026-11-24 按 PITFALLS #712 重写） | 47 |
-| `scripts/lib-ssh.sh` | 设备 SSH 调用的单一实现（选项统一 + 一次往返批量取状态） | 35 |
-| `scripts/lib-wait.sh` | 「等设备到某个状态」的单一实现（check-first + 指数退避 + 换代判据） | 36 |
+| `scripts/lib-soft-bootloader.sh` | Linux → bootloader 软路径（唯一实现；2026-11-24 按 PITFALLS #712 重写） | 48 |
+| `scripts/lib-ssh.sh` | 设备 SSH 调用的单一实现（选项统一 + 一次往返批量取状态） | 38 |
+| `scripts/lib-wait.sh` | 「等设备到某个状态」的单一实现（check-first + 指数退避 + 换代判据） | 37 |
 
 ## 其它（39）
 
@@ -421,7 +421,7 @@
 | `scripts/elden-backlight-floor.sh` | 背光下限守护（防止「看起来像黑屏」） | 23 |
 | `scripts/elden-time-baseline.sh` | 时间基线自愈（D1-④ / q28-DOSSIER §t T1，2026-11-23） | 10 |
 | `scripts/bisect/eldtest.sh` | vk34→vk40 回归的「渐进触发」自动化测试（2026-10-03） | 15 |
-| `scripts/esp-put-loader.sh` | 把一份 Loader.efi（Mu LinuxLoader 变体）放到设备 ESP 的 /EFI/elden/， | 20 |
+| `scripts/esp-put-loader.sh` | 把一份 Loader.efi（Mu LinuxLoader 变体）放到设备 ESP 的 /EFI/elden/， | 21 |
 | `scripts/fix-ab-mark-successful.sh` | ⛔ RETIRED 2026-11-29（lane C 审计）：本脚本为 Alpine/OpenRC 根专用（/etc/init.d/qbootctl + | 46 |
 | `scripts/glycin-bwrap-shim.sh` | let glycin run its image loaders without the bwrap sandbox. | 7 |
 | `scripts/grub-arm64-standalone.sh` | 主机侧造 arm64-efi 的 standalone GRUB（G1-29「启动菜单」载荷） | 21 |
@@ -437,7 +437,7 @@
 | `scripts/openrc-enable.sh` | switch the TB322FC (elden) persistent root from the ad-hoc | 49 |
 | `scripts/partlun.py` | TB322FC 分区名 → UFS LUN 的**静态归属表** + 「同名歧义拒绝」。 | 15 |
 | `scripts/q28-reboot-until-good.sh` | Reboot the tablet until the panel actually inits (Q28 GOOD boot) — bounded. | 15 |
-| `scripts/q32-arm.sh` | RETIRED 2026-11-27：Q32 暖起 vs 冷起三臂实验单发执行器，实验已完成，配方在 reports/q32-warm-vs-cold-preresearch-20261023.md；可复核：reports/主机侧-B13-20261117.md | 26 |
+| `scripts/q32-arm.sh` | RETIRED 2026-11-27：Q32 暖起 vs 冷起三臂实验单发执行器，实验已完成，配方在 reports/q32-warm-vs-cold-preresearch-20261023.md；可复核：reports/主机侧-B13-20261117.md | 27 |
 | `scripts/qemu-ramoops-initrd-ab.sh` | RETIRED 2026-11-27：ramoops 盖 initrd 的 QEMU 单轮回归，根因与守卫已定案 reports/uefi-grub-initrd-rootcause-20261115.md；可复核：reports/pstore-ram-initrd-guard-20261116.md | 10 |
 | `scripts/real-vs-ladder.sh` | RETIRED 2026-11-27：VS_STOP 阶梯旧版执行器，已被现役 uefi-r21-sbstop-ladder.sh（宿主可读判据）取代；替代：scripts/uefi-r21-sbstop-ladder.sh；可复核：reports/script-cleanup-audit-20261112.md | 7 |
 | `scripts/recent-sessions.sh` | 开工前核实「最近 N 轮会话进度 vs 文档」的一步入口。 | 31 |
@@ -445,17 +445,10 @@
 | `scripts/sd-run-variant.sh` | RETIRED 2026-11-27：sleep-death 候选零写上机执行器，该轮变体实验已完成，配方在 reports/ sleepdeath 系列报告；可复核：reports/主机侧-B13-20261117.md | 17 |
 | `scripts/send-upstream-report.py` | RETIRED 2026-11-27：cambistmclkcc 上游报告+patch 的一次性发送件（已发出），存档在 mail.ustc 与 reports/；可复核：reports/audit-20261119/A3-scripts-audit.tsv | 6 |
 | `scripts/sess.sh` | 本项目（y700-elden）的会话检索入口。 | 30 |
-| `scripts/suspend-drain-rate.sh` | 量化「相机栈在位 + 真 suspend」的掉电率（%/h） | 16 |
+| `scripts/suspend-drain-rate.sh` | 量化「相机栈在位 + 真 suspend」的掉电率（%/h） | 19 |
 | `scripts/switch-kernel-abi.sh` | 在内核「ABI 变体」之间原子切换（内核镜像 + 模块树一起换） | 15 |
 | `scripts/sysroot-add-debs.sh` | 通用：把 trixie arm64 的 deb 解进 sysroot（供交叉编） | 10 |
 | `scripts/sysroot-add.sh` | 给交叉编 sysroot 加依赖：**零 root**、闭包自动解析、版本落 lock（T47 第 2/3 步，2026-11-28） | 30 |
 | `scripts/time-sync.sh` | wait for network, step the clock from NTP, then keep chronyd | 65 |
 | `scripts/uefi-oneshot.sh` | 真载荷单档一发：换新 UEFI 会话 → 载 preamble → 打一个 stage → 判读 | 21 |
 | `scripts/win-x86-run.sh` | 在设备 glibc-rootfs chroot 内运行 Win-x86（Box64+Wine）命令 | 19 |
-
-## 孤立件（引用数 = 0）
-
-没有脚本、也没有文档提到这些 basename。**不等于可删**：很多是人手跑的入口。处置建议 = 要么在 `TASKS/README.md` 或某报告里落一条指针（变活），要么标「一次性」并说明留档理由。
-
-- `scripts/atspi-probe.py` — read/act on the device's AT-SPI accessibility tree (runs ON the device).
-- `scripts/atspi-probe.sh` — host-side wrapper for scripts/atspi-probe.py (AT-SPI tree on the tablet).

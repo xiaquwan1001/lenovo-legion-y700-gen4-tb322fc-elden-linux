@@ -80,6 +80,13 @@ if [ "$MODE" = dry ]; then
 fi
 
 echo "== 0) 设备可达性 =="
+# 2026-11-30：可达性门改走 device-ctl wait-ssh（统一设备锁 + timeout -k + cmd.log；
+# reports/device-ctl-integration-20261130.md 候选 #4）。语义不变：不通 → exit 3（后面那条原样保留）。
+# 超时预算 = wait-ssh 20 s + 锁等待 LOCK_WAIT（默认 300 s，另一个 agent 持锁时等下而不是硬闯）。
+if ! timeout -k 5 330 "$ROOT/scripts/device-ctl" wait-ssh 20 >/dev/null 2>&1; then
+	echo "  设备不可达（$TAB）：device-ctl wait-ssh 20 未通" >&2
+	exit 3
+fi
 if ! out=$("${SSH[@]}" 'uname -r; . /etc/os-release; echo "$PRETTY_NAME"' 2>&1); then
 	echo "  设备不可达（$TAB）：$out" >&2
 	exit 3

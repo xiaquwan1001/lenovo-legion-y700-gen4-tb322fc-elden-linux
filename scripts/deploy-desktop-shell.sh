@@ -34,7 +34,8 @@
 # 回归门：scripts/doctor/22-desktop-chain.py（check-doctor §22）静态校验「包集/服务/坑号/手册步」
 #   四者不漂移——例如有人从 PKGS 里删掉 udev 或 phosh-osk-stub，§22 立刻 FAIL。
 #
-# 纪律：设备写入走 scripts/device-lock.sh 串行；apt 只装不升级；不动机器人内核/引导。
+# 纪律：设备访问走 scripts/lib-device-lock.sh（device_lock_acquire，见下方 MODE 解析后）；
+#       apt 只装不升级；不动机器人内核/引导。
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/.." && pwd)
@@ -56,9 +57,16 @@ case "${1:-}" in
 	*) echo "未知参数 ${1:-}" >&2; exit 2 ;;
 esac
 missing=0
-ok()  { printf '  ok    %s\n' "$*"; }
-no()  { printf '  MISS  %s\n' "$*"; missing=$((missing + 1)); }
-fix() { printf '  FIX   %s\n' "$*"; }
+WARN=0
+ok()   { printf '  ok    %s\n' "$*"; }
+no()   { printf '  MISS  %s\n' "$*"; missing=$((missing + 1)); }
+warn() { printf '  WARN  %s\n' "$*"; WARN=$((WARN + 1)); }
+fix()  { printf '  FIX   %s\n' "$*"; }
+
+# 设备锁（2026-11-30 修矛盾 2：下方纪律声称走 device-lock，实测 0 调用 ⇒ 两个 agent 同时跑
+# --check 会互撞）。lib 内部先查 DEVICE_LOCK_HELD ⇒ 已持锁的调用方不会被自锁。
+. "$ROOT/scripts/lib-device-lock.sh"
+device_lock_acquire
 
 [ -f "$SESS_USER" ] || { echo "缺 $SESS_USER" >&2; exit 2; }
 [ -f "$ENSURE_USER" ] || { echo "缺 $ENSURE_USER" >&2; exit 2; }
@@ -350,15 +358,30 @@ if [ "$MODE" = check ]; then
 		[ "$act" = active ] && ok "greetd active" || no "greetd=$act"
 		[ "${n:-0}" -ge 3 ] && ok "phoc/phosh/osk 三进程在（$n）" || no "会话进程数=$n（<3）"
 	}
+	# 2026-11-30：补截图判据（矛盾 1：本文件判据表/手册声称 --check 有 grim 字节门，实际没有）。
+	# 只 warn 不 no：grab 失败可能只是屏已熄，不代表桌面坏；--check 的红色判据集不变。
+	# 字节门只是「非黑底」的代理量（黑底转圈 ~33 KB 与正常 60–97 KB 有重叠区）⇒ 顶栏仍需人看。
+	if timeout -k 5 120 "$ROOT/scripts/device-ctl" grab /tmp/desk-check.png >/dev/null 2>&1; then
+		sz=$(wc -c </tmp/desk-check.png 2>/dev/null || echo 0)
+		[ "${sz:-0}" -gt 20000 ] && ok "截图 ${sz}B（/tmp/desk-check.png；字节门只是代理，顶栏仍需人看）" \
+			|| warn "截图过小（${sz}B）— 不代表桌面坏，但请人看"
+	else
+		warn "截图失败（grab 非 0）— 不代表桌面坏，但请人看"
+	fi
 else
 	"${SSH[@]}" 'systemctl reset-failed greetd 2>/dev/null; systemctl enable greetd >/dev/null 2>&1; systemctl restart greetd; sleep 20; systemctl is-active greetd'
 	act=$("${SSH[@]}" 'systemctl is-active greetd')
 	n=$("${SSH[@]}" 'ps -eo comm 2>/dev/null | grep -cE "^(phoc|phosh|phosh-osk-st(ub|evi))$"')
 	[ "$act" = active ] && ok "greetd active" || no "greetd=$act（journalctl -u greetd）"
 	[ "${n:-0}" -ge 3 ] && ok "会话进程在（$n）" || no "会话进程数=$n（<3）"
-	"${SSH[@]}" 'runuser -u xuqianhui1001 -- env XDG_RUNTIME_DIR=/run/user/1001 WAYLAND_DISPLAY=wayland-0 grim /tmp/desk-deploy.png' &&
-		sz=$("${SSH[@]}" 'stat -c %s /tmp/desk-deploy.png 2>/dev/null') &&
-		[ "${sz:-0}" -gt 20000 ] && ok "grim 截图 ${sz}B（/tmp/desk-deploy.png）" || no "grim 截图失败/过小（$sz）"
+	# 截图通道走 device-ctl grab（内部已含「grim 失败 → ydotool mousemove 唤醒 → 重抓」+ timeout -k
+	# + cmd.log）；判据仍是本地字节门 >20 KB，不变。字节门是代理量，非黑底转圈仍需人看。
+	if timeout -k 5 120 "$ROOT/scripts/device-ctl" grab /tmp/desk-deploy.png; then
+		sz=$(wc -c </tmp/desk-deploy.png 2>/dev/null || echo 0)
+		[ "${sz:-0}" -gt 20000 ] && ok "截图 ${sz}B（/tmp/desk-deploy.png）" || no "grim 截图失败/过小（${sz}）"
+	else
+		no "grim 截图失败"
+	fi
 fi
 
 echo "== 10) 音频（tplg + UCM2 + 路由；重建根必丢，2026-11-20 实测） =="
@@ -1226,5 +1249,6 @@ if [ -f "$VB_SRC" ] && [ -f "$VU_SRC" ]; then
 fi
 
 echo
+if [ "$WARN" -gt 0 ]; then echo "提醒: $WARN 条 WARN（不影响达标判定与退出码；多为需人看的代理判据）"; fi
 if [ "$missing" -eq 0 ]; then echo "结果: 达标（MISS=0）"; exit 0; fi
 echo "结果: 未达标（MISS=$missing）"; exit 1

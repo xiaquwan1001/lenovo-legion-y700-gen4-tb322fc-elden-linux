@@ -259,7 +259,9 @@ bash scripts/zero-to-desktop-check.sh          # 加 --dry-run 可先看它要�
 # 5) 有缺就收敛（先基线再桌面）
 bash scripts/mobian-daily-baseline.sh && bash scripts/deploy-desktop-shell.sh
 # 6) 截图目视（非黑底转圈 = 桌面壳活着）
-scp root@192.168.7.1:/tmp/desk-deploy.png /tmp/desk.png
+TS=$(date +%Y%m%d-%H%M%S); scripts/device-ctl grab "out/zero-to-desktop-$TS.png"
+#    ★grab 成功 ≠ 非黑底转圈：字节数只是代理量（黑底转圈 ~33 KB 与正常 60–97 KB 有重叠区），
+#      PNG 仍需人看（顶栏/内容是否出来）。
 ```
 
 ---

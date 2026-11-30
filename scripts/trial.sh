@@ -271,8 +271,12 @@ case "$cmd" in
 		# 等 SSH 回来（部署后）
 		# 2026-11-18 审计 R2 P2-9：旧版写死 30×5 s，忽略 --max-wait；冷起/RAM 变体常被判 NOROUTE。
 		# P2-10：NOROUTE 分支只写 README，不留槽属性/getvar 现场 ⇒ 判读缺一半。
-		_wait=${MAXWAIT:-300}; _it=$(( _wait / 5 )); [ "$_it" -lt 1 ] && _it=1
-		ok=0; for _ in $(seq 1 "$_it"); do [ "$(S 'echo up' 6)" = up ] && { ok=1; break; }; sleep 5; done
+		# 2026-11-30：等 SSH 回来改走 device-ctl wait-ssh（统一设备锁 + timeout -k + cmd.log；
+		# reports/device-ctl-integration-20261130.md 候选 #1）。本 run 已持锁并 export
+		# DEVICE_LOCK_HELD=1（:242）⇒ device-ctl 继承后不自锁。rc 语义不变：0=up，非 0=NOROUTE。
+		_wait=${MAXWAIT:-300}
+		ok=0
+		timeout -k 5 $(( _wait + 60 )) "$ROOT/scripts/device-ctl" wait-ssh "$_wait" && ok=1
 		if [ "$ok" != 1 ]; then
 			VERDICT="NOROUTE"; LOGDIR="$TDIR/$(date -u +%Y%m%dT%H%M%SZ)-$LABEL"; mkdir -p "$LOGDIR"
 			echo "[trial] 设备未起 SSH（预算 ${_wait}s，--max-wait 可调）" > "$LOGDIR/README.txt"

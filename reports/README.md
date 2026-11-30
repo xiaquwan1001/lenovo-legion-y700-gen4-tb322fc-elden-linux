@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：923
+- 报告总数：924
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -12,8 +12,8 @@
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `droidloom` | 35 | `droidloom-rotation-20261130.md` |
+| `upstream` | 34 | `upstream-context-mining-20261130.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
-| `upstream` | 33 | `upstream-context-mining-20261130.md` |
 | `mail` | 30 | `mail-inbox-20261121.md` |
 | `comm` | 28 | `comm-track-20261130-b.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
@@ -389,6 +389,43 @@
 - `droidloom-build-device-plan-20261030.md` — droidloom 真实构建 + 上机计划（2026-10-31）
 - `droidloom-feasibility-plan-20261030.md` — droidloom 可行性规划（2026-10-30）
 
+## `upstream`（34）
+
+- `upstream-context-mining-20261130.md` — 上游语境提取：guidog 的批评到底该怎么落实（T79，2026-11-30）
+- `upstream-issues-mining-20261130.md` — 上游 issue 面语境提取 + **官方 GenAI 政策**（T79 补齐，2026-11-30）
+- `upstream-open-issues-dedupe-20261130.md` — 提 MR 前先查的历史诉求台账（phosh / phoc / phosh-mobile-settings，2026-11-30）
+- `upstream-backlog-audit-20261129.md` — 驱动上游化备料总账审计（lane E，2026-11-29，只读 + 只起草）
+- `upstream-m-series-advance-20261129.md` — 上游 M 系列推进（lane B：只备料/现查/起草，**零投递**）—— 2026-11-29
+- `upstream-m-series-recon-20261129.md` — 上游化 M1–M12 台账对账（2026-11-29，只读 lane）
+- `upstream-patch-rebase-matrix-20261129.md` — 用户态补丁 × 上游 v0.59.0/0.7.5 rebase 实测矩阵 与「落后是否阻碍上游化」量化
+- `upstream-sync-droidloom-20261129.md` — droidloom 上游同步盘点 + limbus image 改动清单（2026-11-29，lane I）
+- `upstream-sync-phosh-20261129.md` — phosh 系上游同步盘点（phosh / phoc / stevia / gmobile）—— 只调研不升级
+- `upstream-userland-20261128.md` — 2026-11-28 用户态上游/外发台账（droidloom issue + gmobile MR + phoc #125 证据回帖）
+- `upstream-coresight-fixes-20261127.md` — reboot2 退役 + Coresight 两处上游缺陷（已投）+ vk196 持久化部署 — 2026-11-27
+- `upstream-sent-backfill-20261127.md` — 上游投递 SENT.md 按 MID 复核回填（2026-11-27T12:30Z）
+- `upstream-status-20261125.md` — 上游化当前一页（2026-11-25）
+- `upstream-ping-prep-20261124.md` — 两条「只欠一次礼貌 ping」的系列：现查事实 + 待发草稿（2026-11-24）
+- `upstream-recheck-20261124.md` — 上游状态现查 + sashiko 对 dwc3 v13 的三条 [Low] 判别（2026-11-24 无人值守轮）
+- `upstream-queue-prep-20261121.md` — 上游队列备料 / 现查 / 上机执行单（2026-11-21）
+- `upstream-recheck-20261120.md` — 上游系列现态复核（patchwork REST，2026-11-20）
+- `upstream-delta-20261118.md` — 上游变化侦察（窗口 2026-11-13 → 2026-11-17，写于 2026-11-17 UTC）
+- `upstream-replies-20261117.md` — 上游邮件 + 主线代码状态核查（2026-11-17）
+- `upstream-74-replay-20261113.md` — 上游 7.4 重放可行性实验 — 2026-11-13
+- `upstream-inreview-inventory-20261113.md` — 在审系列清单与分诊盲区（B17，2026-11-13）
+- `upstream-status-20261113.md` — 上游化当前一页（2026-11-13）
+- `upstream-watch-20261113.md` — 上游动向观察 2026-10-01 → 2026-11-13
+- `upstream-merge-candidates-20261112.md` — 上游可合并增量评估 — 2026-11-12（lane D）
+- `upstream-delta-20261107.md` — 上游回包增量复核 — 2026-11-07
+- `upstream-dedup-audit-20261027.md` — 全系列 linux-next 去重核对（2026-10-27 晚）
+- `upstream-mail-sm8750-refs-20261023.md` — 上游邮件核查 + 同 SoC 参考面（2026-10-23 晚）
+- `upstream-libcamera-20261017.md` — libcamera 上游提交记录（2026-10-17）
+- `upstream-q24-q28-standard-20261015.md` — Q24 / Q28 在上游化标准下的重新定义（2026-10-15）
+- `upstream-policy-20261013.md` — 上游化策略 — 三问审计与「mainline + 薄下游层」落地（2026-10-13）
+- `upstream-backport-lane-verdict-20261012.md` — 内核上游回移 lane 收尾 —— 裁决报告（elden/lane-upstream）
+- `upstream-hits-20261012.md` — 上游命中与回移审计（7.2.y 稳定 / 7.3 周期 / lore 在途）
+- `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
+- `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
+
 ## `q28`（33）
 
 - `q28-ab-rig-20261116.md` — Q28 A/B 台架（a 槽 UEFI/GRUB）：搭台过程与 2026-11-16 18:19 卡死事件排查
@@ -424,42 +461,6 @@
 - `q28-dossier-A-project-history.md` — Q28 内部史料档案（A 卷 · 项目史）
 - `q28-dossier-B-mail-external.md` — Q28 类现象 — 邮件与外部资料档（B 卷）
 - `q28-dossier-C-device-evidence.md` — Q28 dossier-C —— 设备实测证据（watchdog 日志 / journal 全 boot / dmesg / sysfs）
-
-## `upstream`（33）
-
-- `upstream-context-mining-20261130.md` — 上游语境提取：guidog 的批评到底该怎么落实（T79，2026-11-30）
-- `upstream-issues-mining-20261130.md` — 上游 issue 面语境提取 + **官方 GenAI 政策**（T79 补齐，2026-11-30）
-- `upstream-backlog-audit-20261129.md` — 驱动上游化备料总账审计（lane E，2026-11-29，只读 + 只起草）
-- `upstream-m-series-advance-20261129.md` — 上游 M 系列推进（lane B：只备料/现查/起草，**零投递**）—— 2026-11-29
-- `upstream-m-series-recon-20261129.md` — 上游化 M1–M12 台账对账（2026-11-29，只读 lane）
-- `upstream-patch-rebase-matrix-20261129.md` — 用户态补丁 × 上游 v0.59.0/0.7.5 rebase 实测矩阵 与「落后是否阻碍上游化」量化
-- `upstream-sync-droidloom-20261129.md` — droidloom 上游同步盘点 + limbus image 改动清单（2026-11-29，lane I）
-- `upstream-sync-phosh-20261129.md` — phosh 系上游同步盘点（phosh / phoc / stevia / gmobile）—— 只调研不升级
-- `upstream-userland-20261128.md` — 2026-11-28 用户态上游/外发台账（droidloom issue + gmobile MR + phoc #125 证据回帖）
-- `upstream-coresight-fixes-20261127.md` — reboot2 退役 + Coresight 两处上游缺陷（已投）+ vk196 持久化部署 — 2026-11-27
-- `upstream-sent-backfill-20261127.md` — 上游投递 SENT.md 按 MID 复核回填（2026-11-27T12:30Z）
-- `upstream-status-20261125.md` — 上游化当前一页（2026-11-25）
-- `upstream-ping-prep-20261124.md` — 两条「只欠一次礼貌 ping」的系列：现查事实 + 待发草稿（2026-11-24）
-- `upstream-recheck-20261124.md` — 上游状态现查 + sashiko 对 dwc3 v13 的三条 [Low] 判别（2026-11-24 无人值守轮）
-- `upstream-queue-prep-20261121.md` — 上游队列备料 / 现查 / 上机执行单（2026-11-21）
-- `upstream-recheck-20261120.md` — 上游系列现态复核（patchwork REST，2026-11-20）
-- `upstream-delta-20261118.md` — 上游变化侦察（窗口 2026-11-13 → 2026-11-17，写于 2026-11-17 UTC）
-- `upstream-replies-20261117.md` — 上游邮件 + 主线代码状态核查（2026-11-17）
-- `upstream-74-replay-20261113.md` — 上游 7.4 重放可行性实验 — 2026-11-13
-- `upstream-inreview-inventory-20261113.md` — 在审系列清单与分诊盲区（B17，2026-11-13）
-- `upstream-status-20261113.md` — 上游化当前一页（2026-11-13）
-- `upstream-watch-20261113.md` — 上游动向观察 2026-10-01 → 2026-11-13
-- `upstream-merge-candidates-20261112.md` — 上游可合并增量评估 — 2026-11-12（lane D）
-- `upstream-delta-20261107.md` — 上游回包增量复核 — 2026-11-07
-- `upstream-dedup-audit-20261027.md` — 全系列 linux-next 去重核对（2026-10-27 晚）
-- `upstream-mail-sm8750-refs-20261023.md` — 上游邮件核查 + 同 SoC 参考面（2026-10-23 晚）
-- `upstream-libcamera-20261017.md` — libcamera 上游提交记录（2026-10-17）
-- `upstream-q24-q28-standard-20261015.md` — Q24 / Q28 在上游化标准下的重新定义（2026-10-15）
-- `upstream-policy-20261013.md` — 上游化策略 — 三问审计与「mainline + 薄下游层」落地（2026-10-13）
-- `upstream-backport-lane-verdict-20261012.md` — 内核上游回移 lane 收尾 —— 裁决报告（elden/lane-upstream）
-- `upstream-hits-20261012.md` — 上游命中与回移审计（7.2.y 稳定 / 7.3 周期 / lore 在途）
-- `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
-- `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
 
 ## `mail`（30）
 

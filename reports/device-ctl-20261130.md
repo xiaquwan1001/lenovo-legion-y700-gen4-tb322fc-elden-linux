@@ -373,7 +373,13 @@ rc=1
 3. **`assert-color` 每断言一次整帧**（约 325 KB）：高帧率轮询不划算；要连拍做差分应走 `grab` + 本地 PIL，不要循环 `assert-color`。
 4. **`assert-window` 依赖 wlr-foreign-toplevel**：只看得见 phoc 管理的 toplevel，**看不见 layer-shell 上的 OSK/锁屏页**（#755 同源），也读不到容器内（droidloom cell）的窗口 —— 容器侧仍走 `adb shell uiautomator dump`。
 5. **`windows`/`assert-window` 的文本口径**：`app_id: 标题` 由设备侧 `wlrctl` 决定（本地化标题随语言变，如 `设置`）；ERE 里带中文时注意 ssh 传输是 UTF-8 原样（本轮实测命中）。
-6. **`unlock` 不处理「需要 PIN」的将来态**：本机 `passwd -S=NP`；若以后设了 PIN，`unlock` 只会发 Space 然后 15 s 后 rc=1（报「仍锁屏」），按 T79 裁决留人工，不尝试输 PIN。
+6. **缺 `python3-pil` 的分支只做了代码审阅**（宿主有 PIL ⇒ 触发不到）：`pixel_rgb` 里 `ImportError` 会 `sys.exit("… apt install python3-pil")`，`assert-color` 捕获后 rc=1 并原样打印。坐标越界分支已实测：
+   ```
+   $ DEVICE_CTL_PX_PNG=/tmp/fx.png bash scripts/device-ctl assert-color 5 5 1 2 3; echo rc=$?
+   device-ctl: 坐标 (5,5) 越界，本次帧 1x1
+   rc=1
+   ```
+7. **`unlock` 不处理「需要 PIN」的将来态**：本机 `passwd -S=NP`；若以后设了 PIN，`unlock` 只会发 Space 然后 15 s 后 rc=1（报「仍锁屏」），按 T79 裁决留人工，不尝试输 PIN。
 
 ### 8.7 本节复核命令清单
 
