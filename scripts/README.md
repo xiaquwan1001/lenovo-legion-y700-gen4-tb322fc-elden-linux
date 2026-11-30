@@ -1,4 +1,4 @@
-<!-- 结构指纹 fp=295fada71a784810（--check 只比这个；引用计数不进指纹、随生成刷新） -->
+<!-- 结构指纹 fp=c4a0ee94705684cf（--check 只比这个；引用计数不进指纹、随生成刷新） -->
 <!-- 本文件由 scripts/gen-scripts-index.py 生成；不要手改。
      重新生成：python3 scripts/gen-scripts-index.py
      过期检查：python3 scripts/gen-scripts-index.py --check   (rc=1 = 需要重新生成) -->
@@ -7,8 +7,8 @@
 
 `scripts/` 是「命名即接口」的命令层：**没有统一 dispatch**，每个任务一个脚本。本索引给地图，不是规范。设计与统计口径见 `reports/scripts-index-20261120.md`（arch-audit P1#3）。
 
-- 入口总数：**394**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
-- 分组：门禁 99 / 设备操作 114 / 造件 77 / 取证 54 / 一次性 3 / 公共库 8 / 其它 39
+- 入口总数：**395**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
+- 分组：门禁 99 / 设备操作 114 / 造件 77 / 取证 55 / 一次性 3 / 公共库 8 / 其它 39
 - 引用数为 0 的孤立件：**0**（判定口径见下）
 
 ## 判据（怎么读这张表）
@@ -84,7 +84,7 @@
 | `scripts/check-userland-mirror.sh` | 用户态镜像一致性门（arch-audit-20261127 A9/A10） | 21 |
 | `scripts/deploy-bt-suspend-guard.sh` | 把 BT suspend 保护钩子部署到设备并验证。 | 10 |
 | `scripts/deploy-haptic-sound.sh` | 部署/自检「aw86927 震动 + 按键音」两件本地补件。 | 10 |
-| `scripts/device-ctl` | 平板（TB322FC/elden）宿主机侧统一控制 CLI | 222 |
+| `scripts/device-ctl` | 平板（TB322FC/elden）宿主机侧统一控制 CLI | 224 |
 | `scripts/device-ctl-selftest.sh` | device-ctl 的离线自检入口（不碰设备；check-doctor / 提交前跑） | 8 |
 | `scripts/driver-snapshot-diff.sh` | 比对两次 driver-snapshot.sh 的输出，按「变了什么」排序输出。 | 10 |
 | `scripts/dump-verdict.py` | 「这次 dump 失败了吗？还是分区真的不存在？」的唯一判据。 | 16 |
@@ -120,7 +120,7 @@
 | `scripts/trial.sh` | 统一的「一次设备实验」闸门与记录（无 record 不得写 verdict）。 | 136 |
 | `scripts/uefi-boot-trial.sh` | 一次「UEFI 异类载荷 fastboot boot」上机实验的全过程取证（G1-29 线） | 31 |
 | `scripts/uefi-fv-strings.py` | 在 UEFI FD 的**内层（LZMA 压缩的）FVMAIN** 里搜 ASCII 字串。 | 20 |
-| `scripts/upstream-context-mining.py` | 从 GitLab 的 merged / closed MR + 评审 note 里做「语境提取」。 | 23 |
+| `scripts/upstream-context-mining.py` | 从 GitLab 的 merged / closed MR + 评审 note 里做「语境提取」。 | 25 |
 | `scripts/verify-tree-integrity.py` | 校验某个 git 工作树/仓库里所有 tracked 文件的内容完整性。 | 18 |
 | `scripts/vk-identity.py` | 构建号(vkN/语义名) ↔ 内核二进制 ↔ 内核源提交 的对齐表生成器。 | 122 |
 | `scripts/wake-screen.sh` | 让 SSH 会话可以直接把平板屏幕从「合成器熄屏」状态叫回来。 | 40 |
@@ -329,7 +329,7 @@
 | `scripts/uefi-r21-p7-ladder.sh` | UEFI R21「p7 / preamble7」一族镜像的**唯一重建入口**（G1-29 线，纯主机侧） | 153 |
 | `scripts/uefi-repack-v2aligned.py` | 把 UEFI payload（BootShim + FD）打成一个 **ABL 会真跳进去** 的 boot.img。 | 24 |
 
-## 取证（54）
+## 取证（55）
 
 | 入口 | 用途 | 引用 |
 |---|---|---|
@@ -353,6 +353,7 @@
 | `scripts/fb-survey.py` | 事后从 DRAM 读回 splash_region，还原 shim 的「整屏纯色」执行轨迹。 | 6 |
 | `scripts/g7-mux-probe.sh` | 读「USB HS 数据 mux 的选择线（TLMM GPIO29）」，给 G7 的「换口 → mux 切换」判据用 | 5 |
 | `scripts/grubfat-inspect.sh` | 引导链取证（四代 TB322FC / 三代 TB321FU 通用，可参考 BOOTCHAIN-2026-10-05） | 13 |
+| `scripts/gtk4-row-probe.sh` | 机器判据：用「真指针点击」或「键盘导航 + Enter」激活 gnome-control-center | 3 |
 | `scripts/gui-freeze-watch.sh` | 抓 PITFALLS #106「进 GUI 后整机卡死」的现行。 | 11 |
 | `scripts/gui-stress.sh` | 给 PITFALLS #106「进桌面后整机卡死」造**真实** GUI/GPU 负载。 | 8 |
 | `scripts/iterate.sh` | 统一迭代入口（日常用它；已于 2026-11 取代并删除根目录 build.sh/pack.sh/cycle.sh）。 | 71 |

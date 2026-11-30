@@ -1,0 +1,423 @@
+#!/bin/bash
+# gtk4-row-probe.sh — 机器判据：用「真指针点击」或「键盘导航 + Enter」激活 gnome-control-center
+# 侧栏 GtkListBox 行，并按像素判定右侧页面是否真的切换了。
+#
+# 背景（PITFALLS #799）：`uinput-touch`（触摸）能点按钮却激活不了列表行；本机再实测两条：
+#   * `ydotool click 0x00` **不发任何按键事件**（libinput debug-events 无 POINTER_BUTTON，rc 仍 0）；
+#   * `ydotool mousemove --absolute -x/-y` 等价于**相对移动**（虚拟 uinput 设备 EV=7，无 EV_ABS）。
+# ⇒ 只有 ①自建 uinput 指针的 BTN_LEFT 点击、②`wtype` 键盘 + Enter 两条路能真正激活行
+# （各 5/5 实测）。证据与命令见 reports/gtk4-row-activation-automation-20261130.md。
+#
+# 用法
+#   scripts/gtk4-row-probe.sh --row 声音                   # 指针路线（默认）
+#   scripts/gtk4-row-probe.sh --row 声音 --route keyboard   # 键盘路线：↓ 到该行 + Enter
+#   scripts/gtk4-row-probe.sh --row-y 771                   # 直接给 grim 像素行（指针路线兜底）
+#   scripts/gtk4-row-probe.sh --list-rows                   # 只打印行名顺序（离线，不连设备）
+#
+# 输出：stdout = `KEY=VALUE` 行（page_switch=ok|fail / page_mae=… / bands=… / shots=…）；
+#       退出码 0 = 切页成功，1 = 失败，2 = 用法错，3 = 前置条件不满足或无法判定。
+#
+# 前置条件（脚本自检，不满足即 rc=3，不盲点）：
+#   * 设备上有 gnome-control-center 的 toplevel（`wlrctl toplevel list` 含 org.gnome.Settings）；
+#   * 合成器能出帧且**屏幕未 dim**（侧栏行底色 46,46,50 / 选中 67,67,71；dim 时 40/62，
+#     §wake 先注入输入叫醒再复核）。
+#
+# 副作用：会真的切 cc 的设置页（不改任何设置值）；在设备 /tmp 现编一个 uinput 指针小工具
+# （源码内嵌，用后即弃）；不动 gsettings / 服务 / 包。
+#
+# 行序口径：cc 48.4 + zh_CN 主视图侧栏从上到下的 ROWS（不含分隔线）。行**中心不做静态表**——
+# 脚本先点一行拿到列表键盘焦点、用 Up×30 把侧栏滚到顶，再把指针 20 px 一档扫过侧栏，
+# 按 hover 带切出「第 i 行」的真实 y；侧栏增删行（实测曾多出 Wi-Fi 行）因此不会打偏。
+set -uo pipefail
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+cd "$ROOT" || exit 2
+# shellcheck source=/dev/null
+. "$ROOT/scripts/lib-ssh.sh"
+
+TAB=${TAB:-root@192.168.7.1}
+DEV_TIMEOUT=${DEV_TIMEOUT:-400}
+LOCK_WAIT=${LOCK_WAIT:-900}
+OUT_ROOT=${OUT_ROOT:-$ROOT/out/gtk4-row-probe}
+DEV_UID=${DEV_UID:-1001}
+MAE_THRESHOLD=${MAE_THRESHOLD:-0.003}
+
+ROUTE=pointer
+ROW_NAME=""
+ROW_Y=""
+REPEAT=1
+LIST_ROWS=0
+OUTDIR=""
+
+# 行名顺序 = cc 48.4 + zh_CN 侧栏从上到下（键盘路线按这个顺序数 ↓ 次数）
+ROWS="Wi-Fi 网络 蓝牙 显示器 声音 电源 多任务 外观 应用 通知 搜索 在线账号 共享 健康 鼠标和触摸板 键盘 色彩管理 打印机 无障碍 隐私与安全 系统"
+
+usage() { sed -n '2,32p' "$0" | sed 's/^# \{0,1\}//'; }
+
+while [ $# -gt 0 ]; do
+	case "$1" in
+	--row) ROW_NAME=${2:?--row needs a value}; shift ;;
+	--row-y) ROW_Y=${2:?--row-y needs a value}; shift ;;
+	--route) ROUTE=${2:?--route needs a value}; shift ;;
+	--repeat) REPEAT=${2:?--repeat needs a value}; shift ;;
+	--list-rows) LIST_ROWS=1 ;;
+	--out) OUTDIR=${2:?--out needs a value}; shift ;;
+	-h | --help) usage; exit 0 ;;
+	*) echo "gtk4-row-probe: 未知参数 $1" >&2; exit 2 ;;
+	esac
+	shift
+done
+
+if [ "$LIST_ROWS" = 1 ]; then
+	i=0
+	for n in $ROWS; do
+		printf '%s\tindex=%s\n' "$n" "$i"
+		i=$((i + 1))
+	done
+	exit 0
+fi
+
+case "$ROUTE" in pointer | keyboard) ;; *) echo "gtk4-row-probe: --route 只支持 pointer|keyboard" >&2; exit 2 ;; esac
+case "$REPEAT" in '' | *[!0-9]*) echo "gtk4-row-probe: --repeat 必须是正整数" >&2; exit 2 ;; esac
+
+ROW_INDEX=""
+if [ -n "$ROW_NAME" ]; then
+	i=0
+	for n in $ROWS; do
+		if [ "$n" = "$ROW_NAME" ]; then
+			ROW_INDEX=$i
+			break
+		fi
+		i=$((i + 1))
+	done
+	if [ -z "$ROW_INDEX" ]; then
+		echo "gtk4-row-probe: 行名 '$ROW_NAME' 不在表里（现表：$ROWS）" >&2
+		exit 2
+	fi
+fi
+if [ -z "$ROW_INDEX" ] && [ "$ROUTE" = keyboard ]; then
+	echo "gtk4-row-probe: 键盘路线必须给 --row NAME（要知道 ↓ 几次）" >&2
+	exit 2
+fi
+if [ -z "$ROW_INDEX" ] && [ -z "$ROW_Y" ]; then
+	echo "gtk4-row-probe: 需要 --row NAME 或 --row-y PX" >&2
+	exit 2
+fi
+if [ -n "$ROW_Y" ]; then
+	case "$ROW_Y" in *[!0-9]*) echo "gtk4-row-probe: --row-y 必须是整数像素" >&2; exit 2 ;; esac
+fi
+ROW_INDEX=${ROW_INDEX:-0}
+# 2026-11-30 父代理复核修正①：判据区域原来只有标题带 x=1000..3000,y=200..400（grim px），
+# 实测该带**不含页面标题**（标题在 y≈152..197），导致「真的切页了」被判 FAIL（假阴性：
+# 显示器→蓝牙、→声音 两次真切换都报 fail）。改为整个内容区，可用 CROP 覆盖。
+CROP=${CROP:-1550,120,3000,1850}
+# 修正②：若目标页**本来就是当前页**，切页前后像素相同 ⇒ 假 FAIL。所以先点一个与目标不同的行
+# 做「预热」，保证 t*-focus 与目标页不同；PRIME_INDEX 置空即关闭预热（调试用）。
+if [ -z "${PRIME_INDEX+x}" ]; then
+	case "$ROW_INDEX" in
+		''|*[!0-9]*) PRIME_INDEX="" ;;
+		0) PRIME_INDEX=1 ;;
+		*) PRIME_INDEX=0 ;;
+	esac
+fi
+ROW_Y=${ROW_Y:--}
+
+OUTDIR=${OUTDIR:-$OUT_ROOT/$(date +%Y%m%d-%H%M%S)}
+mkdir -p "$OUTDIR" || exit 2
+
+# --------------------------------------------------------------------------- device payload
+DEV_SH=/tmp/gtk4-row-probe-dev.sh
+DEV_C=/tmp/gtk4-row-uiclick.c
+DEV_BIN=/tmp/gtk4-row-uiclick
+
+cat >"$OUTDIR/uiclick.c" <<'EOC'
+/* gtk4-row-uiclick: 最小 uinput 指针，只发一次 BTN_LEFT press/release。
+ * 为什么不用 ydotool click：本机 ydotool 1.0.4 的 click 不发任何 POINTER_BUTTON 事件
+ * （libinput debug-events 实测），rc 仍是 0 ⇒ 静默假阴性。 */
+#include <linux/uinput.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <string.h>
+#include <stdio.h>
+#include <sys/ioctl.h>
+static void emit(int fd, int type, int code, int val) {
+	struct input_event ev; memset(&ev, 0, sizeof ev);
+	ev.type = type; ev.code = code; ev.value = val;
+	if (write(fd, &ev, sizeof ev) < 0) perror("write");
+}
+int main(void) {
+	int fd = open("/dev/uinput", O_WRONLY | O_NONBLOCK);
+	if (fd < 0) { perror("open /dev/uinput"); return 1; }
+	ioctl(fd, UI_SET_EVBIT, EV_KEY); ioctl(fd, UI_SET_KEYBIT, BTN_LEFT);
+	ioctl(fd, UI_SET_EVBIT, EV_REL); ioctl(fd, UI_SET_RELBIT, REL_X); ioctl(fd, UI_SET_RELBIT, REL_Y);
+	struct uinput_setup us; memset(&us, 0, sizeof us);
+	us.id.bustype = BUS_USB; us.id.vendor = 0x1234; us.id.product = 0x5678;
+	snprintf(us.name, sizeof us.name, "elden-virtual-pointer");
+	ioctl(fd, UI_DEV_SETUP, &us);
+	if (ioctl(fd, UI_DEV_CREATE) < 0) { perror("UI_DEV_CREATE"); return 1; }
+	usleep(600000);                 /* 给 libinput/phoc 认设备的时间（同 uinput-touch 做法） */
+	emit(fd, EV_KEY, BTN_LEFT, 1); emit(fd, EV_SYN, SYN_REPORT, 0);
+	usleep(80000);
+	emit(fd, EV_KEY, BTN_LEFT, 0); emit(fd, EV_SYN, SYN_REPORT, 0);
+	usleep(200000);
+	ioctl(fd, UI_DEV_DESTROY); close(fd);
+	return 0;
+}
+EOC
+
+cat >"$OUTDIR/dev.sh" <<'EOS'
+#!/bin/sh
+# 设备侧：gtk4-row-probe-dev.sh ROUTE ROW_INDEX ROW_Y TAG PREFIX
+# 打印 KEY=VALUE；0=执行完（切页与否由宿主按像素判）1=定位失败 3=前置条件不满足
+set -u
+ROUTE=$1; IDX=$2; TY=$3; TAG=$4; PRE=$5
+AU="setpriv --reuid=@UID@ --regid=@UID@ --init-groups env HOME=/run/user/@UID@ \
+XDG_RUNTIME_DIR=/run/user/@UID@ WAYLAND_DISPLAY=wayland-0 \
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/@UID@/bus \
+YDOTOOL_SOCKET=/run/user/@UID@/.ydotool_socket"
+BIN=@BIN@
+shot() { _t=0; while [ $_t -lt 10 ]; do if $AU grim "$1" 2>/dev/null && [ -s "$1" ]; then return 0; fi; $AU ydotool mousemove -- 6 6 2>/dev/null; _t=$((_t+1)); sleep 1; done; return 1; }
+keyonce() { timeout 6 $AU wtype -k "$1" 2>/dev/null; }
+col() { convert "$1" -format "%[pixel:p{600,$2}]" info: ; }
+# idle dim 的来源：ydotool 的相对移动不重置 phosh idle，而 wtype/uinput 点击会。
+# 长扫描期间每帧前发一次 shift 按放（无 UI 副作用）保屏不 dim。
+keep_awake() { timeout 6 $AU wtype -M shift -m shift 2>/dev/null; }
+# 未 dim 时侧栏行底色：普通 46,46,50；选中 67,67,71；hover 61,61,64；选中+hover 73,73,77
+ishover() { case "$1" in *"(61,61,64"*|*"(73,73,77"*) return 0 ;; esac; return 1; }
+isbright() { case "$1" in *"(46,46,50"*|*"(67,67,71"*|*"(61,61,64"*|*"(73,73,77"*) return 0 ;; esac; return 1; }
+
+$AU wlrctl toplevel list 2>/dev/null | grep -q "org.gnome.Settings" || { echo "preflight=fail:no_cc_window"; exit 3; }
+
+# --- wake：屏幕 dim（行底色 40/62）时先注入输入叫醒，再复核两处行底色
+w=0
+while [ $w -lt 6 ]; do
+	$AU ydotool mousemove -- 6 6 2>/dev/null; sleep 1.0
+	shot /tmp/gtk4-row-wake.png || { echo "preflight=fail:no_frame"; exit 3; }
+	c1=$(col /tmp/gtk4-row-wake.png 630); c2=$(col /tmp/gtk4-row-wake.png 1503)
+	if isbright "$c1" && isbright "$c2"; then break; fi
+	w=$((w+1))
+done
+[ $w -ge 6 ] && { echo "preflight=fail:screen_dim"; exit 3; }
+
+home_ptr() {
+	$AU ydotool mousemove -- -8000 -8000 2>/dev/null; sleep 0.45
+	$AU ydotool mousemove -- 20 0 2>/dev/null; sleep 0.25
+}
+
+# 侧栏行检测：不假设指针位置，改在**固定竖直采样栅格**上找 hover。
+# 理由（实测）：ydotool 相对移动的放大倍数不是常数（单次 510 px 与 26×20 px 落点不同），
+# 所以「扫到某 y 就采样该 y」会漏；采栅格只关心「哪一行被 hover 到」。
+GRID="120 250 380 510 640 770 900 1030 1160 1290 1420 1550 1680 1810"
+grid_hover_y() { # $1=frame -> 打印被 hover 的栅格点 y（可能空）
+	for y in $GRID; do
+		ishover "$(col "$1" "$y")" && { echo "$y"; return 0; }
+	done
+	return 1
+}
+
+# scan_rows：从 (0,0) 起每档 +40 rel 往下扫 34 档，记录每次「栅格命中」的 y 与步号 k；
+# 按 y 去重（同簇 ±80 px 视为同一行）得到 ROW_CENTERS（升序）与 ROW_K（对应步号）。
+scan_rows() {
+	home_ptr
+	ROW_CENTERS=""; ROW_K=""; k=0
+	while [ $k -lt 34 ]; do
+		keep_awake
+		shot /tmp/gtk4-row-sv.png || return 1
+		hy=$(grid_hover_y /tmp/gtk4-row-sv.png)
+		if [ -n "$hy" ]; then
+			dup=0
+			for c in $ROW_CENTERS; do
+				d=$((c > hy ? c - hy : hy - c))
+				[ "$d" -lt 80 ] && dup=1
+			done
+			if [ "$dup" = 0 ]; then
+				ROW_CENTERS="$ROW_CENTERS $hy"
+				ROW_K="$ROW_K $k"
+			fi
+		fi
+		$AU ydotool mousemove -- 0 40 2>/dev/null; sleep 0.18
+		k=$((k+1))
+	done
+	ROW_CENTERS=$(echo "$ROW_CENTERS" | tr ' ' '\n' | sort -n | tr '\n' ' ')
+	echo "row_centers=$ROW_CENTERS"
+	return 0
+}
+
+# nth_row Y K：第 N 行的中心 y / 步号 k（N 从 0 起）
+nth_row() { # $1=N $2=centers $3=ks -> 设 TY_ROW / TK_ROW
+	i=0
+	for c in $2; do
+		if [ "$i" = "$1" ]; then
+			TY_ROW=$c
+			j=0
+			for kk in $3; do
+				[ "$j" = "$i" ] && { TK_ROW=$kk; break; }
+				j=$((j+1))
+			done
+			return 0
+		fi
+		i=$((i+1))
+	done
+	return 1
+}
+
+# goto_row K：home 后走 K 档 +40（与扫描同一路径），再用栅格复核；偏差就 ±40 修正 ≤3 次
+goto_row() {
+	home_ptr
+	j=0
+	while [ $j -lt "$1" ]; do
+		$AU ydotool mousemove -- 0 40 2>/dev/null; sleep 0.18; j=$((j+1))
+	done
+}
+
+# --- 目标动作。注意：**点击之后再挪指针在本机不可靠**（点击工具销毁 uinput 设备后实测指针不动），
+#     所以指针路线必须「先扫行、再定位、最后才点」；键盘路线把唯一的点击放在最前只为拿列表焦点。
+case "$ROUTE" in
+keyboard)
+	scan_rows || { echo "focus=fail:scan"; exit 3; }
+	nth_row 0 "$ROW_CENTERS" "$ROW_K" || { echo "focus=fail:no_row"; exit 3; }
+	goto_row "$TK_ROW"
+	keep_awake
+	shot /tmp/gtk4-row-sv.png || exit 3
+	[ -n "$(grid_hover_y /tmp/gtk4-row-sv.png)" ] || { echo "focus=fail:no_hover"; exit 3; }
+	echo "focus_row_y=$TY_ROW focus_k=$TK_ROW"
+	$AU $BIN >/dev/null 2>&1
+	sleep 1.2
+	i=0; while [ $i -lt 30 ]; do keyonce Up; i=$((i+1)); done
+	sleep 0.8
+	i=0; while [ $i -lt "$IDX" ]; do keyonce Down; i=$((i+1)); done
+	sleep 0.6
+	keep_awake
+	shot "$PRE-focus.png" || exit 1
+	echo "keyboard_index=$IDX servo_steps=0"
+	keyonce Return
+	;;
+pointer)
+	if [ "$TY" != "-" ]; then
+		TY_ROW=$TY
+	else
+		scan_rows || { echo "target=fail:scan"; exit 1; }
+		nth_row "$IDX" "$ROW_CENTERS" "$ROW_K" || { echo "target=fail:row_index_out_of_range:idx=$IDX rows=[$ROW_CENTERS]"; exit 1; }
+		goto_row "$TK_ROW"
+	fi
+	# 闭环修正：重放同一路径的落点会因加速倍数抖动偏一行，按「栅格上被 hover 的 y」逐步纠偏。
+	# 用固定 ±40 rel 的小步走（不用比例推算）：本机相对位移的放大倍数按 0.67~2.0 之间变。
+	corr=0; hy=""
+	while [ $corr -lt 40 ]; do
+		keep_awake
+		shot /tmp/gtk4-row-sv.png || exit 1
+		hy=$(grid_hover_y /tmp/gtk4-row-sv.png)
+		if [ -z "$hy" ]; then
+			$AU ydotool mousemove -- 0 40 2>/dev/null; sleep 0.2; corr=$((corr+1)); continue
+		fi
+		err=$((TY_ROW - hy)); [ "$err" -lt 0 ] && err=$((-err))
+		[ "$err" -le 80 ] && break
+		if [ "$TY_ROW" -gt "$hy" ]; then
+			$AU ydotool mousemove -- 0 40 2>/dev/null
+		else
+			$AU ydotool mousemove -- 0 -40 2>/dev/null
+		fi
+		sleep 0.2; corr=$((corr+1))
+	done
+	echo "servo_steps=${TK_ROW:-manual} target_y=$TY_ROW hovered_y=${hy:-none} corrections=$corr"
+	[ -n "$hy" ] || { echo "target=fail:no_hover"; exit 1; }
+	err=$((TY_ROW - hy)); [ "$err" -lt 0 ] && err=$((-err))
+	[ "$err" -le 80 ] || { echo "target=fail:wrong_row:want=$TY_ROW got=$hy"; exit 1; }
+	cp -f /tmp/gtk4-row-sv.png "$PRE-focus.png"
+	$AU $BIN >/dev/null 2>&1
+	;;
+esac
+sleep 2.0
+shot "$PRE-after.png" || exit 1
+[ "$TY" != "-" ] && echo "row_color_after=$(col "$PRE-after.png" "$TY")"
+exit 0
+EOS
+
+sed -i "s|@UID@|$DEV_UID|g; s|@BIN@|$DEV_BIN|g" "$OUTDIR/dev.sh"
+
+export TAB OUTDIR DEV_SH DEV_C DEV_BIN ROUTE ROW_INDEX ROW_Y REPEAT SSH_OPTS LOCK_WAIT DEV_TIMEOUT PRIME_INDEX CROP
+
+INNER=$(cat <<'EI'
+set -u
+{
+	printf 'route=%s row_index=%s row_y=%s\n' "$ROUTE" "$ROW_INDEX" "$ROW_Y"
+	timeout -k 5 30 ssh $SSH_OPTS -n "$TAB" 'rm -f /tmp/gtk4-row-t*-focus.png /tmp/gtk4-row-t*-after.png' || exit 7
+	scp -q -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+		-o ConnectTimeout=8 "$OUTDIR/uiclick.c" "$TAB:$DEV_C" || exit 5
+	scp -q -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+		-o ConnectTimeout=8 "$OUTDIR/dev.sh" "$TAB:$DEV_SH" || exit 5
+	timeout -k 5 90 ssh $SSH_OPTS -n "$TAB" "gcc -O2 -o $DEV_BIN $DEV_C" || exit 6
+	# 预热：先切到另一个行，保证基线页 ≠ 目标页（父代理修正②）
+	if [ -n "${PRIME_INDEX:-}" ]; then
+		timeout -k 5 "$DEV_TIMEOUT" ssh $SSH_OPTS -n "$TAB" \
+			"sh $DEV_SH $ROUTE $PRIME_INDEX - prime /tmp/gtk4-row-prime" >/dev/null 2>&1 || true
+		printf 'prime_index=%s\n' "$PRIME_INDEX"
+	fi
+	rc_all=0
+	i=1
+	while [ "$i" -le "$REPEAT" ]; do
+		timeout -k 5 "$DEV_TIMEOUT" ssh $SSH_OPTS -n "$TAB" \
+			"sh $DEV_SH $ROUTE $ROW_INDEX $ROW_Y t$i /tmp/gtk4-row-t$i"
+		rc=$?
+		printf 'run=%s dev_rc=%s\n' "$i" "$rc"
+		for f in focus after; do
+			timeout -k 5 90 scp -q $SSH_OPTS "$TAB:/tmp/gtk4-row-t$i-$f.png" "$OUTDIR/t$i-$f.png" 2>/dev/null || true
+		done
+		[ "$rc" = 0 ] || rc_all=$rc
+		i=$((i + 1))
+	done
+	exit "$rc_all"
+} > "$OUTDIR/device.log" 2>>"$OUTDIR/device.err"
+EI
+)
+
+timeout -k 5 "$LOCK_WAIT" bash scripts/device-lock.sh bash -c "$INNER" >"$OUTDIR/lock.log" 2>&1
+lock_rc=$?
+dev_rc=$(grep -o 'dev_rc=[0-9]*' "$OUTDIR/device.log" 2>/dev/null | tail -1 | cut -d= -f2)
+dev_rc=${dev_rc:-$lock_rc}
+
+# 判据：内容区（CROP，默认 grim px x=1550..3000, y=120..1850）平均绝对差 > MAE_THRESHOLD（归一化 0..1）。
+#   2026-11-30 修正：原标题带 y=200..400 不含标题 ⇒ 真切换被判 fail（假阴性）；见文件头用法。
+#   标定：同页 = 0.000（逐字节相同）；不同页 = 0.016（健康↔键盘）~0.113（色彩管理↔打印机）。
+mae_of() {
+	python3 - "$1" "$2" <<'PY'
+import os
+import sys
+from PIL import Image, ImageChops
+box = tuple(int(x) for x in os.environ.get("CROP", "1550,120,3000,1850").split(","))
+a = Image.open(sys.argv[1]).convert("RGB").crop(box)
+b = Image.open(sys.argv[2]).convert("RGB").crop(box)
+h = ImageChops.difference(a, b).convert("L").histogram()
+print("%.5f" % (sum(i * n for i, n in enumerate(h)) / sum(h) / 255.0))
+PY
+}
+
+verdict=ok
+i=1
+while [ "$i" -le "$REPEAT" ]; do
+	a=$OUTDIR/t$i-focus.png
+	b=$OUTDIR/t$i-after.png
+	if [ -s "$a" ] && [ -s "$b" ]; then
+		if m=$(mae_of "$a" "$b" 2>/dev/null) && [ -n "$m" ]; then
+			printf 't%s page_mae=%s\n' "$i" "$m"
+			awk -v m="$m" -v t="$MAE_THRESHOLD" 'BEGIN { exit !(m > t) }' || verdict=fail
+		else
+			echo "gtk4-row-probe: 宿主算不出像素差（缺 python3-pil）" >&2
+			verdict=unknown
+			break
+		fi
+	else
+		printf 't%s page_mae=missing（截图没取回，看 device.err）\n' "$i"
+		verdict=fail
+	fi
+	i=$((i + 1))
+done
+
+grep -vE '^shot_fail|^key_fail' "$OUTDIR/device.log" 2>/dev/null | sed 's/^/dev: /'
+printf 'route=%s row=%s repeat=%s page_switch=%s\n' "$ROUTE" "${ROW_NAME:-y=$ROW_Y}" "$REPEAT" "$verdict"
+printf 'shots=%s\n' "$OUTDIR"
+echo "[gtk4-row-probe] out=$OUTDIR dev_rc=$dev_rc verdict=$verdict" >&2
+case "$verdict" in
+ok) exit 0 ;;
+unknown) exit 3 ;;
+*) exit 1 ;;
+esac
