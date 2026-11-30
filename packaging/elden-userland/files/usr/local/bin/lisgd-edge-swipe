@@ -122,6 +122,22 @@ gesture_specs() {
 	esac
 }
 
+# emit_gargs <transform> — 把手势表拼成 lisgd 的 -g 参数串（**唯一**拼装点）。
+# ⚠️ 字段序按 lisgd 源码 `-g nfingers,swipe,edge,distance,actmode,command`：
+#    第 2 段是**方向档**（DU/UD/LR/…），第 3 段才是**边**（L/R/T/B/*）。
+#    2026-11-30 事故：这里曾写成 `,$_e,$_d,`（边在前），lisgd 把 "L"/"R" 当方向档解析 ⇒
+#    第 2 段不匹配任何方向、第 3 段退化成 EdgeAny ⇒ 侧滑静默失效（verbose 里 `Cfg(s=<garbage>)`）。
+emit_gargs() {
+	tr=$1
+	gargs=""
+	while read -r _e _d _c; do
+		gargs="$gargs -g 1,$_d,$_e,*,R,$_c"
+	done <<EOF
+$(gesture_specs "$tr")
+EOF
+	printf '%s\n' "$gargs"
+}
+
 # ══════════════════════════════════════════════════════════════════════════════
 # 2. --selftest：纯函数 + 坐标仿真，不碰设备、不启 lisgd（本任务的机器判据）
 # ══════════════════════════════════════════════════════════════════════════════
@@ -246,7 +262,38 @@ selftest() {
 		}' || _st_fail=$((_st_fail + 1))
 	done
 
-	# --- 4) 回归：档位数量与默认手感参数 ---
+	# --- 4) 回归：-g 字段序（lisgd = nfingers,swipe,edge,distance,actmode,cmd） ---
+	echo
+	echo "== 回归（-g 字段序：第 2 段必须是方向档、第 3 段必须是边） =="
+	# 2026-11-30 事故回归：曾把边写在方向档位置 ⇒ lisgd 静默不匹配（真机侧滑失效）。
+	for _tr in normal 90 180 270; do
+		_n=$(emit_gargs "$_tr" | awk '{ for (i = 1; i <= NF; i++) if ($i ~ /^1,/) c++ } END { print c + 0 }')
+		if [ "$_n" -eq 0 ]; then
+			echo "  [FAIL] transform=$_tr：emit_gargs 没产出任何 -g 组（拼装点坏了）"
+			_st_fail=$((_st_fail + 1))
+		fi
+		_bad=$(emit_gargs "$_tr" | awk '
+			BEGIN {
+				split("DU UD LR RL DLUR DRUL URDL ULDR", s, " "); for (i in s) dir[s[i]] = 1
+				split("L R T B *", e, " "); for (i in e) edge[e[i]] = 1
+			}
+			{
+				for (i = 1; i <= NF; i++) {
+					if ($i !~ /^1,/) continue
+					split($i, a, ",")
+					if (!(a[2] in dir)) { print "dir=" a[2]; exit }
+					if (!(a[3] in edge)) { print "edge=" a[3]; exit }
+				}
+			}')
+		if [ -z "$_bad" ] && [ "$_n" -gt 0 ]; then
+			echo "  [ok]   transform=$_tr：$_n 组 -g，第 2 段是方向档、第 3 段是边"
+		else
+			echo "  [FAIL] transform=$_tr：-g 字段序不对（$_bad；lisgd 会静默不匹配）"
+			_st_fail=$((_st_fail + 1))
+		fi
+	done
+
+	# --- 5) 回归：档位数量与默认手感参数 ---
 	echo
 	echo "== 回归（默认参数 / 表规模） =="
 	_n=$(gesture_specs normal | grep -c . || true)
@@ -275,7 +322,7 @@ selftest() {
 		set -e
 		if [ "$_rc" -eq 0 ]; then
 			echo "  [ok]   -> transform=$_t k=$(rot_k "$_t")，运行期手势表："
-			gesture_specs "$_t" | awk '{printf "         -g 1,%s,%s,*,R,%s\n", $1, $2, $3}'
+			echo "         实际 -g 串:$(emit_gargs "$_t")"
 		elif [ "$_rc" -eq 2 ]; then
 			echo "  [FAIL] flipped 变体不支持（会让位图镜像，单靠换边换档表达不了）"
 			_st_fail=$((_st_fail + 1))
@@ -527,17 +574,11 @@ trap on_signal TERM INT
 
 start_lisgd() { # $1 = transform
 	_tr=$1
-	# 唯一手势表来源：gesture_specs（heredoc 保证循环在**当前** shell 里跑，不用管道子 shell）
-	_gargs=""
-	while read -r _e _d _c; do
-		_gargs="$_gargs -g 1,$_e,$_d,*,R,$_c"
-	done <<EOF
-$(gesture_specs "$_tr")
-EOF
+	_gargs=$(emit_gargs "$_tr")
 	echo "$PROG: node=$NODE geom=${W}x${H} transform=$_tr(src=$RT_SRC) threshold=$THRESHOLD timeout=${TIMEOUT}ms leniency=$LENIENCY edges=${ELDEN_SWIPE_EDGES:-LR} cmd=$BACK_CMD"
 	echo "$PROG: 手势表 transform=$_tr:$_gargs"
 	# shellcheck disable=SC2086  # $_gargs 必须按空格拆成多个 -g 组（命令是绝对路径，无空格）
-	lisgd -d "$NODE" -w "$W" -h "$H" -r "$LENIENCY" -t "$THRESHOLD" -m "$TIMEOUT" $_gargs &
+	lisgd -d "$NODE" -w "$W" -h "$H" -r "$LENIENCY" -t "$THRESHOLD" -m "$TIMEOUT" -o 0 $_gargs &
 	lisgd_pid=$!
 }
 

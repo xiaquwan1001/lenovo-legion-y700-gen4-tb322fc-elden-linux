@@ -4,7 +4,8 @@
 - **触发**：用户真机反馈——屏幕转到 landscape（phoc transform 90/270）后侧滑返回不对：
   ① 眼里的「侧边」变成面板物理短边（T/B），脚本仍硬绑 `L`/`R`；
   ② 同一「向内滑」在面板坐标里被整体旋转 90°，落到 lisgd 的**另一个 45° 档**。
-- **状态**：主机侧 PASS（`sh -n` / `shellcheck` / `--selftest` 全绿）；**真机未证实**（§7 有待父代理跑的命令）。
+- **状态**：**已上机（真手指验收「这回正常了」，2026-11-30 08:3x）**；⚠️ 首版有个静默失效的字段序 bug，见 §10（含更正与教训）。
+  `--selftest` = 35 项断言（含 `-g` 字段序回归 + 阴性对照）。
 
 ## 0. 一句话结论
 
@@ -90,7 +91,7 @@ transform=270 时 `物理度数 = 视觉度数 + 90`；180 时 +180；normal 时
 
 | 文件 | 改动 |
 |---|---|
-| `packaging/elden-userland/files/usr/local/bin/lisgd-edge-swipe` | 全量重写：§1 映射表（`dir_name`/`dir_edge`/`transform_normalize`/`rot_k`/`gesture_specs`）、§2 `--selftest`、§4 方向来源、§5 supervisor。593 行，24 672 B，sha256 `a4f87045…`（旧 `c5561107…` / 4 585 B） |
+| `packaging/elden-userland/files/usr/local/bin/lisgd-edge-swipe` | 全量重写：§1 映射表（`dir_name`/`dir_edge`/`transform_normalize`/`rot_k`/`gesture_specs`/`emit_gargs`）、§2 `--selftest`、§4 方向来源、§5 supervisor。**最终版** 634 行 / 26 394 B / sha256 `e496f19b…`（首版 593 行 / `a4f87045…` 有 §10 的字段序 bug；原始 4 585 B / `c5561107…`） |
 | `reports/edge-swipe-orientation-20261130.md` | 本报告 |
 | `reports/artifacts/edge-swipe-orientation-20261130/` | `selftest.log` / `selftest-t90.log` / `gates.log` / `supervisor-smoke.log`（自测与冒烟原始输出） |
 
@@ -258,13 +259,56 @@ wait; grep -E 'degrees|Execute' /tmp/lisgd-t$TR.log
 
 ---
 
-## 9. ★父代理上机验证（2026-11-30 06:20，真机）
+## 9. ★父代理上机验证（2026-11-30 06:20，真机）—— ⚠️ **第 3–4 步已被 §10 更正/作废，勿引用**
 
 | 步骤 | 动作 | 读数 |
 |---|---|---|
 | 1 | 部署（`/usr/local/bin/lisgd-edge-swipe`，sha256 `a4f87045…`，先备份 `/root/lisgd-edge-swipe.bak-20261130`）后 `systemctl restart lisgd-edge-swipe` | `systemctl is-active` = **active** |
 | 2 | 读服务日志 | `lisgd-edge-swipe: node=/dev/input/event4 geom=1904x3040 transform=90(src=wlr-randr) threshold=60 timeout=800ms leniency=45 edges=LR` + `手势表 transform=90: -g 1,B,RL,… -g 1,B,DU,…L / -g 1,T,…R`（**边 B/T、方向档整套旋转**，与 §3 表逐字一致） |
 | 3 | 旋转符号独立复核（父代理自己的实验，不看 lane 报告） | 锁屏上用注入器在**横屏（transform=90）**下从物理 x 递减方向拖动 ⇒ 屏幕解锁（= 视觉「向上」）⇒ 视觉 up = 物理 `RL`(270°) ⇒ §1「物理度数 = 视觉度数 + 270」成立 |
-| 4 | 真机端到端（第二个 lisgd 实例盯虚拟触屏，绕开「真触摸屏不能注入」）：`uinput-touch hold-swipe 952 3030 952 2730`（物理 **B 边 + DU 档**）+ `lisgd -d <虚拟节点> -g 1,B,DU,*,R,/usr/local/bin/elden-swipe-back-left` | 当前打开的控制中心窗口**被关掉**（截图 `artifacts/edge-swipe-orientation-20261130/device-window-{before,after}-swipe.png`，回到应用网格）⇒ 「视觉左边缘内滑」在 transform=90 下真的落到 B+DU 并触发 KEY_BACK |
+| 4 | ~~真机端到端（第二个 lisgd 实例盯虚拟触屏…）~~ **❌ 作废（2026-11-30 08:1x 更正）**：当时的手势串字段序写反 ⇒ lisgd 根本没匹配，窗口消失是**合成器自己的边缘手势**；真因与修复见 **§10** | — |
 
 **仍待人手的只有手感**：真人横向持机时左/右边缘弧形内滑一次（本机注入器只能造直线轨迹，且真触摸屏节点不可注入）。
+
+---
+
+## 10. ★★ 事故与更正（2026-11-30 08:1x，用户报「侧边栏滑动无效」→ 修复 → 用户复验「这回正常了」）
+
+### 10.1 结论先说
+
+**本文件 §9 第 4 步的「真机端到端 PASS」是假阳性，作废。**当时用的手势串字段序是错的（见 10.2），
+lisgd 根本没匹配；窗口消失是合成器自己的边缘手势造成的，被当成了我们的回调生效。
+**真因 = `-g` 字段序写反**：lisgd 的格式是 `nfingers,swipe,edge,distance,actmode,command`（**方向档在前、边在后**），
+而重写后的脚本拼成了 `-g 1,<边>,<方向档>,…`。lisgd 对取值不校验 ⇒ 第 2 段 `"L"/"R"`/第 3 段 `"DU"` 全不中，
+结构体字段留未初始化值 ⇒ 实际生效 ≈「任意边 + 方向 DU」⇒ **横向侧滑永远不匹配，且零报错零日志**。
+
+### 10.2 定因判据（可复跑）
+
+```
+lisgd -v -d <node> -w 1904 -h 3040 -r 45 -t 60 -m 800 -g 1,LR,L,*,R,/bin/true   # 正确字段序
+```
+- 修前（错误字段序）：9 行 `Cfg(f=1/s=0/e=0/d=0) <=> Evt(…)`，**没有 `Execute`**；
+- 修后：`Cfg(f=1/s=4/e=2/d=0) <=> Evt(f=1/s=4/e=2/d=1)` 紧跟 **`Execute /usr/local/bin/elden-swipe-back-left`**；
+  父代理用虚拟触屏注 `左边缘 + 向右滑`（物理 L 边、`DU` 档）实测 **hit-a=1 / hit-b=0**（左回调命中，右回调未动）。
+
+### 10.3 两个伴生坑（本文件 §1.4 需要修正的认知）
+
+1. **`-r 45` 下「档」不是标称角**：`gesturecalculateswipe()` 的 if/else 链按 DU(0)→DLUR(45)→LR(90)→… 顺序**先命中者赢**，
+   每档 ±45° ⇒ 度数 90° 的纯水平滑动被判成 **DLUR(4)**，不是 LR(2)（实测 `Evt s=4`）。
+   本文 §1.4/§3 表里的「档名」是按标称角写的，**绑定集合本身没错**（左边缘含 DLUR），但不能据此推断「LR 才能触发」。
+2. **lisgd 会自动旋转表**：`WAYLAND_DISPLAY` 存在时它自己读 output `transform` 并旋转整张 `-g` 表；我们在表里已旋过
+   ⇒ 现已显式加 **`-o 0`** 钉死（服务里没有 display 所以以前没暴露，手工在会话里跑会双重旋转）。
+
+### 10.4 修复内容（`packaging/elden-userland/files/usr/local/bin/lisgd-edge-swipe`，sha256 `e496f19b…`，634 行 / 26 394 B）
+
+- 抽出**唯一**拼装点 `emit_gargs <transform>`，字段序固定为 `-g 1,<方向档>,<边>,*,R,<cmd>`；
+- lisgd 调用加 `-o 0`；
+- `--selftest` 新增**回归段**（35 项断言）：每条 `-g` 第 2 段必须 ∈ 方向档集合、第 3 段 ∈ 边集合、组数 > 0；
+  并做阴性对照（把字段序改回旧值 ⇒ `SELFTEST: FAIL`，实测 4 项判红）；
+- 设备已部署（`/root/lisgd-edge-swipe.bak2-20261130` = 上一版），`systemctl restart lisgd-edge-swipe` 后
+  `transform=90` 下日志 = `-g 1,RL,B,…L / 1,DU,B,…L / …T…R`（边 B/T + 档整套旋转，字段序正确）。
+
+### 10.5 用户验收
+
+用户真手指复验：**「这回正常了」**（横向持机、transform=90 时侧边内滑返回生效）。
+教训已入 `PITFALLS #785`（`PITFALLS/sessions/617-lisgd-g字段序写反等于静默失效.md`）。
