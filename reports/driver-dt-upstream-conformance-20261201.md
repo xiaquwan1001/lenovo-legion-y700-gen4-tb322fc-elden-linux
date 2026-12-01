@@ -17,14 +17,14 @@
 | 其中**主线有 schema** | **24 / 35** | **4 / 6** | §1 表 + §6 C5 |
 | 其中**主线无 schema**（dtbs_check 对这些节点**结构性静默**） | **11 / 35** | **2 / 6** | 同上 |
 | dtbs_check 诊断行（**原样**，带本地 binding） | **1**（另 2 条 dtc `W=1` warning） | 0（门禁绿） | §2 run A |
-| dtbs_check 诊断行（**23 个被改 binding 回退 pristine 7.3.6**） | **37**（+2 dtc W） | — | §2 run B |
+| dtbs_check 诊断行（**18 个被改 binding 回退 pristine 7.3.6**） | **37**（+2 dtc W） | — | §2 run B |
 | dtbs_check 诊断行（**纯上游 7.3.6 schema**：回退 23 + 删掉 6 个本地新增） | **45**（+2 dtc W） | — | §2 run C |
 | `dt-check-style --mode=strict`（新提交要求档） | **914** 条 | **39** 条 | §4 / §6 C8 |
 | `dt-check-style --mode=relaxed`（`dt_binding_check` 实际用档） | **0** | **0** | §4 / §6 C8 |
 | 本地（非上游）binding 文件 | **新增 6 / 修改 23** | — | §6 C6 |
 | 本地 `sm8750.dtsi` delta | **+552 / −4 行** | — | §6 C7 |
 
-**一句话**：日常线的「合规」是**自证**的 —— 6 个新增 binding + 23 个被放宽的 binding 替它兜住了 44 条本该出现的 schema 诊断；把 schema 换回上游后，45 条诊断 + 914 条 strict 风格问题就是真实的差集。其中 **11 个 compatible 在主线根本不存在**，dtbs_check 对它们是「无 schema ⇒ 不报错」，这才是「合规 ≠ 完整」的量化形态。
+**一句话**：日常线的「合规」是**自证**的 —— 6 个新增 binding + 18 个被放宽的 binding 替它兜住了 44 条本该出现的 schema 诊断；把 schema 换回上游后，45 条诊断 + 914 条 strict 风格问题就是真实的差集。其中 **11 个 compatible 在主线根本不存在**，dtbs_check 对它们是「无 schema ⇒ 不报错」，这才是「合规 ≠ 完整」的量化形态。
 
 ---
 
@@ -73,7 +73,7 @@
 | run | schema 来源 | dtb 诊断行 | dtc `W=1` warning |
 |---|---|---|---|
 | **A** | 日常线原样（自带 6 新增 + 23 修改 binding） | **1** | 2 |
-| **B** | 23 个被改 binding **回退 pristine 7.3.6**（6 个本地新增仍在） | **37** | 2 |
+| **B** | 18 个被改 binding **回退 pristine 7.3.6**（6 个本地新增仍在） | **37** | 2 |
 | **C** | **纯上游 7.3.6 schema**（B + 删掉 6 个本地新增） | **45** | 2 |
 
 ### 2.1 分类计数（run C，最接近「上游会看到什么」）
@@ -289,3 +289,16 @@
 | 私有属性抽样 | 板 DTS `:1294` `qcom,battery-current-inverted`、`:2067` `qcom,param-override-seq-c1`、`:2493` `qcom,msi-iova`、`:3133` `qcom,preserve-boot-mappings` | 4/4 命中 |
 | 上游参考件差异 | `reference/upstream-pengyuluo/…dts` = **1096 行 / 24 处**，与 v11 最小板（136/6）不是同一形态 ⇒ 已要求区分，报告 §0 按 v10 系列口径立论 | 已澄清 |
 | 越界检查 | `git status --porcelain` | 仅本报告 |
+
+---
+
+## 7. 父代理更正（2026-12-02，来源 = `reports/local-binding-audit-20261201.md` + 现查）
+
+本文把「本地改过的 binding」写成 **23 个**是错的。现查（`git -C build/replay-20261129/pristine-7.3.6 diff --name-status v7.3.6-base -- Documentation/devicetree/bindings`）：
+
+```
+      6 A      # 本地新增
+     18 M      # 本地修改
+```
+
+⇒ **18 改 + 6 新增 = 24 个**，与 `scripts/gate-board-dts-pure-upstream.sh` 的 `LOCAL_MODIFIED_BINDINGS`(18) + `LOCAL_ADDED_BINDINGS`(6) 数组逐项一致。run A/B/C 的诊断数（1/37/45）不受影响，只有「文件数」口径错，已就地改。
