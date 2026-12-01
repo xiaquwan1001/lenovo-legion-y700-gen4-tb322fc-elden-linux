@@ -42,3 +42,20 @@
 > 第 1/2 条正是 `agx` 2026-11-30T14:08:04Z 在
 > <https://gitlab.freedesktop.org/wayland/wayland-protocols/-/work_items/343#note_3819264> 提出的疑问
 > （「I'm not certain "back" is a per surface (not a per toplevel state)」）⇒ 已在回复草稿里按本节回答。
+
+## 5. 2026-12-01 新增外部参考：`!526` / `!216`（「全局输入触发器/动作绑定」家族）
+
+> 触发 = fd.o `#343` 里 `RAOF`（Christopher James Halse Rogers）2026-12-01T01:08:44Z 的 note `3821031`：
+> 「This is similar to what !526 is intended to be extended into … It's not clear to me why this even needs to be
+> tied to toplevel rather than delivered to whichever client has focus (and has bound the action)?」
+> 我方回帖 = note `3821089`（2026-12-01T01:44:09Z，2 457 字符 / 14 行；`out/mail-20261201/SENT.md` §7）。
+
+| 件 | 它是什么 | 状态（现查） | 与本议题的边界 |
+|---|---|---|---|
+| **`!526`**「Add extensions that let a client react to global input triggers」 | `ext_input_trigger_registration_v1`（**特权**侧注册 action↔trigger，可由 portal/gatekeeper 代管策略）+ `ext_input_trigger_action_v1`（**任意**客户端凭 token 订阅、事件附 `xdg_activation_v1` token 以便自己取焦点）；description 明写 trigger 不限键盘「extends to pointer, touch and future gesture」 | open（2026-07-29 起，2 条人类讨论） | **全局 action-name 模型**：动作由订阅方选定、与「哪个窗口」无关 ⇒ 装得下 media key / push-to-talk / Alt-Tab 切窗；**装不下** back 的**目标**（某个 toplevel 的导航栈）与**状态**（能不能退） |
+| **`!216`**「[RFC] Add action binder protocol」 | 客户端自己把 action 绑到 trigger（走 wl 而非 DBus；作者自陈新手、求反馈） | **Draft**；同族 `!56` 已 closed | 同上属「绑定层」；它解决「谁按了什么」，不解决「这个窗口现在能不能退」 |
+| 已合入的相关件 | `ext_foreign_toplevel_list` / `xdg_activation` / `wp_fractional_scale_v1` | — | 我方提案只复用形状：**per-toplevel 状态对象 + per-surface 事件投递**（fractional-scale 形状）、**begin/update/end**（pointer-gesture 形状） |
+
+**判据（写进后续回帖，判断「该不该搬到 !526」）**：若 !526 的手势 trigger 语义是「**事件投递给订阅方，与手指下方的 surface 无关**」，
+则与本议题的锚定要求冲突（订阅方会拿到别的窗口上的手势）⇒ 两件必须分开或补锚定参数；
+若 !526 最终改成「锚定到拥有触摸的 surface + 带可用性状态」，则本议题可降级成它的一个 action 名，届时再合并讨论。

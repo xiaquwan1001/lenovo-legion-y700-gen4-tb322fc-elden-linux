@@ -24,7 +24,7 @@ CASE_N=0
 OUT=""
 [ "${1:-}" = "-v" ] && VERBOSE=1
 TMP=$(mktemp -d /tmp/gesture-apk-flows-selftest.XXXXXX)
-trap '[ "${KEEP_TMP:-}" = 1 ] || rm -rf "${TMP:-}"'
+trap '[ "${KEEP_TMP:-}" = 1 ] || rm -rf "${TMP:-}"' EXIT
 
 PASS=0
 FAIL=0
@@ -50,14 +50,21 @@ export P_PKG_NOISE='package:a
 package:b
 noise line'
 
+# extract-fn.sh：<函数名> <文件> —— 只取函数体（自测与变异驱动共用同一种抽取口径）
+EXTRACT_FN=$TMP/extract-fn.sh
+cat >"$EXTRACT_FN" <<'EXF'
+#!/bin/bash
+awk -v fn="$1" '
+index($0, fn "() {") == 1 { inn=1 }
+inn { print }
+inn && /^}$/ { exit }
+' "$2"
+EXF
+chmod +x "$EXTRACT_FN"
+
 # --------------------------------------------------------------------------- A) 判据层
-extract_fn() { # extract_fn <函数名> <文件> —— 只取函数体（自检跑的就是生产代码那一份）
-	awk -v fn="$1" '
-	$0 ~ "^"fn"\\(\\) \\{" { inn=1 }
-	inn { print }
-	inn && /^}$/ { exit }
-	' "$2"
-}
+extract_fn() { "$EXTRACT_FN" "$1" "$2"; }
+
 FNS=$TMP/fns.sh
 : >"$FNS"
 for f in windows_has fullscreen_state pkgs_has pkg_count residue_ok edge_geom visual_left_edge scale_factor; do
@@ -349,7 +356,11 @@ run_main() {
 	local base qarg="" a
 	for a in "$@"; do qarg="$qarg $(printf '%q' "$a")"; done
 	base="DEVICE_CTL=${base_dc:-$TMP/bin/device-ctl} APK_INSTALL_TOOL=${base_at:-$TMP/bin/apk-state.py} GESTURE_APK_FLOWS_OUT=$TMP/out GESTURE_APK_FLOWS_LAUNCH_SETTLE=0 GESTURE_APK_FLOWS_SETTLE=0 GESTURE_APK_FLOWS_BACK_LOG=$TMP/back.log GESTURE_APK_FLOWS_FRAME_MIN_BYTES=${FRAME_MIN:-1000}"
-	OUT=$(eval "$envp $base bash $(printf '%q' "$MAIN")$qarg" 2>&1")
+	# mainq 先算：eval 串里嵌 $(printf '%q' …) 的单引号会被外层 $(...) 的引号扫描
+	# 吃掉，整文件报「寻找匹配的引号」（踩过）
+	local mainq
+	mainq=$(printf '%q' "$MAIN")
+	OUT=$(eval "$envp $base bash $mainq$qarg" 2>&1)
 	RC=$?
 	return $RC
 }
@@ -582,7 +593,7 @@ if [ -f "$MUT_DB" ]; then
 	while read -r verdict id rest; do
 		[ "$verdict" = ok ] && ok "$id" "$rest"
 		[ "$verdict" = no ] && no "$id" "$rest"
-	done < <(bash "$MUT_DRIVER" "$MAIN" "$MUT_DB" "$TMP" "$(pwd)/extract-fn.sh")
+	done < <(bash "$MUT_DRIVER" "$MAIN" "$MUT_DB" "$TMP" "$EXTRACT_FN")
 else
 	no G-MUT0-db "缺 $MUT_DB"
 fi

@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：946
+- 报告总数：948
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -55,6 +55,7 @@
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
 | `host` | 4 | `host-stability-20261023.md` |
+| `osk` | 4 | `osk-flows-20261201.md` |
 | `out` | 4 | `out-android-purge-20261126.md` |
 | `phosh059` | 4 | `phosh059-deps-completion-20261129.md` |
 | `progress` | 4 | `progress-audit-20261118.md` |
@@ -69,6 +70,7 @@
 | `driver` | 3 | `driver-gap-device-audit-20261127.md` |
 | `external` | 3 | `external-scan-20261112.md` |
 | `g3` | 3 | `g3-claim-audit-20261129.md` |
+| `gesture` | 3 | `gesture-apk-flows-wlrctl-probe-20261201.md` |
 | `gmobile` | 3 | `gmobile-075-elden-deploy-20261129.md` |
 | `grub` | 3 | `grub-rehash-20261115.md` |
 | `hexagonrpcd` | 3 | `hexagonrpcd-heap-oob-20261127.md` |
@@ -78,7 +80,6 @@
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
 | `m2` | 3 | `m2-a2-vendor-qbg-20261028.md` |
 | `m8ab` | 3 | `m8ab-readback-bootb-20261031.md` |
-| `osk` | 3 | `osk-voice-vosk-bridge-20261130.md` |
 | `pitfalls` | 3 | `pitfalls-condense-20261122.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
 | `repo` | 3 | `repo-slim-exec-20261129.md` |
@@ -108,7 +109,6 @@
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
 | `firmware` | 2 | `firmware-manifest-20261129.md` |
-| `gesture` | 2 | `gesture-protocol-references-20261201.md` |
 | `gtk4` | 2 | `gtk4-row-activation-automation-20261130.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
@@ -1019,6 +1019,13 @@
 - `host-mem-stress-bios-round2-20261020.md` — 新 BIOS 轮（调内存稳定性）压测结论：**未修好**，且拿到 DRAM 级硬证据
 - `host-memory-bitflip-rootcause-20261020.md` — 宿主「静默文件损坏」真因 = 内存页缓存位翻转（非磁盘）
 
+## `osk`（4）
+
+- `osk-flows-20261201.md` — OSK 四项流程判据（T55 / T49 / T58 / T28）——机器判定与人工边界
+- `osk-voice-vosk-bridge-20261130.md` — OSK 自带语音输入键接活（Stevia 0.59 → whisper.cpp 桥）—— lane 报告（2026-11-30）
+- `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
+- `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
+
 ## `out`（4）
 
 - `out-android-purge-20261126.md` — out/ Android 镜像构建工作区删除账（2026-11-26，用户授权）
@@ -1111,6 +1118,12 @@
 - `g3-steam-screenshot-paths-20261029.md` — G3 Steam 判据②「截图」路径清单 + captive-portal 绕过草案（2026-10-29，纯主机）
 - `g3-steam-20261028.md` — G3 第一批：Steam 客户端起到登录界面（2026-10-28，持设备）
 
+## `gesture`（3）
+
+- `gesture-apk-flows-wlrctl-probe-20261201.md` — wlrctl 现场取证（2026-12-01）：手势项判据的事实来源变了
+- `gesture-protocol-references-20261201.md` — 手势/导航意图协议：外部参考与「keysym 方案」否决记录（2026-12-01）
+- `gesture-animation-feasibility-20261128.md` — Research: phoc/phosh 线「边缘返回手势动画」可行性（D13 后续，2026-11-28）
+
 ## `gmobile`（3）
 
 - `gmobile-075-elden-deploy-20261129.md` — gmobile 0.7.5 + elden 面板条目 上机（2026-11-29，父代理）
@@ -1164,12 +1177,6 @@
 - `m8ab-readback-bootb-20261031.md` — M8 收尾：boot_b 完整读回备份（2026-10-31）
 - `m8ab-restart-20261030.md` — M8 A/B 续测（2026-10-30）：基线臂三发正常，坏发未复现
 - `m8ab-build-20261029.md` — M8 v2 真机 A/B 两镜像臂构建报告（lane G，2026-10-29）
-
-## `osk`（3）
-
-- `osk-voice-vosk-bridge-20261130.md` — OSK 自带语音输入键接活（Stevia 0.59 → whisper.cpp 桥）—— lane 报告（2026-11-30）
-- `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
-- `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
 
 ## `pitfalls`（3）
 
@@ -1325,11 +1332,6 @@
 
 - `firmware-manifest-20261129.md` — 固件台账落地（firmware-manifest）— P3 lane，2026-11-29
 - `firmware-gate-a2-20261127.md` — 固件能力集合 → 机器门禁（A2 落地）— 2026-11-27
-
-## `gesture`（2）
-
-- `gesture-protocol-references-20261201.md` — 手势/导航意图协议：外部参考与「keysym 方案」否决记录（2026-12-01）
-- `gesture-animation-feasibility-20261128.md` — Research: phoc/phosh 线「边缘返回手势动画」可行性（D13 后续，2026-11-28）
 
 ## `gtk4`（2）
 
