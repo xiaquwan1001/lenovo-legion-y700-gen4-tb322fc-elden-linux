@@ -13,6 +13,34 @@ description: "给上游内核列表发补丁/报告（USTC 邮箱通道）并在
 - 要把 patch / 回归报告发到内核邮件列表。
 - 怀疑"发出去了但列表没收到"（lore 查不到、没有回信）。
 
+## 统一入口 = scripts/mailctl.py（2026-12-01 起）
+
+读信 / 查归档**不再现写一次性脚本**，统一走 `scripts/mailctl.py`（纯 python3 标准库）：
+
+```bash
+python3 scripts/mailctl.py inbox --days 3            # USTC 三处收件（imaplib, BODY.PEEK 只读，不置 \Seen）
+python3 scripts/mailctl.py unread --days 1
+python3 scripts/mailctl.py search cambist nt36536
+python3 scripts/mailctl.py show 10507                # 整封（INBOX）
+python3 scripts/mailctl.py --account outlook inbox --days 2   # Outlook 走 himalaya 包装（Sent alias 修正+timeout）
+python3 scripts/mailctl.py lore all <msgid...>       # 逐字节取 raw（Anubis PoW）
+python3 scripts/mailctl.py lore-search "camss csid"
+python3 scripts/mailctl.py selftest                  # stub 注入自检，不动真实账号
+```
+
+**lore 降级链**（每级失败才降下一级，不重试）：lore raw → lore 页面 → patchwork API
+(`patchwork.kernel.org/api/1.2/patches/?q=…`) → HyperKitty (mailman.alsa-project.org / lists.linaro.org)
+→ 打印「全部通道不可达，原因 X，下一步 Y」。
+
+**退出码**：`0` 命中/成功；`2` 用法错误/账号内错误（mailbox 名错、序号越界）；
+`3` 通道不可达（lore 全链/网络超时）；`4` 凭据不可用（keyring 锁死等，**不重试猜密码**，
+提示图形会话解锁或 `MAILPW=…` / `ortie token show`）。
+
+支持 `--json` 统一输出。凭据纪律：密码/token 不落仓库与记忆文件。
+
+> **弃用**：手写 `imaplib`/`read-mail-ustc.py --grep` 一次性读信脚本、现写 lore curl/脚本，
+> 一律改走 `scripts/mailctl.py`。旧脚本保留但不再扩展。
+
 ## 通道事实（2026-10-12 实测，别重试另外两条）
 
 | 通道 | 结论 |
@@ -111,3 +139,4 @@ python3 ~/.local/bin/lore-query.py "https://lore.kernel.org/linux-arm-msm/?q=f:<
     复核只能走 **Sent Items 回读** 或 **lore 检索/取 raw**，拿 dry-run 的 id 去查会 404 并误判「被丢弃」。
     同理：同一份草稿重发两次会得到两个不同 Message-ID，不会自动去重。
 11. **带附件的报告信**（`Attach: <绝对路径>` 行，必须写在头部空行之前）：`lore` 会连附件一起归档（2026-10-20 实测 240 KB / 5 附件、正文 sha256 与本地逐字节相同）。附件不要超过 300 KB，vger 侧有大报文风险。
+12. **订阅确认的机检判据（#815 事故后，2026-12-01）**：`reports/mail-channel-hardening-20261201.md`（alsa-devel 未订阅却投 9 封全 nonmember hold 的定因链）+ `reports/mail-triage-20261201.md`（巡检口径）。正面判据只有三种：Welcome/确认回执（箱/UID/时间）、本人在该列表的归档命中、HyperKitty 会员页证据；**网络不可达 ⇒ unknown，绝不默认通过**。机检 = `scripts/mail-sub-check.py --verify/--preflight`（已接 send-preflight G6），台账 = `versions/mail-subscriptions.tsv`。

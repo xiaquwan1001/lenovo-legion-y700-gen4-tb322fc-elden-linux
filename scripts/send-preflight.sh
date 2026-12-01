@@ -4,9 +4,9 @@
 # 为什么存在（2026-12-01）：
 #   12-02 三枚 binding 被拒/判废（PITFALLS #813：claim 只许对 pristine 树取证），
 #   §7 暂停令的恢复条件② = 「claim 校验输出接进发送预检（缺件即拒发）」。
-#   本脚本把五道门串成一次调用，产出可 grep 的 receipt，供 SEND 模板强制引用。
+#   本脚本把六道门串成一次调用，产出可 grep 的 receipt，供 SEND 模板强制引用。
 #
-# 五道门（逐枚补丁依次跑）：
+# 六道门（G1–G3/G5 逐枚补丁跑，G4/G6 每个系列跑一次）：
 #   G1 git apply --check   —— 在 pristine 基线（默认 v7.3.6-base，缺失回退 v7.3.6；
 #                             --base 覆盖）的临时/缓存 worktree 上验证可干净应用；
 #                             基线 tag 解析失败 = 环境问题（rc=2），不是补丁问题。
@@ -25,6 +25,10 @@
 #                             注意：豁免后 receipt 里仍保留 G5 自己的 `VERDICT: RED` 原文（审计用），
 #                             所以 receipt 可能出现两行 VERDICT；SEND 模板只认 `VERDICT: FAIL` 与
 #                             `PREFLIGHT_OK` 行，判定不受影响。
+#   G6 mail-sub-check.py   —— 列表订阅状态门（PITFALLS #815）：读该系列 SEND.sh 的列表收件人，
+#                             任一列表在 versions/mail-subscriptions.tsv 里不是 confirmed/not-needed
+#                             ⇒ 判红（nonmember hold 会静默扣审，SMTP 仍 250）。rc=2（无 SEND.sh/
+#                             表非法）= 未判定，只记 [warn]，不计入 verdict。
 #
 # 用法:
 #   scripts/send-preflight.sh --series <patches/upstream/某目录> [--tree <pristine>]
@@ -253,6 +257,22 @@ if [ -n "$SEND_SH" ] && [ "$NO_RCPT" = 0 ]; then
   if [ $rc -eq 0 ]; then say "[ok]   G4 rcpt check 无 REJECTED"
   elif [ $rc -eq 1 ]; then say "[FAIL] G4 有 REJECTED 收件人 ⇒ 拒发"; FAIL=1
   else say "[warn] G4 rc=$rc（用法/环境）——不计入 verdict，人工复核"; fi
+  say ""
+fi
+
+# G6 列表订阅状态（PITFALLS #815）：列表侧 nonmember hold 会**静默扣审**（SMTP 仍 250、归档 0 命中），
+# 既有门全都看不见。判据表 = versions/mail-subscriptions.tsv；rc=1 ⇒ 拒发（先订阅 + 拿 Welcome 回执）；
+# rc=2（系列无 SEND.sh / 表非法）= 未能判定，只 warn 不计入 verdict（避免误伤只发给个人的系列）。
+SUB_CHECK="$REPO/scripts/mail-sub-check.py"
+if [ -n "$SERIES" ] && [ -f "$SUB_CHECK" ]; then
+  say "===== G6 mail-sub-check（列表订阅状态，#815）====="
+  say "\$ python3 scripts/mail-sub-check.py --preflight $SERIES"
+  out=$(python3 "$SUB_CHECK" --preflight "$SERIES" 2>&1); rc=$?
+  printf '%s\n' "$out" | tail -20 >> "$RECEIPT"
+  if [ $rc -eq 0 ]; then say "[ok]   G6 列表订阅状态全 confirmed/not-needed"
+  elif [ $rc -eq 1 ]; then say "[FAIL] G6 有列表未确认订阅 ⇒ 拒发（先订阅 + 拿 Welcome 回执）；未确认项："
+    printf '%s\n' "$out" | grep '^\[FAIL\]' | head -10 | sed 's/^/       /' | tee -a "$RECEIPT"; FAIL=1
+  else say "[warn] G6 rc=$rc（无 SEND.sh/表缺失等，订阅状态未判定）——不计入 verdict，人工复核"; fi
   say ""
 fi
 

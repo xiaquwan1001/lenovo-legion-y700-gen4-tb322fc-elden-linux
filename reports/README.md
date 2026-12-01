@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1002
+- 报告总数：1007
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -13,7 +13,7 @@
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `upstream` | 41 | `upstream-drift-20261201.md` |
 | `droidloom` | 35 | `droidloom-rotation-20261130.md` |
-| `mail` | 33 | `mail-bounce-audit-20261201.md` |
+| `mail` | 34 | `mail-bounce-audit-20261201.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `comm` | 30 | `comm-track-20261130-b.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
@@ -64,6 +64,7 @@
 | `phosh059` | 4 | `phosh059-deps-completion-20261129.md` |
 | `progress` | 4 | `progress-audit-20261118.md` |
 | `q32` | 4 | `q32-matrix-20261024.md` |
+| `repo` | 4 | `repo-boundary-map-20261201.md` |
 | `research` | 4 | `research-next-20261102.md` |
 | `stevia` | 4 | `stevia-127-trace-20261201.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
@@ -89,7 +90,6 @@
 | `patch` | 3 | `patch-claim-check-20261201.md` |
 | `pitfalls` | 3 | `pitfalls-condense-20261122.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
-| `repo` | 3 | `repo-slim-exec-20261129.md` |
 | `sensor` | 3 | `sensor-claim-verify-20261126.md` |
 | `session` | 3 | `session-plan-20261121-night.md` |
 | `stale` | 3 | `stale-alpine-audit-docs-20261119.md` |
@@ -192,6 +192,7 @@
 | `fs` | 1 | `fs-dedup-20261127.md` |
 | `g0` | 1 | `g0-fstype-zero-write-20261025.md` |
 | `g1` | 1 | `g1-23-windows-20261026.md` |
+| `gate` | 1 | `gate-acceptance-matrix-20261201.md` |
 | `greetd` | 1 | `greetd-stop-verify-20261031.md` |
 | `haptic` | 1 | `haptic-sound-fix-20261130.md` |
 | `hexagonrpc` | 1 | `hexagonrpc-upstream-registry-write-20261127.md` |
@@ -211,6 +212,7 @@
 | `m4c` | 1 | `m4c-loic-reply-draft-20261201.md` |
 | `m5` | 1 | `m5-dm-default-key-20261013.md` |
 | `mailbox` | 1 | `mailbox-cleanup-20261102.md` |
+| `mailctl` | 1 | `mailctl-20261201.md` |
 | `mainline` | 1 | `mainline-upstream-audit-20261122.md` |
 | `mdss` | 1 | `mdss-int2-evidence-20261113.md` |
 | `migration` | 1 | `migration-rebuild-audit-20261017.md` |
@@ -249,6 +251,7 @@
 | `shellcheck` | 1 | `shellcheck-fix-20261120.md` |
 | `sn` | 1 | `sn-anchoring-audit-20261113.md` |
 | `ssot` | 1 | `ssot-merge-20261105-round2.md` |
+| `style` | 1 | `style-calibration-20261201.md` |
 | `sysroot` | 1 | `sysroot-t47-zeroroot-20261128.md` |
 | `t29` | 1 | `t29-u3u4-pending-accept-20261130.md` |
 | `t36` | 1 | `t36-lisgd-automation-eval-20261201.md` |
@@ -455,10 +458,11 @@
 - `droidloom-build-device-plan-20261030.md` — droidloom 真实构建 + 上机计划（2026-10-31）
 - `droidloom-feasibility-plan-20261030.md` — droidloom 可行性规划（2026-10-30）
 
-## `mail`（33）
+## `mail`（34）
 
 - `mail-bounce-audit-20261201.md` — 退信审计：aw88461 三版共 9 封退信，真因 = Cc 里的下游死地址（2026-12-01）
 - `mail-channel-hardening-20261201.md` — 邮件通道整改：alsa-devel 订阅状态核实 + 死地址黑名单机制化（2026-12-01）
+- `mail-sub-check-20261201.md` — 邮件列表订阅状态机判（#815 机制化）：列表台账 + `mail-sub-check.py` + 预检 G6（2026-12-01）
 - `mail-triage-20261201.md` — 邮件巡检报告 2026-12-01 — 重点找否定类回信
 - `mail-inbox-20261121.md` — 上游邮件收件核查（窗口 2026-11-15T00:00Z → 2026-11-21T02:00Z）
 - `mail-triage-20261121-night.md` — 邮件/上游 夜间分诊（2026-11-21T02:00Z → 13:10Z，只收信与核对、**零发信**）
@@ -1115,6 +1119,13 @@
 - `q32-kickoff-20261023.md` — Q32 开工轮（收尾）：取证工具落地 + 试点取证 + 一处判据更正；并附 UEFI 交叉评估
 - `q32-warm-vs-cold-preresearch-20261023.md` — Q32 预研（静态）：暖起 vs 冷起差异的可查线索（2026-10-23）
 
+## `repo`（4）
+
+- `repo-boundary-map-20261201.md` — 报告：上游化子仓库/子树边界测绘（2026-12-01）
+- `repo-slim-exec-20261129.md` — 仓库减重执行（lane F，2026-11-29 晚）
+- `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
+- `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
+
 ## `research`（4）
 
 - `research-next-20261102.md` — 下一步任务调研（2026-11-02）——三条线的判别性事实与可执行第一步
@@ -1269,12 +1280,6 @@
 - `rayburst-ab-20261127.md` — rayburst/aria2 GitHub release 下载 hang 的 A/B 复现与定位（D20，2026-11-27）
 - `rayburst-redirect-ab-20261127.md` — rayburst / aria2-next「GitHub release 302→Azure SAS 空等 0 字节」三档 A/B（D20，2026-11-27）
 - `rayburst-redirect-hang-20261126.md` — rayburst 下载 GitHub release hang 取证（2026-11-26，只读取证）
-
-## `repo`（3）
-
-- `repo-slim-exec-20261129.md` — 仓库减重执行（lane F，2026-11-29 晚）
-- `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
-- `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
 
 ## `sensor`（3）
 
@@ -1741,6 +1746,10 @@
 
 - `g1-23-windows-20261026.md` — G1-23 残留复核：三个长时窗（2026-10-26，日常线 vk163）
 
+## `gate`（1）
+
+- `gate-acceptance-matrix-20261201.md` — 门禁分级验收矩阵 + 待办台账漂移复验（2026-12-01）
+
 ## `greetd`（1）
 
 - `greetd-stop-verify-20261031.md` — greetd 关机卡死修复现状核对（2026-10-31）
@@ -1816,6 +1825,10 @@
 ## `mailbox`（1）
 
 - `mailbox-cleanup-20261102.md` — 邮箱整理执行报告 2026-11-02（xiaqinghuan@mail.ustc.edu.cn @ mail.ustc.edu.cn:993）
+
+## `mailctl`（1）
+
+- `mailctl-20261201.md` — mailctl-20261201 — 统一读信/查归档入口 scripts/mailctl.py
 
 ## `mainline`（1）
 
@@ -1968,6 +1981,10 @@
 ## `ssot`（1）
 
 - `ssot-merge-20261105-round2.md` — SSOT 并入第二轮回执
+
+## `style`（1）
+
+- `style-calibration-20261201.md` — 定期抽检：reviewer 批评反馈 → 本地风格校准（2026-12-01）
 
 ## `sysroot`（1）
 

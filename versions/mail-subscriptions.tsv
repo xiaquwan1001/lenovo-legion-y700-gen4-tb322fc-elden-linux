@@ -1,0 +1,31 @@
+# 内核子系统邮件列表订阅状态表 —— `scripts/mail-sub-check.py` 的唯一判据源（PITFALLS #815）。
+# 列（TAB 分隔，必须 6 列）：list<TAB>kind<TAB>status<TAB>since<TAB>evidence<TAB>note
+#   kind   = lore（vger/lists.linux.dev/lists.infradead.org：判据 = 投递后 lore 出现自己的 MID）
+#            hyperkitty（Mailman3/HyperKitty：alsa-project.org / lists.linaro.org / lists.freedesktop.org）
+#            other（GitHub/GitLab MR 等非列表通道，无订阅概念）
+#   status = confirmed | unconfirmed | unknown | not-needed   （只允许这四个）
+#            confirmed 必须带**可复现证据串**：Welcome 回执的箱/UID/时间、本人归档命中 URL、HyperKitty 归档/会员页；
+#            没证据写 unknown，不许猜（UNKNOWN 不是判据 —— 与 versions/mail-rcpt-blacklist.tsv 同纪律）。
+#   since  = 该状态可被证据支持的日期（YYYY-MM-DD）
+# 判据硬线：确认只能来自「回执 / 归档命中」，网络不可达一律 unknown（`--verify` 会给 rc=5）。
+# 事故背景：alsa-devel 从未订阅 ⇒ aw88461 v1/v2/v3 共 9 封被 nonmember hold 静默扣审（`#815`）。
+# 详见 reports/mail-sub-check-20261201.md。
+linux-kernel@vger.kernel.org	lore	confirmed	2026-11-27	https://lore.kernel.org/lkml/20261127113158.932414-1-xiaqinghuan@mail.ustc.edu.cn/t.mbox.gz HTTP 200（patches/upstream/sm8750-tnoc-periphid-20261127/SENT.md:30）	/linux-kernel/ 302→/lkml/（SKILL 坑1）；归档命中=该件未被列表扣审
+devicetree@vger.kernel.org	lore	confirmed	2026-11-17	patches/upstream/dwc3-v9-20261117/SENT.md:4（linux-devicetree 全部命中）＋patches/upstream/aw86927-v4-prep-20261124/SENT.md:6	归档 inbox 名 = /linux-devicetree/，查 /devicetree/ 得 404 是路径错不是未投
+linux-arm-msm@vger.kernel.org	lore	confirmed	2026-11-27	https://lore.kernel.org/linux-arm-msm/20261127113158.932414-1-xiaqinghuan@mail.ustc.edu.cn/t.mbox.gz HTTP 200 / 6453 B（patches/upstream/sm8750-tnoc-periphid-20261127/SENT.md:29）	主列表；两条 dpu/dsi 线程同样命中
+linux-usb@vger.kernel.org	lore	confirmed	2026-11-25	https://lore.kernel.org/linux-usb/20261125081219.3661014-1-xiaqinghuan@mail.ustc.edu.cn/（patches/upstream/dwc3-v15-20261125/SENT.md:18）	线程 4 封全在
+linux-sound@vger.kernel.org	lore	confirmed	2026-11-30	https://lore.kernel.org/linux-sound/?q=aw88461 命中 4 条（out/mail-20261201/SENT.md:61）	aw88461 v1 三封 + sashiko-bot 回帖；v3 版本按 patchwork 复核
+linux-input@vger.kernel.org	lore	confirmed	2026-11-17	patches/upstream/haptics-v2-20261117/SENT.md:4（linux-input 全部命中）＋patches/upstream/aw86927-v4-prep-20261124/SENT.md:6	2026-11-24 曾 1 h 摄取延迟（v3-prep:13/15），延迟≠未投
+linux-pm@vger.kernel.org	lore	confirmed	2026-10-27	https://lore.kernel.org/linux-pm/20261129091917.1324744-1-xiaqinghuan@mail.ustc.edu.cn/（patches/upstream/battmgr-sdp-20261129-v17/SENT.md:49）	另有 2026-10-27 /linux-pm/ 1/1（m2-a2-linuxnext SENT.md:7）
+linux-media@vger.kernel.org	lore	confirmed	2026-11-27	https://lore.kernel.org/linux-media/20261127152024.2149804-1-xiaqinghuan@mail.ustc.edu.cn/（patches/upstream/v4l2-compliance-iris-20261127/SENT.md:14）	/linux-media/<MID>/t.mbox.gz HTTP 200 / 15 377 B
+linux-remoteproc@vger.kernel.org	lore	confirmed	2026-10-27	patches/upstream/m1-pas-dtbfw-20261027/SENT.md:10（/linux-remoteproc/ 1/1、/all/ 命中）	单封投递
+linux-arm-kernel@lists.infradead.org	lore	confirmed	2026-11-27	https://lore.kernel.org/linux-arm-kernel/<cover-MID>/t.mbox.gz HTTP 200 / 6932 B（patches/upstream/coresight-moduletable-20261127/SENT.md:30）	infradead 列表，归档在 lore /linux-arm-kernel/
+linux-leds@vger.kernel.org	lore	confirmed	2026-12-01	https://lore.kernel.org/linux-leds/?q=f%3Axiaqinghuan%40mail.ustc.edu.cn&x=A （`--verify` 2026-12-01 现查：本人归档命中 1 条）	SENT.md 未记 per-list 复核（out/mail-20261202/SENT.md:41 当时被 Anubis 挡）⇒ 本行证据来自 --verify
+linux-pci@vger.kernel.org	lore	confirmed	2026-12-01	https://lore.kernel.org/linux-pci/?q=f%3Axiaqinghuan%40mail.ustc.edu.cn&x=A （`--verify` 2026-12-01 现查：本人归档命中 1 条）	/all/<MID>/raw 200（out/mail-20261202/SENT.md:39）已指向本人件；本行补 per-inbox 判据
+stable@vger.kernel.org	lore	confirmed	2026-12-01	https://lore.kernel.org/stable/?q=f%3Axiaqinghuan%40mail.ustc.edu.cn&x=A （`--verify` 2026-12-01 现查：本人归档命中 5 条）	stable 是补丁队列别名（Cc: stable 触发），归档命中说明该件未被扣审
+phone-devel@vger.kernel.org	lore	confirmed	2026-12-01	https://lore.kernel.org/phone-devel/?q=f%3Axiaqinghuan%40mail.ustc.edu.cn&x=A （`--verify` 2026-12-01 现查：本人归档命中 2 条）	早前有投递记录（out/mail-20261201/SENT.md 的 nt36536 线）；nt36536-ts-20261201 系列本身仍未投
+alsa-devel@alsa-project.org	hyperkitty	confirmed	2026-12-01	Welcome 回执 INBOX[10595] 2026-12-01T13:42:47Z Subject "Welcome to the \"Alsa-devel\" mailing list"（reports/alsa-devel-subscribe-20261201.md §0）	#815 事故列表；补办前 v1/v2/v3 共 9 封被 nonmember hold
+dri-devel@lists.freedesktop.org	hyperkitty	confirmed	2026-11-26	patches/upstream/m6-dsi-phy-v3-20261126/SENT.md:11（/dri-devel/ 同一 MID 归档，05:21:13Z）＋patches/upstream/dpu-gamma-lut-v2-20261113-sent-20261117/SENT.md:4	早于 #815 的连续投递均成功
+freedreno@lists.freedesktop.org	hyperkitty	unknown	2026-12-01	`--verify` 2026-12-01：lists.freedesktop.org/hyperkitty/search?mlist=freedreno… HTTP 404；该站 /hyperkitty/list/freedreno@… 302→lore.freedesktop.org/freedreno 也是 404；lore.kernel.org 无 /freedreno/ 收件箱	归档路径迁移后不可查 ⇒ 无 per-list 判据；真要投先确认归档面在哪
+coresight@lists.linaro.org	hyperkitty	unknown	2026-12-01	reports/coresight-list-subscribe-20261127.md §0：三条邮件路（-join@ / 回 confirm / -request@）全败，INBOX 无 Welcome；v1/v2 六封均 "awaits moderator approval"；`--verify` 2026-12-01：lists.linaro.org/archives/search?mlist=coresight… = 0 条消息	lore 无 /coresight/ 路径（SENT.md:32 得 404），不能据此判未投
+wayland-devel@lists.freedesktop.org	hyperkitty	confirmed	2026-11-29	Welcome 回执 INBOX[10510]（out/mail-20261129/SENT.md:16）＋https://lists.freedesktop.org/hyperkitty/list/wayland-devel@lists.freedesktop.org/thread/RQIUIRIBTEWWBUV7S7JTVWLLIB5XSUY2/	重发件已入 hyperkitty，In-Reply-To 指向新 MID

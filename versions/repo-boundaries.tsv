@@ -1,0 +1,52 @@
+path	kind	upstream_remote	branch	head	writable	evidence	note
+linux	symlink	ssh://git@ssh.github.com:443/GEEKiDoS/linux	elden-archive/v7.2-elden	44137cb4e92976dcb9d914c0a581159f616f3c81	no	ls -ld linux: linux -> geekidos-linux	symlink，勿再以 linux/ 引用
+geekidos-linux	symlink-fork	ssh://git@ssh.github.com:443/GEEKiDoS/linux	elden-archive/v7.2-elden	44137cb4e92976dcb9d914c0a581159f616f3c81	yes	git -C geekidos-linux remote -v; rev-parse HEAD	-> ~/elden-cache/src/geekidos-linux，7.7G 下游 payload 主树
+Y700-elden-linux	symlink-fork	https://github.com/xiaobai-Lethe/Y700-elden-linux.git	master	fcfdfba5868a4e621310ecd01cfd81b5cf510400	no	git -C Y700-elden-linux remote -v	历史 fork，28M 只读留档
+wt/nt36536-20261201	worktree	ssh://git@ssh.github.com:443/GEEKiDoS/linux	(detached)	23868db124957fdd1bab5a9a410f18a4a2707fa4	yes	git -C wt/nt36536-20261201 rev-parse --git-dir	gitdir=geekidos-linux/.git/worktrees/nt36536-20261201
+wt/fastrpc-sensorspd-test	worktree	ssh://git@ssh.github.com:443/GEEKiDoS/linux	(detached)	4da9a8b69fc85fb1dd100c63f5a1b02eb730571a	yes	git -C wt/fastrpc-sensorspd-test rev-parse --git-dir	sensor 线 topic worktree
+wt/t84-rotation-suggest	worktree	git@github.com:xiaquwan1001/lenovo-legion-y700-gen4-tb322fc-elden-linux.git (参考 remote)	main	4d294b984577c34b553c783dbe5beadbeaadf163	yes	git -C wt/t84-rotation-suggest rev-parse --git-dir	gitdir=本仓/.git，共享主仓 git
+wt/linux-7.4-rc3	broken-clone	https://mirrors.tuna.tsinghua.edu.cn/git/linux.git	(none)	(none)	no	git -C wt/linux-7.4-rc3 rev-parse HEAD 报错	599M 裸残留，可删
+wt/linux-gs-7.4-rc3	broken-clone	https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux	(none)	(none)	no	git -C wt/linux-gs-7.4-rc3 rev-parse HEAD 报错	17M 裸残留，可删
+build/elden-tree	pristine-clone	https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git	(detached)	aebb7274476403040d582c61478df8f4a7bf9cd3	no	git -C build/elden-tree remote -v	pristine 基线，只读
+build/g7-tree	worktree	https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git	(detached)	aebb7274476403040d582c61478df8f4a7bf9cd3	no	git -C build/g7-tree rev-parse --git-dir	elden-tree 的 worktree
+build/g7a-tree	worktree	https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git	(detached)	aebb7274476403040d582c61478df8f4a7bf9cd3	no	git -C build/g7a-tree rev-parse --git-dir	elden-tree 的 worktree
+build/g7b-vk185	worktree	ssh://git@ssh.github.com:443/GEEKiDoS/linux	(detached)	ec74c4795a43db620071628f43d138ff5b749b4b	yes	git -C build/g7b-vk185 rev-parse --git-dir	geekidos worktree
+build/daily	worktree	ssh://git@ssh.github.com:443/GEEKiDoS/linux	(detached)	4da9a8b69fc85fb1dd100c63f5a1b02eb730571a	yes	git -C build/daily rev-parse --git-dir	geekidos worktree，日常构建
+patches/upstream	patch-series	(none)	(none)	(none)	yes	ls patches/upstream | wc -l = 118	118 个系列目录 + SENT.md 台账
+patches-userland	patch-series	(none)	(none)	(none)	yes	ls patches-userland	用户态补丁
+build/phoc-mr-20261128	fork-clone	https://gitlab.gnome.org/World/Phosh/phoc.git	wip/edge-swipe-back	180951e09a2b308cac793aec587a9dfa2a70d894	yes	git -C build/phoc-mr-20261128 remote -v	phoc MR 工作区
+build/phoc046-edge-swipe	snapshot	(none)	master	791b56249308c262bcf695491137de9a2f8bfd6c	yes	git -C build/phoc046-edge-swipe rev-parse HEAD	无 origin，phoc 打包基
+build/phoc-baseline-20261129	worktree	(none)	(detached)	bee85fdac188dfc12ce3c7cd0188cf9f60e2e67b	yes	git -C build/phoc-baseline-20261129 rev-parse --git-dir	phoc046-edge-swipe 的 worktree
+build/sync-phoc-20261129	fork-clone	https://gitlab.gnome.org/World/Phosh/phoc.git	ime-popup-t28	5cc9041dc3b3a034809b22b0e365d6ae0b8a046a	yes	git -C build/sync-phoc-20261129 remote -v	IME 线
+build/sync-phosh-20261129	upstream-clone	https://gitlab.gnome.org/World/Phosh/phosh.git	(detached)	d587ead710b22c3f318df60ac457f44684ae0493	yes	git -C build/sync-phosh-20261129 remote -v	phosh 上游面
+build/phosh-appmenu-20261130-src	upstream-clone	https://gitlab.gnome.org/World/Phosh/phosh.git	(detached)	d587ead710b22c3f318df60ac457f44684ae0493	yes	git -C build/phosh-appmenu-20261130-src remote -v	与 sync-phosh 同 HEAD
+build/sync-stevia-20261129	upstream-clone	https://gitlab.gnome.org/World/Phosh/stevia.git	(detached)	82e042b62f58da849a29ac15eb1538833cfb667b	yes	git -C build/sync-stevia-20261129 remote -v	stevia 上游面
+build/sync-gmobile-20261129	upstream-clone	https://gitlab.gnome.org/World/Phosh/gmobile.git	(detached)	ee063f756afe51498801863412762a525fa552e0	yes	git -C build/sync-gmobile-20261129 remote -v	gmobile 上游面
+build/sync-osk-stub-20261129	upstream-clone	https://gitlab.gnome.org/guidog/phosh-osk-stub.git	(detached)	810aba74e86109f08f34af6d32632ac4d6eaaeda	yes	git -C build/sync-osk-stub-20261129 remote -v	osk-stub
+build/sync-droidloom-20261129	upstream-clone	https://github.com/denialwm/droidloom	main	bb527c6f4d8d615cca2eab7321d3ab73a2db5bc1	yes	git -C build/sync-droidloom-20261129 remote -v	droidloom G2 主路线
+build/droidloom-54-src	upstream-clone	https://github.com/denialwm/droidloom	main	bb527c6f4d8d615cca2eab7321d3ab73a2db5bc1	yes	git -C build/droidloom-54-src remote -v	与 sync-droidloom 同 HEAD
+build/droidloom-51-src	snapshot	(none)	(none)	(none)	no	ls build/droidloom-51-src	非 git 快照，可重建
+build/droidloom-52-src	snapshot	(none)	(none)	(none)	no	ls build/droidloom-52-src	非 git 快照，可重建
+build/droidloom-54-pkgs	artifact	(none)	(none)	(none)	no	ls build/droidloom-54-pkgs	打包产物
+external/qcom-linux-sdm670-7.3	reference-clone	https://salsa.debian.org/Mobian-team/devices/kernels/qcom-linux.git	(detached)	3c1fc08f46445ff63dbac5ad0fbaa960c8ffaeb8	no	git -C external/qcom-linux-sdm670-7.3 remote -v	Mobian 参考树，只读
+build/mobian-mr-20261129/qcom-linux	fork-clone-broken	git@salsa.debian.org:xuqianhui/qcom-linux.git	(none)	(none)	no	git -C build/mobian-mr-20261129/qcom-linux rev-parse HEAD 报错	我方 fork，无 checkout，待复验
+external/phoc-work/phoc	non-git	(none)	(none)	(none)	no	git -C external/phoc-work/phoc rev-parse 报「不是 Git 仓库」	旧工作残留，可弃
+external/ext-repos/LTBox	reference-clone	https://github.com/miner7222/LTBox.git	main	8f6d141c467e6039d2d605b2b1324cbada56b8f1	no	git -C external/ext-repos/LTBox remote -v	参考仓，只读
+external/ext-repos/sunuefi	reference-clone	https://github.com/slwyts/Project-SunUEFI	main	afe922bc0d9f230dd05dc0dc9435ae6d6322a31b	no	git -C external/ext-repos/sunuefi remote -v	参考仓，只读
+external/ext-repos/mu-dodge	non-git	(none)	(none)	(none)	no	git -C external/ext-repos/mu-dodge rev-parse 报错	非 git
+external/alpine-sysroot	artifact	(none)	(none)	(none)	no	ls external/alpine-sysroot	构建依赖，勿删
+external/lc-cross	artifact	(none)	(none)	(none)	no	ls external/lc-cross	交叉工具链，勿删
+external/mesa-out	artifact	(none)	(none)	(none)	no	ls external/mesa-out	构建产物
+external/aosp-vndk33	artifact	(none)	(none)	(none)	no	ls external/aosp-vndk33	vndk 参考
+build/mesa-a830-26.1.6	artifact	(none)	(none)	(none)	no	ls build/mesa-a830-26.1.6	mesa 交叉构建产物
+build/grub-arm64	artifact	(none)	(none)	(none)	no	ls build/grub-arm64	构建产物
+build/uefi-woa-prep	artifact	(none)	(none)	(none)	no	ls build/uefi-woa-prep	构建产物
+build/voice-20261129	artifact	(none)	(none)	(none)	no	ls build/voice-20261129	语音构建产物
+build/replay-20261129	artifact	(none)	(none)	(none)	no	ls build/replay-20261129	deb/复现产物
+build/phoc-src-0.58.0	snapshot	(none)	(none)	(none)	no	ls build/phoc-src-0.58.0	debian 打包快照
+build/phoc-src-0.59~rc1	snapshot	(none)	(none)	(none)	no	ls build/phoc-src-0.59~rc1	debian 打包快照
+build/phosh-src-0.58.0	snapshot	(none)	(none)	(none)	no	ls build/phosh-src-0.58.0	debian 打包快照
+build/pms-0.55.0	snapshot	(none)	(none)	(none)	no	ls build/pms-0.55.0	快照
+build/pms-0.59.0	snapshot	(none)	(none)	(none)	no	ls build/pms-0.59.0	快照
+build/pms-0.59.0-dl	snapshot	(none)	(none)	(none)	no	ls build/pms-0.59.0-dl	快照
+build/build	empty	(none)	(none)	(none)	no	ls build/build 为空	空目录，可删

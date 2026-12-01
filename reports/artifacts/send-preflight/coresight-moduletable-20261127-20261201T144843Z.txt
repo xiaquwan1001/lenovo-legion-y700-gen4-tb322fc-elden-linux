@@ -1,0 +1,249 @@
+# send-preflight receipt
+series: coresight-moduletable-20261127
+date_utc: 20261201T144843Z
+baseline_tag: v7.3.6
+tree: /tmp/send-preflight-apply-v7.3.6
+patches: 6
+  v1-0000-cover-letter.patch
+  v1-0001-coresight-ctcu-add-missing-MODULE_DEVICE_TABLE.patch
+  v1-0002-coresight-tpda-add-missing-MODULE_DEVICE_TABLE.patch
+  v2-0000-cover-letter.patch
+  v2-0001-coresight-ctcu-add-missing-MODULE_DEVICE_TABLE.patch
+  v2-0002-coresight-tpda-add-missing-MODULE_DEVICE_TABLE.patch
+
+===== v1-0000-cover-letter.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/coresight-moduletable-20261127/v1-0000-cover-letter.patch
+[FAIL] G1 git apply --check
+error: 输入中没有合法补丁（可用 "--allow-empty" 允许）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/coresight-moduletable-20261127/v1-0000-cover-letter.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v1-0000-cover-letter.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/coresight-moduletable-20261127/v1-0000-cover-letter.patch
+WARNING: Prefer a maximum 75 chars per line (possible unwrapped commit description?)
+#20: 
+  # modprobe coresight-ctcu && readlink -f /sys/bus/platform/devices/10001000.ctcu/driver
+
+ERROR: Does not appear to be a unified-diff format patch
+
+total: 1 errors, 1 warnings, 0 checks, 0 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH 0/2] coresight: add missing MODULE_DEVICE_TABLE() for CTCU and TPDA" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[FAIL] G3 checkpatch ERROR（WARNING 不判红）；ERROR 原文：
+ERROR: Does not appear to be a unified-diff format patch
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/coresight-moduletable-20261127/v1-0000-cover-letter.patch
+== patches/upstream/coresight-moduletable-20261127/v1-0000-cover-letter.patch
+   subject: coresight: add missing MODULE_DEVICE_TABLE() for CTCU and TPDA
+   长度: 正文 36 行(不含 1 行 trailer) / 最长行 89 列 / 12 段
+   RED: 正文非空行 36 > 30
+   RED: 2 行超过 75 列（最长 89）
+   RED: 段落 12 > 3
+VERDICT: RED
+[FAIL] G5 msg-style 判红（判据 = .pi/skills/upstream-kernel-style/SKILL.md）；判红项：
+       RED: 正文非空行 36 > 30
+       RED: 2 行超过 75 列（最长 89）
+       RED: 段落 12 > 3
+
+===== v1-0001-coresight-ctcu-add-missing-MODULE_DEVICE_TABLE.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/coresight-moduletable-20261127/v1-0001-coresight-ctcu-add-missing-MODULE_DEVICE_TABLE.patch
+[ok]   G1 applies clean on v7.3.6
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/coresight-moduletable-20261127/v1-0001-coresight-ctcu-add-missing-MODULE_DEVICE_TABLE.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v1-0001-coresight-ctcu-add-missing-MODULE_DEVICE_TABLE.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+[ok]   [auto-backtick] grep 'qcom,sa8775p-ctcu' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml:37:          - const: qcom,sa8775p-ctcu
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml:39:          - qcom,sa8775p-ctcu
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml:73:        compatible = "qcom,sa8775p-ctcu";
+       /tmp/send-preflight-apply-v7.3.6/drivers/hwtracing/coresight/coresight-ctcu-core.c:295:	{.compatible = "qcom,sa8775p-ctcu", .data = &sa8775p_cfgs},
+       /tmp/send-preflight-apply-v7.3.6/arch/arm64/boot/dts/qcom/glymur.dtsi:6376:			compatible = "qcom,glymur-ctcu", "qcom,sa8775p-ctcu";
+       ... (9 hits total)
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/coresight-moduletable-20261127/v1-0001-coresight-ctcu-add-missing-MODULE_DEVICE_TABLE.patch
+total: 0 errors, 0 warnings, 0 checks, 7 lines checked
+
+"[PATCH 1/2] coresight: ctcu: add missing MODULE_DEVICE_TABLE()" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/coresight-moduletable-20261127/v1-0001-coresight-ctcu-add-missing-MODULE_DEVICE_TABLE.patch
+== patches/upstream/coresight-moduletable-20261127/v1-0001-coresight-ctcu-add-missing-MODULE_DEVICE_TABLE.patch
+   subject: coresight: ctcu: add missing MODULE_DEVICE_TABLE()
+   长度: 正文 12 行(不含 2 行 trailer) / 最长行 74 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v1-0002-coresight-tpda-add-missing-MODULE_DEVICE_TABLE.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/coresight-moduletable-20261127/v1-0002-coresight-tpda-add-missing-MODULE_DEVICE_TABLE.patch
+[ok]   G1 applies clean on v7.3.6
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/coresight-moduletable-20261127/v1-0002-coresight-tpda-add-missing-MODULE_DEVICE_TABLE.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v1-0002-coresight-tpda-add-missing-MODULE_DEVICE_TABLE.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/coresight-moduletable-20261127/v1-0002-coresight-tpda-add-missing-MODULE_DEVICE_TABLE.patch
+total: 0 errors, 0 warnings, 0 checks, 7 lines checked
+
+"[PATCH 2/2] coresight: tpda: add missing MODULE_DEVICE_TABLE()" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/coresight-moduletable-20261127/v1-0002-coresight-tpda-add-missing-MODULE_DEVICE_TABLE.patch
+== patches/upstream/coresight-moduletable-20261127/v1-0002-coresight-tpda-add-missing-MODULE_DEVICE_TABLE.patch
+   subject: coresight: tpda: add missing MODULE_DEVICE_TABLE()
+   长度: 正文 8 行(不含 2 行 trailer) / 最长行 71 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v2-0000-cover-letter.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/coresight-moduletable-20261127/v2-0000-cover-letter.patch
+[FAIL] G1 git apply --check
+error: 输入中没有合法补丁（可用 "--allow-empty" 允许）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/coresight-moduletable-20261127/v2-0000-cover-letter.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v2-0000-cover-letter.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/coresight-moduletable-20261127/v2-0000-cover-letter.patch
+WARNING: Prefer a maximum 75 chars per line (possible unwrapped commit description?)
+#20: 
+  # modprobe coresight-ctcu && readlink -f /sys/bus/platform/devices/10001000.ctcu/driver
+
+ERROR: Does not appear to be a unified-diff format patch
+
+total: 1 errors, 1 warnings, 0 checks, 0 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v2 0/2] coresight: add missing MODULE_DEVICE_TABLE() for CTCU and TPDA" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[FAIL] G3 checkpatch ERROR（WARNING 不判红）；ERROR 原文：
+ERROR: Does not appear to be a unified-diff format patch
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/coresight-moduletable-20261127/v2-0000-cover-letter.patch
+== patches/upstream/coresight-moduletable-20261127/v2-0000-cover-letter.patch
+   subject: coresight: add missing MODULE_DEVICE_TABLE() for CTCU and TPDA
+   长度: 正文 27 行(不含 2 行 trailer) / 最长行 89 列 / 8 段
+   RED: 2 行超过 75 列（最长 89）
+   RED: 段落 8 > 3
+VERDICT: RED
+[FAIL] G5 msg-style 判红（判据 = .pi/skills/upstream-kernel-style/SKILL.md）；判红项：
+       RED: 2 行超过 75 列（最长 89）
+       RED: 段落 8 > 3
+
+===== v2-0001-coresight-ctcu-add-missing-MODULE_DEVICE_TABLE.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/coresight-moduletable-20261127/v2-0001-coresight-ctcu-add-missing-MODULE_DEVICE_TABLE.patch
+[ok]   G1 applies clean on v7.3.6
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/coresight-moduletable-20261127/v2-0001-coresight-ctcu-add-missing-MODULE_DEVICE_TABLE.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v2-0001-coresight-ctcu-add-missing-MODULE_DEVICE_TABLE.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+[ok]   [auto-backtick] grep 'qcom,sa8775p-ctcu' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml:37:          - const: qcom,sa8775p-ctcu
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml:39:          - qcom,sa8775p-ctcu
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml:73:        compatible = "qcom,sa8775p-ctcu";
+       /tmp/send-preflight-apply-v7.3.6/drivers/hwtracing/coresight/coresight-ctcu-core.c:295:	{.compatible = "qcom,sa8775p-ctcu", .data = &sa8775p_cfgs},
+       /tmp/send-preflight-apply-v7.3.6/arch/arm64/boot/dts/qcom/glymur.dtsi:6376:			compatible = "qcom,glymur-ctcu", "qcom,sa8775p-ctcu";
+       ... (9 hits total)
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/coresight-moduletable-20261127/v2-0001-coresight-ctcu-add-missing-MODULE_DEVICE_TABLE.patch
+WARNING: Unknown commit id 'f78d206f3d73', maybe rebased or not pulled?
+#21: 
+Fixes: f78d206f3d73 ("Coresight: Add Coresight TMC Control Unit driver")
+
+total: 0 errors, 1 warnings, 0 checks, 7 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v2 1/2] coresight: ctcu: add missing MODULE_DEVICE_TABLE()" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/coresight-moduletable-20261127/v2-0001-coresight-ctcu-add-missing-MODULE_DEVICE_TABLE.patch
+== patches/upstream/coresight-moduletable-20261127/v2-0001-coresight-ctcu-add-missing-MODULE_DEVICE_TABLE.patch
+   subject: coresight: ctcu: add missing MODULE_DEVICE_TABLE()
+   长度: 正文 12 行(不含 4 行 trailer) / 最长行 74 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v2-0002-coresight-tpda-add-missing-MODULE_DEVICE_TABLE.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/coresight-moduletable-20261127/v2-0002-coresight-tpda-add-missing-MODULE_DEVICE_TABLE.patch
+[ok]   G1 applies clean on v7.3.6
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/coresight-moduletable-20261127/v2-0002-coresight-tpda-add-missing-MODULE_DEVICE_TABLE.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v2-0002-coresight-tpda-add-missing-MODULE_DEVICE_TABLE.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/coresight-moduletable-20261127/v2-0002-coresight-tpda-add-missing-MODULE_DEVICE_TABLE.patch
+WARNING: Unknown commit id '5b7916625c01', maybe rebased or not pulled?
+#16: 
+Fixes: 5b7916625c01 ("Coresight: Add TPDA link driver")
+
+total: 0 errors, 1 warnings, 0 checks, 7 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v2 2/2] coresight: tpda: add missing MODULE_DEVICE_TABLE()" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/coresight-moduletable-20261127/v2-0002-coresight-tpda-add-missing-MODULE_DEVICE_TABLE.patch
+== patches/upstream/coresight-moduletable-20261127/v2-0002-coresight-tpda-add-missing-MODULE_DEVICE_TABLE.patch
+   subject: coresight: tpda: add missing MODULE_DEVICE_TABLE()
+   长度: 正文 8 行(不含 4 行 trailer) / 最长行 71 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/coresight-moduletable-20261127
+== 系列 coresight-moduletable-20261127：SEND.sh = patches/upstream/coresight-moduletable-20261127/SEND.sh
+== 列表收件人 3 个：coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+[FAIL] coresight@lists.linaro.org                 hyperkitty  unknown    since 2026-12-01 | lore 无 /coresight/ 路径（SENT.md:32 得 404），不能据此判未投
+[ok]   linux-arm-kernel@lists.infradead.org       lore        confirmed  since 2026-11-27
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：1/3 个列表未确认订阅 ⇒ 拒发（先订阅 + 拿 Welcome 回执）
+   --list coresight@lists.linaro.org   # 看确认路径与本轮该拿什么回执
+[FAIL] G6 有列表未确认订阅 ⇒ 拒发（先订阅 + 拿 Welcome 回执）；未确认项：
+       [FAIL] coresight@lists.linaro.org                 hyperkitty  unknown    since 2026-12-01 | lore 无 /coresight/ 路径（SENT.md:32 得 404），不能据此判未投
+
+===== verdict =====
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+script_sha256: c13cc0be2d31edb4440a542f47120ecc501bf399e99092d0244e38264e0494d3
+PREFLIGHT_FAIL coresight-moduletable-20261127 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/coresight-moduletable-20261127-20261201T144843Z.txt 20261201T144843Z c13cc0be2d31edb4440a542f47120ecc501bf399e99092d0244e38264e0494d3

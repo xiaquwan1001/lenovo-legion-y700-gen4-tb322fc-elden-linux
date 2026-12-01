@@ -78,6 +78,22 @@ scripts/msg-style-check.py --selftest            # 内置 5 例
 ```
 退出码：0 = 绿；1 = 有判红项；2 = 仅判 warn。判红必须改完再投，warn 逐条人工裁决。
 
+## 定期抽检 cadence（2026-12-01 立）
+
+- **频率**：每次「在飞系列」有新 review/拒信/撞车事件后，以及每轮查漏补缺轮收尾时，跑一次抽检；
+  长期无事件则**每 7 天**例行一次。
+- **命令**：
+  ```bash
+  timeout -k 5 60 python3 scripts/style-calibration.py collect --from-local   # 离线，仓内证据
+  timeout -k 5 300 python3 scripts/style-calibration.py report --top 5 --out reports/style-calibration-<date>.md
+  python3 scripts/style-calibration.py --selftest   # 改过分类规则后必跑
+  ```
+- **台账** = `versions/style-calibration.tsv`（date/source/reviewer/category/my_snippet/rule/status）。
+  **判据：新批评 24 h 内进台账**（source 列必须指回可核文件:行或 MID）；
+  **同 category 重复 ≥2 次必须升级**成 `scripts/msg-style-check.py` 机检规则或本技能硬线，
+  不能只留人工判据。
+- 联网抽检（lore t.mbox.gz）失败时降级为 `--from-local`，降级记录写进当日报告，不算阻塞。
+
 ## 外发收尾
 发完按 `AGENTS.md` 外发策略报备（MID/链接/日志/lore 复核写进对应 `SENT.md`）；
 被批 verbose 后重发时，cover 里加一行 `interdiff` 说明删了什么。
