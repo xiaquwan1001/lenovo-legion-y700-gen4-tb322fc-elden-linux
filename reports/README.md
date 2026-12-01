@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：955
+- 报告总数：956
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -212,6 +212,7 @@
 | `mu` | 1 | `mu-memmap-20261115.md` |
 | `native` | 1 | `native-apk-install-feasibility-20261128.md` |
 | `net` | 1 | `net-https-mtu-rootcause-20261018.md` |
+| `novatek` | 1 | `novatek-touch-upstream-prep-20261201.md` |
 | `odirect` | 1 | `odirect-sha-gate-20261120.md` |
 | `onkernel` | 1 | `onkernel-20261123-h2.md` |
 | `optional` | 1 | `optional-9-applycheck-20261113.md` |
@@ -1773,6 +1774,10 @@
 ## `net`（1）
 
 - `net-https-mtu-rootcause-20261018.md` — 设备网络：git / curl / apk 不通 —— 两个独立根因与长期修复
+
+## `novatek`（1）
+
+- `novatek-touch-upstream-prep-20261201.md` — NT36536 触屏驱动上游化可行性（N1 核实 + 三种提交形状 + 两个前置风险）2026-12-01
 
 ## `odirect`（1）
 
