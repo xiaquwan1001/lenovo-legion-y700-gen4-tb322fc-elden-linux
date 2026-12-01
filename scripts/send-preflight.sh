@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # send-preflight.sh — 投递前组合预检（恢复条件②，TASKS/UPSTREAM.md §7）。
 #
-# 为什么存在（2026-12-03）：
+# 为什么存在（2026-12-01）：
 #   12-02 三枚 binding 被拒/判废（PITFALLS #813：claim 只许对 pristine 树取证），
 #   §7 暂停令的恢复条件② = 「claim 校验输出接进发送预检（缺件即拒发）」。
 #   本脚本把五道门串成一次调用，产出可 grep 的 receipt，供 SEND 模板强制引用。
@@ -74,7 +74,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-# ---- --self-test：钉住两个曾经存在的放行洞（2026-12-03 父代理复核）----
+# ---- --self-test：钉住两个曾经存在的放行洞（2026-12-01 父代理复核）----
 # 例1：FAIL 系列 ⇒ rc=1 且 stdout+receipt 均无 PREFLIGHT_OK（红门不得印 OK）。
 # 例2：伪造含 VERDICT: FAIL 的 receipt ⇒ SEND 模板 exit 1（模板不靠 OK 行单独放行）。
 if [ "$SELF_TEST" = 1 ]; then
@@ -211,7 +211,7 @@ for p in "${PATCHES[@]}"; do
   printf '%s\n' "$out" | tail -20 >> "$RECEIPT"
   if printf '%s\n' "$out" | grep -q '^ERROR:'; then
     say "[FAIL] G3 checkpatch ERROR（WARNING 不判红）；ERROR 原文："
-    # ERROR 原文必须进 stdout 与 receipt，否则无法定位（2026-12-03 父代理复核指出）
+    # ERROR 原文必须进 stdout 与 receipt，否则无法定位（2026-12-01 父代理复核指出）
     printf '%s\n' "$out" | grep '^ERROR:' | head -20 | tee -a "$RECEIPT"
     FAIL=1
   else
@@ -262,7 +262,7 @@ else say "VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）"; fi
 say "script_sha256: $SHA"
 # 绿/红单行标记（SEND 模板判据 = OK 行存在 + receipt 无 VERDICT: FAIL + <24h）。
 # ★ FAIL 时**不得**出现 PREFLIGHT_OK 字样（stdout 与 receipt 都不能）：模板 grep 的是
-#   PREFLIGHT_OK，红门若也印 OK 行 = 红门放行（2026-12-03 父代理复核发现的放行洞）。
+#   PREFLIGHT_OK，红门若也印 OK 行 = 红门放行（2026-12-01 父代理复核发现的放行洞）。
 if [ $FAIL -eq 0 ]; then
   say "PREFLIGHT_OK $NAME $RECEIPT $UTC $SHA"
 else

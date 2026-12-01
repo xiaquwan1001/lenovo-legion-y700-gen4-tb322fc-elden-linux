@@ -4,16 +4,16 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：999
+- 报告总数：1001
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
-| `upstream` | 40 | `upstream-style-audit-20261203.md` |
+| `upstream` | 41 | `upstream-drift-20261201.md` |
 | `droidloom` | 35 | `droidloom-rotation-20261130.md` |
-| `mail` | 33 | `mail-channel-hardening-20261203.md` |
+| `mail` | 33 | `mail-bounce-audit-20261201.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `comm` | 30 | `comm-track-20261130-b.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
@@ -34,7 +34,7 @@
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
 | `phoc` | 9 | `phoc-xwayland-path-fix-20261130.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
-| `t82` | 9 | `t82-binding-send-dwc3-20261203.md` |
+| `t82` | 9 | `t82-binding-send-20261202.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
 | `limbus` | 8 | `limbus-appsealing-20261129.md` |
@@ -43,7 +43,7 @@
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
-| `t83` | 7 | `t83-bdf-kernel-prereq-20261203.md` |
+| `t83` | 7 | `t83-a-class-firmware-swap-20261201.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `disk` | 6 | `disk-audit-20261126.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
@@ -67,7 +67,7 @@
 | `research` | 4 | `research-next-20261102.md` |
 | `stevia` | 4 | `stevia-127-trace-20261201.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
-| `t84` | 4 | `t84-phosh-1165-comment-20261203.md` |
+| `t84` | 4 | `t84-phosh-1165-comment-20261201.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
@@ -113,7 +113,7 @@
 | `debian` | 2 | `debian-root-accounts-sensors-20261026.md` |
 | `docs` | 2 | `docs-slim-20261114.md` |
 | `dts` | 2 | `dts-v10-sashiko-20261126.md` |
-| `elden` | 2 | `elden-dts-v12-prep-20261203.md` |
+| `elden` | 2 | `elden-dts-v12-prep-20261201.md` |
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
 | `gtk4` | 2 | `gtk4-row-activation-automation-20261130.md` |
@@ -123,10 +123,11 @@
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
-| `patch` | 2 | `patch-claim-check-20261203.md` |
+| `patch` | 2 | `patch-claim-check-20261201.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
+| `send` | 2 | `send-approval-gate-20261201.md` |
 | `shutdown` | 2 | `shutdown-console-spam-20261125.md` |
 | `t14` | 2 | `t14-s3s4s6-offline-verify-20261114.md` |
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
@@ -144,7 +145,7 @@
 | `a` | 1 | `a-slot-h5-three-way-20261121.md` |
 | `a830` | 1 | `a830-upstream-diff-20261129.md` |
 | `adsp` | 1 | `adsp-pd-leak-static-analysis-20261129.md` |
-| `alsa` | 1 | `alsa-devel-subscribe-20261203.md` |
+| `alsa` | 1 | `alsa-devel-subscribe-20261201.md` |
 | `arch` | 1 | `arch-audit-20261127.md` |
 | `assets` | 1 | `assets-inventory-20261023.md` |
 | `atspi` | 1 | `atspi-probe-20261130.md` |
@@ -240,12 +241,11 @@
 | `qca` | 1 | `qca-fw-download-suspend-20261021.md` |
 | `reboot` | 1 | `reboot-bootloader-by-kernel-20261125.md` |
 | `rebuild` | 1 | `rebuild-corrupt-img-20261102.md` |
-| `reject` | 1 | `reject-handling-20261203.md` |
+| `reject` | 1 | `reject-handling-20261201.md` |
 | `replay` | 1 | `replay-2026-10-17-m1-73-vk127.md` |
 | `reports` | 1 | `reports-index-backfill-20261127.md` |
 | `resource` | 1 | `resource-revue-20261119.md` |
 | `rime` | 1 | `rime-completer-userdir-20261124.md` |
-| `send` | 1 | `send-approval-gate-20261203.md` |
 | `shellcheck` | 1 | `shellcheck-fix-20261120.md` |
 | `sn` | 1 | `sn-anchoring-audit-20261113.md` |
 | `ssot` | 1 | `ssot-merge-20261105-round2.md` |
@@ -373,13 +373,14 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
-## `upstream`（40）
+## `upstream`（41）
 
-- `upstream-style-audit-20261203.md` — 上游风格偏好专项：规则提炼 + 全仓在飞系列审计（2026-12-03）
-- `upstream-watch-20261203.md` — 上游巡查（只读）— 三枚 binding + 0004 dwc3 + phosh #1165 评论
 - `upstream-drift-20261201.md` — 12-09 到期件 · 上游漂移核对（只读，2026-11-30 lane）
 - `upstream-readiness-audit-20261201.md` — 上游化完成度审计（对抗「AI 建议清单」逐条核对，2026-12-01）
 - `upstream-rebase-prep-20261201.md` — M 系列 12-09 到期件 · rebase 备料（2026-12-01 lane，纯本地，零投递）
+- `upstream-style-audit-20261201.md` — 上游风格偏好专项：规则提炼 + 全仓在飞系列审计（2026-12-01）
+- `upstream-style-remediation-20261201.md` — 上游风格整改（实测驱动）：5 个未投系列 commit message / cover 全绿（2026-12-01）
+- `upstream-watch-20261201.md` — 上游巡查（只读）— 三枚 binding + 0004 dwc3 + phosh #1165 评论
 - `upstream-context-mining-20261130.md` — 上游语境提取：guidog 的批评到底该怎么落实（T79，2026-11-30）
 - `upstream-issues-mining-20261130.md` — 上游 issue 面语境提取 + **官方 GenAI 政策**（T79 补齐，2026-11-30）
 - `upstream-open-issues-dedupe-20261130.md` — 提 MR 前先查的历史诉求台账（phosh / phoc / phosh-mobile-settings，2026-11-30）
@@ -456,9 +457,9 @@
 
 ## `mail`（33）
 
-- `mail-channel-hardening-20261203.md` — 邮件通道整改：alsa-devel 订阅状态核实 + 死地址黑名单机制化（2026-12-03）
-- `mail-triage-20261203.md` — 邮件巡检报告 2026-12-03 — 重点找否定类回信
 - `mail-bounce-audit-20261201.md` — 退信审计：aw88461 三版共 9 封退信，真因 = Cc 里的下游死地址（2026-12-01）
+- `mail-channel-hardening-20261201.md` — 邮件通道整改：alsa-devel 订阅状态核实 + 死地址黑名单机制化（2026-12-01）
+- `mail-triage-20261201.md` — 邮件巡检报告 2026-12-01 — 重点找否定类回信
 - `mail-inbox-20261121.md` — 上游邮件收件核查（窗口 2026-11-15T00:00Z → 2026-11-21T02:00Z）
 - `mail-triage-20261121-night.md` — 邮件/上游 夜间分诊（2026-11-21T02:00Z → 13:10Z，只收信与核对、**零发信**）
 - `mail-inbox-20261118.md` — 上游邮件收件核查（截止 2026-11-17 13:40 UTC / 11-17 21:40 CST）
@@ -852,15 +853,15 @@
 
 ## `t82`（9）
 
-- `t82-binding-send-dwc3-20261203.md` — T82 0004 dwc3 `usb-psy-name` binding 投递报告（2026-12-03）
-- `t82-binding-whitelist-20261203.md` — T82 第二件：本地 binding 白名单 + 白名单内外分计（2026-12-03）
-- `t82-pcie-vdda-fix-20261203.md` — T82 · pcie vdda drop 项落地包（2026-12-03）
-- `t82-send-preflight-20261203.md` — T82 send-preflight 落地报告（2026-12-03）
 - `t82-binding-send-20261202.md` — T82 三枚 binding 补丁投递报告（2026-12-02）
+- `t82-binding-send-dwc3-20261201.md` — T82 0004 dwc3 `usb-psy-name` binding 投递报告（2026-12-01）
+- `t82-binding-whitelist-20261201.md` — T82 第二件：本地 binding 白名单 + 白名单内外分计（2026-12-01）
 - `t82-dt-conformance-batch2-20261201.md` — T82 第三件（batch2）：fix-binding 条目逐条坐实 + 新缺口草案
 - `t82-dt-conformance-ledger-20261201.md` — T82 第二件：45 条 dtbs_check 诊断 → 可执行台账 + 安全子集 patch 草案
 - `t82-fixdts-deviceplan-20261201.md` — T82 最后一块：fix-dts 逐条「设备窗最小动作」或「能不能改成机判」
+- `t82-pcie-vdda-fix-20261201.md` — T82 · pcie vdda drop 项落地包（2026-12-01）
 - `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
+- `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
 
 ## `userland`（9）
 
@@ -952,13 +953,13 @@
 
 ## `t83`（7）
 
-- `t83-bdf-kernel-prereq-20261203.md` — T83 · BDF 件的内核前置：让 7.3.6 树真的去读 `board-2.bin`（草案，不上机）
-- `t83-device-readonly-forensics-20261203.md` — T83 三件固件替换前的设备只读取证（2026-12-03）
-- `t83-device-window-plan-20261203.md` — T83 设备窗执行预案 · haptic / BDF / speaker ACF（2026-12-03，host 侧）
-- `t83-haptic-device-window-20261203.md` — T83 haptic 件的真实设备窗（2026-12-03）
 - `t83-a-class-firmware-swap-20261201.md` — T83 · A 类「零成本减负 3 件」离线备件 + 可回滚脚本（2026-12-01，未上机）
+- `t83-bdf-kernel-prereq-20261201.md` — T83 · BDF 件的内核前置：让 7.3.6 树真的去读 `board-2.bin`（草案，不上机）
+- `t83-device-readonly-forensics-20261201.md` — T83 三件固件替换前的设备只读取证（2026-12-01）
+- `t83-device-window-plan-20261201.md` — T83 设备窗执行预案 · haptic / BDF / speaker ACF（2026-12-01，host 侧）
 - `t83-fwgen-acf-20261201.md` — T83-A #16：speaker ACF（awinic/y700-gen4-speakers.bin）解析 + 只留 REG 段自造件判定
 - `t83-fwgen-haptic-bdf-20261201.md` — T83 · A/G 类「真自造」两件：haptic 波形 + ath12k BDF 容器（2026-12-01，host 侧）
+- `t83-haptic-device-window-20261201.md` — T83 haptic 件的真实设备窗（2026-12-01）
 
 ## `waydroid`（7）
 
@@ -1137,7 +1138,7 @@
 
 ## `t84`（4）
 
-- `t84-phosh-1165-comment-20261203.md` — T84 phosh #1165 评论发帖实录 — 2026-12-01/03
+- `t84-phosh-1165-comment-20261201.md` — T84 phosh #1165 评论发帖实录 — 2026-12-01/03
 - `t84-rotate-button-ui-20261201.md` — T84 第二步：旋转建议按钮 UI（layer-shell 小圆钮）+ 位置几何机判
 - `t84-rotation-suggest-mvp-20261201.md` — T84 第一步：phosh 旋转意图状态机（suggested-transform）+ 机判脚本
 - `t84-t85-upstream-verdict-20261201.md` — T84/T85 上游判定：该不该发、发到哪（含查重）— 2026-12-01/03
@@ -1398,7 +1399,7 @@
 
 ## `elden`（2）
 
-- `elden-dts-v12-prep-20261203.md` — elden-dts-v12 备料（2026-12-03）
+- `elden-dts-v12-prep-20261201.md` — elden-dts-v12 备料（2026-12-01）
 - `elden-v10-vin-supply-20261126.md` — elden 板 DTS v9 2/2「缺 vin*-supply」定因 + v10 备料（2026-11-26）
 
 ## `f2fs`（2）
@@ -1448,7 +1449,7 @@
 
 ## `patch`（2）
 
-- `patch-claim-check-20261203.md` — patch-claim-check：修前向门禁（2026-12-03）
+- `patch-claim-check-20261201.md` — patch-claim-check：修前向门禁（2026-12-01）
 - `patch-delivery-audit-20261107.md` — 上游补丁资产「投递状态」逐目录对账 — 2026-11-07
 
 ## `pstore`（2）
@@ -1465,6 +1466,11 @@
 
 - `route-b-impl-20261108.md` — 路线 B 实现回执 — D1 补丁 + D2 构建（2026-11-08）
 - `route-b-r56-20261108.md` — R56 — ESP-first Loader 面板可见标记 + Pname 修复
+
+## `send`（2）
+
+- `send-approval-gate-20261201.md` — 发信前二次核对闸门（send-approval）上线报告（2026-12-01）
+- `send-preflight-g5-20261201.md` — send-preflight 接入 G5 msg-style 风格门（2026-12-01）
 
 ## `shutdown`（2）
 
@@ -1548,7 +1554,7 @@
 
 ## `alsa`（1）
 
-- `alsa-devel-subscribe-20261203.md` — 补办 alsa-devel 邮件列表订阅（2026-12-01 夜，实际执行）
+- `alsa-devel-subscribe-20261201.md` — 补办 alsa-devel 邮件列表订阅（2026-12-01 夜，实际执行）
 
 ## `arch`（1）
 
@@ -1932,7 +1938,7 @@
 
 ## `reject`（1）
 
-- `reject-handling-20261203.md` — T82 拒信处置 + claim 证据来源审计（2026-12-03）
+- `reject-handling-20261201.md` — T82 拒信处置 + claim 证据来源审计（2026-12-01）
 
 ## `replay`（1）
 
@@ -1949,10 +1955,6 @@
 ## `rime`（1）
 
 - `rime-completer-userdir-20261124.md` — Rime completer 的 user-data：真因、`deployment_tasks.cc:90` 语义、修复与免触摸验证（2026-11-24 D3 主机侧）
-
-## `send`（1）
-
-- `send-approval-gate-20261203.md` — 发信前二次核对闸门（send-approval）上线报告（2026-12-03）
 
 ## `shellcheck`（1）
 

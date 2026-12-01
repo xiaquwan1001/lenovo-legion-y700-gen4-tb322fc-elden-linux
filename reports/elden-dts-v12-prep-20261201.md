@@ -1,9 +1,9 @@
-# elden-dts-v12 备料（2026-12-03）
+# elden-dts-v12 备料（2026-12-01）
 
 > 任务：把本轮 DTS 侧修正（pcie `vdda-supply` 删行）整成可投的后续系列草案。
-> 输入：`reports/t82-pcie-vdda-fix-20261203.md`（§6 父代理更正必读）、
+> 输入：`reports/t82-pcie-vdda-fix-20261201.md`（§6 父代理更正必读）、
 > `reports/t82-fixdts-deviceplan-20261201.md`、`patches/upstream/elden-dts-v11-20261126/`（体例）。
-> 唯一写入 = `patches/upstream/elden-dts-v12-20261203/**` + 本文件。零 commit、零投递、日常线树未动、v11 目录未动。
+> 唯一写入 = `patches/upstream/elden-dts-v12-20261201/**` + 本文件。零 commit、零投递、日常线树未动、v11 目录未动。
 
 ## 1. v12 收录判定
 
@@ -11,7 +11,7 @@
 
 | 项 | 理由一行 | 依据 |
 |---|---|---|
-| **收**：pcie0 删 `vdda-supply`（v12-0001，1 行删除） | 同轨 `vreg_l1f_0p88` 由 `&pcie0_phy` 的 `vdda-phy-supply` 继续申请，删行是供电无操作；与上游全部板级 DT 约定一致 | `reports/t82-pcie-vdda-fix-20261203.md` §2（父代理 §6 复核「成立」）；上游 `qcom,pcie-sm8550.yaml` v7.3.5/7.3.6 无 supply 字样；`pcie-qcom.c:1007-1013` + dummy regulator 回退 |
+| **收**：pcie0 删 `vdda-supply`（v12-0001，1 行删除） | 同轨 `vreg_l1f_0p88` 由 `&pcie0_phy` 的 `vdda-phy-supply` 继续申请，删行是供电无操作；与上游全部板级 DT 约定一致 | `reports/t82-pcie-vdda-fix-20261201.md` §2（父代理 §6 复核「成立」）；上游 `qcom,pcie-sm8550.yaml` v7.3.5/7.3.6 无 supply 字样；`pcie-qcom.c:1007-1013` + dummy regulator 回退 |
 | **不收**：D03（gcc power-domains 裁 MX） | 裁错会打挂 UFS/PCIE/GPU 时钟链，**需设备窗** | fix-dts 计划 §D03/§6 |
 | **不收**：D15/D16（q6apm dais iommus 4→2） | 改 ADSP 音频 SMMU stream 映射，**需设备窗**（放音频验 context fault） | 同上 §D15/16/§6 |
 | **不收**：D28/D29（mdss iommus 归位） | 改显示链 SMMU 附件与故障域，**需设备窗**（冷起 fbcon 判据） | 同上 §D28/29/§6 |
@@ -31,7 +31,7 @@ t82-pcie §6：`sm8750-lenovo-elden.dts` 不在 mainline，0005 单发对干净 
 
 ## 3. 产物
 
-`patches/upstream/elden-dts-v12-20261203/`：
+`patches/upstream/elden-dts-v12-20261201/`：
 
 | 文件 | 说明 |
 |---|---|

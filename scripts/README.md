@@ -108,7 +108,7 @@
 | `scripts/mail-draft-check.py` | 投递前静态核对 `send-mail-ustc.py` 草稿（离线，零网络）。 | 26 |
 | `scripts/mail-rcpt-check.py` | 发信前逐收件人做 SMTP RCPT 预检（空发件人 + 不投数据）。 | 21 |
 | `scripts/mobian-daily-baseline.sh` | 把 Debian/Mobian 目标根补齐到「日用可用」（幂等；主机侧驱动） | 38 |
-| `scripts/msg-style-check.py` | 内核补丁 commit message 风格门（2026-12-03，判据 = Konrad Dybcio 原话， | 6 |
+| `scripts/msg-style-check.py` | 内核补丁 commit message 风格门（2026-12-01，判据 = Konrad Dybcio 原话， | 6 |
 | `scripts/osk-flows-selftest.sh` | scripts/osk-flows.sh 的离线自检（**绝不连设备**） | 6 |
 | `scripts/osk-flows.sh` | 把 phosh/Stevia 侧四件「真人手指」验收改成**机器判据**（T55 / T49 / T58 / T28） | 27 |
 | `scripts/out-archive.py` | out/*.img 归档器 —— out/ 只留在用件与取证件，历史镜像 mv 到 backup/out-history-<date>/。 | 65 |
@@ -122,7 +122,7 @@
 | `scripts/rootfs-image-check.py` | 磁盘根 ext4 镜像「能不能起 / 能不能登入」的写前门（主机侧，只读） | 6 |
 | `scripts/doctor/s07-08-docs.py` | check-doctor §7/§8 入口文档与索引对账（纯文本判据）。 | 46 |
 | `scripts/doctor/s16-tasks-counts.py` | check-doctor §16：TASKS §0 手写数字 ↔ 计数脚本自动比对。 | 17 |
-| `scripts/send-approval.sh` | — 发信前「用户显式二次核对」的申请/批准台账（2026-12-03 用户要求）。 | 1 |
+| `scripts/send-approval.sh` | — 发信前「用户显式二次核对」的申请/批准台账（2026-12-01 用户要求）。 | 1 |
 | `scripts/send-preflight.sh` | 投递前组合预检（恢复条件②，TASKS/UPSTREAM.md §7）。 | 5 |
 | `scripts/serial-console.sh` | 设备串口控制台（/dev/ttyACM0）的**唯一仲裁入口** | 2 |
 | `scripts/sleep-policy.sh` | 设备「待机策略」开关：待机（关屏）时是否允许 SSH/网络继续可用 | 3 |
@@ -193,7 +193,7 @@
 | `scripts/fix-logind-poweroff.sh` | make logind's Power Off / Restart helpers actually | 30 |
 | `scripts/flash-b.sh` | Flash a mainline boot image into slot b *from inside Linux* — no fastboot needed. | 128 |
 | `scripts/flash-recovery.sh` | 从 Linux 里把镜像写进 recovery 分区（默认 recovery_b），无需 fastboot。 | 29 |
-| `scripts/fw-device-window.sh` | T83 三件固件的「设备窗执行预案」（2026-12-03） | 32 |
+| `scripts/fw-device-window.sh` | T83 三件固件的「设备窗执行预案」（2026-12-01） | 32 |
 | `scripts/g1-22-dpms-test.sh` | 在设备上定量测试「熄屏（DPMS off）→ 回归」。 | 19 |
 | `scripts/gpt-dump.sh` | 在设备（mainline Linux）上 dump LUN0 GPT 主/备表 | 30 |
 | `scripts/gpt-minimal-build.py` | 生成「最小可控」GPT（LUN0 减分区 + 单 Linux 大分区；LUN4 只删 Android GKI）。 | 12 |

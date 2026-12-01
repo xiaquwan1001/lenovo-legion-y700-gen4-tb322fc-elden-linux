@@ -136,15 +136,15 @@
 
 ## 7. git 状态（实测两次，**期间被并发会话改动**）
 
-- **快照 A（12:58Z，巡查开始）**：` M .pi/plans/2026-12-01-查漏补缺派发.md`、` M scripts/gate-board-dts-pure-upstream.sh`、` M versions/dt-pure-upstream-baseline.tsv`，另有 6 个未跟踪件（`patches/upstream/.../0005-*.patch`、`reports/t82-binding-whitelist-20261203.md`、`reports/t82-pcie-vdda-fix-20261203.md`、`reports/t83-device-readonly-forensics-20261203.md`、`reports/t84-phosh-1165-comment-20261203.md`、`versions/dt-local-binding-whitelist.tsv`）。
+- **快照 A（12:58Z，巡查开始）**：` M .pi/plans/2026-12-01-查漏补缺派发.md`、` M scripts/gate-board-dts-pure-upstream.sh`、` M versions/dt-pure-upstream-baseline.tsv`，另有 6 个未跟踪件（`patches/upstream/.../0005-*.patch`、`reports/t82-binding-whitelist-20261201.md`、`reports/t82-pcie-vdda-fix-20261201.md`、`reports/t83-device-readonly-forensics-20261201.md`、`reports/t84-phosh-1165-comment-20261201.md`、`versions/dt-local-binding-whitelist.tsv`）。
 - **快照 B（13:12Z，写入本文件后）**：
 
 ```
  M PITFALLS/README.md
  M out/mail-20261202/SENT.md
 ?? "PITFALLS/sessions/813-binding与驱动claim只许对pristine上游树取证-本地payload循环自证.md"
-?? reports/mail-triage-20261203.md
-?? reports/upstream-watch-20261203.md          ← **我写的（本轮唯一写入）**
+?? reports/mail-triage-20261201.md
+?? reports/upstream-watch-20261201.md          ← **我写的（本轮唯一写入）**
 ```
 
 A→B 的差异（A 里的 3 个 M 与 6 个 untracked 消失、出现新的 M/untracked）**不是本代理所为**——本代理全程只读，唯一 `write` 目标是本文件。⇒ 同仓另有会话在跑（父代理或其并行子代理），对整树 clean 状态**不予断言**。

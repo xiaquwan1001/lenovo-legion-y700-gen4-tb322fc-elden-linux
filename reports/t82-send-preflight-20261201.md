@@ -1,4 +1,4 @@
-# T82 send-preflight 落地报告（2026-12-03）
+# T82 send-preflight 落地报告（2026-12-01）
 
 对应 `TASKS/UPSTREAM.md` §7 投递暂停令的恢复条件 ①②。本轮不 commit、不发任何邮件。
 

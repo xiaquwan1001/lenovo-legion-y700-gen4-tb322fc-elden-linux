@@ -1,5 +1,5 @@
 # path	kind	reason	reopen_when	owner_report
-# 纯上游 dtbs 门的「本地 keep-local binding」白名单（T82 第二件，2026-12-03）。
+# 纯上游 dtbs 门的「本地 keep-local binding」白名单（T82 第二件，2026-12-01）。
 # 行数 = 8，来源 = reports/local-binding-audit-20261201.md §0 总表结论 keep-local 的 8 个文件
 # （#3 #4 #6 #7 #8 #9 #11 #14；#19 nt36536-ts 与 #24 wl2868c 是「合入/换基线即删」的临时件，
 #  按审计结论不属 keep-local，故不入表）。

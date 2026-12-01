@@ -1,6 +1,6 @@
-# T82 第二件：本地 binding 白名单 + 白名单内外分计（2026-12-03）
+# T82 第二件：本地 binding 白名单 + 白名单内外分计（2026-12-01）
 
-> 轮次：2026-12-03 · 唯一写入 = `versions/dt-local-binding-whitelist.tsv`（新）、
+> 轮次：2026-12-01 · 唯一写入 = `versions/dt-local-binding-whitelist.tsv`（新）、
 > `scripts/gate-board-dts-pure-upstream.sh`（改）、`versions/dt-pure-upstream-baseline.tsv`（只加注释）、
 > 本文件。不 commit、不改 `scripts/check-doctor.sh` 与其他脚本、不碰设备、不派二级代理。
 > 槽位：`build-slot take y700-elden:wl --jobs 6`（id `204001-3137124-y700-elden_wl`），收工 `drop`。
@@ -93,7 +93,7 @@ SELF-TEST PASS：… 白名单两栅 35+10=45（rc=0），删掉一条后白名�
 | ② | 不带 `--whitelist` = 45（不回归） | `run A=1`、`run C=45`、`判据: run C = 45 = 基线 45 ✅`、**rc=0**（`/tmp/gtwl-run-full.log`） |
 | ③ | 带 `--whitelist` 两数相加 = 45 | `35 + 10 = 45`，rc=0（`/tmp/gtwl-run-wl.log`） |
 | ④ | `--self-test` 正负例 | 4/4 全绿，SELF-TEST PASS（`/tmp/gtwl-selftest.log`） |
-| ⑤ | `check-doctor.sh --fast` | `汇总: FAIL=0  WARN=1`（WARN = `reports/t83-device-readonly-forensics-20261203.md` 无人引用，**兄弟轮的产物**，与本轮无关） |
+| ⑤ | `check-doctor.sh --fast` | `汇总: FAIL=0  WARN=1`（WARN = `reports/t83-device-readonly-forensics-20261201.md` 无人引用，**兄弟轮的产物**，与本轮无关） |
 | ⑥ | `git status --porcelain` | 本轮的 4 个文件齐全（见下）；其余是在跑的兄弟任务写入（`t82-pcie-vdda-fix`、`t83-…`、`t84-…`、`.pi/plans/…` ），非本轮产物 |
 
 附加（判据方向的反向验证）：`--whitelist --expect 45` ⇒ **rc=1**（`白名单外 = 35 ≠ --expect 45 ❌`）。
@@ -105,7 +105,7 @@ SELF-TEST PASS：… 白名单两栅 35+10=45（rc=0），删掉一条后白名�
  M scripts/gate-board-dts-pure-upstream.sh
  M versions/dt-pure-upstream-baseline.tsv
 ?? versions/dt-local-binding-whitelist.tsv
-?? reports/t82-binding-whitelist-20261203.md
+?? reports/t82-binding-whitelist-20261201.md
 ```
 
 `git diff --stat`（脚本 + 账本）：`222 +++++++++++++++++++++++++++-----` / `16 +++`——账本是纯注释新增，

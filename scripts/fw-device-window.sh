@@ -1,5 +1,5 @@
 #!/bin/bash
-# fw-device-window.sh — T83 三件固件的「设备窗执行预案」（2026-12-03）
+# fw-device-window.sh — T83 三件固件的「设备窗执行预案」（2026-12-01）
 #
 # 对象（真源 = 下方 item_rows()；产物在 reports/artifacts/t83-fwgen/，
 #       登记 sha/size 与该目录 MANIFEST.txt 逐字一致）：
@@ -49,7 +49,7 @@
 # 不变量：
 #   · 设备写文件只走 scripts/device-ctl put|get（scp→.dctl-new→两侧 sha256→原子 mv→复核，PITFALLS #800）；
 #     本脚本不裸 ssh 写文件、不 `ssh 'cat > f'`。
-#   · 备份目录固定 FW_BACKUP_DIR（默认 /root/fw-backup-20261203/，与 T83 前一批 20261201 分开），
+#   · 备份目录固定 FW_BACKUP_DIR（默认 /root/fw-backup-20261201/，与 T83 前一批 20261201 分开），
 #     备份动作 = get 原件到宿主 → put 到备份目录 → 复核设备侧备份 sha == 原件 sha；并写 ledger.tsv。
 #   · 任一步失败（上传 sha 不符 / 落位后回读不符）⇒ 立即用备份把该件复位并复核，再返回 rc=1。
 #   · BDF 的重新 probe **不用 unbind**（本机实测 unbind 活设备会挂内核，scripts/ath12k-retry.sh 头注）；
@@ -69,7 +69,7 @@ DCTL="$SELFDIR/device-ctl"
 FW_DEV_ROOT=${FW_DEV_ROOT:-/lib/firmware}
 FW_VENDOR_ROOT=${FW_VENDOR_ROOT:-/opt/elden/mobian-rootfs/lib/firmware}
 FW_ARTIFACT_DIR=${FW_ARTIFACT_DIR:-$REPO/reports/artifacts/t83-fwgen}
-FW_BACKUP_DIR=${FW_BACKUP_DIR:-/root/fw-backup-20261203}
+FW_BACKUP_DIR=${FW_BACKUP_DIR:-/root/fw-backup-20261201}
 FW_ACF_TOOL=${FW_ACF_TOOL:-$REPO/tools/fwgen/aw88461-acf.py}
 FW_ACF_CARD_LINES=${FW_ACF_CARD_LINES:-2}
 FW_SSH=${FW_SSH:-elden-root}

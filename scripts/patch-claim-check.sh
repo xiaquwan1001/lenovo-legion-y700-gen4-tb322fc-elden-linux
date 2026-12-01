@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # patch-claim-check.sh — 修前向门禁：补丁 commit message 里的论断必须能在 pristine 上游树里找到。
 #
-# 为什么存在（2026-12-03）：
+# 为什么存在（2026-12-01）：
 #   0002 被 Luca Weiss 拒："all three claims are completely bogus … you run this on a
 #   completely different source tree"；0001 被 Konrad Dybcio 拒："this is slop"。
 #   根因：claim 是对着本地 payload 树（build/daily，含 replay 补丁）写的，
@@ -15,14 +15,14 @@
 # 能力边界：本脚本判不了语义（行号对不对得上论断、属性该不该声明），
 #   只判"证据能否在 pristine 树里找到"：文件/行存在性 + 字符串零命中检查。
 #
-# in-tree 消费者检查（2026-12-03 恢复条件③）：
+# in-tree 消费者检查（2026-12-01 恢复条件③）：
 #   0001 vdda-supply 的事实全真但被 Konrad 判 "slop… brings no practical benefit"：
 #   上游没有任何板级 DT 真正用这个属性。--consumer-property 在 pristine 树的
 #   arch/*/boot/dts/**/*.dts* 里 grep 该属性；计数 = 0 ⇒ FAIL（除非
 #   --allow-no-consumer="<理由>"，降为 [warn] 并写进输出）。
 #   --consumers <binding-or-prop> 是 --consumer-property 的别名（传属性名或
 #   binding 路径均可，均按属性名字符串在 DTS 里找；不做语义解析）。
-#   作用域（2026-12-03 裁决 A）：`--consumer-compatible <compat>`（可多次，命中任一即算，
+#   作用域（2026-12-01 裁决 A）：`--consumer-compatible <compat>`（可多次，命中任一即算，
 #   子串匹配）把计数限制在 compatible 含该串的 DTS 节点内；判定只看 scoped 数。
 #   全局命中照打但标 [info]（前 5 个命中含其 compatible），不进判定——通用属性
 #   （如 vdda-supply）在别的子系统节点上有大量假阳性命中，别误当消费者。
@@ -170,9 +170,12 @@ AWKEOF
 }
 
 dts_grep_scoped() {
+  # pass A: 收集每文件 label/节点名→compatible 定义 + include 边（basename 级）；
+  # pass B: 命中行的节点若块内有 matching compatible，或其 &label/节点名经
+  #   include 闭包解析到 matching compatible 的定义（跨文件 dtsi+板级 override），
+  #   记为 scoped 命中。per-file 解析避免跨 SoC 同名 label（如 pcie0）串台。
   local tree="$1" prop="$2" comps="$3" f map
   map=$(mktemp) || return 2
-  # pass A: 收集 label/节点名 → compatible 映射（含跨文件解析：dtsi 定义 + 板级 &label override）
   find "$tree"/arch/*/boot/dts -name '*.dts' -o -name '*.dtsi' 2>/dev/null | while read -r f; do
     {
       dts_node_awk
@@ -189,49 +192,78 @@ dts_grep_scoped() {
                 lbl = substr(h, 1, RLENGTH - 1); nm = substr(h, RLENGTH + 1)
               }
               sub(/:$/, "", lbl)
-              gsub(/[[:space:]]/, "", lbl); if (lbl != "") print "L" lbl "\t" comp[n] >> MAPF
-              gsub(/[[:space:]]/, "", nm); if (nm != "") print "N" nm "\t" comp[n] >> MAPF
+              gsub(/[[:space:]]/, "", lbl); if (lbl != "") print "D" file "\t" lbl "\t" comp[n] >> MAPF
+              gsub(/[[:space:]]/, "", nm); if (nm != "") print "D" file "\t" nm "\t" comp[n] >> MAPF
             }
             n--
           }
         }
       }
+      /^[[:space:]]*(#include|\/include\/)[[:space:]]*["<]?([^">]+)[">]?/ {
+        inc = $0; sub(/^[[:space:]]*(#include|\/include\/)[[:space:]]*["<]?/, "", inc)
+        sub(/[">].*$/, "", inc); sub(/.*\//, "", inc)
+        if (inc != "") print "I" file "\t" inc >> MAPF
+      }
 AWKEOF
-    } | awk -v MAPF="$map" -f /dev/stdin "$f" 2>/dev/null || true
+    } | awk -v MAPF="$map" -v file="${f#"$tree"/}" -f /dev/stdin "$f" 2>/dev/null || true
   done
-  # pass B: 逐行扫描，属性命中时判定所在节点是否 matching compatible
   find "$tree"/arch/*/boot/dts -name '*.dts' -o -name '*.dtsi' 2>/dev/null | while read -r f; do
     {
       cat <<'AWKEOF'
       NR == FNR {
-        key = substr($1, 1, 1); lab = substr($1, 2)
-        $1 = ""; sub(/^[[:space:]]/, "", $0)
-        if (key == "L") lblcomp[lab] = lblcomp[lab] " " $0
-        else nodcomp[lab] = nodcomp[lab] " " $0
+        t = substr($1, 1, 1)
+        if (t == "D") {
+          df = $1; sub(/^D/, "", df); key = $2
+          $1 = ""; $2 = ""; sub(/^[[:space:]]*[[:space:]]/, "", $0)
+          gsub(/^[[:space:]]+/, "", $0)
+          def[key] = def[key] df "|" $0 ";;"
+        } else {
+          df = $1; sub(/^I/, "", df); to = $2
+          inc[df] = inc[df] " " to " "
+        }
         next
       }
-      function scoped() {
+      function closure(ff,   seen, todo, out, base, a, k, i) {
+        b = ff; sub(/.*\//, "", b)
+        out = " " b " "; todo = ff "\n"; seen = " " b " "
+        while (todo != "") {
+          i = index(todo, "\n")
+          if (i > 0) { base = substr(todo, 1, i - 1); todo = substr(todo, i + 1) }
+          else { base = todo; todo = "" }
+          gsub(/^[ \t]+|[ \t]+$/, "", base)
+          if (base in inc) {
+            k = split(inc[base], a, " ")
+            for (i = 1; i <= k; i++) if (a[i] != "" && index(seen, " " a[i] " ") == 0) {
+              seen = seen a[i] " "; out = out a[i] " "; todo = todo a[i] "\n"
+            }
+          }
+        }
+        return out
+      }
+      function scoped(ff,   cs, k, ki, h, lab, nm, ent, ne, i, dcomp, dfile, cl) {
         if (comps == "") return 1
         if (havecomp[n] && comp[n] != "") {
           k = split(comps, cs, " "); for (ki = 1; ki <= k; ki++)
             if (index(comp[n], cs[ki])) return 1
         }
         h = (n > 0 ? hdrs[n] : "")
-        if (h ~ /^&/) {
-          lab = substr(h, 2); gsub(/[[:space:]]/, "", lab)
-          if (lab in lblcomp) { k = split(comps, cs, " "); for (ki = 1; ki <= k; ki++)
-            if (index(lblcomp[lab], cs[ki])) return 1 }
-        } else {
-          nm = h; lab = h
-          if (match(h, /^([A-Za-z0-9_$-]+):[[:space:]]*/)) {
-            lab = substr(h, 1, RLENGTH - 1); nm = substr(h, RLENGTH + 1)
-          }
-          sub(/:$/, "", lab)
-          gsub(/[[:space:]]/, "", nm)
-          if (nm in nodcomp) { k = split(comps, cs, " "); for (ki = 1; ki <= k; ki++)
-            if (index(nodcomp[nm], cs[ki])) return 1 }
-          if (lab in lblcomp) { k = split(comps, cs, " "); for (ki = 1; ki <= k; ki++)
-            if (index(lblcomp[lab], cs[ki])) return 1 }
+        lab = h; nm = h
+        if (h ~ /^&/) { lab = substr(h, 2); nm = "" }
+        else if (match(h, /^([A-Za-z0-9_$-]+):[[:space:]]*/)) {
+          lab = substr(h, 1, RLENGTH - 1); nm = substr(h, RLENGTH + 1)
+        }
+        sub(/:$/, "", lab); gsub(/[[:space:]]/, "", lab)
+        sub(/:$/, "", nm); gsub(/[[:space:]]/, "", nm)
+        cl = closure(ff)
+        ne = split(def[lab] def[nm], ent, ";;")
+        for (i = 1; i <= ne; i++) {
+          if (ent[i] == "") continue
+          dfile = ent[i]; dcomp = ent[i]
+          sub(/\|.*$/, "", dfile); sub(/^[^\|]*\|/, "", dcomp)
+          sub(/.*\//, "", dfile)
+          if (index(cl, " " dfile " ") == 0) continue
+          k = split(comps, cs, " "); for (ki = 1; ki <= k; ki++)
+            if (index(dcomp, cs[ki])) return 1
         }
         return 0
       }
@@ -243,7 +275,7 @@ AWKEOF
         m = length(tmp)
         for (i = 1; i <= m; i++) if (substr(tmp, i, 1) == "}") n--
       }
-      index($0, prop) && scoped() { print file ":" FNR ":" $0 }
+      index($0, prop) && scoped(file) { print file ":" FNR ":" $0 }
 AWKEOF
     } | awk -v MAPF="$map" -v prop="$prop" -v comps="$comps" -v file="${f#"$tree"/}" -f /dev/stdin "$map" "$f" 2>/dev/null
   done
@@ -415,6 +447,8 @@ pcie0: pci@1c08000 {
 };
 EOF
   cat > "$d/pristine/arch/arm64/boot/dts/qcom/extra.dts" <<'EOF'
+#include "board.dts"
+
 &pcie0 {
 	vddpe-3v3-supply = <&vreg_nvme>;
 };

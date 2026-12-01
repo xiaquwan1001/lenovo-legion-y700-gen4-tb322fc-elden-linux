@@ -1,17 +1,17 @@
 ---
 name: "upstream-kernel-style"
-description: "内核补丁投递的「人话、不冗余、不泄漏产品/平台名、不加无用东西」风格门（判据源头 = Konrad Dybcio 2026-12-03 原话）。写/改 commit message、cover letter、准备外发前自查，以及对在飞系列做风格审计时使用。触发词：too verbose、irrelevant、产品名泄漏、AI 腔、commit message 太长。机器检查 = scripts/msg-style-check.py。"
+description: "内核补丁投递的「人话、不冗余、不泄漏产品/平台名、不加无用东西」风格门（判据源头 = Konrad Dybcio 2026-12-01 原话）。写/改 commit message、cover letter、准备外发前自查，以及对在飞系列做风格审计时使用。触发词：too verbose、irrelevant、产品名泄漏、AI 腔、commit message 太长。机器检查 = scripts/msg-style-check.py。"
 version: 1
-created: "2026-12-03"
-updated: "2026-12-03"
+created: "2026-12-01"
+updated: "2026-12-01"
 ---
 ## When to Use
 写或改任何要发往内核邮件列表的 commit message / cover letter 时；
 reviewer 批「too verbose / irrelevant / is it AI created?」时；
 在通用驱动代码里想写板名/机型/SoC 名时。**背景与权限澄清**：Konrad 对「建设性投递」本身是许可的
-（见 `reports/upstream-watch-20261203.md`），他反对的只有两件事——AI 式啰唆、在通用代码里塞产品/平台特例。
+（见 `reports/upstream-watch-20261201.md`），他反对的只有两件事——AI 式啰唆、在通用代码里塞产品/平台特例。
 
-## 判据源头（逐字，2026-12-03）
+## 判据源头（逐字，2026-12-01）
 > Please re-read all of the above and replace it all with something more human consumable.
 > Don't write anyhting that isn't directly relevant.
 > Don't write something product (Redmi) specific in sensor specific code.

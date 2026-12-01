@@ -1,4 +1,4 @@
-# T83 三件固件替换前的设备只读取证（2026-12-03）
+# T83 三件固件替换前的设备只读取证（2026-12-01）
 
 对象 = `scripts/fw-device-window.sh --plan` 的三个件（haptic / BDF / ACF），本文件只做**设备只读取证**，
 为设备窗（`--apply`）准备判据。**本轮没有跑 `--apply`，没有写入设备任何字节，没有 reboot。**
@@ -398,15 +398,15 @@ $ git status --porcelain            # 20:49 收尾时刻
  M scripts/gate-board-dts-pure-upstream.sh
  M versions/dt-pure-upstream-baseline.tsv
 ?? patches/upstream/board-dts-conformance-20261201/0005-arm64-dts-qcom-sm8750-lenovo-elden-drop-undeclared-vdda-supply-from-pcie0.patch
-?? reports/t82-pcie-vdda-fix-20261203.md
-?? reports/t83-device-readonly-forensics-20261203.md      ← 本轮唯一写入
-?? reports/t84-phosh-1165-comment-20261203.md
+?? reports/t82-pcie-vdda-fix-20261201.md
+?? reports/t83-device-readonly-forensics-20261201.md      ← 本轮唯一写入
+?? reports/t84-phosh-1165-comment-20261201.md
 ?? versions/dt-local-binding-whitelist.tsv
 ```
 
 （20:40 本轮开始时的 `git status --porcelain` 为**空**；其余条目的 mtime 落在 20:41–20:48，并在本轮进行中继续增加
-（20:46 时还没有 `reports/t82-pcie-vdda-fix-20261203.md`），对应 T82/T84/gate 三条并发线在本仓库的工作，均非本轮所写。
-本轮对仓库的写入只有 `reports/t83-device-readonly-forensics-20261203.md` 一个文件；未 commit。）
+（20:46 时还没有 `reports/t82-pcie-vdda-fix-20261201.md`），对应 T82/T84/gate 三条并发线在本仓库的工作，均非本轮所写。
+本轮对仓库的写入只有 `reports/t83-device-readonly-forensics-20261201.md` 一个文件；未 commit。）
 
 ### 引用的行号速查
 

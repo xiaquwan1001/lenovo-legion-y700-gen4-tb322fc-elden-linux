@@ -1,11 +1,11 @@
-# T83 设备窗执行预案 · haptic / BDF / speaker ACF（2026-12-03，host 侧）
+# T83 设备窗执行预案 · haptic / BDF / speaker ACF（2026-12-01，host 侧）
 
 > **范围**：把 2026-12-01 那批「自造件」（`reports/t83-fwgen-haptic-bdf-20261201.md`、
 > `reports/t83-fwgen-acf-20261201.md`）从「产物 + 清单」推进到「设备窗可执行预案」：一件一条
 > `apply → verify → rollback` 路径，带备份、两侧 sha 比对、写后回读、失败自动回滚、离线自检。
 >
 > **本轮硬边界（实际遵守）**：**不执行 `--apply`、不碰设备**（全程零 ssh、零 `/lib/firmware` 写入、
-> 零 `/root/fw-backup-20261203` 创建）；不改 `TASKS/`／`INDEX.md`／`versions/firmware-manifest.tsv`；
+> 零 `/root/fw-backup-20261201` 创建）；不改 `TASKS/`／`INDEX.md`／`versions/firmware-manifest.tsv`；
 > 不 commit；不派二级代理。唯一写入 = `scripts/fw-device-window.sh` + 本报告。
 >
 > **证据等级**：`[实测]` = 本轮命令输出（贴在下文）；`[文件]` = 引本仓文件:行；`[推断]` = 推理；
@@ -114,14 +114,14 @@ PASS: emit(reg) round-trip is byte-identical to source (1792 B)
 本命令**离线**（不连设备）；设备侧的现值由 `--apply` 的第一步现测。
 
 ```text
-[note] 件表：haptic bdf acf ｜备份目录 /root/fw-backup-20261203｜本命令离线，不连设备
+[note] 件表：haptic bdf acf ｜备份目录 /root/fw-backup-20261201｜本命令离线，不连设备
 
 ================ haptic · awinic/y700-gen4-haptic.bin ================
 设备路径 : /lib/firmware/awinic/y700-gen4-haptic.bin
 候选件   : haptic-gen-sine4.bin
 登记     : size=429 sha=7f81d4b16e5b5a0c473b8c6abbd6fef6fb463f614b5b311796f81211a3f74440
-备份目录 : /root/fw-backup-20261203/awinic/y700-gen4-haptic.bin（apply 的第一步 = get 原件→put 到备份目录→复核备份 sha == 原件 sha）
-回滚点   : 上述备份文件 + /root/fw-backup-20261203/ledger.tsv 的 items 行；回滚命令 = scripts/fw-device-window.sh --rollback haptic
+备份目录 : /root/fw-backup-20261201/awinic/y700-gen4-haptic.bin（apply 的第一步 = get 原件→put 到备份目录→复核备份 sha == 原件 sha）
+回滚点   : 上述备份文件 + /root/fw-backup-20261201/ledger.tsv 的 items 行；回滚命令 = scripts/fw-device-window.sh --rollback haptic
 重载方式 : rebind
 判据 ②（为什么是 sine4）：DT `awinic,ram-waveform-index = <4>`（i2c6 haptic-controller@5a/@5b 两路都是 <4>）
   ⇒ 只有 ≥4 条波形的 blob 能不动 DT 直接用。sine4 = 4×102 采样（峰值 0.25/0.5/0.75/1.0），
@@ -157,8 +157,8 @@ PASS: emit(reg) round-trip is byte-identical to source (1792 B)
 设备路径 : /lib/firmware/ath12k/PEACH/hw2.0/board-2.bin
 候选件   : board-2-peach-110e.bin
 登记     : size=113328 sha=e9fabace716e62ca9f62caa3ebc7b54ffeb395a97c38ac3007230c70336e6da6
-备份目录 : /root/fw-backup-20261203/ath12k/PEACH/hw2.0/board-2.bin（apply 的第一步 = get 原件→put 到备份目录→复核备份 sha == 原件 sha）
-回滚点   : 上述备份文件 + /root/fw-backup-20261203/ledger.tsv 的 items 行；回滚命令 = scripts/fw-device-window.sh --rollback bdf
+备份目录 : /root/fw-backup-20261201/ath12k/PEACH/hw2.0/board-2.bin（apply 的第一步 = get 原件→put 到备份目录→复核备份 sha == 原件 sha）
+回滚点   : 上述备份文件 + /root/fw-backup-20261201/ledger.tsv 的 items 行；回滚命令 = scripts/fw-device-window.sh --rollback bdf
 重载方式 : reboot
 判据 ①（第一步是取证，不是写）：ath12k_core_parse_bd_ie_board() 用 `board_ie_len != strlen(boardname)`
   + `memcmp`（core.c:353-361）做**精确**匹配 ⇒ 名字差一个字符就 -ENOENT，静默回落 api1 的 board.bin
@@ -205,8 +205,8 @@ PASS: emit(reg) round-trip is byte-identical to source (1792 B)
 设备路径 : /lib/firmware/awinic/y700-gen4-speakers.bin
 候选件   : (emit(reg) 现场生成：tools/fwgen/aw88461-acf.py emit <厂家原件> --sections reg) 1792 B
 登记     : size=1792 sha=9f2a14b4148c7dc4bc54f3a38d859a4939101e0e32387a626d62237b88074bb4
-备份目录 : /root/fw-backup-20261203/awinic/y700-gen4-speakers.bin（apply 的第一步 = get 原件→put 到备份目录→复核备份 sha == 原件 sha）
-回滚点   : 上述备份文件 + /root/fw-backup-20261203/ledger.tsv 的 items 行；回滚命令 = scripts/fw-device-window.sh --rollback acf
+备份目录 : /root/fw-backup-20261201/awinic/y700-gen4-speakers.bin（apply 的第一步 = get 原件→put 到备份目录→复核备份 sha == 原件 sha）
+回滚点   : 上述备份文件 + /root/fw-backup-20261201/ledger.tsv 的 items 行；回滚命令 = scripts/fw-device-window.sh --rollback acf
 重载方式 : reboot
 判据 ③（emit(reg) 的边界）：本机实测 emit(reg) 与厂家原件**逐字节相同**（1792 B / sha 9f2a14b4…；
   原件本来就 REG-only，4 条 DDE 全 data_type=4）⇒ 它证明「我方生成路径 == 原件」，**不证明**音色、
@@ -331,9 +331,9 @@ mtime 20:27/20:29/20:34，不是本轮产物）：
 $ git status --porcelain
  M ".pi/plans/2026-12-01-查漏补缺派发.md"
 ?? reports/local-binding-audit-20261201.md
-?? reports/t82-binding-send-dwc3-20261203.md
+?? reports/t82-binding-send-dwc3-20261201.md
 ?? scripts/fw-device-window.sh
-?? reports/t83-device-window-plan-20261203.md      # 本报告
+?? reports/t83-device-window-plan-20261201.md      # 本报告
 ```
 
 无 commit、无 `out/` 残留（`out/fw-device-window/` 只在真 apply/verify 时创建；本轮 `--dry-run` 与
@@ -369,7 +369,7 @@ $ git status --porcelain
 3. **BDF 即使名字对了，FW 吃不吃这套 board data 仍未知**（QMI 下发后由 FW 决定）；
    `qmi failed to load board data file` 就是它的红。另外 api_n 后 regdb 换成容器里那份 24310 B，
    `iw reg get` 需要复核。
-4. **ACF 的「恒等操作」**：本轮实测 emit(reg) == 原件，所以 2026-12-03 这批**没有**真正的 ACF 变更可测。
+4. **ACF 的「恒等操作」**：本轮实测 emit(reg) == 原件，所以 2026-12-01 这批**没有**真正的 ACF 变更可测。
    若将来改 REG 值，`--apply` 才会有 diff，那时 `verify` 的权重才真正落在 dmesg 对照 + 播放上。
 5. **`--apply` 不是幂等保护的全部**：它只在「设备件 == 候选件」时短路；若设备件是**第三方**字节
    （既不是厂家原件也不是候选）时脚本会照旧备份+覆盖（备份仍可回滚），但会先打一条 `[warn]`

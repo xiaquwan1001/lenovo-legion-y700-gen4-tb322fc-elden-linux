@@ -1,11 +1,11 @@
-# 上游风格偏好专项：规则提炼 + 全仓在飞系列审计（2026-12-03）
+# 上游风格偏好专项：规则提炼 + 全仓在飞系列审计（2026-12-01）
 
-> 判据源头 = Konrad Dybcio 2026-12-03 原话（逐字保留，见技能 §判据源头）：
+> 判据源头 = Konrad Dybcio 2026-12-01 原话（逐字保留，见技能 §判据源头）：
 > 「replace it all with something more human consumable / Don't write anything that isn't
 > directly relevant / Don't write something product (Redmi) specific in sensor specific code /
 > Don't write something platform (RPi) specific in sensor specific code /
 > Don't add anything that isn't actually useful.」
-> 上下文澄清：Konrad 对「建设性投递」本身许可（`reports/upstream-watch-20261203.md`），
+> 上下文澄清：Konrad 对「建设性投递」本身许可（`reports/upstream-watch-20261201.md`），
 > 反对的只有 **AI 式啰唆** 与 **通用代码里塞产品/平台特例**。
 
 ## 1. 规则提炼表

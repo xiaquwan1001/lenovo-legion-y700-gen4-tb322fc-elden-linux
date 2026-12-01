@@ -1,5 +1,5 @@
 #!/bin/bash
-# SEND-TEMPLATE.sh —— 内核补丁投递脚本模板（2026-12-03 立，恢复条件②的 SEND 侧半边）。
+# SEND-TEMPLATE.sh —— 内核补丁投递脚本模板（2026-12-01 立，恢复条件②的 SEND 侧半边）。
 #
 # ★ 新建投递目录时 copy 本模板：`cp patches/upstream/SEND-TEMPLATE.sh patches/upstream/<系列>/SEND.sh`
 #   然后只替换 @@SERIES@@（= 系列目录 basename，用于定位 receipt）与逐封 send 段；
@@ -12,7 +12,7 @@
 #     ③ receipt 距今 < 24 h（旧 receipt = 树或补丁可能已变，重跑 preflight）。
 #   ⇒ 先跑：scripts/send-preflight.sh --series patches/upstream/@@SERIES@@ [--send-sh $PWD/SEND.sh]
 #
-# 第二道硬门（2026-12-03 用户要求「发信前显式通知用户二次核对」）：
+# 第二道硬门（2026-12-01 用户要求「发信前显式通知用户二次核对」）：
 #   真发前必须存在该系列在 versions/send-approvals.tsv 里的 `approved` 行，且行内**内容指纹**
 #   与当前投出件一致（send-approval.sh --status rc=0），否则 exit 1 拒发：
 #     ① 先 `scripts/send-approval.sh --request --series patches/upstream/@@SERIES@@ [--send-sh $PWD/SEND.sh]`

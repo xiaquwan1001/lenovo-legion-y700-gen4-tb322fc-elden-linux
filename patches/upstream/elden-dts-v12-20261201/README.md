@@ -1,6 +1,6 @@
 # elden 板 DTS v12 备料（**未投递**、未 commit、日常线树未动）
 
-> 轮次：2026-12-03。输入：`reports/t82-pcie-vdda-fix-20261203.md`（**§6 父代理更正**：0005 不能单发）、
+> 轮次：2026-12-01。输入：`reports/t82-pcie-vdda-fix-20261201.md`（**§6 父代理更正**：0005 不能单发）、
 > `reports/t82-fixdts-deviceplan-20261201.md`（7 条 fix-dts 全部需设备窗）、上一代
 > `../elden-dts-v10-20261126/`（已投）与 `../elden-dts-v11-20261126/`（纯 cover 文本备料）。
 
@@ -9,7 +9,7 @@
 1. **改什么**：只收「不需要新上机验证就能改」的项 = **恰好 1 条**：
    - **pcie0 删 `vdda-supply`（v12-0001）**。理由：同一轨 `vreg_l1f_0p88` 由 `&pcie0_phy` 的
      `vdda-phy-supply`（daily 板文件 L2479）继续申请使能，删 controller 节点这一行是供电无操作
-     （`reports/t82-pcie-vdda-fix-20261203.md` §2，父代理 §6 复核「成立」）；
+     （`reports/t82-pcie-vdda-fix-20261201.md` §2，父代理 §6 复核「成立」）；
      依据 = 上游 `qcom,pcie-sm8550.yaml`（v7.3.5/7.3.6 逐 tag 比对）无任何 supply 声明 +
      上游全部板级 DT 无人在 PCIe controller 节点写 `vdda-supply`（herobrine 等只写
      `vddpe-3v3-supply`）+ 驱动侧缺失 supply 走 dummy regulator 回退

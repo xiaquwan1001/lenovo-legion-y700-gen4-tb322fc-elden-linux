@@ -21,7 +21,7 @@
 #   --self-test    自检：干净板 DTS 必须 rc=0；只加一个未声明属性必须 run C +1 且 rc=1；
 #                  白名单正例两栏相加 = 全量；白名单去掉一条必须让「白名单外」+N>0 且 rc=1
 #
-# 白名单（T82 第二件，2026-12-03）:
+# 白名单（T82 第二件，2026-12-01）:
 #   哪些本地 binding 是**明知没有上游出口、故意留着**的，记在
 #   versions/dt-local-binding-whitelist.tsv（path/kind/reason/reopen_when/owner_report 五列，
 #   逐条带可判的重开条件；来源 = reports/local-binding-audit-20261201.md 的 8 个 keep-local）。

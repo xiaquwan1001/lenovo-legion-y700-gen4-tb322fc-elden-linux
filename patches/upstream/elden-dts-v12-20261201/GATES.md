@@ -1,4 +1,4 @@
-# elden-dts-v12 门禁账（2026-12-03）
+# elden-dts-v12 门禁账（2026-12-01）
 
 基线：`build/replay-20261129/pristine-7.3.6` @ `a6726a2de`（v7.3.6-base-5-g…，与 t82-pcie 验证轮同 HEAD）。
 一次性 worktree `/tmp/dts12-wt`，构建对象目录 `/tmp/dts12-obj`（复用 `/tmp/pcievd-obj/.config` → `olddefconfig`，`config-prep.log`）。

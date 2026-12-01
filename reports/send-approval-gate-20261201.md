@@ -1,8 +1,8 @@
-# 发信前二次核对闸门（send-approval）上线报告（2026-12-03）
+# 发信前二次核对闸门（send-approval）上线报告（2026-12-01）
 
 ## 0. 一句话
 
-用户 2026-12-03 改外发口径：**发信前必须显式通知用户二次核对**（取代 11-27「默认一律允许、发完报备」）。
+用户 2026-12-01 改外发口径：**发信前必须显式通知用户二次核对**（取代 11-27「默认一律允许、发完报备」）。
 本 lane 交付 = `scripts/send-approval.sh`（request / approve / status / selftest）+ `versions/send-approvals.tsv`
 （批准台账，指纹绑定「批的是哪一版」）+ `patches/upstream/SEND-TEMPLATE.sh` 第二道硬门 + `versions/send-calibration.tsv`
 （校准台账，两条真实校准）。**未 commit、未发信**。
@@ -267,21 +267,21 @@ v4l2-compliance-iris-20261127              rc=1 no-approval
 
 | date | source | rule | applies_to | evidence |
 |---|---|---|---|---|
-| 2026-12-03 | user | 发信前必须显式通知用户二次核对（配 request/approve + 指纹） | all | 本条（AGENTS.md 外发策略 12-03 段、send-approval.sh、台账、SEND 模板门 1） |
-| 2026-12-03 | user（转述 Konrad Dybcio） | commit message 要人话、只写直接相关内容、通用代码不得写产品/平台特例、不加无用东西 | kernel series | Konrad 原话五句（逐字，见 TSV） |
+| 2026-12-01 | user | 发信前必须显式通知用户二次核对（配 request/approve + 指纹） | all | 本条（AGENTS.md 外发策略 12-03 段、send-approval.sh、台账、SEND 模板门 1） |
+| 2026-12-01 | user（转述 Konrad Dybcio） | commit message 要人话、只写直接相关内容、通用代码不得写产品/平台特例、不加无用东西 | kernel series | Konrad 原话五句（逐字，见 TSV） |
 
 ## 10. 边界与遗留
 
 1. **既有系列的 `SEND.sh` 是旧模板拷贝，不含门 1**（本轮硬约束 = 不改它们）。新建投递目录 copy 新模板即自动带门；
    既有系列（上表 22 个）在真发前仍需人工按 §1.2 走 request/approve。是否批量把门 1 回填进旧 `SEND.sh` 属下一轮决策。
 2. **日期口径**：脚本按 UTC 当天生成 `out/mail-<日期>/`，本机时钟 = 2026-12-01，故实测申请单落 `out/mail-20261201/`；
-   项目叙事日期（本报告/校准台账/文件名）= 2026-12-03。
+   项目叙事日期（本报告/校准台账/文件名）= 2026-12-01。
 3. **收件人是静态近似**（§7），不联网、不做 RCPT 探测；RCPT 面仍由 `send-preflight --send-sh` 的 G4 负责。
 4. **demo 批准行**留在台账里（`by 测试用户`，note 已写明 demo only）：该系列 = DRAFT 且无 SEND.sh，不可发；
    若日后要真投，内容必变 ⇒ 指纹失效，须重新 `--request` 让用户批新一版。
 5. **`git status --porcelain`** 里本 lane 的文件 = `patches/upstream/SEND-TEMPLATE.sh`（M）、`scripts/send-approval.sh`（??）、
    `versions/send-approvals.tsv`（??）、`versions/send-calibration.tsv`（??）、本报告（??）；
-   其余（`.pi/plans/…`、`scripts/README.md`、`scripts/msg-style-check.py`、`reports/upstream-style-audit-20261203.md`）是并行 lane 的在写文件，本轮未触碰。
+   其余（`.pi/plans/…`、`scripts/README.md`、`scripts/msg-style-check.py`、`reports/upstream-style-audit-20261201.md`）是并行 lane 的在写文件，本轮未触碰。
 6. **门禁**：`bash -n` 绿（脚本 + 模板）；`shellcheck -S warning` 无告警；`check-doctor.sh --fast` **FAIL=0 / WARN=1**
    （WARN = 本报告尚未被入口文档引用，`s07-08-docs.py` §8f 粗筛；父代理把本报告挂进 INDEX/TASKS 后消失，
    不是本 lane 可写面 —— 本轮唯一写入不含入口文档）。

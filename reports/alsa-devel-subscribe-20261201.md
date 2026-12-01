@@ -1,8 +1,8 @@
 # 补办 alsa-devel 邮件列表订阅（2026-12-01 夜，实际执行）
 
-> 输入（不重新调查）：`reports/mail-channel-hardening-20261203.md` §1 —— USTC 全时窗 Sent Items 里没有发给
+> 输入（不重新调查）：`reports/mail-channel-hardening-20261201.md` §1 —— USTC 全时窗 Sent Items 里没有发给
 > alsa-devel 的 `subscribe`/`confirm`，`aw88461` v1/v2/v3 共 9 封全被列表 `nonmember hold` 扣审、归档 0 命中。
-> 本轮写入面：本报告 + `out/mail-20261203/alsa-subscribe/`（原始草稿与 SMTP 日志）。
+> 本轮写入面：本报告 + `out/mail-20261201/alsa-subscribe/`（原始草稿与 SMTP 日志）。
 > **未发任何补丁、未动 `TASKS/`/`INDEX.md`/`scripts/`、未 commit。** 总发信数 = **2 封**（订阅请求 1 + 确认 1）。
 
 ## 0. 结论（三选一）
@@ -48,7 +48,7 @@ with the appropriate email address.
 
 版本行（同页 footer）：`Postorius Version 1.3.13`；列表页脚注还给出
 `To contact the list owners, use the following email address: alsa-devel-owner@alsa-project.org`。
-⇒ 与 `reports/mail-channel-hardening-20261203.md` §2 记载一致：**网页订阅必须先登录/注册站点账号**，不是匿名表单。
+⇒ 与 `reports/mail-channel-hardening-20261201.md` §2 记载一致：**网页订阅必须先登录/注册站点账号**，不是匿名表单。
 
 ### 1.2 邮件路：地址来自列表自己发的信头（最硬的依据）
 
@@ -84,8 +84,8 @@ List-Unsubscribe: <mailto:alsa-devel-leave@alsa-project.org>
 ## 2. 发出记录（2 封，原文与 SMTP Result）
 
 发件人 `Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>`，`smtp.ustc.edu.cn:465`（`~/.local/bin/send-mail-ustc.py`，
-正文 `text/plain; charset=us-ascii; 7bit`，无 HTML）。草稿：`out/mail-20261203/alsa-subscribe/*.txt`，
-日志：`out/mail-20261203/alsa-subscribe/logs/*.log`。
+正文 `text/plain; charset=us-ascii; 7bit`，无 HTML）。草稿：`out/mail-20261201/alsa-subscribe/*.txt`，
+日志：`out/mail-20261201/alsa-subscribe/logs/*.log`。
 
 | # | 时间（+0800 / UTC） | To | Subject | 正文 | Message-ID | SMTP Result | Sent Items |
 |---|---|---|---|---|---|---|---|

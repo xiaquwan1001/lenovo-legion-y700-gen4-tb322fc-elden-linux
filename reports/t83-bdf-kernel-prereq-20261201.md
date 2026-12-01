@@ -1,7 +1,7 @@
 # T83 · BDF 件的内核前置：让 7.3.6 树真的去读 `board-2.bin`（草案，不上机）
 
-日期：2026-12-03。工作面：只读树 `build/replay-20261129/pristine-7.3.6`（git a6726a2de），编译面在 `/tmp/bdfk-check` worktree。
-补丁：`patches/upstream/ath12k-bdf-20261203/0001-wifi-ath12k-wifi7-PEACH-hw2.0-enable-board-2.bin-API2-BDF-lookup.patch`。
+日期：2026-12-01。工作面：只读树 `build/replay-20261129/pristine-7.3.6`（git a6726a2de），编译面在 `/tmp/bdfk-check` worktree。
+补丁：`patches/upstream/ath12k-bdf-20261201/0001-wifi-ath12k-wifi7-PEACH-hw2.0-enable-board-2.bin-API2-BDF-lookup.patch`。
 范围：kernel 前置 + board 名匹配方案 + 上机验证计划。**不投递、不 commit、不改日常线树。**
 
 ## 1. `board_api1_only` 的实际语义（代码行证据）
@@ -66,7 +66,7 @@ dmesg 里抓三条：`boot using board name '<精确串>'`、fallback 串、`ath
 
 ## 4. 本轮改动与验证
 
-- 写入仅：`patches/upstream/ath12k-bdf-20261203/0001-…patch`、本报告。
+- 写入仅：`patches/upstream/ath12k-bdf-20261201/0001-…patch`、本报告。
 - `git apply --check` 在 `/tmp/bdfk-check`（7.3.6 pristine 同源）通过；apply 后 `make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- drivers/net/wireless/ath/ath12k/ W=1` **exit=0、0 warning**。
 - 树内 `git status`（/tmp worktree）apply 后仅 `M drivers/net/wireless/ath/ath12k/wifi7/hw.c`。
 - 未跑 QEMU：本改动只影响 ath12k 固件加载路径，QEMU `-M virt` 无 WCN7850，判不了面（显式「需上机」）。

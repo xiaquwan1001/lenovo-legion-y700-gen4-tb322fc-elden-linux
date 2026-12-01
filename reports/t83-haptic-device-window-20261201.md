@@ -1,10 +1,10 @@
-# T83 haptic 件的真实设备窗（2026-12-03）
+# T83 haptic 件的真实设备窗（2026-12-01）
 
 对象 = `awinic/y700-gen4-haptic.bin`：厂家原件（5881 B / `6413c0c0…`）→ 自造波形
 `reports/artifacts/t83-fwgen/haptic-gen-sine4.bin`（429 B / `7f81d4b16e5b5a0c…f74440`，4 条波形，
 DT `awinic,ram-waveform-index=<4>` 选中第 4 条 = 1.0 峰值）。执行通道 = `scripts/fw-device-window.sh`
 （`--apply`/`--verify`，先 `--plan haptic` 对齐）。**全绿，新件保留。**
-唯一设备写入 = 该一个文件；备份目录 = `/root/fw-backup-20261203/`；未 reboot（rebind 生效）；未 commit。
+唯一设备写入 = 该一个文件；备份目录 = `/root/fw-backup-20261201/`；未 reboot（rebind 生效）；未 commit。
 
 ## 1. 前置只读（步骤 1）——全过
 
@@ -27,9 +27,9 @@ $ ssh elden-root 'uname -r; sha256sum /lib/firmware/awinic/y700-gen4-haptic.bin;
 ```console
 $ scripts/fw-device-window.sh --apply haptic
 [info] haptic：设备件 6413c0c0…cff3（5881 B）→ 候选 7f81d4b1…f74440（429 B）
-[info] 备份：/lib/firmware/awinic/y700-gen4-haptic.bin → /root/fw-backup-20261203/awinic/y700-gen4-haptic.bin
+[info] 备份：/lib/firmware/awinic/y700-gen4-haptic.bin → /root/fw-backup-20261201/awinic/y700-gen4-haptic.bin
 get: …/before.y700-gen4-haptic.bin sha=6413c0c0… size=5881
-put: /root/fw-backup-20261203/awinic/y700-gen4-haptic.bin sha=6413c0c0… size=5881
+put: /root/fw-backup-20261201/awinic/y700-gen4-haptic.bin sha=6413c0c0… size=5881
 [ ok ] haptic：备份 OK（6413c0c0…）                        ← 设备侧备份 sha == 原件 sha
 [info] 落位：…/haptic-gen-sine4.bin → /lib/firmware/awinic/y700-gen4-haptic.bin
 put: /lib/firmware/awinic/y700-gen4-haptic.bin sha=7f81d4b1… size=429
@@ -40,12 +40,12 @@ put: /lib/firmware/awinic/y700-gen4-haptic.bin sha=7f81d4b1… size=429
 写后两侧 sha（步骤 3 复核，收尾时再读一次）：
 
 ```console
-$ ssh elden-root 'sha256sum /lib/firmware/awinic/y700-gen4-haptic.bin /root/fw-backup-20261203/awinic/y700-gen4-haptic.bin'
+$ ssh elden-root 'sha256sum /lib/firmware/awinic/y700-gen4-haptic.bin /root/fw-backup-20261201/awinic/y700-gen4-haptic.bin'
 7f81d4b16e5b5a0c473b8c6abbd6fef6fb463f614b5b311796f81211a3f74440  /lib/firmware/awinic/y700-gen4-haptic.bin   ← == 候选
-6413c0c0eed1edf406c7b5988ed60216a49745ef5d0248a9205027af6212cff3  /root/fw-backup-20261203/awinic/y700-gen4-haptic.bin ← == 原件
+6413c0c0eed1edf406c7b5988ed60216a49745ef5d0248a9205027af6212cff3  /root/fw-backup-20261201/awinic/y700-gen4-haptic.bin ← == 原件
 ```
 
-ledger（`/root/fw-backup-20261203/ledger.tsv`）：
+ledger（`/root/fw-backup-20261201/ledger.tsv`）：
 `haptic	awinic/y700-gen4-haptic.bin	6413c0c0…	7f81d4b1…	20261201T125843Z	apply`
 
 ## 3. 生效 = rebind 两路（未 reboot）
@@ -108,7 +108,7 @@ ssh elden-root 'for a in 6-005a 6-005b; do echo $a > /sys/bus/i2c/drivers/aw8692
 #   在机上没有 fftest，可用本轮同款 python（EVIOCSFF 0x40304580 + EV_FF play）或装 input-utils 后 fftest /dev/input/event2|event3
 ```
 
-备份在 `/root/fw-backup-20261203/awinic/y700-gen4-haptic.bin`（5881 B，sha 已双端复核）；ledger 同目录。
+备份在 `/root/fw-backup-20261201/awinic/y700-gen4-haptic.bin`（5881 B，sha 已双端复核）；ledger 同目录。
 
 ## 7. 边界与残留
 

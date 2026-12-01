@@ -1,4 +1,4 @@
-# 邮件通道整改：alsa-devel 订阅状态核实 + 死地址黑名单机制化（2026-12-03）
+# 邮件通道整改：alsa-devel 订阅状态核实 + 死地址黑名单机制化（2026-12-01）
 
 > 范围：只读核实邮箱 + 给 `scripts/mail-rcpt-check.py` 加持久黑名单。
 > **本轮不发任何邮件、不改任何订阅**；写入面仅 `scripts/mail-rcpt-check.py`、`versions/mail-rcpt-blacklist.tsv`、本报告。
@@ -37,7 +37,7 @@ IMAP mail.ustc.edu.cn:993  邮箱 xiaqinghuan@mail.ustc.edu.cn
 
 **「11-29 发过 subscribe+confirm」这条记忆的来源可定位**：`2026-11-29 08:28:39` 那封 confirm 收件人是 `wayland-devel-request@lists.freedesktop.org`（Sent[403]），
 与 11-27 的 coresight 握手连着做，被记成了 alsa-devel。
-⇒ `reports/mail-triage-20261203.md` §2-6 的「Sent Items 已有 `subscribe`+confirm 记录，11-29」应作废；该原件不在本轮可写面，**以本报告为准**。
+⇒ `reports/mail-triage-20261201.md` §2-6 的「Sent Items 已有 `subscribe`+confirm 记录，11-29」应作废；该原件不在本轮可写面，**以本报告为准**。
 
 ### 1.3 结论（三选一）
 
@@ -56,7 +56,7 @@ IMAP mail.ustc.edu.cn:993  邮箱 xiaqinghuan@mail.ustc.edu.cn
 | `xiaqinghuan` | **0 messages** |
 
 ⇒ 9 封 hold 通知 = **v1（11-30 23:29 CST）/ v2（12-01 07:48 CST）/ v3（12-01 14:03 CST）每版 3 封（cover+2）全部被扣**，无一被放行。
-`reports/mail-triage-20261203.md` 里「v2 的两封当时似已通过」同样不成立（v2 也有 3 封 hold 通知）。
+`reports/mail-triage-20261201.md` 里「v2 的两封当时似已通过」同样不成立（v2 也有 3 封 hold 通知）。
 
 hold 通知原文（UID 10558，v3 1/2）：
 
@@ -165,4 +165,4 @@ rc=1
 1. **订阅未做**（按约束只读）。§2 的 A/A′ 两路**未实测**：Mailman 3 的 `-join@` 在本宿主是否放行未知；linario 同版本已证「邮件 confirm 会撞站点注册 token」⇒ 预期失败后应直接走 B（网页登录态），不要连发多条 confirm。
 2. `parse_recipients()` 会把 SEND.sh 里的 **Message-ID 字符串**当成收件人（实跑里出现 `20261130234745.1063224-1-xiaqinghuan@mail.ustc.edu.cn` 一条 UNKNOWN 噪声）。这是**既有**行为，本轮不动（避免扩大改动面）；要修就在 `parse_recipients` 里排除 `<...@...>` 形式的 Message-ID 上下文。
 3. `smtp1.kernel.org` 超时、`subspace`/`perex.cz` 判本机出口为 spam ⇒ 探针对这几家**长期无判据**；真投递仍以退信/lore 归档为准。
-4. 本报告与 `reports/mail-triage-20261203.md` §2-6（alsa-devel 订阅记录）冲突：**以本报告为准**，triage 原件本轮不在可写面，留待其所属轮次更正。
+4. 本报告与 `reports/mail-triage-20261201.md` §2-6（alsa-devel 订阅记录）冲突：**以本报告为准**，triage 原件本轮不在可写面，留待其所属轮次更正。

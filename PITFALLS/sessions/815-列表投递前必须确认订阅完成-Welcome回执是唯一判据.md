@@ -9,4 +9,4 @@
   ③ 投递侧「进没进归档」仍要抓 `lore /all/<MID>/t.mbox.gz`（`#814`），`nonmember hold` 不会体现在 250 的 SMTP 回执里。
 - 规约：任何新列表首次投递前跑一次订阅检查并把 Welcome 的 Message-ID 记进 `out/mail-*/SENT.md`；
   `SEND.sh` 预检里对「首次投递到某列表」加一条提示（不做自动拦，避免误伤已订阅场景）。
-- 证据：`reports/alsa-devel-subscribe-20261203.md`（入口/命令/4 次轮询/回执 UID `10593`/`10595`）、`out/mail-20261203/SENT.md §5`。
+- 证据：`reports/alsa-devel-subscribe-20261201.md`（入口/命令/4 次轮询/回执 UID `10593`/`10595`）、`out/mail-20261201/SENT.md §5`。

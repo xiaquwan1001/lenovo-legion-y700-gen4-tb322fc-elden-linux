@@ -1,6 +1,6 @@
 # tree_sha	run_a_diag	run_c_diag	date	kernel_base_tag
 #
-# 口径与迁移规则（2026-12-03 加，T82 白名单；历史行原样保留，不得改写/删除）：
+# 口径与迁移规则（2026-12-01 加，T82 白名单；历史行原样保留，不得改写/删除）：
 #  - run_c_diag = **全量**：纯上游 schema 下所有诊断行数，白名单不生效。旧行（如 45）就是这个口径，
 #    它是 gate-board-dts-pure-upstream.sh **不带 --whitelist** 时的判据，也是「24 个本地 binding 全丢」
 #    的回退检查点；gate 的 ledger_get/ledger_put 只按 ($1 tree_sha, $5 kernel_base_tag) 取键、取 $3，

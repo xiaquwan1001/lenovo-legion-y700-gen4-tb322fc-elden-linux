@@ -1,4 +1,4 @@
-# patch-claim-check：修前向门禁（2026-12-03）
+# patch-claim-check：修前向门禁（2026-12-01）
 
 ## 为什么存在
 
@@ -64,7 +64,7 @@ pristine worktree 实际落位 `/tmp/patch-claim-check-pristine`，HEAD =
 | `0001-…qcom-pcie-sm8550-document-vdda-supply.patch` | **0** | PASS | auto-scan `vdda` 命中 `drivers/pci/controller/dwc/pcie-qcom.c:480,618,709`；`vdda-supply` 已在 `qcom,pcie-apq8064.yaml:64` 有先例。与 Konrad 的 "slop" 结论不冲突——他拒的是投递方式/质量，本脚本只判证据存在性 |
 | `0002-…qcom-spmi-flash-led-document-battery-supply-properties.patch` | **1** | **FAIL（应该红）** | `[FAIL] [auto-backtick] grep 'qcom,battery-current-limit-microamp': ZERO hits in pristine tree`（并指出只在 `build/daily/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml` = 本地自证）；同款 `qcom,battery-voltage-min-microvolt` FAIL。另：`leds-qcom-flash.c:248/256` 在 pristine 存在但内容是 `*/` 注释尾——行号「存在」恰恰暴露 claim 是对错位文件写的 |
 | `0003-…sound-qcom-sm8250-document-widgets.patch` | **0** | PASS | `sound/soc/qcom/common.c:198` 命中 `if (of_property_present(dev->of_node, "widgets")) {` |
-| `out/mail-20261203/patches/0004-…usb-psy-name.patch` | **0** | PASS | `usb-psy-name` 命中 `drivers/usb/dwc3/core.c:2237`；`qcom-battmgr-usb` 命中 `drivers/power/supply/qcom_battmgr.c:1052,1080` |
+| `out/mail-20261201/patches/0004-…usb-psy-name.patch` | **0** | PASS | `usb-psy-name` 命中 `drivers/usb/dwc3/core.c:2237`；`qcom-battmgr-usb` 命中 `drivers/power/supply/qcom_battmgr.c:1052,1080` |
 
 **0004 的边界**：0004 是**重复投递**（与 board-dts-conformance 系列的 0004 同主题），
 重复投递本身是流程问题，**不在本脚本判据内**——本脚本只判「claim 能否在 pristine

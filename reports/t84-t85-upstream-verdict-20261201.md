@@ -2,7 +2,7 @@
 
 > 只读 + 只写本文件；未发任何邮件/issue/MR；未 commit；未动 `TASKS/`、`INDEX.md`。
 > 实查时间：2026-12-01T12:27Z（UTC，下同）。工具 = `curl --noproxy '*'` 打 GitLab API v4（fd.o 与 gitlab.gnome.org 均如此）。
-> 注：本报告路径以子代理产物路径为准（任务文本里的 `reports/t84-t85-upstream-verdict-20261203.md` 由父会话决定是否落盘）。
+> 注：本报告路径以子代理产物路径为准（任务文本里的 `reports/t84-t85-upstream-verdict-20261201.md` 由父会话决定是否落盘）。
 
 ## 一、查重表（URL + HTTP 码 + 时间）
 

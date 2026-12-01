@@ -1,4 +1,4 @@
-# 邮件巡检报告 2026-12-03 — 重点找否定类回信
+# 邮件巡检报告 2026-12-01 — 重点找否定类回信
 
 ## §0 通道状态与窗口
 
@@ -70,7 +70,7 @@
 - himalaya 无 USTC 账号配置 ⇒ USTC 侧只能走 `read-mail-ustc.py`（本轮正常）；若未来 keyring 锁，IMAP 与 `git send-email` 同时失效，勿重试。
 - 三封退信正文为 big5/GBK HTML，解码有 mojibake，但 554 判据原文为 ASCII 可读，证据有效。
 - sashiko-bot nt36536 五封未逐封读正文（bot 模式高度一致，风险低）；alsa-devel hold 的第三封对应关系按时间同批推断（cover 未被点名但同 554 失败的是 awinic 收件人、hold 是列表侧，两条线互不冲突）。
-- 未跑 `git status` 之外的写操作；`git status --porcelain` = 仅本报告（reports/mail-triage-20261203.md）。
+- 未跑 `git status` 之外的写操作；`git status --porcelain` = 仅本报告（reports/mail-triage-20261201.md）。
 
 ## 分类计数
 REJECT 2 · REWORK 0 · BOUNCE 3 · HOLD 3 · NEUTRAL 8（sashiko 7 + Junk 汇总 1 条目）· REPLY-NEEDED 0（人类来信中 Luca/Konrad 未直接提问，但礼貌上应回应，归入 REJECT 处理）。

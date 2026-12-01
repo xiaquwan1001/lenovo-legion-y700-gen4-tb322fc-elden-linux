@@ -1,0 +1,45 @@
+From: y700-elden project <dev@localhost>
+Subject: [PATCH/DRAFT 1/1] wifi: ath12k: wifi7: PEACH hw2.0: enable board-2.bin (API2) BDF lookup
+
+ath12k_core_fetch_bdf() and ath12k_core_fetch_regdb() gate the
+board-2.bin (API2 / "api_n") lookup on !hw_params->fw.board_api1_only.
+The PEACH hw2.0 entry sets that flag, so PEACH/hw2.0/board-2.bin is
+never opened and API1 board.bin is always used.  Drop the flag so the
+standard API2 chain runs: exact name (bus=pci, vendor=17cb, device=110e,
+subsystem-vendor=17cb, subsystem-device=110e, qmi-chip-id=<N>,
+qmi-board-id=<id>), then fallback name (bus=pci, qmi-chip-id=<N>,
+qmi-board-id=255, with_default; no DMI/ACPI so bdf_ext is empty), then
+API1 board.bin unchanged.
+
+Both API2 attempts name-match by exact strlen+memcmp against
+ATH12K_BD_IE_BOARD_NAME IEs (ath12k_core_parse_bd_ie_board()); steps 1/2
+succeed only once the container carries entries renamed to the requested
+strings (report §3: firmware-side rename via ath12k-bdencoder, payload
+untouched).  Otherwise the board.bin fallback is unchanged.
+
+Mainline ath12k has the same problem class on WCN7850 machines whose
+firmware reports board_id 0xff with no board_info in the QMI cap
+response (Surface Pro 11 / X1E80100 thread, Jeff Johnson, 2026-09-19,
+lore 0c08df2f-21db-4cda-9d38-491b98d8f207@oss.qualcomm.com); the route
+there is a linux-firmware bug report, not a fuzzy-name match.  DRAFT --
+not for upstream as-is; see reports/t83-bdf-kernel-prereq-20261203.md.
+
+Signed-off-by: draft only, not signed for submission
+---
+ drivers/net/wireless/ath/ath12k/wifi7/hw.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hw.c b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
+index a148d57c9..ff0a49b33 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/hw.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
+@@ -819,7 +819,6 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 			.m3_loader = ath12k_m3_fw_loader_driver,
+ 			.download_aux_ucode = true,
+ 			.download_tme_lite = true,
+-			.board_api1_only = true,
+ 		},
+
+ 		.max_radios = 1,
+--
+2.43.0

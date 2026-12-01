@@ -1,7 +1,7 @@
-# T82 拒信处置 + claim 证据来源审计（2026-12-03）
+# T82 拒信处置 + claim 证据来源审计（2026-12-01）
 
 > 输入 = 两封 maintainer 拒信 + 一件重复投递（0004，父代理/另一 lane 复核后追加）。
-> 唯一写入 = `out/mail-20261202/**`、`out/mail-20261203/**`、`TASKS/UPSTREAM.md` 一行、`PITFALLS/sessions/813,814-*.md` + `PITFALLS/README.md` 两行、本文件。未 commit、未派二级代理、未发新补丁、未碰 `patches/upstream/board-dts-conformance-20261201/`。
+> 唯一写入 = `out/mail-20261202/**`、`out/mail-20261201/**`、`TASKS/UPSTREAM.md` 一行、`PITFALLS/sessions/813,814-*.md` + `PITFALLS/README.md` 两行、本文件。未 commit、未派二级代理、未发新补丁、未碰 `patches/upstream/board-dts-conformance-20261201/`。
 
 ## 0. claim 审计表（0001/0002/0003 逐条；来源标签 = pristine / 本地 / 未证）
 
@@ -52,7 +52,7 @@ pristine 查询基准 = `git -C /tmp/upv`（detached worktree @ `v7.3.6` = `1a03
 |---|---|---|---|---|---|---|
 | 0002 | **withdraw**（认错 + 错因一句 + 改 pristine 取证） | Re: [PATCH 2/3] …battery supply properties | `<DN9ES9WQ5M0A.14IHQ8U8RREL9@fairphone.com>`（References 含我方 0002 MID） | `<20261201130828.3644649-1-xiaqinghuan@mail.ustc.edu.cn>` | **250**（logs/sent-reject-0002-withdraw.txt） | `out/mail-20261202/reply-0002-flash-led-withdraw.txt`（1503 字符） |
 | 0001 | **认收**（≤6 行正文，不再推该补法 + dummy regulator/驱动侧按平台限制一句） | Re: [PATCH 1/3] …document vdda-supply | `<b03f2c03-821e-428c-9ea7-8556c62dc9e5@oss.qualcomm.com>` | `<20261201130829.3644770-1-xiaqinghuan@mail.ustc.edu.cn>` | **250**（logs/sent-reject-0001-ack.txt） | `out/mail-20261202/reply-0001-pcie-vdda-ack.txt`（1127 字符） |
-| 0004 | **withdraw**（承认未查到 Venkat v2、请以其 v2 为准、不再提 v3） | Re: [PATCH] …document usb-psy-name | `<20261201123018.2965784-1-xiaqinghuan@mail.ustc.edu.cn>`（我方 0004） | `<20261201131249.3954490-1-xiaqinghuan@mail.ustc.edu.cn>` | **250**（out/mail-20261203/logs/sent-reject-0004-withdraw.txt） | `out/mail-20261203/reply-0004-dwc3-usb-psy-name-withdraw.txt`（1009 字符） |
+| 0004 | **withdraw**（承认未查到 Venkat v2、请以其 v2 为准、不再提 v3） | Re: [PATCH] …document usb-psy-name | `<20261201123018.2965784-1-xiaqinghuan@mail.ustc.edu.cn>`（我方 0004） | `<20261201131249.3954490-1-xiaqinghuan@mail.ustc.edu.cn>` | **250**（out/mail-20261201/logs/sent-reject-0004-withdraw.txt） | `out/mail-20261201/reply-0004-dwc3-usb-psy-name-withdraw.txt`（1009 字符） |
 
 发送方式 = `git send-email --suppress-cc=all`（头部随文件，`Result: 250` 逐封在 log）；0003 **未发任何东西**（lore 现查无回复，claim 成立）。
 
@@ -64,7 +64,7 @@ pristine 查询基准 = `git -C /tmp/upv`（detached worktree @ `v7.3.6` = `1a03
 ## 3. 台账落点
 
 - `out/mail-20261202/SENT.md` §5（REJECT/回复节，0001/0002/0003 + 两封 MID）。
-- `out/mail-20261203/SENT.md` §4（0004 重复投递撤回 + MID）。
+- `out/mail-20261201/SENT.md` §4（0004 重复投递撤回 + MID）。
 - `TASKS/UPSTREAM.md` 通信跟踪块一行（三件处置；非 M 系列故不动 M 行）。
 - `PITFALLS #813`（binding/驱动 claim 只许对 pristine 上游树取证，代价 = 0002 拒信 + 0001 拒信）、`PITFALLS #814`（判有人回必须抓 lore `t.mbox.gz`，patchwork comments=0 会漏 Konrad 拒信）。
 

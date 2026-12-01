@@ -1,4 +1,4 @@
-# T82 · pcie vdda drop 项落地包（2026-12-03）
+# T82 · pcie vdda drop 项落地包（2026-12-01）
 
 > 结论先行：**D38 = DT 写了 binding 未声明的属性**（不是 binding 缺口），选**路线①改 DT**：删 `vdda-supply` 一行，草案 = `patches/upstream/board-dts-conformance-20261201/0005-arm64-dts-qcom-sm8750-lenovo-elden-drop-undeclared-vdda-supply-from-pcie0.patch`。0001（已发）留作备选，应对口径见 §4。本轮零 commit、零投递，唯一写入 = 0005 草案 + 本报告。
 
@@ -52,7 +52,7 @@ worktree = /tmp/pcievd-wt（pristine-7.3.6 仓库 HEAD a6726a2de = v7.3.6-base-5
 
 ---
 
-## 6. 父代理复核更正（2026-12-03，**本节覆盖 §3 的 apply 结论**）
+## 6. 父代理复核更正（2026-12-01，**本节覆盖 §3 的 apply 结论**）
 
 1. **0005 不能作为独立补丁投上游**：`sm8750-lenovo-elden.dts` **不在 mainline**（`v7.3.6` 树里 `arch/arm64/boot/dts/qcom/` 无此文件，父代理 `ls` 现查），
    对**干净 `v7.3.6` worktree** `git apply --check` 是 **rc=1**（`No such file or directory`）。§3 的「apply --check rc=0」是在**日常线树**上得到的，不能当投递门证据。

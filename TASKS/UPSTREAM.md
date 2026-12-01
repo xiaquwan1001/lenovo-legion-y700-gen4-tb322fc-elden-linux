@@ -1,6 +1,6 @@
 ## 7. 上游化任务（M 系列，用户 2026-10-04 定：日后可合并为主线）
 
-> **★★ 2026-12-03 起「内核补丁投递暂停」（父代理自裁，非用户指令；状态更新 2026-12-03）**：
+> **★★ 2026-12-01 起「内核补丁投递暂停」（父代理自裁，非用户指令；状态更新 2026-12-01）**：
 > 12-02 三枚 binding 里 **0002 被 Luca Weiss 判 "all of these three claims are completely bogus… you run this on a completely different source tree"**、
 > **0001 被 Konrad Dybcio 判 "this is slop"**、0004 是撞 Venkat v9 天前 v2 的**重复投递**（三封已分别 withdraw/认收/撤回，MID 3644649/3644770/3954490）。
 > 根因 = 证据链自证（本地 payload 的 binding + 本地驱动当作上游）⇒ `PITFALLS #813`；「有没有人回」不能只看 patchwork comments ⇒ `PITFALLS #814`。
@@ -25,7 +25,7 @@
 
 > **★ 通信跟踪（D10，每轮常设 lane）窗口留档**：11-27 03:20Z→12:32Z 九小时增量 = `reports/comms-track-20261127-c.md`（IMAP 与 glab 认证面被 keyring 锁死，改 lore 全域扫 79 线程）；11-26T22:02Z→11-27T22:17Z 二十四小时全窗 = `reports/comms-track-20261128.md`（末节收 Dmitry 给 M6 DSI-PHY v3 的 Reviewed-by）。
 > **★ kaanapali（SM8850）TNOC periphid = 停手留档（2026-11-27）**：缺口为真，但上游 2026-11-18 已投同型件（patchwork 14995781，Abel Vesa + Konrad Dybcio 双 R-b）且 next v7 改平台总线绑定 ⇒ 不发系列、只留否证证据；全过程 = `reports/kaanapali-tnoc-periphid-20261127.md`。
-> **★ T82 binding 三件处置（2026-12-03，非 M 系列记此处）**：0002 `spmi-flash-led` 被 Luca Weiss 拒（三条 claim 把本地 payload 当上游，pristine v7.3.6 零命中）⇒ 已 withdraw（MID `<20261201130828.3644649-1>`）；0001 `pcie vdda` 被 Konrad 判 "slop"（claim 真但无 in-tree 消费者）⇒ 认收关闭（MID `<20261201130829.3644770-1>`）；0003 widgets 无回复且 claim 成立 ⇒ 留观。判据落 `PITFALLS #813`；全账 = `reports/reject-handling-20261203.md`、`out/mail-20261202/SENT.md §5`。
+> **★ T82 binding 三件处置（2026-12-01，非 M 系列记此处）**：0002 `spmi-flash-led` 被 Luca Weiss 拒（三条 claim 把本地 payload 当上游，pristine v7.3.6 零命中）⇒ 已 withdraw（MID `<20261201130828.3644649-1>`）；0001 `pcie vdda` 被 Konrad 判 "slop"（claim 真但无 in-tree 消费者）⇒ 认收关闭（MID `<20261201130829.3644770-1>`）；0003 widgets 无回复且 claim 成立 ⇒ 留观。判据落 `PITFALLS #813`；全账 = `reports/reject-handling-20261201.md`、`out/mail-20261202/SENT.md §5`。
 > **★ 2026-11-29 M 系列对 mainline 现查（只读 lane，父代理复核关键词 3 条）**：mainline 与 linux-next 均 **`7.4.0-rc4`** ⇒ 凡「进 `for-7.5`/`for-next`」的件**必然**在 torvalds 里 404（层级要说清）；**真进 mainline 的我方提交 = 0**；进维护者树 + next = 3 枚/1 系列（wl2868c `84e67d2ee13f`/`602f57223457`/`0216753490ff`：`broonie/regulator` 200、`linux-next` 200、torvalds **404**，父代理 `curl -sSL` 复验）；上游替我们做掉 1 件（M12 ↔ `be5e7367bceb`，next 有、mainline 无）。**漂移 5 条待逐行合并本表**（M2 两件静默 32.4/11.7 天、M3-DTS 停 v9 而 v10 已实发、M4 缺 camss v2 在审、M6 缺 Dmitry `Reviewed-by`、`M3-6` WCN7861 从未投且无台账行）。**★2026-11-29 判定：`wl2868c-v12-20261117` 建议判废**（合入件 `84e67d2ee13f`/`602f57223457` 已含 Rob Herring `Reviewed-by`，v12 相对 v11 唯一改动就是补回该 R-b ⇒ 无新增内容可投）。全账 `reports/upstream-m-series-recon-20261129.md`；本轮推进（M2 两案/P3 重发草稿/M3-DTS v11 不可发/M6 Cc:stable 判定/M3-6 建议关闭 + 台账逐行 diff 建议 D1–D6）= `reports/upstream-m-series-advance-20261129.md`。
 > **★ v4l2-compliance 3 贴（series 1224591）残项核定（2026-11-28）**：Bryan 要求 1/3 补 `Fixes:` + `Cc: stable`；同份核定「1/3 与主线重复、3/3 已被 crop seed 取代」= `reports/v4l2-compliance-overlap-20261128.md`。
 > **★2026-10-04 上游 payload 初审（只审不改，125 改 + 11 新文件 ≈12.4k 行）** ⟪已下沉：`TASKS/sessions/2026-11-28-TASKS-5-7-叙事下沉.md` §1⟫
