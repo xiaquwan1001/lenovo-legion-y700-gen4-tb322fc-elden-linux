@@ -42,6 +42,7 @@ cd "$ROOT" || exit 2
 DC=${DEVICE_CTL:-$ROOT/scripts/device-ctl}
 DEV_UID=${DEV_UID:-1001}
 RUN_DIR=${RUN_DIR:-/run/user/$DEV_UID}
+WAYLAND_DISP=${WAYLAND_DISP:-wayland-0}
 AS_USER="setpriv --reuid=$DEV_UID --regid=$DEV_UID --init-groups env HOME=$RUN_DIR XDG_RUNTIME_DIR=$RUN_DIR DBUS_SESSION_BUS_ADDRESS=unix:path=$RUN_DIR/bus WAYLAND_DISPLAY=${WAYLAND_DISP:-wayland-0} XDG_CURRENT_DESKTOP=GNOME"
 BIN=${CC_BIN:-gnome-control-center}
 PANELS=${CC_PANELS:-sound power wifi display}
@@ -312,7 +313,10 @@ if [ "$(dsh "strings /usr/bin/$BIN | grep -c 'Time to open panel'" | tr -dc '0-9
 	echo "SKIP：/usr/bin/$BIN 里没有 'Time to open panel' 埋点 ⇒ 判据不成立" >&2
 	exit 3
 fi
-bash "$ROOT/scripts/wake-screen.sh" --quiet >>"$LOG" 2>&1 || true
+# 叫醒屏：`scripts/wake-screen.sh` 是**设备侧**脚本，宿主机直接 `bash` 它只会静默失败（2026-12-01 实测）
+# ⇒ 远程跑设备上的 `/usr/local/bin/elden-wake`，并显式给 XDG_RUNTIME_DIR（ssh 继承 /run/user/0 会找不到合成器）。
+dsh "XDG_RUNTIME_DIR=$RUN_DIR WAYLAND_DISPLAY=$WAYLAND_DISP sh /usr/local/bin/elden-wake --quiet" >>"$LOG" 2>&1 ||
+	diag "警告：设备侧 elden-wake 缺失/失败（继续）"
 "$DC" unlock >>"$LOG" 2>&1 || diag "警告：unlock 失败（cc 在锁屏下也能起，但切页可能被挡住）"
 
 # run_phase <标签> <带 debug 1|0> <面板…> → stdout = 该实例日志（含 Time to open panel 行）

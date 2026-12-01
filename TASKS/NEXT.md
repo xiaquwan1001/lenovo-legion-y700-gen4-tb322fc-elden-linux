@@ -101,7 +101,7 @@
 | **T73** | droidloom 旋转后合成空间/窗口不跟随（用户 2026-11-30 报）：上游 issue **#79** + 候选修复已贴；本机补丁已出件 | 🟡 补丁出件（抽取单测 3/3）；**未上机**（composer 是 Soong-only，本机无 AOSP 树）；PR 通道被拒 | `TASKS/next/T73.md` |
 | **T74** | 凭据真源 = keyring：fd.o/GNOME/salsa 三个 PAT 都在位且 200；fd.o #343 回帖被 spam 风控挡 | 🟡 凭据已核（三面 200）；**fd.o #343 实质回复已投出**（网页路径 note `3818137` + API note `3818229`，07:37Z，报备 `out/mail-20261130/SENT.md`）；余 = 等对方回应 + 出 `wp_navigation_intent_v1` interface XML RFC | `TASKS/next/T74.md` |
 | **T75** | 状态栏下拉亮度条偶发丢色（调节正常） | ✅ **结案：设计行为**（自动亮度开 ⇒ `has-origin=FALSE` ⇒ 不画填充；上游 `cfb5bf4c` 有意） | `TASKS/next/T75.md` |
-| **T76** | 设置交互（实为 gnome-control-center 48.4）：首行恒高光 / 切页延迟 / 点太快只高亮不切换 | 🟡 ① `:hover` 残留（设计）② 面板每次同步重建（源码直证，**毫秒数未采**）③ **已结案 = 8 px 拖动阈值**（25/25 不丢，阳性对照会红）；余 = ② 毫秒数（需重启 cc）+ 真手指/OSK layer | `TASKS/next/T76.md` |
+| **T76** | 设置交互（实为 gnome-control-center 48.4）：首行恒高光 / 切页延迟 / 点太快只高亮不切换 | 🟡 ① `:hover` 残留（设计）② **已机判×2**：建面板 8–141 ms（中位 15–25）+ 换页视觉落定中位 158–211 ms（净 50–110，通道 103）⇒ **cc 侧不足以解释「明显延迟」** ③ **已结案 = 8 px 拖动阈值**（25/25 不丢，阳性对照会红）；余 = 真手指触摸链 / OSK layer、phosh 快速设置 revealer 排队（另一套判据） | `TASKS/next/T76.md` |
 | **T77** | 震动强度 UI 入口 | ✅ **入口已恢复**：应用网格「Mobile Settings → Feedback → Haptic strength」；控制面 `feedbackd max-haptic-strength`(0–1)；第二入口自研「键盘设置」；未做小项 = 应用网格重复「键盘设置」两份 .desktop（删旧份或 NoDisplay，并改 `deploy §23` 判据为「只有一份」） | `TASKS/next/T77.md` |
 | **T78** | 装/自编 `phosh-mobile-settings`（震动强度面板缺席的真因） | ✅ **已上机 `0.55.0-elden1`**；用户实测 Feedback 面板正常；余 = 震动等级手感（用户「后面调」） | `TASKS/next/T78.md` |
 

@@ -1165,8 +1165,12 @@ printf '%s\n' "$out" >>"$LOG"
 # 锁屏时它仍报 "already unlocked"，于是 `wtype`/`ydotool` 的注入全落到锁屏上，T55 判成「删了 0 字节」）。
 # 判据不看 LockedHint，看**有没有 toplevel**：锁屏/空闲态下 `wlrctl toplevel list` 为空。
 # 先叫醒（熄屏时 phoc 不出帧、也没有键盘焦点；`dctl unlock` 靠 LockedHint，熄屏态它恒报 already unlocked）
+# ⚠ `scripts/wake-screen.sh` 是**设备侧**脚本（读 /sys/class/drm + 用设备上的 ydotool）：在宿主机直接 `bash`
+#   它只会静默失败（2026-12-01 实测 rc=3、但设备屏幕亮着）⇒ 必须远程跑部署件 `/usr/local/bin/elden-wake`，
+#   并显式给 XDG_RUNTIME_DIR（ssh 继承的是 /run/user/0，会让 grim 找不到合成器）。
 if [ -x "$ROOT/scripts/wake-screen.sh" ]; then
-	bash "$ROOT/scripts/wake-screen.sh" --quiet >>"$LOG" 2>&1 || true
+	dsh "XDG_RUNTIME_DIR=$RUN_DIR WAYLAND_DISPLAY=${WAYLAND_DISP:-wayland-0} sh /usr/local/bin/elden-wake --quiet" >>"$LOG" 2>&1 ||
+		printf '%s\n' '警告：设备侧 elden-wake 缺失/失败（继续）' >>"$LOG"
 fi
 out=$(dctl unlock) || true
 printf '%s\n' "$out" >>"$LOG"
