@@ -1,0 +1,22 @@
+make[1]: 进入目录“/tmp/aw88461-v3/tree/sound/soc/codecs”
+  CC [M]  aw88461.o
+  LD [M]  snd-soc-aw88461.o
+  MODPOST Module.symvers
+WARNING: /tmp/aw88461-v3/b/Module.symvers is missing.
+         Modules may not have dependencies or modversions.
+         You may get many unresolved symbol errors.
+         You can set KBUILD_MODPOST_WARN=1 to turn errors into warning
+         if you want to proceed at your own risk.
+WARNING: modpost: snd-soc-aw88461.ko: symbol 'device_property_present' undefined!
+WARNING: modpost: snd-soc-aw88461.ko: symbol 'release_firmware' undefined!
+WARNING: modpost: snd-soc-aw88461.ko: symbol 'regmap_write' undefined!
+WARNING: modpost: snd-soc-aw88461.ko: symbol 'devm_kmalloc' undefined!
+WARNING: modpost: snd-soc-aw88461.ko: symbol 'queue_work_on' undefined!
+WARNING: modpost: snd-soc-aw88461.ko: symbol 'gpiod_set_value_cansleep' undefined!
+WARNING: modpost: snd-soc-aw88461.ko: symbol 'request_firmware' undefined!
+WARNING: modpost: snd-soc-aw88461.ko: symbol 'memcpy' undefined!
+WARNING: modpost: snd-soc-aw88461.ko: symbol 'snd_pcm_format_physical_width' undefined!
+WARNING: modpost: snd-soc-aw88461.ko: symbol 'usleep_range_state' undefined!
+WARNING: modpost: suppressed 27 unresolved symbol warnings because there were too many)
+  LD [M]  snd-soc-aw88461.ko
+make[1]: 离开目录“/tmp/aw88461-v3/tree/sound/soc/codecs”
