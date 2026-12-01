@@ -4,17 +4,17 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：993
+- 报告总数：998
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
-| `upstream` | 39 | `upstream-watch-20261203.md` |
+| `upstream` | 40 | `upstream-style-audit-20261203.md` |
 | `droidloom` | 35 | `droidloom-rotation-20261130.md` |
+| `mail` | 33 | `mail-channel-hardening-20261203.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
-| `mail` | 32 | `mail-triage-20261203.md` |
 | `comm` | 30 | `comm-track-20261130-b.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `doc` | 21 | `doc-health-list-20261130.md` |
@@ -34,12 +34,12 @@
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
 | `phoc` | 9 | `phoc-xwayland-path-fix-20261130.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
+| `t82` | 9 | `t82-binding-send-dwc3-20261203.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
 | `limbus` | 8 | `limbus-appsealing-20261129.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
-| `t82` | 8 | `t82-binding-send-dwc3-20261203.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
@@ -123,6 +123,7 @@
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
+| `patch` | 2 | `patch-claim-check-20261203.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
@@ -227,7 +228,6 @@
 | `p1` | 1 | `p1-upstream-dsi-20261013.md` |
 | `p2b` | 1 | `p2b-retest-20261014.md` |
 | `panel` | 1 | `panel-wake-service-20261126.md` |
-| `patch` | 1 | `patch-delivery-audit-20261107.md` |
 | `patches` | 1 | `patches-uefi-grading-20261106.md` |
 | `pcie` | 1 | `pcie-l2-static-20261020.md` |
 | `phosh2005` | 1 | `phosh2005-review-reply-20261201.md` |
@@ -244,6 +244,7 @@
 | `reports` | 1 | `reports-index-backfill-20261127.md` |
 | `resource` | 1 | `resource-revue-20261119.md` |
 | `rime` | 1 | `rime-completer-userdir-20261124.md` |
+| `send` | 1 | `send-approval-gate-20261203.md` |
 | `shellcheck` | 1 | `shellcheck-fix-20261120.md` |
 | `sn` | 1 | `sn-anchoring-audit-20261113.md` |
 | `ssot` | 1 | `ssot-merge-20261105-round2.md` |
@@ -371,8 +372,9 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
-## `upstream`（39）
+## `upstream`（40）
 
+- `upstream-style-audit-20261203.md` — 上游风格偏好专项：规则提炼 + 全仓在飞系列审计（2026-12-03）
 - `upstream-watch-20261203.md` — 上游巡查（只读）— 三枚 binding + 0004 dwc3 + phosh #1165 评论
 - `upstream-drift-20261201.md` — 12-09 到期件 · 上游漂移核对（只读，2026-11-30 lane）
 - `upstream-readiness-audit-20261201.md` — 上游化完成度审计（对抗「AI 建议清单」逐条核对，2026-12-01）
@@ -451,6 +453,42 @@
 - `droidloom-build-device-plan-20261030.md` — droidloom 真实构建 + 上机计划（2026-10-31）
 - `droidloom-feasibility-plan-20261030.md` — droidloom 可行性规划（2026-10-30）
 
+## `mail`（33）
+
+- `mail-channel-hardening-20261203.md` — 邮件通道整改：alsa-devel 订阅状态核实 + 死地址黑名单机制化（2026-12-03）
+- `mail-triage-20261203.md` — 邮件巡检报告 2026-12-03 — 重点找否定类回信
+- `mail-bounce-audit-20261201.md` — 退信审计：aw88461 三版共 9 封退信，真因 = Cc 里的下游死地址（2026-12-01）
+- `mail-inbox-20261121.md` — 上游邮件收件核查（窗口 2026-11-15T00:00Z → 2026-11-21T02:00Z）
+- `mail-triage-20261121-night.md` — 邮件/上游 夜间分诊（2026-11-21T02:00Z → 13:10Z，只收信与核对、**零发信**）
+- `mail-inbox-20261118.md` — 上游邮件收件核查（截止 2026-11-17 13:40 UTC / 11-17 21:40 CST）
+- `mail-draft-check-20261117.md` — 投递前静态核对工具 `scripts/mail-draft-check.py` + 一处真缺陷修复（2026-11-17 早）
+- `mail-send-20261114-mdss-v5.md` — M8 mdss v5 + 回 sashiko/Konrad（2026-11-14，**已发送**）
+- `mail-triage-20261112.md` — 上游邮件增量分诊 — 2026-11-12（窗口 2026-11-11T08:08Z → now）
+- `mail-status-20261111.md` — 上游邮件投递状态查询（2026-11-11）
+- `mail-triage-20261111b.md` — 上游邮件增量分诊 — 2026-11-11（b 轮，窗口 → 2026-11-11T08:08Z）
+- `mail-triage-20261109.md` — 上游邮件增量分诊 — 2026-11-09
+- `mail-triage-20261108.md` — 上游邮件增量分诊 — 2026-11-08
+- `mail-triage-20261105.md` — 上游邮件增量分诊 — 2026-11-05
+- `mail-send-20261104-wl2868c-v6-dwc3.md` — 上游投递 — 2026-11-04（wl2868c v6 + dwc3 正确形态重发）
+- `mail-triage-20261104.md` — 上游邮件重分诊 — 2026-11-04（A3 · 只读增量复核）
+- `mail-cleanup-20261102.md` — 邮件本地资产清理（2026-11-02）
+- `mail-send-20261102-b5-m3dt.md` — 投递报告 — M6/B5 回复 Dmitry 四条 + M3-1 dwc3 v5 1/2 补投正确 DT 列表
+- `mail-send-20261102-mdss.md` — M8 mdss v3 投递报告（2026-11-02）
+- `mail-send-20261102-wl2868c.md` — wl2868c v5 投出 + Mark Brown 流程回复 — 2026-11-02
+- `mail-triage-20261102.md` — 上游邮件分诊 — 截至 2026-11-02 03:57Z（mail-io-update · 只读）
+- `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
+- `mail-triage-20261031b.md` — 上游邮件分诊 — 2026-10-30 03:17Z → 2026-10-31 04:50Z（mail-io · L1-B）
+- `mail-triage-20261030.md` — 上游邮件分诊 — 2026-10-29 → 2026-10-30 03:17Z
+- `mail-triage-20261029.md` — 上游邮件分诊 + 各系列「下一步唯一动作」台账 — 2026-10-29
+- `mail-triage-20261029b.md` — Lane B 分诊报告 — 上游邮件与 patchwork（2026-10-29b）
+- `mail-triage-20261028.md` — 邮箱分诊（M 系列新回复）+ UEFI issue #12 回帖 — 2026-10-28
+- `mail-triage-20261026.md` — 上游邮件分诊（2026-10-26）—— 差量轮
+- `mail-triage-20261023.md` — 上游邮件分诊（2026-10-23）
+- `mail-triage-20261021.md` — 上游邮件分诊 + 订阅动作准备（2026-10-21）
+- `mail-triage-20261019.md` — 上游邮件分诊 — Q24 / Q28（2026-10-19）
+- `mail-triage-20261017.md` — 邮箱通道验证 + 新邮件分诊（2026-10-17）
+- `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
+
 ## `q28`（33）
 
 - `q28-ab-rig-20261116.md` — Q28 A/B 台架（a 槽 UEFI/GRUB）：搭台过程与 2026-11-16 18:19 卡死事件排查
@@ -486,41 +524,6 @@
 - `q28-dossier-A-project-history.md` — Q28 内部史料档案（A 卷 · 项目史）
 - `q28-dossier-B-mail-external.md` — Q28 类现象 — 邮件与外部资料档（B 卷）
 - `q28-dossier-C-device-evidence.md` — Q28 dossier-C —— 设备实测证据（watchdog 日志 / journal 全 boot / dmesg / sysfs）
-
-## `mail`（32）
-
-- `mail-triage-20261203.md` — 邮件巡检报告 2026-12-03 — 重点找否定类回信
-- `mail-bounce-audit-20261201.md` — 退信审计：aw88461 三版共 9 封退信，真因 = Cc 里的下游死地址（2026-12-01）
-- `mail-inbox-20261121.md` — 上游邮件收件核查（窗口 2026-11-15T00:00Z → 2026-11-21T02:00Z）
-- `mail-triage-20261121-night.md` — 邮件/上游 夜间分诊（2026-11-21T02:00Z → 13:10Z，只收信与核对、**零发信**）
-- `mail-inbox-20261118.md` — 上游邮件收件核查（截止 2026-11-17 13:40 UTC / 11-17 21:40 CST）
-- `mail-draft-check-20261117.md` — 投递前静态核对工具 `scripts/mail-draft-check.py` + 一处真缺陷修复（2026-11-17 早）
-- `mail-send-20261114-mdss-v5.md` — M8 mdss v5 + 回 sashiko/Konrad（2026-11-14，**已发送**）
-- `mail-triage-20261112.md` — 上游邮件增量分诊 — 2026-11-12（窗口 2026-11-11T08:08Z → now）
-- `mail-status-20261111.md` — 上游邮件投递状态查询（2026-11-11）
-- `mail-triage-20261111b.md` — 上游邮件增量分诊 — 2026-11-11（b 轮，窗口 → 2026-11-11T08:08Z）
-- `mail-triage-20261109.md` — 上游邮件增量分诊 — 2026-11-09
-- `mail-triage-20261108.md` — 上游邮件增量分诊 — 2026-11-08
-- `mail-triage-20261105.md` — 上游邮件增量分诊 — 2026-11-05
-- `mail-send-20261104-wl2868c-v6-dwc3.md` — 上游投递 — 2026-11-04（wl2868c v6 + dwc3 正确形态重发）
-- `mail-triage-20261104.md` — 上游邮件重分诊 — 2026-11-04（A3 · 只读增量复核）
-- `mail-cleanup-20261102.md` — 邮件本地资产清理（2026-11-02）
-- `mail-send-20261102-b5-m3dt.md` — 投递报告 — M6/B5 回复 Dmitry 四条 + M3-1 dwc3 v5 1/2 补投正确 DT 列表
-- `mail-send-20261102-mdss.md` — M8 mdss v3 投递报告（2026-11-02）
-- `mail-send-20261102-wl2868c.md` — wl2868c v5 投出 + Mark Brown 流程回复 — 2026-11-02
-- `mail-triage-20261102.md` — 上游邮件分诊 — 截至 2026-11-02 03:57Z（mail-io-update · 只读）
-- `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
-- `mail-triage-20261031b.md` — 上游邮件分诊 — 2026-10-30 03:17Z → 2026-10-31 04:50Z（mail-io · L1-B）
-- `mail-triage-20261030.md` — 上游邮件分诊 — 2026-10-29 → 2026-10-30 03:17Z
-- `mail-triage-20261029.md` — 上游邮件分诊 + 各系列「下一步唯一动作」台账 — 2026-10-29
-- `mail-triage-20261029b.md` — Lane B 分诊报告 — 上游邮件与 patchwork（2026-10-29b）
-- `mail-triage-20261028.md` — 邮箱分诊（M 系列新回复）+ UEFI issue #12 回帖 — 2026-10-28
-- `mail-triage-20261026.md` — 上游邮件分诊（2026-10-26）—— 差量轮
-- `mail-triage-20261023.md` — 上游邮件分诊（2026-10-23）
-- `mail-triage-20261021.md` — 上游邮件分诊 + 订阅动作准备（2026-10-21）
-- `mail-triage-20261019.md` — 上游邮件分诊 — Q24 / Q28（2026-10-19）
-- `mail-triage-20261017.md` — 邮箱通道验证 + 新邮件分诊（2026-10-17）
-- `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
 ## `comm`（30）
 
@@ -846,6 +849,18 @@
 - `scripts-index-20261120.md` — scripts/ 索引（arch-audit P1#3）— 生成器 + 地图
 - `scripts-index-gate-20261120.md` — scripts/README.md 索引新鲜度门（check-doctor §24）— 2026-11-20
 
+## `t82`（9）
+
+- `t82-binding-send-dwc3-20261203.md` — T82 0004 dwc3 `usb-psy-name` binding 投递报告（2026-12-03）
+- `t82-binding-whitelist-20261203.md` — T82 第二件：本地 binding 白名单 + 白名单内外分计（2026-12-03）
+- `t82-pcie-vdda-fix-20261203.md` — T82 · pcie vdda drop 项落地包（2026-12-03）
+- `t82-send-preflight-20261203.md` — T82 send-preflight 落地报告（2026-12-03）
+- `t82-binding-send-20261202.md` — T82 三枚 binding 补丁投递报告（2026-12-02）
+- `t82-dt-conformance-batch2-20261201.md` — T82 第三件（batch2）：fix-binding 条目逐条坐实 + 新缺口草案
+- `t82-dt-conformance-ledger-20261201.md` — T82 第二件：45 条 dtbs_check 诊断 → 可执行台账 + 安全子集 patch 草案
+- `t82-fixdts-deviceplan-20261201.md` — T82 最后一块：fix-dts 逐条「设备窗最小动作」或「能不能改成机判」
+- `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
+
 ## `userland`（9）
 
 - `userland-mirror-adjudication-20261127.md` — 用户态镜像 13 组同名不同内容 —— 逐组裁定（2026-11-27，父代理）
@@ -902,17 +917,6 @@
 - `script-redundancy-audit-20261112.md` — 脚本冗余审计：reboot → fastboot 入口 + 其它脚本过时缺陷（lane E）
 - `script-tidy-20261106.md` — 脚本 / 工具整理（2026-11-06 第四轮）
 - `script-audit-20261105.md` — 脚本工具审计与提速（2026-11-05）
-
-## `t82`（8）
-
-- `t82-binding-send-dwc3-20261203.md` — T82 0004 dwc3 `usb-psy-name` binding 投递报告（2026-12-03）
-- `t82-binding-whitelist-20261203.md` — T82 第二件：本地 binding 白名单 + 白名单内外分计（2026-12-03）
-- `t82-pcie-vdda-fix-20261203.md` — T82 · pcie vdda drop 项落地包（2026-12-03）
-- `t82-binding-send-20261202.md` — T82 三枚 binding 补丁投递报告（2026-12-02）
-- `t82-dt-conformance-batch2-20261201.md` — T82 第三件（batch2）：fix-binding 条目逐条坐实 + 新缺口草案
-- `t82-dt-conformance-ledger-20261201.md` — T82 第二件：45 条 dtbs_check 诊断 → 可执行台账 + 安全子集 patch 草案
-- `t82-fixdts-deviceplan-20261201.md` — T82 最后一块：fix-dts 逐条「设备窗最小动作」或「能不能改成机判」
-- `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
 
 ## `wl2868c`（8）
 
@@ -1441,6 +1445,11 @@
 - `modular-driver-audit-20261026.md` — modular-driver-audit — 7.3 日常线（build/vk151）驱动模块化第二层审计
 - `modular-mobian-transition-20261026.md` — 驱动模块化 × Alpine→Mobian 迁移：交界面核对与落点改判（2026-10-26 续）
 
+## `patch`（2）
+
+- `patch-claim-check-20261203.md` — patch-claim-check：修前向门禁（2026-12-03）
+- `patch-delivery-audit-20261107.md` — 上游补丁资产「投递状态」逐目录对账 — 2026-11-07
+
 ## `pstore`（2）
 
 - `pstore-ram-initrd-guard-20261116.md` — pstore/ram 拒绝与 initrd 重叠的 zone —— 落地与门禁（2026-11-16）
@@ -1872,10 +1881,6 @@
 
 - `panel-wake-service-20261126.md` — 面板熄屏的 SSH 唤醒通道（2026-11-26）
 
-## `patch`（1）
-
-- `patch-delivery-audit-20261107.md` — 上游补丁资产「投递状态」逐目录对账 — 2026-11-07
-
 ## `patches`（1）
 
 - `patches-uefi-grading-20261106.md` — `patches/uefi/` 分级 + p7 配方脚本化 + `out/r21-sbstop` 清仓（2026-11-06 第二轮）
@@ -1939,6 +1944,10 @@
 ## `rime`（1）
 
 - `rime-completer-userdir-20261124.md` — Rime completer 的 user-data：真因、`deployment_tasks.cc:90` 语义、修复与免触摸验证（2026-11-24 D3 主机侧）
+
+## `send`（1）
+
+- `send-approval-gate-20261203.md` — 发信前二次核对闸门（send-approval）上线报告（2026-12-03）
 
 ## `shellcheck`（1）
 

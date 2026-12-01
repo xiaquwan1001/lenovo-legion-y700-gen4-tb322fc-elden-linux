@@ -12,6 +12,14 @@
 #     ③ receipt 距今 < 24 h（旧 receipt = 树或补丁可能已变，重跑 preflight）。
 #   ⇒ 先跑：scripts/send-preflight.sh --series patches/upstream/@@SERIES@@ [--send-sh $PWD/SEND.sh]
 #
+# 第二道硬门（2026-12-03 用户要求「发信前显式通知用户二次核对」）：
+#   真发前必须存在该系列在 versions/send-approvals.tsv 里的 `approved` 行，且行内**内容指纹**
+#   与当前投出件一致（send-approval.sh --status rc=0），否则 exit 1 拒发：
+#     ① 先 `scripts/send-approval.sh --request --series patches/upstream/@@SERIES@@ [--send-sh $PWD/SEND.sh]`
+#        生成待发摘要（out/mail-<日期>/APPROVAL-REQUEST.md）并**把摘要呈给用户核对**；
+#     ② 用户核对后 `scripts/send-approval.sh --approve --series patches/upstream/@@SERIES@@ --by <user>`；
+#     ③ 事后改了任一投出件 ⇒ 指纹变 ⇒ --status 报 stale ⇒ 重新 --request，不许带旧批准发新版。
+#
 # 其余段落照 out/mail-20261202/SEND.sh 体例：凭据预检（#803）、dry-run、逐封发送、
 # Result 捕获、Subject N/M 断言（PITFALLS #812）。**本模板不真发**——send 函数体在
 # copy 时按系列填好后才能用；未填占位符时任何 --yes 调用都会被拒。
@@ -43,6 +51,20 @@ if [ "$AGE" -ge 86400 ]; then
 	echo "❌ 先跑 preflight：receipt 超过 24 h（age=${AGE}s，$RECEIPT）⇒ 树/补丁可能已变，重跑"; exit 1
 fi
 echo "✓ preflight receipt 绿且新鲜：$RECEIPT"
+
+# ---- 门 1：用户二次核对批准（send-approval：approved 行 + 内容指纹一致 ⇒ 才可发）----
+APPROVAL_SH="$REPO/scripts/send-approval.sh"
+[ -f "$APPROVAL_SH" ] || { echo "❌ 缺 $APPROVAL_SH（用户二次核对闸门）⇒ 拒发"; exit 1; }
+APPROVAL_OUT=$(bash "$APPROVAL_SH" --status --series "$REPO/patches/upstream/$SERIES" 2>&1); APPROVAL_RC=$?
+if [ "$APPROVAL_RC" -ne 0 ]; then
+	echo "❌ 未获用户二次核对批准（send-approval --status rc=$APPROVAL_RC）⇒ 拒发："
+	printf '%s\n' "$APPROVAL_OUT" | sed 's/^/  /'
+	echo "   先申请：scripts/send-approval.sh --request --series patches/upstream/$SERIES --send-sh $PWD/SEND.sh"
+	echo "   把 out/mail-<日期>/APPROVAL-REQUEST.md 呈给用户核对，用户批准后再："
+	echo "           scripts/send-approval.sh --approve --series patches/upstream/$SERIES --by <user>"
+	exit 1
+fi
+echo "✓ 用户二次核对已批准且内容未变：$(printf '%s\n' "$APPROVAL_OUT" | grep '^fingerprint:' | head -1)"
 
 FROM="Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>"
 send() { # send <patch> <to> <cc> <tag>

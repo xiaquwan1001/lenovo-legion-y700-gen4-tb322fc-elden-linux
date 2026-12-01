@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+# msg-style-check.py — 内核补丁 commit message 风格门（2026-12-03，判据 = Konrad Dybcio 原话，
+# 规则书 = .pi/skills/upstream-kernel-style/SKILL.md）。
+#
+# 用法:
+#   scripts/msg-style-check.py <file.patch> [file2.patch ...]
+#   scripts/msg-style-check.py <series-dir>/     # 目录下所有 *.patch（含 0000-cover-letter）
+#   scripts/msg-style-check.py --selftest
+#
+# 退出码: 0 = 绿; 1 = 有判红项; 2 = 仅判 warn（无红）。环境错误（无文件等）也用 2。
+#
+# 只读每个补丁 `---` 分隔行（单独成行）之前的 commit message；不改动任何补丁文件。
+# 产品/平台名只在补丁（或整系列）改的路径属于 drivers/** 且不含 bindings/Documentation 时判红；
+# board DTS / binding 里出现板名是合理的。
+import os
+import re
+import sys
+
+# 可改名单：产品/平台/机型/SoC 代号（大小写不敏感，按词边界匹配）。
+PRODUCT_NAMES = [
+    "Redmi", "Xiaomi", "Redmi K90", "annibale", "RPi", "Raspberry Pi",
+    "Lenovo", "Y700", "TB322FC", "elden", "OnePlus", "OnePlus Pad",
+    "CMF", "Nothing Phone",
+]
+
+# 判红空话/AI 腔词（按词边界、大小写不敏感）。
+RED_PHRASES = [
+    r"aims?\s+to", r"it\s+is\s+worth\s+noting", r"comprehensive", r"robust",
+    r"seamless(ly)?", r"we\s+are\s+excited", r"leverage", r"delve",
+    r"[Ii]n\s+order\s+to", r"[Nn]ote\s+that", r"[Tt]his\s+(patch|commit)\s+(adds|implements|introduces)",
+    r"utilize", r"enhance(ment)?\s+of", r"various", r"cutting[- ]edge", r"state[- ]of[- ]the[- ]art",
+]
+
+# 判 warn：无数字形容词断言（连续出现才有意义，由调用处聚合计数）。
+WARN_ADJ = [
+    r"significant(ly)?", r"greatly", r"improve[sd]?", r"optimi[sz]e[sd]?",
+    r"\bbetter\b", r"moderni[sz]e", r"clean\s+up", r"streamline",
+]
+
+SUBJECT_MAX = 75
+BODY_MAX_LINES = 20
+COVER_MAX_LINES = 30
+LINE_MAX = 75
+MAX_PARAS = 3
+
+HEADING4_RE = re.compile(r"^####\s")
+TABLE_RE = re.compile(r"^\s*\|.+\|\s*$")
+EMOJI_RE = re.compile(
+    "[\U0001F300-\U0001FAFF\U00002700-\U000027BF\U0001F600-\U0001F64F\U00002600-\U000026FF]"
+)
+
+
+def split_message(text):
+    """Return (subject, body_lines) of the commit message (before the '---' cut line)."""
+    lines = text.splitlines()
+    subject = ""
+    start = 0
+    for i, ln in enumerate(lines):
+        m = re.match(r"^Subject:\s*(.*)$", ln)
+        if m:
+            subject = re.sub(r"\[PATCH[^\]]*\]\s*", "", m.group(1)).strip()
+            start = i + 1
+            break
+    body = []
+    for ln in lines[start:]:
+        if ln == "---":  # git format-patch 分隔行（单独成行）；diff 里的 '--- a/..' 不匹配
+            break
+        body.append(ln)
+    return subject, body
+
+
+def patch_paths(text):
+    return re.findall(r"^\+\+\+ b/(\S+)", text, re.M)
+
+
+def is_generic_driver(paths):
+    """drivers/** 且不含 bindings/Documentation ⇒ 适用产品名禁令。"""
+    hit = False
+    for p in paths:
+        if p.startswith("drivers/"):
+            if "bindings" in p or "Documentation" in p:
+                continue
+            hit = True
+    return hit
+
+
+TRAILER_RE = re.compile(
+    r"^(Signed-off-by|Reviewed-by|Acked-by|Tested-by|Reported-by|Suggested-by|"
+    r"Co-developed-by|Cc|Fixes|Link|Assisted-by):\s")
+
+
+def strip_trailers(body):
+    """去掉结尾的 trailer 块（Signed-off-by 等），不算冗余长度；返回 (core, n_trailers)。"""
+    end = len(body)
+    while end > 0 and (not body[end - 1].strip() or TRAILER_RE.match(body[end - 1])):
+        end -= 1
+    return body[:end], len(body) - end
+
+
+def count_paragraphs(body):
+    paras, prev_blank = 0, True
+    for ln in body:
+        if ln.strip():
+            if prev_blank:
+                paras += 1
+            prev_blank = False
+        else:
+            prev_blank = True
+    return paras
+
+
+def check_message(name, subject, body, generic_driver):
+    """Return (findings, n_warn_adj) where findings = list of (level, msg)."""
+    f = []
+
+    def red(m):
+        f.append(("RED", m))
+
+    def warn(m):
+        f.append(("WARN", m))
+
+    core, n_trailers = strip_trailers(body)
+    # 长度
+    if len(subject) > SUBJECT_MAX:
+        red("subject %d > %d 字符" % (len(subject), SUBJECT_MAX))
+    content = [ln for ln in core if ln.strip() and not ln.strip().startswith(">")]
+    limit = COVER_MAX_LINES if re.search(r"cover[- ]letter|0/0*",
+                                         os.path.basename(name)) else BODY_MAX_LINES
+    if len(content) > limit:
+        red("正文非空行 %d > %d" % (len(content), limit))
+    long_lines = [ln for ln in body if len(ln) > LINE_MAX]
+    if long_lines:
+        red("%d 行超过 %d 列（最长 %d）" % (len(long_lines), LINE_MAX,
+                                       max(len(l) for l in long_lines)))
+    paras = count_paragraphs(core)
+    if paras > MAX_PARAS:
+        red("段落 %d > %d" % (paras, MAX_PARAS))
+
+    # 空话词 / AI 腔
+    joined = "\n".join([subject] + body)
+    low = joined.lower()
+    for pat in RED_PHRASES:
+        for m in re.finditer(pat, joined, re.I):
+            ctx = joined[max(0, m.start() - 25):m.end() + 25].replace("\n", " ")
+            red("空话/AI 腔 %r: …%s…" % (pat, ctx))
+            break
+
+    # 结构噪声
+    for ln in body:
+        if HEADING4_RE.match(ln):
+            red("四级标题: %s" % ln.strip())
+        if TABLE_RE.match(ln):
+            red("markdown 表格行: %s" % ln.strip())
+            break
+        if EMOJI_RE.search(ln):
+            red("emoji 出现")
+            break
+
+    # 无数字形容词段
+    n_adj = sum(1 for pat in WARN_ADJ if re.search(pat, joined, re.I))
+    has_digits = any(re.search(r"\d", ln) for ln in content)
+    if n_adj >= 2 and not has_digits:
+        warn("形容词断言 %d 处且全文无实测数字" % n_adj)
+    if n_adj == 1 and not has_digits:
+        warn("形容词断言无数字佐证")
+
+    # 产品/平台名（只扫正文，不含 trailer；Tested-by: … # 设备名 是上游惯例，不判）
+    core_text = "\n".join(core)
+    is_cover = bool(re.search(r"cover[- ]letter|0/\d+\]",
+                              os.path.basename(name)))
+    if generic_driver:
+        for pname in PRODUCT_NAMES:
+            m2 = re.search(r"(?<![\w])" + re.escape(pname) + r"(?![\w])", core_text, re.I)
+            if not m2:
+                continue
+            line = core_text[max(0, core_text.rfind("\n", 0, m2.start()) + 1):]
+            if line.startswith(("Tested on", "Tested:", "Verified on")):
+                warn("『%s」实测硬件行含产品名 %r（灰区：仅作证据陈述）"
+                     % (line[:40], pname))
+            elif is_cover:
+                # cover letter 提「在什么硬件上测的」是上游惯例 → warn；
+                # 正文 prose 里出现 → red。
+                warn("cover 提产品/平台名 %r" % pname)
+            else:
+                red("通用驱动出现产品/平台名 %r" % pname)
+    return f
+
+
+def check_patch_file(path, generic_driver):
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        text = fh.read()
+    subject, body = split_message(text)
+    findings = check_message(path, subject, body, generic_driver)
+    return subject, body, findings
+
+
+def run(paths):
+    any_red = any_warn = False
+    patch_files = []
+    dirs = [p for p in paths if os.path.isdir(p)]
+    files = [p for p in paths if os.path.isfile(p)]
+    for d in dirs:
+        patch_files += [os.path.join(d, n) for n in sorted(os.listdir(d))
+                        if n.endswith(".patch")]
+    patch_files += files
+    if not patch_files:
+        print("no patch files found", file=sys.stderr)
+        return 2
+
+    # 产品名禁令作用域：逐补丁用自己的路径；cover letter（无路径）用系列并集。
+    series_paths = set()
+    per_paths = {}
+    for p in patch_files:
+        pp = patch_paths(open(p, encoding="utf-8", errors="replace").read())
+        per_paths[p] = pp
+        series_paths.update(pp)
+    series_generic = is_generic_driver(sorted(series_paths))
+
+    for p in patch_files:
+        generic = series_generic if not per_paths[p] \
+            else is_generic_driver(per_paths[p])
+        subject, body, findings = check_patch_file(p, generic)
+        print("== %s" % p)
+        print("   subject: %s" % subject)
+        core, n_tr = strip_trailers(body)
+        print("   长度: 正文 %d 行(不含 %d 行 trailer) / 最长行 %d 列 / %d 段"
+              % (sum(1 for l in core if l.strip()), n_tr,
+                 max((len(l) for l in body), default=0),
+                 count_paragraphs(core)))
+        if not findings:
+            print("   OK")
+        for lvl, msg in findings:
+            print("   %s: %s" % (lvl, msg))
+            if lvl == "RED":
+                any_red = True
+            else:
+                any_warn = True
+    if any_red:
+        print("VERDICT: RED")
+        return 1
+    if any_warn:
+        print("VERDICT: WARN")
+        return 2
+    print("VERDICT: GREEN")
+    return 0
+
+
+# ---------------------------------------------------------------- selftest
+def _mk(subject, body, path="drivers/foo.c"):
+    return ("From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001\n"
+            "Subject: [PATCH] %s\n\n%s\n---\n--- a/%s\n+++ b/%s\n"
+            % (subject, body, path, path))
+
+
+def selftest():
+    import tempfile
+    cases = []  # (desc, expected_rc, patch_text)
+
+    cases.append(("真啰唆段判红", 1, _mk(
+        "gpio: add support for various boards",
+        "This patch aims to provide a comprehensive and robust solution that\n"
+        "leverages the existing framework in order to seamlessly enhance the\n"
+        "driver.  It is worth noting that this is a cutting-edge improvement.\n"
+        + "lorem ipsum filler line with plenty of words to inflate the count.\n" * 12)))
+    cases.append(("产品名泄漏判红", 1, _mk(
+        "iio: sensor: handle inverted interrupt polarity",
+        "On Redmi K90 the sensor interrupt is inverted, so flip it in the\n"
+        "driver probe path for that product.\n")))
+    cases.append(("合法 board DT 不判红", 0, _mk(
+        "arm64: dts: qcom: add Lenovo Y700 (TB322FC) sensor node",
+        "The Lenovo Y700 (TB322FC) board wires the sensor to i2c3 with an\n"
+        "active-low interrupt.\n",
+        "arch/arm64/boot/dts/qcom/x1e80100-lenovo-y700.dts")))
+    cases.append(("简洁段判绿", 0, _mk(
+        "usb: dwc3: mux: select shared HS bus with a mux control",
+        "Two connectors share one HS bus; the mux direction is described by a\n"
+        "graph endpoint.  Measured on hardware: switching takes 3 us and the\n"
+        "enumeration succeeds on both ports.\n")))
+    cases.append(("无数字的形容词段判 warn", 2, _mk(
+        "clock: rework the rate rounding helper",
+        "This significantly improves the code and greatly makes it better.\n"
+        "The old approach was not optimal.\n")))
+
+    ok = True
+    with tempfile.TemporaryDirectory() as td:
+        for desc, expect, text in cases:
+            p = os.path.join(td, "case.patch")
+            with open(p, "w", encoding="utf-8") as fh:
+                fh.write(text)
+            rc = run([p])
+            status = "ok" if rc == expect else "FAIL"
+            if rc != expect:
+                ok = False
+            print("selftest: %-16s expect=%d got=%d [%s]" % (desc, expect, rc, status))
+    print("selftest:", "PASS" if ok else "FAIL")
+    return 0 if ok else 1
+
+
+def main(argv):
+    if "--selftest" in argv:
+        return selftest()
+    paths = [a for a in argv[1:] if not a.startswith("-")]
+    if not paths:
+        print(__doc__)
+        return 2
+    return run(paths)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

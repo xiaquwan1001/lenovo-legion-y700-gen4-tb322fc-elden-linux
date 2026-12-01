@@ -1,0 +1,6 @@
+# 发信前用户二次核对台账 —— scripts/send-approval.sh 的唯一真源；SEND 模板强制要求 approved 行 + 指纹一致。
+# 列（TAB 分隔）：series  status(pending|approved)  fingerprint  by  approved_utc  requested_utc  request_doc  note  artifacts
+# fingerprint = 投出件 sha256 升序后再 sha256；artifacts = 逗号分隔的仓库相对路径。
+# 判据：approved 且当前指纹 = 行内指纹 ⇒ 可发（send-approval.sh --status rc=0）；否则拒发。
+# 只由 scripts/send-approval.sh 写；`#` 开头为注释，空行忽略。
+dwc3-v9-draft-20261111	approved	c1dd6b0db1ff95a6d1055b83665c043d253705dc2a7a0d90f2cd7e9d4303118e	测试用户	20261201T135218Z	20261201T135218Z	out/mail-20261201/APPROVAL-REQUEST.md	demo only — DRAFT 系列，不用于真发	patches/upstream/dwc3-v9-draft-20261111/v9-0001-dt-bindings-usb-snps-dwc3-two-connectors-one-hs-bus.patch
