@@ -148,3 +148,17 @@ lane 报告 `reports/upstream-readiness-audit-20261201.md` §3 N1 的原话是�
 - **剩下三枚的难点已写在 `patches/upstream/nt36536-ts-20261201/README.md` §2**：SPI 帧（命令字节 + 1 dummy，载荷从 MISO 第 3 字节起，**需上机验证**）、
   NT36536 变体（16 位大端坐标 + 65 字节补码校验，与 NT11205 的 12 位拆半字节不同）、no-flash 固件下载（≈417 行，卡在可再分发性）。
 - 工作树：`wt/nt36536-20261201`（detached @ 7.4-rc5，commit `5dc14345df674` + `5886c33fede43`），收工已确认 clean；`build-slot` 已 drop。
+
+## 11. 备料进度 ②（2026-12-01 16:2xZ）：SPI 总线 + binding，共 4/5 枚
+
+| # | 内容 | 门禁（空 7.4-rc5 worktree 复跑） |
+|---|---|---|
+| 3 | `novatek-nvt-ts-spi.c`（`spi_write_then_read()` 一条 message：地址字节 + 1 dummy + 载荷）+ 隐藏 `TOUCHSCREEN_NOVATEK_NVT_TS_CORE` + `TOUCHSCREEN_NOVATEK_NVT_TS_SPI`；core 导出 `nvt_ts_probe`/PM/两颗 chip data ⇒ 拆成 3 个模块（`-core.ko` / `-ts.ko` 名字不变 / `-ts-spi.ko`） | apply rc=0；`CC core / CC i2c / CC spi / LD ×3` 0 warning（`W=1`）；`aarch64-nm -u` 里 5 个 `nvt_*` 全部由 core 导出（modpost 无我们符号的 undefined） |
+| 4 | binding 增 `spi-peripheral-props.yaml` 引用 + SPI 例子（compatible 不变，总线由父节点决定） | `dt_binding_check DT_SCHEMA_FILES=…` **rc=0**（36 s，`DTEX`/`DTC` 通过，无 warn） |
+
+- **checkpatch 逼出来的两条硬规矩**（值得记）：① **DT binding 必须单独一枚**（`--strict` 直接告警）；② `EXPORT_SYMBOL_GPL()` 必须紧跟函数/变量定义（末尾集中导出会被点出来）⇒ 本轮据此把「SPI 驱动」与「binding」拆成 3、4 两枚，并把导出挪到定义处。
+- **一个会静默少编的坑**：`make olddefconfig` 之后 `include/config/auto.conf` 可能仍是旧的（本轮 `.config` 16:19 vs `auto.conf` 16:09），
+  于是 `obj-m` 里没有 `novatek-nvt-ts-core.o` / `-spi.o`，`make M=… modules` **照样 rc=0 但只编出 i2c 那个**。
+  显式 `make … include/config/auto.conf` 后三个模块才齐。判据 = `grep -cE "NOVATEK_NVT.*=m" include/config/auto.conf` 应 = **3**。
+- 余下 1 枚（NT36536 变体 + no-flash 固件下载）的难点与上机验证要求见 `patches/upstream/nt36536-ts-20261201/README.md` §2；
+  `SEND.sh` 现在 4/5 ⇒ **rc=3 拒发**（实测）。

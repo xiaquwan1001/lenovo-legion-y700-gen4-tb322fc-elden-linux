@@ -18,14 +18,14 @@ TO="linux-input@vger.kernel.org"
 CC="hansg@kernel.org,phone-devel@vger.kernel.org,devicetree@vger.kernel.org,linux-kernel@vger.kernel.org"
 # 若正文沿用了 2023/2024 系列的 SPI/固件思路，必须补上这两位（诚实署名，见 README §3 第 5 条）
 CC_EXTRA="konrad.dybcio@oss.qualcomm.com,kholk11@gmail.com,gchan9527@gmail.com"
-EXPECT=5   # 目标系列共 5 枚：1 bus-ops + 2 core + 3 spi + 4 nt36536 变体 + 5 固件下载
+EXPECT=5   # 目标系列共 5 枚：1 bus-ops + 2 core 拆分 + 3 SPI 总线 + 4 binding + 5 nt36536 变体/固件（见 README §2）
 
 mapfile -t PATCHES < <(ls -1 000[0-9]-*.patch 2>/dev/null | sort)
 
 echo "== 1) 件数/编号"
 echo "  已备：${#PATCHES[@]} 枚；目标：${EXPECT} 枚"
 if [ "${#PATCHES[@]}" -ne "$EXPECT" ]; then
-	echo "❌ 系列不完整（缺 $((EXPECT - ${#PATCHES[@]})) 枚：SPI 传输 / NT36536 变体 / no-flash 固件下载）⇒ 不投。"
+	echo "❌ 系列不完整（缺 $((EXPECT - ${#PATCHES[@]})) 枚：NT36536 变体 / no-flash 固件下载）⇒ 不投。"
 	echo "   补齐顺序与判据见 README.md §2；固件那枚还要先解决可再分发性（README §2 第 5 行）。"
 	[ "$SEND" = 1 ] && exit 1
 	exit 3
