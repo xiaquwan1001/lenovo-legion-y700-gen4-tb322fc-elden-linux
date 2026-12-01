@@ -1,11 +1,14 @@
 ## 7. 上游化任务（M 系列，用户 2026-10-04 定：日后可合并为主线）
 
-> **★★ 2026-12-03 起「内核补丁投递暂停」直到 claim 门禁接入（父代理自裁，非用户指令；恢复条件见末句）**：
+> **★★ 2026-12-03 起「内核补丁投递暂停」（父代理自裁，非用户指令；状态更新 2026-12-03）**：
 > 12-02 三枚 binding 里 **0002 被 Luca Weiss 判 "all of these three claims are completely bogus… you run this on a completely different source tree"**、
 > **0001 被 Konrad Dybcio 判 "this is slop"**、0004 是撞 Venkat v9 天前 v2 的**重复投递**（三封已分别 withdraw/认收/撤回，MID 3644649/3644770/3954490）。
 > 根因 = 证据链自证（本地 payload 的 binding + 本地驱动当作上游）⇒ `PITFALLS #813`；「有没有人回」不能只看 patchwork comments ⇒ `PITFALLS #814`。
-> **恢复条件（三条同时满足）**：① `scripts/patch-claim-check.sh` 落地并对该系列实跑 rc=0；② 该脚本的输出附进 `SEND.sh` 预检（缺件即拒发）；
-> ③ 人工过一遍「上游有没有 in-tree 消费者」这一问（#813 三问门）。在这之前**不发任何内核补丁**（回信/issue 评论不受限）。
+> **恢复条件（三条同时满足）**：
+> - ✅ ① `scripts/patch-claim-check.sh` 落地（--patch/--grep/--self-test，实测对 0002 rc=1、对 0003 rc=0）；对 board-dts-conformance-20261201 系列全量实跑 rc=1（0002/0005 判红），单 0003 rc=0 —— 脚本本身就绪，该系列按判据仍**不得发**。
+> - ✅ ② 校验已接进发送预检：`scripts/send-preflight.sh`（apply/claim/checkpatch 三门 + 可选 rcpt 门，receipt 落 `reports/artifacts/send-preflight/`，三态 rc 0/1/2）+ `patches/upstream/SEND-TEMPLATE.sh`（强制引用 receipt：缺件/超 24 h/含 FAIL ⇒ exit 1 拒发；新建投递目录 copy 该模板）。
+> - ☐ ③ 人工过一遍「上游有没有 in-tree 消费者」这一问（#813 三问门；`--consumers` 扩展 lane，待人工）。
+> **①② 已就绪，待 ③。暂停令不撤销：③ 未过前仍不发任何内核补丁（回信/issue 评论不受限）。**
 
 > **★投递批次沿革（2026-10-31 / 11-02 / 11-04 三批）已下沉**：原文逐字在 `TASKS/sessions/2026-11-05-§7投递批次沿革-20261031至20261104.md`；逐封实发件在 `patches/upstream/*/sent/`，投递报告在 `reports/mail-send-*`。
 > **★当前一页 = `reports/upstream-status-20261125.md`（2026-11-25，取代 `-20261113`/`-20261105`/`-20261029`）**：1 件已进树 / 7 件在飞 / 2 件作废 / 1 件备料待放行；逐系列状态 + **我方欠什么** + 工具事实。同口径重复性核查 = `reports/dup-check-20261125.md`。

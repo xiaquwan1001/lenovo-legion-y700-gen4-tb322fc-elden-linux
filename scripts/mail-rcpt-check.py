@@ -32,10 +32,17 @@
   * 本机出网必须走默认代理 env 时，SMTP(25) 通常不能穿 HTTP 代理 ⇒ 需要直连可达；
     探针失败就记 UNKNOWN，不要据此判定地址死活（与 PITFALLS「代理结论先实证」同一条纪律）。
   * 单地址超时默认 12 s；`--timeout N` 可调。
+
+持久黑名单（`versions/mail-rcpt-blacklist.tsv`，`#808` 教训的机制化）：
+  已知死地址写进表里，**命中即 REJECTED，且不再探测**（省掉噪声与出口声誉损耗）。
+  命中判定在 `classify_rcpt()` 里**先于**任何回执分类 ⇒ 即使 SMTP 某天回 250，
+  或 5xx 判定口径再改（点名/源被封的措辞变体），黑名单也不会漏。
+  表格式：`address<TAB>reason<TAB>since<TAB>evidence`，`#` 开头为注释；`--blacklist` 可换表。
 """
 
 import argparse
 import json
+import os
 import re
 import smtplib
 import socket
@@ -43,6 +50,9 @@ import subprocess
 import sys
 
 ADDR_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
+BLACKLIST_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "versions", "mail-rcpt-blacklist.tsv")
 
 
 def parse_recipients(text):
@@ -54,6 +64,29 @@ def parse_recipients(text):
             seen.add(key)
             out.append(m)
     return out
+
+
+def parse_blacklist(text):
+    """TSV → {小写地址: {reason, since, evidence}}；`#` 注释与空行跳过。"""
+    bl = {}
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        f = line.split("\t")
+        addr = f[0].strip().lower()
+        if not addr:
+            continue
+        bl[addr] = {"reason": (f[1] if len(f) > 1 else "").strip(),
+                    "since": (f[2] if len(f) > 2 else "").strip(),
+                    "evidence": (f[3] if len(f) > 3 else "").strip()}
+    return bl
+
+
+def load_blacklist(path):
+    """读不到就返回空表（调用方决定是否致命）；行为在 main() 里显式区分。"""
+    with open(path, encoding="utf-8") as f:
+        return parse_blacklist(f.read())
 
 
 def mx_hosts(domain):
@@ -77,7 +110,12 @@ def mx_hosts(domain):
         return []
 
 
-def check(addr, timeout, sender="xiaqinghuan@mail.ustc.edu.cn"):
+def check(addr, timeout, sender="xiaqinghuan@mail.ustc.edu.cn", blacklist=None):
+    hit = (blacklist or {}).get(addr.lower())
+    if hit:
+        return {"addr": addr, "mx": None, "class": "REJECTED", "code": None,
+                "detail": "blacklist 命中，未探测: %s（since %s）" %
+                          (hit["reason"], hit["since"])}
     domain = addr.rsplit("@", 1)[1]
     hosts = mx_hosts(domain)
     if not hosts:
@@ -100,7 +138,7 @@ def check(addr, timeout, sender="xiaqinghuan@mail.ustc.edu.cn"):
                 "detail": "%s: %s" % (type(e).__name__, e)}
     detail = msg.decode("utf-8", "replace") if isinstance(msg, bytes) else str(msg)
     detail = detail.strip()
-    return {"addr": addr, "mx": host, "class": classify(code, detail, addr),
+    return {"addr": addr, "mx": host, "class": classify_rcpt(addr, code, detail, blacklist),
             "code": code, "detail": detail}
 
 
@@ -132,6 +170,13 @@ def classify(code, detail, addr):
     return "UNKNOWN"
 
 
+def classify_rcpt(addr, code, detail, blacklist=None):
+    """总判定：黑名单先于一切回执口径（`#808` 的死地址不靠 5xx 措辞去猜）。"""
+    if (blacklist or {}).get(addr.lower()):
+        return "REJECTED"
+    return classify(code, detail, addr)
+
+
 def selftest():
     ok = True
 
@@ -157,6 +202,27 @@ def selftest():
     want(classify(451, "4.7.1 greylisted", "a@b.org") == "UNKNOWN", "4xx ⇒ UNKNOWN")
     want(classify(554, "recipient address rejected", "a@b.org") == "REJECTED",
          "5xx + recipient address rejected ⇒ REJECTED")
+
+    # 持久黑名单（#808）：命中先于回执口径；白名单地址不受影响
+    bl = parse_blacklist("# comment\n\n"
+                         "wangweidong.a@awinic.com\tupstream-554-doesnt-exist\t2026-12-01\tPITFALLS #808\n")
+    want(bl.get("wangweidong.a@awinic.com", {}).get("since") == "2026-12-01" and
+         len(bl) == 1, "TSV 解析：注释/空行跳过，四列就位")
+    want(parse_blacklist("WangWeiDong.A@AwInic.COM\tx\t2026-12-01\t-\n") ==
+         {"wangweidong.a@awinic.com": {"reason": "x", "since": "2026-12-01", "evidence": "-"}},
+         "地址/大小写归一化")
+    want(classify_rcpt("wangweidong.a@awinic.com", 250, "2.1.5 OK", bl) == "REJECTED",
+         "黑名单地址必红：即使 SMTP 回 250 也不改判（口径变化不漏）")
+    want(classify_rcpt("wangweidong.a@awinic.com", 554, "Client host [1.2.3.4] blocked using "
+                       "zen.spamhaus.org", bl) == "REJECTED",
+         "黑名单地址必红：探测源被封这类 5xx 也不改判")
+    want(check("wangweidong.a@awinic.com", 1, blacklist=bl)["class"] == "REJECTED",
+         "check() 命中黑名单 ⇒ 直接 REJECTED（不探测、不吃超时）")
+    want(classify_rcpt("broonie@kernel.org", 250, "2.1.5 OK", bl) == "OK",
+         "白名单地址不受影响：2xx 仍 OK")
+    want(classify_rcpt("broonie@kernel.org", 554, "recipient address rejected", bl) == "REJECTED",
+         "白名单地址不受影响：真死地址仍按回执判 REJECTED")
+
     print("selftest: " + ("PASS" if ok else "FAIL"))
     return 0 if ok else 1
 
@@ -169,11 +235,23 @@ def main():
     ap.add_argument("--mail-from", default="xiaqinghuan@mail.ustc.edu.cn",
                     help="探针的 MAIL FROM（必须是非空真地址，空发件人是 bounce 语义会被列表拒）")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--blacklist", metavar="PATH", default=BLACKLIST_PATH,
+                    help="死地址黑名单 TSV（默认 versions/mail-rcpt-blacklist.tsv）")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
 
     if a.selftest:
         return selftest()
+
+    try:
+        blacklist = load_blacklist(a.blacklist)
+    except OSError as e:
+        if a.blacklist != BLACKLIST_PATH:
+            print("mail-rcpt-check: 读不到黑名单 %s: %s" % (a.blacklist, e), file=sys.stderr)
+            return 2
+        print("mail-rcpt-check: 警告：读不到黑名单 %s: %s（本轮按空表跑）" %
+              (a.blacklist, e), file=sys.stderr)
+        blacklist = {}
 
     addrs = list(a.addrs)
     if a.from_send_sh:
@@ -186,7 +264,7 @@ def main():
         print("mail-rcpt-check: 没有收件人（给地址或 --from-send-sh）", file=sys.stderr)
         return 2
 
-    rows = [check(x, a.timeout, a.mail_from) for x in dict.fromkeys(addrs)]
+    rows = [check(x, a.timeout, a.mail_from, blacklist) for x in dict.fromkeys(addrs)]
     if a.json:
         print(json.dumps(rows, ensure_ascii=False, indent=1))
     else:
@@ -195,8 +273,10 @@ def main():
                                           (r["mx"] or "-") + " | " + r["detail"][:90]))
         bad = [r for r in rows if r["class"] == "REJECTED"]
         unk = [r for r in rows if r["class"] == "UNKNOWN"]
-        print("== %d 个收件人：OK=%d REJECTED=%d UNKNOWN=%d ==" %
-              (len(rows), len(rows) - len(bad) - len(unk), len(bad), len(unk)))
+        hard = [r for r in bad if (r["mx"] is None)]
+        print("== %d 个收件人：OK=%d REJECTED=%d UNKNOWN=%d（黑名单 %d 条，其中命中 %d）==" %
+              (len(rows), len(rows) - len(bad) - len(unk), len(bad), len(unk),
+               len(blacklist), len(hard)))
         if bad:
             print("   硬拒地址（发信前删掉或换成上游 MAINTAINERS 里的现址）：" +
                   ", ".join(r["addr"] for r in bad))

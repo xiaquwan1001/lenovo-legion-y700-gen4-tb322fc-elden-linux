@@ -1,0 +1,5 @@
+# 发信收件人黑名单 —— `scripts/mail-rcpt-check.py` 预检先过此表；命中一律 REJECTED，不再做 SMTP 探测。
+# 列（TAB 分隔）：address<TAB>reason<TAB>since<TAB>evidence ；`#` 开头为注释，空行忽略。
+# 判据：只收「有退信/回执实证」的死地址，不收「UNKNOWN（探针不可达/源被封）」——后者不是判据。
+# 详见 PITFALLS #808、reports/mail-channel-hardening-20261203.md。
+wangweidong.a@awinic.com	upstream-554-doesnt-exist	2026-12-01	PITFALLS #808：554 RCPT (wangweidong.a@awinic.com) dosn't exist（awinic.com MX=mx1.qiye.aliyun.com）；来自下游树 MAINTAINERS，上游 AW88395 无此条

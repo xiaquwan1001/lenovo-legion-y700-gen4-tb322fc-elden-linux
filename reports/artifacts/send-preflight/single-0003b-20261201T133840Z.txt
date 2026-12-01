@@ -1,0 +1,39 @@
+# send-preflight receipt
+series: single-0003b
+date_utc: 20261201T133840Z
+baseline_tag: v7.3.6
+tree: /tmp/send-preflight-apply-v7.3.6
+patches: 1
+  0003-dt-bindings-sound-qcom-sm8250-document-widgets.patch
+
+===== 0003-dt-bindings-sound-qcom-sm8250-document-widgets.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/board-dts-conformance-20261201/0003-dt-bindings-sound-qcom-sm8250-document-widgets.patch
+[ok]   G1 applies clean on v7.3.6
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/board-dts-conformance-20261201/0003-dt-bindings-sound-qcom-sm8250-document-widgets.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: 0003-dt-bindings-sound-qcom-sm8250-document-widgets.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+       (resolved: sound/soc/qcom/common.c)
+[ok]   ref sound/soc/qcom/common.c:198 exists in pristine:
+       | 	if (of_property_present(dev->of_node, "widgets")) {
+[ok]   [auto-backtick] grep 'widgets' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/sound/hd-audio/notes.rst:179:The HD-audio codec has usually "pin" widgets, and BIOS sets the default
+       /tmp/send-preflight-apply-v7.3.6/Documentation/sound/hd-audio/notes.rst:500:    power down the unused widgets, a subset of power_save_node, and
+       /tmp/send-preflight-apply-v7.3.6/Documentation/sound/hd-audio/realtek-pc-beep.rst:7:route audio between pins but aren't themselves exposed as HDA widgets. As far
+       /tmp/send-preflight-apply-v7.3.6/Documentation/sound/hd-audio/realtek-pc-beep.rst:9:for codecs that don't have mixer widgets in their output paths. Why it's easier
+       /tmp/send-preflight-apply-v7.3.6/Documentation/sound/hd-audio/realtek-pc-beep.rst:35:  by h and S bits. Does not affect the level of 1Ah exposed to other widgets.
+       ... (3295 hits total)
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/board-dts-conformance-20261201/0003-dt-bindings-sound-qcom-sm8250-document-widgets.patch
+total: 0 errors, 0 warnings, 0 checks, 10 lines checked
+
+"[PATCH 3/3] dt-bindings: sound: qcom,sm8250: document widgets" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: dd613217d7f6ae91bc9f897a9b0838f0869f306883d87284142789177c9c2401
+PREFLIGHT_OK single-0003b /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/single-0003b-20261201T133840Z.txt 20261201T133840Z dd613217d7f6ae91bc9f897a9b0838f0869f306883d87284142789177c9c2401

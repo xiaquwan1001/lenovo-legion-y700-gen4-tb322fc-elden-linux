@@ -1,0 +1,207 @@
+#!/usr/bin/env bash
+# send-preflight.sh — 投递前组合预检（恢复条件②，TASKS/UPSTREAM.md §7）。
+#
+# 为什么存在（2026-12-03）：
+#   12-02 三枚 binding 被拒/判废（PITFALLS #813：claim 只许对 pristine 树取证），
+#   §7 暂停令的恢复条件② = 「claim 校验输出接进发送预检（缺件即拒发）」。
+#   本脚本把四道门串成一次调用，产出可 grep 的 receipt，供 SEND 模板强制引用。
+#
+# 四道门（逐枚补丁依次跑）：
+#   G1 git apply --check   —— 在 pristine 基线（默认 v7.3.6-base，缺失回退 v7.3.6；
+#                             --base 覆盖）的临时/缓存 worktree 上验证可干净应用；
+#                             基线 tag 解析失败 = 环境问题（rc=2），不是补丁问题。
+#   G2 patch-claim-check   —— scripts/patch-claim-check.sh --patch（恢复条件①的脚本）；
+#                             任何 rc=1 ⇒ 整体拒发。
+#   G3 checkpatch.pl       —— pristine 树里的 checkpatch.pl --no-tree --strict，
+#                             补丁从 stdin 喂（PITFALLS #725）；只 ERROR 判红，WARNING 只记录。
+#   G4 mail-rcpt-check.py  —— 可选（--send-sh <SEND.sh> 时），逐收件人 RCPT 预检（#803 面）。
+#
+# 用法:
+#   scripts/send-preflight.sh --series <patches/upstream/某目录> [--tree <pristine>]
+#                             [--base <tag>] [--send-sh <SEND.sh>] [--no-rcpt]
+#   scripts/send-preflight.sh --patch <file.patch> [--patch ...] [同上选项]
+#   系列名 = --series 的目录 basename（--patch 模式须用 --name 显式给）。
+# 退出码: 0 = 全绿可发; 1 = 有门 FAIL（拒发）; 2 = 环境不满足（树/tag/脚本缺失）。
+#
+# receipt = reports/artifacts/send-preflight/<系列名>-<UTC>.txt
+#   含：每门的完整命令行、原始输出尾 20 行、总体 verdict、脚本自身 sha256。
+#   绿色 receipt 末尾有一行 `PREFLIGHT_OK <系列名> <receipt路径> <UTC> <sha256>`；
+#   红色 receipt 对应行是 `PREFLIGHT_FAIL ...`（★红门绝不印 PREFLIGHT_OK，否则 SEND 模板放行）。
+#   SEND 模板判据 = PREFLIGHT_OK 行存在 + receipt 全文不含 VERDICT: FAIL + 时间戳 < 24 h。
+#   --self-test：钉住「FAIL ⇒ exit 1 且无 PREFLIGHT_OK」与「伪造 VERDICT: FAIL receipt ⇒ 模板 exit 1」。
+set -u
+
+REPO=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "not in repo" >&2; exit 2; }
+CLAIM_CHECK="$REPO/scripts/patch-claim-check.sh"
+RCPT_CHECK="$REPO/scripts/mail-rcpt-check.py"
+PRISTINE_SRC=/home/xuqianhui/elden-cache/src/geekidos-linux
+BASE_TAGS="v7.3.6-base v7.3.6"   # 顺序回退；--base 显式给时只试一个
+RECEIPT_DIR="$REPO/reports/artifacts/send-preflight"
+
+SELF_TEST=0
+SERIES="" NAME="" TREE="" BASE="" SEND_SH="" NO_RCPT=0
+declare -a PATCHES=()
+
+usage() { sed -n '2,32p' "$0"; exit 2; }
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --series) SERIES="${2:?}"; shift 2;;
+    --patch) PATCHES+=("${2:?}"); shift 2;;
+    --name) NAME="${2:?}"; shift 2;;
+    --tree) TREE="${2:?}"; shift 2;;
+    --base) BASE="${2:?}"; shift 2;;
+    --send-sh) SEND_SH="${2:?}"; shift 2;;
+    --no-rcpt) NO_RCPT=1; shift;;
+    --self-test) SELF_TEST=1; shift;;
+    -h|--help) usage;;
+    *) echo "unknown arg: $1" >&2; usage;;
+  esac
+done
+
+# ---- --self-test：钉住两个曾经存在的放行洞（2026-12-03 父代理复核）----
+# 例1：FAIL 系列 ⇒ rc=1 且 stdout+receipt 均无 PREFLIGHT_OK（红门不得印 OK）。
+# 例2：伪造含 VERDICT: FAIL 的 receipt ⇒ SEND 模板 exit 1（模板不靠 OK 行单独放行）。
+if [ "$SELF_TEST" = 1 ]; then
+  S="patches/upstream/board-dts-conformance-20261201"   # 已知 0002 判红
+  [ -d "$S" ] || { echo "self-test: missing $S" >&2; exit 2; }
+  out=$("$0" --name selftest-fail --series "$S" --no-rcpt 2>&1); rc=$?
+  if [ $rc -ne 1 ]; then echo "self-test FAIL(1): expected rc=1, got $rc"; exit 1; fi
+  if echo "$out" | grep -q 'PREFLIGHT_OK'; then echo "self-test FAIL(1): FAIL 输出含 PREFLIGHT_OK"; exit 1; fi
+  receipt=$(echo "$out" | grep -oP 'receipt: \K.*' | tail -1)
+  if grep -q 'PREFLIGHT_OK' "$receipt"; then echo "self-test FAIL(1): receipt 含 PREFLIGHT_OK"; exit 1; fi
+  echo "self-test 1/2 ok: FAIL 系列 rc=1 且无 PREFLIGHT_OK"
+  # 例2：临时 git 沙盒里伪造红 receipt，验模板
+  T=$(mktemp -d /tmp/send-preflight-selftest.XXXXXX)
+  git init -q "$T"; mkdir -p "$T/patches/upstream" "$T/reports/artifacts/send-preflight"
+  cp "$REPO/patches/upstream/SEND-TEMPLATE.sh" "$T/patches/upstream/"
+  cp "$(dirname "$0")/"*.sh "$T/" 2>/dev/null
+  NOW=$(date -u +%Y%m%dT%H%M%SZ); R="reports/artifacts/send-preflight/tpl-$NOW.txt"
+  printf '[FAIL] G2 x\nVERDICT: FAIL\nPREFLIGHT_OK tpl %s %s deadbeef\n' "$R" "$NOW" > "$T/$R"
+  sed 's/@@SERIES@@/tpl/' "$T/patches/upstream/SEND-TEMPLATE.sh" > "$T/tpl.sh"
+  if (cd "$T" && bash tpl.sh >/dev/null 2>&1); then echo "self-test FAIL(2): 伪造 VERDICT: FAIL receipt 竟被模板放行"; rm -rf "$T"; exit 1; fi
+  rm -rf "$T"
+  echo "self-test 2/2 ok: 伪造 VERDICT: FAIL receipt ⇒ 模板 exit 1"
+  exit 0
+fi
+
+if [ -n "$SERIES" ]; then
+  [ -d "$SERIES" ] || { echo "series dir not a directory: $SERIES" >&2; exit 2; }
+  NAME=${NAME:-$(basename "$SERIES")}
+  while IFS= read -r p; do PATCHES+=("$p"); done < <(ls "$SERIES"/*.patch 2>/dev/null | sort)
+  [ "${#PATCHES[@]}" -gt 0 ] || { echo "no .patch files in $SERIES" >&2; exit 2; }
+fi
+[ "${#PATCHES[@]}" -gt 0 ] || { echo "nothing to check: give --series or --patch" >&2; usage; }
+[ -n "$NAME" ] || { echo "--patch mode requires --name" >&2; exit 2; }
+for p in "${PATCHES[@]}"; do [ -f "$p" ] || { echo "patch missing: $p" >&2; exit 2; }; done
+
+[ -f "$CLAIM_CHECK" ] || { echo "missing $CLAIM_CHECK" >&2; exit 2; }
+if [ -n "$SEND_SH" ]; then [ -f "$SEND_SH" ] || { echo "send-sh missing: $SEND_SH" >&2; exit 2; }
+fi
+
+# ---- 解析基线 tag 并准备 apply worktree（缓存复用，同 patch-claim-check 口径）----
+if [ -n "$BASE" ]; then BASE_TAGS="$BASE"; fi
+BASE_TAG=""
+for t in $BASE_TAGS; do
+  if git -C "$PRISTINE_SRC" rev-parse -q --verify "$t" >/dev/null 2>&1; then BASE_TAG=$t; break; fi
+done
+[ -n "$BASE_TAG" ] || { echo "cannot resolve baseline tag(s) [$BASE_TAGS] in $PRISTINE_SRC" >&2; exit 2; }
+
+APPLY_WT=/tmp/send-preflight-apply-"$BASE_TAG"
+if [ ! -d "$APPLY_WT" ]; then
+  if [ -n "$TREE" ]; then
+    [ -d "$TREE" ] || { echo "tree not a directory: $TREE" >&2; exit 2; }
+    APPLY_WT=$TREE
+  elif ! git -C "$PRISTINE_SRC" worktree add --detach "$APPLY_WT" "$BASE_TAG" >/dev/null 2>&1; then
+    echo "cannot materialize apply worktree at $BASE_TAG" >&2; exit 2
+  fi
+fi
+if [ -z "$TREE" ]; then TREE=$APPLY_WT; fi
+CHECKPATCH="$TREE/scripts/checkpatch.pl"
+[ -f "$CHECKPATCH" ] || { echo "checkpatch.pl not found in $TREE" >&2; exit 2; }
+
+# ---- 跑门 ----
+UTC=$(date -u +%Y%m%dT%H%M%SZ)
+mkdir -p "$RECEIPT_DIR"
+RECEIPT="$RECEIPT_DIR/$NAME-$UTC.txt"
+SHA=$(sha256sum "$0" | awk '{print $1}')
+FAIL=0
+: > "$RECEIPT"
+say() { echo "$*" | tee -a "$RECEIPT"; }
+
+say "# send-preflight receipt"
+say "series: $NAME"
+say "date_utc: $UTC"
+say "baseline_tag: $BASE_TAG"
+say "tree: $TREE"
+say "patches: ${#PATCHES[@]}"
+for p in "${PATCHES[@]}"; do say "  $(basename "$p")"; done
+say ""
+
+for p in "${PATCHES[@]}"; do
+  bn=$(basename "$p")
+  say "===== $bn ====="
+
+  # G1 git apply --check
+  say "--G1 git apply --check"
+  say "\$ git -C $TREE apply --check $p"
+  if out=$(git -C "$TREE" apply --check "$REPO/$p" 2>&1); then
+    say "[ok]   G1 applies clean on $BASE_TAG"
+  else
+    say "[FAIL] G1 git apply --check"; printf '%s\n' "$out" | tee -a "$RECEIPT" | tail -20 >/dev/null
+    FAIL=1
+  fi
+
+  # G2 claim check（恢复条件①的脚本；rc=1 ⇒ 拒发，rc=2 ⇒ 环境）
+  say "--G2 patch-claim-check"
+  say "\$ scripts/patch-claim-check.sh --patch $p${TREE:+ --tree $TREE}"
+  claim_args=(--patch "$p")
+  if [ -n "$TREE" ]; then claim_args+=(--tree "$TREE"); fi
+  out=$("$CLAIM_CHECK" "${claim_args[@]}" 2>&1); rc=$?
+  printf '%s\n' "$out" | tail -20 >> "$RECEIPT"
+  if [ $rc -eq 0 ]; then say "[ok]   G2 claim check rc=0"
+  elif [ $rc -eq 1 ]; then say "[FAIL] G2 patch-claim-check rc=1 ⇒ 拒发（PITFALLS #813）"; FAIL=1
+  else say "[FAIL] G2 patch-claim-check rc=$rc（环境不满足）"; FAIL=1; fi
+
+  # G3 checkpatch（stdin 喂，PITFALLS #725；只 ERROR 判红）
+  say "--G3 checkpatch.pl --no-tree --strict"
+  say "\$ $CHECKPATCH --no-tree --strict - < $p"
+  out=$("$CHECKPATCH" --no-tree --strict - < "$p" 2>&1); rc=$?
+  printf '%s\n' "$out" | tail -20 >> "$RECEIPT"
+  if printf '%s\n' "$out" | grep -q '^ERROR:'; then
+    say "[FAIL] G3 checkpatch ERROR（WARNING 不判红）；ERROR 原文："
+    # ERROR 原文必须进 stdout 与 receipt，否则无法定位（2026-12-03 父代理复核指出）
+    printf '%s\n' "$out" | grep '^ERROR:' | head -20 | tee -a "$RECEIPT"
+    FAIL=1
+  else
+    say "[ok]   G3 checkpatch 无 ERROR"
+  fi
+  say ""
+done
+
+# G4 可选收件人预检
+if [ -n "$SEND_SH" ] && [ "$NO_RCPT" = 0 ]; then
+  say "===== G4 mail-rcpt-check ====="
+  say "\$ python3 scripts/mail-rcpt-check.py --from-send-sh $SEND_SH"
+  out=$(python3 "$RCPT_CHECK" --from-send-sh "$SEND_SH" 2>&1); rc=$?
+  printf '%s\n' "$out" | tail -20 >> "$RECEIPT"
+  if [ $rc -eq 0 ]; then say "[ok]   G4 rcpt check 无 REJECTED"
+  elif [ $rc -eq 1 ]; then say "[FAIL] G4 有 REJECTED 收件人 ⇒ 拒发"; FAIL=1
+  else say "[warn] G4 rc=$rc（用法/环境）——不计入 verdict，人工复核"; fi
+  say ""
+fi
+
+say "===== verdict ====="
+if [ $FAIL -eq 0 ]; then say "VERDICT: OK（全部门绿，可进入 SEND 流程）"
+else say "VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）"; fi
+say "script_sha256: $SHA"
+# 绿/红单行标记（SEND 模板判据 = OK 行存在 + receipt 无 VERDICT: FAIL + <24h）。
+# ★ FAIL 时**不得**出现 PREFLIGHT_OK 字样（stdout 与 receipt 都不能）：模板 grep 的是
+#   PREFLIGHT_OK，红门若也印 OK 行 = 红门放行（2026-12-03 父代理复核发现的放行洞）。
+if [ $FAIL -eq 0 ]; then
+  say "PREFLIGHT_OK $NAME $RECEIPT $UTC $SHA"
+else
+  say "PREFLIGHT_FAIL $NAME $RECEIPT $UTC $SHA"
+fi
+
+echo "receipt: $RECEIPT"
+exit $FAIL
