@@ -1,0 +1,50 @@
+From 6d1164be1ac5cffa4bf7448b94a5dd2eacdb6e4e Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 3 Dec 2026 21:30:00 +0800
+Subject: [PATCH v12 1/1] arm64: dts: qcom: sm8750-lenovo-elden: drop undeclared
+ vdda-supply from pcie0
+
+The upstream qcom,pcie-sm8550.yaml binding (v7.3.6, referenced via the
+"qcom,pcie-sm8550" fallback compatible of the pcie@1c00000 node) declares
+no vdda-supply property; the only PCIe supply it allows is
+vddpe-3v3-supply from qcom,pcie-common.yaml.  Declaring vdda-supply on
+the controller node therefore fails dtbs_check:
+
+  pcie@1c00000 (qcom,pcie-sm8750): Unevaluated properties are not allowed
+  ('vdda-supply' was unexpected)
+
+No in-tree upstream board sets vdda-supply on a PCIe controller node
+(despite the driver requesting a "vdda" regulator for the 2.7.0-style
+resource path, which silently falls back to the dummy regulator when the
+property is absent).  Drop the property to match upstream convention.
+
+Functionally this is a no-op on this board: the same rail (vreg_l1f_0p88)
+is still requested and kept enabled by the pcie0 PHY node through its
+vdda-phy-supply property, so no on-device verification window is needed
+for this change.
+
+Draft status: v12 fixup, folded into the elden board DTS series
+preparation; it is not sendable as a standalone upstream patch because
+sm8750-lenovo-elden.dts is not yet in mainline (it arrives through the
+in-flight board series).  It is mutually exclusive with the already-sent
+binding patch 0001 ("dt-bindings: pci: qcom,pcie-sm8550: document
+vdda-supply"); only one of the two should ever land.
+---
+ arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+index a951c94ff..42fe8a41c 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -2467,7 +2467,6 @@ &mdss_dsi1_phy {
+ };
+ 
+ &pcie0 {
+-	vdda-supply = <&vreg_l1f_0p88>;
+ 	vddpe-3v3-supply = <&vreg_l3g_1p2>;
+ 
+ 	pinctrl-0 = <&pcie0_default_state>;
+-- 
+2.53.0
+

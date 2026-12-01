@@ -1,0 +1,10 @@
+make[1]: 进入目录“/tmp/dts12-obj”
+  DTC [C] arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+/tmp/dts12-wt/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts:1476.29-1479.5: Warning (unit_address_vs_reg): /reserved-memory/splash_region: node has a reg or ranges property, but no unit name
+/tmp/dts12-wt/arch/arm64/boot/dts/qcom/sm8750.dtsi:3553.27-3616.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+  also defined at /tmp/dts12-wt/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts:2433.12-2454.3
+arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: tn@109ab000 (qcom,coresight-tnoc): 'arm,primecell-periphid' does not match any of the regexes: '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/arm/qcom,coresight-tnoc.yaml
+arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: pcie@1c00000 (qcom,pcie-sm8750): Unevaluated properties are not allowed ('vdda-supply' was unexpected)
+	from schema $id: http://devicetree.org/schemas/pci/qcom,pcie-sm8550.yaml
+make[1]: 离开目录“/tmp/dts12-obj”

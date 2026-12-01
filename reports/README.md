@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：987
+- 报告总数：990
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -43,6 +43,7 @@
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
+| `t83` | 7 | `t83-bdf-kernel-prereq-20261203.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `disk` | 6 | `disk-audit-20261126.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
@@ -51,7 +52,6 @@
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
 | `osk` | 5 | `osk-flows-20261201.md` |
-| `t83` | 5 | `t83-device-readonly-forensics-20261203.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
@@ -113,6 +113,7 @@
 | `debian` | 2 | `debian-root-accounts-sensors-20261026.md` |
 | `docs` | 2 | `docs-slim-20261114.md` |
 | `dts` | 2 | `dts-v10-sashiko-20261126.md` |
+| `elden` | 2 | `elden-dts-v12-prep-20261203.md` |
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
 | `gtk4` | 2 | `gtk4-row-activation-automation-20261130.md` |
@@ -179,7 +180,6 @@
 | `e3` | 1 | `e3-wcn-dyndbg-20261014.md` |
 | `edge` | 1 | `edge-swipe-orientation-20261130.md` |
 | `edl` | 1 | `edl-toolchain-survey-20261101.md` |
-| `elden` | 1 | `elden-v10-vin-supply-20261126.md` |
 | `esp` | 1 | `esp-gpt-apply-automation-20261118.md` |
 | `evidence` | 1 | `evidence-channel-20261126.md` |
 | `f1` | 1 | `f1-f3-wcn-firstprobe-20261014.md` |
@@ -942,6 +942,16 @@
 - `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
 - `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
 
+## `t83`（7）
+
+- `t83-bdf-kernel-prereq-20261203.md` — T83 · BDF 件的内核前置：让 7.3.6 树真的去读 `board-2.bin`（草案，不上机）
+- `t83-device-readonly-forensics-20261203.md` — T83 三件固件替换前的设备只读取证（2026-12-03）
+- `t83-device-window-plan-20261203.md` — T83 设备窗执行预案 · haptic / BDF / speaker ACF（2026-12-03，host 侧）
+- `t83-haptic-device-window-20261203.md` — T83 haptic 件的真实设备窗（2026-12-03）
+- `t83-a-class-firmware-swap-20261201.md` — T83 · A 类「零成本减负 3 件」离线备件 + 可回滚脚本（2026-12-01，未上机）
+- `t83-fwgen-acf-20261201.md` — T83-A #16：speaker ACF（awinic/y700-gen4-speakers.bin）解析 + 只留 REG 段自造件判定
+- `t83-fwgen-haptic-bdf-20261201.md` — T83 · A/G 类「真自造」两件：haptic 波形 + ath12k BDF 容器（2026-12-01，host 侧）
+
 ## `waydroid`（7）
 
 - `waydroid-proxy-err-20261030.md` — Waydroid 容器内浏览器 `ERR_PROXY_CONNECTION_FAILED` — 只读取证
@@ -1009,14 +1019,6 @@
 - `osk-voice-vosk-bridge-20261130.md` — OSK 自带语音输入键接活（Stevia 0.59 → whisper.cpp 桥）—— lane 报告（2026-11-30）
 - `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
 - `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
-
-## `t83`（5）
-
-- `t83-device-readonly-forensics-20261203.md` — T83 三件固件替换前的设备只读取证（2026-12-03）
-- `t83-device-window-plan-20261203.md` — T83 设备窗执行预案 · haptic / BDF / speaker ACF（2026-12-03，host 侧）
-- `t83-a-class-firmware-swap-20261201.md` — T83 · A 类「零成本减负 3 件」离线备件 + 可回滚脚本（2026-12-01，未上机）
-- `t83-fwgen-acf-20261201.md` — T83-A #16：speaker ACF（awinic/y700-gen4-speakers.bin）解析 + 只留 REG 段自造件判定
-- `t83-fwgen-haptic-bdf-20261201.md` — T83 · A/G 类「真自造」两件：haptic 波形 + ath12k BDF 容器（2026-12-01，host 侧）
 
 ## `tasks`（5）
 
@@ -1386,6 +1388,11 @@
 - `dts-v10-sashiko-20261126.md` — elden 板 DTS v10 —— sashiko 复审两条 `[Medium]` 的处置裁决（2026-11-26，**不发信**）
 - `dts-v9-prep-20261126.md` — elden 板 DTS v8 → v9 备料报告（2026-11-26，**只备料，未投递**）
 
+## `elden`（2）
+
+- `elden-dts-v12-prep-20261203.md` — elden-dts-v12 备料（2026-12-03）
+- `elden-v10-vin-supply-20261126.md` — elden 板 DTS v9 2/2「缺 vin*-supply」定因 + v10 备料（2026-11-26）
+
 ## `f2fs`（2）
 
 - `f2fs-host-bench-20261025.md` — f2fs 主机 loop 台架 + discard 能力实测（G1，2026-10-25）
@@ -1673,10 +1680,6 @@
 ## `edl`（1）
 
 - `edl-toolchain-survey-20261101.md` — EDL 工具链选型（TB322FC / SM8750P）—— 跟 `linux-msm/qdl`
-
-## `elden`（1）
-
-- `elden-v10-vin-supply-20261126.md` — elden 板 DTS v9 2/2「缺 vin*-supply」定因 + v10 备料（2026-11-26）
 
 ## `esp`（1）
 
