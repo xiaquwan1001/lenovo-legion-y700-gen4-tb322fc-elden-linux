@@ -11,12 +11,12 @@ a DT node that legitimately wires vdda-supply fails dtbs_check with
 "Unevaluated properties are not allowed ('vdda-supply' was unexpected)".
 
 Document the property so the binding matches what the driver consumes.
-No DT or driver change; purely a binding-completeness fix.
-
-Found while auditing a board that enables qcom,pcie-sm8750 (which
-inherits this binding).
+No DT or driver change; purely a binding-completeness fix.  Found while
+auditing a board that enables qcom,pcie-sm8750, which inherits this
+binding.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
 diff --git a/Documentation/devicetree/bindings/pci/qcom,pcie-sm8550.yaml b/Documentation/devicetree/bindings/pci/qcom,pcie-sm8550.yaml
 index fb706b139..3e40f1cf9 100644
 --- a/Documentation/devicetree/bindings/pci/qcom,pcie-sm8550.yaml

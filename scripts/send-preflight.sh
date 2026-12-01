@@ -4,9 +4,9 @@
 # 为什么存在（2026-12-03）：
 #   12-02 三枚 binding 被拒/判废（PITFALLS #813：claim 只许对 pristine 树取证），
 #   §7 暂停令的恢复条件② = 「claim 校验输出接进发送预检（缺件即拒发）」。
-#   本脚本把四道门串成一次调用，产出可 grep 的 receipt，供 SEND 模板强制引用。
+#   本脚本把五道门串成一次调用，产出可 grep 的 receipt，供 SEND 模板强制引用。
 #
-# 四道门（逐枚补丁依次跑）：
+# 五道门（逐枚补丁依次跑）：
 #   G1 git apply --check   —— 在 pristine 基线（默认 v7.3.6-base，缺失回退 v7.3.6；
 #                             --base 覆盖）的临时/缓存 worktree 上验证可干净应用；
 #                             基线 tag 解析失败 = 环境问题（rc=2），不是补丁问题。
@@ -15,10 +15,21 @@
 #   G3 checkpatch.pl       —— pristine 树里的 checkpatch.pl --no-tree --strict，
 #                             补丁从 stdin 喂（PITFALLS #725）；只 ERROR 判红，WARNING 只记录。
 #   G4 mail-rcpt-check.py  —— 可选（--send-sh <SEND.sh> 时），逐收件人 RCPT 预检（#803 面）。
+#   G5 msg-style-check.py  —— commit message 风格门（判据 = Konrad Dybcio 原话，规则书
+#                             .pi/skills/upstream-kernel-style/SKILL.md）：逐枚补丁跑
+#                             python3 scripts/msg-style-check.py <patch>，按它的 VERDICT 行判：
+#                             RED ⇒ 判红（整个 preflight 失效）；WARN ⇒ 只记 [warn] 并写进
+#                             receipt，不判红；GREEN ⇒ [ok]；无 VERDICT 行 = 脚本/环境异常，判红。
+#                             --allow-verbose=<理由> = 人工豁免：G5 的 RED 降为 [warn]，理由原样
+#                             印进 stdout 与 receipt（空理由 = 拒，rc=2）。豁免只降 G5，其它门照旧判。
+#                             注意：豁免后 receipt 里仍保留 G5 自己的 `VERDICT: RED` 原文（审计用），
+#                             所以 receipt 可能出现两行 VERDICT；SEND 模板只认 `VERDICT: FAIL` 与
+#                             `PREFLIGHT_OK` 行，判定不受影响。
 #
 # 用法:
 #   scripts/send-preflight.sh --series <patches/upstream/某目录> [--tree <pristine>]
 #                             [--base <tag>] [--send-sh <SEND.sh>] [--no-rcpt]
+#                             [--allow-verbose=<理由>]
 #   scripts/send-preflight.sh --patch <file.patch> [--patch ...] [同上选项]
 #   系列名 = --series 的目录 basename（--patch 模式须用 --name 显式给）。
 # 退出码: 0 = 全绿可发; 1 = 有门 FAIL（拒发）; 2 = 环境不满足（树/tag/脚本缺失）。
@@ -28,21 +39,23 @@
 #   绿色 receipt 末尾有一行 `PREFLIGHT_OK <系列名> <receipt路径> <UTC> <sha256>`；
 #   红色 receipt 对应行是 `PREFLIGHT_FAIL ...`（★红门绝不印 PREFLIGHT_OK，否则 SEND 模板放行）。
 #   SEND 模板判据 = PREFLIGHT_OK 行存在 + receipt 全文不含 VERDICT: FAIL + 时间戳 < 24 h。
-#   --self-test：钉住「FAIL ⇒ exit 1 且无 PREFLIGHT_OK」与「伪造 VERDICT: FAIL receipt ⇒ 模板 exit 1」。
+#   --self-test：钉住「FAIL ⇒ exit 1 且无 PREFLIGHT_OK」与「伪造 VERDICT: FAIL receipt ⇒ 模板 exit 1」，
+#   以及 G5 的两条：判红系列 ⇒ rc=1，同系列 --allow-verbose ⇒ G5 降 [warn] 且理由原样出现。
 set -u
 
 REPO=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "not in repo" >&2; exit 2; }
 CLAIM_CHECK="$REPO/scripts/patch-claim-check.sh"
 RCPT_CHECK="$REPO/scripts/mail-rcpt-check.py"
+MSG_STYLE="$REPO/scripts/msg-style-check.py"
 PRISTINE_SRC=/home/xuqianhui/elden-cache/src/geekidos-linux
 BASE_TAGS="v7.3.6-base v7.3.6"   # 顺序回退；--base 显式给时只试一个
 RECEIPT_DIR="$REPO/reports/artifacts/send-preflight"
 
 SELF_TEST=0
-SERIES="" NAME="" TREE="" BASE="" SEND_SH="" NO_RCPT=0
+SERIES="" NAME="" TREE="" BASE="" SEND_SH="" NO_RCPT=0 ALLOW_VERBOSE=""
 declare -a PATCHES=()
 
-usage() { sed -n '2,32p' "$0"; exit 2; }
+usage() { sed -n "2,$(( $(grep -n '^set -u' "$0" | cut -d: -f1) - 1 ))p" "$0"; exit 2; }
 while [ $# -gt 0 ]; do
   case "$1" in
     --series) SERIES="${2:?}"; shift 2;;
@@ -52,6 +65,9 @@ while [ $# -gt 0 ]; do
     --base) BASE="${2:?}"; shift 2;;
     --send-sh) SEND_SH="${2:?}"; shift 2;;
     --no-rcpt) NO_RCPT=1; shift;;
+    --allow-verbose=*) ALLOW_VERBOSE="${1#*=}"; shift
+                       # 豁免理由空 = 拒：不许 --allow-verbose= 空转成「静默放行」。
+                       [ -n "$ALLOW_VERBOSE" ] || { echo "--allow-verbose needs a non-empty reason" >&2; exit 2; };;
     --self-test) SELF_TEST=1; shift;;
     -h|--help) usage;;
     *) echo "unknown arg: $1" >&2; usage;;
@@ -69,7 +85,7 @@ if [ "$SELF_TEST" = 1 ]; then
   if echo "$out" | grep -q 'PREFLIGHT_OK'; then echo "self-test FAIL(1): FAIL 输出含 PREFLIGHT_OK"; exit 1; fi
   receipt=$(echo "$out" | grep -oP 'receipt: \K.*' | tail -1)
   if grep -q 'PREFLIGHT_OK' "$receipt"; then echo "self-test FAIL(1): receipt 含 PREFLIGHT_OK"; exit 1; fi
-  echo "self-test 1/2 ok: FAIL 系列 rc=1 且无 PREFLIGHT_OK"
+  echo "self-test 1/4 ok: FAIL 系列 rc=1 且无 PREFLIGHT_OK"
   # 例2：临时 git 沙盒里伪造红 receipt，验模板
   T=$(mktemp -d /tmp/send-preflight-selftest.XXXXXX)
   git init -q "$T"; mkdir -p "$T/patches/upstream" "$T/reports/artifacts/send-preflight"
@@ -80,7 +96,31 @@ if [ "$SELF_TEST" = 1 ]; then
   sed 's/@@SERIES@@/tpl/' "$T/patches/upstream/SEND-TEMPLATE.sh" > "$T/tpl.sh"
   if (cd "$T" && bash tpl.sh >/dev/null 2>&1); then echo "self-test FAIL(2): 伪造 VERDICT: FAIL receipt 竟被模板放行"; rm -rf "$T"; exit 1; fi
   rm -rf "$T"
-  echo "self-test 2/2 ok: 伪造 VERDICT: FAIL receipt ⇒ 模板 exit 1"
+  echo "self-test 2/4 ok: 伪造 VERDICT: FAIL receipt ⇒ 模板 exit 1"
+
+  # 例3：已知 msg-style 判红的系列（wl2868c-v5：cover/0002 均 RED）⇒ G5 计入 verdict
+  #      ⇒ rc=1 且 stdout+receipt 无 PREFLIGHT_OK。
+  S5="patches/upstream/wl2868c-v5-20261102"
+  [ -d "$S5" ] || { echo "self-test: missing $S5" >&2; exit 2; }
+  out=$("$0" --name selftest-g5-red --series "$S5" --no-rcpt 2>&1); rc=$?
+  if [ $rc -ne 1 ]; then echo "self-test FAIL(3): expected rc=1, got $rc"; exit 1; fi
+  if echo "$out" | grep -q 'PREFLIGHT_OK'; then echo "self-test FAIL(3): 输出含 PREFLIGHT_OK"; exit 1; fi
+  if ! echo "$out" | grep -q '^\[FAIL\] G5 msg-style'; then echo "self-test FAIL(3): G5 未记 [FAIL]"; exit 1; fi
+  receipt=$(echo "$out" | grep -oP 'receipt: \K.*' | tail -1)
+  if grep -q 'PREFLIGHT_OK' "$receipt"; then echo "self-test FAIL(3): receipt 含 PREFLIGHT_OK"; exit 1; fi
+  echo "self-test 3/4 ok: msg-style 判红系列 ⇒ G5 记 [FAIL]、rc=1、无 PREFLIGHT_OK"
+
+  # 例4：同系列 + --allow-verbose=<理由> ⇒ G5 不再判红（降 [warn]），理由必须原样出现在
+  #      stdout 与 receipt；rc 取决于其它门（本例该系列 G1/G3 另有红，故仍为 1）。
+  REASON='历史已投件，不改'
+  out=$("$0" --name selftest-g5-allow --series "$S5" --no-rcpt --allow-verbose="$REASON" 2>&1); rc=$?
+  if echo "$out" | grep -q '^\[FAIL\] G5 msg-style'; then echo "self-test FAIL(4): 豁免后 G5 仍判红"; exit 1; fi
+  if ! echo "$out" | grep -q '^\[warn\] G5 msg-style'; then echo "self-test FAIL(4): G5 未降为 [warn]"; exit 1; fi
+  if ! echo "$out" | grep -qF "$REASON"; then echo "self-test FAIL(4): stdout 未原样打印豁免理由"; exit 1; fi
+  receipt=$(echo "$out" | grep -oP 'receipt: \K.*' | tail -1)
+  if ! grep -qF "$REASON" "$receipt"; then echo "self-test FAIL(4): receipt 未含豁免理由"; exit 1; fi
+  if [ $rc -eq 2 ]; then echo "self-test FAIL(4): rc=2（环境），豁免后不应变为环境错误"; exit 1; fi
+  echo "self-test 4/4 ok: --allow-verbose 把 G5 RED 降为 [warn] 并在 stdout+receipt 原样打理由（本例 rc=$rc，取决于其它门）"
   exit 0
 fi
 
@@ -95,6 +135,7 @@ fi
 for p in "${PATCHES[@]}"; do [ -f "$p" ] || { echo "patch missing: $p" >&2; exit 2; }; done
 
 [ -f "$CLAIM_CHECK" ] || { echo "missing $CLAIM_CHECK" >&2; exit 2; }
+[ -f "$MSG_STYLE" ] || { echo "missing $MSG_STYLE" >&2; exit 2; }
 if [ -n "$SEND_SH" ]; then [ -f "$SEND_SH" ] || { echo "send-sh missing: $SEND_SH" >&2; exit 2; }
 fi
 
@@ -135,6 +176,7 @@ say "baseline_tag: $BASE_TAG"
 say "tree: $TREE"
 say "patches: ${#PATCHES[@]}"
 for p in "${PATCHES[@]}"; do say "  $(basename "$p")"; done
+if [ -n "$ALLOW_VERBOSE" ]; then say "allow_verbose: $ALLOW_VERBOSE"; fi
 say ""
 
 for p in "${PATCHES[@]}"; do
@@ -174,6 +216,30 @@ for p in "${PATCHES[@]}"; do
     FAIL=1
   else
     say "[ok]   G3 checkpatch 无 ERROR"
+  fi
+
+  # G5 msg-style（commit message 风格门，判据 = Konrad 原话 / SKILL 规则书；按它的 VERDICT 行判）
+  say "--G5 msg-style-check"
+  say "\$ python3 scripts/msg-style-check.py $p"
+  out=$(python3 "$MSG_STYLE" "$p" 2>&1); rc=$?
+  printf '%s\n' "$out" | tail -20 >> "$RECEIPT"
+  g5v=$(printf '%s\n' "$out" | grep -oE '^VERDICT: (RED|WARN|GREEN)' | tail -1 | awk '{print $2}')
+  if [ -z "$g5v" ]; then
+    say "[FAIL] G5 msg-style-check rc=$rc 未输出 VERDICT 行（脚本/环境异常）"; FAIL=1
+  elif [ "$g5v" = RED ]; then
+    if [ -n "$ALLOW_VERBOSE" ]; then
+      say "[warn] G5 msg-style 判红已人工豁免（--allow-verbose），理由: $ALLOW_VERBOSE"
+    else
+      say "[FAIL] G5 msg-style 判红（判据 = .pi/skills/upstream-kernel-style/SKILL.md）；判红项："
+      FAIL=1
+    fi
+    # 判红项原文必须进 stdout 与 receipt（否则无法定位，也无从审计豁免）
+    printf '%s\n' "$out" | grep -E '^   RED:' | head -10 | sed 's/^   /       /' | tee -a "$RECEIPT"
+  elif [ "$g5v" = WARN ]; then
+    say "[warn] G5 msg-style 判 warn（不判红，仅记入 receipt）；warn 项："
+    printf '%s\n' "$out" | grep -E '^   WARN:' | head -10 | sed 's/^   /       /' | tee -a "$RECEIPT"
+  else
+    say "[ok]   G5 msg-style 绿"
   fi
   say ""
 done

@@ -14,9 +14,8 @@ of the regexes: '.*-dai-link$', '^pinctrl-[0-9]+$'".
 Document the property with the non-unique string array type, mirroring
 the qcom,apq8016-sbc-sndcard.yaml declaration.  No DT or driver change.
 
-Found while auditing a qcom,sm8750-sndcard board.
-
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
 diff --git a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
 index 1536fcd96..1745a8844 100644
 --- a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml

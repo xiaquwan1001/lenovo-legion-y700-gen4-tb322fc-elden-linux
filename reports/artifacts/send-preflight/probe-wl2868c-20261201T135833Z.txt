@@ -1,0 +1,144 @@
+# send-preflight receipt
+series: probe-wl2868c
+date_utc: 20261201T135833Z
+baseline_tag: v7.3.6
+tree: /tmp/send-preflight-apply-v7.3.6
+patches: 5
+  v5-0000-cover-letter.patch
+  v5-0001-regulator-dt-bindings-willsemi-wl2868c-add-the-WL.patch
+  v5-0002-regulator-willsemi-wl2868c-add-the-WL2868C-camera.patch
+  v5-0003-arm64-dts-qcom-sm8750-describe-two-of-the-three-C.patch
+  v5-0004-arm64-dts-qcom-sm8750-lenovo-elden-describe-the-W.patch
+
+===== v5-0000-cover-letter.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/wl2868c-v5-20261102/v5-0000-cover-letter.patch
+[FAIL] G1 git apply --check
+error: 输入中没有合法补丁（可用 "--allow-empty" 允许）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/wl2868c-v5-20261102/v5-0000-cover-letter.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v5-0000-cover-letter.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+[ok]   [auto-backtick] grep 'disabled' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/fs/coredump.c:1024:	 * umh disabled with CONFIG_STATIC_USERMODEHELPER_PATH="" would
+       /tmp/send-preflight-apply-v7.3.6/fs/coredump.c:1028:		coredump_report_failure("Core dump to |%s disabled", cn->corename);
+       /tmp/send-preflight-apply-v7.3.6/fs/ntfs3/file.c:1183:		 * is disabled.
+       /tmp/send-preflight-apply-v7.3.6/fs/ntfs3/inode.c:464:		 * Usually a hard links to directories are disabled.
+       /tmp/send-preflight-apply-v7.3.6/fs/ntfs3/ntfs.h:514:				// disabled.
+       ... (42638 hits total)
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/wl2868c-v5-20261102/v5-0000-cover-letter.patch
+WARNING: Prefer a maximum 75 chars per line (possible unwrapped commit description?)
+#32: 
+   (https://lore.kernel.org/all/20260618-pakala-camera-v2-2-9fbb729fd242@oss.qualcomm.com/);
+
+ERROR: Does not appear to be a unified-diff format patch
+
+total: 1 errors, 1 warnings, 0 checks, 0 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v5 0/4] regulator: add the Will Semiconductor WL2868C camera" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[FAIL] G3 checkpatch ERROR（WARNING 不判红）；ERROR 原文：
+ERROR: Does not appear to be a unified-diff format patch
+
+===== v5-0001-regulator-dt-bindings-willsemi-wl2868c-add-the-WL.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/wl2868c-v5-20261102/v5-0001-regulator-dt-bindings-willsemi-wl2868c-add-the-WL.patch
+[ok]   G1 applies clean on v7.3.6
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/wl2868c-v5-20261102/v5-0001-regulator-dt-bindings-willsemi-wl2868c-add-the-WL.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v5-0001-regulator-dt-bindings-willsemi-wl2868c-add-the-WL.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/wl2868c-v5-20261102/v5-0001-regulator-dt-bindings-willsemi-wl2868c-add-the-WL.patch
+WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+#31: 
+new file mode 100644
+
+total: 0 errors, 1 warnings, 0 checks, 79 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v5 1/4] regulator: dt-bindings: willsemi,wl2868c: add the" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+
+===== v5-0002-regulator-willsemi-wl2868c-add-the-WL2868C-camera.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/wl2868c-v5-20261102/v5-0002-regulator-willsemi-wl2868c-add-the-WL2868C-camera.patch
+[ok]   G1 applies clean on v7.3.6
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/wl2868c-v5-20261102/v5-0002-regulator-willsemi-wl2868c-add-the-WL2868C-camera.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v5-0002-regulator-willsemi-wl2868c-add-the-WL2868C-camera.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/wl2868c-v5-20261102/v5-0002-regulator-willsemi-wl2868c-add-the-WL2868C-camera.patch
+total: 0 errors, 0 warnings, 0 checks, 192 lines checked
+
+"[PATCH v5 2/4] regulator: willsemi,wl2868c: add the WL2868C camera" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+
+===== v5-0003-arm64-dts-qcom-sm8750-describe-two-of-the-three-C.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/wl2868c-v5-20261102/v5-0003-arm64-dts-qcom-sm8750-describe-two-of-the-three-C.patch
+[ok]   G1 applies clean on v7.3.6
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/wl2868c-v5-20261102/v5-0003-arm64-dts-qcom-sm8750-describe-two-of-the-three-C.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v5-0003-arm64-dts-qcom-sm8750-describe-two-of-the-three-C.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/wl2868c-v5-20261102/v5-0003-arm64-dts-qcom-sm8750-describe-two-of-the-three-C.patch
+total: 0 errors, 0 warnings, 0 checks, 168 lines checked
+
+"[PATCH v5 3/4] arm64: dts: qcom: sm8750: describe two of the three" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+
+===== v5-0004-arm64-dts-qcom-sm8750-lenovo-elden-describe-the-W.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/wl2868c-v5-20261102/v5-0004-arm64-dts-qcom-sm8750-lenovo-elden-describe-the-W.patch
+[ok]   G1 applies clean on v7.3.6
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/wl2868c-v5-20261102/v5-0004-arm64-dts-qcom-sm8750-lenovo-elden-describe-the-W.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v5-0004-arm64-dts-qcom-sm8750-lenovo-elden-describe-the-W.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/wl2868c-v5-20261102/v5-0004-arm64-dts-qcom-sm8750-lenovo-elden-describe-the-W.patch
+WARNING: DT binding docs and includes should be a separate patch. See: Documentation/devicetree/bindings/submitting-patches.rst
+
+WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+#69: 
+new file mode 100644
+
+total: 0 errors, 2 warnings, 0 checks, 189 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v5 4/4] arm64: dts: qcom: sm8750-lenovo-elden: describe the" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+
+===== verdict =====
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+script_sha256: dd613217d7f6ae91bc9f897a9b0838f0869f306883d87284142789177c9c2401
+PREFLIGHT_FAIL probe-wl2868c /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/probe-wl2868c-20261201T135833Z.txt 20261201T135833Z dd613217d7f6ae91bc9f897a9b0838f0869f306883d87284142789177c9c2401

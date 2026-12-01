@@ -8,20 +8,18 @@ DT properties that the binding does not declare:
 
   - "power-supplies" (qcom_flash_get_battery(): fwnode reference used to
     locate the battery power supply that backs flash operation),
-  - "qcom,battery-current-limit-microamp" (read at
-    leds-qcom-flash.c:248, clamped by FLASH_BATTERY_CURRENT_MAX_UA),
-  - "qcom,battery-voltage-min-microvolt" (read at
-    leds-qcom-flash.c:256).
+  - "qcom,battery-current-limit-microamp" (read at leds-qcom-flash.c:248,
+    clamped by FLASH_BATTERY_CURRENT_MAX_UA),
+  - "qcom,battery-voltage-min-microvolt" (read at leds-qcom-flash.c:256).
 
-DT nodes that wire these properties therefore fail dtbs_check with
-"do not match any of the regexes".  Document them, require the two
-qcom,battery-* limits whenever "power-supplies" is present, and forbid
-the limits on their own.  No DT or driver change.
-
-Found while auditing a board that enables qcom,pm8550-flash-led with a
-battery-backed flash.
+DT nodes that wire these properties fail dtbs_check with "do not match
+any of the regexes".  Document them, require the two qcom,battery-*
+limits whenever "power-supplies" is present, and forbid the limits on
+their own.  No DT or driver change.  Found while auditing a board that
+enables qcom,pm8550-flash-led with a battery-backed flash.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
 diff --git a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
 index 3bfa24ff5..e65630d8d 100644
 --- a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml

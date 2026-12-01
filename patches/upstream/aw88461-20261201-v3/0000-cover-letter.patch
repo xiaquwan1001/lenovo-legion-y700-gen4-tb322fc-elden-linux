@@ -3,48 +3,29 @@ From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 1 Dec 2026 14:00:24 +0800
 Subject: [PATCH v3 0/2] ASoC: aw88461: add the Awinic AW88461 speaker amplifier
 
-This adds support for the Awinic AW88461, a speaker amplifier of the
-AW88xxx family that is used as the speaker PA on Lenovo TB322FC (SM8750)
-tablets, where two instances drive the left and right speaker.
+The AW88461 is a speaker amplifier of the AW88xxx family that reports
+PID 0x2308 and is tuned from an ACF firmware image, so the existing
+AW88395 device library is reused for parsing and profile selection.  It
+has no sample-level VCALB backup register, so the startup ramp is done by
+the driver itself, and it is always wired to a reset GPIO and always
+needs a firmware image, which is why the new compatible makes both
+properties mandatory in the binding.
 
-The part reports PID 0x2308 and is tuned from an ACF firmware image, so
-the existing AW88395 device library is reused for parsing and profile
-selection.  It differs from the other family members in two ways: it has
-no sample-level VCALB backup register, so the startup ramp is done by the
-driver itself, and it is always wired to a reset GPIO and always needs a
-firmware image, which is why the new compatible makes both properties
-mandatory in the binding.
-
-Patch 1 extends the existing awinic,aw88395 binding, patch 2 adds the
-driver (Kconfig + Makefile + sound/soc/codecs/aw88461.c).
-
-Changes in v3:
-- aw88461_down() now also drops TXEN and restores the volume to 1023, so
-  the chip is parked in the same state aw88461_stop() leaves it in.  The
-  helper is entered from any failed step of the stop/start sequences, and
-  without this the next start() would bring the chip out of power-down
-  with the transmitter already enabled instead of following
-  PWDN -> PLL lock -> AMPPD -> TXEN, and would unmute before its fade-in
-  had reset the volume.  Nothing else changed; patch 1 is byte identical
-  to v2.
-
-Changes in v2:
-- Do not latch a permanent error when the start sequence fails.  The
-  amplifier is parked muted and powered down, so the next playback can
-  retry; the reset line is cycled only for a real hardware fault.
-- After such a reset, replay both the ACF register sequence and the I2S
-  format computed in hw_params(), which the reset would otherwise drop.
-- Only over-current, over-temperature and boost faults are treated as
-  fatal, and they are checked inside the poll loops, so a stuck clock
-  fault ends as a retryable power-down instead of a timeout.
-- Select the Music profile by name for V1 ACF images, whose profile ids
-  the library renumbers sequentially.
-- Initialise the software volume to the profile level, so the amplifier is
-  not stuck at maximum attenuation before userspace sets a level.
-- Verify the expected SYSST bits after each poll loop; a stop/start race
-  could otherwise enable the output without PLL lock.
-- Add the driver to SND_SOC_ALL_CODECS.
-
+Changes in v3: aw88461_down() now also drops TXEN and restores the
+volume to 1023, so the chip is parked in the same state aw88461_stop()
+leaves it in; the helper is entered from any failed step of the
+stop/start sequences, without which the next start() would bring the
+chip out of power-down with the transmitter already enabled and unmute
+before its fade-in had reset the volume.  Patch 1 is byte identical to
+v2.  Changes in v2: do not latch a permanent error when the start
+sequence fails (the amplifier is parked muted and powered down so the
+next playback can retry, and the reset line is cycled only for a real
+hardware fault), replay the ACF register sequence and the I2S format
+after such a reset, treat only over-current, over-temperature and boost
+faults as fatal, select the Music profile by name for V1 ACF images,
+initialise the software volume to the profile level, verify the expected
+SYSST bits after each poll loop, and add the driver to
+SND_SOC_ALL_CODECS.
 *** AI-assistance disclosure ***
 This patch was prepared with the help of an LLM coding assistant.  The
 author reviewed every line, checked every quoted claim against the tree,
@@ -54,6 +35,7 @@ any errors are the author's.
 Qianhui Xu (2):
   ASoC: dt-bindings: awinic,aw88395: add the AW88461 variant
   ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver
+---
 
  .../bindings/sound/awinic,aw88395.yaml        |  11 +
  sound/soc/codecs/Kconfig                      |  14 +

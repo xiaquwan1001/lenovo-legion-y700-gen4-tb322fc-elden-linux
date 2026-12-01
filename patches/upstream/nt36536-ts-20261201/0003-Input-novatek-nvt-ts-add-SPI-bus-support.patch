@@ -3,13 +3,15 @@ From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 1 Dec 2026 16:22:11 +0800
 Subject: [PATCH 3/6] Input: novatek-nvt-ts - add SPI bus support
 
-Some boards wire the same controllers to SPI instead of I2C. Add a spi_driver
-that reuses the bus independent core: the register address byte is followed
+Some boards wire the same controllers to SPI instead of I2C. Add an
+spi_driver that reuses the bus independent core: the register address byte
+is followed
 by one dummy byte and the payload is clocked out afterwards, so a read is a
 single spi_write_then_read() message.
 
-Since the core is now shared between the I2C and the SPI module, build it as
-a separate hidden Kconfig symbol (TOUCHSCREEN_NOVATEK_NVT_TS_CORE) selected
+Since the core is now shared between the I2C and the SPI module, build it
+as a separate hidden Kconfig symbol (TOUCHSCREEN_NOVATEK_NVT_TS_CORE) that
+is selected
 by both, and export the probe, the PM callbacks and the per chip data.
 
 The I2C module name and its Kconfig symbol are unchanged.
