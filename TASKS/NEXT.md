@@ -79,12 +79,12 @@
 | **T7** | 上游 DTS v10 在飞（v11 仅 cover 备料） | ⏸ upstream-gated（v10 在飞，v11 仅 cover 备料、不可发）；观察判据 = 至 2026-12-10 仍静默且 `qcom.yaml` 未取件 ⇒ 发一封 ping | `TASKS/next/T7.md` |
 | **T44** | droidloom 用户态「直接 Ubuntu 编译」立项 | 🟡 52 余三件已重编上机；余 = 真手指/输入实测 | `TASKS/next/T44.md` |
 | **T49** | 宿主 OSK 数字键盘没有「切回 9 键」入口 | 🟡 功能已在 0.59 件上等价存在（`^Keypad$`=1，在机 = Stevia 0.59.0）；余 = **真手指**在数字键盘按布局菜单 → `Keypad` → 回数字面板（在 0.59 上做，别再测 0.46） | `TASKS/next/T49.md` |
-| **T51** | 自建原生 apk 包管理器（工具链已落地） | 🟡 基建全落地（`--self-test` 12/12、双击装/卸 GUI + §21 六件判据、`--serial auto`）；未开放的只剩人工项 = GUI 目视一次 + 真装/真卸一个真应用（需用户窗口，1.34 GB 传输） | `TASKS/next/T51.md` |
+| **T51** | 自建原生 apk 包管理器（工具链已落地） | 🟡 基建全落地（`--self-test` 12/12、双击装/卸 GUI + §21 六件判据、`--serial auto`）；**「真装/真卸 + 装完查包 + 卸完查无 + 残留 0」2026-12-01 已改成机判** = `scripts/gesture-apk-flows.sh --go apk-roundtrip`（plan 现读包名 + `pm list packages` 逐字命中且包数 +1 + 卸后回基线 + 三方列表/`/data/data` 零残留；装不上/卸不掉=BLOCKED/超 8 MiB 包一律判红；离线自检 101/101 含变异测试）⇒ **未开放的人工项只剩 GUI 观感目视 + 真点一次**（1.34 GB 真应用不是该判据的前提：判据用 509 B 自建小包） | `TASKS/next/T51.md`、`reports/gesture-apk-flows-20261201.md` |
 | **T41** | Mobian 上游化通道 | 🟡 账号/分支就绪：fork `mobian-sm8750-7.2`=48bccc69 已推（基线 v7.2.15，+41197/−719），issue #61 已追问 MR 目标分支/LTS 代次/Source 命名/quilt-vs-树内；余 = 等维护者回复后开 MR | `TASKS/next/T41.md` |
 | **T28** | phosh：输入法弹窗「键盘意图」上游化 | 🟡 P2 件已出并留在役（T2/T5 协议层 PASS ×2）；未闭合 = 可视层（屏上无 popup）+ T3 `text_input_rectangle` 未达；余 = 人工解锁一次后按报告「一条龙」复跑 | `TASKS/next/T28.md` |
 | **T29** | phosh 手势交互/视觉打磨 + 上游化（U1–U6 已起草，逐件待裁） | ✅ 2026-11-30 收口（U1 已投 gmobile !131 且标题对齐 commit 前缀、U2 用户否掉、U3/U4 `pending_accept`=48 设备 px 已取齐并在机验证、U5 挂协议层、U6b 不发） | `TASKS/next/T29.md` |
 | **T35** | D13 吞事件 + 返回动画走上游 | ⏸ 等 phoc #125 维护者回复（MR 已转 Draft） | `TASKS/next/T35.md` |
-| **T36** | D13 人手验收 3 项 | 🟡 **1/3 已过（2026-11-30 用户确认横竖屏转换时侧边栏返回手势正常）**；余 2 项（OSK 弹出时左缘滑动 / 全屏视频内滑动）需用户目视 | `TASKS/next/T36.md` |
+| **T36** | D13 人手验收 3 项 | 🟡 **1/3 已过（2026-11-30 用户确认横竖屏转换时侧边栏返回手势正常）**；余 2 项（OSK 弹出时左缘滑动 / 全屏视频内滑动）**2026-12-01 已给机判入口** `scripts/gesture-apk-flows.sh --go back-swipe-osk|back-swipe-fullscreen`（判据 = 自建靶子窗唯一 id 在 post 的 `wlrctl toplevel list` 里消失 / 全屏标志 是→否；离线自检 101/101 含 9 条变异测试）⇒ 余下 = **上机串跑一次** + 「顺/误触」手感目视；OSK 层可见性缺口另立项（`#753` 同源） | `TASKS/next/T36.md`、`reports/gesture-apk-flows-20261201.md` |
 | **T57** | Limbus 被 AppSealing 判 root（判据指到 /proc/self/mounts） | 🟡 R0/R1 两轮阴性已排除 SELinux 与 mounts 文本；剩余候选按可测性 = ① bionic 属性面（共享内存，syscall 不可见）② `/proc/self/maps` 品牌串 ③ popen 子进程 / A 类文件内容 | `TASKS/next/T57.md` |
 | **T58** | 输入法语音输入（A：stevia 0.59 speech 回移；B：pw-record+whisper 临时链） 🟡 无人 E2E PASS + OSK 语音键桥协议级 PASS（Whisper RTF 0.62）；余 = ① 真人口述一句上屏 ② completion 模式输入框上真点一次（需人/解锁会话）；中文流式 partial 已在桥侧做通 | `TASKS/next/T58.md` |
 | **T60** | phosh 系 0.46→0.59 对齐（已由 T66 整批上机） | ✅ 2026-11-29 晚收口（父代理复跑 ime-single-stack C1–C9 FAIL=0） | `TASKS/next/T60.md` |

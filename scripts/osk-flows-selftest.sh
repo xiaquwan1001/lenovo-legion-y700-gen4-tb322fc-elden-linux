@@ -102,6 +102,21 @@ put)
 ssh)
 	# 远程片段按「第一次出现的关键字」分流；顺序即优先级，注释写明理由。
 	case "$remote" in
+	*ydotool*type*)
+		# 正控通道（uinput）：插入一个字符；fail.ydotool ⇒ 注入落空（模拟锁屏/无焦点）
+		if [ -f "$STUB_DIR/fail.ydotool" ]; then
+			echo "ydotool: 注入落空（stub）" >&2
+			exit 0
+		fi
+		echo $(( $(cat "$STUB_DIR/inserts" 2>/dev/null || echo 0) + 1 )) >"$STUB_DIR/inserts"
+		exit 0
+		;;
+	*--reset*)
+		echo 0 >"$STUB_DIR/inserts"
+		echo 0 >"$STUB_DIR/deletes"
+		rm -f "$STUB_DIR/texttail"
+		exit 0
+		;;
 	*wtype*BackSpace*)
 		# 一次删除动作：在假设备里推进状态（删 deletedelta 个字节），不产出
 		if [ -f "$STUB_DIR/fail.wtype" ]; then
@@ -165,7 +180,7 @@ for r in rows:
         cut = deletes * delta
         if cut > len(base):
             cut = len(base)
-        out.append("TEXT=1" + TAB + base[:len(base) - cut])
+        out.append("TEXT=1" + TAB + base[:len(base) - cut] + "x" * read("inserts"))
     elif r.startswith("CLICKS="):
         out.append("CLICKS=%d" % (int(r.split("=", 1)[1]) + clicks))
     elif r.startswith("COMMIT_COUNT=") and submit:
@@ -300,9 +315,10 @@ reset_stub() {
 }
 
 # 一次 --dump 读数 = 一个记录块：块前一行 `--`，块内每行一个字段（= 靶子 --dump 的行形状）
-dump_block() { # <mapped> <clicks> <base> <text> <commit_count> <committed> <completion> <purpose>
-	printf -- '--\nMODE=entry\nPID=4242\nWINDOW_MAPPED=%s\nCLICKS=%s\nIM_PURPOSE=%s\nTEXT_BASE=%s\nTEXT=1@%s\nCOMMIT_COUNT=%s\nCOMMITTED=1@%s\nCOMPLETION_ACTIVE=%s\n' \
-		"$1" "$2" "$8" "$3" "$4" "$5" "$6" "$7"
+dump_block() { # <mapped> <clicks> <base> <text> <commit_count> <committed> <completion> <purpose> [focused]
+	# FOCUSED 默认 yes（2026-12-01 加：锁屏/未聚焦时注入必落空，主脚本据此 SKIP 而不是判红）
+	printf -- '--\nMODE=entry\nPID=4242\nWINDOW_MAPPED=%s\nCLICKS=%s\nIM_PURPOSE=%s\nTEXT_BASE=%s\nTEXT=1@%s\nCOMMIT_COUNT=%s\nCOMMITTED=1@%s\nCOMPLETION_ACTIVE=%s\nFOCUSED=%s\n' \
+		"$1" "$2" "$8" "$3" "$4" "$5" "$6" "$7" "${9:-yes}"
 }
 # Stevia 的数字键节点 = name 为单个数字 + actions 含「点击」；再放一条**干扰项**
 # （别的 app 的 list item，名字也叫 "5" 但没有动作）⇒ 计数必须不受它影响。
@@ -444,6 +460,11 @@ t55_mutation_double() { # 变异：一次删两字（delete_surrounding_text 的
 t55_mutation_literal() { # 变异：键名被当字面文本插入（keysym 解析失败的典型形态）
 	reset_stub
 	t55_script 1 abcdKEY_BACKSPACE
+}
+t55_mutation_inject_dead() { # 变异：注入链路不通（锁屏/熄屏/无焦点）⇒ 正控拦住，SKIP 而不是判红
+	reset_stub
+	t55_script 0
+	: >"$STUB/fail.ydotool"
 }
 t55_mutation_stale_base() { # 变异：靶子是上一轮被删过的实例 ⇒ 基线断言必须拦住
 	reset_stub
@@ -590,6 +611,10 @@ expect "变异 T55：一次删两字 ⇒ FAIL" backspace FAIL "删了 2 字节"
 t55_mutation_literal
 run_main --go backspace
 expect "变异 T55：正文出现字面键名 ⇒ FAIL" backspace FAIL "KEY_BACKSPACE"
+
+t55_mutation_inject_dead
+run_main --go backspace
+expect "变异 T55：注入链路不通 ⇒ 正控拦住并 SKIP（不判红）" backspace SKIP "注入链路不通"
 
 t55_mutation_stale_base
 run_main --go backspace

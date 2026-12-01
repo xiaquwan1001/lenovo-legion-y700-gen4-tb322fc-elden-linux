@@ -50,7 +50,12 @@ APP_ROOT = "/org/a11y/atspi/accessible/root"
 
 CLICK_WORDS = ("点击", "click", "press")
 FORBIDDEN_WORDS = ("关闭", "close", "退出", "quit")
-ALLOWED_APP = "phosh"
+# 允许的应用（按名字精确匹配，**不放宽**到通配）：phosh = shell 本体；phosh-osk-stevia = 屏上键盘
+# （2026-12-01 加：`osk-flows.sh` 的 T49「数字键盘→布局菜单→Keypad→回数字面板」只有 AT-SPI 一条路，
+#  因为注入触摸到不了 layer-shell 上的键，#755）。两者都是 shell 组件、不含用户数据，且仍受
+#  FORBIDDEN_WORDS（关闭/退出/quit）与「节点名 + 动作名双查」两道闸约束。
+ALLOWED_APPS = ("phosh", "phosh-osk-stevia")
+ALLOWED_APP = ALLOWED_APPS[0]  # 兼容旧调用点（单名口径）
 
 
 class BusError(Exception):
@@ -218,8 +223,9 @@ class Probe:
 
 def whitelist_verdict(node, action_name):
     """Return (allowed, reason). Only phosh click/press actions on non-closing widgets may fire."""
-    if (node.app or "").casefold() != ALLOWED_APP:
-        return False, "app=%r is not %r" % (node.app, ALLOWED_APP)
+    app = (node.app or "").casefold()
+    if app not in tuple(a.casefold() for a in ALLOWED_APPS):
+        return False, "app=%r is not one of %r" % (node.app, ALLOWED_APPS)
     # The forbidden words are checked on BOTH the widget name and the action name:
     # phosh's own close buttons are named "关闭" while their action is a plain "点击".
     for field in (node.name, action_name):

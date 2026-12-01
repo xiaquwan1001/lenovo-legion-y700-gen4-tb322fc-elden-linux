@@ -54,5 +54,12 @@
   "from": "grep -c '^package:'",
   "to": "grep -c .",
   "probe": "PKG"
+ },
+ {
+  "id": "G-MUT7-fs-errormask-whitelist-off",
+  "why": "关掉裸状态行的「已知状态词」白名单 ⇒ wlrctl 的报错文本也被当状态列表读，可能假判全屏",
+  "from": "\t\t\t*) bad=1; break ;;",
+  "to": "\t\t\t*) ;;",
+  "probe": "FS2"
  }
 ]

@@ -22,6 +22,7 @@ REAL_APK_TOOL=${APK_INSTALL_TOOL:-$HERE/../tools/apk-install/apk_install.py}
 VERBOSE=""
 CASE_N=0
 OUT=""
+VERBOSE=0
 [ "${1:-}" = "-v" ] && VERBOSE=1
 TMP=$(mktemp -d /tmp/gesture-apk-flows-selftest.XXXXXX)
 trap '[ "${KEEP_TMP:-}" = 1 ] || rm -rf "${TMP:-}"' EXIT
@@ -102,8 +103,8 @@ check A2e 0 "$([ "$(fullscreen_state 'mpv: fullscreen-test.mp4 (activated)' mpv)
 check A2f 0 "$([ "$(fullscreen_state 'mpv: x (activated, fullscreen)' mpv)" = yes ] && echo 0 || echo 1)" 'fullscreen 在末尾也要认出（&& 后落空的 fall-through 走形）'
 check A2g 0 "$([ "$(fullscreen_state 'mpv: my (fullscreen) video (activated)' mpv)" = no ] && echo 0 || echo 1)" '标题括号里的 fullscreen 不算 states（贪婪取最后一对）'
 check A2h 0 "$([ "$(fullscreen_state 'mpv: hw_1080p60_hevc10.mp4 (activated, fullscreen)' mpv)" = yes ] && echo 0 || echo 1)" '文件名带括号不截掉状态段'
-check A2i 0 "$([ "$(fullscreen_state 'mpv: fullscreen' mpv)" = yes ] && echo 0 || echo 1)" '裸状态行（无括号）退回整词比对'
-check A2j 0 "$([ "$(fullscreen_state 'mpv: fullscreen.mp4' mpv)" = no ] && echo 0 || echo 1)" '裸标题不能当状态'
+check A2i 0 "$([ "$(fullscreen_state 'fullscreen, activated' gaf-1)" = yes ] && echo 0 || echo 1)" '裸状态行（无括号）按整词比对'
+check A2j 0 "$([ "$(fullscreen_state 'mpv: fullscreen' mpv)" = absent ] && echo 0 || echo 1)" '裸标题不是裸状态行 ⇒ absent（宁可判不出，不猜全屏）'
 check A2k 0 "$([ "$(fullscreen_state 'foot: gaf-1 (floating, activated)' gaf-1)" = no ] && echo 0 || echo 1)"
 
 pkgs_has "$P1" com.elden.roundtrip
@@ -130,6 +131,16 @@ residue_ok com.elden.roundtrip "$P2" 'com.elden.roundtrip' 138 138
 check A5d 1 "$?" '/data/data 仍有 ⇒ 残留'
 residue_ok '' "$P2" 'system' 138 138
 check A5e 1 "$?" '空包名不接受'
+
+# A2z：整套 fullscreen_state 真值表（30 条，独立文件 scripts/gesture-apk-flows-fs-cases.sh）
+# 单独成文件的原因：真值表只有一份，评审时可以直接喂别的实现比对判定差异。
+FS_CASES=$HERE/gesture-apk-flows-fs-cases.sh
+if [ -f "$FS_CASES" ]; then
+	run_out=$(bash "$FS_CASES" "$MAIN" 2>&1)
+	check A2z-fs-cases 0 "$?" "$(printf '%s' "$run_out" | tail -1)"
+else
+	no A2z-fs-cases "缺 $FS_CASES"
+fi
 
 check A6a 0 "$([ "$(edge_geom 90)" = '8 1520 408 1520' ] && echo 0 || echo 1)" "edge=$(edge_geom 90)"
 edge_geom 47
@@ -212,6 +223,7 @@ wait-ssh)
 ssh)
 	body=${*: -1}
 	case "$body" in
+	# 顺序敏感：更具体的分支（-3 / /data/data / adb uninstall）排在前
 	*"pm list packages -3")
 		if [ "$(cat "$ST")" = installed ]; then echo "package:${STUB_PKG:-com.elden.roundtrip}"
 		else echo package:com.android.stub; fi
@@ -221,7 +233,7 @@ ssh)
 		while [ "$i" -lt "${STUB_PKG_BASE:-138}" ]; do echo "package:com.stub.p$i"; i=$((i + 1)); done
 		[ "$(cat "$ST")" = installed ] && echo "package:${STUB_PKG:-com.elden.roundtrip}"
 		exit 0 ;;
-	*"ls /data/data")
+	*"ls /data/data"*)
 		echo system
 		[ "${DATA_HAS_PKG:-0}" = 1 ] && echo "${STUB_PKG:-com.elden.roundtrip}"
 		exit 0 ;;
@@ -246,7 +258,6 @@ cat >"$TMP/bin/device-ctl-win" <<'EOS'
 printf '%s\n' "$*" >>"${STUB_LOG:-/dev/null}"
 sub=""
 for a in "$@"; do case "$a" in --dry-run | --yes) ;; *) [ -n "$sub" ] || sub=$a ;; esac; done
-N=${WIN_CALLS:-0}
 case "$sub" in
 wait-ssh)
 	echo "ssh up"
@@ -255,16 +266,24 @@ lock-state)
 	echo "state=no（stub）"
 	exit 0 ;;
 windows)
-	# WIN_CALLS 由调用方按「注射前/后」注入（自测用两个不同的 env 串表达 pre/post）
-	PHASE=pre
+	# 相位机（脚本会问多次 windows：前置探测 → 注射前 → 注射后）：
+	#   第 1 次 = 前置探测（答「靶子在」，让前置过）
+	#   第 2 次 = 注射前 pre（答「靶子在」+ 基线 states）
+	#   第 3 次起 = 注射后，按 WIN_MODE 答（post=靶子消失 / stuck=仍在）
+	n=0
 	if [ -n "${WIN_SEEN:-}" ]; then
-		if [ -f "$WIN_SEEN" ]; then PHASE=${WIN_MODE:-post}; else : >"$WIN_SEEN"; fi
+		[ -f "$WIN_SEEN" ] && n=$(cat "$WIN_SEEN" 2>/dev/null || echo 0)
+		n=$((n + 1))
+		printf '%s' "$n" >"$WIN_SEEN"
 	fi
-	case "$PHASE" in
-	pre) printf 'foot: %s (%s)\n' "${STUB_TARGET_LINE:-gaf-NOTFOUND}" "${WIN_STATES_PRE:-activated}" ;;
-	post) printf 'org.gnome.Settings: \xe8\xae\xbe\xe7\xbd\xae (activated)\n' ;;
-	stuck) printf 'foot: %s (%s)\n' "${STUB_TARGET_LINE:-gaf-NOTFOUND}" "${WIN_STATES_POST:-activated}" ;;
-	esac
+	if [ "$n" -ge 3 ]; then
+		case "${WIN_MODE:-post}" in
+		stuck) printf 'foot: %s (%s)\n' "${STUB_TARGET_LINE:-gaf-NOTFOUND}" "${WIN_STATES_POST:-activated}" ;;
+		*) printf 'org.gnome.Settings: \xe8\xae\xbe\xe7\xbd\xae (activated)\n' ;;
+		esac
+	else
+		printf 'foot: %s (%s)\n' "${STUB_TARGET_LINE:-gaf-NOTFOUND}" "${WIN_STATES_PRE:-activated}"
+	fi
 	exit 0 ;;
 grab)
 	out=""
@@ -308,6 +327,12 @@ install)
 	echo '{"ok":true}'
 	exit 0 ;;
 uninstall)
+	# BLOCK_UNINSTALL=1 ⇒ 「命令回 0 但包还在」：卸不掉必须由 pm 复检查出来，
+	# 不能因为工具 rc=0 就算成功（同 install 的假绿形状）。
+	if [ "${BLOCK_UNINSTALL:-0}" = 1 ]; then
+		echo '{"ok":false,"error":"blocked"}'
+		exit 1
+	fi
 	echo absent >"$ST"
 	echo '{"ok":true}'
 	exit 0 ;;
@@ -353,20 +378,25 @@ run_main() {
 		esac
 	done
 	[ "${1:-}" = "--" ] && shift
-	local base qarg="" a
-	for a in "$@"; do qarg="$qarg $(printf '%q' "$a")"; done
-	base="DEVICE_CTL=${base_dc:-$TMP/bin/device-ctl} APK_INSTALL_TOOL=${base_at:-$TMP/bin/apk-state.py} GESTURE_APK_FLOWS_OUT=$TMP/out GESTURE_APK_FLOWS_LAUNCH_SETTLE=0 GESTURE_APK_FLOWS_SETTLE=0 GESTURE_APK_FLOWS_BACK_LOG=$TMP/back.log GESTURE_APK_FLOWS_FRAME_MIN_BYTES=${FRAME_MIN:-1000}"
-	# mainq 先算：eval 串里嵌 $(printf '%q' …) 的单引号会被外层 $(...) 的引号扫描
-	# 吃掉，整文件报「寻找匹配的引号」（踩过）
-	local mainq
-	mainq=$(printf '%q' "$MAIN")
-	OUT=$(eval "$envp $base bash $mainq$qarg" 2>&1)
+	# env 前缀与流程参数分道：env 走 eval（只有 KEY=VAL，无特殊字符），
+	# 流程参数留在 "$@" 里原样传递。
+	# ⚠ 不要用 printf %q + eval 传流程参数：%q 把中文转成 $'\xx' 串，
+	# 外层 $() 的引号扫描会在空格处断开 ⇒ 参数被拆坏（实测 --apk 收到空值）。
+	local envline
+	envline="env $envp DEVICE_CTL=${base_dc:-$TMP/bin/device-ctl} APK_INSTALL_TOOL=${base_at:-$TMP/bin/apk-state.py} GESTURE_APK_FLOWS_OUT=$TMP/out GESTURE_APK_FLOWS_LAUNCH_SETTLE=0 GESTURE_APK_FLOWS_SETTLE=0 GESTURE_APK_FLOWS_BACK_LOG=$TMP/back.log GESTURE_APK_FLOWS_FRAME_MIN_BYTES=${FRAME_MIN:-1000}"
+	for _a in "$@"; do printf '[%s]\n' "$_a" >>"$TMP/argv.log"; done
+	# shellcheck disable=SC2294  # env 前缀必须 eval；流程参数仍走 "$@"，不丢空白/符号
+	OUT=$(eval "$envline" bash "$MAIN" "$@" 2>&1)
 	RC=$?
 	return $RC
 }
 
 # log_of <标签>：把上一次 run_main 的 $OUT 落成 $TMP/<标签>.log（contains/not_contains 的输入）
-log_of() { printf '%s' "$OUT" >"$TMP/$1.log"; }
+log_of() {
+	printf '%s' "$OUT" >"$TMP/$1.log"
+	[ "$VERBOSE" = 1 ] && sed -e "s/^/[$1] /" "$TMP/$1.log"
+	return 0
+}
 
 
 # --------------------------------------------------------------------------- B) 流程层
@@ -431,15 +461,16 @@ log_of B4b
 contains B4b-install-red "$TMP/B4b.log" '\[FAIL\] apk-roundtrip' 'install 静默失败 ⇒ 判红'
 
 # B4c 卸不掉 ⇒ FAIL + BLOCKED（需人工）
+# ⚠ env 开关一律放 `--` 之前：`run_main` 之前是「环境区」，之后原样传给生产脚本。
 echo absent >"$STATE_FILE"
-run_main RUN_DC=$TMP/bin/device-ctl-state RUN_AT=$TMP/bin/apk-state.py BLOCK_UNINSTALL=1 -- --go apk-roundtrip --apk "$REAL_APK"
+run_main BLOCK_UNINSTALL=1 RUN_DC=$TMP/bin/device-ctl-state RUN_AT=$TMP/bin/apk-state.py -- --go apk-roundtrip --apk "$REAL_APK"
 check B4c-rc 1 "$RC"
 log_of B4c
 contains B4c-blocked "$TMP/B4c.log" 'BLOCKED'
 
 # B4d /data/data 残留 ⇒ FAIL
 echo absent >"$STATE_FILE"
-run_main RUN_DC=$TMP/bin/device-ctl-state RUN_AT=$TMP/bin/apk-state.py DATA_HAS_PKG=1 -- --go apk-roundtrip --apk "$REAL_APK"
+run_main DATA_HAS_PKG=1 RUN_DC=$TMP/bin/device-ctl-state RUN_AT=$TMP/bin/apk-state.py -- --go apk-roundtrip --apk "$REAL_APK"
 check B4d-rc 1 "$RC"
 log_of B4d
 contains B4d-residue-red "$TMP/B4d.log" '\[FAIL\] apk-roundtrip.*残留非 0'
@@ -533,6 +564,10 @@ export MUT_PROBE_PKG='pkgs_has "$P1" com.elden.roundtrip || exit 1
 pkgs_has "package:com.elden.roundtrip.extra" com.elden.roundtrip && exit 1
 pkgs_has "" com.x && exit 1
 [ "$(pkg_count "$P_PKG_NOISE")" = 2 ] || exit 1'
+# FS2 = 形状 ① 的报错文本白名单探针（白名单关掉时必须变红）
+export MUT_PROBE_FS2='[ "$(fullscreen_state "Unknown toplevel action: app_id" gaf-1)" = absent ] || exit 1
+[ "$(fullscreen_state "fullscreen" gaf-1)" = yes ] || exit 1
+[ "$(fullscreen_state "not-fullscreen" gaf-1)" = no ] || exit 1'
 export MUT_PROBE_RES='residue_ok com.elden.roundtrip "$P2" "system" 138 138 || exit 1
 residue_ok com.elden.roundtrip "$P2" "system" 138 139 && exit 1
 residue_ok com.elden.roundtrip "package:com.elden.roundtrip" "system" 138 138 && exit 1
@@ -550,12 +585,14 @@ cat >"$MUT_DRIVER" <<'DRV'
 # 用法：mut-driver.sh <main> <db.json> <fns 抽取前缀>；stdout = ok/no 行（由调用方汇总）
 # 依赖调用方已导出的夹具与探针（MUT_PROBE_WIN/FS/PKG/RES、W_BASE、P1、P2、P_PKG_NOISE）
 main=$1; db=$2; tmp=$3; extract_fn=$4
-python3 - "$db" <<'PYSEL' >"$tmp/mut.tsv"
+python3 - "$db" <<'PYSEL' >"$tmp/mut.rec"
 import json, sys
 for m in json.load(open(sys.argv[1])):
-    print("\t".join(m[k] for k in ("id", "why", "from", "to", "probe")))
+    # NUL 分隔：why/from/to 里可能有制表符与换行，任何分隔符方案都会歧义
+    sys.stdout.write("\0".join(m[k] for k in ("id", "why", "from", "to", "probe")) + "\0\0")
 PYSEL
-while IFS=$'\t' read -r id why from to key; do
+while IFS= read -r -d '' id && IFS= read -r -d '' why && IFS= read -r -d '' from &&
+	IFS= read -r -d '' to && IFS= read -r -d '' key && IFS= read -r -d '' _pad; do
 	copy=$tmp/mut-$id.sh
 	tf=$tmp/fns-$id.sh
 	cp "$main" "$copy" || { echo "no $id 复制生产脚本失败"; continue; }
@@ -582,11 +619,11 @@ open(p, "w").write(s.replace(a, b))
 		. "$tf"
 		eval "MUT_PROBE_$key"
 	) >"$tmp/mut-$id.log" 2>&1; then
-		echo "no $id 判据改坏后夹具仍判绿 ⇒ 无判别力（$why）"
+		echo "no $id 判据改坏后夹具仍判绿 ⇒ 无判别力（${why//$'\n'/ }）"
 	else
-		echo "ok $id 判据改坏 ⇒ 夹具变红（$why）"
+		echo "ok $id 判据改坏 ⇒ 夹具变红（${why//$'\n'/ }）"
 	fi
-done <"$tmp/mut.tsv"
+done <"$tmp/mut.rec"
 DRV
 chmod +x "$MUT_DRIVER"
 if [ -f "$MUT_DB" ]; then

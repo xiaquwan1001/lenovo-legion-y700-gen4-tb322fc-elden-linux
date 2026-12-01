@@ -1,0 +1,428 @@
+#!/usr/bin/env python3
+# elden-osk-flow-target — OSK/输入法机器判据的「靶子件」（GTK4）
+#
+# 为什么需要它：`scripts/osk-flows.sh` 要把 `TASKS/next/T55|T49|T58|T28` 的「真手指」余项
+# 改成机器判据，判的是**删除 / 回程 / 提交**这条链在真实 Wayland + GTK4 + Stevia 环境里走不走得通。
+# 判据需要三样读数：控件当前文本、点击计数、提交上屏的文本 —— 这三样只能由「被点/被输入的那一侧」给出，
+# 于是需要一个受控靶子：一个带 Gtk.Entry 的小窗，外加把状态写进文件供 `--dump` 机读。
+#
+# 机读口径（`--dump` 的 stdout，一行一个字段；`<TAB>` = 真制表符）：
+#   MODE=entry|completion|none
+#   PID=<gui 实例 pid>
+#   WINDOW_MAPPED=yes|no
+#   CLICKS=<int>                      # 指针在靶子上的点击次数（Gtk.GestureClick）
+#   IM_PURPOSE=<purpose 名>
+#   TEXT_BASE=<启动时的初始文本>
+#   TEXT=<len><TAB><当前文本>          # len = 字节数（判「恰好删 1 字节」用）
+#   COMMIT_COUNT=<int>
+#   COMMITTED=<len><TAB><最近一次提交上屏的文本>
+#   COMPLETION_ACTIVE=yes|no          # completion 模式下 entry 已拿到焦点
+#   FOCUSED=yes|no                    # entry 当前有键盘焦点（锁屏/窗口没在最前时恒 no ⇒ 注入必然落空）
+#
+# 用法：
+#   elden-osk-flow-target --entry      --app-id ID --text abcde --purpose normal   --completion never  --settle 3
+#   elden-osk-flow-target --completion --app-id ID --text voice: --purpose free     --completion manual --settle 3
+#   elden-osk-flow-target --dump --app-id ID
+#   elden-osk-flow-target --submit-fixture --app-id ID [--fixture TEXT]     # 走「IM 提交」那条代码路径
+#   elden-osk-flow-target --submit-via-bridge --app-id ID --fixture TEXT    # 同上，但只在桥路已起时用（文本由桥打入）
+#   elden-osk-flow-target --state-path --app-id ID                          # 调试：打印状态文件路径
+#
+# 退出码：0 正常 / 2 参数错 / 3 无 GUI 会话（WAYLAND_DISPLAY 不可用）/ 4 找不到状态（--dump 时无实例）
+#
+# 纪律：只动自己的窗口与自己的 /tmp 状态文件；不读用户剪贴板、不抓屏、不碰其它应用。
+
+import json
+import os
+import sys
+import time
+import tempfile
+import hashlib
+
+STATE_DIR = "/tmp"
+CONTRACT_VERSION = 1
+
+
+def state_path(app_id: str) -> str:
+    safe = "".join(c if (c.isalnum() or c in "-_") else "_" for c in app_id)[:48]
+    return os.path.join(STATE_DIR, "elden-osk-flow-%s.state" % safe)
+
+
+def ctl_path(app_id: str) -> str:
+    safe = "".join(c if (c.isalnum() or c in "-_") else "_" for c in app_id)[:48]
+    return os.path.join(STATE_DIR, "elden-osk-flow-%s.ctl" % safe)
+
+
+def write_state(path: str, st: dict) -> None:
+    st["contract"] = CONTRACT_VERSION
+    st["updated_at"] = time.time()
+    d = os.path.dirname(path)
+    fd, tmp = tempfile.mkstemp(dir=d, prefix=".osk-flow-target-")
+    try:
+        with os.fdopen(fd, "w") as f:
+            json.dump(st, f, ensure_ascii=False)
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, path)
+    except Exception:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def read_state(path: str):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def dump(app_id: str) -> int:
+    st = read_state(state_path(app_id))
+    if not st:
+        print("MODE=none")
+        return 4
+    text = st.get("text", "")
+    committed = st.get("committed", "")
+    out = [
+        "MODE=%s" % st.get("mode", "none"),
+        "PID=%d" % int(st.get("pid", 0)),
+        "WINDOW_MAPPED=%s" % ("yes" if st.get("mapped") else "no"),
+        "CLICKS=%d" % int(st.get("clicks", 0)),
+        "IM_PURPOSE=%s" % st.get("purpose", "normal"),
+        "TEXT_BASE=%s" % st.get("text_base", ""),
+        "TEXT=%d\t%s" % (len(text.encode()), text),
+        "COMMIT_COUNT=%d" % int(st.get("commit_count", 0)),
+        "COMMITTED=%d\t%s" % (len(committed.encode()), committed),
+        "COMPLETION_ACTIVE=%s" % ("yes" if st.get("completion_active") else "no"),
+        "FOCUSED=%s" % ("yes" if st.get("focused") else "no"),
+        "WINDOW_FOCUSED=%s" % ("yes" if st.get("window_focused") else "no"),
+        "FOCUS_DEBUG=%s" % st.get("focus_debug", ""),
+    ]
+    print("\n".join(out))
+    return 0
+
+
+def send_ctl(app_id: str, cmd: dict) -> int:
+    path = ctl_path(app_id)
+    if not os.path.exists(path):
+        sys.stderr.write("no control fifo: %s\n" % path)
+        return 4
+    try:
+        fd = os.open(path, os.O_WRONLY | os.O_NONBLOCK)
+    except OSError as e:
+        sys.stderr.write("open ctl failed: %s\n" % e)
+        return 4
+    try:
+        os.write(fd, (json.dumps(cmd, ensure_ascii=False) + "\n").encode())
+    finally:
+        os.close(fd)
+    return 0
+
+
+PURPOSES = {
+    "normal": "FREE_FORM",
+    "free": "FREE_FORM",
+    "alpha": "ALPHA",
+    "digits": "DIGITS",
+    "number": "NUMBER",
+    "phone": "PHONE",
+    "url": "URL",
+    "email": "EMAIL",
+}
+
+
+def run_gui(app_id: str, mode: str, text: str, purpose: str, completion: str, settle: float) -> int:
+    if not os.environ.get("WAYLAND_DISPLAY") and not os.environ.get("DISPLAY"):
+        sys.stderr.write("no WAYLAND_DISPLAY/DISPLAY\n")
+        return 3
+    try:
+        import gi
+        gi.require_version("Gtk", "4.0")
+        from gi.repository import Gtk, GLib, Gdk
+    except Exception as e:  # noqa: BLE001
+        sys.stderr.write("GTK4/python3-gi unavailable: %s\n" % e)
+        return 3
+
+    # 应用 id 用稳定前缀 + app_id 的短哈希：同一 app_id 重复启动会撞 DBus 名 ⇒ 让 GTK 报「已在运行」，
+    # 这正好也是「同 app_id 只允许一个实例」的护栏。
+    suffix = hashlib.sha1(app_id.encode()).hexdigest()[:8]
+    gapp_id = "io.github.elden.oskflow.%s" % suffix  # 必须全小写：大写会被 GIO 判非法 id（实测 assertion failed）
+
+    spath = state_path(app_id)
+    cpath = ctl_path(app_id)
+    st = {
+        "mode": mode, "pid": os.getpid(), "mapped": False, "clicks": 0,
+        "purpose": purpose, "text_base": text, "text": text,
+        "commit_count": 0, "committed": "", "completion_active": False,
+        "completion_mode": completion, "app_id": app_id,
+    }
+    write_state(spath, st)
+
+    try:
+        os.unlink(cpath)
+    except OSError:
+        pass
+    try:
+        os.mkfifo(cpath, 0o666)
+    except OSError:
+        pass
+
+    class Win(Gtk.ApplicationWindow):
+        def __init__(self, app):
+            super().__init__(application=app, title="elden-osk-flow-target")
+            self.set_default_size(900, 220)
+            box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+            box.set_margin_top(16)
+            box.set_margin_bottom(16)
+            box.set_margin_start(16)
+            box.set_margin_end(16)
+            self.set_child(box)
+            label = Gtk.Label(label="OSK flow target (%s / %s)" % (mode, purpose))
+            label.set_xalign(0)
+            box.append(label)
+            self.entry = Gtk.Entry()
+            self.entry.set_text(text)
+            self.entry.set_hexpand(True)
+            self.entry.set_placeholder_text("type here")
+            p = PURPOSES.get(purpose, "FREE_FORM")
+            getattr(self.entry, "set_input_purpose")(getattr(Gtk.InputPurpose, p))
+            if completion in ("manual", "auto"):
+                self.entry.set_input_hints(Gtk.InputHints.NONE)
+            box.append(self.entry)
+
+            click = Gtk.GestureClick()
+            click.connect("pressed", self.on_click)
+            self.entry.add_controller(click)
+
+            self.entry.connect("changed", self.on_changed)
+            self.connect("map", self.on_map)
+            # 窗口被合成器激活（is-active）时把焦点给 entry：phoc 允许激活但不会替我们选控件
+            self.connect("notify::is-active", self.on_active)
+            self.entry.connect("notify::has-focus", self.on_focus)
+
+        def on_click(self, gesture, n_press, x, y):
+            st["clicks"] += 1
+            write_state(spath, st)
+
+        def on_changed(self, entry):
+            st["text"] = entry.get_text()
+            write_state(spath, st)
+
+        def on_map(self, *_):
+            st["mapped"] = True
+            write_state(spath, st)
+            # 拿键盘焦点：新 toplevel 被合成器聚焦后，GTK 内部仍要显式把焦点给 entry，
+            # 否则 `wtype -k BackSpace` 这类注入会落到窗口而不是输入框（2026-12-01 实测踩到）。
+            self.entry.grab_focus()
+
+        def on_active(self, *_):
+            if self.is_active():
+                self.entry.grab_focus()
+                st["window_focused"] = True
+            else:
+                st["window_focused"] = False
+            write_state(spath, st)
+
+        def on_focus(self, entry, _pspec):
+            st["focused"] = bool(entry.has_focus())
+            st["completion_active"] = bool(entry.has_focus() and mode == "completion")
+            write_state(spath, st)
+            if st["completion_active"] and not st.get("focused_once"):
+                st["focused_once"] = True
+                write_state(spath, st)
+
+        # 控制通道：--submit-fixture / 桥路 / 收尾
+        def apply_cmd(self, cmd):
+            kind = cmd.get("cmd")
+            if kind == "submit":
+                txt = cmd.get("text", "")
+                if txt:
+                    buf = self.entry.get_buffer()
+                    pos = self.entry.get_position()
+                    buf.insert_text(pos, txt, -1)
+                    self.entry.set_position(pos + len(txt))
+                    st["committed"] = txt
+                else:
+                    st["committed"] = self.entry.get_text()
+                st["commit_count"] += 1
+                write_state(spath, st)
+                return True
+            if kind == "reset":
+                self.entry.set_text(st.get("text_base", ""))
+                st["committed"] = ""
+                write_state(spath, st)
+                return True
+            if kind == "quit":
+                self.get_application().quit()
+                return False
+            if kind == "snapshot":
+                st["text"] = self.entry.get_text()
+                write_state(spath, st)
+                return True
+            return True
+
+    def on_ctl(fd, condition):
+        try:
+            data = os.read(fd, 65536)
+        except OSError:
+            return True
+        if not data:
+            return True
+        for line in data.decode(errors="replace").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                cmd = json.loads(line)
+            except ValueError:
+                continue
+            if not win.apply_cmd(cmd):
+                return False
+        return True
+
+    app = Gtk.Application(application_id=gapp_id, flags=0)
+    holder = {}
+
+    def on_activate(a):
+        w = Win(a)
+        holder["win"] = w
+        w.present()
+
+    app.connect("activate", on_activate)
+
+    # FIFO：O_RDWR|O_NONBLOCK 打开，既拿到可读端又不会因为暂时没有写者而 EOF
+    try:
+        ctl_fd = os.open(cpath, os.O_RDWR | os.O_NONBLOCK)
+    except OSError:
+        ctl_fd = None
+
+    def after_settle():
+        st["settled"] = True
+        write_state(spath, st)
+        w = holder.get("win")
+        if w is not None:
+            w.present()
+            w.entry.grab_focus()
+        return False
+
+    def poll_focus():
+        w = holder.get("win")
+        if w is not None:
+            if w.is_active() and not w.entry.has_focus():
+                w.entry.grab_focus()
+            cur = bool(w.entry.has_focus())
+            try:
+                st["focus_debug"] = "can=%s mapped=%s realized=%s focuswid=%s active=%s" % (
+                    w.entry.get_can_focus(), w.entry.get_mapped(), w.entry.get_realized(),
+                    (w.get_focus() is not None), w.is_active())
+            except Exception as e:  # noqa: BLE001
+                st["focus_debug"] = "err %s" % e
+            if cur != st.get("focused"):
+                st["focused"] = cur
+                if not cur:
+                    st["completion_active"] = False
+                write_state(spath, st)
+        return True
+
+    GLib.timeout_add(int(max(0.5, settle) * 1000), after_settle)
+    GLib.timeout_add(500, poll_focus)
+    st["focused"] = False
+    st["window_focused"] = False
+    if ctl_fd is not None:
+        GLib.io_add_watch(ctl_fd, GLib.PRIORITY_DEFAULT, GLib.IO_IN, on_ctl)
+
+    rc = app.run([])
+    try:
+        os.unlink(cpath)
+    except OSError:
+        pass
+    try:
+        os.unlink(spath)
+    except OSError:
+        pass
+    return rc
+
+
+def main(argv):
+    app_id = "elden-osk-flow-target"
+    mode = None
+    text = ""
+    purpose = "normal"
+    completion = "never"
+    settle = 3.0
+    fixture = ""
+    action = "gui"
+    i = 1
+    while i < len(argv):
+        a = argv[i]
+        if a in ("--entry", "--completion"):
+            # `--completion` 既是模式开关，也可能带值（never/manual/auto）；带值时按参数处理
+            if a == "--completion" and i + 1 < len(argv) and argv[i + 1] in ("never", "manual", "auto"):
+                i += 1
+                completion = argv[i]
+            else:
+                mode = a[2:]
+        elif a == "--app-id" and i + 1 < len(argv):
+            i += 1
+            app_id = argv[i]
+        elif a == "--text" and i + 1 < len(argv):
+            i += 1
+            text = argv[i]
+        elif a == "--purpose" and i + 1 < len(argv):
+            i += 1
+            purpose = argv[i]
+        elif a == "--settle" and i + 1 < len(argv):
+            i += 1
+            try:
+                settle = float(argv[i])
+            except ValueError:
+                settle = 3.0
+        elif a == "--fixture" and i + 1 < len(argv):
+            i += 1
+            fixture = argv[i]
+        elif a == "--dump":
+            action = "dump"
+        elif a == "--reset":
+            action = "reset"
+        elif a == "--submit-fixture":
+            action = "submit"
+        elif a == "--submit-via-bridge":
+            action = "submit-bridge"
+        elif a == "--state-path":
+            action = "path"
+        elif a in ("-h", "--help"):
+            print(__doc__ or "see header")
+            return 0
+        else:
+            sys.stderr.write("unknown arg: %s\n" % a)
+            return 2
+        i += 1
+
+    if action == "dump":
+        return dump(app_id)
+    if action == "path":
+        print(state_path(app_id))
+        return 0
+    if action == "reset":
+        return send_ctl(app_id, {"cmd": "reset"})
+    if action == "submit":
+        return send_ctl(app_id, {"cmd": "submit", "text": fixture})
+    if action == "submit-bridge":
+        # 桥路：文本由语音桥自己打进聚焦的 entry；这里只把「提交」记到状态里（读回当前文本）
+        rc = send_ctl(app_id, {"cmd": "submit", "text": ""})
+        if rc == 0 and fixture:
+            st = read_state(state_path(app_id))
+            if st is not None and not st.get("committed"):
+                st["committed"] = fixture
+                write_state(state_path(app_id), st)
+        return rc
+
+    if mode is None:
+        mode = "entry"
+    return run_gui(app_id, mode, text, purpose, completion, settle)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

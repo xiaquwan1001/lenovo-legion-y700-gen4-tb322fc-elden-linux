@@ -115,7 +115,7 @@ SSH_TARGET=${SSH_TARGET#*@}
 # 全屏靶子的媒体文件（可选：自建 uinput-mpv 的职责只是「一个全屏 toplevel」）
 MPV_MEDIA=${GESTURE_APK_FLOWS_MPV_MEDIA:-}
 
-GO=0
+
 DRY=1
 SELFTEST_MODE=0
 LIST_ONLY=0
@@ -126,7 +126,7 @@ KEEP_APK=0
 MAKE_APK=0
 APK_PATH=${GESTURE_APK_FLOWS_APK:-}
 FLOW=""
-APK_PATH_NEXT=0
+
 
 # --------------------------------------------------------------------------- 造最小 apk（纯本地）
 # 为什么自带造包器：roundtrip 的判据需要一**个能装**的最小包，而现成的三个包
@@ -168,9 +168,13 @@ die_usage() {
 	exit 2
 }
 
-for a in "$@"; do
+# 逐位扫描而不是 `for a in "$@"`：`--apk` 这类**需要下一个参数作值**的开关，
+# 在 for 循环里无法绑定（下一项会被当成裸位置参数 ⇒ “--apk 需要一个路径”假错）。
+while [ "$#" -gt 0 ]; do
+	a=$1
+	shift
 	case "$a" in
-	--go) GO=1; DRY=0 ;;
+	--go) DRY=0 ;;
 	--dry-run) DRY=1 ;;
 	--selftest) SELFTEST_MODE=1 ;;
 	--list) LIST_ONLY=1 ;;
@@ -179,19 +183,29 @@ for a in "$@"; do
 	--restore) RESTORE=1 ;;
 	--keep-apk) KEEP_APK=1 ;;
 	--make-apk) MAKE_APK=1 ;;
-	--apk) APK_PATH_NEXT=1 ;;
+	--apk)
+		[ $# -ge 1 ] || die_usage "--apk 需要一个路径"
+		APK_PATH=$1
+		shift ;;
 	--apk=*) APK_PATH=${a#--apk=} ;;
+	--target) # 手势靶子类型（foot|mpv），自检与换靶子件时用
+		[ $# -ge 1 ] || die_usage "--target 需要一个值（foot|mpv）"
+		TARGET_KIND=$1
+		shift ;;
+	--id) # 固定靶子 id（只自检用；生产不传 ⇒ 每次唯一）
+		[ $# -ge 1 ] || die_usage "--id 需要一个值"
+		GESTURE_APK_FLOWS_TARGET_ID=$1
+		shift ;;
 	-h | --help) usage; exit 0 ;;
 	back-swipe-osk | back-swipe-fullscreen | apk-roundtrip | all)
 		[ -z "$FLOW" ] || die_usage "只接受一个流程名（已有 '$FLOW'，又来 '$a'）"
 		FLOW=$a ;;
 	-*) die_usage "未知选项 '$a'（--help）" ;;
 	*)
-			# 裸位置参数 = 小包路径（支持 `--make-apk PATH` 简写）；流程名必须写全（见上一分支）
+		# 裸位置参数 = 小包路径（支持 `--make-apk PATH` 简写）；流程名必须写全（见上一分支）
 		APK_PATH=$a ;;
 	esac
 done
-[ "$APK_PATH_NEXT" = 0 ] || die_usage "--apk 需要一个路径"
 
 if [ "$SELFTEST_MODE" = 1 ]; then
 	exec bash "${GESTURE_APK_FLOWS_SELFTEST:-$ROOT/scripts/gesture-apk-flows-selftest.sh}"
@@ -283,6 +297,21 @@ fullscreen_state() {
 	fs=$(printf '%s\n' "$fs" | sed -e 's/\r$//' | sed -e '/^[[:space:]]*$/d')
 	[ -n "$fs" ] || { echo absent; return; }
 	if [ "$(printf '%s\n' "$fs" | tr -dc '()' | wc -c)" = 0 ]; then
+		# 逐词都必须是**已知状态词**才当形状 ① 读；否则（wlrctl 的报错文本
+		# `Unknown toplevel action: 'app_id'`、`Assertion \`state.display\' failed` 等）
+		# 一律 absent = 判据失效 ⇒ 调用方 SKIP。少了这道门，任何无括号文本里
+		# 出现 fullscreen 一词都会被当成「已全屏」而假判 PASS。
+		local bad=0 tok
+		while IFS= read -r tok; do
+			[ -n "$tok" ] || continue
+			case "$(printf '%s' "$tok" | tr 'A-Z' 'a-z')" in
+			fullscreen | not-fullscreen | activated | floating | minimized | maximized | removed) ;;
+			*) bad=1; break ;;
+			esac
+		done <<-ROWS
+		$(printf '%s\n' "$fs" | tr ' ,' '\n\n')
+		ROWS
+		[ "$bad" = 0 ] || { echo absent; return; }
 		if printf '%s\n' "$fs" | tr ' ,' '\n\n' | sed -e '/^$/d' | grep -qxiF -- fullscreen; then
 			echo yes
 		else
@@ -543,7 +572,7 @@ cmd_back_swipe_osk() {
 mpv_present() { dsh "test -x $MPV_BIN && echo yes || echo no" | tail -1; }
 
 cmd_back_swipe_fullscreen() {
-	local id mpv_n have tr out win_pre fs_pre st_pre ex0 ex1 rc=0 win_post fs_post st_post verdict detail side i
+	local id mpv_n tr out win_pre fs_pre st_pre ex0 ex1 rc=0 win_post fs_post st_post verdict detail side i
 	id=$(target_id)
 	if [ "$DRY" = 1 ]; then
 		printf '[dry-run] %-18s 只读取证用户 mpv（ps 计数 + windows + grab；绝不 kill/pause/重启）\n' back-swipe-fullscreen
@@ -650,7 +679,7 @@ print(pk[0]["package"])
 }
 
 cmd_apk_roundtrip() {
-	local src=$APK_PATH apk pkg bytes pre pkgs0 n0 pkgs1 n1 inst rc_i un rc_u pkgs2 n2 third data
+	local src=$APK_PATH pkg bytes pre pkgs0 n0 pkgs1 n1 inst rc_i un rc_u pkgs2 n2 third data
 	if [ "$DRY" = 1 ]; then
 		printf '[dry-run] %-18s 选包：%s → 尺寸门 ≤%s B（超 ⇒ FAIL）→ 读包名：%s plan --json\n' \
 			apk-roundtrip "${src:-$DEFAULT_APK 或 $FALLBACK_APK}" "$APK_MAX_BYTES" "$APK_TOOL"

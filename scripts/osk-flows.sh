@@ -545,6 +545,29 @@ flow_backspace() {
 		record backspace FAIL "基线不符：TEXT='$text' ≠ TEXT_BASE='$initial'（屏上有别的东西在动这个框 ⇒ 判据失效）"
 		return 0
 	fi
+	# 注入链路正控（2026-12-01 实测加：锁屏/熄屏/无焦点时 `wtype`/`ydotool` 一律 rc=0 但输入落空，
+	# 表现为「删了 0 字节」这种**假红**；phosh 0.46 的 LockedHint 在熄屏态还恒报 no，靠不住）。
+	# 做法 = 先用 **另一条独立通道**（uinput/ydotool）打一个字符，读数必须变；不��� ⇒ SKIP（判据没跑到），
+	# 再 `--reset` 把正文还原到 TEXT_BASE，然后才用 wtype 打真正的删除。
+	o=$(dsh "$AS_USER ydotool type x") || rc=$?
+	diag "positive-control(ydotool type x): rc=$rc $o"
+	sleep "$SETTLE_TAP"
+	dump=$(read_target "$app")
+	text=$(target_text "$dump")
+	if [ "$text" != "${BACKSPACE_INITIAL}x" ]; then
+		kill_target "$app"
+		record backspace SKIP "注入链路不通（正控：uinput 打 'x' 后正文='${text}'，期望 '${BACKSPACE_INITIAL}x'）⇒ 锁屏/熄屏/无焦点/虚拟键盘未支持，判据没跑到"
+		return 0
+	fi
+	o=$(dsh "$AS_USER $TARGET_DEV --reset --app-id $app") || rc=$?
+	diag "reset: rc=$rc $o"
+	sleep 1
+	dump=$(read_target "$app")
+	text=$(target_text "$dump")
+	if [ "$text" != "$initial" ]; then
+		record backspace FAIL "reset 后正文='$text' ≠ TEXT_BASE='$initial'（靶子 --reset 失效）"
+		return 0
+	fi
 
 	# 一次删除动作
 	o=$(dsh "$AS_USER wtype -k BackSpace") || rc=$?
@@ -938,8 +961,24 @@ out=$(dctl wait-ssh "${SSH_WAIT:-20}") || {
 	exit 3
 }
 printf '%s\n' "$out" >>"$LOG"
-# 顺手留现场（只读，不改任何状态）：当前有哪些窗口、锁屏判定
-dctl windows >>"$LOG" 2>&1 || true
+# 前置：把设备从锁屏/空闲里拉起来（幂等；2026-12-01 实测踩到 —— LockedHint 在 phosh 0.46 上恒 no，
+# 锁屏时它仍报 "already unlocked"，于是 `wtype`/`ydotool` 的注入全落到锁屏上，T55 判成「删了 0 字节」）。
+# 判据不看 LockedHint，看**有没有 toplevel**：锁屏/空闲态下 `wlrctl toplevel list` 为空。
+# 先叫醒（熄屏时 phoc 不出帧、也没有键盘焦点；`dctl unlock` 靠 LockedHint，熄屏态它恒报 already unlocked）
+if [ -x "$ROOT/scripts/wake-screen.sh" ]; then
+	bash "$ROOT/scripts/wake-screen.sh" --quiet >>"$LOG" 2>&1 || true
+fi
+out=$(dctl unlock) || true
+printf '%s\n' "$out" >>"$LOG"
+dctl grab "$LOGDIR/preflight-grab.png" >/dev/null 2>&1 || true
+out=$(dctl windows 2>/dev/null) || out=""
+printf '%s\n' "$out" >>"$LOG"
+if [ -z "$(printf '%s' "$out" | tr -d '[:space:]')" ]; then
+	echo "osk-flows: 前置不足 —— 设备在锁屏/空闲态（unlock 后仍无 toplevel：${out:-空}）⇒ 不跑判据（会静默判红）" >&2
+	echo "  现场截图：$LOGDIR/preflight-grab.png" >&2
+	exit 3
+fi
+# 顺手留现场（只读）：锁屏探测原始读数（**不可作为判据**，见上）
 dctl lock-state >>"$LOG" 2>&1 || true
 [ "$USE_BRIDGE" = 1 ] && diag "submit=bridge（$VOSK_BRIDGE_UNIT，fixture=$OSK_FLOWS_VOICE_FIXTURE）"
 

@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：948
+- 报告总数：949
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -54,6 +54,7 @@
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
+| `gesture` | 4 | `gesture-apk-flows-20261201.md` |
 | `host` | 4 | `host-stability-20261023.md` |
 | `osk` | 4 | `osk-flows-20261201.md` |
 | `out` | 4 | `out-android-purge-20261126.md` |
@@ -70,7 +71,6 @@
 | `driver` | 3 | `driver-gap-device-audit-20261127.md` |
 | `external` | 3 | `external-scan-20261112.md` |
 | `g3` | 3 | `g3-claim-audit-20261129.md` |
-| `gesture` | 3 | `gesture-apk-flows-wlrctl-probe-20261201.md` |
 | `gmobile` | 3 | `gmobile-075-elden-deploy-20261129.md` |
 | `grub` | 3 | `grub-rehash-20261115.md` |
 | `hexagonrpcd` | 3 | `hexagonrpcd-heap-oob-20261127.md` |
@@ -1012,6 +1012,13 @@
 - `g7-routeA-20261121.md` — G7 上机件 · 路线 A（`7.4-rc3` + dwc3 v11 pristine + daily 使能面，只动 DTS）— 2026-11-21（主机侧）
 - `g7-routeA-ondevice-20261121.md` — G7 上机实测 #1 —— 路线 A 件（`boot-elden-g7a.img`）· 2026-11-21 23:13–23:35 CST
 
+## `gesture`（4）
+
+- `gesture-apk-flows-20261201.md` — T36a / T36b / T51 → 机判：判据、判别力、假绿风险（2026-12-01）
+- `gesture-apk-flows-wlrctl-probe-20261201.md` — wlrctl 现场取证（2026-12-01）：手势项判据的事实来源变了
+- `gesture-protocol-references-20261201.md` — 手势/导航意图协议：外部参考与「keysym 方案」否决记录（2026-12-01）
+- `gesture-animation-feasibility-20261128.md` — Research: phoc/phosh 线「边缘返回手势动画」可行性（D13 后续，2026-11-28）
+
 ## `host`（4）
 
 - `host-stability-20261023.md` — 宿主机稳定性排查记录（2026-10-23）：从 Godot 崩溃一路查到 CPU 侧
@@ -1117,12 +1124,6 @@
 - `g3-claim-audit-20261129.md` — G3 说法核实（Alpine 期残留判定）— 2026-11-29 · lane D（只读）
 - `g3-steam-screenshot-paths-20261029.md` — G3 Steam 判据②「截图」路径清单 + captive-portal 绕过草案（2026-10-29，纯主机）
 - `g3-steam-20261028.md` — G3 第一批：Steam 客户端起到登录界面（2026-10-28，持设备）
-
-## `gesture`（3）
-
-- `gesture-apk-flows-wlrctl-probe-20261201.md` — wlrctl 现场取证（2026-12-01）：手势项判据的事实来源变了
-- `gesture-protocol-references-20261201.md` — 手势/导航意图协议：外部参考与「keysym 方案」否决记录（2026-12-01）
-- `gesture-animation-feasibility-20261128.md` — Research: phoc/phosh 线「边缘返回手势动画」可行性（D13 后续，2026-11-28）
 
 ## `gmobile`（3）
 
