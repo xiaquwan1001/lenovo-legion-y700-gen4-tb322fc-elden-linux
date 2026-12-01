@@ -246,3 +246,13 @@ $ git status --porcelain
 | size 抽样 | 台账 vs 报告总表：`amss.bin` 6 959 168、`novatek_ts_csot_3k_fw.bin` 253 952、`y700-gen4-haptic.bin` 5 881、`y700-gen4-speakers.bin` 1 792 | 4/4 一致 |
 | 驱动行号 | 日常树 `aw86927.c:777`（`request_firmware`）/`:846`（`firmware-name`）、`ath12k/qmi.c:4418-4421`（regdb 致命 return）、`wifi7/hw.c:822`（`board_api1_only`） | 4/4 命中 |
 | 越界检查 | 设备侧仅只读；`git status --porcelain` | 仅本报告（`/tmp` 临时件不入仓） |
+
+---
+
+## 8. 更正（2026-12-01 19:5x，T83 落地 lane 实测，**本节覆盖 §0 的两处乐观口径**）
+
+> 来源 = `reports/t83-a-class-firmware-swap-20261201.md`；父代理已复核其 `--check` 输出与 sha 表。
+
+1. **`qcom/vpu/vpu35_p4.mbn` 不是「同名件直接换」**：linux-firmware 的裸名是 **`WHENCE` 里的 Link 别名**（`vpu35_p4.mbn -> vpu35_p4_s7.mbn`），raw 取裸名 = 404。设备 2 392 776 B / `9f6352d5…e6c7`（`vfw-3.5:rel0030`）vs 上游 2 409 160 B / `26c92bd0…e0fc`（`rel0040`），同格式不同 build。
+2. **两件的上游件都是 QC SecTools *test key* 签名**（"for testing only"），设备现件是 Lenovo/Elden attestation 链 ⇒ **「可分发」成立、「直接换」不成立**；TZ/PAS 是否接受只能上机判。故 verdict 由「直接换」下调为 `replace`（带备份 + 原子回滚）。
+3. **`skl_hda_dsp_generic-tplg.bin` 更正的细节**：`dpkg -S` = `alsa-topology-conf`，`/lib`→`usr/lib` 同 inode；原引 `skl_hda_dsp_generic.c:166` 是**平台驱动名不是固件名**，全树 `git grep` 该文件名 0 命中；设备 `CONFIG_SND_HDA_INTEL is not set` ⇒ 本机永不请求成立，但**不 unlink**（dpkg 拥有，upgrade 会回填）⇒ 脚本默认 `SKIP+WARN`。

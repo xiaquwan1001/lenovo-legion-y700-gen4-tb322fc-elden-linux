@@ -106,10 +106,10 @@
 | **T76** | 设置交互（实为 gnome-control-center 48.4）：首行恒高光 / 切页延迟 / 点太快只高亮不切换 | 🟡 ① `:hover` 残留（设计）② **已机判×2**：建面板 8–141 ms（中位 15–25）+ 换页视觉落定中位 158–211 ms（净 50–110，通道 103）⇒ **cc 侧不足以解释「明显延迟」** ③ **已结案 = 8 px 拖动阈值**（25/25 不丢，阳性对照会红）；余 = 真手指触摸链 / OSK layer、phosh 快速设置 revealer 排队（另一套判据） | `TASKS/next/T76.md` |
 | **T77** | 震动强度 UI 入口 | ✅ **入口已恢复**：应用网格「Mobile Settings → Feedback → Haptic strength」；控制面 `feedbackd max-haptic-strength`(0–1)；第二入口自研「键盘设置」；未做小项 = 应用网格重复「键盘设置」两份 .desktop（删旧份或 NoDisplay，并改 `deploy §23` 判据为「只有一份」） | `TASKS/next/T77.md` |
 | **T78** | 装/自编 `phosh-mobile-settings`（震动强度面板缺席的真因） | ✅ **已上机 `0.55.0-elden1`**；用户实测 Feedback 面板正常；余 = 震动等级手感（用户「后面调」） | `TASKS/next/T78.md` |
-| **T82** | 板级 DT/驱动上游规范**差集**（合规 ≠ 完整）：纯上游 schema 下 `CHECK_DTBS` 诊断 **45** 条（日常线自带 binding 只剩 1 条）、`dt-check-style --strict` 914 条 | ⬜ 未开始；三分类与拆分清单已出（报告 §5） | `TASKS/next/T82.md` |
-| **T83** | 私有固件 blob 可替代性分级（20 件 = A 7 / G 5 / H 8；总 12–20 人日） | ⬜ 未开始；先做零成本 3 件（skl_hda tplg 删除 + vpu35_p4/zap 换上游同名件） | `TASKS/next/T83.md` |
-| **T84** | phosh 触屏交互缺口补齐，第一步 = 旋转意图「建议按钮」（3–5 人日，不加新协议） | ⬜ 未开始；前置 = 查重上游 phosh issue（报告记未证） | `TASKS/next/T84.md` |
-| **T85** | 触屏协议/意图基础设施：跟 `xdg-nav`（fd.o #343 + Guido 已表态）与触觉/取消语义缺口 | 🟡 已有 `#343` 与 wayland-devel 线程；余 = 出 interface XML RFC | `TASKS/next/T85.md` |
+| **T82** | 板级 DT/驱动上游规范**差集**（合规 ≠ 完整）：纯上游 schema 下 `CHECK_DTBS` 诊断 **45** 条（日常线自带 binding 只剩 1 条）、`dt-check-style --strict` 914 条 | 🟡 门禁 + 台账已落地：`scripts/gate-board-dts-pure-upstream.sh`（run A=1/run C=45 实跑一致，ratchet 基线 + `--selftest` + doctor ALL 档 37 子门）+ `versions/dt-conformance-ledger.tsv` 45 行（修法分布 upstream-dep 25 / fix-binding 13 / fix-dts 6）+ 3 枚安全 binding 草案（run C 45→41）；余 = 其余条目分批修 | `TASKS/next/T82.md` |
+| **T83** | 私有固件 blob 可替代性分级（20 件 = A 7 / G 5 / H 8；总 12–20 人日） | 🟡 零成本 3 件已备件：`scripts/firmware-swap-a-class.sh`（`--check/--apply/--rollback/--selftest` 全绿，本轮只 dry-run）＋上游候选件 sha 表；**两处更正** = vpu35_p4 裸名是 WHENCE Link 别名、上游件是 QC **test key** 签名（「可分发 ≠ 可直接换」）、skl_hda 属 dpkg 不 unlink；余 = 设备窗执行 + A 类 haptic/ACF 自造 | `TASKS/next/T83.md` |
+| **T84** | phosh 触屏交互缺口补齐，第一步 = 旋转意图「建议按钮」（3–5 人日，不加新协议） | 🟡 第一步落地（host 侧）：`wt/t84-rotation-suggest/` 纯三态机（`rotation-suggest.c/.h`，|pitch|≥40°/300 ms/|z|<0.85 g/5 s 超时）+ manager 第三态（锁定仍跑传感器）+ `suggested-transform` 属性；`scripts/rotate-suggest-test.sh` 基线 7/7 + `--selftest` 三种坏配置全转红；余 = UI 按钮 + 设备窗 + 查重上游 | `TASKS/next/T84.md` |
+| **T85** | 触屏协议/意图基础设施：跟 `xdg-nav`（fd.o #343 + Guido 已表态）与触觉/取消语义缺口 | 🟡 RFC 草案已出：`patches/upstream/wayland-navigation-intent-20261129/xdg-nav-v1.xml`（**wayland-scanner 三连绿**，父代理删掉了多余的 global `destroy` event）+ `README-rfc.md`/`CHANGES-needed.md` + 7 组查重（HTTP 码记录）；余 = 等 agx ack / 出客户端原型后再投 | `TASKS/next/T85.md` |
 
 > **路由（2026-11-29 拆分）**：开放项正文（原行逐字）= `TASKS/next/T##.md`（索引 `TASKS/next/README.md`）；已收口行（本轮 19 行 + 前批 29 行）= `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` / `2026-11-29-§4.0a收口项下沉.md`。历史引用 `TASKS/NEXT.md T##` / §4.0a 由此跳转。
 

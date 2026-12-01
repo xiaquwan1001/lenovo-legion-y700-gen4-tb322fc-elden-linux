@@ -34,7 +34,7 @@
 | **T79** | 🟡 整改已落地（语境提取报告 + 技能 + 4 MR 审计 + p-m-s 落点草稿）；**2026-11-30 20:2x 用户手工投递 3 件已复核**（phosh!2005 描述 / p-m-s#143；stevia!344 与 phosh commit 各差一步） | `TASKS/next/T79.md` |
 | **T80** | 🟡 设备自动化盘点 + `device-ctl` 已落地；余 = 接入日常 + 6 类真空 | `TASKS/next/T80.md` |
 | **T81** | ✅ §16 键盘设置 4 件 / §13 ab-mark + §25 语音链 / `--install-uinput` 全部切 `put`（正向落件 sha 对齐 + 负向 0 字节件该节红、旧件不动 + 整脚本 run MISS=0） | `TASKS/next/T81.md` |
-| **T82** | ⬜ 板级 DT/驱动上游规范差集（45 条诊断三分类已出） | `TASKS/next/T82.md` |
-| **T83** | ⬜ 私有固件 20 件分级（A7/G5/H8，12–20 人日）；先做零成本 3 件 | `TASKS/next/T83.md` |
-| **T84** | ⬜ phosh 旋转意图建议按钮 MVP（3–5 人日，不加协议） | `TASKS/next/T84.md` |
-| **T85** | 🟡 `xdg-nav` 协议跟进（#343 + Guido 方向已定）；余 = interface XML RFC | `TASKS/next/T85.md` |
+| **T82** | 🟡 门禁 + 45 行台账 + 3 枚安全 binding 草案已落（run C 45→41）；余 = 分批修 | `TASKS/next/T82.md` |
+| **T83** | 🟡 零成本 3 件已备件 + 可回滚脚本（只 dry-run）；余 = 设备窗 + haptic/ACF 自造 | `TASKS/next/T83.md` |
+| **T84** | 🟡 状态机 + 机判已落（host 侧 7/7，`--selftest` 会红）；余 = UI + 设备窗 | `TASKS/next/T84.md` |
+| **T85** | 🟡 RFC 草案已出（wayland-scanner 三连绿）+ 7 组查重；余 = 等 ack / 客户端原型 | `TASKS/next/T85.md` |
