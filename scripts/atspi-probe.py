@@ -215,6 +215,18 @@ class Probe:
                 return node
         return None
 
+    def find_path(self, path, app, max_depth):
+        """Exact AT-SPI path match (unnamed icon buttons: the tree gives no name to key on)."""
+        app_needle = app.casefold() if app else None
+        for node in self.walk(max_depth):
+            if node.depth == 0:
+                continue
+            if app_needle and app_needle not in (node.app or "").casefold():
+                continue
+            if node.path == path:
+                return node
+        return None
+
     def do_action(self, node, index=0):
         reply = self.call(node.bus, node.path, ACTION_IFACE, "DoAction",
                           GLib.Variant("(i)", (index,)))
@@ -259,7 +271,14 @@ def cmd_list(probe, args):
 
 
 def cmd_action(probe, args):
-    node = probe.find(args.name, args.app, args.max_depth)
+    if getattr(args, "path", None):
+        node = probe.find_path(args.path, args.app, args.max_depth)
+        if node is None:
+            sys.stderr.write("atspi-probe: no accessible at path %r (app=%r) within depth %d\n"
+                             % (args.path, args.app, args.max_depth))
+            return 4
+    else:
+        node = probe.find(args.name, args.app, args.max_depth)
     if node is None:
         sys.stderr.write("atspi-probe: no accessible named like %r (app=%r) within depth %d\n"
                          % (args.name, args.app, args.max_depth))
@@ -318,9 +337,11 @@ def main(argv):
     p_list.add_argument("--json", action="store_true", help="machine-readable output")
 
     p_act = sub.add_parser("action", parents=[common], help="act on the first node named like NAME")
-    p_act.add_argument("--name", required=True, help="case-insensitive substring on node Name")
+    p_act.add_argument("--name", default="", help="case-insensitive substring on node Name")
     p_act.add_argument("--app", default=None, help="restrict to one application name")
     p_act.add_argument("--apply", action="store_true", help="really send DoAction 0 (else dry-run)")
+    p_act.add_argument("--path", default=None,
+                       help="match this exact AT-SPI path instead of --name (unnamed icon buttons)")
     p_act.add_argument("--json", action="store_true", help="machine-readable output")
 
     args = parser.parse_args(argv)

@@ -68,7 +68,7 @@ extract_fn() { "$EXTRACT_FN" "$1" "$2"; }
 
 FNS=$TMP/fns.sh
 : >"$FNS"
-for f in windows_has fullscreen_state pkgs_has pkg_count residue_ok edge_geom visual_left_edge scale_factor; do
+for f in windows_has fullscreen_state pkgs_has pkg_count residue_ok edge_geom visual_left_edge visual_right_edge scale_factor swipe_probe_verdict swipe_config_plan; do
 	extract_fn "$f" "$MAIN" >>"$FNS"
 	printf '\n' >>"$FNS"
 done
@@ -83,7 +83,7 @@ if [ "$(type -t windows_has)" != function ] || [ "$(type -t residue_ok)" != func
 	echo "gesture-apk-flows-selftest: 判据函数抽取失败（$FNS）——生产脚本的函数定义形态变了？" >&2
 	exit 2
 fi
-ok A0-extract "(8 个判据函数)"
+ok A0-extract "(11 个判据/计划函数)"
 
 windows_has "$W_BASE" 'gaf-20261201-090000-4242'
 check A1a 0 "$?" '靶子命中'
@@ -154,6 +154,41 @@ check A6f 0 "$([ "$(visual_left_edge 180)" = R ] && echo 0 || echo 1)" 'transfor
 check A6g 0 "$([ "$(scale_factor 3.000000)" = 3 ] && echo 0 || echo 1)"
 scale_factor 'yes'
 check A6h 1 "$?"
+
+# --- A7：back-swipe-config 的判定与计划（T36c 配置层）---
+check A7a 0 "$([ "$(visual_right_edge 90)" = T ] && echo 0 || echo 1)" 'transform=90 ⇒ 视觉右缘 = 物理 T'
+check A7b 0 "$([ "$(visual_right_edge 0)" = R ] && echo 0 || echo 1)" 'normal ⇒ 物理 R'
+check A7c 0 "$([ "$(visual_right_edge 270)" = B ] && echo 0 || echo 1)" 'transform=270 ⇒ 设备那条边恰好是右缘'
+
+swipe_probe_verdict 1 0 1 0
+check A7d 0 "$?" '正控：L 触发一次、R 静默'
+swipe_probe_verdict 0 0 0 0
+check A7e 0 "$?" '阴性对照：两侧都静默'
+swipe_probe_verdict 0 1 0 1
+check A7f 0 "$?" '反向：只有 R 触发（270 阴性对照的强判别）'
+swipe_probe_verdict 1 0 0 0
+check A7g 1 "$?" '该触发却没触发 ⇒ 红'
+swipe_probe_verdict 1 0 1 2
+check A7h 1 "$?" '不该触发的一侧触发了 ⇒ 红'
+swipe_probe_verdict 0 0 1 0
+check A7i 1 "$?" '期望静默却触发 ⇒ 红'
+swipe_probe_verdict 0 1 0 0
+check A7j 1 "$?" '期望 R 触发却没有 ⇒ 红'
+swipe_probe_verdict '' 0 0 0
+check A7k 1 "$?" '空串（读不到 PROBE 行）不许当 PASS'
+swipe_probe_verdict 1 x 1 0
+check A7l 1 "$?" '非数字参数被拒'
+
+# 计划：设备 transform=90（视觉左缘=物理 B）为基准
+PLAN_0=$(swipe_config_plan 90 0)
+check A8a 0 "$([ "$(printf '%s\n' "$PLAN_0" | wc -l)" = 2 ] && echo 0 || echo 1)" 'tr=0：阴性对照 + 正控两 phase'
+check A8b 0 "$([ "$(printf '%s\n' "$PLAN_0" | sed -n '1p' | awk '{print $5, $6}')" = '0 0' ] && echo 0 || echo 1)" 'tr=0 阴性对照期望两侧静默（B 既非左缘也非右缘）'
+check A8c 0 "$([ "$(printf '%s\n' "$PLAN_0" | sed -n '2p' | awk '{print $1, $2, $3, $4}')" = '8 1520 408 1520' ] && echo 0 || echo 1)" 'tr=0 正控沿物理 L 向内'
+check A8d 0 "$([ "$(swipe_config_plan 90 90 | wc -l)" = 1 ] && echo 0 || echo 1)" 'test=device transform 时只留正控（边重合，不重复跑）'
+check A8e 0 "$([ "$(swipe_config_plan 90 270 | sed -n '1p' | awk '{print $5, $6}')" = '0 1' ] && echo 0 || echo 1)" 'tr=270 阴性对照期望 R 反向触发'
+check A8f 0 "$([ "$(swipe_config_plan 90 270 | sed -n '2p' | awk '{print $1, $2}')" = '952 8' ] && echo 0 || echo 1)" 'tr=270 正控沿物理 T 向内'
+swipe_config_plan 90 47
+check A8g 1 "$?" '非法 transform 被拒'
 
 # --------------------------------------------------------------------------- 桩
 mkdir -p "$TMP/bin" "$TMP/fixture"
@@ -300,6 +335,34 @@ ssh)
 	*"ps -eo comm"*) printf 'phoc\nphosh\nphosh-osk-stevi\n'; exit 0 ;;
 	*wlr-randr*) printf 'transform=%s scale=3.000000 enabled=yes\n' "${STUB_TRANSFORM:-90}"; exit 0 ;;
 	*"test -x "*) echo "${STUB_MPV_PRESENT:-yes}"; exit 0 ;;
+	*LISGD_READY*) echo "${STUB_LISGD_READY:-LISGD_READY}"; exit 0 ;;
+	# back-swipe-config 的设备侧探针脚本：按命令行里的 transform 回预置 PROBE 行。
+	# 形状与真机一致（PROBE tr=<t> phase=<n> node=… lisgd=ok cleanup=ok L=<n> R=<n> geom=…），
+	# 让宿主机侧的解析/判定走同一条路径（桩不许绕开被测代码）。
+	*elden-gaf-probe.sh*)
+		# transform = 脚本路径之后的第一个词（不能全行扫 0/90/180/270：`timeout -k 5 180` 会先命中）
+		tr=""
+		seen=0
+		for a in $body; do
+			case "$a" in */elden-gaf-probe.sh) seen=1; continue ;; esac
+			[ "$seen" = 1 ] && {
+				tr=$a
+				break
+			}
+		done
+		case "${STUB_PROBE_MODE:-good}" in
+		bad) printf 'PROBE tr=%s phase=1 node=/dev/input/event9 lisgd=ok cleanup=ok L=0 R=0 geom=1,1,2,2\n' "$tr"; exit 0 ;;
+		lisgd-dead) printf 'PROBE tr=%s phase=1 node=/dev/input/event9 lisgd=fail cleanup=ok L=0 R=0 geom=1,1,2,2\n' "$tr"; exit 0 ;;
+		dirty) printf 'PROBE tr=%s phase=1 node=/dev/input/event9 lisgd=ok cleanup=failed L=1 R=0 geom=1,1,2,2\n' "$tr"; exit 0 ;;
+		esac
+		case "$tr" in
+		90) printf 'PROBE tr=90 phase=1 node=/dev/input/event9 lisgd=ok cleanup=ok L=1 R=0 geom=952,3032,952,2632\n' ;;
+		0) printf 'PROBE tr=0 phase=1 node=/dev/input/event9 lisgd=ok cleanup=ok L=0 R=0 geom=952,3032,952,2632\nPROBE tr=0 phase=2 node=/dev/input/event9 lisgd=ok cleanup=ok L=1 R=0 geom=8,1520,408,1520\n' ;;
+		180) printf 'PROBE tr=180 phase=1 node=/dev/input/event9 lisgd=ok cleanup=ok L=0 R=0 geom=952,3032,952,2632\nPROBE tr=180 phase=2 node=/dev/input/event9 lisgd=ok cleanup=ok L=1 R=0 geom=1896,1520,1496,1520\n' ;;
+		270) printf 'PROBE tr=270 phase=1 node=/dev/input/event9 lisgd=ok cleanup=ok L=0 R=1 geom=952,3032,952,2632\nPROBE tr=270 phase=2 node=/dev/input/event9 lisgd=ok cleanup=ok L=1 R=0 geom=952,8,952,408\n' ;;
+		*) printf 'PROBE tr=%s phase=1 node=/dev/input/event9 lisgd=ok cleanup=ok L=0 R=0 geom=1,1,2,2\n' "$tr" ;;
+		esac
+		exit 0 ;;
 	*"wc -l <"*) echo "${STUB_BACK_LINES:-40}"; exit 0 ;;
 	*hold-swipe*) exit 0 ;;
 	*mkdir*) printf '4242\n'; exit 0 ;;
@@ -549,6 +612,43 @@ check B12-rc 0 "$RC"
 log_of B12
 contains B12-no-window-skip "$TMP/B12.log" '\[SKIP\] back-swipe-fullscreen'
 
+# B13 back-swipe-config：默认不开 ⇒ SKIP，且**一次都不往设备投**
+before=$(wc -l <"$STUB_LOG")
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID -- --go back-swipe-config
+check B13-rc 0 "$RC"
+log_of B13
+contains B13-gate-skip "$TMP/B13.log" '\[SKIP\] back-swipe-config'
+contains B13-gate-hint "$TMP/B13.log" 'GESTURE_APK_FLOWS_TEST_LISGD=1' 'SKIP 理由要给开关'
+# 「没开开关 ⇒ 不投」只看本项自己的两类调用（全局前置 wait-ssh/windows/lock-state 照旧会发）
+delta=$(tail -n +$((before + 1)) "$STUB_LOG")
+check B13-no-call 0 "$(printf '%s' "$delta" | grep -qE 'gaf-probe|LISGD_READY' && echo 1 || echo 0)" '没开开关一次探针/就绪探测都不许有'
+
+# B14 开了开关 + 设备侧回报与手势表一致 ⇒ PASS（4 个 transform / 7 phase）
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win GESTURE_APK_FLOWS_TEST_LISGD=1 -- --go back-swipe-config
+check B14-rc 0 "$RC"
+log_of B14
+contains B14-pass "$TMP/B14.log" '\[PASS\] back-swipe-config'
+contains B14-phases "$TMP/B14.log" '7 个 phase'
+grep -q 'elden-gaf-probe.sh' "$STUB_LOG" && ok B14-put-or-run "(探针脚本经 device-ctl 上机并调用)" || no B14-put-or-run "没看到探针脚本调用"
+
+# B15 设备侧回报「该触发的没触发」⇒ 必须 FAIL（判据有判别力）
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win GESTURE_APK_FLOWS_TEST_LISGD=1 STUB_PROBE_MODE=bad -- --go back-swipe-config
+check B15-rc 1 "$RC"
+log_of B15
+contains B15-fail "$TMP/B15.log" '\[FAIL\] back-swipe-config'
+
+# B16 测试 lisgd 没起来 ⇒ FAIL（不许因为「回调 0 次」就当成阴性对照通过）
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win GESTURE_APK_FLOWS_TEST_LISGD=1 STUB_PROBE_MODE=lisgd-dead -- --go back-swipe-config
+check B16-rc 1 "$RC"
+log_of B16
+contains B16-lisgd-dead "$TMP/B16.log" '\[FAIL\] back-swipe-config'
+
+# B17 收尾没干净（设备上留下测试 lisgd 进程组）⇒ 必须判红并点名（不许只看回调数就 PASS）
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win GESTURE_APK_FLOWS_TEST_LISGD=1 STUB_PROBE_MODE=dirty -- --go back-swipe-config
+check B17-rc 1 "$RC"
+log_of B17
+contains B17-cleanup-red "$TMP/B17.log" '进程组未收干净'
+
 # --------------------------------------------------------------------------- C) 变异测试 G-MUT
 # 把生产脚本里的判据逐条改坏（只改临时副本），同一份夹具必须变红；仍判绿 = 那条判据是摆设。
 export MUT_PROBE_WIN='windows_has "$W_BASE" gaf-20261201-090000-4242 || exit 1
@@ -574,6 +674,19 @@ export MUT_PROBE_RES='residue_ok com.elden.roundtrip "$P2" "system" 138 138 || e
 residue_ok com.elden.roundtrip "$P2" "system" 138 139 && exit 1
 residue_ok com.elden.roundtrip "package:com.elden.roundtrip" "system" 138 138 && exit 1
 residue_ok com.elden.roundtrip "$P2" "com.elden.roundtrip" 138 138 && exit 1'
+# T36c 配置层判定 + 计划：改坏 swipe_probe_verdict / swipe_config_plan 必须让下面任一条变红
+export MUT_PROBE_SWCFG='swipe_probe_verdict 1 0 1 0 || exit 1
+swipe_probe_verdict 0 0 0 0 || exit 1
+swipe_probe_verdict 0 1 0 1 || exit 1
+swipe_probe_verdict 1 0 0 0 && exit 1
+swipe_probe_verdict 1 0 1 2 && exit 1
+swipe_probe_verdict 0 0 1 0 && exit 1
+swipe_probe_verdict 0 1 0 0 && exit 1
+swipe_probe_verdict "" 0 0 0 && exit 1'
+export MUT_PROBE_SWCFGPLAN='[ "$(swipe_config_plan 90 0 | sed -n 1p | awk "{print \$5, \$6}")" = "0 0" ] || exit 1
+[ "$(swipe_config_plan 90 270 | sed -n 1p | awk "{print \$5, \$6}")" = "0 1" ] || exit 1
+[ "$(swipe_config_plan 90 0 | grep -c .)" = 2 ] || exit 1
+[ "$(swipe_config_plan 90 90 | grep -c .)" = 1 ] || exit 1'
 
 # 变异表在 scripts/gesture-apk-flows-mutants.json（id / why / from / to / probe）。
 # 表放 JSON、驱动逻辑放外部小文件，两个理由：
@@ -612,7 +725,7 @@ open(p, "w").write(s.replace(a, b))
 		continue
 	fi
 	: >"$tf"
-	for f in windows_has fullscreen_state pkgs_has pkg_count residue_ok; do
+	for f in windows_has fullscreen_state pkgs_has pkg_count residue_ok swipe_probe_verdict visual_left_edge visual_right_edge edge_geom swipe_config_plan; do
 		"$extract_fn" "$f" "$copy" >>"$tf"
 		printf '\n' >>"$tf"
 	done

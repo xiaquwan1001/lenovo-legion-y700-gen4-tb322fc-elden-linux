@@ -278,12 +278,17 @@ printf '%s\n' "$*" >>"${STUB_DIR:?}/probe-args.log"
 mode=list
 apply=0
 name=""
+node_path=""
 while [ $# -gt 0 ]; do
 	case "$1" in
 	--list) mode=list ;;
 	--name)
 		mode=action
 		name=${2:-}
+		;;
+	--path)
+		mode=action
+		node_path=${2:-}
 		;;
 	--apply) apply=1 ;;
 	esac
@@ -292,7 +297,9 @@ done
 if [ "$mode" = action ] && [ "$apply" = 1 ]; then
 	rc=${ACT_RC:-0}
 	[ -f "$STUB_DIR/action.rc" ] && rc=$(cat "$STUB_DIR/action.rc")
-	printf 'node: app=phosh-osk-stevia role=push button name=%s\nchosen: 点击 (index 0)\nwhitelist: allowed — stub\napplied: DoAction(0) -> true\n' "$name"
+	# 只让「按 path 的那次调用」失败（打整行布局菜单键）——用来测那一路的报错文案
+	[ -n "$node_path" ] && [ -f "$STUB_DIR/action-path.rc" ] && rc=$(cat "$STUB_DIR/action-path.rc")
+	printf 'node: app=phosh-osk-stevia role=push button name=%s path=%s\nchosen: 点击 (index 0)\nwhitelist: allowed — stub\napplied: DoAction(0) -> true\n' "$name" "$node_path"
 	[ "$rc" = 0 ] || printf 'atspi-probe: refused / not found — stub rc=%s\n' "$rc" >&2
 	exit "$rc"
 fi
@@ -341,25 +348,47 @@ dump_block() { # <mapped> <clicks> <base> <text> <commit_count> <committed> <com
 	printf -- '--\nMODE=entry\nPID=4242\nWINDOW_MAPPED=%s\nCLICKS=%s\nIM_PURPOSE=%s\nTEXT_BASE=%s\nTEXT=1@%s\nCOMMIT_COUNT=%s\nCOMMITTED=1@%s\nCOMPLETION_ACTIVE=%s\nFOCUSED=%s\n' \
 		"$1" "$2" "$8" "$3" "$4" "$5" "$6" "$7" "${9:-yes}"
 }
-# Stevia 的数字键节点 = name 为单个数字 + actions 含「点击」；再放一条**干扰项**
-# （别的 app 的 list item，名字也叫 "5" 但没有动作）⇒ 计数必须不受它影响。
-stevia_keypad_json() { # <digits> [额外精确名]
-	local digits=$1 extra=${2:-} out="[" first=1 i d
+# Stevia a11y 树夹具（T49）。**extents 是判据的一部分**：HdyDeck 里隐藏的 deck 子控件仍留在
+# a11y 树里，只是 extents 变成 INT_MIN 哨兵 ⇒ 「可见」必须靠 extents 判断，光看有没有动作会假绿。
+# state:
+#   keypad         数字面板在屏上（10 个数字键 extents 真实）+ 布局菜单键（无名、整行、可点，path …/18）
+#   keypad-nomenu  同上但**没有**布局菜单键（模拟 layout/0004 没进在机件）
+#   letters        字母 deck：数字键与菜单键都在树里，但 extents = INT_MIN（隐藏）
+#   menu           letters + 布局菜单项（含「小键盘」= patch 0003 的 menu_add_keypad）
+#   menu-no-keypad letters + 菜单项，但**没有** Keypad 项
+stevia_keypad_json() { # <state>
+	local state=$1 vx=0 vy=1 out="[" first=1 i d
+	case "$state" in
+	letters | menu | menu-no-keypad) vx=-2147483648 vy=-2147483648 ;;
+	keypad | keypad-nomenu) ;;
+	*)
+		echo "stevia_keypad_json: 未知 state '$state'" >&2
+		return 2
+		;;
+	esac
 	i=0
-	while [ "$i" -lt "${#digits}" ]; do
-		d=${digits:$i:1}
+	while [ "$i" -lt 10 ]; do
+		d=$i
 		[ "$first" = 1 ] || out+=","
 		first=0
-		out+="{\"depth\":6,\"app\":\"phosh-osk-stevia\",\"role\":\"push button\",\"name\":\"$d\",\"actions\":[\"点击\"],\"extents\":null}"
+		out+="{\"depth\":7,\"app\":\"phosh-osk-stevia\",\"role\":\"button\",\"name\":\"$d\",\"actions\":[\"点击\"],\"extents\":[$vx,$((vy + i * 48)),253,48],\"path\":\"/org/a11y/atspi/accessible/d$d\"}"
 		i=$((i + 1))
 	done
-	if [ -n "$extra" ]; then
-		[ "$first" = 1 ] || out+=","
-		out+="{\"depth\":7,\"app\":\"phosh-osk-stevia\",\"role\":\"push button\",\"name\":\"$extra\",\"actions\":[\"点击\"],\"extents\":null}"
-		first=0
+	if [ "$state" != keypad-nomenu ]; then
+		# patch 0004 的第 5 行整行按钮：AT-SPI 里**没有名字**（icon-only）⇒ 只能按 path 点
+		out+=",{\"depth\":7,\"app\":\"phosh-osk-stevia\",\"role\":\"button\",\"name\":\"\",\"actions\":[\"点击\"],\"extents\":[$vx,$((vy + 192)),1013,48],\"path\":\"/org/a11y/atspi/accessible/18\"}"
 	fi
-	[ "$first" = 1 ] || out+=","
-	out+="{\"depth\":3,\"app\":\"gnome-control-center\",\"role\":\"list item\",\"name\":\"5\",\"actions\":[],\"extents\":null}]"
+	case "$state" in
+	menu)
+		out+=",{\"depth\":5,\"app\":\"phosh-osk-stevia\",\"role\":\"radio button\",\"name\":\"小键盘\",\"actions\":[\"点击\"],\"extents\":[521,61,138,36],\"path\":\"/org/a11y/atspi/accessible/m1\"}"
+		out+=",{\"depth\":5,\"app\":\"phosh-osk-stevia\",\"role\":\"radio button\",\"name\":\"表情符号\",\"actions\":[\"点击\"],\"extents\":[521,25,138,36],\"path\":\"/org/a11y/atspi/accessible/m2\"}"
+		;;
+	menu-no-keypad)
+		out+=",{\"depth\":5,\"app\":\"phosh-osk-stevia\",\"role\":\"radio button\",\"name\":\"表情符号\",\"actions\":[\"点击\"],\"extents\":[521,25,138,36],\"path\":\"/org/a11y/atspi/accessible/m2\"}"
+		;;
+	esac
+	# 干扰项：别的 app 的 list item 名字也叫 "5" 却没有动作 ⇒ 计数必须不受它影响
+	out+=",{\"depth\":3,\"app\":\"gnome-control-center\",\"role\":\"list item\",\"name\":\"5\",\"actions\":[],\"extents\":[0,0,10,10]}]"
 	printf '%s\n' "$out"
 }
 
@@ -501,30 +530,51 @@ t55_mutation_stale_base() { # 变异：靶子是上一轮被删过的实例 ⇒ 
 
 t49_happy() {
 	reset_stub
-	printf '%s\n' '[]' >"$STUB/probe.json.1"                   # pre：屏上没有数字面板
-	stevia_keypad_json 0123456789 Keypad >"$STUB/probe.json.2" # mid：菜单开着
-	stevia_keypad_json 0123456789 >"$STUB/probe.json.3"        # post：回到数字面板
+	# 四次读树：起点(数字面板) → 点 ABC 后(字母 deck) → 布局菜单开着 → 点 Keypad 后(数字面板)
+	stevia_keypad_json keypad >"$STUB/probe.json.1"
+	stevia_keypad_json letters >"$STUB/probe.json.2"
+	stevia_keypad_json menu >"$STUB/probe.json.3"
+	stevia_keypad_json keypad >"$STUB/probe.json.4"
 	dump_block yes 0 1234567890 1234567890 0 "" no digits >"$STUB/dump.elden-osk-flow-t49"
 }
-t49_mutation_no_return() { # 变异：点了 Keypad 却没回到数字面板
+t49_mutation_no_return() { # 变异：点了 Keypad 却没回到数字面板（回程动作没换 deck）
 	reset_stub
-	printf '%s\n' '[]' >"$STUB/probe.json.1"
-	stevia_keypad_json 0123456789 Keypad >"$STUB/probe.json.2"
-	printf '%s\n' '[]' >"$STUB/probe.json.3"
+	stevia_keypad_json keypad >"$STUB/probe.json.1"
+	stevia_keypad_json letters >"$STUB/probe.json.2"
+	stevia_keypad_json menu >"$STUB/probe.json.3"
+	stevia_keypad_json letters >"$STUB/probe.json.4"
 	dump_block yes 0 1234567890 1234567890 0 "" no digits >"$STUB/dump.elden-osk-flow-t49"
 }
-t49_mutation_no_item() { # 变异：菜单里没有精确名 Keypad
+t49_mutation_no_item() { # 变异：菜单里没有 Keypad 项（patch 0003 没生效）
 	reset_stub
-	printf '%s\n' '[]' >"$STUB/probe.json.1"
-	stevia_keypad_json 0123456789 >"$STUB/probe.json.2"
-	stevia_keypad_json 0123456789 >"$STUB/probe.json.3"
+	stevia_keypad_json keypad >"$STUB/probe.json.1"
+	stevia_keypad_json letters >"$STUB/probe.json.2"
+	stevia_keypad_json menu-no-keypad >"$STUB/probe.json.3"
+	stevia_keypad_json keypad >"$STUB/probe.json.4"
 	dump_block yes 0 1234567890 1234567890 0 "" no digits >"$STUB/dump.elden-osk-flow-t49"
 }
-t49_mutation_dirty_baseline() { # 变异：进入前屏上已压着数字面板 ⇒ post==mid 会假绿
+t49_mutation_stuck_on_letters() { # 变异：点了 ABC 还留在数字面板（「真离开过」的证据缺失 ⇒ pre==post 会假绿）
 	reset_stub
-	stevia_keypad_json 0123456789 >"$STUB/probe.json.1"
-	stevia_keypad_json 0123456789 Keypad >"$STUB/probe.json.2"
-	stevia_keypad_json 0123456789 >"$STUB/probe.json.3"
+	stevia_keypad_json keypad >"$STUB/probe.json.1"
+	stevia_keypad_json keypad >"$STUB/probe.json.2"
+	stevia_keypad_json menu >"$STUB/probe.json.3"
+	stevia_keypad_json keypad >"$STUB/probe.json.4"
+	dump_block yes 0 1234567890 1234567890 0 "" no digits >"$STUB/dump.elden-osk-flow-t49"
+}
+t49_mutation_no_keypad_at_start() { # 变异：起点不是数字面板（purpose=digits 没唤出 keypad）
+	reset_stub
+	stevia_keypad_json letters >"$STUB/probe.json.1"
+	stevia_keypad_json letters >"$STUB/probe.json.2"
+	stevia_keypad_json menu >"$STUB/probe.json.3"
+	stevia_keypad_json keypad >"$STUB/probe.json.4"
+	dump_block yes 0 1234567890 1234567890 0 "" no digits >"$STUB/dump.elden-osk-flow-t49"
+}
+t49_mutation_no_menu_key() { # 变异：keypad 上没有 layout/0004 的整行布局菜单键 ⇒ 定位不出来就不许点
+	reset_stub
+	stevia_keypad_json keypad-nomenu >"$STUB/probe.json.1"
+	stevia_keypad_json keypad-nomenu >"$STUB/probe.json.2"
+	stevia_keypad_json menu >"$STUB/probe.json.3"
+	stevia_keypad_json keypad >"$STUB/probe.json.4"
 	dump_block yes 0 1234567890 1234567890 0 "" no digits >"$STUB/dump.elden-osk-flow-t49"
 }
 
@@ -580,10 +630,11 @@ loghas "T55 收尾只关自己的靶子（按 --app-id 模式串）" cmd.log "pk
 
 t49_happy
 run_main --go keypad
-expect "T49 happy ⇒ PASS" keypad PASS "回到数字面板"
+expect "T49 happy ⇒ PASS" keypad PASS "回数字面板"
 expect_rc "T49 happy rc=0" 0
-loghas "T49 真发 DoAction（--apply）打布局菜单键" probe-args.log "--name layout-menu-symbolic --app phosh-osk-stevia --apply"
-loghas "T49 真发 DoAction 打 Keypad 项" probe-args.log "--name Keypad --app phosh-osk-stevia --apply"
+loghas "T49 先点 ABC 切字母（真发 DoAction）" probe-args.log "--name ABC --app phosh-osk-stevia --apply"
+loghas "T49 按**精确 path** 点无名布局菜单键" probe-args.log "--path /org/a11y/atspi/accessible/18 --app phosh-osk-stevia --apply"
+loghas "T49 点菜单里的「小键盘」项（zh_CN 名）" probe-args.log "--name 小键盘 --app phosh-osk-stevia --apply"
 
 t58_happy
 run_main --go completion
@@ -608,9 +659,10 @@ if [ -s "$STUB/dump.elden-osk-flow-t55" ] && [ -s "$STUB/dump.elden-osk-flow-t49
 else
 	bad "剧本互相覆盖：一次 --go all 跑不齐四项"
 fi
-printf '%s\n' '[]' >"$STUB/probe.json.1"
-stevia_keypad_json 0123456789 Keypad >"$STUB/probe.json.2"
-stevia_keypad_json 0123456789 >"$STUB/probe.json.3"
+stevia_keypad_json keypad >"$STUB/probe.json.1"
+stevia_keypad_json letters >"$STUB/probe.json.2"
+stevia_keypad_json menu >"$STUB/probe.json.3"
+stevia_keypad_json keypad >"$STUB/probe.json.4"
 printf '1\n' >"$STUB/probe.n"
 run_main --go all
 expect "all：backspace PASS" backspace PASS -
@@ -654,11 +706,19 @@ expect_rc "变异 T49：无回程退码 1" 1
 
 t49_mutation_no_item
 run_main --go keypad
-expect "变异 T49：菜单里没有 Keypad ⇒ FAIL" keypad FAIL "菜单里没有精确名"
+expect "变异 T49：菜单里没有 Keypad ⇒ FAIL" keypad FAIL "菜单里没有整名匹配"
 
-t49_mutation_dirty_baseline
+t49_mutation_stuck_on_letters
 run_main --go keypad
-expect "变异 T49：进入前屏上已有面板 ⇒ 前置断言 FAIL" keypad FAIL "前置不成立"
+expect "变异 T49：点 ABC 没离开数字面板 ⇒ FAIL（缺「真离开过」的证据）" keypad FAIL "没离开数字面板"
+
+t49_mutation_no_keypad_at_start
+run_main --go keypad
+expect "变异 T49：起点不是数字面板 ⇒ FAIL（不猜）" keypad FAIL "起点不是数字面板"
+
+t49_mutation_no_menu_key
+run_main --go keypad
+expect "变异 T49：keypad 上没有整行布局菜单键 ⇒ FAIL 并指向 layout/0004" keypad FAIL "layout/0004"
 
 t49_happy
 printf '3\n' >"$STUB/action.rc"
@@ -666,9 +726,9 @@ run_main --go keypad
 expect "变异 T49：DoAction 被白名单拒（rc=3）⇒ FAIL 并点名白名单" keypad FAIL "白名单"
 
 t49_happy
-printf '4\n' >"$STUB/action.rc"
+printf '4\n' >"$STUB/action-path.rc"
 run_main --go keypad
-expect "变异 T49：无该节点（rc=4）⇒ FAIL 并指向 layout/0004" keypad FAIL "layout/0004"
+expect "变异 T49：布局菜单键点不动（rc=4）⇒ FAIL 并指向 layout/0004" keypad FAIL "layout/0004"
 
 # --- 变异：T58
 t58_mutation_click_miss

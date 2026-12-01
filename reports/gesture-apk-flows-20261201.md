@@ -169,3 +169,69 @@ $ echo $?
 - 待办（本轮不做，缺的是能力不是代码）：
   1. OSK/cell 内窗口的可见性探针（`#753` 同源），用于闭合 T36a 的「OSK 当时展开」与 T51 的 GUI 面；
   2. 上机串跑三项并把结果并到 `reports/device-regression-*.md` 的同一形状里。
+
+## 12. 新增 `back-swipe-config`（T36c 配置/映射层，2026-12-01 上机 PASS）
+
+口径出处 = `reports/t36-lisgd-automation-eval-20261201.md` §2 路线 B。**只证配置层**（`transform → 物理边/方向档 → 回调`），
+**不证**「phoc 把触摸投给谁、窗口真的关不关」——后者在部署实例层不可注入（deployed lisgd 按名字绑物理触摸屏）。
+
+### 12.1 机制
+
+设备侧探针 = `scripts/lisgd-swipe-config-probe.sh`（`device-ctl put` 到 `/tmp/elden-gaf-probe.sh` 后由 `sh` 跑，POSIX sh）：
+
+1. `uinput-touch hold-swipe` 建一个虚拟触摸屏并在 `attach_ms` 窗口里等；
+2. 从 `/proc/bus/input/devices` 现读 `elden-virtual-touch` 的 `eventN`（不写死节点）；
+3. 起**测试用 lisgd**（就是部署中那份 `lisgd-edge-swipe`）绑到该节点：
+   `ELDEN_TOUCH_NODE=<虚拟节点> ELDEN_TRANSFORM=<tr> ELDEN_BACK_CMD_L/R=<探针>`；
+4. 探针回调各写一行日志 ⇒ 回报 `PROBE tr=<t> phase=<n> lisgd=ok L=<n> R=<n> geom=…`（每 phase 计数归零）；
+5. 收尾只按自己的 pid 文件 `TERM` 测试 lisgd（绝不 `pkill -f`）。
+
+宿主侧判据（纯函数，离线可测）：`swipe_config_plan` 生成期望、`swipe_probe_verdict` 比对。
+
+| 期望形状 | 含义 |
+|---|---|
+| `1 0` | 正控：该 transform 下的**视觉左缘向内滑** ⇒ L 回调必须触发、R 必须不触发 |
+| `0 0` | 阴性对照：设备真机上那条边在这个 transform 下**既不是左缘也不是右缘** ⇒ 两侧都必须静默 |
+| `0 1` | 阴性对照的强形态：那条边恰好是**右缘**（transform=270 时物理 B）⇒ 反向回调必须触发 |
+
+### 12.2 上机结果（设备 transform=90，基准边 = 物理 B）
+
+```
+transform=0   phase1 geom=B(952,3032→952,2632) want=0/0 got=0/0   phase2 geom=L(8,1520→408,1520) want=1/0 got=1/0
+transform=90  phase1 geom=B                     want=1/0 got=1/0
+transform=180 phase1 geom=B                     want=0/0 got=0/0   phase2 geom=R(1896,1520→1496,1520) want=1/0 got=1/0
+transform=270 phase1 geom=B                     want=0/1 got=0/1   phase2 geom=T(952,8→952,408) want=1/0 got=1/0
+[PASS] back-swipe-config  7 个 phase 全过        （单次 ~50 s，out/gesture-apk-flows/20261201-131301/）
+```
+
+### 12.3 判别力（三层）
+
+1. **离线变异**（`--selftest` 135/135，其中 `G-MUT8/9/10`）：改坏 `swipe_probe_verdict` 的「该静默」或「该触发」分支、
+   或让 `swipe_config_plan` 的阴性对照恒期望触发 ⇒ 夹具必须变红。
+2. **上机阴性对照①**（几何改坏）：`GESTURE_APK_FLOWS_EDGE_X=500` 把起点移出边缘带 ⇒ 7 个 phase 里 **5 个变红**（正控全红）。
+3. **上机阴性对照②**（transform 换位）：同一段物理 B 边，在 0/180 下必须**零触发**、在 270 下必须**只触发右回调**——
+   即「换 transform 后原边不触发」，且反向边仍然有效（这条把「lisgd 根本没起来」这种假阴性也挡住：
+   同一次运行里的正控必须绿）。
+
+### 12.4 开关与副作用
+
+- 默认 **SKIP**：必须 `GESTURE_APK_FLOWS_TEST_LISGD=1`（本项会另起一只 lisgd 并投 **7 次真实触摸**，
+  合成器也会收到这些触摸——沿面板边向内滑，可能被前台应用看到；跑前先确认设备没人在用）。
+- 校准旋钮：`GESTURE_APK_FLOWS_LISGD_ATTACH_MS`(5000) / `_LISGD_STEPS`(20) / `_LISGD_TIMEOUT`(180) / `_EDGE_X`(8) / `_SWIPE_IN`(400)。
+- **不改** `back-swipe-osk` / `back-swipe-fullscreen` 的 SKIP 口径（它们是部署层，已判定不可注入）。
+
+### 12.5 本轮抓到的真缺陷：设备侧测试 lisgd 留孤儿（PITFALLS #804）
+
+- **现象**：链路打通后半小时现查 `ps -eo pid,args | grep '[l]isgd'` 看到 **4 个** lisgd —— 部署实例 1 组 + **3 个孤儿**
+  （`ppid=1`，绑着早已消失的 `event9`，回调是 `/tmp/elden-gaf-probe/probe-*.sh`）。
+  时间戳对得上最早的几次手工试验：那时外层 `scripts/device-ctl ssh` 用默认 `S_TIMEOUT=10`，命令被 10 s 超时杀掉，
+  设备侧探针的 `trap … EXIT` 没机会跑。
+- **修法**（三层，缺一层都还会漏）：
+  1. 每个 phase 的测试 lisgd 套 `setsid timeout -k 2 <PHASE_TTL> …`——`setsid` 让它自成进程组，`timeout` 给硬 TTL
+     （`attach_ms/1000 + 25` s 现算，不写死）；本脚本被 SIGKILL 时这一层仍会收掉 supervisor；
+  2. 收尾按**进程组**杀：`kill -TERM -- -<组长pid>` → 轮询 `kill -0 -- -<pid>` 3 s → 仍在就 `kill -KILL -- -<pid>` → 核实组消失；
+  3. 设备侧回报 `cleanup=ok|failed`，宿主侧把 `failed` 判 **FAIL** 并给清理命令（不是「回调数对了就算过」）。
+- **为什么不能只靠 `timeout`**：本机实测 GNU `timeout` **不会**把它收到的 TERM 转发给子进程
+  （`timeout -k 2 30 sleep 88` 被 TERM 后 `sleep 88` 仍在）⇒ 必须按组杀。
+- **验证（做过）**：`device-ctl ssh "timeout -k 1 -s KILL 4 sh /tmp/elden-gaf-probe.sh …"` ⇒ t+2 s 有残留、**t+45 s 只剩部署实例**。
+- 自检加 `B17`（桩回 `cleanup=failed` ⇒ 必须判红），`--selftest` **135 → 137**。

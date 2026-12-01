@@ -9,6 +9,8 @@
 #   scripts/atspi-probe.sh [--list] [--grep NAME] [--actions-only] [--app APP]
 #                          [--max-depth N] [--json]
 #   scripts/atspi-probe.sh --grep NAME --apply [--app APP]   # real DoAction 0 (whitelisted)
+#   scripts/atspi-probe.sh --path /org/a11y/atspi/accessible/N --apply [--app APP]
+#                           # 按**精确 AT-SPI path** 点（无名图标按钮唯一可行的定位方式）
 #
 # Modes:
 #   --list (default)        depth|app|role|name|actions|extents per node
@@ -40,6 +42,7 @@ MODE=list
 ACTIONS_ONLY=0
 APPLY=0
 GREP_NAME=""
+NODE_PATH=""
 APP=""
 MAX_DEPTH=8
 JSON=""
@@ -51,6 +54,7 @@ while [ $# -gt 0 ]; do
 		--actions-only) ACTIONS_ONLY=1 ;;
 		--grep) GREP_NAME=${2:?--grep needs a value}; shift ;;
 		--name) MODE=action; GREP_NAME=${2:?--name needs a value}; shift ;;
+		--path) MODE=action; NODE_PATH=${2:?--path needs a value}; shift ;;
 		--apply) MODE=action; APPLY=1 ;;
 		--app) APP=${2:?--app needs a value}; shift ;;
 		--max-depth) MAX_DEPTH=${2:?--max-depth needs a value}; shift ;;
@@ -62,8 +66,8 @@ while [ $# -gt 0 ]; do
 	shift
 done
 
-if [ "$MODE" = action ] && [ -z "$GREP_NAME" ]; then
-	echo "atspi-probe: --apply/--name needs a node name (--name NAME or --grep NAME)" >&2
+if [ "$MODE" = action ] && [ -z "$GREP_NAME" ] && [ -z "$NODE_PATH" ]; then
+	echo "atspi-probe: --apply needs a node (--name NAME / --path PATH)" >&2
 	exit 2
 fi
 
@@ -71,7 +75,7 @@ fi
 posix_quote() { local s=$1; s=${s//\'/\'\\\'\'}; printf "'%s'" "$s"; }
 DEV_ARGV=("$MODE")
 if [ "$MODE" = action ]; then
-	DEV_ARGV+=(--name "$GREP_NAME")
+	if [ -n "$NODE_PATH" ]; then DEV_ARGV+=(--path "$NODE_PATH"); else DEV_ARGV+=(--name "$GREP_NAME"); fi
 	[ "$APPLY" = 1 ] && DEV_ARGV+=(--apply)
 elif [ "$ACTIONS_ONLY" = 1 ]; then
 	DEV_ARGV+=(--actions-only)

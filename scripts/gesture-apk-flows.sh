@@ -4,7 +4,14 @@
 # 背景：这三件的余项一直写着「需真人手势 / 需目视」，本脚本各给它一条 machine check：
 #   T36a  back-swipe-osk         OSK 弹出时从屏幕左缘向内滑 ⇒ 最上层 toplevel 被 pop/关闭
 #   T36b  back-swipe-fullscreen  全屏视频内做同一条手势 ⇒ 窗口退出全屏或关闭
+#   T36c  back-swipe-config      **配置/映射层**：起一只测试用 lisgd 绑注入节点 ⇒ 断言「transform →
+#                                物理边/方向档 → 回调」与表一致，且换 transform 后原边**不**触发
 #   T51   apk-roundtrip          apk 真装真卸 roundtrip（GUI 目视 + 装完查包 + 卸完查无 + 残留 0）
+#
+# T36c 的定位（别搞混）：它证的是**配置层**（scripts 与 lisgd-edge-swipe 的手势表/方向映射/回调），
+# 不证「phoc 把触摸投给谁、窗口真的关不关」——后两者在**部署实例**层不可注入验证
+# （deployed lisgd 按名字绑物理触摸屏）⇒ 仍归人工。口径出处
+# reports/t36-lisgd-automation-eval-20261201.md §2 路线 B。
 # 详表 / 判别力 / 假绿风险 = reports/gesture-apk-flows-20261201.md
 #
 # 用法（宿主侧运行）：
@@ -14,6 +21,7 @@
 #   scripts/gesture-apk-flows.sh --dry-run all           # 默认：只打印将执行的调用（不连设备/不建日志/不取锁）
 #   scripts/gesture-apk-flows.sh --go back-swipe-osk
 #   scripts/gesture-apk-flows.sh --go back-swipe-fullscreen [--restore]
+#   GESTURE_APK_FLOWS_TEST_LISGD=1 scripts/gesture-apk-flows.sh --go back-swipe-config
 #   scripts/gesture-apk-flows.sh --go apk-roundtrip [--apk PATH] [--make-apk] [--keep-apk] [--force]
 #   scripts/gesture-apk-flows.sh --make-apk [PATH]       # 造一个最小可装 apk（默认 $DEFAULT_APK）
 #
@@ -27,6 +35,11 @@
 #   apk-roundtrip         装（apk_install.py install --execute）⇒ `adb shell pm list packages`
 #                         逐字命中 `package:<pkg>` + 包数 +1；卸 ⇒ 查无 + 包数 −1；
 #                         残留 0 = 三方列表查无 + `/data/data` 列表里无同名目录 + 包数回到装前。
+#   back-swipe-config     每个 transform（0/90/180/270）各跑「注入 + 测试用 lisgd」：
+#                         ① 正控 = 该 transform 下的视觉左缘向内滑 ⇒ L 回调必须触发、R 不触发；
+#                         ② 阴性对照 = **设备真机上那条边**在同一 transform 下必须不再触发 L
+#                            （270 时那条边恰好是右缘 ⇒ R 必须触发，判别力更强）。
+#                         两侧回调都由本脚本造的探针脚本写日志，按次数判定（不是「事件发出去了」）。
 #
 # 判别力（为什么不会恒 PASS；离线自检逐条覆盖，含变异测试 G-MUT）
 #   1) 靶子 id 由本脚本**此刻**生成（gaf-<ts>-<pid>），pre 断言要求它逐字出现在窗口列表里；
@@ -70,6 +83,9 @@
 #   GESTURE_APK_FLOWS_EDGE_X=8 _EDGE_Y=1520 _SWIPE_IN=400 _ATTACH_MS=6000 _SETTLE=2
 #   GESTURE_APK_FLOWS_BACK_LOG=/var/log/lisgd-edge-swipe.log
 #   GESTURE_APK_FLOWS_FRAME_MIN_BYTES=20000         「合成器出帧」字节门（同 device-regression 第 5 项）
+#   GESTURE_APK_FLOWS_TEST_LISGD=1                  back-swipe-config 的开关（默认 0 ⇒ SKIP）
+#   GESTURE_APK_FLOWS_LISGD_PROBE_SRC / _LISGD_PROBE_DEV   设备侧探针脚本（本仓 scripts/lisgd-swipe-config-probe.sh）
+#   GESTURE_APK_FLOWS_LISGD_ATTACH_MS=5000 _LISGD_STEPS=20 _LISGD_TIMEOUT=180 _LISGD_EDGE_BIN
 #   GESTURE_APK_FLOWS_MPV_BIN / _MPV_ARGS / _MPV_WAIT_WINDOWS / _MPV_MEDIA
 #   GESTURE_APK_FLOWS_FOOT_CMD / _LAUNCH_SETTLE / _SSH_WAIT / _PM_TIMEOUT / _APK_MAX_BYTES
 #   SSH_TARGET=root@192.168.7.1                     apk 工具的 --ssh 目标
@@ -79,7 +95,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 DC=${DEVICE_CTL:-$ROOT/scripts/device-ctl}
 APK_TOOL=${APK_INSTALL_TOOL:-$ROOT/tools/apk-install/apk_install.py}
 RUNROOT=${GESTURE_APK_FLOWS_OUT:-$ROOT/out/gesture-apk-flows}
-FLOWS="back-swipe-osk back-swipe-fullscreen apk-roundtrip"
+FLOWS="back-swipe-osk back-swipe-fullscreen back-swipe-config apk-roundtrip"
 
 # --- 判据常数（含义见报告 §判据）---
 GEOM=${GESTURE_APK_FLOWS_GEOM:-1904x3040}
@@ -96,6 +112,14 @@ TARGET_KIND=${GESTURE_APK_FLOWS_TARGET:-foot}
 MPV_BIN=${GESTURE_APK_FLOWS_MPV_BIN:-/usr/local/bin/uinput-mpv}
 MPV_ARGS=${GESTURE_APK_FLOWS_MPV_ARGS:-}
 MPV_WAIT_WINDOWS=${GESTURE_APK_FLOWS_MPV_WAIT_WINDOWS:-10}
+# --- back-swipe-config（配置/映射层；默认不动，显式开才跑）---
+TEST_LISGD=${GESTURE_APK_FLOWS_TEST_LISGD:-0}
+LISGD_PROBE_SRC=${GESTURE_APK_FLOWS_LISGD_PROBE_SRC:-$ROOT/scripts/lisgd-swipe-config-probe.sh}
+LISGD_PROBE_DEV=${GESTURE_APK_FLOWS_LISGD_PROBE_DEV:-/tmp/elden-gaf-probe.sh}
+LISGD_ATTACH_MS=${GESTURE_APK_FLOWS_LISGD_ATTACH_MS:-5000}
+LISGD_STEPS=${GESTURE_APK_FLOWS_LISGD_STEPS:-20}
+LISGD_TIMEOUT=${GESTURE_APK_FLOWS_LISGD_TIMEOUT:-180}
+LISGD_EDGE_BIN=${GESTURE_APK_FLOWS_LISGD_EDGE_BIN:-/usr/local/bin/lisgd-edge-swipe}
 FOOT_CMD=${GESTURE_APK_FLOWS_FOOT_CMD:-foot}
 SSH_WAIT=${GESTURE_APK_FLOWS_SSH_WAIT:-20}
 PM_TIMEOUT=${GESTURE_APK_FLOWS_PM_TIMEOUT:-60}
@@ -170,7 +194,7 @@ usage() { sed -n '2,/^set -uo pipefail/p' "$SELF" | grep '^#' | sed 's/^# \{0,1\
 flow_fn() { printf 'cmd_%s' "${1//-/_}"; }
 die_usage() {
 	echo "gesture-apk-flows: $*" >&2
-	echo "用法：scripts/gesture-apk-flows.sh [--dry-run|--go] <back-swipe-osk|back-swipe-fullscreen|apk-roundtrip|all> [--apk PATH] [--make-apk] [--keep-apk] [--force] [--restore] [--selftest|--dry-run|--list|--json]" >&2
+	echo "用法：scripts/gesture-apk-flows.sh [--dry-run|--go] <back-swipe-osk|back-swipe-fullscreen|back-swipe-config|apk-roundtrip|all> [--apk PATH] [--make-apk] [--keep-apk] [--force] [--restore] [--selftest|--dry-run|--list|--json]" >&2
 	exit 2
 }
 
@@ -203,7 +227,7 @@ while [ "$#" -gt 0 ]; do
 		GESTURE_APK_FLOWS_TARGET_ID=$1
 		shift ;;
 	-h | --help) usage; exit 0 ;;
-	back-swipe-osk | back-swipe-fullscreen | apk-roundtrip | all)
+	back-swipe-osk | back-swipe-fullscreen | back-swipe-config | apk-roundtrip | all)
 		[ -z "$FLOW" ] || die_usage "只接受一个流程名（已有 '$FLOW'，又来 '$a'）"
 		FLOW=$a ;;
 	-*) die_usage "未知选项 '$a'（--help）" ;;
@@ -417,11 +441,69 @@ visual_left_edge() {
 	270) echo L ;;
 	esac
 }
+# visual_right_edge <transform> → 视觉右缘对应的**物理边**（L/T/R/B）
+# 同表（lisgd-edge-swipe §1）：视觉右边方位角 90 ⇒ 物理边 = dir_edge((90+k)%360)。
+# 这条映射不进 T36 的手势表，但 back-swipe-config 的阴性对照要用它算「同一条物理边
+# 会不会落到**另一侧**回调」（270 时设备那条边恰好是右缘）。
+visual_right_edge() {
+	local tr=${1:-90} k
+	case "$tr" in
+	0) k=0 ;;
+	90) k=270 ;;
+	180) k=180 ;;
+	270) k=90 ;;
+	*) return 1 ;;
+	esac
+	case $(((90 + k) % 360)) in
+	0) echo T ;;
+	90) echo R ;;
+	180) echo B ;;
+	270) echo L ;;
+	esac
+}
 # scale_factor <scale 文本> → 整数倍（"3.000000" → 3）；解析不出 ⇒ rc=1
 scale_factor() {
 	local s=${1:-}
 	printf '%s' "$s" | grep -Eq '^[0-9]+(\.[0-9]+)?$' || return 1
 	printf '%s\n' "${s%%.*}"
+}
+
+# swipe_probe_verdict <wantL> <wantR> <gotL> <gotR> → 0 一致 / 1 不一致
+# want ∈ {0,1}：「该侧回调必须不被/必须被调用」；got = 回调实际被调用的次数。
+# 口径：want=0 要求 got **恰好 0**（多触发也是异常）；want=1 只要求 got ≥ 1
+# （同一条滑动的度数可能落进相邻档，lisgd 按先命中者执行；我们不把「1 次」写死成抖动源）。
+# 两个方向都漏掉 4 个参数的合法性检查就会把「读不到 PROBE 行」当 PASS ⇒ 空串一律 return 1。
+swipe_probe_verdict() {
+	local wl=${1:-} wr=${2:-} gl=${3:-} gr=${4:-} v
+	for v in "$wl" "$wr" "$gl" "$gr"; do
+		case "$v" in '' | *[!0-9]*) return 1 ;; esac
+	done
+	[ "$wl" -ge 1 ] && [ "$gl" -lt 1 ] && return 1
+	[ "$wl" -eq 0 ] && [ "$gl" -ne 0 ] && return 1
+	[ "$wr" -ge 1 ] && [ "$gr" -lt 1 ] && return 1
+	[ "$wr" -eq 0 ] && [ "$gr" -ne 0 ] && return 1
+	return 0
+}
+
+# swipe_config_plan <device_transform> <test_transform> → 每个 phase 一行 "x1 y1 x2 y2 wantL wantR"
+#   ① 正控（总是有）：test transform 下「视觉左缘向内滑」⇒ L 回调必须触发、R 不触发
+#   ② 阴性对照（仅当 test≠device 时的**同一条物理边**）：设备真机上那条边在这个 transform 下
+#      必须不再触发 L。它是右缘时（270）反向回调必须触发 ⇒ wantR=1，判别力更强。
+# 注：wantR=1 只由「边表」推出方向也一致，步长为「沿该边的向内法向」（edge_geom 就是这条）；
+#     2026-12-01 上机实测 tr=270 正是 L=0/R=1（见 reports/gesture-apk-flows-20261201.md §12）。
+swipe_config_plan() {
+	local dev_tr=$1 tst_tr=$2 base_edge tst_edge g wl wr
+	base_edge=$(visual_left_edge "$dev_tr") || return 1
+	tst_edge=$(visual_left_edge "$tst_tr") || return 1
+	if [ "$base_edge" != "$tst_edge" ]; then
+		wl=0
+		wr=0
+		[ "$(visual_right_edge "$tst_tr")" = "$base_edge" ] && wr=1
+		g=$(edge_geom "$dev_tr") || return 1
+		printf '%s %s %s\n' "$g" "$wl" "$wr"
+	fi
+	g=$(edge_geom "$tst_tr") || return 1
+	printf '%s 1 0\n' "$g"
 }
 
 # --------------------------------------------------------------------------- 设备侧小工具（现读）
@@ -700,6 +782,119 @@ cmd_back_swipe_fullscreen() {
 	return 0
 }
 
+# --------------------------------------------------------------------------- 流程：T36c back-swipe-config
+# 配置/映射层（reports/t36-lisgd-automation-eval-20261201.md §2 路线 B）。
+#
+# 为什么只能这样测：部署中的 lisgd-edge-swipe 按**名字**绑物理触摸屏节点（启动时解析一次），
+# 而 uinput-touch 每次都新建一个 evdev 节点 ⇒ 注入到不了它（2026-12-01 上机实测）。
+# 所以另起一只 lisgd 绑到本次注入的节点上；它用的仍是**部署中那份** lisgd-edge-swipe
+# （ELDEN_TOUCH_NODE / ELDEN_TRANSFORM / ELDEN_BACK_CMD_L|R 是它自带的接缝）⇒ 验的正是
+# 「transform → 物理边/方向档 → 回调」这一层。回调 = 本脚本造的探针脚本（写一行日志），
+# 判据是**回调被调用的次数**，不是「注入命令 rc=0」。
+#
+# 副作用（比其它项更重，跑前先确认设备没人在用）：每次注入都会在合成器上投一次**真实触摸**
+# （沿面板边向内滑，时长 ≈ attach + 0.5 s），可能被前台应用看到。
+# 默认不动：只有 GESTURE_APK_FLOWS_TEST_LISGD=1 才真跑，否则 SKIP。
+probe_ready() { # 设备侧就绪？→ 打印 ready / 缺什么
+	dsh "if [ -x $LISGD_EDGE_BIN ] && command -v lisgd >/dev/null 2>&1 && [ -x /usr/local/bin/uinput-touch ]; then echo LISGD_READY; else echo LISGD_MISSING; fi" | tail -1
+}
+# swipe_config_run <test_transform> <geom…> → 设备侧探针脚本的原始输出（PROBE 行）
+swipe_config_run() {
+	local tr=$1
+	shift
+	S_TIMEOUT=$((LISGD_TIMEOUT + 20)) dsh "timeout -k 5 $LISGD_TIMEOUT sh $LISGD_PROBE_DEV $tr $GEOM $LISGD_ATTACH_MS $LISGD_STEPS $*"
+}
+cmd_back_swipe_config() {
+	local tr_dev tr plan geoms out i nfails=0 nphases=0 ncleanup=0 g wl wr line gotL gotR lisgd cleanup det
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] %-18s 起测试用 lisgd（%s 绑注入节点）验配置层/映射层（默认不开，需 GESTURE_APK_FLOWS_TEST_LISGD=1）\n' back-swipe-config "$LISGD_EDGE_BIN"
+		printf '[dry-run] %-18s 每个 transform(0/90/180/270)：uinput-touch hold-swipe 建虚拟节点（attach %sms）→ %s put %s %s → sh %s <tr> %s %s %s <geom>\n' "" "$LISGD_ATTACH_MS" "$DC" "$LISGD_PROBE_SRC" "$LISGD_PROBE_DEV" "$LISGD_PROBE_DEV" "$GEOM" "$LISGD_ATTACH_MS" "$LISGD_STEPS"
+		printf '[dry-run] %-18s 判据：正控（该 transform 下的视觉左缘向内滑）L 回调≥1 且 R=0；阴性对照（设备那条边）L=0\n' ""
+		printf '[dry-run] %-18s 注：只证“手势表/方向映射/回调”；“窗口真的关不关”仍归人工（部署层不可注入）\n' ""
+		for tr in 0 90 180 270; do
+			plan=$(swipe_config_plan "90" "$tr") || continue
+			printf '[dry-run] %-18s   transform=%-3s 边=%s phases=%s（%s）\n' "" "$tr" "$(visual_left_edge "$tr")" "$(printf '%s\n' "$plan" | grep -c .)" "$(printf '%s\n' "$plan" | awk '{printf "%s->%s wantL=%s wantR=%s; ", $1","$2, $3","$4, $5, $6}')"
+		done
+		return 0
+	fi
+	if [ "$TEST_LISGD" != 1 ]; then
+		record back-swipe-config SKIP "未开：本项会另起一只 lisgd 并投 7 次真实触摸（副作用见脚本头注释）。要真跑：GESTURE_APK_FLOWS_TEST_LISGD=1 bash $SELF --go back-swipe-config"
+		return 0
+	fi
+	if [ ! -f "$LISGD_PROBE_SRC" ]; then
+		record back-swipe-config SKIP "缺设备侧探针脚本 $LISGD_PROBE_SRC"
+		return 0
+	fi
+	if [ "$(probe_ready)" != LISGD_READY ]; then
+		record back-swipe-config SKIP "设备侧就绪性不满足（需 lisgd + $LISGD_EDGE_BIN + uinput-touch）；缺则先部署 desktop shell"
+		return 0
+	fi
+	out=$(dctl put "$LISGD_PROBE_SRC" "$LISGD_PROBE_DEV" --mode 755) || {
+		record back-swipe-config SKIP "探针脚本上机失败：#$(printf '%s' "$out" | tr '\n' ' ' | cut -c1-160)"
+		return 0
+	}
+	diag "put: $out"
+	# 设备当前 transform = 基准边（其“视觉左缘”就是部署中 lisgd 该响应的那条边）
+	tr_dev=$(printf '%s' "$(read_display)" | sed -n 's/.*transform=\([0-9]*\).*/\1/p')
+	[ -n "$tr_dev" ] || tr_dev=90
+	diag "设备 transform=${tr_dev} 基准边=$(visual_left_edge "$tr_dev")（同 lisgd-edge-swipe 表）"
+	for tr in 0 90 180 270; do
+		plan=$(swipe_config_plan "$tr_dev" "$tr") || {
+			nfails=$((nfails + 1))
+			diag "transform=$tr 的计划生成失败"
+			continue
+		}
+		printf 'transform=%s plan:\n%s\n' "$tr" "$plan" >"$LOGDIR/swipe-config-plan-$tr.txt"
+		geoms=$(printf '%s\n' "$plan" | awk '{print $1":"$2":"$3":"$4}' | paste -sd' ' -)
+		out=$(swipe_config_run "$tr" $geoms) || diag "transform=$tr 探针脚本返回非 0（输出见下）"
+		printf '%s\n' "$out" >"$LOGDIR/swipe-config-$tr.log"
+		grep -E '^PROBE-TABLE ' "$LOGDIR/swipe-config-$tr.log" >>"$LOGDIR/swipe-config-tables.log" 2>/dev/null || true
+		i=0
+		while read -r x1 y1 x2 y2 wl wr; do
+			[ -n "${x1:-}" ] || continue
+			i=$((i + 1))
+			nphases=$((nphases + 1))
+			line=$(printf '%s\n' "$out" | awk -v p="$i" '$1 == "PROBE" && $3 == "phase=" p')
+			# 按 key 取值（不依赖字段顺序：设备侧契约 2026-12-01 加过 cleanup=，位置会再变）
+			gotL=$(printf '%s\n' "$line" | tr ' ' '\n' | sed -n 's/^L=//p' | head -1)
+			gotR=$(printf '%s\n' "$line" | tr ' ' '\n' | sed -n 's/^R=//p' | head -1)
+			lisgd=$(printf '%s\n' "$line" | tr ' ' '\n' | sed -n 's/^lisgd=//p' | head -1)
+			cleanup=$(printf '%s\n' "$line" | tr ' ' '\n' | sed -n 's/^cleanup=//p' | head -1)
+			if [ "$cleanup" != ok ]; then
+				# 收尾没干净 = 设备上留下测试 lisgd 进程组（会占着已消失的虚拟节点）⇒ 判红并点名
+				nfails=$((nfails + 1))
+				ncleanup=$((ncleanup + 1))
+				diag "transform=$tr phase=$i FAIL：测试 lisgd 进程组未收干净（cleanup=${cleanup:-<无 PROBE 行>}）⇒ 先 ps -eo pid,args | grep '[l]isgd-edge-swipe' 清理"
+				continue
+			fi
+			if [ "$lisgd" != ok ]; then
+				nfails=$((nfails + 1))
+				diag "transform=$tr phase=$i FAIL：测试 lisgd 未起来（lisgd=${lisgd:-<无 PROBE 行>}）；看 $LOGDIR/swipe-config-$tr.log"
+				continue
+			fi
+			if swipe_probe_verdict "$wl" "$wr" "$gotL" "$gotR"; then
+				diag "transform=$tr phase=$i ok geom=$x1,$y1,$x2,$y2 wantL=$wl wantR=$wr gotL=$gotL gotR=$gotR"
+			else
+				nfails=$((nfails + 1))
+				diag "transform=$tr phase=$i FAIL geom=$x1,$y1,$x2,$y2 wantL=$wl wantR=$wr gotL=${gotL:-?} gotR=${gotR:-?}"
+			fi
+		done <<EOF
+$plan
+EOF
+	done
+	if [ "$nfails" -gt 0 ]; then
+		if [ "$ncleanup" -gt 0 ]; then
+			record back-swipe-config FAIL "$nphases 个 phase 中 $nfails 个不合格，其中 $ncleanup 个是**测试 lisgd 进程组未收干净**（设备上留了孤儿，会占着已消失的虚拟节点）⇒ 先 ps -eo pid,args | grep '[l]isgd-edge-swipe' 清理；逐条看 $LOGDIR/swipe-config-<tr>.log"
+		else
+			record back-swipe-config FAIL "$nphases 个 phase 中 $nfails 个与手势表不一致（transform=$tr_dev 基准边=$(visual_left_edge "$tr_dev")）；逐条看 $LOGDIR/swipe-config-<tr>.log 与 swipe-config-plan-<tr>.txt"
+		fi
+		return 0
+	fi
+	det="配置/映射层与表一致：$nphases 个 phase 全过（0/90/180/270 的正控 + 换 transform 后设备那条边（$(visual_left_edge "$tr_dev")）不触发 L；270 时反向回调触发）"
+	record back-swipe-config PASS "$det"
+	return 0
+}
+
 # --------------------------------------------------------------------------- 流程：T51 apk-roundtrip
 # 包名不写死：现场用 apk 工具自己的 AXML 解析器读（`plan --json`）⇒ 与安装路径同一个真源。
 apk_pkg_of() { # apk_pkg_of <apk> → 唯一包名（rc≠0 = 读不出/多包）
@@ -826,6 +1021,7 @@ plan_line() {
 	case "$1" in
 	back-swipe-osk) echo "$DC windows/unlock/grab + uinput-touch hold-swipe $EDGE_X $EDGE_Y $((EDGE_X + SWIPE_IN)) $EDGE_Y $ATTACH_MS 20 # 判据：靶子 id 从窗口列表消失" ;;
 	back-swipe-fullscreen) echo "只读取证 mpv + $MPV_BIN --fullscreen 起靶子 + 同一条 hold-swipe # 判据：id 消失 或 全屏标志 是→否" ;;
+	back-swipe-config) echo "put $LISGD_PROBE_SRC $LISGD_PROBE_DEV + 每 transform uinput-touch hold-swipe($LISGD_ATTACH_MS ms) → 测试 lisgd（ELDEN_TOUCH_NODE=虚拟节点 ELDEN_TRANSFORM=<tr> ELDEN_BACK_CMD_L|R=探针） # 判据：正控 L 回调≥1/R=0、阴性对照 L=0" ;;
 	apk-roundtrip) echo "$APK_TOOL install/uninstall --ssh $SSH_TARGET --execute + adb shell pm list packages # 判据：逐字命中 + 包数 ±1 + 残留 0" ;;
 	esac
 }

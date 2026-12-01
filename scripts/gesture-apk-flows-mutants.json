@@ -61,5 +61,26 @@
   "from": "\t\t\t*) bad=1; break ;;",
   "to": "\t\t\t*) ;;",
   "probe": "FS2"
+ },
+ {
+  "id": "G-MUT8-probe-verdict-silent-off",
+  "why": "swipe_probe_verdict 不查「该静默的一侧」⇒ 两侧都触发也判绿（反向回调/重复档位全放行）",
+  "from": "\t[ \"$wr\" -eq 0 ] && [ \"$gr\" -ne 0 ] && return 1\n",
+  "to": "",
+  "probe": "SWCFG"
+ },
+ {
+  "id": "G-MUT9-probe-verdict-fire-off",
+  "why": "swipe_probe_verdict 不查「该触发」⇒ 回调一次都没被调用（lisgd 没绑上/表错位）也判绿",
+  "from": "\t[ \"$wl\" -ge 1 ] && [ \"$gl\" -lt 1 ] && return 1\n",
+  "to": "\t:\n",
+  "probe": "SWCFG"
+ },
+ {
+  "id": "G-MUT10-plan-always-expect-fire",
+  "why": "swipe_config_plan 的阴性对照恒期望 L 触发 ⇒ 换 transform 后原边照样触发也能过（正是本轮要拦的那个错）",
+  "from": "\t\tprintf '%s %s %s\\n' \"$g\" \"$wl\" \"$wr\"\n",
+  "to": "\t\tprintf '%s 1 0\\n' \"$g\"\n",
+  "probe": "SWCFGPLAN"
  }
 ]

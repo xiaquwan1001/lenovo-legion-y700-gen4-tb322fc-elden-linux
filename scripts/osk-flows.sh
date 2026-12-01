@@ -90,12 +90,19 @@ BACKSPACE_INITIAL=${BACKSPACE_INITIAL:-abcde}
 BACKSPACE_EXPECTED_AFTER=${BACKSPACE_EXPECTED_AFTER:-abcd}
 BACKSPACE_LITERAL=${BACKSPACE_LITERAL:-KEY_BACKSPACE}
 
-# T49 判据常数。KEYPAD_BASELINE_MAX=0 是有意的：进入前屏上就该没有数字面板，
-# 若基线非 0 说明上一轮的东西还压着 ⇒ post==mid 会假绿，pre 断言先把这条路堵掉。
-KEYPAD_MENU_KEY_NAME=${KEYPAD_MENU_KEY_NAME:-layout-menu-symbolic}
-KEYPAD_MENU_ITEM_NAME=${KEYPAD_MENU_ITEM_NAME:-Keypad}
+# T49 判据常数（2026-12-01 上机重定口径，见 reports/osk-t49-keypad-roundtrip-20261201.md）：
+#   * **起点就是数字面板**（靶子 purpose=digits ⇒ OSK 直接出 PosKeypad）：pre 断言 = 可见数字键 ≥ KEYPAD_PRE_MIN。
+#     旧口径「进入前数字键应 0 个」实测永不成立（pre 恒 10）⇒ 换成下面这条真回程。
+#   * **回程要有「真的离开过」的证据**：先点 ABC（切字母 deck），字母 deck 上可见数字键必须 = 0，
+#     再从布局菜单点「小键盘/Keypad」回数字面板，post 的可见数字键必须回到 pre 的值。
+#   * **可见** = extents 有真实坐标：deck 里隐藏的控件仍留在 a11y 树里（extents = INT_MIN 哨兵），
+#     只数「有动作」会把隐藏 deck 的键也算进来 ⇒ 必须连 extents 一起看（本项的头号假绿源）。
+#   * 布局菜单键是 **patch 0004 给 keypad 加的第 5 行整行按钮**，AT-SPI 里没有名字（icon-only）
+#     ⇒ 只能按「无名 + 可点 + 整行宽」定位，再用**精确 path** DoAction（atspi-probe --path）。
+KEYPAD_ABC_KEY=${KEYPAD_ABC_KEY:-ABC}
+KEYPAD_MENU_ITEM_RE=${KEYPAD_MENU_ITEM_RE:-^(小键盘|Keypad)$}
+KEYPAD_PRE_MIN=${KEYPAD_PRE_MIN:-10}
 KEYPAD_DIGIT_MIN=${KEYPAD_DIGIT_MIN:-1}
-KEYPAD_BASELINE_MAX=${KEYPAD_BASELINE_MAX:-0}
 
 # 真指针点击标定值（grim 帧 3040x1902 = 物理像素；换算 px=3·Y_logical、py=3·(1013−X_logical)，
 # 实测自 reports/stevia-127-trace-20261201.md §3.1）。不做静态坐标表（#769）。
@@ -330,6 +337,92 @@ action_fire() { # action_fire <名字> [app]
 	out=$("$PROBE" --name "$name" --app "$app" --apply 2>&1) || rc=$?
 	diag "$out"
 	return $rc
+}
+
+action_fire_path() { # action_fire_path <精确 AT-SPI path> [app] —— 无名图标按钮的唯一可点方式
+	local path=$1 app=${2:-phosh-osk-stevia} out rc=0
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] %s --path %s --app %s --apply\n' "$PROBE" "$path" "$app"
+		return 0
+	fi
+	out=$("$PROBE" --path "$path" --app "$app" --apply 2>&1) || rc=$?
+	diag "$out"
+	return $rc
+}
+
+# keypad_probe <mode> <json> [ERE] —— T49 的读数器（纯函数，离线可测）
+#   digits    可见(extents 有真坐标)且有点击动作、名字是单个数字的 OSK 节点数
+#   item      名字**整名**匹配 ERE 且有点击动作的 OSK 节点数（菜单项）
+#   item-name 同上但打印第一个匹配节点的名字（DoAction 要按名字点）
+#   menu-key  布局菜单键的 AT-SPI path（无名 + 可点 + 宽度 ≥1.5×数字键宽 = patch 0004 的整行按钮）
+# rc=1 = JSON 读不了 / 找不到（调用方必须当「判不了」，不许当 0）
+keypad_probe() {
+	python3 - "$@" <<'PYKEYPAD'
+import json
+import re
+import sys
+
+mode, path = sys.argv[1], sys.argv[2]
+try:
+    rows = json.load(open(path, encoding="utf-8"))
+except Exception as exc:
+    sys.stderr.write("keypad_probe: 读不到 probe JSON: %s\n" % exc)
+    sys.exit(1)
+INT_MIN = -2147483648
+
+
+def ext(n):
+    e = n.get("extents") or []
+    return e if len(e) == 4 else None
+
+
+def visible(n):
+    e = ext(n)
+    return bool(e) and e[0] != INT_MIN and e[2] > 1
+
+
+def clickable(n):
+    for a in n.get("actions") or []:
+        low = (a or "").lower()
+        if "点击" in low or "click" in low or "press" in low:
+            return True
+    return False
+
+
+osk = [n for n in rows if (n.get("app") or "").startswith("phosh-osk-stevia")]
+digits = [n for n in osk if clickable(n) and re.fullmatch(r"[0-9]", n.get("name") or "")]
+
+if mode == "digits":
+    print(sum(1 for n in digits if visible(n)))
+elif mode in ("item", "item-name"):
+    if len(sys.argv) < 4:
+        sys.stderr.write("keypad_probe: item 模式要一个 ERE\n")
+        sys.exit(1)
+    rx = re.compile(sys.argv[3])
+    hits = [n for n in osk if clickable(n) and rx.fullmatch(n.get("name") or "")]
+    if mode == "item":
+        print(len(hits))
+    elif hits:
+        print(hits[0].get("name"))
+    else:
+        sys.exit(1)
+elif mode == "menu-key":
+    cand = [n for n in osk if clickable(n) and not (n.get("name") or "").strip() and ext(n)]
+    if not cand:
+        sys.stderr.write("keypad_probe: 没有无名可点节点（布局菜单键不在？layout/0004 没进在机件？）\n")
+        sys.exit(1)
+    best = max(cand, key=lambda n: ext(n)[2])
+    wid = ext(best)[2]
+    dw = [ext(n)[2] for n in digits if ext(n)]
+    if dw and wid < 1.5 * max(dw):
+        sys.stderr.write("keypad_probe: 最宽的无名可点节点只有 %dpx（数字键 %dpx）⇒ 不像整行布局菜单键，不敢点\n"
+                         % (wid, max(dw)))
+        sys.exit(1)
+    print(best.get("path") or "")
+else:
+    sys.stderr.write("keypad_probe: 未知模式 %r\n" % mode)
+    sys.exit(1)
+PYKEYPAD
 }
 
 # 真指针点击的源件（内嵌）：本机 `ydotool click` 是**静默空操作**（rc=0 但不发 POINTER_BUTTON，
@@ -687,18 +780,21 @@ keypad_digit_count() { # <json-file> -> Stevia 里「名字是单个数字且有
 
 flow_keypad() {
 	local app=elden-osk-flow-t49
-	local pre=$LOGDIR/keypad-pre.json mid=$LOGDIR/keypad-menu.json post=$LOGDIR/keypad-post.json
-	local rc=0 npre nmid npost nitem
+	local pre=$LOGDIR/keypad-pre.json letters=$LOGDIR/keypad-letters.json
+	local menu=$LOGDIR/keypad-menu.json post=$LOGDIR/keypad-post.json
+	local rc=0 npre nletters nitem npost mpath item_name
 	if [ "$DRY" = 1 ]; then
 		printf '[dry-run] %-8s %s\n' preflight "STEVIA_A11Y=enabled 才判（注入触摸到不了 OSK layer ⇒ 只有 AT-SPI 一条路），否则 SKIP"
 		printf '[dry-run] %-8s %s\n' launch "$AS_USER $TARGET_DEV --entry --app-id $app --purpose digits --completion never   # purpose=digits ⇒ Stevia 出 PosKeypad"
-		printf '[dry-run] %-8s %s\n' 'gate(pre)' "$PROBE --list --json ⇒ 数 app=phosh-osk-stevia 且 name 为单个数字的节点；基线必须 ≤ $KEYPAD_BASELINE_MAX（否则 post==mid 会假绿）"
-		printf '[dry-run] %-8s %s\n' open-menu "DoAction(\"$KEYPAD_MENU_KEY_NAME\") = layout/0004 给 keypad 加的第 5 行布局菜单键（btn_layout_menu）"
-		printf '[dry-run] %-8s %s\n' assert-item "菜单里必须出现精确名 '$KEYPAD_MENU_ITEM_NAME'（layout/0003 的 menu_add_keypad）"
-		printf '[dry-run] %-8s %s\n' click-back "DoAction(\"$KEYPAD_MENU_ITEM_NAME\") = win.select-layout('keypad')"
-		printf '[dry-run] %-8s %s\n' verdict "数字键节点数 pre ≤ $KEYPAD_BASELINE_MAX → mid ≥ $KEYPAD_DIGIT_MIN（菜单开着、面板仍在）→ post ≥ $KEYPAD_DIGIT_MIN 且 post == mid ⇒ 回到数字面板"
-		printf '[dry-run] %-8s %s\n' negative-control "把 post 断言改成 post ≥ $KEYPAD_DIGIT_MIN（去掉 post==mid）⇒ 判据变红（--selftest 的 mutation 用例）"
-		printf '[dry-run] %-8s %s\n' boundary "真手指在数字面板上按布局菜单那一维仍需人（#769：Scale 3.0 下小键位注入必错键）"
+		printf '[dry-run] %-8s %s\n' 'gate(pre)' "$PROBE --list --json ⇒ 可见数字键（名字单数字 + 有点击动作 + extents 有真坐标）≥ $KEYPAD_PRE_MIN（起点就是数字面板）"
+		printf '[dry-run] %-8s %s\n' locate-menu "同一份树里定位布局菜单键：无名 + 可点 + 宽度 ≥1.5×数字键宽（layout/0004 的第 5 行整行按钮）⇒ 拿到它的 AT-SPI path"
+		printf '[dry-run] %-8s %s\n' click-abc "$PROBE --name $KEYPAD_ABC_KEY --apply   # 数字面板 → 字母 deck"
+		printf '[dry-run] %-8s %s\n' 'gate(letters)' '字母 deck 上**可见**数字键必须 = 0（隐藏 deck 的键仍在树里，但 extents 是 INT_MIN ⇒ 不算可见）＝「真的离开过数字面板」的证据'
+		printf '[dry-run] %-8s %s\n' open-menu "$PROBE --path <上一步的 path> --apply   # 打开布局菜单"
+		printf '[dry-run] %-8s %s\n' assert-item "菜单里必须出现整名匹配 '$KEYPAD_MENU_ITEM_RE' 的可点节点（layout/0003 的 menu_add_keypad；zh_CN 下叫「小键盘」）"
+		printf '[dry-run] %-8s %s\n' click-back "$PROBE --name <该项名字> --apply   # win.select-layout('keypad')"
+		printf '[dry-run] %-8s %s\n' verdict "pre ≥ $KEYPAD_PRE_MIN（数字面板）→ 字母 deck 可见数字键 = 0 → 菜单有 Keypad → post == pre（回到数字面板）"
+		printf '[dry-run] %-8s %s\n' boundary "真手指在小键位上按仍需人（#769：Scale 3.0 下坐标注入必错键）；本项用 AT-SPI DoAction，不碰坐标"
 		return 0
 	fi
 	if [ "$STEVIA_A11Y" != enabled ]; then
@@ -714,6 +810,7 @@ flow_keypad() {
 		return 0
 	fi
 	sleep "$SETTLE_LAUNCH"
+	# ① 起点 = 数字面板
 	remote_probe_json 12 >"$pre" || rc=$?
 	if [ "$rc" != 0 ]; then
 		kill_target "$app"
@@ -721,52 +818,67 @@ flow_keypad() {
 		return 0
 	fi
 	rc=0
-	if ! npre=$(keypad_digit_count "$pre"); then
+	if ! npre=$(keypad_probe digits "$pre") || ! mpath=$(keypad_probe menu-key "$pre"); then
 		kill_target "$app"
-		record keypad FAIL "数字键计数失败（probe JSON 形态变了？见 $pre）"
+		record keypad FAIL "起点读数失败（数字键计数/布局菜单键定位；见 $pre）：数字键=$(keypad_probe digits "$pre" 2>&1 | tail -1) 菜单键=$(keypad_probe menu-key "$pre" 2>&1 | tail -1)"
 		return 0
 	fi
-	if [ "${npre:-0}" -gt "$KEYPAD_BASELINE_MAX" ]; then
+	diag "pre 可见数字键=$npre 布局菜单键 path=$mpath"
+	if [ "${npre:-0}" -lt "$KEYPAD_PRE_MIN" ]; then
 		kill_target "$app"
-		record keypad FAIL "前置不成立：进入前就有 $npre 个数字键节点（应 ≤ $KEYPAD_BASELINE_MAX）⇒ 屏上已压着数字面板，post==mid 会假绿"
+		record keypad FAIL "起点不是数字面板：可见数字键 $npre < $KEYPAD_PRE_MIN（purpose=digits 没唤出 PosKeypad，或 OSK 没在屏上）⇒ 后面「回到数字面板」无从比较，不猜"
 		return 0
 	fi
-	rc=0
-	action_fire "$KEYPAD_MENU_KEY_NAME" || rc=$?
-	if [ "$rc" != 0 ]; then
+	# ② 数字面板 → 字母 deck（ABC）
+	if ! action_fire "$KEYPAD_ABC_KEY"; then
 		kill_target "$app"
-		record keypad FAIL "点不动 keypad 的布局菜单键：DoAction('$KEYPAD_MENU_KEY_NAME') rc=$rc（4=无该节点 ⇒ 在机件没含 layout/0004；3=白名单拒 ⇒ atspi-probe.py 的 ALLOWED_APP 现值只允 'phosh'，OSK 叫 phosh-osk-stevia ⇒ 先改闸（安全面，另开一条，别在判据里绕）；6=节点无动作）"
+		record keypad FAIL "点不动 '$KEYPAD_ABC_KEY'：DoAction rc=$?（数字面板上没有该键/白名单拒/无动作）"
 		return 0
 	fi
 	sleep "$SETTLE_ACTION"
 	rc=0
-	remote_probe_json 12 >"$mid" || rc=$?
+	remote_probe_json 12 >"$letters" || rc=$?
+	[ "$rc" = 0 ] || {
+		kill_target "$app"
+		record keypad SKIP "切字母后读不到 AT-SPI 树（rc=$rc）"
+		return 0
+	}
+	if ! nletters=$(keypad_probe digits "$letters"); then
+		kill_target "$app"
+		record keypad FAIL "切字母后数字键计数失败（见 $letters）"
+		return 0
+	fi
+	diag "字母 deck 可见数字键=$nletters（隐藏 deck 的键不算：extents 是 INT_MIN 哨兵）"
+	if [ "${nletters:-0}" -ne 0 ]; then
+		kill_target "$app"
+		record keypad FAIL "按 ABC 后仍有 $nletters 个可见数字键 ⇒ 根本没离开数字面板，post==pre 会假绿；不继续"
+		return 0
+	fi
+	# ③ 布局菜单（按 path 点整行键；它没有名字）
+	if ! action_fire_path "$mpath"; then
+		kill_target "$app"
+		record keypad FAIL "点不动布局菜单键（path=$mpath）：rc=$?（4=树变了/3=白名单 6=无动作）。在机件没含 layout/0004 时也会这样"
+		return 0
+	fi
+	sleep "$SETTLE_ACTION"
+	rc=0
+	remote_probe_json 12 >"$menu" || rc=$?
 	[ "$rc" = 0 ] || {
 		kill_target "$app"
 		record keypad SKIP "菜单打开后读不到 AT-SPI 树（rc=$rc）"
 		return 0
 	}
-	if ! nmid=$(keypad_digit_count "$mid") || ! nitem=$(probe_named_exact "$mid" "$KEYPAD_MENU_ITEM_NAME" '^phosh-osk-stevia$'); then
+	if ! nitem=$(keypad_probe item "$menu" "$KEYPAD_MENU_ITEM_RE") ||
+		! item_name=$(keypad_probe item-name "$menu" "$KEYPAD_MENU_ITEM_RE"); then
 		kill_target "$app"
-		record keypad FAIL "读菜单态计数失败（见 $mid）"
+		record keypad FAIL "菜单里没有整名匹配 '$KEYPAD_MENU_ITEM_RE' 的可点项（命中 ${nitem:-?}）⇒ layout/0003 的 menu_add_keypad 没生效，或 purpose 不属于 DIGITS；见 $menu"
 		return 0
 	fi
-	diag "keypad 计数：pre=$npre mid=$nmid keypad-item=$nitem"
-	if [ "${nitem:-0}" -lt 1 ]; then
+	diag "菜单项：名字='$item_name' 命中=$nitem"
+	# ④ 点它 ⇒ 回数字面板
+	if ! action_fire "$item_name"; then
 		kill_target "$app"
-		record keypad FAIL "菜单里没有精确名 '$KEYPAD_MENU_ITEM_NAME' 的项（命中 ${nitem:-0}）⇒ layout/0003 的 menu_add_keypad 没生效，或当前 purpose 不属于 NUMBER/DIGITS/PIN/PHONE"
-		return 0
-	fi
-	if [ "${nmid:-0}" -lt "$KEYPAD_DIGIT_MIN" ]; then
-		kill_target "$app"
-		record keypad FAIL "菜单打开后数字键节点数 $nmid < $KEYPAD_DIGIT_MIN ⇒ PosKeypad 从未被证明在屏上（pre=$npre）"
-		return 0
-	fi
-	rc=0
-	action_fire "$KEYPAD_MENU_ITEM_NAME" || rc=$?
-	if [ "$rc" != 0 ]; then
-		kill_target "$app"
-		record keypad FAIL "点不动 '$KEYPAD_MENU_ITEM_NAME'：DoAction rc=$rc（菜单里有它却点不动 = 动作索引/白名单问题）"
+		record keypad FAIL "点不动菜单项 '$item_name'：DoAction rc=$?（菜单里有它却点不动 = 动作索引/白名单问题）"
 		return 0
 	fi
 	sleep "$SETTLE_ACTION"
@@ -777,17 +889,17 @@ flow_keypad() {
 		record keypad SKIP "回程后读不到 AT-SPI 树（rc=$rc）"
 		return 0
 	}
-	if ! npost=$(keypad_digit_count "$post"); then
+	if ! npost=$(keypad_probe digits "$post"); then
 		kill_target "$app"
-		record keypad FAIL "读回程态计数失败（见 $post）"
+		record keypad FAIL "回程态计数失败（见 $post）"
 		return 0
 	fi
 	kill_target "$app"
-	if [ "${npost:-0}" -lt "$KEYPAD_DIGIT_MIN" ] || [ "${npost:-x}" != "${nmid:-y}" ]; then
-		record keypad FAIL "没回到数字面板：mid=$nmid → post=$npost（要求 ≥$KEYPAD_DIGIT_MIN 且与菜单态持平）。菜单项存在性已 PASS ⇒ 回程动作本身没换 deck（select_layout_change_state 的 'keypad' 分支）"
+	if [ "${npost:-0}" -lt "$KEYPAD_DIGIT_MIN" ] || [ "${npost:-x}" != "${npre:-y}" ]; then
+		record keypad FAIL "没回到数字面板：pre=$npre → post=$npost（要求 ≥$KEYPAD_DIGIT_MIN 且与起点持平）。菜单项存在性已 PASS ⇒ 回程动作本身没换 deck（select_layout_change_state 的 'keypad' 分支）"
 		return 0
 	fi
-	record keypad PASS "pre=$npre(≤$KEYPAD_BASELINE_MAX) → 菜单打开 mid=$nmid(≥$KEYPAD_DIGIT_MIN) 且含精确名 '$KEYPAD_MENU_ITEM_NAME'(${nitem} 个) → 点它 post=$npost == mid ⇒ 回到数字面板"
+	record keypad PASS "数字面板 pre=$npre(≥$KEYPAD_PRE_MIN) → 点 ABC 后可见数字键 0（真离开）→ 布局菜单含 '$item_name'($nitem 个) → 点它 post=$npost == pre ⇒ 一键回数字面板"
 	return 0
 }
 
@@ -970,7 +1082,7 @@ plan_line() { # name -> 一行「将执行 + 预期」
 	backspace)
 		echo "$AS_USER $TARGET_DEV --entry --text '$BACKSPACE_INITIAL' → $AS_USER wtype -k BackSpace ×2 → $TARGET_DEV --dump # 预期：每次 −1 字节、末态 '$BACKSPACE_EXPECTED_AFTER'、无 '$BACKSPACE_LITERAL'" ;;
 	keypad)
-		echo "$PROBE --name $KEYPAD_MENU_KEY_NAME --app phosh-osk-stevia --apply；再 --name $KEYPAD_MENU_ITEM_NAME --apply # 预期：数字键 pre≤$KEYPAD_BASELINE_MAX → mid≥$KEYPAD_DIGIT_MIN 且含 '$KEYPAD_MENU_ITEM_NAME' → post==mid" ;;
+		echo "$PROBE --name $KEYPAD_ABC_KEY --apply → --path <布局菜单键> --apply → --name '<菜单项>' --apply # 预期：可见数字键 pre≥$KEYPAD_PRE_MIN → 字母 deck 0 → 菜单含 /$KEYPAD_MENU_ITEM_RE/ → post==pre" ;;
 	completion)
 		echo "uiclick ABS=(${CLICK_ABS_X:-未标定},${CLICK_ABS_Y:-未标定}) + $TARGET_DEV --submit-* # 预期：CLICKS 增加 且 COMMITTED 非空" ;;
 	popup)
