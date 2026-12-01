@@ -90,6 +90,7 @@ def dump(app_id: str) -> int:
         "PID=%d" % int(st.get("pid", 0)),
         "WINDOW_MAPPED=%s" % ("yes" if st.get("mapped") else "no"),
         "CLICKS=%d" % int(st.get("clicks", 0)),
+        "WINDOW_CLICKS=%d" % int(st.get("window_clicks", 0)),
         "IM_PURPOSE=%s" % st.get("purpose", "normal"),
         "TEXT_BASE=%s" % st.get("text_base", ""),
         "TEXT=%d\t%s" % (len(text.encode()), text),
@@ -183,6 +184,14 @@ def run_gui(app_id: str, mode: str, text: str, purpose: str, completion: str, se
             label.set_xalign(0)
             box.append(label)
             self.entry = Gtk.Entry()
+            # 可识别底色（洋红）：宿主侧的「真指针落点标定」靠它按像素求输入框中心，
+            # 不用猜窗口位置（Wayland 不给客户端自己的屏幕坐标）。
+            try:
+                prov = Gtk.CssProvider()
+                prov.load_from_data(b"entry { background-image: none; background-color: #ff00ff; }")
+                self.entry.get_style_context().add_provider(prov, 800)
+            except Exception:  # noqa: BLE001
+                pass
             self.entry.set_text(text)
             self.entry.set_hexpand(True)
             self.entry.set_placeholder_text("type here")
@@ -195,6 +204,10 @@ def run_gui(app_id: str, mode: str, text: str, purpose: str, completion: str, se
             click = Gtk.GestureClick()
             click.connect("pressed", self.on_click)
             self.entry.add_controller(click)
+            # 窗口级计数器（诊断用）：区分「注入没到应用」与「到了但没点到 entry」
+            wclick = Gtk.GestureClick()
+            wclick.connect("pressed", self.on_window_click)
+            self.add_controller(wclick)
 
             self.entry.connect("changed", self.on_changed)
             self.connect("map", self.on_map)
@@ -202,11 +215,24 @@ def run_gui(app_id: str, mode: str, text: str, purpose: str, completion: str, se
             self.connect("notify::is-active", self.on_active)
             self.entry.connect("notify::has-focus", self.on_focus)
 
+        def entry_focused(self):
+            """entry 是否真的拿到输入焦点。
+            GTK 4.18 + phoc 实测：窗口 is-active=True、focus widget 已是 entry，但 `entry.has_focus()`
+            仍返回 False（`gtk_widget_has_focus` 走的是内部 window 口径）⇒ 以 `get_focus() is entry` 为准。"""
+            try:
+                return self.get_focus() is self.entry or self.entry.has_focus()
+            except Exception:  # noqa: BLE001
+                return False
+
         def place_cursor(self):
             """取消全选并把光标摆到尾部（GTK 在 entry 重获焦点时会全选，导致注入变成“替换全部”）"""
             txt = self.entry.get_text()
             self.entry.select_region(0, 0)
             self.entry.set_position(len(txt))
+
+        def on_window_click(self, gesture, n_press, x, y):
+            st["window_clicks"] = int(st.get("window_clicks", 0)) + 1
+            write_state(spath, st)
 
         def on_click(self, gesture, n_press, x, y):
             st["clicks"] += 1
@@ -235,7 +261,7 @@ def run_gui(app_id: str, mode: str, text: str, purpose: str, completion: str, se
 
         def on_focus(self, entry, _pspec):
             st["focused"] = bool(entry.has_focus())
-            st["completion_active"] = bool(entry.has_focus() and mode == "completion")
+            st["completion_active"] = bool(self.entry_focused() and mode == "completion")
             write_state(spath, st)
             if st["completion_active"] and not st.get("focused_once"):
                 st["focused_once"] = True
@@ -324,20 +350,20 @@ def run_gui(app_id: str, mode: str, text: str, purpose: str, completion: str, se
     def poll_focus():
         w = holder.get("win")
         if w is not None:
-            if w.is_active() and not w.entry.has_focus():
+            if w.is_active() and not w.entry_focused():
                 w.entry.grab_focus()
                 w.place_cursor()
-            cur = bool(w.entry.has_focus())
+            cur = bool(w.entry_focused())
             try:
                 st["focus_debug"] = "can=%s mapped=%s realized=%s focuswid=%s active=%s" % (
                     w.entry.get_can_focus(), w.entry.get_mapped(), w.entry.get_realized(),
                     (w.get_focus() is not None), w.is_active())
             except Exception as e:  # noqa: BLE001
                 st["focus_debug"] = "err %s" % e
-            if cur != st.get("focused"):
+            want_comp = bool(cur and mode == "completion")
+            if cur != st.get("focused") or want_comp != st.get("completion_active"):
                 st["focused"] = cur
-                if not cur:
-                    st["completion_active"] = False
+                st["completion_active"] = want_comp
                 write_state(spath, st)
         return True
 

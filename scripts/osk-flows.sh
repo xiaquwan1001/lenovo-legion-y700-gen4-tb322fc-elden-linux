@@ -332,20 +332,24 @@ action_fire() { # action_fire <名字> [app]
 }
 
 # 真指针点击的源件（内嵌）：本机 `ydotool click` 是**静默空操作**（rc=0 但不发 POINTER_BUTTON，
-# reports/gtk4-row-activation-automation-20261130.md §3.2），所以自建 uinput 绝对指针。
+# reports/gtk4-row-activation-automation-20261130.md §3.2），所以自建 uinput 指针。
+# ★2026-12-01 实测更正：**绝对指针（EV_ABS）在这台机器上落点不可控** —— libinput 实测
+# `ABS 506/1013` 被映射成 49.9 mm（x 量程实际约 10240、y 约 4032，与 absinfo 无关），
+# 四个候选组合全部点不到靶子。改用 `gtk4-row-probe.sh` 已验证 5/5 的**相对指针（EV_REL）**：
+# 先 `-8000,-8000` 撞左上角归零，再相对走 (x,y) 个逻辑像素，然后按下/抬起。
 write_uiclick_c() {
 	cat >"$1" <<'CEOF'
-/* uiclick — one absolute-pointer BTN_LEFT press/release through /dev/uinput.
+/* uiclick — one relative-pointer BTN_LEFT press/release through /dev/uinput.
  * Why not ydotool click: on this tablet it returns 0 while emitting no POINTER_BUTTON
  * event at all (reports/gtk4-row-activation-automation-20261130.md §3.2).
- * Shape mirrors the pointer that scripts/gtk4-row-probe.sh proved works 5/5 on this
- * device: EV_ABS + BTN_LEFT, ABS resolution 1 ⇒ one abs unit == one logical pixel, so
- * repeated abs values land deterministically. Press/release with no motion in between
- * also satisfies GTK4's 8 px drag threshold (gtkgestureclick.c).
- * usage: uiclick ABS_X ABS_Y [hold_ms] [logical_w logical_h]
+ * Why REL and not ABS: measured 2026-12-01 — ABS values are rescaled by the stack
+ * (506/1013 landed at 49.9 mm), so absolute landing spots are not reproducible.
+ * Rel shape mirrors scripts/gtk4-row-probe.sh (proven 5/5 on this device).
+ * usage: uiclick LOGICAL_X LOGICAL_Y [hold_ms]   (logical = grim px / scale)
  */
 #include <fcntl.h>
 #include <linux/input.h>
+#include <linux/uinput.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -358,19 +362,16 @@ write_uiclick_c() {
 
 int main(int argc, char **argv)
 {
-	int ax, ay, hold_ms, w, h, fd;
+	int tx, ty, hold_ms, fd, i;
 	struct uinput_setup us;
-	struct uinput_abs_setup as;
 
 	if (argc < 3) {
-		fprintf(stderr, "usage: %s ABS_X ABS_Y [hold_ms] [logical_w logical_h]\n", argv[0]);
+		fprintf(stderr, "usage: %s LOGICAL_X LOGICAL_Y [hold_ms]\n", argv[0]);
 		return 2;
 	}
-	ax = atoi(argv[1]);
-	ay = atoi(argv[2]);
+	tx = atoi(argv[1]);
+	ty = atoi(argv[2]);
 	hold_ms = (argc > 3) ? atoi(argv[3]) : 80;
-	w = (argc > 5) ? atoi(argv[4]) : 1013;
-	h = (argc > 5) ? atoi(argv[5]) : 634;
 
 	fd = open("/dev/uinput", O_WRONLY | O_NONBLOCK);
 	if (fd < 0) { perror("open /dev/uinput"); return 1; }
@@ -381,34 +382,44 @@ int main(int argc, char **argv)
 	us.id.product = 0x9999;
 	ioctl(fd, UI_SET_EVBIT, EV_SYN);
 	ioctl(fd, UI_SET_EVBIT, EV_KEY);
-	ioctl(fd, UI_SET_EVBIT, EV_ABS);
 	ioctl(fd, UI_SET_KEYBIT, BTN_LEFT);
-	ioctl(fd, UI_SET_ABSBIT, ABS_X);
-	ioctl(fd, UI_SET_ABSBIT, ABS_Y);
-	memset(&as, 0, sizeof as);
-	as.code = ABS_X;
-	as.absinfo.value = 0;
-	as.absinfo.minimum = 0;
-	as.absinfo.maximum = w;
-	as.absinfo.fuzz = 0;
-	as.absinfo.resolution = 1;
-	ioctl(fd, UI_ABS_SETUP, &as);
-	as.code = ABS_Y;
-	as.absinfo.maximum = h;
-	ioctl(fd, UI_ABS_SETUP, &as);
+	ioctl(fd, UI_SET_EVBIT, EV_REL);
+	ioctl(fd, UI_SET_RELBIT, REL_X);
+	ioctl(fd, UI_SET_RELBIT, REL_Y);
 	if (ioctl(fd, UI_DEV_SETUP, &us) < 0) { perror("UI_DEV_SETUP"); return 1; }
 	if (ioctl(fd, UI_DEV_CREATE) < 0) { perror("UI_DEV_CREATE"); return 1; }
-	usleep(400000);		/* 等 libinput/phoc 认到设备（同 tools/uinput-touch.c） */
-	EMIT(EV_ABS, ABS_X, ax);
-	EMIT(EV_ABS, ABS_Y, ay);
-	EMIT(EV_SYN, SYN_REPORT, 0);
-	usleep(60000);
+	usleep(500000);			/* 等 libinput/phoc 认到设备 */
+
+	/* 1) 归零：连续大负位移把指针推到左上角（多余量被钳住） */
+	for (i = 0; i < 4; i++) {
+		EMIT(EV_REL, REL_X, -2000);
+		EMIT(EV_REL, REL_Y, -2000);
+		EMIT(EV_SYN, SYN_REPORT, 0);
+		usleep(30000);
+	}
+	usleep(100000);
+	/* 2) 走到目标（分 20 步，避免单次大位移被加速/丢步） */
+	{
+		int steps = 20, sx = tx / steps, sy = ty / steps, rx = tx, ry = ty;
+		for (i = 0; i < steps; i++) {
+			int dx = (i == steps - 1) ? rx : sx;
+			int dy = (i == steps - 1) ? ry : sy;
+			EMIT(EV_REL, REL_X, dx);
+			EMIT(EV_REL, REL_Y, dy);
+			EMIT(EV_SYN, SYN_REPORT, 0);
+			rx -= dx;
+			ry -= dy;
+			usleep(12000);
+		}
+	}
+	usleep(120000);
+	/* 3) 按下/抬起（不夹带位移，避免触发 GTK 的 8 px 拖动阈值） */
 	EMIT(EV_KEY, BTN_LEFT, 1);
 	EMIT(EV_SYN, SYN_REPORT, 0);
 	usleep(hold_ms * 1000);
 	EMIT(EV_KEY, BTN_LEFT, 0);
 	EMIT(EV_SYN, SYN_REPORT, 0);
-	usleep(120000);
+	usleep(150000);
 	ioctl(fd, UI_DEV_DESTROY);
 	close(fd);
 	return 0;
@@ -416,7 +427,7 @@ int main(int argc, char **argv)
 CEOF
 }
 
-# click_pointer <ABS_X> <ABS_Y> —— 源件用 put 上机（**不用** ssh 'cat > f'，#800），再现编现点
+# click_pointer <LOGICAL_X> <LOGICAL_Y> —— 源件用 put 上机（**不用** ssh 'cat > f'，#800），再现编现点
 click_pointer() {
 	local ax=$1 ay=$2 cdev=/tmp/osk-flows-uiclick.c bdev=/tmp/osk-flows-uiclick out rc=0
 	if [ -n "${OSK_FLOWS_CLICK_PRE_CMD:-}" ]; then
@@ -427,7 +438,7 @@ click_pointer() {
 		return 1
 	}
 	diag "put uiclick.c: $out"
-	out=$(dsh "cc -O2 -o $bdev $cdev && $bdev $ax $ay $CLICK_HOLD_MS 1013 634; echo uiclick_rc=\$?")
+	out=$(dsh "cc -O2 -o $bdev $cdev && $bdev $ax $ay $CLICK_HOLD_MS; echo uiclick_rc=\$?")
 	rc=$?
 	diag "click: $out（dsh rc=$rc）"
 	printf '%s\n' "$out" | grep -q 'uiclick_rc=0'
@@ -449,6 +460,59 @@ target_installed() { # 0 = 在位且非空壳
 		return 1
 	fi
 	return 0
+}
+
+calib_entry_center() { # 起靶子 → 截图 → 找洋红输入框包围盒 → 打印 ENTRY_CENTER/ENTRY_ABS_*
+	local app=elden-osk-flow-calib png=$LOGDIR/calib.png out rc=0
+	if ! maybe_install_target; then
+		echo "（没拿到 ENTRY_CENTER：靶子件不在位）"
+		return 1
+	fi
+	if ! launch_target "$app" entry "abcde" normal never; then
+		echo "（没拿到 ENTRY_CENTER：靶子起不来，见 /tmp/$app.log）"
+		return 1
+	fi
+	sleep "$SETTLE_LAUNCH"
+	# 顺序很重要：**先截再关**（靶子关了洋红就没了）
+	rm -f "$png"
+	dctl grab "$png" >/dev/null 2>&1 || {
+		echo "（没拿到 ENTRY_CENTER：grim 取帧失败；屏可能熄了，先 scripts/wake-screen.sh）"
+		kill_target "$app" >/dev/null 2>&1 || true
+		return 1
+	}
+	kill_target "$app" >/dev/null 2>&1 || true
+	if [ ! -f "$png" ]; then
+		echo "（没拿到 ENTRY_CENTER：没有 $png）"
+		return 1
+	fi
+	python3 - "$png" <<'PYEOF'
+import sys
+from PIL import Image
+im = Image.open(sys.argv[1]).convert("RGB")
+w, h = im.size
+px = im.load()
+xs = []
+ys = []
+step = 4
+for y in range(0, h, step):
+    for x in range(0, w, step):
+        r, g, b = px[x, y]
+        if r > 200 and g < 80 and b > 200:
+            xs.append(x)
+            ys.append(y)
+if not xs:
+    print("（没拿到 ENTRY_CENTER：帧里找不到洋红输入框）")
+    sys.exit(1)
+cx = (min(xs) + max(xs)) // 2
+cy = (min(ys) + max(ys)) // 2
+print("ENTRY_CENTER=%d %d  (bbox x %d..%d, y %d..%d, frame %dx%d)"
+      % (cx, cy, min(xs), max(xs), min(ys), max(ys), w, h))
+# uinput ABS：本机 grim 帧 3040x1902，物理 scale=3 ⇒ ABS 量程 1013x634
+print("ENTRY_ABS_X=%d" % (cx // 3))
+print("ENTRY_ABS_Y=%d" % (cy // 3))
+PYEOF
+	rc=$?
+	return $rc
 }
 
 target_install_hint() {
@@ -764,9 +828,13 @@ flow_completion() {
 	mapped=$(target_field "$dump" WINDOW_MAPPED)
 	comp=$(target_field "$dump" COMPLETION_ACTIVE)
 	diag "前置读数：WINDOW_MAPPED=$mapped COMPLETION_ACTIVE=$comp CLICKS=$clicks0 TEXT='$text0'"
-	if [ "$mapped" != yes ] || [ "$comp" != yes ]; then
+	# 只看窗口上屏；**不再**用 COMPLETION_ACTIVE 当前置：2026-12-01 实测 GTK4.18+phoc 下
+	# `entry.has_focus()`/`window.get_focus()` 与真实输入焦点不一致（entry 明显能收字符却报 no），
+	# 拿它当门会把能判的项判成 SKIP。点击是否真到达由 CLICKS 增量自己判定（这就是本项的判据）。
+	diag "completion 前置：WINDOW_MAPPED=$mapped COMPLETION_ACTIVE=$comp（后者仅诊断，不作门）"
+	if [ "$mapped" != yes ]; then
 		kill_target "$app"
-		record completion SKIP "前置不足（WINDOW_MAPPED=$mapped COMPLETION_ACTIVE=$comp）⇒ completion 模式没激活，点了也无从判断"
+		record completion SKIP "前置不足（WINDOW_MAPPED=$mapped）⇒ 窗口没上屏，点了也无从判断"
 		return 0
 	fi
 	write_uiclick_c "$LOGDIR/uiclick.c"
@@ -960,13 +1028,9 @@ write_uiclick_c "$LOGDIR/uiclick.c" || {
 }
 if [ "$PRINT_CLICK_CALIB" = 1 ]; then
 	print_click_calib | tee "$LOGDIR/click-calib.txt"
-	# 靶子件在设备上时，顺手把标定值现算出来（读靶子自己报的 ENTRY_CENTER）
-	if [ "$FLOW" = completion ] && [ "$GO" = 1 ]; then
-		dsh "timeout 20 $AS_USER $TARGET_DEV --print-entry-center --app-id elden-osk-flow-t58" \
-			>>"$LOGDIR/click-calib.txt" 2>&1 || true
-		grep -E 'ENTRY_(CENTER|ABS)' "$LOGDIR/click-calib.txt" 2>/dev/null || \
-			echo "（没拿到 ENTRY_CENTER：靶子件不在位或不起；先装靶子）" >&2
-	fi
+	# （现算标定挪到前置之后：算标定要截帧，锁屏/熄屏时必须先 wake+unlock，见下面的 preflight）
+
+
 fi
 
 out=$(dctl wait-ssh "${SSH_WAIT:-20}") || {
@@ -1001,6 +1065,11 @@ fi
 # 顺手留现场（只读）：锁屏探测原始读数（**不可作为判据**，见上）
 dctl lock-state >>"$LOG" 2>&1 || true
 [ "$USE_BRIDGE" = 1 ] && diag "submit=bridge（$VOSK_BRIDGE_UNIT，fixture=$OSK_FLOWS_VOICE_FIXTURE）"
+
+# 现算真指针落点标定（必须在 wake+unlock+退 overview 之后；2026-12-01 实测：放在前置之前截到的是锁屏帧）
+if [ "$PRINT_CLICK_CALIB" = 1 ] && [ "$FLOW" = completion ] && [ "$GO" = 1 ]; then
+	calib_entry_center | tee -a "$LOGDIR/click-calib.txt"
+fi
 
 rc=0
 run_all "${SEL[@]}" || rc=$?
