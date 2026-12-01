@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1001
+- 报告总数：1002
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -86,6 +86,7 @@
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
 | `m2` | 3 | `m2-a2-vendor-qbg-20261028.md` |
 | `m8ab` | 3 | `m8ab-readback-bootb-20261031.md` |
+| `patch` | 3 | `patch-claim-check-20261201.md` |
 | `pitfalls` | 3 | `pitfalls-condense-20261122.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
 | `repo` | 3 | `repo-slim-exec-20261129.md` |
@@ -123,7 +124,6 @@
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
-| `patch` | 2 | `patch-claim-check-20261201.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
@@ -1252,6 +1252,12 @@
 - `m8ab-restart-20261030.md` — M8 A/B 续测（2026-10-30）：基线臂三发正常，坏发未复现
 - `m8ab-build-20261029.md` — M8 v2 真机 A/B 两镜像臂构建报告（lane G，2026-10-29）
 
+## `patch`（3）
+
+- `patch-claim-check-20261201.md` — patch-claim-check：修前向门禁（2026-12-01）
+- `patch-claim-consumers-20261201.md` — claim 门禁扩展：`--consumer-property`（in-tree 消费者）— 2026-12-01
+- `patch-delivery-audit-20261107.md` — 上游补丁资产「投递状态」逐目录对账 — 2026-11-07
+
 ## `pitfalls`（3）
 
 - `pitfalls-condense-20261122.md` — PITFALLS 踩坑库精简（降噪，不删知识）— 2026-11-22
@@ -1446,11 +1452,6 @@
 
 - `modular-driver-audit-20261026.md` — modular-driver-audit — 7.3 日常线（build/vk151）驱动模块化第二层审计
 - `modular-mobian-transition-20261026.md` — 驱动模块化 × Alpine→Mobian 迁移：交界面核对与落点改判（2026-10-26 续）
-
-## `patch`（2）
-
-- `patch-claim-check-20261201.md` — patch-claim-check：修前向门禁（2026-12-01）
-- `patch-delivery-audit-20261107.md` — 上游补丁资产「投递状态」逐目录对账 — 2026-11-07
 
 ## `pstore`（2）
 

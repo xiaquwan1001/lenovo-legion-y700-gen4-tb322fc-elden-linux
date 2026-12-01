@@ -7,8 +7,10 @@
 > **恢复条件（三条同时满足）**：
 > - ✅ ① `scripts/patch-claim-check.sh` 落地（--patch/--grep/--self-test，实测对 0002 rc=1、对 0003 rc=0）；对 board-dts-conformance-20261201 系列全量实跑 rc=1（0002/0005 判红），单 0003 rc=0 —— 脚本本身就绪，该系列按判据仍**不得发**。
 > - ✅ ② 校验已接进发送预检：`scripts/send-preflight.sh`（apply/claim/checkpatch 三门 + 可选 rcpt 门，receipt 落 `reports/artifacts/send-preflight/`，三态 rc 0/1/2）+ `patches/upstream/SEND-TEMPLATE.sh`（强制引用 receipt：缺件/超 24 h/含 FAIL ⇒ exit 1 拒发；新建投递目录 copy 该模板）。
-> - ☐ ③ 人工过一遍「上游有没有 in-tree 消费者」这一问（#813 三问门；`--consumers` 扩展 lane，待人工）。
-> **①② 已就绪，待 ③。暂停令不撤销：③ 未过前仍不发任何内核补丁（回信/issue 评论不受限）。**
+> - 🟡 ③ 机判已就位：`patch-claim-check.sh --consumer-property <prop> --consumer-compatible <compat>`（scoped=0 ⇒ FAIL；`--allow-no-consumer=<理由>` 降 warn 留痕；`--self-test` 9/9）。**缺口 = `&label {}` 跨文件 override 未解析** ⇒ 通用属性（`*-supply`/`widgets`）scoped=0 时必须人工复核（`reports/patch-claim-consumers-20261201.md` §3）。0001 `vdda-supply` + `qcom,pcie-sm8550` 实测 **rc=1**，机器复现了 Konrad 的判决。
+> - ✅ ④（用户 2026-12-03 新增）发送前必须走 `scripts/send-approval.sh --request` 并拿到 `--approve`（内容指纹一致），否则 SEND 模板拒发；批准/校准落 `versions/send-approvals.tsv` / `versions/send-calibration.tsv`。
+> - ➕ 风格门：`send-preflight` 已有 **G5 msg-style**（RED 判红、WARN 只记、`--allow-verbose=<理由>` 留痕降级），判据 = `.pi/skills/upstream-kernel-style/SKILL.md`。
+> **现态：①②④ + 风格门就绪；③ 机判就位但有 override 解析缺口 ⇒ 暂停令不撤销：③ 未过前仍不发任何内核补丁（回信/issue 评论不受限）。**
 
 > **★投递批次沿革（2026-10-31 / 11-02 / 11-04 三批）已下沉**：原文逐字在 `TASKS/sessions/2026-11-05-§7投递批次沿革-20261031至20261104.md`；逐封实发件在 `patches/upstream/*/sent/`，投递报告在 `reports/mail-send-*`。
 > **★当前一页 = `reports/upstream-status-20261125.md`（2026-11-25，取代 `-20261113`/`-20261105`/`-20261029`）**：1 件已进树 / 7 件在飞 / 2 件作废 / 1 件备料待放行；逐系列状态 + **我方欠什么** + 工具事实。同口径重复性核查 = `reports/dup-check-20261125.md`。

@@ -147,8 +147,14 @@ check_ref() { # $1=tree $2=local-tree $3=path:line[-end]
   fi
 }
 
-dts_grep() { # $1=tree $2=prop → 输出 arch/*/boot/dts/**/*.dts* 中的命中（file:line）
-  find "$1"/arch/*/boot/dts -name '*.dts' -o -name '*.dtsi' -o -name '*.dts.S' 2>/dev/null \
+DTS_SUBDIRS="${DTS_SUBDIRS:-arch/arm64/boot/dts/qcom}"   # 默认只扫 qcom 板级 DT（全树扫描 = 2000+ 文件 × awk，实测 >300 s，见 reports/patch-claim-consumers-20261201.md）
+dts_dirs() { # $1=tree → 空格分隔的待扫目录
+  local d out=""
+  for d in $DTS_SUBDIRS; do [ -d "$1/$d" ] && out="$out $1/$d"; done
+  echo "$out"
+}
+dts_grep() { # $1=tree $2=prop → 输出待扫目录下 dts/dtsi 中的命中（file:line）
+  find $(dts_dirs "$1") -name '*.dts' -o -name '*.dtsi' -o -name '*.dts.S' 2>/dev/null \
     | xargs -r grep -H -n -F -e "$2" 2>/dev/null | sed "s#^$1/##"
 }
 
@@ -176,7 +182,7 @@ dts_grep_scoped() {
   #   记为 scoped 命中。per-file 解析避免跨 SoC 同名 label（如 pcie0）串台。
   local tree="$1" prop="$2" comps="$3" f map
   map=$(mktemp) || return 2
-  find "$tree"/arch/*/boot/dts -name '*.dts' -o -name '*.dtsi' 2>/dev/null | while read -r f; do
+  find $(dts_dirs "$tree") -name '*.dts' -o -name '*.dtsi' 2>/dev/null | while read -r f; do
     {
       dts_node_awk
       cat <<'AWKEOF'
@@ -207,7 +213,7 @@ dts_grep_scoped() {
 AWKEOF
     } | awk -v MAPF="$map" -v file="${f#"$tree"/}" -f /dev/stdin "$f" 2>/dev/null || true
   done
-  find "$tree"/arch/*/boot/dts -name '*.dts' -o -name '*.dtsi' 2>/dev/null | while read -r f; do
+  find $(dts_dirs "$tree") -name '*.dts' -o -name '*.dtsi' 2>/dev/null | while read -r f; do
     {
       cat <<'AWKEOF'
       NR == FNR {
