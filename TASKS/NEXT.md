@@ -56,7 +56,7 @@
 | **D19** | 无人值守上机闭环（BL ⇄ Linux） | ✅ | `TASKS/dim/D19.md` |
 | **D21** | Gunyah 线现状 （拓展项，用户 2026-11-26 要求「至少一个 lane 负责 gunyah」） | ✅ | `TASKS/dim/D21.md` |
 | **D22** | 核实「传感器驱动有问题」这个说法（用户 2026-11-26 要求单独 lane 核实） | ✅ | `TASKS/dim/D22.md` |
-| **D23** | 崩溃取证通道（用户 2026-11-26「先修取证」） | ⛔ | `TASKS/dim/D23.md` |
+| **D23** | 崩溃取证通道（用户 2026-11-26「先修取证」） | ❌ **关闭（2026-12-01 用户裁决：kdump 实测 4 轮无 vmcore ⇒ 测不到就不要了）**；保留降级能力 = 串口抓「崩溃前」输出 + journal boot 边界 | `TASKS/dim/D23.md`、`reports/d23-kdump-20261201.md` |
 | **D24** | droidloom 附属仓库整理 + 上游缺陷/社区分叉评估（用户 2026-11-26 设常设 lane；**首轮已收口 2026-11-26，待办见行内**） | 🟡 第三轮已收口（J1 5/6 在位、004 已补回、上游 55 零成本）；横竖屏根因已锁 ⇒ 上游 #79 + 本机 `T73`；余 = 升级 55 前先修 `droidloom-54-upgrade.sh` 的 004 判据 | `TASKS/dim/D24.md` |
 | **D25** | 应用网格长按菜单：标记「适合移动应用」+ 卸载（用户 2026-11-30 需求；**两项在机可用 + 真删已验证 + 标记项已投上游 !2013**） | ✅ 2026-11-30 收口（用户实测卸载 Zutty 真删；标记项 MR [phosh !2013](https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/2013) pipeline 18/18 绿） | `TASKS/dim/D25.md` |
 
@@ -89,7 +89,7 @@
 | **T58** | 输入法语音输入（A：stevia 0.59 speech 回移；B：pw-record+whisper 临时链） 🟡 无人 E2E PASS + OSK 语音键桥协议级 PASS（Whisper RTF 0.62）；余 = ① 真人口述一句上屏 ② completion 模式输入框上真点一次（需人/解锁会话）；中文流式 partial 已在桥侧做通 | `TASKS/next/T58.md` |
 | **T60** | phosh 系 0.46→0.59 对齐（已由 T66 整批上机） | ✅ 2026-11-29 晚收口（父代理复跑 ime-single-stack C1–C9 FAIL=0） | `TASKS/next/T60.md` |
 | **T67** | 内核 LTS 重放（仅作 Mobian MR 前置）：主机侧已出件、未上机 | 🟡 主机侧已出件 + MR 备料齐（deb 40.8 MB / 1494 .ko）；未上机（只作 Mobian MR 前置）；**原「T41 前置」已解除**（账号已批、fork 分支已推） | `TASKS/next/T67.md` |
-| **T69** | 跟上游内核差量（a830 已进 mainline：A 类可删 ~330 行 / B 类 8 处适配） | 🟡 B1 chip id 已上机（vk199）；**B3 已做（2026-12-01 只读取证：fuse `0xe8`=232 ⇒ speedbin 2，`supported_hw=BIT(2)`）**；chip id 5000/5001 口径待裁 | `TASKS/next/T69.md` |
+| **T69** | 跟上游内核差量（a830 已进 mainline：A 类可删 ~330 行 / B 类 8 处适配） | 🟡 B1 chip id 已上机（vk199）；**B3 已做（2026-12-01 只读取证：fuse `0xe8`=232 ⇒ speedbin 2，`supported_hw=BIT(2)`）**；chip id 口径**已定案 = `0x44050001`（2026-12-01 用户裁决，Mesa 侧走回移、已在机 vk199）** | `TASKS/next/T69.md` |
 | **T70** | Mesa 缺 Adreno 830v1 表项 ⇒ 解锁 GPU chip id 0x44050001 | ✅ 2026-11-29 晚收口（5001 上机 + vk199 持久化，830v1 硬件渲染） | `TASKS/next/T70.md` |
 | **T56** | §7 M 系列 5 条漂移已逐行合并 | 🟢 已结项（事实消解）：五行已合并；~~①补 ping/作废重做待用户裁决~~ → 2026-12-01 收敛 = A2 v3 已于 2026-11-29T09:19Z 实投（`reports/battmgr-v17-send-20261129.md`，MID `20261129091917.1324744-1`）⇒ 二元不再存在；余 = 等维护者，12-09 时间闸后再议 ping | `TASKS/next/T56.md` |
 | **T71** | 设备 apt 更新（安全档） | ✅ 2026-11-29 晚已执行（116 升/0 删；自编件与内核不受影响） | `TASKS/next/T71.md` |

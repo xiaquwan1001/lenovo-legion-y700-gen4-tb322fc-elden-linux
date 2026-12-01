@@ -1,0 +1,8 @@
+[d23] mode=dry-run（只打印）  phase=all  SER=HA2EXB0E TAB=root@192.168.7.1
+[d23] —— 预检（主机侧，不碰设备）——
+[d23] image      : /home/xuqianhui/y700-elden/out/d23-kdump-20261201/boot-elden-vk199-crashkernel.img
+[d23] img_sha256 : e326fd0b6aa14d1ab9e0ee541f0f982a1fe00a3fb0c097f3e8150183ea7c86ce
+[d23] base_sha256: 90bbd750f771d70e02a1659a1eb6618e67644665f17a6c1dd5bc3ea3bc99f97f  （/home/xuqianhui/y700-elden/out/boot-elden-vk199.img；登记值 90bbd750f771d70e02a1659a1eb6618e67644665f17a6c1dd5bc3ea3bc99f97f）
+[d23] cmdline    : console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=512M
+[d23] 工具：device-ctl=ok  fastboot=/home/xuqianhui/.local/opt/platform-tools/fastboot  lock=free (/tmp/elden-device-root_192_168_7_1_.lock)
+[d23] ✅ 预检通过（--preflight：到此为止，未碰设备）

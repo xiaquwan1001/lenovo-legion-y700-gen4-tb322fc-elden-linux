@@ -1,0 +1,41 @@
+[d23] mode=dry-run（只打印）  phase=trigger  SER=HA2EXB0E TAB=root@192.168.7.1
+[d23] —— 预检（主机侧，不碰设备）——
+[d23] image      : /home/xuqianhui/y700-elden/out/d23-kdump-20261201/boot-elden-vk199-crashkernel.img
+[d23] img_sha256 : e326fd0b6aa14d1ab9e0ee541f0f982a1fe00a3fb0c097f3e8150183ea7c86ce
+[d23] base_sha256: 90bbd750f771d70e02a1659a1eb6618e67644665f17a6c1dd5bc3ea3bc99f97f  （/home/xuqianhui/y700-elden/out/boot-elden-vk199.img；登记值 90bbd750f771d70e02a1659a1eb6618e67644665f17a6c1dd5bc3ea3bc99f97f）
+[d23] cmdline    : console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=512M
+[d23] 工具：device-ctl=ok  fastboot=/home/xuqianhui/.local/opt/platform-tools/fastboot  lock=free (/tmp/elden-device-root_192_168_7_1_.lock)
+[d23] ⑥ 触发：echo c > /proc/sysrq-trigger（cmdline 的 panic=15 ⇒ panic 后 15 s 复位）
+[d23] 下面四条 + READBACK 就是 --go 真跑的串（单一来源，不是复述）
+[dry-run] #ssh root@192.168.7.1 cat /sys/kernel/kexec_crash_loaded   # 前置断言：kexec_crash_loaded 必须 =1，否则这次 panic 只是普通重启
+[dry-run] #ssh root@192.168.7.1 cat /proc/sys/kernel/random/boot_id   # 拍复位前指纹（boot_id）
+[dry-run] #ssh root@192.168.7.1 cut -d. -f1 /proc/uptime   # 拍复位前指纹（uptime）
+[dry-run] #ssh root@192.168.7.1 "date -u +D23_TRIGGER_<ts> > /dev/kmsg; echo 1 > /proc/sys/kernel/sysrq; sync; echo c > /proc/sysrq-trigger"   # 预期：连接被切断
+[dry-run] #host wait_ssh_up 900 5      # panic→转储→复位→网络回来的总预算（期间不得再发 fastboot/长连 ssh，#585）
+[dry-run] #ssh root@192.168.7.1 cat /proc/sys/kernel/random/boot_id   # 换代判据①：boot_id 必须变
+[dry-run] #ssh root@192.168.7.1 cut -d. -f1 /proc/uptime   # 换代判据②：uptime 必须变小（同 cmdline 的 kexec 跳转也判得出）
+[dry-run] #ssh root@192.168.7.1 <READBACK_CMD 逐字执行>
+[dry-run] | set -u
+[dry-run] | echo "BOOT_ID=$(cat /proc/sys/kernel/random/boot_id)"
+[dry-run] | echo "UPTIME_S=$(cut -d. -f1 /proc/uptime)"
+[dry-run] | echo "CMDLINE=$(cat /proc/cmdline)"
+[dry-run] | echo "KEXEC_CRASH_SIZE=$(cat /sys/kernel/kexec_crash_size)"
+[dry-run] | echo "KEXEC_CRASH_LOADED=$(cat /sys/kernel/kexec_crash_loaded)"
+[dry-run] | echo "--- /var/crash ---"
+[dry-run] | ls -lR /var/crash 2>&1 | head -40
+[dry-run] | echo "--- 产物识别（判据 = ELF64 core）---"
+[dry-run] | find /var/crash -mindepth 2 -maxdepth 2 -type f 2>/dev/null | sort | while read -r f; do
+[dry-run] | 	printf "FILE\t%s\t%s\t%s\n" "$f" "$(wc -c <"$f")" "$(file -b "$f" 2>/dev/null | cut -c1-70)"
+[dry-run] | done
+[dry-run] | echo "--- 最新 dump 件前 64 字节（ELF 头 = 7f 45 4c 46）---"
+[dry-run] | LATEST=$(find /var/crash -mindepth 2 -maxdepth 2 -type f \( -name "dump.*" -o -name "vmcore*" \) 2>/dev/null | sort | tail -1)
+[dry-run] | echo "LATEST=$LATEST"
+[dry-run] | if [ -n "$LATEST" ]; then od -An -tx1 -N64 "$LATEST" | sed "s/^/HEX: /"; fi
+[dry-run] | echo "--- 本次启动（复位后内核）的 kdump/kexec 相关 dmesg ---"
+[dry-run] | dmesg | grep -iE "kdump|kexec|crash|vmcore" | tail -20 | sed "s/^/DMESG: /"
+[dry-run] | echo "--- 上次启动（= panic + 转储那一次）的服务日志 ---"
+[dry-run] | journalctl -b -1 -u kdump-tools -u kdump-tools-dump --no-pager 2>&1 | tail -30 | sed "s/^/JOURNAL-1: /"
+[dry-run] | 
+[dry-run] #判据：/var/crash/<ts>/ 里出现 ELF64 core（file 认出 "ELF 64-bit ... core file"）= PASS
+[dry-run] #      15 s 内复位且 /var/crash 空 = 否证条件 3；vmcore 全零/ECC 类错乱 = 否证条件 4
+[d23] 完成（mode=dry-run phase=trigger）

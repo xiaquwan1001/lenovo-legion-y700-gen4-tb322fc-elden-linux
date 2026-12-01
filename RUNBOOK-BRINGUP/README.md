@@ -429,6 +429,7 @@ bash scripts/iterate.sh kernel --boot       # 全量重编一次；此后驱动�
 - 前置已就绪：内核 `CONFIG_KEXEC_FILE=y`（`KEXEC_SIG` 关）、设备 `kexec-tools 2.0.32`。
 - 关键约束：**只能喂未压缩 `Image`**（`Image.gz` 不行）；`scripts/kexec-boot.sh` 已处理。
 - 先验安全：`scripts/kexec-boot.sh --load-only`（只加载不切换）；失败时当前内核照常运行。
+- **kdump 崩溃转储（D23 A 案，2026-12-01 主机侧备料完成、待上机）**：上面的 kexec 热重载本机不可用，但**同机制的 `kexec -p` crash 内核**是另一回事（不靠 `device_shutdown()`，由 panic 路径进入），它才是无人值守可存盘的取证通道。一条链 = `scripts/d23-kdump-run.sh`（默认 `--dry-run` 只打印命令序列；`--go --phase deploy` 投放+装包+`kdump-config load`，`--go --phase trigger` 触发 panic 并回读 `/var/crash`），零写盘件 = `out/boot-elden-vk199-crashkernel.img`（vk199 的 cmdline-only 派生，只加 `crashkernel=512M`）。**本版本 kdump-tools 没有 `KDUMP_SAVEDIR`/`KDUMP_KERNELVER`/`KDUMP_IMMEDIATE_REBOOT` 三个字段**（真字段 = `KDUMP_COREDIR`/`KDUMP_FAIL_CMD`），产物默认也不叫 `vmcore` 而是 `dump.<ts>.dumpfile` —— 字段名与产物名的逐字出处、PASS/否证判据、以及「测不到就直接关闭 D23」的四条写死条件，见 `reports/d23-kdump-prep-20261201.md`。
 - 首测务必用**与运行内核同源（同 config、同 `LOCALVERSION`）且已知可启**的内核，并保留 `fastboot boot` 作为带外回退。
 - 取证与根因分析：`archive/topics/KEXEC-2026-10-05.md`。
 

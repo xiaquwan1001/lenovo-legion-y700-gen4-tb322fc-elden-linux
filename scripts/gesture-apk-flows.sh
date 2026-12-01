@@ -1,0 +1,829 @@
+#!/bin/bash
+# gesture-apk-flows.sh — 三件「真人/目视」验收的机器判据（T36a / T36b / T51）
+#
+# 背景：这三件的余项一直写着「需真人手势 / 需目视」，本脚本各给它一条 machine check：
+#   T36a  back-swipe-osk         OSK 弹出时从屏幕左缘向内滑 ⇒ 最上层 toplevel 被 pop/关闭
+#   T36b  back-swipe-fullscreen  全屏视频内做同一条手势 ⇒ 窗口退出全屏或关闭
+#   T51   apk-roundtrip          apk 真装真卸 roundtrip（GUI 目视 + 装完查包 + 卸完查无 + 残留 0）
+# 详表 / 判别力 / 假绿风险 = reports/gesture-apk-flows-20261201.md
+#
+# 用法（宿主侧运行）：
+#   scripts/gesture-apk-flows.sh --help
+#   scripts/gesture-apk-flows.sh --list
+#   scripts/gesture-apk-flows.sh --selftest              # 纯离线（桩 + 夹具，绝不连设备）
+#   scripts/gesture-apk-flows.sh --dry-run all           # 默认：只打印将执行的调用（不连设备/不建日志/不取锁）
+#   scripts/gesture-apk-flows.sh --go back-swipe-osk
+#   scripts/gesture-apk-flows.sh --go back-swipe-fullscreen [--restore]
+#   scripts/gesture-apk-flows.sh --go apk-roundtrip [--apk PATH] [--make-apk] [--keep-apk] [--force]
+#   scripts/gesture-apk-flows.sh --make-apk [PATH]       # 造一个最小可装 apk（默认 $DEFAULT_APK）
+#
+# 三项判据（一句话版）
+#   back-swipe-osk        pre = 窗口列表里有「本脚本此刻起的」靶子（标题含 gaf-<ts>-<pid>）；
+#                         注入物理左缘向内滑；post = 该 id 从 wlrctl toplevel list 消失 ⇒ PASS。
+#                         旁证（不进 PASS 条件）：/var/log/lisgd-edge-swipe.log 的行数增量。
+#   back-swipe-fullscreen 同一条手势，靶子 = 自建全屏窗（GESTURE_APK_FLOWS_MPV_BIN）；
+#                         基线必须先测到「全屏=是」，post = id 消失（关窗/被摘全屏）**或**
+#                         全屏标志 是→否 ⇒ PASS；仍在且仍全屏 ⇒ FAIL。
+#   apk-roundtrip         装（apk_install.py install --execute）⇒ `adb shell pm list packages`
+#                         逐字命中 `package:<pkg>` + 包数 +1；卸 ⇒ 查无 + 包数 −1；
+#                         残留 0 = 三方列表查无 + `/data/data` 列表里无同名目录 + 包数回到装前。
+#
+# 判别力（为什么不会恒 PASS；离线自检逐条覆盖，含变异测试 G-MUT）
+#   1) 靶子 id 由本脚本**此刻**生成（gaf-<ts>-<pid>），pre 断言要求它逐字出现在窗口列表里；
+#      用户自己的窗口（含正在放的 mpv）不可能匹配 ⇒ 没注入 / 手势没生效 / 靶子没起来，一律判红。
+#   2) 主判据**不数窗口总数**，只比对这个唯一 id 的在/不在 ⇒「窗口数不变但内容变了」的假绿路不存在。
+#   3) apk 项除「包名在/不在」还要求**包数 ±1** 与**装卸前后包数相等**，且包名按整行
+#      `package:<pkg>` 精确比对（不是 grep 子串）⇒ 覆盖装、静默失败、同名前缀包都会红。
+#   4) 变异测试 G-MUT：把判据函数逐条改坏 ⇒ 同一份夹具必须变红；改坏仍判绿 ⇒ 该用例 FAIL。
+#
+# 退出码：0 = 无 FAIL（允许 SKIP）；1 = 任一 FAIL；2 = 用法错；
+#         3 = 前置不满足 / 设备不可达 / apk 装上了却卸不掉（BLOCKED，需人工）。
+# 日志：out/gesture-apk-flows/<ts>/（每项一个 <flow>.log + windows-{pre,post}.txt +
+#       fullscreen-{pre,post}.txt + pm-*.txt + install.json/uninstall.json + frames/*.png）
+#
+# 副作用（完整清单 = 报告 §副作用）
+#   * 两条手势项：向设备注入触摸（uinput-touch hold-swipe）与手势链里的 KEY_BACK（uinput-back）
+#     ⇒ 会真的关一个窗口，但**只关本脚本自己起的靶子**；apk 项不注入任何东西。
+#   * back-swipe-fullscreen **默认不碰用户的 mpv**：只读它的进程数/窗口/像素，绝不 kill/pause/重启。
+#     设备上没有全屏靶子件（GESTURE_APK_FLOWS_MPV_BIN，默认 /usr/local/bin/uinput-mpv）⇒ 该项 SKIP
+#     并给部署命令，不自作主张装。`--restore` 只影响自建靶子（默认不动任何播放状态）。
+#   * apk-roundtrip：在 droidloom cell 里**真装再真卸**一个小包（默认 /tmp/apk-roundtrip/tiny.apk
+#     或 --apk/--make-apk 指定；没有就 SKIP，绝不碰 182 MB / 1.34 GB 的大包；>8 MiB 直接 FAIL），
+#     并在平板 /tmp/apk-install 落一份 apk 副本（收尾删，--keep-apk 保留）。
+#   * 两条手势项注入前会**唤醒屏幕**（grim 拿不到帧 = 窗口/像素判据全部作废，#464）。
+#
+# 纪律：
+#   * 一切设备访问经 $DEVICE_CTL（scripts/device-ctl）：wait-ssh / ssh / windows / grab / unlock /
+#     lock-state。**本脚本无一处裸 ssh**，也不改 device-ctl。
+#   * 设备写文件只用 `device-ctl put`（#800：`ssh 'cat > f'` 会静默写 0 字节）。
+#   * 收尾只清**自己起的东西**（按设备 /tmp/elden-gaf-<id>/pid 记的 pid），绝不 pkill -f 模式串。
+#   * 判据是**效果**（窗口没了 / 全屏掉了 / 包真没了），不是「事件发出去了」（AGENT-OPS §3）。
+#
+# 环境覆盖（验收用的接缝；正常跑不需要设）：
+#   DEVICE_CTL=<path>            被调的 device-ctl（默认 scripts/device-ctl；自检时指桩）
+#   APK_INSTALL_TOOL=<path>      apk 工具（默认 tools/apk-install/apk_install.py）
+#   GESTURE_APK_FLOWS_OUT=<dir>  日志根（默认 out/gesture-apk-flows）
+#   GESTURE_APK_FLOWS_APK=<path> apk 项要装的小包（= --apk）
+#   GESTURE_APK_FLOWS_DEFAULT_APK / _FALLBACK_APK   默认小包的两个落点
+#   GESTURE_APK_FLOWS_TARGET=foot|mpv               手势项的靶子类型
+#   GESTURE_APK_FLOWS_GEOM=1904x3040                注入分辨率（面板 native，与 transform 无关）
+#   GESTURE_APK_FLOWS_EDGE_X=8 _EDGE_Y=1520 _SWIPE_IN=400 _ATTACH_MS=6000 _SETTLE=2
+#   GESTURE_APK_FLOWS_BACK_LOG=/var/log/lisgd-edge-swipe.log
+#   GESTURE_APK_FLOWS_FRAME_MIN_BYTES=20000         「合成器出帧」字节门（同 device-regression 第 5 项）
+#   GESTURE_APK_FLOWS_MPV_BIN / _MPV_ARGS / _MPV_WAIT_WINDOWS / _MPV_MEDIA
+#   GESTURE_APK_FLOWS_FOOT_CMD / _LAUNCH_SETTLE / _SSH_WAIT / _PM_TIMEOUT / _APK_MAX_BYTES
+#   SSH_TARGET=root@192.168.7.1                     apk 工具的 --ssh 目标
+set -uo pipefail
+SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+DC=${DEVICE_CTL:-$ROOT/scripts/device-ctl}
+APK_TOOL=${APK_INSTALL_TOOL:-$ROOT/tools/apk-install/apk_install.py}
+RUNROOT=${GESTURE_APK_FLOWS_OUT:-$ROOT/out/gesture-apk-flows}
+FLOWS="back-swipe-osk back-swipe-fullscreen apk-roundtrip"
+
+# --- 判据常数（含义见报告 §判据）---
+GEOM=${GESTURE_APK_FLOWS_GEOM:-1904x3040}
+EDGE_X=${GESTURE_APK_FLOWS_EDGE_X:-8}
+EDGE_Y=${GESTURE_APK_FLOWS_EDGE_Y:-1520}
+SWIPE_IN=${GESTURE_APK_FLOWS_SWIPE_IN:-400}
+ATTACH_MS=${GESTURE_APK_FLOWS_ATTACH_MS:-6000}
+SETTLE=${GESTURE_APK_FLOWS_SETTLE:-2}
+LAUNCH_SETTLE=${GESTURE_APK_FLOWS_LAUNCH_SETTLE:-3}
+FRAME_MIN_BYTES=${GESTURE_APK_FLOWS_FRAME_MIN_BYTES:-20000}
+BACK_LOG=${GESTURE_APK_FLOWS_BACK_LOG:-/var/log/lisgd-edge-swipe.log}
+TARGET_KIND=${GESTURE_APK_FLOWS_TARGET:-foot}
+MPV_BIN=${GESTURE_APK_FLOWS_MPV_BIN:-/usr/local/bin/uinput-mpv}
+MPV_ARGS=${GESTURE_APK_FLOWS_MPV_ARGS:-}
+MPV_WAIT_WINDOWS=${GESTURE_APK_FLOWS_MPV_WAIT_WINDOWS:-10}
+FOOT_CMD=${GESTURE_APK_FLOWS_FOOT_CMD:-foot}
+SSH_WAIT=${GESTURE_APK_FLOWS_SSH_WAIT:-20}
+PM_TIMEOUT=${GESTURE_APK_FLOWS_PM_TIMEOUT:-60}
+LOCK_WAIT=${LOCK_WAIT:-1800}
+DEV_UID=${DEV_UID:-1001}
+RUN_DIR=${RUN_DIR:-/run/user/$DEV_UID}
+AS_USER="setpriv --reuid=$DEV_UID --regid=$DEV_UID --init-groups env HOME=$RUN_DIR XDG_RUNTIME_DIR=$RUN_DIR WAYLAND_DISPLAY=${WAYLAND_DISP:-wayland-0}"
+# 自建临时目录前缀 = 「自己东西」的归属标记；收尾只按它清
+GAF_TAG=elden-gaf
+# 默认小包的两个落点：/tmp 下的是「随手造的小包」，out/apk 下的是仓内产物目录
+DEFAULT_APK=${GESTURE_APK_FLOWS_DEFAULT_APK:-/tmp/apk-roundtrip/tiny.apk}
+FALLBACK_APK=${GESTURE_APK_FLOWS_FALLBACK_APK:-$ROOT/out/apk/roundtrip-tiny.apk}
+# 尺寸上限 8 MiB：工单明确「不要用 1.34 GB 那个」；超上限 ⇒ FAIL（真要装得显式 --force）
+APK_MAX_BYTES=${GESTURE_APK_FLOWS_APK_MAX_BYTES:-8388608}
+# apk 工具的 --ssh 目标：cell 的 adb 与 droidloomctl 只在平板本机可达 ⇒ 必须经 ssh
+SSH_TARGET=${SSH_TARGET:-${TAB:-root@192.168.7.1}}
+SSH_TARGET=${SSH_TARGET#*@}
+# 全屏靶子的媒体文件（可选：自建 uinput-mpv 的职责只是「一个全屏 toplevel」）
+MPV_MEDIA=${GESTURE_APK_FLOWS_MPV_MEDIA:-}
+
+GO=0
+DRY=1
+SELFTEST_MODE=0
+LIST_ONLY=0
+JSON=0
+FORCE=0
+RESTORE=0
+KEEP_APK=0
+MAKE_APK=0
+APK_PATH=${GESTURE_APK_FLOWS_APK:-}
+FLOW=""
+APK_PATH_NEXT=0
+
+# --------------------------------------------------------------------------- 造最小 apk（纯本地）
+# 为什么自带造包器：roundtrip 的判据需要一**个能装**的最小包，而现成的三个包
+# （182 MB xhs、32 MB+64 MB+1.34 GB limbus）都不是「小包」。
+# 夹具用 apk_install.py 自己的 AXML 写入器 ⇒ 与它的 plan/install 解析路径同源（不自造第二套格式）。
+make_apk() {
+	local out=${1:-$DEFAULT_APK}
+	command -v python3 >/dev/null 2>&1 || { echo "gesture-apk-flows: 宿主缺 python3（造包需要）" >&2; return 2; }
+	[ -f "$APK_TOOL" ] || { echo "gesture-apk-flows: 缺 $APK_TOOL（APK_INSTALL_TOOL 可覆盖）" >&2; return 3; }
+	mkdir -p "$(dirname "$out")" || return 1
+	python3 - "$APK_TOOL" "$out" <<'PY'
+import importlib.util
+import os
+import sys
+import zipfile
+
+tool, out = sys.argv[1], sys.argv[2]
+spec = importlib.util.spec_from_file_location("apk_install", tool)
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+pkg = "com.elden.roundtrip"
+manifest = mod.build_axml([("package", pkg, "string"), ("versionCode", 1, "int"),
+                           ("versionName", "0.1", "string")])
+tmp = out + ".new"
+with zipfile.ZipFile(tmp, "w") as zf:
+    zf.writestr("AndroidManifest.xml", manifest)
+    zf.writestr("classes.dex", b"dex\n035\x00elden-roundtrip")
+os.replace(tmp, out)
+print("made %s (%d B) package=%s" % (out, os.path.getsize(out), pkg))
+PY
+}
+
+usage() { sed -n '2,/^set -uo pipefail/p' "$SELF" | grep '^#' | sed 's/^# \{0,1\}//'; }
+# flow_fn <连字符流程名> → 实现函数名（bash 函数名不能带 `-`，CLI 名保持连字符口径）
+flow_fn() { printf 'cmd_%s' "${1//-/_}"; }
+die_usage() {
+	echo "gesture-apk-flows: $*" >&2
+	echo "用法：scripts/gesture-apk-flows.sh [--dry-run|--go] <back-swipe-osk|back-swipe-fullscreen|apk-roundtrip|all> [--apk PATH] [--make-apk] [--keep-apk] [--force] [--restore] [--selftest|--dry-run|--list|--json]" >&2
+	exit 2
+}
+
+for a in "$@"; do
+	case "$a" in
+	--go) GO=1; DRY=0 ;;
+	--dry-run) DRY=1 ;;
+	--selftest) SELFTEST_MODE=1 ;;
+	--list) LIST_ONLY=1 ;;
+	--json) JSON=1 ;;
+	--force) FORCE=1 ;;
+	--restore) RESTORE=1 ;;
+	--keep-apk) KEEP_APK=1 ;;
+	--make-apk) MAKE_APK=1 ;;
+	--apk) APK_PATH_NEXT=1 ;;
+	--apk=*) APK_PATH=${a#--apk=} ;;
+	-h | --help) usage; exit 0 ;;
+	back-swipe-osk | back-swipe-fullscreen | apk-roundtrip | all)
+		[ -z "$FLOW" ] || die_usage "只接受一个流程名（已有 '$FLOW'，又来 '$a'）"
+		FLOW=$a ;;
+	-*) die_usage "未知选项 '$a'（--help）" ;;
+	*)
+			# 裸位置参数 = 小包路径（支持 `--make-apk PATH` 简写）；流程名必须写全（见上一分支）
+		APK_PATH=$a ;;
+	esac
+done
+[ "$APK_PATH_NEXT" = 0 ] || die_usage "--apk 需要一个路径"
+
+if [ "$SELFTEST_MODE" = 1 ]; then
+	exec bash "${GESTURE_APK_FLOWS_SELFTEST:-$ROOT/scripts/gesture-apk-flows-selftest.sh}"
+fi
+if [ "$LIST_ONLY" = 1 ]; then
+	printf '%s\n' $FLOWS
+	exit 0
+fi
+# --make-apk 可以单独跑（不选流程）：造包是纯本地动作，不碰设备
+if [ "$MAKE_APK" = 1 ] && [ -z "$FLOW" ]; then
+	make_apk "${APK_PATH:-$DEFAULT_APK}"
+	exit $?
+fi
+[ -n "$FLOW" ] || die_usage "缺流程名（$FLOWS / all）"
+if [ "$FLOW" = all ]; then
+	read -ra SEL <<<"$FLOWS"
+else
+	SEL=("$FLOW")
+fi
+
+TS=$(date +%Y%m%d-%H%M%S)
+LOGDIR=$RUNROOT/$TS
+LOG=/dev/null
+NPASS=0
+NFAIL=0
+NSKIP=0
+NAMES=()
+STS=()
+DETS=()
+OWNED=()
+
+diag() { printf '%s\n' "$*" >>"$LOG"; }
+record() { # record <name> <status> <detail>
+	NAMES+=("$1")
+	STS+=("$2")
+	DETS+=("$3")
+	case "$2" in
+	PASS) NPASS=$((NPASS + 1)) ;;
+	FAIL) NFAIL=$((NFAIL + 1)) ;;
+	SKIP) NSKIP=$((NSKIP + 1)) ;;
+	esac
+	[ "$JSON" = 1 ] || printf '[%s] %-22s %s\n' "$2" "$1" "$3"
+}
+json_escape() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | tr -d '\000-\037'; }
+print_json() { # print_json <rc>
+	local i sep=""
+	printf '{"device":"TB322FC/elden","rc":%s,"ok":%s,"logdir":"%s","summary":{"pass":%d,"fail":%d,"skip":%d},"checks":[' \
+		"$1" "$([ "$1" = 0 ] && echo true || echo false)" "$(json_escape "$LOGDIR")" \
+		"$NPASS" "$NFAIL" "$NSKIP"
+	for i in "${!NAMES[@]}"; do
+		printf '%s{"name":"%s","status":"%s","detail":"%s"}' "$sep" \
+			"$(json_escape "${NAMES[$i]}")" "${STS[$i]}" "$(json_escape "${DETS[$i]}")"
+		sep=","
+	done
+	printf ']}\n'
+}
+
+# --------------------------------------------------------------------------- 设备侧统一口
+# 全部经 device-ctl：设备锁、timeout、cmd.log 都在它那里；本脚本不写裸 ssh。
+dctl() { "$DC" "$@" 2>&1; }
+dsh() { dctl ssh "$1"; }
+
+# --------------------------------------------------------------------------- 判据函数（纯函数）
+# 这些是**全部判据所在**：自检直接喂夹具给它们，变异测试改坏它们 ⇒ 必须变红。
+
+# windows_has <窗口列表文本> <唯一 id> → 0 命中 / 1 未命中
+# 口径：wlrctl toplevel list 每行 `app_id: 标题`；靶子把唯一 id 写进**标题**。
+# 空列表一律判未命中（0 个 toplevel 不能证明任何东西在 —— 同 device-ctl assert-window）。
+windows_has() {
+	local list=${1:-} id=${2:-}
+	[ -n "$id" ] || return 1
+	[ -n "$list" ] || return 1
+	printf '%s\n' "$list" | grep -qF -- "$id"
+}
+
+# fullscreen_state <wlrctl fullscreen 输出> <id> → yes|no|absent
+# 形状自适应（两种形状都靠**查询本身**证明「这行说的是我的 id」，不是靠行内重现 id）：
+#   ① 裸状态 = `wlrctl toplevel app_id <id> fullscreen` 的答案行（设备实测）：
+#      整行是状态词，例 `fullscreen` / `not-fullscreen`；
+#   ② 状态列表 = 行内含括号（`app_id: 标题 (states…)`）⇒ 只认**自己 id 那一行**的最后一对括号，
+#      所以别的窗口的 `(fullscreen)`、标题里的 `fullscreen` 都不会谎报。
+# 读不出任一形状 ⇒ absent = 判据失效（调用方按 SKIP 处理），不当成「没全屏」而误判 PASS。
+fullscreen_state() {
+	local fs=${1:-} id=${2:-} line states
+	[ -n "$id" ] || { echo absent; return; }
+	fs=$(printf '%s\n' "$fs" | sed -e 's/\r$//' | sed -e '/^[[:space:]]*$/d')
+	[ -n "$fs" ] || { echo absent; return; }
+	if [ "$(printf '%s\n' "$fs" | sed -e 's/[[:space:]]//g' | tr -dc '()' | wc -c)" = 0 ]; then
+		if printf '%s\n' "$fs" | tr ' ,' '\n\n' | sed -e '/^$/d' |
+			grep -qxiF -- fullscreen; then
+			echo yes
+		else
+			echo no
+		fi
+		return
+	fi
+	line=$(printf '%s\n' "$fs" | grep -F -- "$id" | grep -F -- '(' | head -1)
+	[ -n "$line" ] || { echo absent; return; }
+	states=$(printf '%s\n' "$line" | sed -ne 's/.*(\([^()]*\))[^()]*$/\1/p' |
+		tr , '\n' | sed -e 's/[[:space:]]//g' | sed -e '/^$/d')
+	if printf '%s\n' "$states" | grep -qxiF -- fullscreen; then
+		echo yes
+	else
+		echo no
+	fi
+}
+
+# pkgs_has <pm list packages 输出> <pkg> → 0 命中 / 1 未命中（整行 `package:<pkg>` 精确比对）
+# 为什么不用 grep -F 子串：装了 com.foo 会让「判 com.foo.bar 在不在」这类断言假绿。
+pkgs_has() {
+	local pkgs=${1:-} pkg=${2:-}
+	[ -n "$pkg" ] || return 1
+	[ -n "$pkgs" ] || return 1
+	printf '%s\n' "$pkgs" | sed -e 's/\r$//' -e 's/^[[:space:]]*//' | grep -qxF -- "package:$pkg"
+}
+
+# pkg_count <pm list packages 输出> → 包数（只数 `package:` 行；adb 的警告/空行不计）
+pkg_count() {
+	printf '%s\n' "${1:-}" | sed -e 's/\r$//' | grep -c '^package:' || true
+}
+
+# residue_ok <pkg> <三方包输出> <data 目录列表> <pre 包数> <post 包数> → 0 残留 0 / 1 有残留
+# 三条都要成立：三方列表查无 + /data/data 下无同名目录 + 总包数回到装之前
+# （数量法与 `pm list packages` 是否带 -3 无关 ⇒ 不会因某包被归类成 system 而误判）。
+residue_ok() {
+	local pkg=${1:-} third=${2:-} data=${3:-} pre=${4:-} post=${5:-}
+	[ -n "$pkg" ] || return 1
+	pkgs_has "$third" "$pkg" && return 1
+	printf '%s\n' "$data" | sed -e 's/\r$//' -e 's#/data/data/##' | grep -qxF -- "$pkg" && return 1
+	[ "$pre" = "$post" ] || return 1
+	return 0
+}
+
+# --------------------------------------------------------------------------- 手势几何（离线可判）
+# uinput-touch 的坐标 = **面板 native**（1904x3040，恒竖）：它把 0..65535 线性映射到 VS_W×VS_H，
+# 而 lisgd 读 evdev 原始值用的也是面板 native（reports/edge-swipe-orientation-20261130.md §2）
+# ⇒ 物理左缘恒为 x≈0，与 phoc 的 transform 无关；「视觉左缘」在哪由 transform 决定（下表）。
+# edge_geom <transform 0|90|180|270> → "x1 y1 x2 y2"（物理左缘向内滑 = x 增大方向）
+edge_geom() {
+	local tr=${1:-90}
+	case "$tr" in
+	0 | 90 | 180 | 270) ;;
+	*) return 1 ;;
+	esac
+	printf '%s %s %s %s\n' "$EDGE_X" "$EDGE_Y" $((EDGE_X + SWIPE_IN)) "$EDGE_Y"
+}
+# visual_left_edge <transform> → 视觉左缘对应的**物理边**（L/T/R/B）
+# 与 packaging/elden-userland/files/usr/local/bin/lisgd-edge-swipe 的 rot_k()/dir_edge() 同一张表：
+# k = normal 0 / 90→270 / 180→180 / 270→90；视觉左边方位角 270 ⇒ 物理边 = dir_edge((270+k)%360)。
+# transform=90（本机横屏实测值）⇒ 物理 B，与工单里「transform=90 下视觉左缘内滑 ⇒ 物理 B+DU」一致。
+visual_left_edge() {
+	local tr=${1:-90} k
+	case "$tr" in
+	0) k=0 ;;
+	90) k=270 ;;
+	180) k=180 ;;
+	270) k=90 ;;
+	*) return 1 ;;
+	esac
+	case $(( (270 + k) % 360 )) in
+	0) echo T ;;
+	90) echo R ;;
+	180) echo B ;;
+	270) echo L ;;
+	esac
+}
+# scale_factor <scale 文本> → 整数倍（"3.000000" → 3）；解析不出 ⇒ rc=1
+scale_factor() {
+	local s=${1:-}
+	printf '%s' "$s" | grep -Eq '^[0-9]+(\.[0-9]+)?$' || return 1
+	printf '%s\n' "${s%%.*}"
+}
+
+# --------------------------------------------------------------------------- 设备侧小工具（现读）
+# read_display → "transform=<n> scale=<n.n> enabled=<yes|no>"（读不到 = 空）
+read_display() {
+	dsh "timeout 12 $AS_USER wlr-randr 2>/dev/null | awk '
+/^DSI|^Output|^[A-Z][A-Za-z0-9_-]* / { out=1 }
+/Enabled:/ { en = (\$2 == \"yes\") ? \"yes\" : \"no\" }
+/Transform:/ { t = \$2 }
+/Scale:/ { s = \$2 }
+END { gsub(/[^0-9.]/, \"\", t); gsub(/[^0-9.]/, \"\", s); if (t != \"\") printf \"transform=%s scale=%s enabled=%s\\n\", t, s, en }'" | tail -1
+}
+# grab_frame <名字.png> → rc=0 = 拿到了 ≥FRAME_MIN_BYTES 的帧
+# 副作用：device-ctl grab 在 grim 失败时会注入两次 mousemove 唤醒屏幕（亮屏 = 已声明的副作用）
+grab_frame() {
+	local name=$1 out bytes
+	mkdir -p "$LOGDIR/frames"
+	out=$(dctl grab "$LOGDIR/frames/$name") || {
+		diag "grab: $out（再发一次唤醒移动后重试）"
+		dsh "timeout 8 $AS_USER ydotool mousemove -- 6 6 >/dev/null 2>&1; sleep 1" >>"$LOG" 2>&1
+		out=$(dctl grab "$LOGDIR/frames/$name") || {
+			diag "grab: $out"
+			return 1
+		}
+	}
+	bytes=$(printf '%s\n' "$out" | sed -n 's/.*(\([0-9]*\) bytes).*/\1/p' | tail -1)
+	diag "grab: $out"
+	[ "${bytes:-0}" -ge "$FRAME_MIN_BYTES" ] || {
+		diag "帧过小：${bytes:-0} B < $FRAME_MIN_BYTES B（只证出帧，不证桌面正常）"
+		return 1
+	}
+	return 0
+}
+
+# --------------------------------------------------------------------------- 靶子（两条手势项）
+# 靶子身份 = 窗口标题里的唯一串 gaf-<ts>-<pid>：用户的窗口（含正在放的 mpv）永远不可能匹配它
+# ⇒ 靶子没起来 / 手势没生效一定判红，也绝不会误杀别人的窗。
+target_id() { printf 'gaf-%s-%s' "$TS" "$$"; }
+target_dir() { printf '/tmp/%s-%s' "$GAF_TAG" "$1"; }
+# target_launch <kind> <id> —— 起靶子（stdout = pid）；pid 记在设备 /tmp/elden-gaf-<id>/pid
+#   foot：终端窗口，标题用 --title 钉成 id；设备无 foot ⇒ pre 断言 SKIP 并点名
+#   mpv ：自建无 AV 的 mpv 构建变体（--force-window --idle --fullscreen），标题用 --title
+target_launch() {
+	local kind=$1 id=$2 d
+	d=$(target_dir "$id")
+	case "$kind" in
+	foot)
+		dsh "timeout 20 $AS_USER sh -c 'mkdir -p $d || exit 3; setsid $FOOT_CMD --title=$id >$d/log 2>&1 & echo \$! > $d/pid; sleep 1; cat $d/pid 2>/dev/null'" ;;
+	mpv)
+		dsh "timeout 20 $AS_USER sh -c 'mkdir -p $d || exit 3; setsid $MPV_BIN --force-window --idle --fullscreen ${MPV_ARGS:+$MPV_ARGS} ${MPV_MEDIA:+$MPV_MEDIA} --title=$id >$d/log 2>&1 & echo \$! > $d/pid; sleep 1; cat $d/pid 2>/dev/null'" ;;
+	*) return 2 ;;
+	esac
+}
+# target_kill <id> —— 只杀自己起的 pid（+ 删自己的临时目录）。绝不按进程名/命令行匹配。
+target_kill() {
+	local id=$1 d
+	d=$(target_dir "$id")
+	dsh "p=\$(cat $d/pid 2>/dev/null); [ -n \"\$p\" ] && kill \"\$p\" 2>/dev/null; rm -rf $d; true" >>"$LOG" 2>&1 || true
+}
+# swipe_left_edge <transform> —— 物理左缘向内滑（hold-swipe：先等 attach 让 lisgd 认到新 evdev 节点）
+swipe_left_edge() {
+	local tr=$1 g
+	g=$(edge_geom "$tr") || return 2
+	dsh "timeout 40 env VS_W=${GEOM%x*} VS_H=${GEOM#*x} /usr/local/bin/uinput-touch hold-swipe $g $ATTACH_MS 20"
+}
+# execute_lines → lisgd 日志的行数（读不到 = 空）；只当旁证，不进 PASS 条件
+execute_lines() { dsh "timeout 10 wc -l < $BACK_LOG 2>/dev/null" | tr -dc '0-9'; }
+
+# --------------------------------------------------------------------------- 手势项的公共前置
+# gesture_preflight <flow-name> <id> —— 通过 return 0；不满足则 record SKIP 并 return 1
+gesture_preflight() {
+	local flow=$1 id=$2 procs osk st disp tr sc out
+	# ① OSK 组件在跑（OSK 在 layer-shell 上，wlrctl 看不见 ⇒ 只能查进程；不证它已展开）
+	if procs=$(dsh 'ps -eo comm'); then
+		printf '%s\n' "$procs" >"$LOGDIR/session-procs.txt"
+		osk=$(printf '%s\n' "$procs" | grep -Ec 'phosh-osk|stevia' || true)
+		diag "osk-ish 进程数=${osk:-0}（OSK 在 layer-shell 上；这里只证组件在跑）"
+		[ "${osk:-0}" -gt 0 ] || diag "警告：OSK 进程计数 0 ⇒ 本次是在无 OSK 的面上下结论"
+	else
+		record "$flow" SKIP "读不到进程列表（device-ctl ssh 失败）⇒ 前置无法判定"
+		return 1
+	fi
+	# ② 解锁（在锁屏上注射手势等于白注入）
+	st=$(dctl lock-state) || true
+	diag "lock-state: $st"
+	if printf '%s\n' "${st:-}" | grep -q 'state=yes'; then
+		dctl unlock >>"$LOG" 2>&1 || {
+			record "$flow" SKIP "锁屏且 unlock 失败 ⇒ 不盲注射手势"
+			return 1
+		}
+	fi
+	# ③ 出帧（否则窗口/像素判据全部作废，#464）
+	if ! grab_frame pre.png; then
+		record "$flow" SKIP "合成器出不了帧（熄屏/DPMS Off，#464）⇒ 已试过唤醒；先亮屏再跑"
+		return 1
+	fi
+	# ④ 显示参数现读（注入几何与 lisgd 口径对得上才继续）
+	disp=$(read_display)
+	diag "display: ${disp:-<读不到>}"
+	tr=$(printf '%s' "${disp:-}" | sed -n 's/.*transform=\([0-9]*\).*/\1/p')
+	sc=$(scale_factor "$(printf '%s' "${disp:-}" | sed -n 's/.*scale=\([0-9.]*\).*/\1/p')" || true)
+	[ -n "$tr" ] || tr=90
+	diag "transform=$tr scale=${sc:-?} 视觉左缘 → 物理边 $(visual_left_edge "$tr" || echo '?')（表同 lisgd-edge-swipe）"
+	# ⑤ 起靶子（id 唯一；是否在窗口列表里由各流程自己断言，好把「窗口没出现」写成 SKIP）
+	out=$(target_launch "$TARGET_KIND" "$id") || {
+		record "$flow" SKIP "靶子起不来（kind=$TARGET_KIND）：$(printf '%s' "${out:-}" | tr '\n' ' ' | cut -c1-160)"
+		return 1
+	}
+	OWNED+=("$id")
+	diag "target kind=$TARGET_KIND id=$id pid=$(printf '%s\n' "$out" | grep -E '^[0-9]+$' | tail -1)"
+	sleep "$LAUNCH_SETTLE"
+	return 0
+}
+
+# --------------------------------------------------------------------------- 流程：T36a back-swipe-osk
+cmd_back_swipe_osk() {
+	local id tr win_pre win_post ex0 ex1 rc=0 side
+	id=$(target_id)
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] %-18s pre: %s windows（须含 %s）→ unlock → grab(可能亮屏) → hold-swipe 物理左缘 x=%s→%s @y=%s（attach %sms，几何 %s）→ post: %s windows（须不含该 id）\n' \
+			back-swipe-osk "$DC" "$id" "$EDGE_X" "$((EDGE_X + SWIPE_IN))" "$EDGE_Y" "$ATTACH_MS" "$GEOM" "$DC"
+		printf '[dry-run] %-18s 判据：靶子 id（此刻生成）在 post 窗口列表里消失 ⇒ PASS；旁证 = %s 行数增量（不进 PASS 条件）\n' "" "$BACK_LOG"
+		printf '[dry-run] %-18s 靶子=%s（foot 窗口，标题=%s）；OSK 未展开/靶子没起 ⇒ SKIP 而非 PASS\n' "" "$TARGET_KIND" "$id"
+		return 0
+	fi
+	if ! gesture_preflight back-swipe-osk "$id"; then
+		[ "${STS[-1]:-}" = FAIL ] && return 1
+		return 0
+	fi
+	tr=$(printf '%s' "$(read_display)" | sed -n 's/.*transform=\([0-9]*\).*/\1/p')
+	[ -n "$tr" ] || tr=90
+	win_pre=$(dctl windows)
+	printf '%s\n' "${win_pre:-}" >"$LOGDIR/windows-pre.txt"
+	if ! windows_has "$win_pre" "$id"; then
+		target_kill "$id"
+		OWNED=()
+		record back-swipe-osk SKIP "靶子窗口没出现在列表里（id=$id；kind=$TARGET_KIND）⇒ 没有可断言的最上层窗；看 $(target_dir "$id")/log 或换 GESTURE_APK_FLOWS_TARGET=mpv"
+		return 0
+	fi
+	ex0=$(execute_lines)
+	swipe_left_edge "$tr" >>"$LOG" 2>&1 || rc=$?
+	diag "hold-swipe rc=$rc"
+	sleep "$SETTLE"
+	win_post=$(dctl windows)
+	printf '%s\n' "${win_post:-}" >"$LOGDIR/windows-post.txt"
+	ex1=$(execute_lines)
+	target_kill "$id"
+	OWNED=()
+	if [ -n "$ex0" ] && [ -n "$ex1" ]; then
+		if [ "$ex1" -gt "$ex0" ]; then
+			side="；旁证：$BACK_LOG 新增 $((ex1 - ex0)) 行"
+		else
+			side="；旁证：$BACK_LOG 无新增行（$ex0→$ex1）"
+		fi
+	else
+		side="；旁证不可读（$BACK_LOG）"
+	fi
+	if windows_has "$win_post" "$id"; then
+		record back-swipe-osk FAIL "左缘内滑后靶子仍在（id=$id；transform=$tr；attach=${ATTACH_MS}ms；手势 rc=$rc）⇒ 未 pop/关闭$side"
+		return 0
+	fi
+	record back-swipe-osk PASS "左缘内滑（物理左缘 x=$EDGE_X→$((EDGE_X + SWIPE_IN)) @y=$EDGE_Y，transform=$tr，几何 $GEOM）后靶子 id=$id 从 wlrctl 列表消失$side"
+	return 0
+}
+
+# --------------------------------------------------------------------------- 流程：T36b back-swipe-fullscreen
+# **默认不碰用户的 mpv**：只读它的进程数/窗口/像素。全屏靶子 = 自建件（$MPV_BIN），
+# 没有该件 ⇒ SKIP + 给部署命令（不自作主张往设备上装东西）。
+mpv_present() { dsh "test -x $MPV_BIN && echo yes || echo no" | tail -1; }
+
+cmd_back_swipe_fullscreen() {
+	local id mpv_n have tr out win_pre fs_pre st_pre ex0 ex1 rc=0 win_post fs_post st_post verdict detail side i
+	id=$(target_id)
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] %-18s 只读取证用户 mpv（ps 计数 + windows + grab；绝不 kill/pause/重启）\n' back-swipe-fullscreen
+		printf '[dry-run] %-18s 起自建全屏靶子：%s --force-window --idle --fullscreen --title=%s（缺该件 ⇒ SKIP）\n' "" "$MPV_BIN" "$id"
+		printf '[dry-run] %-18s pre: fullscreen（须 state=yes）→ 同一条左缘内滑 → post: id 消失 或 全屏标志 是→否 ⇒ PASS；仍在且仍全屏 ⇒ FAIL\n' ""
+		printf '[dry-run] %-18s --restore 只重启自建靶子（默认不动任何播放状态，也不动用户的 mpv）\n' ""
+		return 0
+	fi
+	# ① 现场取证（只读）：用户的 mpv 在不在
+	mpv_n=$(dsh 'ps -eo comm | grep -cx mpv' | tr -dc '0-9')
+	diag "用户 mpv 进程数=${mpv_n:-0}（本流程不 kill、不暂停、不重启它）"
+	printf 'user_mpv_count=%s\n' "${mpv_n:-0}" >"$LOGDIR/user-mpv.txt"
+	# ② 前置：全屏靶子件在位
+	if [ "$(mpv_present)" != yes ]; then
+		record back-swipe-fullscreen SKIP "设备无全屏靶子 $MPV_BIN（不自作主张装）。装法见报告 §前置；或 GESTURE_APK_FLOWS_MPV_BIN=<已有全屏件> 重跑"
+		return 0
+	fi
+	TARGET_KIND=mpv
+	if ! gesture_preflight back-swipe-fullscreen "$id"; then
+		[ "${STS[-1]:-}" = FAIL ] && return 1
+		return 0
+	fi
+	tr=$(printf '%s' "$(read_display)" | sed -n 's/.*transform=\([0-9]*\).*/\1/p')
+	[ -n "$tr" ] || tr=90
+	# ③ 等它的 toplevel 出现（全屏窗必须真的在）
+	i=0
+	win_pre=""
+	while [ "$i" -lt "$MPV_WAIT_WINDOWS" ]; do
+		win_pre=$(dctl windows)
+		printf '%s\n' "${win_pre:-}" | grep -qF -- "$id" && break
+		sleep 1
+		i=$((i + 1))
+	done
+	printf '%s\n' "${win_pre:-}" >"$LOGDIR/windows-pre.txt"
+	if ! windows_has "$win_pre" "$id"; then
+		target_kill "$id"
+		OWNED=()
+		record back-swipe-fullscreen SKIP "全屏靶子的窗口 ${MPV_WAIT_WINDOWS}s 内没出现（id=$id）⇒ 无从断言全屏；看 $(target_dir "$id")/log"
+		return 0
+	fi
+	# ④ 基线：全屏标志必须是「是」，否则判据失效（不盲注射手势）
+	fs_pre=$(dsh "timeout 12 $AS_USER wlrctl toplevel app_id $(printf '%q' "$id") fullscreen 2>/dev/null; true")
+	printf '%s\n' "$fs_pre" >"$LOGDIR/fullscreen-pre.txt"
+	st_pre=$(fullscreen_state "$fs_pre" "$id")
+	if [ "$st_pre" != yes ]; then
+		target_kill "$id"
+		OWNED=()
+		record back-swipe-fullscreen SKIP "靶子的全屏基线不是「是」（state=$st_pre）⇒ 判据失效，不注射手势（先确认靶子真进全屏）"
+		return 0
+	fi
+	grab_frame pre-full.png || diag "警告：全屏态截图失败（主判据走窗口面，不受影响）"
+	# ⑤ 手势 + 断言
+	ex0=$(execute_lines)
+	swipe_left_edge "$tr" >>"$LOG" 2>&1 || rc=$?
+	diag "hold-swipe rc=$rc"
+	sleep "$SETTLE"
+	win_post=$(dctl windows)
+	printf '%s\n' "${win_post:-}" >"$LOGDIR/windows-post.txt"
+	fs_post=$(dsh "timeout 12 $AS_USER wlrctl toplevel app_id $(printf '%q' "$id") fullscreen 2>/dev/null; true")
+	printf '%s\n' "$fs_post" >"$LOGDIR/fullscreen-post.txt"
+	st_post=$(fullscreen_state "$fs_post" "$id")
+	grab_frame post.png || true
+	ex1=$(execute_lines)
+	[ -n "$ex0" ] && [ -n "$ex1" ] && side="；旁证：$BACK_LOG $ex0→$ex1 行"
+	verdict=FAIL
+	if ! windows_has "$win_post" "$id"; then
+		verdict=PASS
+		detail="左缘内滑后全屏靶子 id=$id 从窗口列表消失（关窗或被摘全屏）；手势 rc=$rc，transform=$tr"
+	elif [ "$st_post" = no ]; then
+		verdict=PASS
+		detail="左缘内滑后靶子仍在但全屏标志 是→否（退出全屏）；id=$id 手势 rc=$rc"
+	elif [ "$st_post" = yes ]; then
+		detail="左缘内滑后靶子仍在全屏（全屏标志未变、id 仍在；手势 rc=$rc，transform=$tr）⇒ 未退出全屏也未关窗"
+	else
+		detail="左缘内滑后靶子状态读不出（state=$st_post；id=$id）⇒ 判据失效，按 FAIL 处理"
+	fi
+	# ⑥ 收尾：默认不动任何东西；--restore 只重启自建靶子（仍不碰用户的 mpv）
+	if [ "$RESTORE" = 1 ]; then
+		out=$(target_launch mpv "$id") || diag "--restore 重启失败：$(printf '%s' "${out:-}" | tr '\n' ' ' | cut -c1-120)"
+		diag "--restore：已重启自建全屏靶子（用户的 mpv 全程未动）"
+	fi
+	target_kill "$id"
+	OWNED=()
+	record back-swipe-fullscreen "$verdict" "$detail$side"
+	return 0
+}
+
+# --------------------------------------------------------------------------- 流程：T51 apk-roundtrip
+# 包名不写死：现场用 apk 工具自己的 AXML 解析器读（`plan --json`）⇒ 与安装路径同一个真源。
+apk_pkg_of() { # apk_pkg_of <apk> → 唯一包名（rc≠0 = 读不出/多包）
+	"$APK_TOOL" plan "$1" --json 2>>"$LOG" | python3 -c '
+import json,sys
+try:
+    d=json.load(sys.stdin)
+except Exception as exc:
+    sys.stderr.write("plan JSON 解析失败: %s\n" % exc); sys.exit(1)
+pk=d.get("packages") or []
+if len(pk)!=1:
+    sys.stderr.write("期望恰好 1 个包，实际 %d\n" % len(pk)); sys.exit(1)
+print(pk[0]["package"])
+'
+}
+
+cmd_apk_roundtrip() {
+	local src=$APK_PATH apk pkg bytes pre pkgs0 n0 pkgs1 n1 inst rc_i un rc_u pkgs2 n2 third data
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] %-18s 选包：%s → 尺寸门 ≤%s B（超 ⇒ FAIL）→ 读包名：%s plan --json\n' \
+			apk-roundtrip "${src:-$DEFAULT_APK 或 $FALLBACK_APK}" "$APK_MAX_BYTES" "$APK_TOOL"
+		printf '[dry-run] %-18s pre: adb shell pm list packages（基线包数 n0，且必须查无该包）\n' ""
+		printf '[dry-run] %-18s install --ssh %s --serial auto --execute ⇒ assert: 逐字命中 package:<pkg> 且包数 = n0+1\n' "" "$SSH_TARGET"
+		printf '[dry-run] %-18s uninstall --execute ⇒ assert: 查无该包且包数回 n0（卸不掉先重试一次，仍不掉 ⇒ FAIL/BLOCKED）\n' ""
+		printf '[dry-run] %-18s 残留 0：pm list packages -3 查无 + adb shell ls /data/data 无同名目录 + 包数 == n0\n' ""
+		printf '[dry-run] %-18s GUI 面（装/卸提示窗）固定 SKIP：wlrctl 与 AT-SPI 都看不见 cell 内的窗（#753）\n' ""
+		return 0
+	fi
+	# ① 选包 + 尺寸门
+	if [ "$MAKE_APK" = 1 ]; then
+		make_apk "${src:-$DEFAULT_APK}" || {
+			record apk-roundtrip SKIP "造包失败 ⇒ 不装"
+			return 0
+		}
+		src=${src:-$DEFAULT_APK}
+	fi
+	if [ ! -f "${src:-}" ]; then
+		[ -f "$DEFAULT_APK" ] && src=$DEFAULT_APK
+		[ -f "${src:-}" ] || { [ -f "$FALLBACK_APK" ] && src=$FALLBACK_APK; }
+	fi
+	if [ ! -f "${src:-}" ]; then
+		record apk-roundtrip SKIP "没有小包可装（${APK_PATH:-未指定} / $DEFAULT_APK / $FALLBACK_APK 都不存在）⇒ 绝不碰 182 MB / 1.34 GB 的大包。造包：bash $SELF --make-apk"
+		record apk-gui SKIP "GUI 面（装/卸提示窗）随主项一起 SKIP：没装就没有窗"
+		return 0
+	fi
+	bytes=$(wc -c <"$src" 2>/dev/null || echo 0)
+	if [ "${bytes:-0}" -gt "$APK_MAX_BYTES" ] && [ "$FORCE" != 1 ]; then
+		record apk-roundtrip FAIL "apk=$src 有 $bytes B > 上限 $APK_MAX_BYTES B ⇒ 拒绝（工单：不要拿大包做 roundtrip；确认要装加 --force）"
+		return 0
+	fi
+	# ② 包名
+	pkg=$(apk_pkg_of "$src") || {
+		record apk-roundtrip FAIL "读不出唯一包名（apk_install.py plan 失败 / 包内含多个包？）：$src"
+		return 0
+	}
+	printf 'package=%s\napk=%s\nbytes=%s\n' "$pkg" "$src" "$bytes" >"$LOGDIR/apk.txt"
+	diag "package=$pkg apk=$src ($bytes B)"
+	# ③ 基线
+	pkgs0=$(dsh "timeout $PM_TIMEOUT adb shell pm list packages" | sed -e 's/\r$//')
+	if [ -z "$pkgs0" ]; then
+		record apk-roundtrip SKIP "读不到 cell 的应用列表（adb shell pm list packages 空）⇒ 基线无从建立，不装"
+		return 0
+	fi
+	printf '%s\n' "$pkgs0" >"$LOGDIR/pm-pre.txt"
+	n0=$(pkg_count "$pkgs0")
+	if pkgs_has "$pkgs0" "$pkg"; then
+		record apk-roundtrip SKIP "目标包 $pkg 已装着 ⇒ 先卸掉再跑（覆盖装不算 roundtrip，也会让「包数 +1」失真）"
+		return 0
+	fi
+	# ④ 装
+	inst=$("$APK_TOOL" install "$src" --ssh "$SSH_TARGET" --serial auto --execute --json 2>>"$LOG")
+	rc_i=$?
+	printf '%s\n' "$inst" >"$LOGDIR/install.json"
+	diag "install rc=$rc_i"
+	if [ "$rc_i" != 0 ]; then
+		record apk-roundtrip FAIL "install 失败（rc=$rc_i）：$(printf '%s' "${inst:-}" | tr '\n' ' ' | cut -c1-220)"
+		return 0
+	fi
+	sleep 1
+	pkgs1=$(dsh "timeout $PM_TIMEOUT adb shell pm list packages" | sed -e 's/\r$//')
+	printf '%s\n' "${pkgs1:-}" >"$LOGDIR/pm-after-install.txt"
+	n1=$(pkg_count "${pkgs1:-}")
+	if ! pkgs_has "${pkgs1:-}" "$pkg" || [ "$n1" != "$((n0 + 1))" ]; then
+		record apk-roundtrip FAIL "装后断言失败：命中=$(pkgs_has "${pkgs1:-}" "$pkg" && echo yes || echo no) 包数 $n0→${n1:-?}（应为 +1）"
+		pkgs_has "${pkgs1:-}" "$pkg" && dsh "timeout $PM_TIMEOUT adb uninstall $pkg" >>"$LOG" 2>&1 || true
+		return 0
+	fi
+	# ⑤ 卸（工具的 uninstall 是 fail-closed：目标不在就拒绝 ⇒ 重试不会误伤）
+	un=$("$APK_TOOL" uninstall "$pkg" --ssh "$SSH_TARGET" --serial auto --execute --json 2>>"$LOG")
+	rc_u=$?
+	printf '%s\n' "$un" >"$LOGDIR/uninstall.json"
+	diag "uninstall rc=$rc_u"
+	pkgs2=$(dsh "timeout $PM_TIMEOUT adb shell pm list packages" | sed -e 's/\r$//')
+	printf '%s\n' "${pkgs2:-}" >"$LOGDIR/pm-after-uninstall.txt"
+	if pkgs_has "${pkgs2:-}" "$pkg"; then
+		diag "卸后仍在 ⇒ 重试一次 adb uninstall"
+		dsh "timeout $PM_TIMEOUT adb uninstall $pkg" >>"$LOG" 2>&1 || true
+		sleep 2
+		pkgs2=$(dsh "timeout $PM_TIMEOUT adb shell pm list packages" | sed -e 's/\r$//')
+		printf '%s\n' "${pkgs2:-}" >"$LOGDIR/pm-after-uninstall-retry.txt"
+	fi
+	if pkgs_has "${pkgs2:-}" "$pkg"; then
+		record apk-roundtrip FAIL "BLOCKED：装上了但卸不掉（$pkg 仍在 pm 列表；uninstall rc=$rc_u）⇒ 需人工：adb uninstall $pkg"
+		return 1
+	fi
+	n2=$(pkg_count "${pkgs2:-}")
+	# ⑥ 残留 0
+	third=$(dsh "timeout $PM_TIMEOUT adb shell pm list packages -3" | sed -e 's/\r$//')
+	printf '%s\n' "$third" >"$LOGDIR/pm-third-party.txt"
+	data=$(dsh "timeout 20 adb shell ls /data/data 2>/dev/null" | sed -e 's/\r$//')
+	printf '%s\n' "$data" >"$LOGDIR/data-dir.txt"
+	if ! residue_ok "$pkg" "$third" "$data" "$n0" "$n2"; then
+		record apk-roundtrip FAIL "残留非 0：三方列表命中=$(pkgs_has "$third" "$pkg" && echo yes || echo no) /data/data 命中=$(printf '%s\n' "$data" | grep -qxF -- "$pkg" && echo yes || echo no) 包数 $n0→$n2（应相等）"
+		return 0
+	fi
+	record apk-roundtrip PASS "roundtrip 通：$pkg 装后 pm 逐字命中且包数 $n0→$n1，卸后查无且包数回 $n2（=$n0）；残留 0（三方列表无 $pkg、/data/data 无 $pkg）"
+	record apk-gui SKIP "装/卸提示窗在 **cell 内**：wlrctl（wlr-foreign-toplevel）与 AT-SPI 都只覆盖宿主侧，看不见容器内窗口（#753 同源）⇒ 本机判不了；要判需 cell 内 uiautomator dump（未做，见报告 §T51-GUI）"
+	[ "$KEEP_APK" = 1 ] || dsh "rm -f /tmp/apk-install/$(basename "$src")" >>"$LOG" 2>&1 || true
+	return 0
+}
+
+# --------------------------------------------------------------------------- dry-run 计划
+plan_line() {
+	case "$1" in
+	back-swipe-osk) echo "$DC windows/unlock/grab + uinput-touch hold-swipe $EDGE_X $EDGE_Y $((EDGE_X + SWIPE_IN)) $EDGE_Y $ATTACH_MS 20 # 判据：靶子 id 从窗口列表消失" ;;
+	back-swipe-fullscreen) echo "只读取证 mpv + $MPV_BIN --fullscreen 起靶子 + 同一条 hold-swipe # 判据：id 消失 或 全屏标志 是→否" ;;
+	apk-roundtrip) echo "$APK_TOOL install/uninstall --ssh $SSH_TARGET --execute + adb shell pm list packages # 判据：逐字命中 + 包数 ±1 + 残留 0" ;;
+	esac
+}
+run_dry() {
+	echo "# gesture-apk-flows --dry-run（默认）：只打印将执行的调用，不连设备、不建日志目录、不取锁"
+	local f
+	for f in "$@"; do
+		echo "--- $f"
+		"$(flow_fn "$f")"
+		printf '[dry-run] %-8s %s\n' plan "$(plan_line "$f")"
+	done
+	echo "== dry-run：$# 项；真跑加 --go。退码 0=无 FAIL（允许 SKIP）/1=有 FAIL/2=用法错/3=前置缺失或不可达 =="
+	return 0
+}
+
+# --------------------------------------------------------------------------- 收尾（只清自己的东西）
+cleanup() {
+	local id
+	for id in "${OWNED[@]:-}"; do
+		[ -n "$id" ] || continue
+		target_kill "$id"
+	done
+}
+trap 'cleanup' EXIT INT TERM
+
+run_all() {
+	mkdir -p "$LOGDIR"
+	local f
+	for f in "$@"; do
+		LOG=$LOGDIR/${f}.log
+		: >"$LOG"
+		"$(flow_fn "$f")" || {
+			[ "${STS[-1]:-}" = FAIL ] || record "$f" FAIL "流程内部返回非 0（见 $LOG）"
+		}
+	done
+	[ "$NFAIL" -gt 0 ] && return 1
+	return 0
+}
+
+if [ "$DRY" = 1 ]; then
+	rc=0
+	run_dry "${SEL[@]}" || rc=$?
+	exit "$rc"
+fi
+
+# ---- --go 的真实入口：前置检查（缺依赖 ⇒ rc=3）----
+[ -x "$DC" ] || { echo "gesture-apk-flows: 缺可执行的 device-ctl：$DC" >&2; exit 3; }
+command -v python3 >/dev/null 2>&1 || { echo "gesture-apk-flows: 宿主缺 python3（plan --json / 造包要用）" >&2; exit 2; }
+for f in "${SEL[@]}"; do
+	[ "$f" != apk-roundtrip ] && continue
+	[ -f "$APK_TOOL" ] || { echo "gesture-apk-flows: 缺 apk 工具 $APK_TOOL（APK_INSTALL_TOOL 可覆盖）" >&2; exit 3; }
+done
+mkdir -p "$LOGDIR"
+LOG=$LOGDIR/main.log
+: >"$LOG"
+export LOCK_WAIT
+out=$(dctl wait-ssh "$SSH_WAIT") || {
+	echo "gesture-apk-flows: 设备不可达（wait-ssh rc≠0）：$out" >&2
+	exit 3
+}
+printf '%s\n' "$out" >>"$LOG"
+dctl windows >>"$LOG" 2>&1 || true
+dctl lock-state >>"$LOG" 2>&1 || true
+printf 'geom=%s edge_x=%s edge_y=%s swipe_in=%s attach_ms=%s settle=%s target=%s\n' \
+	"$GEOM" "$EDGE_X" "$EDGE_Y" "$SWIPE_IN" "$ATTACH_MS" "$SETTLE" "$TARGET_KIND" >>"$LOG"
+rc=0
+run_all "${SEL[@]}" || rc=$?
+if [ "$JSON" = 1 ]; then
+	print_json "$rc"
+else
+	echo "== $NPASS PASS / $NFAIL FAIL / $NSKIP SKIP =="
+	echo "日志：$LOGDIR/（每项一个 .log；windows-{pre,post}.txt、fullscreen-{pre,post}.txt、pm-*.txt、install.json、uninstall.json、frames/*.png）"
+	case "$rc" in
+	0) echo "结论：无 FAIL（SKIP 不影响退码；SKIP 的理由里点明缺什么、怎么补）" ;;
+	1) echo "结论：有 FAIL —— 看对应 .log 与 pre/post 三份对照（windows / fullscreen / pm）" ;;
+	esac
+fi
+if [ "$NFAIL" -gt 0 ]; then exit 1; fi
+exit 0

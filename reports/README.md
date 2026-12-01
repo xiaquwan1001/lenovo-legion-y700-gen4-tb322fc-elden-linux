@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：944
+- 报告总数：946
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -100,6 +100,7 @@
 | `d16` | 2 | `d16-sensorproxy-sync-20261127.md` |
 | `d18` | 2 | `d18-kbd-settings-v1-20261130.md` |
 | `d19` | 2 | `d19-apss-wdt-prep-20261125.md` |
+| `d23` | 2 | `d23-kdump-20261201.md` |
 | `d3` | 2 | `d3-ime-userdir-fallback-20261124.md` |
 | `debian` | 2 | `debian-root-accounts-sensors-20261026.md` |
 | `docs` | 2 | `docs-slim-20261114.md` |
@@ -1284,6 +1285,11 @@
 
 - `d19-apss-wdt-prep-20261125.md` — D19 候选②：SM8750 APSS watchdog —— DT(+binding) 备料（2026-11-25，**不投递**）
 - `d19-gunyah-wdt-20261125.md` — D19 遗留项收口：Gunyah hyp watchdog 候选核件（2026-11-25）
+
+## `d23`（2）
+
+- `d23-kdump-20261201.md` — D23 崩溃取证 = kdump 路线实测否证（2026-12-01，4 轮上机）
+- `d23-kdump-prep-20261201.md` — D23 崩溃取证通道 — kdump 可行性实测的**主机侧备料**（2026-12-01，未碰设备）
 
 ## `d3`（2）
 

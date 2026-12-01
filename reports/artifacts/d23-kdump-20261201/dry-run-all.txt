@@ -1,0 +1,130 @@
+[d23] mode=dry-run（只打印）  phase=all  SER=HA2EXB0E TAB=root@192.168.7.1
+[d23] —— 预检（主机侧，不碰设备）——
+[d23] image      : /home/xuqianhui/y700-elden/out/d23-kdump-20261201/boot-elden-vk199-crashkernel.img
+[d23] img_sha256 : e326fd0b6aa14d1ab9e0ee541f0f982a1fe00a3fb0c097f3e8150183ea7c86ce
+[d23] base_sha256: 90bbd750f771d70e02a1659a1eb6618e67644665f17a6c1dd5bc3ea3bc99f97f  （/home/xuqianhui/y700-elden/out/boot-elden-vk199.img；登记值 90bbd750f771d70e02a1659a1eb6618e67644665f17a6c1dd5bc3ea3bc99f97f）
+[d23] cmdline    : console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=512M
+[d23] 工具：device-ctl=ok  fastboot=/home/xuqianhui/.local/opt/platform-tools/fastboot  lock=free (/tmp/elden-device-root_192_168_7_1_.lock)
+[d23] ① 投放（零写盘 fastboot boot，不碰任何槽）
+[dry-run] #host Linux → bootloader（PITFALLS #712：reboot bootloader 软路径，实测 ~21 s）
+[dry-run] $ timeout -k 10 240 /home/xuqianhui/y700-elden/scripts/to-bootloader.sh
+[dry-run] #host 零写盘投放测试件
+[dry-run] $ timeout -k 2 30 /home/xuqianhui/.local/opt/platform-tools/fastboot -s HA2EXB0E boot /home/xuqianhui/y700-elden/out/d23-kdump-20261201/boot-elden-vk199-crashkernel.img   # 输出先落文件再读，绝不进管道（#584）
+[d23] 已投放；下一步等 SSH 回来（不在此处再发 fastboot，#585）
+[d23] ② 等 SSH 回来 + 断言 kexec_crash_size = 536870912
+[dry-run] #host wait_ssh_up 300 3      # 一有响应就返回（lib-fastboot.sh）
+[dry-run] #ssh root@192.168.7.1
+[dry-run] | set -u
+[dry-run] | echo "UTS=$(uname -r)"
+[dry-run] | echo "CMDLINE=$(cat /proc/cmdline)"
+[dry-run] | echo "BOOT_ID=$(cat /proc/sys/kernel/random/boot_id)"
+[dry-run] | echo "UPTIME_S=$(cut -d. -f1 /proc/uptime)"
+[dry-run] | SZ=$(cat /sys/kernel/kexec_crash_size)
+[dry-run] | echo "KEXEC_CRASH_SIZE=$SZ"
+[dry-run] | echo "KEXEC_CRASH_LOADED=$(cat /sys/kernel/kexec_crash_loaded)"
+[dry-run] | echo "MEMORY_MIB=$(sed -n "s/^MemTotal:[[:space:]]*\([0-9]*\) kB$/\1/p" /proc/meminfo | awk "{printf \"%.1f\", \$1/1048576}")"
+[dry-run] | dmesg | grep -iE "crashkernel|Reserved|kexec" | tail -20 | sed "s/^/DMESG: /"
+[dry-run] | ls -l /boot | sed -n "1,20p" | sed "s/^/BOOT: /"
+[dry-run] | [ -f /proc/config.gz ] && zcat /proc/config.gz | grep -E "^CONFIG_(CRASH_DUMP|PROC_VMCORE|KEXEC|KEXEC_FILE|KDUMP_TRANSPARENT)" | sed "s/^/CFG: /"
+[dry-run] | ls -l /lib/modules/$(uname -r)/vmlinuz /lib/modules/$(uname -r)/Image /boot/vmlinuz-$(uname -r) /boot/Image /boot/initrd.img-$(uname -r) /boot/initrd.img 2>&1 | sed "s/^/KERNELFILE: /"
+[dry-run] | 
+[d23] ③ 设备装包：kexec-tools kdump-tools makedumpfile
+[dry-run] #ssh root@192.168.7.1
+[dry-run] | set -u
+[dry-run] | # apt 的 rc 单独落变量再打（PITFALLS #669：`cmd | tail` 之后的 $? 是管道的 rc，不是 apt 的）
+[dry-run] | apt-get install -y kexec-tools kdump-tools makedumpfile > /tmp/d23-apt.log 2>&1
+[dry-run] | echo "APT_RC=$?"
+[dry-run] | tail -25 /tmp/d23-apt.log
+[dry-run] | command -v kdump-config || echo "MISSING: kdump-config"
+[dry-run] | command -v kexec        || echo "MISSING: kexec"
+[dry-run] | command -v makedumpfile || echo "MISSING: makedumpfile（→ 产物名会是 vmcore.<ts>，不是 dump.<ts>）"
+[dry-run] | kdump-config show 2>&1 | sed "s/^/KSHOW: /"
+[dry-run] | 
+[d23] ④ 写设备 /etc/default/kdump-tools（真字段名见脚本头注）
+[dry-run] #host 生成 /etc/default/kdump-tools 内容如下：
+[dry-run] | # /etc/default/kdump-tools — D23 kdump 可行性实测（scripts/d23-kdump-run.sh 生成，2026-12-01）
+[dry-run] | # 字段名以本版本 kdump-config（Debian/Ubuntu kdump-tools 1.10.7 系列）为准：
+[dry-run] | #   KDUMP_SAVEDIR / KDUMP_KERNELVER / KDUMP_IMMEDIATE_REBOOT 在本版本**不存在**，
+[dry-run] | #   等价物 = KDUMP_COREDIR / KDUMP_KERNEL|KDUMP_INITRD 直指 $(uname -r) 的 /boot 件 / KDUMP_FAIL_CMD。
+[dry-run] | USE_KDUMP=1
+[dry-run] | 
+[dry-run] | # crash 内核 = 当前在跑的那套（boot.img 里的 Image.gz 会被解到 /boot/Image，initramfs 见 ②③ 的自检输出）
+[dry-run] | KDUMP_KERNEL=/boot/Image
+[dry-run] | KDUMP_INITRD=/boot/initrd.img
+[dry-run] | 
+[dry-run] | # vmcore 落盘目录（= 任务书里的 KDUMP_SAVEDIR=/var/crash）
+[dry-run] | KDUMP_COREDIR=/var/crash
+[dry-run] | 
+[dry-run] | # 转储失败也要复位（等价任务书的 KDUMP_IMMEDIATE_REBOOT=1；本版本默认即 reboot -f，这里写明）
+[dry-run] | KDUMP_FAIL_CMD="reboot -f"
+[dry-run] | 
+[dry-run] | # 转储本身失败/成功之后由 kdump-tools-dump.service 走正常关机→复位；
+[dry-run] | # 主机侧的复位判据见 scripts/d23-kdump-run.sh 头注（15 s 内复位且 /var/crash 空 = 否证条件 3）
+[dry-run] | KDUMP_DUMP_DMESG=1
+[dry-run] | MAKEDUMP_ARGS="-c -d 31"
+[dry-run] #host device-ctl put（scp + 两侧 sha256 + 原子 mv，#800）
+[dry-run] $ /home/xuqianhui/y700-elden/scripts/device-ctl put <临时文件> /etc/default/kdump-tools.new --mode 644
+[dry-run] #ssh root@192.168.7.1
+[dry-run] | set -u
+[dry-run] | # 备份原件 → 原子换上 → 复核（POSIX sh，设备侧写法）
+[dry-run] | [ -f /etc/default/kdump-tools ] && cp -a /etc/default/kdump-tools /etc/default/kdump-tools.d23-bak || true
+[dry-run] | mv -f /etc/default/kdump-tools.new /etc/default/kdump-tools || exit 1
+[dry-run] | echo "--- /etc/default/kdump-tools (生效版) ---"
+[dry-run] | grep -vE "^[[:space:]]*#|^[[:space:]]*$" /etc/default/kdump-tools
+[dry-run] | sha256sum /etc/default/kdump-tools
+[dry-run] | 
+[dry-run] #ssh root@192.168.7.1
+[dry-run] | set -u
+[dry-run] | K=$(uname -r)
+[dry-run] | for c in /boot/Image /boot/Image.gz /boot/vmlinuz-$K /boot/vmlinux-$K; do
+[dry-run] | 	[ -e "$c" ] && echo "KERNEL_CAND: $c $(file -b "$c" 2>/dev/null | cut -c1-60)"
+[dry-run] | done
+[dry-run] | for c in /boot/initrd.img /boot/initrd.img-$K; do
+[dry-run] | 	[ -e "$c" ] && echo "INITRD_CAND: $c $(wc -c <"$c")"
+[dry-run] | done
+[dry-run] | echo "UNAME_R=$K"
+[d23] ⑤ kdump-config test（干跑，给出真实 kexec 命令行）+ load + 断言
+[dry-run] #ssh root@192.168.7.1
+[dry-run] | kdump-config test 2>&1 | sed "s/^/KTEST: /"
+[dry-run] #ssh root@192.168.7.1
+[dry-run] | set -u
+[dry-run] | kdump-config load; echo "LOAD_RC=$?"
+[dry-run] | kdump-config show 2>&1 | sed "s/^/KSHOW: /"
+[dry-run] | echo "KEXEC_CRASH_LOADED=$(cat /sys/kernel/kexec_crash_loaded)"
+[dry-run] | echo "KEXEC_CRASH_SIZE=$(cat /sys/kernel/kexec_crash_size)"
+[dry-run] | 
+[d23] ✅ ①–⑤ 完成。触发（会整机复位）在 ⑥：--phase trigger --go
+[d23] ⑥ 触发：echo c > /proc/sysrq-trigger（cmdline 的 panic=15 ⇒ panic 后 15 s 复位）
+[d23] 下面四条 + READBACK 就是 --go 真跑的串（单一来源，不是复述）
+[dry-run] #ssh root@192.168.7.1 cat /sys/kernel/kexec_crash_loaded   # 前置断言：kexec_crash_loaded 必须 =1，否则这次 panic 只是普通重启
+[dry-run] #ssh root@192.168.7.1 cat /proc/sys/kernel/random/boot_id   # 拍复位前指纹（boot_id）
+[dry-run] #ssh root@192.168.7.1 cut -d. -f1 /proc/uptime   # 拍复位前指纹（uptime）
+[dry-run] #ssh root@192.168.7.1 "date -u +D23_TRIGGER_<ts> > /dev/kmsg; echo 1 > /proc/sys/kernel/sysrq; sync; echo c > /proc/sysrq-trigger"   # 预期：连接被切断
+[dry-run] #host wait_ssh_up 900 5      # panic→转储→复位→网络回来的总预算（期间不得再发 fastboot/长连 ssh，#585）
+[dry-run] #ssh root@192.168.7.1 cat /proc/sys/kernel/random/boot_id   # 换代判据①：boot_id 必须变
+[dry-run] #ssh root@192.168.7.1 cut -d. -f1 /proc/uptime   # 换代判据②：uptime 必须变小（同 cmdline 的 kexec 跳转也判得出）
+[dry-run] #ssh root@192.168.7.1 <READBACK_CMD 逐字执行>
+[dry-run] | set -u
+[dry-run] | echo "BOOT_ID=$(cat /proc/sys/kernel/random/boot_id)"
+[dry-run] | echo "UPTIME_S=$(cut -d. -f1 /proc/uptime)"
+[dry-run] | echo "CMDLINE=$(cat /proc/cmdline)"
+[dry-run] | echo "KEXEC_CRASH_SIZE=$(cat /sys/kernel/kexec_crash_size)"
+[dry-run] | echo "KEXEC_CRASH_LOADED=$(cat /sys/kernel/kexec_crash_loaded)"
+[dry-run] | echo "--- /var/crash ---"
+[dry-run] | ls -lR /var/crash 2>&1 | head -40
+[dry-run] | echo "--- 产物识别（判据 = ELF64 core）---"
+[dry-run] | find /var/crash -mindepth 2 -maxdepth 2 -type f 2>/dev/null | sort | while read -r f; do
+[dry-run] | 	printf "FILE\t%s\t%s\t%s\n" "$f" "$(wc -c <"$f")" "$(file -b "$f" 2>/dev/null | cut -c1-70)"
+[dry-run] | done
+[dry-run] | echo "--- 最新 dump 件前 64 字节（ELF 头 = 7f 45 4c 46）---"
+[dry-run] | LATEST=$(find /var/crash -mindepth 2 -maxdepth 2 -type f \( -name "dump.*" -o -name "vmcore*" \) 2>/dev/null | sort | tail -1)
+[dry-run] | echo "LATEST=$LATEST"
+[dry-run] | if [ -n "$LATEST" ]; then od -An -tx1 -N64 "$LATEST" | sed "s/^/HEX: /"; fi
+[dry-run] | echo "--- 本次启动（复位后内核）的 kdump/kexec 相关 dmesg ---"
+[dry-run] | dmesg | grep -iE "kdump|kexec|crash|vmcore" | tail -20 | sed "s/^/DMESG: /"
+[dry-run] | echo "--- 上次启动（= panic + 转储那一次）的服务日志 ---"
+[dry-run] | journalctl -b -1 -u kdump-tools -u kdump-tools-dump --no-pager 2>&1 | tail -30 | sed "s/^/JOURNAL-1: /"
+[dry-run] | 
+[dry-run] #判据：/var/crash/<ts>/ 里出现 ELF64 core（file 认出 "ELF 64-bit ... core file"）= PASS
+[dry-run] #      15 s 内复位且 /var/crash 空 = 否证条件 3；vmcore 全零/ECC 类错乱 = 否证条件 4
+[d23] 完成（mode=dry-run phase=all）

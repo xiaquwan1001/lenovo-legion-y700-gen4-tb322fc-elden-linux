@@ -1,0 +1,979 @@
+#!/bin/bash
+# osk-flows.sh — 把 phosh/Stevia 侧四件「真人手指」验收改成**机器判据**（T55 / T49 / T58 / T28）
+# 自检：scripts/osk-flows-selftest.sh（`--selftest` 会 exec 到它）；判据细节：reports/osk-flows-20261201.md
+#
+# 为什么要这个脚本：`TASKS/NEXT.md` 里 T55/T49/T58/T28 的余项都写着「需真手指 / 需人」。
+# 但 `reports/` 里已经有两条实测改变了这件事：
+#   ① 注入触摸**点不动宿主 OSK（layer-shell）上的键**（#755 / reports/device-automation-inventory-20261130.md §G3），
+#      所以「拿坐标盲点 OSK 键」永远只能靠人；
+#   ② 但 **AT-SPI 的 DoAction 能按名字点 Stevia 的键**（reports/atspi-probe-20261130.md §4：
+#      锁屏数字键 = `button|点击`，就是这么点的；DoAction 实测返回 true）。
+# ⇒ 语义动作（AT-SPI）+ 控件文本读数（靶子件 `--dump`）能把这四件改成可判红的 check。
+# 本脚本因此**不**用坐标盲点当判据（AGENT-OPS §3），一切设备访问经 scripts/device-ctl。
+#
+# 用法（宿主侧运行）：
+#   scripts/osk-flows.sh --help                        # 完整说明
+#   scripts/osk-flows.sh all                           # 默认 = --dry-run：只打印将执行的 device-ctl 调用
+#   scripts/osk-flows.sh --go backspace                # 真跑 T55（会起一个自己的临时输入框，跑完关掉）
+#   scripts/osk-flows.sh --go all --json
+#   scripts/osk-flows.sh --selftest                    # 纯离线自检（device-ctl / a11y 全换桩，绝不连设备）
+#
+# 四项判据（逐项细节、判红理由、假绿风险、需人清单 = reports/osk-flows-20261201.md）：
+#   backspace T55   一次「删除动作」恰好删 1 个字符：靶子里 'abcde' → 'abcd'，第二次删除再 −1，
+#                   且正文里不得出现字面 'KEY_BACKSPACE'（stevia#127 那一面）。
+#                   ⚠ 判的是**删除语义**（OSK ⌫ 经 layout/0006 走的就是同一条 delete_surrounding_text）；
+#                   「手指落在 ⌫ 图标上」那一维仍需人（见报告 §T55 边界）。
+#   keypad    T49   数字面板 → 布局菜单 → 出现精确名 `Keypad` → DoAction 点它 → 又回到数字面板。
+#                   判据 = Stevia 数字键 a11y 节点数 pre(≤基线) → mid(≥1，菜单开着) → post(≥1 且 == mid)。
+#                   注入触摸到不了 OSK ⇒ STEVIA_A11Y≠enabled 时 SKIP（不假装能判）。
+#   completion T58  completion 模式的输入框被**真实点击**（真指针 BTN_LEFT，非 `ydotool click`——
+#                   本机实测它是静默空操作）之后，文本能提交上屏：CLICKS 增加 且 提交文本非空。
+#                   ⚠ **不含真人口述**：那一段仍需人（或 --use-bridge 灌 fixture wav）。
+#   popup     T28   本机**判不了** ⇒ 固定 SKIP 并点名仍需人：可视层要在真会话里独占 IM 座位，
+#                   而 phoc 恒把 IM 中继给 Stevia，停 OSK 会让 gnome-session 判必需组件失败
+#                   （reports/phoc-ime-popup-visible-20261129.md §2.3）。
+#
+# 退出码：0 = 跑完且无 FAIL（允许 SKIP）；1 = 任一 FAIL；2 = 用法错；
+#         3 = 前置缺失（device-ctl / AT-SPI 实现件不在位，或 --go 后设备不可达）。
+# 日志：out/osk-flows/<ts>/{main.log,<flow>.log,plan.txt,uiclick.c,keypad-{pre,menu,post}.json}
+#
+# 纪律：
+#   * 一切设备访问经 $DEVICE_CTL 的**现成**子命令：wait-ssh / ssh / grab / windows / assert-window /
+#     ps / unlock / a11y-dump / assert-a11y / put / get。**本脚本无一处裸 ssh**，也不改 device-ctl；
+#     需要「一次往返跑一串设备命令」时用 `device-ctl ssh '<POSIX sh>'`（锁与 timeout -k 都在 device-ctl 里）。
+#   * 写设备文件只用 `device-ctl put`（PITFALLS #800：`ssh 'cat > f'` 会静默写 0 字节）。
+#   * 收尾只关**自己起的**靶子（按 app-id 精确匹配自己的命令行），绝不扫别人的进程/窗口
+#     —— 用户那扇 mpv 窗不归本脚本管（app-id 白名单式匹配，见 kill_target）。
+#
+# 环境覆盖（验收用的接缝；正常跑不需要设）：
+#   DEVICE_CTL=<path>             被调用的 device-ctl（默认 scripts/device-ctl；自检时指桩）
+#   ATSPI_PROBE=<path>            语义点选实现（默认 scripts/atspi-probe.sh；--apply 才真发 DoAction）
+#   STEVIA_A11Y=auto|enabled      设备上 phosh-osk-stevia 是否注册了 AT-SPI（现值需现读，见报告 §2）；
+#                                 非 enabled ⇒ keypad 判不了 ⇒ SKIP
+#   OSK_FLOWS_TARGET=<设备路径>    靶子件在设备上的路径（默认 /usr/local/bin/elden-osk-flow-target）
+#   OSK_FLOWS_TARGET_SRC=<本地路径> 靶子源件（默认 packaging/elden-userland/files/usr/local/bin/…）
+#   OSK_FLOWS_AUTO_INSTALL=1      靶子缺失时用 device-ctl put 自动装（默认 0 ⇒ SKIP 并打印装它的命令）
+#   OSK_FLOWS_OUT=<dir>           日志根（默认 out/osk-flows）
+#   OSK_FLOWS_SELFTEST=<path>     自检脚本（默认 scripts/osk-flows-selftest.sh）
+#   POPUP_PROBE=<path>            T28 探针件（只用于 --print-popup-plan 打印人工命令）
+#   OSK_FLOWS_CLICK_ABS_X/Y       真指针点击的标定值（先跑 --print-click-calib；未设 ⇒ completion SKIP）
+#   OSK_FLOWS_CLICK_HOLD_MS / OSK_FLOWS_CLICK_PRE_CMD   点击节奏 / 点击前的一条设备命令（保屏不 dim 等）
+#   OSK_FLOWS_CROP / OSK_FLOWS_MAE_THRESHOLD            备用像素判据（当前四项都用语义面）
+#   BACKSPACE_INITIAL / BACKSPACE_EXPECTED_AFTER / BACKSPACE_LITERAL   T55 判据常数
+#   KEYPAD_DIGIT_MIN / KEYPAD_BASELINE_MAX / KEYPAD_MENU_KEY_NAME / KEYPAD_MENU_ITEM_NAME   T49 判据常数
+#   SETTLE_LAUNCH / SETTLE_TAP / SETTLE_ACTION / SETTLE_POLL_STEP / SETTLE_ACTION_MAX        节奏
+#   VOSK_BRIDGE_UNIT / OSK_FLOWS_VOICE_FIXTURE          completion 的 --use-bridge 变体
+set -uo pipefail
+
+SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+
+DC=${DEVICE_CTL:-$ROOT/scripts/device-ctl}
+PROBE=${ATSPI_PROBE:-$ROOT/scripts/atspi-probe.sh}
+POPUP_PROBE=${POPUP_PROBE:-$ROOT/patches-userland/phoc-ime-popup-20261129/probe/popup-probe}
+TARGET_DEV=${OSK_FLOWS_TARGET:-/usr/local/bin/elden-osk-flow-target}
+TARGET_SRC=${OSK_FLOWS_TARGET_SRC:-$ROOT/packaging/elden-userland/files/usr/local/bin/elden-osk-flow-target}
+STEVIA_A11Y=${STEVIA_A11Y:-auto}
+RUNROOT=${OSK_FLOWS_OUT:-$ROOT/out/osk-flows}
+TARGET_MIN_BYTES=${OSK_FLOWS_TARGET_MIN_BYTES:-2000}
+
+# 节奏（设备侧注入设备每次 UI_DEV_CREATE/DESTROY 有 400 ms 建立 + 120 ms 收尾；连拍别小于 1 s）
+SETTLE_LAUNCH=${SETTLE_LAUNCH:-3}
+SETTLE_TAP=${SETTLE_TAP:-1.2}
+SETTLE_ACTION=${SETTLE_ACTION:-1.5}
+SETTLE_POLL_STEP=${SETTLE_POLL_STEP:-1}
+SETTLE_ACTION_MAX=${SETTLE_ACTION_MAX:-6}
+
+# T55 判据常数（「为什么不会恒 PASS」= reports/osk-flows-20261201.md §T55）
+BACKSPACE_INITIAL=${BACKSPACE_INITIAL:-abcde}
+BACKSPACE_EXPECTED_AFTER=${BACKSPACE_EXPECTED_AFTER:-abcd}
+BACKSPACE_LITERAL=${BACKSPACE_LITERAL:-KEY_BACKSPACE}
+
+# T49 判据常数。KEYPAD_BASELINE_MAX=0 是有意的：进入前屏上就该没有数字面板，
+# 若基线非 0 说明上一轮的东西还压着 ⇒ post==mid 会假绿，pre 断言先把这条路堵掉。
+KEYPAD_MENU_KEY_NAME=${KEYPAD_MENU_KEY_NAME:-layout-menu-symbolic}
+KEYPAD_MENU_ITEM_NAME=${KEYPAD_MENU_ITEM_NAME:-Keypad}
+KEYPAD_DIGIT_MIN=${KEYPAD_DIGIT_MIN:-1}
+KEYPAD_BASELINE_MAX=${KEYPAD_BASELINE_MAX:-0}
+
+# 备用像素判据（当前四项都用语义面；留着是为了上机后能把某项升级成「语义 + 像素」双证：
+# grab 两张 → mae_of A B → 与 MAE_THRESHOLD 比。标定：同页 0.000 / 换页 0.016…0.113）
+CROP=${OSK_FLOWS_CROP:-0,0,3040,1902}
+MAE_THRESHOLD=${OSK_FLOWS_MAE_THRESHOLD:-0.003}
+mae_over_threshold() { awk -v m="$1" -v t="$MAE_THRESHOLD" 'BEGIN { exit !(m > t) }'; }
+
+# 真指针点击标定值（grim 帧 3040x1902 = 物理像素；换算 px=3·Y_logical、py=3·(1013−X_logical)，
+# 实测自 reports/stevia-127-trace-20261201.md §3.1）。不做静态坐标表（#769）。
+CLICK_ABS_X=${OSK_FLOWS_CLICK_ABS_X:-}
+CLICK_ABS_Y=${OSK_FLOWS_CLICK_ABS_Y:-}
+CLICK_HOLD_MS=${OSK_FLOWS_CLICK_HOLD_MS:-80}
+
+VOSK_BRIDGE_UNIT=${VOSK_BRIDGE_UNIT:-elden-vosk-bridge.service}
+OSK_FLOWS_VOICE_FIXTURE=${OSK_FLOWS_VOICE_FIXTURE:-/var/lib/elden/voice/fixture.wav}
+
+GO=0 # --go 才真动设备（真正驱动分支的开关是下面的 DRY：--go ⇒ DRY=0）
+JSON=0
+DRY=1                                 # 默认 dry-run：不建日志目录、不取锁、不连设备
+SELFTEST_MODE=0
+LIST_ONLY=0
+PRINT_CLICK_CALIB=0
+USE_BRIDGE=0
+FLOW=""
+
+FLOWS="backspace keypad completion popup"
+
+usage() { sed -n '2,/^set -uo pipefail/p' "$SELF" | grep '^#' | sed 's/^# \{0,1\}//'; }
+
+die_usage() {
+	echo "osk-flows: $*" >&2
+	echo "用法：scripts/osk-flows.sh [--dry-run|--go] [--json] [--list] <backspace|keypad|completion|popup|all>" >&2
+	exit 2
+}
+
+# --------------------------------------------------------------------------- 参数
+
+for a in "$@"; do
+	case "$a" in
+	--go) # GO 只用于「--go + --print-click-calib」这类需要已建日志目录的诊断分支
+		GO=1
+		DRY=0
+		;;
+	--dry-run) DRY=1 ;;
+	--json) JSON=1 ;;
+	--list) LIST_ONLY=1 ;;
+	--selftest) SELFTEST_MODE=1 ;;
+	--use-bridge) USE_BRIDGE=1 ;;
+	--print-click-calib) PRINT_CLICK_CALIB=1 ;;
+	--print-popup-plan)
+		echo "--print-popup-plan 需要先初始化日志目录；与 --go 同用（见 --help 的 popup 一节）" >&2
+		die_usage "未知选项 '$a'"
+		;;
+	-h | --help) usage; exit 0 ;;
+	backspace | keypad | completion | popup | all)
+		[ -z "$FLOW" ] || die_usage "只接受一个流程名（已有 '$FLOW'，又来 '$a'）"
+		FLOW=$a ;;
+	-*) die_usage "未知选项 '$a'（--help）" ;;
+	*) die_usage "未知参数 '$a'（--help）" ;;
+	esac
+done
+
+if [ "$SELFTEST_MODE" = 1 ]; then
+	exec bash "${OSK_FLOWS_SELFTEST:-$ROOT/scripts/osk-flows-selftest.sh}"
+fi
+
+[ -n "$FLOW" ] || die_usage "缺流程名（$FLOWS / all）"
+if [ "$LIST_ONLY" = 1 ]; then
+	read -ra LIST_ARR <<<"$FLOWS"
+	printf '%s\n' "${LIST_ARR[@]}"
+	exit 0
+fi
+if [ "$FLOW" = all ]; then
+	read -ra SEL <<<"$FLOWS"
+else
+	SEL=("$FLOW")
+fi
+
+# --------------------------------------------------------------------------- 输出与记录
+
+TS=$(date +%Y%m%d-%H%M%S)
+LOGDIR=$RUNROOT/$TS
+LOG=/dev/null
+NPASS=0
+NFAIL=0
+NSKIP=0
+NAMES=()
+STS=()
+DETS=()
+
+diag() { printf '%s\n' "$*" >>"$LOG"; }
+
+record() { # record <name> <status> <detail>
+	NAMES+=("$1")
+	STS+=("$2")
+	DETS+=("$3")
+	case "$2" in
+	PASS) NPASS=$((NPASS + 1)) ;;
+	FAIL) NFAIL=$((NFAIL + 1)) ;;
+	SKIP) NSKIP=$((NSKIP + 1)) ;;
+	esac
+	[ "$JSON" = 1 ] || printf '[%s] %-11s %s\n' "$2" "$1" "$3"
+}
+
+json_escape() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | tr -d '\000-\037'; }
+
+print_json() { # print_json <rc>
+	local i sep=""
+	printf '{"device":"TB322FC/elden","rc":%s,"ok":%s,"logdir":"%s","summary":{"pass":%d,"fail":%d,"skip":%d},"checks":[' \
+		"$1" "$([ "$1" = 0 ] && echo true || echo false)" "$(json_escape "$LOGDIR")" \
+		"$NPASS" "$NFAIL" "$NSKIP"
+	for i in "${!NAMES[@]}"; do
+		printf '%s{"name":"%s","status":"%s","detail":"%s"}' "$sep" \
+			"$(json_escape "${NAMES[$i]}")" "${STS[$i]}" "$(json_escape "${DETS[$i]}")"
+		sep=","
+	done
+	printf ']}\n'
+}
+
+# --------------------------------------------------------------------------- 设备侧统一口
+
+DEV_UID=${DEV_UID:-1001}
+RUN_DIR=${RUN_DIR:-/run/user/$DEV_UID}
+# 与 device-ctl 的 AS_USER 同口径（root 裸跑 grim/wtype/靶子都连不上合成器会话）
+AS_USER="setpriv --reuid=$DEV_UID --regid=$DEV_UID --init-groups env HOME=$RUN_DIR XDG_RUNTIME_DIR=$RUN_DIR WAYLAND_DISPLAY=${WAYLAND_DISP:-wayland-0}"
+
+dctl() { # dctl <device-ctl 子命令> [参数...] → stdout+stderr = 输出，rc = device-ctl 的 rc
+	"$DC" "$@" 2>&1
+}
+
+# dsh <POSIX sh 片段> —— 经 device-ctl ssh 在设备上跑（root 身份；要会话身份时片段自带 $AS_USER）
+dsh() { dctl ssh "$1"; }
+
+remote_probe_json() { # remote_probe_json [max_depth] → stdout = probe --list --json 的数组，rc = probe rc
+	# 不在这里处理 --dry-run：调用方在 dry-run 分支里根本不会走到这里。
+	"$PROBE" --list --json --max-depth "${1:-12}" 2>>"$LOG"
+}
+
+probe_count() { # probe_count <json-file> <actions-ERE> <name-ERE> [app-ERE] -> 计数
+	# rc=1 表示 JSON 读不了 / 正则不合法（调用方必须当成「判不了」，不能当 0）
+	python3 - "$1" "$2" "$3" "${4:-}" <<'PY'
+import json
+import re
+import sys
+
+path, actions_re, name_re, app_re = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+try:
+    with open(path, encoding="utf-8") as fh:
+        rows = json.load(fh)
+except Exception as exc:
+    sys.stderr.write("probe_count: 读不到 probe JSON（%s）: %s\n" % (path, exc))
+    sys.exit(1)
+if not isinstance(rows, list):
+    sys.stderr.write("probe_count: JSON 顶层不是数组（probe --list --json 的形态变了？）\n")
+    sys.exit(1)
+try:
+    fa, fn = re.compile(actions_re), re.compile(name_re)
+    fapp = re.compile(app_re) if app_re else None
+except re.error as exc:
+    sys.stderr.write("probe_count: 正则不合法: %s\n" % exc)
+    sys.exit(1)
+n = 0
+for node in rows:
+    if not isinstance(node, dict):
+        continue
+    if fapp and not fapp.search(str(node.get("app") or "")):
+        continue
+    if not fa.search(" ".join(node.get("actions") or [])):
+        continue
+    if fn.search(str(node.get("name") or "")):
+        n += 1
+print(n)
+PY
+}
+
+probe_named_exact() { # probe_named_exact <json-file> <精确名> [app-ERE] -> 计数（不看 actions ⇒ 菜单项也数得到）
+	python3 - "$1" "$2" "${3:-}" <<'PY'
+import json
+import re
+import sys
+
+path, name, app_re = sys.argv[1], sys.argv[2], sys.argv[3]
+try:
+    with open(path, encoding="utf-8") as fh:
+        rows = json.load(fh)
+except Exception as exc:
+    sys.stderr.write("probe_named_exact: 读不到 probe JSON: %s\n" % exc)
+    sys.exit(1)
+if not isinstance(rows, list):
+    sys.stderr.write("probe_named_exact: JSON 顶层不是数组\n")
+    sys.exit(1)
+fapp = re.compile(app_re) if app_re else None
+n = 0
+for node in rows:
+    if not isinstance(node, dict):
+        continue
+    if fapp and not fapp.search(str(node.get("app") or "")):
+        continue
+    if str(node.get("name") or "") == name:
+        n += 1
+print(n)
+PY
+}
+
+# 靶子的机读读数（`--dump` 的 stdout 键值行；口径见靶子源件头注）：
+#   MODE / PID / WINDOW_MAPPED=<yes|no> / CLICKS=<n> / IM_PURPOSE=<gtk 名>
+#   TEXT_BASE=<初值> / TEXT=<事件序号><TAB><当前正文>
+#   COMMIT_COUNT=<n> / COMMITTED=<事件序号><TAB><最近一次提交的文本>
+#   COMPLETION_ACTIVE=<yes|no>
+read_target() { dsh "timeout 5 $AS_USER $TARGET_DEV --dump --app-id $1 2>/dev/null"; }
+
+target_field() { # target_field <dump输出> <字段> -> 最后一次出现的值
+	printf '%s\n' "$1" | sed -n "s/^$2=//p" | tail -1
+}
+
+target_text() { # target_text <dump输出> -> 当前正文（原样字节，含空格）
+	printf '%s\n' "$1" | sed -n 's/^TEXT=[0-9][0-9]*\t//p' | tail -1
+}
+
+target_committed() { # target_committed <dump输出> -> 最近一次提交上屏的文本
+	printf '%s\n' "$1" | sed -n 's/^COMMITTED=[0-9][0-9]*\t//p' | tail -1
+}
+
+# 长度单位 = **字节**（wc -c）：一次语音提交是 UTF-8 多字节，按「字符数」比会随 locale 漂。
+# 断言只用「恰好 −1 字节」与「变长了」两种单调量，单位在结论里逐字写明。
+byte_len() { printf '%s' "$1" | wc -c | tr -dc '0-9'; }
+
+# 语义动作：AT-SPI DoAction(0)（--apply 真发）。安全闸在 scripts/atspi-probe.py：
+# app 不在白名单 ⇒ rc=3；无匹配 ⇒ 4；bus 不通 ⇒ 5；节点无动作 ⇒ 6（全部原样透传）。
+action_fire() { # action_fire <名字> [app]
+	local name=$1 app=${2:-phosh-osk-stevia} out rc=0
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] %s --name %s --app %s --apply\n' "$PROBE" "$name" "$app"
+		return 0
+	fi
+	out=$("$PROBE" --name "$name" --app "$app" --apply 2>&1) || rc=$?
+	diag "$out"
+	return $rc
+}
+
+# 真指针点击的源件（内嵌）：本机 `ydotool click` 是**静默空操作**（rc=0 但不发 POINTER_BUTTON，
+# reports/gtk4-row-activation-automation-20261130.md §3.2），所以自建 uinput 绝对指针。
+write_uiclick_c() {
+	cat >"$1" <<'CEOF'
+/* uiclick — one absolute-pointer BTN_LEFT press/release through /dev/uinput.
+ * Why not ydotool click: on this tablet it returns 0 while emitting no POINTER_BUTTON
+ * event at all (reports/gtk4-row-activation-automation-20261130.md §3.2).
+ * Shape mirrors the pointer that scripts/gtk4-row-probe.sh proved works 5/5 on this
+ * device: EV_ABS + BTN_LEFT, ABS resolution 1 ⇒ one abs unit == one logical pixel, so
+ * repeated abs values land deterministically. Press/release with no motion in between
+ * also satisfies GTK4's 8 px drag threshold (gtkgestureclick.c).
+ * usage: uiclick ABS_X ABS_Y [hold_ms] [logical_w logical_h]
+ */
+#include <fcntl.h>
+#include <linux/input.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <unistd.h>
+
+#define EMIT(t, c, v) do { struct input_event e; memset(&e, 0, sizeof e); \
+	e.type = (t); e.code = (c); e.value = (v); \
+	if (write(fd, &e, sizeof e) != sizeof e) { perror("write"); return 1; } } while (0)
+
+int main(int argc, char **argv)
+{
+	int ax, ay, hold_ms, w, h, fd;
+	struct uinput_setup us;
+	struct uinput_abs_setup as;
+
+	if (argc < 3) {
+		fprintf(stderr, "usage: %s ABS_X ABS_Y [hold_ms] [logical_w logical_h]\n", argv[0]);
+		return 2;
+	}
+	ax = atoi(argv[1]);
+	ay = atoi(argv[2]);
+	hold_ms = (argc > 3) ? atoi(argv[3]) : 80;
+	w = (argc > 5) ? atoi(argv[4]) : 1013;
+	h = (argc > 5) ? atoi(argv[5]) : 634;
+
+	fd = open("/dev/uinput", O_WRONLY | O_NONBLOCK);
+	if (fd < 0) { perror("open /dev/uinput"); return 1; }
+	memset(&us, 0, sizeof us);
+	snprintf(us.name, UINPUT_MAX_NAME_SIZE, "elden-virtual-pointer");
+	us.id.bustype = BUS_USB;
+	us.id.vendor = 0x1234;
+	us.id.product = 0x9999;
+	ioctl(fd, UI_SET_EVBIT, EV_SYN);
+	ioctl(fd, UI_SET_EVBIT, EV_KEY);
+	ioctl(fd, UI_SET_EVBIT, EV_ABS);
+	ioctl(fd, UI_SET_KEYBIT, BTN_LEFT);
+	ioctl(fd, UI_SET_ABSBIT, ABS_X);
+	ioctl(fd, UI_SET_ABSBIT, ABS_Y);
+	memset(&as, 0, sizeof as);
+	as.code = ABS_X;
+	as.absinfo.value = 0;
+	as.absinfo.minimum = 0;
+	as.absinfo.maximum = w;
+	as.absinfo.fuzz = 0;
+	as.absinfo.resolution = 1;
+	ioctl(fd, UI_ABS_SETUP, &as);
+	as.code = ABS_Y;
+	as.absinfo.maximum = h;
+	ioctl(fd, UI_ABS_SETUP, &as);
+	if (ioctl(fd, UI_DEV_SETUP, &us) < 0) { perror("UI_DEV_SETUP"); return 1; }
+	if (ioctl(fd, UI_DEV_CREATE) < 0) { perror("UI_DEV_CREATE"); return 1; }
+	usleep(400000);		/* 等 libinput/phoc 认到设备（同 tools/uinput-touch.c） */
+	EMIT(EV_ABS, ABS_X, ax);
+	EMIT(EV_ABS, ABS_Y, ay);
+	EMIT(EV_SYN, SYN_REPORT, 0);
+	usleep(60000);
+	EMIT(EV_KEY, BTN_LEFT, 1);
+	EMIT(EV_SYN, SYN_REPORT, 0);
+	usleep(hold_ms * 1000);
+	EMIT(EV_KEY, BTN_LEFT, 0);
+	EMIT(EV_SYN, SYN_REPORT, 0);
+	usleep(120000);
+	ioctl(fd, UI_DEV_DESTROY);
+	close(fd);
+	return 0;
+}
+CEOF
+}
+
+# click_pointer <ABS_X> <ABS_Y> —— 源件用 put 上机（**不用** ssh 'cat > f'，#800），再现编现点
+click_pointer() {
+	local ax=$1 ay=$2 cdev=/tmp/osk-flows-uiclick.c bdev=/tmp/osk-flows-uiclick out rc=0
+	if [ -n "${OSK_FLOWS_CLICK_PRE_CMD:-}" ]; then
+		dsh "$OSK_FLOWS_CLICK_PRE_CMD" >>"$LOG" 2>&1
+	fi
+	out=$(dctl put "$LOGDIR/uiclick.c" "$cdev") || {
+		diag "put uiclick.c 失败: $out"
+		return 1
+	}
+	diag "put uiclick.c: $out"
+	out=$(dsh "cc -O2 -o $bdev $cdev && $bdev $ax $ay $CLICK_HOLD_MS 1013 634; echo uiclick_rc=\$?")
+	rc=$?
+	diag "click: $out（dsh rc=$rc）"
+	printf '%s\n' "$out" | grep -q 'uiclick_rc=0'
+}
+
+# 备用像素判据：区域内灰度 MAE（口径同 scripts/gtk4-row-probe.sh：同页实测 0.000）
+mae_of() {
+	CROP=$CROP python3 - "$1" "$2" <<'PY'
+import os
+import sys
+from PIL import Image, ImageChops
+
+box = tuple(int(x) for x in os.environ.get("CROP", "0,0,3040,1902").split(","))
+a = Image.open(sys.argv[1]).convert("RGB").crop(box)
+b = Image.open(sys.argv[2]).convert("RGB").crop(box)
+hist = ImageChops.difference(a, b).convert("L").histogram()
+print("%.5f" % (sum(i * n for i, n in enumerate(hist)) / sum(hist) / 255.0))
+PY
+}
+
+# --------------------------------------------------------------------------- 靶子（前置件）
+
+target_installed() { # 0 = 在位且非空壳
+	local out rc=0
+	out=$(dsh "test -f $TARGET_DEV && wc -c < $TARGET_DEV && sha256sum $TARGET_DEV | cut -c1-64") || rc=$?
+	if [ "$rc" != 0 ]; then
+		TARGET_STATE=missing
+		return 1
+	fi
+	TARGET_STATE=$(printf '%s\n' "$out" | head -1 | tr -dc '0-9')
+	diag "target: $out"
+	if [ "${TARGET_STATE:-0}" -lt "$TARGET_MIN_BYTES" ]; then
+		TARGET_STATE=missing
+		return 1
+	fi
+	return 0
+}
+
+target_install_hint() {
+	printf '缺靶子件 %s。装它：bash %s put %s %s --mode 755（或 OSK_FLOWS_AUTO_INSTALL=1 重跑本命令）\n' \
+		"$TARGET_DEV" "$DC" "$TARGET_SRC" "$TARGET_DEV"
+}
+
+maybe_install_target() { # 0 = 现在在位
+	target_installed && return 0
+	[ "${OSK_FLOWS_AUTO_INSTALL:-0}" = 1 ] || return 1
+	[ -f "$TARGET_SRC" ] || {
+		diag "本地缺 $TARGET_SRC，无法自动装"
+		return 1
+	}
+	local out rc=0
+	out=$(dctl put "$TARGET_SRC" "$TARGET_DEV" --mode 755) || rc=$?
+	diag "install target: $out"
+	[ "$rc" = 0 ] || return 1
+	target_installed
+}
+
+# launch_target <app-id> <mode> <initial> <purpose> <completion> —— 起靶子并等它报 TEXT_BASE
+launch_target() {
+	local app=$1 mode=$2 initial=$3 purpose=$4 comp=$5 out rc=0 i dump
+	out=$(dsh "timeout 60 $AS_USER $TARGET_DEV --$mode --app-id $app --text $(printf '%q' "$initial")  \
+		--purpose $purpose --completion $comp --settle $((SETTLE_LAUNCH + 3))  \
+		>/tmp/$app.log 2>&1 </dev/null & echo launched-pid-\$!") || rc=$?
+	diag "launch($app): $out"
+	[ "$rc" = 0 ] || return 1
+	i=0
+	while [ "$i" -lt "$SETTLE_ACTION_MAX" ]; do
+		dump=$(read_target "$app")
+		if printf '%s\n' "$dump" | grep -q '^TEXT_BASE='; then
+			TARGET_DUMP=$dump
+			return 0
+		fi
+		sleep "$SETTLE_POLL_STEP"
+		i=$((i + 1))
+	done
+	diag "launch($app): ${SETTLE_ACTION_MAX}s 内靶子没报 TEXT_BASE（/tmp/$app.log 尾部如下）"
+	dsh "tail -20 /tmp/$app.log" >>"$LOG" 2>&1
+	return 1
+}
+
+# kill_target <app-id> —— 只关自己起的进程：模式串含本脚本专用的 `--app-id <本脚本的 id>`，
+# 别人的窗口（mpv / cc / droidloom）命令行里不会有它 ⇒ 不会被误杀。不用 pkill -x 名字扫。
+kill_target() {
+	dsh "pkill -f -- '--app-id $1' 2>/dev/null; rm -f /tmp/$1.log; true" >>"$LOG" 2>&1
+}
+
+# --------------------------------------------------------------------------- 流程：T55 backspace
+
+flow_backspace() {
+	local app=elden-osk-flow-t55 dump initial expected text mapped o
+	local before_len after_len delta rc=0
+	initial=$BACKSPACE_INITIAL
+	expected=$BACKSPACE_EXPECTED_AFTER
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] %-8s %s\n' preflight "$DC ssh 'test -f $TARGET_DEV'（缺 ⇒ SKIP + 打印 put 命令）"
+		printf '[dry-run] %-8s %s\n' launch "$AS_USER $TARGET_DEV --entry --app-id $app --text '$initial' --purpose normal --completion never"
+		printf '[dry-run] %-8s %s\n' 'gate(pre)' "前置断言：WINDOW_MAPPED=yes 且 TEXT == TEXT_BASE == '$initial'（不符 ⇒ FAIL，不进注入）"
+		printf '[dry-run] %-8s %s\n' inject "$AS_USER wtype -k BackSpace   # 删除动作的语义等价物（与 OSK ⌫ 的 layout/0006 同一条 delete_surrounding_text）"
+		printf '[dry-run] %-8s %s\n' readback "$TARGET_DEV --dump --app-id $app"
+		printf '[dry-run] %-8s %s\n' verdict "两次独立删除各删 1 字节、末态 == '$expected'、且不含字面 '$BACKSPACE_LITERAL'"
+		printf '[dry-run] %-8s %s\n' negative-control "BACKSPACE_INITIAL=abcd（期望值不动）⇒ 判据必须判红（--selftest 的 mutation 用例）"
+		printf '[dry-run] %-8s %s\n' boundary "手指落在 ⌫ 图标上那一维仍需人；本 check 判删除语义（报告 §T55 边界）"
+		return 0
+	fi
+	if ! maybe_install_target; then
+		record backspace SKIP "$(target_install_hint)"
+		return 0
+	fi
+	dump=$(read_target "$app")
+	if ! printf '%s\n' "$dump" | grep -q '^TEXT_BASE='; then
+		if ! launch_target "$app" entry "$initial" normal never; then
+			record backspace SKIP "靶子起不来（$TARGET_DEV；原始输出见 $LOG）"
+			return 0
+		fi
+		dump=$TARGET_DUMP
+	fi
+	text=$(target_text "$dump")
+	initial=$(target_field "$dump" TEXT_BASE)
+	mapped=$(target_field "$dump" WINDOW_MAPPED)
+	diag "前置读数：WINDOW_MAPPED=$mapped CLICKS=$(target_field "$dump" CLICKS) TEXT='$text' TEXT_BASE='$initial'"
+	if [ "$mapped" != yes ]; then
+		record backspace FAIL "WINDOW_MAPPED=$mapped（mapped_from_window_new 没到过 1 ⇒ 窗口没上屏，后面所有读数无意义）"
+		return 0
+	fi
+	if [ "$initial" != "$BACKSPACE_INITIAL" ]; then
+		record backspace FAIL "TEXT_BASE='$initial' ≠ 标定初值 '$BACKSPACE_INITIAL'（靶子是上一轮被删过的实例；先 kill_target $app）"
+		return 0
+	fi
+	if [ "$text" != "$initial" ]; then
+		record backspace FAIL "基线不符：TEXT='$text' ≠ TEXT_BASE='$initial'（屏上有别的东西在动这个框 ⇒ 判据失效）"
+		return 0
+	fi
+
+	# 一次删除动作
+	o=$(dsh "$AS_USER wtype -k BackSpace") || rc=$?
+	diag "inject#1: rc=$rc $o"
+	sleep "$SETTLE_TAP"
+	dump=$(read_target "$app")
+	text=$(target_text "$dump")
+	before_len=$(byte_len "$BACKSPACE_INITIAL")
+	after_len=$(byte_len "$text")
+	delta=$((before_len - after_len))
+	diag "after#1: before=$before_len B after=$after_len B delta=$delta text='$text' CLICKS=$(target_field "$dump" CLICKS)"
+	if [ "$delta" -ne 1 ] || [ "$text" != "$expected" ]; then
+		record backspace FAIL "一次删除删了 $delta 字节（应恰好 1）：'${#BACKSPACE_INITIAL}' 字 → '$text'（期望 '$expected'）"
+		return 0
+	fi
+	if printf '%s' "$text" | grep -qF -- "$BACKSPACE_LITERAL"; then
+		record backspace FAIL "正文里出现字面 '$BACKSPACE_LITERAL'（stevia#127 的形态 ⇒ layout/0006 没生效）"
+		return 0
+	fi
+
+	# 第二次独立删除：抓「一次动作删多字 / 时好时坏」
+	rc=0
+	o=$(dsh "$AS_USER wtype -k BackSpace") || rc=$?
+	diag "inject#2: rc=$rc $o"
+	sleep "$SETTLE_TAP"
+	dump=$(read_target "$app")
+	text=$(target_text "$dump")
+	delta=$((after_len - $(byte_len "$text")))
+	if [ "$delta" -ne 1 ]; then
+		record backspace FAIL "第二次删除删了 $delta 字节（应恰好 1；连删/失效在这一步露）：末态 '$text'"
+		return 0
+	fi
+	kill_target "$app"
+	record backspace PASS "两次独立删除各删 1 字节（$before_len → $after_len → $(byte_len "$text") B；末态 '$text'）；无字面 '$BACKSPACE_LITERAL'；CLICKS=$(target_field "$dump" CLICKS) 未变（删除不是靠点击发生的）"
+	return 0
+}
+
+# --------------------------------------------------------------------------- 流程：T49 keypad
+
+keypad_digit_count() { # <json-file> -> Stevia 里「名字是单个数字且有可点动作」的节点数
+	probe_count "$1" '^(点击|click|press)' '^[0-9]$' '^phosh-osk-stevia$'
+}
+
+flow_keypad() {
+	local app=elden-osk-flow-t49
+	local pre=$LOGDIR/keypad-pre.json mid=$LOGDIR/keypad-menu.json post=$LOGDIR/keypad-post.json
+	local rc=0 npre nmid npost nitem
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] %-8s %s\n' preflight "STEVIA_A11Y=enabled 才判（注入触摸到不了 OSK layer ⇒ 只有 AT-SPI 一条路），否则 SKIP"
+		printf '[dry-run] %-8s %s\n' launch "$AS_USER $TARGET_DEV --entry --app-id $app --purpose digits --completion never   # purpose=digits ⇒ Stevia 出 PosKeypad"
+		printf '[dry-run] %-8s %s\n' 'gate(pre)' "$PROBE --list --json ⇒ 数 app=phosh-osk-stevia 且 name 为单个数字的节点；基线必须 ≤ $KEYPAD_BASELINE_MAX（否则 post==mid 会假绿）"
+		printf '[dry-run] %-8s %s\n' open-menu "DoAction(\"$KEYPAD_MENU_KEY_NAME\") = layout/0004 给 keypad 加的第 5 行布局菜单键（btn_layout_menu）"
+		printf '[dry-run] %-8s %s\n' assert-item "菜单里必须出现精确名 '$KEYPAD_MENU_ITEM_NAME'（layout/0003 的 menu_add_keypad）"
+		printf '[dry-run] %-8s %s\n' click-back "DoAction(\"$KEYPAD_MENU_ITEM_NAME\") = win.select-layout('keypad')"
+		printf '[dry-run] %-8s %s\n' verdict "数字键节点数 pre ≤ $KEYPAD_BASELINE_MAX → mid ≥ $KEYPAD_DIGIT_MIN（菜单开着、面板仍在）→ post ≥ $KEYPAD_DIGIT_MIN 且 post == mid ⇒ 回到数字面板"
+		printf '[dry-run] %-8s %s\n' negative-control "把 post 断言改成 post ≥ $KEYPAD_DIGIT_MIN（去掉 post==mid）⇒ 判据变红（--selftest 的 mutation 用例）"
+		printf '[dry-run] %-8s %s\n' boundary "真手指在数字面板上按布局菜单那一维仍需人（#769：Scale 3.0 下小键位注入必错键）"
+		return 0
+	fi
+	if [ "$STEVIA_A11Y" != enabled ]; then
+		record keypad SKIP "STEVIA_A11Y=$STEVIA_A11Y：注入触摸到不了宿主 OSK 的 layer surface（#755），本项只有 AT-SPI 一条路。要判就先让 phosh-osk-stevia 注册 AT-SPI：给它的环境加 GTK_A11Y=1（gsettings toolkit-accessibility 已是 true，缺的是进程侧开关）并重启会话；实测方法 = bash $DC a11y-dump --app phosh-osk-stevia 输出非空。"
+		return 0
+	fi
+	if ! maybe_install_target; then
+		record keypad SKIP "$(target_install_hint)"
+		return 0
+	fi
+	if ! launch_target "$app" entry 1234567890 digits never; then
+		record keypad SKIP "靶子起不来（数字面板靠 purpose=digits 唤出，需要靶子可跑）"
+		return 0
+	fi
+	sleep "$SETTLE_LAUNCH"
+	remote_probe_json 12 >"$pre" || rc=$?
+	if [ "$rc" != 0 ]; then
+		kill_target "$app"
+		record keypad SKIP "AT-SPI 读不到树（probe rc=$rc；4=无匹配 5=bus 不通 6=无动作）⇒ 无从判断，不猜"
+		return 0
+	fi
+	rc=0
+	if ! npre=$(keypad_digit_count "$pre"); then
+		kill_target "$app"
+		record keypad FAIL "数字键计数失败（probe JSON 形态变了？见 $pre）"
+		return 0
+	fi
+	if [ "${npre:-0}" -gt "$KEYPAD_BASELINE_MAX" ]; then
+		kill_target "$app"
+		record keypad FAIL "前置不成立：进入前就有 $npre 个数字键节点（应 ≤ $KEYPAD_BASELINE_MAX）⇒ 屏上已压着数字面板，post==mid 会假绿"
+		return 0
+	fi
+	rc=0
+	action_fire "$KEYPAD_MENU_KEY_NAME" || rc=$?
+	if [ "$rc" != 0 ]; then
+		kill_target "$app"
+		record keypad FAIL "点不动 keypad 的布局菜单键：DoAction('$KEYPAD_MENU_KEY_NAME') rc=$rc（4=无该节点 ⇒ 在机件没含 layout/0004；3=白名单拒 ⇒ 需把 phosh-osk-stevia 纳入 atspi-probe.py 的 ALLOWED_APP；6=节点无动作）"
+		return 0
+	fi
+	sleep "$SETTLE_ACTION"
+	rc=0
+	remote_probe_json 12 >"$mid" || rc=$?
+	[ "$rc" = 0 ] || {
+		kill_target "$app"
+		record keypad SKIP "菜单打开后读不到 AT-SPI 树（rc=$rc）"
+		return 0
+	}
+	if ! nmid=$(keypad_digit_count "$mid") || ! nitem=$(probe_named_exact "$mid" "$KEYPAD_MENU_ITEM_NAME" '^phosh-osk-stevia$'); then
+		kill_target "$app"
+		record keypad FAIL "读菜单态计数失败（见 $mid）"
+		return 0
+	fi
+	diag "keypad 计数：pre=$npre mid=$nmid keypad-item=$nitem"
+	if [ "${nitem:-0}" -lt 1 ]; then
+		kill_target "$app"
+		record keypad FAIL "菜单里没有精确名 '$KEYPAD_MENU_ITEM_NAME' 的项（命中 ${nitem:-0}）⇒ layout/0003 的 menu_add_keypad 没生效，或当前 purpose 不属于 NUMBER/DIGITS/PIN/PHONE"
+		return 0
+	fi
+	if [ "${nmid:-0}" -lt "$KEYPAD_DIGIT_MIN" ]; then
+		kill_target "$app"
+		record keypad FAIL "菜单打开后数字键节点数 $nmid < $KEYPAD_DIGIT_MIN ⇒ PosKeypad 从未被证明在屏上（pre=$npre）"
+		return 0
+	fi
+	rc=0
+	action_fire "$KEYPAD_MENU_ITEM_NAME" || rc=$?
+	if [ "$rc" != 0 ]; then
+		kill_target "$app"
+		record keypad FAIL "点不动 '$KEYPAD_MENU_ITEM_NAME'：DoAction rc=$rc（菜单里有它却点不动 = 动作索引/白名单问题）"
+		return 0
+	fi
+	sleep "$SETTLE_ACTION"
+	rc=0
+	remote_probe_json 12 >"$post" || rc=$?
+	[ "$rc" = 0 ] || {
+		kill_target "$app"
+		record keypad SKIP "回程后读不到 AT-SPI 树（rc=$rc）"
+		return 0
+	}
+	if ! npost=$(keypad_digit_count "$post"); then
+		kill_target "$app"
+		record keypad FAIL "读回程态计数失败（见 $post）"
+		return 0
+	fi
+	kill_target "$app"
+	if [ "${npost:-0}" -lt "$KEYPAD_DIGIT_MIN" ] || [ "${npost:-x}" != "${nmid:-y}" ]; then
+		record keypad FAIL "没回到数字面板：mid=$nmid → post=$npost（要求 ≥$KEYPAD_DIGIT_MIN 且与菜单态持平）。菜单项存在性已 PASS ⇒ 回程动作本身没换 deck（select_layout_change_state 的 'keypad' 分支）"
+		return 0
+	fi
+	record keypad PASS "pre=$npre(≤$KEYPAD_BASELINE_MAX) → 菜单打开 mid=$nmid(≥$KEYPAD_DIGIT_MIN) 且含精确名 '$KEYPAD_MENU_ITEM_NAME'(${nitem} 个) → 点它 post=$npost == mid ⇒ 回到数字面板"
+	return 0
+}
+
+# --------------------------------------------------------------------------- 流程：T58 completion
+
+flow_completion() {
+	local app=elden-osk-flow-t58
+	local dump text0 text1 len0 len1 clicks0 clicks1 mapped comp out rc=0 submit_mode=fixture
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] %-8s %s\n' preflight "真指针点击要先标定：OSK_FLOWS_CLICK_ABS_X/Y（bash $SELF --go completion --print-click-calib）；未标定 ⇒ SKIP"
+		printf '[dry-run] %-8s %s\n' launch "$AS_USER $TARGET_DEV --completion --app-id $app --text 'voice:' --purpose free --completion manual"
+		printf '[dry-run] %-8s %s\n' 'gate(pre)' "前置三件：WINDOW_MAPPED=yes + COMPLETION_ACTIVE=yes + 记下 CLICKS 基线（缺任一 ⇒ SKIP，不盲点）"
+		printf '[dry-run] %-8s %s\n' tap "uiclick（自建 uinput 绝对指针 BTN_LEFT；ydotool click 在本机是空操作）ABS=($CLICK_ABS_X,$CLICK_ABS_Y) hold=${CLICK_HOLD_MS}ms"
+		printf '[dry-run] %-8s %s\n' submit "语音文本进靶子：默认 = 靶子的 completion 自检提交路径；--use-bridge = 经 $VOSK_BRIDGE_UNIT 推 $OSK_FLOWS_VOICE_FIXTURE"
+		printf '[dry-run] %-8s %s\n' verdict "CLICKS 增加（真点到了）且 提交文本非空（上屏了）⇒ PASS；CLICKS 未变 ⇒ FAIL（点没到）；CLICKS 变了但提交为空 ⇒ FAIL（没上屏）"
+		printf '[dry-run] %-8s %s\n' negative-control "OSK_FLOWS_CLICK_ABS_X=900 OSK_FLOWS_CLICK_ABS_Y=5（故意点到框外）⇒ 判据必须判红（--selftest 的 mutation 用例）"
+		printf '[dry-run] %-8s %s\n' boundary "真人口述那一环不在本 check 内（仍需人）；本 check 判的是「真点击 + completion 提交上屏」"
+		return 0
+	fi
+	if [ -z "$CLICK_ABS_X" ] || [ -z "$CLICK_ABS_Y" ]; then
+		record completion SKIP "真指针点击未标定：先 bash $SELF --go completion --print-click-calib 取 OSK_FLOWS_CLICK_ABS_X/Y 再设上（#769：不做静态坐标表）"
+		return 0
+	fi
+	if ! maybe_install_target; then
+		record completion SKIP "$(target_install_hint)"
+		return 0
+	fi
+	if ! launch_target "$app" completion "voice:" free manual; then
+		record completion SKIP "靶子（completion 模式）起不来"
+		return 0
+	fi
+	dump=$(read_target "$app")
+	text0=$(target_text "$dump")
+	clicks0=$(target_field "$dump" CLICKS)
+	mapped=$(target_field "$dump" WINDOW_MAPPED)
+	comp=$(target_field "$dump" COMPLETION_ACTIVE)
+	diag "前置读数：WINDOW_MAPPED=$mapped COMPLETION_ACTIVE=$comp CLICKS=$clicks0 TEXT='$text0'"
+	if [ "$mapped" != yes ] || [ "$comp" != yes ]; then
+		kill_target "$app"
+		record completion SKIP "前置不足（WINDOW_MAPPED=$mapped COMPLETION_ACTIVE=$comp）⇒ completion 模式没激活，点了也无从判断"
+		return 0
+	fi
+	write_uiclick_c "$LOGDIR/uiclick.c"
+	out=$(click_pointer "$CLICK_ABS_X" "$CLICK_ABS_Y") || rc=$?
+	diag "click: rc=$rc $out"
+	sleep "$SETTLE_TAP"
+	dump=$(read_target "$app")
+	clicks1=$(target_field "$dump" CLICKS)
+	if [ "${clicks1:-0}" -le "${clicks0:-0}" ]; then
+		kill_target "$app"
+		record completion FAIL "真指针点击没到达靶子（CLICKS $clicks0 → $clicks1，ABS=($CLICK_ABS_X,$CLICK_ABS_Y)）⇒ 落点偏 / 靶子不在最前：重跑 --print-click-calib"
+		return 0
+	fi
+	# 提交上屏：默认走靶子的 completion 提交自检；--use-bridge 走 vosk 桥（更接近真语音入口）
+	if [ "$USE_BRIDGE" = 1 ]; then
+		submit_mode=bridge
+		out=$(dsh "systemctl --user is-active $VOSK_BRIDGE_UNIT") || rc=$?
+		if [ "${out:-}" != active ]; then
+			kill_target "$app"
+			record completion SKIP "--use-bridge 但 $VOSK_BRIDGE_UNIT 非 active（读数：${out:-空}）⇒ 桥路未起，不判"
+			return 0
+		fi
+		out=$(dsh "timeout 60 $AS_USER $TARGET_DEV --submit-via-bridge --fixture $OSK_FLOWS_VOICE_FIXTURE --app-id $app") || rc=$?
+	else
+		out=$(dsh "timeout 20 $AS_USER $TARGET_DEV --submit-fixture --app-id $app") || rc=$?
+	fi
+	diag "submit($submit_mode): rc=$rc $out"
+	sleep "$SETTLE_ACTION"
+	dump=$(read_target "$app")
+	text1=$(target_committed "$dump")
+	len0=$(byte_len "$text0")
+	len1=$(byte_len "$text1")
+	diag "读数：CLICKS $clicks0 → $clicks1；提交前正文 $len0 B；提交文本 '$text1'($len1 B)；COMMIT_COUNT=$(target_field "$dump" COMMIT_COUNT)"
+	if [ "$len1" -le 0 ]; then
+		kill_target "$app"
+		record completion FAIL "点到了（CLICKS $clicks0 → $clicks1）但没有非空提交上屏（COMMITTED 为空、COMMIT_COUNT=$(target_field "$dump" COMMIT_COUNT)）⇒ completion 提交链没走通（$submit_mode 路）"
+		return 0
+	fi
+	kill_target "$app"
+	record completion PASS "真实点击到达（CLICKS $clicks0→$clicks1）+ completion 提交上屏（提交文本 '${text1:0:40}' $len1 B；提交前正文 $len0 B；$submit_mode 路）；真人口述仍需人"
+	return 0
+}
+
+# --------------------------------------------------------------------------- 流程：T28 popup
+
+popup_skip_reason() {
+	cat <<'EOF'
+T28 的「可视层（屏上真的出现 popup）」与 T3「text_input_rectangle」在本机判不了，三条硬事实（均为引用，非本脚本实测）：
+  1) IM 座位同一时刻只允许一个 input_method，phoc 恒把它中继给 phosh-osk-stevia；
+     跑 popup 探针要让探针独占座位，而停 OSK 会让 gnome-session 判必需组件失败
+     （sm.puri.OSK0.desktop respawning too quickly → Unrecoverable failure in required component）
+     = reports/phoc-ime-popup-visible-20261129.md §2.3 + 其 crash-journal.log；
+  2) 可视层的像素阳性对照目前只有**嵌套 phoc 会话**有（n-popup3.png 洋红 58816 px vs n-popup3 之前 0 px）；
+     真桌面会话两次 grim md5 相同 = 屏上无 popup —— 那正是 T28 未闭合的那一半，不能反过来当 PASS 判据；
+  3) T3 的 text_input_rectangle 与 popup 的 x/y 同源（focused surface 是 layer-shell ⇒ update_position 早退，
+     reports/phoc-ime-popup-visible-20261129.md §1.3），同样要「探针独占座位」才观测得到。
+⇒ 仍需人 / 需一次可重启的设备窗：停 Stevia 让探针独占 IM 座位（或按该报告 §4 给 phoc 加「不向 OSK 发 im.activate」的调试开关），
+   判据 = 探针日志 T2-EVIDENCE / T3-EVIDENCE + 全帧洋红像素计数 > 0（确切命令：bash scripts/osk-flows.sh --go popup 后看 plan-popup.txt）。
+EOF
+}
+
+flow_popup() {
+	local why
+	why=$(popup_skip_reason)
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] %-8s %s\n' verdict "SKIP（本机判不了 ⇒ 不造判据）"
+		printf '%s\n' "$why" | sed 's/^/[dry-run]            /'
+		printf '[dry-run] %-8s %s\n' plan "（无设备动作）；人工复跑命令见 --go popup 落盘的 plan-popup.txt"
+		return 0
+	fi
+	printf '%s\n' "$why" >"$LOGDIR/plan-popup.txt"
+	print_popup_plan >>"$LOGDIR/plan-popup.txt"
+	record popup SKIP "$(printf '%s' "$why" | tr '\n' ' ')"
+	return 0
+}
+
+# --------------------------------------------------------------------------- 诊断辅助（不参与判定）
+
+print_click_calib() {
+	cat <<EOF
+# 真指针点击标定（completion 项用；口径 = grim 落盘 PNG 的物理像素，grim 帧 3040x1902）
+# 换算（实测自 reports/stevia-127-trace-20261201.md §3.1；Transform 90 / Scale 3）：
+#     ABS_X = X_logical = 1013 - (grim_py / 3)
+#     ABS_Y = Y_logical = grim_px  / 3
+# 步骤：
+#   1) 起靶子（它会把自身输入框中心以 logical px 打进日志）：
+bash $SELF --go completion --print-click-calib
+#      → 读 /tmp/$FLOW.log 里的 ENTRY_CENTER=<lx> <ly> 与窗口是否在最前
+#   2) 反算 ABS 值（同一命令内已打印 ENTRY_ABS_X/ENTRY_ABS_Y 时可直接用）
+#   3) 带标定值真跑：
+OSK_FLOWS_CLICK_ABS_X=<X> OSK_FLOWS_CLICK_ABS_Y=<Y> bash $SELF --go completion
+# 为什么不做静态坐标表：#769 —— Scale 3.0 + Transform 90 下小目标必错，且注入设备每次重建的
+# calibration 未定因 ⇒ 落点只能现标定（与 scripts/gtk4-row-probe.sh「行中心不做静态表」同源）。
+EOF
+}
+
+print_popup_plan() {
+	cat <<EOF
+# T28 popup：需要一次「可重启的设备窗」+ 人工放行（停 Stevia 会崩会话）。以下命令供那次设备窗用：
+# 1) 装探针件（仓内已有 aarch64 件，NEEDED 仅 libwayland-client + libc）：
+bash $DC put $POPUP_PROBE /tmp/popup-probe --mode 755
+# 2) 会话 env 下跑探针（T2/T3/T5 的判据行由探针自己打）：
+bash $DC ssh 'XDG_RUNTIME_DIR=$RUN_DIR WAYLAND_DISPLAY=${WAYLAND_DISP:-wayland-0} setsid env WAYLAND_DEBUG=1 /tmp/popup-probe --popup >/tmp/t2.log 2>&1 &'
+# 3) 造一个聚焦的 text-input 靶子（本脚本的靶子件），然后读判据行：
+bash $DC ssh "grep -E 'T2-EVIDENCE|T3-EVIDENCE|text_input_rectangle|im.activate' /tmp/t2.log"
+# 4) 可视层判据 = 像素计数（**不是** grim md5）：
+bash $DC grab $LOGDIR/popup-frame.png
+python3 - "$LOGDIR/popup-frame.png" <<'PY'
+import sys
+from PIL import Image
+im = Image.open(sys.argv[1]).convert("RGB")
+print("magenta_pixels=", sum(1 for p in im.getdata() if p == (255, 0, 255)))
+PY
+#    阳性对照标定值：嵌套会话 58816 个洋红像素（600x200/2 减左上 48x48 白角块）；真桌面当前读数 = 0
+EOF
+}
+
+# --------------------------------------------------------------------------- dry-run 计划
+
+plan_line() { # name -> 一行「将执行 + 预期」
+	case "$1" in
+	backspace)
+		echo "$AS_USER $TARGET_DEV --entry --text '$BACKSPACE_INITIAL' → $AS_USER wtype -k BackSpace ×2 → $TARGET_DEV --dump # 预期：每次 −1 字节、末态 '$BACKSPACE_EXPECTED_AFTER'、无 '$BACKSPACE_LITERAL'" ;;
+	keypad)
+		echo "$PROBE --name $KEYPAD_MENU_KEY_NAME --app phosh-osk-stevia --apply；再 --name $KEYPAD_MENU_ITEM_NAME --apply # 预期：数字键 pre≤$KEYPAD_BASELINE_MAX → mid≥$KEYPAD_DIGIT_MIN 且含 '$KEYPAD_MENU_ITEM_NAME' → post==mid" ;;
+	completion)
+		echo "uiclick ABS=(${CLICK_ABS_X:-未标定},${CLICK_ABS_Y:-未标定}) + $TARGET_DEV --submit-* # 预期：CLICKS 增加 且 COMMITTED 非空" ;;
+	popup)
+		echo "（无设备动作）# 固定 SKIP：本机无干净路观测可视层（理由见逐项输出）" ;;
+	esac
+}
+
+run_dry() {
+	echo "# osk-flows --dry-run（默认）：只打印将执行的 device-ctl 调用，不连设备、不建日志目录"
+	local f
+	for f in "$@"; do
+		echo "--- $f"
+		"flow_$f"
+		printf '[dry-run] %-8s %s\n' plan "$(plan_line "$f")"
+	done
+	echo "== dry-run：$# 项；真跑加 --go。退码 0=无 FAIL（允许 SKIP）/ 1=有 FAIL / 2=用法错 / 3=前置缺失 =="
+	return 0
+}
+
+# --------------------------------------------------------------------------- 主流程
+
+run_all() {
+	mkdir -p "$LOGDIR"
+	local f fn
+	for f in "$@"; do
+		LOG=$LOGDIR/$f.log
+		: >"$LOG"
+		diag "== osk-flows $f（$(date '+%F %T')）=="
+		fn=flow_$f
+		if ! "$fn"; then
+			# 流程内部异常也记一行，避免静默少一项
+			record "$f" FAIL "流程内部返回非 0（见 $LOG）"
+		fi
+	done
+	printf '%s\n' "flows=${SEL[*]} pass=$NPASS fail=$NFAIL skip=$NSKIP" >"$LOGDIR/plan.txt"
+	[ "$NFAIL" -gt 0 ] && return 1
+	return 0
+}
+
+if [ "$DRY" = 1 ]; then
+	rc=0
+	run_dry "${SEL[@]}" || rc=$?
+	exit "$rc"
+fi
+
+# ---- --go 的真实入口：前置检查 ----
+[ -x "$DC" ] || {
+	echo "osk-flows: 缺可执行的 device-ctl：$DC" >&2
+	exit 3
+}
+[ -f "$PROBE" ] || {
+	echo "osk-flows: 缺 $PROBE（AT-SPI 实现；keypad 项与语义点选需要它）" >&2
+	exit 3
+}
+command -v python3 >/dev/null 2>&1 || {
+	echo "osk-flows: 宿主缺 python3（probe JSON 解析需要）" >&2
+	exit 2
+}
+
+mkdir -p "$LOGDIR"
+LOG=$LOGDIR/main.log
+: >"$LOG"
+write_uiclick_c "$LOGDIR/uiclick.c" || {
+	echo "osk-flows: 写不出 $LOGDIR/uiclick.c" >&2
+	exit 2
+}
+if [ "$PRINT_CLICK_CALIB" = 1 ]; then
+	print_click_calib | tee "$LOGDIR/click-calib.txt"
+	# 靶子件在设备上时，顺手把标定值现算出来（读靶子自己报的 ENTRY_CENTER）
+	if [ "$FLOW" = completion ] && [ "$GO" = 1 ]; then
+		dsh "timeout 20 $AS_USER $TARGET_DEV --print-entry-center --app-id elden-osk-flow-t58" \
+			>>"$LOGDIR/click-calib.txt" 2>&1 || true
+		grep -E 'ENTRY_(CENTER|ABS)' "$LOGDIR/click-calib.txt" 2>/dev/null || \
+			echo "（没拿到 ENTRY_CENTER：靶子件不在位或不起；先装靶子）" >&2
+	fi
+fi
+
+out=$(dctl wait-ssh "${SSH_WAIT:-20}") || {
+	echo "osk-flows: 设备不可达（wait-ssh rc≠0）：$out" >&2
+	exit 3
+}
+printf '%s\n' "$out" >>"$LOG"
+# 顺手留现场（只读，不改任何状态）：当前有哪些窗口、锁屏判定
+dctl windows >>"$LOG" 2>&1 || true
+dctl lock-state >>"$LOG" 2>&1 || true
+[ "$USE_BRIDGE" = 1 ] && diag "submit=bridge（$VOSK_BRIDGE_UNIT，fixture=$OSK_FLOWS_VOICE_FIXTURE）"
+
+rc=0
+run_all "${SEL[@]}" || rc=$?
+
+if [ "$JSON" = 1 ]; then
+	print_json "$rc"
+else
+	echo "== $NPASS PASS / $NFAIL FAIL / $NSKIP SKIP =="
+	echo "日志：$LOGDIR/（每项一个 .log；main.log 含现场 windows/lock-state；keypad-{pre,menu,post}.json；uiclick.c）"
+	case "$rc" in
+	0) echo "结论：无 FAIL（SKIP 不影响退码；SKIP 文案里点名了仍需人的部分）" ;;
+	1) echo "结论：有 FAIL —— 先看对应 .log 的 before/after 读数，再排「屏熄 / 靶子没在最前 / 用户正在操作设备」" ;;
+	esac
+fi
+[ "$NFAIL" -gt 0 ] && exit 1
+exit 0
