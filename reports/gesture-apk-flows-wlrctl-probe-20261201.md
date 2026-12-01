@@ -57,3 +57,19 @@ Wayland 套接字本身在：`/run/user/1001/wayland-0`（phoc pid=1403，uid=10
 
 **结论（对「哪些物理项能自动化」的一票）**：**T36 的两处边缘滑动不能靠注入验证**，除非额外起一个「测试用 lisgd」
 （`ELDEN_TOUCH_NODE=<虚拟节点>` + 同一手势表）去验证「手势表+方向映射」这一层；否则这一项只能真手指。
+
+## 附二：`apk-roundtrip` 打通（2026-12-01 13:0x）
+
+**PASS 读数**：
+```
+[PASS] apk-roundtrip  roundtrip 通：com.elden.roundtrip 装后 pm 逐字命中且包数 138→139，
+                      卸后查无且包数回 138（=138）；残留 0（三方列表无该包、/data/data 无该包）
+[SKIP] apk-gui        装/卸提示窗在 cell 内：wlrctl 与 AT-SPI 都只覆盖宿主侧（#753 同源）⇒ 本机判不了
+```
+两个真缺陷（都修了）：
+1. `--make-apk` 旧实现手搓 AXML + 假 `classes.dex` ⇒ cell 直接拒：
+   `INSTALL_PARSE_FAILED_UNEXPECTED_EXCEPTION: Corrupt XML binary file`。
+   改为走 **aapt2 + apksigner**（`~/android-dev/sdk/build-tools/36.0.0`、`android.jar`、`~/.android/debug.keystore`，
+   路径都可以用 `APK_TOOLCHAIN_DIR` / `APK_PLATFORM_JAR` / `APK_DEBUG_KEYSTORE` 覆盖）⇒ 8 538 B 的可装包。
+2. `SSH_TARGET` 曾把 `user@` 前缀剥掉（`${SSH_TARGET#*@}`），而 `apk_install.py --ssh` 是**直接给 ssh 用**的
+   ⇒ 实际执行 `ssh 192.168.7.1`（默认用户 xuqianhui）⇒ `Permission denied`。现在保留 `root@host` 原样。

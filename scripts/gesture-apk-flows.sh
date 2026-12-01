@@ -112,7 +112,9 @@ FALLBACK_APK=${GESTURE_APK_FLOWS_FALLBACK_APK:-$ROOT/out/apk/roundtrip-tiny.apk}
 APK_MAX_BYTES=${GESTURE_APK_FLOWS_APK_MAX_BYTES:-8388608}
 # apk 工具的 --ssh 目标：cell 的 adb 与 droidloomctl 只在平板本机可达 ⇒ 必须经 ssh
 SSH_TARGET=${SSH_TARGET:-${TAB:-root@192.168.7.1}}
-SSH_TARGET=${SSH_TARGET#*@}
+# 2026-12-01 修：原来这里把 user@ 前缀剥掉了（`${SSH_TARGET#*@}`），而 apk_install.py 的 --ssh
+# 是**直接给 ssh 用**的 ⇒ 变成 ssh 192.168.7.1（默认用户 xuqianhui）⇒ Permission denied。
+# 保留下发原样（root@host），要换用户就设 SSH_TARGET。
 # 全屏靶子的媒体文件（可选：自建 uinput-mpv 的职责只是「一个全屏 toplevel」）
 MPV_MEDIA=${GESTURE_APK_FLOWS_MPV_MEDIA:-}
 
@@ -134,30 +136,33 @@ FLOW=""
 # （182 MB xhs、32 MB+64 MB+1.34 GB limbus）都不是「小包」。
 # 夹具用 apk_install.py 自己的 AXML 写入器 ⇒ 与它的 plan/install 解析路径同源（不自造第二套格式）。
 make_apk() {
-	local out=${1:-$DEFAULT_APK}
-	command -v python3 >/dev/null 2>&1 || { echo "gesture-apk-flows: 宿主缺 python3（造包需要）" >&2; return 2; }
-	[ -f "$APK_TOOL" ] || { echo "gesture-apk-flows: 缺 $APK_TOOL（APK_INSTALL_TOOL 可覆盖）" >&2; return 3; }
-	mkdir -p "$(dirname "$out")" || return 1
-	python3 - "$APK_TOOL" "$out" <<'PY'
-import importlib.util
-import os
-import sys
-import zipfile
-
-tool, out = sys.argv[1], sys.argv[2]
-spec = importlib.util.spec_from_file_location("apk_install", tool)
-mod = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(mod)
-pkg = "com.elden.roundtrip"
-manifest = mod.build_axml([("package", pkg, "string"), ("versionCode", 1, "int"),
-                           ("versionName", "0.1", "string")])
-tmp = out + ".new"
-with zipfile.ZipFile(tmp, "w") as zf:
-    zf.writestr("AndroidManifest.xml", manifest)
-    zf.writestr("classes.dex", b"dex\n035\x00elden-roundtrip")
-os.replace(tmp, out)
-print("made %s (%d B) package=%s" % (out, os.path.getsize(out), pkg))
-PY
+	# 造一个**真能装**的最小 apk（2026-12-01 更正：旧实现在 Python 里手搓 AXML + 假 classes.dex，
+	# droidloom cell 直接拒 —— `INSTALL_PARSE_FAILED_UNEXPECTED_EXCEPTION: Corrupt XML binary file`）。
+	# 现在走 aapt2 + apksigner（android SDK build-tools；路径可用 APK_TOOLCHAIN_DIR 覆盖）。
+	local out=${1:-$DEFAULT_APK} bt jar ks d
+	bt=${APK_TOOLCHAIN_DIR:-$HOME/android-dev/sdk/build-tools/36.0.0}
+	jar=${APK_PLATFORM_JAR:-$HOME/android-dev/sdk/platforms/android-36/android.jar}
+	ks=${APK_DEBUG_KEYSTORE:-$HOME/.android/debug.keystore}
+	[ -x "$bt/aapt2" ] || { echo "gesture-apk-flows: 缺 aapt2（$bt/aapt2）；装 android build-tools 或设 APK_TOOLCHAIN_DIR" >&2; return 3; }
+	[ -f "$jar" ] || { echo "gesture-apk-flows: 缺 android.jar（$jar）；设 APK_PLATFORM_JAR" >&2; return 3; }
+	[ -f "$ks" ] || { echo "gesture-apk-flows: 缺 debug keystore（$ks）；设 APK_DEBUG_KEYSTORE" >&2; return 3; }
+	d=$(mktemp -d /tmp/elden-make-apk.XXXXXX) || return 1
+	mkdir -p "$(dirname "$out")"
+	cat >"$d/AndroidManifest.xml" <<'MANIFEST'
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.elden.roundtrip" android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="34"/>
+    <application android:label="Elden Roundtrip" android:hasCode="false"/>
+</manifest>
+MANIFEST
+	"$bt/aapt2" link -o "$d/unsigned.apk" --manifest "$d/AndroidManifest.xml" -I "$jar" >"$d/link.log" 2>&1 || {
+		echo "gesture-apk-flows: aapt2 link 失败（日志 $d/link.log）" >&2; return 1; }
+	"$bt/apksigner" sign --ks "$ks" --ks-pass pass:android --key-pass pass:android \
+		--out "$out" "$d/unsigned.apk" >"$d/sign.log" 2>&1 || {
+		echo "gesture-apk-flows: apksigner 失败（日志 $d/sign.log）" >&2; return 1; }
+	rm -rf "$d"
+	printf 'made %s (%d B) package=com.elden.roundtrip\n' "$out" "$(wc -c <"$out")"
 }
 
 usage() { sed -n '2,/^set -uo pipefail/p' "$SELF" | grep '^#' | sed 's/^# \{0,1\}//'; }
