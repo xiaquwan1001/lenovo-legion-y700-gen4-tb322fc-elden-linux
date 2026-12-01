@@ -202,6 +202,12 @@ def run_gui(app_id: str, mode: str, text: str, purpose: str, completion: str, se
             self.connect("notify::is-active", self.on_active)
             self.entry.connect("notify::has-focus", self.on_focus)
 
+        def place_cursor(self):
+            """取消全选并把光标摆到尾部（GTK 在 entry 重获焦点时会全选，导致注入变成“替换全部”）"""
+            txt = self.entry.get_text()
+            self.entry.select_region(0, 0)
+            self.entry.set_position(len(txt))
+
         def on_click(self, gesture, n_press, x, y):
             st["clicks"] += 1
             write_state(spath, st)
@@ -216,10 +222,12 @@ def run_gui(app_id: str, mode: str, text: str, purpose: str, completion: str, se
             # 拿键盘焦点：新 toplevel 被合成器聚焦后，GTK 内部仍要显式把焦点给 entry，
             # 否则 `wtype -k BackSpace` 这类注入会落到窗口而不是输入框（2026-12-01 实测踩到）。
             self.entry.grab_focus()
+            self.place_cursor()
 
         def on_active(self, *_):
             if self.is_active():
                 self.entry.grab_focus()
+                self.place_cursor()
                 st["window_focused"] = True
             else:
                 st["window_focused"] = False
@@ -250,7 +258,10 @@ def run_gui(app_id: str, mode: str, text: str, purpose: str, completion: str, se
                 write_state(spath, st)
                 return True
             if kind == "reset":
-                self.entry.set_text(st.get("text_base", ""))
+                base = st.get("text_base", "")
+                self.entry.set_text(base)
+                self.place_cursor()
+                GLib.idle_add(lambda: (self.place_cursor(), False)[1])
                 st["committed"] = ""
                 write_state(spath, st)
                 return True
@@ -278,7 +289,10 @@ def run_gui(app_id: str, mode: str, text: str, purpose: str, completion: str, se
                 cmd = json.loads(line)
             except ValueError:
                 continue
-            if not win.apply_cmd(cmd):
+            w = holder.get("win")
+            if w is None:
+                continue
+            if not w.apply_cmd(cmd):
                 return False
         return True
 
@@ -312,6 +326,7 @@ def run_gui(app_id: str, mode: str, text: str, purpose: str, completion: str, se
         if w is not None:
             if w.is_active() and not w.entry.has_focus():
                 w.entry.grab_focus()
+                w.place_cursor()
             cur = bool(w.entry.has_focus())
             try:
                 st["focus_debug"] = "can=%s mapped=%s realized=%s focuswid=%s active=%s" % (

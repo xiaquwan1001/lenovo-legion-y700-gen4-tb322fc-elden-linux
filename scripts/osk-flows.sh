@@ -473,7 +473,10 @@ maybe_install_target() { # 0 = 现在在位
 # launch_target <app-id> <mode> <initial> <purpose> <completion> —— 起靶子并等它报 TEXT_BASE
 launch_target() {
 	local app=$1 mode=$2 initial=$3 purpose=$4 comp=$5 out rc=0 i dump
-	out=$(dsh "timeout 60 $AS_USER $TARGET_DEV --$mode --app-id $app --text $(printf '%q' "$initial")  \
+	# 清掉上一轮的残留（2026-12-01 实测踩到：旧 state 还带 TEXT_BASE ⇒ 调用方以为靶子已在位而不起新实例，
+	# 于是 `--reset` 撞 ENXIO（FIFO 无读者）、正控注入落空、整项假 SKIP）。state/fifo 一律先删再起。
+	dsh "pkill -f 'elden-osk-flow-target --.*--app-id $app' 2>/dev/null; rm -f /tmp/elden-osk-flow-$app.state /tmp/elden-osk-flow-$app.ctl /tmp/$app.log" >>"$LOG" 2>&1
+	out=$(dsh "timeout 90 $AS_USER $TARGET_DEV --$mode --app-id $app --text $(printf '%q' "$initial")  \
 		--purpose $purpose --completion $comp --settle $((SETTLE_LAUNCH + 3))  \
 		>/tmp/$app.log 2>&1 </dev/null & echo launched-pid-\$!") || rc=$?
 	diag "launch($app): $out"
@@ -482,8 +485,11 @@ launch_target() {
 	while [ "$i" -lt "$SETTLE_ACTION_MAX" ]; do
 		dump=$(read_target "$app")
 		if printf '%s\n' "$dump" | grep -q '^TEXT_BASE='; then
-			TARGET_DUMP=$dump
-			return 0
+			# 还要核对「这个 PID 真的活着」：否则读到的是别的实例/残留
+			if dsh "kill -0 $(target_field "$dump" PID) 2>/dev/null" >/dev/null 2>&1; then
+				TARGET_DUMP=$dump
+				return 0
+			fi
 		fi
 		sleep "$SETTLE_POLL_STEP"
 		i=$((i + 1))
@@ -521,14 +527,13 @@ flow_backspace() {
 		record backspace SKIP "$(target_install_hint)"
 		return 0
 	fi
-	dump=$(read_target "$app")
-	if ! printf '%s\n' "$dump" | grep -q '^TEXT_BASE='; then
-		if ! launch_target "$app" entry "$initial" normal never; then
-			record backspace SKIP "靶子起不来（$TARGET_DEV；原始输出见 $LOG）"
-			return 0
-		fi
-		dump=$TARGET_DUMP
+	# 一律起新实例（2026-12-01 实测踩到：沿用上一轮 state 会让「TEXT='' vs TEXT_BASE='abcde'」判成 FAIL，
+	# 而那一轮明明没有靶子在跑。判据要的是「这一轮的靶子」，不是残留文件）。
+	if ! launch_target "$app" entry "$initial" normal never; then
+		record backspace SKIP "靶子起不来（$TARGET_DEV；原始输出见 $LOG）"
+		return 0
 	fi
+	dump=$TARGET_DUMP
 	text=$(target_text "$dump")
 	initial=$(target_field "$dump" TEXT_BASE)
 	mapped=$(target_field "$dump" WINDOW_MAPPED)
@@ -549,16 +554,24 @@ flow_backspace() {
 	# 表现为「删了 0 字节」这种**假红**；phosh 0.46 的 LockedHint 在熄屏态还恒报 no，靠不住）。
 	# 做法 = 先用 **另一条独立通道**（uinput/ydotool）打一个字符，读数必须变；不��� ⇒ SKIP（判据没跑到），
 	# 再 `--reset` 把正文还原到 TEXT_BASE，然后才用 wtype 打真正的删除。
+	# 正控前先 reset：保证光标在尾部、无选中（否则注入会替换全部，读数不可预测）
+	dsh "$AS_USER $TARGET_DEV --reset --app-id $app" >>"$LOG" 2>&1 || true
+	sleep 1
 	o=$(dsh "$AS_USER ydotool type x") || rc=$?
 	diag "positive-control(ydotool type x): rc=$rc $o"
 	sleep "$SETTLE_TAP"
 	dump=$(read_target "$app")
 	text=$(target_text "$dump")
-	if [ "$text" != "${BACKSPACE_INITIAL}x" ]; then
+	# 允许两种形态：追加（'abcdex'）或替换全选（'x'）—— GTK 在 entry 重获焦点时可能把文本全选，
+	# 正控只判「注入到没到达」，不判插入位置。
+	case "$text" in
+	"${BACKSPACE_INITIAL}x" | "x") : ;;
+	*)
 		kill_target "$app"
-		record backspace SKIP "注入链路不通（正控：uinput 打 'x' 后正文='${text}'，期望 '${BACKSPACE_INITIAL}x'）⇒ 锁屏/熄屏/无焦点/虚拟键盘未支持，判据没跑到"
+		record backspace SKIP "注入链路不通（正控：uinput 打 'x' 后正文='${text}'，期望 '${BACKSPACE_INITIAL}x' 或 'x'）⇒ 锁屏/熄屏/无焦点/虚拟键盘未支持，判据没跑到"
 		return 0
-	fi
+		;;
+	esac
 	o=$(dsh "$AS_USER $TARGET_DEV --reset --app-id $app") || rc=$?
 	diag "reset: rc=$rc $o"
 	sleep 1
@@ -970,6 +983,13 @@ if [ -x "$ROOT/scripts/wake-screen.sh" ]; then
 fi
 out=$(dctl unlock) || true
 printf '%s\n' "$out" >>"$LOG"
+# 退应用网格 / 收掉 shell 搜索框（2026-12-01 实测：网格开着时新窗口拿不到键盘焦点，
+# `ydotool`/`wtype` 的输入会被 overview 的搜索框吃掉）。**只打 Escape，别打 Super** ——
+# phosh 里 Super 就是「打开 overview」，打它等于把网格重新拉开（实测把 'x' 送进了搜索框）。
+dsh "$AS_USER wtype -k Escape" >>"$LOG" 2>&1 || true
+sleep 0.5
+dsh "$AS_USER wtype -k Escape" >>"$LOG" 2>&1 || true
+sleep 1
 dctl grab "$LOGDIR/preflight-grab.png" >/dev/null 2>&1 || true
 out=$(dctl windows 2>/dev/null) || out=""
 printf '%s\n' "$out" >>"$LOG"
