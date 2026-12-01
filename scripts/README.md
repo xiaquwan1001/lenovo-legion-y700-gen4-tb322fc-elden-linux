@@ -1,4 +1,4 @@
-<!-- 结构指纹 fp=5456ab4153df5766（--check 只比这个；引用计数不进指纹、随生成刷新） -->
+<!-- 结构指纹 fp=c01a42bcf4b4a102（--check 只比这个；引用计数不进指纹、随生成刷新） -->
 <!-- 本文件由 scripts/gen-scripts-index.py 生成；不要手改。
      重新生成：python3 scripts/gen-scripts-index.py
      过期检查：python3 scripts/gen-scripts-index.py --check   (rc=1 = 需要重新生成) -->
@@ -7,8 +7,8 @@
 
 `scripts/` 是「命名即接口」的命令层：**没有统一 dispatch**，每个任务一个脚本。本索引给地图，不是规范。设计与统计口径见 `reports/scripts-index-20261120.md`（arch-audit P1#3）。
 
-- 入口总数：**407**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
-- 分组：门禁 106 / 设备操作 114 / 造件 77 / 取证 57 / 一次性 3 / 公共库 8 / 其它 42
+- 入口总数：**409**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
+- 分组：门禁 106 / 设备操作 116 / 造件 77 / 取证 57 / 一次性 3 / 公共库 8 / 其它 42
 - 引用数为 0 的孤立件：**0**（判定口径见下）
 
 ## 判据（怎么读这张表）
@@ -85,7 +85,7 @@
 | `scripts/d23-kdump-run.sh` | D23 崩溃取证通道：kdump 可行性实测的一条链（主机侧驱动，默认 --dry-run） | 25 |
 | `scripts/deploy-bt-suspend-guard.sh` | 把 BT suspend 保护钩子部署到设备并验证。 | 10 |
 | `scripts/deploy-haptic-sound.sh` | 部署/自检「aw86927 震动 + 按键音」两件本地补件。 | 10 |
-| `scripts/device-ctl` | 平板（TB322FC/elden）宿主机侧统一控制 CLI | 463 |
+| `scripts/device-ctl` | 平板（TB322FC/elden）宿主机侧统一控制 CLI | 466 |
 | `scripts/device-ctl-selftest.sh` | device-ctl 的离线自检入口（不碰设备；check-doctor / 提交前跑） | 9 |
 | `scripts/device-regression-selftest.sh` | scripts/device-regression.sh 的离线自检（绝不连设备） | 4 |
 | `scripts/device-regression.sh` | 把已落地的机器判据接成**一条命令**的设备回归入口 | 28 |
@@ -105,7 +105,7 @@
 | `scripts/mail-draft-check.py` | 投递前静态核对 `send-mail-ustc.py` 草稿（离线，零网络）。 | 26 |
 | `scripts/mobian-daily-baseline.sh` | 把 Debian/Mobian 目标根补齐到「日用可用」（幂等；主机侧驱动） | 38 |
 | `scripts/osk-flows-selftest.sh` | scripts/osk-flows.sh 的离线自检（**绝不连设备**） | 6 |
-| `scripts/osk-flows.sh` | 把 phosh/Stevia 侧四件「真人手指」验收改成**机器判据**（T55 / T49 / T58 / T28） | 26 |
+| `scripts/osk-flows.sh` | 把 phosh/Stevia 侧四件「真人手指」验收改成**机器判据**（T55 / T49 / T58 / T28） | 27 |
 | `scripts/out-archive.py` | out/*.img 归档器 —— out/ 只留在用件与取证件，历史镜像 mv 到 backup/out-history-<date>/。 | 65 |
 | `scripts/out-manifest-check.py` | out/ 造件「报告↔镜像」账本门（2026-11-20，arch-audit P0#2） | 14 |
 | `scripts/phosh059-stage-check.sh` | phosh059-stage-check.sh - offline dependency check for the phosh 0.59 stage dir. | 7 |
@@ -130,12 +130,12 @@
 | `scripts/upstream-context-mining.py` | 从 GitLab 的 merged / closed MR + 评审 note 里做「语境提取」。 | 28 |
 | `scripts/verify-tree-integrity.py` | 校验某个 git 工作树/仓库里所有 tracked 文件的内容完整性。 | 18 |
 | `scripts/vk-identity.py` | 构建号(vkN/语义名) ↔ 内核二进制 ↔ 内核源提交 的对齐表生成器。 | 123 |
-| `scripts/wake-screen.sh` | 让 SSH 会话可以直接把平板屏幕从「合成器熄屏」状态叫回来。 | 46 |
+| `scripts/wake-screen.sh` | 让 SSH 会话可以直接把平板屏幕从「合成器熄屏」状态叫回来。 | 50 |
 | `scripts/wd-c1-verify.dev.sh` | RETIRED 2026-11-27：vk103 netd per-network 路由验证的一次性设备侧执行件，C1 已收口；可复核：reports/stale-alpine-audit-scripts-20261119.md | 8 |
 | `scripts/zero-to-desktop-check.sh` | 「起机 → 桌面」这一段（RUNBOOK S5–S12）的一条命令自检 | 30 |
 | `scripts/zst-archive-20261129.py` | lane F 一次性减重执行器（zstd -19 归档 + 全件反向验证 + 删原件）。 | 3 |
 
-## 设备操作（114）
+## 设备操作（116）
 
 | 入口 | 用途 | 引用 |
 |---|---|---|
@@ -146,6 +146,8 @@
 | `scripts/ath12k-load.sh` | ★★★ RETIRED（2026-11-22 脚本审计批 1，reports/scripts-audit-20261122.md §3）★★★ | 55 |
 | `scripts/ath12k-retry.sh` | ath12k (WCN7861 "Peach") boot-time re-probe. | 63 |
 | `scripts/audio-alsa-init.sh` | put the Lenovo-Y700-Gen4 (TB322FC/elden) sound card into | 24 |
+| `scripts/audio-metrics.py` | 把裸 PCM 录音算成可判的声学指标（T80 真空⑤「听见」的机器代理） | 2 |
+| `scripts/audio-path-verdict.sh` | 「听见」的机器代理：扬声器 → 空气 → 麦克风这条链真的在工作（T80 真空⑤） | 2 |
 | `scripts/autotest-cycle.sh` | 「BL → 零写盘上机 → 跑测试 → 回 BL」的自主循环驱动（可无人值守连跑） | 36 |
 | `scripts/bl-preunlock-evidence.sh` | 解锁前（locked 状态）零风险取证 + 解锁申请表所需参数打印。 | 11 |
 | `scripts/bl-unlock.sh` | ⚠ 适用前提（2026-10-03 定稿）：**只有 ROM ≤ 1.1.11.073/.076 才存在解锁命令**； | 12 |
@@ -353,7 +355,7 @@
 | `scripts/blankspy.sh` | one-second forensic heartbeat around screen blank (G1-22/Q24). | 16 |
 | `scripts/c0-android-evidence.sh` | C0「真 Android 对照取证」采集器 | 12 |
 | `scripts/cache-audit.sh` | 缓存/工作区台账核对（versions/cache-ledger.tsv ↔ 磁盘 ↔ 软链指向） | 6 |
-| `scripts/cc-page-switch-visual.sh` | 机器判据：gnome-control-center「切页面」的**视觉**耗时（T76② 第二步） | 1 |
+| `scripts/cc-page-switch-visual.sh` | 机器判据：gnome-control-center「切页面」的**视觉**耗时（T76② 第二步） | 7 |
 | `scripts/deskstack-sample.sh` | RETIRED 2026-11-27：A 臂熄屏状态机单次采样包，2026-11-14 对照已做完，配方在 reports/ 桌面栈对照报告；可复核：reports/scripts-index-20261120.md | 5 |
 | `scripts/devlogs.sh` | runtime log capture for feature bring-up/verification. | 17 |
 | `scripts/display-drop-forensics.sh` | 设备侧「桌面显示栈自发掉线」一次抓全 | 6 |
@@ -426,7 +428,7 @@
 | `scripts/android-launcher-db-trim.py` | 裁剪 /system/etc/launcher.db 的默认桌面布局（纯主机侧、不用 root）。 | 7 |
 | `scripts/android-v3-bringup-walkthrough.sh` | RETIRED 2026-11-27：v3 首启验证 S1–S5 执行包，只服务 2026-11-19 那轮 bring-up，配方在 reports/android-slim-v3-20261119.md；可复核：reports/android-a-slot-mech-rejudge-20261121.md | 28 |
 | `scripts/blackbox.py` | UEFI 早期可见性「DDR 黑匣子」读写/解码工具（主机侧，经 ssh 走设备）。 | 26 |
-| `scripts/cc-panel-open-time.sh` | 机器判据：gnome-control-center 每次切面板的**重建耗时**（T76②） | 7 |
+| `scripts/cc-panel-open-time.sh` | 机器判据：gnome-control-center 每次切面板的**重建耗时**（T76②） | 11 |
 | `scripts/coolapk-publish.py` | 通过本机 coolapk-desktop 的 Agent Bridge（MCP over HTTP）发布动态。 | 2 |
 | `scripts/deskstack-switch.sh` | RETIRED 2026-11-27：0.58 vs 0.59 桌面栈整档 A/B 对照执行器，对照已完成，配方在 reports/；可复核：reports/scripts-index-20261120.md | 5 |
 | `scripts/elden-backlight-floor.sh` | 背光下限守护（防止「看起来像黑屏」） | 23 |

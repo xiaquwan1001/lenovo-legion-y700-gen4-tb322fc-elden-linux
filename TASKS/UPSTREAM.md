@@ -44,6 +44,8 @@
 > **★2026-12-01 06:0x 无人值守轮（G-E1 状态变更）**：v1 实发（2026-11-30T23:28，3×250）昨天未报备，本轮已回读档案补记（lore `linux-sound` 4 命中 / patchwork 两枚 new）；`sashiko-bot` 5 条自动评审逐条核到代码行后 **全部成立**，整改件 = `patches/upstream/aw88461-20261201-v2/`（apply 2/2、checkpatch 0E、arm64 编译 0 warning）；**v2 未发出**（login keyring `KeyringLocked`，`git send-email` 拿不到 SMTP 密码）⇒ 需用户登录后一条命令。详见 `reports/aw88461-sashiko-review-20261201.md`。
 > **★2026-12-01 07:1x 12-09 到期批次漂移核对（只读）**：A2 v3 / P3 / M1-U6 / M4-c 共 **5 枚补丁 / 5 个文件**，其 old blob 与 torvalds/master 当前（`19cc08c1a6a65`，2026-11-30T22:28Z 取）**逐位相同 ⇒ 0 漂移，照旧可投、零 rebase**（`git ls-remote` 父代理复核 master 同 sha）。全账 = `reports/upstream-drift-20261201.md`。
 
+> **★2026-12-01 15:0x 上游化完成度审计（lane 产物，父代理只复核到 grep 级）**：`reports/upstream-readiness-audit-20261201.md` —— 逐条对抗一份外部「做到规范」建议，六个数字 = 真进 torvalds **0**、进维护者树+linux-next **1 系列/3 枚（wl2868c）**、`patches/upstream/` **109 目录 / 339 枚**（父代理现查，报告写 318 枚 ⇒ 计数口径不同，以 339 为准）、独立重跑门禁 apply 2/2 + `CHECK_DTBS` 归零 + DTB md5 `50f7cede…`、批量 checkpatch 30 枚 0 ERROR、上游板 DTS 只覆盖 **6 个 compatible**（日常线 35 个）。新缺口 N1–N6（触屏 SPI 驱动在树外 926 行 / nt36536 panel 4 枚从未投 / iris DTS / tplg 进 linux-firmware / `gmu@3d37000` 节点形态待取证 / 仓库无 `dtbs_check` 自动门）。**父代理本轮只做了 grep 级复核**（N1 本地 926 行 ✓、N2 无 `SENT.md` ✓、N3–N5 台账 0 命中 ✓、N6 无该脚本 ✓），逐条立项与投递顺序**尚未裁决**，不进 12-09 批次。原始日志 `reports/artifacts/upstream-readiness-20261201/`。
+
 ### 缺口台账与口径更正（2026-11-29 lane E 审计新增）
 | 号 | 缺口 | 上游现状（内容级） | 本板现状 | 最小提交形状 / 下一步 |
 |---|---|---|---|---|
