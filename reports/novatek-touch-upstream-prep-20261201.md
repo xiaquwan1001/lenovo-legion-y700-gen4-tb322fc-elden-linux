@@ -162,3 +162,12 @@ lane 报告 `reports/upstream-readiness-audit-20261201.md` §3 N1 的原话是�
   显式 `make … include/config/auto.conf` 后三个模块才齐。判据 = `grep -cE "NOVATEK_NVT.*=m" include/config/auto.conf` 应 = **3**。
 - 余下 1 枚（NT36536 变体 + no-flash 固件下载）的难点与上机验证要求见 `patches/upstream/nt36536-ts-20261201/README.md` §2；
   `SEND.sh` 现在 4/5 ⇒ **rc=3 拒发**（实测）。
+
+## 12. 问信已发（2026-12-01T16:28Z）
+
+- **落点**：`linux-input@vger.kernel.org`（已订阅，10-13 确认信在 Sent Items #97）+ Cc `hansg`（nvt-ts maintainer）、`dmitry`（input maintainer）、`phone-devel`、以及三位先例作者（`konrad.dybcio` / `kholk11` / `gchan9527`）。
+- **只问一件事**：no-flash 固件怎么处理 —— (a) `firmware-name` + `linux-firmware`（需厂商授权，`WHENCE` 今天触屏固件 0 条）；(b) 只 `firmware-name`、blob 用户/发行版自备（`goodix_fwupload.c`/`apple_z2.c` 先例）；(c) 其它偏好。同时说明「若希望先看 4 枚补丁再议固件」也可以。
+- **发前查重**：patchwork `q=no-flash firmware` **0 命中**；2024-10-15 那轮 SPI RFC/RFT 里**固件问题从没人回答过**（只有 binding 意见）⇒ 这是新问题，不是重问。
+- **报备**：`out/mail-20261201/SENT.md` §10（Message-ID `<179611371702.1830771.5623175931444724109@mail.ustc.edu.cn>`，Sent Items #424，7 收件人，AI 披露在正文末）。
+- **归档复核待下一轮**：lore 仍 Anubis；marc.info `l=linux-input&s=NT36536` 发后 2 min 无命中（索引滞后）。
+- **纪律**：回信之前**不动第 5 枚**（固件下载 ≈417 行），避免白写；`patches/upstream/nt36536-ts-20261201/SEND.sh` 仍是 4/5 rc=3 拒发。
