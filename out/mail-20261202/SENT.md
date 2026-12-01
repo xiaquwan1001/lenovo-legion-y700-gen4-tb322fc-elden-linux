@@ -1,0 +1,49 @@
+# SENT.md — T82 三枚 binding 补丁投递（2026-12-02）
+
+> 对象 = `patches/upstream/board-dts-conformance-20261201/000{1,2,3}-*.patch`（安全子集：pcie vdda-supply / spmi-flash-led battery props / sm8250 widgets）。
+> 授权 = 项目默认外发策略（2026-11-27 起）；AI 披露补行 = Supervisor 2026-12-02 裁决 **A 案**（只加 tearline+披露块，diff 本体不动；原件留 `orig/`）。
+
+## 0. 关键事实
+
+- **三枚按独立单件投递（无 cover letter）**：理由 = 三者分属 pci / leds / sound 三个不相交子系统（`get_maintainer.pl` 收件人集零重叠），合成一个跨子系统系列会制造合并顺序/维护者归属问题；上游惯例 = 无关的 binding 补漏各走各的子系统树。
+- **Subject 保留 `[PATCH N/3]`**：草案文件名/commit 标题自带 1/3–3/3 编号；改标题 = 改 patch 内容，超出 A 案授权范围 ⇒ 原样投出（单件带 /3 编号略非常规，已在残留风险记录）。
+- **原件没有 tearline `---`**（手工组包产物）：A 案落点 = 在 diff 本体前**补 tearline + 披露块**；披露措辞逐字复用 `aw88461-20261201-v3` 体例，唯「the gates quoted in the cover letter」→「the gates recorded in the send report」（本系列无 cover letter，原句会是不实陈述，最小改动并在此报备）。
+- **改前/改后 sha256**（原件在 `orig/`，投出件在 `patches/`）：
+
+| 件 | 改前（orig/） | 改后（patches/） |
+|---|---|---|
+| 0001 pcie vdda | d4977863658bb11b2f039df2a5ae39605c2c01dbe7552d54c8b139f2c46b2086 | 81821ee753ad42d80ae7858ddde7018170a8feed885a4ec874a7e65f7e406d18 |
+| 0002 flash-led | 1195a3d00305b6e1e385fa09e43489dc9f0ba6e64d067ef839401feb6eac557c | b449f9750c2c9fbc2cdfe74f0b09123a50c55f8923aa4fb410d79efe2fa7dbb9 |
+| 0003 sm8250 snd | 7344a43a87514fa9c20ff888d3c0cb061922d5646bd055f3f0cb8b40d713904f | 78b73c226d916401f478673ff82206dc6777dec963193234471f027b9b143a37 |
+
+diff = 每枚仅一处：tearline 后新增 7 行（`---` + 披露 5 行 + 空行），`diff orig/*.patch patches/*.patch` 全量留档于本轮报告。
+
+## 1. 门禁（改后件复跑，全部绿）
+
+- `git apply --check`（干净 worktree `/tmp/t82send/wt` @ `41f5cbb1b` pristine linux-7.3.6）：**3/3 rc=0**
+- `checkpatch.pl --no-tree --strict --no-signoff`（stdin 喂，PITFALLS #725）：**3/3 「no obvious style problems」**
+- `make O=… dt_binding_check DT_SCHEMA_FILES=<各自 yaml>`：**3/3 rc=0**（example DTS 编译通过）
+- （改前原件先跑过一遍同三门，同样全绿；改后复跑 = Supervisor A 案第 4 条）
+
+## 2. 发送记录（USTC smtp，`git send-email`，keyring 预检 ✓，3/3 `Result: 250`）
+
+| # | Subject | MID | To / Cc | Result |
+|---|---|---|---|---|
+| 1 | [PATCH 1/3] dt-bindings: pci: qcom,pcie-sm8550: document vdda-supply | `<20261201120357.2465896-1-xiaqinghuan@mail.ustc.edu.cn>` | To: mani, lpieralisi, kwilczynski；Cc: robh, bhelgaas, krzk+dt, conor+dt, andersson, linux-pci, linux-arm-msm, devicetree, lkml | **250**（logs/sent-0001-pcie.txt） |
+| 2 | [PATCH 2/3] dt-bindings: leds: qcom,spmi-flash-led: document battery supply properties | `<20261201120403.2467722-1-xiaqinghuan@mail.ustc.edu.cn>` | To: lee, pavel；Cc: robh, krzk+dt, conor+dt, quic_fenglinw, linux-arm-msm, linux-leds, devicetree, lkml | **250**（logs/sent-0002-flash-led.txt） |
+| 3 | [PATCH 3/3] dt-bindings: sound: qcom,sm8250: document widgets | `<20261201120404.2467804-1-xiaqinghuan@mail.ustc.edu.cn>` | To: srini, broonie, lgirdwood；Cc: robh, krzk+dt, conor+dt, linux-sound, linux-arm-msm, devicetree, lkml | **250**（logs/sent-0003-sm8250-snd.txt） |
+
+收件人 = `get_maintainer.pl --no-git-fallback`（树根 `/tmp/t82send/wt`）输出的人工整理；dry-run RCPT 清单 = `logs/dry-run-*.txt`。
+
+## 3. 归档复核（发送后 3–15 min）
+
+- **0001：lore 已归档 ✓**。`lore.kernel.org/all/20261201120357.2465896-1-…/raw` 全文取回；`smtp.subspace.kernel.org` 认证链 **spf=pass / dkim=pass / dmarc=pass**，正文含披露块，diff 完整。
+- **0002 / 0003：未复核 ✗（工具受限，非投递失败）**。lore 被 **Anubis** PoW 挡（headless Firefox 多次重试停在 "Calculating… Difficulty 4"）；curl 直连 403。patchwork API（linux-pci/linux-leds/linux-sound/linux-arm-msm 四项目窗 + q/since 查询）在发送后 15 min 内均未索引到（vger→patchwork 入库常态滞后）。
+  ⇒ 两封 `Result: 250` 已被 SMTP 服务器接受、0001 同通道同模板已确认入 lore，风险很低；**后续补核**：直接开 `https://lore.kernel.org/all/20261201120403.2467722-1-xiaqinghuan@mail.ustc.edu.cn/` 与 `…/20261201120404.2467804-1-…/`（有头浏览器过 Anubis），以及 patchwork 三项目页。
+
+## 4. 残留风险
+
+1. `[PATCH N/3]` 单件编号非常规，reviewer 可能问「另外两枚呢」——已在本文 §0 记录口径，回信时照此说明。
+2. 0002 `power-supplies` 写 `phandle` 型（驱动 `fwnode_find_reference` 取第 0 引用）；若 reviewer 要求 `phandle-array`，改一行 schema。
+3. 若主线 v7.4-rc+ 已有人补同款，需让位撤回（发送时未核到最新 next）。
+4. 0002/0003 的 lore/patchwork 归档未复核（见 §3），下一轮补核并把 MID 落进台账。

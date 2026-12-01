@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Mon, 1 Dec 2026 20:00:00 +0800
+Subject: [PATCH 1/3] dt-bindings: pci: qcom,pcie-sm8550: document vdda-supply
+
+The PCIe driver (drivers/pci/controller/dwc/pcie-qcom.c) requests the
+"vdda" regulator for every platform it probes, and the older Qualcomm
+PCIe bindings (qcom,pcie-apq8064.yaml, qcom,pcie-msm8996.yaml) already
+document vdda-supply.  The SM8550 binding never gained the property, so
+a DT node that legitimately wires vdda-supply fails dtbs_check with
+"Unevaluated properties are not allowed ('vdda-supply' was unexpected)".
+
+Document the property so the binding matches what the driver consumes.
+No DT or driver change; purely a binding-completeness fix.
+
+Found while auditing a board that enables qcom,pcie-sm8750 (which
+inherits this binding).
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates recorded in the send report; the design decisions and
+any errors are the author's.
+
+diff --git a/Documentation/devicetree/bindings/pci/qcom,pcie-sm8550.yaml b/Documentation/devicetree/bindings/pci/qcom,pcie-sm8550.yaml
+index fb706b139..3e40f1cf9 100644
+--- a/Documentation/devicetree/bindings/pci/qcom,pcie-sm8550.yaml
++++ b/Documentation/devicetree/bindings/pci/qcom,pcie-sm8550.yaml
+@@ -62,6 +62,9 @@ properties:
+     minItems: 8
+     maxItems: 9
+ 
++  vdda-supply:
++    description: Core analog power supply
++
+   interrupt-names:
+     minItems: 8
+     items:
+-- 
+2.43.0
+
