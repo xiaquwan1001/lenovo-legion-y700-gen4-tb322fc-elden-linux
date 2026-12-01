@@ -71,6 +71,7 @@ curl -s --proxy http://$P -H "PRIVATE-TOKEN: $TOKEN" \
 | 10 | 2026-11-30 | `stevia!344` | 流程 | 12:06 / **50** / 「moving this to an issue to confirm placement first」 | **无回复** | 被质疑后改正 |
 | 11 | 2026-11-30 | `stevia!344` | 流程 | 13:24 / **146** / 自关：「Closing this in favour of stevia#127, which already tracks the same bug」 | 无（MR 已 closed） | 被否（自关收口） |
 | 12 | 2026-11-30 | [`stevia#127`](https://gitlab.gnome.org/World/Phosh/stevia/-/issues/127) | 缺证据 | 13:24 / **831** / 「let me ask the placement question here… 现象描述 + 代码路径」 | 13:51 「**Idk** since I'm still unclear why you end up in this situation but **lead us down the completely wrong path** … by claiming it happens always so **please be more careful and check yourself** … trace the Wayland messages … build a **minimal** test client」 | 被否（证据链被指不实） |
+| 14 | 2026-12-01 | [`phosh!2005`](https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/2005) | 复用 + 断言 | 10:09 / **~900** / 「Reworked, thanks.」+ 逐条 4 点（helper 抽取 / 该分支是 libwayland 建 proxy 失败的兜底不是「别家占用」/ 两处注释改成假设语气）+ 下一条 commit `d08d1247` | 待回 | 已回（note `2952911`；提交 `d08d1247` 已 push 到分支 `monitor-power-mode-unavailable`，描述补 addendum） |
 | 13 | 2026-11-30 | [`stevia#127`](https://gitlab.gnome.org/World/Phosh/stevia/-/issues/127) | 缺证据 + 流程 | 15:04 / **~300** / 承认「happens always」段是错的并致歉，重述实际复现路径 | **无回复**（issue 仍 opened，3 条我方/维护者正文 note） | 被否后改正（维护者要求的「Wayland trace + 最小复现客户端」尚未交） |
 
 ### B.2 待回台账（维护者已发声、我方未回；2026-12-01 核查新增）

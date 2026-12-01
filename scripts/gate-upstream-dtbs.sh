@@ -112,8 +112,8 @@ BINDING_CHANGED=()
 DTS_CHANGED=()
 
 cleanup() {
-	[ "${KEEP}" = 1 ] && { say "保留 worktree=$WT obj=$OBJ（--keep，复跑可省一次全量编译）"; return 0; }
 	[ -n "$WT" ] || return 0
+	[ "${KEEP}" = 1 ] && { say "保留 worktree=$WT obj=$OBJ（--keep，复跑可省一次全量编译）"; return 0; }
 	git -C "$KREPO" worktree remove --force "$WT" >/dev/null 2>&1 || rm -rf "$WT"
 	git -C "$KREPO" worktree prune >/dev/null 2>&1 || true
 	rm -rf "$OBJ"
@@ -263,7 +263,7 @@ gate_checkpatch() {
 		record G2 RED "$bad/$((${#PATCHES[@]})) 枚有 ERROR（$errs E / $warns W 合计）"
 		return 1
 	fi
-	record G2 GREEN "$((${#PATCHES[@]})) 枚 0 ERROR（W 合计 $warns，均为 MAINTAINERS 类提示）"
+	record G2 GREEN "$((${#PATCHES[@]})) 枚 0 ERROR（W 合计 $warns；口径=只看 E，逐枚日志 g2-checkpatch-*.log）"
 	return 0
 }
 
@@ -295,16 +295,21 @@ gate_dtbs_check() {
 		record G4 SKIP "系列未改 arch/*/boot/dts/**/*.dts|dtsi（无 dtb 可检）"
 		return 0
 	fi
-	# 目标 = 系列改的 arm64 dts + elden 板本身（改 dtsi 时后者是实际受影响者）
+	# 目标 = 系列改的 arm64 dts（make 目标要 .dtb，不是 .dts）+ elden 板本身
+	# （改 dtsi 时板 dtb 才是实际受影响者）。路径必须相对 dtstree（PITFALLS #696）。
 	local targets=() t rel
 	for t in "${DTS_CHANGED[@]}"; do
 		case "$t" in
 			"$DTSTREE_ARM64"/*.dts)
 				rel="${t#"$DTSTREE_ARM64"/}"
-				targets+=("$rel") ;;
+				targets+=("${rel%.dts}.dtb") ;;
 		esac
 	done
 	targets+=("$BOARD_DTB")
+	# --base 时改的板 + 默认板可能重合，去重后再交给 make
+	local uniq=()
+	while IFS= read -r t; do uniq+=("$t"); done < <(printf '%s\n' "${targets[@]}" | sort -u)
+	targets=("${uniq[@]}")
 	# 基线树的板文件是 .dts；.dtb 是构建产物。这里查源码里在不在。
 	[ -f "$WT/$DTSTREE_ARM64/${BOARD_DTB%.dtb}.dts" ] || { record G4 SKIP "树内无 ${BOARD_DTB%.dtb}.dts（该基线还没有这块板）"; return 0; }
 
@@ -373,9 +378,10 @@ gate_dtb_md5() {
 	local pairs=() line val path needle bad=0 compared=0
 	needle="$(basename "$BOARD_DTB")"
 	# 全量记录形如：`50f7cede1d01a45f9c1eb647b4577cc4  arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb`
+	# 同一记录会在 GATES.md 与 logs/ 里重复出现 ⇒ 去重后才计数，免得「6 条一致」看着像六份独立证据。
 	while IFS= read -r line; do
 		[ -n "$line" ] && pairs+=("$line")
-	done < <(grep -ohE '[0-9a-f]{32}[[:space:]]+[^[:space:]]*\.dtb' "${files[@]}" 2>/dev/null || true)
+	done < <(grep -ohE '[0-9a-f]{32}[[:space:]]+[^[:space:]]*\.dtb' "${files[@]}" 2>/dev/null | sort -u || true)
 	for line in "${pairs[@]:-}"; do
 		[ -n "$line" ] || continue
 		val="${line%%[[:space:]]*}"
@@ -422,7 +428,7 @@ gate_dtb_md5() {
 		record G5 RED "$bad/$compared 条记录与复算不符（md5=$want）"
 		return 1
 	fi
-	record G5 GREEN "$compared 条 md5 记录一致（$want；截断值判据=$judged_pre）"
+	record G5 GREEN "$compared 条 md5 记录一致（$want；截断值已判=$judged_pre）"
 	return 0
 }
 
@@ -542,6 +548,7 @@ self_test() {
 # ---------------------------------------------------------------- 参数
 
 SERIES=""
+SELFTEST=0
 [ "$#" -gt 0 ] || usage
 while [ "$#" -gt 0 ]; do
 	case "$1" in
@@ -551,7 +558,8 @@ while [ "$#" -gt 0 ]; do
 			[ "$#" -ge 2 ] || die_env "--extra-binding 需要参数"
 			EXTRA_BINDINGS+=("$(readlink -f "$2")"); shift 2 ;;
 		--keep) KEEP=1; shift ;;
-		--self-test) self_test; exit $? ;;
+		# 只置标志：先解析完再派发，否则 `--self-test --jobs 6` 的 --jobs 会被吃掉
+		--self-test) SELFTEST=1; shift ;;
 		-h|--help) usage ;;
 		-*) die_env "未知参数 $1（--help 看用法）" ;;
 		*)
@@ -559,9 +567,18 @@ while [ "$#" -gt 0 ]; do
 			SERIES="$1"; shift ;;
 	esac
 done
-[ -n "$SERIES" ] || die_env "缺系列目录参数"
 case "$JOBS" in ''|*[!0-9]*) die_env "--jobs 必须是正整数";; esac
+[ "$JOBS" -gt 0 ] || die_env "--jobs 必须是正整数"
 
+if [ "$SELFTEST" = 1 ]; then
+	[ -z "$SERIES" ] || die_env "--self-test 不接受系列目录参数（自检自带正/反样本）"
+	trap cleanup EXIT
+	rc=0
+	self_test || rc=$?
+	exit "$rc"
+fi
+
+[ -n "$SERIES" ] || die_env "缺系列目录参数"
 SERIES="$(readlink -f "$SERIES")"
 trap cleanup EXIT
 rc=0

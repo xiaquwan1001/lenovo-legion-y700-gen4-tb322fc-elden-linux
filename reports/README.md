@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：961
+- 报告总数：962
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -212,6 +212,7 @@
 | `motor` | 1 | `motor-haptics-vk127-20261017.md` |
 | `mu` | 1 | `mu-memmap-20261115.md` |
 | `n2` | 1 | `n2-panel-replay-20261201.md` |
+| `n6` | 1 | `n6-gate-dtbs-20261201.md` |
 | `native` | 1 | `native-apk-install-feasibility-20261128.md` |
 | `net` | 1 | `net-https-mtu-rootcause-20261018.md` |
 | `novatek` | 1 | `novatek-touch-upstream-prep-20261201.md` |
@@ -1779,6 +1780,10 @@
 ## `n2`（1）
 
 - `n2-panel-replay-20261201.md` — N2 重放：nt36536 panel 4 枚 → v7.4-rc5（2026-12-01）
+
+## `n6`（1）
+
+- `n6-gate-dtbs-20261201.md` — N6 `scripts/gate-upstream-dtbs.sh`：把「四道门 + DTB md5」固化成一条命令（2026-12-01）
 
 ## `native`（1）
 
