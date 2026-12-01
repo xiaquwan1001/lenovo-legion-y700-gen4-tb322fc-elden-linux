@@ -293,3 +293,6 @@ reports/artifacts/**/cache/
 /dl-cam/sysroot
 /dl-cam/vdump
 /dl-cam/vendor-cam-l1d.img
+
+# 旧会话归档（session-archive.py 产物：mv+SHA256SUMS+ROLLBACK；本机证据不入 git）
+/SESSIONS/archive/
