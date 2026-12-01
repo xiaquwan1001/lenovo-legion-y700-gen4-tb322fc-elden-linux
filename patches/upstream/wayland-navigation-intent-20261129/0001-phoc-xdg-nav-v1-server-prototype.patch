@@ -1,0 +1,681 @@
+diff --git a/protocols/meson.build b/protocols/meson.build
+index 0c0a423..a0bcd47 100644
+--- a/protocols/meson.build
++++ b/protocols/meson.build
+@@ -25,6 +25,7 @@ wayland_protocols = [
+   ['wlr-output-power-management-unstable-v1.xml'],
+   ['wlr-screencopy-unstable-v1.xml'],
+   ['xx-cutouts-v1.xml'],
++  ['xdg-nav-v1.xml'],
+ ]
+ 
+ wayland_client_protocols = [[wl_protocol_dir, 'staging/ext-idle-notify/ext-idle-notify-v1.xml']]
+diff --git a/protocols/xdg-nav-v1.xml b/protocols/xdg-nav-v1.xml
+new file mode 100644
+index 0000000..a03f16e
+--- /dev/null
++++ b/protocols/xdg-nav-v1.xml
+@@ -0,0 +1,156 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<protocol name="xdg_nav_v1">
++  <copyright>
++    Copyright © 2026 the y700-elden authors
++
++    Permission is hereby granted, free of charge, to any person obtaining a
++    copy of this software and associated documentation files (the "Software"),
++    to deal in the Software without restriction, including without limitation
++    the rights to use, copy, modify, merge, publish, distribute, sublicense,
++    and/or sell copies of the Software, and to permit persons to whom the
++    Software is furnished to do so, subject to the following conditions:
++
++    The above copyright notice and this permission notice (including the next
++    paragraph) shall be included in all copies or substantial portions of the
++    Software.
++
++    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
++    THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
++    FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
++    DEALINGS IN THE SOFTWARE.
++  </copyright>
++
++  <description summary="navigation intent for touchscreens">
++    This protocol allows a compositor to forward navigation intents ("go
++    back", "go forward") that it recognized from touchscreen gestures to a
++    client, and allows the client to report whether such an action is
++    currently meaningful for it (e.g. whether it has navigation history).
++
++    The protocol deliberately carries *intent* only:
++
++    - How a navigation intent is triggered (edge swipe geometry, velocity,
++      thresholds, button navigation, keyboard shortcuts) is compositor
++      policy and is not part of this protocol.
++    - The compositor decides whether to deliver the intent, when to begin
++      or end it, and what to do as a fallback (e.g. close the view) when
++      the client reports the action as unavailable.
++
++    This is intended for touch-centric desktops where edge swipes are the
++    conventional way to navigate, in the same spirit as Android's
++    OnBackInvokedCallback, but it is not tied to touchscreens: any
++    compositor-side trigger can produce the same events.
++
++    Warning! The protocol described here is experimental and
++    transitional. Regular, reliable and feature-rich protocol should
++    eventually be integrated into xdg-shell or a stable revision of this
++    protocol.
++  </description>
++
++  <interface name="xdg_nav_v1" version="1">
++    <description summary="global navigation intent factory">
++      A global interface used to bind a per-surface navigation object.
++    </description>
++
++    <request name="destroy" type="destructor">
++      <description summary="destroy the manager object">
++        Destroys the xdg_nav_v1 object. Navigation objects created via
++        get_navigation remain valid.
++      </description>
++    </request>
++
++    <enum name="error">
++      <entry name="already_constructed" value="0"
++             summary="surface already has a navigation object"/>
++    </enum>
++
++    <request name="get_navigation">
++      <description summary="create a per-surface navigation object">
++        Create a navigation object for the given xdg_surface. The object is
++        destroyed when the xdg_surface is, or when the client destroys it.
++
++        If the surface already has a navigation object the
++        already_constructed protocol error is raised.
++      </description>
++      <arg name="id" type="new_id" interface="xdg_navigation_v1"/>
++      <arg name="surface" type="object" interface="xdg_surface"/>
++    </request>
++  </interface>
++
++  <interface name="xdg_navigation_v1" version="1">
++    <description summary="navigation intent for one surface">
++      Represents the compositor's ability to deliver navigation intents to
++      one surface and the client's ability to report which navigation
++      actions are currently available on it.
++
++      Availability is per-surface (the client updates it as its own
++      navigation stack of that view changes); the compositor may use it to
++      choose a fallback when the client cannot act on an intent.
++    </description>
++
++    <request name="destroy" type="destructor">
++      <description summary="destroy the navigation object"/>
++    </request>
++
++    <enum name="kind">
++      <entry name="back" value="0" summary="go backward in the view's history"/>
++      <entry name="forward" value="1" summary="go forward in the view's history"/>
++    </enum>
++
++    <enum name="phase">
++      <entry name="begin" value="0" summary="a navigation gesture has started"/>
++      <entry name="update" value="1"
++             summary="the gesture made progress (no semantic data attached)"/>
++      <entry name="end" value="2"
++             summary="the gesture finished and the intent is committed"/>
++      <entry name="cancelled" value="3"
++             summary="the gesture was aborted by the compositor or user; the
++                      intent is not committed"/>
++    </enum>
++
++    <enum name="availability">
++      <entry name="unavailable" value="0"
++             summary="the action would have no effect in this view"/>
++      <entry name="available" value="1"
++             summary="the action is meaningful for this view right now"/>
++    </enum>
++
++    <request name="set_availability">
++      <description summary="report whether back/forward are meaningful">
++        Tells the compositor whether performing the given action would have
++        an effect on this surface at this time. The client should update
++        this whenever its navigation state changes, and should send the
++        current availability when the object is created (default:
++        unavailable for both kinds).
++
++        The compositor may use this to decide its fallback behaviour (e.g.
++        close the view when "back" is unavailable), to shape gesture
++        feedback, or to ignore the gesture entirely.
++      </description>
++      <arg name="kind" type="uint" enum="kind"/>
++      <arg name="availability" type="uint" enum="availability"/>
++    </request>
++
++    <event name="navigation_intent">
++      <description summary="the compositor recognized a navigation intent">
++        Sent when the compositor decides that a navigation intent
++        (triggered by whatever policy it uses) targets this surface.
++
++        The event sequence for one gesture is begin, zero or more update,
++        then exactly one of end or cancelled. Between begin and end/cancelled
++        the client may perform UI feedback (e.g. a peek animation) but must
++        not commit the navigation until end is received. No progress
++        geometry (distance, velocity, edge) is provided on purpose; clients
++        that want progress-dependent visuals must not rely on it.
++
++        The serial can be compared with other input event serials to
++        correlate the gesture with the input sequence that produced it.
++      </description>
++      <arg name="kind" type="uint" enum="kind"/>
++      <arg name="phase" type="uint" enum="phase"/>
++      <arg name="serial" type="uint"/>
++    </event>
++  </interface>
++</protocol>
+diff --git a/src/cursor.c b/src/cursor.c
+index 3e509ae..0d341e5 100644
+--- a/src/cursor.c
++++ b/src/cursor.c
+@@ -13,6 +13,7 @@
+ #include "desktop.h"
+ #include "gesture-drag.h"
+ #include "gesture-swipe.h"
++#include "xdg-nav.h"
+ #include "gesture.h"
+ #include "input-method-relay.h"
+ #include "layer-shell-effects.h"
+@@ -1191,6 +1192,12 @@ phoc_cursor_init (PhocCursor *self)
+ 
+   swipe_gesture = phoc_gesture_swipe_new ();
+   g_signal_connect (swipe_gesture, "swipe", G_CALLBACK (on_swipe), self);
++
++  /* Navigation intents: reuse the same swipe gesture, no new recognizer */
++  g_signal_connect (swipe_gesture, "begin", G_CALLBACK (phoc_xdg_nav_on_gesture_begin), self);
++  g_signal_connect (swipe_gesture, "update", G_CALLBACK (phoc_xdg_nav_on_gesture_update), self);
++  g_signal_connect (swipe_gesture, "end", G_CALLBACK (phoc_xdg_nav_on_gesture_end), self);
++  g_signal_connect (swipe_gesture, "cancel", G_CALLBACK (phoc_xdg_nav_on_gesture_cancel), self);
+   phoc_cursor_add_gesture (self, PHOC_GESTURE (swipe_gesture));
+ }
+ 
+diff --git a/src/meson.build b/src/meson.build
+index 928c451..752eed5 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -152,6 +152,8 @@ sources = files(
+   'xdg-popup.h',
+   'xdg-toplevel-decoration.c',
+   'xdg-toplevel-decoration.h',
++  'xdg-nav.c',
++  'xdg-nav.h',
+   'xdg-toplevel.c',
+   'xdg-toplevel.h',
+   'xx-cutouts-v1.c',
+diff --git a/src/server.c b/src/server.c
+index 6d730bb..95c8909 100644
+--- a/src/server.c
++++ b/src/server.c
+@@ -20,6 +20,7 @@
+ #include "xdg-dialog.h"
+ #include "xdg-toplevel.h"
+ #include "xdg-toplevel-decoration.h"
++#include "xdg-nav.h"
+ 
+ #include <gmobile.h>
+ 
+@@ -99,6 +100,7 @@ typedef struct _PhocServer {
+   struct wlr_ext_image_copy_capture_manager_v1 *ext_image_copy_capture_manager_v1;
+   struct wlr_xdg_decoration_manager_v1 *xdg_decoration_manager;
+   struct wlr_xdg_shell *xdg_shell;
++  PhocXdgNav           *xdg_nav;
+   struct wlr_xdg_wm_dialog_v1 *xdg_wm_dialog;
+ 
+   struct wl_listener   new_surface;
+@@ -353,6 +355,8 @@ phoc_server_init_protocols (PhocServer *self)
+   wl_signal_add (&self->xdg_shell->events.new_toplevel, &self->xdg_shell_toplevel);
+   self->xdg_shell_toplevel.notify = phoc_handle_xdg_shell_toplevel;
+ 
++  self->xdg_nav = phoc_xdg_nav_new ();
++
+   self->xdg_wm_dialog = wlr_xdg_wm_dialog_v1_create (self->wl_display, PHOC_XDG_DIALOG_VERSION);
+   wl_signal_add (&self->xdg_wm_dialog->events.new_dialog, &self->xdg_new_dialog);
+   self->xdg_new_dialog.notify = phoc_handle_xdg_new_dialog;
+diff --git a/src/xdg-nav.c b/src/xdg-nav.c
+new file mode 100644
+index 0000000..ef0b6ae
+--- /dev/null
++++ b/src/xdg-nav.c
+@@ -0,0 +1,388 @@
++/*
++ * Copyright © 2026 the y700-elden authors
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#define G_LOG_DOMAIN "phoc-xdg-nav"
++
++#include "phoc-config.h"
++
++#include <wayland-server-core.h>
++#include <wlr/types/wlr_xdg_shell.h>
++#include <wlr/util/box.h>
++
++#include "desktop.h"
++#include "server.h"
++#include "cursor.h"
++#include "gesture.h"
++#include "seat.h"
++#include "xdg-nav.h"
++
++#define XDG_NAV_V1_VERSION 1
++/* Compositor policy, deliberately not part of the protocol */
++#define XDG_NAV_EDGE_ZONE_PX 32
++
++/**
++ * PhocXdgNav:
++ *
++ * Server side of the xdg_nav_v1 protocol: forwards compositor recognized
++ * navigation intents (e.g. from edge swipes) to clients and stores the
++ * per-surface availability the clients report.
++ */
++struct _PhocXdgNav {
++  GObject        parent;
++
++  struct wl_global *global;
++
++  /* wlr_surface -> xdg_navigation_v1 resource */
++  GHashTable    *navs_by_surface;
++};
++
++typedef struct _NavObject {
++  struct wl_resource *resource;
++  struct wlr_surface *surface;
++  struct wl_listener surface_destroy;
++  /* Reported via set_availability */
++  bool availability[XDG_NAVIGATION_V1_KIND_FORWARD + 1];
++} NavObject;
++
++static PhocXdgNav *nav_singleton = NULL;
++
++static void
++nav_object_destroy (NavObject *nav)
++{
++  if (!nav)
++    return;
++
++  wl_list_remove (&nav->surface_destroy.link);
++  if (nav_singleton)
++    g_hash_table_remove (nav_singleton->navs_by_surface, nav->surface);
++  free (nav);
++}
++
++static void
++handle_surface_destroy (struct wl_listener *listener, void *data)
++{
++  NavObject *nav = wl_container_of (listener, nav, surface_destroy);
++
++  nav_object_destroy (nav);
++}
++
++static void
++handle_resource_destroy (struct wl_resource *resource)
++{
++  NavObject *nav = wl_resource_get_user_data (resource);
++
++  nav->resource = NULL;
++  nav_object_destroy (nav);
++}
++
++static void
++handle_set_availability (struct wl_client   *client,
++                         struct wl_resource *resource,
++                         uint32_t            kind,
++                         uint32_t            availability)
++{
++  NavObject *nav = wl_resource_get_user_data (resource);
++
++  if (kind > XDG_NAVIGATION_V1_KIND_FORWARD
++      || availability > XDG_NAVIGATION_V1_AVAILABILITY_AVAILABLE) {
++    g_debug ("Ignoring invalid kind %u or availability %u", kind, availability);
++    return;
++  }
++
++  nav->availability[kind] = (availability == XDG_NAVIGATION_V1_AVAILABILITY_AVAILABLE);
++}
++
++static void
++handle_destroy (struct wl_client *client, struct wl_resource *resource)
++{
++  wl_resource_destroy (resource);
++}
++
++static const struct xdg_navigation_v1_interface navigation_impl = {
++  .destroy = handle_destroy,
++  .set_availability = handle_set_availability,
++};
++
++static void
++handle_get_navigation (struct wl_client   *client,
++                       struct wl_resource *resource,
++                       uint32_t            id,
++                       struct wl_resource *surface_resource)
++{
++  PhocXdgNav *self = wl_resource_get_user_data (resource);
++  struct wlr_xdg_surface *xdg_surface;
++  struct wlr_surface *surface;
++  NavObject *nav;
++
++  xdg_surface = wlr_xdg_surface_from_resource (surface_resource);
++  if (!xdg_surface) {
++    wl_resource_post_error (resource, XDG_NAV_V1_ERROR_ALREADY_CONSTRUCTED,
++                            "invalid xdg_surface");
++    return;
++  }
++
++  surface = xdg_surface->surface;
++  if (g_hash_table_contains (self->navs_by_surface, surface)) {
++    wl_resource_post_error (resource, XDG_NAV_V1_ERROR_ALREADY_CONSTRUCTED,
++                            "surface already has a navigation object");
++    return;
++  }
++
++  nav = calloc (1, sizeof (NavObject));
++  if (!nav) {
++    wl_client_post_no_memory (client);
++    return;
++  }
++
++  nav->resource = wl_resource_create (client, &xdg_navigation_v1_interface,
++                                      wl_resource_get_version (resource), id);
++  if (!nav->resource) {
++    free (nav);
++    wl_client_post_no_memory (client);
++    return;
++  }
++  wl_resource_set_implementation (nav->resource, &navigation_impl, nav,
++                                  handle_resource_destroy);
++
++  nav->surface = surface;
++  nav->surface_destroy.notify = handle_surface_destroy;
++  wl_signal_add (&surface->events.destroy, &nav->surface_destroy);
++
++  g_hash_table_insert (self->navs_by_surface, surface, nav);
++}
++
++static const struct xdg_nav_v1_interface nav_manager_impl = {
++  .destroy = handle_destroy,
++  .get_navigation = handle_get_navigation,
++};
++
++static void
++handle_bind (struct wl_client *client, void *data, uint32_t version, uint32_t id)
++{
++  PhocXdgNav *self = PHOC_XDG_NAV (data);
++  struct wl_resource *resource;
++
++  resource = wl_resource_create (client, &xdg_nav_v1_interface, version, id);
++  if (!resource) {
++    wl_client_post_no_memory (client);
++    return;
++  }
++  wl_resource_set_implementation (resource, &nav_manager_impl, self, NULL);
++}
++
++G_DEFINE_TYPE (PhocXdgNav, phoc_xdg_nav, G_TYPE_OBJECT)
++
++
++static void
++phoc_xdg_nav_finalize (GObject *object)
++{
++  PhocXdgNav *self = PHOC_XDG_NAV (object);
++
++  g_clear_pointer (&self->navs_by_surface, g_hash_table_unref);
++  wl_global_remove (self->global);
++
++  G_OBJECT_CLASS (phoc_xdg_nav_parent_class)->finalize (object);
++}
++
++static void
++phoc_xdg_nav_init (PhocXdgNav *self)
++{
++  struct wl_display *wl_display = phoc_server_get_wl_display (phoc_server_get_default ());
++
++  self->navs_by_surface = g_hash_table_new (g_direct_hash, g_direct_equal);
++  self->global = wl_global_create (wl_display, &xdg_nav_v1_interface,
++                                   XDG_NAV_V1_VERSION, self, handle_bind);
++}
++
++static void
++phoc_xdg_nav_class_init (PhocXdgNavClass *klass)
++{
++  GObjectClass *object_class = G_OBJECT_CLASS (klass);
++
++  object_class->finalize = phoc_xdg_nav_finalize;
++}
++
++PhocXdgNav *
++phoc_xdg_nav_new (void)
++{
++  g_assert (nav_singleton == NULL);
++
++  nav_singleton = g_object_new (PHOC_TYPE_XDG_NAV, NULL);
++  return nav_singleton;
++}
++
++void
++phoc_xdg_nav_send_intent (PhocXdgNav *self,
++                           PhocView *view,
++                           enum xdg_navigation_v1_kind kind,
++                           enum xdg_navigation_v1_phase phase,
++                           uint32_t serial)
++{
++  NavObject *nav;
++
++  g_assert (PHOC_IS_XDG_NAV (self));
++  g_assert (PHOC_IS_VIEW (view));
++
++  if (!view->wlr_surface)
++    return;
++
++  nav = g_hash_table_lookup (self->navs_by_surface, view->wlr_surface);
++  if (!nav || !nav->resource)
++    return;
++
++  xdg_navigation_v1_send_navigation_intent (nav->resource, kind, phase, serial);
++}
++
++gboolean
++phoc_xdg_nav_get_availability (PhocXdgNav *self,
++                               PhocView *view,
++                               enum xdg_navigation_v1_kind kind)
++{
++  NavObject *nav;
++
++  g_assert (PHOC_IS_XDG_NAV (self));
++  g_assert (PHOC_IS_VIEW (view));
++  g_assert (kind <= XDG_NAVIGATION_V1_KIND_FORWARD);
++
++  if (!view->wlr_surface)
++    return FALSE;
++
++  nav = g_hash_table_lookup (self->navs_by_surface, view->wlr_surface);
++
++  return nav ? nav->availability[kind] : FALSE;
++}
++
++/*
++ * Gesture glue: run the navigation intent delivery on the existing touch
++ * swipe gesture of the cursor so no additional gesture recognizer is
++ * introduced. Thresholds and edge geometry are compositor policy.
++ */
++typedef struct _NavGestureState {
++  bool    active;
++  enum xdg_navigation_v1_kind kind;
++} NavGestureState;
++
++static NavGestureState gesture_state = { 0, };
++
++static enum xdg_navigation_v1_kind
++edge_kind_at (PhocCursor *cursor, double lx, double ly)
++{
++  PhocDesktop *desktop = phoc_server_get_desktop (phoc_server_get_default ());
++  PhocOutput *output;
++  struct wlr_box box;
++
++  output = phoc_desktop_layout_get_output (desktop, lx, ly);
++  if (!output)
++    return XDG_NAVIGATION_V1_KIND_BACK + 1; /* invalid */
++
++  wlr_output_layout_get_box (desktop->layout, output->wlr_output, &box);
++
++  if (lx - box.x < XDG_NAV_EDGE_ZONE_PX)
++    return XDG_NAVIGATION_V1_KIND_BACK;
++  if (box.x + box.width - lx < XDG_NAV_EDGE_ZONE_PX)
++    return XDG_NAVIGATION_V1_KIND_FORWARD;
++  if (box.y + box.height - ly < XDG_NAV_EDGE_ZONE_PX)
++    return XDG_NAVIGATION_V1_KIND_BACK;
++
++  return XDG_NAVIGATION_V1_KIND_BACK + 1; /* invalid */
++}
++
++void
++phoc_xdg_nav_on_gesture_begin (PhocGesture *gesture, gpointer sequence, PhocCursor *cursor)
++{
++  PhocXdgNav *self = nav_singleton;
++  PhocView *view;
++  double lx, ly;
++  uint32_t serial;
++  enum xdg_navigation_v1_kind kind;
++
++  g_return_if_fail (self && PHOC_IS_CURSOR (cursor));
++
++  if (gesture_state.active)
++    return;
++
++  if (!phoc_gesture_get_point (gesture, sequence, &lx, &ly))
++    return;
++
++  kind = edge_kind_at (cursor, lx, ly);
++  if (kind > XDG_NAVIGATION_V1_KIND_FORWARD)
++    return;
++
++  view = phoc_seat_get_focus_view (cursor->seat);
++  if (!view)
++    return;
++
++  gesture_state.active = true;
++  gesture_state.kind = kind;
++
++  serial = wl_display_get_serial (phoc_server_get_wl_display (phoc_server_get_default ()));
++  phoc_xdg_nav_send_intent (self, view, kind, XDG_NAVIGATION_V1_PHASE_BEGIN, serial);
++}
++
++void
++phoc_xdg_nav_on_gesture_update (PhocGesture *gesture, gpointer sequence, PhocCursor *cursor)
++{
++  PhocView *view;
++  uint32_t serial;
++
++  if (!gesture_state.active)
++    return;
++
++  view = phoc_seat_get_focus_view (cursor->seat);
++  if (!view)
++    return;
++
++  serial = wl_display_get_serial (phoc_server_get_wl_display (phoc_server_get_default ()));
++  phoc_xdg_nav_send_intent (nav_singleton, view, gesture_state.kind,
++                            XDG_NAVIGATION_V1_PHASE_UPDATE, serial);
++}
++
++void
++phoc_xdg_nav_on_gesture_end (PhocGesture *gesture, gpointer sequence, PhocCursor *cursor)
++{
++  PhocXdgNav *self = nav_singleton;
++  PhocView *view;
++  uint32_t serial;
++  enum xdg_navigation_v1_phase phase;
++
++  if (!gesture_state.active)
++    return;
++
++  gesture_state.active = false;
++
++  view = phoc_seat_get_focus_view (cursor->seat);
++  if (!view)
++    return;
++
++  /* Fallback policy: if the client cannot act on the intent, cancel it */
++  if (phoc_xdg_nav_get_availability (self, view, gesture_state.kind))
++    phase = XDG_NAVIGATION_V1_PHASE_END;
++  else
++    phase = XDG_NAVIGATION_V1_PHASE_CANCELLED;
++
++  serial = wl_display_get_serial (phoc_server_get_wl_display (phoc_server_get_default ()));
++  phoc_xdg_nav_send_intent (self, view, gesture_state.kind, phase, serial);
++}
++
++void
++phoc_xdg_nav_on_gesture_cancel (PhocGesture *gesture, gpointer sequence, PhocCursor *cursor)
++{
++  PhocView *view;
++  uint32_t serial;
++
++  if (!gesture_state.active)
++    return;
++
++  gesture_state.active = false;
++
++  view = phoc_seat_get_focus_view (cursor->seat);
++  if (!view)
++    return;
++
++  serial = wl_display_get_serial (phoc_server_get_wl_display (phoc_server_get_default ()));
++  phoc_xdg_nav_send_intent (nav_singleton, view, gesture_state.kind,
++                            XDG_NAVIGATION_V1_PHASE_CANCELLED, serial);
++}
+diff --git a/src/xdg-nav.h b/src/xdg-nav.h
+new file mode 100644
+index 0000000..5dcd5af
+--- /dev/null
++++ b/src/xdg-nav.h
+@@ -0,0 +1,40 @@
++/*
++ * Copyright © 2026 the y700-elden authors
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#pragma once
++
++#include <xdg-nav-v1-protocol.h>
++
++#include <glib-object.h>
++
++#include "view.h"
++#include "gesture.h"
++#include "cursor.h"
++
++G_BEGIN_DECLS
++
++#define PHOC_TYPE_XDG_NAV (phoc_xdg_nav_get_type ())
++
++G_DECLARE_FINAL_TYPE (PhocXdgNav, phoc_xdg_nav, PHOC, XDG_NAV, GObject)
++
++PhocXdgNav *phoc_xdg_nav_new (void);
++
++void phoc_xdg_nav_send_intent (PhocXdgNav          *self,
++                               PhocView            *view,
++                               enum xdg_navigation_v1_kind kind,
++                               enum xdg_navigation_v1_phase phase,
++                               uint32_t             serial);
++
++void phoc_xdg_nav_on_gesture_begin (PhocGesture *gesture, gpointer sequence, PhocCursor *cursor);
++void phoc_xdg_nav_on_gesture_update (PhocGesture *gesture, gpointer sequence, PhocCursor *cursor);
++void phoc_xdg_nav_on_gesture_end (PhocGesture *gesture, gpointer sequence, PhocCursor *cursor);
++void phoc_xdg_nav_on_gesture_cancel (PhocGesture *gesture, gpointer sequence, PhocCursor *cursor);
++
++gboolean phoc_xdg_nav_get_availability (PhocXdgNav *self,
++                                        PhocView   *view,
++                                        enum xdg_navigation_v1_kind kind);
++
++G_END_DECLS

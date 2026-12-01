@@ -1,0 +1,7 @@
+file: /tmp/fwaudit/ex/lib/firmware/awinic/y700-gen4-speakers.bin  size=1792  sha256=9f2a14b4148c7dc4bc54f3a38d859a4939101e0e32387a626d62237b88074bb4
+id=0xa15f908 ok=True  project='A1901' custom='awinic' version=00000001 author_id=0x123
+hdr_offset=0x50 ddt_size=256 ddt_num=4 hdr_version=1 size_sum_ok=True
+  #0 type=2 dev='aw88461' idx=0 bus=0xffff addr=0xffff profile=0 data_type=4 size=364 off=0x150 crc8=0x3c crc_ok=True | bin chk=0x48c0 chk_ok=True hver=0x1000000 dtype=0 dver=1 len=304 reg_num=75 ok=True pairs=74 bad_addr=0
+  #1 type=2 dev='aw88461' idx=0 bus=0xffff addr=0xffff profile=10 data_type=4 size=364 off=0x2bc crc8=0xef crc_ok=True | bin chk=0x4704 chk_ok=True hver=0x1000000 dtype=0 dver=1 len=304 reg_num=75 ok=True pairs=74 bad_addr=0
+  #2 type=2 dev='aw88461' idx=1 bus=0xffff addr=0xffff profile=0 data_type=4 size=364 off=0x428 crc8=0xa9 crc_ok=True | bin chk=0x48df chk_ok=True hver=0x1000000 dtype=0 dver=1 len=304 reg_num=75 ok=True pairs=74 bad_addr=0
+  #3 type=2 dev='aw88461' idx=1 bus=0xffff addr=0xffff profile=10 data_type=4 size=364 off=0x594 crc8=0xd2 crc_ok=True | bin chk=0x4722 chk_ok=True hver=0x1000000 dtype=0 dver=1 len=304 reg_num=75 ok=True pairs=74 bad_addr=0

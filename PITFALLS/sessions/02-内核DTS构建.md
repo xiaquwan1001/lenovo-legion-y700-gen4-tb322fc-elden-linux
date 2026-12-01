@@ -108,3 +108,53 @@ VERSION=<vk> bash scripts/build-boot.sh`（本机 vk197/vk198 同件，镜像 85
 `fastboot boot` 的 RAM 件与持久件用同一份 ramdisk 时判据才可平移。
 
 **指针**：`reports/vk198-736-persist-20261129.md` §2、`versions/vk-registry.tsv` vk198 行。
+
+## #809 dt binding 里写 `type: string` 不是合法写法：dt 标量类型必须走 `$ref: /schemas/types.yaml#/definitions/*`
+
+**结论**：`Documentation/devicetree/bindings/**/*.yaml` 的 `properties` 里，裸 `type:` 只允许 dt meta-schema
+认的那两种——`boolean` 与 `object`（`object` = 有子节点的 node schema）。**字符串属性写 `type: string` 直接被
+`dt-doc-validate` 拒**：
+
+```
+properties:usb-psy-name:type: 'string' is not one of ['boolean', 'object']
+	from schema $id: http://devicetree.org/meta-schemas/core.yaml
+```
+
+2026-12-01 的 0004 草案（`dt-bindings: usb: snps,dwc3: document usb-psy-name`）首版就是这么被拒的。
+**正解** = `$ref: /schemas/types.yaml#/definitions/string` + `description`（`uint32`/`phandle`/`string-array`
+等同理，全在 `types.yaml#/definitions/` 里；`type: object` 只在「这个属性是个节点」时用）。
+
+**判据（单文件即可，不用整树 `dt_binding_check`）**：`dt-doc-validate <file>.yaml` — 本轮入账时用 6 行最小 yaml
+复现：`type: string` → 报上面那句原文（rc=1）；换成 `$ref: …/definitions/string` → 该错误消失（只剩
+`$id: Cannot determine base path…` 噪声，那是把 schema 扔 `/tmp` 导致，与类型无关）。
+本机版本 `dtschema 2026.9` + `jsonschema 4.19.2`。
+
+**别踩的推导**：① 「`type: string` 看着像标准 JSON-Schema 写法」——dt schema 不是 JSON-Schema 直用，标量语义
+在 `types.yaml` 里另立；② 别拿 `make dt_binding_check` 的 rc 当判据（该项 rc 常为 0，见 #134/#135），要看
+`SCHEMA` 行下面的逐条 `: ` 报错。
+
+**指针**：`reports/t82-dt-conformance-batch2-20261201.md` §2（成品 +5 行）、§4②（首版被拒的原始输出）；
+草案 `patches/upstream/board-dts-conformance-20261201/0004-*`。
+
+## #810 dtschema 下节点带 `ports` 图对象时，`allOf: $ref <common>.yaml#` 分支的注解会整批丢失 ⇒ 必须做「去 ports 对照」才能把「属性缺声明」和「工具链 artifact」分开
+
+**结论**：板 DTS 的 `usb@a600000` 带 `ports` 图对象（`port@0/1/2` + endpoint）时，把 binding 校验跑到 **pristine
+上游 schema** 上，`qcom,snps-dwc3.yaml` 的 `allOf: $ref snps,dwc3-common.yaml#` 这一分支的**属性注解全部丢失**
+（实测 dtschema 2026.9 + jsonschema 4.19.2）⇒ 本来合法的 `dr_mode` / `phys` / `snps,*`（19 个属性）被整批打成
+`unevaluatedProperties`，在台账里排成 D19 那一整块。**同一个 DTS 把 `ports` 删掉再跑 = clean**。
+
+**判据（★本条的硬性动作）**：任何 `unevaluated` / `additionalProperties` 报错，**先做「去 ports 对照」**——同一节点
+删 `ports`、【其他一字不改】、同一 schema、同一工具链版本再跑一次：
+- 诊断消失 ⇒ 是**注解丢失 artifact**（工具链/图对象组合），**改 binding 永远修不掉**，别立项；
+- 诊断仍在 ⇒ 才是真的「属性缺声明」，可以出草案。
+旁证（同轮）：同一 pristine schema 下 `sdm845-mtp.dtb` = **0 条**诊断 ⇒ `qcom,snps-dwc3` 的校验路径本身没坏，
+不是 binding 结构性失效。
+
+**别踩的推导 / 范围边界**：① 别把它泛化成「带 `ports` 就丢注解」——本轮入账复核用一个合成最小复现
+（两个本地 schema：`allOf: $ref` 基 schema + `graph.yaml#/properties/ports`）**没复现**；本机 `daily`（已带本地
+dwc3 binding 补丁）的 `processed-schema.json` 对板 DTB 亦为 0 条 ⇒ 触发面是**pristine 上游 schema 链**（`if/then`
++ 嵌套 `$ref` + graph `ports` 的组合），不能当通用结论移植。② 因此 D19 的正确处置是「等 ports 重构系列
+（`patches/upstream/dwc3-v17-20261130/`）合入后复测」，**不是**补 binding。
+
+**指针**：`reports/t82-dt-conformance-batch2-20261201.md` §1（D19 行）、§4③⑤；台账
+`versions/dt-conformance-ledger.tsv` 的 D19 行。
