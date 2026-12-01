@@ -1,0 +1,58 @@
+[
+ {
+  "id": "G-MUT1-windows-empty-green",
+  "why": "windows_has 恒真（空列表/不存在的 id 也算命中）",
+  "from": "\t[ -n \"$list\" ] || return 1\n\tprintf '%s\\n' \"$list\" | grep -qF -- \"$id\"",
+  "to": "\treturn 0",
+  "probe": "WIN"
+ },
+ {
+  "id": "G-MUT2-fullscreen-absent-as-yes",
+  "why": "读不到全屏态时当成「是」⇒ 基线恒成立，会在没全屏的面上注射手势",
+  "from": "\t[ -n \"$fs\" ] || { echo absent; return; }",
+  "to": "\t[ -n \"$fs\" ] || { echo yes; return; }",
+  "probe": "FS"
+ },
+ {
+  "id": "G-MUT2b-fullscreen-any-line",
+  "why": "不按自己 id 选行 ⇒ 别的窗口的 (fullscreen) 冒充靶子的全屏态",
+  "from": "\tline=$(printf '%s\\n' \"$fs\" | grep -F -- \"$id\" | grep -F -- '(' | head -1)",
+  "to": "\tline=$(printf '%s\\n' \"$fs\" | grep -F -- '(' | head -1)",
+  "probe": "FS"
+ },
+ {
+  "id": "G-MUT2c-fullscreen-title-substring",
+  "why": "状态段精确比对改成整行子串 ⇒ 文件名里的 fullscreen 谎报全屏",
+  "from": "\tif printf '%s\\n' \"$states\" | grep -qxiF -- fullscreen; then",
+  "to": "\tif printf '%s\\n' \"$line\" | grep -qiF -- fullscreen; then",
+  "probe": "FS"
+ },
+ {
+  "id": "G-MUT3-pkgs-substring",
+  "why": "包名整行比对改成子串 ⇒ com.x 会被 com.x.extra 冒充",
+  "from": "grep -qxF -- \"package:$pkg\"",
+  "to": "grep -qF -- \"$pkg\"",
+  "probe": "PKG"
+ },
+ {
+  "id": "G-MUT4-residue-count-ignored",
+  "why": "忽略包数回基线的断言 ⇒ 残留一个包也判干净",
+  "from": "\t[ \"$pre\" = \"$post\" ] || return 1",
+  "to": "\t:",
+  "probe": "RES"
+ },
+ {
+  "id": "G-MUT5-residue-data-ignored",
+  "why": "忽略 /data/data 的断言 ⇒ 数据目录残留也判干净",
+  "from": "\tprintf '%s\\n' \"$data\" | sed -e 's/\\r$//' -e 's#/data/data/##' | grep -qxF -- \"$pkg\" && return 1",
+  "to": "\t:",
+  "probe": "RES"
+ },
+ {
+  "id": "G-MUT6-count-no-filter",
+  "why": "包数统计不过滤前缀 ⇒ adb 噪声行也计入，+1/回基线全部失真",
+  "from": "grep -c '^package:'",
+  "to": "grep -c .",
+  "probe": "PKG"
+ }
+]

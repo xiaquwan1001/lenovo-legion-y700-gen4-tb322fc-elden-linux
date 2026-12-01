@@ -267,21 +267,23 @@ windows_has() {
 	printf '%s\n' "$list" | grep -qF -- "$id"
 }
 
-# fullscreen_state <wlrctl fullscreen 输出> <id> → yes|no|absent
-# 形状自适应（两种形状都靠**查询本身**证明「这行说的是我的 id」，不是靠行内重现 id）：
-#   ① 裸状态 = `wlrctl toplevel app_id <id> fullscreen` 的答案行（设备实测）：
-#      整行是状态词，例 `fullscreen` / `not-fullscreen`；
-#   ② 状态列表 = 行内含括号（`app_id: 标题 (states…)`）⇒ 只认**自己 id 那一行**的最后一对括号，
-#      所以别的窗口的 `(fullscreen)`、标题里的 `fullscreen` 都不会谎报。
-# 读不出任一形状 ⇒ absent = 判据失效（调用方按 SKIP 处理），不当成「没全屏」而误判 PASS。
+# fullscreen_state <wlrctl 输出> <id> → yes|no|absent
+# 事实来源有两种形状，本函数**形状自适应**（都不靠「行内重现 id」来证明这行说的是我的靶子）：
+#   ① `(states…)` 行 = `wlrctl toplevel list` 的 `app_id: 标题 (states…)`（本机 wlrctl v0.2.2
+#      **唯一可用**的全屏面，见 reports/gesture-apk-flows-wlrctl-probe-20261201.md §2）：
+#      只认**自己 id 那一行**的最后一对括号 ⇒ 别的窗口的 `(fullscreen)`、
+#      标题/文件名里的 `fullscreen`（`mpv: fullscreen-test.mp4 (activated)`）都不算。
+#   ② 裸状态行 = `wlrctl toplevel app_id <id> fullscreen` 的答案（上游 v0.3 才有该选择器；
+#      v0.2.2 上它回 `Unknown toplevel action`，本函数把它当形状 ② 读会得 no ⇒
+#      调用方一律用「基线非 yes ⇒ SKIP」而不是当「没全屏」判 PASS）。
+# 两形状都读不出 = absent = 判据失效（调用方按 SKIP 处理）。
 fullscreen_state() {
 	local fs=${1:-} id=${2:-} line states
 	[ -n "$id" ] || { echo absent; return; }
 	fs=$(printf '%s\n' "$fs" | sed -e 's/\r$//' | sed -e '/^[[:space:]]*$/d')
 	[ -n "$fs" ] || { echo absent; return; }
-	if [ "$(printf '%s\n' "$fs" | sed -e 's/[[:space:]]//g' | tr -dc '()' | wc -c)" = 0 ]; then
-		if printf '%s\n' "$fs" | tr ' ,' '\n\n' | sed -e '/^$/d' |
-			grep -qxiF -- fullscreen; then
+	if [ "$(printf '%s\n' "$fs" | tr -dc '()' | wc -c)" = 0 ]; then
+		if printf '%s\n' "$fs" | tr ' ,' '\n\n' | sed -e '/^$/d' | grep -qxiF -- fullscreen; then
 			echo yes
 		else
 			echo no
@@ -297,6 +299,12 @@ fullscreen_state() {
 	else
 		echo no
 	fi
+}
+
+# fs_query <id> → v0.3 才有的按 id 查全屏（v0.2.2 回 "Unknown toplevel action"）；
+# 只作补充证据，失败不报错——主判据走 toplevel list（见 fullscreen_state 注释）。
+fs_query() {
+	dsh "timeout 12 $AS_USER wlrctl toplevel app_id $(printf '%q' "$1") fullscreen 2>/dev/null; true"
 }
 
 # pkgs_has <pm list packages 输出> <pkg> → 0 命中 / 1 未命中（整行 `package:<pkg>` 精确比对）
@@ -400,7 +408,8 @@ grab_frame() {
 # --------------------------------------------------------------------------- 靶子（两条手势项）
 # 靶子身份 = 窗口标题里的唯一串 gaf-<ts>-<pid>：用户的窗口（含正在放的 mpv）永远不可能匹配它
 # ⇒ 靶子没起来 / 手势没生效一定判红，也绝不会误杀别人的窗。
-target_id() { printf 'gaf-%s-%s' "$TS" "$$"; }
+# GESTURE_APK_FLOWS_TARGET_ID = 自检注入固定 id 用（生产不设 → 每次唯一，防误认/防误杀）。
+target_id() { printf '%s' "${GESTURE_APK_FLOWS_TARGET_ID:-gaf-$TS-$$}"; }
 target_dir() { printf '/tmp/%s-%s' "$GAF_TAG" "$1"; }
 # target_launch <kind> <id> —— 起靶子（stdout = pid）；pid 记在设备 /tmp/elden-gaf-<id>/pid
 #   foot：终端窗口，标题用 --title 钉成 id；设备无 foot ⇒ pre 断言 SKIP 并点名
@@ -576,7 +585,9 @@ cmd_back_swipe_fullscreen() {
 		return 0
 	fi
 	# ④ 基线：全屏标志必须是「是」，否则判据失效（不盲注射手势）
-	fs_pre=$(dsh "timeout 12 $AS_USER wlrctl toplevel app_id $(printf '%q' "$id") fullscreen 2>/dev/null; true")
+	# 基线全屏态：主来源 = toplevel list 里靶子行的 (states…)（v0.2.2 唯一可用面）；
+	# v0.3 的 `toplevel app_id <id> fullscreen` 作为补充证据并入同一份文本一起解析。
+	fs_pre=$(printf '%s\n%s\n' "$win_pre" "$(fs_query "$id")")
 	printf '%s\n' "$fs_pre" >"$LOGDIR/fullscreen-pre.txt"
 	st_pre=$(fullscreen_state "$fs_pre" "$id")
 	if [ "$st_pre" != yes ]; then
@@ -593,7 +604,7 @@ cmd_back_swipe_fullscreen() {
 	sleep "$SETTLE"
 	win_post=$(dctl windows)
 	printf '%s\n' "${win_post:-}" >"$LOGDIR/windows-post.txt"
-	fs_post=$(dsh "timeout 12 $AS_USER wlrctl toplevel app_id $(printf '%q' "$id") fullscreen 2>/dev/null; true")
+	fs_post=$(printf '%s\n%s\n' "$win_post" "$(fs_query "$id")")
 	printf '%s\n' "$fs_post" >"$LOGDIR/fullscreen-post.txt"
 	st_post=$(fullscreen_state "$fs_post" "$id")
 	grab_frame post.png || true

@@ -2,20 +2,27 @@
 # osk-flows-selftest.sh — scripts/osk-flows.sh 的离线自检（**绝不连设备**）
 #
 # 打桩法同 scripts/device-ctl --selftest / scripts/device-regression-selftest.sh：
-#   $BIN/device-ctl       —— 按 $STUB 里的「剧本」作答（剧本 = 假设备的状态机），并把收到的
-#                            argv 记进 $STUB/cmd.log（用来断言「没裸 ssh、写设备只用 put」）
-#   $BIN/atspi-probe.sh   —— AT-SPI 读树 / DoAction 的桩（剧本 = JSON 序列 + rc 序列）
-# 靶子件（elden-osk-flow-target）由桩模拟，机读口径与靶子源件头注逐字一致：
-#   MODE / PID / WINDOW_MAPPED / CLICKS / TEXT_BASE / TEXT=<n><TAB><值> /
-#   COMMIT_COUNT / COMMITTED=<n><TAB><值> / COMPLETION_ACTIVE / IM_PURPOSE
+#   $BIN/device-ctl       按 $STUB 里的「剧本」作答（剧本 = 假设备的状态机），并把收到的 argv
+#                         记进 $STUB/cmd.log ⇒ 可断言「没裸 ssh、写设备只用 put」
+#   $BIN/atspi-probe.sh   AT-SPI 读树 / DoAction 的桩（剧本 = JSON 序列 + rc 序列）
+# 靶子件（elden-osk-flow-target）由桩模拟，机读口径与靶子源件头注**逐字一致**：
+#   MODE / PID / WINDOW_MAPPED / CLICKS / IM_PURPOSE / TEXT_BASE /
+#   TEXT=<n><TAB><值> / COMMIT_COUNT / COMMITTED=<n><TAB><值> / COMPLETION_ACTIVE
 #
 # 为什么这能证明「判据会判红」而不是恒 PASS：**剧本就是可注入的变异**。
-#   happy 剧本 ⇒ 三项 PASS + popup SKIP（rc=0）；每项各有若干条变异剧本 ⇒ 必须 [FAIL] 且总退码 1
-#   （删除无效 / 一次删两字 / 正文出现字面 KEY_BACKSPACE / 初值与标定不符 / 点 Keypad 却没回数字面板 /
-#    菜单里没有 Keypad / 基线脏 / DoAction 被白名单拒 / 无该节点 / 点到框外 / 点到了但没提交上屏）。
-#   主脚本里没有任何「rc 非 0 也放行」的兜底：FAIL 只能来自 before/after 读数不一致。
+#   happy 剧本 ⇒ 三项 PASS + popup SKIP（rc=0）；每项各有变异剧本 ⇒ 必须 [FAIL] 且总退码 1：
+#     T55 删除无效 / 一次删两字 / 键名被当字面文本插入 / 初值与标定不符 / 期望值本身被改坏
+#     T49 点了 Keypad 却没回数字面板 / 菜单里没有 Keypad / 进入前屏上已有面板 /
+#         DoAction 被白名单拒(3) / 无该节点(4)
+#     T58 点到框外（CLICKS 不涨）/ 点到了但没有非空提交
+#   主脚本里没有「rc 非 0 也放行」的兜底：FAIL 只能来自 before/after 读数不一致。
 #
-# 用法：bash scripts/osk-flows-selftest.sh      退出码 0 = 自检全过 / 1 = 有 FAIL / 2 = 缺主脚本
+# 改剧本前先读这两条（本轮自检踩过，写错会让整批用例假绿/假 SKIP）：
+#   1) dump 剧本必须是**每行一个字段**的记录块：主脚本一律用 `^KEY=` 行锚取值，写成
+#      「一整行空格分隔」会让所有断言必然判不中 ⇒ 测的是剧本、不是判据。
+#   2) SETTLE_* 要给**非空**的极小值：主脚本读法是 ${SETTLE_TAP:-1.2}，空串不回落到默认值。
+#
+# 用法：bash scripts/osk-flows-selftest.sh     退码 0 = 自检全过 / 1 = 有 FAIL / 2 = 缺主脚本
 set -uo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -34,8 +41,13 @@ mkdir -p "$BIN" "$STUB"
 # --------------------------------------------------------------------------- device-ctl 桩
 #
 # 剧本文件（都在 $STUB 下；缺文件 = 该能力无响应）：
-#   dump.<app-id>      靶子 --dump 的输出；**每被读一次消费一行**（一行 = 一次读数），读完重复末行
-#                      （行内 TAB 用 '@' 占位，桩再 tr 回真空格，免得 heredoc 里制表符歧义）
+#   dump.<app-id>      靶子 --dump 的**当前态**读数块（launch 过才吐；未 launch ⇒ 无响应）。
+#                      块内每行一个字段，块前一行 `--`。TAB 用 '@' 占位，桩再还原。
+#   deletes / deletedelta / texttail / clicks / submitted
+#                      假设备的状态推进量：已删次数 / 每次删几字节 / 正文改成固定尾值 /
+#                      已点击次数 / 已提交上屏（存在即 COMMITTED 非空）
+#   launched.<app-id>  存在 ⇒ 该 app 的靶子实例在跑
+#   launchrc           非 0 ⇒ 起靶子失败（用来验「靶子起不来 ⇒ SKIP」那条路）
 #   probe.json.<n>     第 n 次 AT-SPI 读树的 JSON（用满重复最后一个）
 #   probe.rc.<n>       对应的 rc（缺 = 0）
 #   action.rc          DoAction 的 rc（缺 = 0）
@@ -44,7 +56,8 @@ mkdir -p "$BIN" "$STUB"
 #   no-ssh             存在 ⇒ wait-ssh 失败（设备不可达）
 cat >"$BIN/device-ctl" <<'STUBEOF'
 #!/bin/bash
-# device-ctl 的离线桩：argv 落 $STUB_DIR/cmd.log，再按剧本作答；任何情况下都不连设备
+# device-ctl 的离线桩：argv 落 $STUB_DIR/cmd.log，再按剧本作答；任何情况下都不连设备。
+# 输出模型 = 真 device-ctl：产物在 stdout、诊断在 stderr（主脚本用 "$DC" "$@" 2>&1 合并捕获）。
 printf '%s\n' "$*" >>"${STUB_DIR:?}/cmd.log"
 sub=""
 args=()
@@ -56,7 +69,7 @@ for a in "$@"; do
 		;;
 	esac
 done
-remote="${args[*]:-}"
+remote="${args[*]-}"
 
 case "$sub" in
 wait-ssh)
@@ -64,11 +77,11 @@ wait-ssh)
 		echo "device-ctl: 20s 内 SSH 未通（stub）" >&2
 		exit 1
 	fi
-	echo "ssh up（0s，stub）"
+	printf 'ssh up（0s，stub）\n'
 	exit 0
 	;;
 windows)
-	printf '%s\n' "${STUB_WINDOWS:-mpv: mpv}"
+	printf '%s\n' "${STUB_WINDOWS-mpv: mpv}"
 	exit 0
 	;;
 lock-state)
@@ -76,8 +89,8 @@ lock-state)
 	exit 0
 	;;
 put)
-	src=${args[0]:-}
-	dst=${args[1]:-}
+	src=${args[0]-}
+	dst=${args[1]-}
 	if [ ! -s "$src" ]; then
 		echo "device-ctl: 拒绝 put 空源文件（$src）" >&2
 		exit 2
@@ -87,43 +100,115 @@ put)
 	exit 0
 	;;
 ssh)
+	# 远程片段按「第一次出现的关键字」分流；顺序即优先级，注释写明理由。
 	case "$remote" in
-	*--dump*--app-id*)
-		app=$(printf '%s' "$remote" | sed -n 's/.*--app-id \([A-Za-z0-9_-]*\).*/\1/p')
-		f=$STUB_DIR/dump.$app
-		if [ ! -f "$f" ]; then
-			printf 'MODE=none\n'
-			exit 0
-		fi
-		n=$(cat "$STUB_DIR/readn.$app" 2>/dev/null || echo 1)
-		total=$(wc -l <"$f")
-		[ "$n" -gt "$total" ] && n=$total
-		sed -n "${n}p" "$f" | tr '@' '\t'
-		echo $((n + 1)) >"$STUB_DIR/readn.$app"
-		exit 0
-		;;
-	*--submit-fixture*) echo "submit-fixture ok"; exit "${STUB_SUBMIT_RC:-0}" ;;
-	*--submit-via-bridge*) echo "submit-via-bridge ok"; exit "${STUB_SUBMIT_RC:-0}" ;;
-	*is-active*) printf '%s\n' "${STUB_BRIDGE_ACTIVE:-active}"; exit 0 ;;
-	*--print-entry-center*) printf 'ENTRY_CENTER=506 300\nENTRY_ABS_X=1127 ENTRY_ABS_Y=1518\n'; exit 0 ;;
-	*--app-id*)
-		# 起靶子（设备侧后台）：桩只回 launched，读数由 dump.<app> 剧本提供。
-		# 必须排在 `test -f` 分支**之前**：preflight 那条命令里也含靶子路径，靠 --app-id 区分。
-		echo "launched-pid-stub"
-		exit "${STUB_LAUNCH_RC:-0}"
-		;;
-	*pkill*) exit 0 ;;
-	*wtype*)
+	*wtype*BackSpace*)
+		# 一次删除动作：在假设备里推进状态（删 deletedelta 个字节），不产出
 		if [ -f "$STUB_DIR/fail.wtype" ]; then
 			echo "wtype: 注入失败（stub）" >&2
 			exit 1
 		fi
+		echo $(( $(cat "$STUB_DIR/deletes" 2>/dev/null || echo 0) + 1 )) >"$STUB_DIR/deletes"
 		exit 0
 		;;
-	*cc\ -O2*) printf 'uiclick_rc=%s\n' "${STUB_UICLICK_RC:-0}"; exit 0 ;;
-	*uiclick*) printf 'uiclick_rc=%s\n' "${STUB_UICLICK_RC:-0}"; exit 0 ;;
+	*uiclick*)
+		# 一次真指针点击：CLICKS 按 $STUB/clickstep 推进（默认 1 = 真点到了；设 0 = 点到框外）
+		step=1
+		[ -f "$STUB_DIR/clickstep" ] && step=$(cat "$STUB_DIR/clickstep")
+		echo $(( $(cat "$STUB_DIR/clicks" 2>/dev/null || echo 0) + step )) >"$STUB_DIR/clicks"
+		printf 'uiclick_rc=%s\n' "${STUB_UICLICK_RC-0}"
+		exit 0
+		;;
+	*cc\ -O2*) printf 'uiclick_rc=0\n'; exit 0 ;;
+	*--dump*)
+		# 靶子的机读面：没起实例 ⇒ 什么都不印；起了 ⇒ 每次都吐「当前态」（同一份块，
+		# 但 TEXT / CLICKS / COMMITTED 跟着上面注入推进的计数器走）。
+		app=$(printf '%s' "$remote" | sed -n 's/.*--app-id \([A-Za-z0-9_-]*\).*/\1/p')
+		f=$STUB_DIR/dump.$app
+		[ -f "$STUB_DIR/launched.$app" ] || exit 0
+		[ -f "$f" ] || { printf 'MODE=none\n'; exit 0; }
+		awk -v want=1 'BEGIN{c=0} /^--$/{c++; next} c==want{print}' "$f" | tr '@' '\t' | \
+			python3 -c '
+import os, sys
+stub = os.environ["STUB_DIR"]
+TAB = chr(9)
+rows = [l.rstrip("\n") for l in sys.stdin]
+
+
+def read(name, d=0):
+    try:
+        with open(os.path.join(stub, name)) as fh:
+            return int(fh.read().strip() or d)
+    except Exception:
+        return d
+
+
+deletes = read("deletes")
+delta = read("deletedelta", 1)
+clicks = read("clicks")
+submit = 1 if os.path.exists(os.path.join(stub, "submitted")) else 0
+if os.path.exists(os.path.join(stub, "submitmode")):
+    with open(os.path.join(stub, "submitmode")) as fh:
+        submit = 0 if fh.read().strip() == "no-submit" else submit
+tail = ""
+try:
+    with open(os.path.join(stub, "texttail")) as fh:
+        tail = fh.read().strip()
+except Exception:
+    pass
+out = []
+for r in rows:
+    if r.startswith("TEXT=") and tail:
+        out.append("TEXT=1" + TAB + tail)
+    elif r.startswith("TEXT="):
+        base = r.split(TAB, 1)[1] if TAB in r else ""
+        cut = deletes * delta
+        if cut > len(base):
+            cut = len(base)
+        out.append("TEXT=1" + TAB + base[:len(base) - cut])
+    elif r.startswith("CLICKS="):
+        out.append("CLICKS=%d" % (int(r.split("=", 1)[1]) + clicks))
+    elif r.startswith("COMMIT_COUNT=") and submit:
+        out.append("COMMIT_COUNT=1")
+    elif r.startswith("COMMITTED=") and submit:
+        out.append("COMMITTED=1" + TAB + "nihao")
+    else:
+        out.append(r)
+sys.stdout.write("\n".join(out) + "\n")
+'
+		exit 0
+		;;
+	*--submit-via-bridge*)
+		touch "$STUB_DIR/submitted"
+		printf 'submit-via-bridge ok\n'
+		exit "${STUB_SUBMIT_RC-0}"
+		;;
+	*--submit-fixture*)
+		touch "$STUB_DIR/submitted"
+		printf 'submit-fixture ok\n'
+		exit "${STUB_SUBMIT_RC-0}"
+		;;
+	*--print-entry-center*)
+		printf 'ENTRY_CENTER=506 300\nENTRY_ABS_X=1127 ENTRY_ABS_Y=1518\n'
+		exit 0
+		;;
+	*is-active*) printf '%s\n' "${STUB_BRIDGE_ACTIVE-active}"; exit 0 ;;
+	*--app-id*)
+		# 起靶子（设备侧后台常驻）：桩只回 launched，并把该 app 标成「已在跑」。
+		# 必须排在 `test -f` 之前——preflight 的片段里也含靶子路径，靠 --app-id 区分。
+		app=$(printf '%s' "$remote" | sed -n 's/.*--app-id \([A-Za-z0-9_-]*\).*/\1/p')
+		: >"$STUB_DIR/launched.$app"
+		# 剧本可以规定「起不来」（launchrc 文件）⇒ 主脚本必须走 SKIP 而不假绿
+		if [ -f "$STUB_DIR/launchrc" ] && [ "$(cat "$STUB_DIR/launchrc")" != 0 ]; then
+			echo "stub: 靶子起不来（模拟：缺 DISPLAY / 件不可执行）" >&2
+			printf 'launched-pid-stub\n'
+			exit "$(cat "$STUB_DIR/launchrc")"
+		fi
+		printf 'launched-pid-stub\n'
+		exit "${STUB_LAUNCH_RC-0}"
+		;;
 	*test\ -f*)
-		# 靶子件在位探测：`test -f <靶子>`；剧本文件不存在 ⇒ 报「缺件」（rc=1）
+		# 靶子件在位探测：剧本文件缺失 ⇒ 报「缺件」（rc=1，stderr 长得像真件）
 		if [ ! -f "$STUB_DIR/target.present" ]; then
 			echo "sha256sum: /usr/local/bin/elden-osk-flow-target: 没有那个文件或目录" >&2
 			exit 1
@@ -131,14 +216,13 @@ ssh)
 		printf '%s\nsha=stub\n' "$(cat "$STUB_DIR/target.present")"
 		exit 0
 		;;
-	*osk-flows-uiclick.c*)
-		printf 'uiclick_rc=%s\n' "${STUB_UICLICK_RC:-0}"
+	*pkill*)
+		# 只按本脚本的 --app-id 模式串收尾：把该 app 标成「不在跑」（之后的 --dump 无响应）
+		app=$(printf '%s' "$remote" | sed -n "s/.*--app-id '\([A-Za-z0-9_-]*\)'.*/\1/p")
+		[ -n "$app" ] && rm -f "$STUB_DIR/launched.$app"
 		exit 0
 		;;
-	*tail*)
-		echo "stub: /tmp 日志尾部（略）"
-		exit 0
-		;;
+	*tail*) printf 'stub: /tmp 日志尾部（略）\n'; exit 0 ;;
 	*) exit 0 ;;
 	esac
 	;;
@@ -173,9 +257,7 @@ if [ "$mode" = action ] && [ "$apply" = 1 ]; then
 	rc=${ACT_RC:-0}
 	[ -f "$STUB_DIR/action.rc" ] && rc=$(cat "$STUB_DIR/action.rc")
 	printf 'node: app=phosh-osk-stevia role=push button name=%s\nchosen: 点击 (index 0)\nwhitelist: allowed — stub\napplied: DoAction(0) -> true\n' "$name"
-	if [ "$rc" != 0 ]; then
-		printf 'atspi-probe: refused, --apply is limited — stub rc=%s\n' "$rc" >&2
-	fi
+	[ "$rc" = 0 ] || printf 'atspi-probe: refused / not found — stub rc=%s\n' "$rc" >&2
 	exit "$rc"
 fi
 total=$(ls "$STUB_DIR"/probe.json.* 2>/dev/null | wc -l)
@@ -195,23 +277,35 @@ chmod +x "$BIN/atspi-probe.sh"
 
 # --------------------------------------------------------------------------- 剧本写入器
 
-reset_stub() {
-	rm -f "$STUB"/probe.json.* "$STUB"/dump.* "$STUB"/readn.* "$STUB"/probe.n "$STUB"/probe.rc.* \
-		"$STUB"/action.rc "$STUB"/target.present "$STUB"/fail.* "$STUB"/no-ssh \
-		"$STUB"/cmd.log "$STUB"/probe-args.log "$STUB"/put-* 2>/dev/null || true
+# clear_stub_state = 只清「假设备的状态推进量」，**保留剧本**（dump.* / probe.json.* /
+# target.present / launchrc）——「一次调用跑完四项」要求四项的剧本同时在位，
+# 所以 t55_happy / t49_happy / t58_happy 连着调时不能互相抹掉剧本。
+clear_stub_state() {
+	rm -f "$STUB"/readn.* "$STUB"/action.rc "$STUB"/fail.* "$STUB"/no-ssh \
+		"$STUB"/cmd.log "$STUB"/probe-args.log "$STUB"/put-* "$STUB"/launched.* \
+		"$STUB"/deletes "$STUB"/deletedelta "$STUB"/texttail "$STUB"/clicks \
+		"$STUB"/clickstep "$STUB"/submitmode "$STUB"/submitted 2>/dev/null || true
 	: >"$STUB/cmd.log"
 	: >"$STUB/probe-args.log"
-	printf '9000\n' >"$STUB/target.present"
 	printf '1\n' >"$STUB/probe.n"
+	printf '1\n' >"$STUB/deletedelta"
 }
 
-dump_line() { # <mapped> <clicks> <base> <text> <commit_count> <committed> <completion> <purpose>
-	printf 'MODE=entry PID=4242 WINDOW_MAPPED=%s CLICKS=%s IM_PURPOSE=%s TEXT_BASE=%s TEXT=1@%s COMMIT_COUNT=%s COMMITTED=1@%s COMPLETION_ACTIVE=%s\n' \
+# reset_stub = 剧本 + 状态一起清零（单流程用例用；连着装三份剧本的 --go all 别用它）
+reset_stub() {
+	rm -f "$STUB"/dump.* "$STUB"/probe.json.* "$STUB"/probe.rc.* 2>/dev/null || true
+	printf '9000\n' >"$STUB/target.present"
+	printf '0\n' >"$STUB/launchrc"
+	clear_stub_state
+}
+
+# 一次 --dump 读数 = 一个记录块：块前一行 `--`，块内每行一个字段（= 靶子 --dump 的行形状）
+dump_block() { # <mapped> <clicks> <base> <text> <commit_count> <committed> <completion> <purpose>
+	printf -- '--\nMODE=entry\nPID=4242\nWINDOW_MAPPED=%s\nCLICKS=%s\nIM_PURPOSE=%s\nTEXT_BASE=%s\nTEXT=1@%s\nCOMMIT_COUNT=%s\nCOMMITTED=1@%s\nCOMPLETION_ACTIVE=%s\n' \
 		"$1" "$2" "$8" "$3" "$4" "$5" "$6" "$7"
 }
-
 # Stevia 的数字键节点 = name 为单个数字 + actions 含「点击」；再放一条**干扰项**
-# （cc 的 list item，名字也叫 "5" 但没有动作）⇒ 计数必须不受它影响。
+# （别的 app 的 list item，名字也叫 "5" 但没有动作）⇒ 计数必须不受它影响。
 stevia_keypad_json() { # <digits> [额外精确名]
 	local digits=$1 extra=${2:-} out="[" first=1 i d
 	i=0
@@ -228,8 +322,7 @@ stevia_keypad_json() { # <digits> [额外精确名]
 		first=0
 	fi
 	[ "$first" = 1 ] || out+=","
-	out+="{\"depth\":3,\"app\":\"gnome-control-center\",\"role\":\"list item\",\"name\":\"5\",\"actions\":[],\"extents\":null}"
-	out+="]"
+	out+="{\"depth\":3,\"app\":\"gnome-control-center\",\"role\":\"list item\",\"name\":\"5\",\"actions\":[],\"extents\":null}]"
 	printf '%s\n' "$out"
 }
 
@@ -240,8 +333,8 @@ TOTAL=0
 OUT=""
 RC=0
 RUNENV="PATH=$BIN:$PATH DEVICE_CTL=$BIN/device-ctl ATSPI_PROBE=$BIN/atspi-probe.sh
-STUB_DIR=$STUB OSK_FLOWS_OUT=$TMPROOT/out OSK_FLOWS_AUTO_INSTALL=0
-SETTLE_TAP=0 SETTLE_ACTION=0 SETTLE_LAUNCH=0 SETTLE_POLL_STEP=0"
+		STUB_DIR=$STUB OSK_FLOWS_OUT=$TMPROOT/out OSK_FLOWS_AUTO_INSTALL=0
+SETTLE_TAP=0.01 SETTLE_ACTION=0.01 SETTLE_LAUNCH=0 SETTLE_POLL_STEP=0.01 SETTLE_ACTION_MAX=2"
 
 ok() {
 	TOTAL=$((TOTAL + 1))
@@ -254,7 +347,7 @@ bad() {
 	printf '%s\n' "${OUT:-}" | sed 's/^/           | /'
 }
 
-run_main() { # run_main <flow...>：默认环境（A11Y=enabled + 点击已标定 + 零等待）
+run_main() { # run_main <flow...>：默认环境（A11Y=enabled + 点击已标定 + 极短等待）
 	OUT=$(env $RUNENV STEVIA_A11Y=enabled OSK_FLOWS_CLICK_ABS_X=1127 OSK_FLOWS_CLICK_ABS_Y=1518 \
 		bash "$MAIN" "$@" 2>&1)
 	RC=$?
@@ -302,109 +395,117 @@ expect_rc() { # expect_rc <名字> <want rc>
 	fi
 }
 
-loghas() { # loghas <名字> <固定串>：device-ctl 桩必须收到含该串的调用
-	if grep -qF -- "$2" "$STUB/cmd.log" 2>/dev/null; then
+loghas() { # loghas <名字> <剧本日志文件> <固定串>：桩必须收到含该串的调用
+	if grep -qF -- "$3" "$STUB/$2" 2>/dev/null; then
 		ok "$1"
 	else
-		bad "$1（cmd.log 缺 '$2'）"
+		bad "$1（$2 缺 '$3'）"
 	fi
 }
 
 # --------------------------------------------------------------------------- 剧本：T55
 
+# 剧本模型（改剧本前先读，写错会整批假绿/假 SKIP）：
+#   * 靶子是**常驻实例**：有实例在跑就每次都吐「当前态」那份键值行；没在跑就什么都不印。
+#     ⇒ dump 剧本 = 一个固定读数块（`!!` 除外），不是每次读数换一行的脚本带。
+#   * 起靶子前的探测（launch_target 第一次 --dump）必须拿不到东西 ⇒ 桩在 app 未 launch 时
+#     一律回空（$STUB/launched.<app> 不存在 ⇒ 无响应），launch 之后才吐读数块。
+#   * 「删了几个字节」这类**状态推进**由计数器驱动（$STUB/deletedelta）：
+#     默认每次删除 −1 字节；变异剧本把它设成 0 / 2 / 期望值改坏 ⇒ 判据必须判红。
+# 通用 dump 剧本装填器：$1=app  $2..=读数块（第一块 = launch 前的无响应，用 `!!` 传）
+# 这里只负责把块写进 $STUB/dump.<app>；桩读时按「launch 过没有」决定给不给。
+load_dump() { local app=$1; shift; cat >"$STUB/dump.$app"; }
+
+t55_script() { # t55_script <每次删除的字节数> [末态正文]
+	local delta=${1:-1} tail=${2:-}
+	printf '%s\n' "$delta" >"$STUB/deletedelta"
+	if [ -n "$tail" ]; then
+		printf '%s\n' "$tail" >"$STUB/texttail"
+	else
+		rm -f "$STUB/texttail"
+	fi
+	{
+		dump_block yes 0 abcde abcde 0 "" no normal
+	} | load_dump elden-osk-flow-t55
+}
+
 t55_happy() {
 	reset_stub
-	{
-		dump_line yes 0 abcde abcde 0 "" no normal
-		dump_line yes 0 abcde abcd 0 "" no normal
-		dump_line yes 0 abcde abc 0 "" no normal
-	} >"$STUB/dump.elden-osk-flow-t55"
+	t55_script 1
 }
-t55_mutation_noop() {
+t55_mutation_noop() { # 变异：⌫ 不起作用（删 0 字节）
 	reset_stub
-	{
-		dump_line yes 0 abcde abcde 0 "" no normal
-		dump_line yes 0 abcde abcde 0 "" no normal
-	} >"$STUB/dump.elden-osk-flow-t55"
+	t55_script 0
 }
-t55_mutation_double() {
+t55_mutation_double() { # 变异：一次删两字（delete_surrounding_text 的长度错了）
 	reset_stub
-	{
-		dump_line yes 0 abcde abcde 0 "" no normal
-		dump_line yes 0 abcde abc 0 "" no normal
-	} >"$STUB/dump.elden-osk-flow-t55"
+	t55_script 2
 }
-t55_mutation_literal() {
+t55_mutation_literal() { # 变异：键名被当字面文本插入（keysym 解析失败的典型形态）
 	reset_stub
-	{
-		dump_line yes 0 abcde abcde 0 "" no normal
-		dump_line yes 0 abcde abcd 0 "" no normal
-		dump_line yes 0 abcde abcKEY_BACKSPACE 0 "" no normal
-	} >"$STUB/dump.elden-osk-flow-t55"
+	t55_script 1 abcdKEY_BACKSPACE
 }
-t55_mutation_stale_base() {
+t55_mutation_stale_base() { # 变异：靶子是上一轮被删过的实例 ⇒ 基线断言必须拦住
 	reset_stub
-	dump_line yes 0 abcde abcd 0 "" no normal >"$STUB/dump.elden-osk-flow-t55"
+	t55_script 1
+	# 读数块里的 TEXT_BASE 仍是 abcde，但当前正文已被上一轮删过 ⇒ TEXT ≠ TEXT_BASE
+	{
+		dump_block yes 0 abcde abcd 0 "" no normal
+	} | load_dump elden-osk-flow-t55
+	sed -i 's/^TEXT_BASE=abcde$/TEXT_BASE=abcd/' "$STUB/dump.elden-osk-flow-t55"
 }
 
 # --------------------------------------------------------------------------- 剧本：T49
 
 t49_happy() {
 	reset_stub
-	printf '%s\n' '[]' >"$STUB/probe.json.1"
-	stevia_keypad_json 0123456789 Keypad >"$STUB/probe.json.2"
-	stevia_keypad_json 0123456789 >"$STUB/probe.json.3"
-	{
-		dump_line yes 0 1234567890 1234567890 0 "" no digits
-		dump_line yes 0 1234567890 1234567890 0 "" no digits
-	} >"$STUB/dump.elden-osk-flow-t49"
+	printf '%s\n' '[]' >"$STUB/probe.json.1"                   # pre：屏上没有数字面板
+	stevia_keypad_json 0123456789 Keypad >"$STUB/probe.json.2" # mid：菜单开着
+	stevia_keypad_json 0123456789 >"$STUB/probe.json.3"        # post：回到数字面板
+	dump_block yes 0 1234567890 1234567890 0 "" no digits >"$STUB/dump.elden-osk-flow-t49"
 }
-t49_mutation_no_return() {
+t49_mutation_no_return() { # 变异：点了 Keypad 却没回到数字面板
 	reset_stub
 	printf '%s\n' '[]' >"$STUB/probe.json.1"
 	stevia_keypad_json 0123456789 Keypad >"$STUB/probe.json.2"
 	printf '%s\n' '[]' >"$STUB/probe.json.3"
-	dump_line yes 0 1234567890 1234567890 0 "" no digits >"$STUB/dump.elden-osk-flow-t49"
+	dump_block yes 0 1234567890 1234567890 0 "" no digits >"$STUB/dump.elden-osk-flow-t49"
 }
-t49_mutation_no_item() {
+t49_mutation_no_item() { # 变异：菜单里没有精确名 Keypad
 	reset_stub
 	printf '%s\n' '[]' >"$STUB/probe.json.1"
 	stevia_keypad_json 0123456789 >"$STUB/probe.json.2"
 	stevia_keypad_json 0123456789 >"$STUB/probe.json.3"
-	dump_line yes 0 1234567890 1234567890 0 "" no digits >"$STUB/dump.elden-osk-flow-t49"
+	dump_block yes 0 1234567890 1234567890 0 "" no digits >"$STUB/dump.elden-osk-flow-t49"
 }
-t49_mutation_dirty_baseline() {
+t49_mutation_dirty_baseline() { # 变异：进入前屏上已压着数字面板 ⇒ post==mid 会假绿
 	reset_stub
 	stevia_keypad_json 0123456789 >"$STUB/probe.json.1"
 	stevia_keypad_json 0123456789 Keypad >"$STUB/probe.json.2"
 	stevia_keypad_json 0123456789 >"$STUB/probe.json.3"
-	dump_line yes 0 1234567890 1234567890 0 "" no digits >"$STUB/dump.elden-osk-flow-t49"
+	dump_block yes 0 1234567890 1234567890 0 "" no digits >"$STUB/dump.elden-osk-flow-t49"
 }
 
 # --------------------------------------------------------------------------- 剧本：T58
 
 t58_happy() {
 	reset_stub
-	{
-		dump_line yes 0 voice: voice: 0 "" yes free-form
-		dump_line yes 1 voice: voice: 0 "" yes free-form
-		dump_line yes 1 voice: 'voice: nihao' 1 nihao yes free-form
-	} >"$STUB/dump.elden-osk-flow-t58"
+	# 读数序列（launch_target 会先探一次 = 无响应，然后主脚本自己再读三次）：
+	#   无响应 → 前置（CLICKS=0）→ 点击后（CLICKS=1）→ 提交后（COMMITTED 非空）
+	# 当前态块：CLICKS 基线 0；桩按 $STUB/clicks 累加、提交后把 COMMITTED 填成 nihao
+	dump_block yes 0 voice: voice: 0 "" yes free-form >"$STUB/dump.elden-osk-flow-t58"
 }
-t58_mutation_click_miss() {
+t58_mutation_click_miss() { # 变异：点到框外 ⇒ CLICKS 不涨
 	reset_stub
-	{
-		dump_line yes 0 voice: voice: 0 "" yes free-form
-		dump_line yes 0 voice: voice: 0 "" yes free-form
-	} >"$STUB/dump.elden-osk-flow-t58"
+	# 与 happy 同一份当前态，但桩里 uiclick 不推进 CLICKS ⇒ 「点到框外」
+	dump_block yes 0 voice: voice: 0 "" yes free-form >"$STUB/dump.elden-osk-flow-t58"
+	printf '0\n' >"$STUB/clickstep"
 }
-t58_mutation_no_commit() {
+t58_mutation_no_commit() { # 变异：点到了（CLICKS 0→2）但没有非空提交上屏
 	reset_stub
-	{
-		dump_line yes 0 voice: voice: 0 "" yes free-form
-		dump_line yes 2 voice: voice: 0 "" yes free-form
-		dump_line yes 2 voice: voice: 0 "" yes free-form
-	} >"$STUB/dump.elden-osk-flow-t58"
+	# 点到了（CLICKS 会涨）但故意**不**装 submitted ⇒ 提交为空
+	dump_block yes 0 voice: voice: 0 "" yes free-form >"$STUB/dump.elden-osk-flow-t58"
+	printf 'no-submit\n' >"$STUB/submitmode"
 }
 
 # --------------------------------------------------------------------------- 用例
@@ -432,29 +533,43 @@ t55_happy
 run_main --go backspace
 expect "T55 happy ⇒ PASS" backspace PASS "两次独立删除各删 1 字节"
 expect_rc "T55 happy rc=0" 0
-loghas "T55 用 wtype 命名键（device-ctl type 打不了 BackSpace）" "wtype -k BackSpace"
+loghas "T55 用 wtype 命名键（device-ctl type 打不了 BackSpace）" cmd.log "wtype -k BackSpace"
+loghas "T55 收尾只关自己的靶子（按 --app-id 模式串）" cmd.log "pkill -f -- '--app-id elden-osk-flow-t55'"
 
 t49_happy
 run_main --go keypad
 expect "T49 happy ⇒ PASS" keypad PASS "回到数字面板"
 expect_rc "T49 happy rc=0" 0
-loghas "T49 真发 DoAction（--apply）打布局菜单键" "--name layout-menu-symbolic --app phosh-osk-stevia --apply"
-loghas "T49 真发 DoAction 打 Keypad 项" "--name Keypad --app phosh-osk-stevia --apply"
+loghas "T49 真发 DoAction（--apply）打布局菜单键" probe-args.log "--name layout-menu-symbolic --app phosh-osk-stevia --apply"
+loghas "T49 真发 DoAction 打 Keypad 项" probe-args.log "--name Keypad --app phosh-osk-stevia --apply"
 
 t58_happy
 run_main --go completion
 expect "T58 happy ⇒ PASS" completion PASS "真实点击到达"
 expect_rc "T58 happy rc=0" 0
-loghas "T58 写设备只用 device-ctl put" "put "
-loghas "T58 一次真指针点击（uiclick 现编现点）" "cc -O2 -o /tmp/osk-flows-uiclick"
+loghas "T58 写设备只用 device-ctl put" cmd.log "put "
+loghas "T58 一次真指针点击（uiclick 现编现点）" cmd.log "cc -O2 -o /tmp/osk-flows-uiclick"
 
 run_main --go popup
 expect "T28 popup ⇒ SKIP 且点名仍需人" popup SKIP "仍需人"
 expect_rc "popup SKIP 不影响退码" 0
 
-t55_happy
-t49_happy
-t58_happy
+# --go all = 日常默认用法：一次调用跑完四项 ⇒ 三个 app 的当前态块必须同时在位。
+# 所以这里用 reset_stub（一次清零）+ 直接装三份剧本，而不是连调三个带 reset_stub 的装填器。
+reset_stub
+t55_script 1
+dump_block yes 0 1234567890 1234567890 0 "" no digits >"$STUB/dump.elden-osk-flow-t49"
+dump_block yes 0 voice: voice: 0 "" yes free-form >"$STUB/dump.elden-osk-flow-t58"
+if [ -s "$STUB/dump.elden-osk-flow-t55" ] && [ -s "$STUB/dump.elden-osk-flow-t49" ] &&
+	[ -s "$STUB/dump.elden-osk-flow-t58" ]; then
+	ok "三个 app 的剧本可同时存在（--go all 跑得齐）"
+else
+	bad "剧本互相覆盖：一次 --go all 跑不齐四项"
+fi
+printf '%s\n' '[]' >"$STUB/probe.json.1"
+stevia_keypad_json 0123456789 Keypad >"$STUB/probe.json.2"
+stevia_keypad_json 0123456789 >"$STUB/probe.json.3"
+printf '1\n' >"$STUB/probe.n"
 run_main --go all
 expect "all：backspace PASS" backspace PASS -
 expect "all：keypad PASS" keypad PASS -
@@ -474,7 +589,7 @@ expect "变异 T55：一次删两字 ⇒ FAIL" backspace FAIL "删了 2 字节"
 
 t55_mutation_literal
 run_main --go backspace
-expect "变异 T55：正文出现字面 KEY_BACKSPACE ⇒ FAIL" backspace FAIL "字面 'KEY_BACKSPACE'"
+expect "变异 T55：正文出现字面键名 ⇒ FAIL" backspace FAIL "KEY_BACKSPACE"
 
 t55_mutation_stale_base
 run_main --go backspace
@@ -493,7 +608,7 @@ expect_rc "变异 T49：无回程退码 1" 1
 
 t49_mutation_no_item
 run_main --go keypad
-expect "变异 T49：菜单里没有 Keypad ⇒ FAIL" keypad FAIL "无精确名"
+expect "变异 T49：菜单里没有 Keypad ⇒ FAIL" keypad FAIL "菜单里没有精确名"
 
 t49_mutation_dirty_baseline
 run_main --go keypad
@@ -572,11 +687,11 @@ else
 fi
 
 # --- 纪律：一切经 device-ctl；写设备只用 put；不杀别人的进程
-# 只扫**真调用**：`ssh` 作为 bash 命令出现才算裸 ssh；`device-ctl ssh ...`（含 $DC/$PROBE 形式）
+# 只扫**真调用**：`ssh` 作为 bash 命令出现才算裸 ssh；`device-ctl ssh …`（含 $DC/$dctl 形式）
 # 与注释/文案里的 "ssh" 都不算（AGENT-OPS §3 允许 device-ctl ssh 逃生口，禁的是自己拼 ssh）
-code_ssh=$(sed -e 's/#.*$//' "$MAIN" \
-	| grep -nE '(^|[;&|({]|\$\(|[[:space:]])(ssh|timeout[^[:space:]]*[[:space:]]+ssh)([[:space:]]|$)' \
-	| grep -vE '(device-ctl|\$DC|\$\{DC|dctl)[[:space:]]+ssh' || true)
+code_ssh=$(sed -e 's/#.*$//' "$MAIN" |
+	grep -nE '(^|[;&|({]|\$\(|[[:space:]])(ssh|timeout[^[:space:]]*[[:space:]]+ssh)([[:space:]]|$)' |
+	grep -vE '(device-ctl|\$DC|\$\{DC|dctl)[[:space:]]+ssh' || true)
 if [ -n "$code_ssh" ]; then
 	bad "脚本里出现裸 ssh：$(printf '%s' "$code_ssh" | head -2 | tr '\n' ' ')"
 else
@@ -591,6 +706,28 @@ if grep -nE 'pkill -x|pkill -f .{0,4}(mpv|phosh|gnome-control)' "$MAIN" | grep -
 	bad "脚本里有按名字扫进程/杀 OSK 的写法（会动到用户的窗）"
 else
 	ok "收尾只按本脚本的 --app-id 关自己的靶子（不扫别人的进程）"
+fi
+
+# --- 判据本身的变异测试（meta）：把主脚本复制一份、故意放宽一条断言 ⇒ 自检必须判红。
+# 上面那些「剧本变异」证的是“设备坏了会报红”；这里证的是“判据被改松也会报红”——
+# 两者合起来才能反驳「你是不是写了个恒 PASS 的东西」。
+MUTROOT=$TMPROOT/mut
+mkdir -p "$MUTROOT"
+cp "$MAIN" "$MUTROOT/mut.sh"
+if python3 - "$MUTROOT/mut.sh" <<'PY'
+import sys
+p = sys.argv[1]
+s = open(p, encoding="utf-8").read()
+old = 'if [ "$delta" -ne 1 ] || [ "$text" != "$expected" ]; then'
+assert old in s, "断言行形变了，变异测试需同步"
+open(p, "w", encoding="utf-8").write(s.replace(old, 'if [ "$delta" -ne 999 ] || [ "$text" != "$expected" ]; then', 1))
+PY
+then
+	OUT=$(env $RUNENV STEVIA_A11Y=enabled OSK_FLOWS_CLICK_ABS_X=1127 OSK_FLOWS_CLICK_ABS_Y=1518 \
+		bash "$MUTROOT/mut.sh" --go backspace 2>&1)
+	expect "变异主脚本（把「恰好 1 字节」改成「恰好 999」）⇒ 自检判红" backspace FAIL -
+else
+	bad "变异注入失败（主脚本断言行形与自检不匹配）"
 fi
 
 echo "== osk-flows selftest $PASS/$TOTAL PASS =="

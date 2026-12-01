@@ -58,7 +58,7 @@
 #   POPUP_PROBE=<path>            T28 探针件（只用于 --print-popup-plan 打印人工命令）
 #   OSK_FLOWS_CLICK_ABS_X/Y       真指针点击的标定值（先跑 --print-click-calib；未设 ⇒ completion SKIP）
 #   OSK_FLOWS_CLICK_HOLD_MS / OSK_FLOWS_CLICK_PRE_CMD   点击节奏 / 点击前的一条设备命令（保屏不 dim 等）
-#   OSK_FLOWS_CROP / OSK_FLOWS_MAE_THRESHOLD            备用像素判据（当前四项都用语义面）
+#   OSK_FLOWS_CLICK_ABS_X / OSK_FLOWS_CLICK_ABS_Y       completion 的真指针落点标定（未设 ⇒ SKIP）
 #   BACKSPACE_INITIAL / BACKSPACE_EXPECTED_AFTER / BACKSPACE_LITERAL   T55 判据常数
 #   KEYPAD_DIGIT_MIN / KEYPAD_BASELINE_MAX / KEYPAD_MENU_KEY_NAME / KEYPAD_MENU_ITEM_NAME   T49 判据常数
 #   SETTLE_LAUNCH / SETTLE_TAP / SETTLE_ACTION / SETTLE_POLL_STEP / SETTLE_ACTION_MAX        节奏
@@ -95,12 +95,6 @@ KEYPAD_MENU_KEY_NAME=${KEYPAD_MENU_KEY_NAME:-layout-menu-symbolic}
 KEYPAD_MENU_ITEM_NAME=${KEYPAD_MENU_ITEM_NAME:-Keypad}
 KEYPAD_DIGIT_MIN=${KEYPAD_DIGIT_MIN:-1}
 KEYPAD_BASELINE_MAX=${KEYPAD_BASELINE_MAX:-0}
-
-# 备用像素判据（当前四项都用语义面；留着是为了上机后能把某项升级成「语义 + 像素」双证：
-# grab 两张 → mae_of A B → 与 MAE_THRESHOLD 比。标定：同页 0.000 / 换页 0.016…0.113）
-CROP=${OSK_FLOWS_CROP:-0,0,3040,1902}
-MAE_THRESHOLD=${OSK_FLOWS_MAE_THRESHOLD:-0.003}
-mae_over_threshold() { awk -v m="$1" -v t="$MAE_THRESHOLD" 'BEGIN { exit !(m > t) }'; }
 
 # 真指针点击标定值（grim 帧 3040x1902 = 物理像素；换算 px=3·Y_logical、py=3·(1013−X_logical)，
 # 实测自 reports/stevia-127-trace-20261201.md §3.1）。不做静态坐标表（#769）。
@@ -161,12 +155,14 @@ if [ "$SELFTEST_MODE" = 1 ]; then
 	exec bash "${OSK_FLOWS_SELFTEST:-$ROOT/scripts/osk-flows-selftest.sh}"
 fi
 
-[ -n "$FLOW" ] || die_usage "缺流程名（$FLOWS / all）"
 if [ "$LIST_ONLY" = 1 ]; then
+	# --list 不要求流程名（列的就是「有哪些流程可跑」）
 	read -ra LIST_ARR <<<"$FLOWS"
 	printf '%s\n' "${LIST_ARR[@]}"
 	exit 0
 fi
+
+[ -n "$FLOW" ] || die_usage "缺流程名（$FLOWS / all）"
 if [ "$FLOW" = all ]; then
 	read -ra SEL <<<"$FLOWS"
 else
@@ -437,21 +433,6 @@ click_pointer() {
 	printf '%s\n' "$out" | grep -q 'uiclick_rc=0'
 }
 
-# 备用像素判据：区域内灰度 MAE（口径同 scripts/gtk4-row-probe.sh：同页实测 0.000）
-mae_of() {
-	CROP=$CROP python3 - "$1" "$2" <<'PY'
-import os
-import sys
-from PIL import Image, ImageChops
-
-box = tuple(int(x) for x in os.environ.get("CROP", "0,0,3040,1902").split(","))
-a = Image.open(sys.argv[1]).convert("RGB").crop(box)
-b = Image.open(sys.argv[2]).convert("RGB").crop(box)
-hist = ImageChops.difference(a, b).convert("L").histogram()
-print("%.5f" % (sum(i * n for i, n in enumerate(hist)) / sum(hist) / 255.0))
-PY
-}
-
 # --------------------------------------------------------------------------- 靶子（前置件）
 
 target_installed() { # 0 = 在位且非空壳
@@ -657,7 +638,7 @@ flow_keypad() {
 	action_fire "$KEYPAD_MENU_KEY_NAME" || rc=$?
 	if [ "$rc" != 0 ]; then
 		kill_target "$app"
-		record keypad FAIL "点不动 keypad 的布局菜单键：DoAction('$KEYPAD_MENU_KEY_NAME') rc=$rc（4=无该节点 ⇒ 在机件没含 layout/0004；3=白名单拒 ⇒ 需把 phosh-osk-stevia 纳入 atspi-probe.py 的 ALLOWED_APP；6=节点无动作）"
+		record keypad FAIL "点不动 keypad 的布局菜单键：DoAction('$KEYPAD_MENU_KEY_NAME') rc=$rc（4=无该节点 ⇒ 在机件没含 layout/0004；3=白名单拒 ⇒ atspi-probe.py 的 ALLOWED_APP 现值只允 'phosh'，OSK 叫 phosh-osk-stevia ⇒ 先改闸（安全面，另开一条，别在判据里绕）；6=节点无动作）"
 		return 0
 	fi
 	sleep "$SETTLE_ACTION"

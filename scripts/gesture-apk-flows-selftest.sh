@@ -20,9 +20,11 @@ REAL_APK_TOOL=${APK_INSTALL_TOOL:-$HERE/../tools/apk-install/apk_install.py}
 [ -f "$REAL_APK_TOOL" ] || { echo "gesture-apk-flows-selftest: 缺 $REAL_APK_TOOL" >&2; exit 2; }
 
 VERBOSE=""
+CASE_N=0
+OUT=""
 [ "${1:-}" = "-v" ] && VERBOSE=1
 TMP=$(mktemp -d /tmp/gesture-apk-flows-selftest.XXXXXX)
-trap 'rm -rf "${TMP:-}"' EXIT
+trap '[ "${KEEP_TMP:-}" = 1 ] || rm -rf "${TMP:-}"'
 
 PASS=0
 FAIL=0
@@ -43,6 +45,7 @@ export W_BASE='org.gnome.Settings: 设置
 foot: gaf-20261201-090000-4242'
 export P1='package:com.elden.roundtrip
 package:com.android.stub'
+export P2='package:com.android.stub'
 export P_PKG_NOISE='package:a
 package:b
 noise line'
@@ -110,15 +113,15 @@ check A3e 1 "$?"
 check A4a 0 "$([ "$(pkg_count "$P_PKG_NOISE")" = 2 ] && echo 0 || echo 1)" 'adb 噪声不计'
 check A4b 0 "$([ "$(pkg_count '')" = 0 ] && echo 0 || echo 1)"
 
-residue_ok com.elden.roundtrip "$P1" 'system' 138 138
-check A5a 0 "$?" '干净态'
-residue_ok com.elden.roundtrip "$P1" 'system' 138 139
+residue_ok com.elden.roundtrip "$P2" 'system' 138 138
+check A5a 0 "$?" '干净态（三方列表已无该包、包数回到基线）'
+residue_ok com.elden.roundtrip "$P2" 'system' 138 139
 check A5b 1 "$?" '包数没回原位 ⇒ 残留'
 residue_ok com.elden.roundtrip 'package:com.elden.roundtrip' 'system' 138 138
 check A5c 1 "$?" '三方列表仍有 ⇒ 残留'
-residue_ok com.elden.roundtrip "$P1" 'com.elden.roundtrip' 138 138
+residue_ok com.elden.roundtrip "$P2" 'com.elden.roundtrip' 138 138
 check A5d 1 "$?" '/data/data 仍有 ⇒ 残留'
-residue_ok '' "$P1" 'system' 138 138
+residue_ok '' "$P2" 'system' 138 138
 check A5e 1 "$?" '空包名不接受'
 
 check A6a 0 "$([ "$(edge_geom 90)" = '8 1520 408 1520' ] && echo 0 || echo 1)" "edge=$(edge_geom 90)"
@@ -225,14 +228,18 @@ esac
 EOS
 chmod +x "$TMP/bin/device-ctl-state"
 
-# 窗口/全屏 device-ctl 桩（两条手势项）：windows 按 WIN_MODE 答；全屏行按 FS_LINE 答
-# FS_LINE 里的空格用 _ 传（STUB_ENV 是空格分隔的 env 串），桩还原成空格。
+# 窗口/全屏 device-ctl 桩（两条手势项）：**有状态** —— 第 ① 次 windows = pre（含靶子），
+# 注射手势之后的第 ② 次 = post。post 的行为由 WIN_MODE 决定：
+#   post  = 靶子消失（= 返回生效）        stuck = 靶子仍在（= 手势没生效）
+# WIN_SEEN 文件存在与否区分「注射前/后」：第一次调用只落标记并回 pre，之后回 WIN_MODE。
+# 行形状 = `app_id: 标题 (states…)`（本机 wlrctl v0.2.2 唯一可用的全屏面），
+# states 由 WIN_STATES_PRE / WIN_STATES_POST 控制。
 cat >"$TMP/bin/device-ctl-win" <<'EOS'
 #!/bin/bash
 printf '%s\n' "$*" >>"${STUB_LOG:-/dev/null}"
 sub=""
 for a in "$@"; do case "$a" in --dry-run | --yes) ;; *) [ -n "$sub" ] || sub=$a ;; esac; done
-FS_LINE=${FS_LINE//_/ }
+N=${WIN_CALLS:-0}
 case "$sub" in
 wait-ssh)
 	echo "ssh up"
@@ -241,10 +248,15 @@ lock-state)
 	echo "state=no（stub）"
 	exit 0 ;;
 windows)
-	case "${WIN_MODE:-pre}" in
-	pre) printf 'foot: %s\n' "${STUB_TARGET_LINE:-gaf-NOTFOUND}" ;;
-	post) printf 'org.gnome.Settings: 设置\n' ;;
-	stuck) printf 'foot: %s\n' "${STUB_TARGET_LINE:-gaf-NOTFOUND}" ;;
+	# WIN_CALLS 由调用方按「注射前/后」注入（自测用两个不同的 env 串表达 pre/post）
+	PHASE=pre
+	if [ -n "${WIN_SEEN:-}" ]; then
+		if [ -f "$WIN_SEEN" ]; then PHASE=${WIN_MODE:-post}; else : >"$WIN_SEEN"; fi
+	fi
+	case "$PHASE" in
+	pre) printf 'foot: %s (%s)\n' "${STUB_TARGET_LINE:-gaf-NOTFOUND}" "${WIN_STATES_PRE:-activated}" ;;
+	post) printf 'org.gnome.Settings: \xe8\xae\xbe\xe7\xbd\xae (activated)\n' ;;
+	stuck) printf 'foot: %s (%s)\n' "${STUB_TARGET_LINE:-gaf-NOTFOUND}" "${WIN_STATES_POST:-activated}" ;;
 	esac
 	exit 0 ;;
 grab)
@@ -260,7 +272,6 @@ ssh)
 	*"ps -eo comm"*) printf 'phoc\nphosh\nphosh-osk-stevi\n'; exit 0 ;;
 	*wlr-randr*) printf 'transform=%s scale=3.000000 enabled=yes\n' "${STUB_TRANSFORM:-90}"; exit 0 ;;
 	*"test -x "*) echo "${STUB_MPV_PRESENT:-yes}"; exit 0 ;;
-	*fullscreen*) printf '%s\n' "$FS_LINE"; exit 0 ;;
 	*"wc -l <"*) echo "${STUB_BACK_LINES:-40}"; exit 0 ;;
 	*hold-swipe*) exit 0 ;;
 	*mkdir*) printf '4242\n'; exit 0 ;;
@@ -310,217 +321,192 @@ check B0-make-apk 0 "$?" "$(wc -c <"$REAL_APK" 2>/dev/null || echo 0) B"
 contains B0-make-pkg "$TMP/make.log" 'com\.elden\.roundtrip'
 export STUB_APK_FILE=$REAL_APK
 
-# run_main <args…> —— 统一调用口：输出进 $OUT，rc 透传。
-# ⚠ 桩开关必须走 **env 前缀串**：`FOO=bar run_main …`（函数名）对 shell 函数不生效，
-#   而在函数体里赋值又会泄漏到后续用例 ⇒ 统一 STUB_ENV + eval。
-# STUB_ENV 里的 RUN_DC=<路径> / RUN_AT=<路径> 取出默认桩路径（它们不进被调环境），
-# 其余原样当作 env 前缀（路径里不要有空格）。
-STUB_ENV=""
+# run_main <env 前缀 tok…> -- <flow args…>
+# 桩开关**作为参数传入**而不是全局变量：`FOO=bar run_main …`（函数名）对 shell 函数不生效，
+# 用全局 STUB_ENV 又必须记得清空（set -u 下漏一次就整片假红）⇒ 一律走参数，无状态可泄漏。
+# RUN_DC=/RUN_AT= 两个 tok 取出后用作默认桩路径，其余原样作为被调进程的环境变量。
+base_dc=""
+base_at=""
 run_main() {
-	local envp=$STUB_ENV base dc at
-	dc=${envp#*RUN_DC=}
-	if [ "$dc" != "$envp" ]; then
-		dc=${dc%% *}
-		base_dc=$dc
-		envp=${envp//RUN_DC=$dc/}
-	fi
-	at=${envp#*RUN_AT=}
-	if [ "$at" != "$envp" ]; then
-		at=${at%% *}
-		base_at=$at
-		envp=${envp//RUN_AT=$at/}
-	fi
-	base="DEVICE_CTL=${base_dc:-$TMP/bin/device-ctl} APK_INSTALL_TOOL=${base_at:-$TMP/bin/apk-state.py} GESTURE_APK_FLOWS_OUT=$TMP/out GESTURE_APK_FLOWS_LAUNCH_SETTLE=0 GESTURE_APK_FLOWS_SETTLE=0 GESTURE_APK_FLOWS_BACK_LOG=$TMP/back.log"
-	OUT=$(eval "$envp $base bash $(printf '%q' "$MAIN") $(printf '%q ' "$@") 2>&1")
-	return $?
+	local envp="" tok
+	base_dc=""
+	base_at=""
+	while [ "$#" -gt 0 ] && [ "$1" != "--" ]; do
+		tok=$1
+		shift
+		case "$tok" in
+		DCWIN)
+			base_dc=$TMP/bin/device-ctl-win
+			CASE_N=$((CASE_N + 1))
+			envp="$envp WIN_SEEN=$TMP/winseen-$CASE_N"
+			;;
+		RUN_DC=*) base_dc=${tok#RUN_DC=} ;;
+		RUN_AT=*) base_at=${tok#RUN_AT=} ;;
+		*) envp="$envp $tok" ;;
+		esac
+	done
+	[ "${1:-}" = "--" ] && shift
+	local base qarg="" a
+	for a in "$@"; do qarg="$qarg $(printf '%q' "$a")"; done
+	base="DEVICE_CTL=${base_dc:-$TMP/bin/device-ctl} APK_INSTALL_TOOL=${base_at:-$TMP/bin/apk-state.py} GESTURE_APK_FLOWS_OUT=$TMP/out GESTURE_APK_FLOWS_LAUNCH_SETTLE=0 GESTURE_APK_FLOWS_SETTLE=0 GESTURE_APK_FLOWS_BACK_LOG=$TMP/back.log GESTURE_APK_FLOWS_FRAME_MIN_BYTES=${FRAME_MIN:-1000}"
+	OUT=$(eval "$envp $base bash $(printf '%q' "$MAIN")$qarg" 2>&1")
+	RC=$?
+	return $RC
 }
 
+# log_of <标签>：把上一次 run_main 的 $OUT 落成 $TMP/<标签>.log（contains/not_contains 的输入）
+log_of() { printf '%s' "$OUT" >"$TMP/$1.log"; }
+
+
 # --------------------------------------------------------------------------- B) 流程层
+# 约定：每个用例 = 一次 run_main（env 开关走参数，无全局残留）+ 紧跟一组断言，
+# 断言只看 $OUT（输出文本）与 $RC（退出码）。⚠ 不要拿 "$?" 当断言输入：
+# "$(...)"、printf、grep 都会改写 $? —— 本自检初版就是这样成片假红的。
 before=$(wc -l <"$STUB_LOG")
 rm -rf "$TMP/out"
-run_main --dry-run all
-check B1-dry-run-rc 0 "$?"
-printf '%s' "$OUT" >"$TMP/b1.log"
-contains B1-dry-run-osk "$TMP/b1.log" 'back-swipe-osk'
-contains B1-dry-run-fs "$TMP/b1.log" 'back-swipe-fullscreen'
-contains B1-dry-run-apk "$TMP/b1.log" 'apk-roundtrip'
+run_main -- --dry-run all
+check B1-dry-run-rc 0 "$RC"
+log_of B1
+contains B1-dry-run-osk "$TMP/B1.log" 'back-swipe-osk'
+contains B1-dry-run-fs "$TMP/B1.log" 'back-swipe-fullscreen'
+contains B1-dry-run-apk "$TMP/B1.log" 'apk-roundtrip'
 check B1-dry-run-no-logdir 0 "$([ ! -e "$TMP/out" ] && echo 0 || echo 1)"
 check B1-dry-run-no-call 0 "$([ "$(wc -l <"$STUB_LOG")" = "$before" ] && echo 0 || echo 1)" 'dry-run 一次都没调桩'
 
-run_main nosuchflow
-check B2-unknown 2 "$?"
-run_main back-swipe-osk --nope
-check B2-bad-opt 2 "$?"
+run_main -- nosuchflow
+check B2-unknown 2 "$RC"
+run_main -- back-swipe-osk --nope
+check B2-bad-opt 2 "$RC"
 
-# 脚本此刻的靶子 id（dry-run 会打出来；与真跑同一形状 gaf-<ts>-<pid>）
-ID=$(bash "$MAIN" --dry-run back-swipe-osk 2>&1 | grep -o 'gaf-[0-9]*-[0-9]*' | head -1)
+# 固定靶子 id：生产用 gaf-<ts>-<pid>（每次唯一），自测用 GESTURE_APK_FLOWS_TARGET_ID
+# 钉成固定值，才能预先写进桩（否则桩永远答不上脚本此刻生成的 id ⇒ 恒 SKIP、测不到判红路）。
+export GESTURE_APK_FLOWS_TARGET_ID=gaf-selftest-1
+ID=$GESTURE_APK_FLOWS_TARGET_ID
 check B3-id-shape 0 "$([ -n "$ID" ] && echo 0 || echo 1)" "$ID"
 
-# B3 手势生效（post 里 id 没了）⇒ PASS
-STUB_ENV="RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID WIN_MODE=pre" run_main --go back-swipe-osk
-STUB_ENV=""
-printf '%s' "$OUT" >"$TMP/b3.log"
-contains B3-osk-pass "$TMP/b3.log" '\[PASS\] back-swipe-osk'
-check B3-osk-rc 0 "$?"
-contains B3-osk-evidence "$TMP/b3.log" '靶子 id='
+# B3 手势生效（注射后桩改答「靶子没了」）⇒ PASS
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID WIN_MODE=post -- --go back-swipe-osk
+check B3-osk-rc 0 "$RC"
+log_of B3
+contains B3-osk-pass "$TMP/B3.log" '\[PASS\] back-swipe-osk'
+contains B3-osk-evidence "$TMP/B3.log" '靶子 id='
 
-# B3b 手势没生效（post 仍在）⇒ 必须 FAIL
-STUB_ENV="RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID WIN_MODE=stuck" run_main --go back-swipe-osk
-STUB_ENV=""
-printf '%s' "$OUT" >"$TMP/b3b.log"
-contains B3b-osk-fail "$TMP/b3b.log" '\[FAIL\] back-swipe-osk' '手势没生效 ⇒ 判红'
-check B3b-osk-rc 1 "$?"
+# B3b 手势没生效（注射后靶子仍在）⇒ 必须 FAIL
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID WIN_MODE=stuck WIN_STATES_POST=activated -- --go back-swipe-osk
+check B3b-osk-rc 1 "$RC"
+log_of B3b
+contains B3b-osk-fail "$TMP/B3b.log" '\[FAIL\] back-swipe-osk' '手势没生效 ⇒ 判红'
 
 # B3c 靶子窗口根本没出现（桩答不上这个 id）⇒ SKIP，且不注射手势
-STUB_ENV="RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=gaf-OTHER WIN_MODE=pre" run_main --go back-swipe-osk
-STUB_ENV=""
-printf '%s' "$OUT" >"$TMP/b3c.log"
-contains B3c-skip "$TMP/b3c.log" '\[SKIP\] back-swipe-osk'
-check B3c-rc 0 "$?"
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=gaf-OTHER -- --go back-swipe-osk
+check B3c-rc 0 "$RC"
+log_of B3c
+contains B3c-skip "$TMP/B3c.log" '\[SKIP\] back-swipe-osk'
 
 # B4 apk roundtrip PASS + GUI 面固定 SKIP + 包数 138→139
 echo absent >"$STATE_FILE"
-STUB_ENV="RUN_DC=$TMP/bin/device-ctl-state RUN_AT=$TMP/bin/apk-state.py" run_main --go apk-roundtrip --apk "$REAL_APK"
-STUB_ENV=""
-printf '%s' "$OUT" >"$TMP/b4.log"
-contains B4-apk-pass "$TMP/b4.log" '\[PASS\] apk-roundtrip'
-check B4-apk-rc 0 "$?"
-contains B4-apk-gui-skip "$TMP/b4.log" '\[SKIP\] apk-gui' 'GUI 面本机判不了 ⇒ SKIP'
-contains B4-apk-counts "$TMP/b4.log" '包数 138→139'
+run_main RUN_DC=$TMP/bin/device-ctl-state RUN_AT=$TMP/bin/apk-state.py -- --go apk-roundtrip --apk "$REAL_APK"
+check B4-apk-rc 0 "$RC"
+log_of B4
+contains B4-apk-pass "$TMP/B4.log" '\[PASS\] apk-roundtrip'
+contains B4-apk-gui-skip "$TMP/B4.log" '\[SKIP\] apk-gui' 'GUI 面本机判不了 ⇒ SKIP'
+contains B4-apk-counts "$TMP/B4.log" '包数 138→139'
 
 # B4b install 桩 rc=0 但包列表不变 ⇒ 必须判红（反「命令成功 = 装成功」假绿）
 echo absent >"$STATE_FILE"
-STUB_ENV="RUN_DC=$TMP/bin/device-ctl-state RUN_AT=$TMP/bin/apk-silent.py" run_main --go apk-roundtrip --apk "$REAL_APK"
-STUB_ENV=""
-printf '%s' "$OUT" >"$TMP/b4b.log"
-contains B4b-install-red "$TMP/b4b.log" '\[FAIL\] apk-roundtrip' 'install 静默失败 ⇒ 判红'
-check B4b-rc 1 "$?"
+run_main RUN_DC=$TMP/bin/device-ctl-state RUN_AT=$TMP/bin/apk-silent.py -- --go apk-roundtrip --apk "$REAL_APK"
+check B4b-rc 1 "$RC"
+log_of B4b
+contains B4b-install-red "$TMP/B4b.log" '\[FAIL\] apk-roundtrip' 'install 静默失败 ⇒ 判红'
 
 # B4c 卸不掉 ⇒ FAIL + BLOCKED（需人工）
 echo absent >"$STATE_FILE"
-STUB_ENV="RUN_DC=$TMP/bin/device-ctl-state RUN_AT=$TMP/bin/apk-state.py BLOCK_UNINSTALL=1" run_main --go apk-roundtrip --apk "$REAL_APK"
-STUB_ENV=""
-printf '%s' "$OUT" >"$TMP/b4c.log"
-contains B4c-blocked "$TMP/b4c.log" 'BLOCKED'
-check B4c-rc 1 "$?"
+run_main RUN_DC=$TMP/bin/device-ctl-state RUN_AT=$TMP/bin/apk-state.py BLOCK_UNINSTALL=1 -- --go apk-roundtrip --apk "$REAL_APK"
+check B4c-rc 1 "$RC"
+log_of B4c
+contains B4c-blocked "$TMP/B4c.log" 'BLOCKED'
 
 # B4d /data/data 残留 ⇒ FAIL
 echo absent >"$STATE_FILE"
-STUB_ENV="RUN_DC=$TMP/bin/device-ctl-state RUN_AT=$TMP/bin/apk-state.py DATA_HAS_PKG=1" run_main --go apk-roundtrip --apk "$REAL_APK"
-STUB_ENV=""
-printf '%s' "$OUT" >"$TMP/b4d.log"
-contains B4d-residue-red "$TMP/b4d.log" '\[FAIL\] apk-roundtrip.*残留非 0'
-check B4d-rc 1 "$?"
+run_main RUN_DC=$TMP/bin/device-ctl-state RUN_AT=$TMP/bin/apk-state.py DATA_HAS_PKG=1 -- --go apk-roundtrip --apk "$REAL_APK"
+check B4d-rc 1 "$RC"
+log_of B4d
+contains B4d-residue-red "$TMP/B4d.log" '\[FAIL\] apk-roundtrip.*残留非 0'
 
 # B4e 已装着 ⇒ SKIP（覆盖装不算 roundtrip）
 echo installed >"$STATE_FILE"
-STUB_ENV="RUN_DC=$TMP/bin/device-ctl-state RUN_AT=$TMP/bin/apk-state.py" run_main --go apk-roundtrip --apk "$REAL_APK"
-STUB_ENV=""
-printf '%s' "$OUT" >"$TMP/b4e.log"
-contains B4e-already-installed "$TMP/b4e.log" '\[SKIP\] apk-roundtrip'
-check B4e-rc 0 "$?"
+run_main RUN_DC=$TMP/bin/device-ctl-state RUN_AT=$TMP/bin/apk-state.py -- --go apk-roundtrip --apk "$REAL_APK"
+check B4e-rc 0 "$RC"
+log_of B4e
+contains B4e-already-installed "$TMP/B4e.log" '\[SKIP\] apk-roundtrip'
 
 # B4f 没有小包 ⇒ SKIP（且不许把指针指向大包）
-STUB_ENV="RUN_DC=$TMP/bin/device-ctl RUN_AT=$TMP/bin/apk-state.py GESTURE_APK_FLOWS_DEFAULT_APK=$TMP/none1.apk GESTURE_APK_FLOWS_FALLBACK_APK=$TMP/none2.apk" run_main --go apk-roundtrip --apk "$TMP/none.apk"
-STUB_ENV=""
-printf '%s' "$OUT" >"$TMP/b4f.log"
-contains B4f-no-apk-skip "$TMP/b4f.log" '\[SKIP\] apk-roundtrip'
-not_contains B4f-no-big-apk "$TMP/b4f.log" 'dl-apps|1340289371|UnityData' '不许指向大包'
+run_main GESTURE_APK_FLOWS_DEFAULT_APK=$TMP/none1.apk GESTURE_APK_FLOWS_FALLBACK_APK=$TMP/none2.apk -- --go apk-roundtrip --apk "$TMP/none.apk"
+check B4f-rc 0 "$RC"
+log_of B4f
+contains B4f-no-apk-skip "$TMP/B4f.log" '\[SKIP\] apk-roundtrip'
+not_contains B4f-no-big-apk "$TMP/B4f.log" 'dl-apps|1340289371|UnityData' '不许指向大包'
 
 # B4g 大包（> 上限）⇒ FAIL（尺寸门）
 head -c 9000000 /dev/zero >"$TMP/fixture/big.apk"
-STUB_ENV="RUN_DC=$TMP/bin/device-ctl RUN_AT=$TMP/bin/apk-state.py" run_main --go apk-roundtrip --apk "$TMP/fixture/big.apk"
-STUB_ENV=""
-printf '%s' "$OUT" >"$TMP/b4g.log"
-contains B4g-size-gate "$TMP/b4g.log" '上限'
-check B4g-rc 1 "$?"
+run_main -- --go apk-roundtrip --apk "$TMP/fixture/big.apk"
+check B4g-rc 1 "$RC"
+log_of B4g
+contains B4g-size-gate "$TMP/B4g.log" '上限'
 
 # B5 出不了帧 ⇒ SKIP 且不注射手势
-STUB_ENV="STUB_GRAB_BYTES=100" run_main --go back-swipe-osk
-STUB_ENV=""
-printf '%s' "$OUT" >"$TMP/b5.log"
-contains B5-no-frame-skip "$TMP/b5.log" '\[SKIP\] back-swipe-osk'
-not_contains B5-no-blind-swipe "$TMP/b5.log" 'hold-swipe' '无帧时不许注射'
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_GRAB_BYTES=100 STUB_TARGET_LINE=$ID -- --go back-swipe-osk
+check B5-rc 0 "$RC"
+log_of B5
+contains B5-no-frame-skip "$TMP/B5.log" '\[SKIP\] back-swipe-osk'
+not_contains B5-no-blind-swipe "$TMP/B5.log" 'hold-swipe' '无帧时不许注射'
 
 # B6 设备不可达 ⇒ rc=3 且不跑后续
-STUB_ENV="STUB_SSH_RC=3" run_main --go all
-STUB_ENV=""
-printf '%s' "$OUT" >"$TMP/b6.log"
-check B6-unreachable 3 "$?"
-contains B6-msg "$TMP/b6.log" '设备不可达'
+run_main STUB_SSH_RC=3 -- --go all
+check B6-unreachable 3 "$RC"
+log_of B6
+contains B6-msg "$TMP/B6.log" '设备不可达'
 
 # B7 全屏项：靶子件不在 ⇒ SKIP（不自作主张装东西）
-STUB_ENV="RUN_DC=$TMP/bin/device-ctl-win STUB_MPV_PRESENT=no" run_main --go back-swipe-fullscreen
-STUB_ENV=""
-printf '%s' "$OUT" >"$TMP/b7.log"
-contains B7-no-target-skip "$TMP/b7.log" '\[SKIP\] back-swipe-fullscreen'
-not_contains B7-no-install "$TMP/b7.log" 'apt install|device-ctl put' '不许自己装靶子件'
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_MPV_PRESENT=no -- --go back-swipe-fullscreen
+check B7-rc 0 "$RC"
+log_of B7
+contains B7-no-target-skip "$TMP/B7.log" '\[SKIP\] back-swipe-fullscreen'
+not_contains B7-no-install "$TMP/B7.log" 'apt install|device-ctl put' '不许自己装靶子件'
 
 # B8 全屏基线不是「是」⇒ SKIP 且不注射
-STUB_ENV="RUN_DC=$TMP/bin/device-ctl-win FS_LINE=mpv:_x_(activated) STUB_TARGET_LINE=$ID WIN_MODE=pre" run_main --go back-swipe-fullscreen
-STUB_ENV=""
-printf '%s' "$OUT" >"$TMP/b8.log"
-contains B8-baseline-red "$TMP/b8.log" '\[SKIP\] back-swipe-fullscreen' '基线非全屏 ⇒ SKIP'
-not_contains B8-no-blind-swipe "$TMP/b8.log" 'hold-swipe' '基线不成立不许注射'
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID WIN_STATES_PRE=activated -- --go back-swipe-fullscreen
+check B8-rc 0 "$RC"
+log_of B8
+contains B8-baseline-red "$TMP/B8.log" '\[SKIP\] back-swipe-fullscreen' '基线非全屏 ⇒ SKIP'
+not_contains B8-no-blind-swipe "$TMP/B8.log" 'hold-swipe' '基线不成立不许注射'
 
-# B9 全屏项 PASS 路 ①：post 里 id 消失
-STUB_ENV="RUN_DC=$TMP/bin/device-ctl-win FS_LINE=mpv:_x_(fullscreen) STUB_TARGET_LINE=$ID WIN_MODE=post" run_main --go back-swipe-fullscreen
-STUB_ENV=""
-printf '%s' "$OUT" >"$TMP/b9.log"
-contains B9-fs-pass "$TMP/b9.log" '\[PASS\] back-swipe-fullscreen'
+# B9 全屏项 PASS 路 ①：注射后 id 消失
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID WIN_STATES_PRE=fullscreen WIN_MODE=post -- --go back-swipe-fullscreen
+check B9-rc 0 "$RC"
+log_of B9
+contains B9-fs-pass "$TMP/B9.log" '\[PASS\] back-swipe-fullscreen'
 
 # B10 全屏项 PASS 路 ②：窗口还在但全屏标志 是→否
-STUB_ENV="RUN_DC=$TMP/bin/device-ctl-win FS_LINE=mpv:_x_(activated) STUB_TARGET_LINE=$ID WIN_MODE=stuck" run_main --go back-swipe-fullscreen
-STUB_ENV=""
-printf '%s' "$OUT" >"$TMP/b10.log"
-contains B10-unfullscreen-pass "$TMP/b10.log" '\[PASS\] back-swipe-fullscreen.*退出全屏'
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID WIN_STATES_PRE=fullscreen WIN_MODE=stuck WIN_STATES_POST=activated -- --go back-swipe-fullscreen
+check B10-rc 0 "$RC"
+log_of B10
+contains B10-unfullscreen-pass "$TMP/B10.log" '\[PASS\] back-swipe-fullscreen.*退出全屏'
 
 # B11 全屏项 FAIL 路：仍在且仍全屏
-STUB_ENV="RUN_DC=$TMP/bin/device-ctl-win FS_LINE=mpv:_x_(fullscreen) STUB_TARGET_LINE=$ID WIN_MODE=stuck" run_main --go back-swipe-fullscreen
-STUB_ENV=""
-printf '%s' "$OUT" >"$TMP/b11.log"
-contains B11-still-fullscreen-fail "$TMP/b11.log" '\[FAIL\] back-swipe-fullscreen'
-check B11-rc 1 "$?"
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID WIN_STATES_PRE=fullscreen WIN_MODE=stuck WIN_STATES_POST=fullscreen -- --go back-swipe-fullscreen
+check B11-rc 1 "$RC"
+log_of B11
+contains B11-still-fullscreen-fail "$TMP/B11.log" '\[FAIL\] back-swipe-fullscreen'
 
 # B12 全屏项：件在但 toplevel 一直不出现 ⇒ SKIP
-STUB_ENV="RUN_DC=$TMP/bin/device-ctl-win FS_LINE=mpv:_x_(fullscreen) STUB_TARGET_LINE=gaf-NOPE WIN_MODE=pre" run_main --go back-swipe-fullscreen
-STUB_ENV=""
-printf '%s' "$OUT" >"$TMP/b12.log"
-contains B12-no-window-skip "$TMP/b12.log" '\[SKIP\] back-swipe-fullscreen'
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=gaf-NOPE WIN_STATES_PRE=fullscreen -- --go back-swipe-fullscreen
+check B12-rc 0 "$RC"
+log_of B12
+contains B12-no-window-skip "$TMP/B12.log" '\[SKIP\] back-swipe-fullscreen'
 
 # --------------------------------------------------------------------------- C) 变异测试 G-MUT
 # 把生产脚本里的判据逐条改坏（只改临时副本），同一份夹具必须变红；仍判绿 = 那条判据是摆设。
-mutate() { # mutate <id> <原片段> <坏片段> <探针（子 shell 里跑；非 0 = 变红）>
-	local id=$1 from=$2 to=$3 probe=$4 copy=$TMP/mut-$id.sh tf=$TMP/fns-$id.sh
-	cp "$MAIN" "$copy" || { no "$id" '复制生产脚本失败'; return; }
-	if ! MUT_COPY=$copy MUT_FROM=$from MUT_TO=$to python3 -c '
-import os, sys
-p = os.environ["MUT_COPY"]
-a, b = os.environ["MUT_FROM"], os.environ["MUT_TO"]
-s = open(p).read()
-if a not in s:
-    sys.stderr.write("锚点不存在: %r" % a[:60])
-    sys.exit(3)
-open(p, "w").write(s.replace(a, b, 1))
-' 2>"$TMP/mut-$id.anchor"; then
-		no "$id" "变异锚点没找到（生产脚本改过 ⇒ 请同步自检）：$(tr -d '\n' <"$TMP/mut-$id.anchor")"
-		return
-	fi
-	: >"$tf"
-	for f in windows_has fullscreen_state pkgs_has pkg_count residue_ok; do
-		extract_fn "$f" "$copy" >>"$tf"
-		printf '\n' >>"$tf"
-	done
-	if (
-		# shellcheck source=/dev/null
-		. "$tf"
-		eval "$probe"
-	) >"$TMP/mut-$id.log" 2>&1; then
-		no "$id" '判据改坏后夹具仍判绿 ⇒ 这条判据没有判别力'
-	else
-		ok "$id" '判据改坏 ⇒ 夹具变红'
-	fi
-}
 export MUT_PROBE_WIN='windows_has "$W_BASE" gaf-20261201-090000-4242 || exit 1
 windows_has "$W_BASE" gaf-NOPE && exit 1
 windows_has "" gaf-x && exit 1
@@ -536,38 +522,70 @@ export MUT_PROBE_PKG='pkgs_has "$P1" com.elden.roundtrip || exit 1
 pkgs_has "package:com.elden.roundtrip.extra" com.elden.roundtrip && exit 1
 pkgs_has "" com.x && exit 1
 [ "$(pkg_count "$P_PKG_NOISE")" = 2 ] || exit 1'
-export MUT_PROBE_RES='residue_ok com.elden.roundtrip "$P1" "system" 138 138 || exit 1
-residue_ok com.elden.roundtrip "$P1" "system" 138 139 && exit 1
+export MUT_PROBE_RES='residue_ok com.elden.roundtrip "$P2" "system" 138 138 || exit 1
+residue_ok com.elden.roundtrip "$P2" "system" 138 139 && exit 1
 residue_ok com.elden.roundtrip "package:com.elden.roundtrip" "system" 138 138 && exit 1
-residue_ok com.elden.roundtrip "$P1" "com.elden.roundtrip" 138 138 && exit 1'
+residue_ok com.elden.roundtrip "$P2" "com.elden.roundtrip" 138 138 && exit 1'
 
-mutate G-MUT1-windows-empty-green \
-	'windows_has() {
-	local list=${1:-} id=${2:-}' \
-	'windows_has() {
-	local list=${1:-} id=${2:-}
-	return 0' \
-	"$MUT_PROBE_WIN"
-mutate G-MUT2-fullscreen-absent-as-no \
-	'[ -n "$line" ] || { echo absent; return; }' \
-	'[ -n "$line" ] || { echo no; return; }' \
-	"$MUT_PROBE_FS"
-mutate G-MUT3-pkgs-substring \
-	'grep -qxF -- "package:$pkg"' \
-	'grep -qF -- "$pkg"' \
-	"$MUT_PROBE_PKG"
-mutate G-MUT4-residue-count-ignored \
-	'	[ "$pre" = "$post" ] || return 1' \
-	'	:' \
-	"$MUT_PROBE_RES"
-mutate G-MUT5-residue-data-ignored \
-	'	printf '"'"'%s\n'"'"' "$data" | sed -e '"'"'s/\r$//'"'"' -e '"'"'s#/data/data/##'"'"' | grep -qxF -- "$pkg" && return 1' \
-	'	:' \
-	"$MUT_PROBE_RES"
-mutate G-MUT6-count-no-filter \
-	"grep -c '^package:'" \
-	'grep -c .' \
-	"$MUT_PROBE_PKG"
+# 变异表在 scripts/gesture-apk-flows-mutants.json（id / why / from / to / probe）。
+# 表放 JSON、驱动逻辑放外部小文件，两个理由：
+#   ① 锚点里的引号在 shell 参数中要再套一层，凑出连续引号会把后续整段吞进引号
+#      （本文件踩过，症状 = 文件末尾报「寻找匹配的引号」）；
+#   ② `x="…("` 这类**不配对括号**的赋值会让 bash 一路读到后面的 `)`，同样炸整文件。
+MUT_DB=$(dirname "$MAIN")/gesture-apk-flows-mutants.json
+MUT_DRIVER=$TMP/mut-driver.sh
+cat >"$MUT_DRIVER" <<'DRV'
+#!/bin/bash
+# 用法：mut-driver.sh <main> <db.json> <fns 抽取前缀>；stdout = ok/no 行（由调用方汇总）
+# 依赖调用方已导出的夹具与探针（MUT_PROBE_WIN/FS/PKG/RES、W_BASE、P1、P2、P_PKG_NOISE）
+main=$1; db=$2; tmp=$3; extract_fn=$4
+python3 - "$db" <<'PYSEL' >"$tmp/mut.tsv"
+import json, sys
+for m in json.load(open(sys.argv[1])):
+    print("\t".join(m[k] for k in ("id", "why", "from", "to", "probe")))
+PYSEL
+while IFS=$'\t' read -r id why from to key; do
+	copy=$tmp/mut-$id.sh
+	tf=$tmp/fns-$id.sh
+	cp "$main" "$copy" || { echo "no $id 复制生产脚本失败"; continue; }
+	if ! MUT_COPY=$copy MUT_FROM=$from MUT_TO=$to python3 -c '
+import os, sys
+p, a, b = os.environ["MUT_COPY"], os.environ["MUT_FROM"], os.environ["MUT_TO"]
+s = open(p).read()
+n = s.count(a)
+if n != 1:
+    sys.stderr.write("锚点出现 %d 次（需恰好 1）: %r" % (n, a[:60]))
+    sys.exit(3)
+open(p, "w").write(s.replace(a, b))
+' 2>"$tmp/mut-$id.err"; then
+		echo "no $id 变异锚点失配（生产脚本改过 ⇒ 同步 mutants.json）: $(tr -d '\n' <"$tmp/mut-$id.err")"
+		continue
+	fi
+	: >"$tf"
+	for f in windows_has fullscreen_state pkgs_has pkg_count residue_ok; do
+		"$extract_fn" "$f" "$copy" >>"$tf"
+		printf '\n' >>"$tf"
+	done
+	if (
+		# shellcheck source=/dev/null
+		. "$tf"
+		eval "MUT_PROBE_$key"
+	) >"$tmp/mut-$id.log" 2>&1; then
+		echo "no $id 判据改坏后夹具仍判绿 ⇒ 无判别力（$why）"
+	else
+		echo "ok $id 判据改坏 ⇒ 夹具变红（$why）"
+	fi
+done <"$tmp/mut.tsv"
+DRV
+chmod +x "$MUT_DRIVER"
+if [ -f "$MUT_DB" ]; then
+	while read -r verdict id rest; do
+		[ "$verdict" = ok ] && ok "$id" "$rest"
+		[ "$verdict" = no ] && no "$id" "$rest"
+	done < <(bash "$MUT_DRIVER" "$MAIN" "$MUT_DB" "$TMP" "$(pwd)/extract-fn.sh")
+else
+	no G-MUT0-db "缺 $MUT_DB"
+fi
 
 # --------------------------------------------------------------------------- 汇总
 echo "== gesture-apk-flows selftest $PASS/$((PASS + FAIL)) PASS =="
