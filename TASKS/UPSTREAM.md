@@ -1,5 +1,12 @@
 ## 7. 上游化任务（M 系列，用户 2026-10-04 定：日后可合并为主线）
 
+> **★★ 2026-12-03 起「内核补丁投递暂停」直到 claim 门禁接入（父代理自裁，非用户指令；恢复条件见末句）**：
+> 12-02 三枚 binding 里 **0002 被 Luca Weiss 判 "all of these three claims are completely bogus… you run this on a completely different source tree"**、
+> **0001 被 Konrad Dybcio 判 "this is slop"**、0004 是撞 Venkat v9 天前 v2 的**重复投递**（三封已分别 withdraw/认收/撤回，MID 3644649/3644770/3954490）。
+> 根因 = 证据链自证（本地 payload 的 binding + 本地驱动当作上游）⇒ `PITFALLS #813`；「有没有人回」不能只看 patchwork comments ⇒ `PITFALLS #814`。
+> **恢复条件（三条同时满足）**：① `scripts/patch-claim-check.sh` 落地并对该系列实跑 rc=0；② 该脚本的输出附进 `SEND.sh` 预检（缺件即拒发）；
+> ③ 人工过一遍「上游有没有 in-tree 消费者」这一问（#813 三问门）。在这之前**不发任何内核补丁**（回信/issue 评论不受限）。
+
 > **★投递批次沿革（2026-10-31 / 11-02 / 11-04 三批）已下沉**：原文逐字在 `TASKS/sessions/2026-11-05-§7投递批次沿革-20261031至20261104.md`；逐封实发件在 `patches/upstream/*/sent/`，投递报告在 `reports/mail-send-*`。
 > **★当前一页 = `reports/upstream-status-20261125.md`（2026-11-25，取代 `-20261113`/`-20261105`/`-20261029`）**：1 件已进树 / 7 件在飞 / 2 件作废 / 1 件备料待放行；逐系列状态 + **我方欠什么** + 工具事实。同口径重复性核查 = `reports/dup-check-20261125.md`。
 > **★「是否已合并」的三条限定（2026-11-18 定；数据 = `reports/主机侧-B17-20261117.md` §3/§4、`reports/mail-inbox-20261118.md`）**：① 可证的只有 `patchwork: 0 accepted / 0 commit_ref` 这一种形式（305/305 `commit_ref` 空），**不能**外推成「mainline/next 未合并」——维护者直接取件合入而不回信是盲区（本期已用 mainline+next 内容级判定补上，结论仍 0）；② `state`/`tags` 字段不可靠（`state` 会把在审件标 `handled-elsewhere`、`tags` 恒空，R-b 只在 patch 正文里）；③ 判 next 必须取 `next-20261117` 及其后（今日 6 系列 05:20Z 发送晚于 `next-20261116` 快照）。
