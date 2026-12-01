@@ -39,3 +39,21 @@ Wayland 套接字本身在：`/run/user/1001/wayland-0`（phoc pid=1403，uid=10
 - 全屏项的**基线判据主来源改为 `wlrctl toplevel list` 里靶子行的 `(fullscreen…)`**；
   `wlrctl toplevel app_id … fullscreen`（v0.3 才有）降级为「有就用、没有不报错」的补充证据。
 - 靶子起不来（Wayland/会话总线不可达）⇒ **SKIP 并打印设备端真实报错**，不注射手势。
+
+## 附：2026-12-01 12:50–13:00 上机实跑（父代理）
+
+| 项 | 结果 | 原因 |
+|---|---|---|
+| `back-swipe-osk` | **SKIP**（不是 FAIL） | **注入到不了部署中的 lisgd**：`/var/log/lisgd-edge-swipe.log` 首行 `node=/dev/input/event4`，该节点是 `NVTCapacitiveTouchScreen` —— `lisgd-edge-swipe` 启动时**按名字解析一次**并固定绑定；`uinput-touch` 每次都新建一个 evdev 节点 ⇒ 手势永远到不了它。实测旁证：靶子 foot 窗口在列表里、手势命令 `rc=0`、lisgd 日志**零触发行**。 |
+| `back-swipe-fullscreen` | SKIP | 设备无 `/usr/local/bin/uinput-mpv`（全屏靶子件未装）；即便装了也会撞上同一条 lisgd 绑定问题 |
+| `apk-roundtrip` | 未跑 | `out/apk/` 只有 `spic-v1.4.0.apk`（11 219 447 B > 8 MiB 尺寸门） |
+
+**同轮修掉的真缺陷**（都进仓、selftest 101/101）：
+① `target_launch` 的 `sh -c` 没有 `cd /tmp` ⇒ 设备 ssh 的 cwd 是 `/root`，`setpriv` 成普通用户后 foot 起不来
+（`failed to change working directory to /root: Permission denied`）—— 表现为「靶子窗口没出现在列表里」的假 SKIP；
+② `edge_geom` **完全忽略 transform**，恒发「物理左缘」横向滑动，而本机 transform=90 下视觉左缘 = **物理 B**（沿 y 向内）
+⇒ 手势即使能被 lisgd 看到也永远不匹配它的手势表；已按 `visual_left_edge()` 选边 + 沿该边法向滑；
+③ lisgd 日志含 NUL 字节，`grep` 只输出「匹配到二进制文件」⇒ 需 `grep -a`（否则前置判断永远读不到节点）。
+
+**结论（对「哪些物理项能自动化」的一票）**：**T36 的两处边缘滑动不能靠注入验证**，除非额外起一个「测试用 lisgd」
+（`ELDEN_TOUCH_NODE=<虚拟节点>` + 同一手势表）去验证「手势表+方向映射」这一层；否则这一项只能真手指。

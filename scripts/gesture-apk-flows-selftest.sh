@@ -75,7 +75,8 @@ done
 EDGE_X=8
 EDGE_Y=1520
 SWIPE_IN=400
-export EDGE_X EDGE_Y SWIPE_IN
+GEOM=1904x3040        # edge_geom 现在按 transform 选物理边，需要面板几何
+export EDGE_X EDGE_Y SWIPE_IN GEOM
 # shellcheck source=/dev/null
 . "$FNS"
 if [ "$(type -t windows_has)" != function ] || [ "$(type -t residue_ok)" != function ]; then
@@ -142,7 +143,8 @@ else
 	no A2z-fs-cases "缺 $FS_CASES"
 fi
 
-check A6a 0 "$([ "$(edge_geom 90)" = '8 1520 408 1520' ] && echo 0 || echo 1)" "edge=$(edge_geom 90)"
+# transform=90 ⇒ 视觉左缘 = 物理 B ⇒ 沿底部竖直向内（y 减小）：(cx, H-8) → (cx, H-8-in)
+check A6a 0 "$([ "$(edge_geom 90)" = '952 3032 952 2632' ] && echo 0 || echo 1)" "edge=$(edge_geom 90)"
 edge_geom 47
 check A6b 1 "$?" '非法 transform 被拒'
 check A6c 0 "$([ "$(visual_left_edge 90)" = B ] && echo 0 || echo 1)" 'transform=90 ⇒ 物理 B（D13 口径）'

@@ -83,6 +83,7 @@ FLOWS="back-swipe-osk back-swipe-fullscreen apk-roundtrip"
 
 # --- 判据常数（含义见报告 §判据）---
 GEOM=${GESTURE_APK_FLOWS_GEOM:-1904x3040}
+NVTC_NAME=${GESTURE_APK_FLOWS_TOUCH_NAME:-NVTCapacitiveTouchScreen}
 EDGE_X=${GESTURE_APK_FLOWS_EDGE_X:-8}
 EDGE_Y=${GESTURE_APK_FLOWS_EDGE_Y:-1520}
 SWIPE_IN=${GESTURE_APK_FLOWS_SWIPE_IN:-400}
@@ -367,13 +368,29 @@ residue_ok() {
 # 而 lisgd 读 evdev 原始值用的也是面板 native（reports/edge-swipe-orientation-20261130.md §2）
 # ⇒ 物理左缘恒为 x≈0，与 phoc 的 transform 无关；「视觉左缘」在哪由 transform 决定（下表）。
 # edge_geom <transform 0|90|180|270> → "x1 y1 x2 y2"（物理左缘向内滑 = x 增大方向）
+# 2026-12-01 修正：旧版恒发「物理左缘」的滑动手势，与本机 transform=90 不匹配（实测靶子窗口不关）。
+# 现在按 visual_left_edge() 选物理边，再沿该边的**向内法向**滑：
+#   L: (E,cy)→(E+IN,cy)   R: (W-E,cy)→(W-E-IN,cy)   T: (cx,E)→(cx,E+IN)   B: (cx,H-E)→(cx,H-E-IN)
 edge_geom() {
-	local tr=${1:-90}
+	local tr=${1:-90} edge w h cx cy e in
 	case "$tr" in
 	0 | 90 | 180 | 270) ;;
 	*) return 1 ;;
 	esac
-	printf '%s %s %s %s\n' "$EDGE_X" "$EDGE_Y" $((EDGE_X + SWIPE_IN)) "$EDGE_Y"
+	edge=$(visual_left_edge "$tr") || return 1
+	w=${GEOM%x*}
+	h=${GEOM#*x}
+	cx=$((w / 2))
+	cy=$((h / 2))
+	e=$EDGE_X
+	in=$SWIPE_IN
+	case "$edge" in
+	L) printf '%s %s %s %s\n' "$e" "$cy" $((e + in)) "$cy" ;;
+	R) printf '%s %s %s %s\n' $((w - e)) "$cy" $((w - e - in)) "$cy" ;;
+	T) printf '%s %s %s %s\n' "$cx" "$e" "$cx" $((e + in)) ;;
+	B) printf '%s %s %s %s\n' "$cx" $((h - e)) "$cx" $((h - e - in)) ;;
+	*) return 1 ;;
+	esac
 }
 # visual_left_edge <transform> → 视觉左缘对应的**物理边**（L/T/R/B）
 # 与 packaging/elden-userland/files/usr/local/bin/lisgd-edge-swipe 的 rot_k()/dir_edge() 同一张表：
@@ -448,9 +465,11 @@ target_launch() {
 	d=$(target_dir "$id")
 	case "$kind" in
 	foot)
-		dsh "timeout 20 $AS_USER sh -c 'mkdir -p $d || exit 3; setsid $FOOT_CMD --title=$id >$d/log 2>&1 & echo \$! > $d/pid; sleep 1; cat $d/pid 2>/dev/null'" ;;
+		# `cd /tmp`：ssh 会话的 cwd 是 /root，setpriv 成普通用户后 foot 的 shell 起不来
+		# （实测 `failed to change working directory to /root: Permission denied`）
+		dsh "timeout 20 $AS_USER sh -c 'cd /tmp || exit 3; mkdir -p $d || exit 3; setsid $FOOT_CMD --title=$id >$d/log 2>&1 & echo \$! > $d/pid; sleep 1; cat $d/pid 2>/dev/null'" ;;
 	mpv)
-		dsh "timeout 20 $AS_USER sh -c 'mkdir -p $d || exit 3; setsid $MPV_BIN --force-window --idle --fullscreen ${MPV_ARGS:+$MPV_ARGS} ${MPV_MEDIA:+$MPV_MEDIA} --title=$id >$d/log 2>&1 & echo \$! > $d/pid; sleep 1; cat $d/pid 2>/dev/null'" ;;
+		dsh "timeout 20 $AS_USER sh -c 'cd /tmp || exit 3; mkdir -p $d || exit 3; setsid $MPV_BIN --force-window --idle --fullscreen ${MPV_ARGS:+$MPV_ARGS} ${MPV_MEDIA:+$MPV_MEDIA} --title=$id >$d/log 2>&1 & echo \$! > $d/pid; sleep 1; cat $d/pid 2>/dev/null'" ;;
 	*) return 2 ;;
 	esac
 }
@@ -504,7 +523,21 @@ gesture_preflight() {
 	sc=$(scale_factor "$(printf '%s' "${disp:-}" | sed -n 's/.*scale=\([0-9.]*\).*/\1/p')" || true)
 	[ -n "$tr" ] || tr=90
 	diag "transform=$tr scale=${sc:-?} 视觉左缘 → 物理边 $(visual_left_edge "$tr" || echo '?')（表同 lisgd-edge-swipe）"
-	# ⑤ 起靶子（id 唯一；是否在窗口列表里由各流程自己断言，好把「窗口没出现」写成 SKIP）
+	# ④b 注入能否到达 lisgd：lisgd-edge-swipe **按名字绑定物理触摸屏节点**
+	# （`ELDEN_TOUCH_NAME=NVTCapacitiveTouchScreen` → /dev/input/eventN，启动时解析一次），
+	# 而我们的手势是 `uinput-touch` 新建的**另一个** evdev 节点 ⇒ 部署中的 lisgd 永远看不到。
+	# 2026-12-01 实测：靶子窗口在、手势命令 rc=0、lisgd 日志零触发行。⇒ 明确 SKIP 并给可行路线，
+	# 不再把它写成「未 pop（FAIL）」那种误导性结论。
+	local ln nname
+	# 日志里有 NUL（二进制）⇒ 必须 grep -a，否则只输出「匹配到二进制文件」
+	ln=$(dsh "grep -a -m1 -o 'node=/dev/input/event[0-9]*' $BACK_LOG 2>/dev/null" 2>/dev/null | grep -o 'node=/dev/input/event[0-9]*' | tail -1)
+	diag "lisgd 绑定节点：${ln:-<读不到>}"
+	if [ -n "$ln" ]; then
+		nname=$(dsh "grep -m1 -A2 \"N: Name=\\\"NVTCapacitiveTouchScreen\\\"\" /proc/bus/input/devices 2>/dev/null" | head -1)
+		record "$flow" SKIP "注入打不到部署中的 lisgd：它按名字绑定物理触摸屏（$ln = $NVTC_NAME），而 uinput-touch 造的是新 evdev 节点 ⇒ 手势永远到不了它（2026-12-01 实测：窗口在、手势 rc=0、lisgd 日志零触发）。可行路线 = ① 起测试用 lisgd（ELDEN_TOUCH_NODE=<虚拟节点> + 同一手势表）只验「表+映射」这一层（未实现）；② 保留人工真手指。"
+		return 1
+	fi
+	# ⑤ 起靶子（id 唯一；是否在窗口列表里由各自流程自己断言，好把「窗口没出现」写成 SKIP）
 	out=$(target_launch "$TARGET_KIND" "$id") || {
 		record "$flow" SKIP "靶子起不来（kind=$TARGET_KIND）：$(printf '%s' "${out:-}" | tr '\n' ' ' | cut -c1-160)"
 		return 1
