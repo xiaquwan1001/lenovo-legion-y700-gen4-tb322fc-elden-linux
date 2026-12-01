@@ -47,3 +47,17 @@ diff = 每枚仅一处：tearline 后新增 7 行（`---` + 披露 5 行 + 空�
 2. 0002 `power-supplies` 写 `phandle` 型（驱动 `fwnode_find_reference` 取第 0 引用）；若 reviewer 要求 `phandle-array`，改一行 schema。
 3. 若主线 v7.4-rc+ 已有人补同款，需让位撤回（发送时未核到最新 next）。
 4. 0002/0003 的 lore/patchwork 归档未复核（见 §3），下一轮补核并把 MID 落进台账。
+
+## 5. REJECT / 回复（2026-12-03 增）
+
+- **0001 pcie vdda-supply：被 Konrad Dybcio 拒**（`<b03f2c03-821e-428c-9ea7-8556c62dc9e5@oss.qualcomm.com>`，2026-12-03）：
+  > "Sorry, this is slop. If you want this to be ultra-correct, you can restrict the requested regulator lists per platform in the driver, but that brings no practical benefit"
+  定性 = claim 本身为真（pristine `pcie-qcom.c:618` 读 `"vdda"`），拒的是做法（binding 补一条上游无 in-tree 消费者的属性）；**不要求重做**。
+  **回信已发**（认收 + 不再推该补法 + dummy regulator/驱动侧按平台限制一句）：MID **`<20261201130829.3644770-1-xiaqinghuan@mail.ustc.edu.cn>`**，`Result: 250`（`logs/sent-reject-0001-ack.txt`），存档 `reply-0001-pcie-vdda-ack.txt`。
+- **0002 spmi-flash-led：被 Luca Weiss 拒**（`<DN9ES9WQ5M0A.14IHQ8U8RREL9@fairphone.com>`，2026-12-03，In-Reply-To 我方 0002）：
+  > "All of these three claims are completely bogus. Either your LLM is very badly hallucinating or you run this on a completely different source tree."
+  现查 pristine `v7.3.6`（worktree `/tmp/upv`）：`drivers/leds/flash/leds-qcom-flash.c` 对 `power-supplies|battery-current|battery-voltage` **零命中**；binding 同。三条属性全部来自本地 payload（`patches/replay-20261229/0001-elden-payload-v2-*.patch` binding 行 421/436/440 + 驱动 `qcom_flash_get_battery()`），commit message 行号 248/256 也是本地树 ⇒ **Luca 完全正确，我方证据链循环自证**。
+  **回信已发（明确 withdraw，承认从本地树取证、错因一句、今后只对 pristine 上游取证）**：MID **`<20261201130828.3644649-1-xiaqinghuan@mail.ustc.edu.cn>`**，`Result: 250`（`logs/sent-reject-0002-withdraw.txt`），存档 `reply-0002-flash-led-withdraw.txt`。
+- **0003 sm8250 widgets：未回、未撤**。lore 线程现查 1 封（仅我方原 patch，`t.mbox.gz`）；claim 本身成立（pristine `sound/soc/qcom/common.c:198` 读 `"widgets"`，qcom,sm8250.yaml 无该属性）⇒ 留在评审静默期，不发任何东西。
+- **处置结论**：0001 = 关闭（不改不重投，该缺口按 §7「能力缺口默认上游化」仅当出现 in-tree 消费者时重议）；0002 = 已 withdraw + 台账/PITFALLS #813 落判据；教训条目 = `PITFALLS/sessions/813-*.md`（binding/驱动 claim 只许对 pristine 上游树取证）；全账 = `reports/reject-handling-20261203.md`。
+- 两封回信均带 AI 披露（照既有体例）；线程头 `In-Reply-To`/`References` 指向各自拒信 MID。

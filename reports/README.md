@@ -4,17 +4,17 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：990
+- 报告总数：993
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
-| `upstream` | 38 | `upstream-drift-20261201.md` |
+| `upstream` | 39 | `upstream-watch-20261203.md` |
 | `droidloom` | 35 | `droidloom-rotation-20261130.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
-| `mail` | 31 | `mail-bounce-audit-20261201.md` |
+| `mail` | 32 | `mail-triage-20261203.md` |
 | `comm` | 30 | `comm-track-20261130-b.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `doc` | 21 | `doc-health-list-20261130.md` |
@@ -239,6 +239,7 @@
 | `qca` | 1 | `qca-fw-download-suspend-20261021.md` |
 | `reboot` | 1 | `reboot-bootloader-by-kernel-20261125.md` |
 | `rebuild` | 1 | `rebuild-corrupt-img-20261102.md` |
+| `reject` | 1 | `reject-handling-20261203.md` |
 | `replay` | 1 | `replay-2026-10-17-m1-73-vk127.md` |
 | `reports` | 1 | `reports-index-backfill-20261127.md` |
 | `resource` | 1 | `resource-revue-20261119.md` |
@@ -370,8 +371,9 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
-## `upstream`（38）
+## `upstream`（39）
 
+- `upstream-watch-20261203.md` — 上游巡查（只读）— 三枚 binding + 0004 dwc3 + phosh #1165 评论
 - `upstream-drift-20261201.md` — 12-09 到期件 · 上游漂移核对（只读，2026-11-30 lane）
 - `upstream-readiness-audit-20261201.md` — 上游化完成度审计（对抗「AI 建议清单」逐条核对，2026-12-01）
 - `upstream-rebase-prep-20261201.md` — M 系列 12-09 到期件 · rebase 备料（2026-12-01 lane，纯本地，零投递）
@@ -485,8 +487,9 @@
 - `q28-dossier-B-mail-external.md` — Q28 类现象 — 邮件与外部资料档（B 卷）
 - `q28-dossier-C-device-evidence.md` — Q28 dossier-C —— 设备实测证据（watchdog 日志 / journal 全 boot / dmesg / sysfs）
 
-## `mail`（31）
+## `mail`（32）
 
+- `mail-triage-20261203.md` — 邮件巡检报告 2026-12-03 — 重点找否定类回信
 - `mail-bounce-audit-20261201.md` — 退信审计：aw88461 三版共 9 封退信，真因 = Cc 里的下游死地址（2026-12-01）
 - `mail-inbox-20261121.md` — 上游邮件收件核查（窗口 2026-11-15T00:00Z → 2026-11-21T02:00Z）
 - `mail-triage-20261121-night.md` — 邮件/上游 夜间分诊（2026-11-21T02:00Z → 13:10Z，只收信与核对、**零发信**）
@@ -1916,6 +1919,10 @@
 ## `rebuild`（1）
 
 - `rebuild-corrupt-img-20261102.md` — 2026-11-02 — 修复两枚静默损坏镜像（vk155 / m3v5-onboard-b）
+
+## `reject`（1）
+
+- `reject-handling-20261203.md` — T82 拒信处置 + claim 证据来源审计（2026-12-03）
 
 ## `replay`（1）
 
