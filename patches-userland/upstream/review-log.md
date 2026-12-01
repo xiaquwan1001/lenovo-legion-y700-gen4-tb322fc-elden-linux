@@ -71,6 +71,13 @@ curl -s --proxy http://$P -H "PRIVATE-TOKEN: $TOKEN" \
 | 10 | 2026-11-30 | `stevia!344` | 流程 | 12:06 / **50** / 「moving this to an issue to confirm placement first」 | **无回复** | 被质疑后改正 |
 | 11 | 2026-11-30 | `stevia!344` | 流程 | 13:24 / **146** / 自关：「Closing this in favour of stevia#127, which already tracks the same bug」 | 无（MR 已 closed） | 被否（自关收口） |
 | 12 | 2026-11-30 | [`stevia#127`](https://gitlab.gnome.org/World/Phosh/stevia/-/issues/127) | 缺证据 | 13:24 / **831** / 「let me ask the placement question here… 现象描述 + 代码路径」 | 13:51 「**Idk** since I'm still unclear why you end up in this situation but **lead us down the completely wrong path** … by claiming it happens always so **please be more careful and check yourself** … trace the Wayland messages … build a **minimal** test client」 | 被否（证据链被指不实） |
+| 13 | 2026-11-30 | [`stevia#127`](https://gitlab.gnome.org/World/Phosh/stevia/-/issues/127) | 缺证据 + 流程 | 15:04 / **~300** / 承认「happens always」段是错的并致歉，重述实际复现路径 | **无回复**（issue 仍 opened，3 条我方/维护者正文 note） | 被否后改正（维护者要求的「Wayland trace + 最小复现客户端」尚未交） |
+
+### B.2 待回台账（维护者已发声、我方未回；2026-12-01 核查新增）
+
+| 对象 | 维护者 | 时间（UTC） | 条数 | 要什么 |
+|---|---|---|---|---|
+| [`phosh!2005`](https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/2005) | `guidog` | 2026-11-30T21:13:40–47Z | **4 条代码级 inline** | ① `constructed` 与本处重复 ⇒ 抽公共函数；② 该分支怎么到达（能否被别的 client 占用时进入）；③ 「你不知道这一点」⇒ 改成假设语气；④ 注释「`on` 不一定成立」有误导 |
 
 ### B.1 我方 authored 但无我方 note 的对象（不入 B 表，仅登记）
 

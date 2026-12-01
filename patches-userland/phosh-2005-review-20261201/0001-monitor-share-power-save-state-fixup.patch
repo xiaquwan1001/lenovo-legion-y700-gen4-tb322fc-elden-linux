@@ -1,0 +1,88 @@
+diff --git a/src/monitor/monitor.c b/src/monitor/monitor.c
+index 10f2a87..fd994b6 100644
+--- a/src/monitor/monitor.c
++++ b/src/monitor/monitor.c
+@@ -282,11 +282,11 @@ wlr_output_power_handle_failed (void                        *data,
+ 
+   g_warning ("Failed to set output power mode for %s\n", self->name);
+ 
+-  /* Another client holds the single power object for this output, so the
+-   * request was refused and the object is inert from now on. Drop it and
+-   * assume the output is on, the only state consistent with us being able to
+-   * draw, since a monitor that starts out as blanked disables the power
+-   * button and idle blanking for the whole session. A later
++  /* We assume another client holds the single power object for this output,
++   * which is why the request was refused and the object is inert from now on.
++   * Drop it and report the output as on. We can't observe the panel state, so
++   * this is an assumption, but it keeps input and idle blanking working, which
++   * a monitor reported as blanked would disable. A later
+    * phosh_monitor_set_power_save_mode() asks for a fresh object, so power
+    * control comes back once the other client is gone. */
+   g_clear_pointer (&self->wlr_output_power, zwlr_output_power_v1_destroy);
+@@ -300,6 +300,23 @@ static const struct zwlr_output_power_v1_listener wlr_output_power_listener_v1 =
+ };
+ 
+ 
++static void
++phosh_monitor_request_output_power (PhoshMonitor *self)
++{
++  struct zwlr_output_power_manager_v1 *power_manager;
++
++  if (self->wlr_output_power)
++    return;
++
++  power_manager = phosh_wayland_get_zwlr_output_power_manager_v1 (phosh_wayland_get_default ());
++  self->wlr_output_power = zwlr_output_power_manager_v1_get_output_power (power_manager,
++                                                                         self->wl_output);
++  if (self->wlr_output_power)
++    zwlr_output_power_v1_add_listener (self->wlr_output_power,
++                                       &wlr_output_power_listener_v1, self);
++}
++
++
+ static void
+ handle_wl_gamma_size (void *data, struct zwlr_gamma_control_v1 *gamma_control, uint32_t size)
+ {
+@@ -406,7 +423,6 @@ static void
+ phosh_monitor_constructed (GObject *object)
+ {
+   PhoshMonitor *self = PHOSH_MONITOR (object);
+-  struct zwlr_output_power_manager_v1 *zwlr_output_power_manager_v1;
+   g_autoptr (GError) err = NULL;
+ 
+   wl_output_add_listener (self->wl_output, &output_listener, self);
+@@ -417,11 +433,8 @@ phosh_monitor_constructed (GObject *object)
+   g_return_if_fail (self->xdg_output);
+   zxdg_output_v1_add_listener (self->xdg_output, &xdg_output_v1_listener, self);
+ 
+-  zwlr_output_power_manager_v1 = phosh_wayland_get_zwlr_output_power_manager_v1 (phosh_wayland_get_default ());
+-  self->wlr_output_power = zwlr_output_power_manager_v1_get_output_power (zwlr_output_power_manager_v1,
+-                                                                          self->wl_output);
++  phosh_monitor_request_output_power (self);
+   g_return_if_fail (self->wlr_output_power);
+-  zwlr_output_power_v1_add_listener(self->wlr_output_power, &wlr_output_power_listener_v1, self);
+ 
+   self->gamma_control = zwlr_gamma_control_manager_v1_get_gamma_control (
+     phosh_wayland_get_zwlr_gamma_control_manager_v1 (phosh_wayland_get_default ()),
+@@ -667,18 +680,10 @@ phosh_monitor_set_power_save_mode (PhoshMonitor *self, PhoshMonitorPowerSaveMode
+    * the failed handler runs and keeps the local state in sync without
+    * touching the panel, so the screen saver manager, the power button and
+    * idle blanking stay usable. */
++  phosh_monitor_request_output_power (self);
+   if (!self->wlr_output_power) {
+-    struct zwlr_output_power_manager_v1 *power_manager;
+-
+-    power_manager = phosh_wayland_get_zwlr_output_power_manager_v1 (phosh_wayland_get_default ());
+-    self->wlr_output_power = zwlr_output_power_manager_v1_get_output_power (power_manager,
+-                                                                            self->wl_output);
+-    if (!self->wlr_output_power) {
+-      phosh_monitor_set_power_mode (self, mode);
+-      return;
+-    }
+-    zwlr_output_power_v1_add_listener (self->wlr_output_power,
+-                                       &wlr_output_power_listener_v1, self);
++    phosh_monitor_set_power_mode (self, mode);
++    return;
+   }
+ 
+   zwlr_output_power_v1_set_mode (self->wlr_output_power, wl_mode);

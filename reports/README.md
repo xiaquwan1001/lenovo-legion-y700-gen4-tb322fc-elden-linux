@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：956
+- 报告总数：961
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -14,8 +14,8 @@
 | `upstream` | 38 | `upstream-drift-20261201.md` |
 | `droidloom` | 35 | `droidloom-rotation-20261130.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
+| `mail` | 31 | `mail-bounce-audit-20261201.md` |
 | `comm` | 30 | `comm-track-20261130-b.md` |
-| `mail` | 30 | `mail-inbox-20261121.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `doc` | 21 | `doc-health-list-20261130.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
@@ -99,6 +99,7 @@
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
 | `code` | 2 | `code-boundary-preinject-20261031.md` |
 | `coolapk` | 2 | `coolapk-publish-20261129.md` |
+| `d10` | 2 | `d10-monitor-20261201-b.md` |
 | `d16` | 2 | `d16-sensorproxy-sync-20261127.md` |
 | `d18` | 2 | `d18-kbd-settings-v1-20261130.md` |
 | `d19` | 2 | `d19-apss-wdt-prep-20261125.md` |
@@ -161,7 +162,6 @@
 | `coresight` | 1 | `coresight-list-subscribe-20261127.md` |
 | `counts` | 1 | `counts-gate-20261107.md` |
 | `d1` | 1 | `d1-host-side-20261123.md` |
-| `d10` | 1 | `d10-monitor-20261201.md` |
 | `d13` | 1 | `d13-gesture-leniency-20261128.md` |
 | `d14` | 1 | `d14-reverse-wiring-20261128.md` |
 | `daily` | 1 | `daily-linux-deploy-20261122.md` |
@@ -201,6 +201,7 @@
 | `lockscreen` | 1 | `lockscreen-swipe-diag-20261129.md` |
 | `ltbox` | 1 | `ltbox-evaluation-20261118.md` |
 | `m11` | 1 | `m11-pstore-state-probe-20261201.md` |
+| `m4c` | 1 | `m4c-loic-reply-draft-20261201.md` |
 | `m5` | 1 | `m5-dm-default-key-20261013.md` |
 | `mailbox` | 1 | `mailbox-cleanup-20261102.md` |
 | `mainline` | 1 | `mainline-upstream-audit-20261122.md` |
@@ -210,6 +211,7 @@
 | `moonlight` | 1 | `moonlight-client-deploy-20261127.md` |
 | `motor` | 1 | `motor-haptics-vk127-20261017.md` |
 | `mu` | 1 | `mu-memmap-20261115.md` |
+| `n2` | 1 | `n2-panel-replay-20261201.md` |
 | `native` | 1 | `native-apk-install-feasibility-20261128.md` |
 | `net` | 1 | `net-https-mtu-rootcause-20261018.md` |
 | `novatek` | 1 | `novatek-touch-upstream-prep-20261201.md` |
@@ -223,6 +225,7 @@
 | `patch` | 1 | `patch-delivery-audit-20261107.md` |
 | `patches` | 1 | `patches-uefi-grading-20261106.md` |
 | `pcie` | 1 | `pcie-l2-static-20261020.md` |
+| `phosh2005` | 1 | `phosh2005-review-reply-20261201.md` |
 | `pmic` | 1 | `pmic-pon-reset-reason-20261127.md` |
 | `pms` | 1 | `pms-0.59-build-20261130.md` |
 | `power` | 1 | `power-on-demand-20261125.md` |
@@ -476,6 +479,40 @@
 - `q28-dossier-B-mail-external.md` — Q28 类现象 — 邮件与外部资料档（B 卷）
 - `q28-dossier-C-device-evidence.md` — Q28 dossier-C —— 设备实测证据（watchdog 日志 / journal 全 boot / dmesg / sysfs）
 
+## `mail`（31）
+
+- `mail-bounce-audit-20261201.md` — 退信审计：aw88461 三版共 9 封退信，真因 = Cc 里的下游死地址（2026-12-01）
+- `mail-inbox-20261121.md` — 上游邮件收件核查（窗口 2026-11-15T00:00Z → 2026-11-21T02:00Z）
+- `mail-triage-20261121-night.md` — 邮件/上游 夜间分诊（2026-11-21T02:00Z → 13:10Z，只收信与核对、**零发信**）
+- `mail-inbox-20261118.md` — 上游邮件收件核查（截止 2026-11-17 13:40 UTC / 11-17 21:40 CST）
+- `mail-draft-check-20261117.md` — 投递前静态核对工具 `scripts/mail-draft-check.py` + 一处真缺陷修复（2026-11-17 早）
+- `mail-send-20261114-mdss-v5.md` — M8 mdss v5 + 回 sashiko/Konrad（2026-11-14，**已发送**）
+- `mail-triage-20261112.md` — 上游邮件增量分诊 — 2026-11-12（窗口 2026-11-11T08:08Z → now）
+- `mail-status-20261111.md` — 上游邮件投递状态查询（2026-11-11）
+- `mail-triage-20261111b.md` — 上游邮件增量分诊 — 2026-11-11（b 轮，窗口 → 2026-11-11T08:08Z）
+- `mail-triage-20261109.md` — 上游邮件增量分诊 — 2026-11-09
+- `mail-triage-20261108.md` — 上游邮件增量分诊 — 2026-11-08
+- `mail-triage-20261105.md` — 上游邮件增量分诊 — 2026-11-05
+- `mail-send-20261104-wl2868c-v6-dwc3.md` — 上游投递 — 2026-11-04（wl2868c v6 + dwc3 正确形态重发）
+- `mail-triage-20261104.md` — 上游邮件重分诊 — 2026-11-04（A3 · 只读增量复核）
+- `mail-cleanup-20261102.md` — 邮件本地资产清理（2026-11-02）
+- `mail-send-20261102-b5-m3dt.md` — 投递报告 — M6/B5 回复 Dmitry 四条 + M3-1 dwc3 v5 1/2 补投正确 DT 列表
+- `mail-send-20261102-mdss.md` — M8 mdss v3 投递报告（2026-11-02）
+- `mail-send-20261102-wl2868c.md` — wl2868c v5 投出 + Mark Brown 流程回复 — 2026-11-02
+- `mail-triage-20261102.md` — 上游邮件分诊 — 截至 2026-11-02 03:57Z（mail-io-update · 只读）
+- `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
+- `mail-triage-20261031b.md` — 上游邮件分诊 — 2026-10-30 03:17Z → 2026-10-31 04:50Z（mail-io · L1-B）
+- `mail-triage-20261030.md` — 上游邮件分诊 — 2026-10-29 → 2026-10-30 03:17Z
+- `mail-triage-20261029.md` — 上游邮件分诊 + 各系列「下一步唯一动作」台账 — 2026-10-29
+- `mail-triage-20261029b.md` — Lane B 分诊报告 — 上游邮件与 patchwork（2026-10-29b）
+- `mail-triage-20261028.md` — 邮箱分诊（M 系列新回复）+ UEFI issue #12 回帖 — 2026-10-28
+- `mail-triage-20261026.md` — 上游邮件分诊（2026-10-26）—— 差量轮
+- `mail-triage-20261023.md` — 上游邮件分诊（2026-10-23）
+- `mail-triage-20261021.md` — 上游邮件分诊 + 订阅动作准备（2026-10-21）
+- `mail-triage-20261019.md` — 上游邮件分诊 — Q24 / Q28（2026-10-19）
+- `mail-triage-20261017.md` — 邮箱通道验证 + 新邮件分诊（2026-10-17）
+- `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
+
 ## `comm`（30）
 
 - `comm-track-20261130-b.md` — D10 通信跟踪 · 2026-11-30（b 轮，常设 lane：**只读，零投递 / 零回帖 / 零 MR / 零订阅变更 / 零 commit**）
@@ -508,39 +545,6 @@
 - `comm-triage-20261124-e.md` — 通信 lane 复扫（2026-11-24 05:00Z → 08:30Z）— E 轮，只读
 - `comm-triage-20261123-b.md` — D10 通信跟踪（b 轮，下午）2026-11-23
 - `comm-triage-20261123.md` — D10 通信跟踪（邮件 + Mobian/phosh GitLab）2026-11-23
-
-## `mail`（30）
-
-- `mail-inbox-20261121.md` — 上游邮件收件核查（窗口 2026-11-15T00:00Z → 2026-11-21T02:00Z）
-- `mail-triage-20261121-night.md` — 邮件/上游 夜间分诊（2026-11-21T02:00Z → 13:10Z，只收信与核对、**零发信**）
-- `mail-inbox-20261118.md` — 上游邮件收件核查（截止 2026-11-17 13:40 UTC / 11-17 21:40 CST）
-- `mail-draft-check-20261117.md` — 投递前静态核对工具 `scripts/mail-draft-check.py` + 一处真缺陷修复（2026-11-17 早）
-- `mail-send-20261114-mdss-v5.md` — M8 mdss v5 + 回 sashiko/Konrad（2026-11-14，**已发送**）
-- `mail-triage-20261112.md` — 上游邮件增量分诊 — 2026-11-12（窗口 2026-11-11T08:08Z → now）
-- `mail-status-20261111.md` — 上游邮件投递状态查询（2026-11-11）
-- `mail-triage-20261111b.md` — 上游邮件增量分诊 — 2026-11-11（b 轮，窗口 → 2026-11-11T08:08Z）
-- `mail-triage-20261109.md` — 上游邮件增量分诊 — 2026-11-09
-- `mail-triage-20261108.md` — 上游邮件增量分诊 — 2026-11-08
-- `mail-triage-20261105.md` — 上游邮件增量分诊 — 2026-11-05
-- `mail-send-20261104-wl2868c-v6-dwc3.md` — 上游投递 — 2026-11-04（wl2868c v6 + dwc3 正确形态重发）
-- `mail-triage-20261104.md` — 上游邮件重分诊 — 2026-11-04（A3 · 只读增量复核）
-- `mail-cleanup-20261102.md` — 邮件本地资产清理（2026-11-02）
-- `mail-send-20261102-b5-m3dt.md` — 投递报告 — M6/B5 回复 Dmitry 四条 + M3-1 dwc3 v5 1/2 补投正确 DT 列表
-- `mail-send-20261102-mdss.md` — M8 mdss v3 投递报告（2026-11-02）
-- `mail-send-20261102-wl2868c.md` — wl2868c v5 投出 + Mark Brown 流程回复 — 2026-11-02
-- `mail-triage-20261102.md` — 上游邮件分诊 — 截至 2026-11-02 03:57Z（mail-io-update · 只读）
-- `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
-- `mail-triage-20261031b.md` — 上游邮件分诊 — 2026-10-30 03:17Z → 2026-10-31 04:50Z（mail-io · L1-B）
-- `mail-triage-20261030.md` — 上游邮件分诊 — 2026-10-29 → 2026-10-30 03:17Z
-- `mail-triage-20261029.md` — 上游邮件分诊 + 各系列「下一步唯一动作」台账 — 2026-10-29
-- `mail-triage-20261029b.md` — Lane B 分诊报告 — 上游邮件与 patchwork（2026-10-29b）
-- `mail-triage-20261028.md` — 邮箱分诊（M 系列新回复）+ UEFI issue #12 回帖 — 2026-10-28
-- `mail-triage-20261026.md` — 上游邮件分诊（2026-10-26）—— 差量轮
-- `mail-triage-20261023.md` — 上游邮件分诊（2026-10-23）
-- `mail-triage-20261021.md` — 上游邮件分诊 + 订阅动作准备（2026-10-21）
-- `mail-triage-20261019.md` — 上游邮件分诊 — Q24 / Q28（2026-10-19）
-- `mail-triage-20261017.md` — 邮箱通道验证 + 新邮件分诊（2026-10-17）
-- `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
 ## `q24`（25）
 
@@ -1290,6 +1294,11 @@
 - `coolapk-publish-20261129.md` — 酷安发布记录（2026-11-29 第二轮）
 - `coolapk-publish-20261123.md` — 酷安发布记录（2026-11-23）
 
+## `d10`（2）
+
+- `d10-monitor-20261201-b.md` — D10 通信只读巡检 b 轮 · 2026-12-01（读数窗口 `2026-12-01T00:2xZ → 00:55Z`，即上轮增量表之后）
+- `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
+
 ## `d16`（2）
 
 - `d16-sensorproxy-sync-20261127.md` — D16 收尾：把「传感器出数后再起 iio-sensor-proxy」固化成单元（2026-11-27 晚，父代理上机）
@@ -1571,10 +1580,6 @@
 
 - `d1-host-side-20261123.md` — D1 主机侧：hexagonrpcd 不进构建器 + 时间基线自愈（2026-11-23）
 
-## `d10`（1）
-
-- `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
-
 ## `d13`（1）
 
 - `d13-gesture-leniency-20261128.md` — D13 — 侧滑返回意图放宽（lisgd `-r 45` + 对角/竖直手势 + 弧线注入验收）
@@ -1731,6 +1736,10 @@
 
 - `m11-pstore-state-probe-20261201.md` — M11 pstore `state=handled-elsewhere` 定因（probe，2026-11-30T14:1xZ 现查）
 
+## `m4c`（1）
+
+- `m4c-loic-reply-draft-20261201.md` — M4-c camss v2 · 回 Loic Poulain 回帖草稿（2026-12-01 lane，纯本地，零投递）
+
 ## `m5`（1）
 
 - `m5-dm-default-key-20261013.md` — M5 立项 — dm-default-key / fscrypt wrappedkey 的 out-of-tree 承载方案（2026-10-13）
@@ -1766,6 +1775,10 @@
 ## `mu`（1）
 
 - `mu-memmap-20261115.md` — 2026-11-15 Mu UEFI 重打：把 0xD65C0000–0xFC800000 纳入 EFI 可见内存图 + AllocatePages/内存图插桩
+
+## `n2`（1）
+
+- `n2-panel-replay-20261201.md` — N2 重放：nt36536 panel 4 枚 → v7.4-rc5（2026-12-01）
 
 ## `native`（1）
 
@@ -1818,6 +1831,10 @@
 ## `pcie`（1）
 
 - `pcie-l2-static-20261020.md` — T9 阻塞项静态分析：qcom-pcie L2 进入超时（主机侧只读，未上机）
+
+## `phosh2005`（1）
+
+- `phosh2005-review-reply-20261201.md` — phosh!2005 四条评审应答（2026-12-01）
 
 ## `pmic`（1）
 
