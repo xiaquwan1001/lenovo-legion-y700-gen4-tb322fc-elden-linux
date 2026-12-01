@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：971
+- 报告总数：975
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -46,6 +46,7 @@
 | `disk` | 6 | `disk-audit-20261126.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
+| `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
 | `osk` | 5 | `osk-flows-20261201.md` |
@@ -54,7 +55,6 @@
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
-| `driver` | 4 | `driver-dt-upstream-conformance-20261201.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
 | `gesture` | 4 | `gesture-apk-flows-20261201.md` |
 | `host` | 4 | `host-stability-20261023.md` |
@@ -89,6 +89,7 @@
 | `session` | 3 | `session-plan-20261121-night.md` |
 | `stale` | 3 | `stale-alpine-audit-docs-20261119.md` |
 | `t57` | 3 | `t57-mounts-next-experiment-20261130.md` |
+| `t82` | 3 | `t82-dt-conformance-batch2-20261201.md` |
 | `t9` | 3 | `t9-sampler-restored-20261121.md` |
 | `tablet` | 3 | `tablet-night-runner-dryrun-20261031.md` |
 | `todo` | 3 | `todo-next-20261118.md` |
@@ -128,7 +129,8 @@
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
 | `t58` | 2 | `t58-miss2-20261130.md` |
 | `t81` | 2 | `t81-deploy-put-20261130.md` |
-| `t82` | 2 | `t82-dt-conformance-ledger-20261201.md` |
+| `t83` | 2 | `t83-a-class-firmware-swap-20261201.md` |
+| `t84` | 2 | `t84-rotate-button-ui-20261201.md` |
 | `v4l2` | 2 | `v4l2-compliance-overlap-20261128.md` |
 | `v4l2loopback` | 2 | `v4l2loopback-73-upgrade-20261112.md` |
 | `vk127` | 2 | `vk127-sampling-20261017.md` |
@@ -253,8 +255,6 @@
 | `t66` | 1 | `t66-desktop-059-device-20261129.md` |
 | `t79` | 1 | `t79-reply-archive-20261201.md` |
 | `t8` | 1 | `t8-elden-wake-check-20261127.md` |
-| `t83` | 1 | `t83-a-class-firmware-swap-20261201.md` |
-| `t84` | 1 | `t84-rotation-suggest-mvp-20261201.md` |
 | `t85` | 1 | `t85-xdg-nav-rfc-20261201.md` |
 | `task` | 1 | `task-inventory-20261107.md` |
 | `tf` | 1 | `tf-g16-retest-20261026.md` |
@@ -967,6 +967,14 @@
 - `build-kernel-dsi-guard-20261124.md` — D5⑤：build-kernel.sh DSI 守卫 pristine 上游树假阳性 — 修复回执（2026-11-24）
 - `build-stage-no-danger-units-20261120.md` — lane C：构建器 stage 不装危险件（P0-2，2026-11-20）
 
+## `driver`（5）
+
+- `driver-dt-upstream-conformance-20261201.md` — 驱动 + 设备树对上游规范的差集审计（elden / TB322FC / SM8750）
+- `driver-w1-sparse-audit-20261201.md` — 驱动级静态质量审计（W=1 / sparse / smatch）— 2026-12-01
+- `driver-gap-device-audit-20261127.md` — 设备侧驱动缺口审计 — 2026-11-27（只读）
+- `driver-upstream-audit-20261127.md` — 驱动上游化审计 — SM8750 / vk189（2026-11-27）
+- `driver-ab-charging-20261108.md` — 「ESP 启动不充电」A/B 取证：**与启动路径无关，也不是驱动没加载**（2026-11-08）
+
 ## `git`（5）
 
 - `git-slim-exec-20261113.md` — git 树整理执行账 — 2026-11-13（第二轮）
@@ -1027,13 +1035,6 @@
 - `c5-u7-container-camera-20261028.md` — C5/U7 容器相机：从「需装 APK」推进到「HAL 静态元数据为空」——真卡点换人（2026-10-28）
 - `c5-u7-gralloc-device-20261028.md` — C5/U7 容器相机 gralloc 崩溃：设备侧判别 E1/E2 与最小修法（2026-10-28）
 - `c5-u7-gralloc-layout-20261028.md` — C5/U7 容器相机「帧交给图形层」崩溃：gralloc 布局定位（2026-10-28）
-
-## `driver`（4）
-
-- `driver-dt-upstream-conformance-20261201.md` — 驱动 + 设备树对上游规范的差集审计（elden / TB322FC / SM8750）
-- `driver-gap-device-audit-20261127.md` — 设备侧驱动缺口审计 — 2026-11-27（只读）
-- `driver-upstream-audit-20261127.md` — 驱动上游化审计 — SM8750 / vk189（2026-11-27）
-- `driver-ab-charging-20261108.md` — 「ESP 启动不充电」A/B 取证：**与启动路径无关，也不是驱动没加载**（2026-11-08）
 
 ## `g7`（4）
 
@@ -1250,6 +1251,12 @@
 - `t57-r0-selinux-refuted-20261130.md` — T57 R0 实测：AppSealing 判定线程**完全不看 SELinux**，唯一脏输入就是 mounts 文本（2026-11-30，设备只读 tracing）
 - `t57-r1-mounts-20261130.md` — T57 R1 实测：mounts 文本被洗干净后 AppSealing 照杀 ⇒ **mounts 被排除**（2026-11-30，设备写操作，已回滚）
 
+## `t82`（3）
+
+- `t82-dt-conformance-batch2-20261201.md` — T82 第三件（batch2）：fix-binding 条目逐条坐实 + 新缺口草案
+- `t82-dt-conformance-ledger-20261201.md` — T82 第二件：45 条 dtbs_check 诊断 → 可执行台账 + 安全子集 patch 草案
+- `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
+
 ## `t9`（3）
 
 - `t9-sampler-restored-20261121.md` — T9 资源采样器在重建根后消失 —— 本轮恢复 + 固化 + 首条真数据
@@ -1448,10 +1455,15 @@
 - `t81-deploy-put-20261130.md` — T81 进度：部署路径裸 `scp` → `device-ctl put`（§16 键盘设置 + §13 ab-mark-successful）
 - `t81-review-20261130.md` — T81 独立复核（commit `c009918cb` + `5c338bf37`）— 2026-11-30
 
-## `t82`（2）
+## `t83`（2）
 
-- `t82-dt-conformance-ledger-20261201.md` — T82 第二件：45 条 dtbs_check 诊断 → 可执行台账 + 安全子集 patch 草案
-- `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
+- `t83-a-class-firmware-swap-20261201.md` — T83 · A 类「零成本减负 3 件」离线备件 + 可回滚脚本（2026-12-01，未上机）
+- `t83-fwgen-haptic-bdf-20261201.md` — T83 · A/G 类「真自造」两件：haptic 波形 + ath12k BDF 容器（2026-12-01，host 侧）
+
+## `t84`（2）
+
+- `t84-rotate-button-ui-20261201.md` — T84 第二步：旋转建议按钮 UI（layer-shell 小圆钮）+ 位置几何机判
+- `t84-rotation-suggest-mvp-20261201.md` — T84 第一步：phosh 旋转意图状态机（suggested-transform）+ 机判脚本
 
 ## `v4l2`（2）
 
@@ -1953,14 +1965,6 @@
 ## `t8`（1）
 
 - `t8-elden-wake-check-20261127.md` — T8：`elden-wake` 纳入 `deploy-desktop-shell.sh --check`（2026-11-27）
-
-## `t83`（1）
-
-- `t83-a-class-firmware-swap-20261201.md` — T83 · A 类「零成本减负 3 件」离线备件 + 可回滚脚本（2026-12-01，未上机）
-
-## `t84`（1）
-
-- `t84-rotation-suggest-mvp-20261201.md` — T84 第一步：phosh 旋转意图状态机（suggested-transform）+ 机判脚本
 
 ## `t85`（1）
 

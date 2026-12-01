@@ -1,0 +1,17 @@
+# T83 自造件清单（2026-12-01）—— 见 reports/t83-fwgen-haptic-bdf-20261201.md
+# 生成器: tools/fwgen/aw86927-waveform.py · tools/fwgen/board2-trim.sh
+# 注意: .gitignore 的 reports/artifacts/** 只放行 md/txt/tsv/json/sha256 ⇒ *.bin 不入库，本文件是唯一可入库的记录
+
+# 厂家原件（只读，不入库）
+6413c0c0eed1edf406c7b5988ed60216a49745ef5d0248a9205027af6212cff3  /opt/elden/mobian-rootfs/lib/firmware/awinic/y700-gen4-haptic.bin
+1abee7132dbccb523cca44a8de4e8968aa7bf5a5fcc032c338f687f94ea5bf4e  /opt/elden/mobian-rootfs/lib/firmware/ath12k/PEACH/hw2.0/board-2.bin
+
+# 本轮产物
+2d72e8fbdc9596c83fad2f64711a05a61726bce22629f4429b575af4a7197659  reports/artifacts/t83-fwgen/board-2-le-eiger.bin
+456fce83f4453a84b35302d0aa469e2305e32dfb691b0f4dd8145e35024178f7  reports/artifacts/t83-fwgen/board-2-no-variant.bin
+e9fabace716e62ca9f62caa3ebc7b54ffeb395a97c38ac3007230c70336e6da6  reports/artifacts/t83-fwgen/board-2-peach-110e.bin
+c498684099052ed1b6b2f2e28d1d2b3fd24db6885b910695e64e0de9cea0b038  reports/artifacts/t83-fwgen/board-2-peach-110e-novariant.bin
+9e6bf9cabebe6956216b2c9e99ab85fb77fb0bec8aa8b1634b968304e046801a  reports/artifacts/t83-fwgen/haptic-gen-sine3.bin
+7f81d4b16e5b5a0c473b8c6abbd6fef6fb463f614b5b311796f81211a3f74440  reports/artifacts/t83-fwgen/haptic-gen-sine4.bin
+6c2d553558750b3f6ee5a56c57fdb869935efea00039617a834071b96ef50f73  reports/artifacts/t83-fwgen/haptic-gen-sine.bin
+2d87bf02318bcce27d1763c1dee3cdc95b4ab9ba843c5a87530fa836ab78006a  reports/artifacts/t83-fwgen/haptic-gen-sine-formula.bin
