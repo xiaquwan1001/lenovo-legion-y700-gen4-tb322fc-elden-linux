@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：998
+- 报告总数：999
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -144,6 +144,7 @@
 | `a` | 1 | `a-slot-h5-three-way-20261121.md` |
 | `a830` | 1 | `a830-upstream-diff-20261129.md` |
 | `adsp` | 1 | `adsp-pd-leak-static-analysis-20261129.md` |
+| `alsa` | 1 | `alsa-devel-subscribe-20261203.md` |
 | `arch` | 1 | `arch-audit-20261127.md` |
 | `assets` | 1 | `assets-inventory-20261023.md` |
 | `atspi` | 1 | `atspi-probe-20261130.md` |
@@ -1544,6 +1545,10 @@
 ## `adsp`（1）
 
 - `adsp-pd-leak-static-analysis-20261129.md` — ADSP PD 泄漏：AP 侧 attach/release 是对称的，那槽位是怎么被占满的？（2026-11-29 静态分析）
+
+## `alsa`（1）
+
+- `alsa-devel-subscribe-20261203.md` — 补办 alsa-devel 邮件列表订阅（2026-12-01 夜，实际执行）
 
 ## `arch`（1）
 
