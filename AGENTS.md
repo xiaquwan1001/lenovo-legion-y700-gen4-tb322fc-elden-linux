@@ -31,7 +31,16 @@
 - **能力缺口默认上游化（2026-11-25 用户定）**：上游缺能力/驱动/控制链/接口时（范例 = 数据线 SDP 只 100 mA，mainline 无 charger 控制链），默认动作 = 查上游是否已有人在做 + 按 `TASKS/README.md` §7 口径**尝试提 PR/MR/issue**（内核邮件系列 / GitLab MR / GitHub PR），并把「缺口」写成台账待办行；本机规避只作「上游未合入前的临时手段」与之并列记录，不得用规避替代立项。投递仍按 §7 逐次批准，立项/备料/门禁/文本起草不等放行。
 - **上游发信（2026-10-31 用户授权，已实测一次）**：**允许 agent 代写回信/cover**（含回应维护者「not with LLM」那类线程），**前提三件**：
   ① 开头如实披露 AI 辅助（作者本人校对；内容/测量/决定归作者）；② 每条论断附可复现证据（引用 + 命令/数据）；③ 逐条回应 reviewer 意见，不遗漏、不说套话。
-  **★外发策略（2026-11-27 用户改）：默认一律允许，发完立刻报备**（不再逐条等放行；报备 = 同轮把 MID/链接、原始日志、lore/patchwork 复核结果写进对应 `SENT.md` 与报告）。仍需保留上面的三件前提（AI 披露 / 可复现证据 / 逐条回应）。历史口径「按系列逐次批准」已被本条取代，保留作沿革；范例 = `out/mail-20261031/{re-krzysztof-wl2868c.txt,claims.tsv,self-review.md}`（Sent[207]）。
+  **★外发策略（2026-12-03 用户再改，覆盖 11-27 的「默认一律允许」）：内核补丁与上游信件在发送前必须显式通知用户做二次核对** ——
+  运行 `scripts/send-approval.sh --request --series <目录>` 生成待发摘要（含逐枚 Subject、收件人、preflight receipt、内容指纹），
+  把摘要呈给用户；得到批准后 `--approve --by <user>` 才允许发（`SEND-TEMPLATE.sh` 会硬校验 approved 行 + 指纹一致）。
+  批准记录落 `versions/send-approvals.tsv`，规则性反馈落 `versions/send-calibration.tsv`（校准台账）。
+  **issue 评论 / 回信**（非新补丁）不在本闸内，仍按原「默认允许、发完报备」。
+  **★风格硬线（同日，用户转述 Konrad Dybcio 原话，适用于所有内核补丁与回信）**：写给人看、只写直接相关的内容、
+  **通用代码里不得出现产品/平台特例**（如 Redmi / RPi 之类）、不加任何「实际没用」的东西 ——
+  技能 = `.pi/skills/upstream-kernel-style/SKILL.md`，机器检查 = `scripts/msg-style-check.py`。
+
+**（沿革）★外发策略（2026-11-27 用户改）：默认一律允许，发完立刻报备**（不再逐条等放行；报备 = 同轮把 MID/链接、原始日志、lore/patchwork 复核结果写进对应 `SENT.md` 与报告）。仍需保留上面的三件前提（AI 披露 / 可复现证据 / 逐条回应）。历史口径「按系列逐次批准」已被本条取代，保留作沿革；范例 = `out/mail-20261031/{re-krzysztof-wl2868c.txt,claims.tsv,self-review.md}`（Sent[207]）。
 
 ---
 

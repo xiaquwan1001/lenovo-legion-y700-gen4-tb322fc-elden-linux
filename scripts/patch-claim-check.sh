@@ -15,6 +15,28 @@
 # 能力边界：本脚本判不了语义（行号对不对得上论断、属性该不该声明），
 #   只判"证据能否在 pristine 树里找到"：文件/行存在性 + 字符串零命中检查。
 #
+# in-tree 消费者检查（2026-12-03 恢复条件③）：
+#   0001 vdda-supply 的事实全真但被 Konrad 判 "slop… brings no practical benefit"：
+#   上游没有任何板级 DT 真正用这个属性。--consumer-property 在 pristine 树的
+#   arch/*/boot/dts/**/*.dts* 里 grep 该属性；计数 = 0 ⇒ FAIL（除非
+#   --allow-no-consumer="<理由>"，降为 [warn] 并写进输出）。
+#   --consumers <binding-or-prop> 是 --consumer-property 的别名（传属性名或
+#   binding 路径均可，均按属性名字符串在 DTS 里找；不做语义解析）。
+#   作用域（2026-12-03 裁决 A）：`--consumer-compatible <compat>`（可多次，命中任一即算，
+#   子串匹配）把计数限制在 compatible 含该串的 DTS 节点内；判定只看 scoped 数。
+#   全局命中照打但标 [info]（前 5 个命中含其 compatible），不进判定——通用属性
+#   （如 vdda-supply）在别的子系统节点上有大量假阳性命中，别误当消费者。
+#   未给 --consumer-compatible 时退回全局计数判 FAIL（对通用属性会被假阳性掩盖，
+#   binding 类补丁应带作用域）。消费者检测口径：属性在 compatible 节点块内，
+#   或属性所在节点是 `&label { }` / `name { }` override、其 label/节点名在树上解析到
+#   带 matching compatible 的节点（dtsi 定义 + 板级 `&label { prop }` 也算消费者）。
+#   边界：这是纯文本/块级扫描，不做 phandle 语义；跨文件 label 解析只认
+#   "label: name@... { compatible = ... }" 的定义形态。
+#   --auto-consumers 配合 --patch：对 commit message 里的 *-supply 与补丁在
+#   Documentation/devicetree/bindings/** 中新增的属性名自动跑一次。
+#   边界：这是纯字符串扫描——属性以 regex/枚举形态出现在 DTS、或消费者在
+#   arch 之外（如 examples/）都判不到；全自动只覆盖这两个来源，其余仍需显式传参。
+#
 # 用法:
 #   patch-claim-check.sh --patch <file.patch> [--tree <pristine-dir>]
 #                        [--grep <token>]... [--local-tree <dir>] [--self-test]
@@ -29,9 +51,11 @@ PATCH=""
 TREE=""
 LOCAL_TREE=""
 SELF_TEST=0
-declare -a GREPS=()
+ALLOW_NO_CONSUMER=""
+AUTO_CONSUMERS=0
+declare -a GREPS=() CONSUMER_PROPS=() CONSUMER_COMPS=()
 
-usage() { sed -n '2,15p' "$0"; exit 2; }
+usage() { sed -n '2,25p' "$0"; exit 2; }
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -39,6 +63,11 @@ while [ $# -gt 0 ]; do
     --tree) TREE="${2:?}"; shift 2;;
     --local-tree) LOCAL_TREE="${2:?}"; shift 2;;
     --grep) GREPS+=("${2:?}"); shift 2;;
+    --consumer-property) CONSUMER_PROPS+=("${2:?}"); shift 2;;
+    --consumer-compatible) CONSUMER_COMPS+=("${2:?}"); shift 2;;
+    --consumers) CONSUMER_PROPS+=("${2:?}"); shift 2;;
+    --allow-no-consumer) ALLOW_NO_CONSUMER="${2:?}"; shift 2;;
+    --auto-consumers) AUTO_CONSUMERS=1; shift;;
     --self-test) SELF_TEST=1; shift;;
     -h|--help) usage;;
     *) echo "unknown arg: $1" >&2; exit 2;;
@@ -87,7 +116,7 @@ grep_token() { # $1=tree $2=token → 输出命中, rc=0 有命中
 }
 
 check_ref() { # $1=tree $2=local-tree $3=path:line[-end]
-  local ref="$3" path line end p
+  local ref="$3" path line end p nl
   path="${ref%%:*}"
   line="${ref##*:}"; line="${line%%-*}"
   end="$line"; case "${ref##*:}" in *-*) end="${ref##*-}";; esac
@@ -98,11 +127,12 @@ check_ref() { # $1=tree $2=local-tree $3=path:line[-end]
   fi
   if [ -f "$p" ]; then
     say "       (resolved: ${p#"$1"/})"
-    if [ "$line" -ge 1 ] && [ "$line" -le "$(wc -l < "$1/$path")" ]; then
+    nl=$(wc -l < "$p")
+    if [ "$line" -ge 1 ] && [ "$line" -le "$nl" ]; then
       pass "ref $ref exists in pristine:"
-      sed -n "${line},${end}p" "$1/$path" | sed 's/^/       | /'
+      sed -n "${line},${end}p" "$p" | sed 's/^/       | /'
     else
-      fail_line "ref $ref: line $line out of range (file has $(wc -l < "$1/$path") lines)"
+      fail_line "ref $ref: line $line out of range (file has $nl lines)"
     fi
   else
     fail_line "ref $ref: file missing in pristine tree"
@@ -115,6 +145,166 @@ check_ref() { # $1=tree $2=local-tree $3=path:line[-end]
       fi
     fi
   fi
+}
+
+dts_grep() { # $1=tree $2=prop → 输出 arch/*/boot/dts/**/*.dts* 中的命中（file:line）
+  find "$1"/arch/*/boot/dts -name '*.dts' -o -name '*.dtsi' -o -name '*.dts.S' 2>/dev/null \
+    | xargs -r grep -H -n -F -e "$2" 2>/dev/null | sed "s#^$1/##"
+}
+
+# pass A: 收集 "label: name@x { compatible = ...; }" 与裸节点名 → compatible 映射
+# pass B: 逐行扫描，属性命中时判定其所在节点（块内 compatible 或 label/节点名解析）是否 matching
+# $1=tree $2=prop $3=comps(空格分隔,可空) → 输出 scoped 命中 file:line:text
+dts_node_awk() { # 共用的节点栈扫描 awk 主体；$1=flush模式(map|scan)
+  cat <<'AWKEOF'
+      /^[[:space:]]*compatible[[:space:]]*=/ && n > 0 {
+        s = $0; sub(/^[[:space:]]*compatible[[:space:]]*=[[:space:]]*/, "", s)
+        gsub(/["\t;]/, "", s); gsub(/^[[:space:]]+|[[:space:]]+$/, "", s)
+        comp[n] = comp[n] " " s; havecomp[n] = 1
+      }
+      /^[[:space:]]*([A-Za-z0-9_$-]+:[[:space:]]*)?[&/@A-Za-z0-9_$,@.-]+[[:space:]]*\{/ {
+        hdr = $0; gsub(/^[[:space:]]+/, "", hdr); gsub(/[[:space:]]*\{.*$/, "", hdr)
+        n++; hdrs[n] = hdr; comp[n] = ""; havecomp[n] = 0
+      }
+AWKEOF
+}
+
+dts_grep_scoped() {
+  local tree="$1" prop="$2" comps="$3" f map
+  map=$(mktemp) || return 2
+  # pass A: 收集 label/节点名 → compatible 映射（含跨文件解析：dtsi 定义 + 板级 &label override）
+  find "$tree"/arch/*/boot/dts -name '*.dts' -o -name '*.dtsi' 2>/dev/null | while read -r f; do
+    {
+      dts_node_awk
+      cat <<'AWKEOF'
+      {
+        tmp = $0; gsub(/[^{}]/, "", tmp)
+        m = length(tmp)
+        for (i = 1; i <= m; i++) {
+          if (substr(tmp, i, 1) == "}") {
+            if (n > 0 && havecomp[n]) {
+              h = hdrs[n]; lbl = h; nm = h
+              if (h ~ /^&/) { lbl = substr(h, 2); nm = "" }
+              else if (match(h, /^([A-Za-z0-9_$-]+):[[:space:]]*/)) {
+                lbl = substr(h, 1, RLENGTH - 1); nm = substr(h, RLENGTH + 1)
+              }
+              sub(/:$/, "", lbl)
+              gsub(/[[:space:]]/, "", lbl); if (lbl != "") print "L" lbl "\t" comp[n] >> MAPF
+              gsub(/[[:space:]]/, "", nm); if (nm != "") print "N" nm "\t" comp[n] >> MAPF
+            }
+            n--
+          }
+        }
+      }
+AWKEOF
+    } | awk -v MAPF="$map" -f /dev/stdin "$f" 2>/dev/null || true
+  done
+  # pass B: 逐行扫描，属性命中时判定所在节点是否 matching compatible
+  find "$tree"/arch/*/boot/dts -name '*.dts' -o -name '*.dtsi' 2>/dev/null | while read -r f; do
+    {
+      cat <<'AWKEOF'
+      NR == FNR {
+        key = substr($1, 1, 1); lab = substr($1, 2)
+        $1 = ""; sub(/^[[:space:]]/, "", $0)
+        if (key == "L") lblcomp[lab] = lblcomp[lab] " " $0
+        else nodcomp[lab] = nodcomp[lab] " " $0
+        next
+      }
+      function scoped() {
+        if (comps == "") return 1
+        if (havecomp[n] && comp[n] != "") {
+          k = split(comps, cs, " "); for (ki = 1; ki <= k; ki++)
+            if (index(comp[n], cs[ki])) return 1
+        }
+        h = (n > 0 ? hdrs[n] : "")
+        if (h ~ /^&/) {
+          lab = substr(h, 2); gsub(/[[:space:]]/, "", lab)
+          if (lab in lblcomp) { k = split(comps, cs, " "); for (ki = 1; ki <= k; ki++)
+            if (index(lblcomp[lab], cs[ki])) return 1 }
+        } else {
+          nm = h; lab = h
+          if (match(h, /^([A-Za-z0-9_$-]+):[[:space:]]*/)) {
+            lab = substr(h, 1, RLENGTH - 1); nm = substr(h, RLENGTH + 1)
+          }
+          sub(/:$/, "", lab)
+          gsub(/[[:space:]]/, "", nm)
+          if (nm in nodcomp) { k = split(comps, cs, " "); for (ki = 1; ki <= k; ki++)
+            if (index(nodcomp[nm], cs[ki])) return 1 }
+          if (lab in lblcomp) { k = split(comps, cs, " "); for (ki = 1; ki <= k; ki++)
+            if (index(lblcomp[lab], cs[ki])) return 1 }
+        }
+        return 0
+      }
+AWKEOF
+      dts_node_awk
+      cat <<'AWKEOF'
+      {
+        tmp = $0; gsub(/[^{}]/, "", tmp)
+        m = length(tmp)
+        for (i = 1; i <= m; i++) if (substr(tmp, i, 1) == "}") n--
+      }
+      index($0, prop) && scoped() { print file ":" FNR ":" $0 }
+AWKEOF
+    } | awk -v MAPF="$map" -v prop="$prop" -v comps="$comps" -v file="${f#"$tree"/}" -f /dev/stdin "$map" "$f" 2>/dev/null
+  done
+  rm -f "$map" 2>/dev/null
+}
+
+node_comp_of() { # $1=tree $2=file $3=line → 打印该命中行所在节点的 compatible（[info] 用）
+  sed -n "1,$3p" "$1/$2" | awk '
+    /^[[:space:]]*compatible[[:space:]]*=/ {
+      s = $0; sub(/^[[:space:]]*compatible[[:space:]]*=[[:space:]]*/, "", s)
+      gsub(/["\t;]/, "", s); gsub(/^[[:space:]]+|[[:space:]]+$/, "", s); last = s
+    }
+    END { if (last != "") print last }
+  '
+}
+
+check_consumer() { # $1=tree $2=prop $3=tag
+  local hits n scoped s n_s f ln rest cc cs
+  hits=$(dts_grep "$1" "$2")
+  n=$(say "$hits" | grep -c .)
+  if [ "${#CONSUMER_COMPS[@]}" -gt 0 ]; then
+    cs="${CONSUMER_COMPS[*]}"
+    scoped=$(dts_grep_scoped "$1" "$2" "$cs")
+    n_s=$(say "$scoped" | grep -c .)
+    say "       (info: global '$2' hits in ANY DTS node: $n — informational only, not the verdict)"
+    if [ "$n" -gt 0 ]; then
+      say "$hits" | head -5 | while IFS= read -r hl; do
+        f="${hl%%:*}"; rest="${hl#*:}"; ln="${rest%%:*}"
+        say "       info $(node_comp_of "$1" "$f" "$ln" | head -1) <- $hl"
+      done
+    fi
+    if [ "$n_s" -gt 0 ]; then
+      pass "$3 consumer-property '$2' scoped to [$cs]: $n_s in-tree consumer hit(s), first 5:"
+      say "$scoped" | head -5 | sed 's/^/       /'
+    elif [ -n "$ALLOW_NO_CONSUMER" ]; then
+      say "[warn] $3 consumer-property '$2': 0 in-tree consumers on [$cs] nodes (--allow-no-consumer: $ALLOW_NO_CONSUMER)"
+    else
+      fail_line "$3 consumer-property '$2': 0 in-tree consumers on [$cs] nodes (no matching board DT actually uses it)"
+    fi
+  elif [ "$n" -gt 0 ]; then
+    pass "$3 consumer-property '$2': $n in-tree DTS consumer hit(s), first 5:"
+    say "$hits" | head -5 | sed 's/^/       /'
+    say "       (note: unscoped count on a generic prop can be masked by false positives; binding patches should pass --consumer-compatible)"
+  elif [ -n "$ALLOW_NO_CONSUMER" ]; then
+    say "[warn] $3 consumer-property '$2': 0 in-tree DTS consumers (--allow-no-consumer: $ALLOW_NO_CONSUMER)"
+  else
+    fail_line "$3 consumer-property '$2': 0 in-tree DTS consumers in $1/arch/*/boot/dts (no board DT actually uses it)"
+  fi
+}
+
+# 从补丁 diff 中提取 Documentation/devicetree/bindings/** 新增的属性名（'+' 行的 '<name>:' 形态）
+extract_binding_props() { # $1=patch
+  awk '
+    /^diff --git a\// { inb = ($0 ~ /Documentation\/devicetree\/bindings\//) }
+    inb && /^\+[[:space:]]*[a-zA-Z0-9,#@._-]+:[[:space:]]*$/ {
+      s = $0; sub(/^\+[[:space:]]*/, "", s); sub(/:[[:space:]]*$/, "", s); print s
+    }' "$1" \
+    | grep -v -x -e 'properties' -e 'patternProperties' -e 'required' -e 'description' \
+        -e 'type' -e 'enum' -e 'items' -e 'oneOf' -e 'anyOf' -e 'allOf' -e 'not' \
+        -e 'default' -e 'const' -e 'additionalProperties' -e 'dependencies' \
+        -e 'minItems' -e 'maxItems' -e '\$ref' | sort -u
 }
 
 check_grep() { # $1=tree $2=local-tree $3=token $4=tag(auto/explicit)
@@ -148,13 +338,28 @@ run_checks() { # $1=patch $2=tree $3=local-tree ; sets global fail
   for g in "${GREPS[@]}"; do
     check_grep "$2" "$3" "$g" "[explicit]"
   done
+  local cp
+  for cp in "${CONSUMER_PROPS[@]}"; do
+    check_consumer "$2" "$cp" "[explicit]"
+  done
+  if [ "$AUTO_CONSUMERS" -eq 1 ]; then
+    local sup
+    while IFS= read -r sup; do
+      [ -n "$sup" ] && check_consumer "$2" "$sup" "[auto-supply]"
+    done < <(commit_msg "$1" | grep -oP '\b[a-zA-Z0-9,_-]+-supply\b' | sort -u)
+    local bp
+    while IFS= read -r bp; do
+      [ -n "$bp" ] && check_consumer "$2" "$bp" "[auto-binding-prop]"
+    done < <(extract_binding_props "$1")
+  fi
   if [ "$fail" -eq 0 ]; then say "== RESULT: PASS (rc 0)"; else say "== RESULT: FAIL (rc 1)"; fi
 }
 
 self_test() {
   local d rc
   d=$(mktemp -d) || exit 2
-  trap "rm -rf '$d'" EXIT
+  CLEANUP_DIR=$d
+  trap 'rm -rf "$CLEANUP_DIR"' EXIT
   mkdir -p "$d/pristine/drivers/foo" "$d/local/drivers/foo"
   printf 'line one\nupstream_symbol_here\nline three\n' > "$d/pristine/drivers/foo/real.c"
   printf 'x\n' > "$d/pristine/README"
@@ -176,18 +381,59 @@ See drivers/foo/ghost.c:10 for the claim.
 diff --git a/x b/x
 EOF
   say "---- self-test case 1: pristine real file+line => rc 0"
-  fail=0; GREPS=(); run_checks "$d/good.patch" "$d/pristine" ""; rc=$fail; say "rc=$rc (expect 0)"
+  fail=0; GREPS=(); CONSUMER_PROPS=(); run_checks "$d/good.patch" "$d/pristine" ""; rc=$fail; say "rc=$rc (expect 0)"
   [ "$rc" -ne 0 ] && { say "SELF-TEST FAILED"; return 1; }
   say "---- self-test case 2: nonexistent file ref => rc 1"
-  fail=0; GREPS=(); run_checks "$d/bad-file.patch" "$d/pristine" ""; rc=$fail; say "rc=$rc (expect 1)"
+  fail=0; GREPS=(); CONSUMER_PROPS=(); run_checks "$d/bad-file.patch" "$d/pristine" ""; rc=$fail; say "rc=$rc (expect 1)"
   [ "$rc" -ne 1 ] && { say "SELF-TEST FAILED"; return 1; }
   say "---- self-test case 3: --grep token only in local tree => rc 1 + hint"
-  fail=0; GREPS=("local_only_property"); run_checks "$d/good.patch" "$d/pristine" "$d/local"; rc=$fail; say "rc=$rc (expect 1)"
+  fail=0; GREPS=("local_only_property"); CONSUMER_PROPS=(); run_checks "$d/good.patch" "$d/pristine" "$d/local"; rc=$fail; say "rc=$rc (expect 1)"
   [ "$rc" -ne 1 ] && { say "SELF-TEST FAILED"; return 1; }
   say "---- self-test case 4: --grep real upstream symbol => rc 0"
-  fail=0; GREPS=("upstream_symbol_here"); run_checks "$d/good.patch" "$d/pristine" ""; rc=$fail; say "rc=$rc (expect 0)"
+  fail=0; GREPS=("upstream_symbol_here"); CONSUMER_PROPS=(); run_checks "$d/good.patch" "$d/pristine" ""; rc=$fail; say "rc=$rc (expect 0)"
   [ "$rc" -ne 0 ] && { say "SELF-TEST FAILED"; return 1; }
-  say "---- self-test: all 4 cases OK"
+  mkdir -p "$d/pristine/arch/arm64/boot/dts/qcom"
+  printf 'vdda-phy-supply = <&pm8550_l1>;\n' > "$d/pristine/arch/arm64/boot/dts/qcom/board.dts"
+  say "---- self-test case 5: consumer-property with in-tree DTS consumer => rc 0"
+  fail=0; GREPS=(); CONSUMER_PROPS=("vdda-phy-supply"); run_checks "$d/good.patch" "$d/pristine" ""; rc=$fail; say "rc=$rc (expect 0)"
+  [ "$rc" -ne 0 ] && { say "SELF-TEST FAILED"; return 1; }
+  say "---- self-test case 6: consumer-property with NO DTS consumer => rc 1"
+  fail=0; GREPS=(); CONSUMER_PROPS=("vdda-supply-does-not-exist"); ALLOW_NO_CONSUMER=""; run_checks "$d/good.patch" "$d/pristine" ""; rc=$fail; say "rc=$rc (expect 1)"
+  [ "$rc" -ne 1 ] && { say "SELF-TEST FAILED"; return 1; }
+  say "---- self-test case 7: same + --allow-no-consumer => rc 0 with [warn]"
+  fail=0; GREPS=(); CONSUMER_PROPS=("vdda-supply-does-not-exist"); CONSUMER_COMPS=(); ALLOW_NO_CONSUMER="test waiver: no board uses it yet"
+  run_checks "$d/good.patch" "$d/pristine" ""; rc=$fail; ALLOW_NO_CONSUMER=""; say "rc=$rc (expect 0)"
+  [ "$rc" -ne 0 ] && { say "SELF-TEST FAILED"; return 1; }
+  # fake pcie/override 形态：compatible 在 dtsi 型定义，属性在 &label override + 无关节点
+  cat > "$d/pristine/arch/arm64/boot/dts/qcom/board.dts" <<'EOF'
+/ {
+	model = "fake board";
+};
+
+pcie0: pci@1c08000 {
+	compatible = "qcom,sm8550-pcie";
+};
+EOF
+  cat > "$d/pristine/arch/arm64/boot/dts/qcom/extra.dts" <<'EOF'
+&pcie0 {
+	vddpe-3v3-supply = <&vreg_nvme>;
+};
+
+mdss_dsi0: dsi@ae94000 {
+	vdda-supply = <&vreg_l3e>;
+};
+EOF
+  say "---- self-test case 8: scoped no consumer (global [info] >0 but other nodes) => rc 1"
+  out=$(fail=0; GREPS=(); CONSUMER_PROPS=("vdda-supply"); CONSUMER_COMPS=("qcom,pcie-"); ALLOW_NO_CONSUMER=""; run_checks "$d/good.patch" "$d/pristine" ""; echo "RC=$fail")
+  rc=$(say "$out" | sed -n 's/^RC=//p'); say "rc=$rc (expect 1)"
+  echo "$out" | grep -q '\[info\|info:' || { say "SELF-TEST FAILED: missing [info] global line"; return 1; }
+  [ "$rc" -ne 1 ] && { say "SELF-TEST FAILED"; return 1; }
+  say "---- self-test case 9: scoped consumer via &label override form => rc 0"
+  fail=0; GREPS=(); CONSUMER_PROPS=("vddpe-3v3-supply"); CONSUMER_COMPS=("qcom,sm8550-pcie"); ALLOW_NO_CONSUMER=""
+  run_checks "$d/good.patch" "$d/pristine" ""; rc=$fail; say "rc=$rc (expect 0)"
+  [ "$rc" -ne 0 ] && { say "SELF-TEST FAILED"; return 1; }
+  CONSUMER_COMPS=()
+  say "---- self-test: all 9 cases OK"
   return 0
 }
 
