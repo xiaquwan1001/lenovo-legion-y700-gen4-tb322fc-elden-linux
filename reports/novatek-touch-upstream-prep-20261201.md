@@ -136,3 +136,15 @@ lane 报告 `reports/upstream-readiness-audit-20261201.md` §3 N1 的原话是�
    以及 **`csot,pp8807hb1-1` 面板 follower 的实际绑定**（该面板驱动已在上游）。
 3. **要写的信只剩一封**：给 `linux-input` 的「先把 SPI 传输 + NT36536 变体接进 `novatek-nvt-ts`」+ 附「固件 blob 想进 `linux-firmware`，请问走哪个许可与目录」——
    两问合一封，量小、可答复；不要重复 2020/2023 的老路（那两次的问题已经被回答过）。
+
+## 10. 备料进度（2026-12-01 16:1xZ，两个 commit）
+
+- **已出 2/5 枚**（`patches/upstream/nt36536-ts-20261201/`，基底 **7.4-rc5 = `fe6ff8d5d675c`**）：
+  ① `nvt_ts_bus_ops` 抽象（+41/−13，零行为变化）；② 拆 `novatek-nvt-ts-core.c` + `-i2c.c` + `.h`（模块名仍 `novatek-nvt-ts.ko`，`novatek-nvt-ts-y := …`；MAINTAINERS 模式改 `novatek-nvt-ts*`）。
+- **门禁实测**（空 worktree `/tmp/nvt-check`，已删）：`git apply --check` **2/2 rc=0**；`make -j18 W=1 … M=drivers/input/touchscreen novatek-nvt-ts.o`
+  → `CC core / CC i2c / LD` **0 warning**；`checkpatch --strict --ignore BAD_SIGN_OFF` ①**0E/0W**、②**0E/1W**（`MAINTAINERS` 提示，已用改动回应）。
+- **为什么先拆再写 SPI**：树内**没有任何驱动在单个文件里同时注册 i2c 与 spi**（`grep` 全树 0 命中），
+  两种受认可的形状都是 core + 总线 shim（`goodix_berlin_{core,i2c,spi}`、`tsc200x-core`+`tsc2007_{i2c,spi}`、`cyttsp_core`+`cyttsp_{i2c,spi}`）⇒ 先把 core 拆出来，SPI 就是纯新增文件。
+- **剩下三枚的难点已写在 `patches/upstream/nt36536-ts-20261201/README.md` §2**：SPI 帧（命令字节 + 1 dummy，载荷从 MISO 第 3 字节起，**需上机验证**）、
+  NT36536 变体（16 位大端坐标 + 65 字节补码校验，与 NT11205 的 12 位拆半字节不同）、no-flash 固件下载（≈417 行，卡在可再分发性）。
+- 工作树：`wt/nt36536-20261201`（detached @ 7.4-rc5，commit `5dc14345df674` + `5886c33fede43`），收工已确认 clean；`build-slot` 已 drop。
