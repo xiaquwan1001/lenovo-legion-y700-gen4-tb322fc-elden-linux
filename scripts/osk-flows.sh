@@ -58,7 +58,8 @@
 #   POPUP_PROBE=<path>            T28 探针件（只用于 --print-popup-plan 打印人工命令）
 #   OSK_FLOWS_CLICK_ABS_X/Y       真指针点击的标定值（先跑 --print-click-calib；未设 ⇒ completion SKIP）
 #   OSK_FLOWS_CLICK_HOLD_MS / OSK_FLOWS_CLICK_PRE_CMD   点击节奏 / 点击前的一条设备命令（保屏不 dim 等）
-#   OSK_FLOWS_CLICK_ABS_X / OSK_FLOWS_CLICK_ABS_Y       completion 的真指针落点标定（未设 ⇒ SKIP）
+#   OSK_FLOWS_CLICK_ABS_X / OSK_FLOWS_CLICK_ABS_Y       completion 的落点标定 = **portrait 物理坐标**
+#                                                       （`uinput-touch tap` 口径；先跑 --print-click-calib 取 ENTRY_TOUCH_X/Y）
 #   BACKSPACE_INITIAL / BACKSPACE_EXPECTED_AFTER / BACKSPACE_LITERAL   T55 判据常数
 #   KEYPAD_DIGIT_MIN / KEYPAD_BASELINE_MAX / KEYPAD_MENU_KEY_NAME / KEYPAD_MENU_ITEM_NAME   T49 判据常数
 #   SETTLE_LAUNCH / SETTLE_TAP / SETTLE_ACTION / SETTLE_POLL_STEP / SETTLE_ACTION_MAX        节奏
@@ -428,19 +429,13 @@ CEOF
 }
 
 # click_pointer <LOGICAL_X> <LOGICAL_Y> —— 源件用 put 上机（**不用** ssh 'cat > f'，#800），再现编现点
-click_pointer() {
-	local ax=$1 ay=$2 cdev=/tmp/osk-flows-uiclick.c bdev=/tmp/osk-flows-uiclick out rc=0
-	if [ -n "${OSK_FLOWS_CLICK_PRE_CMD:-}" ]; then
-		dsh "$OSK_FLOWS_CLICK_PRE_CMD" >>"$LOG" 2>&1
-	fi
-	out=$(dctl put "$LOGDIR/uiclick.c" "$cdev") || {
-		diag "put uiclick.c 失败: $out"
-		return 1
-	}
-	diag "put uiclick.c: $out"
-	out=$(dsh "cc -O2 -o $bdev $cdev && $bdev $ax $ay $CLICK_HOLD_MS; echo uiclick_rc=\$?")
-	rc=$?
-	diag "click: $out（dsh rc=$rc）"
+click_pointer() { # <TOUCH_PX> <TOUCH_PY>（portrait 物理坐标，1904x3040）
+	# 2026-12-01 实测结论：本机**指针通道不可用**（ABS 落点被栈重缩放、REL 增益非线性），
+	# 触摸通道可用 —— `uinput-touch tap` 打 OSK 能输入字符、打窗口能计数（见报告 §10）。
+	# 坐标口径：grim 帧 (gx,gy) → portrait (1904-gy, gx)。
+	local px=$1 py=$2 out rc=0
+	out=$(dsh "/usr/local/bin/uinput-touch tap $px $py 1904 3040; echo uiclick_rc=\$?") || rc=$?
+	diag "touch tap($px,$py): $out（dsh rc=$rc）"
 	printf '%s\n' "$out" | grep -q 'uiclick_rc=0'
 }
 
@@ -462,8 +457,33 @@ target_installed() { # 0 = 在位且非空壳
 	return 0
 }
 
-calib_entry_center() { # 起靶子 → 截图 → 找洋红输入框包围盒 → 打印 ENTRY_CENTER/ENTRY_ABS_*
-	local app=elden-osk-flow-calib png=$LOGDIR/calib.png out rc=0
+find_magenta_center() { # <png> -> "gx gy"（grim 像素；找不到 ⇒ rc=1）
+	python3 - "$1" <<'PYEOF'
+import sys
+from PIL import Image
+im = Image.open(sys.argv[1]).convert("RGB")
+w, h = im.size
+px = im.load()
+xs, ys = [], []
+for y in range(0, h, 4):
+    for x in range(0, w, 4):
+        r, g, b = px[x, y]
+        if r > 200 and g < 80 and b > 200:
+            xs.append(x)
+            ys.append(y)
+if not xs:
+    sys.exit(1)
+print("%d %d" % ((min(xs) + max(xs)) // 2, (min(ys) + max(ys)) // 2))
+PYEOF
+}
+
+# grim 像素 → uinput-touch 的 portrait 物理坐标（本机 Transform 90：px = 1904-gy, py = gx）
+grim_to_touch() { # <gx> <gy> -> "px py"
+	printf '%d %d\n' $((1904 - $2)) "$1"
+}
+
+calib_entry_center() { # 起靶子 → 截图 → 找洋红包围盒 → 打印 ENTRY_CENTER/ENTRY_TOUCH_*
+	local app=elden-osk-flow-calib png=$LOGDIR/calib.png out c rc=0
 	if ! maybe_install_target; then
 		echo "（没拿到 ENTRY_CENTER：靶子件不在位）"
 		return 1
@@ -481,38 +501,15 @@ calib_entry_center() { # 起靶子 → 截图 → 找洋红输入框包围盒 �
 		return 1
 	}
 	kill_target "$app" >/dev/null 2>&1 || true
-	if [ ! -f "$png" ]; then
-		echo "（没拿到 ENTRY_CENTER：没有 $png）"
+	if ! c=$(find_magenta_center "$png"); then
+		echo "（没拿到 ENTRY_CENTER：帧里找不到洋红输入框）"
 		return 1
 	fi
-	python3 - "$png" <<'PYEOF'
-import sys
-from PIL import Image
-im = Image.open(sys.argv[1]).convert("RGB")
-w, h = im.size
-px = im.load()
-xs = []
-ys = []
-step = 4
-for y in range(0, h, step):
-    for x in range(0, w, step):
-        r, g, b = px[x, y]
-        if r > 200 and g < 80 and b > 200:
-            xs.append(x)
-            ys.append(y)
-if not xs:
-    print("（没拿到 ENTRY_CENTER：帧里找不到洋红输入框）")
-    sys.exit(1)
-cx = (min(xs) + max(xs)) // 2
-cy = (min(ys) + max(ys)) // 2
-print("ENTRY_CENTER=%d %d  (bbox x %d..%d, y %d..%d, frame %dx%d)"
-      % (cx, cy, min(xs), max(xs), min(ys), max(ys), w, h))
-# uinput ABS：本机 grim 帧 3040x1902，物理 scale=3 ⇒ ABS 量程 1013x634
-print("ENTRY_ABS_X=%d" % (cx // 3))
-print("ENTRY_ABS_Y=%d" % (cy // 3))
-PYEOF
-	rc=$?
-	return $rc
+	c_old=$c
+	c=$(grim_to_touch $c)
+	echo "ENTRY_CENTER=$c_old  (grim 像素，帧 $png)"
+	echo "ENTRY_TOUCH=$c  (uinput-touch portrait 口径，1904x3040)"
+	return 0
 }
 
 target_install_hint() {
@@ -803,15 +800,11 @@ flow_completion() {
 		printf '[dry-run] %-8s %s\n' preflight "真指针点击要先标定：OSK_FLOWS_CLICK_ABS_X/Y（bash $SELF --go completion --print-click-calib）；未标定 ⇒ SKIP"
 		printf '[dry-run] %-8s %s\n' launch "$AS_USER $TARGET_DEV --completion --app-id $app --text 'voice:' --purpose free --completion manual"
 		printf '[dry-run] %-8s %s\n' 'gate(pre)' "前置三件：WINDOW_MAPPED=yes + COMPLETION_ACTIVE=yes + 记下 CLICKS 基线（缺任一 ⇒ SKIP，不盲点）"
-		printf '[dry-run] %-8s %s\n' tap "uiclick（自建 uinput 绝对指针 BTN_LEFT；ydotool click 在本机是空操作）ABS=($CLICK_ABS_X,$CLICK_ABS_Y) hold=${CLICK_HOLD_MS}ms"
+		printf '[dry-run] %-8s %s\n' tap "uinput-touch tap（触摸通道；指针通道在本机落点不可复现，见报告 §10）portrait=($CLICK_ABS_X,$CLICK_ABS_Y)"
 		printf '[dry-run] %-8s %s\n' submit "语音文本进靶子：默认 = 靶子的 completion 自检提交路径；--use-bridge = 经 $VOSK_BRIDGE_UNIT 推 $OSK_FLOWS_VOICE_FIXTURE"
 		printf '[dry-run] %-8s %s\n' verdict "CLICKS 增加（真点到了）且 提交文本非空（上屏了）⇒ PASS；CLICKS 未变 ⇒ FAIL（点没到）；CLICKS 变了但提交为空 ⇒ FAIL（没上屏）"
 		printf '[dry-run] %-8s %s\n' negative-control "OSK_FLOWS_CLICK_ABS_X=900 OSK_FLOWS_CLICK_ABS_Y=5（故意点到框外）⇒ 判据必须判红（--selftest 的 mutation 用例）"
 		printf '[dry-run] %-8s %s\n' boundary "真人口述那一环不在本 check 内（仍需人）；本 check 判的是「真点击 + completion 提交上屏」"
-		return 0
-	fi
-	if [ -z "$CLICK_ABS_X" ] || [ -z "$CLICK_ABS_Y" ]; then
-		record completion SKIP "真指针点击未标定：先 bash $SELF --go completion --print-click-calib 取 OSK_FLOWS_CLICK_ABS_X/Y 再设上（#769：不做静态坐标表）"
 		return 0
 	fi
 	if ! maybe_install_target; then
@@ -837,15 +830,33 @@ flow_completion() {
 		record completion SKIP "前置不足（WINDOW_MAPPED=$mapped）⇒ 窗口没上屏，点了也无从判断"
 		return 0
 	fi
-	write_uiclick_c "$LOGDIR/uiclick.c"
-	out=$(click_pointer "$CLICK_ABS_X" "$CLICK_ABS_Y") || rc=$?
+	# 落点：优先用现算（同一帧、同一 OSK 状态下求洋红包围盒）；env 标定只作覆盖/离线复跑用。
+	# 为什么不能只靠 env：OSK 展开/收起会改变窗口几何，标定值跨状态就失效（2026-12-01 实测踩到）。
+	local tx=$CLICK_ABS_X ty=$CLICK_ABS_Y frame=$LOGDIR/completion-frame.png c
+	if [ -z "$tx" ] || [ -z "$ty" ]; then
+		dctl grab "$frame" >/dev/null 2>&1 || {
+			kill_target "$app"
+			record completion SKIP "取帧失败（屏可能熄了）⇒ 无法定位输入框"
+			return 0
+		}
+		if ! c=$(find_magenta_center "$frame"); then
+			kill_target "$app"
+			record completion SKIP "帧里找不到洋红输入框（靶子没在最前）⇒ 不盲点"
+			return 0
+		fi
+		set -- $(grim_to_touch $c)
+		tx=$1
+		ty=$2
+		diag "落点（现算）：grim=$c → touch=($tx,$ty)"
+	fi
+	out=$(click_pointer "$tx" "$ty") || rc=$?
 	diag "click: rc=$rc $out"
 	sleep "$SETTLE_TAP"
 	dump=$(read_target "$app")
 	clicks1=$(target_field "$dump" CLICKS)
 	if [ "${clicks1:-0}" -le "${clicks0:-0}" ]; then
 		kill_target "$app"
-		record completion FAIL "真指针点击没到达靶子（CLICKS $clicks0 → $clicks1，ABS=($CLICK_ABS_X,$CLICK_ABS_Y)）⇒ 落点偏 / 靶子不在最前：重跑 --print-click-calib"
+		record completion FAIL "真实点击没到达靶子（CLICKS $clicks0 → $clicks1，touch=($tx,$ty)）⇒ 落点偏 / 靶子不在最前"
 		return 0
 	fi
 	# 提交上屏：默认走靶子的 completion 提交自检；--use-bridge 走 vosk 桥（更接近真语音入口）

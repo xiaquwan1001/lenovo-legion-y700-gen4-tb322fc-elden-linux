@@ -202,6 +202,9 @@ def run_gui(app_id: str, mode: str, text: str, purpose: str, completion: str, se
             box.append(self.entry)
 
             click = Gtk.GestureClick()
+            # CAPTURE 相位：Gtk.Entry 自己的手势会在冒泡相位把触摸序列吃掉，
+            # 普通相位下 entry 上的点击计数会恒 0（2026-12-01 实测：空白区能计数、输入框里不能）。
+            click.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
             click.connect("pressed", self.on_click)
             self.entry.add_controller(click)
             # 窗口级计数器（诊断用）：区分「注入没到应用」与「到了但没点到 entry」

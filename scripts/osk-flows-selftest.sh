@@ -99,6 +99,19 @@ put)
 	printf 'put: %s sha=stub size=%s\n' "$dst" "$(wc -c <"$src")"
 	exit 0
 	;;
+grab)
+	# 截帧：写一张全黑 PNG（没有洋红）⇒ 供「现算落点失败」用例走洋红分支
+	python3 - "$2" <<'PYG'
+import sys
+try:
+    from PIL import Image
+    Image.new("RGB", (64, 40), (0, 0, 0)).save(sys.argv[1])
+except Exception:
+    open(sys.argv[1], "wb").write(b"\x89PNG\r\n\x1a\n")
+PYG
+	printf 'grabbed: %s (stub)\n' "$2"
+	exit 0
+	;;
 ssh)
 	# 远程片段按「第一次出现的关键字」分流；顺序即优先级，注释写明理由。
 	case "$remote" in
@@ -124,6 +137,14 @@ ssh)
 			exit 1
 		fi
 		echo $(( $(cat "$STUB_DIR/deletes" 2>/dev/null || echo 0) + 1 )) >"$STUB_DIR/deletes"
+		exit 0
+		;;
+	*uinput-touch*tap*)
+		# 一次触摸点击：CLICKS 按 $STUB/clickstep 推进（默认 1 = 真点到了；设 0 = 点到框外）
+		step=1
+		[ -f "$STUB_DIR/clickstep" ] && step=$(cat "$STUB_DIR/clickstep")
+		echo $(( $(cat "$STUB_DIR/clicks" 2>/dev/null || echo 0) + step )) >"$STUB_DIR/clicks"
+		printf 'uiclick_rc=%s\n' "${STUB_UICLICK_RC-0}"
 		exit 0
 		;;
 	*uiclick*)
@@ -568,8 +589,8 @@ t58_happy
 run_main --go completion
 expect "T58 happy ⇒ PASS" completion PASS "真实点击到达"
 expect_rc "T58 happy rc=0" 0
-loghas "T58 写设备只用 device-ctl put" cmd.log "put "
-loghas "T58 一次真指针点击（uiclick 现编现点）" cmd.log "cc -O2 -o /tmp/osk-flows-uiclick"
+loghas "T58 一次真实落点点击（触摸通道 uinput-touch）" cmd.log "uinput-touch tap"
+loghas "T58 点击带 portrait 分辨率参数（1904x3040）" cmd.log "1904 3040"
 
 run_main --go popup
 expect "T28 popup ⇒ SKIP 且点名仍需人" popup SKIP "仍需人"
@@ -671,8 +692,10 @@ run_main --go completion
 expect "前置：缺靶子 ⇒ SKIP + 给 device-ctl put 命令" completion SKIP "device-ctl put"
 expect_rc "缺靶子 rc=0（SKIP 不判红）" 0
 
+t58_happy   # 先把靶子/窗口这些前置恢复好（上一用例把靶子设成缺失）
 run_env OSK_FLOWS_CLICK_ABS_X= OSK_FLOWS_CLICK_ABS_Y= -- --go completion
-expect "前置：点击未标定 ⇒ SKIP" completion SKIP "未标定"
+# 未给标定值 ⇒ 现算落点；桩里截帧没有洋红输入框 ⇒ 必须 SKIP 而不是盲点
+expect "前置：现算落点失败（帧里无从洋红）⇒ SKIP 不盲点" completion SKIP "洋红"
 
 t49_happy
 printf '5\n' >"$STUB/probe.rc.1"
