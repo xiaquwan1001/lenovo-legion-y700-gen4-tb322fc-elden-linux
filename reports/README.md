@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：951
+- 报告总数：952
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -96,6 +96,7 @@
 | `aw88461` | 2 | `aw88461-sashiko-review-20261201.md` |
 | `battmgr` | 2 | `battmgr-v17-rebase-20261129.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
+| `cc` | 2 | `cc-panel-open-time-20261201.md` |
 | `code` | 2 | `code-boundary-preinject-20261031.md` |
 | `coolapk` | 2 | `coolapk-publish-20261129.md` |
 | `d16` | 2 | `d16-sensorproxy-sync-20261127.md` |
@@ -152,7 +153,6 @@
 | `c9` | 1 | `c9-cases-20261013.md` |
 | `cam` | 1 | `cam-vk189-baseline-20261124.md` |
 | `capbatch` | 1 | `capbatch-vk194-20261127.md` |
-| `cc` | 1 | `cc-interaction-deep-20261130.md` |
 | `closeout` | 1 | `closeout-q29-backlight-camera-20261023.md` |
 | `cloud` | 1 | `cloud-backup-manifest-20261016.md` |
 | `consolidation` | 1 | `consolidation-20261014.md` |
@@ -1271,6 +1271,11 @@
 - `c1-noworkaround-20261013.md` — C1 端到端验收：去 workaround 后容器原生出网（vk126-c1）— 2026-10-13
 - `c1-iprule-vk95-20261011.md` — C1 内核侧根修：开启策略路由（`IP_ADVANCED_ROUTER` / `IP_MULTIPLE_TABLES`）— vk95（2026-10-11）
 
+## `cc`（2）
+
+- `cc-panel-open-time-20261201.md` — T76② 「点条目切页有延迟」：把 cc 的面板重建耗时变成机器判据（2026-12-01）
+- `cc-interaction-deep-20261130.md` — cc-interaction-deep — gnome-control-center 48.4 侧栏三现象硬证据补齐（2026-11-30）
+
 ## `code`（2）
 
 - `code-boundary-preinject-20261031.md` — code-boundary 投递前静态门禁独立复核 — 2026-10-31
@@ -1529,10 +1534,6 @@
 ## `capbatch`（1）
 
 - `capbatch-vk194-20261127.md` — 能力集合 · 配置批构建（vk194）— 2026-11-27
-
-## `cc`（1）
-
-- `cc-interaction-deep-20261130.md` — cc-interaction-deep — gnome-control-center 48.4 侧栏三现象硬证据补齐（2026-11-30）
 
 ## `closeout`（1）
 
