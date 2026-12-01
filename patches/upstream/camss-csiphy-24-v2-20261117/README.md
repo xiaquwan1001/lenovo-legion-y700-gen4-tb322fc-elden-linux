@@ -1,5 +1,7 @@
 # phy: qcom: mipi-csi2: SM8750 2.4.0 lane 表 **v2（按 Bryan 要求重基到 on-list kaanapali v25）**
 
+> **2026-12-02 风格整改（只动 cover 文本；`.patch` 本体 sha256 逐字节不变）**：`0000-cover-letter.patch` 压到正文 ≤30 非空行 / ≤3 段，去掉产品/平台名，AI 披露移到 `---` 之下，并补回原文件缺失的 `---` 分隔行（此前 diffstat 落在 commit message 里）；改动前后的 `msg-style-check` 读数与每枚 `.patch` 的 sha256 对照 = `reports/style-remediation-20261202.md`。
+
 > ⚠️ **无实测声明（2026-11-17，必须随任何投放一起送）**：本系列**没有做上机出流回归**。
 > 6 道门全部是**静态/夹具**：`apply --check` + `repo am`（夹具仓）、`checkpatch --strict`、`W=1` 单目录编译、
 > `dt_binding_check`、表内容对账（13/13 差异、与 vendor 2.4.0 表 103/103 全等，全部在主机侧比对二进制得出）。

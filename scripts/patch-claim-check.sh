@@ -31,7 +31,9 @@
 #   或属性所在节点是 `&label { }` / `name { }` override、其 label/节点名在树上解析到
 #   带 matching compatible 的节点（dtsi 定义 + 板级 `&label { prop }` 也算消费者）。
 #   边界：这是纯文本/块级扫描，不做 phandle 语义；跨文件 label 解析只认
-#   "label: name@... { compatible = ... }" 的定义形态。
+#   "label: name@... { compatible = ... }" 的定义形态。include 闭包按 basename 传递求
+#   多跳（板 dts → pmic/modem dtsi → SoC dtsi 这种三段链是上游常态，2026-12-02 修）；
+#   override 文件必须经 include 链真的包含定义文件才算消费者，否则同名 label 会串台。
 #   --auto-consumers 配合 --patch：对 commit message 里的 *-supply 与补丁在
 #   Documentation/devicetree/bindings/** 中新增的属性名自动跑一次。
 #   边界：这是纯字符串扫描——属性以 regex/枚举形态出现在 DTS、或消费者在
@@ -55,7 +57,7 @@ ALLOW_NO_CONSUMER=""
 AUTO_CONSUMERS=0
 declare -a GREPS=() CONSUMER_PROPS=() CONSUMER_COMPS=()
 
-usage() { sed -n '2,25p' "$0"; exit 2; }
+usage() { sed -n '2,27p' "$0"; exit 2; }
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -154,8 +156,11 @@ dts_dirs() { # $1=tree → 空格分隔的待扫目录
   echo "$out"
 }
 dts_grep() { # $1=tree $2=prop → 输出待扫目录下 dts/dtsi 中的命中（file:line）
+  # 注释行不算消费者：属性名只出现在 /* … */ 或 // 注释里时不得计入（否则花体字注释能给绿判）
   find $(dts_dirs "$1") -name '*.dts' -o -name '*.dtsi' -o -name '*.dts.S' 2>/dev/null \
-    | xargs -r grep -H -n -F -e "$2" 2>/dev/null | sed "s#^$1/##"
+    | xargs -r grep -H -n -F -e "$2" 2>/dev/null \
+    | grep -vE '^[^:]*:[0-9]+:[[:space:]]*(//|/\*|\*)' \
+    | sed "s#^$1/##"
 }
 
 # pass A: 收集 "label: name@x { compatible = ...; }" 与裸节点名 → compatible 映射
@@ -224,14 +229,14 @@ AWKEOF
           gsub(/^[[:space:]]+/, "", $0)
           def[key] = def[key] df "|" $0 ";;"
         } else {
-          df = $1; sub(/^I/, "", df); to = $2
+          df = $1; sub(/^I/, "", df); sub(/.*\//, "", df); to = $2
           inc[df] = inc[df] " " to " "
         }
         next
       }
       function closure(ff,   seen, todo, out, base, a, k, i) {
         b = ff; sub(/.*\//, "", b)
-        out = " " b " "; todo = ff "\n"; seen = " " b " "
+        out = " " b " "; todo = b "\n"; seen = " " b " "
         while (todo != "") {
           i = index(todo, "\n")
           if (i > 0) { base = substr(todo, 1, i - 1); todo = substr(todo, i + 1) }
@@ -281,7 +286,11 @@ AWKEOF
         m = length(tmp)
         for (i = 1; i <= m; i++) if (substr(tmp, i, 1) == "}") n--
       }
-      index($0, prop) && scoped(file) { print file ":" FNR ":" $0 }
+      index($0, prop) {
+        cl_t = $0; sub(/^[[:space:]]+/, "", cl_t)
+        if (cl_t ~ /^(\/\/|\/\*|\*)/) next
+        if (scoped(file)) print file ":" FNR ":" $0
+      }
 AWKEOF
     } | awk -v MAPF="$map" -v prop="$prop" -v comps="$comps" -v file="${f#"$tree"/}" -f /dev/stdin "$map" "$f" 2>/dev/null
   done
@@ -473,7 +482,51 @@ EOF
   run_checks "$d/good.patch" "$d/pristine" ""; rc=$fail; say "rc=$rc (expect 0)"
   [ "$rc" -ne 0 ] && { say "SELF-TEST FAILED"; return 1; }
   CONSUMER_COMPS=()
-  say "---- self-test: all 9 cases OK"
+  # 多跳 include 链（板 dts → mid dtsi → SoC dtsi）+ 板级 `&label { }` override：
+  # link-board 经 2 层 include 才到 soc-snd（定义 label），orphan-board 没有 include
+  # 任何定义文件（只能靠跨文件同名 label 串台，不算消费者）。
+  cat > "$d/pristine/arch/arm64/boot/dts/qcom/soc-snd.dtsi" <<'EOF'
+snd: sound@7702000 {
+	compatible = "fake,sndcard";
+};
+EOF
+  cat > "$d/pristine/arch/arm64/boot/dts/qcom/mid-layer.dtsi" <<'EOF'
+#include "soc-snd.dtsi"
+EOF
+  cat > "$d/pristine/arch/arm64/boot/dts/qcom/link-board.dts" <<'EOF'
+#include "mid-layer.dtsi"
+
+&snd {
+	widgets = "Speaker", "Speaker Top";
+};
+EOF
+  cat > "$d/pristine/arch/arm64/boot/dts/qcom/orphan-board.dts" <<'EOF'
+&snd {
+	pin-switches = "Speaker Top";
+};
+EOF
+  say "---- self-test case 10: &label override through 2-hop include chain => rc 0"
+  fail=0; GREPS=(); CONSUMER_PROPS=("widgets"); CONSUMER_COMPS=("fake,sndcard"); ALLOW_NO_CONSUMER=""
+  run_checks "$d/good.patch" "$d/pristine" ""; rc=$fail; say "rc=$rc (expect 0)"
+  [ "$rc" -ne 0 ] && { say "SELF-TEST FAILED"; return 1; }
+  say "---- self-test case 11: &label override in a file that includes nothing => rc 1"
+  fail=0; GREPS=(); CONSUMER_PROPS=("pin-switches"); CONSUMER_COMPS=("fake,sndcard"); ALLOW_NO_CONSUMER=""
+  run_checks "$d/good.patch" "$d/pristine" ""; rc=$fail; say "rc=$rc (expect 1)"
+  [ "$rc" -ne 1 ] && { say "SELF-TEST FAILED"; return 1; }
+  say "---- self-test case 12: prop name only in a comment inside a matching node => rc 1"
+  cat > "$d/pristine/arch/arm64/boot/dts/qcom/comment-only-board.dts" <<'EOF'
+#include "soc-snd.dtsi"
+
+&snd {
+	/* spkr-vdd-supply would go here, but the codec is self-powered */
+	model = "comment-only";
+};
+EOF
+  fail=0; GREPS=(); CONSUMER_PROPS=("spkr-vdd-supply"); CONSUMER_COMPS=("fake,sndcard"); ALLOW_NO_CONSUMER=""
+  run_checks "$d/good.patch" "$d/pristine" ""; rc=$fail; say "rc=$rc (expect 1)"
+  [ "$rc" -ne 1 ] && { say "SELF-TEST FAILED"; return 1; }
+  CONSUMER_COMPS=()
+  say "---- self-test: all 12 cases OK"
   return 0
 }
 

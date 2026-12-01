@@ -1,5 +1,7 @@
 # charger-icl-20261125 —— `qcom_battmgr` USB 输入限流可写（⛔ **2026-11-25 判：已被上游覆盖，不投**）
 
+> **2026-12-02 风格整改（只动 cover 文本；`.patch` 本体 sha256 逐字节不变）**：`0000-cover-letter.patch` 压到正文 ≤30 非空行 / ≤3 段，去掉产品/平台名，AI 披露移到 `---` 之下，并补回原文件缺失的 `---` 分隔行（此前 diffstat 落在 commit message 里）；改动前后的 `msg-style-check` 读数与每枚 `.patch` 的 sha256 对照 = `reports/style-remediation-20261202.md`。
+
 > ## ⛔ 2026-11-25 裁决：**本系列作废（重复上游已合入的实现）**
 >
 > **Joonhoe Kim `[PATCH] power: supply: qcom_battmgr: Allow setting the USB input current limit`

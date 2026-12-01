@@ -1,5 +1,7 @@
 # dwc3 v10 备料（2026-11-18，**未发送**）
 
+> **2026-12-02 风格整改（只动 cover 文本；`.patch` 本体 sha256 逐字节不变）**：`v10-0000-cover-letter.patch` 压到正文 ≤30 非空行 / ≤3 段，去掉产品/平台名，AI 披露移到 `---` 之下，并补回原文件缺失的 `---` 分隔行（此前 diffstat 落在 commit message 里）；改动前后的 `msg-style-check` 读数与每枚 `.patch` 的 sha256 对照 = `reports/style-remediation-20261202.md`。
+
 > 来源 = sashiko 对 v9 的 3 封机器评审（2026-11-17 05:27/05:37/05:40 UTC，lore
 > `sashiko-outbox-218205/218216/218217@kernel.org`）。本目录只做「答完 2×High + 1×Medium + 2×Low」，
 > **未发信**（发信需用户按系列逐次批准；见 `TASKS/README.md` §7）。

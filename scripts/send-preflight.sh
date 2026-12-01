@@ -104,7 +104,10 @@ if [ "$SELF_TEST" = 1 ]; then
 
   # 例3：已知 msg-style 判红的系列（wl2868c-v5：cover/0002 均 RED）⇒ G5 计入 verdict
   #      ⇒ rc=1 且 stdout+receipt 无 PREFLIGHT_OK。
-  S5="patches/upstream/wl2868c-v5-20261102"
+  #      夹具取**归档**路径：2026-12-02 代次归档把该系列移进 archive/topics/patches-upstream/，
+  #      旧路径只剩 MOVED-TO stub（无 .patch ⇒ preflight rc=2）。归档件必不再发、内容冻结，
+  #      比指向在飞系列更适合当夹具（在飞系列一被改绿、自检就会假红）。
+  S5="archive/topics/patches-upstream/wl2868c-v5-20261102"
   [ -d "$S5" ] || { echo "self-test: missing $S5" >&2; exit 2; }
   out=$("$0" --name selftest-g5-red --series "$S5" --no-rcpt 2>&1); rc=$?
   if [ $rc -ne 1 ]; then echo "self-test FAIL(3): expected rc=1, got $rc"; exit 1; fi

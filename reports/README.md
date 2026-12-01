@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1007
+- 报告总数：1011
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -61,6 +61,7 @@
 | `gesture` | 4 | `gesture-apk-flows-20261201.md` |
 | `host` | 4 | `host-stability-20261023.md` |
 | `out` | 4 | `out-android-purge-20261126.md` |
+| `patch` | 4 | `patch-claim-override-20261202.md` |
 | `phosh059` | 4 | `phosh059-deps-completion-20261129.md` |
 | `progress` | 4 | `progress-audit-20261118.md` |
 | `q32` | 4 | `q32-matrix-20261024.md` |
@@ -74,6 +75,7 @@
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
 | `c3` | 3 | `c3-spic-verdict-20261115.md` |
 | `cc` | 3 | `cc-page-switch-visual-20261201.md` |
+| `d10` | 3 | `d10-monitor-20261202.md` |
 | `external` | 3 | `external-scan-20261112.md` |
 | `firmware` | 3 | `firmware-blob-reimplementation-feasibility-20261201.md` |
 | `g3` | 3 | `g3-claim-audit-20261129.md` |
@@ -87,7 +89,6 @@
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
 | `m2` | 3 | `m2-a2-vendor-qbg-20261028.md` |
 | `m8ab` | 3 | `m8ab-readback-bootb-20261031.md` |
-| `patch` | 3 | `patch-claim-check-20261201.md` |
 | `pitfalls` | 3 | `pitfalls-condense-20261122.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
 | `sensor` | 3 | `sensor-claim-verify-20261126.md` |
@@ -105,7 +106,6 @@
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
 | `code` | 2 | `code-boundary-preinject-20261031.md` |
 | `coolapk` | 2 | `coolapk-publish-20261129.md` |
-| `d10` | 2 | `d10-monitor-20261201-b.md` |
 | `d16` | 2 | `d16-sensorproxy-sync-20261127.md` |
 | `d18` | 2 | `d18-kbd-settings-v1-20261130.md` |
 | `d19` | 2 | `d19-apss-wdt-prep-20261125.md` |
@@ -117,6 +117,7 @@
 | `elden` | 2 | `elden-dts-v12-prep-20261201.md` |
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
+| `gate` | 2 | `gate-matrix-refresh-20261202.md` |
 | `gtk4` | 2 | `gtk4-row-activation-automation-20261130.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
@@ -129,6 +130,7 @@
 | `route` | 2 | `route-b-impl-20261108.md` |
 | `send` | 2 | `send-approval-gate-20261201.md` |
 | `shutdown` | 2 | `shutdown-console-spam-20261125.md` |
+| `style` | 2 | `style-remediation-20261202.md` |
 | `t14` | 2 | `t14-s3s4s6-offline-verify-20261114.md` |
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
@@ -192,7 +194,6 @@
 | `fs` | 1 | `fs-dedup-20261127.md` |
 | `g0` | 1 | `g0-fstype-zero-write-20261025.md` |
 | `g1` | 1 | `g1-23-windows-20261026.md` |
-| `gate` | 1 | `gate-acceptance-matrix-20261201.md` |
 | `greetd` | 1 | `greetd-stop-verify-20261031.md` |
 | `haptic` | 1 | `haptic-sound-fix-20261130.md` |
 | `hexagonrpc` | 1 | `hexagonrpc-upstream-registry-write-20261127.md` |
@@ -251,7 +252,6 @@
 | `shellcheck` | 1 | `shellcheck-fix-20261120.md` |
 | `sn` | 1 | `sn-anchoring-audit-20261113.md` |
 | `ssot` | 1 | `ssot-merge-20261105-round2.md` |
-| `style` | 1 | `style-calibration-20261201.md` |
 | `sysroot` | 1 | `sysroot-t47-zeroroot-20261128.md` |
 | `t29` | 1 | `t29-u3u4-pending-accept-20261130.md` |
 | `t36` | 1 | `t36-lisgd-automation-eval-20261201.md` |
@@ -1098,6 +1098,13 @@
 - `out-uefi-trim-20261106.md` — `out/r21-sbstop` 处置：先记指纹与可复现性缺口（2026-11-06）→ **同日已执行清仓**
 - `out-archive-20261105.md` — `out/` 历史镜像归档执行（2026-11-05）—— 114 件 / 7.66 GiB
 
+## `patch`（4）
+
+- `patch-claim-override-20261202.md` — `--consumer-property` 的 `&label {}` 跨文件 override 解析 — 修复（2026-12-02）
+- `patch-claim-check-20261201.md` — patch-claim-check：修前向门禁（2026-12-01）
+- `patch-claim-consumers-20261201.md` — claim 门禁扩展：`--consumer-property`（in-tree 消费者）— 2026-12-01
+- `patch-delivery-audit-20261107.md` — 上游补丁资产「投递状态」逐目录对账 — 2026-11-07
+
 ## `phosh059`（4）
 
 - `phosh059-deps-completion-20261129.md` — phosh 0.59 上机依赖凑齐 — 2026-11-29
@@ -1185,6 +1192,12 @@
 - `cc-panel-open-time-20261201.md` — T76② 「点条目切页有延迟」：把 cc 的面板重建耗时变成机器判据（2026-12-01）
 - `cc-interaction-deep-20261130.md` — cc-interaction-deep — gnome-control-center 48.4 侧栏三现象硬证据补齐（2026-11-30）
 
+## `d10`（3）
+
+- `d10-monitor-20261202.md` — D10 通信只读巡检 · 2026-12-02（a 轮）
+- `d10-monitor-20261201-b.md` — D10 通信只读巡检 b 轮 · 2026-12-01（读数窗口 `2026-12-01T00:2xZ → 00:55Z`，即上轮增量表之后）
+- `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
+
 ## `external`（3）
 
 - `external-scan-20261112.md` — 外部动向扫描 2026-11-12（窗口：2026-11-09 → 2026-11-12 16:35 CST）
@@ -1262,12 +1275,6 @@
 - `m8ab-readback-bootb-20261031.md` — M8 收尾：boot_b 完整读回备份（2026-10-31）
 - `m8ab-restart-20261030.md` — M8 A/B 续测（2026-10-30）：基线臂三发正常，坏发未复现
 - `m8ab-build-20261029.md` — M8 v2 真机 A/B 两镜像臂构建报告（lane G，2026-10-29）
-
-## `patch`（3）
-
-- `patch-claim-check-20261201.md` — patch-claim-check：修前向门禁（2026-12-01）
-- `patch-claim-consumers-20261201.md` — claim 门禁扩展：`--consumer-property`（in-tree 消费者）— 2026-12-01
-- `patch-delivery-audit-20261107.md` — 上游补丁资产「投递状态」逐目录对账 — 2026-11-07
 
 ## `pitfalls`（3）
 
@@ -1363,11 +1370,6 @@
 - `coolapk-publish-20261129.md` — 酷安发布记录（2026-11-29 第二轮）
 - `coolapk-publish-20261123.md` — 酷安发布记录（2026-11-23）
 
-## `d10`（2）
-
-- `d10-monitor-20261201-b.md` — D10 通信只读巡检 b 轮 · 2026-12-01（读数窗口 `2026-12-01T00:2xZ → 00:55Z`，即上轮增量表之后）
-- `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
-
 ## `d16`（2）
 
 - `d16-sensorproxy-sync-20261127.md` — D16 收尾：把「传感器出数后再起 iio-sensor-proxy」固化成单元（2026-11-27 晚，父代理上机）
@@ -1422,6 +1424,11 @@
 
 - `fastrpc-nonsecure-evidence-20261113.md` — fastrpc「为什么不能只写 non-secure 一行」证据包（B7）
 - `fastrpc-flood-rootcause-20261022.md` — fastrpc `-22` 刷屏根因：模块树 ABI 与内核不匹配（2026-10-22）
+
+## `gate`（2）
+
+- `gate-matrix-refresh-20261202.md` — 报告：门禁分级固化（2026-12-02 lane A）
+- `gate-acceptance-matrix-20261201.md` — 门禁分级验收矩阵 + 待办台账漂移复验（2026-12-01）
 
 ## `gtk4`（2）
 
@@ -1482,6 +1489,11 @@
 
 - `shutdown-console-spam-20261125.md` — 关机/重启末尾「一大串蓝色控制台输出」取证与归因（2026-11-25）
 - `shutdown-greetd-hang-plan-20261030.md` — 关机被 greetd.service 卡 90 s — 根因排序 + 修复方案 + 验证计划
+
+## `style`（2）
+
+- `style-remediation-20261202.md` — 上游风格门批量整改（lane D，2026-12-02）
+- `style-calibration-20261201.md` — 定期抽检：reviewer 批评反馈 → 本地风格校准（2026-12-01）
 
 ## `t14`（2）
 
@@ -1746,10 +1758,6 @@
 
 - `g1-23-windows-20261026.md` — G1-23 残留复核：三个长时窗（2026-10-26，日常线 vk163）
 
-## `gate`（1）
-
-- `gate-acceptance-matrix-20261201.md` — 门禁分级验收矩阵 + 待办台账漂移复验（2026-12-01）
-
 ## `greetd`（1）
 
 - `greetd-stop-verify-20261031.md` — greetd 关机卡死修复现状核对（2026-10-31）
@@ -1981,10 +1989,6 @@
 ## `ssot`（1）
 
 - `ssot-merge-20261105-round2.md` — SSOT 并入第二轮回执
-
-## `style`（1）
-
-- `style-calibration-20261201.md` — 定期抽检：reviewer 批评反馈 → 本地风格校准（2026-12-01）
 
 ## `sysroot`（1）
 

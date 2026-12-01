@@ -1,5 +1,7 @@
 # M6 B5 系列 v2（2026-11-02）—— 在公开 base `6628e7d4c6` 上重切
 
+> **2026-12-02 风格整改（只动 cover 文本；`.patch` 本体 sha256 逐字节不变）**：`0000-cover-letter.patch` 压到正文 ≤30 非空行 / ≤3 段，去掉产品/平台名，AI 披露移到 `---` 之下，并补回原文件缺失的 `---` 分隔行（此前 diffstat 落在 commit message 里）；改动前后的 `msg-style-check` 读数与每枚 `.patch` 的 sha256 对照 = `reports/style-remediation-20261202.md`。
+
 > 状态：**2026-11-02 收尾轮修掉一处会打崩 SM8650 双 DSI 板的门控缺陷后重出；未发送**
 > （投递按 `TASKS/README.md` §7 逐次批准）。
 >

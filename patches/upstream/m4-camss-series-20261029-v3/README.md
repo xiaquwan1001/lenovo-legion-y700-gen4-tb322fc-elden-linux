@@ -1,5 +1,7 @@
 # M4-2…M4-4 camss 驱动系列 **v3**（2026-10-29 候选，**未发**）
 
+> **2026-12-02 风格整改（只动 cover 文本；`.patch` 本体 sha256 逐字节不变）**：`0000-cover-letter.patch` 压到正文 ≤30 非空行 / ≤3 段，去掉产品/平台名，AI 披露移到 `---` 之下，并补回原文件缺失的 `---` 分隔行（此前 diffstat 落在 commit message 里）；改动前后的 `msg-style-check` 读数与每枚 `.patch` 的 sha256 对照 = `reports/style-remediation-20261202.md`。
+
 面向上游 `linux-media` 的 **camss SM8750 驱动主体**，9 提交。v1 已投、v2 已整（v2 未发），本目录 = **v3 候选**：
 在 v2 基础上修掉 sashiko 自动评审剩下的 #4 两条（High 位掩码累积 / Medium 三字段数据竞争），并明确 **#8 不改**
 （vfe-gen4 与 csid_isr 的竞争已被同一把锁覆盖）。

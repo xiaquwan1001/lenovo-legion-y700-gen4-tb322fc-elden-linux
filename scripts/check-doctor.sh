@@ -50,6 +50,12 @@
 #   34-apk-install.sh tools/apk-install 自测门（plan/install/uninstall/verify + 兔子上位四连反例）[全量+fast]
 #   35-sysroot-lock.sh sysroot lock 一致门（pkgs↔lock↔sysroot/debs 三方对账 + 反作弊三连，T47）[全量+fast]
 #   36-firmware-manifest.sh 设备固件台账门（/lib/firmware 手工注入件 ↔ versions/firmware-manifest.tsv 双向 sha 对账；需 ssh，[全量]）
+#   37-board-dts-pure-upstream.sh 纯上游 schema 板级 DT 诊断数门（run A vs run C，账本命中即判绿）[全量]
+#   38-repo-boundaries.sh   repo 边界账（versions/repo-boundaries.tsv ↔ 磁盘 HEAD/kind/writable）[全量+fast]
+#   39-mail-subscriptions.sh 邮件列表订阅台账（versions/mail-subscriptions.tsv，PITFALLS #815）  [全量+fast]
+#   40-style-calibration.sh 上游风格校准（分类器 gold 13 + 规则改坏阴性对照 + 台账 7 列）      [全量+fast]
+#   41-session-archive.sh   旧会话归档索引一致（SESSIONS/ARCHIVE-INDEX.tsv ↔ 磁盘）            [全量+fast]
+#   42-send-preflight.sh    投递前组合预检（send-preflight.sh 六道门接线 + 坏输入拒发）        [全量]
 #
 # 验收用环境变量（正常使用无需设置）：
 #   ELF_ROOT=<dir>        被检查的树（默认 = 本脚本上一级）—— A/B 时指向主仓
@@ -66,7 +72,7 @@ SEC_TIMEOUT="${ELF_SEC_TIMEOUT:-600}"
 export ROOT HELPERS
 
 # 子门清单：按输出顺序排列（数字 = 与旧版 §N 对齐）。
-ALL="04-retired.sh 05-vk.sh 05e-manifest.sh 05f-abi.sh 06-hygiene.sh s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 12-modular.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 20-rootfs-image.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 24-scripts-index.sh 25-out-status.sh 26-vbmeta-b-chain.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 29-out-candidate-sha.sh 30-tasks-routing.py 31-reports-index.sh 32-userland-mirror.sh 33-reports-orphan.sh 34-apk-install.sh 35-sysroot-lock.sh 36-firmware-manifest.sh 37-board-dts-pure-upstream.sh"
+ALL="04-retired.sh 05-vk.sh 05e-manifest.sh 05f-abi.sh 06-hygiene.sh s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 12-modular.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 20-rootfs-image.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 24-scripts-index.sh 25-out-status.sh 26-vbmeta-b-chain.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 29-out-candidate-sha.sh 30-tasks-routing.py 31-reports-index.sh 32-userland-mirror.sh 33-reports-orphan.sh 34-apk-install.sh 35-sysroot-lock.sh 36-firmware-manifest.sh 37-board-dts-pure-upstream.sh 38-repo-boundaries.sh 39-mail-subscriptions.sh 40-style-calibration.sh 41-session-archive.sh 42-send-preflight.sh"
 # 2026-11-29 加 36（P3 固件清单化）：设备 /lib/firmware 手工注入件台账双向门（versions/firmware-manifest.tsv ↔
 #   设备只读 sha 对账，判定器 = scripts/firmware-audit.sh --check/--selftest；设备不可达 rc=77 诚实 SKIP 为 warn。
 #   --check 需 ssh elden-root（~2 s，设备侧只读），只进全量档（fast 档保持纯 host）。详见子门头注释。
@@ -89,7 +95,7 @@ ALL="04-retired.sh 05-vk.sh 05e-manifest.sh 05f-abi.sh 06-hygiene.sh s07-08-docs
 # 2026-11-14 加 15（M1）：INDEX §0 核对日期落后于最新会话证据 ⇒ WARN（时间序裁决的门，见 INDEX §2）。
 # 2026-11-29 加 35（T47 / 工具门禁债）：sysroot lock 一致门（pkgs↔lock↔debs；无 sysroot 时闭包核验与
 #   .pc 抽检诚实 SKIP 为 warn，不判 FAIL；纯文本 + 夹具自检 ~0.1 s，纳入 fast）。详见子门头注释。
-FAST="s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 30-tasks-routing.py 34-apk-install.sh 35-sysroot-lock.sh"
+FAST="s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 30-tasks-routing.py 34-apk-install.sh 35-sysroot-lock.sh 38-repo-boundaries.sh 39-mail-subscriptions.sh 40-style-calibration.sh 41-session-archive.sh"
 
 PROFILE=full
 ONLY=""
@@ -107,7 +113,7 @@ while [ $# -gt 0 ]; do
         printf '%-18s %s\n' "$s" "$p"
       done
       exit 0 ;;
-    -h|--help) sed -n '2,35p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,65p' "$0"; exit 0 ;;   # 到「验收用环境变量」块结束（含 38–42 的档位登记）
     *) echo "check-doctor: 未知参数 $1（支持 --staged-fast / --only N / --list / --json）" >&2; exit 2 ;;
   esac
   shift
@@ -151,6 +157,14 @@ fi
 #   full 24 s）而每门都看着正常。单门预算取「该门正常浮动上限」而不是「健康值」：§05-vk
 #   （vk 镜像扫描）11–12 s、§05f（pahole 核 vmlinux）14–15 s 是常驻重件，写 10 s 会让每次
 #   full 都喊 WARN（恒响的告警等于没告警，正是本轮要拆的「过防御」形态）。
+# 2026-12-02 加 38–42（lane A：把 2026-12-01 的六条新要求从「一次性产物」接成门）：
+#   背景 = 那六条要求当天落成脚本/台账，但除 37 外一个都没接进 doctor（grep 0 命中）⇒ 不跑就漂。
+#   实测单跑墙钟（本轮现测）：38 0.70 s / 39 0.18 s / 40 0.13 s / 41 0.15 s / 42 0.07 s。
+#   FAST 预算 = 总 6 s（现基线 3.0 s）：并发调度下这几门只占各自的时间，固把 38–41 纳入 fast
+#   （各自 ≤0.7 s 且都有反作弊）；42 只进全量档 —— 它守投递链，而一旦 FORCE=1 跑全量 --self-test
+#   就要 18 s（会让 full 档每次多两条恒响的单门墙钟 WARN）。逐门反作弊口径写在各子门头注释。
+#   未接线项（本期做不了的，缺口登记在 reports/gate-matrix-refresh-20261202.md）：
+#   mailctl / patch-claim-check 不在本 lane 文件面内。
 #   判定契约不变：判据仍只看子门输出的 [ok]/[FAIL]/[warn] 行。
 declare -A START_NS SECS_MS
 T_ALL0=$(date +%s%N)

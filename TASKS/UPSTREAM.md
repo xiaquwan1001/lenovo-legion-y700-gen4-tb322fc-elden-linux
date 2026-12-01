@@ -1,16 +1,17 @@
 ## 7. 上游化任务（M 系列，用户 2026-10-04 定：日后可合并为主线）
 
-> **★★ 2026-12-01 起「内核补丁投递暂停」（父代理自裁，非用户指令；状态更新 2026-12-01）**：
+> **★★ 2026-12-01 起「内核补丁投递暂停」（父代理自裁，非用户指令；状态更新 2026-12-01；★2026-12-02 已撤销 —— 条件③ 已闭，见下）**：
 > 12-02 三枚 binding 里 **0002 被 Luca Weiss 判 "all of these three claims are completely bogus… you run this on a completely different source tree"**、
 > **0001 被 Konrad Dybcio 判 "this is slop"**、0004 是撞 Venkat v9 天前 v2 的**重复投递**（三封已分别 withdraw/认收/撤回，MID 3644649/3644770/3954490）。
 > 根因 = 证据链自证（本地 payload 的 binding + 本地驱动当作上游）⇒ `PITFALLS #813`；「有没有人回」不能只看 patchwork comments ⇒ `PITFALLS #814`。
 > **恢复条件（三条同时满足）**：
 > - ✅ ① `scripts/patch-claim-check.sh` 落地（--patch/--grep/--self-test，实测对 0002 rc=1、对 0003 rc=0）；对 board-dts-conformance-20261201 系列全量实跑 rc=1（0002/0005 判红），单 0003 rc=0 —— 脚本本身就绪，该系列按判据仍**不得发**。
 > - ✅ ② 校验已接进发送预检：`scripts/send-preflight.sh`（apply/claim/checkpatch 三门 + 可选 rcpt 门，receipt 落 `reports/artifacts/send-preflight/`，三态 rc 0/1/2）+ `patches/upstream/SEND-TEMPLATE.sh`（强制引用 receipt：缺件/超 24 h/含 FAIL ⇒ exit 1 拒发；新建投递目录 copy 该模板）。
-> - 🟡 ③ 机判已就位：`patch-claim-check.sh --consumer-property <prop> --consumer-compatible <compat>`（scoped=0 ⇒ FAIL；`--allow-no-consumer=<理由>` 降 warn 留痕；`--self-test` 9/9）。**缺口 = `&label {}` 跨文件 override 未解析** ⇒ 通用属性（`*-supply`/`widgets`）scoped=0 时必须人工复核（`reports/patch-claim-consumers-20261201.md` §3）。0001 `vdda-supply` + `qcom,pcie-sm8550` 实测 **rc=1**，机器复现了 Konrad 的判决。
+> - ✅ ③ 机判已就位：`patch-claim-check.sh --consumer-property <prop> --consumer-compatible <compat>`（scoped=0 ⇒ FAIL；`--allow-no-consumer=<理由>` 降 warn 留痕；`--self-test` **12/12**）。**缺口 = `&label {}` 跨文件 override 未解析** ⇒ 通用属性（`*-supply`/`widgets`）scoped=0 时必须人工复核（`reports/patch-claim-consumers-20261201.md` §3）。0001 `vdda-supply` + `qcom,pcie-sm8550` 实测 **rc=1**，机器复现了 Konrad 的判决。
+>   **★2026-12-02 缺口已闭**：真因是 include 闭包只走一跳（include 边按全路径记、队列第一跳后按 basename 走 ⇒ 第 2 跳断），两行修掉；另收紧「注释行不许当消费者」（否则 `widgets` 只在注释里出现也会判绿，附专用负例 case 12）。实测 `--self-test` **12/12 rc=0**、0001 仍 **rc=1**、0003 `--consumer-property widgets` 由 rc=1 → **rc=0**（5 个真消费者 idol347/wt86518/wt86528/l8910/wt88047）。残余（未闭、不影响已测案例）：`&{/path}` 形态（上游 5 处在用，均不带 `*-supply`/`widgets`）、`&label` 块内子节点里的属性、`.dts.S` 不做 scoped 扫描 —— 逐条在 `reports/patch-claim-override-20261202.md`。
 > - ✅ ④（用户 2026-12-03 新增）发送前必须走 `scripts/send-approval.sh --request` 并拿到 `--approve`（内容指纹一致），否则 SEND 模板拒发；批准/校准落 `versions/send-approvals.tsv` / `versions/send-calibration.tsv`。
 > - ➕ 风格门：`send-preflight` 已有 **G5 msg-style**（RED 判红、WARN 只记、`--allow-verbose=<理由>` 留痕降级），判据 = `.pi/skills/upstream-kernel-style/SKILL.md`。
-> **现态：①②④ + 风格门就绪；③ 机判就位但有 override 解析缺口 ⇒ 暂停令不撤销：③ 未过前仍不发任何内核补丁（回信/issue 评论不受限）。**
+> **现态（2026-12-02 更新）：①②③④ + 风格门**全部就绪 ⇒ **暂停令撤销**（它只挂在 ③ 上）。恢复后的投递口径回到用户令：**备料 + 门禁全绿（含 `send-preflight` G1–G6）⇒ `scripts/send-approval.sh --request` 呈摘要给用户 ⇒ 拿到 `--approve`（内容指纹一致）才发**；回信/issue 评论不受限。**未做的**：撤销后尚无任何一件按新链实际投过 ⇒ 首件必须由父代理逐条盯（含 `--only 42` FORCE 自检）。
 
 > **★投递批次沿革（2026-10-31 / 11-02 / 11-04 三批）已下沉**：原文逐字在 `TASKS/sessions/2026-11-05-§7投递批次沿革-20261031至20261104.md`；逐封实发件在 `patches/upstream/*/sent/`，投递报告在 `reports/mail-send-*`。
 > **★当前一页 = `reports/upstream-status-20261125.md`（2026-11-25，取代 `-20261113`/`-20261105`/`-20261029`）**：1 件已进树 / 7 件在飞 / 2 件作废 / 1 件备料待放行；逐系列状态 + **我方欠什么** + 工具事实。同口径重复性核查 = `reports/dup-check-20261125.md`。

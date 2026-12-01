@@ -1,5 +1,7 @@
 # haptics aw86937 v3 备料（2026-11-18，**未发送**）
 
+> **2026-12-02 风格整改（只动 cover 文本；`.patch` 本体 sha256 逐字节不变）**：`0000-cover-letter.patch` 压到正文 ≤30 非空行 / ≤3 段，去掉产品/平台名，AI 披露移到 `---` 之下，并补回原文件缺失的 `---` 分隔行（此前 diffstat 落在 commit message 里）；改动前后的 `msg-style-check` 读数与每枚 `.patch` 的 sha256 对照 = `reports/style-remediation-20261202.md`。
+
 > 来源 = sashiko 对 v2 的 1 封机器评审（2026-11-17 05:46 UTC，patchwork comment
 > `27379422` / `27379419`）。本目录只做「答完 1×High + 1×Low」，**未发信**
 > （发信需用户按系列逐次批准，见 `TASKS/README.md` §7 / 待办 C4）。
