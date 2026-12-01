@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：983
+- 报告总数：987
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -39,18 +39,19 @@
 | `limbus` | 8 | `limbus-appsealing-20261129.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
+| `t82` | 8 | `t82-binding-send-dwc3-20261203.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `disk` | 6 | `disk-audit-20261126.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
-| `t82` | 6 | `t82-binding-send-dwc3-20261203.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
 | `osk` | 5 | `osk-flows-20261201.md` |
+| `t83` | 5 | `t83-device-readonly-forensics-20261203.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
@@ -66,7 +67,7 @@
 | `research` | 4 | `research-next-20261102.md` |
 | `stevia` | 4 | `stevia-127-trace-20261201.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
-| `t83` | 4 | `t83-device-window-plan-20261203.md` |
+| `t84` | 4 | `t84-phosh-1165-comment-20261203.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
@@ -92,7 +93,6 @@
 | `session` | 3 | `session-plan-20261121-night.md` |
 | `stale` | 3 | `stale-alpine-audit-docs-20261119.md` |
 | `t57` | 3 | `t57-mounts-next-experiment-20261130.md` |
-| `t84` | 3 | `t84-rotate-button-ui-20261201.md` |
 | `t9` | 3 | `t9-sampler-restored-20261121.md` |
 | `tablet` | 3 | `tablet-night-runner-dryrun-20261031.md` |
 | `todo` | 3 | `todo-next-20261118.md` |
@@ -900,6 +900,17 @@
 - `script-tidy-20261106.md` — 脚本 / 工具整理（2026-11-06 第四轮）
 - `script-audit-20261105.md` — 脚本工具审计与提速（2026-11-05）
 
+## `t82`（8）
+
+- `t82-binding-send-dwc3-20261203.md` — T82 0004 dwc3 `usb-psy-name` binding 投递报告（2026-12-03）
+- `t82-binding-whitelist-20261203.md` — T82 第二件：本地 binding 白名单 + 白名单内外分计（2026-12-03）
+- `t82-pcie-vdda-fix-20261203.md` — T82 · pcie vdda drop 项落地包（2026-12-03）
+- `t82-binding-send-20261202.md` — T82 三枚 binding 补丁投递报告（2026-12-02）
+- `t82-dt-conformance-batch2-20261201.md` — T82 第三件（batch2）：fix-binding 条目逐条坐实 + 新缺口草案
+- `t82-dt-conformance-ledger-20261201.md` — T82 第二件：45 条 dtbs_check 诊断 → 可执行台账 + 安全子集 patch 草案
+- `t82-fixdts-deviceplan-20261201.md` — T82 最后一块：fix-dts 逐条「设备窗最小动作」或「能不能改成机判」
+- `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
+
 ## `wl2868c`（8）
 
 - `wl2868c-v10-landed-20261111.md` — wl2868c v10 落地 + 投递报告（2026-11-11）
@@ -959,15 +970,6 @@
 - `dwc3-v10-plan-20261120.md` — dwc3 v9 → v10 备料方案（lane D，2026-11-20）
 - `dwc3-v9-plan-20261111.md` — dwc3 系列 v9 重构方案（Rob Herring 结构性反对 → port@0 双 endpoint + gpio-mux）
 
-## `t82`（6）
-
-- `t82-binding-send-dwc3-20261203.md` — T82 0004 dwc3 `usb-psy-name` binding 投递报告（2026-12-03）
-- `t82-binding-send-20261202.md` — T82 三枚 binding 补丁投递报告（2026-12-02）
-- `t82-dt-conformance-batch2-20261201.md` — T82 第三件（batch2）：fix-binding 条目逐条坐实 + 新缺口草案
-- `t82-dt-conformance-ledger-20261201.md` — T82 第二件：45 条 dtbs_check 诊断 → 可执行台账 + 安全子集 patch 草案
-- `t82-fixdts-deviceplan-20261201.md` — T82 最后一块：fix-dts 逐条「设备窗最小动作」或「能不能改成机判」
-- `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
-
 ## `build`（5）
 
 - `build-env-cross-vs-podman-20261128.md` — 交叉编 sysroot vs podman：长期手动管理负担评估（2026-11-28，用户提问）
@@ -1007,6 +1009,14 @@
 - `osk-voice-vosk-bridge-20261130.md` — OSK 自带语音输入键接活（Stevia 0.59 → whisper.cpp 桥）—— lane 报告（2026-11-30）
 - `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
 - `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
+
+## `t83`（5）
+
+- `t83-device-readonly-forensics-20261203.md` — T83 三件固件替换前的设备只读取证（2026-12-03）
+- `t83-device-window-plan-20261203.md` — T83 设备窗执行预案 · haptic / BDF / speaker ACF（2026-12-03，host 侧）
+- `t83-a-class-firmware-swap-20261201.md` — T83 · A 类「零成本减负 3 件」离线备件 + 可回滚脚本（2026-12-01，未上机）
+- `t83-fwgen-acf-20261201.md` — T83-A #16：speaker ACF（awinic/y700-gen4-speakers.bin）解析 + 只留 REG 段自造件判定
+- `t83-fwgen-haptic-bdf-20261201.md` — T83 · A/G 类「真自造」两件：haptic 波形 + ath12k BDF 容器（2026-12-01，host 侧）
 
 ## `tasks`（5）
 
@@ -1115,12 +1125,12 @@
 - `suspend-pcie-l2-blocker-20261020.md` — suspend 待不住的真根因：`qcom-pcie` L2 进入超时 ⇒ WiFi 重探 ⇒ 立即唤醒（2026-10-20）
 - `suspend-enable-vk128-vk129-fail-20261018.md` — 开启 CONFIG_SUSPEND 的两次尝试都失败（vk128 / vk129）——2026-10-18 晚
 
-## `t83`（4）
+## `t84`（4）
 
-- `t83-device-window-plan-20261203.md` — T83 设备窗执行预案 · haptic / BDF / speaker ACF（2026-12-03，host 侧）
-- `t83-a-class-firmware-swap-20261201.md` — T83 · A 类「零成本减负 3 件」离线备件 + 可回滚脚本（2026-12-01，未上机）
-- `t83-fwgen-acf-20261201.md` — T83-A #16：speaker ACF（awinic/y700-gen4-speakers.bin）解析 + 只留 REG 段自造件判定
-- `t83-fwgen-haptic-bdf-20261201.md` — T83 · A/G 类「真自造」两件：haptic 波形 + ath12k BDF 容器（2026-12-01，host 侧）
+- `t84-phosh-1165-comment-20261203.md` — T84 phosh #1165 评论发帖实录 — 2026-12-01/03
+- `t84-rotate-button-ui-20261201.md` — T84 第二步：旋转建议按钮 UI（layer-shell 小圆钮）+ 位置几何机判
+- `t84-rotation-suggest-mvp-20261201.md` — T84 第一步：phosh 旋转意图状态机（suggested-transform）+ 机判脚本
+- `t84-t85-upstream-verdict-20261201.md` — T84/T85 上游判定：该不该发、发到哪（含查重）— 2026-12-01/03
 
 ## `主机侧`（4）
 
@@ -1272,12 +1282,6 @@
 - `t57-mounts-next-experiment-20261130.md` — T57 下一步判别性实验设计：mounts 文本 vs `getenforce=Disabled`（2026-11-30，纯主机侧）
 - `t57-r0-selinux-refuted-20261130.md` — T57 R0 实测：AppSealing 判定线程**完全不看 SELinux**，唯一脏输入就是 mounts 文本（2026-11-30，设备只读 tracing）
 - `t57-r1-mounts-20261130.md` — T57 R1 实测：mounts 文本被洗干净后 AppSealing 照杀 ⇒ **mounts 被排除**（2026-11-30，设备写操作，已回滚）
-
-## `t84`（3）
-
-- `t84-rotate-button-ui-20261201.md` — T84 第二步：旋转建议按钮 UI（layer-shell 小圆钮）+ 位置几何机判
-- `t84-rotation-suggest-mvp-20261201.md` — T84 第一步：phosh 旋转意图状态机（suggested-transform）+ 机判脚本
-- `t84-t85-upstream-verdict-20261201.md` — T84/T85 上游判定：该不该发、发到哪（含查重）— 2026-12-01/03
 
 ## `t9`（3）
 

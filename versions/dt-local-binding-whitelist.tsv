@@ -1,0 +1,19 @@
+# path	kind	reason	reopen_when	owner_report
+# 纯上游 dtbs 门的「本地 keep-local binding」白名单（T82 第二件，2026-12-03）。
+# 行数 = 8，来源 = reports/local-binding-audit-20261201.md §0 总表结论 keep-local 的 8 个文件
+# （#3 #4 #6 #7 #8 #9 #11 #14；#19 nt36536-ts 与 #24 wl2868c 是「合入/换基线即删」的临时件，
+#  按审计结论不属 keep-local，故不入表）。
+# 语义：这些 binding 本地保留 ⇒ 它们的诊断在纯上游 schema 下必然出现，算「白名单内」；门禁
+# （scripts/gate-board-dts-pure-upstream.sh --whitelist）把诊断拆成白名单外/白名单内两栏，
+# 只有**白名单外**是未来 ratchet 的对象。
+# 约束：path 必须同时出现在门禁脚本的 LOCAL_MODIFIED_BINDINGS/LOCAL_ADDED_BINDINGS 里
+# （kind 对得上），否则门禁 ENV-FAIL；条目消失（binding 上游化或被删）就整行删掉。
+# reopen_when 必须是可判据（一个人看上游/系列状态就能回答是/否），不许写「以后再看」。
+Documentation/devicetree/bindings/display/msm/mdss-common.yaml	modified	iommus 从 mdss 必填表移出并改由 DPU 子节点承载（本板 SMMU 挂在 DPU 上，板 L2349-2358 注释），上游 binding 要求挂 mdss，两者直接对立	m8-mdss-v5-20261114 评审有结论：上游接受 iommus 挂 DPU 则随系列投出本件；被拒则板级改回挂 mdss 并上机复验后删本件	reports/local-binding-audit-20261201.md §1.3
+Documentation/devicetree/bindings/display/msm/qcom,sm8650-dpu.yaml	modified	为 dpu 节点补 iommus maxItems:1 声明（上一条的另一半，与 mdss-common.yaml 同进退）	同 mdss-common.yaml：m8-mdss-v5-20261114 评审有结论（接受则随系列投出，被拒则板级改回后删本件）	reports/local-binding-audit-20261201.md §1.4
+Documentation/devicetree/bindings/iommu/arm,smmu.yaml	modified	新增布尔属性 qcom,preserve-boot-mappings（drivers/iommu/arm/arm-smmu/arm-smmu.c:2126 在读；固件留下的活跃 DMA 映射不重置），主线 binding/驱动都没有	arm-smmu preserve-boot-mappings 的驱动+binding+Documentation/ABI 系列立项并投出（当前无在飞系列，立项即本条重开）	reports/local-binding-audit-20261201.md §1.6
+Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml	modified	新增 power-supplies + qcom,battery-current-limit-microamp + qcom,battery-voltage-min-microvolt 及 dependentRequired（drivers/leds/flash/leds-qcom-flash.c 在读写后两个；闪光时电池放电约束主线无）	leds-qcom-flash 电池约束三属性系列立项并投出（属性语义已写得可评审，随驱动投；上游接受后删本条）	reports/local-binding-audit-20261201.md §1.7
+Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml	modified	title 加 WCN7861、compatible enum 加 qcom,wcn7861-bt（本板 BT 是 wcn7861，主线 enum 与 btqca/hci_qca 驱动都不认）	WCN7861 BT 驱动系列立项合入（btqca/hci_qca 出现 wcn7861 支持即本条重开）	reports/local-binding-audit-20261201.md §1.8
+Documentation/devicetree/bindings/net/wireless/qcom,ath12k.yaml	modified	新增 qcom,msi-iova（uint64，固件固定 MSI 门铃地址）+ compatible enum 加 pci17cb,110e（本板 WiFi 是 Peach v2；注意 msi-iova 现无驱动读取）	ath12k 110e + qcom,msi-iova 系列立项合入（立项时一并裁决 msi-iova 是否连 DT 属性一起删）	reports/local-binding-audit-20261201.md §1.9
+Documentation/devicetree/bindings/phy/nxp,ptn3222.yaml	modified	新增 qcom,param-override-seq-c1（drivers/phy/phy-nxp-ptn3222.c 在读；eUSB2 redriver 的 vendor 电气时序，继承自 boot firmware）	与 phy 维护者就该序列通用性的论证有结论：接受则随系列投出；被拒则降级为驱动内置表、删 DT 属性后删本条	reports/local-binding-audit-20261201.md §1.11
+Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml	modified	新增布尔属性 qcom,battery-current-inverted（drivers/power/supply/qcom_battmgr.c:1772 在读；本机固件充电报负电流，与 power supply 约定相反），主线无此属性	qcom_battmgr 电流符号反转系列立项合入，或裁决改用别的语义表达（含改固件侧）后删 DT 属性	reports/local-binding-audit-20261201.md §1.14

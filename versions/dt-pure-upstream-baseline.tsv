@@ -1,2 +1,18 @@
 # tree_sha	run_a_diag	run_c_diag	date	kernel_base_tag
+#
+# 口径与迁移规则（2026-12-03 加，T82 白名单；历史行原样保留，不得改写/删除）：
+#  - run_c_diag = **全量**：纯上游 schema 下所有诊断行数，白名单不生效。旧行（如 45）就是这个口径，
+#    它是 gate-board-dts-pure-upstream.sh **不带 --whitelist** 时的判据，也是「24 个本地 binding 全丢」
+#    的回退检查点；gate 的 ledger_get/ledger_put 只按 ($1 tree_sha, $5 kernel_base_tag) 取键、取 $3，
+#    所以本文件可以安全地只加注释行。
+#  - 带 --whitelist 时门额外报两栏：白名单外 = run W 数、白名单内 = run C − run W，两栏相加 = 本列
+#    的 run_c_diag（可逐次核对）。这两栏**当前不写本账本**：全量与白名单外是两个口径，混进同一列
+#    会让旧基线失去意义，ratchet 也就没法判「涨/降」。
+#  - 迁移规则（白名单稳定后做，一次到位）：
+#      1) 在 kernel_base_tag 之后追加两列 run_c_outside / run_c_inside（NF 从 5 变 7，旧行补 `-`），
+#         语义 = same tree_sha + tag 的 --whitelist 实测值，且必须满足 outside + inside = 该行 run_c_diag；
+#      2) 新口径生效后，run_c_diag 列冻结为「口径校验列」（不再单独判红），判据切到 run_c_outside；
+#      3) 若白名单某条被上游化/删除 ⇒ 白名单内数下降、全量数同步下降 ⇒ 更新三列并刷新 date，
+#         绝不出现「白名单外下降而白名单内不变」的行（那说明是漏计，不是真递减）。
+#  - 白名单内容 = versions/dt-local-binding-whitelist.tsv（8 条 keep-local，逐条带 reopen_when）。
 a6726a2def8f12b625e851930149c6be8fa82146	1	45	2026-12-01	v7.3.6-base

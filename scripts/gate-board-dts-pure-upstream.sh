@@ -11,17 +11,33 @@
 #
 # 用法:
 #   scripts/gate-board-dts-pure-upstream.sh [--tree <内核树>] [--jobs N] [--keep]
-#                                           [--expect N] [--self-test]
+#                                           [--expect N] [--whitelist] [--self-test]
 #   --tree <dir>   被检内核树（默认 build/replay-20261129/pristine-7.3.6），取其 HEAD 建 worktree
 #   --jobs N       make -j（默认 4：门禁是后台活，预算见 build-slot）
 #   --keep         worktree + obj 都留着（复跑省一次全量 schema 生成）
-#   --expect N     run C 诊断数必须等于 N，否则 rc=1（显式接受/钉住一个新基线时用）
-#   --self-test    自检：干净板 DTS 必须 rc=0；只加一个未声明属性必须 run C +1 且 rc=1
+#   --expect N     run C 诊断数必须等于 N，否则 rc=1（显式接受/钉住一个新基线时用）；
+#                  --whitelist 下判的是**白名单外**那一栏
+#   --whitelist    白名单模式：见下「白名单」段，多一轮 run W，把诊断拆成两栏
+#   --self-test    自检：干净板 DTS 必须 rc=0；只加一个未声明属性必须 run C +1 且 rc=1；
+#                  白名单正例两栏相加 = 全量；白名单去掉一条必须让「白名单外」+N>0 且 rc=1
+#
+# 白名单（T82 第二件，2026-12-03）:
+#   哪些本地 binding 是**明知没有上游出口、故意留着**的，记在
+#   versions/dt-local-binding-whitelist.tsv（path/kind/reason/reopen_when/owner_report 五列，
+#   逐条带可判的重开条件；来源 = reports/local-binding-audit-20261201.md 的 8 个 keep-local）。
+#   --whitelist 在 run C（纯上游 schema）之上把这 8 个 binding 回填，再跑一轮 run W：
+#     白名单外诊断 = run W 数（这些才是该继续往上游化/修 DT 的真差集，未来 ratchet 的对象）
+#     白名单内诊断 = run C 数 − run W 数（白名单件兜住的诊断，恒可核对相加 = 全量）
+#   不带 --whitelist ⇒ 与本选项加入前逐字一致：只跑 run A/run C，只报全量数，
+#   versions/dt-pure-upstream-baseline.tsv 的旧基线（45 = 全量口径）照旧生效。
+#   白名单模式的判据：给 --expect 判白名单外；不给 --expect 只报数不判、且不写账本
+#   （账本的 run_c_diag 是全量口径，混写会让旧基线失去意义；白名单稳定后另行立基线）。
 #
 # 跑法（两个 run，同一份 obj，换了 schema 就强制重生成，PITFALLS #696）:
 #   run A = 树内原样 binding                 （今天 = 自带 6 新增 + 改过的 binding）
 #   run C = 纯上游 schema：把本地改过的 binding 逐个 `git checkout <基线 tag>` 回退，
 #           再删掉本地新增的 6 个 binding（清单见下面两个数组，逐条可审）
+#   run W = 只在 --whitelist 时跑：run C + `git checkout HEAD -- <白名单 path>`（回填白名单件）
 #   每轮: rm -f $OBJ/Documentation/devicetree/bindings/processed-schema.json
 #         make -j$JOBS -C $WT ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=$OBJ \
 #              CHECK_DTBS=1 W=1 qcom/sm8750-lenovo-elden.dtb
@@ -41,12 +57,14 @@
 #   打印（好事，但基线要跟着走）；上升 → **不覆盖基线**，rc=1（修好，或 `--expect N` 显式接受）。
 #
 # 预算：一次完整跑（两个 run，冷 obj）≈ 1–2 min（schema 生成占大头，-j6）；带 --keep 复跑
-#       只重建 dtb ≈ 20 s。selftest = 正反两例 ≈ 2–3 min（第二个例子复用同一个 obj）。
+#       只重建 dtb ≈ 20 s。--whitelist 多一轮 run W（≈ +40 s）。selftest = 四个例子（正例/注入
+#       反例/白名单正例/白名单减一条反例），复用同一个 obj ≈ 6–10 min。
 #
 # 环境变量（自检/调用方用，正常使用不需设）:
 #   GATE_PURE_TAG=<tag>           基线 tag，默认 v7.3.6-base（本树里 pristine linux-7.3.6 的标记名）
 #   GATE_PURE_WT_ROOT=<dir>       worktree/obj/日志根，默认 /tmp/gtboard（日志目录恒留）
 #   GATE_PURE_TSV=<file>          基线账本路径，默认 <repo>/versions/dt-pure-upstream-baseline.tsv
+#   GATE_PURE_WHITELIST=<file>    白名单路径，默认 <repo>/versions/dt-local-binding-whitelist.tsv
 #   GATE_PURE_INJECT_BROKEN_DTS=1 只给 --self-test 用：往板 DTS 的 gpio-keys 节点插一个未声明属性
 #
 # 约束: 不联网；不改被检树（只在 /tmp 下建 worktree）；不 commit；写盘 = 上述 /tmp 目录 + TSV。
@@ -62,10 +80,12 @@ BOARD_DTB=qcom/sm8750-lenovo-elden.dtb
 CROSS=aarch64-linux-gnu-
 WT_ROOT="${GATE_PURE_WT_ROOT:-/tmp/gtboard}"
 TSV="${GATE_PURE_TSV:-$ROOT/versions/dt-pure-upstream-baseline.tsv}"
+WL_FILE="${GATE_PURE_WHITELIST:-$ROOT/versions/dt-local-binding-whitelist.tsv}"
 
 JOBS=4
 KEEP=0
 EXPECT=""
+WL=0
 TREE=""
 SELFTEST=0
 INJECT="${GATE_PURE_INJECT_BROKEN_DTS:-0}"
@@ -111,7 +131,8 @@ die_env() { say "ENV-FAIL: $*" >&2; exit 2; }
 hr() { printf '%s\n' "----------------------------------------------------------------"; }
 
 usage() {
-	sed -n '3,52p' "$SELF" | sed 's/^# \{0,1\}//'
+	# 打印文件头的注释块（从第 3 行起，遇到第一行非注释就停），头注释怎么长都不用改行号
+	awk 'NR<3 {next} /^#/ {sub(/^# ?/, ""); print; next} {exit}' "$SELF"
 	exit 0
 }
 
@@ -253,6 +274,53 @@ revert_bindings() {
 	return "$rc"
 }
 
+# ---------------------------------------------------------------- 白名单（--whitelist）
+
+WL_PATH=()	# 白名单里的 binding 路径（相对树根）
+WL_KIND=()
+
+in_list() {
+	local x="$1" i; shift
+	for i in "$@"; do [ "$i" = "$x" ] && return 0; done
+	return 1
+}
+
+# 白名单读入 + 与脚本内两个本地 binding 数组对表（对不上就是两份文件漂移，ENV-FAIL 先修）
+load_whitelist() {
+	[ -f "$WL_FILE" ] || die_env "白名单不存在: $WL_FILE（GATE_PURE_WHITELIST 覆盖）"
+	local p k reason reopen owner lineno=0 rows=0
+	while IFS=$'\t' read -r p k reason reopen owner; do
+		lineno=$((lineno + 1))
+		case "$p" in ''|'#'*) continue ;; esac
+		[ -n "$k" ] && [ -n "$reason" ] && [ -n "$reopen" ] && [ -n "$owner" ] \
+			|| die_env "白名单第 $lineno 行缺列（要 5 列 path/kind/reason/reopen_when/owner_report）"
+		case "$k" in
+		modified) in_list "$p" "${LOCAL_MODIFIED_BINDINGS[@]}" \
+			|| die_env "白名单 $p kind=modified 但不在 LOCAL_MODIFIED_BINDINGS（先同步脚本数组）" ;;
+		added) in_list "$p" "${LOCAL_ADDED_BINDINGS[@]}" \
+			|| die_env "白名单 $p kind=added 但不在 LOCAL_ADDED_BINDINGS（先同步脚本数组）" ;;
+		*) die_env "白名单 $p kind=$k 非 modified|added" ;;
+		esac
+		WL_PATH+=("$p")
+		WL_KIND+=("$k")
+		rows=$((rows + 1))
+	done <"$WL_FILE"
+	[ "$rows" -gt 0 ] || die_env "白名单没有数据行: $WL_FILE"
+	say "白名单: $rows 条（$WL_FILE）"
+}
+
+# run C 之上把白名单件回填（modified 与 added 都是 `checkout HEAD --`：两者在 HEAD 都有文件）
+restore_whitelist() {
+	local i f rc=0
+	for i in "${!WL_PATH[@]}"; do
+		f="${WL_PATH[$i]}"
+		timeout -k 5 120 git -C "$WT" checkout HEAD -- "$f" >>"$LOGDIR/whitelist.log" 2>&1 \
+			|| { say "  白名单回填失败: $f（见 whitelist.log）"; rc=1; }
+	done
+	say "  run W schema 来源: run C（纯上游）之上回填白名单 ${#WL_PATH[@]} 个本地保留 binding"
+	return "$rc"
+}
+
 # ---------------------------------------------------------------- 基线账本
 
 # ledger_get <sha> <tag> → 打印该键的 run_c_diag（没有就打印空）
@@ -290,6 +358,7 @@ inject_broken_property() {
 
 run_gate() {
 	preflight
+	[ "$WL" = 1 ] && load_whitelist
 	local sha
 	sha="$(git -C "$TREE" rev-parse HEAD)"
 	setup_worktree
@@ -344,53 +413,101 @@ run_gate() {
 	say "  诊断 $diag_c 条（dtc W=1 warning 另 $dtcw_c 条）"
 	show_diag_tail "$LOGDIR/run-c.log"
 
+	# run W（仅 --whitelist）：run C 之上回填白名单件 ⇒ 白名单件兜住的诊断消失，剩下的就是白名单外
+	local diag_w="" dtcw_w="" inside="" outside=""
+	if [ "$WL" = 1 ]; then
+		say ""
+		say "[run W] 纯上游 $KERNEL_BASE_TAG schema + 白名单 ${#WL_PATH[@]} 个本地保留 binding"
+		rc=0; restore_whitelist || rc=1
+		local rc_w=0
+		rc_w=0; run_dtbs "$LOGDIR/run-w.log" || rc_w=$?
+		if [ "$rc_w" != 0 ]; then
+			say "  构建/校验失败（日志 run-w.log）"
+			return 1
+		fi
+		diag_w="$DIAG"; dtcw_w="$DTCW"
+		say "  诊断 $diag_w 条（dtc W=1 warning 另 $dtcw_w 条）"
+		show_diag_tail "$LOGDIR/run-w.log"
+		outside="$diag_w"
+		inside=$((diag_c - diag_w))
+		if [ "$inside" -lt 0 ]; then
+			say "  口径异常: run W($diag_w) > run C($diag_c) —— 回填白名单件反而多了诊断，说明白名单/数组或树不一致"
+			return 1
+		fi
+	fi
+
 	hr
 	say "run A（树内原样 binding）       诊断 = $diag_a"
 	say "run C（纯上游 $KERNEL_BASE_TAG schema）诊断 = $diag_c"
-	say "  （两轮 dtc W=1 warning: $dtcw_a / $dtcw_c，不计入诊断）"
+	if [ "$WL" = 1 ]; then
+		say "run W（纯上游 + 白名单 ${#WL_PATH[@]} 件）诊断 = $diag_w"
+		say "白名单外诊断 = $outside"
+		say "白名单内诊断 = $inside"
+		say "  （白名单外 + 白名单内 = $((outside + inside))，应等于 run C = $diag_c；白名单 $WL_FILE）"
+		say "  （dtc W=1 warning: A $dtcw_a / C $dtcw_c / W $dtcw_w，不计入诊断）"
+	else
+		say "  （两轮 dtc W=1 warning: $dtcw_a / $dtcw_c，不计入诊断）"
+	fi
 	say "  树 sha $sha；日志 $LOGDIR/run-{a,c}.log"
 
-	# 判据 + 记账
+	# 判据 + 记账（--whitelist 下判的是白名单外那一栅）
 	local prev="" verdict_rc=0
-	prev="$(ledger_get "$sha" "$KERNEL_BASE_TAG")"
-	if [ -n "$EXPECT" ]; then
-		if [ "$diag_c" = "$EXPECT" ]; then
-			say "判据: run C = $diag_c = --expect $EXPECT ✅"
-			ledger_put "$sha" "$diag_a" "$diag_c"
-		else
-			say "判据: run C = $diag_c ≠ --expect $EXPECT ❌（诊断涨了就是门红；确认接受请改 --expect 并更新基线）"
-			verdict_rc=1
-		fi
-	elif [ -n "$prev" ]; then
-		if [ "$diag_c" -gt "$prev" ]; then
-			say "判据: run C = $diag_c > 基线 $prev ❌（基线不覆盖，先修 DT/binding；显式接受用 --expect $diag_c）"
-			verdict_rc=1
-		elif [ "$diag_c" -lt "$prev" ]; then
-			say "判据: run C = $diag_c < 基线 $prev —— 递减，基线更新 ✅"
-			ledger_put "$sha" "$diag_a" "$diag_c"
-		else
-			say "判据: run C = $diag_c = 基线 $prev ✅（刷新 date）"
-			ledger_put "$sha" "$diag_a" "$diag_c"
-		fi
-	else
-		say "判据: 该树 sha 首次记账（run C = $diag_c），已写 $TSV"
-		ledger_put "$sha" "$diag_a" "$diag_c"
+	local judged="$diag_c" judge_name="run C"
+	if [ "$WL" = 1 ]; then
+		judged="$outside"; judge_name="白名单外"
 	fi
-	[ "$rc" = 0 ] || verdict_rc=1	# binding 回退有失败 ⇒ 数字不可信，判红
+	if [ -n "$EXPECT" ]; then
+		if [ "$judged" = "$EXPECT" ]; then
+			say "判据: $judge_name = $judged = --expect $EXPECT ✅"
+			[ "$WL" = 1 ] || ledger_put "$sha" "$diag_a" "$diag_c"
+		else
+			say "判据: $judge_name = $judged ≠ --expect $EXPECT ❌（诊断涨了就是门红；确认接受请改 --expect 并更新基线）"
+			verdict_rc=1
+		fi
+	elif [ "$WL" = 1 ]; then
+		say "判据: 白名单模式未给 --expect ⇒ 只报数不判（白名单外 = $outside，白名单内 = $inside）"
+		say "  （不写 $TSV：账本 run_c_diag 是全量口径，混写会让旧基线失去意义；白名单稳定后另立基线）"
+	else
+		prev="$(ledger_get "$sha" "$KERNEL_BASE_TAG")"
+		if [ -n "$prev" ]; then
+			if [ "$diag_c" -gt "$prev" ]; then
+				say "判据: run C = $diag_c > 基线 $prev ❌（基线不覆盖，先修 DT/binding；显式接受用 --expect $diag_c）"
+				verdict_rc=1
+			elif [ "$diag_c" -lt "$prev" ]; then
+				say "判据: run C = $diag_c < 基线 $prev —— 递减，基线更新 ✅"
+				ledger_put "$sha" "$diag_a" "$diag_c"
+			else
+				say "判据: run C = $diag_c = 基线 $prev ✅（刷新 date）"
+				ledger_put "$sha" "$diag_a" "$diag_c"
+			fi
+		else
+			say "判据: 该树 sha 首次记账（run C = $diag_c），已写 $TSV"
+			ledger_put "$sha" "$diag_a" "$diag_c"
+		fi
+	fi
+	[ "$rc" = 0 ] || verdict_rc=1	# binding 回退/白名单回填有失败 ⇒ 数字不可信，判红
 	return "$verdict_rc"
 }
 
 # ---------------------------------------------------------------- 自检
 
-# 两面都真跑：干净板 DTS 必须 rc=0；只加一个未声明属性必须 run C +1 且 rc=1。
+# report_field <日志> <标签> → 从门输出里取「<标签> = N」的 N（取最后一条）
+report_field() {
+	sed -n "s/^$2 = \([0-9][0-9]*\)\$/\1/p" "$1" | tail -1
+}
+
+# 四面都真跑：① 干净板 DTS 必 rc=0；② 只加一个未声明属性必 run C +1 且 rc=1；
+# ③ 白名单模式两栅相加 = 全量 run C（白名单没有重复/多余计入）；
+# ④ 白名单去掉一条 ⇒ 白名单外 +N（N>0）且 rc=1（即 --expect 判的是白名单外那一栅）。
 self_test() {
 	local st_root="$WT_ROOT-selftest"
 	local pos_tsv="$st_root/pos.tsv" neg_tsv="$st_root/neg.tsv"
 	local pos_rc=0 neg_rc=0 pos_c="" neg_c=""
+	local wl_rc=0 wlred_rc=0 wl_out="" wl_in="" red_out="" red_in="" red_n=""
 	rm -rf "$st_root"; mkdir -p "$st_root"
 
 	# 正例：仓库真树、真板 DTS、原样 binding ⇒ rc=0（首次记账）
-	say "[self-test 1/2] 正例（未改动的板 DTS）期望 rc=0"
+	say "[self-test 1/4] 正例（未改动的板 DTS）期望 rc=0"
 	GATE_PURE_WT_ROOT="$st_root/wt" GATE_PURE_TSV="$pos_tsv" \
 		bash "$SELF" --tree "$TREE" --jobs "$JOBS" --keep >"$st_root/positive.log" 2>&1 || pos_rc=$?
 	pos_c="$(awk -F'\t' '!/^#/ && NF>=5 {v=$3} END{print v}' "$pos_tsv" 2>/dev/null || true)"
@@ -401,25 +518,64 @@ self_test() {
 	# 判红方式就用门自己的 --expect：把**正例实测数**当基线钉住，坏件多一条就红
 	# ⇒ 同时证明了两件事：门会红；计数是节点粒度（不是「整个 DTB 一刀切」）。
 	local expect_neg=""
-	[ -n "$pos_c" ] && expect_neg=$((pos_c + 1))
-	say "[self-test 2/2] 反例（gpio-keys 加一个未声明属性）期望 run C = $pos_c + 1，rc=1"
+	expect_neg=$((pos_c + 1))
+	say "[self-test 2/4] 反例（gpio-keys 加一个未声明属性）期望 run C = $pos_c + 1，rc=1"
 	GATE_PURE_WT_ROOT="$st_root/wt" GATE_PURE_TSV="$neg_tsv" GATE_PURE_INJECT_BROKEN_DTS=1 \
 		bash "$SELF" --tree "$TREE" --jobs "$JOBS" --keep --expect "$pos_c" \
 		>"$st_root/negative.log" 2>&1 || neg_rc=$?
 	neg_c="$(grep -oE '^run C.*诊断 = [0-9]+' "$st_root/negative.log" | grep -oE '[0-9]+$' || true)"
 	say "   实际 rc=$neg_rc，run C = ${neg_c:-?}（日志 $st_root/negative.log）"
 
-	# 清掉自检的 worktree/obj，日志与两份 tsv 留着当证据
+	# 白名单正例：真白名单 ⇒ rc=0，两栅相加必定 = 全量 run C（白名单件互不重复计入）
+	say "[self-test 3/4] 白名单正例（$WL_FILE）期望 rc=0 且 白名单外+白名单内 = 全量 $pos_c"
+	GATE_PURE_WT_ROOT="$st_root/wt" GATE_PURE_TSV="$st_root/wl.tsv" \
+		bash "$SELF" --tree "$TREE" --jobs "$JOBS" --keep --whitelist \
+		>"$st_root/whitelist.log" 2>&1 || wl_rc=$?
+	wl_out="$(report_field "$st_root/whitelist.log" 白名单外诊断)"
+	wl_in="$(report_field "$st_root/whitelist.log" 白名单内诊断)"
+	say "   实际 rc=$wl_rc，白名单外 = ${wl_out:-?}，白名单内 = ${wl_in:-?}（日志 $st_root/whitelist.log）"
+
+	# 白名单反例：把第一条从白名单删掉 ⇒ 那一件兜住的诊断回到白名单外（+N，N>0），
+	# 拿白名单正例的「白名单外」当 --expect 就必红 ⇒ 同时证明 --expect 判的是白名单外那一栅。
+	local red_wl="$st_root/whitelist-minus-one.tsv" dropped=""
+	dropped="$(awk -F'\t' '!/^#/ && NF {print $1; exit}' "$WL_FILE")"
+	awk -F'\t' -v d="$dropped" 'BEGIN{done=0}
+		/^#/ || NF==0 {print; next}
+		!done && $1==d {done=1; next}
+		{print}' "$WL_FILE" >"$red_wl"
+	say "[self-test 4/4] 白名单反例（删掉 $dropped）期望 白名单外 = ${wl_out:-?} + N（N>0），rc=1"
+	GATE_PURE_WT_ROOT="$st_root/wt" GATE_PURE_TSV="$st_root/wlneg.tsv" GATE_PURE_WHITELIST="$red_wl" \
+		bash "$SELF" --tree "$TREE" --jobs "$JOBS" --keep --whitelist --expect "${wl_out:-0}" \
+		>"$st_root/whitelist-neg.log" 2>&1 || wlred_rc=$?
+	red_out="$(report_field "$st_root/whitelist-neg.log" 白名单外诊断)"
+	red_in="$(report_field "$st_root/whitelist-neg.log" 白名单内诊断)"
+	[ -n "$red_out" ] && [ -n "$wl_out" ] && red_n=$((red_out - wl_out))
+	say "   实际 rc=$wlred_rc，白名单外 = ${red_out:-?}（N = ${red_n:-?}），白名单内 = ${red_in:-?}（日志 $st_root/whitelist-neg.log）"
+
+	# 清掉自检的 worktree/obj，日志与账本留着当证据
 	git -C "$TREE" worktree remove --force "$st_root/wt/wt" >/dev/null 2>&1 || rm -rf "$st_root/wt/wt"
 	git -C "$TREE" worktree prune >/dev/null 2>&1 || true
 	rm -rf "$st_root/wt/obj"
 
 	hr
-	if [ "$pos_rc" = 0 ] && [ "$neg_rc" = 1 ] && [ -n "$neg_c" ] && [ "$neg_c" = "$expect_neg" ]; then
-		say "SELF-TEST PASS：正例 rc=0（run C=$pos_c），反例 rc=1（run C=$neg_c = $pos_c+1）"
+	local ok=1 why=""
+	[ "$pos_rc" = 0 ] || { ok=0; why="$why 正例 rc=$pos_rc"; }
+	[ "$neg_rc" = 1 ] && [ -n "$neg_c" ] && [ "$neg_c" = "$expect_neg" ] \
+		|| { ok=0; why="$why 注入反例 rc=$neg_rc run C=${neg_c:-?}（期望 1 / $expect_neg）"; }
+	[ "$wl_rc" = 0 ] || { ok=0; why="$why 白名单正例 rc=$wl_rc"; }
+	[ -n "$wl_out" ] && [ -n "$wl_in" ] && [ $((wl_out + wl_in)) = "$pos_c" ] \
+		|| { ok=0; why="$why 白名单两栅 ${wl_out:-?}+${wl_in:-?} ≠ 全量 $pos_c"; }
+	[ "$wlred_rc" = 1 ] || { ok=0; why="$why 白名单反例 rc=$wlred_rc（期望 1）"; }
+	[ -n "$red_out" ] && [ -n "$red_in" ] && [ $((red_out + red_in)) = "$pos_c" ] \
+		|| { ok=0; why="$why 白名单反例两栅 ${red_out:-?}+${red_in:-?} ≠ 全量 $pos_c"; }
+	[ -n "$red_n" ] && [ "$red_n" -gt 0 ] \
+		|| { ok=0; why="$why 删一条后白名单外未增（N=${red_n:-?}）"; }
+	if [ "$ok" = 1 ]; then
+		say "SELF-TEST PASS：正例 rc=0（run C=$pos_c），注入反例 rc=1（run C=$neg_c = $pos_c+1），"
+		say "                 白名单两栅 $wl_out+$wl_in=$pos_c（rc=0），删掉一条后白名单外 $wl_out→$red_out（+$red_n）且 rc=1"
 		return 0
 	fi
-	say "SELF-TEST FAIL：期望 rc 0/1 且反例 run C=$expect_neg；实际 rc $pos_rc/$neg_rc，run C ${pos_c:-?}/${neg_c:-?}"
+	say "SELF-TEST FAIL：$why"
 	return 1
 }
 
@@ -432,6 +588,7 @@ while [ "$#" -gt 0 ]; do
 		--jobs) [ "$#" -ge 2 ] || die_env "--jobs 需要参数"; JOBS="$2"; shift 2 ;;
 		--expect) [ "$#" -ge 2 ] || die_env "--expect 需要参数"; EXPECT="$2"; shift 2 ;;
 		--keep) KEEP=1; shift ;;
+		--whitelist) WL=1; shift ;;
 		--self-test) SELFTEST=1; shift ;;
 		-h|--help) usage ;;
 		*) die_env "未知参数 $1（--help 看用法）" ;;
@@ -447,6 +604,7 @@ TREE="$(readlink -f "$TREE")"
 
 if [ "$SELFTEST" = 1 ]; then
 	[ -z "$EXPECT" ] || die_env "--self-test 不接受 --expect（自检自己算期望值）"
+	[ "$WL" = 0 ] || die_env "--self-test 不接受 --whitelist（自检第 3/4 例自己带）"
 	rc=0
 	self_test || rc=$?
 	exit "$rc"
