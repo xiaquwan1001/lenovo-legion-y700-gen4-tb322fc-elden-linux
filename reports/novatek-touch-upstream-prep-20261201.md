@@ -171,3 +171,15 @@ lane 报告 `reports/upstream-readiness-audit-20261201.md` §3 N1 的原话是�
 - **报备**：`out/mail-20261201/SENT.md` §10（Message-ID `<179611371702.1830771.5623175931444724109@mail.ustc.edu.cn>`，Sent Items #424，7 收件人，AI 披露在正文末）。
 - **归档复核待下一轮**：lore 仍 Anubis；marc.info `l=linux-input&s=NT36536` 发后 2 min 无命中（索引滞后）。
 - **纪律**：回信之前**不动第 5 枚**（固件下载 ≈417 行），避免白写；`patches/upstream/nt36536-ts-20261201/SEND.sh` 仍是 4/5 rc=3 拒发。
+
+## 13. 备料进度 ③（2026-12-01 16:5xZ）：NT36536 解码 + binding compatible，共 6/7 枚
+
+| # | 内容 | 门禁（空 7.4-rc5 worktree 复跑） |
+|---|---|---|
+| 5 | `chip_data` 扩成 `{chip_id, max_touches, report_touches}`；NT11205 解码搬进 `nvt_ts_report_nt11205()`；**新增 NT36xxx 解码**（108 B 载荷 + 校验字节、记录从 offset 1 起、16 位大端、`b[5]`=width）+ 包补码校验（`~sum(buf[1..64])+1 == buf[65]`）；**参数块改为「chip_id 为 0 就不读」**（NT36536 几何走 DT、槽位走 chip data）；无参数块时 IRQ 类型取 DT 的 `interrupts` | apply rc=0；三模块 `W=1` **0 warning**；`checkpatch --strict` **0E/0W** |
+| 6 | binding 枚举加 `novatek,nt36536-ts` | `dt_binding_check` **rc=0**；`checkpatch` **0E/0W** |
+
+- 累计：**6/6 apply rc=0**（空树上逐枚 apply 全 OK）、三模块编译 0 warning、binding 检查绿。
+- 剩下第 7 枚（no-flash 固件下载 ≈417 行 + `firmware-name`）**故意不动**：等 `linux-input` 对 §12 那封问信的回答（`out/mail-20261201/SENT.md` §10）。
+- **上机验证方案已写进系列 README**（第 7 枚段）：本机 DT 现在绑的是独立驱动 `novatek-nvt36xxx-spi`，两者不能同时绑同一节点 ⇒ 验证必须「换 compatible + 关掉老驱动的 Kconfig + `evtest` 真有触点才算过 + RAM 起新核前先部署整套 `/lib/modules/<UTS>`」。
+- 一个 checkpatch 副作用值得记：**DT binding 的改动每次都逼出「必须单独一枚」**（`--strict` 直接告警），所以系列里 binding 是 4 与 6 两枚独立提交。

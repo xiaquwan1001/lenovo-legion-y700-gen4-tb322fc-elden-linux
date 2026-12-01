@@ -1,7 +1,7 @@
 From 540033165b390a43ca5e066a4b3dd215aa45cf34 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 1 Dec 2026 16:22:11 +0800
-Subject: [PATCH 4/4] dt-bindings: input: novatek,nvt-ts - allow SPI wiring
+Subject: [PATCH 4/6] dt-bindings: input: novatek,nvt-ts - allow SPI wiring
 
 The controllers described by this binding can be connected over SPI as well
 as over I2C, so reference spi-peripheral-props.yaml and add a SPI example.
