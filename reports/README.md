@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1073
+- 报告总数：1081
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `upstream` | 42 | `upstream-human-replies-20261202.md` |
-| `droidloom` | 36 | `droidloom-upgrade-55-prep-20261202.md` |
+| `droidloom` | 37 | `droidloom-55-upgrade-20261203.md` |
 | `mail` | 34 | `mail-bounce-audit-20261201.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `comm` | 30 | `comm-track-20261130-b.md` |
@@ -25,8 +25,8 @@
 | `mobian` | 15 | `mobian-bengalos-desktop-baseline-20261202.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `device` | 13 | `device-desktop-stack-deviations-20261202.md` |
+| `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
-| `phoc` | 12 | `phoc-059-rebase-build-20261202.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `t82` | 11 | `t82-binding-send-20261202.md` |
 | `comms` | 10 | `comms-track-20261129-b.md` |
@@ -42,6 +42,7 @@
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `osk` | 8 | `osk-drag-handle-ownership-20261202.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
+| `stevia` | 8 | `stevia-059-rebase-build-20261203.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
@@ -50,8 +51,8 @@
 | `d10` | 6 | `d10-monitor-20261202-b.md` |
 | `disk` | 6 | `disk-audit-20261126.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
-| `stevia` | 6 | `stevia-059-rebase-prep-20261202.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
+| `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
@@ -61,7 +62,6 @@
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
 | `bot` | 4 | `bot-lowrisk-fixes-20261202-b.md` |
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
-| `desktop` | 4 | `desktop-baseline-gate-20261202.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
 | `gesture` | 4 | `gesture-apk-flows-20261201.md` |
 | `host` | 4 | `host-stability-20261023.md` |
@@ -83,7 +83,9 @@
 | `cc` | 3 | `cc-page-switch-visual-20261201.md` |
 | `external` | 3 | `external-scan-20261112.md` |
 | `firmware` | 3 | `firmware-blob-reimplementation-feasibility-20261201.md` |
+| `forky` | 3 | `forky-abi20-abi21-rebuild-20261203.md` |
 | `g3` | 3 | `g3-claim-audit-20261129.md` |
+| `gitlab` | 3 | `gitlab-d-round-final-20261203.md` |
 | `gmobile` | 3 | `gmobile-075-elden-deploy-20261129.md` |
 | `grub` | 3 | `grub-rehash-20261115.md` |
 | `hexagonrpcd` | 3 | `hexagonrpcd-heap-oob-20261127.md` |
@@ -124,14 +126,13 @@
 | `elden` | 2 | `elden-dts-v12-prep-20261201.md` |
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
-| `forky` | 2 | `forky-baseline-claim-audit-20261202.md` |
 | `gate` | 2 | `gate-matrix-refresh-20261202.md` |
-| `gitlab` | 2 | `gitlab-d-round-replies-20261202.md` |
 | `gtk4` | 2 | `gtk4-row-activation-automation-20261130.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
 | `lanes` | 2 | `lanes-consolidated-20261101.md` |
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
+| `mdss` | 2 | `mdss-v6-bot-triage-20261203.md` |
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
@@ -225,7 +226,6 @@
 | `mailbox` | 1 | `mailbox-cleanup-20261102.md` |
 | `mailctl` | 1 | `mailctl-20261201.md` |
 | `mainline` | 1 | `mainline-upstream-audit-20261122.md` |
-| `mdss` | 1 | `mdss-int2-evidence-20261113.md` |
 | `migration` | 1 | `migration-rebuild-audit-20261017.md` |
 | `misc` | 1 | `misc-20261117.md` |
 | `moonlight` | 1 | `moonlight-client-deploy-20261127.md` |
@@ -434,8 +434,9 @@
 - `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
 - `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
 
-## `droidloom`（36）
+## `droidloom`（37）
 
+- `droidloom-55-upgrade-20261203.md` — droidloom 54→55 上机（T94，2026-12-03 设备窗）
 - `droidloom-upgrade-55-prep-20261202.md` — droidloom 54→55 升级件准备（修 004 判据 + 上游 55 物料核对 + 上机/回滚步骤）
 - `droidloom-rotation-20261130.md` — droidloom「旋转后 Android 分辨率 / 布局不对」定位（2026-11-30，子代理上机）
 - `droidloom-rotation-fix-20261130.md` — droidloom「旋转后合成空间不跟随」补丁（2026-11-30，叶级执行回执）
@@ -765,6 +766,22 @@
 - `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
 - `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
 
+## `phoc`（13）
+
+- `phoc-059-rebase-device-20261203.md` — phoc 0.59.0-rebase 件上机（T92，2026-12-03）
+- `phoc-059-rebase-build-20261202.md` — T88-P4 · phoc 0.59.0 补丁 rebase + sid sysroot 交叉编（lane F，2026-12-02）
+- `phoc-input-popup-mr-prep-20261202.md` — phoc `zwp_input_popup_surface_v2` —— MR 备料（rebase + 门禁 + 描述，未投递）
+- `phoc-text-input-relay-source-audit-20261202.md` — Research: phoc text-input → OSK 链路源码审计（set_cursor_rectangle / enable-disable）
+- `phoc-xwayland-path-fix-20261130.md` — phoc 0.59 Xwayland 路径修正（T72 / PITFALLS #787）— 2026-11-30
+- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
+- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
+- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
+- `phoc-ime-popup-mr-20261129.md` — phoc IME popup MR 底稿（T28 P2）— 2026-11-29
+- `phoc-ime-popup-probe-20261129.md` — phoc IME popup 探针 lane 报告 — 2026-11-29 晚
+- `phoc-ime-popup-visible-20261129.md` — phoc IME popup「协议层过、可视层不出现」+ T3 定因与修复验证（lane G）
+- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
+- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
+
 ## `m3`（12）
 
 - `m3-v5-selfcontained-20261031.md` — M3 v5 系列自足性门禁 + cover letter — 2026-10-31
@@ -779,21 +796,6 @@
 - `m3-6-wireless-slice-20261013.md` — M3-6 无线片：就绪化 + M4 无线立项建议（2026-10-13）
 - `m3-missing-support-matrix-20261013.md` — M3 缺口矩阵 — 板 DTS 依赖项的上游支持面（2026-10-13）
 - `m3-series-plan-20261013.md` — M3 板支持系列 — 拆分计划与验收口径（2026-10-13）
-
-## `phoc`（12）
-
-- `phoc-059-rebase-build-20261202.md` — T88-P4 · phoc 0.59.0 补丁 rebase + sid sysroot 交叉编（lane F，2026-12-02）
-- `phoc-input-popup-mr-prep-20261202.md` — phoc `zwp_input_popup_surface_v2` —— MR 备料（rebase + 门禁 + 描述，未投递）
-- `phoc-text-input-relay-source-audit-20261202.md` — Research: phoc text-input → OSK 链路源码审计（set_cursor_rectangle / enable-disable）
-- `phoc-xwayland-path-fix-20261130.md` — phoc 0.59 Xwayland 路径修正（T72 / PITFALLS #787）— 2026-11-30
-- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
-- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
-- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
-- `phoc-ime-popup-mr-20261129.md` — phoc IME popup MR 底稿（T28 P2）— 2026-11-29
-- `phoc-ime-popup-probe-20261129.md` — phoc IME popup 探针 lane 报告 — 2026-11-29 晚
-- `phoc-ime-popup-visible-20261129.md` — phoc IME popup「协议层过、可视层不出现」+ T3 定因与修复验证（lane G）
-- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
-- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
 ## `sensors`（11）
 
@@ -977,6 +979,17 @@
 - `script-tidy-20261106.md` — 脚本 / 工具整理（2026-11-06 第四轮）
 - `script-audit-20261105.md` — 脚本工具审计与提速（2026-11-05）
 
+## `stevia`（8）
+
+- `stevia-059-rebase-build-20261203.md` — stevia 0.59 + 10 枚 rebase 补丁 交叉编（T93「编译」半，2026-12-03）
+- `stevia-059-rebase-device-20261203.md` — stevia 0.59 + rebase 补丁集 上机（T93 后半，2026-12-03）
+- `stevia-059-rebase-prep-20261202.md` — stevia 0.59 本机补丁集 rebase + 设备侧待测准备（2026-12-02，lane G）
+- `stevia-backspace-fix-20261202.md` — stevia OSK「退格键完全没反应」回归：定位、修法、落盘与上机（2026-12-02 16:2x CST）
+- `stevia-127-trace-20261201.md` — stevia#127 最小复现 + Wayland 消息取证（2026-12-01）
+- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
+- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
+- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
+
 ## `wl2868c`（8）
 
 - `wl2868c-v10-landed-20261111.md` — wl2868c v10 落地 + 投递报告（2026-11-11）
@@ -1055,15 +1068,6 @@
 - `dwc3-v10-plan-20261120.md` — dwc3 v9 → v10 备料方案（lane D，2026-11-20）
 - `dwc3-v9-plan-20261111.md` — dwc3 系列 v9 重构方案（Rob Herring 结构性反对 → port@0 双 endpoint + gpio-mux）
 
-## `stevia`（6）
-
-- `stevia-059-rebase-prep-20261202.md` — stevia 0.59 本机补丁集 rebase + 设备侧待测准备（2026-12-02，lane G）
-- `stevia-backspace-fix-20261202.md` — stevia OSK「退格键完全没反应」回归：定位、修法、落盘与上机（2026-12-02 16:2x CST）
-- `stevia-127-trace-20261201.md` — stevia#127 最小复现 + Wayland 消息取证（2026-12-01）
-- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
-- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
-- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
-
 ## `build`（5）
 
 - `build-env-cross-vs-podman-20261128.md` — 交叉编 sysroot vs podman：长期手动管理负担评估（2026-11-28，用户提问）
@@ -1071,6 +1075,14 @@
 - `build-residue-verify-20261125.md` — `build/` 对象残渣可重建性 —— 只读复核（2026-11-25）
 - `build-kernel-dsi-guard-20261124.md` — D5⑤：build-kernel.sh DSI 守卫 pristine 上游树假阳性 — 修复回执（2026-11-24）
 - `build-stage-no-danger-units-20261120.md` — lane C：构建器 stage 不装危险件（P0-2，2026-11-20）
+
+## `desktop`（5）
+
+- `desktop-baseline-b6-local-bins-20261203.md` — §43 B6 改成「本地 divert 登记制」（T92 待办 1）
+- `desktop-baseline-gate-20261202.md` — forky 桌面栈基线不变量门（check-doctor §43）— 2026-12-02
+- `desktop-patch-repartition-20261202.md` — T88-P4 本地补丁分流台账（2026-12-02）
+- `desktop-stack-baseline-migration-20261202.md` — 桌面栈基线对齐：分阶段迁移方案（2026-12-02，未动设备）
+- `desktop-chain-gate-20261119.md` — 零到桌面链路静态门（check-doctor §22）— 2026-11-19
 
 ## `driver`（5）
 
@@ -1139,13 +1151,6 @@
 - `c5-u7-container-camera-20261028.md` — C5/U7 容器相机：从「需装 APK」推进到「HAL 静态元数据为空」——真卡点换人（2026-10-28）
 - `c5-u7-gralloc-device-20261028.md` — C5/U7 容器相机 gralloc 崩溃：设备侧判别 E1/E2 与最小修法（2026-10-28）
 - `c5-u7-gralloc-layout-20261028.md` — C5/U7 容器相机「帧交给图形层」崩溃：gralloc 布局定位（2026-10-28）
-
-## `desktop`（4）
-
-- `desktop-baseline-gate-20261202.md` — forky 桌面栈基线不变量门（check-doctor §43）— 2026-12-02
-- `desktop-patch-repartition-20261202.md` — T88-P4 本地补丁分流台账（2026-12-02）
-- `desktop-stack-baseline-migration-20261202.md` — 桌面栈基线对齐：分阶段迁移方案（2026-12-02，未动设备）
-- `desktop-chain-gate-20261119.md` — 零到桌面链路静态门（check-doctor §22）— 2026-11-19
 
 ## `g7`（4）
 
@@ -1287,11 +1292,23 @@
 - `firmware-manifest-20261129.md` — 固件台账落地（firmware-manifest）— P3 lane，2026-11-29
 - `firmware-gate-a2-20261127.md` — 固件能力集合 → 机器门禁（A2 落地）— 2026-11-27
 
+## `forky`（3）
+
+- `forky-abi20-abi21-rebuild-20261203.md` — forky ABI 对齐：sysroot gnome-desktop 44.3(.so.20) → 51.0-1(.so.21)，phoc / stevia 重编（2026-12-03）
+- `forky-baseline-claim-audit-20261202.md` — T88 / T89 结项声明的独立复核审计（2026-12-02 21:3x CST，设备只读）
+- `forky-vs-minimal-install-diff-20261202.md` — 「Debian forky 现态」vs「自建最小化逐步安装的系统」— 差异账（2026-12-02，全程只读）
+
 ## `g3`（3）
 
 - `g3-claim-audit-20261129.md` — G3 说法核实（Alpine 期残留判定）— 2026-11-29 · lane D（只读）
 - `g3-steam-screenshot-paths-20261029.md` — G3 Steam 判据②「截图」路径清单 + captive-portal 绕过草案（2026-10-29，纯主机）
 - `g3-steam-20261028.md` — G3 第一批：Steam 客户端起到登录界面（2026-10-28，持设备）
+
+## `gitlab`（3）
+
+- `gitlab-d-round-final-20261203.md` — GitLab 三线程现状核对 + 草稿定稿（**零外发**）· 2026-12-02/03
+- `gitlab-d-round-replies-20261202.md` — GitLab d 轮三条回复起草（不发）· 2026-12-02
+- `gitlab-guidog-replies-20261202.md` — GitLab 侧 guidog 持续回复：扫描 + 处置 + 三项裁决（扫描时刻 2026-12-02T11:10Z）
 
 ## `gmobile`（3）
 
@@ -1514,20 +1531,10 @@
 - `fastrpc-nonsecure-evidence-20261113.md` — fastrpc「为什么不能只写 non-secure 一行」证据包（B7）
 - `fastrpc-flood-rootcause-20261022.md` — fastrpc `-22` 刷屏根因：模块树 ABI 与内核不匹配（2026-10-22）
 
-## `forky`（2）
-
-- `forky-baseline-claim-audit-20261202.md` — T88 / T89 结项声明的独立复核审计（2026-12-02 21:3x CST，设备只读）
-- `forky-vs-minimal-install-diff-20261202.md` — 「Debian forky 现态」vs「自建最小化逐步安装的系统」— 差异账（2026-12-02，全程只读）
-
 ## `gate`（2）
 
 - `gate-matrix-refresh-20261202.md` — 报告：门禁分级固化（2026-12-02 lane A）
 - `gate-acceptance-matrix-20261201.md` — 门禁分级验收矩阵 + 待办台账漂移复验（2026-12-01）
-
-## `gitlab`（2）
-
-- `gitlab-d-round-replies-20261202.md` — GitLab d 轮三条回复起草（不发）· 2026-12-02
-- `gitlab-guidog-replies-20261202.md` — GitLab 侧 guidog 持续回复：扫描 + 处置 + 三项裁决（扫描时刻 2026-12-02T11:10Z）
 
 ## `gtk4`（2）
 
@@ -1553,6 +1560,11 @@
 
 - `m8-rsc-ownership-20261031.md` — M8 RSC 归属静态取证：RSC/RSCC 是否属于 MDSS 可复位域（2026-10-31）
 - `m8-dispcc-v2-20261029.md` — M8 dispcc v2：复位落点迁到显示侧（msm_mdss_reset）— 2026-10-29
+
+## `mdss`（2）
+
+- `mdss-v6-bot-triage-20261203.md` — `m8-mdss-v6` 两条 sashiko 处置 + 批量机检吞条目的工具缺陷（2026-12-03）
+- `mdss-int2-evidence-20261113.md` — MDSS/INT2 三问取证（B3）— 2026-11-13
 
 ## `mesa`（2）
 
@@ -1943,10 +1955,6 @@
 ## `mainline`（1）
 
 - `mainline-upstream-audit-20261122.md` — 主线上游化审计与评估（四态总账 + 72h 投递顺序）2026-11-22
-
-## `mdss`（1）
-
-- `mdss-int2-evidence-20261113.md` — MDSS/INT2 三问取证（B3）— 2026-11-13
 
 ## `migration`（1）
 

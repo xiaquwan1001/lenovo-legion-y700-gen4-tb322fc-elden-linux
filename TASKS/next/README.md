@@ -42,8 +42,9 @@
 | **T89** | ✅ GPU 已恢复（自编 mesa 26.2.7 加 1 行 device id）；余上游化 | `TASKS/next/T89.md` |
 | **T90** | 🟡 电源键不亮根因已闭合（phosh 无 shell 侧 unblank + 补偿件一次性）；修件已入仓，待设备窗 + 用户按键验收 | `TASKS/next/T90.md` |
 | **T91** | ⬜ T88 P3 未收尾：`/usr/local` 残留 4 类 stevia 数据件（27 路径，遮蔽包内件）；门内白名单到期 2026-12-16 | `TASKS/next/T91.md` |
-| **T92** | ⬜ 件已编 + 草案已写；**未上机**（装前先改 §43 B6 门 + 建 `versions/local-bins.tsv`） | `TASKS/next/T92.md` |
-| **T93** | ⬜ 补丁集已 rebase；**未编译**（sid sysroot 已备） | `TASKS/next/T93.md` |
-| **T94** | ⬜ 脚本 + 物料全备；**未上机** | `TASKS/next/T94.md` |
-| **T95** | 🟡 草稿已出但现状变了（#1329 已回／#1165 待回／stevia#127 待查重） | `TASKS/next/T95.md` |
-| **T96** | 🟡 2 条 sashiko 待处置 + 批量机检漏报待定因 | `TASKS/next/T96.md` |
+| **T92** | ✅ 已上机（B6 改登记制 + 件重编 ABI 对齐后全绿；余 = T97） | `TASKS/next/T92.md` |
+| **T93** | ✅ 编译 + 上机（IME 单栈成立 FAIL=0；余 = H1/H2 真手指） | `TASKS/next/T93.md` |
+| **T94** | ✅ 结项（八判据 8/8，会话重启后复跑仍 8/8） | `TASKS/next/T94.md` |
+| **T95** | 🟡 核对完成 + 草稿定稿；**投递阻塞 = keyring 锁** | `TASKS/next/T95.md` |
+| **T96** | ✅ 结项（两条判真伪 + 工具漏报定因 + 7 行登记） | `TASKS/next/T96.md` |
+| **T97** | 🆕 phoc 0.59 rebase 后 syncobj 未广告（不影响 droidloom） | `TASKS/next/T97.md` |

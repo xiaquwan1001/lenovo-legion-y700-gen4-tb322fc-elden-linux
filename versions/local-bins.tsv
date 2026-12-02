@@ -1,0 +1,14 @@
+path	divert	source	reexpire
+# 本机自编件台账（唯一真源 = 本文件；检查者 = scripts/doctor/43-desktop-baseline.py 的 B6，T92 待办 1 立）
+# 列：path = 设备上被 divert 顶掉的规范路径（dpkg-divert --list 的 `from` 一侧，绝对路径）
+#     divert = divert 名，取 dpkg-divert --list 原样词：无 `--package` 的写 `local`，
+#              具名安装写 `--package` 的值（例 elden-phoc-059-override）
+#     source = 该件的来源报告（仓库相对路径，必须真实存在；决策/做法记录另见 TASKS/next/T89.md 等任务文件）
+#     reexpire = 到期复核日 YYYY-MM-DD：过此日 B6 由 WARN 升级为 FAIL（到期 = 重新复核并改日期，或撤 divert 回发行版件）
+# 判据（B6）：设备上每条「本地 divert」（`local diversion` 行，或 divert 名不是已安装 dpkg 包的行）
+#             都必须在 path 列登记。未登记 ⇒ FAIL；已登记且未过期 ⇒ WARN；已过期 ⇒ FAIL；本文件缺失 ⇒ FAIL。
+# 登记时只写**设备实测**的路径与 sha 对应件，不写计划中的件（上机后按实测值补行）。
+/usr/lib/aarch64-linux-gnu/libgallium-26.2.7-1.so	local	reports/forky-baseline-claim-audit-20261202.md	2027-03-31
+/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0	local	reports/forky-baseline-claim-audit-20261202.md	2027-03-31
+/usr/bin/phoc	elden-phoc-059-override	reports/phoc-059-rebase-device-20261203.md	2027-03-31
+/usr/bin/phosh-osk-stevia	elden-stevia-059-override	reports/stevia-059-rebase-device-20261203.md	2027-03-31

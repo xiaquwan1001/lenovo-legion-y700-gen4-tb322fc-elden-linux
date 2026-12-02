@@ -267,7 +267,10 @@ fi
 # + 会话环境有开关 + 马达 FF 节点在。
 # 0.59 起 haptic/sound 补丁作废（上游 lfb 已吸收，stevia-059-build-20261129.md §1）：判据改 lfb 链 =
 # 二进制 lfb 符号在 + lfb 主题在位（feedbackd themes）+ 马达 FF 节点在。ELDEN_OSK_HAPTIC_* 链已废弃。
-HAPBIN=$(cnt "strings /usr/local/bin/phosh-osk-stevia 2>/dev/null | grep -c lfb_event_trigger_feedback_async")
+# 件路径现查（2026-12-03 修）：forky 迁移（T88/T91）后 OSK 执行体是**包内** `/usr/bin/phosh-osk-stevia`，
+# 旧口径 `/usr/local/bin/phosh-osk-stevia` 已不存在 ⇒ C8 恒 0（假红）。按 `command -v` 解析，找不到才回退包路径。
+OSKBIN=$(command -v phosh-osk-stevia 2>/dev/null || echo /usr/bin/phosh-osk-stevia)
+HAPBIN=$(cnt "strings $OSKBIN 2>/dev/null | grep -c lfb_event_trigger_feedback_async")
 HAPENV=$(cnt "test -f /usr/share/feedbackd/themes/default.json && echo 1")
 HAPDEV=$(cnt "test -e /dev/input/event2 && echo yes || echo no")
 if [ "${HAPBIN:-0}" -ge 1 ] 2>/dev/null && [ "${HAPENV:-0}" -ge 1 ] 2>/dev/null && [ "$HAPDEV" = yes ]; then

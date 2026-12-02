@@ -24,7 +24,10 @@
        （★ 不能用 `grep -cx phosh-osk-stev`：comm 截断 15 字符，真进程名是 `phosh-osk-stevi`，
         精确匹配**恒 0** ⇒ 两个启动者也判绿；2026-12-02 实测（pid 2889 在跑时精确匹配仍 = 0））
     B6 `dpkg -V` 六件无输出；两件自编 mesa 的 sha256 与本文件常量逐字节一致、`apt-mark showhold`
-       含两包、`dpkg-divert` 里只有这两条本地 divert 且不触及桌面栈执行体
+       含两包；**每条本地 divert 的目标路径必须在 `versions/local-bins.tsv` 登记**
+       （未登记 ⇒ FAIL；已登记且未过期 ⇒ 只 WARN 并写明到期日；已过到期日 ⇒ FAIL；台账文件缺失 ⇒ FAIL）。
+       本地 divert 的判定 = `local diversion` 行，或 divert 名（`--package` 值）不是已安装 dpkg 包的行
+       —— 后者正是 `scripts/phoc-install.sh` / phoc 草案的形态，旧的「只准两条 mesa」口径对它完全失明（T92）
     B7 `/usr/local` 下无 phoc 私有 bundle / phosh / stevia 覆盖件 —— **未登记即 FAIL**；
        已登记的遗留件（2026-12-02 清理后只剩 zh_CN 一个 `.mo`：包内 22 个语言里没有 zh_CN，
        删了中文 UI 就回退）走白名单 WARN，白名单条目到期后自动升级为 FAIL（不依赖人记得清理）
@@ -32,10 +35,12 @@
 
 分档：本门需要一次 ssh ⇒ 只进 [全量]（与 §36 同口径；fast 档预算 6 s 且保持纯 host）。
 
-反作弊（`--selftest`，纯桩数据、零设备、零写仓）：8 条断言 —— 6 个坏件必须 FAIL
+反作弊（`--selftest`，纯桩数据、零设备、零写仓；台账用例写 /tmp 临时文件）：13 条断言 —— 坏件必须 FAIL
 （伪造 /usr/local phoc bundle、alternatives Value 改 /usr/local、mesa sha 改一位、
-**不在白名单**的 stevia 件、白名单过期、版本漂到 0.46），好件必须 FAIL=0 且白名单走 WARN，
-设备离线必须走诚实 SKIP 而不是 PASS。门自己空转比没门更糟。
+**不在白名单**的 stevia 件、白名单过期、两个 OSK 启动者、版本漂到 0.46、
+**本地 divert 未登记**、**台账条目已过期**、**台账文件缺失**），好件必须 FAIL=0 且白名单/
+已登记的本地 divert 走 WARN，**已登记未过期只许 WARN 不许 FAIL**，设备离线必须走诚实 SKIP 而不是 PASS。
+门自己空转比没门更糟。
 
 用法：
   scripts/doctor/43-desktop-baseline.py              # 人读（doctor 输出格式）
@@ -101,6 +106,22 @@ MESA_PINS = [
      '3cc76405e37e416098e11e2b57c1c2283a4b6e62d9d15fd48c4740b0559571fb'),
 ]
 HOLD_REQUIRED = ['libegl-mesa0', 'mesa-libgallium']
+
+# 本地件台账（T92 待办 1）：每条本地 divert 的目标路径都要登记「路径 / divert 名 / 来源报告 / 到期复核日」。
+# 为什么需要：B6 原判据是「本地 divert 只有 mesa 两条」，而 phoc 上机必然再加一条 divert ⇒
+# 那版判据要么恒红、要么（若放成「不许 phoc divert」）被绕过。改成「登记制」后，谁装了什么、账在哪篇报告、
+# 哪天必须复核，都写在台账里；到期未复核自动升级为 FAIL（与 B7 白名单同一套自毁口径）。
+LOCAL_BINS_TSV_REL = 'versions/local-bins.tsv'
+LOCAL_BINS_TSV = ''        # --selftest 指向 /tmp 临时台账；空 = <ROOT>/versions/local-bins.tsv
+
+# dpkg-divert --list 的两种行形态（LC_ALL=C，2026-12-03 设备实测原文）：
+#   `local diversion of A to B`                              ← 无 --package 的本地 divert（= 我方）
+#   `diversion of A to B by <pkg>`                            ← 具名 divert，包名在**行尾**
+# 发版包自带的分支（usr-merge / luit / vim / dictionaries）也走后者，所以探针按「行尾包名是不是
+# 已安装包」给每行打 PKG/UNOWNED 标，只有 UNOWNED 才算我方安装（例 `by elden-phoc-059-override`）。
+DIVERT_LOCAL_RE = re.compile(r'^local diversion (?:of|from) (\S+) to (\S+)')
+DIVERT_BY_RE = re.compile(r'^diversion (?:of|from) (\S+) to (\S+) by (\S+)$')
+DIVERT_TAGS = ('PKG', 'UNOWNED', 'RAW')
 
 # T89 之后的期望态：不再需要 pixman 软合成
 SOFT_RENDER = '/etc/elden-soft-render'
@@ -171,7 +192,7 @@ echo '@@OSKNAMES'; ps -eo pid,ppid,comm 2>/dev/null | grep -E '^ *[0-9]+ +[0-9]+
 echo '@@OSKUNIT'; setpriv --reuid=1001 --regid=1001 --init-groups env XDG_RUNTIME_DIR=/run/user/1001 systemctl --user is-active mobi.phosh.OSK.service 2>&1
 echo '@@DPKGV'; dpkg -V phosh phoc phosh-osk-stevia phosh-mobile-settings phosh-tour libgmobile0 2>&1
 echo '@@HOLDS'; apt-mark showhold 2>&1
-echo '@@DIVERT'; dpkg-divert --list 2>&1
+echo '@@DIVERT'; dpkg-divert --list 2>&1 | while IFS= read -r d; do case "$d" in 'local diversion '*) echo "RAW|$d" ;; *' by '*) n=${d##* by }; case "$(dpkg-query -W -f='${Status}' "$n" 2>/dev/null)" in *'ok installed'*) echo "PKG|$d" ;; *) echo "UNOWNED|$d" ;; esac ;; *) echo "RAW|$d" ;; esac; done
 echo '@@MESA'; sha256sum /usr/lib/aarch64-linux-gnu/libgallium-26.2.7-1.so /usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0 2>&1
 echo '@@LOCAL'; find /usr/local -xdev \( -path '*phoc*' -o -path '*phosh*' \) -print 2>/dev/null | sort
 echo '@@STATS'; find /usr/local -xdev \( -path '*phoc*' -o -path '*phosh*' \) -print 2>/dev/null | while read -r p; do stat -c '%s|%y|%n' "$p" 2>/dev/null || echo "MISSING||$p"; case "$p" in /usr/local/share/*) q="/usr/share/${p#/usr/local/share/}"; stat -c '%s|%y|%n' "$q" 2>/dev/null || echo "MISSING||$q" ;; *) echo "NOPATH||$p" ;; esac; done
@@ -252,6 +273,86 @@ def check_whitelist(rep):
 
 def pattern_depth(p):
     return len([s for s in p.split('/') if s])
+
+
+def local_bins_tsv():
+    return LOCAL_BINS_TSV or os.path.join(ROOT, LOCAL_BINS_TSV_REL)
+
+
+def load_local_bins(rep):
+    """versions/local-bins.tsv → {path: (divert, source, reexpire)}；缺失/结构坏 ⇒ None（已判 FAIL）。
+
+    诚实口径：台账缺失不是 SKIP 也不是 PASS —— 没有台账时「已登记」无从谈起，所以直接 FAIL。
+    """
+    p = local_bins_tsv()
+    if not os.path.isfile(p):
+        rep.bad('缺本地件台账 %s（本地 divert 未登记即 FAIL：台账缺失不能当无事）—— 按表头 '
+                'path/divert/source/reexpire 建表并逐条登记' % LOCAL_BINS_TSV_REL)
+        return None
+    rows = {}
+    header_seen = False
+    with open(p, 'r', encoding='utf-8', errors='replace') as f:
+        for no, ln in enumerate(f, 1):
+            ln = ln.rstrip('\n')
+            if not ln.strip() or ln.lstrip().startswith('#'):
+                continue
+            cols = [c.strip() for c in ln.split('\t')]
+            if not header_seen:
+                header_seen = True
+                if cols[:1] == ['path'] and len(cols) == 4:
+                    continue
+                rep.bad('%s 首行不是 4 列表头（path/divert/source/reexpire）：%r'
+                        % (LOCAL_BINS_TSV_REL, ln[:80]))
+                return None
+            if len(cols) != 4:
+                rep.bad('%s:%d 不是 4 列（path/divert/source/reexpire）：%r'
+                        % (LOCAL_BINS_TSV_REL, no, ln[:80]))
+                continue
+            path, div, src, exp = cols
+            if not path.startswith('/'):
+                rep.bad('%s:%d 的 path 不是绝对路径：%r' % (LOCAL_BINS_TSV_REL, no, path))
+                continue
+            if read_repo(src) is None:
+                rep.bad('%s:%d 的来源报告不存在：%r（登记必须指向仓内真实报告，%s）'
+                        % (LOCAL_BINS_TSV_REL, no, src, path))
+                continue
+            try:
+                expd = datetime.date.fromisoformat(exp)
+            except ValueError:
+                rep.bad('%s:%d 的到期日不是 YYYY-MM-DD：%r（%s）'
+                        % (LOCAL_BINS_TSV_REL, no, exp, path))
+                continue
+            if path in rows:
+                rep.bad('%s:%d 重复登记 %s' % (LOCAL_BINS_TSV_REL, no, path))
+                continue
+            rows[path] = (div, src, expd)
+    if not header_seen:
+        rep.bad('%s 没有任何表头/条目（空白账本不能证明「已登记」）' % LOCAL_BINS_TSV_REL)
+        return None
+    return rows
+
+
+def parse_diverts(lines):
+    """@@DIVERT 段 → [(from_path, to_path, divert 名, 原行)]，只含「本地 divert」。
+
+    是本地 = `local diversion …`（无 `--package`），或 `diversion of A to B by <name>` 而 `<name>` 不是
+    已安装包（探针已用 dpkg-query 打过 UNOWNED 标；`PKG|` 行是发版包自带，usr-merge/luit/dictionaries 等，
+    不归我们管）。不带标记的裸行（旧桩数据/旧探针输出）按文本形态判，照旧只认 `local diversion`。
+    """
+    ours = []
+    for ln in lines:
+        tag, sep, rest = ln.partition('|')
+        raw = rest if (sep and tag in DIVERT_TAGS) else ln
+        if not raw.strip() or (tag == 'PKG' and sep):
+            continue
+        m = DIVERT_LOCAL_RE.match(raw)
+        if m:
+            ours.append((m.group(1), m.group(2), 'local', raw))
+            continue
+        m = DIVERT_BY_RE.match(raw)
+        if m:
+            ours.append((m.group(1), m.group(2), m.group(3), raw))
+    return ours
 
 
 def check_static(rep):
@@ -458,22 +559,46 @@ def check_device(rep, sec):
         rep.ok('apt-mark showhold 含 %s' % ' '.join(HOLD_REQUIRED))
 
     divert = sec.get('DIVERT', [])
-    local = []
-    for ln in divert:
-        m = re.search(r'^local diversion (?:of|from) (\S+) to (\S+)', ln)
-        if m:
-            local.append(m.group(1))
+    ours = parse_diverts(divert)
+    divert_paths = [from_path for from_path, _to, _name, _raw in ours]
     want_div = [p for _pkg, p, _w in MESA_PINS]
-    missing_div = [p for p in want_div if p not in local]
-    desktop_div = [p for p in local if p not in want_div and re.search(r'phoc|phosh|stevia', p)]
+    missing_div = [p for p in want_div if p not in divert_paths]
     if missing_div:
         rep.bad('缺 mesa 的本地 divert：%s（没有 divert 时自编件会被包内件立即顶掉）'
                 % ' '.join(os.path.basename(p) for p in missing_div))
-    if desktop_div:
-        rep.bad('有额外的桌面栈本地 divert：%s（自编件被「登记」成 divert 就等于回来了）'
-                % ' '.join(desktop_div))
-    if not missing_div and not desktop_div:
-        rep.ok('本地 divert 只有 T89 的两件 mesa（无 phoc/phosh/stevia 私有 divert）')
+
+    # 本地 divert 登记制（T92 待办 1）：登记者 WARN + 到期日，未登记/过期/台账缺失 = FAIL
+    ledger = load_local_bins(rep)
+    if ledger is not None:
+        unreg, expired, fine = [], [], []
+        for path, _to, name, raw in ours:
+            row = ledger.get(path)
+            if row is None:
+                unreg.append((path, name, raw))
+            elif TODAY > row[2]:
+                expired.append((path, name, row[1], row[2]))
+            else:
+                fine.append((path, name, row[0], row[1], row[2]))
+        for path, name, raw in unreg:
+            rep.bad('本地 divert 未在 %s 登记：%s（divert 名 %s；dpkg-divert 原文：%s）—— '
+                    '未登记即 FAIL：先按 path/divert/source/reexpire 登记再上机'
+                    % (LOCAL_BINS_TSV_REL, path, name, raw))
+        for path, _name, src, exp in expired:
+            rep.bad('本地 divert 台账条目已过期 %d 天（到期 %s）：%s ← %s —— 重新复核并改到期日，'
+                    '或撤 divert 回发行版件'
+                    % ((TODAY - exp).days, exp.isoformat(), path, src))
+        for path, dev_name, led_name, src, exp in fine:
+            rep.warnf('本地 divert 已登记且未过期（到期 %s，剩 %d 天，divert 名 %s）：%s ← %s'
+                      % (exp.isoformat(), (exp - TODAY).days, dev_name, path, src))
+            if led_name != dev_name:
+                rep.warnf('台账 divert 名列与设备不符：%s（台账 %r / 设备 %r）—— 只改台账那一列即可'
+                          % (path, led_name, dev_name))
+        if not ours:
+            rep.ok('设备无本地 divert（%s 现有 %d 条登记，本轮无待判条目）'
+                   % (LOCAL_BINS_TSV_REL, len(ledger)))
+        elif not unreg and not expired:
+            rep.info('本地 divert 共 %d 条，全部已登记且未过期（地图 %s）'
+                     % (len(ours), LOCAL_BINS_TSV_REL))
 
     # B7 /usr/local 覆盖层
     local_paths = [ln.strip() for ln in sec.get('LOCAL', []) if ln.strip()]
@@ -559,11 +684,14 @@ FIXTURE = {
     'OSKUNIT': ['active'],
     'DPKGV': [],
     'HOLDS': ['libegl-mesa0', 'mesa-libgallium'],
-    'DIVERT': ['local diversion from /usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0 '
+    # 探针自 2026-12-03 起给每行打标：RAW|（`local diversion …`，即我方无 --package 的）、
+    # UNOWNED|（具名但行尾包名不是已安装包 ⇒ 我方具名安装）、PKG|（发版包自己的 divert，不归我们管）。
+    # 好件 = 两条本地 mesa divert + 一条 base-files 发行版 divert。
+    'DIVERT': ['RAW|local diversion of /usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0 '
                'to /usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0.dpkg-dist',
-               'local diversion from /usr/lib/aarch64-linux-gnu/libgallium-26.2.7-1.so '
+               'RAW|local diversion of /usr/lib/aarch64-linux-gnu/libgallium-26.2.7-1.so '
                'to /usr/lib/aarch64-linux-gnu/libgallium-26.2.7-1.so.dpkg-dist',
-               'diversion by base-files from /lib64 to /.lib64.usr-is-merged'],
+               'PKG|diversion of /lib64 to /.lib64.usr-is-merged by base-files'],
     'MESA': ['%s  %s' % (p[2], p[1]) for p in MESA_PINS],
     # 2026-12-02 22:0x 清理后的真机态：只剩 zh_CN 一个 .mo（包内无该语言 ⇒ 无遮蔽）
     'LOCAL': ['/usr/local/share/locale/zh_CN/LC_MESSAGES/phosh-osk-stevia.mo'],
@@ -595,29 +723,57 @@ def run_whitelist(today):
     return rep.fail, rep.warn, rep.lines
 
 
-def run_case(sec, today=None):
+def run_case(sec, today=None, ledger=None):
     """在一份桩数据上跑设备判据，返回 (fail数, warn数, 行)。"""
     rep = Report()
     saved = globals()['TODAY']
+    saved_ledger = globals()['LOCAL_BINS_TSV']
     if today is not None:
         globals()['TODAY'] = today
+    if ledger is not None:
+        globals()['LOCAL_BINS_TSV'] = ledger
     try:
         evaluate(rep, sec)
     finally:
         globals()['TODAY'] = saved
+        globals()['LOCAL_BINS_TSV'] = saved_ledger
     return rep.fail, rep.warn, rep.lines
 
 
+def selftest_ledger(dirpath, name, rows):
+    """--selftest 用的临时台账（写 tmpdir，不碰仓内 versions/local-bins.tsv）。"""
+    p = os.path.join(dirpath, name)
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write('path\tdivert\tsource\treexpire\n')
+        for r in rows:
+            f.write('\t'.join(r) + '\n')
+    return p
+
+
 def selftest():
-    print('\n== 43-selftest 反作弊（坏件必红 / 好件必绿 / 白名单不是无底洞 / 离线不许 PASS） ==')
+    print('\n== 43-selftest 反作弊（坏件必红 / 好件必绿 / 白名单与本地件台账都不是无底洞 / 离线不许 PASS） ==')
     hits = 0
     total = 0
+    tmpdir = tempfile.mkdtemp(prefix='doctor43-selftest.')
+    # 临时台账（不碰仓内 versions/local-bins.tsv）：source 列用 A4 已在用的真报告，证「来源报告必须存在」
+    mesa_rows = [(p, 'local', REPORT, '2027-03-31') for _pkg, p, _w in MESA_PINS]
+    phoc_divert = ('UNOWNED|diversion of /usr/bin/phoc to /usr/bin/phoc.dpkg-dist '
+                   'by elden-phoc-059-override')
+    good_ledger = selftest_ledger(tmpdir, 'good.tsv', mesa_rows)
+    phoc_ok_ledger = selftest_ledger(tmpdir, 'phoc-ok.tsv',
+                                     mesa_rows + [('/usr/bin/phoc', 'elden-phoc-059-override',
+                                                   REPORT, '2027-03-31')])
+    phoc_expired_ledger = selftest_ledger(tmpdir, 'phoc-expired.tsv',
+                                          mesa_rows + [('/usr/bin/phoc', 'elden-phoc-059-override',
+                                                        REPORT, '2026-01-01')])
+    saved_ledger = globals()['LOCAL_BINS_TSV']
+    globals()['LOCAL_BINS_TSV'] = good_ledger
 
-    def case(label, sec, want, today=None, expect_fail=True):
+    def case(label, sec, want, today=None, expect_fail=True, ledger=None, kind='[FAIL]'):
         nonlocal hits, total
         total += 1
-        f, w, lines = run_case(sec, today)
-        got = [l for l in lines if '[FAIL]' in l and want in l]
+        f, w, lines = run_case(sec, today, ledger)
+        got = [l for l in lines if kind in l and want in l]
         if expect_fail:
             if got:
                 print('  SELFTEST ok   %s ⇒ 抓到了：%s' % (label, got[0].strip()))
@@ -625,8 +781,9 @@ def selftest():
             else:
                 print('  SELFTEST FAIL %s ⇒ 漏过（FAIL=%d WARN=%d）' % (label, f, w))
         else:
-            if f == 0 and not got:
-                print('  SELFTEST ok   %s ⇒ FAIL=0（WARN=%d）' % (label, w))
+            if f == 0 and (bool(got) if want else True):
+                print('  SELFTEST ok   %s ⇒ FAIL=0（WARN=%d）%s'
+                      % (label, w, ('：' + got[0].strip()) if got else ''))
                 hits += 1
             else:
                 print('  SELFTEST FAIL %s ⇒ FAIL=%d：%s'
@@ -680,6 +837,25 @@ def selftest():
         hits += 1
     else:
         print('  SELFTEST FAIL 设备离线没有被判成 SKIP')
+
+    # ⑨ T92：本地 divert（phoc 形态，具名 --package 且名字不是已安装包）未登记 ⇒ 必须 FAIL
+    case('未登记的本地 divert（/usr/bin/phoc，elden-phoc-059-override）',
+         fixture(overrides={'DIVERT': FIXTURE['DIVERT'] + [phoc_divert]}),
+         '未在 versions/local-bins.tsv 登记')
+    # ⑩ 已登记且未过期 ⇒ 只许 WARN（否则 "装了 phoc 就永远红" = 死门，人会去把门删了）
+    case('已登记未过期的本地 divert ⇒ WARN',
+         fixture(overrides={'DIVERT': FIXTURE['DIVERT'] + [phoc_divert]}),
+         '已登记且未过期', expect_fail=False, ledger=phoc_ok_ledger, kind='[warn]')
+    # ⑪ 台账条目已过到期日 ⇒ 升级为 FAIL（不依赖人记得复核）
+    case('台账条目已过期 ⇒ FAIL',
+         fixture(overrides={'DIVERT': FIXTURE['DIVERT'] + [phoc_divert]}),
+         '台账条目已过期', ledger=phoc_expired_ledger)
+    # ⑫ 台账文件缺失 ⇒ FAIL（诚实：没有台账就无法判「已登记」，不许 SKIP/PASS）
+    case('台账文件缺失 ⇒ FAIL', fixture(), '缺本地件台账',
+         ledger=os.path.join(tmpdir, 'absent.tsv'))
+
+    globals()['LOCAL_BINS_TSV'] = saved_ledger
+    shutil.rmtree(tmpdir, ignore_errors=True)
 
     if hits != total:
         print('  SELFTEST FAIL %d/%d' % (hits, total))

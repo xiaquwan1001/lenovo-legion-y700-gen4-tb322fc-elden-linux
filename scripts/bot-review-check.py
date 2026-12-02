@@ -11,6 +11,9 @@
   * 机器人 = 发件人匹配 `*-bot@`、`sashiko*`、`*@syzbot*`、`lkp@*`（0day/lkp）、`*ci*@`。
   * 评级行 = 正文里的 `- [High] …` / `- [Medium] …` / `- [Low] …`（sashiko 体例）；
     非 sashiko 的机器人只记「有几封 + 首行」，不猜评级。
+  * 台账 key = sha256(**机器人那封信自己的** Message-ID + 评级 + 正文)[:16]（`finding_key()`）。
+    不用抓取入口的线程 mid：每个 patch 线程的 mbox 都含同一封回帖，用入口 mid 会为同一条结论
+    生成 N 个 key（2026-12-03 实测 v6 = 4 个），去重后只报一个、登记一个也清不干净。
   * 退出码（优先级从上到下）：
       1 = 有未处理的 [High]（扫描不完整时也照样报 1，未核清单同时打印）
       3 = 有未处理的 [Medium]/[Low]
@@ -166,47 +169,78 @@ def patch_mids(series_dir):
     return mids
 
 
+def finding_key(msgid, level, text):
+    """台账 key = sha256(邮件 Message-ID + 评级 + 正文)[:16]。
+
+    `msgid` 必须是**机器人那封信自己的** Message-ID（`bot_mid`），不是抓取入口的线程 mid：
+    一个系列的每个 patch 线程 `t.mbox.gz` 都含同一条机器人回帖，用入口 mid 会为同一条结论
+    生成 N 个 key（2026-12-03 实测 `m8-mdss-v6` 4 个），去重后只报一个 ⇒ 登记一个 key 清不掉其余。
+    """
+    return hashlib.sha256((msgid + level + text).encode()).hexdigest()[:16]
+
+
 def analyse(series_dir, mid, cache, done_keys, cache_ttl=0, offline=False, http=None):
     blob, src = fetch(mid, cache, cache_ttl=cache_ttl, offline=offline, http=http)
     raw = mbox_bytes(blob)
     findings = []
+    series = os.path.basename(series_dir.rstrip("/"))
     for head, body in mbox_messages(raw):
         fm = FROM_RE.search(head)
         sm = SUBJ_RE.search(head)
+        bm = MID_RE.search(head)
         from_ = (fm.group(1) if fm else "").strip()
         subj = (sm.group(1) if sm else "").strip()
+        # 机器人那封信自己的 Message-ID：没有（畸形 mbox）时退回入口 mid
+        bot_mid = bm.group(1) if bm else mid
         if not is_bot(from_):
             continue
         rates = RATE_RE.findall(body)
         if not rates:
             findings.append({
-                "series": os.path.basename(series_dir.rstrip("/")),
+                "series": series,
                 "from": from_, "subject": subj, "level": "-", "text": subj,
-                "mid": mid, "handled": False, "key": None, "src": src,
+                "mid": mid, "bot_mid": bot_mid, "handled": False,
+                "key": None, "mid_key": None, "src": src,
             })
             continue
         for level, text in rates:
-            key = hashlib.sha256((mid + level + text).encode()).hexdigest()[:16]
+            text = " ".join(text.split())
+            key = finding_key(bot_mid, level, text)
+            # 旧口径（key 含入口 mid）保留为兼容判据：台账里 2026-12-02 及更早的行都是这么算的
+            mid_key = finding_key(mid, level, text)
             findings.append({
-                "series": os.path.basename(series_dir.rstrip("/")),
+                "series": series,
                 "from": from_, "subject": subj, "level": level,
-                "text": " ".join(text.split())[:300],
-                "mid": mid, "handled": key in done_keys, "key": key, "src": src,
+                "text": text[:300],
+                "mid": mid, "bot_mid": bot_mid,
+                "handled": key in done_keys or mid_key in done_keys,
+                "key": key, "mid_key": mid_key, "src": src,
             })
     return findings, src
 
 
 def dedupe(findings):
-    """同一条机器人结论会在系列的每个 patch 线程里重复出现（同一封信被多个 mid 抓到）
-    ⇒ 按 (评级, 正文, 发件人) 去重。"""
-    seen, out = set(), []
+    """同一条机器人结论会被多条线程抓到（一个系列的每个 patch 线程 mbox 都含同一封回帖）。
+
+    去重身份 = 台账 key（机器人那封信的 Message-ID + 评级 + 正文），**不是** (评级, 正文, 发件人)：
+    按措辞去重会把「上一版系列里已登记」的实例当代表，把这一版里**同措辞但未处理**的实例丢掉。
+    2026-12-03 实测：`m8-mdss-v6` 的 Medium/Low 在 `--series-dir patches/upstream` 全扫时被
+    `m8-mdss-v5` 的两条已登录实例吞掉（字母序 v5 在前），单系列跑却出得来 —— 结果随顺序变。
+
+    同一 key 下的多份实例 = **同一封**机器人回帖被多个 patch 线程抓到 ⇒ 任一份已登记即算已处理
+    （台账旧口径的 key 含入口 mid，只能匹配当时那个线程；不按组看就会把已处置的系列重新报成未处理）。
+    跨 key 绝不合并：不同机器人信就是不同的事，上一版登记过不代表这一版已处理。
+    """
+    order, groups = [], {}
     for f in findings:
-        k = (f["level"], f["text"], f["from"])
-        if k in seen:
+        k = f["key"] or ("-", f["level"], f["text"], f["from"])
+        if k not in groups:
+            groups[k] = f
+            order.append(k)
             continue
-        seen.add(k)
-        out.append(f)
-    return out
+        keep = groups[k]
+        keep["handled"] = keep["handled"] or f["handled"]
+    return [groups[k] for k in order]
 
 
 def scan(targets, cache, done_keys, cache_ttl=0, offline=False, http=None, err=None):
@@ -324,6 +358,21 @@ def _fake_series(root, name, mids):
     return d
 
 
+SELFTEST_MBOX_TMPL = b"""From 4123456789012345678901234567890123456789 Mon Sep 17 00:00:00 2001
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] demo
+Message-ID: <%s>
+
+Sashiko AI review found 1 potential issue to consider:
+- [Medium] %s
+"""
+
+
+def _mbox(bot_mid, text):
+    """造一封只含 1 条 [Medium] 的机器人回帖（bot_mid 可指定 ⇒ 能区分「同一封」与「另一封」）。"""
+    return SELFTEST_MBOX_TMPL % (bot_mid.encode(), text.encode())
+
+
 def selftest():
     ok = 0
     total = 0
@@ -421,6 +470,61 @@ def selftest():
     chk("去重不误并（同级别不同结论各算一条 ⇒ 键含正文才过）",
         len(dedupe(r2)) == 2 and len(r2) == 2, [(x["level"], x["text"][:12]) for x in dedupe(r2)])
 
+    # ---- 变异测试 4（同一封回帖被多个线程抓到 ⇒ 1 个 key；登记 1 个 key 就全清） ----
+    # 反例：旧口径（key 含入口 mid）一个系列 4 个 patch 线程会给出 4 个 key（2026-12-03 实测 v6）。
+    with tempfile.TemporaryDirectory() as root:
+        cache = os.path.join(root, "cache")
+        text = "arm64: dts: qcom: sm8750: unattached INT2 domain reset"
+        mbox = _mbox("sashiko-outbox-shared@kernel.org", text)
+        s = _fake_series(root, "s-shared", ["t1@example.org", "t2@example.org", "t3@example.org"])
+        http = lambda u: gzip.compress(mbox)
+        raw, _, _ = scan([s], cache, set(), http=http, err=open(os.devnull, "w"))
+        chk("变异4 同一封回帖在 3 个线程里只给 1 个 key",
+            len({x["key"] for x in raw}) == 1 and len(dedupe(raw)) == 1,
+            [(x["key"], x["mid"]) for x in raw])
+        one_key = dedupe(raw)[0]["key"]
+        after, _, _ = scan([s], cache, {one_key}, http=http, err=open(os.devnull, "w"))
+        chk("变异4 登记那一个 key ⇒ 三个线程全部算已处理（rc 不为 3）",
+            all(x["handled"] for x in after) and rc_for(dedupe(after), []) == 0,
+            [(x["handled"], x["mid_key"]) for x in after])
+        # 兼容：台账里 2026-12-02 及更早的行是旧口径（key 含入口 mid），仍必须认（单线程系列）
+        one = _fake_series(root, "s-one", ["solo@example.org"])
+        solo, _, _ = scan([one], cache, set(), http=http, err=open(os.devnull, "w"))
+        legacy_key = solo[0]["mid_key"]
+        chk("变异4 旧口径 key（含入口 mid）与新口径不同（否则就不是兼容，而是没改）",
+            legacy_key != solo[0]["key"], (legacy_key, solo[0]["key"]))
+        solo_old, _, _ = scan([one], cache, {legacy_key}, http=http, err=open(os.devnull, "w"))
+        chk("变异4 旧口径 key（含入口 mid）仍被认作已处理",
+            all(x["handled"] for x in solo_old) and rc_for(dedupe(solo_old), []) == 0,
+            [(x["handled"], x["key"], x["mid_key"]) for x in solo_old])
+
+    # ---- 变异测试 5（跨版本同措辞）：上一版已登记的实例不得吞掉本版未处理的同措辞结论 ----
+    # 这是 2026-12-03 `--series-dir` 漏报 `m8-mdss-v6` 的直接成因：按措辞去重 + 字母序先跑 v5。
+    with tempfile.TemporaryDirectory() as root:
+        cache = os.path.join(root, "cache")
+        text = "arm64: dts: qcom: sm8750: unattached INT2 domain reset on"
+        old_d = _fake_series(root, "aaa-mdss-v5", ["old@example.org"])
+        new_d = _fake_series(root, "aab-mdss-v6", ["new@example.org"])
+        mboxes = {
+            "old@example.org": _mbox("sashiko-outbox-old@kernel.org", text),
+            "new@example.org": _mbox("sashiko-outbox-new@kernel.org", text),
+        }
+        http = lambda u: gzip.compress(mboxes[u.split("/all/")[1].split("/")[0]])
+        old_f, _, _ = scan([old_d], cache, set(), http=http, err=open(os.devnull, "w"))
+        done = {dedupe(old_f)[0]["key"]}          # 上一版的那条已在台账里
+        # 全扫：两个系列同一趟，顺序 = 字母序（旧系列在前），台账带 done
+        old_f2, _, _ = scan([old_d], cache, done, http=http, err=open(os.devnull, "w"))
+        new_f, _, _ = scan([new_d], cache, done, http=http, err=open(os.devnull, "w"))
+        chk("变异5 同一措辞但不同机器人信 ⇒ 不同 key（不是同一件事）",
+            dedupe(old_f)[0]["key"] != dedupe(new_f)[0]["key"],
+            (dedupe(old_f)[0]["key"], dedupe(new_f)[0]["key"]))
+        combined = dedupe(old_f2 + new_f)
+        chk("变异5 旧系列在前也不吞新版未处理条目（按措辞去重就只会剩 1 条且已处理）",
+            len(combined) == 2 and sum(1 for x in combined if not x["handled"]) == 1,
+            [(x["series"], x["handled"]) for x in combined])
+        chk("变异5 新版未处理 ⇒ 退出码 3（不能被洗成绿灯）",
+            rc_for(combined, []) == 3, rc_for(combined, []))
+
     print("[selftest] %d/%d PASS" % (ok, total))
     return 0 if ok == total else 1
 
@@ -442,7 +546,8 @@ def main():
     ap.add_argument("--cache-ttl", type=int, default=0, metavar="SEC",
                     help="允许复用缓存的秒数（默认 0 = 不读缓存、每次重取；复用必打印 age）")
     ap.add_argument("--offline", action="store_true", help="不联网，只用已有缓存（会打印可能过期）")
-    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--selftest", "--self-test", dest="selftest", action="store_true",
+                    help="离线自检（其余 scripts/ 用 --self-test，这里两个拼写等价）")
     a = ap.parse_args()
 
     if a.selftest:
@@ -507,8 +612,9 @@ def main():
             print("没有机器人回复（%d 个目标；未核 %d 个）" % (len(targets), len(unverified)))
         for f in all_f:
             flag = "已处理" if f["handled"] else "**未处理**"
-            print("[%s] %s\n  来自 %s\n  mid=%s key=%s\n  %s" % (
-                f["level"], f["series"], f["from"], f["mid"], f["key"], f["text"]))
+            print("[%s] %s\n  来自 %s\n  mid=%s bot-mid=%s key=%s\n  %s" % (
+                f["level"], f["series"], f["from"], f["mid"],
+                f.get("bot_mid") or f["mid"], f["key"], f["text"]))
             print("  状态: %s" % flag)
 
     unhandled = [f for f in all_f if not f["handled"]]

@@ -51,3 +51,10 @@ d9cd1a1b3362d8cb	-	-	[Low] 'enable 里反向调 drm_panel_prepare' 类意见：v
 e367d4df44d6505e	nt36536-ts-20261201	[Low] nvt_ts_spi_read 手写 kmalloc/memset/kfree + out 标签	成立：v5 3/7 改用 __free(kfree)+kzalloc()，删 memset()/out:；七门绿；出件 patches/upstream/nt36536-ts-20261201-v5-20261202/，未发	2026-12-02
 3ee99b41a9b247dc	nt36536-ts-20261201	[Low] nvt_ts_fw_upload 的 __free() 变量先 =NULL 后赋值	成立：v5 7/7 在分配点一条语句定义+初始化（cleanup.h:140-150 明文建议）；七门绿；同目录出件，未发	2026-12-02
 35fbbdce615295a4	board-dts-single-20261113-sent-20261117	[Low] 板件 2/2 phandle 节点非字母序（&i2c10 在 &qupv3_2 后）	成立：上一轮已出 drop-in 件 patches/upstream/board-dts-pending-20261202/（i2c10@132 → qupv3_2@189，dtb 逐字节相同）；不单独发版，等下次实质改动带上	2026-12-02
+f92334475c4e5a62	-	-	[Medium] 「unattached INT2 domain reset」：事实成立（pristine 树里 MDSS_INT2_GDSC / DISP_CC_MDSS_CORE_INT2_BCR / *1_clk 零消费者）；判「成立+需澄清」= 3/3 message 已披露该 reset 未隔离实测，建议补一句 mainline 无该域消费者；v7 不发，证据与草案见 reports/mdss-v6-bot-triage-20261203.md（m8-mdss-v6-20261202）	2026-12-03
+b2e93761d1d04e7a	-	-	[Low] binding 描述措辞：成立，应改「MDSS core INT2 reset」（不用 interrupt controller；同文件上游样式 MDSS_CORE reset）；diff 草案见 out/mdss-v6-triage-20261203/，v7 不发（m8-mdss-v6-20261202）	2026-12-03
+3cae6bba549f6ab4	-	-	同一 [Medium] 的旧口径 key（含入口 mid，v6 cover 线程）⇒ 已被 f92334475c4e5a62 取代；结论见该行（m8-mdss-v6-20261202）	2026-12-03
+7b76ec88696c03ca	-	-	同一 [Low] 的旧口径 key（含入口 mid，v6 cover 线程）⇒ 已被 b2e93761d1d04e7a 取代；结论见该行（m8-mdss-v6-20261202）	2026-12-03
+05d39eb9071d59bb	-	-	m8-mdss-v5 里同一 [Low] 措辞的第二封回帖（旧去重按措辞只暴露了其中一封）；v5 已被 v6 取代，结论同 b2e93761d1d04e7a（修法 = 改 binding 描述措辞，未发）	2026-12-03
+bf2a128c0b050eba	-	-	nt36536-ts [High] DMA from stack in nvt_ts_spi_write()：v2 线程重复上报（v1 同措辞已登记 d0e66e9f9b10293a）；v3 0007 起 kmalloc+memcpy 后再 spi_write，v3/v4 机器人回帖未再提 ⇒ 已修	2026-12-03
+21aa562412a83de4	-	-	nt36536-ts [High] broken X/Y axis setup in nvt_ts_probe()：v2 线程重复上报（v1 同措辞已登记 5ac1100dd938a066）；v3 0005 起先 input_set_capability 再 touchscreen_parse_properties，v3/v4 回帖未再提 ⇒ 已修	2026-12-03

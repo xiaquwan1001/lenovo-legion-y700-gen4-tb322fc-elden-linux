@@ -169,7 +169,9 @@ check_all() {
     log "判据5 PASS: package.json release=$RELEASE"
   else log "判据5 FAIL: package.json"; fail=1; fi
   # 6) wayland 进程在
-  if ps -eo comm | grep -cx droidloom-wayland >/dev/null; then
+  #    注意：内核 comm 只有 15 字符，真进程名截断成 `droidloom-wayla` ⇒ 用前缀匹配，
+  #    别写 `grep -cx droidloom-wayland`（2026-12-03 实测恒 0，与 T88 §43 B5 同类坑）。
+  if ps -eo comm | grep -cE '^droidloom-wayla' >/dev/null; then
     log "判据6 PASS: droidloom-wayland 进程在"
   else log "判据6 FAIL: wayland 进程"; fail=1; fi
   # 7) 屏上 grim > 60KB
