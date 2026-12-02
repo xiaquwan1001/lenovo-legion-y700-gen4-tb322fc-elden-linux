@@ -35,6 +35,10 @@ Changes in v3:
   out_free label and release_firmware().
 - report an unexpected trim ID, otherwise probing fails with -ENODEV and
   no message at all.
+- upload the last byte of every partition: the length field in the container
+  is the offset of that byte, not the number of bytes, so the payload is one
+  byte longer than the field says.  Without it the boot loader never started
+  the automatic copy and the upload timed out on the hardware.
 
 *** AI-assistance disclosure ***
 This patch was prepared with the help of an LLM coding assistant.  The
@@ -44,10 +48,10 @@ any errors are the author's.
 
  .../input/touchscreen/novatek,nvt-ts.yaml     |   9 +-
  drivers/input/touchscreen/Kconfig             |   1 +
- .../input/touchscreen/novatek-nvt-ts-core.c   | 535 +++++++++++++++++-
+ .../input/touchscreen/novatek-nvt-ts-core.c   | 541 +++++++++++++++++-
  .../input/touchscreen/novatek-nvt-ts-spi.c    |  24 +
  drivers/input/touchscreen/novatek-nvt-ts.h    |   6 +
- 5 files changed, 573 insertions(+), 2 deletions(-)
+ 5 files changed, 580 insertions(+), 2 deletions(-)
 
 diff --git a/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml b/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml
 index 4b6b05397fee3..0911e780d16fd 100644
@@ -125,7 +129,7 @@ index d1035f6058ed6..540d3d2cb70e6 100644
  /*
   * NT11205/NT36672A packet: one record per touch slot, 6 bytes each, 12 bit
   * coordinates packed as x = b[1] << 4 | b[3] >> 4, y = b[2] << 4 | b[3] & 0xf.
-@@ -160,6 +168,498 @@ static irqreturn_t nvt_ts_irq(int irq, void *dev_id)
+@@ -160,6 +168,505 @@ static irqreturn_t nvt_ts_irq(int irq, void *dev_id)
  	return IRQ_HANDLED;
  }
  
@@ -403,7 +407,14 @@ index d1035f6058ed6..540d3d2cb70e6 100644
 +				     const struct nvt_ts_fw_partition *partition,
 +				     u8 *xfer)
 +{
-+	size_t remaining = partition->size;
++	/*
++	 * The container stores the file offset of the last byte of a
++	 * partition, not its length: both headers of a cascade image are
++	 * `limit` bytes long and carry limit - 1, and the length registers are
++	 * programmed with the same value.  Copy that last byte as well, the
++	 * boot loader does not start the automatic copy without it.
++	 */
++	size_t remaining = partition->size + 1;
 +	u32 file_offs = partition->file_offs;
 +	u32 sram_addr = partition->sram_addr;
 +	int error;

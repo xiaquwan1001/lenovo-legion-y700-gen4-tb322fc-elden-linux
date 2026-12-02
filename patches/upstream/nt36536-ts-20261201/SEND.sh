@@ -12,6 +12,9 @@
 #   0002 reset GPIO 改 `_optional`、0007 trim 不匹配补 `dev_err`；供电两路判定不改代码。
 #   门禁重跑日志 = patches/upstream/nt36536-ts-20261201/logs/v3b-gates-20261202/，
 #   报告 = reports/nt36536-ts-v3b-hardware-fixes-20261202.md。
+# **v3c（同日，版本号仍 v3）**：0007 的分区载荷补上最后一字节（容器的长度字段 = 末字节的文件偏移，
+#   少 1 字节时 boot loader 不启动自动拷贝，真机停在 auto-copy timeout）；门禁重跑日志 =
+#   logs/v3c-gates-20261202/，真机自证与报告 = reports/nt36536-ts-v3c-partition-length-20261202.md。
 # 口径来源：reports/novatek-touch-upstream-prep-20261201.md（先例审计）、TASKS/UPSTREAM.md G-E3。
 # 第 7 枚的写法依据 = Konrad Dybcio 2026-12-01T13:31:43Z 的裁决（方案 (b)：DT 里 firmware-name，
 # blob 由用户/发行版自备）—— 原文与抓取记录见 reports/nt36536-ts-patch7-20261202.md。

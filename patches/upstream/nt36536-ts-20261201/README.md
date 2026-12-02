@@ -29,6 +29,14 @@
 供电两路**判定不改代码**（DT 平台 dummy regulator 已使 probe 不失败；依据与两案权衡见
 `reports/nt36536-ts-v3b-hardware-fixes-20261202.md`）。六道门全部重跑，原始日志在 `logs/v3b-gates-20261202/`。
 
+**v3c（同日追加，版本号仍是 v3）**：v3b 之后真机还剩最后一处缺口 —— probe/trim/级联选通都过，下载链却停在
+`auto-copy timed out, status 56`（7 次 open 全同）。根因 = 容器里的「长度」字是**末字节的文件偏移**（不是字节数），
+0007 的 `nvt_ts_fw_write_partition()` 因此少灌最后 1 字节（判据 = 两个头描述符的载荷都恰好等于 `limit`、DLM 的
+SRAM 末尾 `0x1158c0` 逐字出现在镜像 0xf0 处）。修法 = 同一处 `partition->size + 1` + 一段注释；**不在 parse 归一**
+（这个字还要写进 ILM/DLM 长度寄存器，且在跑的原厂驱动逐字节就是这么做的）。修后真机自证 = evdev 打开即走完
+下载链到 `firmware 1a.01 event protocol f1 PID 6097`，25 s 窗口内抓到 5112 字节事件流（**真触点判定仍归手指**）；
+报告 = `reports/nt36536-ts-v3c-partition-length-20261202.md`，六道门原始日志 = `logs/v3c-gates-20261202/`。
+
 | # | 文件 | 内容 | 门禁 |
 |---|---|---|---|
 | 1/ | `0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch` | 把寄存器读抽成 `struct nvt_ts_bus_ops`；`nvt_ts_data` 存 `dev`/`irq`/`bus_ops`；IRQ、open/close、PM 不再回摸 `i2c_client`。**对现有 I2C 设备零行为变化** | 7.4-rc5 上 `git apply --check` rc=0；arm64 `W=1` 编译 **0 warning**；`checkpatch --strict` **0E/0W** |

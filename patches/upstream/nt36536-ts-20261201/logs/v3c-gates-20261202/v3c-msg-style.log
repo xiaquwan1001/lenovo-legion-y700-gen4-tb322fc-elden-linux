@@ -1,0 +1,42 @@
+== patches/upstream/nt36536-ts-20261201/0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch
+== patches/upstream/nt36536-ts-20261201/0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch
+   subject: Input: novatek-nvt-ts - add transport ops abstraction
+   长度: 正文 8 行(不含 2 行 trailer) / 最长行 75 列 / 3 段
+   OK
+VERDICT: GREEN
+== patches/upstream/nt36536-ts-20261201/0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch
+== patches/upstream/nt36536-ts-20261201/0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch
+   subject: Input: novatek-nvt-ts - split bus independent core out
+   长度: 正文 10 行(不含 2 行 trailer) / 最长行 75 列 / 3 段
+   OK
+VERDICT: GREEN
+== patches/upstream/nt36536-ts-20261201/0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch
+== patches/upstream/nt36536-ts-20261201/0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch
+   subject: Input: novatek-nvt-ts - add SPI bus support
+   长度: 正文 9 行(不含 2 行 trailer) / 最长行 75 列 / 3 段
+   OK
+VERDICT: GREEN
+== patches/upstream/nt36536-ts-20261201/0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch
+== patches/upstream/nt36536-ts-20261201/0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch
+   subject: dt-bindings: input: novatek,nvt-ts - allow SPI wiring
+   长度: 正文 4 行(不含 2 行 trailer) / 最长行 75 列 / 2 段
+   OK
+VERDICT: GREEN
+== patches/upstream/nt36536-ts-20261201/0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch
+== patches/upstream/nt36536-ts-20261201/0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch
+   subject: Input: novatek-nvt-ts - add NT36536 packet decoding
+   长度: 正文 12 行(不含 2 行 trailer) / 最长行 75 列 / 3 段
+   OK
+VERDICT: GREEN
+== patches/upstream/nt36536-ts-20261201/0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch
+== patches/upstream/nt36536-ts-20261201/0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch
+   subject: dt-bindings: input: novatek,nvt-ts - add the NT36536
+   长度: 正文 3 行(不含 2 行 trailer) / 最长行 72 列 / 2 段
+   OK
+VERDICT: GREEN
+== patches/upstream/nt36536-ts-20261201/0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch
+== patches/upstream/nt36536-ts-20261201/0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch
+   subject: Input: novatek-nvt-ts - add no-flash firmware download
+   长度: 正文 12 行(不含 2 行 trailer) / 最长行 75 列 / 2 段
+   OK
+VERDICT: GREEN

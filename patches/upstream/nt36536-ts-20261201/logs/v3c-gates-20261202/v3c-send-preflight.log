@@ -1,0 +1,123 @@
+# send-preflight receipt
+series: nt36536-ts-20261201
+date_utc: 20261202T025851Z
+baseline_tag: v7.3.6
+tree: /tmp/send-preflight-apply-v7.3.6
+patches: 7
+  0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch
+  0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch
+  0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch
+  0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch
+  0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch
+  0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch
+  0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch
+
+--G1 mode: cumulative
+===== 0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/nt36536-ts-20261201/0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch   # 累积（已应用 0 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 1 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/nt36536-ts-20261201/0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch --tree /tmp/send-preflight-apply-v7.3.6
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/nt36536-ts-20261201/0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/nt36536-ts-20261201/0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch
+[ok]   G5 msg-style 绿
+
+===== 0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/nt36536-ts-20261201/0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch   # 累积（已应用 1 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 2 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/nt36536-ts-20261201/0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch --tree /tmp/send-preflight-apply-v7.3.6
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/nt36536-ts-20261201/0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/nt36536-ts-20261201/0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch
+[ok]   G5 msg-style 绿
+
+===== 0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/nt36536-ts-20261201/0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch   # 累积（已应用 2 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 3 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/nt36536-ts-20261201/0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch --tree /tmp/send-preflight-apply-v7.3.6
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/nt36536-ts-20261201/0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/nt36536-ts-20261201/0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch
+[ok]   G5 msg-style 绿
+
+===== 0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/nt36536-ts-20261201/0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch   # 累积（已应用 3 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 4 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/nt36536-ts-20261201/0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch --tree /tmp/send-preflight-apply-v7.3.6
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/nt36536-ts-20261201/0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/nt36536-ts-20261201/0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch
+[ok]   G5 msg-style 绿
+
+===== 0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/nt36536-ts-20261201/0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch   # 累积（已应用 4 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 5 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/nt36536-ts-20261201/0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch --tree /tmp/send-preflight-apply-v7.3.6
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/nt36536-ts-20261201/0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/nt36536-ts-20261201/0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch
+[ok]   G5 msg-style 绿
+
+===== 0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/nt36536-ts-20261201/0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch   # 累积（已应用 5 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 6 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/nt36536-ts-20261201/0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch --tree /tmp/send-preflight-apply-v7.3.6
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/nt36536-ts-20261201/0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/nt36536-ts-20261201/0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch
+[ok]   G5 msg-style 绿
+
+===== 0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/nt36536-ts-20261201/0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch   # 累积（已应用 6 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 7 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/nt36536-ts-20261201/0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch --tree /tmp/send-preflight-apply-v7.3.6
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/nt36536-ts-20261201/0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/nt36536-ts-20261201/0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch
+[ok]   G5 msg-style 绿
+
+[ok]   G1 累积回退完成（/tmp/send-preflight-apply-v7.3.6 已恢复 pristine）
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/nt36536-ts-20261201
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 0c31844bb45dccc5a04c30c838258751bfdfe4fece0d4eb31c1d200ea487e06d
+PREFLIGHT_OK nt36536-ts-20261201 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/nt36536-ts-20261201-20261202T025851Z.txt 20261202T025851Z 0c31844bb45dccc5a04c30c838258751bfdfe4fece0d4eb31c1d200ea487e06d
+receipt: /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/nt36536-ts-20261201-20261202T025851Z.txt
