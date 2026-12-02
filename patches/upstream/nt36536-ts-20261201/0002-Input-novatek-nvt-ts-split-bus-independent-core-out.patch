@@ -1,7 +1,7 @@
-From 5886c33fede43ef366d72fd8da462668577a8f5b Mon Sep 17 00:00:00 2001
+From 96df034dee83a0c8c504fdd0b13db385e8e25382 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 1 Dec 2026 16:14:03 +0800
-Subject: [PATCH 2/7] Input: novatek-nvt-ts - split bus independent core out
+Subject: [PATCH v2 2/7] Input: novatek-nvt-ts - split bus independent core out
 
 Prepare for controllers that can be wired to SPI as well as I2C: move the
 link independent part (parameter parsing, event decoding, open/close, PM)
@@ -15,15 +15,22 @@ symbol, so existing users see no change.
 Update the MAINTAINERS file pattern to cover the new files.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-
 ---
+Changes in v2:
+- set the bus device driver data with dev_set_drvdata() so that
+  dev_get_drvdata() in nvt_ts_suspend()/nvt_ts_resume() returns the private
+  data.  v1 removed i2c_set_clientdata() here without a replacement and
+  dereferenced NULL on system suspend and resume.
+- resolve the per controller data in the bus glue and pass it to the core:
+  device_get_match_data() only consults OF/ACPI match tables and returns
+  NULL for a device matched through the i2c_device_id table.
  MAINTAINERS                                   |   2 +-
  drivers/input/touchscreen/Makefile            |   1 +
- ...novatek-nvt-ts.c => novatek-nvt-ts-core.c} | 155 +++---------------
- .../input/touchscreen/novatek-nvt-ts-i2c.c    |  82 +++++++++
- drivers/input/touchscreen/novatek-nvt-ts.h    |  80 +++++++++
- 5 files changed, 184 insertions(+), 136 deletions(-)
- rename drivers/input/touchscreen/{novatek-nvt-ts.c => novatek-nvt-ts-core.c} (61%)
+ ...novatek-nvt-ts.c => novatek-nvt-ts-core.c} | 159 +++---------------
+ .../input/touchscreen/novatek-nvt-ts-i2c.c    |  87 ++++++++++
+ drivers/input/touchscreen/novatek-nvt-ts.h    |  81 +++++++++
+ 5 files changed, 191 insertions(+), 139 deletions(-)
+ rename drivers/input/touchscreen/{novatek-nvt-ts.c => novatek-nvt-ts-core.c} (60%)
  create mode 100644 drivers/input/touchscreen/novatek-nvt-ts-i2c.c
  create mode 100644 drivers/input/touchscreen/novatek-nvt-ts.h
 
@@ -53,10 +60,10 @@ index bfd9de83389d8..d7b4bae24c409 100644
  obj-$(CONFIG_TOUCHSCREEN_HP7XX)		+= jornada720_ts.o
  obj-$(CONFIG_TOUCHSCREEN_IPAQ_MICRO)	+= ipaq-micro-ts.o
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts.c b/drivers/input/touchscreen/novatek-nvt-ts-core.c
-similarity index 61%
+similarity index 60%
 rename from drivers/input/touchscreen/novatek-nvt-ts.c
 rename to drivers/input/touchscreen/novatek-nvt-ts-core.c
-index d1aa42533db2a..522b5e6131c9e 100644
+index d1aa42533db2a..2f363f17e1462 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts.c
 +++ b/drivers/input/touchscreen/novatek-nvt-ts-core.c
 @@ -1,44 +1,23 @@
@@ -205,12 +212,13 @@ index d1aa42533db2a..522b5e6131c9e 100644
 -
 -static int nvt_ts_probe(struct i2c_client *client)
 +int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
-+		 int irq, unsigned int bustype, const char *name)
++		 const struct nvt_ts_i2c_chip_data *chip, int irq,
++		 unsigned int bustype, const char *name)
  {
 -	struct device *dev = &client->dev;
  	int error, width, height, irq_type;
  	struct nvt_ts_data *data;
- 	const struct nvt_ts_i2c_chip_data *chip;
+-	const struct nvt_ts_i2c_chip_data *chip;
  	struct input_dev *input;
  
 -	if (!client->irq) {
@@ -218,14 +226,14 @@ index d1aa42533db2a..522b5e6131c9e 100644
  		dev_err(dev, "Error no irq specified\n");
  		return -EINVAL;
  	}
-@@ -235,14 +151,13 @@ static int nvt_ts_probe(struct i2c_client *client)
+@@ -235,14 +151,11 @@ static int nvt_ts_probe(struct i2c_client *client)
  	if (!data)
  		return -ENOMEM;
  
 -	chip = device_get_match_data(&client->dev);
-+	chip = device_get_match_data(dev);
- 	if (!chip)
- 		return -EINVAL;
+-	if (!chip)
+-		return -EINVAL;
++	dev_set_drvdata(dev, data);
  
  	data->dev = dev;
 -	data->bus_ops = &nvt_ts_i2c_bus_ops;
@@ -236,7 +244,7 @@ index d1aa42533db2a..522b5e6131c9e 100644
  
  	/*
  	 * VCC is the analog voltage supply
-@@ -303,8 +218,8 @@ static int nvt_ts_probe(struct i2c_client *client)
+@@ -303,8 +216,8 @@ static int nvt_ts_probe(struct i2c_client *client)
  	if (!input)
  		return -ENOMEM;
  
@@ -247,7 +255,7 @@ index d1aa42533db2a..522b5e6131c9e 100644
  	input->open = nvt_ts_start;
  	input->close = nvt_ts_stop;
  
-@@ -323,7 +238,7 @@ static int nvt_ts_probe(struct i2c_client *client)
+@@ -323,7 +236,7 @@ static int nvt_ts_probe(struct i2c_client *client)
  	error = devm_request_threaded_irq(dev, data->irq, NULL, nvt_ts_irq,
  					  IRQF_ONESHOT | IRQF_NO_AUTOEN |
  						nvt_ts_irq_type[irq_type],
@@ -256,7 +264,7 @@ index d1aa42533db2a..522b5e6131c9e 100644
  	if (error) {
  		dev_err(dev, "failed to request irq: %d\n", error);
  		return error;
-@@ -338,40 +253,10 @@ static int nvt_ts_probe(struct i2c_client *client)
+@@ -338,40 +251,10 @@ static int nvt_ts_probe(struct i2c_client *client)
  	return 0;
  }
  
@@ -301,10 +309,10 @@ index d1aa42533db2a..522b5e6131c9e 100644
 -MODULE_LICENSE("GPL");
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts-i2c.c b/drivers/input/touchscreen/novatek-nvt-ts-i2c.c
 new file mode 100644
-index 0000000000000..6cb97416a1e62
+index 0000000000000..8991a0d531a45
 --- /dev/null
 +++ b/drivers/input/touchscreen/novatek-nvt-ts-i2c.c
-@@ -0,0 +1,82 @@
+@@ -0,0 +1,87 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later
 +/*
 + * Driver for Novatek NT11205 i2c touchscreen controller as found
@@ -352,7 +360,12 @@ index 0000000000000..6cb97416a1e62
 +
 +static int nvt_ts_i2c_probe(struct i2c_client *client)
 +{
-+	return nvt_ts_probe(&client->dev, &nvt_ts_i2c_bus_ops, client->irq,
++	const struct nvt_ts_i2c_chip_data *chip = i2c_get_match_data(client);
++
++	if (!chip)
++		return -EINVAL;
++
++	return nvt_ts_probe(&client->dev, &nvt_ts_i2c_bus_ops, chip, client->irq,
 +			    BUS_I2C, client->name);
 +}
 +
@@ -389,10 +402,10 @@ index 0000000000000..6cb97416a1e62
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts.h b/drivers/input/touchscreen/novatek-nvt-ts.h
 new file mode 100644
-index 0000000000000..5e795a9101ac5
+index 0000000000000..096f7ade4f513
 --- /dev/null
 +++ b/drivers/input/touchscreen/novatek-nvt-ts.h
-@@ -0,0 +1,80 @@
+@@ -0,0 +1,81 @@
 +/* SPDX-License-Identifier: GPL-2.0-or-later */
 +/*
 + * Novatek NVT touchscreen controller - shared definitions
@@ -464,7 +477,8 @@ index 0000000000000..5e795a9101ac5
 +};
 +
 +int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
-+		 int irq, unsigned int bustype, const char *name);
++		 const struct nvt_ts_i2c_chip_data *chip, int irq,
++		 unsigned int bustype, const char *name);
 +
 +int nvt_ts_suspend(struct device *dev);
 +int nvt_ts_resume(struct device *dev);

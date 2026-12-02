@@ -24,7 +24,10 @@
 > 详细沿革（11-18 → 11-21 六个长块）已逐字下沉 → `TASKS/sessions/2026-11-21-§4待办区块下沉.md`。
 > **★历次 §4 增量叙事（11-21 → 11-25，6 块）已下沉**：逐字原文在 `TASKS/sessions/2026-11-27-TASKS-4-久积叙事下沉.md`；当前待办只读本表与 §4.0a。
 >
-> **★常设 lane（用户 2026-11-23 定，硬规则）**：每轮并行派发**至少一条通信 lane（D10）** —— 查邮件 INBOX + 我方在 **Mobian（gitlab.com/mobian1/*、salsa.debian.org/Mobian-team/*、droid-juicer MR）** 与 **phosh/phoc（gitlab.gnome.org/World/Phosh/*）** 的 MR/issue 回复；**只读，不回复不外发**（发信/推 MR 仍按 §7 逐次放行）。
+> **★常设 lane（用户 2026-11-23 定；★2026-12-02 增「机器人评审」一项）**：每轮并行派发**至少一条通信 lane（D10）** —— 查邮件 INBOX + 我方在 **Mobian（gitlab.com/mobian1/*、salsa.debian.org/Mobian-team/*、droid-juicer MR）** 与 **phosh/phoc（gitlab.gnome.org/World/Phosh/*）** 的 MR/issue 回复；**只读，不回复不外发**（发信/推 MR 仍按 §7 逐次放行）。
+> **★机器人评审 = 每轮必扫（用户 2026-12-02 要求）**：sashiko-bot / lkp / syzbot 的回复**不进** patchwork comments（`PITFALLS #814`），2026-12-02 那轮就是用户先发现、我们才去看的。
+> 机检入口 = `python3 scripts/bot-review-check.py --series patches/upstream/<系列>`（`--series-dir patches/upstream` 全扫；`--self-test` 5/5；退出码 1 = 有未处理 [High] / 3 = [Medium]/[Low]）；
+> 处理完用 `--mark-done <台账>` 登记 key。**判据：投出后 ≥10 min 的每一轮都跑一次；出 [High] 当轮处理，不许攒。**
 > **D10 逐轮读数 → `TASKS/dim/D10.md`**（2026-11-30 的 g/h/i/j/k/l/m/n/o/p/q 各轮：窗口、判定词、全账路径都在该文件的「复扫轮次读数」表；本表不复述，避免两处漂移。**常设 lane 硬规则见上一行**）。
 > **★2026-12-01 并行工作面派发**：按「文件互斥 + 维度隔离」派 4 lane —— D10 通信只读巡检 / N2 panel 4 枚重放（D2）/ M4-c 回 Loic 回帖草稿（D2）/ N6 `gate-upstream-dtbs.sh`（D5）；账与验收口径 = `.pi/plans/2026-12-01-并行工作面派发.md`。**设备面**（T36/T49/T51/T44/T55/T73 上机）本轮不做：设备当前在 Android（HWELS 5.10.43），切 Linux 需物理 BL 流程。
 > **★2026-12-02 四条 lane 产物（父代理已独立复跑）**：① **门禁分级固化**（lane A）：新接 5 个子门 38–42（repo 边界 / 订阅台账 / 风格标定 / 会话归档 / 投递预检），ALL 35→40 / FAST 19→23，`--fast` FAIL=0 WARN=3 且总墙钟 2.74 s（改前 2.98–3.11 s）；断面 `reports/gate-matrix-20261202.tsv` + `reports/gate-matrix-refresh-20261202.md` ② **§7 停工令③ 缺口已闭**（lane B）：`&label {}` 跨文件 override（真因 = include 闭包只走一跳）+ 「注释行不算消费者」收紧，`--self-test` 12/12、0001 仍 rc=1、0003 转 rc=0 ⇒ **暂停令撤销**（`TASKS/UPSTREAM.md` §7），`reports/patch-claim-override-20261202.md` ③ **D10 增量**（lane C）：窗内人类 0；补录 Konrad 裁定 G-E3 走 (b)（解锁第 7 枚）+ Mark Brown 对 0003 的流程异议（推翻旧口径），`reports/d10-monitor-20261202.md` ④ **未发送件风格整改**（lane D）：7 系列 cover 重写，27 枚 `.patch` sha 不变，系列 RED 残余全在 commit prose（下一版 punch list），`reports/style-remediation-20261202.md`。

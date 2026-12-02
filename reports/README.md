@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1014
+- 报告总数：1015
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -125,6 +125,7 @@
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
+| `nt36536` | 2 | `nt36536-ts-patch7-20261202.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
@@ -226,7 +227,6 @@
 | `native` | 1 | `native-apk-install-feasibility-20261128.md` |
 | `net` | 1 | `net-https-mtu-rootcause-20261018.md` |
 | `novatek` | 1 | `novatek-touch-upstream-prep-20261201.md` |
-| `nt36536` | 1 | `nt36536-ts-patch7-20261202.md` |
 | `odirect` | 1 | `odirect-sha-gate-20261120.md` |
 | `onkernel` | 1 | `onkernel-20261123-h2.md` |
 | `optional` | 1 | `optional-9-applycheck-20261113.md` |
@@ -1468,6 +1468,11 @@
 - `modular-driver-audit-20261026.md` — modular-driver-audit — 7.3 日常线（build/vk151）驱动模块化第二层审计
 - `modular-mobian-transition-20261026.md` — 驱动模块化 × Alpine→Mobian 迁移：交界面核对与落点改判（2026-10-26 续）
 
+## `nt36536`（2）
+
+- `nt36536-ts-patch7-20261202.md` — NT36536 系列第 7 枚（no-flash 固件下载）——备料与门禁（2026-12-02）
+- `nt36536-ts-v2-botfix-20261202.md` — nt36536-ts 系列 v2 —— sashiko [High] 修复 + 门禁复跑（2026-12-02）
+
 ## `pstore`（2）
 
 - `pstore-ram-initrd-guard-20261116.md` — pstore/ram 拒绝与 initrd 重叠的 zone —— 落地与门禁（2026-11-16）
@@ -1888,10 +1893,6 @@
 ## `novatek`（1）
 
 - `novatek-touch-upstream-prep-20261201.md` — NT36536 触屏驱动上游化可行性（N1 核实 + 三种提交形状 + 两个前置风险）2026-12-01
-
-## `nt36536`（1）
-
-- `nt36536-ts-patch7-20261202.md` — NT36536 系列第 7 枚（no-flash 固件下载）——备料与门禁（2026-12-02）
 
 ## `odirect`（1）
 

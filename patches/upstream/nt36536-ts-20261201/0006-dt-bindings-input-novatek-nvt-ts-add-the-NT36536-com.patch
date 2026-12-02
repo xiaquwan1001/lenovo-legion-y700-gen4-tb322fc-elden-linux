@@ -1,7 +1,7 @@
-From 23868db124957fdd1bab5a9a410f18a4a2707fa4 Mon Sep 17 00:00:00 2001
+From 52b8393f5d8b3bd895c57cf2e5285a4265dc065a Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 1 Dec 2026 16:35:03 +0800
-Subject: [PATCH 6/7] dt-bindings: input: novatek,nvt-ts - add the NT36536
+Subject: [PATCH v2 6/7] dt-bindings: input: novatek,nvt-ts - add the NT36536
  compatible
 
 The NT36536 uses the same register space and SPI framing as the parts

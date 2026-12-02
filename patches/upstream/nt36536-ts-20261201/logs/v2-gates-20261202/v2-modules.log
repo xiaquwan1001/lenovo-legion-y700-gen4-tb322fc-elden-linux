@@ -1,0 +1,59 @@
+make[1]: 进入目录“/tmp/nvt-v2/drivers/input/touchscreen”
+  CC [M]  apple_z2.o
+  CC [M]  atmel_mxt_ts.o
+  CC [M]  edt-ft5x06.o
+  CC [M]  elants_i2c.o
+  CC [M]  goodix.o
+  CC [M]  goodix_fwupload.o
+  CC [M]  goodix_berlin_core.o
+  CC [M]  goodix_berlin_spi.o
+  CC [M]  ili210x.o
+  CC [M]  novatek-nvt-ts-core.o
+  CC [M]  novatek-nvt-ts-i2c.o
+  CC [M]  novatek-nvt-ts-spi.o
+  CC [M]  himax_hx83112b.o
+  LD [M]  novatek-nvt-ts.o
+  LD [M]  goodix_ts.o
+  MODPOST Module.symvers
+WARNING: /tmp/nvt-v2/Module.symvers is missing.
+         Modules may not have dependencies or modversions.
+         You may get many unresolved symbol errors.
+         You can set KBUILD_MODPOST_WARN=1 to turn errors into warning
+         if you want to proceed at your own risk.
+WARNING: modpost: apple_z2.ko: symbol '__spi_register_driver' undefined!
+WARNING: modpost: apple_z2.ko: symbol 'memset' undefined!
+WARNING: modpost: apple_z2.ko: symbol 'spi_sync' undefined!
+WARNING: modpost: apple_z2.ko: symbol 'wait_for_completion_timeout' undefined!
+WARNING: modpost: apple_z2.ko: symbol '__stack_chk_fail' undefined!
+WARNING: modpost: apple_z2.ko: symbol 'disable_irq' undefined!
+WARNING: modpost: apple_z2.ko: symbol 'gpiod_direction_output' undefined!
+WARNING: modpost: apple_z2.ko: symbol 'driver_unregister' undefined!
+WARNING: modpost: apple_z2.ko: symbol 'input_mt_get_slot_by_key' undefined!
+WARNING: modpost: apple_z2.ko: symbol 'input_event' undefined!
+WARNING: modpost: suppressed 414 unresolved symbol warnings because there were too many)
+  CC [M]  apple_z2.mod.o
+  CC [M]  .module-common.o
+  CC [M]  atmel_mxt_ts.mod.o
+  CC [M]  edt-ft5x06.mod.o
+  CC [M]  elants_i2c.mod.o
+  CC [M]  goodix_ts.mod.o
+  CC [M]  goodix_berlin_core.mod.o
+  CC [M]  goodix_berlin_spi.mod.o
+  CC [M]  ili210x.mod.o
+  CC [M]  novatek-nvt-ts-core.mod.o
+  CC [M]  novatek-nvt-ts.mod.o
+  CC [M]  novatek-nvt-ts-spi.mod.o
+  CC [M]  himax_hx83112b.mod.o
+  LD [M]  apple_z2.ko
+  LD [M]  atmel_mxt_ts.ko
+  LD [M]  edt-ft5x06.ko
+  LD [M]  elants_i2c.ko
+  LD [M]  goodix_ts.ko
+  LD [M]  goodix_berlin_core.ko
+  LD [M]  goodix_berlin_spi.ko
+  LD [M]  ili210x.ko
+  LD [M]  novatek-nvt-ts-core.ko
+  LD [M]  novatek-nvt-ts.ko
+  LD [M]  novatek-nvt-ts-spi.ko
+  LD [M]  himax_hx83112b.ko
+make[1]: 离开目录“/tmp/nvt-v2/drivers/input/touchscreen”

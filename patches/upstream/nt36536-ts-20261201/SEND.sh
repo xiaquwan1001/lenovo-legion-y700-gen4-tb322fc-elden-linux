@@ -3,6 +3,9 @@
 #
 # 现状（2026-12-02）：**7 枚全部备好**（bus ops 抽象 / core 拆分 / SPI 传输 / binding(SPI) /
 # NT36536 解码 / binding(compatible) / no-flash 固件下载）；每枚都过了 README §3 的四道门。
+# **v2（同日）**：0002 在 probe 里补 `dev_set_drvdata()`——v1 删了 `i2c_set_clientdata()` 却没替身，
+#   suspend/resume 的 `dev_get_drvdata()` 拿到 NULL（sashiko [High]），修法与证据见
+#   reports/nt36536-ts-v2-botfix-20261202.md；7 枚 Subject 均改 `[PATCH v2 N/7]`（断言用 $VER）。
 # 口径来源：reports/novatek-touch-upstream-prep-20261201.md（先例审计）、TASKS/UPSTREAM.md G-E3。
 # 第 7 枚的写法依据 = Konrad Dybcio 2026-12-01T13:31:43Z 的裁决（方案 (b)：DT 里 firmware-name，
 # blob 由用户/发行版自备）—— 原文与抓取记录见 reports/nt36536-ts-patch7-20261202.md。
@@ -58,6 +61,7 @@ CC="linux-input@vger.kernel.org,devicetree@vger.kernel.org,linux-kernel@vger.ker
 CC="$CC,robh@kernel.org,krzk+dt@kernel.org,conor+dt@kernel.org"
 CC="$CC,konrad.dybcio@oss.qualcomm.com,kholk11@gmail.com,gchan9527@gmail.com"
 EXPECT=7
+VER=2      # 系列版本：v2 = 修 sashiko [High] 缺 dev_set_drvdata()（reports/nt36536-ts-v2-botfix-20261202.md）
 
 mapfile -t PATCHES < <(ls -1 00[0-9][0-9]-*.patch 2>/dev/null | sort)
 
@@ -73,8 +77,8 @@ for p in "${PATCHES[@]}"; do
 	subj=$(sed -n 's/^Subject: //p' "$p" | head -1)
 	echo "  $p → $subj"
 	case "$subj" in
-	"[PATCH ${i}/${EXPECT}]"*) ;;
-	*) echo "❌ 第 $i 枚 Subject 前缀不是 [PATCH $i/$EXPECT]（PITFALLS #812）"; exit 1 ;;
+	"[PATCH v${VER} ${i}/${EXPECT}]"*) ;;
+	*) echo "❌ 第 $i 枚 Subject 前缀不是 [PATCH v$VER $i/$EXPECT]（PITFALLS #812）"; exit 1 ;;
 	esac
 done
 

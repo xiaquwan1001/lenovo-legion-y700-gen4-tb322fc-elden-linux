@@ -15,6 +15,10 @@
 
 ## 1. 已备好的七枚
 
+**现态 = v2（2026-12-02）**：0002 在 `nvt_ts_probe()` 里补 `dev_set_drvdata(dev, data)` —— v1 删了 `i2c_set_clientdata(client, data)`
+却没替身，`nvt_ts_suspend()`/`nvt_ts_resume()` 的 `dev_get_drvdata(dev)` 拿到 NULL（sashiko [High]，
+`<sashiko-outbox-244512@kernel.org>`）；7 枚 Subject 均为 `[PATCH v2 N/7]`。证据与逐门输出 = `reports/nt36536-ts-v2-botfix-20261202.md`。
+
 | # | 文件 | 内容 | 门禁 |
 |---|---|---|---|
 | 1/ | `0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch` | 把寄存器读抽成 `struct nvt_ts_bus_ops`；`nvt_ts_data` 存 `dev`/`irq`/`bus_ops`；IRQ、open/close、PM 不再回摸 `i2c_client`。**对现有 I2C 设备零行为变化** | 7.4-rc5 上 `git apply --check` rc=0；arm64 `W=1` 编译 **0 warning**；`checkpatch --strict` **0E/0W** |

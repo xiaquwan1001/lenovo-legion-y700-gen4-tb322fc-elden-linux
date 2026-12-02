@@ -1,7 +1,7 @@
-From d46cfbbf157840fc493c8bb6fa37b1bb4b459f7c Mon Sep 17 00:00:00 2001
+From 8b88e8f1bc39e383e60ecc8fc08bdddaa640480f Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 1 Dec 2026 16:22:11 +0800
-Subject: [PATCH 3/7] Input: novatek-nvt-ts - add SPI bus support
+Subject: [PATCH v2 3/7] Input: novatek-nvt-ts - add SPI bus support
 
 Some boards wire the same controllers to SPI instead of I2C. Add an
 spi_driver that reuses the bus independent core: the register address byte
@@ -17,13 +17,15 @@ by both, and export the probe, the PM callbacks and the per chip data.
 The I2C module name and its Kconfig symbol are unchanged.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-
 ---
- drivers/input/touchscreen/Kconfig             | 16 +++++
+Changes in v2: use spi_get_device_match_data() in the SPI glue and pass the
+result into the core; device_get_match_data() returns NULL for a device
+matched through spi_device_id, so the probe failed with -EINVAL.
+ drivers/input/touchscreen/Kconfig             | 16 ++++
  drivers/input/touchscreen/Makefile            |  4 +-
  .../input/touchscreen/novatek-nvt-ts-core.c   |  9 +++
- .../input/touchscreen/novatek-nvt-ts-spi.c    | 71 +++++++++++++++++++
- 4 files changed, 99 insertions(+), 1 deletion(-)
+ .../input/touchscreen/novatek-nvt-ts-spi.c    | 76 +++++++++++++++++++
+ 4 files changed, 104 insertions(+), 1 deletion(-)
  create mode 100644 drivers/input/touchscreen/novatek-nvt-ts-spi.c
 
 diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscreen/Kconfig
@@ -80,7 +82,7 @@ index d7b4bae24c409..9656a21759865 100644
  obj-$(CONFIG_TOUCHSCREEN_HP7XX)		+= jornada720_ts.o
  obj-$(CONFIG_TOUCHSCREEN_IPAQ_MICRO)	+= ipaq-micro-ts.o
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts-core.c b/drivers/input/touchscreen/novatek-nvt-ts-core.c
-index 522b5e6131c9e..227dc7eaed929 100644
+index 2f363f17e1462..747fa8bbe3157 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts-core.c
 +++ b/drivers/input/touchscreen/novatek-nvt-ts-core.c
 @@ -121,6 +121,7 @@ int nvt_ts_suspend(struct device *dev)
@@ -98,8 +100,8 @@ index 522b5e6131c9e..227dc7eaed929 100644
 +EXPORT_SYMBOL_GPL(nvt_ts_resume);
  
  int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
- 		 int irq, unsigned int bustype, const char *name)
-@@ -252,11 +254,18 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+ 		 const struct nvt_ts_i2c_chip_data *chip, int irq,
+@@ -250,11 +252,18 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
  
  	return 0;
  }
@@ -120,10 +122,10 @@ index 522b5e6131c9e..227dc7eaed929 100644
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts-spi.c b/drivers/input/touchscreen/novatek-nvt-ts-spi.c
 new file mode 100644
-index 0000000000000..42c02f99f50cd
+index 0000000000000..c937e51d4b995
 --- /dev/null
 +++ b/drivers/input/touchscreen/novatek-nvt-ts-spi.c
-@@ -0,0 +1,71 @@
+@@ -0,0 +1,76 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later
 +/*
 + * Novatek NVT touchscreen controller - SPI bus glue
@@ -160,8 +162,13 @@ index 0000000000000..42c02f99f50cd
 +
 +static int nvt_ts_spi_probe(struct spi_device *spi)
 +{
-+	return nvt_ts_probe(&spi->dev, &nvt_ts_spi_bus_ops, spi->irq, BUS_SPI,
-+			    dev_name(&spi->dev));
++	const struct nvt_ts_i2c_chip_data *chip = spi_get_device_match_data(spi);
++
++	if (!chip)
++		return -EINVAL;
++
++	return nvt_ts_probe(&spi->dev, &nvt_ts_spi_bus_ops, chip, spi->irq,
++			    BUS_SPI, dev_name(&spi->dev));
 +}
 +
 +static const struct of_device_id nvt_ts_spi_of_match[] = {

@@ -1,7 +1,7 @@
-From fe4375a9f4b4ae31d3c88cb7a58876ff703743ac Mon Sep 17 00:00:00 2001
+From 13713f7651075471d2db17f08f693a680673cd32 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Wed, 2 Dec 2026 08:24:22 +0800
-Subject: [PATCH 7/7] Input: novatek-nvt-ts - add no-flash firmware download
+Subject: [PATCH v2 7/7] Input: novatek-nvt-ts - add no-flash firmware download
 
 Controllers without on-board flash come out of reset with nothing but a
 bootloader, so the host has to upload the image before they report touches.
@@ -72,7 +72,7 @@ index 9a276729a1630..2b7866a1a4fc3 100644
  config TOUCHSCREEN_NOVATEK_NVT_TS
  	tristate "Novatek NT11205 touchscreen support"
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts-core.c b/drivers/input/touchscreen/novatek-nvt-ts-core.c
-index 4303d0901c91d..4d374235b2bfb 100644
+index f67170474c76e..104028ea654c8 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts-core.c
 +++ b/drivers/input/touchscreen/novatek-nvt-ts-core.c
 @@ -10,11 +10,13 @@
@@ -633,7 +633,7 @@ index 4303d0901c91d..4d374235b2bfb 100644
  	return 0;
  }
  
-@@ -237,6 +758,20 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+@@ -235,6 +756,20 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
  	data->chip = chip;
  	data->irq = irq;
  
@@ -655,7 +655,7 @@ index 4303d0901c91d..4d374235b2bfb 100644
  	 * VCC is the analog voltage supply
  	 * IOVCC is the digital voltage supply
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts-spi.c b/drivers/input/touchscreen/novatek-nvt-ts-spi.c
-index c7b36e29cb983..5b878695f5ac7 100644
+index a5939337f9fb3..9039b685f7a07 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts-spi.c
 +++ b/drivers/input/touchscreen/novatek-nvt-ts-spi.c
 @@ -28,8 +28,17 @@ static int nvt_ts_spi_read(struct nvt_ts_data *data, u8 reg, u8 *buf,
@@ -677,7 +677,7 @@ index c7b36e29cb983..5b878695f5ac7 100644
  
  static int nvt_ts_spi_probe(struct spi_device *spi)
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts.h b/drivers/input/touchscreen/novatek-nvt-ts.h
-index 0c661fbd6377a..80fe85363c564 100644
+index 286b96155970b..8f99a847513b8 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts.h
 +++ b/drivers/input/touchscreen/novatek-nvt-ts.h
 @@ -51,12 +51,16 @@ struct nvt_ts_data;

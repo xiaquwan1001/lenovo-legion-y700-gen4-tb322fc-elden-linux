@@ -1,7 +1,7 @@
-From 381b2483b70e8f163624f495c077c07572d680a2 Mon Sep 17 00:00:00 2001
+From 7fded75bb805cb6b56e6c2f0705ed7f3e49d5677 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 1 Dec 2026 16:35:03 +0800
-Subject: [PATCH 5/7] Input: novatek-nvt-ts - add NT36536 packet decoding
+Subject: [PATCH v2 5/7] Input: novatek-nvt-ts - add NT36536 packet decoding
 
 NT36xxx controllers differ from the NT11205 in the touch packet layout:
 the payload is 108 bytes followed by a checksum byte, records start at
@@ -18,15 +18,15 @@ the host before it reports touches; that is a separate patch, so this one
 only adds the SPI match entries and the binding compatible.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-
 ---
  .../input/touchscreen/novatek-nvt-ts-core.c   | 183 +++++++++++++++---
- .../input/touchscreen/novatek-nvt-ts-spi.c    |   2 +
- drivers/input/touchscreen/novatek-nvt-ts.h    |  26 ++-
- 3 files changed, 175 insertions(+), 36 deletions(-)
+ .../input/touchscreen/novatek-nvt-ts-i2c.c    |   2 +-
+ .../input/touchscreen/novatek-nvt-ts-spi.c    |   4 +-
+ drivers/input/touchscreen/novatek-nvt-ts.h    |  28 ++-
+ 4 files changed, 178 insertions(+), 39 deletions(-)
 
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts-core.c b/drivers/input/touchscreen/novatek-nvt-ts-core.c
-index 227dc7eaed929..4303d0901c91d 100644
+index 747fa8bbe3157..f67170474c76e 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts-core.c
 +++ b/drivers/input/touchscreen/novatek-nvt-ts-core.c
 @@ -11,6 +11,7 @@
@@ -138,19 +138,19 @@ index 227dc7eaed929..4303d0901c91d 100644
  	return IRQ_HANDLED;
  }
  
-@@ -139,9 +213,10 @@ EXPORT_SYMBOL_GPL(nvt_ts_resume);
+@@ -137,9 +211,10 @@ int nvt_ts_resume(struct device *dev)
+ EXPORT_SYMBOL_GPL(nvt_ts_resume);
+ 
  int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
- 		 int irq, unsigned int bustype, const char *name)
+-		 const struct nvt_ts_i2c_chip_data *chip, int irq,
++		 const struct nvt_ts_chip_data *chip, int irq,
+ 		 unsigned int bustype, const char *name)
  {
 +	unsigned long irq_flags;
  	int error, width, height, irq_type;
  	struct nvt_ts_data *data;
--	const struct nvt_ts_i2c_chip_data *chip;
-+	const struct nvt_ts_chip_data *chip;
  	struct input_dev *input;
- 
- 	if (!irq) {
-@@ -159,6 +234,7 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+@@ -157,6 +232,7 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
  
  	data->dev = dev;
  	data->bus_ops = bus_ops;
@@ -158,7 +158,7 @@ index 227dc7eaed929..4303d0901c91d 100644
  	data->irq = irq;
  
  	/*
-@@ -189,33 +265,52 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+@@ -187,33 +263,52 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
  
  	/* Wait for controller to come out of reset before params read */
  	msleep(100);
@@ -233,7 +233,7 @@ index 227dc7eaed929..4303d0901c91d 100644
  	input = devm_input_allocate_device(dev);
  	if (!input)
  		return -ENOMEM;
-@@ -225,9 +320,17 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+@@ -223,9 +318,17 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
  	input->open = nvt_ts_start;
  	input->close = nvt_ts_stop;
  
@@ -253,7 +253,7 @@ index 227dc7eaed929..4303d0901c91d 100644
  
  	error = input_mt_init_slots(input, data->max_touches,
  				    INPUT_MT_DIRECT | INPUT_MT_DROP_UNUSED);
-@@ -237,9 +340,13 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+@@ -235,9 +338,13 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
  	data->input = input;
  	input_set_drvdata(input, data);
  
@@ -269,7 +269,7 @@ index 227dc7eaed929..4303d0901c91d 100644
  					  name, data);
  	if (error) {
  		dev_err(dev, "failed to request irq: %d\n", error);
-@@ -256,15 +363,27 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+@@ -254,15 +361,27 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
  }
  EXPORT_SYMBOL_GPL(nvt_ts_probe);
  
@@ -299,11 +299,33 @@ index 227dc7eaed929..4303d0901c91d 100644
  
  MODULE_DESCRIPTION("Novatek NVT touchscreen core driver");
  MODULE_AUTHOR("Hans de Goede <hdegoede@redhat.com>");
+diff --git a/drivers/input/touchscreen/novatek-nvt-ts-i2c.c b/drivers/input/touchscreen/novatek-nvt-ts-i2c.c
+index 8991a0d531a45..1dec7bbba7cec 100644
+--- a/drivers/input/touchscreen/novatek-nvt-ts-i2c.c
++++ b/drivers/input/touchscreen/novatek-nvt-ts-i2c.c
+@@ -45,7 +45,7 @@ static const struct nvt_ts_bus_ops nvt_ts_i2c_bus_ops = {
+ 
+ static int nvt_ts_i2c_probe(struct i2c_client *client)
+ {
+-	const struct nvt_ts_i2c_chip_data *chip = i2c_get_match_data(client);
++	const struct nvt_ts_chip_data *chip = i2c_get_match_data(client);
+ 
+ 	if (!chip)
+ 		return -EINVAL;
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts-spi.c b/drivers/input/touchscreen/novatek-nvt-ts-spi.c
-index 42c02f99f50cd..c7b36e29cb983 100644
+index c937e51d4b995..a5939337f9fb3 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts-spi.c
 +++ b/drivers/input/touchscreen/novatek-nvt-ts-spi.c
-@@ -40,6 +40,7 @@ static int nvt_ts_spi_probe(struct spi_device *spi)
+@@ -34,7 +34,7 @@ static const struct nvt_ts_bus_ops nvt_ts_spi_bus_ops = {
+ 
+ static int nvt_ts_spi_probe(struct spi_device *spi)
+ {
+-	const struct nvt_ts_i2c_chip_data *chip = spi_get_device_match_data(spi);
++	const struct nvt_ts_chip_data *chip = spi_get_device_match_data(spi);
+ 
+ 	if (!chip)
+ 		return -EINVAL;
+@@ -45,6 +45,7 @@ static int nvt_ts_spi_probe(struct spi_device *spi)
  
  static const struct of_device_id nvt_ts_spi_of_match[] = {
  	{ .compatible = "novatek,nt11205-ts", .data = &nvt_nt11205_ts_data },
@@ -311,7 +333,7 @@ index 42c02f99f50cd..c7b36e29cb983 100644
  	{ .compatible = "novatek,nt36672a-ts", .data = &nvt_nt36672a_ts_data },
  	{ }
  };
-@@ -47,6 +48,7 @@ MODULE_DEVICE_TABLE(of, nvt_ts_spi_of_match);
+@@ -52,6 +53,7 @@ MODULE_DEVICE_TABLE(of, nvt_ts_spi_of_match);
  
  static const struct spi_device_id nvt_ts_spi_id[] = {
  	{ .name = "nt11205-ts", .driver_data = (unsigned long)&nvt_nt11205_ts_data },
@@ -320,7 +342,7 @@ index 42c02f99f50cd..c7b36e29cb983 100644
  	{ }
  };
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts.h b/drivers/input/touchscreen/novatek-nvt-ts.h
-index 5e795a9101ac5..0c661fbd6377a 100644
+index 096f7ade4f513..286b96155970b 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts.h
 +++ b/drivers/input/touchscreen/novatek-nvt-ts.h
 @@ -32,6 +32,13 @@
@@ -337,7 +359,7 @@ index 5e795a9101ac5..0c661fbd6377a 100644
  #define NVT_TS_TOUCH_INVALID		0xff
  #define NVT_TS_TOUCH_SLOT_SHIFT		3
  #define NVT_TS_TOUCH_TYPE_MASK		GENMASK(2, 0)
-@@ -52,20 +59,30 @@ struct nvt_ts_bus_ops {
+@@ -52,30 +59,41 @@ struct nvt_ts_bus_ops {
  	int (*read)(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t count);
  };
  
@@ -370,7 +392,10 @@ index 5e795a9101ac5..0c661fbd6377a 100644
  };
  
  int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
-@@ -74,7 +91,8 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+-		 const struct nvt_ts_i2c_chip_data *chip, int irq,
++		 const struct nvt_ts_chip_data *chip, int irq,
+ 		 unsigned int bustype, const char *name);
+ 
  int nvt_ts_suspend(struct device *dev);
  int nvt_ts_resume(struct device *dev);
  
