@@ -113,3 +113,25 @@ diff = 每枚仅一处：tearline 后新增 7 行（`---` + 披露 5 行 + 空�
 - MID `<20261202014243.4150198-1-xiaqinghuan@mail.ustc.edu.cn>`，**Result: 250**（dry-run 先绿：`logs/` 同名 dry-run 未留档，RCPT 实测见发送前终端输出）。
 - 一句话内容：批订阅 + 顺带放行同地址 6 封 held（v1 11-27T11:31Z / v2 13:30Z 的 CTCU+TPDA MODULE_DEVICE_TABLE 系列；已带 James Clark 的 Reviewed-by）。
 - 台账：`versions/mail-subscriptions.tsv` coresight 行补「pending 实测 + 催批信 MID」，status 保持 `unknown`（判据硬线：Welcome 回执或本人归档命中才算 confirmed）。
+
+## 9. 2026-12-02T03:40Z 批次：nt36536-ts **v3**（7 封，真机验证过的版本）
+
+批准链：`send-approval.sh --request`（指纹 `af685366f77e872214f9f2a323d8e32aa134c3e2e8d3e1fe1bf82d414f293476`，收件人 To 2 / Cc 9）
+→ 用户 2026-12-02 会话内「可以发v3」→ `--approve --by xuqianhui`（指纹一致）→ `SEND.sh` dry-run 绿 → `--yes`。
+
+| 项 | 值 |
+|---|---|
+| Subject | `[PATCH v3 N/7]`（N=1..7） |
+| MID | `<20261202034023.1744045-1-…>` … `-7-…` |
+| Result | **7/7 `Result: 250`**（`patches/upstream/nt36536-ts-20261201/logs/sent-20261202T034023Z.txt`） |
+| lore 归档 | `…/t.mbox.gz` **HTTP 200 / 27 808 B**，解压 **7 封**、`Subject: [PATCH v3` **7 条**（2026-12-02T03:41Z 查） |
+| patchwork | **已摄取 5/7**：`15044717`(1/7)、`15044716`(2/7)、`15044718`(3/7)、`15044720`(5/7)、`15044722`(7/7)，state=`new`；**4/7、6/7（两枚 binding）尚未见索引**（2026-12-02T03:45Z 查；下一轮 D10 复核） |
+| 上一版 | v2（`15044339–15044345`）仍 `new`；**v1 已转 `superseded`**（`15044196–15044202`，本轮现查） |
+
+**v3 相对 v2 改了什么（三条真机暴露 + 机器人那批）**
+1. 0003 SPI 读帧：`spi_write_then_read`（一个 message 两段 transfer）→ **单枚全双工 `spi_transfer`**（`len = count + 2`、`tx[0]=reg&0x7f`+dummy、载荷自 `rx+2`），tx/rx 走 `kmalloc`（DMA 目标不能是调用方缓冲/栈）。
+2. 0002 `reset` GPIO：`devm_gpiod_get` → **`_optional`**（依据：binding `required:` 不含 `reset-gpios`；已知板无该线；vendor `nvt_36xxx.ko` 不驱动 GPIO、复位是带内 `0x7fff80←0x5a`）。
+3. 0007：分区载荷长度按**格式语义** `size + 1`（长度字 = 最后一字节的文件偏移，对所有分区成立）；trim 不匹配改 **`dev_err`**（不再静默）。
+4. 机器人那批 8 条真缺陷 + 1 条误报（`fw_parse` 描述符搜索，用真实 253952 B 镜像实测判负→只改注释）+ `__free()` 建议；另补 AI 披露行（v1/v2 从未带）。
+
+**真机证据（发前）**：零重启热插拔（模块 vermagic = 在机内核）⇒ probe 成功 → `trim 15 0e 00 23 65 03` → `cascade strap 02` → **`firmware 1a.01 event protocol f1 PID 6097`**、无 `auto-copy timed out`；反面对照（挪走 blob）`-2` + `dev_err`×5、不致命；回滚后旧内建驱动与 input 节点复原。全账 = `reports/nt36536-patch7-hotplug-20261202.md`、`reports/nt36536-ts-v3c-partition-length-20261202.md`。
