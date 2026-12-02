@@ -1,0 +1,18 @@
+--- a/src/rotation-manager.c
++++ b/src/rotation-manager.c
+@@ -874,8 +874,13 @@
+   has_accel = phosh_dbus_sensor_proxy_get_has_accelerometer (
+     PHOSH_DBUS_SENSOR_PROXY (self->sensor_proxy_manager));
+ 
+-  if (mode == PHOSH_ROTATION_MANAGER_MODE_SENSOR && !has_accel)
+-    return FALSE;
++  if (mode == PHOSH_ROTATION_MANAGER_MODE_SENSOR && !has_accel) {
++    /* The cached property is stale after the sensor proxy restarted; a user
++     * toggling the rotation quick setting would otherwise be rejected even
++     * though the proxy has an accelerometer again. */
++    if (!get_has_accelerometer_direct (self))
++      return FALSE;
++  }
+ 
+   self->mode = mode;
+ 
