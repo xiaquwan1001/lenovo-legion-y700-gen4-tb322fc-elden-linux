@@ -1,0 +1,6 @@
+make[1]: 进入目录“/tmp/eas-cap-obj”
+  DTC [C] arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+/home/xuqianhui/y700-elden/wt/eas-capacity-20261202/arch/arm64/boot/dts/qcom/sm8750.dtsi:3483.27-3570.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae94000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+/home/xuqianhui/y700-elden/wt/eas-capacity-20261202/arch/arm64/boot/dts/qcom/sm8750.dtsi:3592.27-3655.6: Warning (avoid_unnecessary_addr_size): /soc@0/display-subsystem@ae00000/dsi@ae96000: unnecessary #address-cells/#size-cells without "ranges", "dma-ranges" or child "reg" or "ranges" property
+arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: /soc@0/geniqup@8c0000/i2c@888000/pmic@2f: failed to match any schema with compatible: ['willsemi,wl2868c']
+make[1]: 离开目录“/tmp/eas-cap-obj”
