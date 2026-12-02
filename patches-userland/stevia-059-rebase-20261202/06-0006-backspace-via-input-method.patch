@@ -1,0 +1,37 @@
+diff --git a/src/pos-input-surface.c b/src/pos-input-surface.c
+index 396c024..e97fc79 100644
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -327,8 +327,11 @@ pos_input_surface_handle_backsapce (PosInputSurface *self)
+   if (handled)
+     return;
+ 
+-  pos_vk_driver_key_down (self->keyboard_driver, "KEY_BACKSPACE", POS_KEYCODE_MODIFIER_NONE);
+-  pos_vk_driver_key_up (self->keyboard_driver, "KEY_BACKSPACE");
++  /* Delete through the input method so the compositor forwards an edit instead
++   * of a keystroke whose code only the virtual keyboard's private keymap
++   * explains (PITFALLS #774).  Length unit is bytes ⇒ only reliably deletes
++   * single-byte characters. */
++  pos_input_method_delete_surrounding_text (self->input_method, 1, 0, TRUE);
+ }
+ 
+ 
+@@ -825,7 +828,17 @@ on_keypad_symbol_pressed (PosInputSurface *self, const char *symbol, PosKeypad *
+ 
+   if (pos_input_method_get_active (self->input_method)) {
+     pos_input_surface_submit_current_preedit (self);
+-    pos_input_method_send_string (self->input_method, symbol, TRUE);
++    /* Editing keys are not text: sending their name as a string types the
++     * literal "KEY_BACKSPACE"/"KEY_ENTER".  Backspace is deleted through the
++     * input method; other editing keys stay keystrokes. */
++    if (g_strcmp0 (symbol, "KEY_BACKSPACE") == 0) {
++      pos_input_method_delete_surrounding_text (self->input_method, 1, 0, TRUE);
++    } else if (g_str_has_prefix (symbol, "KEY_")) {
++      pos_vk_driver_key_down (self->keyboard_driver, symbol, POS_KEYCODE_MODIFIER_NONE);
++      pos_vk_driver_key_up (self->keyboard_driver, symbol);
++    } else {
++      pos_input_method_send_string (self->input_method, symbol, TRUE);
++    }
+   } else {
+     pos_vk_driver_key_down (self->keyboard_driver, symbol, POS_KEYCODE_MODIFIER_NONE);
+     pos_vk_driver_key_up (self->keyboard_driver, symbol);

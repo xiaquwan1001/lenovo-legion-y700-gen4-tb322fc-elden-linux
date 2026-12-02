@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1063
+- 报告总数：1070
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -12,21 +12,21 @@
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `upstream` | 42 | `upstream-human-replies-20261202.md` |
-| `droidloom` | 35 | `droidloom-rotation-20261130.md` |
+| `droidloom` | 36 | `droidloom-upgrade-55-prep-20261202.md` |
 | `mail` | 34 | `mail-bounce-audit-20261201.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `comm` | 30 | `comm-track-20261130-b.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `doc` | 21 | `doc-health-list-20261130.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
+| `android` | 18 | `android-compat-no-aosp-research-20261202.md` |
 | `phosh` | 18 | `phosh-gesture-bar-issue-20261202.md` |
-| `android` | 17 | `android-compat-no-aosp-research-20261202.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `mobian` | 15 | `mobian-bengalos-desktop-baseline-20261202.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `device` | 13 | `device-desktop-stack-deviations-20261202.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
-| `phoc` | 11 | `phoc-input-popup-mr-prep-20261202.md` |
+| `phoc` | 12 | `phoc-059-rebase-build-20261202.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `t82` | 11 | `t82-binding-send-20261202.md` |
 | `comms` | 10 | `comms-track-20261129-b.md` |
@@ -35,32 +35,33 @@
 | `limbus` | 9 | `limbus-appsealing-root-bypass-20261202.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
+| `nt36536` | 9 | `nt36536-patch7-hotplug-20261202.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
-| `nt36536` | 8 | `nt36536-patch7-hotplug-20261202.md` |
+| `osk` | 8 | `osk-drag-handle-ownership-20261202.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
-| `osk` | 7 | `osk-hide-eval-20261202.md` |
 | `t83` | 7 | `t83-a-class-firmware-swap-20261201.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `disk` | 6 | `disk-audit-20261126.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
+| `stevia` | 6 | `stevia-059-rebase-prep-20261202.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `d10` | 5 | `d10-monitor-20261202-b.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
-| `stevia` | 5 | `stevia-backspace-fix-20261202.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
 | `bot` | 4 | `bot-lowrisk-fixes-20261202-b.md` |
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
+| `desktop` | 4 | `desktop-baseline-gate-20261202.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
 | `gesture` | 4 | `gesture-apk-flows-20261201.md` |
 | `host` | 4 | `host-stability-20261023.md` |
@@ -80,7 +81,6 @@
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
 | `c3` | 3 | `c3-spic-verdict-20261115.md` |
 | `cc` | 3 | `cc-page-switch-visual-20261201.md` |
-| `desktop` | 3 | `desktop-baseline-gate-20261202.md` |
 | `external` | 3 | `external-scan-20261112.md` |
 | `firmware` | 3 | `firmware-blob-reimplementation-feasibility-20261201.md` |
 | `g3` | 3 | `g3-claim-audit-20261129.md` |
@@ -433,8 +433,9 @@
 - `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
 - `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
 
-## `droidloom`（35）
+## `droidloom`（36）
 
+- `droidloom-upgrade-55-prep-20261202.md` — droidloom 54→55 升级件准备（修 004 判据 + 上游 55 物料核对 + 上机/回滚步骤）
 - `droidloom-rotation-20261130.md` — droidloom「旋转后 Android 分辨率 / 布局不对」定位（2026-11-30，子代理上机）
 - `droidloom-rotation-fix-20261130.md` — droidloom「旋转后合成空间不跟随」补丁（2026-11-30，叶级执行回执）
 - `droidloom-upstream-lane-20261130.md` — droidloom 常设 lane 第三轮（D24）：本地改动漂移清单 + 升级保改动机制 + 上游跟进草稿（2026-11-30）
@@ -652,6 +653,27 @@
 - `gunyah-vmm-first-attempt-20261024.md` — Gunyah VMM 第一步（2026-10-24 深夜）：用户态 harness 打通到 `VM_INIT`，RM 返回 **IRQ_INUSE(0x10)**
 - `gunyah-roadmap-20261021.md` — Gunyah 虚拟化线（拓展项）资产盘点 + 事实核查 + 分阶段规划
 
+## `android`（18）
+
+- `android-compat-no-aosp-research-20261202.md` — Research: 主线 Linux（非 Android 宿主）跑 Android 应用的真实可行路径
+- `android-without-aosp-20261202.md` — Research: 不编译 AOSP，在本机（SM8750P / mainline Linux + Phosh）跑安卓软件
+- `android-compat-route-decision-20261128.md` — droidloom vs Waydroid 路线裁决材料（Y700 四代 TB322FC，主线 Linux + Phosh）
+- `android-boot-audit-20261122.md` — 安卓「系统起不来」证据链审计（2026-11-22，主机侧只读）
+- `android-a-slot-laneC-20261121.md` — 安卓 a 槽 lane C：机制重判 · 材料核实 · 设备只读取证 · 执行单 · 脚本复核（2026-11-21）
+- `android-a-slot-materials-20261121.md` — a 槽 S2/S3 材料盘点 + 设备只读取证（2026-11-21）
+- `android-a-slot-mech-rejudge-20261121.md` — 安卓 a 槽「落 recovery」机制重判（2026-11-21，只读 lane）
+- `android-a-slot-s2s3-execplan-20261121.md` — a 槽 S2/S3 一页执行单（2026-11-21，self-contained）
+- `android-a-slot-attempt-20261120.md` — Android a 槽首启实测（2026-11-20 11:35–11:50，U2 HA2EXB0E）—— S1 的实测结论
+- `android-v3-bringup-packet-20261120.md` — 安卓精简 v3 首启验证 —— 「上机执行包」（S1–S5，主机侧准备完成，设备零写操作）
+- `android-assets-20261119.md` — 安卓原厂资产 → Linux 可用包（纯主机侧）
+- `android-ksu-avb-20261119.md` — KSU(init_boot) + AVB 自洽 —— 主机侧造件与对账（TB322FC / elden / ZUXOS 1.5.10.259）
+- `android-slim-v2-20261119.md` — 安卓「干净瘦身 v2」+ 卡 ZUXOS 动画静态定因
+- `android-slim-v3-20261119.md` — 安卓「彻底精简 v3」+ 安卓/Linux 双轨共存契约（2026-11-19）
+- `android-min-avb-facts-20261118.md` — 精简安卓全量包的 AVB / 虚拟 A/B / 去预装 事实与风险（S2）
+- `android-super-format-20261118.md` — super 封装格式、工具链与精简额度（S1）
+- `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
+- `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
+
 ## `phosh`（18）
 
 - `phosh-gesture-bar-issue-20261202.md` — Research: phosh 底部手势条（home bar）占用/遮挡 app 底部像素 — 上游 issue 备料
@@ -672,26 +694,6 @@
 - `phosh-replies-20261128.md` — phosh/gmobile 三封维护者回复处置 + 协议层讨论起头（2026-11-28）
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
-
-## `android`（17）
-
-- `android-compat-no-aosp-research-20261202.md` — Research: 主线 Linux（非 Android 宿主）跑 Android 应用的真实可行路径
-- `android-compat-route-decision-20261128.md` — droidloom vs Waydroid 路线裁决材料（Y700 四代 TB322FC，主线 Linux + Phosh）
-- `android-boot-audit-20261122.md` — 安卓「系统起不来」证据链审计（2026-11-22，主机侧只读）
-- `android-a-slot-laneC-20261121.md` — 安卓 a 槽 lane C：机制重判 · 材料核实 · 设备只读取证 · 执行单 · 脚本复核（2026-11-21）
-- `android-a-slot-materials-20261121.md` — a 槽 S2/S3 材料盘点 + 设备只读取证（2026-11-21）
-- `android-a-slot-mech-rejudge-20261121.md` — 安卓 a 槽「落 recovery」机制重判（2026-11-21，只读 lane）
-- `android-a-slot-s2s3-execplan-20261121.md` — a 槽 S2/S3 一页执行单（2026-11-21，self-contained）
-- `android-a-slot-attempt-20261120.md` — Android a 槽首启实测（2026-11-20 11:35–11:50，U2 HA2EXB0E）—— S1 的实测结论
-- `android-v3-bringup-packet-20261120.md` — 安卓精简 v3 首启验证 —— 「上机执行包」（S1–S5，主机侧准备完成，设备零写操作）
-- `android-assets-20261119.md` — 安卓原厂资产 → Linux 可用包（纯主机侧）
-- `android-ksu-avb-20261119.md` — KSU(init_boot) + AVB 自洽 —— 主机侧造件与对账（TB322FC / elden / ZUXOS 1.5.10.259）
-- `android-slim-v2-20261119.md` — 安卓「干净瘦身 v2」+ 卡 ZUXOS 动画静态定因
-- `android-slim-v3-20261119.md` — 安卓「彻底精简 v3」+ 安卓/Linux 双轨共存契约（2026-11-19）
-- `android-min-avb-facts-20261118.md` — 精简安卓全量包的 AVB / 虚拟 A/B / 去预装 事实与风险（S2）
-- `android-super-format-20261118.md` — super 封装格式、工具链与精简额度（S1）
-- `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
-- `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
 
 ## `m1`（15）
 
@@ -777,8 +779,9 @@
 - `m3-missing-support-matrix-20261013.md` — M3 缺口矩阵 — 板 DTS 依赖项的上游支持面（2026-10-13）
 - `m3-series-plan-20261013.md` — M3 板支持系列 — 拆分计划与验收口径（2026-10-13）
 
-## `phoc`（11）
+## `phoc`（12）
 
+- `phoc-059-rebase-build-20261202.md` — T88-P4 · phoc 0.59.0 补丁 rebase + sid sysroot 交叉编（lane F，2026-12-02）
 - `phoc-input-popup-mr-prep-20261202.md` — phoc `zwp_input_popup_surface_v2` —— MR 备料（rebase + 门禁 + 描述，未投递）
 - `phoc-text-input-relay-source-audit-20261202.md` — Research: phoc text-input → OSK 链路源码审计（set_cursor_rectangle / enable-disable）
 - `phoc-xwayland-path-fix-20261130.md` — phoc 0.59 Xwayland 路径修正（T72 / PITFALLS #787）— 2026-11-30
@@ -892,6 +895,18 @@
 - `m6-debian-candidate-boot-nousb-20261026.md` — M6 首次上机：Debian 目标根候选镜像 `fastboot boot` 后设备**全程无 USB**（未收口）
 - `m6-switch-root-breakpoint-resolved-20261026.md` — M6 / T19 断点已解：不是 switch_root 内部，是 Debian 根缺 `switch_root` symlink
 
+## `nt36536`（9）
+
+- `nt36536-patch7-hotplug-20261202.md` — nt36536 系列第 7 枚（no-flash 固件下载）零重启热插拔验证 — 2026-12-02
+- `nt36536-patch7-kernel-20261202.md` — nt36536-ts 第 7 枚（no-flash 固件下载）——上机件准备（2026-12-02）
+- `nt36536-ts-patch7-20261202.md` — NT36536 系列第 7 枚（no-flash 固件下载）——备料与门禁（2026-12-02）
+- `nt36536-ts-v2-botfix-20261202.md` — nt36536-ts 系列 v2 —— sashiko [High] 修复 + 门禁复跑（2026-12-02）
+- `nt36536-ts-v3-bottriage-20261202.md` — nt36536-ts 系列 v3 —— sashiko 评审逐条定真伪 + 修在引入点（2026-12-02）
+- `nt36536-ts-v3b-hardware-fixes-20261202.md` — nt36536-ts 系列 v3b —— 把真机实测暴露的三处缺陷修进 v3（2026-12-02）
+- `nt36536-ts-v3c-partition-length-20261202.md` — nt36536-ts v3c —— 分区载荷长度（`size + 1`）修进 v3 并真机自证（2026-12-02）
+- `nt36536-ts-v4-bot-review-20261202.md` — nt36536-ts v3 发出后的机器人评审处置 → v4 备件（2026-12-02 13:0x CST）
+- `nt36536-vendor-dtb-20261202.md` — T86 lane B：vendor DTB/DTBO 里触屏节点的 reset / 供电取证（独立复核）
+
 ## `scripts`（9）
 
 - `scripts-ref-audit-20261127.md` — reports/scripts-ref-audit-20261127.md — `scripts/` 引用面收口（T14 / `arch-audit-20261127.md` A7）
@@ -939,16 +954,16 @@
 - `m4-skewcal-ab-20261027.md` — M4 R1 · SKEW_CAL A/B（设备侧热换模块，csiphy 3ph sm8750 lane 表）
 - `m4-camss-project-20261013.md` — M4 立项 — camss（B8）拆解方案 + 板级 DTS/binding 面包（2026-10-13）
 
-## `nt36536`（8）
+## `osk`（8）
 
-- `nt36536-patch7-hotplug-20261202.md` — nt36536 系列第 7 枚（no-flash 固件下载）零重启热插拔验证 — 2026-12-02
-- `nt36536-patch7-kernel-20261202.md` — nt36536-ts 第 7 枚（no-flash 固件下载）——上机件准备（2026-12-02）
-- `nt36536-ts-patch7-20261202.md` — NT36536 系列第 7 枚（no-flash 固件下载）——备料与门禁（2026-12-02）
-- `nt36536-ts-v2-botfix-20261202.md` — nt36536-ts 系列 v2 —— sashiko [High] 修复 + 门禁复跑（2026-12-02）
-- `nt36536-ts-v3-bottriage-20261202.md` — nt36536-ts 系列 v3 —— sashiko 评审逐条定真伪 + 修在引入点（2026-12-02）
-- `nt36536-ts-v3b-hardware-fixes-20261202.md` — nt36536-ts 系列 v3b —— 把真机实测暴露的三处缺陷修进 v3（2026-12-02）
-- `nt36536-ts-v3c-partition-length-20261202.md` — nt36536-ts v3c —— 分区载荷长度（`size + 1`）修进 v3 并真机自证（2026-12-02）
-- `nt36536-ts-v4-bot-review-20261202.md` — nt36536-ts v3 发出后的机器人评审处置 → v4 备件（2026-12-02 13:0x CST）
+- `osk-drag-handle-ownership-20261202.md` — T87-T4：OSK 可见区「拖动手柄」归属取证（PhoshHome vs Stevia）
+- `osk-hide-eval-20261202.md` — 研究：本机 OSK 没有「收起」入口（焦点在 foot 这类非文本输入客户端时）
+- `osk-stevia-blank-row-20261202.md` — Stevia 0.59「字母键盘上方一行空白」根因与修复（2026-12-02，只读诊断）
+- `osk-flows-20261201.md` — OSK 四项流程判据（T55 / T49 / T58 / T28）——机器判定与人工边界
+- `osk-t49-keypad-roundtrip-20261201.md` — T49 数字键盘回程：从「真手指」改成机器判据（2026-12-01 上机 PASS）
+- `osk-voice-vosk-bridge-20261130.md` — OSK 自带语音输入键接活（Stevia 0.59 → whisper.cpp 桥）—— lane 报告（2026-11-30）
+- `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
+- `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
 
 ## `script`（8）
 
@@ -992,16 +1007,6 @@
 - `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
 - `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
 
-## `osk`（7）
-
-- `osk-hide-eval-20261202.md` — 研究：本机 OSK 没有「收起」入口（焦点在 foot 这类非文本输入客户端时）
-- `osk-stevia-blank-row-20261202.md` — Stevia 0.59「字母键盘上方一行空白」根因与修复（2026-12-02，只读诊断）
-- `osk-flows-20261201.md` — OSK 四项流程判据（T55 / T49 / T58 / T28）——机器判定与人工边界
-- `osk-t49-keypad-roundtrip-20261201.md` — T49 数字键盘回程：从「真手指」改成机器判据（2026-12-01 上机 PASS）
-- `osk-voice-vosk-bridge-20261130.md` — OSK 自带语音输入键接活（Stevia 0.59 → whisper.cpp 桥）—— lane 报告（2026-11-30）
-- `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
-- `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
-
 ## `t83`（7）
 
 - `t83-a-class-firmware-swap-20261201.md` — T83 · A 类「零成本减负 3 件」离线备件 + 可回滚脚本（2026-12-01，未上机）
@@ -1039,6 +1044,15 @@
 - `dwc3-v11-20261121.md` — dwc3 v11：sashiko 4 条逐条判定 + 改补丁 + 门禁（2026-11-21）
 - `dwc3-v10-plan-20261120.md` — dwc3 v9 → v10 备料方案（lane D，2026-11-20）
 - `dwc3-v9-plan-20261111.md` — dwc3 系列 v9 重构方案（Rob Herring 结构性反对 → port@0 双 endpoint + gpio-mux）
+
+## `stevia`（6）
+
+- `stevia-059-rebase-prep-20261202.md` — stevia 0.59 本机补丁集 rebase + 设备侧待测准备（2026-12-02，lane G）
+- `stevia-backspace-fix-20261202.md` — stevia OSK「退格键完全没反应」回归：定位、修法、落盘与上机（2026-12-02 16:2x CST）
+- `stevia-127-trace-20261201.md` — stevia#127 最小复现 + Wayland 消息取证（2026-12-01）
+- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
+- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
+- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
 
 ## `build`（5）
 
@@ -1079,14 +1093,6 @@
 - `gpu-truth-20261129.md` — GPU 真值取证：sm8750 elden 在机（7.3.1 vk189 / a830 catalog）B1/B3/B4/B5/B6/B7 读数
 - `gpu-truth-external-20261129.md` — Adreno 830 chip id / speedbin 真值：外部 + 本地双路取证（主机 lane N，零设备）
 - `gpu-minfreq-ab-20261125.md` — GPU `min_freq` 525 → 160 MHz 的 A/B：**无收益**（2026-11-25 21:05，设备窗）
-
-## `stevia`（5）
-
-- `stevia-backspace-fix-20261202.md` — stevia OSK「退格键完全没反应」回归：定位、修法、落盘与上机（2026-12-02 16:2x CST）
-- `stevia-127-trace-20261201.md` — stevia#127 最小复现 + Wayland 消息取证（2026-12-01）
-- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
-- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
-- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
 
 ## `tasks`（5）
 
@@ -1131,6 +1137,13 @@
 - `c5-u7-container-camera-20261028.md` — C5/U7 容器相机：从「需装 APK」推进到「HAL 静态元数据为空」——真卡点换人（2026-10-28）
 - `c5-u7-gralloc-device-20261028.md` — C5/U7 容器相机 gralloc 崩溃：设备侧判别 E1/E2 与最小修法（2026-10-28）
 - `c5-u7-gralloc-layout-20261028.md` — C5/U7 容器相机「帧交给图形层」崩溃：gralloc 布局定位（2026-10-28）
+
+## `desktop`（4）
+
+- `desktop-baseline-gate-20261202.md` — forky 桌面栈基线不变量门（check-doctor §43）— 2026-12-02
+- `desktop-patch-repartition-20261202.md` — T88-P4 本地补丁分流台账（2026-12-02）
+- `desktop-stack-baseline-migration-20261202.md` — 桌面栈基线对齐：分阶段迁移方案（2026-12-02，未动设备）
+- `desktop-chain-gate-20261119.md` — 零到桌面链路静态门（check-doctor §22）— 2026-11-19
 
 ## `g7`（4）
 
@@ -1259,12 +1272,6 @@
 - `cc-page-switch-visual-20261201.md` — T76② 第二步：「切页」的**视觉**耗时已转机判（2026-12-01）
 - `cc-panel-open-time-20261201.md` — T76② 「点条目切页有延迟」：把 cc 的面板重建耗时变成机器判据（2026-12-01）
 - `cc-interaction-deep-20261130.md` — cc-interaction-deep — gnome-control-center 48.4 侧栏三现象硬证据补齐（2026-11-30）
-
-## `desktop`（3）
-
-- `desktop-baseline-gate-20261202.md` — forky 桌面栈基线不变量门（check-doctor §43）— 2026-12-02
-- `desktop-stack-baseline-migration-20261202.md` — 桌面栈基线对齐：分阶段迁移方案（2026-12-02，未动设备）
-- `desktop-chain-gate-20261119.md` — 零到桌面链路静态门（check-doctor §22）— 2026-11-19
 
 ## `external`（3）
 

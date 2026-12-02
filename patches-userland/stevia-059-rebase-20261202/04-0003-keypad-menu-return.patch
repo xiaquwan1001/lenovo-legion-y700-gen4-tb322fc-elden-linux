@@ -1,0 +1,99 @@
+diff --git a/src/pos-input-surface.c b/src/pos-input-surface.c
+index fdcfa60..2cc835b 100644
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -852,6 +852,37 @@ on_keypad_key_symbol (PosInputSurface *self, const char *symbol)
+ }
+ 
+ 
++/**
++ * pos_input_surface_purpose_wants_keypad:
++ * @self: The input surface
++ *
++ * Returns: %TRUE if the current input purpose is served by the numeric keypad
++ */
++static gboolean
++pos_input_surface_purpose_wants_keypad (PosInputSurface *self)
++{
++  switch (pos_input_method_get_purpose (self->input_method)) {
++  case POS_INPUT_METHOD_PURPOSE_NUMBER:
++  case POS_INPUT_METHOD_PURPOSE_DIGITS:
++  case POS_INPUT_METHOD_PURPOSE_PIN:
++  case POS_INPUT_METHOD_PURPOSE_PHONE:
++    return TRUE;
++  case POS_INPUT_METHOD_PURPOSE_ALPHA:
++  case POS_INPUT_METHOD_PURPOSE_DATE:
++  case POS_INPUT_METHOD_PURPOSE_DATETIME:
++  case POS_INPUT_METHOD_PURPOSE_EMAIL:
++  case POS_INPUT_METHOD_PURPOSE_NAME:
++  case POS_INPUT_METHOD_PURPOSE_NORMAL:
++  case POS_INPUT_METHOD_PURPOSE_PASSWORD:
++  case POS_INPUT_METHOD_PURPOSE_TERMINAL:
++  case POS_INPUT_METHOD_PURPOSE_TIME:
++  case POS_INPUT_METHOD_PURPOSE_URL:
++  default:
++    return FALSE;
++  }
++}
++
++
+ /* menu button */
+ 
+ static const char *
+@@ -898,6 +929,21 @@ menu_add_emoji_picker (PosInputSurface *self)
+ }
+ 
+ 
++static void
++menu_add_keypad (PosInputSurface *self)
++{
++  GtkWidget *button;
++
++  button = g_object_new (GTK_TYPE_MODEL_BUTTON,
++                         "visible", TRUE,
++                         "label", _("Keypad"),
++                         "action-name", "win.select-layout",
++                         "action-target", g_variant_new_string ("keypad"),
++                         NULL);
++  gtk_box_pack_start (self->menu_box_layouts, button, FALSE, FALSE, 0);
++}
++
++
+ static void
+ menu_activated (GSimpleAction *action, GVariant *parameter, gpointer data)
+ {
+@@ -908,7 +954,12 @@ menu_activated (GSimpleAction *action, GVariant *parameter, gpointer data)
+   const char *osk_name;
+ 
+   osk_widget = hdy_deck_get_visible_child (self->deck);
+-  osk_name = pos_osk_widget_get_name (POS_OSK_WIDGET (osk_widget));
++  if (POS_IS_OSK_WIDGET (osk_widget))
++    osk_name = pos_osk_widget_get_name (POS_OSK_WIDGET (osk_widget));
++  else if (osk_widget == GTK_WIDGET (self->keypad))
++    osk_name = "keypad";
++  else
++    osk_name = "terminal";
+   g_variant_get (parameter, "(ii)", &rect.x, &rect.y);
+   g_debug ("Menu popup activated at %d %d, current: '%s'", rect.x, rect.y, osk_name);
+ 
+@@ -927,6 +978,8 @@ menu_activated (GSimpleAction *action, GVariant *parameter, gpointer data)
+ 
+   menu_add_layout (self, POS_OSK_WIDGET (self->osk_terminal));
+   menu_add_emoji_picker (self);
++  if (pos_input_surface_purpose_wants_keypad (self))
++    menu_add_keypad (self);
+ 
+   gtk_widget_set_visible (self->word_completion_btn,
+                           self->completer &&
+@@ -982,6 +1035,11 @@ select_layout_change_state (GSimpleAction *action,
+     } else if (g_str_equal (layout, "emoji")) {
+       widget = self->emoji_picker;
+       pos_input_surface_submit_current_preedit (self);
++    } else if (g_str_equal (layout, "keypad") &&
++               pos_input_surface_purpose_wants_keypad (self)) {
++      /* The "ABC" key on the keypad switches to the alphabet layout; this
++       * brings the keypad back for numeric purposes. */
++      widget = GTK_WIDGET (self->keypad);
+     } else {
+       g_warning ("Failed to find layout '%s'", layout);
+       return;

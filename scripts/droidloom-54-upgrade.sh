@@ -4,13 +4,21 @@
 #   sh droidloom-54-upgrade.sh --dry-run    # 默认：只打印将执行的步骤，不动系统
 #   sh droidloom-54-upgrade.sh --apply      # 执行升级；任一判据失败自动回滚
 #   sh droidloom-54-upgrade.sh --rollback   # 回滚到最近一次备份
+#   sh droidloom-54-upgrade.sh --check      # 只跑判据（只读），不动系统
+#
+# 2026-12-02 修 004 判据（缺陷分析见 reports/droidloom-upgrade-55-prep-20261202.md §1）：
+#   原脚本把 droidloom-package-helper 当「无补丁包内件」装上游原件（004-runuser-sbin-path
+#   被抹）；现 helper 必须来自 $PKG_DIR/host-bins/（我们带 004 的编译件），且新增判据 8
+#   校验 /usr/lib/droidloom/droidloom-package-helper（droidloomctl.rs:533,552 真实调用路径）
+#   strings 含 /usr/sbin/runuser。判据函数 check_helper_004 可单测（正反例见报告 §3）。
 #
 # 依据：reports/droidloom-54-device-window-20261129.md（ABI 8 vs 9 真因与回滚实测）
 #       PITFALLS/sessions/612-droidloom-host-bins-need-matching-runtime.md
 # 纪律：POSIX sh；不停系统级无关服务；备份先于任何写入。
 set -eu
 
-PKG_DIR=/tmp/droidloom-54          # 设备侧物料目录（scp 进来）
+PKG_DIR=${PKG_DIR:-/tmp/droidloom-54}   # 设备侧物料目录（scp 进来；env 可覆写，供判据单测）
+RELEASE=54
 BACKUP_ROOT=/root
 BACKUP=""
 BIN=/usr/bin
@@ -21,17 +29,22 @@ SYS_SVC=droidloomd.service         # 系统单元（daemon）
 HOST_BINS="droidloom-wayland droidloom-audio droidloom-devices droidloom-gpu-server droidloomd droidloom-supervisor droidloomctl"
 
 TARGET_USER=${TARGET_USER:-xuqianhui1001}
-TARGET_UID=$(id -u "$TARGET_USER")
-USERENV="XDG_RUNTIME_DIR=/run/user/$TARGET_UID DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$TARGET_UID/bus"
+# 用户环境惰性计算（宿主上无设备用户；dry-run/判据单测不依赖它）
+USERENV=""
+userenv() {
+  [ -n "$USERENV" ] ||
+    USERENV="XDG_RUNTIME_DIR=/run/user/$(id -u "$TARGET_USER") DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u "$TARGET_USER")/bus"
+  printf '%s' "$USERENV"
+}
 
 # 用户单元必须打到桌面用户的 user manager（root 的 user session 没有合成器！）
-usys() { runuser -u "$TARGET_USER" -- env $USERENV systemctl --user "$@"; }
+usys() { runuser -u "$TARGET_USER" -- env $(userenv) systemctl --user "$@"; }
 
 log() { printf '[droidloom-54] %s\n' "$*"; }
 die() { log "FATAL: $*"; exit 1; }
 
 usage() {
-  sed -n '2,10p' "$0"
+  sed -n '2,16p' "$0"
   exit 2
 }
 
@@ -91,10 +104,15 @@ install_new() {
     [ -f "$PKG_DIR/host-bins/$f" ] || die "缺 $PKG_DIR/host-bins/$f"
     install -m755 "$PKG_DIR/host-bins/$f" "$BIN/$f"
   done
-  # package-helper：包内件（我们没有补丁版）
-  if [ -f "$PKG_DIR/runtime/usr/bin/droidloom-package-helper" ]; then
-    install -m755 "$PKG_DIR/runtime/usr/bin/droidloom-package-helper" "$BIN/droidloom-package-helper"
-  fi
+  # package-helper：**必须装我们带 004 的编译件**（host-bins 里），不是包内件。
+  # 真实调用路径 = /usr/lib/droidloom/droidloom-package-helper（droidloomctl.rs:533,552），
+  # /usr/bin 同名件一并覆盖，避免双份不一致（reports/droidloom-upstream-lane-20261130.md U1）。
+  [ -f "$PKG_DIR/host-bins/droidloom-package-helper" ] ||
+    die "缺 $PKG_DIR/host-bins/droidloom-package-helper（004 补丁件必须随物料提供）"
+  check_helper_004 "$PKG_DIR/host-bins/droidloom-package-helper" ||
+    die "$PKG_DIR/host-bins/droidloom-package-helper 不含 004（strings 无 /usr/sbin/runuser）"
+  install -m755 "$PKG_DIR/host-bins/droidloom-package-helper" "$BIN/droidloom-package-helper"
+  install -m755 "$PKG_DIR/host-bins/droidloom-package-helper" "$LIB/droidloom-package-helper"
 }
 
 rollback() {
@@ -118,11 +136,17 @@ rollback() {
   log "回滚完成"
 }
 
-# 七条判据；任一失败返回非零
+# 004 判据：helper 须为带 runuser-sbin-path 补丁的编译件（独立函数，便于正反例单测）
+check_helper_004() {  # $1 = helper 文件路径
+  [ -f "$1" ] || return 1
+  strings "$1" 2>/dev/null | grep -q /usr/sbin/runuser
+}
+
+# 八条判据；任一失败返回非零
 check_all() {
   fail=0
   # 1) droidloomctl status = ready
-  if runuser -u "$TARGET_USER" -- env $USERENV droidloomctl status 2>/dev/null | grep -qi ready; then
+  if runuser -u "$TARGET_USER" -- env $(userenv) droidloomctl status 2>/dev/null | grep -qi ready; then
     log "判据1 PASS: droidloomctl status ready"
   else log "判据1 FAIL: droidloomctl status"; fail=1; fi
   # 2) adb 在线 10.177.0.2
@@ -131,7 +155,7 @@ check_all() {
   else log "判据2 FAIL: adb devices"; fail=1; fi
   # 3) journal 无 ABI/error（近 40 行）
   if { journalctl -u "$SYS_SVC" -n 40 -o cat 2>/dev/null
-       runuser -u "$TARGET_USER" -- env $USERENV journalctl --user -u "$USER_SVC" -n 40 -o cat 2>/dev/null; } |
+       runuser -u "$TARGET_USER" -- env $(userenv) journalctl --user -u "$USER_SVC" -n 40 -o cat 2>/dev/null; } |
       grep -qE 'ABI [0-9]+ != |panicked'; then
     log "判据3 FAIL: journal 有 ABI/error"; fail=1
   else log "判据3 PASS: journal 干净"; fi
@@ -142,19 +166,23 @@ check_all() {
   # 5) package.json release = 54
   if grep -q '"release": *54' "$SHARE/package.json" 2>/dev/null ||
       grep -q '"release": 54' "$SHARE/package.json" 2>/dev/null; then
-    log "判据5 PASS: package.json release=54"
+    log "判据5 PASS: package.json release=$RELEASE"
   else log "判据5 FAIL: package.json"; fail=1; fi
   # 6) wayland 进程在
   if ps -eo comm | grep -cx droidloom-wayland >/dev/null; then
     log "判据6 PASS: droidloom-wayland 进程在"
   else log "判据6 FAIL: wayland 进程"; fail=1; fi
   # 7) 屏上 grim > 60KB
-  sz=$(runuser -u "$TARGET_USER" -- env $USERENV grim /tmp/dl54-check.ppm >/dev/null 2>&1 &&
+  sz=$(runuser -u "$TARGET_USER" -- env $(userenv) grim /tmp/dl54-check.ppm >/dev/null 2>&1 &&
        wc -c < /tmp/dl54-check.ppm 2>/dev/null || echo 0)
   rm -f /tmp/dl54-check.ppm
   if [ "${sz:-0}" -gt 60000 ]; then
     log "判据7 PASS: grim ${sz}B"
   else log "判据7 FAIL: grim ${sz:-0}B"; fail=1; fi
+  # 8) 004 在位：/usr/lib 真实调用路径的 helper 含 /usr/sbin/runuser
+  if check_helper_004 "$LIB/droidloom-package-helper"; then
+    log "判据8 PASS: helper 004 在位（/usr/sbin/runuser）"
+  else log "判据8 FAIL: helper 004 不在位（$LIB/droidloom-package-helper）"; fail=1; fi
   return $fail
 }
 
@@ -164,10 +192,15 @@ case "${1:---dry-run}" in
   --dry-run) MODE=dry-run ;;
   --apply) MODE=apply ;;
   --rollback) MODE=rollback ;;
+  --check) MODE=check ;;
   *) usage ;;
 esac
 
 case "$MODE" in
+  check)
+    log "CHECK：只跑判据（未改动系统）"
+    check_all
+    ;;
   rollback)
     rollback
     ;;
@@ -193,12 +226,17 @@ case "$MODE" in
     log " 2. systemctl stop $SYS_SVC"
     log " 3. 备份 $LIB/{runtime,images,droidloom-package-helper} $SHARE/package.json + 8 宿主件 -> $BACKUP_ROOT/droidloom-backup-54-<ts>/"
     log " 4. cp -a $PKG_DIR/runtime/usr/lib/droidloom/. + $PKG_DIR/image/usr/lib/droidloom/. + package.json 到位"
-    log " 5. install 8 个带补丁 54 宿主件（$PKG_DIR/host-bins/）"
+    log " 5. install 8 个带补丁 54 宿主件（$PKG_DIR/host-bins/，含 droidloom-package-helper 到 $BIN + $LIB 双路径）"
     log " 6. start $SYS_SVC + $USER_SVC，等 25 s"
-    log " 7. 七判据（ctl ready / adb 10.177.0.2 / journal 无 ABI+error / --failed 空 / release=54 / wayland 进程 / grim>60KB），失败自动回滚"
+    log " 7. 八判据（ctl ready / adb 10.177.0.2 / journal 无 ABI+error / --failed 空 / release=$RELEASE / wayland 进程 / grim>60KB / helper 004 在位），失败自动回滚"
     log "物料检查："
     for d in runtime image host-bins; do
       if [ -d "$PKG_DIR/$d" ]; then log "  $PKG_DIR/$d: OK"; else log "  $PKG_DIR/$d: 缺（dry-run 不阻塞）"; fi
     done
+    if [ -f "$PKG_DIR/host-bins/droidloom-package-helper" ]; then
+      if check_helper_004 "$PKG_DIR/host-bins/droidloom-package-helper"; then
+        log "  helper 004 件: OK（/usr/sbin/runuser 命中）"
+      else log "  helper 004 件: FAIL（不含 /usr/sbin/runuser，禁止 --apply）"; fi
+    else log "  helper 004 件: 缺 $PKG_DIR/host-bins/droidloom-package-helper（--apply 会 die）"; fi
     ;;
 esac

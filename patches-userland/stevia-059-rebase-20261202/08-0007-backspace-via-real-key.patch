@@ -1,0 +1,104 @@
+diff --git a/src/pos-input-surface.c b/src/pos-input-surface.c
+index e97fc79..2cbede7 100644
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -171,6 +171,8 @@ struct _PosInputSurface {
+   /* Backspace handling */
+   guint                       bs_repeat_id;
+   PosBackspaceMode            bs_mode;
++  /* Delete host text through text-input-v3 instead of a BackSpace key event */
++  gboolean                    backspace_via_im;
+   char                       *surround_before;
+   /* layout-override */
+   gboolean                    layout_overriden;
+@@ -314,6 +316,24 @@ pos_input_surface_set_backspace_pressed (PosInputSurface *self, const char *symb
+ }
+ 
+ 
++/* Number of bytes of the last UTF-8 character in the surrounding text */
++static guint
++pos_input_surface_last_char_len (PosInputSurface *self)
++{
++  const char *end, *prev;
++
++  if (gm_str_is_null_or_empty (self->surround_before))
++    return 1;
++
++  end = self->surround_before + strlen (self->surround_before);
++  prev = g_utf8_find_prev_char (self->surround_before, end);
++  if (prev == NULL)
++    return 1;
++
++  return MAX (1, (int) (end - prev));
++}
++
++
+ static void
+ pos_input_surface_handle_backsapce (PosInputSurface *self)
+ {
+@@ -327,11 +347,22 @@ pos_input_surface_handle_backsapce (PosInputSurface *self)
+   if (handled)
+     return;
+ 
+-  /* Delete through the input method so the compositor forwards an edit instead
+-   * of a keystroke whose code only the virtual keyboard's private keymap
+-   * explains (PITFALLS #774).  Length unit is bytes ⇒ only reliably deletes
+-   * single-byte characters. */
+-  pos_input_method_delete_surrounding_text (self->input_method, 1, 0, TRUE);
++  /* A text-input-v3 edit is relative to the surrounding text the client
++   * reported and its length unit is bytes, so clients disagree on what it
++   * deletes and some apply it as a no-op (a terminal even needs the key, not
++   * an edit).  Send a real BackSpace key event instead: the keymap built by
++   * pos-vk-driver maps `KEY_BACKSPACE` to the `BackSpace` keysym.  Only clients
++   * that forward keys by raw event code (droidloom, PITFALLS #774) need the
++   * IM-side edit, which `POS_BACKSPACE_VIA_IM=delete-surrounding` restores. */
++  if (self->backspace_via_im) {
++    pos_input_method_delete_surrounding_text (self->input_method,
++                                              pos_input_surface_last_char_len (self),
++                                              0, TRUE);
++    return;
++  }
++
++  pos_vk_driver_key_down (self->keyboard_driver, "KEY_BACKSPACE", POS_KEYCODE_MODIFIER_NONE);
++  pos_vk_driver_key_up (self->keyboard_driver, "KEY_BACKSPACE");
+ }
+ 
+ 
+@@ -827,17 +858,20 @@ on_keypad_symbol_pressed (PosInputSurface *self, const char *symbol, PosKeypad *
+   g_assert (POS_IS_KEYPAD (keypad));
+ 
+   if (pos_input_method_get_active (self->input_method)) {
+-    pos_input_surface_submit_current_preedit (self);
+     /* Editing keys are not text: sending their name as a string types the
+-     * literal "KEY_BACKSPACE"/"KEY_ENTER".  Backspace is deleted through the
+-     * input method; other editing keys stay keystrokes. */
++     * literal "KEY_BACKSPACE"/"KEY_ENTER".  Backspace goes through the shared
++     * submit path so the completer gets to consume it first and so it inherits
++     * the long-press word delete; other editing keys stay keystrokes. */
+     if (g_strcmp0 (symbol, "KEY_BACKSPACE") == 0) {
+-      pos_input_method_delete_surrounding_text (self->input_method, 1, 0, TRUE);
+-    } else if (g_str_has_prefix (symbol, "KEY_")) {
+-      pos_vk_driver_key_down (self->keyboard_driver, symbol, POS_KEYCODE_MODIFIER_NONE);
+-      pos_vk_driver_key_up (self->keyboard_driver, symbol);
++      pos_input_surface_submit_symbol (self, symbol);
+     } else {
+-      pos_input_method_send_string (self->input_method, symbol, TRUE);
++      pos_input_surface_submit_current_preedit (self);
++      if (g_str_has_prefix (symbol, "KEY_")) {
++        pos_vk_driver_key_down (self->keyboard_driver, symbol, POS_KEYCODE_MODIFIER_NONE);
++        pos_vk_driver_key_up (self->keyboard_driver, symbol);
++      } else {
++        pos_input_method_send_string (self->input_method, symbol, TRUE);
++      }
+     }
+   } else {
+     pos_vk_driver_key_down (self->keyboard_driver, symbol, POS_KEYCODE_MODIFIER_NONE);
+@@ -2473,6 +2507,8 @@ pos_input_surface_init (PosInputSurface *self)
+   gtk_widget_init_template (GTK_WIDGET (self));
+ 
+   self->bs_mode = POS_BACKSPACE_MODE_CHAR;
++  self->backspace_via_im =
++    g_strcmp0 (g_getenv ("POS_BACKSPACE_VIA_IM"), "delete-surrounding") == 0;
+   self->style_manager = pos_style_manager_new ();
+   self->action_map = g_simple_action_group_new ();
+   g_action_map_add_action_entries (G_ACTION_MAP (self->action_map),

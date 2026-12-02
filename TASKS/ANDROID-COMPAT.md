@@ -154,3 +154,5 @@
   已排除：mesa 版本符号（`libgallium-26.2.7-1.so not found` 已随 T89 修掉）、GPU 渲染（现为 `Adreno 830v1`）。
   未查：`/var/lib/droidloom/users/1001/data`（root:root 700）与 `/etc/droidloom/cell.json` 的 `data_dir` 校验路径；
   `/` 属主已由 1000 改为 root（`PITFALLS #819`），与本报错可能有因果，需单独取证。
+
+- **不编译 AOSP 的可行性量化（2026-12-02，lane E）**：六条路线按「零自建 / 少量自建 / 一改就回 AOSP」三档打标，含推荐排序与推翻条件 = `reports/android-without-aosp-20261202.md`；与 `reports/android-compat-no-aosp-research-20261202.md`（同日另一 lane，覆盖内核契约面）互补，不重复。

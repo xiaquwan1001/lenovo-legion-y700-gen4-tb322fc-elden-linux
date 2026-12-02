@@ -1,0 +1,38 @@
+diff --git a/src/pos-input-surface.c b/src/pos-input-surface.c
+index 374f33f..b9f8e83 100644
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -2532,6 +2532,23 @@ pos_input_surface_get_screen_keyboard_enabled (PosInputSurface *self)
+   return self->screen_keyboard_enabled;
+ }
+ 
++/* Completers that do the composition themselves (e.g. Rime) cannot rely on the
++   client advertising ZWP_TEXT_INPUT_V3_CONTENT_HINT_COMPLETION - many clients
++   (Firefox's URL bar among them) never set that hint.  Keep such completers
++   active on every keystroke so they can drive their own preedit. */
++static gboolean
++completer_composes_by_itself (PosCompleter *completer)
++{
++  const char *name;
++
++  if (completer == NULL)
++    return FALSE;
++
++  name = pos_completer_get_name (completer);
++
++  return g_strcmp0 (name, "Rime") == 0;
++}
++
+ gboolean
+ pos_input_surface_is_completer_active (PosInputSurface *self)
+ {
+@@ -2545,6 +2562,9 @@ pos_input_surface_is_completer_active (PosInputSurface *self)
+   if (pos_input_method_get_active (self->input_method) == FALSE)
+     return FALSE;
+ 
++  if (completer_composes_by_itself (self->completer))
++    return TRUE;
++
+   /* Layout has an "implicit" completer (e.g. varnam) */
+   child = hdy_deck_get_visible_child (self->deck);
+   if (POS_IS_OSK_WIDGET (child) &&
