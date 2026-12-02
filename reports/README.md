@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1043
+- 报告总数：1044
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -31,13 +31,13 @@
 | `comms` | 10 | `comms-track-20261129-b.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
+| `limbus` | 9 | `limbus-appsealing-root-bypass-20261202.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
 | `phoc` | 9 | `phoc-xwayland-path-fix-20261130.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
-| `limbus` | 8 | `limbus-appsealing-20261129.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `nt36536` | 8 | `nt36536-patch7-hotplug-20261202.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
@@ -833,6 +833,18 @@
 - `camss-v3-vs-upstream-v6-20261029.md` — camss v3 候选 × 上游高通 v6 逐枚对照 — 2026-10-29
 - `camss-upstream-response-20261028.md` — camss（M4）上游回信与元数据整改 — 2026-10-28
 
+## `limbus`（9）
+
+- `limbus-appsealing-root-bypass-20261202.md` — Research: Limbus Company × AppSealing 2.35.1 `Root_Detection=1`（ErrCode 20059）在 droidloom cell 里的绕过/解决面
+- `limbus-appsealing-20261129.md` — Limbus Company（安卓版）在 droidloom 下启动即被 AppSealing 杀掉 —— 定因与通路（2026-11-29）
+- `limbus-hkr-fields-20261129.md` — Limbus AppSealing 取证字段考古 + 宿主 bind-mount 分类（2026-11-29，G lane 只读）
+- `limbus-logo-exit-20261129.md` — Limbus Company（安卓）「看到 logo 动画后退出」—— 精确时间线、分层证据与假说裁决（2026-11-29，lane M）
+- `limbus-mounts-experiment-20261129.md` — Limbus mounts 假说判决实验（2026-11-29，lane I2 重派版）
+- `limbus-prop-experiment-20261129.md` — limbus prop 伪装实验（2026-11-29 12:3x–12:5xCST）：6 个键全部生效，但引入 PM 解析副作用
+- `limbus-selinux-enforcing-20261129.md` — Limbus 线下一步：SELinux enforcing 单变量 —— 结论 = 本栈上不可行，无宿主侧开关（2026-11-29）
+- `limbus-syscall-20261129.md` — Limbus AppSealing 判据「系统调用层」取证（内核 kprobe 观测，2026-11-29，设备 lane H）
+- `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
+
 ## `m3v5`（9）
 
 - `m3v5-repack-20261031.md` — M3v5 补齐投递形态（cover + base-commit）—— 2026-10-31
@@ -904,17 +916,6 @@
 - `voice-models-ondevice-20261130.md` — 语音模型按设备实测换件：终稿 small-q8_0（快 2.1×）、partial base-q8_0（单次 0.6 s）（2026-11-30）
 - `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
 - `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
-
-## `limbus`（8）
-
-- `limbus-appsealing-20261129.md` — Limbus Company（安卓版）在 droidloom 下启动即被 AppSealing 杀掉 —— 定因与通路（2026-11-29）
-- `limbus-hkr-fields-20261129.md` — Limbus AppSealing 取证字段考古 + 宿主 bind-mount 分类（2026-11-29，G lane 只读）
-- `limbus-logo-exit-20261129.md` — Limbus Company（安卓）「看到 logo 动画后退出」—— 精确时间线、分层证据与假说裁决（2026-11-29，lane M）
-- `limbus-mounts-experiment-20261129.md` — Limbus mounts 假说判决实验（2026-11-29，lane I2 重派版）
-- `limbus-prop-experiment-20261129.md` — limbus prop 伪装实验（2026-11-29 12:3x–12:5xCST）：6 个键全部生效，但引入 PM 解析副作用
-- `limbus-selinux-enforcing-20261129.md` — Limbus 线下一步：SELinux enforcing 单变量 —— 结论 = 本栈上不可行，无宿主侧开关（2026-11-29）
-- `limbus-syscall-20261129.md` — Limbus AppSealing 判据「系统调用层」取证（内核 kprobe 观测，2026-11-29，设备 lane H）
-- `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
 
 ## `m4`（8）
 
