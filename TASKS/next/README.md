@@ -39,4 +39,4 @@
 | **T84** | 🟡 状态机 + 机判已落（host 侧 7/7，`--selftest` 会红）；余 = UI + 设备窗 | `TASKS/next/T84.md` |
 | **T85** | 🟡 RFC 草案已出（wayland-scanner 三连绿）+ 7 组查重；余 = 等 ack / 客户端原型 | `TASKS/next/T85.md` |
 | **T88** | 🟡 桌面栈已切 Debian forky 并上机（V1–V5 绿）；余 = GPU（T89）/ P4 / P5 | `TASKS/next/T88.md` |
-| **T89** | 🟡 GPU chip id `0x44050001` 主线 Mesa 不认，暂 pixman 软合成 | `TASKS/next/T89.md` |
+| **T89** | ✅ GPU 已恢复（自编 mesa 26.2.7 加 1 行 device id）；余上游化 | `TASKS/next/T89.md` |

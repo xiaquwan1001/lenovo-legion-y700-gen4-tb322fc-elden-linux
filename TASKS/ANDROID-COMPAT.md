@@ -147,3 +147,10 @@
 
 ## 指针（2026-12-02）
 - 不依赖 AOSP 的兼容层调研：`reports/android-compat-no-aosp-research-20261202.md`；Limbus 的 app-sealing/root 绕过取证：`reports/limbus-appsealing-root-bypass-20261202.md`。
+
+## 指针（2026-12-02 晚，forky 迁移后）
+- **droidloom 在 forky 上起不来**（G2 线新增观测，未定位）：`systemctl --user status droidloom` 报
+  `droidloomctl: validate direct host Android storage: unsafe Android storage parent: /`，随后 `start-limit-hit`。
+  已排除：mesa 版本符号（`libgallium-26.2.7-1.so not found` 已随 T89 修掉）、GPU 渲染（现为 `Adreno 830v1`）。
+  未查：`/var/lib/droidloom/users/1001/data`（root:root 700）与 `/etc/droidloom/cell.json` 的 `data_dir` 校验路径；
+  `/` 属主已由 1000 改为 root（`PITFALLS #819`），与本报错可能有因果，需单独取证。
