@@ -214,3 +214,19 @@ grep -n 'pending_request_life\|moderator_request_life' /tmp/schema.cfg   # 3d / 
 | 确认信里到底有没有 http 链接 | **取不到**（core 模板无 URL；linaro 若覆盖模板则不可见）→ 需用户贴原文 | 低 |
 
 **残留风险**：① 若 linaro 侧覆盖了确认信模板、那封信里确有 `/confirm/?token=…` 链接，则「用户点了没反应」的原因是 §2.3 的第 2/3 条（无按钮 / 已过期），结论不变；② 若那封信其实是**站点注册确认**而非列表订阅确认，则 §1.2 的策略推理要重做——判定方法是让用户贴出那封信的 Subject 行原文（core 的三条硬编码主题互斥：`…to join…` / `…to leave…` / `You have been invited to join…`）。
+
+---
+
+## 6. 2026-12-02T01:42Z 进展（用户登录后实测 + 催批信已发）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 策略定性 | **`confirm_then_moderate`**（pending 在 moderator 队列） | 用户登录态列表页回显原文：`You have a subscription request pending. If you don't hear back soon, please contact the list owners.`（本报告 §3.1 第 2 步的判据命中） |
+| 账号邮箱 | 已验证（Django 账号层） | 用户同会话反馈「您已确认e-mail地址 xiaqinghuan@mail.ustc.edu.cn」 |
+| 我方会员态 | 仍非成员（pending） | 同上回显；prev §2.1 |
+| 催批信 | 已发 | To `coresight-owner@lists.linaro.org`，MID `<20261202014243.4150198-1-xiaqinghuan@mail.ustc.edu.cn>`，`Result: 250`；正文 `out/mail-20261202/subscribe-request-coresight-owner.txt`，日志 `out/mail-20261202/logs/sent-subscribe-coresight-owner.txt`，报备 `out/mail-20261202/SENT.md` §8 |
+
+**盯的判据（通过后一次性核）**：
+1. 订阅获批 = INBOX 收到 Welcome 回执（`Welcome to the "coresight" mailing list`）或列表页出现 `Manage Subscription` / `Unsubscribe`。
+2. 6 封 held 放行 = `https://lists.linaro.org/archives/search?mlist=coresight@lists.linaro.org&q=xiaqinghuan` 的命中数由 **1**（现查，仅 James Clark 的回信）升到 ≥4，且 11 月的 thread 出现在 `/archives/list/coresight@lists.linaro.org/2026/11/`。
+3. 两项都成立后，才把 `versions/mail-subscriptions.tsv` 的 coresight 行从 `unknown` 改成 `confirmed`（附回执 UID 或归档命中 URL）。

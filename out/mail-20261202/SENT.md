@@ -71,7 +71,7 @@ diff = 每枚仅一处：tearline 后新增 7 行（`---` + 披露 5 行 + 空�
 |---|---|---|---|---|---|---|
 | 1 | `sm8250-widgets-20261202`（独立 `[PATCH]`，Mark Brown 流程异议后的重投） | 1 | To 3（srini/broonie/lgirdwood）+ Cc 7 | `<20261202003154.1321334-1-xiaqinghuan@mail.ustc.edu.cn>` | 250 | lore `/all/<mid>/t.mbox.gz` **200**，1 封在档 |
 | 2 | `nt36536-ts-20261201`（G-E3，7 枚：bus ops/core 拆/SPI/两 binding/NT36536 解码/**no-flash 固件下载**） | 7 | To 2（dmitry/hansg）+ Cc 9（三列表 + binding 三维护者 + Konrad + 两位先例作者） | `<20261202003159.1321846-1-…>` … `-7-…` | 250 ×7 | lore **200**，线程 7 封全部在档（逐封 Subject 已核） |
-| 3 | 回信 Mark Brown（`re-widgets-mark-brown.txt`） | 1 | 同上 10 地址 | `<179617158015.1340511.9513692385769763977@mail.ustc.edu.cn>`，`In-Reply-To: <a5939937…@sirena.org.uk>` | 发送 OK | 待复核（回信在既有线程，lore 按线程归档） |
+| 3 | 回信 Mark Brown（`re-widgets-mark-brown.txt`） | 1 | 同上 10 地址 | **实发 `<179617158100.1340974.3877267448879700615@mail.ustc.edu.cn>`**（原记 `<179617158015.…>` 是 dry-run 预发 MID，2026-12-02 D10 巡检按 `Sent Items` UID 1723786567 + lore 线程第 3 封 + patchwork comment 27425902 三处对齐后更正），`In-Reply-To: <a5939937…@sirena.org.uk>` | 发送 OK | lore 线程 `…/20261201120404.2467804-1-…/t.mbox.gz` 第 3 封在档 |
 
 - 第 2 批的第 7 枚写法依据 = Konrad Dybcio `2026-12-01T13:31:43Z` 的裁决（方案 (b)：DT `firmware-name`、blob 由用户/分布式自备），
   `firmware-name` 为 optional、无内置 blob、无 linux-firmware 承诺（`reports/nt36536-ts-patch7-20261202.md`）。
@@ -103,3 +103,13 @@ diff = 每枚仅一处：tearline 后新增 7 行（`---` + 披露 5 行 + 空�
 
 复核：7.4-rc5 worktree 实编三模块 `W=1` **0 warning rc=0**；preflight 累积 7/7 全绿；bot 两条结论用
 `scripts/bot-review-check.py --mark-done versions/bot-review-handled.tsv` 登记为已处理。
+
+## 8. 2026-12-02T01:42Z coresight 订阅催批信（回信/催办类，不在 send-approval 闸内）
+
+- 触发：用户在 Postorius 登录态实测列表页回显 **`You have a subscription request pending. If you don't hear back soon, please contact the list owners.`**
+  ⇒ pending 在 moderator 队列（策略 = `confirm_then_moderate`；`reports/coresight-subscription-state-20261202.md` §0 的「两种策略」二选一已定死）。
+- 收件人：`coresight-owner@lists.linaro.org`；To-only（`--suppress-cc=all`，头部随文件）。
+- 正文：`subscribe-request-coresight-owner.txt`；日志 `logs/sent-subscribe-coresight-owner.txt`。
+- MID `<20261202014243.4150198-1-xiaqinghuan@mail.ustc.edu.cn>`，**Result: 250**（dry-run 先绿：`logs/` 同名 dry-run 未留档，RCPT 实测见发送前终端输出）。
+- 一句话内容：批订阅 + 顺带放行同地址 6 封 held（v1 11-27T11:31Z / v2 13:30Z 的 CTCU+TPDA MODULE_DEVICE_TABLE 系列；已带 James Clark 的 Reviewed-by）。
+- 台账：`versions/mail-subscriptions.tsv` coresight 行补「pending 实测 + 催批信 MID」，status 保持 `unknown`（判据硬线：Welcome 回执或本人归档命中才算 confirmed）。

@@ -1,0 +1,45 @@
+From 55151df989bedce33e7067e8b321487ce8512a02 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Wed, 2 Dec 2026 09:42:43 +0800
+Subject: [PATCH] arm64: dts: qcom: sm8750-lenovo-elden: keep iommus on the MDSS node
+
+mdss-common.yaml requires "iommus" on the display subsystem while
+qcom,sm8650-dpu.yaml allows no such property on the DPU node, so the
+board's /delete-property/ and the override on display-controller@ae01000
+both fail dtbs_check.
+
+The override came over from the downstream DTB.  sm8750.dtsi already
+attaches stream 0x800 to mdss; drop both board lines, leaving mdss with
+the dtsi value and the DPU with no iommus.
+
+dtbs_check against the upstream schemas: 3 diagnostics before, 1 after
+(the remaining one is the unrelated coresight tnoc periphid).
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+index a951c94ff..4eab7e244 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -2348,15 +2348,9 @@ &gmu {
+ 
+ &mdss {
+ 	memory-region = <&splash_mem>;
+-	/delete-property/ iommus;
+ 	status = "okay";
+ };
+ 
+-/* Keep the SMMU attachment on the DPU child as in the authoritative DTB. */
+-&mdss_mdp {
+-	iommus = <&apps_smmu 0x800 0x2>;
+-};
+-
+ &mdss_dp0 {
+ 	/* 2026-10-07 dp5 实机：DP 打通（EDID F27G32Q Pro 2560x1440、无 vblank 风暴）。
+ 	 * 使能 DP0 需与下方 dr_mode=otg + usb-role-switch 同批：ADSP UCSI 活了之后
+-- 
+2.53.0
+
