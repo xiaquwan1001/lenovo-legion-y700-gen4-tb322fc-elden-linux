@@ -1,6 +1,6 @@
 # NT36536 → 上游：`novatek-nvt-ts` 扩展系列（2026-12-01 起）
 
-> **状态：v3 已实发（2026-12-02T03:40Z，7 封 250），现态 = v4 备件、未发**（等 `send-approval` 二次核对）。
+> **状态：v4 已实发（2026-12-02T06:14Z，7 封 250，MID `<20261202061414.548247-1..7>`；lore 7/7 在档）**。v3（03:40Z）已转上一版。
 > v4 只改 0005：`ABS_MT_TOUCH_MAJOR` 用 `nvt_ts_chip_data.reports_width` 门控（sashiko `[Medium]`，成立）+ `PACKET_SIZE` 109→108
 > （sashiko 那条「校验和偏移差一」判**误报**，依据见 `reports/nt36536-ts-v4-bot-review-20261202.md`）。
 > 基底 = **torvalds 7.4-rc5**（`fe6ff8d5d675c`）；第 7 枚 no-flash 固件下载按 Konrad 的 (b) 裁决写 = 只 `request_firmware()` + 可选 `firmware-name`，不内置任何 blob。

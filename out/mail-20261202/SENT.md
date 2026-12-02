@@ -135,3 +135,27 @@ diff = 每枚仅一处：tearline 后新增 7 行（`---` + 披露 5 行 + 空�
 4. 机器人那批 8 条真缺陷 + 1 条误报（`fw_parse` 描述符搜索，用真实 253952 B 镜像实测判负→只改注释）+ `__free()` 建议；另补 AI 披露行（v1/v2 从未带）。
 
 **真机证据（发前）**：零重启热插拔（模块 vermagic = 在机内核）⇒ probe 成功 → `trim 15 0e 00 23 65 03` → `cascade strap 02` → **`firmware 1a.01 event protocol f1 PID 6097`**、无 `auto-copy timed out`；反面对照（挪走 blob）`-2` + `dev_err`×5、不致命；回滚后旧内建驱动与 input 节点复原。全账 = `reports/nt36536-patch7-hotplug-20261202.md`、`reports/nt36536-ts-v3c-partition-length-20261202.md`。
+
+## 10. 2026-12-02T06:14Z 批次：nt36536-ts **v4**（7 封，v3 发出后 2 条 sashiko [Medium] 的处置版）
+
+批准链：`send-approval.sh --request`（指纹 `eaa228313cdf11014e178bb1ba2044d085e66b5d68f2e7cf0d7d0370085bef43`，To 2 / Cc 9）
+→ 用户 2026-12-02 会话内「可以发v4」→ `--approve --by xuqianhui`（指纹一致）→ `SEND.sh` dry-run 绿 → `--yes`。
+
+| 项 | 值 |
+|---|---|
+| Subject | `[PATCH v4 N/7]`（N=1..7） |
+| MID | `<20261202061414.548247-1-…>` … `-7-…` |
+| Result | **7/7 `Result: 250`**（`patches/upstream/nt36536-ts-20261201/logs/sent-20261202T061414Z.txt`） |
+| lore 归档 | `…/t.mbox.gz` **HTTP 200**，解压 **7 封**、`Subject: [PATCH v4` **7 条**（2026-12-02T06:16Z 查） |
+| patchwork | **发送后 ~3 min 未摄取**（查询 `since=2026-12-02T06:00:00` 返回 0；入库常态滞后）⇒ 下一轮复核并补登本行 |
+| 上一版 | v3（`15044716–15044722`）将转 superseded |
+
+**v3 → v4 只改 0005**（其余 6 枚 diffs 逐字未变，仅 Subject 版本段与格式头 hash 变）：
+1. `[Medium]` `ABS_MT_TOUCH_MAJOR` 无条件注册 —— **成立**：`nvt_ts_chip_data.reports_width` 新字段，只有 `nvt_nt36536_ts_data` 置 `true`，probe 里门控 `input_set_abs_params(ABS_MT_TOUCH_MAJOR, 0, 255, 0, 0)`（NT11205/NT36672A 不解码宽度，此前注册了却永远报 0）。
+2. `[Medium]` 校验和偏移差一 —— **误报**：在跑的本地驱动 `build/daily/drivers/input/touchscreen/novatek-nvt36xxx-spi.c:640-644` 是 `sum(data[1..64])` 对 `data[65]`、记录自 `data[1]` 起 ⇒ 换成报告坐标就是 `sum(buf[0..63])` 对 `buf[64]`，与 v3 逐字节等价。唯一成立的部分：`NVT_TS_NT36XXX_PACKET_SIZE` 109 是本地缓冲长度（108 载荷 + 永不参与的空位），**改成 108**。
+
+门禁（全部重跑）：preflight `VERDICT: OK`（G1 累积 7/7 on `v7.3.6-base`、G2 claim 7/7、G3 checkpatch **0 ERROR ×7**；2 个已知 W = 0003 MAINTAINERS、0007 binding 文档宜单独一枚）、arm64 `W=1` 三模块 **0 warning**、`dt_binding_check` rc=0、msg-style **GREEN**。
+原始日志 = `patches/upstream/nt36536-ts-20261201/logs/v4-gates-20261202/`（含复跑 README）。
+
+**真触点口径（不夸大）**：用户本轮实测「下滑始终正常」——那是在机**内建** `novatek-nvt36xxx-spi` 的表现；`/tmp/nvt-hot/`（v3 模块 + `user-touch.sh`）已被 /tmp 清理，**本系列模块的真触点仍未做过**（`reports/nt36536-patch7-hotplug-20261202.md` §9 的门照旧）。
+**证据耐久性教训**：该报告引用的 `/tmp/nvt-hotplug/*.log`、`/tmp/nvt-hot/*.log` 现已不存在；只有 `reports/artifacts/nt36536-v3c-20261202/` 里的镜像解析件留下。今后设备侧日志一律先落 `reports/artifacts/` 再写报告。
