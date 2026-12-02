@@ -1,0 +1,16 @@
+out/mail-20261202/subscribe-request-coresight-owner.txt
+(mbox) Adding to: coresight-owner@lists.linaro.org from line 'To: coresight-owner@lists.linaro.org'
+OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<coresight-owner@lists.linaro.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: coresight-owner@lists.linaro.org
+Subject: Pending subscription request + 6 held posts for xiaqinghuan@mail.ustc.edu.cn
+Date: Wed,  2 Dec 2026 09:42:43 +0800
+Message-ID: <20261202014243.4150198-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: 250 

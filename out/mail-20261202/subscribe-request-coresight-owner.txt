@@ -1,0 +1,23 @@
+To: coresight-owner@lists.linaro.org
+Subject: Pending subscription request + 6 held posts for xiaqinghuan@mail.ustc.edu.cn
+
+Hello,
+
+I am Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>. The coresight list page
+tells me "You have a subscription request pending". I did complete the
+e-mail confirmation the list sent me, so I believe the request is now
+sitting in your queue.
+
+Same address, same problem: I posted a two-patch series "coresight: add
+missing MODULE_DEVICE_TABLE() for CTCU and TPDA" on 27 Nov (v1
+11:31Z, v2 13:30Z, six mails in total). All six are still held for
+moderator approval, so nothing of mine is in the list archive; the series
+did reach lore and James Clark, who reviewed v2 and asked for the Fixes:
+tags, which v2 carries.
+
+Could you please approve the subscription request from
+xiaqinghuan@mail.ustc.edu.cn, and, while you are in the queue, release
+those six held messages? Both actions concern the same address.
+
+Thanks,
+Qianhui Xu
