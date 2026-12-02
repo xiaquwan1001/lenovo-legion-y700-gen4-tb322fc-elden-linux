@@ -1,7 +1,7 @@
-From 08e5e572f07204f1a4d21e1f3e62d0a884ef863e Mon Sep 17 00:00:00 2001
+From 678ceb7d5da19a351a1d031aaeb097a18612e09a Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 1 Dec 2026 16:10:07 +0800
-Subject: [PATCH v3 1/7] Input: novatek-nvt-ts - add transport ops abstraction
+Subject: [PATCH v4 1/7] Input: novatek-nvt-ts - add transport ops abstraction
 
 The controllers supported by this driver can be wired to either I2C or SPI
 depending on the board; only the framing of a register read differs.

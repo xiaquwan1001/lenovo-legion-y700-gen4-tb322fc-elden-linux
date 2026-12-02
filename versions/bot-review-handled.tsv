@@ -45,3 +45,6 @@ b02cef05bfe902f8	sm8750-tnoc-periphid-20261127	(结论首句见 reports/bot-revi
 2c078b078e1c3d8c	m8-mdss-v5-20261114	1/3 commit message 术语与 3/3 不一致	v6 只改 message（diff hunks 逐字不变、`Reviewed-by` 保留）；出件 `patches/upstream/m8-mdss-v6-20261202/`，未发	2026-12-02
 f050f178b116c3ab	m8-mdss-v5-20261114	2/3 同上	同上	2026-12-02
 16bf9092bd479170	m8-mdss-v5-20261114	同上（重投线程重复）	同上	2026-12-02
+8dd4b7ec8824c304	-	-	[Medium] 校验和偏移差一：判误报（在跑的本地驱动 sum(data[1..64]) 对 data[65]，与 v4 的 sum(buf[0..63]) 对 buf[64] 逐字节等价）；只把 PACKET_SIZE 109→108 对齐真实报文长度；v4 未发，见 reports/nt36536-ts-v4-bot-review-20261202.md	2026-12-02
+944fd2948713f6d6	-	-	[Medium] ABS_MT_TOUCH_MAJOR 无条件注册：判成立（NT11205/NT36672A 不报宽度）；v4 用 nvt_ts_chip_data.reports_width 门控，仅 NT36536 置 true；v4 未发	2026-12-02
+d9cd1a1b3362d8cb	-	-	[Low] 'enable 里反向调 drm_panel_prepare' 类意见：v3 出件 patch 4 已在 commit message 说明为何不把 guard 挪进 drm_panel_enable（void、无法区分 never-called 与 failed）；v3 未发	2026-12-02

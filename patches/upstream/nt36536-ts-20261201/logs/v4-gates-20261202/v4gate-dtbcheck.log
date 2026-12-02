@@ -1,0 +1,8 @@
+make[1]: 进入目录“/tmp/v4gate”
+  SCHEMA  Documentation/devicetree/bindings/processed-schema.json
+  CHKDT   /tmp/nvt-v4/Documentation/devicetree/bindings
+  LINT    /tmp/nvt-v4/Documentation/devicetree/bindings
+  STYLE   /tmp/nvt-v4/Documentation/devicetree/bindings
+  DTEX    Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.example.dts
+  DTC [C] Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.example.dtb
+make[1]: 离开目录“/tmp/v4gate”

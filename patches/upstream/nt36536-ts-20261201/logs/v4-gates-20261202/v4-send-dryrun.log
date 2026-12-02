@@ -1,0 +1,14 @@
+✓ 门 0 preflight receipt 绿且新鲜：/home/xuqianhui/y700-elden/reports/artifacts/send-preflight/nt36536-ts-20261201-20261202T051521Z.txt
+❌ 未获用户二次核对批准（--status rc=1）⇒ 拒发：
+  series: nt36536-ts-20261201
+  status: stale（批准后内容已变 ⇒ 拒发，重新 --request）
+  fingerprint: af685366f77e872214f9f2a323d8e32aa134c3e2e8d3e1fe1bf82d414f293476
+  current: eaa228313cdf11014e178bb1ba2044d085e66b5d68f2e7cf0d7d0370085bef43
+  by: xuqianhui
+  approved_utc: 20261202T034017Z
+  requested_utc: 20261202T032017Z
+  request_doc: out/mail-20261202/APPROVAL-REQUEST.md
+  artifacts: patches/upstream/nt36536-ts-20261201/0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch,patches/upstream/nt36536-ts-20261201/0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch,patches/upstream/nt36536-ts-20261201/0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch,patches/upstream/nt36536-ts-20261201/0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch,patches/upstream/nt36536-ts-20261201/0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch,patches/upstream/nt36536-ts-20261201/0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch,patches/upstream/nt36536-ts-20261201/0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch
+  note: 用户 2026-12-02 会话内明确：可以发v3
+   先：scripts/send-approval.sh --request --series patches/upstream/nt36536-ts-20261201 --send-sh /home/xuqianhui/y700-elden/patches/upstream/nt36536-ts-20261201/SEND.sh
+   呈摘要给用户 → scripts/send-approval.sh --approve --series patches/upstream/nt36536-ts-20261201 --by <user>

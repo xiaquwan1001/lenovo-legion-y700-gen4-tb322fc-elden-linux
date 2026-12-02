@@ -1,7 +1,7 @@
-From c468f3dd092c7a67d3c3850e4aede015bea75c64 Mon Sep 17 00:00:00 2001
+From 5b10b5affca331b2d7fa989ef02a5646052be659 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 1 Dec 2026 16:22:11 +0800
-Subject: [PATCH v3 3/7] Input: novatek-nvt-ts - add SPI bus support
+Subject: [PATCH v4 3/7] Input: novatek-nvt-ts - add SPI bus support
 
 Some boards wire the same controllers to SPI instead of I2C. Add an
 spi_driver that reuses the bus independent core: a read is one full-duplex

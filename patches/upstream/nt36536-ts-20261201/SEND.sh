@@ -15,6 +15,10 @@
 # **v3c（同日，版本号仍 v3）**：0007 的分区载荷补上最后一字节（容器的长度字段 = 末字节的文件偏移，
 #   少 1 字节时 boot loader 不启动自动拷贝，真机停在 auto-copy timeout）；门禁重跑日志 =
 #   logs/v3c-gates-20261202/，真机自证与报告 = reports/nt36536-ts-v3c-partition-length-20261202.md。
+# **v4（同日，v3 发出后的机器人评审）**：sashiko 在 v3 线程上给 2 条 [Medium] —— ①「校验和偏移差一」判**误报**
+#   （在跑的本地驱动 `novatek-nvt36xxx-spi.c` 就是 `sum(data[1..64])` 对 `data[65]`，逐字节等价；只把
+#   `PACKET_SIZE` 109→108 对齐真实报文长度）；②「`ABS_MT_TOUCH_MAJOR` 无条件注册」判**成立**，改为
+#   `nvt_ts_chip_data.reports_width` 门控（只有 NT36536 置 true）。报告 = reports/nt36536-ts-v4-bot-review-20261202.md。
 # 口径来源：reports/novatek-touch-upstream-prep-20261201.md（先例审计）、TASKS/UPSTREAM.md G-E3。
 # 第 7 枚的写法依据 = Konrad Dybcio 2026-12-01T13:31:43Z 的裁决（方案 (b)：DT 里 firmware-name，
 # blob 由用户/发行版自备）—— 原文与抓取记录见 reports/nt36536-ts-patch7-20261202.md。
@@ -70,7 +74,7 @@ CC="linux-input@vger.kernel.org,devicetree@vger.kernel.org,linux-kernel@vger.ker
 CC="$CC,robh@kernel.org,krzk+dt@kernel.org,conor+dt@kernel.org"
 CC="$CC,konrad.dybcio@oss.qualcomm.com,kholk11@gmail.com,gchan9527@gmail.com"
 EXPECT=7
-VER=3      # 系列版本：v3 = 逐条处理 sashiko 的 10 条结论（reports/nt36536-ts-v3-bottriage-20261202.md）
+VER=4      # 系列版本：v4 = v3 已发后的 2 条 sashiko [Medium] 处置（reports/nt36536-ts-v4-bot-review-20261202.md）
 
 mapfile -t PATCHES < <(ls -1 00[0-9][0-9]-*.patch 2>/dev/null | sort)
 

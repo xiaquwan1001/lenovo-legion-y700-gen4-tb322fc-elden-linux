@@ -1,0 +1,325 @@
+未核 patches/upstream/ath12k-bdf-20261201：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/board-dts-conformance-20261201：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/board-dts-pending-20261202：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/camss-csiphy-24-v2-20261117：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/camss-drop-contiguous-20261113：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/camss-icc-20261031：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/charger-icl-20261125：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/dispcc-reset-v2-20261113：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/dsi-phy-muxes-v2-20261116：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/elden-dts-v12-20261201：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/iris-rc5-20261130：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/kaanapali-tnoc-periphid-20261127：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/kbuild-dtbinst-20261129：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/m-gic-its-claim-20261024：取不到线程；README.md（20261024073343.795643-1-xiaqinghuan@mail.ustc.edu.cn）：fetch failed rc=0（不是「没有机器人回复」）
+未核 patches/upstream/m1-pas-dtbfw-20261027：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/m2-2026-10-13：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/m2-a2-linuxnext-20261027：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/m3-1-v5-dt-resend-20261102：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/m3-3-2026-10-13：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/m3-4-2026-10-13：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/m3-6-2026-10-13：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/m3-dwc3-v7-20261106：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/m3v5-fix-20261030：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/m4-camss-fixes-20261029：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/m4-camss-series-20261029-v3：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/m4-camss-v2-20261031：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/m6-b5-v2-20261102：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/m8-mdss-v6-20261202：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/novatek-nt36536-panel-v3-20261202：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/phoc-im-keyboard-grab-2026-10-18：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/pstore-ram-initrd-overlap-20261116：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/q28-dispcc-v2-20261029：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/sm8750-battmgr-silent-success-20261202：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/sm8750-eas-capacity-20261202：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/wayland-navigation-intent-20261129：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+未核 patches/upstream/wl2868c-driver-20261028：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）（不是「没有机器人回复」）
+★ 扫描不完整：36 个目标未核（逐条见上，判据未成立 ≠ 没有机器人回复）
+  - patches/upstream/ath12k-bdf-20261201：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/board-dts-conformance-20261201：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/board-dts-pending-20261202：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/camss-csiphy-24-v2-20261117：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/camss-drop-contiguous-20261113：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/camss-icc-20261031：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/charger-icl-20261125：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/dispcc-reset-v2-20261113：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/dsi-phy-muxes-v2-20261116：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/elden-dts-v12-20261201：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/iris-rc5-20261130：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/kaanapali-tnoc-periphid-20261127：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/kbuild-dtbinst-20261129：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/m-gic-its-claim-20261024：取不到线程（README.md（20261024073343.795643-1-xiaqinghuan@mail.ustc.edu.cn）：fetch failed rc=0）
+  - patches/upstream/m1-pas-dtbfw-20261027：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/m2-2026-10-13：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/m2-a2-linuxnext-20261027：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/m3-1-v5-dt-resend-20261102：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/m3-3-2026-10-13：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/m3-4-2026-10-13：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/m3-6-2026-10-13：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/m3-dwc3-v7-20261106：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/m3v5-fix-20261030：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/m4-camss-fixes-20261029：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/m4-camss-series-20261029-v3：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/m4-camss-v2-20261031：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/m6-b5-v2-20261102：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/m8-mdss-v6-20261202：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/novatek-nt36536-panel-v3-20261202：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/phoc-im-keyboard-grab-2026-10-18：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/pstore-ram-initrd-overlap-20261116：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/q28-dispcc-v2-20261029：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/sm8750-battmgr-silent-success-20261202：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/sm8750-eas-capacity-20261202：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/wayland-navigation-intent-20261129：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+  - patches/upstream/wl2868c-driver-20261028：取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）
+数据来源：net=86
+小结：56 个目标，未核 36，机器人结论 50 条（未处理 3：High 0 / Medium 0 / Low 2）
+[Medium] aw88461-20261201-v3
+  来自 sashiko-bot@kernel.org
+  mid=20261130234745.1063224-1-xiaqinghuan@mail.ustc.edu.cn key=24c60ae94d4a7bf9
+  ASoC: aw88461: incomplete TXEN and volume reset in
+  状态: 已处理
+[Medium] board-dts-single-20261113-sent-20261117
+  来自 sashiko-bot@kernel.org
+  mid=20261117052029.31900-1-xiaqinghuan@mail.ustc.edu.cn key=9b9f8f3ac52e5a8f
+  arm64: dts: qcom: undocumented lenovo,elden board compatible
+  状态: 已处理
+[Medium] board-dts-single-20261113-sent-20261117
+  来自 sashiko-bot@kernel.org
+  mid=20261117052029.31900-1-xiaqinghuan@mail.ustc.edu.cn key=c0e6b47065364263
+  arm64: dts: qcom: undocumented willsemi,wl2868c compatible
+  状态: 已处理
+[Medium] board-dts-single-20261113-sent-20261117
+  来自 sashiko-bot@kernel.org
+  mid=20261117052029.31900-1-xiaqinghuan@mail.ustc.edu.cn key=d51f65210c17173f
+  arm64: dts: qcom: sm8750-lenovo-elden.dts lacks core boot
+  状态: 已处理
+[Low] board-dts-single-20261113-sent-20261117
+  来自 sashiko-bot@kernel.org
+  mid=20261117052029.31900-1-xiaqinghuan@mail.ustc.edu.cn key=35fbbdce615295a4
+  arm64: dts: qcom: non-alphabetical phandle node ordering in
+  状态: **未处理**
+[-] dwc3-v17-20261130
+  来自 sashiko-bot@kernel.org
+  mid=20261130012603.189458-1-xiaqinghuan@mail.ustc.edu.cn key=None
+  Re: [PATCH v17 0/3] usb: dwc3: support two connectors sharing one
+  状态: **未处理**
+[High] haptics-v3-20261118
+  来自 sashiko-bot@kernel.org
+  mid=20261117052112.32527-1-xiaqinghuan@mail.ustc.edu.cn key=a10cdd369ae762af
+  Input: aw86927: race in aw86927_close() and unbind queues
+  状态: 已处理
+[Low] haptics-v3-20261118
+  来自 sashiko-bot@kernel.org
+  mid=20261117052112.32527-1-xiaqinghuan@mail.ustc.edu.cn key=fd1334a03c5adaf6
+  Input: aw86927: commit message and comment mismatch on
+  状态: 已处理
+[Medium] m3-v4-20261026
+  来自 sashiko-bot@kernel.org
+  mid=20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn key=618b4eb177db797c
+  dt-bindings: usb: snps,dwc3: mux-state if-then blocks allow dupl=
+  状态: 已处理
+[Medium] m3-v4-20261026
+  来自 sashiko-bot@kernel.org
+  mid=20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn key=49f61afdff7a7173
+  dt-bindings: usb: snps,dwc3: missing endpoint validation in port=
+  状态: 已处理
+[Medium] m3-v4-20261026
+  来自 sashiko-bot@kernel.org
+  mid=20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn key=7f5bbabb1a78172f
+  dt-bindings: usb: snps,dwc3: custom mux properties and incomplet=
+  状态: 已处理
+[High] m3-v4-20261026
+  来自 sashiko-bot@kernel.org
+  mid=20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn key=860eb548d05f0813
+  usb: roles: propagate -EPROBE_DEFER from usb_role_switch_at_endpoi=
+  状态: 已处理
+[High] m3-v4-20261026
+  来自 sashiko-bot@kernel.org
+  mid=20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn key=f0c43ac0da432e72
+  usb: dwc3: recursive spinlock deadlock on dwc->lock in dwc3_mux_ro=
+  状态: 已处理
+[High] m3-v4-20261026
+  来自 sashiko-bot@kernel.org
+  mid=20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn key=2b0f663c01e5a5c5
+  usb: dwc3: role mux unreachable without controller usb-role-switch=
+  状态: 已处理
+[High] m3-v4-20261026
+  来自 sashiko-bot@kernel.org
+  mid=20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn key=f6e7d75697359342
+  usb: dwc3: init race and missing mode cleanup in dwc3_role_mux_ini=
+  状态: 已处理
+[High] m3-v4-20261026
+  来自 sashiko-bot@kernel.org
+  mid=20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn key=af3025aa11b16ff6
+  usb: dwc3: SUSPHY not cleared in dwc3_set_prtcap() on same-role mu=
+  状态: 已处理
+[High] m3-v4-20261026
+  来自 sashiko-bot@kernel.org
+  mid=20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn key=05d8668c1e9d9665
+  usb: dwc3: dwc3_mux_role_get() hides pending role on inactive port
+  状态: 已处理
+[Medium] m3-v4-20261026
+  来自 sashiko-bot@kernel.org
+  mid=20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn key=1ddd55ef5d91a179
+  usb: dwc3: fwnode_handle leak on error path in dwc3_role_mux_ini=
+  状态: 已处理
+[Medium] m3-v4-20261026
+  来自 sashiko-bot@kernel.org
+  mid=20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn key=57f624d447e33886
+  usb: dwc3: broken and racy mux->error reporting in dwc3_mux_role=
+  状态: 已处理
+[Medium] m3-v4-20261026
+  来自 sashiko-bot@kernel.org
+  mid=20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn key=c1dd84534223d868
+  usb: dwc3: missing dwc3_pre_set_role() call in dwc3_mux_role_set=
+  状态: 已处理
+[Medium] m8-mdss-v5-20261114
+  来自 sashiko-bot@kernel.org
+  mid=20261113155635.1677541-1-xiaqinghuan@mail.ustc.edu.cn key=5d5d4237c5dab221
+  arm64: dts: qcom: sm8750: unattached INT2 domain reset on
+  状态: 已处理
+[Low] m8-mdss-v5-20261114
+  来自 sashiko-bot@kernel.org
+  mid=20261113155635.1677541-1-xiaqinghuan@mail.ustc.edu.cn key=f050f178b116c3ab
+  drm/msm/mdss: inaccurate INT2 reset description in commit
+  状态: 已处理
+[Low] m8-mdss-v5-20261114
+  来自 sashiko-bot@kernel.org
+  mid=20261113155635.1677541-1-xiaqinghuan@mail.ustc.edu.cn key=2c078b078e1c3d8c
+  dt-bindings: display: msm: misdescribed MDSS_CORE_INT2 reset in
+  状态: 已处理
+[Low] m8-mdss-v5-20261114
+  来自 sashiko-bot@kernel.org
+  mid=20261113155635.1677541-3-xiaqinghuan@mail.ustc.edu.cn key=16bf9092bd479170
+  drm/msm/mdss: inaccurate INT2 reset description in
+  状态: 已处理
+[Medium] m8-mdss-v5-20261114
+  来自 sashiko-bot@kernel.org
+  mid=20261113155635.1677541-4-xiaqinghuan@mail.ustc.edu.cn key=d16afe24cd91c6ee
+  arm64: dts: qcom: sm8750: unattached
+  状态: 已处理
+[Low] novatek-nt36536-panel-v2-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261201103915.3503057-1-xiaqinghuan@mail.ustc.edu.cn key=55207fc6705a74c6
+  drm/panel: novatek-nt36536: 40Hz mode placed after 30Hz mode
+  状态: 已处理
+[Low] novatek-nt36536-panel-v2-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261201103915.3503057-1-xiaqinghuan@mail.ustc.edu.cn key=d9cd1a1b3362d8cb
+  drm/panel: novatek_enable() reaches into drm_panel core
+  状态: **未处理**
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn key=aae9a4dfd0e1c5e3
+  Input: missing dev_set_drvdata() in nvt_ts_probe() causes
+  状态: 已处理
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn key=66d7a60755f6e7e0
+  Input: novatek-nvt-ts: NULL deref in suspend/resume due to
+  状态: 已处理
+[Medium] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn key=39330c908502ebef
+  Input: novatek-nvt-ts: broken ID-table match data lookup in
+  状态: 已处理
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn key=5ac1100dd938a066
+  Input: novatek-nvt-ts - broken X/Y axis setup in nvt_ts_probe()
+  状态: 已处理
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn key=170b1dbb16b50fbf
+  Input: novatek-nvt-ts - missing dev_set_drvdata() in
+  状态: 已处理
+[Medium] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn key=eedb7529d7ce6975
+  Input: novatek-nvt-ts - missing ABS_MT_TOUCH_MAJOR setup in
+  状态: 已处理
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn key=d0e66e9f9b10293a
+  Input: novatek-nvt-ts - DMA from stack in nvt_ts_spi_write()
+  状态: 已处理
+[Medium] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn key=5b7101a1ea69767b
+  Input: novatek-nvt-ts - unbalanced IRQ/regulators if
+  状态: 已处理
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn key=d01d6c6c1fecbed1
+  Input: novatek-nvt-ts: broken DT axis setup in nvt_ts_probe()
+  状态: 已处理
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn key=3da0ca16623ae76f
+  Input: novatek-nvt-ts: missing linux/bitfield.h include for
+  状态: 已处理
+[Medium] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn key=0ec9351ea2687338
+  Input: novatek-nvt-ts: unregistered ABS_MT_TOUCH_MAJOR in
+  状态: 已处理
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn key=993aa7f0ae4bd8bc
+  Input: novatek-nvt-ts - wrong descriptor offsets in
+  状态: 已处理
+[Medium] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn key=fcded88bcd0c48d1
+  Input: novatek-nvt-ts - unbalanced disable in nvt_ts_stop()
+  状态: 已处理
+[Low] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn key=28f1a8344eabf871
+  Input: novatek-nvt-ts - use __free() in firmware upload helpers
+  状态: 已处理
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn key=20863e3b63ea8186
+  Input: novatek-nvt-ts - missing linux/bitfield.h include in
+  状态: 已处理
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn key=a89f080b765d436d
+  Input: novatek-nvt-ts: off-by-one payload offset in
+  状态: 已处理
+[Medium] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn key=d123e9f4148a5c08
+  Input: novatek-nvt-ts - unregistered ABS_MT_TOUCH_MAJOR axis
+  状态: 已处理
+[Medium] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202034023.1744045-1-xiaqinghuan@mail.ustc.edu.cn key=944fd2948713f6d6
+  Input: novatek-nvt-ts - unconditional ABS_MT_TOUCH_MAJOR in
+  状态: 已处理
+[Medium] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202034023.1744045-1-xiaqinghuan@mail.ustc.edu.cn key=8dd4b7ec8824c304
+  Input: novatek-nvt-ts - off-by-one checksum offset in
+  状态: 已处理
+[Low] sm8750-adsp-nonsecure-20261107
+  来自 sashiko-bot@kernel.org
+  mid=20261107032646.32363-1-xiaqinghuan@mail.ustc.edu.cn key=bf93203cdb91fce1
+  arm64: dts: qcom: sm8750: missing Fixes trailer for commit
+  状态: 已处理
+[Low] sm8750-adsp-nonsecure-20261107
+  来自 sashiko-bot@kernel.org
+  mid=20261107032646.32363-1-xiaqinghuan@mail.ustc.edu.cn key=ba7d968c26c32350
+  arm64: dts: qcom: sm8750: v2 revision note placed in commit
+  状态: 已处理
+[Low] sm8750-adsp-nonsecure-20261107
+  来自 sashiko-bot@kernel.org
+  mid=20261107032646.32363-1-xiaqinghuan@mail.ustc.edu.cn key=7dc828aeb0717177
+  arm64: dts: qcom: sm8750: qcom,non-secure-domain placed before
+  状态: 已处理
+[Low] sm8750-tnoc-periphid-20261127
+  来自 sashiko-bot@kernel.org
+  mid=20261127113158.932414-1-xiaqinghuan@mail.ustc.edu.cn key=b02cef05bfe902f8
+  arm64: dts: qcom: sm8750: missing Fixes trailer for tn@109ab000
+  状态: 已处理

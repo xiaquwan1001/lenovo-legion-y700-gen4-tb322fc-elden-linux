@@ -1,7 +1,7 @@
-From 3c519d3f9dd8c7d469182627faea1111ccc9e00b Mon Sep 17 00:00:00 2001
+From 6546388ac78d2cea5a5617c41ba8e85081d6b172 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 1 Dec 2026 16:14:03 +0800
-Subject: [PATCH v3 2/7] Input: novatek-nvt-ts - split bus independent core out
+Subject: [PATCH v4 2/7] Input: novatek-nvt-ts - split bus independent core out
 
 Prepare for controllers that can be wired to SPI as well as I2C: move the
 link independent part (parameter parsing, event decoding, open/close, PM)

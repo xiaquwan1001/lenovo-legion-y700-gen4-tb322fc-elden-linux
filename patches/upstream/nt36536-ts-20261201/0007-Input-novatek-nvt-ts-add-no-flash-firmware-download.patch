@@ -1,7 +1,7 @@
-From dbad9028c72e65cebee1fe90a7208cbcf765b154 Mon Sep 17 00:00:00 2001
+From 5c400591470dd893db8775b5e7ac7a4702695cc7 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Wed, 2 Dec 2026 08:24:22 +0800
-Subject: [PATCH v3 7/7] Input: novatek-nvt-ts - add no-flash firmware download
+Subject: [PATCH v4 7/7] Input: novatek-nvt-ts - add no-flash firmware download
 
 Controllers without on-board flash come out of reset with nothing but a
 bootloader, so the host has to upload the image before they report touches.
@@ -48,7 +48,7 @@ any errors are the author's.
 
  .../input/touchscreen/novatek,nvt-ts.yaml     |   9 +-
  drivers/input/touchscreen/Kconfig             |   1 +
- .../input/touchscreen/novatek-nvt-ts-core.c   | 541 +++++++++++++++++-
+ .../input/touchscreen/novatek-nvt-ts-core.c   | 542 +++++++++++++++++-
  .../input/touchscreen/novatek-nvt-ts-spi.c    |  24 +
  drivers/input/touchscreen/novatek-nvt-ts.h    |   6 +
  5 files changed, 580 insertions(+), 2 deletions(-)
@@ -99,7 +99,7 @@ index 9a276729a1630..2b7866a1a4fc3 100644
  config TOUCHSCREEN_NOVATEK_NVT_TS
  	tristate "Novatek NT11205 touchscreen support"
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts-core.c b/drivers/input/touchscreen/novatek-nvt-ts-core.c
-index d1035f6058ed6..540d3d2cb70e6 100644
+index 89e7f1eaf39c9..fb03ef3202622 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts-core.c
 +++ b/drivers/input/touchscreen/novatek-nvt-ts-core.c
 @@ -11,11 +11,13 @@
@@ -635,7 +635,7 @@ index d1035f6058ed6..540d3d2cb70e6 100644
  static int nvt_ts_start(struct input_dev *dev)
  {
  	struct nvt_ts_data *data = input_get_drvdata(dev);
-@@ -171,9 +671,24 @@ static int nvt_ts_start(struct input_dev *dev)
+@@ -171,9 +678,24 @@ static int nvt_ts_start(struct input_dev *dev)
  		return error;
  	}
  
@@ -661,7 +661,7 @@ index d1035f6058ed6..540d3d2cb70e6 100644
  	return 0;
  }
  
-@@ -181,6 +696,10 @@ static void nvt_ts_stop(struct input_dev *dev)
+@@ -181,6 +703,10 @@ static void nvt_ts_stop(struct input_dev *dev)
  {
  	struct nvt_ts_data *data = input_get_drvdata(dev);
  
@@ -672,7 +672,7 @@ index d1035f6058ed6..540d3d2cb70e6 100644
  	disable_irq(data->irq);
  	gpiod_set_value_cansleep(data->reset_gpio, 1);
  	regulator_bulk_disable(ARRAY_SIZE(data->regulators), data->regulators);
-@@ -237,6 +756,20 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+@@ -237,6 +763,20 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
  	data->chip = chip;
  	data->irq = irq;
  
@@ -731,7 +731,7 @@ index 4691b97a7e523..7fb36e11c68a7 100644
  
  static int nvt_ts_spi_probe(struct spi_device *spi)
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts.h b/drivers/input/touchscreen/novatek-nvt-ts.h
-index d82a68b7b0b52..0befaec455d44 100644
+index 7e2b207acb947..fafe394e30666 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts.h
 +++ b/drivers/input/touchscreen/novatek-nvt-ts.h
 @@ -51,12 +51,16 @@ struct nvt_ts_data;
@@ -751,7 +751,7 @@ index d82a68b7b0b52..0befaec455d44 100644
  };
  
  /**
-@@ -81,7 +85,9 @@ struct nvt_ts_data {
+@@ -83,7 +87,9 @@ struct nvt_ts_data {
  	struct gpio_desc *reset_gpio;
  	struct regulator_bulk_data regulators[2];
  	struct touchscreen_properties prop;

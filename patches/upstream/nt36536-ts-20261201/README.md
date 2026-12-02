@@ -1,6 +1,9 @@
 # NT36536 → 上游：`novatek-nvt-ts` 扩展系列（2026-12-01 起）
 
-> **状态：未投递**（**7/7 枚已备**，全部在空 7.4-rc5 树上验过；第 7 枚 no-flash 固件下载按 Konrad 的 (b) 裁决写 = 只 `request_firmware()` + 可选 `firmware-name`，不内置任何 blob）。基底 = **torvalds 7.4-rc5**（`fe6ff8d5d675c`）。
+> **状态：v3 已实发（2026-12-02T03:40Z，7 封 250），现态 = v4 备件、未发**（等 `send-approval` 二次核对）。
+> v4 只改 0005：`ABS_MT_TOUCH_MAJOR` 用 `nvt_ts_chip_data.reports_width` 门控（sashiko `[Medium]`，成立）+ `PACKET_SIZE` 109→108
+> （sashiko 那条「校验和偏移差一」判**误报**，依据见 `reports/nt36536-ts-v4-bot-review-20261202.md`）。
+> 基底 = **torvalds 7.4-rc5**（`fe6ff8d5d675c`）；第 7 枚 no-flash 固件下载按 Konrad 的 (b) 裁决写 = 只 `request_firmware()` + 可选 `firmware-name`，不内置任何 blob。
 > 目标不是新写一个 900 行驱动，而是**把 NT36536 接进已被合入的 `novatek-nvt-ts`**——理由与先例见
 > `reports/novatek-touch-upstream-prep-20261201.md` §9（standalone `nt36xxx` 系列 2020–2024 共 11 版、2 位作者、4 年，patchwork 全停在 `new`）。
 
@@ -36,6 +39,13 @@ SRAM 末尾 `0x1158c0` 逐字出现在镜像 0xf0 处）。修法 = 同一处 `p
 （这个字还要写进 ILM/DLM 长度寄存器，且在跑的原厂驱动逐字节就是这么做的）。修后真机自证 = evdev 打开即走完
 下载链到 `firmware 1a.01 event protocol f1 PID 6097`，25 s 窗口内抓到 5112 字节事件流（**真触点判定仍归手指**）；
 报告 = `reports/nt36536-ts-v3c-partition-length-20261202.md`，六道门原始日志 = `logs/v3c-gates-20261202/`。
+
+**v4（2026-12-02 13:0x，v3 发出后的机器人评审）**：sashiko 在 v3 线程给 2 条 `[Medium]` —— ①「校验和偏移差一」
+判**误报**（在跑的本地驱动 `novatek-nvt36xxx-spi.c:640-644` = `sum(data[1..64])` 对 `data[65]`，换成报告坐标即
+`sum(buf[0..63])` 对 `buf[64]`，与 v3 逐字节等价；只把 `PACKET_SIZE` 109→108 对齐真实报文长度，109 是本地缓冲
+（含永不参与的空位）的长度）；②「`ABS_MT_TOUCH_MAJOR` 无条件注册」判**成立**，新增 `nvt_ts_chip_data.reports_width`，
+只有 NT36536 置 `true`。7 枚 Subject 升 `v4`，其余件 diffs 逐字未变；六道门 + `dt_binding_check` 全绿，
+新指纹 `eaa22831…`。报告 = `reports/nt36536-ts-v4-bot-review-20261202.md`。
 
 | # | 文件 | 内容 | 门禁 |
 |---|---|---|---|

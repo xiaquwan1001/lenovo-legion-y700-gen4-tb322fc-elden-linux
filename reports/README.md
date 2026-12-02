@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1038
+- 报告总数：1039
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -39,11 +39,11 @@
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
 | `limbus` | 8 | `limbus-appsealing-20261129.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
+| `nt36536` | 8 | `nt36536-patch7-hotplug-20261202.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
-| `nt36536` | 7 | `nt36536-patch7-hotplug-20261202.md` |
 | `t83` | 7 | `t83-a-class-firmware-swap-20261201.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `disk` | 6 | `disk-audit-20261126.md` |
@@ -924,6 +924,17 @@
 - `m4-skewcal-ab-20261027.md` — M4 R1 · SKEW_CAL A/B（设备侧热换模块，csiphy 3ph sm8750 lane 表）
 - `m4-camss-project-20261013.md` — M4 立项 — camss（B8）拆解方案 + 板级 DTS/binding 面包（2026-10-13）
 
+## `nt36536`（8）
+
+- `nt36536-patch7-hotplug-20261202.md` — nt36536 系列第 7 枚（no-flash 固件下载）零重启热插拔验证 — 2026-12-02
+- `nt36536-patch7-kernel-20261202.md` — nt36536-ts 第 7 枚（no-flash 固件下载）——上机件准备（2026-12-02）
+- `nt36536-ts-patch7-20261202.md` — NT36536 系列第 7 枚（no-flash 固件下载）——备料与门禁（2026-12-02）
+- `nt36536-ts-v2-botfix-20261202.md` — nt36536-ts 系列 v2 —— sashiko [High] 修复 + 门禁复跑（2026-12-02）
+- `nt36536-ts-v3-bottriage-20261202.md` — nt36536-ts 系列 v3 —— sashiko 评审逐条定真伪 + 修在引入点（2026-12-02）
+- `nt36536-ts-v3b-hardware-fixes-20261202.md` — nt36536-ts 系列 v3b —— 把真机实测暴露的三处缺陷修进 v3（2026-12-02）
+- `nt36536-ts-v3c-partition-length-20261202.md` — nt36536-ts v3c —— 分区载荷长度（`size + 1`）修进 v3 并真机自证（2026-12-02）
+- `nt36536-ts-v4-bot-review-20261202.md` — nt36536-ts v3 发出后的机器人评审处置 → v4 备件（2026-12-02 13:0x CST）
+
 ## `script`（8）
 
 - `script-audit-adb-20261118.md` — adb / fastboot 板块静态审查（R3）
@@ -965,16 +976,6 @@
 - `kernel-upstream-delta-20261129.md` — 最新上游内核源码增量调研（对齐我们的工作面）— 2026-11-29
 - `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
 - `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
-
-## `nt36536`（7）
-
-- `nt36536-patch7-hotplug-20261202.md` — nt36536 系列第 7 枚（no-flash 固件下载）零重启热插拔验证 — 2026-12-02
-- `nt36536-patch7-kernel-20261202.md` — nt36536-ts 第 7 枚（no-flash 固件下载）——上机件准备（2026-12-02）
-- `nt36536-ts-patch7-20261202.md` — NT36536 系列第 7 枚（no-flash 固件下载）——备料与门禁（2026-12-02）
-- `nt36536-ts-v2-botfix-20261202.md` — nt36536-ts 系列 v2 —— sashiko [High] 修复 + 门禁复跑（2026-12-02）
-- `nt36536-ts-v3-bottriage-20261202.md` — nt36536-ts 系列 v3 —— sashiko 评审逐条定真伪 + 修在引入点（2026-12-02）
-- `nt36536-ts-v3b-hardware-fixes-20261202.md` — nt36536-ts 系列 v3b —— 把真机实测暴露的三处缺陷修进 v3（2026-12-02）
-- `nt36536-ts-v3c-partition-length-20261202.md` — nt36536-ts v3c —— 分区载荷长度（`size + 1`）修进 v3 并真机自证（2026-12-02）
 
 ## `t83`（7）
 
