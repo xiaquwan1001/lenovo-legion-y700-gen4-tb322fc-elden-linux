@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1055
+- 报告总数：1059
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -22,8 +22,8 @@
 | `phosh` | 18 | `phosh-gesture-bar-issue-20261202.md` |
 | `android` | 17 | `android-compat-no-aosp-research-20261202.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
+| `mobian` | 15 | `mobian-bengalos-desktop-baseline-20261202.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
-| `mobian` | 14 | `mobian-fork-ci-diagnosis-20261130.md` |
 | `device` | 13 | `device-desktop-stack-deviations-20261202.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `phoc` | 11 | `phoc-input-popup-mr-prep-20261202.md` |
@@ -71,6 +71,7 @@
 | `q32` | 4 | `q32-matrix-20261024.md` |
 | `repo` | 4 | `repo-boundary-map-20261201.md` |
 | `research` | 4 | `research-next-20261102.md` |
+| `session` | 4 | `session-progress-audit-20261202.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
 | `t84` | 4 | `t84-phosh-1165-comment-20261201.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
@@ -96,7 +97,6 @@
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
 | `send` | 3 | `send-prep-three-series-20261202.md` |
 | `sensor` | 3 | `sensor-claim-verify-20261126.md` |
-| `session` | 3 | `session-plan-20261121-night.md` |
 | `stale` | 3 | `stale-alpine-audit-docs-20261119.md` |
 | `t36` | 3 | `t36-e2e-20261202-b.md` |
 | `t57` | 3 | `t57-mounts-next-experiment-20261130.md` |
@@ -117,6 +117,7 @@
 | `d23` | 2 | `d23-kdump-20261201.md` |
 | `d3` | 2 | `d3-ime-userdir-fallback-20261124.md` |
 | `debian` | 2 | `debian-root-accounts-sensors-20261026.md` |
+| `desktop` | 2 | `desktop-stack-baseline-migration-20261202.md` |
 | `docs` | 2 | `docs-slim-20261114.md` |
 | `dts` | 2 | `dts-v10-sashiko-20261126.md` |
 | `elden` | 2 | `elden-dts-v12-prep-20261201.md` |
@@ -180,7 +181,6 @@
 | `d13` | 1 | `d13-gesture-leniency-20261128.md` |
 | `d14` | 1 | `d14-reverse-wiring-20261128.md` |
 | `daily` | 1 | `daily-linux-deploy-20261122.md` |
-| `desktop` | 1 | `desktop-chain-gate-20261119.md` |
 | `determinism` | 1 | `determinism-gap-and-q28-plan-20261023.md` |
 | `dispcc` | 1 | `dispcc-battmgr-20261028.md` |
 | `distro` | 1 | `distro-upstream-feasibility-20261121.md` |
@@ -201,6 +201,7 @@
 | `fs` | 1 | `fs-dedup-20261127.md` |
 | `g0` | 1 | `g0-fstype-zero-write-20261025.md` |
 | `g1` | 1 | `g1-23-windows-20261026.md` |
+| `gitlab` | 1 | `gitlab-guidog-replies-20261202.md` |
 | `greetd` | 1 | `greetd-stop-verify-20261031.md` |
 | `haptic` | 1 | `haptic-sound-fix-20261130.md` |
 | `hexagonrpc` | 1 | `hexagonrpc-upstream-registry-write-20261127.md` |
@@ -709,6 +710,24 @@
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
 
+## `mobian`（15）
+
+- `mobian-bengalos-desktop-baseline-20261202.md` — Mobian / BengalOS / plain Debian meta 包 — 桌面栈打包口径三边对账（2026-12-02，全程只读）
+- `mobian-fork-ci-diagnosis-20261130.md` — salsa fork `mobian-sm8750-7.2` 的 CI 为什么红 —— 定因（2026-11-30，主机侧，零外部写入）
+- `mobian-fork-push-20261130.md` — Mobian fork 推送尝试 — 2026-11-30
+- `mobian-issue-20261129.md` — Mobian 上游化：qcom-linux issue #61 已开（2026-11-29 深夜，父代理）
+- `mobian-lts-mr-prep-20261129.md` — Mobian 上游 MR 备料（LTS 7.2.15 内核 deb + `mobian-sm8750-7.2` 分支候选）— 2026-11-29
+- `mobian-phosh-upstream-20261125.md` — Mobian/phosh 上游化进度 + 通信增量复扫（D10）— 2026-11-25
+- `mobian-nextpr-prep-20261124.md` — Mobian 下一个可交付件备料（不投、不推）— 2026-11-24
+- `mobian-firstmr-20261123.md` — Mobian 第一件 MR 备料完成 —— droid-juicer `configs/lenovo,elden.toml` 成品化（2026-11-23）
+- `mobian-upstream-audit-b-20261123.md` — Mobian 侧上游化方向审计（B lane，只读）— 2026-11-23
+- `mobian-mr-plan-20261122.md` — Mobian 第一件可提交物 —— 可执行 MR 方案（droid-juicer + mobian-recipes）2026-11-22
+- `mobian-upstream-firstpr-20261121.md` — Mobian 上游化第一件可交付 + 6.18 LTS 可落性静态评估 — 2026-11-21
+- `mobian-daily-baseline-20261107.md` — Mobian(Debian sid) 日用用户态基线补齐 — 2026-11-07
+- `mobian-daily-pkgs-20261107.md` — Debian sid + Phosh 日用必备包清单调研（2026-11-07）
+- `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
+- `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
+
 ## `ime`（14）
 
 - `ime-candidates-sjd-20261202.md` — 中文候选质量：简拼（`sj`/`sjd`）无候选的根因与修复（2026-12-02）
@@ -725,23 +744,6 @@
 - `ime-phosh-fcitx5-invest-20261110.md` — 主机侧调研：Phosh(phoc) × fcitx5 × OSK 共存可行性（2026-11-10）
 - `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
 - `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
-
-## `mobian`（14）
-
-- `mobian-fork-ci-diagnosis-20261130.md` — salsa fork `mobian-sm8750-7.2` 的 CI 为什么红 —— 定因（2026-11-30，主机侧，零外部写入）
-- `mobian-fork-push-20261130.md` — Mobian fork 推送尝试 — 2026-11-30
-- `mobian-issue-20261129.md` — Mobian 上游化：qcom-linux issue #61 已开（2026-11-29 深夜，父代理）
-- `mobian-lts-mr-prep-20261129.md` — Mobian 上游 MR 备料（LTS 7.2.15 内核 deb + `mobian-sm8750-7.2` 分支候选）— 2026-11-29
-- `mobian-phosh-upstream-20261125.md` — Mobian/phosh 上游化进度 + 通信增量复扫（D10）— 2026-11-25
-- `mobian-nextpr-prep-20261124.md` — Mobian 下一个可交付件备料（不投、不推）— 2026-11-24
-- `mobian-firstmr-20261123.md` — Mobian 第一件 MR 备料完成 —— droid-juicer `configs/lenovo,elden.toml` 成品化（2026-11-23）
-- `mobian-upstream-audit-b-20261123.md` — Mobian 侧上游化方向审计（B lane，只读）— 2026-11-23
-- `mobian-mr-plan-20261122.md` — Mobian 第一件可提交物 —— 可执行 MR 方案（droid-juicer + mobian-recipes）2026-11-22
-- `mobian-upstream-firstpr-20261121.md` — Mobian 上游化第一件可交付 + 6.18 LTS 可落性静态评估 — 2026-11-21
-- `mobian-daily-baseline-20261107.md` — Mobian(Debian sid) 日用用户态基线补齐 — 2026-11-07
-- `mobian-daily-pkgs-20261107.md` — Debian sid + Phosh 日用必备包清单调研（2026-11-07）
-- `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
-- `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
 
 ## `device`（13）
 
@@ -1199,6 +1201,13 @@
 - `research-vertical-y700-lineage-20261101.md` — 纵向同产品线调研：Lenovo Legion Y700 五代（TB-9707F → TB323FU）与 Legion Tab 命名 —— 2026-11-01
 - `research-waydroid-sensors-hal-20261011.md` — 调研：Waydroid 传感器 HAL 的社区/上游经验（2026-10-11）
 
+## `session`（4）
+
+- `session-progress-audit-20261202.md` — 会话进度核实（只读审计）— 2026-12-02
+- `session-plan-20261121-night.md` — 2026-11-21 晚 — 进度整理 / 待办 / 子代理编队（协调层文件）
+- `session-2026-10-13-evening.md` — 会话记录 — 2026-10-13 晚（M1 重基 + 上游化多片备料 + 新树首次上机）
+- `session-2026-10-13.md` — 2026-10-13 会话小结（设备 4 样本 · 上游 6 封 · 订阅 1 项）
+
 ## `suspend`（4）
 
 - `suspend-s2idle-20261125.md` — s2idle 驻留 + `pm_test` 三级试挂：首次上机通过（2026-11-25 19:5x–20:0x）
@@ -1352,12 +1361,6 @@
 - `sensor-libssc-prep-20261126.md` — 传感器用户态备料：libssc + iio-sensor-proxy(SSC) arm64 包（lane L · 主机侧，零设备）
 - `sensor-ssc-deploy-20261126.md` — SSC 传感器用户态部署尝试（2026-11-26 08:2x–09:1x）—— 装包成功、出数失败、**并触发一次可复现的启动硬崩循环**
 
-## `session`（3）
-
-- `session-plan-20261121-night.md` — 2026-11-21 晚 — 进度整理 / 待办 / 子代理编队（协调层文件）
-- `session-2026-10-13-evening.md` — 会话记录 — 2026-10-13 晚（M1 重基 + 上游化多片备料 + 新树首次上机）
-- `session-2026-10-13.md` — 2026-10-13 会话小结（设备 4 样本 · 上游 6 封 · 订阅 1 项）
-
 ## `stale`（3）
 
 - `stale-alpine-audit-docs-20261119.md` — 文档层「过时 Alpine 件」审计（只读，2026-11-19）
@@ -1463,6 +1466,11 @@
 
 - `debian-root-accounts-sensors-20261026.md` — Debian 根 ①：accounts-daemon 竞态 + ADSP fastrpc 非安全域（`/dev/fastrpc-adsp`）
 - `debian-waydroid-20261026.md` — Debian 根 ②：Waydroid 容器/会话已起，Android 卡在 sensors HAL
+
+## `desktop`（2）
+
+- `desktop-stack-baseline-migration-20261202.md` — 桌面栈基线对齐：分阶段迁移方案（2026-12-02，未动设备）
+- `desktop-chain-gate-20261119.md` — 零到桌面链路静态门（check-doctor §22）— 2026-11-19
 
 ## `docs`（2）
 
@@ -1746,10 +1754,6 @@
 
 - `daily-linux-deploy-20261122.md` — 设备进入「日常 Linux」的部署件与工具（主机侧改造 + 清单）
 
-## `desktop`（1）
-
-- `desktop-chain-gate-20261119.md` — 零到桌面链路静态门（check-doctor §22）— 2026-11-19
-
 ## `determinism`（1）
 
 - `determinism-gap-and-q28-plan-20261023.md` — 概率性测试意味着什么 —— 结构性诊断 + Q28 收敛方案（2026-10-23）
@@ -1829,6 +1833,10 @@
 ## `g1`（1）
 
 - `g1-23-windows-20261026.md` — G1-23 残留复核：三个长时窗（2026-10-26，日常线 vk163）
+
+## `gitlab`（1）
+
+- `gitlab-guidog-replies-20261202.md` — GitLab 侧 guidog 持续回复：扫描 + 处置 + 三项裁决（扫描时刻 2026-12-02T11:10Z）
 
 ## `greetd`（1）
 

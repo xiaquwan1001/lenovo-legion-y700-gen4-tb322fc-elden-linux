@@ -93,3 +93,7 @@
 
 - M1-7.3 首次上机 bringup（`73`–`73j` 单变量表 + 设备侧修复三条 + 深夜更正）、本轮其它交付（M3-6/M3-3/B5 预研、邮件列表订阅台账）、上游显示栈对照 P1–P2c、M1 7.3-rc7 树显示回归与 E1/E1b/E1g 定案、用户态上游（phoc/phosh）——**原文逐字**在 `sessions/2026-11-02-M系列历史叙事归档.md`。
 - **口径**：M 系列的当前状态只读上面的 M1–M9 表（含各行的投递/评审状态）与 `reports/upstream-status-20261113.md`；上面那份归档只作沿革，不回写。
+
+## 指针（2026-12-02，在飞系列的人与回信）
+- 六系列 lore 扫描（真人 2 封：Srini NAK + Mark Brown subject 风格）：`reports/upstream-human-replies-20261202.md`；三系列投递备料与门禁：`reports/send-prep-three-series-20261202.md`。
+- 处置裁决（撤件信待批 / mdss 1/3 补 Rob 的 `Acked-by` / `#1165` 不回）见 `reports/gitlab-guidog-replies-20261202.md` §4。

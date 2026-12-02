@@ -7,7 +7,7 @@
 
 ## 0. 一句话
 
-**设备桌面栈 = 「2 个发行版包（phoc 0.46 / phosh-osk-stub 0.46，都被替换成自编件）+ 2 个自编 .deb（phosh 0.59.0-elden1、pms 0.55.0-elden1，后者又被文件级重编件覆盖）+ 3 处 divert（phoc / libgmobile / phosh-osk-stub）+ 1 套 `/usr/local` overlay（stevia 0.59 + phoc 0.59 私有 bundle + 28 件 elden 工具/脚本）」。**
+**设备桌面栈 = 「2 个发行版包（phoc 0.46 / phosh-osk-stub 0.46，都被替换成自编件）+ 2 个自编 .deb（phosh 0.59.0-elden1、pms 0.55.0-elden1，前者又被文件级重编件覆盖）+ 3 处 divert（phoc / libgmobile / phosh-osk-stub）+ 1 套 `/usr/local` overlay（stevia 0.59 + phoc 0.59 私有 bundle + 33 件 `/usr/local/bin` + 65 件 `sbin` + 6 件 `libexec`）」。**
 
 在跑版本一眼表（每条后面 §1 给命令）：
 
@@ -19,7 +19,7 @@
 | phosh-mobile-settings | `0.55.0-elden1`（无 hold） | 0.55.0 | `/usr/bin/phosh-mobile-settings` | 自编 deb（**未被覆盖**，dpkg -V 干净） |
 | phosh-tour | `0.46.0-1` | 0.46.0 | `/usr/bin/phosh-tour` | 发行版包，未改 |
 | libgmobile | `libgmobile0 0.3.1-1`（hold） | **0.7.5** | `/usr/lib/aarch64-linux-gnu/libgmobile.so.0` | 自编件 + divert |
-| wlroots | `libwlroots-0.18 0.18.2-3` | **不使用**（phoc 0.59 静态嵌 wlroots 0.20.2） | — | 包在盘但无进程 NEEDED |
+| wlroots | `libwlroots-0.18 0.18.2-3` | **不使用**（phoc 0.59 静态嵌 wlroots 0.20.2；只有包内 phoc 0.46 需要它：`ldd /usr/bin/phoc.dpkg-dist \| grep wlroots` → `libwlroots-0.18.so => /lib/aarch64-linux-gnu/libwlroots-0.18.so`） | — | 包在盘但无在跑进程 NEEDED |
 | squeekboard | 未装（候选 `1.43.1-1`） | 不使用 | — | — |
 
 ---
@@ -108,13 +108,12 @@ missing     /usr/bin/phosh-osk-stub.dpkg-dist
 | `/usr/local/bin/elden-pinyin-completer` | 13,760 | 2026-12-02 17:15 | elden 用户态工具（OSK 中文 pipe completer，`gsettings mobi.phosh.osk.Completers.Pipe command` 指向它，实测 `'pipe'` / `'/usr/local/bin/elden-pinyin-completer'`） | — |
 | `/usr/local/bin/elden-kbd-settings` | 33,543 | 2026-11-30 09:51 | elden 键盘设置 GUI（`packaging/elden-userland/extra/`） | — |
 | `/usr/local/bin/elden-keyboard-settings` | 12,333 | 2026-11-30 20:47 | 同上（旧名并存，另见 `packaging/keyboard-settings/`） | — |
-| `/usr/local/bin/elden-keyboard-apply`（在 `sbin`） | 2,746 | 2026-11-30 20:47 | 键盘配置落地脚本 | — |
 | `/usr/local/bin/elden-osk-flow-target` | 17,966 | 2026-12-01 12:04 | OSK 行为实验目标（`scripts/osk-flows.sh` 配套） | — |
 | `/usr/local/bin/elden-app-uninstall` | 11,946 | 2026-11-30 06:10 | phosh 应用网格「卸载」helper（appmenu 补丁 0002 调用；`strings /usr/libexec/phosh` 命中 `elden-app-uninstall` **2** 处） | — |
 | `/usr/local/bin/elden-voice-input` / `elden-vosk-bridge` | 11,389 / 39,756 | 2026-11-30 11:00 / 11:59 | 语音输入（vosk）+ 会话内 bridge 进程（ps: `python3 /usr/local/bin/elden-vosk-bridge`，ppid 1374） | — |
 | `/usr/local/bin/elden-ime-focusd` | 73,456 | 2026-11-19 15:13 | 旧 IM 焦点守护（`patches-userland/zh-ime/elden-ime-focusd.c`，当前未在 ps 中） | — |
 | `/usr/local/bin/elden-wake` | 4,170 | 2026-11-26 19:01 | 唤醒注入工具 | — |
-| `/usr/local/bin/elden-swipe-back{,-left,-right}` | 1,885 / 327 / 328 | 2026-11-25 | 返回手势脚本 | — |
+| `/usr/local/bin/elden-swipe-back`<br>`/usr/local/bin/elden-swipe-back-left`<br>`/usr/local/bin/elden-swipe-back-right` | 1,885 / 327 / 328 | 2026-11-25 13:24–13:28 | 返回手势脚本（posix sh） | — |
 | `/usr/local/bin/lisgd-edge-swipe` | 26,394 | 2026-11-30 08:24 | 边缘手势守护（ps: 由 system unit 起） | — |
 | `/usr/local/bin/lisgd-edge-swipe.bak-20261128` | 3,657 | 2026-11-25 13:28 | 备份 | — |
 | `/usr/local/bin/osk-keysound` | 1,595 | 2026-11-25 14:50 | 按键音 | — |
@@ -123,7 +122,7 @@ missing     /usr/bin/phosh-osk-stub.dpkg-dist
 | `/usr/local/bin/uinput-touch.bak-20261128` | 709,920 | 2026-11-25 12:51 | 备份 | — |
 | `/usr/local/bin/uinput-back` | 597,920 | 2026-11-25 12:51 | 按键注入（`tools/uinput-back.c`） | — |
 | `/usr/local/bin/uinput-mpv` | 1,151 | 2026-12-01 17:18 | 脚本 | — |
-| `/usr/local/bin/hexagonrpcd-{asan,overlay,patched,patched.bak,patched.bak-20261127,v}` | 314,032 / 69,096 / 239,704 / 69,000 / 69,096 / 68,912 | 2026-11-27 | 传感器 RPC 守护变体（六亲件） | `/usr/bin/hexagonrpcd` 属包 `hexagonrpcd`，名字不同不遮蔽 |
+| `/usr/local/bin/hexagonrpcd-asan`<br>`/usr/local/bin/hexagonrpcd-overlay`<br>`/usr/local/bin/hexagonrpcd-patched`<br>`/usr/local/bin/hexagonrpcd-patched.bak`<br>`/usr/local/bin/hexagonrpcd-patched.bak-20261127`<br>`/usr/local/bin/hexagonrpcd-v` | 314,032 / 69,096 / 239,704 / 69,000 / 69,096 / 68,912 | 2026-11-27 06:43–11:07 | 传感器 RPC 守护变体（六亲件） | `/usr/bin/hexagonrpcd` 属包 `hexagonrpcd`，名字不同不遮蔽 |
 | `/usr/local/bin/moonlight-vplus` | 323 | 2026-11-27 13:57 | moonlight 包装 | — |
 | `/usr/local/bin/apk-install-gui` | 7,678 | 2026-11-29 07:34 | APK 安装 GUI | — |
 | `/usr/local/bin/as-client.bak-202611242229` | 160,224 | 2026-11-20 23:05 | audio-share-client 旧备份 | `/usr/bin/as-client` 属 `audio-share-client`；本件是 `.bak`，不遮蔽 |
@@ -131,15 +130,17 @@ missing     /usr/bin/phosh-osk-stub.dpkg-dist
 | `/usr/local/bin/slot-attr.py` | 21,829 | 2026-11-27 14:03 | boot-slot 属性工具（`scripts/slot-attr.py`） | — |
 | `/usr/local/bin/__pycache__/elden-keyboard-settings.cpython-313.pyc` | 19,024 | 2026-11-30 19:27 | Python 字节码残留 | — |
 
+> 件数核对：本表逐件展开后 = **33 件**（`measured`：`find /usr/local/bin -type f | wc -l` = 33），与全量清单逐项对齐；`sbin` 里的 `elden-keyboard-apply`（2,746 B，2026-11-30 20:47，键盘配置落地脚本）见 §2.4。
+
 ### 2.2 `/usr/local/lib`（16 件）与 `/usr/local/libexec`（6 件）
 
 | 路径 | 字节 | mtime | 归属 | 冲突 |
 |---|---|---|---|---|
 | `/usr/local/lib/phoc-ime-20261129/phoc` | 8,906,384 | 2026-11-29 20:17 | **在跑 phoc 0.59 主件** | — |
-| `…/libdrm.so.2` / `libwayland-{client,cursor,egl,server}.so.*` / `libxkbcommon.so.0` | 134,120 / 134,760 / 80,816 / 67,584 / 134,984 / 396,272 | 2026-11-29 20:17 | phoc 私有运行库（`ldd` 实测全部命中本目录） | 名同 `/usr/lib/aarch64-linux-gnu/*`，但**不在** `ld.so.conf` 路径内（私有 `LD_LIBRARY_PATH`），不污染全局 |
+| `/usr/local/lib/phoc-ime-20261129/libdrm.so.2`<br>`/usr/local/lib/phoc-ime-20261129/libwayland-client.so.0`<br>`/usr/local/lib/phoc-ime-20261129/libwayland-cursor.so.0`<br>`/usr/local/lib/phoc-ime-20261129/libwayland-egl.so.1`<br>`/usr/local/lib/phoc-ime-20261129/libwayland-server.so.0`<br>`/usr/local/lib/phoc-ime-20261129/libxkbcommon.so.0` | 134,120 / 134,760 / 80,816 / 67,584 / 134,984 / 396,272 | 2026-11-29 20:17 | phoc 私有运行库（`ldd` 实测全部命中本目录） | 名同 `/usr/lib/aarch64-linux-gnu/*`，但**不在** `ld.so.conf` 路径内（私有 `LD_LIBRARY_PATH`），不污染全局 |
 | `…/SHA256SUMS` | 586 | 2026-11-29 20:17 | 7/7 校验清单 | — |
 | `/usr/local/lib/phoc059/phoc` | 1,775,896 | 2026-11-29 15:34 | **上一版 phoc bundle（已不在役）**；`ps` 无进程用、`/proc/*/exe` 无指向、`grep -rl phoc059 /etc /usr/local /usr/lib/systemd` 空 | — |
-| `/usr/local/lib/phoc059/lib{drm,wayland-*,xkbcommon}` 6 件 | 134,120…330,464 | 2026-11-29 15:34 | 同上（陈旧 bundle） | — |
+| `/usr/local/lib/phoc059/libdrm.so.2`<br>`/usr/local/lib/phoc059/libwayland-client.so.0`<br>`/usr/local/lib/phoc059/libwayland-cursor.so.0`<br>`/usr/local/lib/phoc059/libwayland-egl.so.1`<br>`/usr/local/lib/phoc059/libwayland-server.so.0`<br>`/usr/local/lib/phoc059/libxkbcommon.so.0` | 134,120 / 134,760 / 80,816 / 67,584 / 134,984 / 330,464 | 2026-11-29 15:34 | 同上（陈旧 bundle） | — |
 | `/usr/local/lib/libasan.so.8` | 2,961,736 | 2026-11-27 07:04 | ASan 运行库（`hexagonrpcd-asan` 用） | ⚠ **`/etc/ld.so.conf.d/libc.conf:2 = /usr/local/lib` ⇒ ldconfig 缓存里有两条 `libasan.so.8`**：`ldconfig -p` 先列 `/lib/aarch64-linux-gnu/libasan.so.8`（`libasan8`，10,641,656 B）再列 `/usr/local/lib/libasan.so.8`；按缓存顺序首个生效 ⇒ 实际应为 dpkg 件（未做加载实测） |
 | `/usr/local/libexec/elden/{greetd.pre,greetd.stop,elden-hapticd.pre,iio-sensor-proxy.pre,net-selfheal.pre,wifi-scan-refresh.pre}` | 1,831 / 1,254 / 1,111 / 1,269 / 1,206 / 658 | 2026-11-25 13:16 | 各 init.d 服务的 pre/stop 钩子（`/etc/init.d/*` 调用） | — |
 
@@ -151,14 +152,14 @@ missing     /usr/bin/phosh-osk-stub.dpkg-dist
 | `/usr/local/share/applications/elden-kbd-settings.desktop` | 447 | 2026-11-30 09:51 | 键盘设置 GUI 入口（`Exec=elden-kbd-settings`） | — |
 | `/usr/local/share/applications/mimeinfo.cache` | 13 | 2026-12-02 17:56 | 空 MIME 缓存（内容只有 `[MIME Cache]`） | — |
 | `/usr/local/share/glib-2.0/schemas/mobi.phosh.phoc.gschema.xml` | 1,654 | 2026-11-29 15:34 | phoc 0.59 的 schema（phoc bundle 带；不装则 greetd 下秒退 —— t66 §1 步 6） | — |
-| `/usr/local/share/glib-2.0/schemas/mobi.phosh.osk.gschema.xml` / `.enums.xml` | 5,173 / 973 | 2026-11-29 12:21 / 14:29 | stevia 0.59 schema | —；注意 `/usr/share/glib-2.0/schemas/sm.puri.phosh.osk.gschema.xml` 仍在盘（`phosh-osk-stub` 包内件，被改过，`dpkg -V` 报 `??5??????`） |
+| `/usr/local/share/glib-2.0/schemas/mobi.phosh.osk.gschema.xml`<br>`/usr/local/share/glib-2.0/schemas/mobi.phosh.osk.enums.xml` | 5,173 / 973 | 2026-11-29 12:21 / 14:29 | stevia 0.59 schema | —；注意 `/usr/share/glib-2.0/schemas/sm.puri.phosh.osk.gschema.xml` 仍在盘（`phosh-osk-stub` 包内件，被改过，`dpkg -V` 报 `??5??????`） |
 | `/usr/local/share/glib-2.0/schemas/gschemas.compiled` | 2,765 | 2026-12-02 16:27 | 编译产物（`strings` 命中 `mobi.phosh.phoc` ×2、`mobi.phosh.osk` ×11） | — |
 | `/usr/local/share/metainfo/mobi.phosh.Stevia.metainfo.xml` | 13,136 | 2026-11-29 14:29 | stevia overlay | — |
 | `/usr/local/share/phosh-osk-stevia/layouts.json` / `completers/hunspell.completer` | 6,660 / 5,240 | 2026-11-29 14:29 | stevia 布局与补全器 | 无 `/usr/share/phosh-osk-stevia`（该目录不存在） |
 | `/usr/local/share/locale/<23 语言>/LC_MESSAGES/phosh-osk-stevia.mo` | 904–2,016 | 2026-11-29 14:29 | stevia overlay 翻译（`ar bg cs de eu fa fi he hu ja ka kk nn pl pt_BR ro ru sl sr sv tr uk zh_CN`） | — |
 | （空目录）`/usr/local/share/{ca-certificates,elden,fonts,man,sgml,xml}` | 0 件 | — | 空壳 | — |
 
-### 2.4 `/usr/local/sbin`（65 件，全部非 dpkg、全部无同名冲突）
+### 2.4 `/usr/local/sbin`（62 件 + `audio-ucm/` 3 件 = 65 件；全部非 dpkg、全部无同名冲突）
 
 按功能分组（`find /usr/local/sbin -type f -printf '%s %TY-%Tm-%Td %p'` 全量已取，逐件归组如下）：
 
@@ -166,7 +167,7 @@ missing     /usr/bin/phosh-osk-stub.dpkg-dist
 |---|---|
 | **会话启动链** | `elden-session-user`（3704 B，greetd `initial_session`/`default_session` 双入口，`cat /etc/greetd/config.toml` 实证）、`elden-session-root`（552）、`start-desktop.sh`（5381）、`greetd-initial-session.sh`（3399）、`setup-session-greetd.sh`（2983） |
 | **电源/充电** | `charge-ctl.sh` `charge-icl-fix.sh` `charge-watch.sh` `fix-logind-poweroff.sh` `elden-backlight-floor.sh` `dpms-watch.sh` `sleep-bisect.sh` `sleep-cumulative.sh` `suspend-resource-sample.sh` `blankspy.sh` |
-| **网络/无线/蓝牙** | `net-up.sh` `net-up-nm.sh` `net-up-manual.sh` `net-selfheal.sh` `ath12k-load.sh` `ath12k-retry.sh` `bt-up.sh` `99-unmanaged.conf`（NetworkManager keyfile，usb0/lo unmanaged） `patch-init-{ath12k,bt,dbus,net,time}.sh` `usb0-host-route.sh` `usb-gadget` `time-sync.sh` |
+| **网络/无线/蓝牙** | `net-up.sh` `net-up-nm.sh` `net-up-manual.sh` `net-selfheal.sh` `ath12k-load.sh` `ath12k-retry.sh` `bt-up.sh` `99-unmanaged.conf`（NetworkManager keyfile，usb0/lo unmanaged） `patch-init-ath12k.sh` `patch-init-bt.sh` `patch-init-charge.sh` `patch-init-dbus.sh` `patch-init-net.sh` `patch-init-time.sh` `usb0-host-route.sh` `usb-gadget` `time-sync.sh` |
 | **相机/传感器** | `cam-mode.sh` `camera-modules-load.sh` `elden-sensorproxy-sync.sh` `elden-sensorspd-start` `payload-modules-load.sh` |
 | **启动/崩溃取证** | `elden-bootlog.sh` `elden-powerlog-mark.sh` `elden-powerlog.initd` `pstore-catch.sh` `q28-boot-watchdog.sh` `q28-watchdog.sh` `qbootctl-mark.sh` `ab-mark-successful` `kmsgspy.sh` `elden-to-bootloader` `reboot2`（810，现行）+ `reboot2.retired-20261127`（709,368，旧 ELF 备份） |
 | **GPU/Waydroid** | `gpu-devfreq-tune.sh` `waydroid-session.sh` `waydroid-ui.sh` `wd-ctl.sh` `wd-restart.sh` `openrc-enable.sh` |
@@ -350,8 +351,8 @@ drwxr-xr-x 2 root root 4096 11月29日 15:33 gnome-session@phosh.target.d
 | **OSK（stevia 0.59 → phosh-osk-stub 0.46）** | ① terminal 方向键布局；② keypad 菜单返回；③ keypad 菜单键（`btn_layout_menu` / `layout-menu-requested`）；④ 退格走 IM（`POS_BACKSPACE_VIA_IM`）；⑤ 退格走真按键（部分回退 ④）；⑥ completer 常驻；⑦ pipe 后端识别 `pipe`；⑧ pipe 空输出越界修复；⑨ zh_CN 翻译；⑩ elden 震动（0.46 件里的 `ELDEN_OSK_HAPTIC`） | `patches-userland/stevia-059-20261129/`（layout/rime/po 9 件 + 0000 编环境）、`/usr/local/bin/phosh-osk-stevia` + `/usr/local/share/phosh-osk-stevia/` + `/usr/local/share/glib-2.0/schemas/mobi.phosh.osk.*` + `/usr/local/share/locale/*/phosh-osk-stevia.mo` | trixie **只有 `phosh-osk-stub 0.46.0-1`**（`phosh-osk-stevia` 无包）；`squeekboard 1.43.1-1` 是另一个 OSK 实现（不同的 completer/布局模型）。在跑的中文输入链 = `mobi.phosh.osk.Completers default='pipe'` + `Pipe command='/usr/local/bin/elden-pinyin-completer'`，**依赖 stevia 0.59 的 `pipe` completer 与 `completer-composes-by-itself` 名字表**（`pipe` 只在 0.59 树被我方补丁认） |
 | **libgmobile（0.7.5 → 0.3.1）** | elden 显示面板条目 `lenovo,elden.json`（`Lenovo Legion Y700 Gen4` / radius 80 / 1904×3040 / cutouts 0） | `patches-userland/gmobile-elden-20261128/`、`/usr/lib/aarch64-linux-gnu/libgmobile.so.0` | trixie `libgmobile0 0.3.1-1` 无 elden 面板 ⇒ 圆角/切角几何回落默认；且 phosh 0.59 按 0.7.5 编译（`libgmobile.so.0` 同 soname，符号 29→33） |
 | **phosh-mobile-settings（0.55.0-elden1 → 0.46.0-1）** | ① Apps panel（逐应用子页）；② phosh 0.59 schema id 改名适配（`mobi.phosh.*`）；③ 震动强度 UI（`max-haptic-strength`） | `patches-userland/pms-apps-panel-20261201/`、`out/pms-0.55.0-elden1/` | trixie `phosh-mobile-settings 0.46.0-1` **不含**上述三项；0.46 版按 `sm.puri.*` schema 读，与在跑 phosh 0.59 的 `mobi.phosh.*` 不匹配 |
-| **桌面栈周边（纯发行版会一并失去）** | ① `mobi.phosh.phoc` gschema（phoc 0.59 起动硬依赖，缺则 greetd 下秒退）；② `/usr/local/share/applications/sm.puri.OSK0.desktop` 覆盖（含 `X-GNOME-HiddenUnderSystemd`）；③ `/usr/lib/systemd/user/mobi.phosh.OSK.service`（非 dpkg，systemd 路径用 stevia ExecStart）；④ `/etc/systemd/user/mobi.phosh.OSK.service.d/10-a11y.conf`；⑤ `gsd 49.1-0elden1` + `gsettings-desktop-schemas 51.0-2` + `gnome-shell-common 51.0-4`（0.59 deb 的 Depends 面）；⑥ `xdg-desktop-portal-phosh 0.59.0-0elden1` | `out/phosh059-stage/`、`packaging/elden-userland/files/etc/…` | trixie 对应版本为 `gsd 48/49?`、`schemas 48.0-1`、`xdp-phosh 0.46`；0.59 件要求 schemas ≥51（`reports/phosh059-deps-completion-20261129.md`） |
-| **非桌面栈但同属「自编 overlay」面** | elden 用户态工具 28 件 + 运维脚本 65 件 + `libasan.so.8` + `ffrumble`/`uinput-*`/`hexagonrpcd-*` | `packaging/elden-userland/{files,extra}/`、`tools/` | 无对应 Debian 包（设备专用） |
+| **桌面栈周边（纯发行版会一并失去）** | ① `mobi.phosh.phoc` gschema（phoc 0.59 起动硬依赖，缺则 greetd 下秒退）；② `/usr/local/share/applications/sm.puri.OSK0.desktop` 覆盖（含 `X-GNOME-HiddenUnderSystemd`）；③ `/usr/lib/systemd/user/mobi.phosh.OSK.service`（非 dpkg，systemd 路径用 stevia ExecStart）；④ `/etc/systemd/user/mobi.phosh.OSK.service.d/10-a11y.conf`；⑤ `gsd 49.1-0elden1` + `gsettings-desktop-schemas 51.0-2` + `gnome-shell-common 51.0-4`（0.59 deb 的 Depends 面）；⑥ `xdg-desktop-portal-phosh 0.59.0-0elden1` | `out/phosh059-stage/`、`packaging/elden-userland/files/etc/…` | trixie 一手为 `gnome-settings-daemon 48.1-1`、`gsettings-desktop-schemas 48.0-1`、`gnome-shell-common 48.7-0+deb13u2`（`apt-cache policy` 实测）、`xdg-desktop-portal-phosh 0.46.x`；在跑 = `gsd 49.1-0elden1` / `schemas 51.0-2` / `shell-common 51.0-4` / `xdp-phosh 0.59.0-0elden1`（0.59 件的 Depends 面见 `reports/phosh059-deps-completion-20261129.md`） |
+| **非桌面栈但同属「自编 overlay」面** | `/usr/local/bin` 33 项（含 `.bak-*` 与 `__pycache__`，真工具 24 件）+ `/usr/local/sbin` 65 件 + `/usr/local/libexec/elden` 6 件 + `libasan.so.8` + `ffrumble`/`uinput-*`/`hexagonrpcd-*` | `packaging/elden-userland/{files,extra}/`、`tools/`、`scripts/` | 无对应 Debian 包（设备专用） |
 
 ---
 

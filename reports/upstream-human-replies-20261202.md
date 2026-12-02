@@ -235,4 +235,133 @@ patches/upstream/m8-mdss-v6-20261202/0001-*.patch` → 只有 `17:Signed-off-by:
    需另跑一次 API 查询，本轮没做。
 4. **证据耐久性**：线程原文已落 `reports/artifacts/upstream-human-replies-20261202/mail.json.gz`
    （含每封前 8 KB 正文）+ `threads.tsv`；抓取脚本同目录，可原地复跑（lore 会重取，不吃缓存）。
+   但 `reports/artifacts/**` 被 `.gitignore:184` 忽略 ⇒ `mail.json.gz` 与脚本**不入库**，
+   只有 `threads.tsv` 进了 commit `0a078c29c`；脚本全文已内联在附录 A，父代理若要入库需 `git add -f`。
 5. 本报告未改 `TASKS/`、`INDEX.md`、`scripts/`、`patches/` 内补丁，未 `git commit`、未 stage、未碰设备。
+
+## 附录 A：抓取脚本全文（内联一份，防目录被忽略）
+
+`reports/artifacts/**` 命中 `.gitignore:184`，所以
+`reports/artifacts/upstream-human-replies-20261202/{fetch-lore-threads.py,mail.json.gz}` **未入库**
+（`threads.tsv` 已入库）。为让方法可复现，脚本内联如下（存成任意 `.py` 即可跑，只依赖 python3 + curl）：
+
+```python
+#!/usr/bin/env python3
+"""Fetch lore t.mbox.gz for every MID of the in-flight series and flatten all messages."""
+import gzip
+import json
+import mailbox
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from email.header import decode_header, make_header
+
+LORE = "https://lore.kernel.org/all/%s/t.mbox.gz"
+DOM = "xiaqinghuan@mail.ustc.edu.cn"
+
+SERIES = {
+    "nt36536-ts-v5": [f"20261202091015.4003538-{n}-{DOM}" for n in range(1, 8)],
+    "m8-mdss-v6": [f"20261202090933.3989092-{n}-{DOM}" for n in range(1, 5)],
+    "novatek-nt36536-panel-v3": [f"20261202090911.3987891-{n}-{DOM}" for n in range(1, 6)],
+    "nt36536-ts-v4": [f"20261202061414.548247-{n}-{DOM}" for n in range(1, 8)],
+    "aw88461-v3": [f"20261201060310.2982169-{n}-{DOM}" for n in range(1, 4)],
+    "sm8250-widgets": [f"20261202003154.1321334-1-{DOM}"],
+}
+
+# 原始 mbox 落缓存目录（避免把 ~1 MB 的原始件塞进仓）；两个派生件落脚本旁。
+CACHE = os.environ.get("OUT") or os.path.join(tempfile.gettempdir(), "lore-threads-cache")
+HERE = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(CACHE, exist_ok=True)
+
+BOT_RE = re.compile(r"(-bot@|sashiko|syzbot|lkp@|ci@|marge-bot)", re.I)
+OURS = "xiaqinghuan@mail.ustc.edu.cn"
+
+
+def fetch(mid):
+    safe = mid.replace("/", "_")
+    p = os.path.join(CACHE, safe + ".mbox.gz")
+    if os.path.exists(p) and os.path.getsize(p) > 0:
+        return p
+    r = subprocess.run(["timeout", "-k", "5", "90", "curl", "-sS", "-A", "pi/1",
+                        "--max-time", "60", "-o", p, "-w", "%{http_code}", LORE % mid],
+                       capture_output=True, text=True)
+    code = (r.stdout or "").strip()
+    if code != "200":
+        sys.stderr.write(f"FETCH FAIL {mid} http={code} {r.stderr.strip()[:200]}\n")
+        return None
+    return p
+
+
+def hdr(raw):
+    return str(make_header(decode_header(raw or "")))
+
+
+def body_of(msg):
+    part = msg.get_payload(decode=True) or b""
+    cs = msg.get_content_charset() or "utf-8"
+    try:
+        return part.decode(cs, "replace")
+    except LookupError:
+        return part.decode("utf-8", "replace")
+
+
+def main():
+    seen, log = {}, []
+    for series, mids in SERIES.items():
+        for mid in mids:
+            p = fetch(mid)
+            if not p:
+                log.append({"series": series, "mid": mid, "fetch": "FAIL"})
+                continue
+            safe = mid.replace("/", "_")
+            with gzip.open(p, "rb") as f:
+                data = f.read()
+            flat = os.path.join(CACHE, safe + ".mbox")
+            open(flat, "wb").write(data)
+            box = mailbox.mbox(flat, create=False)
+            n = 0
+            for msg in box:
+                n += 1
+                m = (msg.get("Message-ID") or "").strip().strip("<>")
+                if not m or m in seen:
+                    continue
+                seen[m] = {
+                    "series": series,
+                    "msgid": m,
+                    "in_reply_to": (msg.get("In-Reply-To") or "").strip().strip("<>"),
+                    "references": [x.strip("<>") for x in (msg.get("References") or "").split()],
+                    "from": hdr(msg.get("From")),
+                    "date": msg.get("Date"),
+                    "subject": hdr(msg.get("Subject")),
+                    "body": body_of(msg)[:8000],
+                }
+            log.append({"series": series, "mid": mid, "fetch": "200", "msgs_in_thread": n})
+    json.dump({"series": SERIES, "fetch_log": log, "messages": list(seen.values())},
+              open(os.path.join(HERE, "mail.json"), "w"), indent=1)
+
+    def kind(m):
+        if OURS in m["from"]:
+            return "ours"
+        return "bot" if BOT_RE.search(m["from"]) else "HUMAN"
+
+    def clean(x):
+        return " ".join(x.split())
+
+    rows = ["series\tdate\tkind\tfrom\tmsgid\tin_reply_to\tsubject"]
+    for series in SERIES:
+        for m in sorted([x for x in seen.values() if x["series"] == series],
+                        key=lambda x: clean(x["date"])):
+            rows.append("\t".join([series, clean(m["date"]), kind(m), clean(m["from"]),
+                                   m["msgid"], m["in_reply_to"], clean(m["subject"])]))
+    open(os.path.join(HERE, "threads.tsv"), "w").write("\n".join(rows) + "\n")
+    humans = sum(1 for m in seen.values() if kind(m) == "HUMAN")
+    print(f"fetched unique msgs={len(seen)} human={humans}")
+    for e in log:
+        print(e)
+
+
+main()
+```
+

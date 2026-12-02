@@ -144,3 +144,6 @@
 ② 换 Android 版本（若触发）→ 对新分支重编一次；③ 想把 bind-mount 改成持久 `vendor.img` → `make vendorimage`（1–3h，一次）。
 **结论：宿主用户态 GPU 编译量 = 0；Android 用户态 GPU = 1 组 11 库（已完）；剩下只有偶发 mesa 重编与可选 vendorimage。**
 
+
+## 指针（2026-12-02）
+- 不依赖 AOSP 的兼容层调研：`reports/android-compat-no-aosp-research-20261202.md`；Limbus 的 app-sealing/root 绕过取证：`reports/limbus-appsealing-root-bypass-20261202.md`。
