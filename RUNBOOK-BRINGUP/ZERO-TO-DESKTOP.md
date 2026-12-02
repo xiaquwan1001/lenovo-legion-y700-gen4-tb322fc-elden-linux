@@ -242,6 +242,21 @@ rm -f /etc/elden-soft-render && systemctl restart greetd
 - 出分（本次，GPU 路径）：`glmark2-es2-wayland -b :duration=4 build` → **Score 2594**，分项 FPS 1453–2967（窗口档）。
   对照：pixman 软合成（上一档）同机明显掉帧，用户目视即「帧率很低」。
 
+### S13 桌面栈基线（2026-12-02 起 = Debian forky 官方包；这步是判据，不是安装）
+
+```sh
+bash scripts/doctor/43-desktop-baseline.py   # 只读；设备面一次 ssh，离线诚实 SKIP
+scripts/check-doctor.sh --only 43            # doctor 里跑同一份判据
+```
+- 基线 = Debian **testing/forky** 整包 0.59：`phosh 0.59.0-1+b1` / `phoc 0.59.0-1` /
+  `phosh-osk-stevia 0.59.0-1` / `phosh-mobile-settings 0.59.0-1` / `phosh-tour 0.59.0-1`。
+  三个执行体必须被 `dpkg -S` 解释，`Phosh-OSK` alternatives 的 `Value` 必须是
+  `/usr/share/phosh-osk-stevia/mobi.phosh.Stevia.desktop`（PITFALLS #818 的单启动者形态）。
+- 唯一允许的自编件 = T89 的两件 mesa（本地 divert + `apt-mark hold`，sha256 钉在门里）；
+  其余 phoc 私有 bundle / `/usr/local` 覆盖件 / 手写 OSK unit 若回来，判红。
+- 判据：`scripts/doctor/43-desktop-baseline.py` 输出 FAIL=0（`/usr/local` 白名单遗留件按 WARN 记账，
+  到期日之后自动升级为 FAIL）；设计与「判不了什么」见 `reports/desktop-baseline-gate-20261202.md`。
+
 ---
 
 ## 3. 一页速查（从 fastboot 到桌面）

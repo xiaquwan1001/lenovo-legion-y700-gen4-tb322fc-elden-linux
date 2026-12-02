@@ -40,3 +40,5 @@
 | **T85** | 🟡 RFC 草案已出（wayland-scanner 三连绿）+ 7 组查重；余 = 等 ack / 客户端原型 | `TASKS/next/T85.md` |
 | **T88** | 🟡 桌面栈已切 Debian forky 并上机（V1–V5 绿）；余 = GPU（T89）/ P4 / P5 | `TASKS/next/T88.md` |
 | **T89** | ✅ GPU 已恢复（自编 mesa 26.2.7 加 1 行 device id）；余上游化 | `TASKS/next/T89.md` |
+| **T90** | 🟡 电源键不亮根因已闭合（phosh 无 shell 侧 unblank + 补偿件一次性）；修件已入仓，待设备窗 + 用户按键验收 | `TASKS/next/T90.md` |
+| **T91** | ⬜ T88 P3 未收尾：`/usr/local` 残留 4 类 stevia 数据件（27 路径，遮蔽包内件）；门内白名单到期 2026-12-16 | `TASKS/next/T91.md` |

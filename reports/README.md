@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1059
+- 报告总数：1063
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -80,6 +80,7 @@
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
 | `c3` | 3 | `c3-spic-verdict-20261115.md` |
 | `cc` | 3 | `cc-page-switch-visual-20261201.md` |
+| `desktop` | 3 | `desktop-baseline-gate-20261202.md` |
 | `external` | 3 | `external-scan-20261112.md` |
 | `firmware` | 3 | `firmware-blob-reimplementation-feasibility-20261201.md` |
 | `g3` | 3 | `g3-claim-audit-20261129.md` |
@@ -94,6 +95,7 @@
 | `m2` | 3 | `m2-a2-vendor-qbg-20261028.md` |
 | `m8ab` | 3 | `m8ab-readback-bootb-20261031.md` |
 | `pitfalls` | 3 | `pitfalls-condense-20261122.md` |
+| `power` | 3 | `power-key-wake-triage-20261202.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
 | `send` | 3 | `send-prep-three-series-20261202.md` |
 | `sensor` | 3 | `sensor-claim-verify-20261126.md` |
@@ -117,12 +119,12 @@
 | `d23` | 2 | `d23-kdump-20261201.md` |
 | `d3` | 2 | `d3-ime-userdir-fallback-20261124.md` |
 | `debian` | 2 | `debian-root-accounts-sensors-20261026.md` |
-| `desktop` | 2 | `desktop-stack-baseline-migration-20261202.md` |
 | `docs` | 2 | `docs-slim-20261114.md` |
 | `dts` | 2 | `dts-v10-sashiko-20261126.md` |
 | `elden` | 2 | `elden-dts-v12-prep-20261201.md` |
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
+| `forky` | 2 | `forky-baseline-claim-audit-20261202.md` |
 | `gate` | 2 | `gate-matrix-refresh-20261202.md` |
 | `gtk4` | 2 | `gtk4-row-activation-automation-20261130.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
@@ -131,7 +133,6 @@
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
-| `power` | 2 | `power-thermal-audit-20261202.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
@@ -1259,6 +1260,12 @@
 - `cc-panel-open-time-20261201.md` — T76② 「点条目切页有延迟」：把 cc 的面板重建耗时变成机器判据（2026-12-01）
 - `cc-interaction-deep-20261130.md` — cc-interaction-deep — gnome-control-center 48.4 侧栏三现象硬证据补齐（2026-11-30）
 
+## `desktop`（3）
+
+- `desktop-baseline-gate-20261202.md` — forky 桌面栈基线不变量门（check-doctor §43）— 2026-12-02
+- `desktop-stack-baseline-migration-20261202.md` — 桌面栈基线对齐：分阶段迁移方案（2026-12-02，未动设备）
+- `desktop-chain-gate-20261119.md` — 零到桌面链路静态门（check-doctor §22）— 2026-11-19
+
 ## `external`（3）
 
 - `external-scan-20261112.md` — 外部动向扫描 2026-11-12（窗口：2026-11-09 → 2026-11-12 16:35 CST）
@@ -1342,6 +1349,12 @@
 - `pitfalls-condense-20261122.md` — PITFALLS 踩坑库精简（降噪，不删知识）— 2026-11-22
 - `pitfalls-body-backfill-20261120.md` — PITFALLS 无正文条目补齐（2026-11-20）
 - `pitfalls-dedup-audit-20261112.md` — PITFALLS 去重审计（2026-11-12）
+
+## `power`（3）
+
+- `power-key-wake-triage-20261202.md` — 「按电源键无法唤醒/点亮屏幕」分层否证报告（2026-12-02）
+- `power-thermal-audit-20261202.md` — 电源管理 / SoC 功耗 / 温控 体检（2026-12-02，只读）
+- `power-on-demand-20261125.md` — 按需使用节点 + 休眠：在既有 PM 方案之上的增量深化（TB322FC · 主线 7.3.1 · vk189）
 
 ## `rayburst`（3）
 
@@ -1467,11 +1480,6 @@
 - `debian-root-accounts-sensors-20261026.md` — Debian 根 ①：accounts-daemon 竞态 + ADSP fastrpc 非安全域（`/dev/fastrpc-adsp`）
 - `debian-waydroid-20261026.md` — Debian 根 ②：Waydroid 容器/会话已起，Android 卡在 sensors HAL
 
-## `desktop`（2）
-
-- `desktop-stack-baseline-migration-20261202.md` — 桌面栈基线对齐：分阶段迁移方案（2026-12-02，未动设备）
-- `desktop-chain-gate-20261119.md` — 零到桌面链路静态门（check-doctor §22）— 2026-11-19
-
 ## `docs`（2）
 
 - `docs-slim-20261114.md` — 文档入口收敛（第二轮：减少入口 / 去重 / 时间序权重）— 2026-11-14
@@ -1496,6 +1504,11 @@
 
 - `fastrpc-nonsecure-evidence-20261113.md` — fastrpc「为什么不能只写 non-secure 一行」证据包（B7）
 - `fastrpc-flood-rootcause-20261022.md` — fastrpc `-22` 刷屏根因：模块树 ABI 与内核不匹配（2026-10-22）
+
+## `forky`（2）
+
+- `forky-baseline-claim-audit-20261202.md` — T88 / T89 结项声明的独立复核审计（2026-12-02 21:3x CST，设备只读）
+- `forky-vs-minimal-install-diff-20261202.md` — 「Debian forky 现态」vs「自建最小化逐步安装的系统」— 差异账（2026-12-02，全程只读）
 
 ## `gate`（2）
 
@@ -1536,11 +1549,6 @@
 
 - `modular-driver-audit-20261026.md` — modular-driver-audit — 7.3 日常线（build/vk151）驱动模块化第二层审计
 - `modular-mobian-transition-20261026.md` — 驱动模块化 × Alpine→Mobian 迁移：交界面核对与落点改判（2026-10-26 续）
-
-## `power`（2）
-
-- `power-thermal-audit-20261202.md` — 电源管理 / SoC 功耗 / 温控 体检（2026-12-02，只读）
-- `power-on-demand-20261125.md` — 按需使用节点 + 休眠：在既有 PM 方案之上的增量深化（TB322FC · 主线 7.3.1 · vk189）
 
 ## `pstore`（2）
 
