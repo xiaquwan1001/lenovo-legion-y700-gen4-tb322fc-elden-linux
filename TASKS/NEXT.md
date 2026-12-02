@@ -120,6 +120,11 @@
 | **T89** | **GPU（Adreno 830）主线 Mesa 不认 chip id `0x44050001`**：forky `mesa 26.2.7` 打 1 行 device-table 补丁后本机重编并替换 2 个文件 | ✅ 2026-12-02 21:00 收口：`GL renderer: Adreno (TM) 830v1`、`unsupported GPU id` 计数 0、`systemctl --failed` 空；关键坑（soname 必须 `26.2.7-1`）= `PITFALLS #820`；余 = 上游化（受「暂不发信」限制） | `TASKS/next/T89.md` |
 | **T90** | **电源键无法点亮屏幕**（phosh 0.59 无 shell 侧 unblank：`on_power_button_pressed()` 按下分支空转、全树无 `AddUserActiveWatch` 消费端；点亮只靠外部 `SetActive(false)`，本机补偿件 `elden-unblank` 订阅的 watch **一次性** ⇒ 第一次能亮、之后不亮） | 🟡→✅ **已上机（2026-12-02 22:0x）**：修件（每次 fire 重新武装）部署 + 服务重启；实机注入 `KEY_POWER` 三连过（`fires` 1→5、`dpms` 随按键正确翻转、每次重新武装新 id）；顺带 `mem_sleep` 钉死 s2idle（`/etc/tmpfiles.d/elden-mem-sleep.conf`）；**触摸：定因后按用户裁定不做规避** —— phoc 0.59 熄屏时 `handle_touch_down()` 先 `return` 再 `notify_activity` ⇒ 触摸被整条丢弃（`PITFALLS #822`）；加 evdev 源实测真机 `event4` 熄屏期 0 事件（空转）⇒ 已撤，补偿件回 D-Bus 单源；正解 = 上游换两行顺序（发信暂停期不投）；风险 R1（启用 droidloom 时旧 `zwlr_output_power_v1` 死 proxy 回流） | `TASKS/next/T90.md`、`reports/power-key-wake-triage-20261202.md` |
 | **T91** | **T88 P3 未收尾**：`/usr/local` 残留 4 类自编 stevia **数据件**（布局/completer/23 个 .mo/metainfo = 27 路径），在 `XDG_DATA_DIRS` 上**遮蔽包内件**（`/usr/local/share` 先于 `/usr/share`） | ✅ **已清理（2026-12-02 22:0x）**：27 路径 → 1 条（只留包内没有的 `zh_CN` `.mo`，白名单到期改 **2027-03-31**）；备份 `/root/pre-forky/t91-20261202-220223/`；OSK 重启用包内 `layouts.json` 正常；门禁 `FAIL=0 WARN=1` | `TASKS/next/T91.md`、`scripts/doctor/43-desktop-baseline.py`、`reports/desktop-baseline-gate-20261202.md` |
+| **T92** | phoc 0.59-rebase 件上机验收 + §43 门 B6 的 divert 登记口径 | ⬜ 件已编（`80ae101c…`）、安装草案已写；**未上机**（装前先改门 + 建 `versions/local-bins.tsv`） | `TASKS/next/T92.md` |
+| **T93** | stevia 0.59 rebase 件编译与上机 | ⬜ 补丁集已 rebase（10/10，`489e990b`）、sid sysroot 已备；**未编译** | `TASKS/next/T93.md` |
+| **T94** | droidloom 54→55 上机 | ⬜ 脚本 + 物料全备（`/tmp/droidloom-55/`）；**未上机**（上游 55 helper 仍无 004） | `TASKS/next/T94.md` |
+| **T95** | GitLab 三条回复现状核对与投递 | 🟡 草稿已出但**现状变了**：#1329 我方已回（草稿作废）、#1165 待回、stevia#127 可回但需查重硬门 | `TASKS/next/T95.md` |
+| **T96** | `m8-mdss-v6` 两条 sashiko 处置 + 批量机检吞条目 | 🟡 单系列跑 rc=3 已复现 2 条（Medium+Low）；v7 不发；批量扫描漏报待定因 | `TASKS/next/T96.md` |
 
 > **路由（2026-11-29 拆分）**：开放项正文（原行逐字）= `TASKS/next/T##.md`（索引 `TASKS/next/README.md`）；已收口行（本轮 19 行 + 前批 29 行）= `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` / `2026-11-29-§4.0a收口项下沉.md`。历史引用 `TASKS/NEXT.md T##` / §4.0a 由此跳转。
 
@@ -146,3 +151,9 @@
 > 本节原文逐字下沉 → `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` §D（2026-11-29 拆分，零改写）。
 
 
+
+### 4.10 本轮报告指针（2026-12-02 夜间轮，一行一份、附用途）
+
+- D10 d 轮巡检读数（13.2 h 窗口、人类 10 条、需动作 7 条）：`reports/d10-monitor-20261202-d.md`
+- GitLab 三条回复草稿与现状核对：`reports/gitlab-d-round-replies-20261202.md`
+- 四封 Linux 上游回信草案与发/不发建议（3 封已实发，Mark Brown 并入首封）：`reports/d-round-reply-drafts-20261202.md`

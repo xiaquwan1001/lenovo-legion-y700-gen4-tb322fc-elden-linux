@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1070
+- 报告总数：1073
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -47,11 +47,11 @@
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
 | `t83` | 7 | `t83-a-class-firmware-swap-20261201.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
+| `d10` | 6 | `d10-monitor-20261202-b.md` |
 | `disk` | 6 | `disk-audit-20261126.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
 | `stevia` | 6 | `stevia-059-rebase-prep-20261202.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
-| `d10` | 5 | `d10-monitor-20261202-b.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
@@ -126,6 +126,7 @@
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
 | `forky` | 2 | `forky-baseline-claim-audit-20261202.md` |
 | `gate` | 2 | `gate-matrix-refresh-20261202.md` |
+| `gitlab` | 2 | `gitlab-d-round-replies-20261202.md` |
 | `gtk4` | 2 | `gtk4-row-activation-automation-20261130.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
@@ -178,6 +179,7 @@
 | `consolidation` | 1 | `consolidation-20261014.md` |
 | `container` | 1 | `container-audio-20261011.md` |
 | `counts` | 1 | `counts-gate-20261107.md` |
+| `d` | 1 | `d-round-reply-drafts-20261202.md` |
 | `d1` | 1 | `d1-host-side-20261123.md` |
 | `d13` | 1 | `d13-gesture-leniency-20261128.md` |
 | `d14` | 1 | `d14-reverse-wiring-20261128.md` |
@@ -202,7 +204,6 @@
 | `fs` | 1 | `fs-dedup-20261127.md` |
 | `g0` | 1 | `g0-fstype-zero-write-20261025.md` |
 | `g1` | 1 | `g1-23-windows-20261026.md` |
-| `gitlab` | 1 | `gitlab-guidog-replies-20261202.md` |
 | `greetd` | 1 | `greetd-stop-verify-20261031.md` |
 | `haptic` | 1 | `haptic-sound-fix-20261130.md` |
 | `hexagonrpc` | 1 | `hexagonrpc-upstream-registry-write-20261127.md` |
@@ -1027,6 +1028,15 @@
 - `waydroid-haptics-20261013.md` — Waydroid 马达透传（vibrator HAL → aw86927 FF）— 2026-10-13 实测
 - `waydroid-sensors-next-20261011.md` — 调查：Waydroid 传感器『下一步到底做什么』（2026-10-11，只读）
 
+## `d10`（6）
+
+- `d10-monitor-20261202-b.md` — D10 通信只读巡检 · 2026-12-02（b 轮）—— IMAP 面闭环
+- `d10-monitor-20261202-c.md` — D10 通信只读巡检 · 2026-12-02（c 轮，第三窗口）
+- `d10-monitor-20261202-d.md` — D10 通信只读巡检 · 2026-12-02（d 轮）
+- `d10-monitor-20261202.md` — D10 通信只读巡检 · 2026-12-02（a 轮）
+- `d10-monitor-20261201-b.md` — D10 通信只读巡检 b 轮 · 2026-12-01（读数窗口 `2026-12-01T00:2xZ → 00:55Z`，即上轮增量表之后）
+- `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
+
 ## `disk`（6）
 
 - `disk-audit-20261126.md` — 磁盘空间审计（2026-11-26）—— 剩余 43 G 在哪里、要不要动
@@ -1061,14 +1071,6 @@
 - `build-residue-verify-20261125.md` — `build/` 对象残渣可重建性 —— 只读复核（2026-11-25）
 - `build-kernel-dsi-guard-20261124.md` — D5⑤：build-kernel.sh DSI 守卫 pristine 上游树假阳性 — 修复回执（2026-11-24）
 - `build-stage-no-danger-units-20261120.md` — lane C：构建器 stage 不装危险件（P0-2，2026-11-20）
-
-## `d10`（5）
-
-- `d10-monitor-20261202-b.md` — D10 通信只读巡检 · 2026-12-02（b 轮）—— IMAP 面闭环
-- `d10-monitor-20261202-c.md` — D10 通信只读巡检 · 2026-12-02（c 轮，第三窗口）
-- `d10-monitor-20261202.md` — D10 通信只读巡检 · 2026-12-02（a 轮）
-- `d10-monitor-20261201-b.md` — D10 通信只读巡检 b 轮 · 2026-12-01（读数窗口 `2026-12-01T00:2xZ → 00:55Z`，即上轮增量表之后）
-- `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
 
 ## `driver`（5）
 
@@ -1522,6 +1524,11 @@
 - `gate-matrix-refresh-20261202.md` — 报告：门禁分级固化（2026-12-02 lane A）
 - `gate-acceptance-matrix-20261201.md` — 门禁分级验收矩阵 + 待办台账漂移复验（2026-12-01）
 
+## `gitlab`（2）
+
+- `gitlab-d-round-replies-20261202.md` — GitLab d 轮三条回复起草（不发）· 2026-12-02
+- `gitlab-guidog-replies-20261202.md` — GitLab 侧 guidog 持续回复：扫描 + 处置 + 三项裁决（扫描时刻 2026-12-02T11:10Z）
+
 ## `gtk4`（2）
 
 - `gtk4-row-activation-automation-20261130.md` — GTK4 列表行激活自动化：指针点击与键盘导航都能过，`uinput-touch` 与 `ydotool click` 不能
@@ -1753,6 +1760,10 @@
 
 - `counts-gate-20261107.md` — counts-gate-20261107 — 门禁新增「TASKS §0 手写数字 ↔ 计数脚本」子门（s16）
 
+## `d`（1）
+
+- `d-round-reply-drafts-20261202.md` — D 轮四封 Linux 上游回信起草（不发）· 2026-12-02
+
 ## `d1`（1）
 
 - `d1-host-side-20261123.md` — D1 主机侧：hexagonrpcd 不进构建器 + 时间基线自愈（2026-11-23）
@@ -1848,10 +1859,6 @@
 ## `g1`（1）
 
 - `g1-23-windows-20261026.md` — G1-23 残留复核：三个长时窗（2026-10-26，日常线 vk163）
-
-## `gitlab`（1）
-
-- `gitlab-guidog-replies-20261202.md` — GitLab 侧 guidog 持续回复：扫描 + 处置 + 三项裁决（扫描时刻 2026-12-02T11:10Z）
 
 ## `greetd`（1）
 

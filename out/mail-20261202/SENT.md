@@ -180,3 +180,19 @@ diff = 每枚仅一处：tearline 后新增 7 行（`---` + 披露 5 行 + 空�
 门禁：三系列 `PREFLIGHT_OK`（`T090214Z` / `T090521Z` / `T090525Z`）；父代理独立复跑 panel v3 `git am` 4/4、mdss v6 `git am` 3/3、ts v5 `git am` 7/7；checkpatch 0 ERROR；msg-style GREEN（mdss 3/3 为豁免项）。
 
 patchwork 摄取：三系列发送后未复核（入库常态滞后数分钟到数小时），下一轮补登。
+
+## 12. D 轮三封回信（2026-12-02T15:18Z，用户「可以发」后实发，3/3 `Result: 250`）
+
+> 授权：用户 2026-12-02 23:1x「可以发，可以撤回」（破例：Linux 上游暂停发信政策下的**纯认收类**回信）。
+> 通道 = `git send-email` + USTC smtp；keyring 可取；RCPT 预检 = OK 2 / UNKNOWN 6 / REJECTED 0（UNKNOWN 全是探测源被 spamhaus 挡，不是地址死活）。
+
+| # | 对象 | Subject | Message-ID | RCPT | Result |
+|---|---|---|---|---|---|
+| 1 | Srinivas Kandagatla（Cc Mark Brown 等） | `Re: [PATCH] dt-bindings: sound: qcom,sm8250: document widgets` | `<20261202151839.699832-1-…>` | 1 | 250 |
+| 2 | Krzysztof Kozlowski（nt36536 v5 线程） | `Re: [PATCH v5 1/7] Input: novatek-nvt-ts - add transport ops abstraction` | `<20261202151841.700519-1-…>` | 1 | 250 |
+| 3 | Mathieu Poirier（coresight hold） | `Re: Pending subscription request + 6 held posts for xiaqinghuan@mail.ustc.edu.cn` | `<20261202151843.702142-1-…>` | 1 | 250 |
+
+- 原文 = `out/mail-20261202/d-round/{1,3,4}-*.txt`；原始日志 = `out/mail-20261202/logs/sent-*.txt`（dry-run 同名 `dry-run-*.txt`）。
+- **发前改掉一处会变成假陈述的句子**：草案原写「patchwork dt 侧 series 1229165 已 handled-elsewhere/superseded、无 new」——
+  实测 `patches/15045554`、`15045556` 仍是 `state=new`（API 逐件查）⇒ 改为「仍为 new；若要显式状态标记请告知做法，我们照做」，并声明撤回不重投。
+- 「撤回」的执行面受客观限制：patchwork 无提交方状态变更 API，4/7、6/7 的 state 只能由 DT 维护者改；我方动作 = 线程内声明撤回 + 不重投 + 请问首选标记方式（已在信里写明）。
