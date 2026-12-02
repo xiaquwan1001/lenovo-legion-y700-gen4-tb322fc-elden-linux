@@ -1,0 +1,45 @@
+# send-preflight receipt
+series: sm8750-battmgr-silent-success-20261202-v736probe
+date_utc: 20261202T040623Z
+baseline_tag: v7.3.6
+tree: /tmp/send-preflight-apply-v7.3.6
+patches: 1
+  0001-power-supply-qcom_battmgr-report-rejected-charge-con.patch
+
+--G1 mode: single
+===== 0001-power-supply-qcom_battmgr-report-rejected-charge-con.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/sm8750-battmgr-silent-success-20261202/0001-power-supply-qcom_battmgr-report-rejected-charge-con.patch
+[FAIL] G1 git apply --check
+error: 打补丁失败：drivers/power/supply/qcom_battmgr.c:1710
+error: drivers/power/supply/qcom_battmgr.c：补丁未应用
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/sm8750-battmgr-silent-success-20261202/0001-power-supply-qcom_battmgr-report-rejected-charge-con.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: 0001-power-supply-qcom_battmgr-report-rejected-charge-con.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/sm8750-battmgr-silent-success-20261202/0001-power-supply-qcom_battmgr-report-rejected-charge-con.patch
+total: 0 errors, 0 warnings, 0 checks, 37 lines checked
+
+"[PATCH] power: supply: qcom_battmgr: report rejected charge control" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/sm8750-battmgr-silent-success-20261202/0001-power-supply-qcom_battmgr-report-rejected-charge-con.patch
+== patches/upstream/sm8750-battmgr-silent-success-20261202/0001-power-supply-qcom_battmgr-report-rejected-charge-con.patch
+   subject: power: supply: qcom_battmgr: report rejected charge control
+   长度: 正文 10 行(不含 2 行 trailer) / 最长行 73 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/sm8750-battmgr-silent-success-20261202
+[ERR]  patches/upstream/sm8750-battmgr-silent-success-20261202 下没有 SEND.sh ⇒ 无法读收件人（先备 SEND.sh）
+[warn] G6 rc=2（无 SEND.sh/表缺失等，订阅状态未判定）——不计入 verdict，人工复核
+
+===== verdict =====
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+script_sha256: 0c31844bb45dccc5a04c30c838258751bfdfe4fece0d4eb31c1d200ea487e06d
+PREFLIGHT_FAIL sm8750-battmgr-silent-success-20261202-v736probe /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/sm8750-battmgr-silent-success-20261202-v736probe-20261202T040623Z.txt 20261202T040623Z 0c31844bb45dccc5a04c30c838258751bfdfe4fece0d4eb31c1d200ea487e06d

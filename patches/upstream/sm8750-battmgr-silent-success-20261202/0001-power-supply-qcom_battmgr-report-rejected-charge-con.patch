@@ -1,0 +1,74 @@
+From bc433dad8471946d9499b16f988b3b4b66de484d Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Wed, 2 Dec 2026 12:05:59 +0800
+Subject: [PATCH] power: supply: qcom_battmgr: report rejected charge control
+ requests
+
+qcom_battmgr_sc8280xp_callback() and qcom_battmgr_sm8350_callback()
+handle BATTMGR_CHG_CTRL_LIMIT_EN by completing the request with success
+and never look at the result code carried by the response.  A charge
+control request that the firmware rejects is therefore indistinguishable
+from an accepted one, and the cached thresholds are updated from a value
+the firmware did not take.
+
+Read the result code like the USB and wireless property responses do, so
+that a rejected request returns -EREMOTEIO.  Check the payload length
+before dereferencing the response, as the other handlers in this file do.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+
+ drivers/power/supply/qcom_battmgr.c | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index 0789303a5..924ecb412 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -1498,7 +1498,15 @@ static void qcom_battmgr_sc8280xp_callback(struct qcom_battmgr *battmgr,
+ 		battmgr->status.charge_time = le32_to_cpu(resp->time);
+ 		break;
+ 	case BATTMGR_CHG_CTRL_LIMIT_EN:
+-		battmgr->error = 0;
++		if (payload_len != sizeof(resp->intval)) {
++			dev_warn(battmgr->dev,
++				 "invalid payload length for charge control request: %zd\n",
++				 payload_len);
++			battmgr->error = -EPROTO;
++			break;
++		}
++
++		battmgr->error = le32_to_cpu(resp->intval.result) ? -EREMOTEIO : 0;
+ 		break;
+ 	default:
+ 		dev_warn(battmgr->dev, "unknown message %#x\n", opcode);
+@@ -1710,10 +1718,20 @@ static void qcom_battmgr_sm8350_callback(struct qcom_battmgr *battmgr,
+ 		}
+ 		break;
+ 	case BATTMGR_REQUEST_NOTIFICATION:
+-	case BATTMGR_CHG_CTRL_LIMIT_EN:
+ 	case BATTMGR_USB_PROPERTY_SET:
+ 		battmgr->error = 0;
+ 		break;
++	case BATTMGR_CHG_CTRL_LIMIT_EN:
++		if (payload_len != sizeof(resp->intval)) {
++			dev_warn(battmgr->dev,
++				 "invalid payload length for charge control request: %zd\n",
++				 payload_len);
++			battmgr->error = -EPROTO;
++			break;
++		}
++
++		battmgr->error = le32_to_cpu(resp->intval.result) ? -EREMOTEIO : 0;
++		break;
+ 	default:
+ 		dev_warn(battmgr->dev, "unknown message %#x\n", opcode);
+ 		break;
+-- 
+2.53.0
+
