@@ -26,3 +26,4 @@ boot-elden-vk190.img	2026-11-29	superseded-20261129-repo-slim	54e84588c8fa1db904
 boot-elden-vk194.img	2026-11-29	superseded-20261129-repo-slim	d7e239ef7c6333abb1f45ffabe5fce41745066d93ae382476c4d86b65010bd20	lane H	85815296	7.3.1-debug-vk189-suspend-g4da9a8b69fc8	45c68e6c0ff0
 boot-elden-vk195.img	2026-11-29	superseded-20261129-repo-slim	d702a93f211a61c305298a380ac6fc5edb2425906251cea97afa42196172aa92	lane H	85815296	7.3.1-debug-vk189-suspend-g4da9a8b69fc8-dirty	dfc2c31071d4
 boot-elden-vk196.img	2026-11-29	superseded-20261129-repo-slim	d702a93f211a61c305298a380ac6fc5edb2425906251cea97afa42196172aa92	lane H	85815296	7.3.1-debug-vk189-suspend-g4da9a8b69fc8-dirty	dfc2c31071d4
+boot-elden.img	2026-12-02	unversioned-byproduct-rebuilt-by-eas-ab	1604b219b22e
