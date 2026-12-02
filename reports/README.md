@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1044
+- 报告总数：1052
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -20,21 +20,21 @@
 | `doc` | 21 | `doc-health-list-20261130.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `phosh` | 18 | `phosh-gesture-bar-issue-20261202.md` |
-| `android` | 16 | `android-compat-route-decision-20261128.md` |
+| `android` | 17 | `android-compat-no-aosp-research-20261202.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
+| `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `mobian` | 14 | `mobian-fork-ci-diagnosis-20261130.md` |
 | `device` | 12 | `device-thermal-check-20261202.md` |
-| `ime` | 12 | `ime-059-schema-align-20261130.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `t82` | 11 | `t82-binding-send-20261202.md` |
 | `comms` | 10 | `comms-track-20261129-b.md` |
+| `phoc` | 10 | `phoc-text-input-relay-source-audit-20261202.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
 | `limbus` | 9 | `limbus-appsealing-root-bypass-20261202.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
-| `phoc` | 9 | `phoc-xwayland-path-fix-20261130.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
@@ -54,10 +54,12 @@
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
+| `stevia` | 5 | `stevia-backspace-fix-20261202.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
+| `bot` | 4 | `bot-lowrisk-fixes-20261202-b.md` |
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
 | `gesture` | 4 | `gesture-apk-flows-20261201.md` |
@@ -69,14 +71,12 @@
 | `q32` | 4 | `q32-matrix-20261024.md` |
 | `repo` | 4 | `repo-boundary-map-20261201.md` |
 | `research` | 4 | `research-next-20261102.md` |
-| `stevia` | 4 | `stevia-127-trace-20261201.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
 | `t84` | 4 | `t84-phosh-1165-comment-20261201.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
 | `battmgr` | 3 | `battmgr-silent-success-prep-20261202.md` |
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
-| `bot` | 3 | `bot-review-backlog-fixes-20261202.md` |
 | `c3` | 3 | `c3-spic-verdict-20261115.md` |
 | `cc` | 3 | `cc-page-switch-visual-20261201.md` |
 | `external` | 3 | `external-scan-20261112.md` |
@@ -94,6 +94,7 @@
 | `m8ab` | 3 | `m8ab-readback-bootb-20261031.md` |
 | `pitfalls` | 3 | `pitfalls-condense-20261122.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
+| `send` | 3 | `send-prep-three-series-20261202.md` |
 | `sensor` | 3 | `sensor-claim-verify-20261126.md` |
 | `session` | 3 | `session-plan-20261121-night.md` |
 | `stale` | 3 | `stale-alpine-audit-docs-20261119.md` |
@@ -133,7 +134,6 @@
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
-| `send` | 2 | `send-approval-gate-20261201.md` |
 | `shutdown` | 2 | `shutdown-console-spam-20261125.md` |
 | `style` | 2 | `style-remediation-20261202.md` |
 | `t14` | 2 | `t14-s3s4s6-offline-verify-20261114.md` |
@@ -196,6 +196,7 @@
 | `f1` | 1 | `f1-f3-wcn-firstprobe-20261014.md` |
 | `feedbackd` | 1 | `feedbackd-0811-upgrade-20261130.md` |
 | `firefox` | 1 | `firefox-crash-20261125.md` |
+| `foot` | 1 | `foot-text-input-evidence-20261202.md` |
 | `front` | 1 | `front-camera-flash-20261019.md` |
 | `fs` | 1 | `fs-dedup-20261127.md` |
 | `g0` | 1 | `g0-fstype-zero-write-20261025.md` |
@@ -669,8 +670,9 @@
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
-## `android`（16）
+## `android`（17）
 
+- `android-compat-no-aosp-research-20261202.md` — Research: 主线 Linux（非 Android 宿主）跑 Android 应用的真实可行路径
 - `android-compat-route-decision-20261128.md` — droidloom vs Waydroid 路线裁决材料（Y700 四代 TB322FC，主线 Linux + Phosh）
 - `android-boot-audit-20261122.md` — 安卓「系统起不来」证据链审计（2026-11-22，主机侧只读）
 - `android-a-slot-laneC-20261121.md` — 安卓 a 槽 lane C：机制重判 · 材料核实 · 设备只读取证 · 执行单 · 脚本复核（2026-11-21）
@@ -706,6 +708,23 @@
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
 
+## `ime`（14）
+
+- `ime-candidates-sjd-20261202.md` — 中文候选质量：简拼（`sj`/`sjd`）无候选的根因与修复（2026-12-02）
+- `ime-text-input-capture-20261202.md` — IME 取证件：foot 发了什么 / OSK 收到了什么（`tools/ime-text-input-capture.sh`）
+- `ime-059-schema-align-20261130.md` — 工单 U：IME 判据与 stevia 0.59 schema 对齐（2026-11-30）
+- `ime-single-stack-20261124.md` — 中文输入法「键盘唤不起来」——根因 + 单栈收敛（2026-11-24 二轮设备窗）
+- `ime-native-audit-20261123.md` — 原生（Linux 侧）输入法现状审计 + 上机前备料清单（2026-11-23）
+- `ime-rime-backend-20261123.md` — RIME 候选后端 + OSK 震动 + 方向键 —— lane H 收尾报告（2026-11-23）
+- `ime-osk-zh-matrix-20261122.md` — 「键盘弹出」×「中文组词上屏」×「候选窗」——本栈可行路径决策矩阵（2026-11-22）
+- `ime-osk-zero-to-usable-20261121.md` — 从零把「虚拟键盘 + 中文输入 + 候选窗」做到可用 —— 一页 RUNBOOK（考古整理，2026-11-21）
+- `ime-osk-firefox-rootcause-20261112.md` — OSK 不弹的真根因：不是 phoc，是 `GTK_IM_MODULE=fcitx` —— Firefox 实测收口（2026-11-11 晚）
+- `ime-osk-lifecycle-20261112.md` — OSK（虚拟键盘）自动弹出/收起 — 失效面取证与最小处置（2026-11-12）
+- `ime-osk-pop-20261111.md` — IME OSK 不弹 — 上机最小判别链（2026-11-11）
+- `ime-phosh-fcitx5-invest-20261110.md` — 主机侧调研：Phosh(phoc) × fcitx5 × OSK 共存可行性（2026-11-10）
+- `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
+- `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
+
 ## `mobian`（14）
 
 - `mobian-fork-ci-diagnosis-20261130.md` — salsa fork `mobian-sm8750-7.2` 的 CI 为什么红 —— 定因（2026-11-30，主机侧，零外部写入）
@@ -737,21 +756,6 @@
 - `device-session-20261113-vk191.md` — 设备会话 — 2026-11-13 夜：vk191 ramdisk 零写盘验证 + s2idle 复测
 - `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
 - `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
-
-## `ime`（12）
-
-- `ime-059-schema-align-20261130.md` — 工单 U：IME 判据与 stevia 0.59 schema 对齐（2026-11-30）
-- `ime-single-stack-20261124.md` — 中文输入法「键盘唤不起来」——根因 + 单栈收敛（2026-11-24 二轮设备窗）
-- `ime-native-audit-20261123.md` — 原生（Linux 侧）输入法现状审计 + 上机前备料清单（2026-11-23）
-- `ime-rime-backend-20261123.md` — RIME 候选后端 + OSK 震动 + 方向键 —— lane H 收尾报告（2026-11-23）
-- `ime-osk-zh-matrix-20261122.md` — 「键盘弹出」×「中文组词上屏」×「候选窗」——本栈可行路径决策矩阵（2026-11-22）
-- `ime-osk-zero-to-usable-20261121.md` — 从零把「虚拟键盘 + 中文输入 + 候选窗」做到可用 —— 一页 RUNBOOK（考古整理，2026-11-21）
-- `ime-osk-firefox-rootcause-20261112.md` — OSK 不弹的真根因：不是 phoc，是 `GTK_IM_MODULE=fcitx` —— Firefox 实测收口（2026-11-11 晚）
-- `ime-osk-lifecycle-20261112.md` — OSK（虚拟键盘）自动弹出/收起 — 失效面取证与最小处置（2026-11-12）
-- `ime-osk-pop-20261111.md` — IME OSK 不弹 — 上机最小判别链（2026-11-11）
-- `ime-phosh-fcitx5-invest-20261110.md` — 主机侧调研：Phosh(phoc) × fcitx5 × OSK 共存可行性（2026-11-10）
-- `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
-- `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
 
 ## `m3`（12）
 
@@ -808,6 +812,19 @@
 - `comms-track-20261128.md` — D10 通信跟踪（窗口 `2026-11-26T22:02Z` → `2026-11-27T22:17Z`）— 邮件 / lore / Mobian / phosh / GitHub（只读）
 - `comms-track-20261127-c.md` — 通信跟踪 D10-c 增量（窗口 `2026-11-27T03:20Z` → `2026-11-27T12:32Z`）— 只读
 - `comms-track-20261127.md` — D10 通信跟踪（2026-11-27，只读快照）— 邮件 / GitLab / GitHub / 其他
+
+## `phoc`（10）
+
+- `phoc-text-input-relay-source-audit-20261202.md` — Research: phoc text-input → OSK 链路源码审计（set_cursor_rectangle / enable-disable）
+- `phoc-xwayland-path-fix-20261130.md` — phoc 0.59 Xwayland 路径修正（T72 / PITFALLS #787）— 2026-11-30
+- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
+- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
+- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
+- `phoc-ime-popup-mr-20261129.md` — phoc IME popup MR 底稿（T28 P2）— 2026-11-29
+- `phoc-ime-popup-probe-20261129.md` — phoc IME popup 探针 lane 报告 — 2026-11-29 晚
+- `phoc-ime-popup-visible-20261129.md` — phoc IME popup「协议层过、可视层不出现」+ T3 定因与修复验证（lane G）
+- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
+- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
 ## `b5`（9）
 
@@ -868,18 +885,6 @@
 - `m6-dsi-errmask0-20261031.md` — M6 第 5 步：DSI ERR_INT_MASK0 字段布局交叉定名（2026-10-31）
 - `m6-debian-candidate-boot-nousb-20261026.md` — M6 首次上机：Debian 目标根候选镜像 `fastboot boot` 后设备**全程无 USB**（未收口）
 - `m6-switch-root-breakpoint-resolved-20261026.md` — M6 / T19 断点已解：不是 switch_root 内部，是 Debian 根缺 `switch_root` symlink
-
-## `phoc`（9）
-
-- `phoc-xwayland-path-fix-20261130.md` — phoc 0.59 Xwayland 路径修正（T72 / PITFALLS #787）— 2026-11-30
-- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
-- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
-- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
-- `phoc-ime-popup-mr-20261129.md` — phoc IME popup MR 底稿（T28 P2）— 2026-11-29
-- `phoc-ime-popup-probe-20261129.md` — phoc IME popup 探针 lane 报告 — 2026-11-29 晚
-- `phoc-ime-popup-visible-20261129.md` — phoc IME popup「协议层过、可视层不出现」+ T3 定因与修复验证（lane G）
-- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
-- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
 ## `scripts`（9）
 
@@ -1069,6 +1074,14 @@
 - `gpu-truth-external-20261129.md` — Adreno 830 chip id / speedbin 真值：外部 + 本地双路取证（主机 lane N，零设备）
 - `gpu-minfreq-ab-20261125.md` — GPU `min_freq` 525 → 160 MHz 的 A/B：**无收益**（2026-11-25 21:05，设备窗）
 
+## `stevia`（5）
+
+- `stevia-backspace-fix-20261202.md` — stevia OSK「退格键完全没反应」回归：定位、修法、落盘与上机（2026-12-02 16:2x CST）
+- `stevia-127-trace-20261201.md` — stevia#127 最小复现 + Wayland 消息取证（2026-12-01）
+- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
+- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
+- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
+
 ## `tasks`（5）
 
 - `tasks-5-7-sink-20261128.md` — §5/§7 D6 残留叙事下沉：搬 1 块（GAPS 0 块），三道台账门全绿
@@ -1098,6 +1111,13 @@
 - `bl-stuck-20261117-device-window.md` — 设备窗口 2026-11-17 16:02–16:50：卡 BL 恢复尝试全账（**未恢复，已停手保留现场**）
 - `bl-stuck-20261116.md` — 2026-11-16 夜：设备卡 fastboot（两槽都不能起）—— 只读取证与排除表
 - `bl-history-and-playbook.md` — 卡 bootloader（卡 BL / 落 fastboot）历史案例与排查手册
+
+## `bot`（4）
+
+- `bot-lowrisk-fixes-20261202-b.md` — 机器人评审低风险清账（第二轮）—— v4 之后的 3 条 Low（2026-12-02）
+- `bot-review-backlog-fixes-20261202.md` — 机器人历史评审清账 —— 4 件待办处置（2026-12-02）
+- `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
+- `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
 ## `c5`（4）
 
@@ -1176,13 +1196,6 @@
 - `research-vertical-y700-lineage-20261101.md` — 纵向同产品线调研：Lenovo Legion Y700 五代（TB-9707F → TB323FU）与 Legion Tab 命名 —— 2026-11-01
 - `research-waydroid-sensors-hal-20261011.md` — 调研：Waydroid 传感器 HAL 的社区/上游经验（2026-10-11）
 
-## `stevia`（4）
-
-- `stevia-127-trace-20261201.md` — stevia#127 最小复现 + Wayland 消息取证（2026-12-01）
-- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
-- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
-- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
-
 ## `suspend`（4）
 
 - `suspend-s2idle-20261125.md` — s2idle 驻留 + `pm_test` 三级试挂：首次上机通过（2026-11-25 19:5x–20:0x）
@@ -1221,12 +1234,6 @@
 - `bootloader-slotguid-brick-20261121.md` — 设备停在 BL 的真根因：`ValidateSlotGuids: BootableSlot _b does not have valid guids`（2026-11-21 晚）
 - `bootloader-alternatives-20261111.md` — 替代引导器评估（systemd-boot / Limine）—— EFI-stub 后掉电这个卡点下
 - `bootloader-alternatives-survey-20261030.md` — 开源 bootloader 替代调研（TB322FC / SM8750P / elden）—— 2026-10-31
-
-## `bot`（3）
-
-- `bot-review-backlog-fixes-20261202.md` — 机器人历史评审清账 —— 4 件待办处置（2026-12-02）
-- `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
-- `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
 ## `c3`（3）
 
@@ -1329,6 +1336,12 @@
 - `rayburst-ab-20261127.md` — rayburst/aria2 GitHub release 下载 hang 的 A/B 复现与定位（D20，2026-11-27）
 - `rayburst-redirect-ab-20261127.md` — rayburst / aria2-next「GitHub release 302→Azure SAS 空等 0 字节」三档 A/B（D20，2026-11-27）
 - `rayburst-redirect-hang-20261126.md` — rayburst 下载 GitHub release hang 取证（2026-11-26，只读取证）
+
+## `send`（3）
+
+- `send-prep-three-series-20261202.md` — 三个待投上游系列的投递备料（SEND.sh + preflight + 待批准摘要）
+- `send-approval-gate-20261201.md` — 发信前二次核对闸门（send-approval）上线报告（2026-12-01）
+- `send-preflight-g5-20261201.md` — send-preflight 接入 G5 msg-style 风格门（2026-12-01）
 
 ## `sensor`（3）
 
@@ -1532,11 +1545,6 @@
 
 - `route-b-impl-20261108.md` — 路线 B 实现回执 — D1 补丁 + D2 构建（2026-11-08）
 - `route-b-r56-20261108.md` — R56 — ESP-first Loader 面板可见标记 + Pname 修复
-
-## `send`（2）
-
-- `send-approval-gate-20261201.md` — 发信前二次核对闸门（send-approval）上线报告（2026-12-01）
-- `send-preflight-g5-20261201.md` — send-preflight 接入 G5 msg-style 风格门（2026-12-01）
 
 ## `shutdown`（2）
 
@@ -1798,6 +1806,10 @@
 ## `firefox`（1）
 
 - `firefox-crash-20261125.md` — 「Firefox 刚刚崩溃」取证：**不是 Firefox 的 bug，是合成器/会话先死了**（2026-11-25）
+
+## `foot`（1）
+
+- `foot-text-input-evidence-20261202.md` — Research: foot 终端到底用不用 text-input 协议（zwp_text_input_v3 / zwp_text_input_manager_v3）
 
 ## `front`（1）
 
