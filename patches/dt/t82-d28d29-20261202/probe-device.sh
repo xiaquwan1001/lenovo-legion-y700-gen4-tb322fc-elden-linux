@@ -72,15 +72,7 @@ for f in /sys/class/drm/card0-*/status; do
 done
 
 # ---------------------------------------------------------------- 5. 三态判定
-if [ -n "$FAULTS" ]; then
-	say "FAIL: dmesg 有 SMMU context/global fault —— 附件挂回 mdss 后故障域不对，回滚"
-	exit 1
-fi
-if [ -n "$BINDERR" ]; then
-	say "FAIL: mdss/display-subsystem 绑定失败 —— 显示链没起来，回滚"
-	exit 1
-fi
-
+# 形状先判（复核 P2-1）：跑的若是改前 DT，任何 fault 都不归本补丁，不能当回滚信号。
 if [ "$mdss_attach" = 0 ] && [ "$dpu_attach" = 1 ]; then
 	say "SKIP: 当前 DT 仍是改前形状（mdss 无 iommus、DPU 挂 0x800）——这轮判不了补丁；先部署改后 DTB 再冷起"
 	exit 2
@@ -92,6 +84,18 @@ fi
 if [ "$mdss_attach" = 0 ] && [ "$dpu_attach" = 0 ]; then
 	say "SKIP: 两个节点都没有 iommus —— 部署的 DTB 不是预期形状"
 	exit 2
+fi
+
+if [ -n "$FAULTS" ]; then
+	say "FAIL: dmesg 有 SMMU context/global fault —— 附件挂回 mdss 后故障域不对，回滚"
+	# 复核 P2-2：正则覆盖所有 arm-smmu 实例，不一定是本补丁那条流；先把 mdss/0x800 的候选点出来。
+	say "注意: 以上 fault 可能来自无关 SMMU 实例；先看有无 stream 0x800 / mdss 字样再定回滚"
+	printf '%s\n' "$FAULTS" | grep -Ei '0x800|mdss|display' | head -5 | sed 's/^/    候选: /'
+	exit 1
+fi
+if [ -n "$BINDERR" ]; then
+	say "FAIL: mdss/display-subsystem 绑定失败 —— 显示链没起来，回滚"
+	exit 1
 fi
 
 if [ "$drm_reg" = 0 ]; then
