@@ -26,8 +26,8 @@
     B6 `dpkg -V` 六件无输出；两件自编 mesa 的 sha256 与本文件常量逐字节一致、`apt-mark showhold`
        含两包、`dpkg-divert` 里只有这两条本地 divert 且不触及桌面栈执行体
     B7 `/usr/local` 下无 phoc 私有 bundle / phosh / stevia 覆盖件 —— **未登记即 FAIL**；
-       已登记的「非可执行遗留数据」（T88 P3 只清可执行件，数据件留在 /usr/local 并在数据搜索路径上
-       遮蔽包内件）走白名单 WARN，白名单条目到期后自动升级为 FAIL（不依赖人记得清理）
+       已登记的遗留件（2026-12-02 清理后只剩 zh_CN 一个 `.mo`：包内 22 个语言里没有 zh_CN，
+       删了中文 UI 就回退）走白名单 WARN，白名单条目到期后自动升级为 FAIL（不依赖人记得清理）
     B8 `/etc/elden-soft-render` 不存在（T89 之后不该再走 pixman 软合成）；存在 ⇒ WARN 并要求说明
 
 分档：本门需要一次 ssh ⇒ 只进 [全量]（与 §36 同口径；fast 档预算 6 s 且保持纯 host）。
@@ -41,7 +41,7 @@
   scripts/doctor/43-desktop-baseline.py              # 人读（doctor 输出格式）
   scripts/doctor/43-desktop-baseline.py --selftest   # 只跑反作弊（不连设备）
   scripts/doctor/43-desktop-baseline.py --no-selftest
-  scripts/doctor/43-desktop-baseline.py --now 2026-12-17   # 白名单到期判据的时点（自检/复查用）
+  scripts/doctor/43-desktop-baseline.py --now YYYY-MM-DD     # 白名单到期判据的时点（自检/复查用）
 环境变量：ROOT（仓库根，缺省 = 本文件上两级）；BASELINE_DEVICE_CTL（device-ctl 路径，自检用）。
 """
 import datetime
@@ -109,17 +109,14 @@ SOFT_RENDER = '/etc/elden-soft-render'
 # 规则：只登记**具体路径/前缀/单段通配**，禁 `^/usr/local/(share|lib)` 这类宽前缀；
 #       白名单外任何 phoc/phosh/stevia 件（含新出现的 gschema/bin/libexec）= FAIL。
 #       到期日之后条目自动升级为 FAIL（"先清理或显式延期"）。
+# 2026-12-02 22:0x 清理（T91）：layouts.json / completers/ / metainfo / 22 个与包内同字节的 .mo 已删
+# （备份 /root/pre-forky/t91-20261202-220223/）。**只剩 zh_CN 一条**：`phosh-osk-stevia-common` 的
+# 22 个语言里没有 zh_CN（`dpkg -L phosh-osk-stevia-common | grep zh_CN` = 0），删了中文 UI 就回退；
+# 等 T49 的 11 条译文进上游/Debian 包后删这一条并清空白名单。
 RESIDUE_WHITELIST = [
-    {'kind': 'exact', 'pattern': '/usr/local/share/phosh-osk-stevia/layouts.json',
-     'reason': 'T88 P3 只清可执行件，自编 0.59 的 layouts.json 遗留', 'expires': '2026-12-16'},
-    {'kind': 'prefix', 'pattern': '/usr/local/share/phosh-osk-stevia/completers/',
-     'reason': 'T88 P3 遗留的自编 stevia completer', 'expires': '2026-12-16'},
-    {'kind': 'glob', 'pattern': '/usr/local/share/locale/*/LC_MESSAGES/phosh-osk-stevia.mo',
-     'reason': 'T88 P3 遗留的自编 stevia 翻译；22 个与包内同字节，zh_CN 只在 /usr/local（删前先核包内语言集）',
-     'expires': '2026-12-16'},
-    {'kind': 'exact', 'pattern': '/usr/local/share/metainfo/mobi.phosh.Stevia.metainfo.xml',
-     'reason': 'T88 P3 遗留的自编 stevia appdata（包内同名件在 /usr/share/metainfo）',
-     'expires': '2026-12-16'},
+    {'kind': 'exact', 'pattern': '/usr/local/share/locale/zh_CN/LC_MESSAGES/phosh-osk-stevia.mo',
+     'reason': '包内无 zh_CN 翻译（phosh-osk-stevia-common 只有 22 个语言）；删前必须先有上游/Debian 的 zh_CN',
+     'expires': '2027-03-31'},
 ]
 WL_MIN_SEGMENTS = 4        # 路径段数下限 = 「具体路径」的机器化判据
 
@@ -495,10 +492,12 @@ def check_device(rep, sec):
         sample = max(paths, key=pattern_depth)
         twin = pkg_twin(sample)
         twin_txt = fmt_stat(stats, twin) if twin else '无对应 /usr/share 路径'
+        # 只有在包内**确有**同名件时才谈「遮蔽」；zh_CN 这类包内根本没有的语言不算遮蔽（是缺失补丁）
+        note = SHADOW_NOTE if (twin and fmt_stat(stats, twin) != '缺失') else '包内无同名件 ⇒ 不构成遮蔽（是包缺这条数据）'
         rep.warnf('白名单遗留件 ×%d（到期 %s，剩 %d 天）：%s —— 例 %s → 包内 %s；%s；理由：%s'
                   % (len(paths), e['expires'], (datetime.date.fromisoformat(e['expires']) - TODAY).days,
                      e['pattern'], fmt_stat(stats, sample), twin_txt,
-                     SHADOW_NOTE, e['reason']))
+                     note, e['reason']))
     if not local_paths:
         rep.ok('/usr/local 下无 phoc/phosh/stevia 覆盖件（覆盖层已清干净）')
 
@@ -566,24 +565,11 @@ FIXTURE = {
                'to /usr/lib/aarch64-linux-gnu/libgallium-26.2.7-1.so.dpkg-dist',
                'diversion by base-files from /lib64 to /.lib64.usr-is-merged'],
     'MESA': ['%s  %s' % (p[2], p[1]) for p in MESA_PINS],
-    'LOCAL': ['/usr/local/share/locale/zh_CN/LC_MESSAGES/phosh-osk-stevia.mo',
-              '/usr/local/share/metainfo/mobi.phosh.Stevia.metainfo.xml',
-              '/usr/local/share/phosh-osk-stevia',
-              '/usr/local/share/phosh-osk-stevia/completers',
-              '/usr/local/share/phosh-osk-stevia/completers/hunspell.completer',
-              '/usr/local/share/phosh-osk-stevia/layouts.json'],
+    # 2026-12-02 22:0x 清理后的真机态：只剩 zh_CN 一个 .mo（包内无该语言 ⇒ 无遮蔽）
+    'LOCAL': ['/usr/local/share/locale/zh_CN/LC_MESSAGES/phosh-osk-stevia.mo'],
     'STATS': ['1014|2026-11-29 14:29:53.000000000 +0800|'
               '/usr/local/share/locale/zh_CN/LC_MESSAGES/phosh-osk-stevia.mo',
-              'MISSING||/usr/share/locale/zh_CN/LC_MESSAGES/phosh-osk-stevia.mo',
-              '13136|2026-11-29 14:29:40.000000000 +0800|'
-              '/usr/local/share/metainfo/mobi.phosh.Stevia.metainfo.xml',
-              '13136|2026-11-15 00:05:11.000000000 +0800|'
-              '/usr/share/metainfo/mobi.phosh.Stevia.metainfo.xml',
-              '4096|2026-12-02 16:27:11.000000000 +0800|/usr/local/share/phosh-osk-stevia',
-              '4096|2026-12-02 19:48:11.000000000 +0800|/usr/share/phosh-osk-stevia',
-              '6660|2026-11-29 14:29:11.000000000 +0800|'
-              '/usr/local/share/phosh-osk-stevia/layouts.json',
-              '7035|2026-11-15 00:05:11.000000000 +0800|/usr/share/phosh-osk-stevia/layouts.json'],
+              'MISSING||/usr/share/locale/zh_CN/LC_MESSAGES/phosh-osk-stevia.mo'],
     'SOFTRENDER': ['absent'],
 }
 
@@ -664,12 +650,12 @@ def selftest():
     case('未登记 /usr/local stevia 件',
          fixture(extra_local=['/usr/local/share/phosh-osk-stevia/ime.json']),
          '未登记的桌面栈件')
-    # ⑤ 白名单过期 ⇒ 升级为 FAIL（到期 2026-12-16）
+    # ⑤ 白名单过期 ⇒ 升级为 FAIL（到期 2027-03-31）
     total += 1
-    _f, _w, _lines = run_whitelist(datetime.date(2026, 12, 17))
+    _f, _w, _lines = run_whitelist(datetime.date(2027, 4, 1))
     _hit = [l for l in _lines if '[FAIL]' in l and '过期' in l]
     if _hit:
-        print('  SELFTEST ok   白名单过期（--now 2026-12-17）⇒ 抓到了：%s' % _hit[0].strip())
+        print('  SELFTEST ok   白名单过期（--now 2027-04-01）⇒ 抓到了：%s' % _hit[0].strip())
         hits += 1
     else:
         print('  SELFTEST FAIL 白名单过期 ⇒ 漏过（FAIL=%d）' % _f)

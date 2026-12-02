@@ -409,3 +409,23 @@ grep -n "watch_remove" -B 12 src/idle-manager.c
 ```
 
 **本轮实测计数**：`Power key pressed short` = 49 次（boot 内）；phoc `Turning off` = 6、`Modesetting` = 6；`elden-unblank fired` = **1**；`PM: suspend` = **0**。
+
+---
+
+## 11. 修复落地（2026-12-02 22:02–22:05 CST，用户批准写设备；父代理执行）
+
+修件 = `tools/elden-unblank`（每次 fire 后重新武装）+ `tools/elden-unblank.service`，部署后实测：
+
+```console
+# 注入 KEY_POWER（device-ctl key 116）＝ 与物理短按同一条输入路径
+systemd-logind: Power key pressed short.
+elden-unblank: watch 22 fired -> SetActive(false)
+elden-unblank: user-active watch id = 23        # ← 原版没有这一行（一次性）
+dpms=On  bl_power=0
+
+# 连按 3 次：dpms Off→On→Off，fires 3→4→5
+```
+
+**新事实（本轮首次观测）**：`uinput-touch` 注入触摸**不**触发 user-active（`device-ctl tap` 后 `fires` 不动、屏仍 Off），
+而 `KEY_POWER` 注入可以 ⇒ §7.1 里「触摸也能点亮」那条判据**本轮未过**；究竟是注入通道不被计为会话输入，
+还是 phoc 的 idle 通知只吃按键类事件，需用户用真手指点屏幕确认。

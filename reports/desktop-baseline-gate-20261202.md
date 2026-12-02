@@ -259,3 +259,20 @@ $ scripts/doctor/43-desktop-baseline.py | grep OSK单\|单启动者
 连带修正：T88 §4 的不变量行已改成前缀匹配写法（`TASKS/next/T88.md`）；`PITFALLS #818` 与
 `reports/desktop-stack-baseline-migration-20261202.md` §1/§1 附注里的同款写法按「历史记录不改」处理，
 正确写法以本门与 T88 为准。
+
+---
+
+## 10. T91 清理后（2026-12-02 22:0x，用户批准写设备）
+
+`/usr/local` 的 27 条 → **1 条**：只留 `/usr/local/share/locale/zh_CN/LC_MESSAGES/phosh-osk-stevia.mo`
+（`phosh-osk-stevia-common` 的 22 个语言里没有 zh_CN，删了中文 UI 回退）。白名单到期日随之改 **2027-03-31**。
+
+```console
+$ scripts/doctor/43-desktop-baseline.py | grep -cE '\[FAIL\]'   → 0
+  [warn] 白名单遗留件 ×1（到期 2027-03-31，剩 119 天）：…/zh_CN/…mo —— 例 1014B → 包内 缺失；
+         包内无同名件 ⇒ 不构成遮蔽（是包缺这条数据）；理由：包内无 zh_CN 翻译
+  SELFTEST OK 9/9
+```
+
+门自身也修了一处措辞错误：包内**没有**同名件时不再说「遮蔽」（原实现对所有白名单条目都追加 SHADOW_NOTE）。
+反作弊桩同步到清理后的真机态（好件 = `FAIL=0 WARN=1`），白名单过期用例改判 2027-04-01。
