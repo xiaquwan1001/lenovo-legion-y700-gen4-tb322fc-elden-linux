@@ -40,7 +40,7 @@
 | phoc | `build/phoc-mr-20261128`（remote `gitlab.gnome.org/World/Phosh/phoc.git`，wip/edge-swipe-back `180951e09a2b308cac793aec587a9dfa2a70d894`） | 同左 | edge-swipe MR 工作区；worktree `build/phoc-baseline-20261129`（`bee85fda…`） |
 | phoc（IME 线） | `build/sync-phoc-20261129`（phoc.git，ime-popup-t28 `5cc9041dc3b3a034809b22b0e365d6ae0b8a046a`） | 同左 | sync 面工作区 |
 | phosh | `build/sync-phosh-20261129`（phosh.git，`d587ead710b22c3f318df60ac457f44684ae0493`）；同 HEAD 的 `build/phosh-appmenu-20261130-src` | 同左 | appmenu 线 |
-| stevia | `build/sync-stevia-20261129`（`gitlab.gnome.org/World/Phosh/stevia.git`，`82e042b62f58da849a29ac15eb1538833cfb667b`） | 同左 | |
+| stevia | `build/sync-stevia-20261129`（`gitlab.gnome.org/World/Phosh/stevia.git`，`533a9b33ea405ef471786a99578bc0ff297a6c79`） | 同左 | |
 | gmobile | `build/sync-gmobile-20261129`（`gitlab.gnome.org/World/Phosh/gmobile.git`，`ee063f756afe51498801863412762a525fa552e0`） | 同左 | |
 | phosh-osk-stub | `build/sync-osk-stub-20261129`（`gitlab.gnome.org/guidog/phosh-osk-stub.git`，`810aba74e86109f08f34af6d32632ac4d6eaaeda`） | 同左 | |
 | droidloom | `build/sync-droidloom-20261129` 与 `build/droidloom-54-src`（`github.com/denialwm/droidloom`，main `bb527c6f4d8d615cca2eab7321d3ab73a2db5bc1`） | 同左 | 两处同 HEAD，按 G2 主路线保留 54-src |

@@ -1,0 +1,20 @@
+From: elden lane <elden@localhost>
+Subject: [PATCH] pos-completer-pipe: accept empty output from the helper
+
+The helper may print nothing, for instance once the preedit has been
+deleted down to the empty string.  In that case stdout_buf is an empty
+string and the code that strips the trailing newline reads one byte
+before it.  Treat empty output like no output.
+
+--- a/src/completers/pos-completer-pipe.c
++++ b/src/completers/pos-completer-pipe.c
+@@ -308,7 +308,8 @@
+     goto out;
+   }
+ 
+-  if (stdout_buf == NULL)
++  /* Empty output is normal (e.g. after the preedit was deleted down to '') */
++  if (stdout_buf == NULL || *stdout_buf == '\0')
+     goto out;
+ 
+   /* Avoid empty string ('') at end of list */

@@ -20,7 +20,7 @@ build/phoc-baseline-20261129	worktree	(none)	(detached)	bee85fdac188dfc12ce3c7cd
 build/sync-phoc-20261129	fork-clone	https://gitlab.gnome.org/World/Phosh/phoc.git	ime-popup-t28	5cc9041dc3b3a034809b22b0e365d6ae0b8a046a	yes	git -C build/sync-phoc-20261129 remote -v	IME 线
 build/sync-phosh-20261129	upstream-clone	https://gitlab.gnome.org/World/Phosh/phosh.git	(detached)	d587ead710b22c3f318df60ac457f44684ae0493	yes	git -C build/sync-phosh-20261129 remote -v	phosh 上游面
 build/phosh-appmenu-20261130-src	upstream-clone	https://gitlab.gnome.org/World/Phosh/phosh.git	(detached)	d587ead710b22c3f318df60ac457f44684ae0493	yes	git -C build/phosh-appmenu-20261130-src remote -v	与 sync-phosh 同 HEAD
-build/sync-stevia-20261129	upstream-clone	https://gitlab.gnome.org/World/Phosh/stevia.git	(detached)	82e042b62f58da849a29ac15eb1538833cfb667b	yes	git -C build/sync-stevia-20261129 remote -v	stevia 上游面
+build/sync-stevia-20261129	upstream-clone	https://gitlab.gnome.org/World/Phosh/stevia.git	(detached)	533a9b33ea405ef471786a99578bc0ff297a6c79	yes	git -C build/sync-stevia-20261129 remote -v	stevia 上游面
 build/sync-gmobile-20261129	upstream-clone	https://gitlab.gnome.org/World/Phosh/gmobile.git	(detached)	ee063f756afe51498801863412762a525fa552e0	yes	git -C build/sync-gmobile-20261129 remote -v	gmobile 上游面
 build/sync-osk-stub-20261129	upstream-clone	https://gitlab.gnome.org/guidog/phosh-osk-stub.git	(detached)	810aba74e86109f08f34af6d32632ac4d6eaaeda	yes	git -C build/sync-osk-stub-20261129 remote -v	osk-stub
 build/sync-droidloom-20261129	upstream-clone	https://github.com/denialwm/droidloom	main	bb527c6f4d8d615cca2eab7321d3ab73a2db5bc1	yes	git -C build/sync-droidloom-20261129 remote -v	droidloom G2 主路线
