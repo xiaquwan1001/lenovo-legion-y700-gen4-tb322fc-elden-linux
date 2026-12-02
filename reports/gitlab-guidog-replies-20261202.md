@@ -256,14 +256,15 @@ Loaded: loaded (/usr/lib/systemd/user/mobi.phosh.PhoshTour-first-login.service; 
 ## 附录 B：`phosh #1329` 更正草稿（待批准，未发）
 
 ```
-Correction to my earlier comment: phosh-tour *is* installed here (0.46.0-1),
-its first-login unit is enabled, and `~/.config/phosh-tour/run-once` was
-created by this boot. The `dpkg -l | grep phosh-tour` I quoted was run on the
-wrong machine, not on the tablet. Sorry for the noise.
+Correction to my earlier comment: phosh-tour *is* installed here (0.46.0-1)
+and its first-login unit is enabled; `~/.config/phosh-tour/run-once` was
+created by this very boot, so the tour did run. The `dpkg -l | grep phosh-tour`
+output I quoted was wrong (I checked it again on the tablet after your last
+message). Sorry for the noise.
 
-So the tour is the answer on our side too; the remaining question I still owe
-an answer to is whether the 0.46 tour content matches the OSK gestures in
-0.59 (checking that now, no action needed from you).
+So the tour is the answer on our side too. The one thing I still owe you is
+whether the 0.46 tour text matches the OSK gestures we have in 0.59; I am
+checking that myself, no action needed from you.
 ```
 
 （约 70 词；只更正事实 + 不追问；不含 AI 披露的必要性：项目口径要求**所有**外发带披露，故定稿时补一行
