@@ -92,7 +92,7 @@ diff = 每枚仅一处：tearline 后新增 7 行（`---` + 披露 5 行 + 空�
 | MID | `<20261202010542.2508257-1-…>` … `-7-…` |
 | Result | **250 × 7**（`logs/sent-20261202T010542Z.txt`） |
 | lore 归档 | 7 封全部 **HTTP 200**（逐 MID 实查） |
-| patchwork | v2 摄取中（`00:3x` 时列表上仍是 v1 的 15044196–15044202，state=new）；下一次巡检补核 |
+| patchwork | **v2 已入档**：`15044339`–`15044345`（7/7，state=`new`，`01:05:36–01:05:42`）；v1 的 15044196–15044202 仍在（待其自动转 superseded，下轮复核） |
 | To / Cc | dmitry.tokorkhov@ + hansg@ ；Cc = linux-input/devicetree/linux-kernel + robh/krzk+dt/conor+dt + konrad.dybcio + kholk11 + gchan9527 |
 
 改了什么（相对 v1，只有 2 枚有代码变化）：
