@@ -15,9 +15,13 @@
 
 ## 1. 已备好的七枚
 
-**现态 = v2（2026-12-02）**：0002 在 `nvt_ts_probe()` 里补 `dev_set_drvdata(dev, data)` —— v1 删了 `i2c_set_clientdata(client, data)`
-却没替身，`nvt_ts_suspend()`/`nvt_ts_resume()` 的 `dev_get_drvdata(dev)` 拿到 NULL（sashiko [High]，
-`<sashiko-outbox-244512@kernel.org>`）；7 枚 Subject 均为 `[PATCH v2 N/7]`。证据与逐门输出 = `reports/nt36536-ts-v2-botfix-20261202.md`。
+**现态 = v3（2026-12-02）**：v2 的 sashiko 结论逐条定真伪后修在引入点 —— 0005 补 `linux/bitfield.h`、
+把 NT36xxx 记录的偏移改回 0（校验和覆盖前 64 字节）、注册 `ABS_MT_TOUCH_MAJOR`、chip_id 为 0 时先
+`input_set_capability()` 再 `touchscreen_parse_properties()`；0007 在 SPI 写回调里把栈上命令拷进 DMA 安全缓冲、
+用 `nvt_ts_data.powered` 门控 `nvt_ts_stop()`、改准 cascade 标记描述符的注释、改用 `__free()` 释放。
+7 枚 Subject 均为 `[PATCH v3 N/7]`。v2 的东西仍在：0002 的 `dev_set_drvdata(dev, data)` 与胶水层
+`i2c_get_match_data()`/`spi_get_device_match_data()`。逐条判定与门禁原文 =
+`reports/nt36536-ts-v3-bottriage-20261202.md`（v2 之前的变化见 `reports/nt36536-ts-v2-botfix-20261202.md`）。
 
 | # | 文件 | 内容 | 门禁 |
 |---|---|---|---|
@@ -76,3 +80,19 @@ make -j18 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- dt_binding_check DT_SCHEMA
 - 台账行：`TASKS/UPSTREAM.md` G-E3
 - 本机在跑的完整实现（926 行，含固件下载）：`build/daily/drivers/input/touchscreen/novatek-nvt36xxx-spi.c`
 - 工作树（本轮用过，可复跑）：`wt/nt36536-20261201`（detached @ `fe6ff8d5d675c`，两个 commit：`5dc14345df674`、`5886c33fede43`）
+
+### ★2026-12-02 更正（实测）：上机方案缺一条 DT 前提，且本机当前 probe 不起来
+
+上面「第 7 枚的上机验证方案」只写了「换 compatible + 关老驱动 Kconfig」，**漏了 DT 前提**。
+热插拔实测（vermagic 与在机内核一致的模块，`热插拔验证报告（`reports/` 下 `nt36536-patch7-hotplug` 前缀，lane 完成后落盘）`）：
+
+```
+novatek-nvt-ts-spi spi0.0: failed to request reset GPIO: -2
+probe with driver novatek-nvt-ts-spi failed with error -2
+```
+
+根因：本系列 core 的 `nvt_ts_probe()` **强制** `devm_gpiod_get(dev, "reset", …)`，而本板 `touchscreen@0`
+既无 `reset-gpios` 也无 `vcc`/`iovcc`；本机复位走 `pinctrl-0/1`（`touch_active`/`touch_sleep`）+ panel follower
+（旧内建驱动 `novatek-nvt36xxx-spi.c` 就是这么做的）。
+
+⇒ 上机前必须先解决「DT 补 `reset-gpios`+供电」或「驱动把 reset 做成 optional」二选一，见 `TASKS/next/T86.md`。
