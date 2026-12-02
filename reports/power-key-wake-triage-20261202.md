@@ -429,3 +429,48 @@ dpms=On  bl_power=0
 **新事实（本轮首次观测）**：`uinput-touch` 注入触摸**不**触发 user-active（`device-ctl tap` 后 `fires` 不动、屏仍 Off），
 而 `KEY_POWER` 注入可以 ⇒ §7.1 里「触摸也能点亮」那条判据**本轮未过**；究竟是注入通道不被计为会话输入，
 还是 phoc 的 idle 通知只吃按键类事件，需用户用真手指点屏幕确认。
+
+---
+
+## 12. 用户实测反馈后的追查（2026-12-02 22:1x）：触摸为何点不亮 = phoc 把触摸事件整条丢了
+
+用户实测：**触摸屏幕不能点亮，电源键可以**（22:1x）。顺着这个分工去读 phoc v0.59.0 源码，直接命中：
+
+```c
+/* phoc src/seat.c  handle_touch_down() */
+if (output && !output->wlr_output->enabled) {
+    g_debug ("Touch event ignored since output '%s' is disabled.", output->wlr_output->name);
+    return;                                   /* ← 熄屏走这里 */
+}
+phoc_seat_notify_activity (cursor->seat);      /* ← 于是熄屏时永远不通知 */
+```
+
+⇒ 熄屏后触摸事件**既不到 seat 也不触发 `ext-idle-notify` resumed**，所以 §7.1 那种「靠 IdleMonitor 唤醒」的补偿件
+对触摸**结构上无效**；电源键走 logind/phoc 的按键路径，另一条路，所以能亮。判据对照（本轮实跑）：
+
+| 动作（熄屏态） | `elden-unblank: watch … fired` | `dpms` |
+|---|---|---|
+| `device-ctl tap`（uinput 触摸） | 0 条 | 仍 `Off` |
+| 真手指触摸（用户） | 0 条 | 仍 `Off` |
+| `device-ctl key 116`（`KEY_POWER`） | 立即 1 条 → 重新武装 | `On` |
+
+**处置（不重编 phoc，保持 forky 官方件）**：`tools/elden-unblank` 加**第二活动源**——直接读触摸屏 evdev：
+
+- 设备选择：`/sys/class/input/event*/device/name` 含 `touch`（本机命中 `/dev/input/event4 = NVTCapacitiveTouchScreen`），
+  `ELDEN_UNBLANK_EVDEV` 可显式覆盖；每 5 s 热插拔重扫（挂起重枚举/晚注册都能接上）。
+- 触发：`EV_KEY`/`EV_ABS` 任一 → 200 ms 去抖 → 若 `ScreenSaver.GetActive` 为真则 `SetActive(false)`。
+- 权限：`xuqianhui1001` 在 `input` 组（gid 994），`/dev/input/event*` = 660 root:input，可直接读。
+
+实测（用 ydotoold 的虚拟设备 `event7` 验证代码路径，避开「真实触摸节点不可写」）：
+
+```console
+$ ELDEN_UNBLANK_EVDEV=/dev/input/event7 … elden-unblank
+elden-unblank: user-active watch id = 51
+elden-unblank: 监听 /dev/input/event7
+elden-unblank: evdev event7 -> SetActive(false)     # ← 新路径生效
+elden-unblank: watch 51 fired -> SetActive(false)   # ← 旧路径同时（键盘也算活动）
+dpms=On bl_power=0
+```
+
+**正解（上游，不投）**：phoc 把 `phoc_seat_notify_activity()` 提到 disabled 判断之前，或在 disabled 分支里补一次通知。
+记为 `PITFALLS #822`，投递待「发信暂停」解除。
