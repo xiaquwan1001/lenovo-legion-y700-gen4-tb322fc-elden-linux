@@ -80,3 +80,26 @@ diff = 每枚仅一处：tearline 后新增 7 行（`---` + 披露 5 行 + 空�
   ② `scripts/send-preflight.sh` **G1 逐枚对 pristine 查** ⇒ 依赖系列 4/7 假红（发的是累积序列）⇒ 改成**累积模式**
   （真应用前序后再查下一枚，末尾 reset+clean 回退），并把回退从「逆序 apply -R」换成 reset/clean（逆序在新的改名+新文件混合系列上会失配，实测留 9 项残留）。
 - 台账：`versions/send-approvals.tsv` 两行 approved；holder = 父代理（本轮无人工在场，批准依据 = 用户同会话明文「允许投递」）。
+
+## 7. 2026-12-02T01:05Z 批次：nt36536-ts **v2**（7 封，bot 两条结论的整改版）
+
+批准链：`send-approval --request`（指纹 `002519c6b3934ad2618c8fdbf2f0b4ff23fccc9f59eb27437b7d575bdeb48a5e`）
+→ 用户回「2.可以发」→ `--approve --by xuqianhui`（指纹一致）→ SEND.sh 门 0/1 双绿 → 实发。
+
+| 项 | 值 |
+|---|---|
+| Subject | `[PATCH v2 N/7]`（N=1..7，逐封断言过） |
+| MID | `<20261202010542.2508257-1-…>` … `-7-…` |
+| Result | **250 × 7**（`logs/sent-20261202T010542Z.txt`） |
+| lore 归档 | 7 封全部 **HTTP 200**（逐 MID 实查） |
+| patchwork | v2 摄取中（`00:3x` 时列表上仍是 v1 的 15044196–15044202，state=new）；下一次巡检补核 |
+| To / Cc | dmitry.tokorkhov@ + hansg@ ；Cc = linux-input/devicetree/linux-kernel + robh/krzk+dt/conor+dt + konrad.dybcio + kholk11 + gchan9527 |
+
+改了什么（相对 v1，只有 2 枚有代码变化）：
+1. **0002**：补 `dev_set_drvdata(dev, data)`（v1 删了 `i2c_set_clientdata` 没补 ⇒ suspend/resume 空指针，sashiko `[High]`）；
+   并把 per-controller 数据改成胶水层解析后传参（`i2c_get_match_data()`）。
+2. **0003**：SPI 胶水用 `spi_get_device_match_data(spi)`（sashiko `[Medium]`：`device_get_match_data()` 对 `spi_device_id` 返回 NULL ⇒ probe -EINVAL）。
+3. 0005 的类型改名 `nvt_ts_i2c_chip_data` → `nvt_ts_chip_data` 同步覆盖新参数的声明/原型。
+
+复核：7.4-rc5 worktree 实编三模块 `W=1` **0 warning rc=0**；preflight 累积 7/7 全绿；bot 两条结论用
+`scripts/bot-review-check.py --mark-done versions/bot-review-handled.tsv` 登记为已处理。

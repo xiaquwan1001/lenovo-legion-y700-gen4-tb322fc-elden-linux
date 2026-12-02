@@ -1,0 +1,5 @@
+# 已处理的机器人评审结论（`scripts/bot-review-check.py --mark-done` 的唯一台账）
+# 列：key<TAB>series<TAB>结论一句<TAB>处置<TAB>日期
+aae9a4dfd0e1c5e3	nt36536-ts-20261201	[High] 缺 dev_set_drvdata ⇒ suspend/resume 空指针	已在 v2 0002 修（dev_set_drvdata 在 probe 里）；实编 0 warning；v2 实发 2026-12-02T01:05Z	2026-12-02
+66d7a60755f6e7e0	nt36536-ts-20261201	[High] 同上（另一线程重复表述）	同上	2026-12-02
+39330c908502ebef	nt36536-ts-20261201	[Medium] device_get_match_data 对 spi_device_id 返回 NULL ⇒ -EINVAL	已在 v2 0002/0003 改为胶水层 i2c_get_match_data / spi_get_device_match_data；实编 0 warning	2026-12-02
