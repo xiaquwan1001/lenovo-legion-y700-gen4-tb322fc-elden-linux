@@ -1,20 +1,26 @@
 #!/usr/bin/env python3
-"""elden-pinyin-completer — phosh-osk-stub 的 `pipe` 候选引擎（H-a 档 / v2）。
+"""elden-pinyin-completer — phosh-osk-stevia 的 `pipe` 候选引擎（v4）。
 
 契约（`pos-completer-pipe.c`）：每键 spawn 一次；stdin = 当前 preedit，stdout = 每行一个候选。
 
-v2 相对 v1 的三处改动（都有实测动机）：
-  1) **候选质量**：只保留 **GB2312 一级字（常用 3755 字）**，按 GB2312 码位排序（近似常用度），
-     彻底去掉「㩄橺」这类扩展区怪字；两段拼接只在两边都在常用集时才做，且每边最多取 2 个。
-  2) **延迟**：把「汉字→读音表反查」的结果缓存成 JSON（默认 /var/cache/elden-pinyin/index.json），
-     冷启动建表一次，之后每次 spawn 只读 JSON（实测 v1 冷 ~180 ms / v2 热 ~25 ms）。
-  3) **日志**：写到 `$XDG_RUNTIME_DIR/elden-pinyin-calls.log`（回退 /tmp，权限 0666），
-     避免「root 建的 /tmp 文件让用户会话写不进去」这种假阴性。
+v4 相对 v3 的三处改动（都有实测动机，见 `reports/ime-candidates-sjd-20261202.md`）：
+  1) **声调符号归一化**：`pypinyin.pinyin_dict` 的读音带调符号（`nǐ`/`cè`），v3 用 `[^a-z]` 直接剥字符
+     ⇒ 元音被剥掉，读音退化成 `n`/`zh`/`bn` 这类假音节（实测 53177 条读音中 52897 条被改坏：
+     217 个假音节键顶掉了 247 个真音节）。v4 先过声调表再剥字符（表与 `scripts/gen-pinyin-lexicon.py` 同）。
+  2) **简拼/混合匹配**：v3 只把「整串全拼」当 key，`sj`/`sjd`/`zjk` 这类首字母缩写**一个候选都没有**。
+     v4 按音节匹配（每音节允许只打前缀）⇒ 全拼、纯简拼、混合（`sj`/`shij`/`shijid`）都命中。
+  3) **跨 key 排序 + 去掉两段拼接兜底**：v3 简拼不存在、且没有词级候选时把 preedit 劈两半各取首字拼起来，
+     实测产出「凹们」（`wmen`）这种垃圾。v4 用 aux 索引（`scripts/gen-pinyin-aux.py` 从 rime 数据生成）
+     里的音节边界和词频给候选排序，垃圾兜底删除。
 
-词库（v3）：`/usr/share/elden-pinyin/shards/<首音节>.json` = CC-CEDICT 预编译（`scripts/gen-pinyin-lexicon.py`
-生成，jieba 词频排序）；分片缺失时自动退回「单字表 + 两段拼接」。
+数据（都在 `/usr/share/elden-pinyin`）：
+  · `shards/<首字母>.json` = CC-CEDICT 预编译（`scripts/gen-pinyin-lexicon.py`）；分片缺失时退回单字表；
+  · `aux/<首字母>.json` = {"syl": {全拼: "音节 音节"}, "w": {词: 词频}}；缺失时退回 pypinyin/DP 切分
+    （只影响简拼排序，全拼与单字不受影响）。
 
-环境变量：ELDEN_PINYIN_LIMIT（默认 9）、ELDEN_PINYIN_LEX（默认 /usr/share/elden-pinyin）、ELDEN_PINYIN_CACHE（缓存路径）、ELDEN_PINYIN_LOG（日志路径，`-` 关）。
+环境变量：ELDEN_PINYIN_LIMIT（默认 9；设备 `/etc/environment` 里是 20）、
+ELDEN_PINYIN_LEX（默认 /usr/share/elden-pinyin）、ELDEN_PINYIN_CACHE（缓存路径）、
+ELDEN_PINYIN_LOG（日志路径，`-` 关）。
 """
 import json
 import os
@@ -26,6 +32,19 @@ LIMIT = int(os.environ.get("ELDEN_PINYIN_LIMIT", "9"))
 CACHE = os.environ.get("ELDEN_PINYIN_CACHE", "/var/cache/elden-pinyin/index.json")
 _runtime = os.environ.get("XDG_RUNTIME_DIR") or "/tmp"
 LOG = os.environ.get("ELDEN_PINYIN_LOG", os.path.join(_runtime, "elden-pinyin-calls.log"))
+LEXDIR = os.environ.get("ELDEN_PINYIN_LEX", "/usr/share/elden-pinyin")
+# 缓存格式版本：单字表口径变了（v4 修声调）⇒ 换文件名，别让旧缓存继续生效
+VERSION = 4
+
+# 声调符号 → 基本字母（与 scripts/gen-pinyin-lexicon.py / gen-pinyin-aux.py 同口径）。
+TONE = str.maketrans({
+    "ā": "a", "á": "a", "ǎ": "a", "à": "a",
+    "ē": "e", "é": "e", "ě": "e", "è": "e",
+    "ī": "i", "í": "i", "ǐ": "i", "ì": "i",
+    "ō": "o", "ó": "o", "ǒ": "o", "ò": "o",
+    "ū": "u", "ú": "u", "ǔ": "u", "ù": "u",
+    "ǖ": "v", "ǘ": "v", "ǚ": "v", "ǜ": "v", "ü": "v",
+})
 
 # 高频单字首选项（pypinyin 字典顺序不是频率顺序：GB2312 码位序会把「哪」排在「你」前）
 PREFER = {
@@ -34,7 +53,7 @@ PREFER = {
     "xiao": "小", "shang": "上", "xia": "下", "tian": "天", "di": "地", "shui": "水",
     "huo": "火", "shan": "山", "kan": "看", "shuo": "说", "zuo": "做", "chi": "吃",
     "he": "喝", "lai": "来", "qu": "去", "gei": "给", "yao": "要", "hui": "会",
-    "neng": "能", "xiang": "想", "zhi": "知", "dao": "道", "shi2": "", "jian": "间",
+    "neng": "能", "xiang": "想", "zhi": "知", "dao": "道", "jian": "间",
 }
 
 WORDS = {
@@ -48,12 +67,12 @@ WORDS = {
     "weishenme": ["为什么"], "zenme": ["怎么"], "shenme": ["什么"], "keyi": ["可以"],
     "wenti": ["问题"], "fangan": ["方案"], "wendao": ["问道"], "yunxing": ["运行"],
     "shebei": ["设备"], "xitong": ["系统"], "wenjian": ["文件"], "mulu": ["目录"],
-    "shuchu": ["输出"], "shuru2": [], "jieshu": ["结束"], "kaishi": ["开始"],
+    "shuchu": ["输出"], "jieshu": ["结束"], "kaishi": ["开始"],
     "zhichi": ["支持"], "gengxin": ["更新"], "anzhuang": ["安装"], "qidong": ["启动"],
     "zhongduan": ["终端"], "wangluo": ["网络"], "lianjie": ["连接"], "duankai": ["断开"],
     "shezhi": ["设置"], "xuanxiang": ["选项"], "moren": ["默认"], "bianji": ["编辑"],
     "nimen": ["你们"], "women": ["我们"], "tamen": ["他们", "她们"], "womende": ["我们的"],
-    "nide": ["你的"], "wode": ["我的"], "shenme": ["什么"], "zenmeyang": ["怎么样"],
+    "nide": ["你的"], "wode": ["我的"], "zenmeyang": ["怎么样"],
 }
 
 
@@ -64,6 +83,11 @@ def is_common(ch):
     except UnicodeEncodeError:
         return False
     return len(b) == 2 and 0xB0 <= b[0] <= 0xD7
+
+
+def norm_syl(part):
+    """带调读音 → 基本字母音节（`nǐ` → `ni`；不先过 TONE 会把元音剥成 `n`）。"""
+    return re.sub(r"[^a-z]", "", part.strip().translate(TONE).lower())
 
 
 def build_index():
@@ -81,7 +105,7 @@ def build_index():
         if not is_common(ch):
             continue
         for part in str(val).split(","):
-            syl = re.sub(r"[^a-z]", "", part.strip().lower())
+            syl = norm_syl(part)
             if not syl:
                 continue
             lst = idx.setdefault(syl, [])
@@ -98,37 +122,48 @@ def build_index():
     return idx
 
 
-def _cache_paths():
+def _cache_paths(name):
     """两个落点：系统缓存（镜像预建、属主 = 桌面用户）→ 用户缓存（不可写时自动降级）。"""
-    out = [CACHE]
+    out = [os.path.join(os.path.dirname(CACHE), name)]
     home = os.environ.get("HOME") or ""
     if home:
-        out.append(os.path.join(home, ".cache", "elden-pinyin", "index.json"))
+        out.append(os.path.join(home, ".cache", "elden-pinyin", name))
     return out
 
 
-def load_index():
-    """先读缓存；没有就建表并尽力写缓存（任一落点可写即可）。"""
-    paths = _cache_paths()
-    for p in paths:
+def _load_cached(name):
+    for p in _cache_paths(name):
         try:
             with open(p, encoding="utf-8") as f:
                 d = json.load(f)
             if isinstance(d, dict) and d:
-                return d, True
+                return d
         except Exception:
             continue
-    idx = build_index()
-    for p in paths:
+    return None
+
+
+def _store_cached(name, blob):
+    for p in _cache_paths(name):
         try:
             os.makedirs(os.path.dirname(p), exist_ok=True)
-            tmp = p + ".%d.tmp" % os.getpid()
+            tmp = "%s.%d.tmp" % (p, os.getpid())
             with open(tmp, "w", encoding="utf-8") as f:
-                json.dump(idx, f, ensure_ascii=False, separators=(",", ":"))
+                json.dump(blob, f, ensure_ascii=False, separators=(",", ":"))
             os.replace(tmp, p)
-            break
+            return
         except Exception:
             continue
+
+
+def load_index():
+    """先读缓存；没有就建表并尽力写缓存（任一落点可写即可）。"""
+    name = "index-v%d.json" % VERSION
+    d = _load_cached(name)
+    if d is not None:
+        return d, True
+    idx = build_index()
+    _store_cached(name, idx)
     return idx, False
 
 
@@ -143,23 +178,111 @@ def log_invocation(raw, out, ms, cached):
         pass
 
 
-LEXDIR = os.environ.get("ELDEN_PINYIN_LEX", "/usr/share/elden-pinyin")
-
-
 def load_shard(text):
-    """读 CC-CEDICT 预编译分片（按首音节分文件）⇒ 单键只载 ~200–600 KB。
-
-    分片不存在（镜像未装词库）时返回空 dict，���自动退回「单字 + 两段拼接」的 v2 行为。
-    """
+    """读 CC-CEDICT 预编译分片（按首字母分文件）。缺分片返回空 dict（词库未装）。"""
     if not text:
         return {}, True
-    p = os.path.join(LEXDIR, "shards", text[0] + ".json")
     try:
-        with open(p, encoding="utf-8") as f:
+        with open(os.path.join(LEXDIR, "shards", text[0] + ".json"), encoding="utf-8") as f:
             d = json.load(f)
         return (d if isinstance(d, dict) else {}), True
     except Exception:
         return {}, False
+
+
+def load_aux(letter):
+    """读 aux 索引（音节边界 + 词频）。缺文件返回 None ⇒ 退回现场切分、只影响排序。"""
+    try:
+        with open(os.path.join(LEXDIR, "aux", letter + ".json"), encoding="utf-8") as f:
+            d = json.load(f)
+        if isinstance(d, dict) and d.get("syl"):
+            return d.get("syl") or {}, d.get("w") or {}
+    except Exception:
+        pass
+    return None
+
+
+def segment(key, n, sylls):
+    """把无分隔全拼切成恰好 n 个合法音节（长者优先 + 回溯）；切不开返回 None。"""
+    if n <= 0:
+        return None
+    best = {}
+
+    def walk(i, left):
+        if left == 0:
+            return [] if i == len(key) else None
+        slot = (i, left)
+        if slot in best:
+            return best[slot]
+        best[slot] = None
+        for ln in range(min(len(key) - i, 6), 0, -1):
+            piece = key[i:i + ln]
+            if piece not in sylls:
+                continue
+            rest = walk(i + ln, left - 1)
+            if rest is not None:
+                best[slot] = [piece] + rest
+                break
+        return best[slot]
+
+    return walk(0, n)
+
+
+def fallback_segs(letter, shard, idx):
+    """aux 缺失时的现场切分（pypinyin 定音优先，DP 兜底），缓存到 `<cache>/segs-<letter>.json`。"""
+    d = _load_cached("segs-v%d-%s.json" % (VERSION, letter))
+    if d is not None:
+        return d
+    try:
+        from pypinyin import lazy_pinyin  # type: ignore
+    except Exception:
+        lazy_pinyin = None
+    sylls = set(idx)
+    d = {}
+    for key, words in shard.items():
+        head = words[0] if words else ""
+        syls = None
+        if lazy_pinyin is not None and head:
+            try:
+                guess = [norm_syl(x) for x in lazy_pinyin(head)]
+            except Exception:
+                guess = None
+            if guess and all(guess) and "".join(guess) == key:
+                syls = guess
+        if syls is None:
+            syls = segment(key, len(head), sylls)
+        d[key] = " ".join(syls or [key])
+    _store_cached("segs-v%d-%s.json" % (VERSION, letter), d)
+    return d
+
+
+def match_syllables(text, syls):
+    """`text` 能否按「每音节至少打 1 个前缀字母」吃满 `syls`。
+
+    返回「松散度」= 没打全的音节吃掉的字母数（0 = 每个音节都打全了）；吃不饱/吃不完返回 None。
+    """
+    reach = {0: 0}
+    for syl in syls:
+        nxt = {}
+        slen = len(syl)
+        for i, full in reach.items():
+            for k in range(1, min(slen, len(text) - i) + 1):
+                if text[i:i + k] == syl[:k]:
+                    nf = full + (1 if k == slen else 0)
+                    if nxt.get(i + k, -1) < nf:
+                        nxt[i + k] = nf
+        if not nxt:
+            return None
+        reach = nxt
+    got = reach.get(len(text))
+    return None if got is None else len(text) - got
+
+
+def syllable_map(text, shard, idx, aux):
+    """{key: 音节串}；aux 缺位时现场切分。"""
+    if aux is not None:
+        return aux[0]
+    return fallback_segs(text[0], shard, idx)
 
 
 def main():
@@ -171,33 +294,39 @@ def main():
         return 0
     out = list(WORDS.get(text, []))          # 兜底：词库未装时也能用
     shard, lex_ok = load_shard(text)
-    for w in shard.get(text, []):            # 词级候选（词频降序）优先
-        if w not in out:
-            out.append(w)
-        if len(out) >= LIMIT:
-            break
+    aux = load_aux(text[0]) if shard else None
+    weights = aux[1] if aux else {}
+    if shard:
+        # 整串全拼精确命中；aux 给了词频就按词频重排（同 key 内词序原本只有 jieba 序）
+        exact = shard.get(text) or []
+        for w in sorted(exact, key=lambda w: -weights.get(w, 0)):
+            if w not in out:
+                out.append(w)
     idx, cached = load_index()
-    for ch in idx.get(text, [])[:LIMIT]:     # 整串当一个音节（单字）
+    for ch in idx.get(text, []):             # preedit 本身是一个完整音节 ⇒ 单字
         if ch not in out:
             out.append(ch)
         if len(out) >= LIMIT:
             break
-    # 两段拼接：**只在没有任何词级候选时**做
-    if not out and len(text) > 2:
-        for cut in (len(text) // 2, len(text) - 2, 2, 1):
-            if not (0 < cut < len(text)):
+    if shard and len(out) < LIMIT and text not in idx:
+        syls_by_key = syllable_map(text, shard, idx, aux)
+        cands = []
+        for key, sylstr in syls_by_key.items():
+            if key == text:
                 continue
-            a, b = text[:cut], text[cut:]
-            if idx.get(a) and idx.get(b):
-                for ca in idx[a][:1]:
-                    for cb in idx[b][:2]:
-                        w = ca + cb
-                        if w not in out:
-                            out.append(w)
-                        if len(out) >= LIMIT:
-                            break
-                    if len(out) >= LIMIT:
-                        break
+            syls = sylstr.split()
+            if len(syls) > len(text):        # 每音节至少吃 1 个字母 ⇒ 音节数不能超过 preedit 长度
+                continue
+            loose = match_syllables(text, syls)
+            if loose is None:
+                continue
+            words = shard.get(key) or []
+            for w in sorted(words, key=lambda w: -weights.get(w, 0))[:2]:
+                cands.append(((loose, -weights.get(w, 0), len(syls), key), w))
+        cands.sort(key=lambda c: c[0])
+        for _score, w in cands:
+            if w not in out:
+                out.append(w)
             if len(out) >= LIMIT:
                 break
     ms = (time.time() - t0) * 1000
