@@ -1,0 +1,14 @@
+file size      253952
+header_end     0x250
+cascade image  True
+limit (one header) 0x100
+
+descriptor          file_offs       sram   len word    payload  payload range / check
+header0[0x0]              592          0     130091     130092  [592, 130684) sram [0x0, 0x1fc2c) 
+header0[0xc]           139264    1048576      88255      88256  [139264, 227520) sram [0x100000, 0x1158c0) 
+header1[0xf0]               0    1136832        255        256  [0, 256) sram [0x1158c0, 0x1159c0) header copy: payload 256 == limit 256
+header1[0x1f0]            256    1137088        255        256  [256, 512) sram [0x1159c0, 0x115ac0) header copy: payload 256 == limit 256
+
+ILM sram end   0x1fc2c (0 + 130091 + 1)
+DLM sram end   0x1158c0 (0x100000 + 88255 + 1)
+DLM sram end value appears in the image at 0xf0

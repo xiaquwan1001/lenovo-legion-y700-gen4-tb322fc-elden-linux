@@ -1,0 +1,12 @@
+[lock] acquired（1 pid=306169）
+== final
+2026年 12月 02日 星期三 11:11:01 CST
+7.3.6-debug-vk189-suspend-ga6726a2def8f
+/sys/bus/spi/drivers/novatek-nvt36xxx-spi
+0
+1
+On
+0
+0
+-rw-r--r-- 1 root root 253952  9月28日 22:55 /lib/firmware/novatek_ts_csot_3k_fw.bin
+modules_in_dmesg=154
