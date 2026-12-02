@@ -1,0 +1,30 @@
+make[1]: 进入目录“/tmp/nvt-gate/drivers/input/touchscreen”
+  CC [M]  novatek-nvt-ts-core.o
+  CC [M]  novatek-nvt-ts-i2c.o
+  CC [M]  novatek-nvt-ts-spi.o
+  LD [M]  novatek-nvt-ts.o
+  MODPOST Module.symvers
+WARNING: /tmp/nvt-gate/Module.symvers is missing.
+         Modules may not have dependencies or modversions.
+         You may get many unresolved symbol errors.
+         You can set KBUILD_MODPOST_WARN=1 to turn errors into warning
+         if you want to proceed at your own risk.
+WARNING: modpost: novatek-nvt-ts-core.ko: symbol 'input_event' undefined!
+WARNING: modpost: novatek-nvt-ts-core.ko: symbol 'input_mt_report_slot_state' undefined!
+WARNING: modpost: novatek-nvt-ts-core.ko: symbol 'touchscreen_report_pos' undefined!
+WARNING: modpost: novatek-nvt-ts-core.ko: symbol 'input_mt_sync_frame' undefined!
+WARNING: modpost: novatek-nvt-ts-core.ko: symbol '_dev_warn' undefined!
+WARNING: modpost: novatek-nvt-ts-core.ko: symbol 'mutex_lock' undefined!
+WARNING: modpost: novatek-nvt-ts-core.ko: symbol 'input_device_enabled' undefined!
+WARNING: modpost: novatek-nvt-ts-core.ko: symbol 'mutex_unlock' undefined!
+WARNING: modpost: novatek-nvt-ts-core.ko: symbol 'disable_irq' undefined!
+WARNING: modpost: novatek-nvt-ts-core.ko: symbol '__ref_stack_chk_guard' undefined!
+WARNING: modpost: suppressed 41 unresolved symbol warnings because there were too many)
+  CC [M]  novatek-nvt-ts-core.mod.o
+  CC [M]  .module-common.o
+  CC [M]  novatek-nvt-ts.mod.o
+  CC [M]  novatek-nvt-ts-spi.mod.o
+  LD [M]  novatek-nvt-ts-core.ko
+  LD [M]  novatek-nvt-ts.ko
+  LD [M]  novatek-nvt-ts-spi.ko
+make[1]: 离开目录“/tmp/nvt-gate/drivers/input/touchscreen”

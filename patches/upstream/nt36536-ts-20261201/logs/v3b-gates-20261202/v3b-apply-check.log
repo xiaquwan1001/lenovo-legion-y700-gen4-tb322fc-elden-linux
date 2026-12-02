@@ -1,0 +1,7 @@
+[ok] 1/7 0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch
+[ok] 2/7 0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch
+[ok] 3/7 0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch
+[ok] 4/7 0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch
+[ok] 5/7 0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch
+[ok] 6/7 0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch
+[ok] 7/7 0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch

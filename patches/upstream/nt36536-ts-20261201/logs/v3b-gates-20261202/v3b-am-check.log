@@ -1,0 +1,9 @@
+am 1/7 OK  b6e5cd8d23ab5 Input: novatek-nvt-ts - add transport ops abstraction
+am 2/7 OK  61872d1042eb7 Input: novatek-nvt-ts - split bus independent core out
+am 3/7 OK  d6bec94c5bf0c Input: novatek-nvt-ts - add SPI bus support
+am 4/7 OK  76c148d3d0584 dt-bindings: input: novatek,nvt-ts - allow SPI wiring
+am 5/7 OK  4c0bf1254a050 Input: novatek-nvt-ts - add NT36536 packet decoding
+am 6/7 OK  ee326be9a4989 dt-bindings: input: novatek,nvt-ts - add the NT36536 compatible
+am 7/7 OK  eb889e0ba504d Input: novatek-nvt-ts - add no-flash firmware download
+--- 与造 patch 的分支比对（应空）---
+rc=0

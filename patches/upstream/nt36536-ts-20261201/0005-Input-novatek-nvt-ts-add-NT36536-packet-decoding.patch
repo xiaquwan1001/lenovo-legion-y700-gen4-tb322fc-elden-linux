@@ -1,13 +1,14 @@
-From 7fded75bb805cb6b56e6c2f0705ed7f3e49d5677 Mon Sep 17 00:00:00 2001
+From 02dfe604839b2dde3357156678592c8a2607f362 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 1 Dec 2026 16:35:03 +0800
-Subject: [PATCH v2 5/7] Input: novatek-nvt-ts - add NT36536 packet decoding
+Subject: [PATCH v3 5/7] Input: novatek-nvt-ts - add NT36536 packet decoding
 
 NT36xxx controllers differ from the NT11205 in the touch packet layout:
-the payload is 108 bytes followed by a checksum byte, records start at
-offset 1, coordinates are 16 bit big endian and the fifth byte of a record
-holds the contact width. They also have no parameter block, so the geometry
-comes from the device tree and the number of slots from the chip data.
+the report starts with the touch records and the checksum of their first
+64 bytes follows at offset 64, coordinates are 16 bit big endian and the
+fifth byte of a record holds the contact width. They also have no
+parameter block, so the geometry comes from the device tree and the
+number of slots from the chip data.
 
 Add a per chip report callback and move the NT11205 decoding behind it, add
 the NT36xxx decoding with its packet checksum, and make the parameter block
@@ -19,25 +20,47 @@ only adds the SPI match entries and the binding compatible.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
- .../input/touchscreen/novatek-nvt-ts-core.c   | 183 +++++++++++++++---
+Changes in v3:
+- include <linux/bitfield.h> for FIELD_GET(); it is currently only reachable
+  through architecture headers, so the file does not build on x86_64.
+- decode the touch records from the start of the report and checksum its
+  first 64 bytes: the first byte of a register read is the first report
+  byte, so the previous offsets shifted every record by one.
+- set up ABS_MT_TOUCH_MAJOR, otherwise the input core drops the width that
+  the NT36xxx decoder reports.
+- for controllers without a parameter block, set the X and Y capabilities
+  before touchscreen_parse_properties() so that the device tree geometry is
+  applied to them, and reject a device tree that carries none.
+- keep EXPORT_SYMBOL_GPL(nvt_nt36672a_ts_data) next to its definition.
+
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+
+ .../input/touchscreen/novatek-nvt-ts-core.c   | 190 +++++++++++++++---
  .../input/touchscreen/novatek-nvt-ts-i2c.c    |   2 +-
  .../input/touchscreen/novatek-nvt-ts-spi.c    |   4 +-
  drivers/input/touchscreen/novatek-nvt-ts.h    |  28 ++-
- 4 files changed, 178 insertions(+), 39 deletions(-)
+ 4 files changed, 185 insertions(+), 39 deletions(-)
 
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts-core.c b/drivers/input/touchscreen/novatek-nvt-ts-core.c
-index 747fa8bbe3157..f67170474c76e 100644
+index d0e2c8bf22157..d1035f6058ed6 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts-core.c
 +++ b/drivers/input/touchscreen/novatek-nvt-ts-core.c
-@@ -11,6 +11,7 @@
+@@ -9,8 +9,10 @@
+  * Copyright (c) 2023 Hans de Goede <hdegoede@redhat.com>
+  */
  
++#include <linux/bitfield.h>
  #include <linux/delay.h>
  #include <linux/interrupt.h>
 +#include <linux/irq.h>
  #include <linux/input/mt.h>
  #include <linux/module.h>
  #include <linux/property.h>
-@@ -31,9 +32,12 @@ static int nvt_ts_read_data(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t co
+@@ -31,9 +33,12 @@ static int nvt_ts_read_data(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t co
  	return data->bus_ops->read(data, reg, buf, count);
  }
  
@@ -52,7 +75,7 @@ index 747fa8bbe3157..f67170474c76e 100644
  	struct device *dev = data->dev;
  	int i, error, slot, x, y;
  	bool active;
-@@ -42,7 +46,7 @@ static irqreturn_t nvt_ts_irq(int irq, void *dev_id)
+@@ -42,7 +47,7 @@ static irqreturn_t nvt_ts_irq(int irq, void *dev_id)
  	error = nvt_ts_read_data(data, NVT_TS_TOUCH_START, data->buf,
  				 data->max_touches * NVT_TS_TOUCH_SIZE);
  	if (error)
@@ -61,7 +84,7 @@ index 747fa8bbe3157..f67170474c76e 100644
  
  	for (i = 0; i < data->max_touches; i++) {
  		touch = &data->buf[i * NVT_TS_TOUCH_SIZE];
-@@ -81,6 +85,76 @@ static irqreturn_t nvt_ts_irq(int irq, void *dev_id)
+@@ -81,6 +86,77 @@ static irqreturn_t nvt_ts_irq(int irq, void *dev_id)
  	input_mt_sync_frame(data->input);
  	input_sync(data->input);
  
@@ -70,22 +93,23 @@ index 747fa8bbe3157..f67170474c76e 100644
 +
 +/*
 + * NT36xxx checksum: the byte at NVT_TS_NT36XXX_CHECKSUM is the two's
-+ * complement of the sum of the first 64 payload bytes.
++ * complement of the sum of the first 64 bytes of the report.
 + */
 +static bool nvt_ts_nt36xxx_checksum_ok(const u8 *buf)
 +{
 +	u8 sum = 0;
 +	int i;
 +
-+	for (i = 1; i < NVT_TS_NT36XXX_CHECKSUM; i++)
++	for (i = 0; i < NVT_TS_NT36XXX_CHECKSUM; i++)
 +		sum += buf[i];
 +
 +	return (u8)(~sum + 1) == buf[NVT_TS_NT36XXX_CHECKSUM];
 +}
 +
 +/*
-+ * NT36xxx packet: 108 bytes of payload plus a checksum, records start at
-+ * offset 1, coordinates are 16 bit big endian and b[5] carries the width.
++ * NT36xxx packet: 6 byte touch records at the start of the report with the
++ * checksum at offset 64, coordinates are 16 bit big endian and b[5] carries
++ * the width.
 + */
 +static int nvt_ts_report_nt36xxx(struct nvt_ts_data *data)
 +{
@@ -103,7 +127,7 @@ index 747fa8bbe3157..f67170474c76e 100644
 +	}
 +
 +	for (i = 0; i < data->max_touches; i++) {
-+		const u8 *touch = &data->buf[1 + i * NVT_TS_TOUCH_SIZE];
++		const u8 *touch = &data->buf[i * NVT_TS_TOUCH_SIZE];
 +		u8 state = FIELD_GET(NVT_TS_TOUCH_TYPE_MASK, touch[0]);
 +		unsigned int id = (touch[0] >> NVT_TS_TOUCH_SLOT_SHIFT) - 1;
 +		unsigned int x, y, width;
@@ -138,7 +162,7 @@ index 747fa8bbe3157..f67170474c76e 100644
  	return IRQ_HANDLED;
  }
  
-@@ -137,9 +211,10 @@ int nvt_ts_resume(struct device *dev)
+@@ -137,9 +213,10 @@ int nvt_ts_resume(struct device *dev)
  EXPORT_SYMBOL_GPL(nvt_ts_resume);
  
  int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
@@ -150,7 +174,7 @@ index 747fa8bbe3157..f67170474c76e 100644
  	int error, width, height, irq_type;
  	struct nvt_ts_data *data;
  	struct input_dev *input;
-@@ -157,6 +232,7 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+@@ -157,6 +234,7 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
  
  	data->dev = dev;
  	data->bus_ops = bus_ops;
@@ -158,7 +182,7 @@ index 747fa8bbe3157..f67170474c76e 100644
  	data->irq = irq;
  
  	/*
-@@ -187,33 +263,52 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+@@ -191,33 +269,52 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
  
  	/* Wait for controller to come out of reset before params read */
  	msleep(100);
@@ -233,7 +257,7 @@ index 747fa8bbe3157..f67170474c76e 100644
  	input = devm_input_allocate_device(dev);
  	if (!input)
  		return -ENOMEM;
-@@ -223,9 +318,17 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+@@ -227,9 +324,22 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
  	input->open = nvt_ts_start;
  	input->close = nvt_ts_stop;
  
@@ -241,19 +265,24 @@ index 747fa8bbe3157..f67170474c76e 100644
 -	input_set_abs_params(input, ABS_MT_POSITION_Y, 0, height - 1, 0, 0);
 +	if (width)
 +		input_set_abs_params(input, ABS_MT_POSITION_X, 0, width - 1, 0, 0);
++	else
++		input_set_capability(input, EV_ABS, ABS_MT_POSITION_X);
 +	if (height)
 +		input_set_abs_params(input, ABS_MT_POSITION_Y, 0, height - 1, 0, 0);
++	else
++		input_set_capability(input, EV_ABS, ABS_MT_POSITION_Y);
++	input_set_abs_params(input, ABS_MT_TOUCH_MAJOR, 0, 255, 0, 0);
++
  	touchscreen_parse_properties(input, true, &data->prop);
-+	if (!width)
-+		input_set_abs_params(input, ABS_MT_POSITION_X, 0,
-+				     data->prop.max_x - 1, 0, 0);
-+	if (!height)
-+		input_set_abs_params(input, ABS_MT_POSITION_Y, 0,
-+				     data->prop.max_y - 1, 0, 0);
++	if (!input_abs_get_max(input, ABS_MT_POSITION_X) ||
++	    !input_abs_get_max(input, ABS_MT_POSITION_Y)) {
++		dev_err(dev, "touchscreen-size-x and/or -y missing\n");
++		return -EINVAL;
++	}
  
  	error = input_mt_init_slots(input, data->max_touches,
  				    INPUT_MT_DIRECT | INPUT_MT_DROP_UNUSED);
-@@ -235,9 +338,13 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+@@ -239,9 +349,13 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
  	data->input = input;
  	input_set_drvdata(input, data);
  
@@ -269,7 +298,7 @@ index 747fa8bbe3157..f67170474c76e 100644
  					  name, data);
  	if (error) {
  		dev_err(dev, "failed to request irq: %d\n", error);
-@@ -254,15 +361,27 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+@@ -258,16 +372,28 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
  }
  EXPORT_SYMBOL_GPL(nvt_ts_probe);
  
@@ -284,8 +313,9 @@ index 747fa8bbe3157..f67170474c76e 100644
 +const struct nvt_ts_chip_data nvt_nt36672a_ts_data = {
  	.chip_id = 0x08,
 +	.report_touches = nvt_ts_report_nt11205,
-+};
-+
+ };
+ EXPORT_SYMBOL_GPL(nvt_nt36672a_ts_data);
+ 
 +/*
 + * NT36xxx parts have no parameter block and (in the no-flash variants) need
 + * their firmware downloaded by the host, so max_touches comes from here.
@@ -293,12 +323,12 @@ index 747fa8bbe3157..f67170474c76e 100644
 +const struct nvt_ts_chip_data nvt_nt36536_ts_data = {
 +	.max_touches = NVT_TS_MAX_TOUCHES,
 +	.report_touches = nvt_ts_report_nt36xxx,
- };
- EXPORT_SYMBOL_GPL(nvt_nt36672a_ts_data);
++};
 +EXPORT_SYMBOL_GPL(nvt_nt36536_ts_data);
- 
++
  MODULE_DESCRIPTION("Novatek NVT touchscreen core driver");
  MODULE_AUTHOR("Hans de Goede <hdegoede@redhat.com>");
+ MODULE_LICENSE("GPL");
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts-i2c.c b/drivers/input/touchscreen/novatek-nvt-ts-i2c.c
 index 8991a0d531a45..1dec7bbba7cec 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts-i2c.c
@@ -313,10 +343,10 @@ index 8991a0d531a45..1dec7bbba7cec 100644
  	if (!chip)
  		return -EINVAL;
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts-spi.c b/drivers/input/touchscreen/novatek-nvt-ts-spi.c
-index c937e51d4b995..a5939337f9fb3 100644
+index 8840e764623d3..4691b97a7e523 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts-spi.c
 +++ b/drivers/input/touchscreen/novatek-nvt-ts-spi.c
-@@ -34,7 +34,7 @@ static const struct nvt_ts_bus_ops nvt_ts_spi_bus_ops = {
+@@ -61,7 +61,7 @@ static const struct nvt_ts_bus_ops nvt_ts_spi_bus_ops = {
  
  static int nvt_ts_spi_probe(struct spi_device *spi)
  {
@@ -325,7 +355,7 @@ index c937e51d4b995..a5939337f9fb3 100644
  
  	if (!chip)
  		return -EINVAL;
-@@ -45,6 +45,7 @@ static int nvt_ts_spi_probe(struct spi_device *spi)
+@@ -72,6 +72,7 @@ static int nvt_ts_spi_probe(struct spi_device *spi)
  
  static const struct of_device_id nvt_ts_spi_of_match[] = {
  	{ .compatible = "novatek,nt11205-ts", .data = &nvt_nt11205_ts_data },
@@ -333,7 +363,7 @@ index c937e51d4b995..a5939337f9fb3 100644
  	{ .compatible = "novatek,nt36672a-ts", .data = &nvt_nt36672a_ts_data },
  	{ }
  };
-@@ -52,6 +53,7 @@ MODULE_DEVICE_TABLE(of, nvt_ts_spi_of_match);
+@@ -79,6 +80,7 @@ MODULE_DEVICE_TABLE(of, nvt_ts_spi_of_match);
  
  static const struct spi_device_id nvt_ts_spi_id[] = {
  	{ .name = "nt11205-ts", .driver_data = (unsigned long)&nvt_nt11205_ts_data },
@@ -342,16 +372,16 @@ index c937e51d4b995..a5939337f9fb3 100644
  	{ }
  };
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts.h b/drivers/input/touchscreen/novatek-nvt-ts.h
-index 096f7ade4f513..286b96155970b 100644
+index 096f7ade4f513..d82a68b7b0b52 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts.h
 +++ b/drivers/input/touchscreen/novatek-nvt-ts.h
 @@ -32,6 +32,13 @@
  #define NVT_TS_MAX_TOUCHES		10
  #define NVT_TS_MAX_SIZE			4096
  
-+/* NT36xxx reports a 108 byte packet plus a checksum at offset 65 */
++/* NT36xxx touch report: 109 bytes, the first 64 covered by the checksum */
 +#define NVT_TS_NT36XXX_PACKET_SIZE	109
-+#define NVT_TS_NT36XXX_CHECKSUM	65
++#define NVT_TS_NT36XXX_CHECKSUM		64
 +
 +/* Large enough for every packet this driver reads */
 +#define NVT_TS_MAX_PACKET		NVT_TS_NT36XXX_PACKET_SIZE
@@ -406,6 +436,3 @@ index 096f7ade4f513..286b96155970b 100644
 +extern const struct nvt_ts_chip_data nvt_nt36536_ts_data;
  
  #endif /* _NOVATEK_NVT_TS_H */
--- 
-2.53.0
-

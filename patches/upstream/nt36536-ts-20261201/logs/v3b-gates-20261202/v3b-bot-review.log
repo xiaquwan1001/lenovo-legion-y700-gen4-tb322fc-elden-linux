@@ -1,0 +1,87 @@
+数据来源：net=14
+小结：1 个目标，未核 0，机器人结论 17 条（未处理 0：High 0 / Medium 0 / Low 0）
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn key=aae9a4dfd0e1c5e3
+  Input: missing dev_set_drvdata() in nvt_ts_probe() causes
+  状态: 已处理
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn key=66d7a60755f6e7e0
+  Input: novatek-nvt-ts: NULL deref in suspend/resume due to
+  状态: 已处理
+[Medium] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn key=39330c908502ebef
+  Input: novatek-nvt-ts: broken ID-table match data lookup in
+  状态: 已处理
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn key=5ac1100dd938a066
+  Input: novatek-nvt-ts - broken X/Y axis setup in nvt_ts_probe()
+  状态: 已处理
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn key=170b1dbb16b50fbf
+  Input: novatek-nvt-ts - missing dev_set_drvdata() in
+  状态: 已处理
+[Medium] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn key=eedb7529d7ce6975
+  Input: novatek-nvt-ts - missing ABS_MT_TOUCH_MAJOR setup in
+  状态: 已处理
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn key=d0e66e9f9b10293a
+  Input: novatek-nvt-ts - DMA from stack in nvt_ts_spi_write()
+  状态: 已处理
+[Medium] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn key=5b7101a1ea69767b
+  Input: novatek-nvt-ts - unbalanced IRQ/regulators if
+  状态: 已处理
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn key=d01d6c6c1fecbed1
+  Input: novatek-nvt-ts: broken DT axis setup in nvt_ts_probe()
+  状态: 已处理
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn key=3da0ca16623ae76f
+  Input: novatek-nvt-ts: missing linux/bitfield.h include for
+  状态: 已处理
+[Medium] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn key=0ec9351ea2687338
+  Input: novatek-nvt-ts: unregistered ABS_MT_TOUCH_MAJOR in
+  状态: 已处理
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn key=993aa7f0ae4bd8bc
+  Input: novatek-nvt-ts - wrong descriptor offsets in
+  状态: 已处理
+[Medium] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn key=fcded88bcd0c48d1
+  Input: novatek-nvt-ts - unbalanced disable in nvt_ts_stop()
+  状态: 已处理
+[Low] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn key=28f1a8344eabf871
+  Input: novatek-nvt-ts - use __free() in firmware upload helpers
+  状态: 已处理
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn key=20863e3b63ea8186
+  Input: novatek-nvt-ts - missing linux/bitfield.h include in
+  状态: 已处理
+[High] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn key=a89f080b765d436d
+  Input: novatek-nvt-ts: off-by-one payload offset in
+  状态: 已处理
+[Medium] nt36536-ts-20261201
+  来自 sashiko-bot@kernel.org
+  mid=20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn key=d123e9f4148a5c08
+  Input: novatek-nvt-ts - unregistered ABS_MT_TOUCH_MAJOR axis
+  状态: 已处理

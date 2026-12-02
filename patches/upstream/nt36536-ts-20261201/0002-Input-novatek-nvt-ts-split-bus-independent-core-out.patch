@@ -1,7 +1,7 @@
-From 96df034dee83a0c8c504fdd0b13db385e8e25382 Mon Sep 17 00:00:00 2001
+From 3c519d3f9dd8c7d469182627faea1111ccc9e00b Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 1 Dec 2026 16:14:03 +0800
-Subject: [PATCH v2 2/7] Input: novatek-nvt-ts - split bus independent core out
+Subject: [PATCH v3 2/7] Input: novatek-nvt-ts - split bus independent core out
 
 Prepare for controllers that can be wired to SPI as well as I2C: move the
 link independent part (parameter parsing, event decoding, open/close, PM)
@@ -10,12 +10,19 @@ i2c_driver in novatek-nvt-ts-i2c.c, and share the private data structure
 through novatek-nvt-ts.h.
 
 The module is still built as novatek-nvt-ts.ko from the same Kconfig
-symbol, so existing users see no change.
+symbol, so existing users see no change.  The reset line is optional in the
+binding, so probe no longer fails on boards that reset the controller in
+band.
 
 Update the MAINTAINERS file pattern to cover the new files.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
+Changes in v3:
+- make the reset GPIO optional: the binding does not require it, and these
+  controllers are reset in band rather than through a GPIO.  A missing GPIO
+  is fine for gpiod_set_value_cansleep(), so the power sequences are unchanged.
+
 Changes in v2:
 - set the bus device driver data with dev_set_drvdata() so that
   dev_get_drvdata() in nvt_ts_suspend()/nvt_ts_resume() returns the private
@@ -24,12 +31,19 @@ Changes in v2:
 - resolve the per controller data in the bus glue and pass it to the core:
   device_get_match_data() only consults OF/ACPI match tables and returns
   NULL for a device matched through the i2c_device_id table.
+
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+
  MAINTAINERS                                   |   2 +-
  drivers/input/touchscreen/Makefile            |   1 +
- ...novatek-nvt-ts.c => novatek-nvt-ts-core.c} | 159 +++---------------
- .../input/touchscreen/novatek-nvt-ts-i2c.c    |  87 ++++++++++
+ ...novatek-nvt-ts.c => novatek-nvt-ts-core.c} | 165 +++---------------
+ .../input/touchscreen/novatek-nvt-ts-i2c.c    |  87 +++++++++
  drivers/input/touchscreen/novatek-nvt-ts.h    |  81 +++++++++
- 5 files changed, 191 insertions(+), 139 deletions(-)
+ 5 files changed, 196 insertions(+), 140 deletions(-)
  rename drivers/input/touchscreen/{novatek-nvt-ts.c => novatek-nvt-ts-core.c} (60%)
  create mode 100644 drivers/input/touchscreen/novatek-nvt-ts-i2c.c
  create mode 100644 drivers/input/touchscreen/novatek-nvt-ts.h
@@ -63,7 +77,7 @@ diff --git a/drivers/input/touchscreen/novatek-nvt-ts.c b/drivers/input/touchscr
 similarity index 60%
 rename from drivers/input/touchscreen/novatek-nvt-ts.c
 rename to drivers/input/touchscreen/novatek-nvt-ts-core.c
-index d1aa42533db2a..2f363f17e1462 100644
+index d1aa42533db2a..aaa121d1f963b 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts.c
 +++ b/drivers/input/touchscreen/novatek-nvt-ts-core.c
 @@ -1,44 +1,23 @@
@@ -244,7 +258,20 @@ index d1aa42533db2a..2f363f17e1462 100644
  
  	/*
  	 * VCC is the analog voltage supply
-@@ -303,8 +216,8 @@ static int nvt_ts_probe(struct i2c_client *client)
+@@ -262,7 +175,11 @@ static int nvt_ts_probe(struct i2c_client *client)
+ 		return error;
+ 	}
+ 
+-	data->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
++	/*
++	 * The reset line is optional: some boards reset the controller in band
++	 * and have no such GPIO.  gpiod_set_value_cansleep() ignores NULL.
++	 */
++	data->reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
+ 	error = PTR_ERR_OR_ZERO(data->reset_gpio);
+ 	if (error) {
+ 		regulator_bulk_disable(ARRAY_SIZE(data->regulators), data->regulators);
+@@ -303,8 +220,8 @@ static int nvt_ts_probe(struct i2c_client *client)
  	if (!input)
  		return -ENOMEM;
  
@@ -255,7 +282,7 @@ index d1aa42533db2a..2f363f17e1462 100644
  	input->open = nvt_ts_start;
  	input->close = nvt_ts_stop;
  
-@@ -323,7 +236,7 @@ static int nvt_ts_probe(struct i2c_client *client)
+@@ -323,7 +240,7 @@ static int nvt_ts_probe(struct i2c_client *client)
  	error = devm_request_threaded_irq(dev, data->irq, NULL, nvt_ts_irq,
  					  IRQF_ONESHOT | IRQF_NO_AUTOEN |
  						nvt_ts_irq_type[irq_type],
@@ -264,7 +291,7 @@ index d1aa42533db2a..2f363f17e1462 100644
  	if (error) {
  		dev_err(dev, "failed to request irq: %d\n", error);
  		return error;
-@@ -338,40 +251,10 @@ static int nvt_ts_probe(struct i2c_client *client)
+@@ -338,40 +255,10 @@ static int nvt_ts_probe(struct i2c_client *client)
  	return 0;
  }
  
@@ -487,6 +514,3 @@ index 0000000000000..096f7ade4f513
 +extern const struct nvt_ts_i2c_chip_data nvt_nt36672a_ts_data;
 +
 +#endif /* _NOVATEK_NVT_TS_H */
--- 
-2.53.0
-

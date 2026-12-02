@@ -5,7 +5,13 @@
 # NT36536 解码 / binding(compatible) / no-flash 固件下载）；每枚都过了 README §3 的四道门。
 # **v2（同日）**：0002 在 probe 里补 `dev_set_drvdata()`——v1 删了 `i2c_set_clientdata()` 却没替身，
 #   suspend/resume 的 `dev_get_drvdata()` 拿到 NULL（sashiko [High]），修法与证据见
-#   reports/nt36536-ts-v2-botfix-20261202.md；7 枚 Subject 均改 `[PATCH v2 N/7]`（断言用 $VER）。
+#   reports/nt36536-ts-v2-botfix-20261202.md。
+# **v3（同日）**：v2 的机器人评审逐条定真伪后修 6 条真缺陷（0005/0007 为引入点），1 条误报只改注释；
+#   逐条判定与门禁原文见 reports/nt36536-ts-v3-bottriage-20261202.md；Subject 均 `[PATCH v3 N/7]`。
+# **v3b（同日，版本号仍 v3）**：真机热插拔实测的三处缺陷修进同一批 —— 0003 改单枚全双工 SPI 读帧、
+#   0002 reset GPIO 改 `_optional`、0007 trim 不匹配补 `dev_err`；供电两路判定不改代码。
+#   门禁重跑日志 = patches/upstream/nt36536-ts-20261201/logs/v3b-gates-20261202/，
+#   报告 = reports/nt36536-ts-v3b-hardware-fixes-20261202.md。
 # 口径来源：reports/novatek-touch-upstream-prep-20261201.md（先例审计）、TASKS/UPSTREAM.md G-E3。
 # 第 7 枚的写法依据 = Konrad Dybcio 2026-12-01T13:31:43Z 的裁决（方案 (b)：DT 里 firmware-name，
 # blob 由用户/发行版自备）—— 原文与抓取记录见 reports/nt36536-ts-patch7-20261202.md。
@@ -61,7 +67,7 @@ CC="linux-input@vger.kernel.org,devicetree@vger.kernel.org,linux-kernel@vger.ker
 CC="$CC,robh@kernel.org,krzk+dt@kernel.org,conor+dt@kernel.org"
 CC="$CC,konrad.dybcio@oss.qualcomm.com,kholk11@gmail.com,gchan9527@gmail.com"
 EXPECT=7
-VER=2      # 系列版本：v2 = 修 sashiko [High] 缺 dev_set_drvdata()（reports/nt36536-ts-v2-botfix-20261202.md）
+VER=3      # 系列版本：v3 = 逐条处理 sashiko 的 10 条结论（reports/nt36536-ts-v3-bottriage-20261202.md）
 
 mapfile -t PATCHES < <(ls -1 00[0-9][0-9]-*.patch 2>/dev/null | sort)
 

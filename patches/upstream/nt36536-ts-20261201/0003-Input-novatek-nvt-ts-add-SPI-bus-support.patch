@@ -1,31 +1,43 @@
-From 8b88e8f1bc39e383e60ecc8fc08bdddaa640480f Mon Sep 17 00:00:00 2001
+From c468f3dd092c7a67d3c3850e4aede015bea75c64 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 1 Dec 2026 16:22:11 +0800
-Subject: [PATCH v2 3/7] Input: novatek-nvt-ts - add SPI bus support
+Subject: [PATCH v3 3/7] Input: novatek-nvt-ts - add SPI bus support
 
 Some boards wire the same controllers to SPI instead of I2C. Add an
-spi_driver that reuses the bus independent core: the register address byte
-is followed
-by one dummy byte and the payload is clocked out afterwards, so a read is a
-single spi_write_then_read() message.
+spi_driver that reuses the bus independent core: a read is one full-duplex
+transfer that clocks out the register address byte and one dummy byte while
+the payload is clocked in behind them.
 
 Since the core is now shared between the I2C and the SPI module, build it
 as a separate hidden Kconfig symbol (TOUCHSCREEN_NOVATEK_NVT_TS_CORE) that
-is selected
-by both, and export the probe, the PM callbacks and the per chip data.
+is selected by both, and export the probe, the PM callbacks and the per
+chip data.
 
 The I2C module name and its Kconfig symbol are unchanged.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
+Changes in v3:
+- read with a single full-duplex transfer instead of spi_write_then_read():
+  the address byte and one dummy byte are clocked out while the payload is
+  clocked in.  Split into two transfers, the controller returns the bytes it
+  was sent instead of the payload.
+
 Changes in v2: use spi_get_device_match_data() in the SPI glue and pass the
 result into the core; device_get_match_data() returns NULL for a device
 matched through spi_device_id, so the probe failed with -EINVAL.
- drivers/input/touchscreen/Kconfig             | 16 ++++
- drivers/input/touchscreen/Makefile            |  4 +-
- .../input/touchscreen/novatek-nvt-ts-core.c   |  9 +++
- .../input/touchscreen/novatek-nvt-ts-spi.c    | 76 +++++++++++++++++++
- 4 files changed, 104 insertions(+), 1 deletion(-)
+
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+
+ drivers/input/touchscreen/Kconfig             |  16 +++
+ drivers/input/touchscreen/Makefile            |   4 +-
+ .../input/touchscreen/novatek-nvt-ts-core.c   |   9 ++
+ .../input/touchscreen/novatek-nvt-ts-spi.c    | 103 ++++++++++++++++++
+ 4 files changed, 131 insertions(+), 1 deletion(-)
  create mode 100644 drivers/input/touchscreen/novatek-nvt-ts-spi.c
 
 diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscreen/Kconfig
@@ -82,7 +94,7 @@ index d7b4bae24c409..9656a21759865 100644
  obj-$(CONFIG_TOUCHSCREEN_HP7XX)		+= jornada720_ts.o
  obj-$(CONFIG_TOUCHSCREEN_IPAQ_MICRO)	+= ipaq-micro-ts.o
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts-core.c b/drivers/input/touchscreen/novatek-nvt-ts-core.c
-index 2f363f17e1462..747fa8bbe3157 100644
+index aaa121d1f963b..d0e2c8bf22157 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts-core.c
 +++ b/drivers/input/touchscreen/novatek-nvt-ts-core.c
 @@ -121,6 +121,7 @@ int nvt_ts_suspend(struct device *dev)
@@ -101,7 +113,7 @@ index 2f363f17e1462..747fa8bbe3157 100644
  
  int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
  		 const struct nvt_ts_i2c_chip_data *chip, int irq,
-@@ -250,11 +252,18 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+@@ -254,11 +256,18 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
  
  	return 0;
  }
@@ -122,10 +134,10 @@ index 2f363f17e1462..747fa8bbe3157 100644
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts-spi.c b/drivers/input/touchscreen/novatek-nvt-ts-spi.c
 new file mode 100644
-index 0000000000000..c937e51d4b995
+index 0000000000000..8840e764623d3
 --- /dev/null
 +++ b/drivers/input/touchscreen/novatek-nvt-ts-spi.c
-@@ -0,0 +1,76 @@
+@@ -0,0 +1,103 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later
 +/*
 + * Novatek NVT touchscreen controller - SPI bus glue
@@ -138,6 +150,7 @@ index 0000000000000..c937e51d4b995
 + */
 +
 +#include <linux/module.h>
++#include <linux/slab.h>
 +#include <linux/spi/spi.h>
 +
 +#include "novatek-nvt-ts.h"
@@ -146,14 +159,40 @@ index 0000000000000..c937e51d4b995
 +			   size_t count)
 +{
 +	struct spi_device *spi = to_spi_device(data->dev);
-+	u8 cmd[2] = { reg & 0x7f, 0 };
++	struct spi_transfer xfer = { };
++	u8 *tx, *rx;
++	int error;
 +
 +	/*
-+	 * One message so that the chip select stays asserted between the
-+	 * address/dummy bytes and the payload; spi_write_then_read() bounces
-+	 * the buffers when the controller cannot DMA from them.
++	 * The read has to be one full-duplex transfer: the address byte and one
++	 * dummy byte go out while the payload comes in.  Split into a write and
++	 * a read transfer the controller hands back the bytes it was sent
++	 * instead of the payload.
++	 *
++	 * Both buffers are mapped for DMA as is, so neither the caller's buffer
++	 * nor a stack buffer can be used.
 +	 */
-+	return spi_write_then_read(spi, cmd, sizeof(cmd), buf, count);
++	tx = kmalloc(count + 2, GFP_KERNEL);
++	rx = kmalloc(count + 2, GFP_KERNEL);
++	if (!tx || !rx) {
++		error = -ENOMEM;
++		goto out;
++	}
++
++	memset(tx, 0, count + 2);
++	tx[0] = reg & 0x7f;
++	xfer.tx_buf = tx;
++	xfer.rx_buf = rx;
++	xfer.len = count + 2;
++
++	error = spi_sync_transfer(spi, &xfer, 1);
++	if (!error)
++		memcpy(buf, rx + 2, count);
++out:
++	kfree(rx);
++	kfree(tx);
++
++	return error;
 +}
 +
 +static const struct nvt_ts_bus_ops nvt_ts_spi_bus_ops = {
@@ -202,6 +241,3 @@ index 0000000000000..c937e51d4b995
 +MODULE_DESCRIPTION("Novatek NVT touchscreen SPI driver");
 +MODULE_AUTHOR("Hans de Goede <hdegoede@redhat.com>");
 +MODULE_LICENSE("GPL");
--- 
-2.53.0
-

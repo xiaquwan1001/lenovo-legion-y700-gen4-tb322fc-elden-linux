@@ -1,0 +1,14 @@
+make[1]: 进入目录“/tmp/nvt-v2probe/drivers/input/touchscreen”
+  CC [M]  novatek-nvt-ts-core.o
+  CC [M]  novatek-nvt-ts-i2c.o
+  CC [M]  novatek-nvt-ts-spi.o
+novatek-nvt-ts-core.c: In function ‘nvt_ts_report_nt36xxx’:
+novatek-nvt-ts-core.c:135:28: error: implicit declaration of function ‘FIELD_GET’ [-Wimplicit-function-declaration]
+  135 |                 u8 state = FIELD_GET(NVT_TS_TOUCH_TYPE_MASK, touch[0]);
+      |                            ^~~~~~~~~
+make[3]: *** [/tmp/nvt-v2probe/scripts/Makefile.build:290：novatek-nvt-ts-core.o] 错误 1
+make[3]: *** 正在等待未完成的任务....
+make[2]: *** [/tmp/nvt-v2probe/Makefile:2244：.] 错误 2
+make[1]: *** [/tmp/nvt-v2probe/Makefile:248：__sub-make] 错误 2
+make[1]: 离开目录“/tmp/nvt-v2probe/drivers/input/touchscreen”
+make: *** [Makefile:248：__sub-make] 错误 2

@@ -1,0 +1,46 @@
+===== 0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch
+total: 0 errors, 0 warnings, 0 checks, 137 lines checked
+
+/home/xuqianhui/y700-elden/patches/upstream/nt36536-ts-20261201/0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch has no obvious style problems and is ready for submission.
+===== 0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch
+total: 0 errors, 0 warnings, 0 checks, 397 lines checked
+
+/home/xuqianhui/y700-elden/patches/upstream/nt36536-ts-20261201/0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch has no obvious style problems and is ready for submission.
+===== 0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch
+WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+#136: 
+new file mode 100644
+
+total: 0 errors, 1 warnings, 0 checks, 177 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+/home/xuqianhui/y700-elden/patches/upstream/nt36536-ts-20261201/0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+===== 0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch
+total: 0 errors, 0 warnings, 0 checks, 31 lines checked
+
+/home/xuqianhui/y700-elden/patches/upstream/nt36536-ts-20261201/0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch has no obvious style problems and is ready for submission.
+===== 0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch
+total: 0 errors, 0 warnings, 0 checks, 359 lines checked
+
+/home/xuqianhui/y700-elden/patches/upstream/nt36536-ts-20261201/0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch has no obvious style problems and is ready for submission.
+===== 0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch
+total: 0 errors, 0 warnings, 0 checks, 7 lines checked
+
+/home/xuqianhui/y700-elden/patches/upstream/nt36536-ts-20261201/0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch has no obvious style problems and is ready for submission.
+===== 0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch
+WARNING: DT binding docs and includes should be a separate patch. See: Documentation/devicetree/bindings/submitting-patches.rst
+
+total: 0 errors, 1 warnings, 0 checks, 669 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+/home/xuqianhui/y700-elden/patches/upstream/nt36536-ts-20261201/0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.

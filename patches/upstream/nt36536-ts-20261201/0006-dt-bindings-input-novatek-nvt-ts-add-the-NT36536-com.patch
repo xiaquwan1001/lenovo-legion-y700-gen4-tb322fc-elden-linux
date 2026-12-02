@@ -1,7 +1,7 @@
-From 52b8393f5d8b3bd895c57cf2e5285a4265dc065a Mon Sep 17 00:00:00 2001
+From 0236f80b82d204b7fa43ba6a17e72252fe32bb10 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 1 Dec 2026 16:35:03 +0800
-Subject: [PATCH v2 6/7] dt-bindings: input: novatek,nvt-ts - add the NT36536
+Subject: [PATCH v3 6/7] dt-bindings: input: novatek,nvt-ts - add the NT36536
  compatible
 
 The NT36536 uses the same register space and SPI framing as the parts
@@ -9,6 +9,13 @@ already described here, it just reports a different touch packet layout.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
+
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+
  .../devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml    | 1 +
  1 file changed, 1 insertion(+)
 
@@ -24,6 +31,3 @@ index f1992c1fb76e1..4b6b05397fee3 100644
        - novatek,nt36672a-ts
  
    reg:
--- 
-2.53.0
-

@@ -23,11 +23,17 @@
 `i2c_get_match_data()`/`spi_get_device_match_data()`。逐条判定与门禁原文 =
 `reports/nt36536-ts-v3-bottriage-20261202.md`（v2 之前的变化见 `reports/nt36536-ts-v2-botfix-20261202.md`）。
 
+**v3b（同日追加，版本号仍是 v3）**：把真机热插拔实测暴露的三处缺陷修进同一批 —— 0003 的 SPI 读改
+**单枚全双工 transfer**（地址 + 1 dummy 出、载荷自 `rx+2` 进；原 `spi_write_then_read()` 两段在本板回读 tx 字节）、
+0002 的 reset GPIO 改 `devm_gpiod_get_optional()`、0007 的 trim 不匹配补一条 `dev_err`。
+供电两路**判定不改代码**（DT 平台 dummy regulator 已使 probe 不失败；依据与两案权衡见
+`reports/nt36536-ts-v3b-hardware-fixes-20261202.md`）。六道门全部重跑，原始日志在 `logs/v3b-gates-20261202/`。
+
 | # | 文件 | 内容 | 门禁 |
 |---|---|---|---|
 | 1/ | `0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch` | 把寄存器读抽成 `struct nvt_ts_bus_ops`；`nvt_ts_data` 存 `dev`/`irq`/`bus_ops`；IRQ、open/close、PM 不再回摸 `i2c_client`。**对现有 I2C 设备零行为变化** | 7.4-rc5 上 `git apply --check` rc=0；arm64 `W=1` 编译 **0 warning**；`checkpatch --strict` **0E/0W** |
 | 2/ | `0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch` | 拆 `novatek-nvt-ts-core.c`（参数解析/解码/开关/PM）+ `novatek-nvt-ts-i2c.c`（i2c 读 + probe + ids + `module_i2c_driver`）+ `novatek-nvt-ts.h`；模块名仍是 `novatek-nvt-ts.ko`（同一 Kconfig 符号，`novatek-nvt-ts-y := …`）；MAINTAINERS 文件模式改 `novatek-nvt-ts*` | 同上（apply 2/2 rc=0；core+i2c 编译 0 warning；checkpatch 0E/1W=MAINTAINERS 提示，已用 MAINTAINERS 改动回应） |
-| 3/ | `0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch` | `novatek-nvt-ts-spi.c`（`spi_write_then_read()` 一条 message：地址字节 + 1 dummy + 载荷）+ 隐藏 Kconfig `TOUCHSCREEN_NOVATEK_NVT_TS_CORE` + 新 `TOUCHSCREEN_NOVATEK_NVT_TS_SPI`；core 用 `EXPORT_SYMBOL_GPL` 导出 `nvt_ts_probe`/PM/两颗 chip data；模块拆成 `novatek-nvt-ts-core.ko` / `novatek-nvt-ts.ko`（I2C，名字不变）/ `novatek-nvt-ts-spi.ko` | 空树上 apply rc=0；三个模块 `CC/LD` **0 warning**（`W=1`），modpost 无我们符号的 undefined（`nm -u` 里 5 个 `nvt_*` 全部由 core 导出）；`checkpatch` 0E/1W（新文件 ⇒ MAINTAINERS 提示，模式 `novatek-nvt-ts*` 已覆盖） |
+| 3/ | `0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch` | `novatek-nvt-ts-spi.c`（**单枚全双工 `spi_transfer`**：地址字节 + 1 dummy 出、载荷自 `rx+2` 进）+ 隐藏 Kconfig `TOUCHSCREEN_NOVATEK_NVT_TS_CORE` + 新 `TOUCHSCREEN_NOVATEK_NVT_TS_SPI`；core 用 `EXPORT_SYMBOL_GPL` 导出 `nvt_ts_probe`/PM/两颗 chip data；模块拆成 `novatek-nvt-ts-core.ko` / `novatek-nvt-ts.ko`（I2C，名字不变）/ `novatek-nvt-ts-spi.ko` | 空树上 apply rc=0；三个模块 `CC/LD` **0 warning**（`W=1`），modpost 无我们符号的 undefined（`nm -u` 里 5 个 `nvt_*` 全部由 core 导出）；`checkpatch` 0E/1W（新文件 ⇒ MAINTAINERS 提示，模式 `novatek-nvt-ts*` 已覆盖） |
 | 4/ | `0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch` | binding 增 `$ref: /schemas/spi/spi-peripheral-props.yaml#` + 一个 SPI 例子（compatible 不变：总线由父节点决定） | `make dt_binding_check DT_SCHEMA_FILES=…` **rc=0**（`DTEX`/`DTC` 全过，无 warn）；`checkpatch` 0E/0W |
 
 | 5/ | `0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch` | `chip_data` 扩成 `{chip_id, max_touches, report_touches}`；NT11205 解码挪进 `nvt_ts_report_nt11205()`；新增 NT36xxx 解码（108 B 载荷 + 校验字节、记录从 offset 1、16 位大端、b[5]=width）与包补码校验；参数块读取改为「chip_id 为 0 就不读」（NT36536 几何走 DT、槽位数走 chip data）；IRQ 触发类型无参数块时取 DT 的 `interrupts` 类型 | apply rc=0；三模块 `W=1` **0 warning**；`checkpatch --strict` **0E/0W** |
@@ -96,3 +102,9 @@ probe with driver novatek-nvt-ts-spi failed with error -2
 （旧内建驱动 `novatek-nvt36xxx-spi.c` 就是这么做的）。
 
 ⇒ 上机前必须先解决「DT 补 `reset-gpios`+供电」或「驱动把 reset 做成 optional」二选一，见 `TASKS/next/T86.md`。
+
+**已处置（v3b，2026-12-02）**：选了「驱动端 optional」——0002 的 reset GPIO 现在走 `devm_gpiod_get_optional()`
+（binding 里 `reset-gpios` 本就不在 `required`；本板无该线，复位走带内 `0x7fff80←0x5a` + `0x1fb43e←0x69`，
+取证 = `reports/t86-nt36536-reset-power-forensics-20261202.md`）。供电两路**未改**：`devm_regulator_bulk_get()`
+在有 OF 的平台上缺 supply 会拿到 dummy regulator（`regulator/core.c` 的 `have_full_constraints()` 路径）
+⇒ probe 本来就不失败，真机上那句 `-2` 确实是 reset GPIO 那行报的。

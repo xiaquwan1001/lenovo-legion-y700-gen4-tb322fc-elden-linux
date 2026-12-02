@@ -1,0 +1,36 @@
+make[1]: 进入目录“/tmp/nvt-gate/drivers/input/touchscreen”
+  CC [M]  novatek-nvt-ts-core.o
+  CC [M]  novatek-nvt-ts-i2c.o
+  CC [M]  novatek-nvt-ts-spi.o
+  LD [M]  novatek-nvt-ts.o
+  MODPOST Module.symvers
+WARNING: /tmp/nvt-gate/Module.symvers is missing.
+         Modules may not have dependencies or modversions.
+         You may get many unresolved symbol errors.
+         You can set KBUILD_MODPOST_WARN=1 to turn errors into warning
+         if you want to proceed at your own risk.
+WARNING: modpost: apple_z2.ko: symbol '__spi_register_driver' undefined!
+WARNING: modpost: apple_z2.ko: symbol 'memset' undefined!
+WARNING: modpost: apple_z2.ko: symbol 'spi_sync' undefined!
+WARNING: modpost: apple_z2.ko: symbol 'wait_for_completion_timeout' undefined!
+WARNING: modpost: apple_z2.ko: symbol '__stack_chk_fail' undefined!
+WARNING: modpost: apple_z2.ko: symbol 'disable_irq' undefined!
+WARNING: modpost: apple_z2.ko: symbol 'gpiod_direction_output' undefined!
+WARNING: modpost: apple_z2.ko: symbol 'driver_unregister' undefined!
+WARNING: modpost: apple_z2.ko: symbol 'input_mt_get_slot_by_key' undefined!
+WARNING: modpost: apple_z2.ko: symbol 'input_event' undefined!
+WARNING: modpost: suppressed 418 unresolved symbol warnings because there were too many)
+  CC [M]  .module-common.o
+  LD [M]  apple_z2.ko
+  LD [M]  atmel_mxt_ts.ko
+  LD [M]  edt-ft5x06.ko
+  LD [M]  elants_i2c.ko
+  LD [M]  goodix_ts.ko
+  LD [M]  goodix_berlin_core.ko
+  LD [M]  goodix_berlin_spi.ko
+  LD [M]  ili210x.ko
+  LD [M]  novatek-nvt-ts-core.ko
+  LD [M]  novatek-nvt-ts.ko
+  LD [M]  novatek-nvt-ts-spi.ko
+  LD [M]  himax_hx83112b.ko
+make[1]: 离开目录“/tmp/nvt-gate/drivers/input/touchscreen”

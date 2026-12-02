@@ -1,7 +1,7 @@
-From 13713f7651075471d2db17f08f693a680673cd32 Mon Sep 17 00:00:00 2001
+From dbad9028c72e65cebee1fe90a7208cbcf765b154 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Wed, 2 Dec 2026 08:24:22 +0800
-Subject: [PATCH v2 7/7] Input: novatek-nvt-ts - add no-flash firmware download
+Subject: [PATCH v3 7/7] Input: novatek-nvt-ts - add no-flash firmware download
 
 Controllers without on-board flash come out of reset with nothing but a
 bootloader, so the host has to upload the image before they report touches.
@@ -19,12 +19,35 @@ bytes in 4 partitions.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
+Changes in v3:
+- copy the command to a DMA safe buffer in the SPI write callback:
+  spi_write() maps the buffer for DMA instead of bouncing it, while the
+  upload helpers build their commands on the stack.
+- track whether the controller is powered up, so that a firmware upload that
+  fails in nvt_ts_start() during resume does not make the next
+  nvt_ts_stop() disable the regulators and the interrupt a second time.
+- fix the description of the cascade marker: it is the descriptor that
+  copies a non-zero length from the start of the file, not one with a zero
+  length.  The search is unchanged, a zero length descriptor is simply never
+  added as a partition; the marker is what locates the second header of the
+  cascade image we have.
+- release the upload buffer and the firmware with __free() instead of the
+  out_free label and release_firmware().
+- report an unexpected trim ID, otherwise probing fails with -ENODEV and
+  no message at all.
+
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+
  .../input/touchscreen/novatek,nvt-ts.yaml     |   9 +-
  drivers/input/touchscreen/Kconfig             |   1 +
- .../input/touchscreen/novatek-nvt-ts-core.c   | 537 +++++++++++++++++-
- .../input/touchscreen/novatek-nvt-ts-spi.c    |   9 +
- drivers/input/touchscreen/novatek-nvt-ts.h    |   5 +
- 5 files changed, 559 insertions(+), 2 deletions(-)
+ .../input/touchscreen/novatek-nvt-ts-core.c   | 535 +++++++++++++++++-
+ .../input/touchscreen/novatek-nvt-ts-spi.c    |  24 +
+ drivers/input/touchscreen/novatek-nvt-ts.h    |   6 +
+ 5 files changed, 573 insertions(+), 2 deletions(-)
 
 diff --git a/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml b/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml
 index 4b6b05397fee3..0911e780d16fd 100644
@@ -72,12 +95,12 @@ index 9a276729a1630..2b7866a1a4fc3 100644
  config TOUCHSCREEN_NOVATEK_NVT_TS
  	tristate "Novatek NT11205 touchscreen support"
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts-core.c b/drivers/input/touchscreen/novatek-nvt-ts-core.c
-index f67170474c76e..104028ea654c8 100644
+index d1035f6058ed6..540d3d2cb70e6 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts-core.c
 +++ b/drivers/input/touchscreen/novatek-nvt-ts-core.c
-@@ -10,11 +10,13 @@
-  */
+@@ -11,11 +11,13 @@
  
+ #include <linux/bitfield.h>
  #include <linux/delay.h>
 +#include <linux/firmware.h>
  #include <linux/interrupt.h>
@@ -89,7 +112,7 @@ index f67170474c76e..104028ea654c8 100644
  
  #include <linux/unaligned.h>
  
-@@ -32,6 +34,12 @@ static int nvt_ts_read_data(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t co
+@@ -33,6 +35,12 @@ static int nvt_ts_read_data(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t co
  	return data->bus_ops->read(data, reg, buf, count);
  }
  
@@ -102,7 +125,7 @@ index f67170474c76e..104028ea654c8 100644
  /*
   * NT11205/NT36672A packet: one record per touch slot, 6 bytes each, 12 bit
   * coordinates packed as x = b[1] << 4 | b[3] >> 4, y = b[2] << 4 | b[3] & 0xf.
-@@ -158,6 +166,505 @@ static irqreturn_t nvt_ts_irq(int irq, void *dev_id)
+@@ -160,6 +168,498 @@ static irqreturn_t nvt_ts_irq(int irq, void *dev_id)
  	return IRQ_HANDLED;
  }
  
@@ -239,11 +262,13 @@ index f67170474c76e..104028ea654c8 100644
 +	if (error)
 +		return error;
 +
-+	dev_dbg(data->dev, "trim ID %*ph\n", (int)sizeof(trim) - 1, trim + 1);
 +	/* The firmware image is only valid for this silicon */
 +	if (trim[1] != 0x15 || trim[4] != 0x23 ||
-+	    trim[5] != 0x65 || trim[6] != 0x03)
++	    trim[5] != 0x65 || trim[6] != 0x03) {
++		dev_err(data->dev, "unexpected trim ID %*ph\n",
++			(int)sizeof(trim) - 1, trim + 1);
 +		return -ENODEV;
++	}
 +
 +	error = nvt_ts_fw_read_block(data, NVT_TS_FW_CASCADE_STRAP_ADDR, &strap,
 +				     1);
@@ -283,8 +308,8 @@ index f67170474c76e..104028ea654c8 100644
 +/*
 + * The image starts with a header that ends at the file offset stored in its
 + * first word, followed by the second header of a cascade pair. The end of the
-+ * first header is marked by the only descriptor with a non-zero destination
-+ * and a zero length.
++ * first header is marked by the only descriptor that describes a non-zero
++ * length copied from the start of the file.
 + */
 +static int nvt_ts_fw_parse(const struct firmware *fw,
 +			   struct nvt_ts_fw_partition *partitions,
@@ -508,11 +533,11 @@ index f67170474c76e..104028ea654c8 100644
 +static int nvt_ts_fw_upload(struct nvt_ts_data *data,
 +			    const struct firmware *fw)
 +{
++	u8 *xfer __free(kfree) = NULL;
 +	struct nvt_ts_fw_partition partitions[NVT_TS_FW_MAX_PARTITIONS] = {};
 +	unsigned int num_partitions, i;
 +	u8 reset_done[7] = { NVT_TS_FW_EVENT_RESET_DONE | BIT(7) };
 +	u8 host_cmd[] = { NVT_TS_FW_EVENT_HOST_CMD | BIT(7), 0xae, 0 };
-+	u8 *xfer;
 +	bool cascade;
 +	int error;
 +
@@ -526,66 +551,61 @@ index f67170474c76e..104028ea654c8 100644
 +
 +	error = nvt_ts_fw_identify(data);
 +	if (error)
-+		goto out_free;
++		return error;
 +
 +	error = nvt_ts_fw_bootloader_reset(data);
 +	if (error)
-+		goto out_free;
++		return error;
 +
 +	error = nvt_ts_fw_set_crc_banks(data, partitions);
 +	if (error)
-+		goto out_free;
++		return error;
 +
 +	if (cascade) {
 +		error = nvt_ts_fw_write_byte(data, NVT_TS_FW_AUTO_COPY_ADDR, 0x56);
 +		if (error)
-+			goto out_free;
++			return error;
 +	}
 +
 +	for (i = 0; i < num_partitions; i++) {
 +		error = nvt_ts_fw_write_partition(data, fw, &partitions[i], xfer);
 +		if (error)
-+			goto out_free;
++			return error;
 +	}
 +
 +	if (cascade) {
 +		error = nvt_ts_fw_wait_auto_copy(data);
 +		if (error)
-+			goto out_free;
++			return error;
 +	}
 +
 +	error = nvt_ts_fw_set_page(data, NVT_TS_FW_EVENT_BUF_ADDR);
 +	if (error)
-+		goto out_free;
++		return error;
 +
 +	/* Clear a pending reset event, then ask for the CRC check and boot */
 +	error = nvt_ts_write_data(data, reset_done, sizeof(reset_done));
 +	if (error)
-+		goto out_free;
++		return error;
 +
 +	error = nvt_ts_write_data(data, host_cmd, sizeof(host_cmd));
 +	if (error)
-+		goto out_free;
++		return error;
 +
 +	error = nvt_ts_fw_write_byte(data, NVT_TS_FW_BOOT_RDY_ADDR, 1);
 +	if (error)
-+		goto out_free;
++		return error;
 +
 +	error = nvt_ts_fw_wait_reset(data);
 +	if (error)
-+		goto out_free;
++		return error;
 +
-+	error = nvt_ts_fw_check_info(data);
-+
-+out_free:
-+	kfree(xfer);
-+
-+	return error;
++	return nvt_ts_fw_check_info(data);
 +}
 +
 +static int nvt_ts_load_firmware(struct nvt_ts_data *data)
 +{
-+	const struct firmware *fw;
++	const struct firmware *fw __free(firmware) = NULL;
 +	int error;
 +
 +	if (!data->firmware_name)
@@ -598,17 +618,13 @@ index f67170474c76e..104028ea654c8 100644
 +		return error;
 +	}
 +
-+	error = nvt_ts_fw_upload(data, fw);
-+
-+	release_firmware(fw);
-+
-+	return error;
++	return nvt_ts_fw_upload(data, fw);
 +}
 +
  static int nvt_ts_start(struct input_dev *dev)
  {
  	struct nvt_ts_data *data = input_get_drvdata(dev);
-@@ -169,9 +676,23 @@ static int nvt_ts_start(struct input_dev *dev)
+@@ -171,9 +671,24 @@ static int nvt_ts_start(struct input_dev *dev)
  		return error;
  	}
  
@@ -629,11 +645,23 @@ index f67170474c76e..104028ea654c8 100644
 +	}
 +
 +	enable_irq(data->irq);
++	data->powered = true;
 +
  	return 0;
  }
  
-@@ -235,6 +756,20 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+@@ -181,6 +696,10 @@ static void nvt_ts_stop(struct input_dev *dev)
+ {
+ 	struct nvt_ts_data *data = input_get_drvdata(dev);
+ 
++	if (!data->powered)
++		return;
++
++	data->powered = false;
+ 	disable_irq(data->irq);
+ 	gpiod_set_value_cansleep(data->reset_gpio, 1);
+ 	regulator_bulk_disable(ARRAY_SIZE(data->regulators), data->regulators);
+@@ -237,6 +756,20 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
  	data->chip = chip;
  	data->irq = irq;
  
@@ -655,19 +683,34 @@ index f67170474c76e..104028ea654c8 100644
  	 * VCC is the analog voltage supply
  	 * IOVCC is the digital voltage supply
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts-spi.c b/drivers/input/touchscreen/novatek-nvt-ts-spi.c
-index a5939337f9fb3..9039b685f7a07 100644
+index 4691b97a7e523..7fb36e11c68a7 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts-spi.c
 +++ b/drivers/input/touchscreen/novatek-nvt-ts-spi.c
-@@ -28,8 +28,17 @@ static int nvt_ts_spi_read(struct nvt_ts_data *data, u8 reg, u8 *buf,
- 	return spi_write_then_read(spi, cmd, sizeof(cmd), buf, count);
+@@ -55,8 +55,32 @@ static int nvt_ts_spi_read(struct nvt_ts_data *data, u8 reg, u8 *buf,
+ 	return error;
  }
  
 +static int nvt_ts_spi_write(struct nvt_ts_data *data, const u8 *buf,
 +			    size_t count)
 +{
 +	struct spi_device *spi = to_spi_device(data->dev);
++	u8 *xfer;
++	int error;
 +
-+	return spi_write(spi, buf, count);
++	/*
++	 * Unlike spi_write_then_read(), spi_write() does not bounce the buffer
++	 * and maps it for DMA as is, while the firmware upload helpers build
++	 * their commands on the stack.
++	 */
++	xfer = kmalloc(count, GFP_KERNEL);
++	if (!xfer)
++		return -ENOMEM;
++
++	memcpy(xfer, buf, count);
++	error = spi_write(spi, xfer, count);
++	kfree(xfer);
++
++	return error;
 +}
 +
  static const struct nvt_ts_bus_ops nvt_ts_spi_bus_ops = {
@@ -677,7 +720,7 @@ index a5939337f9fb3..9039b685f7a07 100644
  
  static int nvt_ts_spi_probe(struct spi_device *spi)
 diff --git a/drivers/input/touchscreen/novatek-nvt-ts.h b/drivers/input/touchscreen/novatek-nvt-ts.h
-index 286b96155970b..8f99a847513b8 100644
+index d82a68b7b0b52..0befaec455d44 100644
 --- a/drivers/input/touchscreen/novatek-nvt-ts.h
 +++ b/drivers/input/touchscreen/novatek-nvt-ts.h
 @@ -51,12 +51,16 @@ struct nvt_ts_data;
@@ -697,14 +740,13 @@ index 286b96155970b..8f99a847513b8 100644
  };
  
  /**
-@@ -81,6 +85,7 @@ struct nvt_ts_data {
+@@ -81,7 +85,9 @@ struct nvt_ts_data {
  	struct gpio_desc *reset_gpio;
  	struct regulator_bulk_data regulators[2];
  	struct touchscreen_properties prop;
 +	const char *firmware_name;
  	int max_touches;
++	bool powered;		/* regulators on, controller out of reset */
  	u8 buf[NVT_TS_MAX_PACKET];
  };
--- 
-2.53.0
-
+ 

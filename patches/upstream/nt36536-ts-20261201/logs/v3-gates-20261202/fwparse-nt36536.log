@@ -1,0 +1,16 @@
+# 判据：真实固件镜像的 cascade 头解析（用于定 wrong descriptor offsets 一条真伪）
+# 文件：backup/fw/vendor/firmware/novatek_ts_csot_3k_fw.bin  size=253952
+header_end(le32@0) = 0x250  (mod 16 = 0)
+data[0x20] = 0x3 -> cascade(bit1) = True
+data[0x28] = 0x0 (bit4 overlay = False)
+
+命中的两种搜索条件：
+  代码条件 (size!=0 && file_offs==0) : [(240, '0x1158c0', '0xff', '0x0')]
+  注释条件 (sram!=0 && size==0)     : [(48, '0x114a30', '0x0', '0x36a30'), (64, '0x100000', '0x0', '0x22000'), (80, '0x104950', '0x0', '0x26950')] ... 共10处
+
+=> limit = 0x100 ; cascade 检查 limit > header_end/2 -> False
+=> 第二头描述符 pos = 0x1f0: sram=0x1159c0 size=0xff file_offs=0x100 crc=0x8ccff7f5
+   file_offs != limit ? -> False (相等则通过)
+
+若按注释条件：limit = 0x40 ; cascade 检查 -> False
+=> 第二头描述符 pos = 0x70: sram=0x0 size=0x0 file_offs=0x0 -> !size 判 True

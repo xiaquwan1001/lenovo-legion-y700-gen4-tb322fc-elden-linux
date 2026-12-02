@@ -1,7 +1,7 @@
-From ab0c553c16b09b8b6c5ff5cc03f5e8443e741015 Mon Sep 17 00:00:00 2001
+From 4d2de381a6506b6155b6242165133075ecbd5c25 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 1 Dec 2026 16:22:11 +0800
-Subject: [PATCH v2 4/7] dt-bindings: input: novatek,nvt-ts - allow SPI wiring
+Subject: [PATCH v3 4/7] dt-bindings: input: novatek,nvt-ts - allow SPI wiring
 
 The controllers described by this binding can be connected over SPI as well
 as over I2C, so reference spi-peripheral-props.yaml and add a SPI example.
@@ -11,6 +11,13 @@ touchscreen is a child of.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
+
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+
  .../input/touchscreen/novatek,nvt-ts.yaml     | 21 +++++++++++++++++++
  1 file changed, 21 insertions(+)
 
@@ -51,6 +58,3 @@ index bd6a60486d1f1..f1992c1fb76e1 100644
 +    };
 +
  ...
--- 
-2.53.0
-

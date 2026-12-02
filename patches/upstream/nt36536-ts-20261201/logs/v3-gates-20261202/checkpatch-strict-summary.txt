@@ -1,0 +1,7 @@
+total: 0 errors, 0 warnings, 0 checks, 137 lines checked
+total: 0 errors, 0 warnings, 0 checks, 385 lines checked
+total: 0 errors, 1 warnings, 0 checks, 150 lines checked
+total: 0 errors, 0 warnings, 0 checks, 31 lines checked
+total: 0 errors, 0 warnings, 0 checks, 359 lines checked
+total: 0 errors, 0 warnings, 0 checks, 7 lines checked
+total: 0 errors, 1 warnings, 0 checks, 674 lines checked
