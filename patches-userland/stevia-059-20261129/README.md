@@ -9,6 +9,7 @@
 | 本目录补丁 | 对应旧件 | 落点（0.59） | 落法 | 回归风险 |
 |---|---|---|---|---|
 | `layout/0002-terminal-arrows.patch` | 旧 `layout/0002`（S6，A 类） | `src/pos-vk-driver.c`、`src/layouts/terminal.json` | 原样 apply（偏移 −24） | 低；row2 提键已被用户否决的历史不再重复（本件保持 opt+shift 层） |
+| `rime/0006-pipe-completes-by-itself.patch`（2026-12-02 追加） | （无旧件） | `src/pos-input-surface.c` `completer_composes_by_itself()` | 名字表加 `"pipe"`：0.59 rebase 后只认 `"Rime"`，而我们在用 `pipe` ⇒ 完成条（剪贴板/语音/候选）被 `completer-active` 隐藏 | 极低；1 行 |
 | `rime/0005-completer-always-active.patch` | 旧 `rime/0005`（S3，A 类） | `src/pos-input-surface.c` `is_completer_active` 前 | 原样 apply（偏移 +520） | 低；但 completer 名判据是 `"Rime"`，**pipe completer 名为 `pipe`** ⇒ pipe 后端不受此件影响（见 §3） |
 | `layout/0003-keypad-menu-return.patch` | 旧 `layout/0003`（S7，B 类） | `menu_activated()`（0.59 拆分后 `:902` 附近）+ `select_layout_change_state()` `"emoji"` 分支之后 | 重落地：`menu_add_keypad` 插在 `menu_add_emoji_picker` 后；`menu_activated` 的类型误用守卫照旧 | 低；依赖枚举 `POS_INPUT_METHOD_PURPOSE_*` 0.59 全部同名（已核 `src/pos-enums.h:76-89`） |
 | `layout/0004-keypad-menu-key.patch` | 旧 `layout/0004`（S8，B 类） | `src/ui/keypad.ui`（新增 `btn_layout_menu`，top-attach 4 跨 4 列）+ `src/pos-keypad.c` 新信号 `layout-menu-requested` + `src/ui/input-surface.ui` + `pos-input-surface.c` 两个回调块 | 重落地；**key 信号 handler 已改名 `on_keypad_key_symbol`**（旧补丁写 `on_osk_key_symbol`），本件按 0.59 名接线 | 中低；keypad.ui 新增行位于 grid 第 5 行，若上游 0.60 调整 keypad 行数需重排 |

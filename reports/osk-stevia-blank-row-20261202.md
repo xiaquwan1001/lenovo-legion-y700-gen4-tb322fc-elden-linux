@@ -320,3 +320,21 @@ data 是齐的（§0 表），**补 data 不能修这条行**——行是运行�
   —— 与 0.46 行为一致；若要保留"某些应用关候选"的能力，需另设计（例如只对 pipe 且 completion-mode 含 manual 时恒 active）。
 - `_b-059` 里的二进制与部署包里的那份不同（同尺寸、第 31282 字节起不同）⇒ 部署包可能不是当前
   工作树的最后产物；重编时务必重新打包 `payload/` 并重算 `SHA256SUMS`，别复用旧 tar。
+
+---
+
+## 8. 执行记录（2026-12-02 15:09–15:11，父代理）
+
+按 §3.2 的 1 行方案**已重编并上机**：
+
+| 步 | 结果 |
+|---|---|
+| 补丁 | `src/pos-input-surface.c:2652` → `"Rime" == 0 || "pipe" == 0`；另存 `patches-userland/stevia-059-20261129/rime/0006-pipe-completes-by-itself.patch` |
+| 构建 | `ninja -C _b-059 -j1`（build-slot 只拿到 1 job；增量 4 步：编译 pos-input-surface.c → libpos.a → 两个 target） |
+| 打包 | `DESTDIR=/tmp/stevia-destdir meson install -C _b-059` → `payload/stevia-059-overlay.tar`（旧件备份 `/tmp/stevia-059-overlay.prev.tar`）+ 更新 `SHA256SUMS` |
+| 部署 | `deploy.sh --apply root@192.168.7.1`：sha 校验 OK、overlay 解包、`glib-compile-schemas` |
+| 进程 | **deploy.sh 的 `pkill -x phosh-osk-stevia` 无效**（comm 截断 15 字符，PITFALLS 同类坑）；且新实例因旧进程仍持 `sm.puri.OSK0` 而 exit 1。实际生效做法 = `kill <旧 pid>`（1796），systemd 自动重拉 |
+| 现态 | 新进程 pid 93917，`/proc/<pid>/exe` sha256 = `9d1991ee2454c0b34df8cdd0c023711eba98cf97fa41a5a16fdd4c8e7355626b`（新件，旧件为 `49555dc7…`）；`elden-vosk-bridge` 已重连（15:10:26） |
+| 行为验收 | **待目视**：验证时屏幕已锁屏，未能触发输入框。判据 = §4 V1（完成条出现：剪贴板/麦克风/模式键）与 V6（Firefox 地址栏也出现）；解锁后点任意输入框即可确认 |
+
+**回退**：`patches-userland/stevia-059-20261129/deploy.sh --rollback root@192.168.7.1`（移除 /usr/local overlay，包内 0.46 件回到现役），或把 `/tmp/stevia-059-overlay.prev.tar` 按同法解包回滚到上一版 stevia。

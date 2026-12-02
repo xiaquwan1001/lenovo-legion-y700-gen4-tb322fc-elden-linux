@@ -1,0 +1,23 @@
+From: elden lane <elden@localhost>
+Subject: [PATCH] pos-input-surface: treat the pipe completer as self-composing
+
+completer_composes_by_itself() was rebased from the 0.46 rime/0005 patch and
+only knows the name "Rime".  We run the "pipe" completer, so the completion
+bar stayed hidden on clients that do not set CONTENT_HINT_COMPLETION (e.g.
+Firefox's URL bar) even though the completer can compose by itself.
+
+Add "pipe" to the list.  Same semantics as before: the completer owns the
+composition, so it does not need the client hint.
+
+diff --git a/src/pos-input-surface.c b/src/pos-input-surface.c
+index 0645fa7..1e7bbb2 100644
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -2650,7 +2650,7 @@ completer_composes_by_itself (PosCompleter *completer)
+ 
+   name = pos_completer_get_name (completer);
+ 
+-  return g_strcmp0 (name, "Rime") == 0;
++  return g_strcmp0 (name, "Rime") == 0 || g_strcmp0 (name, "pipe") == 0;
+ }
+ 
