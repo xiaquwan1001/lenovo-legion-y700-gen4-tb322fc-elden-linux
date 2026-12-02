@@ -82,5 +82,19 @@
   "from": "\t\tprintf '%s %s %s\\n' \"$g\" \"$wl\" \"$wr\"\n",
   "to": "\t\tprintf '%s 1 0\\n' \"$g\"\n",
   "probe": "SWCFGPLAN"
+ },
+ {
+  "id": "G-MUT11-test-lisgd-cleanup-off",
+  "why": "test_lisgd_verdict 不查 cleanup=ok ⇒ 测试 lisgd 留成孤儿进程组也判「回执可信」",
+  "from": "\t[ \"$cleanup\" = ok ] || return 1\n",
+  "to": "",
+  "probe": "TLISGD"
+ },
+ {
+  "id": "G-MUT12-test-lisgd-lisgd-off",
+  "why": "test_lisgd_verdict 不查 lisgd=ok ⇒ 测试 lisgd 根本没绑上节点也判「回执可信」（route ① 自证）",
+  "from": "\t[ \"$lisgd\" = ok ] || return 1\n",
+  "to": "",
+  "probe": "TLISGD"
  }
 ]

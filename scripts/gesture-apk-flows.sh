@@ -21,6 +21,8 @@
 #   scripts/gesture-apk-flows.sh --dry-run all           # 默认：只打印将执行的调用（不连设备/不建日志/不取锁）
 #   scripts/gesture-apk-flows.sh --go back-swipe-osk
 #   scripts/gesture-apk-flows.sh --go back-swipe-fullscreen [--restore]
+#   GESTURE_APK_FLOWS_TEST_LISGD=1 scripts/gesture-apk-flows.sh --go back-swipe-osk        # route ①
+#   GESTURE_APK_FLOWS_TEST_LISGD=1 scripts/gesture-apk-flows.sh --go back-swipe-fullscreen [--restore]
 #   GESTURE_APK_FLOWS_TEST_LISGD=1 scripts/gesture-apk-flows.sh --go back-swipe-config
 #   scripts/gesture-apk-flows.sh --go apk-roundtrip [--apk PATH] [--make-apk] [--keep-apk] [--force]
 #   scripts/gesture-apk-flows.sh --make-apk [PATH]       # 造一个最小可装 apk（默认 $DEFAULT_APK）
@@ -35,6 +37,12 @@
 #   apk-roundtrip         装（apk_install.py install --execute）⇒ `adb shell pm list packages`
 #                         逐字命中 `package:<pkg>` + 包数 +1；卸 ⇒ 查无 + 包数 −1；
 #                         残留 0 = 三方列表查无 + `/data/data` 列表里无同名目录 + 包数回到装前。
+#   两条手势项的 route ①（默认关闭，GESTURE_APK_FLOWS_TEST_LISGD=1 才跑）：部署中的 lisgd 按名字绑
+#                      **物理触摸屏**，而注入走 uinput 新建的节点 ⇒ 手势到不了它（2026-12-01/12-02 实测），
+#                      默认因此 SKIP。开了开关就在注入前另起一只**测试用** lisgd（ELDEN_TOUCH_NODE=本次
+#                      虚拟节点 + 同一手势表 + 部署同一份 ELDEN_BACK_CMD_L/R，真的发 KEY_BACK），
+#                      跑完无条件收掉（trap + 硬 TTL）；**部署中的实例一律不动**（不 stop/不 disable、不写
+#                      /etc）。开了开关时 PASS/FAIL 才是「窗口真的被手势关掉」这一层的结论。
 #   back-swipe-config     每个 transform（0/90/180/270）各跑「注入 + 测试用 lisgd」：
 #                         ① 正控 = 该 transform 下的视觉左缘向内滑 ⇒ L 回调必须触发、R 不触发；
 #                         ② 阴性对照 = **设备真机上那条边**在同一 transform 下必须不再触发 L
@@ -64,6 +72,10 @@
 #     或 --apk/--make-apk 指定；没有就 SKIP，绝不碰 182 MB / 1.34 GB 的大包；>8 MiB 直接 FAIL），
 #     并在平板 /tmp/apk-install 落一份 apk 副本（收尾删，--keep-apk 保留）。
 #   * 两条手势项注入前会**唤醒屏幕**（grim 拿不到帧 = 窗口/像素判据全部作废，#464）。
+#   * route ①（TEST_LISGD=1）会多起一只**测试用** lisgd（+ 它的 supervisor），占用注入建立的那个
+#     evdev 节点 ≈ attach + 1 s；回调 = 部署那份 elden-swipe-back-*（触觉一次 + KEY_BACK 一次）⇒
+#     和真人侧滑一样会关掉**当前聚焦窗**（本脚本只保证聚焦的是自己的靶子，仍请先确认设备无人在用）。
+#     收尾无条件（正常路径 kill+复核，异常路径 trap，再兜一层 timeout 硬 TTL）；部署实例不动。
 #
 # 纪律：
 #   * 一切设备访问经 $DEVICE_CTL（scripts/device-ctl）：wait-ssh / ssh / windows / grab / unlock /
@@ -83,7 +95,10 @@
 #   GESTURE_APK_FLOWS_EDGE_X=8 _EDGE_Y=1520 _SWIPE_IN=400 _ATTACH_MS=6000 _SETTLE=2
 #   GESTURE_APK_FLOWS_BACK_LOG=/var/log/lisgd-edge-swipe.log
 #   GESTURE_APK_FLOWS_FRAME_MIN_BYTES=20000         「合成器出帧」字节门（同 device-regression 第 5 项）
-#   GESTURE_APK_FLOWS_TEST_LISGD=1                  back-swipe-config 的开关（默认 0 ⇒ SKIP）
+#   GESTURE_APK_FLOWS_TEST_LISGD=1                  route ① 开关：两条手势项起测试用 lisgd（默认 0 ⇒ SKIP）、
+#                                                   back-swipe-config 真跑（默认 0 ⇒ SKIP）
+#   GESTURE_APK_FLOWS_LISGD_TEST_SRC / _DEV         route ① 的设备侧 helper（本仓 scripts/lisgd-test-swipe.sh）
+#   GESTURE_APK_FLOWS_LISGD_TEST_STEPS=20 _LISGD_TEST_TIMEOUT=120
 #   GESTURE_APK_FLOWS_LISGD_PROBE_SRC / _LISGD_PROBE_DEV   设备侧探针脚本（本仓 scripts/lisgd-swipe-config-probe.sh）
 #   GESTURE_APK_FLOWS_LISGD_ATTACH_MS=5000 _LISGD_STEPS=20 _LISGD_TIMEOUT=180 _LISGD_EDGE_BIN
 #   GESTURE_APK_FLOWS_MPV_BIN / _MPV_ARGS / _MPV_WAIT_WINDOWS / _MPV_MEDIA
@@ -113,6 +128,7 @@ MPV_BIN=${GESTURE_APK_FLOWS_MPV_BIN:-/usr/local/bin/uinput-mpv}
 MPV_ARGS=${GESTURE_APK_FLOWS_MPV_ARGS:-}
 MPV_WAIT_WINDOWS=${GESTURE_APK_FLOWS_MPV_WAIT_WINDOWS:-10}
 # --- back-swipe-config（配置/映射层；默认不动，显式开才跑）---
+# TEST_LISGD 同时是两条手势项的 route ① 开关（同一语义：允许另起一只**测试用** lisgd）
 TEST_LISGD=${GESTURE_APK_FLOWS_TEST_LISGD:-0}
 LISGD_PROBE_SRC=${GESTURE_APK_FLOWS_LISGD_PROBE_SRC:-$ROOT/scripts/lisgd-swipe-config-probe.sh}
 LISGD_PROBE_DEV=${GESTURE_APK_FLOWS_LISGD_PROBE_DEV:-/tmp/elden-gaf-probe.sh}
@@ -120,6 +136,17 @@ LISGD_ATTACH_MS=${GESTURE_APK_FLOWS_LISGD_ATTACH_MS:-5000}
 LISGD_STEPS=${GESTURE_APK_FLOWS_LISGD_STEPS:-20}
 LISGD_TIMEOUT=${GESTURE_APK_FLOWS_LISGD_TIMEOUT:-180}
 LISGD_EDGE_BIN=${GESTURE_APK_FLOWS_LISGD_EDGE_BIN:-/usr/local/bin/lisgd-edge-swipe}
+# --- route ①（两条手势项的「另起一只测试 lisgd」）---
+LISGD_TEST_SRC=${GESTURE_APK_FLOWS_LISGD_TEST_SRC:-$ROOT/scripts/lisgd-test-swipe.sh}
+LISGD_TEST_DEV=${GESTURE_APK_FLOWS_LISGD_TEST_DEV:-/tmp/elden-gaf-test-lisgd.sh}
+LISGD_TEST_STEPS=${GESTURE_APK_FLOWS_LISGD_TEST_STEPS:-20}
+LISGD_TEST_TIMEOUT=${GESTURE_APK_FLOWS_LISGD_TEST_TIMEOUT:-120}
+# ROUTE1 = 本次这条手势是不是 route ①（在 gesture_preflight 里定，两条流程共用）
+ROUTE1=0
+# 一次滑动的回执/证据（swipe_left_edge 写，流程读）：SWIPE_NOTE = 给 detail 的一行证据；
+# SWIPE_TLISGD_BROKEN=1 = 测试 lisgd 没起来或进程组没收干净 ⇒ 窗口在/不在都不作结论（判红并点名）
+SWIPE_NOTE=""
+SWIPE_TLISGD_BROKEN=0
 FOOT_CMD=${GESTURE_APK_FLOWS_FOOT_CMD:-foot}
 SSH_WAIT=${GESTURE_APK_FLOWS_SSH_WAIT:-20}
 PM_TIMEOUT=${GESTURE_APK_FLOWS_PM_TIMEOUT:-60}
@@ -295,8 +322,21 @@ print_json() { # print_json <rc>
 
 # --------------------------------------------------------------------------- 设备侧统一口
 # 全部经 device-ctl：设备锁、timeout、cmd.log 都在它那里；本脚本不写裸 ssh。
-dctl() { "$DC" "$@" 2>&1; }
+#
+# ⚠ stdout = **值**（窗口列表 / 进程计数 / "(N bytes)"），stderr = 诊断，**不能合并**：
+# device-ctl 取到锁后往 stderr 打一行 `[lock] acquired（1 pid=<pid>）`；旧实现 `2>&1` 把它并进
+# stdout ⇒ 所有「取数字」的解析都吃进 pid（2026-12-02 实测 `ps -eo comm | grep -cx mpv` 被
+# 读成 141059480）。现在 stderr 单独落 $DCTL_ERR（--go 时 = $LOGDIR/device-ctl.stderr），
+# 失败分支用 dctl_err 取回原因，数值字段不再被污染。
+DCTL_ERR=${GESTURE_APK_FLOWS_DCTL_ERR:-/dev/null}
+dctl() { "$DC" "$@" 2>>"$DCTL_ERR"; }
 dsh() { dctl ssh "$1"; }
+# dctl_err [n] —— 最近 n 行 device-ctl 诊断（失败分支附带用；读不到 = 空）
+dctl_err() {
+	local n=${1:-3}
+	[ -r "$DCTL_ERR" ] || return 0
+	tail -n "$n" "$DCTL_ERR" 2>/dev/null | sed -e '/^[[:space:]]*$/d' | tr '\n' ' '
+}
 
 # --------------------------------------------------------------------------- 判据函数（纯函数）
 # 这些是**全部判据所在**：自检直接喂夹具给它们，变异测试改坏它们 ⇒ 必须变红。
@@ -485,6 +525,22 @@ swipe_probe_verdict() {
 	return 0
 }
 
+# test_lisgd_verdict <设备侧 TEST-LISGD 行> → 0 = 测试 lisgd 起来了**且**进程组收干净 / 1 = 不合格
+# 两个字段都必须逐值等于 ok：
+#   lisgd=ok    ⇒ 它真的把本次虚拟节点绑上了（日志里有手势表行）——没起来时「窗口没关」不能当成
+#                  手势失败的结论（否那么任何 route ① 都变成自证）；
+#   cleanup=ok  ⇒ 它已经彻底退出（设备上不留孤儿进程组，否则会占着已消失的 event 节点）。
+# 行不存在 / 空串 / 字段缺失 一律 return 1（读不到 ≠ 合格）。
+test_lisgd_verdict() {
+	local line=${1:-} lisgd cleanup
+	[ -n "$line" ] || return 1
+	lisgd=$(printf '%s\n' "$line" | tr ' ' '\n' | sed -n 's/^lisgd=//p' | head -1)
+	cleanup=$(printf '%s\n' "$line" | tr ' ' '\n' | sed -n 's/^cleanup=//p' | head -1)
+	[ "$lisgd" = ok ] || return 1
+	[ "$cleanup" = ok ] || return 1
+	return 0
+}
+
 # swipe_config_plan <device_transform> <test_transform> → 每个 phase 一行 "x1 y1 x2 y2 wantL wantR"
 #   ① 正控（总是有）：test transform 下「视觉左缘向内滑」⇒ L 回调必须触发、R 不触发
 #   ② 阴性对照（仅当 test≠device 时的**同一条物理边**）：设备真机上那条边在这个 transform 下
@@ -522,10 +578,10 @@ grab_frame() {
 	local name=$1 out bytes
 	mkdir -p "$LOGDIR/frames"
 	out=$(dctl grab "$LOGDIR/frames/$name") || {
-		diag "grab: $out（再发一次唤醒移动后重试）"
+		diag "grab: $out $(dctl_err)（再发一次唤醒移动后重试）"
 		dsh "timeout 8 $AS_USER ydotool mousemove -- 6 6 >/dev/null 2>&1; sleep 1" >>"$LOG" 2>&1
 		out=$(dctl grab "$LOGDIR/frames/$name") || {
-			diag "grab: $out"
+			diag "grab: $out $(dctl_err)"
 			return 1
 		}
 	}
@@ -567,10 +623,36 @@ target_kill() {
 	dsh "p=\$(cat $d/pid 2>/dev/null); [ -n \"\$p\" ] && kill \"\$p\" 2>/dev/null; rm -rf $d; true" >>"$LOG" 2>&1 || true
 }
 # swipe_left_edge <transform> —— 物理左缘向内滑（hold-swipe：先等 attach 让 lisgd 认到新 evdev 节点）
+#   ROUTE1=0（默认）：直推 hold-swipe。此时把部署实例看不到的这条滑动当「手势」，会被前置 ④b 拦住；
+#                     真执行到这里只说明部署实例已能收到（口径不变）。
+#   ROUTE1=1：交给设备侧 helper（$LISGD_TEST_SRC → $LISGD_TEST_DEV）——它先起注入、在 attach 窗口
+#              内把一只**测试用** lisgd 绑到本次虚拟节点上（同一手势表 + 部署同一份
+#              ELDEN_BACK_CMD_L/R），再滑、再无条件收掉。这条滑动真的会触发 KEY_BACK。
+# 回执：SWIPE_NOTE（给 detail 的证据一行）；SWIPE_TLISGD_BROKEN=1 + return 4 = 测试 lisgd 没起来
+# 或进程组没收干净 ⇒ 调用方判红并点名（窗口在/不在都不作结论）。
 swipe_left_edge() {
-	local tr=$1 g
+	local tr=$1 g gg out line
 	g=$(edge_geom "$tr") || return 2
-	dsh "timeout 40 env VS_W=${GEOM%x*} VS_H=${GEOM#*x} /usr/local/bin/uinput-touch hold-swipe $g $ATTACH_MS 20"
+	gg=${g// /:}	# 设备侧 helper 的几何参数是 x1:y1:x2:y2（同 lisgd-swipe-config-probe.sh 口径）
+	SWIPE_NOTE=""
+	SWIPE_TLISGD_BROKEN=0
+	if [ "$ROUTE1" != 1 ]; then
+		dsh "timeout 40 env VS_W=${GEOM%x*} VS_H=${GEOM#*x} /usr/local/bin/uinput-touch hold-swipe $g $ATTACH_MS 20"
+		return
+	fi
+	# 与 swipe_config_run 同一个超时口径：device-ctl ssh 的 S_TIMEOUT（默认 10 s）必须包住整段
+	out=$(S_TIMEOUT=$((LISGD_TEST_TIMEOUT + 20)) dsh "timeout -k 5 $LISGD_TEST_TIMEOUT sh $LISGD_TEST_DEV $tr $GEOM $ATTACH_MS $LISGD_TEST_STEPS $gg")
+	printf '%s\n' "$out" >>"$LOG" 2>/dev/null
+	line=$(printf '%s\n' "$out" | grep -m1 '^TEST-LISGD ')
+	if test_lisgd_verdict "$line"; then
+		SWIPE_NOTE="; route ①：$(printf '%s' "$line" | sed -e 's/^TEST-LISGD //')"
+		diag "route ① 回执：$(printf '%s' "$line" | grep -o 'node=[^ ]* lisgd=[^ ]* cleanup=[^ ]*')"
+		return 0
+	fi
+	SWIPE_TLISGD_BROKEN=1
+	SWIPE_NOTE="; route ① 失效：${line:-<无 TEST-LISGD 行>}（看 $LOGDIR/main.log 与设备 /tmp/elden-gaf-test-lisgd/lisgd.log）"
+	diag "route ① 失效：${line:-<无 TEST-LISGD 行>}；原始输出: $(printf '%s' "$out" | tr '\n' ' ' | cut -c1-400)"
+	return 4
 }
 # execute_lines → lisgd 日志的行数（读不到 = 空）；只当旁证，不进 PASS 条件
 execute_lines() { dsh "timeout 10 wc -l < $BACK_LOG 2>/dev/null" | tr -dc '0-9'; }
@@ -610,19 +692,37 @@ gesture_preflight() {
 	sc=$(scale_factor "$(printf '%s' "${disp:-}" | sed -n 's/.*scale=\([0-9.]*\).*/\1/p')" || true)
 	[ -n "$tr" ] || tr=90
 	diag "transform=$tr scale=${sc:-?} 视觉左缘 → 物理边 $(visual_left_edge "$tr" || echo '?')（表同 lisgd-edge-swipe）"
-	# ④b 注入能否到达 lisgd：lisgd-edge-swipe **按名字绑定物理触摸屏节点**
+	# ④b 注入能否到达 lisgd：部署中的 lisgd-edge-swipe **按名字绑定物理触摸屏节点**
 	# （`ELDEN_TOUCH_NAME=NVTCapacitiveTouchScreen` → /dev/input/eventN，启动时解析一次），
-	# 而我们的手势是 `uinput-touch` 新建的**另一个** evdev 节点 ⇒ 部署中的 lisgd 永远看不到。
-	# 2026-12-01 实测：靶子窗口在、手势命令 rc=0、lisgd 日志零触发行。⇒ 明确 SKIP 并给可行路线，
-	# 不再把它写成「未 pop（FAIL）」那种误导性结论。
-	local ln nname
+	# 而我们的手势是 `uinput-touch` 新建的**另一个** evdev 节点 ⇒ 部署实例永远看不到。
+	# 2026-12-01/12-02 两次实测：靶子窗口在、手势命令 rc=0、lisgd 日志零触发行。
+	#   * 默认（TEST_LISGD≠1）：SKIP，并点名开关（不把它写成「未 pop（FAIL）」那种误导性结论）；
+	#   * TEST_LISGD=1（route ①）：把设备侧 helper 上机，后续 swipe_left_edge 会另起一只
+	#     **测试用** lisgd 绑本次虚拟节点（同一手势表 + 部署同一份 ELDEN_BACK_CMD_L/R）。
+	local ln
 	# 日志里有 NUL（二进制）⇒ 必须 grep -a，否则只输出「匹配到二进制文件」
 	ln=$(dsh "grep -a -m1 -o 'node=/dev/input/event[0-9]*' $BACK_LOG 2>/dev/null" 2>/dev/null | grep -o 'node=/dev/input/event[0-9]*' | tail -1)
 	diag "lisgd 绑定节点：${ln:-<读不到>}"
 	if [ -n "$ln" ]; then
-		nname=$(dsh "grep -m1 -A2 \"N: Name=\\\"NVTCapacitiveTouchScreen\\\"\" /proc/bus/input/devices 2>/dev/null" | head -1)
-		record "$flow" SKIP "注入打不到部署中的 lisgd：它按名字绑定物理触摸屏（$ln = $NVTC_NAME），而 uinput-touch 造的是新 evdev 节点 ⇒ 手势永远到不了它（2026-12-01 实测：窗口在、手势 rc=0、lisgd 日志零触发）。可行路线 = ① 起测试用 lisgd（ELDEN_TOUCH_NODE=<虚拟节点> + 同一手势表）只验「表+映射」这一层（未实现）；② 保留人工真手指。"
-		return 1
+		if [ "$TEST_LISGD" != 1 ]; then
+			record "$flow" SKIP "注入打不到部署中的 lisgd：它按名字绑定物理触摸屏（$ln = $NVTC_NAME），而 uinput-touch 造的是新 evdev 节点 ⇒ 手势永远到不了它（2026-12-01/12-02 实测：窗口在、手势 rc=0、lisgd 日志零触发）。设 GESTURE_APK_FLOWS_TEST_LISGD=1 才跑 route ①（另起一只绑注入节点的**测试用** lisgd + 同一手势表/回调，跑完无条件收掉；部署实例不动）；否则保留人工真手指。"
+			return 1
+		fi
+		if [ ! -f "$LISGD_TEST_SRC" ]; then
+			record "$flow" SKIP "route ① 缺设备侧 helper $LISGD_TEST_SRC"
+			return 1
+		fi
+		if [ "$(lisgd_ready)" != LISGD_READY ]; then
+			record "$flow" SKIP "route ① 的设备侧就绪性不满足（需 lisgd + $LISGD_EDGE_BIN + uinput-touch，以及部署那份 elden-swipe-back-left/right）；缺则先部署 desktop shell"
+			return 1
+		fi
+		out=$(dctl put "$LISGD_TEST_SRC" "$LISGD_TEST_DEV" --mode 755) || {
+			record "$flow" SKIP "route ① 的设备侧 helper 上机失败：$(printf '%s' "$out" | tr '\n' ' ' | cut -c1-120) $(dctl_err)"
+			return 1
+		}
+		diag "put: $out"
+		ROUTE1=1
+		diag "route ①：注入前起一只测试 lisgd（sh $LISGD_TEST_DEV）绑本次注入节点，回调 = 部署那份 ELDEN_BACK_CMD_L/R；部署实例（$ln）不动"
 	fi
 	# ⑤ 起靶子（id 唯一；是否在窗口列表里由各自流程自己断言，好把「窗口没出现」写成 SKIP）
 	out=$(target_launch "$TARGET_KIND" "$id") || {
@@ -637,13 +737,14 @@ gesture_preflight() {
 
 # --------------------------------------------------------------------------- 流程：T36a back-swipe-osk
 cmd_back_swipe_osk() {
-	local id tr win_pre win_post ex0 ex1 rc=0 side
+	local id tr win_pre win_post ex0 ex1 rc=0 side via=""
 	id=$(target_id)
 	if [ "$DRY" = 1 ]; then
 		printf '[dry-run] %-18s pre: %s windows（须含 %s）→ unlock → grab(可能亮屏) → hold-swipe 物理左缘 x=%s→%s @y=%s（attach %sms，几何 %s）→ post: %s windows（须不含该 id）\n' \
 			back-swipe-osk "$DC" "$id" "$EDGE_X" "$((EDGE_X + SWIPE_IN))" "$EDGE_Y" "$ATTACH_MS" "$GEOM" "$DC"
 		printf '[dry-run] %-18s 判据：靶子 id（此刻生成）在 post 窗口列表里消失 ⇒ PASS；旁证 = %s 行数增量（不进 PASS 条件）\n' "" "$BACK_LOG"
 		printf '[dry-run] %-18s 靶子=%s（foot 窗口，标题=%s）；OSK 未展开/靶子没起 ⇒ SKIP 而非 PASS\n' "" "$TARGET_KIND" "$id"
+		printf '[dry-run] %-18s route ①（需 GESTURE_APK_FLOWS_TEST_LISGD=1）：注入前 %s put %s %s 并在 attach 窗口内起一只测试 lisgd（ELDEN_TOUCH_NODE=本次虚拟节点 ELDEN_TRANSFORM=<tr> 回调=部署那份 ELDEN_BACK_CMD_L/R）⇒ 默认 SKIP\n' "" "$DC" "$LISGD_TEST_SRC" "$LISGD_TEST_DEV"
 		return 0
 	fi
 	if ! gesture_preflight back-swipe-osk "$id"; then
@@ -662,7 +763,7 @@ cmd_back_swipe_osk() {
 	fi
 	ex0=$(execute_lines)
 	swipe_left_edge "$tr" >>"$LOG" 2>&1 || rc=$?
-	diag "hold-swipe rc=$rc"
+	diag "hold-swipe rc=$rc${SWIPE_NOTE:+ $SWIPE_NOTE}"
 	sleep "$SETTLE"
 	win_post=$(dctl windows)
 	printf '%s\n' "${win_post:-}" >"$LOGDIR/windows-post.txt"
@@ -678,11 +779,16 @@ cmd_back_swipe_osk() {
 	else
 		side="；旁证不可读（$BACK_LOG）"
 	fi
-	if windows_has "$win_post" "$id"; then
-		record back-swipe-osk FAIL "左缘内滑后靶子仍在（id=$id；transform=$tr；attach=${ATTACH_MS}ms；手势 rc=$rc）⇒ 未 pop/关闭$side"
+	[ "$ROUTE1" = 1 ] && via="；手势链 = route ① 的测试用 lisgd（真发 KEY_BACK）"
+	if [ "$SWIPE_TLISGD_BROKEN" = 1 ]; then
+		record back-swipe-osk FAIL "route ① 不可信：测试用 lisgd 没起来或进程组没收干净（rc=$rc）⇒ 这条滑动没有可信接收方，窗口在/不在都不作结论$side$SWIPE_NOTE"
 		return 0
 	fi
-	record back-swipe-osk PASS "左缘内滑（物理左缘 x=$EDGE_X→$((EDGE_X + SWIPE_IN)) @y=$EDGE_Y，transform=$tr，几何 $GEOM）后靶子 id=$id 从 wlrctl 列表消失$side"
+	if windows_has "$win_post" "$id"; then
+		record back-swipe-osk FAIL "左缘内滑后靶子仍在（id=$id；transform=$tr；attach=${ATTACH_MS}ms；手势 rc=$rc）⇒ 未 pop/关闭$side$via$SWIPE_NOTE"
+		return 0
+	fi
+	record back-swipe-osk PASS "左缘内滑（物理左缘 x=$EDGE_X→$((EDGE_X + SWIPE_IN)) @y=$EDGE_Y，transform=$tr，几何 $GEOM）后靶子 id=$id 从 wlrctl 列表消失$side$via$SWIPE_NOTE"
 	return 0
 }
 
@@ -692,13 +798,14 @@ cmd_back_swipe_osk() {
 mpv_present() { dsh "test -x $MPV_BIN && echo yes || echo no" | tail -1; }
 
 cmd_back_swipe_fullscreen() {
-	local id mpv_n tr out win_pre fs_pre st_pre ex0 ex1 rc=0 win_post fs_post st_post verdict detail side i
+	local id mpv_n tr out win_pre fs_pre st_pre ex0 ex1 rc=0 win_post fs_post st_post verdict detail side i via=""
 	id=$(target_id)
 	if [ "$DRY" = 1 ]; then
 		printf '[dry-run] %-18s 只读取证用户 mpv（ps 计数 + windows + grab；绝不 kill/pause/重启）\n' back-swipe-fullscreen
 		printf '[dry-run] %-18s 起自建全屏靶子：%s --force-window --idle --fullscreen --title=%s（缺该件 ⇒ SKIP）\n' "" "$MPV_BIN" "$id"
 		printf '[dry-run] %-18s pre: fullscreen（须 state=yes）→ 同一条左缘内滑 → post: id 消失 或 全屏标志 是→否 ⇒ PASS；仍在且仍全屏 ⇒ FAIL\n' ""
 		printf '[dry-run] %-18s --restore 只重启自建靶子（默认不动任何播放状态，也不动用户的 mpv）\n' ""
+		printf '[dry-run] %-18s route ①（需 GESTURE_APK_FLOWS_TEST_LISGD=1）：同 back-swipe-osk，注入前起一只绑本次虚拟节点的测试 lisgd（回调 = 部署那份 ELDEN_BACK_CMD_L/R）⇒ 默认 SKIP\n' ""
 		return 0
 	fi
 	# ① 现场取证（只读）：用户的 mpv 在不在
@@ -749,7 +856,7 @@ cmd_back_swipe_fullscreen() {
 	# ⑤ 手势 + 断言
 	ex0=$(execute_lines)
 	swipe_left_edge "$tr" >>"$LOG" 2>&1 || rc=$?
-	diag "hold-swipe rc=$rc"
+	diag "hold-swipe rc=$rc${SWIPE_NOTE:+ $SWIPE_NOTE}"
 	sleep "$SETTLE"
 	win_post=$(dctl windows)
 	printf '%s\n' "${win_post:-}" >"$LOGDIR/windows-post.txt"
@@ -759,8 +866,11 @@ cmd_back_swipe_fullscreen() {
 	grab_frame post.png || true
 	ex1=$(execute_lines)
 	[ -n "$ex0" ] && [ -n "$ex1" ] && side="；旁证：$BACK_LOG $ex0→$ex1 行"
+	[ "$ROUTE1" = 1 ] && via="；手势链 = route ① 的测试用 lisgd（真发 KEY_BACK）"
 	verdict=FAIL
-	if ! windows_has "$win_post" "$id"; then
+	if [ "$SWIPE_TLISGD_BROKEN" = 1 ]; then
+		detail="route ① 不可信：测试用 lisgd 没起来或进程组没收干净（rc=$rc）⇒ 这条滑动没有可信接收方，全屏态在/不在都不作结论"
+	elif ! windows_has "$win_post" "$id"; then
 		verdict=PASS
 		detail="左缘内滑后全屏靶子 id=$id 从窗口列表消失（关窗或被摘全屏）；手势 rc=$rc，transform=$tr"
 	elif [ "$st_post" = no ]; then
@@ -778,7 +888,7 @@ cmd_back_swipe_fullscreen() {
 	fi
 	target_kill "$id"
 	OWNED=()
-	record back-swipe-fullscreen "$verdict" "$detail$side"
+	record back-swipe-fullscreen "$verdict" "$detail$side$via$SWIPE_NOTE"
 	return 0
 }
 
@@ -795,7 +905,9 @@ cmd_back_swipe_fullscreen() {
 # 副作用（比其它项更重，跑前先确认设备没人在用）：每次注入都会在合成器上投一次**真实触摸**
 # （沿面板边向内滑，时长 ≈ attach + 0.5 s），可能被前台应用看到。
 # 默认不动：只有 GESTURE_APK_FLOWS_TEST_LISGD=1 才真跑，否则 SKIP。
-probe_ready() { # 设备侧就绪？→ 打印 ready / 缺什么
+# lisgd_ready —— 设备侧「能不能另起一只 lisgd」的共时就绪探测（back-swipe-config 与 route ① 共用）
+# → 打印 LISGD_READY / LISGD_MISSING
+lisgd_ready() {
 	dsh "if [ -x $LISGD_EDGE_BIN ] && command -v lisgd >/dev/null 2>&1 && [ -x /usr/local/bin/uinput-touch ]; then echo LISGD_READY; else echo LISGD_MISSING; fi" | tail -1
 }
 # swipe_config_run <test_transform> <geom…> → 设备侧探针脚本的原始输出（PROBE 行）
@@ -825,12 +937,12 @@ cmd_back_swipe_config() {
 		record back-swipe-config SKIP "缺设备侧探针脚本 $LISGD_PROBE_SRC"
 		return 0
 	fi
-	if [ "$(probe_ready)" != LISGD_READY ]; then
+	if [ "$(lisgd_ready)" != LISGD_READY ]; then
 		record back-swipe-config SKIP "设备侧就绪性不满足（需 lisgd + $LISGD_EDGE_BIN + uinput-touch）；缺则先部署 desktop shell"
 		return 0
 	fi
 	out=$(dctl put "$LISGD_PROBE_SRC" "$LISGD_PROBE_DEV" --mode 755) || {
-		record back-swipe-config SKIP "探针脚本上机失败：#$(printf '%s' "$out" | tr '\n' ' ' | cut -c1-160)"
+		record back-swipe-config SKIP "探针脚本上机失败：#$(printf '%s' "$out" | tr '\n' ' ' | cut -c1-160) $(dctl_err)"
 		return 0
 	}
 	diag "put: $out"
@@ -1019,7 +1131,7 @@ cmd_apk_roundtrip() {
 # --------------------------------------------------------------------------- dry-run 计划
 plan_line() {
 	case "$1" in
-	back-swipe-osk) echo "$DC windows/unlock/grab + uinput-touch hold-swipe $EDGE_X $EDGE_Y $((EDGE_X + SWIPE_IN)) $EDGE_Y $ATTACH_MS 20 # 判据：靶子 id 从窗口列表消失" ;;
+	back-swipe-osk) echo "$DC windows/unlock/grab + uinput-touch hold-swipe $EDGE_X $EDGE_Y $((EDGE_X + SWIPE_IN)) $EDGE_Y $ATTACH_MS 20（route ①＝TEST_LISGD=1 时改为：put $LISGD_TEST_SRC $LISGD_TEST_DEV + 测试 lisgd 绑虚拟节点 + 同一滑动）# 判据：靶子 id 从窗口列表消失" ;;
 	back-swipe-fullscreen) echo "只读取证 mpv + $MPV_BIN --fullscreen 起靶子 + 同一条 hold-swipe # 判据：id 消失 或 全屏标志 是→否" ;;
 	back-swipe-config) echo "put $LISGD_PROBE_SRC $LISGD_PROBE_DEV + 每 transform uinput-touch hold-swipe($LISGD_ATTACH_MS ms) → 测试 lisgd（ELDEN_TOUCH_NODE=虚拟节点 ELDEN_TRANSFORM=<tr> ELDEN_BACK_CMD_L|R=探针） # 判据：正控 L 回调≥1/R=0、阴性对照 L=0" ;;
 	apk-roundtrip) echo "$APK_TOOL install/uninstall --ssh $SSH_TARGET --execute + adb shell pm list packages # 判据：逐字命中 + 包数 ±1 + 残留 0" ;;
@@ -1077,9 +1189,12 @@ done
 mkdir -p "$LOGDIR"
 LOG=$LOGDIR/main.log
 : >"$LOG"
+# device-ctl 的 stderr（含 `[lock] acquired（… pid=…）`）单独落一份：绝不并进 stdout 的值
+DCTL_ERR=$LOGDIR/device-ctl.stderr
+: >"$DCTL_ERR"
 export LOCK_WAIT
 out=$(dctl wait-ssh "$SSH_WAIT") || {
-	echo "gesture-apk-flows: 设备不可达（wait-ssh rc≠0）：$out" >&2
+	echo "gesture-apk-flows: 设备不可达（wait-ssh rc≠0）：$out $(dctl_err)" >&2
 	exit 3
 }
 printf '%s\n' "$out" >>"$LOG"

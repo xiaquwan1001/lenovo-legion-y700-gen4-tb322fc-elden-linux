@@ -68,7 +68,7 @@ extract_fn() { "$EXTRACT_FN" "$1" "$2"; }
 
 FNS=$TMP/fns.sh
 : >"$FNS"
-for f in windows_has fullscreen_state pkgs_has pkg_count residue_ok edge_geom visual_left_edge visual_right_edge scale_factor swipe_probe_verdict swipe_config_plan; do
+for f in windows_has fullscreen_state pkgs_has pkg_count residue_ok edge_geom visual_left_edge visual_right_edge scale_factor swipe_probe_verdict swipe_config_plan test_lisgd_verdict; do
 	extract_fn "$f" "$MAIN" >>"$FNS"
 	printf '\n' >>"$FNS"
 done
@@ -83,7 +83,7 @@ if [ "$(type -t windows_has)" != function ] || [ "$(type -t residue_ok)" != func
 	echo "gesture-apk-flows-selftest: 判据函数抽取失败（$FNS）——生产脚本的函数定义形态变了？" >&2
 	exit 2
 fi
-ok A0-extract "(11 个判据/计划函数)"
+ok A0-extract "(12 个判据/计划函数)"
 
 windows_has "$W_BASE" 'gaf-20261201-090000-4242'
 check A1a 0 "$?" '靶子命中'
@@ -189,6 +189,18 @@ check A8e 0 "$([ "$(swipe_config_plan 90 270 | sed -n '1p' | awk '{print $5, $6}
 check A8f 0 "$([ "$(swipe_config_plan 90 270 | sed -n '2p' | awk '{print $1, $2}')" = '952 8' ] && echo 0 || echo 1)" 'tr=270 正控沿物理 T 向内'
 swipe_config_plan 90 47
 check A8g 1 "$?" '非法 transform 被拒'
+
+# --- A9：route ① 的回执行判定（test_lisgd_verdict）---
+# 两个字段都必须逐值 = ok：lisgd=ok（它真绑上了本次节点）且 cleanup=ok（已彻底退出）。
+# 缺任一条都不许当「手势没生效」/「手势生效」的结论（否则 route ① 变成自证）。
+check A9a 0 "$(test_lisgd_verdict 'TEST-LISGD tr=90 node=/dev/input/event9 lisgd=ok cleanup=ok bak=/l,/r geom=952,3032,952,2632' && echo 0 || echo 1)" '两个字段都 ok ⇒ 回执可信'
+check A9b 1 "$(test_lisgd_verdict 'TEST-LISGD tr=90 node=/dev/input/event9 lisgd=ok cleanup=failed bak=/l,/r geom=1,2,3,4' && echo 0 || echo 1)" '进程组没收干净 ⇒ 不可信'
+check A9c 1 "$(test_lisgd_verdict 'TEST-LISGD tr=90 node=/dev/input/event9 lisgd=fail cleanup=ok bak=/l,/r geom=1,2,3,4' && echo 0 || echo 1)" '测试 lisgd 没起来 ⇒ 不可信'
+check A9d 1 "$(test_lisgd_verdict 'TEST-LISGD tr=90 node=none lisgd=skip cleanup=ok bak=/l,/r geom=1,2,3,4' && echo 0 || echo 1)" '节点没出现（lisgd=skip）⇒ 不可信'
+check A9e 1 "$(test_lisgd_verdict '' && echo 0 || echo 1)" '空串（读不到 TEST-LISGD 行）不许当可信'
+check A9f 1 "$(test_lisgd_verdict 'TEST-LISGD tr=90 lisgd=ok' && echo 0 || echo 1)" '缺 cleanup 字段 ⇒ 不可信'
+check A9g 0 "$(test_lisgd_verdict 'noise line
+TEST-LISGD tr=90 node=/dev/input/event9 lisgd=ok cleanup=ok geom=1,2,3,4' >/dev/null; test_lisgd_verdict 'TEST-LISGD tr=90 node=/dev/input/event9 lisgd=ok cleanup=ok geom=1,2,3,4' && echo 0 || echo 1)" '字段序变化（按 key 取）不影响判定'
 
 # --------------------------------------------------------------------------- 桩
 mkdir -p "$TMP/bin" "$TMP/fixture"
@@ -336,6 +348,22 @@ ssh)
 	*wlr-randr*) printf 'transform=%s scale=3.000000 enabled=yes\n' "${STUB_TRANSFORM:-90}"; exit 0 ;;
 	*"test -x "*) echo "${STUB_MPV_PRESENT:-yes}"; exit 0 ;;
 	*LISGD_READY*) echo "${STUB_LISGD_READY:-LISGD_READY}"; exit 0 ;;
+	# 部署实例的「绑定节点」取证（前置 ④b）：默认空 ⇒ 旧用例仍走「部署实例看不到注入」之外的路径
+	*"grep -a -m1"*)
+		printf '%s\n' "${STUB_DEPLOYED_NODE:-}"
+		exit 0 ;;
+	# route ① 的设备侧 helper（scripts/lisgd-test-swipe.sh）：按 STUB_TLISGD_MODE 回一行回执
+	# 形状与真机一致（TEST-LISGD tr=… node=… lisgd=… cleanup=… bak=… geom=…），让宿主侧解析/判定
+	# 走同一条路径（桩不许绕开被测代码）。
+	*elden-gaf-test-lisgd.sh*)
+		case "${STUB_TLISGD_MODE:-good}" in
+		broken) printf 'TEST-LISGD tr=90 node=/dev/input/event9 lisgd=fail cleanup=ok bak=/usr/local/bin/elden-swipe-back-left,/usr/local/bin/elden-swipe-back-right geom=952,3032,952,2632\n'; exit 0 ;;
+		dirty) printf 'TEST-LISGD tr=90 node=/dev/input/event9 lisgd=ok cleanup=failed bak=/usr/local/bin/elden-swipe-back-left,/usr/local/bin/elden-swipe-back-right geom=952,3032,952,2632\n'; exit 0 ;;
+		silent) exit 0 ;;
+		esac
+		printf 'TEST-LISGD tr=90 node=/dev/input/event9 lisgd=ok cleanup=ok bak=/usr/local/bin/elden-swipe-back-left,/usr/local/bin/elden-swipe-back-right geom=952,3032,952,2632\n'
+		printf 'TEST-TABLE tr=90 手势表 transform=90: -g 1,DU,B,*,R,/usr/local/bin/elden-swipe-back-left\n'
+		exit 0 ;;
 	# back-swipe-config 的设备侧探针脚本：按命令行里的 transform 回预置 PROBE 行。
 	# 形状与真机一致（PROBE tr=<t> phase=<n> node=… lisgd=ok cleanup=ok L=<n> R=<n> geom=…），
 	# 让宿主机侧的解析/判定走同一条路径（桩不许绕开被测代码）。
@@ -649,7 +677,44 @@ check B17-rc 1 "$RC"
 log_of B17
 contains B17-cleanup-red "$TMP/B17.log" '进程组未收干净'
 
-# --------------------------------------------------------------------------- C) 变异测试 G-MUT
+# B18 route ① 默认关闭：部署实例按名字绑物理屏（日志里有 node=）⇒ SKIP，并点名开关；不注射
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID STUB_DEPLOYED_NODE=node=/dev/input/event4 -- --go back-swipe-osk
+check B18-rc 0 "$RC"
+log_of B18
+contains B18-gate-skip "$TMP/B18.log" '\[SKIP\] back-swipe-osk'
+contains B18-gate-hint "$TMP/B18.log" 'GESTURE_APK_FLOWS_TEST_LISGD=1' 'SKIP 理由要给 route ① 开关'
+not_contains B18-no-swipe "$TMP/B18.log" 'hold-swipe' '没开开关不许注射'
+
+# B19 开了开关（route ①）：起测试 lisgd 绑注入节点 ⇒ 手势生效 ⇒ PASS（且回执进 detail）
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID STUB_DEPLOYED_NODE=node=/dev/input/event4 GESTURE_APK_FLOWS_TEST_LISGD=1 WIN_MODE=post -- --go back-swipe-osk
+check B19-rc 0 "$RC"
+log_of B19
+contains B19-pass "$TMP/B19.log" '\[PASS\] back-swipe-osk'
+contains B19-route1 "$TMP/B19.log" 'route ①' 'detail 里要点明手势链是测试用 lisgd'
+check B19-helper-run 0 "$(grep -q 'elden-gaf-test-lisgd.sh' "$STUB_LOG" && echo 0 || echo 1)" '设备侧 helper 必须被调'
+# 几何口径：helper 收的是 x1:y1:x2:y2 一个词（同 lisgd-swipe-config-probe.sh）。写成四个空格分开的词
+# 会被 helper 当成 1 个不完整几何 ⇒ 注入一个点（实测：geom=952,952,952,952，窗口当然不关）。
+contains B19-helper-geom "$STUB_LOG" 'elden-gaf-test-lisgd\.sh 90 1904x3040 6000 20 952:3032:952:2632' '必须传合法几何'
+
+# B20 测试 lisgd 收尾不干净（留孤儿进程组）⇒ 必须判红并点名（不许当成「手势没生效」或忽略）
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID STUB_DEPLOYED_NODE=node=/dev/input/event4 GESTURE_APK_FLOWS_TEST_LISGD=1 WIN_MODE=post STUB_TLISGD_MODE=dirty -- --go back-swipe-osk
+check B20-rc 1 "$RC"
+log_of B20
+contains B20-dirty-red "$TMP/B20.log" '\[FAIL\] back-swipe-osk.*route ① 不可信'
+
+# B21 测试 lisgd 没起来（lisgd=fail / 无回执行）⇒ 判红（窗口没掉也不归因于「手势没生效」）
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID STUB_DEPLOYED_NODE=node=/dev/input/event4 GESTURE_APK_FLOWS_TEST_LISGD=1 WIN_MODE=stuck STUB_TLISGD_MODE=broken -- --go back-swipe-osk
+check B21-rc 1 "$RC"
+log_of B21
+contains B21-lisgd-dead "$TMP/B21.log" '\[FAIL\] back-swipe-osk.*route ① 不可信'
+
+# B22 全屏项也走 route ①（同一条手势，靶子消失 ⇒ PASS）
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID STUB_DEPLOYED_NODE=node=/dev/input/event4 GESTURE_APK_FLOWS_TEST_LISGD=1 WIN_STATES_PRE=fullscreen WIN_MODE=post -- --go back-swipe-fullscreen
+check B22-rc 0 "$RC"
+log_of B22
+contains B22-fs-route1-pass "$TMP/B22.log" '\[PASS\] back-swipe-fullscreen'
+contains B22-fs-route1-note "$TMP/B22.log" 'route ①'
+
 # 把生产脚本里的判据逐条改坏（只改临时副本），同一份夹具必须变红；仍判绿 = 那条判据是摆设。
 export MUT_PROBE_WIN='windows_has "$W_BASE" gaf-20261201-090000-4242 || exit 1
 windows_has "$W_BASE" gaf-NOPE && exit 1
@@ -687,6 +752,11 @@ export MUT_PROBE_SWCFGPLAN='[ "$(swipe_config_plan 90 0 | sed -n 1p | awk "{prin
 [ "$(swipe_config_plan 90 270 | sed -n 1p | awk "{print \$5, \$6}")" = "0 1" ] || exit 1
 [ "$(swipe_config_plan 90 0 | grep -c .)" = 2 ] || exit 1
 [ "$(swipe_config_plan 90 90 | grep -c .)" = 1 ] || exit 1'
+# route ① 回执判定：两个字段任一坏掉都必须让探针变红（否则孤儿进程组/没起来的 lisgd 都算可信）
+export MUT_PROBE_TLISGD='test_lisgd_verdict "TEST-LISGD tr=90 node=/dev/input/event9 lisgd=ok cleanup=ok bak=/l,/r geom=1,2,3,4" || exit 1
+test_lisgd_verdict "TEST-LISGD tr=90 node=/dev/input/event9 lisgd=ok cleanup=failed geom=1,2,3,4" && exit 1
+test_lisgd_verdict "TEST-LISGD tr=90 node=/dev/input/event9 lisgd=fail cleanup=ok geom=1,2,3,4" && exit 1
+test_lisgd_verdict "" && exit 1'
 
 # 变异表在 scripts/gesture-apk-flows-mutants.json（id / why / from / to / probe）。
 # 表放 JSON、驱动逻辑放外部小文件，两个理由：
@@ -725,7 +795,7 @@ open(p, "w").write(s.replace(a, b))
 		continue
 	fi
 	: >"$tf"
-	for f in windows_has fullscreen_state pkgs_has pkg_count residue_ok swipe_probe_verdict visual_left_edge visual_right_edge edge_geom swipe_config_plan; do
+	for f in windows_has fullscreen_state pkgs_has pkg_count residue_ok swipe_probe_verdict visual_left_edge visual_right_edge edge_geom swipe_config_plan test_lisgd_verdict; do
 		"$extract_fn" "$f" "$copy" >>"$tf"
 		printf '\n' >>"$tf"
 	done
