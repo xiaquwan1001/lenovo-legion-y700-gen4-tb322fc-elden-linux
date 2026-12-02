@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1039
+- 报告总数：1042
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -19,7 +19,7 @@
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `doc` | 21 | `doc-health-list-20261130.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
-| `phosh` | 17 | `phosh-pipeline-1156439-20261202.md` |
+| `phosh` | 18 | `phosh-gesture-bar-issue-20261202.md` |
 | `android` | 16 | `android-compat-route-decision-20261128.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `mobian` | 14 | `mobian-fork-ci-diagnosis-20261130.md` |
@@ -242,6 +242,7 @@
 | `patches` | 1 | `patches-uefi-grading-20261106.md` |
 | `pcie` | 1 | `pcie-l2-static-20261020.md` |
 | `phosh2005` | 1 | `phosh2005-review-reply-20261201.md` |
+| `piliplus` | 1 | `piliplus-5679-flutter350-regression-20261202.md` |
 | `pmic` | 1 | `pmic-pon-reset-reason-20261127.md` |
 | `pms` | 1 | `pms-0.59-build-20261130.md` |
 | `project` | 1 | `project-audit-20261111.md` |
@@ -276,6 +277,7 @@
 | `tmp` | 1 | `tmp-forensics-20261125.md` |
 | `tooling` | 1 | `tooling-hang-investigation-20261109.md` |
 | `touch` | 1 | `touch-input-infrastructure-survey-20261201.md` |
+| `triage` | 1 | `triage-20261202.md` |
 | `trime` | 1 | `trime-droidloom-keyboard-20261128.md` |
 | `twrp` | 1 | `twrp-parity-edl-dload-20261020.md` |
 | `u3` | 1 | `u3-rpmhpd-presync-floor-20261027.md` |
@@ -646,8 +648,9 @@
 - `gunyah-vmm-first-attempt-20261024.md` — Gunyah VMM 第一步（2026-10-24 深夜）：用户态 harness 打通到 `VM_INIT`，RM 返回 **IRQ_INUSE(0x10)**
 - `gunyah-roadmap-20261021.md` — Gunyah 虚拟化线（拓展项）资产盘点 + 事实核查 + 分阶段规划
 
-## `phosh`（17）
+## `phosh`（18）
 
+- `phosh-gesture-bar-issue-20261202.md` — Research: phosh 底部手势条（home bar）占用/遮挡 app 底部像素 — 上游 issue 备料
 - `phosh-pipeline-1156439-20261202.md` — phosh fork pipeline `1156439` 收口（2026-12-02）
 - `phosh-touch-ux-gap-vs-ios-android-harmony-20261201.md` — 深度调研：mobian+phosh 相对 iOS / Android / HarmonyOS 的触屏交互缺口（含旋转意图专章）
 - `phosh-appmenu-20261130.md` — phosh 应用网格长按菜单：「标记为适合移动应用」+「卸载」（2026-11-30）
@@ -1978,6 +1981,10 @@
 
 - `phosh2005-review-reply-20261201.md` — phosh!2005 四条评审应答（2026-12-01）
 
+## `piliplus`（1）
+
+- `piliplus-5679-flutter350-regression-20261202.md` — PiliPlus arm64 Linux「启动后不创建窗口」回归定位报告
+
 ## `pmic`（1）
 
 - `pmic-pon-reset-reason-20261127.md` — V2 取证（`#692`/`#737` 复位源）：PMIC PON reason 通道在本机**不存在**，且它判不了根因
@@ -2113,6 +2120,10 @@
 ## `touch`（1）
 
 - `touch-input-infrastructure-survey-20261201.md` — 深度调研：为触屏而生的协议 / 框架 / 意图基础设施全景（Linux 移动端缺的基础设施层）
+
+## `triage`（1）
+
+- `triage-20261202.md` — 2026-12-02 用户清单逐项排查（设备现态 / droidloom / phosh / piliplus）
 
 ## `trime`（1）
 
