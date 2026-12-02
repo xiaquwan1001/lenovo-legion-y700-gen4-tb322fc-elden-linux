@@ -62,3 +62,36 @@ scripts/device-ctl ssh 'cat /proc/loadavg; top -b -n 2 -d 5 | tail -12'
 scripts/device-ctl ssh 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo "$(basename $p) $(cat $p/scaling_governor) $(cat $p/scaling_cur_freq)/$(cat $p/scaling_max_freq)"; done'
 scripts/device-ctl ssh 'dmesg | grep -icE "throttl|thermal.*critical"; systemctl is-active waydroid-container droidloomd'
 ```
+
+---
+
+## 7. 2026-12-02 11:2x 处置：droidloom 自启动已关（用户指令）
+
+**为什么它「始终自启动」**：`droidloomd.service` 本身是 `disabled`、`WantedBy=` 为空，
+真正的触发器是 **XDG 自启动** `/etc/xdg/autostart/droidloom-cell.desktop`：
+
+```
+Exec=/usr/bin/systemctl --user start droidloom.service
+Comment=Start the droidloom Android cell with the graphical session (works around T46: …)
+```
+
+⇒ 每个图形会话登录都会 `systemctl --user start droidloom.service`（然后拉起 user 单元链 + `droidloomd.service`）。
+
+**处置（可逆，未改 `/etc`）**
+
+| 动作 | 命令/位置 |
+|---|---|
+| 压住自启动 | `device-ctl put` 写入 `~xuqianhui1001/.config/autostart/droidloom-cell.desktop`，内容 `Hidden=true` + `X-GNOME-Autostart-enabled=false`（sha `a8041db2…`，267 B，owner 1001:1001） |
+| 停 user 单元链 | `runuser -u xuqianhui1001 -- env XDG_RUNTIME_DIR=/run/user/1001 systemctl --user stop droidloom{,-recovery,-audio,-devices,-gpu}.service` ⇒ 5 个全 `inactive` |
+| 停系统单元 | `systemctl stop droidloomd.service` ⇒ `inactive`（等 45 s 复查仍 `inactive`） |
+| 效果 | `ps` 里 `system_server/surfaceflinger/android.hardware*` 计数 **0** |
+
+**温度/负载对照**
+
+| 时刻 | SoC 最高 | loadavg | 电池 | 备注 |
+|---|---|---|---|---|
+| droidloom 在跑 | 65.7 °C | 0.35 | 41.7 °C / 充电 0.58 A | 用户报「很热」时 |
+| 停掉后 45 s | **49.6 °C** | **0.21** | 40.5 °C / **Full** | 已停止充电（满） |
+
+**回滚**：删掉 `~xuqianhui1001/.config/autostart/droidloom-cell.desktop` 或改成 `Hidden=false`，下次登录即恢复自启动；
+要立刻用安卓就 `runuser -u xuqianhui1001 -- env XDG_RUNTIME_DIR=/run/user/1001 systemctl --user start droidloom.service`。
