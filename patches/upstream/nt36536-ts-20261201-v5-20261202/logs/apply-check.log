@@ -1,0 +1,19 @@
+# apply 门：git apply --check 逐枚（前序先落树，累积），基底 = torvalds 7.4-rc5 fe6ff8d5d675c，worktree /tmp/nvt-v5-check
+0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch: apply --check rc=0
+0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch: apply --check rc=0
+0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch: apply --check rc=0
+0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch: apply --check rc=0
+0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch: apply --check rc=0
+0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch: apply --check rc=0
+0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch: apply --check rc=0
+--- 全系列落树后 git status --short:
+ M Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml
+ M MAINTAINERS
+ M drivers/input/touchscreen/Kconfig
+ M drivers/input/touchscreen/Makefile
+ D drivers/input/touchscreen/novatek-nvt-ts.c
+?? drivers/input/touchscreen/novatek-nvt-ts-core.c
+?? drivers/input/touchscreen/novatek-nvt-ts-i2c.c
+?? drivers/input/touchscreen/novatek-nvt-ts-spi.c
+?? drivers/input/touchscreen/novatek-nvt-ts.h
+--- 落树 tree hash: 1696d0a946f6b9b8af1557f69cf0cbec07b48ed3

@@ -1,0 +1,5 @@
+make[1]: 进入目录“/tmp/nvt-v5/drivers/input/touchscreen”
+  CC [M]  novatek-nvt-ts-core.o
+  CC [M]  novatek-nvt-ts-i2c.o
+  CC [M]  novatek-nvt-ts-spi.o
+make[1]: 离开目录“/tmp/nvt-v5/drivers/input/touchscreen”

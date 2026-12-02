@@ -1,0 +1,60 @@
+From ee517cd687a408869583b7813dea3a28fc7ba8c7 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Tue, 1 Dec 2026 16:22:11 +0800
+Subject: [PATCH v5 4/7] dt-bindings: input: novatek,nvt-ts - allow SPI wiring
+
+The controllers described by this binding can be connected over SPI as well
+as over I2C, so reference spi-peripheral-props.yaml and add a SPI example.
+
+The compatible strings are unchanged: the bus is implied by the node the
+touchscreen is a child of.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+
+ .../input/touchscreen/novatek,nvt-ts.yaml     | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml b/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml
+index bd6a60486d1f1..f1992c1fb76e1 100644
+--- a/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml
++++ b/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml
+@@ -11,6 +11,7 @@ maintainers:
+ 
+ allOf:
+   - $ref: touchscreen.yaml#
++  - $ref: /schemas/spi/spi-peripheral-props.yaml#
+ 
+ properties:
+   compatible:
+@@ -59,4 +60,24 @@ examples:
+         };
+     };
+ 
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    spi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        touchscreen@0 {
++            compatible = "novatek,nt36672a-ts";
++            reg = <0>;
++            spi-max-frequency = <4000000>;
++            interrupts-extended = <&tlmm 31 IRQ_TYPE_EDGE_RISING>;
++            reset-gpios = <&tlmm 32 GPIO_ACTIVE_LOW>;
++            vcc-supply = <&vreg_l22a_2p85>;
++            iovcc-supply = <&vreg_l14a_1p8>;
++            touchscreen-size-x = <1080>;
++            touchscreen-size-y = <2246>;
++        };
++    };
++
+ ...

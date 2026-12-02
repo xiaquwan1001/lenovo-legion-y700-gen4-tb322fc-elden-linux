@@ -1,0 +1,6 @@
+===== v4 0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch
+WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+total: 0 errors, 1 warnings, 0 checks, 177 lines checked
+===== v4 0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch
+WARNING: DT binding docs and includes should be a separate patch. See: Documentation/devicetree/bindings/submitting-patches.rst
+total: 0 errors, 1 warnings, 0 checks, 676 lines checked

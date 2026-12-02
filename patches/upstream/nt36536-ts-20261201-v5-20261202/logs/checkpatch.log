@@ -1,0 +1,17 @@
+# checkpatch.pl --strict --no-tree --no-signoff（逐枚）；树 = /tmp/nvt-v5 @ torvalds 7.4-rc5 fe6ff8d5d675c；跑于 2026-12-02T08:40:23Z
+===== 0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch
+total: 0 errors, 0 warnings, 0 checks, 137 lines checked
+===== 0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch
+total: 0 errors, 0 warnings, 0 checks, 397 lines checked
+===== 0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch
+WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+total: 0 errors, 1 warnings, 0 checks, 170 lines checked
+===== 0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch
+total: 0 errors, 0 warnings, 0 checks, 31 lines checked
+===== 0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch
+total: 0 errors, 0 warnings, 0 checks, 363 lines checked
+===== 0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch
+total: 0 errors, 0 warnings, 0 checks, 7 lines checked
+===== 0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch
+WARNING: DT binding docs and includes should be a separate patch. See: Documentation/devicetree/bindings/submitting-patches.rst
+total: 0 errors, 1 warnings, 0 checks, 675 lines checked

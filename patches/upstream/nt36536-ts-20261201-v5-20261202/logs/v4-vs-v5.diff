@@ -1,0 +1,72 @@
+diff -u -r /tmp/v4tree/novatek-nvt-ts-core.c /tmp/v5tree/novatek-nvt-ts-core.c
+--- /tmp/v4tree/novatek-nvt-ts-core.c	2026-12-02 16:36:16.104549638 +0800
++++ /tmp/v5tree/novatek-nvt-ts-core.c	2026-12-02 16:39:21.511441915 +0800
+@@ -579,7 +579,7 @@
+ static int nvt_ts_fw_upload(struct nvt_ts_data *data,
+ 			    const struct firmware *fw)
+ {
+-	u8 *xfer __free(kfree) = NULL;
++	u8 *xfer __free(kfree) = kmalloc(NVT_TS_FW_XFER_LEN + 1, GFP_KERNEL);
+ 	struct nvt_ts_fw_partition partitions[NVT_TS_FW_MAX_PARTITIONS] = {};
+ 	unsigned int num_partitions, i;
+ 	u8 reset_done[7] = { NVT_TS_FW_EVENT_RESET_DONE | BIT(7) };
+@@ -587,14 +587,13 @@
+ 	bool cascade;
+ 	int error;
+ 
++	if (!xfer)
++		return -ENOMEM;
++
+ 	error = nvt_ts_fw_parse(fw, partitions, &num_partitions, &cascade);
+ 	if (error)
+ 		return error;
+ 
+-	xfer = kmalloc(NVT_TS_FW_XFER_LEN + 1, GFP_KERNEL);
+-	if (!xfer)
+-		return -ENOMEM;
+-
+ 	error = nvt_ts_fw_identify(data);
+ 	if (error)
+ 		return error;
+diff -u -r /tmp/v4tree/novatek-nvt-ts-spi.c /tmp/v5tree/novatek-nvt-ts-spi.c
+--- /tmp/v4tree/novatek-nvt-ts-spi.c	2026-12-02 16:36:16.104633467 +0800
++++ /tmp/v5tree/novatek-nvt-ts-spi.c	2026-12-02 16:39:21.511540566 +0800
+@@ -18,9 +18,10 @@
+ static int nvt_ts_spi_read(struct nvt_ts_data *data, u8 reg, u8 *buf,
+ 			   size_t count)
+ {
++	u8 *tx __free(kfree) = kzalloc(count + 2, GFP_KERNEL);
++	u8 *rx __free(kfree) = kmalloc(count + 2, GFP_KERNEL);
+ 	struct spi_device *spi = to_spi_device(data->dev);
+ 	struct spi_transfer xfer = { };
+-	u8 *tx, *rx;
+ 	int error;
+ 
+ 	/*
+@@ -32,14 +33,9 @@
+ 	 * Both buffers are mapped for DMA as is, so neither the caller's buffer
+ 	 * nor a stack buffer can be used.
+ 	 */
+-	tx = kmalloc(count + 2, GFP_KERNEL);
+-	rx = kmalloc(count + 2, GFP_KERNEL);
+-	if (!tx || !rx) {
+-		error = -ENOMEM;
+-		goto out;
+-	}
++	if (!tx || !rx)
++		return -ENOMEM;
+ 
+-	memset(tx, 0, count + 2);
+ 	tx[0] = reg & 0x7f;
+ 	xfer.tx_buf = tx;
+ 	xfer.rx_buf = rx;
+@@ -48,9 +44,6 @@
+ 	error = spi_sync_transfer(spi, &xfer, 1);
+ 	if (!error)
+ 		memcpy(buf, rx + 2, count);
+-out:
+-	kfree(rx);
+-	kfree(tx);
+ 
+ 	return error;
+ }
