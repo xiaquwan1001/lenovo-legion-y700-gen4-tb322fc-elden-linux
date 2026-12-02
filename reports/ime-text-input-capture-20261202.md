@@ -307,3 +307,48 @@ phoc/phosh/会话/设备一律不碰（`journalctl -b _PID=<phoc>` 只读；`--d
   `limbus-appsealing-root-bypass-20261202.md`、`send-prep-three-series-20261202.md`、`stevia-backspace-fix-20261202.md`
   （各自的责任轮次补一行合规指针即可转绿）；
 - `30-tasks-routing` / `13-doc-assets`：PASS（`checked=1121 missing=0`）。
+
+---
+
+# 追加（2026-12-02 18:0x CST）：两次真机会话采样 → OSK 侧两次作废，并踩到 PITFALLS #818
+
+## A. 实际采到了什么（原始行）
+
+窗口 = `/tmp/ime-tti-20261202T095748Z`（第一次）与 `/tmp/ime-tti-20261202T100136Z`（第二次，用户按了键）。
+**客户端侧两次一致**，foot 1.21.0 `+ime`：
+
+```
+[2907880.885] -> zwp_text_input_v3#54.enable()
+[2907881.103] -> zwp_text_input_v3#54.set_cursor_rectangle(12, 65, 0, 19)
+[2907896.306] -> zwp_text_input_v3#54.set_cursor_rectangle(12, 65, 0, 19)      # 第二次运行：焦点回来时变成
+[3152258.297] -> zwp_text_input_v3#54.set_cursor_rectangle(607, 4551, 0, 19)   # 布局坐标（surface 局部 → 布局）
+[2924240.865] -> zwp_text_input_v3#54.disable()
+```
+
+两条可用的新事实：
+1. **rect 的宽恒为 0**（`w=0, h=19`）。即便用例端实现了 input-popup，`w=0` 也没有可用的水平锚点 —— 这一点在写 issue 时必须带上，否则会被反问"你给的是 0 宽矩形"。
+2. 焦点回来时 x/y 从 `(12,65)` 跳到 `(607,4551)`：foot 用的是 **surface 局部坐标**，而 `(0..1904, 0..3040)` 才是该屏布局范围 —— 607/4551 已超出屏高 3040，说明**第二个 rect 是含滚动偏移的值**，合成器侧若直接拿来定位会落到屏外。这是"实现 popup 时必须做坐标换算"的实证输入。
+
+phoc 侧（只读 registry 行）：`zwp_input_method_manager_v2`（v1）与 `zwp_text_input_manager_v3`（global 版本 2，客户端按 v1 绑定）都在广播 —— 再次排除"合成器不给客户端协议"。
+
+## B. OSK 侧两次都作废（原因不是链路）
+
+第一次：脚本 `pkill` 后立刻 `systemctl --user restart` ⇒ 新实例撞 D-Bus 名，`Input method unavailable` + `Failed to acquire DBus name 'sm.puri.OSK0'`，systemd 以 ~1.2 s 间隔重启 5 次后 `Start request repeated too quickly`；采样窗口内 OSK 全程没起来 ⇒ 0 事件是假绿。
+第二次（改成 `stop` → 等 `sm.puri.OSK0` 释放 → `start`）：**仍然撞名**，因为本机 OSK 平时由 **gnome-session** 通过 `sm.puri.OSK0.desktop` 启动（`busctl --user status sm.puri.OSK0` 的 PPID = gnome-session），`mobi.phosh.OSK.service` 是**第二条**启动路径；启动它 = 制造一个必然失败的竞争实例。
+
+后果（如实记）：第二次窗口内 gnome-session 判 `Unrecoverable failure in required component sm.puri.OSK0.desktop` ⇒ **用户会话重启**（phoc 1431→56187、gnome-session 重新拉起，用户打开的 app 丢失）。事后已 `systemctl --user stop mobi.phosh.OSK.service` 止血，90 s 内 0 次失败、OSK 由 gnome-session 正常持有 `sm.puri.OSK0`。详见 `PITFALLS/sessions/818-OSK双启动者撞名致会话重启.md`。
+
+## C. 脚本据此改了三点（默认更保守）
+
+1. **默认不触碰 OSK**：新增 `--instrument-osk` 才走注入路径，且先打印 #816 的风险；默认 SUMMARY 里 OSK 列写「未采样」而不是 0（0 会被误读成"收到 0 条"）。
+2. OSK 启动改成 `stop` → 轮询 `sm.puri.OSK0` 与进程都释放 → `start`；启动后断言 pid 稳定，否则标 `OSK_UNSTABLE` 并把结论判成"采样无效"。
+3. 判读顺序改为：先排「OSK 采样无效」，再谈链路结论；并把 `journalctl --user` 里 `Started mobi.phosh.OSK.service` 次数 >1 当无效信号。
+
+## D. 对上游材料的影响
+
+**不再追求 OSK 侧运行时日志**（代价是一次会话重启，收益只是把已经由源码证明的"stevia 不建 popup"再说一遍）。现有证据链已足够：
+
+- 源码级：stevia 全树无 `get_input_popup_surface`（含上游 main）；phoc `input-method-relay.c:219` `/* TODO: pass intent, display popup size */`；wlroots 0.18.2 只把 rect 存进 `text_input->current.cursor_rectangle`（无信号）。
+- 上游记录：phoc **#77**（open，2019-09-20，0 评论）、phoc **#113**（2020，贴日志证明 rect 到 IM 为止）、squeekboard **#99**（同日同诉求）、wlroots **#4117**（closed 同日，明确"合成器自己转发"是既有分工）。
+- 本机可复现的实验件：`patches-userland/phoc-ime-popup-20261129/`（3 枚 + `probe/` 会建 popup 的 IM 客户端 + `TESTPLAN.md` + `mr-draft.md`）。
+- 新增两条客户端事实（宽 0、坐标是 surface 局部/含滚动偏移）→ 写进 issue 的"注意事项"，避免被反问。

@@ -10,7 +10,8 @@
 # 纪律（硬约束，脚本按此写死）：
 #   · **不重启 phoc / phosh / 会话 / 设备**；phoc 侧只读 journal，不注入环境变量（重启才能注入 ⇒ 不做）。
 #   · 唯一会动的进程是 OSK（phosh-osk-stevia）：--run 里先 `systemctl --user set-environment WAYLAND_DEBUG=1`，
-#     `pkill -f '[p]hosh-osk-stevi'` + `systemctl --user restart mobi.phosh.OSK.service` 拿日志，
+#     `systemctl --user stop` → **等进程与 D-Bus 名 `sm.puri.OSK0` 都空出来** → `start`（直接 pkill+restart 会撞名，
+#     新进程以 "Failed to acquire DBus name" 退出并进入 1.2 s 一次的快速重启循环，OSK 侧日志整段作废），
 #     **结束时无条件 unset-environment + 重启 OSK**（EXIT/INT/TERM trap，幂等）。
 #   · 客户端侧那一步会**在用户 :0 会话里开可见窗口** ⇒ 只在 --run 里做；默认 --dry-run 只打印将执行的命令
 #     + 环境检查，不改变任何会话状态。
@@ -51,6 +52,7 @@ CLIENT_SECS=25
 GTK4_SECS=15
 OSK_SETTLE=6
 WANT_GTK4=1
+INSTRUMENT_OSK=0
 OUTDIR=
 OSK_TOUCHED=0
 
@@ -65,6 +67,9 @@ usage() {
   --gtk4-secs N   GTK4 阳性对照窗口存活秒数（默认 15）
   --osk-settle N  OSK 重启后等它就绪的秒数（默认 6）
   --no-gtk4       跳过 GTK4 阳性对照（只测 foot）
+  --instrument-osk  **默认不做**：给 OSK 注入 WAYLAND_DEBUG 并重启它。本机 OSK 由
+                   gnome-session（sm.puri.OSK0）启动，systemd unit 是第二条路径，撞名会
+                   引发重启风暴并让整个会话重启（PITFALLS #818）⇒ 只在明确知道后果时用。
   --out DIR       输出目录（默认 /tmp/ime-tti-<UTC>）
 EOF
 }
@@ -77,6 +82,7 @@ while [ $# -gt 0 ]; do
         --gtk4-secs) shift; GTK4_SECS=${1:?} ;;
         --osk-settle) shift; OSK_SETTLE=${1:?} ;;
         --no-gtk4) WANT_GTK4=0 ;;
+        --instrument-osk) INSTRUMENT_OSK=1 ;;
         --out) shift; OUTDIR=${1:?} ;;
         -h|--help) usage; exit 0 ;;
         *) printf '未知参数: %s\n' "$1" >&2; usage >&2; exit 2 ;;
@@ -103,6 +109,27 @@ stamp_utc() { date -u +%Y%m%dT%H%M%SZ; }
 
 osk_pids() { pgrep -f "$OSK_PAT" 2>/dev/null | tr '\n' ' ' | sed 's/ *$//'; }
 osk_pid_first() { pgrep -f "$OSK_PAT" 2>/dev/null | head -n1; }
+# OSK 抢的 well-known name（stevia 退出码 1 + "Failed to acquire DBus name" 就是撞在它上面）
+osk_name_taken() {
+    asuser dbus-send --session --print-reply --dest=org.freedesktop.DBus \
+        /org/freedesktop/DBus org.freedesktop.DBus.NameHasOwner \
+        string:sm.puri.OSK0 2>/dev/null | grep -q "boolean true"
+}
+# 停 OSK 并**等到进程与 D-Bus 名都空出来**再起新的。2026-12-02 实测：pkill 后立刻 restart
+# 会让新进程撞名退出（"Input method unavailable" / "Failed to acquire DBus name
+# 'sm.puri.OSK0'"），systemd 在 1.2 s 间隔内快速重启 5 次后 "start request repeated too
+# quickly"，整个采样窗口内 OSK 从没起来过 ⇒ OSK 侧 0 事件是**假结论**。
+osk_stop_and_wait() {
+    asuser systemctl --user stop "$OSK_UNIT" >/dev/null 2>&1
+    _j=0
+    while [ "$_j" -lt 15 ]; do
+        [ -z "$(osk_pid_first)" ] && ! osk_name_taken && return 0
+        sleep 1; _j=$((_j + 1))
+    done
+    asuser pkill -f "$OSK_PAT" 2>/dev/null
+    sleep 2
+    [ -z "$(osk_pid_first)" ] && ! osk_name_taken
+}
 phoc_pid() {
     # ps 的 user 列会截成 8 字符（xuqianh+）⇒ 按 uid 比，不按用户名比。
     ps -eo pid,uid,comm 2>/dev/null | awk -v u="$S_UID" '$2 == u && $3 == "phoc" {print $1; exit}'
@@ -278,9 +305,8 @@ restore_osk() {
     else
         say "  [ok]   WAYLAND_DEBUG 已从 user manager 环境移除"
     fi
-    asuser pkill -f "$OSK_PAT" 2>/dev/null
-    sleep 1
-    asuser systemctl --user restart "$OSK_UNIT" >/dev/null 2>&1
+    osk_stop_and_wait || true
+    asuser systemctl --user start "$OSK_UNIT" >/dev/null 2>&1
     _i=0
     while [ "$_i" -lt 15 ]; do
         [ -n "$(osk_pid_first)" ] && break
@@ -381,19 +407,35 @@ do_run() {
     log_env "gsettings_ignore_hw_kbd=$(asuser gsettings get mobi.phosh.osk ignore-hw-keyboards 2>/dev/null)"
     log_env "gsettings_ignore_activation=$(asuser gsettings get mobi.phosh.osk ignore-activation 2>/dev/null)"
 
-    # ---- 阶段 1: OSK 带 WAYLAND_DEBUG 重启
-    hr; say "① OSK 开 WAYLAND_DEBUG 并重启（阶段 1/5）"; hr
+    # ---- 阶段 1: OSK 带 WAYLAND_DEBUG 重启（**默认不做**，见 PITFALLS #818）
+    hr; say "① OSK 侧（阶段 1/5）"; hr
+    OSK_SIDE=0
+    if [ "$INSTRUMENT_OSK" != 1 ]; then
+        say "  [skip] 默认不触碰 OSK：本机 OSK 由 gnome-session（sm.puri.OSK0）启动，systemd unit"
+        say "         是第二条路径，撞名会引发重启风暴并让整个会话重启（PITFALLS #818）。"
+        say "         要 OSK 侧日志：--instrument-osk（后果自负）。"
+    else
     OSK_TOUCHED=1
     asuser systemctl --user set-environment WAYLAND_DEBUG=1 || die "set-environment 失败"
     say "  set-environment WAYLAND_DEBUG=1 -> 现值「$(asuser systemctl --user show-environment 2>/dev/null | sed -n 's/^WAYLAND_DEBUG=//p')」"
     T_OSK=$(wall_now)
-    asuser pkill -f "$OSK_PAT" 2>/dev/null
-    sleep 1
-    asuser systemctl --user restart "$OSK_UNIT" >/dev/null 2>&1
+    osk_stop_and_wait || say "  [warn] 等了 15s OSK 的进程/D-Bus 名仍未释放，继续尝试启动"
+    asuser systemctl --user start "$OSK_UNIT" >/dev/null 2>&1
     _i=0
     while [ "$_i" -lt 20 ]; do [ -n "$(osk_pid_first)" ] && break; sleep 1; _i=$((_i + 1)); done
+    _p1=$(osk_pid_first)
     say "  OSK 新 pid=$(osk_pids)（等 ${OSK_SETTLE}s 就绪）"
     sleep "$OSK_SETTLE"
+    _p2=$(osk_pid_first)
+    if [ -z "$_p2" ]; then
+        die "OSK 没起来（pid 空）⇒ 本次采样无效；看 journalctl --user -u $OSK_UNIT"
+    fi
+    if [ "$_p1" != "$_p2" ]; then
+        say "  [warn] OSK 在 ${OSK_SETTLE}s 内换过 pid（$_p1 → $_p2）⇒ 可能在重启循环，OSK 侧日志不可信"
+        OSK_UNSTABLE=1
+    fi
+    OSK_SIDE=1
+    fi
 
     # ---- 阶段 2: 客户端侧（开窗）
     hr; say "② 客户端侧（阶段 2/5）—— 现在请按提示操作"; hr
@@ -465,6 +507,14 @@ write_summary() {
     o_rect=$(count_ev       "$OLI" 'zwp_input_method_v2#[0-9]+[.]set_cursor_rectangle[(]' evt)
     o_deactivate=$(count_ev "$OLI" 'zwp_input_method_v2#[0-9]+[.]deactivate[(]' evt)
     o_done=$(count_ev       "$OLI" 'zwp_input_method_v2#[0-9]+[.]done[(]' evt)
+    # OSK 在采样窗口内的启动次数（>1 ⇒ 有重启，OSK 侧日志不可作整体结论）
+    OSK_CHURN=$(asuser journalctl --user --since "@$T_CLIENT" --until "@$T_END" --no-pager 2>/dev/null \
+        | grep -c 'Started mobi.phosh.OSK.service' || true)
+    [ "${OSK_CHURN:-0}" -gt 1 ] && OSK_UNSTABLE=1
+    # OSK 侧默认不采样（PITFALLS #818）⇒ 计数栏必须显式写「未采样」，否则 0 会被读成「收到了 0 条」
+    if [ "${OSK_SIDE:-0}" != 1 ]; then
+        o_activate=未采样; o_rect=未采样; o_deactivate=未采样; o_done=未采样
+    fi
 
     # 时间戳自洽性（客户端侧）
     _span=$(ts_span "$CLI")
@@ -496,11 +546,24 @@ write_summary() {
         echo "| disable / deactivate | $c_disable | $o_deactivate |"
         echo "| commit / done | $c_commit | $o_done |"
         echo
-        if [ "$c_rect" = 0 ]; then
+        if [ "${OSK_SIDE:-0}" != 1 ]; then
+            echo '> OSK 侧**本次未采样**（脚本默认不触碰 OSK，原因见 PITFALLS #818：本机 OSK 由 gnome-session 启动，'
+            echo '>  systemd unit 是第二条路径，撞名会让整个会话重启）。本文件只给客户端与 phoc 侧证据；'
+            echo '>  要 OSK 侧日志必须显式 --instrument-osk，且会承担会话重启风险。'
+        elif [ "$c_rect" = 0 ]; then
             echo '> 客户端 0 条 set_cursor_rectangle ⇒ 客户端那侧就没发（先查 foot 是否 +ime / 窗口有没有拿到焦点）。'
         elif [ "$o_rect" = 0 ]; then
-            echo '> 客户端发了 rectangle 而 OSK 0 条 ⇒ **合成器中继（phoc 的 wlr_text_input_v3 → wlr_input_method_v2）没送达**，'
-            echo '> 或 OSK 没被 phosh 叫出来（gsettings ignore-hw-keyboards / ignore-activation）。见 §4 判读。'
+            # 先排「采样无效」再谈结论：2026-12-02 首次运行就是 OSK 撞 D-Bus 名在重启循环里，
+            # 0 事件纯属假绿，差点被当成"中继丢包"。
+            if [ "${OSK_UNSTABLE:-0}" = 1 ] || [ "$o_activate" = 0 ]; then
+                echo '> **本次 OSK 侧采样可能无效**：OSK 全程 0 条 activate 且'
+                echo "> ${OSK_CHURN:-未知} —— 先确认 OSK 在采样窗口内没有重启（journalctl --user -u $OSK_UNIT | grep -c 'Started'）。"
+                echo '> 若 OSK 稳定却仍 0 条 activate，才轮到"合成器中继没送达"这条结论。'
+            else
+                echo '> 客户端发了 rectangle 而 OSK 0 条 ⇒ 合成器把 activate 送到了、但 rectangle 没有对应事件'
+                echo '>（协议层即如此：zwp_input_method_v2 没有 cursor rectangle 事件，唯一通道是'
+                echo '>  zwp_input_popup_surface_v2.text_input_rectangle）⇒ 不是丢包，是终点对象不存在（phoc #77 / stevia 不建 popup）。'
+            fi
         else
             echo '> 两侧都有 rectangle ⇒ 协议链路通；若键盘仍不显示/定位错，问题在 stevia 的显隐或落点计算，不在中继。'
         fi
