@@ -97,3 +97,16 @@
 ## 指针（2026-12-02，在飞系列的人与回信）
 - 六系列 lore 扫描（真人 2 封：Srini NAK + Mark Brown subject 风格）：`reports/upstream-human-replies-20261202.md`；三系列投递备料与门禁：`reports/send-prep-three-series-20261202.md`。
 - 处置裁决（撤件信待批 / mdss 1/3 补 Rob 的 `Acked-by` / `#1165` 不回）见 `reports/gitlab-guidog-replies-20261202.md` §4。
+
+## 发信频率政策（2026-12-02 用户裁决，**当前生效**）
+
+**Linux 上游暂时不发邮件**：有至少两位维护者对我们「一天内多次改稿/重投」带来的评审负担表达过不适
+（Srini NAK 后的连续版本、Mark Brown 的 subject 规范提醒、Konrad 的 slop 判定都属同一类信号）。
+用户口径：**在我们能建立「本地测试方案」（发前自证：能编译、能跑、判据可复现）之前，降低发送频率**。
+
+- 生效范围：`linux-*` 邮件列表、kernel.org 维护者直邮、`patches/upstream/**` 的新系列与 vN 重投。
+- 仍可做：本地备料、门禁、`send-approval.sh --request` 的**申请单**（不发送）、给上游 issue 的**只读**跟踪。
+- 当前被这条政策挡住的件：`sm8250-widgets` 撤件信（草稿 `out/mail-20261202/re-sm8250-widgets-withdraw.draft.txt`，**不发**）、
+  `m8-mdss-v6` 1/3 补 `Acked-by` 后的重投（**不发**）、`nt36536`/`novatek`/`aw88461` 后续版本（**不发**）。
+- 解除条件（需用户明确点头）：本地测试方案落地且至少在 1 个系列上跑通「编译 + 上机 + 判据」全链，再按系列逐个恢复。
+- 非内核面（GNOME GitLab 的 issue/评论/MR）不受本条约束，但仍走「先呈用户全文」。

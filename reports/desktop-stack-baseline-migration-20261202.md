@@ -211,3 +211,77 @@ P0 备份(30–60m) ──► P1 OSK 单启动者(10m+重登) ──► P2 forky
 
 迁移完成前**不发任何上游内容**（含已备好的 phoc MR 与 `sm8250-widgets` 撤件信以外的回帖）；
 迁移完成后 #1329/#128 按「已按建议对齐」自然收口，#1165 需按新要求重写，phoc `#77` MR 用新基线版本号复现后再提。
+
+---
+
+## 6. 执行记录（2026-12-02 19:40–20:15 CST，用户放行 A/B/C 后实做）
+
+**用户裁决**：A 接受 Debian testing（forky）；B 不需要备份（平板无用户数据）；C mesa hold 放开。
+另：**Linux 上游暂不发信**（有至少两位维护者对我们一天多次改稿表达不适，改为先建本地测试方案）⇒ 本方案的 P5 全部顺延，
+`sm8250-widgets` 撤件信与 `#1329` 更正信**都不发**。
+
+### 6.1 实际做了什么（按时间序，命令可复跑）
+
+| 步 | 动作 | 结果 |
+|---|---|---|
+| 1 | `/tmp/pre-forky.sh`：记录 `dpkg --get-selections`/holds/diverts/alternatives + 备份 10 个将被腾位的文件 + 整个 phoc 私有 bundle（49 MB → `/root/pre-forky/<ts>/`） | 1783 个包的 selections 已存 |
+| 2 | 移除 6 条本地 divert（`/usr/bin/phoc`、`libgmobile.so.0`、`phosh-osk-stub`、`libvulkan_freedreno.so`、`libgallium-26.1.6-…so`、`libEGL_mesa.so.0.0.0`） | `.dpkg-dist` 已归位；`/usr/bin/phoc` 回到 0.46 原件 |
+| 3 | 腾位 OSK：删 `/usr/share/applications/sm.puri.OSK0.desktop`（实体文件顶掉了 alternatives Link）、`/usr/lib/systemd/user/mobi.phosh.OSK.service`（手写 unit）、`/usr/local/share/applications/sm.puri.OSK0.desktop`（遮蔽件） | `update-alternatives --query Phosh-OSK` 变「无候选项」（正常：包还没装） |
+| 4 | 加 `forky` 源（保留 trixie），`apt-mark unhold` 9 件 | 候选版本切到 0.59.0-1 / libc6 2.43 |
+| 5 | `apt-get -t forky install phosh=0.59.0-1+b1 phosh-common phoc phosh-osk-stevia phosh-tour phosh-mobile-settings xdg-desktop-portal-phosh libgmobile0=0.7.5-1 phosh-osk-stub-` | 208 包；**两处 dpkg 冲突**（见 6.3）→ 修复后 rc=0 |
+| 6 | `apt-get dist-upgrade --allow-downgrades` | 1784 包 → 0 待升级；**greetd 配置失败**（见 6.3）→ 修 `/` 属主后 rc=0 |
+| 7 | P3 清理：移走 `/usr/local/bin/phosh-osk-stevia`、`/usr/local/lib/phoc-ime-20261129`、`phoc059`、3 个 `/usr/local` 下的 gschema（`mobi.phosh.osk.*` / `mobi.phosh.phoc`），重编 schema | 设备工具（33 bin / 65 sbin / 6 libexec / completer）全部保留 |
+| 8 | `systemctl reboot` | 首次开机：greetd start-limit-hit（EGL 起不来，见 6.4）→ `touch /etc/elden-soft-render` 后桌面起来 |
+| 9 | `grim` 截图 | 锁屏正常（时钟/日期中文/顶栏/「向上滑动以解锁」），`/tmp/forky-desktop.png` |
+
+### 6.2 验收 V1–V5（全绿）
+
+```console
+# V1 dpkg -S
+/usr/bin/phoc                 phoc: /usr/bin/phoc
+/usr/libexec/phosh            phosh: /usr/libexec/phosh
+/usr/bin/phosh-osk-stevia     phosh-osk-stevia: /usr/bin/phosh-osk-stevia
+# V2
+Value: /usr/share/phosh-osk-stevia/mobi.phosh.Stevia.desktop
+/usr/lib/systemd/user/mobi.phosh.OSK.service -> /usr/share/phosh-osk-stevia/mobi.phosh.Stevia.service
+# V3 单启动者：OSK 的父进程 = systemd --user（不是 gnome-session），unit active
+ 6976  6230 phosh-osk-stevi        # 6230 = /usr/lib/systemd/systemd --user
+mobi.phosh.OSK.service   loaded active running
+# V4 dpkg -V phosh phoc phosh-osk-stevia phosh-mobile-settings phosh-tour libgmobile0  → 无输出
+# V5 journalctl -b | grep -ci "Name already|already.*sm.puri.OSK0" → 0
+```
+
+版本：`phosh 0.59.0-1+b1` / `phoc 0.59.0-1` / `phosh-osk-stevia 0.59.0-1` / `phosh-common 0.59.0-1` /
+`phosh-tour 0.59.0-1` / `phosh-mobile-settings 0.59.0-1` / `libgmobile0 0.7.5-1` / `mesa 26.2.7-1`；`/etc/debian_version` = `forky/sid`；内核未动（`7.3.6-debug-vk189-suspend-ga6726a2def8f`）。
+
+**这一步就是 guidog 两次点名的东西**：OSK 现在只有一条启动路径，且它是 **Debian 打包的 alternatives slave**，
+不是我们手写的 desktop + 手写 unit。
+
+### 6.3 两个升级期意外（都已修，写进 `PITFALLS #819`）
+
+1. **`.mo` 文件归属冲突**：`libpms-1.0-common` 想覆盖 `/usr/share/locale/be/LC_MESSAGES/phosh-mobile-settings.mo`，
+   该文件当时归我们的 `phosh-mobile-settings 0.55.0-elden1` 所有 ⇒ dpkg `--unpack` 失败、64 个包半配置。
+   修法 = 让 apt 继续（`apt-get -f install`）把新包解开后再重试，`pfs-common` 同理（`xdg-desktop-portal-phosh 0.59.0-0elden1` 拥有 `pfs.mo`）。
+   **根因** = 我们历史上用「文件级覆盖 + 同包多份 .mo」的方式打包，Debian 把 .mo 拆进了 `-common` 包。
+2. **`/` 属主是 uid 1000** ⇒ `greetd` postinst 报 `Detected unsafe path transition / (owned by 1000) → /var (owned by root)`
+   并 exit 73，`greetd` 停在 half-configured。修法 = `chown root:root /`（775 权限不变）。
+   这条早就以「droidloom 根目录 owner 1000 导致 setup 失败」的形式出现过一次，这次是它第二次咬人。
+
+### 6.4 未解决：GPU 仍走软件合成（已知偏离，**不是本次引入**）
+
+- 现象：`phoc` 起不来（`[EGL] DRI2: failed to create screen`；`TU: device (chip_id = E844050001, gpu_id = 0) is unsupported`）
+  ⇒ greetd 5 次重启后 `start-limit-hit`，屏上黑底转圈。`touch /etc/elden-soft-render` 后 pixman 合成，桌面正常但慢。
+- 根因（实测）：**内核侧把这块 GPU 报成 chip id `0x44050001`，Mesa 只认 `0x44050000`**。
+  我们自己的树 `build/elden-tree/drivers/gpu/drm/msm/adreno/a8xx_catalog.c:1535` 有 `ADRENO_CHIP_IDS(0x44050001)`，
+  `adreno_gpu.h:617` 还有专门判 `== 0x44050001` 的 helper；`build/daily`（未打该补丁）是 `0x44050000`。
+- 已验证无效的两条捷径：forky 的 mesa 26.2.7 与 trixie-bpo 的 26.1.6 **都**拒这个 id（bpo 那组 8 个包试过、已回滚到 forky 版）。
+  即「换 mesa 版本」不解决，必须给 Mesa 的 a8xx device table 加 `0x44050001`（本地 2 行补丁）**或**反过来让内核报 `…0000`。
+- 结论：GPU 恢复 = 独立任务 **T89**（重编 mesa 或调内核 chip id），在它落地前 `WLR_RENDERER=pixman` 是当前可用状态。
+  这一条与「基线对齐」正交：**它在迁移前也需要自编 mesa**（`/opt/mesa-a830` + `elden-mesa-eglfix` divert），不是 forky 造成的。
+
+### 6.5 回滚信息（现成）
+
+- 备份：`/root/pre-forky/<UTC 时间戳>/`（latest 符号链接指向它）——
+  `selections.txt` / `holds.txt` / `diverts.txt` / `alternatives.txt` / `packages.txt` / `files/…`（10 件）/ `removed/…`（P3 移走的）/ `phoc-bundle/`。
+- 版本回退不用备份：`apt-get install -y <pkg>=<v> --allow-downgrades`（trixie 源仍在 `/etc/apt/sources.list`）。
+- 会话级回滚：删 `/etc/elden-soft-render` 恢复 GPU 路径（在 T89 修好之前会黑屏，慎用）。
