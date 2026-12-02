@@ -1,0 +1,172 @@
+v3-0000-cover-letter.patch
+v3-0001-drm-panel-novatek-nt36536-add-40Hz-and-24Hz-modes.patch
+v3-0002-drm-panel-novatek-nt36536-finish-setup-before-att.patch
+v3-0003-drm-panel-novatek-nt36536-power-off-on-any-prepar.patch
+v3-0004-drm-panel-novatek-nt36536-reject-enable-when-prep.patch
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<neil.armstrong@linaro.org>
+RCPT TO:<jesszhan0024@gmail.com>
+RCPT TO:<dri-devel@lists.freedesktop.org>
+RCPT TO:<maarten.lankhorst@linux.intel.com>
+RCPT TO:<mripard@kernel.org>
+RCPT TO:<tzimmermann@suse.de>
+RCPT TO:<airlied@gmail.com>
+RCPT TO:<simona@ffwll.ch>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/4] drm/panel: novatek-nt36536: add 40/24 Hz modes, fix lifecycle
+Date: Wed,  2 Dec 2026 17:09:07 +0800
+Message-ID: <20261202090911.3987816-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<neil.armstrong@linaro.org>
+RCPT TO:<jesszhan0024@gmail.com>
+RCPT TO:<dri-devel@lists.freedesktop.org>
+RCPT TO:<maarten.lankhorst@linux.intel.com>
+RCPT TO:<mripard@kernel.org>
+RCPT TO:<tzimmermann@suse.de>
+RCPT TO:<airlied@gmail.com>
+RCPT TO:<simona@ffwll.ch>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 1/4] drm/panel: novatek-nt36536: add 40Hz and 24Hz modes for CSOT PP8807HB1-1
+Date: Wed,  2 Dec 2026 17:09:08 +0800
+Message-ID: <20261202090911.3987816-2-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202090911.3987816-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261202090911.3987816-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+(body) Adding cc: <stable@vger.kernel.org> from line 'Cc: <stable@vger.kernel.org>'
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<neil.armstrong@linaro.org>
+RCPT TO:<jesszhan0024@gmail.com>
+RCPT TO:<dri-devel@lists.freedesktop.org>
+RCPT TO:<maarten.lankhorst@linux.intel.com>
+RCPT TO:<mripard@kernel.org>
+RCPT TO:<tzimmermann@suse.de>
+RCPT TO:<airlied@gmail.com>
+RCPT TO:<simona@ffwll.ch>
+RCPT TO:<linux-kernel@vger.kernel.org>
+RCPT TO:<stable@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 2/4] drm/panel: novatek-nt36536: finish setup before attaching DSI devices
+Date: Wed,  2 Dec 2026 17:09:09 +0800
+Message-ID: <20261202090911.3987816-3-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202090911.3987816-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261202090911.3987816-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+(body) Adding cc: <stable@vger.kernel.org> from line 'Cc: <stable@vger.kernel.org>'
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<neil.armstrong@linaro.org>
+RCPT TO:<jesszhan0024@gmail.com>
+RCPT TO:<dri-devel@lists.freedesktop.org>
+RCPT TO:<maarten.lankhorst@linux.intel.com>
+RCPT TO:<mripard@kernel.org>
+RCPT TO:<tzimmermann@suse.de>
+RCPT TO:<airlied@gmail.com>
+RCPT TO:<simona@ffwll.ch>
+RCPT TO:<linux-kernel@vger.kernel.org>
+RCPT TO:<stable@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 3/4] drm/panel: novatek-nt36536: power off on any prepare failure
+Date: Wed,  2 Dec 2026 17:09:10 +0800
+Message-ID: <20261202090911.3987816-4-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202090911.3987816-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261202090911.3987816-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+(body) Adding cc: <stable@vger.kernel.org> from line 'Cc: <stable@vger.kernel.org>'
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<neil.armstrong@linaro.org>
+RCPT TO:<jesszhan0024@gmail.com>
+RCPT TO:<dri-devel@lists.freedesktop.org>
+RCPT TO:<maarten.lankhorst@linux.intel.com>
+RCPT TO:<mripard@kernel.org>
+RCPT TO:<tzimmermann@suse.de>
+RCPT TO:<airlied@gmail.com>
+RCPT TO:<simona@ffwll.ch>
+RCPT TO:<linux-kernel@vger.kernel.org>
+RCPT TO:<stable@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 4/4] drm/panel: novatek-nt36536: reject enable when prepare failed
+Date: Wed,  2 Dec 2026 17:09:11 +0800
+Message-ID: <20261202090911.3987816-5-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202090911.3987816-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261202090911.3987816-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
