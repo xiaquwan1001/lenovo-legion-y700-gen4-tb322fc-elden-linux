@@ -474,3 +474,12 @@ dpms=On bl_power=0
 
 **正解（上游，不投）**：phoc 把 `phoc_seat_notify_activity()` 提到 disabled 判断之前，或在 disabled 分支里补一次通知。
 记为 `PITFALLS #822`，投递待「发信暂停」解除。
+
+**追测（22:1x–22:2x）与最终形态**：evdev 源在本机**空转** —— 用户真手指点过后 `journalctl | grep -c "evdev event4"` 仍 = **0**，
+即熄屏期触摸控制器根本不产事件（与「phoc 丢弃」是两层叠加：即使不丢，也没有事件可丢）。
+用户裁定「触摸点亮无所谓，电源键能亮就可以」⇒ 撤掉 evdev 源（避免幽灵触摸误亮），`tools/elden-unblank`
+回到 **D-Bus 单源 100 行**，最终验收（22:19:44）：熄屏后注入 `KEY_POWER` → `watch 57 fired -> SetActive(false)`
+→ `dpms=On bl_power=0`，并重新武装 `watch id = 58`。
+
+**另修一处仓库问题**：`.gitignore` 的 `/tools/*` 让 `tools/elden-unblank{,.service}` 两次提交都没真正进库（`git ls-files` 为空），
+已加白名单 `!` 行并入库（`PITFALLS` 之外的一条：**验收要验「件真的在库里」而不只是「命令跑过了」**）。

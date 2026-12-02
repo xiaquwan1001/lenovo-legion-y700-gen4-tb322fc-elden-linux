@@ -22,6 +22,10 @@
   `xuqianhui1001` 在 `input` 组（gid 994）里，`/dev/input/event*` 660 root:input 可直接读。
 - 正解（上游）：把那两行的顺序换过来（先 `notify_activity` 再判 disabled），或至少在 disabled 分支里补一次
   `phoc_seat_notify_activity()`。**不发信期间不投**，记在 `TASKS/next/T90.md` §7。
+- **后续实测（2026-12-02 22:1x）**：按上面的规避加了 evdev 源、用 `event7` 验证代码路径 OK，但**真机 `/dev/input/event4`
+  在熄屏期 0 条事件**（用户真手指点过后 `journalctl | grep -c "evdev event4"` 仍 = 0）⇒ 该机型上触摸控制器在熄屏时
+  干脆不产事件，规避对 event4 空转；且保留会带来幽灵触摸误亮的副作用 ⇒ **已撤掉 evdev 源**，
+  用户裁定「触摸点亮无所谓，电源键能亮就可以」。触摸点亮的正解只能等上游改 phoc。
 - 一般化：**「事件被丢弃」和「事件被处理但没生效」是两级不同故障**；先找「日志里有没有那一条 debug」，
   有 debug 说明代码走到了那里（我们这次连 debug 都没打出来 —— 因为 `g_debug` 默认不显示）。
   判「某一类输入是否真的到达合成器」用另一类输入做对照（本例 = 键盘注入 vs 触摸注入），别只测一种。

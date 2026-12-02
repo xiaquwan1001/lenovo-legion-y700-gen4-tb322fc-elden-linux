@@ -24,6 +24,8 @@
 !/tools/uinput-back.c
 !/tools/uinput-back-build.sh
 !/tools/uinput-touch.c
+!/tools/elden-unblank
+!/tools/elden-unblank.service
 !/tools/uinput-touch-build.sh
 !/tools/voice-stt/
 !/tools/apk-install/

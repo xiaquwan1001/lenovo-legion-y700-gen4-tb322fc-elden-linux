@@ -1,0 +1,100 @@
+#!/usr/bin/python3
+"""elden-unblank — 用户活动时唤醒输出（phosh 没有 shell 侧 unblank 路径的补偿件）。
+
+背景（取证见 `reports/power-key-wake-triage-20261202.md`）：
+  phosh 0.59 `src/screen-saver-manager.c` 的 `on_power_button_pressed()` 在**按下**分支什么都不做
+  （注释："Press already unblanks since presence status changes due to key press"），而 phosh 里
+  没有任何消费者在 presence 变化时调 `SetActive(false)` —— 那份代码在 GNOME Shell 的 `screenShield.js`，
+  phosh 没有等价物。于是熄屏后「按电源键 = 无请求」。
+
+活动源 = phosh 的 `org.gnome.Mutter.IdleMonitor.AddUserActiveWatch`（底层 = compositor 的
+`ext-idle-notify-v1` resumed）。按键/指针会走到这里。
+  ★ 该 watch 是一次性的：phosh `src/idle-manager.c` 的 `idle_notification_resumed_cb` 直接
+  `watch_remove()` ⇒ **每次 fire 后必须重新武装**，否则「第一次能亮、之后怎么按都不亮」。
+
+**本机触摸唤不醒，且本脚本不负责它**（2026-12-02 实测 + 源码定因，`PITFALLS #822`）：
+phoc 0.59 `src/seat.c` `handle_touch_down()` 把「output 已 disabled」的过滤放在
+`phoc_seat_notify_activity()` **之前** ⇒ 熄屏时触摸事件整条丢弃、`ext-idle-notify` 也不 resumed；
+另实测直接读 `/dev/input/event4`（触摸屏）在熄屏期**一条事件都收不到** ⇒ 加 evdev 源在本机是空转，
+故不保留（也避免幽灵触摸误亮）。唤醒源 = 电源键（走 logind/phoc 按键路径）。
+正解 = 上游把通知提到 disabled 判断之前；在它合入前，触摸点亮不在本机能力范围。
+
+只读其它状态，不写磁盘。
+"""
+import sys
+import time
+
+from gi.repository import Gio, GLib
+
+BUS = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+IDLE = "org.gnome.Mutter.IdleMonitor"
+IDLE_PATH = "/org/gnome/Mutter/IdleMonitor/Core"
+SS = "org.gnome.ScreenSaver"
+SS_PATH = "/org/gnome/ScreenSaver"
+
+REARM_DELAY_S = 1          # fire 后延迟再武装：给 phosh 的 watch_remove() 让路，避免立即重入
+REARM_RETRY_S = 5          # 重新武装失败时的退避
+
+
+def call(dest, path, iface, method, params=None):
+    return BUS.call_sync(dest, path, iface, method, params, None,
+                         Gio.DBusCallFlags.NONE, 2000, None)
+
+
+def ss_active():
+    return bool(call(SS, SS_PATH, "org.gnome.ScreenSaver", "GetActive").unpack()[0])
+
+
+# ------------------------------------------------------------------ D-Bus watch
+watch_id = None
+
+
+def arm():
+    """申请一条 user-active watch；返回 True = 武装成功。"""
+    global watch_id
+    try:
+        watch_id = call(IDLE, IDLE_PATH, IDLE, "AddUserActiveWatch").unpack()[0]
+    except Exception as e:                     # 会话切换/服务未就绪都可能失败
+        print("elden-unblank: AddUserActiveWatch failed: %s（%ds 后重试）"
+              % (e, REARM_RETRY_S), flush=True)
+        GLib.timeout_add_seconds(REARM_RETRY_S, _arm_cb)
+        return False
+    print("elden-unblank: user-active watch id = %d" % watch_id, flush=True)
+    return True
+
+
+def _arm_cb():
+    arm()
+    return GLib.SOURCE_REMOVE
+
+
+def _rearm_cb():
+    arm()
+    return GLib.SOURCE_REMOVE
+
+
+def on_fired(conn, sender, path, iface, signal, params):
+    fired_id = params.unpack()[0]
+    try:
+        if ss_active():
+            call(SS, SS_PATH, "org.gnome.ScreenSaver", "SetActive",
+                 GLib.Variant("(b)", (False,)))
+            print("elden-unblank: watch %d fired -> SetActive(false)" % fired_id, flush=True)
+        else:
+            print("elden-unblank: watch %d fired -> 已点亮，无需动作" % fired_id, flush=True)
+    except Exception as e:
+        print("elden-unblank: fire 处理失败: %s" % e, flush=True)
+    finally:
+        GLib.timeout_add_seconds(REARM_DELAY_S, _rearm_cb)
+
+
+def main():
+    BUS.signal_subscribe(IDLE, IDLE, "WatchFired", IDLE_PATH, None,
+                         Gio.DBusSignalFlags.NONE, on_fired)
+    arm()
+
+    GLib.MainLoop().run()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

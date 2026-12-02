@@ -1,0 +1,13 @@
+[Unit]
+Description=elden: wake outputs on user activity (phosh has no shell-side unblank)
+After=gnome-session-initialized.target
+PartOf=mobi.phosh.Shell.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/elden-unblank
+Restart=on-failure
+RestartSec=1
+
+[Install]
+WantedBy=mobi.phosh.Shell.target
