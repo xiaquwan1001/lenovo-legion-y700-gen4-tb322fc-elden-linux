@@ -3,3 +3,41 @@
 aae9a4dfd0e1c5e3	nt36536-ts-20261201	[High] 缺 dev_set_drvdata ⇒ suspend/resume 空指针	已在 v2 0002 修（dev_set_drvdata 在 probe 里）；实编 0 warning；v2 实发 2026-12-02T01:05Z	2026-12-02
 66d7a60755f6e7e0	nt36536-ts-20261201	[High] 同上（另一线程重复表述）	同上	2026-12-02
 39330c908502ebef	nt36536-ts-20261201	[Medium] device_get_match_data 对 spi_device_id 返回 NULL ⇒ -EINVAL	已在 v2 0002/0003 改为胶水层 i2c_get_match_data / spi_get_device_match_data；实编 0 warning	2026-12-02
+170b1dbb16b50fbf	nt36536-ts-20261201	[High] 缺 dev_set_drvdata ⇒ suspend/resume 空指针（v1 第三封另一线程同因）	同 v2 已修（0002 的 dev_set_drvdata(dev, data)）；v3 未再改	2026-12-02
+5ac1100dd938a066	nt36536-ts-20261201	[High] broken X/Y axis setup in nvt_ts_probe()（chip_id 0）	v3 0005 修：先 input_set_capability(EV_ABS, ABS_MT_POSITION_X/Y)，再 touchscreen_parse_properties；DT 无几何 ⇒ -EINVAL	2026-12-02
+d01d6c6c1fecbed1	nt36536-ts-20261201	[High] broken DT axis setup in nvt_ts_probe()（v2 换词同因）	同上（v3 0005）	2026-12-02
+3da0ca16623ae76f	nt36536-ts-20261201	[High] 缺 linux/bitfield.h（FIELD_GET）	v3 0005 加 #include <linux/bitfield.h>；x86_64 实编由 error 转 rc=0	2026-12-02
+20863e3b63ea8186	nt36536-ts-20261201	[High] 缺 linux/bitfield.h include（v2 另一线程同因）	同上（v3 0005）	2026-12-02
+eedb7529d7ce6975	nt36536-ts-20261201	[Medium] 未注册 ABS_MT_TOUCH_MAJOR（v1）	v3 0005 注册 ABS_MT_TOUCH_MAJOR 0..255（宽度是 u8）	2026-12-02
+0ec9351ea2687338	nt36536-ts-20261201	[Medium] 未注册 ABS_MT_TOUCH_MAJOR（v2 6/7 同因）	同上（v3 0005）	2026-12-02
+d123e9f4148a5c08	nt36536-ts-20261201	[Medium] 未注册 ABS_MT_TOUCH_MAJOR（v2 5/7 同因）	同上（v3 0005）	2026-12-02
+d0e66e9f9b10293a	nt36536-ts-20261201	[High] spi_write 调用方传栈缓冲（DMA from stack）	v3 0007 修：SPI glue 里 kmalloc+memcpy 后再 spi_write（spi_write 不 bounce）	2026-12-02
+5b7101a1ea69767b	nt36536-ts-20261201	[Medium] nvt_ts_start 失败后 IRQ/regulator 不平衡（v1）	v3 0007 修：nvt_ts_data.powered 门控 nvt_ts_stop()；resume 里上传失败不再二次 disable	2026-12-02
+fcded88bcd0c48d1	nt36536-ts-20261201	[Medium] unbalanced disable in nvt_ts_stop() after resume（v2 换词同因）	同上（v3 0007）	2026-12-02
+993aa7f0ae4bd8bc	nt36536-ts-20261201	[High] wrong descriptor offsets in nvt_ts_fw_parse()	误报：对真实 253952 B 镜像实测，limit 必须 = 0x100（只有 size!=0 && file_offs==0 命中）且 cascade 侧 file_offs==limit 校验通过；v3 0007 只改误导性注释，搜索条件不动	2026-12-02
+a89f080b765d436d	nt36536-ts-20261201	[High] nvt_ts_report_nt36xxx() 报文 offset 差一	v3 0005 修：记录从 buf[0]、校验和覆盖前 64 字节、校验字节在 buf[64]	2026-12-02
+28f1a8344eabf871	nt36536-ts-20261201	[Low] 固件上传辅助函数可用 __free()	v3 0007 采纳：__free(kfree) + __free(firmware)，删掉 out_free 标签与 release_firmware()	2026-12-02
+618b4eb177db797c	m3-v4-20261026	dt-bindings: usb: snps,dwc3: mux-state if-then blocks allow dupl=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+49f61afdff7a7173	m3-v4-20261026	dt-bindings: usb: snps,dwc3: missing endpoint validation in port=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+7f5bbabb1a78172f	m3-v4-20261026	dt-bindings: usb: snps,dwc3: custom mux properties and incomplet=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+860eb548d05f0813	m3-v4-20261026	usb: roles: propagate -EPROBE_DEFER from usb_role_switch_at_endpoi=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+f0c43ac0da432e72	m3-v4-20261026	usb: dwc3: recursive spinlock deadlock on dwc->lock in dwc3_mux_ro=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+2b0f663c01e5a5c5	m3-v4-20261026	usb: dwc3: role mux unreachable without controller usb-role-switch=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+f6e7d75697359342	m3-v4-20261026	usb: dwc3: init race and missing mode cleanup in dwc3_role_mux_ini=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+af3025aa11b16ff6	m3-v4-20261026	usb: dwc3: SUSPHY not cleared in dwc3_set_prtcap() on same-role mu=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+05d8668c1e9d9665	m3-v4-20261026	usb: dwc3: dwc3_mux_role_get() hides pending role on inactive port	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+1ddd55ef5d91a179	m3-v4-20261026	usb: dwc3: fwnode_handle leak on error path in dwc3_role_mux_ini=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+57f624d447e33886	m3-v4-20261026	usb: dwc3: broken and racy mux->error reporting in dwc3_mux_role=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+c1dd84534223d868	m3-v4-20261026	usb: dwc3: missing dwc3_pre_set_role() call in dwc3_mux_role_set=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+a10cdd369ae762af	haptics-v3-20261118	Input: aw86927: race in aw86927_close() and unbind queues	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+fd1334a03c5adaf6	haptics-v3-20261118	Input: aw86927: commit message and comment mismatch on	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+9b9f8f3ac52e5a8f	board-dts-single-20261113-sent-20261117	arm64: dts: qcom: undocumented lenovo,elden board compatible	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+c0e6b47065364263	board-dts-single-20261113-sent-20261117	arm64: dts: qcom: undocumented willsemi,wl2868c compatible	历史清账：判定=已过期（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+d51f65210c17173f	board-dts-single-20261113-sent-20261117	arm64: dts: qcom: sm8750-lenovo-elden.dts lacks core boot	历史清账：判定=已过期（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+5d5d4237c5dab221	m8-mdss-v5-20261114	arm64: dts: qcom: sm8750: unattached INT2 domain reset on	历史清账：判定=已过期（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+d16afe24cd91c6ee	m8-mdss-v5-20261114	arm64: dts: qcom: sm8750: unattached（`…1677541-4` 线程）	历史清账：判定=已过期（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+24c60ae94d4a7bf9	aw88461-20261201-v3	(结论首句见 reports/bot-review-backlog-triage-20261202.md 总表)	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+bf93203cdb91fce1	sm8750-adsp-nonsecure-20261107	(结论首句见 reports/bot-review-backlog-triage-20261202.md 总表)	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+ba7d968c26c32350	sm8750-adsp-nonsecure-20261107	arm64: dts: qcom: sm8750: v2 revision note placed in commit	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+7dc828aeb0717177	sm8750-adsp-nonsecure-20261107	arm64: dts: qcom: sm8750: qcom,non-secure-domain placed before	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+b02cef05bfe902f8	sm8750-tnoc-periphid-20261127	(结论首句见 reports/bot-review-backlog-triage-20261202.md 总表)	历史清账：判定=已过期（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
