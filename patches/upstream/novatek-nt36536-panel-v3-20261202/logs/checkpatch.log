@@ -1,0 +1,21 @@
+# checkpatch --strict --no-tree --no-signoff, tree = /tmp/nvt-v3/apply @ v7.4-rc5 fe6ff8d5d675c
+### v3-0000-cover-letter.patch
+total: 0 errors, 0 warnings, 0 checks, 0 lines checked
+
+/tmp/nvt-v3/out/v3-0000-cover-letter.patch has no obvious style problems and is ready for submission.
+### v3-0001-drm-panel-novatek-nt36536-add-40Hz-and-24Hz-modes.patch
+total: 0 errors, 0 warnings, 0 checks, 34 lines checked
+
+/tmp/nvt-v3/out/v3-0001-drm-panel-novatek-nt36536-add-40Hz-and-24Hz-modes.patch has no obvious style problems and is ready for submission.
+### v3-0002-drm-panel-novatek-nt36536-finish-setup-before-att.patch
+total: 0 errors, 0 warnings, 0 checks, 44 lines checked
+
+/tmp/nvt-v3/out/v3-0002-drm-panel-novatek-nt36536-finish-setup-before-att.patch has no obvious style problems and is ready for submission.
+### v3-0003-drm-panel-novatek-nt36536-power-off-on-any-prepar.patch
+total: 0 errors, 0 warnings, 0 checks, 32 lines checked
+
+/tmp/nvt-v3/out/v3-0003-drm-panel-novatek-nt36536-power-off-on-any-prepar.patch has no obvious style problems and is ready for submission.
+### v3-0004-drm-panel-novatek-nt36536-reject-enable-when-prep.patch
+total: 0 errors, 0 warnings, 0 checks, 19 lines checked
+
+/tmp/nvt-v3/out/v3-0004-drm-panel-novatek-nt36536-reject-enable-when-prep.patch has no obvious style problems and is ready for submission.

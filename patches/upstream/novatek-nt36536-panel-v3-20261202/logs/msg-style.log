@@ -1,0 +1,25 @@
+== patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0000-cover-letter.patch
+   subject: drm/panel: novatek-nt36536: mode additions and lifecycle fixes for CSOT PP8807HB1-1
+   长度: 正文 41 行(不含 1 行 trailer) / 最长行 72 列 / 9 段
+   RED: subject 83 > 75 字符
+   RED: 正文非空行 41 > 30
+   RED: 段落 9 > 3
+   WARN: cover 提产品/平台名 'Lenovo'
+   WARN: cover 提产品/平台名 'Y700'
+== patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0001-drm-panel-novatek-nt36536-add-40Hz-and-24Hz-modes.patch
+   subject: drm/panel: novatek-nt36536: add 40Hz and 24Hz modes
+   长度: 正文 4 行(不含 1 行 trailer) / 最长行 71 列 / 2 段
+   OK
+== patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0002-drm-panel-novatek-nt36536-finish-setup-before-att.patch
+   subject: drm/panel: novatek-nt36536: finish setup before
+   长度: 正文 7 行(不含 4 行 trailer) / 最长行 72 列 / 2 段
+   OK
+== patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0003-drm-panel-novatek-nt36536-power-off-on-any-prepar.patch
+   subject: drm/panel: novatek-nt36536: power off on any prepare
+   长度: 正文 8 行(不含 4 行 trailer) / 最长行 72 列 / 2 段
+   OK
+== patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0004-drm-panel-novatek-nt36536-reject-enable-when-prep.patch
+   subject: drm/panel: novatek-nt36536: reject enable when prepare
+   长度: 正文 11 行(不含 4 行 trailer) / 最长行 72 列 / 3 段
+   OK
+VERDICT: RED

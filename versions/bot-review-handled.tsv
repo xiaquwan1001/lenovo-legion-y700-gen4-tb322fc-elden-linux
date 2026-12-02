@@ -41,3 +41,7 @@ bf93203cdb91fce1	sm8750-adsp-nonsecure-20261107	(结论首句见 reports/bot-rev
 ba7d968c26c32350	sm8750-adsp-nonsecure-20261107	arm64: dts: qcom: sm8750: v2 revision note placed in commit	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
 7dc828aeb0717177	sm8750-adsp-nonsecure-20261107	arm64: dts: qcom: sm8750: qcom,non-secure-domain placed before	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
 b02cef05bfe902f8	sm8750-tnoc-periphid-20261127	(结论首句见 reports/bot-review-backlog-triage-20261202.md 总表)	历史清账：判定=已过期（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+55207fc6705a74c6	novatek-nt36536-panel-v2-20261201	40Hz 排在 30Hz 后与 commit message 自述矛盾	已在 v3 重排（40Hz 移到 10226 之前，120/60/40/30/24）；出件 `patches/upstream/novatek-nt36536-panel-v3-20261202/`，未发	2026-12-02
+2c078b078e1c3d8c	m8-mdss-v5-20261114	1/3 commit message 术语与 3/3 不一致	v6 只改 message（diff hunks 逐字不变、`Reviewed-by` 保留）；出件 `patches/upstream/m8-mdss-v6-20261202/`，未发	2026-12-02
+f050f178b116c3ab	m8-mdss-v5-20261114	2/3 同上	同上	2026-12-02
+16bf9092bd479170	m8-mdss-v5-20261114	同上（重投线程重复）	同上	2026-12-02

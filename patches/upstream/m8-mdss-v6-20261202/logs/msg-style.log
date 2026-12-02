@@ -1,0 +1,10 @@
+# msg-style-check.py on the two reworked patches
+== /tmp/mdss-v6/out/0001-dt-bindings-display-msm-mdss-common-describe-additio.patch
+   subject: dt-bindings: display: msm: mdss-common: describe
+   长度: 正文 9 行(不含 2 行 trailer) / 最长行 72 列 / 3 段
+   OK
+== /tmp/mdss-v6/out/0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch
+   subject: drm/msm/mdss: reset all block resets described in DT
+   长度: 正文 11 行(不含 2 行 trailer) / 最长行 72 列 / 2 段
+   OK
+VERDICT: GREEN

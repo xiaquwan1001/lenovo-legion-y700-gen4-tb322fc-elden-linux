@@ -1,0 +1,9 @@
+# checkpatch --strict --no-tree --no-signoff, tree = /tmp/mdss-v6/tree @ v7.3-rc7 24a19b953e2a3
+### 0001-dt-bindings-display-msm-mdss-common-describe-additio.patch
+total: 0 errors, 0 warnings, 0 checks, 20 lines checked
+
+/tmp/mdss-v6/out/0001-dt-bindings-display-msm-mdss-common-describe-additio.patch has no obvious style problems and is ready for submission.
+### 0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch
+total: 0 errors, 0 warnings, 0 checks, 17 lines checked
+
+/tmp/mdss-v6/out/0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch has no obvious style problems and is ready for submission.

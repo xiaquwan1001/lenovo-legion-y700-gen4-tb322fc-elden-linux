@@ -1,0 +1,57 @@
+From 9cab2139aa0d05c07211fc806d5bbe70e671d714 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Tue, 1 Dec 2026 18:38:30 +0800
+Subject: [PATCH v3 1/4] drm/panel: novatek-nt36536: add 40Hz and 24Hz modes
+ for CSOT PP8807HB1-1
+
+The panel supports 40Hz and 24Hz refresh rates in addition to the modes
+the driver currently exposes. Add both, keeping the mode ordering from
+highest to lowest refresh rate.
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ drivers/gpu/drm/panel/panel-novatek-nt36536.c | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36536.c b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+index 8bd1256501680..003e8561dc45b 100644
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36536.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+@@ -309,6 +309,17 @@ static const struct drm_display_mode csot_pp8807hb1_1_modes[] = {
+ 		.vsync_end = 3040 + 3426 + 4,
+ 		.vtotal = 3040 + 3426 + 4 + 330,
+ 	},
++	{
++		.clock = (952 + 138 + 16 + 16) * 2 * (3040 + 6826 + 4 + 330) * 40 / 1000,
++		.hdisplay = 952 * 2,
++		.hsync_start = (952 + 138) * 2,
++		.hsync_end = (952 + 138 + 16) * 2,
++		.htotal = (952 + 138 + 16 + 16) * 2,
++		.vdisplay = 3040,
++		.vsync_start = 3040 + 6826,
++		.vsync_end = 3040 + 6826 + 4,
++		.vtotal = 3040 + 6826 + 4 + 330,
++	},
+ 	{
+ 		.clock = (952 + 138 + 16 + 16) * 2 * (3040 + 10226 + 4 + 330) * 30 / 1000,
+ 		.hdisplay = 952 * 2,
+@@ -320,6 +331,17 @@ static const struct drm_display_mode csot_pp8807hb1_1_modes[] = {
+ 		.vsync_end = 3040 + 10226 + 4,
+ 		.vtotal = 3040 + 10226 + 4 + 330,
+ 	},
++	{
++		.clock = (952 + 138 + 16 + 16) * 2 * (3040 + 13626 + 4 + 330) * 24 / 1000,
++		.hdisplay = 952 * 2,
++		.hsync_start = (952 + 138) * 2,
++		.hsync_end = (952 + 138 + 16) * 2,
++		.htotal = (952 + 138 + 16 + 16) * 2,
++		.vdisplay = 3040,
++		.vsync_start = 3040 + 13626,
++		.vsync_end = 3040 + 13626 + 4,
++		.vtotal = 3040 + 13626 + 4 + 330,
++	},
+ 	/* 1064606.4 KHz */
+ 	{
+ 		.clock = (952 + 50 + 16 + 16) * 2 * (3040 + 26 + 4 + 50) * 165 / 1000,
+-- 
+2.53.0
+
