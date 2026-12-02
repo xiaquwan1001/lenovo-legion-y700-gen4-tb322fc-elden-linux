@@ -159,3 +159,24 @@ diff = 每枚仅一处：tearline 后新增 7 行（`---` + 披露 5 行 + 空�
 
 **真触点口径（不夸大）**：用户本轮实测「下滑始终正常」——那是在机**内建** `novatek-nvt36xxx-spi` 的表现；`/tmp/nvt-hot/`（v3 模块 + `user-touch.sh`）已被 /tmp 清理，**本系列模块的真触点仍未做过**（`reports/nt36536-patch7-hotplug-20261202.md` §9 的门照旧）。
 **证据耐久性教训**：该报告引用的 `/tmp/nvt-hotplug/*.log`、`/tmp/nvt-hot/*.log` 现已不存在；只有 `reports/artifacts/nt36536-v3c-20261202/` 里的镜像解析件留下。今后设备侧日志一律先落 `reports/artifacts/` 再写报告。
+
+## 11. 2026-12-02T09:09–09:10Z 三系列同批：panel **v3** / mdss **v6** / nt36536-ts **v5**（16 封全 250）
+
+批准链（三个系列各自一份申请单，用户 2026-12-02 会话内「都可以发送」）：
+`send-approval.sh --request` → `--approve --by xuqianhui`（三份指纹均与申请时一致：panel `cedb1005…`、mdss `8464cd34…`、ts `bb21ac75…`）→ `SEND.sh --yes`。
+
+| 系列 | 枚数 | Subject | MID 前缀 | Result | lore（`t.mbox.gz` 200） |
+|---|---|---|---|---|---|
+| `novatek-nt36536-panel-v3-20261202` | 5（cover+4） | `[PATCH v3 N/4]` | `<20261202090911.3987891-N>` | **5/5 `Result: 250`**（`logs/sent-20261202T090911Z.txt`） | 线程 5 封 ✓ |
+| `m8-mdss-v6-20261202` | 4（cover+3） | `[PATCH v6 N/3]` | `<20261202090933.3989092-N>` | **4/4 `Result: 250`**（`logs/sent-20261202T090933Z.txt`） | 线程 4 封 ✓ |
+| `nt36536-ts-20261201-v5-20261202` | 7 | `[PATCH v5 N/7]` | `<20261202091015.4003538-N>` | **7/7 `Result: 250`**（`logs/sent-20261202T091015Z.txt`） | **7/7 逐封 200**、线程 7 封 ✓ |
+
+**发前被父代理修掉的三处会毁投递的缺陷（不在子代理报告里）**：
+1. panel v3 的 cover：subject 83>75 字符、正文 41>30 行、9>3 段（继承 v2）⇒ 重写为 3 段 / 24 行 / 最长 74 列（`…add 40/24 Hz modes, fix lifecycle`）。
+2. `scripts/send-preflight.sh` 把 cover 当可应用补丁跑 G1/G3 ⇒ 每个带 cover 的系列必假 FAIL（「输入中没有合法补丁」/「not a unified-diff patch」）⇒ 改为 cover 跳过 G1/G3、**G5 仍查 cover**。
+3. `scripts/msg-style-check.py` 把 cover 里 git 自动生成的 shortlog + diffstat 当作者散文计数 ⇒ 每个 cover 假红 ⇒ 在 shortlog 头/`-- ` 处截断；selftest 增加一条**能判死变异**的用例（把修复回退跑 selftest ⇒ FAIL）。
+4. mdss v6 原本只有 2 枚且 Subject **无版本号**（`[PATCH 1/3]`、`[PATCH 2/3]`）、无 cover ⇒ 补成完整 v6 全集（cover + 1/3~3/3 全标 `v6`），3/3 与 v5 **逐字节相同**（三个 `Reviewed-by` 原样保留）；3/3 的 message 长段落用 preflight `--allow-verbose` 带理由豁免（理由进 receipt）。
+
+门禁：三系列 `PREFLIGHT_OK`（`T090214Z` / `T090521Z` / `T090525Z`）；父代理独立复跑 panel v3 `git am` 4/4、mdss v6 `git am` 3/3、ts v5 `git am` 7/7；checkpatch 0 ERROR；msg-style GREEN（mdss 3/3 为豁免项）。
+
+patchwork 摄取：三系列发送后未复核（入库常态滞后数分钟到数小时），下一轮补登。
