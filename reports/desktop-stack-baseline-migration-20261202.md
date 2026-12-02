@@ -267,7 +267,7 @@ mobi.phosh.OSK.service   loaded active running
    并 exit 73，`greetd` 停在 half-configured。修法 = `chown root:root /`（775 权限不变）。
    这条早就以「droidloom 根目录 owner 1000 导致 setup 失败」的形式出现过一次，这次是它第二次咬人。
 
-### 6.4 未解决：GPU 仍走软件合成（已知偏离，**不是本次引入**）
+### 6.4 GPU：曾走软件合成，**已于 2026-12-02 21:00 解决**（详见 `TASKS/next/T89.md`）
 
 - 现象：`phoc` 起不来（`[EGL] DRI2: failed to create screen`；`TU: device (chip_id = E844050001, gpu_id = 0) is unsupported`）
   ⇒ greetd 5 次重启后 `start-limit-hit`，屏上黑底转圈。`touch /etc/elden-soft-render` 后 pixman 合成，桌面正常但慢。
@@ -276,7 +276,9 @@ mobi.phosh.OSK.service   loaded active running
   `adreno_gpu.h:617` 还有专门判 `== 0x44050001` 的 helper；`build/daily`（未打该补丁）是 `0x44050000`。
 - 已验证无效的两条捷径：forky 的 mesa 26.2.7 与 trixie-bpo 的 26.1.6 **都**拒这个 id（bpo 那组 8 个包试过、已回滚到 forky 版）。
   即「换 mesa 版本」不解决，必须给 Mesa 的 a8xx device table 加 `0x44050001`（本地 2 行补丁）**或**反过来让内核报 `…0000`。
-- 结论：GPU 恢复 = 独立任务 **T89**（重编 mesa 或调内核 chip id），在它落地前 `WLR_RENDERER=pixman` 是当前可用状态。
+- **解决（T89）**：自编 forky `mesa 26.2.7`（device table 加 1 行 + `VERSION=26.2.7-1`），只替换 `libgallium-26.2.7-1.so` 与 `libEGL_mesa.so.0.0.0` 两件
+   ⇒ `GL renderer: Adreno (TM) 830v1`，`/etc/elden-soft-render` 已删。当前本机偏差收敛到 **2 条 divert + 2 件 hold**（mesa 两件）。
+- 旧结论（历史）：GPU 恢复 = 独立任务 **T89**（重编 mesa 或调内核 chip id）。
   这一条与「基线对齐」正交：**它在迁移前也需要自编 mesa**（`/opt/mesa-a830` + `elden-mesa-eglfix` divert），不是 forky 造成的。
 
 ### 6.5 回滚信息（现成）
