@@ -1,7 +1,7 @@
 From d46cfbbf157840fc493c8bb6fa37b1bb4b459f7c Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 1 Dec 2026 16:22:11 +0800
-Subject: [PATCH 3/6] Input: novatek-nvt-ts - add SPI bus support
+Subject: [PATCH 3/7] Input: novatek-nvt-ts - add SPI bus support
 
 Some boards wire the same controllers to SPI instead of I2C. Add an
 spi_driver that reuses the bus independent core: the register address byte
@@ -15,6 +15,9 @@ is selected
 by both, and export the probe, the PM callbacks and the per chip data.
 
 The I2C module name and its Kconfig symbol are unchanged.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+
 ---
  drivers/input/touchscreen/Kconfig             | 16 +++++
  drivers/input/touchscreen/Makefile            |  4 +-

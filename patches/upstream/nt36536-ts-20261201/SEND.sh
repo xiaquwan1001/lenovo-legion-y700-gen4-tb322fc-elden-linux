@@ -1,11 +1,22 @@
 #!/bin/bash
-# SEND.sh — NT36536 / novatek-nvt-ts 扩展系列（G-E3）投递脚本（**默认 dry-run**；真发必须显式 `--yes`）
+# SEND.sh —— NT36536 / novatek-nvt-ts 扩展系列（G-E3）投递脚本（**默认 dry-run**；真发必须显式 `--yes`）
 #
-# 现状（2026-12-01）：**只有前 2 枚备好**（bus ops 抽象 + core 拆分），SPI 传输 / NT36536 变体 /
-# no-flash 固件下载三枚**还没写**（见 README.md §2）⇒ 本脚本默认会以「系列不完整」拒绝 dry-run 之外的任何动作。
+# 现状（2026-12-02）：**7 枚全部备好**（bus ops 抽象 / core 拆分 / SPI 传输 / binding(SPI) /
+# NT36536 解码 / binding(compatible) / no-flash 固件下载）；每枚都过了 README §3 的四道门。
 # 口径来源：reports/novatek-touch-upstream-prep-20261201.md（先例审计）、TASKS/UPSTREAM.md G-E3。
+# 第 7 枚的写法依据 = Konrad Dybcio 2026-12-01T13:31:43Z 的裁决（方案 (b)：DT 里 firmware-name，
+# blob 由用户/发行版自备）—— 原文与抓取记录见 reports/nt36536-ts-patch7-20261202.md。
+#
+# 契约 = patches/upstream/SEND-TEMPLATE.sh：
+#   门 0 = `scripts/send-preflight.sh` 的 PREFLIGHT_OK receipt 存在、无 VERDICT: FAIL、< 24 h；
+#   门 1 = `scripts/send-approval.sh --status` rc=0（用户二次核对 approved + 内容指纹一致）。
+# 用法：bash SEND.sh          # dry-run（门 0/1 + git send-email --dry-run）
+#       bash SEND.sh --yes    # 真发
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
+SERIES="nt36536-ts-20261201"                 # = 本目录 basename（preflight --name 与台账键都用它）
+REPO=$(git rev-parse --show-toplevel) || exit 1
+
 SEND=0
 for arg in "$@"; do
 	case "$arg" in
@@ -14,50 +25,86 @@ for arg in "$@"; do
 	esac
 done
 
-TO="linux-input@vger.kernel.org"
-CC="hansg@kernel.org,phone-devel@vger.kernel.org,devicetree@vger.kernel.org,linux-kernel@vger.kernel.org"
-# 若正文沿用了 2023/2024 系列的 SPI/固件思路，必须补上这两位（诚实署名，见 README §3 第 5 条）
-CC_EXTRA="konrad.dybcio@oss.qualcomm.com,kholk11@gmail.com,gchan9527@gmail.com"
-EXPECT=7   # 目标系列共 7 枚：1 bus-ops + 2 core 拆分 + 3 SPI 总线 + 4 binding(SPI) + 5 NT36536 解码 + 6 binding(compatible) + 7 no-flash 固件下载（见 README §2）
+# ---- 门 0：preflight receipt（缺件/过期/有 FAIL ⇒ 拒发）----
+PREFLIGHT_OK_LINE=$(grep -h "^PREFLIGHT_OK $SERIES " "$REPO"/reports/artifacts/send-preflight/"$SERIES"-*.txt 2>/dev/null | tail -1)
+if [ -z "$PREFLIGHT_OK_LINE" ]; then
+	echo "❌ 先跑 preflight：scripts/send-preflight.sh --name $SERIES --series $REPO/patches/upstream/$SERIES（未找到含 PREFLIGHT_OK 的 receipt）"; exit 1
+fi
+RECEIPT=$(echo "$PREFLIGHT_OK_LINE" | awk '{print $3}')
+grep -q 'VERDICT: FAIL' "$RECEIPT" && { echo "❌ receipt 有 VERDICT: FAIL ⇒ 拒发（$RECEIPT）"; exit 1; }
+TS=$(echo "$PREFLIGHT_OK_LINE" | awk '{print $4}')
+AGE=$(( $(date -u +%s) - $(date -u -d "${TS:0:8} ${TS:9:2}:${TS:11:2}:${TS:13:2}" +%s) ))
+[ "$AGE" -ge 86400 ] && { echo "❌ receipt 超过 24 h（age=${AGE}s）⇒ 树/补丁可能已变，重跑 preflight"; exit 1; }
+echo "✓ 门 0 preflight receipt 绿且新鲜：$RECEIPT"
 
-mapfile -t PATCHES < <(ls -1 000[0-9]-*.patch 2>/dev/null | sort)
+# ---- 门 1：用户二次核对批准 ----
+APPROVAL_SH="$REPO/scripts/send-approval.sh"
+[ -f "$APPROVAL_SH" ] || { echo "❌ 缺 $APPROVAL_SH ⇒ 拒发"; exit 1; }
+APPROVAL_OUT=$(bash "$APPROVAL_SH" --status --series "$REPO/patches/upstream/$SERIES" 2>&1); APPROVAL_RC=$?
+if [ "$APPROVAL_RC" -ne 0 ]; then
+	echo "❌ 未获用户二次核对批准（--status rc=$APPROVAL_RC）⇒ 拒发："
+	printf '%s\n' "$APPROVAL_OUT" | sed 's/^/  /'
+	echo "   先：scripts/send-approval.sh --request --series patches/upstream/$SERIES --send-sh $PWD/SEND.sh"
+	echo "   呈摘要给用户 → scripts/send-approval.sh --approve --series patches/upstream/$SERIES --by <user>"
+	exit 1
+fi
+echo "✓ 门 1 用户二次核对已批准且内容未变：$(printf '%s\n' "$APPROVAL_OUT" | grep '^fingerprint:' | head -1)"
+
+TO="dmitry.torokhov@gmail.com,hansg@kernel.org"
+# Cc = pristine v7.4-rc3 树 get_maintainer.pl 实查（driver + binding 两份路径，2026-12-02 现跑）
+#      + 三位先例作者（沿用 2023/2024 系列 SPI/固件思路的诚实署名，见 README §3 第 5 条）
+#      + konrad.dybcio（答复固件问题、本系列第 7 枚的写法依据）
+CC="linux-input@vger.kernel.org,devicetree@vger.kernel.org,linux-kernel@vger.kernel.org"
+CC="$CC,robh@kernel.org,krzk+dt@kernel.org,conor+dt@kernel.org"
+CC="$CC,konrad.dybcio@oss.qualcomm.com,kholk11@gmail.com,gchan9527@gmail.com"
+EXPECT=7
+
+mapfile -t PATCHES < <(ls -1 00[0-9][0-9]-*.patch 2>/dev/null | sort)
 
 echo "== 1) 件数/编号"
-echo "  已备：${#PATCHES[@]} 枚；目标：${EXPECT} 枚"
+echo "  已备：${#PATCHES[@]} 枚；目标：$EXPECT 枚"
 if [ "${#PATCHES[@]}" -ne "$EXPECT" ]; then
-	echo "❌ 系列不完整（缺 $((EXPECT - ${#PATCHES[@]})) 枚：no-flash 固件下载；等 linux-input 对固件问信的回答，见 README §2 与 SENT.md §10）⇒ 不投。"
-	echo "   补齐顺序与判据见 README.md §2；固件那枚还要先解决可再分发性（README §2 第 5 行）。"
-	[ "$SEND" = 1 ] && exit 1
+	echo "❌ 系列不完整（已备 ${#PATCHES[@]} / 目标 $EXPECT）⇒ 不投。补齐顺序见 README §2"
 	exit 3
 fi
-
-echo "== 2) 每枚的 Subject 与前缀"
 i=0
 for p in "${PATCHES[@]}"; do
 	i=$((i + 1))
 	subj=$(sed -n 's/^Subject: //p' "$p" | head -1)
 	echo "  $p → $subj"
 	case "$subj" in
-	"[PATCH ${i}/"*) ;;
-	*)
-		echo "❌ 第 $i 枚 Subject 前缀不是 [PATCH $i/$EXPECT]"
-		exit 1
-		;;
+	"[PATCH ${i}/${EXPECT}]"*) ;;
+	*) echo "❌ 第 $i 枚 Subject 前缀不是 [PATCH $i/$EXPECT]（PITFALLS #812）"; exit 1 ;;
 	esac
 done
 
-echo "== 3) 基底与可应用性（要求空 7.4-rc5 worktree，见 README §1 命令）"
-echo "  （本脚本不自动建 worktree：请按 README.md §1 的 4 条命令在 /tmp/nvt-check 里复跑并贴日志）"
+FROM="Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>"
+echo "== 2) 凭据/通道预检（#803）"
+[ -n "$(git config --get sendemail.smtpserver)" ] || { echo "❌ 未配置 sendemail.*"; exit 1; }
+timeout -k 5 20 python3 -c 'import keyring,sys;sys.exit(0 if keyring.get_password("smtp","xiaqinghuan@mail.ustc.edu.cn") else 1)' \
+	|| { echo "❌ keyring 取不到 SMTP 密码（#803）⇒ 需解锁桌面会话"; exit 1; }
+echo "  keyring ✓  smtp=$(git config --get sendemail.smtpserver):$(git config --get sendemail.smtpserverport)"
 
-echo "== 4) keyring 未锁（PITFALLS #803：锁着时 send-email 会静默不发）"
-if ! loginctl list-sessions --no-legend 2>/dev/null | grep -qv greeter; then
-	echo "❌ 只有 greeter 会话 ⇒ login keyring 可能锁着；先让用户登录解锁（无用户会话时不要发）"
-	[ "$SEND" = 1 ] && exit 1
-fi
+CMD=(git send-email --confirm=never --no-annotate --from="$FROM" --to="$TO" --cc="$CC" "${PATCHES[@]}")
 
-echo "== 5) 发信（TO=$TO）"
+echo "== 3) dry-run"
+mkdir -p logs
+DRY="logs/dry-run-$(date -u +%Y%m%dT%H%M%SZ).txt"
+timeout -k 5 300 "${CMD[@]}" --dry-run > "$DRY" 2>&1 || { echo "❌ dry-run 失败"; tail -20 "$DRY"; exit 1; }
+grep -cE '^Subject: \[PATCH' "$DRY" | sed 's/^/  Subject 行数: /'
+grep -E '^(Subject|RCPT TO)' "$DRY" | head -20 | sed 's/^/  /'
+
 if [ "$SEND" = 0 ]; then
-	echo "[dry-run] git send-email --dry-run --to=$TO --cc=$CC --cc=$CC_EXTRA ${PATCHES[*]}"
+	echo "==(dry-run only；真发加 --yes)"
 	exit 0
 fi
-git send-email --to="$TO" --cc="$CC" --cc="$CC_EXTRA" "${PATCHES[@]}"
+
+echo "== 4) 真发（7 封，逐封 Result 断言）"
+SENT="logs/sent-$(date -u +%Y%m%dT%H%M%SZ).txt"
+timeout -k 5 900 "${CMD[@]}" > "$SENT" 2>&1
+rc=$?
+tail -8 "$SENT"
+n=$(grep -c 'Result: 250' "$SENT" || true)
+echo "  Result:250 × $n（期望 $EXPECT，rc=$rc）"
+[ "$rc" = 0 ] && [ "$n" -eq "$EXPECT" ] || { echo "❌ 发送未全绿 ⇒ 不要盲目重试（#803），报告原文 $SENT"; exit 1; }
+echo "✓ 已发 $n 封；报文原文 = $SENT；台账由父代理写 out/mail-$(date -u +%Y%m%d)/SENT.md"

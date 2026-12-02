@@ -1,6 +1,6 @@
 # NT36536 → 上游：`novatek-nvt-ts` 扩展系列（2026-12-01 起）
 
-> **状态：未投递**（已备 **6/7 枚**，全部在空 7.4-rc5 树上验过；缺的第 7 枚 = no-flash 固件下载，等 `linux-input` 对固件问信的回答）。基底 = **torvalds 7.4-rc5**（`fe6ff8d5d675c`）。
+> **状态：未投递**（**7/7 枚已备**，全部在空 7.4-rc5 树上验过；第 7 枚 no-flash 固件下载按 Konrad 的 (b) 裁决写 = 只 `request_firmware()` + 可选 `firmware-name`，不内置任何 blob）。基底 = **torvalds 7.4-rc5**（`fe6ff8d5d675c`）。
 > 目标不是新写一个 900 行驱动，而是**把 NT36536 接进已被合入的 `novatek-nvt-ts`**——理由与先例见
 > `reports/novatek-touch-upstream-prep-20261201.md` §9（standalone `nt36xxx` 系列 2020–2024 共 11 版、2 位作者、4 年，patchwork 全停在 `new`）。
 
@@ -13,7 +13,7 @@
 | 同形状先例（core + 两条总线 shim） | `goodix_berlin_{core,i2c,spi}.c`、`tsc200x-core.c`+`tsc2007_{i2c,spi}.c`、`cyttsp_core.c`+`cyttsp_{i2c,spi}.c`；**树内没有任何驱动在单文件里同时注册两条总线** |
 | 面板侧已就位 | `drivers/gpu/drm/panel/panel-novatek-nt36536.c` 的 `of_match` = `csot,pp8807hb1-1` = 本机 `panel0` compatible |
 
-## 1. 已备好的六枚
+## 1. 已备好的七枚
 
 | # | 文件 | 内容 | 门禁 |
 |---|---|---|---|
@@ -24,14 +24,14 @@
 
 | 5/ | `0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch` | `chip_data` 扩成 `{chip_id, max_touches, report_touches}`；NT11205 解码挪进 `nvt_ts_report_nt11205()`；新增 NT36xxx 解码（108 B 载荷 + 校验字节、记录从 offset 1、16 位大端、b[5]=width）与包补码校验；参数块读取改为「chip_id 为 0 就不读」（NT36536 几何走 DT、槽位数走 chip data）；IRQ 触发类型无参数块时取 DT 的 `interrupts` 类型 | apply rc=0；三模块 `W=1` **0 warning**；`checkpatch --strict` **0E/0W** |
 | 6/ | `0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch` | binding 的 `compatible` 枚举加 `novatek,nt36536-ts` | `dt_binding_check` **rc=0**；`checkpatch` **0E/0W** |
-| 7/（未写） | no-flash 固件下载（4 分区 + CRC bank + DMA 等待 + boot-ready 轮询，≈417 行）+ binding 的 `firmware-name` | **等固件问信回答**（`out/mail-20261201/SENT.md` §10） |
+| 7/ | `0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch` | core 里加固件下载机（识别 silicon → bootloader 复位 → CRC bank → 15 KiB 分块灌 SRAM → BOOT_RDY → reset-state/fwinfo 轮询，4 分区）；`bus_ops` 加可选 `.write`；`firmware-name` 作为**可选**属性（缺省 = 不下载、不报错）；`select FW_LOADER`；binding 的 `firmware-name` | 空树上 apply rc=0；三模块 `W=1` **0 warning**；`dt_binding_check` **rc=0**；`checkpatch --strict` **0E/1W**（W = 「binding 应与驱动分两枚」，6 行属性声明；若要消除可拆成 0008） |
 
 **复现命令（在 7.4-rc5 的空 worktree 里跑过）**
 
 ```bash
 git worktree add /tmp/nvt-check fe6ff8d5d675c
 cd /tmp/nvt-check
-for p in <系列目录>/000[0-9]-*.patch; do git apply --check "$p" && git apply "$p"; done   # 4/4 OK
+for p in <系列目录>/000[0-9]-*.patch; do git apply --check "$p" && git apply "$p"; done   # 7/7 OK
 make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- defconfig
 ./scripts/config -m TOUCHSCREEN_NOVATEK_NVT_TS -m TOUCHSCREEN_NOVATEK_NVT_TS_SPI
 make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
@@ -42,11 +42,11 @@ make -j18 W=1 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- M=drivers/input/touchs
 make -j18 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- dt_binding_check DT_SCHEMA_FILES=Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml
 ```
 
-## 2. 还没做（按顺序）
+## 2. 还没做
 
 | # | 内容 | 关键点 |
 |---|---|---|
-| 7/ | no-flash 固件下载（4 分区 + CRC bank + DMA 等待 + boot-ready 轮询，≈417 行）+ `firmware-name` 绑定 | **卡在固件可再分发性**（`linux-firmware` 的 `WHENCE` 里今天没有任何触屏固件），且已发问信等回答（`SENT.md` §10）。**上机验证方案见下** |
+| — | 上机验证第 7 枚（**唯一未做的一步**） | 门禁全绿不等于能跑；方案见下。固件 blob **不随系列分发**（(b)：由用户/发行版自备，DT 里给 `firmware-name`）；`linux-firmware` 的 `WHENCE` 里今天没有任何触屏固件 |
 
 ### 第 7 枚的上机验证方案（现在能想到的，写下来免得临时抓瞎）
 

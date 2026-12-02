@@ -1,7 +1,7 @@
 From 5886c33fede43ef366d72fd8da462668577a8f5b Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 1 Dec 2026 16:14:03 +0800
-Subject: [PATCH 2/6] Input: novatek-nvt-ts - split bus independent core out
+Subject: [PATCH 2/7] Input: novatek-nvt-ts - split bus independent core out
 
 Prepare for controllers that can be wired to SPI as well as I2C: move the
 link independent part (parameter parsing, event decoding, open/close, PM)
@@ -13,6 +13,9 @@ The module is still built as novatek-nvt-ts.ko from the same Kconfig
 symbol, so existing users see no change.
 
 Update the MAINTAINERS file pattern to cover the new files.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+
 ---
  MAINTAINERS                                   |   2 +-
  drivers/input/touchscreen/Makefile            |   1 +

@@ -186,18 +186,48 @@ for p in "${PATCHES[@]}"; do say "  $(basename "$p")"; done
 if [ -n "$ALLOW_VERBOSE" ]; then say "allow_verbose: $ALLOW_VERBOSE"; fi
 say ""
 
+# G1 的模式：单枚 = 对 pristine 逐枚查；**系列 = 累积**（多枚补丁天然互相依赖，
+# 逐枚对 pristine 查会把 2/3/5/6 这类「依赖前一枚」的件全判红 —— 2026-12-02 实测
+# nt36536-ts 系列 7 枚里 4 枚假红，而 git send-email 发的是累积序列）。
+G1_MODE=single
+if [ "${#PATCHES[@]}" -gt 1 ]; then
+  if [ -z "$(git -C "$TREE" status --porcelain 2>/dev/null)" ]; then
+    G1_MODE=cumulative
+  else
+    say "[warn] G1 累积模式跳过：$TREE 不干净（$(git -C "$TREE" status --porcelain | wc -l) 项）⇒ 退回逐枚对 pristine 查（依赖系列会假红）"
+    printf '%s\n' "[warn] G1 累积模式跳过：tree 不干净" >> "$RECEIPT"
+  fi
+fi
+say "--G1 mode: $G1_MODE"
+APPLIED=()
+
 for p in "${PATCHES[@]}"; do
   bn=$(basename "$p")
   say "===== $bn ====="
 
-  # G1 git apply --check
+  # G1 git apply --check（cumulative 模式下：先对「已应用前序」的树查，过了就真应用，末尾统一回退）
   say "--G1 git apply --check"
-  say "\$ git -C $TREE apply --check $p"
-  if out=$(git -C "$TREE" apply --check "$REPO/$p" 2>&1); then
-    say "[ok]   G1 applies clean on $BASE_TAG"
+  if [ "$G1_MODE" = cumulative ]; then
+    say "\$ git -C $TREE apply --check $p   # 累积（已应用 ${#APPLIED[@]} 枚）"
+    if out=$(git -C "$TREE" apply --check "$REPO/$p" 2>&1); then
+      say "[ok]   G1 applies clean on $BASE_TAG（累积第 $(( ${#APPLIED[@]} + 1 )) 枚）"
+      if git -C "$TREE" apply "$REPO/$p" >/dev/null 2>&1; then
+        APPLIED+=("$p")
+      else
+        say "[FAIL] G1 git apply（--check 过了但真应用失败）"; FAIL=1
+      fi
+    else
+      say "[FAIL] G1 git apply --check（累积）"; printf '%s\n' "$out" | tee -a "$RECEIPT" | tail -20 >/dev/null
+      FAIL=1
+    fi
   else
-    say "[FAIL] G1 git apply --check"; printf '%s\n' "$out" | tee -a "$RECEIPT" | tail -20 >/dev/null
-    FAIL=1
+    say "\$ git -C $TREE apply --check $p"
+    if out=$(git -C "$TREE" apply --check "$REPO/$p" 2>&1); then
+      say "[ok]   G1 applies clean on $BASE_TAG"
+    else
+      say "[FAIL] G1 git apply --check"; printf '%s\n' "$out" | tee -a "$RECEIPT" | tail -20 >/dev/null
+      FAIL=1
+    fi
   fi
 
   # G2 claim check（恢复条件①的脚本；rc=1 ⇒ 拒发，rc=2 ⇒ 环境）
@@ -250,6 +280,27 @@ for p in "${PATCHES[@]}"; do
   fi
   say ""
 done
+
+# ---- G1 累积模式收尾：恢复 $TREE 到 pristine ----
+# 用 reset --hard + clean 而不是逆序 apply -R：实测逆序回退在「改名为新文件 + 新文件」混合的
+# 系列上会中途失配（2026-12-02 nt36536-ts 系列：0007 回退失败，留下 9 项残留）。
+# 只在**我们自己建的**缓存 worktree 上做（$APPLY_WT 由本脚本创建、$TREE 未由 --tree 指定），
+# 用户 --tree 指定的树一律不动，只报警。
+if [ "${#APPLIED[@]}" -gt 0 ]; then
+  if [ "$TREE" = "$APPLY_WT" ] && [ "$APPLY_WT" = "/tmp/send-preflight-apply-$BASE_TAG" ]; then
+    git -C "$TREE" reset --hard -q "$BASE_TAG" >/dev/null 2>&1
+    git -C "$TREE" clean -fdq >/dev/null 2>&1
+    if [ -z "$(git -C "$TREE" status --porcelain 2>/dev/null)" ]; then
+      say "[ok]   G1 累积回退完成（$TREE 已恢复 pristine）"
+    else
+      say "[warn] G1 回退后 $TREE 仍不干净（$(git -C "$TREE" status --porcelain | wc -l) 项）"
+      printf '%s\n' "[warn] G1 回退后 tree 不干净" >> "$RECEIPT"
+    fi
+  else
+    say "[warn] G1 累积回退跳过：$TREE 不是本脚本自建的缓存 worktree ⇒ 请手查残留（已真应用 ${#APPLIED[@]} 枚）"
+    printf '%s\n' "[warn] G1 累积回退跳过（外部 tree）" >> "$RECEIPT"
+  fi
+fi
 
 # G4 可选收件人预检
 if [ -n "$SEND_SH" ] && [ "$NO_RCPT" = 0 ]; then

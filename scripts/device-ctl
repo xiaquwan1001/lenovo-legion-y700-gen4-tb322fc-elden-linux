@@ -92,6 +92,8 @@ usage: scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
 子命令：
   help | --help            本帮助
   --selftest               离线自检（usage/未知子命令 rc=2、dry-run、boot-bootloader 确认门）
+  who                      本机平板现态（ssh 实测内核/host）+ adb 侧他机逐台标注
+                            —— 判「设备在 Linux 还是 Android」的唯一口径（2026-12-02 立）
   ssh <cmd...>             远端逃生口（经 device-lock）
   ps <pattern>             ps -eo comm 精确匹配（grep -x 语义；不用 -f）
   grab [out.png]           远端 grim 截图并 scp 回来（默认 out/device-ctl/<ts>/grab.png）
@@ -666,9 +668,53 @@ cmd_ssh() {
 	timeout -k 5 "${S_TIMEOUT:-10}" ssh -n $SSH_OPTS "$TAB" "$@"
 }
 
+# who — 本仓「设备现态」的唯一判据。
+#
+# 立此子命令的原因（2026-12-02）：父代理曾把 `adb devices` 里那台 **P40pro**（`MDX5T20730009849`）
+# 当成「本机平板在 Android」并据此取消设备面工作 —— 实测本机平板始终在 Linux（USB-NCM `ssh 192.168.7.1`，
+# `uname -r` 有值）。两类设备共用一套 adb/主机，不区分就会误判。
+cmd_who() {
+	printf '本机平板（TB322FC/elden）\n'
+	printf '  ssh 目标 : %s（USB-NCM；不通先 sudo scripts/ncm-host-up.sh）\n' "$TAB"
+	local rc=0 up kver host
+	up=$(rrun 'echo up' 8 2>/dev/null) || true
+	if [ "$up" = up ]; then
+		kver=$(rrun 'uname -r' 8 2>/dev/null) || kver='?'
+		host=$(rrun 'hostname' 8 2>/dev/null) || host='?'
+		printf '  状态     : 在线（Linux）  内核=%s  host=%s\n' "$kver" "$host"
+	else
+		printf '  状态     : **SSH 不通**（可能在 BL/fastboot，或宿主 NCM 未起）\n'
+		rc=1
+	fi
+	printf 'adb 侧（⚠ 这些都不是本机平板，禁止任何写操作）\n'
+	if ! command -v adb >/dev/null 2>&1; then
+		printf '  无 adb 命令\n'
+		return "$rc"
+	fi
+	local adbout
+	adbout=$(timeout 10 adb devices 2>/dev/null | awk 'NR>1 && NF>=2 {print $1"\t"$2}')
+	if [ -z "$adbout" ]; then
+		printf '  无设备（正常：本机平板在 Linux 时不走 adb）\n'
+		return "$rc"
+	fi
+	local serial state note
+	while IFS="$(printf '\t')" read -r serial state; do
+		[ -n "$serial" ] || continue
+		case "$serial" in
+			MDX5T20730009849) note='P40pro（他人机；DEVICE/README §1.1 已登记）' ;;
+			emulator-*)       note='模拟器' ;;
+			HA2EXB0E|51318dc0) note='本机平板的 fastboot/adb 串号（只在 Android/BL 时出现）' ;;
+			*)                note='未知串号（先查 DEVICE/README §1.1 再动）' ;;
+		esac
+		printf '  %s  %s  = %s\n' "$serial" "$state" "$note"
+	done <<EOF
+$adbout
+EOF
+	return "$rc"
+}
+
 cmd_wait_ssh() {
 	local secs=${1:-30} t=0
-	is_uint "$secs" || die_usage "wait-ssh [secs]"
 	if [ "$DRY" = 1 ]; then
 		printf '[dry-run] while [ $t -lt %s ]; do ssh -n %s true && exit 0; sleep 2; done\n' "$secs" "$TAB"
 		return 0
@@ -1214,6 +1260,7 @@ put) cmd_put "${ARGS[@]}" ;;
 get) cmd_get "${ARGS[@]}" ;;
 key) cmd_key "${ARGS[@]}" ;;
 type) cmd_type "${ARGS[@]}" ;;
+who) cmd_who ;;
 wait-ssh) cmd_wait_ssh "${ARGS[@]}" ;;
 wait-fastboot) cmd_wait_fastboot "${ARGS[@]}" ;;
 boot-bootloader) cmd_boot_bootloader ;;

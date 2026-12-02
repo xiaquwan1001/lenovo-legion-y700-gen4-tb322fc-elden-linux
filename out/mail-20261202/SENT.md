@@ -61,3 +61,22 @@ diff = 每枚仅一处：tearline 后新增 7 行（`---` + 披露 5 行 + 空�
 - **0003 sm8250 widgets：未回、未撤**。lore 线程现查 1 封（仅我方原 patch，`t.mbox.gz`）；claim 本身成立（pristine `sound/soc/qcom/common.c:198` 读 `"widgets"`，qcom,sm8250.yaml 无该属性）⇒ 留在评审静默期，不发任何东西。
 - **处置结论**：0001 = 关闭（不改不重投，该缺口按 §7「能力缺口默认上游化」仅当出现 in-tree 消费者时重议）；0002 = 已 withdraw + 台账/PITFALLS #813 落判据；教训条目 = `PITFALLS/sessions/813-*.md`（binding/驱动 claim 只许对 pristine 上游树取证）；全账 = `reports/reject-handling-20261201.md`。
 - 两封回信均带 AI 披露（照既有体例）；线程头 `In-Reply-To`/`References` 指向各自拒信 MID。
+
+## 6. 2026-12-02T00:31Z 批次（用户会话内批准「允许投递」）：8 封补丁 + 1 封回信
+
+批准链：`send-approval --request` → APPROVAL-REQUEST 呈用户 → 用户回「1.允许投递」→ `--approve --by xuqianhui`
+（指纹 `e0d401df…`（nt36536-ts）/ `cb1a824d…`（sm8250-widgets））→ SEND.sh 门 0/门 1 双绿 → 实发。
+
+| # | 系列 / 件 | 封数 | 收件 | MID（cover/首枚） | Result | 归档复核 |
+|---|---|---|---|---|---|---|
+| 1 | `sm8250-widgets-20261202`（独立 `[PATCH]`，Mark Brown 流程异议后的重投） | 1 | To 3（srini/broonie/lgirdwood）+ Cc 7 | `<20261202003154.1321334-1-xiaqinghuan@mail.ustc.edu.cn>` | 250 | lore `/all/<mid>/t.mbox.gz` **200**，1 封在档 |
+| 2 | `nt36536-ts-20261201`（G-E3，7 枚：bus ops/core 拆/SPI/两 binding/NT36536 解码/**no-flash 固件下载**） | 7 | To 2（dmitry/hansg）+ Cc 9（三列表 + binding 三维护者 + Konrad + 两位先例作者） | `<20261202003159.1321846-1-…>` … `-7-…` | 250 ×7 | lore **200**，线程 7 封全部在档（逐封 Subject 已核） |
+| 3 | 回信 Mark Brown（`re-widgets-mark-brown.txt`） | 1 | 同上 10 地址 | `<179617158015.1340511.9513692385769763977@mail.ustc.edu.cn>`，`In-Reply-To: <a5939937…@sirena.org.uk>` | 发送 OK | 待复核（回信在既有线程，lore 按线程归档） |
+
+- 第 2 批的第 7 枚写法依据 = Konrad Dybcio `2026-12-01T13:31:43Z` 的裁决（方案 (b)：DT `firmware-name`、blob 由用户/分布式自备），
+  `firmware-name` 为 optional、无内置 blob、无 linux-firmware 承诺（`reports/nt36536-ts-patch7-20261202.md`）。
+- 发送前父代理发现并修掉两处**会毁投递**的问题：
+  ① `0001–0005` 的 commit message **缺 `Signed-off-by`**（checkpatch ERROR；6 枚里只有 0006/0007 有）⇒ 已补；
+  ② `scripts/send-preflight.sh` **G1 逐枚对 pristine 查** ⇒ 依赖系列 4/7 假红（发的是累积序列）⇒ 改成**累积模式**
+  （真应用前序后再查下一枚，末尾 reset+clean 回退），并把回退从「逆序 apply -R」换成 reset/clean（逆序在新的改名+新文件混合系列上会失配，实测留 9 项残留）。
+- 台账：`versions/send-approvals.tsv` 两行 approved；holder = 父代理（本轮无人工在场，批准依据 = 用户同会话明文「允许投递」）。

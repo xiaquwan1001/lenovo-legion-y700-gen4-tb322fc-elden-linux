@@ -1,0 +1,59 @@
+# send-preflight receipt
+series: sm8250-widgets-20261202
+date_utc: 20261202T003543Z
+baseline_tag: v7.3.6
+tree: /tmp/send-preflight-apply-v7.3.6
+patches: 1
+  0001-dt-bindings-sound-qcom-sm8250-document-widgets.patch
+
+--G1 mode: single
+===== 0001-dt-bindings-sound-qcom-sm8250-document-widgets.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/sm8250-widgets-20261202/0001-dt-bindings-sound-qcom-sm8250-document-widgets.patch
+[ok]   G1 applies clean on v7.3.6
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/sm8250-widgets-20261202/0001-dt-bindings-sound-qcom-sm8250-document-widgets.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: 0001-dt-bindings-sound-qcom-sm8250-document-widgets.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+       (resolved: sound/soc/qcom/common.c)
+[ok]   ref sound/soc/qcom/common.c:198 exists in pristine:
+       | 	if (of_property_present(dev->of_node, "widgets")) {
+[ok]   [auto-backtick] grep 'widgets' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/sound/hd-audio/notes.rst:179:The HD-audio codec has usually "pin" widgets, and BIOS sets the default
+       /tmp/send-preflight-apply-v7.3.6/Documentation/sound/hd-audio/notes.rst:500:    power down the unused widgets, a subset of power_save_node, and
+       /tmp/send-preflight-apply-v7.3.6/Documentation/sound/hd-audio/realtek-pc-beep.rst:7:route audio between pins but aren't themselves exposed as HDA widgets. As far
+       /tmp/send-preflight-apply-v7.3.6/Documentation/sound/hd-audio/realtek-pc-beep.rst:9:for codecs that don't have mixer widgets in their output paths. Why it's easier
+       /tmp/send-preflight-apply-v7.3.6/Documentation/sound/hd-audio/realtek-pc-beep.rst:35:  by h and S bits. Does not affect the level of 1Ah exposed to other widgets.
+       ... (3295 hits total)
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/sm8250-widgets-20261202/0001-dt-bindings-sound-qcom-sm8250-document-widgets.patch
+total: 0 errors, 0 warnings, 0 checks, 10 lines checked
+
+"[PATCH] dt-bindings: sound: qcom,sm8250: document widgets" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/sm8250-widgets-20261202/0001-dt-bindings-sound-qcom-sm8250-document-widgets.patch
+== patches/upstream/sm8250-widgets-20261202/0001-dt-bindings-sound-qcom-sm8250-document-widgets.patch
+   subject: dt-bindings: sound: qcom,sm8250: document widgets
+   长度: 正文 11 行(不含 2 行 trailer) / 最长行 73 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/sm8250-widgets-20261202
+== 系列 sm8250-widgets-20261202：SEND.sh = patches/upstream/sm8250-widgets-20261202/SEND.sh
+== 列表收件人 4 个：linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+[ok]   linux-sound@vger.kernel.org                lore        confirmed  since 2026-11-30
+[ok]   linux-arm-msm@vger.kernel.org              lore        confirmed  since 2026-11-27
+[ok]   devicetree@vger.kernel.org                 lore        confirmed  since 2026-11-17
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：4/4 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 0c31844bb45dccc5a04c30c838258751bfdfe4fece0d4eb31c1d200ea487e06d
+PREFLIGHT_OK sm8250-widgets-20261202 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/sm8250-widgets-20261202-20261202T003543Z.txt 20261202T003543Z 0c31844bb45dccc5a04c30c838258751bfdfe4fece0d4eb31c1d200ea487e06d

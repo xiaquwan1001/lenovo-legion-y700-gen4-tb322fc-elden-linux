@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1011
+- 报告总数：1014
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -57,6 +57,7 @@
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
+| `d10` | 4 | `d10-monitor-20261202-b.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
 | `gesture` | 4 | `gesture-apk-flows-20261201.md` |
 | `host` | 4 | `host-stability-20261023.md` |
@@ -75,7 +76,6 @@
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
 | `c3` | 3 | `c3-spic-verdict-20261115.md` |
 | `cc` | 3 | `cc-page-switch-visual-20261201.md` |
-| `d10` | 3 | `d10-monitor-20261202.md` |
 | `external` | 3 | `external-scan-20261112.md` |
 | `firmware` | 3 | `firmware-blob-reimplementation-feasibility-20261201.md` |
 | `g3` | 3 | `g3-claim-audit-20261129.md` |
@@ -226,6 +226,7 @@
 | `native` | 1 | `native-apk-install-feasibility-20261128.md` |
 | `net` | 1 | `net-https-mtu-rootcause-20261018.md` |
 | `novatek` | 1 | `novatek-touch-upstream-prep-20261201.md` |
+| `nt36536` | 1 | `nt36536-ts-patch7-20261202.md` |
 | `odirect` | 1 | `odirect-sha-gate-20261120.md` |
 | `onkernel` | 1 | `onkernel-20261123-h2.md` |
 | `optional` | 1 | `optional-9-applycheck-20261113.md` |
@@ -250,6 +251,7 @@
 | `resource` | 1 | `resource-revue-20261119.md` |
 | `rime` | 1 | `rime-completer-userdir-20261124.md` |
 | `shellcheck` | 1 | `shellcheck-fix-20261120.md` |
+| `sm8250` | 1 | `sm8250-widgets-standalone-20261202.md` |
 | `sn` | 1 | `sn-anchoring-audit-20261113.md` |
 | `ssot` | 1 | `ssot-merge-20261105-round2.md` |
 | `sysroot` | 1 | `sysroot-t47-zeroroot-20261128.md` |
@@ -1070,6 +1072,13 @@
 - `c5-u7-gralloc-device-20261028.md` — C5/U7 容器相机 gralloc 崩溃：设备侧判别 E1/E2 与最小修法（2026-10-28）
 - `c5-u7-gralloc-layout-20261028.md` — C5/U7 容器相机「帧交给图形层」崩溃：gralloc 布局定位（2026-10-28）
 
+## `d10`（4）
+
+- `d10-monitor-20261202-b.md` — D10 通信只读巡检 · 2026-12-02（b 轮）—— IMAP 面闭环
+- `d10-monitor-20261202.md` — D10 通信只读巡检 · 2026-12-02（a 轮）
+- `d10-monitor-20261201-b.md` — D10 通信只读巡检 b 轮 · 2026-12-01（读数窗口 `2026-12-01T00:2xZ → 00:55Z`，即上轮增量表之后）
+- `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
+
 ## `g7`（4）
 
 - `g7-flip-ondevice-20261123.md` — G7 换口实测（rev2，RAM 启动，2026-11-23 21:10–21:14）
@@ -1191,12 +1200,6 @@
 - `cc-page-switch-visual-20261201.md` — T76② 第二步：「切页」的**视觉**耗时已转机判（2026-12-01）
 - `cc-panel-open-time-20261201.md` — T76② 「点条目切页有延迟」：把 cc 的面板重建耗时变成机器判据（2026-12-01）
 - `cc-interaction-deep-20261130.md` — cc-interaction-deep — gnome-control-center 48.4 侧栏三现象硬证据补齐（2026-11-30）
-
-## `d10`（3）
-
-- `d10-monitor-20261202.md` — D10 通信只读巡检 · 2026-12-02（a 轮）
-- `d10-monitor-20261201-b.md` — D10 通信只读巡检 b 轮 · 2026-12-01（读数窗口 `2026-12-01T00:2xZ → 00:55Z`，即上轮增量表之后）
-- `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
 
 ## `external`（3）
 
@@ -1886,6 +1889,10 @@
 
 - `novatek-touch-upstream-prep-20261201.md` — NT36536 触屏驱动上游化可行性（N1 核实 + 三种提交形状 + 两个前置风险）2026-12-01
 
+## `nt36536`（1）
+
+- `nt36536-ts-patch7-20261202.md` — NT36536 系列第 7 枚（no-flash 固件下载）——备料与门禁（2026-12-02）
+
 ## `odirect`（1）
 
 - `odirect-sha-gate-20261120.md` — O_DIRECT sha 硬门接入报告（P0-5，2026-11-20）
@@ -1981,6 +1988,10 @@
 ## `shellcheck`（1）
 
 - `shellcheck-fix-20261120.md` — shellcheck 两处复核与全仓复跑（2026-11-20）
+
+## `sm8250`（1）
+
+- `sm8250-widgets-standalone-20261202.md` — sm8250 widgets：按 Mark Brown 流程异议重投为独立单枚（2026-12-02）
 
 ## `sn`（1）
 

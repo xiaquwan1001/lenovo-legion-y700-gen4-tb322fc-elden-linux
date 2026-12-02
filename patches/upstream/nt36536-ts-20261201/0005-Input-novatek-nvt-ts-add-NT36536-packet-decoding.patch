@@ -1,7 +1,7 @@
 From 381b2483b70e8f163624f495c077c07572d680a2 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 1 Dec 2026 16:35:03 +0800
-Subject: [PATCH 5/6] Input: novatek-nvt-ts - add NT36536 packet decoding
+Subject: [PATCH 5/7] Input: novatek-nvt-ts - add NT36536 packet decoding
 
 NT36xxx controllers differ from the NT11205 in the touch packet layout:
 the payload is 108 bytes followed by a checksum byte, records start at
@@ -16,6 +16,9 @@ read conditional on the chip data advertising a chip id.
 The NT36536 itself is a no-flash part and needs its firmware downloaded by
 the host before it reports touches; that is a separate patch, so this one
 only adds the SPI match entries and the binding compatible.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+
 ---
  .../input/touchscreen/novatek-nvt-ts-core.c   | 183 +++++++++++++++---
  .../input/touchscreen/novatek-nvt-ts-spi.c    |   2 +
