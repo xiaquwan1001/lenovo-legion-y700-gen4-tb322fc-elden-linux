@@ -1,7 +1,7 @@
-From f2ad238562002069cb9f6ef0696fc79c47409903 Mon Sep 17 00:00:00 2001
-From: elden lane <lane@invalid>
-Date: Sun, 29 Nov 2026 19:32:15 +0800
-Subject: [PATCH 2/2] output/render: Render input popup surfaces
+From 54411771b5ec8c1a48a70c330e8c013f23db30ad Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Wed, 2 Dec 2026 18:37:54 +0800
+Subject: [PATCH 2/3] output/render: Render input popup surfaces
 
 Render mapped input popups below the overlay layer and include them
 in the output's surface iteration (frame callbacks/damage). Prevent
@@ -9,6 +9,7 @@ fullscreen view scanout while an input popup is mapped so popups
 never disappear.
 
 Assisted-by: claude-sonnet-4-5-20250929 (Anthropic)
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
  src/output.c | 65 ++++++++++++++++++++++++++++++++++++++++++++++++++++
  src/output.h |  4 ++++
@@ -148,6 +149,3 @@ index 796523e..dccd4ab 100644
  
    render_layer (ZWLR_LAYER_SHELL_V1_LAYER_OVERLAY, ctx);
  
--- 
-2.53.0
-

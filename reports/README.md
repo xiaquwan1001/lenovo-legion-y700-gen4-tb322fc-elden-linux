@@ -4,14 +4,14 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1052
+- 报告总数：1055
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
-| `upstream` | 41 | `upstream-drift-20261201.md` |
+| `upstream` | 42 | `upstream-human-replies-20261202.md` |
 | `droidloom` | 35 | `droidloom-rotation-20261130.md` |
 | `mail` | 34 | `mail-bounce-audit-20261201.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
@@ -24,12 +24,12 @@
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `mobian` | 14 | `mobian-fork-ci-diagnosis-20261130.md` |
-| `device` | 12 | `device-thermal-check-20261202.md` |
+| `device` | 13 | `device-desktop-stack-deviations-20261202.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
+| `phoc` | 11 | `phoc-input-popup-mr-prep-20261202.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `t82` | 11 | `t82-binding-send-20261202.md` |
 | `comms` | 10 | `comms-track-20261129-b.md` |
-| `phoc` | 10 | `phoc-text-input-relay-source-audit-20261202.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
 | `limbus` | 9 | `limbus-appsealing-root-bypass-20261202.md` |
@@ -386,8 +386,9 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
-## `upstream`（41）
+## `upstream`（42）
 
+- `upstream-human-replies-20261202.md` — 在飞内核上游系列：真人回复扫描 + 逐条处置 + 回信草稿（扫描时刻 2026-12-02T10:40Z）
 - `upstream-drift-20261201.md` — 12-09 到期件 · 上游漂移核对（只读，2026-11-30 lane）
 - `upstream-readiness-audit-20261201.md` — 上游化完成度审计（对抗「AI 建议清单」逐条核对，2026-12-01）
 - `upstream-rebase-prep-20261201.md` — M 系列 12-09 到期件 · rebase 备料（2026-12-01 lane，纯本地，零投递）
@@ -742,8 +743,9 @@
 - `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
 - `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
 
-## `device`（12）
+## `device`（13）
 
+- `device-desktop-stack-deviations-20261202.md` — 本机平板桌面栈 vs 发行版包管理 — 逐项对账（2026-12-02，全程只读）
 - `device-thermal-check-20261202.md` — 设备发热排查（2026-12-02 11:0x CST，只读 + 清理一个残留）
 - `device-probe-20261201.md` — 设备只读取证 — GPU speedbin / 音频 aw88461 / 健康速览（2026-12-01）
 - `device-automation-inventory-20261130.md` — 设备自动化调试/控制能力盘点（TB322FC / elden）
@@ -771,6 +773,20 @@
 - `m3-6-wireless-slice-20261013.md` — M3-6 无线片：就绪化 + M4 无线立项建议（2026-10-13）
 - `m3-missing-support-matrix-20261013.md` — M3 缺口矩阵 — 板 DTS 依赖项的上游支持面（2026-10-13）
 - `m3-series-plan-20261013.md` — M3 板支持系列 — 拆分计划与验收口径（2026-10-13）
+
+## `phoc`（11）
+
+- `phoc-input-popup-mr-prep-20261202.md` — phoc `zwp_input_popup_surface_v2` —— MR 备料（rebase + 门禁 + 描述，未投递）
+- `phoc-text-input-relay-source-audit-20261202.md` — Research: phoc text-input → OSK 链路源码审计（set_cursor_rectangle / enable-disable）
+- `phoc-xwayland-path-fix-20261130.md` — phoc 0.59 Xwayland 路径修正（T72 / PITFALLS #787）— 2026-11-30
+- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
+- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
+- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
+- `phoc-ime-popup-mr-20261129.md` — phoc IME popup MR 底稿（T28 P2）— 2026-11-29
+- `phoc-ime-popup-probe-20261129.md` — phoc IME popup 探针 lane 报告 — 2026-11-29 晚
+- `phoc-ime-popup-visible-20261129.md` — phoc IME popup「协议层过、可视层不出现」+ T3 定因与修复验证（lane G）
+- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
+- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
 ## `sensors`（11）
 
@@ -812,19 +828,6 @@
 - `comms-track-20261128.md` — D10 通信跟踪（窗口 `2026-11-26T22:02Z` → `2026-11-27T22:17Z`）— 邮件 / lore / Mobian / phosh / GitHub（只读）
 - `comms-track-20261127-c.md` — 通信跟踪 D10-c 增量（窗口 `2026-11-27T03:20Z` → `2026-11-27T12:32Z`）— 只读
 - `comms-track-20261127.md` — D10 通信跟踪（2026-11-27，只读快照）— 邮件 / GitLab / GitHub / 其他
-
-## `phoc`（10）
-
-- `phoc-text-input-relay-source-audit-20261202.md` — Research: phoc text-input → OSK 链路源码审计（set_cursor_rectangle / enable-disable）
-- `phoc-xwayland-path-fix-20261130.md` — phoc 0.59 Xwayland 路径修正（T72 / PITFALLS #787）— 2026-11-30
-- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
-- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
-- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
-- `phoc-ime-popup-mr-20261129.md` — phoc IME popup MR 底稿（T28 P2）— 2026-11-29
-- `phoc-ime-popup-probe-20261129.md` — phoc IME popup 探针 lane 报告 — 2026-11-29 晚
-- `phoc-ime-popup-visible-20261129.md` — phoc IME popup「协议层过、可视层不出现」+ T3 定因与修复验证（lane G）
-- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
-- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
 ## `b5`（9）
 

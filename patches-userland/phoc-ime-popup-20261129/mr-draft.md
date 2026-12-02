@@ -1,16 +1,27 @@
-# MR DRAFT — phoc: implement zwp_input_popup_surface_v2（只落盘，不投递）
+# MR DRAFT — phoc: input popup surfaces (`zwp_input_popup_surface_v2`) —— 最终版（未投递）
 
-> 状态：草稿。**投递由父代理逐条裁决**；本文件只是底稿。
-> 补丁正文 = 本目录 `0001-*.patch` + `0002-*.patch`（`git am` 可直接承接）。
+> 状态：**MR 备料完成（2026-12-02）**，落盘不投递。投递由父代理逐条裁决。
+> 门禁原始输出、缺口清单、CI 口径核对 = `reports/phoc-input-popup-mr-prep-20261202.md`。
+> 补丁正文 = 本目录 `0001-*.patch` + `0002-*.patch` + `0003-*.patch`（`git am` 直接承接）。
 
 ## 目标仓
 
 - **World/Phosh/phoc**（https://gitlab.gnome.org/World/Phosh/phoc）
-- 基线分支：`main` @ `v0.59.0-9-g4931414`（2026-11-29 复核为 !829 同代）
-- 关联 issue：**#77**（open，2019-09-20 起）——commit message 与 MR 描述均应写
-  `Closes: #77`
+- 基线：`main` @ **`51808950fc4fb2cf3fc4c22d1d608b5ee9038fe9`**（`v0.59.0-8-g5180895`，2026-11-27；
+  2026-12-02 `git ls-remote` 复核为最新）
+- 关联 issue：**#77**（open，2019-09-20 起）——commit / 描述均写 `Closes: #77`
 
-## Commit 1
+## 投递前必须补（否则 CI 硬 FAIL / 被 reviewer 挡）
+
+1. **`Signed-off-by:`** —— 三枚 commit 现只有 `Assisted-by:`；上游 `check-commit-log`
+   （`ci-fairy check-commits --signed-off-by`）要求 DCO 签字。作者身份由用户核对后填。
+2. **`0003` 是 `0002` 的 fixup** —— 同一 MR 内修自己前一枚 commit，上游惯例 squash；
+   且 `Fixes: f2ad238` 那个 sha 重放后已不存在（现 `61e0f35`，push 后还会变）。
+   要么 squash 成两枚，要么去掉 `Fixes:` tag。
+3. **`check-format`（uncrustify，allow_failure）** —— 新增头文件/原型的对齐会被改写；
+   在 CI 镜像里跑一次 `./.gitlab-ci/check-style.py -r` 再 `--autosquash` 最省事。
+
+## Commit 1（`17a8d1d`）
 
 ```
 input-method: Add support for input popup surfaces
@@ -25,12 +36,11 @@ text-input cursor rectangle (clamped to the output of the focused
 view) and forward the text-input rectangle back to the input method
 as required by the protocol.
 
-Closes: #77
 Assisted-by: claude-sonnet-4-5-20250929 (Anthropic)
 Signed-off-by: <由用户核对后填写>
 ```
 
-## Commit 2
+## Commit 2（`61e0f35`）
 
 ```
 output/render: Render input popup surfaces
@@ -44,51 +54,54 @@ Assisted-by: claude-sonnet-4-5-20250929 (Anthropic)
 Signed-off-by: <由用户核对后填写>
 ```
 
-## MR 描述（三段）
+## Commit 3（`6704573`）
 
-**1. 问题**：`zwp_input_popup_surface_v2` 的 XML phoc 自带
-（`protocols/input-method-unstable-v2.xml`），wlroots 0.20 也已暴露
-`new_popup_surface` 信号与
-`wlr_input_popup_surface_v2_send_text_input_rectangle()`，但 phoc 从不消费
-`new_popup_surface`（上游 main grep 0 命中），`relay_send_im_done()` 里至今挂着
-`TODO: pass intent, display popup size`。结果：任何创建 popup 的输入方法
-（候选词条、长按菜单）在 phoc 下什么都不显示。
+```
+output: Include input popups in the generic surface iteration
 
-**2. 方案**：commit 1 在 `PhocInputMethodRelay` 挂 popup 链表并监听
-`new_popup_surface`/`commit`/`map`/`unmap`/`destroy`，新增 `src/input-popup.c`
-（结构仿 `drag-icon.c`）负责定位：以 focused text-input 的
-`cursor_rectangle`（经 root surface → view 的 layout 坐标）为锚，默认放光标
-下方，越输出边界时翻转/夹取，并按协议把 `text_input_rectangle`（相对 popup
-原点）回发给 IM。commit 2 把 mapped popup 纳入 output 的 surface 迭代与渲染
-（overlay 层之前），并在 fullscreen scanout 检查中排除有 mapped popup 的情形。
+phoc_output_for_each_surface() drives frame-done dispatch for all
+visible surfaces but forgot the input method popups: popup surfaces
+never received frame callbacks, freezing IM clients that draw their
+first frame in response to a frame event.
 
-**3. 范围与后续**：这是最小可用实现——不做视觉打磨（边距、缩放、动画），
-不处理 popup 与锁屏/layer-shell 的组合场景（设计上 popup 渲染在 overlay 之前，
-与 OSK 提层讨论解耦）。后续可基于同一 listener 集做位置策略打磨。
-
-## 本地验证命令 + 期望输出
-
-```sh
-# 1. 干净承接（pristine v0.59.0-9 worktree）
-git am /path/to/000{1,2}-*.patch        # 期望：无冲突，两 commit 落地
-# 等价：patch -p1 --fuzz=0 < 0001-*.patch 等   # 期望：无 .rej/.orig
-
-# 2. 交叉编（静态嵌入 wlroots 0.20.2）
-meson setup _b --cross-file <cross.ini> -Dtests=false -Dembed-wlroots=enabled \
-  --default-library=static && ninja -C _b src/phoc
-# 期望：rc=0
-
-# 3. 产物检查
-file _b/src/phoc
-# 期望：ELF 64-bit LSB pie executable, ARM aarch64 ...
-readelf -d _b/src/phoc | grep -c NEEDED          # 39（本机 sysroot 全有，缺失 0）
-readelf -d _b/src/phoc | grep wlroots            # 期望：无输出（静态嵌入）
-objdump -T _b/src/phoc | grep -o 'GLIBC_[0-9.]*' | sort -Vu | tail -1
-# 期望：GLIBC_2.38（≤2.41）
-
-# 4. 行为冒烟（设备窗，见 TESTPLAN.md T0–T7）
-WAYLAND_DEBUG=1 <im-client> 2>&1 | grep -E 'zwp_input_popup_surface_v2|text_input_rectangle'
-# 期望：global/bind/configure/text_input_rectangle 事件齐全；deactivate 后 destroy
+Fixes: f2ad238 (output/render: Render input popup surfaces)
 ```
 
-2026-11-29 本机实测：1–3 全过（数字见 README.md §③）。
+> 该枚建议 squash 进 Commit 2 后删除（见上"投递前必须补"#2）。
+
+## MR 描述（最终版，1191 字符 / 11 行）
+
+```text
+Closes: #77
+
+phoc never consumes `zwp_input_popup_surface_v2`, so input methods cannot show candidates or long-press menus.
+
+The relay now tracks the surfaces it gets via `new_popup_surface`, places each at the focused text input's cursor rectangle (below it, flipped above and clamped when it does not fit) and answers with `wlr_input_popup_surface_v2_send_text_input_rectangle()`. Popups are rendered with the rest and are part of `phoc_output_for_each_surface()`, so they get frame callbacks and damage; fullscreen scanout is skipped while one is mapped. Placing and compositing another client's surface is the compositor's job — the missing half of the `/* TODO: pass intent, display popup size */` in `input-method-relay.c`.
+
+Shape and lifetime follow `drag-icon.c`: one `PhocInputPopup` per surface, damaged on map/unmap/destroy.
+
+Built with `-Dembed-wlroots=enabled`, `meson test` green except `xwayland`, which needs a real Xwayland. A probe input method shows the global, the popup, a `text_input_rectangle` per commit and destroy on deactivate.
+
+Known gap: only clamped to the output, so caret rectangles outside the surface (terminal scroll offsets) can push popups off screen.
+```
+
+> 末行 "Known gap" 如实披露 `reports/phoc-input-popup-mr-prep-20261202.md` §4 的 G1/G2；
+> 若先补了 G1/G2，此行须同步删掉。
+
+## 本地验证（2026-12-02 复跑，数字见报告 §2）
+
+```sh
+git am 0001-*.patch 0002-*.patch 0003-*.patch          # 3/3 rc=0，零冲突（基线 5180895）
+meson setup _b --cross-file <lane cross.ini> -Dtests=false -Dembed-wlroots=enabled \
+  --default-library=static && ninja -C _b src/phoc    # rc=0
+file _b/src/phoc                                      # ELF 64-bit … ARM aarch64
+readelf -d _b/src/phoc | grep -c NEEDED               # 39，sysroot-trixie 缺 0
+readelf -d _b/src/phoc | grep -c wlroots              # 0（静态嵌入）
+objdump -T _b/src/phoc | grep -o 'GLIBC_[0-9.]*' | sort -Vu | tail -1   # 2.38
+xvfb-run -a meson test -C _b-qemu --print-errorlogs  # 23/24，唯一 FAIL = xwayland（环境）
+```
+
+## 行为验收
+
+仍是设备窗待办：`TESTPLAN.md` T0–T8（T0 = 不打补丁的阴性对照）。
+本机可先跑的只有 `probe/` 里那个会建 popup 的最小 IM 客户端 + `WAYLAND_DEBUG=1` 抓协议行。

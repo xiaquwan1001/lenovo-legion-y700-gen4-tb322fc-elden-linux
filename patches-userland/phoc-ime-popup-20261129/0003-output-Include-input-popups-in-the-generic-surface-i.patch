@@ -1,14 +1,15 @@
-From 180951e09a2b308cac793aec587a9dfa2a70d894 Mon Sep 17 00:00:00 2001
-From: elden lane <lane@invalid>
-Date: Sun, 29 Nov 2026 22:24:32 +0800
-Subject: [PATCH] output: Include input popups in the generic surface iteration
+From b28828e016910a08d2989fc86b4d87d2970b075b Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Wed, 2 Dec 2026 18:37:54 +0800
+Subject: [PATCH 3/3] output: Include input popups in the generic surface
+ iteration
 
 phoc_output_for_each_surface() drives frame-done dispatch for all
 visible surfaces but forgot the input method popups: popup surfaces
 never received frame callbacks, freezing IM clients that draw their
 first frame in response to a frame event.
 
-Fixes: f2ad238 (output/render: Render input popup surfaces)
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
  src/output.c | 2 ++
  1 file changed, 2 insertions(+)
@@ -26,6 +27,3 @@ index 0ee29ca..46442cc 100644
    phoc_desktop_for_each_unmanaged (desktop,
                                     for_each_unmanaged_surface_iter,
                                     (gpointer)&(struct for_each_surface_data){
--- 
-2.53.0
-
