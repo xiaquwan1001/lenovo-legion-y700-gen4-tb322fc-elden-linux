@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1036
+- 报告总数：1038
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -74,6 +74,7 @@
 | `t84` | 4 | `t84-phosh-1165-comment-20261201.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
+| `battmgr` | 3 | `battmgr-silent-success-prep-20261202.md` |
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
 | `bot` | 3 | `bot-review-backlog-fixes-20261202.md` |
 | `c3` | 3 | `c3-spic-verdict-20261115.md` |
@@ -105,7 +106,6 @@
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
 | `aw86927` | 2 | `aw86927-series-20261027.md` |
 | `aw88461` | 2 | `aw88461-sashiko-review-20261201.md` |
-| `battmgr` | 2 | `battmgr-v17-rebase-20261129.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
 | `code` | 2 | `code-boundary-preinject-20261031.md` |
 | `coolapk` | 2 | `coolapk-publish-20261129.md` |
@@ -188,6 +188,7 @@
 | `dt` | 1 | `dt-vk197-adsp-iris-20261127.md` |
 | `dup` | 1 | `dup-check-20261125.md` |
 | `e3` | 1 | `e3-wcn-dyndbg-20261014.md` |
+| `eas` | 1 | `eas-capacity-ab-20261202.md` |
 | `edge` | 1 | `edge-swipe-orientation-20261130.md` |
 | `edl` | 1 | `edl-toolchain-survey-20261101.md` |
 | `esp` | 1 | `esp-gpt-apply-automation-20261118.md` |
@@ -1203,6 +1204,12 @@
 - `align-kernel-inventory-20261129.md` — 2026-11-29 内核对齐最新上游 — 只读盘点（事实清单，不做决策）
 - `align-userland-inventory-20261129.md` — 用户态对齐最新上游 —— 只读盘点（2026-11-29）
 
+## `battmgr`（3）
+
+- `battmgr-silent-success-prep-20261202.md` — `qcom_battmgr` 充电阈值「静默成功」—— 上游备料（1 枚，未投递）
+- `battmgr-v17-rebase-20261129.md` — battmgr M2-A2 rebase 到 v7.4-rc4（v3 重生成）—— 2026-11-29
+- `battmgr-v17-send-20261129.md` — battmgr M2-A2 v3 投递报告 —— 2026-11-29
+
 ## `bootloader`（3）
 
 - `bootloader-slotguid-brick-20261121.md` — 设备停在 BL 的真根因：`ValidateSlotGuids: BootableSlot _b does not have valid guids`（2026-11-21 晚）
@@ -1384,11 +1391,6 @@
 
 - `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
 - `aw88461-upstream-prep-20261201.md` — aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
-
-## `battmgr`（2）
-
-- `battmgr-v17-rebase-20261129.md` — battmgr M2-A2 rebase 到 v7.4-rc4（v3 重生成）—— 2026-11-29
-- `battmgr-v17-send-20261129.md` — battmgr M2-A2 v3 投递报告 —— 2026-11-29
 
 ## `c1`（2）
 
@@ -1758,6 +1760,10 @@
 ## `e3`（1）
 
 - `e3-wcn-dyndbg-20261014.md` — E3：WCN(WCN7861 Peach) 首探失败 —— dyndbg 时序取证（2026-10-14）
+
+## `eas`（1）
+
+- `eas-capacity-ab-20261202.md` — sm8750 EAS 上机 A/B：`capacity-dmips-mhz` 真的打开 EAS 了吗（2026-12-02）
 
 ## `edge`（1）
 
