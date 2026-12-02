@@ -77,6 +77,7 @@
 > 两条**均成立**：修法 = 核心 probe 收 `chip` 参数、i2c/spi 胶水各用 `i2c_get_match_data()` / `spi_get_device_match_data()`；0005 的类型改名一并跟上。
 > 系列升 **v2**（7 枚 `[PATCH v2 N/7]`，0002/0003 带 `Changes in v2:`）；实编 3 模块 0 warning、preflight 累积 7/7 GREEN；
 > 用户 2026-12-02 批准（指纹 `002519c6…`）⇒ **已实发**：MID `<20261202010542.2508257-1>`…`-7`，`Result: 250 ×7`，lore 逐 MID 200；patchwork 摄取待下轮补核。全账 `reports/nt36536-ts-v2-botfix-20261202.md` §9 + `out/mail-20261202/SENT.md` §7。
+> **★2026-12-02 真机路径（零重启热插拔，未启新内核）**：用 vermagic 与在机内核一致的模块把系列跑在设备上（`reports/nt36536-patch7-hotplug-20261202.md`）⇒ 暴露并已修两处「本地实现 vs 系列重构」漂移（`reset` 强制取用 → `_optional`；SPI 读帧两段 transfer → 单枚全双工），第三处（分区载荷 `size → size+1`）待 v3c 修。**已发 v2 在本机原样 probe 不起来**，这是给维护者/评审的硬事实，也是「谁在用」的答案（`TASKS/next/T86.md`）。
 > **★ 2026-12-02T01:15–01:19Z 第二轮机器人评审（v2 发出后 10–14 min，patchwork comments 仍为 0）**：sashiko 在 v2 的 6/7、7/7、5/7 三封上追加评审，去重后 **8×[High] / 5×[Medium] / 1×[Low] 未处理**（候选：`linux/bitfield.h` 缺 include、`nvt_ts_fw_parse` 描述符偏移、`nvt_ts_report_nt36xxx` off-by-one、`spi_write` 栈上 DMA、X/Y 轴 setup、`ABS_MT_TOUCH_MAJOR` 未注册、start/stop IRQ+regulator 不平衡、`__free()` 建议）。
 > **定真伪与 v3 备料已派 lane**（只对 pristine 上游取证，修在引入点，`Changes in v3` 逐条回应）；**v3 发送需用户二次核对 + `send-approval`**。台账 `TASKS/dim/D10.md` c 轮、`reports/d10-monitor-20261202-c.md` §4/§6。
 > **同时记两条工具/流程事实（防下轮假绿）**：① `scripts/bot-review-check.py --series-dir` 遇首个无 MID 系列即 `return 2` **短路**、默认缓存**不失效** ⇒ 本轮先报 rc=0（假绿），空缓存单系列跑才见 14 条评级（已派 lane 修，含变异测试）；② patchwork **不会**因 v2 到达而把 v1（`15044196–15044202`）置 `superseded`（两版是两个 series，v2 cover 无 `In-Reply-To`）。
