@@ -1,0 +1,125 @@
+# send-preflight receipt
+series: m8-mdss-v6-20261202
+date_utc: 20261202T090521Z
+baseline_tag: v7.3.6
+tree: /tmp/send-preflight-apply-v7.3.6
+patches: 4
+  0000-cover-letter.patch
+  0001-dt-bindings-display-msm-mdss-common-describe-additio.patch
+  0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch
+  0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-block-reset.patch
+allow_verbose: 3/3 的 diff 与 commit message 都与 v5 逐字节相同，三个 Reviewed-by 是针对它给的；v6 只改 1/3、2/3 的 message，不动 3/3 ⇒ 不为风格重写已被评审过的 message
+
+--G1 mode: cumulative
+===== 0000-cover-letter.patch =====
+--G1 git apply --check
+[ok]   G1 跳过 cover letter（无 diff 体，不可 apply；不是缺陷）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/m8-mdss-v6-20261202/0000-cover-letter.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: 0000-cover-letter.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+[ok]   G3 跳过 cover letter（checkpatch 对无 diff 的邮件必报『not a unified-diff patch』）
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/m8-mdss-v6-20261202/0000-cover-letter.patch
+== patches/upstream/m8-mdss-v6-20261202/0000-cover-letter.patch
+   subject: drm/msm/mdss: reset all block resets described in DT
+   长度: 正文 23 行(不含 2 行 trailer) / 最长行 74 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0001-dt-bindings-display-msm-mdss-common-describe-additio.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/m8-mdss-v6-20261202/0001-dt-bindings-display-msm-mdss-common-describe-additio.patch   # 累积（已应用 0 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 1 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/m8-mdss-v6-20261202/0001-dt-bindings-display-msm-mdss-common-describe-additio.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: 0001-dt-bindings-display-msm-mdss-common-describe-additio.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/m8-mdss-v6-20261202/0001-dt-bindings-display-msm-mdss-common-describe-additio.patch
+total: 0 errors, 0 warnings, 0 checks, 20 lines checked
+
+"[PATCH v6 1/3] dt-bindings: display: msm: mdss-common: describe" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/m8-mdss-v6-20261202/0001-dt-bindings-display-msm-mdss-common-describe-additio.patch
+== patches/upstream/m8-mdss-v6-20261202/0001-dt-bindings-display-msm-mdss-common-describe-additio.patch
+   subject: dt-bindings: display: msm: mdss-common: describe
+   长度: 正文 9 行(不含 2 行 trailer) / 最长行 72 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/m8-mdss-v6-20261202/0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch   # 累积（已应用 1 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 2 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/m8-mdss-v6-20261202/0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: 0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/m8-mdss-v6-20261202/0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch
+total: 0 errors, 0 warnings, 0 checks, 17 lines checked
+
+"[PATCH v6 2/3] drm/msm/mdss: reset all block resets described in DT" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/m8-mdss-v6-20261202/0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch
+== patches/upstream/m8-mdss-v6-20261202/0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch
+   subject: drm/msm/mdss: reset all block resets described in DT
+   长度: 正文 11 行(不含 2 行 trailer) / 最长行 72 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-block-reset.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/m8-mdss-v6-20261202/0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-block-reset.patch   # 累积（已应用 2 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 3 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/m8-mdss-v6-20261202/0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-block-reset.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: 0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-block-reset.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/m8-mdss-v6-20261202/0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-block-reset.patch
+total: 0 errors, 0 warnings, 0 checks, 9 lines checked
+
+"[PATCH v6 3/3] arm64: dts: qcom: sm8750: describe the second MDSS block" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/m8-mdss-v6-20261202/0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-block-reset.patch
+== patches/upstream/m8-mdss-v6-20261202/0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-block-reset.patch
+   subject: arm64: dts: qcom: sm8750: describe the second MDSS block
+   长度: 正文 19 行(不含 5 行 trailer) / 最长行 72 列 / 4 段
+   RED: 段落 4 > 3
+VERDICT: RED
+[warn] G5 msg-style 判红已人工豁免（--allow-verbose），理由: 3/3 的 diff 与 commit message 都与 v5 逐字节相同，三个 Reviewed-by 是针对它给的；v6 只改 1/3、2/3 的 message，不动 3/3 ⇒ 不为风格重写已被评审过的 message
+       RED: 段落 4 > 3
+
+[ok]   G1 累积回退完成（/tmp/send-preflight-apply-v7.3.6 已恢复 pristine）
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/m8-mdss-v6-20261202
+== 系列 m8-mdss-v6-20261202：SEND.sh = patches/upstream/m8-mdss-v6-20261202/SEND.sh
+== 列表收件人 4 个：linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+[ok]   linux-arm-msm@vger.kernel.org              lore        confirmed  since 2026-11-27
+[ok]   dri-devel@lists.freedesktop.org            hyperkitty  confirmed  since 2026-11-26
+[ok]   devicetree@vger.kernel.org                 lore        confirmed  since 2026-11-17
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：4/4 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: b698df52751517223bbf0a0b14ff6b34fb9a26c5946339f575899329c6ac2915
+PREFLIGHT_OK m8-mdss-v6-20261202 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/m8-mdss-v6-20261202-20261202T090521Z.txt 20261202T090521Z b698df52751517223bbf0a0b14ff6b34fb9a26c5946339f575899329c6ac2915

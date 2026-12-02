@@ -1,0 +1,213 @@
+# send-preflight receipt
+series: novatek-nt36536-panel-v3-20261202
+date_utc: 20261202T085501Z
+baseline_tag: v7.3.6
+tree: /tmp/send-preflight-apply-v7.3.6
+patches: 5
+  v3-0000-cover-letter.patch
+  v3-0001-drm-panel-novatek-nt36536-add-40Hz-and-24Hz-modes.patch
+  v3-0002-drm-panel-novatek-nt36536-finish-setup-before-att.patch
+  v3-0003-drm-panel-novatek-nt36536-power-off-on-any-prepar.patch
+  v3-0004-drm-panel-novatek-nt36536-reject-enable-when-prep.patch
+
+--G1 mode: cumulative
+===== v3-0000-cover-letter.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0000-cover-letter.patch   # 累积（已应用 0 枚）
+[FAIL] G1 git apply --check（累积）
+error: 输入中没有合法补丁（可用 "--allow-empty" 允许）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0000-cover-letter.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v3-0000-cover-letter.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0000-cover-letter.patch
+ERROR: Does not appear to be a unified-diff format patch
+
+total: 1 errors, 0 warnings, 0 checks, 0 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v3 0/4] drm/panel: novatek-nt36536: mode additions and lifecycle fixes for CSOT PP8807HB1-1" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[FAIL] G3 checkpatch ERROR（WARNING 不判红）；ERROR 原文：
+ERROR: Does not appear to be a unified-diff format patch
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0000-cover-letter.patch
+== patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0000-cover-letter.patch
+   subject: drm/panel: novatek-nt36536: mode additions and lifecycle fixes for CSOT PP8807HB1-1
+   长度: 正文 41 行(不含 1 行 trailer) / 最长行 72 列 / 9 段
+   RED: subject 83 > 75 字符
+   RED: 正文非空行 41 > 30
+   RED: 段落 9 > 3
+VERDICT: RED
+[FAIL] G5 msg-style 判红（判据 = .pi/skills/upstream-kernel-style/SKILL.md）；判红项：
+       RED: subject 83 > 75 字符
+       RED: 正文非空行 41 > 30
+       RED: 段落 9 > 3
+
+===== v3-0001-drm-panel-novatek-nt36536-add-40Hz-and-24Hz-modes.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0001-drm-panel-novatek-nt36536-add-40Hz-and-24Hz-modes.patch   # 累积（已应用 0 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 1 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0001-drm-panel-novatek-nt36536-add-40Hz-and-24Hz-modes.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v3-0001-drm-panel-novatek-nt36536-add-40Hz-and-24Hz-modes.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0001-drm-panel-novatek-nt36536-add-40Hz-and-24Hz-modes.patch
+total: 0 errors, 0 warnings, 0 checks, 34 lines checked
+
+"[PATCH v3 1/4] drm/panel: novatek-nt36536: add 40Hz and 24Hz modes" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0001-drm-panel-novatek-nt36536-add-40Hz-and-24Hz-modes.patch
+== patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0001-drm-panel-novatek-nt36536-add-40Hz-and-24Hz-modes.patch
+   subject: drm/panel: novatek-nt36536: add 40Hz and 24Hz modes
+   长度: 正文 4 行(不含 1 行 trailer) / 最长行 71 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v3-0002-drm-panel-novatek-nt36536-finish-setup-before-att.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0002-drm-panel-novatek-nt36536-finish-setup-before-att.patch   # 累积（已应用 1 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 2 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0002-drm-panel-novatek-nt36536-finish-setup-before-att.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v3-0002-drm-panel-novatek-nt36536-finish-setup-before-att.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0002-drm-panel-novatek-nt36536-finish-setup-before-att.patch
+WARNING: Unknown commit id '75a5dbd1f4f7', maybe rebased or not pulled?
+#14: 
+Fixes: 75a5dbd1f4f7 ("drm/panel: Add Novatek NT36536 panel driver")
+
+total: 0 errors, 1 warnings, 0 checks, 44 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v3 2/4] drm/panel: novatek-nt36536: finish setup before" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0002-drm-panel-novatek-nt36536-finish-setup-before-att.patch
+== patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0002-drm-panel-novatek-nt36536-finish-setup-before-att.patch
+   subject: drm/panel: novatek-nt36536: finish setup before
+   长度: 正文 7 行(不含 4 行 trailer) / 最长行 72 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v3-0003-drm-panel-novatek-nt36536-power-off-on-any-prepar.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0003-drm-panel-novatek-nt36536-power-off-on-any-prepar.patch   # 累积（已应用 2 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 3 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0003-drm-panel-novatek-nt36536-power-off-on-any-prepar.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v3-0003-drm-panel-novatek-nt36536-power-off-on-any-prepar.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0003-drm-panel-novatek-nt36536-power-off-on-any-prepar.patch
+WARNING: Unknown commit id '75a5dbd1f4f7', maybe rebased or not pulled?
+#15: 
+Fixes: 75a5dbd1f4f7 ("drm/panel: Add Novatek NT36536 panel driver")
+
+total: 0 errors, 1 warnings, 0 checks, 32 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v3 3/4] drm/panel: novatek-nt36536: power off on any prepare" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0003-drm-panel-novatek-nt36536-power-off-on-any-prepar.patch
+== patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0003-drm-panel-novatek-nt36536-power-off-on-any-prepar.patch
+   subject: drm/panel: novatek-nt36536: power off on any prepare
+   长度: 正文 8 行(不含 4 行 trailer) / 最长行 72 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v3-0004-drm-panel-novatek-nt36536-reject-enable-when-prep.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0004-drm-panel-novatek-nt36536-reject-enable-when-prep.patch   # 累积（已应用 3 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 4 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0004-drm-panel-novatek-nt36536-reject-enable-when-prep.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v3-0004-drm-panel-novatek-nt36536-reject-enable-when-prep.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0004-drm-panel-novatek-nt36536-reject-enable-when-prep.patch
+WARNING: Unknown commit id '75a5dbd1f4f7', maybe rebased or not pulled?
+#19: 
+Fixes: 75a5dbd1f4f7 ("drm/panel: Add Novatek NT36536 panel driver")
+
+total: 0 errors, 1 warnings, 0 checks, 19 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v3 4/4] drm/panel: novatek-nt36536: reject enable when prepare" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0004-drm-panel-novatek-nt36536-reject-enable-when-prep.patch
+== patches/upstream/novatek-nt36536-panel-v3-20261202/v3-0004-drm-panel-novatek-nt36536-reject-enable-when-prep.patch
+   subject: drm/panel: novatek-nt36536: reject enable when prepare
+   长度: 正文 11 行(不含 4 行 trailer) / 最长行 72 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+[ok]   G1 累积回退完成（/tmp/send-preflight-apply-v7.3.6 已恢复 pristine）
+===== G4 mail-rcpt-check =====
+$ python3 scripts/mail-rcpt-check.py --from-send-sh /home/xuqianhui/y700-elden/patches/upstream/novatek-nt36536-panel-v3-20261202/SEND.sh
+OK        neil.armstrong@linaro.org                     250  aspmx.l.google.com | 2.1.5 OK d2e1a72fcca58-8c873f1699fsi89517360b3a.166 - gsmtp
+OK        jesszhan0024@gmail.com                        250  gmail-smtp-in.l.google.com | 2.1.5 OK d2e1a72fcca58-8c87420c2casi80593230b3a.180 - gsmtp
+UNKNOWN   dri-devel@lists.freedesktop.org               554  gabe.freedesktop.org | 5.7.1 Service unavailable; Client host [223.246.248.112] blocked using zen.spamhaus.org; L
+OK        maarten.lankhorst@linux.intel.com             250  mtab.intel.com | recipient <maarten.lankhorst@linux.intel.com> ok
+UNKNOWN   mripard@kernel.org                            -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+OK        tzimmermann@suse.de                           250  smtp-in2.suse.de | 2.1.5 Ok
+OK        airlied@gmail.com                             250  gmail-smtp-in.l.google.com | 2.1.5 OK d9443c01a7336-2f03f1ba9bbsi802225045ad.176 - gsmtp
+OK        simona@ffwll.ch                               250  ASPMX.L.GOOGLE.COM | 2.1.5 OK d2e1a72fcca58-8c874cc3129si90207317b3a.238 - gsmtp
+UNKNOWN   linux-kernel@vger.kernel.org                  554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [223.246.248.112] blocked using zen.spamhaus.org; L
+UNKNOWN   xiaqinghuan@mail.ustc.edu.cn                  503  smtp.ustc.edu.cn | bad sequence of commands
+== 10 个收件人：OK=6 REJECTED=0 UNKNOWN=4（黑名单 1 条，其中命中 0）==
+   注意：UNKNOWN 不是判据（可能 greylist/网络/代理），别据此改名单。
+[ok]   G4 rcpt check 无 REJECTED
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/novatek-nt36536-panel-v3-20261202
+== 系列 novatek-nt36536-panel-v3-20261202：SEND.sh = patches/upstream/novatek-nt36536-panel-v3-20261202/SEND.sh
+== 列表收件人 2 个：dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+[ok]   dri-devel@lists.freedesktop.org            hyperkitty  confirmed  since 2026-11-26
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：2/2 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== verdict =====
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+script_sha256: 0c31844bb45dccc5a04c30c838258751bfdfe4fece0d4eb31c1d200ea487e06d
+PREFLIGHT_FAIL novatek-nt36536-panel-v3-20261202 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/novatek-nt36536-panel-v3-20261202-20261202T085501Z.txt 20261202T085501Z 0c31844bb45dccc5a04c30c838258751bfdfe4fece0d4eb31c1d200ea487e06d

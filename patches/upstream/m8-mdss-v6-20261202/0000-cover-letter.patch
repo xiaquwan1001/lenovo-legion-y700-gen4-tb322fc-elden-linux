@@ -1,0 +1,43 @@
+From 5449e4c885c8afcfece6eb35f4697073a83ffc57 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Wed, 2 Dec 2026 17:05:00 +0800
+Subject: [PATCH v6 0/3] drm/msm/mdss: reset all block resets described in DT
+On SM8750 the display clock controller provides two block resets for the
+MDSS core area, 0x8000 and 0xa000, and describes the second one
+separately: it has its own GDSC (mdss_int2_gdsc) and its own clock family
+(disp_cc_mdss_mdp1_clk, disp_cc_mdss_ahb1_clk, ...). The MDSS driver
+acquires and asserts only the first reset, so 2/3 resets every block reset
+the DT lists and 3/3 describes both in the SoC DTSI. On this board,
+resetting only DISP_CC_MDSS_CORE_BCR leaves the display intermittently
+broken at cold boot: command DMA timeouts followed by a panel init failure
+in 5 of 9 cold PORs, while asserting the group gave 15 clean boots out of
+15. Those 15/15 came from a three-reset shape that still included RSCC and
+have not been repeated for this two-reset shape.
+
+Changes in v6:
+ - 1/3 and 2/3: the second reset is not a reset for the MDSS core INT2
+   interrupt controller; it belongs to the dispcc domain described above,
+   and the commit messages said otherwise. Only the messages changed.
+Changes in v5:
+ - 3/3: the same correction in its commit message, with the diff unchanged
+   since v4 and all three Reviewed-by tags kept
+
+3/3 is unchanged since v5.
+*** AI-assistance disclosure ***
+Prepared with the help of an LLM coding assistant. The author reviewed
+every line, checked each claim against the tree and his own logs, and
+takes full responsibility for the content.
+
+
+Qianhui Xu (3):
+  dt-bindings: display: msm: mdss-common: describe additional block resets
+  drm/msm/mdss: reset all block resets described in DT
+  arm64: dts: qcom: sm8750: describe the second MDSS block reset
+
+ .../bindings/display/msm/mdss-common.yaml          | 15 +++++--
+ drivers/gpu/drm/msm/msm_mdss.c                     | 10 +++--
+ arch/arm64/boot/dts/qcom/sm8750.dtsi               | 12 ++++++-
+ 3 files changed, 31 insertions(+), 6 deletions(-)
+
+-- 
+2.53.0

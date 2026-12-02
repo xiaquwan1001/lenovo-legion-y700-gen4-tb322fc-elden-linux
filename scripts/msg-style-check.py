@@ -65,6 +65,11 @@ def split_message(text):
     for ln in lines[start:]:
         if ln == "---":  # git format-patch 分隔行（单独成行）；diff 里的 '--- a/..' 不匹配
             break
+        # cover letter 没有 `---` 分隔行（git format-patch 就是这么生成的），短log 与 diffstat
+        # 直接跟在正文后面 —— 那是 git 自动生成的内容，不是作者写的散文，不能拿去判「冗长」
+        # （2026-12-02 实测：cover 因此把 8 行 shortlog + diffstat 当成正文 ⇒ 假 RED）。
+        if re.match(r"^[^ \t].*\(\d+\):$", ln) or ln == "-- ":
+            break
         body.append(ln)
     return subject, body
 
@@ -276,6 +281,20 @@ def selftest():
         "Two connectors share one HS bus; the mux direction is described by a\n"
         "graph endpoint.  Measured on hardware: switching takes 3 us and the\n"
         "enumeration succeeds on both ports.\n")))
+    # cover letter 的 shortlog/diffstat 是 git 自动生成的，不算作者散文（2026-12-02 实测假 RED）
+    cover = _mk(
+        "drm/panel: foo: add a mode",
+        "The driver exposes only one mode; this adds a second one that was\n"
+        "measured on the panel.",
+        "drivers/gpu/drm/panel/panel-foo.c")
+    cover = cover.replace("Subject: [PATCH]", "Subject: [PATCH 0/1]")
+    cover = cover.replace("\n---\n", "\n")           # cover 没有 tear line
+    cover = cover.replace(
+        "\n--- a/drivers/gpu/drm/panel/panel-foo.c\n+++ b/drivers/gpu/drm/panel/panel-foo.c\n",
+        "\nQianhui Xu (1):\n  drm/panel: comprehensive refactor of foo\n\n"
+        " drivers/gpu/drm/panel/panel-foo.c | 12 ++++++--\n"
+        " 1 file changed, 10 insertions(+), 2 deletions(-)\n\n-- \n2.53.0\n")
+    cases.append(("cover 的 shortlog 不计入正文（shortlog 里有判红词）", 0, cover))
     cases.append(("无数字的形容词段判 warn", 2, _mk(
         "clock: rework the rate rounding helper",
         "This significantly improves the code and greatly makes it better.\n"

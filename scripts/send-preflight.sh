@@ -204,10 +204,22 @@ APPLIED=()
 for p in "${PATCHES[@]}"; do
   bn=$(basename "$p")
   say "===== $bn ====="
+  # cover letter 没有 diff 体：G1（apply）与 G3（checkpatch）对它均无意义，且上游也从不 checkpatch
+  # 一个 cover（2026-12-02 实测：panel v3 因这一条被 G1「输入中没有合法补丁」+ G3「Does not appear
+  # to be a unified-diff format patch」判红 ⇒ 整系列 PREFLIGHT_FAIL，而 4 枚真补丁全绿）。
+  # G5（msg-style）**仍要查 cover** —— cover 的标题长度/段落数正是该门要抓的东西。
+  case "$bn" in
+    *cover*|0000*)
+      is_cover=1 ;;
+    *)
+      is_cover=0 ;;
+  esac
 
   # G1 git apply --check（cumulative 模式下：先对「已应用前序」的树查，过了就真应用，末尾统一回退）
   say "--G1 git apply --check"
-  if [ "$G1_MODE" = cumulative ]; then
+  if [ "$is_cover" = 1 ]; then
+    say "[ok]   G1 跳过 cover letter（无 diff 体，不可 apply；不是缺陷）"
+  elif [ "$G1_MODE" = cumulative ]; then
     say "\$ git -C $TREE apply --check $p   # 累积（已应用 ${#APPLIED[@]} 枚）"
     if out=$(git -C "$TREE" apply --check "$REPO/$p" 2>&1); then
       say "[ok]   G1 applies clean on $BASE_TAG（累积第 $(( ${#APPLIED[@]} + 1 )) 枚）"
@@ -243,6 +255,9 @@ for p in "${PATCHES[@]}"; do
 
   # G3 checkpatch（stdin 喂，PITFALLS #725；只 ERROR 判红）
   say "--G3 checkpatch.pl --no-tree --strict"
+  if [ "$is_cover" = 1 ]; then
+    say "[ok]   G3 跳过 cover letter（checkpatch 对无 diff 的邮件必报『not a unified-diff patch』）"
+  else
   say "\$ $CHECKPATCH --no-tree --strict - < $p"
   out=$("$CHECKPATCH" --no-tree --strict - < "$p" 2>&1); rc=$?
   printf '%s\n' "$out" | tail -20 >> "$RECEIPT"
@@ -253,6 +268,7 @@ for p in "${PATCHES[@]}"; do
     FAIL=1
   else
     say "[ok]   G3 checkpatch 无 ERROR"
+  fi
   fi
 
   # G5 msg-style（commit message 风格门，判据 = Konrad 原话 / SKILL 规则书；按它的 VERDICT 行判）

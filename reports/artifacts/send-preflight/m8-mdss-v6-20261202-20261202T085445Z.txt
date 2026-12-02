@@ -1,0 +1,91 @@
+# send-preflight receipt
+series: m8-mdss-v6-20261202
+date_utc: 20261202T085445Z
+baseline_tag: v7.3.6
+tree: /tmp/send-preflight-apply-v7.3.6
+patches: 2
+  0001-dt-bindings-display-msm-mdss-common-describe-additio.patch
+  0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch
+
+--G1 mode: cumulative
+===== 0001-dt-bindings-display-msm-mdss-common-describe-additio.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/m8-mdss-v6-20261202/0001-dt-bindings-display-msm-mdss-common-describe-additio.patch   # 累积（已应用 0 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 1 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/m8-mdss-v6-20261202/0001-dt-bindings-display-msm-mdss-common-describe-additio.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: 0001-dt-bindings-display-msm-mdss-common-describe-additio.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/m8-mdss-v6-20261202/0001-dt-bindings-display-msm-mdss-common-describe-additio.patch
+total: 0 errors, 0 warnings, 0 checks, 20 lines checked
+
+"[PATCH 1/3] dt-bindings: display: msm: mdss-common: describe" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/m8-mdss-v6-20261202/0001-dt-bindings-display-msm-mdss-common-describe-additio.patch
+== patches/upstream/m8-mdss-v6-20261202/0001-dt-bindings-display-msm-mdss-common-describe-additio.patch
+   subject: dt-bindings: display: msm: mdss-common: describe
+   长度: 正文 9 行(不含 2 行 trailer) / 最长行 72 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/m8-mdss-v6-20261202/0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch   # 累积（已应用 1 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 2 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/m8-mdss-v6-20261202/0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: 0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/m8-mdss-v6-20261202/0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch
+total: 0 errors, 0 warnings, 0 checks, 17 lines checked
+
+"[PATCH 2/3] drm/msm/mdss: reset all block resets described in DT" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/m8-mdss-v6-20261202/0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch
+== patches/upstream/m8-mdss-v6-20261202/0002-drm-msm-mdss-reset-all-block-resets-described-in-DT.patch
+   subject: drm/msm/mdss: reset all block resets described in DT
+   长度: 正文 11 行(不含 2 行 trailer) / 最长行 72 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+[ok]   G1 累积回退完成（/tmp/send-preflight-apply-v7.3.6 已恢复 pristine）
+===== G4 mail-rcpt-check =====
+$ python3 scripts/mail-rcpt-check.py --from-send-sh /home/xuqianhui/y700-elden/patches/upstream/m8-mdss-v6-20261202/SEND.sh
+UNKNOWN   linux-arm-msm@vger.kernel.org                 554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [223.246.248.112] blocked using zen.spamhaus.org; L
+UNKNOWN   dri-devel@lists.freedesktop.org               554  gabe.freedesktop.org | 5.7.1 Service unavailable; Client host [223.246.248.112] blocked using zen.spamhaus.org; L
+UNKNOWN   devicetree@vger.kernel.org                    554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [223.246.248.112] blocked using zen.spamhaus.org; L
+UNKNOWN   linux-kernel@vger.kernel.org                  554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [223.246.248.112] blocked using zen.spamhaus.org; L
+OK        konrad.dybcio@oss.qualcomm.com                250  mxa-0031df01.gslb.pphosted.com | 2.1.5 Recipient ok
+OK        dmitry.baryshkov@oss.qualcomm.com             250  mxa-0031df01.gslb.pphosted.com | 2.1.5 Recipient ok
+OK        abel.vesa@oss.qualcomm.com                    250  mxa-0031df01.gslb.pphosted.com | 2.1.5 Recipient ok
+UNKNOWN   andersson@kernel.org                          -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+UNKNOWN   xiaqinghuan@mail.ustc.edu.cn                  503  smtp.ustc.edu.cn | bad sequence of commands
+== 9 个收件人：OK=3 REJECTED=0 UNKNOWN=6（黑名单 1 条，其中命中 0）==
+   注意：UNKNOWN 不是判据（可能 greylist/网络/代理），别据此改名单。
+[ok]   G4 rcpt check 无 REJECTED
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/m8-mdss-v6-20261202
+== 系列 m8-mdss-v6-20261202：SEND.sh = patches/upstream/m8-mdss-v6-20261202/SEND.sh
+== 列表收件人 4 个：linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+[ok]   linux-arm-msm@vger.kernel.org              lore        confirmed  since 2026-11-27
+[ok]   dri-devel@lists.freedesktop.org            hyperkitty  confirmed  since 2026-11-26
+[ok]   devicetree@vger.kernel.org                 lore        confirmed  since 2026-11-17
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：4/4 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 0c31844bb45dccc5a04c30c838258751bfdfe4fece0d4eb31c1d200ea487e06d
+PREFLIGHT_OK m8-mdss-v6-20261202 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/m8-mdss-v6-20261202-20261202T085445Z.txt 20261202T085445Z 0c31844bb45dccc5a04c30c838258751bfdfe4fece0d4eb31c1d200ea487e06d
