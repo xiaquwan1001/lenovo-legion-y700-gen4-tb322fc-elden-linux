@@ -1,0 +1,26 @@
+# TO: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>
+# CC: abelvesa@kernel.org, mitltlatltl@gmail.com, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+# IN-REPLY-TO: <20261126052057.1544590-1-xiaqinghuan@mail.ustc.edu.cn>
+# TRIGGER: only on/after 2026-12-10 and only if qcom.yaml still has zero "elden" hits and the v10 thread still has no human reply; ping only, never send v11; blocked by the mail-frequency policy + send-approval.sh
+# NEEDS-APPROVAL: yes
+To: Bjorn Andersson <andersson@kernel.org>,
+    Konrad Dybcio <konradybcio@kernel.org>
+Cc: abelvesa@kernel.org, mitltlatltl@gmail.com,
+    Rob Herring <robh@kernel.org>,
+    Krzysztof Kozlowski <krzk+dt@kernel.org>,
+    Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+    linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261126052057.1544590-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261126052057.1544590-1-xiaqinghuan@mail.ustc.edu.cn>
+Subject: Re: [PATCH v10 0/2] arm64: dts: qcom: sm8750-lenovo-elden: add the Lenovo Legion Y700 Gen4
+
+A gentle ping on this one - it went out on Nov 26.
+
+Neither patch has been picked up: qcom.yaml still has no entry for the
+board, and the board DTS is still 404 on master and linux-next. There is
+nothing to resend for 1/2; 2/2 waits on willsemi,wl2868c, which is now in
+linux-next (master 404, next 200), so the merge order in the cover letter
+still holds. Anything else you need from me?
+Thanks, Qianhui
+---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.

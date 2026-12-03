@@ -1,0 +1,34 @@
+# TO: Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, dri-devel@lists.freedesktop.org
+# CC: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+# IN-REPLY-TO: <9dd703d1-af65-444f-adc1-e07fc281a5d7@linaro.org>
+# TRIGGER: sendable now (variant B, withdraw); blocked by the mail-frequency policy in TASKS/UPSTREAM.md section 7 and by send-approval.sh --request/--approve
+# NEEDS-APPROVAL: yes
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+    Jessica Zhang <jesszhan0024@gmail.com>, dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+    Maxime Ripard <mripard@kernel.org>,
+    Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+    Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
+    stable@vger.kernel.org
+In-Reply-To: <9dd703d1-af65-444f-adc1-e07fc281a5d7@linaro.org>
+References: <20261202090911.3987891-1-xiaqinghuan@mail.ustc.edu.cn>
+    <20261202090911.3987891-5-xiaqinghuan@mail.ustc.edu.cn>
+    <9dd703d1-af65-444f-adc1-e07fc281a5d7@linaro.org>
+Subject: Re: [PATCH v3 4/4] drm/panel: novatek-nt36536: reject enable when prepare failed
+
+Hi Neil,
+You are right, and I am withdrawing 4/4. Patches 1/4 to 3/4 are unchanged
+and can be picked up as they are.
+
+For the core side: drm_panel_prepare() is void (drm_panel.c line 661) and
+jumps to exit when funcs->prepare() fails (line 679), so the failure is
+never seen again; drm_panel_enable() (line 763) then runs funcs->enable()
+at line 780 regardless, with panel->prepared still false. The fix is to
+keep the failed state in the core and not enable the panel afterwards.
+
+I will write that as a separate change against drm-misc-next, after going
+through the in-tree callers of drm_panel_enable(), and post it on its own
+so this series is not held up by it.
+Regards, Qianhui
+---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.

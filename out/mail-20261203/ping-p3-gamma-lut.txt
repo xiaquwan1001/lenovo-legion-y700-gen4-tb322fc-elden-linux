@@ -1,0 +1,27 @@
+# TO: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org
+# CC: Abhinav Kumar <abhinav.kumar@linux.dev>, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Jessica Zhang <jesszhan0024@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>, Marijn Suijten <marijn.suijten@somainline.org>, Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, linux-kernel@vger.kernel.org
+# IN-REPLY-TO: <20261117052046.32092-1-xiaqinghuan@mail.ustc.edu.cn>
+# TRIGGER: only on/after 2026-12-09 and only if the thread still holds v2 plus our Nov 29 ping and no human reply; blocked by the mail-frequency policy + send-approval.sh
+# NEEDS-APPROVAL: yes
+To: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+    freedreno@lists.freedesktop.org
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+    Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+    Jessica Zhang <jesszhan0024@gmail.com>,
+    Dmitry Baryshkov <lumag@kernel.org>,
+    Marijn Suijten <marijn.suijten@somainline.org>,
+    Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+    linux-kernel@vger.kernel.org
+In-Reply-To: <20261117052046.32092-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261117052046.32092-1-xiaqinghuan@mail.ustc.edu.cn>
+Subject: Re: [PATCH v2] drm/msm/dpu: reject undersized gamma LUT blobs
+
+A second gentle ping - still no reply since the Nov 29 reminder.
+
+_dpu_crtc_get_gc_lut() at dpu_crtc.c:825 still casts gamma_lut->data and
+reads it without a length check, so a short blob is read out of bounds.
+v2 still applies to d06ce6f1eb5e; say the word if you want a different
+error path and I will resend.
+Thanks, Qianhui
+---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.

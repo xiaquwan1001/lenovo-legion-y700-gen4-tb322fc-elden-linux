@@ -1,0 +1,13 @@
+# TO: Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, dri-devel@lists.freedesktop.org
+# CC: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+# IN-REPLY-TO: <9dd703d1-af65-444f-adc1-e07fc281a5d7@linaro.org>
+# TRIGGER: pick exactly one variant, then send-approval.sh --request/--approve; mail-frequency policy in TASKS/UPSTREAM.md
+# NEEDS-APPROVAL: yes
+Subject: selector note (not a sendable body)
+
+Sendable bodies: panel-v3-4of4-reply-A.txt (keep the driver guard, offer
+the core patch) or panel-v3-4of4-reply-B.txt (withdraw 4/4, core fix posted
+as a separate later change). Send one of them, not both. Both carry the To
+/ Cc / In-Reply-To shown above and the mandatory AI-assistance line.
+---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.

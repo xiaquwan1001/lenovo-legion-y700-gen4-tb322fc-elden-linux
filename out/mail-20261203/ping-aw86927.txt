@@ -1,0 +1,23 @@
+# TO: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+# CC: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+# IN-REPLY-TO: <20261124045040.559317-1-xiaqinghuan@mail.ustc.edu.cn>
+# TRIGGER: only on/after 2026-12-10 and only if the v4 thread still has no human reply; blocked by the mail-frequency policy + send-approval.sh
+# NEEDS-APPROVAL: yes
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Rob Herring <robh@kernel.org>,
+    Krzysztof Kozlowski <krzk+dt@kernel.org>,
+    Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+    linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261124045040.559317-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261124045040.559317-1-xiaqinghuan@mail.ustc.edu.cn>
+Subject: Re: [PATCH v4 0/6] Input: aw86927 - add AW86937 support and fix the AW8693X layout
+
+A gentle ping on the series - it has been quiet since Nov 24.
+
+The variant is still not in the tree: AW86937 appears zero times in
+drivers/input/misc/aw86927.c and in its binding, and the six patches still
+apply cleanly on current master. Anything you want changed before it goes
+in?
+Thanks, Qianhui
+---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.

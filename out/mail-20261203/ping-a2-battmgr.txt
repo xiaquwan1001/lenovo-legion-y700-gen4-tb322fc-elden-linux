@@ -1,0 +1,22 @@
+# TO: linux-pm@vger.kernel.org
+# CC: Sebastian Reichel <sre@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+# IN-REPLY-TO: <20261129091917.1324744-1-xiaqinghuan@mail.ustc.edu.cn>
+# TRIGGER: only on/after 2026-12-09 and only if the thread still has no reply after v3 (recount authors, not patchwork state); blocked by the mail-frequency policy + send-approval.sh
+# NEEDS-APPROVAL: yes
+To: linux-pm@vger.kernel.org
+Cc: Sebastian Reichel <sre@kernel.org>,
+    Konrad Dybcio <konradybcio@kernel.org>,
+    linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261129091917.1324744-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261027132949.242685-1-xiaqinghuan@mail.ustc.edu.cn>
+    <20261129091917.1324744-1-xiaqinghuan@mail.ustc.edu.cn>
+Subject: Re: [PATCH v3] power: supply: qcom_battmgr: do not report power_now on SM8750
+
+A second gentle ping - this has been quiet since v3 went out on Nov 29.
+
+Nothing changed on master: qcom_battmgr.c still has no SM8750 entry and
+publishes POWER_NOW for every platform, and v3 still applies to
+d06ce6f1eb5e. Any objection to the shape, or is it just queued?
+Thanks, Qianhui
+---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.

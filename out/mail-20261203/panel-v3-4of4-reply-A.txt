@@ -1,0 +1,40 @@
+# TO: Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, dri-devel@lists.freedesktop.org
+# CC: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+# IN-REPLY-TO: <9dd703d1-af65-444f-adc1-e07fc281a5d7@linaro.org>
+# TRIGGER: sendable now (variant A); blocked by the mail-frequency policy in TASKS/UPSTREAM.md section 7 and by send-approval.sh --request/--approve
+# NEEDS-APPROVAL: yes
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+    Jessica Zhang <jesszhan0024@gmail.com>, dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+    Maxime Ripard <mripard@kernel.org>,
+    Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+    Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org,
+    stable@vger.kernel.org
+In-Reply-To: <9dd703d1-af65-444f-adc1-e07fc281a5d7@linaro.org>
+References: <20261202090911.3987891-1-xiaqinghuan@mail.ustc.edu.cn>
+    <20261202090911.3987891-5-xiaqinghuan@mail.ustc.edu.cn>
+    <9dd703d1-af65-444f-adc1-e07fc281a5d7@linaro.org>
+Subject: Re: [PATCH v3 4/4] drm/panel: novatek-nt36536: reject enable when prepare failed
+
+Hi Neil,
+Moving it into the core is doable. What the core gives a panel driver
+today (drivers/gpu/drm/drm_panel.c, current master):
+
+- drm_panel_prepare() is void (line 661), documented as "This function
+  cannot fail" (line 657). A negative return from funcs->prepare() jumps
+  to exit (line 679), so the error is dropped and panel->prepared stays
+  false (line 681).
+- drm_panel_enable() is void too (line 763) and calls funcs->enable() at
+  line 780; a negative return goes to exit, so panel->enabled stays false,
+  the backlight is not enabled and the followers are not notified.
+
+A check in drm_panel_enable() would work, and panels without a prepare
+callback would not be affected, as prepared is set for them too (line
+681). What kept it local is the documented contract "prepare cannot
+fail": acting on that failure in enable() changes the enable path for
+every panel, which is more than a panel driver series carries.
+If you want it there, I will send that as one patch on top of this
+series.
+Regards, Qianhui
+---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.
