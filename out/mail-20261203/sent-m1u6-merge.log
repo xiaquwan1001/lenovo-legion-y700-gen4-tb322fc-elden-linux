@@ -1,0 +1,12 @@
+From   : Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To     : Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Cc     : linux-remoteproc@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>, Mathieu Poirier <mathieu.poirier@linaro.org>, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] remoteproc: qcom_q6v5_pas: Release DTB firmware after loading it
+Message-ID: <179630942234.3310566.12465022023187939621@mail.ustc.edu.cn>
+In-Reply-To: <20261127064025.1948456-1-gopikrishna.garmidi@oss.qualcomm.com>
+References : <20261127064025.1948456-1-gopikrishna.garmidi@oss.qualcomm.com>
+正文行数: 15 | 字节: 681
+非 ASCII 字符: 无（纯 ASCII ✅）
+收件人合计: 6 个
+
+已发送 OK

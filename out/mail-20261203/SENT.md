@@ -37,3 +37,17 @@
   **回读口径**：USTC 的已发送箱名 = **`Sent Items`**（UTF-7 别名 `&XfJT0ZAB-`），`imaplib` 按 `SINCE 03-Dec-2026` 取 `HEADER.FIELDS (SUBJECT MESSAGE-ID DATE)` 即可补回 MID（本轮 panel UID 497、m4c UID 498 两封都在）。
 - 待复核：panel 的 lore 归档（几分钟后重查）；m4c 的 MID 用 Subject 检索 INBOX/归档补回。
 - 未发：5 封 ping（12-09/12-10 触发条件未到）、panel A 案（未选）、其余草稿。
+
+## 4. M1-U6 合流（回 Gopikrishna 线程，用户 2026-12-03 23:5xZ 指令「合流（回他线程）」）
+
+| 项 | 值 |
+|---|---|
+| 时间 | 2026-12-03T15:3xZ（`已发送 OK`；日志 `out/mail-20261203/sent-m1u6-merge.log`） |
+| **Message-ID** | `<179630942234.3310566.12465022023187939621@mail.ustc.edu.cn>` |
+| Subject | `Re: [PATCH] remoteproc: qcom_q6v5_pas: Release DTB firmware after loading it` |
+| To | Gopikrishna Garmidi `<gopikrishna.garmidi@oss.qualcomm.com>`（**他 11-27 的同形件线程**） |
+| Cc | linux-remoteproc、Bjorn Andersson、Mathieu Poirier、linux-arm-msm、linux-kernel |
+| In-Reply-To | `<20261127064025.1948456-1-gopikrishna.garmidi@oss.qualcomm.com>` |
+| 正文 | 681 B / 15 行 / 2 段 / 纯 ASCII / `msg-style-check` **GREEN** |
+| 内容 | 说明我方 v1（2026-10-27，`<20261027132944.242550-1-…>`）更早；形状差异 = 我方用局部变量并**删掉** `pas->dtb_firmware` 成员（指针此后不可用），他保留成员并置 NULL，路径行为相同；**提议保留早的那份**，若他坚持自己的形状则我方撤回 |
+| 撤回的原动作 | 12-09 首封 ping → 草稿改名 `ping-m1u6-pas.WITHHELD-20261203.txt`（不再发） |
