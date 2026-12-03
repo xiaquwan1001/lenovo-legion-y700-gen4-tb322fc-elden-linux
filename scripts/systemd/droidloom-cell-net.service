@@ -1,0 +1,51 @@
+# droidloom-cell-net.service — cell「出网」加固件跨重启落地（宿主侧 system unit，root）
+#
+# 干什么：开机时跑一次 `scripts/droidloom-cell-net.sh apply` ——
+#   ① 建**独立** nft 表 `ip dl_dns_redirect`（cell 的 udp/tcp 53 dnat 到宿主真实可达 resolver）；
+#   ② cell 内 `cmd wifi connect-network Droidloom open`（重新启用已存在网络，取得默认路由）。
+#   停用时 `ExecStop` 跑 `revert`（删 nft 表）。cell 侧不写 /data ⇒ 无第二处回退。
+#
+# 为什么独立表：`inet droidloom_u1001` / `ip droidloom_u1001_nat` 由 droidloom-supervisor 拥有，
+#   cell stop 时**整表删除**；规则写进去必然被清掉（2026-11-26 §8 已判）。
+#
+# 为什么用 iifname 而不是 iif：`iifname` 是字符串匹配，接口不存在也能加载（实测 `nft -c`：
+#   `iifname "nosuchif0"` rc=0，`iif "nosuchif0"` rc=1 "Interface does not exist"）⇒
+#   本 unit 可以在 `dlh1001` 还没被 supervisor 建出来时就先把表装好。
+#   真正的时序依赖在 cell 侧（adb 端点），由脚本 step0 有界轮询处理（DL_WAIT_ADB，默认 180s）。
+#
+# 取证：reports/droidloom-cell-net-persist-20261203.md
+#
+# 安装（父代理设备窗，root）：
+#   scripts/device-ctl put scripts/droidloom-cell-net.sh /usr/local/sbin/droidloom-cell-net.sh --mode 755
+#   scripts/device-ctl put scripts/systemd/droidloom-cell-net.service \
+#       /etc/systemd/system/droidloom-cell-net.service --mode 644 --owner root:root
+#   ssh root@192.168.7.1 'systemctl daemon-reload && systemctl enable --now droidloom-cell-net.service'
+#
+# 回退（一条命令 + 清理）：
+#   systemctl disable --now droidloom-cell-net.service   # ExecStop = revert，顺手删 nft 表
+#   rm -f /etc/systemd/system/droidloom-cell-net.service && systemctl daemon-reload
+#   （单独删残留表：nft delete table ip dl_dns_redirect）
+#
+# 已知前置（不在本 unit 范围）：重 boot 后 cell 自身不一定自启 —— cell 起停件在 user 1001 的
+#   user manager（`WantedBy=graphical-session.target`，本栈该 target inactive，2026-11-26 §9）。
+#   cell 没起时本 unit 会在 step0 超时并 `failed`，日志里会打印起 cell 的那条命令；
+#   起 cell 后 `systemctl restart droidloom-cell-net.service` 即可。
+
+[Unit]
+Description=droidloom cell outbound keep-alive (independent nft DNS redirect + cell wifi connect)
+After=droidloomd.service
+Wants=droidloomd.service
+ConditionPathExists=/usr/local/sbin/droidloom-cell-net.sh
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# 脚本自带幂等：已就位时 apply 只打印「幂等跳过」并 rc=0（重复 start/restart 安全）
+ExecStart=/bin/bash /usr/local/sbin/droidloom-cell-net.sh apply
+ExecStop=/bin/bash /usr/local/sbin/droidloom-cell-net.sh revert
+# 等待预算 = 脚本 step0 的 180s 等 cell + 各步探测，留足余量
+TimeoutStartSec=300
+TimeoutStopSec=90
+
+[Install]
+WantedBy=multi-user.target
