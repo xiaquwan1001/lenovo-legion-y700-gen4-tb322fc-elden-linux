@@ -28,8 +28,7 @@
 
 ---
 
-linux 树里构建脚本的 .config 守卫（grep CONFIG_ARCH_QCOM）在本树已过时——合法 config 里该符号不存在/被重命名，会误报「corrupted by olddefconfig」拦下构建。判据：`grep -n 'ARCH_QCOM' linux/arch/arm64/Kconfig*` 有两个定义；直接显式 `CONFIG_ARCH_QCOM=y` 后构建通过。另外本树 `.config` 会被意外写坏（曾出现 `CONFIG_ARCH_QCOM is not set` 覆盖全 config），恢复源用 `.config.old`（与最近一次成功镜像 manifest 的 config_sha256 比对一致的才是对的）。 — Failed: build 守卫 grep 过期，误判合法 config 为损坏
-
+→ 「CONFIG_ARCH_QCOM 守卫是否过时」两说已实测合一，正文在 `failures-kernel-misc.md` 同名条（2026-12-03）：实测否定「本树该符号不存在/已改名、守卫误报」——现役日常树 `build/replay-20261129/pristine-7.3.6` 里 `arch/arm64/Kconfig.platforms:326` 有唯一 1 处定义、`.config:380` = `CONFIG_ARCH_QCOM=y`，`scripts/build-kernel.sh:124` 守卫正常通过；「olddefconfig 会丢 QCOM 子树」是真的（2026-10-07 实测 + vk81/82/83 死内核 + `apply-kernel-fragment.sh` 的 repin/回滚守卫）。判据命令、恢复源（`config-before-fragment-*.bak` / 与 manifest `config_sha256` 对齐的 `.config.old` / 镜像 `extract-ikconfig`）与 `LOCALVERSION` 中缀细节见该条，本文件不重复正文。 — Failed: 原「守卫 grep 过期，误判合法 config 为损坏」的定性已被 2026-12-03 实测推翻（见 `failures-kernel-misc.md`）
 ---
 
 内核探针写 `pll->pll_base` 会编译失败：`struct dsi_pll_7nm` 没有 `pll_base` 成员（3.93s 即 `error: 'struct dsi_pll_7nm' has no member named 'pll_base'`，只影响 dsi_phy_7nm.o）。正确写法 `pll->phy->pll_base`（`dsi_7nm_phy_enable()` 里只有 `phy`/`base`）。改完需 `--amend` 重提交再增量构建，否则 UTS 带 -dirty。

@@ -122,6 +122,6 @@ Q28 与 Q24 在当前实验条件（vk127 / 7.3 线）互不构成混杂：GOOD 
 ---
 libcamera `cam --capture=N` 打印的前两帧 fps（如 29.99/30.4）不能当作持续帧率：它只是首帧建立后的瞬时值。长采真值远低（本机 vk127：原生 4096×3072 ≈1.1 fps、1280×720 ≈2.0 fps，log 里 0.29/0.75 fps 才是真值）。判帧率必须看长采末尾的 fps 行或计时统计。
 ---
-`/sys/class/drm/card0-DSI-1/dpms` 在设备上是 0644（-r--r--r-- root root）：非 root 写入 Permission denied；即使是 root 写入也要约 2.5s 才生效（t+0.5 仍 On、t+2.5 才 Off）。熄屏自动化脚本必须带生效延时 + 回读校验，否则会得到一排假 INVALID-NO-BLANK。另：Q28 坏发会话里 phoc/phosh 会崩、SBU 为空 ⇒ 走会话总线的 dpms（gdbus/loginctl）不可用，需备「不依赖会话总线」的内核 DPMS 路径。
+`/sys/class/drm/card0-DSI-1/dpms` 在设备上是 **0444**（`-r--r--r-- root root`；原文写的 0644 是笔误，括号里给出的 `-r--r--r--` 才是实测字面，2026-12-03 订正）：非 root 写入 Permission denied；即使是 root 写入也要约 2.5s 才生效（t+0.5 仍 On、t+2.5 才 Off）。熄屏自动化脚本必须带生效延时 + 回读校验，否则会得到一排假 INVALID-NO-BLANK。另：Q28 坏发会话里 phoc/phosh 会崩、SBU 为空 ⇒ 走会话总线的 dpms（gdbus/loginctl）不可用，需备「不依赖会话总线」的内核 DPMS 路径。
 ---
 用户 2026-10-18 当场纠正：「设备当前是 q28 坏态，屏幕无法确认是否拉起了容器。命令没有设置超时」——凡可能阻塞/交互的命令（`waydroid session start`、`lxc-start`、ssh 轮询、容器启动类）必须包 `timeout -k`；且设备处于 Q28 坏态（面板未点亮）时不要用「屏幕上看不到」当启动成功/失败的证据，改用设备侧客观读数（`waydroid status`、/dev/binder、ps、dmesg、card0）。 — Failed: 前台阻塞命令未设 timeout，导致工具调用被用户手动中止；且当时设备 Q28 坏态无显示，无法目视确认容器是否起来。

@@ -1,12 +1,12 @@
-# y700-elden — 设备/运行时/容器类失败与洞察（69 条，2026-12-03 重数）。2026-11-09 从全局 failures.md 下沉；2026-12-03 记忆清理批：合并同事实条、按当日实测改写过时口径（见各条日期口径）。与 failures-kernel.md 互补，检索用 `mem -t project <关键词>`。
+# y700-elden — 设备/运行时/容器类失败与洞察（58 条正文 + 11 行迁出指针 = 69 个 `---` 块，2026-12-03 重数；11 条 Alpine 期条目已迁 `archive/failures-device-alpine.md`）。2026-11-09 从全局 failures.md 下沉；2026-12-03 记忆清理批：合并同事实条、按当日实测改写过时口径（见各条日期口径）。与 failures-kernel.md 互补，检索用 `mem -t project <关键词>`。
 ---
-设备根现态（2026-12-03 实测）：`/etc/os-release` = Debian GNU/Linux forky/sid；PID1 = systemd（`ps -o comm= -p 1`）、`/usr/bin/systemctl` 存在；root shell = `/bin/bash`（`getent passwd root`）；`waydroid` 在 `/usr/bin/waydroid`（`waydroid status` 报 not initialized）；`pgrep --version` = procps-ng 4.0.7；`python3 -c 'import numpy'` 仍 ModuleNotFoundError。⇒ 本文件里带「Alpine / apk / openrc / rc-service / runlevel / busybox ash」口径的条目属 **Alpine 期**记录（换回 Alpine rootfs 才照做），在现 Debian+systemd 根上别照抄；「设备无 systemctl」「设备侧 shell = zsh」两条已按本条实测改写。「设备侧脚本只写 POSIX sh、整文件 scp 到 /tmp 再 sh」纪律按 AGENTS.md 继续执行。
+设备根现态（2026-12-03 实测）：`/etc/os-release` = Debian GNU/Linux forky/sid；PID1 = systemd（`ps -o comm= -p 1`）、`/usr/bin/systemctl` 存在；root shell = `/bin/bash`（`getent passwd root`）；`waydroid` 在 `/usr/bin/waydroid`（`waydroid status` 报 not initialized）；`pgrep --version` = procps-ng 4.0.7；`python3 -c 'import numpy'` 仍 ModuleNotFoundError。⇒ 本文件里带「Alpine / apk / openrc / rc-service / runlevel / busybox ash」口径的条目属 **Alpine 期**记录（换回 Alpine rootfs 才照做），在现 Debian+systemd 根上别照抄；「设备无 systemctl」「设备侧 shell = zsh」两条已按本条实测改写。「设备侧脚本只写 POSIX sh、整文件 scp 到 /tmp 再 sh」纪律按 AGENTS.md 继续执行。　（2026-12-03：其中 11 条「主线即 Alpine 期」的条目已整条迁 `archive/failures-device-alpine.md`，本文件只留指针；留存条目的判据部分与发行版无关。）
 ---
 用官方 OTA 灌 Waydroid 镜像的四个连环坑：① waydroid 自带下载器不支持断点续传，SourceForge 一停摆就把半截文件送校验（Downloaded system image hash doesn't match）；② SourceForge WAF 对 aria2 默认 UA 和浏览器 UA 都回 403，只有 --user-agent="Python-urllib/3.13" 放行；③ OTA JSON 的 id 是 zip 的 sha256，不是解包后 img 的，照 img 校验必然「损坏」；④ 正确离线灌法：img 放 /etc/waydroid-extra/images/ 再 `waydroid init -f`，会彻底跳过 OTA。解法=aria2c(-c -x16 + 外层重试 + 清代理变量 + Python UA) 自校 zip 后解包再离线灌。
 ---
-Alpine apk 坑：设备 /etc/apk/world 若残留「未安装」的包（如掉电中断的 epiphany），任何 apk add 都会去补它整条依赖树（实测 151 包）→ 先从 world 摘掉。设备侧 apk 走 USB+代理很慢（单次上百 MB 易超时）→ 大包一律走主机侧 qemu-aarch64 免 sudo 构建流程。
+→ archive/failures-device-alpine.md（apk world 残留依赖树；Alpine 期口径，2026-12-03 迁出，正文逐字保留在该文件）
 ---
-Alpine 的 PAM 配置在 /usr/lib/pam.d/（base-auth/base-account/base-password/base-session），/etc/pam.d/ 下只有少数条目；greetd 的 /etc/pam.d/greetd 用 include base-*，但这些 base-* 其实来自 linux-pam 包把文件装到 /usr/lib/pam.d/——设备上缺的是 /etc/pam.d 侧的条目，不是 pam_elogind.so（/lib/security/pam_elogind.so 不存在，elogind 提供的是 /usr/lib/security/pam_elogind.so）。
+→ archive/failures-device-alpine.md（Alpine PAM 布局 /usr/lib/pam.d；Alpine 期口径，2026-12-03 迁出，正文逐字保留在该文件）
 ---
 USB ACM 串口（ttyGS0，宿主 /dev/ttyACM0）抓不到进桌面之前的早期 userspace 输出——它到 ~8.8s（usb-gadget 起来）才注册，且非 tty0 console。正确取证姿势 = 读 VT 屏幕缓冲 `cat /dev/vcsN`（本轮 vcs1 保留了进桌面前最后 47 行），据此才定位到开机刷屏真因。
 ---
@@ -14,13 +14,13 @@ busybox applet 名单不能靠抄设备上的 /bin 符号链接生成——设�
 ---
 单变量试验纪律（用户反复重申）：多变量连续失败时不要继续盲试，应停手归档、把口径更正写进文档、列出「已排除的假设」与「已确证的事实」，再让用户决定下一步；旧记忆里被推翻的结论要标注 superseded 与日期，而不是在新文档里并列矛盾说法。用户会主动在设备侧纠正助手的错误归因，期望据此撤回旧结论。 — Failed: 多次多变量盲试踩坑
 ---
-Alpine 的 openrc 包**不含 `/sbin/openrc-shutdown`**（只带 openrc/openrc-run/rc-service/rc-update/rc-sstat/service/start-stop-daemon/supervise-daemon/rc-sstat）；Alpine 关机链靠 /etc/inittab + busybox init 收信号，所以 G1-25 假关机只有换 PID1 到 busybox init（→ OpenRC）才能根治。
+→ archive/failures-device-alpine.md（openrc 无 openrc-shutdown / G1-25 假关机；Alpine 期口径，2026-12-03 迁出，正文逐字保留在该文件）
 ---
-装 GNU 工具（coreutils/findutils/grep/sed/gawk）到 Alpine 设备会 **shadow busybox**（init 与 ssh 上下文同 PATH `/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`，`/usr/bin` 排在 `/bin` 前）⇒ 每次装完必须实测重启能否起来（本次 ×2 通过，SSH ~30s 恢复、桌面/会话/服务全绿），不能只验证命令跑通。（2026-12-03 合并同事实条目：「装 GNU coreutils/findutils/grep/sed 后会 shadow busybox」；本条为 Alpine 期口径。）
+→ archive/failures-device-alpine.md（装 GNU 工具 shadow busybox；Alpine 期口径，2026-12-03 迁出，正文逐字保留在该文件）
 ---
 设备侧（Alpine rootfs 期）部署/执行的脚本必须 POSIX sh 兼容：`[[ ]]`、`$'...'`、数组、`set -o pipefail`、`date -d`、`stat -c` 等 bashism 在 busybox ash 下会直接报 `syntax error: unexpected "("`。设备上 bash 已存在（rootfs world），修法 = 修脚本或补装包，而非换发行版。部署脚本前先 `sh -n`。（同族现场：q24-s123-run.sh 的 case 模式、zsh 下 == 报错、滚动执行器把 case/if 切进两个 shell —— 结论同一：设备侧只写 POSIX sh 且整文件 scp 后再 sh。）（2026-12-03 核：设备根现为 Debian forky/sid、root shell = `/bin/bash`（`getent passwd root` 实测），ash 语法报错不再必然出现；但「只写 POSIX sh、整文件 scp 后再 sh」仍是 AGENTS.md 现行纪律，继续执行。）
 ---
-Alpine 侧 openrc 0.63.2 + 82 个 /etc/init.d 服务 + 全部 *-openrc 包已装齐，但 /etc/runlevels/* 全空、rc-update show 无输出、PID1 = 自研 /bin/sh /init ⇒ 三套服务管理并存、一套在跑。启用 OpenRC 后可解 8 类用户态 bug，无需换发行版。唯一结构性收益：/sbin/openrc-shutdown 不在 alpine 的 openrc 包里（openrc 包只带 openrc/rc-service/rc-update/openrc-run/start-stop-daemon/supervise-daemon），关机链需换 PID1 才能根治。
+→ archive/failures-device-alpine.md（OpenRC 已装但 runlevels 全空；Alpine 期口径，2026-12-03 迁出，正文逐字保留在该文件）
 ---
 Alpine 设备上 busybox `pgrep -x NAME` / `pkill -x NAME` 恒假阴性（按 argv[0] 全串匹配，实际 argv[0] 是 `/sbin/udevd` 等带路径，GNU procps 语义相反）⇒ 设备脚本里出现 -x 一律当 bug；判据改 `ps -eo comm | grep -cx NAME`（装 procps-ng 后 -x 语义自愈）。权威 = PITFALLS #120。（2026-12-03 核：设备现 `pgrep --version` = procps-ng 4.0.7、`/usr/bin/pgrep`，假阴性场景已消失；统一写 `ps -eo comm | grep -cx` 免分发行版的纪律仍照旧。）
 ---
@@ -36,15 +36,15 @@ C0「真 Android 对照取证」= 在 a 槽仍为 stock+root 的单元（U1 HA2A
 ---
 SSH 远程后台启动 GUI 程序（如 `nohup ... snapshot &`）会挂住 SSH 通道，必须用 `setsid`/显式重定向 + disown，或干脆避免在 ssh 里拉 GUI——设备侧启动桌面 app 的正确姿势是走已有会话的 DBus/Wayland 环境变量并在一条独立命令里 `setsid nohup ... </dev/null >log 2>&1 &`。 — Failed: 会话中 ssh 后台启动 snapshot 卡住通道
 ---
-Alpine 相机前端 app 可从仓库装（community）：megapixels 2.1.0、snapshot 50.0（GNOME）、plasma-camera 2.1.1；`libcamera-gstreamer` 提供 libcamerasrc（需另装 gstreamer-tools 才有 gst-inspect-1.0）。`cam` 输出 ABGR8888 即软件 ISP 已完成去马赛克。
+→ archive/failures-device-alpine.md（Alpine community 相机前端包；Alpine 期口径，2026-12-03 迁出，正文逐字保留在该文件）
 ---
 本机（xuqianhui1001）设备侧 SSH 通路：**优先用有线 USB-NCM**（用户 2026-10-07 明确「ssh 用有线，无线每次 IP 会变动」）。但 USB-NCM 主机侧 IP 可能不是固定的 192.168.7.2——实测出现过 enx021e5eede102 = 192.168.7.9/24，此时 ssh root@192.168.7.1 会 No route to host，需先 `ip -br a` 确认当前 enx 名与主机地址。
 ---
-Alpine 3.24 无 /etc/bash.bashrc——bash 系统级启动文件只有 /etc/profile.d/*.sh（由 /etc/profile 的 for 循环 source）。关键行为差异：交互式 SSH（ssh user@host）触发 login shell → source /etc/profile → 执行 profile.d；非交互式命令执行（ssh user@host 'cmd' 或 ssh -T）不触发 login shell → profile.d 不执行。要让非 login SSH 也拿到环境，需写入 ~/.bashrc（交互式非 login）或 ~/.bash_profile（login），Alpine 默认两者都不存在需自建。
+→ archive/failures-device-alpine.md（Alpine 3.24 无 /etc/bash.bashrc；Alpine 期口径，2026-12-03 迁出，正文逐字保留在该文件）
 ---
-本 Alpine (v3.24) 的 OpenSSH sshd 不支持 sshd_config.d/*.conf 中的 `UsePAM` 选项（报 Unsupported option UsePAM），且 restart 会因「already running」失败——需 HUP 信号（`kill -HUP $(pgrep sshd)`）而非 OpenRC restart。PermitUserEnvironment 单独可用。
+→ archive/failures-device-alpine.md（Alpine sshd 的 sshd_config.d/UsePAM；Alpine 期口径，2026-12-03 迁出，正文逐字保留在该文件）
 ---
-Alpine aarch64 设备侧无 `glmark2` 包（apk 报 no such package）。GPU 快测可用 `mesa-demos`（已装，9.0.0-r6）里的 `kmscube`（DRM 直驱，无需 Wayland/X11，SSH 下可跑）和 `es2gears`。`es2_info` 需要 display 环境（WAYLAND_DISPLAY 或 X11 $DISPLAY），纯 SSH 下报 `couldn't open display`。
+→ archive/failures-device-alpine.md（Alpine 无 glmark2 包；Alpine 期口径，2026-12-03 迁出，正文逐字保留在该文件）
 ---
 设备侧 shell 口径（2026-12-03 核：`getent passwd root` 实测 = `/bin/bash`，原「设备侧 shell = zsh」已过时）。历史现场 = zsh 下脚本里 `[[ ]]`/`==`/`$'...'` 等会报 `zsh:2: == not found` 并 rc=1，agent 的 inline ssh 命令含 bashism 会在设备上静默失败（rc=1 但 stderr 被吞）；修法 = 部署脚本首行加 `#!/bin/bash`，或 inline 命令用 `sh -c '...'` 包裹；`echo === xxx ===` 也会触发 zsh 的 `== not found`（`===` 被当测试运算符）→ 用 `echo "--- xxx ---"`。（判据仍有效：inline ssh 报 rc=1 且无 stderr 时先怀疑 shell 语法，而非命令本身。）
 ---
@@ -82,7 +82,7 @@ pkill -f / pgrep -f 会匹配到自己这条 bash -c 命令行（命令里含 pa
 ---
 serial-logger.sh（bash while 循环 cat /dev/ttyACM0）被 kill 后会遗留孤儿 `cat` 进程占住 /dev/ttyACM0 ⇒ 后续多读者/停读读者、控制台背压、读数不完整（`Device or resource busy`）。修法 = 脚本内 trap EXIT/INT/TERM 回收子进程；排查命令 `lsof /dev/ttyACM0`。
 ---
-设备侧 apk 装包后报 `N errors; … in N packages` 但只列出已装条目、看不到具体失败——apk-tools 3.0.8 已无 `apk fix --dry-run`（报 unrecognized option 'dry-run'）；查错应看 /var/log/apk.log 尾部 + `apk audit`、`apk fix --simulate` 或逐包 reinstall（不带 dry-run 的 `apk fix`），并确认具体是哪两个包的 trigger 失败（Alpine 上常见是 busybox/desktop-file 类 trigger）。另：该「N errors」往往**不是本次操作造成**，而是累积自历史损坏包状态——本次 `apk add musl-locales musl-locales-lang` 报 '2 errors' 实为 10-11 就损坏的 fastfetch-bash-completion / fastfetch-zsh-completion，别被 surface 错误误导。（2026-12-03 合并同事实条目：「Alpine apk 的『N errors』输出不是本次操作造成的」。本条为 Alpine 期口径。）
+→ archive/failures-device-alpine.md（apk『N errors』与 apk fix 无 dry-run；Alpine 期口径，2026-12-03 迁出，正文逐字保留在该文件）
 ---
 Waydroid 构建树（/mnt/Samsung/waydroid-build）里执行 `mmm` / `lunch` 前必须先 `source build/envsetup.sh` + `source vendor/extra/vendorsetup.sh`（否则报 `lunch: 未找到命令`），且 shebang 里的 `python` 不存在（只有 python3）会报 `env: 'python': No such file or directory`。构建树目录属 root，普通用户往里 mkdir/cp 会 Permission denied，需借 sudo 或改由设备侧/root 操作用户执行。另 `rm` 跨设备重命名会报 EXDEV（树在 /mnt/Samsung 与家目录不同挂载）。 — Failed: 在 /mnt/Samsung/waydroid-build 里直接跑 mmm/lunch 与写文件反复失败：envsetup/vendorsetup 未 source、python 名不存在、目录属 root、跨挂载 EXDEV。
 ---
@@ -112,7 +112,7 @@ TASKS/README.md 与 INDEX.md 里引用的 q24/q28 脚本指针已失效（MIGRAT
 ---
 libcamera 主机侧叉编（aarch64/Ubuntu → 设备 Alpine musl）走通的最小集：① 交叉工具链 = aarch64-linux-musl-cross（108MB tgz，GCC 11.2.1）；② sysroot = Alpine rootfs 拷贝（`/usr/include` 94M + `/usr/lib` 1.8G），pkg-config 指向它；③ meson cross file 里 `wayland-scanner` / `glslangValidator` 必须用**宿主版**（`/usr/bin/...`）否则会拿 aarch64 二进制执行失败；④ 依赖 threads/dl/yaml-0.1 必须都在 sysroot；⑤ 编译只需 9.5s（14700KF 上 `real 0m9.458s`），比在平板上快一个数量级。产物 = `src/libcamera/libcamera.so.0.7.1` + `src/ipa/simple/ipa_soft_simple.so` + `.sign`。 — Failed: 平板上先试 meson 构建被用户指出应主机编译
 ---
-Alpine（musl）的包名与 glibc 发行版不同：`libyaml-dev` 不存在，要用 `yaml-dev`（提供 /usr/include/yaml.h 与 pkgconfig/yaml-0.1.pc），运行时是 `libyaml`/`py3-yaml`；`apk search -x libyaml` 才会列出 libfyaml 等相近名。libcamera/meson 的 `yaml-0.1` 依赖同理是 `yaml-dev`；Python 的 `py3-ply`/`py3-jinja2` 需单独装，否则 meson 配置阶段报 `ModuleNotFoundError: No module named 'ply'`。装包前先 `apk search`。交叉编 libcamera 只需从设备 sysroot 取 yaml-0.1。（2026-12-03 合并同事实条目：「Alpine 包名与 Debian 不同：libcamera/meson 的 yaml-0.1 依赖」。本条为 Alpine 期口径。） — Failed: 按 Debian/Ubuntu 名 apk add libyaml-dev 会 no such package
+→ archive/failures-device-alpine.md（musl 包名（yaml-dev vs libyaml-dev）；Alpine 期口径，2026-12-03 迁出，正文逐字保留在该文件）
 ---
 ssh -R 远程端口转发会失败（`remote port forwarding failed for listen port 7890`，设备侧已有监听/权限限制；上一轮断连后 ServerAlive 未超时、远端残留监听也会触发）。改在主机侧写一个本地 TCP 中继（python3 监听 0.0.0.0:17890 → 127.0.0.1:7890）让设备当 HTTP 代理用，比反复 -R 稳（实测 clash_http=200 / relay_local=200，但设备 curl 走它时若时钟/CA 不对仍会 000/60）；设备侧验证 = `curl -x 192.168.7.9:17890 -sI https://github.com` 应见 `HTTP/1.1 200 Connection established`。（2026-12-03 合并同事实条目：「ssh -R 7890:... 到设备会报 remote port forwarding failed」。）
 ---
