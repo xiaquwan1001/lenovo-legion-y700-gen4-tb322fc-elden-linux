@@ -12,7 +12,7 @@
 ---
 给用户执行 fastboot 命令时必须是「单条、可直接手敲」的形式，禁止用封装脚本（to-fastboot.sh / cycle.sh 等）跑 fastboot——命令有限、深层嵌套难预测、故障率高；脚本只用于主机侧构建/打包。每次进 fastboot 后、任何操作前先 `fastboot --set-active=a`。
 ---
-`kexec_file_load` 的 `--dtb` 是**空操作**：该 syscall 无 DTB 形参，新内核 FDT 由内核用 live DT 重建（drivers/of/kexec.c `of_kexec_alloc_and_setup_fdt`，只改 bootargs/kaslr-seed/linux,booted-from-kexec）。kexec-tools 自己就打印 `arch_process_options: dtb: (ignored)`。⇒ iterate.sh 的 DTB 环（依赖 kexec 传 DTB）从设计上不可能生效，DTB 变更只能走 `fastboot boot`/`--flash`。 — Failed: RUNBOOK §8 与 kexec-boot.sh 曾把 --dtb 当有效参数。（2026-12-04 合并：同源「kexec_file_load 无 DTB 参数：命令行 `--dtb` 被忽略」条已并入本条。）
+`kexec_file_load` 的 `--dtb` 是**空操作**：该 syscall 无 DTB 形参，新内核 FDT 由内核用 live DT 重建（drivers/of/kexec.c `of_kexec_alloc_and_setup_fdt`，只改 bootargs/kaslr-seed/linux,booted-from-kexec）。kexec-tools 自己就打印 `arch_process_options: dtb: (ignored)`。⇒ iterate.sh 的 DTB 环（依赖 kexec 传 DTB）从设计上不可能生效，DTB 变更只能走 `fastboot boot`/`--flash`。 — Failed: RUNBOOK §8 与 kexec-boot.sh 曾把 --dtb 当有效参数。（2026-12-03 合并：同源「kexec_file_load 无 DTB 参数：命令行 `--dtb` 被忽略」条已并入本条。）
 ---
 fastboot boot「报 OKAY 但 uname 仍是旧内核」时的单变量判定法：(1) 先用已知可启动镜像（如 vk58c-slim）确认 fastboot boot 机制本身正常；(2) 再交叉组合「新内核 + 旧 DTB」——vk59 内核 + vk47 DTB 能正常启动 ⇒ 挂启动的是 DTS 改动而不是内核 config。随后可用内核自带 dtc 反编译 DTB + fdtput 做逐项单变量（关 NFC / 关 CDSP / 回退 ramoops），免重编内核。 — Failed: 连续两次 fastboot boot 后 uname 仍是 vk47clean，易误判为 fastboot 失效
 ---
@@ -40,7 +40,7 @@ CDSP bring-up（G1-11）取证结论（2026-10-06，vkD2-cdsponly 实机）：re
 ---
 本用户在设备已进 fastboot 时会主动告知「设备已经进入fastboot，可以继续」/「就绪」——不要因为 SSH/`fastboot devices` 一度为空就断言设备死掉或反复重试；按 AGENT-OPS 停下报告现场、等用户物理恢复即可。另：用户明确「ssh 走有线（USB-NCM，主机 192.168.7.2 / 设备 192.168.7.1），无线每次 IP 会变动」，排查连通性优先走有线。
 ---
-（详见 failures-kernel-slot-avb.md「本机脚本调用 `scripts/to-fastboot.sh` / `cycle.sh` 走 `reboot bootloader` 时…」条：同一事实，2026-12-04 去重改指针。）
+（详见 failures-kernel-slot-avb.md「本机脚本调用 `scripts/to-fastboot.sh` / `cycle.sh` 走 `reboot bootloader` 时…」条：同一事实，2026-12-03 去重改指针。）
 ---
 从 boot.img 抽内核 UTS 的正确做法：找首个 b'\x1f\x8b\x08' 后 zlib.decompress(wbits=16+MAX_WBITS) 再 re.search(rb'Linux version (\S+)', k)。注意 \(S+ 贪婪会截错 manifest 字段，且脚本里正则须用 raw string（否则 SyntaxWarning invalid escape sequence）。105 个镜像中 99 个能抽到 UTS（dtbo-dummy.img 只有 4096 B 抽不到）。
 ---
@@ -52,7 +52,7 @@ kexec 诊断旋转开关必须跑在「运行内核」上：kernel_restart_prepa
 ---
 静默冻死取证破法（2026-10-09 落地）：本机 ramoops 后端**本来就活着**（4 MiB @ 0xc2000000，ramoops-1 console 已注册，所有 printk 进 RAM），pstore 目录空只说明从未有 crash 落盘。APSS 硬看门狗被永久禁用 ⇒ 死挂永不自复位。破法 = cmdline 加 `softlockup_panic=1 softlockup_all_cpu_backtrace=1 panic=20`：软锁 → panic → 20s 暖复位 → 重启后 /sys/fs/pstore 带回完整栈。已做进 vk76-freezetrace（sha d696f08e…），持久化到 /etc/sysctl.d/ 或 boot.img cmdline 即可长期生效。
 ---
-设备从 USB 完全消失（fastboot/NCM/EDL 全无）≠ reboot2 二进制的锅——真因 = **PITFALLS #106「进 GUI 整机卡死」复发**（内核已冻死，reboot2 根本没执行）。判据：用户目视确认「进桌面后卡死」→ 物理按键进 fastboot。不要凭 USB 消失归因给 reboot2 / 硬件。已改 PITFALLS #143 口径。 — Failed: agent 最初把设备 USB 消失归因为 reboot2 安全默认改动引入回归，用户纠正为 #106 图形冻死；agent 据此撤回旧结论并改 #143（2026-12-04 合并：同源「『USB 消失』≠ reboot2 回归（2026-10-09 更正）」条已并入本条；其教训 = 设备离线先按「冻死 vs 关机 vs 掉 USB」三分，不要凭上一条命令的失败点推断。）
+设备从 USB 完全消失（fastboot/NCM/EDL 全无）≠ reboot2 二进制的锅——真因 = **PITFALLS #106「进 GUI 整机卡死」复发**（内核已冻死，reboot2 根本没执行）。判据：用户目视确认「进桌面后卡死」→ 物理按键进 fastboot。不要凭 USB 消失归因给 reboot2 / 硬件。已改 PITFALLS #143 口径。 — Failed: agent 最初把设备 USB 消失归因为 reboot2 安全默认改动引入回归，用户纠正为 #106 图形冻死；agent 据此撤回旧结论并改 #143（2026-12-03 合并：同源「『USB 消失』≠ reboot2 回归（2026-10-09 更正）」条已并入本条；其教训 = 设备离线先按「冻死 vs 关机 vs 掉 USB」三分，不要凭上一条命令的失败点推断。）
 ---
 vk64 在机内核（7.2.0-debug-vk64-gd02658e63cf6）的 CONFIG_ATH12K=y / 触屏/音频/背光全 =y（**fragment-modular 之前**的构建），而构建树 .config 已全量应用 fragment-modular（1523 .ko 已编好）。模块化收益（mod-loop 30s 迭代）只在**下一次刷入基于新 .config 的镜像**后才兑现；当前 vk64/vk72 上 modprobe 找不到这些驱动（它们是 built-in）。验证模块化需 fastboot boot 新构建的 boot.img。
 ---
@@ -70,7 +70,7 @@ Agent 仅凭 SSH 恢复 + 新 boot_id + USB 重枚举就宣布「软件 POR 成�
 ---
 @internal: 长命令/长测试被用户取消时 pi agent 看不到中断前的工具输出 ⇒ 任何长跑/扫掠脚本必须实时写文件（tee -a / 后台 nohup > log），agent 从文件读结果并在汇报里给 log 路径。本会话用户曾中断 `fastboot boot` 循环与 SSH 轮询，恢复靠持久日志而非 stdout。
 ---
-build-modular-overlay.sh 的 payload 闭包计算会包含 qcom-camss.ko（单 12MB）+ 全部音频模块（snd-usb-audio 7MB 等）共 25 模块 ≈ 35MB，导致镜像涨到 98MB 逼近 fastboot boot 96MiB 上限而被拒收（表现为 fastboot boot OKAY 但设备回落到 boot_b，串口确认跑的是旧内核）。修法 = 加 ROOTS 环境变量覆盖（默认含全部相机+音频根，设为 `ROOTS='camcc-sm8750 cambistmclkcc-sm8750'` 时只算 2 模块闭包 ≈ 2MB，镜像回到 86.7MB）。已落地到 scripts/build-modular-overlay.sh。 — Failed: vk91-fix3mx 首次上机时镜像 98.3MB 被 fastboot boot 静默拒收，串口显示跑的是 boot_b 旧内核（vk64），误判为 FIX-3 内核挂死。（2026-12-04 合并：同源「arm 镜像模块闭包膨胀超 fastboot boot 上限（~96MiB）」条已并入本条；其判据 = 镜像 >96MiB 就大概率被 `fastboot boot` 拒收、回落 boot_b。）
+build-modular-overlay.sh 的 payload 闭包计算会包含 qcom-camss.ko（单 12MB）+ 全部音频模块（snd-usb-audio 7MB 等）共 25 模块 ≈ 35MB，导致镜像涨到 98MB 逼近 fastboot boot 96MiB 上限而被拒收（表现为 fastboot boot OKAY 但设备回落到 boot_b，串口确认跑的是旧内核）。修法 = 加 ROOTS 环境变量覆盖（默认含全部相机+音频根，设为 `ROOTS='camcc-sm8750 cambistmclkcc-sm8750'` 时只算 2 模块闭包 ≈ 2MB，镜像回到 86.7MB）。已落地到 scripts/build-modular-overlay.sh。 — Failed: vk91-fix3mx 首次上机时镜像 98.3MB 被 fastboot boot 静默拒收，串口显示跑的是 boot_b 旧内核（vk64），误判为 FIX-3 内核挂死。（2026-12-03 合并：同源「arm 镜像模块闭包膨胀超 fastboot boot 上限（~96MiB）」条已并入本条；其判据 = 镜像 >96MiB 就大概率被 `fastboot boot` 拒收、回落 boot_b。）
 ---
 对 `fastboot getvar` 等 fastboot 命令套 `timeout ... | head/tail` 会因 SIGPIPE 中途掐断 fastboot 客户端，把设备 fastboot bulk 通道打断 → gadget 从此不应答（`fastboot devices` 仍列出、`getvar` 超时 rc=124、USB 设备号不重枚举），恢复只能物理 POR。fastboot 命令不要接管道截断。 — Failed: 2026-10-12 本轮我操作失误导致设备卡 fastboot，用户被迫做物理 POR
 ---
@@ -78,13 +78,13 @@ build-modular-overlay.sh 的 payload 闭包计算会包含 qcom-camss.ko（单 1
 ---
 scripts/serial-logger.sh 无执行位（nohup 直接跑报 Permission denied），须用 `bash scripts/serial-logger.sh <log>` 启动。串口 logger 依赖 /dev/ttyACM0 存在——设备在 fastboot 时 ttyACM 不出现，logger 会空转等待；用户手动拔/插串口会中断日志（本轮即因此漏掉一段冷起日志）。
 ---
-二阶循环脚本要「只等不推」：`scripts/q28-cold-sample-loop.sh`（2026-10-12）只负责等 fastboot（最多 900s）→ fastboot boot → SSH 起 → 三态判据（q28-devprobe.sh）→ 存活门 65s → 记 TSV；**不做自动重启进 fastboot**（自动路径因未就绪 reboot2 挂机不可用）。用户明确「这个脚本有问题，没法做重启到fastboot。我手动por两次，总共测试了三次，都成功」——冷起采样由用户手动 POR 驱动，脚本只等。每轮须过 device-lock，结束 qbootctl -m b。（2026-12-04 核：scripts/q28-cold-sample-loop.sh 已于 commit 61b3025889 归档到 archive/2026-10-14-retired-scripts/。）
+二阶循环脚本要「只等不推」：`scripts/q28-cold-sample-loop.sh`（2026-10-12）只负责等 fastboot（最多 900s）→ fastboot boot → SSH 起 → 三态判据（q28-devprobe.sh）→ 存活门 65s → 记 TSV；**不做自动重启进 fastboot**（自动路径因未就绪 reboot2 挂机不可用）。用户明确「这个脚本有问题，没法做重启到fastboot。我手动por两次，总共测试了三次，都成功」——冷起采样由用户手动 POR 驱动，脚本只等。每轮须过 device-lock，结束 qbootctl -m b。（2026-12-03 核：scripts/q28-cold-sample-loop.sh 已于 commit 61b3025889 归档到 archive/2026-10-14-retired-scripts/。）
 ---
-脚本未经解释就不要拿来跑：`scripts/q28-cold-run.sh` / `q28-cold-sample-loop.sh` 设计上只**等** fastboot（无物理按键能力），冷起采样必须由用户手动 POR（长按电源 → Vol- + 电源进 fastboot），脚本再接手 fastboot boot + 判据 + 记录 TSV。用户当场指出「这个脚本有问题，没法做重启到 fastboot」是预期行为（不是 bug），派脚本前必须对用户讲清这一点。（2026-12-04 核：两个脚本均已归档（q28-cold-run.sh 于 commit 6265d32、q28-cold-sample-loop.sh 于 commit 61b3025889），设计口径不变。）
+脚本未经解释就不要拿来跑：`scripts/q28-cold-run.sh` / `q28-cold-sample-loop.sh` 设计上只**等** fastboot（无物理按键能力），冷起采样必须由用户手动 POR（长按电源 → Vol- + 电源进 fastboot），脚本再接手 fastboot boot + 判据 + 记录 TSV。用户当场指出「这个脚本有问题，没法做重启到 fastboot」是预期行为（不是 bug），派脚本前必须对用户讲清这一点。（2026-12-03 核：两个脚本均已归档（q28-cold-run.sh 于 commit 6265d32、q28-cold-sample-loop.sh 于 commit 61b3025889），设计口径不变。）
 ---
 **`reboot2` 未就绪挂机**（2026-10-12 实测，PITFALLS #225）：设备 uptime < 25 s 时直接调 `reboot2` 会把设备挂到无 USB 通道（2/2 挂），uptime > 100 s 时正常（3/3）。⇒ 所有自动化复位脚本必须先过就绪门 `scripts/lib-boot-ready.sh`；`scripts/q28-cold-sample-loop.sh` 明确**不做自动重启到 fastboot**（自动路径不可用），只等用户手动 POR。 — Failed: 自动化循环里过早 reboot2 会挂死设备，需就绪门。
 ---
-本机构建产物核对：`fdtget` 未安装（读 DTB 节点/status 用不了）；boot.img 头部参数要用 `tools/mkbootimg/unpack_bootimg.py`（仓库内有 vendored 副本）。打包 M1 镜像时 mkbootimg 调用路径必须是仓根 `tools/mkbootimg/mkbootimg.py`，用绝对/临时路径（如 /tmp/73j-ovl/tools/...）会 `No such file or directory` 但外层不报失败。（2026-12-04 核：`tools/mkbootimg/` 目录与其中的 unpack_bootimg.py 已不在盘上（`ls tools/` 只剩 avbtool.py 等）；boot.img v2 头打包/解包现行正解 = `scripts/mkbootimg.py`，见本文件「boot.img v2 头打包/解包正解」条。）
+本机构建产物核对：`fdtget` 未安装（读 DTB 节点/status 用不了）；boot.img 头部参数要用 `tools/mkbootimg/unpack_bootimg.py`（仓库内有 vendored 副本）。打包 M1 镜像时 mkbootimg 调用路径必须是仓根 `tools/mkbootimg/mkbootimg.py`，用绝对/临时路径（如 /tmp/73j-ovl/tools/...）会 `No such file or directory` 但外层不报失败。（2026-12-03 核：`tools/mkbootimg/` 目录与其中的 unpack_bootimg.py 已不在盘上（`ls tools/` 只剩 avbtool.py 等）；boot.img v2 头打包/解包现行正解 = `scripts/mkbootimg.py`，见本文件「boot.img v2 头打包/解包正解」条。）
 ---
 构建 P1/P2b/P2c/P4a 这类上游对照臂时必须保持构建身份可比：kernel `CONFIG_LOCALVERSION_AUTO=y` 时 UTS 会出 `-g<sha>` 后缀（新提交变新身份），要得到与基准（P2c 的 7.3.0-rc7-debug-g2851bcaff64f）一致 UTS 需改 `CONFIG_LOCALVERSION="-debug-g2851bcaff64f"` + `LOCALVERSION_AUTO=n`。提交时漏 `git add` 某 tracked 文件会让 setlocalversion 产出 `+`/`-dirty` 后缀，需 amend 重编保可复现身份。overlay 的镜像内拷贝路径须用相对前缀（绝对路径会在 lib/modules/<KV>/ 下建出 home/xuqianhui1001/... 整条树）；fastboot boot 上限 100663296 B。
 ---
@@ -92,11 +92,11 @@ scripts/serial-logger.sh 无执行位（nohup 直接跑报 Permission denied）�
 ---
 scripts/arm-console-run.sh（零写盘启动显示臂 + 串口内核控制台取证，不依赖 SSH）的 verdict 行解析 bug：`[: 0\n0: 需要整数` —— L1/L2 计数被 multi-line 输出打断导致打印成两行，判据 VERDICT 仍可读但计数不准。用法 `scripts/arm-console-run.sh <boot.img> <label> [wait_s]`（前提设备已在 fastboot），输出 logs/arm-<label>-<ts>/{console.log,verdict.txt}。设备侧 console=ttyGS0,115200 经 USB gadget 暴露为 /dev/ttyACM0（控制台**无 shell**，只有内核日志）。
 ---
-`fastboot` 对复杂脚本/封装的支持有限，可能根本不响应——`fastboot boot` 等指令必须作为**单条纯命令**直接执行（用户 2026-10-14 明确要求记为高优先级）。实测：`scripts/arm-console-run.sh` 这类复合脚本里的 `fastboot boot` 被静默取消（无输出、不进 fastboot），而手敲单条 `fastboot boot <img>` 立即成功（Sending OKAY 1.9s / Booting OKAY 10.1s）。同理 `to-fastboot.sh` 可用但其中封装的 fastboot 步骤不可靠。 — Failed: 复杂脚本内嵌 fastboot 调用静默失效，被误判为设备/脚本问题（2026-12-04 合并 2 条同源记录：进 fastboot 用 scripts/to-fastboot.sh（PSCI vendor reset）单独一步、再单独一条 `fastboot boot <img>`、串口取证另起 reader——即 PITFALLS #3 的口径；to-fastboot.sh 本身可用，但其中封装的 fastboot 步骤不可靠。）
+`fastboot` 对复杂脚本/封装的支持有限，可能根本不响应——`fastboot boot` 等指令必须作为**单条纯命令**直接执行（用户 2026-10-14 明确要求记为高优先级）。实测：`scripts/arm-console-run.sh` 这类复合脚本里的 `fastboot boot` 被静默取消（无输出、不进 fastboot），而手敲单条 `fastboot boot <img>` 立即成功（Sending OKAY 1.9s / Booting OKAY 10.1s）。同理 `to-fastboot.sh` 可用但其中封装的 fastboot 步骤不可靠。 — Failed: 复杂脚本内嵌 fastboot 调用静默失效，被误判为设备/脚本问题（2026-12-03 合并 2 条同源记录：进 fastboot 用 scripts/to-fastboot.sh（PSCI vendor reset）单独一步、再单独一条 `fastboot boot <img>`、串口取证另起 reader——即 PITFALLS #3 的口径；to-fastboot.sh 本身可用，但其中封装的 fastboot 步骤不可靠。）
 ---
 本机（xuqianhui 新机，换机后）fastboot = ~/.local/opt/platform-tools/fastboot（v37.0.1，从 dl.google.com 直接下载 zip 解压，无需 sudo）；系统 PATH 里原本没有 fastboot。设备不支持 fetch（判据与替代手段见本文「fastboot 不存在 fetch 功能」条）。
 ---
-文档/脚本里的命令能力必须在本机实测验证过才可写入口径——`fastboot --help`/工具帮助文本列出的子命令不等于本机设备支持（fastboot fetch 即典型幻觉）。用户要求「类似检查所有可能记错的地方」= 对全库做能力幻觉审计（grep 所有文档/脚本里的工具/命令用法，逐条核对是否本机可行），并对确认错误的处做替换修正 + 新增 PITFALLS 条目记录。（2026-12-04 合并：同源「写文档/脚本前应先在本机实测命令能力」条已并入本条——本仓曾把 fastboot fetch 写进备份配方 6+ 处（INDEX/RUNBOOK/PITFALLS/AGENT-OPS/TASKS/build-locked-chain.sh/DEVICE）。）
+文档/脚本里的命令能力必须在本机实测验证过才可写入口径——`fastboot --help`/工具帮助文本列出的子命令不等于本机设备支持（fastboot fetch 即典型幻觉）。用户要求「类似检查所有可能记错的地方」= 对全库做能力幻觉审计（grep 所有文档/脚本里的工具/命令用法，逐条核对是否本机可行），并对确认错误的处做替换修正 + 新增 PITFALLS 条目记录。（2026-12-03 合并：同源「写文档/脚本前应先在本机实测命令能力」条已并入本条——本仓曾把 fastboot fetch 写进备份配方 6+ 处（INDEX/RUNBOOK/PITFALLS/AGENT-OPS/TASKS/build-locked-chain.sh/DEVICE）。）
 ---
 主机/文档排查「记错的能力」时的两类区分：① 命令能力幻觉（如 fastboot fetch、fastboot reboot fastboot 未验证）→ 改写成正确做法；② 文档指向已归档/不存在的脚本（本仓 26 处，如 scripts/q24-*.sh、q28-*.sh 已在 commit 6265d32「归档 32 个一次性 Q24/Q28 脚本」中被归档）→ 属文档指针陈旧，不是能力误判，登记为 debt 而不混入幻觉清理。
 ---
