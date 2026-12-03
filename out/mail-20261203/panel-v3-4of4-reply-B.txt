@@ -20,11 +20,10 @@ Hi Neil,
 You are right, and I am withdrawing 4/4. Patches 1/4 to 3/4 are unchanged
 and can be picked up as they are.
 
-For the core side: drm_panel_prepare() is void (drm_panel.c line 661) and
-jumps to exit when funcs->prepare() fails (line 679), so the failure is
-never seen again; drm_panel_enable() (line 763) then runs funcs->enable()
-at line 780 regardless, with panel->prepared still false. The fix is to
-keep the failed state in the core and not enable the panel afterwards.
+For the core side: drm_panel_prepare() is void and returns early when
+funcs->prepare() fails, and drm_panel_enable() then calls funcs->enable()
+regardless, with panel->prepared still false. The fix is to keep the
+failed state in the core and not enable the panel afterwards.
 
 I will write that as a separate change against drm-misc-next, after going
 through the in-tree callers of drm_panel_enable(), and post it on its own

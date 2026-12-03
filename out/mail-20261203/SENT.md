@@ -1,0 +1,38 @@
+# 2026-12-03 第四轮外发报备（用户当日授权：「今天开始邮件可以发」+ panel 走 B）
+
+> 发送通道 = `python3 ~/.local/bin/send-mail-ustc.py <file> --send`（USTC SMTP）。
+> 发送体 = 去掉草稿前 5 行 `#` 注释块后的 `/tmp/send-*.txt`（脚本按第一个空行切头/正文，带注释块会解析失败）。
+
+## 1. panel v3 4/4 撤回（B 案）
+
+| 项 | 值 |
+|---|---|
+| 时间 | 2026-12-03T14:5xZ（发送成功回执 `已发送 OK`） |
+| **Message-ID** | `<179630866361.3175134.11453698336357849006@mail.ustc.edu.cn>` |
+| Subject | `Re: [PATCH v3 4/4] drm/panel: novatek-nt36536: reject enable when prepare failed` |
+| To | Neil Armstrong, Jessica Zhang, dri-devel@lists.freedesktop.org |
+| Cc | Maarten Lankhorst, Maxime Ripard, Thomas Zimmermann, David Airlie, Simona Vetter, linux-kernel, stable |
+| In-Reply-To | `<9dd703d1-af65-444f-adc1-e07fc281a5d7@linaro.org>`（Neil 的 4/4 否决） |
+| 正文 | 673 B / 15 行 / 纯 ASCII；`msg-style-check` GREEN |
+| 内容 | 撤回 4/4；1/4–3/4 不变可先取件；说明 core 侧 `drm_panel_prepare()` void、失败后 `drm_panel_enable()` 仍调 `funcs->enable()` 且 `panel->prepared` 仍 false；承诺**另开 v4 对 drm-misc-next 做 core 侧改动**并先走查全部 in-tree 调用点 |
+| 发送前核对 | mainline 与 **drm-misc-next** 两份 `drm_panel.c` 均现取核对（next 行号 576/596/678，与 mainline 661/681/763 不同 ⇒ 正文**不写行号**，只留函数名与行为） |
+| lore 复核 | 首发 `raw`=403（Anubis）、`t.mbox.gz`=404 ⇒ **归档待复核**（发送后 <5 min） |
+
+## 2. 回 Loic（M4-c camss v2 四条意见）
+
+| 项 | 值 |
+|---|---|
+| 时间 | 同批（发送成功回执 `已发送 OK`） |
+| **Message-ID** | **未捕获**（`send-mail-ustc.py` 每次重生 MID、不落日志，本次输出被 `tail` 截断） |
+| Subject | `Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream on/off into a helper` |
+| To / Cc | Loic Poulain；Bryan O'Donoghue、Vladimir Zapolskiy、linux-media、linux-arm-msm、linux-kernel |
+| In-Reply-To | `<CAFEp6-2PjOg6wJ5SotsdGkkOvqeDHLbZo8w9s746LgfJTnpfvw@mail.gmail.com>` |
+| 正文 | 1016 B / 21 行 / 纯 ASCII；`msg-style-check` GREEN |
+| 内容 | 逐条 4 答：①走法接受不改 ②`-ENOTUNIQ` 落到 `camss-video.c:284-285` 的 `break` ⇒ 静默返回 0（比报错更糟）③双 source link 属 Bryan 的 pixel-path 系列 ④等 Bryan；要现在做则 v3 是 284 处三行改动（`-ENOLINK` 视为管线结束、其它错误上抛） |
+
+## 3. 纪律与待办
+
+- 两封均**纯 ASCII + AI 披露行**（`Prepared with AI assistance (pi coding agent); reviewed and edited by me.`）。
+- **教训（写入本轮）**：`send-mail-ustc.py` 每次重生 Message-ID 且无日志 ⇒ 今后发送必须 `| tee out/mail-<日期>/sent-<name>.log` 保存，否则 MID 不可追。
+- 待复核：panel 的 lore 归档（几分钟后重查）；m4c 的 MID 用 Subject 检索 INBOX/归档补回。
+- 未发：5 封 ping（12-09/12-10 触发条件未到）、panel A 案（未选）、其余草稿。
