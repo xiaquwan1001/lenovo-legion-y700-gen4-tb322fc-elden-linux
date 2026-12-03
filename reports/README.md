@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1083
+- 报告总数：1086
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -30,13 +30,13 @@
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `t82` | 11 | `t82-binding-send-20261202.md` |
 | `comms` | 10 | `comms-track-20261129-b.md` |
+| `osk` | 10 | `osk-ui-path-and-candidates-20261203.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
 | `limbus` | 9 | `limbus-appsealing-root-bypass-20261202.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
 | `nt36536` | 9 | `nt36536-patch7-hotplug-20261202.md` |
-| `osk` | 9 | `osk-user-feedback-20261203.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
@@ -140,6 +140,7 @@
 | `route` | 2 | `route-b-impl-20261108.md` |
 | `shutdown` | 2 | `shutdown-console-spam-20261125.md` |
 | `style` | 2 | `style-remediation-20261202.md` |
+| `sysroot` | 2 | `sysroot-forky-refresh-20261203.md` |
 | `t14` | 2 | `t14-s3s4s6-offline-verify-20261114.md` |
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
@@ -167,6 +168,7 @@
 | `backup` | 1 | `backup-triage-20261118.md` |
 | `beacon` | 1 | `beacon-recheck-20261110.md` |
 | `best` | 1 | `best-state-and-gap-20261122.md` |
+| `bettbox` | 1 | `bettbox-gitlab-node-matrix-20261203.md` |
 | `bigfile` | 1 | `bigfile-verdict-20261120.md` |
 | `bootimg` | 1 | `bootimg-v4-cmdline-20261120.md` |
 | `c0` | 1 | `c0-android-baseline-20261011.md` |
@@ -264,7 +266,6 @@
 | `sm8750` | 1 | `sm8750-eas-capacity-prep-20261202.md` |
 | `sn` | 1 | `sn-anchoring-audit-20261113.md` |
 | `ssot` | 1 | `ssot-merge-20261105-round2.md` |
-| `sysroot` | 1 | `sysroot-t47-zeroroot-20261128.md` |
 | `t29` | 1 | `t29-u3u4-pending-accept-20261130.md` |
 | `t44` | 1 | `t44-ubuntu-build-scoping-20261128.md` |
 | `t47` | 1 | `t47-sysroot-lock-gate-20261129.md` |
@@ -838,6 +839,19 @@
 - `comms-track-20261127-c.md` — 通信跟踪 D10-c 增量（窗口 `2026-11-27T03:20Z` → `2026-11-27T12:32Z`）— 只读
 - `comms-track-20261127.md` — D10 通信跟踪（2026-11-27，只读快照）— 邮件 / GitLab / GitHub / 其他
 
+## `osk`（10）
+
+- `osk-ui-path-and-candidates-20261203.md` — 9 键键盘的 UI 路径 + 候选词塌缩修复（2026-12-03 08:3x–09:0x）
+- `osk-user-feedback-20261203.md` — 用户验收反馈处理（H1/H2/C8/P5 + 符号层空白 + foot 焦点）· 2026-12-03 08:0x–08:4x
+- `osk-drag-handle-ownership-20261202.md` — T87-T4：OSK 可见区「拖动手柄」归属取证（PhoshHome vs Stevia）
+- `osk-hide-eval-20261202.md` — 研究：本机 OSK 没有「收起」入口（焦点在 foot 这类非文本输入客户端时）
+- `osk-stevia-blank-row-20261202.md` — Stevia 0.59「字母键盘上方一行空白」根因与修复（2026-12-02，只读诊断）
+- `osk-flows-20261201.md` — OSK 四项流程判据（T55 / T49 / T58 / T28）——机器判定与人工边界
+- `osk-t49-keypad-roundtrip-20261201.md` — T49 数字键盘回程：从「真手指」改成机器判据（2026-12-01 上机 PASS）
+- `osk-voice-vosk-bridge-20261130.md` — OSK 自带语音输入键接活（Stevia 0.59 → whisper.cpp 桥）—— lane 报告（2026-11-30）
+- `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
+- `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
+
 ## `b5`（9）
 
 - `b5-apss-wdt-static-review-20261126.md` — B5 APSS Watchdog 备料静态复核（2026-11-26）
@@ -909,18 +923,6 @@
 - `nt36536-ts-v3c-partition-length-20261202.md` — nt36536-ts v3c —— 分区载荷长度（`size + 1`）修进 v3 并真机自证（2026-12-02）
 - `nt36536-ts-v4-bot-review-20261202.md` — nt36536-ts v3 发出后的机器人评审处置 → v4 备件（2026-12-02 13:0x CST）
 - `nt36536-vendor-dtb-20261202.md` — T86 lane B：vendor DTB/DTBO 里触屏节点的 reset / 供电取证（独立复核）
-
-## `osk`（9）
-
-- `osk-user-feedback-20261203.md` — 用户验收反馈处理（H1/H2/C8/P5 + 符号层空白 + foot 焦点）· 2026-12-03 08:0x–08:4x
-- `osk-drag-handle-ownership-20261202.md` — T87-T4：OSK 可见区「拖动手柄」归属取证（PhoshHome vs Stevia）
-- `osk-hide-eval-20261202.md` — 研究：本机 OSK 没有「收起」入口（焦点在 foot 这类非文本输入客户端时）
-- `osk-stevia-blank-row-20261202.md` — Stevia 0.59「字母键盘上方一行空白」根因与修复（2026-12-02，只读诊断）
-- `osk-flows-20261201.md` — OSK 四项流程判据（T55 / T49 / T58 / T28）——机器判定与人工边界
-- `osk-t49-keypad-roundtrip-20261201.md` — T49 数字键盘回程：从「真手指」改成机器判据（2026-12-01 上机 PASS）
-- `osk-voice-vosk-bridge-20261130.md` — OSK 自带语音输入键接活（Stevia 0.59 → whisper.cpp 桥）—— lane 报告（2026-11-30）
-- `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
-- `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
 
 ## `scripts`（9）
 
@@ -1603,6 +1605,11 @@
 - `style-remediation-20261202.md` — 上游风格门批量整改（lane D，2026-12-02）
 - `style-calibration-20261201.md` — 定期抽检：reviewer 批评反馈 → 本地风格校准（2026-12-01）
 
+## `sysroot`（2）
+
+- `sysroot-forky-refresh-20261203.md` — 交叉编 sysroot `out/sysroot-sid-arm64` 整包刷新为自洽 forky（2026-12-03）
+- `sysroot-t47-zeroroot-20261128.md` — T47：交叉编 sysroot 三步机械化（清单 / 零 root / 闭包+lock）—— 已落地并端到端验证
+
 ## `t14`（2）
 
 - `t14-s3s4s6-offline-verify-20261114.md` — T14/T17「S3 + S4 + S6」主机侧离线复核（2026-11-14）
@@ -1721,6 +1728,10 @@
 ## `best`（1）
 
 - `best-state-and-gap-20261122.md` — 历史最佳状态 · 现状差距 · 补全清单（主机侧只读分析，2026-11-21 深夜）
+
+## `bettbox`（1）
+
+- `bettbox-gitlab-node-matrix-20261203.md` — bettbox(mihomo) 逐节点 · gitlab.gnome.org 可达性矩阵 · 2026-12-03
 
 ## `bigfile`（1）
 
@@ -2109,10 +2120,6 @@
 ## `ssot`（1）
 
 - `ssot-merge-20261105-round2.md` — SSOT 并入第二轮回执
-
-## `sysroot`（1）
-
-- `sysroot-t47-zeroroot-20261128.md` — T47：交叉编 sysroot 三步机械化（清单 / 零 root / 闭包+lock）—— 已落地并端到端验证
 
 ## `t29`（1）
 

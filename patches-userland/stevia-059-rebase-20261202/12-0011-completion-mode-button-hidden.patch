@@ -1,0 +1,18 @@
+diff --git a/src/pos-completion-bar.c b/src/pos-completion-bar.c
+index c7ebbf9..7b1fecd 100644
+--- a/src/pos-completion-bar.c
++++ b/src/pos-completion-bar.c
+@@ -68,6 +68,13 @@ set_mode_symbol (PosCompletionBar *self, const char *mode_symbol)
+   if (!g_set_str (&self->mode_symbol, mode_symbol))
+     return;
+ 
++  /* 2026-12-03（用户报「联想词右边一块空白 + 最右侧一个没有 icon 的按钮」）：
++   * `pipe` 补全器对 mode-symbol/mode-menu 都返回 NULL（见 pos-completer-pipe.c），
++   * 而 mode_button 恒可见 ⇒ 渲染成一个没有内容的按钮，右边还留出 margin。
++   * 没有模式可切时就把这枚按钮藏掉。 */
++  gtk_widget_set_visible (GTK_WIDGET (self->mode_button),
++                          self->mode_symbol && *self->mode_symbol);
++
+   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_MODE_SYMBOL]);
+ }
+ 

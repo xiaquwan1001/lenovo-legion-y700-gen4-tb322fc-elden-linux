@@ -49,3 +49,4 @@
 | **T96** | ✅ 结项（两条判真伪 + 工具漏报定因 + 7 行登记） | `TASKS/next/T96.md` |
 | **T97** | 🆕 phoc 0.59 rebase 后 syncobj 未广告（不影响 droidloom） | `TASKS/next/T97.md` |
 | **T98** | 🆕 foot 里下滑收起 OSK 后再点输入框不回（输入意图不刷新） | `TASKS/next/T98.md` |
+| **T99** | 🆕 词库缺口（`kkkk`→坎坎坷坷）：需补词库，不是匹配逻辑问题 | `TASKS/next/T99.md` |

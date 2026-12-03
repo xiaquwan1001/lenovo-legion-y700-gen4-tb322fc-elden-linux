@@ -329,6 +329,69 @@ def main():
                 out.append(w)
             if len(out) >= LIMIT:
                 break
+    # v5（2026-12-03，用户报「打到 3 个字母以后候选只剩 1–2 个」）：**前缀续词**。
+    # 精确匹配对长串基本只有一个词（`zhongguo` → 只有「中国」），但库里还有大量以该串为前缀的词
+    # （`zhongguoren` 中国人、`zhongguogongchandang` 中国共产党…）。这一段按词频补位，
+    # 排在「精确 + 单字 + 音节松散」之后，不改前几档的相对次序；每个前缀 key 只取最高频的一个词。
+    if shard and len(out) < LIMIT:
+        extra = []
+        for key, words in shard.items():
+            if key == text or not key.startswith(text) or not words:
+                continue
+            best = max(words, key=lambda w: weights.get(w, 0))
+            extra.append((-weights.get(best, 0), len(key), key, best))
+        extra.sort()
+        for _negf, _klen, _key, w in extra:
+            if w not in out:
+                out.append(w)
+            if len(out) >= LIMIT:
+                break
+    # v5 第二段：**首音节单字**。长串常常既没有更长前缀、也没有更多同音词（`nihao` 只有「你好/年号」），
+    # 真实输入法的做法是把首音节的单字也摆出来，让用户先选首字再续打（你→好）。这里只取首音节
+    # （最长可行前缀，且必须短于整串），按索引顺序，排在所有词级候选之后。
+    # v5 第三段：**简拼前缀**（用户 2026-12-03 第二个反馈）。`sjds` → 神经毒素 只是「缩写完全相等」；
+    # 用户要的是「缩写的**前缀**也要有联想」：`sjds…`（神经毒素类/神经毒素样…）、`kkkk`（坎坎坷坷 = kan kan ke ke）。
+    # 做法：拿 aux 的音节切分给库里每个 key 算出缩写，凡是 `abbr.startswith(text)` 且 abbr != text 的都算候选，
+    # 按词频排。只在前面几档没填满时执行，且不改变已排好的次序。
+    if shard and len(out) < LIMIT and re.fullmatch(r"[a-z]{2,}", text):
+        sylmap = aux[0] if aux else {}
+
+        def _abbr(word_key):
+            sylstr = sylmap.get(word_key)
+            if not sylstr:
+                return None
+            return "".join(s[0] for s in sylstr.split() if s)
+
+        extra2 = []
+        for key, words in shard.items():
+            if not words:
+                continue
+            ab = _abbr(key)
+            if not ab or ab == text or not ab.startswith(text):
+                continue
+            best = max(words, key=lambda w: weights.get(w, 0))
+            extra2.append((-weights.get(best, 0), len(key), key, best))
+        extra2.sort()
+        for _negf, _klen, _key, w in extra2:
+            if w not in out:
+                out.append(w)
+            if len(out) >= LIMIT:
+                break
+    if idx and len(out) < LIMIT and text not in idx:
+        for k in range(min(6, len(text) - 1), 0, -1):
+            head = text[:k]
+            chars = idx.get(head)
+            if not chars:
+                continue
+            for ch in chars:
+                if ch not in out:
+                    out.append(ch)
+                if len(out) >= LIMIT:
+                    break
+            break
+    # 注（2026-12-03）：曾试过「整串匹配不到时按首字母猜单字」兜底（用户例 `kkkk`），实测噪音太大
+    # （首字母 k 的索引里会混进 呵/古/喝 这类非 k 声母的字），已删。
+    # 真要出「坎坎坷坷」这种词，得先**补词库**（CC-CEDICT 里没有该词）——见 T99。
     ms = (time.time() - t0) * 1000
     log_invocation(raw, out[:LIMIT], ms, cached and lex_ok)
     for line in out[:LIMIT]:

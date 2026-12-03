@@ -127,6 +127,7 @@
 | **T96** | `m8-mdss-v6` 两条 sashiko 处置 + 批量机检吞条目 | ✅ **2026-12-03 结项**：Medium 事实成立（性质 = 需澄清，补一句 message）、Low 成立（改 `MDSS core INT2 reset`）；工具漏报定因 = `dedupe()` 身份撞 v5 已登记实例 + key 含入口 mid，改机器人自身 Message-ID 后 `--self-test` 22/22、单系列 rc=0 | `TASKS/next/T96.md`、`reports/mdss-v6-bot-triage-20261203.md` |
 | **T97** | phoc 0.59 rebase 后 syncobj 未广告 | ✅ **结项：前提不成立**（假红）—— 设备 forky 后没有 `wayland-info`，补装 `wayland-utils` 后 `wp_linux_drm_syncobj_manager_v1` = **1**（58 globals），patch 6 工作正常 | `TASKS/next/T97.md`、`reports/osk-user-feedback-20261203.md` §4 |
 | **T98** | foot 里下滑收起 OSK 后再点输入框不回（输入意图不刷新） | 🆕 新开（2026-12-03 用户 #7）；协议层已澄清（text-input-v3 与 input-method-v2 都在、foot 1.28 支持），机制 = 焦点未变不发 enable；修法候选 3 条 | `TASKS/next/T98.md` |
+| **T99** | 词库缺口：整串匹配不到就没候选（`kkkk`→坎坎坷坷 这类 CC-CEDICT 没有的词） | 🆕 新开（2026-12-03）；前缀联想（全拼/简拼）本轮已修，剩「词库本身没有」；待办 = 选数据源补词库（rime/jieba/pypinyin phrases） | `TASKS/next/T99.md` |
 
 > **路由（2026-11-29 拆分）**：开放项正文（原行逐字）= `TASKS/next/T##.md`（索引 `TASKS/next/README.md`）；已收口行（本轮 19 行 + 前批 29 行）= `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` / `2026-11-29-§4.0a收口项下沉.md`。历史引用 `TASKS/NEXT.md T##` / §4.0a 由此跳转。
 

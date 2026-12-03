@@ -26,3 +26,4 @@ out/sysroot-trixie-arm64	active	**Debian trixie arm64 交叉编 sysroot**（248 
 out/sysroot-trixie-arm64.dirty-20261129	superseded	2026-11-29 重建前的混装状态（wayland 1.26 + xkbcommon 1.13 多版本叠加）	reports/t47-sysroot-lock-gate-20261129.md	2026-11-29
 out/sysroot-sid-arm64	pending	2026-11-29 起 phosh/phoc/stevia 0.59 对齐实验的 sid 交叉编环境（lane K 建，不污染 trixie sysroot）	reports/phosh-059-alignment-feasibility-20261129.md	2026-11-29
 out/d23-kdump-20261201	pending	**D23 崩溃取证（kdump）上机件**：`boot-elden-vk199-crashkernel.img`（85848064 B，O_DIRECT e326fd0b…）= vk199 的 cmdline-only 派生件（kernel/ramdisk/dtb 逐字节相同），只走 `fastboot boot` 零写盘；用途 = 实测 crashkernel=512M + kdump-tools 能否落 vmcore，等上机判据（禁删）	reports/d23-kdump-prep-20261201.md	2026-12-01
+out/sysroot-sid-arm64.bak-20261203	pending	T99/sysroot 整包刷新前的硬链接快照（2.6G）；确认新 sysroot 稳定后可删		reports/sysroot-forky-refresh-20261203.md	2026-12-03

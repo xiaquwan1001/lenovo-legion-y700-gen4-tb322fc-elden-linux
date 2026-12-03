@@ -37,6 +37,13 @@
 > ⑤ **两处假红修正**：**T97 结项（前提不成立）** —— 设备 forky 后没有 `wayland-info`，`… | grep -c` 恒 0 被当成「syncobj 没广告」；补装 `wayland-utils` 后 **= 1**（58 globals），patch 6 正常。`scripts/atspi-probe.py` 取错 bus 名（设备是 `at-spi/bus_0`）已修；stevia 加 `GTK_A11Y=1`（user drop-in）后可被 AT-SPI 点名点键。新 PITFALLS **#824**。
 > ⑥ 另记：`out/sysroot-sid-arm64` 在 lane H5 刷新 gnome-desktop 后**库不自洽**（链接报 `pcre2_*@PCRE2_10.47`、`gly_loader_set_sandbox_selector`），本轮用 `-Dc_link_args="-Wl,--allow-shlib-undefined"` 过链接；**待整包刷新**。`reports/osk-user-feedback-20261203.md`。
 
+> **★ 2026-12-03 08:4x–09:0x CST（用户二次反馈 + 两条并行 lane）**：
+> ① **9 键键盘 = 验收通过，不做直连键**（用户裁定「会占键盘空间」）：入口仍走 🌐 布局菜单 → `Keypad`；准备好的 `12-0010-osk-keypad-direct-key.patch` **未应用已丢弃**。
+> ② **候选引擎 v5.1**（`packaging/…/elden-pinyin-completer`，已上机）：新增「**简拼前缀**」档（`dddd` → 弹道导弹/单打独斗/叮叮当当/地地道道/点点滴滴，`kkkk` 仍空是因为**词库没有坎坎坷坷** ⇒ 立项 **T99** 补词库）；另已有全拼前缀续词与首音节单字。用户例 `sjds`→神经毒素、`jjjj`→将计就计/斤斤计较 仍成立。
+> ③ **联想词右侧空白/无 icon 按钮 = 上游行为**：`pipe` 补全器对 `mode-symbol`/`mode-menu` 返回 NULL，而 `mode_button` 恒可见 ⇒ 已加补丁 `12-0011-completion-mode-button-hidden`（无模式时隐藏该按钮），件 `e223f94a…` 已上机（12 枚补丁，回滚件 `.dpkg-dist` 在）。
+> ④ **sysroot 整包刷新（用户授权）**：真漂移在账不在库 —— lock 702 行/170 个包重复、debs 707 个含 181 个旧版、5 个包盘上仍是旧库；刷新后 **lock 525 行、0 重复**，phoc 与 stevia **不加 `-Wl,--allow-shlib-undefined`** 即链过；phoc 重编逐字节相同（`9e422d7b…`），stevia `7b5ff612…`→`e223f94a…`。快照 `out/sysroot-sid-arm64.bak-20261203`（已入 `versions/out-artifacts.tsv`）。`reports/sysroot-forky-refresh-20261203.md`。
+> ⑤ **bettbox 逐节点 GitLab 可达性（30 节点 × 3 目标，三遍自恢复）**：**14 可达 / 15 个 406 / 1 死节点**；406 严格按出口 **/24 段聚集**（`66.90.98/99.x`、`50.7.250.x`、`50.7.253.x`、`23.237.196.x`）；另一发现 = **`curl -A 'Mozilla/5.0'` 本身会被 WAF 判 406**（同节点同分钟内 python-urllib/真 Firefox 200，curl CLI UA 200）⇒ 以后判 GitLab 可达性别用浏览器 UA 的 curl。`reports/bettbox-gitlab-node-matrix-20261203.md`。
+
 ## 0. 现在一页（**唯一的状态入口**；核对日期：**2026-12-03 06:5x CST**（无人值守轮，用户未登录 ⇒ keyring 锁、可上机））
 
 > **★ 2026-12-03 06:0x–07:0x CST（按新要求规划并派发：T92–T96 全部推进，5 lane + 父代理设备窗）**：
