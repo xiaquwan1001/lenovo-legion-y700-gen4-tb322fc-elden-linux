@@ -471,15 +471,20 @@ def selftest():
 
 
 def run_selftest_inline():
-    """把反作弊结果翻译成 doctor 行（本门自己也要被「坏件必拒」证明有效）。"""
+    """把反作弊结果翻译成 doctor 行（本门自己也要被「坏件必拒」证明有效）。
+
+    只留 SELFTEST 的**判定行**：`ck()` 把失败详情放在同一行的 `⇒ 输出尾巴` 里，
+    所以通过行也可能含裸换行（上一版把夹具的「扫描：…」统计行当成 [warn] 冒出来，
+    健健的门每次往全量 doctor 吐一条无意义 WARN）⇒ 内联输出先压成单行。
+    """
     import io
     from contextlib import redirect_stdout
     buf = io.StringIO()
     with redirect_stdout(buf):
         rc = selftest()
     for line in buf.getvalue().splitlines():
-        line = line.strip()
-        if not line or line.startswith('== '):
+        line = ' '.join(line.split())
+        if not line or line.startswith('== ') or line.startswith('扫描：'):
             continue
         if line.startswith('SELFTEST FAIL'):
             bad('反作弊自检：%s' % line[len('SELFTEST FAIL'):].strip())

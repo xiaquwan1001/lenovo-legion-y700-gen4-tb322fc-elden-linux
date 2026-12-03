@@ -40,3 +40,21 @@ combo PHY 的 `probe returned -517` 之后**重试成功**；DP 控制器第 50 
   遇到「设备起得来但某子系统整条不见」，先查该子系统是不是这种 fail-soft 形态。
 - 硬件上机判据要**区分「probe 成功」与「component/master 绑定」**：本次全部子件 probe 都返回 0，绑定却一次没发生。
   `dyndbg="file drivers/base/component.c +p"` 是这类问题的首选取证开关（比翻源码快）。
+
+## 追加（同日 14:2x）：补登记后画面出来，但 DSC 分片打包错 ⇒ 四条竖带
+
+**症状**：`card0-DSI-1` connected、`msm_dpu …: bound` = 4、桌面会话齐、回归 7 PASS，但**人眼看到四条竖带（第 2、4 带乱码）**。
+
+**根因**：我在补登记时把面板 `mode_flags` 里的 `MIPI_DSI_MODE_DSC_ALL_SLICES_IN_PKT` 当「7.3 才有的无关位」**删掉了**。
+它不无关：7.2.15 的 `dsi_host.c` 把 `slice_per_pkt` **硬编码为 1**（源码注释「the current driver only supports slice_per_pkt = 1」），
+而这块面板 `slice_count = 4` ⇒ 一行被拆成 4 个包 ⇒ 4 条带、其中两条内容错位。
+
+**判据**：`grim` 截图**看不出**这个问题（合成器那侧是好的，坏在 DSI 打包）⇒ **显示类结论必须区分「出帧」与「面板像素正确」**：
+- 机器可判：`card0-DSI-1` 存在/connected、`msm_dpu …: bound` ≥ 1、会话进程齐、回归 PASS —— 只证「DRM 链路通」；
+- 人眼可判：无竖带/无错位 —— **打包层错误只能靠人看一次**（以后凡是动 DSI/DSC/bitrate 的补丁，验收清单都要带「人眼看一次」这一条）。
+
+**修法**：backport 7.3 的 `MIPI_DSI_MODE_DSC_ALL_SLICES_IN_PKT`（BIT(13) + `dsc_slice_per_pkt` 贯通 `bytes_per_pkt`/`pkt_per_line`/WC），
+7.2.15 树 `68aea16116fd`、补丁 `patches/replay-20261229-lts/0005-*.patch`。
+
+**另一条要记住的行为**：这一版**吃不下 `systemctl reboot`**（关机卡在 `user-runtime-dir@0.service` + droidloom 的 lxcfs/surfaceflinger 收尾，用户物理重启）⇒
+对未验证内核件发 `reboot` 前先想清楚「起不来谁去按键」。

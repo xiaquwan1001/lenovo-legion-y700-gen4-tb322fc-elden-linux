@@ -97,30 +97,36 @@ $ python3 scripts/payload-kconfig-coverage.py --check build/replay-20261129/pris
 `bash scripts/check-doctor.sh --only 44`（本轮实测，报告 A 面 5 行）：
 
 ```
-== 44. payload .c 编译登记门（T101：拷进树 ≠ 被编译；无登记 ⇒ 静默 -ENODEV） ==（0.454s）
+== 44. payload .c 编译登记门（T101：拷进树 ≠ 被编译；无登记 ⇒ 静默 -ENODEV） ==（0.430s）
   [ok]   scripts/check-doctor.sh 已接线：ALL 含 44-payload-kconfig.py、FAST 不含（需要扫 payload 树 ⇒ 只进全量，口径同 §43）
   [ok]   scripts/payload-kconfig-coverage.py --selftest rc=0（反作弊 6 条全过）
   [ok]   build/replay-20261129/pristine-7.2.15（v7.2.15-base..HEAD 新增件）每个 .c 都有同目录 Makefile 的 .o 登记 ⇒ rc=0
   [ok]   钉点复跑：--base v7.2.15-base --at cc189448e ⇒ rc=1 且点名 panel-novatek-nt36536.c（检测器判别力在）
   [ok]   报告在，且 TASKS/next/T101.md 有指针          ← 本报告落盘后的读数（落盘前这行是 [FAIL] 缺报告）
   … 反作弊自检通过（16/16）
-== 汇总: FAIL=0  WARN=0  墙钟≈0.46s ==
+== 汇总: FAIL=0  WARN=0  墙钟=0.431s ==
 ```
 
-`bash scripts/check-doctor.sh --fast`（接线前后同基线，本门不在 FAST）：
+★写这条时踩过一次自己的坑（已修，记下以免重跑）：初版内联反作弊把夹具自己的
+「`扫描：1 个目录 / 1 个 .c`」统计行当成未知输出⇒往全量 doctor 吐一条无意义 `[warn]`；
+现在只留 `SELFTEST …` 判定行并压成单行 ⇒ 本门在全量档 **FAIL=0 / WARN=0**（恒响的告警等于没告警）。
+
+`bash scripts/check-doctor.sh --fast`（接线后实测，本门不在 FAST）：
 
 ```
-== 汇总: FAIL=0  WARN=4  墙钟=3.113s（预算：单门 5s / 总 6s，只 WARN） ==
+== 汇总: FAIL=0  WARN=3  墙钟=2.955s（预算：单门 5s / 总 6s，只 WARN） ==
 ```
 
-4 条 WARN 归类（**均非本门产生**，本门 fast 档不跑、全量档 0 WARN）：
+3 条 WARN 归类（**均非本门产生**，本门 fast 档不跑、全量档 WARN=0）：
 
 | WARN | 归类 |
 |---|---|
-| §8f 粗筛：`reports/t82-sound-iommu-analysis-20261203.md` 无人引用 | 已登记的降级粗筛（真值以 §33 为准，本轮 `--check` = 0 孤儿）；**存量，本轮不动**（本 lane 禁改 §33 语料面） |
 | HISTORY/days 落后 HEAD | 存量：跑 `scripts/gen-history.sh` 即消（本 lane 不重跑他人线的 HISTORY） |
 | `wt/t84-rotation-suggest` 表落后（主线线性前进，非漂移） | 存量：§38 自己写明「待重审、非漂移」 |
 | 订阅台账 1 个列表 unknown（`coresight@lists.linaro.org`） | 存量：§39 的「判据未核」提醒，per-list 判据缺件 |
+
+另：本轮开始时 fast 档曾有一条 §8f 粗筛 WARN（`reports/t82-sound-iommu-analysis-20261203.md` 无人引用），
+属于别的 lane 的落盘件，后续提交已自行消（真值以 §33 为准，本轮 `--check` = 0 孤儿）。
 
 ## 5. 反作弊（`--selftest`：16 条断言，全过）
 

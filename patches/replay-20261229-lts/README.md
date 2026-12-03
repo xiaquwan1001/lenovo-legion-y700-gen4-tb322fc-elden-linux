@@ -37,6 +37,7 @@ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- qcom/sm8750-lenovo-elden.dtb
 | 0002 | DSI PLL_SYSTEM_MUXES 首次使能修复（9 行） | 逐字重放，干净落地 |
 | 0003 | dirty-16（iris vdec G4 + 板 DTS ×2 + coresight ×2）+ **iris 7.2→7.3 API 适配 4 文件** | `patches/replay-20261229/0003` + 7.3.6-elden 侧适配 |
 | **0004** | **面板驱动登记 + 7.2 API 适配**（`DRM_PANEL_NOVATEK_NT36536` 的 Kconfig/Makefile/config + 去掉 7.3-only `MIPI_DSI_MODE_DSC_ALL_SLICES_IN_PKT`） | 2026-12-03 T101 定因：原 payload 只拷了 `.c`，没登记 ⇒ 面板 bridge 恒 `-ENODEV` ⇒ `dsi_dev_probe()` 不走 `component_add` ⇒ 无 `card0`（树内提交 `ea73ed5609cf`） |
+| **0005** | **DSC「一行所有 slice 打进一个包」backport**（`MIPI_DSI_MODE_DSC_ALL_SLICES_IN_PKT` BIT(13) + `dsi_host.c` 的 `dsc_slice_per_pkt` 贯通 bytes_per_pkt/pkt_per_line/WC） | 2026-12-03 上机实测：缺这个 flag 时 4-slice 面板被拆成 4 个包 ⇒ **屏幕四条竖带（2、4 带乱码）**（用户现场照片 `~/图片/IMG_20261203_140606.jpg`）。7.2.15 无此 flag/实现，属 7.3 特性 backport |
 
 ## 冲突裁决表（0001 对 7.2.15，8 处；3-way 用 7.3.6 重放仓 blob 做 preimage）
 

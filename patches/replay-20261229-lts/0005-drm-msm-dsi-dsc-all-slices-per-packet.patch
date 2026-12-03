@@ -1,0 +1,107 @@
+From 68aea16116fd960936dafd18daca3d7c6bc7c10d Mon Sep 17 00:00:00 2001
+From: xuqianhui <local@local>
+Date: Thu, 3 Dec 2026 14:22:09 +0800
+Subject: [PATCH] drm/msm/dsi: pack all DSC slices per packet (backport of the
+ 7.3 flag)
+
+Panels driven by DSC and configured for one packet per line need
+MIPI_DSI_MODE_DSC_ALL_SLICES_IN_PKT. 7.2.15 predates that flag: the DSC
+path hardcoded slice_per_pkt = 1, so a 4-slice panel got four separate
+packets and the controller emitted four vertical bands on screen.
+
+Backport the flag and its plumbing from 7.3:
+  include/drm/drm_mipi_dsi.h   MIPI_DSI_MODE_DSC_ALL_SLICES_IN_PKT (BIT(13))
+  dsi_host.c                   dsc_slice_per_pkt, set from mode_flags in
+                               dsi_host_attach(); bytes_per_pkt, pkt_per_line
+                               and the compressed-mode word count follow it
+
+The panel keeps advertising the flag; nothing else changes.
+---
+ drivers/gpu/drm/msm/dsi/dsi_host.c            | 21 ++++++++++---------
+ drivers/gpu/drm/panel/panel-novatek-nt36536.c |  2 +-
+ include/drm/drm_mipi_dsi.h                    |  2 ++
+ 3 files changed, 14 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index bfa43f116525..d22a8f543c8e 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -176,6 +176,8 @@ struct msm_dsi_host {
+ 
+ 	struct drm_display_mode *mode;
+ 	struct drm_dsc_config *dsc;
++	/* slices packed into one DSC packet (MIPI_DSI_MODE_DSC_ALL_SLICES_IN_PKT) */
++	unsigned int dsc_slice_per_pkt;
+ 
+ 	/* connected device info */
+ 	unsigned int channel;
+@@ -1033,17 +1035,11 @@ static void dsi_update_dsc_timing(struct msm_dsi_host *msm_host, bool is_cmd_mod
+ 	slice_per_intf = dsc->slice_count;
+ 
+ 	total_bytes_per_intf = dsc->slice_chunk_size * slice_per_intf;
+-	bytes_per_pkt = dsc->slice_chunk_size; /* * slice_per_pkt; */
++	bytes_per_pkt = dsc->slice_chunk_size * msm_host->dsc_slice_per_pkt;
+ 
+ 	eol_byte_num = total_bytes_per_intf % 3;
+ 
+-	/*
+-	 * Typically, pkt_per_line = slice_per_intf * slice_per_pkt.
+-	 *
+-	 * Since the current driver only supports slice_per_pkt = 1,
+-	 * pkt_per_line will be equal to slice per intf for now.
+-	 */
+-	pkt_per_line = slice_per_intf;
++	pkt_per_line = slice_per_intf / msm_host->dsc_slice_per_pkt;
+ 
+ 	if (is_cmd_mode) /* packet data type */
+ 		reg = DSI_COMMAND_COMPRESSION_MODE_CTRL_STREAM0_DATATYPE(MIPI_DSI_DCS_LONG_WRITE);
+@@ -1211,7 +1207,7 @@ static void dsi_timing_setup(struct msm_dsi_host *msm_host, bool is_bonded_dsi)
+ 			 * TODO: Expand mipi_dsi_device struct to hold slice_per_pkt info
+ 			 *       and adjust DSC math to account for slice_per_pkt.
+ 			 */
+-			wc = msm_host->dsc->slice_chunk_size + 1;
++			wc = msm_host->dsc->slice_chunk_size * msm_host->dsc_slice_per_pkt + 1;
+ 
+ 		dsi_write(msm_host, REG_DSI_CMD_MDP_STREAM0_CTRL,
+ 			DSI_CMD_MDP_STREAM0_CTRL_WORD_COUNT(wc) |
+@@ -1870,8 +1866,13 @@ static int dsi_host_attach(struct mipi_dsi_host *host,
+ 	msm_host->lanes = dsi->lanes;
+ 	msm_host->format = dsi->format;
+ 	msm_host->mode_flags = dsi->mode_flags;
+-	if (dsi->dsc)
++	if (dsi->dsc) {
+ 		msm_host->dsc = dsi->dsc;
++		if (dsi->mode_flags & MIPI_DSI_MODE_DSC_ALL_SLICES_IN_PKT)
++			msm_host->dsc_slice_per_pkt = dsi->dsc->slice_count;
++		else
++			msm_host->dsc_slice_per_pkt = 1;
++	}
+ 
+ 	if (msm_host->format == MIPI_DSI_FMT_RGB101010) {
+ 		if (!msm_dsi_host_version_geq(msm_host, MSM_DSI_VER_MAJOR_6G,
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36536.c b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+index d7455bf9609a..745605df13cd 100644
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36536.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+@@ -529,7 +529,7 @@ static const struct panel_desc csot_pp8807hb1_1_desc = {
+ 	.format = MIPI_DSI_FMT_RGB101010,
+ 	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_CLOCK_NON_CONTINUOUS |
+ 		      MIPI_DSI_MODE_NO_EOT_PACKET | MIPI_DSI_MODE_VIDEO_BURST |
+-		      MIPI_DSI_MODE_LPM, /* 7.2.15: MIPI_DSI_MODE_DSC_ALL_SLICES_IN_PKT is a 7.3 DSI feature, not backported */
++		      MIPI_DSI_MODE_LPM | MIPI_DSI_MODE_DSC_ALL_SLICES_IN_PKT,
+ 	.dsc_cfg = &csot_pp8807hb1_1_dsc_cfg,
+ 	.modes = csot_pp8807hb1_1_modes,
+ 	.num_modes = ARRAY_SIZE(csot_pp8807hb1_1_modes),
+diff --git a/include/drm/drm_mipi_dsi.h b/include/drm/drm_mipi_dsi.h
+index b429acde4f71..b48426ef1328 100644
+--- a/include/drm/drm_mipi_dsi.h
++++ b/include/drm/drm_mipi_dsi.h
+@@ -136,6 +136,8 @@ struct mipi_dsi_host *of_find_mipi_dsi_host_by_node(struct device_node *node);
+ #define MIPI_DSI_CLOCK_NON_CONTINUOUS	BIT(10)
+ /* transmit data in low power */
+ #define MIPI_DSI_MODE_LPM		BIT(11)
++/* Pack all DSC slices of one line into a single packet (SM8750 panels). */
++#define MIPI_DSI_MODE_DSC_ALL_SLICES_IN_PKT	BIT(13)
+ /* transmit data ending at the same time for all lanes within one hsync */
+ #define MIPI_DSI_HS_PKT_END_ALIGNED	BIT(12)
+ 
