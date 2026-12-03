@@ -23,7 +23,7 @@
 | 项 | 值 |
 |---|---|
 | 时间 | 同批（发送成功回执 `已发送 OK`） |
-| **Message-ID** | **未捕获**（`send-mail-ustc.py` 每次重生 MID、不落日志，本次输出被 `tail` 截断） |
+| **Message-ID** | `<179630866936.3175234.9569113122711398222@mail.ustc.edu.cn>`（从 USTC **Sent Items** 箱回读：UID 498 / `Date: Thu, 03 Dec 2026 22:37:49 +0800`） |
 | Subject | `Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream on/off into a helper` |
 | To / Cc | Loic Poulain；Bryan O'Donoghue、Vladimir Zapolskiy、linux-media、linux-arm-msm、linux-kernel |
 | In-Reply-To | `<CAFEp6-2PjOg6wJ5SotsdGkkOvqeDHLbZo8w9s746LgfJTnpfvw@mail.gmail.com>` |
@@ -33,6 +33,7 @@
 ## 3. 纪律与待办
 
 - 两封均**纯 ASCII + AI 披露行**（`Prepared with AI assistance (pi coding agent); reviewed and edited by me.`）。
-- **教训（写入本轮）**：`send-mail-ustc.py` 每次重生 Message-ID 且无日志 ⇒ 今后发送必须 `| tee out/mail-<日期>/sent-<name>.log` 保存，否则 MID 不可追。
+- **教训（已用回读补救）**：`send-mail-ustc.py` 每次重生 Message-ID 且无日志 ⇒ 今后发送必须 `| tee out/mail-<日期>/sent-<name>.log` 保存；
+  **回读口径**：USTC 的已发送箱名 = **`Sent Items`**（UTF-7 别名 `&XfJT0ZAB-`），`imaplib` 按 `SINCE 03-Dec-2026` 取 `HEADER.FIELDS (SUBJECT MESSAGE-ID DATE)` 即可补回 MID（本轮 panel UID 497、m4c UID 498 两封都在）。
 - 待复核：panel 的 lore 归档（几分钟后重查）；m4c 的 MID 用 Subject 检索 INBOX/归档补回。
 - 未发：5 封 ping（12-09/12-10 触发条件未到）、panel A 案（未选）、其余草稿。
