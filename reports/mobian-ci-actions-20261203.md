@@ -34,3 +34,33 @@
 - 首选：上游 `qcom-linux` 的 **MR/MR 线程**（tiol 手排的队列）还是 issue `#61`？—— issue `#61` 是我们自己的 sm8750 提案串，**不该拿它当上游 6.12 的 bug 报**。
 - 更合适的是 `Mobian-team/devices/kernels/qcom-linux` 的 **issue 新建一条**（标题形如 `sdm845-6.12: CI rebase fails on 0033 Makefile context after 6.12.118`），或直接在失败的 pipeline/job 下留言（若开启）。
 - **这条我要你点头再发**（属外写；`#61` 里我们没有这条的语境）。
+
+---
+
+## 5. 2026-12-03 20:1x 执行结果（凭据到手后）
+
+**凭据**：`gitlab-token list` 显示 keyring 里有 `salsa.debian.org  xuqianhui  pat`；`curl /api/v4/user` = `xuqianhui` id **30840** ⇒ PAT 有效。
+⚠ 附带发现：`git-credential-keyring`（19:56 那版）仍查不到它 —— 该条目是 `org.freedesktop.Secret.Generic` schema（`host/server/kind=pat`），helper 只搜 `org.xuqianhui.git.credential`。本次推送改用 `GIT_ASKPASS` 走 `gitlab-token get`，未把 token 写进 URL/命令/仓库。
+
+| 动作 | 结果 | 证据 |
+|---|---|---|
+| ① 项目变量 `SALSA_CI_DISABLE_BUILD_PACKAGE_I386=1` | ✅ 已建（`env_var`, unprotected） | `GET /projects/120653/variables` |
+| ① Retry 三个失败 job（10743703/04/05） | ⚠ 已重跑 → 全部再红，**同一处 504** | 新 job 10766016/17/18，`gbp:error: … HTTP 504` 行 440/410/422 |
+| ② 推 `debian/watch` 补丁 | ✅ `48bccc6970e0..064079b8a8f0` 已推 `mobian-sm8750-7.2` | commit `064079b8a8f0`，`git apply --check` rc=0 |
+| ② 推送触发新 pipeline | 新 pipeline **1228977**（子 1228978）：`i386` 已不再出现（变量生效，失败 job 3→2），`test-build-any` / `test-build-all` = success，`build` / `build source` = **504 再红** | job 10766036 / 10766037 trace 行 422 / 440 |
+| ③ 上游 issue | **未发**（等用户点头） | — |
+
+### 5.1 504 的现测根因（不是「偶发网络」）
+
+- `gbp pull --ignore-branch --pristine-tar --track-missing` → `gbp:info: Fetching from default remote for each branch` → 60 s 后 `RPC failed; HTTP 504`。
+- 本机复现：对同一 fork，**定向 fetch**（`git fetch origin mobian-sm8750-7.2`，浅克隆）**5.5 s 成功**；而 **无 refspec 的 `git fetch origin`（= 全部分支）150 s 未完成**（`--dry-run` 亦然）。
+- fork 现有 **53 个分支**（多数是整棵内核历史）；`origin` 的 refspec 是 `+refs/heads/*:refs/remotes/origin/*` ⇒ salsa-ci 的默认远端 fetch 要把全部内核分支的增量一起协商，超过 GitLab 侧 60 s 上限 ⇒ 504。
+- 这也解释了为什么上游 `Mobian-team/qcom-linux` 的同款 pipeline 能绿：其对象共享、增量小。
+
+### 5.2 三条可选修法（都要改仓库/设置，等用户选）
+
+1. **收窄 fork 的 `remote.origin.fetch`**（治本）：把 CI 配置里的 fetch refspec 限到 `mobian-sm8750-7.2` —— 需改 `mobian-ci.yml@Mobian-team/packaging-tools`（别人的项目）或把本项目 `ci_config_path` 指到自仓文件再 `include` 它。
+2. **给 gbp pull 加 `--depth`**（gbp 支持 `--depth=N`，只「加深」浅克隆）：同样要改 CI 命令，无法用项目变量注入。
+3. **清理 fork 分支**（最省事但动仓库）：53 个分支里除 `mobian-sm8750-7.2` 外都是上游副本；删掉后默认 fetch 只剩一条。**属破坏性操作，需用户点头**。
+
+结论：**主机侧与凭据侧能做的已做完**；CI 转绿卡在「CI 定义不在本仓 + fork 分支多」这一层，不是我们能靠重试解决的。

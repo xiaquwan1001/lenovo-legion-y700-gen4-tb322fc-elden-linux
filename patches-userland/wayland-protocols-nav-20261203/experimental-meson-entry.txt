@@ -1,0 +1,3 @@
+# 投放时在 wayland-protocols/meson.build 的 experimental_protocols 字典里按字母序插入：
+	'xx-navigation-intent': {'v1': []},
+# （位置：'xx-keyboard-filter' 之后、'xx-session-management' 之前；本协议无依赖 XML）

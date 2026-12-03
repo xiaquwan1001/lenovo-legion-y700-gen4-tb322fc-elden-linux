@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<protocol name="xx_navigation_intent_v1">
+  <copyright>
+    Copyright © 2026 the navigation intent protocol authors
+
+    Permission is hereby granted, free of charge, to any person obtaining a
+    copy of this software and associated documentation files (the "Software"),
+    to deal in the Software without restriction, including without limitation
+    the rights to use, copy, modify, merge, publish, distribute, sublicense,
+    and/or sell copies of the Software, and to permit persons to whom the
+    Software is furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice (including the next
+    paragraph) shall be included in all copies or substantial portions of the
+    Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+    THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+    FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+    DEALINGS IN THE SOFTWARE.
+  </copyright>
+
+  <description summary="navigation intent and its availability">
+    This protocol carries two things between a compositor and a client: the
+    intent to go back or forward, sent by the compositor to the surface the
+    input was delivered to, and whether such an action would do anything,
+    sent by the client.
+
+    Neither of them is a gesture. How a compositor recognises a navigation
+    intent, and whether it recognises one at all, is compositor policy: an
+    edge swipe, a hardware back key, a mouse back button, a keyboard shortcut
+    or an accessibility device are all equally valid triggers, and none of
+    them appear in this protocol. A client does not have to bind this
+    protocol, a compositor does not have to offer it, and a compositor does
+    not have to turn every trigger it recognises into an intent.
+
+    Availability exists because only the client knows whether it has anywhere
+    to navigate to. A compositor that wants to claim an edge swipe for itself
+    has to decide, before the gesture ends, whether the swipe belongs to the
+    client; without an answer it can only guess, and the guess is wrong
+    exactly for the clients with the most navigation state.
+
+    This document adheres to the RFC 2119 when using words like "must",
+    "should", "may", etc.
+
+    Warning! The protocol described in this file is currently in the testing
+    phase. Backward compatible changes may be added together with the
+    corresponding interface version bump. Backward incompatible changes can
+    only be done by creating a new major version of the extension.
+  </description>
+
+  <interface name="xx_navigation_intent_manager_v1" version="1">
+    <description summary="global for navigation intent objects">
+      A global interface used to create navigation intent objects for
+      surfaces.
+    </description>
+
+    <request name="destroy" type="destructor">
+      <description summary="destroy the navigation intent manager">
+        Destroy the xx_navigation_intent_manager_v1 object. Objects created
+        through it remain valid.
+      </description>
+    </request>
+
+    <enum name="error">
+      <entry name="navigation_intent_exists" value="0"
+        summary="the surface already has a navigation intent object"/>
+    </enum>
+
+    <request name="get_navigation_intent">
+      <description summary="create a navigation intent object for a surface">
+        Create an object for the given wl_surface to receive navigation
+        intents delivered to that surface, and to report whether navigation
+        actions would do anything for it.
+
+        If the wl_surface already has a xx_navigation_intent_v1 object
+        associated, the navigation_intent_exists protocol error is raised.
+      </description>
+      <arg name="id" type="new_id" interface="xx_navigation_intent_v1"
+           summary="the new navigation intent object"/>
+      <arg name="surface" type="object" interface="wl_surface"
+           summary="the surface"/>
+    </request>
+  </interface>
+
+  <interface name="xx_navigation_intent_v1" version="1">
+    <description summary="navigation intent for a surface">
+      An additional interface to a wl_surface object which lets the compositor
+      deliver navigation intents to the client, and the client report whether
+      those intents would do anything.
+
+      The object describes one wl_surface and does not depend on any shell
+      protocol. A compositor delivers an intent on the object belonging to the
+      surface the input was delivered to, whether that surface is a toplevel, a
+      popup or an input-method surface.
+
+      If the associated wl_surface is destroyed, this object becomes inert
+      and should be destroyed.
+    </description>
+
+    <request name="destroy" type="destructor">
+      <description summary="destroy the navigation intent object">
+        Destroy the navigation intent object. No further intents are sent for
+        this surface, and the compositor must not rely on any availability
+        reported for it. This does not affect any other object and does not
+        claim or release any input.
+      </description>
+    </request>
+
+    <enum name="direction">
+      <description summary="navigation direction"/>
+      <entry name="back" value="0" summary="go back in the view's history"/>
+      <entry name="forward" value="1"
+             summary="go forward in the view's history"/>
+    </enum>
+
+    <enum name="availability">
+      <description summary="whether a direction would do anything"/>
+      <entry name="unavailable" value="0"
+             summary="the action would have no effect"/>
+      <entry name="available" value="1"
+             summary="the action is meaningful right now"/>
+    </enum>
+
+    <request name="set_availability">
+      <description summary="report whether a direction would do anything">
+        Tell the compositor whether performing the given direction would have
+        an effect for this surface's view at this time.
+
+        Until this request has been sent for a direction, the compositor must
+        assume that direction is unavailable, and may use the input for its
+        own purpose instead of sending an intent. A client should send this
+        for both directions after creating the object, and whenever its
+        navigation state changes.
+
+        A compositor may send an intent for a direction that is reported as
+        unavailable; a client must then ignore it. A client whose view spans
+        several surfaces should report the same availability for all of them;
+        what a compositor does with objects that disagree is unspecified.
+      </description>
+      <arg name="direction" type="uint" enum="direction"
+           summary="the navigation direction"/>
+      <arg name="availability" type="uint" enum="availability"
+           summary="whether the direction would do anything"/>
+    </request>
+
+    <event name="intent">
+      <description summary="the user asked to navigate">
+        The compositor has decided that the user asked to go back or forward,
+        and that this surface is the one the request belongs to.
+
+        The event is sent once per decision and describes the whole decision:
+        it carries no distance, velocity, progress or phase. A compositor that
+        lets a gesture be cancelled before it becomes an intent sends nothing,
+        and a client must not wait for a later event before acting.
+      </description>
+      <arg name="direction" type="uint" enum="direction"
+           summary="the navigation direction"/>
+    </event>
+  </interface>
+</protocol>
