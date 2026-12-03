@@ -86,7 +86,7 @@
 | # | 待办（一句话） | 状态 | 指针 |
 |---|---|---|---|
 | — | **已收口 48 项（前批 29 + 本批 19：T6、T38、T46–T48、T50、T52–T55、T59、T61–T66、T68）原文逐字下沉** | ✅ | `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` |
-| **T55** | droidloom 里 OSK 退格失效 | 🟡 **2026-12-03 根因锁定 + 修法 B 已上机**：OSK ⌫ 发 vk 私有顺序码 **174**，Android `android_keycode()` 只认 1–126/139/158/159 ⇒ 事件被拒（机判：`key 14` 删、`key 174` 两帧相同）。修件 = stevia 编辑键保留 evdev 码 `bc9f7ed0…`（14/28/方向键），已装并换会话、单栈 FAIL=0、container 在线；**余 = 真手指 P2/P3/P4**（Android ⌫ 删、桌面 ⌫ 仍删、Android Enter 生效） | `TASKS/next/T55.md`、`reports/t55-fixb-device-20261203.md` |
+| **T55** | droidloom 里 OSK 退格失效 | ✅ **2026-12-03 用户真机验收三条全过**（Android `⌫` 删、Android `Enter` 生效、桌面 foot `⌫` 仍删）。根因 = OSK 编辑键发 vk 私有顺序码 174（`PITFALLS #826`）；修件 `bc9f7ed0…` 在机 | `TASKS/next/T55.md`、`reports/t55-fixb-device-20261203.md` |
 | **T7** | 上游 DTS v10 在飞（v11 仅 cover 备料） | ⏸ upstream-gated（v10 在飞，v11 仅 cover 备料、不可发）；观察判据 = 至 2026-12-10 仍静默且 `qcom.yaml` 未取件 ⇒ 发一封 ping | `TASKS/next/T7.md` |
 | **T44** | droidloom 用户态「直接 Ubuntu 编译」立项 | 🟡 52 余三件已重编上机；余 = 真手指/输入实测 | `TASKS/next/T44.md` |
 | **T49** | 宿主 OSK 数字键盘没有「切回 9 键」入口 | ✅ **2026-12-03 用户验收通过**（🌐 布局菜单 → `Keypad`；9 键入口常显补丁在机） | `TASKS/next/T49.md` |

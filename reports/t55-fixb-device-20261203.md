@@ -39,3 +39,13 @@ ssh: cp -a /usr/bin/phosh-osk-stevia /root/phosh-osk-stevia.t98-1cff4249   # 回
 
 - 符号段因新增保留 15/28 平移 +1/+2（最大码 218 < 255）⇒ 理论无关功能；若出现「打字串位」才是它。
 - `src/pos-input-surface.c` 里补丁 08 的注释在本补丁后对 BackSpace 半过时；改它要动 01..13 的地盘，故意未改（建议另开 0002）。
+
+## 5. 验收结果（2026-12-03 用户真机确认）
+
+| 判据 | 结果 |
+|---|---|
+| P2 Android 搜索框按 OSK `⌫` | **通过**（删字生效） |
+| P4 Android 按 OSK `Enter` | **通过**（之前同一原因被吞，现在生效） |
+| P3 桌面 foot 按 OSK `⌫` | **通过**（keysym 语义未变的回归判据成立） |
+
+⇒ T55 结项；`PITFALLS #826` 为本轮新增（vk 私有顺序码 ≠ Android evdev keycode）。
