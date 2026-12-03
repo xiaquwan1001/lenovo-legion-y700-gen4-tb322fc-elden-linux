@@ -1,0 +1,12 @@
+# stevia dup-check (state=all, since=unlimited) run by worker lane 2026-12-03
+# endpoint: GET /api/v4/projects/19269/{issues,merge_requests}?search=<term>&state=all&per_page=100
+issues           search='dead code'                    http=200 hits=[95] at 04:41:13Z
+issues           search='unused'                       http=200 hits=[96,36] at 04:41:15Z
+issues           search='on_keypad_symbol_pressed'     http=200 hits=[127] at 04:41:16Z
+issues           search='keypad symbol'                http=200 hits=[127] at 04:41:16Z
+issues           search='callback'                     http=200 hits=[] at 04:41:16Z
+merge_requests   search='dead code'                    http=200 hits=[] at 04:41:17Z
+merge_requests   search='unused'                       http=200 hits=[161] at 04:41:18Z
+merge_requests   search='on_keypad_symbol_pressed'     http=200 hits=[344] at 04:41:20Z
+merge_requests   search='keypad symbol'                http=200 hits=[344] at 04:41:21Z
+merge_requests   search='callback'                     http=200 hits=[324,115,110] at 04:41:21Z

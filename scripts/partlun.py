@@ -59,6 +59,9 @@ _STOCK = {
 }
 
 TARGET_RE = re.compile(r"target\d+:\d+:(\d+)")
+# 新内核布局（mainline ufs）：target 段恒为 `target<host>:0:0`，LUN 挪到 SCSI 设备段
+# `0:0:0:4`（h:b:t:lun）⇒ 两个位置都要看，见 lun_from_sysfs()。
+DEV_RE = re.compile(r"/(\d+):(\d+):(\d+):(\d+)/block/")
 
 
 def build_map(table):
@@ -96,10 +99,22 @@ def lun_from_sysfs(dev, realpath=os.path.realpath):
     name = os.path.basename(dev.rstrip("/"))
     sysdir = "/sys/class/block/%s" % name
     real = realpath(sysdir)
-    m = TARGET_RE.search(real or "")
+    real = real or ""
+    t_lun = None
+    m = TARGET_RE.search(real)
     if m:
-        return int(m.group(1))
-    # 兜底：/sys/block/<name>/device 里没有 target 串时（不同内核布局），看 name 的兄弟
+        t_lun = int(m.group(1))
+    d_lun = None
+    md = DEV_RE.search(real)
+    if md:
+        d_lun = int(md.group(4))
+    # LUN 号只会出现在两个位置之一（另一个恒为 0）：旧布局在 target 段（target0:0:4/0:0:0:0），
+    # 新布局在 SCSI 设备段（target0:0:0/0:0:0:4）。非 0 者即真 LUN；两者皆 0 ⇒ LUN0。
+    for cand in (t_lun, d_lun):
+        if cand:
+            return cand
+    if t_lun == 0 or d_lun == 0:
+        return 0
     return None
 
 
@@ -163,8 +178,17 @@ def _selftest():
         "/sys/class/block/sda": "/sys/devices/platform/soc/1d84000.ufshc/host0/target0:0:0/0:0:0:0/block/sda",
         "/sys/class/block/nvme0n1": "/sys/devices/pci0000:00/0000:00:1d.0/nvme/nvme0/nvme0n1",
     }
-    ck("sysfs lun(sde)=4", lun_from_sysfs("/dev/sde", lambda p: fake[p]) == 4)
+    ck("sysfs lun(sde)=4（旧布局：LUN 在 target 段）",
+       lun_from_sysfs("/dev/sde", lambda p: fake[p]) == 4)
     ck("sysfs lun(sda)=0", lun_from_sysfs("/dev/sda", lambda p: fake[p]) == 0)
+    fake_new = {
+        "/sys/class/block/sde": "/sys/devices/platform/soc@0/1d84000.ufs/host0/target0:0:0/0:0:0:4/block/sde",
+        "/sys/class/block/sda": "/sys/devices/platform/soc@0/1d84000.ufs/host0/target0:0:0/0:0:0:0/block/sda",
+    }
+    ck("sysfs lun(sde)=4（新布局：LUN 在 SCSI 设备段，2026-12-03 实机布局）",
+       lun_from_sysfs("/dev/sde", lambda p: fake_new[p]) == 4)
+    ck("sysfs lun(sda)=0（新布局）",
+       lun_from_sysfs("/dev/sda", lambda p: fake_new[p]) == 0)
     ck("sysfs 非 UFS（nvme）判不出 -> None",
        lun_from_sysfs("/dev/nvme0n1", lambda p: fake[p]) is None)
 

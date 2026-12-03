@@ -44,7 +44,14 @@
 > ④ **sysroot 整包刷新（用户授权）**：真漂移在账不在库 —— lock 702 行/170 个包重复、debs 707 个含 181 个旧版、5 个包盘上仍是旧库；刷新后 **lock 525 行、0 重复**，phoc 与 stevia **不加 `-Wl,--allow-shlib-undefined`** 即链过；phoc 重编逐字节相同（`9e422d7b…`），stevia `7b5ff612…`→`e223f94a…`。快照 `out/sysroot-sid-arm64.bak-20261203`（已入 `versions/out-artifacts.tsv`）。`reports/sysroot-forky-refresh-20261203.md`。
 > ⑤ **bettbox 逐节点 GitLab 可达性（30 节点 × 3 目标，三遍自恢复）**：**14 可达 / 15 个 406 / 1 死节点**；406 严格按出口 **/24 段聚集**（`66.90.98/99.x`、`50.7.250.x`、`50.7.253.x`、`23.237.196.x`）；另一发现 = **`curl -A 'Mozilla/5.0'` 本身会被 WAF 判 406**（同节点同分钟内 python-urllib/真 Firefox 200，curl CLI UA 200）⇒ 以后判 GitLab 可达性别用浏览器 UA 的 curl。`reports/bettbox-gitlab-node-matrix-20261203.md`。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-03 12:0x CST（用户在场·上机轮；设备在 Linux、音频已恢复 Speaker））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-03 13:5x CST（自主循环轮：设备已回生产 boot_b、`--quick` 8 PASS/0 FAIL））
+
+> **★ 2026-12-03 13:0x–13:5x CST（用户授权投递后自主循环轮，父代理 + 3 lane）：**
+> ① **T82 `0001` 冷起复验 = GOOD**：`out/boot-elden-t82-fixdts-0001-rd.img`（sha `e28d0bf6…`，kernel `d3fb67f4…`/dtb `527203d4…`/64 MB 生产同代 ramdisk，段对账由父代理 `mkbootimg.read_image()`+`cmp` 复跑；DT 落地正面证据 = 设备 `/proc/device-tree/…/**power-domains` 8 B vs 生产槽 16 B）。 **12 样本×60 s**：boot_id 恒定、`Unhandled context fault`=0、`SMR mask`=22=基线、clk/ufs fail=0、`--failed`=0、回归 8P/0F/2S ⇒ 上一轮「未定因复位」**未复现**。音频半边 **SKIP 且定因** = droidloom 音频桥常驻（每 ~10 s 拉起 `pw-cat --playback … -`）⇒ sink monitor 地板 −37.4 dBFS、`audio-path-verdict` 安全门恒拒跑。trial record `20261203T045821Z-t82-0001-coldboot-20261203.json`；全账 `reports/t82-0001-coldboot-device-20261203.md`。
+> ② **A/B 槽健康门修好（新 PITFALLS #828）**：`/usr/local/sbin/partlun.py` **从未部署** ⇒ `slot-attr.py` 直接崩；部署后又发现 `lun_from_sysfs()` 只认旧布局（现役内核 LUN 在 `0:0:0:4` 段）⇒ `trial.sh gate` 恒 WARN，#152 的倒计时保护长期空转。修后 gate **OK**、`partlun.py --selftest PASS`（含新旧布局两例）。
+> ③ **投递两件已落地**（用户本轮授权）：stevia cleanup **MR !348**（`input-surface: Drop dead on_keypad_symbol_pressed()`，分支 `86aac6e`，描述已写；`Closes:` 改 `See:`）；phosh **#1329 实质结论 note `2955276`**（发前现跑 §43 桌面基线门 rc=0 取证）。
+> ④ **T80 AT-SPI 语义点选试点完成**（结论三分：纯语义点击成立 / GTK4 行仍不可语义激活 / phosh 自身无 extents）⇒ `reports/t80-atspi-pilot-20261203.md`，建议立项 `a11y-click` 与 `device-ctl kill-by-name`。
+> ⑤ 门：`check-doctor --fast` **FAIL=0 WARN=3**；`reports-orphan-check --check` **0 孤儿**（1114 篇）；设备写面 = 零写盘 `fastboot boot` + 已回 boot_b。
 
 > **★ 2026-12-03 11:2x–12:0x CST（父代理上机 + 两条主机 lane）：**
 > ① **T92 P8 判 PASS**：拖拽插桩并入 `patches-userland/phoc-t98-20261203/`（0002 判据日志 + 0003 调试诊断），横屏三档 40/80/160，

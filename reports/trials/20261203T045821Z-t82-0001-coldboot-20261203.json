@@ -1,0 +1,86 @@
+{
+  "label": "t82-0001-coldboot-20261203",
+  "ts": "2026-12-03T04:58:21Z",
+  "vk": "",
+  "image": "out/boot-elden-t82-fixdts-0001-rd.img",
+  "image_sha256": "e28d0bf6d3231d99a75b82bdeeb4c96a315989c74966af9eac2295ee47e7555b",
+  "manifest": "out/boot-elden-t82-fixdts-0001-rd.manifest",
+  "kernel_uts": "Linux version 7.3.6-debug-vk189-suspend-ga6726a2def8f",
+  "kernel_payload_sha256": "1604b219b22e6063dba286c277113c63322998a0575ad81bf49f76d37ba4253d",
+  "config_sha256": "22cc3294d0571bbadfe7956041ccce963ed31b4c33c3c92622eb46c99a05eb3f",
+  "dtb_packed_sha256": "527203d4c13278382e177ab69de004bf1d3286652e0f090a477b6ed46286e510",
+  "reset_type": "cold",
+  "deploy": "fastboot-boot",
+  "probe": "none",
+  "verdict": "GOOD",
+  "log_dir": "out/t82-coldboot-20261203-124301",
+  "note": "0001-only DT（gcc power-domains CX-only）：12 采样×60s（uptime 21→699s）boot_id 不变、context fault=0、SMR mask=22（baseline fastrpc 同数）、clk/ufs fail=0、--failed=0、回归 8P/0F/2S；音频判据 SKIP（droidloom-audio 常驻流把 sink monitor 地板抬到 -37 dBFS ⇒ audio-path-verdict 安全门拒跑）",
+  "probe_regression": {
+    "device": "TB322FC/elden",
+    "rc": 0,
+    "ok": true,
+    "logdir": "/home/xuqianhui/y700-elden/out/device-regression/20261203-125806",
+    "summary": {
+      "pass": 8,
+      "fail": 0,
+      "skip": 2
+    },
+    "checks": [
+      {
+        "name": "ssh",
+        "status": "PASS",
+        "detail": "ssh up（0s，root@192.168.7.1）"
+      },
+      {
+        "name": "session",
+        "status": "PASS",
+        "detail": "phoc=1 phosh=1 phosh-osk-stevia=1"
+      },
+      {
+        "name": "failed-units",
+        "status": "PASS",
+        "detail": "systemctl --failed = 0"
+      },
+      {
+        "name": "windows",
+        "status": "SKIP",
+        "detail": "0 个 toplevel ⇒ SKIP 不判 FAIL：空输出既不能证明「窗口在」，也不能证明「桌面坏了」"
+      },
+      {
+        "name": "screenshot",
+        "status": "PASS",
+        "detail": "grab.png 87153 B > 20000（只证出帧，不证「桌面正常」）"
+      },
+      {
+        "name": "topbar-color",
+        "status": "PASS",
+        "detail": "(952,20) 标定 (0,0,0) tol=16（竖屏 1904x3042 · 有窗口态）· pixel (952,20) = (0,0,0); want (0,0,0); tol 16; |Δ| = (0,0,0)"
+      },
+      {
+        "name": "a11y",
+        "status": "PASS",
+        "detail": "phosh 动作节点 209 个 ≥ 5"
+      },
+      {
+        "name": "audio",
+        "status": "PASS",
+        "detail": "Sink 含 Speaker: 60. 内置音频 Speaker playback       [vol: 0.18]"
+      },
+      {
+        "name": "lock-state",
+        "status": "PASS",
+        "detail": "state=no（原始证据见 lock-state.log）"
+      },
+      {
+        "name": "ui-row",
+        "status": "SKIP",
+        "detail": "未跑（--ui 才跑；会开 cc、约 1–2 分钟）"
+      }
+    ]
+  },
+  "probe_regression_json": "out/t82-coldboot-20261203-124301/regression.json",
+  "probe_pass": 8,
+  "probe_fail": 0,
+  "probe_skip": 2,
+  "probe_ok": true
+}

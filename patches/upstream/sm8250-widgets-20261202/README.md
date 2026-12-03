@@ -56,3 +56,30 @@ dry-run 的 `RCPT TO` 清单逐行核对（`logs/dry-run-0001-sm8250-widgets.txt
 - 未发送（`SEND.sh` 默认 dry-run；门 1 需 `scripts/send-approval.sh --approve`）。
 - 未动 `INDEX.md` / `TASKS/README.md` / `board-dts-conformance-20261201/`。
 - 回信草稿里 lore 链接是占位符，待本枚投出后替换。
+
+## 6. 重做时的硬要求（Mark Brown `2026-12-02T17:52:28Z`，INBOX UID `1723412689`）
+
+> 「If you do end up redoing this note that there's a description of this property in **audio-graph.yaml** that should be used.」
+
+**约束 = 任何后续重做（包含板系列携带的 `sm8750-sndcard` binding 枚）不得自撰 `widgets` 的 description，
+要用 `audio-graph.yaml` 里已有的那份措辞**（上游树实测位与现文如下，三棵树逐字一致：`build/elden-tree` @ `v7.4-rc3`、
+`wt/eas-capacity-20261202`、`wt/nt36536-20261201`）：
+
+```console
+$ sed -n '29,35p' Documentation/devicetree/bindings/sound/audio-graph.yaml
+  widgets:
+    description: |
+      User specified audio sound widgets.
+      Each entry is a pair of strings, the first being the type of
+      widget ("Microphone", "Line", "Headphone", "Speaker"), the
+      second being the machine specific name for the widget.
+    $ref: /schemas/types.yaml#/definitions/non-unique-string-array
+```
+
+**与本目录已投那枚的差异（重做时必须改掉）**：本目录 `0001-*.patch` 的 binding 行是
+`description: User specified audio sound widgets.`（单行，照 `qcom,apq8016-sbc-sndcard.yaml:51-53` 的写法）
+⇒ 重做时换成上面那份多行块（literal block scalar，含「pair of strings」的解释），`$ref` 仍用 `non-unique-string-array`。
+重做前用同一条 `sed` 命令对当时基线重取一次（防上游改字）。
+
+**不需回信**：该补丁已被 Srini NAK 且我方 `15:18:39Z` 已投撤回（Sent Items UID `1723786607`）；
+本轮只记账。若将来要回一句「noted, will use that wording」⇒ 属外发，需用户逐字放行（`scripts/send-approval.sh` 路径）。

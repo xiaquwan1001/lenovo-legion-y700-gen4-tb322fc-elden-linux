@@ -33,3 +33,9 @@ hunk `@@ -0,0 +1,136 @@` 行数不变（纯移动），Makefile hunk 不动。
 v10 之后第一次**因实质改动**的重发（板文件扩到 pcie/console 那一代，或 v12 折叠进板系列时）：
 用本文件替换该代的 2/2，再把 `Changes in vN` 里写一句「moved the i2c10 node before qupv3_2 for
 alphabetical ordering」。
+
+## 同批要带上的另一件（binding，不是 DTS）
+
+板系列扩到音频（`sound{}` dai-link）那一代时，**`widgets` 的 binding 变更随该代一起带**（不单投，
+= 已对 Srini NAK 承认的做法）；写法硬线与 `audio-graph.yaml` 现文 = `patches/upstream/sm8250-widgets-20261202/README.md` §6
+（Mark Brown `2026-12-02T17:52:28Z` 要求：沿用 `audio-graph.yaml` 已有的 description，不自撰）。
