@@ -6,14 +6,14 @@
 ## A. 需要你先裁决（挡住下游）
 | # | 裁决点 | 选项 | 影响 |
 |---|---|---|---|
-| A1 | **panel v3 4/4 应对**（Neil：「This is a hack, fix it in the core instead」） | ① A 案：保留守卫 + 说明契约变更应单独成补丁 + 愿另发（`out/mail-20261203/panel-v3-4of4-reply-A.txt`）；② **B 案（文稿 lane 推荐）**：撤回 4/4、保留 1/4–3/4 等取件，另开 v4 做 core（`…-reply-B.txt`） | **★技术前提更正（2026-12-03 22:4x，文稿 lane 自核 `drm_panel.c`）**：core 的 `prepare/enable` 确实是 void 且丢错误（行 661/679、763/780），但 **core 已用 `panel->prepared` 记住失败**（行 681）⇒ 「panel 侧守卫不可省」不成立，core 侧可实现 ⇒ **推荐 B 案**。发送前须重核 `drm-misc-next` 的 `drm_panel.c` 行号（本轮只在 mainline 验过） |
-| A2 | **发信总闸**：12-02「上游暂不发邮件」是否恢复 | 恢复 / 按系列逐个恢复 / 继续冻结 | 它挡住下面 B 全组 |
+| A1 ✅ | **panel v3 4/4 应对**（Neil：「This is a hack, fix it in the core instead」） | ① A 案：保留守卫 + 说明契约变更应单独成补丁 + 愿另发（`out/mail-20261203/panel-v3-4of4-reply-A.txt`）；② **B 案（文稿 lane 推荐）**：撤回 4/4、保留 1/4–3/4 等取件，另开 v4 做 core（`…-reply-B.txt`） | **★技术前提更正（2026-12-03 22:4x，文稿 lane 自核 `drm_panel.c`）**：core 的 `prepare/enable` 确实是 void 且丢错误（行 661/679、763/780），但 **core 已用 `panel->prepared` 记住失败**（行 681）⇒ 「panel 侧守卫不可省」不成立，core 侧可实现 ⇒ **推荐 B 案**。发送前须重核 `drm-misc-next` 的 `drm_panel.c` 行号（本轮只在 mainline 验过） |
+| A2 ✅ | **发信总闸**：12-02「上游暂不发邮件」是否恢复 | **已解除**（2026-12-03 用户：「今天开始邮件可以发」） | 已解除 |
 
 ## B. 纯外发（草稿已就绪，政策放行 + 你批准即可发）
 | # | 件 | 草稿 | 触发 |
 |---|---|---|---|
-| B1 | panel 4/4 回信（选中案后） | `panel-v3-4of4-reply-{A,B}.txt` | 立即可发 |
-| B2 | 回 Loic：camss v2 四条意见 | `m4c-loic-reply.txt` | 立即可发 |
+| B1 ✅ | panel 4/4 回信 | `panel-v3-4of4-reply-B.txt` | **已发 2026-12-03T14:37Z**，MID `<179630866361.3175134…>`，报备 `out/mail-20261203/SENT.md` §1 |
+| B2 ✅ | 回 Loic：camss v2 四条意见 | `m4c-loic-reply.txt` | **已发 2026-12-03T14:37:49Z**，MID `<179630866936.3175234…>`（Sent Items UID 498），报备同上 §2 |
 | B3 | A2 battmgr 第二封 ping | `ping-a2-battmgr.txt` | **2026-12-09 起**且线程仍无人类回帖 |
 | B4 | P3 gamma LUT 第二封 ping | `ping-p3-gamma-lut.txt` | 同上 |
 | ~~B5~~ | **M1-U6 q6v5_pas ping = ⛔ 撤回不发** | `ping-m1u6-pas.WITHHELD-20261203.txt` | **撞车**：Gopikrishna Garmidi 2026-11-27 已投同一 hunk（state=new / 0 回帖），语义与我方 v1 相同 ⇒ 先裁「合流/撤回」，不能再发「没人理」的 ping |
