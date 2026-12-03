@@ -287,3 +287,126 @@ P5 是**回归位**：实现时 `resolver_candidates` 里写成 `[ -x "$RESOLVEC
 **「无 host adb 时 check 恒红」这条也要记**：`check` 默认用宿主 `adb`，而 cell 的 `10.177.0.2:5555` 只在**平板自己的网络里**可达 ⇒ 在宿主上裸跑必然
 `[FAIL] 前置：10.177.0.2:5555 不在 adb devices`（rc=1，诚实 FAIL）。两种正确用法：① 在设备上跑（`/usr/local/sbin/…check`）② 宿主跑但把
 `DL_ADB` / `DL_NFT` 指到 ssh 包装器（本文 step 2 就是后者）。这一点建议后续给脚本加「未找到 cell 时提示这两种用法」的一句。
+
+---
+
+## §10 2026-12-03 17:38 重 boot 判据 = FAIL，与其修法（本轮追加）
+
+> 本节是**上一节设备窗 step 3 的实测结果 + 修法**。§0–§9 保持原样（那份记录的「机制/判据」结论不变，变的是下面三处）。
+
+### 10.1 现象（真机 journal，`journalctl -b 0 -u droidloom-cell-net`）
+
+```
+bash[1243]: [ ok ] cell adb 端点就绪：10.177.0.2:5555 device（等了 6s）
+bash[1243]: == 1/3 探测宿主可达 resolver
+bash[1243]: [ ok ] resolver = [warn] 没有探测到可达 resolver（TCP/53 全不通），退回第一个候选 223.5.5.5
+bash[1243]: 223.5.5.5（TCP/53 探测见上）
+bash[1243]: == 2/3 独立 nft 表（ip dl_dns_redirect）
+bash[7779]: /dev/stdin:4:60-60: Error: syntax error, unexpected '['
+bash[7779]: iifname "dlh1001" ip saddr 10.177.0.2 udp dport 53 dnat to [warn] 没有探测到可达 resolver…
+bash[1243]: [FAIL] nft 表建立失败
+systemd[1]: Failed to start droidloom-cell-net.service
+```
+
+### 10.2 主 bug 一句话根因
+
+`detect_resolver` 的 `warn` 写到了 **stdout**，被 `resolver=$(detect_resolver)` 当成取值吃进 `$RESOLVER` ⇒ nft 规则里出现 `dnat to [warn] …`，nft 语法错。**修法 = 诊断一律 `>&2`，只有最终取值走 stdout**，并在两个地方钉死这条约定：
+
+1. `detect_resolver` 内每个诊断语句都显式 `>&2`（`info …>&2` / `warn …>&2`）。
+2. `apply_nft_table` 入口加 `is_ipv4` 防呆：dnat 目标不是裸 IPv4 就拒绝建表并 `[FAIL]` 说明是哪个值（不会再把垃圾喂给 `nft -f -`）。
+3. `--selftest` 的 **R1/R2 回归组**（见 10.4）：夹具造「探测全不通」，断言 ① `$(detect_resolver)` 只拿到一个合法 IPv4 ② 建表文本里不含 `[` 与 `warn`。**这条已实测能红**：把 unverified 分支的 `>&2` 去掉，输出与上面 journal 一模一样：
+   `✗ R1 stdout = 单个合法 IPv4（$'[warn] 没有探测到可达 resolver…（未验证可达）\n202.38.64.18'）`、`✗ R2 规则文本无 warn`（7 红 / 44 通过）。
+
+为什么 boot 期会走「全不通」分支：那时 wlan0 还没起来，`resolvectl status` **没有 `Current DNS Server` 行**，候选表首项落到全局 `DNS Servers` 的 `223.5.5.5`——而本网封校外 DNS（`PITFALLS #831`），探测必然不通。所以旧逻辑的「退回第一个候选」在 boot 期等价于**必然拿一个不可达目标**。
+
+### 10.3 第二件：fallback 不再认准 223.5.5.5，也不再 FAIL 整个 unit
+
+新链路（`apply` step1/step2）：
+
+| 序 | 行为 | 达标条件 |
+|---|---|---|
+| 1 | 候选表按可信度排序：`resolvectl status` 的 **Current DNS Server**（全局→各 link）→ 各 link `DNS Servers` → `/etc/resolv.conf`；滤掉 `127.*`（含 127.0.0.53 stub）、`169.254.*`、`10.177.*` | — |
+| 2 | **有界重试**：每 `DL_RESOLVER_POLL`（默认 5 s）重取候选表并逐个探 TCP/53，上限 `DL_WAIT_RESOLVER`（默认 30 s，≤60） | 探到就胜出（boot 期等 link 起来 ⇒ 202.38.64.18，不再是 223.5.5.5） |
+| 3 | 等满仍不通 ⇒ 退回**候选表首项**（= 宿主配置里第一个非 stub 服务器），日志明确标「未验证可达」，并把 `UNVERIFIED` 写进 `/run/droidloom-cell-net.state` | `check` 的 info 行会复述「dnat 目标未验证可达」 |
+| 4 | 一个候选都没有 ⇒ **`[skip]` 不建表**，rc=0（unit 保持 `active`），理由同时进 journal / state 文件 / `check` info 行 | 不再 `[FAIL]`，也不静默成功 |
+
+SKIP 的依据（本轮实测，只读）：当前 boot **没有** `dl_dns_redirect` 表（`nft list ruleset \| grep -c dl_dns_redirect` = `0`），cell 三条探针仍全通——`ping 202.38.64.18` rc=0、`toybox nc 202.38.64.18 53` rc=0、`toybox nc wifi.vivo.com.cn 80` rc=0 ⇒ DNS 重定向确属加固，不是出网必要条件。
+
+### 10.4 `--selftest`：51 断言 / 0 失败（原 29）
+
+`./scripts/droidloom-cell-net.sh --selftest` → `selftest 结果：51 通过 / 0 失败` / `SELFTEST PASS`。10 组正例（S0 真 `nft -c` 语法、P1 冷启动、P2 幂等、P3 check 三连、P4 revert×2、P5 裸命令名 resolvectl、S1 无候选⇒SKIP、R1 stdout 纯度、R2 未验证退回、R3 boot 窗口保真）+ 4 组反例/对照（N2 无 default⇒check rc=1、N3 无 cell⇒apply rc=1、N4 旧目标重建、R4 宿主裸跑提示）。
+
+本轮新增/改写的关键断言：
+
+- **S1（原 N1 改写）**：无候选 ⇒ `rc=0` + `[skip]` + 不写表 + state 文件首字段 `SKIP` + `check` info 行带理由。旧行为（`rc=1` FAIL）已按新语义推翻。
+- **R1 回归（主 bug）**：`probe-down` 夹具下 `$(detect_resolver)` 的 stdout 必须是**单个合法 IPv4**、等于 `202.38.64.18`；诊断（`TCP/53 全不通`）必须在 stderr；stdout 不含 `warn`、不含 `[`。
+- **R2**：同一夹具跑整条 `apply` ⇒ `rc=0`、规则 `dnat to 202.38.64.18`、规则文本不含 `[` / `warn`、日志明说「未验证可达」。
+- **R3 boot 窗口保真**：夹具 `resolvectl-seq` 第一轮只给 `DNS Servers: 223.5.5.5 202.38.64.18`（无 Current 行，复刻 boot 形态）、`probe-late` 前两次探测不通 ⇒ 断言规则目标是 **202.38.64.18**、规则里**没有 223.5.5.5**、日志有「等了 1s」、候选表被读了 2 次（确实重试过）。
+- **R4**：「宿主上裸跑」分支打印两种正确用法，且不再误说「cell 没起」。
+- 夹具全部离线：新增 `DL_TCP53_PROBE`（探测二进制替身）、`DL_WAIT_RESOLVER/DL_RESOLVER_POLL`、`DL_STATE_FILE`、`DL_CELL_HOST_MARKER`；`probe_tcp53` 现读环境变量（不缓存成全局，否则同一进程内换夹具无效——本轮踩过）。
+
+真机侧另有一条语法证据：把修好后的规则文本（`dnat to 202.38.64.18`）灌 `nft -c -f -` ⇒ **rc=0**，事后 `nft list ruleset \| grep -c dl_dns_redirect` 仍 **0**（`-c` 不落表）。
+
+### 10.5 第三件：开机次序取证——cell 现在靠什么自启（只读）
+
+11-26 §9 的「cell 跨重启不自启」**已不成立**：本轮重 boot 后 cell 自己就绪（`droidloomctl status` = `cell u1001 is running … Android is ready`），没有任何人手工 `systemctl --user start droidloom.service`。
+
+链条（本轮实测读数，均为只读命令）：
+
+| 判据命令 | 读数 | 说明 |
+|---|---|---|
+| `loginctl show-user 1001 -p Linger` | `Linger=no` | **不是 linger** |
+| `loginctl list-sessions` | `c1  1001  xuqianhui1001  seat0  1295  user  tty7` | 有一路**图形登录会话**（`/etc/greetd/config.toml`：`[initial_session] user/xuqianhui1001`，`vt=7` 自动登录） |
+| `systemctl --user -M xuqianhui1001@ is-active graphical-session.target` | `active` | 与 11-26 §9 的「该 target inactive」**读数变了** |
+| `systemctl --user -M xuqianhui1001@ is-enabled droidloom.service` | `enabled`（`WantedBy=graphical-session.target`） | 会话 target 起来 ⇒ 它被拉起 |
+| `journalctl -b -2 -o short-monotonic \| grep -E 'droidloom'` | `12.387 Starting droidloom.service` → `12.397 Started droidloomd.service` → `14.01 Reached graphical-session.target` | user unit 的 `ExecStartPre=/usr/bin/systemctl start droidloomd.service` 先起 **droidloomd**（系统域；`systemctl is-enabled droidloomd` = `disabled`，即**不是开机自启项，是被这条拉起的**） |
+| `cat /etc/xdg/autostart/droidloom-cell.desktop` | `Exec=/usr/bin/systemctl --user start droidloom.service`，注释写着「works around T46: graphical-session.target stays inactive after a greetd restart, so the unit's WantedBy= never fires」 | 这是**为 T46 加的兜底**：greetd 重启导致 target 不达时靠 XDG autostart 补一枪 |
+| `systemctl is-enabled droidloomd` / `systemctl --failed` | `disabled` / `0 loaded units listed` | 系统域没有其它自启项 |
+| `systemctl --user -M xuqianhui1001@ list-units 'droidloom*'` | `droidloom.service active running`、`-recovery/-audio/-devices/-applications active`、3 个 `.socket` listening | cell 侧全套起来了；`droidloom-recovery.service`（`BindsTo/PartOf=droidloom.service`，`ExecStart=droidloomctl supervise --cell`）负责崩了重拉 |
+| `journalctl -b \| grep -c droidloom` | `240` | — |
+
+**结论（判据口径）**：现在靠 **greetd tty7 自动登录形成的图形会话** ⇒ `user@1001` → `graphical-session.target` → user `droidloom.service`（enabled）→ 其 `ExecStartPre=systemctl start droidloomd` → droidloomd 起 cell；`/etc/xdg/autostart/droidloom-cell.desktop` 是同一动作的兜底。**不是 linger（=no）、不是 socket 激活、不是 droidloomd 自身 enabled（=disabled）**。
+与 11-26 §9 的冲突解释：当时读到的是 `graphical-session.target` **inactive** 的窗口（target 不在 ⇒ `WantedBy=` 不触发）；本轮 boot 该 target **active**，链自然成立。要重测这一条，判据就是上表第一行的 `is-active graphical-session.target`——它 red 时 cell 才真的不自启。
+
+另有一条本轮观察（未改，记在案）：`droidloom-cell-net.service` 现在是 `disabled` / `inactive`（`/etc/systemd/system/multi-user.target.wants/` 无该 symlink，`systemctl --failed` = 0，`Result=success`）。即上面那次 FAIL 之后有人把它 `disable` + `reset-failed` 了。修好的脚本要生效，设备窗里得重新 copy 脚本 + `enable --now`（见 10.7）。
+
+### 10.6 `check` 在宿主裸跑：从「误导的 FAIL」改成「带正确用法的 FAIL」
+
+在**非 cell 宿主**上跑 `check`，默认 `adb` 看不到 `10.177.0.2:5555`（诚实 FAIL，因为 cell 的 adb 端点只在平板自己的网络里）。现在同一个 FAIL 后面会跟：
+
+```
+[info] 本机不是 cell 宿主（无 /etc/droidloom/cell.json）：cell 的 10.177.0.2:5555 只在平板自己的网络里可达，宿主裸跑看不到它是正常的
+       两种正确用法：
+       ① 在平板上跑：ssh root@192.168.7.1 /usr/local/sbin/droidloom-cell-net.sh check
+       ② 在宿主跑，把 adb/nft 指到 ssh 包装器：
+          printf '#!/bin/sh\nexec ssh root@192.168.7.1 adb "$@"\n' > /tmp/adb-elden && chmod +x /tmp/adb-elden
+          printf '#!/bin/sh\nexec ssh root@192.168.7.1 nft "$@"\n' > /tmp/nft-elden && chmod +x /tmp/nft-elden
+          DL_ADB=/tmp/adb-elden DL_NFT=/tmp/nft-elden ./scripts/droidloom-cell-net.sh check
+```
+
+判定口径 = `on_cell_host`（`/etc/droidloom/cell.json` 存在，或 PATH 里有 `droidloomctl`；夹具口 = `DL_CELL_HOST_MARKER`）。在 cell 宿主上仍走原来的「先起 cell」提示（N3 断言仍在守）。
+
+### 10.7 设备窗要重跑的三条（本轮全部只读，未改设备）
+
+```bash
+# ① 装修好的脚本（unit 内容也变了注释与等待预算说明，一并更新），并重新 enable
+scripts/device-ctl put scripts/droidloom-cell-net.sh /usr/local/sbin/droidloom-cell-net.sh --mode 755
+scripts/device-ctl put scripts/systemd/droidloom-cell-net.service /etc/systemd/system/droidloom-cell-net.service --mode 644 --owner root:root
+ssh root@192.168.7.1 'systemctl daemon-reload && systemctl enable --now droidloom-cell-net.service && systemctl is-enabled droidloom-cell-net.service'
+
+# ② 首跑判据：必须 `active (exited)`、无 failed、表在（或明确 [skip]）
+ssh root@192.168.7.1 'systemctl status droidloom-cell-net.service --no-pager | head -8; systemctl --failed --no-pager; journalctl -b -u droidloom-cell-net --no-pager | tail -20; nft list ruleset | grep -c dl_dns_redirect'
+
+# ③ 重建 boot 判据（这一步要用户点头，会中断桌面 1–2 min）
+ssh root@192.168.7.1 'systemctl reboot'
+# 回来只看三行：journal 里有 `resolver = 202.38.64.18（TCP/53 探测通过）` 或 `[skip]`，且 `systemctl --failed` 为空
+ssh root@192.168.7.1 'journalctl -b -u droidloom-cell-net --no-pager | grep -E "resolver = |\[skip\]|FAIL"; systemctl --failed --no-pager'
+```
+
+（`check` 在宿主侧仍走 `DL_ADB`/`DL_NFT` 包装器口径，见 10.6。）
+
+### 10.8 仍未解决 / 风险
+
+1. **未验证退回目标**（10.3 第 3 步）：若宿主配置首项真的不可达，dnat 到它会让 cell 的 DNS 反而变差（黑洞）。当前只在「连候选表都探不通」时发生，且日志/`check` 都标「未验证可达」；彻底解法是上游 DhcpResponder 别再硬编码 DNS（denialwm/droidloom#48），本件那时可整件删除。
+2. `result=` 语义变了（无候选 ⇒ SKIP 而非 FAIL）：`systemctl --failed` 不再能反映「表没建成」，要看 `check` 的 info 行或 `nft list ruleset`。
+3. 本节对 11-26 §9 的推翻只基于**本轮读数**（`graphical-session.target` active）与 `/etc/xdg/autostart/droidloom-cell.desktop` 的存在；若哪天 greetd 重启后 target 又不达，兜底是那条 autostart，再失效才回到「不自启」。

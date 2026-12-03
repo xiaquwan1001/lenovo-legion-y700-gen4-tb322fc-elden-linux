@@ -26,10 +26,16 @@
 #   rm -f /etc/systemd/system/droidloom-cell-net.service && systemctl daemon-reload
 #   （单独删残留表：nft delete table ip dl_dns_redirect）
 #
-# 已知前置（不在本 unit 范围）：重 boot 后 cell 自身不一定自启 —— cell 起停件在 user 1001 的
-#   user manager（`WantedBy=graphical-session.target`，本栈该 target inactive，2026-11-26 §9）。
-#   cell 没起时本 unit 会在 step0 超时并 `failed`，日志里会打印起 cell 的那条命令；
-#   起 cell 后 `systemctl restart droidloom-cell-net.service` 即可。
+# 已知前置（不在本 unit 范围）：重 boot 后 cell 自身**由图形会话拉起**——greetd tty7 自动登录
+#   ⇒ user@1001 → graphical-session.target → user `droidloom.service`（enabled）→
+#   `ExecStartPre=systemctl start droidloomd.service` → droidloomd 起 cell；`/etc/xdg/autostart/
+#   droidloom-cell.desktop` 另有一条 `systemctl --user start droidloom.service`（解 T46 的兜底）。
+#   2026-11-26 §9 「cell 跨重启不自启」已不成立（Linger=no 也能起，靠的是这条会话链）。
+#
+# 退出语义（2026-12-03 重 boot FAIL 后改定）：**只有真错才 FAIL**。宿主当轮没有可用的 dnat 目标时
+#   脚本 `[skip]` 建表并以 rc=0 退出（DNS 重定向只是加固，不是出网必要条件 ⇒ unit 保持 active）；
+#   SKIP 的理由落 `/run/droidloom-cell-net.state`，`check` 会把它打在 info 行。
+#   宿主网络就绪后补表：`systemctl restart droidloom-cell-net.service`（重跑 apply 是幂等的）。
 
 [Unit]
 Description=droidloom cell outbound keep-alive (independent nft DNS redirect + cell wifi connect)
@@ -43,7 +49,7 @@ RemainAfterExit=yes
 # 脚本自带幂等：已就位时 apply 只打印「幂等跳过」并 rc=0（重复 start/restart 安全）
 ExecStart=/bin/bash /usr/local/sbin/droidloom-cell-net.sh apply
 ExecStop=/bin/bash /usr/local/sbin/droidloom-cell-net.sh revert
-# 等待预算 = 脚本 step0 的 180s 等 cell + 各步探测，留足余量
+# 等待预算 = 脚本 step0 的 180s 等 cell + step1 的 30s 有界重探（DL_WAIT_RESOLVER）+ 各步探测，留足余量
 TimeoutStartSec=300
 TimeoutStopSec=90
 

@@ -15,7 +15,15 @@
 #   scripts/droidloom-cell-net.sh apply      # 幂等：等 cell adb → 独立 nft 表 → cell wifi
 #   scripts/droidloom-cell-net.sh check      # ① 默认路由（main + table wlan0）② 出网探针 ③ adb device
 #   scripts/droidloom-cell-net.sh revert     # 删独立 nft 表；cell 侧不写 /data ⇒ 无需撤
-#   scripts/droidloom-cell-net.sh --selftest # 离线自检（假 adb/nft 夹具，不碰设备）
+#   scripts/droidloom-cell-net.sh --selftest # 离线自检（假 adb/nft/探测夹具，不碰设备）
+#
+# check 的两个正确用法（cell 的 10.177.0.2:5555 只在平板自己的网络里可达）：
+#   ① 在平板上跑：ssh root@192.168.7.1 /usr/local/sbin/droidloom-cell-net.sh check
+#   ② 在宿主跑、把 adb/nft 指到 ssh 包装器：DL_ADB=/tmp/adb-elden DL_NFT=/tmp/nft-elden …check
+#   （宿主上裸跑必然 `[FAIL] 前置：10.177.0.2:5555 不在 adb devices`——诚实 FAIL，脚本会打印这两条用法）
+#
+# 输出约定（2026-12-03 重 boot FAIL 的根因）：**诊断一律 stderr，只有最终取值走 stdout**。
+#   取值函数（detect_resolver）的 stdout 只允许一个 IPv4；`$()` 抓取值时因此不会被 `[warn] …` 污染。
 #
 # 安装（父代理设备窗；设备上没有仓库检出，脚本落 /usr/local/sbin —— 与 rootfs/elden-adsp.service
 #   的 /usr/local/sbin/elden-start-adsp 同口径）：
@@ -30,7 +38,8 @@
 #
 # 环境覆盖（也用于 --selftest 夹具）：DL_SERIAL DL_IFACE DL_CELL_IP DL_SSID DL_SECURITY
 #   DL_ADB DL_NFT DL_RESOLVECTL DL_RESOLV_CONF DL_RESOLVER DL_ADB_USER DL_WAIT_ADB DL_WAIT_POLL
-#   DL_CONNECT_TRIES DL_CONNECT_WAIT
+#   DL_CONNECT_TRIES DL_CONNECT_WAIT DL_WAIT_RESOLVER DL_RESOLVER_POLL DL_TCP53_PROBE
+#   DL_STATE_FILE DL_CELL_HOST_MARKER
 #
 # 硬边界：本脚本对设备（cell / 宿主内核）只做三件事——加/删自己那张 nft 表、`cmd wifi connect-network`
 #   重新启用**已存在**的 "Droidloom" 网络、`adb connect` 自己那条端点。不改 /etc、不装包、不重启。
@@ -55,6 +64,13 @@ WAIT_ADB=${DL_WAIT_ADB:-180}
 WAIT_POLL=${DL_WAIT_POLL:-3}
 CONNECT_TRIES=${DL_CONNECT_TRIES:-3}
 CONNECT_WAIT=${DL_CONNECT_WAIT:-5}
+# boot 期 resolvectl 常常还没有 `Current DNS Server`（wlan0 未起），候选表首项会落到全局
+# `DNS Servers` 的 223.5.5.5 —— 本网封校外 DNS（PITFALLS #831）⇒ 必须**有界重试**等 link 起来，
+# 而不是拿第一个候选直接建表。
+WAIT_RESOLVER=${DL_WAIT_RESOLVER:-30}
+RESOLVER_POLL=${DL_RESOLVER_POLL:-5}
+# SKIP 建表的原因落这个文件，`check` 的 info 行从它取理由（/run 在重启后自清）
+STATE_FILE=${DL_STATE_FILE:-/run/droidloom-cell-net.state}
 
 # cell 侧出网探针：前两条是裸 IP（不依赖 DNS），第三条要走 DNS（= captive 探针端点）
 PROBE_DNS_FREE_IP=202.38.64.18
@@ -71,6 +87,15 @@ ok()   { printf '[ ok ] %s\n' "$*"; }
 bad()  { printf '[FAIL] %s\n' "$*"; }
 info() { printf '[info] %s\n' "$*"; }
 warn() { printf '[warn] %s\n' "$*"; }
+skip() { printf '[skip] %s\n' "$*"; }
+
+is_ipv4() { printf '%s' "$1" | grep -qE '^([0-9]{1,3}\.){3}[0-9]{1,3}$'; }
+
+# 本机是不是 cell 宿主（= 平板自己）。宿主上跑 check 时用它区分「cell 没起」与「看错机器」。
+on_cell_host() {
+	if [ -n "${DL_CELL_HOST_MARKER:-}" ]; then [ -e "$DL_CELL_HOST_MARKER" ]; return; fi
+	[ -e /etc/droidloom/cell.json ] || command -v droidloomctl >/dev/null 2>&1
+}
 
 # ---------------------------------------------------------------- 基本动作
 
@@ -88,12 +113,21 @@ cell() { adb_run -s "$SERIAL" shell "$1"; }
 # 探针：把 stdout/stderr 吞掉只看 rc（结果不值得刷屏）
 probe_cell() { cell "$1" >/dev/null 2>&1; }
 
-probe_tcp53() { timeout 3 bash -c "exec 3<>/dev/tcp/$1/53" 2>/dev/null; }
+# 夹具口子 DL_TCP53_PROBE：用外部命令替代 TCP/53 直连（selftest 必须离线可判）。
+# 每次调用都现读环境变量（不缓存成全局）：selftest 在同一进程内两次换夹具，缓存会失效。
+probe_tcp53() {
+	if [ -n "${DL_TCP53_PROBE:-}" ]; then "$DL_TCP53_PROBE" "$1" >/dev/null 2>&1; return $?; fi
+	timeout 3 bash -c "exec 3<>/dev/tcp/$1/53" 2>/dev/null
+}
 
+# 候选 resolver，按「可信度」排序：resolvectl 的 Current DNS Server（全局→各 link）→ 各 link 的
+# DNS Servers → /etc/resolv.conf。过滤掉 stub（127.*）、link-local、以及 cell 自己的 10.177.* 网段。
 resolver_candidates() {
+	local st
+	st=$("$RESOLVECTL" status 2>/dev/null)
 	{
-		command -v "$RESOLVECTL" >/dev/null 2>&1 && "$RESOLVECTL" status 2>/dev/null |
-			sed -n 's/.*\(Current DNS Server\|DNS Servers\):[[:space:]]*//p'
+		printf '%s\n' "$st" | sed -n 's/.*Current DNS Server:[[:space:]]*//p'
+		printf '%s\n' "$st" | sed -n 's/.*DNS Servers:[[:space:]]*//p'
 		[ -r "$RESOLV_CONF" ] && sed -n 's/^nameserver[[:space:]]\+//p' "$RESOLV_CONF"
 	} | tr -s ' \t' '\n' |
 		grep -E '^([0-9]{1,3}\.){3}[0-9]{1,3}$' |
@@ -101,26 +135,38 @@ resolver_candidates() {
 		awk '!seen[$0]++'
 }
 
-# 取一个**可达**的 resolver：先探测各候选的 TCP/53，第一个通的胜出；
-# 都不通（或探测不了）时退回第一个候选并 warn；一个候选都没有 ⇒ rc=1（apply 直接失败）。
+# 取一个 resolver。stdout **只输出一个 IPv4**（唯一被 `$()` 抓的东西）；所有诊断走 stderr。
+# 语义：① 候选表里第一个 TCP/53 通的胜出（有界重试 WAIT_RESOLVER，等 boot 期 link 起来）；
+#       ② 等满了都不通 ⇒ 退回候选表首项（= 宿主配置的第一个非 stub 服务器，未验证）；
+#       ③ 一个候选都没有 ⇒ rc=1（调用方据此 SKIP 建表，不 FAIL unit）。
+# 为什么不用全局变量回传「可达/未验证」：函数在 `$()` 里跑 = 子 shell，赋值传不回父进程；
+# 调用方改用「拿到值后再 probe 一次」自己判（见 cmd_apply）。
 detect_resolver() {
 	if [ -n "${DL_RESOLVER:-}" ]; then
 		printf '%s\n' "$DL_RESOLVER"
 		return 0
 	fi
-	local first='' c
-	for c in $(resolver_candidates); do
-		[ -n "$first" ] || first=$c
-		if probe_tcp53 "$c"; then
-			printf '%s\n' "$c"
-			return 0
-		fi
+	local first='' c waited=0
+	while :; do
+		first=''
+		for c in $(resolver_candidates); do
+			[ -n "$first" ] || first=$c
+			if probe_tcp53 "$c"; then
+				info "TCP/53 通：$c（等了 ${waited}s）" >&2
+				printf '%s\n' "$c"
+				return 0
+			fi
+		done
+		[ "$waited" -ge "$WAIT_RESOLVER" ] && break
+		sleep "$RESOLVER_POLL"
+		waited=$((waited + RESOLVER_POLL))
 	done
 	if [ -n "$first" ]; then
-		warn "没有探测到可达 resolver（TCP/53 全不通），退回第一个候选 $first"
+		warn "没有探测到可达 resolver：TCP/53 全不通（等了 ${WAIT_RESOLVER}s），退回宿主配置里的第一个非 stub 服务器 $first（未验证可达）" >&2
 		printf '%s\n' "$first"
 		return 0
 	fi
+	warn "宿主配置里没有任何非 stub resolver 候选（resolvectl status 与 $RESOLV_CONF 都空/全被过滤，等了 ${WAIT_RESOLVER}s）" >&2
 	return 1
 }
 
@@ -130,6 +176,11 @@ nft_table_dump() { "$NFT" list table ip "$TABLE" 2>/dev/null; }
 
 apply_nft_table() {
 	local resolver=$1 desired cur
+	# 防呆：规则文本里的 dnat 目标只允许裸 IPv4。取值链路一旦再被诊断文本污染，这里先拦住。
+	if ! is_ipv4 "$resolver"; then
+		bad "拒绝把非 IPv4 值写进 nft 规则（dnat 目标 = '$resolver'）"
+		return 1
+	fi
 	desired=$(cat <<-EOF
 	table ip $TABLE {
 		chain prerouting {
@@ -204,24 +255,55 @@ ensure_cell_wifi() {
 	return 1
 }
 
+# SKIP 建表：DNS 重定向只是加固，不是 cell 出网的必要条件（实测重 boot 后无此表探针仍 3/3 通）。
+# 因此「没有可用 dnat 目标」必须让 unit 保持 active（rc=0），并把理由同时写进 journal、state 文件与 `check` 的 info 行。
+skip_nft() {
+	local why=$1
+	skip "$why"
+	info "SKIP 合理性：DNS 重定向只是加固，不是出网必要条件（重 boot 后无此表，cell 探针仍 3/3 通）"
+	info "本 unit 仍记 active（不是 FAIL）；宿主网络就绪后补表 = systemctl restart droidloom-cell-net.service"
+	if ! printf 'SKIP\t%s\t%s\n' "$(date -Is 2>/dev/null || echo unknown)" "$why" >"$STATE_FILE" 2>/dev/null; then
+		warn "写不进 SKIP 状态文件 $STATE_FILE（不影响本次结果；check 会按「表不在」报）"
+	fi
+	return 0
+}
+
 cmd_apply() {
-	local resolver rc=0
+	local resolver='' why='' unverified=0 rc=0
 	step "0/3 等 cell adb 端点"
 	wait_cell || return 1
 
-	step "1/3 探测宿主可达 resolver"
-	resolver=$(detect_resolver) || {
-		bad "找不到任何 resolver 候选（resolvectl status / $RESOLV_CONF 都空，或全被过滤）"
-		warn "回退：无规则可回退（本步未写任何东西）。排查 = resolvectl status / cat $RESOLV_CONF；可用 DL_RESOLVER=<ip> 指定"
-		return 1
-	}
-	ok "resolver = $resolver（TCP/53 探测见上）"
+	step "1/3 探测宿主可达 resolver（有界重试 ${WAIT_RESOLVER}s，每 ${RESOLVER_POLL}s 重探）"
+	if resolver=$(detect_resolver); then
+		if [ -n "${DL_RESOLVER:-}" ]; then
+			why='DL_RESOLVER 显式指定（不做探测）'
+		elif probe_tcp53 "$resolver"; then
+			why='TCP/53 探测通过'
+		else
+			unverified=1
+			why="TCP/53 全不通（等满 ${WAIT_RESOLVER}s），退回宿主配置里的第一个非 stub 服务器——未验证可达"
+		fi
+		ok "resolver = $resolver（$why）"
+	else
+		resolver=''
+	fi
 
 	step "2/3 独立 nft 表（ip $TABLE）"
-	apply_nft_table "$resolver" || {
+	if [ -z "$resolver" ]; then
+		skip_nft "宿主没有任何非 stub resolver 候选（resolvectl status 与 $RESOLV_CONF 都空/全被过滤，等满 ${WAIT_RESOLVER}s）⇒ 无可用的 dnat 目标"
+	elif apply_nft_table "$resolver"; then
+		if [ "$unverified" = 1 ]; then
+			warn "dnat 目标是**未验证可达**的 $resolver：宿主网络就绪后 restart 本 unit 让目标回到探测路径"
+			if ! printf 'UNVERIFIED\t%s\t%s\t%s\n' "$(date -Is 2>/dev/null || echo unknown)" "$resolver" "$why" >"$STATE_FILE" 2>/dev/null; then
+				warn "写不进状态文件 $STATE_FILE（不影响本次结果）"
+			fi
+		else
+			rm -f "$STATE_FILE" 2>/dev/null
+		fi
+	else
 		warn "回退：$NFT delete table ip $TABLE 2>/dev/null; systemctl stop droidloom-cell-net.service"
 		return 1
-	}
+	fi
 
 	step "3/3 cell 侧 wifi 网络（$SSID / $SECURITY）"
 	ensure_cell_wifi || {
@@ -242,9 +324,19 @@ cmd_check() {
 	local rc=0 main_routes net_routes line dev_line probes_fail=0
 
 	if ! adb_run devices | awk -v s="$SERIAL" '$1==s && $2=="device"' | grep -q .; then
-		bad "前置：$SERIAL 不在 adb devices 里（cell 没起 / adb server 没起）⇒ 其余判据无法测"
+		bad "前置：$SERIAL 不在 adb devices 里（cell 没起 / adb server 没起 / 这里不是 cell 宿主）⇒ 其余判据无法测"
 		adb_run devices | sed 's/^/       /'
-		warn "先起 cell：droidloomctl status；su - xuqianhui1001 -c 'systemctl --user start droidloom.service'"
+		if on_cell_host; then
+			warn "先起 cell：droidloomctl status；su - xuqianhui1001 -c 'systemctl --user start droidloom.service'"
+		else
+			info "本机不是 cell 宿主（无 /etc/droidloom/cell.json）：cell 的 $SERIAL 只在平板自己的网络里可达，宿主裸跑看不到它是正常的"
+			say  "       两种正确用法："
+			say  "       ① 在平板上跑：ssh root@192.168.7.1 /usr/local/sbin/droidloom-cell-net.sh check"
+			say  "       ② 在宿主跑，把 adb/nft 指到 ssh 包装器："
+			say  "          printf '#!/bin/sh\nexec ssh root@192.168.7.1 adb \"\$@\"\n' > /tmp/adb-elden && chmod +x /tmp/adb-elden"
+			say  "          printf '#!/bin/sh\nexec ssh root@192.168.7.1 nft \"\$@\"\n' > /tmp/nft-elden && chmod +x /tmp/nft-elden"
+			say  "          DL_ADB=/tmp/adb-elden DL_NFT=/tmp/nft-elden $0 check"
+		fi
 		return 1
 	fi
 
@@ -307,8 +399,15 @@ cmd_check() {
 	step "附加读数（不作闸）：持久化件现状"
 	if line=$(nft_table_dump) && [ -n "$line" ]; then
 		info "nft 表 ip $TABLE 在：$(printf '%s\n' "$line" | grep -o 'dnat to [0-9.]*' | sort -u | tr '\n' ' ')"
+		if [ -r "$STATE_FILE" ] && grep -q '^UNVERIFIED' "$STATE_FILE"; then
+			info "dnat 目标未验证可达（apply 当轮 TCP/53 全不通）：$(cut -f3- "$STATE_FILE" 2>/dev/null)"
+			info "宿主网络就绪后补验 = systemctl restart droidloom-cell-net.service"
+		fi
+	elif [ -r "$STATE_FILE" ]; then
+		info "nft 表 ip $TABLE 不在：apply 本轮 SKIP（理由：$(cut -f2- "$STATE_FILE" 2>/dev/null)）"
+		info "SKIP 不阻塞出网（DNS 重定向只是加固）；宿主网络就绪后补表 = systemctl restart droidloom-cell-net.service"
 	else
-		warn "nft 表 ip $TABLE 不在（apply / unit 未跑）"
+		info "nft 表 ip $TABLE 不在（apply / unit 未跑，或已被 revert）"
 	fi
 
 	[ "$rc" = 0 ] && ok "check 全绿（① 路由 ② 出网 ③ adb）" || bad "check 有红项（rc=$rc）"
@@ -319,6 +418,7 @@ cmd_check() {
 
 cmd_revert() {
 	step "删除独立 nft 表 ip $TABLE"
+	rm -f "$STATE_FILE" 2>/dev/null
 	if "$NFT" list table ip "$TABLE" >/dev/null 2>&1; then
 		if "$NFT" delete table ip "$TABLE"; then
 			ok "已删除 table ip $TABLE"
@@ -370,6 +470,15 @@ st_expect_grep_rev() { # name pattern file
 	else
 		printf '    ✓ %s：未命中 %q\n' "$1" "$2"
 		st_pass=$((st_pass + 1))
+	fi
+}
+st_expect_ipv4() { # name value
+	if is_ipv4 "$2" && [ "$(printf '%s' "$2" | wc -l)" = 0 ]; then
+		printf '    ✓ %s：%s\n' "$1" "$2"
+		st_pass=$((st_pass + 1))
+	else
+		printf '    ✗ %s：取值不是单个 IPv4（%q）\n' "$1" "$2"
+		st_fail=$((st_fail + 1))
 	fi
 }
 
@@ -429,7 +538,7 @@ FX
 }
 
 selftest() {
-	local rc
+	local rc out
 	ST_TMP=$(mktemp -d) || { echo "mktemp 失败" >&2; return 2; }
 	trap 'rm -rf "$ST_TMP"' EXIT
 	local tmp=$ST_TMP
@@ -441,9 +550,39 @@ selftest() {
 	printf '#!/bin/bash\necho "Global"\necho "  Current DNS Server: 127.0.0.53"\necho "         DNS Servers: 127.0.0.53"\n' >"$tmp/resolvectl-stub"
 	printf '#!/bin/bash\necho "Global"\necho "  Current DNS Server: 202.38.64.18"\necho "         DNS Servers: 223.5.5.5 202.38.64.18"\n' >"$tmp/resolvectl-real"
 	printf '#!/bin/bash\nexit 0\n' >"$tmp/resolvectl-empty"
-	chmod 755 "$tmp"/resolvectl-*
+	# boot 早期（wlan0 未起）形态：没有 Current DNS Server，全局 DNS Servers 首项 = 223.5.5.5（本网不可达）
+	cat >"$tmp/resolvectl-seq" <<'FX'
+#!/bin/bash
+S=$FAKE_RESOLVECTL_STATE
+n=$(cat "$S" 2>/dev/null || echo 0)
+n=$((n + 1))
+printf '%s\n' "$n" >"$S"
+echo "Global"
+if [ "$n" -le 1 ]; then
+	echo "         DNS Servers: 223.5.5.5 202.38.64.18"
+else
+	echo "  Current DNS Server: 202.38.64.18"
+	echo "         DNS Servers: 223.5.5.5 202.38.64.18"
+fi
+FX
+	# 探测夹具：恒通 / 恒不通 / 前两次不通（模拟 link 还没起）
+	printf '#!/bin/bash\nexit 0\n' >"$tmp/probe-ok"
+	printf '#!/bin/bash\nexit 1\n' >"$tmp/probe-down"
+	cat >"$tmp/probe-late" <<'FX'
+#!/bin/bash
+S=$FAKE_PROBE_STATE
+n=$(cat "$S" 2>/dev/null || echo 0)
+n=$((n + 1))
+printf '%s\n' "$n" >"$S"
+[ "$n" -ge 3 ]
+FX
+	chmod 755 "$tmp"/*resolvectl* "$tmp"/probe-ok "$tmp"/probe-down "$tmp"/probe-late
+	: >"$tmp/cellhost"
 
-	say "selftest：假 adb/nft 夹具（tmp=$tmp），不碰设备、不碰内核"
+	# selftest 全局夹具默认：探测恒通（离线可判，不依赖真网络）、SKIP 状态文件落 tmp
+	export DL_TCP53_PROBE="$tmp/probe-ok" DL_STATE_FILE="$tmp/state"
+
+	say "selftest：假 adb/nft/探测夹具（tmp=$tmp），不碰设备、不碰内核"
 	st_begin "S0 真 nft 语法预检（-c 空跑，不落内核）"
 	if printf 'table ip dl_dns_redirect { }\n' | "$NFT" -c -f - >/dev/null 2>&1; then
 		printf 'table ip %s {\n\tchain prerouting {\n\t\ttype nat hook prerouting priority dstnat; policy accept;\n\t\tiifname "%s" ip saddr %s udp dport 53 dnat to 202.38.64.18 comment "%s"\n\t\tiifname "%s" ip saddr %s tcp dport 53 dnat to 202.38.64.18 comment "%s"\n\t}\n}\n' \
@@ -481,7 +620,8 @@ selftest() {
 
 	st_begin "P3 check（① 路由在 ② 3/3 探针绿 ③ adb device）⇒ rc=0"
 	DL_ADB="$tmp/adb" DL_NFT="$tmp/nft" DL_RESOLVECTL="$tmp/resolvectl-real" \
-		DL_ADB_USER='' FAKE_ADB_SCENARIO=ok FAKE_NFT_STATE="$tmp/nftstate" \
+		DL_ADB_USER='' DL_CELL_HOST_MARKER="$tmp/cellhost" \
+		FAKE_ADB_SCENARIO=ok FAKE_NFT_STATE="$tmp/nftstate" \
 		"$0" check >"$tmp/o3" 2>&1
 	rc=$?
 	st_expect_rc "P3 check 绿" 0 "$rc"
@@ -499,21 +639,26 @@ selftest() {
 		{ st_pass=$((st_pass + 1)); printf '    ✓ P4 表已删除\n'; } ||
 		{ st_fail=$((st_fail + 1)); printf '    ✗ P4 表仍在\n'; }
 
-	st_begin "N1 dnat 目标缺失（resolvectl/resolv.conf 全空）⇒ apply FAIL 且不写表"
-	rm -f "$tmp/nftstate"
+	st_begin "S1 宿主无任何非 stub 候选 ⇒ SKIP：rc=0（unit 仍 active）、不写表、理由落 journal+state"
+	rm -f "$tmp/nftstate" "$tmp/state"
 	DL_ADB="$tmp/adb" DL_NFT="$tmp/nft" DL_RESOLVECTL="$tmp/resolvectl-empty" \
-		DL_RESOLV_CONF="$tmp/resolv-stub-only" DL_ADB_USER='' \
+		DL_RESOLV_CONF="$tmp/resolv-stub-only" DL_ADB_USER='' DL_WAIT_RESOLVER=0 \
 		FAKE_ADB_SCENARIO=ok FAKE_NFT_STATE="$tmp/nftstate" \
 		"$0" apply >"$tmp/o6" 2>&1
 	rc=$?
-	st_expect_rc "N1 apply（无 resolver）" 1 "$rc"
-	st_expect_grep "N1 报找不到 resolver" '找不到任何 resolver' "$tmp/o6"
+	st_expect_rc "S1 apply（无 resolver ⇒ SKIP，不 FAIL）" 0 "$rc"
+	st_expect_grep "S1 打印 [skip]" '^\[skip\] ' "$tmp/o6"
 	[ ! -f "$tmp/nftstate" ] &&
-		{ st_pass=$((st_pass + 1)); printf '    ✓ N1 未写 nft 表（失败即停）\n'; } ||
-		{ st_fail=$((st_fail + 1)); printf '    ✗ N1 失败后仍写了表\n'; }
+		{ st_pass=$((st_pass + 1)); printf '    ✓ S1 未写 nft 表\n'; } ||
+		{ st_fail=$((st_fail + 1)); printf '    ✗ S1 SKIP 后仍写了表\n'; }
+	st_expect_grep "S1 理由落 state 文件" '^SKIP' "$tmp/state"
+	DL_ADB="$tmp/adb" DL_NFT="$tmp/nft" DL_ADB_USER='' DL_CELL_HOST_MARKER="$tmp/cellhost" \
+		FAKE_ADB_SCENARIO=ok FAKE_NFT_STATE="$tmp/nftstate" \
+		"$0" check >"$tmp/o6b" 2>&1
+	st_expect_grep "S1 check info 行带 SKIP 理由" 'apply 本轮 SKIP（理由' "$tmp/o6b"
 
 	st_begin "N2 cell 无 default 路由 ⇒ check 必须 rc=1（负面对照）"
-	DL_ADB="$tmp/adb" DL_NFT="$tmp/nft" DL_ADB_USER='' \
+	DL_ADB="$tmp/adb" DL_NFT="$tmp/nft" DL_ADB_USER='' DL_CELL_HOST_MARKER="$tmp/cellhost" \
 		FAKE_ADB_SCENARIO=nodefault FAKE_NFT_STATE="$tmp/nftstate" \
 		"$0" check >"$tmp/o7" 2>&1
 	rc=$?
@@ -522,9 +667,10 @@ selftest() {
 	st_expect_grep "N2 ②探针 FAIL" '② FAIL' "$tmp/o7"
 
 	st_begin "N3 cell adb 端点始终不在 ⇒ apply 超时 FAIL，不写表"
-	rm -f "$tmp/nftstate"
+	rm -f "$tmp/nftstate" "$tmp/state"
 	DL_ADB="$tmp/adb" DL_NFT="$tmp/nft" DL_RESOLVECTL="$tmp/resolvectl-real" \
 		DL_RESOLV_CONF="$tmp/resolv-ok" DL_ADB_USER='' DL_WAIT_ADB=2 DL_WAIT_POLL=1 \
+		DL_CELL_HOST_MARKER="$tmp/cellhost" \
 		FAKE_ADB_SCENARIO=noadm FAKE_NFT_STATE="$tmp/nftstate" \
 		timeout -k 2 30 "$0" apply >"$tmp/o8" 2>&1
 	rc=$?
@@ -546,19 +692,67 @@ selftest() {
 
 	st_begin "P5 resolver 探测走裸命令名（PATH 查找）+ resolv.conf 只有 stub ⇒ 仍取到真 resolver"
 	mkdir -p "$tmp/bin" && cp "$tmp/resolvectl-real" "$tmp/bin/resolvectl"
-	printf 'table ip dl_dns_redirect {\n\tchain prerouting {\n\t\ttype nat hook prerouting priority dstnat; policy accept;\n\t}\n}\n' >"$tmp/nftstate.old"
 	rm -f "$tmp/nftstate"
 	PATH="$tmp/bin:$PATH" DL_ADB="$tmp/adb" DL_NFT="$tmp/nft" DL_RESOLVECTL=resolvectl \
 		DL_RESOLV_CONF="$tmp/resolv-stub-only" DL_ADB_USER='' \
 		FAKE_ADB_SCENARIO=ok FAKE_NFT_STATE="$tmp/nftstate" \
 		"$0" apply >"$tmp/o10" 2>&1
-	st_expect_rc "P5 apply（裸命令名 resolvectl）" 0 "$?"
+	st_expect_rc "P5 apply（宿命令名 resolvectl）" 0 "$?"
 	if grep -qE 'resolver = (202\.38\.64\.18|223\.5\.5\.5)' "$tmp/o10"; then
 		st_pass=$((st_pass + 1)); printf '    ✓ P5 探测到 resolver（不是 127.0.0.53 stub）\n'
 	else
 		st_fail=$((st_fail + 1)); printf '    ✗ P5 未探测到 resolver（resolv.conf 只有 stub 时走 resolvectl）\n'
 		sed 's/^/        | /' "$tmp/o10"
 	fi
+
+	# ---- 2026-12-03 重 boot FAIL 的回归组（R*）：把 `>&2` 去掉就会红 ----
+	st_begin "R1 回归（主 bug）：探测全不通时 stdout 只允许一个 IPv4，诊断不得进 stdout"
+	out=$(DL_TCP53_PROBE="$tmp/probe-down" DL_RESOLVECTL="$tmp/resolvectl-real" \
+		DL_RESOLV_CONF="$tmp/resolv-ok" DL_WAIT_RESOLVER=0 detect_resolver 2>"$tmp/r1.err")
+	rc=$?
+	st_expect_rc "R1 detect_resolver（全不通仍给取值）" 0 "$rc"
+	printf '%s\n' "$out" >"$tmp/r1.out"
+	st_expect_ipv4 "R1 stdout = 单个合法 IPv4" "$out"
+	st_expect_grep "R1 取值 = 宿主配置首项" '^202\.38\.64\.18$' "$tmp/r1.out"
+	st_expect_grep "R1 诊断走了 stderr" 'TCP/53 全不通' "$tmp/r1.err"
+	st_expect_grep_rev "R1 stdout 无 warn 字样" 'warn' "$tmp/r1.out"
+	st_expect_grep_rev "R1 stdout 无 [ 字符" '\[' "$tmp/r1.out"
+
+	st_begin "R2 探测全不通 ⇒ apply 退回宿主配置首项建表，规则文本无诊断污染"
+	rm -f "$tmp/nftstate" "$tmp/state"
+	DL_TCP53_PROBE="$tmp/probe-down" DL_WAIT_RESOLVER=0 \
+		DL_ADB="$tmp/adb" DL_NFT="$tmp/nft" DL_RESOLVECTL="$tmp/resolvectl-real" \
+		DL_RESOLV_CONF="$tmp/resolv-ok" DL_ADB_USER='' \
+		FAKE_ADB_SCENARIO=ok FAKE_NFT_STATE="$tmp/nftstate" \
+		"$0" apply >"$tmp/o11" 2>&1
+	st_expect_rc "R2 apply（探测全不通）" 0 "$?"
+	st_expect_grep "R2 目标 = 宿主配置首项" 'dnat to 202\.38\.64\.18' "$tmp/nftstate"
+	st_expect_grep_rev "R2 规则文本无 [ 字符" '\[' "$tmp/nftstate"
+	st_expect_grep_rev "R2 规则文本无 warn" 'warn' "$tmp/nftstate"
+	st_expect_grep "R2 明说目标未验证可达" '未验证可达' "$tmp/o11"
+
+	st_begin "R3 boot 窗口保真：无 Current DNS Server（首项 223.5.5.5）⇒ 重试等到 link，不退回 223.5.5.5"
+	rm -f "$tmp/nftstate" "$tmp/state" "$tmp/seq" "$tmp/pseq"
+	DL_TCP53_PROBE="$tmp/probe-late" DL_WAIT_RESOLVER=30 DL_RESOLVER_POLL=1 \
+		DL_ADB="$tmp/adb" DL_NFT="$tmp/nft" DL_RESOLVECTL="$tmp/resolvectl-seq" \
+		DL_RESOLV_CONF="$tmp/resolv-stub-only" DL_ADB_USER='' \
+		FAKE_RESOLVECTL_STATE="$tmp/seq" FAKE_PROBE_STATE="$tmp/pseq" FAKE_ADB_SCENARIO=ok FAKE_NFT_STATE="$tmp/nftstate" \
+		timeout -k 2 60 "$0" apply >"$tmp/o12" 2>&1
+	st_expect_rc "R3 apply（重试后取到）" 0 "$?"
+	st_expect_grep "R3 目标 = link 起来的 resolver" 'dnat to 202\.38\.64\.18' "$tmp/nftstate"
+	st_expect_grep_rev "R3 未把 223.5.5.5 写进规则" '223\.5\.5\.5' "$tmp/nftstate"
+	st_expect_grep "R3 记录了等待时长" '等了 [0-9]\+s' "$tmp/o12"
+	st_expect_grep "R3 确实重探了一轮（候选表被读了 2 次）" '^2$' "$tmp/seq"
+
+	st_begin "R4 宿主上裸跑（无该 serial、本机不是 cell 宿主）⇒ 提示两种正确用法"
+	DL_ADB="$tmp/adb" DL_NFT="$tmp/nft" DL_ADB_USER='' DL_CELL_HOST_MARKER="$tmp/no-such-host" \
+		FAKE_ADB_SCENARIO=noadm FAKE_NFT_STATE="$tmp/nftstate" \
+		"$0" check >"$tmp/o13" 2>&1
+	rc=$?
+	st_expect_rc "R4 check（看不到 serial）" 1 "$rc"
+	st_expect_grep "R4 提示在平板上跑" 'ssh root@192\.168\.7\.1 /usr/local/sbin/droidloom-cell-net\.sh check' "$tmp/o13"
+	st_expect_grep "R4 提示 DL_ADB 包装器" 'DL_ADB=/tmp/adb-elden DL_NFT=/tmp/nft-elden' "$tmp/o13"
+	st_expect_grep_rev "R4 不走「cell 没起」分支" 'systemctl --user start droidloom.service' "$tmp/o13"
 
 	printf '\nselftest 结果：%d 通过 / %d 失败\n' "$st_pass" "$st_fail"
 	[ "$st_fail" = 0 ] && { say "SELFTEST PASS"; return 0; } || { say "SELFTEST FAIL"; return 1; }
