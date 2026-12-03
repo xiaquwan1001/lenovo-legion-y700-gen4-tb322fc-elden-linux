@@ -1,4 +1,4 @@
-# stevia `#127` cleanup MR — 补丁目录（2026-12-03；**★已外发：MR !348** <https://gitlab.gnome.org/World/Phosh/stevia/-/merge_requests/348>，分支已在 fork `xuqianhui1001/stevia` 上，commit `86aac6e`）
+# stevia `#127` cleanup MR — 补丁目录（2026-12-03；**★已外发：MR !348** <https://gitlab.gnome.org/World/Phosh/stevia/-/merge_requests/348>，分支已在 fork `xuqianhui1001/stevia` 上，commit **`1605171`**（原 `86aac6e`，2026-12-03 21:5x 仅改 commit message 后 force-push；树相同））
 
 **报告 = `reports/stevia-127-cleanup-mr-20261203.md`**（判据、MR 标题与正文、查重证据、门禁原始读数都在那一份；本 README 只放操作面）。
 
@@ -19,16 +19,19 @@
 ## 门禁（原始读数在报告 §4）
 
 ```console
-$ git apply --check 0001-*.patch          # rc=0（对 git archive FETCH_HEAD 出的 src/pos-input-surface.c）
+$ git apply --check 0001-*.patch          # rc=0（对 git archive 9ef1759 出的 src/pos-input-surface.c，2026-12-03 21:5x 重导后复跑）
 $ git am 0001-*.patch                     # rc=0，1 file changed, 19 deletions(-)
 $ python3 .gitlab-ci/check-style.py --sha HEAD~1      # rc=0（仓内脚本 + 仓内 uncrustify.cfg）
-$ ninja -C _b && cmp /tmp/stevia-binary-BASELINE _b/src/phosh-osk-stevia
-IDENTICAL     # sha256 233cc7e64e60206b9ef5318d073767403f5640e1d100a2f0ca02d197890a2d44（两侧同一哈希）
 ```
 
-**最后一行是本补丁的主证据**：同一 meson 目录里只切换 `src/pos-input-surface.c`，
-基线（含死函数）与打完补丁两次编译的**链接产物逐字节相同** ⇒ 「无行为变化」是实测。
-日志与哈希 = `reports/artifacts/stevia-127-cleanup-ninja-{baseline,patched}.log`、`reports/artifacts/stevia-127-cleanup-binary.sha256`。
+**主证据（2026-12-03 21:5x 更正口径）**：删除前后链接产物**不是**逐字节相同 —— 该函数确实被链进产物，
+删除后符号消失、`.text` 154512 → 154160 B（缩 352 B）。正确判据是「无调用者 ⇒ 无行为变化」，
+由两条静态事实支撑：`PosKeypad` 只发 `key`/`done`（`pos-keypad.c:272`/`:284`），`.ui` 只绑这两条（`input-surface.ui:63`/`:64`），
+`grep -c on_keypad_symbol_pressed` 全仓 = 2（定义 + 绑定）⇒ 删后 = 0。
+
+> **★旧记「linked binary is byte-identical」已作废**：复跑不成立，根因 = 复跑时 `ninja` 判 `no work to do`（未重编）而直接 `cmp`。
+> 该句已在 commit message 中删除（`86aac6e` → `1605171`），核验全文 = `reports/outbound-review-20261203.md` §1.2 F1-1。
+> 原日志/哈希（`reports/artifacts/stevia-127-cleanup-{ninja-*,binary.sha256}`）保留但**不再作为证据引用**。
 
 ## 红线（备料轮实际做到）
 

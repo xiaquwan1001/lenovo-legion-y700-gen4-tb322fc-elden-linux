@@ -1,29 +1,33 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 1605171dd473075b06a41fa2486158a9732987b1 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Date: Thu, 3 Dec 2026 12:00:00 +0800
+Date: Thu, 3 Dec 2026 13:05:00 +0800
 Subject: [PATCH] input-surface: Drop dead on_keypad_symbol_pressed()
 
-PosKeypad emits only "key" and "done" and src/ui/input-surface.ui binds
-those to on_keypad_key_symbol() and on_keypad_done(), so
-on_keypad_symbol_pressed() can never run. It is the only place that fed
-a keypad symbol name to pos_input_method_send_string(), which keeps that
-path looking live (issue #127 was closed as not-a-bug precisely because
-of this).
+PosKeypad emits only "key" and "done", and src/ui/input-surface.ui binds
+those to on_keypad_key_symbol() and on_keypad_done(). Nothing ever calls
+on_keypad_symbol_pressed(), so it is the only remaining user of the
+keypad-symbol path through pos_input_method_send_string() and keeps that
+path looking live (issue #127 was closed as not-a-bug because of it).
 
-Delete the callback and its gtk_widget_class_bind_template_callback()
-line. No behaviour change.
+Delete the callback and its bind_template_callback() line. The callback
+had no caller, so behaviour is unchanged.
 
-Closes: https://gitlab.gnome.org/World/Phosh/stevia/-/issues/127
+See: https://gitlab.gnome.org/World/Phosh/stevia/-/issues/127
 Assisted-by: pi coding agent (LLM)
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
+ src/pos-input-surface.c | 19 -------------------
+ 1 file changed, 19 deletions(-)
+
 diff --git a/src/pos-input-surface.c b/src/pos-input-surface.c
+index da3ffab..b152ce7 100644
 --- a/src/pos-input-surface.c
 +++ b/src/pos-input-surface.c
-@@ -820,24 +820,6 @@
+@@ -819,24 +819,6 @@ on_emoji_picker_delete_last (PosInputSurface *self)
+ 
  /* Keypads */
  
- static void
+-static void
 -on_keypad_symbol_pressed (PosInputSurface *self, const char *symbol, PosKeypad *keypad)
 -{
 -  g_assert (POS_IS_INPUT_SURFACE (self));
@@ -41,11 +45,10 @@ diff --git a/src/pos-input-surface.c b/src/pos-input-surface.c
 -}
 -
 -
--static void
+ static void
  on_keypad_done (PosInputSurface *self)
  {
-   pos_input_surface_reset_layout (self);
-@@ -1885,7 +1867,6 @@
+@@ -1885,7 +1867,6 @@ pos_input_surface_class_init (PosInputSurfaceClass *klass)
    gtk_widget_class_bind_template_callback (widget_class, on_emoji_picker_done);
    gtk_widget_class_bind_template_callback (widget_class, on_emoji_picker_delete_last);
  
@@ -54,4 +57,5 @@ diff --git a/src/pos-input-surface.c b/src/pos-input-surface.c
  
    gtk_widget_class_bind_template_callback (widget_class, on_latched_modifiers_changed);
 -- 
-2.43.0
+2.53.0
+

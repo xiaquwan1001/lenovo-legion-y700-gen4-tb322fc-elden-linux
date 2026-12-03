@@ -1336,6 +1336,209 @@ if [ -f "$VB_SRC" ] && [ -f "$VU_SRC" ]; then
 	done
 fi
 
+
+# ---------------------------------------------------------------------------
+# 26) droidloom cell「出网」保持件的**部署门**（D4/G2，2026-12-03）
+#   取证 = reports/droidloom-cell-net-persist-20261203.md（机制 + §12.5 安装/回退三条 + §12.6 残余风险）、
+#          reports/cell-net-deploy-gate-20261203.md（本节自身的口径与需上机部分）。
+#   为什么要有这一节：`scripts/droidloom-cell-net.sh` + `scripts/systemd/droidloom-cell-net.service`
+#   两件早就在仓，但**部署路径只写在报告 §12.5 的手工命令里**（`git grep -l droidloom-cell-net
+#   -- scripts/` 对本节之前 = 只有那两件自身，门/部署脚本 0 命中）⇒ 与 §18 当年的「件在仓、接线丢」同形。
+#   本节的**边界**（也是它与 §13/§17/§19/§20 的唯一区别）：
+#     · 本节**连 `--check` 都不碰设备**——判的全部是**仓内（host 侧）**的两件：在仓非空 / 可执行位 +
+#       shebang / 语法（`sh -n`、`systemd-analyze verify`）/ 语义锚点 / 脚本 `--selftest` /
+#       **落位路径与 unit 内部路径逐字节一致（★本节的核心不变量）**。
+#       ⇒ 设备不可达、设备被别的 agent 锁着、夜里无人值守，本节照样出结论。
+#     · 本节**不写设备、不 scp、不 systemctl**：两种模式都只**打印** §12.5 那三条（唯一入口），绝不代跑。
+#       原因 = unit 的 `ExecStart` 会在设备上**建/删 nft 表**（改内核态转发规则）且 `apply` 最长阻塞
+#       480 s，而本脚本全程持有 device-lock ⇒ 设备写必须留在显式的设备窗里（口径同「上机先过 QEMU，
+#       需要人眼/改内核态的留白天窗」）。
+#   ★核心不变量为什么值得钉：unit 的 `ConditionPathExists=` 指的是**设备侧**落位路径。那个值一旦与
+#     部署命令的目标路径漂开（改名 / 换目录 / 少写 .sh），systemd 只会**静默 skip** 本 unit：
+#     `is-active`=inactive、`--failed` 里没有它、journal 一行错误都没有 = 又一例静默失败。
+#     ⇒ 路径不写死成 bash 常量，而是从仓内 unit 里**读出来**再交叉比对（unit 改了本节才会跟着红）。
+#   ★为什么用脚本自带的 `--selftest` 而不是本节自造内容哈希：它已有 92 例离线夹具（假 adb/nft/探针，
+#     不碰设备、不碰内核），是「两件内容对不对」的超集；再抄一套 sha 常量只会漂移。
+#   ★设备侧现态（unit 装没装 / active / nft 表 / state 文件 / DNS 探针）本节**故意不判**
+#     ⇒ 逐条列在报告「需设备才能验的部分」，不由本门冒充绿。
+# cn_field_paths — $1=ExecStart|ExecStop|ConditionPathExists $2=unit 全文 ⇒ 该字段引用的**设备侧**路径。
+#   取值口径按字段分两档（这就是实测红出来的那条约束，不是过度设计）：
+#     · ExecStart/ExecStop：`ExecStart=/bin/bash /usr/local/sbin/x.sh apply` ⇒ **丢掉第一个
+#       token**（`/bin/bash` 是解释器、不是落位件）后取剩下的绝对路径；不丢就会多一个
+#       `/bin/bash` 使「ExecStart == ExecStop == Condition」的三元交叉自洽判据永远假红。
+#     · ConditionPathExists：它**本身**就是路径（systemd 用 `:` 分隔多个路径，不跳空格）
+#       ⇒ 整值就是路径。两档共用一个函数名，靠字段名分支；改任一档都要跑下面的反例自检。
+#   非零退出码不得外渗（本脚本 `set -uo pipefail` ⇒ 裸 `grep` 没命中会把空结果变成报错退出）。
+cn_field_paths() {
+	local cn_v
+	if [ "$1" = ConditionPathExists ]; then
+		cn_v=$(printf '%s\n' "$2" | tr -d '\r' \
+			| sed -n 's/^[[:space:]]*ConditionPathExists=[[:space:]]*//p' \
+			| tr ':' '\n' | grep '^/' | sort -u) || true
+	else
+		cn_v=$(printf '%s\n' "$2" | tr -d '\r' \
+			| sed -n 's/^[[:space:]]*'"$1"'=[[:space:]]*//p' \
+			| sed -E 's|^[[:blank:]]*[^[:blank:]]+[[:blank:]]+||' | tr ' \t' '\n' \
+			| grep '^/' | sort -u) || true
+	fi
+	printf '%s\n' "$cn_v"
+}
+# cn_verdict_paths — 三字段路径交叉一致性（纯函数，$1 = 若干行「字段<TAB>路径」）：
+#   rc=0 ⇔ ExecStart 集合与 ExecStop 集合**完全相同且非空**，且 ConditionPathExists 恰好就是它。
+#   用「集合逐行比」而不是「paste 成一行比」：集合不等时也能给出确定答案，不靠字段出现顺序。
+#   反例（必须 rc=1，见下方自检）：Condition 漂名 / Condition 缺失 / ExecStop 换件 / 字段多值。
+cn_verdict_paths() {
+	local es ec cond n
+	es=$(printf '%s\n' "$1" | awk -F'\t' '$1=="ExecStart" && $2!=""{print $2}' | sort -u)
+	ec=$(printf '%s\n' "$1" | awk -F'\t' '$1=="ExecStop" && $2!=""{print $2}' | sort -u)
+	cond=$(printf '%s\n' "$1" | awk -F'\t' '$1=="ConditionPathExists" && $2!=""{print $2}' | sort -u)
+	n=$(printf '%s\n' "$1" | awk -F'\t' '$1=="ConditionPathExists" && $2!=""' | wc -l)
+	[ -n "$es" ] && [ "$es" = "$ec" ] && [ "$es" = "$cond" ] && [ "$n" = 1 ]
+}
+# cn_verdict_paths_selftest — 判据反例自检（口径同 §15 的 xf86back_judge_selftest）：
+#   合成样本、纯内存、不读仓内件 ⇒ 必须 1 正例 rc=0 + 4 反例 rc=1，否则说明判据本身坏了。
+cn_verdict_paths_selftest() {
+	local bad=0 s exp got
+	while IFS='|' read -r s exp; do
+		[ -n "$s" ] || continue
+		got=$(cn_verdict_paths "${s//;/$'\n'}" >/dev/null 2>&1; echo $?)
+		[ "$got" = "$exp" ] || {
+			printf '  FAIL 判据反例：样本=%s 期望 rc=%s 实得=%s\n' "$s" "$exp" "$got"
+			bad=$((bad + 1)); }
+	done <<'EOSELF'
+ExecStart	/usr/local/sbin/droidloom-cell-net.sh;ExecStop	/usr/local/sbin/droidloom-cell-net.sh;ConditionPathExists	/usr/local/sbin/droidloom-cell-net.sh|0
+ExecStart	/usr/local/sbin/droidloom-cell-net.sh;ExecStop	/usr/local/sbin/droidloom-cell-net.sh;ConditionPathExists	/usr/local/sbin/droidloom-cell-ne.sh|1
+ExecStart	/usr/local/sbin/droidloom-cell-net.sh;ExecStop	/usr/local/sbin/droidloom-cell-net.sh|1
+ExecStart	/usr/local/sbin/droidloom-cell-net.sh;ExecStop	/usr/local/bin/droidloom-cell-net.sh;ConditionPathExists	/usr/local/bin/droidloom-cell-net.sh|1
+ExecStart	/usr/local/sbin/droidloom-cell-net.sh;ExecStop	/usr/local/sbin/x.sh;ConditionPathExists	/usr/local/sbin/droidloom-cell-net.sh;ConditionPathExists	/usr/local/sbin/x.sh|1
+EOSELF
+	echo "$bad"
+}
+echo "== 26) droidloom cell 出网保持件部署门（两件在仓 + 落位路径一致；**本节零设备访问**）=="
+CN_JUDGE_BAD=$(cn_verdict_paths_selftest)
+if [ "${CN_JUDGE_BAD:-1}" = 0 ]; then
+	ok "§26 判据反例自检通过（1 正例 + 4 反例：Condition 漂名 / Condition 缺失 / ExecStop 换件 / Condition 多值）"
+else
+	no "§26 判据反例自检失败（$CN_JUDGE_BAD 个样本判错 ⇒ cn_verdict_paths 本身坏了，先修本节再看设备）"
+fi
+
+CN_SRC=$ROOT/scripts/droidloom-cell-net.sh
+CN_UNIT=$ROOT/scripts/systemd/droidloom-cell-net.service
+CN_REPORT=reports/droidloom-cell-net-persist-20261203.md
+# 落位目标**不在这里写死**：从仓内 unit 的 ConditionPathExists 读出来（下面⑤），
+# unit 文件的设备目标路径只在本节第⑥条与 §12.5 的安装命令里各钉一次，两边一比就红。
+CN_DST_UNIT=/etc/systemd/system/droidloom-cell-net.service
+# ① 两件在仓且非空（同 device-ctl put 的 #800 源头闸：0 字节源文件落到设备上就是「静默写空」）
+CN_OK=1
+for _f in "$CN_SRC" "$CN_UNIT"; do
+	[ -s "$_f" ] || { no "§26 缺源件或 0 字节：${_f#"$ROOT"/}（0 字节 ⇒ put 会拒绝，落到设备上就是空文件）"; CN_OK=0; }
+done
+if [ "$CN_OK" = 1 ]; then
+	# ② 语法：`sh -n`。★脚本本体**不是** POSIX sh（`set -uo pipefail`），而部署目标 Debian trixie 的
+	#    /bin/sh = dash ⇒ 这条检查的确切意义 = 「裸 `sh <件>` 不会在解析期就死」，
+	#    **不等于**「无 bashism」；运行期解释器由 unit 的 `ExecStart=/bin/bash` 钉死（见⑤锚点）。
+	if sh -n "$CN_SRC" 2>/tmp/elden-cn-shn.err; then
+		ok "sh -n 通过：scripts/droidloom-cell-net.sh（解析期对 dash 也安全；本体按 bash 写 = unit 用 /bin/bash 调）"
+	else
+		no "sh -n 不通过：scripts/droidloom-cell-net.sh（$(head -1 /tmp/elden-cn-shn.err)）⇒ 设备上任何 \`sh $CN_DST_BIN\` 会在解析期就死"
+	fi
+	# ③ 可执行位 + shebang：仓内件 mode 755（= §12.5 安装命令的 `--mode 755`）；put 虽会 chmod，
+	#    但「git 里就 755」才能保证设备窗之外有人直接 `./scripts/droidloom-cell-net.sh check` 也能跑。
+	CN_SHEBANG=$(sed -n '1p' "$CN_SRC" | tr -d '\r')
+	case "$CN_SHEBANG" in
+		'#!/bin/bash') ok "脚本 shebang = $CN_SHEBANG（与 unit 的 ExecStart=/bin/bash 同一解释器）" ;;
+		*) no "脚本 shebang 异常（首行=${CN_SHEBANG:-空}，期望 #!/bin/bash）⇒ 手工调用与 unit 用的解释器可能不一致" ;;
+	esac
+	if [ -x "$CN_SRC" ]; then
+		ok "仓内件 mode=$(stat -c %a "$CN_SRC")（与 §12.5 的 --mode 755 一致）"
+	else
+		warn "仓内件 mode=$(stat -c %a "$CN_SRC")（期望 755）⇒ put 用 --mode 755 落位所以不阻塞设备，但 git 里的 exec 位丢了，建议 chmod 755"
+	fi
+	# ④ unit 语法：systemd-analyze verify（主机上有才判；没有就如实 SKIP=warn，不 no、不改退出码）。
+	#    ★已知无害输出：ExecStart/ExecStop 引用的 /usr/local/sbin/droidloom-cell-net.sh 是**设备侧**路径，
+	#    主机上不存在 ⇒ verify 可能报 `Command … is not executable`；本机 systemd 259 实测 rc=0（该情形
+	#    不计入 rc，只有未知键/缺 ExecStart 这类才 rc=1）。换了 systemd 版本若变 rc=1，按本行口径读，
+	#    **不要去改 unit 里的路径**（那是设备侧路径，本来就是对的）。
+	if command -v systemd-analyze >/dev/null 2>&1; then
+		if systemd-analyze verify "$CN_UNIT" >/tmp/elden-cn-verify.log 2>&1; then
+			ok "systemd-analyze verify rc=0（systemd $(systemd-analyze --version 2>/dev/null | head -1 | awk '{print $2}')；主机侧可能提示设备路径不可执行，属预期）"
+		else
+			no "systemd-analyze verify 非 0：$(head -3 /tmp/elden-cn-verify.log | tr '\n' ' ' | cut -c1-200)（先看是否只是「设备侧路径主机上不存在」，见本节④口径）"
+		fi
+	else
+		warn "systemd-analyze verify SKIP：主机无该命令 ⇒ unit 语法未机器校验（补判：设备上 systemd-analyze verify $CN_DST_UNIT）"
+	fi
+	# ⑤ unit 语义锚点（每一项都对应一次实测踩坑，理由在 unit 注释与报告 §12；「顺手删掉没用的行」= 红）：
+	#    Type=oneshot + RemainAfterExit / 显式 Environment=DL_DNS_REDIRECT=1 / 等待预算 + TimeoutStartSec /
+	#    **After=multi-user.target 且 Wants=ath12k-rescan.service**（18:3x 第四次重 boot 的互锁根因）/
+	#    设备侧解释器 /bin/bash / Install 段。
+	CN_ANCHOR_MISS=''
+	CN_BODY=$(tr -d '\r' <"$CN_UNIT")
+	printf '%s\n' "$CN_BODY" | grep -qx 'Type=oneshot'                || CN_ANCHOR_MISS="$CN_ANCHOR_MISS Type=oneshot"
+	printf '%s\n' "$CN_BODY" | grep -qx 'RemainAfterExit=yes'         || CN_ANCHOR_MISS="$CN_ANCHOR_MISS RemainAfterExit=yes"
+	printf '%s\n' "$CN_BODY" | grep -qx 'Environment=DL_DNS_REDIRECT=1' || CN_ANCHOR_MISS="$CN_ANCHOR_MISS Environment=DL_DNS_REDIRECT=1"
+	printf '%s\n' "$CN_BODY" | grep -qx 'Environment=DL_WAIT_EGRESS=300' || CN_ANCHOR_MISS="$CN_ANCHOR_MISS Environment=DL_WAIT_EGRESS=300"
+	printf '%s\n' "$CN_BODY" | grep -q '^TimeoutStartSec='            || CN_ANCHOR_MISS="$CN_ANCHOR_MISS TimeoutStartSec="
+	printf '%s\n' "$CN_BODY" | grep -q '^After=.*multi-user.target'   || CN_ANCHOR_MISS="$CN_ANCHOR_MISS After=multi-user.target"
+	printf '%s\n' "$CN_BODY" | grep -q '^Wants=.*ath12k-rescan.service' || CN_ANCHOR_MISS="$CN_ANCHOR_MISS Wants=ath12k-rescan.service"
+	printf '%s\n' "$CN_BODY" | grep -q '^ExecStart=/bin/bash '        || CN_ANCHOR_MISS="$CN_ANCHOR_MISS ExecStart=/bin/bash"
+	printf '%s\n' "$CN_BODY" | grep -q '^WantedBy=multi-user.target'  || CN_ANCHOR_MISS="$CN_ANCHOR_MISS WantedBy=multi-user.target"
+	if [ -z "$CN_ANCHOR_MISS" ]; then
+		ok "unit 语义锚点齐（oneshot+RemainAfterExit / DL_DNS_REDIRECT=1 / DL_WAIT_EGRESS=300+TimeoutStartSec / After=multi-user+Wants=ath12k-rescan / ExecStart=/bin/bash / WantedBy）"
+	else
+		no "unit 缺语义锚点：$CN_ANCHOR_MISS（每项对应一次实测踩坑，见 $CN_REPORT §12）"
+	fi
+	# ⑥ unit 内部路径自洽（★核心不变量）：ExecStart == ExecStop == ConditionPathExists，且只此一个。
+	CN_DST_BIN=$(cn_field_paths ConditionPathExists "$CN_BODY" | head -1)
+	CN_TRIP=$( { cn_field_paths ExecStart "$CN_BODY" | sed 's|^|ExecStart\t|'
+		cn_field_paths ExecStop "$CN_BODY" | sed 's|^|ExecStop\t|'
+		cn_field_paths ConditionPathExists "$CN_BODY" | sed 's|^|ConditionPathExists\t|' ; } | sed '/^[^[:blank:]]*[[:blank:]]*$/d')
+	if cn_verdict_paths "$CN_TRIP"; then
+		ok "unit 内部路径自洽（ExecStart == ExecStop == ConditionPathExists = ${CN_DST_BIN:-?}）"
+	else
+		no "unit 内部路径不自洽（$(printf '%s' "$CN_TRIP" | tr '\n' ' ' | cut -c1-200)）⇒ ConditionPathExists 与 ExecStart 漂开时 systemd **静默 skip** 本 unit（无 journal 线索）"
+	fi
+	# ⑦ 落位目标 == 报告 §12.5 安装命令的目标（安装命令的唯一入口 = 报告 §12.5；本节只打印不代跑）。
+	#    改一边忘改另一边 = 设备上一个没人引用的文件 + 一个被静默 skip 的 unit。
+	if [ -z "$CN_DST_BIN" ]; then
+		no "unit 里读不到 ConditionPathExists ⇒ 无法确定脚本的设备落位路径（本节拒绝凭空猜路径）"
+	elif [ "$CN_DST_BIN" != /usr/local/sbin/droidloom-cell-net.sh ]; then
+		no "unit 的 ConditionPathExists=${CN_DST_BIN}（期望 /usr/local/sbin/droidloom-cell-net.sh = rootfs 的 /usr/local/sbin 口径，同 elden-start-adsp）"
+	fi
+	if [ -f "$ROOT/$CN_REPORT" ]; then
+		_cn_src_cmd=0; _cn_unit_cmd=0
+		grep -qF -- "put scripts/droidloom-cell-net.sh $CN_DST_BIN --mode 755" "$ROOT/$CN_REPORT" && _cn_src_cmd=1
+		grep -qF -- "put scripts/systemd/droidloom-cell-net.service $CN_DST_UNIT --mode 644" "$ROOT/$CN_REPORT" && _cn_unit_cmd=1
+		{ [ "$_cn_src_cmd" = 1 ] && [ "$_cn_unit_cmd" = 1 ]; } \
+			&& ok "落位目标与 $CN_REPORT §12.5 的安装命令逐字一致（脚本 ${CN_DST_BIN:-?} --mode 755、unit $CN_DST_UNIT --mode 644）" \
+			|| no "落位目标与 $CN_REPORT §12.5 不一致（脚本命令命中=${_cn_src_cmd}/unit 命令命中=${_cn_unit_cmd}）⇒ 一边改了另一边没改 = 静默 skip"
+		grep -qE 'systemctl daemon-reload.*systemctl (enable --now|restart) droidloom-cell-net' "$ROOT/$CN_REPORT" \
+			&& ok "设备窗第三条（daemon-reload + enable --now/restart）在 $CN_REPORT §12.5 有唯一入口 ⇒ 本节可直接引用" \
+			|| no "$CN_REPORT §12.5 缺「daemon-reload + enable --now/restart」那条 ⇒ 本节给不出可复制的启用步骤"
+	else
+		no "缺 $CN_REPORT（§12.5 的安装/回退命令唯一入口；本节拒绝凭空打印安装命令）"
+	fi
+	# ⑧ 内容自检：跑脚本自带的离线夹具（假 adb/nft/探针 ⇒ **不碰设备、不碰内核、不建 nft 表**）。
+	#    默认 DL_WAIT_EGRESS=300 会让这一条挂在「等出网」上 ⇒ 压到 1 s（只是让自检能跑完，不改任何语义）。
+	if [ -x "$CN_SRC" ]; then
+		if DL_WAIT_EGRESS=1 DL_EGRESS_POLL=1 timeout -k 5 240 "$CN_SRC" --selftest >/tmp/elden-cn-selftest.log 2>&1; then
+			ok "脚本 --selftest 绿（$(grep -c '✓' /tmp/elden-cn-selftest.log) 通过 / $(grep -c '✗' /tmp/elden-cn-selftest.log) 失败；假 adb/nft 夹具，零设备访问）"
+		else
+			no "脚本 --selftest 红 ⇒ $(grep -E '✗|SELFTEST FAIL' /tmp/elden-cn-selftest.log | head -2 | tr '\n' ' ' | cut -c1-200)（内容坏了 ⇒ 部署它没有意义，先修两件再谈落位）"
+		fi
+	else
+		no "脚本不可执行 ⇒ 无法跑 --selftest（chmod 755 scripts/droidloom-cell-net.sh）"
+	fi
+fi
+# ⑨ 设备窗三条：**只打印、绝不执行**（两种模式都一样，本节零设备写）。
+printf '  INFO  设备窗三条（唯一入口 = %s §12.5；本节不代跑：unit 的 ExecStart 会建/删 nft 表，apply 最长阻塞 480 s）：\n' "$CN_REPORT"
+printf '        ① scripts/device-ctl put scripts/droidloom-cell-net.sh %s --mode 755\n' "${CN_DST_BIN:-/usr/local/sbin/droidloom-cell-net.sh}"
+printf '        ② scripts/device-ctl put scripts/systemd/droidloom-cell-net.service %s --mode 644 --owner root:root\n' "$CN_DST_UNIT"
+printf '        ③ ssh root@192.168.7.1 '"'"'systemctl daemon-reload && systemctl enable --now droidloom-cell-net.service && systemctl status droidloom-cell-net.service --no-pager | head -8'"'"'\n'
+printf '        首跑判据 = active (exited) + 日志「裸 IP 探针 2/2 绿」+ 表 ip dl_dns_redirect 的 dnat 目标 + /run/droidloom-cell-net.state 首行 OK（尾行 CHECK 可能 red，见 §12.6）\n'
+printf '        回退一条 = systemctl disable --now droidloom-cell-net.service && rm -f %s && systemctl daemon-reload（残留表另删：nft delete table ip dl_dns_redirect）\n' "$CN_DST_UNIT"
+printf '        本节**不判**（需上机）：unit 是否已装/active、nft 表与 dnat 目标、state 文件、DNS 探针红绿、换网时 [skip] 行为、真 reboot 后的时序（§12.6 残余风险 1/2/3）\n'
+
 echo
 if [ "$WARN" -gt 0 ]; then echo "提醒: $WARN 条 WARN（不影响达标判定与退出码；多为需人看的代理判据）"; fi
 if [ "$missing" -eq 0 ]; then echo "结果: 达标（MISS=0）"; exit 0; fi

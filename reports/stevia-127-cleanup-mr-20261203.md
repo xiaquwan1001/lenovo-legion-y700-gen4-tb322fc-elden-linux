@@ -253,3 +253,15 @@ v0.59.0-7-g533a9b3          # HEAD 未动；sha256(src/pos-input-surface.c) = 53
 而 `FETCH_HEAD` 在我重新 `git fetch` 后已改指 `9ef1759` ⇒ 该命令把**工作树 + 索引**里的这个文件换成了上游版本（`git status` 出现 `M ` 一项）。
 已用 `git reset HEAD <file> && git checkout -- <file>` 复原，并核对 `sha256sum` 与 `git show 533a9b3:src/pos-input-surface.c` **逐字节相同**（上方哈希）。
 教训：**基线对照一律用 `git archive <ref> | tar -x -C /tmp/…`，不要在源树里 `checkout <ref> -- <file>`**。
+
+---
+
+## ★2026-12-03 21:5x 更正（reviewer 核验后，父代理执行）
+
+- **作废一句**：本报告 §4 与 README 里「linked binary is byte-identical before and after」**复跑不成立**。
+  实测：删除前后 `.text` 154512 → 154160 B（缩 352 B）、`nm` 里 `on_keypad_symbol` 符号 1 → 0 ⇒ 函数确实被链进产物。
+  原「IDENTICAL」的成因 = 复跑时 `ninja` 判 `no work to do`（文件 mtime 早于 `.o`），随后 `cmp` 比的是同一份未重编产物。
+- **正确判据**（已写进 README）：无调用者的静态事实（`pos-keypad.c:272`/`:284` 只发 `key`/`done`；`input-surface.ui:63`/`:64` 只绑这两条；全仓 `grep -c` = 2 ⇒ 删后 0）。
+- **已执行的外发动作**：commit message 删该句 → `--amend` → `force-with-lease` 推单分支；MR `!348` head 由 `86aac6e` 变 `1605171`，树相同（`git diff --stat 86aac6e HEAD` 空）、1 枚 commit。
+- 仓内 `.patch` 已按新 commit `format-patch -1` 重导（此前是 `Closes:` 旧 message 版本），`git apply --check` / `git am` 对基线 `9ef1759` 均 rc=0。
+- 独立核验全文（含 F1-2…F1-5、撤销路径）= `reports/outbound-review-20261203.md` §1。
