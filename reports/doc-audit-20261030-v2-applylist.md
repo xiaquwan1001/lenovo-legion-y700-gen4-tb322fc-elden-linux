@@ -4,7 +4,7 @@
 > 未 ssh / adb / fastboot / 刷机 / 全量构建 / 未改任何既有文件 / 未提交。**不刷机、不碰设备。**
 > 基线 `scripts/check-doctor.sh`（开工）= **FAIL=0 WARN=3**（本清单不改文件，结束复跑同值，见文末门禁）。
 > **锚点纪律**：每条 `OLD` 均为**当前盘上全仓唯一**子串（已 `grep -F -c = 1` 逐条验证；行号仅供人看，替换以字符串为准，行漂移无影响）。
-> **二级复核**：一次 `fabric_exec`（timeoutMs 1500000）内 `Promise.allSettled` 起 2 个 `verify-worker`（`custom.ustc-pool/ustc-audit`，只读 tools `[bash,read,grep,find,ls]`，**未传 recursive**，未落文件）独立复跑本清单条目在盘态；其结论并入下表（标注 `[V1]/[V2]`）。
+> **二级复核**：一次同步派发（当时 pi-fabric 语义，timeoutMs 1500000）内 `Promise.allSettled` 起 2 个 `verify-worker`（`custom.ustc-pool/ustc-audit`，只读 tools `[bash,read,grep,find,ls]`，**未传 recursive**，未落文件）独立复跑本清单条目在盘态；其结论并入下表（标注 `[V1]/[V2]`）。
 
 ## 0. 数字结论（本轮）
 

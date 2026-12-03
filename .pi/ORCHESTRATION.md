@@ -35,9 +35,8 @@
 
 ## 3. 生效参数（配置真值，不在此发明）
 
-- `agents.maxDepth: 2` —— root=0，L1=1，L2=2；**L3 被 Fabric 拒绝**（`depth > maxDepth` 抛错）。`0` 关闭派发。
-- `agents.maxConcurrent: 16` —— 每个 Fabric 进程一个全局子代理信号量。
-- `agents.maxPerExecution: 16` —— 单次 `fabric_exec` 最多启动 16 个子代理。
+- `maxSubagentDepth: 2`（默认）—— root=0，L1=1，L2=2；**L3 被 subagent 工具拒绝**（`depth > maxSubagentDepth` 报错）。`0` 关闭派发。
+- 并发上限 = pi-subagents 的 `maxConcurrent`（现查 `~/.pi/agent/settings.json`，不在此写死）。
 - **树内配额（策略，非配置）**：总管同时 ≤ **4 个 L1**；每个 L1 同时 ≤ **3 个 L2**；
   合计 ≤ 4 + 4×3 = **16**。L2 不得再派（深度与工具双重保证，见 §4）。
 - 值真源 = `~/.pi/agent/settings.json` 的 `subagents` 段（全局）+ 本项目 `.pi/settings.json`（覆盖）；provider/模型清单 = `~/.pi/agent/custom-providers.json`。
@@ -47,30 +46,29 @@
 
 ## 4. 递归的硬条件（技术事实，派错就“静默不能派”）
 
-1. **总管派 L1 必须显式 `recursive: true`**：只有它会把 `fabric_exec` 放进子代理工具集；
-   不传 ⇒ L1 只是普通叶，**无法派 L2**（不是报错，是根本没工具）。
-2. **L1 派 L2 不要传 `recursive`**：L2 是叶；非 recursive 子代理不会拿到 `fabric_exec`，
-   再叠加深度上限，形成双重硬闸。
-3. **`tools` 是完整白名单**（不是增量）：不列 `bash`/`read`/`edit`/`write`/`grep`/`find`/`ls` 就没有；
-   要 `web_*` 必须显式列。`recursive: true` 时 `fabric_exec` 由 Fabric 自动追加。
+1. **L1 要能派 L2，角色卡/派工必须开 `allowNestedSubagents: true`**（worker/reviewer 已在 settings.json 开启）：
+   只有它会把 `subagent` 工具放进子代理工具集；不开 ⇒ L1 只是普通叶，**无法派 L2**（不是报错，是根本没工具）。
+2. **L2 是叶**：L2 角色不开 `allowNestedSubagents`，拿不到 `subagent` 工具，
+   再叠加 `maxSubagentDepth` 上限，形成双重硬闸。
+3. **`tools` 是完整白名单**（不是增量）：角色卡 front-matter 不列 `bash`/`read`/`edit`/`write`/`grep`/`find`/`ls` 就没有；
+   要 `web_*` 必须显式列。开 `allowNestedSubagents: true` 后 `subagent` 工具自动可用。
 4. **本项目模型一律用 ustc 池**（`custom.ustc-pool/*`，经本机 litellm 网关 `ustc-pool` 轮转 key）：
    默认 `ustc`、执行/实现 `ustc-glm`、研究 `ustc-dsf`、审计/边界检查 `ustc-qwen`。
    派工时写显式 `provider/model`（别名在会话内可能不解析）；池内 key 轮转/限流由 litellm 负责，不手动绑 key。
 5. 递归子代理还会继承 `agent` 风险授权；**不继承**网络/写盘授权——需要时在派工单里写清。
-6. **L1 派 L2 必须同步 await**：在一次普通 `fabric_exec`（可传 `timeoutMs`）里用 `Promise.allSettled` 起 L2，**不要用 `background: true`**。
-   实测（2026-10-30 重派轮）：子代理里把 L2 扇出挂成后台程序 ⇒ 15 分钟零产物、`agents.list()` 返回 0、无子进程，而同步 waited 版本两轮均正常。
+6. **L1 派 L2 默认同步 await**（`async: false`）等回执；确需后台才用 `async: true`，且必须 `bg_wait` 收口，不得起完就走。
+   实测（2026-10-30 重派轮，旧 fabric 语义）：L2 扇出挂成后台 ⇒ 15 分钟零产物、无子进程，同步 waited 版本两轮均正常。
    出现该症状时先改回同步派发，不要归因于模型/限流。
 
 派 L1 的最小调用形：
 
 ```ts
-const r = await agents.run({
+const r = await subagent({
   agent: "physical-exec",                 // .pi/agents/*.md 的 name
   task: dispatchText,                     // 目标/边界/验收/回执字段
-  recursive: true,                        // ★ 必须
+  allowNestedSubagents: true,             // ★ L1 必开；L2 角色不开
   cwd: "/home/xuqianhui/y700-elden",
   model: "custom.ustc-pool/ustc-glm",   // 例：物理执行走 worker 别名
-  timeoutMs: 6 * 3600_000,
 });
 ```
 
@@ -137,8 +135,8 @@ const r = await agents.run({
 
 1. `python3 -m json.tool ~/.pi/agent/settings.json` 通过；`subagents.defaultModel` 指向 `custom.ustc-pool/*`（禁 `deepseek/*`、`custom.nexavlinks-com/*`），并发上限 = pi-subagents 的 `maxConcurrent`（现查值，不在此写死）。
 2. 新角色卡（`.pi/agents/*.md`）能被 `subagent` 工具按名字解析；`model`/`thinking` 如期（未知模型会报 `Unknown subagent model` ⇒ 需 `/reload`）。
-3. 冒烟：总管派 1 个 L1（`recursive: true`），L1 再派 1 个 L2 跑一条 `echo` 并回传——证明深度 2 与递归工具授权可用。
-4. 冒烟后核对行数为 `depth: 2`（L2）、`PI_FABRIC_DEPTH` 递增，且 L2 不具备 `fabric_exec`。
+3. 冒烟：总管派 1 个 L1（角色卡开 `allowNestedSubagents: true`），L1 再派 1 个 L2 跑一条 `echo` 并回传——证明深度 2 与递归工具授权可用。
+4. 冒烟后核对 L2 回执确已产出，且 L2 工具集里没有 `subagent`（深度与工具双重闸）。
 5. `/reload` 后改动才进入运行中的会话；`scripts/check-doctor.sh` FAIL=0；`git commit`。
 
 ---

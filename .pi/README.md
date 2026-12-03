@@ -21,8 +21,8 @@
 | `memory/` | **项目记忆本体（唯一可写面）**：`MEMORY.md` + 记忆类技能 `skills/*/SKILL.md` | ✅ track | 2026-11-02 从仓库外收回；`~/.pi/agent/projects-memory/y700-elden` 是指向本目录的**软链**（`mem -t project` 仍可用）。自检 = `scripts/check-project-memory.sh`；`.recovery-*`/`.retired-*` 派生历史不入库 |
 | `skills/` | **项目技能**（`SKILL.md` + `references/`）。与全局 `~/.pi/agent/skills/` 叠加 | ✅ track | `qualcomm-android-flashing` / `qualcomm-edl-flashing` / `gsi-device-adaptation` / `upstream-mail-ustc` / `vk-ledger-audit` / `waydroid-*` / `wifi-link-flap-triage` / `y700-adsp-ssc-sensors-bringup`。references 正文不入上下文，**用时 grep** |
 | `plans/` | `plan` 技能产出的方案草稿（非权威，落地后结论进领域层） | ✅ track | 临时规划产物 |
-| `missions/` | **子代理任务卡**（作为 `fabric_exec` 里 `agents.run({task})` 的派工背景，输入） | ✅ track | 文件名与 `agents/` 部分同名，语义不同（见下） |
-| `agents/` | **子代理角色卡（提示词源）**：一级 Lead（`physical-exec`/`doc-audit-lead`/`mail-io`/`code-boundary`）+ 二级叶级（`impl-worker`/`verify-worker`）+ 既有专题卡 | ✅ track | pi-fabric **会按 `name` 直接读取**本目录 `*.md`（正文作 systemPrompt，`tools`/`model` 可被调用覆盖）；派工时也可只传 `agent` 名 |
+| `missions/` | **子代理任务卡**（作为 `subagent({agent, task})` 派工的背景输入） | ✅ track | 文件名与 `agents/` 部分同名，语义不同（见下） |
+| `agents/` | **子代理角色卡（提示词源）**：一级 Lead（`physical-exec`/`doc-audit-lead`/`mail-io`/`code-boundary`）+ 二级叶级（`impl-worker`/`verify-worker`）+ 既有专题卡 | ✅ track | `subagent` 工具**按 `name` 直接读取**本目录 `*.md`（正文作 systemPrompt，`tools`/`model` 可被调用覆盖）；派工时也可只传 `agent` 名 |
 | ~~`workflows/`~~ | ✅ **已清空移除（2026-10-12）**：pi-subagents workflow 脚本（5 个）+ `plans/*-workflow.js`（5 个）已移入 `archive/2026-10-12-retired-pi-subagents-workflows/` | — | 旧方言已废弃、仅供追溯；复用须按 fabric 重写（`agents.run`/`Promise.allSettled`），**不要原地改语法** |
 | `sessions/` | 会话轨迹 `*.jsonl`（运行时产物） | ❌ ignore | **逐会话快照档案见 `../SESSIONS/`**（检索用 `sessfind <关键词>` / `sessidx` / `/resume`，`session_search` 工具已不存在）；归档策略见 `../RESOURCES/README.md` §3。2026-11-02 已把 `~/.pi/agent/sessions/` 下残余的本项目会话（含旧 home 路径 `/home/xuqianhui1001/y700-elden` 起步的）并回本目录，全局不再留副本 |
 | `reports/` | `.pi/` 自己的审计/清理产物（非领域层报告；领域层报告在 `../reports/`） | ✅ track | 2026-11-26 审计 A4 登记进表 |
@@ -33,16 +33,16 @@
 
 - `missions/<x>.md` = **做什么**：某专题的完整背景、已有进展、验收判据（长文）。
 - `agents/<x>.md` = **谁来做**：front-matter（`name`/`description`/`model`/`tools`）+ 角色提示（短文）。
-  pi-fabric 会读本目录（不递归），派工时可用 `agents.run({ agent: "<name>" })` 直接引用；
-  若角色卡不在 Fabric 搜索路径或需要临时角色，仍可把正文拼进 `task`。
+  `subagent` 工具会读本目录（不递归），派工时用 `subagent({ agent: "<name>", task })` 直接引用；
+  若角色卡不在搜索路径或需要临时角色，仍可把正文拼进 `task`。
 
 ## 约定
 
 - 技能保持**可移植**：不写主机名 / IP / 用户名 / 凭据（见全局 `AGENTS.md`）。
 - **行为标准只写在 `.pi/AGENT-OPS.md`**；子代理角色卡（`agents/`）只写角色专属补充，不另行定义自主/授权边界。
 - ~~不写 summary/总结/摘要~~ **该禁令已作废（2026-10-19，用户裁定）**：它只造成 pi agent 文本流解析异常，是错误归因。现在允许收尾短报，但仍要求**交付落盘文件**，回复以「产物路径 + 关键数字」为主（见 `.pi/AGENT-OPS.md` §5/§6）。
-- **编排接口（2026-10-31 起）**：总管 / 一级角色 / 二级叶级三层，协议见 **`ORCHESTRATION.md`**；子代理走 `fabric_exec`（pi-fabric），
-  不再用 pi-subagents。并发上限、递归深度、树内配额、模型路由与工具白名单的唯一正文 = **`ORCHESTRATION.md` §3/§4**
+- **编排接口（2026-10-31 起）**：总管 / 一级角色 / 二级叶级三层，协议见 **`ORCHESTRATION.md`**；子代理走 `subagent` 工具（pi-subagents；pi-fabric 已于 2026-11-21 卸载），
+  pi-fabric 口径作废。并发上限、递归深度、树内配额、模型路由与工具白名单的唯一正文 = **`ORCHESTRATION.md` §3/§4**
   （模型/thinking 真源 = `~/.pi/agent/settings.json` 的 `subagents` 段）；派发排障见全局技能 `subagent-dispatch`。
 - `sessions/` 不入 git；`sn.img`、`bootslot-b/avb.key` 等敏感物禁止入库。已退场的插件入口（`pi-messenger.json`、`messenger/`、`swarm*.sh`）不再放回本目录 → `archive/2026-10-04-retired-entrypoints/`。
 - 记忆只存**跨会话有用**的偏好/教训/决策，不存可随时重推的临时细节。**项目记忆 = `.pi/memory/`（本仓库内，入库）**：

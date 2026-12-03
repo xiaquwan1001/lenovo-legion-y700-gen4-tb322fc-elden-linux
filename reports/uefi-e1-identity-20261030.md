@@ -3,7 +3,7 @@
 > **问题**：E1 所用的 UFSDxe 到底是哪一件？E1 的成败能不能被解释成「dodge 三补丁」的成败？
 > **性质**：纯主机、**只读**。未接触设备（无 fastboot/adb/ssh）、未刷机、未构建、未改任何既有文件与领域层 SSOT。
 > 本 lane 只新建本文件 + `TASKS/sessions/2026-10-30-UEFI-E1二进制身份.md`。
-> **编排**：2 个只读二级（`.pi/agents/verify-worker`，model `custom.ustc-pool/ustc-worker`）在一次 `fabric_exec`
+> **编排**：2 个只读二级（`.pi/agents/verify-worker`，model `custom.ustc-pool/ustc-worker`）在一次同步派发（当时 pi-fabric 语义）
 > 里 `Promise.allSettled` 并发派发；下表所有关键数字**由本层亲自重跑复核**（§7），未只汇总自报。
 > 接续（不重推）：`reports/uefi-recovery-20261030.md` §2.1/§4/§6、`reports/uefi-visibility-rebuild-20261028.md` §3/§4.1、
 > `reports/uefi-consolidated-20261030.md` F11/F12/B3、`reports/uefi-n2-v0b-onboard-20261030.md` §1。

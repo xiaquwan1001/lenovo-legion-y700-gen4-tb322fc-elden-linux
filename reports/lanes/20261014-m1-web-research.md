@@ -306,7 +306,7 @@ dc64cf9d7142 drm/msm: Recover HW before retire hung submit
 ## 附：检索方法与原始输出
 
 ### 工具可用性（实测）
-- `fabric_exec` 里 **`extensions.web_search` / `extensions.web_fetch` / `extensions.agent_browser` 均报 "Unknown Fabric action"**（本会话未注册），`tools.list` 里也没有 web provider。⇒ 退化为 **host 侧 curl/python**（符合"只做主机侧"）。
+- 当时 pi-fabric 派发里 **`extensions.web_search` / `extensions.web_fetch` / `extensions.agent_browser` 均报 "Unknown Fabric action"**（本会话未注册），`tools.list` 里也没有 web provider。⇒ 退化为 **host 侧 curl/python**（符合"只做主机侧"）。
 - 外网：主机有本地代理 `http://127.0.0.1:7897`。`lore.kernel.org` / `git.kernel.org` 走直连（`--noproxy '*'`）反而更快。
 - **lore 与 git.kernel.org 都开了 Anubis 反爬（PoW）**：裸 curl 只拿到 `Making sure you're not a bot!` 挑战页（HTTP 200/500 + `set-cookie: techaro.lol-anubis-auth=`）。本轮用 python 解 Anubis PoW（sha256(randomData+nonce) 找 difficulty 个前导 0，再 GET `/.within.website/x/cmd/anubis/api/pass-challenge?id=..&response=..&nonce=..&redir=..&elapsedTime=..`），按 host 持久化 cookie 后，lore 与 cgit 均正常。脚本：`/tmp/lore/net.py`、`/tmp/lore/lore.py`（临时文件，不在仓库内）。
 - 通用搜索引擎（Google/Bing/DDG/Brave/Qwant）经代理**均不可用**（超时/Anubis/返回无关缓存页），故本轮检索以 **lore + git.kernel.org（cgit）** 两个一手源为准，未依赖二手搜索摘要。

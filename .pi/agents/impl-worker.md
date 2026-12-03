@@ -23,6 +23,6 @@ thinking: low
 5. 需要提交时按 `.pi/CONCURRENCY.md` trailer；只在自己的 lane 分支提交。
 
 ## 硬约束
-- **不派发子代理**（叶级，无 `fabric_exec` 授权）。
+- **不派发子代理**（叶级，无 `subagent` 工具授权，`allowNestedSubagents` 不开）。
 - 设备写入仅当派工单明确授权且已按 `.pi/AGENT-OPS.md` 备份；物理动作不由你做。
 - 回执四段：结论（PASS/FAIL/未证实）/ 产物路径 / 关键数字 / 复现命令；≤半页。
