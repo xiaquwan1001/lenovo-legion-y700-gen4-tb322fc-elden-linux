@@ -70,6 +70,14 @@
 > ④ **T69 交接偏差更正**：3 枚 clk 件的内容**已在在役 vk199 内核**（`git log -S HW_CTRL_SKIP_DIS` = `3a3f694f2`）⇒ 今天没有「编译+上机」欠账，剩余是 7.4 重放与 checkpatch 出件格式。
 > ⑤ 设备收尾：`Current slot _b`（active+successful）、`systemctl --failed`=0、phoc `82c0c595…`、`Transform: normal`、Sink = `HiFi__Speaker`；门禁 `FAIL=0 WARN=3`。
 
+> **★ 2026-12-03 16:4x–17:1x CST（父代理设备窗 + 3 主机 lane）：**
+> ① **T101 结项（竖带消失，人眼 PASS）**：LTS 7.2.15 成对件（`out/boot-elden-lts72-dsc-20261203.img` + `out/lts72-dsc-modules-20261203.tar.gz`，UTS `7.2.15-sm8750+`、1494 `.ko`）
+> 零写盘上机 ⇒ `card0`/`card0-DSI-1 connected`/`panel-novatek-nt36536` 绑定/`msm_dpu`=10/phoc=1/`--failed`=0/回归 **7P0F3S**；
+> **用户现场看屏 = 正常、无四条竖带** ⇒ 根因确认 = 7.2.15 DSC 路径 `slice_per_pkt` 硬编码 1，`patches/replay-20261229-lts/0005-*.patch` 成立。trial `20261203T090006Z-t101-dsc-lts72-20261203`（PASS）、账 `reports/t101-dsc-device-20261203.md`。
+> 回程 `echo b > /proc/sysrq-trigger`（该件 `systemctl reboot` 会卡 droidloom 收尾）→ 生产 `7.3.6-…` 复跑 7P0F3S。**判据教训 = `PITFALLS #830`**（`grim` 读的是 GPU 缓冲，竖带在 DSI 链路上，截图恒正常）。
+> ② **开工即红的门已修**：`Y700-elden-linux` 软链目标（`~/elden-cache/src/Y700-elden-linux`）整目录消失 ⇒ `check-layout.sh` FAIL=1 使 pre-commit 恒红；按 `versions/cache-ledger.tsv` regen 口径重 clone ⇒ **PASS（entries=47）**，T70 备料件 `mesa-26.1.6/a830-chip-id.patch` 仍在位。另提交 15 件 fabric→subagent 口径更正（`4a4f9d21b0`）。
+> ③ **仓库卫生**（lane）：reports 索引 5 篇未入 → **0**（只走 `scripts/reports-index.py`）、`PITFALLS` URL 编码死链 1 → **0**、T70 备料件复制入仓 `patches-userland/mesa-a830-20261203/`（sha 一致）= `reports/repo-hygiene-20261203.md`。
+
 
 > **★ 2026-12-03 06:0x–07:0x CST（按新要求规划并派发：T92–T96 全部推进，5 lane + 父代理设备窗）**：
 > ① **T94 droidloom 54→55 结项（设备）**：八判据 **8/8 PASS**、会话重启后复跑仍 8/8、`droidloomctl applications` = **17 个应用**、adb `10.177.0.2 device`。途中修三件：设备 `/` 是 **0775** ⇒ `droidloom` 报 `unsafe Android storage parent: /`（`chmod 755 /`，forky 迁移遗留）；判据 6 `grep -cx droidloom-wayland` **恒 0**（`comm` 15 字符截断，改前缀匹配）；root 的 adb key 与设备已授权的桌面用户 key 不一致（对齐后才有 `device`）。期间一次**硬复位**（apply 中途、无 panic/pstore、`/tmp` 清空 + 部分宿主件写成 0 字节），重跑 `--apply` 自愈。`reports/droidloom-55-upgrade-20261203.md`。

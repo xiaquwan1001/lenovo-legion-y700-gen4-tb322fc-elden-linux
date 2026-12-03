@@ -1,0 +1,18 @@
+{
+  "label": "t101-dsc-lts72-20261203",
+  "ts": "2026-12-03T09:00:06Z",
+  "vk": "",
+  "image": "out/boot-elden-lts72-dsc-20261203.img",
+  "image_sha256": "2c876cf89ac626132c1c3889a09440a44701a0d8ec78a3e3429490c59e223870",
+  "manifest": "out/boot-elden-lts72-dsc-20261203.manifest",
+  "kernel_uts": "Linux version 7.2.15-sm8750+",
+  "kernel_payload_sha256": "57c718cf1fe4c4eb7af33eb64da5e517be18e5031d10f00901f37742d347147c",
+  "config_sha256": "083bcb910b58a0ab569aa6220ccaa5abe414ca9d58e11be9418c619e63a289eb",
+  "dtb_packed_sha256": "9ec2cff4a4a1df1ab72c206cddc3f97a7112c6a55637a2ba12c388dde5e14524",
+  "reset_type": "por",
+  "deploy": "fastboot-boot",
+  "probe": "regression",
+  "verdict": "PASS",
+  "log_dir": "",
+  "note": "T101 0005 DSC all-slices backport 上机：机器判据全绿（card0/DSI-1 connected/panel-novatek-nt36536 bound/msm_dpu=10/phoc=1/--failed=0/7P0F3S），人眼判据 PASS（用户 16:5x：屏幕正常、无四条竖带）⇒ 竖带根因确认为 slice_per_pkt=1 硬编码，0005 修复成立"
+}

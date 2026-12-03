@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1113
+- 报告总数：1120
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -21,8 +21,8 @@
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
 | `android` | 18 | `android-compat-no-aosp-research-20261202.md` |
+| `t82` | 17 | `t82-0001-coldboot-device-20261203.md` |
 | `mobian` | 16 | `mobian-device-request-20261203.md` |
-| `t82` | 16 | `t82-0001-coldboot-device-20261203.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `device` | 14 | `device-regression-topbar-orientation-20261203.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
@@ -57,6 +57,7 @@
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
+| `repo` | 5 | `repo-hygiene-20261203.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
@@ -71,7 +72,6 @@
 | `phosh059` | 4 | `phosh059-deps-completion-20261129.md` |
 | `progress` | 4 | `progress-audit-20261118.md` |
 | `q32` | 4 | `q32-matrix-20261024.md` |
-| `repo` | 4 | `repo-boundary-map-20261201.md` |
 | `research` | 4 | `research-next-20261102.md` |
 | `session` | 4 | `session-progress-audit-20261202.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
@@ -145,12 +145,14 @@
 | `shutdown` | 2 | `shutdown-console-spam-20261125.md` |
 | `style` | 2 | `style-remediation-20261202.md` |
 | `sysroot` | 2 | `sysroot-forky-refresh-20261203.md` |
+| `t101` | 2 | `t101-dsc-device-20261203.md` |
 | `t14` | 2 | `t14-s3s4s6-offline-verify-20261114.md` |
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
 | `t58` | 2 | `t58-miss2-20261130.md` |
 | `t81` | 2 | `t81-deploy-put-20261130.md` |
 | `t85` | 2 | `t85-xdg-nav-prototype-20261201.md` |
+| `t86` | 2 | `t86-nt36536-v3-20261203.md` |
 | `v4l2` | 2 | `v4l2-compliance-overlap-20261128.md` |
 | `v4l2loopback` | 2 | `v4l2loopback-73-upgrade-20261112.md` |
 | `vk127` | 2 | `vk127-sampling-20261017.md` |
@@ -277,10 +279,11 @@
 | `t5` | 1 | `t5-q24-dataset-20261020.md` |
 | `t51` | 1 | `t51-gui-duplicate-decision-20261130.md` |
 | `t66` | 1 | `t66-desktop-059-device-20261129.md` |
+| `t67` | 1 | `t67-lts72-device-20261203.md` |
 | `t69` | 1 | `t69-gpu-rc4-replay-20261203.md` |
 | `t79` | 1 | `t79-reply-archive-20261201.md` |
 | `t8` | 1 | `t8-elden-wake-check-20261127.md` |
-| `t86` | 1 | `t86-nt36536-reset-power-forensics-20261202.md` |
+| `t80` | 1 | `t80-atspi-pilot-20261203.md` |
 | `t92` | 1 | `t92-p8-fold-compensation-20261203.md` |
 | `task` | 1 | `task-inventory-20261107.md` |
 | `tf` | 1 | `tf-g16-retest-20261026.md` |
@@ -706,6 +709,26 @@
 - `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
 - `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
 
+## `t82`（17）
+
+- `t82-0001-coldboot-device-20261203.md` — T82 0001-only DT 冷起复验（2026-12-03 13:4x CST）
+- `t82-0001-only-build-20261203.md` — T82 只含 0001 的可 `fastboot boot` 镜像（t82-0001-only-build-20261203）
+- `t82-dtsfix-build-20261203.md` — T82 三枚 DT 补丁 → 日常树 worktree 编 DTB + 打 boot.img（t82-dtsfix-20261203）
+- `t82-fixdts-device-20261203.md` — T82 fix-dts 设备窗：三枚 DT 补丁逐枚上机（2026-12-03 12:0x CST）——**0003 判红、0002 有新增 SMMU 告警、0001 现象正常**
+- `t82-fixdts-prep-20261203.md` — T82 fix-dts 备件（D03 / D15+D16 / D28+D29）：三枚 DT 补丁 + 合规半边实测 45→40 + 设备窗探针
+- `t82-sound-iommu-analysis-20261203.md` — T82 D15/D16（q6apm-dai `iommus` 覆盖）：4 条是否必需 = **必需（本机现状下）** ⇒ D15/D16 判 **wontfix-DT**
+- `t82-binding-send-20261202.md` — T82 三枚 binding 补丁投递报告（2026-12-02）
+- `t82-d28d29-prep-20261202.md` — T82 D28/D29 备料：mdss 收回 `iommus` + 删 DPU 覆盖（**可以上机了**，本机未上机）
+- `t82-d28d29-verify-20261202.md` — T82 D28/D29 备料 —— 独立复核（换人复跑）
+- `t82-binding-send-dwc3-20261201.md` — T82 0004 dwc3 `usb-psy-name` binding 投递报告（2026-12-01）
+- `t82-binding-whitelist-20261201.md` — T82 第二件：本地 binding 白名单 + 白名单内外分计（2026-12-01）
+- `t82-dt-conformance-batch2-20261201.md` — T82 第三件（batch2）：fix-binding 条目逐条坐实 + 新缺口草案
+- `t82-dt-conformance-ledger-20261201.md` — T82 第二件：45 条 dtbs_check 诊断 → 可执行台账 + 安全子集 patch 草案
+- `t82-fixdts-deviceplan-20261201.md` — T82 最后一块：fix-dts 逐条「设备窗最小动作」或「能不能改成机判」
+- `t82-pcie-vdda-fix-20261201.md` — T82 · pcie vdda drop 项落地包（2026-12-01）
+- `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
+- `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
+
 ## `mobian`（16）
 
 - `mobian-device-request-20261203.md` — Research: Mobian 设备支持请求（sm8750 / Lenovo Y700 Gen 4 "elden"）— 查重 + 落点 + 备料
@@ -724,25 +747,6 @@
 - `mobian-daily-pkgs-20261107.md` — Debian sid + Phosh 日用必备包清单调研（2026-11-07）
 - `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
 - `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
-
-## `t82`（16）
-
-- `t82-0001-coldboot-device-20261203.md` — T82 0001-only DT 冷起复验（2026-12-03 13:4x CST）
-- `t82-0001-only-build-20261203.md` — T82 只含 0001 的可 `fastboot boot` 镜像（t82-0001-only-build-20261203）
-- `t82-dtsfix-build-20261203.md` — T82 三枚 DT 补丁 → 日常树 worktree 编 DTB + 打 boot.img（t82-dtsfix-20261203）
-- `t82-fixdts-device-20261203.md` — T82 fix-dts 设备窗：三枚 DT 补丁逐枚上机（2026-12-03 12:0x CST）——**0003 判红、0002 有新增 SMMU 告警、0001 现象正常**
-- `t82-fixdts-prep-20261203.md` — T82 fix-dts 备件（D03 / D15+D16 / D28+D29）：三枚 DT 补丁 + 合规半边实测 45→40 + 设备窗探针
-- `t82-binding-send-20261202.md` — T82 三枚 binding 补丁投递报告（2026-12-02）
-- `t82-d28d29-prep-20261202.md` — T82 D28/D29 备料：mdss 收回 `iommus` + 删 DPU 覆盖（**可以上机了**，本机未上机）
-- `t82-d28d29-verify-20261202.md` — T82 D28/D29 备料 —— 独立复核（换人复跑）
-- `t82-binding-send-dwc3-20261201.md` — T82 0004 dwc3 `usb-psy-name` binding 投递报告（2026-12-01）
-- `t82-binding-whitelist-20261201.md` — T82 第二件：本地 binding 白名单 + 白名单内外分计（2026-12-01）
-- `t82-dt-conformance-batch2-20261201.md` — T82 第三件（batch2）：fix-binding 条目逐条坐实 + 新缺口草案
-- `t82-dt-conformance-ledger-20261201.md` — T82 第二件：45 条 dtbs_check 诊断 → 可执行台账 + 安全子集 patch 草案
-- `t82-fixdts-deviceplan-20261201.md` — T82 最后一块：fix-dts 逐条「设备窗最小动作」或「能不能改成机判」
-- `t82-pcie-vdda-fix-20261201.md` — T82 · pcie vdda drop 项落地包（2026-12-01）
-- `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
-- `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
 
 ## `m1`（15）
 
@@ -1139,6 +1143,14 @@
 - `gpu-truth-external-20261129.md` — Adreno 830 chip id / speedbin 真值：外部 + 本地双路取证（主机 lane N，零设备）
 - `gpu-minfreq-ab-20261125.md` — GPU `min_freq` 525 → 160 MHz 的 A/B：**无收益**（2026-11-25 21:05，设备窗）
 
+## `repo`（5）
+
+- `repo-hygiene-20261203.md` — 仓库卫生三件（reports 索引 / PITFALLS 死链 / T70 备料件入仓）— 2026-12-03
+- `repo-boundary-map-20261201.md` — 报告：上游化子仓库/子树边界测绘（2026-12-01）
+- `repo-slim-exec-20261129.md` — 仓库减重执行（lane F，2026-11-29 晚）
+- `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
+- `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
+
 ## `tasks`（5）
 
 - `tasks-5-7-sink-20261128.md` — §5/§7 D6 残留叙事下沉：搬 1 块（GAPS 0 块），三道台账门全绿
@@ -1238,13 +1250,6 @@
 - `q32-w1-sample-20261024.md` — Q32 · W1 两发 + C1 一发（暖 vendor / 真 POR）—— pstore 通道成立，但文本会被残留交错写坏
 - `q32-kickoff-20261023.md` — Q32 开工轮（收尾）：取证工具落地 + 试点取证 + 一处判据更正；并附 UEFI 交叉评估
 - `q32-warm-vs-cold-preresearch-20261023.md` — Q32 预研（静态）：暖起 vs 冷起差异的可查线索（2026-10-23）
-
-## `repo`（4）
-
-- `repo-boundary-map-20261201.md` — 报告：上游化子仓库/子树边界测绘（2026-12-01）
-- `repo-slim-exec-20261129.md` — 仓库减重执行（lane F，2026-11-29 晚）
-- `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
-- `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
 
 ## `research`（4）
 
@@ -1653,6 +1658,11 @@
 - `sysroot-forky-refresh-20261203.md` — 交叉编 sysroot `out/sysroot-sid-arm64` 整包刷新为自洽 forky（2026-12-03）
 - `sysroot-t47-zeroroot-20261128.md` — T47：交叉编 sysroot 三步机械化（清单 / 零 root / 闭包+lock）—— 已落地并端到端验证
 
+## `t101`（2）
+
+- `t101-dsc-device-20261203.md` — T101 DSC all-slices backport 上机：竖带消失（人眼 PASS）
+- `t101-payload-kconfig-gate-20261203.md` — T101：payload 拷进树的 `.c` 有没有人编译它 —— 检测器口径与 §44 门接线（2026-12-03）
+
 ## `t14`（2）
 
 - `t14-s3s4s6-offline-verify-20261114.md` — T14/T17「S3 + S4 + S6」主机侧离线复核（2026-11-14）
@@ -1682,6 +1692,11 @@
 
 - `t85-xdg-nav-prototype-20261201.md` — T85 第三步：xdg_nav_v1 服务端原型 + 最小客户端 demo（2026-12-01）
 - `t85-xdg-nav-rfc-20261201.md` — T85：xdg-nav 协议 interface XML RFC 草案 + 投前查重（2026-12-01）
+
+## `t86`（2）
+
+- `t86-nt36536-v3-20261203.md` — nt36536-ts v6 草案 —— T86 三处缺口的取证与「可上机的 v3」判定（2026-12-03）
+- `t86-nt36536-reset-power-forensics-20261202.md` — T86 取证：NT36536（`spi0.0` / `spi4` CS0）的 reset 线与供电真值
 
 ## `v4l2`（2）
 
@@ -2192,6 +2207,10 @@
 
 - `t66-desktop-059-device-20261129.md` — T66 桌面栈 0.59 整批上机（lane A，2026-11-29 15:1x–15:5x）—— 全部判据达成
 
+## `t67`（1）
+
+- `t67-lts72-device-20261203.md` — T67 上机首验：LTS 7.2.15 重放件（2026-12-03 13:0x–13:1x CST，零写盘 `fastboot boot`）
+
 ## `t69`（1）
 
 - `t69-gpu-rc4-replay-20261203.md` — T69① — Adreno 830 GPU 差量在 v7.4-rc4 基线上的重放判定（只读分析 + 补丁草案）
@@ -2204,9 +2223,9 @@
 
 - `t8-elden-wake-check-20261127.md` — T8：`elden-wake` 纳入 `deploy-desktop-shell.sh --check`（2026-11-27）
 
-## `t86`（1）
+## `t80`（1）
 
-- `t86-nt36536-reset-power-forensics-20261202.md` — T86 取证：NT36536（`spi0.0` / `spi4` CS0）的 reset 线与供电真值
+- `t80-atspi-pilot-20261203.md` — T80 AT-SPI 语义点选试点（2026-12-03 13:0x CST，设备上机）
 
 ## `t92`（1）
 
