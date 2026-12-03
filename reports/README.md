@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1093
+- 报告总数：1094
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -269,6 +269,7 @@
 | `sn` | 1 | `sn-anchoring-audit-20261113.md` |
 | `ssot` | 1 | `ssot-merge-20261105-round2.md` |
 | `t29` | 1 | `t29-u3u4-pending-accept-20261130.md` |
+| `t36b` | 1 | `t36b-fullscreen-source-20261203.md` |
 | `t44` | 1 | `t44-ubuntu-build-scoping-20261128.md` |
 | `t47` | 1 | `t47-sysroot-lock-gate-20261129.md` |
 | `t5` | 1 | `t5-q24-dataset-20261020.md` |
@@ -2139,6 +2140,10 @@
 ## `t29`（1）
 
 - `t29-u3u4-pending-accept-20261130.md` — T29 U3/U4 缺失半边：`pending_accept` 拐点取到（设备窗 2026-11-30 10:07–10:22 CST）
+
+## `t36b`（1）
+
+- `t36b-fullscreen-source-20261203.md` — T36b 全屏事实来源：件已出、接线未完成（本轮截断，如实记账）
 
 ## `t44`（1）
 

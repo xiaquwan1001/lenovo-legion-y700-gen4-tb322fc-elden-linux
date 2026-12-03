@@ -49,8 +49,18 @@
 | `scripts/device-regression.sh --quick` | **8 PASS / 0 FAIL / 2 SKIP**（audio 与 ui-row 为 SKIP：音频本脚本不判、`--ui` 未跑） |
 | 窗口/会话 | `wlrctl toplevel list` = `foot: foot`；`ps` 里 phoc 1 / phosh 1 / phosh-osk-stevi 1 |
 
+## 4b. GTK 客户端（P5，补跑）
+
+靶子 = `zenity --entry --title=gtk-t98`（GTK3，走 text-input 的 `show_input_panel`/`enable` 路径，与 foot 的 v1 老路径不同）：
+
+| 步 | 操作 | 实测 |
+|---|---|---|
+| 1 | 起窗后（未点输入框） | `b false`（GTK 未聚焦输入框 ⇒ 不弹） |
+| 2 | tap 输入框 `(950,1130)` | **`b true`**（首次 activate 正常） |
+| 3 | `SetVisible false` | `b false` |
+| 4 | 再 tap 同一输入框 | **`b true`**（修复对 GTK 同样生效） |
+
 ## 5. 诚实缺口
 
-- **未跑 GTK 客户端**（P5）：本改在 compositor 的「按下」路径上，与客户端 text-input 版本无关；但按「判据现测」纪律，仍标记为**未单独验收**（下一窗可用 `gnome-text-editor` 补一条）。
 - **未跑硬件键盘门控**（P6）：设备当前无外接硬件键盘。
 - 安装器 `--uninstall` 语义与「检查」易混（§2.1），已按现场教训记录；`scripts/phoc-059-rebase-install.sh` 头部用法已写明三子命令，不改脚本语义。
