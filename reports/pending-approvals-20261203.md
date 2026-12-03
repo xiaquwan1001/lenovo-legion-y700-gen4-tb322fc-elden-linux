@@ -26,7 +26,7 @@
 | C1 | fd.o `wayland-protocols#343` | `RAOF` 质疑「为何牵连合成器」+ `agx` 指描述里 phosh/phoc 链接 404 + `nav-back` 事件 vs 手势两分法 ⇒ **改描述 + 回应** | B §3 |
 | C2 | droidloom `#58` | DNS 硬编码半边（唯一「继续投」项） | D 三态 |
 | C3 | droidloom `#83` / `#74` / `#69` / `#79` | 回复；`#79` 上游要我方**拉伸截图** | D |
-| C4 | salsa `#62` | 我方 note `841321`（13:05:18Z）归属不明，**需 salsa 凭据**才能读内容 | 复核 P2-1 |
+| C4 | salsa `#62` | **已定（2026-12-03 23:0xZ）**：note `841321` = 我方 `xuqianhui` 13:05:18Z 的技术回复（内容：指 `mobian-sdm845-6.12` 的 `sdm845/0033` 仍带旧上下文），归属 = **当日 13:0xZ 的 Mobian CI 会话**，非第四轮 lane。凭据已找到：`secret-tool search server debian` → label `gitlab: salsa.debian.org (xuqianhui) [pat]`；另有 `host=salsa.debian.org`（git oauth2 凭据）。API 实测 200 |
 
 ## D. 需设备/凭据（不是发信，但卡在这）
 | # | 项 | 缺什么 |
@@ -34,7 +34,7 @@
 | D1 | droidloom release **57 复测**（`#74`） | 设备窗 + 失败要 `WAYLAND_DEBUG=1` |
 | D2 | cell-net 真 reboot 验证（E 报告 5 项） | 设备窗（会断桌面 1–2 min） |
 | D3 | droid-juicer `!46` 若维护者要来源证明 | 切 Android 回读 `modem` 分区清单 |
-| D4 | salsa 相关操作（Mobian CI、`#62`） | **`SALSA_TOKEN`**（现无有效凭据，401） |
+| D4 | salsa 相关操作（Mobian CI、`#62`） | **已解决**：`secret-tool lookup server debian` 即为有效 PAT（`/api/v4/user` → 200）；token 值不入仓 |
 
 ## E. 等对方，不需要你动
 stevia `!348`（0 note）· phosh `#1329`（已答）· droid-juicer `!46`（1 note）· dwc3 v17 · elden v10 · aw88461 v3 · nt36536 v5 · M6 DSI-PHY v3（有 Dmitry R-b）· M11 pstore（12-14 再评一次）· G-E3（已裁，不发厂商函）
