@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1132
+- 报告总数：1133
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -50,9 +50,9 @@
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
 | `t83` | 7 | `t83-a-class-firmware-swap-20261201.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
+| `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
 | `disk` | 6 | `disk-audit-20261126.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
-| `wayland` | 6 | `wayland-343-raof-challenge-20261203.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
@@ -1091,6 +1091,16 @@
 - `waydroid-haptics-20261013.md` — Waydroid 马达透传（vibrator HAL → aw86927 FF）— 2026-10-13 实测
 - `waydroid-sensors-next-20261011.md` — 调查：Waydroid 传感器『下一步到底做什么』（2026-10-11，只读）
 
+## `wayland`（7）
+
+- `wayland-229-wm-gestures-20261203.md` — !229 `staging/wm-gestures` 关系判定（2026-12-03）
+- `wayland-343-raof-challenge-20261203.md` — wayland-protocols #343：RAOF（2026-12-03）质疑的事实、技术判定与回复草稿
+- `wayland-343-redescription-20261203.md` — wayland-protocols #343：按 guidog 二分法重考虑 + 描述精简重写（2026-12-03）
+- `wayland-nav-protocol-draft-20261203.md` — `wp_navigation_intent_v1` 协议草案 + 评审说明（2026-12-03）
+- `wayland-public-discussion-plan-20261203.md` — wayland 公开讨论投放方案（2026-12-03）
+- `wayland-sponsor-choice-20261203.md` — wayland-protocols sponsor 选谁：成员项目候选对比与建议（2026-12-03）
+- `wayland-protocols-issue-20261129.md` — wayland-protocols 讨论 issue 投递报备（2026-11-29）
+
 ## `disk`（6）
 
 - `disk-audit-20261126.md` — 磁盘空间审计（2026-11-26）—— 剩余 43 G 在哪里、要不要动
@@ -1108,15 +1118,6 @@
 - `dwc3-v11-20261121.md` — dwc3 v11：sashiko 4 条逐条判定 + 改补丁 + 门禁（2026-11-21）
 - `dwc3-v10-plan-20261120.md` — dwc3 v9 → v10 备料方案（lane D，2026-11-20）
 - `dwc3-v9-plan-20261111.md` — dwc3 系列 v9 重构方案（Rob Herring 结构性反对 → port@0 双 endpoint + gpio-mux）
-
-## `wayland`（6）
-
-- `wayland-343-raof-challenge-20261203.md` — wayland-protocols #343：RAOF（2026-12-03）质疑的事实、技术判定与回复草稿
-- `wayland-343-redescription-20261203.md` — wayland-protocols #343：按 guidog 二分法重考虑 + 描述精简重写（2026-12-03）
-- `wayland-nav-protocol-draft-20261203.md` — `wp_navigation_intent_v1` 协议草案 + 评审说明（2026-12-03）
-- `wayland-public-discussion-plan-20261203.md` — wayland 公开讨论投放方案（2026-12-03）
-- `wayland-sponsor-choice-20261203.md` — wayland-protocols sponsor 选谁：成员项目候选对比与建议（2026-12-03）
-- `wayland-protocols-issue-20261129.md` — wayland-protocols 讨论 issue 投递报备（2026-11-29）
 
 ## `build`（5）
 
