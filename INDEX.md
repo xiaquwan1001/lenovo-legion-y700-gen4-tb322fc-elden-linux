@@ -44,7 +44,21 @@
 > ④ **sysroot 整包刷新（用户授权）**：真漂移在账不在库 —— lock 702 行/170 个包重复、debs 707 个含 181 个旧版、5 个包盘上仍是旧库；刷新后 **lock 525 行、0 重复**，phoc 与 stevia **不加 `-Wl,--allow-shlib-undefined`** 即链过；phoc 重编逐字节相同（`9e422d7b…`），stevia `7b5ff612…`→`e223f94a…`。快照 `out/sysroot-sid-arm64.bak-20261203`（已入 `versions/out-artifacts.tsv`）。`reports/sysroot-forky-refresh-20261203.md`。
 > ⑤ **bettbox 逐节点 GitLab 可达性（30 节点 × 3 目标，三遍自恢复）**：**14 可达 / 15 个 406 / 1 死节点**；406 严格按出口 **/24 段聚集**（`66.90.98/99.x`、`50.7.250.x`、`50.7.253.x`、`23.237.196.x`）；另一发现 = **`curl -A 'Mozilla/5.0'` 本身会被 WAF 判 406**（同节点同分钟内 python-urllib/真 Firefox 200，curl CLI UA 200）⇒ 以后判 GitLab 可达性别用浏览器 UA 的 curl。`reports/bettbox-gitlab-node-matrix-20261203.md`。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：**2026-12-03 06:5x CST**（无人值守轮，用户未登录 ⇒ keyring 锁、可上机））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-03 12:0x CST（用户在场·上机轮；设备在 Linux、音频已恢复 Speaker））
+
+> **★ 2026-12-03 11:2x–12:0x CST（父代理上机 + 两条主机 lane）：**
+> ① **T92 P8 判 PASS**：拖拽插桩并入 `patches-userland/phoc-t98-20261203/`（0002 判据日志 + 0003 调试诊断），横屏三档 40/80/160，
+> 160 档接受后 `Geometry y` 与 `619+(off−accept_off)` 逐条 ±1、无 16 逻辑 px 跳变（trial `20261203T034804Z-t92-p8` = PASS）。
+> **口径更正**：draggable 面实为 `phosh home`（stevia `ns 'osk'` 面查表恒 NULL）⇒ 新开 **T100**；上一窗「无日志」真因 = 锁屏层吞注入 + `G_MESSAGES_DEBUG` 在 0.59 无效。
+> ② **T82 三枚 DT 补丁逐枚上机（零写盘 fastboot boot，生产同代 ramdisk）**：**0003 FAIL**（新增 10 条 stream 0x800 SMMU fault，基线 0 ⇒ 回滚）、
+> **0002 不得落地**（新增 `q6apm-dai … SMR mask 0x80 out of range for SMMU (0x2)`；音频判据 SKIP）、**0001 现象正常**（root 挂上、clk/ufs 0 失败）；
+> 另记一次**未定因整机复位**（无 pstore/panic，与一条 wireplumber 命令时间重合；生产槽上同命令复跑正常）。全账 `reports/t82-fixdts-device-20261203.md`。
+> ③ **T88 droid-juicer 源码定因**：`partition` 走 `/dev/disk/by-partlabel/<p>`、super 机型须 `dynpart = "super"`、destination = `/lib/firmware{,/updates}`；
+> 更正「liblp 不可读」= `scripts/android-super.py` 对块设备 `st_size=0` 的 bug（已改 lseek 回退）；live `vendor_a` 只有 1/16 件、原厂清单同样缺 15 件 ⇒
+> 配置按源码口径修正 + MR 描述写「机制已验 / 整表未验」（**未 push**）。
+> ④ **T69 交接偏差更正**：3 枚 clk 件的内容**已在在役 vk199 内核**（`git log -S HW_CTRL_SKIP_DIS` = `3a3f694f2`）⇒ 今天没有「编译+上机」欠账，剩余是 7.4 重放与 checkpatch 出件格式。
+> ⑤ 设备收尾：`Current slot _b`（active+successful）、`systemctl --failed`=0、phoc `82c0c595…`、`Transform: normal`、Sink = `HiFi__Speaker`；门禁 `FAIL=0 WARN=3`。
+
 
 > **★ 2026-12-03 06:0x–07:0x CST（按新要求规划并派发：T92–T96 全部推进，5 lane + 父代理设备窗）**：
 > ① **T94 droidloom 54→55 结项（设备）**：八判据 **8/8 PASS**、会话重启后复跑仍 8/8、`droidloomctl applications` = **17 个应用**、adb `10.177.0.2 device`。途中修三件：设备 `/` 是 **0775** ⇒ `droidloom` 报 `unsafe Android storage parent: /`（`chmod 755 /`，forky 迁移遗留）；判据 6 `grep -cx droidloom-wayland` **恒 0**（`comm` 15 字符截断，改前缀匹配）；root 的 adb key 与设备已授权的桌面用户 key 不一致（对齐后才有 `device`）。期间一次**硬复位**（apply 中途、无 panic/pstore、`/tmp` 清空 + 部分宿主件写成 0 字节），重跑 `--apply` 自愈。`reports/droidloom-55-upgrade-20261203.md`。

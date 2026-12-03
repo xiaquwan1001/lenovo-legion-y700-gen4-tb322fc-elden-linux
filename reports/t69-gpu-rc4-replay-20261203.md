@@ -138,3 +138,14 @@ grep -rn 'GENPD_FLAG_ACTIVE_WAKEUP' /tmp/w740/drivers/clk/qcom/
   ```
 - 只读声明：本轮**未跑整树构建、未 clone/fetch、未 `git rev-list` 全库扫描、未 commit/push、未外发、未写设备**。
   唯一写入 = 本报告 + `patches-userland/gpu-rc4-20261203/` 下 4 个文件。
+
+## §7 2026-12-03 追加（父代理现查）：这些 C 类改动**已经在在机内核里**
+
+- `git -C build/replay-20261129/pristine-7.3.6 log -S HW_CTRL_SKIP_DIS` → `3a3f694f2`（`elden payload v2: downstream vk64 tree state …`），
+  `-S GENPD_FLAG_ACTIVE_WAKEUP -- drivers/clk/qcom/gcc-sm8750.c` → 同一提交；`gdsc.h:73`、`gdsc.c:165/365`、`dispcc-sm8750.c:1762/1774`、`gcc-sm8750.c:2892/2907` 全部在位。
+- 在机内核 = `7.3.6-debug-vk189-suspend-ga6726a2def8f`（= 该树 HEAD `a6726a2de` 编出）⇒ **C1/C2 已编译、已上机运行（vk199）**。
+- 因此本文 §6 的「未编译、未上机」只对**补丁文件**成立（它们是从在役代码里抽出来准备上游化的形态）：
+  `git apply --check` 对 7.3.6 报「补丁未应用」= 树上已有同样内容，不是上下文失配。
+- 真正待办的验证仍只有 §6 那三条「必须上机才能定」的 B5/A1/C3 —— 它们属于 **7.4 重放**，前提是 7.4 进 stable + M3-DTS v11 落地。
+- checkpatch 六枚（本轮 lane 跑）：dt 0001=2E / 0002=1E / 0003=2E、gpu 0001=6E / 0002=2E / 0003=0E0W0C；
+  E 全部来自**补丁文件空上下文行尾空格**（源树 `git diff --check` 干净）⇒ 转上游前用 `git format-patch` 重出件。
