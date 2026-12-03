@@ -53,3 +53,11 @@ stevia `!348`（0 note）· phosh `#1329`（已答）· droid-juicer `!46`（1 n
 | F1 | blob 漂移门禁接线到哪 | **不接 `check-doctor`**（联网 + 3–5 min + rc=2 无二元位置）；接 `send-preflight.sh` **opt-in G7**（`--with-blob-drift` 默认关 / `--blob-drift-strict` 把不可核也判红） | commit `81eabb106e`，验收 `reports/upstream-blob-drift-gate-20261203.md`，receipt `reports/artifacts/send-preflight/g7-*.txt` |
 | F2 | 给已有系列补 `BASELINE.tsv` | **不批量写**（等于把已漂现值钉成基线 = 把漂移合法化）；只对「确认换基线」的件单独写 | 同上 §5 |
 | F3 | panel v3 1/4–3/4 | **只等不催**（Neil 取件窗口 ~12-17）；12-09/12-10 的 5 封 ping 维持「先等」 | `out/mail-20261203/` |
+
+## G. 2026-12-04 第六轮新增（等你的动作）
+| # | 事项 | 现状 | 需要你做什么 |
+|---|---|---|---|
+| G1 | **drm/panel core v2（`[PATCH v2]`，sashiko 3 条全判真并修好）** | 备件 = `patches/upstream/drm-panel-failed-state-v5-20261204/`；四道门 rc=0（apply@真 drm-misc-next / checkpatch --strict 0E0W / msg-style GREEN / `drm_panel.o` W=1 编译）+ 漂移门 NO-DRIFT；v1 已发（patchwork `15051099`） | 过一眼 → `scripts/send-approval.sh --request --series patches/upstream/drm-panel-failed-state-v5-20261204`，批准后由 `--approve --by <你>` 放行（**未批准前不发**） |
+| G2 | T82 `0002` 裁决已出 = **不做**（保持下游 4 条精确 ID） | `reports/t82-0002-smmu-smr-20261204.md` | 无需动作，除非你不同意这条裁决 |
+| G3 | USTC IMAP 对账（D10 盲区） | 无图形会话 ⇒ keyring 锁死，本轮邮件面只能 lore + Outlook 降级证据 | 图形登录解锁一次后，下一轮补 `2026-12-03T14:15:05Z` 起的 INBOX/Junk/Sent UID 对账 |
+| G4 | 机器人评审口径覆盖缺口 | 全扫 rc=2「未核 35」中，已确认新发系列（如 `15051099`）不在缓存 ⇒ 靠 patchwork comments 面补 | 无需动作；若要彻底消债，需给 `scripts/bot-review-check.py` 补「按 patchwork 全量 series 反查」的模式（可下一轮立项） |

@@ -64,8 +64,10 @@ ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
 SERIES_ROOT="$ROOT/patches/upstream"
 
 # cgit 树表：tree 名 -> 仓库 URL。只收本项目实际用到的树（12-03 报告 §R0–R12 出现过的那几棵）。
-# `drm-misc` 刻意留着：匿名取件会 302 到 gitlab 登录页 ⇒ 它必须稳定地判「不可核」，
-# 而不是被判成「blob 变了」。这就是本门不拿「非 200」当漂移的原因。
+# `drm-misc` = gitlab `-/raw`，URL 必须带仓库段 `/drm/misc/kernel/-/raw`：少写 `kernel`
+# 时 gitlab 回 200 + HTML 错误页（不是 404），会被探活判成 branch-unreachable（2026-12-04
+# 修：原登记值缺该段，导致 drm-misc 系列恒 rc=2）。匿名 raw 取件本身可用（实测 200 + 正文），
+# 所以「不可核」不再是它的固有属性；鉴权/限流仍按 html-body 嗅探判 unverified。
 # 用 case 而不是 `TREE_URL_<name>` 变量：树名带 `-`（gregkh-usb），bash 的变量名不许。
 tree_url() {
 	case "$1" in
@@ -80,7 +82,7 @@ tree_url() {
 		qcom)                printf '%s\n' "https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git" ;;
 		lee-leds)            printf '%s\n' "https://git.kernel.org/pub/scm/linux/kernel/git/lee/leds.git" ;;
 		# gitlab freedesktop：匿名 302 到登录页（12-03 报告 §4.6）⇒ 恒不可核（见上）
-		drm-misc)            printf '%s\n' "https://gitlab.freedesktop.org/drm/misc/-/raw" ;;
+		drm-misc)            printf '%s\n' "https://gitlab.freedesktop.org/drm/misc/kernel/-/raw" ;;
 		*) return 1 ;;
 	esac
 }

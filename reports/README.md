@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1158
+- 报告总数：1159
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -140,6 +140,7 @@
 | `mdss` | 2 | `mdss-v6-bot-triage-20261203.md` |
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
+| `panel` | 2 | `panel-core-v4-sashiko-20261204.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
@@ -255,7 +256,6 @@
 | `outlook` | 1 | `outlook-mail-tooling-20261128.md` |
 | `p1` | 1 | `p1-upstream-dsi-20261013.md` |
 | `p2b` | 1 | `p2b-retest-20261014.md` |
-| `panel` | 1 | `panel-wake-service-20261126.md` |
 | `patches` | 1 | `patches-uefi-grading-20261106.md` |
 | `pcie` | 1 | `pcie-l2-static-20261020.md` |
 | `pending` | 1 | `pending-approvals-20261203.md` |
@@ -1669,6 +1669,11 @@
 - `modular-driver-audit-20261026.md` — modular-driver-audit — 7.3 日常线（build/vk151）驱动模块化第二层审计
 - `modular-mobian-transition-20261026.md` — 驱动模块化 × Alpine→Mobian 迁移：交界面核对与落点改判（2026-10-26 续）
 
+## `panel`（2）
+
+- `panel-core-v4-sashiko-20261204.md` — drm/panel core 补丁 v1 的 sashiko 评审：3 条判读 + 修法 + 四道门（2026-12-04）
+- `panel-wake-service-20261126.md` — 面板熄屏的 SSH 唤醒通道（2026-11-26）
+
 ## `pstore`（2）
 
 - `pstore-ram-initrd-guard-20261116.md` — pstore/ram 拒绝与 initrd 重叠的 zone —— 落地与门禁（2026-11-16）
@@ -2148,10 +2153,6 @@
 ## `p2b`（1）
 
 - `p2b-retest-20261014.md` — P2b 上游 DSI 臂复测 — 2026-10-14
-
-## `panel`（1）
-
-- `panel-wake-service-20261126.md` — 面板熄屏的 SSH 唤醒通道（2026-11-26）
 
 ## `patches`（1）
 

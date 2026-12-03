@@ -25,8 +25,9 @@ lane_c() {
   local r=0
   need reports/t82-0003-smmu-stream-20261204.md || r=1
   grep -q '0x800' reports/t82-0003-smmu-stream-20261204.md || { echo "MISS: lane c 未处理 stream 0x800"; r=1; }
-  # 越界：patches/upstream 只读
-  if ! git diff --quiet -- patches/upstream; then echo "MISS: patches/upstream 被改动"; r=1; else echo "ok: patches/upstream 未改"; fi
+  # 越界：已发那枚（15051099，v1）内容必须冻结；lane H 另出 v5 目录属授权范围
+  if ! git diff --quiet -- patches/upstream/drm-panel-failed-state-20261203/0001-drm-panel-skip-enable-after-a-failed-prepare.patch; then
+    echo "MISS: 已发的 panel core v1 补丁被改动"; r=1; else echo "ok: 已发 v1 补丁冻结"; fi
   return $r
 }
 lane_d() {
