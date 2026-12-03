@@ -1,0 +1,18 @@
+{
+  "label": "t102-cellnet-persist-20261203",
+  "ts": "2026-12-03T10:35:34Z",
+  "vk": "",
+  "image": "none",
+  "image_sha256": "(absent)",
+  "manifest": "",
+  "kernel_uts": "",
+  "kernel_payload_sha256": "",
+  "config_sha256": "",
+  "dtb_packed_sha256": "",
+  "reset_type": "por",
+  "deploy": "none",
+  "probe": "regression",
+  "verdict": "PASS",
+  "log_dir": "",
+  "note": "T102-1 持久化件跨重启判据 PASS：重 boot 后 droidloom-cell-net active、--failed=0、state=OK(DNS_REDIRECT=202.38.64.18)+CHECK=green、nft 表 dnat 到已验证 202.38.64.18、check 三连全绿（table wlan0 default + 探针3/3 + adb device）、回归 7P0F3S。四次迭代的根因链见 reports/droidloom-cell-net-persist-20261203.md"
+}

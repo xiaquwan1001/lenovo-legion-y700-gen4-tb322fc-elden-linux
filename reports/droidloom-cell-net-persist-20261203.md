@@ -495,3 +495,94 @@ ssh root@192.168.7.1 'journalctl -b -u droidloom-cell-net --no-pager | grep -E "
    这是「不刷 journal、不循环重试」的代价。
 3. `dns_answer_ok` 的 `nslookup -vc` 依赖宿主有没有 `nslookup`；没有时走 bash `/dev/tcp` 手写 DNS 报文（读 20 字节、认 QR 位）。
    后者在极端 MTU/分片场景下可能误判不可达 ⇒ 结果是 `[skip]`（安全方向），不会误建表。
+
+---
+
+## §12 2026-12-03 18:2x 三次修：宿主 uplink 时序 + DNS 旁路必须进 unit + 日志/诊断
+
+> 本节**追加**在 §1–§9、§10、§11 之后，不改写上面任何结论。§11 的「默认不建表」仍然成立——
+> 本节改的是**谁显式启用**（unit 里那行 `Environment=`）与**等待/判据的拆分**。
+> 触发 = **第三次重 boot**（18:1x–18:2x 实测，父代理只读 + 一次显式 `DL_DNS_REDIRECT=1 apply`）。
+
+### 12.1 三个新读数（都不推翻 §11，只补缺口）
+
+| 判据 | 读数 | 含义 |
+|---|---|---|
+| boot 头 ~2 min `ip -br a` | `wlan0 DOWN`（同时 `nmcli device status` 已 `wlan0:wifi:connected:ustcnet`） | **缺的是宿主出口**：`ip_forward=1`、`droidloom_u1001_nat` 有 masquerade、cell 路由都在，但宿主没地址 ⇒ 谁都没有出口 |
+| 约 2 min 后 | `wlan0 UP 114.214.224.32/21` | 180 s 窗口正好卡在边界 ⇒ 那一轮走 `[skip]`（active、无红，判据正确但**什么都没做**） |
+| cell `dumpsys connectivity` | `DnsAddresses: [223.5.5.5, 202.38.64.18, 1.1.1.1, 8.8.8.8]` | 首项不可达 ⇒ 裸 IP 探针绿、DNS 探针时红时绿（`ping wifi.vivo.com.cn` 先解析成 `43.171.80.199`，`ctl.restart netd` 后 `unknown host`）。**这是 droidloom DhcpResponder 的问题**，本件只能旁路 |
+| 手动 `DL_DNS_REDIRECT=1 apply` | 建 `dnat → 202.38.64.18`（已验证那一个）⇒ **探针 3/3 绿**，state = `OK 2026-12-03T18:17:29+08:00 DNS_REDIRECT=202.38.64.18` | 旁路**有效**；但 unit 默认不带这个变量 ⇒ 每次开机 DNS 都靠运气 |
+
+第四个是外观 bug：`wait_cell_egress` 每 5 s 打一行 `[ ok ] cell adb 端点就绪：10.177.0.2:5555 device（等了 20s）`
+——真实含义是「本轮 egress 还没绿」，日志骗人（`[ ok ]` 每轮重复）。
+
+### 12.2 四件落地
+
+1. **unit 显式启用旁路**：`Environment=DL_DNS_REDIRECT=1`（**显式启用，不是默认**；脚本内
+   「只接受已验证 resolver（TCP/53 + 一次 DNS 应答）、无候选则 skip」的闸继续生效）。不启用 = 每次开机 DNS 靠运气。
+2. **拆等待与判据，解循环依赖**（`apply` 的新骨架）：
+   - 前置**只 gate 两条裸 IP 探针**：`ping 202.38.64.18`（ICMP）+ `toybox nc 202.38.64.18 53`（TCP/53），**都不依赖 DNS**；
+     绿了就进下一步（建 dnat 若启用）。实现 = 新 `egress_ip_probe_count`（返回通过条数 0..2），`wait_cell_egress` 只认 `2/2`。
+   - **之后**才跑三连 `check`（含 `wifi.vivo.com.cn:80` 这条 DNS 探针）当**最终判据**；它的红**不算 apply 失败**
+     （`rc=0` + state 追加一行 `CHECK…CHECK=red rc=1`，首行 `OK/SKIP` 保持不变）。
+   - 理由一句话：拿 DNS 探针当 gate 就是 `DNS 不绿 ⇒ 不建旁路 ⇒ DNS 永远不绿`。
+3. **开机时序**：
+   - unit 加 `Wants=network-online.target` + `After=network-online.target droidloomd.service`
+     （本机 `network-online.target` 等的是 NM，正好遮掉「NM connected 但 `wlan0` 还没 UP」这段）；
+   - `DL_WAIT_EGRESS` 默认 **180 → 300 s**（`TimeoutStartSec` 300 → 480 留余量）；
+   - 超时 skip 时在 journal **和** state 理由里给**可执行**一行：`systemctl restart droidloom-cell-net`。
+4. **日志/诊断**：
+   - 等待期只在**状态变化**时打：首次就绪一行 `[ ok ] cell adb 就绪（等了 Ns）`；每轮只打一行
+     `[ .. ] 等出网 Ns/300s：裸 IP 探针 x/2`（cell adb 未就绪时打 `…：cell adb 端点 <serial> 未就绪`）；
+   - `check` 的 ② 前加**宿主 uplink 诊断**（`ip -br a show wlan0` 首行，只读不作闸）：
+     `DOWN` ⇒ `[info] 宿主 uplink 未起（wlan0 DOWN）⇒ 这是 cell 出网红的常见原因（NM 已 connected 但地址还没上，通常再等约 2 分钟）`；
+   - `check` 的附加读数会回读 state 的 `CHECK` 行（`apply 收尾判据：CHECK=red rc=1` + `补跑一条：systemctl restart droidloom-cell-net`）。
+
+### 12.3 `--selftest`：92 断言 / 0 失败（29 → 51 → 76 → 92）
+
+新增 **R7 / R7b** 两组（原「宿主裸跑」那组顺延为 **R8**，断言内容未改）：
+
+| 组 | 夹具 | 断言 | 变异必红 |
+|---|---|---|---|
+| **R7（新）** | `FAKE_ADB_SCENARIO=dnsred` = 裸 IP 两条绿 + `toybox nc wifi.vivo.com.cn 80` 红；`DL_DNS_REDIRECT=1`、`DL_WAIT_EGRESS=2` | ① rc=0；② 日志 `裸 IP 探针 2/2 绿`（前置只 gate 裸 IP）；③ **表被建**且 `dnat to 202.38.64.18`（目标 ∈ 本轮已验证集合），规则里无 `223.5.5.5`；④ 收尾 check 把 DNS 红报成 `② FAIL：1/3`，日志 `不算 apply 失败`；⑤ state 首行 `OK` + 追加行 `^CHECK.*CHECK=red`；⑥ 再跑 `check` 能回读 `apply 收尾判据：CHECK=red` | 把三连当 gate ⇒ ③ 红（表不建） |
+| **R7b（新，变异）** | 同上夹具，脚本副本用 `sed` 把等待闸改回 `[ "$pass" = 2 ] && probe_cell "toybox nc … wifi.vivo.com.cn 80 …"` | 副本 rc=0、走 `[skip]`、**不建表**、state 首行 `SKIP` | 副本若也能建表 ⇒ 红（= R7 断言失效告警） |
+
+R7b 就是「把『用三连当 gate』改回去必须红」的机械证据：同一夹具下副本走 skip 分支，R7 的「表被建」断言在副本上必红。
+全套命令：`bash scripts/droidloom-cell-net.sh --selftest`（离线；假 adb / 假 nft / 探测与 `ip` 替身，不碰设备）。
+
+### 12.4 回执里的新 unit 关键三行
+
+```
+Wants=network-online.target droidloomd.service
+After=network-online.target droidloomd.service
+Environment=DL_DNS_REDIRECT=1        # 另有一行 Environment=DL_WAIT_EGRESS=300
+```
+
+### 12.5 设备窗三条（全部只读；第①条要 `put` + `enable --now`，发前需用户点头）
+
+```bash
+# ① 换脚本 + unit（同 §11.4 第①条的命令；unit 多了 network-online 前置与 DL_DNS_REDIRECT=1）
+scripts/device-ctl put scripts/droidloom-cell-net.sh /usr/local/sbin/droidloom-cell-net.sh --mode 755
+scripts/device-ctl put scripts/systemd/droidloom-cell-net.service /etc/systemd/system/droidloom-cell-net.service --mode 644 --owner root:root
+ssh root@192.168.7.1 'systemctl daemon-reload && systemctl restart droidloom-cell-net.service && systemctl status droidloom-cell-net.service --no-pager | head -8'
+
+# ② 首跑判据：active (exited)、日志有 `裸 IP 探针 2/2 绿`、表在且 dnat 目标是 202.38.64.18、state 首行 OK（尾行 CHECK 可能是 red）
+ssh root@192.168.7.1 'journalctl -u droidloom-cell-net -n 40 --no-pager | grep -E "\[ ok \]|\[ \.\. \]|\[skip\]|\[FAIL\]"; cat /run/droidloom-cell-net.state; nft list table ip dl_dns_redirect 2>&1 | grep dnat'
+
+# ③ 重 boot 判据（需用户点头，会中断桌面 1–2 min）：wlan0 起来之后 unit 应已 OK，check 应 3/3
+ssh root@192.168.7.1 'ip -br a show wlan0; systemctl is-active droidloom-cell-net.service; journalctl -b -u droidloom-cell-net --no-pager | tail -20; /usr/local/sbin/droidloom-cell-net.sh check | tail -6'
+```
+
+回退一条：`systemctl disable --now droidloom-cell-net.service && rm -f /etc/systemd/system/droidloom-cell-net.service && systemctl daemon-reload`
+（`ExecStop=revert` 会删本脚本建的表；要单独删残留：`nft delete table ip dl_dns_redirect`）。
+
+### 12.6 残余风险（本节新增）
+
+1. **旁路进了 unit 之后，目标质量取决于宿主 resolver 探针**：`202.38.64.18` 是 USTC 校内 resolver，出校/换网（如漫游到别的 SSID）
+   时可能不可达 ⇒ 那时 `detect_resolver` 会 `[skip]`（安全方向），cell 回到「netd 自己退避」的原始状态，DNS 仍可能时红。
+   真解仍是上游 DhcpResponder 别硬编码 DNS（denialwm/droidloom#48）。
+2. **`network-online.target` 只是遮窗口，不是保证**：本机 NM 把 link 标 `connected` 早于拿到地址，`network-online.target`
+   在 NetworkManager-wait-online 的判据下可能仍先于 `wlan0 UP` 完成。所以 `DL_WAIT_EGRESS=300` 与「超时 skip + 一行补救」仍是主保险
+   （skip 不会把 unit 弄红，代价是那一轮什么都不做，需手工 `systemctl restart droidloom-cell-net`）。
+3. **`check` 里的 DNS 探针红 = 已知的 droidloom DhcpResponder 缺口的可见化**，不是本脚本的失败；但 `check` 的 rc 仍是 1，
+   任何把 `check` 当门禁的地方（现有脚本没有）要按这条口径读。

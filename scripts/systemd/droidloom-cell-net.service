@@ -1,17 +1,28 @@
 # droidloom-cell-net.service — cell「出网」保持件跨重启落地（宿主侧 system unit，root）
 #
 # 干什么：开机时跑一次 `scripts/droidloom-cell-net.sh apply` ——
-#   ① **有界等** cell adb 端点就绪 + cell 出网 3/3 探针绿（DL_WAIT_EGRESS，默认 180s，每 5s 重探）；
+#   ① **有界等** cell adb 端点就绪 + **裸 IP** 探针 2/2 绿（ICMP + TCP/53 → 202.38.64.18，都不依赖 DNS；
+#      DL_WAIT_EGRESS，默认 300s，每 5s 重探）；
 #   ② cell 内 `cmd wifi connect-network Droidloom open`（重新启用已存在网络，取得默认路由）；
-#   ③ **默认不建 DNS 重定向表**（不碰 53）。显式 `DL_DNS_REDIRECT=1` 才建独立表
-#      `ip dl_dns_redirect`，且 dnat 目标必须通过「TCP/53 连上 + 拿到一次 DNS 应答」。
+#   ③ 显式 `Environment=DL_DNS_REDIRECT=1`（本 unit 就是那个显式启用点）⇒ 建独立表
+#      `ip dl_dns_redirect`，且 dnat 目标必须通过「TCP/53 连上 + 拿到一次 DNS 应答」的验证，
+#      无已验证候选则 [skip] 不建（脚本内的闸不变：宁可没有旁路，也不把 53 劫到不可达目标）；
+#   ④ **之后**才跑三连 `check` 作为收尾判据（含依赖 DNS 的那一条探针）。收尾红**不算 apply 失败**。
 #   停用时 `ExecStop` 跑 `revert`（删 nft 表，默认没建则是空操作）。cell 侧不写 /data ⇒ 无第二处回退。
 #
-# ★为什么默认不建 DNS 重定向（2026-12-03 17:5x 真机实测，见报告 §11）：cell 的 netd 自带
-#   resolver 列表（`dumpsys connectivity` 原文 `[223.5.5.5, 202.38.64.18, 1.1.1.1, 8.8.8.8]`），
-#   自己会跳过不通的；把 udp/tcp 53 dnat 到宿主单个 resolver（boot 期拿到的还是不可达的
-#   223.5.5.5，PITFALLS #831）⇒ cell 失去全部退路，探针 3/3 → 1/3、域名解析全断；删表立刻回绿。
-#   即：这张表在当前形态下只有害处 ⇒ 默认关闭，留着只为上游 DhcpResponder 修好前的显式加固。
+# ★为什么必须先等裸 IP、再建旁路、最后才判 DNS（2026-12-03 18:2x 三次修，见报告 §12）：
+#   cell 的 netd resolver 列表首项是不可达的 `223.5.5.5`（`dumpsys connectivity` 原文
+#   `DnsAddresses: [223.5.5.5, 202.38.64.18, 1.1.1.1, 8.8.8.8]` = droidloom DhcpResponder 的问题），
+#   所以 DNS 探针时红时绿。若拿三连（含 DNS）当 apply 的前置 gate，就是循环依赖：
+#   DNS 不绿 ⇒ 不建旁路 ⇒ DNS 永远不绿。实测旁路有效：`DL_DNS_REDIRECT=1 apply` 建
+#   `dnat → 202.38.64.18` 后探针 3/3 绿（state 文件 `OK … DNS_REDIRECT=202.38.64.18`）。
+#   故本 unit 显式启用旁路 —— 不启用的话每次开机 DNS 都靠运气。
+#
+# ★★为什之要 `network-online.target`（同在 2026-12-03 18:1x 实测）：真机 boot 头 ~2 分钟宿主
+#   uplink 是 down 的 —— `nmcli device status` 已显示 `wlan0:wifi:connected:ustcnet`，而 `ip -br a`
+#   里 `wlan0 DOWN`（= cell 的 NAT/转发都在，缺的是宿主出口）；约 2 分钟后才 `wlan0 UP
+#   114.214.224.32/21`。本机 `network-online.target` 等的是 NM，正好遮掉这段窗口。
+#   仍超时的 skip 是允许的（不把 unit 弄红），state/journal 会给出可执行的补救命令。
 #
 # 为什么独立表：`inet droidloom_u1001` / `ip droidloom_u1001_nat` 由 droidloom-supervisor 拥有，
 #   cell stop 时**整表删除**；规则写进去必然被清掉（2026-11-26 §8 已判）。
@@ -38,30 +49,44 @@
 #   droidloom-cell.desktop` 另有一条 `systemctl --user start droidloom.service`（解 T46 的兜底）。
 #   2026-11-26 §9 「cell 跨重启不自启」已不成立（Linger=no 也能起，靠的是这条会话链）。
 #
-# 退出语义（2026-12-03 两次重 boot 后改定）：**boot 期不把 unit 弄红**。
+# 退出语义（2026-12-03 三次重 boot 后改定）：**boot 期不把 unit 弄红**。
 #   · 窗口内就绪 ⇒ `[ ok ]`，rc=0；
-#   · 窗口内没就绪 ⇒ `[skip]` + `[warn]` + state 文件，**rc=0**（unit 保持 active，判据归 `check`）；
+#   · 窗口内没就绪 ⇒ `[skip]` + `[warn]` + state 文件 + 一行补救（`systemctl restart droidloom-cell-net`），
+#     **rc=0**（unit 保持 active，判据归 `check`）；
+#   · 收尾 `check` 有红（典型 = DNS 探针红）⇒ `[warn]` + state 追加 `CHECK=red` 行，**rc=0**；
 #   · 显式 DL_DNS_REDIRECT=1 但无已验证目标 ⇒ `[skip]` 不建表，rc=0；
 #   · 只有真错（nft 建表失败 / cell 存在但 wifi 连不上）才 FAIL。
 #   SKIP 理由落 `/run/droidloom-cell-net.state`，`check` 会打在 info 行。
 #   **不加 Restart=**（boot 期反复重试只会刷 journal；网络就绪后手工 restart 即可）。
 
 [Unit]
-Description=droidloom cell outbound keep-alive (bounded wait for adb+egress, optional verified DNS redirect)
-After=droidloomd.service
-Wants=droidloomd.service
+Description=droidloom cell outbound keep-alive (bounded wait on DNS-free probes, verified DNS redirect, check as verdict)
+# ★ 必须先让 wifi 恢复件跑完，再等出网（2026-12-03 18:3x 第四次重 boot 实测死锁）：
+#   本机 `ath12k-rescan.service`（开机首探 -110 后 rebind PCI 让 wlan0 出现）是 `After=multi-user.target`，
+#   而本 unit 由 multi-user.target `Wants` 拉起且会**长等出网（300s）** ⇒ 若本 unit 排在 multi-user 之前，
+#   multi-user.target 迟迟不到达 ⇒ ath12k-rescan 永不启动 ⇒ wlan0 永不出现 ⇒ 出网探针永远红 ⇒ **互锁**。
+#   实测症状：`systemctl list-jobs` 里 `ath12k-rescan.service start waiting` 与
+#   `droidloom-cell-net.service start running` 并存；`ip -br a show wlan0` = "Device does not exist"；
+#   `dmesg` = `ath12k_wifi7_pci … failed to power up :-110`。手工 `systemctl stop droidloom-cell-net`
+#   后 20s 内 wlan0 回来（`114.214.224.32/21`）⇒ 互锁确认。
+#   ⇒ 采用与 ath12k-rescan 相同的「排在 multi-user 之后」形态，并显式 Wants 它；
+#   不用 network-online.target（它在 wifi 完全缺失时永远不会满足）。
+After=multi-user.target ath12k-rescan.service droidloomd.service
+Wants=ath12k-rescan.service droidloomd.service
 ConditionPathExists=/usr/local/sbin/droidloom-cell-net.sh
 
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-# boot 期等 cell（adb 端点 + 出网探针）的有界预算；默认就是 180，这里写出来是给 journal 一个可见口径
-Environment=DL_WAIT_EGRESS=180
+# 显式启用 DNS 旁路（不是默认；脚本内「只接受已验证 resolver、无候选则 skip」的闸继续生效）
+Environment=DL_DNS_REDIRECT=1
+# 裸 IP 探针的有界等待预算；默认就是 300，这里写出来是给 journal 一个可见口径
+Environment=DL_WAIT_EGRESS=300
 # 脚本自带幂等：已就位时 apply 只打印「幂等跳过」并 rc=0（重复 start/restart 安全）
 ExecStart=/bin/bash /usr/local/sbin/droidloom-cell-net.sh apply
 ExecStop=/bin/bash /usr/local/sbin/droidloom-cell-net.sh revert
-# 等待预算 = 180s 出网窗口 + 各步探测/check，留足余量
-TimeoutStartSec=300
+# 等待预算 = 300s 裸 IP 窗口 + resolver 验证(30s) + connect + 收尾 check，留足余量
+TimeoutStartSec=480
 TimeoutStopSec=90
 
 [Install]

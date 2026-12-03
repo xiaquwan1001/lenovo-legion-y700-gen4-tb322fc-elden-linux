@@ -1,19 +1,25 @@
 #!/bin/bash
 # droidloom-cell-net.sh — droidloom cell「出网」保持件（主机侧出件；设备上跑一次 apply，unit 负责跨重启）
 #
-# 机制一句话：boot 期**有界等** cell adb 端点就绪 + cell 出网 3/3 探针绿，顺带确保 cell 内
-# "Droidloom" 网络处于已连状态。**默认不碰 53**（不建任何 DNS 重定向表）。
+# 机制一句话：boot 期**有界等** cell adb 端点就绪 + **裸 IP** 探针 2/2 绿，顺带确保 cell 内
+# "Droidloom" 网络处于已连状态；之后才建（可选）DNS 旁路，最后跑三连 `check` 当收尾判据。
 #
-# ★为什么不默认建 DNS 重定向（2026-12-03 17:5x 真机实测，见报告 §11）：
-#   cell 的 netd 自带 resolver 列表（`dumpsys connectivity` 原文 `[223.5.5.5, 202.38.64.18,
-#   1.1.1.1, 8.8.8.8]`），它自己会跳过不通的；而 boot 期宿主 `resolvectl` 还没有
+# ★等待 / 建表 / 判据为什么是三步而不是一步（2026-12-03 18:2x 三次修，见报告 §12）：
+#   apply 的前置只 gate **两条不依赖 DNS** 的探针（ICMP + TCP/53 → 202.38.64.18）。第三条
+#   captive 探针（wifi.vivo.com.cn:80）要走 DNS，而 cell 的 netd resolver 列表首项是不可达的
+#   223.5.5.5（`dumpsys connectivity` 原文 `DnsAddresses: [223.5.5.5, 202.38.64.18, 1.1.1.1,
+#   8.8.8.8]` = droidloom DhcpResponder 的问题），所以它时红时绿。拿它当 gate 就是**循环
+#   依赖**：DNS 不绿 ⇒ 不建 DNS 旁路 ⇒ DNS 永远不绿。实测旁路有效（建 `dnat → 202.38.64.18`
+#   后探针 3/3 绿），故 unit 显式启用它；收尾 check 的红**不算 apply 失败**（rc=0）。
+#
+# ★为什么不无条件建 DNS 重定向（2026-12-03 17:5x 真机实测，见报告 §11）：
+#   cell 的 netd 自己会跳过不通的 resolver，而 boot 期宿主 `resolvectl` 还没有
 #   `Current DNS Server`，把 cell 的 udp/tcp 53 dnat 到单个「看起来有」的宿主 resolver（那轮
 #   是 223.5.5.5 = 本网封校外 DNS，PITFALLS #831）⇒ cell 失去全部退路：探针 3/3 → 1/3、
-#   域名解析全断。删表后立刻回 3/3 绿 ⇒ 该表在当前形态下只有害处。
-#   要建必须显式 DL_DNS_REDIRECT=1，且目标只能是**已验证可达**的 resolver（TCP/53 连上 +
-#   拿到一次 DNS 应答）；没有任何可信候选 ⇒ [skip] 不建表（rc=0）。规则仍落在**独立表**
+#   域名解析全断。删表后立刻回 3/3 绿 ⇒ 该表只在**目标是已验证可达**时才建（TCP/53 连上 +
+#   拿到一次 DNS 应答）；没有任何可信候选 ⇒ [skip] 不建表（rc=0）。规则落在**独立表**
 #   `ip dl_dns_redirect`（绝不写进 `droidloom_u1001*`：那两张表由 droidloom-supervisor 拥有，
-#   cell stop 时整表删除）。
+#   cell stop 时整表删除）。unit 里那行 `Environment=DL_DNS_REDIRECT=1` 是**显式启用**，不是默认。
 #
 # 为什么是「保持」而不是「修复」：cell 出网本身已通（2026-12-03 实测裸 IP ICMP / TCP/53 /
 #   captive 端点 TCP/80 探针 3/3）——未知的是它能否跨重启/跨 wlan0 重连保持。本件就是那条
@@ -23,7 +29,7 @@
 #   scripts/droidloom-cell-net.sh            # 默认 = check（三连判据，只读）
 #   scripts/droidloom-cell-net.sh apply      # 幂等：有界等 cell adb + **裸 IP** 探针 → 建表/复位 → 收尾 check
 #   scripts/droidloom-cell-net.sh check      # ① 默认路由（main + table wlan0）② 出网探针 ③ adb device
-#   scripts/droidloom-cell-net.sh revert     # 删独立 nft 表（默认没建，幂等）；cell 侧无写入
+#   scripts/droidloom-cell-net.sh revert     # 删独立 nft 表（没建也幂等）；cell 侧无写入
 #   scripts/droidloom-cell-net.sh --selftest # 离线自检（假 adb/nft/探测夹具，不碰设备）
 #
 # check 的两个正确用法（cell 的 10.177.0.2:5555 只在平板自己的网络里可达）：
@@ -428,6 +434,22 @@ cmd_apply() {
 
 # ---------------------------------------------------------------- check
 
+# 宿主 uplink 诊断（只读、不作闸）。2026-12-03 18:1x 真机实测：boot 头 ~2 分钟 `nmcli device
+# status` 已显示 `wlan0:wifi:connected:ustcnet`，而 `ip -br a` 里 `wlan0 DOWN`——cell 的
+# NAT/转发都在（ip_forward=1 + droidloom_u1001_nat 有 masquerade），缺的是**宿主出口**。
+host_uplink_state() { "$IP_SHOW" -br a show "$HOST_UPLINK" 2>/dev/null | awk 'NR==1{print $1, $2, $3}'; }
+
+check_host_uplink() {
+	local st
+	st=$(host_uplink_state)
+	[ -n "$st" ] || return 0
+	case "$st" in
+	*DOWN*) info "宿主 uplink 未起（$HOST_UPLINK DOWN）⇒ 这是 cell 出网红的常见原因（NM 已 connected 但地址还没上，通常再等约 2 分钟）" ;;
+	*) info "宿主 uplink：$st（只读诊断，不作闸）" ;;
+	esac
+	return 0
+}
+
 cmd_check() {
 	local rc=0 main_routes net_routes line dev_line probes_fail=0
 
@@ -463,6 +485,7 @@ cmd_check() {
 	fi
 
 	step "② 出网探针（前两条裸 IP 不依赖 DNS；第三条 = captive 探针端点，要走 DNS）"
+	check_host_uplink
 	if probe_cell "ping -c1 -W2 $PROBE_ICMP_IP"; then
 		say "  [ ok ] cell ping -c1 -W2 $PROBE_ICMP_IP（裸 IP，ICMP）"
 	else
@@ -508,12 +531,17 @@ cmd_check() {
 	if line=$(nft_table_dump) && [ -n "$line" ]; then
 		info "nft 表 ip $TABLE 在：$(printf '%s\n' "$line" | grep -o 'dnat to [0-9.]*' | sort -u | tr '\n' ' ')（仅 DL_DNS_REDIRECT=1 时才会建）"
 	elif [ -r "$STATE_FILE" ] && grep -q '^SKIP' "$STATE_FILE"; then
-		info "nft 表 ip $TABLE 不在：apply 本轮 SKIP（理由：$(cut -f3- "$STATE_FILE" 2>/dev/null)）"
-		info "SKIP 不阻塞出网（DNS 重定向默认不建）；网络就绪后补跑 = systemctl restart droidloom-cell-net.service"
+		info "nft 表 ip $TABLE 不在：apply 本轮 SKIP（理由：$(head -1 "$STATE_FILE" | cut -f3-)）"
+		info "SKIP 不阻塞出网（DNS 重定向默认不建）；网络就绪后补跑 = systemctl restart droidloom-cell-net"
 	elif [ -r "$STATE_FILE" ] && grep -q '^OK' "$STATE_FILE"; then
-		info "nft 表 ip $TABLE 不在：apply 本轮 OK（$(cut -f3- "$STATE_FILE" 2>/dev/null)），默认不建表"
+		info "nft 表 ip $TABLE 不在：apply 本轮 OK（$(head -1 "$STATE_FILE" | cut -f3-)），默认不建表"
 	else
 		info "nft 表 ip $TABLE 不在（DNS 重定向默认不建；或 unit 未跑 / 已被 revert）"
+	fi
+	# 首行 = 建表做了什么；CHECK 行 = 收尾判据如何（红也不算 apply 失败）
+	if [ -r "$STATE_FILE" ] && grep -q '^CHECK' "$STATE_FILE"; then
+		info "apply 收尾判据：$(grep '^CHECK' "$STATE_FILE" | tail -1 | cut -f3-)"
+		info "补跑一条：systemctl restart droidloom-cell-net"
 	fi
 
 	[ "$rc" = 0 ] && ok "check 全绿（① 路由 ② 出网 ③ adb）" || bad "check 有红项（rc=$rc）"
@@ -632,6 +660,7 @@ case "$args" in
 	"ip route"*) echo "10.177.0.0/30 dev wlan0 proto kernel scope link src 10.177.0.2" ;;
 	"ping -c1 -W2 202.38.64.18"*) [ "$S" = nodefault ] && exit 1; echo "64 bytes from 202.38.64.18"; exit 0 ;;
 	"ping -c1 -W2 223.5.5.5"*) echo "100% packet loss"; exit 1 ;;
+	"toybox nc -w 5 wifi.vivo.com.cn 80"*) [ "$S" = dnsred ] && exit 1; exit 0 ;;
 	"toybox nc "*) [ "$S" = nodefault ] && exit 1; exit 0 ;;
 	"cmd wifi list-networks"*) echo "Network Id      SSID                         Security type"; echo "0            Droidloom                        open" ;;
 	"cmd wifi connect-network"*) [ "$S" = nocellwifi ] && exit 1; exit 0 ;;
@@ -683,10 +712,16 @@ printf '%s\n' "$n" >"$S"
 [ "$n" -ge 3 ]
 FX
 	chmod 755 "$tmp"/*resolvectl* "$tmp"/probe-ok "$tmp"/probe-down "$tmp"/probe-late
+	# 宿主 uplink 夹具（`ip -br a show wlan0`）：boot 早期 = DOWN，或已起 = UP + 地址
+	printf '#!/bin/bash\necho "wlan0 DOWN"\n' >"$tmp/ipshow-down"
+	printf '#!/bin/bash\necho "wlan0 UP 114.214.224.32/21"\n' >"$tmp/ipshow-up"
+	chmod 755 "$tmp"/ipshow-down "$tmp"/ipshow-up
 	: >"$tmp/cellhost"
 
 	# selftest 全局夹具默认：TCP/53 探测与 DNS 应答探测都恒通（离线可判，不依赖真网络）、状态文件落 tmp
 	export DL_TCP53_PROBE="$tmp/probe-ok" DL_DNS_ANSWER_PROBE="$tmp/probe-ok" DL_STATE_FILE="$tmp/state"
+	# 宿主 uplink 默认夹具 = boot 早期形态（DOWN），保证 check 在离线机器上也能判
+	export DL_IP_SHOW="$tmp/ipshow-down"
 
 	say "selftest：假 adb/nft/探测夹具（tmp=$tmp），不碰设备、不碰内核"
 	st_begin "S0 真 nft 语法预检（-c 空跑，不落内核）"
@@ -943,15 +978,68 @@ FX
 	fi
 	rm -f "$tmp/nftstate" "$tmp/state"
 
-	st_begin "R7 宿主上裸跑（无该 serial、本机不是 cell 宿主）⇒ 提示两种正确用法"
+	st_begin "R7 裸 IP 绿 + DNS 红（启用模式）⇒ 仍必须建表；收尾 check 的红不算 apply 失败"
+	# 真机形态（2026-12-03 18:17）：两条裸 IP 探针绿，第三条 captive 端点因 cell 的 netd resolver
+	# 首项不可达（223.5.5.5）时而解析失败 ⇒ 这是**启用旁路的前提**，不是拒绝建表的理由。
+	rm -f "$tmp/nftstate" "$tmp/state"
+	DL_DNS_REDIRECT=1 DL_WAIT_EGRESS=2 DL_EGRESS_POLL=1 \
+		DL_ADB="$tmp/adb" DL_NFT="$tmp/nft" DL_RESOLVECTL="$tmp/resolvectl-real" \
+		DL_RESOLV_CONF="$tmp/resolv-ok" DL_ADB_USER='' \
+		FAKE_ADB_SCENARIO=dnsred FAKE_NFT_STATE="$tmp/nftstate" \
+		timeout -k 2 60 "$0" apply >"$tmp/o17" 2>&1
+	rc=$?
+	st_expect_rc "R7 apply（DNS 探针红 ⇒ rc=0）" 0 "$rc"
+	st_expect_grep "R7 前置只 gate 裸 IP：2/2 绿即进下一步" '裸 IP 探针 2/2 绿' "$tmp/o17"
+	[ -f "$tmp/nftstate" ] &&
+		{ st_pass=$((st_pass + 1)); printf '    ✓ R7 表被建（DNS 红没有拦住建表）\n'; } ||
+		{ st_fail=$((st_fail + 1)); printf '    ✗ R7 表未建：把三连当 gate 了（循环依赖回来了）\n'; }
+	# 断言：dnat 目标 ∈ 本轮已验证集合（= {202.38.64.18}，由 resolvectl-real + probe-ok 验证）
+	if [ "$(grep -o 'dnat to [0-9.]*' "$tmp/nftstate" 2>/dev/null | awk '{print $3}' | sort -u | tr '\n' ' ')" = "202.38.64.18 " ]; then
+		st_pass=$((st_pass + 1)); printf '    ✓ R7 dnat 目标 = 已验证集合里的 202.38.64.18\n'
+	else
+		st_fail=$((st_fail + 1)); printf '    ✗ R7 dnat 目标不在已验证集合：%s\n' "$(grep -o 'dnat to [0-9.]*' "$tmp/nftstate" 2>/dev/null | tr '\n' ' ')"
+	fi
+	st_expect_grep_rev "R7 未把不可达的 223.5.5.5 写进规则" '223\.5\.5\.5' "$tmp/nftstate"
+	st_expect_grep "R7 收尾 check 把 DNS 红报出来了（1/3）" '② FAIL：1/3' "$tmp/o17"
+	st_expect_grep "R7 journal 明说红不算 apply 失败" '不算 apply 失败' "$tmp/o17"
+	st_expect_grep "R7 state 首行仍是 OK（表已建）" '^OK' "$tmp/state"
+	st_expect_grep "R7 state 追加 CHECK=red 行" '^CHECK.*CHECK=red' "$tmp/state"
+	DL_ADB="$tmp/adb" DL_NFT="$tmp/nft" DL_ADB_USER='' DL_CELL_HOST_MARKER="$tmp/cellhost" \
+		FAKE_ADB_SCENARIO=ok FAKE_NFT_STATE="$tmp/nftstate" \
+		"$0" check >"$tmp/o17b" 2>&1
+	st_expect_grep "R7 check 回读收尾判据（不在 journal 里）" 'apply 收尾判据：CHECK=red' "$tmp/o17b"
+	st_expect_grep "R7 check 给出补跑命令" '补跑一条：systemctl restart droidloom-cell-net$' "$tmp/o17b"
+
+	st_begin "R7b 变异：把「三连探针当 gate」改回去 ⇒ 同夹具下必须红（不建表 + SKIP）"
+	rm -f "$tmp/nftstate" "$tmp/state"
+	sed 's|if \[ "$pass" = 2 \]; then|if [ "$pass" = 2 ] \&\& probe_cell "toybox nc -w 5 $PROBE_HTTP_HOST $PROBE_HTTP_PORT </dev/null"; then|' \
+		"$0" >"$tmp/mutant-gate.sh"
+	chmod 755 "$tmp/mutant-gate.sh"
+	grep -q '\[ "$pass" = 2 \] && probe_cell' "$tmp/mutant-gate.sh" &&
+		{ st_pass=$((st_pass + 1)); printf '    ✓ R7b 变形副本已把三连改回 gate\n'; } ||
+		{ st_fail=$((st_fail + 1)); printf '    ✗ R7b 变形注入失败（夹具与源码不同步）\n'; }
+	DL_DNS_REDIRECT=1 DL_WAIT_EGRESS=2 DL_EGRESS_POLL=1 \
+		DL_ADB="$tmp/adb" DL_NFT="$tmp/nft" DL_RESOLVECTL="$tmp/resolvectl-real" \
+		DL_RESOLV_CONF="$tmp/resolv-ok" DL_ADB_USER='' \
+		FAKE_ADB_SCENARIO=dnsred FAKE_NFT_STATE="$tmp/nftstate" \
+		timeout -k 2 60 "$tmp/mutant-gate.sh" apply >"$tmp/o17c" 2>&1
+	st_expect_rc "R7b 变形副本 apply 结束（仍 rc=0）" 0 "$?"
+	st_expect_grep "R7b 变形副本走 [skip]" '^\[skip\] ' "$tmp/o17c"
+	[ ! -f "$tmp/nftstate" ] &&
+		{ st_pass=$((st_pass + 1)); printf '    ✓ R7b 变形副本不建表 ⇒ R7 的「表被建」断言确实在护这道闸\n'; } ||
+		{ st_fail=$((st_fail + 1)); printf '    ✗ R7b 变形副本也建了表 —— R7 断言失效\n'; }
+	st_expect_grep "R7b 变形副本 state 首行 = SKIP" '^SKIP' "$tmp/state"
+	rm -f "$tmp/nftstate" "$tmp/state"
+
+	st_begin "R8 宿主上裸跑（无该 serial、本机不是 cell 宿主）⇒ 提示两种正确用法"
 	DL_ADB="$tmp/adb" DL_NFT="$tmp/nft" DL_ADB_USER='' DL_CELL_HOST_MARKER="$tmp/no-such-host" \
 		FAKE_ADB_SCENARIO=noadm FAKE_NFT_STATE="$tmp/nftstate" \
 		"$0" check >"$tmp/o16" 2>&1
 	rc=$?
-	st_expect_rc "R7 check（看不到 serial）" 1 "$rc"
-	st_expect_grep "R7 提示在平板上跑" 'ssh root@192\.168\.7\.1 /usr/local/sbin/droidloom-cell-net\.sh check' "$tmp/o16"
-	st_expect_grep "R7 提示 DL_ADB 包装器" 'DL_ADB=/tmp/adb-elden DL_NFT=/tmp/nft-elden' "$tmp/o16"
-	st_expect_grep_rev "R7 不走「cell 没起」分支" 'systemctl --user start droidloom.service' "$tmp/o16"
+	st_expect_rc "R8 check（看不到 serial）" 1 "$rc"
+	st_expect_grep "R8 提示在平板上跑" 'ssh root@192\.168\.7\.1 /usr/local/sbin/droidloom-cell-net\.sh check' "$tmp/o16"
+	st_expect_grep "R8 提示 DL_ADB 包装器" 'DL_ADB=/tmp/adb-elden DL_NFT=/tmp/nft-elden' "$tmp/o16"
+	st_expect_grep_rev "R8 不走「cell 没起」分支" 'systemctl --user start droidloom.service' "$tmp/o16"
 
 	printf '\nselftest 结果：%d 通过 / %d 失败\n' "$st_pass" "$st_fail"
 	[ "$st_fail" = 0 ] && { say "SELFTEST PASS"; return 0; } || { say "SELFTEST FAIL"; return 1; }
@@ -964,6 +1052,6 @@ apply) cmd_apply ;;
 check) cmd_check ;;
 revert) cmd_revert ;;
 --selftest | selftest) selftest ;;
--h | --help) sed -n '2,55p' "$0" ;;
+-h | --help) sed -n '2,60p' "$0" ;;
 *) say "用法：$0 [apply|check|revert|--selftest]（无参数默认 check）" >&2; exit 2 ;;
 esac
