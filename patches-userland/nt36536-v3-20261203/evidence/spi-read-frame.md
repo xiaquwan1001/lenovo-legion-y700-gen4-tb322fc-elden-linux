@@ -9,40 +9,41 @@
 来源 = `git am` 七枚到 `t86-7.4-rc5`（`fe6ff8d5d675c`）的 worktree
 `/tmp/t86-v6-final/drivers/input/touchscreen/novatek-nvt-ts-spi.c`：
 
-```c
-27  static int nvt_ts_spi_read(struct nvt_ts_data *data, u8 reg, u8 *buf,
-28  			   size_t count)
-29  {
-30  	u8 *tx __free(kfree) = kzalloc(count + 2, GFP_KERNEL);
-31  	u8 *rx __free(kfree) = kmalloc(count + 2, GFP_KERNEL);
-32  	struct spi_device *spi = to_spi_device(data->dev);
-33  	struct spi_transfer xfer = { };
-34  	int error;
-35
-36  	/*
-37  	 * The read has to be one full-duplex transfer: the address byte and one
-38  	 * dummy byte go out while the payload comes in.  Split into a write and
-39  	 * a read transfer the controller hands back the bytes it was sent
-40  	 * instead of the payload.
-41  	 *
-42  	 * Both buffers are mapped for DMA as is, so neither the caller's buffer
-43  	 * nor a stack buffer can be used.
-44  	 */
-45  	if (!tx || !rx)
-46  		return -ENOMEM;
-47
-39  	tx[0] = reg & 0x7f;         /* 地址字节：读方向 = addr & 0x7f */
-40  	xfer.tx_buf = tx;
-41  	xfer.rx_buf = rx;
-42  	xfer.len = count + 2;       /* 地址 + 1 dummy + count 载荷 */
-43
-44  	error = spi_sync_transfer(spi, &xfer, 1);   /* 枚数 = 1，全双工 */
-45  	if (!error)
-46  		memcpy(buf, rx + 2, count);     /* 载荷自 rx+2 */
+````c
+25  static int nvt_ts_spi_read(struct nvt_ts_data *data, u8 reg, u8 *buf,
+26  			   size_t count)
+27  {
+28  	u8 *tx __free(kfree) = kzalloc(count + 2, GFP_KERNEL);
+29  	u8 *rx __free(kfree) = kmalloc(count + 2, GFP_KERNEL);
+30  	struct spi_device *spi = to_spi_device(data->dev);
+31  	struct spi_transfer xfer = { };
+32  	int error;
+33
+34  	/*
+35  	 * The read has to be one full-duplex transfer: the address byte and one
+36  	 * dummy byte go out while the payload comes in.  Split into a write and
+37  	 * a read transfer the controller hands back the bytes it was sent
+38  	 * instead of the payload.
+39  	 *
+40  	 * Both buffers are mapped for DMA as is, so neither the caller's buffer
+41  	 * nor a stack buffer can be used.
+42  	 */
+43  	if (!tx || !rx)
+44  		return -ENOMEM;
+45
+46  	tx[0] = reg & 0x7f;         /* 地址字节：读方向 = addr & 0x7f */
+47  	xfer.tx_buf = tx;
+48  	xfer.rx_buf = rx;
+49  	xfer.len = count + 2;       /* 地址 + 1 dummy + count 载荷 */
+50
+51  	error = spi_sync_transfer(spi, &xfer, 1);   /* 枚数 = 1，全双工 */
+52  	if (!error)
+53  		memcpy(buf, rx + 2, count);     /* 载荷自 rx+2 */
 ```
 
 ⇒ 形状 = **一枚 `spi_transfer`、`len = count + 2`、`tx[0] = reg & 0x7f`、`tx[1] = 0`（dummy）、
-数据取 `rx + 2`**。`git apply` 落树后的行号 = 39 / 42 / 44 / 46（见上表）。
+数据取 `rx + 2`**。实测行号（`grep -n` 同一 worktree）：`tx[0] = reg & 0x7f` = **:39**、
+`spi_sync_transfer(spi, &xfer, 1)` = **:44**（`xfer.len = count + 2` = :42、`memcpy(buf, rx + 2, count)` = :46）。
 
 ## 2. 本地在跑的驱动（`build/daily/drivers/input/touchscreen/novatek-nvt36xxx-spi.c`）
 

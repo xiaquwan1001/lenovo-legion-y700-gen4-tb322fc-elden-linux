@@ -17,15 +17,15 @@ The I2C module name and its Kconfig symbol are unchanged.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
+Changes in v6:
+- drop the changelog entry that described replacing spi_write_then_read():
+  that framing was dropped before v3 and never appeared in a version that was
+  sent, so the commit message should not describe a shape the list never saw.
+  No code change.
+
 Changes in v5:
 - allocate tx and rx with __free(kfree) and tx with kzalloc(), which drops
   the manual memset() and the out label.
-
-Changes in v3:
-- read with a single full-duplex transfer instead of spi_write_then_read():
-  the address byte and one dummy byte are clocked out while the payload is
-  clocked in.  Split into two transfers, the controller returns the bytes it
-  was sent instead of the payload.
 
 Changes in v2: use spi_get_device_match_data() in the SPI glue and pass the
 result into the core; device_get_match_data() returns NULL for a device

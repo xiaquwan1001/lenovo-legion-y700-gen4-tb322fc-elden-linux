@@ -1,42 +1,72 @@
-# T86 v3 lane — DTBO forensics, 2026-12-03 (read-only; every image is a repo backup, nothing was written to the device)
+# T86 v3 lane — DTBO / live-DT forensics, 2026-12-03
+# read-only: every image is a repo backup; nothing was written to the device, no dd-to-device, no fastboot
 
-## 1) vendor (Android) DTBO slots, split by mkdtimg table header
+## 1) DTBO slots, split by the mkdtimg table header (dtbo-parse.py: header is BIG endian,
+##    a payload counts only when its own dtc totalsize agrees with the table entry)
 --- backup/dtbo_a.img
 backup/dtbo_a.img: endian=big magic=0xd7b7ab1e total_size=23348092 header_size=32 dt_entry_size=32 dt_entry_count=76 dt_entries_offset=32 page_size=4096 version=0
-     76 fdt=False
+self-consistent FDT entries: 76/76
 --- backup/dtbo_a-pre-uefi-20261110.img
 backup/dtbo_a-pre-uefi-20261110.img: endian=big magic=0xd7b7ab1e total_size=23348092 header_size=32 dt_entry_size=32 dt_entry_count=76 dt_entries_offset=32 page_size=4096 version=0
-     76 fdt=False
+self-consistent FDT entries: 76/76
 --- backup/stock-elden/dtbo.img
 backup/stock-elden/dtbo.img: endian=big magic=0xd7b7ab1e total_size=23346785 header_size=32 dt_entry_size=32 dt_entry_count=76 dt_entries_offset=32 page_size=4096 version=0
-     76 fdt=False
+self-consistent FDT entries: 76/76
 --- backup/official-rom-15.10.259/dtbo.img
 backup/official-rom-15.10.259/dtbo.img: endian=big magic=0xd7b7ab1e total_size=23348092 header_size=32 dt_entry_size=32 dt_entry_count=76 dt_entries_offset=32 page_size=4096 version=0
-     76 fdt=False
+self-consistent FDT entries: 76/76
 --- backup/stock-259/dtbo_b.img
 backup/stock-259/dtbo_b.img: no DTBO magic in the first 32 bytes (0000000000000000)
+backup/stock-259/dtbo_b.img: no DTBO magic in the first 32 bytes (0000000000000000)
 
-## 2) which DTBO entry defines the touchscreen node (backup/dtbo_a.img, all 76 entries decompiled)
-entry 47: complete definitions(compatible novatek,NVT-ts-spi)=0  novatek@0 node references=2
-entry 48: complete definitions(compatible novatek,NVT-ts-spi)=0  novatek@0 node references=2
-entry 49: complete definitions(compatible novatek,NVT-ts-spi)=0  novatek@0 node references=2
-entry 50: complete definitions(compatible novatek,NVT-ts-spi)=0  novatek@0 node references=2
-entry 51: complete definitions(compatible novatek,NVT-ts-spi)=1  novatek@0 node references=3
+## 2) which entry defines the touchscreen node (backup/dtbo_a.img, all 76 entries decompiled)
+entry 47: complete definitions (compatible novatek,NVT-ts-spi)=0  novatek@0 node references=2
+entry 48: complete definitions (compatible novatek,NVT-ts-spi)=0  novatek@0 node references=2
+entry 49: complete definitions (compatible novatek,NVT-ts-spi)=0  novatek@0 node references=2
+entry 50: complete definitions (compatible novatek,NVT-ts-spi)=0  novatek@0 node references=2
+entry 51: complete definitions (compatible novatek,NVT-ts-spi)=1  novatek@0 node references=3
+=> 5 entries mention the node, exactly 1 (entry 51) defines it
 
-## 3) entry 51 vs the archived board overlay
-d77230409a2119491d2862dd3af27c6414913a0a70597e0cc65d7a1d879d169b  /tmp/t86c/dtboa/51.dtb
-edf3411b6f9aec3ec1f3c360e449fdc35db770a72484da64f76dbd7dacb01199  backup/stock-elden/elden_overlay.dtb
-8a1ee16865cadb0aacc74cbc0736300e  /tmp/t86c/dtboa/51.dtb
-bd875222c607d15ac1876e07af85e385  backup/stock-elden/elden_overlay.dtb
+## 3) entry 51 per image, and the archived board overlay
+backup/dtbo_a.img                          entry51 md5=8a1ee16865cadb0aacc74cbc0736300e size=467359
+backup/stock-elden/dtbo.img                entry51 md5=bd875222c607d15ac1876e07af85e385 size=467344
+backup/official-rom-15.10.259/dtbo.img     entry51 md5=8a1ee16865cadb0aacc74cbc0736300e size=467359
+backup/stock-elden/elden_overlay.dtb                  md5=bd875222c607d15ac1876e07af85e385 size=467344
+=> the archived overlay == entry 51 of backup/stock-elden/dtbo.img (467344 B);
+   dtbo_a / official-rom entry 51 are the same board overlay from another build (467359 B, 15 B larger).
+   The no-reset / no-supply reading holds in BOTH copies (full property table read in both).
 
-## 4) every cross-reference of the touchscreen node in entry 51 (dtc generated __fixups__/__symbols__ = exhaustive)
+## 4) exhaustive cross-reference list of the touchscreen node in entry 51 (dtc generated)
 /fragment@37/__overlay__/novatek@0:novatek,irq-gpio:0
 /fragment@37/__overlay__/novatek@0:pinctrl-0:0
 /fragment@37/__overlay__/novatek@0:pinctrl-1:0
--- and the tlmm group of __fixups__, filtered to that node:
+-- tlmm group of __fixups__, only that node:
 
-## 5) live base DT (this device, Linux side) = /sys/firmware/fdt
-size: 154721 bytes, sha256 below
+## 5) live base DT of this device (/sys/firmware/fdt, Linux side)
+154721
 d7daed5d1534fc92f7aa919515e45cf36ca87dd23d40085f8abe5967f982b6ec  reports/artifacts/t86-nt36536-v3-20261203/live-base-fdt-20261203.dtb
--- property names of the bound touchscreen node:
-/dev/null
+				touchscreen@0 {
+					compatible = "novatek,nt36536-ts";
+					reg = <0x00>;
+					interrupt-parent = <0x33>;
+					interrupts = <0xa2 0x02>;
+					pinctrl-0 = <0x70 0x71>;
+					pinctrl-1 = <0x72 0x73>;
+					pinctrl-names = "default", "sleep";
+					spi-max-frequency = <0x989680>;
+					firmware-name = "novatek_ts_csot_3k_fw.bin";
+					panel = <0x74>;
+					touchscreen-size-x = <0x4a61>;
+					touchscreen-size-y = <0x76c1>;
+					status = "okay";
+				};
+
+## 6) /proc/cmdline captured this session (single read; device went unreachable afterwards)
+  console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15
+  clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux
+  androidboot.slot_suffix=_b androidboot.verifiedbootstate=orange androidboot.keymaster=1
+  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default
+  androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq
+  msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP
+  hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal androidboot.force_normal_boot=1 silent_boot.mode=nonsilent
+  => no androidboot.dtbo_idx= token

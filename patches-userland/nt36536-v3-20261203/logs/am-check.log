@@ -1,0 +1,29 @@
+# G1b: git am of the seven v6 patches onto t86-7.4-rc5 (fe6ff8d5d675c)
+[ok] am 0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch
+[ok] am 0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch
+[ok] am 0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch
+[ok] am 0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch
+[ok] am 0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch
+[ok] am 0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch
+[ok] am 0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch
+
+git log --oneline:
+21465f6a56493 Input: novatek-nvt-ts - add no-flash firmware download
+6c55ffe0a026b dt-bindings: input: novatek,nvt-ts - add the NT36536 compatible
+b962757117b5d Input: novatek-nvt-ts - add NT36536 packet decoding
+77fe17651bc0e dt-bindings: input: novatek,nvt-ts - allow SPI wiring
+ebe53d734ebe5 Input: novatek-nvt-ts - add SPI bus support
+9393b57930c67 Input: novatek-nvt-ts - split bus independent core out
+cf92585d1049c Input: novatek-nvt-ts - add transport ops abstraction
+fe6ff8d5d675c Linux 7.4-rc5
+
+tree hash: 1696d0a946f6b9b8af1557f69cf0cbec07b48ed3
+  (v5 README records 1696d0a946f6b9b8af1557f69cf0cbec07b48ed3 for the v5 series tree)
+
+driver file md5 (compare with the v3c on-device verified tree):
+a2286abfaba0f36fdfeff6e0dbda65d4  /tmp/t86-v6-am2/drivers/input/touchscreen/novatek-nvt-ts-core.c
+a1f25004d7cf1a6587e5c6f2fa455c6c  /tmp/t86-v6-am2/drivers/input/touchscreen/novatek-nvt-ts-spi.c
+3817dffe17b9fd9c9a3f1d23786f9757  /tmp/t86-v6-am2/drivers/input/touchscreen/novatek-nvt-ts-i2c.c
+2bbe58da11e658c12127ccfe5c0c3904  /tmp/t86-v6-am2/drivers/input/touchscreen/novatek-nvt-ts.h
+reference (/tmp/parent-v5 = the tree v3c was verified on hardware with):
+a2286abfaba0f36fdfeff6e0dbda65d4  /tmp/parent-v5/drivers/input/touchscreen/novatek-nvt-ts-core.c
