@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1130
+- 报告总数：1132
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -52,6 +52,7 @@
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `disk` | 6 | `disk-audit-20261126.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
+| `wayland` | 6 | `wayland-343-raof-challenge-20261203.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
@@ -76,7 +77,6 @@
 | `session` | 4 | `session-progress-audit-20261202.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
 | `t84` | 4 | `t84-phosh-1165-comment-20261201.md` |
-| `wayland` | 4 | `wayland-343-raof-challenge-20261203.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
 | `apk` | 3 | `apk-roundtrip-device-20261203.md` |
@@ -1109,6 +1109,15 @@
 - `dwc3-v10-plan-20261120.md` — dwc3 v9 → v10 备料方案（lane D，2026-11-20）
 - `dwc3-v9-plan-20261111.md` — dwc3 系列 v9 重构方案（Rob Herring 结构性反对 → port@0 双 endpoint + gpio-mux）
 
+## `wayland`（6）
+
+- `wayland-343-raof-challenge-20261203.md` — wayland-protocols #343：RAOF（2026-12-03）质疑的事实、技术判定与回复草稿
+- `wayland-343-redescription-20261203.md` — wayland-protocols #343：按 guidog 二分法重考虑 + 描述精简重写（2026-12-03）
+- `wayland-nav-protocol-draft-20261203.md` — `wp_navigation_intent_v1` 协议草案 + 评审说明（2026-12-03）
+- `wayland-public-discussion-plan-20261203.md` — wayland 公开讨论投放方案（2026-12-03）
+- `wayland-sponsor-choice-20261203.md` — wayland-protocols sponsor 选谁：成员项目候选对比与建议（2026-12-03）
+- `wayland-protocols-issue-20261129.md` — wayland-protocols 讨论 issue 投递报备（2026-11-29）
+
 ## `build`（5）
 
 - `build-env-cross-vs-podman-20261128.md` — 交叉编 sysroot vs podman：长期手动管理负担评估（2026-11-28，用户提问）
@@ -1284,13 +1293,6 @@
 - `t84-rotate-button-ui-20261201.md` — T84 第二步：旋转建议按钮 UI（layer-shell 小圆钮）+ 位置几何机判
 - `t84-rotation-suggest-mvp-20261201.md` — T84 第一步：phosh 旋转意图状态机（suggested-transform）+ 机判脚本
 - `t84-t85-upstream-verdict-20261201.md` — T84/T85 上游判定：该不该发、发到哪（含查重）— 2026-12-01/03
-
-## `wayland`（4）
-
-- `wayland-343-raof-challenge-20261203.md` — wayland-protocols #343：RAOF（2026-12-03）质疑的事实、技术判定与回复草稿
-- `wayland-343-redescription-20261203.md` — wayland-protocols #343：按 guidog 二分法重考虑 + 描述精简重写（2026-12-03）
-- `wayland-nav-protocol-draft-20261203.md` — `wp_navigation_intent_v1` 协议草案 + 评审说明（2026-12-03）
-- `wayland-protocols-issue-20261129.md` — wayland-protocols 讨论 issue 投递报备（2026-11-29）
 
 ## `主机侧`（4）
 
