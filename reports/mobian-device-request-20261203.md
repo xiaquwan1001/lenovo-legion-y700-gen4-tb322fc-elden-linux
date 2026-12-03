@@ -102,3 +102,17 @@ Rejected:
 | `TASKS/next/T88.md` §5a | 新增指针 + 两条「必须改口的事实」（同时解掉该报告的孤儿判定） |
 
 **未做**（按禁令）：任何投递/评论/推分支/`git commit`/`git push`/写设备/凭据入文件。仓内 `git status` 只多 2 个未跟踪/已改动文件（`reports/mobian-device-request-20261203.md` 新增、`TASKS/next/T88.md` 改动），`out/` 为 gitignore 目录。
+
+---
+
+## 6. 投递尝试（2026-12-03 用户放行「mobian 可发」后）
+
+- 准备完成：正文从 `out/mobian-device-request-20261203/draft.md` §B 逐字抽出 → `out/mobian-send-20261203/body.txt`（3 416 字符 / 68 行），
+  标题按 §A1 改为 `[sm8750] Lenovo Legion Y700 Gen 4 (TB322FC) — Debian forky baseline; enablement ready, which base version?`；
+  投递前现场复核 `GET /issues/61` = `opened`、`user_notes_count=1`、`updated_at 2026-11-30T03:11:32Z`，原 `description` 2 474 字符已备份到 `out/mobian-send-20261203/issue61-before.json`。
+- **投递被凭据挡住**：keyring 里 `salsa.debian.org` 的 PAT（`glpat-…`，2026-11-30 写入）现在
+  `GET /api/v4/user` 两种头（`PRIVATE-TOKEN` / `Authorization: Bearer`）均返回 **401 Unauthorized** ⇒ token 已失效/吊销，
+  `PUT /issues/61`（改正文）同样 401。仓库里没有第二份 salsa 凭据（`glab` 只登录了 gitlab.com）。
+- ⇒ **需要用户**：① 在 salsa 重新签发一次 PAT（scope `api`）后我再投；或 ② 你直接在网页里粘贴 `body.txt` 正文 + 新标题。
+  两种情况都不影响已备料的 L4（`droid-juicer` 在 **gitlab.com**，`glab` 已登录 `xiaquwan1001`，那条不依赖 salsa PAT）。
+- 未发送任何内容；`out/mobian-send-20261203/` 下只有请求体、改前备份与响应码记录。
