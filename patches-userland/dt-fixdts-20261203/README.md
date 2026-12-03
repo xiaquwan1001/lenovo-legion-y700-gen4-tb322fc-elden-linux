@@ -194,3 +194,8 @@ scripts/device-ctl ssh 'dmesg | grep -Ei "Unhandled context fault|msm_drm_bind|-
 - 三枚补丁**没有**经过 `scripts/gate-board-dts-pure-upstream.sh` 本身（门的入口恒取 HEAD，不能先把补丁打进去）；
   本轮用同口径的 `out/dt-fixdts-20261203/run-dtbs.sh` 复刻 run A/run C，并保持 `versions/dt-pure-upstream-baseline.tsv`
   **未被写入**（该账本只由门写）。
+
+## 状态（2026-12-03 定案）
+- `0002-dts-elden-drop-q6apmdai-iommus-override.patch` = **REJECTED**：删覆盖后 `q6apm-dai` 的 SMR 掩码 `0x80` 超出本机 `smr_mask_mask=0x2`（`arm-smmu.c:1524-1528`）⇒ 失去 IOMMU 附件。理由与证据 = `TASKS/next/T82.md` D15/D16 段。
+- `0003-dts-elden-mdss-iommus-upstream-shape.patch` = **REJECTED**（2026-12-03 上机 FAIL：新增 10 条 `stream 0x800` SMMU fault）。
+- `0001-dts-sm8750-gcc-power-domains-cx-only.patch` = 上机 **GOOD**（12 分钟冷起，见 `reports/t82-0001-coldboot-device-20261203.md`）。
