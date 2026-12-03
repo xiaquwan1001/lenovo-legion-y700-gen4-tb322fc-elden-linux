@@ -1,0 +1,18 @@
+{
+  "label": "t82-dtsfix-12",
+  "ts": "2026-12-03T04:13:04Z",
+  "vk": "",
+  "image": "out/boot-elden-t82-dtsfix12-20261203.img",
+  "image_sha256": "f6e36e2a42a6a1f73b35c7fe34dc8c78336571deadc50e98ab1b6edfc6106b6c",
+  "manifest": "out/boot-elden-t82-dtsfix12-20261203.manifest",
+  "kernel_uts": "Linux version 7.3.6-debug-vk189-suspend-ga6726a2def8f",
+  "kernel_payload_sha256": "1604b219b22e6063dba286c277113c63322998a0575ad81bf49f76d37ba4253d",
+  "config_sha256": "22cc3294d0571bbadfe7956041ccce963ed31b4c33c3c92622eb46c99a05eb3f",
+  "dtb_packed_sha256": "c346c6d3405cc107c0829b48d6c90b9f5314aae35497f658bd1307432b2ec3eb",
+  "reset_type": "cold",
+  "deploy": "fastboot-boot",
+  "probe": "none",
+  "verdict": "FAIL",
+  "log_dir": "",
+  "note": "0001+0002：SMMU fault=0；新增 q6apm-dai SMR mask 0x80 out of range for SMMU (0x2)（基线无）⇒ 0002 不得落地；0001 现象正常（root /dev/sda17 ext4、clk/ufs 0 失败）；期间一次未定因整机复位"
+}

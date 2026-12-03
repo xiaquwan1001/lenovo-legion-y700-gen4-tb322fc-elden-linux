@@ -1,0 +1,18 @@
+{
+  "label": "t82-dtsfix-123",
+  "ts": "2026-12-03T04:13:04Z",
+  "vk": "",
+  "image": "out/boot-elden-t82-dtsfix-20261203-rd.img",
+  "image_sha256": "921282f8f24ea07e58970d9ba7066d74d71a60a45ca14ea2473ac11b58e48592",
+  "manifest": "out/boot-elden-t82-dtsfix-20261203-rd.manifest",
+  "kernel_uts": "Linux version 7.3.6-debug-vk189-suspend-ga6726a2def8f",
+  "kernel_payload_sha256": "1604b219b22e6063dba286c277113c63322998a0575ad81bf49f76d37ba4253d",
+  "config_sha256": "22cc3294d0571bbadfe7956041ccce963ed31b4c33c3c92622eb46c99a05eb3f",
+  "dtb_packed_sha256": "4119c28b7664e633b61a26f5504bbe96dd2ee0e78d8b057a710840ea754e604e",
+  "reset_type": "cold",
+  "deploy": "fastboot-boot",
+  "probe": "none",
+  "verdict": "FAIL",
+  "log_dir": "",
+  "note": "0001+0002+0003：新增 10 条 arm-smmu stream 0x800 Unhandled context fault（基线 0）⇒ 0003 判红；0002 另有 q6apm-dai SMR mask 0x80 out of range（基线无）；显示正常"
+}
