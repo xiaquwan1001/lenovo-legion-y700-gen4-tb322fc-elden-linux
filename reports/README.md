@@ -4,14 +4,14 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1148
+- 报告总数：1154
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
-| `upstream` | 45 | `upstream-drafts-20261203.md` |
+| `upstream` | 46 | `upstream-blob-drift-gate-20261203.md` |
 | `droidloom` | 39 | `droidloom-55-upgrade-20261203.md` |
 | `mail` | 34 | `mail-bounce-audit-20261201.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
@@ -22,17 +22,18 @@
 | `mobian` | 20 | `mobian-ci-actions-20261203.md` |
 | `android` | 19 | `android-no-aosp-executable-route-20261203.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
-| `t82` | 17 | `t82-0001-coldboot-device-20261203.md` |
+| `t82` | 18 | `t82-0003-smmu-stream-20261204.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `device` | 14 | `device-regression-topbar-orientation-20261203.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
+| `d10` | 12 | `d10-monitor-20261204-a.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
-| `d10` | 11 | `d10-monitor-20261203-b.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `comms` | 10 | `comms-track-20261129-b.md` |
 | `osk` | 10 | `osk-ui-path-and-candidates-20261203.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
+| `bot` | 9 | `bot-review-sweep-20261204.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
 | `limbus` | 9 | `limbus-appsealing-root-bypass-20261202.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
@@ -42,7 +43,6 @@
 | `stevia` | 9 | `stevia-059-rebase-build-20261203.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
-| `bot` | 8 | `bot-review-sweep-20261203-b.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
@@ -151,6 +151,7 @@
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
 | `t58` | 2 | `t58-miss2-20261130.md` |
+| `t80` | 2 | `t80-tool-gaps-20261204.md` |
 | `t81` | 2 | `t81-deploy-put-20261130.md` |
 | `t85` | 2 | `t85-xdg-nav-prototype-20261201.md` |
 | `t86` | 2 | `t86-nt36536-v3-20261203.md` |
@@ -279,6 +280,7 @@
 | `sm8750` | 1 | `sm8750-eas-capacity-prep-20261202.md` |
 | `sn` | 1 | `sn-anchoring-audit-20261113.md` |
 | `ssot` | 1 | `ssot-merge-20261105-round2.md` |
+| `t102` | 1 | `t102-cellnet-persistence-20261204.md` |
 | `t29` | 1 | `t29-u3u4-pending-accept-20261130.md` |
 | `t36b` | 1 | `t36b-fullscreen-source-20261203.md` |
 | `t44` | 1 | `t44-ubuntu-build-scoping-20261128.md` |
@@ -290,7 +292,6 @@
 | `t69` | 1 | `t69-gpu-rc4-replay-20261203.md` |
 | `t79` | 1 | `t79-reply-archive-20261201.md` |
 | `t8` | 1 | `t8-elden-wake-check-20261127.md` |
-| `t80` | 1 | `t80-atspi-pilot-20261203.md` |
 | `t92` | 1 | `t92-p8-fold-compensation-20261203.md` |
 | `task` | 1 | `task-inventory-20261107.md` |
 | `tf` | 1 | `tf-g16-retest-20261026.md` |
@@ -406,8 +407,9 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
-## `upstream`（45）
+## `upstream`（46）
 
+- `upstream-blob-drift-gate-20261203.md` — 上游件基线漂移门 · `scripts/upstream-blob-drift.sh`（2026-12-03，worker lane）
 - `upstream-drafts-20261203.md` — 上游文稿草稿（2026-12-03，lane = 上游文稿 / worker）
 - `upstream-ready-check-20261203.md` — D2 上游化 · 可发性与基线漂移现查（2026-12-03，lane A / L1）
 - `upstream-routing-audit-20261203.md` — 上游投递「落点」审计（2026-12-03，只读）
@@ -744,8 +746,9 @@
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
-## `t82`（17）
+## `t82`（18）
 
+- `t82-0003-smmu-stream-20261204.md` — T82 0003 判 FAIL 的根因：`cbfrsynra=0x800` 是 mdss 自己的 SID，缺的是**本机 fork 的 boot-framebuffer 恒等映射**
 - `t82-0001-coldboot-device-20261203.md` — T82 0001-only DT 冷起复验（2026-12-03 13:4x CST）
 - `t82-0001-only-build-20261203.md` — T82 只含 0001 的可 `fastboot boot` 镜像（t82-0001-only-build-20261203）
 - `t82-dtsfix-build-20261203.md` — T82 三枚 DT 补丁 → 日常树 worktree 编 DTB + 打 boot.img（t82-dtsfix-20261203）
@@ -832,6 +835,21 @@
 - `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
 - `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
+## `d10`（12）
+
+- `d10-monitor-20261204-a.md` — D10 通信只读巡检 · 2026-12-04（a 轮 / 第六轮 lane A）
+- `d10-monitor-20261203-b.md` — D10 通信只读巡检 · 2026-12-03（b 轮）
+- `d10-monitor-20261203-c.md` — D10 通信只读巡检 · 2026-12-03（c 轮）
+- `d10-monitor-20261203-d.md` — D10 通信只读巡检 · 2026-12-03（d 轮）
+- `d10-monitor-20261203-e.md` — D10 通信只读巡检 · 2026-12-03（e 轮）
+- `d10-monitor-20261203-f.md` — D10 通信只读巡检 · 2026-12-03（f 轮）
+- `d10-monitor-20261202-b.md` — D10 通信只读巡检 · 2026-12-02（b 轮）—— IMAP 面闭环
+- `d10-monitor-20261202-c.md` — D10 通信只读巡检 · 2026-12-02（c 轮，第三窗口）
+- `d10-monitor-20261202-d.md` — D10 通信只读巡检 · 2026-12-02（d 轮）
+- `d10-monitor-20261202.md` — D10 通信只读巡检 · 2026-12-02（a 轮）
+- `d10-monitor-20261201-b.md` — D10 通信只读巡检 b 轮 · 2026-12-01（读数窗口 `2026-12-01T00:2xZ → 00:55Z`，即上轮增量表之后）
+- `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
+
 ## `m3`（12）
 
 - `m3-v5-selfcontained-20261031.md` — M3 v5 系列自足性门禁 + cover letter — 2026-10-31
@@ -846,20 +864,6 @@
 - `m3-6-wireless-slice-20261013.md` — M3-6 无线片：就绪化 + M4 无线立项建议（2026-10-13）
 - `m3-missing-support-matrix-20261013.md` — M3 缺口矩阵 — 板 DTS 依赖项的上游支持面（2026-10-13）
 - `m3-series-plan-20261013.md` — M3 板支持系列 — 拆分计划与验收口径（2026-10-13）
-
-## `d10`（11）
-
-- `d10-monitor-20261203-b.md` — D10 通信只读巡检 · 2026-12-03（b 轮）
-- `d10-monitor-20261203-c.md` — D10 通信只读巡检 · 2026-12-03（c 轮）
-- `d10-monitor-20261203-d.md` — D10 通信只读巡检 · 2026-12-03（d 轮）
-- `d10-monitor-20261203-e.md` — D10 通信只读巡检 · 2026-12-03（e 轮）
-- `d10-monitor-20261203-f.md` — D10 通信只读巡检 · 2026-12-03（f 轮）
-- `d10-monitor-20261202-b.md` — D10 通信只读巡检 · 2026-12-02（b 轮）—— IMAP 面闭环
-- `d10-monitor-20261202-c.md` — D10 通信只读巡检 · 2026-12-02（c 轮，第三窗口）
-- `d10-monitor-20261202-d.md` — D10 通信只读巡检 · 2026-12-02（d 轮）
-- `d10-monitor-20261202.md` — D10 通信只读巡检 · 2026-12-02（a 轮）
-- `d10-monitor-20261201-b.md` — D10 通信只读巡检 b 轮 · 2026-12-01（读数窗口 `2026-12-01T00:2xZ → 00:55Z`，即上轮增量表之后）
-- `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
 
 ## `sensors`（11）
 
@@ -912,6 +916,18 @@
 - `b5-resoc-20261027.md` — B5 bonded-DSI 重构落地：第 1–3 步（行为中性，2026-10-27）
 - `b5-step4-master-from-cfg-20261027.md` — B5 第 4 步上机：master 改由 per-SoC cfg 决定（同值臂中性 + 判别臂否证「角色可自由换」）
 - `b5-dsi-resoc-20261013.md` — B5 — DSI 一族 per-SoC cfg 重构预研（与 Q28 合流）— 2026-10-13
+
+## `bot`（9）
+
+- `bot-review-sweep-20261204.md` — 机器人评审全扫 —— e 轮（2026-12-04，lane B）
+- `bot-review-sweep-20261203-b.md` — 机器人评审全扫 —— b 轮（2026-12-03，工具修复后复扫 + 覆盖缺口补核）
+- `bot-review-sweep-20261203-c.md` — 机器人评审全扫 —— c 轮（2026-12-03，key 迁移债读数 + 逐条判真伪）
+- `bot-review-sweep-20261203-d.md` — 机器人评审全扫 —— d 轮（2026-12-03，lane C，key 迁移债收敛 + [High] 源码级复核）
+- `bot-review-sweep-20261203.md` — 机器人评审全扫（2026-12-03）—— `scripts/bot-review-check.py` 全系列读数 + 判真伪
+- `bot-lowrisk-fixes-20261202-b.md` — 机器人评审低风险清账（第二轮）—— v4 之后的 3 条 Low（2026-12-02）
+- `bot-review-backlog-fixes-20261202.md` — 机器人历史评审清账 —— 4 件待办处置（2026-12-02）
+- `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
+- `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
 ## `camss`（9）
 
@@ -1020,17 +1036,6 @@
 - `voice-models-ondevice-20261130.md` — 语音模型按设备实测换件：终稿 small-q8_0（快 2.1×）、partial base-q8_0（单次 0.6 s）（2026-11-30）
 - `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
 - `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
-
-## `bot`（8）
-
-- `bot-review-sweep-20261203-b.md` — 机器人评审全扫 —— b 轮（2026-12-03，工具修复后复扫 + 覆盖缺口补核）
-- `bot-review-sweep-20261203-c.md` — 机器人评审全扫 —— c 轮（2026-12-03，key 迁移债读数 + 逐条判真伪）
-- `bot-review-sweep-20261203-d.md` — 机器人评审全扫 —— d 轮（2026-12-03，lane C，key 迁移债收敛 + [High] 源码级复核）
-- `bot-review-sweep-20261203.md` — 机器人评审全扫（2026-12-03）—— `scripts/bot-review-check.py` 全系列读数 + 判真伪
-- `bot-lowrisk-fixes-20261202-b.md` — 机器人评审低风险清账（第二轮）—— v4 之后的 3 条 Low（2026-12-02）
-- `bot-review-backlog-fixes-20261202.md` — 机器人历史评审清账 —— 4 件待办处置（2026-12-02）
-- `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
-- `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
 ## `m4`（8）
 
@@ -1715,6 +1720,11 @@
 - `t58-miss2-20261130.md` — T58 工单 S — 销掉 `deploy-desktop-shell.sh --check` 的两处存量 MISS（2026-11-30）
 - `t58-voice-rtf-partial-20261130.md` — T58 二阶段 —— 端侧 RTF 优化候选 + 「真 partial」可行性判定（2026-11-30，主机侧 lane）
 
+## `t80`（2）
+
+- `t80-tool-gaps-20261204.md` — T80 工具缺口实现（lane D，2026-12-04 06:0x CST，宿主侧离线）
+- `t80-atspi-pilot-20261203.md` — T80 AT-SPI 语义点选试点（2026-12-03 13:0x CST，设备上机）
+
 ## `t81`（2）
 
 - `t81-deploy-put-20261130.md` — T81 进度：部署路径裸 `scp` → `device-ctl put`（§16 键盘设置 + §13 ab-mark-successful）
@@ -2235,6 +2245,10 @@
 
 - `ssot-merge-20261105-round2.md` — SSOT 并入第二轮回执
 
+## `t102`（1）
+
+- `t102-cellnet-persistence-20261204.md` — T102 收口：cell 出网持久化跨重启验证 + APK 全链一条命令（2026-12-04 06:0x CST，父代理设备窗）
+
 ## `t29`（1）
 
 - `t29-u3u4-pending-accept-20261130.md` — T29 U3/U4 缺失半边：`pending_accept` 拐点取到（设备窗 2026-11-30 10:07–10:22 CST）
@@ -2278,10 +2292,6 @@
 ## `t8`（1）
 
 - `t8-elden-wake-check-20261127.md` — T8：`elden-wake` 纳入 `deploy-desktop-shell.sh --check`（2026-11-27）
-
-## `t80`（1）
-
-- `t80-atspi-pilot-20261203.md` — T80 AT-SPI 语义点选试点（2026-12-03 13:0x CST，设备上机）
 
 ## `t92`（1）
 

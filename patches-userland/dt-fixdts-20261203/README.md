@@ -199,3 +199,19 @@ scripts/device-ctl ssh 'dmesg | grep -Ei "Unhandled context fault|msm_drm_bind|-
 - `0002-dts-elden-drop-q6apmdai-iommus-override.patch` = **REJECTED**：删覆盖后 `q6apm-dai` 的 SMR 掩码 `0x80` 超出本机 `smr_mask_mask=0x2`（`arm-smmu.c:1524-1528`）⇒ 失去 IOMMU 附件。理由与证据 = `TASKS/next/T82.md` D15/D16 段。
 - `0003-dts-elden-mdss-iommus-upstream-shape.patch` = **REJECTED**（2026-12-03 上机 FAIL：新增 10 条 `stream 0x800` SMMU fault）。
 - `0001-dts-sm8750-gcc-power-domains-cx-only.patch` = 上机 **GOOD**（12 分钟冷起，见 `reports/t82-0001-coldboot-device-20261203.md`）。
+
+## 5. `0004`（2026-12-04 新增，驱动侧候选，**不是 DTS 改动**）
+
+`0004-iommu-arm-smmu-map-boot-framebuffer-mdss-master.patch` —— 让 **0003 可复测**的前置：
+
+- 0003 判红的根因不是 DT 写错，而是本机内核里一条 **fork-local** 的 SMMU 显示 hack
+  （`arm_smmu_map_boot_framebuffer()`，来自 `3a3f694f2`「elden payload v2」，**不在上游**）只在
+  IOMMU master 是 `qcom,sm8750-dpu` 这个 *device node* 时才给 `splash_region` 建恒等映射，
+  且 `memory-region` 只从 `dev->parent` 取。0003 把 master 换成 `display-subsystem@ae00000` ⇒
+  gate 早退 ⇒ ABL 遗留扫描出（物理 `0xfc800f00…`）落进空域 ⇒ 10 条 `TF`（`fsr=0x402`, `cbfrsynra=0x800`）。
+- 0004 = 两处小改（`arm-smmu.c` 接受 mdss 也是 master 且先看自身 `memory-region`；`msm_iommu.c`
+  的 splash 预订同样先看自身）。**必须先打 0004（重建内核）再上 0003**，顺序反了会复现同一批 fault。
+- 全账（`file:line`、SID 展开、三分类、三道门原始读数）= `reports/t82-0003-smmu-stream-20261204.md`。
+- 边界：这是**本机规避**，不进 `patches/upstream/`、不外发；上游化要把「平台特例」换成通用机制（见报告 §7）。
+- 状态：**未上机**（本 lane 纯主机只读，零设备操作）。三道门绿：`git apply --check` rc=0、
+  `checkpatch --strict` 0/0/0、`msg-style-check` GREEN。

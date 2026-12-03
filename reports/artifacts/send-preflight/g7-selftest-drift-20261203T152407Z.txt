@@ -1,0 +1,68 @@
+# send-preflight receipt
+series: g7-selftest-drift
+date_utc: 20261203T152407Z
+baseline_tag: v7.3.6
+tree: /tmp/send-preflight-apply-v7.3.6
+patches: 1
+  0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+
+--G1 mode: single
+===== 0001-drm-panel-skip-enable-after-a-failed-prepare.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/drm-panel-failed-state-20261203/0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+[FAIL] G1 git apply --check
+error: 打补丁失败：include/drm/drm_panel.h:280
+error: include/drm/drm_panel.h：补丁未应用
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/drm-panel-failed-state-20261203/0001-drm-panel-skip-enable-after-a-failed-prepare.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: 0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/drm-panel-failed-state-20261203/0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+total: 0 errors, 0 warnings, 0 checks, 65 lines checked
+
+"[PATCH] drm/panel: skip enable after a failed prepare" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/drm-panel-failed-state-20261203/0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+== patches/upstream/drm-panel-failed-state-20261203/0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+   subject: drm/panel: skip enable after a failed prepare
+   长度: 正文 10 行(不含 2 行 trailer) / 最长行 72 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/drm-panel-failed-state-20261203
+== 系列 drm-panel-failed-state-20261203：SEND.sh = patches/upstream/drm-panel-failed-state-20261203/SEND.sh
+== 列表收件人 1 个：dri-devel@lists.freedesktop.org
+[ok]   dri-devel@lists.freedesktop.org            hyperkitty  confirmed  since 2026-11-26
+== 结论：1/1 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G7 upstream-blob-drift（基线漂移，opt-in）=====
+$ bash scripts/upstream-blob-drift.sh --check --series patches/upstream/drm-panel-failed-state-20261203 --max-seconds 240
+----------------------------------------------------------------
+上游件基线漂移门（recorded vs 目标树当前 blob）
+ 系列根: /home/xuqianhui/y700-elden/patches/upstream   默认树: torvalds@master   总超时: 240s
+----------------------------------------------------------------
+series	file	tree_ref	recorded	current	verdict
+drm-panel-failed-state-20261203	drivers/gpu/drm/drm_panel.c	torvalds@master	26d9378	c00529bfb706badd12ea6708849aa55c21845ea7	drift
+drm-panel-failed-state-20261203	include/drm/drm_panel.h	torvalds@master	d9059a9	58113ea7d63a070158db7ae3df903e4bf67a960c	drift
+----------------------------------------------------------------
+汇总: 系列 1 / 行 2 = same+new 0 | drift/gone 2 | unverified 0
+ 需 rebase（drift/gone）:
+   - drm-panel-failed-state-20261203:drivers/gpu/drm/drm_panel.c
+   - drm-panel-failed-state-20261203:include/drm/drm_panel.h
+----------------------------------------------------------------
+VERDICT: DRIFT（rc=1）—— 上列系列原样重投会被拒/冲突，先 rebase 再谈可发
+[FAIL] G7 上游件已漂 ⇒ 拒发（先 rebase 再谈可发）；漂移/消失项：
+       drm-panel-failed-state-20261203	drivers/gpu/drm/drm_panel.c	torvalds@master	26d9378	c00529bfb706badd12ea6708849aa55c21845ea7	drift
+       drm-panel-failed-state-20261203	include/drm/drm_panel.h	torvalds@master	d9059a9	58113ea7d63a070158db7ae3df903e4bf67a960c	drift
+
+===== verdict =====
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+script_sha256: 1b231f28f37e93450d3c9a838cd6a7f062eee5b87b0a4018d8e24b3859a7f679
+PREFLIGHT_FAIL g7-selftest-drift /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/g7-selftest-drift-20261203T152407Z.txt 20261203T152407Z 1b231f28f37e93450d3c9a838cd6a7f062eee5b87b0a4018d8e24b3859a7f679

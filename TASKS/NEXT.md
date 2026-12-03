@@ -42,6 +42,10 @@
 > - **独立复核**（`reports/round4-verification-20261203.md`）：gate rc=0、5 lane 抽样全复现、外发对账零出入、**P0/P1 = 0**。
 > - **在跑**：上游文稿 lane（`out/mail-20261203/` panel 4/4 两版 + 5 封 ping）、投递落点审计（「真静默 vs 投错位置」）。
 > - **待人工/待外发总清单** = `reports/pending-approvals-20261203.md`（A 裁决 2 条 / B 邮件 7 份 / C issue 4 处 / D 设备与凭据 4 项）。
+> **★2026-12-03 23:2xZ 第五轮（父代理收 blob 漂移门禁 lane + 接线裁决）**：
+> - **门禁验收通过**（`reports/upstream-blob-drift-gate-20261203.md`，父代理独立复跑）：`bash -n` rc=0、`--self-test` 3/3（会绿/会红/不可核不给绿）、真实断面 4 类齐全（未漂 rc=0 / 漂 rc=1 / drm-misc 匿名 302 ⇒ `unverified:html-body` rc=2 / 换树 `gregkh-usb@usb-next` 立刻红）、`--write-baseline` 两态（全可核 ⇒ 写 rc=0；含不可核 ⇒ ABORT 不落盘 rc=2）。
+> - **接线裁决**：**不接 `check-doctor`**（全量 193 行 3–5 min 且强依赖网络，rc=2 在二元门里没有位置；要接也只能做成显式联网档 + 只跑在飞子集）；改接 **`send-preflight.sh` 的 opt-in G7**（`--with-blob-drift`：rc=1 拒发、rc=2 默认 `[warn]`；`--blob-drift-strict`：rc=2 也判红），**默认关**（实测无开关时 G7 命中 0 行），`send-preflight --self-test` 回归 **4/4**。commit `81eabb106e`。
+> - **未做**：逐系列补 `BASELINE.tsv`（`--write-baseline` 会把现值钉成基线 ⇒ 对已漂的 76 行等于把漂移合法化，只许对「确认要换基线」的件写）；全量扫 rc=1 含作废 draft 与 userland 系列，**不代表 76 处要 rebase**，投递前用 `--series` 点名（在飞子集读数 = 15 未漂 / 5 漂，现役副本 `rebase-20261201/*` 5/5 未漂）。
 ### 4.0 维度总表（**唯一派发入口**，2026-11-21 建立）
 
 > 一行 = 一个「大方向」。**派子代理先读本表**：按维度派、不同维度可并行（主机侧），同维度内 ≤2 lane；
@@ -149,7 +153,7 @@
 | **T93** | stevia 0.59 rebase 件编译与上机 | ✅ **2026-12-03 用户验收通过**（H1 按键音 / H2 触觉手感均过；单栈 C1–C9 绿） | `TASKS/next/T93.md`、`reports/stevia-059-rebase-device-20261203.md` |
 | **T94** | droidloom 54→55 上机 | ✅ **2026-12-03 结项**：八判据 **8/8**（会话重启后复跑仍 8/8）、17 个应用、adb device；途中修 3 件（`/` 0775 ⇒ `chmod 755`、判据 6 `comm` 15 字符截断、root adb key 对齐）+ 一次硬复位（无 panic，重跑自愈） | `TASKS/next/T94.md`、`reports/droidloom-55-upgrade-20261203.md` |
 | **T101** | LTS 7.2.15 重放件在设备上 **DRM 不起**（`msm_drv` 未完成 probe：`/sys/class/drm` 无 card0、`msm_dpu` 绑定行 0 vs 基线 10、驱动确已编入、DT 节点在） | 🟡 **已定因 + 修了第一层（2026-12-03）**：**payload 少编了面板驱动**（源码在树里、`Kconfig`/`Makefile`/`config.elden` 三处全缺 ⇒ 面板 bridge 恒 -ENODEV ⇒ `dsi_dev_probe()` 按设计 `return 0` 且不 `component_add` ⇒ DPU 主控 incomplete ⇒ 无 `card0`）；补登记后**画面出来了但四条竖带（2/4 带乱码）** ⇒ 第二层 = **7.2.15 缺 `MIPI_DSI_MODE_DSC_ALL_SLICES_IN_PKT`（4-slice 面板被拆成 4 个包）**，已 backport（树 `68aea16116fd` + `patches/replay-20261229-lts/0005-*.patch`）；✅ **2026-12-03 16:5x 结项**：成对件（`out/boot-elden-lts72-dsc-20261203.img` + `out/lts72-dsc-modules-20261203.tar.gz`，UTS `7.2.15-sm8750+`、1494 `.ko`）零写盘上机，**机器判据全绿**（`card0`/`card0-DSI-1 connected`/`panel-novatek-nt36536` 绑定/`msm_dpu`=10/phoc=1/`--failed`=0/回归 7P0F3S），**人眼判据 PASS：用户现场确认屏幕正常、无四条竖带** ⇒ 竖带根因 = 7.2.15 DSC 路径 `slice_per_pkt` 硬编码 1，`0005` backport 成立；trial `20261203T090006Z-t101-dsc-lts72-20261203`（PASS）、报告 `reports/t101-dsc-device-20261203.md`。**余**（不阻塞）：LTS 件 shutdown 与 droidloom 收尾互锁仍在（本件回程走 sysrq-b）。`grim` 看不出打包错已登记 `PITFALLS #830` —— `panel-novatek-nt36536.c` 源码在 7.2.15 树里，但同级 `Kconfig`/`Makefile` **没有 `DRM_PANEL_NOVATEK_NT36536` 符号**、`config.elden` 也没开 ⇒ 驱动未编 ⇒ 面板 bridge 恒 -ENODEV ⇒ `dsi_dev_probe()` 按设计 `return 0` 且不 `component_add` ⇒ DPU master `incomplete components` ⇒ 无 `card0`。修法 = 补两处登记 + config=y 后重编重测（判据 = `card0-DSI-1` 出现 + `bound ae94000.dsi`） | `TASKS/next/T101.md`、`reports/t67-lts72-device-20261203.md` |
-| **T102** | cell 出网不持久（只有 `10.177.0.0/30`、无默认路由、`ping` 100% 丢包；11-26 三步修复不跨重启）+ APK 全链「一条命令」未上机 | 🟡 **2026-12-03 立项（同日 17:5x 缺口性质更正）**：cell 出网**现在通**（`table wlan0` 有 default、`toybox nc` 双探针绿）——原「无默认路由 / ping 100% 丢包」是**判据错**（main 表口径 + ICMP 不适格，`PITFALLS #831`）⇒ 本项改为「未验持久化 + 加固」；持久化件（宿主 unit + `apply\|check\|revert` + 离线 selftest）主机侧出件中；上机判据 = 三连绿 **且重 boot 后仍绿**；APK 全链用 `gesture-apk-flows.sh --go apk-roundtrip --make-apk`（509 B 假包）串跑 | `TASKS/next/T102.md`、`reports/android-no-aosp-executable-route-20261203.md` |
+| **T102** | cell 出网不持久（只有 `10.177.0.0/30`、无默认路由、`ping` 100% 丢包；11-26 三步修复不跨重启）+ APK 全链「一条命令」未上机 | ✅ **2026-12-04 06:0x 二次独立复现收口**（新 boot `17f6ea35…`，`uptime` 3 min）：`droidloom-cell-net` = enabled/active(exited)/`NRestarts=0`，boot 时 apply 即「check 全绿（① 路由 ② 出网 ③ adb）」；手工 `DL_WAIT_EGRESS=1 … check` rc=0 三连全绿；落位件与仓内 sha 三方一致（`23d4360d…` / `fcc71198…`）；`device-regression` **7P/0F/3S**；APK 全链一条命令 `--go apk-roundtrip --make-apk` **PASS**（149→150→149、残留 0，`apk-gui` SKIP=cell 内窗口宿主看不见）。报告 `reports/t102-cellnet-persistence-20261204.md`（含时钟口径：无 RTC，boot 前 journal 时间戳是 fake-hwclock 假时） | `TASKS/next/T102.md`、`reports/t102-cellnet-persistence-20261204.md` |
 | **T100** | OSK 键盘面自身没有 draggable 注册（`ns 'osk'` 查表恒 NULL；T92 P8 取证副产品） | 🆕 事实已取证，未做归属取证 | `TASKS/next/T100.md`、`reports/t92-p8-fold-compensation-20261203.md` §6.3 |
 | **T95** | GitLab 三条回复现状核对与投递 | ✅ **2026-12-03 全部闭环**（用户本轮授权投递后由父代理执行）：stevia cleanup **MR !348** 已开（分支 `input-surface-drop-dead-keypad-callback`@`86aac6e`，描述已写）+ phosh `#1329` 基座结论 **note `2955276`**（外发前现跑 §43 门 rc=0）。余 = 等维护者 | `TASKS/next/T95.md`、`reports/stevia-127-cleanup-mr-20261203.md`、`reports/phosh-1329-reply-draft-20261203.md` |
 | **T96** | `m8-mdss-v6` 两条 sashiko 处置 + 批量机检吞条目 | ✅ **2026-12-03 结项**：Medium 事实成立（性质 = 需澄清，补一句 message）、Low 成立（改 `MDSS core INT2 reset`）；工具漏报定因 = `dedupe()` 身份撞 v5 已登记实例 + key 含入口 mid，改机器人自身 Message-ID 后 `--self-test` 22/22、单系列 rc=0 | `TASKS/next/T96.md`、`reports/mdss-v6-bot-triage-20261203.md` |
@@ -188,3 +192,27 @@
 - D10 d 轮巡检读数（13.2 h 窗口、人类 10 条、需动作 7 条）：`reports/d10-monitor-20261202-d.md`
 - GitLab 三条回复草稿与现状核对：`reports/gitlab-d-round-replies-20261202.md`
 - 四封 Linux 上游回信草案与发/不发建议（3 封已实发，Mark Brown 并入首封）：`reports/d-round-reply-drafts-20261202.md`
+
+### 4.11 报告指针（2026-12-03 遗留 lane + 2026-12-04 第六轮，一行一份）
+
+> 只为让"每篇报告都有指针"成立（`scripts/reports-orphan-check.py --check` 判据，单行 ≤4 个报告名）；状态与裁决仍只在上面的表里。
+
+- `reports/mobian-ci-failure-20261203.md` — CI 两条失败的根因、归属与修法（只读调研，证据在 `out/mobian-ci-20261203/`）
+- `reports/mobian-ci-failure-20261203-b.md` — lane B 对同两条 pipeline 的只读复核与复现口径
+- `reports/mobian-ci-gbp-tags-rootcause-20261203.md` — 504 的最终根因 = `gbp pull` 无条件 `git fetch --tags`
+- `reports/mobian-ci-actions-20261203.md` — 按推荐处理的执行状态：做了什么 / 卡在哪 / 还差什么
+- `reports/droidloom-cell-net-persist-20261203.md` — T102-1 持久化件的机制取证与三步安装/回退口径
+- `reports/drm-panel-core-prep-20261203.md` — drm/panel core 侧失败态备料（未外发，`SEND.sh` 硬编码 exit 99）
+- `reports/upstream-drafts-20261203.md` — 上游文稿 lane 的草稿清单与零外发声明
+- `reports/handoff-20261203-round4.md` — 第四轮收尾的交接附件（关键项 + 指针）
+- `reports/wayland-229-wm-gestures-20261203.md` — `staging/wm-gestures` !229 与我方缺口的关系判定（互补不替代）
+- `reports/wayland-343-raof-challenge-20261203.md` — RAOF 对 #343 质疑的技术判定与回帖草稿
+- `reports/wayland-343-redescription-20261203.md` — 按 guidog 二分法重考虑后的描述精简重写
+- `reports/wayland-nav-protocol-draft-20261203.md` — `wp_navigation_intent_v1` 协议草案与评审说明
+- `reports/wayland-public-discussion-plan-20261203.md` — 公开讨论投放方案（服务 #343 与后续 XML RFC）
+- `reports/wayland-sponsor-choice-20261203.md` — sponsor 候选对比与建议（依据上游 MEMBERS/GOVERNANCE）
+- `reports/d10-monitor-20261204-a.md` — 第六轮 D10 g 轮：窗 8 h 13 min 人类零增量、IMAP keyring 锁死如实标盲区
+- `reports/bot-review-sweep-20261204.md` — 第六轮机器人评审 e 轮：self-test 24/24、补扫 6 条历史 High 定性后 0 条需动代码
+- `reports/t82-0003-smmu-stream-20261204.md` — T82 0003 判红根因 = 本机 fork 的 `arm_smmu_map_boot_framebuffer()` 平台特例 + 修正补丁 0004
+- `reports/t80-tool-gaps-20261204.md` — `device-ctl kill-by-name` 与 `a11y-click.py` 两条工具缺口（含反例与设备侧读数）
+- `reports/t102-cellnet-persistence-20261204.md` — T102 二次独立复现：新 boot 上 cell 出网三连绿 + APK 全链一条命令 PASS

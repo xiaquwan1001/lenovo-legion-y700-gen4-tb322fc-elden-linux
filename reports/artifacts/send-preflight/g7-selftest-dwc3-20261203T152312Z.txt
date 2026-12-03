@@ -1,0 +1,186 @@
+# send-preflight receipt
+series: g7-selftest-dwc3
+date_utc: 20261203T152312Z
+baseline_tag: v7.3.6
+tree: /tmp/send-preflight-apply-v7.3.6
+patches: 4
+  v17-0000-cover-letter.patch
+  v17-0001-dt-bindings-usb-snps-dwc3-describe-two-connectors-on.patch
+  v17-0002-usb-roles-look-up-role-switches-attached-to-a-graph-.patch
+  v17-0003-usb-dwc3-select-the-shared-HS-data-bus-with-a-mux-co.patch
+
+--G1 mode: cumulative
+===== v17-0000-cover-letter.patch =====
+--G1 git apply --check
+[ok]   G1 跳过 cover letter（无 diff 体，不可 apply；不是缺陷）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/dwc3-v17-20261130/v17-0000-cover-letter.patch --tree /tmp/send-preflight-apply-v7.3.6
+       /tmp/send-preflight-apply-v7.3.6/fs/ecryptfs/kthread.c:54:			mutex_unlock(&ecryptfs_kthread_ctl.mux);
+       /tmp/send-preflight-apply-v7.3.6/fs/ecryptfs/kthread.c:66:		mutex_unlock(&ecryptfs_kthread_ctl.mux);
+       /tmp/send-preflight-apply-v7.3.6/fs/ecryptfs/kthread.c:76:	mutex_init(&ecryptfs_kthread_ctl.mux);
+       ... (74922 hits total)
+[FAIL] [auto-backtick] grep 'muxchip0': ZERO hits in pristine tree
+[ok]   [auto-backtick] grep 'reverse' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/fs/namespace.c:1587:static struct mount *mnt_find_id_at_reverse(struct mnt_namespace *ns, u64 mnt_id)
+       /tmp/send-preflight-apply-v7.3.6/fs/namespace.c:5845:static struct mount *listmnt_next(struct mount *curr, bool reverse)
+       /tmp/send-preflight-apply-v7.3.6/fs/namespace.c:5849:	if (reverse)
+       /tmp/send-preflight-apply-v7.3.6/fs/namespace.c:6210:static ssize_t do_listmount(struct klistmount *kls, bool reverse)
+       /tmp/send-preflight-apply-v7.3.6/fs/namespace.c:6249:		if (reverse)
+       ... (4210 hits total)
+[ok]   [auto-backtick] grep 'waiting_for_supplier' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/ABI/testing/sysfs-devices-waiting_for_supplier:1:What:		/sys/devices/.../waiting_for_supplier
+       /tmp/send-preflight-apply-v7.3.6/Documentation/ABI/testing/sysfs-devices-waiting_for_supplier:5:		The /sys/devices/.../waiting_for_supplier attribute is only
+       /tmp/send-preflight-apply-v7.3.6/drivers/base/core.c:1314:static ssize_t waiting_for_supplier_show(struct device *dev,
+       /tmp/send-preflight-apply-v7.3.6/drivers/base/core.c:1326:static const DEVICE_ATTR_RO(waiting_for_supplier);
+       /tmp/send-preflight-apply-v7.3.6/drivers/base/core.c:1397:	device_remove_file(dev, &dev_attr_waiting_for_supplier);
+       ... (10 hits total)
+== RESULT: FAIL (rc 1)
+[FAIL] G2 patch-claim-check rc=1 ⇒ 拒发（PITFALLS #813）
+--G3 checkpatch.pl --no-tree --strict
+[ok]   G3 跳过 cover letter（checkpatch 对无 diff 的邮件必报『not a unified-diff patch』）
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/dwc3-v17-20261130/v17-0000-cover-letter.patch
+== patches/upstream/dwc3-v17-20261130/v17-0000-cover-letter.patch
+   subject: usb: dwc3: support two connectors sharing one HS data
+   长度: 正文 97 行(不含 1 行 trailer) / 最长行 77 列 / 14 段
+   RED: 正文非空行 97 > 30
+   RED: 5 行超过 75 列（最长 77）
+   RED: 段落 14 > 3
+VERDICT: RED
+[FAIL] G5 msg-style 判红（判据 = .pi/skills/upstream-kernel-style/SKILL.md）；判红项：
+       RED: 正文非空行 97 > 30
+       RED: 5 行超过 75 列（最长 77）
+       RED: 段落 14 > 3
+
+===== v17-0001-dt-bindings-usb-snps-dwc3-describe-two-connectors-on.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/dwc3-v17-20261130/v17-0001-dt-bindings-usb-snps-dwc3-describe-two-connectors-on.patch   # 累积（已应用 0 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 1 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/dwc3-v17-20261130/v17-0001-dt-bindings-usb-snps-dwc3-describe-two-connectors-on.patch --tree /tmp/send-preflight-apply-v7.3.6
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/mux/gpio-mux.yaml:69:        mux-controls = <&mux>;
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/mux/gpio-mux.yaml:78:        mux-controls = <&mux>;
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/mux/mux-consumer.yaml:22:  Mux controller properties should be named "mux-controls". The exact meaning of
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/mux/mux-consumer.yaml:25:  strings to label each of the mux controllers listed in the "mux-controls"
+       ... (145 hits total)
+[ok]   [auto-backtick] grep 'mux-state' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/pinctrl/pinctrl-multiplexer.yaml:27:      mux-states:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/pinctrl/pinctrl-multiplexer.yaml:31:      - mux-states
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/pinctrl/pinctrl-multiplexer.yaml:47:            mux-states = <&mux 0>;
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/pinctrl/pinctrl-multiplexer.yaml:51:            mux-states = <&mux 1>;
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/pinctrl/pinctrl-multiplexer.yaml:55:            mux-states = <&mux 2>;
+       ... (121 hits total)
+[ok]   [auto-backtick] grep 'usb-role-switch' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/phy/nvidia,tegra186-xusb-padctl.yaml:254:          usb-role-switch:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/phy/nvidia,tegra186-xusb-padctl.yaml:268:          usb-role-switch: [ connector ]
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/phy/nvidia,tegra186-xusb-padctl.yaml:292:          usb-role-switch:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/phy/nvidia,tegra186-xusb-padctl.yaml:306:          usb-role-switch: [ connector ]
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/phy/nvidia,tegra186-xusb-padctl.yaml:330:          usb-role-switch:
+       ... (305 hits total)
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/dwc3-v17-20261130/v17-0001-dt-bindings-usb-snps-dwc3-describe-two-connectors-on.patch
+total: 0 errors, 0 warnings, 0 checks, 122 lines checked
+
+"[PATCH v17 1/3] dt-bindings: usb: snps,dwc3: describe two connectors" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/dwc3-v17-20261130/v17-0001-dt-bindings-usb-snps-dwc3-describe-two-connectors-on.patch
+== patches/upstream/dwc3-v17-20261130/v17-0001-dt-bindings-usb-snps-dwc3-describe-two-connectors-on.patch
+   subject: dt-bindings: usb: snps,dwc3: describe two connectors
+   长度: 正文 17 行(不含 2 行 trailer) / 最长行 70 列 / 4 段
+   RED: 段落 4 > 3
+VERDICT: RED
+[FAIL] G5 msg-style 判红（判据 = .pi/skills/upstream-kernel-style/SKILL.md）；判红项：
+       RED: 段落 4 > 3
+
+===== v17-0002-usb-roles-look-up-role-switches-attached-to-a-graph-.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/dwc3-v17-20261130/v17-0002-usb-roles-look-up-role-switches-attached-to-a-graph-.patch   # 累积（已应用 1 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 2 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/dwc3-v17-20261130/v17-0002-usb-roles-look-up-role-switches-attached-to-a-graph-.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v17-0002-usb-roles-look-up-role-switches-attached-to-a-graph-.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/dwc3-v17-20261130/v17-0002-usb-roles-look-up-role-switches-attached-to-a-graph-.patch
+total: 0 errors, 0 warnings, 0 checks, 63 lines checked
+
+"[PATCH v17 2/3] usb: roles: look up role switches attached to a graph" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/dwc3-v17-20261130/v17-0002-usb-roles-look-up-role-switches-attached-to-a-graph-.patch
+== patches/upstream/dwc3-v17-20261130/v17-0002-usb-roles-look-up-role-switches-attached-to-a-graph-.patch
+   subject: usb: roles: look up role switches attached to a graph
+   长度: 正文 16 行(不含 2 行 trailer) / 最长行 75 列 / 4 段
+   RED: 段落 4 > 3
+VERDICT: RED
+[FAIL] G5 msg-style 判红（判据 = .pi/skills/upstream-kernel-style/SKILL.md）；判红项：
+       RED: 段落 4 > 3
+
+===== v17-0003-usb-dwc3-select-the-shared-HS-data-bus-with-a-mux-co.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/dwc3-v17-20261130/v17-0003-usb-dwc3-select-the-shared-HS-data-bus-with-a-mux-co.patch   # 累积（已应用 2 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 3 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/dwc3-v17-20261130/v17-0003-usb-dwc3-select-the-shared-HS-data-bus-with-a-mux-co.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v17-0003-usb-dwc3-select-the-shared-HS-data-bus-with-a-mux-co.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/dwc3-v17-20261130/v17-0003-usb-dwc3-select-the-shared-HS-data-bus-with-a-mux-co.patch
+total: 0 errors, 0 warnings, 0 checks, 624 lines checked
+
+"[PATCH v17 3/3] usb: dwc3: select the shared HS data bus with a mux" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/dwc3-v17-20261130/v17-0003-usb-dwc3-select-the-shared-HS-data-bus-with-a-mux-co.patch
+== patches/upstream/dwc3-v17-20261130/v17-0003-usb-dwc3-select-the-shared-HS-data-bus-with-a-mux-co.patch
+   subject: usb: dwc3: select the shared HS data bus with a mux
+   长度: 正文 21 行(不含 2 行 trailer) / 最长行 75 列 / 4 段
+   RED: 正文非空行 21 > 20
+   RED: 段落 4 > 3
+VERDICT: RED
+[FAIL] G5 msg-style 判红（判据 = .pi/skills/upstream-kernel-style/SKILL.md）；判红项：
+       RED: 正文非空行 21 > 20
+       RED: 段落 4 > 3
+
+[ok]   G1 累积回退完成（/tmp/send-preflight-apply-v7.3.6 已恢复 pristine）
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/dwc3-v17-20261130
+== 系列 dwc3-v17-20261130：SEND.sh = patches/upstream/dwc3-v17-20261130/SEND.sh
+== 列表收件人 4 个：linux-usb@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+[ok]   linux-usb@vger.kernel.org                  lore        confirmed  since 2026-11-25
+[ok]   devicetree@vger.kernel.org                 lore        confirmed  since 2026-11-17
+[ok]   linux-arm-msm@vger.kernel.org              lore        confirmed  since 2026-11-27
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：4/4 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G7 upstream-blob-drift（基线漂移，opt-in）=====
+$ bash scripts/upstream-blob-drift.sh --check --series patches/upstream/dwc3-v17-20261130 --max-seconds 240
+----------------------------------------------------------------
+上游件基线漂移门（recorded vs 目标树当前 blob）
+ 系列根: /home/xuqianhui/y700-elden/patches/upstream   默认树: torvalds@master   总超时: 240s
+----------------------------------------------------------------
+series	file	tree_ref	recorded	current	verdict
+dwc3-v17-20261130	Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml	torvalds@master	6c0b8b653824	6c0b8b6538246adf746fe7ccd6df936131c61444	same
+dwc3-v17-20261130	drivers/usb/roles/class.c	torvalds@master	edec139b68b5	edec139b68b52f26d3480649bb45bbf230d24cad	same
+dwc3-v17-20261130	drivers/usb/dwc3/core.c	torvalds@master	f4aa6a01e500	f4aa6a01e50013bb3d33f5381999a09e10f039ac	same
+dwc3-v17-20261130	drivers/usb/dwc3/core.h	torvalds@master	267c922ca11b	267c922ca11bb6b1f5ebc77895c47e34f36223ed	same
+dwc3-v17-20261130	drivers/usb/dwc3/debugfs.c	torvalds@master	01ebd73198e0	01ebd73198e03770b66ea948a9beb932470b6911	same
+dwc3-v17-20261130	drivers/usb/dwc3/drd.c	torvalds@master	f3e37d383627	f3e37d383627a5c0ff05d5e9762a9426b440f66e	same
+----------------------------------------------------------------
+汇总: 系列 1 / 行 6 = same+new 6 | drift/gone 0 | unverified 0
+----------------------------------------------------------------
+VERDICT: NO-DRIFT（rc=0）—— 6 行 pre-image 全部与目标树一致
+[ok]   G7 无漂移（recorded == 目标树当前 blob）
+
+===== verdict =====
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+script_sha256: 1b231f28f37e93450d3c9a838cd6a7f062eee5b87b0a4018d8e24b3859a7f679
+PREFLIGHT_FAIL g7-selftest-dwc3 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/g7-selftest-dwc3-20261203T152312Z.txt 20261203T152312Z 1b231f28f37e93450d3c9a838cd6a7f062eee5b87b0a4018d8e24b3859a7f679

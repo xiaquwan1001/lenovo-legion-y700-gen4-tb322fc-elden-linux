@@ -1,0 +1,68 @@
+From 7f9cf59ff85cdbd01a8b69d226c790d2d2a96022 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Fri, 4 Dec 2026 06:11:20 +0800
+Subject: [PATCH] iommu/arm-smmu: map boot framebuffer for MDSS masters
+
+The display subsystem keeps scanning out of the framebuffer programmed by
+the bootloader until the DPU driver reprograms it, so the identity mapping
+for that region must exist before the stream ID is switched to a
+translation context.
+
+mdss-common.yaml allows iommus on the MDSS node or on the DPU child, and
+msm_kms_init_vm() attaches whichever of the two carries the property.  The
+identity mapping, however, was only made when the DPU itself was the IOMMU
+master, and the memory-region phandle was only read from the parent of that
+master.  With iommus on the MDSS node the range is neither mapped nor
+reserved, so the still running scanout fetches the reserved framebuffer
+through a domain without page tables and every page of the frame faults
+(fsr=0x402 translation fault, cbfrsynra=0x800, iova inside splash_region).
+
+Accept either display node as the IOMMU master and look for the reserved
+region on the master itself before falling back to its parent.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ drivers/gpu/drm/msm/msm_iommu.c       | 6 ++++--
+ drivers/iommu/arm/arm-smmu/arm-smmu.c | 7 +++++--
+ 2 files changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/msm_iommu.c b/drivers/gpu/drm/msm/msm_iommu.c
+index 55b161e5e..aed1936d3 100644
+--- a/drivers/gpu/drm/msm/msm_iommu.c
++++ b/drivers/gpu/drm/msm/msm_iommu.c
+@@ -811,8 +811,10 @@ static int msm_iommu_record_boot_framebuffer(struct msm_iommu *iommu)
+ 	phys_addr_t translated;
+ 	int ret;
+ 
+-	node = of_parse_phandle(iommu->base.dev->parent->of_node,
+-				"memory-region", 0);
++	node = of_parse_phandle(iommu->base.dev->of_node, "memory-region", 0);
++	if (!node && iommu->base.dev->parent)
++		node = of_parse_phandle(iommu->base.dev->parent->of_node,
++					"memory-region", 0);
+ 	if (!node)
+ 		return 0;
+ 
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.c b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+index bcc4f902b..8dd6799a8 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+@@ -1172,10 +1172,13 @@ static int arm_smmu_map_boot_framebuffer(struct iommu_domain *domain,
+ 	int ret;
+ 
+ 	/* The display is still fetching the MDSS reserved framebuffer. */
+-	if (!of_device_is_compatible(dev->of_node, "qcom,sm8750-dpu"))
++	if (!of_device_is_compatible(dev->of_node, "qcom,sm8750-dpu") &&
++	    !of_device_is_compatible(dev->of_node, "qcom,sm8750-mdss"))
+ 		return 0;
+ 
+-	node = of_parse_phandle(dev->parent->of_node, "memory-region", 0);
++	node = of_parse_phandle(dev->of_node, "memory-region", 0);
++	if (!node && dev->parent)
++		node = of_parse_phandle(dev->parent->of_node, "memory-region", 0);
+ 	if (!node)
+ 		return 0;
+ 	ret = of_address_to_resource(node, 0, &res);
+-- 
+2.53.0
+

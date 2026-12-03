@@ -46,3 +46,10 @@
 
 ## E. 等对方，不需要你动
 stevia `!348`（0 note）· phosh `#1329`（已答）· droid-juicer `!46`（1 note）· dwc3 v17 · elden v10 · aw88461 v3 · nt36536 v5 · M6 DSI-PHY v3（有 Dmitry R-b）· M11 pstore（12-14 再评一次）· G-E3（已裁，不发厂商函）
+
+## F. 本轮已裁决（不需你点头，已落盘）
+| # | 事项 | 裁决 | 产物 |
+|---|---|---|---|
+| F1 | blob 漂移门禁接线到哪 | **不接 `check-doctor`**（联网 + 3–5 min + rc=2 无二元位置）；接 `send-preflight.sh` **opt-in G7**（`--with-blob-drift` 默认关 / `--blob-drift-strict` 把不可核也判红） | commit `81eabb106e`，验收 `reports/upstream-blob-drift-gate-20261203.md`，receipt `reports/artifacts/send-preflight/g7-*.txt` |
+| F2 | 给已有系列补 `BASELINE.tsv` | **不批量写**（等于把已漂现值钉成基线 = 把漂移合法化）；只对「确认换基线」的件单独写 | 同上 §5 |
+| F3 | panel v3 1/4–3/4 | **只等不催**（Neil 取件窗口 ~12-17）；12-09/12-10 的 5 封 ping 维持「先等」 | `out/mail-20261203/` |

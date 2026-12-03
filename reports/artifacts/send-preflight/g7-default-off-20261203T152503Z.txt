@@ -1,0 +1,238 @@
+# send-preflight receipt
+series: g7-default-off
+date_utc: 20261203T152503Z
+baseline_tag: v7.3.6
+tree: /tmp/send-preflight-apply-v7.3.6
+patches: 7
+  v4-0000-cover-letter.patch
+  v4-0001-Input-aw86927-fix-the-7-V-boost-reference-for-AW8693.patch
+  v4-0002-Input-aw86927-widen-the-AW86938-boost-mode-mask.patch
+  v4-0003-dt-bindings-input-awinic-aw86927-document-the-AW8693.patch
+  v4-0004-Input-aw86927-add-support-for-Awinic-AW86937.patch
+  v4-0005-Input-aw86927-handle-the-AW8693X-play-and-boost-regi.patch
+  v4-0006-Input-aw86927-stop-playback-over-suspend-close-and-s.patch
+
+--G1 mode: cumulative
+===== v4-0000-cover-letter.patch =====
+--G1 git apply --check
+[ok]   G1 跳过 cover letter（无 diff 体，不可 apply；不是缺陷）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/aw86927-v4-prep-20261124/v4-0000-cover-letter.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v4-0000-cover-letter.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+[ok]   [auto-backtick] grep 'enabled' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/fs/fat/inode.c:418:	/* If NFS support is enabled, cache the mapping of start cluster
+       /tmp/send-preflight-apply-v7.3.6/fs/fat/dir.c:160: * If uni_xlate is enabled and we can't get a 1:1 conversion, use a
+       /tmp/send-preflight-apply-v7.3.6/fs/ntfs3/Kconfig:11:	  Y or M enables the NTFS3 driver with full features enabled (read,
+       /tmp/send-preflight-apply-v7.3.6/fs/ntfs3/Makefile:20:# The following turn off the warnings enabled by -Wextra
+       /tmp/send-preflight-apply-v7.3.6/fs/ubifs/sb.c:308:	/* Set compression enabled by default */
+       ... (61562 hits total)
+[ok]   [auto-backtick] grep 'suspended' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/fs/btrfs/dev-replace.c:1162:		/* Scrub for replace must not be running in suspended state */
+       /tmp/send-preflight-apply-v7.3.6/fs/btrfs/dev-replace.c:1174:		"suspended dev_replace from %s (devid %llu) to %s canceled",
+       /tmp/send-preflight-apply-v7.3.6/fs/btrfs/dev-replace.c:1178:		/* A suspended replace never re-denied freezing; do not allow. */
+       /tmp/send-preflight-apply-v7.3.6/fs/btrfs/dev-replace.c:1271:	/* Re-deny for the resumed replace; stay suspended if frozen now. */
+       /tmp/send-preflight-apply-v7.3.6/fs/btrfs/dev-replace.c:1342:		 * procedure is suspended by an umount and then
+       ... (4182 hits total)
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+[ok]   G3 跳过 cover letter（checkpatch 对无 diff 的邮件必报『not a unified-diff patch』）
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/aw86927-v4-prep-20261124/v4-0000-cover-letter.patch
+== patches/upstream/aw86927-v4-prep-20261124/v4-0000-cover-letter.patch
+   subject: Input: aw86927 - add AW86937 support and fix the AW8693X layout
+   长度: 正文 58 行(不含 2 行 trailer) / 最长行 73 列 / 9 段
+   RED: 正文非空行 58 > 30
+   RED: 段落 9 > 3
+VERDICT: RED
+[FAIL] G5 msg-style 判红（判据 = .pi/skills/upstream-kernel-style/SKILL.md）；判红项：
+       RED: 正文非空行 58 > 30
+       RED: 段落 9 > 3
+
+===== v4-0001-Input-aw86927-fix-the-7-V-boost-reference-for-AW8693.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/aw86927-v4-prep-20261124/v4-0001-Input-aw86927-fix-the-7-V-boost-reference-for-AW8693.patch   # 累积（已应用 0 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 1 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/aw86927-v4-prep-20261124/v4-0001-Input-aw86927-fix-the-7-V-boost-reference-for-AW8693.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v4-0001-Input-aw86927-fix-the-7-V-boost-reference-for-AW8693.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/aw86927-v4-prep-20261124/v4-0001-Input-aw86927-fix-the-7-V-boost-reference-for-AW8693.patch
+WARNING: Unknown commit id 'df53055c540f', maybe rebased or not pulled?
+#15: 
+Fixes: df53055c540f ("Input: aw86927 - add support for Awinic AW86938")
+
+total: 0 errors, 1 warnings, 0 checks, 8 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v4 1/6] Input: aw86927 - fix the 7 V boost reference for" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/aw86927-v4-prep-20261124/v4-0001-Input-aw86927-fix-the-7-V-boost-reference-for-AW8693.patch
+== patches/upstream/aw86927-v4-prep-20261124/v4-0001-Input-aw86927-fix-the-7-V-boost-reference-for-AW8693.patch
+   subject: Input: aw86927 - fix the 7 V boost reference for
+   长度: 正文 7 行(不含 3 行 trailer) / 最长行 73 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v4-0002-Input-aw86927-widen-the-AW86938-boost-mode-mask.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/aw86927-v4-prep-20261124/v4-0002-Input-aw86927-widen-the-AW86938-boost-mode-mask.patch   # 累积（已应用 1 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 2 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/aw86927-v4-prep-20261124/v4-0002-Input-aw86927-widen-the-AW86938-boost-mode-mask.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v4-0002-Input-aw86927-widen-the-AW86938-boost-mode-mask.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/aw86927-v4-prep-20261124/v4-0002-Input-aw86927-widen-the-AW86938-boost-mode-mask.patch
+WARNING: Unknown commit id 'df53055c540f', maybe rebased or not pulled?
+#13: 
+Fixes: df53055c540f ("Input: aw86927 - add support for Awinic AW86938")
+
+total: 0 errors, 1 warnings, 0 checks, 8 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v4 2/6] Input: aw86927 - widen the AW86938 boost mode mask" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/aw86927-v4-prep-20261124/v4-0002-Input-aw86927-widen-the-AW86938-boost-mode-mask.patch
+== patches/upstream/aw86927-v4-prep-20261124/v4-0002-Input-aw86927-widen-the-AW86938-boost-mode-mask.patch
+   subject: Input: aw86927 - widen the AW86938 boost mode mask
+   长度: 正文 6 行(不含 3 行 trailer) / 最长行 73 列 / 1 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v4-0003-dt-bindings-input-awinic-aw86927-document-the-AW8693.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/aw86927-v4-prep-20261124/v4-0003-dt-bindings-input-awinic-aw86927-document-the-AW8693.patch   # 累积（已应用 2 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 3 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/aw86927-v4-prep-20261124/v4-0003-dt-bindings-input-awinic-aw86927-document-the-AW8693.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v4-0003-dt-bindings-input-awinic-aw86927-document-the-AW8693.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/aw86927-v4-prep-20261124/v4-0003-dt-bindings-input-awinic-aw86927-document-the-AW8693.patch
+total: 0 errors, 0 warnings, 0 checks, 7 lines checked
+
+"[PATCH v4 3/6] dt-bindings: input: awinic,aw86927: document the" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/aw86927-v4-prep-20261124/v4-0003-dt-bindings-input-awinic-aw86927-document-the-AW8693.patch
+== patches/upstream/aw86927-v4-prep-20261124/v4-0003-dt-bindings-input-awinic-aw86927-document-the-AW8693.patch
+   subject: dt-bindings: input: awinic,aw86927: document the
+   长度: 正文 5 行(不含 3 行 trailer) / 最长行 73 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v4-0004-Input-aw86927-add-support-for-Awinic-AW86937.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/aw86927-v4-prep-20261124/v4-0004-Input-aw86927-add-support-for-Awinic-AW86937.patch   # 累积（已应用 3 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 4 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/aw86927-v4-prep-20261124/v4-0004-Input-aw86927-add-support-for-Awinic-AW86937.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v4-0004-Input-aw86927-add-support-for-Awinic-AW86937.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/aw86927-v4-prep-20261124/v4-0004-Input-aw86927-add-support-for-Awinic-AW86937.patch
+total: 0 errors, 0 warnings, 0 checks, 30 lines checked
+
+"[PATCH v4 4/6] Input: aw86927 - add support for Awinic AW86937" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/aw86927-v4-prep-20261124/v4-0004-Input-aw86927-add-support-for-Awinic-AW86937.patch
+== patches/upstream/aw86927-v4-prep-20261124/v4-0004-Input-aw86927-add-support-for-Awinic-AW86937.patch
+   subject: Input: aw86927 - add support for Awinic AW86937
+   长度: 正文 4 行(不含 3 行 trailer) / 最长行 74 列 / 1 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v4-0005-Input-aw86927-handle-the-AW8693X-play-and-boost-regi.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/aw86927-v4-prep-20261124/v4-0005-Input-aw86927-handle-the-AW8693X-play-and-boost-regi.patch   # 累积（已应用 4 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 5 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/aw86927-v4-prep-20261124/v4-0005-Input-aw86927-handle-the-AW8693X-play-and-boost-regi.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v4-0005-Input-aw86927-handle-the-AW8693X-play-and-boost-regi.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/aw86927-v4-prep-20261124/v4-0005-Input-aw86927-handle-the-AW8693X-play-and-boost-regi.patch
+total: 0 errors, 0 warnings, 0 checks, 112 lines checked
+
+"[PATCH v4 5/6] Input: aw86927 - handle the AW8693X play and boost" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/aw86927-v4-prep-20261124/v4-0005-Input-aw86927-handle-the-AW8693X-play-and-boost-regi.patch
+== patches/upstream/aw86927-v4-prep-20261124/v4-0005-Input-aw86927-handle-the-AW8693X-play-and-boost-regi.patch
+   subject: Input: aw86927 - handle the AW8693X play and boost
+   长度: 正文 11 行(不含 3 行 trailer) / 最长行 74 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v4-0006-Input-aw86927-stop-playback-over-suspend-close-and-s.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/aw86927-v4-prep-20261124/v4-0006-Input-aw86927-stop-playback-over-suspend-close-and-s.patch   # 累积（已应用 5 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 6 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/aw86927-v4-prep-20261124/v4-0006-Input-aw86927-stop-playback-over-suspend-close-and-s.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: v4-0006-Input-aw86927-stop-playback-over-suspend-close-and-s.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/aw86927-v4-prep-20261124/v4-0006-Input-aw86927-stop-playback-over-suspend-close-and-s.patch
+total: 0 errors, 0 warnings, 0 checks, 210 lines checked
+
+"[PATCH v4 6/6] Input: aw86927 - stop playback over suspend, close and" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/aw86927-v4-prep-20261124/v4-0006-Input-aw86927-stop-playback-over-suspend-close-and-s.patch
+== patches/upstream/aw86927-v4-prep-20261124/v4-0006-Input-aw86927-stop-playback-over-suspend-close-and-s.patch
+   subject: Input: aw86927 - stop playback over suspend, close and
+   长度: 正文 15 行(不含 2 行 trailer) / 最长行 73 列 / 4 段
+   RED: 段落 4 > 3
+VERDICT: RED
+[FAIL] G5 msg-style 判红（判据 = .pi/skills/upstream-kernel-style/SKILL.md）；判红项：
+       RED: 段落 4 > 3
+
+[ok]   G1 累积回退完成（/tmp/send-preflight-apply-v7.3.6 已恢复 pristine）
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/aw86927-v4-prep-20261124
+== 系列 aw86927-v4-prep-20261124：SEND.sh = patches/upstream/aw86927-v4-prep-20261124/SEND.sh
+== 列表收件人 3 个：devicetree@vger.kernel.org, linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+[ok]   devicetree@vger.kernel.org                 lore        confirmed  since 2026-11-17
+[ok]   linux-input@vger.kernel.org                lore        confirmed  since 2026-11-17
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：3/3 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== verdict =====
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+script_sha256: 1b231f28f37e93450d3c9a838cd6a7f062eee5b87b0a4018d8e24b3859a7f679
+PREFLIGHT_FAIL g7-default-off /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/g7-default-off-20261203T152503Z.txt 20261203T152503Z 1b231f28f37e93450d3c9a838cd6a7f062eee5b87b0a4018d8e24b3859a7f679
