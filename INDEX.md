@@ -44,6 +44,16 @@
 > ④ **sysroot 整包刷新（用户授权）**：真漂移在账不在库 —— lock 702 行/170 个包重复、debs 707 个含 181 个旧版、5 个包盘上仍是旧库；刷新后 **lock 525 行、0 重复**，phoc 与 stevia **不加 `-Wl,--allow-shlib-undefined`** 即链过；phoc 重编逐字节相同（`9e422d7b…`），stevia `7b5ff612…`→`e223f94a…`。快照 `out/sysroot-sid-arm64.bak-20261203`（已入 `versions/out-artifacts.tsv`）。`reports/sysroot-forky-refresh-20261203.md`。
 > ⑤ **bettbox 逐节点 GitLab 可达性（30 节点 × 3 目标，三遍自恢复）**：**14 可达 / 15 个 406 / 1 死节点**；406 严格按出口 **/24 段聚集**（`66.90.98/99.x`、`50.7.250.x`、`50.7.253.x`、`23.237.196.x`）；另一发现 = **`curl -A 'Mozilla/5.0'` 本身会被 WAF 判 406**（同节点同分钟内 python-urllib/真 Firefox 200，curl CLI UA 200）⇒ 以后判 GitLab 可达性别用浏览器 UA 的 curl。`reports/bettbox-gitlab-node-matrix-20261203.md`。
 
+> **★ 2026-12-04 06:0x–06:3x CST（无人值守第六轮：4 主机 lane + 2 次设备窗，允许上机）**：
+> ① **T102 二次独立复现收口**：新 boot 上 `droidloom-cell-net` boot 时 apply 即「check 三连绿」、`NRestarts=0`、落位件与仓内 sha 三方一致；
+> `device-regression` **7P/0F/3S**；APK 全链一条命令 `--go apk-roundtrip --make-apk` PASS（149→150→149、残留 0）⇒ `reports/t102-cellnet-persistence-20261204.md`（含无 RTC 的时钟口径：boot 前 journal 时间戳是 fake-hwclock 假时）。
+> ② **T82 `0003` 复测 = PASS**：根因 = 本机 fork 的 `arm_smmu_map_boot_framebuffer()` 只认 DPU master、`memory-region` 只从父节点取
+> ⇒ 0003 把 master 换成 mdss 后 splash 恒等映射被早退（`fsr=0x402` TF、`cbfrsynra` SID=`0x800`）。修正件 `0004`（fork-local）
+> + 0003 成对零写盘 `fastboot boot`：**context fault 0**（改前 10 条）、`boot framebuffer mapped …` 出现在 mdss、`card0-DSI-1 connected`、`msm_dpu` 绑定、`phoc`=1、`--failed`=0、回归 **7P0F3S**；trial `20261203T222346Z-…`（PASS）⇒ `reports/t82-0003-0004-device-20261204.md`。**顺序硬约束：内核先、DT 后**；0002 仍不得落地。
+> ③ **T80 两条工具缺口落地**：`device-ctl kill-by-name`（85/85 selftest，设备侧 rc 语义实测：no-match=1、无 `--yes`=3）+ `a11y-click.py`（extents→tap，14/14；无 extents 如实 SKIP/rc=6）⇒ `reports/t80-tool-gaps-20261204.md`。
+> ④ **常设两 lane**：D10 g 轮人类零增量、USTC IMAP keyring 锁死（无图形会话）如实标盲区（`reports/d10-monitor-20261204-a.md`）；机器人评审 e 轮 self-test 24/24、全扫 rc=2 未处理 0、补扫 6 条历史 High 定性后 0 条需现在动代码（`reports/bot-review-sweep-20261204.md`）。
+> ⑤ 提交 `18593deabf`/`9975948a85` 已推；门 `check-doctor --fast` **FAIL=0 WARN=3**（存量）；`reports-orphan-check --check` 18→**0**；设备收尾 = 生产 boot_b（`bc8d9dc8…`、DT 复核 mdss 无 iommus/DPU 有）、`--failed`=0、`phoc`=1。
+
 ## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-03 13:5x CST（自主循环轮：设备已回生产 boot_b、`--quick` 8 PASS/0 FAIL））
 
 > **★ 2026-12-03 13:0x–13:5x CST（用户授权投递后自主循环轮，父代理 + 3 lane）：**
