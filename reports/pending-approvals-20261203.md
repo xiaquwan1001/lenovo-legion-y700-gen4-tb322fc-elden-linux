@@ -1,0 +1,40 @@
+# 待人工 / 待外发清单（2026-12-03 22:35Z，第四轮收口时点）
+
+> 来源 = `reports/upstream-ready-check-20261203.md`(A)、`reports/d10-monitor-20261203-f.md`(B)、`reports/droidloom-issue48-20261203.md`(D)、`out/mail-20261203/`(文稿 lane)、`reports/outbound-review-20261203.md`。
+> 口径：能机检且无风险的一律已做；本表只列**需要人点头**或**需要外部凭据/设备**的项。
+
+## A. 需要你先裁决（挡住下游）
+| # | 裁决点 | 选项 | 影响 |
+|---|---|---|---|
+| A1 | **panel v3 4/4 应对**（Neil：「This is a hack, fix it in the core instead」） | ① A 案：回信解释 core 的 `drm_panel_prepare/enable` 是 void、失败只能 panel 侧回滚（`out/mail-20261203/panel-v3-4of4-reply-A.txt`）；② B 案：撤回 4/4、保留 1/4–3/4 等取件，另开 v4 做 core（`…-reply-B.txt`） | 二选一；1/4–3/4 已有 2×R-b 可先行 |
+| A2 | **发信总闸**：12-02「上游暂不发邮件」是否恢复 | 恢复 / 按系列逐个恢复 / 继续冻结 | 它挡住下面 B 全组 |
+
+## B. 纯外发（草稿已就绪，政策放行 + 你批准即可发）
+| # | 件 | 草稿 | 触发 |
+|---|---|---|---|
+| B1 | panel 4/4 回信（选中案后） | `panel-v3-4of4-reply-{A,B}.txt` | 立即可发 |
+| B2 | 回 Loic：camss v2 四条意见 | `m4c-loic-reply.txt` | 立即可发 |
+| B3 | A2 battmgr 第二封 ping | `ping-a2-battmgr.txt` | **2026-12-09 起**且线程仍无人类回帖 |
+| B4 | P3 gamma LUT 第二封 ping | `ping-p3-gamma-lut.txt` | 同上 |
+| B5 | M1-U6 q6v5_pas **首封** ping | `ping-m1u6-pas.txt` | 同上 |
+| B6 | aw86927 ping | `ping-aw86927.txt` | **2026-12-10 起**且 v4 线程仍无人类回 |
+| B7 | elden DTS v10 ping（不发 v11） | `ping-elden-dts-v10.txt` | **2026-12-10 起**且 `qcom.yaml` 仍 0 个 `elden` |
+
+## C. 需外发但走 issue/评论（非邮件，仍要你批）
+| # | 落点 | 内容 | 依据 |
+|---|---|---|---|
+| C1 | fd.o `wayland-protocols#343` | `RAOF` 质疑「为何牵连合成器」+ `agx` 指描述里 phosh/phoc 链接 404 + `nav-back` 事件 vs 手势两分法 ⇒ **改描述 + 回应** | B §3 |
+| C2 | droidloom `#58` | DNS 硬编码半边（唯一「继续投」项） | D 三态 |
+| C3 | droidloom `#83` / `#74` / `#69` / `#79` | 回复；`#79` 上游要我方**拉伸截图** | D |
+| C4 | salsa `#62` | 我方 note `841321`（13:05:18Z）归属不明，**需 salsa 凭据**才能读内容 | 复核 P2-1 |
+
+## D. 需设备/凭据（不是发信，但卡在这）
+| # | 项 | 缺什么 |
+|---|---|---|
+| D1 | droidloom release **57 复测**（`#74`） | 设备窗 + 失败要 `WAYLAND_DEBUG=1` |
+| D2 | cell-net 真 reboot 验证（E 报告 5 项） | 设备窗（会断桌面 1–2 min） |
+| D3 | droid-juicer `!46` 若维护者要来源证明 | 切 Android 回读 `modem` 分区清单 |
+| D4 | salsa 相关操作（Mobian CI、`#62`） | **`SALSA_TOKEN`**（现无有效凭据，401） |
+
+## E. 等对方，不需要你动
+stevia `!348`（0 note）· phosh `#1329`（已答）· droid-juicer `!46`（1 note）· dwc3 v17 · elden v10 · aw88461 v3 · nt36536 v5 · M6 DSI-PHY v3（有 Dmitry R-b）· M11 pstore（12-14 再评一次）· G-E3（已裁，不发厂商函）
