@@ -32,6 +32,15 @@
 > - **D10 e 轮**（窗 4 h 06 min：16 个 GitLab/GitHub 对象人类**零增量**、需外发新增 0；窗内唯一「外部来信」= 我方自己的 probe MR !1 触发的 CI 失败通知）= `reports/d10-monitor-20261203-e.md`。
 > - **机器人评审 c 轮**（self-test 24/24、全扫 rc=2 未处理 0；覆盖缺口补核 22 条未登记，**活的 High 仅 1 条** = m2 gamma LUT 越界读；key 迁移债 51/56 可机械收敛）= `reports/bot-review-sweep-20261203-c.md`。
 > - **「不编译 AOSP 用安卓包」= 已成立的既成事实 + 一条 8 步流程**：droidloom release 54 跑着、16 个应用、Android 位全来自上游预编译 `base`+`image`；真缺口只有三个 =（① 没有一页带判据的装包命令序列 ② **cell 出网是坏的**（只有 `10.177.0.0/30`、无默认路由、`ping` 100% 丢包，修复不跨重启） ③ 身份天花板只到某一档）；备选 = ATL in Alpine chroot（真·零 Android 镜像）= `reports/android-no-aosp-executable-route-20261203.md`。
+> **★2026-12-03 21:3x–22:4x 第四轮（L0 只调度；5 域级 lane + 1 外发核验 + 1 独立复核，账 = `.pi/plans/2026-12-03-第四轮-域级派发/`）**：
+> - **A 上游化可发性**（`reports/upstream-ready-check-20261203.md`）：mainline **7.4.0-rc5** / next-20261202，21/21 `apply` rc=0；**Neil Armstrong 今天对 panel v3 给 2×`Reviewed-by` + 4/4 否决「This is a hack, fix it in the core instead」**（最紧，需选案：回信说 core `drm_panel_prepare/enable` 为 void，或撤 4/4 另开 v4 做 core）。
+> - **B D10 f 轮**（`reports/d10-monitor-20261203-f.md`，窗 ≈5 h 04 min）：人类 6 条 = Neil 3 封邮件 + fd.o `#343` 3 条 note（`RAOF` 质疑牵连合成器 / `agx` 指描述链接 404 + `nav-back` 事件 vs 手势两分法）；robot 侧 droidloom `#79` 我方补丁被采纳并致谢。
+> - **C 机器人评审 d 轮**（`reports/bot-review-sweep-20261203-d.md`）：self-test 24/24；全扫 rc=2（未处理 0 / 未核 34）；m2 gamma LUT 越界读**真缺陷**（`dpu_crtc.c:825/831`，修件在飞 ≈16 天）；key 迁移债 51/56 已出映射。顺手修 `gate.sh` 的 `cd ../..` 深度 bug。
+> - **D droidloom**（`reports/droidloom-issue48-20261203.md`）：83 issue / 31 open / 10 簇（人工判读）/ 38 forks / 15 有自有提交；三态 = **只继续投 `#58`、停 `#65`（已闭环）、其余当实验**；每数字配 `gh api` 命令。
+> - **E cell-net 部署门**（`reports/cell-net-deploy-gate-20261203.md`）：`--check` MISS=6 与改动前逐行一致（无回归），单 hunk 纯追加 203 行；设备侧 5 项诚实标「门里不判」。
+> - **外发修补 3 件**（核验 `reports/outbound-review-20261203.md`、裁决 `reports/droid-juicer-g-e3-decisions-20261203.md`）：stevia `!348` 假证据句已删（`86aac6e`→`1605171`，树不变）；droid-juicer 采纳 `!46` 口径并补 VPU 改名（`b8795b9` + note `4387231095`）；G-E3 **不发厂商函**（驱动 `firmware-name` 可选 + distro non-free）。
+> - **独立复核**（`reports/round4-verification-20261203.md`）：gate rc=0、5 lane 抽样全复现、外发对账零出入、**P0/P1 = 0**。
+> - **在跑**：上游文稿 lane（`out/mail-20261203/` panel 4/4 两版 + 5 封 ping）、投递落点审计（「真静默 vs 投错位置」）。
 ### 4.0 维度总表（**唯一派发入口**，2026-11-21 建立）
 
 > 一行 = 一个「大方向」。**派子代理先读本表**：按维度派、不同维度可并行（主机侧），同维度内 ≤2 lane；
