@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1096
+- 报告总数：1101
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -21,14 +21,14 @@
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `android` | 18 | `android-compat-no-aosp-research-20261202.md` |
 | `phosh` | 18 | `phosh-gesture-bar-issue-20261202.md` |
+| `mobian` | 16 | `mobian-device-request-20261203.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
-| `mobian` | 15 | `mobian-bengalos-desktop-baseline-20261202.md` |
 | `device` | 14 | `device-regression-topbar-orientation-20261203.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
+| `t82` | 12 | `t82-fixdts-prep-20261203.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
-| `t82` | 11 | `t82-binding-send-20261202.md` |
 | `comms` | 10 | `comms-track-20261129-b.md` |
 | `osk` | 10 | `osk-ui-path-and-candidates-20261203.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
@@ -49,9 +49,9 @@
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
 | `t83` | 7 | `t83-a-class-firmware-swap-20261201.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
+| `bot` | 6 | `bot-review-sweep-20261203-b.md` |
 | `disk` | 6 | `disk-audit-20261126.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
-| `bot` | 5 | `bot-review-sweep-20261203.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
@@ -110,6 +110,7 @@
 | `todo` | 3 | `todo-next-20261118.md` |
 | `apk` | 2 | `apk-install-verbs-20261129.md` |
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
+| `audio` | 2 | `audio-restore-20261203.md` |
 | `aw86927` | 2 | `aw86927-series-20261027.md` |
 | `aw88461` | 2 | `aw88461-sashiko-review-20261201.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
@@ -162,7 +163,6 @@
 | `arch` | 1 | `arch-audit-20261127.md` |
 | `assets` | 1 | `assets-inventory-20261023.md` |
 | `atspi` | 1 | `atspi-probe-20261130.md` |
-| `audio` | 1 | `audio-path-verdict-20261201.md` |
 | `autonomous` | 1 | `autonomous-test-cycle-20261125.md` |
 | `b1` | 1 | `b1-csiphy-recheck-20261113.md` |
 | `b2` | 1 | `b2-camss-0003-recheck-20261113.md` |
@@ -274,6 +274,7 @@
 | `t47` | 1 | `t47-sysroot-lock-gate-20261129.md` |
 | `t5` | 1 | `t5-q24-dataset-20261020.md` |
 | `t51` | 1 | `t51-gui-duplicate-decision-20261130.md` |
+| `t55` | 1 | `t55-backspace-regression-20261203.md` |
 | `t66` | 1 | `t66-desktop-059-device-20261129.md` |
 | `t79` | 1 | `t79-reply-archive-20261201.md` |
 | `t8` | 1 | `t8-elden-wake-check-20261127.md` |
@@ -702,6 +703,25 @@
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
+## `mobian`（16）
+
+- `mobian-device-request-20261203.md` — Research: Mobian 设备支持请求（sm8750 / Lenovo Y700 Gen 4 "elden"）— 查重 + 落点 + 备料
+- `mobian-bengalos-desktop-baseline-20261202.md` — Mobian / BengalOS / plain Debian meta 包 — 桌面栈打包口径三边对账（2026-12-02，全程只读）
+- `mobian-fork-ci-diagnosis-20261130.md` — salsa fork `mobian-sm8750-7.2` 的 CI 为什么红 —— 定因（2026-11-30，主机侧，零外部写入）
+- `mobian-fork-push-20261130.md` — Mobian fork 推送尝试 — 2026-11-30
+- `mobian-issue-20261129.md` — Mobian 上游化：qcom-linux issue #61 已开（2026-11-29 深夜，父代理）
+- `mobian-lts-mr-prep-20261129.md` — Mobian 上游 MR 备料（LTS 7.2.15 内核 deb + `mobian-sm8750-7.2` 分支候选）— 2026-11-29
+- `mobian-phosh-upstream-20261125.md` — Mobian/phosh 上游化进度 + 通信增量复扫（D10）— 2026-11-25
+- `mobian-nextpr-prep-20261124.md` — Mobian 下一个可交付件备料（不投、不推）— 2026-11-24
+- `mobian-firstmr-20261123.md` — Mobian 第一件 MR 备料完成 —— droid-juicer `configs/lenovo,elden.toml` 成品化（2026-11-23）
+- `mobian-upstream-audit-b-20261123.md` — Mobian 侧上游化方向审计（B lane，只读）— 2026-11-23
+- `mobian-mr-plan-20261122.md` — Mobian 第一件可提交物 —— 可执行 MR 方案（droid-juicer + mobian-recipes）2026-11-22
+- `mobian-upstream-firstpr-20261121.md` — Mobian 上游化第一件可交付 + 6.18 LTS 可落性静态评估 — 2026-11-21
+- `mobian-daily-baseline-20261107.md` — Mobian(Debian sid) 日用用户态基线补齐 — 2026-11-07
+- `mobian-daily-pkgs-20261107.md` — Debian sid + Phosh 日用必备包清单调研（2026-11-07）
+- `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
+- `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
+
 ## `m1`（15）
 
 - `m1-u6-pas-dtbfw-leak-20261027.md` — U6 终审：`qcom_q6v5_pas` 的 DTB 固件在成功路径泄漏（D6 丢弃依据被推翻）
@@ -719,24 +739,6 @@
 - `m1-rebase-7.3rc7-execution-20261013.md` — M1 重基到 7.3-rc7：解冲突与系列完成执行报告（2026-10-13）
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
-
-## `mobian`（15）
-
-- `mobian-bengalos-desktop-baseline-20261202.md` — Mobian / BengalOS / plain Debian meta 包 — 桌面栈打包口径三边对账（2026-12-02，全程只读）
-- `mobian-fork-ci-diagnosis-20261130.md` — salsa fork `mobian-sm8750-7.2` 的 CI 为什么红 —— 定因（2026-11-30，主机侧，零外部写入）
-- `mobian-fork-push-20261130.md` — Mobian fork 推送尝试 — 2026-11-30
-- `mobian-issue-20261129.md` — Mobian 上游化：qcom-linux issue #61 已开（2026-11-29 深夜，父代理）
-- `mobian-lts-mr-prep-20261129.md` — Mobian 上游 MR 备料（LTS 7.2.15 内核 deb + `mobian-sm8750-7.2` 分支候选）— 2026-11-29
-- `mobian-phosh-upstream-20261125.md` — Mobian/phosh 上游化进度 + 通信增量复扫（D10）— 2026-11-25
-- `mobian-nextpr-prep-20261124.md` — Mobian 下一个可交付件备料（不投、不推）— 2026-11-24
-- `mobian-firstmr-20261123.md` — Mobian 第一件 MR 备料完成 —— droid-juicer `configs/lenovo,elden.toml` 成品化（2026-11-23）
-- `mobian-upstream-audit-b-20261123.md` — Mobian 侧上游化方向审计（B lane，只读）— 2026-11-23
-- `mobian-mr-plan-20261122.md` — Mobian 第一件可提交物 —— 可执行 MR 方案（droid-juicer + mobian-recipes）2026-11-22
-- `mobian-upstream-firstpr-20261121.md` — Mobian 上游化第一件可交付 + 6.18 LTS 可落性静态评估 — 2026-11-21
-- `mobian-daily-baseline-20261107.md` — Mobian(Debian sid) 日用用户态基线补齐 — 2026-11-07
-- `mobian-daily-pkgs-20261107.md` — Debian sid + Phosh 日用必备包清单调研（2026-11-07）
-- `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
-- `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
 
 ## `device`（14）
 
@@ -803,6 +805,21 @@
 - `m3-missing-support-matrix-20261013.md` — M3 缺口矩阵 — 板 DTS 依赖项的上游支持面（2026-10-13）
 - `m3-series-plan-20261013.md` — M3 板支持系列 — 拆分计划与验收口径（2026-10-13）
 
+## `t82`（12）
+
+- `t82-fixdts-prep-20261203.md` — T82 fix-dts 备件（D03 / D15+D16 / D28+D29）：三枚 DT 补丁 + 合规半边实测 45→40 + 设备窗探针
+- `t82-binding-send-20261202.md` — T82 三枚 binding 补丁投递报告（2026-12-02）
+- `t82-d28d29-prep-20261202.md` — T82 D28/D29 备料：mdss 收回 `iommus` + 删 DPU 覆盖（**可以上机了**，本机未上机）
+- `t82-d28d29-verify-20261202.md` — T82 D28/D29 备料 —— 独立复核（换人复跑）
+- `t82-binding-send-dwc3-20261201.md` — T82 0004 dwc3 `usb-psy-name` binding 投递报告（2026-12-01）
+- `t82-binding-whitelist-20261201.md` — T82 第二件：本地 binding 白名单 + 白名单内外分计（2026-12-01）
+- `t82-dt-conformance-batch2-20261201.md` — T82 第三件（batch2）：fix-binding 条目逐条坐实 + 新缺口草案
+- `t82-dt-conformance-ledger-20261201.md` — T82 第二件：45 条 dtbs_check 诊断 → 可执行台账 + 安全子集 patch 草案
+- `t82-fixdts-deviceplan-20261201.md` — T82 最后一块：fix-dts 逐条「设备窗最小动作」或「能不能改成机判」
+- `t82-pcie-vdda-fix-20261201.md` — T82 · pcie vdda drop 项落地包（2026-12-01）
+- `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
+- `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
+
 ## `sensors`（11）
 
 - `sensors-attach-flap-pdleak-20261129.md` — 传感器链 33 小时静默死亡：`elden-sensorspd` 每 190 s 杀一次 → DSP PD 泄漏 → ENOSPC（2026-11-29 父代理现场）
@@ -816,20 +833,6 @@
 - `sensors-ssc-restored-20261127.md` — ★ 传感器回来了：主线 Linux 上 SSC 三属性全 true + `ssccli` 出真值（2026-11-27 收口）
 - `sensors-692-backport-test-20261126.md` — 工单 S2 — fastrpc SENSORS_PD 回移试验核（传感器 #692 根因假设检验）· 2026-11-26
 - `sensors-hexagonrpcd-20261126.md` — 工单 S：`hexagonrpcd -s` 开机即硬崩的根因分析与落地路线（2026-11-26）
-
-## `t82`（11）
-
-- `t82-binding-send-20261202.md` — T82 三枚 binding 补丁投递报告（2026-12-02）
-- `t82-d28d29-prep-20261202.md` — T82 D28/D29 备料：mdss 收回 `iommus` + 删 DPU 覆盖（**可以上机了**，本机未上机）
-- `t82-d28d29-verify-20261202.md` — T82 D28/D29 备料 —— 独立复核（换人复跑）
-- `t82-binding-send-dwc3-20261201.md` — T82 0004 dwc3 `usb-psy-name` binding 投递报告（2026-12-01）
-- `t82-binding-whitelist-20261201.md` — T82 第二件：本地 binding 白名单 + 白名单内外分计（2026-12-01）
-- `t82-dt-conformance-batch2-20261201.md` — T82 第三件（batch2）：fix-binding 条目逐条坐实 + 新缺口草案
-- `t82-dt-conformance-ledger-20261201.md` — T82 第二件：45 条 dtbs_check 诊断 → 可执行台账 + 安全子集 patch 草案
-- `t82-fixdts-deviceplan-20261201.md` — T82 最后一块：fix-dts 逐条「设备窗最小动作」或「能不能改成机判」
-- `t82-pcie-vdda-fix-20261201.md` — T82 · pcie vdda drop 项落地包（2026-12-01）
-- `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
-- `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
 
 ## `comms`（10）
 
@@ -1060,6 +1063,15 @@
 - `waydroid-haptics-20261013.md` — Waydroid 马达透传（vibrator HAL → aw86927 FF）— 2026-10-13 实测
 - `waydroid-sensors-next-20261011.md` — 调查：Waydroid 传感器『下一步到底做什么』（2026-10-11，只读）
 
+## `bot`（6）
+
+- `bot-review-sweep-20261203-b.md` — 机器人评审全扫 —— b 轮（2026-12-03，工具修复后复扫 + 覆盖缺口补核）
+- `bot-review-sweep-20261203.md` — 机器人评审全扫（2026-12-03）—— `scripts/bot-review-check.py` 全系列读数 + 判真伪
+- `bot-lowrisk-fixes-20261202-b.md` — 机器人评审低风险清账（第二轮）—— v4 之后的 3 条 Low（2026-12-02）
+- `bot-review-backlog-fixes-20261202.md` — 机器人历史评审清账 —— 4 件待办处置（2026-12-02）
+- `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
+- `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
+
 ## `disk`（6）
 
 - `disk-audit-20261126.md` — 磁盘空间审计（2026-11-26）—— 剩余 43 G 在哪里、要不要动
@@ -1077,14 +1089,6 @@
 - `dwc3-v11-20261121.md` — dwc3 v11：sashiko 4 条逐条判定 + 改补丁 + 门禁（2026-11-21）
 - `dwc3-v10-plan-20261120.md` — dwc3 v9 → v10 备料方案（lane D，2026-11-20）
 - `dwc3-v9-plan-20261111.md` — dwc3 系列 v9 重构方案（Rob Herring 结构性反对 → port@0 双 endpoint + gpio-mux）
-
-## `bot`（5）
-
-- `bot-review-sweep-20261203.md` — 机器人评审全扫（2026-12-03）—— `scripts/bot-review-check.py` 全系列读数 + 判真伪
-- `bot-lowrisk-fixes-20261202-b.md` — 机器人评审低风险清账（第二轮）—— v4 之后的 3 条 Low（2026-12-02）
-- `bot-review-backlog-fixes-20261202.md` — 机器人历史评审清账 —— 4 件待办处置（2026-12-02）
-- `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
-- `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
 ## `build`（5）
 
@@ -1464,6 +1468,11 @@
 - `apt-upgrade-applied-20261129.md` — 设备 apt 升级已执行（A 档「安全优先」推荐方案，2026-11-29 晚，父代理）
 - `apt-upgrade-feasibility-20261129.md` — 板子 apt upgrade 可行性（设备侧只读评估，2026-11-29）
 
+## `audio`（2）
+
+- `audio-restore-20261203.md` — 设备「声音输入输出都不在」真因：WirePlumber 路由状态丢失（不是驱动加载失败）
+- `audio-path-verdict-20261201.md` — T80 真空⑤（听见）转机器判据：扬声器 → 空气 → 麦克风（2026-12-01）
+
 ## `aw86927`（2）
 
 - `aw86927-series-20261027.md` — U4：`aw86927` 固件波形能力 5 提交上游系列草案（2026-10-27）
@@ -1714,10 +1723,6 @@
 ## `atspi`（1）
 
 - `atspi-probe-20261130.md` — AT-SPI 语义点选工具（`scripts/atspi-probe.*`）— 建置与实测
-
-## `audio`（1）
-
-- `audio-path-verdict-20261201.md` — T80 真空⑤（听见）转机器判据：扬声器 → 空气 → 麦克风（2026-12-01）
 
 ## `autonomous`（1）
 
@@ -2145,7 +2150,7 @@
 
 ## `t36b`（1）
 
-- `t36b-fullscreen-source-20261203.md` — T36b 全屏事实来源：件已出、接线未完成（本轮截断，如实记账）
+- `t36b-fullscreen-source-20261203.md` — T36b 全屏事实来源：已接线（靶子 IPC 主来源 + 离线正反例）
 
 ## `t44`（1）
 
@@ -2162,6 +2167,10 @@
 ## `t51`（1）
 
 - `t51-gui-duplicate-decision-20261130.md` — T51 GUI lane 产物裁决：不建议采用（与 2026-11-29 已上机的 zenity 入口重复）
+
+## `t55`（1）
+
+- `t55-backspace-regression-20261203.md` — T55 退格回归（Android 里 OSK ⌫ 不删）——根因裁定、最小判据、修法草案（2026-12-03）
 
 ## `t66`（1）
 
