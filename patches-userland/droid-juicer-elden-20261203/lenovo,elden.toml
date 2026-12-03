@@ -1,0 +1,31 @@
+[juicer]
+# Y700 Gen 4 (TB322FC) ships Android with a dynamic-partition super.
+dynpart = "super"
+firmware = [
+    { partition = "vendor", origin = "firmware/ath12k/PEACH/hw2.0", destination = "ath12k/PEACH/hw2.0", files = [
+            { name = "amss.bin" },
+            { name = "aux_ucode.bin" },
+            { name = "board-2.bin" },
+            { name = "board.bin" },
+            { name = "m3.bin" },
+            { name = "qdss_trace_config.bin" },
+            { name = "regdb.bin" },
+            { name = "tmel.bin" },
+        ] },
+    { partition = "vendor", origin = "firmware/qca", destination = "qca", files = [
+            { name = "brhbtfw20.tlv" },
+            { name = "brhbtnv20.bin" },
+            { name = "brhperifw20.tlv" },
+            { name = "brhperinv20.bin" },
+            { name = "tmel_peach_20.elf" },
+        ] },
+    { partition = "vendor", origin = "firmware/awinic", destination = "awinic", files = [
+            { name = "y700-gen4-speakers.bin" },
+        ] },
+    { partition = "vendor", origin = "firmware/qcom/vpu", destination = "qcom/vpu", files = [
+            { name = "vpu35_p4.mbn" },
+        ] },
+    { partition = "vendor", origin = "firmware", destination = "", files = [
+            { name = "novatek_ts_csot_3k_fw.bin" },
+        ] },
+]

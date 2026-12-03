@@ -1,0 +1,86 @@
+From: elden lane F <dev@local>
+Subject: [PATCH 3/3] DEBUG-ONLY: log drag decision path (T92 P8 判据面)
+
+不用于投递/在役件：只是在 0002 插桩之外再打印「触点在哪个 layer surface、
+该 surface 是否已注册为 draggable、drag_start 的 mode/anchor/geo/handle 判定」，
+用来回答「为什么拖拽静默 REJECTED」。{g_debug 前缀 t92dbg。}
+
+---
+--- a/src/cursor.c	2026-12-03 11:47:13.792141216 +0800
++++ b/src/cursor.c	2026-12-03 11:39:50.560364840 +0800
+@@ -1047,18 +1047,28 @@
+ 
+   priv->drag_surface = NULL;
+   layer_surface = phoc_desktop_layer_surface_at (desktop, lx, ly, NULL, NULL);
++  g_debug ("t92dbg on_drag_begin: lx,ly %.2f,%.2f layer_surface %p ns '%s' layer %d kbd %d",
++           lx, ly, (void *)layer_surface,
++           layer_surface ? layer_surface->layer_surface->namespace : "",
++           layer_surface ? layer_surface->layer_surface->current.layer : -1,
++           layer_surface ? layer_surface->layer_surface->current.keyboard_interactive : -1);
+   if (!layer_surface)
+     return;
+ 
+   drag_surface = phoc_desktop_get_draggable_layer_surface (desktop, layer_surface);
++  g_debug ("t92dbg on_drag_begin: drag_surface %p", (void *)drag_surface);
+   if (!drag_surface)
+     return;
+ 
+-  if (phoc_draggable_layer_surface_drag_start (drag_surface, lx, ly) ==
+-      PHOC_DRAGGABLE_SURFACE_STATE_REJECTED) {
+-    priv->drag_surface = NULL;
+-  } else {
+-    priv->drag_surface = drag_surface;
++  {
++    PhocDraggableSurfaceState st = phoc_draggable_layer_surface_drag_start (drag_surface, lx, ly);
++    g_debug ("t92dbg on_drag_begin: drag_start state %d (rejected=%d)",
++             st, PHOC_DRAGGABLE_SURFACE_STATE_REJECTED);
++    if (st == PHOC_DRAGGABLE_SURFACE_STATE_REJECTED) {
++      priv->drag_surface = NULL;
++    } else {
++      priv->drag_surface = drag_surface;
++    }
+   }
+ }
+ 
+--- a/src/layer-shell-effects.c	2026-12-03 11:47:13.793482560 +0800
++++ b/src/layer-shell-effects.c	2026-12-03 11:44:04.360310111 +0800
+@@ -1408,6 +1408,14 @@
+   }
+   is_handle = point_is_handle (drag_surface, lx, ly);
+ 
++  g_debug ("t92dbg drag_start: lx,ly %.2f,%.2f mode %d anchor %d geo %d,%d %dx%d start_margin %d drh %d is_handle %d state %d",
++           lx, ly, drag_surface->current.drag_mode,
++           wlr_layer_surface->current.anchor,
++           drag_surface->geo.x, drag_surface->geo.y,
++           drag_surface->geo.width, drag_surface->geo.height,
++           start_margin, drag_surface->current.drag_handle, is_handle,
++           drag_surface->state);
++
+   /* The user "caught" the surface during an animation */
+   if (drag_surface->state == PHOC_DRAGGABLE_SURFACE_STATE_ANIMATING) {
+     if (drag_surface->drag.anim_id) {
+@@ -1733,7 +1741,23 @@
+   g_return_val_if_fail (PHOC_IS_LAYER_SHELL_EFFECTS (self), NULL);
+   g_return_val_if_fail (PHOC_IS_LAYER_SURFACE (layer_surface), NULL);
+ 
+-  return g_hash_table_lookup (self->drag_surfaces_by_layer_surface, layer_surface);
++  {
++    PhocDraggableLayerSurface *ds = g_hash_table_lookup (self->drag_surfaces_by_layer_surface, layer_surface);
++    GSList *l;
++    g_debug ("t92dbg lookup: layer_surface %p -> %p (table size %u)",
++             (void *)layer_surface, (void *)ds,
++             g_hash_table_size (self->drag_surfaces_by_layer_surface));
++    for (l = self->drag_surfaces; l; l = l->next) {
++      PhocDraggableLayerSurface *d = l->data;
++      struct wlr_layer_surface_v1 *wls = d->layer_surface ? d->layer_surface->layer_surface : NULL;
++      g_debug ("t92dbg   drag_surface %p bound layer_surface %p ns '%s' geo %d,%d %dx%d h %d mode %d state %d",
++               (void *)d, (void *)d->layer_surface,
++               wls ? wls->namespace : "",
++               d->geo.x, d->geo.y, d->geo.width, d->geo.height,
++               d->current.drag_handle, d->current.drag_mode, d->state);
++    }
++    return ds;
++  }
+ }
+ 
+ /**

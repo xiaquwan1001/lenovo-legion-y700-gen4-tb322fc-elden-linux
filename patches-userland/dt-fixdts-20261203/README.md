@@ -1,5 +1,10 @@
 # dt-fixdts-20261203 — T82 fix-dts 备件（D03 / D15+D16 / D28+D29）
 
+> **★2026-12-03 设备窗结论**：`0003`（D28+D29）**判 FAIL（不得落地）** —— 上机新增 10 条
+> `arm-smmu 15000000.iommu: Unhandled context fault … cbfrsynra=0x800`（基线同判据 = 0）；
+> `0002`（D15+D16）新增 `q6apm-dai … SMR mask 0x80 out of range for SMMU (0x2)`（基线无）⇒ 不得落地；
+> `0001`（D03）现象正常但需单独冷起复验。全账 `reports/t82-fixdts-device-20261203.md`。
+
 > 轮次：2026-12-03。来源 = `reports/t82-fixdts-deviceplan-20261201.md`（逐条改法/风险已定稿）、
 > `versions/dt-conformance-ledger.tsv` 的 7 条 `fix-dts`、`reports/driver-dt-upstream-conformance-20261201.md` §2.2。
 > 本目录 = **设备侧备件**（等设备窗用），**不是**上游系列，**不进 `patches/upstream/`、不外发**。

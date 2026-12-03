@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1105
+- 报告总数：1108
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -25,9 +25,9 @@
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `device` | 14 | `device-regression-topbar-orientation-20261203.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
+| `t82` | 14 | `t82-dtsfix-build-20261203.md` |
 | `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
-| `t82` | 12 | `t82-fixdts-prep-20261203.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `comms` | 10 | `comms-track-20261129-b.md` |
 | `osk` | 10 | `osk-ui-path-and-candidates-20261203.md` |
@@ -125,6 +125,7 @@
 | `d3` | 2 | `d3-ime-userdir-fallback-20261124.md` |
 | `debian` | 2 | `debian-root-accounts-sensors-20261026.md` |
 | `docs` | 2 | `docs-slim-20261114.md` |
+| `droid` | 2 | `droid-juicer-elden-20261203.md` |
 | `dts` | 2 | `dts-v10-sashiko-20261126.md` |
 | `elden` | 2 | `elden-dts-v12-prep-20261201.md` |
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
@@ -193,7 +194,6 @@
 | `dispcc` | 1 | `dispcc-battmgr-20261028.md` |
 | `distro` | 1 | `distro-upstream-feasibility-20261121.md` |
 | `drivers` | 1 | `drivers-build-iris-20261127.md` |
-| `droid` | 1 | `droid-juicer-elden-20261203.md` |
 | `dt` | 1 | `dt-vk197-adsp-iris-20261127.md` |
 | `dup` | 1 | `dup-check-20261125.md` |
 | `e3` | 1 | `e3-wcn-dyndbg-20261014.md` |
@@ -776,6 +776,23 @@
 - `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
 - `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
 
+## `t82`（14）
+
+- `t82-dtsfix-build-20261203.md` — T82 三枚 DT 补丁 → 日常树 worktree 编 DTB + 打 boot.img（t82-dtsfix-20261203）
+- `t82-fixdts-device-20261203.md` — T82 fix-dts 设备窗：三枚 DT 补丁逐枚上机（2026-12-03 12:0x CST）——**0003 判红、0002 有新增 SMMU 告警、0001 现象正常**
+- `t82-fixdts-prep-20261203.md` — T82 fix-dts 备件（D03 / D15+D16 / D28+D29）：三枚 DT 补丁 + 合规半边实测 45→40 + 设备窗探针
+- `t82-binding-send-20261202.md` — T82 三枚 binding 补丁投递报告（2026-12-02）
+- `t82-d28d29-prep-20261202.md` — T82 D28/D29 备料：mdss 收回 `iommus` + 删 DPU 覆盖（**可以上机了**，本机未上机）
+- `t82-d28d29-verify-20261202.md` — T82 D28/D29 备料 —— 独立复核（换人复跑）
+- `t82-binding-send-dwc3-20261201.md` — T82 0004 dwc3 `usb-psy-name` binding 投递报告（2026-12-01）
+- `t82-binding-whitelist-20261201.md` — T82 第二件：本地 binding 白名单 + 白名单内外分计（2026-12-01）
+- `t82-dt-conformance-batch2-20261201.md` — T82 第三件（batch2）：fix-binding 条目逐条坐实 + 新缺口草案
+- `t82-dt-conformance-ledger-20261201.md` — T82 第二件：45 条 dtbs_check 诊断 → 可执行台账 + 安全子集 patch 草案
+- `t82-fixdts-deviceplan-20261201.md` — T82 最后一块：fix-dts 逐条「设备窗最小动作」或「能不能改成机判」
+- `t82-pcie-vdda-fix-20261201.md` — T82 · pcie vdda drop 项落地包（2026-12-01）
+- `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
+- `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
+
 ## `phoc`（13）
 
 - `phoc-059-rebase-device-20261203.md` — phoc 0.59.0-rebase 件上机（T92，2026-12-03）
@@ -806,21 +823,6 @@
 - `m3-6-wireless-slice-20261013.md` — M3-6 无线片：就绪化 + M4 无线立项建议（2026-10-13）
 - `m3-missing-support-matrix-20261013.md` — M3 缺口矩阵 — 板 DTS 依赖项的上游支持面（2026-10-13）
 - `m3-series-plan-20261013.md` — M3 板支持系列 — 拆分计划与验收口径（2026-10-13）
-
-## `t82`（12）
-
-- `t82-fixdts-prep-20261203.md` — T82 fix-dts 备件（D03 / D15+D16 / D28+D29）：三枚 DT 补丁 + 合规半边实测 45→40 + 设备窗探针
-- `t82-binding-send-20261202.md` — T82 三枚 binding 补丁投递报告（2026-12-02）
-- `t82-d28d29-prep-20261202.md` — T82 D28/D29 备料：mdss 收回 `iommus` + 删 DPU 覆盖（**可以上机了**，本机未上机）
-- `t82-d28d29-verify-20261202.md` — T82 D28/D29 备料 —— 独立复核（换人复跑）
-- `t82-binding-send-dwc3-20261201.md` — T82 0004 dwc3 `usb-psy-name` binding 投递报告（2026-12-01）
-- `t82-binding-whitelist-20261201.md` — T82 第二件：本地 binding 白名单 + 白名单内外分计（2026-12-01）
-- `t82-dt-conformance-batch2-20261201.md` — T82 第三件（batch2）：fix-binding 条目逐条坐实 + 新缺口草案
-- `t82-dt-conformance-ledger-20261201.md` — T82 第二件：45 条 dtbs_check 诊断 → 可执行台账 + 安全子集 patch 草案
-- `t82-fixdts-deviceplan-20261201.md` — T82 最后一块：fix-dts 逐条「设备窗最小动作」或「能不能改成机判」
-- `t82-pcie-vdda-fix-20261201.md` — T82 · pcie vdda drop 项落地包（2026-12-01）
-- `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
-- `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
 
 ## `sensors`（11）
 
@@ -1546,6 +1548,11 @@
 - `docs-slim-20261114.md` — 文档入口收敛（第二轮：减少入口 / 去重 / 时间序权重）— 2026-11-14
 - `docs-slim-20261113.md` — 文档精简执行账（2026-11-13）
 
+## `droid`（2）
+
+- `droid-juicer-elden-20261203.md` — droid-juicer `lenovo,elden.toml`：配置已按本机事实写出，**端到端抽取未验通**（阻塞原因已定）
+- `droid-juicer-source-analysis-20261203.md` — droid-juicer 0.4.3 源码行为分析（partition 解析 / destination 基目录 / 静默退出 0 的成因）
+
 ## `dts`（2）
 
 - `dts-v10-sashiko-20261126.md` — elden 板 DTS v10 —— sashiko 复审两条 `[Medium]` 的处置裁决（2026-11-26，**不发信**）
@@ -1847,10 +1854,6 @@
 ## `drivers`（1）
 
 - `drivers-build-iris-20261127.md` — 驱动补完轮：审计结论 + 编译配置 + iris 上机（2026-11-27 下午）
-
-## `droid`（1）
-
-- `droid-juicer-elden-20261203.md` — droid-juicer `lenovo,elden.toml`：配置已按本机事实写出，**端到端抽取未验通**（阻塞原因已定）
 
 ## `dt`（1）
 

@@ -52,3 +52,93 @@
 2. 面板切回横屏（`wlr-randr --output DSI-1 --transform 90`）后，先按 11-30 §4 做「把手命中扫描」，`drag_start … margin: -587` 出现才开始压档位；
 3. 档位表照 11-30 §5 复跑（40/80/160 三档即可），判据 = `off − accept_off` 与 `Geometry changed` 逐条对齐、无 16 逻辑 px 跳变；
 4. 记账用 `scripts/trial.sh record --label t92-p8 --reset warm ...`。
+
+## 6. 2026-12-03 11:2x–11:5x CST 复跑（父代理上机）：**判据已取得，PASS**
+
+> 结论先行：T92 P8 的判据面**可以复现**了。40 设备 px 档是阴性对照（不跨阈值），80/160 档在接受点之后
+> `Geometry changed` 的 y 与 `619 + (off − accept_off)` **逐条 ±1 逻辑 px 对齐，无 16 逻辑 px 跳变** ⇒ `!828` 补偿在在役 0.59 件上成立。
+>
+> 但必须先记一条口径更正：**能被拖动的是协议里注册为 draggable 的 `phosh home` layer surface（anchor 14 = BOTTOM、
+> handle 274、geo 0,619 1013x602、margin −587），不是 stevia 自己的 `osk` surface**。见 §6.3。
+
+### 6.1 上一窗为什么「判不了」（根因已定，不是插桩缺失）
+
+上一窗的归因「缺 pending_accept 插桩」只是表层。真正的拦路者是两层：
+
+1. **`G_MESSAGES_DEBUG` 环境变量在 0.59 上无效**（`phoc_server_init` 按**空格**切、且被 `log-domains` 属性覆盖）⇒
+   正解是运行时 `DebugControl.LogDomains` D-Bus 属性（2026-11-30 报告 §2 已写，本窗照做，一次成功）。
+2. **会话处于锁屏层之上**：`phoc_desktop_layer_surface_at()` 在触点处返回 `ns 'phosh lockscreen' layer 3 kbd 1` ⇒
+   所有注入都被锁屏吞掉（无 `drag_start`、也无客户区事件）。解锁（`ydotool key 57` 一次 Space；`device-ctl unlock`
+   因 `LockedHint` 在看门狗会话里恒 no 而误报 already unlocked）后才拿到拖拽路径。
+   **判据**：同一坐标在解锁前后 `layer_surface` 从 `0xaaaad7922130 ns 'phosh lockscreen'` 变成 `(nil)`/`ns 'osk'`。
+
+### 6.2 插桩件与产物
+
+| 件 | 做法 | sha256 |
+|---|---|---|
+| `out/t92-p8/phoc-dbg` | 上一窗的 0002 插桩件（T98 树 + `pending_accept` 日志） | `be0f58c7…` |
+| `out/t92-p8/phoc-dbg2` | 本窗在其上再叠 `0003-DEBUG-ONLY-drag-decision-diagnostics.patch`（`t92dbg`：命中哪个 layer surface / 是否在 draggable 表 / drag_start 的 mode·anchor·geo·handle 判定） | 最终 `4cfe4fe0…`（839 632 B） |
+| `patches-userland/phoc-t98-20261203/0002-…Log-drag-offsets-per-update.patch` | 把上一窗的插桩**并入 T98 目录**（下次换件不再丢判据面） | —— |
+| `…/0003-DEBUG-ONLY-drag-decision-diagnostics.patch` | 调试专用，明确标注不投递/不进在役件 | —— |
+| `out/t92-p8/t92dbg-full.diff` | 工作树全量 diff（含 T98+0002+0003），供复建 | —— |
+
+装/卸一律走 `scp`+`phoc-059-rebase-install.sh`（同一 `elden-phoc-059-override` divert）；回滚件
+`/root/phoc-backup-20261203/phoc.t98` = `82c0c595…`（本窗收尾已装回并复验）。
+
+### 6.3 真实拖拽面 = `phosh home`（stevia `osk` 面不在 draggable 表）
+
+`t92dbg` 在 160 档打印（逐字）：
+
+```
+t92dbg on_drag_begin: lx,ly 506.86,627.66 layer_surface 0xaaaad8e508c0 ns 'phosh home' layer 0 kbd 0
+t92dbg lookup: layer_surface 0xaaaad8e508c0 -> 0xaaaad8e9d020 (table size 2)
+t92dbg   drag_surface 0xaaaad8e9d020 bound layer_surface 0xaaaad8e508c0 ns 'phosh home' geo 0,619 1013x602 h 274 mode 1 state 0
+t92dbg   drag_surface 0xaaaad8afaba0 bound layer_surface 0xaaaad8e564f0 ns 'phosh top-panel' geo 0,-602 1013x634 h 344 mode 1 state 0
+t92dbg drag_start: lx,ly 506.86,627.66 mode 1 anchor 14 geo 0,619 1013x602 start_margin -587 drh 274 is_handle 1 state 0
+```
+
+- 表里只有两项：`phosh home` 与 `phosh top-panel`。**`ns 'osk'`（layer 2）的 stevia 键盘面查表恒 `(nil)`**
+  ⇒ 直接拖键盘区（ly≥333）一律在 `phoc_desktop_get_draggable_layer_surface()` 返回 NULL，静默结束。
+- 这与 2026-11-30 的读数**同源**：那次记的 `Geometry changed 0,32 1013x602` / `margin -587` / `drag-handle 274`
+  就是 `phosh home` 的展开/折叠几何，不是 stevia 的键盘面（当时把它记作「OSK 层表面」是标签错误，数值本身有效）。
+- **未取证的半边**：键盘是否作为 `stacked_layer_surface` 挂在 `phosh home` 下随其移动。会话日志里
+  `stacked_layer_surface` 的创建/销毁存在，但打印不含 namespace，本轮没做归属取证 ⇒
+  「用户拖把手时移动的是键盘还是 app grid」**本窗不下结论**，单列 **T100**。
+
+### 6.4 三档实测（transform 90，折叠态底边带起手 raw(1885,1520)）
+
+| 档（设备 px） | 步长 | 关键 `drag_update`（逻辑 px） | 状态 | `Geometry changed` y |
+|---|---|---|---|---|
+| 40 | 5 | −4.33 … −13.32（`pending_accept −13`） | 全程 **1** | 无（未跨阈值，阴性对照） |
+| 80 | 10 | −17.66（1）→ **−19.99（2）** → −26.64 | 1→2 | 619→610→614→616→618→619（回弹） |
+| 160 | 20 | −17.66（1）→ **−21.98（2）** → −26.64 … −53.28 | 1→2 | 见下表 |
+
+160 档接受点 `accept_off = −21.98` 之后逐条对齐（基准 619）：
+
+| off | 619+(off−accept_off) | 实测 y | Δ |
+|---|---|---|---|
+| −30.97 | 609.99 | **610** | +0.01 |
+| −35.30 | 605.68 | **605** | −0.68 |
+| −39.96 | 601.02 | **601** | −0.02 |
+| −44.29 | 596.69 | **596** | −0.69 |
+| −48.62 | 592.36 | **592** | −0.36 |
+| −53.28 | 587.70 | **588** | +0.30 |
+
+⇒ 接受后位移从**接受点**起算，**没有**旧行为那种首帧 619→600 的 19 逻辑 px 跳变（阈值 16 逻辑 px）。**P8 判 PASS**。
+
+档位较粗的原因：`hold-swipe`（新 uinput 设备要先等 daemon attach，普通 `swipe` 在锁屏刚解锁的窗口里会被吞）
+的实际离散步长 ≈4.3 逻辑 px，故接受点落在 (17.66, 21.98] 区间；精确拐点仍以 11-30 的 1 px/步读数（16.0 逻辑 px）为准，
+本窗不重做拐点标定。
+
+### 6.5 收尾读数
+
+| 项 | 值 |
+|---|---|
+| `/usr/bin/phoc` | `82c0c595…`（在役 T98 件，已从 `/root/phoc-backup-20261203/phoc.t98` 装回并 sha 复核） |
+| 会话 | phoc=1 phosh=1 phosh-osk-stevi=1；`systemctl --failed` = **0**；`foot` = 0 |
+| 面板 | `Transform: normal`（测后已从 90 转回，恢复用户原状）；Scale 3 |
+| dconf | `idle-delay` = **300**（本窗没改成 0：`gsettings` 需 `HOME=/home/xuqianhui1001`，我第一轮漏了 HOME 报「连接被拒绝」，之后改用 `ydotool key 57` 解锁） |
+| LogDomains | 会话重启后自然回默认（未留下持久改动） |
+| trial | `reports/trials/20261203T034804Z-t92-p8.json` = VERDICT **PASS**、reset warm |
+
+原始日志：`out/t92-p8/logs/tiers-phoc.log`（1162 行，含 t92dbg/drag_*/Geometry）、截图 `out/t92-p8/screens/*.png`。

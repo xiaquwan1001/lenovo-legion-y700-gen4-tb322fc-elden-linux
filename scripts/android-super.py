@@ -191,6 +191,13 @@ def parse_metadata(f, geo: dict, offset: int) -> dict:
 def load(image: str, slot: int = 0):
     f = open(image, "rb")
     size = os.fstat(f.fileno()).st_size
+    if size == 0:
+        # Block devices report st_size == 0; lseek(SEEK_END) gives the real size
+        # (2026-12-03: `list /dev/sda10` used to fail with "beyond EOF" for every slot).
+        try:
+            size = os.lseek(f.fileno(), 0, os.SEEK_END)
+        except OSError:
+            size = 0
     geo = read_geometry(f, size)
     meta = None
     errors = []

@@ -1,0 +1,18 @@
+{
+  "label": "t92-p8",
+  "ts": "2026-12-03T03:48:04Z",
+  "vk": "vk199",
+  "image": "out/boot-elden-vk199.img",
+  "image_sha256": "90bbd750f771d70e02a1659a1eb6618e67644665f17a6c1dd5bc3ea3bc99f97f",
+  "manifest": "out/boot-elden-vk199.manifest",
+  "kernel_uts": "Linux version 7.3.6-debug-vk189-suspend-ga6726a2def8f",
+  "kernel_payload_sha256": "1604b219b22e6063dba286c277113c63322998a0575ad81bf49f76d37ba4253d",
+  "config_sha256": "22cc3294d0571bbadfe7956041ccce963ed31b4c33c3c92622eb46c99a05eb3f",
+  "dtb_packed_sha256": "8d1468a4d6e0b29a1bd9e9f7b7b76d447cd422bf576bb1c7dc5aa77d89ed8968",
+  "reset_type": "warm",
+  "deploy": "none",
+  "probe": "none",
+  "verdict": "PASS",
+  "log_dir": "",
+  "note": "T92 P8 拖拽/折叠补偿：phoc-dbg2(带 0002+0003 插桩, sha 4cfe4fe0) 上机，transform 90；40 负对照 / 80 / 160 三档；160 档 accept_off=-21.98 后 Geometry y=610/605/601/596/592/588 与 619+(off-accept_off) 逐条 ±1 一致，无 16 逻辑 px 跳变；正件已回 82c0c595"
+}
