@@ -1,0 +1,61 @@
+# send-preflight receipt
+series: drm-panel-failed-state-20261203
+date_utc: 20261203T150859Z
+baseline_tag: v7.4-rc4
+tree: /tmp/send-preflight-apply-v7.4-rc4
+patches: 1
+  0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+
+--G1 mode: single
+===== 0001-drm-panel-skip-enable-after-a-failed-prepare.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.4-rc4 apply --check patches/upstream/drm-panel-failed-state-20261203/0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+[ok]   G1 applies clean on v7.4-rc4
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/drm-panel-failed-state-20261203/0001-drm-panel-skip-enable-after-a-failed-prepare.patch --tree /tmp/send-preflight-apply-v7.4-rc4
+== patch-claim-check: 0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+== pristine tree: /tmp/send-preflight-apply-v7.4-rc4
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.4-rc4/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/drm-panel-failed-state-20261203/0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+WARNING: Non-standard signature: Assisted-by:
+#19: 
+Assisted-by: pi coding agent (LLM)
+
+ERROR: Unrecognized email address: 'pi coding agent (LLM)'
+#19: 
+Assisted-by: pi coding agent (LLM)
+
+total: 1 errors, 1 warnings, 0 checks, 65 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH] drm/panel: skip enable after a failed prepare" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[FAIL] G3 checkpatch ERROR（WARNING 不判红）；ERROR 原文：
+ERROR: Unrecognized email address: 'pi coding agent (LLM)'
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/drm-panel-failed-state-20261203/0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+== patches/upstream/drm-panel-failed-state-20261203/0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+   subject: drm/panel: skip enable after a failed prepare
+   长度: 正文 10 行(不含 3 行 trailer) / 最长行 72 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/drm-panel-failed-state-20261203
+== 系列 drm-panel-failed-state-20261203：SEND.sh = patches/upstream/drm-panel-failed-state-20261203/SEND.sh
+== 列表收件人 1 个：dri-devel@lists.freedesktop.org
+[ok]   dri-devel@lists.freedesktop.org            hyperkitty  confirmed  since 2026-11-26
+== 结论：1/1 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== verdict =====
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+script_sha256: b698df52751517223bbf0a0b14ff6b34fb9a26c5946339f575899329c6ac2915
+PREFLIGHT_FAIL drm-panel-failed-state-20261203 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/drm-panel-failed-state-20261203-20261203T150859Z.txt 20261203T150859Z b698df52751517223bbf0a0b14ff6b34fb9a26c5946339f575899329c6ac2915

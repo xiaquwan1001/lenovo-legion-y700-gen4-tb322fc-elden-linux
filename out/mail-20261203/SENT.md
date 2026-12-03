@@ -62,3 +62,18 @@
 | 为什么是 child | 父 `1229028` retry 只重跑 `generate-foreign-ci`（success）；真正的 build 在其 child `1229030` |
 | 预期 | 定因报告外推整包 **2.5–4 h**（`-j2`、135 obj/min、58 min 只到 drivers/net）；4 h 闸留了余量 |
 | 回滚 | `PUT build_timeout=3600`；取消 job 用 `POST /jobs/10766710/cancel` |
+
+## 6. drm_panel core v4 实发（用户 2026-12-03「这枚 drm_panel 可发」）
+
+| 项 | 值 |
+|---|---|
+| 时间 | 2026-12-03T15:09:51Z（`Result: 250`；日志 `out/mail-20261203/sent-drm-panel-v4.log`） |
+| **Message-ID** | `<20261203150951.261099-1-xiaqinghuan@mail.ustc.edu.cn>` |
+| Subject | `[PATCH] drm/panel: skip enable after a failed prepare` |
+| To | Neil Armstrong, Jessica Zhang, dri-devel |
+| Cc | Maarten Lankhorst, Maxime Ripard, Thomas Zimmermann, David Airlie, Simona Vetter, linux-kernel |
+| 基线 | drm-misc-next `22277c925f6a`（`drm_panel.c` blob `26d9378`）；mainline 7.4.0 亦 `apply --check` rc=0 |
+| 内容 | 2 文件 +31 −1：`struct drm_panel` 加 `prepare_failed`；prepare 失败置位；enable 跳过（`dev_warn`）；unprepare/disable 在失败态早退/清位，后续 prepare 可重试 |
+| 批准 | `scripts/send-approval.sh --approve --by xuqianhui`（指纹 `78f27208…a59d`） |
+| preflight | `PREFLIGHT_OK drm-panel-failed-state-20261203`（`reports/artifacts/send-preflight/…150922Z.txt`） |
+| **踩坑（本轮修了两次）** | checkpatch 对 `Assisted-by: pi coding agent (LLM)` 与 `Assisted-by: LLM` **都报 ERROR: Unrecognized email address** ⇒ AI 披露改放 commit message 的 `---` 区（`Prepared with AI assistance (pi coding agent); reviewed and edited by me.`），commit trailer 只留 `Signed-off-by`；改后 preflight 全绿 |

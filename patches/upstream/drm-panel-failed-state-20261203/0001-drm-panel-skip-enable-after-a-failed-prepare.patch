@@ -16,8 +16,9 @@ reason. A later prepare() starts from a clean state, so a retry can
 recover.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Assisted-by: pi coding agent (LLM)
 ---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.
+
  drivers/gpu/drm/drm_panel.c | 24 +++++++++++++++++++++++-
  include/drm/drm_panel.h     |  8 ++++++++
  2 files changed, 31 insertions(+), 1 deletion(-)

@@ -1,0 +1,31 @@
+patches/upstream/drm-panel-failed-state-20261203/0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<neil.armstrong@linaro.org>
+RCPT TO:<jesszhan0024@gmail.com>
+RCPT TO:<dri-devel@lists.freedesktop.org>
+RCPT TO:<maarten.lankhorst@linux.intel.com>
+RCPT TO:<mripard@kernel.org>
+RCPT TO:<tzimmermann@suse.de>
+RCPT TO:<airlied@gmail.com>
+RCPT TO:<simona@ffwll.ch>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/panel: skip enable after a failed prepare
+Date: Thu,  3 Dec 2026 23:09:51 +0800
+Message-ID: <20261203150951.261099-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: 250 
