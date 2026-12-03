@@ -1,0 +1,97 @@
+From: elden lane T55 <dev@local>
+Subject: [PATCH] vk-driver: Give the editing keys their real evdev keycodes
+
+The extra keysyms added to each layout's keymap (Return, BackSpace and the
+cursor keys) were handing out keycodes allocated right after the last layout
+symbol.  That makes the code a key is sent with depend on the number of
+symbols in the layout, instead of being the code the key actually has.
+
+Clients that translate the code through the keymap don't care, but clients that
+pass the raw code on - the Android input stack for one - do: they look up the
+raw code in their own table and reject anything they don't know, so a
+BackSpace arriving as code 174 instead of 14 is dropped entirely.
+
+Name these keys with their evdev code in the keymap instead, and reserve those
+codes in is_valid_for_electron_apps() so the sequential symbol allocation can
+never hand one of them out to a symbol (they're already all in the reserved
+set except ESC, TAB and ENTER, which this adds).
+
+The generated keymap keeps the same keysyms per key - only the `<Ixxx>` names
+for the editing keys move to their evdev numbers (plus 8), which is where the
+standard xkb evdev keymap has them anyway.  The symbol keycodes shift by up to
+two (the newly reserved 15 and 28), which is harmless: they are arbitrary and
+the keymap is regenerated together with them.
+
+diff --git a/src/pos-vk-driver.c b/src/pos-vk-driver.c
+index 00910a7..867da34 100644
+--- a/src/pos-vk-driver.c
++++ b/src/pos-vk-driver.c
+@@ -253,7 +253,11 @@ is_valid_for_electron_apps (int eventcode)
+    */
+   switch (eventcode) {
+     /* 10 */
++  case KEY_ESC:
+   case KEY_BACKSPACE:
++  case KEY_TAB:
++    /* 20 */
++  case KEY_ENTER:
+     /* 50 */
+   case KEY_LEFTALT:
+   case KEY_CAPSLOCK:
+@@ -342,6 +346,8 @@ get_next_valid_keycode (int keycode)
+ typedef struct _PosKeysym {
+   char *key;
+   char *keysym;
++  /* The evdev code this key is emitted as; it's also the code we name in the keymap */
++  guint keycode;
+ } PosKeysym;
+ 
+ 
+@@ -686,16 +692,24 @@ pos_vk_driver_set_keymap_symbols (PosVkDriver *self, const char *layout_id, cons
+ {
+   g_autofree char *keymap_str = NULL;
+   int keycode = KEY_1;
+-  /* Extra keysyms to add to each keymap */
++  /*
++   * Extra keysyms to add to each keymap.
++   *
++   * These keys keep their real evdev code (instead of getting one assigned
++   * from the symbol range) so clients that pass the raw code on instead of
++   * translating it through the keymap (e.g. Android's input stack) see the
++   * key they expect. `is_valid_for_electron_apps()` reserves these codes so
++   * they can't be handed out to a symbol.
++   */
+   /* TODO: make dynamic */
+   PosKeysym extra_keysyms[] = {
+-    { "KEY_ENTER", "Return" },
+-    { "KEY_BACKSPACE", "BackSpace" },
+-    { "KEY_LEFT", "Left" },
+-    { "KEY_RIGHT", "Right" },
+-    { "KEY_UP", "Up" },
+-    { "KEY_DOWN", "Down"},
+-    { NULL, NULL } };
++    { "KEY_ENTER", "Return", KEY_ENTER },
++    { "KEY_BACKSPACE", "BackSpace", KEY_BACKSPACE },
++    { "KEY_LEFT", "Left", KEY_LEFT },
++    { "KEY_RIGHT", "Right", KEY_RIGHT },
++    { "KEY_UP", "Up", KEY_UP },
++    { "KEY_DOWN", "Down", KEY_DOWN },
++    { NULL, NULL, 0 } };
+ 
+   g_return_if_fail (POS_IS_VK_DRIVER (self));
+   g_return_if_fail (layout_id);
+@@ -718,12 +732,10 @@ pos_vk_driver_set_keymap_symbols (PosVkDriver *self, const char *layout_id, cons
+     g_hash_table_insert (self->keycodes, g_strdup (symbol), pos_keycode);
+   }
+ 
+-  for (int n = 0; extra_keysyms[n].key; n++, keycode++) {
++  for (int n = 0; extra_keysyms[n].key; n++) {
+     PosKeycode *pos_keycode = g_new0 (PosKeycode, 1);
+ 
+-    keycode = get_next_valid_keycode (keycode);
+-
+-    pos_keycode->keycode = keycode;
++    pos_keycode->keycode = extra_keysyms[n].keycode;
+     g_hash_table_insert (self->keycodes, g_strdup (extra_keysyms[n].key), pos_keycode);
+   }
+ 

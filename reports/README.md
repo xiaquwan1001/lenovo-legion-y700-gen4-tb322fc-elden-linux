@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1101
+- 报告总数：1103
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -103,6 +103,7 @@
 | `sensor` | 3 | `sensor-claim-verify-20261126.md` |
 | `stale` | 3 | `stale-alpine-audit-docs-20261119.md` |
 | `t36` | 3 | `t36-e2e-20261202-b.md` |
+| `t55` | 3 | `t55-backspace-regression-20261203.md` |
 | `t57` | 3 | `t57-mounts-next-experiment-20261130.md` |
 | `t9` | 3 | `t9-sampler-restored-20261121.md` |
 | `t98` | 3 | `t98-device-acceptance-20261203.md` |
@@ -274,7 +275,6 @@
 | `t47` | 1 | `t47-sysroot-lock-gate-20261129.md` |
 | `t5` | 1 | `t5-q24-dataset-20261020.md` |
 | `t51` | 1 | `t51-gui-duplicate-decision-20261130.md` |
-| `t55` | 1 | `t55-backspace-regression-20261203.md` |
 | `t66` | 1 | `t66-desktop-059-device-20261129.md` |
 | `t79` | 1 | `t79-reply-archive-20261201.md` |
 | `t8` | 1 | `t8-elden-wake-check-20261127.md` |
@@ -1428,6 +1428,12 @@
 - `t36-e2e-20261202.md` — T36 剩余两条端到端手势判据：2026-12-02 上机实跑（结论 = 两条仍 SKIP，阻塞点在「注入到不了部署实例」）
 - `t36-lisgd-automation-eval-20261201.md` — T36 边缘滑动：能不能自动化？（2026-12-01 评估与裁决）
 
+## `t55`（3）
+
+- `t55-backspace-regression-20261203.md` — T55 退格回归（Android 里 OSK ⌫ 不删）——根因裁定、最小判据、修法草案（2026-12-03）
+- `t55-fix-b-stevia-evdev-20261203.md` — T55 退格根治 —— 方案 B（stevia 编辑键保留自身 evdev 码）：补丁 + 交叉编件（2026-12-03）
+- `t55-fixb-device-20261203.md` — T55 修法 B 上机：stevia 编辑键保留 evdev 码（装件完成，行为判据待真手指）
+
 ## `t57`（3）
 
 - `t57-mounts-next-experiment-20261130.md` — T57 下一步判别性实验设计：mounts 文本 vs `getenforce=Disabled`（2026-11-30，纯主机侧）
@@ -2167,10 +2173,6 @@
 ## `t51`（1）
 
 - `t51-gui-duplicate-decision-20261130.md` — T51 GUI lane 产物裁决：不建议采用（与 2026-11-29 已上机的 zenity 入口重复）
-
-## `t55`（1）
-
-- `t55-backspace-regression-20261203.md` — T55 退格回归（Android 里 OSK ⌫ 不删）——根因裁定、最小判据、修法草案（2026-12-03）
 
 ## `t66`（1）
 
