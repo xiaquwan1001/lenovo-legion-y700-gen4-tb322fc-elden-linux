@@ -51,3 +51,14 @@
 | 正文 | 681 B / 15 行 / 2 段 / 纯 ASCII / `msg-style-check` **GREEN** |
 | 内容 | 说明我方 v1（2026-10-27，`<20261027132944.242550-1-…>`）更早；形状差异 = 我方用局部变量并**删掉** `pas->dtb_firmware` 成员（指针此后不可用），他保留成员并置 NULL，路径行为相同；**提议保留早的那份**，若他坚持自己的形状则我方撤回 |
 | 撤回的原动作 | 12-09 首封 ping → 草稿改名 `ping-m1u6-pas.WITHHELD-20261203.txt`（不再发） |
+
+## 5. Mobian CI：放大超时并重跑 build（用户 2026-12-03「可以 build」）
+
+| 项 | 值 |
+|---|---|
+| 环境 | **salsa（Debian GitLab）共享 runner 云端构建，不是本地**；项目 `xuqianhui/qcom-linux`（id `120653`），default branch `mobian-sm8750-7.2` |
+| 设置变更 | `PUT /projects/120653 build_timeout=14400`（原 3600）；回读 `build_timeout=14400` |
+| 重跑 | child pipeline `1229030` retry ⇒ job `10766710 build-arm64-cross` `running`（started `2026-12-03T14:58:25Z`） |
+| 为什么是 child | 父 `1229028` retry 只重跑 `generate-foreign-ci`（success）；真正的 build 在其 child `1229030` |
+| 预期 | 定因报告外推整包 **2.5–4 h**（`-j2`、135 obj/min、58 min 只到 drivers/net）；4 h 闸留了余量 |
+| 回滚 | `PUT build_timeout=3600`；取消 job 用 `POST /jobs/10766710/cancel` |
