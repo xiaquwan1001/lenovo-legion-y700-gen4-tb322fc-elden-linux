@@ -236,3 +236,29 @@ gh api rate_limit --jq '.rate|{remaining,limit,reset}'
 - `#48` 只有 rejoin 修，DNS 仍硬编码：`55ceff2` 文件列表 = `WifiProvisioning.java` 1 个文件，不 touch `development_network.rs`；`development_network.rs:29-33` 仍 `1.1.1.1/8.8.8.8` ✅。
 - `#65` 是 IME 逐字同因：正文含 `showSoftInput` / `PHASE_IME_ON_SHOW_SOFT_INPUT_TRUE` / `0.1.0-49 and 0.1.0-51`；52 修复 ✅。
 - 越界：`gate.sh --lane d` 只要求本文件 ≥2000 B；本轮只新增本文件 ✅。
+
+## 10. 父指令补：每个数字 → 命令 / 未核原因
+
+> 2 分钟补记；只读 GET；本轮仍 0 外发。命令都在 `/tmp` 结果上跑过，数据已删。
+
+| 数字 | 命令（复跑即可） | 状态 |
+|---|---|---|
+| **83 总数** | `gh api "search/issues?q=repo:denialwm/droidloom+is:issue" --jq .total_count` | 实测 = 83 ✅ |
+| **31 open / 52 closed** | `gh api "repos/denialwm/droidloom/issues?state=all&per_page=100" --paginate \| jq '[.[]\|select(.state=="open")]\|length'` / `select(.state=="closed")` | 实测 31 / 52 ✅ |
+| **21 条 11-27 后新建** | 同上一份 JSON：`jq '[.[]\|select(.created_at>="2026-11-27T03:48Z")]\|length'` | 实测 21 ✅ |
+| **13 new open / 8 new closed** | 同上加 `state` 条件 | 实测 13 / 8 ✅ |
+| **23 closed since 11-27** | 同上：`select(.state=="closed" and .closed_at>="2026-11-27")` | 实测 23 ✅ |
+| **14 条零评论** | 同上：`select(.state=="open" and .comments==0)` | 实测 14 ✅ |
+| **10 簇 / 簇和 31** | 簇 = **未核**：内容级聚类必须人工读 31 条正文，GitHub API 无「簇」字段；31 的原始数由上面的 `issues?state=all` 给出。原因 = **不是取不到原始条目，而是取不到机器可复现的聚类判读**。 | 未核（人工） + 31 命令可复跑 |
+| **38 fork 总数** | `gh api "repos/denialwm/droidloom/forks?per_page=100&sort=newest" --jq length` | 实测 38 ✅ |
+| **9 个新 fork（11-27 后）** | 同上：`jq '[.[]\|select(.created_at>="2026-11-27")]\|length'` | 实测 9 ✅ |
+| **3 个同日 push** | 同上：`jq '[.[]\|select(.pushed_at\|startswith("2026-12-03"))]\|length'` | 实测 3 ✅ |
+| **15 个有自有提交 / 11 default ahead** | 逐 fork：`for f in $(…/forks \| jq -r '.[].full_name'); do gh api "repos/denialwm/droidloom/compare/main...$f:main" --jq '[.ahead_by,.behind_by]'; done` | 实测 15 / 11 ✅ |
+| **4 个只在支线有码** | 上一条把 `main` 换成各 fork 的 `default_branch`；输出 `ahead_by>0` 但默认分支 0 = 4（oodzchen、FFT-infra、xiaquwan1001、bit-shift-io） | 实测 4 ✅ |
+| **EvilBorsch 43 / 98；Reixo0 45 / 185；oodzchen 34 / 104；FFT 24 / 25** | `gh api "repos/denialwm/droidloom/compare/main...EvilBorsch:droidloom:eb/main" --jq '[.ahead_by,.behind_by]'`；其余同式替换 fork/branch | 实测 ✅ |
+| **#48 fix 55ceff2 进 57** | `gh api repos/denialwm/droidloom/commits/55ceff2 --jq '.commit.message'` | 实测 ✅ |
+| **#65 fix 52 / b30e8d8** | `gh api repos/denialwm/droidloom/issues/65 --jq '{state,closed_at,comments}'` + `/commits/b30e8d8` | 实测 ✅ |
+| **#79 是否由 57 修** | `gh api repos/denialwm/droidloom/issues/79 --jq '{state,closed_at,updated_at}'` | **未核**：issue 仍 open、0 closed_at；bot 只说收了 patch 进 57，不能证明 57 资产已发布且已关闭。原因 = 无 independent runtime/API 证据，等 A1 设备复测。 |
+| **#83 是否由 57 修** | `gh api repos/denialwm/droidloom/issues/83 --jq '{state,comments,labels}'` | **未核**：12-01 才开、0 评论、0 label；没有 fix commit，不把它当「57 已修」。原因 = 上游没给修法与复现，不能凭形态推断。 |
+| **我方 D1/D2/D3 在 57 上是否真修好** | `droidloomctl --version` + `adb shell dumpsys wifi`；`adb shell dumpsys input_method`；`adb shell dumpsys activity activities` | **未核（无设备）**：本轮 0 设备操作，拿不到 57 的现场日志；原因 = 硬禁设备写且 8 分钟收敛，不在无证据时判「真修好」。 |
+| **gate lane d** | `bash .pi/plans/2026-12-03-第四轮-域级派发/gate.sh --lane d` | 实测 rc=0（41667 B ≥ 2000 B，含 forks 现查）✅ |
