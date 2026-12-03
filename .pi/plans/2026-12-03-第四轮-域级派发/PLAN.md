@@ -56,4 +56,6 @@ L0 只核 4 个廉价锚点：越界 diff（`git status --porcelain`）/ gate �
 | 时间 | lane | 决定 | 依据（锚点） |
 |---|---|---|---|
 | 21:3x | — | 本批派发（5 lane） | 门 FAIL=0；5 条文件边界两两不相交；零外发零设备写 |
-| | | | |
+| | 22:2x | A–E 全批 | **复核通过（非产出方 reviewer）**：gate rc=0；5 lane 抽样全部复现；外发对账零出入；P0/P1 = 0，P2×2 | `reports/round4-verification-20261203.md`（sha256 `29108e54…37d9`） |
+| 22:1x | A2 口径 | 收敛为「12-09 发第二封 ping、不重投不 rebase」 | `TASKS/UPSTREAM.md` M2 行；A §4 第 7 条 |
+| 22:0x | 外发 3 件 | stevia `!348` 假证据已修（`1605171`）；droid-juicer 合流 `!46`（`b8795b9`+note）；G-E3 不发厂商函 | `reports/outbound-review-20261203.md`、`reports/droid-juicer-g-e3-decisions-20261203.md` |
