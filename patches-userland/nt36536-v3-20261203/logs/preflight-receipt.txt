@@ -1,6 +1,6 @@
 # send-preflight receipt
 series: nt36536-ts-20261201-v6-20261203
-date_utc: 20261203T052250Z
+date_utc: 20261203T052452Z
 baseline_tag: t86-7.4-rc5
 tree: /tmp/send-preflight-apply-t86-7.4-rc5
 patches: 7
@@ -76,7 +76,7 @@ $ scripts/patch-claim-check.sh --patch patches-userland/nt36536-v3-20261203/0003
 --G3 checkpatch.pl --no-tree --strict
 $ /tmp/send-preflight-apply-t86-7.4-rc5/scripts/checkpatch.pl --no-tree --strict - < patches-userland/nt36536-v3-20261203/0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch
 WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
-#140: 
+#139: 
 new file mode 100644
 
 total: 0 errors, 1 warnings, 0 checks, 170 lines checked
@@ -215,4 +215,4 @@ $ python3 scripts/mail-sub-check.py --preflight patches-userland/nt36536-v3-2026
 ===== verdict =====
 VERDICT: OK（全部门绿，可进入 SEND 流程）
 script_sha256: b698df52751517223bbf0a0b14ff6b34fb9a26c5946339f575899329c6ac2915
-PREFLIGHT_OK nt36536-ts-20261201-v6-20261203 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/nt36536-ts-20261201-v6-20261203-20261203T052250Z.txt 20261203T052250Z b698df52751517223bbf0a0b14ff6b34fb9a26c5946339f575899329c6ac2915
+PREFLIGHT_OK nt36536-ts-20261201-v6-20261203 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/nt36536-ts-20261201-v6-20261203-20261203T052452Z.txt 20261203T052452Z b698df52751517223bbf0a0b14ff6b34fb9a26c5946339f575899329c6ac2915

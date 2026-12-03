@@ -8,7 +8,7 @@ total: 0 errors, 0 warnings, 0 checks, 397 lines checked
 "[PATCH v6 2/7] Input: novatek-nvt-ts - split bus independent core out" has no obvious style problems and is ready for submission.
 ===== 0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch
 WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
-#140: 
+#139: 
 new file mode 100644
 
 total: 0 errors, 1 warnings, 0 checks, 170 lines checked

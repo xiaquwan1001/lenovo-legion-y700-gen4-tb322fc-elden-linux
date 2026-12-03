@@ -20,10 +20,9 @@ bytes in 4 partitions.
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
 Changes in v6:
-- drop the "Changes in v3" entry that described the SPI read framing as a
-  replacement for spi_write_then_read(): that framing changed between two
-  versions that were never sent, so the commit message should not describe a
-  shape the list never saw.  No code change.
+- drop the changelog entry about the SPI read framing: the split transfers
+  spi_write_then_read() builds were only in a version that was never sent, so
+  the commit message should not describe them.  No code change.
 
 Changes in v5:
 - define and initialise the upload buffer with __free(kfree) at the

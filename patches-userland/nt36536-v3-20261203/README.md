@@ -1,8 +1,8 @@
 # nt36536-ts **v6** 草案（T86 lane，2026-12-03，**未投递**）
 
 > **一句话** = 三处真机缺口（reset 强制 / SPI 读帧 / `fw_identify` 静默）**已经全在已发的 v5 里**，
-> 本版**不改一行代码**：只把 7 枚 Subject `v5 → v6`，并删掉 0003、0007 changelog 里对
-> `spi_write_then_read()`（一个**从未发到列表上的形状**）的描述。
+> 本版**不改一行代码**：只把 7 枚 Subject `v5 → v6`，并把 0003、0007 changelog 里把 SPI 读帧修法
+> 归因到 `spi_write_then_read()`（本地 shim 形状，列表上从未对应到代码）的描述改准。
 > 全量取证 + 判定 + 上机判据 = **`reports/t86-nt36536-v3-20261203.md`**（本目录只是投递件与日志）。
 
 ## 与上一代的关系
@@ -27,7 +27,7 @@
 | `logs/msg-style.log` | `scripts/msg-style-check.py`：7/7 OK，`VERDICT: GREEN` |
 | `logs/modules-arm64-w1.log` | arm64 `W=1` 编译三枚 `.o`：rc=0、`warning:` 计数 0 |
 | `logs/dtbcheck.log` | `dt_binding_check DT_SCHEMA_FILES=…/novatek,nvt-ts.yaml`：rc=0 |
-| `logs/preflight-receipt.txt` | `send-preflight.sh` receipt 副本（`VERDICT: OK`，`PREFLIGHT_OK … 20261203T052250Z`） |
+| `logs/preflight-receipt.txt` | `send-preflight.sh` receipt 副本（`VERDICT: OK`，`PREFLIGHT_OK … 20261203T052452Z`） |
 | `logs/v5-to-v6.diff` | 七枚逐字差量（每枚头部标 `code-section diff lines: 0`）|
 
 ## 门禁复跑（基线 = torvalds 7.4-rc5 `fe6ff8d5d675c`）

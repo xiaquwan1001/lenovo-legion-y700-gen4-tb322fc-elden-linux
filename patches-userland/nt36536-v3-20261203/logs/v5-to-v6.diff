@@ -2,7 +2,7 @@
 # code sections (from the first 'diff --git' to EOF) are byte identical for all 7 patches
 ===== 0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch  (code-section diff lines: 0)
 --- patches/upstream/nt36536-ts-20261201-v5-20261202/0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch	2026-12-02 16:39:47.690027338 +0800
-+++ patches-userland/nt36536-v3-20261203/0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch	2026-12-03 13:07:01.412424177 +0800
++++ /home/xuqianhui/y700-elden/patches-userland/nt36536-v3-20261203/0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch	2026-12-03 13:07:01.412424177 +0800
 @@ -1,7 +1,7 @@
  From 7cbf4d1f794965ed0b953b918ad5dd0191b91b4b Mon Sep 17 00:00:00 2001
  From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
@@ -14,7 +14,7 @@
  depending on the board; only the framing of a register read differs.
 ===== 0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch  (code-section diff lines: 0)
 --- patches/upstream/nt36536-ts-20261201-v5-20261202/0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch	2026-12-02 16:39:47.690062106 +0800
-+++ patches-userland/nt36536-v3-20261203/0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch	2026-12-03 13:07:01.412534345 +0800
++++ /home/xuqianhui/y700-elden/patches-userland/nt36536-v3-20261203/0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch	2026-12-03 13:07:01.412534345 +0800
 @@ -1,7 +1,7 @@
  From 1affb05c6fe0342ee46942b2fb24954b2eb89fd8 Mon Sep 17 00:00:00 2001
  From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
@@ -26,7 +26,7 @@
  link independent part (parameter parsing, event decoding, open/close, PM)
 ===== 0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch  (code-section diff lines: 0)
 --- patches/upstream/nt36536-ts-20261201-v5-20261202/0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch	2026-12-02 16:39:47.690094455 +0800
-+++ patches-userland/nt36536-v3-20261203/0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch	2026-12-03 13:22:23.507705415 +0800
++++ /home/xuqianhui/y700-elden/patches-userland/nt36536-v3-20261203/0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch	2026-12-03 13:24:35.867784778 +0800
 @@ -1,7 +1,7 @@
  From 662f9c1e0bc426a457b937f354762808922cbdad Mon Sep 17 00:00:00 2001
  From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
@@ -36,15 +36,14 @@
  
  Some boards wire the same controllers to SPI instead of I2C. Add an
  spi_driver that reuses the bus independent core: a read is one full-duplex
-@@ -17,16 +17,16 @@
+@@ -17,16 +17,15 @@
  
  Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
  ---
 +Changes in v6:
-+- drop the changelog entry that described replacing spi_write_then_read():
-+  that framing was dropped before v3 and never appeared in a version that was
-+  sent, so the commit message should not describe a shape the list never saw.
-+  No code change.
++- drop the changelog entry about the read framing: the split transfers
++  spi_write_then_read() builds were only in a version that was never sent, so
++  the commit message should not describe them.  No code change.
 +
  Changes in v5:
  - allocate tx and rx with __free(kfree) and tx with kzalloc(), which drops
@@ -61,7 +60,7 @@
  matched through spi_device_id, so the probe failed with -EINVAL.
 ===== 0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch  (code-section diff lines: 0)
 --- patches/upstream/nt36536-ts-20261201-v5-20261202/0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch	2026-12-02 16:39:47.690120890 +0800
-+++ patches-userland/nt36536-v3-20261203/0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch	2026-12-03 13:07:01.412832206 +0800
++++ /home/xuqianhui/y700-elden/patches-userland/nt36536-v3-20261203/0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch	2026-12-03 13:07:01.412832206 +0800
 @@ -1,7 +1,7 @@
  From ee517cd687a408869583b7813dea3a28fc7ba8c7 Mon Sep 17 00:00:00 2001
  From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
@@ -73,7 +72,7 @@
  as over I2C, so reference spi-peripheral-props.yaml and add a SPI example.
 ===== 0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch  (code-section diff lines: 0)
 --- patches/upstream/nt36536-ts-20261201-v5-20261202/0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch	2026-12-02 16:39:47.690142397 +0800
-+++ patches-userland/nt36536-v3-20261203/0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch	2026-12-03 13:07:01.412938406 +0800
++++ /home/xuqianhui/y700-elden/patches-userland/nt36536-v3-20261203/0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch	2026-12-03 13:07:01.412938406 +0800
 @@ -1,7 +1,7 @@
  From c43b095f2e2dcf0ff3d5296f2cbe746b207f541c Mon Sep 17 00:00:00 2001
  From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
@@ -85,7 +84,7 @@
  the report starts with the touch records and the checksum of their first
 ===== 0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch  (code-section diff lines: 0)
 --- patches/upstream/nt36536-ts-20261201-v5-20261202/0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch	2026-12-02 16:39:47.690172232 +0800
-+++ patches-userland/nt36536-v3-20261203/0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch	2026-12-03 13:07:01.413038465 +0800
++++ /home/xuqianhui/y700-elden/patches-userland/nt36536-v3-20261203/0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch	2026-12-03 13:07:01.413038465 +0800
 @@ -1,7 +1,7 @@
  From 9b03ec0edce995b017ad05700b72c313b5c80a85 Mon Sep 17 00:00:00 2001
  From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
@@ -97,7 +96,7 @@
  The NT36536 uses the same register space and SPI framing as the parts
 ===== 0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch  (code-section diff lines: 0)
 --- patches/upstream/nt36536-ts-20261201-v5-20261202/0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch	2026-12-02 16:39:47.690193340 +0800
-+++ patches-userland/nt36536-v3-20261203/0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch	2026-12-03 13:22:36.507594104 +0800
++++ /home/xuqianhui/y700-elden/patches-userland/nt36536-v3-20261203/0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch	2026-12-03 13:24:35.867856659 +0800
 @@ -1,7 +1,7 @@
  From ab3cef11d96d954071f9ef6b4718cad41497087e Mon Sep 17 00:00:00 2001
  From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
@@ -107,15 +106,14 @@
  
  Controllers without on-board flash come out of reset with nothing but a
  bootloader, so the host has to upload the image before they report touches.
-@@ -19,6 +19,12 @@
+@@ -19,6 +19,11 @@
  
  Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
  ---
 +Changes in v6:
-+- drop the "Changes in v3" entry that described the SPI read framing as a
-+  replacement for spi_write_then_read(): that framing changed between two
-+  versions that were never sent, so the commit message should not describe a
-+  shape the list never saw.  No code change.
++- drop the changelog entry about the SPI read framing: the split transfers
++  spi_write_then_read() builds were only in a version that was never sent, so
++  the commit message should not describe them.  No code change.
 +
  Changes in v5:
  - define and initialise the upload buffer with __free(kfree) at the
