@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1154
+- 报告总数：1156
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -20,9 +20,9 @@
 | `doc` | 21 | `doc-health-list-20261130.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `mobian` | 20 | `mobian-ci-actions-20261203.md` |
+| `t82` | 20 | `t82-0003-0004-build-20261204.md` |
 | `android` | 19 | `android-no-aosp-executable-route-20261203.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
-| `t82` | 18 | `t82-0003-smmu-stream-20261204.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `device` | 14 | `device-regression-topbar-orientation-20261203.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
@@ -702,6 +702,29 @@
 - `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
 - `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
 
+## `t82`（20）
+
+- `t82-0003-0004-build-20261204.md` — T82 0003 复测件：0003(DT) + 0004(内核) 成对 boot.img（t82-0003-0004-20261204）
+- `t82-0003-0004-device-20261204.md` — T82 0003 复测：0003(DT) + 0004(内核) 成对件上机 = **PASS（0 条 context fault）**（2026-12-04 06:2x CST）
+- `t82-0003-smmu-stream-20261204.md` — T82 0003 判 FAIL 的根因：`cbfrsynra=0x800` 是 mdss 自己的 SID，缺的是**本机 fork 的 boot-framebuffer 恒等映射**
+- `t82-0001-coldboot-device-20261203.md` — T82 0001-only DT 冷起复验（2026-12-03 13:4x CST）
+- `t82-0001-only-build-20261203.md` — T82 只含 0001 的可 `fastboot boot` 镜像（t82-0001-only-build-20261203）
+- `t82-dtsfix-build-20261203.md` — T82 三枚 DT 补丁 → 日常树 worktree 编 DTB + 打 boot.img（t82-dtsfix-20261203）
+- `t82-fixdts-device-20261203.md` — T82 fix-dts 设备窗：三枚 DT 补丁逐枚上机（2026-12-03 12:0x CST）——**0003 判红、0002 有新增 SMMU 告警、0001 现象正常**
+- `t82-fixdts-prep-20261203.md` — T82 fix-dts 备件（D03 / D15+D16 / D28+D29）：三枚 DT 补丁 + 合规半边实测 45→40 + 设备窗探针
+- `t82-sound-iommu-analysis-20261203.md` — T82 D15/D16（q6apm-dai `iommus` 覆盖）：4 条是否必需 = **必需（本机现状下）** ⇒ D15/D16 判 **wontfix-DT**
+- `t82-binding-send-20261202.md` — T82 三枚 binding 补丁投递报告（2026-12-02）
+- `t82-d28d29-prep-20261202.md` — T82 D28/D29 备料：mdss 收回 `iommus` + 删 DPU 覆盖（**可以上机了**，本机未上机）
+- `t82-d28d29-verify-20261202.md` — T82 D28/D29 备料 —— 独立复核（换人复跑）
+- `t82-binding-send-dwc3-20261201.md` — T82 0004 dwc3 `usb-psy-name` binding 投递报告（2026-12-01）
+- `t82-binding-whitelist-20261201.md` — T82 第二件：本地 binding 白名单 + 白名单内外分计（2026-12-01）
+- `t82-dt-conformance-batch2-20261201.md` — T82 第三件（batch2）：fix-binding 条目逐条坐实 + 新缺口草案
+- `t82-dt-conformance-ledger-20261201.md` — T82 第二件：45 条 dtbs_check 诊断 → 可执行台账 + 安全子集 patch 草案
+- `t82-fixdts-deviceplan-20261201.md` — T82 最后一块：fix-dts 逐条「设备窗最小动作」或「能不能改成机判」
+- `t82-pcie-vdda-fix-20261201.md` — T82 · pcie vdda drop 项落地包（2026-12-01）
+- `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
+- `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
+
 ## `android`（19）
 
 - `android-no-aosp-executable-route-20261203.md` — Research: 不编译 AOSP / 不用 AOSP 镜像 · 一条可执行路线（2026-12-03）
@@ -745,27 +768,6 @@
 - `phosh-replies-20261128.md` — phosh/gmobile 三封维护者回复处置 + 协议层讨论起头（2026-11-28）
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
-
-## `t82`（18）
-
-- `t82-0003-smmu-stream-20261204.md` — T82 0003 判 FAIL 的根因：`cbfrsynra=0x800` 是 mdss 自己的 SID，缺的是**本机 fork 的 boot-framebuffer 恒等映射**
-- `t82-0001-coldboot-device-20261203.md` — T82 0001-only DT 冷起复验（2026-12-03 13:4x CST）
-- `t82-0001-only-build-20261203.md` — T82 只含 0001 的可 `fastboot boot` 镜像（t82-0001-only-build-20261203）
-- `t82-dtsfix-build-20261203.md` — T82 三枚 DT 补丁 → 日常树 worktree 编 DTB + 打 boot.img（t82-dtsfix-20261203）
-- `t82-fixdts-device-20261203.md` — T82 fix-dts 设备窗：三枚 DT 补丁逐枚上机（2026-12-03 12:0x CST）——**0003 判红、0002 有新增 SMMU 告警、0001 现象正常**
-- `t82-fixdts-prep-20261203.md` — T82 fix-dts 备件（D03 / D15+D16 / D28+D29）：三枚 DT 补丁 + 合规半边实测 45→40 + 设备窗探针
-- `t82-sound-iommu-analysis-20261203.md` — T82 D15/D16（q6apm-dai `iommus` 覆盖）：4 条是否必需 = **必需（本机现状下）** ⇒ D15/D16 判 **wontfix-DT**
-- `t82-binding-send-20261202.md` — T82 三枚 binding 补丁投递报告（2026-12-02）
-- `t82-d28d29-prep-20261202.md` — T82 D28/D29 备料：mdss 收回 `iommus` + 删 DPU 覆盖（**可以上机了**，本机未上机）
-- `t82-d28d29-verify-20261202.md` — T82 D28/D29 备料 —— 独立复核（换人复跑）
-- `t82-binding-send-dwc3-20261201.md` — T82 0004 dwc3 `usb-psy-name` binding 投递报告（2026-12-01）
-- `t82-binding-whitelist-20261201.md` — T82 第二件：本地 binding 白名单 + 白名单内外分计（2026-12-01）
-- `t82-dt-conformance-batch2-20261201.md` — T82 第三件（batch2）：fix-binding 条目逐条坐实 + 新缺口草案
-- `t82-dt-conformance-ledger-20261201.md` — T82 第二件：45 条 dtbs_check 诊断 → 可执行台账 + 安全子集 patch 草案
-- `t82-fixdts-deviceplan-20261201.md` — T82 最后一块：fix-dts 逐条「设备窗最小动作」或「能不能改成机判」
-- `t82-pcie-vdda-fix-20261201.md` — T82 · pcie vdda drop 项落地包（2026-12-01）
-- `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
-- `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
 
 ## `m1`（15）
 

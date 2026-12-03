@@ -1,0 +1,6 @@
+[lock] acquired（1 pid=890260）
+state=no
+raw: LockedHint=no
+raw: 
+raw: LockedHint=no
+--> [PASS] state=no（原始证据见 lock-state.log）

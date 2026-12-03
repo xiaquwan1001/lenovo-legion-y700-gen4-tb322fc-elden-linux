@@ -1,0 +1,18 @@
+{
+  "label": "t82-0003-0004-retest-20261204",
+  "ts": "2026-12-03T22:23:46Z",
+  "vk": "",
+  "image": "out/boot-elden-t82-0003-0004-20261204.img",
+  "image_sha256": "5f3f2f6a296229fd11f56a6ca0f82c8fbc618373a3031098ae914d416088780e",
+  "manifest": "out/boot-elden-t82-0003-0004-20261204.manifest",
+  "kernel_uts": "Linux version 7.3.6-debug-vk189-suspend-ga6726a2def8f",
+  "kernel_payload_sha256": "d324294e763db52b6073c7ad9855547f70231d28ad8faa37d92ecc6ec2f253c4",
+  "config_sha256": "fa7701a7ec79a19a4d19bb51738dfb0e59eeda63dc0294323747d917b7860530",
+  "dtb_packed_sha256": "d7842d14cc527d197924ca7e1ea685f0cd68de3968f2ba2e12519e15df745a0a",
+  "reset_type": "warm",
+  "deploy": "fastboot-boot",
+  "probe": "regression",
+  "verdict": "PASS",
+  "log_dir": "reports/trials/20261203T222338Z-t82-0003-0004-retest-20261204",
+  "note": "PASS 判据：dmesg Unhandled context fault=0（改前 10 条，stream 0x800）；platform ae00000.display-subsystem boot framebuffer mapped before SID switch 在；card0-DSI-1 connected、msm_dpu 绑定、phoc=1、--failed=0、回归 7P/0F/3S"
+}

@@ -1,0 +1,41 @@
+[lock] acquired（1 pid=890241）
+E 06:22:34.940894             mod.rt ../src/modules/module-rt.c:295:pw_rtkit_bus_get: Failed to connect to session bus: Failed to connect to socket /run/user/0/bus: 权限不够
+PipeWire 'pipewire-0' [1.6.11, xuqianhui1001@elden, cookie:957348731]
+ └─ Clients:
+        33. WirePlumber                         [1.6.11, xuqianhui1001@elden, pid:1806]
+        36. pipewire                            [1.6.11, xuqianhui1001@elden, pid:1817]
+        48. WirePlumber [client]                [1.6.11, xuqianhui1001@elden, pid:1806]
+        50. Phone Shell 音量控制            [1.6.11, xuqianhui1001@elden, pid:2071]
+        51. GNOME Volume Control Media Keys     [1.6.11, xuqianhui1001@elden, pid:3224]
+        52. xdg-desktop-portal                  [1.6.11, xuqianhui1001@elden, pid:3617]
+        53. Droidloom volume                    [1.6.11, xuqianhui1001@elden, pid:6599]
+        54. wpctl                               [1.6.11, xuqianhui1001@elden, pid:8764]
+
+Audio
+ ├─ Devices:
+ │      49. 内置音频                        [alsa]
+ │  
+ ├─ Sinks:
+ │  *   37. 虚拟输出                        [vol: 0.00 MUTED]
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Video
+ ├─ Devices:
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+ └─ Default Configured Devices:
+         1. Audio/Source  alsa_input.platform-sound.HiFi__Mic__source
+--> [SKIP] Sinks 段无名字含 Speaker 的条目（音频不在本脚本职责 ⇒ SKIP，不判 FAIL）
