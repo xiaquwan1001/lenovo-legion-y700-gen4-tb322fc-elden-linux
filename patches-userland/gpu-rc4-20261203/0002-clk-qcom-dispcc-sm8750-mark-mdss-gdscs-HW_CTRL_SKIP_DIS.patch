@@ -1,0 +1,26 @@
+From: y700-elden <elden@local>
+Subject: [PATCH] clk: qcom: dispcc-sm8750: mark mdss GDSCs as HW_CTRL_SKIP_DIS
+
+The mdss and mdss_int2 GDSCs are handed over to the display hardware
+sequencer. Do not let the software path collapse them.
+---
+--- a/drivers/clk/qcom/dispcc-sm8750.c
++++ b/drivers/clk/qcom/dispcc-sm8750.c
+@@ -1759,7 +1759,7 @@
+ 		.name = "mdss_gdsc",
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+-	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE,
++	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE | HW_CTRL_SKIP_DIS,
+ };
+ 
+ static struct gdsc mdss_int2_gdsc = {
+@@ -1771,7 +1771,7 @@
+ 		.name = "mdss_int2_gdsc",
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+-	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE,
++	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE | HW_CTRL_SKIP_DIS,
+ };
+ 
+ static struct clk_regmap *disp_cc_sm8750_clocks[] = {

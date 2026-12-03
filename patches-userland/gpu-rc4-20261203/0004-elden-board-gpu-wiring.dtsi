@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * T69 / 2026-12-03 — elden 板级 GPU 接线片段（**不是可 apply 的补丁**）
+ *
+ * 为什么是片段而不是 patch：上游 v7.4-rc4 树里没有
+ * arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts（M3-DTS 仍在飞），
+ * 所以没有任何可落 hunk 的宿主文件。本文件的内容 = 等 M3-DTS v11
+ * 重放到 rc4 时必须带进 elden dts 的两处 GPU 接线（上游 sm8750-mtp.dts:938-944
+ * 与 sm8750-qrd.dts:865-867 是同一写法，逐字同）。
+ *
+ * 用法：M3-DTS v11 落地时逐段并入 sm8750-lenovo-elden.dts；并入后本文件即删。
+ */
+
+/* 上游 sm8750.dtsi:2185 的 gpu 节点是 status = "disabled"，板级必须开 */
+&gpu {
+	status = "okay";
+};
+
+/*
+ * zap 镜像路径：上游 sm8750.dtsi:2212 的 zap-shader 只留 memory-region，
+ * firmware-name 由板级给（drivers/gpu/drm/msm/adreno/adreno_gpu.c:82 起：
+ * 对 a830 这类新目标 catalog 不带 .zapfw，DT 不给 firmware-name 直接 -ENOENT）。
+ * 本地 7.3.6 树把它写在 sm8750.dtsi 里（replay 树 :3801），跟上游结构不同，
+ * 重放时不要往 SoC dtsi 搬。
+ */
+&gpu_zap_shader {
+	firmware-name = "qcom/sm8750/gen80000_zap.mbn";
+};
+
+/*
+ * gpuss0/1（C5）：上游 sm8750.dtsi:6945/6970 已有 gpuss0..3 热区，且
+ * cooling-maps 里是 <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>。elden 用的是
+ * 分级阶梯（<&gpu 5 5> / 8 8 / 10 10 / 13 13，见本地 elden dts:762-848）。
+ * 这一段随 patches/0001-...0010-thermal-graded-trips.patch 一起进 elden 板级，
+ * 本目录不重复出件；此处只登记「上游默认是 NO_LIMIT，elden 要覆盖」这一事实。
+ */

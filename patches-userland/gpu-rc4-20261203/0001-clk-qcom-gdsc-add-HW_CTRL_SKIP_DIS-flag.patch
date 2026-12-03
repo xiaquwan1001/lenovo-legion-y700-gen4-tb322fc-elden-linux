@@ -1,0 +1,73 @@
+From: y700-elden <elden@local>
+Subject: [PATCH] clk: qcom: gdsc: add HW_CTRL_SKIP_DIS flag
+
+On GDSCs with the HW_CTRL bit set, the hardware can assert the domain's
+own power-down request once the software vote is gone. Some display/GX
+domains must not be collapsed by the software path at all: touching the
+SW_COLLAPSE bit (or waiting on an explicit collapse) races with the
+hardware sequencer and leaves the domain in an unknown state.
+
+Add a HW_CTRL_SKIP_DIS flag that keeps gdsc_enable() from rewriting the
+collapse bit once hardware control is already active, and makes
+gdsc_disable() drop only the interconnect bandwidth and regulator votes.
+---
+--- a/drivers/clk/qcom/gdsc.h
++++ b/drivers/clk/qcom/gdsc.h
+@@ -69,6 +69,8 @@
+ #define RETAIN_FF_ENABLE	BIT(7)
+ #define NO_RET_PERIPH	BIT(8)
+ #define HW_CTRL_TRIGGER	BIT(9)
++/* Leave power gating to hardware when the software vote is released. */
++#define HW_CTRL_SKIP_DIS	BIT(10)
+ 	struct reset_controller_dev	*rcdev;
+ 	unsigned int			*resets;
+ 	unsigned int			reset_count;
+--- a/drivers/clk/qcom/gdsc.c
++++ b/drivers/clk/qcom/gdsc.c
+@@ -148,6 +148,7 @@
+ 		bool wait)
+ {
+ 	int ret;
++	u32 val;
+ 
+ 	if (status == GDSC_ON && sc->rsupply) {
+ 		ret = regulator_enable(sc->rsupply);
+@@ -161,6 +162,14 @@
+ 			goto err_disable_supply;
+ 	}
+ 
++	if (status == GDSC_ON && sc->flags & HW_CTRL_SKIP_DIS) {
++		ret = regmap_read(sc->regmap, sc->gdscr, &val);
++		if (ret)
++			goto err_disable_icc;
++		if (val & HW_CONTROL_MASK)
++			return 0;
++	}
++
+ 	ret = gdsc_update_collapse_bit(sc, status == GDSC_OFF);
+ 
+ 	/* If disabling votable gdscs, don't poll on status */
+@@ -205,6 +214,9 @@
+ 
+ 	return ret;
+ 
++err_disable_icc:
++	if (status == GDSC_ON)
++		icc_set_bw(sc->icc_path, 0, 0);
+ err_disable_supply:
+ 	if (status == GDSC_ON && sc->rsupply)
+ 		regulator_disable(sc->rsupply);
+@@ -350,6 +362,13 @@
+ 
+ 	/* Turn off HW trigger mode if supported */
+ 	if (sc->flags & HW_CTRL) {
++		if (sc->flags & HW_CTRL_SKIP_DIS) {
++			ret = icc_set_bw(sc->icc_path, 0, 0);
++			if (ret)
++				return ret;
++			return sc->rsupply ? regulator_disable(sc->rsupply) : 0;
++		}
++
+ 		ret = gdsc_hwctrl(sc, false);
+ 		if (ret < 0)
+ 			return ret;

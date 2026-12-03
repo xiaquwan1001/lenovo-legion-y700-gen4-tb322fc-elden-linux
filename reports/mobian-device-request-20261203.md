@@ -114,5 +114,6 @@ Rejected:
   `GET /api/v4/user` 两种头（`PRIVATE-TOKEN` / `Authorization: Bearer`）均返回 **401 Unauthorized** ⇒ token 已失效/吊销，
   `PUT /issues/61`（改正文）同样 401。仓库里没有第二份 salsa 凭据（`glab` 只登录了 gitlab.com）。
 - ⇒ **需要用户**：① 在 salsa 重新签发一次 PAT（scope `api`）后我再投；或 ② 你直接在网页里粘贴 `body.txt` 正文 + 新标题。
+  **【已解决】2026-12-03T03:18Z 用户新签 PAT（keyring `label=debian-gitlab-token`/`server=debian`）⇒ 投递成功**：`PUT /issues/61` 200（标题+正文 = 3 415 字符，`updated_at=2026-12-03T03:18:25Z`）、`POST /issues/61/notes` 201（note id **841141**）。旧 PAT 条目已按要求删除（`secret-tool clear host salsa.debian.org` rc=0）。全账 = `out/mobian-send-20261203/SENT.md`。
   两种情况都不影响已备料的 L4（`droid-juicer` 在 **gitlab.com**，`glab` 已登录 `xiaquwan1001`，那条不依赖 salsa PAT）。
 - 未发送任何内容；`out/mobian-send-20261203/` 下只有请求体、改前备份与响应码记录。
