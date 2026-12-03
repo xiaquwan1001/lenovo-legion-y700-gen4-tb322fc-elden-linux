@@ -52,6 +52,9 @@
 > ③ **投递两件已落地**（用户本轮授权）：stevia cleanup **MR !348**（`input-surface: Drop dead on_keypad_symbol_pressed()`，分支 `86aac6e`，描述已写；`Closes:` 改 `See:`）；phosh **#1329 实质结论 note `2955276`**（发前现跑 §43 桌面基线门 rc=0 取证）。
 > ④ **T80 AT-SPI 语义点选试点完成**（结论三分：纯语义点击成立 / GTK4 行仍不可语义激活 / phosh 自身无 extents）⇒ `reports/t80-atspi-pilot-20261203.md`，建议立项 `a11y-click` 与 `device-ctl kill-by-name`。
 > ⑤ 门：`check-doctor --fast` **FAIL=0 WARN=3**；`reports-orphan-check --check` **0 孤儿**（1114 篇）；设备写面 = 零写盘 `fastboot boot` + 已回 boot_b。
+> ⑥ **T67/T101 追到根因（同轮，四轮零写盘上机）**：LTS 7.2.15 件「无 `card0`」= **payload 只拷了 `panel-novatek-nt36536.c` 却没在 `Kconfig`/`Makefile`/`config.elden` 登记** ⇒ 面板 bridge 恒 `-ENODEV` ⇒ `dsi_dev_probe()` 走它的「DSI 没接就不算失败」分支（`return 0` 且不 `component_add`）⇒ DPU 主控 `master has incomplete components`（`dyndbg drivers/base/component.c` 实证，`adding component (ops dsi_ops)` = 0）。补登记后又暴露第二处 7.3 API 差（`MIPI_DSI_MODE_DSC_ALL_SLICES_IN_PKT`，7.2.15 无此位 ⇒ 面板编译直接失败）⇒ 已去掉该位；修后复测**面板已绑定**（`ae94000.dsi.0 → panel-novatek-nt36536`）、`dsi_ops` 注册 = 2，但 **DP 侧仍 defer**（依赖 `pmic_glink.altmode` 等 `=m` 栈件，测试件 UTS 与设备 deb 模块不匹配）⇒ **必须同构建内核+模块**。件 = `patches/replay-20261229-lts/0004-*.patch` + 7.2.15 树 `ea73ed5609cf`；账 = `TASKS/next/T101.md`、`reports/t67-lts72-device-20261203.md` §5–§6。
+> ⑦ **T86 收口**：旧前提「已发 v2」作废 —— **v3/v4/v5 三版都已实发**（v5 7/7 `Result: 250`）；vendor 取证（live `fdt` 12 条属性 + `dtbo_a` entry 51 的 11 条属性）证明 **`reset-gpios`/`vcc`/`iovcc` 在设备上不存在** ⇒ A（板 DT 补全）无对象，B（驱动 optional）裁决正确；v6 备件（只改 Subject/changelog，code 段与 v5 逐字节相同）**先不发**。余 = 真手指 `evtest`。
+> ⑧ 在飞 lane：**LTS 7.2.15 整包重编**（deb 7.2.15-2 / UTS `7.2-sm8750` / 面板 `=y`，打包工作区把 `debian.config` 的 `CONFIG_RUST=y` 改成 not set，**不入分支**，已记为 MR 前置待办）+ **T82 D15/D16 声卡 iommus 定因**。
 
 > **★ 2026-12-03 11:2x–12:0x CST（父代理上机 + 两条主机 lane）：**
 > ① **T92 P8 判 PASS**：拖拽插桩并入 `patches-userland/phoc-t98-20261203/`（0002 判据日志 + 0003 调试诊断），横屏三档 40/80/160，
