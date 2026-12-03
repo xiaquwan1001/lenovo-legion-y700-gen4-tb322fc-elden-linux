@@ -41,6 +41,7 @@
 > - **外发修补 3 件**（核验 `reports/outbound-review-20261203.md`、裁决 `reports/droid-juicer-g-e3-decisions-20261203.md`）：stevia `!348` 假证据句已删（`86aac6e`→`1605171`，树不变）；droid-juicer 采纳 `!46` 口径并补 VPU 改名（`b8795b9` + note `4387231095`）；G-E3 **不发厂商函**（驱动 `firmware-name` 可选 + distro non-free）。
 > - **独立复核**（`reports/round4-verification-20261203.md`）：gate rc=0、5 lane 抽样全复现、外发对账零出入、**P0/P1 = 0**。
 > - **在跑**：上游文稿 lane（`out/mail-20261203/` panel 4/4 两版 + 5 封 ping）、投递落点审计（「真静默 vs 投错位置」）。
+> - **待人工/待外发总清单** = `reports/pending-approvals-20261203.md`（A 裁决 2 条 / B 邮件 7 份 / C issue 4 处 / D 设备与凭据 4 项）。
 ### 4.0 维度总表（**唯一派发入口**，2026-11-21 建立）
 
 > 一行 = 一个「大方向」。**派子代理先读本表**：按维度派、不同维度可并行（主机侧），同维度内 ≤2 lane；
