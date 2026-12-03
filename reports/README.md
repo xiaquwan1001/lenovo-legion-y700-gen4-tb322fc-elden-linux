@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1104
+- 报告总数：1105
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -193,6 +193,7 @@
 | `dispcc` | 1 | `dispcc-battmgr-20261028.md` |
 | `distro` | 1 | `distro-upstream-feasibility-20261121.md` |
 | `drivers` | 1 | `drivers-build-iris-20261127.md` |
+| `droid` | 1 | `droid-juicer-elden-20261203.md` |
 | `dt` | 1 | `dt-vk197-adsp-iris-20261127.md` |
 | `dup` | 1 | `dup-check-20261125.md` |
 | `e3` | 1 | `e3-wcn-dyndbg-20261014.md` |
@@ -1846,6 +1847,10 @@
 ## `drivers`（1）
 
 - `drivers-build-iris-20261127.md` — 驱动补完轮：审计结论 + 编译配置 + iris 上机（2026-11-27 下午）
+
+## `droid`（1）
+
+- `droid-juicer-elden-20261203.md` — droid-juicer `lenovo,elden.toml`：配置已按本机事实写出，**端到端抽取未验通**（阻塞原因已定）
 
 ## `dt`（1）
 
