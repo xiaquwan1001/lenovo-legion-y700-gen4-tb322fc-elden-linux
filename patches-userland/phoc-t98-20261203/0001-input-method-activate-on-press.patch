@@ -1,0 +1,123 @@
+From: elden lane L5 <dev@local>
+Subject: [PATCH] input-method: Activate the input method on press into a text field
+
+Hiding the OSK does not change the client's keyboard focus, so a client that
+keeps the focus (e.g. foot, which binds text-input-v3 at version 1 and only
+sends `enable` from its `enter` handler) never asks for input again: after the
+user swipes the OSK away, tapping a text field does nothing and only a real
+focus change (focusing another window and back) brings the OSK back.
+
+The input method itself cannot fix this - zwp_input_method_v2 has no
+"deactivate" request, the input intent can only be refreshed by the compositor.
+So on a press into a surface the input method is enabled for, send a repeated
+`activate`; the OSK then shows its surface again.
+
+The guard reuses phoc_input_method_relay_is_enabled(): the pressed surface must
+be the root surface of the focused text input and that text input must be
+`enabled`, so pressing anywhere else (or a surface whose client disabled its
+text input) does not pop up a keyboard.  Presses consumed by the shell reveal
+gesture are left alone as well.
+
+Origin: elden lane L5, 2026-12-03 (T98; local fix, upstream shape to be agreed)
+---
+ src/cursor.c             | 16 ++++++++++++++--
+ src/input-method-relay.c | 35 +++++++++++++++++++++++++++++++++++
+ src/input-method-relay.h |  2 ++
+ 3 files changed, 51 insertions(+), 2 deletions(-)
+
+diff --git a/src/cursor.c b/src/cursor.c
+index 52fc2e9..bf8fa63 100644
+--- a/src/cursor.c
++++ b/src/cursor.c
+@@ -1420,11 +1420,19 @@ phoc_cursor_press_button (PhocCursor              *self,
+     }
+   }
+ 
+-  if (!phoc_handle_shell_reveal (surface, lx, ly, PHOC_SHELL_REVEAL_POINTER_THRESHOLD) && !is_touch)
++  bool shell_revealed = phoc_handle_shell_reveal (surface, lx, ly,
++                                                  PHOC_SHELL_REVEAL_POINTER_THRESHOLD);
++  if (!shell_revealed && !is_touch)
+     send_pointer_button (seat, surface, time, button, state);
+ 
+-  if (surface)
++  if (surface) {
+     phoc_input_method_relay_im_submit (&seat->im_relay, surface);
++
++    /* A press on a text field is the client's way of asking for the OSK, even
++     * when it never lost keyboard focus (and hence never re-sends `enable`). */
++    if (state == WLR_BUTTON_PRESSED && !shell_revealed)
++      phoc_input_method_relay_im_activate (&seat->im_relay, surface);
++  }
+ }
+ 
+ 
+@@ -1630,6 +1638,10 @@ phoc_cursor_handle_touch_down (PhocCursor                  *self,
+     }
+ 
+     phoc_input_method_relay_im_submit (&seat->im_relay, surface);
++
++    /* Tapping a text field asks for the OSK even if the client kept keyboard
++     * focus and therefore never re-sends `enable`. */
++    phoc_input_method_relay_im_activate (&seat->im_relay, surface);
+   }
+ }
+ 
+diff --git a/src/input-method-relay.c b/src/input-method-relay.c
+index a6e1b10..762fb23 100644
+--- a/src/input-method-relay.c
++++ b/src/input-method-relay.c
+@@ -705,6 +705,41 @@ phoc_input_method_relay_is_enabled (PhocInputMethodRelay *relay, struct wlr_surf
+   return false;
+ }
+ 
++/**
++ * phoc_input_method_relay_im_activate:
++ * @self: The relay
++ * @surface: The surface the press happened on
++ *
++ * Ask the input method to show its surface again if a press happens on a
++ * surface it is enabled for.
++ *
++ * Hiding the OSK does not change the client's keyboard focus, and a client
++ * that keeps the focus has no reason to send `enable` again - so without this
++ * the OSK can not be brought back by tapping a text field after it was
++ * hidden, only by focusing another window and focusing back.
++ */
++void
++phoc_input_method_relay_im_activate (PhocInputMethodRelay *self, struct wlr_surface *surface)
++{
++  PhocTextInput *text_input;
++
++  g_return_if_fail (self);
++  g_return_if_fail (surface);
++
++  /* Only for surfaces the input method is enabled for: pressing anywhere else
++   * (or a surface whose client disabled its text input) must not pop up a
++   * keyboard. */
++  if (!self->input_method || !phoc_input_method_relay_is_enabled (self, surface))
++    return;
++
++  text_input = relay_get_focused_text_input (self);
++  if (!text_input)
++    return;
++
++  g_debug ("Press on %p: activating the input method", (void *)surface);
++  activate_osk (text_input);
++}
++
+ /**
+  * phoc_input_method_relay_im_submit:
+  * @self: The relay
+diff --git a/src/input-method-relay.h b/src/input-method-relay.h
+index 1de97a1..c8d06fd 100644
+--- a/src/input-method-relay.h
++++ b/src/input-method-relay.h
+@@ -53,6 +53,8 @@ bool phoc_input_method_relay_is_enabled (PhocInputMethodRelay *relay,
+                                          struct wlr_surface   *surface);
+ void phoc_input_method_relay_im_submit  (PhocInputMethodRelay *self,
+                                          struct wlr_surface   *surface);
++void phoc_input_method_relay_im_activate (PhocInputMethodRelay *self,
++                                          struct wlr_surface   *surface);
+ struct wlr_text_input_v3 *
+      phoc_input_method_relay_get_focused (PhocInputMethodRelay *relay);
+ void phoc_input_method_relay_for_each_popup (PhocInputMethodRelay  *relay,

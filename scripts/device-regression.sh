@@ -24,10 +24,14 @@
 #   5  screenshot   `device-ctl grab` 成功且 PNG > 20000 B                        rc=0 且字节门
 #                  ★只证「合成器能出帧」，不证「桌面正常」；黑底转圈实测也有 ~33 KB
 #   6  topbar-color `device-ctl assert-color 2400 20 <R G B> 16`                  逐通道 |Δ| ≤ 16
-#                  标定点 = 本机 3040x1902 帧顶栏 x=2400,y=20 的背景像素（2026-11-30 用 grab+PIL 现测，
-#                  两帧逐像素相同）；坐标口径 = grab 落盘 PNG 的物理像素，不是 logical 坐标。
-#                  该像素随 UI 态变 ⇒ 接受两种已知态：无窗/壁纸态 (6,73,93)、窗口铺满态 (0,0,0)；
-#                  两态都不符才 FAIL（= 帧与两个标定态都不同）
+#                  标定点**按帧方向取**（2026-12-03 加，帧方向取自 grab.png 的 IHDR）：
+#                  横屏 3040x1902 ⇒ (2400,20)；竖屏 1904x3042 ⇒ (W/2,20)。
+#                  坐标口径 = grab 落盘 PNG 的物理像素，不是 logical 坐标。
+#                  该像素随 UI 态变 ⇒ 每方向接受两种已知态；两态都不符才 FAIL（= 帧与两个标定态都不同）：
+#                    横屏：无窗/壁纸态 (6,73,93)、窗口铺满态 (0,0,0)（2026-11-30 现测）
+#                    竖屏：无窗/overview 态 (10,112,112)、窗口铺满态 (0,0,0)（2026-12-03 现测，两帧各一次）
+#                  修掉的事故：旧版写死横屏坐标 ⇒ 设备竖屏时该点越界（1904<2400）⇒ 假 FAIL
+#                  （实测 2026-12-03T09:00Z：`坐标 (2400,20) 越界，本次帧 1904x3042`）
 #   7  a11y         `device-ctl a11y-dump --actions-only` 里 `|phosh|` 动作节点数    ≥ 5
 #   8  audio        设备侧 wpctl status 的 Sinks 段有名含 Speaker 的条目            有 = PASS；无/连不上 =
 #                  SKIP（音频不在本脚本职责，缺 Speaker 不等于设备坏）
@@ -63,6 +67,10 @@ AS_USER="setpriv --reuid=$DEV_UID --regid=$DEV_UID --init-groups env HOME=$RUN_D
 #   无窗态（app grid / 桌面视口透出壁纸）= (6,73,93)；窗口铺满时 phosh 顶栏不透明黑 = (0,0,0)
 TOPBAR_PIXEL=${TOPBAR_PIXEL:-"2400 20 6 73 93"}
 TOPBAR_PIXEL_ALT=${TOPBAR_PIXEL_ALT:-"2400 20 0 0 0"}
+# 竖屏标定（2026-12-03 现测）：x 在运行时按帧宽算（W/2），y=20 与横屏同口径
+TOPBAR_PIXEL_PORTRAIT=${TOPBAR_PIXEL_PORTRAIT:-"0 20 10 112 112"}
+TOPBAR_PIXEL_PORTRAIT_ALT=${TOPBAR_PIXEL_PORTRAIT_ALT:-"0 20 0 0 0"}
+TOPBAR_ORIENT=${TOPBAR_ORIENT:-auto}
 TOPBAR_TOL=${TOPBAR_TOL:-16}
 UI_ROW=${UI_ROW:-蓝牙}
 SSH_WAIT=${SSH_WAIT:-20}
@@ -221,6 +229,20 @@ c_windows() {
 	CURDET="$cnt 个 toplevel: $(printf '%s\n' "$body" | head -3 | tr '\n' ';' | sed 's/;$//')"
 }
 
+# frame_dims <png> — 从 PNG 的 IHDR 取 "W H"（不依懒 PIL）。
+# 读不到 / 不是 PNG（头八字节不是 89 50 4E 47 0D 0A 1A 0A）/ 不是 IHDR
+# ⇒ 输出空（调用方退回横屏旧口径，绝不猜方向）。
+frame_dims() {
+	local f=$1 sig w h
+	[ -f "$f" ] || return 0
+	sig=$(od -An -tx1 -j0 -N8 "$f" 2>/dev/null | tr -d ' \n')
+	[ "$sig" = "89504e470d0a1a0a" ] || return 0
+	w=$(od -An -tu4 --endian=big -j16 -N4 "$f" 2>/dev/null | tr -d ' ')
+	h=$(od -An -tu4 --endian=big -j20 -N4 "$f" 2>/dev/null | tr -d ' ')
+	[ -n "${w:-}" ] && [ -n "${h:-}" ] && printf '%s %s\n' "$w" "$h"
+	return 0
+}
+
 c_screenshot() {
 	local shot=$LOGDIR/grab.png out rc=0 bytes
 	out=$("$DC" grab "$shot" 2>&1) || rc=$?
@@ -238,15 +260,30 @@ c_screenshot() {
 c_topbar_color() {
 	local x y r g b out rc=0 line
 	local ax ay ar ag ab aout arc=0 aline
-	# TOPBAR_PIXEL / TOPBAR_PIXEL_ALT 都是 "X Y R G B" 五段
-	read -r x y r g b <<<"$TOPBAR_PIXEL"
-	read -r ax ay ar ag ab <<<"$TOPBAR_PIXEL_ALT"
+	local w h orient="横屏"
+	# 帧方向取自本次 grab.png 的 IHDR（读不到/非 PNG ⇒ 退回横屏旧口径，不猜）
+	read -r w h <<<"$(frame_dims "$LOGDIR/grab.png")"
+	if [ "$TOPBAR_ORIENT" = auto ] && [ -n "${w:-}" ] && [ -n "${h:-}" ] && [ "$h" -gt "$w" ]; then
+		x=$((w / 2))
+		ax=$x
+		orient="竖屏 ${w}x${h}"
+		# TOPBAR_PIXEL_PORTRAIT 的 X 段只作占位，真坐标按帧宽算
+		read -r _ _y r g b <<<"$TOPBAR_PIXEL_PORTRAIT"
+		y=$_y
+		read -r _ _ay ar ag ab <<<"$TOPBAR_PIXEL_PORTRAIT_ALT"
+		ay=$_ay
+	else
+		# TOPBAR_PIXEL / TOPBAR_PIXEL_ALT 都是 "X Y R G B" 五段
+		read -r x y r g b <<<"$TOPBAR_PIXEL"
+		read -r ax ay ar ag ab <<<"$TOPBAR_PIXEL_ALT"
+		[ -n "${w:-}" ] && orient="横屏 ${w}x${h}"
+	fi
 	out=$("$DC" assert-color "$x" "$y" "$r" "$g" "$b" "$TOPBAR_TOL" 2>&1) || rc=$?
 	diag "$out"
 	line=$(printf '%s\n' "$out" | grep '^pixel ' | head -1)
 	if [ "$rc" = 0 ]; then
 		CURST=PASS
-		CURDET="($x,$y) 标定 ($r,$g,$b) tol=$TOPBAR_TOL（无窗/壁纸态）· ${line:-ok}"
+		CURDET="($x,$y) 标定 ($r,$g,$b) tol=$TOPBAR_TOL（$orient · 无窗/壁纸态）· ${line:-ok}"
 		return
 	fi
 	# 顶栏背景随 UI 态变：overview/app grid 态透出壁纸，窗口铺满时 phosh 顶栏不透明黑（实测两态）
@@ -255,11 +292,11 @@ c_topbar_color() {
 	aline=$(printf '%s\n' "$aout" | grep '^pixel ' | head -1)
 	if [ "$arc" = 0 ]; then
 		CURST=PASS
-		CURDET="($ax,$ay) 标定 ($ar,$ag,$ab) tol=$TOPBAR_TOL（有窗口态）· ${aline:-ok}"
+		CURDET="($ax,$ay) 标定 ($ar,$ag,$ab) tol=$TOPBAR_TOL（$orient · 有窗口态）· ${aline:-ok}"
 		return
 	fi
 	CURST=FAIL
-	CURDET="($x,$y) 既非无窗态 ($r,$g,$b) 也非有窗态 ($ar,$ag,$ab)（tol=$TOPBAR_TOL）· ${line:-$(one_line "$out")}"
+	CURDET="($x,$y) 既非无窗态 ($r,$g,$b) 也非有窗态 ($ar,$ag,$ab)（tol=$TOPBAR_TOL · $orient）· ${line:-$(one_line "$out")}"
 }
 
 c_a11y() {

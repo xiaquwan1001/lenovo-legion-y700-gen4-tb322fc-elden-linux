@@ -56,6 +56,8 @@ import tempfile
 LORE = "https://lore.kernel.org/all/%s/t.mbox.gz"
 RATE_RE = re.compile(r"^\s*[-*]\s*\[(High|Medium|Low)\]\s*(.+)$", re.M)
 MID_RE = re.compile(r"^Message-ID:\s*<?([^>\s]+)>?\s*$", re.M | re.I)
+# sashiko 明确说「没发现问题」的回帖（无评级行）—— 这不是「未处理」，2026-12-03 全扫 rc=3 假红的成因
+NOISSUE_RE = re.compile(r"found no issues", re.I)
 SUBJ_RE = re.compile(r"^Subject:\s*(.*)$", re.M)
 FROM_RE = re.compile(r"^From:\s*(.*)$", re.M)
 
@@ -196,6 +198,10 @@ def analyse(series_dir, mid, cache, done_keys, cache_ttl=0, offline=False, http=
             continue
         rates = RATE_RE.findall(body)
         if not rates:
+            if NOISSUE_RE.search(body):
+                # 「Sashiko has reviewed this N-patch series and found no issues.」= 结论为「无问题」，
+                # 记成未处理会让全扫永远 rc=3（实测 dwc3-v17-20261130）。它不是待办，直接跳过。
+                continue
             findings.append({
                 "series": series,
                 "from": from_, "subject": subj, "level": "-", "text": subj,
@@ -498,6 +504,30 @@ def selftest():
             all(x["handled"] for x in solo_old) and rc_for(dedupe(solo_old), []) == 0,
             [(x["handled"], x["key"], x["mid_key"]) for x in solo_old])
 
+    # ---- 变异测试 6（sashiko「无问题」回帖不得被记成未处理）：2026-12-03 dwc3 假红的直接成因 ----
+    # 反例：删掉 NOISSUE_RE 分支 ⇒ 这封被记成 level="-" 未处理 ⇒ 全扫恒 rc=3。
+    with tempfile.TemporaryDirectory() as root:
+        cache = os.path.join(root, "cache")
+        noissue = b"""From 4123456789012345678901234567890123456789 Mon Sep 17 00:00:00 2001
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 0/3] demo series
+Message-ID: <sashiko-noissue@kernel.org>
+
+Sashiko has reviewed this 3-patch series and found no issues.
+"""
+        s_dir = _fake_series(root, "s-noissue", ["noissue-1@example.org"])
+        http = lambda u: gzip.compress(noissue)
+        f6, unv6, _ = scan([s_dir], cache, set(), http=http, err=open(os.devnull, "w"))
+        chk("变异6 「found no issues」不产生未处理条目",
+            len(f6) == 0 and rc_for([], unv6) == 0, [(x["level"], x["subject"][:30]) for x in f6])
+        # 阳性对照：同一 fixture 去掉那句 ⇒ 必须仍然是未处理（证明这条判据有判别力，不是恒绿）
+        noise = noissue.replace(b"found no issues", b"found 1 potential issue")
+        http2 = lambda u: gzip.compress(noise)
+        f7, unv7, _ = scan([s_dir], cache, set(), http=http2, err=open(os.devnull, "w"))
+        chk("变异6 阳性对照：无评级行的普通回帖仍判未处理",
+            len(dedupe(f7)) == 1 and rc_for(dedupe(f7), unv7) != 0,
+            [(x["level"], x["subject"][:30]) for x in f7])
+
     # ---- 变异测试 5（跨版本同措辞）：上一版已登记的实例不得吞掉本版未处理的同措辞结论 ----
     # 这是 2026-12-03 `--series-dir` 漏报 `m8-mdss-v6` 的直接成因：按措辞去重 + 字母序先跑 v5。
     with tempfile.TemporaryDirectory() as root:
@@ -555,6 +585,14 @@ def main():
 
     done_keys = set()
     ledger = a.done_ledger
+    # 不给 --done-ledger 时**自动认仓内台账**：否则 60 行已登记结论全被当成未处理 ⇒ 全扫恒红（假红）。
+    # 这是 2026-12-03 实测的坑（同一系列加 / 不加 --done-ledger 分别 rc=1 与 rc=0）。
+    if not ledger:
+        _guess = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                              "versions", "bot-review-handled.tsv")
+        if os.path.exists(_guess):
+            ledger = _guess
+            print("[台账] 未指定 --done-ledger ⇒ 用仓内 %s" % os.path.relpath(_guess), file=sys.stderr)
     if ledger and os.path.exists(ledger):
         with open(ledger, encoding="utf-8") as f:
             for line in f:

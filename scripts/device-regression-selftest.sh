@@ -88,7 +88,11 @@ ssh)
 windows) printf '%s\n' "${STUB_WINDOWS-org.gnome.Settings: 设置}"; exit "${STUB_WINDOWS_RC:-0}" ;;
 grab)
 	f=${args[0]:-/tmp/stub-grab.png}
-	head -c "${STUB_PNG_BYTES:-50000}" /dev/zero >"$f"
+	if [ -n "${STUB_PNG_SRC:-}" ]; then
+		cp "$STUB_PNG_SRC" "$f"
+	else
+		head -c "${STUB_PNG_BYTES:-50000}" /dev/zero >"$f"
+	fi
 	echo "grabbed: $f ($(wc -c <"$f") bytes)"
 	exit 0
 	;;
@@ -136,6 +140,23 @@ export GTK4_ROW_PROBE=$STUB_ROW
 export STUB_LOG STUB_ROW_LOG STUB_COLOR_SEQ_FILE=$TMPROOT/color-seq
 export DEVICE_REGRESSION_OUT=$TMPROOT/out
 
+# 帧方向夹具（只测「从 PNG IHDR 读宽高」这条解析，**不是合法 PNG**：
+# 头八字节 + IHDR 是真的（宽/高由下面参数定），后面用零填到 60000 B 过 screenshot 的字节门）。
+# 竖屏 1904x3042 = 设备本轮实际帧尺寸；横屏 3040x1902 = 旧标定口径（反向证据用）。
+make_ihdr_fixture() { # make_ihdr_fixture <out> <W> <H>
+	python3 - "$1" "$2" "$3" <<'PY'
+import struct, sys, zlib
+out, w, h = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+ihdr = struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)
+chunk = struct.pack(">I", len(ihdr)) + b"IHDR" + ihdr + struct.pack(">I", zlib.crc32(b"IHDR" + ihdr) & 0xFFFFFFFF)
+data = b"\x89PNG\r\n\x1a\n" + chunk
+with open(out, "wb") as f:
+    f.write(data + b"\x00" * max(0, 60000 - len(data)))
+PY
+}
+make_ihdr_fixture "$TMPROOT/portrait.png" 1904 3042
+make_ihdr_fixture "$TMPROOT/landscape.png" 3040 1902
+
 PASS=0
 TOTAL=0
 OUT=""
@@ -169,7 +190,7 @@ run_case() { # run_case [args...] —— 跑真脚本本体（env 已指向桩�
 
 reset_stub_env() {
 	unset STUB_SSH_RC STUB_PROCLIST STUB_FAILED STUB_WPCTL STUB_WPCTL_NOPIPE STUB_WINDOWS \
-		STUB_WINDOWS_RC STUB_PNG_BYTES STUB_COLOR_RC STUB_A11Y STUB_A11Y_RC STUB_LOCK_STATE \
+		STUB_WINDOWS_RC STUB_PNG_BYTES STUB_PNG_SRC STUB_COLOR_RC STUB_A11Y STUB_A11Y_RC STUB_LOCK_STATE \
 		STUB_LOCK_RC STUB_ROW_RC STUB_ROW_PAGE STUB_COLOR_SEQ 2>/dev/null
 	return 0
 }
@@ -219,7 +240,18 @@ check_has "color-fail" "[FAIL] topbar-color"
 reset_stub_env
 STUB_COLOR_SEQ=1,0 run_case --quick
 check_rc "topbar-alt-state" 0
-check_has "topbar-alt-state" "（有窗口态）"
+check_has "topbar-alt-state" "有窗口态"
+# ★ 帧方向自适应（2026-12-03 加）：竖屏帧 ⇒ 坐标改成 (W/2,20)，不能再写死横屏 2400
+reset_stub_env
+STUB_PNG_SRC=$TMPROOT/portrait.png run_case --quick
+check_rc "topbar-portrait" 0
+check_has "topbar-portrait" "[PASS] topbar-color"
+if grep -q '^assert-color 952 20 ' "$STUB_LOG"; then ok "topbar-portrait 用竖屏坐标 (952,20)"; else bad "topbar-portrait 用竖屏坐标 (952,20)" "桩日志无 'assert-color 952 20'（见 $STUB_LOG）"; fi
+check_has "topbar-portrait 方向写进 detail" "竖屏 1904x3042"
+# 反向证据：同一夹具改成横屏（交换 IHDR 宽高）⇒ 回到旧坐标 2400 20
+reset_stub_env
+STUB_PNG_SRC=$TMPROOT/landscape.png run_case --quick
+if grep -q '^assert-color 2400 20 ' "$STUB_LOG"; then ok "topbar-landscape 仍用 (2400,20)"; else bad "topbar-landscape 仍用 (2400,20)" "桩日志无 'assert-color 2400 20'（见 $STUB_LOG）"; fi
 reset_stub_env
 STUB_A11Y="24|gnome-control-center|list item|声音||" run_case --quick
 check_rc "a11y-fail" 1
