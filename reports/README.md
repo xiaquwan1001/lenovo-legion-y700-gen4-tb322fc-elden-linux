@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1126
+- 报告总数：1127
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -78,6 +78,7 @@
 | `t84` | 4 | `t84-phosh-1165-comment-20261201.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
+| `apk` | 3 | `apk-roundtrip-device-20261203.md` |
 | `battmgr` | 3 | `battmgr-silent-success-prep-20261202.md` |
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
 | `c3` | 3 | `c3-spic-verdict-20261115.md` |
@@ -110,7 +111,6 @@
 | `tablet` | 3 | `tablet-night-runner-dryrun-20261031.md` |
 | `todo` | 3 | `todo-next-20261118.md` |
 | `wayland` | 3 | `wayland-343-raof-challenge-20261203.md` |
-| `apk` | 2 | `apk-install-verbs-20261129.md` |
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
 | `audio` | 2 | `audio-restore-20261203.md` |
 | `aw86927` | 2 | `aw86927-series-20261027.md` |
@@ -1296,6 +1296,12 @@
 - `align-kernel-inventory-20261129.md` — 2026-11-29 内核对齐最新上游 — 只读盘点（事实清单，不做决策）
 - `align-userland-inventory-20261129.md` — 用户态对齐最新上游 —— 只读盘点（2026-11-29）
 
+## `apk`（3）
+
+- `apk-roundtrip-device-20261203.md` — APK 全链一条命令：真装真卸 roundtrip **PASS**（2026-12-03 18:53 CST）
+- `apk-install-verbs-20261129.md` — T51 第 4 步：`apk_install.py` 真装/卸载动词 + ssh 拓扑 + doctor §34 门（2026-11-29）
+- `apk-install-mvp-20261128.md` — APK 安装 MVP 第 1–3 步落地（plan / install-dry-run / verify）（2026-11-28）
+
 ## `battmgr`（3）
 
 - `battmgr-silent-success-prep-20261202.md` — `qcom_battmgr` 充电阈值「静默成功」—— 上游备料（1 枚，未投递）
@@ -1487,11 +1493,6 @@
 - `wayland-343-raof-challenge-20261203.md` — wayland-protocols #343：RAOF（2026-12-03）质疑的事实、技术判定与回复草稿
 - `wayland-343-redescription-20261203.md` — wayland-protocols #343：按 guidog 二分法重考虑 + 描述精简重写（2026-12-03）
 - `wayland-protocols-issue-20261129.md` — wayland-protocols 讨论 issue 投递报备（2026-11-29）
-
-## `apk`（2）
-
-- `apk-install-verbs-20261129.md` — T51 第 4 步：`apk_install.py` 真装/卸载动词 + ssh 拓扑 + doctor §34 门（2026-11-29）
-- `apk-install-mvp-20261128.md` — APK 安装 MVP 第 1–3 步落地（plan / install-dry-run / verify）（2026-11-28）
 
 ## `apt`（2）
 
