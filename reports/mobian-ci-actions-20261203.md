@@ -64,3 +64,27 @@
 3. **清理 fork 分支**（最省事但动仓库）：53 个分支里除 `mobian-sm8750-7.2` 外都是上游副本；删掉后默认 fetch 只剩一条。**属破坏性操作，需用户点头**。
 
 结论：**主机侧与凭据侧能做的已做完**；CI 转绿卡在「CI 定义不在本仓 + fork 分支多」这一层，不是我们能靠重试解决的。
+
+---
+
+## 6. 2026-12-03 20:4x 后续实验：分支清理无效，根因不在分支数
+
+| 实验 | 结果 |
+|---|---|
+| 把 fork 默认分支改到 `mobian-sm8750-7.2`，**删掉其余 52 条分支**（删前逐条核实 tip sha 在上游仓存在，`out/mobian-fork-branches-20261203/ledger.tsv` 52/52 = 200；前置件 `fork-branches-before.json` / `upstream-branches.json`） | ✅ 52/52 删除成功，剩 1 条分支；**504 依旧** |
+| 用项目变量注入 `GIT_CONFIG_COUNT/KEY_0=remote.origin.tagOpt/VALUE_0=--no-tags`，再跑 pipeline | ✅ 变量生效（201），**504 依旧** |
+| 各次 pipeline | 1228995 / 1229000 均：`test-build-any` / `test-build-all` success，`build` + `build source` 504 |
+
+**实测时间线（关键）**：
+- runner 初始 clone（`git depth set to 1`）**38 s（清理前）/ 49 s（清理后）** —— 分支数无关；
+- 同一 fork 从本机定向浅 fetch **3 s**（`/tmp/sim`，`git fetch --depth=1 origin mobian-sm8750-7.2`）；
+- `gbp pull` 的 fetch 固定在 **60–62 s** 后 504。
+
+⇒ **不是分支多、不是 tag 自动跟随**（两者都排除了），而是 salsa 对该 fork 出 pack 显著慢（CI 侧 38–49 s vs 本机 3 s），`gbp pull` 的**不带深度**的 fetch 于是撞上 GitLab 侧 60 s 上限。上游 `mobian-ci.yml` 的 `linux-rebase` job 之所以绿，是因为它显式用 `git fetch --depth=1` + `git pull --shallow-since`（trace 行 50/53）。
+
+### 6.1 长期收益的修法（按先后）
+
+1. **上游修 CI 定义**（治本、对所有 fork/分支都有效）：`mobian-ci.yml@Mobian-team/packaging-tools` 里 build job 的 `gbp pull --ignore-branch --pristine-tar --track-missing` 改为带深度或浅取，例如
+   `git -c remote.origin.tagOpt=--no-tags fetch --depth=1 --no-tags origin` 前置 + `gbp pull --depth=1 ...`（gbp pull 支持 `--depth`，实测 manpage「deepening shallow git clones」）。
+2. **本仓兜底**（只影响我们）：把 `ci_config_path` 指到自仓文件，`include` 上游模板后对 build job 覆盖 script（代价 = 与上游 CI 版本脱钩，需跟进）。
+3. **分支清理**（已完成，但对本次 504 无效）：唯一价值是让 fork 干净；不要再当作修法。
