@@ -5,6 +5,10 @@
 > 证据分级：**[实测]** 本轮命令原始输出 / **[源码/文档]** 上游或本仓字面 / **[外证]** 第三方公开资料 / **[推断]** 外推未取证。
 > 不重推：`reports/android-without-aosp-20261202.md`（六路线 a/b/c 打标）、`reports/android-compat-no-aosp-research-20261202.md`（内核契约）、`reports/android-compat-route-decision-20261128.md`（11-28 裁决）、`reports/native-apk-install-feasibility-20261128.md`（10 步 MVP）、`reports/apk-install-{mvp-20261128,verbs-20261129}.md`、`reports/gesture-apk-flows-20261201.md`、`reports/droidloom-cell-network-20261126.md`。
 
+> **⚠ 2026-12-03 17:5x 父代理判据纠错（覆盖本文「cell 出网是坏的」那一条）**：`ip route`（main 表）看不到 Android 的默认路由——它在 **`ip route show table wlan0`** 里（`default via 10.177.0.1 dev wlan0 proto static`，实测）；
+> 且 `ping 223.5.5.5` 在本网**不可靠作判据**（同一探针在不同时刻/不同侧结论不同）。
+> **更正后的事实**：cell 出网**现在是通的**（`toybox nc -w5 202.38.64.18 53` rc=0、`nc -w5 wifi.vivo.com.cn 80` rc=0，父代理复跑一致）；**未知的是它是否跨重启 / 跨 wlan0 重连保持** ⇒ 缺口性质从「坏了」改为「未验持久化」。详见文末「判据纠错」。
+
 ---
 
 ## Summary
@@ -194,3 +198,16 @@
 2. 父代理设备窗：`scripts/gesture-apk-flows.sh --go apk-roundtrip --make-apk`（509 B 假包）把主路线整链机判一次。
 3. 任何 lane 都可做、零设备：`apk add --simulate android-translation-layer`（chroot 内）拿 ATL 体积真值。
 4. 不建议再投：GSI/Cuttlefish/redroid 的进一步调研（分别是缺 vendor、缺 KVM、上游停更）；Limbus「路线」研究（前提错误）。
+
+---
+
+## 判据纠错（2026-12-03 17:5x，父代理 + T102 lane 交叉复核）
+
+| 原判据 | 错在哪 | 正确判据 |
+|---|---|---|
+| `adb shell ip route` 无 `default` ⇒ cell 没默认路由 | `ip route` 只打 **main 表**；Android 的 per-network 路由在 **`table wlan0`**（`default via 10.177.0.1 dev wlan0 proto static` 实测命中） | 两表都读：`ip route` + `ip route show table wlan0` |
+| `ping -c1 -W2 223.5.5.5` 100% loss ⇒ cell 出网坏 | 校外 ICMP 在本网被封（且宿主侧同一探针时通时不通 ⇒ 探针本身不合格） | 用 TCP 探针：`toybox nc -w5 202.38.64.18 53`（NAT/转发）+ `nc -w5 wifi.vivo.com.cn 80`（DNS+TCP）+ 一个**不依赖 DNS** 的 `IP:443` 探针 |
+| 「在线 App 这一半今天是坏的」 | 由上两条误推 | **改成**：cell 出网当前通；缺的只是「跨重启/跨网络重连是否保持」的持久化件与判据（`T102`） |
+| Limbus = 无 AOSP 兼容层候选 | 仓内 9 份 `limbus-*.md` 指**游戏 Limbus Company**（AppSealing 反作弊），不是兼容层 | 保留原纠正：它是「这条路能到哪一档」的负向标本，不是路线 |
+
+**教训**：判据里的「网络不通」类结论必须同时给 ① 路由表口径（main vs per-network）② 至少一个 TCP 探针 ③ 宿主侧对照。
