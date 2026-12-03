@@ -44,3 +44,13 @@ L0 只核 4 个廉价锚点：越界 diff（`git status --porcelain`）/ gate rc
 - **B**：`--self-test` rc、全扫 rc 与含义、[High] 逐条判真伪带 `文件:行号`、未处理/未核计数。
 - **C**：先给「fault 的 stream 0x800 对应哪个 SID/主控」的**静态证据**（`drivers/iommu/arm/arm-smmu/*` 报错字段含义 + 相关 dtsi 的 `iommus` 单元格 `stream-id-mask` 展开），再给（a）结论分类：`0003` 改动本身错 / 依赖缺失（缺某个 bypass 或 `qcom,smmu-500` 属性）/ 面板与 mdss 的 SID 冲突；（b）若给出候选补丁，必须 `git apply --check` + `checkpatch` + `msg-style-check` 三绿并写清基线 commit。
 - **D**：`--selftest` 必须含**反例**（名字不存在时 `kill-by-name` 非 0；`a11y-click` 在无 extents 时如实 SKIP 而非假绿）；不得改动既有子命令行为（回归跑 `device-ctl selftest`）。
+
+## 5. 第二/三波（同日追加，L0 裁定）
+
+- **lane E（已收）**：T82 `0003+0004` 成对出件 ⇒ `out/boot-elden-t82-0003-0004-20261204.img`；父代理零写盘上机 = PASS
+  （`reports/t82-0003-0004-build-20261204.md` / `reports/t82-0003-0004-device-20261204.md`）。
+- **lane F（本波）**：T82 `0002`（删 `q6apm-dai` iommus 覆盖 ⇒ `SMR mask 0x80 out of range for SMMU (0x2)`）定性 + 候选修法或「保持原状」裁决；
+  边界 = `reports/t82-0002-smmu-smr-20261204.md` + 可新建 `patches-userland/dt-fixdts-20261203/0005-*.patch`；**不上机**（设备面归 L0）。
+- **lane G（本波）**：§7 M 系列 + `reports/pending-approvals-20261203.md` 现状刷新（只读外发面、不改状态行）；
+  边界 = `reports/upstream-status-refresh-20261204.md`。
+- 两 lane 均**零外发、零设备**；gate 仍用 `gate.sh`（产物另行人工核）。

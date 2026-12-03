@@ -213,6 +213,8 @@
 - `reports/wayland-sponsor-choice-20261203.md` — sponsor 候选对比与建议（依据上游 MEMBERS/GOVERNANCE）
 - `reports/d10-monitor-20261204-a.md` — 第六轮 D10 g 轮：窗 8 h 13 min 人类零增量、IMAP keyring 锁死如实标盲区
 - `reports/bot-review-sweep-20261204.md` — 第六轮机器人评审 e 轮：self-test 24/24、补扫 6 条历史 High 定性后 0 条需动代码
+- `reports/t82-0002-smmu-smr-20261204.md` — 0002 定性：`SMR mask 0x80 out of range` 源于 fork 的 `qcom,preserve-boot-mappings` 跳过 mask 定宽 ⇒ 裁决「0002 不做」
+- `reports/upstream-status-refresh-20261204.md` — §7 M 系列 + 待批清单当期刷新（四桶表、12-09/10 触发未到期、panel core v4 已发）
 - `reports/t82-0003-0004-device-20261204.md` — 0003+0004 成对件零写盘上机 = PASS（0 fault / fb map 行在 / 回生产 DT 复核）
 - `reports/t82-0003-smmu-stream-20261204.md` — T82 0003 判红根因 = 本机 fork 的 `arm_smmu_map_boot_framebuffer()` 平台特例 + 修正补丁 0004
 - `reports/t82-0003-0004-build-20261204.md` — 0003+0004 成对引导件出件（重编 Image.gz、UTS 钉死在机串、三段 sha 对账）、
