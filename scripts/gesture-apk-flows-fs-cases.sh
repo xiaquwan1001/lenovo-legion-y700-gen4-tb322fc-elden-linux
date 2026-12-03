@@ -32,6 +32,16 @@ t() { # t <wlrctl 输出> <id> <期望> [说明]
 	fi
 }
 
+# 形状 ⓪：mpv JSON IPC 应答（主来源）——只认布尔 data，error/非布尔/缺 data 一律 absent
+t '{"data": true, "error": "success"}' gaf-1 yes 'IPC data=true（json.dumps 默认带空格）'
+t '{"data":false,"error":"success"}' gaf-1 no 'IPC data=false（紧凑形状）'
+t '{"data": true, "error": "success", "request_id": 7}' gaf-1 yes 'IPC 带回填 request_id 也认'
+t '{"data": null, "error": "property unavailable"}' gaf-1 absent 'IPC error≠success ⇒ absent'
+t '{"data": true, "error": "property unavailable"}' gaf-1 absent 'IPC 有 data 但 error≠success ⇒ absent（不猜）'
+t '{"data": "true", "error": "success"}' gaf-1 absent 'IPC data 非布尔 ⇒ absent'
+t '{"error": "success"}' gaf-1 absent 'IPC 缺 data ⇒ absent'
+t '{"data": null, "error": "success"}' gaf-1 absent 'IPC data=null ⇒ absent'
+
 # 形状 ①：裸状态（本机曾实测到的 `wlrctl … fullscreen` 形状；上游 v0.3 的 app_id 选择器）
 t 'fullscreen' gaf-1 yes '裸 fullscreen = 全屏'
 t 'not-fullscreen' gaf-1 no '裸 not-fullscreen = 未全屏'

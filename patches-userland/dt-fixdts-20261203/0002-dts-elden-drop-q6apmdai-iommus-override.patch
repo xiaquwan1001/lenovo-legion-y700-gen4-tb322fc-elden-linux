@@ -1,0 +1,17 @@
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+index a951c94ff..9c35cd99c 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -2704,12 +2704,6 @@ &sdhc_2 {
+ 	status = "okay";
+ };
+ 
+-&q6apmdai {
+-	/* Exact IDs avoid probing mask widths while preserving boot mappings. */
+-	iommus = <&apps_smmu 0x1001 0>, <&apps_smmu 0x1081 0>,
+-		 <&apps_smmu 0x1041 0>, <&apps_smmu 0x1061 0>;
+-};
+-
+ &q6apmbedai {
+ 	#address-cells = <1>;
+ 	#size-cells = <0>;

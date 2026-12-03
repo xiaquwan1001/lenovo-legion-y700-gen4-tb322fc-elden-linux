@@ -17,7 +17,7 @@
 - **内核基线**：`clean/base`（= vk64 内核源 `d02658e63`，tag `baseline/clean-base`）为唯一功能基线；分界与旧树处置见归档。
 - **boot_b 形态 / 上机纪律 / 归因分层**：只在 `DEVICE/README.md` §1.1、`PITFALLS` #3/#115 维护，本文件不复述。
 
-> **★2026-12-03 待测项收口轮（父代理 + 5 lane）**：D10 人类面 = `reports/d10-monitor-20261203-b.md`（窗 9 h 50 min：人类 1 条 = Mark Brown 指 `audio-graph.yaml` 措辞；GitLab 14 对象零增量；需我方动作 2 硬件待批）；机器人评审全扫 = `reports/bot-review-sweep-20261203.md`（空缓存 56 条结论 / 未处理 0，rc=2 = 1 系列无 MID 可核；本轮修两处工具假红）。
+> **★2026-12-03 待测项收口轮（父代理 + 5 lane）**：D10 人类面 = `reports/d10-monitor-20261203-b.md`（窗 9 h 50 min：人类 1 条 = Mark Brown 指 `audio-graph.yaml` 措辞；GitLab 14 对象零增量；需我方动作 2 硬件待批）；D10 c 轮（窗 33 min，人类 0 条、三文件夹 EXISTS 与 b 轮逐一相同）= `reports/d10-monitor-20261203-c.md`；机器人评审全扫 = `reports/bot-review-sweep-20261203.md`（空缓存 56 条结论 / 未处理 0，rc=2 = 1 系列无 MID 可核；本轮修两处工具假红）。
 ### 4.0 维度总表（**唯一派发入口**，2026-11-21 建立）
 
 > 一行 = 一个「大方向」。**派子代理先读本表**：按维度派、不同维度可并行（主机侧），同维度内 ≤2 lane；

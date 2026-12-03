@@ -31,9 +31,11 @@
 #   back-swipe-osk        pre = 窗口列表里有「本脚本此刻起的」靶子（标题含 gaf-<ts>-<pid>）；
 #                         注入物理左缘向内滑；post = 该 id 从 wlrctl toplevel list 消失 ⇒ PASS。
 #                         旁证（不进 PASS 条件）：/var/log/lisgd-edge-swipe.log 的行数增量。
-#   back-swipe-fullscreen 同一条手势，靶子 = 自建全屏窗（GESTURE_APK_FLOWS_MPV_BIN）；
+#   back-swipe-fullscreen 同一条手势，靶子 = 自建全屏窗（GESTURE_APK_FLOWS_MPV_BIN，带
+#                         --input-ipc-server=<设备侧 socket>）；全屏事实只取自靶子自己的
+#                         mpv JSON IPC（get_property fullscreen 的布尔 data）；
 #                         基线必须先测到「全屏=是」，post = id 消失（关窗/被摘全屏）**或**
-#                         全屏标志 是→否 ⇒ PASS；仍在且仍全屏 ⇒ FAIL。
+#                         全屏标志 是→否 ⇒ PASS；仍在且仍全屏 ⇒ FAIL；IPC 读不出 ⇒ absent ⇒ SKIP。
 #   apk-roundtrip         装（apk_install.py install --execute）⇒ `adb shell pm list packages`
 #                         逐字命中 `package:<pkg>` + 包数 +1；卸 ⇒ 查无 + 包数 −1；
 #                         残留 0 = 三方列表查无 + `/data/data` 列表里无同名目录 + 包数回到装前。
@@ -102,6 +104,8 @@
 #   GESTURE_APK_FLOWS_LISGD_PROBE_SRC / _LISGD_PROBE_DEV   设备侧探针脚本（本仓 scripts/lisgd-swipe-config-probe.sh）
 #   GESTURE_APK_FLOWS_LISGD_ATTACH_MS=5000 _LISGD_STEPS=20 _LISGD_TIMEOUT=180 _LISGD_EDGE_BIN
 #   GESTURE_APK_FLOWS_MPV_BIN / _MPV_ARGS / _MPV_WAIT_WINDOWS / _MPV_MEDIA
+#   GESTURE_APK_FLOWS_FS_IPC_SRC / _FS_IPC_DEV / _FS_IPC_TIMEOUT
+#                                 T36b 的 IPC 取值口（设备侧 python3 客户端 + 目标 socket 超时）
 #   GESTURE_APK_FLOWS_FOOT_CMD / _LAUNCH_SETTLE / _SSH_WAIT / _PM_TIMEOUT / _APK_MAX_BYTES
 #   SSH_TARGET=root@192.168.7.1                     apk 工具的 --ssh 目标
 set -uo pipefail
@@ -127,6 +131,14 @@ TARGET_KIND=${GESTURE_APK_FLOWS_TARGET:-foot}
 MPV_BIN=${GESTURE_APK_FLOWS_MPV_BIN:-/usr/local/bin/uinput-mpv}
 MPV_ARGS=${GESTURE_APK_FLOWS_MPV_ARGS:-}
 MPV_WAIT_WINDOWS=${GESTURE_APK_FLOWS_MPV_WAIT_WINDOWS:-10}
+# --- T36b 的全屏事实通道（靶子自己的 mpv JSON IPC）---
+FS_IPC_SRC=${GESTURE_APK_FLOWS_FS_IPC_SRC:-$ROOT/scripts/gesture-apk-flows-fs-ipc.py}
+FS_IPC_DEV=${GESTURE_APK_FLOWS_FS_IPC_DEV:-/tmp/elden-gaf-fs-ipc.py}
+FS_IPC_TIMEOUT=${GESTURE_APK_FLOWS_FS_IPC_TIMEOUT:-8}
+FS_IPC_DEPLOYED=0
+# FS_IPC_STATE：ok | noipc | timeout | badreply | error（read only by fs_query）
+FS_IPC_STATE=""
+FS_QUERY_NOTE=""
 # --- back-swipe-config（配置/映射层；默认不动，显式开才跑）---
 # TEST_LISGD 同时是两条手势项的 route ① 开关（同一语义：允许另起一只**测试用** lisgd）
 TEST_LISGD=${GESTURE_APK_FLOWS_TEST_LISGD:-0}
@@ -351,8 +363,13 @@ windows_has() {
 	printf '%s\n' "$list" | grep -qF -- "$id"
 }
 
-# fullscreen_state <wlrctl 输出> <id> → yes|no|absent
-# 事实来源有两种形状，本函数**形状自适应**（都不靠「行内重现 id」来证明这行说的是我的靶子）：
+# fullscreen_state <全屏事实文本> <id> → yes|no|absent
+# 事实来源有三种形状，本函数**形状自适应**（都不靠「行内重现 id」来证明这行说的是我的靶子）：
+#   ⓪ mpv JSON IPC 应答（**主来源**）= 靶子对 `{"command":["get_property","fullscreen"]}` 的
+#      一行应答。**只认布尔 data**：
+#        {"data":true,"error":"success"}  ⇒ yes
+#        {"data":false,"error":"success"} ⇒ no
+#      error≠success / data 非布尔 / 没 data / 不是 JSON ⇒ absent（判据失效，绝不猜）。
 #   ① `(states…)` 行 = `wlrctl toplevel list` 的 `app_id: 标题 (states…)`（本机 wlrctl v0.2.2
 #      **唯一可用**的全屏面，见 reports/gesture-apk-flows-wlrctl-probe-20261201.md §2）：
 #      只认**自己 id 那一行**的最后一对括号 ⇒ 别的窗口的 `(fullscreen)`、
@@ -360,12 +377,31 @@ windows_has() {
 #   ② 裸状态行 = `wlrctl toplevel app_id <id> fullscreen` 的答案（上游 v0.3 才有该选择器；
 #      v0.2.2 上它回 `Unknown toplevel action`，本函数把它当形状 ② 读会得 no ⇒
 #      调用方一律用「基线非 yes ⇒ SKIP」而不是当「没全屏」判 PASS）。
-# 两形状都读不出 = absent = 判据失效（调用方按 SKIP 处理）。
+# 三形状都读不出 = absent = 判据失效（调用方按 SKIP 处理）。
 fullscreen_state() {
-	local fs=${1:-} id=${2:-} line states
+	local fs=${1:-} id=${2:-} line states ipc compact
 	[ -n "$id" ] || { echo absent; return; }
 	fs=$(printf '%s\n' "$fs" | sed -e 's/\r$//' | sed -e '/^[[:space:]]*$/d')
 	[ -n "$fs" ] || { echo absent; return; }
+	# 形状 ⓪：IPC JSON。只取最后一行 JSON（同一次输入里可能夹着 wlrctl 旁证行）。
+	ipc=$(printf '%s\n' "$fs" | grep -E '^[[:space:]]*\{.*\}[[:space:]]*$' | tail -1)
+	if [ -n "$ipc" ]; then
+		compact=$(printf '%s' "$ipc" | tr -d ' \t\r')
+		case "$compact" in
+		*'"error":"success"'*)
+			if printf '%s' "$compact" | grep -qE '"data":true([,}])'; then
+				echo yes
+				return
+			fi
+			if printf '%s' "$compact" | grep -qE '"data":false([,}])'; then
+				echo no
+				return
+			fi
+			;;
+		esac
+		echo absent
+		return
+	fi
 	if [ "$(printf '%s\n' "$fs" | tr -dc '()' | wc -c)" = 0 ]; then
 		# 逐词都必须是**已知状态词**才当形状 ① 读；否则（wlrctl 的报错文本
 		# `Unknown toplevel action: 'app_id'`、`Assertion \`state.display\' failed` 等）
@@ -400,10 +436,74 @@ fullscreen_state() {
 	fi
 }
 
-# fs_query <id> → v0.3 才有的按 id 查全屏（v0.2.2 回 "Unknown toplevel action"）；
-# 只作补充证据，失败不报错——主判据走 toplevel list（见 fullscreen_state 注释）。
+# fs_ipc_absent_reason <FS_IPC_STATE> <note> → 一行「为什么全屏态读不出」；空串 = 不是 IPC 层的问题
+# 单独成纯函数：SKIP 理由必须能逐字点名（靶子不支持 mpv IPC / 无应答 / 应答不是布尔 data），
+# 否则「读不出」会被含混成「没全屏」——那正是 T36b 要防的假判。
+fs_ipc_absent_reason() {
+	case "${1:-}" in
+	noipc) printf '靶子不支持 mpv IPC（socket 连不上：%s）⇒ 读不出全屏事实' "${2:-}" ;;
+	timeout) printf '靶子 mpv IPC 无应答（超时：%s）⇒ 读不出全屏事实' "${2:-}" ;;
+	badreply) printf '靶子 mpv IPC 应答不是布尔 data（%s）⇒ 读不出全屏事实' "${2:-}" ;;
+	error) printf '靶子 mpv IPC 查询失败（%s）⇒ 读不出全屏事实' "${2:-}" ;;
+	*) printf '' ;;
+	esac
+}
+
+# target_ipc_sock <id> —— 靶子的 mpv JSON IPC socket（设备侧，与 target_dir 同一个归属约定）
+target_ipc_sock() { printf '%s/ipc.sock' "$(target_dir "$1")"; }
+
+# fs_ipc_deploy —— 把设备侧 IPC 客户端（scripts/gesture-apk-flows-fs-ipc.py）上机（每次跑一次）
+# 为什么客户端要跑在设备上：socket 在平板上（/tmp/elden-gaf-<id>/ipc.sock），宿主只能经
+# device-ctl ssh 过去执行；平板上没有 socat/nc（2026-12-03 实测），但有 python3。
+# 宿主侧只解析它原样回的那一行 JSON（见 fullscreen_state 形状 ⓪）。
+fs_ipc_deploy() {
+	[ "$FS_IPC_DEPLOYED" = 1 ] && return 0
+	[ -f "$FS_IPC_SRC" ] || { FS_QUERY_NOTE="宿主机缺 IPC 客户端 $FS_IPC_SRC"; return 3; }
+	local out
+	out=$(dctl put "$FS_IPC_SRC" "$FS_IPC_DEV" --mode 755) || {
+		FS_QUERY_NOTE="IPC 客户端上机失败：$(printf '%s' "$out" | tr '\n' ' ' | cut -c1-120) $(dctl_err)"
+		return 3
+	}
+	diag "fs-ipc put: $out"
+	FS_IPC_DEPLOYED=1
+	return 0
+}
+
+# fs_query <id> → 靶子 mpv JSON IPC 的**原样应答行**（stdout）；状态写 FS_IPC_STATE/FS_QUERY_NOTE。
+# 失败绝不编造 data=false：rc=4（连不上）⇒ noipc、rc=3（超时）⇒ timeout、应答无布尔 data ⇒ badreply。
+# 调用方一律用 fullscreen_state 把这一行读成 yes/no/absent，absent 时按 SKIP/FAIL 并点名原因。
 fs_query() {
-	dsh "timeout 12 $AS_USER wlrctl toplevel app_id $(printf '%q' "$1") fullscreen 2>/dev/null; true"
+	local id=${1:-} sock out rc compact
+	FS_IPC_STATE=error
+	FS_QUERY_NOTE=""
+	[ -n "$id" ] || { FS_QUERY_NOTE="空 id"; return 2; }
+	sock=$(target_ipc_sock "$id")
+	fs_ipc_deploy || return 3
+	out=$(dsh "timeout $((FS_IPC_TIMEOUT + 4)) python3 $FS_IPC_DEV $sock $FS_IPC_TIMEOUT 2>/dev/null")
+	rc=$?
+	out=$(printf '%s\n' "$out" | sed -e 's/\r$//' | sed -e '/^[[:space:]]*$/d' | tail -1)
+	case "$rc" in
+	0)
+		compact=$(printf '%s' "$out" | tr -d ' \t\r')
+		case "$compact" in
+		*'"error":"success"'*)
+			case "$compact" in
+			*'"data":true'* | *'"data":false'*) FS_IPC_STATE=ok ;;
+			*) FS_IPC_STATE=badreply ;;
+			esac
+			;;
+		*) FS_IPC_STATE=badreply ;;
+		esac
+		;;
+	3) FS_IPC_STATE=timeout ;;
+	4) FS_IPC_STATE=noipc ;;
+	*) FS_IPC_STATE=error ;;
+	esac
+	if [ "$FS_IPC_STATE" != ok ]; then
+		FS_QUERY_NOTE="socket=$sock rc=$rc 应答=${out:-<空>}"
+		diag "fs_query 失败：state=$FS_IPC_STATE $FS_QUERY_NOTE"
+	fi
+	printf '%s' "$out"
 }
 
 # pkgs_has <pm list packages 输出> <pkg> → 0 命中 / 1 未命中（整行 `package:<pkg>` 精确比对）
@@ -602,7 +702,9 @@ target_id() { printf '%s' "${GESTURE_APK_FLOWS_TARGET_ID:-gaf-$TS-$$}"; }
 target_dir() { printf '/tmp/%s-%s' "$GAF_TAG" "$1"; }
 # target_launch <kind> <id> —— 起靶子（stdout = pid）；pid 记在设备 /tmp/elden-gaf-<id>/pid
 #   foot：终端窗口，标题用 --title 钉成 id；设备无 foot ⇒ pre 断言 SKIP 并点名
-#   mpv ：自建无 AV 的 mpv 构建变体（--force-window --idle --fullscreen），标题用 --title
+#   mpv ：自建无 AV 的 mpv 构建变体（--force-window --idle --fullscreen），标题用 --title；
+#         同时传 --input-ipc-server=<target_dir>/ipc.sock（mpv 同名参数）——T36b 的全屏事实通道。
+#         不支持 IPC 的靶子（如 GTK 桩）不建 socket ⇒ fs_query 回 noipc ⇒ SKIP 并点名。
 target_launch() {
 	local kind=$1 id=$2 d
 	d=$(target_dir "$id")
@@ -612,7 +714,7 @@ target_launch() {
 		# （实测 `failed to change working directory to /root: Permission denied`）
 		dsh "timeout 20 $AS_USER sh -c 'cd /tmp || exit 3; mkdir -p $d || exit 3; setsid $FOOT_CMD --title=$id >$d/log 2>&1 & echo \$! > $d/pid; sleep 1; cat $d/pid 2>/dev/null'" ;;
 	mpv)
-		dsh "timeout 20 $AS_USER sh -c 'cd /tmp || exit 3; mkdir -p $d || exit 3; setsid $MPV_BIN --force-window --idle --fullscreen ${MPV_ARGS:+$MPV_ARGS} ${MPV_MEDIA:+$MPV_MEDIA} --title=$id >$d/log 2>&1 & echo \$! > $d/pid; sleep 1; cat $d/pid 2>/dev/null'" ;;
+		dsh "timeout 20 $AS_USER sh -c 'cd /tmp || exit 3; mkdir -p $d || exit 3; setsid $MPV_BIN --force-window --idle --fullscreen --input-ipc-server=$d/ipc.sock ${MPV_ARGS:+$MPV_ARGS} ${MPV_MEDIA:+$MPV_MEDIA} --title=$id >$d/log 2>&1 & echo \$! > $d/pid; sleep 1; cat $d/pid 2>/dev/null'" ;;
 	*) return 2 ;;
 	esac
 }
@@ -798,12 +900,13 @@ cmd_back_swipe_osk() {
 mpv_present() { dsh "test -x $MPV_BIN && echo yes || echo no" | tail -1; }
 
 cmd_back_swipe_fullscreen() {
-	local id mpv_n tr out win_pre fs_pre st_pre ex0 ex1 rc=0 win_post fs_post st_post verdict detail side i via=""
+	local id mpv_n tr out win_pre fs_pre st_pre ex0 ex1 rc=0 win_post fs_post st_post verdict detail side i via="" why=""
 	id=$(target_id)
 	if [ "$DRY" = 1 ]; then
 		printf '[dry-run] %-18s 只读取证用户 mpv（ps 计数 + windows + grab；绝不 kill/pause/重启）\n' back-swipe-fullscreen
-		printf '[dry-run] %-18s 起自建全屏靶子：%s --force-window --idle --fullscreen --title=%s（缺该件 ⇒ SKIP）\n' "" "$MPV_BIN" "$id"
-		printf '[dry-run] %-18s pre: fullscreen（须 state=yes）→ 同一条左缘内滑 → post: id 消失 或 全屏标志 是→否 ⇒ PASS；仍在且仍全屏 ⇒ FAIL\n' ""
+		printf '[dry-run] %-18s 起自建全屏靶子：%s --force-window --idle --fullscreen --input-ipc-server=%s --title=%s（缺该件 ⇒ SKIP）\n' "" "$MPV_BIN" "$(target_ipc_sock "$id")" "$id"
+		printf '[dry-run] %-18s 全屏事实只取自靶子 mpv IPC（get_property fullscreen 的布尔 data；error/超时/连不上 ⇒ absent ⇒ SKIP，绝不猜）\n' ""
+		printf '[dry-run] %-18s pre: state=yes → 同一条左缘内滑 → post: id 消失 或 全屏标志 是→否 ⇒ PASS；仍在且仍全屏 ⇒ FAIL\n' ""
 		printf '[dry-run] %-18s --restore 只重启自建靶子（默认不动任何播放状态，也不动用户的 mpv）\n' ""
 		printf '[dry-run] %-18s route ①（需 GESTURE_APK_FLOWS_TEST_LISGD=1）：同 back-swipe-osk，注入前起一只绑本次虚拟节点的测试 lisgd（回调 = 部署那份 ELDEN_BACK_CMD_L/R）⇒ 默认 SKIP\n' ""
 		return 0
@@ -841,15 +944,21 @@ cmd_back_swipe_fullscreen() {
 		return 0
 	fi
 	# ④ 基线：全屏标志必须是「是」，否则判据失效（不盲注射手势）
-	# 基线全屏态：主来源 = toplevel list 里靶子行的 (states…)（v0.2.2 唯一可用面）；
-	# v0.3 的 `toplevel app_id <id> fullscreen` 作为补充证据并入同一份文本一起解析。
-	fs_pre=$(printf '%s\n%s\n' "$win_pre" "$(fs_query "$id")")
-	printf '%s\n' "$fs_pre" >"$LOGDIR/fullscreen-pre.txt"
+	# 主来源 = 靶子自己的 mpv JSON IPC（fs_query 原样应答；fullscreen_state 只认布尔 data）。
+	# wlrctl 的 toplevel list 行只作**旁证**落盘（同一份 fullscreen-pre.txt），不参与判定
+	# —— v0.2.2 不打印 (states…)、v0.3 的 app_id 选择器在本机不存在。
+	fs_pre=$(fs_query "$id")
+	printf '%s\n%s\n' "$win_pre" "$fs_pre" >"$LOGDIR/fullscreen-pre.txt"
 	st_pre=$(fullscreen_state "$fs_pre" "$id")
 	if [ "$st_pre" != yes ]; then
 		target_kill "$id"
 		OWNED=()
-		record back-swipe-fullscreen SKIP "靶子的全屏基线不是「是」（state=$st_pre）⇒ 判据失效，不注射手势（先确认靶子真进全屏）"
+		why=$(fs_ipc_absent_reason "$FS_IPC_STATE" "$FS_QUERY_NOTE")
+		if [ -n "$why" ]; then
+			record back-swipe-fullscreen SKIP "$why；不注射手势（先确认靶子实现了 mpv IPC 且启动即全屏）"
+		else
+			record back-swipe-fullscreen SKIP "靶子的全屏基线不是「是」（state=$st_pre）⇒ 判据失效，不注射手势（先确认靶子真进全屏）"
+		fi
 		return 0
 	fi
 	grab_frame pre-full.png || diag "警告：全屏态截图失败（主判据走窗口面，不受影响）"
@@ -860,8 +969,8 @@ cmd_back_swipe_fullscreen() {
 	sleep "$SETTLE"
 	win_post=$(dctl windows)
 	printf '%s\n' "${win_post:-}" >"$LOGDIR/windows-post.txt"
-	fs_post=$(printf '%s\n%s\n' "$win_post" "$(fs_query "$id")")
-	printf '%s\n' "$fs_post" >"$LOGDIR/fullscreen-post.txt"
+	fs_post=$(fs_query "$id")
+	printf '%s\n%s\n' "$win_post" "$fs_post" >"$LOGDIR/fullscreen-post.txt"
 	st_post=$(fullscreen_state "$fs_post" "$id")
 	grab_frame post.png || true
 	ex1=$(execute_lines)
@@ -879,7 +988,8 @@ cmd_back_swipe_fullscreen() {
 	elif [ "$st_post" = yes ]; then
 		detail="左缘内滑后靶子仍在全屏（全屏标志未变、id 仍在；手势 rc=$rc，transform=$tr）⇒ 未退出全屏也未关窗"
 	else
-		detail="左缘内滑后靶子状态读不出（state=$st_post；id=$id）⇒ 判据失效，按 FAIL 处理"
+		why=$(fs_ipc_absent_reason "$FS_IPC_STATE" "$FS_QUERY_NOTE")
+		detail="左缘内滑后靶子状态读不出（state=$st_post；id=$id${why:+；$why}）⇒ 判据失效，按 FAIL 处理"
 	fi
 	# ⑥ 收尾：默认不动任何东西；--restore 只重启自建靶子（仍不碰用户的 mpv）
 	if [ "$RESTORE" = 1 ]; then

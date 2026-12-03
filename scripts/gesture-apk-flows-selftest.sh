@@ -68,7 +68,7 @@ extract_fn() { "$EXTRACT_FN" "$1" "$2"; }
 
 FNS=$TMP/fns.sh
 : >"$FNS"
-for f in windows_has fullscreen_state pkgs_has pkg_count residue_ok edge_geom visual_left_edge visual_right_edge scale_factor swipe_probe_verdict swipe_config_plan test_lisgd_verdict; do
+for f in windows_has fullscreen_state fs_ipc_absent_reason pkgs_has pkg_count residue_ok edge_geom visual_left_edge visual_right_edge scale_factor swipe_probe_verdict swipe_config_plan test_lisgd_verdict; do
 	extract_fn "$f" "$MAIN" >>"$FNS"
 	printf '\n' >>"$FNS"
 done
@@ -107,6 +107,16 @@ check A2h 0 "$([ "$(fullscreen_state 'mpv: hw_1080p60_hevc10.mp4 (activated, ful
 check A2i 0 "$([ "$(fullscreen_state 'fullscreen, activated' gaf-1)" = yes ] && echo 0 || echo 1)" '裸状态行（无括号）按整词比对'
 check A2j 0 "$([ "$(fullscreen_state 'mpv: fullscreen' mpv)" = absent ] && echo 0 || echo 1)" '裸标题不是裸状态行 ⇒ absent（宁可判不出，不猜全屏）'
 check A2k 0 "$([ "$(fullscreen_state 'foot: gaf-1 (floating, activated)' gaf-1)" = no ] && echo 0 || echo 1)"
+# IPC 应答（主来源）：只认布尔 data；error/非布尔/缺 data ⇒ absent（绝不猜）
+check A2l 0 "$([ "$(fullscreen_state '{"data": true, "error": "success"}' gaf-1)" = yes ] && echo 0 || echo 1)" 'IPC data=true ⇒ 全屏'
+check A2m 0 "$([ "$(fullscreen_state '{"data": false, "error": "success"}' gaf-1)" = no ] && echo 0 || echo 1)" 'IPC data=false ⇒ 非全屏'
+check A2n 0 "$([ "$(fullscreen_state '{"data": null, "error": "property unavailable"}' gaf-1)" = absent ] && echo 0 || echo 1)" 'IPC error ⇒ absent'
+check A2o 0 "$([ "$(fullscreen_state '{"data": "true", "error": "success"}' gaf-1)" = absent ] && echo 0 || echo 1)" 'IPC data 非布尔 ⇒ absent'
+check A2p 0 "$([ "$(fullscreen_state '{"error": "success"}' gaf-1)" = absent ] && echo 0 || echo 1)" 'IPC 缺 data ⇒ absent'
+# IPC 读不出时的 SKIP 理由（必须逐字点名缺什么）
+check A2q 0 "$(case "$(fs_ipc_absent_reason noipc 'socket=/tmp/x/ipc.sock rc=4 应答=<空>')" in *'靶子不支持 mpv IPC'*) echo 0 ;; *) echo 1 ;; esac)" 'noipc 理由点名「靶子不支持 mpv IPC」'
+check A2r 0 "$(case "$(fs_ipc_absent_reason timeout 'socket=/tmp/x/ipc.sock')" in *'无应答'*) echo 0 ;; *) echo 1 ;; esac)" 'timeout 理由点名无应答'
+check A2s 0 "$([ -z "$(fs_ipc_absent_reason ok '')" ] && echo 0 || echo 1)" 'ok 状态不给 IPC 理由'
 
 pkgs_has "$P1" com.elden.roundtrip
 check A3a 0 "$?"
@@ -133,7 +143,7 @@ check A5d 1 "$?" '/data/data 仍有 ⇒ 残留'
 residue_ok '' "$P2" 'system' 138 138
 check A5e 1 "$?" '空包名不接受'
 
-# A2z：整套 fullscreen_state 真值表（30 条，独立文件 scripts/gesture-apk-flows-fs-cases.sh）
+# A2z：整套 fullscreen_state 真值表（38 条，独立文件 scripts/gesture-apk-flows-fs-cases.sh）
 # 单独成文件的原因：真值表只有一份，评审时可以直接喂别的实现比对判定差异。
 FS_CASES=$HERE/gesture-apk-flows-fs-cases.sh
 if [ -f "$FS_CASES" ]; then
@@ -347,6 +357,23 @@ ssh)
 	*"ps -eo comm"*) printf 'phoc\nphosh\nphosh-osk-stevi\n'; exit 0 ;;
 	*wlr-randr*) printf 'transform=%s scale=3.000000 enabled=yes\n' "${STUB_TRANSFORM:-90}"; exit 0 ;;
 	*"test -x "*) echo "${STUB_MPV_PRESENT:-yes}"; exit 0 ;;
+	# T36b 的全屏事实通道：设备侧 IPC 客户端（scripts/gesture-apk-flows-fs-ipc.py）。
+	# 相位与 windows 共用 WIN_SEEN（n<=2 = 注射前 / n>=3 = 注射后），这样 pre/post 可以给不同应答。
+	*fs-ipc.py*)
+		case "${STUB_FS_IPC:-auto}" in
+		noipc) exit 4 ;;            # 连不上 = 靶子没建 socket（不支持 IPC）
+		timeout) exit 3 ;;
+		error) echo '{"data": null, "error": "property unavailable"}'; exit 0 ;;
+		esac
+		n=0
+		if [ -n "${WIN_SEEN:-}" ] && [ -f "$WIN_SEEN" ]; then n=$(cat "$WIN_SEEN"); fi
+		if [ "$n" -ge 3 ]; then resp=${STUB_FS_IPC_POST:-true}; else resp=${STUB_FS_IPC_PRE:-true}; fi
+		case "$resp" in
+		false) echo '{"data": false, "error": "success"}' ;;
+		err) echo '{"data": null, "error": "property unavailable"}' ;;
+		*) echo '{"data": true, "error": "success"}' ;;
+		esac
+		exit 0 ;;
 	*LISGD_READY*) echo "${STUB_LISGD_READY:-LISGD_READY}"; exit 0 ;;
 	# 部署实例的「绑定节点」取证（前置 ④b）：默认空 ⇒ 旧用例仍走「部署实例看不到注入」之外的路径
 	*"grep -a -m1"*)
@@ -795,7 +822,7 @@ open(p, "w").write(s.replace(a, b))
 		continue
 	fi
 	: >"$tf"
-	for f in windows_has fullscreen_state pkgs_has pkg_count residue_ok swipe_probe_verdict visual_left_edge visual_right_edge edge_geom swipe_config_plan test_lisgd_verdict; do
+	for f in windows_has fullscreen_state fs_ipc_absent_reason pkgs_has pkg_count residue_ok swipe_probe_verdict visual_left_edge visual_right_edge edge_geom swipe_config_plan test_lisgd_verdict; do
 		"$extract_fn" "$f" "$copy" >>"$tf"
 		printf '\n' >>"$tf"
 	done

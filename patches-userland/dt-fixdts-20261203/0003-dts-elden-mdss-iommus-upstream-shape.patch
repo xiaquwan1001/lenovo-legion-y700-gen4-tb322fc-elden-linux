@@ -1,0 +1,20 @@
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+index a951c94ff..4eab7e244 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -2348,15 +2348,9 @@ &gmu {
+ 
+ &mdss {
+ 	memory-region = <&splash_mem>;
+-	/delete-property/ iommus;
+ 	status = "okay";
+ };
+ 
+-/* Keep the SMMU attachment on the DPU child as in the authoritative DTB. */
+-&mdss_mdp {
+-	iommus = <&apps_smmu 0x800 0x2>;
+-};
+-
+ &mdss_dp0 {
+ 	/* 2026-10-07 dp5 实机：DP 打通（EDID F27G32Q Pro 2560x1440、无 vblank 风暴）。
+ 	 * 使能 DP0 需与下方 dr_mode=otg + usb-role-switch 同批：ADSP UCSI 活了之后
