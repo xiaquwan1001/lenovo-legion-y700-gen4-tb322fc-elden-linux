@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1129
+- 报告总数：1130
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -21,7 +21,7 @@
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `android` | 19 | `android-no-aosp-executable-route-20261203.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
-| `mobian` | 17 | `mobian-ci-failure-20261203.md` |
+| `mobian` | 18 | `mobian-ci-actions-20261203.md` |
 | `t82` | 17 | `t82-0001-coldboot-device-20261203.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `device` | 14 | `device-regression-topbar-orientation-20261203.md` |
@@ -711,8 +711,9 @@
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
-## `mobian`（17）
+## `mobian`（18）
 
+- `mobian-ci-actions-20261203.md` — Mobian CI：按推荐处理的执行状态（2026-12-03 19:2x）
 - `mobian-ci-failure-20261203.md` — Mobian qcom-linux CI 红：两条失败的根因 / 归属 / 修法（2026-12-03）
 - `mobian-device-request-20261203.md` — Research: Mobian 设备支持请求（sm8750 / Lenovo Y700 Gen 4 "elden"）— 查重 + 落点 + 备料
 - `mobian-bengalos-desktop-baseline-20261202.md` — Mobian / BengalOS / plain Debian meta 包 — 桌面栈打包口径三边对账（2026-12-02，全程只读）
