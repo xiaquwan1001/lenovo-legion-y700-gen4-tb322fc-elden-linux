@@ -93,7 +93,7 @@ $ runuser -u xuqianhui1001 -- /usr/bin/phoc -S -E true
 | 渲染 | journal：`GL renderer: Adreno (TM) 830v1` / `OpenGL ES 3.2 Mesa 26.2.7-1`（**GPU 渲染在跑，`/etc/elden-soft-render` 不存在** ⇒ T89 的软合成规避本轮未启用也能起桌面，属新观测） |
 | 截屏 | `grim /tmp/shot.png` = 91 876 B（有真实画面） |
 | P1（宿主） | `FORCE=1 scripts/check-doctor.sh --only 43` → **FAIL=0 WARN=5**（= 基线 3 + 本次两条已登记 divert，符合新 B6 设计） |
-| 未满足 | `wayland-info \| grep -c wp_linux_drm_syncobj_manager_v1` = **0**，且 journal 里**连 patch 自带的 `Explicit synchronization … not advertised` 行都没有** ⇒ 见下面「新开项」 |
+| syncobj | **已修正确认（2026-12-03 08:2x）**：先前「= 0」是假红 —— 设备 forky 迁移后没有 `wayland-info`；补装 `wayland-utils 1.3.0-1` 后 = **1**（58 globals）。见 `reports/osk-user-feedback-20261203.md` §4 |
 
 ### 新开项（T97，下一轮定位，不阻塞本轮）
 

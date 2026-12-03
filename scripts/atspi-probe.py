@@ -69,18 +69,30 @@ def resolve_bus(explicit):
     env = os.environ.get("ATSPI_BUS")
     if env:
         return env
+    # at-spi2 新版把 socket 命名成 `bus_0`（老版是 `bus`）⇒ 两种都要试（2026-12-03 实测：
+    # 设备上 /run/user/1001/at-spi/bus_0 在、旧路径不存在，探针因此报 rc=5）。
+    def _candidates(runtime):
+        out = []
+        for name in ("bus", "bus_0", "bus_1"):
+            p = os.path.join(runtime, "at-spi", name)
+            if os.path.exists(p):
+                out.append(p)
+        return out
+
     runtime = os.environ.get("XDG_RUNTIME_DIR")
-    if runtime and os.path.exists(os.path.join(runtime, "at-spi", "bus")):
-        return "unix:path=%s/at-spi/bus" % runtime
+    if runtime:
+        found = _candidates(runtime)
+        if found:
+            return "unix:path=%s" % found[0]
     try:
         users = sorted(os.listdir("/run/user"))
     except OSError:
         users = []
     for uid in users:
-        candidate = "/run/user/%s/at-spi/bus" % uid
-        if os.path.exists(candidate):
-            return "unix:path=%s" % candidate
-    raise BusError("no at-spi bus found (tried $ATSPI_BUS, $XDG_RUNTIME_DIR, /run/user/*/at-spi/bus)")
+        found = _candidates("/run/user/%s" % uid)
+        if found:
+            return "unix:path=%s" % found[0]
+    raise BusError("no at-spi bus found (tried $ATSPI_BUS, $XDG_RUNTIME_DIR, /run/user/*/at-spi/{bus,bus_0,bus_1})")
 
 
 class Node:

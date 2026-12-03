@@ -125,7 +125,8 @@
 | **T94** | droidloom 54→55 上机 | ✅ **2026-12-03 结项**：八判据 **8/8**（会话重启后复跑仍 8/8）、17 个应用、adb device；途中修 3 件（`/` 0775 ⇒ `chmod 755`、判据 6 `comm` 15 字符截断、root adb key 对齐）+ 一次硬复位（无 panic，重跑自愈） | `TASKS/next/T94.md`、`reports/droidloom-55-upgrade-20261203.md` |
 | **T95** | GitLab 三条回复现状核对与投递 | 🟡 **核对完成、草稿定稿、未投**：三线程无新回复（与 12-02 父代理读数一致）；新事实 = 我方 #1329 回帖是邮件引文糊的、#127「as discussed」= 清死代码；**投递阻塞 = keyring 锁（需用户图形登录）** | `TASKS/next/T95.md`、`reports/gitlab-d-round-final-20261203.md` |
 | **T96** | `m8-mdss-v6` 两条 sashiko 处置 + 批量机检吞条目 | ✅ **2026-12-03 结项**：Medium 事实成立（性质 = 需澄清，补一句 message）、Low 成立（改 `MDSS core INT2 reset`）；工具漏报定因 = `dedupe()` 身份撞 v5 已登记实例 + key 含入口 mid，改机器人自身 Message-ID 后 `--self-test` 22/22、单系列 rc=0 | `TASKS/next/T96.md`、`reports/mdss-v6-bot-triage-20261203.md` |
-| **T97** | phoc 0.59 rebase 后 `wp_linux_drm_syncobj_manager_v1` **未广告**（二进制里 patch 日志串在，运行时既不建 global 也不打 not-advertised 行） | 🆕 新开（2026-12-03 上机观测）；不影响 droidloom 55（它自己降级走 DMA-BUF fence）；下一轮判据 = `g_printerr` 绕过 GLib 过滤看 `renderer/backend features.timeline` | `TASKS/next/T97.md` |
+| **T97** | phoc 0.59 rebase 后 syncobj 未广告 | ✅ **结项：前提不成立**（假红）—— 设备 forky 后没有 `wayland-info`，补装 `wayland-utils` 后 `wp_linux_drm_syncobj_manager_v1` = **1**（58 globals），patch 6 工作正常 | `TASKS/next/T97.md`、`reports/osk-user-feedback-20261203.md` §4 |
+| **T98** | foot 里下滑收起 OSK 后再点输入框不回（输入意图不刷新） | 🆕 新开（2026-12-03 用户 #7）；协议层已澄清（text-input-v3 与 input-method-v2 都在、foot 1.28 支持），机制 = 焦点未变不发 enable；修法候选 3 条 | `TASKS/next/T98.md` |
 
 > **路由（2026-11-29 拆分）**：开放项正文（原行逐字）= `TASKS/next/T##.md`（索引 `TASKS/next/README.md`）；已收口行（本轮 19 行 + 前批 29 行）= `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` / `2026-11-29-§4.0a收口项下沉.md`。历史引用 `TASKS/NEXT.md T##` / §4.0a 由此跳转。
 

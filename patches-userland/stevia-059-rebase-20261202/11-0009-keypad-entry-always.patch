@@ -1,0 +1,30 @@
+diff --git a/src/pos-input-surface.c b/src/pos-input-surface.c
+index 2cbede7..3cc586f 100644
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -1056,8 +1056,9 @@ menu_activated (GSimpleAction *action, GVariant *parameter, gpointer data)
+ 
+   menu_add_layout (self, POS_OSK_WIDGET (self->osk_terminal));
+   menu_add_emoji_picker (self);
+-  if (pos_input_surface_purpose_wants_keypad (self))
+-    menu_add_keypad (self);
++  /* 2026-12-03（用户要求）：9 键数字键盘是**普通布局**，布局菜单里始终给出入口，
++   * 不再只在 numeric 用途时才出现（否则用户根本找不到它）。用途仍然是自动选择的条件。 */
++  menu_add_keypad (self);
+ 
+   gtk_widget_set_visible (self->word_completion_btn,
+                           self->completer &&
+@@ -1113,10 +1114,10 @@ select_layout_change_state (GSimpleAction *action,
+     } else if (g_str_equal (layout, "emoji")) {
+       widget = self->emoji_picker;
+       pos_input_surface_submit_current_preedit (self);
+-    } else if (g_str_equal (layout, "keypad") &&
+-               pos_input_surface_purpose_wants_keypad (self)) {
++    } else if (g_str_equal (layout, "keypad")) {
+       /* The "ABC" key on the keypad switches to the alphabet layout; this
+-       * brings the keypad back for numeric purposes. */
++       * brings the keypad back for numeric purposes (and now also from the
++       * layout menu for any input purpose). */
+       widget = GTK_WIDGET (self->keypad);
+     } else {
+       g_warning ("Failed to find layout '%s'", layout);

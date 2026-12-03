@@ -29,6 +29,14 @@
 
 ---
 
+> **★ 2026-12-03 08:0x–08:4x CST（用户在场验收反馈轮：六条逐条落地）**：
+> ① **H1 / C8 用户验收通过**、**P5 PASS**（`GESTURE_APK_FLOWS_TEST_LISGD=1` route ①：左缘内滑后靶子窗真关）。
+> ② **9 键数字键盘入口**（用户报「找不到」）已修：T49 的 `menu_add_keypad()` 原来被 numeric 用途门控 ⇒ 新补丁 `11-0009-keypad-entry-always.patch`（布局菜单始终有 `Keypad`），件 `7d3291b3…` 已上机，等用户复验。
+> ③ **符号键盘左右空白**：静态取证 = 我们 11 枚补丁不碰 `src/pos-osk-widget.c`（符号层几何）与包内 `layouts.json`；嫌疑收敛到我们给 `src/ui/keypad.ui` 加的 `btn_layout_menu`（row4/width4）在符号视图下未回收空间 ⇒ 待一次 A/B 目视（装回 `.dpkg-dist` 对比）。
+> ④ **foot 下滑收起 OSK 后不回调**：协议层已澄清（`zwp_text_input_manager_v3` v2 与 `zwp_input_method_manager_v2` 都在、foot 1.28 `+ime` 有 v3 串）；机制 = 焦点未变 ⇒ 客户端不重发 `enable`。新开 **T98**（3 条修法候选）。
+> ⑤ **两处假红修正**：**T97 结项（前提不成立）** —— 设备 forky 后没有 `wayland-info`，`… | grep -c` 恒 0 被当成「syncobj 没广告」；补装 `wayland-utils` 后 **= 1**（58 globals），patch 6 正常。`scripts/atspi-probe.py` 取错 bus 名（设备是 `at-spi/bus_0`）已修；stevia 加 `GTK_A11Y=1`（user drop-in）后可被 AT-SPI 点名点键。新 PITFALLS **#824**。
+> ⑥ 另记：`out/sysroot-sid-arm64` 在 lane H5 刷新 gnome-desktop 后**库不自洽**（链接报 `pcre2_*@PCRE2_10.47`、`gly_loader_set_sandbox_selector`），本轮用 `-Dc_link_args="-Wl,--allow-shlib-undefined"` 过链接；**待整包刷新**。`reports/osk-user-feedback-20261203.md`。
+
 ## 0. 现在一页（**唯一的状态入口**；核对日期：**2026-12-03 06:5x CST**（无人值守轮，用户未登录 ⇒ keyring 锁、可上机））
 
 > **★ 2026-12-03 06:0x–07:0x CST（按新要求规划并派发：T92–T96 全部推进，5 lane + 父代理设备窗）**：

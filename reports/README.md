@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1081
+- 报告总数：1083
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -36,11 +36,11 @@
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
 | `nt36536` | 9 | `nt36536-patch7-hotplug-20261202.md` |
+| `osk` | 9 | `osk-user-feedback-20261203.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
-| `osk` | 8 | `osk-drag-handle-ownership-20261202.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `stevia` | 8 | `stevia-059-rebase-build-20261203.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
@@ -64,6 +64,7 @@
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
 | `gesture` | 4 | `gesture-apk-flows-20261201.md` |
+| `gitlab` | 4 | `gitlab-d-round-final-20261203.md` |
 | `host` | 4 | `host-stability-20261023.md` |
 | `out` | 4 | `out-android-purge-20261126.md` |
 | `patch` | 4 | `patch-claim-override-20261202.md` |
@@ -85,7 +86,6 @@
 | `firmware` | 3 | `firmware-blob-reimplementation-feasibility-20261201.md` |
 | `forky` | 3 | `forky-abi20-abi21-rebuild-20261203.md` |
 | `g3` | 3 | `g3-claim-audit-20261129.md` |
-| `gitlab` | 3 | `gitlab-d-round-final-20261203.md` |
 | `gmobile` | 3 | `gmobile-075-elden-deploy-20261129.md` |
 | `grub` | 3 | `grub-rehash-20261115.md` |
 | `hexagonrpcd` | 3 | `hexagonrpcd-heap-oob-20261127.md` |
@@ -910,6 +910,18 @@
 - `nt36536-ts-v4-bot-review-20261202.md` — nt36536-ts v3 发出后的机器人评审处置 → v4 备件（2026-12-02 13:0x CST）
 - `nt36536-vendor-dtb-20261202.md` — T86 lane B：vendor DTB/DTBO 里触屏节点的 reset / 供电取证（独立复核）
 
+## `osk`（9）
+
+- `osk-user-feedback-20261203.md` — 用户验收反馈处理（H1/H2/C8/P5 + 符号层空白 + foot 焦点）· 2026-12-03 08:0x–08:4x
+- `osk-drag-handle-ownership-20261202.md` — T87-T4：OSK 可见区「拖动手柄」归属取证（PhoshHome vs Stevia）
+- `osk-hide-eval-20261202.md` — 研究：本机 OSK 没有「收起」入口（焦点在 foot 这类非文本输入客户端时）
+- `osk-stevia-blank-row-20261202.md` — Stevia 0.59「字母键盘上方一行空白」根因与修复（2026-12-02，只读诊断）
+- `osk-flows-20261201.md` — OSK 四项流程判据（T55 / T49 / T58 / T28）——机器判定与人工边界
+- `osk-t49-keypad-roundtrip-20261201.md` — T49 数字键盘回程：从「真手指」改成机器判据（2026-12-01 上机 PASS）
+- `osk-voice-vosk-bridge-20261130.md` — OSK 自带语音输入键接活（Stevia 0.59 → whisper.cpp 桥）—— lane 报告（2026-11-30）
+- `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
+- `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
+
 ## `scripts`（9）
 
 - `scripts-ref-audit-20261127.md` — reports/scripts-ref-audit-20261127.md — `scripts/` 引用面收口（T14 / `arch-audit-20261127.md` A7）
@@ -956,17 +968,6 @@
 - `m4-csiphy-vendor-provenance-20261027.md` — M4 取证：从厂商 `camera.ko` 里取出 CSIPHY 2.4.0 的寄存器图（R1/R2）
 - `m4-skewcal-ab-20261027.md` — M4 R1 · SKEW_CAL A/B（设备侧热换模块，csiphy 3ph sm8750 lane 表）
 - `m4-camss-project-20261013.md` — M4 立项 — camss（B8）拆解方案 + 板级 DTS/binding 面包（2026-10-13）
-
-## `osk`（8）
-
-- `osk-drag-handle-ownership-20261202.md` — T87-T4：OSK 可见区「拖动手柄」归属取证（PhoshHome vs Stevia）
-- `osk-hide-eval-20261202.md` — 研究：本机 OSK 没有「收起」入口（焦点在 foot 这类非文本输入客户端时）
-- `osk-stevia-blank-row-20261202.md` — Stevia 0.59「字母键盘上方一行空白」根因与修复（2026-12-02，只读诊断）
-- `osk-flows-20261201.md` — OSK 四项流程判据（T55 / T49 / T58 / T28）——机器判定与人工边界
-- `osk-t49-keypad-roundtrip-20261201.md` — T49 数字键盘回程：从「真手指」改成机器判据（2026-12-01 上机 PASS）
-- `osk-voice-vosk-bridge-20261130.md` — OSK 自带语音输入键接活（Stevia 0.59 → whisper.cpp 桥）—— lane 报告（2026-11-30）
-- `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
-- `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
 
 ## `script`（8）
 
@@ -1166,6 +1167,13 @@
 - `gesture-protocol-references-20261201.md` — 手势/导航意图协议：外部参考与「keysym 方案」否决记录（2026-12-01）
 - `gesture-animation-feasibility-20261128.md` — Research: phoc/phosh 线「边缘返回手势动画」可行性（D13 后续，2026-11-28）
 
+## `gitlab`（4）
+
+- `gitlab-d-round-final-20261203.md` — GitLab 三线程现状核对 + 草稿定稿（**零外发**）· 2026-12-02/03
+- `gitlab-d-round-sent-20261203.md` — GitLab 投递报告（D 轮 · 两封已发）· 2026-12-03
+- `gitlab-d-round-replies-20261202.md` — GitLab d 轮三条回复起草（不发）· 2026-12-02
+- `gitlab-guidog-replies-20261202.md` — GitLab 侧 guidog 持续回复：扫描 + 处置 + 三项裁决（扫描时刻 2026-12-02T11:10Z）
+
 ## `host`（4）
 
 - `host-stability-20261023.md` — 宿主机稳定性排查记录（2026-10-23）：从 Godot 崩溃一路查到 CPU 侧
@@ -1303,12 +1311,6 @@
 - `g3-claim-audit-20261129.md` — G3 说法核实（Alpine 期残留判定）— 2026-11-29 · lane D（只读）
 - `g3-steam-screenshot-paths-20261029.md` — G3 Steam 判据②「截图」路径清单 + captive-portal 绕过草案（2026-10-29，纯主机）
 - `g3-steam-20261028.md` — G3 第一批：Steam 客户端起到登录界面（2026-10-28，持设备）
-
-## `gitlab`（3）
-
-- `gitlab-d-round-final-20261203.md` — GitLab 三线程现状核对 + 草稿定稿（**零外发**）· 2026-12-02/03
-- `gitlab-d-round-replies-20261202.md` — GitLab d 轮三条回复起草（不发）· 2026-12-02
-- `gitlab-guidog-replies-20261202.md` — GitLab 侧 guidog 持续回复：扫描 + 处置 + 三项裁决（扫描时刻 2026-12-02T11:10Z）
 
 ## `gmobile`（3）
 
