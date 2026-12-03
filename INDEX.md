@@ -44,6 +44,13 @@
 > ④ **sysroot 整包刷新（用户授权）**：真漂移在账不在库 —— lock 702 行/170 个包重复、debs 707 个含 181 个旧版、5 个包盘上仍是旧库；刷新后 **lock 525 行、0 重复**，phoc 与 stevia **不加 `-Wl,--allow-shlib-undefined`** 即链过；phoc 重编逐字节相同（`9e422d7b…`），stevia `7b5ff612…`→`e223f94a…`。快照 `out/sysroot-sid-arm64.bak-20261203`（已入 `versions/out-artifacts.tsv`）。`reports/sysroot-forky-refresh-20261203.md`。
 > ⑤ **bettbox 逐节点 GitLab 可达性（30 节点 × 3 目标，三遍自恢复）**：**14 可达 / 15 个 406 / 1 死节点**；406 严格按出口 **/24 段聚集**（`66.90.98/99.x`、`50.7.250.x`、`50.7.253.x`、`23.237.196.x`）；另一发现 = **`curl -A 'Mozilla/5.0'` 本身会被 WAF 判 406**（同节点同分钟内 python-urllib/真 Firefox 200，curl CLI UA 200）⇒ 以后判 GitLab 可达性别用浏览器 UA 的 curl。`reports/bettbox-gitlab-node-matrix-20261203.md`。
 
+> **★ 2026-12-04 06:3x–06:5x CST（同轮续：三波 lane 追加）**：
+> ⑥ **`0002` 裁决 = 不做**（`reports/t82-0002-smmu-smr-20261204.md`）：`SMR mask 0x80 out of range for SMMU (0x2)` 的真因是 fork 的
+> `qcom,preserve-boot-mappings` 跳过 `arm_smmu_test_smr_masks()`（`arm-smmu.c:2294-2297`）⇒ `smr_mask_mask` 只剩固件 OR 的 `0x2` ⇒ **基线就**有 11 个 fastrpc cb + q6apm-dai 整台丢 IOMMU 附件（22 行）。
+> ⑦ **该债治本并上机 PASS**（`reports/t82-preserve-mask-device-20261204.md`）：fork-local `arm-smmu-preserve-mask` 补丁（只在空 SMR 槽上测带宽）⇒ **SMR 越界 22→0**、`Adding to iommu group` 26→34、fastrpc cb 附件 11→15、context fault 0、回归 **7P0F3S**；trial `20261203T224851Z-…`（PASS）。
+> ⑧ **panel core v1（patchwork `15051099`）sashiko 3 条全判真并修好**：v2 备件 `patches/upstream/drm-panel-failed-state-v5-20261204/` 四道门全绿（**未发，待你批准**，见 `reports/pending-approvals-20261203.md` §G1）；20261203 README 由「未投递」改为实发事实 + `BASELINE.tsv`；顺手修 `scripts/upstream-blob-drift.sh` 的 drm-misc raw URL（缺 `kernel` 段 ⇒ 该树恒 rc=2）。
+> ⑨ **§7 当期刷新**（`reports/upstream-status-refresh-20261204.md`）：13 系列 patchwork 零新增人类回帖、12-09/12-10 触发均未到期、内容级「是否合入」全为否。
+
 > **★ 2026-12-04 06:0x–06:3x CST（无人值守第六轮：4 主机 lane + 2 次设备窗，允许上机）**：
 > ① **T102 二次独立复现收口**：新 boot 上 `droidloom-cell-net` boot 时 apply 即「check 三连绿」、`NRestarts=0`、落位件与仓内 sha 三方一致；
 > `device-regression` **7P/0F/3S**；APK 全链一条命令 `--go apk-roundtrip --make-apk` PASS（149→150→149、残留 0）⇒ `reports/t102-cellnet-persistence-20261204.md`（含无 RTC 的时钟口径：boot 前 journal 时间戳是 fake-hwclock 假时）。
