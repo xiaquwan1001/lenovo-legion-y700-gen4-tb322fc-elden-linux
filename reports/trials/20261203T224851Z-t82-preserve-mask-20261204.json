@@ -1,0 +1,86 @@
+{
+  "label": "t82-preserve-mask-20261204",
+  "ts": "2026-12-03T22:48:51Z",
+  "vk": "",
+  "image": "out/boot-elden-t82-preserve-mask-20261204.img",
+  "image_sha256": "4947b447b399ec97f0c353ccfaa294b9e17dbb5520a71d82366462c78761cff5",
+  "manifest": "out/boot-elden-t82-preserve-mask-20261204.manifest",
+  "kernel_uts": "Linux version 7.3.6-debug-vk189-suspend-ga6726a2def8f",
+  "kernel_payload_sha256": "b0af85aa7943aed73f4542f23e205b5dd7c1d34da68759b4b83d7f2c5a865d5c",
+  "config_sha256": "fa7701a7ec79a19a4d19bb51738dfb0e59eeda63dc0294323747d917b7860530",
+  "dtb_packed_sha256": "8d1468a4d6e0b29a1bd9e9f7b7b76d447cd422bf576bb1c7dc5aa77d89ed8968",
+  "reset_type": "warm",
+  "deploy": "fastboot-boot",
+  "probe": "regression",
+  "verdict": "PASS",
+  "log_dir": "reports/trials/20261203T224847Z-t82-preserve-mask-20261204",
+  "note": "preserve-boot-mappings 下 SMR mask 定宽：SMR out-of-range 22→0、fastrpc cb 全部 Adding to iommu group（groups 26→34）、context fault 0、q6apm-dai 无告警、card0-DSI-1 connected、phoc=1、--failed=0、回归 7P/0F/3S",
+  "probe_regression": {
+    "device": "TB322FC/elden",
+    "rc": 0,
+    "ok": true,
+    "logdir": "/home/xuqianhui/y700-elden/out/device-regression/20261204-064847",
+    "summary": {
+      "pass": 7,
+      "fail": 0,
+      "skip": 3
+    },
+    "checks": [
+      {
+        "name": "ssh",
+        "status": "PASS",
+        "detail": "ssh up（0s，root@192.168.7.1）"
+      },
+      {
+        "name": "session",
+        "status": "PASS",
+        "detail": "phoc=1 phosh=1 phosh-osk-stevia=1"
+      },
+      {
+        "name": "failed-units",
+        "status": "PASS",
+        "detail": "systemctl --failed = 0"
+      },
+      {
+        "name": "windows",
+        "status": "SKIP",
+        "detail": "0 个 toplevel ⇒ SKIP 不判 FAIL：空输出既不能证明「窗口在」，也不能证明「桌面坏了」"
+      },
+      {
+        "name": "screenshot",
+        "status": "PASS",
+        "detail": "grab.png 83698 B > 20000（只证出帧，不证「桌面正常」）"
+      },
+      {
+        "name": "topbar-color",
+        "status": "PASS",
+        "detail": "(952,20) 标定 (0,0,0) tol=16（竖屏 1904x3042 · 有窗口态）· pixel (952,20) = (0,0,0); want (0,0,0); tol 16; |Δ| = (0,0,0)"
+      },
+      {
+        "name": "a11y",
+        "status": "PASS",
+        "detail": "phosh 动作节点 206 个 ≥ 5"
+      },
+      {
+        "name": "audio",
+        "status": "SKIP",
+        "detail": "Sinks 段无名字含 Speaker 的条目（音频不在本脚本职责 ⇒ SKIP，不判 FAIL）"
+      },
+      {
+        "name": "lock-state",
+        "status": "PASS",
+        "detail": "state=no（原始证据见 lock-state.log）"
+      },
+      {
+        "name": "ui-row",
+        "status": "SKIP",
+        "detail": "未跑（--ui 才跑；会开 cc、约 1–2 分钟）"
+      }
+    ]
+  },
+  "probe_regression_json": "reports/trials/20261203T224847Z-t82-preserve-mask-20261204/regression.json",
+  "probe_pass": 7,
+  "probe_fail": 0,
+  "probe_skip": 3,
+  "probe_ok": null
+}

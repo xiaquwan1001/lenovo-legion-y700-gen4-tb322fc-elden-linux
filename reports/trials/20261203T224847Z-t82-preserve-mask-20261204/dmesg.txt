@@ -1,0 +1,1908 @@
+[    0.000000] [      T0] Booting Linux on physical CPU 0x0000000000 [0x514f0014]
+[    0.000000] [      T0] Linux version 7.3.6-debug-vk189-suspend-ga6726a2def8f (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Fri Dec  4 06:44:56 CST 2026
+[    0.000000] [      T0] KASLR enabled
+[    0.000000] [      T0] random: crng init done
+[    0.000000] [      T0] Machine model: Lenovo Legion Y700 Gen4
+[    0.000000] [      T0] printk: debug: ignoring loglevel setting.
+[    0.000000] [      T0] efi: UEFI not found.
+[    0.000000] [      T0] [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+[    0.000000] [      T0] Reserved memory: created CMA memory pool at 0x00000000f2c00000, size 12 MiB
+[    0.000000] [      T0] OF: reserved mem: initialized node adsp-rpc-remote-heap, compatible id shared-dma-pool
+[    0.000000] [      T0] OF: reserved mem: 0x00000000f2c00000..0x00000000f37fffff (12288 KiB) map reusable adsp-rpc-remote-heap
+[    0.000000] [      T0] OF: reserved mem: 0x0000000080000000..0x0000000080dfffff (14336 KiB) nomap non-reusable gunyah-hyp@80000000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000080e00000..0x0000000080e3ffff (256 KiB) nomap non-reusable cpusys-vm-mem@80e00000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000081200000..0x00000000813fffff (2048 KiB) nomap non-reusable cpucp@81200000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000081a00000..0x0000000081a3ffff (256 KiB) nomap non-reusable xbl-dtlog@81a00000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000081c00000..0x0000000081c5ffff (384 KiB) nomap non-reusable aop-image@81c00000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000081c60000..0x0000000081c7ffff (128 KiB) nomap non-reusable aop-cmd-db@81c60000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000081c80000..0x0000000081cf3fff (464 KiB) nomap non-reusable aop-tme-uefi-merged@81c80000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000081d00000..0x0000000081efffff (2048 KiB) nomap non-reusable smem@81d00000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000081f00000..0x0000000081ffffff (1024 KiB) nomap non-reusable pdp-ns-shared@81f00000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000082000000..0x000000008237ffff (3584 KiB) nomap non-reusable cpucp-scandump@82000000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000082380000..0x000000008239ffff (128 KiB) nomap non-reusable adsp-mhi@82380000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000823a0000..0x00000000823dffff (256 KiB) nomap non-reusable soccp-sdi@823a0000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000823e0000..0x000000008245ffff (512 KiB) nomap non-reusable pmic-minii-dump@823e0000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000824a0000..0x000000008259ffff (1024 KiB) nomap non-reusable pvmfw@824a0000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000082600000..0x00000000826fffff (1024 KiB) nomap non-reusable global-sync@82600000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000082700000..0x00000000827fffff (1024 KiB) nomap non-reusable tz-stat@82700000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000082800000..0x00000000847fffff (32768 KiB) nomap non-reusable qdss@82800000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000084a00000..0x00000000892fffff (74752 KiB) nomap non-reusable dsm-partition-1@84a00000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000089300000..0x0000000089d7ffff (10752 KiB) nomap non-reusable dsm-partition-2@89300000
+[    0.000000] [      T0] OF: reserved mem: 0x000000008ba00000..0x000000009affffff (251904 KiB) nomap non-reusable mpss@8ba00000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009b000000..0x000000009b07ffff (512 KiB) nomap non-reusable q6-mpss-dtb@9b000000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009b080000..0x000000009b08ffff (64 KiB) nomap non-reusable ipa-fw@9b080000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009b090000..0x000000009b099fff (40 KiB) nomap non-reusable ipa-gsi@9b090000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009b09a000..0x000000009b09bfff (8 KiB) nomap non-reusable gpu-micro-code@9b09a000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009b0a0000..0x000000009b27ffff (1920 KiB) nomap non-reusable spss@9b0a0000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009b280000..0x000000009b2bffff (256 KiB) nomap non-reusable spu-tz-shared@9b280000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009b2c0000..0x000000009b2fffff (256 KiB) nomap non-reusable spu-modem-shared@9b2c0000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009b300000..0x000000009bafffff (8192 KiB) nomap non-reusable camera@9b300000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009bb00000..0x000000009c2fffff (8192 KiB) nomap non-reusable camera-2@9bb00000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009c300000..0x000000009cafffff (8192 KiB) nomap non-reusable video@9c300000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009cb00000..0x000000009d1fffff (7168 KiB) nomap non-reusable cvp@9cb00000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009d200000..0x000000009eafffff (25600 KiB) nomap non-reusable cdsp@9d200000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009eb00000..0x000000009eb7ffff (512 KiB) nomap non-reusable q6-cdsp-dtb@9eb00000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009ec00000..0x000000009ed7ffff (1536 KiB) nomap non-reusable soccp@9ec00000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009ed80000..0x000000009edfffff (512 KiB) nomap non-reusable q6-adsp-dtb@9ed80000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009ee00000..0x00000000a287ffff (59904 KiB) nomap non-reusable adspslpi@9ee00000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000b8000000..0x00000000b81bffff (1792 KiB) nomap non-reusable xbl-ramdump@b8000000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000d4e23000..0x00000000d50fffff (2932 KiB) nomap non-reusable hwfence-shbuf@d4e23000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000d8000000..0x00000000d85fffff (6144 KiB) nomap non-reusable tz-merged@d8000000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000f3800000..0x00000000f7bfffff (69632 KiB) nomap non-reusable trust-ui-vm@f3800000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000f7c00000..0x00000000fc7fffff (77824 KiB) nomap non-reusable oem-vm@f7c00000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000ff800000..0x00000000ffffffff (8192 KiB) nomap non-reusable llcc-lpi@ff800000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000c2000000..0x00000000c23fffff (4096 KiB) nomap non-reusable ramoops@c2000000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000fc800000..0x00000000ff2fffff (44032 KiB) nomap non-reusable splash_region
+[    0.000000] [      T0] NUMA: Faking a node at [mem 0x0000000081960000-0x0000000bffffffff]
+[    0.000000] [      T0] NODE_DATA(0) allocated [mem 0xbfe0f8440-0xbfe0fac3f]
+[    0.000000] [      T0] cma: Reserved 32 MiB at 0x00000000f0c00000
+[    0.000000] [      T0] psci: probing for conduit method from DT.
+[    0.000000] [      T0] psci: PSCIv1.1 detected in firmware.
+[    0.000000] [      T0] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] [      T0] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] [      T0] psci: SMC Calling Convention v1.3
+[    0.000000] [      T0] psci: OSI mode supported.
+[    0.000000] [      T0] Zone ranges:
+[    0.000000] [      T0]   DMA      [mem 0x0000000081960000-0x00000000ffffffff]
+[    0.000000] [      T0]   DMA32    empty
+[    0.000000] [      T0]   Normal   [mem 0x0000000100000000-0x0000000bffffffff]
+[    0.000000] [      T0] Movable zone start for each node
+[    0.000000] [      T0] Early memory node ranges
+[    0.000000] [      T0]   node   0: [mem 0x0000000081960000-0x00000000819fffff]
+[    0.000000] [      T0]   node   0: [mem 0x0000000081a40000-0x0000000081bfffff]
+[    0.000000] [      T0]   node   0: [mem 0x0000000081cf4000-0x0000000081cfffff]
+[    0.000000] [      T0]   node   0: [mem 0x0000000082460000-0x000000008249ffff]
+[    0.000000] [      T0]   node   0: [mem 0x0000000084800000-0x00000000849fffff]
+[    0.000000] [      T0]   node   0: [mem 0x0000000089d80000-0x000000008b9fffff]
+[    0.000000] [      T0]   node   0: [mem 0x000000009b09c000-0x000000009b09ffff]
+[    0.000000] [      T0]   node   0: [mem 0x000000009eb80000-0x000000009ebfffff]
+[    0.000000] [      T0]   node   0: [mem 0x00000000a2880000-0x00000000b7ffffff]
+[    0.000000] [      T0]   node   0: [mem 0x00000000b81c0000-0x00000000c1ffffff]
+[    0.000000] [      T0]   node   0: [mem 0x00000000c2400000-0x00000000d4e22fff]
+[    0.000000] [      T0]   node   0: [mem 0x00000000d5100000-0x00000000d7ffffff]
+[    0.000000] [      T0]   node   0: [mem 0x00000000e3720000-0x00000000f37fffff]
+[    0.000000] [      T0]   node   0: [mem 0x00000000ff300000-0x00000000ff7fffff]
+[    0.000000] [      T0]   node   0: [mem 0x0000000880000000-0x00000008af6fffff]
+[    0.000000] [      T0]   node   0: [mem 0x00000008b0000000-0x00000008b54fffff]
+[    0.000000] [      T0]   node   0: [mem 0x00000008c0000000-0x0000000bffffffff]
+[    0.000000] [      T0] Initmem setup node 0 [mem 0x0000000081960000-0x0000000bffffffff]
+[    0.000000] [      T0] On node 0, zone DMA: 6496 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 64 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 244 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 1888 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 9056 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 21376 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 30364 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 15072 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 15488 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 448 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 1024 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 733 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 14112 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 47872 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone Normal: 2048 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone Normal: 2304 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone Normal: 11008 pages in unavailable ranges
+[    0.000000] [      T0] percpu: Embedded 33 pages/cpu s95768 r8192 d31208 u135168
+[    0.000000] [      T0] pcpu-alloc: s95768 r8192 d31208 u135168 alloc=33*4096
+[    0.000000] [      T0] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] [      T0] Detected PIPT I-cache on CPU0
+[    0.000000] [      T0] CPU features: detected: Address authentication (architected QARMA5 algorithm)
+[    0.000000] [      T0] CPU features: detected: GICv3 CPU interface
+[    0.000000] [      T0] CPU features: detected: Spectre-v4
+[    0.000000] [      T0] CPU features: detected: Spectre-BHB
+[    0.000000] [      T0] CPU features: detected: Broken CNTVOFF_EL2
+[    0.000000] [      T0] alternatives: applying boot alternatives
+[    0.000000] [      T0] Kernel command line: console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal androidboot.force_normal_boot=1
+[    0.000000] [      T0] Unknown kernel command line parameters "elden_root=LABEL=linux", will be passed to user space.
+[    0.000000] [      T0] printk: log buffer data + meta data: 1048576 + 3670016 = 4718592 bytes
+[    0.000000] [      T0] Dentry cache hash table entries: 2097152 (order: 12, 16777216 bytes, linear)
+[    0.000000] [      T0] Inode-cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000] [      T0] software IO TLB: area num 8.
+[    0.000000] [      T0] software IO TLB: mapped [mem 0x00000000ecc00000-0x00000000f0c00000] (64MB)
+[    0.000000] [      T0] Fallback order for Node 0: 0 
+[    0.000000] [      T0] Built 1 zonelists, mobility grouping on.  Total pages: 3916403
+[    0.000000] [      T0] Policy zone: Normal
+[    0.000000] [      T0] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] [      T0] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] [      T0] ftrace: allocating 82460 entries in 324 pages
+[    0.000000] [      T0] ftrace: allocated 324 pages with 3 groups
+[    0.000000] [      T0] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] [      T0] rcu: 	RCU event tracing is enabled.
+[    0.000000] [      T0] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=8.
+[    0.000000] [      T0] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] [      T0] 	Rude variant of Tasks RCU enabled.
+[    0.000000] [      T0] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] [      T0] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] [      T0] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+[    0.000000] [      T0] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] [      T0] RCU Tasks Rude: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] [      T0] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] [      T0] GICv3: 988 SPIs implemented
+[    0.000000] [      T0] GICv3: 1024 Extended SPIs implemented
+[    0.000000] [      T0] Root IRQ handler: gic_handle_irq
+[    0.000000] [      T0] GICv3: GICv3 features: 16 PPIs, DirectLPI
+[    0.000000] [      T0] GICv3: GICD_CTLR.DS=1, SCR_EL3.FIQ=0
+[    0.000000] [      T0] GICv3: Enabling SGIs without active state
+[    0.000000] [      T0] GICv3: CPU0: found redistributor 0 region 0:0x0000000016080000
+[    0.000000] [      T0] ITS [mem 0x16040000-0x1607ffff]
+[    0.000000] [      T0] ITS@0x0000000016040000: Devices Table too large, reduce ids 32->19
+[    0.000000] [      T0] ITS@0x0000000016040000: Devices too large, reduce ITS pages 1024->256
+[    0.000000] [      T0] ITS@0x0000000016040000: allocated 131072 Devices @880800000 (indirect, esz 8, psz 4K, shr 1)
+[    0.000000] [      T0] ITS@0x0000000016040000: allocated 4096 Interrupt Collections @8802f9000 (flat, esz 1, psz 4K, shr 1)
+[    0.000000] [      T0] GICv3: using LPI property table @0x0000000880310000
+[    0.000000] [      T0] GICv3: CPU0: using allocated LPI pending table @0x0000000880320000
+[    0.000000] [      T0] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] [      T0] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] [      T0] arch_timer: cp15 timer running at 19.20MHz (virt).
+[    0.000000] [      T0] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+[    0.000000] [      T0] sched_clock: 56 bits at 19MHz, resolution 52ns, wraps every 4398046511078ns
+[    0.000080] [      T0] arm-pv: using stolen time PV
+[    0.000172] [      T0] Console: colour dummy device 80x25
+[    0.000176] [      T0] printk: legacy console [tty0] enabled
+[    0.000540] [      T0] Calibrating delay loop (skipped), value calculated using timer frequency.. 38.40 BogoMIPS (lpj=76800)
+[    0.000546] [      T0] pid_max: default: 32768 minimum: 301
+[    0.000663] [      T0] VFS: Disk quotas dquot_6.6.0
+[    0.000667] [      T0] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+[    0.000687] [      T0] Mount-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.000699] [      T0] Mountpoint-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.000788] [      T0] VFS: Finished mounting rootfs on nullfs
+[    0.001275] [      T1] rcu: Hierarchical SRCU implementation.
+[    0.001278] [      T1] rcu: 	Max phase no-delay instances is 1000.
+[    0.001322] [      T1] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.003319] [      T1] EFI services will not be available.
+[    0.003390] [      T1] smp: Bringing up secondary CPUs ...
+[    0.003606] [      T0] Detected PIPT I-cache on CPU1
+[    0.003637] [      T0] GICv3: CPU1: found redistributor 100 region 0:0x00000000160c0000
+[    0.003710] [      T0] GICv3: CPU1: using allocated LPI pending table @0x0000000880330000
+[    0.003803] [      T0] CPU1: Booted secondary processor 0x0000000100 [0x514f0014]
+[    0.004429] [      T0] Detected PIPT I-cache on CPU2
+[    0.004458] [      T0] GICv3: CPU2: found redistributor 200 region 0:0x0000000016100000
+[    0.004528] [      T0] GICv3: CPU2: using allocated LPI pending table @0x0000000880340000
+[    0.004618] [      T0] CPU2: Booted secondary processor 0x0000000200 [0x514f0014]
+[    0.005689] [      T0] Detected PIPT I-cache on CPU3
+[    0.005719] [      T0] GICv3: CPU3: found redistributor 300 region 0:0x0000000016140000
+[    0.005788] [      T0] GICv3: CPU3: using allocated LPI pending table @0x0000000880350000
+[    0.005878] [      T0] CPU3: Booted secondary processor 0x0000000300 [0x514f0014]
+[    0.006488] [      T0] Detected PIPT I-cache on CPU4
+[    0.006520] [      T0] GICv3: CPU4: found redistributor 400 region 0:0x0000000016180000
+[    0.006588] [      T0] GICv3: CPU4: using allocated LPI pending table @0x0000000880360000
+[    0.006677] [      T0] CPU4: Booted secondary processor 0x0000000400 [0x514f0014]
+[    0.007270] [      T0] Detected PIPT I-cache on CPU5
+[    0.007304] [      T0] GICv3: CPU5: found redistributor 500 region 0:0x00000000161c0000
+[    0.007372] [      T0] GICv3: CPU5: using allocated LPI pending table @0x0000000880370000
+[    0.007460] [      T0] CPU5: Booted secondary processor 0x0000000500 [0x514f0014]
+[    0.009490] [      T0] Detected PIPT I-cache on CPU6
+[    0.009572] [      T0] GICv3: CPU6: found redistributor 10000 region 0:0x0000000016200000
+[    0.009683] [      T0] GICv3: CPU6: using allocated LPI pending table @0x0000000880380000
+[    0.009852] [      T0] CPU6: Booted secondary processor 0x0000010000 [0x513f0014]
+[    0.010594] [      T0] Detected PIPT I-cache on CPU7
+[    0.010654] [      T0] GICv3: CPU7: found redistributor 10100 region 0:0x0000000016240000
+[    0.010753] [      T0] GICv3: CPU7: using allocated LPI pending table @0x0000000880390000
+[    0.010909] [      T0] CPU7: Booted secondary processor 0x0000010100 [0x513f0014]
+[    0.010996] [      T1] smp: Brought up 1 node, 8 CPUs
+[    0.011054] [      T1] SMP: Total of 8 processors activated.
+[    0.011057] [      T1] CPU: All CPU(s) started at EL1
+[    0.011059] [      T1] CPU features: detected: Branch Target Identification
+[    0.011063] [      T1] CPU features: detected: ARMv8.4 Translation Table Level
+[    0.011066] [      T1] CPU features: detected: Instruction cache invalidation not required for I/D coherence
+[    0.011069] [      T1] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.011073] [      T1] CPU features: detected: Common not Private translations
+[    0.011075] [      T1] CPU features: detected: CRC32 instructions
+[    0.011078] [      T1] CPU features: detected: Data independent timing control (DIT)
+[    0.011081] [      T1] CPU features: detected: E0PD
+[    0.011083] [      T1] CPU features: detected: Enhanced Counter Virtualization
+[    0.011086] [      T1] CPU features: detected: Enhanced Counter Virtualization (CNTPOFF)
+[    0.011089] [      T1] CPU features: detected: Enhanced Privileged Access Never
+[    0.011092] [      T1] CPU features: detected: Enhanced Virtualization Traps
+[    0.011095] [      T1] CPU features: detected: Fine Grained Traps
+[    0.011098] [      T1] CPU features: detected: Generic authentication (architected QARMA5 algorithm)
+[    0.011101] [      T1] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.011104] [      T1] CPU features: detected: LSE atomic instructions
+[    0.011107] [      T1] CPU features: detected: Privileged Access Never
+[    0.011109] [      T1] CPU features: detected: PMUv3
+[    0.011111] [      T1] CPU features: detected: RAS Extension Support
+[    0.011114] [      T1] CPU features: detected: RASv1p1 Extension Support
+[    0.011117] [      T1] CPU features: detected: Random Number Generator
+[    0.011119] [      T1] CPU features: detected: Speculation barrier (SB)
+[    0.011122] [      T1] CPU features: detected: Stage-2 Force Write-Back
+[    0.011124] [      T1] CPU features: detected: TLB range maintenance instructions
+[    0.011127] [      T1] CPU features: detected: XNX
+[    0.011130] [      T1] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.011185] [      T1] alternatives: applying system-wide alternatives
+[    0.014127] [      T1] CPU features: detected: Activity Monitors Unit (AMU) on CPU0-7
+[    0.014134] [      T1] CPU features: detected: Hardware dirty bit management on CPU0-7
+[    0.014561] [      T1] Memory: 15097532K/15665612K available (27648K kernel code, 10988K rwdata, 19276K rodata, 4608K init, 2715K bss, 508524K reserved, 45056K cma-reserved)
+[    0.014684] [      T1] devtmpfs: initialized
+[    0.020933] [      T1] posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.020961] [      T1] futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.021050] [      T1] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.021053] [      T1] 0 pages in range for non-PLT usage
+[    0.021054] [      T1] 507920 pages in range for PLT usage
+[    0.022615] [      T1] DMI: not present or invalid.
+[    0.023613] [      T1] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.024007] [      T1] DMA: preallocated 2048 KiB GFP_KERNEL pool for atomic allocations
+[    0.024223] [      T1] DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.024232] [      T1] audit: initializing netlink subsys (disabled)
+[    0.024264] [     T62] audit: type=2000 audit(0.020:1): state=initialized audit_enabled=0 res=1
+[    0.025741] [      T1] thermal_sys: Registered thermal governor 'step_wise'
+[    0.025742] [      T1] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.025764] [      T1] cpuidle: using governor menu
+[    0.025804] [      T1] NET: Registered PF_QIPCRTR protocol family
+[    0.025855] [      T1] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.025925] [      T1] ASID allocator initialised with 65536 entries
+[    0.026814] [      T1] Serial: AMBA PL011 UART driver
+[    0.029010] [      T1] printk: legacy console [ramoops-1] enabled
+[    0.029694] [      T1] pstore: Registered ramoops as persistent store backend
+[    0.029700] [      T1] ramoops: using 0x400000@0xc2000000, ecc: 0
+[    0.030532] [      T1] CPUidle PSCI: Initialized CPU PM domain topology using OSI mode
+[    0.036187] [      T1] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.036197] [      T1] /soc@0/display-subsystem@ae00000/phy@ae95000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.036206] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae95000
+[    0.036219] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.036231] [      T1] /soc@0/display-subsystem@ae00000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.036239] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    0.036248] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    0.036261] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0
+[    0.036274] [      T1] /soc@0/display-subsystem@ae00000/phy@ae97000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.036282] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae97000
+[    0.036295] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae95000
+[    0.036307] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.036320] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    0.036328] [      T1] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae96000
+[    0.036352] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae96000
+[    0.036365] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0
+[    0.036386] [      T1] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    0.036398] [      T1] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.036412] [      T1] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    0.036421] [      T1] /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    0.036431] [      T1] /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.036443] [      T1] /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.036456] [      T1] /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    0.036465] [      T1] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@af54000
+[    0.036475] [      T1] /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.036487] [      T1] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    0.036603] [      T1] /soc@0/isp@ad27000: Fixed dependency cycle(s) with /soc@0/cci@ac7b000/i2c-bus@0/camera@56
+[    0.036615] [      T1] /soc@0/cci@ac7b000/i2c-bus@0/camera@56: Fixed dependency cycle(s) with /soc@0/isp@ad27000
+[    0.036636] [      T1] /soc@0/isp@ad27000: Fixed dependency cycle(s) with /soc@0/cci@ac7c000/i2c-bus@0/camera@31
+[    0.036653] [      T1] /soc@0/cci@ac7c000/i2c-bus@0/camera@31: Fixed dependency cycle(s) with /soc@0/isp@ad27000
+[    0.036751] [      T1] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@af54000
+[    0.036762] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    0.036814] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    0.037683] [      T1] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae95000
+[    0.038022] [      T1] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae97000
+[    0.038370] [      T1] /soc@0/tmc@1004f000: Fixed dependency cycle(s) with /soc@0/ctcu@10001000
+[    0.038378] [      T1] /soc@0/tmc@10048000: Fixed dependency cycle(s) with /soc@0/ctcu@10001000
+[    0.038386] [      T1] /soc@0/replicator@1004e000: Fixed dependency cycle(s) with /soc@0/tmc@10048000
+[    0.038417] [      T1] /soc@0/tmc@1004f000: Fixed dependency cycle(s) with /soc@0/replicator@1004e000
+[    0.038425] [      T1] /soc@0/ctcu@10001000: Fixed dependency cycle(s) with /soc@0/tmc@1004f000
+[    0.038433] [      T1] /soc@0/replicator@1004e000: Fixed dependency cycle(s) with /soc@0/tmc@1004f000
+[    0.038463] [      T1] /soc@0/tmc@10048000: Fixed dependency cycle(s) with /soc@0/replicator@1004e000
+[    0.038471] [      T1] /soc@0/ctcu@10001000: Fixed dependency cycle(s) with /soc@0/tmc@10048000
+[    0.038499] [      T1] /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/stm@10002000
+[    0.038522] [      T1] /soc@0/stm@10002000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+[    0.038542] [      T1] /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/tpda@10004000
+[    0.038563] [      T1] /soc@0/tpda@10004000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+[    0.038571] [      T1] /soc@0/tpdm@1000f000: Fixed dependency cycle(s) with /soc@0/tpda@10004000
+[    0.038579] [      T1] /soc@0/tpda@10004000: Fixed dependency cycle(s) with /soc@0/tpdm@1000f000
+[    0.038622] [      T1] /soc@0/funnel@10b04000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+[    0.038634] [      T1] /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/funnel@10b04000
+[    0.038643] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+[    0.038664] [      T1] /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.038679] [      T1] /soc@0/replicator@1004e000: Fixed dependency cycle(s) with /soc@0/replicator@10046000
+[    0.038687] [      T1] /soc@0/replicator@10046000: Fixed dependency cycle(s) with /soc@0/replicator@1004e000
+[    0.038695] [      T1] /soc@0/replicator@10b06000: Fixed dependency cycle(s) with /soc@0/replicator@10046000
+[    0.038724] [      T1] /soc@0/replicator@10046000: Fixed dependency cycle(s) with /soc@0/replicator@10b06000
+[    0.038889] [      T1] /soc@0/tpda@10803000: Fixed dependency cycle(s) with /soc@0/tpdm@10800000
+[    0.038897] [      T1] /soc@0/tpdm@10800000: Fixed dependency cycle(s) with /soc@0/tpda@10803000
+[    0.038930] [      T1] /soc@0/funnel@10804000: Fixed dependency cycle(s) with /soc@0/tpda@10803000
+[    0.038938] [      T1] /soc@0/tpda@10803000: Fixed dependency cycle(s) with /soc@0/funnel@10804000
+[    0.038971] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/funnel@10804000
+[    0.038981] [      T1] /soc@0/funnel@10804000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.039012] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@1082c000
+[    0.039026] [      T1] /soc@0/tpdm@1082c000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.039054] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@10841000
+[    0.039068] [      T1] /soc@0/tpdm@10841000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.039102] [      T1] /soc@0/tpda@10851000: Fixed dependency cycle(s) with /soc@0/tpdm@1084e000
+[    0.039110] [      T1] /soc@0/tpdm@1084e000: Fixed dependency cycle(s) with /soc@0/tpda@10851000
+[    0.039144] [      T1] /soc@0/tpda@10851000: Fixed dependency cycle(s) with /soc@0/tpdm@1084f000
+[    0.039152] [      T1] /soc@0/tpdm@1084f000: Fixed dependency cycle(s) with /soc@0/tpda@10851000
+[    0.039185] [      T1] /soc@0/tpda@10851000: Fixed dependency cycle(s) with /soc@0/tpdm@10850000
+[    0.039194] [      T1] /soc@0/tpdm@10850000: Fixed dependency cycle(s) with /soc@0/tpda@10851000
+[    0.039227] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpda@10851000
+[    0.039234] [      T1] /soc@0/tpda@10851000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.039273] [      T1] /soc@0/tpda@10986000: Fixed dependency cycle(s) with /soc@0/tpdm@10980000
+[    0.039281] [      T1] /soc@0/tpdm@10980000: Fixed dependency cycle(s) with /soc@0/tpda@10986000
+[    0.039314] [      T1] /soc@0/funnel@10987000: Fixed dependency cycle(s) with /soc@0/tpda@10986000
+[    0.039322] [      T1] /soc@0/tpda@10986000: Fixed dependency cycle(s) with /soc@0/funnel@10987000
+[    0.039354] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/funnel@10987000
+[    0.039366] [      T1] /soc@0/funnel@10987000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.039393] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a3000
+[    0.039411] [      T1] /soc@0/tpdm@109a3000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.039435] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a4000
+[    0.039453] [      T1] /soc@0/tpdm@109a4000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.039479] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a5000
+[    0.039495] [      T1] /soc@0/tpdm@109a5000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.039520] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a6000
+[    0.039537] [      T1] /soc@0/tpdm@109a6000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.039562] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a7000
+[    0.039579] [      T1] /soc@0/tpdm@109a7000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.039602] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a8000
+[    0.039621] [      T1] /soc@0/tpdm@109a8000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.039643] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a9000
+[    0.039663] [      T1] /soc@0/tpdm@109a9000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.039684] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109aa000
+[    0.039705] [      T1] /soc@0/tpdm@109aa000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.039733] [      T1] /soc@0/tpdm@109d0000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.039741] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109d0000
+[    0.039798] [      T1] /soc@0/tmc@10b05000: Fixed dependency cycle(s) with /soc@0/funnel@10b04000
+[    0.039806] [      T1] /soc@0/funnel@10b04000: Fixed dependency cycle(s) with /soc@0/tmc@10b05000
+[    0.039830] [      T1] /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/funnel@10b04000
+[    0.039841] [      T1] /soc@0/funnel@10b04000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+[    0.039856] [      T1] /soc@0/replicator@10b06000: Fixed dependency cycle(s) with /soc@0/tmc@10b05000
+[    0.039864] [      T1] /soc@0/tmc@10b05000: Fixed dependency cycle(s) with /soc@0/replicator@10b06000
+[    0.039945] [      T1] /soc@0/tpdm@10b0d000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+[    0.039953] [      T1] /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b0d000
+[    0.039961] [      T1] /soc@0/tpdm@10b0c000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+[    0.039969] [      T1] /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b0c000
+[    0.039976] [      T1] /soc@0/tpdm@10b0b000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+[    0.039984] [      T1] /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b0b000
+[    0.039991] [      T1] /soc@0/tpdm@10b0a000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+[    0.039999] [      T1] /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b0a000
+[    0.040007] [      T1] /soc@0/tpdm@10b09000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+[    0.040014] [      T1] /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b09000
+[    0.040165] [      T1] /soc@0/interrupt-controller@16000000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@16000000
+[    0.040195] [      T1] /soc@0/ufs@1d84000: Fixed dependency cycle(s) with /soc@0/phy@1d80000
+[    0.040204] [      T1] /soc@0/phy@1d80000: Fixed dependency cycle(s) with /soc@0/ufs@1d84000
+[    0.058135] [      T1] /soc@0/rsc@16500000/regulators-0: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-0/bob2
+[    0.058149] [      T1] /soc@0/rsc@16500000/regulators-0: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-0/bob1
+[    0.058258] [      T1] /soc@0/rsc@16500000/regulators-1: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-1/smps1
+[    0.058455] [      T1] /soc@0/rsc@16500000/regulators-3: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-3/smps3
+[    0.058564] [      T1] /soc@0/rsc@16500000/regulators-1: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-4/smps7
+[    0.058574] [      T1] /soc@0/rsc@16500000/regulators-4: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-1/smps1
+[    0.058584] [      T1] /soc@0/rsc@16500000/regulators-4: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-4/smps7
+[    0.060037] [      T1] /tpdm-cdsp-llm: Fixed dependency cycle(s) with /soc@0/tpda@10986000
+[    0.060045] [      T1] /soc@0/tpda@10986000: Fixed dependency cycle(s) with /tpdm-cdsp-llm
+[    0.060183] [      T1] /tpdm-cdsp-llm2: Fixed dependency cycle(s) with /soc@0/tpda@10986000
+[    0.060190] [      T1] /soc@0/tpda@10986000: Fixed dependency cycle(s) with /tpdm-cdsp-llm2
+[    0.060325] [      T1] /tpdm-modem1: Fixed dependency cycle(s) with /soc@0/tpda@10803000
+[    0.060332] [      T1] /soc@0/tpda@10803000: Fixed dependency cycle(s) with /tpdm-modem1
+[    0.060991] [      T1] /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@43: Fixed dependency cycle(s) with /pmic-glink/connector@0
+[    0.061005] [      T1] /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@43
+[    0.061101] [      T1] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /pmic-glink/connector@0
+[    0.061117] [      T1] /soc@0/usb@a600000: Fixed dependency cycle(s) with /pmic-glink/connector@0
+[    0.061139] [      T1] /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.061265] [      T1] /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    0.061282] [      T1] /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@42: Fixed dependency cycle(s) with /pmic-glink/connector@1
+[    0.061295] [      T1] /pmic-glink/connector@1: Fixed dependency cycle(s) with /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@42
+[    0.061305] [      T1] /soc@0/usb@a600000: Fixed dependency cycle(s) with /pmic-glink/connector@1
+[    0.061515] [      T1] /pmic-glink/connector@1: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    0.062574] [      T1] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.062581] [      T1] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.062587] [      T1] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.062593] [      T1] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.062598] [      T1] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.062604] [      T1] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.062609] [      T1] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.062615] [      T1] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.063080] [      T1] raid6: using neon recovery algorithm
+[    0.066632] [      T1] iommu: Default domain type: Translated
+[    0.066638] [      T1] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.070274] [      T1] SCSI subsystem initialized
+[    0.070310] [      T1] libata version 3.00 loaded.
+[    0.070392] [      T1] usbcore: registered new interface driver usbfs
+[    0.070406] [      T1] usbcore: registered new interface driver hub
+[    0.070417] [      T1] usbcore: registered new device driver usb
+[    0.070936] [      T1] pps_core: LinuxPPS API ver. 1 registered
+[    0.070942] [      T1] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.070949] [      T1] PTP clock support registered
+[    0.071008] [      T1] EDAC MC: Ver: 3.0.0
+[    0.071197] [      T1] scmi_core: SCMI protocol bus registered
+[    0.071644] [      T1] FPGA manager framework
+[    0.071666] [      T1] Advanced Linux Sound Architecture Driver Initialized.
+[    0.071851] [      T1] Bluetooth: Core ver 2.22
+[    0.071862] [      T1] NET: Registered PF_BLUETOOTH protocol family
+[    0.071867] [      T1] Bluetooth: HCI device and connection manager initialized
+[    0.071873] [      T1] Bluetooth: HCI socket layer initialized
+[    0.071878] [      T1] Bluetooth: L2CAP socket layer initialized
+[    0.071885] [      T1] Bluetooth: SCO socket layer initialized
+[    0.071987] [      T1] vgaarb: loaded
+[    0.072148] [      T1] clocksource: Switched to clocksource arch_sys_counter
+[    0.073756] [      T1] NET: Registered PF_INET protocol family
+[    0.073838] [      T1] IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.076907] [      T1] tcp_listen_portaddr_hash hash table entries: 8192 (order: 5, 131072 bytes, linear)
+[    0.076995] [      T1] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.077003] [      T1] TCP established hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.077659] [      T1] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.078932] [      T1] TCP: Hash tables configured (established 131072 bind 65536)
+[    0.078957] [      T1] UDP hash table entries: 8192 (order: 7, 524288 bytes, linear)
+[    0.079353] [      T1] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.079456] [      T1] RPC: Registered named UNIX socket transport module.
+[    0.079462] [      T1] RPC: Registered udp transport module.
+[    0.079467] [      T1] RPC: Registered tcp transport module.
+[    0.079472] [      T1] RPC: Registered tcp-with-tls transport module.
+[    0.079478] [      T1] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.079795] [      T1] PCI: CLS 0 bytes, default 64
+[    0.079835] [     T75] Unpacking initramfs...
+[    0.088481] [      T1] Initialise system trusted keyrings
+[    0.088556] [      T1] workingset: timestamp_bits=42 (anon: 37) max_order=22 bucket_order=0 (anon: 0)
+[    0.088665] [      T1] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.088747] [      T1] NFS: Registering the id_resolver key type
+[    0.088754] [      T1] Key type id_resolver registered
+[    0.088759] [      T1] Key type id_legacy registered
+[    0.088768] [      T1] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.088774] [      T1] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.089030] [      T1] Key type asymmetric registered
+[    0.089035] [      T1] Asymmetric key parser 'x509' registered
+[    0.089048] [      T1] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 240)
+[    0.089054] [      T1] io scheduler mq-deadline registered
+[    0.089060] [      T1] io scheduler kyber registered
+[    0.089073] [      T1] io scheduler bfq registered
+[    0.089144] [      T1] xor: measuring software checksum speed
+[    0.089506] [      T1]    eor3            : 36631 MB/sec
+[    0.090112] [      T1]    32regs          : 21820 MB/sec
+[    0.090712] [      T1]    8regs           : 22030 MB/sec
+[    0.090717] [      T1] xor: using function: eor3 (36631 MB/sec)
+[    0.097476] [      T1] raid6: int64x1  gen()  3884 MB/s
+[    0.102709] [      T1] raid6: int64x2  gen()  5015 MB/s
+[    0.107211] [      T1] raid6: int64x4  gen()  5829 MB/s
+[    0.113204] [      T1] raid6: int64x8  gen()  4378 MB/s
+[    0.115955] [      T1] raid6: neonx1   gen()  9547 MB/s
+[    0.118361] [      T1] raid6: neonx2   gen() 10919 MB/s
+[    0.120648] [      T1] raid6: neonx4   gen() 11488 MB/s
+[    0.122955] [      T1] raid6: neonx8   gen() 11389 MB/s
+[    0.122960] [      T1] raid6: using algorithm neonx4 gen() 11488 MB/s
+[    0.124364] [      T1] raid6: .... xor() 9367 MB/s, rmw enabled
+[    0.141220] [      T1] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.162229] [     T97] vreg_s1d_0p97: Setting 880000-1100000uV
+[    0.162251] [     T98] vreg_s7i_1p2: Setting 1224000-1340000uV
+[    0.162528] [     T98] vreg_s8i_0p9: Setting 900000-972000uV
+[    0.162554] [     T97] vreg_s3d_1p2: Setting 1200000-1300000uV
+[    0.162755] [     T97] vreg_s4d_0p85: Setting 500000-1036000uV
+[    0.162813] [     T98] vreg_l2i_1p2: Setting 1200000-1200000uV
+[    0.163142] [     T97] vreg_l3d_0p88: Setting 880000-920000uV
+[    0.164355] [      T1] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    0.165718] [      T1] msm_serial: driver initialized
+[    0.165987] [      T1] SuperH (H)SCI(F) driver initialized
+[    0.166139] [      T1] STM32 USART driver initialized
+[    0.171083] [      T1] loop: module loaded
+[    0.171504] [      T1] megasas: 07.734.00.00-rc1
+[    0.173713] [      T1] spmi_pmic_arb c400000.spmi: PMIC arbiter version v7 (0x70020000)
+[    0.192300] [      T1] tun: Universal TUN/TAP device driver, 1.6
+[    0.192487] [      T1] VFIO - User Level meta-driver version: 0.3
+[    0.194654] [      T1] usbcore: registered new interface driver usb-storage
+[    0.204898] [      T1] mousedev: PS/2 mouse device common for all mice
+[    0.205812] [      T1] rtc-pm8xxx c400000.spmi:pmic@0:rtc@6100: registered as rtc0
+[    0.205847] [      T1] rtc-pm8xxx c400000.spmi:pmic@0:rtc@6100: setting system clock to 1970-01-18T07:16:46 UTC (1495006)
+[    0.206231] [      T1] i2c_dev: i2c /dev entries driver
+[    0.208384] [      T1] input: pmic_pwrkey as /devices/platform/soc@0/c400000.spmi/spmi-0/0-00/c400000.spmi:pmic@0:pon@1300/c400000.spmi:pmic@0:pon@1300:pwrkey/input/input0
+[    0.208901] [      T1] input: pmic_resin as /devices/platform/soc@0/c400000.spmi/spmi-0/0-00/c400000.spmi:pmic@0:pon@1300/c400000.spmi:pmic@0:pon@1300:resin/input/input1
+[    0.220783] [      T1] Bluetooth: HCI UART driver ver 2.3
+[    0.220855] [      T1] Bluetooth: HCI UART protocol H4 registered
+[    0.220863] [      T1] Bluetooth: HCI UART protocol LL registered
+[    0.220911] [      T1] Bluetooth: HCI UART protocol Broadcom registered
+[    0.220919] [      T1] Bluetooth: HCI UART protocol QCA registered
+[    0.220927] [      T1] Bluetooth: HCI UART protocol Marvell registered
+[    0.225139] [      T1] arm-scmi arm-scmi.1.auto: Using scmi_mailbox_transport
+[    0.225145] [      T1] arm-scmi arm-scmi.1.auto: SCMI max-rx-timeout: 30ms / max-msg-size: 104bytes / max-msg: 20
+[    0.225274] [      T1] arm-scmi arm-scmi.1.auto: SCMI Notifications - Core Enabled.
+[    0.225592] [      T1] arm-scmi arm-scmi.1.auto: SCMI Protocol v2.0 'Qualcomm:' Firmware version 0x20000
+[    0.225637] [      T1] arm-scmi arm-scmi.1.auto: Enabling SCMI Quirk [quirk_perf_level_get_fc_force]
+[    0.225693] [      T1] arm-scmi arm-scmi.1.auto: Enabling SCMI Quirk [quirk_clock_rates_triplet_out_of_spec]
+[    0.232167] [      T1] cpu cpu0: EM: OPP:384000 is inefficient
+[    0.232246] [      T1] cpu cpu0: EM: created perf domain
+[    0.239937] [      T1] cpu cpu6: EM: created perf domain
+[    0.244971] [      T1] scmi-perf-domain scmi_dev.4: Initialized 2 performance domains
+[    0.245199] [      T1] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    0.245507] [      T1] clocksource: arch_mmio_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+[    0.245512] [      T1] arch-timer-mmio 16800000.timer: mmio timer running at 19.20MHz (virt)
+[    0.245575] [      T1] hid: raw HID events driver (C) Jiri Kosina
+[    0.245645] [      T1] usbcore: registered new interface driver usbhid
+[    0.245649] [      T1] usbhid: USB HID core driver
+[    0.247941] [      T1] hw perfevents: enabled with armv8_pmuv3 PMU driver, 13 (0,80000fff) counters available
+[    0.248164] [     T86] watchdog: NMI not fully supported
+[    0.248168] [     T86] watchdog: Hard watchdog permanently disabled
+[    0.250998] [      T1] Initializing XFRM netlink socket
+[    0.251014] [      T1] NET: Registered PF_INET6 protocol family
+[    0.251227] [      T1] Segment Routing with IPv6
+[    0.251235] [      T1] In-situ OAM (IOAM) with IPv6
+[    0.251255] [      T1] NET: Registered PF_PACKET protocol family
+[    0.251258] [      T1] Bluetooth: HIDP (Human Interface Emulation) ver 1.2
+[    0.251263] [      T1] Bluetooth: HIDP socket layer initialized
+[    0.251279] [      T1] Key type dns_resolver registered
+[    0.255264] [      T1] registered taskstats version 1
+[    0.255316] [      T1] Loading compiled-in X.509 certificates
+[    0.256573] [      T1] Demotion targets for Node 0: null
+[    0.256756] [      T1] Btrfs loaded, zoned=no, fsverity=no
+[    0.262802] [     T74] qcom_scm: convention: smc arm 64
+[    0.264870] [     T74] qcom_scm firmware:scm: qseecom: found qseecom with version 0x1402000
+[    0.264877] [     T74] qcom_scm firmware:scm: qseecom: untested machine, skipping
+[    0.267590] [     T74] qcom-ice 1d88000.crypto: Found QC Inline Crypto Engine (ICE) v4.0.3
+[    0.267595] [     T74] qcom-ice 1d88000.crypto: QC Hardware Key Manager (HWKM) version v2
+[    0.267646] [     T74] qcom-ice 1d88000.crypto: Not using HWKM. Supporting raw keys only.
+[    0.268923] [     T56] vreg_s1g_0p5: Setting 300000-700000uV
+[    0.269129] [     T56] vreg_s3g_1p8: Setting 1856000-2000000uV
+[    0.269356] [     T56] vreg_s4g_0p75: Setting 300000-900000uV
+[    0.269371] [     T63] vreg_s2j_1p1: Setting 1000000-1100000uV
+[    0.269476] [     T56] vreg_l1g_0p91: Setting 912000-936000uV
+[    0.269498] [     T74] arm-smmu 3da0000.iommu: probing hardware configuration...
+[    0.269502] [     T74] arm-smmu 3da0000.iommu: SMMUv2 with:
+[    0.269546] [     T74] arm-smmu 3da0000.iommu: 	stage 1 translation
+[    0.269549] [     T74] arm-smmu 3da0000.iommu: 	coherent table walk
+[    0.269551] [     T63] vreg_s3j_1p1: Setting 1000000-1100000uV
+[    0.269552] [     T74] arm-smmu 3da0000.iommu: 	stream matching with 24 register groups
+[    0.269590] [     T74] arm-smmu 3da0000.iommu: 	21 context banks (0 stage-2 only)
+[    0.269625] [     T74] arm-smmu 3da0000.iommu: 	Supported page sizes: 0x61311000
+[    0.269628] [     T74] arm-smmu 3da0000.iommu: 	Stage-1: 48-bit VA -> 36-bit IPA
+[    0.269640] [     T56] vreg_l2g_1p8: Setting 1200000-1856000uV
+[    0.269706] [     T74] arm-smmu 3da0000.iommu: 	preserved 0 boot mappings
+[    0.269746] [     T63] vreg_l1j_0p91: Setting 880000-920000uV
+[    0.269967] [     T63] vreg_l2j_1p2: Setting 1200000-1200000uV
+[    0.271805] [     T74] platform 3d00000.gpu: Adding to iommu group 0
+[    0.271891] [     T74] platform 3d37000.gmu: Adding to iommu group 1
+[    0.273441] [     T74] arm-smmu 15000000.iommu: probing hardware configuration...
+[    0.273445] [     T74] arm-smmu 15000000.iommu: SMMUv2 with:
+[    0.273457] [     T74] arm-smmu 15000000.iommu: 	stage 1 translation
+[    0.273460] [     T74] arm-smmu 15000000.iommu: 	coherent table walk
+[    0.273464] [     T74] arm-smmu 15000000.iommu: 	stream matching with 132 register groups
+[    0.273476] [     T74] arm-smmu 15000000.iommu: 	83 context banks (0 stage-2 only)
+[    0.275396] [     T74] arm-smmu 15000000.iommu: 	Supported page sizes: 0x61311000
+[    0.275399] [     T74] arm-smmu 15000000.iommu: 	Stage-1: 36-bit VA -> 36-bit IPA
+[    0.275452] [     T74] arm-smmu 15000000.iommu: 	preserved SMR mask width 0x7fff
+[    0.275503] [     T74] platform 800000.dma-controller: Adding to iommu group 2
+[    0.275545] [     T74] platform 8c0000.geniqup: Adding to iommu group 3
+[    0.275586] [     T74] platform a00000.dma-controller: Adding to iommu group 4
+[    0.275627] [     T74] platform ac0000.geniqup: Adding to iommu group 5
+[    0.275686] [     T74] platform 1dc4000.dma-controller: Adding to iommu group 6
+[    0.275736] [     T74] platform 1dfa000.crypto: Adding to iommu group 6
+[    0.275780] [     T74] platform 8804000.mmc: Adding to iommu group 7
+[    0.275817] [     T74] platform a600000.usb: Adding to iommu group 8
+[    0.275881] [     T74] platform aa00000.video-codec: Adding to iommu group 9
+[    0.275922] [     T74] platform ad27000.isp: Adding to iommu group 10
+[    0.275966] [     T74] platform 1d84000.ufs: Adding to iommu group 11
+[    0.277392] [     T74] amba 10048000.tmc: Adding to iommu group 12
+[    0.277435] [     T74] amba 1004f000.tmc: Adding to iommu group 13
+[    0.306354] [     T74] DSI PLL(0) lock failed, status=0x00000000
+[    0.306361] [     T74] PLL(0) lock failed
+[    0.306371] [     T74] disp_cc_mdss_pclk1_clk_src: orphan reparent failed: -110
+[    0.311510] [     T74] DSI PLL(0) lock failed, status=0x00000000
+[    0.311516] [     T74] PLL(0) lock failed
+[    0.311527] [     T74] disp_cc_mdss_pclk0_clk_src: orphan reparent failed: -110
+[    0.316665] [     T74] DSI PLL(0) lock failed, status=0x00000000
+[    0.316671] [     T74] PLL(0) lock failed
+[    0.316682] [     T74] disp_cc_mdss_byte1_clk_src: orphan reparent failed: -110
+[    0.321821] [     T74] DSI PLL(0) lock failed, status=0x00000000
+[    0.321826] [     T74] PLL(0) lock failed
+[    0.321836] [     T74] disp_cc_mdss_byte0_clk_src: orphan reparent failed: -110
+[    0.323228] [     T74] platform ae01000.display-controller: Adding to iommu group 14
+[    0.323405] [     T74] platform ae01000.display-controller: boot framebuffer mapped before SID switch: iova=0x00000000fc800000 size=2b00000 translated=0x00000000fc800000
+[    0.325556] [     T74] msm_dsi ae94000.dsi: Failed to create device link (0x180) with supplier ae96000.dsi for /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0
+[    0.331542] [     T74] remoteproc remoteproc0: adsp is available
+[    0.333419] [     T74] remoteproc remoteproc1: cdsp is available
+[    0.339557] [     T74] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 88e8000.phy for /pmic-glink/connector@0
+[    0.342213] [     T74] geni_i2c 884000.i2c: Bus frequency not specified, default to 100kHz.
+[    0.567034] [     T75] Freeing initrd memory: 63080K
+[    0.567130] [     T34] remoteproc remoteproc1: powering up cdsp
+[    0.567144] [     T34] remoteproc remoteproc1: Booting fw image qcom/sm8750/cdsp.mdt, size 5084
+[    0.567201] [    T132] remoteproc remoteproc0: powering up adsp
+[    0.567214] [    T132] remoteproc remoteproc0: Booting fw image qcom/sm8750/adsp.mdt, size 8364
+[    0.653873] [     T74] geni_i2c 888000.i2c: Bus frequency not specified, default to 100kHz.
+[    0.661145] [     T74] 898000.serial: ttyHS1 MMIO:0x0000000000898000 (irq = 213, base_baud = 0) is a MSM
+[    0.661231] [     T74] serial serial0: tty port ttyHS1 registered
+[    0.662348] [     T74] novatek-nvt36xxx-spi spi0.0: stock SPI CS setup/hold delays: 300 ns
+[    0.662882] [     T74] geni_i2c a94000.i2c: Bus frequency not specified, default to 100kHz.
+[    0.663260] [     T74] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0042 for /pmic-glink/connector@1
+[    0.663294] [     T74] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0043 for /pmic-glink/connector@0
+[    0.663607] [     T74] geni_i2c a98000.i2c: Bus frequency not specified, default to 100kHz.
+[    0.756923] [     T34] remoteproc remoteproc1: remote processor cdsp is now up
+[    1.197617] [    T132] remoteproc remoteproc0: remote processor adsp is now up
+[    1.255592] [    T122] PDR: Indication received from msm/adsp/charger_pd, state: 0x1fffffff, trans-id: 1
+[    1.264741] [     T13] PDR: Indication received from msm/adsp/audio_pd, state: 0x1fffffff, trans-id: 1
+[    1.264822] [     T89] qcom,apr 6800000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:3
+[    2.196816] [     T74] input: aw86927-haptics as /devices/platform/soc@0/ac0000.geniqup/a98000.i2c/i2c-6/6-005a/input/input3
+[    3.792203] [     T74] input: aw86927-haptics as /devices/platform/soc@0/ac0000.geniqup/a98000.i2c/i2c-6/6-005b/input/input4
+[    3.795450] [     T56] vreg_bob1: Setting 3032000-3992000uV
+[    3.796041] [     T63] vreg_s5f_0p5: Setting 500000-1000000uV
+[    3.796265] [     T63] vreg_l1f_0p88: Setting 880000-920000uV
+[    3.796396] [     T63] vreg_l2f_1p2: Setting 1200000-1200000uV
+[    3.796594] [     T63] vreg_l3f_1p8: Setting 1800000-1800000uV
+[    3.796656] [     T56] vreg_bob2: Setting 3000000-3000000uV
+[    3.797376] [     T56] vreg_l1b_1p8: Setting 1800000-1800000uV
+[    3.797492] [     T56] vreg_l2b_3p0: Setting 3008000-3048000uV
+[    3.797756] [     T56] vreg_l6b_1p8: Setting 1800000-3008000uV
+[    3.797858] [     T56] vreg_l7b_1p8: Setting 1800000-3008000uV
+[    3.798917] [     T74] ufshcd-qcom 1d84000.ufs: freq-table-hz property not specified
+[    3.798922] [     T74] ufshcd-qcom 1d84000.ufs: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    3.798941] [     T74] ufshcd-qcom 1d84000.ufs: ufshcd_populate_vreg: Unable to find vccq2-supply regulator, assuming enabled
+[    3.807399] [     T74] ufshcd-qcom 1d84000.ufs: MCQ resource not found in device tree
+[    3.807404] [     T74] ufshcd-qcom 1d84000.ufs: MCQ mode is disabled, err=-19
+[    3.807408] [     T74] scsi host0: ufshcd
+[    3.840644] [     T96] scsi 0:0:0:49488: Well-known LUN    SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    3.840783] [     T56] sdhci_msm 8804000.mmc: Got CD GPIO
+[    3.841272] [     T96] scsi 0:0:0:49476: Well-known LUN    SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    3.841885] [     T96] scsi 0:0:0:49456: Well-known LUN    SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    3.842563] [     T96] scsi 0:0:0:0: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    3.843190] [     T63] sd 0:0:0:0: [sda] 123871232 4096-byte logical blocks: (507 GB/473 GiB)
+[    3.843200] [     T96] scsi 0:0:0:1: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    3.844157] [     T74] novatek-nvt36xxx-spi spi0.0: stock SPI CS setup/hold delays: 300 ns
+[    3.844250] [     T63] sd 0:0:0:0: [sda] Write Protect is off
+[    3.844255] [     T63] sd 0:0:0:0: [sda] Mode Sense: 00 32 00 10
+[    3.844271] [     T74] input: NVTCapacitiveTouchScreen as /devices/platform/soc@0/ac0000.geniqup/a90000.spi/spi_master/spi0/spi0.0/input/input5
+[    3.844345] [     T74] novatek-nvt36xxx-spi spi0.0: registered NVT36xxx touchscreen as panel follower
+[    3.844384] [     T97] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    3.844392] [     T97] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    3.844399] [     T97] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    3.844403] [     T97] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    3.844413] [     T97] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    3.844502] [    T153] Bluetooth: hci0: setting up wcn7850
+[    3.846302] [     T63] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    3.846327] [     T63] sd 0:0:0:0: [sda] Preferred minimum I/O size 524288 bytes
+[    3.846331] [     T63] sd 0:0:0:0: [sda] Optimal transfer size 524288 bytes
+[    3.846790] [     T96] scsi 0:0:0:2: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    3.847812] [    T181] sd 0:0:0:1: [sdb] 5120 4096-byte logical blocks: (21.0 MB/20.0 MiB)
+[    3.849824] [    T181] sd 0:0:0:1: [sdb] Write Protect is off
+[    3.849827] [    T181] sd 0:0:0:1: [sdb] Mode Sense: 00 32 00 10
+[    3.852867] [    T181] sd 0:0:0:1: [sdb] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    3.852891] [    T181] sd 0:0:0:1: [sdb] Preferred minimum I/O size 524288 bytes
+[    3.852895] [    T181] sd 0:0:0:1: [sdb] Optimal transfer size 524288 bytes
+[    3.855357] [     T96] scsi 0:0:0:3: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    3.856389] [    T180] sd 0:0:0:2: [sdc] 5120 4096-byte logical blocks: (21.0 MB/20.0 MiB)
+[    3.857410] [    T180] sd 0:0:0:2: [sdc] Write Protect is off
+[    3.857413] [    T180] sd 0:0:0:2: [sdc] Mode Sense: 00 32 00 10
+[    3.859448] [    T180] sd 0:0:0:2: [sdc] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    3.859471] [    T180] sd 0:0:0:2: [sdc] Preferred minimum I/O size 524288 bytes
+[    3.859475] [    T180] sd 0:0:0:2: [sdc] Optimal transfer size 524288 bytes
+[    3.860945] [     T96] scsi 0:0:0:4: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    3.861997] [     T98] sd 0:0:0:3: [sdd] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+[    3.864012] [     T98] sd 0:0:0:3: [sdd] Write Protect is off
+[    3.864016] [     T98] sd 0:0:0:3: [sdd] Mode Sense: 00 32 00 10
+[    3.866179] [     T98] sd 0:0:0:3: [sdd] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    3.866228] [     T98] sd 0:0:0:3: [sdd] Preferred minimum I/O size 524288 bytes
+[    3.866231] [     T98] sd 0:0:0:3: [sdd] Optimal transfer size 524288 bytes
+[    3.866598] [     T96] scsi 0:0:0:5: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    3.866608] [    T182] sd 0:0:0:4: [sde] 1048576 4096-byte logical blocks: (4.29 GB/4.00 GiB)
+[    3.867633] [    T182] sd 0:0:0:4: [sde] Write Protect is off
+[    3.867636] [    T182] sd 0:0:0:4: [sde] Mode Sense: 00 32 00 10
+[    3.869725] [    T182] sd 0:0:0:4: [sde] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    3.870760] [    T182] sd 0:0:0:4: [sde] Preferred minimum I/O size 524288 bytes
+[    3.870764] [    T182] sd 0:0:0:4: [sde] Optimal transfer size 524288 bytes
+[    3.872378] [     T56] mmc0: SDHCI controller on 8804000.mmc [8804000.mmc] using ADMA 64-bit
+[    3.876167] [     T56] sd 0:0:0:5: [sdf] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+[    3.876331] [     T74] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier a600000.usb for /pmic-glink/connector@1
+[    3.876341] [     T74] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier a600000.usb for /pmic-glink/connector@0
+[    3.877216] [     T56] sd 0:0:0:5: [sdf] Write Protect is off
+[    3.877221] [     T56] sd 0:0:0:5: [sdf] Mode Sense: 00 32 00 10
+[    3.879366] [     T56] sd 0:0:0:5: [sdf] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    3.879426] [     T56] sd 0:0:0:5: [sdf] Preferred minimum I/O size 524288 bytes
+[    3.879430] [     T56] sd 0:0:0:5: [sdf] Optimal transfer size 524288 bytes
+[    3.879822] [     T63]  sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15 sda16 sda17
+[    3.880087] [     T63] sd 0:0:0:0: [sda] Attached SCSI disk
+[    3.883225] [      T1] input: gpio-keys as /devices/platform/gpio-keys/input/input6
+[    3.883399] [      T1] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    3.883929] [      T1] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    3.884030] [      T1] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    3.884053] [      T1] clk: Not disabling unused clocks
+[    3.884056] [      T1] PM: genpd: Not disabling unused power domains
+[    3.884070] [      T1] ALSA device list:
+[    3.884074] [      T1]   No soundcards found.
+[    3.884102] [     T86] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    3.884106] [     T86] cfg80211: failed to load regulatory.db
+[    3.889366] [    T181]  sdb: sdb1 sdb2 sdb3 sdb4 sdb5
+[    3.889465] [    T181] sd 0:0:0:1: [sdb] Attached SCSI disk
+[    3.891471] [    T180]  sdc: sdc1 sdc2 sdc3 sdc4 sdc5
+[    3.891569] [    T180] sd 0:0:0:2: [sdc] Attached SCSI disk
+[    3.897372] [     T98]  sdd: sdd1 sdd2 sdd3
+[    3.897466] [     T98] sd 0:0:0:3: [sdd] Attached SCSI disk
+[    3.897868] [    T182]  sde: sde1 sde2 sde3 sde4 sde5 sde6 sde7 sde8 sde9 sde10 sde11 sde12 sde13 sde14 sde15 sde16 sde17 sde18 sde19 sde20 sde21 sde22 sde23 sde24 sde25 sde26 sde27 sde28 sde29 sde30 sde31 sde32 sde33 sde34 sde35 sde36 sde37 sde38 sde39 sde40 sde41 sde42 sde43 sde44 sde45 sde46 sde47 sde48 sde49 sde50 sde51 sde52 sde53 sde54 sde55 sde56 sde57 sde58 sde59 sde60 sde61 sde62 sde63 sde64 sde65 sde66 sde67 sde68 sde69 sde70 sde71 sde72 sde73 sde74 sde75 sde76 sde77 sde78
+[    3.899192] [    T182] sd 0:0:0:4: [sde] Attached SCSI disk
+[    3.908598] [     T56]  sdf: sdf1 sdf2 sdf3 sdf4 sdf5
+[    3.908717] [     T56] sd 0:0:0:5: [sdf] Attached SCSI disk
+[    3.944263] [     T81] mmc0: new high speed SDXC card at address b368
+[    3.944413] [     T81] mmcblk0: mmc0:b368 CBADS 58.6 GiB
+[    3.945348] [     T81]  mmcblk0: p1
+[    4.170020] [     T97] qcom-pcie 1c00000.pcie: iATU: unroll T, 8 ob, 8 ib, align 4K, limit 1024G
+[    4.370599] [     T97] qcom-pcie 1c00000.pcie: PCIe Gen.3 x2 link up
+[    4.370966] [     T97] qcom-pcie 1c00000.pcie: PCI host bridge to bus 0000:00
+[    4.370987] [     T97] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    4.371005] [     T97] pci_bus 0000:00: root bus resource [io  0x0000-0xfffff]
+[    4.371022] [     T97] pci_bus 0000:00: root bus resource [mem 0x40300000-0x63ffffff]
+[    4.371039] [     T97] pci_bus 0000:00: root bus resource [mem 0x400000000-0x6ffffffff]
+[    4.371126] [     T97] pci 0000:00:00.0: [17cb:011c] type 01 class 0x060400 PCIe Root Port
+[    4.371164] [     T97] pci 0000:00:00.0: BAR 0 [mem 0x00000000-0x00000fff]
+[    4.371184] [     T97] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    4.371204] [     T97] pci 0000:00:00.0:   bridge window [io  0x0000-0x0fff]
+[    4.371221] [     T97] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+[    4.371244] [     T97] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+[    4.371318] [     T97] pci 0000:00:00.0: PME# supported from D0 D3hot D3cold
+[    4.372287] [     T97] pci 0000:00:00.0: Adding to iommu group 15
+[    4.379498] [     T97] pci 0000:01:00.0: [17cb:110e] type 00 class 0x028000 PCIe Endpoint
+[    4.379863] [     T97] pci 0000:01:00.0: BAR 0 [mem 0x00000000-0x001fffff 64bit]
+[    4.379900] [     T97] pci 0000:01:00.0: BAR 2 [mem 0x00000000-0x00007fff 64bit]
+[    4.380678] [     T97] pci 0000:01:00.0: PME# supported from D0 D3hot D3cold
+[    4.381548] [     T97] pci 0000:01:00.0: Adding to iommu group 15
+[    4.388376] [     T97] pci 0000:01:00.0: ASPM: default states L0s L1
+[    4.388575] [     T97] pci 0000:00:00.0: bridge window [io  0x1000-0x0fff] to [bus 01-ff] add_size 1000
+[    4.388603] [     T97] pci 0000:00:00.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 01-ff] add_size 200000 add_align 100000
+[    4.388636] [     T97] pci 0000:00:00.0: bridge window [mem 0x40300000-0x405fffff]: assigned
+[    4.388657] [     T97] pci 0000:00:00.0: bridge window [mem 0x400000000-0x4001fffff 64bit pref]: assigned
+[    4.388677] [     T97] pci 0000:00:00.0: BAR 0 [mem 0x40600000-0x40600fff]: assigned
+[    4.388698] [     T97] pci 0000:00:00.0: bridge window [io  0x1000-0x1fff]: assigned
+[    4.388722] [     T97] pci 0000:01:00.0: BAR 0 [mem 0x40400000-0x405fffff 64bit]: assigned
+[    4.388837] [     T97] pci 0000:01:00.0: BAR 2 [mem 0x40300000-0x40307fff 64bit]: assigned
+[    4.388953] [     T97] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    4.388970] [     T97] pci 0000:00:00.0:   bridge window [io  0x1000-0x1fff]
+[    4.388988] [     T97] pci 0000:00:00.0:   bridge window [mem 0x40300000-0x405fffff]
+[    4.389007] [     T97] pci 0000:00:00.0:   bridge window [mem 0x400000000-0x4001fffff 64bit pref]
+[    4.389029] [     T97] pci_bus 0000:00: resource 4 [io  0x0000-0xfffff]
+[    4.389046] [     T97] pci_bus 0000:00: resource 5 [mem 0x40300000-0x63ffffff]
+[    4.389062] [     T97] pci_bus 0000:00: resource 6 [mem 0x400000000-0x6ffffffff]
+[    4.389078] [     T97] pci_bus 0000:01: resource 0 [io  0x1000-0x1fff]
+[    4.389093] [     T97] pci_bus 0000:01: resource 1 [mem 0x40300000-0x405fffff]
+[    4.389110] [     T97] pci_bus 0000:01: resource 2 [mem 0x400000000-0x4001fffff 64bit pref]
+[    4.414608] [     T97] pcieport 0000:00:00.0: PME: Signaling with IRQ 234
+[    4.415160] [     T97] pcieport 0000:00:00.0: AER: enabled with IRQ 234
+[    4.416706] [     T97] ath12k_wifi7_pci 0000:01:00.0: BAR 0 [mem 0x40400000-0x405fffff 64bit]: assigned
+[    4.416825] [     T97] ath12k_wifi7_pci 0000:01:00.0: enabling device (0000 -> 0002)
+[    4.416901] [     T97] ath12k_wifi7_pci 0000:01:00.0: Wi-Fi 7 Hardware name: peach hw2.0
+[    4.420170] [     T97] ath12k_wifi7_pci 0000:01:00.0: MSI vectors: 32
+[    4.476663] [     T97] mhi mhi0: Requested to power ON
+[    4.476677] [     T97] mhi mhi0: Power on setup success
+[    4.548305] [    T179] mhi mhi0: Wait for device to enter SBL or Mission mode
+[    6.348762] [    T153] Bluetooth: hci0: QCA Product ID   :0x00000021
+[    6.348795] [    T153] Bluetooth: hci0: QCA SOC Version  :0x40210200
+[    6.348811] [    T153] Bluetooth: hci0: QCA ROM Version  :0x00000200
+[    6.348825] [    T153] Bluetooth: hci0: QCA Patch Version:0x00006d58
+[    6.348841] [    T153] Bluetooth: hci0: QCA controller version 0x02000200
+[    6.348857] [    T153] Bluetooth: hci0: QCA Downloading qca/brhbtfw20.tlv
+[    6.372261] [     T89] qcom-apm gprsvc:service:2:3: CMD timeout for [1001021] opcode
+[    6.374195] [     T89] platform 6800000.remoteproc:glink-edge:gpr:service@3:dais: Adding to iommu group 16
+[    6.376354] [     T89] qcom,apr 6800000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:7
+[    6.404559] [     T74] rx_macro 6ac0000.codec: Driver needs fixing: Unsorted reg_defaults, sorting the copy
+[    6.421068] [     T74] qcom-soundwire 7630000.soundwire: dout-ports (0) mismatch with controller (1)
+[    6.423768] [     T74] wcd939x_codec audio-codec: bound sdw:2:0:0217:010e:00:4 (ops wcd_sdw_component_ops)
+[    6.423777] [     T74] wcd939x_codec audio-codec: bound sdw:3:0:0217:010e:00:3 (ops wcd_sdw_component_ops)
+[    6.426637] [     T74] wsa_macro 6aa0000.codec: Driver needs fixing: Unsorted reg_defaults, sorting the copy
+[    6.427845] [     T74] wsa_macro 6b00000.codec: Driver needs fixing: Unsorted reg_defaults, sorting the copy
+[    6.429137] [     T74] snd-sc8280xp sound: ASoC: Parent card not yet available, widget card binding deferred
+[    6.466752] [     T74] ALSA: Control name 'stream0.vol_ctrl0 MultiMedia1 Playback Volume' truncated to 'stream0.vol_ctrl0 MultiMedia1 Playback Volu'
+[    6.466830] [     T74] ALSA: Control name 'stream1.vol_ctrl1 MultiMedia2 Playback Volume' truncated to 'stream1.vol_ctrl1 MultiMedia2 Playback Volu'
+[    6.469925] [     T74] input: Lenovo-Y700-Gen4 Headset Jack as /devices/platform/sound/sound/card0/input7
+[    7.648447] [     T97] ath12k_wifi7_pci 0000:01:00.0: failed to set mhi state: POWER_ON(2)
+[    7.648484] [     T97] ath12k_wifi7_pci 0000:01:00.0: failed to start mhi: -110
+[    7.648501] [     T97] ath12k_wifi7_pci 0000:01:00.0: failed to power up :-110
+[    7.648901] [     T97] ath12k_wifi7_pci 0000:01:00.0: failed to create soc 0 core: -110
+[    7.648922] [     T97] ath12k_wifi7_pci 0000:01:00.0: unable to create hw group
+[    7.648936] [     T97] ath12k_wifi7_pci 0000:01:00.0: failed to init core: -110
+[    7.664459] [     T97] ath12k_wifi7_pci 0000:01:00.0: probe with driver ath12k_wifi7_pci failed with error -110
+[    7.672651] [      T1] Freeing unused kernel memory: 4608K
+[    7.672810] [      T1] Run /init as init process
+[    7.672823] [      T1]   with arguments:
+[    7.672833] [      T1]     /init
+[    7.672842] [      T1]   with environment:
+[    7.672851] [      T1]     HOME=/
+[    7.672860] [      T1]     TERM=linux
+[    7.672869] [      T1]     elden_root=LABEL=linux
+[    7.705060] [      T1] [init] root fs type=tmpfs on_initramfs=1
+[    7.706887] [      T1] [init] sleep policy: mem_sleep=[s2idle] deep
+[    7.707646] [      T1] [init] disk root requested: LABEL=linux
+[    7.961112] [      T1] [init] resolved LABEL=linux -> /dev/sda17
+[    7.962487] [      T1] [init] root fstype: ext4
+[    7.962515] [      T1] [init] DBG mount start: dev=/dev/sda17 fstype=ext4 target=/newroot cmdline_elden_root=LABEL=linux
+[    7.976982] [    T264] EXT4-fs (sda17): mounted filesystem e9c4b307-f508-4ba8-811f-026847ef1578 r/w with ordered data mode. Quota mode: none.
+[    7.979048] [      T1] [init] DBG mount ok: 13 mounts; newroot has 22 entries
+[    7.980966] [      T1] [init] trace fd opened on newroot/var/tmp/elden-init-trace.log
+[    7.981002] [      T1] [init] switching root to /dev/sda17 (/init)
+[    7.982860] [      T1] [init] DBG newinit: /init size=35461 sha=2d1137f76d99 shebang=#!/bin/sh
+[    8.016430] [      T1] [init] root fs type=ext2/ext3 on_initramfs=0
+[    8.023029] [      T1] [init] sleep policy: mem_sleep=[s2idle] deep
+[    8.429374] [    T332] [camera] loaded system_heap
+[    8.438757] [    T332] [camera] loaded camcc-sm8750
+[    8.444774] [    T332] [camera] loaded cambistmclkcc-sm8750
+[    8.449936] [    T332] [camera] loaded i2c-qcom-cci
+[    8.455602] [    T373] camera_ldo1: Bringing 1200000uV into 1128000-1128000uV
+[    8.459516] [    T373] camera_ldo2: Bringing 1200000uV into 1288000-1288000uV
+[    8.463455] [    T373] camera_ldo3: Bringing 2800000uV into 2816000-2816000uV
+[    8.467542] [    T373] camera_ldo4: Bringing 2800000uV into 2824000-2824000uV
+[    8.471660] [    T373] camera_ldo5: Bringing 2800000uV into 2808000-2808000uV
+[    8.477473] [    T373] camera_ldo7: Bringing 2800000uV into 1800000-1800000uV
+[    8.481871] [    T332] [camera] loaded wl2868c-regulator
+[    8.485768] [    T381] mc: Linux media interface: v0.10
+[    8.492493] [    T381] videodev: Linux video capture interface: v2.00
+[    8.508123] [    T332] [camera] loaded qcom-camss
+[    8.512216] [    T332] [camera] loaded leds-qcom-flash
+[    8.515509] [    T332] [camera] loaded gt9764
+[    8.569273] [    T332] [camera] loaded s5kjns
+[    8.622551] [    T332] [camera] loaded gc08a8
+[    8.626425] [    T332] [camera] done: 1 media, 17 video nodes
+[    8.720009] [    T423] /usr/local/sbin/payload-modules-load.sh: 30: 
+[    8.720013] [    T423] Bad substitution
+
+[    8.720229] [      T1] [init] WARNING: payload-modules-load failed/timed out
+[    8.721095] [      T1] [init] Alpine rootfs up, kernel 7.3.6-debug-vk189-suspend-ga6726a2def8f
+[    8.736200] [    T450] printk: legacy console [ttyGS0] enabled
+[    8.738271] [    T430] configfs-gadget.g1 gadget.0: HOST MAC 02:1e:5e:ed:e1:02
+[    8.738277] [    T430] configfs-gadget.g1 gadget.0: MAC 02:1e:5e:ed:e1:01
+[    8.764858] [      T1] [init] systemd mode: handing PID1 to /sbin/init
+[    8.767571] [    T430] [usb-gadget] bound to a600000.usb
+[    8.777186] [    T428] [init] usb0 up: 192.168.7.1, ssh root@192.168.7.1 (no password)
+[    8.791775] [      T1] systemd[1]: System time advanced to built-in epoch: Thu 2026-11-05 23:40:21 CST
+[    8.795260] [      T1] systemd[1]: systemd 262.2-1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +LIBARCHIVE)
+[    8.795284] [      T1] systemd[1]: Detected architecture arm64.
+[    8.881011] [      T1] systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+[    8.980660] [      T1] systemd[1]: Queued start job for default target graphical.target.
+[    8.999103] [      T1] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[    8.999505] [      T1] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[    8.999853] [      T1] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[    9.000097] [      T1] systemd[1]: Created slice user.slice - User and Session Slice.
+[    9.000173] [      T1] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[    9.000227] [      T1] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[    9.000299] [      T1] systemd[1]: proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point skipped, unmet condition check ConditionPathExists=/proc/sys/fs/binfmt_misc
+[    9.000326] [      T1] systemd[1]: Expecting device dev-ttyGS0.device - /dev/ttyGS0...
+[    9.000364] [      T1] systemd[1]: Reached target imports.target - Image Downloads.
+[    9.000418] [      T1] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[    9.000451] [      T1] systemd[1]: Reached target slices.target - Slice Units.
+[    9.000489] [      T1] systemd[1]: Reached target swap.target - Swaps.
+[    9.001346] [      T1] systemd[1]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+[    9.002028] [      T1] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[    9.002934] [      T1] systemd[1]: Listening on systemd-factory-reset.socket - Factory Reset Management.
+[    9.003045] [      T1] systemd[1]: Listening on systemd-hostnamed.socket - Hostname Service Socket.
+[    9.003153] [      T1] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[    9.003254] [      T1] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[    9.004225] [      T1] systemd[1]: Listening on systemd-mute-console.socket - Console Output Muting Service Socket.
+[    9.004348] [      T1] systemd[1]: Listening on systemd-oomd.socket - Userspace Out-Of-Memory (OOM) Killer Socket.
+[    9.004419] [      T1] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-os
+[    9.004447] [      T1] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    9.004516] [      T1] systemd[1]: Listening on systemd-resolved-monitor.socket - Resolve Monitor Varlink Socket.
+[    9.004599] [      T1] systemd[1]: Listening on systemd-resolved-varlink.socket - Resolve Service Varlink Socket.
+[    9.005369] [      T1] systemd[1]: Listening on systemd-sysinstall.socket - System Install Tool.
+[    9.005465] [      T1] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    9.005569] [      T1] systemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.
+[    9.005658] [      T1] systemd[1]: Listening on systemd-userdbd.socket - User Database Manager Socket.
+[    9.006601] [      T1] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[    9.007167] [      T1] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[    9.007681] [      T1] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[    9.008420] [      T1] systemd[1]: Starting conf2-compile.service - KYSDK CONF2 COMPILE CONFIG FILE...
+[    9.011243] [      T1] systemd[1]: Starting fake-hwclock-load.service - Restore the current clock...
+[    9.011712] [      T1] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[    9.011786] [      T1] systemd[1]: modprobe@configfs.service - Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[    9.011810] [      T1] systemd[1]: modprobe@drm.service - Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[    9.011832] [      T1] systemd[1]: modprobe@efi_pstore.service - Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore
+[    9.012209] [      T1] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[    9.012286] [      T1] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    9.013791] [      T1] systemd[1]: Starting systemd-journald.service - Journal Service...
+[    9.014665] [      T1] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[    9.014692] [      T1] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[    9.014714] [      T1] systemd[1]: systemd-pcrosseparator.service - TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+[    9.014761] [      T1] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+[    9.014775] [      T1] systemd[1]: systemd-pcrnvdone.service - TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+[    9.014789] [      T1] systemd[1]: systemd-pcrproduct.service - TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[    9.015189] [      T1] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[    9.015607] [      T1] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    9.018354] [    T533] fuse: init (API version 7.46)
+[    9.018804] [      T1] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[    9.028557] [      T1] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[    9.028622] [      T1] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[    9.028673] [      T1] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[    9.028816] [      T1] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    9.028931] [      T1] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[    9.029150] [      T1] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[    9.029573] [      T1] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[    9.030025] [      T1] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[    9.030530] [      T1] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[    9.030882] [      T1] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[    9.032569] [    T534] systemd-journald[534]: Collecting audit messages is disabled.
+[    9.034308] [      T1] systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[    9.034815] [      T1] systemd[1]: fake-hwclock-load.service: Deactivated successfully.
+[    9.034939] [      T1] systemd[1]: Finished fake-hwclock-load.service - Restore the current clock.
+[    9.035002] [      T1] systemd[1]: systemd-fsck-root.service - File System Check on Root Device skipped, unmet condition check ConditionPathIsReadWrite=!/
+[    9.035353] [      T1] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[    9.041349] [      T1] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[    9.052937] [      T1] systemd[1]: Started systemd-journald.service - Journal Service.
+[    9.068399] [    T549] EXT4-fs (sda17): re-mounted e9c4b307-f508-4ba8-811f-026847ef1578.
+[    9.075845] [    T534] systemd-journald[534]: Received client request to flush runtime journal.
+[    9.113883] [    T534] systemd-journald[534]: /var/log/journal/63060d1578094016ad09168f8ddca062/system.journal: Realtime clock jumped backwards relative to last journal entry, rotating.
+[    9.113895] [    T534] systemd-journald[534]: Rotating system journal.
+[    9.830500] [    T614]  cs_system_cfg: CoreSight Configuration manager initialised
+[    9.835328] [    T613] coresight cti_sys0: CTI initialized
+[    9.836660] [    T613] coresight cti_sys1: CTI initialized
+[    9.837266] [    T611] coresight stm0: STM32 initialized
+[    9.892167] [    T609] qcomtee: QTEE version 5.2.0
+[    9.931589] [    T616] qcom,fastrpc 32300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: no reserved DMA memory for FASTRPC
+[    9.948840] [    T616] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@1: Adding to iommu group 17
+[    9.996831] [    T616] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@2: Adding to iommu group 18
+[   10.008263] [    T608] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0042 for /pmic-glink/connector@1
+[   10.010346] [    T616] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 19
+[   10.010912] [    T616] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 20
+[   10.011469] [    T616] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@5: Adding to iommu group 21
+[   10.011976] [    T616] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@6: Adding to iommu group 22
+[   10.018602] [    T616] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@7: Adding to iommu group 23
+[   10.019304] [    T616] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@8: Adding to iommu group 24
+[   10.021124] [    T616] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@13: Adding to iommu group 25
+[   10.033039] [    T616] qcom,fastrpc 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned reserved memory node adsp-rpc-remote-heap
+[   10.033138] [    T608] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0043 for /pmic-glink/connector@0
+[   10.044259] [    T616] platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 26
+[   10.054688] [    T616] platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 27
+[   10.061671] [    T616] platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@5: Adding to iommu group 28
+[   10.064760] [     T74] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops)
+[   10.064775] [     T74] msm_dpu ae01000.display-controller: bound ae96000.dsi (ops dsi_ops)
+[   10.072887] [     T74] msm_dpu ae01000.display-controller: bound af54000.displayport-controller (ops msm_dp_display_comp_ops)
+[   10.074041] [     T74] adreno 3d00000.gpu: supply vdd not found, using dummy regulator
+[   10.076943] [    T616] platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@6: Adding to iommu group 29
+[   10.077246] [     T74] adreno 3d00000.gpu: supply vddcx not found, using dummy regulator
+[   10.079483] [    T616] platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@7: Adding to iommu group 30
+[   10.081629] [    T616] platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@8: Adding to iommu group 31
+[   10.132614] [     T74] msm_dpu ae01000.display-controller: bound 3d00000.gpu (ops a3xx_ops)
+[   10.133106] [     T74] [drm:dpu_kms_hw_init:1173] dpu hardware revision:0xc0000000
+[   10.133342] [     T74] msm_dpu ae01000.display-controller: boot framebuffer mapped before SID switch: iova=0x00000000fc800000 size=2b00000 translated=0x00000000fc800000
+[   10.133383] [     T74] msm_dpu ae01000.display-controller: [drm] reserved boot framebuffer IOVA 0xfc800000+0x2b00000
+[   10.144213] [     T74] [drm] Initialized msm 1.13.0 for ae01000.display-controller on minor 0
+[   10.144676] [     T74] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/gen80000_sqe.fw from new location
+[   10.145172] [     T74] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/gen80000_gmu.bin from new location
+[   10.145329] [     T74] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/gen80000_aqe.fw from new location
+[   10.145800] [     T74] [drm] Loaded GMU firmware v5.1.25
+[   10.191604] [     T74] msm_dsi ae94000.dsi: timing 1904x3040@165Hz clk=1064606 htot=2068 vtot=3120 -> h_total=336 ha=[32..286] v_total=3120 (bonded=1 dsc=1 wide=1)
+[   10.191907] [     T74] msm_dsi ae96000.dsi: timing 1904x3040@165Hz clk=1064606 htot=2068 vtot=3120 -> h_total=336 ha=[32..286] v_total=3120 (bonded=1 dsc=1 wide=1)
+[   10.416263] [     T74] novatek-nvt36xxx-spi spi0.0: panel prepared: scheduling firmware upload
+[   10.417807] [     T74] Console: switching to colour frame buffer device 119x95
+[   10.417838] [    T382] novatek-nvt36xxx-spi spi0.0: host-downloading 4 partitions with cascade auto-copy
+[   10.417843] [    T382] novatek-nvt36xxx-spi spi0.0: NT36536 identification: engineering reset
+[   10.436583] [    T382] novatek-nvt36xxx-spi spi0.0: trim ID 15 0e 00 23 65 03
+[   10.436756] [    T382] novatek-nvt36xxx-spi spi0.0: NT36536 hardware cascade=1 strap=02
+[   10.436762] [    T382] novatek-nvt36xxx-spi spi0.0: chip identified: starting firmware download
+[   10.438273] [     T74] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[   10.561621] [   T1352] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[   10.625906] [    T382] novatek-nvt36xxx-spi spi0.0: firmware SRAM transfer complete
+[   10.626012] [    T382] novatek-nvt36xxx-spi spi0.0: cascade auto-copy complete
+[   10.626247] [    T382] novatek-nvt36xxx-spi spi0.0: firmware boot-ready asserted
+[   10.636745] [    T382] novatek-nvt36xxx-spi spi0.0: firmware version 1a.01 event protocol f1 PID 6097
+[   10.652520] [    T534] systemd-journald[534]: /var/log/journal/63060d1578094016ad09168f8ddca062/user-1001.journal: Realtime clock jumped backwards relative to last journal entry, rotating.
+[   11.106978] [   T1753] input: ydotoold virtual device as /devices/virtual/input/input8
+[   11.246870] [   T1919] input: ydotoold virtual device as /devices/virtual/input/input9
+[   11.247137] [   T1780]  MultiMedia2 Playback: ASoC: no backend DAIs enabled for MultiMedia2 Playback, possibly missing ALSA mixer-based routing or UCM profile
+[   11.270862] [   T1782]  MultiMedia3 Capture: ASoC: FE MultiMedia3 Capture is not ready hw_free
+[   11.270886] [   T1782]  MultiMedia3 Capture: ASoC error (-22): at dpcm_run_update_startup() on MultiMedia3 Capture
+[   12.063584] [   T2429] loop0: detected capacity change from 0 to 1873176
+[   12.063883] [   T2429] erofs (device loop0): mounted with root inode @ nid 55.
+[   12.065501] [   T2449] loop1: detected capacity change from 0 to 504256
+[   12.065780] [   T2449] erofs (device loop1): mounted with root inode @ nid 39.
+[   12.067409] [   T2452] loop2: detected capacity change from 0 to 453432
+[   12.067493] [   T2452] erofs (device loop2): mounted with root inode @ nid 40.
+[   12.068351] [   T2454] loop3: detected capacity change from 0 to 2097152
+[   12.068751] [   T2454] EXT4-fs (loop3): mounted filesystem 2b96c597-1e2f-5ee1-9851-c4a9fa9de36e ro without journal. Quota mode: none.
+[   12.080317] [   T2415] cgroup: Unknown subsys name 'cpuset'
+[   12.117069] [   T2415] init: init second stage started!
+[   12.117178] [   T2415] init: Unable to write -1000 to /proc/1/oom_score_adj: open() failed: Read-only file system
+[   12.128060] [   T2415] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[   12.128817] [   T2415] init: Overriding previous property 'ro.build.display.id':'generic_system-user 17 CP2A.260605.016 15885347 release-keys' with new value 'aosp_cf_arm64_only_phone-user 17 CP2A.260605.016 15885347 release-keys'
+[   12.128910] [   T2415] init: Overriding previous property 'ro.build.flavor':'generic_system-user' with new value 'aosp_cf_arm64_only_phone-user'
+[   12.128964] [   T2415] init: Overriding previous property 'ro.build.description':'generic_system-user 17 CP2A.260605.016 15885347 release-keys' with new value 'aosp_cf_arm64_only_phone-user 17 CP2A.260605.016 15885347 release-keys'
+[   12.129700] [   T2415] init: Setting product property ro.product.name to 'aosp_cf_arm64_only_phone' (from ro.product.product.name)
+[   12.129762] [   T2415] init: Setting property 'ro.build.fingerprint' to 'Lenovo/aosp_cf_arm64_only_phone/droidloom:17/CP2A.260605.016/15885347:user/release-keys'
+[   12.129824] [   T2415] init: Setting property 'ro.product.cpu.abilist' to 'arm64-v8a'
+[   12.129857] [   T2415] init: Setting property 'ro.product.cpu.abilist32' to ''
+[   12.129891] [   T2415] init: Setting property 'ro.product.cpu.abilist64' to 'arm64-v8a'
+[   12.130961] [   T2415] selinux: SELinux: Loaded file context from:
+[   12.130984] [   T2415] selinux: 		/system/etc/selinux/plat_file_contexts
+[   12.131001] [   T2415] selinux: 		/system_ext/etc/selinux/system_ext_file_contexts
+[   12.131020] [   T2415] selinux: 		/product/etc/selinux/product_file_contexts
+[   12.131038] [   T2415] selinux: 		/vendor/etc/selinux/vendor_file_contexts
+[   12.131059] [   T2415] init: Running restorecon...
+[   12.131790] [   T2415] init: Created socket '/dev/socket/property_service_for_system', mode 660, user 0, group 1000
+[   12.131883] [   T2415] init: Created socket '/dev/socket/property_service', mode 666, user 0, group 0
+[   12.131951] [   T2415] init: [libfs_mgr] vendor overlay: vndk version not defined
+[   12.133387] [   T2415] init: SetupMountNamespaces done
+[   12.134072] [   T2415] init: Forked subcontext for 'u:r:vendor_init:s0' with pid 9
+[   12.134130] [   T2415] init: Parsing file /system/etc/init/hw/init.rc...
+[   12.134206] [   T2415] init: Added '/init.environ.rc' to import list
+[   12.134238] [   T2415] init: Added '/system/etc/init/hw/init.usb.rc' to import list
+[   12.134272] [   T2415] init: Added '/init.droidloom.rc' to import list
+[   12.134300] [   T2415] init: Added '/vendor/etc/init/hw/init.droidloom.rc' to import list
+[   12.134330] [   T2415] init: Added '/system/etc/init/hw/init.usb.configfs.rc' to import list
+[   12.134364] [   T2415] init: Added '/system/etc/init/hw/init.zygote64.rc' to import list
+[   12.134700] [   T2415] init: Added '/system/etc/init/hw/init.boringssl.zygote64.rc' to import list
+[   12.134960] [   T2415] init: Added '/system/etc/init/init-perfetto.rc' to import list
+[   12.135020] [   T2415] init: Parsing file /init.environ.rc...
+[   12.135149] [   T2415] init: Parsing file /system/etc/init/hw/init.usb.rc...
+[   12.135317] [   T2415] init: Parsing file /init.droidloom.rc...
+[   12.135339] [   T2415] init: Unable to read config file '/init.droidloom.rc': open() failed: No such file or directory
+[   12.135370] [   T2415] init: Parsing file /vendor/etc/init/hw/init.droidloom.rc...
+[   12.135392] [   T2415] init: Unable to read config file '/vendor/etc/init/hw/init.droidloom.rc': open() failed: No such file or directory
+[   12.135500] [   T2415] init: Parsing file /system/etc/init/hw/init.usb.configfs.rc...
+[   12.135783] [   T2415] init: Parsing file /system/etc/init/hw/init.zygote64.rc...
+[   12.135826] [   T2415] init: Parsing file /system/etc/init/hw/init.boringssl.zygote64.rc...
+[   12.135896] [   T2415] init: Parsing file /system/etc/init/init-perfetto.rc...
+[   12.135937] [   T2415] init: Parsing directory /system/etc/init...
+[   12.135981] [   T2415] init: Parsing file /system/etc/init/aconfigd.rc...
+[   12.136098] [   T2415] init: Parsing file /system/etc/init/aisealhostservice.rc...
+[   12.136129] [   T2415] init: Parsing file /system/etc/init/android.system.suspend-service.rc...
+[   12.136180] [   T2415] init: Parsing file /system/etc/init/aoad.rc...
+[   12.136219] [   T2415] init: Parsing file /system/etc/init/apexd.rc...
+[   12.136560] [   T2415] init: Parsing file /system/etc/init/atrace.rc...
+[   12.137025] [   T2415] init: Parsing file /system/etc/init/atrace_userdebug.rc...
+[   12.137074] [   T2415] init: Parsing file /system/etc/init/audioserver.rc...
+[   12.137232] [   T2415] init: Parsing file /system/etc/init/blank_screen.rc...
+[   12.137272] [   T2415] init: Parsing file /system/etc/init/bootanim.rc...
+[   12.137308] [   T2415] init: Parsing file /system/etc/init/bootstat-debug.rc...
+[   12.137345] [   T2415] init: Parsing file /system/etc/init/bootstat.rc...
+[   12.137511] [   T2415] init: Parsing file /system/etc/init/cameraserver.rc...
+[   12.137555] [   T2415] init: Parsing file /system/etc/init/casefolding_remover.rc...
+[   12.137599] [   T2415] init: Parsing file /system/etc/init/clean_scratch_files.rc...
+[   12.137639] [   T2415] init: Parsing file /system/etc/init/cppreopts.rc...
+[   12.137790] [   T2415] init: Parsing file /system/etc/init/credstore.rc...
+[   12.137829] [   T2415] init: Parsing file /system/etc/init/dmesgd.rc...
+[   12.137878] [   T2415] init: Parsing file /system/etc/init/drmserver.rc...
+[   12.137924] [   T2415] init: Parsing file /system/etc/init/dumpstate.rc...
+[   12.137977] [   T2415] init: Parsing file /system/etc/init/flags_health_check.rc...
+[   12.138023] [   T2415] init: Parsing file /system/etc/init/gatekeeperd.rc...
+[   12.138059] [   T2415] init: Parsing file /system/etc/init/gpuservice.rc...
+[   12.138095] [   T2415] init: Parsing file /system/etc/init/gsid.rc...
+[   12.138142] [   T2415] init: Parsing file /system/etc/init/heapprofd.rc...
+[   12.138197] [   T2415] init: Parsing file /system/etc/init/hidservice.rc...
+[   12.138235] [   T2415] init: Parsing file /system/etc/init/idmap2d.rc...
+[   12.138270] [   T2415] init: Parsing file /system/etc/init/incidentd.rc...
+[   12.138298] [   T2415] init: Parsing file /system/etc/init/init-debug.rc...
+[   12.138330] [   T2415] init: Parsing file /system/etc/init/init-perfetto.rc...
+[   12.138361] [   T2415] init: Parsing file /system/etc/init/installd.rc...
+[   12.138523] [   T2415] init: Parsing file /system/etc/init/kcmdlinectrl.rc...
+[   12.139404] [   T2415] init: Parsing file /system/etc/init/kcmdlinemodprobe.rc...
+[   12.140521] [   T2415] init: Parsing file /system/etc/init/keystore2.rc...
+[   12.141676] [   T2415] init: Parsing file /system/etc/init/llkd-debuggable.rc...
+[   12.142532] [   T2415] init: Parsing file /system/etc/init/llkd.rc...
+[   12.143671] [   T2415] init: Parsing file /system/etc/init/lmkd.rc...
+[   12.144963] [   T2415] init: Parsing file /system/etc/init/logcatd.rc...
+[   12.146176] [   T2415] init: Parsing file /system/etc/init/logd.rc...
+[   12.147064] [   T2415] init: Parsing file /system/etc/init/logtagd.rc...
+[   12.147858] [   T2415] init: Parsing file /system/etc/init/lpdumpd.rc...
+[   12.148895] [   T2415] init: Parsing file /system/etc/init/mdnsd.rc...
+[   12.150024] [   T2415] init: Parsing file /system/etc/init/media.codeclist.generator.rc...
+[   12.151157] [   T2415] init: Parsing file /system/etc/init/mediaextractor.rc...
+[   12.152079] [   T2415] init: Parsing file /system/etc/init/mediametrics.rc...
+[   12.152836] [   T2415] init: Parsing file /system/etc/init/mediaserver.rc...
+[   12.153795] [   T2415] init: Parsing file /system/etc/init/misctrl.rc...
+[   12.154869] [   T2415] init: Parsing file /system/etc/init/mmd.rc...
+[   12.155964] [   T2415] init: Parsing file /system/etc/init/mtectrl.rc...
+[   12.156892] [   T2415] init: Parsing file /system/etc/init/netbpfload.rc...
+[   12.157627] [   T2415] init: Parsing file /system/etc/init/netd.rc...
+[   12.158435] [   T2415] init: Parsing file /system/etc/init/odsign.rc...
+[   12.159418] [   T2415] init: Parsing file /system/etc/init/perfetto.rc...
+[   12.160543] [   T2415] init: Parsing file /system/etc/init/pmgd.rc...
+[   12.161323] [   T2415] init: Parsing file /system/etc/init/prefetch.rc...
+[   12.161971] [   T2415] init: Parsing file /system/etc/init/prng_seeder.rc...
+[   12.162592] [   T2415] init: Parsing file /system/etc/init/profcollectd.rc...
+[   12.163357] [   T2415] init: Parsing file /system/etc/init/recovery-persist.rc...
+[   12.164212] [   T2415] init: Parsing file /system/etc/init/recovery-refresh.rc...
+[   12.164922] [   T2415] init: Parsing file /system/etc/init/rss_hwm_reset.rc...
+[   12.165494] [   T2415] init: Parsing file /system/etc/init/servicemanager.rc...
+[   12.166073] [   T2415] init: Parsing file /system/etc/init/simpleperf.rc...
+[   12.166642] [   T2415] init: Parsing file /system/etc/init/snapuserd.rc...
+[   12.167457] [   T2415] init: Parsing file /system/etc/init/storaged.rc...
+[   12.168206] [   T2415] init: Parsing file /system/etc/init/surfaceflinger.rc...
+[   12.168755] [   T2415] init: Parsing file /system/etc/init/tombstoned.rc...
+[   12.169301] [   T2415] init: Parsing file /system/etc/init/traced_perf.rc...
+[   12.169865] [   T2415] init: Parsing file /system/etc/init/tradeinmode.rc...
+[   12.170469] [   T2415] init: Parsing file /system/etc/init/uncrypt.rc...
+[   12.171233] [   T2415] init: Parsing file /system/etc/init/update_engine.rc...
+[   12.171979] [   T2415] init: Parsing file /system/etc/init/update_verifier.rc...
+[   12.172520] [   T2415] init: Parsing file /system/etc/init/usbd.rc...
+[   12.173018] [   T2415] init: Parsing file /system/etc/init/virtual_camera.hal.rc...
+[   12.173519] [   T2415] init: Parsing file /system/etc/init/vold.rc...
+[   12.174009] [   T2415] init: Parsing file /system/etc/init/wifi.rc...
+[   12.174664] [   T2415] init: Parsing file /system/etc/init/zygote_next.rc...
+[   12.175379] [   T2415] init: Parsing directory /system_ext/etc/init...
+[   12.176045] [   T2415] init: Parsing file /system_ext/etc/init/aidl_lazy_cb_test_server.rc...
+[   12.176550] [   T2415] init: Parsing file /system_ext/etc/init/aidl_lazy_test_server.rc...
+[   12.177133] [   T2415] init: Parsing file /system_ext/etc/init/android.hardware.audio.parameter_parser.example_service.rc...
+[   12.178104] [   T2415] init: Parsing file /system_ext/etc/init/android.hidl.allocator@1.0-service.rc...
+[   12.178845] [   T2415] init: Parsing file /system_ext/etc/init/hwservicemanager.rc...
+[   12.179587] [   T2415] init: Parsing file /system_ext/etc/init/rpmb_dev.system.rc...
+[   12.180242] [   T2415] init: Parsing file /system_ext/etc/init/rpmb_dev.test.system.rc...
+[   12.180783] [   T2415] init: Parsing file /system_ext/etc/init/set_adb.rc...
+[   12.181275] [   T2415] init: Parsing file /system_ext/etc/init/trusty_security_vm_launcher.rc...
+[   12.181773] [   T2415] init: Parsing directory /vendor/etc/init...
+[   12.182246] [   T2415] init: Parsing file /vendor/etc/init/allocator.rc...
+[   12.182797] [   T2415] init: Parsing file /vendor/etc/init/android.hardware.drm-service.clearkey.rc...
+[   12.183364] [   T2415] init: Parsing file /vendor/etc/init/android.hardware.health-service.example.rc...
+[   12.183845] [   T2415] init: Parsing file /vendor/etc/init/android.hardware.security.keymint-service.nonsecure.rc...
+[   12.184324] [   T2415] init: Parsing file /vendor/etc/init/droidloom-authentication.rc...
+[   12.184804] [   T2415] init: Parsing file /vendor/etc/init/droidloom-camera.rc...
+[   12.185298] [   T2415] init: Parsing file /vendor/etc/init/droidloom-composer.rc...
+[   12.185824] [   T2415] init: Added '/droidloom/ime/droidloom-home.rc' to import list
+[   12.186293] [   T2415] init: Parsing file /droidloom/ime/droidloom-home.rc...
+[   12.186829] [   T2415] init: Parsing file /vendor/etc/init/droidloom-framework.rc...
+[   12.187394] [   T2415] init: Parsing file /vendor/etc/init/droidloom-haptics.rc...
+[   12.187950] [   T2415] init: Parsing file /vendor/etc/init/droidloom-location.rc...
+[   12.188648] [   T2415] init: Parsing file /vendor/etc/init/droidloom-power.rc...
+[   12.189336] [   T2415] init: Parsing file /vendor/etc/init/droidloom-wifi.rc...
+[   12.190030] [   T2415] init: /vendor/etc/init/droidloom-wifi.rc: 16: Invalid keyword 'oneway'
+[   12.190513] [   T2415] init: Parsing file /odm/etc/init...
+[   12.190985] [   T2415] init: Unable to read config file '/odm/etc/init': open() failed: No such file or directory
+[   12.191474] [   T2415] init: Parsing directory /product/etc/init...
+[   12.191967] [   T2415] init: Parsing file /product/etc/init/init.rc...
+[   12.192973] [   T2415] init: processing action (SetupCgroups) from (<Builtin Action>:0)
+[   12.193999] [   T2415] libprocessgroup: Using system/app isolation under: /sys/fs/cgroup
+[   12.195222] [   T2415] init: processing action (early-init) from (/system/etc/init/hw/init.rc:15)
+[   12.196104] [   T2415] init: Command 'write /proc/sys/kernel/sysrq 0' action=early-init (/system/etc/init/hw/init.rc:33) took 0ms and failed: Unable to write to file '/proc/sys/kernel/sysrq': open() failed: Read-only file system
+[   12.197231] [   T2415] init: Command 'write /proc/sys/kernel/modprobe 
+[   12.197788] [   T2415] init: ' action=early-init (/system/etc/init/hw/init.rc:38) took 0ms and failed: Unable to write to file '/proc/sys/kernel/modprobe': open() failed: Read-only file system
+[   12.199805] [   T2415] init: starting service 'ueventd'...
+[   12.201064] [   T2415] libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_0
+[   12.201798] [   T2415] libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_0/pid_11
+[   12.220386] [   T2415] libprocessgroup: Compact: memory controller not found
+[   12.221008] [   T2415] libprocessgroup: Compact: memory controller not found
+[   12.221628] [   T2415] libprocessgroup: Compact: memory controller not found
+[   12.222428] [   T2415] init: ... started service 'ueventd' has pid 11
+[   12.223085] [   T2415] init: Command 'exec_start init_dev_config' action=early-init (/system/etc/init/hw/init.rc:95) took 0ms and failed: Could not start exec service: Cannot expand path: property 'ro.vendor.init_dev_config.path' doesn't exist while expanding '${ro.vendor.init_dev_config.path}': No such file or directory
+[   12.225215] [   T2415] init: starting service 'apexd-bootstrap'...
+[   12.226062] [   T2603] ueventd: ueventd started!
+[   12.226974] [   T2415] libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_0/pid_12
+[   12.227254] [   T2603] selinux: SELinux: Loaded file context from:
+[   12.227960] [   T2415] init: ... started service 'apexd-bootstrap' has pid 12
+[   12.228337] [   T2603] selinux: 		/system/etc/selinux/plat_file_contexts
+[   12.228338] [   T2603] selinux: 		/system_ext/etc/selinux/system_ext_file_contexts
+[   12.228339] [   T2603] selinux: 		/product/etc/selinux/product_file_contexts
+[   12.228340] [   T2603] selinux: 		/vendor/etc/selinux/vendor_file_contexts
+[   12.229114] [   T2603] ueventd: Parsing file /system/etc/ueventd.rc...
+[   12.229902] [   T2415] init: SVC_EXEC service 'apexd-bootstrap' pid 12 (uid 0 gid 1000+0 context default) started; waiting...
+[   12.230482] [   T2603] ueventd: Added '/vendor/etc/ueventd.rc' to import list
+[   12.234866] [   T2603] ueventd: Added '/odm/etc/ueventd.rc' to import list
+[   12.235708] [   T2603] ueventd: Parsing file /vendor/etc/ueventd.rc...
+[   12.236501] [   T2603] ueventd: Unable to read config file '/vendor/etc/ueventd.rc': open() failed: No such file or directory
+[   12.238057] [   T2603] ueventd: Parsing file /odm/etc/ueventd.rc...
+[   12.238862] [   T2603] ueventd: Unable to read config file '/odm/etc/ueventd.rc': open() failed: No such file or directory
+[   12.240574] [   T2603] ueventd: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[   12.241486] [   T2603] ueventd: [libfstab] ReadDefaultFstab(): failed to find device default fstab
+[   12.243931] [   T2603] ueventd: Coldboot took 0 seconds
+[   12.256172] [   T2604] apexd: Started. subcommand = --bootstrap
+[   12.256582] [   T2632] input: ydotoold virtual device as /devices/virtual/input/input10
+[   12.256673] [   T2604] erofs (device 0:92): mounted with root inode @ nid 36.
+[   12.258258] [   T2603] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[   12.262159] [   T2604] apexd: File-backed mount is enabled (detected via test mount)
+[   12.262519] [   T2603] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+[   12.263778] [   T2604] cutils-trace: Error opening trace file: No such file or directory (2)
+[   12.267572] [   T2604] apexd-bootstrap: Scanning /system/apex for pre-installed ApexFiles
+[   12.269038] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.adbd.apex
+[   12.270427] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.adservices.apex
+[   12.271627] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.apex.cts.shim.apex
+[   12.272593] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.appsearch.apex
+[   12.276300] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.art.apex
+[   12.277490] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.bt.apex
+[   12.278484] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.cellbroadcast.apex
+[   12.278486] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.configinfrastructure.apex
+[   12.278487] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.conscrypt.apex
+[   12.278489] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.crashrecovery.apex
+[   12.278490] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.devicelock.apex
+[   12.278491] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.extservices.apex
+[   12.278492] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.healthfitness.apex
+[   12.278494] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.i18n.apex
+[   12.278495] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.ipsec.apex
+[   12.278496] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.media.apex
+[   12.278497] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.media.swcodec.apex
+[   12.278499] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.mediaprovider.apex
+[   12.278500] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.neuralnetworks.apex
+[   12.278501] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.nfcservices.apex
+[   12.278503] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.npumanager.apex
+[   12.278504] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.ondevicepersonalization.apex
+[   12.278505] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.os.statsd.apex
+[   12.278506] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.permission.apex
+[   12.278507] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.profiling.apex
+[   12.278508] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.resolv.apex
+[   12.278510] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.rkpd.apex
+[   12.278511] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.runtime.apex
+[   12.278512] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.scheduling.apex
+[   12.278513] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.sdkext.apex
+[   12.278514] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.telephonycore.apex
+[   12.278515] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.tethering.apex
+[   12.278516] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.tzdata.apex
+[   12.278533] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.uprobestats.apex
+[   12.278534] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.uwb.apex
+[   12.278535] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.virt.apex
+[   12.278536] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.webapp.apex
+[   12.278538] [   T2604] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.wifi.apex
+[   12.278539] [   T2604] apexd-bootstrap: Scanning /system_ext/apex for pre-installed ApexFiles
+[   12.278573] [   T2604] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.compos.apex
+[   12.278574] [   T2604] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.hardware.biometrics.face.virtual.apex
+[   12.278578] [   T2604] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.hardware.biometrics.fingerprint.virtual.apex
+[   12.278579] [   T2604] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v31.apex
+[   12.278580] [   T2604] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v32.apex
+[   12.278581] [   T2604] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v33.apex
+[   12.278582] [   T2604] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v34.apex
+[   12.278584] [   T2604] apexd-bootstrap: Scanning /product/apex for pre-installed ApexFiles
+[   12.278591] [   T2604] apexd-bootstrap: /product/apex does not exist. Skipping
+[   12.278592] [   T2604] apexd-bootstrap: Scanning /vendor/apex for pre-installed ApexFiles
+[   12.279835] [   T2604] apexd-bootstrap: Found pre-installed APEX /vendor/apex/com.android.hardware.audio.droidloom.apex
+[   12.279839] [   T2604] apexd-bootstrap: Scanning /odm/apex for pre-installed ApexFiles
+[   12.279849] [   T2604] apexd-bootstrap: /odm/apex does not exist. Skipping
+[   12.310514] [   T2604] apexd-bootstrap: Successfully scanned 46 preinstalled APEXes duration=42ms
+[   12.310879] [   T2604] apexd-bootstrap: No sessions to revert/activate.
+[   12.312698] [   T2604] apexd-bootstrap: Successfully scanned 0 data APEXes duration=0ms
+[   12.314899] [   T2780] apexd-bootstrap: Failed to open device-mapper: No such file or directory
+[   12.315203] [   T2750] apexd-bootstrap: Failed to create a new loop device. Retrying...: Failed to LOOP_CONFIGURE: Device or resource busy
+[   12.315265] [   T2765] apexd-bootstrap: Failed to create a new loop device. Retrying...: Failed to LOOP_CONFIGURE: Device or resource busy
+[   12.315539] [   T2753] loop4: detected capacity change from 0 to 60536
+[   12.315733] [   T2770] loop5: detected capacity change from 0 to 2424
+[   12.315837] [   T2753] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop4/queue/scheduler: Read-only file system
+[   12.316340] [   T2792] loop31: detected capacity change from 0 to 13704
+[   12.316386] [   T2792] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop31/queue/scheduler: Read-only file system
+[   12.316406] [   T2792] apexd-bootstrap: Failed to open /sys/block/loop31/queue/nr_requests: Read-only file system
+[   12.316978] [   T2780] loop30: detected capacity change from 0 to 11840
+[   12.317009] [   T2780] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop30/queue/scheduler: Read-only file system
+[   12.317018] [   T2780] apexd-bootstrap: Failed to open /sys/block/loop30/queue/nr_requests: Read-only file system
+[   12.317107] [   T2770] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop5/queue/scheduler: Read-only file system
+[   12.319111] [   T2753] apexd-bootstrap: Failed to open /sys/block/loop4/queue/nr_requests: Read-only file system
+[   12.319229] [   T2770] apexd-bootstrap: Failed to open /sys/block/loop5/queue/nr_requests: Read-only file system
+[   12.320846] [   T2784] loop21: detected capacity change from 0 to 76456
+[   12.320874] [   T2784] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop21/queue/scheduler: Read-only file system
+[   12.320884] [   T2784] apexd-bootstrap: Failed to open /sys/block/loop21/queue/nr_requests: Read-only file system
+[   12.321276] [   T2766] loop6: detected capacity change from 0 to 536
+[   12.321303] [   T2765] apexd-bootstrap: Failed to create a new loop device. Retrying...: Failed to LOOP_CONFIGURE: Device or resource busy
+[   12.321354] [   T2766] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop6/queue/scheduler: Read-only file system
+[   12.321361] [   T2766] apexd-bootstrap: Failed to open /sys/block/loop6/queue/nr_requests: Read-only file system
+[   12.321419] [   T2755] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop36/queue/scheduler: Read-only file system
+[   12.321428] [   T2755] apexd-bootstrap: Failed to open /sys/block/loop36/queue/nr_requests: Read-only file system
+[   12.321544] [   T2749] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop28/queue/scheduler: Read-only file system
+[   12.321551] [   T2749] apexd-bootstrap: Failed to open /sys/block/loop28/queue/nr_requests: Read-only file system
+[   12.321598] [   T2747] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop7/queue/scheduler: Read-only file system
+[   12.321605] [   T2747] apexd-bootstrap: Failed to open /sys/block/loop7/queue/nr_requests: Read-only file system
+[   12.321737] [   T2762] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop10/queue/scheduler: Read-only file system
+[   12.321753] [   T2762] apexd-bootstrap: Failed to open /sys/block/loop10/queue/nr_requests: Read-only file system
+[   12.322254] [   T2788] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop26/queue/scheduler: Read-only file system
+[   12.322265] [   T2788] apexd-bootstrap: Failed to open /sys/block/loop26/queue/nr_requests: Read-only file system
+[   12.322294] [   T2781] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop17/queue/scheduler: Read-only file system
+[   12.322304] [   T2781] apexd-bootstrap: Failed to open /sys/block/loop17/queue/nr_requests: Read-only file system
+[   12.324545] [   T2753] EXT4-fs (loop4): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.324556] [   T2792] EXT4-fs (loop31): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.324662] [   T2769] erofs (device 0:93): mounted with root inode @ nid 39.
+[   12.324670] [   T2780] EXT4-fs (loop30): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.326025] [   T2788] EXT4-fs (loop26): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.326031] [   T2747] EXT4-fs (loop7): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.326353] [   T2775] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop13/queue/scheduler: Read-only file system
+[   12.326414] [   T2786] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop23/queue/scheduler: Read-only file system
+[   12.326427] [   T2786] apexd-bootstrap: Failed to open /sys/block/loop23/queue/nr_requests: Read-only file system
+[   12.326457] [   T2775] apexd-bootstrap: Failed to open /sys/block/loop13/queue/nr_requests: Read-only file system
+[   12.326874] [   T2762] EXT4-fs (loop10): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.326883] [   T2749] EXT4-fs (loop28): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.327009] [   T2752] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop29/queue/scheduler: Read-only file system
+[   12.327019] [   T2752] apexd-bootstrap: Failed to open /sys/block/loop29/queue/nr_requests: Read-only file system
+[   12.327147] [   T2787] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop24/queue/scheduler: Read-only file system
+[   12.327325] [   T2771] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop34/queue/scheduler: Read-only file system
+[   12.327930] [   T2772] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop27/queue/scheduler: Read-only file system
+[   12.328166] [   T2772] apexd-bootstrap: Failed to open /sys/block/loop27/queue/nr_requests: Read-only file system
+[   12.328295] [   T2784] EXT4-fs (loop21): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.329076] [   T2775] EXT4-fs (loop13): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.329369] [   T2752] EXT4-fs (loop29): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.329371] [   T2755] EXT4-fs (loop36): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.329467] [   T2766] EXT4-fs (loop6): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.333204] [   T2770] EXT4-fs (loop5): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.333325] [   T2774] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop12/queue/scheduler: Read-only file system
+[   12.333359] [   T2774] apexd-bootstrap: Failed to open /sys/block/loop12/queue/nr_requests: Read-only file system
+[   12.333459] [   T2754] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop35/queue/scheduler: Read-only file system
+[   12.333480] [   T2754] apexd-bootstrap: Failed to open /sys/block/loop35/queue/nr_requests: Read-only file system
+[   12.333513] [   T2786] EXT4-fs (loop23): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.333974] [   T2789] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop25/queue/scheduler: Read-only file system
+[   12.333991] [   T2789] apexd-bootstrap: Failed to open /sys/block/loop25/queue/nr_requests: Read-only file system
+[   12.334366] [   T2781] EXT4-fs (loop17): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.334410] [   T2754] EXT4-fs (loop35): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.334604] [   T2787] apexd-bootstrap: Failed to open /sys/block/loop24/queue/nr_requests: Read-only file system
+[   12.334652] [   T2757] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop42/queue/scheduler: Read-only file system
+[   12.335128] [   T2771] apexd-bootstrap: Failed to open /sys/block/loop34/queue/nr_requests: Read-only file system
+[   12.335188] [   T2779] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop20/queue/scheduler: Read-only file system
+[   12.335208] [   T2779] apexd-bootstrap: Failed to open /sys/block/loop20/queue/nr_requests: Read-only file system
+[   12.335307] [   T2777] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop15/queue/scheduler: Read-only file system
+[   12.335323] [   T2777] apexd-bootstrap: Failed to open /sys/block/loop15/queue/nr_requests: Read-only file system
+[   12.335403] [   T2774] EXT4-fs (loop12): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.335775] [   T2765] apexd-bootstrap: Failed to create a new loop device. Retrying...: Failed to LOOP_CONFIGURE: Device or resource busy
+[   12.335783] [   T2783] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop19/queue/scheduler: Read-only file system
+[   12.335798] [   T2783] apexd-bootstrap: Failed to open /sys/block/loop19/queue/nr_requests: Read-only file system
+[   12.339190] [   T2757] apexd-bootstrap: Failed to open /sys/block/loop42/queue/nr_requests: Read-only file system
+[   12.339395] [   T2779] EXT4-fs (loop20): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.339395] [   T2787] EXT4-fs (loop24): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.339395] [   T2777] EXT4-fs (loop15): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.340247] [   T2751] apexd-bootstrap: Failed to create a new loop device. Retrying...: Failed to LOOP_CONFIGURE: Device or resource busy
+[   12.340976] [   T2797] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop44/queue/scheduler: Read-only file system
+[   12.340984] [   T2761] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop39/queue/scheduler: Read-only file system
+[   12.340996] [   T2761] apexd-bootstrap: Failed to open /sys/block/loop39/queue/nr_requests: Read-only file system
+[   12.341141] [   T2756] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop43/queue/scheduler: Read-only file system
+[   12.341170] [   T2756] apexd-bootstrap: Failed to open /sys/block/loop43/queue/nr_requests: Read-only file system
+[   12.341245] [   T2783] EXT4-fs (loop19): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.341268] [   T2771] EXT4-fs (loop34): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.341983] [   T2797] apexd-bootstrap: Failed to open /sys/block/loop44/queue/nr_requests: Read-only file system
+[   12.342168] [   T2772] EXT4-fs (loop27): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.342170] [   T2789] EXT4-fs (loop25): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.342175] [   T2790] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop32/queue/scheduler: Read-only file system
+[   12.342182] [   T2750] apexd-bootstrap: Failed to create a new loop device. Retrying...: Failed to LOOP_CONFIGURE: Device or resource busy
+[   12.342264] [   T2790] apexd-bootstrap: Failed to open /sys/block/loop32/queue/nr_requests: Read-only file system
+[   12.342442] [   T2778] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop16/queue/scheduler: Read-only file system
+[   12.342461] [   T2778] apexd-bootstrap: Failed to open /sys/block/loop16/queue/nr_requests: Read-only file system
+[   12.342616] [   T2757] EXT4-fs (loop42): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.342778] [   T2759] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop38/queue/scheduler: Read-only file system
+[   12.343085] [   T2759] apexd-bootstrap: Failed to open /sys/block/loop38/queue/nr_requests: Read-only file system
+[   12.343352] [   T2790] EXT4-fs (loop32): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.344764] [   T2761] EXT4-fs (loop39): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.345082] [   T2759] EXT4-fs (loop38): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.345156] [   T2763] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop40/queue/scheduler: Read-only file system
+[   12.345725] [   T2765] apexd-bootstrap: Failed to create a new loop device. Retrying...: Failed to LOOP_CONFIGURE: Device or resource busy
+[   12.345883] [   T2778] EXT4-fs (loop16): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.345912] [   T2776] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop14/queue/scheduler: Read-only file system
+[   12.346884] [   T2791] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop33/queue/scheduler: Read-only file system
+[   12.346900] [   T2791] apexd-bootstrap: Failed to open /sys/block/loop33/queue/nr_requests: Read-only file system
+[   12.346940] [   T2756] EXT4-fs (loop43): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.347083] [   T2751] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop46/queue/scheduler: Read-only file system
+[   12.347317] [   T2748] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop8/queue/scheduler: Read-only file system
+[   12.347329] [   T2748] apexd-bootstrap: Failed to open /sys/block/loop8/queue/nr_requests: Read-only file system
+[   12.347338] [   T2782] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop18/queue/scheduler: Read-only file system
+[   12.347358] [   T2773] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop11/queue/scheduler: Read-only file system
+[   12.347367] [   T2773] apexd-bootstrap: Failed to open /sys/block/loop11/queue/nr_requests: Read-only file system
+[   12.347410] [   T2785] apexd-bootstrap: Failed to create a new loop device. Retrying...: Failed to LOOP_CONFIGURE: Device or resource busy
+[   12.347528] [   T2767] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop41/queue/scheduler: Read-only file system
+[   12.347582] [   T2763] apexd-bootstrap: Failed to open /sys/block/loop40/queue/nr_requests: Read-only file system
+[   12.347719] [   T2795] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop45/queue/scheduler: Read-only file system
+[   12.347733] [   T2751] apexd-bootstrap: Failed to open /sys/block/loop46/queue/nr_requests: Read-only file system
+[   12.347900] [   T2776] apexd-bootstrap: Failed to open /sys/block/loop14/queue/nr_requests: Read-only file system
+[   12.348010] [   T2782] apexd-bootstrap: Failed to open /sys/block/loop18/queue/nr_requests: Read-only file system
+[   12.348940] [   T2750] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop22/queue/scheduler: Read-only file system
+[   12.349121] [   T2795] apexd-bootstrap: Failed to open /sys/block/loop45/queue/nr_requests: Read-only file system
+[   12.349521] [   T2767] apexd-bootstrap: Failed to open /sys/block/loop41/queue/nr_requests: Read-only file system
+[   12.351143] [   T2750] apexd-bootstrap: Failed to open /sys/block/loop22/queue/nr_requests: Read-only file system
+[   12.352329] [   T2797] EXT4-fs (loop44): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.352343] [   T2748] EXT4-fs (loop8): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.352556] [   T2776] EXT4-fs (loop14): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.352640] [   T2795] EXT4-fs (loop45): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.353509] [   T2758] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop37/queue/scheduler: Read-only file system
+[   12.353813] [   T2791] EXT4-fs (loop33): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.354398] [   T2763] EXT4-fs (loop40): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.354477] [   T2758] apexd-bootstrap: Failed to open /sys/block/loop37/queue/nr_requests: Read-only file system
+[   12.354863] [   T2765] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop47/queue/scheduler: Read-only file system
+[   12.354883] [   T2765] apexd-bootstrap: Failed to open /sys/block/loop47/queue/nr_requests: Read-only file system
+[   12.354911] [   T2751] EXT4-fs (loop46): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.355094] [   T2767] EXT4-fs (loop41): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.355113] [   T2764] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop9/queue/scheduler: Read-only file system
+[   12.355123] [   T2764] apexd-bootstrap: Failed to open /sys/block/loop9/queue/nr_requests: Read-only file system
+[   12.356190] [   T2773] EXT4-fs (loop11): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.357157] [   T2782] EXT4-fs (loop18): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.358845] [   T2764] EXT4-fs (loop9): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.360191] [   T2785] apexd-bootstrap: Configuring I/O scheduler failed: Failed to open /sys/block/loop48/queue/scheduler: Read-only file system
+[   12.360199] [   T2785] apexd-bootstrap: Failed to open /sys/block/loop48/queue/nr_requests: Read-only file system
+[   12.360273] [   T2750] EXT4-fs (loop22): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.363326] [   T2765] EXT4-fs (loop47): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.374819] [   T2785] EXT4-fs (loop48): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.380014] [   T2758] EXT4-fs (loop37): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+[   12.382923] [   T2604] apexd-bootstrap: Activated 46 packages. duration=70ms
+[   12.383223] [   T2604] apexd-bootstrap: OnBootstrap done, duration=115
+[   12.435214] [   T2415] init: Service 'apexd-bootstrap' (pid 12) exited with status 0 waiting took 0.208000 seconds
+[   12.435236] [   T2415] init: Sending SIGKILL to service 'apexd-bootstrap' (pid 12) process group...
+[   12.435307] [   T2415] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_12
+[   12.439905] [   T2415] init: Parsing file /apex/com.android.adbd/etc/init.rc...
+[   12.440276] [   T2415] init: Parsing file /apex/com.android.art/etc/init.rc...
+[   12.440411] [   T2415] init: Parsing file /apex/com.android.compos/etc/init.rc...
+[   12.440591] [   T2415] init: Parsing file /apex/com.android.configinfrastructure/etc/com.android.configinfrastrcture.init.rc...
+[   12.440705] [   T2415] init: Parsing file /apex/com.android.hardware.audio.droidloom/etc/droidloom.audio.service.rc...
+[   12.440853] [   T2415] init: Parsing file /apex/com.android.hardware.biometrics.face.virtual/etc/face-virtual-apex.rc...
+[   12.440951] [   T2415] init: Parsing file /apex/com.android.hardware.biometrics.fingerprint.virtual/etc/fingerprint-virtual.rc...
+[   12.441050] [   T2415] init: Parsing file /apex/com.android.media.swcodec/etc/mediaswcodec.32rc...
+[   12.441074] [   T2415] init: Parsing file /apex/com.android.media/etc/mediatranscoding.32rc...
+[   12.441317] [   T2415] init: Parsing file /apex/com.android.os.statsd/etc/init.rc...
+[   12.441345] [   T2415] init: Parsing file /apex/com.android.sdkext/etc/derive_classpath.rc...
+[   12.441448] [   T2415] init: Parsing file /apex/com.android.sdkext/etc/derive_sdk.rc...
+[   12.441560] [   T2415] init: Parsing file /apex/com.android.tethering/etc/netbpfload.35rc...
+[   12.441663] [   T2415] init: Parsing file /apex/com.android.tethering/etc/ot-daemon.34rc...
+[   12.441780] [   T2415] init: Parsing file /apex/com.android.uprobestats/etc/init.rc...
+[   12.441889] [   T2415] init: Parsing file /apex/com.android.virt/etc/vfio_handler.rc...
+[   12.441904] [   T2415] init: Parsing file /apex/com.android.virt/etc/virtualizationservice.rc...
+[   12.441916] [   T2415] init: Parsing file /apex/com.android.virt/etc/vmnic.rc...
+[   12.441926] [   T2415] init: Parsing file /apex/com.android.wifi/etc/mainline_supplicant.rc...
+[   12.455666] [   T2415] init: linkerconfig generated /linkerconfig with mounted APEX modules info
+[   12.456568] [   T2415] init: processing action (ro.boot.bootchart.enabled= && early-init) from (/system/etc/init/hw/init.rc:125)
+[   12.456578] [   T2415] init: processing action (early-init) from (/init.environ.rc:2)
+[   12.456604] [   T2415] init: processing action (early-init) from (/system/etc/init/aconfigd.rc:26)
+[   12.456843] [   T2415] init: starting service 'early_system_aconfigd_platform_init'...
+[   12.457383] [   T2415] libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_1000
+[   12.457520] [   T2415] libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_1000/pid_117
+[   12.468427] [   T2415] init: ... started service 'early_system_aconfigd_platform_init' has pid 117
+[   12.468461] [   T2415] init: SVC_EXEC service 'early_system_aconfigd_platform_init' pid 117 (uid 1000 gid 1000+0 context default) started; waiting...
+[   12.491241] [   T2941] main[117]: Starting aconfigd_system command: EarlyPlatformInit
+[   12.491260] [   T2941] main[117]: Starting early-init platform init
+[   12.491618] [   T2941] aconfigd_rust::utils[117]: build fingerprint is: Lenovo/aosp_cf_arm64_only_phone/droidloom:17/CP2A.260605.016/15885347:user/release-keys
+[   12.491655] [   T2941] aconfigd_rust::aconfigd[117]: device build fingerprint Lenovo/aosp_cf_arm64_only_phone/droidloom:17/CP2A.260605.016/15885347:user/release-keys
+[   12.491765] [   T2941] aconfigd_rust::utils[117]: security patch date is: 2026-06-05
+[   12.491769] [   T2941] aconfigd_rust::aconfigd[117]: device security patch 2026-06-05
+[   12.492960] [   T2941] aconfigd_rust::storage_files[117]: create system storage files object from pb entry
+[   12.492994] [   T2941] aconfigd_rust::storage_files[117]: create product storage files object from pb entry
+[   12.493020] [   T2941] aconfigd_rust::storage_files[117]: create system_ext storage files object from pb entry
+[   12.493160] [   T2941] aconfigd_rust::storage_files[117]: create vendor storage files object from pb entry
+[   12.493204] [   T2941] aconfigd_rust::aconfigd[117]: start initialize system flags
+[   12.494633] [   T2941] aconfigd_rust::storage_files_manager[117]: no need to update system, computed digest matches with record
+[   12.494643] [   T2941] aconfigd_rust::aconfigd[117]: start initialize system_ext flags
+[   12.494838] [   T2941] aconfigd_rust::storage_files_manager[117]: no need to update system_ext, computed digest matches with record
+[   12.494850] [   T2941] aconfigd_rust::aconfigd[117]: start initialize product flags
+[   12.494901] [   T2941] aconfigd_rust::storage_files_manager[117]: no need to update product, computed digest matches with record
+[   12.494905] [   T2941] aconfigd_rust::aconfigd[117]: start initialize vendor flags
+[   12.495238] [   T2941] aconfigd_rust::storage_files_manager[117]: no need to update vendor, computed digest matches with record
+[   12.495351] [   T2941] aconfigd_rust::storage_files_manager[117]: writing updated storage records /metadata/aconfig/platform_storage_records.pb
+[   12.495813] [   T2941] aconfigd_rust::storage_files_manager[117]: no OTA flags staged, skip
+[   12.495967] [   T2941] aconfigd_rust::storage_files[117]: reuse boot storage files for container system
+[   12.495997] [   T2941] aconfigd_rust::storage_files[117]: reuse boot storage files for container system_ext
+[   12.496012] [   T2941] aconfigd_rust::storage_files[117]: reuse boot storage files for container product
+[   12.496026] [   T2941] aconfigd_rust::storage_files[117]: reuse boot storage files for container vendor
+[   12.497600] [   T2415] init: Service 'early_system_aconfigd_platform_init' (pid 117) exited with status 0 waiting took 0.040000 seconds
+[   12.497616] [   T2415] init: Sending SIGKILL to service 'early_system_aconfigd_platform_init' (pid 117) process group...
+[   12.497717] [   T2415] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_117
+[   12.497882] [   T2415] init: processing action (ro.product.debugfs_restrictions.enabled=true && early-init) from (/system/etc/init/init-debug.rc:10)
+[   12.497915] [   T2415] init: processing action (early-init) from (/system/etc/init/kcmdlinemodprobe.rc:16)
+[   12.498106] [   T2415] init: starting service 'exec 1 (/system/bin/kcmdlinemodprobe)'...
+[   12.498884] [   T2415] libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_0/pid_118
+[   12.499056] [   T2415] init: ... started service 'exec 1 (/system/bin/kcmdlinemodprobe)' has pid 118
+[   12.499076] [   T2415] init: SVC_EXEC service 'exec 1 (/system/bin/kcmdlinemodprobe)' pid 118 (uid 0 gid 0+0 context default) started; waiting...
+[   12.504614] [   T2415] init: Service 'exec 1 (/system/bin/kcmdlinemodprobe)' (pid 118) exited with status 0 waiting took 0.005000 seconds
+[   12.504640] [   T2415] init: Sending SIGKILL to service 'exec 1 (/system/bin/kcmdlinemodprobe)' (pid 118) process group...
+[   12.504721] [   T2415] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_118
+[   12.504773] [   T2415] init: processing action (early-init) from (/system/etc/init/prng_seeder.rc:5)
+[   12.504838] [   T2415] init: starting service 'prng_seeder'...
+[   12.504903] [   T2415] init: Created socket '/dev/socket/prng_seeder', mode 666, user 1092, group 1092
+[   12.505730] [   T2415] libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_1092
+[   12.505925] [   T2415] libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_1092/pid_119
+[   12.506186] [   T2415] init: ... started service 'prng_seeder' has pid 119
+[   12.506215] [   T2415] init: processing action (early-init) from (/vendor/etc/init/droidloom-framework.rc:4)
+[   12.517356] [   T3040] prng_seeder: Hanging forever because setup failed: Timed out opening hwrng /dev/hw_random
+
+[   12.517400] [   T3040] Caused by:
+[   12.517407] [   T3040]     No such file or directory (os error 2)
+[   12.526206] [   T3063] logd: libprocessgroup: Compact: memory controller not found
+[   12.526773] [   T3063] logd: libprocessgroup: Compact: memory controller not found
+[   12.526783] [   T3063] logd: libprocessgroup: Compact: memory controller not found
+[   12.526896] [   T3063] logd: libprocessgroup: set_timerslack_ns write failed: Read-only file system
+[   12.526984] [   T3065] servicemanager: Starting sm instance on /dev/binder
+[   12.528809] [   T3065] SELinux: SELinux: Loaded service context from:
+[   12.528841] [   T3065] SELinux: 		/system/etc/selinux/plat_service_contexts
+[   12.528846] [   T3065] SELinux: 		/system_ext/etc/selinux/system_ext_service_contexts
+[   12.528851] [   T3065] SELinux: 		/product/etc/selinux/product_service_contexts
+[   12.528856] [   T3065] SELinux: 		/vendor/etc/selinux/vendor_service_contexts
+[   12.529625] [   T3063] logd.auditd: start
+[   12.532385] [   T3063] logd: Loaded bug_map file: /system_ext/etc/selinux/bug_map
+[   12.532530] [   T3063] logd: Loaded bug_map file: /vendor/etc/selinux/selinux_denial_metadata
+[   12.532639] [   T3063] logd: Loaded bug_map file: /system/etc/selinux/bug_map
+[   12.533469] [   T3063] logd: SocketListener: Failed to start unbound listener
+[   12.535163] [   T3065] cutils-trace: Error opening trace file: No such file or directory (2)
+[   12.550195] [   T3071] block device autoloading is deprecated and will be removed.
+[   12.550425] [   T3071] block device autoloading is deprecated and will be removed.
+[   12.550539] [   T3071] block device autoloading is deprecated and will be removed.
+[   12.550641] [   T3071] block device autoloading is deprecated and will be removed.
+[   12.550775] [   T3071] block device autoloading is deprecated and will be removed.
+[   12.551624] [   T3071] block device autoloading is deprecated and will be removed.
+[   12.553339] [   T3071] block device autoloading is deprecated and will be removed.
+[   12.554192] [   T3071] block device autoloading is deprecated and will be removed.
+[   12.554665] [   T3071] block device autoloading is deprecated and will be removed.
+[   12.557213] [   T3071] block device autoloading is deprecated and will be removed.
+[   12.812305] [   T3071] vold: Failed to open default fstab: No such file or directory
+[   12.812323] [   T3071] vold: Error reading configuration... continuing anyways: No such file or directory
+[   12.812371] [   T3071] hw-ProcessState: HwBinder is not supported on this device but this process is calling setThreadPoolConfiguration
+[   12.813369] [   T3071] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vold
+[   12.813617] [   T3065] servicemanager: getDeviceHalManifest: Reading VINTF information.
+[   12.814105] [   T3065] servicemanager: Loaded APEX Infos from /apex/apex-info-list.xml
+[   12.816161] [   T3065] servicemanager: Loaded APEX Infos from /apex/apex-info-list.xml
+[   12.819130] [   T3065] servicemanager: getDeviceHalManifest: Successfully processed VINTF information
+[   12.819410] [   T3065] servicemanager: getFrameworkHalManifest: Reading VINTF information.
+[   12.820098] [   T3065] servicemanager: Loaded APEX Infos from /apex/apex-info-list.xml
+[   12.823508] [   T3065] servicemanager: getFrameworkHalManifest: Successfully processed VINTF information
+[   12.823615] [   T3065] servicemanager: Caller(pid=127,uid=0,sid=u:r:droidloom_unconfined:s0) Found android.system.vold.IVold/default in framework VINTF manifest.
+[   12.823785] [   T3065] servicemanager: Caller(pid=127,uid=0,sid=u:r:droidloom_unconfined:s0) Found android.system.vold.IVold/default in framework VINTF manifest.
+[   12.856983] [   T3065] servicemanager: Caller(pid=139,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
+[   12.861639] [   T3065] servicemanager: Caller(pid=127,uid=0,sid=u:r:droidloom_unconfined:s0) Could not find android.hardware.boot.IBootControl/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   12.861872] [   T3071] HidlServiceManagement: hwservicemanager is not supported on the device.
+[   12.861948] [   T3071] vold: Error getting bootctrl v1.0 module.
+[   12.868962] [   T3071] incfs: IncFs_Features: failed to open features dir, assuming v1/none.: No such file or directory
+[   12.869199] [   T3065] servicemanager: Caller(pid=127,uid=0,sid=u:r:droidloom_unconfined:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[   12.869487] [   T2415] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 122 (/system/bin/servicemanager)
+[   12.869528] [   T3449] servicemanager: Caller(pid=127,uid=0,sid=u:r:droidloom_unconfined:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[   12.904398] [   T3065] servicemanager: Caller(pid=141,uid=9999,sid=u:r:droidloom_unconfined:s0) Found android.hardware.security.keymint.IKeyMintDevice/default in device VINTF manifest.
+[   12.904555] [   T3065] servicemanager: Caller(pid=141,uid=9999,sid=u:r:droidloom_unconfined:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+[   12.904665] [   T3065] servicemanager: Caller(pid=141,uid=9999,sid=u:r:droidloom_unconfined:s0) Found android.hardware.security.secureclock.ISecureClock/default in device VINTF manifest.
+[   12.904755] [   T3065] servicemanager: Caller(pid=141,uid=9999,sid=u:r:droidloom_unconfined:s0) Found android.hardware.security.sharedsecret.ISharedSecret/default in device VINTF manifest.
+[   12.909616] [   T3065] servicemanager: Caller(pid=140,uid=1017,sid=u:r:droidloom_unconfined:s0) Found android.system.keystore2.IKeystoreService/default in framework VINTF manifest.
+[   12.909859] [   T3065] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb400ffff09c09fe0) with descriptor: '(not cached)'
+[   12.946467] [   T3073] logd: logd reinit
+[   12.946874] [   T3073] logd: FrameworkListener: read() failed (Connection reset by peer)
+[   12.950882] [   T3614] apexd: Started. subcommand = (null)
+[   12.951101] [   T3614] cutils-trace: Error opening trace file: No such file or directory (2)
+[   12.951239] [   T3614] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vold
+[   12.951465] [   T3614] apexd: Scanning /system/apex for pre-installed ApexFiles
+[   12.951553] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.adbd.apex
+[   12.951586] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.adservices.apex
+[   12.951622] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.apex.cts.shim.apex
+[   12.951656] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.appsearch.apex
+[   12.951687] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.art.apex
+[   12.951717] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.bt.apex
+[   12.951746] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.cellbroadcast.apex
+[   12.951777] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.configinfrastructure.apex
+[   12.951811] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.conscrypt.apex
+[   12.951843] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.crashrecovery.apex
+[   12.951875] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.devicelock.apex
+[   12.951906] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.extservices.apex
+[   12.951938] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.healthfitness.apex
+[   12.951969] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.i18n.apex
+[   12.951999] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.ipsec.apex
+[   12.952029] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.media.apex
+[   12.952058] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.media.swcodec.apex
+[   12.952090] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.mediaprovider.apex
+[   12.952122] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.neuralnetworks.apex
+[   12.952414] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.nfcservices.apex
+[   12.952450] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.npumanager.apex
+[   12.952481] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.ondevicepersonalization.apex
+[   12.952515] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.os.statsd.apex
+[   12.952546] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.permission.apex
+[   12.952577] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.profiling.apex
+[   12.952607] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.resolv.apex
+[   12.952640] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.rkpd.apex
+[   12.952670] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.runtime.apex
+[   12.952700] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.scheduling.apex
+[   12.952732] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.sdkext.apex
+[   12.952762] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.telephonycore.apex
+[   12.952793] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.tethering.apex
+[   12.952825] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.tzdata.apex
+[   12.952939] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.uprobestats.apex
+[   12.952971] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.uwb.apex
+[   12.953000] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.virt.apex
+[   12.953029] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.webapp.apex
+[   12.953841] [   T3614] apexd: Found pre-installed APEX /system/apex/com.android.wifi.apex
+[   12.954637] [   T3614] apexd: Scanning /system_ext/apex for pre-installed ApexFiles
+[   12.955446] [   T3614] apexd: Found pre-installed APEX /system_ext/apex/com.android.compos.apex
+[   12.956279] [   T3614] apexd: Found pre-installed APEX /system_ext/apex/com.android.hardware.biometrics.face.virtual.apex
+[   12.957942] [   T3614] apexd: Found pre-installed APEX /system_ext/apex/com.android.hardware.biometrics.fingerprint.virtual.apex
+[   12.959338] [   T3614] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v31.apex
+[   12.959973] [   T3614] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v32.apex
+[   12.960679] [   T3614] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v33.apex
+[   12.961587] [   T3614] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v34.apex
+[   12.962491] [   T3614] apexd: Scanning /product/apex for pre-installed ApexFiles
+[   12.963414] [   T3614] apexd: /product/apex does not exist. Skipping
+[   12.964351] [   T3614] apexd: Scanning /vendor/apex for pre-installed ApexFiles
+[   12.965298] [   T3614] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.audio.droidloom.apex
+[   12.966296] [   T3614] apexd: Scanning /odm/apex for pre-installed ApexFiles
+[   12.967355] [   T3614] apexd: /odm/apex does not exist. Skipping
+[   12.974143] [   T3614] apexd: Successfully scanned 46 preinstalled APEXes duration=22ms
+[   12.975190] [   T3614] apexd: Populating APEX database from mounts...
+[   12.976882] [   T3614] apexd: Found "/apex/com.android.uwb@370399999" backed by file /system/apex/com.android.uwb.apex
+[   12.977939] [   T3614] apexd: Found "/apex/com.android.tethering@370399999" backed by file /system/apex/com.android.tethering.apex
+[   12.979987] [   T3614] apexd: Found "/apex/com.android.configinfrastructure@370399999" backed by file /system/apex/com.android.configinfrastructure.apex
+[   12.982199] [   T3614] apexd: Found "/apex/com.android.virt@370399999" backed by file /system/apex/com.android.virt.apex
+[   12.984235] [   T3614] apexd: Found "/apex/com.android.runtime@1" backed by file /system/apex/com.android.runtime.apex
+[   12.985216] [   T3614] apexd: Found "/apex/com.android.adservices@370399999" backed by file /system/apex/com.android.adservices.apex
+[   12.987782] [   T3614] apexd: Found "/apex/com.android.permission@370399999" backed by file /system/apex/com.android.permission.apex
+[   12.990357] [   T3614] apexd: Found "/apex/com.android.tzdata@370399999" backed by file /system/apex/com.android.tzdata.apex
+[   12.992368] [   T3614] apexd: Found "/apex/com.android.media.swcodec@370399999" backed by file /system/apex/com.android.media.swcodec.apex
+[   12.997212] [   T3614] apexd: Found "/apex/com.android.conscrypt@370399999" backed by file /system/apex/com.android.conscrypt.apex
+[   12.999856] [   T3614] apexd: Found "/apex/com.android.apex.cts.shim@1" backed by file /system/apex/com.android.apex.cts.shim.apex
+[   13.007069] [   T3614] apexd: Found "/apex/com.android.rkpd@370399999" backed by file /system/apex/com.android.rkpd.apex
+[   13.012456] [   T3614] apexd: Found "/apex/com.android.scheduling@370399999" backed by file /system/apex/com.android.scheduling.apex
+[   13.020577] [   T3614] apexd: Found "/apex/com.android.sdkext@370399999" backed by file /system/apex/com.android.sdkext.apex
+[   13.025890] [   T3614] apexd: Found "/apex/com.android.ipsec@370399999" backed by file /system/apex/com.android.ipsec.apex
+[   13.032915] [   T3614] apexd: Found "/apex/com.android.cellbroadcast@370399999" backed by file /system/apex/com.android.cellbroadcast.apex
+[   13.037508] [   T3614] apexd: Found "/apex/com.android.profiling@370399999" backed by file /system/apex/com.android.profiling.apex
+[   13.040593] [   T3614] apexd: Found "/apex/com.android.vndk.v33@1" backed by file /system_ext/apex/com.android.vndk.v33.apex
+[   13.046625] [   T3614] apexd: Found "/apex/com.android.i18n@1" backed by file /system/apex/com.android.i18n.apex
+[   13.048325] [   T3614] apexd: Found "/apex/com.android.os.statsd@370399999" backed by file /system/apex/com.android.os.statsd.apex
+[   13.051082] [   T3614] apexd: Found "/apex/com.android.adbd@370399999" backed by file /system/apex/com.android.adbd.apex
+[   13.054461] [   T3614] apexd: Found "/apex/com.android.art@370399999" backed by file /system/apex/com.android.art.apex
+[   13.056119] [   T3614] apexd: Found "/apex/com.android.uprobestats@370399999" backed by file /system/apex/com.android.uprobestats.apex
+[   13.056197] [   T3614] apexd: Found "/apex/com.android.vndk.v31@1" backed by file /system_ext/apex/com.android.vndk.v31.apex
+[   13.056215] [   T3614] apexd: Found "/apex/com.android.devicelock@1" backed by file /system/apex/com.android.devicelock.apex
+[   13.056231] [   T3614] apexd: Found "/apex/com.android.bt@370399999" backed by file /system/apex/com.android.bt.apex
+[   13.056249] [   T3614] apexd: Found "/apex/com.android.telephonycore@370399999" backed by file /system/apex/com.android.telephonycore.apex
+[   13.056267] [   T3614] apexd: Found "/apex/com.android.healthfitness@370399999" backed by file /system/apex/com.android.healthfitness.apex
+[   13.056287] [   T3614] apexd: Found "/apex/com.android.hardware.biometrics.fingerprint.virtual@1" backed by file /system_ext/apex/com.android.hardware.biometrics.fingerprint.virtual.apex
+[   13.056304] [   T3614] apexd: Found "/apex/com.android.nfcservices@370399999" backed by file /system/apex/com.android.nfcservices.apex
+[   13.056322] [   T3614] apexd: Found "/apex/com.android.vndk.v34@1" backed by file /system_ext/apex/com.android.vndk.v34.apex
+[   13.056339] [   T3614] apexd: Found "/apex/com.android.hardware.biometrics.face.virtual@2" backed by file /system_ext/apex/com.android.hardware.biometrics.face.virtual.apex
+[   13.056356] [   T3614] apexd: Found "/apex/com.android.resolv@370399999" backed by file /system/apex/com.android.resolv.apex
+[   13.056375] [   T3614] apexd: Found "/apex/com.android.media@370399999" backed by file /system/apex/com.android.media.apex
+[   13.056390] [   T3614] apexd: Found "/apex/com.android.appsearch@370399999" backed by file /system/apex/com.android.appsearch.apex
+[   13.056409] [   T3614] apexd: Found "/apex/com.android.extservices@370399999" backed by file /system/apex/com.android.extservices.apex
+[   13.056425] [   T3614] apexd: Found "/apex/com.android.crashrecovery@370399999" backed by file /system/apex/com.android.crashrecovery.apex
+[   13.056442] [   T3614] apexd: Found "/apex/com.android.wifi@370399999" backed by file /system/apex/com.android.wifi.apex
+[   13.056458] [   T3614] apexd: Found "/apex/com.android.vndk.v32@1" backed by file /system_ext/apex/com.android.vndk.v32.apex
+[   13.056475] [   T3614] apexd: Found "/apex/com.android.ondevicepersonalization@370399999" backed by file /system/apex/com.android.ondevicepersonalization.apex
+[   13.056497] [   T3614] apexd: Found "/apex/com.android.neuralnetworks@370399999" backed by file /system/apex/com.android.neuralnetworks.apex
+[   13.056514] [   T3614] apexd: Found "/apex/com.android.compos@370399999" backed by file /system_ext/apex/com.android.compos.apex
+[   13.056533] [   T3614] apexd: Found "/apex/com.android.hardware.audio.droidloom@1" backed by file /vendor/apex/com.android.hardware.audio.droidloom.apex
+[   13.056550] [   T3614] apexd: Found "/apex/com.android.webapp@370399999" backed by file /system/apex/com.android.webapp.apex
+[   13.056565] [   T3614] apexd: Found "/apex/com.android.mediaprovider@370399999" backed by file /system/apex/com.android.mediaprovider.apex
+[   13.056609] [   T3614] apexd: Found "/apex/com.android.npumanager@370399999" backed by file /system/apex/com.android.npumanager.apex
+[   13.056630] [   T3614] apexd: 46 packages restored.
+[   13.056642] [   T3614] apexd: Marking APEXd as starting
+[   13.056983] [   T3614] apexd: OnStart done, duration=0
+[   13.056999] [   T3614] libbinder.AidlLazyServiceRegistrar: Registering service apexservice
+[   13.057196] [   T3614] apexd: Marking APEXd as activated
+[   13.057384] [   T3065] servicemanager: Notifying apexservice they do (previously: don't) have clients when service is guaranteed to be in use
+[   13.172272] [   T3816] libbinder.AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification apexservice has clients: 1
+[   13.172276] [   T3816] libbinder.AidlLazyServiceRegistrar: Shutdown prevented by forcePersist override flag.
+[   13.172347] [   T3816] apexd: getActivePackages received by ApexService
+[   13.230429] [   T3936] cutils-trace: Error opening trace file: No such file or directory (2)
+[   13.233542] [   T3936] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vold
+[   13.238844] [   T3936] vdc: Waited 0ms for vold
+[   13.319043] [   T3065] servicemanager: getDeviceHalManifest: Reloading VINTF information.
+[   13.321655] [   T3065] servicemanager: getDeviceHalManifest: Reading VINTF information.
+[   13.324477] [   T3065] servicemanager: Loaded APEX Infos from /apex/apex-info-list.xml
+[   13.327662] [   T3065] servicemanager: Loaded APEX Infos from /apex/apex-info-list.xml
+[   13.330077] [   T3065] servicemanager: getDeviceHalManifest: Successfully processed VINTF information
+[   13.330086] [   T3065] servicemanager: getFrameworkHalManifest: Reloading VINTF information.
+[   13.330097] [   T3065] servicemanager: getFrameworkHalManifest: Reading VINTF information.
+[   13.330534] [   T3065] servicemanager: Loaded APEX Infos from /apex/apex-info-list.xml
+[   13.330635] [   T3065] servicemanager: getFrameworkHalManifest: Successfully processed VINTF information
+[   13.455010] [   T4689] apexd: Started. subcommand = --snapshotde
+[   13.457344] [   T4689] cutils-trace: Error opening trace file: No such file or directory (2)
+[   13.459475] [   T4689] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vold
+[   13.464270] [   T4689] apexd-snapshotde: Marking APEXd as ready
+[   13.474374] [   T2415] init: Top-level directory needs encryption action, eg mkdir /data/secure_storage_test_system <mode> <uid> <gid> encryption=Require
+[   13.507577] [   T4737] NetBpfLoad: /apex/com.android.tethering/bin/netbpfload api:37/3700 kver:7030006 (64-on-aarch64:4k) libbpf: v1.4 uid:0 rc:01 user:100
+[   13.511938] [   T4737] NetBpfLoad: Tethering APEX version 370399999
+[   13.514029] [   T4737] NetBpfLoad: Android V+ only supports LTS kernels.
+[   13.516010] [   T4737] NetBpfLoad: Unsupported kernel version (7030006).
+[   13.516050] [   T2415] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_0/pid_226/cgroup.kill: No such file or directory
+[   13.518006] [   T4737] NetBpfLoad: detected 5 of 5: 2026Q2 api:37.0.0=3700
+[   13.524556] [   T4737] NetBpfLoad: Droidloom cell: validating the shared kernel BPF ID registry
+[   13.527436] [   T4737] NetBpfLoad: Processing ELF object /apex/com.android.tethering/etc/bpf/mainline/offload.o (license Apache 2.0)
+[   13.530615] [   T4737] NetBpfLoad: bpf_create_map[tether_error_map] btf:1 -> 4
+[   13.532581] [   T4737] NetBpfLoad: bpf_create_map[tether_stats_map] btf:1 -> 5
+[   13.534527] [   T4737] NetBpfLoad: bpf_create_map[tether_limit_map] btf:1 -> 6
+[   13.536451] [   T4737] NetBpfLoad: bpf_create_map[tether_downstream6_map] btf:1 -> 7
+[   13.538359] [   T4737] NetBpfLoad: bpf_create_map[tether_downstream64_map] btf:1 -> 8
+[   13.540249] [   T4737] NetBpfLoad: bpf_create_map[tether_upstream6_map] btf:1 -> 9
+[   13.542133] [   T4737] NetBpfLoad: bpf_create_map[tether_downstream4_map] btf:1 -> 10
+[   13.543985] [   T4737] NetBpfLoad: bpf_create_map[tether_upstream4_map] btf:1 -> 11
+[   13.543993] [   T4737] NetBpfLoad: bpf_create_map[tether_dev_map] btf:0 -> 12
+[   13.544124] [   T4737] NetBpfLoad: cs[0].name:schedcls_tether_downstream6_ether kver in [5040000,ffffffff) api level in [3100,65536)
+[   13.552834] [   T4737] NetBpfLoad: BPF_PROG_LOAD call for /apex/com.android.tethering/etc/bpf/mainline/offload.o (schedcls_tether_downstream6_ether) returned fd: 3
+[   13.552842] [   T4737] NetBpfLoad: cs[1].name:schedcls_tether_upstream6_ether kver in [5040000,ffffffff) api level in [3100,65536)
+[   13.557480] [   T4737] NetBpfLoad: BPF_PROG_LOAD call for /apex/com.android.tethering/etc/bpf/mainline/offload.o (schedcls_tether_upstream6_ether) returned fd: 13
+[   13.557486] [   T4737] NetBpfLoad: cs[2].name:schedcls_tether_downstream6_ether kver in [4090000,5040000) api level in [3100,65536)
+[   13.567161] [   T4737] NetBpfLoad: cs[3].name:schedcls_tether_upstream6_ether kver in [4090000,5040000) api level in [3100,65536)
+[   13.570743] [   T4737] NetBpfLoad: cs[4].name:schedcls_tether_downstream6_rawip kver in [5040000,ffffffff) api level in [3100,65536)
+[   13.575707] [   T4737] NetBpfLoad: BPF_PROG_LOAD call for /apex/com.android.tethering/etc/bpf/mainline/offload.o (schedcls_tether_downstream6_rawip) returned fd: 14
+[   13.579287] [   T4737] NetBpfLoad: cs[5].name:schedcls_tether_upstream6_rawip kver in [5040000,ffffffff) api level in [3100,65536)
+[   13.584277] [   T4737] NetBpfLoad: BPF_PROG_LOAD call for /apex/com.android.tethering/etc/bpf/mainline/offload.o (schedcls_tether_upstream6_rawip) returned fd: 15
+[   13.587854] [   T4737] NetBpfLoad: cs[6].name:schedcls_tether_downstream6_rawip kver in [40e0000,5040000) api level in [3100,65536)
+[   13.591429] [   T4737] NetBpfLoad: cs[7].name:schedcls_tether_upstream6_rawip kver in [40e0000,5040000) api level in [3100,65536)
+[   13.595013] [   T4737] NetBpfLoad: cs[8].name:schedcls_tether_downstream6_rawip kver in [4090000,40e0000) api level in [3100,65536)
+[   13.598581] [   T4737] NetBpfLoad: cs[9].name:schedcls_tether_upstream6_rawip kver in [4090000,40e0000) api level in [3100,65536)
+[   13.602458] [   T4737] NetBpfLoad: cs[10].name:schedcls_tether_downstream4_rawip kver in [50a0000,ffffffff) api level in [3100,65536)
+[   13.608607] [   T4737] NetBpfLoad: BPF_PROG_LOAD call for /apex/com.android.tethering/etc/bpf/mainline/offload.o (schedcls_tether_downstream4_rawip) returned fd: 16
+[   13.612196] [   T4737] NetBpfLoad: cs[11].name:schedcls_tether_upstream4_rawip kver in [50a0000,ffffffff) api level in [3100,65536)
+[   13.618474] [   T4737] NetBpfLoad: BPF_PROG_LOAD call for /apex/com.android.tethering/etc/bpf/mainline/offload.o (schedcls_tether_upstream4_rawip) returned fd: 17
+[   13.622012] [   T4737] NetBpfLoad: cs[12].name:schedcls_tether_downstream4_ether kver in [50a0000,ffffffff) api level in [3100,65536)
+[   13.628507] [   T4737] NetBpfLoad: BPF_PROG_LOAD call for /apex/com.android.tethering/etc/bpf/mainline/offload.o (schedcls_tether_downstream4_ether) returned fd: 18
+[   13.632121] [   T4737] NetBpfLoad: cs[13].name:schedcls_tether_upstream4_ether kver in [50a0000,ffffffff) api level in [3100,65536)
+[   13.638706] [   T4737] NetBpfLoad: BPF_PROG_LOAD call for /apex/com.android.tethering/etc/bpf/mainline/offload.o (schedcls_tether_upstream4_ether) returned fd: 19
+[   13.642423] [   T4737] NetBpfLoad: cs[14].name:schedcls_tether_downstream4_rawip kver in [5040000,50a0000) api level in [3100,65536)
+[   13.646167] [   T4737] NetBpfLoad: cs[15].name:schedcls_tether_upstream4_rawip kver in [5040000,50a0000) api level in [3100,65536)
+[   13.649451] [   T4737] NetBpfLoad: cs[16].name:schedcls_tether_downstream4_ether kver in [5040000,50a0000) api level in [3100,65536)
+[   13.653204] [   T4737] NetBpfLoad: cs[17].name:schedcls_tether_upstream4_ether kver in [5040000,50a0000) api level in [3100,65536)
+[   13.657056] [   T4737] NetBpfLoad: cs[18].name:schedcls_tether_downstream4_rawip kver in [40e0000,5040000) api level in [3100,65536)
+[   13.660849] [   T4737] NetBpfLoad: cs[19].name:schedcls_tether_upstream4_rawip kver in [40e0000,5040000) api level in [3100,65536)
+[   13.664716] [   T4737] NetBpfLoad: cs[20].name:schedcls_tether_downstream4_ether kver in [40e0000,5040000) api level in [3100,65536)
+[   13.667689] [   T4737] NetBpfLoad: cs[21].name:schedcls_tether_upstream4_ether kver in [40e0000,5040000) api level in [3100,65536)
+[   13.671444] [   T4737] NetBpfLoad: cs[22].name:schedcls_tether_downstream4_rawip kver in [5040000,50a0000) api level in [3100,65536)
+[   13.675435] [   T4737] NetBpfLoad: cs[23].name:schedcls_tether_upstream4_rawip kver in [5040000,50a0000) api level in [3100,65536)
+[   13.679493] [   T4737] NetBpfLoad: cs[24].name:schedcls_tether_downstream4_rawip kver in [40e0000,5040000) api level in [3100,65536)
+[   13.683557] [   T4737] NetBpfLoad: cs[25].name:schedcls_tether_upstream4_rawip kver in [40e0000,5040000) api level in [3100,65536)
+[   13.687656] [   T4737] NetBpfLoad: cs[26].name:schedcls_tether_downstream4_ether kver in [5040000,50a0000) api level in [3100,65536)
+[   13.691764] [   T4737] NetBpfLoad: cs[27].name:schedcls_tether_upstream4_ether kver in [5040000,50a0000) api level in [3100,65536)
+[   13.695942] [   T4737] NetBpfLoad: cs[28].name:schedcls_tether_downstream4_ether kver in [40e0000,5040000) api level in [3100,65536)
+[   13.700230] [   T4737] NetBpfLoad: cs[29].name:schedcls_tether_upstream4_ether kver in [40e0000,5040000) api level in [3100,65536)
+[   13.704411] [   T4737] NetBpfLoad: cs[30].name:schedcls_tether_downstream4_rawip kver in [4090000,40e0000) api level in [3100,65536)
+[   13.708654] [   T4737] NetBpfLoad: cs[31].name:schedcls_tether_upstream4_rawip kver in [4090000,40e0000) api level in [3100,65536)
+[   13.712941] [   T4737] NetBpfLoad: cs[32].name:schedcls_tether_downstream4_ether kver in [4090000,40e0000) api level in [3100,65536)
+[   13.717200] [   T4737] NetBpfLoad: cs[33].name:schedcls_tether_upstream4_ether kver in [4090000,40e0000) api level in [3100,65536)
+[   13.721584] [   T4737] NetBpfLoad: Loaded object: /apex/com.android.tethering/etc/bpf/mainline/offload.o, libbpf: 0
+[   13.724415] [   T4737] NetBpfLoad: Loaded object: /apex/com.android.tethering/etc/bpf/mainline/test.o, libbpf: 1
+[   13.727309] [   T4737] NetBpfLoad: skipping prog schedcls_ingress6_clat_ether: kernel version 0x7030006 is outside required range [0x4090000, 0x40e0000)
+[   13.731709] [   T4737] NetBpfLoad: skipping prog schedcls_ingress6_clat_rawip: kernel version 0x7030006 is outside required range [0x4090000, 0x40e0000)
+[   13.740222] [   T4737] NetBpfLoad: Loaded object: /apex/com.android.tethering/etc/bpf/mainline/clatd.o, libbpf: 1
+[   13.745062] [   T4737] NetBpfLoad: Loaded object: /apex/com.android.tethering/etc/bpf/mainline/dscpPolicy@funcs.o, libbpf: 1
+[   13.751459] [   T4737] NetBpfLoad: skipping prog sockops_accecn_option: kernel version 0x7030006 is outside required range [0x6010000, 0x6120000)
+[   13.755865] [   T4737] NetBpfLoad: skipping prog schedcls_egress_accecn_eth: kernel version 0x7030006 is outside required range [0x6010000, 0x6120000)
+[   13.760604] [   T4737] NetBpfLoad: skipping prog schedcls_egress_accecn_rawip: kernel version 0x7030006 is outside required range [0x6010000, 0x6120000)
+[   13.764760] [   T4737] NetBpfLoad: skipping prog ingress_stats: kernel version 0x7030006 is outside required range [0x6010000, 0x6120000)
+[   13.769300] [   T4737] NetBpfLoad: skipping prog ingress_stats: kernel version 0x7030006 is outside required range [0x50a0000, 0x6010000)
+[   13.773924] [   T4737] NetBpfLoad: skipping prog ingress_stats: api 3700 is outside required range [3610, 3700)
+[   13.776250] [   T4737] NetBpfLoad: skipping prog ingress_stats: api 3700 is outside required range [3600, 3610)
+[   13.778515] [   T4737] NetBpfLoad: skipping prog ingress_stats: kernel version 0x7030006 is outside required range [0x5040000, 0x50a0000)
+[   13.783214] [   T4737] NetBpfLoad: skipping prog ingress_stats: api 3700 is outside required range [3400, 3600)
+[   13.785634] [   T4737] NetBpfLoad: skipping prog ingress_stats: api 3700 is outside required range [3300, 3610)
+[   13.787955] [   T4737] NetBpfLoad: skipping prog ingress_stats: kernel version 0x7030006 is outside required range [0x4130000, 0x5040000)
+[   13.791060] [   T4737] NetBpfLoad: skipping prog ingress_stats: kernel version 0x7030006 is outside required range [0x4090000, 0x4130000)
+[   13.795449] [   T4737] NetBpfLoad: skipping prog egress_stats: kernel version 0x7030006 is outside required range [0x50a0000, 0x6010000)
+[   13.799932] [   T4737] NetBpfLoad: skipping prog egress_stats: api 3700 is outside required range [3610, 3700)
+[   13.802188] [   T4737] NetBpfLoad: skipping prog egress_stats: api 3700 is outside required range [3600, 3610)
+[   13.804392] [   T4737] NetBpfLoad: skipping prog egress_stats: kernel version 0x7030006 is outside required range [0x5040000, 0x50a0000)
+[   13.808818] [   T4737] NetBpfLoad: skipping prog egress_stats: api 3700 is outside required range [3400, 3600)
+[   13.810996] [   T4737] NetBpfLoad: skipping prog egress_stats: api 3700 is outside required range [3300, 3610)
+[   13.813357] [   T4737] NetBpfLoad: skipping prog egress_stats: kernel version 0x7030006 is outside required range [0x4130000, 0x5040000)
+[   13.817622] [   T4737] NetBpfLoad: skipping prog egress_stats: kernel version 0x7030006 is outside required range [0x4090000, 0x4130000)
+[   13.821848] [   T4737] NetBpfLoad: skipping prog cgroupsock_inet_create: kernel version 0x7030006 is outside required range [0x40e0000, 0x50a0000)
+[   13.826100] [   T4737] NetBpfLoad: skipping prog bind4_inet4_bind: kernel version 0x7030006 is outside required range [0x4130000, 0x50f0000)
+[   13.830378] [   T4737] NetBpfLoad: skipping prog bind6_inet6_bind: kernel version 0x7030006 is outside required range [0x4130000, 0x50f0000)
+[   13.834648] [   T4737] NetBpfLoad: skipping prog getsockopt_prog: kernel version 0x7030006 is outside required range [0x6010000, 0x6120000)
+[   13.839219] [   T4737] NetBpfLoad: skipping prog getsockopt_prog: kernel version 0x7030006 is outside required range [0x6010000, 0x6120000)
+[   13.843469] [   T4737] NetBpfLoad: skipping prog getsockopt_prog: kernel version 0x7030006 is outside required range [0x50a0000, 0x6010000)
+[   13.847682] [   T4737] NetBpfLoad: skipping prog getsockopt_prog: kernel version 0x7030006 is outside required range [0x5040000, 0x50a0000)
+[   13.851951] [   T4737] NetBpfLoad: skipping prog setsockopt_prog: kernel version 0x7030006 is outside required range [0x6010000, 0x6120000)
+[   13.856246] [   T4737] NetBpfLoad: skipping prog setsockopt_prog: kernel version 0x7030006 is outside required range [0x6010000, 0x6120000)
+[   13.860654] [   T4737] NetBpfLoad: skipping prog setsockopt_prog: kernel version 0x7030006 is outside required range [0x50a0000, 0x6010000)
+[   13.865042] [   T4737] NetBpfLoad: skipping prog setsockopt_prog: kernel version 0x7030006 is outside required range [0x5040000, 0x50a0000)
+[   13.893783] [   T4737] NetBpfLoad: Loaded object: /apex/com.android.tethering/etc/bpf/mainline/netd@funcs.o, libbpf: 1
+[   13.895904] [   T4737] NetBpfLoad: Loaded total objects took 369 ms
+[   13.898094] [   T4737] NetBpfLoad: done, transferring control to uprobestatsbpfload.
+[   13.911932] [   T4737] UprobeStatsBpfLoad: UprobeStatsBpfLoad loading optional ELF object /apex/com.android.uprobestats/etc/bpf/uprobestats/BitmapAllocation.o with license GPL
+[   13.917660] [   T4737] UprobeStatsBpfLoad: map /sys/fs/bpf/uprobestats/map_BitmapAllocation_output_buf id 64
+[   13.920024] [   T4737] UprobeStatsBpfLoad: map /sys/fs/bpf/uprobestats/map_BitmapAllocation_active_bitmaps id 65
+[   13.922852] [   T4737] UprobeStatsBpfLoad: map /sys/fs/bpf/uprobestats/map_BitmapAllocation_output id 66
+[   13.925974] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_BitmapAllocation_uprobe_bitmap_constructor_heap id 83
+[   13.931052] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_BitmapAllocation_uprobe_bitmap_creation id 84
+[   13.936026] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_BitmapAllocation_uprobe_bitmap_creation_for_snapshot id 85
+[   13.941138] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_BitmapAllocation_uprobe_apply_free_function id 86
+[   13.945844] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_BitmapAllocation_uprobe_activity_perform_start id 87
+[   13.951040] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_BitmapAllocation_uprobe_create_scaled_bitmap id 88
+[   13.955979] [   T4737] UprobeStatsBpfLoad: UprobeStatsBpfLoad loading optional ELF object /apex/com.android.uprobestats/etc/bpf/uprobestats/Binder.o with license GPL
+[   13.960718] [   T4737] UprobeStatsBpfLoad: map /sys/fs/bpf/uprobestats/map_Binder_interfaces id 67
+[   13.963102] [   T4737] UprobeStatsBpfLoad: map /sys/fs/bpf/uprobestats/map_Binder_output_buf id 68
+[   13.967687] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_Binder_uprobe_exec_transact_internal id 89
+[   13.970229] [   T4737] UprobeStatsBpfLoad: UprobeStatsBpfLoad loading optional ELF object /apex/com.android.uprobestats/etc/bpf/uprobestats/Accessibility.o with license GPL
+[   13.975164] [   T4737] UprobeStatsBpfLoad: map /sys/fs/bpf/uprobestats/map_Accessibility_output_buf id 69
+[   13.978038] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_Accessibility_uprobe_grant_runtime_permission id 90
+[   13.983533] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_Accessibility_uprobe_dispatch_gesture id 91
+[   13.988564] [   T4737] UprobeStatsBpfLoad: UprobeStatsBpfLoad loading optional ELF object /apex/com.android.uprobestats/etc/bpf/uprobestats/ArtTest.o with license GPL
+[   13.993223] [   T4737] UprobeStatsBpfLoad: map /sys/fs/bpf/uprobestats/map_ArtTest_output_buf_aot id 70
+[   13.995752] [   T4737] UprobeStatsBpfLoad: map /sys/fs/bpf/uprobestats/map_ArtTest_output_buf_jit id 71
+[   13.998825] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_ArtTest_uprobe_update_device_idle_temp_allowlist id 92
+[   14.004722] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_ArtTest_uprobe_start_activity_as_user id 93
+[   14.009510] [   T4737] UprobeStatsBpfLoad: UprobeStatsBpfLoad loading optional ELF object /apex/com.android.uprobestats/etc/bpf/uprobestats/GenericInstrumentation.o with license GPL
+[   14.014934] [   T4737] UprobeStatsBpfLoad: map /sys/fs/bpf/uprobestats/map_GenericInstrumentation_call_detail_buf id 72
+[   14.016412] [   T4737] UprobeStatsBpfLoad: map /sys/fs/bpf/uprobestats/map_GenericInstrumentation_call_timestamp_buf id 73
+[   14.019673] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_detail id 94
+[   14.023827] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_timestamp id 95
+[   14.027429] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_timestamp_1 id 96
+[   14.031400] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_timestamp_2 id 97
+[   14.035318] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_timestamp_3 id 98
+[   14.039867] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_timestamp_4 id 99
+[   14.044585] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_GenericInstrumentation_uprobe_call_timestamp_5 id 100
+[   14.049842] [   T4737] UprobeStatsBpfLoad: UprobeStatsBpfLoad loading optional ELF object /apex/com.android.uprobestats/etc/bpf/uprobestats/ProcessManagement.o with license GPL
+[   14.054802] [   T4737] UprobeStatsBpfLoad: map /sys/fs/bpf/uprobestats/map_ProcessManagement_output_buf id 74
+[   14.056972] [   T4737] UprobeStatsBpfLoad: map /sys/fs/bpf/uprobestats/map_ProcessManagement_update_device_idle_temp_allowlist_records id 75
+[   14.061153] [   T4737] UprobeStatsBpfLoad: map /sys/fs/bpf/uprobestats/map_ProcessManagement_process_change_output_buf id 76
+[   14.065624] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_ProcessManagement_uprobe_set_uid_temp_allowlist_state id 101
+[   14.070207] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_ProcessManagement_uprobe_update_device_idle_temp_allowlist id 102
+[   14.074931] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_ProcessManagement_uprobe_set_pid id 103
+[   14.077101] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_ProcessManagement_uprobe_make_active id 104
+[   14.080448] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_ProcessManagement_uprobe_on_process_active id 105
+[   14.084994] [   T4737] UprobeStatsBpfLoad: UprobeStatsBpfLoad loading optional ELF object /apex/com.android.uprobestats/etc/bpf/uprobestats/DisruptiveApp.o with license GPL
+[   14.089588] [   T4737] UprobeStatsBpfLoad: map /sys/fs/bpf/uprobestats/map_DisruptiveApp_BindServiceLocked_output_buf id 77
+[   14.093799] [   T4737] UprobeStatsBpfLoad: map /sys/fs/bpf/uprobestats/map_DisruptiveApp_ComponentEnabledSetting_output_buf id 78
+[   14.098829] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_DisruptiveApp_uprobe_bind_service_locked id 106
+[   14.099502] [   T4737] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_DisruptiveApp_uprobe_set_component_enabled_setting id 107
+[   14.099931] [   T5063] input: ydotoold virtual device as /devices/virtual/input/input11
+[   14.100419] [   T2603] ueventd: Cannot chown /dev/input/mouse4 0 4294967295: No such file or directory
+[   14.114404] [   T4737] BpfLoader-rs: Error when loading /system/etc/bpf/cputimeinstate/timeInState.bpf: No such process (os error 3)
+[   14.114461] [   T4737] BpfLoader-rs: Error when loading /system/etc/bpf/fuseMedia.bpf: Failed to read fuse prog type: No such file or directory (os error 2)
+[   14.114537] [   T2603] ueventd: Cannot chown /dev/input/event10 0 4294967295: No such file or directory
+[   14.129115] [   T4737] BpfLoader-rs: Error when loading /system/etc/bpf/dmabuf/dmabufIter.bpf: No such process (os error 3)
+[   14.133272] [   T4737] NetBpfLoad: success.
+[   14.310766] [   T5128] healthd: Failed to lookup glob /sys/devices/platform/*gcdd/system_dev_stat: -3
+[   14.310857] [   T5128] healthd: Discovered new charger device ucsi-source-psy-pmic_glink.ucsi.02
+[   14.310872] [   T5128] healthd: Discovered new charger device ucsi-source-psy-pmic_glink.ucsi.01
+[   14.310897] [   T5128] healthd: Discovered new charger device qcom-battmgr-wls
+[   14.310913] [   T5128] healthd: Discovered new charger device qcom-battmgr-usb
+[   14.311007] [   T5128] healthd: batteryCapacityLevelPath not found
+[   14.311014] [   T5128] healthd: batteryChargeTimeToFullNowPath. not found
+[   14.311018] [   T5128] healthd: batteryHealthStatusPath not found
+[   14.311021] [   T5128] healthd: batteryManufacturingDatePath not found
+[   14.311025] [   T5128] healthd: batteryFirstUsageDatePath not found
+[   14.311030] [   T5128] healthd: chargingStatePath not found
+[   14.311034] [   T5128] healthd: chargingPolicyPath not found
+[   14.311038] [   T5128] healthd: batterySerialPath not found
+[   14.311042] [   T5128] healthd: batteryManufacturerPath not found
+[   14.311046] [   T5128] healthd: batteryModelNamePath not found
+[   14.311052] [   T5128] healthd: batteryVoltageMinDesignPath not found
+[   14.311067] [   T5147] Droidloom power: baseline 
+[   14.311079] [   T5147] 409
+[   14.311086] [   T5147] , interaction 
+[   14.311089] [   T5147] 614
+[   14.311091] [   T5147] , ceiling 
+[   14.311093] [   T5147] 819
+
+[   14.311528] [   T3065] servicemanager: Caller(pid=254,uid=1013,sid=u:r:droidloom_unconfined:s0) Found android.hardware.drm.IDrmFactory/clearkey in device VINTF manifest.
+[   14.311612] [   T3065] servicemanager: Caller(pid=255,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.health.IHealth/default in device VINTF manifest.
+[   14.311781] [   T5128] HealthLoop: failed to load BPF program /sys/fs/bpf/vendor/prog_filterPowerSupplyEvents_skfilter_power_supply: No such file or directory (charger:0).
+[   14.314179] [   T3065] servicemanager: Caller(pid=267,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.power.IPower/default in device VINTF manifest.
+[   14.314696] [   T3065] servicemanager: Caller(pid=263,uid=1021,sid=u:r:droidloom_unconfined:s0) Found android.hardware.gnss.IGnss/default in device VINTF manifest.
+[   14.318727] [   T5128] healthd: battery l=100 v=4378 t=23.9 h=2 st=2 c=-1252000 fc=7103000 cc=236 chg=u
+[   14.342114] [   T3065] servicemanager: Caller(pid=291,uid=0,sid=u:r:droidloom_unconfined:s0) Could not find android.hardware.usb.gadget.IUsbGadget/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   14.349288] [   T3065] servicemanager: Caller(pid=271,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[   14.350995] [   T3065] servicemanager: Caller(pid=256,uid=0,sid=u:r:droidloom_unconfined:s0) Found android.hardware.security.sharedsecret.ISharedSecret/droidloom in device VINTF manifest.
+[   14.351147] [   T3065] servicemanager: Caller(pid=256,uid=0,sid=u:r:droidloom_unconfined:s0) Found android.hardware.gatekeeper.IGatekeeper/default in device VINTF manifest.
+[   14.351316] [   T3065] servicemanager: Caller(pid=256,uid=0,sid=u:r:droidloom_unconfined:s0) Found android.hardware.biometrics.fingerprint.IFingerprint/default in device VINTF manifest.
+[   14.353665] [   T3065] servicemanager: Caller(pid=270,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.core.IConfig/default in device VINTF manifest.
+[   14.354701] [   T3065] servicemanager: Caller(pid=270,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[   14.355187] [   T5138] droidloom haptics: 
+[   14.355191] [   T5138] the host has no vibrator
+
+[   14.355275] [   T3065] servicemanager: Caller(pid=290,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.gatekeeper.IGatekeeper/default in device VINTF manifest.
+[   14.355824] [   T5133] droidloom camera: 
+[   14.355835] [   T5133] 0
+[   14.355879] [   T5133]  cameras
+[   14.355969] [   T3065] servicemanager: Caller(pid=262,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.vibrator.IVibratorManager/default in device VINTF manifest.
+[   14.356514] [   T3065] servicemanager: Caller(pid=260,uid=1047,sid=u:r:droidloom_unconfined:s0) Found android.hardware.camera.provider.ICameraProvider/internal/0 in device VINTF manifest.
+[   14.374963] [   T5137] Droidloom Composer 
+[   14.374971] [   T5137] DROIDLOOM_INPUT_ABI=00009;
+[   14.374994] [   T5137]  DROIDLOOM_TASK_BACKEND_ABI=5; DROIDLOOM_DIRECT_INPUT_ABI=1; DROIDLOOM_NATIVE_INPUT_ABI=2;
+[   14.375127] [   T3065] servicemanager: Caller(pid=253,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   14.375782] [   T3065] servicemanager: Caller(pid=261,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.composer3.IComposer/default in device VINTF manifest.
+[   14.376321] [   T5137] Droidloom bootstrap display configured: object=
+[   14.376325] [   T5137] 1796338058340751026
+[   14.376337] [   T5137]  display=
+[   14.376340] [   T5137] 1
+
+[   14.426085] [   T2415] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_123/cgroup.kill: No such file or directory
+[   14.434876] [   T3065] servicemanager: Caller(pid=276,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   14.435213] [   T3065] servicemanager: Caller(pid=276,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   14.435311] [   T3065] servicemanager: Caller(pid=276,uid=1000,sid=u:r:droidloom_unconfined:s0) Found mapper/minigbm in device VINTF manifest.
+[   14.450802] [   T3065] servicemanager: Caller(pid=276,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.composer3.IComposer/default in device VINTF manifest.
+[   14.475348] [   T3065] servicemanager: Caller(pid=272,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[   14.475416] [   T3065] servicemanager: Caller(pid=272,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[   14.494187] [   T3065] servicemanager: Caller(pid=272,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[   14.494313] [   T3065] servicemanager: Caller(pid=272,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[   14.509597] [   T3065] servicemanager: Caller(pid=278,uid=1047,sid=u:r:droidloom_unconfined:s0) Found android.frameworks.cameraservice.service.ICameraService/default in framework VINTF manifest.
+[   14.509682] [   T3065] servicemanager: Caller(pid=278,uid=1047,sid=u:r:droidloom_unconfined:s0) Found android.frameworks.cameraservice.service.ICameraService/default in framework VINTF manifest.
+[   14.530234] [   T3065] servicemanager: Caller(pid=288,uid=1046,sid=u:r:droidloom_unconfined:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+[   14.530503] [   T3065] servicemanager: Caller(pid=288,uid=1046,sid=u:r:droidloom_unconfined:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+[   14.530673] [   T3065] servicemanager: Caller(pid=288,uid=1046,sid=u:r:droidloom_unconfined:s0) Could not find android.hardware.media.c2.IComponentStore/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   14.536894] [   T3065] servicemanager: Caller(pid=272,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[   14.537086] [   T3065] servicemanager: Caller(pid=272,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[   14.538782] [   T3065] servicemanager: Caller(pid=272,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
+[   14.546212] [   T3065] servicemanager: Caller(pid=272,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[   14.546351] [   T3065] servicemanager: Caller(pid=272,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[   14.546772] [   T3065] servicemanager: Caller(pid=272,uid=1041,sid=u:r:droidloom_unconfined:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[   14.547007] [   T2415] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 122 (/system/bin/servicemanager)
+[   14.547161] [   T5341] servicemanager: Caller(pid=272,uid=1041,sid=u:r:droidloom_unconfined:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[   14.580702] [   T3065] servicemanager: Caller(pid=360,uid=1003,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   14.580959] [   T3065] servicemanager: Caller(pid=360,uid=1003,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   14.581044] [   T3065] servicemanager: Caller(pid=360,uid=1003,sid=u:r:droidloom_unconfined:s0) Found mapper/minigbm in device VINTF manifest.
+[   14.589880] [   T3065] servicemanager: Caller(pid=360,uid=1003,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   14.590007] [   T3065] servicemanager: Caller(pid=360,uid=1003,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   14.590087] [   T3065] servicemanager: Caller(pid=360,uid=1003,sid=u:r:droidloom_unconfined:s0) Found mapper/minigbm in device VINTF manifest.
+[   14.629671] [   T3065] servicemanager: Caller(pid=276,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   14.630007] [   T3065] servicemanager: Caller(pid=276,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   14.631246] [   T3065] servicemanager: Caller(pid=276,uid=1000,sid=u:r:droidloom_unconfined:s0) Found mapper/minigbm in device VINTF manifest.
+[   14.676910] [   T3065] servicemanager: Caller(pid=247,uid=0,sid=u:r:droidloom_unconfined:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+[   14.759502] [   T5128] healthd: battery l=100 v=4378 t=23.9 h=2 st=2 c=-1252000 fc=7103000 cc=236 chg=u
+[   14.822542] [   T5128] healthd: battery l=100 v=4378 t=23.9 h=2 st=2 c=-1252000 fc=7103000 cc=236 chg=u
+[   15.306647] [   T5636] input: ydotoold virtual device as /devices/virtual/input/input12
+[   15.307023] [   T2603] ueventd: Cannot chown /dev/input/mouse5 0 4294967295: No such file or directory
+[   15.307196] [   T2603] ueventd: Cannot chown /dev/input/event11 0 4294967295: No such file or directory
+[   15.438311] [   T3816] apexd: getActivePackages received by ApexService
+[   15.439508] [   T3065] servicemanager: Caller(pid=422,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   15.439880] [   T3065] servicemanager: Caller(pid=422,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   15.440019] [   T3065] servicemanager: Caller(pid=422,uid=1000,sid=u:r:droidloom_unconfined:s0) Found mapper/minigbm in device VINTF manifest.
+[   15.454387] [   T3065] servicemanager: Caller(pid=422,uid=1000,sid=u:r:droidloom_unconfined:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   15.455894] [   T3065] servicemanager: Caller(pid=422,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.frameworks.stats.IStats/default in framework VINTF manifest.
+[   15.456769] [   T3065] servicemanager: Caller(pid=422,uid=1000,sid=u:r:droidloom_unconfined:s0) Could not find android.hardware.memtrack.IMemtrack/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   15.478614] [   T3065] servicemanager: Caller(pid=422,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
+[   15.478959] [   T3065] servicemanager: Caller(pid=422,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.power.IPower/default in device VINTF manifest.
+[   15.480981] [   T3065] servicemanager: Caller(pid=422,uid=1000,sid=u:r:droidloom_unconfined:s0) Could not find android.hardware.light.ILights/default in the VINTF manifest. No alternative instances declared in VINTF.
