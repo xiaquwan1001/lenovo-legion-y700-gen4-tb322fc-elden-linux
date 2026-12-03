@@ -29,11 +29,17 @@
 #                             任一列表在 versions/mail-subscriptions.tsv 里不是 confirmed/not-needed
 #                             ⇒ 判红（nonmember hold 会静默扣审，SMTP 仍 250）。rc=2（无 SEND.sh/
 #                             表非法）= 未判定，只记 [warn]，不计入 verdict。
+#   G7 upstream-blob-drift —— **opt-in**（`--with-blob-drift`），判据脚本
+#                             scripts/upstream-blob-drift.sh：rc=1（drift/gone）⇒ 判红（原样重投
+#                             会被拒或冲突，先 rebase）；rc=2（不可核：网络/匿名树 302/无记录）
+#                             默认只 [warn]（网络门不得默认把发送路径变红），加
+#                             `--blob-drift-strict` 则判红（「整轮没判到」不许当绿）。
+#                             默认不跑：离线/断网时 preflight 行为不变。
 #
 # 用法:
 #   scripts/send-preflight.sh --series <patches/upstream/某目录> [--tree <pristine>]
 #                             [--base <tag>] [--send-sh <SEND.sh>] [--no-rcpt]
-#                             [--allow-verbose=<理由>]
+#                             [--allow-verbose=<理由>] [--with-blob-drift] [--blob-drift-strict]
 #   scripts/send-preflight.sh --patch <file.patch> [--patch ...] [同上选项]
 #   系列名 = --series 的目录 basename（--patch 模式须用 --name 显式给）。
 # 退出码: 0 = 全绿可发; 1 = 有门 FAIL（拒发）; 2 = 环境不满足（树/tag/脚本缺失）。
@@ -57,6 +63,8 @@ RECEIPT_DIR="$REPO/reports/artifacts/send-preflight"
 
 SELF_TEST=0
 SERIES="" NAME="" TREE="" BASE="" SEND_SH="" NO_RCPT=0 ALLOW_VERBOSE=""
+BLOB_DRIFT=0 BLOB_DRIFT_STRICT=0
+DRIFT_CHECK="$REPO/scripts/upstream-blob-drift.sh"
 declare -a PATCHES=()
 
 usage() { sed -n "2,$(( $(grep -n '^set -u' "$0" | cut -d: -f1) - 1 ))p" "$0"; exit 2; }
@@ -69,6 +77,8 @@ while [ $# -gt 0 ]; do
     --base) BASE="${2:?}"; shift 2;;
     --send-sh) SEND_SH="${2:?}"; shift 2;;
     --no-rcpt) NO_RCPT=1; shift;;
+    --with-blob-drift) BLOB_DRIFT=1; shift;;
+    --blob-drift-strict) BLOB_DRIFT=1; BLOB_DRIFT_STRICT=1; shift;;
     --allow-verbose=*) ALLOW_VERBOSE="${1#*=}"; shift
                        # 豁免理由空 = 拒：不许 --allow-verbose= 空转成「静默放行」。
                        [ -n "$ALLOW_VERBOSE" ] || { echo "--allow-verbose needs a non-empty reason" >&2; exit 2; };;
@@ -344,6 +354,42 @@ if [ -n "$SERIES" ] && [ -f "$SUB_CHECK" ]; then
     printf '%s\n' "$out" | grep '^\[FAIL\]' | head -10 | sed 's/^/       /' | tee -a "$RECEIPT"; FAIL=1
   else say "[warn] G6 rc=$rc（无 SEND.sh/表缺失等，订阅状态未判定）——不计入 verdict，人工复核"; fi
   say ""
+fi
+
+# G7 上游件基线漂移（opt-in）：把 12-03 报告 §R0/§R1/§R15 的「recorded blob vs 上游当前 blob」
+# 人肉比对固化成门。默认不跑 = 网络依赖不进默认发送路径（离线时 preflight 判据不漂）。
+# rc 语义照 drift 脚本自己的三态：0 = 未漂；1 = 漂了/文件没了 ⇒ 拒发；2 = 不可核。
+if [ "$BLOB_DRIFT" = 1 ]; then
+  if [ -z "$SERIES" ]; then
+    say "===== G7 upstream-blob-drift ====="
+    say "[warn] G7 需要 --series（本门按系列目录取 index 记录）——跳过"
+    printf '%s\n' "[warn] G7 skipped: no --series" >> "$RECEIPT"
+  elif [ ! -x "$DRIFT_CHECK" ] && [ ! -f "$DRIFT_CHECK" ]; then
+    say "===== G7 upstream-blob-drift ====="
+    say "[FAIL] G7 判据脚本缺失（$DRIFT_CHECK）⇒ 无法判定，按拒发处理"
+    printf '%s\n' "[FAIL] G7 missing $DRIFT_CHECK" >> "$RECEIPT"; FAIL=1
+  else
+    say "===== G7 upstream-blob-drift（基线漂移，opt-in）====="
+    say "\$ bash scripts/upstream-blob-drift.sh --check --series $SERIES --max-seconds 240"
+    out=$(timeout -k 5 300 bash "$DRIFT_CHECK" --check --series "$SERIES" --max-seconds 240 2>&1); rc=$?
+    printf '%s\n' "$out" | tail -30 >> "$RECEIPT"
+    case $rc in
+      0) say "[ok]   G7 无漂移（recorded == 目标树当前 blob）" ;;
+      1) say "[FAIL] G7 上游件已漂 ⇒ 拒发（先 rebase 再谈可发）；漂移/消失项："
+         printf '%s\n' "$out" | awk -F'\t' 'NF>=6 && ($6=="drift" || $6=="gone")' | head -10 | sed 's/^/       /' | tee -a "$RECEIPT"
+         FAIL=1 ;;
+      2) if [ "$BLOB_DRIFT_STRICT" = 1 ]; then
+           say "[FAIL] G7 不可核（rc=2，--blob-drift-strict）⇒ 拒发：漂移未被排除"
+           printf '%s\n' "$out" | awk -F'\t' 'NF>=6 && index($6,"unverified:")==1' | head -10 | sed 's/^/       /' | tee -a "$RECEIPT"
+           FAIL=1
+         else
+           say "[warn] G7 不可核（rc=2）——未判定，不计入 verdict（加 --blob-drift-strict 可判红）；不可核项："
+           printf '%s\n' "$out" | awk -F'\t' 'NF>=6 && index($6,"unverified:")==1' | head -10 | sed 's/^/       /' | tee -a "$RECEIPT"
+         fi ;;
+      *) say "[warn] G7 rc=$rc（脚本/环境异常）——不计入 verdict，人工复核" ;;
+    esac
+    say ""
+  fi
 fi
 
 say "===== verdict ====="
