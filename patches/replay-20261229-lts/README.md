@@ -36,6 +36,7 @@ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- qcom/sm8750-lenovo-elden.dtb
 | 0001 | elden payload v2（148 文件）重放到 7.2.15，**8 处冲突裁决**（见下表） | `patches/replay-20261229/0001` 重放改判 |
 | 0002 | DSI PLL_SYSTEM_MUXES 首次使能修复（9 行） | 逐字重放，干净落地 |
 | 0003 | dirty-16（iris vdec G4 + 板 DTS ×2 + coresight ×2）+ **iris 7.2→7.3 API 适配 4 文件** | `patches/replay-20261229/0003` + 7.3.6-elden 侧适配 |
+| **0004** | **面板驱动登记 + 7.2 API 适配**（`DRM_PANEL_NOVATEK_NT36536` 的 Kconfig/Makefile/config + 去掉 7.3-only `MIPI_DSI_MODE_DSC_ALL_SLICES_IN_PKT`） | 2026-12-03 T101 定因：原 payload 只拷了 `.c`，没登记 ⇒ 面板 bridge 恒 `-ENODEV` ⇒ `dsi_dev_probe()` 不走 `component_add` ⇒ 无 `card0`（树内提交 `ea73ed5609cf`） |
 
 ## 冲突裁决表（0001 对 7.2.15，8 处；3-way 用 7.3.6 重放仓 blob 做 preimage）
 
