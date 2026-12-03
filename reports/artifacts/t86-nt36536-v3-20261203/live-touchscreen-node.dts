@@ -1,0 +1,15 @@
+				touchscreen@0 {
+					compatible = "novatek,nt36536-ts";
+					reg = <0x00>;
+					interrupt-parent = <0x33>;
+					interrupts = <0xa2 0x02>;
+					pinctrl-0 = <0x70 0x71>;
+					pinctrl-1 = <0x72 0x73>;
+					pinctrl-names = "default", "sleep";
+					spi-max-frequency = <0x989680>;
+					firmware-name = "novatek_ts_csot_3k_fw.bin";
+					panel = <0x74>;
+					touchscreen-size-x = <0x4a61>;
+					touchscreen-size-y = <0x76c1>;
+					status = "okay";
+				};

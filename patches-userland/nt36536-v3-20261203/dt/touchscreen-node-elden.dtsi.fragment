@@ -1,0 +1,57 @@
+/*
+ * T86 / 选项 A（板 DT 补全）的**候选片段**，结论 = **不采用，仅存档**。
+ *
+ * 依据（读数与命令见 reports/t86-nt36536-v3-20261203.md §2、§3）：
+ *
+ * 1. 本机**当前在役**的触屏节点（= 在跑的 in-tree 驱动 `novatek-nvt36xxx-spi`
+ *    实际绑定的那个 of_node，`/sys/firmware/devicetree/base/soc@0/geniqup@ac0000/spi@a90000/touchscreen@0`，
+ * 2026-12-03 抓取，全文见
+ *    `reports/artifacts/t86-nt36536-v3-20261203/live-touchscreen-node.dts`）**本来就没有**
+ *    `reset-gpios`，也没有 `vcc-supply`/`iovcc-supply`。它的属性全集 = 12 条：
+ *    compatible / reg / interrupts / interrupt-parent / pinctrl-0/1 /
+ *    pinctrl-names / spi-max-frequency / firmware-name / panel /
+ *    touchscreen-size-x/y / status。
+ * 2. 原厂（Android）侧同样没有：`dtbo_a` 的 entry 51（board-id `0x2000b`，
+ *    md5 `bd875222…` = `backup/stock-elden/elden_overlay.dtb`）里 `novatek@0` 只有
+ *    `novatek,irq-gpio`（tlmm **gpio162**，`0x2001` = GPIO_ACTIVE_LOW）+ 两个 SPI **CS**
+ *    pinctrl 状态 + `panel`；其 `__fixups__` 的 `tlmm` 分组里该节点**只有 irq 一条**
+ *    （dtc 生成的跨引用全集 ⇒ 没有任何 reset/supply 引用）。
+ * 3. 硬件上没有可声明的东西：tlmm 上触屏只有 gpio162（irq）与 gpio51（CS）被
+ *    `spi0.0` 占用（`/sys/kernel/debug/pinctrl/f100000.pinctrl/pinmux-pins`）；
+ *    面板复位线 gpio98 属于 `ae94000.dsi.0`。**拿 gpio98 冒充触屏 reset、或把某个
+ *    1.8 V 供电器写成 `iovcc-supply`，都是无硬件证据的编造**（同一判据见
+ *    `reports/nt36536-vendor-dtb-20261202.md` §5「不要做」）。
+ *
+ * ⇒ 因此 v3 走 **B（驱动端把 `reset` 变 optional）**，本片段**不投递、不进板 DT**。
+ *    它保留在这里只有一个用途：万一将来要向上游说明「为什么 reset/supply 必须是可选的」，
+ *    这份片段+注释就是「我们试过 A、A 没有对象」的可复核证据。
+ *
+ * ---------------------------------------------------------------------------
+ * 若将来真的拿到硬件证据（原理图 / 厂商确认触屏有独立复位线与供电器），
+ * 形状应该是下面这样（`compatible`/`firmware-name`/`panel` 三条为本机现值，
+ * `reset-gpios` 与两条 supply 的 phandle **必须**换成实测值，不得沿用占位）：
+ * ---------------------------------------------------------------------------
+ */
+&qupv3_se4_spi {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	touchscreen@0 {
+		compatible = "novatek,nt36536-ts";
+		reg = <0>;
+		interrupts-extended = <&tlmm 162 IRQ_TYPE_EDGE_FALLING>;
+		pinctrl-names = "default", "sleep";
+		pinctrl-0 = <&touch_active &qupv3_se4_spi_cs_active>;
+		pinctrl-1 = <&touch_sleep &qupv3_se4_spi_cs_sleep>;
+		spi-max-frequency = <10000000>;
+		firmware-name = "novatek_ts_csot_3k_fw.bin";
+		panel = <&panel0>;
+		touchscreen-size-x = <19041>;
+		touchscreen-size-y = <30401>;
+
+		/* ↓↓↓ 以下三条 = A 案要补的三条，本机**无任何证据**支持其存在 ↓↓↓ */
+		// reset-gpios = <&tlmm ?? GPIO_ACTIVE_LOW>;	/* 无复位线：不要写 */
+		// vcc-supply = <&??? >;				/* 无证据：不要写 */
+		// iovcc-supply = <&vreg_1v8_vddio>;		/* 无证据：不要写 */
+	};
+};

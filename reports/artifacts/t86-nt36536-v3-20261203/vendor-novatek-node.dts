@@ -1,0 +1,20 @@
+/* dtbo_a entry 51 (board-id 0x2000b) — fragment@37 target &qupv3_se4_spi, verbatim */
+			status = "ok";
+
+			novatek@0 {
+				compatible = "novatek,NVT-ts-spi";
+				reg = <0x00>;
+				status = "ok";
+				spi-max-frequency = <0x989680>;
+				novatek,irq-gpio = <0xffffffff 0xa2 0x2001>;
+				novatek,pen-support;
+				novatek,mp-support-dt;
+				pinctrl-names = "cs_active", "cs_sleep";
+				pinctrl-0 = <0xffffffff>;
+				pinctrl-1 = <0xffffffff>;
+
+				novatek-mp-criteria-6097@0 {
+					#address-cells = <0x01>;
+					#size-cells = <0x00>;
+					compatible = "novatek-mp-criteria-6097";
+					IC_X_CFG_SIZE = <0x1e>;

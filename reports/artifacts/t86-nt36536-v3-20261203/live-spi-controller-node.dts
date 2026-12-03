@@ -1,0 +1,30 @@
+			spi@a90000 {
+				compatible = "qcom,geni-spi";
+				reg = <0x00 0xa90000 0x00 0x4000>;
+				interrupts = <0x00 0x165 0x04>;
+				clocks = <0x2a 0x60>;
+				clock-names = "se";
+				interconnects = <0x2b 0x01 0x07 0x2b 0x04 0x07 0x2c 0x02 0x07 0x2d 0x13 0x07 0x5b 0x01 0x07 0x16 0x01 0x07>;
+				interconnect-names = "qup-core", "qup-config", "qup-memory";
+				dmas = <0x5c 0x00 0x04 0x01 0x5c 0x01 0x04 0x01>;
+				dma-names = "tx", "rx";
+				pinctrl-0 = <0x6e>;
+				pinctrl-names = "default", "sleep";
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				status = "okay";
+				pinctrl-1 = <0x6f>;
+
+				touchscreen@0 {
+					compatible = "novatek,nt36536-ts";
+					reg = <0x00>;
+					interrupt-parent = <0x33>;
+					interrupts = <0xa2 0x02>;
+					pinctrl-0 = <0x70 0x71>;
+					pinctrl-1 = <0x72 0x73>;
+					pinctrl-names = "default", "sleep";
+					spi-max-frequency = <0x989680>;
+					firmware-name = "novatek_ts_csot_3k_fw.bin";
+					panel = <0x74>;
+					touchscreen-size-x = <0x4a61>;
+					touchscreen-size-y = <0x76c1>;
