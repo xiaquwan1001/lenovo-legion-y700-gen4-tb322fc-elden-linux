@@ -20,13 +20,11 @@ kernel_kexec 路径会调 kmsg_dump(KMSG_DUMP_SHUTDOWN) 后跳转 ⇒ 要跨 kex
 ---
 项目文档中的「归因错误」典型例：min initramfs 缺 /lib/firmware 致功放/触屏/ath12k 报 firmware load failed -2，但 switch_root 后自愈；vk60「驱动全废」实际是 initramfs 打包问题而非内核/驱动问题。归因时先区分「本体问题」与「打包/部署层问题」。 — Failed: 差点把 initramfs 缺固件误写成内核/驱动缺陷
 ---
-boot 镜像 manifest 里的 ramdisk/kernel/DTB sha 若在测试期间被重建过，会污染「单变量对照」的结论：vk58c/vk59/vk59a/vk59-nfcoff 四张镜像 manifest 引用同一路径 `out/initramfs.cpio.gz` 但 ramdisk sha 各异（1047383d / 69493ffd / 085b5345），实际解包后 init/busybox/文件链接数完全一致（同 3 文件 272 链接）⇒ 差异纯属 cpio mtime 噪声。**判两个镜像是否真的不同应先解包比对内容 sha，不能只看 manifest 哈希**。
+boot 镜像 manifest 里的 ramdisk/kernel/DTB sha 若在测试期间被重建过，会污染「单变量对照」的结论：vk58c/vk59/vk59a/vk59-nfcoff 四张镜像 manifest 引用同一路径 `out/initramfs.cpio.gz` 但 ramdisk sha 各异（1047383d / 69493ffd / 085b5345），实际解包后 init/busybox/文件链接数完全一致（同 3 文件 272 链接）⇒ 差异纯属 cpio mtime 噪声（build-boot.sh 每跑一次都重打包）。**判两个镜像是否真的不同应先解包比对内容 sha（`/init` sha、busybox sha、文件/链接数），不能只看 manifest 哈希**。（2026-12-04 合并同事实条目：「manifest 里 ramdisk hash 不同 ≠ initramfs 内容不同」。）
 ---
 主机侧 diff 脚本若用 `grep -v` 过滤 phandle/注释行，容易把整段 diff 内容也滤掉只剩行号（本次出现过「我的过滤器把 diff 行全删了」），对 DTB 反编译产物做语义 diff 时要显式保留以 `>`/`<` 开头的差异行，或改用 dtc 反编译后去掉 phandle 属性再比较。
 ---
-manifest 里 ramdisk hash 不同 ≠ initramfs 内容不同：build-boot.sh 每跑一次都重打包，cpio mtime 噪声会让 sha 变化。判断两个镜像的 initramfs 是否等价，要解包后比 `/init` sha、busybox sha、文件/链接数（如 `3 files / 272 links`），不要只看 manifest 哈希。
----
-主机上 `dtc` 不在 PATH 里（command not found）；可用树内构建出的 linux/scripts/dtc/dtc（由内核构建产出）。反编译 DTB 核对内容时用它，不要以为没装 dtc 就没法验。
+反编译 DTB 的工具来源（2026-12-04 核：本机已有 `/usr/bin/dtc`，`which dtc` 命中、`dtc --version` = DTC 1.7.2，原「主机上 dtc 不在 PATH 里」的口径已过时；树内 `linux/scripts/dtc/dtc` 与 `geekidos-linux/scripts/dtc/dtc` 实测均不存在）。另：PyPI wheel `dtc`（dtc-0.1.1-py3-none-any.whl）是 dataclass 工具、不是 device-tree compiler，`import fdt` 会 ModuleNotFoundError——装包时别把它当 dtc。
 ---
 二分实验镜像命名靠 D/B/X/Y/f 等后缀区分（D=DTB 二分、B=最小二分、X/Y=kernel/DTB 交叉、f=full 载具重打），这些 ad-hoc 号不走 scripts/lane.sh alloc，会与账本冲突；构建前先 `ls out/ | grep -o 'vk[0-9]*' | sort -V | tail` 取最大+1，并把 ad-hoc 号补录进 versions/vk-registry.tsv。
 ---
@@ -38,9 +36,7 @@ manifest 里 ramdisk hash 不同 ≠ initramfs 内容不同：build-boot.sh 每�
 ---
 评估「换发行版/换 init 能否解决技术坑」时，用户期望按「每笔成本单独归因、判断能否用装包/换服务解决」逐项算账，而不是笼统答「哪个发行版更健壮」；会明确要求「评估切换 init 的收益」。已验证结论：Alpine→Ubuntu 只能顺带清 U1–U7 共 7 项（会话/PAM/logind/busybox 类），这些 postmarketOS 已在 Alpine(musl) 上用 greetd+phrog+elogind 解决 ⇒ 维持不换发行版；分诊数字 = 装包可解 8 项 / 启用 OpenRC 可解 8 项 / 只有换发行版才有增量 3 项（增量都小）/ 内核+上游+硬件谁都解不了 6 项。
 ---
-内核构建坑（2026-10-06 实机遇到）：在已有 vmlinux.o 的大树上重跑 `make` 时 `LD vmlinux.unstripped` 段错误（make 错误 139，重试仍复现），而 vmlinux.o 本身完好（1.7GB）——属工具链链接阶段问题。绕法：不要在同一树上重编全量内核；改用已知良好的内核 Image.gz（如 /tmp/kdirD2 的 vkD2 产物）只重编 DTB，做「仅 DTB 变」的单变量镜像。
----
-内核主树 `LD vmlinux.unstripped` 可连续两次段错误（exit 139，`vmlinux.o` 本身完好）。绕过：复用已知良好的 `/tmp/kdirD*/` 内核产物（Image.gz+dtb），只替换改动的 DTB 后重打包镜像，做单变量验证。
+内核构建坑（2026-10-06 实机遇到）：在已有 vmlinux.o 的大树上重跑 `make` 时 `LD vmlinux.unstripped` 段错误（make 错误 139，重试仍复现、可连续两次），而 `vmlinux.o` 本身完好（1.7GB）——属工具链链接阶段问题。绕法：不要在同一树上重编全量内核；复用已知良好的内核产物（`/tmp/kdirD*/` 的 Image.gz+dtb），只替换改动的 DTB 后重打包镜像，做「仅 DTB 变」的单变量验证。（2026-12-04 合并同事实条目：「内核主树 LD vmlinux.unstripped 可连续两次段错误」。）
 ---
 生态级核查否掉了两个曾以为可替代自研件的候选：① mkinitfs（Alpine 官方 initramfs 生成器）不适用本项目——本项目 initramfs 刻意不带模块，而 mkinitfs 依赖 nlplug-findfs/lddtree 且与自定义 /init 冲突；② pmbootstrap/pmaports 不推荐——与 lane/vk 工作流、kexec/mod-loop 快环冲突，除非把项目目标改成发行镜像/上游化。另：pil-squasher 方向相反（主线 qcom PIL 要的就是 .mdt+.bXX 拆分），msm-firmware-loader 不需要（固件已打包进 rootfs）。真正值得纳入的只有 qbootctl（已采纳）与 alpine-make-rootfs 启发的「apk --root --arch 免 chroot」手法。 — Failed: 避免后续会话再次误判这些标准轮子可直接替换本项目自研件
 ---
@@ -50,7 +46,7 @@ qualcomm remoteproc（qcom_q6v5_pas/qcom_pas）的固件必须用 stock **split*
 ---
 cat /dev/ttyACM0（设备内核日志串口）会刷 `drm_crtc_wait_one_vblank+0x1b0` 的 vblank 警告风暴（T116 worker_thread / drm_fb_helper_damage_work），导致设备侧 SSH 变得极慢乃至超时——遇到 SSH 卡顿时先查串口是否被该警告刷屏，不是网络问题。
 ---
-本机 `~/wt-athm`（worktree，detached bd114ca33 = vk47clean 源）里已有**完整的 vk47clean 构建产物**（vmlinux 658MB、Module.symvers、System.map，构建时间 2026-10-06 23:13），其中 `drivers/dma-buf/heaps/{system_heap,cma_heap}.ko` 的 vermagic = `7.2.0-debug-vk47clean-gbd114ca335e1`，与设备运行内核完全一致 ⇒ 可直接 scp 到设备 `/lib/modules/$(uname -r)/` 下 insmod，无需重编内核。设备 `/lib/modules/7.2.0-debug-vk47clean-gbd114ca335e1/` 原有 29 个模块但不含 dma_heap 这批。判「.ko 能否直接 insmod」= 比对 vermagic 与 `uname -r`。
+判「.ko 能否直接 insmod」= 比对 `modinfo <ko> | grep vermagic` 与设备 `uname -r` 逐字节相等（目录名/symlink 存在与否不算）。历史案例：本机 `~/wt-athm`（worktree，detached bd114ca33 = vk47clean 源）曾留有完整 vk47clean 构建产物（vmlinux 658MB、Module.symvers、System.map，2026-10-06 23:13），其中 `drivers/dma-buf/heaps/{system_heap,cma_heap}.ko` 的 vermagic = `7.2.0-debug-vk47clean-gbd114ca335e1`，与当时设备运行内核一致 ⇒ 可直接 scp 到设备 `/lib/modules/7.2.0-debug-vk47clean-gbd114ca335e1/`（原有 29 个模块、不含 dma_heap 这批）insmod，无需重编内核。（2026-12-04 核：该 worktree 与产物**已不存在**——`ls ~/wt-athm` 报 No such file or directory，别再按此路径找 .ko；判据本身仍有效。）
 ---
 判断相机成像旋转差时：stock vendor DTB 的 `sensor-position-roll`（如后摄 90/前摄 270）与主线 DT 的 `rotation` 值可能完全一致却仍然整体颠倒——因为「应用方约定」与 DT 约定可能是反向的，此时 R=90/270 都表现成 180° 误差。旋转属性在驱动里是 read-only（`camera_sensor_rotation` v4l2 ctrl，flags=read-only），改朝向只能改 DT 重刷；libcamerasrc 无 video-direction 属性，消费端（Snapshot 等）是读 libcamera Orientation 自行旋转。 — Failed: 会话中相机颠倒排查的关键结论
 ---
@@ -68,8 +64,6 @@ DTS 多变量实验纪律（2026-10-07 两次踩坑教训）：每轮实验跑�
 ---
 「换设备/换 AP 就正常」类结论只能证明触发条件，不能排除本侧版本/DTB 变量；遇到这类现象若要归档成「已知限制」，必须先确认同一外设在早期版本是否工作过（用户会据此纠正）。
 ---
-PyPI wheel `dtc`（dtc-0.1.1-py3-none-any.whl）是 dataclass 工具，不是 device-tree compiler；`import fdt` 会 ModuleNotFoundError。反编译 DTB 用内核树自带的 `geekidos-linux/scripts/dtc/dtc`。
----
 手工改 linux/.config 后必须用交叉编译环境（`. scripts/env-build.sh`，CROSS_COMPILE=aarch64-linux-gnu-）跑 `olddefconfig`/`make`；用主机 gcc 跑会丢掉 43 项工具链相关项（CONFIG_ARM64_MTE/ARM64_AS_HAS_MTE/CC_HAVE_SHADOW_CALL_STACK/ARM64_ERRATUM_* 等），并引入 CONFIG_BROKEN_GAS_INST=y、CONFIG_CMDLINE=""。 — Failed: vk64 构建时用主机 gcc 跑 olddefconfig，config 被写坏
 ---
 Q24 熄屏→硬复位未根治的最新增量证据（2026-10-08）：vk63（H2 DTB，cambist 单挂 MX）在**相机加载态**下 SSH 自动扫测真实熄屏（org.gnome.ScreenSaver.SetActive）3 轮 2 掉电 ⇒ 与 H1 同量级间歇，早前「用户实机 2/2 存活、H2 收盘」是低样本误判。无相机态仍稳定安全。掉电时死前几秒的用户态日志被 page cache 吞掉（脚本创建了 log 但 0 字节），符合既往「硬复位无痕」判据。
@@ -80,13 +74,9 @@ Q24 熄屏→硬复位未根治的最新增量证据（2026-10-08）：vk63（H2
 ---
 kexec 调试落盘（跨 kexec -e 存活日志）必须用「设备本地、与 SSH 无关」的 dumper：`scripts/kmsgspy.sh` 即 `stdbuf -oL dmesg -w >> /root/kmsg-live.log &` + `while :; do sync; sleep 0.5; done`。R2 落盘失败（拿不到 `Starting new kernel`/`Bye!`）的根因 = 用 SSH 驱动的 python 读 `/dev/kmsg`，而 kexec 走 `kernel_restart_prepare()` → `blocking_notifier_call_chain(SYS_RESTART)` 会先拆网络/杀 SSH，dumper 随之死亡。修法：`setsid nohup` 完全脱离 SSH 会话，且 sync 足够密以抓到 device_shutdown 早期的 `[KD]` 标记。 — Failed: 第二轮 kexec 上机（KEXEC-ONDEVICE-R2-2026-10-05）落盘 kmsg 抓取未拿到跳转里程碑日志，误以为掉电点在里程碑之前，实为 dumper 依赖 SSH 被杀。
 ---
-内核 diag sysfs 开关命名坑：用 kobject_create_and_add("kexec_diag", kernel_kobj) + sysfs_create_file 同名属性时，实际文件路径是 /sys/kernel/kexec_diag/kexec_diag（目录套同名文件），直接 cat/write /sys/kernel/kexec_diag 会报 Is a directory。另 sysfs_create_file 在新内核要 const struct attribute *，传 kobj_attribute 须取 &attr.attr。cmdline 解析（kstrtoint + __setup）在 kexec 时可能读到 0（解析失败静默 return 保默认），改用 sysfs 运行时开关更可靠、可当场读回核验。
----
-kexec 诊断内核的开关不要只靠 cmdline（kexec_dbg= 解析在某些启动路径下会读到默认 0，出现 cmdline 明明 =1 而 stage 打印 skip_mask=0 的自相矛盾）；权威做法是 sysfs 运行时开关，且 kobject 与属性同名时实际文件是 /sys/kernel/kexec_diag/kexec_diag（目录套同名文件），写路径时别漏一层。 — Failed: vk65 的 kexec_dbg=1 实测被解析成 0，改用 sysfs 旋钮后读写正常
+内核 diag sysfs 开关命名坑：用 kobject_create_and_add("kexec_diag", kernel_kobj) + sysfs_create_file 同名属性时，实际文件路径是 `/sys/kernel/kexec_diag/kexec_diag`（目录套同名文件，即 `/sys/kernel/<kobj名>/<attr名>`），直接 cat/write `/sys/kernel/kexec_diag` 会报 Is a directory。另 `sysfs_create_file` 在新内核要 `const struct attribute *`，传 kobj_attribute 须取 `&attr.attr`。cmdline 解析（kstrtoint + __setup）在 kexec 时可能读到 0（解析失败静默 return 保默认），出现 cmdline 明明 =1 而 stage 打印 skip_mask=0（vk65 的 `kexec_dbg=1` 实测即如此）⇒ 权威做法 = sysfs 运行时开关，可当场读回核验。（2026-12-04 合并同事实条目：「kexec 诊断内核的开关不要只靠 cmdline」「kobject 与属性同名时 sysfs 实际文件在 /sys/kernel/<kobj名>/<attr名>」。）
 ---
 kexec 诊断内核必须用**它自己**作为运行内核：`kernel_restart_prepare`/`device_shutdown`/`syscore_shutdown` 都是运行内核在 `kexec -e` 时执行的，不是目标 Image。第二轮 kexec 取证（R2）把 fix 装在目标镜像里 = 测试设计错。诊断手段优先用运行时 sysfs 开关（如 /sys/kernel/kexec_diag/{kexec_diag,stop_after,settle_ms}）而非 cmdline `xxx=` 解析——cmdline 方案曾出现解析值在 kexec 时读到 0 的歧义，sysfs 写读可当场核验。
----
-kobject 与属性同名时 sysfs 实际文件在 `/sys/kernel/<kobj名>/<attr名>`（目录套同名文件），`cat /sys/kernel/kexec_diag` 会报 "Is a directory"；须用 `/sys/kernel/kexec_diag/kexec_diag`。另 `sysfs_create_file` 在此内核版本要求 `const struct attribute *`，传 `&kobj_attr.attr`。
 ---
 本机（xuqianhui1001）长跑/无人值守脚本里的远程 ssh 触发命令必须套 `timeout`：`kexec -e` 之类会掐断连接的命令会让 ssh 一直挂到外层脚本超时（曾拖死到 300–460s），看起来像测试失败但实际已执行（日志已落盘）。实时落盘（tee -a / dmesg -w >> file + 定时 sync）是唯一可靠的取证通道，因为 SSH 会在 kexec 的 reboot_notifier 阶段断掉、任何经 SSH 的子进程 dumper 都会被杀死；dumper 须 `setsid nohup` 完全脱离会话。
 ---
@@ -102,37 +92,25 @@ build-boot.sh 静默回退 slim ramdisk 破坏单变量（2026-10-10 vk85 实测
 ---
 用户会当场纠正 agent 对设备状态的误判：「实际上没有测试成功。从你busybox重启进入锁屏以后，你执行的脚本没有重启，设备的gui卡住不动了，音量按钮无响应（内核卡死的征兆）」——期望 agent 据此立即停手、不继续循环、入账事故。用户还会主动报告物理观察（「屏幕无图案（仅背光点亮）」、「物理断电重启成功」），期望据此修正判读方向。
 ---
-「按内核二进制确定性」claims (Q28 vk64=GOOD×7 / 新编=NOCARD×14) 溯源审计结论（2026-10-10 夜）：21 发台账**只有 7 发有原始日志**（vk64 GOOD×2、vk89×3、vk89-plain×2）；其余 14 发无 per-run 记录、vk64c*.img 已删。声称的 5,040,884 B 二进制差**主要是 LOCALVERSION 长度导致的 `.rodata` 4 字节平移**（`.text` 仅 26 word、全为地址立即数），不是真实代码变更。同一 vk64.img 在冷 POR 路径 3/3=STORM ⇒ 现口径 = 「reboot2 暖路径上 vk64 亮、vk89/vk64c 不亮，真因未定」，不是「确定性翻转」。教训：做确定性 claim 必须有 per-run 证据日志（scripts/trial.sh 正是为此而生），且声称的「二进制差异」必须先排除 UTS 字符串偏移、再看 .text。溯源文档 reports/q28-binary-determinism-provenance-20261010.md，commit 1c9a589。 — Failed: binary determinism claim made from device boots without per-run evidence; binary diff attributed to code change but was actually LOCALVERSION string offset
+「按内核二进制确定性」claims (Q28 vk64=GOOD×7 / 新编=NOCARD×14) 溯源审计结论（2026-10-10 夜，commit 1c9a589）：21 发台账**只有 7 发有原始日志**（vk64 GOOD×2、vk89×3、vk89-plain×2）；其余 14 发无 per-run 记录、vk64c*.img 已删。声称的 5,040,884 B 二进制差 **94.72% 匹配 shift(+4)**，即 LOCALVERSION 字符串长度差导致的 `.rodata` 4 字节平移（`.text` 仅 26 word、全为 kallsyms 地址立即数，无指令语义改变）；同源码仅改 LOCALVERSION（-q28a vs -q28aa）的 Image diff=466 B、`.text` diff=1 word。layout A/B（reboot2 暖路径）证实同一 oct8 镜像 4 次跑出 GOOD/STORM/STORM/GOOD（不自洽），且同一 vk64.img 在冷 POR 路径 3/3=STORM ⇒ 现口径 = 「reboot2 暖路径上 vk64 亮、vk89/vk64c 不亮，真因未定」，不是「确定性翻转」。教训：做确定性 claim 必须有 per-run 证据日志（scripts/trial.sh 正是为此而生），且声称的「二进制差异」必须先排除 UTS 字符串偏移、再看 .text。溯源文档 reports/q28-binary-determinism-provenance-20261010.md。 — Failed: binary determinism claim made from device boots without per-run evidence; binary diff attributed to code change but was actually LOCALVERSION string offset（2026-12-04 合并同事实条目：「内核二进制『确定性』溯源的关键方法论教训」「Q28『按内核二进制确定性』溯源审计结论（commit 1c9a589）」。）
 ---
 内核 Image 二进制对拍技巧（LOCALVERSION_AUTO=y 树）：同源码不同构建号的 Image（如 vk64 #60 vs vk64c #91）会因 UTS 串长度差（多一个字符如 'c'）导致 `.rodata` 整段后移，表现为 5M+ 字节差异，但 `.text` 段仅 26 个 word 不同且全为 adrp/add 立即数（= 符号地址平移产物）。判据：用 `b[i]==a[i-4]` 对齐率验证（>94% ⇒ 纯偏移）；真正代码改动看 `.text` 段逐 word XOR 排除偏移后剩余的 word 数。工具：`scripts/extract-ikconfig` 验 config 一致 + System.map 定位 kallsyms 符号确认偏移起点。 — Failed: naive binary diff of kernel Images misattributes LOCALVERSION string-length-driven .rodata shifts to real code differences
 ---
-内核二进制「确定性」溯源的关键方法论教训（2026-10-10 Q28 调查）：LOCALVERSION 字符串长度差异（如 vk64→vk64c 多 1 字符）导致 .rodata 段整体 4 字节偏移，造成 ~5MB 假性字节差异（oct8_vk64 vs vk64c = 5,040,884 B diff），但 .text 段实际只差 1 个 word（q28a vs q28aa 实验证实：LOCALVERSION 长度差 1 字符 = 总 diff 仅 466 B / 1 text word）。结论：判断两个内核构建是否「功能不同」不能靠 Image 字节 diff，必须看 .text 段差异或反编译对比；字节 diff 的 94.7% 匹配 shift(+4) 只是 rodata 平移。这导致 Q28 的「按内核二进制确定性」结论被降级（commit 1c9a589 溯源审计）。 — Failed: 接受「21 发台账 vk64 GOOD×7 / 新编 NOCARD×14 + 5MB 二进制差异 → 确定性由内核二进制决定」的结论，未验证 per-run 日志（实际仅 7 发有记录）也未理解字节差异来源（LOCALVERSION 长度导致的 rodata 平移）
----
 Q28「按内核二进制确定性」实验的 GOOD 判定存在系统性误判：SSH 探针在 uptime≈14 s 读到 card0+无风暴 就记 GOOD，但设备随后数秒即冻死（= PITFALLS #106「进 GUI 后整机卡死」，硬看门狗禁用→不自复位→需物理断电）。原报告「vk64 GOOD×7」很可能全部是 GOOD→HANG，被单次探针误判为真 GOOD。后果：(1) 逆转说法的实验设计根本缺陷——单次探针无法区分「真正常」与「即将冻死」；(2) 任何 Q28 判 GOOD 必须持续观测（至少 2–3 个时间点或 uptime>60 s 仍 SSH 活），单次 uptime=14 s 探针不算 GOOD；(3) layout A/B 中 oct8 跑出 GOOD 的样本实际是 HANG 前窗口，与 STORM 同属失败谱系。#106 与 Q28 不是独立问题，而是同一冷起/复位路径在时间轴上的不同表现。 — Failed: Binary determinism experiment used single-point SSH probe as GOOD criterion; system froze seconds later (#106) but was never re-checked, so HANG was silently misclassified as GOOD
----
-Q28「按内核二进制确定性」溯源审计结论（2026-10-10，commit 1c9a589）：原报告 21 发台账仅 7 发有仓库原始日志；声称的 5,040,884 B 二进制差 94.72% 是 LOCALVERSION 字符串长度差导致的 .rodata 4 字节平移，.text 仅 26 word 且全为 kallsyms 地址立即数（无指令语义改变）；同源码仅改 LOCALVERSION（-q28a vs -q28aa）的 Image diff=466 B、.text diff=1 word。layout A/B（reboot2 暖路径）证实同一 oct8 镜像 4 次跑出 GOOD/STORM/STORM/GOOD（不自洽）⇒ 降级为「暖路径 vk64 亮/vk89 不亮，真因未定」。 — Failed: 原报告把 LOCALVERSION 字符串偏移误读为功能性二进制差异，且 21 发中 14 发无 per-run 证据，导致错误结论写入 SSOT
 ---
 Q24 方法论缺口（2026-10-10 外部教程评估暴露）：核心机制「RPMh 轨塌 → NoC → PS_HOLD」至今是**推断**而非直接观测——60+ 轮二分只证了「cambistmclkcc 在位 + 熄屏 = 掉电」的共现，从未在掉电瞬间抓取 /sys/kernel/debug/regulator/regulator_summary 与 /sys/kernel/debug/clk/clk_summary 的前后对比来**直接观测**哪条轨先塌、塌的顺序、以及 cambist 的 MX 票是否真的阻止了轨关断。教程建议的「最小化 probe」= 我们的 FIX-3（vk82），但因死内核事故作废需在好档重做；而 regulator_summary 对比是**一条我们从未做的廉价新检查**（好发/坏发各采一次即可），应纳入下次 Q24 上机采集清单。 — Failed: 60+ 轮实验只做了共现二分，未做机制的直接观测（regulator 轨态 / RPMh 请求-响应对），导致所有修复实验都在「猜哪条轨」而非「看到哪条轨塌了」
 ---
 内核树脏文件致 -dirty（2026-10-11 复发）：`tools/testing/selftests/bpf/progs/` 下有一个文件名被截断的跟踪文件 `btf__coreOreloc_type_based___fn_wrong_args.c`（O 代替 _，git checkout 产物 bug）被删 + 正确名 `btf__core_reloc_type_based___fn_wrong_args.c`（89 B，内容不同）未跟踪 → `git status` 报 ` D` + `??` → `git describe --dirty` 返回 `-dirty` → UTS/vermagic 含 `-dirty` → 模块 insmod 报 `Exec format error`。修法：`git checkout -- tools/testing/selftests/bpf/progs/` 恢复跟踪文件 + `rm` 或 `git add` 未跟踪文件使树 clean。每次从 clean/base 创建分支后、make 前必跑此检查。 — Failed: vk90/91/92 构建时 manifest 的 kernel_release 全部含 `-dirty` 后缀，虽镜像本身能启动但模块 vermagic 不匹配设备已有模块目录，无法 insmod 相机模块。
 ---
-Q24 复现条件修正（2026-10-11 实测，用户裁定「以这次实验现象为主」）：**cambistmclkcc 单独加载 + 真实熄屏 = 9/9 存活**（vk64/H2 DTB，genpd 轨态在 blank 前后完全不动：mx=on mmcx=on mxc=off-0 cx=on）⇒ 旧口径「唯一触发模块 = cambistmclkcc / 单独加载它即 3/3 掉电」**不成立**。真正可复现的触发条件 = **完整相机栈**（camcc-sm8750 + cambistmclkcc-sm8750 + i2c-qcom-cci + wl2868c-regulator + qcom-camss + leds-qcom-flash + gt9764 + s5kjns + gc08a8 + system_heap）+ 真实熄屏 → 硬复位（uptime 归零、pstore 空、模块消失）。死前 1s 捕获 RPMh trace：`addr: 0x300a0 data: 0x2 → 0x0`（cmd-db 里需确认该 addr 对应哪个域）。历史 60+ 轮「单模块 cambist」二分样本的台架不干净（可能混入了完整相机栈或其他变量），新实验明确区分了 cambist-alone vs full-stack。 — Failed: 旧记忆中 20+ 条写「唯一触发=cambistmclkcc / 单独加载即掉电」，本次 vk64 干净台架 cambist-alone 9/9 存活直接否证
----
-Q24 触发体修正（2026-10-11 干净复现）：cambistmclkcc-sm8750 **单独加载不触发熄屏掉电**（vk64 GOOD 启动 + cambist 单独 + 真实熄屏 ×9 全存活）；**cambist + camcc-sm8750 组合**才是触发体（加载 camcc 后首次熄屏即硬复位）。此前「单模块 cambist 即触发」的结论来自 -dirty 内核 + 非 GOOD 启动 + 可能含 camcc 的加载序列（camera.conf 顺序先 camcc 后 cambist），属台架不干净。用户明确「以这次实验现象为主，历史取证不干净」。RPMh 死前 trace：最后一笔 = tcs 1 cmd 0 addr 0x300a0 data 0x0（某轨掉到 0），紧接 reset。 — Failed: 旧记忆「cambist 单模块即触发」与干净复现矛盾；旧台架用 -dirty 内核 + 可能非 GOOD 启动 + camera.conf 含 camcc 在前
----
 Q24/Q28 实验的构建版本串陷阱（2026-10-11 实锤）：同一源码树 + 同一 .config + 同一工具链，只有 LOCALVERSION（UTS 版本串）不同，会导致 (a) Q28 的 card0 有/无翻转（-vk64 GOOD，其他 NOCARD 11/11），(b) 模块 vermagic 与内核不匹配 → modprobe 静默跳过 / insmod 报 Exec format error。修复方式：用 LOCALVERSION=-vk64 统一重建内核+模块+镜像。另一种 vermagic -dirty 陷阱：树 dirty 时 UTS 含 `-dirty`，但模块目录可用 symlink 指向无 `-dirty` 的目录 → insmod 报 `version magic 'X' should be 'X-dirty'`（CONFIG_MODVERSIONS 关时无 force-load 余地），正确修法 = 全部在途改动 commit 使树变 clean 后重编内核+模块。绝不要试图用 symlink 或 --force-modversion 绕过。
 ---
 模块级实验的 vermagic 匹配技法（2026-10-11 实测）：只改驱动 .ko（如 FIX-2/FIX-3）想装到已跑内核上时，模块 vermagic 必须与运行内核 kernelrelease 完全一致。若分支 HEAD 不同导致 vermagic 差（如 vk91-fix3mx vs vk64），正确做法 = 切到该分支后临时 `CONFIG_LOCALVERSION_AUTO=n` + `CONFIG_LOCALVERSION="-debug"`（或 export LOCALVERSION=-vk64）重编该模块 → vermagic 对齐目标内核。错误做法 = symlink / --force-modversion（MODVERSIONS 关时无余地）或 rmmod 已加载的模块（Used by≠0 时 rmmod rc=1）。
 ---
-Q24「单模块 cambistmclkcc 触发」是**取证方法论错误**（非实验设计错误）：历史扫测用的 `/etc/modules-load.d/camera.conf` 全栈加载器会同时 modprobe camcc+cambist+cci+camss+传感器等 11 个模块，研究者只盯 cambist 的 insmod 日志就归因「单模块」，但 camcc 早已同时在场。干净单变量实验（2026-10-11）证明：cambist 单独 12/12 存活、camcc 单独 3/3 存活、配对 2/2 死（双向顺序均死）。教训：增量加载实验必须从**零模块**起逐个加，不能基于已有全栈加载器做「单模块」归因。 — Failed: camera.conf 全栈加载器同时带 camcc，研究者未隔离变量就得出「cambist 单模块触发」结论
+Q24 触发体 = **{camcc-sm8750, cambistmclkcc-sm8750} 配对**；「单模块 cambistmclkcc 触发」是**取证方法论错误**（2026-10-11 干净复现定案，用户裁定「以这次实验现象为主」）。历史扫测用的 `/etc/modules-load.d/camera.conf` 全栈加载器会同时 modprobe camcc+cambist+cci+camss+传感器等 11 个模块，研究者只盯 cambist 的 insmod 日志就归因「单模块」，但 camcc 早已同时在场。干净单变量（vk64 GOOD 启动 + 真实熄屏）：cambist 单独 12/12 存活（另一次登记 9/9，genpd 轨态空白前后不动 mx=on mmcx=on mxc=off-0 cx=on）、camcc 单独 3/3 存活、配对 2/2 死（双向顺序均死）；配对首次熄屏即硬复位（uptime 归零、pstore 空、模块消失），死前 RPMh trace 最后一笔 = tcs 1 cmd 0 addr 0x300a0 data `0x2 → 0x0`（某轨掉到 0；cmd-db 里需确认该 addr 对应哪个域）。完整相机栈（camcc+cambist+i2c-qcom-cci+wl2868c-regulator+qcom-camss+leds-qcom-flash+gt9764+s5kjns+gc08a8+system_heap）同样触发。旧口径「cambist 单独加载即 3/3 掉电」来自 -dirty 内核 + 非 GOOD 启动 + camera.conf 先 camcc 后 cambist 的不干净台架，作废。教训：增量加载实验必须从**零模块**起逐个加，不能基于已有全栈加载器做「单模块」归因。（2026-12-04 合并同事实条目：「Q24 复现条件修正（2026-10-11）」「Q24 触发体修正（2026-10-11 干净复现）」。） — Failed: 旧记忆 20+ 条写「唯一触发=cambistmclkcc / 单独加载即掉电」，被干净单变量实验否证
 ---
-内核 `make modules_prepare` **必须带 ARCH=arm64 CROSS_COMPILE=...**——不带时 make 按 x86 原生跑，会**静默覆盖 .config 为 x86 配置**（sha 从 a383cdb9 变 5dee2b27，CONFIG_CC_VERSION_TEXT 变 gcc 而非 aarch64-linux-gnu-gcc）。正确姿势：先 source scripts/env-build.sh（export ARCH=arm64 CROSS_COMPILE=... LOCALVERSION=-vk64），再 make modules_prepare。恢复被覆盖的 config：从设备 `zcat /proc/config.gz > .config`（sha 必须回到 a383cdb9）。 — Failed: modules_prepare 不带 ARCH 被当 x86 跑，覆盖权威 config
----
-内核构建：`make modules_prepare` 不带 `ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-` 会以 x86 原生跑，**覆盖 .config 为 x86 配置**（sha 从 a383cdb9 变 5dee2b27）。恢复法 = 从设备 `/proc/config.gz` 或 `extract-ikconfig` 取回权威 arm64 config。正确姿势 = 先 `. scripts/env-build.sh`（已设 ARCH/CROSS/LOCALVERSION/ccache），再 `make ARCH=arm64 CROSS_COMPILE=... modules_prepare`。历史教训：vk81/82/83 死内核（ARCH_QCOM 被 olddefconfig 静默丢弃）是同类根因，已加 apply-kernel-fragment.sh 回钉 + assert-kernel-sane.sh 硬门。 — Failed: make modules_prepare 不带 ARCH 参数被当 x86 原生编译，覆盖 arm64 .config，导致后续模块编译全部失败或产出 x86 .ko
+内核构建：`make modules_prepare`（或任何 make 目标）不带 `ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-` 会以 x86 原生跑，**静默覆盖 .config 为 x86 配置**且无任何警告（sha 从 a383cdb9 变 5dee2b27；`CONFIG_CC_VERSION_TEXT` 变 `gcc` 而非 `aarch64-linux-gnu-gcc`；`include/generated/asm/compiler.h` 等架构头不生成 ⇒ 后续报 `fatal error: asm/compiler.h: 没有那个文件或目录`）；LOCALVERSION 若靠命令行传入也需重复指定。判据 = 跑前后比对 .config sha256（sha 必须回到 a383cdb9），或命令回显 arch 非 arm64、`.config` 里 CONFIG_ARM64 消失（漏 ARCH 是**静默**故障）。正确姿势 = 先 `. scripts/env-build.sh`（source 不是执行；已设 ARCH/CROSS/LOCALVERSION/ccache），再 `make ARCH=arm64 CROSS_COMPILE=... modules_prepare`。恢复法 = 从设备 `zcat /proc/config.gz > .config`、`/boot/config-$(uname -r)` 或 `extract-ikconfig` 取回权威 arm64 config。历史教训：vk81/82/83 死内核（ARCH_QCOM 被 olddefconfig 静默丢弃）是同类根因，已加 apply-kernel-fragment.sh 回钉 + assert-kernel-sane.sh 硬门；2026-10-11 C1 的 bridge.ko 与 2026-11-12 五次重复踩都是此坑。（2026-12-04 合并同事实条目：「内核 `make modules_prepare` 必须带 ARCH=arm64 CROSS_COMPILE=...」「内核模块增量编译时 modules_prepare 静默重写 .config」；跨文件同事实条 = `failures-kernel-from-global-2026-11.md`「内核模块交叉编译铁律」，该处已改为指针。） — Failed: make modules_prepare 不带 ARCH 被当 x86 原生跑，覆盖 .config 为 x86 配置，后续所有 aarch64 模块编译失败
 ---
 hexagonrpcd-adsp-sensorspd 未持久化到 runlevel（2026-10-11 发现）：上一会话（2026-10-09）手动 `rc-service hexagonrpcd-adsp-sensorspd start` 后 svc400 注册成功，但该服务**未被 `rc-update add`** 到 default runlevel ⇒ 每次重启后 `status: stopped`、`/dev/fastrpc-adsp` 不存在、`HasAccelerometer=false`。与 qbootctl 同类问题（已修复）。修法 = `rc-update add hexagonrpcd-adsp-sensorspd default`。注意该服务依赖 ADSP fastrpc 节点有 `qcom,non-secure-domain`（DTB vk72 已加，但 boot_b 当前=vk64 未含此属性）⇒ 传感器栈只在 vk72 DTB 下工作。 — Failed: 手动启动的服务未 rc-update add 到 runlevel，重启后丢失
----
-内核模块增量编译时 `make modules_prepare`（不带 ARCH=arm64 CROSS_COMPILE）会静默把 .config 重写成 x86 原生默认（CONFIG_CC_VERSION_TEXT 变 gcc、平台选项全丢），且无任何警告。判据 = 跑前后比对 .config sha256。正确做法 = 必须先 `. scripts/env-build.sh`（设 ARCH=arm64 + cross + ccache），再 `make modules_prepare`；或从设备侧 `zcat /proc/config.gz` 恢复权威 config（sha a383cdb9…）。2026-10-11 差点用污染后的 config 编 bridge.ko 部署到设备。 — Failed: modules_prepare 默认按 native arch 跑 kconfig，覆盖 aarch64 .config
 ---
 Q28 冷起 A/B 的配对臂除源码/config/LOCALVERSION 一致外，ramdisk/init 配方也必须一致——否则「golden ramdisk vs modular-overlay（重建模块层）」会引入 /init 时序差异（§h 已知 /init 时序能翻转 NOCARD/STORM），污染单变量。做法：两臂用同一 build 脚本产出的同配方 ramdisk（本轮 base 臂 vk93-lv64 用 golden ramdisk、round 臂用 modular-overlay，遂重建同 modular 配方的 vk97-base-lv64）。
 ---
@@ -140,17 +118,13 @@ Q28 冷起 A/B 排除「构建身份伪影」的手段 = 构造 sham 臂（与�
 ---
 用户面对历史取证不干净时的裁决原则（2026-10-11 原话：「考虑到历史取证的不干净，我们以这次实验现象为主」）：新实验的干净单变量结果直接覆盖旧文档结论，不并列、不降级、不要求旧证据重做。案例：Q24 旧口径「单模块 cambistmclkcc-sm8750 触发」被本次 `{cambist}` 熄屏 12/12 存活 + `{camcc,cambist}` 配对首次熄屏即硬复位否证，改为「camcc + cambist 配对触发」。
 ---
-Q28 冷起 A/B 测补丁这条路已作废：因为冷起 GOOD/NOCARD 由内核版本串（构建身份）决定，任何重编（含空提交、一行常量 pr_info）都会把 base 的 GOOD 推成 NOCARD —— 观测行为自身改变结果。教训：在被测系统存在「构建身份敏感性」时，A/B 实验的对照臂必须钉死 UTS 串（PINUTS）才能隔离待测变量。
----
-Q28 冷起 A/B 测补丁的观察者效应（2026-10-11 实锤）：改内核代码本身会改变被观测对象——哪怕空提交（零代码，只换 git sha）或一行常量 pr_info 都会把 base 的冷起 GOOD 翻成 NOCARD；只有 UTS 逐字 = 7.2.0-debug-vk64-gd02658e63cf6 才 GOOD。⇒ 冷起 A/B 不能用来评估 Q28 补丁，round/Method-B 等的 NOCARD 不能当「修复无效」证据。绕过方法 = PINUTS 钉死 UTS 版本串（CONFIG_LOCALVERSION_AUTO=n + LOCALVERSION=<exact>），钉死后改内核/config 仍 GOOD。
+Q28 冷起 A/B 测补丁的观察者效应（2026-10-11 实锤）：改内核代码本身会改变被观测对象——哪怕空提交（零代码，只换 git sha）或一行常量 pr_info 都会把 base 的冷起 GOOD 翻成 NOCARD；只有 UTS 逐字 = 7.2.0-debug-vk64-gd02658e63cf6 才 GOOD。⇒ 冷起 A/B 不能用来评估 Q28 补丁，round/Method-B 等的 NOCARD 不能当「修复无效」证据，这条路已作废。绕过/教训 = PINUTS 钉死 UTS 版本串（CONFIG_LOCALVERSION_AUTO=n + LOCALVERSION=<exact>），钉死后改内核/config 仍 GOOD；被测系统有「构建身份敏感性」时，A/B 对照臂必须先钉死 UTS 串才能隔离待测变量。（2026-12-04 合并同事实条目：「Q28 冷起 A/B 测补丁这条路已作废」。）
 ---
 Q28 2×2 因子实验（2026-10-12）设计教训：第一轮 A/B/C/D 全按固定顺序跑（A→B→C→D），导致 Round 1 的 C1/D1 连续坏发被误读为「首轮/时序状态效应」而非内核轴——因为 Round 2 全 GOOD 后「旧内核坏发率高」的结论被削弱。正确做法 = 同时间窗**交替采样**（C→A→C→A），消除 boot-to-boot 状态漂移。8 发样本 Fisher p≈0.43 远不够下判词，需 ≥20 发交替才能区分「内核坏发率」vs「会话内状态衰减」。
 ---
-Q28 旧K/新K 源码差异**已被更正**（2026-10-12 manifest 逐项核对）：vk94/vk64 的内核源码 = `d02658e63`，vk97/vk100/vk104 的内核源码也 = `d02658e63`——**完全相同**。之前「新K 比旧K 多 1 个提交 = ADSP fastrpc qcom,non-secure-domain」的说法混淆了 DTB 差异与内核源码差异（该属性只存在于 DTB 编译产物中，不在内核 C 代码里）。两臂真正的差异 = config 中 CONFIG_LOCALVERSION_AUTO（y/n）→ 影响 UTS 构建号 #N 嵌入方式 → 影响 payload 二进制布局（~5.1M 字节差异，shift+0 匹配仅 18%，非简单平移）。教训：「源码差」必须逐项核对 manifest 的 kernel_git_head 字段，不能从镜像文件名或分支名推断。 — Failed: 之前多份报告（DOSSIER §e、audit 表）将 vk104 标注为源码 5d01d3324（含 ADSP 提交），实际核对 manifest 后 vk97/vk104 的 kernel_git_head 均为 d02658e63
+Q28 旧K/新K 源码差异**已被更正**（2026-10-12 manifest 逐项核对）：vk94/vk64 的内核源码 = `d02658e63`，vk97/vk100/vk104 的内核源码也 = `d02658e63`——**完全相同**。之前「新K 比旧K 多 1 个提交 = ADSP fastrpc qcom,non-secure-domain」的说法混淆了 DTB 差异与内核源码差异（该属性只存在于 DTB 编译产物中，不在内核 C 代码里；vk94 带该属性）。两臂真正的差异 = config 中 CONFIG_LOCALVERSION_AUTO（y/n）→ 影响 UTS 构建号 #N 嵌入方式 → 影响 payload 二进制布局（~5.1M 字节差异，shift+0 匹配仅 18%，非简单平移）；真正的轴 = 构建身份（#60 vs #1xx），与源码/DTB/ramdisk/cmdline 全部无关（E2 vk109/vk110 交叉实验证实 DTB 轴不影响结果）。教训：「源码差」必须逐项核对 manifest 的 kernel_git_head 字段，不能从镜像文件名或分支名推断（reports/q28-storm-bias-audit-20261011.md §7.2 已更正）。（2026-12-04 合并同事实条目：「Q28『旧K vs 新K 差 1 个 ADSP DT 提交』是错的」。） — Failed: 之前多份报告（DOSSIER §e、audit 表）将 vk104 标注为源码 5d01d3324（含 ADSP 提交），实际核对 manifest 后 vk97/vk104 的 kernel_git_head 均为 d02658e63
 ---
-Q28「旧K vs 新K 差 1 个 ADSP DT 提交」是错的——那是 DTB 的差（vk94 带 qcom,non-secure-domain），内核源码全部 = d02658e63（E2 vk109/vk110 交叉实验证实 DTB 轴不影响结果）。真正的轴 = 构建身份（#60 vs #1xx），与源码/DTB/ramdisk/cmdline 全部无关。之前报告写「源码差 1 commit」的口径已作废（reports/q28-storm-bias-audit-20261011.md §7.2 已更正）。
----
-Q28 构建身份定量证据（2026-10-12，PITFALLS #195/#216）：`#60`（2 位构建号）内核臂 4 坏/2 好（~67% 冷起失败）vs 3 位构建号 0 坏/12+ 发（Fisher p≈0.005）。NOCARD 与 STORM 同族 = 内核构建身份（UTS/构建号位数）伪影，非独立随机。治法 = 用 3 位 KBUILD_BUILD_VERSION 重编日常镜像（vk113-dailyid 已构建未上机验证）。
+Q28 构建身份定量证据（2026-10-12，PITFALLS #195/#216）：`#60`（2 位构建号）内核臂 4 坏/2 好（~67% 冷起失败）vs 3 位构建号 0 坏/12+ 发（Fisher p≈0.005）。NOCARD 与 STORM 同族 = 内核构建身份（UTS/构建号位数）伪影，非独立随机。治法 = 用 3 位 KBUILD_BUILD_VERSION 重编日常镜像（vk113-dailyid 已构建未上机验证）。（2026-12-04 注：本条的定量结论已被下条「Q28 构建身份伪影口径在 2026-10-12 上机复测中被推翻」作废，保留作沿革，勿再引用 p≈0.005。）
 ---
 Q28「构建身份伪影」口径在 2026-10-12 上机复测中被**推翻**：vk113-dailyid（3 位构建号 #121）冷起 1 GOOD / 1 L1FAIL；vk94（2 位 #60）冷起也 L1FAIL。即 3 位身份并不保证不坏，NOCARD/STORM 不是纯构建身份伪影。此前「#195：3 位身份 ⇒ 0 坏」的定量结论（Fisher p≈0.005）作废，冷起好坏仍是随机/未定因素。
 ---
@@ -160,22 +134,16 @@ Q28 冷起实验的「恢复路径未触发」陷阱：驱动内自恢复/重试
 ---
 『上游报告已归档』只是投递成功，不等于有回信：Q28/Q24 报告发出后 In-Reply-To/References 命中回复 = 0 是常态。看『最新邮件有没有我们关心的』要走两条独立通道：① IMAP 巡自己的 INBOX/Junk（read-mail-ustc.py --replies-only；注意 USTC 会把自发邮件标 [SPAM]）；② lore 关键词查询（scripts/lore-query.py 自动过 Anubis PoW）。归档复核用 body sha256 逐字节比对（raw URL 带 `?x=A` 只拿到 Atom，要取 raw 正文直接用 /raw）。
 ---
-用户会纠正关键实验事实的口径（2026-10-13 实例）：agent 报「vk124-merged 零写盘 RAM 直启后冷起 GOOD」，用户纠正「第一次冷起是 STORM，我手动第二次冷起后 GOOD」。⇒ 上机结论必须按**每发冷起逐次记录**（含坏发），不能用「最终 GOOD」概称；这与已有「新验收口径=1 次 GOOD 即可判候选可用」并存——判定可以宽，但事实陈述不能省掉坏发。 — Failed: agent 把 2 发（1 STORM + 1 GOOD）概括为「冷起 GOOD」，被用户当场纠正
----
-用户口径修正（2026-10-13，vk124-merged 上机）：该镜像**第 1 次冷起是 STORM（只有背光无桌面），操作者手动 POR 后第 2 次冷起才 GOOD**——不要写成「冷起 GOOD」。这与 Q28 现状（~50% 随机坏发、与镜像无关、按时间成簇）一致，报告/台账须区分「第 N 次冷起」。 — Failed: 把操作者手动第二次冷起的结果记成单次冷起 GOOD，被用户当场纠正
+用户会纠正关键实验事实的口径（2026-10-13 实例）：agent 报「vk124-merged 零写盘 RAM 直启后冷起 GOOD」，用户纠正「第一次冷起是 STORM，我手动第二次冷起后 GOOD」（第 1 次只有背光无桌面，操作者手动 POR 后第 2 次才 GOOD）。⇒ 上机结论必须按**每发冷起逐次记录**（含坏发），不能用「最终 GOOD」概称，报告/台账须区分「第 N 次冷起」；这与已有「新验收口径=1 次 GOOD 即可判候选可用」并存——判定可以宽，但事实陈述不能省掉坏发。该现象与 Q28 现状（~50% 随机坏发、与镜像无关、按时间成簇）一致。（2026-12-04 合并同事实条目：「用户口径修正（2026-10-13，vk124-merged 上机）」。） — Failed: agent 把 2 发（1 STORM + 1 GOOD）概括为「冷起 GOOD」，被用户当场纠正
 ---
 Q28 探针臂 vs 门控臂判据（2026-10-13 定）：当臂的唯一目的为诊断（如 vk116/117/118/119/120/123——判据是日志里出现特定恢复/转储行，不是冷起成败），单变量可比是硬要求：UTS release 必须与要对照的基线臂==一致==（PINUTS 钉死 + 相同 #N 构建身份），刻意复用源提交/UTS 是预期例外，已登记 known-issues 降为 WARN。当臂为「候选功能修复」（如 vk125-resetterm、vk124-merged），判据是冷起三态（GOOD/L1FAIL/NOCARD），UTS 不同亦可比。
 ---
-构建时 /tmp 是 tmpfs（31G，易满/有配额）⇒ 内核编译会报 `error closing /tmp/xxx.s: 超出磁盘配额`；修法 = 把 TMPDIR 指到大容量根文件系统（本次 TMPDIR=/var/tmp/p1build）再 make。清理 /tmp 前先看 df 与 du（本次 /tmp 有 /tmp/vk125wt 7.0G、/tmp/dailyid 7.0G 等残留）。
+构建时 /tmp 是 tmpfs（31G，易满/有配额）⇒ 内核编译会报 `error closing /tmp/xxx.s: 超出磁盘配额`；修法 = 把 TMPDIR 指到大容量根文件系统（本次 TMPDIR=/var/tmp/p1build）再 make。清理 /tmp 前先看 df 与 du（本次 /tmp 有 /tmp/vk125wt 7.0G、/tmp/dailyid 7.0G 等残留）。（2026-12-04 核：`df -h /tmp` 现为 `/dev/nvme0n1p2 937G`（挂在 /），**不再是 tmpfs**，配额报错场景已不存在；历史判据保留，大构建仍建议显式 TMPDIR。）
 ---
 M1-7.3 树 boot 停滞 91 s 的真因 = 内核在 WCN/ath12k 首探的 MHI 等待上卡住（`[4.90] mhi mhi0: Wait for device to enter SBL or Mission mode` → `[96.08] ath12k: failed to set mhi state: POWER_ON(2)` -110），不是 `insmod fsa4480` 阻塞。决定性判据 = `[96.45] Freeing unused kernel memory` + `[96.50] Run /init as init process`（PID1 到 96.5 s 才被 exec）。对比日常 vk94：WCN 探针 23.09 s 起、0.4 s 内成功 ⇒ M1 树探针过早（4.4 s）。修法（E1g）= `CONFIG_ATH12K=m` 让用户态晚加载、不 gate init ⇒ `Run /init` 回到 4.49 s、GUI ~7 s。注意 `ps -o etimes -p 1` 会给误导值（≈uptime），不能用它判断 PID1 何时起。
 ---
-geekidos-linux 是 shallow 克隆 ⇒ 任何 `git fetch` 新 ref 都被拒：`fatal: Not a valid object name <sha>^{commit}`、`warning: 拒绝 refs/tags/vkNN 因为浅克隆的根不允许被更新`。要从某个 vk tag 取树内容只能用**本地 worktree**（`git worktree add build/vk83-tree vk83`）做文件级差分，不能 fetch 远端补对象。 — Failed: 换机后重建 payload 时想 fetch vk83 等 tag 失败；eyeballing 浅克隆限制
+geekidos-linux 是 shallow 克隆（`.git/shallow`）⇒ 任何 `git fetch` 新 ref 都被拒：`fatal: Not a valid object name <sha>^{commit}`、`warning: 拒绝 refs/tags/vkNN 因为浅克隆的根不允许被更新`（rc=128）、`git fetch <hash>` 报 `无法找到远程引用`。要从某个 vk tag 取树内容只能用**本地 worktree**（`git worktree add build/vk83-tree vk83`）做文件级差分，不能 fetch 远端补对象。跨仓 push/bundle 与 `git fetch <本地worktree路径> refs/heads/<b>:refs/heads/replay/<b>` 的可用形态见 `failures-kernel-from-global-2026-11.md` 同名条目。（2026-12-04 合并同事实条目：「geekidos-linux 是浅克隆 ⇒ 对已存在的 tag git fetch 报…」「geekidos-linux 是浅克隆（.git/shallow），fetch 已有 ref 会被拒」。） — Failed: 换机后重建 payload 时想 fetch vk83 等 tag 失败；浅克隆仓库不能 fetch 新 ref，payload 取源必须靠本地 worktree 文件对比
 ---
-本机 `~/.local/bin/dt-validate` / `dt-doc-validate` 的 shebang 指向 `~/.local/opt/dtschema-venv/bin/python`，但该 venv 里 `import dtschema` 报 `ModuleNotFoundError: No module named 'dtschema'`（换机后 venv 未重装）。`dtbs_check` 因此不可靠；判断 DTB 保真度改走「抽基线 DTB + dtc -I dtb -O dts 与重放 DTB 文本 diff」的路子。
----
-geekidos-linux 是浅克隆 ⇒ 对已存在的 tag（vk81/vk82/vk83）`git fetch` 报 '拒绝 refs/tags/vkNN 因为浅克隆的根不允许被更新'、对新对象报 'Not a valid object name'（rc=128）。替代做法 = 用 `git worktree` 检出对应 tag 做文件级差分（本项目实测可行），不要试图 fetch 更新 ref。
----
-geekidos-linux 是浅克隆（.git/shallow），fetch 已有 ref 会被拒（`warning: 拒绝 refs/tags/vk81 因为浅克隆的根不允许被更新`，rc=128），`git fetch <hash>` 报 `无法找到远程引用`/`Not a valid object name`。替代做法 = 建本地 worktree/克隆做**文件级差分**（`git worktree add build/vk83-tree vk83`），不要试图 fetch。 — Failed: 浅克隆仓库不能 fetch 新 ref；payload 取源必须靠本地 worktree 文件对比
+本机 `~/.local/bin/dt-validate` / `dt-doc-validate` 的 shebang 指向 `~/.local/opt/dtschema-venv/bin/python`，曾因换机后 venv 未重装而 `import dtschema` 报 ModuleNotFoundError，使 `dtbs_check` 不可靠；当时的替代路子 = 「抽基线 DTB + `dtc -I dtb -O dts` 与重放 DTB 文本 diff」。（2026-12-04 核：已恢复——`~/.local/bin/dt-validate --version` 输出 2026.9，`~/.local/opt/dtschema-venv/bin/python -c 'import dtschema'` 成功 ⇒ dtbs_check 可用；报 ModuleNotFoundError 时再走替代路子。）
 ---
 内核树改 .config / LOCALVERSION 后 `make` 报 `"..." exceeds 64 characters`（utsrelease.h 生成失败）：根因是前一次构建残留在 include/config/auto.conf 里的 CONFIG_LOCALVERSION/LOCALVERSION_AUTO 与 .config 叠加重复拼接（如 `-debug-debug-vk127-...-00002-...-dirty` 双份）。修法 = 清 include/config 与 include/generated 后重编，或先 `make mrproper`/重新 olddefconfig。

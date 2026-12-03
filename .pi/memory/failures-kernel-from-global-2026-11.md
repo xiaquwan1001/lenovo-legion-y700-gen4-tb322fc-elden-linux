@@ -24,7 +24,7 @@
 
 ---
 
-内核模块交叉编译铁律（2026-10-11 实锤）：`make modules_prepare` / `make <module>.ko` 必须带 `ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-`（或 source `scripts/env-build.sh`）。不带 ARCH 时 make 按 HOST 架构（x86）跑，会把 `.config` 覆盖为 x86 默认（sha 从 a383cdb9→5dee2b27），且 `include/generated/asm/compiler.h` 等架构特定头文件不会生成（报 `fatal error: asm/compiler.h: 没有那个文件或目录`）。恢复方法 = 从设备取回 `/boot/config-$(uname -r)` 覆盖回 `.config`（sha 校验回 a383cdb9），然后带正确 ARCH 重跑 modules_prepare。 — Failed: modules_prepare 不带 ARCH=arm64 被当 x86 原生跑，覆盖了 aarch64 的 .config 并导致后续编译失败 补充（2026-11-12，y700-elden 5 次重复踩）：漏 ARCH 是**静默**故障——无报错、只表现为后续外部模块/头文件全对不上；判据 = 命令回显 arch 非 arm64 或 `.config` 里 CONFIG_ARM64 消失。
+内核模块交叉编译铁律（指针，2026-12-04 跨文件去重）：`make modules_prepare` / `make <module>.ko` 必须带 `ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-`（或 source `scripts/env-build.sh`）；漏了按 HOST x86 跑，**静默**把 `.config` 覆盖为 x86 默认（sha a383cdb9→5dee2b27、`asm/compiler.h` 缺失、后续模块编译全废）。完整条目（含恢复法与 vk81/82/83 历史教训）在 `failures-kernel-misc.md`，本文件不再重复正文。
 
 ---
 
@@ -100,7 +100,7 @@ build-manifest.sh 的 `kernel_sha256`/`kernel=` 记录的是 linux/ 树的 Image
 
 ---
 
-C0 真 Android 基线的 root 专属补采项及其现状（backup/HA2EXB0E-16+512/c0-baseline/，U2 a 槽未 root）：`/proc/partitions` = Permission denied（但 `/dev/block/by-name/` 120 项可采，已作块设备证据）；`dumpsys drm` = Can't find service: drm；`sensor-list.txt` 可采（42 传感器，含 icm4x6xa 等）；packages.txt 322 行、getprop-all.txt 1052 行已采。⇒ U1（stock+root）补采的候选项 = /proc/partitions 全表 + 受保护 dumpsys（drm 等）。
+C0 真 Android 基线的 root 专属项（backup/HA2EXB0E-16+512/c0-baseline/，U2 a 槽未 root）实测现状：`/proc/partitions` = Permission denied（但 `/dev/block/by-name/` 120 项可采，已作块设备证据）；`dumpsys drm` = Can't find service: drm；`sensor-list.txt` 可采（42 传感器，含 icm4x6xa 等）；packages.txt 322 行、getprop-all.txt 1052 行已采。（2026-12-04 核：原文「⇒ U1（stock+root）补采的候选项 = /proc/partitions 全表 + 受保护 dumpsys（drm 等）」已过时——root 专属项于 2026-10-13 裁决**不补采**，见 `reports/c0-android-baseline-20261011.md` 第 4 条（块设备映射由 by-name.txt 120 条覆盖、dumpsys drm 实测无服务对象、原厂件可离线取自 backup/stock-259/、含 /persist 的 21 个设备独有分区已由 EDL 提取）；C0 剩余项只有 30s 传感器 CSV 与 5 个目标 App 录屏。本条只保留采集现状数字作参考，勿再当待办。）
 
 ---
 
@@ -112,7 +112,7 @@ C0 真 Android 基线的 root 专属补采项及其现状（backup/HA2EXB0E-16+5
 
 ---
 
-在浅克隆（.git/shallow）的内核仓里不能 push/fetch bundle 或远端 refs（报 `shallow update not allowed`），但可以从本地 worktree fetch：`git fetch <worktree路径> refs/heads/<b>:refs/heads/replay/<b>` + tag。需要旧 tag 树时直接 `git worktree add build/<name> <tag>` 起本地工作树做差分，不必 push。 取新 tag/ref 时另有形态：`拒绝 refs/tags/vkNN 因为浅克隆的根不允许被更新`。要真解浅化用 `git fetch --unshallow`（远端需允许）。
+在浅克隆（.git/shallow）的内核仓里不能 push/fetch bundle 或远端 refs（报 `shallow update not allowed`），但可以从本地 worktree fetch：`git fetch <worktree路径> refs/heads/<b>:refs/heads/replay/<b>` + tag。需要旧 tag 树时直接 `git worktree add build/<name> <tag>` 起本地工作树做差分，不必 push。取新 tag/ref 时另有形态：`拒绝 refs/tags/vkNN 因为浅克隆的根不允许被更新`。要真解浅化用 `git fetch --unshallow`（远端需允许）。项目内 `geekidos-linux` 的同类坑（worktree 差分实例）见 `failures-kernel-misc.md` 同名条目（2026-12-04 加互指）。
 
 ---
 

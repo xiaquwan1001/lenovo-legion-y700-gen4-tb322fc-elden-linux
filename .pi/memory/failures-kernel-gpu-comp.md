@@ -10,9 +10,7 @@ Linux /init 不 export HOME 时 PID1 继承 HOME=/，phosh/phoc/dconf-service �
 ---
 调试纪律：用户态服务类 bug 的排查应被主动延后并与内核态问题分开——先标出「哪些 bug 可能与用户态服务（elogind/seatd/phoc/gsettings/D-Bus 激活等）有关」并单独建 lane，避免混入内核/驱动 bring-up 的定位。
 ---
-真实熄屏 A/B 必须先确认桌面会话真的起来了（`ps -eo comm | grep -E '^phoc$|^phosh$'` + gsd-power + /run/user/0 会话总线），否则 `org.gnome.ScreenSaver.SetActive(true)` 是空操作、样本无效；本轮就因桌面未起产生过一轮无效样本。
----
-做熄屏 A/B 前必须先确认桌面真的起来了（phoc / phosh / gsd-power 在跑 + /run/user/0/bus 会话总线存在），否则 ScreenSaver.SetActive 是空操作、样本无效——本轮曾出现「桌面未起导致熄屏空操作」，另有 phoc <defunct> 僵尸（start-desktop.sh 循环拉起会重启）。设备侧 boot_b = camdp-nocam/vk62 形态时普通 `reboot` 可自动回受控 Linux（约 70s）。
+做熄屏 A/B 前必须先确认桌面会话真的起来了（`ps -eo comm | grep -E '^phoc$|^phosh$'` 命中 + gsd-power 在跑 + `/run/user/0/bus` 会话总线存在），否则 `org.gnome.ScreenSaver.SetActive(true)` 是空操作、样本无效——本轮曾出现「桌面未起导致熄屏空操作」，另有 phoc <defunct> 僵尸（start-desktop.sh 循环拉起会重启）。设备侧 boot_b = camdp-nocam/vk62 形态时普通 `reboot` 可自动回受控 Linux（约 70s）。（2026-12-04 合并同事实条目：「真实熄屏 A/B 必须先确认桌面会话真的起来了」。）
 ---
 排查方向错误被源码推翻的教训（G1-34 旋转 2026-10-09）：先假设「D-Bus 总线错配（系统 vs 会话）」→ 在设备上做在线实验（把 proxy 挪到会话总线）→ 失败 → 才去读 phosh 源码 → 发现 phosh 0.55 原生 rotation-manager 只读系统总线、gsd 50 根本没有 orientation 组件。教训 = 桌面栈行为（谁读谁、从哪读）必须**先读源码确认**再下根因假设，不能仅凭「gsd 管方向」的 GNOME 传统认知推断。Phosh ≠ GNOME 全栈，其子系统实现可能完全不同。 — Failed: 假设驱动而非源码驱动的排查导致做了一次无效在线实验（停服务→改总线→发现无用→恢复），浪费 10+ 分钟
 ---
@@ -34,9 +32,7 @@ Waydroid 容器启动的 UID/身份铁律（2026-10-11 实测）：`waydroid con
 ---
 hit Q24 第 3 轮要在「唤醒」阶段死（不是熄屏）：S3 真实熄屏后 +11s 仍存活，死亡发生在随后的唤醒，末票 = gfx.lvl(0x30050)=1 / gmxc.lvl(0x300d0)=1（GPU 域上电 + NoC 批），与历史 mxc→0 签名不同。方法学：空白-保持-唤醒必须分段记 DEATH_AT。
 ---
-设备侧会话总线：root 直连报 `Connection is closed`，必须 `setpriv --reuid=1000 --regid=1000 --init-groups` 降 uid=1000 并从 `pidof phosh` 的 /proc/<pid>/environ 取 DBUS_SESSION_BUS_ADDRESS / XDG_RUNTIME_DIR。另：`org.gnome.ScreenSaver.GetActive` 是**方法**不是属性，直接取属性报 `No such property "Active"`。
----
-在设备上以 root 直连用户的 phosh 会话总线（`DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-*`）会报 `Error connecting: The connection is closed` 或 `Cannot autolaunch D-Bus without X11 $DISPLAY`——**必须 `setpriv --reuid=1000 --regid=1000 --init-groups env HOME=... XDG_RUNTIME_DIR=... DBUS_SESSION_BUS_ADDRESS=...` 降到会话属主 uid**（见 PITFALLS #203）。另 `org.gnome.ScreenSaver` 的 `GetActive` 是**方法**不是属性（属性读会报 `No such property “Active”`）；SetActive 的返回需显式取布尔（写成 `(true,)` 形式），`dbus-run-session` 起的会话每次冷启路径不同 ⇒ 每次都要从 `pidof phosh` 的 environ 现取 DBUS 地址。 — Failed: 在设备上以 root 直连用户会话总线失败，导致仪表硬门假失败、Q24 实验作废
+在设备上以 root 直连用户的 phosh 会话总线（`DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-*`）会报 `Error connecting: The connection is closed` 或 `Cannot autolaunch D-Bus without X11 $DISPLAY`——**必须 `setpriv --reuid=1000 --regid=1000 --init-groups env HOME=... XDG_RUNTIME_DIR=... DBUS_SESSION_BUS_ADDRESS=...` 降到会话属主 uid**（见 PITFALLS #203），地址从 `pidof phosh` 的 /proc/<pid>/environ 现取（`dbus-run-session` 起的会话每次冷启路径不同）。另 `org.gnome.ScreenSaver` 的 `GetActive` 是**方法**不是属性（属性读会报 `No such property “Active”`）；SetActive 的返回需显式取布尔（写成 `(true,)` 形式）。（2026-12-04 合并同事实条目：「设备侧会话总线：root 直连报 Connection is closed…」。） — Failed: 在设备上以 root 直连用户会话总线失败，导致仪表硬门假失败、Q24 实验作废
 ---
 fcitx5-remote / fcitx5 通过 DBus 与 fcitx5 主进程通信，**必须以同一 uid（会话用户，如 uid 1000）运行**，否则报 `Failed to create dbus connection`（Aborted）。root 直连会失败；需 `setpriv --reuid=1000 --regid=1000 --init-groups` + 正确的 `DBUS_SESSION_BUS_ADDRESS`（phosh 会话的 /tmp/dbus-*，非 /run/user/1000/bus）与 `XDG_RUNTIME_DIR`。注意 `setpriv` 没有 `--env-dbus` 选项。
 ---
