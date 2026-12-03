@@ -1,0 +1,7 @@
+[ok] git apply --check (cumulative) 0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch
+[ok] git apply --check (cumulative) 0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch
+[ok] git apply --check (cumulative) 0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch
+[ok] git apply --check (cumulative) 0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch
+[ok] git apply --check (cumulative) 0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch
+[ok] git apply --check (cumulative) 0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch
+[ok] git apply --check (cumulative) 0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch

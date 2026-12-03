@@ -1,0 +1,46 @@
+===== 0001-Input-novatek-nvt-ts-add-transport-ops-abstraction.patch
+total: 0 errors, 0 warnings, 0 checks, 137 lines checked
+
+"[PATCH v6 1/7] Input: novatek-nvt-ts - add transport ops abstraction" has no obvious style problems and is ready for submission.
+===== 0002-Input-novatek-nvt-ts-split-bus-independent-core-out.patch
+total: 0 errors, 0 warnings, 0 checks, 397 lines checked
+
+"[PATCH v6 2/7] Input: novatek-nvt-ts - split bus independent core out" has no obvious style problems and is ready for submission.
+===== 0003-Input-novatek-nvt-ts-add-SPI-bus-support.patch
+WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+#140: 
+new file mode 100644
+
+total: 0 errors, 1 warnings, 0 checks, 170 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v6 3/7] Input: novatek-nvt-ts - add SPI bus support" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+===== 0004-dt-bindings-input-novatek-nvt-ts-allow-SPI-wiring.patch
+total: 0 errors, 0 warnings, 0 checks, 31 lines checked
+
+"[PATCH v6 4/7] dt-bindings: input: novatek,nvt-ts - allow SPI wiring" has no obvious style problems and is ready for submission.
+===== 0005-Input-novatek-nvt-ts-add-NT36536-packet-decoding.patch
+total: 0 errors, 0 warnings, 0 checks, 363 lines checked
+
+"[PATCH v6 5/7] Input: novatek-nvt-ts - add NT36536 packet decoding" has no obvious style problems and is ready for submission.
+===== 0006-dt-bindings-input-novatek-nvt-ts-add-the-NT36536-com.patch
+total: 0 errors, 0 warnings, 0 checks, 7 lines checked
+
+"[PATCH v6 6/7] dt-bindings: input: novatek,nvt-ts - add the NT36536" has no obvious style problems and is ready for submission.
+===== 0007-Input-novatek-nvt-ts-add-no-flash-firmware-download.patch
+WARNING: DT binding docs and includes should be a separate patch. See: Documentation/devicetree/bindings/submitting-patches.rst
+
+total: 0 errors, 1 warnings, 0 checks, 675 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v6 7/7] Input: novatek-nvt-ts - add no-flash firmware download" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.

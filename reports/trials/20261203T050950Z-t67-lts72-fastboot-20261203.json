@@ -1,0 +1,18 @@
+{
+  "label": "t67-lts72-fastboot-20261203",
+  "ts": "2026-12-03T05:09:50Z",
+  "vk": "",
+  "image": "out/boot-elden-lts72-20261203.img",
+  "image_sha256": "cf61d5550e732d2b24b5386d66479d15692fbd176cf90bf7d87bf5da0f1c683c",
+  "manifest": "out/boot-elden-lts72-20261203.manifest",
+  "kernel_uts": "Linux version 7.2-sm8750",
+  "kernel_payload_sha256": "dd2ef496f5e2f7c28f5b7e3384f653f9a9387a6510a0f21e3e84e1d56af18dfb",
+  "config_sha256": "f566cffc17848ae107c840333f307ce037980f957051bceb1773a76c95f84231",
+  "dtb_packed_sha256": "9ec2cff4a4a1df1ab72c206cddc3f97a7112c6a55637a2ba12c388dde5e14524",
+  "reset_type": "cold",
+  "deploy": "fastboot-boot",
+  "probe": "none",
+  "verdict": "BAD",
+  "log_dir": "out/t67-lts-device-20261203",
+  "note": "7.2.15 LTS 重放件：kernel 起、root 挂 /dev/sda17、modules 1494 件 vermagic=7.2-sm8750 一致、--failed=0；但 DRM 未起（/sys/class/drm 只有 version、无 card0、msm-mdss 未绑定、无 msm_dpu 行、DSI PLL lock failed、dmesg err=75、phosh=0）⇒ 显示面不可用，判 BAD；设备已回生产 boot_b"
+}
