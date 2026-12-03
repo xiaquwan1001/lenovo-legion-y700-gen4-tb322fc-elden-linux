@@ -469,16 +469,36 @@ fs_ipc_deploy() {
 	return 0
 }
 
-# fs_query <id> → 靶子 mpv JSON IPC 的**原样应答行**（stdout）；状态写 FS_IPC_STATE/FS_QUERY_NOTE。
+# fs_ipc_state_file —— fs_query 的状态落盘处（`fs_query` 总在 $(…) 子 shell 里跑，
+# 变量回不到父 shell；状态/原因必须经这个文件传，不能靠全局变量）。
+fs_ipc_state_file() { printf '%s/fs-ipc-state.txt' "$LOGDIR"; }
+
+# fs_ipc_state_load —— 把最近一次 fs_query 的 FS_IPC_STATE / FS_QUERY_NOTE 读回父 shell。
+fs_ipc_state_load() {
+	local sf st note
+	sf=$(fs_ipc_state_file)
+	FS_IPC_STATE=""
+	FS_QUERY_NOTE=""
+	[ -f "$sf" ] || return 1
+	IFS=$'\t' read -r st note <"$sf" || true
+	FS_IPC_STATE=${st:-}
+	FS_QUERY_NOTE=${note:-}
+}
+
+# fs_query <id> → 靶子 mpv JSON IPC 的**原样应答行**（stdout）；状态写 fs_ipc_state_file()。
 # 失败绝不编造 data=false：rc=4（连不上）⇒ noipc、rc=3（超时）⇒ timeout、应答无布尔 data ⇒ badreply。
 # 调用方一律用 fullscreen_state 把这一行读成 yes/no/absent，absent 时按 SKIP/FAIL 并点名原因。
 fs_query() {
-	local id=${1:-} sock out rc compact
+	local id=${1:-} sock out rc compact sf
 	FS_IPC_STATE=error
 	FS_QUERY_NOTE=""
-	[ -n "$id" ] || { FS_QUERY_NOTE="空 id"; return 2; }
+	sf=$(fs_ipc_state_file)
+	[ -n "$id" ] || { FS_QUERY_NOTE="空 id"; printf 'error\t%s\n' "$FS_QUERY_NOTE" >"$sf"; return 2; }
 	sock=$(target_ipc_sock "$id")
-	fs_ipc_deploy || return 3
+	if ! fs_ipc_deploy; then
+		printf 'error\t%s\n' "$FS_QUERY_NOTE" >"$sf"
+		return 3
+	fi
 	out=$(dsh "timeout $((FS_IPC_TIMEOUT + 4)) python3 $FS_IPC_DEV $sock $FS_IPC_TIMEOUT 2>/dev/null")
 	rc=$?
 	out=$(printf '%s\n' "$out" | sed -e 's/\r$//' | sed -e '/^[[:space:]]*$/d' | tail -1)
@@ -503,6 +523,7 @@ fs_query() {
 		FS_QUERY_NOTE="socket=$sock rc=$rc 应答=${out:-<空>}"
 		diag "fs_query 失败：state=$FS_IPC_STATE $FS_QUERY_NOTE"
 	fi
+	printf '%s\t%s\n' "$FS_IPC_STATE" "$FS_QUERY_NOTE" >"$sf"
 	printf '%s' "$out"
 }
 
@@ -948,6 +969,7 @@ cmd_back_swipe_fullscreen() {
 	# wlrctl 的 toplevel list 行只作**旁证**落盘（同一份 fullscreen-pre.txt），不参与判定
 	# —— v0.2.2 不打印 (states…)、v0.3 的 app_id 选择器在本机不存在。
 	fs_pre=$(fs_query "$id")
+	fs_ipc_state_load || true
 	printf '%s\n%s\n' "$win_pre" "$fs_pre" >"$LOGDIR/fullscreen-pre.txt"
 	st_pre=$(fullscreen_state "$fs_pre" "$id")
 	if [ "$st_pre" != yes ]; then
@@ -970,6 +992,7 @@ cmd_back_swipe_fullscreen() {
 	win_post=$(dctl windows)
 	printf '%s\n' "${win_post:-}" >"$LOGDIR/windows-post.txt"
 	fs_post=$(fs_query "$id")
+	fs_ipc_state_load || true
 	printf '%s\n%s\n' "$win_post" "$fs_post" >"$LOGDIR/fullscreen-post.txt"
 	st_post=$(fullscreen_state "$fs_post" "$id")
 	grab_frame post.png || true

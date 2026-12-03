@@ -33,7 +33,8 @@ import gi
 
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
-from gi.repository import Gdk, GLib, Gtk  # noqa: E402
+gi.require_version("GLibUnix", "2.0")
+from gi.repository import Gdk, GLib, GLibUnix, Gtk  # noqa: E402
 
 title = "gaf-target"
 want_fullscreen = False
@@ -90,12 +91,18 @@ def answer(req):
 
 
 class IpcServer:
-    """最小的 mpv JSON IPC：每个连接一行一请求、一行一应答，NUL 不当分隔符用。"""
+    """最小的 mpv JSON IPC：每个连接一行一请求、一行一应答，NUL 不当分隔符用。
+
+    为什么用 GLibUnix.fd_add_full + 裸 os.read/socket，而不用 GLib.IOChannel：
+    2026-12-03 宿主实测 IOChannel 路径 accept 后永远读不到请求（IN 事件时 read 回 b''，
+    客户端收不到应答直接超时）；换成 fd 监视后同一客户端立即拿到
+    {"data": true, "error": "success"}。靶子的全屏事实全靠这条通道，不能用“看着应该行”的写法。
+    """
 
     def __init__(self, path):
         self.path = path
-        # 每个客户端三个引用都要留着：GLib 只持有回调，socket 与 IOChannel 一旦被 GC
-        # 就会 close(fd)（实测症状 = 客户端 accept 成功后立刻 ECONNRESET）。
+        # 每个客户端三个引用都要留着：GLib 只持有回调，socket 一旦被 GC 就会 close(fd)
+        # （实测症状 = 客户端 accept 成功后立刻 ECONNRESET）。
         self.buffers = {}
         self.sources = {}
         self.conns = {}
@@ -108,35 +115,33 @@ class IpcServer:
         self.sock.bind(path)
         self.sock.listen(4)
         os.chmod(path, 0o600)
-        self.listen_channel = GLib.IOChannel.unix_new(self.sock.fileno())
-        self.listen_source = GLib.io_add_watch(
-            self.listen_channel, GLib.PRIORITY_DEFAULT, GLib.IOCondition.IN,
-            self.on_accept)
+        self.listen_source = self._watch(
+            self.sock.fileno(), GLib.IOCondition.IN, self.on_accept)
 
-    def on_accept(self, _channel, _condition):
+    @staticmethod
+    def _watch(fd, condition, callback):
+        return GLibUnix.fd_add_full(
+            GLib.PRIORITY_DEFAULT, fd, condition, callback, None)
+
+    def on_accept(self, _fd, _condition, _user_data=None):
         try:
             conn, _addr = self.sock.accept()
         except OSError:
             return True
-        channel = GLib.IOChannel.unix_new(conn.fileno())
-        channel.set_encoding(None)
-        self.conns[channel] = conn
-        self.buffers[channel] = b""
-        self.sources[channel] = GLib.io_add_watch(
-            channel, GLib.PRIORITY_DEFAULT,
-            GLib.IOCondition.IN | GLib.IOCondition.HUP, self.on_read)
+        conn.setblocking(False)
+        fd = conn.fileno()
+        self.conns[fd] = conn
+        self.buffers[fd] = b""
+        self.sources[fd] = self._watch(
+            fd, GLib.IOCondition.IN | GLib.IOCondition.HUP, self.on_read)
         return True
 
-    def drop(self, channel):
-        source = self.sources.pop(channel, None)
+    def drop(self, fd):
+        source = self.sources.pop(fd, None)
         if source is not None:
             GLib.source_remove(source)
-        self.buffers.pop(channel, None)
-        conn = self.conns.pop(channel, None)
-        try:
-            channel.shutdown(False)
-        except (OSError, TypeError):
-            pass
+        self.buffers.pop(fd, None)
+        conn = self.conns.pop(fd, None)
         if conn is not None:
             try:
                 conn.close()
@@ -144,33 +149,36 @@ class IpcServer:
                 pass
         return False
 
-    def on_read(self, channel, _condition):
-        status, chunk = channel.read(4096)
-        if status == GLib.IOStatus.EOF:
-            return self.drop(channel)
-        if status == GLib.IOStatus.AGAIN:
+    def on_read(self, fd, _condition, _user_data=None):
+        try:
+            chunk = os.read(fd, 4096)
+        except BlockingIOError:
             return True
-        if status != GLib.IOStatus.NORMAL:
-            return self.drop(channel)
-        buf = self.buffers.get(channel, b"") + chunk
+        except OSError:
+            return self.drop(fd)
+        if not chunk:
+            return self.drop(fd)
+        buf = self.buffers.get(fd, b"") + chunk
         while b"\n" in buf:
             line, buf = buf.split(b"\n", 1)
             if line.strip():
-                self.reply(channel, line)
-        self.buffers[channel] = buf
+                self.reply(fd, line)
+        self.buffers[fd] = buf
         return True
 
-    def reply(self, channel, line):
+    def reply(self, fd, line):
         try:
             req = json.loads(line.decode("utf-8", "replace"))
         except ValueError:
             req = None
         out = answer(req) if isinstance(req, dict) else {
             "data": None, "error": "invalid parameter"}
-        channel.write((json.dumps(out) + "\n").encode("utf-8"))
+        conn = self.conns.get(fd)
+        if conn is None:
+            return
         try:
-            channel.flush()
-        except (OSError, ValueError):
+            conn.sendall((json.dumps(out) + "\n").encode("utf-8"))
+        except OSError:
             pass
 
 

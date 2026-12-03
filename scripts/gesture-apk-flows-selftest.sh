@@ -636,8 +636,8 @@ log_of B7
 contains B7-no-target-skip "$TMP/B7.log" '\[SKIP\] back-swipe-fullscreen'
 not_contains B7-no-install "$TMP/B7.log" 'apt install|device-ctl put' '不许自己装靶子件'
 
-# B8 全屏基线不是「是」⇒ SKIP 且不注射
-run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID WIN_STATES_PRE=activated -- --go back-swipe-fullscreen
+# B8 全屏基线不是「是」⇒ SKIP 且不注射（false 夹具：IPC data=false = 非全屏）
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID STUB_FS_IPC_PRE=false -- --go back-swipe-fullscreen
 check B8-rc 0 "$RC"
 log_of B8
 contains B8-baseline-red "$TMP/B8.log" '\[SKIP\] back-swipe-fullscreen' '基线非全屏 ⇒ SKIP'
@@ -649,14 +649,14 @@ check B9-rc 0 "$RC"
 log_of B9
 contains B9-fs-pass "$TMP/B9.log" '\[PASS\] back-swipe-fullscreen'
 
-# B10 全屏项 PASS 路 ②：窗口还在但全屏标志 是→否
-run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID WIN_STATES_PRE=fullscreen WIN_MODE=stuck WIN_STATES_POST=activated -- --go back-swipe-fullscreen
+# B10 全屏项 PASS 路 ②：窗口还在但全屏标志 是→否（IPC pre=true / post=false）
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID STUB_FS_IPC_PRE=true STUB_FS_IPC_POST=false WIN_MODE=stuck -- --go back-swipe-fullscreen
 check B10-rc 0 "$RC"
 log_of B10
 contains B10-unfullscreen-pass "$TMP/B10.log" '\[PASS\] back-swipe-fullscreen.*退出全屏'
 
-# B11 全屏项 FAIL 路：仍在且仍全屏
-run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID WIN_STATES_PRE=fullscreen WIN_MODE=stuck WIN_STATES_POST=fullscreen -- --go back-swipe-fullscreen
+# B11 全屏项 FAIL 路：仍在且仍全屏（IPC pre=true / post=true）
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID STUB_FS_IPC_PRE=true STUB_FS_IPC_POST=true WIN_MODE=stuck -- --go back-swipe-fullscreen
 check B11-rc 1 "$RC"
 log_of B11
 contains B11-still-fullscreen-fail "$TMP/B11.log" '\[FAIL\] back-swipe-fullscreen'
@@ -742,6 +742,20 @@ log_of B22
 contains B22-fs-route1-pass "$TMP/B22.log" '\[PASS\] back-swipe-fullscreen'
 contains B22-fs-route1-note "$TMP/B22.log" 'route ①'
 
+# B23 靶子不支持 mpv IPC（socket 连不上）⇒ SKIP，且理由必须逐字点名「靶子不支持 mpv IPC」；不注射
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID STUB_FS_IPC=noipc -- --go back-swipe-fullscreen
+check B23-rc 0 "$RC"
+log_of B23
+contains B23-noipc-skip "$TMP/B23.log" '\[SKIP\] back-swipe-fullscreen.*靶子不支持 mpv IPC' 'IPC 连不上 ⇒ SKIP 并点名'
+not_contains B23-no-blind-swipe "$TMP/B23.log" 'hold-swipe' 'IPC 读不出不许注射'
+
+# B24 IPC 有应答但 error≠success ⇒ absent ⇒ SKIP（不把「读不出」当「没全屏」）
+run_main DCWIN RUN_DC=$TMP/bin/device-ctl-win STUB_TARGET_LINE=$ID STUB_FS_IPC=error -- --go back-swipe-fullscreen
+check B24-rc 0 "$RC"
+log_of B24
+contains B24-badreply-skip "$TMP/B24.log" '\[SKIP\] back-swipe-fullscreen.*不是布尔 data' 'error 应答 ⇒ absent ⇒ SKIP'
+not_contains B24-no-blind-swipe "$TMP/B24.log" 'hold-swipe' '无布尔 data 不许注射'
+
 # 把生产脚本里的判据逐条改坏（只改临时副本），同一份夹具必须变红；仍判绿 = 那条判据是摆设。
 export MUT_PROBE_WIN='windows_has "$W_BASE" gaf-20261201-090000-4242 || exit 1
 windows_has "$W_BASE" gaf-NOPE && exit 1
@@ -759,6 +773,11 @@ pkgs_has "package:com.elden.roundtrip.extra" com.elden.roundtrip && exit 1
 pkgs_has "" com.x && exit 1
 [ "$(pkg_count "$P_PKG_NOISE")" = 2 ] || exit 1'
 # FS2 = 形状 ① 的报错文本白名单探针（白名单关掉时必须变红）
+# FS3 = IPC 形状的「只认布尔 data」探针（把 error/非布尔当 yes 时必须变红）
+export MUT_PROBE_FS3='[ "$(fullscreen_state "{\"data\": true, \"error\": \"success\"}" gaf-1)" = yes ] || exit 1
+[ "$(fullscreen_state "{\"data\": false, \"error\": \"success\"}" gaf-1)" = no ] || exit 1
+[ "$(fullscreen_state "{\"data\": null, \"error\": \"property unavailable\"}" gaf-1)" = absent ] || exit 1
+[ "$(fullscreen_state "{\"data\": \"true\", \"error\": \"success\"}" gaf-1)" = absent ] || exit 1'
 export MUT_PROBE_FS2='[ "$(fullscreen_state "Unknown toplevel action: app_id" gaf-1)" = absent ] || exit 1
 [ "$(fullscreen_state "fullscreen" gaf-1)" = yes ] || exit 1
 [ "$(fullscreen_state "not-fullscreen" gaf-1)" = no ] || exit 1'

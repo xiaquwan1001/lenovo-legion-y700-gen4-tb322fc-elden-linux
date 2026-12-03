@@ -96,5 +96,12 @@
   "from": "\t[ \"$lisgd\" = ok ] || return 1\n",
   "to": "",
   "probe": "TLISGD"
+ },
+ {
+  "id": "G-MUT13-ipc-false-as-absent",
+  "why": "mpv IPC 的 data=false 被忽略 ⇒ 「非全屏」判不出（退化成 absent，会让基线/退出全屏的判别失真）",
+  "from": "\t\tif printf '%s' \"$compact\" | grep -qE '\"data\":false([,}])'; then",
+  "to": "\t\tif printf '%s' \"$compact\" | grep -qE '\"data\":falseXX([,}])'; then",
+  "probe": "FS3"
  }
 ]
