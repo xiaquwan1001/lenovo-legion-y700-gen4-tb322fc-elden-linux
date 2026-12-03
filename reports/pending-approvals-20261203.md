@@ -16,9 +16,17 @@
 | B2 | 回 Loic：camss v2 四条意见 | `m4c-loic-reply.txt` | 立即可发 |
 | B3 | A2 battmgr 第二封 ping | `ping-a2-battmgr.txt` | **2026-12-09 起**且线程仍无人类回帖 |
 | B4 | P3 gamma LUT 第二封 ping | `ping-p3-gamma-lut.txt` | 同上 |
-| B5 | M1-U6 q6v5_pas **首封** ping | `ping-m1u6-pas.txt` | 同上 |
+| ~~B5~~ | **M1-U6 q6v5_pas ping = ⛔ 撤回不发** | `ping-m1u6-pas.WITHHELD-20261203.txt` | **撞车**：Gopikrishna Garmidi 2026-11-27 已投同一 hunk（state=new / 0 回帖），语义与我方 v1 相同 ⇒ 先裁「合流/撤回」，不能再发「没人理」的 ping |
 | B6 | aw86927 ping | `ping-aw86927.txt` | **2026-12-10 起**且 v4 线程仍无人类回 |
 | B7 | elden DTS v10 ping（不发 v11） | `ping-elden-dts-v10.txt` | **2026-12-10 起**且 `qcom.yaml` 仍 0 个 `elden` |
+
+## B′. 落点缺陷（投错了收件面，来自 `reports/upstream-routing-audit-20261203.md`）
+| # | 件 | 缺陷 | 补救 |
+|---|---|---|---|
+| B′1 | M4-c camss v2 | **漏 `Mauro Carvalho Chehab <mchehab@kernel.org>`**；Bryan 现用 `bod@kernel.org`（旧地址仍活） | 下一版/重投时补；已发的 Loic 回信也漏他，但线程内可接受 |
+| B′2 | M11 pstore 1/2 | `0001` 改 `init/initramfs.c`，**漏 `linux-fsdevel` + Viro/Brauner/Jan Kara**；且不该 Cc `linux-arm-msm`（噪声） | 12-14 若出 v2 时补；**不存在 `linux-pstore` 列表**（MAINTAINERS 无 `L:`，lore 404） |
+| B′3 | M3 dwc3 v17 1/3 | binding 文件**漏 `Felipe Balbi`** | 下一版补 |
+| B′4 | G-E2 aw86927 v4 | **Lee Jones 11-27 起 10 连发**在改同一驱动（`aw86927`） | ping 前先查他的系列是否覆盖我方改动 |
 
 ## C. 需外发但走 issue/评论（非邮件，仍要你批）
 | # | 落点 | 内容 | 依据 |

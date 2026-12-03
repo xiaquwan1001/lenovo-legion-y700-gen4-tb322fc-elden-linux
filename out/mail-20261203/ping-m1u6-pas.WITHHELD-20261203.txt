@@ -1,0 +1,28 @@
+# ⛔ WITHHELD 2026-12-03 23:1xZ — DO NOT SEND.
+# 原因：`reports/upstream-routing-audit-20261203.md` §2.3 现查 —— Gopikrishna Garmidi 已于 2026-11-27
+# 投出同一 hunk（`<20261127064025.1948456-1-gopikrishna.garmidi@oss.qualcomm.com>`，patchwork state=new、0 回帖），
+# 与我方 v1 语义相同。再发「没人理」的 ping 会被直接指出重复；先裁决合流/撤回，再谈是否回该线程。
+# 原触发条件（12-09 首封 ping）随之作废。
+# TO: linux-remoteproc@vger.kernel.org
+# CC: Bjorn Andersson <andersson@kernel.org>, Mathieu Poirier <mathieu.poirier@linaro.org>, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+# IN-REPLY-TO: <20261027132944.242550-1-xiaqinghuan@mail.ustc.edu.cn>
+# TRIGGER: only on/after 2026-12-09 and only if the v1 thread still holds one message; first ping for this patch; blocked by the mail-frequency policy + send-approval.sh
+# NEEDS-APPROVAL: yes
+To: linux-remoteproc@vger.kernel.org
+Cc: Bjorn Andersson <andersson@kernel.org>,
+    Mathieu Poirier <mathieu.poirier@linaro.org>,
+    linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261027132944.242550-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261027132944.242550-1-xiaqinghuan@mail.ustc.edu.cn>
+Subject: Re: [PATCH] remoteproc: qcom_q6v5_pas: release the DTB firmware after loading it
+
+A gentle ping - this went out on Oct 27 and has not been reviewed.
+
+The leak is unchanged on master: dtb_firmware is still a member of struct
+qcom_pas (line 118) and release_firmware() is still only called on the
+error path (line 284), so each successful boot of a remote processor that
+loads a DTB leaks one firmware reference. The patch still applies to
+d06ce6f1eb5e.
+Thanks, Qianhui
+---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.
