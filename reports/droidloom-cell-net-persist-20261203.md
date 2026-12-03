@@ -410,3 +410,88 @@ ssh root@192.168.7.1 'journalctl -b -u droidloom-cell-net --no-pager | grep -E "
 1. **未验证退回目标**（10.3 第 3 步）：若宿主配置首项真的不可达，dnat 到它会让 cell 的 DNS 反而变差（黑洞）。当前只在「连候选表都探不通」时发生，且日志/`check` 都标「未验证可达」；彻底解法是上游 DhcpResponder 别再硬编码 DNS（denialwm/droidloom#48），本件那时可整件删除。
 2. `result=` 语义变了（无候选 ⇒ SKIP 而非 FAIL）：`systemctl --failed` 不再能反映「表没建成」，要看 `check` 的 info 行或 `nft list ruleset`。
 3. 本节对 11-26 §9 的推翻只基于**本轮读数**（`graphical-session.target` active）与 `/etc/xdg/autostart/droidloom-cell.desktop` 的存在；若哪天 greetd 重启后 target 又不达，兜底是那条 autostart，再失效才回到「不自启」。
+
+---
+
+## §11 2026-12-03 17:5x 二次修：DNS 重定向的真实危害与改为默认不建表
+
+> 本节**追加**在 §1–§9（首版）与 §10（`>&2` 回归修）之后，不改写上面任何结论。
+> 触发 = 修好 `>&2` 后**第二次重 boot**，unit 红了且把本来好的 DNS 弄坏。
+
+### 11.1 真机证据（父代理 17:5x 实测，只读 + 一次 `nft delete`，已还原到无表态）
+
+| 判据 | 读数 | 说明 |
+|---|---|---|
+| `systemctl status droidloom-cell-net` | **failed**，journal `[FAIL] ② FAIL：3/3 探针不通` | unit 自身红了 |
+| boot 期 `resolvectl status` | **没有** `Current DNS Server` 行（wlan0 还没起） | ⇒ §10.3 第 3 步的「退回候选首项」被触发 |
+| 建的 nft 表 | `iifname "dlh1001" … udp/tcp 53 dnat to 223.5.5.5` | 223.5.5.5 = **本网封校外 DNS**（PITFALLS #831），未验证可达 |
+| cell 的 DNS 列表（`dumpsys connectivity` 原文） | `DnsAddresses: [223.5.5.5, 202.38.64.18, 1.1.1.1, 8.8.8.8]` | **netd 本来会自己跳过不通的**（多路退避） |
+| 劫持生效后 `check` | 探针 **1/3**（DNS 那条红），域名解析全断 | 表把**所有** 53 流量钉死在单个不可达 resolver ⇒ 失去退路 |
+| `nft delete table ip dl_dns_redirect` 之后 | 探针立刻回 **3/3 绿** | ⇒ **该表在当前形态下只有害处** |
+| 收尾 | `disable --now` + `reset-failed`，`systemctl --failed` = 0 | 设备回生产态 |
+
+### 11.2 结论（三条，落进脚本）
+
+1. **默认不建 DNS 重定向表**：`apply` 默认只做「有界等 cell adb + 等出网 3/3 + 确保 cell wifi 连着」，**不碰 53**。
+   理由（写进脚本头注释与 unit 注释）：cell 的 netd 自带可用 resolver 列表并会自己跳过不通项；把 53 劫持到宿主
+   单个 resolver 等于**删掉它的退路**，收益（同一套 DNS）远小于风险（一次错误目标就全断）。要建必须显式 `DL_DNS_REDIRECT=1`。
+2. **显式开启也只接受「已验证可达」的目标**：判定 = TCP/53 连得上 **且** 拿到一次 DNS 应答
+   （`nslookup -vc`；无 `nslookup` 时用 bash `/dev/tcp` 手发一条 A 查询、要求读回 ≥12 字节且 QR=1）。
+   `detect_resolver` 的「等满退回候选首项（未验证）」分支**整条删除**；没有任何可信候选 ⇒ `[skip]` 不建表（rc=0）。
+3. **boot 期不许把 unit 弄红**：`apply` 对「cell adb 就绪 + 出网探针」做**有界等待**（`DL_WAIT_EGRESS`，默认 180s，
+   poll 5s）；窗口内变绿 ⇒ 正常 `[ ok ]`；超时 ⇒ `[skip]` + `[warn]` + 不建表（表在则删）+ 写
+   `/run/droidloom-cell-net.state` + **rc=0**（unit 保持 active，判据归 `check`）。unit 仍 `oneshot + RemainAfterExit`，
+   **没有** `Restart=`（避免开机循环重试刷 journal）。
+
+`check` 的附加读数同步改口径：state 首字段 `SKIP` ⇒ 打理由；`OK` ⇒ 打「本轮 OK，默认不建表」；不再有 `UNVERIFIED` 分支。
+
+### 11.3 `--selftest`：76 断言 / 0 失败（首版 29 → 上轮 51 → 本轮 76）
+
+18 组（13 正例 + 5 反例/变体对照：N2 / N3 / N4 / R6 / R7），全部离线（假 adb / 假 nft / 探测替身），`SELFTEST PASS`。
+新增/改写的关键断言：
+
+| 组 | 断言 | 反面（把实现改错必红） |
+|---|---|---|
+| **P1/P2/P4/N4/P5** | 显式 `DL_DNS_REDIRECT=1` + 已验证 resolver ⇒ 表建立/幂等/重建，2 条规则、目标 `202.38.64.18` | 去掉 `DL_DNS_REDIRECT` 门禁或验证 ⇒ 目标/条数不符 |
+| **P6（新）** | 默认模式 + 预先存在的表 ⇒ 表**原样保留**（`dnat to 202.38.64.99` 仍在）、日志明说「默认不建」 | 默认路径误删/误改表 ⇒ 红 |
+| **S1** | 显式开启但无候选 ⇒ `[skip]` + 不写表 + state `SKIP` + `check` info 行带理由 | — |
+| **N3（改语义）** | cell adb 始终不在（`DL_WAIT_EGRESS=2`）⇒ 有界等待后 `[skip]`、**rc=0**、不写表 | 改回 rc=1 ⇒ 红 |
+| **R1/R1b** | `detect_resolver` stdout 只允许单个 IPv4；全不通过 ⇒ **rc=1 且 stdout 空**、诊断在 stderr | 去掉 `>&2` ⇒ stdout 混进 `[warn]`（实测红 2 条）；加回兜底 ⇒ rc 0 + 有值（实测红） |
+| **R2/R2b** | 全不通过 ⇒ 不建表、rc=0、state `SKIP`；通过时规则文本无 `[`/`warn` | 加回未验证兜底 ⇒ 「仍建了表」红 |
+| **R3** | boot 窗口（无 Current DNS Server，首项 223.5.5.5）⇒ 重试等到 link，规则目标 `202.38.64.18`、**无** `223.5.5.5`、候选表被读 2 次 | 去掉重试 ⇒ 红 |
+| **R4（新）** | 显式开启 + TCP/53 通但**拿不到 DNS 应答** ⇒ 判不可信、`apply_nft_table` 未被调用（夹具没收到 `nft -f`）、日志无 `dnat to`、rc=0、state `SKIP` | 只验 TCP 不验应答 ⇒ 建表 ⇒ 红 |
+| **R5（新）** | boot 形态（探针全红，`DL_WAIT_EGRESS=2`）+ 预置劫持表 ⇒ **rc=0**、`[skip]`、`[warn]`、无 `[FAIL]`、旧表被删、state `SKIP` | `return 0`→`return 1` ⇒ 实测 N3+R5 齐红 |
+| **R6（新，回归变体）** | 把「未验证兜底」注入脚本副本（`if probe_tcp53 && dns_answer_ok` → `if true`）⇒ 副本确实写出 `dnat to 223.5.5.5` ⇒ 证明「建表目标 ∈ 已验证集合」这条断言能抓到兜底 | 副本不再写未验证目标 ⇒ 红（= 断言失效告警） |
+| **R7（原 R4）** | 宿主裸跑 `check` ⇒ rc=1 且给两种正确用法 | — |
+
+R6 的判据写法：可信集合为空时，规则里出现**任何** dnat 目标都算违例；副本写出 `223.5.5.5` 即为「断言能红」的证据。
+实测三处变异（去 `>&2` / 加回兜底 / skip 改 rc=1）分别在 **2 / 13 / 2** 条断言上变红（`76 - 变红数` = 该副本的通过数）。
+
+### 11.4 设备窗三条（全部只读；第一条要 `enable --now`，发前需用户点头）
+
+```bash
+# ① 换脚本 + unit（默认不再建表；apply 现在只等出网）
+scripts/device-ctl put scripts/droidloom-cell-net.sh /usr/local/sbin/droidloom-cell-net.sh --mode 755
+scripts/device-ctl put scripts/systemd/droidloom-cell-net.service /etc/systemd/system/droidloom-cell-net.service --mode 644 --owner root:root
+ssh root@192.168.7.1 'systemctl daemon-reload && systemctl enable --now droidloom-cell-net.service && systemctl is-enabled droidloom-cell-net.service'
+
+# ② 首跑判据：active (exited)、日志无 [FAIL]、表不在（默认模式）
+ssh root@192.168.7.1 'systemctl status droidloom-cell-net.service --no-pager | head -6; journalctl -b -u droidloom-cell-net --no-pager | tail -15; nft list ruleset | grep -c dl_dns_redirect; systemctl --failed --no-pager'
+
+# ③ 重 boot 判据（需用户点头）：unit 应 active（不是 failed），check 应 3/3 绿且表仍为 0
+ssh root@192.168.7.1 'journalctl -b -u droidloom-cell-net --no-pager | grep -E "\[ ok \]|\[skip\]|\[FAIL\]"; systemctl is-active droidloom-cell-net.service; nft list ruleset | grep -c dl_dns_redirect; /usr/local/sbin/droidloom-cell-net.sh check | tail -3'
+```
+
+回退一条：`systemctl disable --now droidloom-cell-net.service && rm -f /etc/systemd/system/droidloom-cell-net.service && systemctl daemon-reload`
+（`ExecStop=revert` 会删本脚本建的表；默认模式本来就没有表，空操作）。
+
+### 11.5 残余风险
+
+1. **这张表整件是个临时手段**：真解是上游 DhcpResponder 别硬编码 DNS（denialwm/droidloom#48）。在那之前，
+   `DL_DNS_REDIRECT=1` 只在「宿主有明确的 Current DNS Server 且验证通过」的场景才有意义；默认关闭是**基于本轮实测**的选择，
+   若哪天 cell 的 netd resolver 列表被改成单条不可达地址，这条默认也会失效（届时判据是 `check` ② 的 DNS 探针）。
+2. `apply` 现在把「出网就绪」当门：窗口内没就绪就完全不建表、也**不做** `connect-network`（等窗口内做）。
+   若 cell 在 180s 后才起来，本 unit 会保持 active 但什么都没做——需要手工 `systemctl restart` 或等下次 boot。
+   这是「不刷 journal、不循环重试」的代价。
+3. `dns_answer_ok` 的 `nslookup -vc` 依赖宿主有没有 `nslookup`；没有时走 bash `/dev/tcp` 手写 DNS 报文（读 20 字节、认 QR 位）。
+   后者在极端 MTU/分片场景下可能误判不可达 ⇒ 结果是 `[skip]`（安全方向），不会误建表。

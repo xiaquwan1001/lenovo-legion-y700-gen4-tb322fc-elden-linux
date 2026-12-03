@@ -179,3 +179,11 @@ Assisted-by: pi coding agent (LLM), proofread by me.
 1. 若要发 §4 草稿：先 `scripts/send-approval.sh --request` 走用户二次核对（项目硬线），**本 agent 未发**。
 2. XML 按 §3.2 收缩（删 `phase`），再在 #343 贴 — 但**先等 RAOF 对「可用性进协议」表态**，否则可能白改一版。
 3. `T35` 的「封装进合成器」目标需要重写判定口径（phoc #125 2023 与 RAOF 2026 都偏 client-side）——这是**用户级裁决**，不是 agent 能定的。
+
+---
+
+## 6. 处置（用户 2026-12-03 18:1x 裁定）
+
+- **§4 那版回复不发**（不逐条反驳 RAOF；保持沉默）。理由 = 用户裁定，本文件只留技术判定供后续引用。
+- 同日 guidog 补了两条（note_3828425 / note_3828435）：① MR 描述里 phosh/phoc 链接 **404**、且「not super useful」；② 给了一个更干净的二分法 —— **`nav-back`/`nav-forward` 事件需要合成器**，**手势本身可以完全在工具包侧**，且事件若暴露足够信息，合成器可自行实现「`nav-back` 不再可用时边缘内滑 = 关应用」。
+- ⇒ 后续动作改为「按 guidog 二分法**精简重写描述**」，见 `reports/wayland-343-redescription-20261203.md`。

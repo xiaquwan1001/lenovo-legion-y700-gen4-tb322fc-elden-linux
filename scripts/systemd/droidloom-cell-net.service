@@ -1,17 +1,23 @@
-# droidloom-cell-net.service — cell「出网」加固件跨重启落地（宿主侧 system unit，root）
+# droidloom-cell-net.service — cell「出网」保持件跨重启落地（宿主侧 system unit，root）
 #
 # 干什么：开机时跑一次 `scripts/droidloom-cell-net.sh apply` ——
-#   ① 建**独立** nft 表 `ip dl_dns_redirect`（cell 的 udp/tcp 53 dnat 到宿主真实可达 resolver）；
-#   ② cell 内 `cmd wifi connect-network Droidloom open`（重新启用已存在网络，取得默认路由）。
-#   停用时 `ExecStop` 跑 `revert`（删 nft 表）。cell 侧不写 /data ⇒ 无第二处回退。
+#   ① **有界等** cell adb 端点就绪 + cell 出网 3/3 探针绿（DL_WAIT_EGRESS，默认 180s，每 5s 重探）；
+#   ② cell 内 `cmd wifi connect-network Droidloom open`（重新启用已存在网络，取得默认路由）；
+#   ③ **默认不建 DNS 重定向表**（不碰 53）。显式 `DL_DNS_REDIRECT=1` 才建独立表
+#      `ip dl_dns_redirect`，且 dnat 目标必须通过「TCP/53 连上 + 拿到一次 DNS 应答」。
+#   停用时 `ExecStop` 跑 `revert`（删 nft 表，默认没建则是空操作）。cell 侧不写 /data ⇒ 无第二处回退。
+#
+# ★为什么默认不建 DNS 重定向（2026-12-03 17:5x 真机实测，见报告 §11）：cell 的 netd 自带
+#   resolver 列表（`dumpsys connectivity` 原文 `[223.5.5.5, 202.38.64.18, 1.1.1.1, 8.8.8.8]`），
+#   自己会跳过不通的；把 udp/tcp 53 dnat 到宿主单个 resolver（boot 期拿到的还是不可达的
+#   223.5.5.5，PITFALLS #831）⇒ cell 失去全部退路，探针 3/3 → 1/3、域名解析全断；删表立刻回绿。
+#   即：这张表在当前形态下只有害处 ⇒ 默认关闭，留着只为上游 DhcpResponder 修好前的显式加固。
 #
 # 为什么独立表：`inet droidloom_u1001` / `ip droidloom_u1001_nat` 由 droidloom-supervisor 拥有，
 #   cell stop 时**整表删除**；规则写进去必然被清掉（2026-11-26 §8 已判）。
 #
 # 为什么用 iifname 而不是 iif：`iifname` 是字符串匹配，接口不存在也能加载（实测 `nft -c`：
-#   `iifname "nosuchif0"` rc=0，`iif "nosuchif0"` rc=1 "Interface does not exist"）⇒
-#   本 unit 可以在 `dlh1001` 还没被 supervisor 建出来时就先把表装好。
-#   真正的时序依赖在 cell 侧（adb 端点），由脚本 step0 有界轮询处理（DL_WAIT_ADB，默认 180s）。
+#   `iifname "nosuchif0"` rc=0，`iif "nosuchif0"` rc=1 "Interface does not exist"）。
 #
 # 取证：reports/droidloom-cell-net-persist-20261203.md
 #
@@ -22,7 +28,7 @@
 #   ssh root@192.168.7.1 'systemctl daemon-reload && systemctl enable --now droidloom-cell-net.service'
 #
 # 回退（一条命令 + 清理）：
-#   systemctl disable --now droidloom-cell-net.service   # ExecStop = revert，顺手删 nft 表
+#   systemctl disable --now droidloom-cell-net.service   # ExecStop = revert，顺手删 nft 表（若有）
 #   rm -f /etc/systemd/system/droidloom-cell-net.service && systemctl daemon-reload
 #   （单独删残留表：nft delete table ip dl_dns_redirect）
 #
@@ -32,13 +38,16 @@
 #   droidloom-cell.desktop` 另有一条 `systemctl --user start droidloom.service`（解 T46 的兜底）。
 #   2026-11-26 §9 「cell 跨重启不自启」已不成立（Linger=no 也能起，靠的是这条会话链）。
 #
-# 退出语义（2026-12-03 重 boot FAIL 后改定）：**只有真错才 FAIL**。宿主当轮没有可用的 dnat 目标时
-#   脚本 `[skip]` 建表并以 rc=0 退出（DNS 重定向只是加固，不是出网必要条件 ⇒ unit 保持 active）；
-#   SKIP 的理由落 `/run/droidloom-cell-net.state`，`check` 会把它打在 info 行。
-#   宿主网络就绪后补表：`systemctl restart droidloom-cell-net.service`（重跑 apply 是幂等的）。
+# 退出语义（2026-12-03 两次重 boot 后改定）：**boot 期不把 unit 弄红**。
+#   · 窗口内就绪 ⇒ `[ ok ]`，rc=0；
+#   · 窗口内没就绪 ⇒ `[skip]` + `[warn]` + state 文件，**rc=0**（unit 保持 active，判据归 `check`）；
+#   · 显式 DL_DNS_REDIRECT=1 但无已验证目标 ⇒ `[skip]` 不建表，rc=0；
+#   · 只有真错（nft 建表失败 / cell 存在但 wifi 连不上）才 FAIL。
+#   SKIP 理由落 `/run/droidloom-cell-net.state`，`check` 会打在 info 行。
+#   **不加 Restart=**（boot 期反复重试只会刷 journal；网络就绪后手工 restart 即可）。
 
 [Unit]
-Description=droidloom cell outbound keep-alive (independent nft DNS redirect + cell wifi connect)
+Description=droidloom cell outbound keep-alive (bounded wait for adb+egress, optional verified DNS redirect)
 After=droidloomd.service
 Wants=droidloomd.service
 ConditionPathExists=/usr/local/sbin/droidloom-cell-net.sh
@@ -46,10 +55,12 @@ ConditionPathExists=/usr/local/sbin/droidloom-cell-net.sh
 [Service]
 Type=oneshot
 RemainAfterExit=yes
+# boot 期等 cell（adb 端点 + 出网探针）的有界预算；默认就是 180，这里写出来是给 journal 一个可见口径
+Environment=DL_WAIT_EGRESS=180
 # 脚本自带幂等：已就位时 apply 只打印「幂等跳过」并 rc=0（重复 start/restart 安全）
 ExecStart=/bin/bash /usr/local/sbin/droidloom-cell-net.sh apply
 ExecStop=/bin/bash /usr/local/sbin/droidloom-cell-net.sh revert
-# 等待预算 = 脚本 step0 的 180s 等 cell + step1 的 30s 有界重探（DL_WAIT_RESOLVER）+ 各步探测，留足余量
+# 等待预算 = 180s 出网窗口 + 各步探测/check，留足余量
 TimeoutStartSec=300
 TimeoutStopSec=90
 
