@@ -88,3 +88,5 @@
    `git -c remote.origin.tagOpt=--no-tags fetch --depth=1 --no-tags origin` 前置 + `gbp pull --depth=1 ...`（gbp pull 支持 `--depth`，实测 manpage「deepening shallow git clones」）。
 2. **本仓兜底**（只影响我们）：把 `ci_config_path` 指到自仓文件，`include` 上游模板后对 build job 覆盖 script（代价 = 与上游 CI 版本脱钩，需跟进）。
 3. **分支清理**（已完成，但对本次 504 无效）：唯一价值是让 fork 干净；不要再当作修法。
+
+> **2026-12-03 21:2x 更正**：§6 的「分支多 / 出 pack 慢」判断已被推翻。真正根因 = `gbp pull` 无条件 `git fetch --tags`（源码 L180 + 本机 3.2 s vs 64.8 s 对照），详见 `reports/mobian-ci-gbp-tags-rootcause-20261203.md`。分支清理与 tagOpt 变量均无效（保留作已执行事实）。
