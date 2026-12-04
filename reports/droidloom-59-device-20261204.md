@@ -46,8 +46,32 @@
 2. 用 ①（我方 3 件）与 ②（官方-only）各跑一次，判据集不变；任一 ready 即视为成功，随后补跑 `#74/#79` 复测协议；
 3. 若独立信号也拿不到 ready ⇒ 转为「base 代次不匹配」方向：只换 runtime、保留 55 的 `vendor.raw.img`（`scripts/droidloom-58-vendor-only.sh` 已支持 `TAKE_VENDOR=keep`，59 只需改 `RELEASE`/`PKG_DIR`）。
 
+> ⮡ 本节已实施（主机侧）：`scripts/droidloom-59-upgrade.sh` 判据改版 + selftest 反例 ⇒ 见 `reports/droidloom-59-ready-probe-20261204.md`（2026-12-04）。
+
 ## 5. 卫生
 
 - 设备零 net-write 之外的写入全部在 `/tmp/droidloom-59`（约 1.2 G，重启即失）；`/root/droidloom-backup-58-*` 两份备份保留（回滚证据）。
 - 下载教训：GitHub artifact 用 **rayburst/aria2 RPC** 走；本轮手拼 `aria2c` 出现「大小对但内容坏」的一次（sha 不符、zstd 解码错），最终用用户侧已下好的文件（sha 与 release digest 一致）解包；**校验一律以 release digest 为准**。
 - 零外发。
+
+## 6. 第三轮（就绪判据改版后重跑）+ 结论：59 卡在 boot phase，不是判据问题
+
+改版脚本（`scripts/droidloom-59-upgrade.sh`，主信号 = `journalctl --user -u droidloom.service | grep 'Android is ready'`，`ctl_ready` 降为辅助、每次 poll 原文落 `logs/ready-probe-<UTC>.log`；`--selftest` **9/9**）后设备窗做了三次 apply：
+
+| 轮 | 变量 | 结果（原始读数） |
+|---|---|---|
+| ③ 04:31Z | 我方 3 件 + 59 image | `poll ctl … Android boot phase: waiting for Android to complete boot (Android runtime: running; boot animation: not reported)`；`poll primary journal: not yet`；判据 1/2 FAIL ⇒ 自动回滚 |
+| ④ 04:34Z | 官方-only 3 件 | 同③ |
+| ⑤ 04:35Z | **`KEEP_IMAGES=1`（保留设备 55 的 images，只换 59 runtime/宿主件/package.json）** | `Android boot phase: waiting for Android's property service to respond`；仍 FAIL ⇒ 自动回滚 |
+
+**⇒ 排除「就绪判据假阴性」这个假设**（journal 主信号与 adb 备用都红），也排除「59 image 的 vendor 坏」：
+59 的 **Android runtime 在本机起得来但 boot 不完成**（property service 无响应 / boot 未完成），即使沿用 55 的 images 也一样。
+结合上游事实（`droidloom-base` 至今只有 `0.1.0-49`，58/59 的 base 需求无对应发布）⇒ **本机追 59 的上游阻塞点 = base 代次**，不是我们的补丁、不是判据、不是 vendor。
+
+证据：`out/droidloom-59/device/ready-probe-59-all.log`（42 行，含 4 条 boot-phase 原文）、`out/droidloom-59/device/journals-59-attempts.log`。设备每次均自动回滚，现态 = **55 健康**（`release 55` / `Android is ready` / `adb 10.177.0.2:5555 device`）。
+
+## 7. 处置建议
+
+1. **本机继续停在 55**（功能可用），不再重复 59 上机；等上游发 `base > 0.1.0-49` 再试（一条 issue/评论素材已具备：58/59 在 base-49 上 `Android boot phase` 停在 property service，`--check`/日志/三种变量矩阵都可复现）。
+2. `scripts/droidloom-59-upgrade.sh` 与改版后的就绪判据保留在仓（`KEEP_IMAGES=1` 可做单变量），下次上游出新 base 时直接用。
+3. 若要向上游报，落点建议 droidloom `#74`（作者已要求 57 复测与 `WAYLAND_DEBUG` 抓包）或新开 issue；**外发前按 §7 批准**。

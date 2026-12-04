@@ -1,0 +1,4 @@
+#!/bin/sh
+# selftest 夹具：journal 里没有 'Android is ready'（判据 1 主信号红）
+echo 'Droidloom direct input: connecting'
+echo 'Droidloom media: connecting'

@@ -30,6 +30,11 @@
 #   已由上游 e22c6ff 收取，不再需要我方 004 编译件），判据 8 改为「官方 helper 在双路径且
 #   strings 含 /usr/sbin/runuser」；③ image 包只带 vendor.raw.img，system/product/system_ext
 #   仍来自 base-49，不许删。
+# 2026-12-04 就绪判据假阴性修（reports/droidloom-59-device-20261204.md §2/§4，本工单）：
+#   ① wait_cell_ready 每次 poll 原文落日志（rc/耗时/输出头 3 行 -> $READY_LOG_DIR/ready-probe-<UTC>.log，--check 也写）；
+#   ② 独立就绪信号做主判据：journal 'Android is ready' ≥1 为主，adb wait-for-device 为备用（整体 timeout 30），
+#      ctl_ready 降为辅助读数（主绿 ctl 未绿 = WARN 不判红）；
+#   ③ judge1 = 主信号 or ctl_ready 任一真 ⇒ PASS，日志写明是哪一个绿。
 # 2026-12-04 判据工具缺陷修（reports/droidloom-58-device-20261204.md §2.4/§3）：
 #   ① droidloomctl status 未 ready 时每次阻塞 250 s ⇒ 全部调用套 timeout $CTL_TIMEOUT_S，
 #   等待与判据 1 共用 ctl_ready()；等待语义 = 连续 6 次非 ready 判失败。
@@ -58,6 +63,12 @@ TARGET_USER=${TARGET_USER:-xuqianhui1001}
 READY_TIMEOUT_S=${READY_TIMEOUT_S:-180}
 READY_POLL_S=${READY_POLL_S:-5}
 CTL_TIMEOUT_S=${CTL_TIMEOUT_S:-20}
+CELL_SERIAL=${CELL_SERIAL:-10.177.0.2:5555}   # 备用就绪信号（adb）的 serial；env 可覆写
+READY_LOG_DIR=${READY_LOG_DIR:-logs}          # poll 原文日志目录（设备侧 $PWD/logs/，不存在则建）
+READY_LOG=${READY_LOG:-}                      # 具体文件名惰性生成：ready-probe-<UTC>.log
+# 仅 selftest 用的注入点（真实设备路径不读）
+JOURNALCTL_BIN=${JOURNALCTL_BIN:-journalctl}  # 主信号 journalctl 的可替换二进制
+ADB_BIN=${ADB_BIN:-adb}                       # 备用信号 adb 的可替换二进制
 DROIDLOOMCTL_BIN=${DROIDLOOMCTL_BIN:-}
 SELFTEST_NO_RUNUSER=${SELFTEST_NO_RUNUSER:-}
 SHOWTOPO_CMD=${SHOWTOPO_CMD:-}
@@ -87,8 +98,28 @@ log() { printf '[droidloom-59] %s\n' "$*"; }
 die() { log "FATAL: $*"; exit 1; }
 
 usage() {
-  sed -n '2,40p' "$0"
+  sed -n '2,44p' "$0"
   exit 2
+}
+
+# poll 原文日志（就绪判据取证，2026-12-04）：每条写一行；目录不存在则建。
+ready_log() {
+  [ -n "$READY_LOG" ] || READY_LOG="$READY_LOG_DIR/ready-probe-$(date -u +%Y%m%dT%H%M%SZ).log"
+  mkdir -p "$READY_LOG_DIR"
+  printf '[%s] %s\n' "$(date -u +%H:%M:%S)" "$*" >> "$READY_LOG"
+}
+
+# 主就绪信号：cell 用户单元 journal 里出现 'Android is ready' ≥1 次
+# （droidloom-wayland 四通道握手的上游口径；L0 实测 apply 后 ~10 s 即出现，
+# 而 ctl status 同期被 'Waiting for Droidloom to respond' 阻塞 ⇒ 假阴性，reports/droidloom-59-device-20261204.md §2）。
+# timeout 必须套在外部命令 journalctl 一侧（as_user 是 shell 函数，别重犯 timeout <函数> 的 bug）。
+primary_ready() {
+  [ "$(as_user timeout -k 5 "$CTL_TIMEOUT_S" "$JOURNALCTL_BIN" --user -u "$USER_SVC" -n 200 -o cat 2>/dev/null | grep -c 'Android is ready')" -ge 1 ]
+}
+
+# 备用就绪信号：adb 等到 device（整体 timeout 30）。
+adb_ready() {
+  timeout -k 5 30 "$ADB_BIN" -s "$CELL_SERIAL" wait-for-device 2>/dev/null
 }
 
 latest_backup() {
@@ -111,8 +142,10 @@ ctl_status() {
 # ready 判定的唯一 helper：start_all 的等待与判据 1 都走这里。
 ctl_ready() { ctl_status | grep -qi ready; }
 
-# 轮询等 ready：连续 6 次非 ready 判失败；ready 一次即清零并成功；
-# 总窗口 READY_TIMEOUT_S、间隔 READY_POLL_S（≤0 时按 1 s 防 0 间隔忙转）。
+# 轮询等 ready（2026-12-04 改）：主信号 = journal 'Android is ready'；ctl_ready 降为辅助读数；
+# 窗口耗尽后还试 adb 备用信号（timeout 30）；三者全拿不到才 FAIL。
+# 每次 poll 原文（rc/耗时/输出头 3 行 + 主信号读数）都写进 ready_log 取证
+# （L0 上一轮就因 poll 原文没留档而无法定位假阴性，reports/droidloom-59-device-20261204.md §3/§4）。
 wait_cell_ready() {
   consec=0
   interval=$READY_POLL_S
@@ -120,19 +153,42 @@ wait_cell_ready() {
   max=$(( READY_TIMEOUT_S / interval + 1 ))
   i=0
   while [ "$i" -lt "$max" ]; do
-    if ctl_ready; then
-      log "cell ready（第 $((i * interval)) s）"
+    t0=$(date +%s)
+    src=0; st=$(ctl_status) || src=$?
+    t1=$(date +%s)
+    head3=$(printf '%s\n' "$st" | head -n 3 | tr '\n' '|')
+    ready_log "poll ctl: rc=$src dur=$((t1 - t0))s head3=[$head3]"
+    if primary_ready; then
+      ready_log "poll primary journal: GREEN"
+      log "cell ready（journal 主信号，第 $((i * interval)) s）"
+      return 0
+    fi
+    ready_log "poll primary journal: not yet"
+    if [ "$src" -eq 0 ] && printf '%s\n' "$st" | grep -qi ready; then
+      ready_log "poll ctl: GREEN（ctl 先绿，主信号未绿——不判红，继续下一轮）"
+      log "cell ready（ctl 辅助读数，第 $((i * interval)) s）"
       return 0
     fi
     consec=$((consec + 1))
     if [ "$consec" -ge 6 ]; then
       log "WARNING: 连续 6 次非 ready（ctl 每次已套 timeout ${CTL_TIMEOUT_S}s）"
-      return 1
+      break
     fi
     i=$((i + 1))
     [ "$i" -lt "$max" ] && sleep "$interval"
   done
-  log "WARNING: ${READY_TIMEOUT_S}s 内未看到 ready"
+  if [ "$consec" -lt 6 ]; then
+    log "WARNING: ${READY_TIMEOUT_S}s 轮询窗口内未 ready"
+  fi
+  # 备用信号：adb wait-for-device（整体 timeout 30）
+  if adb_ready; then
+    ready_log "backup adb wait-for-device: GREEN"
+    log "cell ready（adb 备用信号）"
+    return 0
+  fi
+  ready_log "backup adb wait-for-device: not green"
+  ready_log "ready FAIL: journal 主信号 / ctl / adb 备用全未绿"
+  log "WARNING: 主信号/ctl/adb 备用均未 ready"
   return 1
 }
 
@@ -171,11 +227,15 @@ backup_all() {
 install_new() {
   log "安装 58 runtime/images/package.json（来自 $PKG_DIR）"
   [ -d "$PKG_DIR/runtime/usr" ] || die "缺 $PKG_DIR/runtime/usr（先 scp 解包）"
-  [ -d "$PKG_DIR/image/usr" ] || die "缺 $PKG_DIR/image/usr（先 scp 解包）"
+  if [ "${KEEP_IMAGES:-0}" = 1 ]; then
+    log "KEEP_IMAGES=1 ⇒ 保留设备现有 images（单变量：只换 runtime/宿主件/package.json）"
+  else
+    [ -d "$PKG_DIR/image/usr" ] || die "缺 $PKG_DIR/image/usr（先 scp 解包）"
+  fi
   # runtime 整目录替换（备份已在 backup_all 里），避免 52 残留与新树混装
   rm -rf "$LIB/runtime"
   cp -a "$PKG_DIR/runtime/usr/lib/droidloom/." "$LIB/"
-  cp -a "$PKG_DIR/image/usr/lib/droidloom/." "$LIB/"
+  [ "${KEEP_IMAGES:-0}" = 1 ] || cp -a "$PKG_DIR/image/usr/lib/droidloom/." "$LIB/"
   # images 只换包内实际带的文件（2026-11-29 实测：image-55 只带 vendor.raw.img（待上机核对，同 54 口径）；
   #   system.img / product.img / system_ext.img 来自 base 包，不能删）
   if [ ! -f "$LIB/images/images/system.img" ]; then
@@ -242,13 +302,24 @@ check_helper_004() {  # $1 = helper 文件路径；语义 = helper 真的会调 
   printf '%s\n' "$str" | grep -q '/usr/sbin'
 }
 
-# 判据 1：droidloomctl status 含 ready（只有 PASS/FAIL 两态，没有 SKIP）
+# 判据 1（2026-12-04 改）：主信号（journal 'Android is ready'）or ctl_ready 任一真 ⇒ PASS；
+# 两个读数都写进 ready_log；主绿而 ctl 未绿 = WARN（不判红，ctl 启停窗口假阴性）；两者全红才 FAIL。
 judge1() {
-  if ctl_ready; then
-    log "判据1 PASS: droidloomctl status ready"
+  jrc=0; primary_ready || jrc=1
+  crc=0; ctl_ready || crc=$?
+  ready_log "judge1: primary_journal=$([ "$jrc" -eq 0 ] && echo GREEN || echo red) ctl=$([ "$crc" -eq 0 ] && echo GREEN || echo red)"
+  if [ "$jrc" -eq 0 ] && [ "$crc" -eq 0 ]; then
+    log "判据1 PASS: journal 'Android is ready' + droidloomctl status ready（双绿）"
+    return 0
+  elif [ "$jrc" -eq 0 ]; then
+    log "WARN: 主信号（journal）绿而 ctl 未 ready（ctl 启停窗口假阴性嫌疑）"
+    log "判据1 PASS: journal 'Android is ready'（ctl 未绿只记 WARN）"
+    return 0
+  elif [ "$crc" -eq 0 ]; then
+    log "判据1 PASS: droidloomctl status ready（journal 主信号未绿）"
     return 0
   fi
-  log "判据1 FAIL: droidloomctl status"
+  log "判据1 FAIL: journal 主信号与 droidloomctl status 均非 ready"
   return 1
 }
 
@@ -348,6 +419,9 @@ selftest() {
   SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
   FIX="$SCRIPT_DIR/fake-pkg-droidloom-58"
   [ -d "$FIX" ] || { log "selftest FAIL: 缺夹具目录 $FIX"; return 1; }
+  # poll 日志与主/备信号注入的默认隔离：selftest 里绝不读宿主真 journal / 真 adb
+  export READY_LOG_DIR="${READY_LOG_DIR:-$(mktemp -d)}"
+  export JOURNALCTL_BIN=false ADB_BIN=false
 
   # 反例 1：cell 未 ready 必须红 —— never-ready 假 ctl + CTL_TIMEOUT_S=1，断言
   # wait_cell_ready/judge1 失败、判据 1 输出 FAIL（不是 SKIP）、总耗时 < 15 s（没被 250 s 阻塞吃掉）
@@ -419,9 +493,29 @@ selftest() {
     ctl_ready || exit 1
   )
 
+  # 反例 8（本工单，2026-12-04）：假 journalctl 无 'Android is ready' + 假 ctl 非 ready ⇒ 判据 1 必须 FAIL
+  run_case_journal_and_ctl_notready() (
+    export DROIDLOOMCTL_BIN="$FIX/fake-droidloomctl-never-ready"
+    export JOURNALCTL_BIN="$FIX/fake-journalctl-notready"
+    export SELFTEST_NO_RUNUSER=1 USERENV="SELFTEST=1" CTL_TIMEOUT_S=1
+    if judge1 >/dev/null 2>&1; then exit 1; fi
+    exit 0
+  )
+
+  # 反例 9（本工单，2026-12-04）：ctl 一直打 'Waiting for Droidloom to respond'（阻塞假象）
+  # 但 journal 有 'Android is ready' ⇒ 判据 1 PASS + 一条 WARN（ctl 阻塞不再吃掉就绪）
+  run_case_ctl_waiting_journal_ready() (
+    export DROIDLOOMCTL_BIN="$FIX/fake-droidloomctl-waiting"
+    export JOURNALCTL_BIN="$FIX/fake-journalctl-ready"
+    export SELFTEST_NO_RUNUSER=1 USERENV="SELFTEST=1" CTL_TIMEOUT_S=1
+    out=$(judge1 2>&1) || exit 1
+    printf '%s\n' "$out" | grep -q '判据1 PASS' || exit 1
+    printf '%s\n' "$out" | grep -q 'WARN' || exit 1
+  )
+
   total=0
   okcnt=0
-  for c in never_ready helper_runuser display_skip display_pass tristate ready_ctl timeout_external; do
+  for c in never_ready helper_runuser display_skip display_pass tristate ready_ctl timeout_external journal_and_ctl_notready ctl_waiting_journal_ready; do
     total=$((total + 1))
     if "run_case_$c"; then
       okcnt=$((okcnt + 1))

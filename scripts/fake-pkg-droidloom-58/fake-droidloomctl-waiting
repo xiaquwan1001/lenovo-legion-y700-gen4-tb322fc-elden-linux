@@ -1,0 +1,4 @@
+#!/bin/sh
+# selftest 夹具：模拟启停窗口内 droidloomctl status 一直打等待提示（L0 2026-12-04 实测行为）
+sleep 250
+echo 'Waiting for Droidloom to respond; another request may be in progress (up to 250 seconds)'
