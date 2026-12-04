@@ -75,3 +75,34 @@
 1. **本机继续停在 55**（功能可用），不再重复 59 上机；等上游发 `base > 0.1.0-49` 再试（一条 issue/评论素材已具备：58/59 在 base-49 上 `Android boot phase` 停在 property service，`--check`/日志/三种变量矩阵都可复现）。
 2. `scripts/droidloom-59-upgrade.sh` 与改版后的就绪判据保留在仓（`KEEP_IMAGES=1` 可做单变量），下次上游出新 base 时直接用。
 3. 若要向上游报，落点建议 droidloom `#74`（作者已要求 57 复测与 `WAYLAND_DEBUG` 抓包）或新开 issue；**外发前按 §7 批准**。
+
+## 8. 57 也测了（2026-12-04 13:0x CST）：同样卡 boot phase ⇒ 边界在 55 与 57 之间
+
+用户令「先尝试用 57 测试」。物料：`droidloom-runtime-0.1.0-57-aarch64`（11 522 186 B，sha `73d19c00…c89d`）+ `image-0.1.0-57`（68 306 243 B，sha `24fbbffd…d348`），两者与 GitHub release digest 逐字一致；
+用 rayburst 引擎（aria2 JSON-RPC `127.0.0.1:29100`，`addUri` + `tellStatus` 轮询）下载，未手拼 curl/aria2c。
+判据脚本 = `scripts/droidloom-57-upgrade.sh`（自 59 派生：`RELEASE=57`、`PKG_DIR=/tmp/droidloom-57`；`--selftest` 9/9）；`host-bins` = **57 官方三件**（无我方补丁）。
+
+结果：**apply 失败并自动回滚**，探针原文（`out/droidloom-59/device/ready-probe-57-attempt.log`）：
+
+```
+[05:05:43] poll ctl: … Android boot phase: waiting for Android to complete boot (Android runtime: restarting; boot animation: not reported)
+[05:06:13] ready FAIL: journal 主信号 / ctl / adb 备用全未绿
+[05:06:45] poll ctl: … Android boot phase: waiting for Android's property service to respond
+[05:06:54] poll ctl: … Android is ready          ← 回滚到 55 之后
+```
+
+⇒ **57/58/59 三档都以同一形态失败（runtime 起、framework 不完成 boot），而 55 在同一 base-49 上正常** ⇒
+边界落在 **55 → 57** 之间；与我们的补丁、image/vendor、就绪判据都无关，**唯一常量 = base 代次（上游至今只发 `0.1.0-49`）**。
+
+## 9. 上游投递（2026-12-04T05:07Z）
+
+- 落点 = **`denialwm/droidloom#67`**（已有 open issue：`Boot hangs: system_server waits forever for android.hardware.health.IHealth/default (barbet, base 0.1.0-49)`，同一失败类），
+  评论：`https://github.com/denialwm/droidloom/issues/67#issuecomment-7402031127`
+- 内容 = 新主机（SM8750P）/ 新版本区间（57–59 全挂、55 正常）/ 三变量排除表 / status 的 boot-phase 原文 / 可复现命令与 digest / 「可用你们的诊断让本机跑」/ AI 披露句。
+- 未新开 issue（避免与 #67 重复）；未动 `#74`（该号现为 OSK 键路由问题，与本次无关）。
+
+## 10. 一次异常重启（如实记录，非本轮操作引起）
+
+13:0x 前我的 ssh 会话无返回被工具中止，查明 = **设备 12:41:28 发生一次非正常重启**（`journalctl -b -1` 末尾无 `systemd-shutdown`/`Rebooting` 记录，属硬重启类；重启后 /tmp 清空 ⇒ 57 物料与那次 apply 一起消失）。
+重启后设备正常进 Linux（`uname -r` 未变、55 健康）。本轮未取证到温度/电池读数，**不据此下硬件结论**；若再现，按 `~/hw-stability` 口径取样。
+规避办法已采用：之后的上机动作一律 `setsid nohup … >/tmp/<name>.log 2>&1 &` 脱离 ssh 会话，再用独立 ssh 轮询日志（本轮 57 的成功取证就是这么拿到的）。
