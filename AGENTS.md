@@ -1,6 +1,6 @@
 # y700-elden — 项目说明
 **Canonical open work: `TASKS/README.md`**（§7 = M 系列上游化，循环里引用必须带章节；其余按未关闭小节的优先级排）
-（grow-loop 工作面声明，2026-11-17 加：说 `grow loop` 时按此文件排优先级与续轮；续轮与交接机制见全局规则 15/20/23 与 `~/.pi/agent/rules/session-loop.md`）
+（grow-loop 工作面声明：说 `grow loop` 时按此文件排优先级；续轮/交接见全局规则 15/20/23）
 
 > **项目描述只在本文件。** 做事规范见 **`.pi/AGENT-OPS.md`**（agent 行为/授权唯一入口）；
 > 踩坑经验见 **`PITFALLS/README.md`**（开发经验唯一入口）；文档地图与状态见 **`INDEX.md`**（唯一入口）。
@@ -38,13 +38,14 @@
   **issue 评论 / 回信**（非新补丁）不在本闸内，仍按原「默认允许、发完报备」。
   **★风格硬线（同日，用户转述 Konrad Dybcio 原话，适用于所有内核补丁与回信）**：写给人看、只写直接相关的内容、
   **通用代码里不得出现产品/平台特例**（如 Redmi / RPi 之类）、不加任何「实际没用」的东西 ——
-  技能 = `.pi/skills/upstream-kernel-style/SKILL.md`，机器检查 = `scripts/msg-style-check.py`。
+  技能 = `~/.pi/agent/skills/software-development/upstream-kernel-style/SKILL.md`，机器检查 = `scripts/msg-style-check.py`。
+  **（2026-12-04）通用技能已上提全局** `~/.pi/agent/skills/{android,software-development}/`；旧 `.pi/skills/<名>` 是历史写法，清单见 `.pi/skills/README.md`。
 
-**（沿革）★外发策略（2026-11-27 用户改）：默认一律允许，发完立刻报备**（不再逐条等放行；报备 = 同轮把 MID/链接、原始日志、lore/patchwork 复核结果写进对应 `SENT.md` 与报告）。仍需保留上面的三件前提（AI 披露 / 可复现证据 / 逐条回应）。历史口径「按系列逐次批准」已被本条取代，保留作沿革；范例 = `out/mail-20261031/{re-krzysztof-wl2868c.txt,claims.tsv,self-review.md}`（Sent[207]）。
+**（沿革）★外发策略（2026-11-27 用户改）：默认一律允许，发完立刻报备**（不再逐条等放行；报备 = 同轮把 MID/链接、原始日志、lore/patchwork 复核结果写进对应 `SENT.md` 与报告）。仍需保留上面的三件前提（AI 披露 / 可复现证据 / 逐条回应）。历史口径「按系列逐次批准」已被本条取代；范例 = `out/mail-20261031/`（Sent[207]）。
 
 ---
 
-> 模型/别名/并发/限流口径见全局 `~/.pi/agent/rules/cross-project.md` + `~/.pi/agent/custom-providers.json` 与 `~/.pi/agent/settings.json` 的 `subagents` 段（现值真源；fabric.json 已于 2026-11-21 随 fabric 卸载删除）+ 技能 `ustc-model-gateway`、`subagent-dispatch`（本文件不重复）。
+> 模型/别名/并发/限流口径见全局 `~/.pi/agent/rules/cross-project.md` + `~/.pi/agent/custom-providers.json` 与 `~/.pi/agent/settings.json` 的 `subagents` 段+ 技能 `ustc-model-gateway`、`subagent-dispatch`。
 
 ## 项目记忆（2026-11-13 收束：只留「违反即事故」的一行判据；细节在指针处）
 
@@ -64,8 +65,7 @@
 
 ## 细节
 
-- vk127 baseline / EDL / layout / git 修复 / 门禁的成对事实与脚本指针：`.pi/memory/MEMORY.md`（2026-11-17 拆后约 47 KB）。
-- 相机 / C5 / Waydroid 容器（HAL、IPA、AE、vendor.img）：`.pi/memory/notes-camera-waydroid.md`；2026-10-17 换机/迁移/重建：`.pi/memory/notes-migration.md`。
-- 81 条设备侧细粒度坑（Alpine/busybox、Waydroid 容器状态机、codec/audio/camera、SSH 部署）：`.pi/memory/failures-device.md`（条目数现查：`grep -c '^---$'`）。
-- 刷机/AVB/kexec/EDK2-Mu/UEFI/内核打包证据与寄存器级细节：`.pi/memory/failures-kernel-{boot-uefi,boot-flash,slot-avb,display,gpu-comp,power-io,misc}.md`（2026-11-26 按主题拆分，每件 ≤50 KB，条目/条数**现查** `grep -c '^---$' .pi/memory/failures-kernel-*.md`；索引件 = `failures-kernel.md`）。
+- 版本账/EDL/layout/git 修复/门禁成对事实：`.pi/memory/MEMORY.md`；相机/C5/Waydroid（HAL、IPA、AE、vendor.img）：`.pi/memory/notes-camera-waydroid.md`；换机/迁移/重建：`.pi/memory/notes-migration.md`。
+- 81 条设备侧细坑（Alpine/busybox、容器状态机、codec/audio/camera、SSH 部署）：`.pi/memory/failures-device.md`；刷机/AVB/kexec/EDK2-Mu/UEFI/内核打包证据：`.pi/memory/failures-kernel-*.md`（索引件 `failures-kernel.md`，2026-11-26 按主题拆，每件 ≤50 KB）。
 - 协作口径（物理 POR、目视纠正、按字母顺序执行、电话/观测节奏）：`.pi/memory/USER.md`。
+- 各件条目数一律现查：`grep -c '^---$' <文件>`。
