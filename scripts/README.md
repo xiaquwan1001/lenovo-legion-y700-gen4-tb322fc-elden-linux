@@ -1,4 +1,4 @@
-<!-- 结构指纹 fp=7b070f3e06ef9a85（--check 只比这个；引用计数不进指纹、随生成刷新） -->
+<!-- 结构指纹 fp=25f61689660396dd（--check 只比这个；引用计数不进指纹、随生成刷新） -->
 <!-- 本文件由 scripts/gen-scripts-index.py 生成；不要手改。
      重新生成：python3 scripts/gen-scripts-index.py
      过期检查：python3 scripts/gen-scripts-index.py --check   (rc=1 = 需要重新生成) -->
@@ -8,7 +8,7 @@
 `scripts/` 是「命名即接口」的命令层：**没有统一 dispatch**，每个任务一个脚本。本索引给地图，不是规范。设计与统计口径见 `reports/scripts-index-20261120.md`（arch-audit P1#3）。
 
 - 入口总数：**475**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
-- 分组：门禁 141 / 设备操作 123 / 造件 82 / 取证 58 / 一次性 4 / 公共库 8 / 其它 59
+- 分组：门禁 140 / 设备操作 124 / 造件 82 / 取证 58 / 一次性 4 / 公共库 8 / 其它 59
 - 引用数为 0 的孤立件：**2**（判定口径见下）
 
 ## 判据（怎么读这张表）
@@ -24,7 +24,7 @@
 
 > 本文件由生成器重写，**手改会被下一次生成覆盖**；要改内容就改被索引脚本的头注释，要改分组就改 `gen-scripts-index.py` 的 `GROUPS`。
 
-## 门禁（141）
+## 门禁（140）
 
 | 入口 | 用途 | 引用 |
 |---|---|---|
@@ -79,7 +79,7 @@
 | `scripts/android-slim-v3-build.sh` | RETIRED 2026-11-27：v3 super 已写入并 EDL 读回校验通过（一次性构建器），配方与判据在 reports/android-slim-v3-20261119.md；替代/复核：该报告 §7/§8；可复核：reports/disk-audit-20261126.md | 20 |
 | `scripts/assert-kernel-sane.sh` | 打包前的「内核身份 / 存活」硬门（pack-time gate）。 | 50 |
 | `scripts/atl-run.sh` | T105 P1：单个 APK 在 ATL 上的「到哪一阶段」夹具（2026-12-04，lane C） | 32 |
-| `scripts/bot-review-check.py` | 把「机器人评审」变成每轮必扫的机检项（2026-12-02 用户要求）。 | 219 |
+| `scripts/bot-review-check.py` | 把「机器人评审」变成每轮必扫的机检项（2026-12-02 用户要求）。 | 220 |
 | `scripts/cam-load-verify.sh` | 在设备上当 root 跑：加载相机模块栈并做前后对拍（Q24 口径：加载后不要燄屏）。 | 11 |
 | `scripts/capability-audit.sh` | 设备能力集合的**只读**现查（DEVICE/CAPABILITIES.md 的复现入口） | 10 |
 | `scripts/check-abi-config.sh` | 内核 .config 的 ABI 敏感项门禁（build/pack-time gate）。 | 40 |
@@ -165,12 +165,11 @@
 | `scripts/upstream-context-mining.py` | 从 GitLab 的 merged / closed MR + 评审 note 里做「语境提取」。 | 50 |
 | `scripts/verify-tree-integrity.py` | 校验某个 git 工作树/仓库里所有 tracked 文件的内容完整性。 | 18 |
 | `scripts/vk-identity.py` | 构建号(vkN/语义名) ↔ 内核二进制 ↔ 内核源提交 的对齐表生成器。 | 168 |
-| `scripts/wake-screen.sh` | 让 SSH 会话可以直接把平板屏幕从「合成器熄屏」状态叫回来。 | 51 |
 | `scripts/wd-c1-verify.dev.sh` | RETIRED 2026-11-27：vk103 netd per-network 路由验证的一次性设备侧执行件，C1 已收口；可复核：reports/stale-alpine-audit-scripts-20261119.md | 8 |
 | `scripts/zero-to-desktop-check.sh` | 「起机 → 桌面」这一段（RUNBOOK S5–S12）的一条命令自检 | 32 |
 | `scripts/zst-archive-20261129.py` | lane F 一次性减重执行器（zstd -19 归档 + 全件反向验证 + 删原件）。 | 3 |
 
-## 设备操作（123）
+## 设备操作（124）
 
 | 入口 | 用途 | 引用 |
 |---|---|---|
@@ -207,7 +206,7 @@
 | `scripts/deploy-wireplumber-alsa-wait.sh` | 把「等 ALSA 就绪」+「起完自愈」两件装到设备的 WirePlumber（用户态服务）。 | 3 |
 | `scripts/deploy-zh-ime.sh` | 部署「触屏唤起的中文输入法」到设备（幂等） | 40 |
 | `scripts/dev-userdata-relabel.sh` | 设备侧（POSIX sh）：把 Android userdata（sda16）就地转成 Linux 数据分区 | 14 |
-| `scripts/device-job.sh` | 设备窗事务队列：把「一串必须串行的上机动作」变成可排队、可续跑、可回放的一笔事务 | 1 |
+| `scripts/device-job.sh` | 设备窗事务队列：把「一串必须串行的上机动作」变成可排队、可续跑、可回放的一笔事务 | 2 |
 | `scripts/device-lock.sh` | serialize exclusive access to the tablet across concurrent agents. | 146 |
 | `scripts/device-window-collect.sh` | RETIRED 2026-11-27：2026-10-31 执行单配套的一次性窗口取证采集包，产物已在 reports/artifacts/device-window-20261031/；可复核：reports/script-audit-ssh-20261118.md | 21 |
 | `scripts/dpms-watch.sh` | Sample the panel / compositor state once a second into /root/dpms-watch.log. | 14 |
@@ -281,6 +280,7 @@
 | `scripts/uefi-a-slot-prepare.sh` | 让 **a 槽**能跑自研件（G1-29 flashed 形态的前置；幂等） | 40 |
 | `scripts/uefi-flashed-trial.sh` | flashed 形态（写 boot_a）一发的**免屏计时判据**取证（G1-29 线） | 42 |
 | `scripts/uefi-usb-gap.py` | 用 USB 出现/消失时刻给「fastboot boot 之后到底发生了什么」计时。 | 7 |
+| `scripts/wake-screen.sh` | 让 SSH 会话可以直接把平板屏幕从「合成器熄屏」状态叫回来。 | 52 |
 | `scripts/waydroid-cam-restart.sh` | restart the Waydroid stack after a vendor.img swap. | 26 |
 | `scripts/waydroid-camera-bake.sh` | bake the self-built 64-bit external camera provider into | 16 |
 | `scripts/waydroid-cmdline-fix.sh` | 让 Waydroid 容器不受宿主 `androidboot.mode=charger` 影响 | 8 |
@@ -342,7 +342,7 @@
 | `scripts/c1-iprule-build.sh` | RETIRED 2026-11-27：C1 策略路由内核（vk95 一发）一次性构建器，C1 已由 vk103/vk126 落地，配方在 TASKS/reports C1 记录；可复核：reports/c1-iprule-vk95-20261011.md | 6 |
 | `scripts/detect-memory-corruption.py` | 找出「页缓存里的内容 ≠ 磁盘上的内容」的文件。 | 14 |
 | `scripts/dev-super-relabel.sh` | 设备侧（POSIX sh）：把 Android `super`（sda10，22 GiB 动态分区容器）转成 Linux 分区 | 18 |
-| `scripts/env-build.sh` | shared host build environment for the elden kernel tree. | 67 |
+| `scripts/env-build.sh` | shared host build environment for the elden kernel tree. | 70 |
 | `scripts/esp-apply.sh` | 把主机侧目录树「一条命令」组装成 FAT32 镜像并写进 eldenesp 分区（S5 自动化）。 | 28 |
 | `scripts/esp-install-grub.sh` | 把主机侧造好的 standalone GRUB（arm64-efi）装上 ESP 的 \EFI\BOOT\BOOTAA64.EFI | 36 |
 | `scripts/extract-avbpubkey.py` | 从带 AVB vbmeta header 的镜像提取 public key blob（.avbpubkey）。 | 6 |
@@ -503,7 +503,7 @@
 | `scripts/gtk4-row-tap-interval.sh` | 机器判据：在 gnome-control-center 侧栏上以固定间隔连点两行 A→B， | 11 |
 | `scripts/hide-android-partitions.sh` | 让 GNOME/GTK 文件管理器（Nautilus、GTK 文件选择器、Phosh 栈里的任何 | 13 |
 | `scripts/hk-save-decrypt.py` | decrypt/encrypt Hollow Knight user*.dat saves. | 7 |
-| `scripts/host-queue.sh` | 主机侧「只读巡检队列」：把机械可判的定期检查变成一条队列 + 一个 timer 出口 | 1 |
+| `scripts/host-queue.sh` | 主机侧「只读巡检队列」：把机械可判的定期检查变成一条队列 + 一个 timer 出口 | 3 |
 | `scripts/lane.sh` | baseline+fork workflow for concurrent agents (see .pi/CONCURRENCY.md). | 35 |
 | `scripts/lf2-expected.py` | 复算 GRUB LoadFile2 补丁（elden_lf2_*）对同一份 initrd 的期望值。 | 10 |
 | `scripts/mail-append-sent.py` | 把「已发出但 Sent Items 没有账」的邮件补写进 IMAP `Sent Items`。 | 18 |

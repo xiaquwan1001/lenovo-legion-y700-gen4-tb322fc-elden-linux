@@ -13,3 +13,6 @@
 - 判据（三态，别把二态当结论）：① `wlr-randr | grep Enabled` = `yes` 且 `grim` 字节数 ≥ 20000 ⇒ 画面在；
   ② `Enabled: no` ⇒ 先 `--on`，再重跑；③ `--on` 后仍 `no` 或 `grim` 0 字节 ⇒ 才按「原子提交/DPU」那一类（brief 里的 `Atomic commit failed: Device or resource busy`）处理会话重启。
 - 一般化：**出帧类判据（screenshot/topbar-color/assert-color）失败先读 output `Enabled`**；`Enabled: no` 时任何「桌面坏了/壁纸换了」的推断都不成立。
+- **2026-12-04 补记（脚本已能治这一档，但要看 `dpms` 而不只是 `Enabled`）**：同态（`wlr-randr` = `Enabled: no`）的另一半读数是
+  `/sys/class/drm/card0-DSI-1/dpms = Off` + `bl_power = 4`。`scripts/wake-screen.sh` 修掉 `RUN_DIR` 解析与 `grim` 无 timeout 两个缺陷后
+  （见 #835），Off → 唤醒 **0.67 s** rc=0、On → 幂等「屏已亮」，不再恒报「不是 idle 熄屏」；`wlr-randr --on` 仍是并列可用的一条（对 `Enabled: no` 直接生效）。

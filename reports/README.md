@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1210
+- 报告总数：1215
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -17,15 +17,15 @@
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `comm` | 30 | `comm-track-20261130-b.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
-| `t82` | 23 | `t82-0002-smmu-smr-20261204.md` |
+| `t82` | 24 | `t82-0002-smmu-smr-20261204.md` |
 | `mobian` | 22 | `mobian-ci-check-20261204.md` |
 | `doc` | 21 | `doc-health-list-20261130.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
-| `d10` | 17 | `d10-monitor-20261204-a.md` |
-| `bot` | 16 | `bot-review-series-backfill-20261204.md` |
-| `device` | 15 | `device-deployed-gate-20261204.md` |
+| `d10` | 18 | `d10-monitor-20261204-a.md` |
+| `bot` | 17 | `bot-review-series-backfill-20261204.md` |
+| `device` | 16 | `device-deployed-gate-20261204.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
@@ -105,6 +105,7 @@
 | `m2` | 3 | `m2-a2-vendor-qbg-20261028.md` |
 | `m8ab` | 3 | `m8ab-readback-bootb-20261031.md` |
 | `outbound` | 3 | `outbound-20261204-b.md` |
+| `pending` | 3 | `pending-approvals-20261204.md` |
 | `pitfalls` | 3 | `pitfalls-condense-20261122.md` |
 | `power` | 3 | `power-key-wake-triage-20261202.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
@@ -145,7 +146,6 @@
 | `mdss` | 2 | `mdss-v6-bot-triage-20261203.md` |
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
-| `pending` | 2 | `pending-approvals-20261204.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
@@ -652,12 +652,13 @@
 - `q24-stageA-20261012.md` — Q24 阶段 A（安全采集）实测 + 设备挂死事件（2026-10-12）
 - `q24-repro-20261011.md` — Q24 复现 + RPMh 现场取证（2026-10-11）
 
-## `t82`（23）
+## `t82`（24）
 
 - `t82-0002-smmu-smr-20261204.md` — T82 `0002`（删 q6apm-dai iommus 覆盖）定性：`SMR mask 0x80 out of range for SMMU (0x2)` = 本地 preserve 分支没给 `smr_mask_mask` 定宽的必然结果 ⇒ **裁决 ①（0002 标 REJECTED，保持下游 4 条精确 ID）**，系统性前提在 ③（`arm-smmu` + D37）
 - `t82-0003-0004-build-20261204.md` — T82 0003 复测件：0003(DT) + 0004(内核) 成对 boot.img（t82-0003-0004-20261204）
 - `t82-0003-0004-device-20261204.md` — T82 0003 复测：0003(DT) + 0004(内核) 成对件上机 = **PASS（0 条 context fault）**（2026-12-04 06:2x CST）
 - `t82-0003-smmu-stream-20261204.md` — T82 0003 判 FAIL 的根因：`cbfrsynra=0x800` 是 mdss 自己的 SID，缺的是**本机 fork 的 boot-framebuffer 恒等映射**
+- `t82-ledger-close-20261204.md` — T82 台账收口（2026-12-04，lane b，只读取证）
 - `t82-preserve-mask-20261204.md` — T82 preserve 路径 `smr_mask_mask` 定宽：补丁 `0001` + 单变量 boot 件（t82-preserve-mask-20261204）
 - `t82-preserve-mask-device-20261204.md` — T82 音频/iommu 债收口：`preserve-boot-mappings` 下 SMR mask 定宽 —— 上机 = PASS（SMR 越界 22→0）（2026-12-04 06:4x CST）
 - `t82-0001-coldboot-device-20261203.md` — T82 0001-only DT 冷起复验（2026-12-03 13:4x CST）
@@ -795,7 +796,7 @@
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
-## `d10`（17）
+## `d10`（18）
 
 - `d10-monitor-20261204-a.md` — D10 通信只读巡检 · 2026-12-04（a 轮 / 第六轮 lane A）
 - `d10-monitor-20261204-b.md` — D10 通信只读巡检 · 2026-12-04（b 轮 / 第七轮 lane A）
@@ -803,6 +804,7 @@
 - `d10-monitor-20261204-d.md` — D10 通信只读巡检 · 2026-12-04（d 轮 / 第九轮 lane A）
 - `d10-monitor-20261204-e.md` — D10 通信只读巡检 · 2026-12-04（e 轮 / 第十轮 lane C）
 - `d10-monitor-20261204-f.md` — D10 通信只读巡检 · 2026-12-04（f 轮 / 第十轮 lane C 续）
+- `d10-monitor-20261204-g.md` — D10 通信只读巡检 · 2026-12-04（g 轮 / 第十二轮 lane C）
 - `d10-monitor-20261203-b.md` — D10 通信只读巡检 · 2026-12-03（b 轮）
 - `d10-monitor-20261203-c.md` — D10 通信只读巡检 · 2026-12-03（c 轮）
 - `d10-monitor-20261203-d.md` — D10 通信只读巡检 · 2026-12-03（d 轮）
@@ -815,7 +817,7 @@
 - `d10-monitor-20261201-b.md` — D10 通信只读巡检 b 轮 · 2026-12-01（读数窗口 `2026-12-01T00:2xZ → 00:55Z`，即上轮增量表之后）
 - `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
 
-## `bot`（16）
+## `bot`（17）
 
 - `bot-review-series-backfill-20261204.md` — 机器人评审 G4：按 patchwork 全量 series 反查（lane D，2026-12-04）
 - `bot-review-sweep-20261204-b.md` — 机器人评审全扫 —— f 轮（2026-12-04，lane B）
@@ -823,6 +825,7 @@
 - `bot-review-sweep-20261204-d.md` — 机器人评审全扫 · 2026-12-04（d 轮 / 第九轮 lane A · A2）
 - `bot-review-sweep-20261204-e.md` — 机器人评审全扫 · 2026-12-04（e 轮 / 第十轮 lane D · reviewer）
 - `bot-review-sweep-20261204-f.md` — 机器人评审全扫 · 2026-12-04（f 轮 / reviewer）
+- `bot-review-sweep-20261204-g.md` — 机器人评审全扫 · 2026-12-04（g 轮 / 第十二轮 lane C 续）
 - `bot-review-sweep-20261204.md` — 机器人评审全扫 —— e 轮（2026-12-04，lane B）
 - `bot-review-tooling-20261204.md` — bot-review-check 工具改造 —— net_get 空 body 文案 + key 迁移债机检开关（2026-12-04，lane A / A3）
 - `bot-review-sweep-20261203-b.md` — 机器人评审全扫 —— b 轮（2026-12-03，工具修复后复扫 + 覆盖缺口补核）
@@ -834,9 +837,10 @@
 - `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
 - `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
-## `device`（15）
+## `device`（16）
 
 - `device-deployed-gate-20261204.md` — 设备部署门：设备上跑的必须是「进度最新且功能最全」的那一版（2026-12-04，第十一轮 lane G）
+- `device-frame-20261204.md` — D5 收尾：设备只读回归 screenshot / topbar-color 两项红的真因 = 屏 DPMS=Off（空闲熄屏），并修掉唤醒助手自身两个缺陷
 - `device-regression-topbar-orientation-20261203.md` — device-regression 顶栏颜色判据改成方向自适应（假 FAIL 修正）
 - `device-desktop-stack-deviations-20261202.md` — 本机平板桌面栈 vs 发行版包管理 — 逐项对账（2026-12-02，全程只读）
 - `device-thermal-check-20261202.md` — 设备发热排查（2026-12-02 11:0x CST，只读 + 清理一个残留）
@@ -1528,6 +1532,12 @@
 - `outbound-batch-20261204.md` — 对外批（2026-12-04 09:0xZ，用户「批准推荐的外发，刚刚提到的内容都可以操作」）
 - `outbound-review-20261203.md` — 外发件核验报告 — 2026-12-03（reviewer lane，**零外发、零写入上游**）
 
+## `pending`（3）
+
+- `pending-approvals-20261204.md` — 待人工 / 待外发 / 待设备清单（2026-12-04 第九轮收口时点）
+- `pending-ledger-decay-20261204.md` — 待批台账去腐（lane a）— 2026-12-04 第十二轮
+- `pending-approvals-20261203.md` — 待人工 / 待外发清单（2026-12-03 22:35Z，第四轮收口时点）
+
 ## `pitfalls`（3）
 
 - `pitfalls-condense-20261122.md` — PITFALLS 踩坑库精简（降噪，不删知识）— 2026-11-22
@@ -1739,11 +1749,6 @@
 
 - `modular-driver-audit-20261026.md` — modular-driver-audit — 7.3 日常线（build/vk151）驱动模块化第二层审计
 - `modular-mobian-transition-20261026.md` — 驱动模块化 × Alpine→Mobian 迁移：交界面核对与落点改判（2026-10-26 续）
-
-## `pending`（2）
-
-- `pending-approvals-20261204.md` — 待人工 / 待外发 / 待设备清单（2026-12-04 第九轮收口时点）
-- `pending-approvals-20261203.md` — 待人工 / 待外发清单（2026-12-03 22:35Z，第四轮收口时点）
 
 ## `pstore`（2）
 

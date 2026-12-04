@@ -16,7 +16,13 @@ lane_a() {
   has reports/t101-lts72-qmpphy-gap-20261204.md 'rc=0|rc 0' '编译 rc 读数' || r=1
   has reports/t101-lts72-qmpphy-gap-20261204.md '零设备|不碰设备|未碰设备' '零设备声明' || r=1
   [ -d patches/replay-20261204-lts ] && echo "ok: 补件目录在" || { echo "MISS: patches/replay-20261204-lts 未建"; r=1; }
-  git diff --quiet -- TASKS/ && echo "ok: TASKS 未动（只许 L0）" || { echo "MISS: TASKS 被改"; r=1; }
+  # 2026-12-04 第十二轮改（父代理 L0 授权）：原 `git diff --quiet -- TASKS/` 比工作区 vs index，
+  # 任何后续轮次合法改 TASKS/ 都会让本断言随时间必红（台账 D6 本体）。改为按该轮自己的提交判。
+  local ROUND_COMMIT=1a6f0a8f1d
+  # 只许 L0 动 TASKS：断言该轮提交没有改 SSOT 数字文件（README/G1/G2），工作区状态不判
+  if git show --name-only --format='' "$ROUND_COMMIT" | grep -qE '^TASKS/(README\.md|G1\.md|G2\.md)$'; then
+    echo "MISS: 该轮提交改了 TASKS SSOT 数字文件"; r=1
+  else echo "ok: 该轮提交未改 TASKS SSOT 数字文件（工作区不判）"; fi
   git diff --quiet -- patches/upstream/ && echo "ok: 在飞补丁冻结" || { echo "MISS: patches/upstream 被改"; r=1; }
   return $r
 }
