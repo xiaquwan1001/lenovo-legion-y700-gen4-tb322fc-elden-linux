@@ -33,6 +33,11 @@
       --cache-ttl <秒>   默认 0 = **不读缓存，每次重取**；>0 时允许复用 ttl 内的缓存，
                          且每次复用都在 stderr 打印 age（不允许静默用旧数据）
       --offline          不联网，只用已有缓存（每次使用都会打印「可能过期」）
+      --patchwork-backfill --patchwork-series <ID> [--series-dir patches/upstream]
+                         按 patchwork series（也可给单个 patch id）反查机器人评论：
+                         新发系列还没落 `logs/sent-*` 时 `patch_mids()` 取不到 MID ⇒ 恒「未核」，
+                         这条路径用 patchwork `comments/` 面补上（详见 `patchwork_scan()`）。
+                         **默认关闭**：不开这个开关时零 patchwork 请求、输出与改前逐行相同。
       --json  --selftest
 
 缓存为什么默认读 0（2026-12-02 实测的假绿）：lore 的 `t.mbox.gz` **不回 ETag/Last-Modified**，
@@ -54,6 +59,8 @@ import sys
 import tempfile
 
 LORE = "https://lore.kernel.org/all/%s/t.mbox.gz"
+PATCHWORK = "https://patchwork.kernel.org/api/1.2"
+PW_PER_PAGE = 100
 RATE_RE = re.compile(r"^\s*[-*]\s*\[(High|Medium|Low)\]\s*(.+)$", re.M)
 MID_RE = re.compile(r"^Message-ID:\s*<?([^>\s]+)>?\s*$", re.M | re.I)
 # sashiko 明确说「没发现问题」的回帖（无评级行）—— 这不是「未处理」，2026-12-03 全扫 rc=3 假红的成因
@@ -181,6 +188,179 @@ def finding_key(msgid, level, text):
     return hashlib.sha256((msgid + level + text).encode()).hexdigest()[:16]
 
 
+def comment_entries(body):
+    """把一封机器人回帖的正文分成三类 —— lore 面（`analyse()`）与 patchwork 面（`patchwork_scan()`）共用。
+
+    返回 `("rates", [(level, text)])` / `("noissue", [])` / `("plain", [])`。
+    必须共用同一段解析：台账 key = sha256(bot_mid + level + text)[:16]，两面各写一份解析
+    就会把同一封机器人信算成两个 key（2026-12-04 实测 patchwork 的 msgid 带尖括号、
+    不去掉也会全偏）。
+    """
+    rates = RATE_RE.findall(body)
+    if rates:
+        return "rates", [(lv, " ".join(t.split())) for lv, t in rates]
+    if NOISSUE_RE.search(body):
+        return "noissue", []
+    return "plain", []
+
+
+def pw_http(url):
+    """GET 一个 patchwork JSON 端点，返回原始字节；失败一律抛 RuntimeError（调用方转「未核」）。"""
+    r = subprocess.run(["curl", "-sS", "-A", "pi/1", "--max-time", "60", url],
+                       capture_output=True)
+    if r.returncode != 0 or not r.stdout:
+        raise RuntimeError("fetch failed rc=%s" % r.returncode)
+    return r.stdout
+
+
+def pw_get(url, http=None):
+    http = http or pw_http
+    try:
+        return json.loads(http(url).decode("utf-8", "replace"))
+    except ValueError:
+        raise RuntimeError("not JSON (Anubis/challenge or 404)")
+
+
+def pw_resolve(ident, http=None):
+    """把 `--patchwork-series` 的 ID 解析成 (series 标签, series 名, [(patch id, msgid)])。
+
+    人从 web 面抄下来的多半是 **patch id**（例：15051099 = drm/panel core v4 那枚），
+    而系列页给的是 **series id**（例：1230767）。先试 series 端点，取不到再按 patch 端点反查
+    其所属 series；两者都取不到才抛 RuntimeError（⇒ 记「未核」）。
+    """
+    ident = str(ident).strip().strip("/")
+    why = ""
+    try:
+        d = pw_get(PATCHWORK + "/series/%s/" % ident, http)
+        patches = [(p["id"], p.get("msgid") or "") for p in d.get("patches") or []]
+        if patches:
+            return "patchwork:%s" % ident, d.get("name") or "", patches
+        why = "series 端点无 patch 列表"
+    except RuntimeError as e:
+        why = "series 端点取不到（%s）" % e
+    try:
+        p = pw_get(PATCHWORK + "/patches/%s/" % ident, http)
+    except RuntimeError as e:
+        raise RuntimeError("%s；patch 端点也取不到（%s）" % (why, e))
+    for s in p.get("series") or []:
+        try:
+            d = pw_get(PATCHWORK + "/series/%s/" % s["id"], http)
+        except (RuntimeError, KeyError):
+            continue
+        patches = [(x["id"], x.get("msgid") or "") for x in d.get("patches") or []]
+        if patches:
+            return "patchwork:%s" % s["id"], d.get("name") or "", patches
+    return "patchwork:%s" % ident, p.get("name") or "", [(p["id"], p.get("msgid") or "")]
+
+
+def pw_comments(pid, http=None):
+    """一个 patch 的全部 comments（`per_page=100` 分页跟随，最多 20 页）。"""
+    out = []
+    for page in range(1, 21):
+        d = pw_get(PATCHWORK + "/patches/%s/comments/?per_page=%d&page=%d"
+                   % (pid, PW_PER_PAGE, page), http)
+        if isinstance(d, dict):
+            d = d.get("results") or []
+        out += d
+        if len(d) < PW_PER_PAGE:
+            break
+    return out
+
+
+def pw_series_list(submitter, http=None):
+    """列出某 submitter 名下的全部 series（`--patchwork-submitter` 全量反查用；分页跟随）。"""
+    out = []
+    for page in range(1, 21):
+        d = pw_get(PATCHWORK + "/series/?submitter=%s&per_page=%d&page=%d"
+                   % (submitter, PW_PER_PAGE, page), http)
+        if isinstance(d, dict):
+            d = d.get("results") or []
+        out += d
+        if len(d) < PW_PER_PAGE:
+            break
+    return out
+
+
+def patchwork_scan(series_ids, submitter, done_keys, http=None, local_mids=None, err=None):
+    """按 patchwork series/patch id 反查机器人评论（仅 `--patchwork-backfill` 打开时走这里）。
+
+    为什么需要：`patch_mids()` 只从本地系列目录取 MID（`logs/sent-*` / `*.md` / `.patch`），
+    新发系列还没落盘时取不到 MID ⇒ 恒「未核」（2026-12-04 实例 = patchwork 15051099
+    drm/panel core v4，sashiko 已回 1 条评论 / 3 findings，而本地目录 README 仍写「未投递」）。
+    patchwork 的 `comments/` 端点在该系列被收录后会带列表回帖（2026-12-04 实测可见）；
+    取不到就记「未核」，**绝不**当成「没有机器人回复」。
+
+    与 lore 面同口径：过滤 bot 作者走 `is_bot()`，评级/「found no issues」走 `comment_entries()`，
+    台账 key 走 `finding_key()` 且 msgid 先去掉 patchwork 的尖括号。
+    `local_mids` 给定时，对本地系列目录里查不到的 series 打一行 `[缓存外]`（这就是「恒未核」的点名）。
+    """
+    err = err or sys.stderr
+    local_mids = {m.strip().strip("<>") for m in (local_mids or set())}
+    findings, unverified = [], []
+    http = http or pw_http
+
+    def note(reason, target, detail=""):
+        unverified.append({"target": target, "reason": reason, "detail": detail})
+        err.write("未核 %s：%s%s（不是「没有机器人回复」）\n" %
+                  (target, reason, ("；" + detail) if detail else ""))
+
+    resolved = []
+    for ident in series_ids or []:
+        try:
+            resolved.append(pw_resolve(ident, http))
+        except RuntimeError as e:
+            note("patchwork 取不到 series/patch", "patchwork:%s" % ident, str(e))
+    if submitter:
+        try:
+            for s in pw_series_list(submitter, http):
+                patches = [(p["id"], p.get("msgid") or "") for p in s.get("patches") or []]
+                if patches:
+                    resolved.append(("patchwork:%s" % s["id"], s.get("name") or "", patches))
+        except RuntimeError as e:
+            note("patchwork 列不出该 submitter 的 series", "submitter:%s" % submitter, str(e))
+
+    for label, name, patches in resolved:
+        if local_mids is not None and not any((m or "").strip().strip("<>") in local_mids
+                                               for _, m in patches):
+            err.write("[缓存外] %s %s：本地系列目录里没有这些 MID ⇒ 只靠 patch_mids() 会恒「未核」\n"
+                      % (label, name))
+        for pid, msgid in patches:
+            pm = (msgid or "").strip().strip("<>")
+            try:
+                comments = pw_comments(pid, http)
+            except RuntimeError as e:
+                note("patchwork 取不到 comments", "%s patch %s" % (label, pid), str(e))
+                continue
+            for c in comments:
+                from_ = ((c.get("submitter") or {}).get("email") or "").strip()
+                if not is_bot(from_):
+                    continue
+                subj = (c.get("subject") or "").strip()
+                bot_mid = (c.get("msgid") or "").strip().strip("<>") or pm
+                kind, entries = comment_entries(c.get("content") or "")
+                if kind == "noissue":
+                    continue
+                if kind == "plain":
+                    findings.append({
+                        "series": label, "name": name, "from": from_, "subject": subj,
+                        "level": "-", "text": subj, "mid": pm, "bot_mid": bot_mid,
+                        "handled": False, "key": None, "mid_key": None, "src": "patchwork",
+                    })
+                    continue
+                for level, text in entries:
+                    key = finding_key(bot_mid, level, text)
+                    # 与 lore 面一致：旧口径 key 含入口 mid（这里入口 = patch 自己的 msgid）
+                    mid_key = finding_key(pm, level, text)
+                    findings.append({
+                        "series": label, "name": name, "from": from_, "subject": subj,
+                        "level": level, "text": text[:300], "mid": pm, "bot_mid": bot_mid,
+                        "handled": key in done_keys or mid_key in done_keys,
+                        "key": key, "mid_key": mid_key, "src": "patchwork",
+                    })
+    sources = {"patchwork": len(resolved)} if resolved else {}
+    return findings, unverified, sources
+
+
 def analyse(series_dir, mid, cache, done_keys, cache_ttl=0, offline=False, http=None):
     blob, src = fetch(mid, cache, cache_ttl=cache_ttl, offline=offline, http=http)
     raw = mbox_bytes(blob)
@@ -196,12 +376,12 @@ def analyse(series_dir, mid, cache, done_keys, cache_ttl=0, offline=False, http=
         bot_mid = bm.group(1) if bm else mid
         if not is_bot(from_):
             continue
-        rates = RATE_RE.findall(body)
-        if not rates:
-            if NOISSUE_RE.search(body):
-                # 「Sashiko has reviewed this N-patch series and found no issues.」= 结论为「无问题」，
-                # 记成未处理会让全扫永远 rc=3（实测 dwc3-v17-20261130）。它不是待办，直接跳过。
-                continue
+        kind, entries = comment_entries(body)
+        if kind == "noissue":
+            # 「Sashiko has reviewed this N-patch series and found no issues.」= 结论为「无问题」，
+            # 记成未处理会让全扫永远 rc=3（实测 dwc3-v17-20261130）。它不是待办，直接跳过。
+            continue
+        if kind == "plain":
             findings.append({
                 "series": series,
                 "from": from_, "subject": subj, "level": "-", "text": subj,
@@ -209,8 +389,7 @@ def analyse(series_dir, mid, cache, done_keys, cache_ttl=0, offline=False, http=
                 "key": None, "mid_key": None, "src": src,
             })
             continue
-        for level, text in rates:
-            text = " ".join(text.split())
+        for level, text in entries:
             key = finding_key(bot_mid, level, text)
             # 旧口径（key 含入口 mid）保留为兼容判据：台账里 2026-12-02 及更早的行都是这么算的
             mid_key = finding_key(mid, level, text)
@@ -555,6 +734,81 @@ Sashiko has reviewed this 3-patch series and found no issues.
         chk("变异5 新版未处理 ⇒ 退出码 3（不能被洗成绿灯）",
             rc_for(combined, []) == 3, rc_for(combined, []))
 
+    # ---- 变异测试 7（patchwork 反查）：新发系列不进本地缓存时不得恒「未核」 ----
+    # 反例：`patch_mids()` 只读本地 `logs/sent-*` / `*.md` / `.patch`，15051099 这类刚发、目录 README
+    # 还写「未投递」的系列取不到 MID ⇒ 恒「未核」；`--patchwork-backfill` 必须能把 sashiko 结论点名。
+    with tempfile.TemporaryDirectory() as root:
+        cache = os.path.join(root, "cache")
+        s_dir = _fake_series(root, "not-in-local-cache", [])     # 本地零 MID
+        f0, unv0, _ = scan([s_dir], cache, set(), err=open(os.devnull, "w"))
+        chk("变异7 反例前置：本地无 MID ⇒ 旧路径只能记「未核」",
+            len(f0) == 0 and len(unv0) == 1 and rc_for(f0, unv0) == 2, (len(f0), unv0))
+
+        pw_series = {"id": 999, "name": "demo: pw-only series",
+                     "patches": [{"id": 4242, "msgid": "<pw-1@example.org>"},
+                                 {"id": 4243, "msgid": "<pw-2@example.org>"}]}
+        pw_comment = {"msgid": "<sashiko-outbox-pw@kernel.org>",
+                      "subject": "Re: [PATCH] demo: pw-only finding",
+                      "submitter": {"email": "sashiko-bot@kernel.org"},
+                      "content": "Sashiko AI review found 1 potential issue to consider:\n"
+                                 "- [Medium] demo: pw-only finding\n"}
+        pw_human = {"msgid": "<human-review@example.org>", "subject": "Re: [PATCH] demo",
+                    "submitter": {"email": "broonie@kernel.org"},
+                    "content": "- [High] human review is not a bot\n"}
+        world = {
+            PATCHWORK + "/series/999/": pw_series,
+            PATCHWORK + "/patches/4242/comments/?per_page=100&page=1": [pw_comment, pw_human],
+            PATCHWORK + "/patches/4243/comments/?per_page=100&page=1": [],
+            # patch id → 所属 series 反查（15051099 的真实形状：人给的是 patch id）
+            PATCHWORK + "/patches/15051099/": {"id": 15051099, "msgid": "<pw-1@example.org>",
+                                              "series": [{"id": 999}]},
+        }
+
+        def pw_http_fake(url):
+            if url not in world:
+                raise RuntimeError("fetch failed rc=22")   # 404
+            return json.dumps(world[url]).encode()
+
+        errs = []
+
+        class _Sink2:
+            def write(self, s):
+                errs.append(s)
+
+        pf, punv, _ = patchwork_scan(["999"], None, set(), http=pw_http_fake, err=_Sink2())
+        chk("变异7 反面：patchwork 反查把缓存外 series 点名（不再恒「未核」）",
+            len(pf) == 1 and pf[0]["series"] == "patchwork:999" and not punv, (len(pf), punv))
+        chk("变异7 只收机器人作者（人类回帖的 [High] 不进结论）",
+            len(pf) == 1 and pf[0]["from"] == "sashiko-bot@kernel.org"
+            and not any(x["level"] == "High" for x in pf),
+            [(x["from"], x["level"]) for x in pf])
+        chk("变异7 key 与 lore 面同口径（patchwork msgid 去尖括号）",
+            pf[0]["key"] == finding_key("sashiko-outbox-pw@kernel.org", "Medium",
+                                        "demo: pw-only finding"), pf[0]["key"])
+        chk("变异7 未处理 Medium ⇒ rc=3（不会被洗成 2/0）", rc_for(pf, punv) == 3, rc_for(pf, punv))
+        pf_done, _, _ = patchwork_scan(["999"], None, {pf[0]["key"]}, http=pw_http_fake,
+                                       err=_Sink2())
+        chk("变异7 台账口径可清（登记同 key 后算已处理）",
+            len(pf_done) == 1 and pf_done[0]["handled"],
+            [(x["key"], x["handled"]) for x in pf_done])
+        pb, pbunv, _ = patchwork_scan(["15051099"], None, set(), http=pw_http_fake, err=_Sink2())
+        chk("变异7 反例：给 patch id（15051099 形状）也能顺 series 反查并点名结论",
+            len(pb) == 1 and pb[0]["series"] == "patchwork:999" and not pbunv,
+            [(x["series"], x["level"]) for x in pb])
+        bad, badunv, _ = patchwork_scan(["404404"], None, set(), http=pw_http_fake, err=_Sink2())
+        chk("变异7 反例：patchwork 取不到 ⇒ 记「未核」并点名 id（不许静默当成没有回复）",
+            not bad and len(badunv) == 1 and "404404" in badunv[0]["target"], badunv)
+        errs.clear()
+        patchwork_scan(["999"], None, set(), http=pw_http_fake, err=_Sink2(),
+                       local_mids={"other@example.org"})
+        chk("变异7 「缓存外」系列被显式点名",
+            any("[缓存外]" in s and "patchwork:999" in s for s in errs), errs[:2])
+        errs.clear()
+        patchwork_scan(["999"], None, set(), http=pw_http_fake, err=_Sink2(),
+                       local_mids={"pw-1@example.org"})
+        chk("变异7 本地已有该 MID ⇒ 不误报「缓存外」",
+            not any("[缓存外]" in s for s in errs), errs[:2])
+
     print("[selftest] %d/%d PASS" % (ok, total))
     return 0 if ok == total else 1
 
@@ -576,12 +830,30 @@ def main():
     ap.add_argument("--cache-ttl", type=int, default=0, metavar="SEC",
                     help="允许复用缓存的秒数（默认 0 = 不读缓存、每次重取；复用必打印 age）")
     ap.add_argument("--offline", action="store_true", help="不联网，只用已有缓存（会打印可能过期）")
+    ap.add_argument("--patchwork-backfill", action="store_true",
+                    help="打开 patchwork 反查（默认关闭 = 零 patchwork 请求、输出与改前一致）")
+    ap.add_argument("--patchwork-series", action="append", default=[], metavar="ID",
+                    help="patchwork series id（也可给单个 patch id，自动反查其所属 series）；"
+                         "需配 --patchwork-backfill，可重复")
+    ap.add_argument("--patchwork-submitter", metavar="EMAIL",
+                    help="列出该 submitter 名下全部 series 反查（配合 --series-dir 时点名「缓存外」系列）；"
+                         "需配 --patchwork-backfill")
     ap.add_argument("--selftest", "--self-test", dest="selftest", action="store_true",
                     help="离线自检（其余 scripts/ 用 --self-test，这里两个拼写等价）")
     a = ap.parse_args()
 
     if a.selftest:
         return selftest()
+
+    # 显式开关门：不带 --patchwork-backfill 时绝不去 patchwork（默认行为逐行不变）。
+    if (a.patchwork_series or a.patchwork_submitter) and not a.patchwork_backfill:
+        print("--patchwork-series/--patchwork-submitter 需配 --patchwork-backfill"
+              "（默认关闭，避免每轮联网批量拉取）", file=sys.stderr)
+        return 2
+    if a.patchwork_backfill and not (a.patchwork_series or a.patchwork_submitter):
+        print("--patchwork-backfill 需要至少一个 --patchwork-series <ID> 或 --patchwork-submitter <EMAIL>",
+              file=sys.stderr)
+        return 2
 
     done_keys = set()
     ledger = a.done_ledger
@@ -640,6 +912,18 @@ def main():
     unverified += unv2
     for k, v in src2.items():
         sources[k] = sources.get(k, 0) + v
+
+    if a.patchwork_backfill:
+        # local_mids = 本地系列目录里已能读到的 MID（纯本地读文件，不发请求）⇒ 供「缓存外」点名
+        local_mids = set()
+        for t in targets:
+            local_mids |= {m for _, m in patch_mids(t)}
+        pw_f, pw_unv, pw_src = patchwork_scan(
+            a.patchwork_series, a.patchwork_submitter, done_keys, local_mids=local_mids)
+        all_f += pw_f
+        unverified += pw_unv
+        for k, v in pw_src.items():
+            sources[k] = sources.get(k, 0) + v
 
     all_f = dedupe(all_f)
 

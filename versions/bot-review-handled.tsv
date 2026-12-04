@@ -109,3 +109,6 @@ e7d6008e2d80586b	nt36536-ts-20261201	（迁移自旧口径 key 944fd2948713f6d6�
 a22babe54d75b2b7	sm8750-adsp-nonsecure-20261107	（迁移自旧口径 key ba7d968c26c32350）	supersedes legacy key ba7d968c26c32350 (sm8750-adsp-nonsecure-20261107, sashiko-outbox-206060@kernel.org)	2026-12-03
 a40b6c9973339767	sm8750-adsp-nonsecure-20261107	（迁移自旧口径 key 7dc828aeb0717177）	supersedes legacy key 7dc828aeb0717177 (sm8750-adsp-nonsecure-20261107, sashiko-outbox-206060@kernel.org)	2026-12-03
 ef2c9004ae3dab79	sm8750-tnoc-periphid-20261127	（迁移自旧口径 key b02cef05bfe902f8）	supersedes legacy key b02cef05bfe902f8 (sm8750-tnoc-periphid-20261127, sashiko-outbox-237264@kernel.org)	2026-12-03
+50f60164743a4464	-	-	真问题；v2 已改为只在 !enabled 分支抑制警告（v2 drm_panel.c:765-772）	2026-12-04
+49ee5ce8ead06915	-	-	真问题；v2 把 prepare_failed 读写全移进 follower_lock（v2 :633/640、:704/706、:754）	2026-12-04
+f58b4c67b1efb2b2	-	-	真问题（文本）；v2 正文改用 sti_dvo_pre_enable() 理由 + doc 补 unprepare 清标志	2026-12-04

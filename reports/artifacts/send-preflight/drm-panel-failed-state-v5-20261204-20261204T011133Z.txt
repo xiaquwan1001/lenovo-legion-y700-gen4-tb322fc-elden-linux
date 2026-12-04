@@ -1,0 +1,63 @@
+# send-preflight receipt
+series: drm-panel-failed-state-v5-20261204
+date_utc: 20261204T011133Z
+baseline_tag: a5646fb87c1c70c9da9f2f173029d5b6cd4773cf
+tree: /home/xuqianhui/elden-cache/src/drm-misc-next
+patches: 1
+  0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+
+--G1 mode: single
+===== 0001-drm-panel-skip-enable-after-a-failed-prepare.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/src/drm-misc-next apply --check patches/upstream/drm-panel-failed-state-v5-20261204/0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+[ok]   G1 applies clean on a5646fb87c1c70c9da9f2f173029d5b6cd4773cf
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/drm-panel-failed-state-v5-20261204/0001-drm-panel-skip-enable-after-a-failed-prepare.patch --tree /home/xuqianhui/elden-cache/src/drm-misc-next
+== patch-claim-check: 0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+== pristine tree: /home/xuqianhui/elden-cache/src/drm-misc-next
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/src/drm-misc-next/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/drm-panel-failed-state-v5-20261204/0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+total: 0 errors, 0 warnings, 0 checks, 96 lines checked
+
+"[PATCH v2] drm/panel: skip enable after a failed prepare" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/drm-panel-failed-state-v5-20261204/0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+== patches/upstream/drm-panel-failed-state-v5-20261204/0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+   subject: drm/panel: skip enable after a failed prepare
+   长度: 正文 12 行(不含 2 行 trailer) / 最长行 73 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== G4 mail-rcpt-check =====
+$ python3 scripts/mail-rcpt-check.py --from-send-sh patches/upstream/drm-panel-failed-state-v5-20261204/SEND.sh
+UNKNOWN   xiaqinghuan@mail.ustc.edu.cn                  503  smtp.ustc.edu.cn | bad sequence of commands
+OK        neil.armstrong@linaro.org                     250  aspmx.l.google.com | 2.1.5 OK d2e1a72fcca58-8de117273e5si1449806b3a.72 - gsmtp
+OK        jesszhan0024@gmail.com                        250  gmail-smtp-in.l.google.com | 2.1.5 OK 41be03b00d2f7-ce1238269dbsi986866a12.276 - gsmtp
+OK        maarten.lankhorst@linux.intel.com             250  mtab.intel.com | recipient <maarten.lankhorst@linux.intel.com> ok
+UNKNOWN   mripard@kernel.org                            554  smtp1.kernel.org | 5.7.1 Service unavailable; Client host [36.59.60.171] blocked using zen.spamhaus.org; List
+OK        tzimmermann@suse.de                           250  smtp-in2.suse.de | 2.1.5 Ok
+OK        airlied@gmail.com                             250  gmail-smtp-in.l.google.com | 2.1.5 OK d2e1a72fcca58-8de125d5a6bsi1538893b3a.162 - gsmtp
+OK        simona@ffwll.ch                               250  ASPMX.L.GOOGLE.COM | 2.1.5 OK d9443c01a7336-2f1b795d33dsi10742345ad.97 - gsmtp
+UNKNOWN   dri-devel@lists.freedesktop.org               554  gabe.freedesktop.org | 5.7.1 Service unavailable; Client host [36.59.60.171] blocked using zen.spamhaus.org; List
+UNKNOWN   linux-kernel@vger.kernel.org                  554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [36.59.60.171] blocked using zen.spamhaus.org; List
+== 10 个收件人：OK=6 REJECTED=0 UNKNOWN=4（黑名单 1 条，其中命中 0）==
+   注意：UNKNOWN 不是判据（可能 greylist/网络/代理），别据此改名单。
+[ok]   G4 rcpt check 无 REJECTED
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/drm-panel-failed-state-v5-20261204
+== 系列 drm-panel-failed-state-v5-20261204：SEND.sh = patches/upstream/drm-panel-failed-state-v5-20261204/SEND.sh
+== 列表收件人 2 个：dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+[ok]   dri-devel@lists.freedesktop.org            hyperkitty  confirmed  since 2026-11-26
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：2/2 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 1b231f28f37e93450d3c9a838cd6a7f062eee5b87b0a4018d8e24b3859a7f679
+PREFLIGHT_OK drm-panel-failed-state-v5-20261204 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/drm-panel-failed-state-v5-20261204-20261204T011133Z.txt 20261204T011133Z 1b231f28f37e93450d3c9a838cd6a7f062eee5b87b0a4018d8e24b3859a7f679

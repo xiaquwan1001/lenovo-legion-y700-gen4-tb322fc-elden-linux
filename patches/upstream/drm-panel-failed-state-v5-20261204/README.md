@@ -1,8 +1,9 @@
-# drm/panel: skip enable after a failed prepare — v2（2026-12-04，**未投递**）
+# drm/panel: skip enable after a failed prepare — v2（2026-12-04，**已实发**）
 
 > 来源 = `0001` 已发版（patchwork **15051099**，`<20261203150951.261099-1-xiaqinghuan@mail.ustc.edu.cn>`）
 > 收到 sashiko-bot 3 条评审后的修法件；逐条判读见 `reports/panel-core-v4-sashiko-20261204.md`。
-> 本目录 = 备料件；**不发送**（`SEND.sh` 硬编码 `exit 99`）。
+> 本目录 = **已发件**（2026-12-04T01:12:10Z，见文末「投递事实」）。`SEND.sh` 已按 `SEND-TEMPLATE.sh`
+> 填好 send 段，仍受 preflight receipt + `send-approval` 批准两道硬门约束。
 
 ## 为什么是「v2 重发整枚」而不是另出一枚 0002
 
@@ -64,11 +65,21 @@ git -C /tmp/dmn apply --check 0001-drm-panel-skip-enable-after-a-failed-prepare.
 git -C /tmp/dmn apply         0001-drm-panel-skip-enable-after-a-failed-prepare.patch
 ```
 
-## 状态
+## 投递事实（2026-12-04）
 
-- **未** `git send-email`、未 push、未建 MR；这是 v1（已发 15051099）的待发修订件。
-- 真要发：先 `scripts/send-preflight.sh --name drm-panel-failed-state-v5-20261204 --series <本目录>`，
-  再 `scripts/send-approval.sh --request --series <本目录>` 呈用户二次核对，拿到 `--approve --by <user>`
-  才允许 `git send-email`（`SEND-TEMPLATE.sh` 硬校验 approved 行 + 指纹）。
-- 回复 sashiko 3 条 finding 的正文草稿属于「回信」面，按项目口径（issue 评论/回信不在补丁闸内）
-  可另开；本轮**零外发**，只落报告 `reports/panel-core-v4-sashiko-20261204.md`。
+| 项 | 值 |
+|---|---|
+| 实发时刻 | 2026-12-04T01:12:10Z（用户当日两次放行：先 12-03 批准 v1，本日 **panel core v2 允许发**） |
+| Message-Id | `<20261204011210.2494057-1-xiaqinghuan@mail.ustc.edu.cn>` |
+| Subject | `[PATCH v2] drm/panel: skip enable after a failed prepare`（单枚无关补丁 ⇒ **不带 N/M**，`PITFALLS #812`） |
+| To | Neil Armstrong、Jessica Zhang（`get_maintainer.pl` 对 `drm-misc-next a5646fb8` 现取） |
+| Cc | Maarten Lankhorst、Maxime Ripard、Thomas Zimmermann、David Airlie、Simona Vetter、dri-devel、linux-kernel |
+| 发送通道 | `SEND.sh --yes`（git-send-email 2.53.0 / USTC SMTP 465 SSL），`Result: 250` ×1，日志 `logs/sent-0001-panel-failed-prepare.txt` |
+| 门 | preflight receipt `reports/artifacts/send-preflight/drm-panel-failed-state-v5-20261204-20261204T011133Z.txt`（G1 apply@drm-misc-next `a5646fb8` / G2 claim / G3 checkpatch strict 0E / G4 rcpt 0 REJECTED / G5 msg-style 绿 / G6 订阅 confirmed）⇒ `VERDICT: OK`；`send-approval --status` = approved，指纹 `957a2ef6…`（与申请时一致） |
+| patchwork（发送后待归档） | 首发时按 msgid 查 `/api/1.2/patches/?msgid=…` 仍空；归档后补 id 与 URL |
+| 评审 | 已修 sashiko 3 条（v1 = `15051099`）：`[Medium] disable()`、`[Medium] prepare_failed 无锁`、`[Low] commit/doc`，判读见 `reports/panel-core-v4-sashiko-20261204.md` |
+
+### 后续（`reports/bot-review-sweep-20261204-b.md` P2-1）
+
+**v2 发出后必须把新的 cover/单枚 MID 写进本 README 再重扫 robots**（本表已记新 MID）；否则
+`bot-review-check.py` 仍按 v1 MID 取线程 ⇒ v2 的机器人回帖会落「未核」而不报错。

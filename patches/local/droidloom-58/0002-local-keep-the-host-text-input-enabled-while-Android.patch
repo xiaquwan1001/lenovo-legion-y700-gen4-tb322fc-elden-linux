@@ -1,0 +1,151 @@
+From 90f38778abd91d30a44bf6a50ed494dc7ee626b9 Mon Sep 17 00:00:00 2001
+From: elden lane <xuqianhui1001@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 09:08:47 +0800
+Subject: [PATCH 2/3] local: keep the host text input enabled while Android
+ restarts its IME
+
+Android's showSoftInput fails against the headless input method, so IMMS
+retracts the IME on every app-driven input restart. Forwarding that as
+zwp_text_input_v3.disable() folds the host OSK away, and Editor.needs_enable()
+then never raises it again (upstream #65).
+
+Two local breaks of that chain: withhold the disable while the text-input
+surface is still entered (held); accept an editor when the compositor reports
+no focused Android task, since the host OSK is a layer surface that holds the
+keyboard focus while mapped.
+
+Local change (T38/T43b).
+---
+ graphics/droidloom-wayland/src/text_input.rs | 69 +++++++++++++++++++-
+ 1 file changed, 67 insertions(+), 2 deletions(-)
+
+diff --git a/graphics/droidloom-wayland/src/text_input.rs b/graphics/droidloom-wayland/src/text_input.rs
+index 5b80785..e2a7adb 100644
+--- a/graphics/droidloom-wayland/src/text_input.rs
++++ b/graphics/droidloom-wayland/src/text_input.rs
+@@ -69,6 +69,9 @@ pub(super) struct TextInput {
+     panel_manager: Option<panel::DenialTextInputPanelManagerV1>,
+     panel: Option<panel::DenialTextInputPanelV1>,
+     dismissed: Option<Editor>,
++    /// T38 (#65): set while a host `disable()` was withheld because the
++    /// text-input surface is still entered; see `update()`.
++    held: bool,
+     /// The host keyboard's layout, given to the input method on each
+     /// connection and whenever it changes.
+     keyboard_layout: Option<Hint>,
+@@ -117,6 +120,7 @@ impl TextInput {
+             panel_manager: None,
+             panel: None,
+             dismissed: None,
++            held: false,
+             keyboard_layout: None,
+         })
+     }
+@@ -228,6 +232,7 @@ impl TextInput {
+ 
+     pub fn disconnect(&mut self) {
+         self.dismissed = None;
++        self.held = false;
+         self.client = None;
+         self.editor = None;
+         self.incoming.clear();
+@@ -240,9 +245,28 @@ impl TextInput {
+         let desired = self.editor.filter(|editor| {
+             editor.active
+                 && editor.task != 0
+-                && Some(editor.task) == focused_task
++                // T43b (local): the host OSK is a layer surface that holds the
++                // compositor keyboard focus while mapped, so the Android client
++                // waiting for text input is not the focused task. Requiring the
++                // task to be focused deadlocks as soon as the OSK has ever been
++                // shown (no enable => no OSK => never focused again). `entered`
++                // already ties the request to this client's own text-input
++                // surface, so accept "no focused Android task" as well.
++                && focused_task.is_none_or(|task| task == editor.task)
+                 && self.entered.is_some()
+         });
++        // T38 (#65), break ① of the causal chain: Android's `showSoftInput`
++        // always fails for the headless IME, so IMMS retracts the IME on every
++        // app-driven input restart (`start input restarting=true`). Faithfully
++        // forwarding that as `zwp_text_input_v3.disable()` folds the host OSK
++        // away, and because `Editor.needs_enable()` only keys on task/session,
++        // the keyboard can never be raised again. While the host surface is
++        // still entered, withhold the disable (and the `enabled` transition);
++        // a real Leave clears `entered` and disables as before.
++        if desired.is_none() && self.enabled.is_some() && self.entered.is_some() {
++            self.held = true;
++            return;
++        }
+         if desired == self.enabled {
+             return;
+         }
+@@ -251,6 +275,7 @@ impl TextInput {
+         self.enabled = desired;
+         let Some(resource) = &self.resource else {
+             self.enabled = None;
++            self.held = false;
+             return;
+         };
+         if let Some(editor) = desired {
+@@ -258,13 +283,22 @@ impl TextInput {
+             // Re-enabling consumes the compositor's touch authorization twice
+             // and dismisses the panel immediately. A show request refreshes
+             // the existing editor, without resetting its Wayland lifecycle.
+-            if editor.needs_enable(previous) {
++            // T38 (#65), break ②: while a disable was withheld above (`held`),
++            // Android's IME has been retracted behind droidloom's back; a newer
++            // `show_request` means the user tapped the editor again, so force a
++            // fresh `enable()` even though task/session are unchanged and
++            // `needs_enable()` would suppress it.
++            let forced = self.held
++                && previous.is_some_and(|old| old.show_request < editor.show_request);
++            self.held = false;
++            if editor.needs_enable(previous) || forced {
+                 resource.enable();
+             }
+             let (hint, purpose) = content_type(editor.input_type);
+             resource.set_content_type(hint, purpose);
+         } else {
+             resource.disable();
++            self.held = false;
+         }
+         resource.commit();
+         self.serial = self.serial.wrapping_add(1);
+@@ -498,6 +532,37 @@ mod tests {
+         .unwrap()
+     }
+ 
++    #[test]
++    fn t38_withholds_disable_while_entered_and_holds_state() {
++        let mut input = fixture();
++        let editor = Editor {
++            session: 8,
++            show_request: 1,
++            task: 143,
++            active: true,
++            input_type: 1,
++        };
++        input.editor = Some(editor);
++        input.enabled = Some(editor);
++        input.entered = Some(TaskObjectId(7));
++        // Android retracts the IME (active=false) but the host surface is still
++        // entered: the disable must be withheld and `enabled` kept, so a later
++        // identical editor record short-circuits without churning the host.
++        input.editor = Some(Editor {
++            active: false,
++            ..editor
++        });
++        input.update(Some(143));
++        assert!(input.outgoing.is_empty());
++        assert!(input.held);
++        assert_eq!(input.enabled, Some(editor));
++        // A real Leave (entered=None) still disables.
++        input.entered = None;
++        input.update(None);
++        assert!(!input.held);
++        assert_eq!(input.enabled, None);
++    }
++
+     #[test]
+     fn edits_are_committed_as_one_session_bound_transaction() {
+         let mut input = fixture();
