@@ -89,6 +89,18 @@ EOS
 	chmod +x "$BIN/$g.py"
 done
 
+cat >"$BIN/pending-queue.py" <<'EOS'
+#!/usr/bin/env python3
+import os, sys
+open(os.environ.get("STUB_LOG", "/dev/null"), "a").write("pending " + " ".join(sys.argv[1:]) + "\n")
+due = int(os.environ.get("STUB_PENDING_DUE", "0"))
+ids = ",".join("P%d" % i for i in range(1, due + 1)) or "-"
+print("pending: due=%d [%s] scheduled=2 conditions=1 open=%d closed=3 today=2026-12-04" % (due, ids, due + 3))
+if os.environ.get("STUB_PENDING_FAIL") == "1":
+    print("  [FAIL] 台账 schema 坏")
+EOS
+chmod +x "$BIN/pending-queue.py"
+
 cat >"$BIN/device-regression" <<'EOS'
 #!/bin/bash
 printf 'device %s\n' "$*" >>"${STUB_LOG:-/dev/null}"
@@ -162,11 +174,12 @@ reset_env() {
 	mkdir -p "$STUB_STATE"
 	export STUB_LOG STUB_STATE
 	unset STUB_DOCTOR_FAIL STUB_COUNTS_RC STUB_DEVICE_RC STUB_DEVICE_FAIL \
-		STUB_GEN_HISTORY_STALE STUB_GEN_SCRIPTS_INDEX_STALE STUB_REPORTS_INDEX_STALE 2>/dev/null
+		STUB_GEN_HISTORY_STALE STUB_GEN_SCRIPTS_INDEX_STALE STUB_REPORTS_INDEX_STALE \
+		STUB_PENDING_DUE STUB_PENDING_FAIL 2>/dev/null
 	export CTX_DOCTOR=$BIN/doctor CTX_COUNTS=$BIN/counts
 	export CTX_GEN_HISTORY=$BIN/gen-history CTX_GEN_SCRIPTS_INDEX=$BIN/gen-scripts-index.py
 	export CTX_GEN_REPORTS_INDEX=$BIN/reports-index.py
-	export CTX_DEVICE=$BIN/device-regression CTX_GIT=$BIN/git
+	export CTX_PENDING=$BIN/pending-queue.py CTX_DEVICE=$BIN/device-regression CTX_GIT=$BIN/git
 	export CTX_OUT=$RESET_CTXOUT CTX_REMOTES="github origin"
 }
 
@@ -182,7 +195,8 @@ check_rc "全绿" 0
 check_has "全绿" "[PASS] preflight"
 check_has "全绿" "[PASS] gens"
 check_has "全绿" "[PASS] doctor"
-check_has "全绿" "== 5 PASS / 0 FAIL / 1 SKIP"
+check_has "全绿" "[PASS] pending   due=0"
+check_has "全绿" "== 6 PASS / 0 FAIL / 1 SKIP"
 check_has "全绿" "[SKIP] device"
 if [ -d "$RESET_CTXOUT" ] && ls "$RESET_CTXOUT"/*/doctor.log >/dev/null 2>&1; then
 	ok "每步日志落盘"
@@ -194,9 +208,10 @@ export STUB_DOCTOR_FAIL=2
 run_case
 check_rc "doctor-红" 1
 check_has "doctor-红" "[FAIL] doctor"
+check_has "doctor-红" "[PASS] pending"
 check_has "doctor-红" "[PASS] git"
-check_rc_note=$(grep -c "== 4 PASS / 1 FAIL / 1 SKIP" "$OUT" || true)
-if [ "$check_rc_note" = 1 ]; then ok "doctor-红 汇总 4P/1F/1S"; else bad "doctor-红 汇总" "不是 4P/1F/1S"; fi
+check_rc_note=$(grep -c "== 5 PASS / 1 FAIL / 1 SKIP" "$OUT" || true)
+if [ "$check_rc_note" = 1 ]; then ok "doctor-红 汇总 5P/1F/1S"; else bad "doctor-红 汇总" "不是 5P/1F/1S"; fi
 
 # ---------------- ③ gens 过期 / --fix ----------------
 reset_env
@@ -268,6 +283,17 @@ STUB_FETCH_RC=1 run_case --fetch
 check_rc "fetch-失败" 3
 check_has "fetch-失败" "fetch-github=FAIL"
 
+# ---------------- ⑦b pending 台账 ----------------
+reset_env
+STUB_PENDING_DUE=2 run_case
+check_rc "pending-到期" 3
+check_has "pending-到期" "[ATTN] pending"
+check_has "pending-到期" "due=2"
+reset_env
+STUB_PENDING_FAIL=1 run_case
+check_rc "pending-坏账" 1
+check_has "pending-坏账" "[FAIL] pending"
+
 # ---------------- ⑧ --device ----------------
 reset_env
 run_case --device
@@ -298,7 +324,7 @@ run_case --json
 check_rc "json-全绿" 0
 nlines=$(wc -l <"$OUT")
 if [ "$nlines" = 1 ]; then ok "json 单行输出"; else bad "json 单行输出" "行数=$nlines"; fi
-if python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["rc"]==0; assert d["summary"]["fail"]==0; assert len(d["steps"])==6; assert {s["name"] for s in d["steps"]}=={"preflight","gens","counts","doctor","device","git"}' "$OUT" 2>/dev/null; then
+if python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["rc"]==0; assert d["summary"]["fail"]==0; assert len(d["steps"])==7; assert {s["name"] for s in d["steps"]}=={"preflight","gens","counts","pending","doctor","device","git"}' "$OUT" 2>/dev/null; then
 	ok "json 结构（rc/summary/steps 齐）"
 else bad "json 结构" "字段不符"; fi
 reset_env

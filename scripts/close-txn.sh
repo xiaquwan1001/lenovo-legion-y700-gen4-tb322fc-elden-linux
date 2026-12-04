@@ -11,6 +11,7 @@
 #   1 preflight  分支 / dirty 数 / 每远端领先条数                        只读
 #   2 gens       三个生成器新鲜度（gen-history / gen-scripts-index / reports-index）  仅 --fix 才写
 #   3 counts     check-progress-counts.sh --selftest                     只读
+#   3b pending   pending-queue.py --brief（.pi/pending 台账的到期项）      只读
 #   4 doctor     check-doctor.sh --json 的 fail 数                       只读
 #   5 device     device-regression.sh --quick --json（仅 --device）      只读
 #   6 git        dirty==0 且每远端 ahead==0                              仅 --commit / --push 才写
@@ -35,7 +36,7 @@
 #
 # 环境覆盖（验收接缝，正常使用无需设）：
 #   CTX_DOCTOR / CTX_COUNTS / CTX_GEN_HISTORY / CTX_GEN_SCRIPTS_INDEX / CTX_GEN_REPORTS_INDEX /
-#   CTX_DEVICE / CTX_GIT            被调件路径（自检桩用）
+#   CTX_PENDING / CTX_DEVICE / CTX_GIT   被调件路径（自检桩用）
 #   CTX_OUT=<dir>                   日志根（默认 out/close-txn）
 #   CTX_REMOTES="github origin"     推送目标与领先判据的远端集合（禁在此加 https 远端）
 #   CTX_STEP_BOX=<s> / CTX_PUSH_BOX=<s>   各步硬截止盒（默认 900 / 300；全局规则 14 要求套 timeout -k）
@@ -50,6 +51,7 @@ CTX_COUNTS=${CTX_COUNTS:-$ROOT/scripts/check-progress-counts.sh}
 CTX_GEN_HISTORY=${CTX_GEN_HISTORY:-$ROOT/scripts/gen-history.sh}
 CTX_GEN_SCRIPTS_INDEX=${CTX_GEN_SCRIPTS_INDEX:-$ROOT/scripts/gen-scripts-index.py}
 CTX_GEN_REPORTS_INDEX=${CTX_GEN_REPORTS_INDEX:-$ROOT/scripts/reports-index.py}
+CTX_PENDING=${CTX_PENDING:-$ROOT/scripts/pending-queue.py}
 CTX_DEVICE=${CTX_DEVICE:-$ROOT/scripts/device-regression.sh}
 CTX_GIT=${CTX_GIT:-git}
 SELFTEST=${CLOSE_TXN_SELFTEST:-$ROOT/scripts/close-txn-selftest.sh}
@@ -59,7 +61,7 @@ STEP_BOX=${CTX_STEP_BOX:-900}
 PUSH_BOX=${CTX_PUSH_BOX:-300}
 COMMIT_MSG_DEFAULT="chore: 收尾事务（close-txn）"
 
-ALL_STEPS="preflight gens counts doctor device git"
+ALL_STEPS="preflight gens counts pending doctor device git"
 
 JSON=0
 DRY=0
@@ -266,6 +268,29 @@ step_counts() {
 	return 1
 }
 
+# ---------------- 3b. pending 台账 ----------------
+step_pending() {
+	if [ ! -f "$CTX_PENDING" ]; then
+		S_DETAIL="缺 $CTX_PENDING（待批台账求值器）"
+		return 1
+	fi
+	probe python3 "$CTX_PENDING" --brief
+	step_log "$P_OUT" pending
+	local due
+	due=$(printf '%s' "$P_OUT" | sed -n 's/.*due=\([0-9]\{1,\}\).*/\1/p' | tail -1)
+	if [ -z "$due" ]; then
+		S_DETAIL="无判读（rc=$P_RC）：$(tail5 "$P_OUT")"
+		return 1
+	fi
+	if printf '%s' "$P_OUT" | grep -q 'FAIL'; then
+		S_DETAIL="台账 schema 坏：$(tail5 "$P_OUT")"
+		return 1
+	fi
+	S_DETAIL="$(printf '%s' "$P_OUT" | sed -n 's/^pending: //p' | tail -1)"
+	[ "$due" = "0" ] && return 0
+	return 3
+}
+
 # ---------------- 4. doctor ----------------
 step_doctor() {
 	probe bash "$CTX_DOCTOR" --json
@@ -416,6 +441,7 @@ if [ "$DRY" = 1 ]; then
 		preflight) echo "  preflight  $CTX_GIT rev-parse --abbrev-ref HEAD; $CTX_GIT status --porcelain; rev-list --count <r>/main..main" ;;
 		gens) echo "  gens       bash $CTX_GEN_HISTORY --check; python3 $CTX_GEN_SCRIPTS_INDEX --check-struct; python3 $CTX_GEN_REPORTS_INDEX --check$([ "$FIX" = 1 ] && echo '（过期则重生成）')" ;;
 		counts) echo "  counts     bash $CTX_COUNTS --selftest" ;;
+		pending) echo "  pending    python3 $CTX_PENDING --brief" ;;
 		doctor) echo "  doctor     bash $CTX_DOCTOR --json" ;;
 		device) [ "$DEVICE" = 1 ] && echo "  device     bash $CTX_DEVICE --quick --json" || echo "  device     跳过（未给 --device）" ;;
 		git) echo "  git        status/add -u$([ "$ADD_ALL" = 1 ] && echo ' + add -A')$([ "$COMMIT" = 1 ] && echo ' + commit')$([ "$PUSH" = 1 ] && echo " + push $CTX_REMOTES")" ;;
