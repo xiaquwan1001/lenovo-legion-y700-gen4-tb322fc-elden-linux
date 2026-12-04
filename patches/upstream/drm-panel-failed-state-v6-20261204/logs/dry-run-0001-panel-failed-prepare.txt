@@ -1,0 +1,31 @@
+/home/xuqianhui/y700-elden/patches/upstream/drm-panel-failed-state-v6-20261204/0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<neil.armstrong@linaro.org>
+RCPT TO:<jesszhan0024@gmail.com>
+RCPT TO:<maarten.lankhorst@linux.intel.com>
+RCPT TO:<mripard@kernel.org>
+RCPT TO:<tzimmermann@suse.de>
+RCPT TO:<airlied@gmail.com>
+RCPT TO:<simona@ffwll.ch>
+RCPT TO:<dri-devel@lists.freedesktop.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] drm/panel: skip enable after a failed prepare
+Date: Fri,  4 Dec 2026 12:03:32 +0800
+Message-ID: <20261204040332.175789-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK

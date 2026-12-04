@@ -1,4 +1,8 @@
-# drm/panel: skip enable after a failed prepare — v3（2026-12-04，**备料未发**）
+# drm/panel: skip enable after a failed prepare — v3（2026-12-04 **已实发**）
+
+> **实发事实（2026-12-04T04:03:32Z）**：MID `<20261204040332.175830-1-xiaqinghuan@mail.ustc.edu.cn>`，`Result: 250`×1，
+> preflight receipt `…T040325Z` = `VERDICT: OK`，批准 = `versions/send-approvals.tsv` by `xuqianhui`（指纹 `059fc87d…c3fc56`）、
+> 报备 = `out/mail-20261204/SENT.md` §3；lore 线程 45 s 内已归档（200 / 4 371 B），patchwork 索引滞后（`[]`，待补 id）。
 
 > 来源 = v2（`patches/upstream/drm-panel-failed-state-v5-20261204/`，patchwork **15052584**，
 > `<20261204011210.2494057-1-xiaqinghuan@mail.ustc.edu.cn>`，2026-12-04T01:12:10Z 已实发）上
