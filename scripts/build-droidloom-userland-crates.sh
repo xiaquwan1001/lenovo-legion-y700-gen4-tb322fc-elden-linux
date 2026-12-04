@@ -43,6 +43,18 @@ for c in $CRATES; do args+=(-p "$c"); done
 
 echo "=== 编译：$CRATES"
 cd "$SRC"
+# 内存预算（全局硬规则 22）：2026-11-26 一次 `cargo test --tests` 起了 14 个 rust-lld、
+# 峰值 ~24 GB 把 30G 机器 + 16G swap 打满，整机停等 1.5 h。cargo build 没那么凶，但仍登记：
+# 拿不到额度就**不要起**（ELDEN_NO_MEM_SLOT=1 才跳过，用于明确的小件/复现旧行为）。
+MEM_MB=${MEM_SLOT_MB:-6000}
+if [ "${ELDEN_NO_MEM_SLOT:-0}" != 1 ] && command -v mem-slot >/dev/null 2>&1; then
+	if ! mem-slot take "y700-elden:droidloom-crates" --mb "$MEM_MB" --pid $$ --quiet >/dev/null 2>&1; then
+		echo "[mem-slot] 未取到 ${MEM_MB}MB 额度，拒绝起 cargo（先 mem-slot avail；确认小件可用 ELDEN_NO_MEM_SLOT=1）" >&2
+		exit 1
+	fi
+	trap 'mem-slot drop --owner y700-elden:droidloom-crates >/dev/null 2>&1 || true' EXIT
+fi
+
 cargo build --release --locked --target aarch64-unknown-linux-gnu "${args[@]}"
 
 OUT=$SRC/target/aarch64-unknown-linux-gnu/release

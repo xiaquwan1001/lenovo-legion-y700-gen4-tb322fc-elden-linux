@@ -61,7 +61,42 @@ export KDIR
 # LOCALVERSION-tagged kernel makes mod-loop refuse its own modules.
 : "${LOCALVERSION:=}"
 
+# ---------------------------------------------------------------------------
+# CPU 资源槽（全局硬规则 17）：不管 `-j26`，一律先问 build-slot。
+#
+# 为什么放在这里：本仓所有内核编译都走 kbuild()（build-kernel / iterate / mod-loop /
+# 打包脚本），所以这是**唯一**改一处就覆盖全部内核构建的落点。此前只有 2 个脚本接入
+# build-slot、其余裸 `make -j$(nproc)` ⇒ 「多 agent 同时编，合计 52 线程踩满」靠 L0 现场记账。
+#
+# 口径：
+#   * 默认取槽（`--jobs ${JOBS:-nproc}`、`--pid $$` 让槽位随进程死亡自动回收）；
+#     拿到的并行度**可能小于申请值**，此时用拿到的值编（这正是协调的意义）。
+#   * `ELDEN_NO_SLOT=1` 跳过（A/B 测量、或明确要复现旧行为时用；不属于日常路径）。
+#   * `BUILD_SLOT_OWNER=<项目:任务>` 覆盖公示名；默认 `y700-elden:kbuild-<脚本名>`。
+#   * 拿不到槽（脚本缺失/预算为 0）时**不静默提速**：打印一行警告后按原 `-j` 编，
+#     因为「编不了」比「编了但踩满全机」更糟；要严格模式用 ELDEN_SLOT_STRICT=1。
 kbuild() {
-	# Run make in the kernel tree with the shared env.
-	make -C "$KDIR" -j"${JOBS:-$(nproc)}" ${LOCALVERSION:+LOCALVERSION=$LOCALVERSION} "$@"
+	local jobs=${JOBS:-$(nproc)} granted rc=0
+	local owner=${BUILD_SLOT_OWNER:-y700-elden:kbuild-$(basename "${0%.sh}")}
+	local took=0
+	if [ "${ELDEN_NO_SLOT:-0}" != 1 ] && command -v build-slot >/dev/null 2>&1; then
+		if granted=$(build-slot take "$owner" --jobs "$jobs" --pid $$ --quiet 2>/dev/null) &&
+			[ -n "$granted" ] && [ "$granted" -ge 1 ] 2>/dev/null; then
+			took=1
+			[ "$granted" != "$jobs" ] && echo "[env] build-slot: 申请 -j$jobs，实得 -j$granted（他人在用，口径见硬规则 17）" >&2
+			jobs=$granted
+		else
+			if [ "${ELDEN_SLOT_STRICT:-0}" = 1 ]; then
+				echo "[env] ERROR: build-slot 未取到槽位（ELDEN_SLOT_STRICT=1 要求先释放/等待）" >&2
+				return 1
+			fi
+			echo "[env] WARNING: build-slot 未取到槽位，按 -j$jobs 直接编（未公示；建议先 build-slot avail）" >&2
+		fi
+	fi
+	make -C "$KDIR" -j"$jobs" ${LOCALVERSION:+LOCALVERSION=$LOCALVERSION} "$@"
+	rc=$?
+	if [ "$took" = 1 ]; then
+		build-slot drop --owner "$owner" >/dev/null 2>&1 || true
+	fi
+	return $rc
 }

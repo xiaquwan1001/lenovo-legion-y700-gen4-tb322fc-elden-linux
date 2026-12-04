@@ -1,0 +1,35 @@
+{
+  "jobs": [
+    {
+      "id": "bot-review-all",
+      "name": "机器人评审全扫（sashiko/lkp/syzbot）",
+      "every_minutes": 60,
+      "argv": ["python3", "scripts/bot-review-check.py", "--series-dir", "patches/upstream"],
+      "box": 900,
+      "ok_rc": [0],
+      "attention_rc": [1, 2, 3],
+      "needs_network": true,
+      "note": "rc=1 未处理 [High] / rc=3 [Medium]/[Low] / rc=2 扫描不完整 —— 都不算运行错误，但都必须看（TASKS/NEXT.md §4.0 常设项）"
+    },
+    {
+      "id": "pending-due",
+      "name": "待批台账到期项",
+      "every_minutes": 60,
+      "argv": ["python3", "scripts/pending-queue.py", "--due"],
+      "box": 60,
+      "ok_rc": [0],
+      "attention_rc": [],
+      "note": "到期的条目不自动执行：本队列只负责把「今天该做什么」推到 digest（真值 = .pi/pending/ledger.jsonl）"
+    },
+    {
+      "id": "reports-orphan",
+      "name": "reports/ 孤儿真值门（doctor §33 同源）",
+      "every_minutes": 720,
+      "argv": ["python3", "scripts/reports-orphan-check.py", "--check"],
+      "box": 300,
+      "ok_rc": [0],
+      "attention_rc": [],
+      "note": "与 close-txn 的 doctor 步重叠，这里只做低频巡检（12h），避免每轮收尾都要 3.3 s"
+    }
+  ]
+}
