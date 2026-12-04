@@ -1,0 +1,36 @@
+== elden check-doctor — /home/xuqianhui/y700-elden ==
+
+== 46. 设备部署门（进度最新且功能最全：在机 vk ≥ 账本末行 + 功能矩阵） ==（0.511s）
+  [ok]   scripts/check-doctor.sh 已接线：ALL 含 46-device-deployed.py、FAST 不含（需要一次 ssh ⇒ 只进全量，口径同 §36/§43）
+  [ok]   报告在：reports/device-deployed-gate-20261204.md
+  [ok]   uts：uname -r = 7.3.6-debug-vk189-suspend-ga6726a2def8f
+  [ok]   modules-dir：/lib/modules/7.3.6-debug-vk189-suspend-ga6726a2def8f 存在=yes，.ko* 数=1505
+  [ok]   vermagic：模块 vermagic 首词=7.3.6-debug-vk189-suspend-ga6726a2def8f vs uname -r=7.3.6-debug-vk189-suspend-ga6726a2def8f
+  [ok]   vk-current：在机 vk200 ≥ 期望 vk200（UTS 7.3.6-debug-vk189-suspend-ga6726a2def8f）
+  [ok]   audio-speaker：wpctl Sinks 含 Speaker：│  *   50. 内置音频 Speaker playback       [vol: 0.04]
+  [ok]   audio-mic：wpctl Sources 含 Microphone：│  *   51. 内置音频 Internal analog microphone (WCD939x AMIC1) [vol: 1.00]
+  [ok]   fastrpc-adsp：/dev/fastrpc-adsp = present
+  [ok]   qrtr-svc-400：qrtr-lookup svc 400 计数 = 1
+  [ok]   video-nodes：/dev/video* = 19 vs /sys/class/video4linux/video[0-9]* = 19
+  [ok]   smr-out-of-range：dmesg "SMR mask .* out of range" 计数 = 0（应 0；见 reports/t82-preserve-mask-device-20261204.md）
+  [ok]   drm-dsi-1：card0-DSI-1 = connected（connected 连接器：card0-DSI-1）
+  [ok]   wifi-ipv4：wlan0 IPv4 = 114.214.224.32/21
+  [ok]   bt-controller：bt 控制器 = hci0
+  [warn] 在机 UTS 命中多个 vk 行（vk199, vk200，共用同一提交）⇒ 内核面只判到最高匹配 vk200；两者差异只能由功能矩阵（如 smr-out-of-range）区分
+  [warn] bt 控制器 hci0 存在但 Powered: no（蓝牙栈未上电；不判 FAIL）
+  [info] 在机 vk = vk200（期望 vk200）；13 项判据全绿
+  [info] 探针读数见 out/device-deployed/latest.json（真机跑过才有；自检/负例不落盘）
+
+  [ok]   反作弊自检：健康桩（vk199 + 13 项全绿） ⇒ rc=0，抓到「13 项判据全绿」
+  [ok]   反作弊自检：落后一版（在机 vk198 < 期望 vk199） ⇒ rc=1，抓到「落后 1 个 vk」
+  [ok]   反作弊自检：缺 /dev/fastrpc-adsp ⇒ rc=1，抓到「fastrpc-adsp」
+  [ok]   反作弊自检：缺音频 Speaker sink ⇒ rc=1，抓到「audio-speaker」
+  [ok]   反作弊自检：SMR mask 越界 22 行 ⇒ rc=1，抓到「smr-out-of-range」
+  [ok]   反作弊自检：video 计数不符（17 vs 16） ⇒ rc=1，抓到「video-nodes」
+  [ok]   反作弊自检：vermagic 与 uname -r 不一致 ⇒ rc=1，抓到「vermagic」
+  [ok]   反作弊自检：模块树缺失（/lib/modules 不存在） ⇒ rc=1，抓到「modules-dir」
+  [ok]   反作弊自检：设备不可达 ⇒ 诚实 SKIP（rc=0），不是 PASS
+  [ok]   反作弊自检通过（9/9）
+
+== 汇总: FAIL=0  WARN=2  墙钟=0.518s（预算：单门 16s / 总 20s，只 WARN） ==
+  46-device-deployed.py 0.511s

@@ -70,29 +70,25 @@ gen() { # gen <dir> <slug> <date> [--force] <lane...>
 		printf '## 4. 裁定记录\n\n| 时间 | lane | 决定 | 依据 |\n|---|---|---|---|\n| %s | — | 骨架生成 | `scripts/round-new.sh` |\n' "$date"
 	} >"$dir/PLAN.md" || return 1
 
-	# ---- gate.sh ----
+	# ---- split 形态：gates/_common.sh + gates/<lane>.sh + 薄 gate.sh ----
+	# 生成即分文件（与 scripts/round-gate-split.sh 拆出来的形态一致）：
+	#   函数库 _common.sh / 逐 lane 入口 gates/<x>.sh / 薄调度器 gate.sh。
+	mkdir -p "$dir/gates" || return 1
+
+	# ---- gates/_common.sh（共享库：变量 + lane 函数占位）----
 	{
 		printf '#!/usr/bin/env bash\n'
-		printf '# %s %s gate：--lane %s | 无参 = 全部\n' "$date" "$slug" "$(printf '%s|' "${lanes[@]}" | sed 's/|$//')"
+		printf '# %s %s 门共享库 gates/_common.sh（由 scripts/round-new.sh 生成）\n' "$date" "$slug"
 		printf '# 退出码：0 = PASS；1 = FAIL；2 = 用法错\n'
 		printf '# ★ 骨架占位：每条 lane 只有「未填写判据」的 fail() ⇒ 未填即红，空门不许绿。\n'
 		printf 'set -uo pipefail\n'
-		printf 'REPO=$(cd "$(dirname "$0")/../.." && pwd)\n'
+		printf 'REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)   # gates/ 在 .pi/plans/<slug>/gates ⇒ 仓根 = 上四级\n'
 		printf 'cd "$REPO" || exit 2\n'
 		printf 'RC=0\n'
 		printf 'fail() { echo "  FAIL: $*"; RC=1; }\n'
 		printf 'ok()   { echo "  ok:   $*"; }\n'
 		printf 'skip() { echo "  SKIP: $*"; }\n\n'
-		printf 'LANES="%s"\n' "${lanes[*]}"
-		printf 'SEL=()\n'
-		printf 'case "${1:---all}" in\n'
-		printf '  --lane)\n'
-		printf '    [ $# -ge 2 ] || { echo "usage: bash $0 --lane <lane>"; exit 2; }\n'
-		printf '    case " $LANES " in *" $2 "*) SEL=("$2") ;; *) echo "usage: $0 --lane <lane>（可选：$LANES）"; exit 2 ;; esac ;;\n'
-		printf '  --all|"") SEL=($LANES) ;;\n'
-		printf '  -h|--help) echo "usage: $0 [--lane <lane>]（可选：$LANES）"; exit 0 ;;\n'
-		printf '  *) echo "usage: $0 [--lane <lane>]"; exit 2 ;;\n'
-		printf 'esac\n\n'
+		printf 'LANES="%s"\n\n' "${lanes[*]}"
 		for l in "${lanes[@]}"; do
 			printf 'lane_%s() {\n' "$l"
 			printf '  echo "== lane %s =="\n' "$l"
@@ -103,7 +99,46 @@ gen() { # gen <dir> <slug> <date> [--force] <lane...>
 			printf '  # X 反作弊/阴性对照（门必须会红）：TODO\n'
 			printf '}\n\n'
 		done
-		printf 'for l in "${SEL[@]}"; do "lane_$l"; done\n'
+	} >"$dir/gates/_common.sh" || return 1
+
+	# ---- gates/<lane>.sh（逐 lane 可执行入口）----
+	for l in "${lanes[@]}"; do
+		{
+			printf '#!/usr/bin/env bash\n'
+			printf '# %s %s lane %s 入口（由 scripts/round-new.sh 生成）\n' "$date" "$slug" "$l"
+			printf 'set -uo pipefail\n'
+			printf 'GATES=$(cd "$(dirname "$0")" && pwd)\n'
+			printf '. "$GATES/_common.sh"\n'
+			printf 'lane_%s\n' "$l"
+			printf 'echo "== gate rc=$RC =="\n'
+			printf 'exit "$RC"\n'
+		} >"$dir/gates/$l.sh" || return 1
+		chmod +x "$dir/gates/$l.sh" || return 1
+	done
+
+	# ---- 薄 gate.sh（调度器：--lane/--all/--list）----
+	{
+		printf '#!/usr/bin/env bash\n'
+		printf '# %s %s gate：薄调度器 --lane <x> | --all | --list（由 scripts/round-new.sh 生成）\n' "$date" "$slug"
+		printf '# 退出码：0 = PASS；1 = FAIL；2 = 用法错\n'
+		printf '# ★ 骨架占位：每条 lane 只有「未填写判据」的 fail() ⇒ 未填即红，空门不许绿。\n'
+		printf 'set -uo pipefail\n'
+		printf 'GDIR=$(cd "$(dirname "$0")" && pwd)\n'
+		printf '. "$GDIR/gates/_common.sh"\n'
+		printf 'SEL=()\n'
+		printf 'case "${1:---all}" in\n'
+		printf '  --lane)\n'
+		printf '    [ $# -ge 2 ] || { echo "usage: bash $0 --lane <lane>"; exit 2; }\n'
+		printf '    case " $LANES " in *" $2 "*) SEL=("$2") ;; *) echo "usage: $0 --lane <lane>（可选：$LANES）"; exit 2 ;; esac ;;\n'
+		printf '  --all|"") SEL=($LANES) ;;\n'
+		printf '  --list) for l in $LANES; do echo "$l"; done; exit 0 ;;\n'
+		printf '  -h|--help) echo "usage: $0 [--lane <lane>|--list]（可选：$LANES）"; exit 0 ;;\n'
+		printf '  *) echo "usage: $0 [--lane <lane>]"; exit 2 ;;\n'
+		printf 'esac\n'
+		printf 'RC=0\n'
+		printf 'for l in "${SEL[@]}"; do\n'
+		printf '  bash "$GDIR/gates/$l.sh" || RC=1\n'
+		printf 'done\n'
 		printf 'echo "== gate rc=$RC =="\n'
 		printf 'exit "$RC"\n'
 	} >"$dir/gate.sh" || return 1
@@ -111,7 +146,8 @@ gen() { # gen <dir> <slug> <date> [--force] <lane...>
 
 	echo "[round-new] 生成 $dir"
 	echo "  - PLAN.md（lane 表骨架：$(printf '%s ' "${lanes[@]}")）"
-	echo "  - gate.sh（未填判据 ⇒ 恒红；填完再跑）"
+	echo "  - gates/_common.sh（共享库）+ gates/{$(printf '%s,' "${lanes[@]}" | sed 's/,$//')}.sh（逐 lane 入口）"
+	echo "  - gate.sh（薄调度器；未填判据 ⇒ 恒红，填完再跑）"
 }
 
 # ---------------- 自检 ----------------
@@ -127,6 +163,12 @@ selftest() {
 	chk "生成 gate.sh" '[ -f "$tmp/r1/gate.sh" ]'
 	chk "gate.sh 可执行" '[ -x "$tmp/r1/gate.sh" ]'
 	chk "gate.sh 语法" 'bash -n "$tmp/r1/gate.sh"'
+	chk "split 形态：gates/_common.sh" '[ -f "$tmp/r1/gates/_common.sh" ]'
+	chk "split 形态：gates/a.sh 可执行" '[ -x "$tmp/r1/gates/a.sh" ]'
+	chk "split 形态：gates/b.sh 可执行" '[ -x "$tmp/r1/gates/b.sh" ]'
+	chk "split 形态：入口各自引用 _common" 'grep -q "_common.sh" "$tmp/r1/gates/a.sh" && grep -q "lane_a" "$tmp/r1/gates/a.sh"'
+	chk "薄 gate.sh 内嵌 lane 函数（应为空）" '[ -z "$(grep -E "^lane_[a-z]+\(\)" "$tmp/r1/gate.sh")" ]'
+	chk "gate.sh --list 出 2 条" '[ "$(bash "$tmp/r1/gate.sh" --list | wc -l)" = 2 ]'
 	chk "PLAN 含两条 lane 行" '[ "$(grep -cE "^\| [ab] \| worker" "$tmp/r1/PLAN.md")" = 2 ]'
 	chk "PLAN 含 lane 表头" 'grep -q "| lane | 角色 | 文件边界 | gate 命令 |" "$tmp/r1/PLAN.md"'
 
@@ -135,6 +177,10 @@ selftest() {
 	bash "$tmp/r1/gate.sh" --lane a >"$tmp/a.out" 2>&1 || rc=$?
 	chk "空门 lane a 判红" '[ "$rc" = 1 ]'
 	chk "空门报「未填写判据」" 'grep -q "未填写判据" "$tmp/a.out"'
+	rc=0
+	bash "$tmp/r1/gates/a.sh" >"$tmp/ga.out" 2>&1 || rc=$?
+	chk "空门 gates/a.sh 判红" '[ "$rc" = 1 ]'
+	chk "空门 gates/a.sh 报「未填写判据」" 'grep -q "未填写判据" "$tmp/ga.out"'
 	rc=0
 	bash "$tmp/r1/gate.sh" >"$tmp/all.out" 2>&1 || rc=$?
 	chk "空门无参也判红" '[ "$rc" = 1 ]'

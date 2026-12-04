@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1233
+- 报告总数：1238
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -19,13 +19,13 @@
 | `t82` | 27 | `t82-0002-smmu-smr-20261204.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `mobian` | 23 | `mobian-ci-check-20261204.md` |
+| `bot` | 21 | `bot-review-sweep-20261205.md` |
+| `d10` | 21 | `d10-monitor-20261205.md` |
 | `doc` | 21 | `doc-health-list-20261130.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
-| `bot` | 20 | `bot-review-key-migration-20261204.md` |
-| `d10` | 20 | `d10-monitor-20261204-a.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
-| `device` | 16 | `device-deployed-gate-20261204.md` |
+| `device` | 17 | `device-reboot-verify-20261205.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
@@ -167,6 +167,7 @@
 | `v4l2loopback` | 2 | `v4l2loopback-73-upgrade-20261112.md` |
 | `vk127` | 2 | `vk127-sampling-20261017.md` |
 | `vk163` | 2 | `vk163-modular-20261026.md` |
+| `wcn7861` | 2 | `wcn7861-bt-driver-20261205.md` |
 | `wd` | 2 | `wd-net-baseline-20261011.md` |
 | `BOUNDARY` | 1 | `BOUNDARY-2026-10-10-clean-base.md` |
 | `Q24` | 1 | `Q24-Q28-INDEX.md` |
@@ -282,6 +283,7 @@
 | `reports` | 1 | `reports-index-backfill-20261127.md` |
 | `resource` | 1 | `resource-revue-20261119.md` |
 | `rime` | 1 | `rime-completer-userdir-20261124.md` |
+| `round` | 1 | `round-gate-split-20261205.md` |
 | `round4` | 1 | `round4-verification-20261203.md` |
 | `round9` | 1 | `round9-verification-20261204.md` |
 | `shellcheck` | 1 | `shellcheck-fix-20261120.md` |
@@ -326,7 +328,6 @@
 | `vk199` | 1 | `vk199-5001-persist-20261129.md` |
 | `vk200` | 1 | `vk200-preserve-mask-20261204.md` |
 | `warn` | 1 | `warn-remediation-20261125.md` |
-| `wcn7861` | 1 | `wcn7861-bt-binding-device-20261204.md` |
 | `wifi` | 1 | `wifi-scan-stale-20261019.md` |
 | `woa` | 1 | `woa-gunyah-survey-20261024.md` |
 | `zh` | 1 | `zh-ime-touch-chinese-20261020.md` |
@@ -715,6 +716,54 @@
 - `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
 - `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
 
+## `bot`（21）
+
+- `bot-review-sweep-20261205.md` — 机器人评审全扫 · 2026-12-05（第十五轮 lane b，只读常设全扫）
+- `bot-review-key-migration-20261204.md` — lane c —— bot-review「key 迁移债」收敛（2026-12-04 第十四轮）
+- `bot-review-series-backfill-20261204.md` — 机器人评审 G4：按 patchwork 全量 series 反查（lane D，2026-12-04）
+- `bot-review-sweep-20261204-b.md` — 机器人评审全扫 —— f 轮（2026-12-04，lane B）
+- `bot-review-sweep-20261204-c.md` — 机器人评审全扫 · 2026-12-04（g 轮 / 第八轮 lane A）
+- `bot-review-sweep-20261204-d.md` — 机器人评审全扫 · 2026-12-04（d 轮 / 第九轮 lane A · A2）
+- `bot-review-sweep-20261204-e.md` — 机器人评审全扫 · 2026-12-04（e 轮 / 第十轮 lane D · reviewer）
+- `bot-review-sweep-20261204-f.md` — 机器人评审全扫 · 2026-12-04（f 轮 / reviewer）
+- `bot-review-sweep-20261204-g.md` — 机器人评审全扫 · 2026-12-04（g 轮 / 第十二轮 lane C 续）
+- `bot-review-sweep-20261204-h.md` — 机器人评审全扫 · 2026-12-04（h 轮 / 第十三轮 lane b 续）
+- `bot-review-sweep-20261204-i.md` — 机器人评审全扫 · 2026-12-04（i 轮 / 第十四轮 lane b）
+- `bot-review-sweep-20261204.md` — 机器人评审全扫 —— e 轮（2026-12-04，lane B）
+- `bot-review-tooling-20261204.md` — bot-review-check 工具改造 —— net_get 空 body 文案 + key 迁移债机检开关（2026-12-04，lane A / A3）
+- `bot-review-sweep-20261203-b.md` — 机器人评审全扫 —— b 轮（2026-12-03，工具修复后复扫 + 覆盖缺口补核）
+- `bot-review-sweep-20261203-c.md` — 机器人评审全扫 —— c 轮（2026-12-03，key 迁移债读数 + 逐条判真伪）
+- `bot-review-sweep-20261203-d.md` — 机器人评审全扫 —— d 轮（2026-12-03，lane C，key 迁移债收敛 + [High] 源码级复核）
+- `bot-review-sweep-20261203.md` — 机器人评审全扫（2026-12-03）—— `scripts/bot-review-check.py` 全系列读数 + 判真伪
+- `bot-lowrisk-fixes-20261202-b.md` — 机器人评审低风险清账（第二轮）—— v4 之后的 3 条 Low（2026-12-02）
+- `bot-review-backlog-fixes-20261202.md` — 机器人历史评审清账 —— 4 件待办处置（2026-12-02）
+- `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
+- `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
+
+## `d10`（21）
+
+- `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
+- `d10-monitor-20261204-a.md` — D10 通信只读巡检 · 2026-12-04（a 轮 / 第六轮 lane A）
+- `d10-monitor-20261204-b.md` — D10 通信只读巡检 · 2026-12-04（b 轮 / 第七轮 lane A）
+- `d10-monitor-20261204-c.md` — D10 通信只读巡检 · 2026-12-04（c 轮 / 第八轮 lane A）
+- `d10-monitor-20261204-d.md` — D10 通信只读巡检 · 2026-12-04（d 轮 / 第九轮 lane A）
+- `d10-monitor-20261204-e.md` — D10 通信只读巡检 · 2026-12-04（e 轮 / 第十轮 lane C）
+- `d10-monitor-20261204-f.md` — D10 通信只读巡检 · 2026-12-04（f 轮 / 第十轮 lane C 续）
+- `d10-monitor-20261204-g.md` — D10 通信只读巡检 · 2026-12-04（g 轮 / 第十二轮 lane C）
+- `d10-monitor-20261204-h.md` — D10 通信只读巡检 · 2026-12-04（h 轮 / 第十三轮 lane b）
+- `d10-monitor-20261204-i.md` — D10 通信只读巡检 · 2026-12-04（i 轮 / 第十四轮 lane b）
+- `d10-monitor-20261203-b.md` — D10 通信只读巡检 · 2026-12-03（b 轮）
+- `d10-monitor-20261203-c.md` — D10 通信只读巡检 · 2026-12-03（c 轮）
+- `d10-monitor-20261203-d.md` — D10 通信只读巡检 · 2026-12-03（d 轮）
+- `d10-monitor-20261203-e.md` — D10 通信只读巡检 · 2026-12-03（e 轮）
+- `d10-monitor-20261203-f.md` — D10 通信只读巡检 · 2026-12-03（f 轮）
+- `d10-monitor-20261202-b.md` — D10 通信只读巡检 · 2026-12-02（b 轮）—— IMAP 面闭环
+- `d10-monitor-20261202-c.md` — D10 通信只读巡检 · 2026-12-02（c 轮，第三窗口）
+- `d10-monitor-20261202-d.md` — D10 通信只读巡检 · 2026-12-02（d 轮）
+- `d10-monitor-20261202.md` — D10 通信只读巡检 · 2026-12-02（a 轮）
+- `d10-monitor-20261201-b.md` — D10 通信只读巡检 b 轮 · 2026-12-01（读数窗口 `2026-12-01T00:2xZ → 00:55Z`，即上轮增量表之后）
+- `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
+
 ## `doc`（21）
 
 - `doc-health-list-20261130.md` — 文档/工具卫生清单 — 2026-11-30（只读巡检；**只出清单，未改任何其它文件**）
@@ -762,52 +811,6 @@
 - `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
 - `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
 
-## `bot`（20）
-
-- `bot-review-key-migration-20261204.md` — lane c —— bot-review「key 迁移债」收敛（2026-12-04 第十四轮）
-- `bot-review-series-backfill-20261204.md` — 机器人评审 G4：按 patchwork 全量 series 反查（lane D，2026-12-04）
-- `bot-review-sweep-20261204-b.md` — 机器人评审全扫 —— f 轮（2026-12-04，lane B）
-- `bot-review-sweep-20261204-c.md` — 机器人评审全扫 · 2026-12-04（g 轮 / 第八轮 lane A）
-- `bot-review-sweep-20261204-d.md` — 机器人评审全扫 · 2026-12-04（d 轮 / 第九轮 lane A · A2）
-- `bot-review-sweep-20261204-e.md` — 机器人评审全扫 · 2026-12-04（e 轮 / 第十轮 lane D · reviewer）
-- `bot-review-sweep-20261204-f.md` — 机器人评审全扫 · 2026-12-04（f 轮 / reviewer）
-- `bot-review-sweep-20261204-g.md` — 机器人评审全扫 · 2026-12-04（g 轮 / 第十二轮 lane C 续）
-- `bot-review-sweep-20261204-h.md` — 机器人评审全扫 · 2026-12-04（h 轮 / 第十三轮 lane b 续）
-- `bot-review-sweep-20261204-i.md` — 机器人评审全扫 · 2026-12-04（i 轮 / 第十四轮 lane b）
-- `bot-review-sweep-20261204.md` — 机器人评审全扫 —— e 轮（2026-12-04，lane B）
-- `bot-review-tooling-20261204.md` — bot-review-check 工具改造 —— net_get 空 body 文案 + key 迁移债机检开关（2026-12-04，lane A / A3）
-- `bot-review-sweep-20261203-b.md` — 机器人评审全扫 —— b 轮（2026-12-03，工具修复后复扫 + 覆盖缺口补核）
-- `bot-review-sweep-20261203-c.md` — 机器人评审全扫 —— c 轮（2026-12-03，key 迁移债读数 + 逐条判真伪）
-- `bot-review-sweep-20261203-d.md` — 机器人评审全扫 —— d 轮（2026-12-03，lane C，key 迁移债收敛 + [High] 源码级复核）
-- `bot-review-sweep-20261203.md` — 机器人评审全扫（2026-12-03）—— `scripts/bot-review-check.py` 全系列读数 + 判真伪
-- `bot-lowrisk-fixes-20261202-b.md` — 机器人评审低风险清账（第二轮）—— v4 之后的 3 条 Low（2026-12-02）
-- `bot-review-backlog-fixes-20261202.md` — 机器人历史评审清账 —— 4 件待办处置（2026-12-02）
-- `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
-- `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
-
-## `d10`（20）
-
-- `d10-monitor-20261204-a.md` — D10 通信只读巡检 · 2026-12-04（a 轮 / 第六轮 lane A）
-- `d10-monitor-20261204-b.md` — D10 通信只读巡检 · 2026-12-04（b 轮 / 第七轮 lane A）
-- `d10-monitor-20261204-c.md` — D10 通信只读巡检 · 2026-12-04（c 轮 / 第八轮 lane A）
-- `d10-monitor-20261204-d.md` — D10 通信只读巡检 · 2026-12-04（d 轮 / 第九轮 lane A）
-- `d10-monitor-20261204-e.md` — D10 通信只读巡检 · 2026-12-04（e 轮 / 第十轮 lane C）
-- `d10-monitor-20261204-f.md` — D10 通信只读巡检 · 2026-12-04（f 轮 / 第十轮 lane C 续）
-- `d10-monitor-20261204-g.md` — D10 通信只读巡检 · 2026-12-04（g 轮 / 第十二轮 lane C）
-- `d10-monitor-20261204-h.md` — D10 通信只读巡检 · 2026-12-04（h 轮 / 第十三轮 lane b）
-- `d10-monitor-20261204-i.md` — D10 通信只读巡检 · 2026-12-04（i 轮 / 第十四轮 lane b）
-- `d10-monitor-20261203-b.md` — D10 通信只读巡检 · 2026-12-03（b 轮）
-- `d10-monitor-20261203-c.md` — D10 通信只读巡检 · 2026-12-03（c 轮）
-- `d10-monitor-20261203-d.md` — D10 通信只读巡检 · 2026-12-03（d 轮）
-- `d10-monitor-20261203-e.md` — D10 通信只读巡检 · 2026-12-03（e 轮）
-- `d10-monitor-20261203-f.md` — D10 通信只读巡检 · 2026-12-03（f 轮）
-- `d10-monitor-20261202-b.md` — D10 通信只读巡检 · 2026-12-02（b 轮）—— IMAP 面闭环
-- `d10-monitor-20261202-c.md` — D10 通信只读巡检 · 2026-12-02（c 轮，第三窗口）
-- `d10-monitor-20261202-d.md` — D10 通信只读巡检 · 2026-12-02（d 轮）
-- `d10-monitor-20261202.md` — D10 通信只读巡检 · 2026-12-02（a 轮）
-- `d10-monitor-20261201-b.md` — D10 通信只读巡检 b 轮 · 2026-12-01（读数窗口 `2026-12-01T00:2xZ → 00:55Z`，即上轮增量表之后）
-- `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
-
 ## `gunyah`（20）
 
 - `gunyah-daily-line-20261126.md` — Gunyah 进「日常线」的可行性裁决（2026-11-26，lane G）
@@ -853,8 +856,9 @@
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
-## `device`（16）
+## `device`（17）
 
+- `device-reboot-verify-20261205.md` — 双 DM 修复后首次重启复验（lane d）— 2026-12-05 06:0x
 - `device-deployed-gate-20261204.md` — 设备部署门：设备上跑的必须是「进度最新且功能最全」的那一版（2026-12-04，第十一轮 lane G）
 - `device-frame-20261204.md` — D5 收尾：设备只读回归 screenshot / topbar-color 两项红的真因 = 屏 DPMS=Off（空闲熄屏），并修掉唤醒助手自身两个缺陷
 - `device-regression-topbar-orientation-20261203.md` — device-regression 顶栏颜色判据改成方向自适应（假 FAIL 修正）
@@ -1871,6 +1875,11 @@
 - `vk163-modular-20261026.md` — vk163 — 驱动模块化在 7.3 日常线落地（上机验证通过）
 - `vk163-por-boot-latency-20261026.md` — vk163 真 POR 冷起：启动时延拆解与两处修复（2026-10-26）
 
+## `wcn7861`（2）
+
+- `wcn7861-bt-driver-20261205.md` — WCN7861 蓝牙驱动侧上游 consumer：现查 + 最小补丁 + 三门（第十五轮 lane e，只备料不投）
+- `wcn7861-bt-binding-device-20261204.md` — wcn7861-bt binding：机械门 + 零写盘上机 + 邮件草稿（第十四轮 lane g）
+
 ## `wd`（2）
 
 - `wd-net-baseline-20261011.md` — Waydroid 容器网络 (A) 基线 — 日常内核下容器出网可达（2026-10-11）
@@ -2332,6 +2341,10 @@
 
 - `rime-completer-userdir-20261124.md` — Rime completer 的 user-data：真因、`deployment_tasks.cc:90` 语义、修复与免触摸验证（2026-11-24 D3 主机侧）
 
+## `round`（1）
+
+- `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
+
 ## `round4`（1）
 
 - `round4-verification-20261203.md` — 第四轮独立复核（reviewer，只读）— 2026-12-03
@@ -2507,10 +2520,6 @@
 ## `warn`（1）
 
 - `warn-remediation-20261125.md` — 收尾 WARN 治理（2026-11-25 晚）—— 6 条 → 3 条，每条都给复现/取舍
-
-## `wcn7861`（1）
-
-- `wcn7861-bt-binding-device-20261204.md` — wcn7861-bt binding：机械门 + 零写盘上机 + 邮件草稿（第十四轮 lane g）
 
 ## `wifi`（1）
 

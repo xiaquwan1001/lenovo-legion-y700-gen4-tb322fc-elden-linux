@@ -1,0 +1,12 @@
+[2026-12-05 06:06:12] == device-ctl wait-ssh 20 ==
+[2026-12-05 06:06:12] ssh -n root@192.168.7.1 :: echo up
+[2026-12-05 06:06:12] == device-ctl ssh ps -eo comm ==
+[2026-12-05 06:06:12] ssh -n root@192.168.7.1 :: ps -eo comm
+[2026-12-05 06:06:12] == device-ctl ssh systemctl --failed --no-legend | wc -l ==
+[2026-12-05 06:06:12] ssh -n root@192.168.7.1 :: systemctl --failed --no-legend | wc -l
+[2026-12-05 06:06:12] == device-ctl windows  ==
+[2026-12-05 06:06:12] ssh -n root@192.168.7.1 :: command -v wlrctl >/dev/null 2>&1 || { echo 'device-ctl: 设备端缺 wlrctl（应有 /usr/bin/wlrctl）' >&2; exit 127; }; setpriv --reuid=1001 --regid=1001 --init-groups env HOME=/run/user/1001 XDG_RUNTIME_DIR=/run/user/1001 WAYLAND_DISPLAY=wayland-0 YDOTOOL_SOCKET=/run/user/1001/.ydotool_socket wlrctl toplevel list
+[2026-12-05 06:06:12] == device-ctl grab /home/xuqianhui/y700-elden/reports/d-reboot-20261205/regression/20261205-060612/grab.png ==
+[2026-12-05 06:06:12] ssh -n root@192.168.7.1 :: setpriv --reuid=1001 --regid=1001 --init-groups env HOME=/run/user/1001 XDG_RUNTIME_DIR=/run/user/1001 WAYLAND_DISPLAY=wayland-0 YDOTOOL_SOCKET=/run/user/1001/.ydotool_socket bash -c 'R=$1; grim "$R" || { ydotool mousemove -- 520 520; ydotool mousemove -- 480 480; sleep 1; grim "$R"; }; test -s "$R"' _ /tmp/device-ctl-grab-368107.png
+[2026-12-05 06:06:13] scp root@192.168.7.1:/tmp/device-ctl-grab-368107.png /home/xuqianhui/y700-elden/reports/d-reboot-20261205/regression/20261205-060612/grab.png
+[2026-12-05 06:06:13] ssh -n root@192.168.7.1 :: rm -f /tmp/device-ctl-grab-368107.png

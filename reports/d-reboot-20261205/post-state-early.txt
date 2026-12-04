@@ -1,0 +1,24 @@
+# post-state early @ host 2026-12-05T06:05:40+08:00 epoch=1796421940
+boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+uptime_s=21
+booted_at=2026-12-05 06:05:19
+uname_r=7.3.6-debug-vk189-suspend-ga6726a2def8f
+cmdline=console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal androidboot.force_normal_boot=1 silent_boot.mode=nonsilent
+gdm_greeter_count=0
+gnome_session_shutdown_count=0
+dm_is_enabled=alias
+dm_link=/usr/lib/systemd/system/greetd.service
+gdm_is_enabled=masked
+gdm3_is_enabled=masked
+gdm_state=inactive
+gdm3_state=inactive
+greetd_is_enabled=enabled
+greetd_state=active
+gdm_proc=0
+phoc_proc=1
+phosh_proc=1
+dsi_status=connected
+failed_units=0
+is_system_running=starting
+boot_list= -1 6d3404d2e8ad492eb1520a177154f330 Thu 2026-11-05 23:40:21 CST Sat 2026-12-05 06:05:34 CST|  0 c9260ac5b051429f8a31d9b4df81c9ba Thu 2026-11-05 23:40:21 CST Sat 2026-12-05 06:05:41 CST|
+session_c1=Service=greetd 

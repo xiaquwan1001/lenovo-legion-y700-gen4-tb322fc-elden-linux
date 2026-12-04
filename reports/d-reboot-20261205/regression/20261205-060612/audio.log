@@ -1,0 +1,61 @@
+[lock] acquired（1 pid=371957）
+E 06:05:46.271539             mod.rt ../src/modules/module-rt.c:295:pw_rtkit_bus_get: Failed to connect to session bus: Failed to connect to socket /run/user/0/bus: 权限不够
+PipeWire 'pipewire-0' [1.6.11, xuqianhui1001@elden, cookie:2562639152]
+ └─ Clients:
+        33. pipewire                            [1.6.11, xuqianhui1001@elden, pid:1749]
+        35. WirePlumber                         [1.6.11, xuqianhui1001@elden, pid:1746]
+        48. WirePlumber [client]                [1.6.11, xuqianhui1001@elden, pid:1746]
+        75. Phone Shell 音量控制            [1.6.11, xuqianhui1001@elden, pid:1863]
+        76. GNOME Volume Control Media Keys     [1.6.11, xuqianhui1001@elden, pid:2702]
+        77. xdg-desktop-portal                  [1.6.11, xuqianhui1001@elden, pid:3153]
+        78. Droidloom volume                    [1.6.11, xuqianhui1001@elden, pid:5215]
+        79. wpctl                               [1.6.11, xuqianhui1001@elden, pid:6744]
+
+Audio
+ ├─ Devices:
+ │      49. 内置音频                        [alsa]
+ │  
+ ├─ Sinks:
+ │  *   50. 内置音频 Speaker playback       [vol: 0.04]
+ │  
+ ├─ Sources:
+ │  *   51. 内置音频 Internal analog microphone (WCD939x AMIC1) [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Video
+ ├─ Devices:
+ │      44. Iris Encoder                        [v4l2]
+ │      45. Iris Decoder                        [v4l2]
+ │      52. Qualcomm Camera Subsystem           [v4l2]
+ │      53. Qualcomm Camera Subsystem           [v4l2]
+ │      54. Qualcomm Camera Subsystem           [v4l2]
+ │      55. Qualcomm Camera Subsystem           [v4l2]
+ │      56. Qualcomm Camera Subsystem           [v4l2]
+ │      57. Qualcomm Camera Subsystem           [v4l2]
+ │      58. Qualcomm Camera Subsystem           [v4l2]
+ │      59. Qualcomm Camera Subsystem           [v4l2]
+ │      60. Qualcomm Camera Subsystem           [v4l2]
+ │      61. Qualcomm Camera Subsystem           [v4l2]
+ │      62. Qualcomm Camera Subsystem           [v4l2]
+ │      63. Qualcomm Camera Subsystem           [v4l2]
+ │      64. Qualcomm Camera Subsystem           [v4l2]
+ │      65. Qualcomm Camera Subsystem           [v4l2]
+ │      66. Qualcomm Camera Subsystem           [v4l2]
+ │      67. Qualcomm Camera Subsystem           [v4l2]
+ │      68. Qualcomm Camera Subsystem           [v4l2]
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+ └─ Default Configured Devices:
+         1. Audio/Source  alsa_input.platform-sound.HiFi__Mic__source
+--> [PASS] Sink 含 Speaker: 50. 内置音频 Speaker playback       [vol: 0.04]

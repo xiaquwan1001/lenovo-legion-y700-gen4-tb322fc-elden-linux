@@ -1,0 +1,33 @@
+# 2026-12-05 lane e — 查重（lore + patchwork），全部 --noproxy '*' 口径
+# lore：lore 已上 Anubis PoW，curl 直取恒 403（PITFALLS #444），故用仓内既有解挑战脚本
+#   命令：python3 ~/.local/bin/lore-query.py 'https://lore.kernel.org/all/?q=<kw>'
+# patchwork：curl -s --noproxy '*' 'https://patchwork.kernel.org/api/1.2/patches/?q=<kw>&project=395&per_page=100'
+
+lore /all              q=wcn7861  => 3 命中
+    * [PATCH v2 2/2] arm64: dts: qcom: sm8750: Add Lenovo Legion Y700 Gen4 | Pengyu Luo
+    * [PATCH 2/2] arm64: dts: qcom: sm8750: Add Lenovo Legion Y700 Gen4 | Pengyu Luo
+    * support for WCN7880/WCN7881? | Pengyu Luo
+lore /linux-bluetooth  q=wcn7861  => HTTP 404（public-inbox 无结果页 ⇒ 0 命中）
+
+lore /all              q=wcn7862  => HTTP 404（public-inbox 无结果页 ⇒ 0 命中）
+lore /linux-bluetooth  q=wcn7862  => HTTP 404（public-inbox 无结果页 ⇒ 0 命中）
+
+lore /all              q=brhbtfw  => HTTP 404（public-inbox 无结果页 ⇒ 0 命中）
+lore /linux-bluetooth  q=brhbtfw  => HTTP 404（public-inbox 无结果页 ⇒ 0 命中）
+
+# patchwork project=395 (bluetooth)，q 只匹配补丁标题 ⇒ 另跑 wcn7850 作阳性对照
+#   命令：curl -s --noproxy '*' 'https://patchwork.kernel.org/api/1.2/<ep>/?q=<kw>&project=395&per_page=100' | python3 -c 'import json,sys;print(len(json.load(sys.stdin)))'
+patchwork patches q=wcn7861  => 0 命中
+patchwork covers  q=wcn7861  => 0 命中
+
+patchwork patches q=wcn7862  => 0 命中
+patchwork covers  q=wcn7862  => 0 命中
+
+patchwork patches q=brhbtfw  => 0 命中
+patchwork covers  q=brhbtfw  => 0 命中
+
+patchwork patches q=wcn7850  => 53 命中（阳性对照）
+patchwork covers  q=wcn7850  => 13 命中（阳性对照）
+
+sashiko-bot：lore 命中作者均为 Pengyu Luo（[PATCH 2/2] arm64: dts: qcom: sm8750: Add Lenovo Legion Y700 Gen4 及其 v2 重投）
+与 1 封 'support for WCN7880/WCN7881?' 提问；无 sashiko-bot 回帖，无需剔除。

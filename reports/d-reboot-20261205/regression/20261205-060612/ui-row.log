@@ -1,0 +1,1 @@
+未跑：--ui 才跑（会开 cc、约 1–2 分钟；判据 = scripts/gtk4-row-probe.sh --row 蓝牙 的 rc）

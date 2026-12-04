@@ -1,0 +1,1431 @@
+# 观察窗：从 ssh 回来（epoch 1796421964）起，每轮真实 ssh 采样 journal / 进程 / DSI
+sample=1 host_epoch=1796421963 uptime_s=44
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=starting
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 29s]
+sample=2 host_epoch=1796421963 uptime_s=44
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=starting
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 29s]
+sample=3 host_epoch=1796421963 uptime_s=44
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=starting
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 29s]
+sample=4 host_epoch=1796421964 uptime_s=45
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=starting
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 30s]
+sample=5 host_epoch=1796421964 uptime_s=45
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=starting
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 30s]
+sample=6 host_epoch=1796421964 uptime_s=45
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=starting
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 30s]
+sample=7 host_epoch=1796421965 uptime_s=46
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=starting
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 31s]
+sample=8 host_epoch=1796421965 uptime_s=46
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=starting
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 31s]
+sample=9 host_epoch=1796421965 uptime_s=46
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=starting
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 32s]
+sample=10 host_epoch=1796421966 uptime_s=47
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=starting
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 32s]
+sample=11 host_epoch=1796421966 uptime_s=47
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=starting
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 32s]
+sample=12 host_epoch=1796421966 uptime_s=47
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=starting
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 33s]
+sample=13 host_epoch=1796421967 uptime_s=48
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=starting
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 33s]
+sample=14 host_epoch=1796421967 uptime_s=48
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 33s]
+sample=15 host_epoch=1796421968 uptime_s=49
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 34s]
+sample=16 host_epoch=1796421968 uptime_s=49
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 34s]
+sample=17 host_epoch=1796421998 uptime_s=49
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 35s]
+sample=18 host_epoch=1796421999 uptime_s=50
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 35s]
+sample=19 host_epoch=1796421999 uptime_s=50
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 35s]
+sample=20 host_epoch=1796421999 uptime_s=50
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 36s]
+sample=21 host_epoch=1796422000 uptime_s=51
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 36s]
+sample=22 host_epoch=1796422000 uptime_s=51
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 36s]
+sample=23 host_epoch=1796422000 uptime_s=51
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 37s]
+sample=24 host_epoch=1796422001 uptime_s=52
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 37s]
+sample=25 host_epoch=1796422001 uptime_s=52
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 37s]
+sample=26 host_epoch=1796422002 uptime_s=53
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 38s]
+sample=27 host_epoch=1796422002 uptime_s=53
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 38s]
+sample=28 host_epoch=1796422002 uptime_s=53
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 39s]
+sample=29 host_epoch=1796422003 uptime_s=54
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 39s]
+sample=30 host_epoch=1796422003 uptime_s=54
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 39s]
+sample=31 host_epoch=1796422003 uptime_s=54
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 40s]
+sample=32 host_epoch=1796422004 uptime_s=55
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 40s]
+sample=33 host_epoch=1796422004 uptime_s=55
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 40s]
+sample=34 host_epoch=1796422004 uptime_s=55
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 41s]
+sample=35 host_epoch=1796422005 uptime_s=56
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 41s]
+sample=36 host_epoch=1796422005 uptime_s=56
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 41s]
+sample=37 host_epoch=1796422005 uptime_s=56
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 42s]
+sample=38 host_epoch=1796422006 uptime_s=57
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 42s]
+sample=39 host_epoch=1796422006 uptime_s=57
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 42s]
+sample=40 host_epoch=1796422006 uptime_s=57
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 43s]
+sample=41 host_epoch=1796422007 uptime_s=58
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 43s]
+sample=42 host_epoch=1796422007 uptime_s=58
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 44s]
+sample=43 host_epoch=1796422008 uptime_s=59
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 44s]
+sample=44 host_epoch=1796422008 uptime_s=59
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 44s]
+sample=45 host_epoch=1796422008 uptime_s=59
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 45s]
+sample=46 host_epoch=1796422009 uptime_s=60
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 45s]
+sample=47 host_epoch=1796422009 uptime_s=60
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 45s]
+sample=48 host_epoch=1796422009 uptime_s=60
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 46s]
+sample=49 host_epoch=1796422010 uptime_s=61
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 46s]
+sample=50 host_epoch=1796422010 uptime_s=61
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 46s]
+sample=51 host_epoch=1796422011 uptime_s=62
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 47s]
+sample=52 host_epoch=1796422011 uptime_s=62
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 47s]
+sample=53 host_epoch=1796422011 uptime_s=62
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 48s]
+sample=54 host_epoch=1796422012 uptime_s=63
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 48s]
+sample=55 host_epoch=1796422012 uptime_s=63
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 48s]
+sample=56 host_epoch=1796422012 uptime_s=63
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 49s]
+sample=57 host_epoch=1796422013 uptime_s=64
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 49s]
+sample=58 host_epoch=1796422013 uptime_s=64
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 49s]
+sample=59 host_epoch=1796422014 uptime_s=65
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 50s]
+sample=60 host_epoch=1796422014 uptime_s=65
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 50s]
+sample=61 host_epoch=1796422014 uptime_s=65
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 51s]
+sample=62 host_epoch=1796422015 uptime_s=66
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 51s]
+sample=63 host_epoch=1796422015 uptime_s=66
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 51s]
+sample=64 host_epoch=1796422015 uptime_s=66
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 52s]
+sample=65 host_epoch=1796422016 uptime_s=67
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 52s]
+sample=66 host_epoch=1796422016 uptime_s=67
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 53s]
+sample=67 host_epoch=1796422017 uptime_s=68
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 53s]
+sample=68 host_epoch=1796422017 uptime_s=68
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 53s]
+sample=69 host_epoch=1796422017 uptime_s=68
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 54s]
+sample=70 host_epoch=1796422018 uptime_s=69
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 54s]
+sample=71 host_epoch=1796422018 uptime_s=69
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 54s]
+sample=72 host_epoch=1796422018 uptime_s=69
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 55s]
+sample=73 host_epoch=1796422019 uptime_s=70
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 55s]
+sample=74 host_epoch=1796422019 uptime_s=70
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 55s]
+sample=75 host_epoch=1796422020 uptime_s=71
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 56s]
+sample=76 host_epoch=1796422020 uptime_s=71
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 56s]
+sample=77 host_epoch=1796422020 uptime_s=71
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 57s]
+sample=78 host_epoch=1796422021 uptime_s=72
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 57s]
+sample=79 host_epoch=1796422021 uptime_s=72
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 57s]
+sample=80 host_epoch=1796422022 uptime_s=73
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 58s]
+sample=81 host_epoch=1796422022 uptime_s=73
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 58s]
+sample=82 host_epoch=1796422022 uptime_s=73
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 59s]
+sample=83 host_epoch=1796422023 uptime_s=74
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 59s]
+sample=84 host_epoch=1796422023 uptime_s=74
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 59s]
+sample=85 host_epoch=1796422023 uptime_s=74
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 60s]
+sample=86 host_epoch=1796422024 uptime_s=75
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 60s]
+sample=87 host_epoch=1796422024 uptime_s=75
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 61s]
+sample=88 host_epoch=1796422025 uptime_s=76
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 61s]
+sample=89 host_epoch=1796422025 uptime_s=76
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 61s]
+sample=90 host_epoch=1796422025 uptime_s=76
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 62s]
+sample=91 host_epoch=1796422026 uptime_s=77
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 62s]
+sample=92 host_epoch=1796422026 uptime_s=77
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 62s]
+sample=93 host_epoch=1796422027 uptime_s=78
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 63s]
+sample=94 host_epoch=1796422027 uptime_s=78
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 63s]
+sample=95 host_epoch=1796422028 uptime_s=79
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 64s]
+sample=96 host_epoch=1796422028 uptime_s=79
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 64s]
+sample=97 host_epoch=1796422028 uptime_s=79
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 65s]
+sample=98 host_epoch=1796422029 uptime_s=80
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 65s]
+sample=99 host_epoch=1796422029 uptime_s=80
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 65s]
+sample=100 host_epoch=1796422030 uptime_s=81
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 66s]
+sample=101 host_epoch=1796422030 uptime_s=81
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 66s]
+sample=102 host_epoch=1796422030 uptime_s=81
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 67s]
+sample=103 host_epoch=1796422031 uptime_s=82
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 67s]
+sample=104 host_epoch=1796422031 uptime_s=82
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 67s]
+sample=105 host_epoch=1796422031 uptime_s=82
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 68s]
+sample=106 host_epoch=1796422032 uptime_s=83
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 68s]
+sample=107 host_epoch=1796422032 uptime_s=83
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 69s]
+sample=108 host_epoch=1796422033 uptime_s=84
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 69s]
+sample=109 host_epoch=1796422033 uptime_s=84
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 0s，窗内已 69s]
+sample=110 host_epoch=1796422033 uptime_s=84
+  boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+  gdm_greeter_total=0
+  gnome_shutdown_total=0
+  last_10s_gdm_greeter=0
+  last_10s_gnome_shutdown=0
+  gdm_proc=0
+  phoc=1 phosh=1
+  dsi=connected
+  failed=0
+  is_system_running=running
+  active_greeter_sessions=4
+  [host 采样耗时 1s，窗内已 70s]

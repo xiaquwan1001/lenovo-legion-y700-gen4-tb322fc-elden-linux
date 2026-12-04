@@ -1,0 +1,5 @@
+apply_rc	0
+checkpatch_errors	0
+build_rc	0
+hci_state	SKIP(one-line of_device_id 不出整核 boot 件；第十四轮零写盘上机已有 hci0 UP RUNNING + brhbtfw20.tlv/brhbtnv20.bin 读数作旁证)
+firmware	brhbtfw20.tlv/brhbtnv20.bin (第十四轮 device read, 本轮未复测)

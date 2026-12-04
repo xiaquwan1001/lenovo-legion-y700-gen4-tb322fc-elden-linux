@@ -1,0 +1,10 @@
+# 2026-12-05 lane e — apply 门
+# 判据树 = pristine v7.4-rc5 fe6ff8d5d675c01793b9f051d16055dd4aa75244（worktree /tmp/wt-rc5-e，对象库 = /home/xuqianhui/y700-elden/geekidos-linux）
+
+## 正向前置 check（干净树 /tmp/wt-rc5-check，独立 worktree）
+$ git -C /tmp/wt-rc5-check apply --check /home/xuqianhui/y700-elden/patches/upstream/wcn7861-bt-driver-20261205/0001-Bluetooth-hci_qca-add-WCN7861.patch
+apply_check_rc=0
+
+## 构建树 /tmp/wt-rc5-e 已 apply（构建用），反向 check 证明 hunk 逐字节一致
+$ git -C /tmp/wt-rc5-e apply -R --check <abs patch>
+reverse_apply_check_rc=0

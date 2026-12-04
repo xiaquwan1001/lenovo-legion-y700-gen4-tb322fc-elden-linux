@@ -17,6 +17,14 @@
 - **内核基线**：`clean/base`（= vk64 内核源 `d02658e63`，tag `baseline/clean-base`）为唯一功能基线；分界与旧树处置见归档。
 - **boot_b 形态 / 上机纪律 / 归因分层**：只在 `DEVICE/README.md` §1.1、`PITFALLS` #3/#115 维护，本文件不复述。
 
+- **★2026-12-05 第十五轮（5 lane，gate a–e 全 rc=0；账 = `.pi/plans/2026-12-05-第十五轮-门禁拆分与上机复验/`）**：
+  - 门禁拆分工具化（`scripts/round-gate-split.sh` + `round-new.sh` 产 split 形态；十四轮 7 lane 拆分前后 rc 7/7 一致）= `reports/round-gate-split-20261205.md`。
+  - 双 DM 修复**跨重启成立**（gdm-greeter 84→0、`--quick` 8P/0F/2S）= `reports/device-reboot-verify-20261205.md`。
+  - WCN7861 **驱动侧 consumer 备料**（1 行 `qcom,wcn7861-bt`，四树 grep 0/0、lore 3/0、patchwork 0）= `reports/wcn7861-bt-driver-20261205.md`。
+  - D10 通信（人类 2 条 = M10 Applied `6b032524be1` + aw86927 `Tested-by`）= `reports/d10-monitor-20261205.md`。
+  - bot 全扫 64/64、未处理 0（纯覆盖债）= `reports/bot-review-sweep-20261205.md`。
+  - **下一步**：WCN7861 binding+driver 待用户批准后按序投（§7 逐次批准，台账 `D11`）；doctor §46 `wifi-ipv4` 启动早期假红待修（台账 `D10`，`PITFALLS #837`）。
+
 > **★2026-12-03 待测项收口轮（父代理 + 5 lane）**：本轮四件读数各自落档，指针如下（每行一个报告，便于各自复核）。
 > - **D10 人类面 b 轮**（窗 9 h 50 min：人类 1 条 = Mark Brown 指 `audio-graph.yaml` 措辞；GitLab 14 对象零增量；需我方动作 2 条硬待批）= `reports/d10-monitor-20261203-b.md`。
 > - **D10 b 轮两条硬待批的投递侧备料（2026-12-03 lane，**零外发**：未建 MR、未评论、未发信）**：stevia `#127` cleanup MR 的补丁 + 六道门（含交叉整树编译与「二进制逐字节不变」等价证明）+ 标题正文与查重 = `reports/stevia-127-cleanup-mr-20261203.md`。

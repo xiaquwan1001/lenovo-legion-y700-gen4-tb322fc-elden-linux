@@ -1,0 +1,14 @@
+# final state @ host 2026-12-05T06:07:18+08:00
+boot_id=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+uptime_s=89
+uname_r=7.3.6-debug-vk189-suspend-ga6726a2def8f
+gdm_greeter_count=0
+gnome_session_shutdown_count=0
+dm_is_enabled=alias
+dm_link=/usr/lib/systemd/system/greetd.service
+phoc_proc=1
+gdm_proc=0
+dsi_status=connected
+failed_units=0
+wlan0=5: wlan0    inet 114.214.224.32/21 brd 114.214.231.255 scope global dynamic noprefixroute wlan0\       valid_lft 259152sec preferred_lft 259152sec|
+systemctl_show_dm=Id=greetd.service LoadState=loaded 

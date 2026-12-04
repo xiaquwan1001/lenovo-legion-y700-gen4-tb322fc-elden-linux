@@ -1,0 +1,15 @@
+== elden check-doctor — /home/xuqianhui/y700-elden ==
+
+== 47. 单一 display manager（gdm 必须 masked，桌面由 greetd 起） ==（0.240s）
+  [ok]   check-doctor ALL 含 §47
+  [ok]   services.tsv 登记 greetd（会话入口）
+  [ok]   services.tsv 未登记 gdm（不会被我们启用）
+  [ok]   display-manager ⇒ /usr/lib/systemd/system/greetd.service
+  [ok]   gdm is-enabled = masked
+  [ok]   gdm3 is-enabled = masked
+  [ok]   gdm3 进程 = 0
+  [ok]   phoc 进程 = 1（桌面归属唯一）
+  [ok]   90 s 内无 DM 会话抖动
+
+== 汇总: FAIL=0  WARN=0  墙钟=0.246s（预算：单门 16s / 总 20s，只 WARN） ==
+  47-single-dm.py 0.240s

@@ -1,0 +1,36 @@
+# DM 单元解析快照 @ 2026-12-05T06:07:23+08:00  boot=c9260ac5-b051-429f-8a31-d9b4df81c9ba
+## systemctl show（gdm.service / gdm3.service / greetd.service / display-manager.service）
+--- gdm.service
+Id=gdm.service
+LoadState=masked
+ActiveState=inactive
+FragmentPath=/etc/systemd/system/gdm.service
+UnitFileState=masked
+--- gdm3.service
+Id=gdm3.service
+LoadState=masked
+ActiveState=inactive
+FragmentPath=/etc/systemd/system/gdm3.service
+UnitFileState=masked
+--- greetd.service
+Id=greetd.service
+LoadState=loaded
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/greetd.service
+UnitFileState=enabled
+--- display-manager.service
+Id=greetd.service
+LoadState=loaded
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/greetd.service
+UnitFileState=enabled
+## /etc/systemd/system 里与 gdm/greetd/display-manager 相关的链接
+lrwxrwxrwx 1 root root   38 12月 4日 23:24 display-manager.service -> /usr/lib/systemd/system/greetd.service
+lrwxrwxrwx 1 root root    9 12月 4日 23:25 gdm3.service -> /dev/null
+lrwxrwxrwx 1 root root    9 12月 4日 23:27 gdm.service -> /dev/null
+drwxr-xr-x 2 root root 4096 11月29日 12:30 greetd.service.d
+## /etc/systemd/system/multi-user.target.wants 里的 DM
+lrwxrwxrwx 1 root root 38 11月25日 13:56 greetd.service -> /usr/lib/systemd/system/greetd.service
+## /dev/null mask 证据（gdm.service → /dev/null）
+lrwxrwxrwx 1 root root 9 12月 4日 23:25 /etc/systemd/system/gdm3.service -> /dev/null
+lrwxrwxrwx 1 root root 9 12月 4日 23:27 /etc/systemd/system/gdm.service -> /dev/null

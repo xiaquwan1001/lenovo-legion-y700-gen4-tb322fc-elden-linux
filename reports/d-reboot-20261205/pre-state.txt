@@ -1,0 +1,27 @@
+# pre-state @ host 2026-12-05T06:05:22+08:00
+boot_id=6d3404d2-e8ad-492e-b152-0a177154f330
+uptime_s=24762
+booted_at=2026-12-04 23:12:39
+uname_r=7.3.6-debug-vk189-suspend-ga6726a2def8f
+slot_suffix=androidboot.slot_suffix=_b
+gdm_greeter_count=84
+gnome_session_shutdown_count=40
+dm_is_enabled=alias
+dm_link=/usr/lib/systemd/system/greetd.service
+gdm_is_enabled=masked
+gdm3_is_enabled=masked
+gdm_state=inactive
+gdm3_state=inactive
+greetd_is_enabled=enabled
+greetd_state=active
+gdm_proc=0
+0
+gdm3_proc=0
+0
+phoc_proc=1
+phosh_proc=1
+dsi_status=connected
+failed_units=0
+is_system_running=running
+last_30s_gdm_greeter=0
+last_30s_gnome_shutdown=0

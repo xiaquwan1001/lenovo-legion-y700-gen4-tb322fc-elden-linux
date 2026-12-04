@@ -1,0 +1,4 @@
+[2026-12-05 06:06:14] == device-ctl assert-color 2400 20 0 0 0 16 ==
+[2026-12-05 06:06:14] ssh -n root@192.168.7.1 :: setpriv --reuid=1001 --regid=1001 --init-groups env HOME=/run/user/1001 XDG_RUNTIME_DIR=/run/user/1001 WAYLAND_DISPLAY=wayland-0 YDOTOOL_SOCKET=/run/user/1001/.ydotool_socket grim -
+[2026-12-05 06:06:14] == device-ctl a11y-dump --actions-only ==
+[2026-12-05 06:06:14] /home/xuqianhui/y700-elden/scripts/atspi-probe.sh --list --actions-only

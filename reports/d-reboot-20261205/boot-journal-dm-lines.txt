@@ -1,0 +1,7 @@
+12月 05 06:05:28 elden seatd[777]: 00:00:00.000 [INFO] [seatd/seat.c:48] Created VT-bound seat seat0
+12月 05 06:05:29 elden systemd-logind[1201]: New seat seat0.
+12月 05 06:05:29 elden systemd[1]: Started greetd.service - Greeter daemon.
+12月 05 06:05:29 elden greetd[1297]: pam_unix(greetd:session): session opened for user xuqianhui1001(uid=1001) by (uid=0)
+12月 05 06:05:30 elden greetd[1297]: gkr-pam: couldn't unlock the login keyring.
+12月 05 06:05:30 elden seatd[777]: 00:00:01.765 [INFO] [seatd/seat.c:248] Added client 7 to seat0
+12月 05 06:05:30 elden seatd[777]: 00:00:01.765 [INFO] [seatd/seat.c:584] Opened client 7 on seat0

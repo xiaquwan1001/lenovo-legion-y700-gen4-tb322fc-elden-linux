@@ -1,0 +1,30 @@
+# 2026-12-05 lane e — tree grep counts (drivers/bluetooth/hci_qca.c, btqca.c)
+# 两种口径并列：小写字面量 = 函数/兼容串/文件名的写法；-i = 连 QCA_WCN78xx 枚举/注释一起算
+
+## T1 mainline v7.4-rc5 = fe6ff8d5d675c01793b9f051d16055dd4aa75244
+# git -C /home/xuqianhui/y700-elden/geekidos-linux show fe6ff8d5d675c:drivers/bluetooth/<f>
+T1 hci_qca.c  wcn7861=0  wcn7861(-i)=0  wcn7850=3  wcn7850(-i)=17
+T1 btqca.c    wcn7861=0  wcn7861(-i)=0  wcn7850=0  wcn7850(-i)=5
+
+## T2 build/replay-20261129/pristine-7.3.6（git log -1 = eafc1e5b4cb8e476a9369c8cd5991ec1694496f1 tmp: wcn7861 binding for D07 run-C measurement)
+T2 hci_qca.c  wcn7861=4  wcn7861(-i)=19  wcn7850=3  wcn7850(-i)=17
+T2 btqca.c    wcn7861=0  wcn7861(-i)=10  wcn7850=0  wcn7850(-i)=5
+# T2 的 wcn7861 命中 = 下游 payload squash（3a3f694f2 / 同树 geekidos HEAD 44137cb4e929）：
+#   hci_qca.c(qca_wcn7861_uses_current_baudrate + qca_soc_data_wcn7861 + of_match)
+#   btqca.c(WCN7861 IBS tag / uart_setup case) —— 上游没有这些
+
+## T3 linux-next master = 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+# git ls-remote --heads https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+T3 hci_qca.c  wcn7861(-i)=0  wcn7850(-i)=16  (plain fetch of /plain/drivers/bluetooth/hci_qca.c?h=master)
+T3 btqca.c    wcn7861(-i)=0  wcn7850(-i)=5  (plain fetch of /plain/drivers/bluetooth/btqca.c?h=master)
+
+## T4 bluetooth-next master = 2892a50b803affec7150e401867f729e9ae17169
+# git ls-remote --heads https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git master
+T4 hci_qca.c  wcn7861(-i)=0  wcn7850(-i)=18  (plain fetch of /plain/drivers/bluetooth/hci_qca.c)
+T4 btqca.c    wcn7861(-i)=0  wcn7850(-i)=5  (plain fetch of /plain/drivers/bluetooth/btqca.c)
+
+## T0 本机下游驱动树（对照，同一 git 对象的 HEAD）
+# git -C geekidos-linux log -1 --format=%H => 44137cb4e92976dcb9d914c0a581159f616f3c81
+T0 hci_qca.c  wcn7861(-i)=19
+T0 btqca.c    wcn7861(-i)=9
+T0 btqca.h    wcn7861(-i)=1

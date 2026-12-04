@@ -1,0 +1,40 @@
+From 41f31c937a68c423cd01b4d861dfcd1534da7f22 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 5 Dec 2026 06:14:28 +0800
+Subject: [PATCH] Bluetooth: hci_qca: add WCN7861
+
+WCN7861 is a UART-attached controller that uses the same setup and
+firmware download sequence as the WCN7850.  It ships its own firmware
+images and PMU rails, so boards describe it with a dedicated compatible;
+without a match entry the serdev driver never probes and the controller
+stays unconfigured.
+
+Reuse qca_soc_data_wcn7850 for it.  The firmware files are taken from the
+firmware-name property in the device tree, which boards already provide,
+so no new soc_type is required here.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the checks quoted in the commit message; the design decisions and
+any errors are the author's.
+ drivers/bluetooth/hci_qca.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+index 158f294c18902..2482d9026bc4e 100644
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -2830,6 +2830,7 @@ static const struct of_device_id qca_bluetooth_of_match[] = {
+ 	{ .compatible = "qcom,wcn6750-bt", .data = &qca_soc_data_wcn6750},
+ 	{ .compatible = "qcom,wcn6855-bt", .data = &qca_soc_data_wcn6855},
+ 	{ .compatible = "qcom,wcn7850-bt", .data = &qca_soc_data_wcn7850},
++	{ .compatible = "qcom,wcn7861-bt", .data = &qca_soc_data_wcn7850},
+ 	{ /* sentinel */ }
+ };
+ MODULE_DEVICE_TABLE(of, qca_bluetooth_of_match);
+-- 
+2.53.0
+

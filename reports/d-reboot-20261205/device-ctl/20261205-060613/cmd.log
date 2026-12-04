@@ -1,0 +1,2 @@
+[2026-12-05 06:06:13] == device-ctl assert-color 2400 20 6 73 93 16 ==
+[2026-12-05 06:06:13] ssh -n root@192.168.7.1 :: setpriv --reuid=1001 --regid=1001 --init-groups env HOME=/run/user/1001 XDG_RUNTIME_DIR=/run/user/1001 WAYLAND_DISPLAY=wayland-0 YDOTOOL_SOCKET=/run/user/1001/.ydotool_socket grim -
