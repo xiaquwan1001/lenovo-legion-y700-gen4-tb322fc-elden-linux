@@ -94,7 +94,8 @@ lane_c() {
 	chmod +x "$stub"
 	out=$(CTX_DOCTOR=$stub CTX_OUT=$tmp/out CTX_REMOTES="github" timeout -k 5 120 bash "$MAIN" --json 2>&1)
 	rc=$?
-	if [ "$rc" = 1 ] && printf '%s' "$out" | grep -q '"fail":1'; then
+	if [ "$rc" = 1 ] && printf '%s' "$out" | grep -q '"rc":1' \
+		&& printf '%s' "$out" | grep -q '"name":"doctor","status":"FAIL"'; then
 		ok "X 反向控制：doctor 红 ⇒ rc=1（门会红）"
 	else
 		fail "X 反向控制失败：doctor 红时 rc=$rc"

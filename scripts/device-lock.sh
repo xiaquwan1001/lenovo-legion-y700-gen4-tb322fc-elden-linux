@@ -19,7 +19,10 @@
 set -euo pipefail
 . "$(dirname "$0")/lib-device-lock.sh"
 TAB=${TAB:-root@192.168.7.1}
-LOCK=${DEVICE_LOCK:-/tmp/elden-device-$(echo "$TAB" | tr -c 'A-Za-z0-9' '_').lock}
+# 锁路径**只许**由 lib 计算（PITFALLS #834：旧实现用 $(echo …) 多一个尾随下划线 ⇒ 与本库是两个锁文件，
+# 拿着 device-lock.sh 的锁去跑 device-ctl/device-regression 等于没锁）。
+export TAB
+LOCK=$(device_lock_path)
 WAIT=${LOCK_WAIT:-300}
 
 case "${1:-}" in

@@ -1,0 +1,17 @@
+{
+  "id": "20261204-readonly-sample",
+  "title": "设备窗事务队列最小闭环（不依赖屏幕出帧：uname / failed-units / who）",
+  "needs_device": true,
+  "box_total": 300,
+  "pre": [
+    {"name": "who", "argv": ["scripts/device-ctl", "who"], "box": 60}
+  ],
+  "steps": [
+    {"name": "uname", "argv": ["scripts/device-ctl", "ssh", "uname -r"], "box": 60},
+    {"name": "failed-units", "argv": ["scripts/device-ctl", "ssh", "systemctl --failed --no-legend | wc -l"], "box": 60}
+  ],
+  "judge": [
+    {"name": "still-up", "argv": ["scripts/device-ctl", "who"], "box": 60, "expect_rc": 0}
+  ],
+  "note": "只读，且不依赖合成器出帧（屏幕熄屏时 quick-regression 的截图项会红，属真实设备态而非 runner 故障）。"
+}

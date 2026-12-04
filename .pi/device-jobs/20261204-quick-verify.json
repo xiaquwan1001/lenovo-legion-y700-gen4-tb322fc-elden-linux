@@ -1,0 +1,16 @@
+{
+  "id": "20261204-quick-verify",
+  "title": "设备只读回归（9 项，5.8 s）——设备窗事务队列的第一笔真事务",
+  "needs_device": true,
+  "box_total": 600,
+  "pre": [
+    {"name": "who", "argv": ["scripts/device-ctl", "who"], "box": 60}
+  ],
+  "steps": [
+    {"name": "regression-quick", "argv": ["scripts/device-regression.sh", "--quick", "--json"], "box": 300}
+  ],
+  "judge": [
+    {"name": "still-up", "argv": ["scripts/device-ctl", "who"], "box": 60, "expect_rc": 0}
+  ],
+  "note": "只读：不写盘、不重启、不改设备状态。用途 = 证明 job runner 能在真设备上持锁跑完并落 journal。"
+}

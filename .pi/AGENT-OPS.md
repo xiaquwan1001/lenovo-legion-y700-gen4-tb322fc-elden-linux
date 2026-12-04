@@ -53,6 +53,10 @@
 - 默认只动 **b 槽 + LUN0 GPT**；`fastboot --set-active` 属写操作，按「先备份 GPT + 记当前 slot → 再执行」处理（不再绝对禁止）；恢复步骤见 `RUNBOOK-BRINGUP/README.md`。
 - 覆盖 a 槽前确认真机对照取证已归档（2026-10-11 主体已采，指针 `TASKS/README.md §5` Q5）；回收 Android 专属分区需 G1 全绿 + EDL 备份在手。
 - **零写盘优先** `fastboot boot`；严格区分 **`-ram` 纯 RAM 变体（无桌面/服务）** 与**持久变体（RAM 内核 + 磁盘根）**——功能/服务级测试必须用持久变体（`PITFALLS` #92/#93）。
+- **设备窗 = 一笔事务**：`scripts/device-job.sh run <id>`（spec 在 `.pi/device-jobs/*.json`；**整笔持 device-lock**、
+  逐步 `timeout -k`、逐步落 `out/device-jobs/<id>/<ts>/journal.jsonl`、失败可 `--resume` 续跑、`--dry-run` 只打印）。
+  L0 不再逐条手敲上机步骤；`pre` 任一断言失败即整笔不执行（不动设备）。真读两笔现成件：
+  `20261204-readonly-sample`（只读最小闭环）、`20261204-quick-verify`（只读回归，屏熄屏时截图项会红＝真实设备态）。
 - **封装脚本**：主机侧构建/打包脚本可跑；**刷写/EDL 命令一律拆单条**（该机对批量/连续命令容错差，见 `PITFALLS` #3）。
   **进 fastboot 的首选路径 = `ssh elden-root 'sync; systemctl reboot --reboot-argument=bootloader'`**
   （★2026-11-24 实机：现役根 systemd 257 **移除了 reboot 位置参数**，`systemctl reboot bootloader` 报 `Too many arguments.` 且设备不动；
