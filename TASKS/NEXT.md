@@ -227,3 +227,8 @@
   以及同批上机报告的指针见 §4.11 下一行
 - `reports/t80-tool-gaps-20261204.md` — `device-ctl kill-by-name` 与 `a11y-click.py` 两条工具缺口（含反例与设备侧读数）
 - `reports/t102-cellnet-persistence-20261204.md` — T102 二次独立复现：新 boot 上 cell 出网三连绿 + APK 全链一条命令 PASS
+- `reports/d10-monitor-20261204-b.md` — D10 h 轮巡检 + IMAP 三箱全对账（窗内 0/0/0，更正 a 轮「唯一真增量 1 封」为 4 封）
+- `reports/bot-review-sweep-20261204-b.md` — 机器人评审 f 轮：全扫 rc 由 2 翻 3 的唯一成因 = 新系列 15051099 三条未登记，逐条判真
+- `reports/bot-review-series-backfill-20261204.md` — 机器人评审工具新增 patchwork 全量 series 反查（默认关闭、默认输出逐行不变、带反例）
+- `reports/send-approval-fixes-20261204.md` — send-approval 两处缺陷修复：receipt 优先取最新 PREFLIGHT_OK、空收件人时用 get_maintainer 出拟收件人
+- `reports/upstream-rebase-prep-20261204.md` — §7 四件漂移件 rebase 备料：7 枚在 mainline 007722b8 重放，四件裁决全 keep
