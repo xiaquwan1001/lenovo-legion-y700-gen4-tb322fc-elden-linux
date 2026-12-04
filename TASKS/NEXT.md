@@ -266,3 +266,4 @@
 - `reports/gate-user-display-leak-20261204.md` — lane F：新门 `45-user-display-leak.py` 判据/三态/墙钟/盲区（对应 PITFALLS #833）
 - `reports/t105-atl-p1-20261204.md` — lane C：T105 P1 六枚真实 APK 分阶段读数 + 六类归因 + 6 条决策草案
 - `reports/pending-approvals-20261204.md` — 当前一页：待裁决 3 / 待外发 7 / 待设备 4 / 门债 4 + 本轮已做完 7 项
+- `reports/round9-verification-20261204.md` — lane H 独立复核：gate 全跑 + 每 lane 抽 2 数复跑 + 越界专查（P0=0 P1=0 P2=4，四条已由 L0 就地修）

@@ -62,3 +62,16 @@ L0 只核 4 个廉价锚点：越界 diff / gate rc / 产物路径 + sha256 / �
 | F `:0` 泄漏门 | ✅ 收 | `scripts/doctor/45-user-display-leak.py`、`scripts/tests/fixtures/display-leak/`、`reports/gate-user-display-leak-20261204.md` | `--only 45` FAIL=0 | self-test 17/17；**阴性控制我自造泄漏进程 ⇒ 报 A1 FAIL，清理后 rc=0** |
 | G 云盘入账 | ✅ 收 | `versions/offsite-archives.tsv`、retired +109 行、`scripts/vk-identity.py`、4 处文档、`reports/cloud-archive-20261203.md`、`reports/offsite-ledger-20261204.md` | `05-vk.sh` FAIL 21→20 | 20 条构成现查一致（18 uts_dup / 1 src / 1 freshness）；`vk-kernel-identity.tsv` 未动；selftest rc=0 |
 | H 独立复核 | ⏳ 在飞 | `reports/round9-verification-20261204.md` | — | — |
+
+## 7. 独立复核（lane H）结论与 L0 处置（2026-12-04 14:3x）
+
+`reports/round9-verification-20261204.md`：gate 全跑 + 每 lane 抽 2 数复跑 + 越界专查 ⇒ **P0=0 / P1=0 / P2=4**，四条均已就地修：
+
+| # | 偏差 | 处置 |
+|---|---|---|
+| P2-01 | `INDEX.md` 引 `check-doctor.sh:77/110` 行号已漂 | 改 `78/121`（`ALL=`/`FAST=` 现查行号，加新门后） |
+| P2-02 | lane G 改了 `TASKS/G1.md:5`（PLAN §0 未列该文件为例外） | 追认授权（内容 = 把「本地在盘」改成「在云盘」+ 指针），PLAN 本节登记；该改动已随本次提交入库 |
+| P2-03 | `versions/bot-review-handled.tsv` 本轮 +2 行，lane A 回执只记 +1 | 归属核清：`a03a53c6bd7a6b3d` = lane A 登记（v2 Medium 已被 v3 修掉）、`b139208a0a19cd02` = **L0 登记**（v3 新 Low 的折叠裁决），两行内容均有效，不改内容 |
+| P2-04 | `RESOURCES/README.md:367` 多一个右括号 | 已删多余 `）`（原括号随改写失去配对） |
+
+复核方的「真越界 0」判定我复核过其口径：`patches/upstream/**`、`versions/vk-kernel-identity.tsv`、`TASKS/UPSTREAM.md`、`TASKS/G2.md` 全零改动；云盘只见过取回文档串，无写操作痕迹（`copy/sync/delete/move` 执行 0 处）。

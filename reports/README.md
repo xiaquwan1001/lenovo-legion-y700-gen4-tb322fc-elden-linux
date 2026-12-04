@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1196
+- 报告总数：1197
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -278,6 +278,7 @@
 | `resource` | 1 | `resource-revue-20261119.md` |
 | `rime` | 1 | `rime-completer-userdir-20261124.md` |
 | `round4` | 1 | `round4-verification-20261203.md` |
+| `round9` | 1 | `round9-verification-20261204.md` |
 | `shellcheck` | 1 | `shellcheck-fix-20261120.md` |
 | `sm8250` | 1 | `sm8250-widgets-standalone-20261202.md` |
 | `sm8750` | 1 | `sm8750-eas-capacity-prep-20261202.md` |
@@ -2278,6 +2279,10 @@
 ## `round4`（1）
 
 - `round4-verification-20261203.md` — 第四轮独立复核（reviewer，只读）— 2026-12-03
+
+## `round9`（1）
+
+- `round9-verification-20261204.md` — 第九轮独立复核 lane H（reviewer，非产出方）— A / B / E / F / G
 
 ## `shellcheck`（1）
 

@@ -96,7 +96,7 @@
 > ⑦ **独立验收 L1**（`.pi/plans/2026-12-04-第八轮-派发/VERIFY-A-B-C-20261204.md`）：gate 全跑、每 lane 抽样复跑、判据自证抽查、22 处抽查出 6 条偏差（P1×1 = lore 404 事实错）；**该 P1 已由 L0 复核更正**（`t.mbox.gz` 实测 200 / 6 681 B，含 sashiko 回信）并同步改 `reports/d10-monitor-20261204-c.md` 与 `TASKS/dim/D10.md`。
 > ⑧ 门/卫生：`gate.sh` rc=0、`check-doctor --fast` **FAIL=0**、`reports-orphan-check --check` **0 孤儿**（1182 篇）、`gen-history.sh` 已跑（HISTORY 追到 HEAD）。
 > ⑨ **门口径补一句（2026-12-04 lane G，现查）**：`check-doctor --fast` **FAIL=0 不代表 vk 门是绿的** ——
-> `05-vk.sh`（§5/§5d）**只在全量档 `ALL` 里、不在 `FAST` 列表**（`scripts/check-doctor.sh:77/110` 现查），
+> `05-vk.sh`（§5/§5d）**只在全量档 `ALL` 里、不在 `FAST` 列表**（`scripts/check-doctor.sh:78/121`（`ALL=`/`FAST=` 行号，加 `45-user-display-leak.py` 后现查）），
 > 而**全量档 vk 门现红 20 条**（18 = `uts_dup*` 命名硬错 / 1 = 源树缺失未登记 `kernel-src-archive.tsv` 的 `t82*` /
 > 1 = 身份表新鲜度 `C=1`：现扫盘已不含 22 个仍在表内的名字 ⇒ 需退役登记或重出镜像，**禁用无参全量重生成**）；
 > 同轮把「已删的 `backup/out-history-20261105` 其实在科大云盘」入账 ⇒ FAIL 21→**20**，新增一条
