@@ -58,20 +58,8 @@ curl -sS --max-time 80 -H "PRIVATE-TOKEN: $TOK" \
 
 ## 5. issue 草稿（备料，**待用户批准后外发**）
 
-> 投递对象：`Mobian-team/packaging-tools`（issue；若对方指路 salsa-ci 再转）
+草稿已改写（简洁/可复现/对比按例/可回滚版）并整体移至 `reports/mobian-ci-issue-draft-20261204.md`，旧草稿删除不存档；投递对象仍 = `Mobian-team/packaging-tools`（issue；若对方指路 salsa-ci 再转）。
 
-标题：simple-ci `build-arm64-cross` fails for arm64-only packages (kernel): empty `dh_listpackages`
-
-正文（≤15 行）：
-
-- 现态：foreign-namespace kernel repo（`Architecture: arm64`-only 的 `linux-image-*`/`linux-headers-*`）走 `MOBIAN_CI_PIPELINE_TYPE=simple-ci`，`build-arm64-cross` 编译 87 min 全绿后死于收尾：
-  `dpkg-genbuildinfo: error: binary build with no binary artifacts found; .buildinfo is meaningless`（job <id>，pipeline <id>）。
-- 根因：`ci/simple-ci.yml` 的 cross 分支只 `export ARCH/CROSS_COMPILE` 并装交叉 gcc，`dpkg-buildpackage --build=${DB_BUILD_TYPE}` **未传 `-a arm64`**（也未 `export DEB_HOST_ARCH`）⇒ host arch 仍是 amd64，`dh_listpackages` 把 arm64-only 包过滤成空，`for package in $(shell dh_listpackages)` 一次都不执行 ⇒ 无 .deb ⇒ genbuildinfo 报错。
-- 复现：任一 `Architecture: arm64`-only 包 + 项目变量 `MOBIAN_CI_PIPELINE_TYPE=simple-ci`；amd64 runner 上 trace 里可见 `host architecture amd64` 与空 `for package in ; do`。
-- 修法 A：cross 分支里 `dpkg-buildpackage -a arm64 …`（或 `export DEB_HOST_ARCH=arm64`）。
-- 修法 B（我方侧可同步做）：内核 `debian/rules` 在 `DEB_HOST_ARCH != DEB_BUILD_ARCH` 时自行 export `DEB_BUILD_PROFILES += cross` 并按 host arch 过滤——但根治在 A。
-
-（外发时补 pipeline id 1229030 / job id 10766710 与 trace 摘录两行。）
 
 ## 6. 声明
 
