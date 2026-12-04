@@ -96,14 +96,36 @@ def mbox_messages(blob):
 
 
 def net_get(url):
-    """取一个 URL 的 gzip 字节；失败一律抛 RuntimeError（调用方转成「未核」，不给绿灯）。"""
-    r = subprocess.run(["curl", "-sS", "-A", "pi/1", "--max-time", "60", url],
-                       capture_output=True)
-    if r.returncode != 0 or not r.stdout:
-        raise RuntimeError("fetch failed rc=%s" % r.returncode)
-    if r.stdout[:2] != b"\x1f\x8b":
-        raise RuntimeError("not gzip (Anubis/challenge or 404)")
-    return r.stdout
+    """取一个 URL 的 gzip 字节；失败一律抛 RuntimeError（调用方转成「未核」，不给绿灯）。
+
+    三种失败分开说（2026-12-04）：rc!=0 = 传输失败；rc=0 但 body 为空 = 空响应
+    （204/304、对端静默关闭、Content-Length: 0）——旧代码把这两种都写成
+    `fetch failed rc=0`，把「传输成功但没内容」说成「取失败」，误导判读；
+    非 gzip = 拿到的是挑战页/404 页。
+
+    http code 取法：`curl -w '\\n%{http_code}'` 把状态码追加在 stdout **末尾**，
+    剥离时只去掉最后一个换行之后的**纯 3 位数字**行。gzip 本体（任意二进制、
+    也可能以换行/数字结尾）不受影响：curl 保证状态码是它最后写出的内容，
+    body 字节逐位保留（body.endswith(b"\\n") 时也只是多剥掉 curl 自己加的那个分隔换行）。
+    拿不到码（rc!=0 且无 -w 输出等）就不写 http code，不编造。
+    """
+    r = subprocess.run(["curl", "-sS", "-A", "pi/1", "--max-time", "60",
+                        "-w", "\\n%{http_code}", url], capture_output=True)
+    body, code = r.stdout, ""
+    head, _, last = body.rpartition(b"\n")
+    if len(last) == 3 and last.isdigit():
+        body, code = head, last.decode()
+    if r.returncode != 0:
+        err = (r.stderr or b"").decode("utf-8", "replace").strip().splitlines()
+        raise RuntimeError("fetch failed rc=%s%s" %
+                           (r.returncode, ("（%s）" % err[0]) if err else ""))
+    if not body:
+        raise RuntimeError("empty body (curl rc=0%s)" %
+                           (", http=%s" % code if code else ""))
+    if body[:2] != b"\x1f\x8b":
+        raise RuntimeError("not gzip%s (Anubis/challenge or 404)" %
+                           (" (http=%s)" % code if code else ""))
+    return body
 
 
 def cache_path(mid, cache):
@@ -463,6 +485,51 @@ def scan(targets, cache, done_keys, cache_ttl=0, offline=False, http=None, err=N
     return findings, unverified, sources
 
 
+def key_migration_audit(findings, done_keys, out=None):
+    """key 迁移债机检（`--key-migration-audit` 显式打开，默认关闭 = 零额外输出、rc 不变）。
+
+    背景（TASKS/dim/D10.md，12-03 d 轮全扫）：台账里存的还是旧口径 key（含入口 mid），
+    56 条结论里 51 条靠旧口径 `mid_key` 兕住 —— 入口 mid 一变就全扫假红。
+    这里只读台账与本次扫描结果，把每条结论归类并出映射表；**不写台账**（迁移是 lane 决策）。
+
+    状态口径：
+      new-key-hit   结论的新口径 key（bot-mid 基）已在台账 ⇒ 入口 mid 变化也不怕
+      legacy-only   新口径不在台账、仅旧口径 mid_key 兑住 ⇒ 迁移债
+      unhandled     两个口径都不在台账 ⇒ 本来就是未处理项（照实列出）
+      unmatched     台账里的 key 本轮扫描中没有任何结论兑到 ⇒ 无法映射（可能入口已变）
+    """
+    out = out or sys.stdout
+    rows = []
+    for f in findings:
+        if not f.get("key"):
+            continue
+        if f["key"] in done_keys:
+            status = "new-key-hit"
+        elif f.get("mid_key") and f["mid_key"] in done_keys:
+            status = "legacy-only"
+        else:
+            status = "unhandled"
+        rows.append((f.get("mid_key") or "-", f["key"], f["series"],
+                     f["level"], status))
+    matched = set()
+    for r in rows:
+        matched.add(r[0])
+        matched.add(r[1])
+    matched.discard("-")
+    unmatched = sorted(k for k in done_keys if k not in matched)
+    out.write("# key 迁移债审计（旧key\\t新key\\t系列\\t评级\\t状态；台账只读，不写）\n")
+    for lk, nk, series, lv, status in rows:
+        out.write("%s\t%s\t%s\t%s\t%s\n" % (lk, nk, series, lv, status))
+    for lk in unmatched:
+        out.write("%s\t-\t-\t-\tunmatched\n" % lk)
+    n_new = sum(1 for r in rows if r[4] == "new-key-hit")
+    n_legacy = sum(1 for r in rows if r[4] == "legacy-only")
+    out.write("# 汇总：台账 key %d 个；新口径命中 %d；仅旧口径兑住 %d；"
+              "无法映射（台账 key 本轮无结论兑到）%d\n"
+              % (len(done_keys), n_new, n_legacy, len(unmatched)))
+    return rows, unmatched
+
+
 def rc_for(findings, unverified):
     """退出码优先级：未处理 [High]=1 > 未处理 [Medium]/[Low]=3 > 扫描不完整=2 > 全绿=0。
 
@@ -809,6 +876,58 @@ Sashiko has reviewed this 3-patch series and found no issues.
         chk("变异7 本地已有该 MID ⇒ 不误报「缓存外」",
             not any("[缓存外]" in s for s in errs), errs[:2])
 
+    # ---- 变异8（net_get 空 body 判定）：curl rc=0 但 body 空 ⇒ 报「empty body」而非「fetch failed rc=0」 ----
+    # 旧代码 `rc!=0 or not stdout` 合并报错，把 204/静默关闭（传输成功无内容）误说成取失败。
+    # 用假 subprocess.run 触发三种 rc=0 形状（离线，不真发请求）。
+    class _R:
+        def __init__(self, rc, out, err=b""):
+            self.returncode, self.stdout, self.stderr = rc, out, err
+
+    _real_run = subprocess.run
+
+    def _fake_run(cmd, capture_output=False, **kw):
+        return {"empty": _R(0, b""),           # rc=0 且完全无输出（拿不到 http code）
+                "204": _R(0, b"\n204"),        # rc=0、body 空、curl 报了码
+                "gz": _R(0, gzip.compress(b"ok") + b"\n200"),
+                "ngzip": _R(0, b"<html>hi\n200"),  # 非 gzip 且带码
+                "fail": _R(7, b"", b"curl: (7)connection refused")}[  # 传输失败
+            "empty" if cmd[-1].endswith("empty") else
+            "204" if cmd[-1].endswith("204") else
+            "gz" if cmd[-1].endswith("gz") else
+            "ngzip" if cmd[-1].endswith("ngzip") else "fail"]
+
+    subprocess.run = _fake_run
+    try:
+        try:
+            net_get("http://x/empty")
+            chk("变异8 空 body 被拦", False, "no exception")
+        except RuntimeError as e:
+            chk("变异8 rc=0 空 body ⇒ empty body 且不说 fetch failed",
+                "empty body" in str(e) and "fetch failed" not in str(e), str(e))
+        try:
+            net_get("http://x/204")
+            chk("变异8 204 被拦", False, "no exception")
+        except RuntimeError as e:
+            chk("变异8 204 带 http code 且不编造",
+                "empty body (curl rc=0, http=204)" == str(e), str(e))
+        blob = net_get("http://x/gz")
+        chk("变异8 gzip 字节逐位保留（-w 状态码行被干净剥掉）",
+            blob == gzip.compress(b"ok"), blob)
+        try:
+            net_get("http://x/ngzip")
+            chk("变异8 非 gzip 被拦", False, "no exception")
+        except RuntimeError as e:
+            chk("变异8 非 gzip 文案带 http code",
+                "not gzip" in str(e) and "http=200" in str(e), str(e))
+        try:
+            net_get("http://x/fail")
+            chk("变异8 rc!=0 被拦", False, "no exception")
+        except RuntimeError as e:
+            chk("变异8 rc!=0 仍是 fetch failed 且附 stderr 首行",
+                str(e).startswith("fetch failed rc=7") and "connection refused" in str(e), str(e))
+    finally:
+        subprocess.run = _real_run
+
     print("[selftest] %d/%d PASS" % (ok, total))
     return 0 if ok == total else 1
 
@@ -820,6 +939,9 @@ def main():
     ap.add_argument("--series", action="append", default=[])
     ap.add_argument("--series-dir")
     ap.add_argument("--mid", nargs="*", default=[])
+    ap.add_argument("--key-migration-audit", action="store_true",
+                    help="出一张「旧key→新key→系列→状态」映射表 + 汇总（默认关闭："
+                         "不开时输出与退出码与不开时逐行相同；只读台账，不写）")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--done-ledger", "--mark-done", dest="done_ledger", metavar="FILE",
                     help="已处理台账（**只读**，不会写入）：每行首列 = 未处理判据里用的 key。"
@@ -926,6 +1048,9 @@ def main():
             sources[k] = sources.get(k, 0) + v
 
     all_f = dedupe(all_f)
+
+    if a.key_migration_audit:
+        key_migration_audit(all_f, done_keys)
 
     if a.json:
         print(json.dumps(all_f, ensure_ascii=False, indent=2))

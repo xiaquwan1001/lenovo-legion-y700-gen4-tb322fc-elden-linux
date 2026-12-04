@@ -162,6 +162,8 @@
 | **T99** | 词库缺口：整串匹配不到就没候选（`kkkk`→坎坎坷坷 这类 CC-CEDICT 没有的词） | ✅ **2026-12-03 结项**：jieba 四字格富化（+2 980 条，已过滤口语/生僻/非 L1 字）→ 新词库上机；设备判据 `kkkk`→**坎坎坷坷**、`sjds`→神经毒素、`zhongguo`/`dddd` 前 5 不变、单次 26–42 ms（<60）、+4.31%（shards+aux）；回滚件 `/root/pinyin-backup-20261203.tar` | `TASKS/next/T99.md`、`reports/pinyin-lexicon-enrich-20261203.md` |
 
 | **T103** | `send-preflight.sh` 的 G1 基线恒 `v7.3.6-base v7.3.6`（mainline），而 DRM 系系列的基线是 `drm-misc-next` ⇒ **结构性假红**（panel core v2 首次 preflight 即 G1 FAIL，实际补丁干净） | 🟡 绕过已成立（2026-12-04）：新 `scripts/fetch-drm-misc-next.sh`（filtered+sparse 取树 710 M、冷取 24 s、`--check` 对账 blob）+ `--tree` 指定树后 = `PREFLIGHT_OK`；**待做** = G1 基线自系列 `BASELINE.tsv.tree_ref` 推导（映射缺失时 rc=2 而非静默退回 mainline），并给 `--self-test` 加反例 | `reports/drm-misc-next-tree-20261204.md` |
+| **T105** | 原生（无 Android 镜像）运行时选型落地：**选 ATL 自编**，ACL/Winedroid/Lunaria·Stubuika 已按「可自编 / 无结构死路 / 单 App 自洽」三判据出列 | 🟡 **P0 首轮已跑（2026-12-04）**：step1 wolfSSL PASS / step2 bionic_translation PASS / step3 `art_standalone` **FAIL rc=2**（`dex2oat` 链接缺 host 侧 `bionic_dlsym/dlopen/dlerror`）/ step4 ATL NOT RUN；决策② 32 位已取证（设备 `CONFIG_COMPAT=y`）⇒ 先 arm64-only。下一步 = 补 `bionic_dl*` 只重跑 step3（判据 `nm -D` 3 个 `T` 符号 + `dalvikvm --help`）→ step4 填 `step4_atl()`；余 = 8 条先决决策其余项落字 | `TASKS/next/T105.md`、`reports/android-native-runtime-selection-20261204.md` |
+| **T106** | **定期检查 Mobian CI**（salsa `xuqianhui/qcom-linux` #120653 分支 `mobian-sm8750-7.2`）是否仍红；用户 2026-12-04 报「昨晚 CI 依然失败」 | 🟡 常设跟踪项（每轮只读取证一次）：**2026-12-04 现查 = 新错（504 已不复现）**：最新 pipeline **1229028**（2026-12-03T13:22Z，simple-ci 路径）⇒ 子 1229030 的 `build-arm64-cross`（10766710，5364 s）failed，首错 `dpkg-genbuildinfo: error: binary build with no binary artifacts found` ⇒ simple-ci cross 未传 `-a arm64`（host=amd64）⇒ arm64-only control 下 `dh_listpackages` 空。历史根因（gbp 路径）= `pull.py` L180 无条件 `fetch --tags` ⇒ 60 s `HTTP 504`，仍存在于 gbp pipeline。余 = ① 每轮取证 ② issue 草稿 1 条已备（待批：packaging-tools simple-ci `-a arm64`）③ MR 投递前本项必须先绿 | `TASKS/next/T106.md`、`reports/mobian-ci-gbp-tags-rootcause-20261203.md`、`reports/mobian-ci-failure-20261203-b.md` |
 | **T104** | droidloom 58 上机后 **cell 起不来**（`Android 未 ready`、`adb` 空），已自动回滚 55；成因未定 | 🆕 已确证：`droidloomd` 起、`supervisor: ADB connected`、**无 ABI 撞车**；两处判据工具缺陷（`grim` 报 `no supported format found` ⇒ 判据 7 恒红；`droidloomctl status` 未 ready 时单次阻塞 250 s ⇒ 轮询卡死）。**下一轮五步**（官方-only 58 对照 / 非阻塞等待 / 判据 7 换读数 / 只换 runtime 保留 55 vendor / 物料重传）见报告 | `reports/droidloom-58-device-20261204.md`、`reports/droidloom-rebase-58-20261204.md` |
 
 > **路由（2026-11-29 拆分）**：开放项正文（原行逐字）= `TASKS/next/T##.md`（索引 `TASKS/next/README.md`）；已收口行（本轮 19 行 + 前批 29 行）= `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` / `2026-11-29-§4.0a收口项下沉.md`。历史引用 `TASKS/NEXT.md T##` / §4.0a 由此跳转。
@@ -232,3 +234,21 @@
 - `reports/bot-review-series-backfill-20261204.md` — 机器人评审工具新增 patchwork 全量 series 反查（默认关闭、默认输出逐行不变、带反例）
 - `reports/send-approval-fixes-20261204.md` — send-approval 两处缺陷修复：receipt 优先取最新 PREFLIGHT_OK、空收件人时用 get_maintainer 出拟收件人
 - `reports/upstream-rebase-prep-20261204.md` — §7 四件漂移件 rebase 备料：7 枚在 mainline 007722b8 重放，四件裁决全 keep
+- `reports/android-native-runtime-selection-20261204.md` — 无 AOSP 镜像的原生运行时选型（ATL 入选 + 三条判据打分 + 8 条先决决策），对应 T105
+
+### 4.12 报告指针（2026-12-04 第八轮：分层派发 L0→4 L1→L2，一行一份）
+
+> 同 4.11 口径：只为「每篇报告都有指针」（`scripts/reports-orphan-check.py --check`，单行 ≤4 个报告名）；状态与裁决只在上面的表里。
+
+- `reports/d10-monitor-20261204-c.md` — lane A：D10 c 轮巡检（窗 83 min，人类 0 条；panel v2 patchwork `15052584`；lore 面经 L0 复测更正为已归档）
+- `reports/bot-review-sweep-20261204-c.md` — lane A：机器人评审 c 轮全扫（v2 上 1 条 `[Medium]` race 判成立，触发 v6 修件）
+- `reports/bot-review-tooling-20261204.md` — lane A：`bot-review-check.py` 空 body 误报分离 + key 迁移债机检（self-test 34→39）
+- `reports/panel-v6-sashiko-medium-race-20261204.md` — lane：panel core v2 的 sashiko `[Medium]` 修件备料（core 侧持锁修法，`[PATCH v3]` 单枚，待批）
+- `reports/upstream-preflight-tree-ref-20261204.md` — lane B：preflight 的 G1 树改由 `BASELINE.tsv.tree_ref` 推导（不可判即 rc=2，self-test 4→5）
+- `reports/upstream-blob-baseline-plan-20261204.md` — lane B：66 系列 blob 基线分类（可钉 5 / 待 rebase 10 / 作废 33 / 无需 16 / 已有 2），未写盘
+- `reports/t101-debug-img-20261204.md` — lane B：T101 调试镜像（`initcall_debug` + msm dyndbg）出件与 cmdline 回读；L0 裁定暂不上机
+- `reports/droidloom-58-prep-20261204.md` — lane C：58 升级/判据工具三处缺陷修 + base 代次现查 + vendor-only 变体 + L0 设备实测暴露的 `timeout as_user` bug
+- `reports/droidloom-issues-reply-prep-20261204.md` — lane C：`#74/#79/#58` 回复要点备料（待 L0 拿到 58/59 设备读数后才可发）
+- `reports/mobian-ci-check-20261204.md` — T106：Mobian CI 现查（504 已不复现，新错 = `build-arm64-cross` 缺 `-a arm64`）+ issue 草稿待批
+- `reports/t105-atl-p0-20261204.md` — lane D：T105 P0 自编链首轮（step1/2 PASS、step3 art 链接失败、step4 NOT RUN、决策②取证）
+- `.pi/plans/2026-12-04-第八轮-派发/VERIFY-A-B-C-20261204.md` — 独立验收 L1：gate 全跑 + 每 lane 抽样 + 6 条偏差（P1 = lore 404 事实错，已由 L0 更正）

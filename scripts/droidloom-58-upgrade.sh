@@ -2,9 +2,26 @@
 # droidloom 55→58 整包升级（宿主件 + runtime + images + package.json）
 # 用法（在设备上以 root 运行；物料先由父代理 scp 到 /tmp/droidloom-55/）：
 #   sh droidloom-58-upgrade.sh --dry-run    # 默认：只打印将执行的步骤，不动系统
-#   sh droidloom-58-upgrade.sh --apply      # 执行升级；任一判据失败自动回滚
+#   sh droidloom-58-upgrade.sh --apply      # 执行升级；判据 rc=1 才自动回滚（rc=0/3 算成功）
 #   sh droidloom-58-upgrade.sh --rollback   # 回滚到最近一次备份
 #   sh droidloom-58-upgrade.sh --check      # 只跑判据（只读），不动系统
+#   sh droidloom-58-upgrade.sh --selftest   # 离线自测（宿主、纯夹具、零设备/零网络）
+#
+# 判据三态退出码（--check/--apply/--rollback 同一语义）：
+#   0 = PASS（无 FAIL 且无 SKIP）  3 = SKIP（无 FAIL 但判据工具不可用，人工确认）  1 = FAIL
+#
+# 可调参数（env；默认值写死在下面）：
+#   READY_TIMEOUT_S  cell ready 轮询总窗口，默认 180（58 首起实测 >25 s，55 的固定 25 s 偏短）
+#   READY_POLL_S     轮询间隔，默认 5
+#   CTL_TIMEOUT_S    单次 droidloomctl status 的 timeout 上限，默认 20
+#                    （cell 未 ready 时 status 自身会阻塞 250 s：reports/droidloom-58-device-20261204.md §2.4）
+#
+# 仅 selftest 用的 env（真实设备路径不读它们，默认行为与 55 脚本等价）：
+#   DROIDLOOMCTL_BIN      替换 droidloomctl 二进制（夹具假 ctl）
+#   SELFTEST_NO_RUNUSER=1 跳过 runuser，直接本机以当前用户执行
+#   USERENV               预置用户环境串（默认由 $TARGET_USER 的 uid 现算）
+#   SHOWTOPO_CMD          替换判据 7 的显示拓扑命令（夹具 JSON）
+#   DROIDLOOM_WAYLAND_INFO 替换 wayland-info 二进制名（默认 wayland-info）
 #
 # 2026-12-04 建（自 55 脚本派生，reports/droidloom-rebase-58-20261204.md lane H §5）：
 #   与 55 的差别：① 58 官方 runtime 的 /usr/bin 全量先装（上游 58 的 droidloom-applications /
@@ -13,9 +30,13 @@
 #   已由上游 e22c6ff 收取，不再需要我方 004 编译件），判据 8 改为「官方 helper 在双路径且
 #   strings 含 /usr/sbin/runuser」；③ image 包只带 vendor.raw.img，system/product/system_ext
 #   仍来自 base-49，不许删。
-#   原脚本把 droidloom-package-helper 当「无补丁包内件」装上游原件（004-runuser-sbin-path
-#   被抹）；58 起上游已收该修（e22c6ff），helper 直接用官方件，判据 8 仍校验双路径里的
-#   strings 含 /usr/sbin/runuser（防错代次/错件被装进来）。
+# 2026-12-04 判据工具缺陷修（reports/droidloom-58-device-20261204.md §2.4/§3）：
+#   ① droidloomctl status 未 ready 时每次阻塞 250 s ⇒ 全部调用套 timeout $CTL_TIMEOUT_S，
+#   等待与判据 1 共用 ctl_ready()；等待语义 = 连续 6 次非 ready 判失败。
+#   ② 判据 7 弃「grim > 60KB」（grim 在本机恒报 no supported format found，对任何版本都 FAIL，
+#   无区分力）⇒ 改显示拓扑：优先 wlr-randr --json（至少一个 output 宽高非零），退化
+#   wayland-info 的 wl_output；都取不到记 SKIP（不是 FAIL）。
+#   ③ 固定 25 s 等待改参数化轮询（READY_TIMEOUT_S / READY_POLL_S）。
 #
 # 依据：reports/droidloom-54-device-window-20261129.md（ABI 8 vs 9 真因与回滚实测）
 #       PITFALLS/sessions/612-droidloom-host-bins-need-matching-runtime.md
@@ -34,27 +55,85 @@ SYS_SVC=droidloomd.service         # 系统单元（daemon）
 HOST_BINS="droidloomd droidloom-wayland droidloom-supervisor"   # 只有这 3 件带我方 local 提交
 
 TARGET_USER=${TARGET_USER:-xuqianhui1001}
+READY_TIMEOUT_S=${READY_TIMEOUT_S:-180}
+READY_POLL_S=${READY_POLL_S:-5}
+CTL_TIMEOUT_S=${CTL_TIMEOUT_S:-20}
+DROIDLOOMCTL_BIN=${DROIDLOOMCTL_BIN:-}
+SELFTEST_NO_RUNUSER=${SELFTEST_NO_RUNUSER:-}
+SHOWTOPO_CMD=${SHOWTOPO_CMD:-}
+DROIDLOOM_WAYLAND_INFO=${DROIDLOOM_WAYLAND_INFO:-wayland-info}
 # 用户环境惰性计算（宿主上无设备用户；dry-run/判据单测不依赖它）
-USERENV=""
+USERENV=${USERENV:-}
 userenv() {
   [ -n "$USERENV" ] ||
     USERENV="XDG_RUNTIME_DIR=/run/user/$(id -u "$TARGET_USER") DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u "$TARGET_USER")/bus WAYLAND_DISPLAY=wayland-0"
   printf '%s' "$USERENV"
 }
 
+# 以 $TARGET_USER 身份执行。默认路径与 55 脚本等价：runuser -u … -- env $(userenv) "$@"。
+# SELFTEST_NO_RUNUSER=1（仅 selftest）跳过 runuser 直接本机执行。
+as_user() {
+  if [ "$SELFTEST_NO_RUNUSER" = 1 ]; then
+    env $(userenv) "$@"
+  else
+    runuser -u "$TARGET_USER" -- env $(userenv) "$@"
+  fi
+}
+
 # 用户单元必须打到桌面用户的 user manager（root 的 user session 没有合成器！）
-usys() { runuser -u "$TARGET_USER" -- env $(userenv) systemctl --user "$@"; }
+usys() { as_user systemctl --user "$@"; }
 
 log() { printf '[droidloom-58] %s\n' "$*"; }
 die() { log "FATAL: $*"; exit 1; }
 
 usage() {
-  sed -n '2,16p' "$0"
+  sed -n '2,40p' "$0"
   exit 2
 }
 
 latest_backup() {
   ls -d "$BACKUP_ROOT"/droidloom-backup-58-* 2>/dev/null | sort | tail -n 1
+}
+
+# droidloomctl status 的唯一入口：统一套 timeout $CTL_TIMEOUT_S（防未 ready 时 250 s 阻塞
+# 吃掉整个轮询，reports/droidloom-58-device-20261204.md §2.4/§3.2）。
+# DROIDLOOMCTL_BIN 仅 selftest 用（替换成夹具假 ctl）。
+# 注意：timeout 只能 exec 外部命令，as_user 是 shell 函数 ⇒ timeout 必须放在
+# as_user 的参数侧（外部命令 droidloomctl 那一侧），否则恒红（L0 设备实测 2026-12-04）。
+ctl_status() {
+  if [ -n "$DROIDLOOMCTL_BIN" ]; then
+    timeout "$CTL_TIMEOUT_S" "$DROIDLOOMCTL_BIN" status 2>/dev/null
+  else
+    as_user timeout -k 5 "$CTL_TIMEOUT_S" droidloomctl status 2>/dev/null
+  fi
+}
+
+# ready 判定的唯一 helper：start_all 的等待与判据 1 都走这里。
+ctl_ready() { ctl_status | grep -qi ready; }
+
+# 轮询等 ready：连续 6 次非 ready 判失败；ready 一次即清零并成功；
+# 总窗口 READY_TIMEOUT_S、间隔 READY_POLL_S（≤0 时按 1 s 防 0 间隔忙转）。
+wait_cell_ready() {
+  consec=0
+  interval=$READY_POLL_S
+  [ "$interval" -ge 1 ] || interval=1
+  max=$(( READY_TIMEOUT_S / interval + 1 ))
+  i=0
+  while [ "$i" -lt "$max" ]; do
+    if ctl_ready; then
+      log "cell ready（第 $((i * interval)) s）"
+      return 0
+    fi
+    consec=$((consec + 1))
+    if [ "$consec" -ge 6 ]; then
+      log "WARNING: 连续 6 次非 ready（ctl 每次已套 timeout ${CTL_TIMEOUT_S}s）"
+      return 1
+    fi
+    i=$((i + 1))
+    [ "$i" -lt "$max" ] && sleep "$interval"
+  done
+  log "WARNING: ${READY_TIMEOUT_S}s 内未看到 ready"
+  return 1
 }
 
 stop_all() {
@@ -70,18 +149,8 @@ start_all() {
   usys reset-failed || true
   log "启动 cell（usys start $USER_SVC）"
   usys start "$USER_SVC" || log "WARNING: cell start 返回非零（继续走判据，失败会回滚）"
-  # 25 s 是 55 的旧口径；58 首次起来实测 >25 s（2026-12-04 09:30 那次 ctl 未 ready / adb 未连，
-  # 而 droidloomd 稍后自报 "ADB connected"，属等待不足 ⇒ 改成轮询 ctl ready，最多 180 s）。
-  log "等待 cell ready（轮询 droidloomctl status，最多 180 s）"
-  i=0
-  while [ "$i" -lt 36 ]; do
-    if runuser -u "$TARGET_USER" -- env $(userenv) droidloomctl status 2>/dev/null | grep -qi ready; then
-      log "cell ready 于第 $((i*5)) s"
-      break
-    fi
-    i=$((i+1)); sleep 5
-  done
-  [ "$i" -lt 36 ] || log "WARNING: 180 s 内未看到 ready（继续走判据）"
+  log "等待 cell ready（轮询 ctl_ready，单次调用套 timeout ${CTL_TIMEOUT_S}s，窗口 ${READY_TIMEOUT_S}s / 间隔 ${READY_POLL_S}s）"
+  wait_cell_ready || log "WARNING: 等待窗口内未 ready（继续走判据，失败会回滚）"
 }
 
 # $1 = 备份目录（已存在）
@@ -152,7 +221,13 @@ rollback() {
   done
   start_all
   log "回滚后自检"
-  check_all || log "WARNING: 回滚后仍有判据未过，人工介入（对照 $BACKUP/SHA256SUMS）"
+  crc=0
+  check_all || crc=$?
+  if [ "$crc" -eq 1 ]; then
+    log "WARNING: 回滚后仍有判据 FAIL，人工介入（对照 $BACKUP/SHA256SUMS）"
+  elif [ "$crc" -eq 3 ]; then
+    log "回滚后判据有 SKIP（判据工具不可用），人工确认"
+  fi
   log "回滚完成"
 }
 
@@ -162,20 +237,72 @@ check_helper_004() {  # $1 = helper 文件路径
   strings "$1" 2>/dev/null | grep -q /usr/sbin/runuser
 }
 
-# 八条判据；任一失败返回非零
+# 判据 1：droidloomctl status 含 ready（只有 PASS/FAIL 两态，没有 SKIP）
+judge1() {
+  if ctl_ready; then
+    log "判据1 PASS: droidloomctl status ready"
+    return 0
+  fi
+  log "判据1 FAIL: droidloomctl status"
+  return 1
+}
+
+# 判据 7：显示拓扑（与 droidloom 无关）。
+# 旧写法「grim 截图 > 60KB」在本机恒报 no supported format found（同一会话 phoc/wayland 正常、
+# droidloom 在跑），对任何版本都 FAIL、无区分力 ⇒ 弃用（reports/droidloom-58-device-20261204.md §2.4）。
+# 新写法：优先 wlr-randr --json（解析到至少一个 output 的 mode 宽高均非零）；
+# 取不到退化 wayland-info 的 wl_output（width 非零）；两条都不可用 → 返回 2 = SKIP（不是 FAIL）。
+# SHOWTOPO_CMD / DROIDLOOM_WAYLAND_INFO 仅 selftest 用。
+DISPLAY_RC_SKIP=2
+check_display() {
+  topo=""
+  if [ -n "$SHOWTOPO_CMD" ]; then
+    topo=$(sh -c "$SHOWTOPO_CMD" 2>/dev/null)
+  elif command -v wlr-randr >/dev/null 2>&1; then
+    topo=$(as_user timeout -k 5 "$CTL_TIMEOUT_S" wlr-randr --json 2>/dev/null)
+  fi
+  if [ -n "$topo" ] &&
+     printf '%s\n' "$topo" | grep -Eq '"width"[": ]*[1-9]' &&
+     printf '%s\n' "$topo" | grep -Eq '"height"[": ]*[1-9]'; then
+    log "判据7 PASS: wlr-randr 显示拓扑（output 宽高非零）"
+    return 0
+  fi
+  if command -v "$DROIDLOOM_WAYLAND_INFO" >/dev/null 2>&1; then
+    topo=$(as_user timeout -k 5 "$CTL_TIMEOUT_S" "$DROIDLOOM_WAYLAND_INFO" 2>/dev/null | sed -n '/wl_output/,$p')
+    if printf '%s\n' "$topo" | grep -Eq 'width: [1-9]'; then
+      log "判据7 PASS: wayland-info wl_output（width 非零）"
+      return 0
+    fi
+  fi
+  log "判据7 SKIP: 显示拓扑工具不可用（wlr-randr / wayland-info 均取不到）"
+  return "$DISPLAY_RC_SKIP"
+}
+
+# 三态退出码映射（check_all 的 rc 与脚本退出码共用这一张表）：
+#   有 FAIL → 1；无 FAIL 有 SKIP → 3；全绿 → 0
+tri_state() {  # $1 = fail(0/1)  $2 = skip(0/1)
+  if [ "$1" -ne 0 ]; then
+    echo 1
+  elif [ "$2" -ne 0 ]; then
+    echo 3
+  else
+    echo 0
+  fi
+}
+
+# 八条判据；返回 tri_state(fail, skip)
 check_all() {
   fail=0
+  skip=0
   # 1) droidloomctl status = ready
-  if runuser -u "$TARGET_USER" -- env $(userenv) droidloomctl status 2>/dev/null | grep -qi ready; then
-    log "判据1 PASS: droidloomctl status ready"
-  else log "判据1 FAIL: droidloomctl status"; fail=1; fi
+  judge1 || fail=1
   # 2) adb 在线 10.177.0.2
   if adb devices 2>/dev/null | grep -q '10\.177\.0\.2.*device'; then
     log "判据2 PASS: adb 10.177.0.2 device"
   else log "判据2 FAIL: adb devices"; fail=1; fi
   # 3) journal 无 ABI/error（近 40 行）
   if { journalctl -u "$SYS_SVC" -n 40 -o cat 2>/dev/null
-       runuser -u "$TARGET_USER" -- env $(userenv) journalctl --user -u "$USER_SVC" -n 40 -o cat 2>/dev/null; } |
+       as_user journalctl --user -u "$USER_SVC" -n 40 -o cat 2>/dev/null; } |
       grep -qE 'ABI [0-9]+ != |panicked'; then
     log "判据3 FAIL: journal 有 ABI/error"; fail=1
   else log "判据3 PASS: journal 干净"; fi
@@ -183,7 +310,7 @@ check_all() {
   if [ -n "$(systemctl --failed --no-legend 2>/dev/null)" ]; then
     log "判据4 FAIL: systemctl --failed 非空"; fail=1
   else log "判据4 PASS: 无 failed unit"; fi
-  # 5) package.json release = 55
+  # 5) package.json release = 58
   if grep -q '"release": *'"$RELEASE" "$SHARE/package.json" 2>/dev/null ||
       grep -q '"release": '"$RELEASE" "$SHARE/package.json" 2>/dev/null; then
     log "判据5 PASS: package.json release=$RELEASE"
@@ -194,18 +321,112 @@ check_all() {
   if ps -eo comm | grep -cE '^droidloom-wayla' >/dev/null; then
     log "判据6 PASS: droidloom-wayland 进程在"
   else log "判据6 FAIL: wayland 进程"; fail=1; fi
-  # 7) 屏上 grim > 60KB
-  sz=$(runuser -u "$TARGET_USER" -- env $(userenv) grim /tmp/dl55-check.ppm >/dev/null 2>&1 &&
-       wc -c < /tmp/dl55-check.ppm 2>/dev/null || echo 0)
-  rm -f /tmp/dl55-check.ppm
-  if [ "${sz:-0}" -gt 60000 ]; then
-    log "判据7 PASS: grim ${sz}B"
-  else log "判据7 FAIL: grim ${sz:-0}B"; fail=1; fi
+  # 7) 显示拓扑（wlr-randr --json → wayland-info wl_output；都不可用 = SKIP）
+  rc7=0
+  check_display || rc7=$?
+  if [ "$rc7" -eq 0 ]; then
+    :
+  elif [ "$rc7" -eq "$DISPLAY_RC_SKIP" ]; then
+    skip=1
+  else
+    log "判据7 FAIL: 显示拓扑（rc=$rc7）"; fail=1
+  fi
   # 8) helper 在位且含上游 runuser 修（58 官方件）
   if check_helper_004 "$LIB/droidloom-package-helper"; then
     log "判据8 PASS: helper 含 /usr/sbin/runuser"
   else log "判据8 FAIL: helper 不含 /usr/sbin/runuser（$LIB/droidloom-package-helper）"; fail=1; fi
-  return $fail
+  return "$(tri_state "$fail" "$skip")"
+}
+
+# ---- selftest（离线：宿主、纯夹具、零设备、零网络）----
+selftest() {
+  SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+  FIX="$SCRIPT_DIR/fake-pkg-droidloom-58"
+  [ -d "$FIX" ] || { log "selftest FAIL: 缺夹具目录 $FIX"; return 1; }
+
+  # 反例 1：cell 未 ready 必须红 —— never-ready 假 ctl + CTL_TIMEOUT_S=1，断言
+  # wait_cell_ready/judge1 失败、判据 1 输出 FAIL（不是 SKIP）、总耗时 < 15 s（没被 250 s 阻塞吃掉）
+  run_case_never_ready() (
+    export DROIDLOOMCTL_BIN="$FIX/fake-droidloomctl-never-ready"
+    export SELFTEST_NO_RUNUSER=1 USERENV="SELFTEST=1"
+    export CTL_TIMEOUT_S=1 READY_POLL_S=0 READY_TIMEOUT_S=3
+    t0=$(date +%s)
+    wait_cell_ready >/dev/null 2>&1 && exit 1          # 必须 fail
+    out=$(judge1 2>&1) || true
+    printf '%s\n' "$out" | grep -q '判据1 FAIL' || exit 1
+    printf '%s\n' "$out" | grep -q 'SKIP' && exit 1    # FAIL 而非 SKIP
+    t1=$(date +%s)
+    [ $((t1 - t0)) -lt 15 ] || exit 1
+  )
+
+  # 反例 2：无 runuser 修的假 helper ⇒ 判据 8 红；带修的 ⇒ 绿
+  run_case_helper_runuser() (
+    if check_helper_004 "$FIX/fake-helper-no-runuser"; then exit 1; fi
+    check_helper_004 "$FIX/fake-helper-with-runuser" || exit 1
+  )
+
+  # 正例 1：判据 7 在 wlr-randr / wayland-info 都不可用时 = SKIP（rc 语义 = 3 而非 1）
+  run_case_display_skip() (
+    export SELFTEST_NO_RUNUSER=1 USERENV="SELFTEST=1"
+    export SHOWTOPO_CMD='exit 1' DROIDLOOM_WAYLAND_INFO=false
+    rc=0
+    check_display >/dev/null 2>&1 || rc=$?
+    [ "$rc" -eq "$DISPLAY_RC_SKIP" ] || exit 1
+    # 全局映射：无 FAIL 有 SKIP → 3
+    [ "$(tri_state 0 1)" = 3 ] || exit 1
+  )
+
+  # 正例 2：夹具 JSON（一个 output、非零宽高）⇒ 判据 7 PASS
+  run_case_display_pass() (
+    export SELFTEST_NO_RUNUSER=1 USERENV="SELFTEST=1"
+    export SHOWTOPO_CMD="printf '%s' '{\"output\":{\"modes\":[{\"width\":1902,\"height\":3039}]}}'"
+    check_display >/dev/null 2>&1 || exit 1
+  )
+
+  # 正例 3：三态退出码映射表单测（FAIL/SKIP 组合 → 0/3/1）
+  run_case_tristate() (
+    [ "$(tri_state 1 0)" = 1 ] || exit 1
+    [ "$(tri_state 1 1)" = 1 ] || exit 1
+    [ "$(tri_state 0 1)" = 3 ] || exit 1
+    [ "$(tri_state 0 0)" = 0 ] || exit 1
+  )
+
+  # 正例 4：ready 假 ctl ⇒ ctl_ready 即刻绿（单次调用、无轮询）
+  run_case_ready_ctl() (
+    export DROIDLOOMCTL_BIN="$FIX/fake-droidloomctl-ready"
+    export SELFTEST_NO_RUNUSER=1 USERENV="SELFTEST=1"
+    ctl_ready || exit 1
+    wait_cell_ready >/dev/null 2>&1 || exit 1
+  )
+
+  # 反例（L0 设备实测回归，2026-12-04）：ctl_status else 分支必须把 timeout 放在
+  # 外部命令那一侧 —— timeout 只能 exec 外部命令，旧写法 `timeout … as_user …`
+  # 恒红。用 PATH 注入的假 droidloomctl（ready 输出）真跑 else 分支：修复后即刻绿；
+  # 改回旧写法 ⇒ timeout 找不到 as_user ⇒ ctl_ready 假 ⇒ 本用例红。
+  run_case_timeout_external() (
+    td=$(mktemp -d)
+    trap 'rm -rf "$td"' EXIT
+    printf '#!/bin/sh\necho "Android is ready"\n' > "$td/droidloomctl"
+    chmod +x "$td/droidloomctl"
+    DROIDLOOMCTL_BIN=''
+    PATH="$td:$PATH"
+    export PATH SELFTEST_NO_RUNUSER=1 USERENV="SELFTEST=1" CTL_TIMEOUT_S=5
+    ctl_ready || exit 1
+  )
+
+  total=0
+  okcnt=0
+  for c in never_ready helper_runuser display_skip display_pass tristate ready_ctl timeout_external; do
+    total=$((total + 1))
+    if "run_case_$c"; then
+      okcnt=$((okcnt + 1))
+      log "selftest [$c]: PASS"
+    else
+      log "selftest [$c]: FAIL"
+    fi
+  done
+  log "== selftest $okcnt/$total PASS =="
+  [ "$okcnt" -eq "$total" ]
 }
 
 MODE=dry-run
@@ -215,13 +436,26 @@ case "${1:---dry-run}" in
   --apply) MODE=apply ;;
   --rollback) MODE=rollback ;;
   --check) MODE=check ;;
+  --selftest) MODE=selftest ;;
   *) usage ;;
 esac
 
 case "$MODE" in
+  selftest)
+    set +e
+    selftest
+    rc=$?
+    set -e
+    exit "$rc"
+    ;;
   check)
     log "CHECK：只跑判据（未改动系统）"
+    set +e
     check_all
+    crc=$?
+    set -e
+    [ "$crc" -eq 3 ] && log "有 SKIP（判据工具不可用），人工确认；无 FAIL"
+    exit "$crc"
     ;;
   rollback)
     rollback
@@ -234,13 +468,15 @@ case "$MODE" in
     backup_all "$BACKUP_ROOT/droidloom-backup-58-$ts"
     install_new
     start_all
-    if check_all; then
-      log "升级成功；备份保留在 $BACKUP"
-    else
+    crc=0
+    check_all || crc=$?
+    if [ "$crc" -eq 1 ]; then
       log "判据失败 -> 自动回滚"
       rollback
       die "升级失败已回滚"
     fi
+    [ "$crc" -eq 3 ] && log "升级完成但判据有 SKIP（判据工具不可用），人工确认"
+    log "升级成功；备份保留在 $BACKUP"
     ;;
   *)
     log "DRY-RUN：将执行以下步骤（未改动系统）："
@@ -249,8 +485,8 @@ case "$MODE" in
     log " 3. 备份 $LIB/{runtime,images,droidloom-package-helper} $SHARE/package.json + 8 宿主件 -> $BACKUP_ROOT/droidloom-backup-58-<ts>/"
     log " 4. cp -a $PKG_DIR/runtime/usr/lib/droidloom/. + $PKG_DIR/image/usr/lib/droidloom/. + package.json 到位"
     log " 5. install 58 官方 /usr/bin 全量 + 3 个带 local 提交的宿主件（$PKG_DIR/host-bins/）+ helper 双路径"
-    log " 6. start $SYS_SVC + $USER_SVC，等 25 s"
-    log " 7. 八判据（ctl ready / adb 10.177.0.2 / journal 无 ABI+error / --failed 空 / release=$RELEASE / wayland 进程 / grim>60KB / helper runuser 在位），失败自动回滚"
+    log " 6. start $SYS_SVC + $USER_SVC，轮询 ctl_ready（单次调用套 timeout ${CTL_TIMEOUT_S}s；连续 6 次非 ready 判失败；窗口 READY_TIMEOUT_S=${READY_TIMEOUT_S}s / 间隔 READY_POLL_S=${READY_POLL_S}s）"
+    log " 7. 八判据（ctl ready / adb 10.177.0.2 / journal 无 ABI+error / --failed 空 / release=$RELEASE / wayland 进程 / 显示拓扑 wlr-randr--json 或 wayland-info（不可用=SKIP；旧 grim 判据已弃） / helper runuser 在位）；三态 rc：0=PASS 3=SKIP 1=FAIL；rc=1 才自动回滚"
     log "物料检查："
     for d in runtime image host-bins; do
       if [ -d "$PKG_DIR/$d" ]; then log "  $PKG_DIR/$d: OK"; else log "  $PKG_DIR/$d: 缺（dry-run 不阻塞）"; fi

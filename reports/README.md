@@ -4,32 +4,32 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1170
+- 报告总数：1182
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
-| `upstream` | 48 | `upstream-rebase-prep-20261204.md` |
-| `droidloom` | 41 | `droidloom-58-device-20261204.md` |
+| `upstream` | 50 | `upstream-blob-baseline-plan-20261204.md` |
+| `droidloom` | 43 | `droidloom-58-device-20261204.md` |
 | `mail` | 34 | `mail-bounce-audit-20261201.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `comm` | 30 | `comm-track-20261130-b.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `t82` | 23 | `t82-0002-smmu-smr-20261204.md` |
 | `doc` | 21 | `doc-health-list-20261130.md` |
+| `mobian` | 21 | `mobian-ci-check-20261204.md` |
+| `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
-| `mobian` | 20 | `mobian-ci-actions-20261203.md` |
-| `android` | 19 | `android-no-aosp-executable-route-20261203.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
+| `d10` | 14 | `d10-monitor-20261204-a.md` |
 | `device` | 14 | `device-regression-topbar-orientation-20261203.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
-| `d10` | 13 | `d10-monitor-20261204-a.md` |
+| `bot` | 13 | `bot-review-series-backfill-20261204.md` |
 | `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
-| `bot` | 11 | `bot-review-series-backfill-20261204.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `comms` | 10 | `comms-track-20261129-b.md` |
 | `osk` | 10 | `osk-ui-path-and-candidates-20261203.md` |
@@ -100,11 +100,13 @@
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
 | `m2` | 3 | `m2-a2-vendor-qbg-20261028.md` |
 | `m8ab` | 3 | `m8ab-readback-bootb-20261031.md` |
+| `panel` | 3 | `panel-core-v4-sashiko-20261204.md` |
 | `pitfalls` | 3 | `pitfalls-condense-20261122.md` |
 | `power` | 3 | `power-key-wake-triage-20261202.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
 | `sensor` | 3 | `sensor-claim-verify-20261126.md` |
 | `stale` | 3 | `stale-alpine-audit-docs-20261119.md` |
+| `t101` | 3 | `t101-debug-img-20261204.md` |
 | `t36` | 3 | `t36-e2e-20261202-b.md` |
 | `t55` | 3 | `t55-backspace-regression-20261203.md` |
 | `t57` | 3 | `t57-mounts-next-experiment-20261130.md` |
@@ -141,14 +143,12 @@
 | `mdss` | 2 | `mdss-v6-bot-triage-20261203.md` |
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
-| `panel` | 2 | `panel-core-v4-sashiko-20261204.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
 | `shutdown` | 2 | `shutdown-console-spam-20261125.md` |
 | `style` | 2 | `style-remediation-20261202.md` |
 | `sysroot` | 2 | `sysroot-forky-refresh-20261203.md` |
-| `t101` | 2 | `t101-dsc-device-20261203.md` |
 | `t14` | 2 | `t14-s3s4s6-offline-verify-20261114.md` |
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
@@ -282,6 +282,7 @@
 | `ssot` | 1 | `ssot-merge-20261105-round2.md` |
 | `t100` | 1 | `t100-osk-draggable-20261204.md` |
 | `t102` | 1 | `t102-cellnet-persistence-20261204.md` |
+| `t105` | 1 | `t105-atl-p0-20261204.md` |
 | `t29` | 1 | `t29-u3u4-pending-accept-20261130.md` |
 | `t36b` | 1 | `t36b-fullscreen-source-20261203.md` |
 | `t44` | 1 | `t44-ubuntu-build-scoping-20261128.md` |
@@ -408,8 +409,10 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
-## `upstream`（48）
+## `upstream`（50）
 
+- `upstream-blob-baseline-plan-20261204.md` — blob 基线补齐清单 · `patches/upstream/` 逐系列 BASELINE.tsv 处置计划（2026-12-04，worker lane B2）
+- `upstream-preflight-tree-ref-20261204.md` — preflight G1 基线从系列 BASELINE.tsv 的 tree_ref 推导（任务 B1，2026-12-04）
 - `upstream-rebase-prep-20261204.md` — §7 漂移件 rebase 备料（lane C，2026-12-04，只读 + 本地备料）
 - `upstream-status-refresh-20261204.md` — §7 M 系列 + pending-approvals 当期事实刷新（2026-12-04，lane G·只读）
 - `upstream-blob-drift-gate-20261203.md` — 上游件基线漂移门 · `scripts/upstream-blob-drift.sh`（2026-12-03，worker lane）
@@ -459,9 +462,11 @@
 - `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
 - `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
 
-## `droidloom`（41）
+## `droidloom`（43）
 
 - `droidloom-58-device-20261204.md` — droidloom 58 上机首轮：cell 未起来（已回滚到 55）+ 两条判据工具缺陷（2026-12-04）
+- `droidloom-58-prep-20261204.md` — droidloom 58 升级脚本判据缺陷修（主机侧备料）— 2026-12-04（lane C / C1）
+- `droidloom-issues-reply-prep-20261204.md` — droidloom issue 回复备料（#74 / #79 / #58）— 2026-12-04
 - `droidloom-rebase-58-20261204.md` — droidloom 本地 rebase 到上游最新（58）+ `#74`/`#79`/`#58` 回复备料 — 2026-12-04（lane H）
 - `droidloom-55-upgrade-20261203.md` — droidloom 54→55 上机（T94，2026-12-03 设备窗）
 - `droidloom-cell-net-persist-20261203.md` — droidloom cell 出网持久化件（T102-1）——2026-12-03
@@ -687,6 +692,53 @@
 - `doc-audit-20261030.md` — 文档缺口/过时/矛盾审计（2026-10-30）
 - `doc-audit-20261026.md` — 文档与资料审计 — 2026-10-26（lane C，`.pi/agents/doc-audit.md` 清单 1–7）
 
+## `mobian`（21）
+
+- `mobian-ci-check-20261204.md` — Mobian CI 定期检查 — 2026-12-04
+- `mobian-ci-actions-20261203.md` — Mobian CI：按推荐处理的执行状态（2026-12-03 19:2x）
+- `mobian-ci-failure-20261203-b.md` — Mobian CI 定因 lane B：salsa `xuqianhui/qcom-linux` 反复失败（pipeline 1229000 / 1229010）
+- `mobian-ci-failure-20261203.md` — Mobian qcom-linux CI 红：两条失败的根因 / 归属 / 修法（2026-12-03）
+- `mobian-ci-gbp-tags-rootcause-20261203.md` — Mobian CI：504 的最终根因 = `gbp pull` 无条件 `git fetch --tags`
+- `mobian-device-request-20261203.md` — Research: Mobian 设备支持请求（sm8750 / Lenovo Y700 Gen 4 "elden"）— 查重 + 落点 + 备料
+- `mobian-bengalos-desktop-baseline-20261202.md` — Mobian / BengalOS / plain Debian meta 包 — 桌面栈打包口径三边对账（2026-12-02，全程只读）
+- `mobian-fork-ci-diagnosis-20261130.md` — salsa fork `mobian-sm8750-7.2` 的 CI 为什么红 —— 定因（2026-11-30，主机侧，零外部写入）
+- `mobian-fork-push-20261130.md` — Mobian fork 推送尝试 — 2026-11-30
+- `mobian-issue-20261129.md` — Mobian 上游化：qcom-linux issue #61 已开（2026-11-29 深夜，父代理）
+- `mobian-lts-mr-prep-20261129.md` — Mobian 上游 MR 备料（LTS 7.2.15 内核 deb + `mobian-sm8750-7.2` 分支候选）— 2026-11-29
+- `mobian-phosh-upstream-20261125.md` — Mobian/phosh 上游化进度 + 通信增量复扫（D10）— 2026-11-25
+- `mobian-nextpr-prep-20261124.md` — Mobian 下一个可交付件备料（不投、不推）— 2026-11-24
+- `mobian-firstmr-20261123.md` — Mobian 第一件 MR 备料完成 —— droid-juicer `configs/lenovo,elden.toml` 成品化（2026-11-23）
+- `mobian-upstream-audit-b-20261123.md` — Mobian 侧上游化方向审计（B lane，只读）— 2026-11-23
+- `mobian-mr-plan-20261122.md` — Mobian 第一件可提交物 —— 可执行 MR 方案（droid-juicer + mobian-recipes）2026-11-22
+- `mobian-upstream-firstpr-20261121.md` — Mobian 上游化第一件可交付 + 6.18 LTS 可落性静态评估 — 2026-11-21
+- `mobian-daily-baseline-20261107.md` — Mobian(Debian sid) 日用用户态基线补齐 — 2026-11-07
+- `mobian-daily-pkgs-20261107.md` — Debian sid + Phosh 日用必备包清单调研（2026-11-07）
+- `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
+- `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
+
+## `android`（20）
+
+- `android-native-runtime-selection-20261204.md` — 选型研究：不依赖 AOSP 镜像、APK「原生进程」运行 —— 自研补充下的长期选择（2026-12-04）
+- `android-no-aosp-executable-route-20261203.md` — Research: 不编译 AOSP / 不用 AOSP 镜像 · 一条可执行路线（2026-12-03）
+- `android-compat-no-aosp-research-20261202.md` — Research: 主线 Linux（非 Android 宿主）跑 Android 应用的真实可行路径
+- `android-without-aosp-20261202.md` — Research: 不编译 AOSP，在本机（SM8750P / mainline Linux + Phosh）跑安卓软件
+- `android-compat-route-decision-20261128.md` — droidloom vs Waydroid 路线裁决材料（Y700 四代 TB322FC，主线 Linux + Phosh）
+- `android-boot-audit-20261122.md` — 安卓「系统起不来」证据链审计（2026-11-22，主机侧只读）
+- `android-a-slot-laneC-20261121.md` — 安卓 a 槽 lane C：机制重判 · 材料核实 · 设备只读取证 · 执行单 · 脚本复核（2026-11-21）
+- `android-a-slot-materials-20261121.md` — a 槽 S2/S3 材料盘点 + 设备只读取证（2026-11-21）
+- `android-a-slot-mech-rejudge-20261121.md` — 安卓 a 槽「落 recovery」机制重判（2026-11-21，只读 lane）
+- `android-a-slot-s2s3-execplan-20261121.md` — a 槽 S2/S3 一页执行单（2026-11-21，self-contained）
+- `android-a-slot-attempt-20261120.md` — Android a 槽首启实测（2026-11-20 11:35–11:50，U2 HA2EXB0E）—— S1 的实测结论
+- `android-v3-bringup-packet-20261120.md` — 安卓精简 v3 首启验证 —— 「上机执行包」（S1–S5，主机侧准备完成，设备零写操作）
+- `android-assets-20261119.md` — 安卓原厂资产 → Linux 可用包（纯主机侧）
+- `android-ksu-avb-20261119.md` — KSU(init_boot) + AVB 自洽 —— 主机侧造件与对账（TB322FC / elden / ZUXOS 1.5.10.259）
+- `android-slim-v2-20261119.md` — 安卓「干净瘦身 v2」+ 卡 ZUXOS 动画静态定因
+- `android-slim-v3-20261119.md` — 安卓「彻底精简 v3」+ 安卓/Linux 双轨共存契约（2026-11-19）
+- `android-min-avb-facts-20261118.md` — 精简安卓全量包的 AVB / 虚拟 A/B / 去预装 事实与风险（S2）
+- `android-super-format-20261118.md` — super 封装格式、工具链与精简额度（S1）
+- `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
+- `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
+
 ## `gunyah`（20）
 
 - `gunyah-daily-line-20261126.md` — Gunyah 进「日常线」的可行性裁决（2026-11-26，lane G）
@@ -709,51 +761,6 @@
 - `gunyah-stage0-positive-20261024.md` — Gunyah 阶段 0/0b：**阳性** —— 本机确实跑在 Gunyah 下，且 SMCCC vendor-hyp 通道可用（2026-10-24）
 - `gunyah-vmm-first-attempt-20261024.md` — Gunyah VMM 第一步（2026-10-24 深夜）：用户态 harness 打通到 `VM_INIT`，RM 返回 **IRQ_INUSE(0x10)**
 - `gunyah-roadmap-20261021.md` — Gunyah 虚拟化线（拓展项）资产盘点 + 事实核查 + 分阶段规划
-
-## `mobian`（20）
-
-- `mobian-ci-actions-20261203.md` — Mobian CI：按推荐处理的执行状态（2026-12-03 19:2x）
-- `mobian-ci-failure-20261203-b.md` — Mobian CI 定因 lane B：salsa `xuqianhui/qcom-linux` 反复失败（pipeline 1229000 / 1229010）
-- `mobian-ci-failure-20261203.md` — Mobian qcom-linux CI 红：两条失败的根因 / 归属 / 修法（2026-12-03）
-- `mobian-ci-gbp-tags-rootcause-20261203.md` — Mobian CI：504 的最终根因 = `gbp pull` 无条件 `git fetch --tags`
-- `mobian-device-request-20261203.md` — Research: Mobian 设备支持请求（sm8750 / Lenovo Y700 Gen 4 "elden"）— 查重 + 落点 + 备料
-- `mobian-bengalos-desktop-baseline-20261202.md` — Mobian / BengalOS / plain Debian meta 包 — 桌面栈打包口径三边对账（2026-12-02，全程只读）
-- `mobian-fork-ci-diagnosis-20261130.md` — salsa fork `mobian-sm8750-7.2` 的 CI 为什么红 —— 定因（2026-11-30，主机侧，零外部写入）
-- `mobian-fork-push-20261130.md` — Mobian fork 推送尝试 — 2026-11-30
-- `mobian-issue-20261129.md` — Mobian 上游化：qcom-linux issue #61 已开（2026-11-29 深夜，父代理）
-- `mobian-lts-mr-prep-20261129.md` — Mobian 上游 MR 备料（LTS 7.2.15 内核 deb + `mobian-sm8750-7.2` 分支候选）— 2026-11-29
-- `mobian-phosh-upstream-20261125.md` — Mobian/phosh 上游化进度 + 通信增量复扫（D10）— 2026-11-25
-- `mobian-nextpr-prep-20261124.md` — Mobian 下一个可交付件备料（不投、不推）— 2026-11-24
-- `mobian-firstmr-20261123.md` — Mobian 第一件 MR 备料完成 —— droid-juicer `configs/lenovo,elden.toml` 成品化（2026-11-23）
-- `mobian-upstream-audit-b-20261123.md` — Mobian 侧上游化方向审计（B lane，只读）— 2026-11-23
-- `mobian-mr-plan-20261122.md` — Mobian 第一件可提交物 —— 可执行 MR 方案（droid-juicer + mobian-recipes）2026-11-22
-- `mobian-upstream-firstpr-20261121.md` — Mobian 上游化第一件可交付 + 6.18 LTS 可落性静态评估 — 2026-11-21
-- `mobian-daily-baseline-20261107.md` — Mobian(Debian sid) 日用用户态基线补齐 — 2026-11-07
-- `mobian-daily-pkgs-20261107.md` — Debian sid + Phosh 日用必备包清单调研（2026-11-07）
-- `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
-- `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
-
-## `android`（19）
-
-- `android-no-aosp-executable-route-20261203.md` — Research: 不编译 AOSP / 不用 AOSP 镜像 · 一条可执行路线（2026-12-03）
-- `android-compat-no-aosp-research-20261202.md` — Research: 主线 Linux（非 Android 宿主）跑 Android 应用的真实可行路径
-- `android-without-aosp-20261202.md` — Research: 不编译 AOSP，在本机（SM8750P / mainline Linux + Phosh）跑安卓软件
-- `android-compat-route-decision-20261128.md` — droidloom vs Waydroid 路线裁决材料（Y700 四代 TB322FC，主线 Linux + Phosh）
-- `android-boot-audit-20261122.md` — 安卓「系统起不来」证据链审计（2026-11-22，主机侧只读）
-- `android-a-slot-laneC-20261121.md` — 安卓 a 槽 lane C：机制重判 · 材料核实 · 设备只读取证 · 执行单 · 脚本复核（2026-11-21）
-- `android-a-slot-materials-20261121.md` — a 槽 S2/S3 材料盘点 + 设备只读取证（2026-11-21）
-- `android-a-slot-mech-rejudge-20261121.md` — 安卓 a 槽「落 recovery」机制重判（2026-11-21，只读 lane）
-- `android-a-slot-s2s3-execplan-20261121.md` — a 槽 S2/S3 一页执行单（2026-11-21，self-contained）
-- `android-a-slot-attempt-20261120.md` — Android a 槽首启实测（2026-11-20 11:35–11:50，U2 HA2EXB0E）—— S1 的实测结论
-- `android-v3-bringup-packet-20261120.md` — 安卓精简 v3 首启验证 —— 「上机执行包」（S1–S5，主机侧准备完成，设备零写操作）
-- `android-assets-20261119.md` — 安卓原厂资产 → Linux 可用包（纯主机侧）
-- `android-ksu-avb-20261119.md` — KSU(init_boot) + AVB 自洽 —— 主机侧造件与对账（TB322FC / elden / ZUXOS 1.5.10.259）
-- `android-slim-v2-20261119.md` — 安卓「干净瘦身 v2」+ 卡 ZUXOS 动画静态定因
-- `android-slim-v3-20261119.md` — 安卓「彻底精简 v3」+ 安卓/Linux 双轨共存契约（2026-11-19）
-- `android-min-avb-facts-20261118.md` — 精简安卓全量包的 AVB / 虚拟 A/B / 去预装 事实与风险（S2）
-- `android-super-format-20261118.md` — super 封装格式、工具链与精简额度（S1）
-- `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
-- `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
 
 ## `phosh`（19）
 
@@ -795,6 +802,23 @@
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
 
+## `d10`（14）
+
+- `d10-monitor-20261204-a.md` — D10 通信只读巡检 · 2026-12-04（a 轮 / 第六轮 lane A）
+- `d10-monitor-20261204-b.md` — D10 通信只读巡检 · 2026-12-04（b 轮 / 第七轮 lane A）
+- `d10-monitor-20261204-c.md` — D10 通信只读巡检 · 2026-12-04（c 轮 / 第八轮 lane A）
+- `d10-monitor-20261203-b.md` — D10 通信只读巡检 · 2026-12-03（b 轮）
+- `d10-monitor-20261203-c.md` — D10 通信只读巡检 · 2026-12-03（c 轮）
+- `d10-monitor-20261203-d.md` — D10 通信只读巡检 · 2026-12-03（d 轮）
+- `d10-monitor-20261203-e.md` — D10 通信只读巡检 · 2026-12-03（e 轮）
+- `d10-monitor-20261203-f.md` — D10 通信只读巡检 · 2026-12-03（f 轮）
+- `d10-monitor-20261202-b.md` — D10 通信只读巡检 · 2026-12-02（b 轮）—— IMAP 面闭环
+- `d10-monitor-20261202-c.md` — D10 通信只读巡检 · 2026-12-02（c 轮，第三窗口）
+- `d10-monitor-20261202-d.md` — D10 通信只读巡检 · 2026-12-02（d 轮）
+- `d10-monitor-20261202.md` — D10 通信只读巡检 · 2026-12-02（a 轮）
+- `d10-monitor-20261201-b.md` — D10 通信只读巡检 b 轮 · 2026-12-01（读数窗口 `2026-12-01T00:2xZ → 00:55Z`，即上轮增量表之后）
+- `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
+
 ## `device`（14）
 
 - `device-regression-topbar-orientation-20261203.md` — device-regression 顶栏颜色判据改成方向自适应（假 FAIL 修正）
@@ -829,21 +853,21 @@
 - `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
 - `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
 
-## `d10`（13）
+## `bot`（13）
 
-- `d10-monitor-20261204-a.md` — D10 通信只读巡检 · 2026-12-04（a 轮 / 第六轮 lane A）
-- `d10-monitor-20261204-b.md` — D10 通信只读巡检 · 2026-12-04（b 轮 / 第七轮 lane A）
-- `d10-monitor-20261203-b.md` — D10 通信只读巡检 · 2026-12-03（b 轮）
-- `d10-monitor-20261203-c.md` — D10 通信只读巡检 · 2026-12-03（c 轮）
-- `d10-monitor-20261203-d.md` — D10 通信只读巡检 · 2026-12-03（d 轮）
-- `d10-monitor-20261203-e.md` — D10 通信只读巡检 · 2026-12-03（e 轮）
-- `d10-monitor-20261203-f.md` — D10 通信只读巡检 · 2026-12-03（f 轮）
-- `d10-monitor-20261202-b.md` — D10 通信只读巡检 · 2026-12-02（b 轮）—— IMAP 面闭环
-- `d10-monitor-20261202-c.md` — D10 通信只读巡检 · 2026-12-02（c 轮，第三窗口）
-- `d10-monitor-20261202-d.md` — D10 通信只读巡检 · 2026-12-02（d 轮）
-- `d10-monitor-20261202.md` — D10 通信只读巡检 · 2026-12-02（a 轮）
-- `d10-monitor-20261201-b.md` — D10 通信只读巡检 b 轮 · 2026-12-01（读数窗口 `2026-12-01T00:2xZ → 00:55Z`，即上轮增量表之后）
-- `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
+- `bot-review-series-backfill-20261204.md` — 机器人评审 G4：按 patchwork 全量 series 反查（lane D，2026-12-04）
+- `bot-review-sweep-20261204-b.md` — 机器人评审全扫 —— f 轮（2026-12-04，lane B）
+- `bot-review-sweep-20261204-c.md` — 机器人评审全扫 · 2026-12-04（g 轮 / 第八轮 lane A）
+- `bot-review-sweep-20261204.md` — 机器人评审全扫 —— e 轮（2026-12-04，lane B）
+- `bot-review-tooling-20261204.md` — bot-review-check 工具改造 —— net_get 空 body 文案 + key 迁移债机检开关（2026-12-04，lane A / A3）
+- `bot-review-sweep-20261203-b.md` — 机器人评审全扫 —— b 轮（2026-12-03，工具修复后复扫 + 覆盖缺口补核）
+- `bot-review-sweep-20261203-c.md` — 机器人评审全扫 —— c 轮（2026-12-03，key 迁移债读数 + 逐条判真伪）
+- `bot-review-sweep-20261203-d.md` — 机器人评审全扫 —— d 轮（2026-12-03，lane C，key 迁移债收敛 + [High] 源码级复核）
+- `bot-review-sweep-20261203.md` — 机器人评审全扫（2026-12-03）—— `scripts/bot-review-check.py` 全系列读数 + 判真伪
+- `bot-lowrisk-fixes-20261202-b.md` — 机器人评审低风险清账（第二轮）—— v4 之后的 3 条 Low（2026-12-02）
+- `bot-review-backlog-fixes-20261202.md` — 机器人历史评审清账 —— 4 件待办处置（2026-12-02）
+- `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
+- `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
 ## `phoc`（13）
 
@@ -875,20 +899,6 @@
 - `m3-6-wireless-slice-20261013.md` — M3-6 无线片：就绪化 + M4 无线立项建议（2026-10-13）
 - `m3-missing-support-matrix-20261013.md` — M3 缺口矩阵 — 板 DTS 依赖项的上游支持面（2026-10-13）
 - `m3-series-plan-20261013.md` — M3 板支持系列 — 拆分计划与验收口径（2026-10-13）
-
-## `bot`（11）
-
-- `bot-review-series-backfill-20261204.md` — 机器人评审 G4：按 patchwork 全量 series 反查（lane D，2026-12-04）
-- `bot-review-sweep-20261204-b.md` — 机器人评审全扫 —— f 轮（2026-12-04，lane B）
-- `bot-review-sweep-20261204.md` — 机器人评审全扫 —— e 轮（2026-12-04，lane B）
-- `bot-review-sweep-20261203-b.md` — 机器人评审全扫 —— b 轮（2026-12-03，工具修复后复扫 + 覆盖缺口补核）
-- `bot-review-sweep-20261203-c.md` — 机器人评审全扫 —— c 轮（2026-12-03，key 迁移债读数 + 逐条判真伪）
-- `bot-review-sweep-20261203-d.md` — 机器人评审全扫 —— d 轮（2026-12-03，lane C，key 迁移债收敛 + [High] 源码级复核）
-- `bot-review-sweep-20261203.md` — 机器人评审全扫（2026-12-03）—— `scripts/bot-review-check.py` 全系列读数 + 判真伪
-- `bot-lowrisk-fixes-20261202-b.md` — 机器人评审低风险清账（第二轮）—— v4 之后的 3 条 Low（2026-12-02）
-- `bot-review-backlog-fixes-20261202.md` — 机器人历史评审清账 —— 4 件待办处置（2026-12-02）
-- `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
-- `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
 ## `sensors`（11）
 
@@ -1467,6 +1477,12 @@
 - `m8ab-restart-20261030.md` — M8 A/B 续测（2026-10-30）：基线臂三发正常，坏发未复现
 - `m8ab-build-20261029.md` — M8 v2 真机 A/B 两镜像臂构建报告（lane G，2026-10-29）
 
+## `panel`（3）
+
+- `panel-core-v4-sashiko-20261204.md` — drm/panel core 补丁 v1 的 sashiko 评审：3 条判读 + 修法 + 四道门（2026-12-04）
+- `panel-v6-sashiko-medium-race-20261204.md` — panel core v3 备料：sashiko `[Medium]` race 意见判真伪 + 修件（2026-12-04）
+- `panel-wake-service-20261126.md` — 面板熄屏的 SSH 唤醒通道（2026-11-26）
+
 ## `pitfalls`（3）
 
 - `pitfalls-condense-20261122.md` — PITFALLS 踩坑库精简（降噪，不删知识）— 2026-11-22
@@ -1496,6 +1512,12 @@
 - `stale-alpine-audit-docs-20261119.md` — 文档层「过时 Alpine 件」审计（只读，2026-11-19）
 - `stale-alpine-audit-scripts-20261119.md` — 过时 Alpine 条目审计 — 脚本/可执行层（2026-11-19，只读）
 - `stale-cleanup-b-docs-20261119.md` — 文档层「过时 Alpine 件」清理（B/C 类落地，2026-11-19）
+
+## `t101`（3）
+
+- `t101-debug-img-20261204.md` — T101 调试镜像出件（B3，2026-12-04）
+- `t101-dsc-device-20261203.md` — T101 DSC all-slices backport 上机：竖带消失（人眼 PASS）
+- `t101-payload-kconfig-gate-20261203.md` — T101：payload 拷进树的 `.c` 有没有人编译它 —— 检测器口径与 §44 门接线（2026-12-03）
 
 ## `t36`（3）
 
@@ -1684,11 +1706,6 @@
 - `modular-driver-audit-20261026.md` — modular-driver-audit — 7.3 日常线（build/vk151）驱动模块化第二层审计
 - `modular-mobian-transition-20261026.md` — 驱动模块化 × Alpine→Mobian 迁移：交界面核对与落点改判（2026-10-26 续）
 
-## `panel`（2）
-
-- `panel-core-v4-sashiko-20261204.md` — drm/panel core 补丁 v1 的 sashiko 评审：3 条判读 + 修法 + 四道门（2026-12-04）
-- `panel-wake-service-20261126.md` — 面板熄屏的 SSH 唤醒通道（2026-11-26）
-
 ## `pstore`（2）
 
 - `pstore-ram-initrd-guard-20261116.md` — pstore/ram 拒绝与 initrd 重叠的 zone —— 落地与门禁（2026-11-16）
@@ -1718,11 +1735,6 @@
 
 - `sysroot-forky-refresh-20261203.md` — 交叉编 sysroot `out/sysroot-sid-arm64` 整包刷新为自洽 forky（2026-12-03）
 - `sysroot-t47-zeroroot-20261128.md` — T47：交叉编 sysroot 三步机械化（清单 / 零 root / 闭包+lock）—— 已落地并端到端验证
-
-## `t101`（2）
-
-- `t101-dsc-device-20261203.md` — T101 DSC all-slices backport 上机：竖带消失（人眼 PASS）
-- `t101-payload-kconfig-gate-20261203.md` — T101：payload 拷进树的 `.c` 有没有人编译它 —— 检测器口径与 §44 门接线（2026-12-03）
 
 ## `t14`（2）
 
@@ -2268,6 +2280,10 @@
 ## `t102`（1）
 
 - `t102-cellnet-persistence-20261204.md` — T102 收口：cell 出网持久化跨重启验证 + APK 全链一条命令（2026-12-04 06:0x CST，父代理设备窗）
+
+## `t105`（1）
+
+- `t105-atl-p0-20261204.md` — T105 P0 自编链首轮：前三步验证、art_standalone 在链接层失败（2026-12-04）
 
 ## `t29`（1）
 

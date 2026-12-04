@@ -74,7 +74,19 @@
 > ④ **常设两 lane**：D10 g 轮人类零增量、USTC IMAP keyring 锁死（无图形会话）如实标盲区（`reports/d10-monitor-20261204-a.md`）；机器人评审 e 轮 self-test 24/24、全扫 rc=2 未处理 0、补扫 6 条历史 High 定性后 0 条需现在动代码（`reports/bot-review-sweep-20261204.md`）。
 > ⑤ 提交 `18593deabf`/`9975948a85` 已推；门 `check-doctor --fast` **FAIL=0 WARN=3**（存量）；`reports-orphan-check --check` 18→**0**；设备收尾 = 生产 boot_b（`bc8d9dc8…`、DT 复核 mdss 无 iommus/DPU 有）、`--failed`=0、`phoc`=1。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-03 13:5x CST（自主循环轮：设备已回生产 boot_b、`--quick` 8 PASS/0 FAIL））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-04 11:3x CST（第八轮分层派发轮：L0→4 L1→L2，gate rc=0 / 门 FAIL=0 WARN=2））
+
+> **★ 2026-12-04 10:3x–11:3x CST（第八轮：**分层派发**——L0 只调度，4 条主题 L1 各自派 L2 worker 并自复核，L0 只核 4 个廉价锚点 + 设备面独占，批次间另派 1 条 reviewer 型验收 L1）**（账 = `.pi/plans/2026-12-04-第八轮-派发/`，`gate.sh` 全跑 rc=0）：
+> ① **A 通信与上游评审**（`reports/d10-monitor-20261204-c.md`）：窗 83 min 人类 0 条；**panel core v2 已进 patchwork `15052584`**（state new），sashiko 其上 1 条 `[Medium]` race **判成立**；工具 `bot-review-check.py` self-test **34→39**、空 body 误报分离。
+> ② **panel v2 `[Medium]` 修件已备**（`reports/panel-v6-sashiko-medium-race-20261204.md`）：根因 = `unprepare` 的 `prepare_failed` 早退先于 `!prepared` 检查 ⇒ 可达 `prepared ∧ prepare_failed` 而整链跳过；**修法在 core 侧**（四个 helper 状态检查全移进 `follower_lock`，panel 零改动）；`patches/upstream/drm-panel-failed-state-v6-20261204/` 1 枚 `[PATCH v3]`，三道门绿（msg-style GREEN / apply@`drm-misc-next a5646fb87` / preflight OK），**待用户批准后发**（指纹 `059fc87d…`）。
+> ③ **B 上游化门与基线债**（`reports/upstream-preflight-tree-ref-20261204.md`）：preflight 的 G1 树改由 `BASELINE.tsv.tree_ref` 推导、不可判即 rc=2（不再静默回落 mainline），self-test **4→5**；blob 基线 66 系列分类 = 可钉 5 / 待 rebase 10 / 作废 33 / 无需 16 / 已有 2（**未写盘**）；T101 调试镜像出件（L0 裁定暂不上机，T101 已结项）。
+> ④ **C droidloom 58 主机侧**（`reports/droidloom-58-prep-20261204.md`）：判据三处缺陷修（status 250 s 阻塞、`grim` 恒红、固定 25 s 等待）+ base 代次现查（仍只有 `0.1.0-49`）+ vendor-only 变体脚本；**L0 上机实测暴露一个真 bug**（`timeout … as_user` 把 shell 函数交给 `timeout` ⇒ 判据 1 恒红、`--apply` 会误回滚），已修 + 补会红的反例，设备复跑 `--check` = 判据 1/7 **PASS**、唯一红点 = `package.json release=55`（脚本断言 58，**正确判据**）。
+> ⑤ **T105 ATL P0 首轮**（`reports/t105-atl-p0-20261204.md`）：wolfSSL(`--enable-jni`) PASS、`bionic_translation` PASS、**`art_standalone` FAIL rc=2**（`dex2oat` 链接缺 host 侧 `bionic_dlsym/dlopen/dlerror`）、ATL 步 NOT RUN；决策② 32 位已取证（设备 `CONFIG_COMPAT=y`）。lane D 的 L1 在等一个已退出的编件上连转 30 min ⇒ L0 中断并收口。
+> ⑥ **T106 Mobian CI（新立项，常设）**：现查 **1229028**（12-03T13:22Z）⇒ `build-arm64-cross`（`10766710`，5364 s）failed，**504 已不复现**，新根因 = simple-ci cross 未传 `-a arm64`；issue 草稿待批。
+> ⑦ **独立验收 L1**（`.pi/plans/2026-12-04-第八轮-派发/VERIFY-A-B-C-20261204.md`）：gate 全跑、每 lane 抽样复跑、判据自证抽查、22 处抽查出 6 条偏差（P1×1 = lore 404 事实错）；**该 P1 已由 L0 复核更正**（`t.mbox.gz` 实测 200 / 6 681 B，含 sashiko 回信）并同步改 `reports/d10-monitor-20261204-c.md` 与 `TASKS/dim/D10.md`。
+> ⑧ 门/卫生：`gate.sh` rc=0、`check-doctor --fast` **FAIL=0**、`reports-orphan-check --check` **0 孤儿**（1182 篇）、`gen-history.sh` 已跑（HISTORY 追到 HEAD）。
+
+
 
 > **★ 2026-12-03 13:0x–13:5x CST（用户授权投递后自主循环轮，父代理 + 3 lane）：**
 > ① **T82 `0001` 冷起复验 = GOOD**：`out/boot-elden-t82-fixdts-0001-rd.img`（sha `e28d0bf6…`，kernel `d3fb67f4…`/dtb `527203d4…`/64 MB 生产同代 ramdisk，段对账由父代理 `mkbootimg.read_image()`+`cmp` 复跑；DT 落地正面证据 = 设备 `/proc/device-tree/…/**power-domains` 8 B vs 生产槽 16 B）。 **12 样本×60 s**：boot_id 恒定、`Unhandled context fault`=0、`SMR mask`=22=基线、clk/ufs fail=0、`--failed`=0、回归 8P/0F/2S ⇒ 上一轮「未定因复位」**未复现**。音频半边 **SKIP 且定因** = droidloom 音频桥常驻（每 ~10 s 拉起 `pw-cat --playback … -`）⇒ sink monitor 地板 −37.4 dBFS、`audio-path-verdict` 安全门恒拒跑。trial record `20261203T045821Z-t82-0001-coldboot-20261203.json`；全账 `reports/t82-0001-coldboot-device-20261203.md`。

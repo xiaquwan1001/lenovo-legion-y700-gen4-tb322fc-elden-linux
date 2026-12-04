@@ -1,0 +1,4 @@
+#!/bin/sh
+# selftest 夹具（判据 8 阳性）：文本件模拟 58 官方 helper，strings 可命中 runuser 的 sbin 路径串
+placeholder-binary /usr/lib/droidloom/droidloom-package-helper
+runuser_path_lookup=/usr/sbin/runuser

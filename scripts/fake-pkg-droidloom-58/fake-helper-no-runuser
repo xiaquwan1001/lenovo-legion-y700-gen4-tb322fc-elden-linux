@@ -1,0 +1,4 @@
+#!/bin/sh
+# selftest 夹具（判据 8 阴性）：模拟缺 runuser 路径修的 helper，strings 不应命中目标串
+placeholder-binary /usr/lib/droidloom/droidloom-package-helper
+runuser_path_lookup=unset

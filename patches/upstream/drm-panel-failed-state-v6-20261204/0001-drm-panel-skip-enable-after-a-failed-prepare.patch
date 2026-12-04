@@ -1,0 +1,163 @@
+From 929d64a4e5f7fd5f08adb83963fb4418d4d5c319 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Fri, 4 Dec 2026 11:08:48 +0800
+Subject: [PATCH v3] drm/panel: skip enable after a failed prepare
+
+drm_panel_prepare() cannot report a failure to its caller, so a panel
+whose prepare callback failed is left unprepared while the bridge enable
+chain still calls drm_panel_enable(). enable() cannot rely on the
+prepared flag for this, as some drivers call it without preparing first
+(sti_dvo_pre_enable()), so record the failure separately.
+
+Set prepare_failed when the callback fails and skip the enable callback,
+its backlight and the followers while it is set. unprepare() clears it,
+as none of them ran, and disable() only uses it to stay quiet about
+disabling a panel that was never enabled: a panel that was enabled before
+the failed prepare is still disabled.
+
+All reads and writes of prepared, enabled and the flag happen with
+follower_lock held, which all four helpers now take before looking at
+the panel state. This keeps a concurrent prepare() from leaving the
+panel both prepared and marked as failed, which would make unprepare()
+skip the whole unprepare chain and leak the prepared state.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.
+---
+ drivers/gpu/drm/drm_panel.c | 49 +++++++++++++++++++++++++++----------
+ include/drm/drm_panel.h     |  8 ++++++
+ 2 files changed, 44 insertions(+), 13 deletions(-)
+
+diff --git a/drivers/gpu/drm/drm_panel.c b/drivers/gpu/drm/drm_panel.c
+index 26d937856..1e1d9e5ed 100644
+--- a/drivers/gpu/drm/drm_panel.c
++++ b/drivers/gpu/drm/drm_panel.c
+@@ -581,17 +581,20 @@ void drm_panel_prepare(struct drm_panel *panel)
+ 	if (!panel)
+ 		return;
+ 
++	mutex_lock(&panel->follower_lock);
++
+ 	if (panel->prepared) {
+ 		dev_warn(panel->dev, "Skipping prepare of already prepared panel\n");
+-		return;
++		goto exit;
+ 	}
+ 
+-	mutex_lock(&panel->follower_lock);
+-
++	panel->prepare_failed = false;
+ 	if (panel->funcs && panel->funcs->prepare) {
+ 		ret = panel->funcs->prepare(panel);
+-		if (ret < 0)
++		if (ret < 0) {
++			panel->prepare_failed = true;
+ 			goto exit;
++		}
+ 	}
+ 	panel->prepared = true;
+ 
+@@ -627,6 +630,18 @@ void drm_panel_unprepare(struct drm_panel *panel)
+ 	if (!panel)
+ 		return;
+ 
++	mutex_lock(&panel->follower_lock);
++
++	/*
++	 * A failed prepare() returned before the panel callbacks and the
++	 * followers ran, so there is nothing to undo here. Drop the failure
++	 * so that the check below does not report it as a driver bug.
++	 */
++	if (panel->prepare_failed) {
++		panel->prepare_failed = false;
++		goto exit;
++	}
++
+ 	/*
+ 	 * If you are seeing the warning below it likely means one of two things:
+ 	 * - Your panel driver incorrectly calls drm_panel_unprepare() in its
+@@ -638,11 +653,9 @@ void drm_panel_unprepare(struct drm_panel *panel)
+ 	 */
+ 	if (!panel->prepared) {
+ 		dev_warn(panel->dev, "Skipping unprepare of already unprepared panel\n");
+-		return;
++		goto exit;
+ 	}
+ 
+-	mutex_lock(&panel->follower_lock);
+-
+ 	list_for_each_entry(follower, &panel->followers, list) {
+ 		if (!follower->funcs->panel_unpreparing)
+ 			continue;
+@@ -683,12 +696,17 @@ void drm_panel_enable(struct drm_panel *panel)
+ 	if (!panel)
+ 		return;
+ 
++	mutex_lock(&panel->follower_lock);
++
+ 	if (panel->enabled) {
+ 		dev_warn(panel->dev, "Skipping enable of already enabled panel\n");
+-		return;
++		goto exit;
+ 	}
+ 
+-	mutex_lock(&panel->follower_lock);
++	if (panel->prepare_failed) {
++		dev_warn(panel->dev, "Skipping enable of panel that failed to prepare\n");
++		goto exit;
++	}
+ 
+ 	if (panel->funcs && panel->funcs->enable) {
+ 		ret = panel->funcs->enable(panel);
+@@ -733,6 +751,8 @@ void drm_panel_disable(struct drm_panel *panel)
+ 	if (!panel)
+ 		return;
+ 
++	mutex_lock(&panel->follower_lock);
++
+ 	/*
+ 	 * If you are seeing the warning below it likely means one of two things:
+ 	 * - Your panel driver incorrectly calls drm_panel_disable() in its
+@@ -743,12 +763,15 @@ void drm_panel_disable(struct drm_panel *panel)
+ 	 *   figure out how to reverse the order of the shutdown() callbacks.
+ 	 */
+ 	if (!panel->enabled) {
+-		dev_warn(panel->dev, "Skipping disable of already disabled panel\n");
+-		return;
++		/*
++		 * A failed prepare() is an expected reason for getting here,
++		 * so only the warning is dropped.
++		 */
++		if (!panel->prepare_failed)
++			dev_warn(panel->dev, "Skipping disable of already disabled panel\n");
++		goto exit;
+ 	}
+ 
+-	mutex_lock(&panel->follower_lock);
+-
+ 	list_for_each_entry(follower, &panel->followers, list) {
+ 		if (!follower->funcs->panel_disabling)
+ 			continue;
+diff --git a/include/drm/drm_panel.h b/include/drm/drm_panel.h
+index d9059a960..f21845257 100644
+--- a/include/drm/drm_panel.h
++++ b/include/drm/drm_panel.h
+@@ -280,6 +280,14 @@ struct drm_panel {
+ 	 * If true then the panel has been enabled.
+ 	 */
+ 	bool enabled;
++
++	/**
++	 * @prepare_failed:
++	 *
++	 * Set when the panel's prepare() callback failed. enable() is skipped
++	 * while it is set. A later prepare() or unprepare() clears it.
++	 */
++	bool prepare_failed;
+ };
+ 
+ void *__devm_drm_panel_alloc(struct device *dev, size_t size, size_t offset,
+-- 
+2.53.0
+

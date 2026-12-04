@@ -1,0 +1,3 @@
+#!/bin/sh
+# selftest 夹具：模拟 cell ready 时 droidloomctl status 的正常输出
+echo 'Android is ready'

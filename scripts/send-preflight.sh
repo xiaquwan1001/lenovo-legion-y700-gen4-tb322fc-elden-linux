@@ -7,8 +7,10 @@
 #   本脚本把六道门串成一次调用，产出可 grep 的 receipt，供 SEND 模板强制引用。
 #
 # 六道门（G1–G3/G5 逐枚补丁跑，G4/G6 每个系列跑一次）：
-#   G1 git apply --check   —— 在 pristine 基线（默认 v7.3.6-base，缺失回退 v7.3.6；
-#                             --base 覆盖）的临时/缓存 worktree 上验证可干净应用；
+#   G1 git apply --check   —— 在基线树（优先级：显式 --tree > --series 的 BASELINE.tsv tree_ref
+#                             （无映射/不一致/无文件 = rc=2，不静默回落 mainline，2026-12-04）>
+#                             默认 mainline v7.3.6-base（缺失回退 v7.3.6，--base 覆盖））的
+#                             临时/缓存 worktree 上验证可干净应用；
 #                             基线 tag 解析失败 = 环境问题（rc=2），不是补丁问题。
 #   G2 patch-claim-check   —— scripts/patch-claim-check.sh --patch（恢复条件①的脚本）；
 #                             任何 rc=1 ⇒ 整体拒发。
@@ -51,6 +53,8 @@
 #   SEND 模板判据 = PREFLIGHT_OK 行存在 + receipt 全文不含 VERDICT: FAIL + 时间戳 < 24 h。
 #   --self-test：钉住「FAIL ⇒ exit 1 且无 PREFLIGHT_OK」与「伪造 VERDICT: FAIL receipt ⇒ 模板 exit 1」，
 #   以及 G5 的两条：判红系列 ⇒ rc=1，同系列 --allow-verbose ⇒ G5 降 [warn] 且理由原样出现。
+#   以及基线树推导（2026-12-04）：BASELINE.tsv tree_ref=drm-misc@drm-misc-next ⇒ 不得解析到
+#   mainline 基线（本地树在 = rc=0 且 receipt 含 drm-misc-next；本地树缺 = rc=2 undeterminable）。
 set -u
 
 REPO=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "not in repo" >&2; exit 2; }
@@ -94,7 +98,7 @@ done
 if [ "$SELF_TEST" = 1 ]; then
   S="patches/upstream/board-dts-conformance-20261201"   # 已知 0002 判红
   [ -d "$S" ] || { echo "self-test: missing $S" >&2; exit 2; }
-  out=$("$0" --name selftest-fail --series "$S" --no-rcpt 2>&1); rc=$?
+  out=$("$0" --name selftest-fail --series "$S" --no-rcpt --base v7.3.6 2>&1); rc=$?
   if [ $rc -ne 1 ]; then echo "self-test FAIL(1): expected rc=1, got $rc"; exit 1; fi
   if echo "$out" | grep -q 'PREFLIGHT_OK'; then echo "self-test FAIL(1): FAIL 输出含 PREFLIGHT_OK"; exit 1; fi
   receipt=$(echo "$out" | grep -oP 'receipt: \K.*' | tail -1)
@@ -119,7 +123,7 @@ if [ "$SELF_TEST" = 1 ]; then
   #      比指向在飞系列更适合当夹具（在飞系列一被改绿、自检就会假红）。
   S5="archive/topics/patches-upstream/wl2868c-v5-20261102"
   [ -d "$S5" ] || { echo "self-test: missing $S5" >&2; exit 2; }
-  out=$("$0" --name selftest-g5-red --series "$S5" --no-rcpt 2>&1); rc=$?
+  out=$("$0" --name selftest-g5-red --series "$S5" --no-rcpt --base v7.3.6 2>&1); rc=$?
   if [ $rc -ne 1 ]; then echo "self-test FAIL(3): expected rc=1, got $rc"; exit 1; fi
   if echo "$out" | grep -q 'PREFLIGHT_OK'; then echo "self-test FAIL(3): 输出含 PREFLIGHT_OK"; exit 1; fi
   if ! echo "$out" | grep -q '^\[FAIL\] G5 msg-style'; then echo "self-test FAIL(3): G5 未记 [FAIL]"; exit 1; fi
@@ -130,7 +134,7 @@ if [ "$SELF_TEST" = 1 ]; then
   # 例4：同系列 + --allow-verbose=<理由> ⇒ G5 不再判红（降 [warn]），理由必须原样出现在
   #      stdout 与 receipt；rc 取决于其它门（本例该系列 G1/G3 另有红，故仍为 1）。
   REASON='历史已投件，不改'
-  out=$("$0" --name selftest-g5-allow --series "$S5" --no-rcpt --allow-verbose="$REASON" 2>&1); rc=$?
+  out=$("$0" --name selftest-g5-allow --series "$S5" --no-rcpt --base v7.3.6 --allow-verbose="$REASON" 2>&1); rc=$?
   if echo "$out" | grep -q '^\[FAIL\] G5 msg-style'; then echo "self-test FAIL(4): 豁免后 G5 仍判红"; exit 1; fi
   if ! echo "$out" | grep -q '^\[warn\] G5 msg-style'; then echo "self-test FAIL(4): G5 未降为 [warn]"; exit 1; fi
   if ! echo "$out" | grep -qF "$REASON"; then echo "self-test FAIL(4): stdout 未原样打印豁免理由"; exit 1; fi
@@ -138,6 +142,26 @@ if [ "$SELF_TEST" = 1 ]; then
   if ! grep -qF "$REASON" "$receipt"; then echo "self-test FAIL(4): receipt 未含豁免理由"; exit 1; fi
   if [ $rc -eq 2 ]; then echo "self-test FAIL(4): rc=2（环境），豁免后不应变为环境错误"; exit 1; fi
   echo "self-test 4/4 ok: --allow-verbose 把 G5 RED 降为 [warn] 并在 stdout+receipt 原样打理由（本例 rc=$rc，取决于其它门）"
+
+  # 例5：BASELINE.tsv(tree_ref=drm-misc@drm-misc-next) 的系列**不得**解析到 mainline 基线
+  #（2026-12-04 假红根因：恒 v7.3.6 ⇒ drm_panel.c 两树分叉 ⇒ G1 结构性 FAIL）。
+  #   本地树在  ⇒ rc=0 且 receipt 的 tree/baseline_tag 都含 drm-misc-next；
+  #   本地树缺  ⇒ rc=2 且输出含 undeterminable（不许静默回落 mainline）。
+  S7="patches/upstream/drm-panel-failed-state-v5-20261204"
+  [ -d "$S7" ] || { echo "self-test: missing $S7" >&2; exit 2; }
+  out=$("$0" --name selftest-baseline-tree --series "$S7" --no-rcpt 2>&1); rc=$?
+  if [ -d "$HOME/elden-cache/src/drm-misc-next/.git" ]; then
+    receipt=$(echo "$out" | grep -oP 'receipt: \K.*' | tail -1)
+    if [ $rc -ne 0 ]; then echo "self-test FAIL(5): 本地 drm-misc-next 在，期望 rc=0，got $rc：$(echo "$out" | tail -5)"; exit 1; fi
+    if ! grep -q '^tree: .*drm-misc-next' "$receipt"; then echo "self-test FAIL(5): receipt tree 未含 drm-misc-next"; exit 1; fi
+    if ! grep -q '^baseline_tag: drm-misc-next+' "$receipt"; then echo "self-test FAIL(5): receipt baseline_tag 未含 drm-misc-next"; exit 1; fi
+    if grep -q '^baseline_tag: v7' "$receipt"; then echo "self-test FAIL(5): drm-misc 系列竟解析到 mainline 基线"; exit 1; fi
+    echo "self-test 5/5 ok: BASELINE.tsv tree_ref=drm-misc@drm-misc-next ⇒ 解析到 drm-misc-next 树（rc=0）"
+  else
+    if [ $rc -ne 2 ]; then echo "self-test FAIL(5): 本地树缺，期望 rc=2，got $rc"; exit 1; fi
+    if ! echo "$out" | grep -q undeterminable; then echo "self-test FAIL(5): rc=2 但输出未含 undeterminable"; exit 1; fi
+    echo "self-test 5/5 ok: 本地 drm-misc-next 缺 ⇒ rc=2 且输出含 undeterminable（未静默回落 mainline）"
+  fi
   exit 0
 fi
 
@@ -156,13 +180,65 @@ for p in "${PATCHES[@]}"; do [ -f "$p" ] || { echo "patch missing: $p" >&2; exit
 if [ -n "$SEND_SH" ]; then [ -f "$SEND_SH" ] || { echo "send-sh missing: $SEND_SH" >&2; exit 2; }
 fi
 
+# ---- G1 基线树推导：显式 --tree 最高优先；其次系列 BASELINE.tsv 的 tree_ref；最后才 mainline ----
+# 根因（reports/drm-misc-next-tree-20261204.md）：DRM 系系列 BASELINE.tsv 记 tree_ref =
+# drm-misc@drm-misc-next，而本脚本曾恒用 mainline v7.3.6 ⇒ 两树 drm_panel.c 已分叉，G1 结构性假红。
+# 规则：未给 --tree/--base 且 --series 有 BASELINE.tsv 时按 tree_ref 选树；别名无本地克隆映射、
+# 多行 tree_ref 不一致、或无 BASELINE.tsv ⇒ rc=2（树不可判），**绝不静默回落 mainline**
+#（回落 mainline 正是假红成因）。显式 --tree/--base 仍最高优先，语义不变。
+TREE_FROM_BASELINE=0
+RESET_REF=""
+BASELINE_SOURCE=""
+if [ -n "$SERIES" ] && [ -z "$TREE" ] && [ -z "$BASE" ]; then
+  BL_TSV="$SERIES/BASELINE.tsv"
+  if [ ! -f "$BL_TSV" ]; then
+    echo "baseline tree undeterminable: $NAME 无 BASELINE.tsv，请给 --tree/--base 或补 BASELINE.tsv" >&2
+    exit 2
+  fi
+  refs=$(awk -F'\t' 'NF>=3 && $1 !~ /^#/ && $2 != "" { print $2 }' "$BL_TSV" | sort -u)
+  if [ -z "$refs" ]; then
+    echo "baseline tree undeterminable: $NAME 的 BASELINE.tsv 无 tree_ref 列，请给 --tree/--base 或补 BASELINE.tsv" >&2
+    exit 2
+  fi
+  if [ "$(printf '%s\n' "$refs" | wc -l)" -gt 1 ]; then
+    echo "baseline tree undeterminable: $NAME 的 BASELINE.tsv tree_ref 不一致（$(printf '%s' "$refs" | tr '\n' ' ')）——不要猜，请给 --tree/--base 或修 BASELINE.tsv" >&2
+    exit 2
+  fi
+  ref=$refs; repo=${ref%%@*}; branch=${ref#*@}
+  case "$repo" in
+    torvalds|mainline)
+      # mainline 类：走现 PRISTINE_SRC + 旧 BASE_TAGS 逻辑（不覆盖 --base 默认 tag）
+      BASELINE_SOURCE="BASELINE.tsv tree_ref=$ref（mainline ⇒ PRISTINE_SRC + BASE_TAGS）" ;;
+    drm-misc)
+      bl_tree="$HOME/elden-cache/src/drm-misc-next"
+      if [ ! -d "$bl_tree/.git" ]; then
+        echo "baseline tree undeterminable: $NAME 的 tree_ref=$ref，本地无克隆 $bl_tree（可跑 scripts/fetch-drm-misc-next.sh 取，或给 --tree/--base）" >&2
+        exit 2
+      fi
+      bl_sha=$(git -C "$bl_tree" rev-parse HEAD 2>/dev/null) || { echo "cannot read HEAD of $bl_tree" >&2; exit 2; }
+      TREE=$bl_tree; TREE_FROM_BASELINE=1
+      BASE_TAG="${branch}+${bl_sha}"   # receipt 可读性：baseline_tag 同时含树名与 commit
+      RESET_REF=$bl_sha
+      BASELINE_SOURCE="BASELINE.tsv tree_ref=$ref（本地树 $bl_tree，基线 = HEAD $bl_sha）" ;;
+    *)
+      # 别名无本地克隆映射（本地路径表只登记了 drm-misc；其它别名参照 upstream-blob-drift.sh
+      # 的 tree_url 表，但那里只有 URL 没有本地克隆）⇒ 不可判，不猜。
+      echo "baseline tree undeterminable: $NAME 的 tree_ref=$ref 别名 $repo 无本地克隆映射，请给 --tree/--base 或先克隆该树" >&2
+      exit 2 ;;
+  esac
+fi
+
 # ---- 解析基线 tag 并准备 apply worktree（缓存复用，同 patch-claim-check 口径）----
-if [ -n "$BASE" ]; then BASE_TAGS="$BASE"; fi
-BASE_TAG=""
-for t in $BASE_TAGS; do
-  if git -C "$PRISTINE_SRC" rev-parse -q --verify "$t" >/dev/null 2>&1; then BASE_TAG=$t; break; fi
-done
-[ -n "$BASE_TAG" ] || { echo "cannot resolve baseline tag(s) [$BASE_TAGS] in $PRISTINE_SRC" >&2; exit 2; }
+if [ -n "$BASE" ] && [ "$TREE_FROM_BASELINE" = 0 ]; then BASE_TAGS="$BASE"; fi
+if [ "$TREE_FROM_BASELINE" = 1 ]; then
+  : # BASE_TAG/RESET_REF 已在推导段定好（本地树的 HEAD，不在 PRISTINE_SRC 里解析）
+else
+  BASE_TAG=""
+  for t in $BASE_TAGS; do
+    if git -C "$PRISTINE_SRC" rev-parse -q --verify "$t" >/dev/null 2>&1; then BASE_TAG=$t; break; fi
+  done
+  [ -n "$BASE_TAG" ] || { echo "cannot resolve baseline tag(s) [$BASE_TAGS] in $PRISTINE_SRC" >&2; exit 2; }
+fi
 
 APPLY_WT=/tmp/send-preflight-apply-"$BASE_TAG"
 if [ ! -d "$APPLY_WT" ]; then
@@ -191,6 +267,7 @@ say "series: $NAME"
 say "date_utc: $UTC"
 say "baseline_tag: $BASE_TAG"
 say "tree: $TREE"
+if [ -n "$BASELINE_SOURCE" ]; then say "baseline_source: $BASELINE_SOURCE"; fi
 say "patches: ${#PATCHES[@]}"
 for p in "${PATCHES[@]}"; do say "  $(basename "$p")"; done
 if [ -n "$ALLOW_VERBOSE" ]; then say "allow_verbose: $ALLOW_VERBOSE"; fi
@@ -313,8 +390,10 @@ done
 # 只在**我们自己建的**缓存 worktree 上做（$APPLY_WT 由本脚本创建、$TREE 未由 --tree 指定），
 # 用户 --tree 指定的树一律不动，只报警。
 if [ "${#APPLIED[@]}" -gt 0 ]; then
-  if [ "$TREE" = "$APPLY_WT" ] && [ "$APPLY_WT" = "/tmp/send-preflight-apply-$BASE_TAG" ]; then
-    git -C "$TREE" reset --hard -q "$BASE_TAG" >/dev/null 2>&1
+  if [ "$TREE" = "$APPLY_WT" ] && { [ "$APPLY_WT" = "/tmp/send-preflight-apply-$BASE_TAG" ] || [ "$TREE_FROM_BASELINE" = 1 ]; }; then
+    # 累积模式会把补丁真应用进树；BASELINE 推导的树虽然来自缓存，也是我们自动选的，
+    # 同样必须恢复 pristine（否则下一轮 G1 会看到脏树退回逐枚，甚至累积假绿）。
+    git -C "$TREE" reset --hard -q "${RESET_REF:-$BASE_TAG}" >/dev/null 2>&1
     git -C "$TREE" clean -fdq >/dev/null 2>&1
     if [ -z "$(git -C "$TREE" status --porcelain 2>/dev/null)" ]; then
       say "[ok]   G1 累积回退完成（$TREE 已恢复 pristine）"

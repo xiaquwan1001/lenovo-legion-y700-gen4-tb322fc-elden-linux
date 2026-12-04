@@ -50,3 +50,5 @@
 | **T97** | 🆕 phoc 0.59 rebase 后 syncobj 未广告（不影响 droidloom） | `TASKS/next/T97.md` |
 | **T98** | 🆕 foot 里下滑收起 OSK 后再点输入框不回（输入意图不刷新） | `TASKS/next/T98.md` |
 | **T99** | 🆕 词库缺口（`kkkk`→坎坎坷坷）：需补词库，不是匹配逻辑问题 | `TASKS/next/T99.md` |
+| **T105** | ⬜ 原生运行时选型：选 ATL 自编；P0 自编链 + 8 条先决决策未开工 | `TASKS/next/T105.md` |
+| **T106** | 🟡 常设：每轮只读取证 Mobian CI（#120653）是否仍红；2026-12-04 现查 = 新错 `build-arm64-cross` 缺 `-a arm64`（504 已不复现） | `TASKS/next/T106.md` |

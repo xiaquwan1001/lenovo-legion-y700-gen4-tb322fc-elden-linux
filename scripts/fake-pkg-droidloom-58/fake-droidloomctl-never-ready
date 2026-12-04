@@ -1,0 +1,4 @@
+#!/bin/sh
+# selftest 夹具：模拟 cell 未 ready 时 droidloomctl status 阻塞 250 s（2026-12-04 实测行为）
+sleep 250
+echo 'Waiting for Droidloom to respond...'
