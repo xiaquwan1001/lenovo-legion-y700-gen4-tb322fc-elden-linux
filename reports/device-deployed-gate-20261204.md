@@ -115,3 +115,19 @@ bash .pi/plans/2026-12-04-第十一轮-派发/gate.sh --lane g
   会判 FAIL（这正是「功能最全」要求的一部分，不降级为 WARN）。
 - vk 反查依赖 registry 行内出现 UTS 或 12 位提交号；若某行两种都没写，该版无法被反查 ⇒ FAIL 提醒补账。
 - 本门不判断「件是否值得部署」，只判断「在机是否已是账本最新 + 功能最全」。
+
+## ★2026-12-05 追加：`wifi-ipv4` 的 boot 早期时序假红已修（PITFALLS #837）
+
+- 现象（第十五轮 lane d，重启复验时当场踩到）：`reboot` 回 ssh（uptime **21 s**）立刻跑 §46 ⇒
+  `[FAIL] wifi-ipv4`；**uptime 89 s** 复跑 ⇒ `FAIL=0`（`114.214.224.32/21`），零改动自愈。
+- 判据缺陷：`wifi-ipv4` 是**状态量**，而 `wlan0` 由 `ath12k-rescan` 在 `multi-user` 之后拉起，
+  接口出现与 DHCP 落址之间有窗口。
+- 修法（两处，`scripts/check-device-deployed.py`）：
+  ① 探针内置**一次 15 s 重试**（首探无 `inet ` 才 sleep，正常情况下零成本）；
+  ② 重试后仍无址但 `uptime < WIFI_GRACE_UPTIME`（90 s）⇒ 该判据记 **SKIP 不判红**并在 warnings 里说明；
+  `uptime ≥ 90 s` 仍无址 ⇒ 照旧 FAIL（真缺陷不受掩护）。
+- 反作弊：`scripts/doctor/46-device-deployed.py --selftest` **9 → 12 条**，新增三例
+  =「uptime 21 s 无址 ⇒ rc=0 且点名 PITFALLS #837」/「uptime 200 s 无址 ⇒ rc=1 点名 wifi-ipv4」/
+  「首探无址 + 重试后有址 ⇒ rc=0」；三例都经探针 `--input` 真跑判定（零设备）。
+- 真机复跑：`check-device-deployed.py` = **PASS**（在机 vk200，wifi `114.214.224.32/21`）、
+  `check-doctor --only 46` = **FAIL=0 / 12/12**。

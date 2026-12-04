@@ -24,7 +24,8 @@
                      访问走 media controller）⇒ 数目录会恒判 19 vs 51 假红（2026-12-04 实测）
     smr-out-of-range `dmesg | grep -c 'SMR mask .* out of range'` == 0（T82 治本件的判据）
     drm-dsi-1        `/sys/class/drm/card0-DSI-1/status` == connected
-    wifi-ipv4        `ip -4 addr show wlan0` 有 IPv4
+    wifi-ipv4        `ip -4 addr show wlan0` 有 IPv4（探针内置一次 15 s 重试；重试后仍无址但
+                     uptime < 90 s ⇒ 诚实 SKIP 不判红，见 PITFALLS #837）
     bt-controller    `/sys/class/bluetooth` 有 hciN（Powered=no 只 WARN，不判 FAIL）
 
 三态：
@@ -61,6 +62,7 @@ DEFAULT_USER = 'root'
 DEFAULT_PORT = 22
 PROBE_TIMEOUT = 150
 GATE = 'check-device-deployed.py'
+WIFI_GRACE_UPTIME = 90   # boot 早期 DHCP 宽限（秒）；超时仍无 IPv4 才判红（PITFALLS #837）
 
 # 一次 ssh 取全（POSIX sh 片段；只读）。每段以 `@@NAME` 开头，缺 `@@DONE` = 没跑完 = 不可达。
 PROBE = r'''export LC_ALL=C
@@ -76,7 +78,9 @@ echo '@@VIDEO_DEV'; ls -d /dev/video* 2>/dev/null | wc -l
 echo '@@VIDEO_SYS'; ls /sys/class/video4linux 2>/dev/null | grep -c '^video[0-9]'
 echo '@@SMR'; dmesg 2>/dev/null | grep -c 'SMR mask .* out of range'
 echo '@@DRM'; for s in /sys/class/drm/*/status; do [ -e "$s" ] && echo "$(basename "$(dirname "$s")"):$(cat "$s")"; done
-echo '@@WIFI'; ip -4 addr show wlan0 2>&1
+echo '@@UPTIME'; cut -d. -f1 /proc/uptime 2>/dev/null
+echo '@@WIFI'; W=$(ip -4 addr show wlan0 2>&1); echo "$W"
+echo '@@WIFI_RETRY'; case "$W" in *'inet '*) : ;; *) sleep 15; ip -4 addr show wlan0 2>&1 ;; esac
 echo '@@BT'; ls /sys/class/bluetooth 2>/dev/null; timeout -k 2 5 bluetoothctl show 2>&1 | grep -E '^(Controller|Powered|Name):'
 echo '@@DONE'
 '''
@@ -240,9 +244,21 @@ def evaluate(sections, rows, expect_vk):
         'card0-DSI-1 = %s（connected 连接器：%s）'
         % (drm.get('card0-DSI-1', '缺失'), ', '.join(sorted(k for k, v in drm.items() if v == 'connected')) or '无'))
 
-    wifi = '\n'.join(lines_of('WIFI'))
-    add('wifi-ipv4', bool(re.search(r'\binet \d', wifi)),
-        'wlan0 IPv4 = %s' % (re.search(r'inet (\S+)', wifi).group(1) if re.search(r'inet (\S+)', wifi) else '无'))
+    # wifi-ipv4：判据是状态量，boot 早期（DHCP 未落）不许判红 —— 探针已内置一次 15 s 重试，
+    # 重试后仍无址但 uptime < 90 s ⇒ 诚实 SKIP（PITFALLS #837；反例：uptime ≥ 90 s 仍无址就判红）。
+    wifi = '\n'.join(lines_of('WIFI') + lines_of('WIFI_RETRY'))
+    uptime = as_int('UPTIME')
+    m4 = re.search(r'inet (\S+)', wifi)
+    if m4:
+        add('wifi-ipv4', True, 'wlan0 IPv4 = %s' % m4.group(1))
+    elif uptime is not None and uptime < WIFI_GRACE_UPTIME:
+        add('wifi-ipv4', True, 'boot 早期（uptime %d s < %d s）wlan0 无 IPv4 ⇒ SKIP 不判红（PITFALLS #837）'
+            % (uptime, WIFI_GRACE_UPTIME))
+        warnings.append('wlan0 无 IPv4 但 boot 仅 %d s（15 s 重试后仍无）⇒ 按 PITFALLS #837 判时序 SKIP；'
+                        'uptime ≥ %d s 仍无址才是真缺陷' % (uptime, WIFI_GRACE_UPTIME))
+    else:
+        add('wifi-ipv4', False, 'wlan0 IPv4 = 无（uptime %s，已含 15 s 重试）'
+            % (uptime if uptime is not None else '?'))
 
     bt = lines_of('BT')
     hci = [ln.strip() for ln in bt if re.fullmatch(r'hci\d+', ln.strip())]

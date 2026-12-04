@@ -30,7 +30,11 @@
   不要据此怀疑 wifi 驱动/固件回归。
 - 反例边界：若 90 s 后仍无 IPv4，那是真缺陷（回到 #832 的互锁判据）。
 
-## 落点
+## 落点（2026-12-05 已修，台账 `D10` = done）
 
-台账新增 `D10`（gate-debt，owner=agent，可自主修）：给 §46 的 `wifi-ipv4` 加 15 s 重试 + 早期 SKIP，
-并在 `check-device-deployed.py --selftest` 补「首探无址、15 s 后有址 ⇒ 不判红」与「两次都无址 ⇒ 仍 FAIL」两例。
+- `scripts/check-device-deployed.py`：探针内置**一次 15 s 重试**（首探有址时不 sleep）；
+  重试后仍无址且 `uptime < 90`（`WIFI_GRACE_UPTIME`）⇒ 该判据记 **SKIP 不判红** + warning；
+  `uptime ≥ 90 s` 仍无址 ⇒ 照旧 FAIL（真缺陷不被掩护）。
+- 反作弊：`scripts/doctor/46-device-deployed.py --selftest` **9 → 12 条**（新增：早期无址 ⇒ 不红且点名 #837 /
+  uptime 200 s 无址 ⇒ 红到 `wifi-ipv4` / 首探无址 + 重试有址 ⇒ 绿）。
+- 真机复跑：`check-device-deployed.py` PASS（vk200，`114.214.224.32/21`）、`check-doctor --only 46` FAIL=0。

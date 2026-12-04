@@ -13,7 +13,7 @@
          设备不可达 ⇒ `[warn] SKIP 设备不可达（不判 PASS）`，rc=0（口径同 §36/§43）。
 分档：本门需要一次 ssh ⇒ 只进 [全量]，**不进 FAST**。
 
-反作弊（`--selftest`，桩数据经探针 `--input` 真跑判定，零设备、零写仓；9 条断言）：
+反作弊（`--selftest`，桩数据经探针 `--input` 真跑判定，零设备、零写仓；12 条断言）：
   健康桩必须 PASS；**落后一版 vk / 缺 fastrpc / 缺音频 sink / SMR 越界非零 / video 计数不符 /
   vermagic 不一致 / 模块树缺失**必须 FAIL（每条都断言到具体判据 id）；**设备不可达必须诚实 SKIP
   而不是 PASS**。桩注入走临时 JSON 文件 + 探针 `--input`，不依赖真设备。
@@ -179,8 +179,10 @@ FIXTURE_SECTIONS = {
     'VIDEO_SYS': ['17'],
     'SMR': ['0'],
     'DRM': ['card0-DSI-1:connected', 'card0-DP-1:disconnected', 'card1-DSI-1:disconnected'],
+    'UPTIME': ['4000'],
     'WIFI': ['2: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP>',
              '    inet 192.168.7.1/24 brd 192.168.7.255 scope global wlan0'],
+    'WIFI_RETRY': [],
     'BT': ['hci0', 'Controller 00:11:22:33:44:55 elden', 'Powered: yes'],
 }
 FIXTURE_REGISTRY = [
@@ -251,7 +253,21 @@ def selftest():
          1, 'vermagic')
     # ⑧ 模块树缺失
     case('模块树缺失（/lib/modules 不存在）', fixture(MODDIR=['no'], MODCOUNT=['0']), 1, 'modules-dir')
-    # ⑨ 设备不可达必须诚实 SKIP（走真 ssh 到 127.0.0.1:1，不是桩 JSON）
+    # ⑨a boot 早期无 IPv4（uptime 21 s，15 s 重试后仍无）⇒ 时序 SKIP，不判红（PITFALLS #837）
+    case('boot 早期无 IPv4（uptime 21 s）⇒ 时序 SKIP 不判红',
+         fixture(UPTIME=['21'], WIFI=['2: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP>'], WIFI_RETRY=[]),
+         0, 'PITFALLS #837')
+    # ⑨b 反例：uptime 足够仍无 IPv4（15 s 重试后仍无）⇒ 必须判红到 wifi-ipv4
+    case('uptime 200 s 仍无 IPv4 ⇒ 必须判红',
+         fixture(UPTIME=['200'], WIFI=['2: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP>'], WIFI_RETRY=[]),
+         1, 'wifi-ipv4')
+    # ⑨c 反例边界：首探无址、15 s 重试后有址 ⇒ 判绿（重试真的生效）
+    case('首探无址 + 15 s 重试后有址 ⇒ 判绿',
+         fixture(UPTIME=['21'], WIFI=['2: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP>'],
+                 WIFI_RETRY=['2: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP>',
+                             '    inet 114.214.224.32/21 brd 114.214.231.255 scope global wlan0']),
+         0, '13 项判据全绿')
+    # ⑩ 设备不可达必须诚实 SKIP（走真 ssh 到 127.0.0.1:1，不是桩 JSON）
     total += 1
     result, why = run_probe(['--host', '127.0.0.1', '--ssh-port', '1', '--json'], timeout=60)
     if result is None:
