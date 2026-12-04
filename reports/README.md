@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1206
+- 报告总数：1208
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -23,8 +23,8 @@
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
-| `d10` | 16 | `d10-monitor-20261204-a.md` |
-| `bot` | 15 | `bot-review-series-backfill-20261204.md` |
+| `d10` | 17 | `d10-monitor-20261204-a.md` |
+| `bot` | 16 | `bot-review-series-backfill-20261204.md` |
 | `device` | 15 | `device-deployed-gate-20261204.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
@@ -794,13 +794,14 @@
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
-## `d10`（16）
+## `d10`（17）
 
 - `d10-monitor-20261204-a.md` — D10 通信只读巡检 · 2026-12-04（a 轮 / 第六轮 lane A）
 - `d10-monitor-20261204-b.md` — D10 通信只读巡检 · 2026-12-04（b 轮 / 第七轮 lane A）
 - `d10-monitor-20261204-c.md` — D10 通信只读巡检 · 2026-12-04（c 轮 / 第八轮 lane A）
 - `d10-monitor-20261204-d.md` — D10 通信只读巡检 · 2026-12-04（d 轮 / 第九轮 lane A）
 - `d10-monitor-20261204-e.md` — D10 通信只读巡检 · 2026-12-04（e 轮 / 第十轮 lane C）
+- `d10-monitor-20261204-f.md` — D10 通信只读巡检 · 2026-12-04（f 轮 / 第十轮 lane C 续）
 - `d10-monitor-20261203-b.md` — D10 通信只读巡检 · 2026-12-03（b 轮）
 - `d10-monitor-20261203-c.md` — D10 通信只读巡检 · 2026-12-03（c 轮）
 - `d10-monitor-20261203-d.md` — D10 通信只读巡检 · 2026-12-03（d 轮）
@@ -813,13 +814,14 @@
 - `d10-monitor-20261201-b.md` — D10 通信只读巡检 b 轮 · 2026-12-01（读数窗口 `2026-12-01T00:2xZ → 00:55Z`，即上轮增量表之后）
 - `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
 
-## `bot`（15）
+## `bot`（16）
 
 - `bot-review-series-backfill-20261204.md` — 机器人评审 G4：按 patchwork 全量 series 反查（lane D，2026-12-04）
 - `bot-review-sweep-20261204-b.md` — 机器人评审全扫 —— f 轮（2026-12-04，lane B）
 - `bot-review-sweep-20261204-c.md` — 机器人评审全扫 · 2026-12-04（g 轮 / 第八轮 lane A）
 - `bot-review-sweep-20261204-d.md` — 机器人评审全扫 · 2026-12-04（d 轮 / 第九轮 lane A · A2）
 - `bot-review-sweep-20261204-e.md` — 机器人评审全扫 · 2026-12-04（e 轮 / 第十轮 lane D · reviewer）
+- `bot-review-sweep-20261204-f.md` — 机器人评审全扫 · 2026-12-04（f 轮 / reviewer）
 - `bot-review-sweep-20261204.md` — 机器人评审全扫 —— e 轮（2026-12-04，lane B）
 - `bot-review-tooling-20261204.md` — bot-review-check 工具改造 —— net_get 空 body 文案 + key 迁移债机检开关（2026-12-04，lane A / A3）
 - `bot-review-sweep-20261203-b.md` — 机器人评审全扫 —— b 轮（2026-12-03，工具修复后复扫 + 覆盖缺口补核）

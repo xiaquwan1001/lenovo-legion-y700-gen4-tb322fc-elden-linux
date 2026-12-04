@@ -282,3 +282,9 @@
 - `reports/device-deployed-gate-20261204.md` — lane G：新门 `scripts/check-device-deployed.py` + doctor §46（「设备部署 = 进度最新且功能最全」：在机 vk ≥ 账本末行 + 13 项功能矩阵；只进 ALL、需 ssh、设备不可达诚实 SKIP）；真机首跑 **PASS 13/13**，并修掉首跑暴露的 `video-nodes` 假红（class 目录里 32 个 `v4l-subdev*` 没有 /dev 节点）
 - `reports/vk200-preserve-mask-20261204.md` — lane K：vk200 落账（件 sha `4947b447…`、出处链实测 = pristine 树 + 单补丁、零模块部署、`--only 05` FAIL=0）；**上机持久化 boot_b**：`SMR mask` 越界 22→**0**、iommu group 26→35、fastrpc cb 0→15、回归 8P/0F/2S
 - `reports/audio-selfheal-acceptance-20261204.md` — 父代理设备窗：音频自愈交接时**一次也没生效**（`After=wireplumber` 停序自杀 / `restart` 无 `--no-block` 卡死 / 坏态下 `wpctl status` 15 s）×3 处修好；`sysrq` 重启后**零人工干预**即有 Speaker+Mic，`pw-record` 实采 1.1 MB；含假 `wpctl` 阴性对照
+
+### 4.16 通信两轮（12-04 f 轮，2026-12-04 08:1xZ 收口）
+
+- **★`stevia!348` 已合入上游 `main`**（`2026-12-04T07:46:39.867Z`，`merged_by=marge-bot`，`sha=6e3df67d`，`guidog` 先回 `Thanks!` 并指派 marge）⇒ 今年首条「我方 MR 合入」。L0 用 `glab api` 独立复核同值。连带：`stevia#127` cleanup MR 需按新 main 重基。
+- `reports/d10-monitor-20261204-f.md` — D10 f 轮（窗 06:56:38Z→08:16:34Z，人类 3 / 机器人 0 / 需动作 9，外发需批 3；零外发、零设备）
+- `reports/bot-review-sweep-20261204-f.md` — bot 全扫 f 轮（self-test 39/39、61 目标 / 未核 35 / 未处理 0；43 条 High·Medium 结论 41 真 2 误报 0 未裁；新增 0 关闭 0）；台账两处 `v4 未发` 旧note 已按 f 轮 finding 就地更正
