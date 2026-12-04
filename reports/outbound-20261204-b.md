@@ -14,7 +14,7 @@
 | MID / 收件 | `<179636582424.1319810.274845245692270149@mail.ustc.edu.cn>`；To `linux-remoteproc`；Cc Bjorn Andersson / Mathieu Poirier / Gopikrishna / `linux-arm-msm` / `linux-kernel`（去重后 6 个 RCPT，`send_message` 返回 `{}` = 无被拒） |
 | 正文要点 | ① 请 drop 本枚；② 对方那枚覆盖同一变更；③ 我方差别只是「删成员 vs 留 NULL」不值得同 hunk 开第二个系列；④ 我方转而 review 他的版本；⑤ AI 辅助披露 |
 | 回读复核 | IMAP `Sent Items` **UID 1723786616**（`MESSAGES` 502→503），头 `Date: Fri, 04 Dec 2026 14:30:24 +0800`（= 06:30:24Z）、To/Cc/Subject 逐字符合 ⇒ 出站侧已证 |
-| 归档复核 | 发送后 20 s 查 lore `/all/<MID>/t.mbox.gz` = **404**（已知摄取延迟，非失败；口径见 `TASKS/README.md` §7 头「不得以 `/raw` 200 当档证据」） |
+| 归档复核 | 发送后 20 s 查 lore = **404**（摄取延迟）⇒ 2026-12-04T06:47Z 复查 **200** ⇒ **已归档**；口径见 `TASKS/README.md` §7 头（不以 `/raw` 200 当档证据，故用 `/t.mbox.gz`） |
 | 台账影响 | `TASKS/UPSTREAM.md` §7 的 M1-U6 处置从「12-09 发首封 ping」改为**已撤回**；`out/mail-20261203/ping-m1u6-pas.WITHHELD-20261203.txt` 正式作废（不再发 ping） |
 
 ## 2. fd.o `wayland-protocols#343` —— 改描述 + 回帖
