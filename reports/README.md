@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1223
+- 报告总数：1224
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -131,6 +131,7 @@
 | `d19` | 2 | `d19-apss-wdt-prep-20261125.md` |
 | `d23` | 2 | `d23-kdump-20261201.md` |
 | `d3` | 2 | `d3-ime-userdir-fallback-20261124.md` |
+| `d9` | 2 | `d9-arm-smmu-qcom-smr-mask-prep-20261204.md` |
 | `debian` | 2 | `debian-root-accounts-sensors-20261026.md` |
 | `docs` | 2 | `docs-slim-20261114.md` |
 | `drm` | 2 | `drm-misc-next-tree-20261204.md` |
@@ -199,7 +200,6 @@
 | `d1` | 1 | `d1-host-side-20261123.md` |
 | `d13` | 1 | `d13-gesture-leniency-20261128.md` |
 | `d14` | 1 | `d14-reverse-wiring-20261128.md` |
-| `d9` | 1 | `d9-arm-smmu-qcom-smr-mask-prep-20261204.md` |
 | `daily` | 1 | `daily-linux-deploy-20261122.md` |
 | `determinism` | 1 | `determinism-gap-and-q28-plan-20261023.md` |
 | `dispcc` | 1 | `dispcc-battmgr-20261028.md` |
@@ -1683,6 +1683,11 @@
 - `d3-ime-userdir-fallback-20261124.md` — D3 源码正解：`Completers.Rime user-data` 空串兜底（2026-11-24 主机侧 lane）
 - `d3-rime-ondevice-20261124.md` — D3 收口：RIME 候选后端在机可用 —— 根因 = `Completers.Rime.user-data` 是空串（2026-11-24 设备窗轮）
 
+## `d9`（2）
+
+- `d9-arm-smmu-qcom-smr-mask-prep-20261204.md` — D9 备料报告：`iommu/arm/arm-smmu: trust the masks of live SMRs`（v0，未发）
+- `d9-upstream-readiness-eval-20261204.md` — D9 投递就绪度评估：`iommu/arm/arm-smmu: trust the masks of live SMRs`（v0 → **HOLD**）
+
 ## `debian`（2）
 
 - `debian-root-accounts-sensors-20261026.md` — Debian 根 ①：accounts-daemon 竞态 + ADSP fastrpc 非安全域（`/dev/fastrpc-adsp`）
@@ -1989,10 +1994,6 @@
 ## `d14`（1）
 
 - `d14-reverse-wiring-20261128.md` — D14③ 反向接法上机（数据线插短边 + PD 插长边）：PD 供电成立，顺手修掉 `charge-watch` 两处误动作（2026-11-28）
-
-## `d9`（1）
-
-- `d9-arm-smmu-qcom-smr-mask-prep-20261204.md` — D9 备料报告：`iommu/arm/arm-smmu: trust the masks of live SMRs`（v0，未发）
 
 ## `daily`（1）
 

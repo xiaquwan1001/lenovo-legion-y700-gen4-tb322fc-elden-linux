@@ -3,6 +3,8 @@
 > 台账条目：`.pi/pending/ledger.jsonl` **D9**。结论来源 = `reports/preserve-abi-upstream-research-20261204.md` §更正C
 > 与 `reports/m-series-preserve-mask-prep-20261204.md` §更正1/3（父代理 20:3x 复核发现上游已有 QC 保 boot SMR 的导入循环）。
 > **状态：只备料，未发信/未建 MR**（投递需 `TASKS/UPSTREAM.md` §7 + `scripts/send-approval.sh` 逐次批准）。
+> **2026-12-04 21:2x 评估结论 = HOLD（不投）**：编译已过、上机无判别力、无 reproducer。
+> 全文 = `reports/d9-upstream-readiness-eval-20261204.md`（含 §6 两处缺陷修正与 §5 三条最小可信化路径）。
 
 ## 三问门
 
@@ -58,16 +60,30 @@ git -C /tmp/up-pristine-736 apply --check <本目录>/0001-*.patch    # 期望 r
 python3 scripts/msg-style-check.py <本目录>/0001-*.patch            # 期望 VERDICT: GREEN
 ```
 
-**实测读数（2026-12-04 20:5x CST）**：`checkpatch --strict` = `total: 0 errors, 0 warnings, 0 checks, 36 lines checked`；
-`git apply --check` = rc=0；`msg-style-check` = **GREEN**（正文 12 行 / 最长 73 列 / 3 段）。
-**未编译**（主机负载 BUSY、补丁只引用既有字段）：编译与上机验证列入 punch list。
+**实测读数（2026-12-04 21:1x CST，重生成后的 `bd0d9161…` 件）**：
+`checkpatch --strict --ignore TRAILING_WHITESPACE` = `total: 0 errors, 0 warnings, 0 checks, 72 lines checked`；
+`git apply --check`（fresh worktree @`41f5cbb1b`）= rc=0；`msg-style-check` = **GREEN**（正文 13 行 / 最长 72 列 / 2 段）。
+`arm-smmu.o` 交叉编译 = **rc=0**（见 punch list #1）。
+
+⚠️ 方法学：本机 perl 5.40.1 下 `checkpatch.pl --strict` 会把 diff 里**空的上下文行**误报成 `ERROR: trailing whitespace`
+（任意存量补丁都中，实试 `patches-userland/dt-fixdts-20261203/0001-*.patch` = 2 errors）⇒ 本仓“0E/0W/0C”读数必须带 `--ignore TRAILING_WHITESPACE`。
+旧版本记的 `36 lines checked` 与旧件实际 `72 行` 对不上，即那次读数不是对这份文件跑的（详见报告 §2/§6）。
 
 ## punch list（要投还差什么）
 
 | # | 事项 | 状态 / 代价 |
 |---|---|---|
-| 1 | 交叉编译 `arm-smmu.o`（`ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-`，单独对象） | 未做，≈5 min |
-| 2 | 本机上机验证（vk200 内核已有同语义 fork 补丁；上游形态需另一枚内核） | 未做，需 1 次零写盘 `fastboot boot` |
+| 1 | 交叉编译 `arm-smmu.o`（`ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-`，单独对象） | **已做 rc=0**（`/tmp/d9-pristine-wt` @41f5cbb1b，63 712 B，0 warning，日志 `out/d9-upstream-eval-20261204/logs/compile-arm-smmu-o.txt`） |
+| 2 | 本机上机验证（vk200 内核已有同语义 fork 补丁；上游形态需另一枚内核） | **判无必要**：preserve 路径下补丁的调用点不可达、普通路径下 `smr_mask_mask` 本已 ⊇ DT 要的 mask ⇒ 恒等（报告 §3，硬件宽 `0x7fff` 实测）；要阳性必须先有 reproducer（报告 §5） |
 | 3 | 非 QC 平台回归（有 RMR 的机器 + 无 RMR 的机器各一台，看 `smr_mask_mask` 与 attach 是否变化） | 无法本机做；写进 cover/正文作为「未验证项」诚实声明 |
 | 4 | `Fixes:` 标签：pristine 树是压缩 payload（1 个提交），查不到引入 `qcom_smmu_cfg_probe()` 读回 SMR 的那个上游提交 | 已**不写** `Fixes:`（宁缺毋滥），正文改为描述现象 |
 | 5 | 收件人 | `Joerg Roedel` / `Will Deacon` / `Robin Murphy`，Cc `linux-arm-msm`、`linux-kernel`；投递前用 `get_maintainer.pl` 现查 |
+
+## 变更记录
+
+| 时间（CST） | 旧件 | 新件 | 改了什么 | 为什么 |
+|---|---|---|---|---|
+| 2026-12-04 21:04 | `eb7d6ffd…`（2753 B） | `bd0d9161…0d1fd9e1`（2821 B） | commit message 删掉一行“实测报文” `SMR mask 0x3f00 out of range for SMMU (0x7f00)`，改为描述 + 一句自答（固件写坏的位）；补上“全表占满时 `smr_mask_mask` 为空”的事实。**代码逐行未变**（`1 file changed, 18 insertions(+)`） | ① 那行报文全仓/全网都查不到出处（`reports/`、`out/`、trial dmesg 零命中）⇒ 属无证据举例，硬线不允许；② 重生成以消除“承报 `36 lines checked` 与文件 72 行对不上”的不确定性（旧件与新件都报同样的 3 条 trailing whitespace = perl 5.40 对空 context 行的**误报**，不是补丁缺陷，见上节方法学） |
+
+复跑（新件）：`sha256sum` + `checkpatch --strict --ignore TRAILING_WHITESPACE` + `scripts/msg-style-check.py` 全绿；命令见
+`reports/d9-upstream-readiness-eval-20261204.md` §8。评估结论（HOLD）与上机无判别力的证据链见同一篇 §3/§5。

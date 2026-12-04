@@ -1,0 +1,8 @@
+total: 0 errors, 0 warnings, 0 checks, 72 lines checked
+
+NOTE: Whitespace errors detected.
+      You may wish to use scripts/cleanpatch or scripts/cleanfile
+
+patches/upstream/arm-smmu-qcom-smr-mask-20261204/0001-iommu-arm-smmu-trust-the-masks-of-live-SMRs.patch has no obvious style problems and is ready for submission.
+
+NOTE: Ignored message types: TRAILING_WHITESPACE

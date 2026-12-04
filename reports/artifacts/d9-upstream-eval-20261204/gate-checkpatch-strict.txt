@@ -1,0 +1,24 @@
+ERROR: trailing whitespace
+#34: FILE: patches/upstream/arm-smmu-qcom-smr-mask-20261204/0001-iommu-arm-smmu-trust-the-masks-of-live-SMRs.patch:34:
++ $
+
+ERROR: trailing whitespace
+#68: FILE: patches/upstream/arm-smmu-qcom-smr-mask-20261204/0001-iommu-arm-smmu-trust-the-masks-of-live-SMRs.patch:68:
++ $
+
+ERROR: trailing whitespace
+#70: FILE: patches/upstream/arm-smmu-qcom-smr-mask-20261204/0001-iommu-arm-smmu-trust-the-masks-of-live-SMRs.patch:70:
++-- $
+
+total: 3 errors, 0 warnings, 0 checks, 72 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+NOTE: Whitespace errors detected.
+      You may wish to use scripts/cleanpatch or scripts/cleanfile
+
+patches/upstream/arm-smmu-qcom-smr-mask-20261204/0001-iommu-arm-smmu-trust-the-masks-of-live-SMRs.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.

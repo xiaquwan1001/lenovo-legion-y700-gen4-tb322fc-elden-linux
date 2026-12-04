@@ -1,0 +1,5 @@
+== patches/upstream/arm-smmu-qcom-smr-mask-20261204/0001-iommu-arm-smmu-trust-the-masks-of-live-SMRs.patch
+   subject: iommu/arm/arm-smmu: trust the masks of live SMRs
+   长度: 正文 13 行(不含 3 行 trailer) / 最长行 72 列 / 2 段
+   OK
+VERDICT: GREEN

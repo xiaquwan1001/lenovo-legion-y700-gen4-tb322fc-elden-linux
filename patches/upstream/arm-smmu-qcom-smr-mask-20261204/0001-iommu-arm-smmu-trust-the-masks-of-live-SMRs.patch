@@ -1,6 +1,6 @@
-From 68e2ccc9ab1f006ca7de6fce775468aa7517d20e Mon Sep 17 00:00:00 2001
+From ff8365b2cc07397a8b8881f796344d25cd55033a Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Date: Fri, 4 Dec 2026 20:49:46 +0800
+Date: Fri, 4 Dec 2026 21:04:20 +0800
 Subject: [PATCH] iommu/arm/arm-smmu: trust the masks of live SMRs
 
 arm_smmu_test_smr_masks() measures the implemented SMR mask bits with a
@@ -9,14 +9,14 @@ already live at probe time are never taken into account: the Qualcomm
 impl imports the stream mappings left by the bootloader, and
 arm_smmu_rmr_install_bypass_smr() installs SMRs for IORT RMRs on any
 SMMU. When one of those SMRs carries a mask bit the scratch probe cannot
-discover, arm_smmu_probe_device() rejects requests that need it:
+discover, arm_smmu_probe_device() rejects requests that need it. When
+every stream matching group is live, the probe is skipped altogether and
+smr_mask_mask stays empty.
 
-  SMR mask 0x3f00 out of range for SMMU (0x7f00)
-
-These masks are already programmed in the hardware and the driver only
-allocates from the SMRs they belong to, so they are known-good. Fold them
-into smr_mask_mask, including the case where no free SMR is left for the
-probe.
+The masks of these SMRs are already programmed in the hardware, so the
+bits they set are implemented. A firmware SMR whose mask bits the
+hardware dropped would widen the mask wrongly, but such an SMR is in use
+on that machine either way.
 
 Assisted-by: LLM
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
