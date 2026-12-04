@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1209
+- 报告总数：1210
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `upstream` | 51 | `upstream-blob-baseline-plan-20261204.md` |
-| `droidloom` | 46 | `droidloom-58-device-20261204.md` |
+| `droidloom` | 47 | `droidloom-58-device-20261204.md` |
 | `mail` | 34 | `mail-bounce-audit-20261201.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `comm` | 30 | `comm-track-20261130-b.md` |
@@ -468,12 +468,13 @@
 - `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
 - `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
 
-## `droidloom`（46）
+## `droidloom`（47）
 
 - `droidloom-58-device-20261204.md` — droidloom 58 上机首轮：cell 未起来（已回滚到 55）+ 两条判据工具缺陷（2026-12-04）
 - `droidloom-58-prep-20261204.md` — droidloom 58 升级脚本判据缺陷修（主机侧备料）— 2026-12-04（lane C / C1）
 - `droidloom-59-device-20261204.md` — droidloom 59 上机：两次 apply 均未 ready（官方-only 也一样）⇒ 本机「追最新」卡在就绪判据而非 59 本身（2026-12-04）
 - `droidloom-59-ready-probe-20261204.md` — droidloom 59 就绪判据改：每次 poll 落日志 + 独立就绪信号做主判据（2026-12-04，主机侧）
+- `droidloom-7479-device-20261204.md` — droidloom `#74`/`#79` 复测（设备窗，2026-12-04 17:2x–17:3x CST）
 - `droidloom-issues-reply-prep-20261204.md` — droidloom issue 回复备料（#74 / #79 / #58）— 2026-12-04
 - `droidloom-rebase-58-20261204.md` — droidloom 本地 rebase 到上游最新（58）+ `#74`/`#79`/`#58` 回复备料 — 2026-12-04（lane H）
 - `droidloom-rebase-59-20261204.md` — droidloom 本地 rebase 到上游最新（59）— 2026-12-04（L2 lane，不上机/不外发）
