@@ -265,3 +265,15 @@ v0.59.0-7-g533a9b3          # HEAD 未动；sha256(src/pos-input-surface.c) = 53
 - **已执行的外发动作**：commit message 删该句 → `--amend` → `force-with-lease` 推单分支；MR `!348` head 由 `86aac6e` 变 `1605171`，树相同（`git diff --stat 86aac6e HEAD` 空）、1 枚 commit。
 - 仓内 `.patch` 已按新 commit `format-patch -1` 重导（此前是 `Closes:` 旧 message 版本），`git apply --check` / `git am` 对基线 `9ef1759` 均 rc=0。
 - 独立核验全文（含 F1-2…F1-5、撤销路径）= `reports/outbound-review-20261203.md` §1。
+
+## 尾注（2026-12-04T09:0xZ，父代理执行 + 复核）
+
+- **本 MR 已合入上游**：`merged_at=2026-12-04T07:46:39.867Z`、`merged_by=marge-bot`、`sha=6e3df67d`、`target_branch=main`；
+  `guidog` 07:46:07Z 回 `Thanks!` 并指派 marge，marge 先 rebase 到新 `main` 再合（系统 note 记 `added 5 commits`）。
+  复核命令：`glab api "projects/World%2FPhosh%2Fstevia/merge_requests/348"`（`author=xuqianhui1001`、`state=merged`）
+  与 `…/348/changes`（1 文件 `src/pos-input-surface.c`，−19 行）。
+- **远端分支已删**：`glab api --method DELETE "projects/xuqianhui1001%2Fstevia/repository/branches/input-surface-drop-dead-keypad-callback"`
+  ⇒ 204；现 fork 分支 = `keypad-backspace-delete-surrounding`（旧 `!344`，已 closed）+ `main`。
+- **账误更正**：`reports/pending-approvals-20261204.md` 的 B6 与 `reports/d10-monitor-20261204-f.md` 的 A3
+  曾把这件写成「`!/348` 后继、未建 MR」——本件**就是** `!348`。两处已改。
+- 遗留：fork 上 `keypad-backspace-delete-surrounding`（`!344` 已 closed，未合并）未删；删不删属清理决策。

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<protocol name="xdg_nav_intent">
+  <copyright>
+    Copyright © 2026 the y700-elden authors
+
+    Permission is hereby granted, free of charge, to any person obtaining a
+    copy of this software and associated documentation files (the "Software"),
+    to deal in the Software without restriction, including without limitation
+    the rights to use, copy, modify, merge, publish, distribute, sublicense,
+    and/or sell copies of the Software, and to permit persons to whom the
+    Software is furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice (including the next
+    paragraph) shall be included in all copies or substantial portions of the
+    Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+    THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+    FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+    DEALINGS IN THE SOFTWARE.
+  </copyright>
+
+  <description summary="navigation intents for a surface">
+    Warning! The protocol described in this file is currently in the staging
+    phase. Backward compatible changes may be added together with the
+    corresponding interface version bump. Backward incompatible changes can
+    only be done by creating a new major version of the protocol.
+
+    The key words "must", "must not", "required", "shall", "shall not",
+    "should", "should not", "recommended", "may", and "optional" in this
+    document are to be interpreted as described in IETF RFC 2119.
+
+    This protocol lets a compositor tell a client that a navigation action
+    was triggered for one of its windows, and lets the client tell the
+    compositor whether that action would currently do anything.
+
+    It carries intent only. The action is named ("go back", "go forward"),
+    but how it is triggered — edge swipe geometry, velocity, thresholds,
+    timing, a hardware back key, button navigation — is compositor policy
+    and is not described here. Gesture recognition, gesture progress and
+    gesture cancellation, if any, happen before this protocol is involved
+    and are not visible to the client. A client that interprets touches on
+    its own surfaces keeps doing so; this protocol exists for the case where
+    the compositor claims the input sequence and has nowhere to report the
+    result.
+
+    The availability of an action is a property of the navigation stack of
+    the window, not of the input sequence: when "back" is not available the
+    compositor may use the same trigger for something else, such as closing
+    the window or switching windows, at its own discretion.
+  </description>
+
+  <interface name="xdg_nav_intent_manager_v1" version="1">
+    <description summary="navigation intent factory">
+      A global interface used to create navigation intent objects for
+      surfaces.
+    </description>
+
+    <request name="destroy" type="destructor">
+      <description summary="unbind the navigation intent factory">
+        Informs the server that the client will not be using this protocol
+        object anymore. This does not affect any other objects,
+        xdg_nav_intent_v1 objects included.
+      </description>
+    </request>
+
+    <enum name="error">
+      <entry name="surface_has_nav_intent" value="0"
+             summary="the surface already has a navigation intent object"/>
+    </enum>
+
+    <request name="get_nav_intent">
+      <description summary="create a navigation intent object for a surface">
+        Create a navigation intent object for the given wl_surface. If the
+        given wl_surface already has an xdg_nav_intent_v1 object associated,
+        the surface_has_nav_intent protocol error is raised.
+
+        The object is destroyed when the wl_surface is destroyed, or when the
+        client destroys it.
+      </description>
+      <arg name="id" type="new_id" interface="xdg_nav_intent_v1"
+           summary="the new navigation intent object"/>
+      <arg name="surface" type="object" interface="wl_surface"
+           summary="the surface"/>
+    </request>
+  </interface>
+
+  <interface name="xdg_nav_intent_v1" version="1">
+    <description summary="navigation intents and availability for a surface">
+      An additional interface to a wl_surface object which lets the
+      compositor deliver navigation intents to the client, and lets the
+      client report which navigation actions are meaningful right now.
+    </description>
+
+    <request name="destroy" type="destructor">
+      <description summary="destroy the navigation intent object">
+        Destroy the navigation intent object. When this object is destroyed,
+        navigate events will no longer be sent. The availability reported for
+        this surface is forgotten; a compositor must not keep using it.
+      </description>
+    </request>
+
+    <enum name="action">
+      <entry name="back" value="0" summary="go backward in the window's history"/>
+      <entry name="forward" value="1" summary="go forward in the window's history"/>
+    </enum>
+
+    <enum name="availability">
+      <entry name="unavailable" value="0"
+             summary="the action would have no effect in this window"/>
+      <entry name="available" value="1"
+             summary="the action is meaningful for this window right now"/>
+    </enum>
+
+    <request name="set_availability">
+      <description summary="report whether an action is currently meaningful">
+        Tells the compositor whether performing the given action would have an
+        effect in the window this surface belongs to. Both actions default to
+        unavailable when the object is created.
+
+        The client should update this whenever its navigation state changes.
+        Availability describes the window's navigation stack: it is not a
+        property of the surface, and a client should send it through the
+        surface of the window whose stack it describes.
+
+        The compositor may use this state to choose a fallback for its
+        trigger (for example closing the window when back is unavailable), or
+        to ignore a trigger entirely.
+      </description>
+      <arg name="action" type="uint" enum="action"
+           summary="the navigation action"/>
+      <arg name="availability" type="uint" enum="availability"
+           summary="whether the action is currently meaningful"/>
+    </request>
+
+    <event name="navigate">
+      <description summary="a navigation action was triggered">
+        Sent when the compositor decides that a navigation action targets the
+        window this surface belongs to. What produced it — an edge swipe, a
+        hardware key, button navigation, or anything else — is compositor
+        policy and is not identifiable from this event.
+
+        The compositor must not send this event for an action it knows to be
+        unavailable, but it may send it while the client's report is stale:
+        the client must treat a navigation action it cannot perform as a
+        no-op rather than as an error.
+      </description>
+      <arg name="action" type="uint" enum="action"
+           summary="the navigation action that was triggered"/>
+    </event>
+  </interface>
+</protocol>

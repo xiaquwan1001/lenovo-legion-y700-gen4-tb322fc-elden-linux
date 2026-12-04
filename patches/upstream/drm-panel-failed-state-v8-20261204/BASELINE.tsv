@@ -1,0 +1,8 @@
+# drm-panel-failed-state-v5-20261204 的 pre-image 基线（= 20261203 已发版同一基线）。
+# tree_ref 写 drm-misc@drm-misc-next：DRM 补丁合并进的是 drm-misc-next，`git apply` 的
+# 上下文取自它，所以「漂没漂」要拿它核。上游件漂移门的默认 --tree 是 torvalds@master，
+# 只说明 mainline 是否也变了，不决定本系列要不要 rebase（两棵树 drm_panel.c 已分叉：
+# next 缺 drm_panel_bridge_add_typed()/devm_drm_panel_bridge_add*()，struct drm_panel
+# 字段顺序也不同）。
+drivers/gpu/drm/drm_panel.c	drm-misc@drm-misc-next	26d9378563f5ceae851d953fe07052c2127f8f13
+include/drm/drm_panel.h	drm-misc@drm-misc-next	d9059a9606fcf818ca060d90ffa0f6679de048f2
