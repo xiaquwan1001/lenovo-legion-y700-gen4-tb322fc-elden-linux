@@ -158,3 +158,7 @@ t82-preserve-mask-20261204	boot-elden-t82-preserve-mask-20261204.img	a6726a2def8
 #   （dtbo1–3 / vk151 / vk172… ）同口径登记；脏改动内容见 reports/dt-vk197-adsp-iris-20261127.md。
 #   加这行的直接原因是完整性判据（src_archive_complete）：表内任何带 src_sha 的行未登记 ⇒ 全表降级失效（C=1）。
 vk197	boot-elden-vk197.img	4da9a8b69fc8-dirty
+# ★2026-12-04（第十一轮 lane K）：`vk200` = 生产命名件，与 `t82-preserve-mask-20261204` **逐字节同件**
+#   （未重编），源提交 a6726a2def8f；补丁只活在 lane I 的一次性 worktree `/tmp/t82pm-build`（已删），
+#   pristine 树本身未打补丁 ⇒ 与上排 T82 各件同口径登记「暂不可核」。账 = reports/vk200-preserve-mask-20261204.md。
+vk200	boot-elden-vk200.img	a6726a2def8f

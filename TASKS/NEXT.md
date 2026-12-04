@@ -276,3 +276,9 @@
 - `reports/bot-review-sweep-20261204-e.md` — lane D：bot 全扫 61 目标 / 未核 35 / 未处理 0；43 条 High·Medium 逐条取证（41 真 / 2 误报）；key 迁移债归零
 - `.pi/plans/2026-12-04-第十轮-派发/PLAN.md` — 本轮 PLAN + `gate.sh`（lane a/b/c/d 四档，父代理独立复跑）
 - `reports/audio-boot-race-20261204.md` — 音频「驱动全丢」定因 = 启动期 ACP 探测竞态（非驱动丢失）+ 修复件（wait/selfheal）+ 设备侧待重启收口
+
+### 4.15 报告指针（2026-12-04 第十一轮：音频自愈验收 / vk200 落账 / 设备部署门）
+
+- `reports/device-deployed-gate-20261204.md` — lane G：新门 `scripts/check-device-deployed.py` + doctor §46（「设备部署 = 进度最新且功能最全」：在机 vk ≥ 账本末行 + 13 项功能矩阵；只进 ALL、需 ssh、设备不可达诚实 SKIP）；真机首跑 **PASS 13/13**，并修掉首跑暴露的 `video-nodes` 假红（class 目录里 32 个 `v4l-subdev*` 没有 /dev 节点）
+- `reports/vk200-preserve-mask-20261204.md` — lane K：vk200 落账（件 sha `4947b447…`、出处链实测 = pristine 树 + 单补丁、零模块部署、`--only 05` FAIL=0）；**上机持久化 boot_b**：`SMR mask` 越界 22→**0**、iommu group 26→35、fastrpc cb 0→15、回归 8P/0F/2S
+- `reports/audio-selfheal-acceptance-20261204.md` — 父代理设备窗：音频自愈交接时**一次也没生效**（`After=wireplumber` 停序自杀 / `restart` 无 `--no-block` 卡死 / 坏态下 `wpctl status` 15 s）×3 处修好；`sysrq` 重启后**零人工干预**即有 Speaker+Mic，`pw-record` 实采 1.1 MB；含假 `wpctl` 阴性对照

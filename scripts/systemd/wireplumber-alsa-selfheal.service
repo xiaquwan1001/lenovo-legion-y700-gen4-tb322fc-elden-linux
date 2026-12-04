@@ -1,11 +1,12 @@
-# 用户会话内的音频自愈（2026-12-04 事故防复发）——起完 wireplumber 再检查一次，
+# 用户会话内的音频自愈（2026-12-04 事故防复发）——起完 pipewire 再检查一次，
 # 若只有「虚拟输出」就重启 wireplumber（最多 3 次）。判据与理由见
 # scripts/wireplumber-alsa-selfheal.sh 头注。
 [Unit]
-Description=Restart WirePlumber once if the ALSA card got no usable profile
-After=wireplumber.service
-# ★不要写 PartOf=wireplumber.service：本 unit 的动作就是重启 wireplumber，
-#   PartOf 会让它随重启被自己杀掉（2026-12-04 实测 = start-limit-hit）。
+Description=Restart WirePlumber if the ALSA card got no usable sink/source
+# ★不要写 After=wireplumber.service 或 PartOf=wireplumber.service：本 unit 的动作就是重启
+#   wireplumber，二者都会让它在重启时被自己杀掉（2026-12-04 实测：PartOf ⇒ start-limit-hit；
+#   After ⇒ 脚本 4 ms 后 `status=15/TERM`）。就绪由脚本自己轮询（`wpctl status`）。
+After=pipewire.service
 
 [Service]
 Type=oneshot
@@ -13,7 +14,8 @@ Type=oneshot
 ExecStartPre=/bin/sleep 5
 Restart=no
 ExecStart=/usr/local/sbin/wireplumber-alsa-selfheal.sh
-TimeoutStartSec=120
+# 脚本自身最长 ≈ READY 20 + MAX 3 × (WAIT 10 + 重启) ≈ 80 s；留足余量，别让 systemd 先杀。
+TimeoutStartSec=180
 
 [Install]
 WantedBy=default.target

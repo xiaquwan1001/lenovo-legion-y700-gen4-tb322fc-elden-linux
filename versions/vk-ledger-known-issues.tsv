@@ -443,3 +443,6 @@ t82-fixdts-0001-20261203	uts_dup	单补丁件：只打 0001（gcc PD cx-only）�
 t82-fixdts-0001-rd	uts_dup	上一条的 64 MB ramdisk 重打版（slim 版 adsp.mdt -2 不可用于 0002/音频判定，reports/t82-0001-coldboot-device-20261203.md「为什么重打」）	uts=7.3.6-debug-vk189-suspend-ga6726a2def8f payload=1604b219b22e src=a6726a2def8f flags=src_missing|kbin_shared6|uts_dup4
 t82-0003-0004-20261204	uts_dup	0003(DT)+0004(arm-smmu.c/msm_iommu.c) 成对件：C 代码改了 ⇒ 必须重编 Image（payload d324294e763d，不能复用 vk199），但 UTS 仍钉在机串才能加载 /lib/modules（reports/t82-0003-0004-build-20261204.md）	uts=7.3.6-debug-vk189-suspend-ga6726a2def8f payload=d324294e763d src=a6726a2def8f flags=src_missing|uts_dup4
 t82-preserve-mask-20261204	uts_dup	preserve 路径 smr_mask_mask 定宽补丁 0001（C 代码 ⇒ 重编，payload b0af85aa7943），同样必须钉在机 UTS 才能起（reports/t82-preserve-mask-20261204.md）	uts=7.3.6-debug-vk189-suspend-ga6726a2def8f payload=b0af85aa7943 src=a6726a2def8f flags=src_missing|uts_dup4
+# 2026-12-04（第十一轮 lane K）：vk200 = 生产件，与 t82-preserve-mask-20261204 逐字节同件（补丁只在已删 worktree 里，
+# 见 reports/vk200-preserve-mask-20261204.md）；为让 85 MB 件能加载在机 /lib/modules 而刻意复用串，本体无错。
+vk200	uts_dup	生产件刻意复用 vk189/198/199/t82-* 的 UTS 串（设计后果，零模块部署），本体无错	uts=7.3.6-debug-vk189-suspend-ga6726a2def8f src=a6726a2def8f flags=src_missing|kbin_shared2|uts_dup4

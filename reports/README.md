@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1203
+- 报告总数：1206
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -25,8 +25,8 @@
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
 | `d10` | 16 | `d10-monitor-20261204-a.md` |
 | `bot` | 15 | `bot-review-series-backfill-20261204.md` |
+| `device` | 15 | `device-deployed-gate-20261204.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
-| `device` | 14 | `device-regression-topbar-orientation-20261203.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
@@ -61,6 +61,7 @@
 | `repo` | 5 | `repo-hygiene-20261203.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
+| `audio` | 4 | `audio-boot-race-20261204.md` |
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
@@ -83,7 +84,6 @@
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
 | `apk` | 3 | `apk-roundtrip-device-20261203.md` |
-| `audio` | 3 | `audio-boot-race-20261204.md` |
 | `battmgr` | 3 | `battmgr-silent-success-prep-20261202.md` |
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
 | `c3` | 3 | `c3-spic-verdict-20261115.md` |
@@ -319,6 +319,7 @@
 | `vk172` | 1 | `vk172-modular-v2-build-20261026.md` |
 | `vk198` | 1 | `vk198-736-persist-20261129.md` |
 | `vk199` | 1 | `vk199-5001-persist-20261129.md` |
+| `vk200` | 1 | `vk200-preserve-mask-20261204.md` |
 | `warn` | 1 | `warn-remediation-20261125.md` |
 | `wifi` | 1 | `wifi-scan-stale-20261019.md` |
 | `woa` | 1 | `woa-gunyah-survey-20261024.md` |
@@ -830,6 +831,24 @@
 - `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
 - `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
+## `device`（15）
+
+- `device-deployed-gate-20261204.md` — 设备部署门：设备上跑的必须是「进度最新且功能最全」的那一版（2026-12-04，第十一轮 lane G）
+- `device-regression-topbar-orientation-20261203.md` — device-regression 顶栏颜色判据改成方向自适应（假 FAIL 修正）
+- `device-desktop-stack-deviations-20261202.md` — 本机平板桌面栈 vs 发行版包管理 — 逐项对账（2026-12-02，全程只读）
+- `device-thermal-check-20261202.md` — 设备发热排查（2026-12-02 11:0x CST，只读 + 清理一个残留）
+- `device-probe-20261201.md` — 设备只读取证 — GPU speedbin / 音频 aw88461 / 健康速览（2026-12-01）
+- `device-automation-inventory-20261130.md` — 设备自动化调试/控制能力盘点（TB322FC / elden）
+- `device-ctl-20261130.md` — device-ctl — 平板统一控制 CLI（工单 B 落地报告）
+- `device-ctl-integration-20261130.md` — 工单 G：`scripts/device-ctl` 接入清单（只读盘点，2026-11-30）
+- `device-regression-20261130.md` — 统一设备回归入口 `scripts/device-regression.sh`（2026-11-30）
+- `device-window-20261121-night.md` — 设备窗口清单（2026-11-21 夜，待用户放行）
+- `device-status-20261119.md` — 设备可用性核查：U2 `HA2EXB0E` —— 「ABL 内存类硬件故障 / 全原厂态等送修 ⇒ 不再上机」作废（2026-11-19）
+- `device-session-20261116-vk192.md` — vk192 上机 + 持久化（2026-11-16）
+- `device-session-20261113-vk191.md` — 设备会话 — 2026-11-13 夜：vk191 ramdisk 零写盘验证 + s2idle 复测
+- `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
+- `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
+
 ## `m1`（15）
 
 - `m1-u6-pas-dtbfw-leak-20261027.md` — U6 终审：`qcom_q6v5_pas` 的 DTB 固件在成功路径泄漏（D6 丢弃依据被推翻）
@@ -847,23 +866,6 @@
 - `m1-rebase-7.3rc7-execution-20261013.md` — M1 重基到 7.3-rc7：解冲突与系列完成执行报告（2026-10-13）
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
-
-## `device`（14）
-
-- `device-regression-topbar-orientation-20261203.md` — device-regression 顶栏颜色判据改成方向自适应（假 FAIL 修正）
-- `device-desktop-stack-deviations-20261202.md` — 本机平板桌面栈 vs 发行版包管理 — 逐项对账（2026-12-02，全程只读）
-- `device-thermal-check-20261202.md` — 设备发热排查（2026-12-02 11:0x CST，只读 + 清理一个残留）
-- `device-probe-20261201.md` — 设备只读取证 — GPU speedbin / 音频 aw88461 / 健康速览（2026-12-01）
-- `device-automation-inventory-20261130.md` — 设备自动化调试/控制能力盘点（TB322FC / elden）
-- `device-ctl-20261130.md` — device-ctl — 平板统一控制 CLI（工单 B 落地报告）
-- `device-ctl-integration-20261130.md` — 工单 G：`scripts/device-ctl` 接入清单（只读盘点，2026-11-30）
-- `device-regression-20261130.md` — 统一设备回归入口 `scripts/device-regression.sh`（2026-11-30）
-- `device-window-20261121-night.md` — 设备窗口清单（2026-11-21 夜，待用户放行）
-- `device-status-20261119.md` — 设备可用性核查：U2 `HA2EXB0E` —— 「ABL 内存类硬件故障 / 全原厂态等送修 ⇒ 不再上机」作废（2026-11-19）
-- `device-session-20261116-vk192.md` — vk192 上机 + 持久化（2026-11-16）
-- `device-session-20261113-vk191.md` — 设备会话 — 2026-11-13 夜：vk191 ramdisk 零写盘验证 + s2idle 复测
-- `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
-- `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
 
 ## `ime`（14）
 
@@ -1238,6 +1240,13 @@
 - `usb-dual-port-attribution-20261029.md` — USB 双口优先级归因（lane F，2026-10-29）— 中途收口说明
 - `usb-dual-port-test-protocol-20261029.md` — 双口（长边 USB3 / 短边 USB2）归因：一次接线就能判定的测试协议
 
+## `audio`（4）
+
+- `audio-boot-race-20261204.md` — 音频「驱动全丢」定因与修复件（2026-12-04 第十轮附带；**设备侧状态未收口**）
+- `audio-selfheal-acceptance-20261204.md` — 音频自愈验收 + vk200 上机（第十一轮设备窗，2026-12-04 15:5x–16:0x CST）
+- `audio-restore-20261203.md` — 设备「声音输入输出都不在」真因：WirePlumber 路由状态丢失（不是驱动加载失败）
+- `audio-path-verdict-20261201.md` — T80 真空⑤（听见）转机器判据：扬声器 → 空气 → 麦克风（2026-12-01）
+
 ## `audit`（4）
 
 - `audit-20261029-crossdoc.md` — A2 审计报告：SSOT 并入核验 与 跨文档矛盾（2026-10-29）
@@ -1389,12 +1398,6 @@
 - `apk-roundtrip-device-20261203.md` — APK 全链一条命令：真装真卸 roundtrip **PASS**（2026-12-03 18:53 CST）
 - `apk-install-verbs-20261129.md` — T51 第 4 步：`apk_install.py` 真装/卸载动词 + ssh 拓扑 + doctor §34 门（2026-11-29）
 - `apk-install-mvp-20261128.md` — APK 安装 MVP 第 1–3 步落地（plan / install-dry-run / verify）（2026-11-28）
-
-## `audio`（3）
-
-- `audio-boot-race-20261204.md` — 音频「驱动全丢」定因与修复件（2026-12-04 第十轮附带；**设备侧状态未收口**）
-- `audio-restore-20261203.md` — 设备「声音输入输出都不在」真因：WirePlumber 路由状态丢失（不是驱动加载失败）
-- `audio-path-verdict-20261201.md` — T80 真空⑤（听见）转机器判据：扬声器 → 空气 → 麦克风（2026-12-01）
 
 ## `battmgr`（3）
 
@@ -2449,6 +2452,10 @@
 ## `vk199`（1）
 
 - `vk199-5001-persist-20261129.md` — vk199 = 7.3.6 + Adreno 830v1（chip id `0x44050001`）进 boot_b（T70 收口，2026-11-29 晚，父代理）
+
+## `vk200`（1）
+
+- `vk200-preserve-mask-20261204.md` — vk200：preserve 路径 `smr_mask_mask` 定宽落成生产件
 
 ## `warn`（1）
 

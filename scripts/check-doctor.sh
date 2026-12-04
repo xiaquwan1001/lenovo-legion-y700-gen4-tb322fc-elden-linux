@@ -59,6 +59,7 @@
 #   43-desktop-baseline.py  forky 桌面栈基线不变量门（官方包可解释 / 无自编覆盖层 / mesa 钉值）[全量]
 #   44-payload-kconfig.py   payload 拷进树的 .c 必须有人编它（T101：无登记 ⇒ 静默 -ENODEV ⇒ 无 card0）[全量]
 #   45-user-display-leak.py   本项目 GUI 客户端不得连用户 wayland-0/:0（#833：测试窗口弹到用户桌面）[全量+fast]
+#   46-device-deployed.py  设备部署门（在机 vk ≥ 账本末行 + 功能矩阵最新最全；需 ssh，[全量]）
 #
 # 验收用环境变量（正常使用无需设置）：
 #   ELF_ROOT=<dir>        被检查的树（默认 = 本脚本上一级）—— A/B 时指向主仓
@@ -75,7 +76,7 @@ SEC_TIMEOUT="${ELF_SEC_TIMEOUT:-600}"
 export ROOT HELPERS
 
 # 子门清单：按输出顺序排列（数字 = 与旧版 §N 对齐）。
-ALL="04-retired.sh 05-vk.sh 05e-manifest.sh 05f-abi.sh 06-hygiene.sh s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 12-modular.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 20-rootfs-image.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 24-scripts-index.sh 25-out-status.sh 26-vbmeta-b-chain.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 29-out-candidate-sha.sh 30-tasks-routing.py 31-reports-index.sh 32-userland-mirror.sh 33-reports-orphan.sh 34-apk-install.sh 35-sysroot-lock.sh 36-firmware-manifest.sh 37-board-dts-pure-upstream.sh 38-repo-boundaries.sh 39-mail-subscriptions.sh 40-style-calibration.sh 41-session-archive.sh 42-send-preflight.sh 43-desktop-baseline.py 44-payload-kconfig.py 45-user-display-leak.py"
+ALL="04-retired.sh 05-vk.sh 05e-manifest.sh 05f-abi.sh 06-hygiene.sh s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 12-modular.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 20-rootfs-image.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 24-scripts-index.sh 25-out-status.sh 26-vbmeta-b-chain.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 29-out-candidate-sha.sh 30-tasks-routing.py 31-reports-index.sh 32-userland-mirror.sh 33-reports-orphan.sh 34-apk-install.sh 35-sysroot-lock.sh 36-firmware-manifest.sh 37-board-dts-pure-upstream.sh 38-repo-boundaries.sh 39-mail-subscriptions.sh 40-style-calibration.sh 41-session-archive.sh 42-send-preflight.sh 43-desktop-baseline.py 44-payload-kconfig.py 45-user-display-leak.py 46-device-deployed.py"
 # 2026-11-29 加 36（P3 固件清单化）：设备 /lib/firmware 手工注入件台账双向门（versions/firmware-manifest.tsv ↔
 #   设备只读 sha 对账，判定器 = scripts/firmware-audit.sh --check/--selftest；设备不可达 rc=77 诚实 SKIP 为 warn。
 #   --check 需 ssh elden-root（~2 s，设备侧只读），只进全量档（fast 档保持纯 host）。详见子门头注释。
@@ -103,6 +104,11 @@ ALL="04-retired.sh 05-vk.sh 05e-manifest.sh 05f-abi.sh 06-hygiene.sh s07-08-docs
 #   （A1 自测 0.05 + A2 真树 0.08 + A4 钉点 0.07 + 反作弊 0.15），远低于 FAST 剩余预算（总 6 s / 现 3.7 s）——
 #   即「不进 FAST」的理由是**依赖形状**而非墙钟，实测与两态读数 = reports/t101-payload-kconfig-gate-20261203.md。
 #   无树机器上 A2/A4 走诚实 SKIP（warn，rc=0，口径同 §36/§43）；反作弊 16 条（含红→绿两态与接线副本）。
+# 2026-12-04 加 46（用户要求「设备部署 = 进度最新且功能最全」）：在机内核 ↔ vk 账本 + 功能矩阵门
+#   （判定本体 = scripts/check-device-deployed.py：一次只读 ssh 取全 12 项，落 out/device-deployed/<UTC>.json；
+#   设备不可达 = 诚实 SKIP（warn，rc=0，口径同 §36/§43）。**只进全量、不进 FAST**（需要 ssh）。
+#   反作弊 9 条（落后 vk / 缺 fastrpc / 缺音频 sink / SMR 越界 / video 计数 / vermagic / 模块树 / 离线 SKIP）。
+#   判据表/真机读数 = reports/device-deployed-gate-20261204.md。
 # 2026-12-04 加 45（PITFALLS #833 事故固化）：「测试窗口弹到用户 `:0` 桌面」的机检门（全局规则 16 的机检化）。
 #   A 层只读 /proc（现查 0.02–0.03 s）：`WAYLAND_DISPLAY=wayland-0` 或 `DISPLAY=:0` + 判决 provenance（env 指向项目路径 /
 #   exe 在 ~/.local/atl-* / argv0 是本项目建窗二进制）；**「cwd 在仓库内」经实测降级为报表证据** —— pi 自己起的每条
@@ -136,7 +142,7 @@ while [ $# -gt 0 ]; do
         printf '%-18s %s\n' "$s" "$p"
       done
       exit 0 ;;
-    -h|--help) sed -n '2,66p' "$0"; exit 0 ;;   # 到「验收用环境变量」块结束（含 38–43 的档位登记）
+    -h|--help) sed -n '2,69p' "$0"; exit 0 ;;   # 到「验收用环境变量」块结束（含 38–46 的档位登记）
     *) echo "check-doctor: 未知参数 $1（支持 --staged-fast / --only N / --list / --json）" >&2; exit 2 ;;
   esac
   shift
