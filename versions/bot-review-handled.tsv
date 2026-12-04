@@ -112,3 +112,5 @@ ef2c9004ae3dab79	sm8750-tnoc-periphid-20261127	（迁移自旧口径 key b02cef0
 50f60164743a4464	-	-	真问题；v2 已改为只在 !enabled 分支抑制警告（v2 drm_panel.c:765-772）	2026-12-04
 49ee5ce8ead06915	-	-	真问题；v2 把 prepare_failed 读写全移进 follower_lock（v2 :633/640、:704/706、:754）	2026-12-04
 f58b4c67b1efb2b2	-	-	真问题（文本）；v2 正文改用 sti_dvo_pre_enable() 理由 + doc 补 unprepare 清标志	2026-12-04
+a03a53c6bd7a6b3d	-	-	真问题；v3（drm-panel-failed-state-v6-20261204，2026-12-04T04:03:32Z 已发）把四个 helper 的状态检查全移进 follower_lock 且 prepare_failed 早退在锁内 ⇒ prepared&&prepare_failed 不可并存，sashiko 指出的 unprepare 态泄漏不可达	2026-12-04
+b139208a0a19cd02	-	-	真问题但纯 doc/措辞（follower_lock kernel-doc 未同步 + commit claim 过宽，4 个面板驱动仍无锁读标志）；裁决 = 当前不为两条 Low respin（v3 才发 0.3 h，Krzysztof 12-02 已因一天五版摘过件），折叠进下一次由人类评审触发的那一版（v4 改动面 = drm_panel.h doc 一处 + message 第三段）；证据 reports/panel-v3-send-rereview-20261204.md §4.1/§5	2026-12-04

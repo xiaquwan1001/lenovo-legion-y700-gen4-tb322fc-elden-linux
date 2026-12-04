@@ -78,6 +78,12 @@ INFLIGHT = os.path.join(ROOT, 'versions', 'vk-identity-inflight.txt')
 # 剥的是**可从全场重算的派生聚合**，kbin_sha/src_sha/UTS 等逐件事实列仍逐字节比对，
 # 篡改任一件 sha 依旧判红）。**身份表本身永不重生成**（禁令见 MEMORY.md 2026-10-17/11-05）。
 RETIRED = os.path.join(ROOT, 'versions', 'vk-kernel-identity-retired.tsv')
+# 云盘归档台账（2026-12-04 lane G）：`remote` 列的唯一真源，供退役对账的 WARN 文案指路。
+# 读不到 / 缺列 ⇒ 文案退回「台账未登记」（诚实降级，不编造恢复位置）。
+OFFSITE = os.path.join(ROOT, 'versions', 'offsite-archives.tsv')
+# 退役件 reason 列的前缀：`offsite:<云端归档键>` = 「本地已删、实物在云盘」，与「真删且无副本」
+# 分开报（前者 WARN、后者 OK），两者都**不**算真丢件。
+OFFSITE_PREFIX = 'offsite:'
 
 COLS = ['build', 'image', 'reg', 'img_uts', 'kbin_sha', 'src_sha', 'src_ref',
         'src_tag', 'tree_head', 'tree_state', 'flag']
@@ -117,12 +123,12 @@ def load_registry():
     return nums
 
 
-def retired_images():
-    """versions/vk-kernel-identity-retired.tsv → 已退役镜像 basename 集合（第 1 列 image）。
+def _retired_rows():
+    """versions/vk-kernel-identity-retired.tsv → [(image, reason), …]（保住列序，供分组用）。
 
     表头注释行（#）与表头行（image\t…）跳过；文件不存在 = 没有退役件（旧行为不变）。
     """
-    out = set()
+    rows = []
     try:
         with open(RETIRED, errors='replace') as fh:
             for line in fh:
@@ -130,8 +136,33 @@ def retired_images():
                     continue
                 cols = line.rstrip('\n').split('\t')
                 if cols and cols[0].strip() and cols[0].strip() != 'image':
-                    out.add(cols[0].strip())
+                    rows.append((cols[0].strip(),
+                                 cols[2].strip() if len(cols) > 2 else ''))
     except OSError:
+        pass
+    return rows
+
+
+def retired_images():
+    """已退役镜像 basename 集合（第 1 列 image）——口径与 offsite 分组无关，两侧都算退役。"""
+    return {img for img, _ in _retired_rows()}
+
+
+def offsite_remotes():
+    """versions/offsite-archives.tsv → {归档键: 恢复位置}（第 1 列 = 键，第 2 列 = 恢复位置）。
+
+    表里没有的键 ⇒ 调用方文案写「台账未登记」，不猜一个路径出来。
+    """
+    out = {}
+    try:
+        with open(OFFSITE, errors='replace') as fh:
+            lines = [l for l in fh if not l.startswith('#') and l.strip()]
+        head = [c.strip() for c in lines[0].rstrip('\n').split('\t')] if lines else []
+        for line in lines[1:]:
+            cols = [c.strip() for c in line.rstrip('\n').split('\t')]
+            if len(cols) >= 2 and cols[0] and cols[0] != head[0]:
+                out[cols[0]] = cols[1]
+    except (OSError, IndexError):
         pass
     return out
 
@@ -649,6 +680,7 @@ def gate_lines(rows, skip_names):
     # 悬空行分两路——在 retired 登记表里 = 已知退役（OK，报逐件 basename 供审账，不 FAIL）；
     # 不在 = 真丢件（FAIL：表↔盘失去对账，换机/误删必须显式报红，不得静默）。
     retired = retired_images()
+    reasons = dict(_retired_rows())       # image -> reason（第 3 列），用于 offsite 分组
     scanned = {r[1] for r in rows}
     table_imgs = set()
     try:
@@ -660,12 +692,29 @@ def gate_lines(rows, skip_names):
     except OSError:
         pass
     missing = table_imgs - scanned - skip_names
-    gone_ok = sorted(missing & retired)
+    gone = missing & retired
+    gone_ok = sorted(gone)
     gone_bad = sorted(missing - retired)
     if gone_bad:
         out.append(('FAIL', '身份表有行但镜像文件缺失且未登记退役'
                             '（真丢件；若是按计划删除，先补 versions/vk-kernel-identity-retired.tsv）→ %s'
                     % ' '.join(gone_bad)))
+    # 退役两路分开报（2026-12-04 lane G）：reason 以 `offsite:` 开头 = 实物在云盘归档（本地已删、
+    # 可恢复）⇒ WARN，不得混进「已退役（真删、无副本）」的 OK 文案里说成同一回事；其余退役行
+    # 文案逐字不变。判别力仍由上面那条 FAIL 保有（未登记的名字照旧红）。
+    off = sorted(n for n in gone_ok
+                 if (reasons.get(n) or '').startswith(OFFSITE_PREFIX))
+    gone_ok = [n for n in gone_ok if n not in set(off)]
+    if off:
+        rem = offsite_remotes()
+        # reason = `offsite:<本表第 1 列归档键>` + 可选括注（如 ' (file.tar.zst)'）⇒ 键取到空格前。
+        keys = sorted({reasons[n][len(OFFSITE_PREFIX):].split()[0] for n in off})
+        where = '；'.join('%s ⇒ %s' % (k, rem.get(k) or '台账 versions/offsite-archives.tsv 未登记该键')
+                        for k in keys)
+        out.append(('WARN', '云盘归档 %d 件（本地已删，可在 %s 恢复；台账 '
+                            'versions/offsite-archives.tsv，逐件 sha 账见 versions/vk-kernel-identity-retired.tsv 的'
+                            ' offsite 行）：%s'
+                    % (len(off), where, ' '.join(off))))
     if gone_ok:
         out.append(('OK', '已退役镜像 %d 件（out/ 无文件，逐件登记见 '
                           'versions/vk-kernel-identity-retired.tsv；身份表行保持原状不抽走）：%s'
@@ -826,7 +875,7 @@ def ledger_lines():
 
 
 def _selftest():
-    """退役门自测（2026-11-29 lane H）：在临时沙箱树里验证三条正反断言。
+    """退役/云盘对账门自测（沙箱树；2026-11-29 lane H 三断言 + 2026-12-04 lane G 三态断言）。
 
     沙箱 = VK_ROOT 指向的临时目录（out/ + versions/），用子进程跑本脚本的 --all，
     不触碰真实 out/ 与真实身份表。三断言：
@@ -835,6 +884,8 @@ def _selftest():
       (c) 改某件内核一字节（kbin_sha 变）⇒ C=1（红：篡改仍抓到）。
     另验证聚合 flag 剥离必要性：三件同内核，删一件后剩余行 kbin_shared 3→2，
     若不剥聚合 flag (a) 必红（这正是上一 lane 拆表失败的根因）。
+    (d) 三态分开报：普通退役⇒OK / `offsite:` 登记⇒WARN（带云端恢复位置）/ 未登记⇒FAIL，
+        且 offsite 件不得混进「已退役（真删）」的 OK 文案；台账查不到该键 ⇒ 写「未登记」。
     """
     import gzip
     import struct
@@ -843,8 +894,17 @@ def _selftest():
     root = tempfile.mkdtemp(prefix='vkid-selftest-')
     os.makedirs(os.path.join(root, 'out'))
     os.makedirs(os.path.join(root, 'versions'))
+    # 沙箱自带 registry：「registry 无任何 vk 行」是 §5(L) 的判据，与 §5d 无关。不给 registry
+    # 沙箱就恒 rc=1，且 §5d 的「有镜像但 registry 无号」会把每个带号镜像判成硬错（真树里那 18 条
+    # 新构建 FAIL 就是这么来的），(d) 的「普通退役⇒OK」三态断言便永远立不起来。
+    # 沙箱镜像因此必须真带号（boot-elden-vk900*，与上面 registry 的 vk900 对上；号 ≤50 才不回溯）。
+    open(os.path.join(root, 'versions', 'vk-registry.tsv'), 'w').write(
+            'vk900\tselftest\t-\t退役/云盘对账自测用（沙箱，不入库）\n')
+    # 镜像名必须真带号：registry 号若无镜像行，§5d 的「有镜像但 registry 无号」反向判据
+    # 与 (d) 的三态断言会互相干扰（构造上就要红），所以沙箱用 boot-elden-vk900* 四个名字。
     files = {}
-    for name in ('boot-elden-a.img', 'boot-elden-b.img', 'boot-elden-c.img'):
+    for name in ('boot-elden-vk900a.img', 'boot-elden-vk900b.img',
+                 'boot-elden-vk900c.img'):
         # 三件**同内核**（同 UTS 同 kbin）⇒ 表里三行都带 kbin_shared3|uts_dup3，
         # 专门用来验证退役后聚合计数值变化的剥离逻辑。
         blob = b'Linux version 9.9.9-selftest-dummy SMP\n'
@@ -878,27 +938,71 @@ def _selftest():
     open(retired, 'w').write('image\tdate\treason\tsha256\tdeleted_by\n')
 
     # (a) 删 a 且登记 retired ⇒ 绿；聚合计数 3→2 必须被剥离，否则这里就红。
-    os.remove(os.path.join(root, 'out', 'boot-elden-a.img'))
-    open(retired, 'a').write('boot-elden-a.img\t2026-11-29\tselftest\tdeadbeef\tlane H\n')
+    os.remove(os.path.join(root, 'out', 'boot-elden-vk900a.img'))
+    open(retired, 'a').write('boot-elden-vk900a.img\t2026-11-29\tselftest\tdeadbeef\tlane H\n')
     rc, allout, _ = run('--all')
     check('(a) 删件+登记 retired ⇒ C=0 无 FAIL',
           '\nC\t0\n' in '\n' + allout and '\nG\tFAIL' not in '\n' + allout)
-    check('(a) §5d 报退役清单含 basename', 'boot-elden-a.img' in allout and '\nG\tOK' in '\n' + allout)
+    check('(a) §5d 报退役清单含 basename', 'boot-elden-vk900a.img' in allout and '\nG\tOK' in '\n' + allout)
 
     # (b) 删 b 不登记 ⇒ 红（真丢件）。
-    os.remove(os.path.join(root, 'out', 'boot-elden-b.img'))
+    os.remove(os.path.join(root, 'out', 'boot-elden-vk900b.img'))
     rc, allout, _ = run('--all')
     check('(b) 删件不登记 ⇒ C=1', '\nC\t1\n' in '\n' + allout)
-    check('(b) §5d FAIL 点名缺失件', '\nG\tFAIL' in '\n' + allout and 'boot-elden-b.img' in allout)
+    check('(b) §5d FAIL 点名缺失件', '\nG\tFAIL' in '\n' + allout and 'boot-elden-vk900b.img' in allout)
 
     # (c) 复原 b（排除 (b) 的因），改 c 的内核一字节 ⇒ 仍红（篡改抓到）。
-    open(os.path.join(root, 'out', 'boot-elden-b.img'), 'wb').write(files['boot-elden-b.img'])
+    open(os.path.join(root, 'out', 'boot-elden-vk900b.img'), 'wb').write(files['boot-elden-vk900b.img'])
     blob2 = b'Linux version 9.9.9-selftest-dummX SMP\n'          # 一字节改动
     gz2 = gzip.compress(blob2)
-    open(os.path.join(root, 'out', 'boot-elden-c.img'), 'wb').write(
+    open(os.path.join(root, 'out', 'boot-elden-vk900c.img'), 'wb').write(
         b'ANDROID!' + struct.pack('<I', len(gz2)) + b'\0' * (4096 - 12) + gz2)
     rc, allout, _ = run('--all')
     check('(c) 篡改内核一字节 ⇒ C=1（身份表未重生成）', '\nC\t1\n' in '\n' + allout)
+
+    # (d) 退役对账三态（2026-12-04 lane G）：普通退役⇒OK、`offsite:` 登记⇒WARN、未登记⇒FAIL。
+    # 沙箱重建：复原 c（排除 (c) 的因）+ 新造 d（与 c 同内核，只为多一个身份表行），
+    # 然后 b/c 从盘上消失并各自登记（b 普通退役、c 云盘归档），d 从盘上消失但**故意不登记**。
+    open(os.path.join(root, 'out', 'boot-elden-vk900c.img'), 'wb').write(files['boot-elden-vk900c.img'])
+    open(os.path.join(root, 'out', 'boot-elden-vk900d.img'), 'wb').write(files['boot-elden-vk900c.img'])
+    rc, tbl, _ = run()                          # 四件齐全的新表（a/b/c/d 都有行；沙箱表）
+    open(os.path.join(root, 'versions', 'vk-kernel-identity.tsv'), 'w').write(tbl)
+    open(os.path.join(root, 'versions', 'offsite-archives.tsv'), 'w').write(
+            'archive_path_local\tremote\n'
+            'backup/selftest-archive\tpan:backup/selftest/archive.tar.zst\n')
+    open(retired, 'w').write('image\tdate\treason\tsha256\tdeleted_by\tbytes\tuts\tkbin_sha\n')
+    for name, why in (('boot-elden-vk900b.img', 'superseded-selftest'),
+                      ('boot-elden-vk900c.img', 'offsite:backup/selftest-archive')):
+        os.remove(os.path.join(root, 'out', name))
+        open(retired, 'a').write('%s\t2026-12-04\t%s\tdeadbeef\tselftest\t1\t-\t-\n'
+                                 % (name, why))
+    os.remove(os.path.join(root, 'out', 'boot-elden-vk900d.img'))    # d 故意不登记 = 真丢件对照
+    rc, allout, _ = run('--all')
+    gate = [l.split('\t')[1:] for l in allout.splitlines() if l.startswith('G\t')]
+
+    def st_of(sub):
+        """含 sub 的那条 §5d 消息的状态集合（空集 = 该文案根本没出现）。"""
+        return {s for s, m in gate if sub in m}
+
+    check('(d) 普通退役行 ⇒ OK 且点名 b',
+          st_of('已退役镜像') == {'OK'} and 'boot-elden-vk900b.img' in allout)
+    check('(d) offsite 登记行 ⇒ WARN 且给出云端恢复位置与台账',
+          st_of('云盘归档') == {'WARN'}
+          and 'pan:backup/selftest/archive.tar.zst' in allout
+          and 'versions/offsite-archives.tsv' in allout)
+    check('(d) offsite 件未被混进「已退役（真删）」的 OK 文案',
+          all('boot-elden-vk900c.img' not in m for s, m in gate if s == 'OK'))
+    check('(d) 未登记件仍 FAIL 并点名（判别力保留）',
+          '\nG\tFAIL' in '\n' + allout and 'boot-elden-vk900d.img' in allout)
+    check('(d) 三态同时成立（OK/WARN/FAIL 各至少一条）',
+          {s for s, _ in gate} >= {'OK', 'WARN', 'FAIL'})
+    # 阴性对照：台账里没有该归档键 ⇒ 文案必须写「未登记」，不许编一个恢复位置出来。
+    open(os.path.join(root, 'versions', 'offsite-archives.tsv'), 'w').write(
+            'archive_path_local\tremote\n'
+            'backup/other-archive\tpan:backup/other/archive.tar.zst\n')
+    rc, allout, _ = run('--all')
+    check('(d) 台账查不到该键 ⇒ 写「未登记」而非编造恢复位置',
+          '未登记该键' in allout and 'pan:backup/other' not in allout)
 
     import shutil
     shutil.rmtree(root, ignore_errors=True)

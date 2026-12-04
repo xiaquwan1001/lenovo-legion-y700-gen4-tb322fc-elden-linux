@@ -24,7 +24,7 @@ backup/lun4-gpt-20261101	274432	primary=84efc47d… backup=7d4e7feb…	KEEP-CRIT
 backup/m1-73-config-vk127-20261018.config	324699	(config)	KEEP-REF	vk127内核config快照(patches/或有同期)	patches/	1
 backup/misc	1581056	dir	KEEP-CRITICAL	devinfo/misc/uefivarstore原厂态(a槽读出); 云备份20261016有	云备份20261016	8
 backup/official-rom-15.10.259	16786113334	dir	KEEP-REF	官方全量线刷包(super_4=12G独占/logfs/lenovoraw); 联想官网可重下但~16G+检索成本高; 同时是tb322fc-edl的hardlink去重源	联想官网重下(版本页)	22
-backup/out-history-20261105	8134336119	dir(141 img+ARCHIVE.tsv+ROLLBACK.sh)	KEEP-CRITICAL	vk账闸: 114件均在versions/vk-kernel-identity.tsv有行; 台架不可复跑; 仅vk141==vk142硬链接重复(双名0成本)	无	17
+backup/out-history-20261105	8134336119	归档内件 sha 见 versions/out-images-sha256-20261105.tsv 的 path 列(110 行指向本目录)	KEEP-OFFSITE	本地已删(2026-12-03 磁盘瘦身); 实物在云盘 pan:backup/archive-20261203/y700-out-history-20261105.tar.zst (7978960432 B, sha256 52b549742ccf5179267021e78325b6558c31cac4455f6eac30a332fadd9ac9c0, 取法 timeout -k 5 180 env -u http_proxy -u https_proxy -u all_proxy NO_PROXY='*' rclone cat …/SHA256SUMS); 恢复见 versions/offsite-archives.tsv(含可执行 restore_cmd); vk账闸原口径不变: 114件均在versions/vk-kernel-identity.tsv有行(现逐件登记 versions/vk-kernel-identity-retired.tsv 的 offsite 行 109 件); 台架不可复跑; 仅vk141==vk142硬链接重复(双名0成本)	云盘 pan:backup/archive-20261203(唯一副本; 本地零副本)	17
 backup/rawdump.img	268435456	(云manifest有sha)	KEEP-CRITICAL	EDL raw dump; 不可再生成	云备份20261016	16
 backup/sde-gpt-head.bin	139264	a83d2e62e12ee9f0	KEEP-CRITICAL	sde(LUN0) GPT头段	云备份20261016	6
 backup/sde-gpt-tail.bin	139264	b7a279e435873018	KEEP-CRITICAL	sde(LUN0) GPT尾段	云备份20261016	6

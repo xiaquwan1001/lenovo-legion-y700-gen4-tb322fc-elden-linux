@@ -1,0 +1,212 @@
+# send-preflight receipt
+series: selftest-fail
+date_utc: 20261204T052750Z
+baseline_tag: v7.3.6
+tree: /tmp/send-preflight-apply-v7.3.6
+patches: 5
+  0001-dt-bindings-pci-qcom-pcie-sm8550-document-vdda-supply.patch
+  0002-dt-bindings-leds-qcom-spmi-flash-led-document-battery-supply-properties.patch
+  0003-dt-bindings-sound-qcom-sm8250-document-widgets.patch
+  0004-dt-bindings-usb-snps-dwc3-document-usb-psy-name.patch
+  0005-arm64-dts-qcom-sm8750-lenovo-elden-drop-undeclared-vdda-supply-from-pcie0.patch
+
+--G1 mode: cumulative
+===== 0001-dt-bindings-pci-qcom-pcie-sm8550-document-vdda-supply.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/board-dts-conformance-20261201/0001-dt-bindings-pci-qcom-pcie-sm8550-document-vdda-supply.patch   # 累积（已应用 0 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 1 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/board-dts-conformance-20261201/0001-dt-bindings-pci-qcom-pcie-sm8550-document-vdda-supply.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: 0001-dt-bindings-pci-qcom-pcie-sm8550-document-vdda-supply.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+[ok]   [auto-backtick] grep 'vdda' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/power/supply/stericsson,ab8500-charger.yaml:27:  vddadc-supply:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/power/supply/stericsson,ab8500-charger.yaml:60:  - vddadc-supply
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/power/supply/stericsson,ab8500-charger.yaml:122:        vddadc-supply = <&ab8500_ldo_tvout_reg>;
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/pci/qcom,pcie-apq8064.yaml:64:  vdda-supply:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/pci/qcom,pcie-apq8064.yaml:67:  vdda_phy-supply:
+       ... (4225 hits total)
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/board-dts-conformance-20261201/0001-dt-bindings-pci-qcom-pcie-sm8550-document-vdda-supply.patch
+total: 0 errors, 0 warnings, 0 checks, 9 lines checked
+
+"[PATCH 1/3] dt-bindings: pci: qcom,pcie-sm8550: document vdda-supply" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/board-dts-conformance-20261201/0001-dt-bindings-pci-qcom-pcie-sm8550-document-vdda-supply.patch
+== patches/upstream/board-dts-conformance-20261201/0001-dt-bindings-pci-qcom-pcie-sm8550-document-vdda-supply.patch
+   subject: dt-bindings: pci: qcom,pcie-sm8550: document vdda-supply
+   长度: 正文 10 行(不含 2 行 trailer) / 最长行 72 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0002-dt-bindings-leds-qcom-spmi-flash-led-document-battery-supply-properties.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/board-dts-conformance-20261201/0002-dt-bindings-leds-qcom-spmi-flash-led-document-battery-supply-properties.patch   # 累积（已应用 1 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 2 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/board-dts-conformance-20261201/0002-dt-bindings-leds-qcom-spmi-flash-led-document-battery-supply-properties.patch --tree /tmp/send-preflight-apply-v7.3.6
+       | 	 */
+       (resolved: drivers/leds/flash/leds-qcom-flash.c)
+[ok]   ref leds-qcom-flash.c:256 exists in pristine:
+       | 
+[ok]   [auto-backtick] grep 'power-supplies' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/ABI/testing/sysfs-class-power:669:		Access: For power-supplies which consume USB power such
+       /tmp/send-preflight-apply-v7.3.6/Documentation/ABI/testing/sysfs-class-power:673:		For power-supplies which act as a USB power-source such as
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/power/supply/adc-battery.yaml:68:        power-supplies = <&charger>;
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/power/supply/qcom,pm8916-bms-vm.yaml:46:  power-supplies: true
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/power/supply/qcom,pm8916-bms-vm.yaml:81:        power-supplies = <&pm8916_charger>;
+       ... (62 hits total)
+[ok]   [auto-backtick] grep 'qcom,battery-current-limit-microamp' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml:46:  qcom,battery-current-limit-microamp:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml:61:        - qcom,battery-current-limit-microamp
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml:65:  qcom,battery-current-limit-microamp: [power-supplies]
+[ok]   [auto-backtick] grep 'qcom,battery-voltage-min-microvolt' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml:51:  qcom,battery-voltage-min-microvolt:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml:62:        - qcom,battery-voltage-min-microvolt
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml:66:  qcom,battery-voltage-min-microvolt: [power-supplies]
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/board-dts-conformance-20261201/0002-dt-bindings-leds-qcom-spmi-flash-led-document-battery-supply-properties.patch
+total: 0 errors, 0 warnings, 0 checks, 35 lines checked
+
+"[PATCH 2/3] dt-bindings: leds: qcom,spmi-flash-led: document battery supply properties" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/board-dts-conformance-20261201/0002-dt-bindings-leds-qcom-spmi-flash-led-document-battery-supply-properties.patch
+== patches/upstream/board-dts-conformance-20261201/0002-dt-bindings-leds-qcom-spmi-flash-led-document-battery-supply-properties.patch
+   subject: dt-bindings: leds: qcom,spmi-flash-led: document battery supply properties
+   长度: 正文 12 行(不含 2 行 trailer) / 最长行 73 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0003-dt-bindings-sound-qcom-sm8250-document-widgets.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/board-dts-conformance-20261201/0003-dt-bindings-sound-qcom-sm8250-document-widgets.patch   # 累积（已应用 2 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 3 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/board-dts-conformance-20261201/0003-dt-bindings-sound-qcom-sm8250-document-widgets.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: 0003-dt-bindings-sound-qcom-sm8250-document-widgets.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+       (resolved: sound/soc/qcom/common.c)
+[ok]   ref sound/soc/qcom/common.c:198 exists in pristine:
+       | 	if (of_property_present(dev->of_node, "widgets")) {
+[ok]   [auto-backtick] grep 'widgets' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/sound/hd-audio/notes.rst:179:The HD-audio codec has usually "pin" widgets, and BIOS sets the default
+       /tmp/send-preflight-apply-v7.3.6/Documentation/sound/hd-audio/notes.rst:500:    power down the unused widgets, a subset of power_save_node, and
+       /tmp/send-preflight-apply-v7.3.6/Documentation/sound/hd-audio/realtek-pc-beep.rst:7:route audio between pins but aren't themselves exposed as HDA widgets. As far
+       /tmp/send-preflight-apply-v7.3.6/Documentation/sound/hd-audio/realtek-pc-beep.rst:9:for codecs that don't have mixer widgets in their output paths. Why it's easier
+       /tmp/send-preflight-apply-v7.3.6/Documentation/sound/hd-audio/realtek-pc-beep.rst:35:  by h and S bits. Does not affect the level of 1Ah exposed to other widgets.
+       ... (3297 hits total)
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/board-dts-conformance-20261201/0003-dt-bindings-sound-qcom-sm8250-document-widgets.patch
+total: 0 errors, 0 warnings, 0 checks, 10 lines checked
+
+"[PATCH 3/3] dt-bindings: sound: qcom,sm8250: document widgets" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/board-dts-conformance-20261201/0003-dt-bindings-sound-qcom-sm8250-document-widgets.patch
+== patches/upstream/board-dts-conformance-20261201/0003-dt-bindings-sound-qcom-sm8250-document-widgets.patch
+   subject: dt-bindings: sound: qcom,sm8250: document widgets
+   长度: 正文 9 行(不含 2 行 trailer) / 最长行 73 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0004-dt-bindings-usb-snps-dwc3-document-usb-psy-name.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/board-dts-conformance-20261201/0004-dt-bindings-usb-snps-dwc3-document-usb-psy-name.patch   # 累积（已应用 3 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 4 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/board-dts-conformance-20261201/0004-dt-bindings-usb-snps-dwc3-document-usb-psy-name.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: 0004-dt-bindings-usb-snps-dwc3-document-usb-psy-name.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+[ok]   [auto-backtick] grep 'qcom-battmgr-usb' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/drivers/power/supply/qcom_battmgr.c:1052:	.name = "qcom-battmgr-usb",
+       /tmp/send-preflight-apply-v7.3.6/drivers/power/supply/qcom_battmgr.c:1080:	.name = "qcom-battmgr-usb",
+[ok]   [auto-backtick] grep 'usb-psy-name' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml:421:  usb-psy-name:
+       /tmp/send-preflight-apply-v7.3.6/drivers/usb/dwc3/core.c:2237:	ret = device_property_read_string(dwc->dev, "usb-psy-name", &dwc->usb_psy_name);
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/board-dts-conformance-20261201/0004-dt-bindings-usb-snps-dwc3-document-usb-psy-name.patch
+total: 0 errors, 0 warnings, 0 checks, 12 lines checked
+
+"[PATCH 4/4] dt-bindings: usb: snps,dwc3: document usb-psy-name" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/board-dts-conformance-20261201/0004-dt-bindings-usb-snps-dwc3-document-usb-psy-name.patch
+== patches/upstream/board-dts-conformance-20261201/0004-dt-bindings-usb-snps-dwc3-document-usb-psy-name.patch
+   subject: dt-bindings: usb: snps,dwc3: document usb-psy-name
+   长度: 正文 14 行(不含 2 行 trailer) / 最长行 71 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0005-arm64-dts-qcom-sm8750-lenovo-elden-drop-undeclared-vdda-supply-from-pcie0.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/board-dts-conformance-20261201/0005-arm64-dts-qcom-sm8750-lenovo-elden-drop-undeclared-vdda-supply-from-pcie0.patch   # 累积（已应用 4 枚）
+[FAIL] G1 git apply --check（累积）
+error: arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts: 没有那个文件或目录
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/board-dts-conformance-20261201/0005-arm64-dts-qcom-sm8750-lenovo-elden-drop-undeclared-vdda-supply-from-pcie0.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: 0005-arm64-dts-qcom-sm8750-lenovo-elden-drop-undeclared-vdda-supply-from-pcie0.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+[ok]   [auto-backtick] grep 'qcom,pcie-sm8550' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/pci/qcom,pcie-sm8550.yaml:4:$id: http://devicetree.org/schemas/pci/qcom,pcie-sm8550.yaml#
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/pci/qcom,pcie-sm8550.yaml:20:      - const: qcom,pcie-sm8550
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/pci/qcom,pcie-sm8550.yaml:28:          - const: qcom,pcie-sm8550
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/pci/qcom,pcie-sm8550.yaml:162:            compatible = "qcom,pcie-sm8550";
+       /tmp/send-preflight-apply-v7.3.6/drivers/pci/controller/dwc/pcie-qcom.c:2536:	{ .compatible = "qcom,pcie-sm8550", .data = &cfg_1_9_0 },
+       ... (13 hits total)
+[ok]   [auto-backtick] grep 'vdda' found in pristine:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/power/supply/stericsson,ab8500-charger.yaml:27:  vddadc-supply:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/power/supply/stericsson,ab8500-charger.yaml:60:  - vddadc-supply
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/power/supply/stericsson,ab8500-charger.yaml:122:        vddadc-supply = <&ab8500_ldo_tvout_reg>;
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/pci/qcom,pcie-apq8064.yaml:64:  vdda-supply:
+       /tmp/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/pci/qcom,pcie-apq8064.yaml:67:  vdda_phy-supply:
+       ... (4225 hits total)
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/board-dts-conformance-20261201/0005-arm64-dts-qcom-sm8750-lenovo-elden-drop-undeclared-vdda-supply-from-pcie0.patch
+ERROR: Missing Signed-off-by: line(s)
+
+total: 1 errors, 0 warnings, 0 checks, 7 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH] arm64: dts: qcom: sm8750-lenovo-elden: drop undeclared vdda-supply" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[FAIL] G3 checkpatch ERROR（WARNING 不判红）；ERROR 原文：
+ERROR: Missing Signed-off-by: line(s)
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/board-dts-conformance-20261201/0005-arm64-dts-qcom-sm8750-lenovo-elden-drop-undeclared-vdda-supply-from-pcie0.patch
+== patches/upstream/board-dts-conformance-20261201/0005-arm64-dts-qcom-sm8750-lenovo-elden-drop-undeclared-vdda-supply-from-pcie0.patch
+   subject: arm64: dts: qcom: sm8750-lenovo-elden: drop undeclared vdda-supply
+   长度: 正文 14 行(不含 0 行 trailer) / 最长行 73 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+[ok]   G1 累积回退完成（/tmp/send-preflight-apply-v7.3.6 已恢复 pristine）
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/board-dts-conformance-20261201
+[ERR]  patches/upstream/board-dts-conformance-20261201 下没有 SEND.sh ⇒ 无法读收件人（先备 SEND.sh）
+[warn] G6 rc=2（无 SEND.sh/表缺失等，订阅状态未判定）——不计入 verdict，人工复核
+
+===== verdict =====
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+script_sha256: 7799074281b958c28c9b9b3c76db0123f18b0b07cd586501b0d07c366556fed0
+PREFLIGHT_FAIL selftest-fail /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/selftest-fail-20261204T052750Z.txt 20261204T052750Z 7799074281b958c28c9b9b3c76db0123f18b0b07cd586501b0d07c366556fed0

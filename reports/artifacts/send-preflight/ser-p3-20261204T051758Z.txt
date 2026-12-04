@@ -1,0 +1,57 @@
+# send-preflight receipt
+series: ser-p3
+date_utc: 20261204T051758Z
+baseline_tag: v7.3.6
+tree: /tmp/laneB-mainline-wt
+patches: 1
+  p3-0001-drm-msm-dpu-reject-undersized-gamma-LUT-blobs.patch
+
+--G1 mode: single
+===== p3-0001-drm-msm-dpu-reject-undersized-gamma-LUT-blobs.patch =====
+--G1 git apply --check
+$ git -C /tmp/laneB-mainline-wt apply --check /tmp/laneB-b2/ser-p3/p3-0001-drm-msm-dpu-reject-undersized-gamma-LUT-blobs.patch
+[FAIL] G1 git apply --check
+error: 无法打开补丁 '/home/xuqianhui/y700-elden//tmp/laneB-b2/ser-p3/p3-0001-drm-msm-dpu-reject-undersized-gamma-LUT-blobs.patch'：没有那个文件或目录
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /tmp/laneB-b2/ser-p3/p3-0001-drm-msm-dpu-reject-undersized-gamma-LUT-blobs.patch --tree /tmp/laneB-mainline-wt
+== patch-claim-check: p3-0001-drm-msm-dpu-reject-undersized-gamma-LUT-blobs.patch
+== pristine tree: /tmp/laneB-mainline-wt
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/laneB-mainline-wt/scripts/checkpatch.pl --no-tree --strict - < /tmp/laneB-b2/ser-p3/p3-0001-drm-msm-dpu-reject-undersized-gamma-LUT-blobs.patch
+WARNING: Unknown commit id '39a750ff5fc9', maybe rebased or not pulled?
+#23: 
+Fixes: 39a750ff5fc9 ("drm/msm/dpu: Add DSPP GC driver to provide GAMMA_LUT DRM property")
+
+total: 0 errors, 1 warnings, 0 checks, 21 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v2] drm/msm/dpu: reject undersized gamma LUT blobs" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /tmp/laneB-b2/ser-p3/p3-0001-drm-msm-dpu-reject-undersized-gamma-LUT-blobs.patch
+== /tmp/laneB-b2/ser-p3/p3-0001-drm-msm-dpu-reject-undersized-gamma-LUT-blobs.patch
+   subject: drm/msm/dpu: reject undersized gamma LUT blobs
+   长度: 正文 13 行(不含 4 行 trailer) / 最长行 89 列 / 4 段
+   RED: 1 行超过 75 列（最长 89）
+   RED: 段落 4 > 3
+VERDICT: RED
+[FAIL] G5 msg-style 判红（判据 = .pi/skills/upstream-kernel-style/SKILL.md）；判红项：
+       RED: 1 行超过 75 列（最长 89）
+       RED: 段落 4 > 3
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight /tmp/laneB-b2/ser-p3
+[ERR]  /tmp/laneB-b2/ser-p3 下没有 SEND.sh ⇒ 无法读收件人（先备 SEND.sh）
+[warn] G6 rc=2（无 SEND.sh/表缺失等，订阅状态未判定）——不计入 verdict，人工复核
+
+===== verdict =====
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+script_sha256: 7799074281b958c28c9b9b3c76db0123f18b0b07cd586501b0d07c366556fed0
+PREFLIGHT_FAIL ser-p3 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/ser-p3-20261204T051758Z.txt 20261204T051758Z 7799074281b958c28c9b9b3c76db0123f18b0b07cd586501b0d07c366556fed0

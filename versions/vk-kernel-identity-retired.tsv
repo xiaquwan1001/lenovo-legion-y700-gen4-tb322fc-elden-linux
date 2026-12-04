@@ -15,6 +15,14 @@
 # 列：image <TAB> date <TAB> reason <TAB> sha256 <TAB> deleted_by <TAB> bytes <TAB> uts <TAB> kbin_sha
 #   sha256 = 整镜像文件 sha（O_DIRECT 直读，纪律见 MEMORY.md 2026-11-05「页缓存位翻转」条）；
 #   uts/kbin_sha = 抄自 versions/vk-kernel-identity.tsv 对应行（源提交即 uts 内 g<sha> 串）。
+#
+# reason 前缀 `offsite:<归档键>`（2026-12-04 lane G 增）= 「本地已删、实物在云盘、可恢复」：
+#   §5d 把这类行单独报 WARN（云盘归档 N 件 + 云端恢复位置），不与「真删且无副本」的 OK 混写；
+#   `<归档键>` 必须能在 versions/offsite-archives.tsv 第 1 列查到，否则文案退回「台账未登记」。
+#   本表 offsite 行的 sha256/bytes 抄自 versions/out-images-sha256-20261105.tsv（2026-11-05
+#   基线，O_DIRECT 读）；uts/kbin_sha 抄自 versions/vk-kernel-identity.tsv 对应行，其中
+#   `(no-payload)` 类行（uefi-*/r20-stop*/linuxstop* 等非 boot 镜像）身份表本就无内核载荷
+#   ⇒ uts/kbin_sha 写 `-`（不是猜值，是「该列在本表口径下无值」）。
 image	date	reason	sha256	deleted_by	bytes	uts	kbin_sha
 boot-elden-vk184.img	2026-11-29	superseded-20261129-repo-slim	1de2f13ae8b529edf3ecce8f047d8c2085f2267a250455a33eadd607c6ac2403	lane H	85594112	7.3.1-debug-vk184-00002-g4da9a8b69fc8	c76bc2e8e75a
 boot-elden-vk185-adsp.img	2026-11-29	superseded-20261129-repo-slim	3fa8f7bbb1b7031967d67e29c0624338b3449cc5e6be83cab6eb345fd204b441	lane H	85594112	7.3.1-debug-vk184-00003-gec74c4795a43	c95a73bd7d25
@@ -27,3 +35,112 @@ boot-elden-vk194.img	2026-11-29	superseded-20261129-repo-slim	d7e239ef7c6333abb1
 boot-elden-vk195.img	2026-11-29	superseded-20261129-repo-slim	d702a93f211a61c305298a380ac6fc5edb2425906251cea97afa42196172aa92	lane H	85815296	7.3.1-debug-vk189-suspend-g4da9a8b69fc8-dirty	dfc2c31071d4
 boot-elden-vk196.img	2026-11-29	superseded-20261129-repo-slim	d702a93f211a61c305298a380ac6fc5edb2425906251cea97afa42196172aa92	lane H	85815296	7.3.1-debug-vk189-suspend-g4da9a8b69fc8-dirty	dfc2c31071d4
 boot-elden.img	2026-12-02	unversioned-byproduct-rebuilt-by-eas-ab	1604b219b22e
+boot-elden-dtbo1.img	2026-12-03	offsite:backup/out-history-20261105	5d6ba6222b84a829cba81af7d35f5b742bbcbcea24c5f2bde9bd1b96f3bb634a	offsite-20261203	22081536	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	4d7f9046a2af
+boot-elden-dtbo2.img	2026-12-03	offsite:backup/out-history-20261105	de99080d926027f66e7568f8776f4509fcd7cb801f5ba95b84aa997f79c666a5	offsite-20261203	85639168	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	4d7f9046a2af
+boot-elden-dtbo3.img	2026-12-03	offsite:backup/out-history-20261105	46bf4baeb263a3e1d8a31f18afdf38773c8f0c47bbd3ab15a7a31abdde5b175e	offsite-20261203	85639168	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	4d7f9046a2af
+boot-elden-f2fs-root.img	2026-12-03	offsite:backup/out-history-20261105	434ec9db203848f7291d33176206fdc7ff097e5b5f4f4401f60ad5f847e8a882	offsite-20261203	85557248	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	c0b39ccb24b3
+boot-elden-gh612a.img	2026-12-03	offsite:backup/out-history-20261105	950aa0b61226604a7e15985357758fac58822f39eb31ad8289ef9ed73ccedadc	offsite-20261203	85590016	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	bace17fb1af8
+boot-elden-gh612b.img	2026-12-03	offsite:backup/out-history-20261105	c3fd81eb5565c71499098acb748515198411e16e524ea257f635e0b9b5faaad9	offsite-20261203	85639168	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	bace17fb1af8
+boot-elden-gunyah1.img	2026-12-03	offsite:backup/out-history-20261105	4d97e7e7a5d1a3766992bd3669f7f0c3a0f78e5890352519b96e0b9b8ff84646	offsite-20261203	85590016	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	4d7f9046a2af
+boot-elden-m8ab-base.img	2026-12-03	offsite:backup/out-history-20261105	87f6b767671749ab605e83300ddf1201942c62b9bced7185d9cba3afde5f619d	offsite-20261203	84529152	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	1bcbe17a16a0
+boot-elden-m8ab-v2.img	2026-12-03	offsite:backup/out-history-20261105	b314287bae3efcec757b0a21daf381beac17c3f27398a38e918c2467ba267d57	offsite-20261203	84529152	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	2691215d2e0e
+boot-elden-vk127.img	2026-12-03	offsite:backup/out-history-20261105	7515f6a453dfd6896ca0a79cef5201c75d4c1d3f86672e54205ce2ca021e9633	offsite-20261203	85585920	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	2e0fc063e176
+boot-elden-vk132.img	2026-12-03	offsite:backup/out-history-20261105	87b73d2c11d2a6dfd5daf48cfa1928ef6eb8ee9abdc8c7bab6210d9896fdcef1	offsite-20261203	85712896	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	0c70df5fc752
+boot-elden-vk133.img	2026-12-03	offsite:backup/out-history-20261105	2955438d2d300e86e71fe3cc04b70d009262d05ea874a7b87dbfda5a1d82c584	offsite-20261203	85712896	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	68181c58d607
+boot-elden-vk134.img	2026-12-03	offsite:backup/out-history-20261105	342ff21618b7940ab65baeecd2e3ab2e5d208dec99646d5516ee56def7f9eb65	offsite-20261203	85712896	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	8a0a0aee9f6f
+boot-elden-vk135.img	2026-12-03	offsite:backup/out-history-20261105	be5fe313869b2faefc72fc016fb61bdff4477e1ab6c4a9eff1299b6b5b384bd4	offsite-20261203	85712896	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	8a0a0aee9f6f
+boot-elden-vk136.img	2026-12-03	offsite:backup/out-history-20261105	4883f6cea267dc510d06be8f13785cd6643e9b13092c87a7e3126905de3c2b29	offsite-20261203	85712896	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	8a0a0aee9f6f
+boot-elden-vk137-q28base.img	2026-12-03	offsite:backup/out-history-20261105	7fb5a8fee99b221a1958b7270ee7dd3ec58facb56d62ba26ff224385b7a2bef6	offsite-20261203	85352448	7.2.0-debug-vk64-gd02658e63cf6	1ed94826aecb
+boot-elden-vk138-q28disp.img	2026-12-03	offsite:backup/out-history-20261105	a0318ffa12c4ed6c1938e5ced774ac2012c018735ee51d671cf8416808fbbd7c	offsite-20261203	85352448	7.2.0-debug-vk64-gd02658e63cf6	85dc56e071a4
+boot-elden-vk139-q28only0155.img	2026-12-03	offsite:backup/out-history-20261105	dcb49fef797761e705a87295b03d123119b9afb85d8ed5a289747c4476fd0d68	offsite-20261203	85352448	7.2.0-debug-vk64-gd02658e63cf6	f516862ce883
+boot-elden-vk140-q28disp73.img	2026-12-03	offsite:backup/out-history-20261105	b70a7f29e15ca2be5ed45b59c61e8dc41b1eb47b70d65a15bdd0a21ebfbee645	offsite-20261203	85590016	7.3.0-rc7-debug-00002-g24223e44ad80-dirty	8ff0efc1c132
+boot-elden-vk141-q28disp73.img	2026-12-03	offsite:backup/out-history-20261105	10a38c4e7bab557fdef994742b99bd9a8aa861bdc1cc6b12d629fa0d74f7ca1d	offsite-20261203	85590016	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	9a2948f9fa2a
+boot-elden-vk142-q28disp73dt.img	2026-12-03	offsite:backup/out-history-20261105	10a38c4e7bab557fdef994742b99bd9a8aa861bdc1cc6b12d629fa0d74f7ca1d	offsite-20261203	85590016	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	9a2948f9fa2a
+boot-elden-vk143-q28-73-0155only.img	2026-12-03	offsite:backup/out-history-20261105	159bdcf512a445bb778938ef82739be3c5e08f654b01b159ca9e2ddfc5f209ac	offsite-20261203	85590016	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	0407621c5b4f
+boot-elden-vk144-q28only0154.img	2026-12-03	offsite:backup/out-history-20261105	9309dbc5238475861d3cec567ed81c9f97918ac7c88da4f2a41eb3fa99ec8102	offsite-20261203	85352448	7.2.0-debug-vk64-gd02658e63cf6	6e1d945497be
+boot-elden-vk145-q28daily.img	2026-12-03	offsite:backup/out-history-20261105	e7c8539c9f1a07872b14a9d2036765d99fc9f7d288b5bf9068721fbaa64e3137	offsite-20261203	85590016	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	e24c7d5086f1
+boot-elden-vk146-BADSUSPEND.img	2026-12-03	offsite:backup/out-history-20261105	9ffd14ea46b706a15c96032c57a16239edef5f7cf47e82ba52a3ffc1945861a6	offsite-20261203	85712896	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	20b368f3a34b
+boot-elden-vk147.img	2026-12-03	offsite:backup/out-history-20261105	cc60adf598ea7215796f70504066bb56bc6635232664487fa924a6bb01721f98	offsite-20261203	85590016	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	2b8dd84e36e2
+boot-elden-vk148.img	2026-12-03	offsite:backup/out-history-20261105	93bbc4e265ae06a0e302f86d741137cace8d9f233ab60d719069804042435815	offsite-20261203	85352448	7.2.0-debug-vk64-gd02658e63cf6	2696543452a7
+boot-elden-vk149.img	2026-12-03	offsite:backup/out-history-20261105	8aedd98a7d8161cb53428b961a01fa88572290625c4a57fd105553ddf5dfc9cb	offsite-20261203	85352448	7.2.0-debug-vk64-gd02658e63cf6	8f95a729be69
+boot-elden-vk150-q28v2.img	2026-12-03	offsite:backup/out-history-20261105	831ca7c4653eae67ef96a4580017412d84351e8f885b35b91ba0401caf7793f7	offsite-20261203	85590016	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	57a73b864986
+boot-elden-vk151.img	2026-12-03	offsite:backup/out-history-20261105	628b97554e35a06f52bdcc669eb891a57842280c9a7770b0deb6f34bbb5d9204	offsite-20261203	85585920	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	64510749697f
+boot-elden-vk152.img	2026-12-03	offsite:backup/out-history-20261105	1b4ec8f8cf08fe38f31760f2eebc81b038493c5181df746cfb81b04c4b8b3862	offsite-20261203	85590016	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	c0b39ccb24b3
+boot-elden-vk153.img	2026-12-03	offsite:backup/out-history-20261105	5efca31f1a5fba10917ded2143eefd1a64899f1db3b72437072dd5fc04e1fc1b	offsite-20261203	22032384	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty+	7e3ed69a27de
+boot-elden-vk154.img	2026-12-03	offsite:backup/out-history-20261105	bcc5ecfc87d75a857aa63088a4fd1db75fadad705b08af6d5b69b77fa049aad7	offsite-20261203	22032384	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty+	0b6cdfb32dab
+boot-elden-vk156.img	2026-12-03	offsite:backup/out-history-20261105	385fd3cb3dd2619390294552fa0000ea93e30465951dab7d188cd0e9578427ab	offsite-20261203	22032384	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty+	00dbdabc4383
+boot-elden-vk157.img	2026-12-03	offsite:backup/out-history-20261105	d2fd1cd6e47e80b9c837ee969373608fc730f58242ef7d80261d00bc161fccf9	offsite-20261203	22036480	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty+	993187affa5c
+boot-elden-vk158.img	2026-12-03	offsite:backup/out-history-20261105	b882abcd1a4ba1cd1d41dc38b21a5a9ef31f3e448839a33dc65adb4caf73fda7	offsite-20261203	22036480	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty+	46b044d463c7
+boot-elden-vk159.img	2026-12-03	offsite:backup/out-history-20261105	a43230ecb3671441ff95d609cd3d5223a1967ff79723e1e479c3e5a5e53599ab	offsite-20261203	22032384	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty+	0dd79a94657c
+boot-elden-vk161.img	2026-12-03	offsite:backup/out-history-20261105	0a7e0982b8c4f380fd89af00433c4fa48a2fc575160a342c4fe9ceb3182c4c99	offsite-20261203	22032384	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty+	03dceb945c46
+boot-elden-vk162-fstype.img	2026-12-03	offsite:backup/out-history-20261105	a0ef33818ada03bfaddd09f4a8e5b3e13235ea5c5789f23b877d882ebf92e9d9	offsite-20261203	85557248	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	c0b39ccb24b3
+boot-elden-vk162-rescue.img	2026-12-03	offsite:backup/out-history-20261105	0e9c982a92ce64bf195495e87ffe7aff1b8a65e5b0049dc245b749d1649b04c4	offsite-20261203	85590016	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	c0b39ccb24b3
+boot-elden-vk163.img	2026-12-03	offsite:backup/out-history-20261105	70fefa733340f4f3b352d19a81e6772ef26a63416bbcdfcc36aff50b2b04c396	offsite-20261203	85811200	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk163	27c718ec65c6
+boot-elden-vk164-debianroot.img	2026-12-03	offsite:backup/out-history-20261105	56644bc754112a85cfc45b140d4205a578a9e14ce4af2fba3b85c9a0180ba688	offsite-20261203	85811200	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk163	27c718ec65c6
+boot-elden-vk165-earlygadget.img	2026-12-03	offsite:backup/out-history-20261105	f31f2acb1e96fc339b05853d4085a0dac21c9757da1825848c60ef9731e25392	offsite-20261203	85815296	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk163	27c718ec65c6
+boot-elden-vk166-dbg.img	2026-12-03	offsite:backup/out-history-20261105	7d1a1876dabec5a9f801b3c0289e73749099a61ca8893f57da7762f9a076934b	offsite-20261203	85819392	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk163	27c718ec65c6
+boot-elden-vk167-trace.img	2026-12-03	offsite:backup/out-history-20261105	6c5059f0dededc4ceaed156b3b9e6c3b5e58f1dab211140ea8f31dff1a64ce56	offsite-20261203	85819392	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk163	27c718ec65c6
+boot-elden-vk168-ramprobe.img	2026-12-03	offsite:backup/out-history-20261105	c57c17ce7b8ec0d925dd1855d1e7fc7c7b9205dcf75de4be293e9d8338964895	offsite-20261203	85819392	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk163	27c718ec65c6
+boot-elden-vk169-trace2.img	2026-12-03	offsite:backup/out-history-20261105	12ca6ca30d14eb656a601af86619d26e22c1e3f6d1620696f02be8ad0842d038	offsite-20261203	85819392	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk163	27c718ec65c6
+boot-elden-vk170-trace3.img	2026-12-03	offsite:backup/out-history-20261105	bb1d8a33091c49daa6959fe383f174e042ebfee47099b01e462f5c3df6c54db4	offsite-20261203	85815296	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk163	27c718ec65c6
+boot-elden-vk171-swrerr.img	2026-12-03	offsite:backup/out-history-20261105	551ac3a848aedd354aa0cb4b48f1b1e742c4a980b9032fe04203dd6f115cf41f	offsite-20261203	85819392	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk163	27c718ec65c6
+boot-elden-vk174.img	2026-12-03	offsite:backup/out-history-20261105	fa2deac486b045b08aed99c1984f20c4660deaae92f68af4a7a0a7ce605fd748	offsite-20261203	84520960	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	a7fa00c481bf
+boot-elden-vk175.img	2026-12-03	offsite:backup/out-history-20261105	416da940988819dc56bd77c46e7a85f28d3bb1b70b17cab106afb111edafddb4	offsite-20261203	84520960	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	a7fa00c481bf
+boot-elden-vk176.img	2026-12-03	offsite:backup/out-history-20261105	dfb9384963c6817ce1ca6054484b60eb377e3f139531a52260790e4080c0afea	offsite-20261203	84525056	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	a7fa00c481bf
+boot-elden-vk177.img	2026-12-03	offsite:backup/out-history-20261105	aa196ff0e945c3c0f0f4516c318640dd690de30fce9e5aaa86d476abebd4d78e	offsite-20261203	84525056	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	a7fa00c481bf
+boot-elden-vk178-b5verify.img	2026-12-03	offsite:backup/out-history-20261105	ad8d975ee2e9a9cd64f5f3d34679b4e500b32704b33810d8b4300bb825b0ed5d	offsite-20261203	84525056	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	b8a1d489ed3e
+boot-elden-vk179-b5step4a.img	2026-12-03	offsite:backup/out-history-20261105	05ce69e70d11e9f1ce59a7e41c4a78311ed6f4549c7f9467c046d6269e8aa4b3	offsite-20261203	84525056	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	558bd41acc9b
+boot-elden-vk180-b5step4b.img	2026-12-03	offsite:backup/out-history-20261105	f5517296b8cddc02f83331d9d48a6df04bdee9752b972dcfdeb6b9058ba61d2b	offsite-20261203	84525056	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	dc6c38769593
+boot-elden-vk64.img	2026-12-03	offsite:backup/out-history-20261105	983936396fd7bbacb45b40d28eb58c11972a3b51bb06358bab4f94279714e725	offsite-20261203	85352448	7.2.0-debug-vk64-gd02658e63cf6	1483a9c6c542
+linuxstop1.img	2026-12-03	offsite:backup/out-history-20261105	cdc8acf2587de4f3ad3352ecbc441babdee37625b87d64ea0e12717ac09deab4	offsite-20261203	100663296	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	5543b181e162
+linuxstop2.img	2026-12-03	offsite:backup/out-history-20261105	c619072390eefab7015242a4dc5f33c962b4826669fc46896af78f44526c389b	offsite-20261203	100663296	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	5543b181e162
+linuxstop3.img	2026-12-03	offsite:backup/out-history-20261105	42e6d6b25bf5b47253029664517c1e9e1be42680190964020d0d82bdcbc8ae3a	offsite-20261203	100663296	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	5543b181e162
+linuxstop4.img	2026-12-03	offsite:backup/out-history-20261105	283ed9a05218b679821dd1748ec7d9f4c04bc256d177be513012c4effecb1cb6	offsite-20261203	100663296	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	5543b181e162
+linuxstop5.img	2026-12-03	offsite:backup/out-history-20261105	71edd5bda8a53628c07781d69baaf7804f7b6958301d0642c307789b69bcb521	offsite-20261203	100663296	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	5543b181e162
+linuxstop6.img	2026-12-03	offsite:backup/out-history-20261105	03ede066b993aa48d8212daf0ef8cca160c1a3ffe5a869a818135312a9fd250c	offsite-20261203	100663296	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	5543b181e162
+linuxstop7.img	2026-12-03	offsite:backup/out-history-20261105	a4ecf2692a3573c95b861de2c84619419f802a5a6f03bd8847bc58ce530d99bb	offsite-20261203	100663296	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	5543b181e162
+r20-stop1.img	2026-12-03	offsite:backup/out-history-20261105	ab546cb1219ceba9379777bf3f5c6d723b784fe9bc8f0075e1ef1dbc542875cb	offsite-20261203	67198976	(无内核载荷)	-
+r20-stop2.img	2026-12-03	offsite:backup/out-history-20261105	dcb7f56497c5a36e32e46aa866ba1bcd290a9e296256643776b350ea4874793c	offsite-20261203	67198976	(无内核载荷)	-
+r20-stop3.img	2026-12-03	offsite:backup/out-history-20261105	84a75dd32c2472874a184ed2faab7c00c61f07f1f81fc0fc6ef6fddbb6f9b3a0	offsite-20261203	67198976	(无内核载荷)	-
+r20-stop4.img	2026-12-03	offsite:backup/out-history-20261105	3519fdbd97a7dba1a9692b2ae19645f19b34de602e6138db1434c5b48e9c9af4	offsite-20261203	67198976	(无内核载荷)	-
+r20-stop5.img	2026-12-03	offsite:backup/out-history-20261105	54e3da6bb10e63e665d72aceae8ec3ae9c3d7cb14ffe126a70a8ae56ea2daf8c	offsite-20261203	67198976	(无内核载荷)	-
+r20-stop6.img	2026-12-03	offsite:backup/out-history-20261105	4fce687b6ce81790c064322cb0a6b4786e00565f366799f08bf068e3af7e1ceb	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261101-1005recipe-v0.img	2026-12-03	offsite:backup/out-history-20261105	97c95cc12f2c8af9cd06b62b7de617006f04e5f00477244ac104ac95376b6470	offsite-20261203	2441216	(无内核载荷)	-
+uefi-20261103-v2aligned.img	2026-12-03	offsite:backup/out-history-20261105	3724ce340413944f81ed72423006f69c11437f7cd57b3ef85de789d55542c478	offsite-20261203	67194880	(无内核载荷)	-
+uefi-20261104-dual.img	2026-12-03	offsite:backup/out-history-20261105	351640e254a94b572b425493a649ea7bc91d78132e61c2d68c5cb28dabd47bb4	offsite-20261203	67194880	(无内核载荷)	-
+uefi-20261104-dxe.img	2026-12-03	offsite:backup/out-history-20261105	d172723184dc3192e63a53f9eaa36917923d25e9d70c5ec3d97b6146b4e1021f	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104-dxe10.img	2026-12-03	offsite:backup/out-history-20261105	dd3ca219f22f4e10c56b4a620a9a993717496e04d033fcb7e2250d627f418fee	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104-dxe11.img	2026-12-03	offsite:backup/out-history-20261105	f2a9e4b939c050b117297b7ddd58fed989ab4a405fd7dac0aaefd7adf2fb6c78	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104-dxe2.img	2026-12-03	offsite:backup/out-history-20261105	c6b93b253efad9c43c55acf4ca9a6f54135bd86149ae11710b84a21a319db930	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104-dxe3.img	2026-12-03	offsite:backup/out-history-20261105	9d74be1258bae3630ee221f7ac0ddf63d0c94374309df58511b9e2eb842872f7	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104-dxe4.img	2026-12-03	offsite:backup/out-history-20261105	9e4dffcd630cde3c270a89a69d90cc8cf313395b7bbabf82d7739ecff57ad667	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104-dxe5.img	2026-12-03	offsite:backup/out-history-20261105	8fb6755af475adac24d3f2455418340f8c1e01e72f62a1e7b771680e1043829d	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104-dxe6.img	2026-12-03	offsite:backup/out-history-20261105	3364d61e7b6b38701b08dc0c3f6c2e557b410339cbd8b58a961a51d3d72dc29f	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104-dxe7.img	2026-12-03	offsite:backup/out-history-20261105	a8f0fc0ead5018d924a338e97bc5d863bdcb4b243843af9a75a450e789a7b931	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104-dxe8.img	2026-12-03	offsite:backup/out-history-20261105	bfd04e84cc7a75f51563706461165a9bc083156965806aa861c1bf8386dcdaff	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104-dxe9.img	2026-12-03	offsite:backup/out-history-20261105	400206d779eb9b58b1d2a469f79f8a5313e28e1926b02d3db94c03c9efd12796	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104-fbband.img	2026-12-03	offsite:backup/out-history-20261105	23f1cbdb26d47ac1ffc13bacdf3be45618f53fd5a54491a261b718e3927300f0	offsite-20261203	67194880	(无内核载荷)	-
+uefi-20261104-fbfill.img	2026-12-03	offsite:backup/out-history-20261105	fca136d94925e9b2a1a78aaca935348e1920ec9416d3d0815ff1064cb9091de2	offsite-20261203	67194880	(无内核载荷)	-
+uefi-20261104-m3block.img	2026-12-03	offsite:backup/out-history-20261105	e18f0be425e910b73373cd35bd7ddf16ef16122e11431ef839a079cd4fb70038	offsite-20261203	67194880	(无内核载荷)	-
+uefi-20261104-nocivac.img	2026-12-03	offsite:backup/out-history-20261105	daf8d8911f73b3fa6ab36e18f79f0c9d61f0d28c7968a340ba0926118fbaed32	offsite-20261203	67194880	(无内核载荷)	-
+uefi-20261104-prepi.img	2026-12-03	offsite:backup/out-history-20261105	e5aa7164e9f4dbfb9604f3c4a60a3cfd305a7b6504e25779b4e14f79621adc9d	offsite-20261203	67194880	(无内核载荷)	-
+uefi-20261104-prog.img	2026-12-03	offsite:backup/out-history-20261105	ce3292d4cc6f8fa9fc327dfa3e519b8d9cffb5f52a9f06a2a45506acaa5cff43	offsite-20261203	67194880	(无内核载荷)	-
+uefi-20261104R10-r1.img	2026-12-03	offsite:backup/out-history-20261105	23dab1f4a6de315975073314d738d2f84e89c7e312b0d07a139350dddaeea13c	offsite-20261203	67194880	(无内核载荷)	-
+uefi-20261104R11-r1.img	2026-12-03	offsite:backup/out-history-20261105	db7c1b358b7c6e55d0ef782d7efcbcdb05eae22e79ffd0e63c53df169b4fc240	offsite-20261203	67194880	(无内核载荷)	-
+uefi-20261104R12-r1.img	2026-12-03	offsite:backup/out-history-20261105	8db0aecd461c78a487c15b0c29fe4564669db36e645c4ceff66d2dd8e9ea623d	offsite-20261203	67194880	(无内核载荷)	-
+uefi-20261104R13-r1.img	2026-12-03	offsite:backup/out-history-20261105	983a58d0fcd93c5a090f6cb69e8eca549c980ff28b9628e89feaa6579d4d84c8	offsite-20261203	67194880	(无内核载荷)	-
+uefi-20261104R14-r1.img	2026-12-03	offsite:backup/out-history-20261105	fba181d6d66b176fe7f513fca00eb7eb8ec884ad3b7d17a462538f25c8d919a3	offsite-20261203	67194880	(无内核载荷)	-
+uefi-20261104R15-noavbprobe-r1.img	2026-12-03	offsite:backup/out-history-20261105	1cbb544b99884a38b19b18407485e808daf509e1c83ef9d6bbb0430f8ca44b15	offsite-20261203	67194880	(无内核载荷)	-
+uefi-20261104R16-dtboclamp-r1.img	2026-12-03	offsite:backup/out-history-20261105	ed1067b53e0319a22c4950d8578f3a54d07195390119e48e54992629f7456ce5	offsite-20261203	67194880	(无内核载荷)	-
+uefi-20261104R17-bootmarkers-r1.img	2026-12-03	offsite:backup/out-history-20261105	7d71b53fe00c7a3795c5d797a294d9e7768bfca62a757fb831402f6440324af7	offsite-20261203	67194880	(无内核载荷)	-
+uefi-20261104R18-haltbeforejump-r1.img	2026-12-03	offsite:backup/out-history-20261105	6a73d9f744f7447025ffa0e5275c1b81097a6c575cebd7f520abde79500494ac	offsite-20261203	67194880	(无内核载荷)	-
+uefi-20261104R19-nvmarkers-r1.img	2026-12-03	offsite:backup/out-history-20261105	433c600234613a8f6ef322fddb9885159c57231c65871020e79273d09925c265	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104R2-r1.img	2026-12-03	offsite:backup/out-history-20261105	6a31f243cd0ef06d07b9393860b37d0b11f18177b1c9b4519bef2ee2a2f835b8	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104R2-r2.img	2026-12-03	offsite:backup/out-history-20261105	23b48a837911415d27d0a44d7daa960d6989171441fc45b22f4cf9c98f0ba4d9	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104R20-stage-bisect-r1.img	2026-12-03	offsite:backup/out-history-20261105	04fc0eb6577d016a6e19a8ca0bcc162b60f4b66fc4fd0f744d4928e9baea84b7	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104R3-r1.img	2026-12-03	offsite:backup/out-history-20261105	cdea96efc55f2471955e1284469619d294c075963307faab26caf9c349acb592	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104R4-r1.img	2026-12-03	offsite:backup/out-history-20261105	a9efd60351d6953f66f0c0b303d2719879a7e8304eb06adee9a44b5533ffee48	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104R5-r1.img	2026-12-03	offsite:backup/out-history-20261105	fe0f0c8f54c5c086bffa91ebacafc547d7154f3c24d4d888cf01e1487c3dffd4	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104R8-r1.img	2026-12-03	offsite:backup/out-history-20261105	4c0a2c19a6dd78ddc28b5a6de438755e6de2e321a22f508d08187e4359b0dd86	offsite-20261203	67198976	(无内核载荷)	-
+uefi-20261104R9-r1.img	2026-12-03	offsite:backup/out-history-20261105	28658a3cb14a119595e3475a510b054e6184a0eebe7f27b352426166e5f01d45	offsite-20261203	67198976	(无内核载荷)	-
+uefi-ddrmarks-sysram-rd.img	2026-12-03	offsite:backup/out-history-20261105	f623bd18a5630dc2e04d383ddcbd58b04a1550f9903e8d7db4f7525de5181450	offsite-20261203	2445312	(无内核载荷)	-

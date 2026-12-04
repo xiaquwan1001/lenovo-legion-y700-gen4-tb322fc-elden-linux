@@ -4,14 +4,14 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1186
+- 报告总数：1196
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
-| `upstream` | 50 | `upstream-blob-baseline-plan-20261204.md` |
+| `upstream` | 51 | `upstream-blob-baseline-plan-20261204.md` |
 | `droidloom` | 46 | `droidloom-58-device-20261204.md` |
 | `mail` | 34 | `mail-bounce-audit-20261201.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
@@ -23,11 +23,11 @@
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
+| `d10` | 15 | `d10-monitor-20261204-a.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
-| `d10` | 14 | `d10-monitor-20261204-a.md` |
+| `bot` | 14 | `bot-review-series-backfill-20261204.md` |
 | `device` | 14 | `device-regression-topbar-orientation-20261203.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
-| `bot` | 13 | `bot-review-series-backfill-20261204.md` |
 | `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
@@ -69,6 +69,7 @@
 | `gitlab` | 4 | `gitlab-d-round-final-20261203.md` |
 | `host` | 4 | `host-stability-20261023.md` |
 | `out` | 4 | `out-android-purge-20261126.md` |
+| `panel` | 4 | `panel-core-v4-sashiko-20261204.md` |
 | `patch` | 4 | `patch-claim-override-20261202.md` |
 | `phosh059` | 4 | `phosh059-deps-completion-20261129.md` |
 | `progress` | 4 | `progress-audit-20261118.md` |
@@ -90,6 +91,7 @@
 | `firmware` | 3 | `firmware-blob-reimplementation-feasibility-20261201.md` |
 | `forky` | 3 | `forky-abi20-abi21-rebuild-20261203.md` |
 | `g3` | 3 | `g3-claim-audit-20261129.md` |
+| `gate` | 3 | `gate-user-display-leak-20261204.md` |
 | `gmobile` | 3 | `gmobile-075-elden-deploy-20261129.md` |
 | `grub` | 3 | `grub-rehash-20261115.md` |
 | `hexagonrpcd` | 3 | `hexagonrpcd-heap-oob-20261127.md` |
@@ -100,7 +102,6 @@
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
 | `m2` | 3 | `m2-a2-vendor-qbg-20261028.md` |
 | `m8ab` | 3 | `m8ab-readback-bootb-20261031.md` |
-| `panel` | 3 | `panel-core-v4-sashiko-20261204.md` |
 | `pitfalls` | 3 | `pitfalls-condense-20261122.md` |
 | `power` | 3 | `power-key-wake-triage-20261202.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
@@ -119,6 +120,7 @@
 | `aw86927` | 2 | `aw86927-series-20261027.md` |
 | `aw88461` | 2 | `aw88461-sashiko-review-20261201.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
+| `cloud` | 2 | `cloud-archive-20261203.md` |
 | `code` | 2 | `code-boundary-preinject-20261031.md` |
 | `coolapk` | 2 | `coolapk-publish-20261129.md` |
 | `coresight` | 2 | `coresight-subscription-state-20261202.md` |
@@ -134,7 +136,6 @@
 | `elden` | 2 | `elden-dts-v12-prep-20261201.md` |
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
-| `gate` | 2 | `gate-matrix-refresh-20261202.md` |
 | `gtk4` | 2 | `gtk4-row-activation-automation-20261130.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
@@ -143,12 +144,14 @@
 | `mdss` | 2 | `mdss-v6-bot-triage-20261203.md` |
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
+| `pending` | 2 | `pending-approvals-20261204.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
 | `shutdown` | 2 | `shutdown-console-spam-20261125.md` |
 | `style` | 2 | `style-remediation-20261202.md` |
 | `sysroot` | 2 | `sysroot-forky-refresh-20261203.md` |
+| `t105` | 2 | `t105-atl-p0-20261204.md` |
 | `t14` | 2 | `t14-s3s4s6-offline-verify-20261114.md` |
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
@@ -188,7 +191,6 @@
 | `cell` | 1 | `cell-net-deploy-gate-20261203.md` |
 | `charge` | 1 | `charge-threshold-ineffective-20261202.md` |
 | `closeout` | 1 | `closeout-q29-backlight-camera-20261023.md` |
-| `cloud` | 1 | `cloud-backup-manifest-20261016.md` |
 | `consolidation` | 1 | `consolidation-20261014.md` |
 | `container` | 1 | `container-audio-20261011.md` |
 | `counts` | 1 | `counts-gate-20261107.md` |
@@ -250,6 +252,7 @@
 | `net` | 1 | `net-https-mtu-rootcause-20261018.md` |
 | `novatek` | 1 | `novatek-touch-upstream-prep-20261201.md` |
 | `odirect` | 1 | `odirect-sha-gate-20261120.md` |
+| `offsite` | 1 | `offsite-ledger-20261204.md` |
 | `onkernel` | 1 | `onkernel-20261123-h2.md` |
 | `optional` | 1 | `optional-9-applycheck-20261113.md` |
 | `outbound` | 1 | `outbound-review-20261203.md` |
@@ -258,12 +261,12 @@
 | `p2b` | 1 | `p2b-retest-20261014.md` |
 | `patches` | 1 | `patches-uefi-grading-20261106.md` |
 | `pcie` | 1 | `pcie-l2-static-20261020.md` |
-| `pending` | 1 | `pending-approvals-20261203.md` |
 | `phosh2005` | 1 | `phosh2005-review-reply-20261201.md` |
 | `piliplus` | 1 | `piliplus-5679-flutter350-regression-20261202.md` |
 | `pinyin` | 1 | `pinyin-lexicon-enrich-20261203.md` |
 | `pmic` | 1 | `pmic-pon-reset-reason-20261127.md` |
 | `pms` | 1 | `pms-0.59-build-20261130.md` |
+| `preflight` | 1 | `preflight-tree-ref-accept-20261204.md` |
 | `project` | 1 | `project-audit-20261111.md` |
 | `py` | 1 | `py-static-scan-20261120.md` |
 | `qca` | 1 | `qca-fw-download-suspend-20261021.md` |
@@ -282,7 +285,6 @@
 | `ssot` | 1 | `ssot-merge-20261105-round2.md` |
 | `t100` | 1 | `t100-osk-draggable-20261204.md` |
 | `t102` | 1 | `t102-cellnet-persistence-20261204.md` |
-| `t105` | 1 | `t105-atl-p0-20261204.md` |
 | `t29` | 1 | `t29-u3u4-pending-accept-20261130.md` |
 | `t36b` | 1 | `t36b-fullscreen-source-20261203.md` |
 | `t44` | 1 | `t44-ubuntu-build-scoping-20261128.md` |
@@ -409,10 +411,11 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
-## `upstream`（50）
+## `upstream`（51）
 
 - `upstream-blob-baseline-plan-20261204.md` — blob 基线补齐清单 · `patches/upstream/` 逐系列 BASELINE.tsv 处置计划（2026-12-04，worker lane B2）
 - `upstream-preflight-tree-ref-20261204.md` — preflight G1 基线从系列 BASELINE.tsv 的 tree_ref 推导（任务 B1，2026-12-04）
+- `upstream-rebase-gates-20261204.md` — `patches/upstream/rebase-20261204/` 7 枚 rebase 件：四道门逐枚读数 + 可发判定（B2，2026-12-04，第九轮 lane B）
 - `upstream-rebase-prep-20261204.md` — §7 漂移件 rebase 备料（lane C，2026-12-04，只读 + 本地备料）
 - `upstream-status-refresh-20261204.md` — §7 M 系列 + pending-approvals 当期事实刷新（2026-12-04，lane G·只读）
 - `upstream-blob-drift-gate-20261203.md` — 上游件基线漂移门 · `scripts/upstream-blob-drift.sh`（2026-12-03，worker lane）
@@ -788,6 +791,24 @@
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
+## `d10`（15）
+
+- `d10-monitor-20261204-a.md` — D10 通信只读巡检 · 2026-12-04（a 轮 / 第六轮 lane A）
+- `d10-monitor-20261204-b.md` — D10 通信只读巡检 · 2026-12-04（b 轮 / 第七轮 lane A）
+- `d10-monitor-20261204-c.md` — D10 通信只读巡检 · 2026-12-04（c 轮 / 第八轮 lane A）
+- `d10-monitor-20261204-d.md` — D10 通信只读巡检 · 2026-12-04（d 轮 / 第九轮 lane A）
+- `d10-monitor-20261203-b.md` — D10 通信只读巡检 · 2026-12-03（b 轮）
+- `d10-monitor-20261203-c.md` — D10 通信只读巡检 · 2026-12-03（c 轮）
+- `d10-monitor-20261203-d.md` — D10 通信只读巡检 · 2026-12-03（d 轮）
+- `d10-monitor-20261203-e.md` — D10 通信只读巡检 · 2026-12-03（e 轮）
+- `d10-monitor-20261203-f.md` — D10 通信只读巡检 · 2026-12-03（f 轮）
+- `d10-monitor-20261202-b.md` — D10 通信只读巡检 · 2026-12-02（b 轮）—— IMAP 面闭环
+- `d10-monitor-20261202-c.md` — D10 通信只读巡检 · 2026-12-02（c 轮，第三窗口）
+- `d10-monitor-20261202-d.md` — D10 通信只读巡检 · 2026-12-02（d 轮）
+- `d10-monitor-20261202.md` — D10 通信只读巡检 · 2026-12-02（a 轮）
+- `d10-monitor-20261201-b.md` — D10 通信只读巡检 b 轮 · 2026-12-01（读数窗口 `2026-12-01T00:2xZ → 00:55Z`，即上轮增量表之后）
+- `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
+
 ## `m1`（15）
 
 - `m1-u6-pas-dtbfw-leak-20261027.md` — U6 终审：`qcom_q6v5_pas` 的 DTB 固件在成功路径泄漏（D6 丢弃依据被推翻）
@@ -806,22 +827,22 @@
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
 
-## `d10`（14）
+## `bot`（14）
 
-- `d10-monitor-20261204-a.md` — D10 通信只读巡检 · 2026-12-04（a 轮 / 第六轮 lane A）
-- `d10-monitor-20261204-b.md` — D10 通信只读巡检 · 2026-12-04（b 轮 / 第七轮 lane A）
-- `d10-monitor-20261204-c.md` — D10 通信只读巡检 · 2026-12-04（c 轮 / 第八轮 lane A）
-- `d10-monitor-20261203-b.md` — D10 通信只读巡检 · 2026-12-03（b 轮）
-- `d10-monitor-20261203-c.md` — D10 通信只读巡检 · 2026-12-03（c 轮）
-- `d10-monitor-20261203-d.md` — D10 通信只读巡检 · 2026-12-03（d 轮）
-- `d10-monitor-20261203-e.md` — D10 通信只读巡检 · 2026-12-03（e 轮）
-- `d10-monitor-20261203-f.md` — D10 通信只读巡检 · 2026-12-03（f 轮）
-- `d10-monitor-20261202-b.md` — D10 通信只读巡检 · 2026-12-02（b 轮）—— IMAP 面闭环
-- `d10-monitor-20261202-c.md` — D10 通信只读巡检 · 2026-12-02（c 轮，第三窗口）
-- `d10-monitor-20261202-d.md` — D10 通信只读巡检 · 2026-12-02（d 轮）
-- `d10-monitor-20261202.md` — D10 通信只读巡检 · 2026-12-02（a 轮）
-- `d10-monitor-20261201-b.md` — D10 通信只读巡检 b 轮 · 2026-12-01（读数窗口 `2026-12-01T00:2xZ → 00:55Z`，即上轮增量表之后）
-- `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
+- `bot-review-series-backfill-20261204.md` — 机器人评审 G4：按 patchwork 全量 series 反查（lane D，2026-12-04）
+- `bot-review-sweep-20261204-b.md` — 机器人评审全扫 —— f 轮（2026-12-04，lane B）
+- `bot-review-sweep-20261204-c.md` — 机器人评审全扫 · 2026-12-04（g 轮 / 第八轮 lane A）
+- `bot-review-sweep-20261204-d.md` — 机器人评审全扫 · 2026-12-04（d 轮 / 第九轮 lane A · A2）
+- `bot-review-sweep-20261204.md` — 机器人评审全扫 —— e 轮（2026-12-04，lane B）
+- `bot-review-tooling-20261204.md` — bot-review-check 工具改造 —— net_get 空 body 文案 + key 迁移债机检开关（2026-12-04，lane A / A3）
+- `bot-review-sweep-20261203-b.md` — 机器人评审全扫 —— b 轮（2026-12-03，工具修复后复扫 + 覆盖缺口补核）
+- `bot-review-sweep-20261203-c.md` — 机器人评审全扫 —— c 轮（2026-12-03，key 迁移债读数 + 逐条判真伪）
+- `bot-review-sweep-20261203-d.md` — 机器人评审全扫 —— d 轮（2026-12-03，lane C，key 迁移债收敛 + [High] 源码级复核）
+- `bot-review-sweep-20261203.md` — 机器人评审全扫（2026-12-03）—— `scripts/bot-review-check.py` 全系列读数 + 判真伪
+- `bot-lowrisk-fixes-20261202-b.md` — 机器人评审低风险清账（第二轮）—— v4 之后的 3 条 Low（2026-12-02）
+- `bot-review-backlog-fixes-20261202.md` — 机器人历史评审清账 —— 4 件待办处置（2026-12-02）
+- `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
+- `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
 ## `device`（14）
 
@@ -856,22 +877,6 @@
 - `ime-phosh-fcitx5-invest-20261110.md` — 主机侧调研：Phosh(phoc) × fcitx5 × OSK 共存可行性（2026-11-10）
 - `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
 - `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
-
-## `bot`（13）
-
-- `bot-review-series-backfill-20261204.md` — 机器人评审 G4：按 patchwork 全量 series 反查（lane D，2026-12-04）
-- `bot-review-sweep-20261204-b.md` — 机器人评审全扫 —— f 轮（2026-12-04，lane B）
-- `bot-review-sweep-20261204-c.md` — 机器人评审全扫 · 2026-12-04（g 轮 / 第八轮 lane A）
-- `bot-review-sweep-20261204.md` — 机器人评审全扫 —— e 轮（2026-12-04，lane B）
-- `bot-review-tooling-20261204.md` — bot-review-check 工具改造 —— net_get 空 body 文案 + key 迁移债机检开关（2026-12-04，lane A / A3）
-- `bot-review-sweep-20261203-b.md` — 机器人评审全扫 —— b 轮（2026-12-03，工具修复后复扫 + 覆盖缺口补核）
-- `bot-review-sweep-20261203-c.md` — 机器人评审全扫 —— c 轮（2026-12-03，key 迁移债读数 + 逐条判真伪）
-- `bot-review-sweep-20261203-d.md` — 机器人评审全扫 —— d 轮（2026-12-03，lane C，key 迁移债收敛 + [High] 源码级复核）
-- `bot-review-sweep-20261203.md` — 机器人评审全扫（2026-12-03）—— `scripts/bot-review-check.py` 全系列读数 + 判真伪
-- `bot-lowrisk-fixes-20261202-b.md` — 机器人评审低风险清账（第二轮）—— v4 之后的 3 条 Low（2026-12-02）
-- `bot-review-backlog-fixes-20261202.md` — 机器人历史评审清账 —— 4 件待办处置（2026-12-02）
-- `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
-- `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
 ## `phoc`（13）
 
@@ -1285,6 +1290,13 @@
 - `out-uefi-trim-20261106.md` — `out/r21-sbstop` 处置：先记指纹与可复现性缺口（2026-11-06）→ **同日已执行清仓**
 - `out-archive-20261105.md` — `out/` 历史镜像归档执行（2026-11-05）—— 114 件 / 7.66 GiB
 
+## `panel`（4）
+
+- `panel-core-v4-sashiko-20261204.md` — drm/panel core 补丁 v1 的 sashiko 评审：3 条判读 + 修法 + 四道门（2026-12-04）
+- `panel-v3-send-rereview-20261204.md` — panel core `[PATCH v3]` 发前重核（B3，2026-12-04，第九轮 lane B）
+- `panel-v6-sashiko-medium-race-20261204.md` — panel core v3 备料：sashiko `[Medium]` race 意见判真伪 + 修件（2026-12-04）
+- `panel-wake-service-20261126.md` — 面板熄屏的 SSH 唤醒通道（2026-11-26）
+
 ## `patch`（4）
 
 - `patch-claim-override-20261202.md` — `--consumer-property` 的 `&label {}` 跨文件 override 解析 — 修复（2026-12-02）
@@ -1421,6 +1433,12 @@
 - `g3-steam-screenshot-paths-20261029.md` — G3 Steam 判据②「截图」路径清单 + captive-portal 绕过草案（2026-10-29，纯主机）
 - `g3-steam-20261028.md` — G3 第一批：Steam 客户端起到登录界面（2026-10-28，持设备）
 
+## `gate`（3）
+
+- `gate-user-display-leak-20261204.md` — 门 `scripts/doctor/45-user-display-leak.py` — 「测试窗口弹到用户 `:0` 桌面」的机检门（2026-12-04）
+- `gate-matrix-refresh-20261202.md` — 报告：门禁分级固化（2026-12-02 lane A）
+- `gate-acceptance-matrix-20261201.md` — 门禁分级验收矩阵 + 待办台账漂移复验（2026-12-01）
+
 ## `gmobile`（3）
 
 - `gmobile-075-elden-deploy-20261129.md` — gmobile 0.7.5 + elden 面板条目 上机（2026-11-29，父代理）
@@ -1480,12 +1498,6 @@
 - `m8ab-readback-bootb-20261031.md` — M8 收尾：boot_b 完整读回备份（2026-10-31）
 - `m8ab-restart-20261030.md` — M8 A/B 续测（2026-10-30）：基线臂三发正常，坏发未复现
 - `m8ab-build-20261029.md` — M8 v2 真机 A/B 两镜像臂构建报告（lane G，2026-10-29）
-
-## `panel`（3）
-
-- `panel-core-v4-sashiko-20261204.md` — drm/panel core 补丁 v1 的 sashiko 评审：3 条判读 + 修法 + 四道门（2026-12-04）
-- `panel-v6-sashiko-medium-race-20261204.md` — panel core v3 备料：sashiko `[Medium]` race 意见判真伪 + 修件（2026-12-04）
-- `panel-wake-service-20261126.md` — 面板熄屏的 SSH 唤醒通道（2026-11-26）
 
 ## `pitfalls`（3）
 
@@ -1590,6 +1602,11 @@
 - `c1-noworkaround-20261013.md` — C1 端到端验收：去 workaround 后容器原生出网（vk126-c1）— 2026-10-13
 - `c1-iprule-vk95-20261011.md` — C1 内核侧根修：开启策略路由（`IP_ADVANCED_ROUTER` / `IP_MULTIPLE_TABLES`）— vk95（2026-10-11）
 
+## `cloud`（2）
+
+- `cloud-archive-20261203.md` — 云盘归档 20261203 — 读数抄回仓内（`backup/out-history-20261105` 等 9 件）
+- `cloud-backup-manifest-20261016.md` — 云盘备份清单 — 本机独有 / 不可重下的二进制（2026-10-16）
+
 ## `code`（2）
 
 - `code-boundary-preinject-20261031.md` — code-boundary 投递前静态门禁独立复核 — 2026-10-31
@@ -1665,11 +1682,6 @@
 - `fastrpc-nonsecure-evidence-20261113.md` — fastrpc「为什么不能只写 non-secure 一行」证据包（B7）
 - `fastrpc-flood-rootcause-20261022.md` — fastrpc `-22` 刷屏根因：模块树 ABI 与内核不匹配（2026-10-22）
 
-## `gate`（2）
-
-- `gate-matrix-refresh-20261202.md` — 报告：门禁分级固化（2026-12-02 lane A）
-- `gate-acceptance-matrix-20261201.md` — 门禁分级验收矩阵 + 待办台账漂移复验（2026-12-01）
-
 ## `gtk4`（2）
 
 - `gtk4-row-activation-automation-20261130.md` — GTK4 列表行激活自动化：指针点击与键盘导航都能过，`uinput-touch` 与 `ydotool click` 不能
@@ -1710,6 +1722,11 @@
 - `modular-driver-audit-20261026.md` — modular-driver-audit — 7.3 日常线（build/vk151）驱动模块化第二层审计
 - `modular-mobian-transition-20261026.md` — 驱动模块化 × Alpine→Mobian 迁移：交界面核对与落点改判（2026-10-26 续）
 
+## `pending`（2）
+
+- `pending-approvals-20261204.md` — 待人工 / 待外发 / 待设备清单（2026-12-04 第九轮收口时点）
+- `pending-approvals-20261203.md` — 待人工 / 待外发清单（2026-12-03 22:35Z，第四轮收口时点）
+
 ## `pstore`（2）
 
 - `pstore-ram-initrd-guard-20261116.md` — pstore/ram 拒绝与 initrd 重叠的 zone —— 落地与门禁（2026-11-16）
@@ -1739,6 +1756,11 @@
 
 - `sysroot-forky-refresh-20261203.md` — 交叉编 sysroot `out/sysroot-sid-arm64` 整包刷新为自洽 forky（2026-12-03）
 - `sysroot-t47-zeroroot-20261128.md` — T47：交叉编 sysroot 三步机械化（清单 / 零 root / 闭包+lock）—— 已落地并端到端验证
+
+## `t105`（2）
+
+- `t105-atl-p0-20261204.md` — T105 P0 自编链首轮：前三步验证、art_standalone 在链接层失败（2026-12-04）
+- `t105-atl-p1-20261204.md` — T105 P1 真实 APK 三档验证（ATL 自编链）+ 6 条先决决策落字草案（2026-12-04，第九轮 lane C）
 
 ## `t14`（2）
 
@@ -1908,10 +1930,6 @@
 ## `closeout`（1）
 
 - `closeout-q29-backlight-camera-20261023.md` — 收尾三项（2026-10-23 晚，无需物理 POR）：Q29 Mesa bind、背光下限、容器相机通路
-
-## `cloud`（1）
-
-- `cloud-backup-manifest-20261016.md` — 云盘备份清单 — 本机独有 / 不可重下的二进制（2026-10-16）
 
 ## `consolidation`（1）
 
@@ -2157,6 +2175,10 @@
 
 - `odirect-sha-gate-20261120.md` — O_DIRECT sha 硬门接入报告（P0-5，2026-11-20）
 
+## `offsite`（1）
+
+- `offsite-ledger-20261204.md` — 第九轮 lane G — 「已删的本地备份其实在科大云盘」入账（2026-12-04）
+
 ## `onkernel`（1）
 
 - `onkernel-20261123-h2.md` — 上机：osk-stub rime 批 + vk192 归位 + 充电复测（2026-11-23 21:1x–22:0x）
@@ -2189,10 +2211,6 @@
 
 - `pcie-l2-static-20261020.md` — T9 阻塞项静态分析：qcom-pcie L2 进入超时（主机侧只读，未上机）
 
-## `pending`（1）
-
-- `pending-approvals-20261203.md` — 待人工 / 待外发清单（2026-12-03 22:35Z，第四轮收口时点）
-
 ## `phosh2005`（1）
 
 - `phosh2005-review-reply-20261201.md` — phosh!2005 四条评审应答（2026-12-01）
@@ -2212,6 +2230,10 @@
 ## `pms`（1）
 
 - `pms-0.59-build-20261130.md` — pms 交付：**phosh-mobile-settings 0.55.0-elden1**（0.59.0 因 GTK≥4.22 + libadwaita≥1.9 不可行）
+
+## `preflight`（1）
+
+- `preflight-tree-ref-accept-20261204.md` — T103 收口验收：`send-preflight.sh` 的 `tree_ref` 基线推导（B1，2026-12-04，第九轮 lane B）
 
 ## `project`（1）
 
@@ -2284,10 +2306,6 @@
 ## `t102`（1）
 
 - `t102-cellnet-persistence-20261204.md` — T102 收口：cell 出网持久化跨重启验证 + APK 全链一条命令（2026-12-04 06:0x CST，父代理设备窗）
-
-## `t105`（1）
-
-- `t105-atl-p0-20261204.md` — T105 P0 自编链首轮：前三步验证、art_standalone 在链接层失败（2026-12-04）
 
 ## `t29`（1）
 

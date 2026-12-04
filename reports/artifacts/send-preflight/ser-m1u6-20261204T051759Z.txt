@@ -1,0 +1,44 @@
+# send-preflight receipt
+series: ser-m1u6
+date_utc: 20261204T051759Z
+baseline_tag: v7.3.6
+tree: /tmp/laneB-mainline-wt
+patches: 1
+  m1u6-0001-remoteproc-qcom-q6v5-pas-release-dtb-firmware.patch
+
+--G1 mode: single
+===== m1u6-0001-remoteproc-qcom-q6v5-pas-release-dtb-firmware.patch =====
+--G1 git apply --check
+$ git -C /tmp/laneB-mainline-wt apply --check /tmp/laneB-b2/ser-m1u6/m1u6-0001-remoteproc-qcom-q6v5-pas-release-dtb-firmware.patch
+[FAIL] G1 git apply --check
+error: 无法打开补丁 '/home/xuqianhui/y700-elden//tmp/laneB-b2/ser-m1u6/m1u6-0001-remoteproc-qcom-q6v5-pas-release-dtb-firmware.patch'：没有那个文件或目录
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /tmp/laneB-b2/ser-m1u6/m1u6-0001-remoteproc-qcom-q6v5-pas-release-dtb-firmware.patch --tree /tmp/laneB-mainline-wt
+== patch-claim-check: m1u6-0001-remoteproc-qcom-q6v5-pas-release-dtb-firmware.patch
+== pristine tree: /tmp/laneB-mainline-wt
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/laneB-mainline-wt/scripts/checkpatch.pl --no-tree --strict - < /tmp/laneB-b2/ser-m1u6/m1u6-0001-remoteproc-qcom-q6v5-pas-release-dtb-firmware.patch
+total: 0 errors, 0 warnings, 0 checks, 30 lines checked
+
+"[PATCH] remoteproc: qcom_q6v5_pas: release the DTB firmware after" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /tmp/laneB-b2/ser-m1u6/m1u6-0001-remoteproc-qcom-q6v5-pas-release-dtb-firmware.patch
+== /tmp/laneB-b2/ser-m1u6/m1u6-0001-remoteproc-qcom-q6v5-pas-release-dtb-firmware.patch
+   subject: remoteproc: qcom_q6v5_pas: release the DTB firmware after
+   长度: 正文 10 行(不含 2 行 trailer) / 最长行 72 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight /tmp/laneB-b2/ser-m1u6
+[ERR]  /tmp/laneB-b2/ser-m1u6 下没有 SEND.sh ⇒ 无法读收件人（先备 SEND.sh）
+[warn] G6 rc=2（无 SEND.sh/表缺失等，订阅状态未判定）——不计入 verdict，人工复核
+
+===== verdict =====
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+script_sha256: 7799074281b958c28c9b9b3c76db0123f18b0b07cd586501b0d07c366556fed0
+PREFLIGHT_FAIL ser-m1u6 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/ser-m1u6-20261204T051759Z.txt 20261204T051759Z 7799074281b958c28c9b9b3c76db0123f18b0b07cd586501b0d07c366556fed0

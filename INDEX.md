@@ -74,7 +74,17 @@
 > ④ **常设两 lane**：D10 g 轮人类零增量、USTC IMAP keyring 锁死（无图形会话）如实标盲区（`reports/d10-monitor-20261204-a.md`）；机器人评审 e 轮 self-test 24/24、全扫 rc=2 未处理 0、补扫 6 条历史 High 定性后 0 条需现在动代码（`reports/bot-review-sweep-20261204.md`）。
 > ⑤ 提交 `18593deabf`/`9975948a85` 已推；门 `check-doctor --fast` **FAIL=0 WARN=3**（存量）；`reports-orphan-check --check` 18→**0**；设备收尾 = 生产 boot_b（`bc8d9dc8…`、DT 复核 mdss 无 iommus/DPU 有）、`--failed`=0、`phoc`=1。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-04 11:3x CST（第八轮分层派发轮：L0→4 L1→L2，gate rc=0 / 门 FAIL=0 WARN=2））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-04 14:1x CST（第九轮：3 主题 lane + 3 杂活/门 lane + 1 复核 lane；`--fast` FAIL=0 WARN=2、全量 `05-vk` 红 20））
+
+> **★ 2026-12-04 13:1x–14:1x CST（第九轮：3 条主题 lane + 3 条杂活/门 lane，批次间另派 1 条 reviewer 复核）**（账 = `.pi/plans/2026-12-04-第九轮-派发/`）
+> ① **T103 结项**（`reports/preflight-tree-ref-accept-20261204.md`）：`send-preflight.sh` 的 G1 基线改由系列 `BASELINE.tsv` 的 `tree_ref` 推导（优先级 显式 `--tree` > `tree_ref` > mainline），**不可判即 rc=2 不静默回落**；`--self-test` 5/5 + 正例 1 反例 3 实测（无 BASELINE / `tree_ref` 冲突 / 别名无本地树 ⇒ 全 rc=2 且含 `undeterminable`）⇒ `TASKS/NEXT.md` T103 标 ✅。
+> ② **panel core v3 已实发并已核归档**（`out/mail-20261204/SENT.md` §3）：`[PATCH v3]` 04:03:32Z，patchwork **`15052888`**（msgid/date/series `1231423` 三字段现查一致）、lore 线程 200；sashiko 04:19Z 回 1 条 `[Low]`（follower_lock kernel-doc 未同步 + commit 持锁 claim 过宽，两条判真但纯措辞）⇒ **裁决不 respin**（Krzysztof 12-02 已因一天五版摘件），折叠进下一次由人类评审触发的 v4；台账 `b139208a0a19cd02`。
+> ③ **「已删的备份其实在科大云盘」入账**（`reports/offsite-ledger-20261204.md` + `reports/cloud-archive-20261203.md`）：`backup/out-history-20261105`（8.13 GB，台账原写 KEEP-CRITICAL「本地在盘」）实际已于 2026-12-03 归档到 `pan:backup/archive-20261203/y700-out-history-20261105.tar.zst`（7 978 960 432 B，sha256 `52b54974…`）并删本地；新增 `versions/offsite-archives.tsv` + 109 行 `offsite:` 退役行 ⇒ `05-vk.sh` **FAIL 21→20**（新增「云盘归档 109 件」WARN）；`vk-identity.py` 三态改造 + self-test 6→12；四处文档改对（原全写「本地在盘」）。
+> ④ **`:0` 泄漏机检门**（`reports/gate-user-display-leak-20261204.md` + `PITFALLS #833`）：本轮 lane C 侦察探针裸跑 ATL，继承 `WAYLAND_DISPLAY=wayland-0`/`DISPLAY=:0` ⇒ 测试窗口弹到用户桌面并抢焦点（用户先发现）。已 kill + 二进制改名中断、夹具 `scripts/atl-run.sh` 内置 `env -u`×2 + `REFUSE` 断言；新门 `scripts/doctor/45-user-display-leak.py`（A `/proc` 运行时 provenance + B 静态扫描，`--self-test` 17/17，阴性控制实测会红），接 `check-doctor` ALL 44→**45** / FAST 23→**24**。
+> ⑤ **T105 P1**（`reports/t105-atl-p1-20261204.md`）：夹具 `scripts/atl-run.sh`（六类归因 + 三态退出码）+ 6 枚真实 APK headless 读数（`demo_app`/`gd_29` = 5-window ran_ok、`gles3jni`/`sdl2` = GL 无 EGL surface、`ndk_tunnel` = `libgame.so` 链接失败 SIGABRT、`sample_unity` = ATL Vulkan WSI 崩）⇒ 真墙三处 = 原生库 wrap 表 / GLES-SurfaceView 呈现 / Vulkan WSI；6 条决策草案待用户落字。
+> ⑥ **仓库精简（按第九轮 lane E 清单裁决后执行）**：删 `out/sysroot-trixie-arm64.dirty-20261129`（1.2 G，台账 superseded）+ 归档后删 3 个取证日志目录（404 M → `logs/archived-20261204/forensics-20261120-21.tar.zst` 117 MB）；`out-status --check` rc=0；`/` 658 G→656 G 已用。
+> ⑦ **待人工/待外发总清单 = `reports/pending-approvals-20261204.md`**（A 裁决 3 / B 外发 7 / C 设备与凭据 4 / D 门债 4）；**门债现查**：`check-doctor --fast` FAIL=0 WARN=2，全量 `05-vk.sh` 红 **20**（18 `uts_dup*` 命名硬错 / 1 源树未登记 / 1 身份表 `C=1`，**禁用无参重生成**）。
+
 
 > **★ 2026-12-04 10:3x–11:3x CST（第八轮：**分层派发**——L0 只调度，4 条主题 L1 各自派 L2 worker 并自复核，L0 只核 4 个廉价锚点 + 设备面独占，批次间另派 1 条 reviewer 型验收 L1）**（账 = `.pi/plans/2026-12-04-第八轮-派发/`，`gate.sh` 全跑 rc=0）：
 > ① **A 通信与上游评审**（`reports/d10-monitor-20261204-c.md`）：窗 83 min 人类 0 条；**panel core v2 已进 patchwork `15052584`**（state new），sashiko 其上 1 条 `[Medium]` race **判成立**；工具 `bot-review-check.py` self-test **34→39**、空 body 误报分离。
@@ -85,6 +95,12 @@
 > ⑥ **T106 Mobian CI（新立项，常设）**：现查 **1229028**（12-03T13:22Z）⇒ `build-arm64-cross`（`10766710`，5364 s）failed，**504 已不复现**，新根因 = simple-ci cross 未传 `-a arm64`；issue 草稿待批。
 > ⑦ **独立验收 L1**（`.pi/plans/2026-12-04-第八轮-派发/VERIFY-A-B-C-20261204.md`）：gate 全跑、每 lane 抽样复跑、判据自证抽查、22 处抽查出 6 条偏差（P1×1 = lore 404 事实错）；**该 P1 已由 L0 复核更正**（`t.mbox.gz` 实测 200 / 6 681 B，含 sashiko 回信）并同步改 `reports/d10-monitor-20261204-c.md` 与 `TASKS/dim/D10.md`。
 > ⑧ 门/卫生：`gate.sh` rc=0、`check-doctor --fast` **FAIL=0**、`reports-orphan-check --check` **0 孤儿**（1182 篇）、`gen-history.sh` 已跑（HISTORY 追到 HEAD）。
+> ⑨ **门口径补一句（2026-12-04 lane G，现查）**：`check-doctor --fast` **FAIL=0 不代表 vk 门是绿的** ——
+> `05-vk.sh`（§5/§5d）**只在全量档 `ALL` 里、不在 `FAST` 列表**（`scripts/check-doctor.sh:77/110` 现查），
+> 而**全量档 vk 门现红 20 条**（18 = `uts_dup*` 命名硬错 / 1 = 源树缺失未登记 `kernel-src-archive.tsv` 的 `t82*` /
+> 1 = 身份表新鲜度 `C=1`：现扫盘已不含 22 个仍在表内的名字 ⇒ 需退役登记或重出镜像，**禁用无参全量重生成**）；
+> 同轮把「已删的 `backup/out-history-20261105` 其实在科大云盘」入账 ⇒ FAIL 21→**20**，新增一条
+> `云盘归档 109 件（本地已删，可恢复）` 的 WARN。读数与后续债 = `reports/offsite-ledger-20261204.md`。
 
 
 

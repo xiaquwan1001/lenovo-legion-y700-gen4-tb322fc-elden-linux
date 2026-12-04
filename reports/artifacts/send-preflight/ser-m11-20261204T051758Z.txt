@@ -1,0 +1,97 @@
+# send-preflight receipt
+series: ser-m11
+date_utc: 20261204T051758Z
+baseline_tag: v7.3.6
+tree: /tmp/laneB-mainline-wt
+patches: 2
+  m11-0001-init-initrd-add-initrd_phys_range.patch
+  m11-0002-pstore-ram-skip-zones-overlapping-initrd.patch
+
+--G1 mode: cumulative
+===== m11-0001-init-initrd-add-initrd_phys_range.patch =====
+--G1 git apply --check
+$ git -C /tmp/laneB-mainline-wt apply --check /tmp/laneB-b2/ser-m11/m11-0001-init-initrd-add-initrd_phys_range.patch   # 累积（已应用 0 枚）
+[FAIL] G1 git apply --check（累积）
+error: 无法打开补丁 '/home/xuqianhui/y700-elden//tmp/laneB-b2/ser-m11/m11-0001-init-initrd-add-initrd_phys_range.patch'：没有那个文件或目录
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /tmp/laneB-b2/ser-m11/m11-0001-init-initrd-add-initrd_phys_range.patch --tree /tmp/laneB-mainline-wt
+== patch-claim-check: m11-0001-init-initrd-add-initrd_phys_range.patch
+== pristine tree: /tmp/laneB-mainline-wt
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/laneB-mainline-wt/scripts/checkpatch.pl --no-tree --strict - < /tmp/laneB-b2/ser-m11/m11-0001-init-initrd-add-initrd_phys_range.patch
+CHECK: extern prototypes should be avoided in .h files
+#40: FILE: include/linux/initrd.h:26:
++extern bool initrd_phys_range(phys_addr_t *start, phys_addr_t *end);
+
+total: 0 errors, 0 warnings, 1 checks, 56 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH 1/2] init: initrd: add initrd_phys_range()" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /tmp/laneB-b2/ser-m11/m11-0001-init-initrd-add-initrd_phys_range.patch
+== /tmp/laneB-b2/ser-m11/m11-0001-init-initrd-add-initrd_phys_range.patch
+   subject: init: initrd: add initrd_phys_range()
+   长度: 正文 9 行(不含 2 行 trailer) / 最长行 73 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== m11-0002-pstore-ram-skip-zones-overlapping-initrd.patch =====
+--G1 git apply --check
+$ git -C /tmp/laneB-mainline-wt apply --check /tmp/laneB-b2/ser-m11/m11-0002-pstore-ram-skip-zones-overlapping-initrd.patch   # 累积（已应用 0 枚）
+[FAIL] G1 git apply --check（累积）
+error: 无法打开补丁 '/home/xuqianhui/y700-elden//tmp/laneB-b2/ser-m11/m11-0002-pstore-ram-skip-zones-overlapping-initrd.patch'：没有那个文件或目录
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /tmp/laneB-b2/ser-m11/m11-0002-pstore-ram-skip-zones-overlapping-initrd.patch --tree /tmp/laneB-mainline-wt
+== patch-claim-check: m11-0002-pstore-ram-skip-zones-overlapping-initrd.patch
+== pristine tree: /tmp/laneB-mainline-wt
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/laneB-mainline-wt/scripts/checkpatch.pl --no-tree --strict - < /tmp/laneB-b2/ser-m11/m11-0002-pstore-ram-skip-zones-overlapping-initrd.patch
+CHECK: Alignment should match open parenthesis
+#129: FILE: fs/pstore/ram.c:851:
++		err = ramoops_init_prz("pmsg", dev, cxt, &cxt->mprz, &paddr,
++					cxt->pmsg_size, 0);
+
+WARNING: LINUX_VERSION_CODE should be avoided, code should be for the version to which it is merged
+#150: FILE: fs/pstore/ram.c:866:
++					&cxt->max_ftrace_cnt, LINUX_VERSION_CODE,
+
+total: 0 errors, 1 warnings, 1 checks, 149 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH 2/2] pstore/ram: skip zones overlapping the initrd" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /tmp/laneB-b2/ser-m11/m11-0002-pstore-ram-skip-zones-overlapping-initrd.patch
+== /tmp/laneB-b2/ser-m11/m11-0002-pstore-ram-skip-zones-overlapping-initrd.patch
+   subject: pstore/ram: skip zones overlapping the initrd
+   长度: 正文 17 行(不含 2 行 trailer) / 最长行 73 列 / 4 段
+   RED: 段落 4 > 3
+VERDICT: RED
+[FAIL] G5 msg-style 判红（判据 = .pi/skills/upstream-kernel-style/SKILL.md）；判红项：
+       RED: 段落 4 > 3
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight /tmp/laneB-b2/ser-m11
+[ERR]  /tmp/laneB-b2/ser-m11 下没有 SEND.sh ⇒ 无法读收件人（先备 SEND.sh）
+[warn] G6 rc=2（无 SEND.sh/表缺失等，订阅状态未判定）——不计入 verdict，人工复核
+
+===== verdict =====
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+script_sha256: 7799074281b958c28c9b9b3c76db0123f18b0b07cd586501b0d07c366556fed0
+PREFLIGHT_FAIL ser-m11 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/ser-m11-20261204T051758Z.txt 20261204T051758Z 7799074281b958c28c9b9b3c76db0123f18b0b07cd586501b0d07c366556fed0

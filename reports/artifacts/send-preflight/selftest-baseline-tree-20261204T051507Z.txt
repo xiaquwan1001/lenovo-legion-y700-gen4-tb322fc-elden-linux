@@ -1,0 +1,48 @@
+# send-preflight receipt
+series: selftest-baseline-tree
+date_utc: 20261204T051507Z
+baseline_tag: drm-misc-next+a5646fb87c1c70c9da9f2f173029d5b6cd4773cf
+tree: /home/xuqianhui/elden-cache/src/drm-misc-next
+baseline_source: BASELINE.tsv tree_ref=drm-misc@drm-misc-next（本地树 /home/xuqianhui/elden-cache/src/drm-misc-next，基线 = HEAD a5646fb87c1c70c9da9f2f173029d5b6cd4773cf）
+patches: 1
+  0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+
+--G1 mode: single
+===== 0001-drm-panel-skip-enable-after-a-failed-prepare.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/src/drm-misc-next apply --check patches/upstream/drm-panel-failed-state-v5-20261204/0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+[ok]   G1 applies clean on drm-misc-next+a5646fb87c1c70c9da9f2f173029d5b6cd4773cf
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/drm-panel-failed-state-v5-20261204/0001-drm-panel-skip-enable-after-a-failed-prepare.patch --tree /home/xuqianhui/elden-cache/src/drm-misc-next
+== patch-claim-check: 0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+== pristine tree: /home/xuqianhui/elden-cache/src/drm-misc-next
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/src/drm-misc-next/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/drm-panel-failed-state-v5-20261204/0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+total: 0 errors, 0 warnings, 0 checks, 96 lines checked
+
+"[PATCH v2] drm/panel: skip enable after a failed prepare" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/drm-panel-failed-state-v5-20261204/0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+== patches/upstream/drm-panel-failed-state-v5-20261204/0001-drm-panel-skip-enable-after-a-failed-prepare.patch
+   subject: drm/panel: skip enable after a failed prepare
+   长度: 正文 12 行(不含 2 行 trailer) / 最长行 73 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/drm-panel-failed-state-v5-20261204
+== 系列 drm-panel-failed-state-v5-20261204：SEND.sh = patches/upstream/drm-panel-failed-state-v5-20261204/SEND.sh
+== 列表收件人 2 个：dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+[ok]   dri-devel@lists.freedesktop.org            hyperkitty  confirmed  since 2026-11-26
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：2/2 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 7799074281b958c28c9b9b3c76db0123f18b0b07cd586501b0d07c366556fed0
+PREFLIGHT_OK selftest-baseline-tree /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/selftest-baseline-tree-20261204T051507Z.txt 20261204T051507Z 7799074281b958c28c9b9b3c76db0123f18b0b07cd586501b0d07c366556fed0

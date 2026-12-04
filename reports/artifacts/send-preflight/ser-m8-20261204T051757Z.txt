@@ -1,0 +1,99 @@
+# send-preflight receipt
+series: ser-m8
+date_utc: 20261204T051757Z
+baseline_tag: v7.3.6
+tree: /tmp/laneB-mainline-wt
+patches: 3
+  m8-0001-dt-bindings-display-msm-mdss-common.patch
+  m8-0002-drm-msm-mdss-reset-all-block-resets.patch
+  m8-0003-arm64-dts-qcom-sm8750-second-mdss-reset.patch
+
+--G1 mode: cumulative
+===== m8-0001-dt-bindings-display-msm-mdss-common.patch =====
+--G1 git apply --check
+$ git -C /tmp/laneB-mainline-wt apply --check /tmp/laneB-b2/ser-m8/m8-0001-dt-bindings-display-msm-mdss-common.patch   # 累积（已应用 0 枚）
+[FAIL] G1 git apply --check（累积）
+error: 无法打开补丁 '/home/xuqianhui/y700-elden//tmp/laneB-b2/ser-m8/m8-0001-dt-bindings-display-msm-mdss-common.patch'：没有那个文件或目录
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /tmp/laneB-b2/ser-m8/m8-0001-dt-bindings-display-msm-mdss-common.patch --tree /tmp/laneB-mainline-wt
+== patch-claim-check: m8-0001-dt-bindings-display-msm-mdss-common.patch
+== pristine tree: /tmp/laneB-mainline-wt
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/laneB-mainline-wt/scripts/checkpatch.pl --no-tree --strict - < /tmp/laneB-b2/ser-m8/m8-0001-dt-bindings-display-msm-mdss-common.patch
+total: 0 errors, 0 warnings, 0 checks, 20 lines checked
+
+"[PATCH v6 1/3] dt-bindings: display: msm: mdss-common: describe" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /tmp/laneB-b2/ser-m8/m8-0001-dt-bindings-display-msm-mdss-common.patch
+== /tmp/laneB-b2/ser-m8/m8-0001-dt-bindings-display-msm-mdss-common.patch
+   subject: dt-bindings: display: msm: mdss-common: describe
+   长度: 正文 9 行(不含 2 行 trailer) / 最长行 72 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== m8-0002-drm-msm-mdss-reset-all-block-resets.patch =====
+--G1 git apply --check
+$ git -C /tmp/laneB-mainline-wt apply --check /tmp/laneB-b2/ser-m8/m8-0002-drm-msm-mdss-reset-all-block-resets.patch   # 累积（已应用 0 枚）
+[FAIL] G1 git apply --check（累积）
+error: 无法打开补丁 '/home/xuqianhui/y700-elden//tmp/laneB-b2/ser-m8/m8-0002-drm-msm-mdss-reset-all-block-resets.patch'：没有那个文件或目录
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /tmp/laneB-b2/ser-m8/m8-0002-drm-msm-mdss-reset-all-block-resets.patch --tree /tmp/laneB-mainline-wt
+== patch-claim-check: m8-0002-drm-msm-mdss-reset-all-block-resets.patch
+== pristine tree: /tmp/laneB-mainline-wt
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/laneB-mainline-wt/scripts/checkpatch.pl --no-tree --strict - < /tmp/laneB-b2/ser-m8/m8-0002-drm-msm-mdss-reset-all-block-resets.patch
+total: 0 errors, 0 warnings, 0 checks, 17 lines checked
+
+"[PATCH v6 2/3] drm/msm/mdss: reset all block resets described in DT" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /tmp/laneB-b2/ser-m8/m8-0002-drm-msm-mdss-reset-all-block-resets.patch
+== /tmp/laneB-b2/ser-m8/m8-0002-drm-msm-mdss-reset-all-block-resets.patch
+   subject: drm/msm/mdss: reset all block resets described in DT
+   长度: 正文 11 行(不含 2 行 trailer) / 最长行 72 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== m8-0003-arm64-dts-qcom-sm8750-second-mdss-reset.patch =====
+--G1 git apply --check
+$ git -C /tmp/laneB-mainline-wt apply --check /tmp/laneB-b2/ser-m8/m8-0003-arm64-dts-qcom-sm8750-second-mdss-reset.patch   # 累积（已应用 0 枚）
+[FAIL] G1 git apply --check（累积）
+error: 无法打开补丁 '/home/xuqianhui/y700-elden//tmp/laneB-b2/ser-m8/m8-0003-arm64-dts-qcom-sm8750-second-mdss-reset.patch'：没有那个文件或目录
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /tmp/laneB-b2/ser-m8/m8-0003-arm64-dts-qcom-sm8750-second-mdss-reset.patch --tree /tmp/laneB-mainline-wt
+== patch-claim-check: m8-0003-arm64-dts-qcom-sm8750-second-mdss-reset.patch
+== pristine tree: /tmp/laneB-mainline-wt
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/laneB-mainline-wt/scripts/checkpatch.pl --no-tree --strict - < /tmp/laneB-b2/ser-m8/m8-0003-arm64-dts-qcom-sm8750-second-mdss-reset.patch
+total: 0 errors, 0 warnings, 0 checks, 9 lines checked
+
+"[PATCH v6 3/3] arm64: dts: qcom: sm8750: describe the second MDSS block" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /tmp/laneB-b2/ser-m8/m8-0003-arm64-dts-qcom-sm8750-second-mdss-reset.patch
+== /tmp/laneB-b2/ser-m8/m8-0003-arm64-dts-qcom-sm8750-second-mdss-reset.patch
+   subject: arm64: dts: qcom: sm8750: describe the second MDSS block
+   长度: 正文 19 行(不含 5 行 trailer) / 最长行 72 列 / 4 段
+   RED: 段落 4 > 3
+VERDICT: RED
+[FAIL] G5 msg-style 判红（判据 = .pi/skills/upstream-kernel-style/SKILL.md）；判红项：
+       RED: 段落 4 > 3
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight /tmp/laneB-b2/ser-m8
+[ERR]  /tmp/laneB-b2/ser-m8 下没有 SEND.sh ⇒ 无法读收件人（先备 SEND.sh）
+[warn] G6 rc=2（无 SEND.sh/表缺失等，订阅状态未判定）——不计入 verdict，人工复核
+
+===== verdict =====
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+script_sha256: 7799074281b958c28c9b9b3c76db0123f18b0b07cd586501b0d07c366556fed0
+PREFLIGHT_FAIL ser-m8 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/ser-m8-20261204T051757Z.txt 20261204T051757Z 7799074281b958c28c9b9b3c76db0123f18b0b07cd586501b0d07c366556fed0

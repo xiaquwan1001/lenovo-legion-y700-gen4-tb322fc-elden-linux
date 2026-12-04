@@ -1,0 +1,28 @@
+# versions/offsite-archives.tsv — 「本地已删、实物在云盘」的归档台账（2026-12-04 lane G）
+#
+# 为什么需要这张表（事故根因，务必连同 reports/cloud-archive-20261203.md 一起读）：
+#   2026-12-03 磁盘瘦身轮把 `backup/out-history-20261105`（8,134,336,119 B / 141 img +
+#   ARCHIVE.tsv + ROLLBACK.sh）打成 `y700-out-history-20261105.tar.zst` 上传科大云盘后删了本地目录，
+#   但**仓内一个字都没记**：`versions/backup-manifest.tsv` 仍写 KEEP-CRITICAL、`TASKS/G1.md` /
+#   `RESOURCES/README.md` 仍写「在归档目录里」。后果 = check-doctor §5d 把该归档覆盖的
+#   109 件镜像判成「真丢件」（FAIL），而事实是「可恢复、只是不在本地」。
+#   ⇒ 本表 = 那句话的数据形式：**删本地之前必须在仓内留「在哪儿 + 怎么校验 + 怎么取回」**。
+#
+# 读它的门：`scripts/vk-identity.py` 的 §5d 退役对账（`offsite_remotes()`）。
+#   `versions/vk-kernel-identity-retired.tsv` 里 reason 以 `offsite:<本表第 1 列>` 开头的行
+#   ⇒ §5d 报 WARN（云盘归档 N 件）而不是把「本地已删」说成「已退役（真删、无副本）」；
+#   本表查不到该键 ⇒ 文案写「台账未登记」，不编造恢复位置（selftest (d) 有负向用例）。
+#
+# 纪律：
+#   * 只登记**已实证存在**的云端实物：`remote` 必须来自现查 `rclone lsl`，`sha256` 必须来自
+#     云端同目录 `SHA256SUMS`（本地暂存件算出的那一份，上传后由 `rclone check --one-way` 对过）。
+#   * 访问云盘一律绕代理 + 套 timeout，且**只读**：
+#     timeout -k 5 180 env -u http_proxy -u https_proxy -u all_proxy NO_PROXY='*' rclone lsd|lsl|cat|sha1sum …
+#     禁止 copy/sync/delete/purge/move（写云盘不属于本台账的职责）。
+#   * 「删本地」的门槛 = 云盘 check 通过 **且** 本表 + `reports/` 报告落地；只满足前者 = 本次事故的配方。
+#   * 列内不含 TAB；空值写 `-`。`covers` 用「谁有行就覆盖谁」的口径，逐件名单看 retired 表。
+#
+# 列: archive_path_local <TAB> remote <TAB> remote_bytes <TAB> sha256 <TAB> sha256_evidence
+#     <TAB> created_utc <TAB> restored_from <TAB> restore_cmd <TAB> covers
+archive_path_local	remote	remote_bytes	sha256	sha256_evidence	created_utc	restored_from	restore_cmd	covers
+backup/out-history-20261105	pan:backup/archive-20261203/y700-out-history-20261105.tar.zst	7978960432	52b549742ccf5179267021e78325b6558c31cac4455f6eac30a332fadd9ac9c0	云端同目录 SHA256SUMS（rclone cat pan:backup/archive-20261203/SHA256SUMS，2026-12-04 现查抄录；本地暂存 ~/cloud-archive-20261203/SHA256SUMS 同值）	2026-12-03T15:25:42+08:00（= 云端 lsl mtime；rclone 走 WebDAV 记的是本地时钟，故按 CST 读）	-（尚未取回过：本地删除后未做过本件的恢复演练；同批 lobcorp 归档做过一次云盘→本地回滚，见 reports/cloud-archive-20261203.md）	env -u http_proxy -u https_proxy -u all_proxy NO_PROXY='*' sh -c 'mkdir -p /tmp/restore-20261105 && cd /tmp/restore-20261105 && timeout -k 10 3600 rclone copy pan:backup/archive-20261203/y700-out-history-20261105.tar.zst . && timeout -k 10 600 rclone cat pan:backup/archive-20261203/SHA256SUMS > SHA256SUMS && sha256sum -c SHA256SUMS --ignore-missing && tar -I zstd -xf y700-out-history-20261105.tar.zst -C /home/xuqianhui/y700-elden/backup/'	109 件身份表悬空行（out/*.img 历史镜像，逐件 = versions/vk-kernel-identity-retired.tsv 里 reason 以 offsite:backup/out-history-20261105 开头的行；归档本体另含 ARCHIVE.tsv + ROLLBACK.sh，共 141 个 .img）
