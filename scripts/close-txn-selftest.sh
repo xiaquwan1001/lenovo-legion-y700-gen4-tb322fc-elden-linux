@@ -242,6 +242,22 @@ check_rc "dirty-commit" 0
 check_count "dirty-commit add -u" "git add -u" 1
 check_count "dirty-commit 消息" "git commit -m chore: 自检提交" 1
 
+# ---------------- ⑤b --commit 隐含 --fix，且前序 FAIL 阻断 git 写动作 ----------------
+reset_env
+export STUB_GEN_HISTORY_STALE=1
+echo 2 >"$STUB_STATE/dirty"
+run_case --commit -m "chore: 自动补派生件"
+check_rc "commit-隐含fix" 0
+check_count "commit-隐含fix 重生成" "gen-history " 3
+reset_env
+export STUB_DOCTOR_FAIL=1
+echo 2 >"$STUB_STATE/dirty"
+run_case --commit --push
+check_rc "前序FAIL-阻断写" 1
+check_count "前序FAIL 不 commit" "git commit" 0
+check_count "前序FAIL 不 push" "git push" 0
+check_has "前序FAIL-阻断写" "跳过提交/推送"
+
 # ---------------- ⑥ ahead：ATTN vs --push ----------------
 reset_env
 echo 3 >"$STUB_STATE/ahead"

@@ -20,7 +20,10 @@
 #   scripts/close-txn.sh                    # 默认只读：跑 1–4 步，报三态，不写任何文件
 #   scripts/close-txn.sh --fix              # 第 2 步过期就重生成（生成器幂等，只动派生件）
 #   scripts/close-txn.sh --device           # 加第 5 步（只读回归，设备不可达 ⇒ SKIP 不判 FAIL）
-#   scripts/close-txn.sh --commit [-m 消息] # 第 6 步提交**已跟踪**改动（--all 才含未跟踪件）
+#   scripts/close-txn.sh --commit [-m 消息] # 第 6 步提交**已跟踪**改动（--all 才含未跟踪件）；
+#                                          # --commit/--push 隐含 --fix（派生件先重生成再提交，
+#                                          # 否则会像 2026-12-04 首次 dogfood 那样把过期的
+#                                          # HISTORY/days 一起推上去）
 #   scripts/close-txn.sh --push             # 第 6 步推 github + origin 的 main，并复核领先=0
 #   scripts/close-txn.sh --fetch            # 先 fetch 各远端 main 再算领先/落后（否则用本地引用，可能过期）
 #   scripts/close-txn.sh --commit --push -m "..."   # 完整收尾（提交+双远端推送+复核）
@@ -103,6 +106,10 @@ while [ $# -gt 0 ]; do
 	shift
 done
 
+# --commit/--push 隐含 --fix：派生件（HISTORY/days、scripts/README.md、reports/README.md）
+# 必须先与提交一致，否则「门绿」与「提交内容」脱节。
+if [ "$COMMIT" = 1 ] || [ "$PUSH" = 1 ]; then FIX=1; fi
+
 # --only 归一化（未列出的步骤直接不跑；空 = 全部）
 want_step() {
 	[ -z "$ONLY" ] && return 0
@@ -117,6 +124,7 @@ case "$ONLY" in
 esac
 
 NAMES=()
+FAILS=0
 STS=()
 DETS=()
 SECS=()
@@ -338,6 +346,16 @@ step_device() {
 # ---------------- 6. git ----------------
 step_git() {
 	local dirty detail r n b rc=0 attn=0
+	# 契约（PLAN §3）：前序步骤有 FAIL ⇒ 只做只读判读，不提交、不推送。
+	# 理由：2026-12-04 首次 dogfood 实测过漏洞——doctor/gens 红了仍然 commit+push，
+	# 把过期的 HISTORY/days 推上远端，等于门禁形同虚设。
+	if [ "$COMMIT" = 1 ] || [ "$PUSH" = 1 ]; then
+		if [ "$FAILS" -gt 0 ]; then
+			S_DETAIL="前序 $FAILS 步 FAIL ⇒ 跳过提交/推送（只读判据：dirty=$(dirty_count)）"
+			step_log "$S_DETAIL" git
+			return 1
+		fi
+	fi
 	SYNC_DETAIL=""
 	sync_remotes
 	dirty=$(dirty_count)
@@ -426,6 +444,7 @@ run_step() { # run_step <name> <fn>
 	4) st=SKIP ;;
 	*) st=FAIL ;;
 	esac
+	[ "$st" = FAIL ] && FAILS=$((FAILS + 1))
 	record "$name" "$st" "${S_DETAIL:-}" "$SEC"
 	[ "$JSON" = 1 ] || printf '[%s] %-9s %s  %sms\n' "$st" "$name" "${S_DETAIL:-}" "$SEC"
 }
