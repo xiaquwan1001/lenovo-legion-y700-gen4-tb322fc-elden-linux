@@ -7,7 +7,7 @@
 | 件 | 行数 | 作用 |
 |---|---|---|
 | `scripts/close-txn.sh` | 462 | 收尾六步事务（preflight / gens / counts / doctor / device / git），三态退码 0/1/3 + 用法 2 |
-| `scripts/close-txn-selftest.sh` | 300 | 离线自检（7 个桩替掉全部被调件），**56/56 PASS** |
+| `scripts/close-txn-selftest.sh` | 322 | 离线自检（8 个桩替掉全部被调件），**76/76 PASS**（含 Q3 的 pending 用例与 §6 的两条回归用例） |
 | `.pi/plans/2026-12-04-收尾事务队列/gate.sh` | 152 | lane C/D 可执行门（A 静态 + S 分层自测 + X 反向控制） |
 | `.pi/AGENT-OPS.md` §5 | +1 段 | 收尾定义新增「一条命令版」指针（原五项清单不废止） |
 | `scripts/README.md` | 生成器重生成 | 新入口注册（`--check-struct` rc=0） |
@@ -16,7 +16,7 @@
 
 | # | 判据 | 命令 | 读数 |
 |---|---|---|---|
-| 1 | 自检 | `bash scripts/close-txn-selftest.sh` | **56/56 PASS**，rc=0 |
+| 1 | 自检 | `bash scripts/close-txn-selftest.sh` | **76/76 PASS**，rc=0（落地时 63/63，Q3 接线后 70，§6 两条回归后 76） |
 | 2 | lane C 门 | `bash .pi/plans/2026-12-04-收尾事务队列/gate.sh --lane c` | **rc=0**，16 项全 ok |
 | 3 | lane D 门 | `...gate.sh --lane d` | 见 §4 |
 | 4 | 真仓只读试跑 | `bash scripts/close-txn.sh` | rc=**3**（判据绿 + 待人工）：`doctor fail=0 warn=17`、`dirty=5`、`github/main+93 origin/main+26` |
@@ -43,7 +43,20 @@
 
 ## 4. lane D 读数
 
-（`gate.sh --lane d` 结果见下方追加行；含全量 doctor。若有 FAIL 一律记在此处，不吞。）
+`gate.sh --lane d`：**rc=0**，8 项全 ok（索引注册 / AGENT-OPS 指针 / 引用者 5 个 / PLAN+gate+REPORT 齐 / 全量 doctor FAIL=0）。
+
+## 5b. dogfood 实测暴露的两个自身漏洞（并已修）
+
+第一次真跑 `--fetch --all --commit --push` 时发现：**`gens` 报 STALE（HISTORY/days 落后）却仍然
+commit + push 成功**，退码却是 1 ——「前序红仍写远端」，等于门禁对自己无效。修法两条，均已由自检锁住：
+
+| 漏洞 | 症状（实测） | 修法 | 自检锁 |
+|---|---|---|---|
+| 前序 FAIL 不阻断写动作 | doctor/gens 红 ⇒ 仍 `git add/commit/push`（把过期 HISTORY 推上远端） | `git` 步开头判 `FAILS>0` ⇒ 只读、跳过提交/推送并报「跳过提交/推送」 | 新增用例：`STUB_DOCTOR_FAIL=1 + --commit --push` ⇒ rc=1 且 commit/push 各 0 次 |
+| `--commit` 不保证派生件新鲜 | 提交内容含过期 `HISTORY/days`（门绿与提交脱节） | `--commit`/`--push` **隐含 `--fix`**（派生件先重生成再提交） | 新增用例：`STUB_GEN_HISTORY_STALE=1 + --commit` ⇒ 生成器 check→写→复核三次、rc=0 |
+
+> 结论口径：这两条属「门自己制造假绿」一类，与 §3 的三条同级；修完后 `--fetch --all --commit --push`
+> 在真仓一次通过（6 PASS / 0 FAIL / 1 SKIP），双远端均已推到该提交。
 
 ## 5. 未做（明确留口，不做隐性承诺）
 
