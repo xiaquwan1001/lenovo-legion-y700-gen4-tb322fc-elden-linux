@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1208
+- 报告总数：1209
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -104,6 +104,7 @@
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
 | `m2` | 3 | `m2-a2-vendor-qbg-20261028.md` |
 | `m8ab` | 3 | `m8ab-readback-bootb-20261031.md` |
+| `outbound` | 3 | `outbound-20261204-b.md` |
 | `pitfalls` | 3 | `pitfalls-condense-20261122.md` |
 | `power` | 3 | `power-key-wake-triage-20261202.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
@@ -144,7 +145,6 @@
 | `mdss` | 2 | `mdss-v6-bot-triage-20261203.md` |
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
-| `outbound` | 2 | `outbound-20261204-b.md` |
 | `pending` | 2 | `pending-approvals-20261204.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
@@ -1521,6 +1521,12 @@
 - `m8ab-restart-20261030.md` — M8 A/B 续测（2026-10-30）：基线臂三发正常，坏发未复现
 - `m8ab-build-20261029.md` — M8 v2 真机 A/B 两镜像臂构建报告（lane G，2026-10-29）
 
+## `outbound`（3）
+
+- `outbound-20261204-b.md` — 外发三件（用户 2026-12-04「全部按推荐做，允许外发」）：M1-U6 撤回 / fd.o #343 描述+回帖 / T105 八条决策落字
+- `outbound-batch-20261204.md` — 对外批（2026-12-04 09:0xZ，用户「批准推荐的外发，刚刚提到的内容都可以操作」）
+- `outbound-review-20261203.md` — 外发件核验报告 — 2026-12-03（reviewer lane，**零外发、零写入上游**）
+
 ## `pitfalls`（3）
 
 - `pitfalls-condense-20261122.md` — PITFALLS 踩坑库精简（降噪，不删知识）— 2026-11-22
@@ -1732,11 +1738,6 @@
 
 - `modular-driver-audit-20261026.md` — modular-driver-audit — 7.3 日常线（build/vk151）驱动模块化第二层审计
 - `modular-mobian-transition-20261026.md` — 驱动模块化 × Alpine→Mobian 迁移：交界面核对与落点改判（2026-10-26 续）
-
-## `outbound`（2）
-
-- `outbound-20261204-b.md` — 外发三件（用户 2026-12-04「全部按推荐做，允许外发」）：M1-U6 撤回 / fd.o #343 描述+回帖 / T105 八条决策落字
-- `outbound-review-20261203.md` — 外发件核验报告 — 2026-12-03（reviewer lane，**零外发、零写入上游**）
 
 ## `pending`（2）
 

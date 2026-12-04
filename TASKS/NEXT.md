@@ -287,5 +287,7 @@
 
 - **★`stevia!348` 已合入上游 `main`**（`2026-12-04T07:46:39.867Z`，`merged_by=marge-bot`，`sha=6e3df67d`，`guidog` 先回 `Thanks!` 并指派 marge）⇒ 今年首条「我方 MR 合入」。L0 用 `glab api` 独立复核同值。**账误更正**：这次合入的就是 `stevia#127` 的 cleanup MR 本身（`!348`，作者我方、−19 行），不存在「另一个待重基的 cleanup MR」；合并后的 fork 分支已删（`keypad-backspace-delete-surrounding`＝旧 `!344` 仍在，待清理决策）。
 - `reports/d10-monitor-20261204-f.md` — D10 f 轮（窗 06:56:38Z→08:16:34Z，人类 3 / 机器人 0 / 需动作 9，外发需批 3；零外发、零设备）
+- `reports/outbound-batch-20261204.md` — 对外批：panel v3 回信（已发、lore 3 封）、stevia 分支清理、账误更正、`#343` 评论（note 3831233）、panel v4 与 `#343` XML 两件备料
 - `reports/bot-review-sweep-20261204-f.md` — bot 全扫 f 轮（self-test 39/39、61 目标 / 未核 35 / 未处理 0；43 条 High·Medium 结论 41 真 2 误报 0 未裁；新增 0 关闭 0）；台账两处 `v4 未发` 旧note 已按 f 轮 finding 就地更正
 - **panel core v4 已备料**（`patches/upstream/drm-panel-failed-state-v8-20261204/`，补丁 sha `7fe52c8e…`）：只改 commit 第三段措辞 + `drm_panel.h` 的 `@follower_lock` doc，C 侧 hunk 与 v3 逐字节一致；四道门绿（apply rc=0 / msg-style GREEN / preflight `VERDICT: OK` / checkpatch strict `0E0W0C 123 lines`）。**未发**：等维护者对 2026-12-04T09:04:59Z 回信（MID `<20261204090459.1019182-1-…>`）的答复；答复=要 v4 才走 `send-approval --request` → 用户核对 → `--approve` → `SEND.sh --yes`。
+- **`#343` 状态+两个待定项已评论**（note `3831233`，2026-12-04T09:11:15Z）：XML 草案 = `patches/upstream/wayland-nav-343-20261204/`（`xdg-nav-intent-v1.xml` 155 行，`wayland-scanner` 三态全 rc=0，查重 0 重叠），问维护者 ① 前缀 `xdg_` vs `wp_` ② availability 归属层；**ack 后才建 Draft MR（需批）**。

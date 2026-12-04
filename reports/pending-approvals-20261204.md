@@ -24,6 +24,7 @@
 | B3 | aw86927 ping | **2026-12-10 起**且 v4 线程无人类回；**先查 Lee Jones 11-27 起的 10 连发是否已覆盖我方改动** | `ping-aw86927.txt` |
 | B4 | elden DTS v10 ping（不发 v11） | **2026-12-10 起**且 `qcom.yaml` 仍 0 个 `elden` | `ping-elden-dts-v10.txt` |
 | B8 | panel core **v4**（`patches/upstream/drm-panel-failed-state-v8-20261204/`，已备料、四道门绿） | **等维护者答复**（2026-12-04T09:04:59Z 回信问「v4 还是 follow-up」）；答复=要 v4 才 `--request`→核对→`--approve` | `patches/upstream/drm-panel-failed-state-v8-20261204/README.md` |
+| B9 | fd.o `#343` **Draft MR**（XML 草案已备：`patches/upstream/wayland-nav-343-20261204/`） | **等 ack**（note `3831233` 问的两点：前缀、availability 归属层）；ack 后建 MR | `patches/upstream/wayland-nav-343-20261204/README.md` |
 | B5 | droidloom `#58` / `#83` / `#74` / `#69` / `#79` 回复 | 拿到 55/57/59 读数后（`#67` 已于 12-04 评论 `7402031127`） | 要点 `reports/droidloom-issues-reply-prep-20261204.md` |
 | B6 ✅ | stevia `#127` cleanup MR | **已完结**：MR = `!348`（就是这件，不是「后继」），作者 `xuqianhui1001`、−19 行、`merged 2026-12-04T07:46:39Z` by `marge-bot`；合并后远端分支已删（2026-12-04T09:0xZ） | `reports/stevia-127-cleanup-mr-20261203.md` |
 | B7 | nt36536 v5 | **不重投**：Krzysztof 12-02「I drop your patches from DT Patchwork」⇒ 冷却期 | 已回信认收 |

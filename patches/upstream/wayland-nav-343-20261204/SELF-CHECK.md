@@ -11,4 +11,7 @@ convention" / "Use of RFC 2119 keywords" / "The staging phase" 三节 + `tests/`
 | 4 | `description summary` 齐备 | ✅ | 顶层 protocol、2 个 interface、4 个 request、1 个 event 均有 `<description summary>`；5 个 `enum` entry 用 `summary=` 属性（与 `xdg-shell.xml`、`fractional-scale-v1.xml` 同形）；`wayland-scanner --strict` 无 "missing summary" 告警 |
 | 5 | `since=` 用法 | ✅（按惯例省略） | interface 均为 v1，`README.md` 规定 `since` 用于向后兼容新增；上游树内 `grep -r 'since="1"' stable staging` → 0 hit，故 v1 成员不写 `since`，后续版本新增成员时才加 `since="2"` |
 | 6 | staging 阶段必带声明 + RFC 2119 声明 | ✅ | 顶层 description 首段逐字含 `README.md` 要求的 "Warning! The protocol described in this file is currently in the staging phase. …" 整段；第三段逐字含 RFC 2119 关键字段落 |
-| 7 | 提交前仍需补的上游件 | ⏳ 未做（本次只备料） | 落 `staging/xdg-nav-intent/` 需同时加 `meson.build`（`wp_protocols`/`install` 条目）与协议级 `README.md`（GOVERNANCE 2.3：维护者与测试状态），并附 `Signed-off-by` 提交信息 |
+
+本条目不属协议内容自查，只记「提交前仍未做」：落 `staging/xdg-nav-intent/` 需同时加
+`meson.build`（`wp_protocols`/`install` 条目）与协议级 `README.md`（GOVERNANCE 2.3：维护者与
+测试状态），并附 `Signed-off-by` 提交信息。本次任务只备料，未生成这些件。
