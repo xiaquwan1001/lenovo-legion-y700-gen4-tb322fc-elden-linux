@@ -133,6 +133,7 @@
 ## 6. 协作与并发
 
 - 需要并发时走 `.pi/CONCURRENCY.md`（基线+fork、单写者、提交 trailer、vk registry、入口 `scripts/lane.sh`）。
+  **派发轮骨架 = `scripts/round-new.sh <slug> --lanes a,b`**（生成 `PLAN.md` lane 表 + `gate.sh` 三态骨架到 `.pi/plans/<date>-<slug>/`；模板里只有 `fail "未填写判据"` 占位 ⇒ 未填即红，空门不许绿；不覆盖已存在目录；`selftest` 18/18）。
 - **三层编排（2026-10-31 起）只读 `.pi/ORCHESTRATION.md`**：总管（对话/约束/复核）→ 一级角色卡
   （`physical-exec` / `doc-audit-lead` / `mail-io` / `code-boundary`）→ 可选二级叶级（`impl-worker` / `verify-worker`
   或既有专题卡）。角色卡在 `.pi/agents/`，Fabric 按 `name` 直接读取，正文作子代理 systemPrompt。
