@@ -62,6 +62,13 @@ step2_bionic() {
       git clone --depth 1 \
       https://gitlab.com/android_translation_layer/bionic_translation.git "$B" || return $?
   fi
+  # libunwind-dev 只有 .so 软链; 缺 runtime(libunwind8) 时 ld 会静默改链静态库,
+  # 导致 libdl_bio 带未解析的 lzma_* 符号 → 运行时 dlopen 失败。两包都要。
+  run_step 2 unw-runtime bash -ec '
+    P="$PREFIX/pkgroot"; mkdir -p /tmp/atl-unw8 && cd /tmp/atl-unw8
+    apt-get download libunwind8
+    for f in libunwind8_*.deb; do dpkg-deb -x "$f" "$P"; done
+    [ -e "$P/usr/lib/x86_64-linux-gnu/libunwind.so.8.2.0" ]' || return $?
   run_step 2 bionic-build bash -ec '
     B="$WORK/bionic_translation"; cd "$B"
     if [ ! -d build ]; then
@@ -94,7 +101,8 @@ step3_art() {
       https://gitlab.com/android_translation_layer/art_standalone.git "$A" || return $?
   fi
   run_step 3 art-build bash -ec '
-    A="$WORK/art_standalone"; cd "$A"
+    # $WORK 是相对路径，必须在 cd 前先算出绝对路径（否则 mkdir/ln 落到嵌套错目录）
+    A="$PWD/$WORK/art_standalone"; cd "$A"
     JAVA="$PREFIX/pkgroot/usr/lib/jvm/java-25-openjdk-amd64"
     export JAVA_HOME="$JAVA"
     export PATH="$JAVA/bin:$PREFIX/pkgroot/usr/bin:$PATH"
@@ -104,7 +112,8 @@ step3_art() {
     export ANDROID_BUILD_TOP="$A"
     # pkgroot 的 /usr/include 与 libcap 等非 multiarch 头/库走 gcc 的 CPATH/LIBRARY_PATH
     export CPATH="$PREFIX/pkgroot/usr/include:$PREFIX/include"
-    export LIBRARY_PATH="$PREFIX/lib:$ATL_PKGROOT"
+    # libdl_bio/libc_bio 等装在 multiarch 目录; 链接器搜索路径必须含它
+    export LIBRARY_PATH="$PREFIX/lib/x86_64-linux-gnu:$PREFIX/lib:$ATL_PKGROOT"
     # dex2oat/dalvikvm 链接需要 rpath-link 找到 bio 系列; 链进 build 中间库目录（不入系统路径）
     mkdir -p "$A/out/host/linux-x86/obj/lib"
     for s in "$PREFIX"/lib/x86_64-linux-gnu/lib*_bio.so*; do ln -sfn "$s" "$A/out/host/linux-x86/obj/lib/"; done
@@ -114,16 +123,89 @@ step3_art() {
     make install ____PREFIX="$PREFIX" ____LIBDIR=lib/x86_64-linux-gnu' || return $?
   # 判据: dalvikvm64 --help 有输出
   local crit
-  crit=$(ANDROID_DATA=/tmp/dalvik-data \
-    LD_LIBRARY_PATH="$PREFIX/lib/x86_64-linux-gnu/art:$PREFIX/lib/x86_64-linux-gnu/java/dex/art/natives" \
-    "$PREFIX/bin/dalvikvm64" --help 2>&1 | head -3) || true
+  crit=$(for b in dalvikvm64 dalvikvm; do [ -x "$PREFIX/bin/$b" ] && b="$b" break; done; \
+    ANDROID_DATA=/tmp/dalvik-data \
+    LD_LIBRARY_PATH="$PREFIX/lib/x86_64-linux-gnu/art:$PREFIX/lib/x86_64-linux-gnu:$PREFIX/lib/x86_64-linux-gnu/java/dex/art/natives" \
+    "$PREFIX/bin/$b" --help 2>&1 | head -5) || true
   if [ -z "$crit" ]; then
     log "step3 判据失败: dalvikvm64 --help 无输出"; return 1
   fi
   log "step3 判据 dalvikvm64 --help 前几行:"
   log "$crit"
 }
-step4_atl()     { :; }   # D3 worker 填充
+step4_atl() {
+  local T="$OUT/src/android_translation_layer"
+  if [ ! -d "$T/.git" ]; then
+    run_step 4 atl-clone timeout -k 60 1800 \
+      git clone --depth 1 \
+      https://gitlab.com/android_translation_layer/android_translation_layer.git "$T" || return $?
+  fi
+  # 补件: 缺的 -dev 包(libportal/libsecret/libspeechd/libopenxr/libgcrypt/libgpg-error)
+  # + jni_upcall_gen 的三个 jar(asm/asm-tree/java-getopt) + jni.pc(指 pkgroot 内 JVM)
+  if [ ! -f "$ATL_PKGROOT/libportal.so" ] || [ ! -f "$PREFIX/share/atl-java-tools/asm-9.8.jar" ] || [ ! -f "$PREFIX/lib/pkgconfig/jni.pc" ]; then
+    run_step 4 atl-deps bash -ec '
+      P="$PREFIX"; PR="$P/pkgroot"; mkdir -p /tmp/atl-d4-debs && cd /tmp/atl-d4-debs
+      apt-get download libportal-dev libsecret-1-dev libspeechd-dev libopenxr-dev \
+        libgcrypt20-dev libgpg-error-dev
+      for f in *.deb; do dpkg-deb -x "$f" "$PR"; done
+      # dev 包 pc 的 prefix=/usr 在 pkgroot 布局下指向错位, 统一改指 pkgroot
+      grep -rl "^prefix=/usr$" "$PR/usr/lib/x86_64-linux-gnu/pkgconfig" \
+        "$PR/usr/lib/pkgconfig" "$PR/usr/share/pkgconfig" 2>/dev/null | while read -r f; do
+          sed -i "s|^prefix=/usr$|prefix=$PR/usr|" "$f"; done
+      # dev 包只带 .so 上层软链, 运行时 .so.N 在宿主: 补齐软链链
+      cd "$PR/usr/lib/x86_64-linux-gnu"
+      for l in libsecret-1.so.0 libportal.so.1 libspeechd.so.2.6.0 \
+               libgcrypt.so.20.7.0 libgpg-error.so.0.41.0; do
+        [ -e "$l" ] || ln -s "/usr/lib/x86_64-linux-gnu/$l" "$l"; done
+      # libspeechd.a 非 PIC, ld 会误选静态库致链接失败; 移出搜索路径
+      mkdir -p "$P/share/atl-java-tools-nonpic"
+      mv -f libspeechd.a libspeechd_module.a "$P/share/atl-java-tools-nonpic/" 2>/dev/null || true
+      # jni.pc: meson dependency("jni"), JVM 在 pkgroot 内
+      mkdir -p "$P/lib/pkgconfig"
+      cat > "$P/lib/pkgconfig/jni.pc" <<EOF
+prefix=$PR/usr/lib/jvm/java-25-openjdk-amd64
+Name: jni
+Description: Java Native Interface headers (local JVM, not system-installed)
+Version: 25
+Cflags: -I\${prefix}/include -I\${prefix}/include/linux
+Libs:
+EOF
+      T="$P/share/atl-java-tools"; mkdir -p "$T"; cd "$T"
+      for u in https://repo1.maven.org/maven2/org/ow2/asm/asm/9.8/asm-9.8.jar \
+               https://repo1.maven.org/maven2/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar \
+               https://repo1.maven.org/maven2/gnu/getopt/java-getopt/1.0.13/java-getopt-1.0.13.jar; do
+        [ -f "${u##*/}" ] || timeout -k 15 120 aria2c -x4 -s4 -q "$u"
+      done
+      [ -f "$T/asm-9.8.jar" ] && [ -f "$T/java-getopt-1.0.13.jar" ]' || return $?
+  fi
+  run_step 4 atl-build timeout -k 60 2700 bash -ec '
+    T="$PWD/'"$OUT"'/src/android_translation_layer"; cd "$T"
+    JVM="$PREFIX/pkgroot/usr/lib/jvm/java-25-openjdk-amd64"
+    export PATH="$JVM/bin:$PREFIX/bin:$PREFIX/pkgroot/usr/bin:'"$PWD"'/'"$OUT"'/src/art_standalone/out/host/linux-x86/bin:$PATH"
+    export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig:$PREFIX/lib/x86_64-linux-gnu/pkgconfig:$ATL_PKGROOT/pkgconfig:$PREFIX/pkgroot/usr/lib/pkgconfig:$PREFIX/pkgroot/usr/share/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/share/pkgconfig"
+    # cc.find_library(dl_bio/c_bio) 与 -lsecret 等靠 LDFLAGS 找到前缀内库
+    export LDFLAGS="-L$PREFIX/lib/x86_64-linux-gnu -L$ATL_PKGROOT"
+    # pkgroot 的 openxr 头(无系统 -dev)靠 c_args 兜底
+    if [ ! -d build ]; then
+      TOOL="$PREFIX/share/atl-java-tools" meson setup build --prefix="$PREFIX" \
+        -Dc_args="-I$PREFIX/pkgroot/usr/include" -Dcpp_args="-I$PREFIX/pkgroot/usr/include" \
+        -Dasm_jar_path="$TOOL/asm-9.8.jar" \
+        -Dasm_tree_jar_path="$TOOL/asm-tree-9.8.jar" \
+        -Dgetopt_jar_path="$TOOL/java-getopt-1.0.13.jar"
+    fi
+    ninja -C build
+    ninja -C build install' || return $?
+  # 判据: android-translation-layer --help 有输出
+  local crit
+  crit=$(D="$PWD/$OUT/src/art_standalone/out/host/linux-x86" \
+    LD_LIBRARY_PATH="$PWD/$D/lib64:$PWD/$D/lib:$PREFIX/lib:$PREFIX/lib/x86_64-linux-gnu" \
+    "$PREFIX/bin/android-translation-layer" --help 2>&1 | head -5) || true
+  if [ -z "$crit" ]; then
+    log "step4 判据失败: android-translation-layer --help 无输出"; return 1
+  fi
+  log "step4 判据 android-translation-layer --help 前 5 行:"
+  log "$crit"
+}
 
 main() {
   local steps
