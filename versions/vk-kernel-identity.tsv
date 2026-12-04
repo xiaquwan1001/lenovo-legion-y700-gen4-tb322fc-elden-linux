@@ -2,6 +2,14 @@ build	image	reg	img_uts	kbin_sha	src_sha	src_ref	src_tag	tree_head	tree_state	fl
 736-chipid	boot-elden-736-chipid.img	-	7.3.6-debug-vk189-suspend-ga6726a2def8f	c010009722ec	a6726a2def8f	missing		a6726a2def8f	clean	src_missing|kbin_shared2|uts_dup2
 736-dtsonly	boot-elden-736-dtsonly.img	-	7.3.6-debug-vk189-suspend-ga6726a2def8f	c010009722ec	a6726a2def8f	missing			-	no_manifest|src_missing|kbin_shared2|uts_dup2
 736-replay	boot-elden-736-replay.img	-	7.3.6-debug-vk189-suspend-g563bea0f74a5	503b41279d0f	563bea0f74a5	missing		563bea0f74a5	clean	src_missing|uts_dup2
+lts72-20261203	boot-elden-lts72-20261203.img	-	7.2-sm8750	dd2ef496f5e2		no-sha		48bccc6970e0	dirty	src_no-sha|kbin_shared4|uts_dup2
+lts72-dbg-20261203	boot-elden-lts72-dbg-20261203.img	-	7.2-sm8750	dd2ef496f5e2		no-sha		48bccc6970e0	dirty	src_no-sha|kbin_shared4|uts_dup2
+lts72-dbg2-20261203	boot-elden-lts72-dbg2-20261203.img	-	7.2-sm8750	dd2ef496f5e2		no-sha		48bccc6970e0	dirty	src_no-sha|kbin_shared4|uts_dup2
+lts72-dsc-20261203	boot-elden-lts72-dsc-20261203.img	-	7.2.15-sm8750+	57c718cf1fe4		no-sha		ea73ed5609cf	dirty	src_no-sha|kbin_shared2|uts_dup2
+lts72-dtb736-20261203	boot-elden-lts72-dtb736-20261203.img	-	7.2-sm8750	dd2ef496f5e2		no-sha		48bccc6970e0	dirty	src_no-sha|kbin_shared4|uts_dup2
+lts72-panel-20261203	boot-elden-lts72-panel-20261203.img	-	7.2.15-sm8750+	ceebac233f80		no-sha		48bccc6970e0	dirty	src_no-sha|kbin_shared2|uts_dup2
+lts72-panel-dbg-20261203	boot-elden-lts72-panel-dbg-20261203.img	-	7.2.15-sm8750+	ceebac233f80		no-sha		48bccc6970e0	dirty	src_no-sha|kbin_shared2|uts_dup2
+lts72-panel2-20261203	boot-elden-lts72-panel2-20261203.img	-	7.2-sm8750	db3862060e5f		no-sha		ea73ed5609cf	dirty	src_no-sha|uts_dup2
 dtbo1	boot-elden-dtbo1.img	-	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	4d7f9046a2af	24223e44ad80-dirty	unreachable		24223e44ad80	dirty	src_unreachable|kbin_shared4|uts_dup14
 dtbo2	boot-elden-dtbo2.img	-	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	4d7f9046a2af	24223e44ad80-dirty	unreachable		24223e44ad80	dirty	src_unreachable|kbin_shared4|uts_dup14
 dtbo3	boot-elden-dtbo3.img	-	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	4d7f9046a2af	24223e44ad80-dirty	unreachable		24223e44ad80	dirty	src_unreachable|kbin_shared4|uts_dup14
@@ -13,6 +21,13 @@ m3v5-daily	boot-elden-m3v5-daily.img	-	7.3.0-rc7-debug-vk127-00002-g24223e44ad80
 m3v5-f2	boot-elden-m3v5-f2.img	-	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	685ad1d9409b	24223e44ad80-dirty	unreachable		7abd1781e917	dirty	src_unreachable|tree_head_diff|uts_dup12
 m3v5-onboard-b	boot-elden-m3v5-onboard-b.img	-	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	c4e884ada929	24223e44ad80-dirty	unreachable		34865c8915bf	clean	src_unreachable|tree_head_diff|kbin_shared2|uts_dup12
 m3v5-onboard	boot-elden-m3v5-onboard.img	-	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	c4e884ada929	24223e44ad80-dirty	unreachable		34865c8915bf	clean	src_unreachable|tree_head_diff|kbin_shared2|uts_dup12
+t82-0003-0004-20261204	boot-elden-t82-0003-0004-20261204.img	-	7.3.6-debug-vk189-suspend-ga6726a2def8f	d324294e763d	a6726a2def8f	missing		a6726a2def8f	clean	src_missing|uts_dup4
+t82-dtsfix-20261203-rd	boot-elden-t82-dtsfix-20261203-rd.img	-	7.3.6-debug-vk189-suspend-ga6726a2def8f	1604b219b22e	a6726a2def8f	missing		a6726a2def8f	clean	src_missing|kbin_shared6|uts_dup4
+t82-dtsfix-20261203	boot-elden-t82-dtsfix-20261203.img	-	7.3.6-debug-vk189-suspend-ga6726a2def8f	1604b219b22e	a6726a2def8f	missing		a6726a2def8f	clean	src_missing|kbin_shared6|uts_dup4
+t82-dtsfix12-20261203	boot-elden-t82-dtsfix12-20261203.img	-	7.3.6-debug-vk189-suspend-ga6726a2def8f	1604b219b22e	a6726a2def8f	missing		a6726a2def8f	clean	src_missing|kbin_shared6|uts_dup4
+t82-fixdts-0001-20261203	boot-elden-t82-fixdts-0001-20261203.img	-	7.3.6-debug-vk189-suspend-ga6726a2def8f	1604b219b22e	a6726a2def8f	missing		a6726a2def8f	clean	src_missing|kbin_shared6|uts_dup4
+t82-fixdts-0001-rd	boot-elden-t82-fixdts-0001-rd.img	-	7.3.6-debug-vk189-suspend-ga6726a2def8f	1604b219b22e	a6726a2def8f	missing		a6726a2def8f	clean	src_missing|kbin_shared6|uts_dup4
+t82-preserve-mask-20261204	boot-elden-t82-preserve-mask-20261204.img	-	7.3.6-debug-vk189-suspend-ga6726a2def8f	b0af85aa7943	a6726a2def8f	missing		a6726a2def8f	clean	src_missing|uts_dup4
 m8ab-base	boot-elden-m8ab-base.img	-	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	1bcbe17a16a0	24223e44ad80-dirty	unreachable		24223e44ad80	dirty	src_unreachable|uts_dup12
 m8ab-v2	boot-elden-m8ab-v2.img	-	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	2691215d2e0e	24223e44ad80-dirty	unreachable		24223e44ad80	dirty	src_unreachable|uts_dup12
 vk127	boot-elden-vk127.img	vk127	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty	2e0fc063e176	24223e44ad80-dirty	unreachable		24223e44ad80	dirty	src_unreachable|uts_dup14
@@ -84,7 +99,6 @@ vk198	boot-elden-vk198.img	vk198	7.3.6-debug-vk189-suspend-g563bea0f74a5	49321ae
 vk199	boot-elden-vk199.img	vk199	7.3.6-debug-vk189-suspend-ga6726a2def8f	1604b219b22e	a6726a2def8f	missing		a6726a2def8f	clean	src_missing|kbin_shared2|uts_dup2
 vk64	boot-elden-vk64.img	vk64	7.2.0-debug-vk64-gd02658e63cf6	1483a9c6c542	d02658e63cf6	unreachable		d02658e63cf6	clean	src_unreachable|uts_dup7
 (unversioned)	boot-elden.img	-	7.3.6-debug-vk189-suspend-ga6726a2def8f	1604b219b22e	a6726a2def8f	missing			-	unversioned|no_manifest|src_missing|kbin_shared2|uts_dup2
-(no-payload)	dtbo-dummy.img	-	(无内核载荷)						-	skip
 (no-payload)	dtbo-dummy.img	-	(无内核载荷)						-	skip
 (slot-dump)	linuxstop1.img	-	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	5543b181e162	24223e44ad80-dirty	unreachable			-	slot_dump
 (slot-dump)	linuxstop2.img	-	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	5543b181e162	24223e44ad80-dirty	unreachable			-	slot_dump

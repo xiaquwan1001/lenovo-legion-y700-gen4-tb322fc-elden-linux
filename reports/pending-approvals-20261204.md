@@ -1,5 +1,7 @@
 # 待人工 / 待外发 / 待设备清单（2026-12-04 第九轮收口时点）
 
+> **2026-12-04 第十轮（07:5xZ）更新**：C2 核销（T101 已于 12-03 结项）、D3 裁定保留、D4 复探仍 unknown；本轮另修 4 条门红（`scripts/README.md` 过期 / `updates/novatek_ts_csot_3k_fw.bin` 未记账 / `§42` 单次假红（现 6/6 复跑绿，不可复现，按既有绿口径记） / `HISTORY` 落后）⇒ **全量门仅剩 `05-vk` 一族（lane B 在收）**。
+>
 > **2026-12-04 06:3xZ 更新**：§A 三条已按用户「全部按推荐做，允许外发」执行完（M1-U6 撤回信 MID `<179636582424.1319810.274845245692270149@mail.ustc.edu.cn>`、fd.o #343 描述 178 词 + note `3830979`、T105 八条决策落字）；全账 `reports/outbound-20261204-b.md`。
 >
 > 取代 `reports/pending-approvals-20261203.md` 作为当前一页；只列**需要人点头**、**需要外部动作**或**需要设备窗**的项。
@@ -30,7 +32,7 @@
 | # | 项 | 缺什么 |
 |---|---|---|
 | C1 | **T104 droidloom 57/58/59 全挂**（`Android boot phase` 停住，55 正常） | 阻塞点在**上游 base 代次**（至今仅 `0.1.0-49`）⇒ 本机不改、等上游；已投 `denialwm/droidloom#67` |
-| C2 | **T101 LTS 7.2 重放件 DRM 不起**：真因已定死 = payload 少编 `panel-novatek-nt36536`（Kconfig/Makefile 两处登记缺失） | 下一步是主机侧补登记 + 重编 + 零写盘 `fastboot boot` 复测（判据 `card0-DSI-1` 出现 + `bound ae94000.dsi`），**拟作下一轮 lane** |
+| C2 ✅ | **（本条已过期，2026-12-04 第十轮核销）T101 LTS 7.2 重放件 DRM 不起** —— 12-03 16:5x 已成对件上机结项（`card0-DSI-1 connected`、`msm_dpu`=10、**人眼 PASS 无竖带**，trial `20261203T090006Z-t101-dsc-lts72-20261203`） | 无需动作；同轮 lane A 另把遗留假前提「`88e8000` PHY 未 match」否证（`reports/t101-lts72-qmpphy-gap-20261204.md`），`TASKS/next/T101.md` 已加「前提纠正」节 |
 | C3 | 人手验收类：`T36`（3 项）、`T44`/`T49`/`T55`（真手指 ⌫/输入法）、`T51`（真装真卸）、`T90`（电源键按键） | 你的手；脚本与件都已就位 |
 | C4 | `T82` 剩余：`0002` 已裁「不做」；`0003`+`0004` 成对已上机 PASS；`0001` 冷起已 GOOD | 结论已齐，仅台账收口 |
 
@@ -40,8 +42,8 @@
 |---|---|---|---|
 | D1 | `05-vk.sh` 全量档 **20 条 FAIL** | 18 = `uts_dup*` 命名硬错（今日新编件：`lts72-*` 8 / `t82-*` 7 / `m3v5-*` 2 / `vk183` 1）；1 = 源树缺失未登记（`t82*` 不在 `versions/kernel-src-archive.tsv`）；1 = 身份表 `C=1`（现扫盘不含 22 个仍在表内的名字） | 18 条需按命名规则重编/改名；1 条补登记；1 条需退役登记或重出镜像（**禁用无参 `vk-identity.py`**） |
 | D2 | `05-vk.sh` **不在 FAST 档** | `check-doctor --fast` FAIL=0 与 vk 门无关 | 已在 `INDEX.md` §0 ⑨ 写明口径；是否把 05-vk 拆成「快扫/全扫」另立项 |
-| D3 | `wt/t84-rotation-suggest` 待重审 warn | 表=旧 commit，现查=HEAD | 定夺「整棵 worktree 还要不要」 |
-| D4 | `coresight@lists.linaro.org` 订阅 unknown warn | 无 per-list 判据可查 | 补订阅判据或从台账移除 |
+| D3 ✅ | `wt/t84-rotation-suggest` 待重审 warn | **裁定：保留，WARN 为设计内**（该行登记的是本仓主 `.git` 的 worktree + `main`，每提交必过期；`scripts/rotate-suggest-test.sh` 正在用它当 T84 机测源，不能删；§38 已白名单降 WARN） | 不再追；要消 WARN 只能改门语义（会撞 §38 自己的反例夹具），不做 |
+| D4 🟡 | `coresight@lists.linaro.org` 订阅 unknown warn | 2026-12-04 复探 `scripts/mail-sub-check.py --verify`：HyperKitty 本人搜索 0 条 ⇒ 仍无判据（**pending 在 moderator 队列**，12-02 已发催批信 MID `<20261202014243.4150198-1-…>`） | 诚实保留 unknown（pending ≠ confirmed）；拿到 Welcome 回执或本人归档命中后再改 |
 
 ## E. 本轮（2026-12-04 第九轮）已做完，不需你动
 

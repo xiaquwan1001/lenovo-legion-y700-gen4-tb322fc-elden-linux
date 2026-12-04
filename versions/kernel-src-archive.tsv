@@ -139,3 +139,22 @@ vk64	boot-elden-vk64.img	d02658e63cf6
 # ★2026-11-29 晚：`vk199` = 7.3.6 + chip id 0x44050001（分支 chipid-44050001 = a6726a2de），已刷 boot_b；
 #   736-chipid / 736-dtsonly = 同日零写盘 A/B 件，与 vk199 同源同 UTS（刻意不改 LOCALVERSION）。
 vk199	boot-elden-vk199.img	a6726a2def8f
+#
+# ★2026-12-04（第十轮 lane B）：T82 系列 7 件 = 在一次性 worktree（HEAD 均为 a6726a2def8f，即 7.3.6 日常基线的
+#   chipid 提交）上打 DT/C 补丁后重打包的**零写盘 fastboot boot 试验件**。三列逐字取自现扫描
+#   （`scripts/vk-identity.py` 的 build/image/src_sha），源树 = `build/replay-20261129/pristine-7.3.6`
+#   （非 `linux/` 约定路径 ⇒ 扫描源看不到该 sha），故同 736-* / vk198 口径登记「暂不可核」。
+#   逐件用途 = reports/t82-dtsfix-build-20261203.md、reports/t82-fixdts-device-20261203.md、
+#   reports/t82-0003-0004-build-20261204.md、reports/t82-preserve-mask-20261204.md。
+t82-0003-0004-20261204	boot-elden-t82-0003-0004-20261204.img	a6726a2def8f
+t82-dtsfix-20261203	boot-elden-t82-dtsfix-20261203.img	a6726a2def8f
+t82-dtsfix-20261203-rd	boot-elden-t82-dtsfix-20261203-rd.img	a6726a2def8f
+t82-dtsfix12-20261203	boot-elden-t82-dtsfix12-20261203.img	a6726a2def8f
+t82-fixdts-0001-20261203	boot-elden-t82-fixdts-0001-20261203.img	a6726a2def8f
+t82-fixdts-0001-rd	boot-elden-t82-fixdts-0001-rd.img	a6726a2def8f
+t82-preserve-mask-20261204	boot-elden-t82-preserve-mask-20261204.img	a6726a2def8f
+# ★2026-12-04（同轮）：`vk197` 的 sha 4da9a8b69fc8 在 bundle refs 上可达（身份表该行 src_ref 已解析），
+#   但**构建时的工作区脏改动未归档**（UTS 带 -dirty，逐字节源不可复刻）⇒ 与表内全部 `-dirty` 行
+#   （dtbo1–3 / vk151 / vk172… ）同口径登记；脏改动内容见 reports/dt-vk197-adsp-iris-20261127.md。
+#   加这行的直接原因是完整性判据（src_archive_complete）：表内任何带 src_sha 的行未登记 ⇒ 全表降级失效（C=1）。
+vk197	boot-elden-vk197.img	4da9a8b69fc8-dirty

@@ -74,7 +74,14 @@
 > ④ **常设两 lane**：D10 g 轮人类零增量、USTC IMAP keyring 锁死（无图形会话）如实标盲区（`reports/d10-monitor-20261204-a.md`）；机器人评审 e 轮 self-test 24/24、全扫 rc=2 未处理 0、补扫 6 条历史 High 定性后 0 条需现在动代码（`reports/bot-review-sweep-20261204.md`）。
 > ⑤ 提交 `18593deabf`/`9975948a85` 已推；门 `check-doctor --fast` **FAIL=0 WARN=3**（存量）；`reports-orphan-check --check` 18→**0**；设备收尾 = 生产 boot_b（`bc8d9dc8…`、DT 复核 mdss 无 iommus/DPU 有）、`--failed`=0、`phoc`=1。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-04 14:1x CST（第九轮：3 主题 lane + 3 杂活/门 lane + 1 复核 lane；`--fast` FAIL=0 WARN=2、全量 `05-vk` 红 20））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-04 15:0x CST（第十轮：4 lane = T101 否证 / vk 账债 / D10 e 轮 / bot 全扫；`--fast` FAIL=0 WARN=2、**全量 `05-vk` 20 FAIL → 0**））
+
+> **★ 2026-12-04 14:4x–15:0x CST（第十轮：4 条主机 lane，父代理独立复跑 gate a/b/c/d）**（账 = `.pi/plans/2026-12-04-第十轮-派发/`）
+> ① **T101 假前提被否证**（`reports/t101-lts72-qmpphy-gap-20261204.md`）：11-03 起沿用的「`phy@88e8000`（QMP USB3/DP combo）未 match ⇒ DP 永久 defer ⇒ 无 card0」**两条前提同日志全推翻**（`88e8000.phy` `-517`×2 → **`returned 0`**；`af54000` probe 47 次、末次 **`returned 0`**）；两树逐文件/逐函数（Kconfig/Makefile/`.config`/`built-in.a`/`of_device_id`/`sm8750_usb3dpphy_cfg` 44 行逐行/dt-bindings/DTS 节点）**全等价**，`make drivers/phy/qualcomm/` rc=0 0 warning ⇒ **无缺件无补丁**（`patches/replay-20261204-lts/` 只有否证 README）；真因仍是面板驱动未登记 + DSC `slice_per_pkt`，`TASKS/next/T101.md` 已加「前提纠正」节。
+> ② **vk 门债清零**（`reports/vk-ledger-debt-20261204.md`）：`bash scripts/check-doctor.sh --only 05` **FAIL=20 → 0**（18 `uts_dup*` 逐件裁定为「刻意复用 UTS 以与一套在机 `/lib/modules`/deb 模块包配对」并逐条写理由进 `versions/vk-ledger-known-issues.tsv`；7 件 t82-* 按三列定义补登 `kernel-src-archive.tsv`；身份表**最小补 15 行 + 删 1 行重复**（`dtbo-dummy` 原两行），144→158 行，**未跑无参 `vk-identity.py`**）；五条 WARN 全是诚实降级（源树残缺 C=2 / 已登记例外 / offsite / 无版本号拷贝）。
+> ③ **D10 e 轮**（`reports/d10-monitor-20261204-e.md`，窗 1 h 14 min）：**人类 0 / 机器人 0**，九项全静默；唯一变化 = 我方窗内 2 个外发动作的 3 个观测面；零外发零设备。
+> ④ **bot 全扫 e 轮**（`reports/bot-review-sweep-20261204-e.md`）：self-test 39/39、61 目标 / 未核 35 / **未处理 0**；43 条 High·Medium 逐条取证 = 41 真（37 已修）/ 2 误报 / 0 未裁；**key 迁移债归零**（新口径 61/61 兑住，旧口径 0，无法映射 0）。
+> ⑤ 同轮父代理修 4 条门红：`scripts/README.md` 过期（重生成 463 入口）、`updates/novatek_ts_csot_3k_fw.bin` 未记账（= droid-juicer 12-03 试跑副产物，同 sha，已记账）、`HISTORY/days` 落后（重生成）、`§42` 单次假红（现 6/6 绿不可复现）；`reports/pending-approvals-20261204.md` 的 C2 核销（T101 12-03 已结项）/ D3 裁定保留 / D4 复探仍 unknown。
 
 > **★ 2026-12-04 13:1x–14:1x CST（第九轮：3 条主题 lane + 3 条杂活/门 lane，批次间另派 1 条 reviewer 复核）**（账 = `.pi/plans/2026-12-04-第九轮-派发/`）
 > ① **T103 结项**（`reports/preflight-tree-ref-accept-20261204.md`）：`send-preflight.sh` 的 G1 基线改由系列 `BASELINE.tsv` 的 `tree_ref` 推导（优先级 显式 `--tree` > `tree_ref` > mainline），**不可判即 rc=2 不静默回落**；`--self-test` 5/5 + 正例 1 反例 3 实测（无 BASELINE / `tree_ref` 冲突 / 别名无本地树 ⇒ 全 rc=2 且含 `undeterminable`）⇒ `TASKS/NEXT.md` T103 标 ✅。

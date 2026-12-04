@@ -267,3 +267,11 @@
 - `reports/t105-atl-p1-20261204.md` — lane C：T105 P1 六枚真实 APK 分阶段读数 + 六类归因 + 6 条决策草案
 - `reports/pending-approvals-20261204.md` — 当前一页：待裁决 3 / 待外发 7 / 待设备 4 / 门债 4 + 本轮已做完 7 项
 - `reports/round9-verification-20261204.md` — lane H 独立复核：gate 全跑 + 每 lane 抽 2 数复跑 + 越界专查（P0=0 P1=0 P2=4，四条已由 L0 就地修）
+
+### 4.14 报告指针（2026-12-04 第十轮：4 lane = T101 否证 / vk 账债 / D10 / bot 全扫）
+
+- `reports/t101-lts72-qmpphy-gap-20261204.md` — lane A：**否证**「`88e8000` PHY 未 match」假前提（同日志 `returned 0`；DP 第 47 次 `returned 0`）；两树逐函数等价 ⇒ 无缺件
+- `reports/vk-ledger-debt-20261204.md` — lane B：`--only 05` **FAIL 20→0**（18 `uts_dup*` 逐件登记例外 + 7 件 t82-* 补登记 + 身份表最小补 15 行）
+- `reports/d10-monitor-20261204-e.md` — lane C：D10 e 轮（窗 1 h 14 min，人类 0 / 机器人 0；窗内唯一变化 = 我方 2 个外发动作）
+- `reports/bot-review-sweep-20261204-e.md` — lane D：bot 全扫 61 目标 / 未核 35 / 未处理 0；43 条 High·Medium 逐条取证（41 真 / 2 误报）；key 迁移债归零
+- `.pi/plans/2026-12-04-第十轮-派发/PLAN.md` — 本轮 PLAN + `gate.sh`（lane a/b/c/d 四档，父代理独立复跑）

@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1198
+- 报告总数：1202
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -23,9 +23,9 @@
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
-| `d10` | 15 | `d10-monitor-20261204-a.md` |
+| `d10` | 16 | `d10-monitor-20261204-a.md` |
+| `bot` | 15 | `bot-review-series-backfill-20261204.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
-| `bot` | 14 | `bot-review-series-backfill-20261204.md` |
 | `device` | 14 | `device-regression-topbar-orientation-20261203.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
@@ -78,6 +78,7 @@
 | `send` | 4 | `send-approval-fixes-20261204.md` |
 | `session` | 4 | `session-progress-audit-20261202.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
+| `t101` | 4 | `t101-debug-img-20261204.md` |
 | `t84` | 4 | `t84-phosh-1165-comment-20261201.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
@@ -107,7 +108,6 @@
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
 | `sensor` | 3 | `sensor-claim-verify-20261126.md` |
 | `stale` | 3 | `stale-alpine-audit-docs-20261119.md` |
-| `t101` | 3 | `t101-debug-img-20261204.md` |
 | `t36` | 3 | `t36-e2e-20261202-b.md` |
 | `t55` | 3 | `t55-backspace-regression-20261203.md` |
 | `t57` | 3 | `t57-mounts-next-experiment-20261130.md` |
@@ -313,6 +313,7 @@
 | `upgrade` | 1 | `upgrade-wave-20261129.md` |
 | `vbmeta` | 1 | `vbmeta-b-resign-20261121.md` |
 | `vibration` | 1 | `vibration-strength-ui-20261130.md` |
+| `vk` | 1 | `vk-ledger-debt-20261204.md` |
 | `vk129` | 1 | `vk129-abi-fix-verified-20261020.md` |
 | `vk151` | 1 | `vk151-daily-candidate-20261023.md` |
 | `vk172` | 1 | `vk172-modular-v2-build-20261026.md` |
@@ -792,12 +793,13 @@
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
-## `d10`（15）
+## `d10`（16）
 
 - `d10-monitor-20261204-a.md` — D10 通信只读巡检 · 2026-12-04（a 轮 / 第六轮 lane A）
 - `d10-monitor-20261204-b.md` — D10 通信只读巡检 · 2026-12-04（b 轮 / 第七轮 lane A）
 - `d10-monitor-20261204-c.md` — D10 通信只读巡检 · 2026-12-04（c 轮 / 第八轮 lane A）
 - `d10-monitor-20261204-d.md` — D10 通信只读巡检 · 2026-12-04（d 轮 / 第九轮 lane A）
+- `d10-monitor-20261204-e.md` — D10 通信只读巡检 · 2026-12-04（e 轮 / 第十轮 lane C）
 - `d10-monitor-20261203-b.md` — D10 通信只读巡检 · 2026-12-03（b 轮）
 - `d10-monitor-20261203-c.md` — D10 通信只读巡检 · 2026-12-03（c 轮）
 - `d10-monitor-20261203-d.md` — D10 通信只读巡检 · 2026-12-03（d 轮）
@@ -809,6 +811,24 @@
 - `d10-monitor-20261202.md` — D10 通信只读巡检 · 2026-12-02（a 轮）
 - `d10-monitor-20261201-b.md` — D10 通信只读巡检 b 轮 · 2026-12-01（读数窗口 `2026-12-01T00:2xZ → 00:55Z`，即上轮增量表之后）
 - `d10-monitor-20261201.md` — D10 通信状态巡检（只读）· 2026-12-01（读数窗口 `2026-11-30T22:05Z → 22:17Z`）
+
+## `bot`（15）
+
+- `bot-review-series-backfill-20261204.md` — 机器人评审 G4：按 patchwork 全量 series 反查（lane D，2026-12-04）
+- `bot-review-sweep-20261204-b.md` — 机器人评审全扫 —— f 轮（2026-12-04，lane B）
+- `bot-review-sweep-20261204-c.md` — 机器人评审全扫 · 2026-12-04（g 轮 / 第八轮 lane A）
+- `bot-review-sweep-20261204-d.md` — 机器人评审全扫 · 2026-12-04（d 轮 / 第九轮 lane A · A2）
+- `bot-review-sweep-20261204-e.md` — 机器人评审全扫 · 2026-12-04（e 轮 / 第十轮 lane D · reviewer）
+- `bot-review-sweep-20261204.md` — 机器人评审全扫 —— e 轮（2026-12-04，lane B）
+- `bot-review-tooling-20261204.md` — bot-review-check 工具改造 —— net_get 空 body 文案 + key 迁移债机检开关（2026-12-04，lane A / A3）
+- `bot-review-sweep-20261203-b.md` — 机器人评审全扫 —— b 轮（2026-12-03，工具修复后复扫 + 覆盖缺口补核）
+- `bot-review-sweep-20261203-c.md` — 机器人评审全扫 —— c 轮（2026-12-03，key 迁移债读数 + 逐条判真伪）
+- `bot-review-sweep-20261203-d.md` — 机器人评审全扫 —— d 轮（2026-12-03，lane C，key 迁移债收敛 + [High] 源码级复核）
+- `bot-review-sweep-20261203.md` — 机器人评审全扫（2026-12-03）—— `scripts/bot-review-check.py` 全系列读数 + 判真伪
+- `bot-lowrisk-fixes-20261202-b.md` — 机器人评审低风险清账（第二轮）—— v4 之后的 3 条 Low（2026-12-02）
+- `bot-review-backlog-fixes-20261202.md` — 机器人历史评审清账 —— 4 件待办处置（2026-12-02）
+- `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
+- `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
 ## `m1`（15）
 
@@ -827,23 +847,6 @@
 - `m1-rebase-7.3rc7-execution-20261013.md` — M1 重基到 7.3-rc7：解冲突与系列完成执行报告（2026-10-13）
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
-
-## `bot`（14）
-
-- `bot-review-series-backfill-20261204.md` — 机器人评审 G4：按 patchwork 全量 series 反查（lane D，2026-12-04）
-- `bot-review-sweep-20261204-b.md` — 机器人评审全扫 —— f 轮（2026-12-04，lane B）
-- `bot-review-sweep-20261204-c.md` — 机器人评审全扫 · 2026-12-04（g 轮 / 第八轮 lane A）
-- `bot-review-sweep-20261204-d.md` — 机器人评审全扫 · 2026-12-04（d 轮 / 第九轮 lane A · A2）
-- `bot-review-sweep-20261204.md` — 机器人评审全扫 —— e 轮（2026-12-04，lane B）
-- `bot-review-tooling-20261204.md` — bot-review-check 工具改造 —— net_get 空 body 文案 + key 迁移债机检开关（2026-12-04，lane A / A3）
-- `bot-review-sweep-20261203-b.md` — 机器人评审全扫 —— b 轮（2026-12-03，工具修复后复扫 + 覆盖缺口补核）
-- `bot-review-sweep-20261203-c.md` — 机器人评审全扫 —— c 轮（2026-12-03，key 迁移债读数 + 逐条判真伪）
-- `bot-review-sweep-20261203-d.md` — 机器人评审全扫 —— d 轮（2026-12-03，lane C，key 迁移债收敛 + [High] 源码级复核）
-- `bot-review-sweep-20261203.md` — 机器人评审全扫（2026-12-03）—— `scripts/bot-review-check.py` 全系列读数 + 判真伪
-- `bot-lowrisk-fixes-20261202-b.md` — 机器人评审低风险清账（第二轮）—— v4 之后的 3 条 Low（2026-12-02）
-- `bot-review-backlog-fixes-20261202.md` — 机器人历史评审清账 —— 4 件待办处置（2026-12-02）
-- `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
-- `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
 ## `device`（14）
 
@@ -1354,6 +1357,13 @@
 - `suspend-pcie-l2-blocker-20261020.md` — suspend 待不住的真根因：`qcom-pcie` L2 进入超时 ⇒ WiFi 重探 ⇒ 立即唤醒（2026-10-20）
 - `suspend-enable-vk128-vk129-fail-20261018.md` — 开启 CONFIG_SUSPEND 的两次尝试都失败（vk128 / vk129）——2026-10-18 晚
 
+## `t101`（4）
+
+- `t101-debug-img-20261204.md` — T101 调试镜像出件（B3，2026-12-04）
+- `t101-lts72-qmpphy-gap-20261204.md` — T101 lane A：`phy@88e8000`（QMP USB3/DP combo）在 7.2.15 树上「不 match」—— **否证**
+- `t101-dsc-device-20261203.md` — T101 DSC all-slices backport 上机：竖带消失（人眼 PASS）
+- `t101-payload-kconfig-gate-20261203.md` — T101：payload 拷进树的 `.c` 有没有人编译它 —— 检测器口径与 §44 门接线（2026-12-03）
+
 ## `t84`（4）
 
 - `t84-phosh-1165-comment-20261201.md` — T84 phosh #1165 评论发帖实录 — 2026-12-01/03
@@ -1529,12 +1539,6 @@
 - `stale-alpine-audit-docs-20261119.md` — 文档层「过时 Alpine 件」审计（只读，2026-11-19）
 - `stale-alpine-audit-scripts-20261119.md` — 过时 Alpine 条目审计 — 脚本/可执行层（2026-11-19，只读）
 - `stale-cleanup-b-docs-20261119.md` — 文档层「过时 Alpine 件」清理（B/C 类落地，2026-11-19）
-
-## `t101`（3）
-
-- `t101-debug-img-20261204.md` — T101 调试镜像出件（B3，2026-12-04）
-- `t101-dsc-device-20261203.md` — T101 DSC all-slices backport 上机：竖带消失（人眼 PASS）
-- `t101-payload-kconfig-gate-20261203.md` — T101：payload 拷进树的 `.c` 有没有人编译它 —— 检测器口径与 §44 门接线（2026-12-03）
 
 ## `t36`（3）
 
@@ -2420,6 +2424,10 @@
 ## `vibration`（1）
 
 - `vibration-strength-ui-20261130.md` — 震动强度有没有 UI 入口？——逐项盘点 + 三条落地路线
+
+## `vk`（1）
+
+- `vk-ledger-debt-20261204.md` — vk 版本账欠账清算：`--only 05` **FAIL 20 → 0**（第十轮 lane B）
 
 ## `vk129`（1）
 
