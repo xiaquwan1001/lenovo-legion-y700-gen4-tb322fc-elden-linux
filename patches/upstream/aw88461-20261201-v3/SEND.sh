@@ -89,15 +89,15 @@ for p in "${PATCHES[@]}"; do
 done
 echo "  全 ASCII ✓"
 
-echo "== 8) smtp 配置 + keyring 未锁（PITFALLS #803）"
+echo "== 8) smtp 配置 + SMTP 密码预检（PITFALLS #803）"
 smtp=$(git config --get sendemail.smtpserver || true)
 user=$(git config --get sendemail.smtpuser || true)
 echo "  sendemail.smtpserver=${smtp:-<未设>} smtpuser=${user:-<未设>}"
 [ -n "$smtp" ] || { echo "❌ 未配置 sendemail.*（见技能 upstream-mail-ustc）"; exit 1; }
-if ! timeout -k 5 15 python3 -c 'import keyring,sys;sys.exit(0 if keyring.get_password("smtp","xiaqinghuan@mail.ustc.edu.cn") else 1)' 2>/dev/null; then
-	echo "❌ keyring 取不到 SMTP 密码（#803：无人值守时会静默失败）⇒ 等用户登录会话再发"; exit 1
+if ! pi-smtp-check 2>/dev/null; then
+	echo "❌ 取不到 SMTP 密码（#803：无人值守时会静默失败）⇒ 跑 pi-cred sync --apply"; exit 1
 fi
-echo "  keyring 可取 ✓"
+echo "  SMTP 密码预检 ✓"
 
 CMD=(git send-email --confirm=never --no-annotate --to="$TO" --cc="$CC" "${PATCHES[@]}")
 echo "== 9) dry-run"

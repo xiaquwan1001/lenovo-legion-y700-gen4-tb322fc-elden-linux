@@ -81,9 +81,10 @@ echo "  mailinfo OK（5/5）"
 echo "== 5) 基线提示（本脚本不建树；复跑命令见 README.md §1 / GATES.md）"
 echo "  期望空 v7.4-rc5 worktree + git am -4 全绿"
 
-echo "== 6) keyring 未锁（PITFALLS #803：锁着时 send-email 会静默不发）"
-if ! loginctl list-sessions --no-legend 2>/dev/null | grep -qv greeter; then
-	echo "❌ 只有 greeter 会话 ⇒ login keyring 可能锁着；先让用户登录解锁"
+echo "== 6) SMTP 密码可取（PITFALLS #803：锁着时 send-email 会静默不发）"
+# 2026-12-04：判据改为问 git credential 链（首位 helper 读 ~/.config/pi-auto/tokens.env），不再要求桌面登录
+if ! pi-smtp-check; then
+	echo "❌ 取不到 SMTP 密码 ⇒ 跑 pi-cred sync --apply（或登录桌面解锁 keyring）"
 	[ "$SEND" = 1 ] && exit 1
 fi
 

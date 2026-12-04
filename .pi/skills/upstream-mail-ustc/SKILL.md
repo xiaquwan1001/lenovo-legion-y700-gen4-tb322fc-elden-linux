@@ -33,8 +33,8 @@ python3 scripts/mailctl.py selftest                  # stub 注入自检，不�
 → 打印「全部通道不可达，原因 X，下一步 Y」。
 
 **退出码**：`0` 命中/成功；`2` 用法错误/账号内错误（mailbox 名错、序号越界）；
-`3` 通道不可达（lore 全链/网络超时）；`4` 凭据不可用（keyring 锁死等，**不重试猜密码**，
-提示图形会话解锁或 `MAILPW=…` / `ortie token show`）。
+`3` 通道不可达（lore 全链/网络超时）；`4` 凭据不可用（**不重试猜密码**）：先 `pi-smtp-check`，红了就跑 `pi-cred sync --apply`（或解锁图形会话）；
+也可临时 `MAILPW=…`。
 
 支持 `--json` 统一输出。凭据纪律：密码/token 不落仓库与记忆文件。
 
@@ -68,7 +68,9 @@ git send-email --annotate --to=<list> --cc=<maintainers> out/*.patch
 ```
 
 配置在 `~/.gitconfig`（`sendemail.smtpServer=smtp.ustc.edu.cn`、465/ssl、`smtpUser=xiaqinghuan@mail.ustc.edu.cn`、
-`confirm=always`、`suppresscc=self`）；凭据在 GNOME keyring，**主机键是 `smtp.ustc.edu.cn:465`（带端口）**。
+`confirm=always`、`suppresscc=self`）；凭据取自 `git credential` 链 —— **首位 helper 是 `~/bin/git-credential-pifile`**，
+直接读 `~/.config/pi-auto/tokens.env` 的 `USTC_MAIL_PW`（0600，`pi-cred sync` 维护），**无图形会话也能发**；
+未命中才落到 keyring helper（主机键 `smtp.ustc.edu.cn:465`，带端口）。发前预检用 `pi-smtp-check`（0=可取，1=不可取）。
 
 ### 3) 订阅（未订阅会被审核/丢弃）— 已实测的可脚本化流程（2026-10-13）
 
@@ -95,7 +97,7 @@ python3 ~/.local/bin/send-mail-ustc.py /tmp/conf.txt --send
 
 ```bash
 # IMAP 主机 = mail.ustc.edu.cn:993（imap.ustc.edu.cn 无 DNS，别按名字猜）
-# 凭据复用 keyring 的 smtp.ustc.edu.cn:465 条目；工具已在 ~/.local/bin/
+# 凭据：`git credential` 链（首位读 ~/.config/pi-auto/tokens.env 的 USTC_MAIL_PW）；工具在 ~/.local/bin/
 read-mail-ustc.py --days 3                       # 三处（INBOX / "Junk E-mail" / "Sent Items"）
 read-mail-ustc.py --days 7 --grep cambistmclkcc,nt36536   # 按主题/发件人过滤
 read-mail-ustc.py --days 14 --replies-only       # 只看对我们的 Message-ID 的回复（In-Reply-To/References）

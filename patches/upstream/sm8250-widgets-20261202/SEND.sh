@@ -103,8 +103,8 @@ esac
 
 echo "== 3) 凭据预检（#803）"
 [ -n "$(git config --get sendemail.smtpserver)" ] || { echo "❌ 未配置 sendemail.*"; exit 1; }
-timeout -k 5 15 python3 -c 'import keyring,sys;sys.exit(0 if keyring.get_password("smtp","xiaqinghuan@mail.ustc.edu.cn") else 1)' || { echo "❌ keyring 取不到 SMTP 密码（#803）⇒ 需用户解锁桌面会话后跑 $PWD/SEND.sh --yes"; exit 1; }
-echo "  keyring 可取 ✓"
+pi-smtp-check || { echo "❌ 取不到 SMTP 密码（#803）⇒ 跑 pi-cred sync --apply，或解锁桌面会话后重跑 $PWD/SEND.sh --yes"; exit 1; }
+echo "  SMTP 密码预检 ✓"
 
 if [ "$SEND" = 0 ]; then
 	echo

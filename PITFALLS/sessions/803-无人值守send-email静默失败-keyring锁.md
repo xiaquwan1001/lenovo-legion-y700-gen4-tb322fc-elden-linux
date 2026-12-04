@@ -36,3 +36,9 @@ timeout 10 python3 -c 'import keyring;print(bool(keyring.get_password("smtp","xi
 
 **关联**：`PITFALLS #670`（无桌面会话里 keyring 无限阻塞）、`#218`（send-email 认证失败会 reject 凭据）、
 技能 `upstream-mail-ustc` §5、本轮现场 = `out/mail-20261201/SENT.md` §7、`patches/upstream/aw88461-20261201-v2/README.md`。
+
+**2026-12-04 已解除前提**：凭据不再只有 keyring 一条路 —— `~/.config/pi-auto/tokens.env`（0600，`pi-cred sync` 维护）
+存 `USTC_MAIL_PW`，全局 `credential.helper` 首位是 `~/bin/git-credential-pifile`（读该文件、**完全不碰 keyring**），
+所以 `git send-email` 与 IMAP 工具**无图形会话也能跑**。发前判据改为 `pi-smtp-check`（0=可取）；
+本文档保留的是「故障形态与别重试」的纪律，不再是「必须等用户登录」。判据：
+`DBUS_SESSION_BUS_ADDRESS=/nonexistent pi-smtp-check` rc=0 且 `read-mail-ustc.py --days 1` 能列头。

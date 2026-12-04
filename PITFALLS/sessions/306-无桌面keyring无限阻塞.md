@@ -24,3 +24,9 @@ timeout 10 python3 -c 'import keyring;print(bool(keyring.get_password("smtp","xi
 否则故障形态是**无声挂起**，比报错更难查。相关：`PITFALLS #218`（`git send-email` 认证失败会 `git credential reject` 删掉 keyring 密码）。
 
 关联件：`scripts/mail-append-sent.py`（补 Sent Items 账，含 `--self-test` 离线自测）、`reports/upstream-status-20261113.md` §2b。
+
+**2026-12-04 已解除前提**：凭据不再只有 keyring 一条路 —— `~/.config/pi-auto/tokens.env`（0600，`pi-cred sync` 维护）
+存 `USTC_MAIL_PW`，全局 `credential.helper` 首位是 `~/bin/git-credential-pifile`（读该文件、**完全不碰 keyring**），
+所以 `git send-email` 与 IMAP 工具**无图形会话也能跑**。发前判据改为 `pi-smtp-check`（0=可取）；
+本文档保留的是「故障形态与别重试」的纪律，不再是「必须等用户登录」。判据：
+`DBUS_SESSION_BUS_ADDRESS=/nonexistent pi-smtp-check` rc=0 且 `read-mail-ustc.py --days 1` 能列头。
