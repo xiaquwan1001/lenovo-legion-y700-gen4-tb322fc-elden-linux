@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1182
+- 报告总数：1185
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -12,14 +12,14 @@
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `upstream` | 50 | `upstream-blob-baseline-plan-20261204.md` |
-| `droidloom` | 43 | `droidloom-58-device-20261204.md` |
+| `droidloom` | 45 | `droidloom-58-device-20261204.md` |
 | `mail` | 34 | `mail-bounce-audit-20261201.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `comm` | 30 | `comm-track-20261130-b.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `t82` | 23 | `t82-0002-smmu-smr-20261204.md` |
+| `mobian` | 22 | `mobian-ci-check-20261204.md` |
 | `doc` | 21 | `doc-health-list-20261130.md` |
-| `mobian` | 21 | `mobian-ci-check-20261204.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
@@ -462,12 +462,14 @@
 - `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
 - `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
 
-## `droidloom`（43）
+## `droidloom`（45）
 
 - `droidloom-58-device-20261204.md` — droidloom 58 上机首轮：cell 未起来（已回滚到 55）+ 两条判据工具缺陷（2026-12-04）
 - `droidloom-58-prep-20261204.md` — droidloom 58 升级脚本判据缺陷修（主机侧备料）— 2026-12-04（lane C / C1）
+- `droidloom-59-device-20261204.md` — droidloom 59 上机：两次 apply 均未 ready（官方-only 也一样）⇒ 本机「追最新」卡在就绪判据而非 59 本身（2026-12-04）
 - `droidloom-issues-reply-prep-20261204.md` — droidloom issue 回复备料（#74 / #79 / #58）— 2026-12-04
 - `droidloom-rebase-58-20261204.md` — droidloom 本地 rebase 到上游最新（58）+ `#74`/`#79`/`#58` 回复备料 — 2026-12-04（lane H）
+- `droidloom-rebase-59-20261204.md` — droidloom 本地 rebase 到上游最新（59）— 2026-12-04（L2 lane，不上机/不外发）
 - `droidloom-55-upgrade-20261203.md` — droidloom 54→55 上机（T94，2026-12-03 设备窗）
 - `droidloom-cell-net-persist-20261203.md` — droidloom cell 出网持久化件（T102-1）——2026-12-03
 - `droidloom-issue48-20261203.md` — D24 — droidloom 上游 open issue 内容级聚类 + forks 现查 + 三态建议（2026-12-03）
@@ -668,6 +670,31 @@
 - `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
 - `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
 
+## `mobian`（22）
+
+- `mobian-ci-check-20261204.md` — Mobian CI 定期检查 — 2026-12-04
+- `mobian-ci-issue-draft-20261204.md` — Mobian CI issue 草稿（改写版：简洁/可复现/对比按例/可回滚）— 2026-12-04
+- `mobian-ci-actions-20261203.md` — Mobian CI：按推荐处理的执行状态（2026-12-03 19:2x）
+- `mobian-ci-failure-20261203-b.md` — Mobian CI 定因 lane B：salsa `xuqianhui/qcom-linux` 反复失败（pipeline 1229000 / 1229010）
+- `mobian-ci-failure-20261203.md` — Mobian qcom-linux CI 红：两条失败的根因 / 归属 / 修法（2026-12-03）
+- `mobian-ci-gbp-tags-rootcause-20261203.md` — Mobian CI：504 的最终根因 = `gbp pull` 无条件 `git fetch --tags`
+- `mobian-device-request-20261203.md` — Research: Mobian 设备支持请求（sm8750 / Lenovo Y700 Gen 4 "elden"）— 查重 + 落点 + 备料
+- `mobian-bengalos-desktop-baseline-20261202.md` — Mobian / BengalOS / plain Debian meta 包 — 桌面栈打包口径三边对账（2026-12-02，全程只读）
+- `mobian-fork-ci-diagnosis-20261130.md` — salsa fork `mobian-sm8750-7.2` 的 CI 为什么红 —— 定因（2026-11-30，主机侧，零外部写入）
+- `mobian-fork-push-20261130.md` — Mobian fork 推送尝试 — 2026-11-30
+- `mobian-issue-20261129.md` — Mobian 上游化：qcom-linux issue #61 已开（2026-11-29 深夜，父代理）
+- `mobian-lts-mr-prep-20261129.md` — Mobian 上游 MR 备料（LTS 7.2.15 内核 deb + `mobian-sm8750-7.2` 分支候选）— 2026-11-29
+- `mobian-phosh-upstream-20261125.md` — Mobian/phosh 上游化进度 + 通信增量复扫（D10）— 2026-11-25
+- `mobian-nextpr-prep-20261124.md` — Mobian 下一个可交付件备料（不投、不推）— 2026-11-24
+- `mobian-firstmr-20261123.md` — Mobian 第一件 MR 备料完成 —— droid-juicer `configs/lenovo,elden.toml` 成品化（2026-11-23）
+- `mobian-upstream-audit-b-20261123.md` — Mobian 侧上游化方向审计（B lane，只读）— 2026-11-23
+- `mobian-mr-plan-20261122.md` — Mobian 第一件可提交物 —— 可执行 MR 方案（droid-juicer + mobian-recipes）2026-11-22
+- `mobian-upstream-firstpr-20261121.md` — Mobian 上游化第一件可交付 + 6.18 LTS 可落性静态评估 — 2026-11-21
+- `mobian-daily-baseline-20261107.md` — Mobian(Debian sid) 日用用户态基线补齐 — 2026-11-07
+- `mobian-daily-pkgs-20261107.md` — Debian sid + Phosh 日用必备包清单调研（2026-11-07）
+- `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
+- `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
+
 ## `doc`（21）
 
 - `doc-health-list-20261130.md` — 文档/工具卫生清单 — 2026-11-30（只读巡检；**只出清单，未改任何其它文件**）
@@ -691,30 +718,6 @@
 - `doc-audit-20261030-v2.md` — 文档审计（增量·v2）2026-10-27 → 2026-10-30 — 状态漂移 / 死链 / 孤儿报告 / SSOT 违例
 - `doc-audit-20261030.md` — 文档缺口/过时/矛盾审计（2026-10-30）
 - `doc-audit-20261026.md` — 文档与资料审计 — 2026-10-26（lane C，`.pi/agents/doc-audit.md` 清单 1–7）
-
-## `mobian`（21）
-
-- `mobian-ci-check-20261204.md` — Mobian CI 定期检查 — 2026-12-04
-- `mobian-ci-actions-20261203.md` — Mobian CI：按推荐处理的执行状态（2026-12-03 19:2x）
-- `mobian-ci-failure-20261203-b.md` — Mobian CI 定因 lane B：salsa `xuqianhui/qcom-linux` 反复失败（pipeline 1229000 / 1229010）
-- `mobian-ci-failure-20261203.md` — Mobian qcom-linux CI 红：两条失败的根因 / 归属 / 修法（2026-12-03）
-- `mobian-ci-gbp-tags-rootcause-20261203.md` — Mobian CI：504 的最终根因 = `gbp pull` 无条件 `git fetch --tags`
-- `mobian-device-request-20261203.md` — Research: Mobian 设备支持请求（sm8750 / Lenovo Y700 Gen 4 "elden"）— 查重 + 落点 + 备料
-- `mobian-bengalos-desktop-baseline-20261202.md` — Mobian / BengalOS / plain Debian meta 包 — 桌面栈打包口径三边对账（2026-12-02，全程只读）
-- `mobian-fork-ci-diagnosis-20261130.md` — salsa fork `mobian-sm8750-7.2` 的 CI 为什么红 —— 定因（2026-11-30，主机侧，零外部写入）
-- `mobian-fork-push-20261130.md` — Mobian fork 推送尝试 — 2026-11-30
-- `mobian-issue-20261129.md` — Mobian 上游化：qcom-linux issue #61 已开（2026-11-29 深夜，父代理）
-- `mobian-lts-mr-prep-20261129.md` — Mobian 上游 MR 备料（LTS 7.2.15 内核 deb + `mobian-sm8750-7.2` 分支候选）— 2026-11-29
-- `mobian-phosh-upstream-20261125.md` — Mobian/phosh 上游化进度 + 通信增量复扫（D10）— 2026-11-25
-- `mobian-nextpr-prep-20261124.md` — Mobian 下一个可交付件备料（不投、不推）— 2026-11-24
-- `mobian-firstmr-20261123.md` — Mobian 第一件 MR 备料完成 —— droid-juicer `configs/lenovo,elden.toml` 成品化（2026-11-23）
-- `mobian-upstream-audit-b-20261123.md` — Mobian 侧上游化方向审计（B lane，只读）— 2026-11-23
-- `mobian-mr-plan-20261122.md` — Mobian 第一件可提交物 —— 可执行 MR 方案（droid-juicer + mobian-recipes）2026-11-22
-- `mobian-upstream-firstpr-20261121.md` — Mobian 上游化第一件可交付 + 6.18 LTS 可落性静态评估 — 2026-11-21
-- `mobian-daily-baseline-20261107.md` — Mobian(Debian sid) 日用用户态基线补齐 — 2026-11-07
-- `mobian-daily-pkgs-20261107.md` — Debian sid + Phosh 日用必备包清单调研（2026-11-07）
-- `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
-- `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
 
 ## `android`（20）
 
