@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1197
+- 报告总数：1198
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -144,6 +144,7 @@
 | `mdss` | 2 | `mdss-v6-bot-triage-20261203.md` |
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
+| `outbound` | 2 | `outbound-20261204-b.md` |
 | `pending` | 2 | `pending-approvals-20261204.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
@@ -255,7 +256,6 @@
 | `offsite` | 1 | `offsite-ledger-20261204.md` |
 | `onkernel` | 1 | `onkernel-20261123-h2.md` |
 | `optional` | 1 | `optional-9-applycheck-20261113.md` |
-| `outbound` | 1 | `outbound-review-20261203.md` |
 | `outlook` | 1 | `outlook-mail-tooling-20261128.md` |
 | `p1` | 1 | `p1-upstream-dsi-20261013.md` |
 | `p2b` | 1 | `p2b-retest-20261014.md` |
@@ -1723,6 +1723,11 @@
 - `modular-driver-audit-20261026.md` — modular-driver-audit — 7.3 日常线（build/vk151）驱动模块化第二层审计
 - `modular-mobian-transition-20261026.md` — 驱动模块化 × Alpine→Mobian 迁移：交界面核对与落点改判（2026-10-26 续）
 
+## `outbound`（2）
+
+- `outbound-20261204-b.md` — 外发三件（用户 2026-12-04「全部按推荐做，允许外发」）：M1-U6 撤回 / fd.o #343 描述+回帖 / T105 八条决策落字
+- `outbound-review-20261203.md` — 外发件核验报告 — 2026-12-03（reviewer lane，**零外发、零写入上游**）
+
 ## `pending`（2）
 
 - `pending-approvals-20261204.md` — 待人工 / 待外发 / 待设备清单（2026-12-04 第九轮收口时点）
@@ -2187,10 +2192,6 @@
 ## `optional`（1）
 
 - `optional-9-applycheck-20261113.md` — 可选 9 条逐枚 `git apply --check`（B11，2026-11-13）
-
-## `outbound`（1）
-
-- `outbound-review-20261203.md` — 外发件核验报告 — 2026-12-03（reviewer lane，**零外发、零写入上游**）
 
 ## `outlook`（1）
 

@@ -84,6 +84,7 @@
 > ⑤ **T105 P1**（`reports/t105-atl-p1-20261204.md`）：夹具 `scripts/atl-run.sh`（六类归因 + 三态退出码）+ 6 枚真实 APK headless 读数（`demo_app`/`gd_29` = 5-window ran_ok、`gles3jni`/`sdl2` = GL 无 EGL surface、`ndk_tunnel` = `libgame.so` 链接失败 SIGABRT、`sample_unity` = ATL Vulkan WSI 崩）⇒ 真墙三处 = 原生库 wrap 表 / GLES-SurfaceView 呈现 / Vulkan WSI；6 条决策草案待用户落字。
 > ⑥ **仓库精简（按第九轮 lane E 清单裁决后执行）**：删 `out/sysroot-trixie-arm64.dirty-20261129`（1.2 G，台账 superseded）+ 归档后删 3 个取证日志目录（404 M → `logs/archived-20261204/forensics-20261120-21.tar.zst` 117 MB）；`out-status --check` rc=0；`/` 658 G→656 G 已用。
 > ⑦ **待人工/待外发总清单 = `reports/pending-approvals-20261204.md`**（A 裁决 3 / B 外发 7 / C 设备与凭据 4 / D 门债 4）；**门债现查**：`check-doctor --fast` FAIL=0 WARN=2，全量 `05-vk.sh` 红 **20**（18 `uts_dup*` 命名硬错 / 1 源树未登记 / 1 身份表 `C=1`，**禁用无参重生成**）。
+> ⑧ **外发三件（用户「全部按推荐做，允许外发」后当轮执行）**：M1-U6 `q6v5_pas` **我方 v1 撤回**（MID `<179636582424.1319810.274845245692270149@mail.ustc.edu.cn>`，6 RCPT 无被拒；对方 Gopikrishna 11-27 同 hunk 件保留）· fd.o `wayland-protocols#343` **描述改 178 词 + 回帖 note `3830979`**（200/201 实测）· T105 **8 条决策逐条落字**（`TASKS/next/T105.md` §2）；全账 `reports/outbound-20261204-b.md`、报备 `out/mail-20261204/SENT.md` §4/§5。
 
 
 > **★ 2026-12-04 10:3x–11:3x CST（第八轮：**分层派发**——L0 只调度，4 条主题 L1 各自派 L2 worker 并自复核，L0 只核 4 个廉价锚点 + 设备面独占，批次间另派 1 条 reviewer 型验收 L1）**（账 = `.pi/plans/2026-12-04-第八轮-派发/`，`gate.sh` 全跑 rc=0）：

@@ -1,5 +1,7 @@
 # 待人工 / 待外发 / 待设备清单（2026-12-04 第九轮收口时点）
 
+> **2026-12-04 06:3xZ 更新**：§A 三条已按用户「全部按推荐做，允许外发」执行完（M1-U6 撤回信 MID `<179636582424.1319810.274845245692270149@mail.ustc.edu.cn>`、fd.o #343 描述 178 词 + note `3830979`、T105 八条决策落字）；全账 `reports/outbound-20261204-b.md`。
+>
 > 取代 `reports/pending-approvals-20261203.md` 作为当前一页；只列**需要人点头**、**需要外部动作**或**需要设备窗**的项。
 > 能机检且无风险的一律已做（本轮做完的见 §E）。口径真源 = `TASKS/NEXT.md` §4.0/§4.0a、`TASKS/UPSTREAM.md` §7、`versions/send-approvals.tsv`。
 
@@ -7,9 +9,9 @@
 
 | # | 裁决点 | 选项 | 建议与依据 |
 |---|---|---|---|
-| A1 | **M1-U6 `q6v5_pas` DTB firmware** 与 Gopikrishna Garmidi 2026-11-27 的 hunk **撞车**（语义相同、`state=new`、0 回帖） | ① 撤回我方 v1 + 给他一封认收信；② 合流（我方向他系列挂 Reviewed-by/signed-off 补位）；③ 维持等 | **建议 ①**：重复件在 arm-msm 只会被当噪声（`PITFALLS #813` 前车）；备料 `out/mail-20261129/` 与 `reports/upstream-backlog-audit-20261129.md` 已齐 |
-| A2 | **fd.o `wayland-protocols#343`**：`RAOF` 质疑「为何牵连合成器」+ `agx` 指描述链接 404 + `nav-back` 事件 vs 手势两分法 | ① 按 `reports/wayland-343-redescription-20261203.md` 改描述 + 回帖；② 只回帖不改描述；③ 暂不回 | **建议 ①**：描述改完后「牵连合成器」的质疑自然消解（该报告已把二分法写清）；属 issue 评论，不在补丁闸内 |
-| A3 | **T105 六条先决决策落字**（③Vulkan WSI ④MediaCodec ⑤WebView ⑥多进程 ⑦沙箱 ⑧GPL 分发） | 逐条 `同意 / 改` | 草案依据实测：Vulkan 建议「不做自研 WSI、GLES-only 先算达标」（`sample_unity` 崩在 ATL `bionic_vkGetPhysicalDeviceSurfaceCapabilitiesKHR`）；沙箱建议 bwrap（Flatpak 会丢 DBus 拉起，`ATL main.c:304`）；WebView 建议判据跑 `ATL_UGLY_ENABLE_WEBVIEW` 双档 |
+| A1 ✅ | **（已执行 2026-12-04T06:30Z）M1-U6 `q6v5_pas` DTB firmware** 与 Gopikrishna Garmidi 2026-11-27 的 hunk **撞车**（语义相同、`state=new`、0 回帖） | ① 撤回我方 v1 + 给他一封认收信；② 合流（我方向他系列挂 Reviewed-by/signed-off 补位）；③ 维持等 | **建议 ①**：重复件在 arm-msm 只会被当噪声（`PITFALLS #813` 前车）；备料 `out/mail-20261129/` 与 `reports/upstream-backlog-audit-20261129.md` 已齐 |
+| A2 ✅ | **（已执行 2026-12-04T06:31Z）fd.o `wayland-protocols#343`**：`RAOF` 质疑「为何牵连合成器」+ `agx` 指描述链接 404 + `nav-back` 事件 vs 手势两分法 | ① 按 `reports/wayland-343-redescription-20261203.md` 改描述 + 回帖；② 只回帖不改描述；③ 暂不回 | **建议 ①**：描述改完后「牵连合成器」的质疑自然消解（该报告已把二分法写清）；属 issue 评论，不在补丁闸内 |
+| A3 ✅ | **（已执行）T105 六条先决决策落字**（③Vulkan WSI ④MediaCodec ⑤WebView ⑥多进程 ⑦沙箱 ⑧GPL 分发） | 逐条 `同意 / 改` | 草案依据实测：Vulkan 建议「不做自研 WSI、GLES-only 先算达标」（`sample_unity` 崩在 ATL `bionic_vkGetPhysicalDeviceSurfaceCapabilitiesKHR`）；沙箱建议 bwrap（Flatpak 会丢 DBus 拉起，`ATL main.c:304`）；WebView 建议判据跑 `ATL_UGLY_ENABLE_WEBVIEW` 双档 |
 
 ## B. 纯外发（政策放行即可发；本表跟踪，不逐条等批准）
 
