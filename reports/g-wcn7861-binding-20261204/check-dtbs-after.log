@@ -1,0 +1,41 @@
+ worktree: 新建 /tmp/gtboard/wt
+----------------------------------------------------------------
+门禁: 纯上游 schema 下的板级 DTS 诊断数（qcom/sm8750-lenovo-elden.dtb）
+ 树: /home/xuqianhui/elden-cache/build/replay-20261129/pristine-7.3.6
+    HEAD eafc1e5b4 tmp: wcn7861 binding for D07 run-C measurement
+    基线 tag: v7.3.6-base（41f5cbb1b03b）
+ worktree=/tmp/gtboard/wt obj=/tmp/gtboard/obj jobs=12
+ 诊断口径: '^arch/…\.dtb: ' 行数（rc 不作判据，PITFALLS #696）
+----------------------------------------------------------------
+树内 binding 相对 v7.3.6-base: 改 18 / 新增 7（清单: 18 / 6）
+
+[run A] 树内原样 binding（自带新增 + 被改 binding）
+  诊断 1 条（dtc W=1 warning 另 2 条）
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: tn@109ab000 (qcom,coresight-tnoc): 'arm,primecell-periphid' does not match any of the regexes: '^pinctrl-[0-9]+$'
+
+[run C] 纯上游 v7.3.6-base schema
+  run C schema 来源: 回退 18 个被改 binding + 删 6 个本地新增（清单外漂移 0）
+  [warn] bindings 下还有清单外的改动（run C 数可能偏小，请更新脚本内数组）:
+      A	Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861-bt.yaml
+  诊断 44 条（dtc W=1 warning 另 2 条）
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: / (lenovo,elden): compatible: 'oneOf' conditional failed, one must be fixed:
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: /: failed to match any schema with compatible: ['lenovo,elden', 'qcom,sm8750']
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: clock-controller@100000 (qcom,sm8750-gcc): power-domains: [[36, 0], [36, 8]] is too long
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: /soc@0/geniqup@8c0000/i2c@884000/amplifier@34: failed to match any schema with compatible: ['awinic,aw88461']
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: /soc@0/geniqup@8c0000/i2c@884000/amplifier@37: failed to match any schema with compatible: ['awinic,aw88461']
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: /soc@0/geniqup@8c0000/i2c@888000/pmic@2f: failed to match any schema with compatible: ['willsemi,wl2868c']
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: /soc@0/geniqup@ac0000/spi@a90000/touchscreen@0: failed to match any schema with compatible: ['novatek,nt36536-ts']
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: redriver@4f (nxp,ptn3222): 'qcom,param-override-seq-c1' does not match any of the regexes: '^pinctrl-[0-9]+$'
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: redriver@4f (nxp,ptn3222): qcom,param-override-seq-c1: b'\x00\x00\x00@\x00\x00\x00\x06\x00\x00\x00"\x00\x00\x00\x07\x00\x00\x00e\x00\x00\x00\x08\x00\x00\x00\x03\x00\x00\x00\n' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: /soc@0/geniqup@ac0000/i2c@a98000/haptic-controller@5a: failed to match any schema with compatible: ['awinic,aw86937']
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: haptic-controller@5a (awinic,aw86937): awinic,ram-waveform-index: b'\x00\x00\x00\x04' is not of type 'object', 'integer', 'array', 'boolean', 'null'
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: /soc@0/geniqup@ac0000/i2c@a98000/haptic-controller@5b: failed to match any schema with compatible: ['awinic,aw86937']
+      …（另 32 条，见 /tmp/gtboard/logs/run-c.log）
+----------------------------------------------------------------
+run A（树内原样 binding）       诊断 = 1
+run C（纯上游 v7.3.6-base schema）诊断 = 44
+  （两轮 dtc W=1 warning: 2 / 2，不计入诊断）
+  树 sha eafc1e5b4cb8e476a9369c8cd5991ec1694496f1；日志 /tmp/gtboard/logs/run-{a,c}.log
+判据: 该树 sha 首次记账（run C = 44），已写 /home/xuqianhui/y700-elden/versions/dt-pure-upstream-baseline.tsv
+保留 worktree=/tmp/gtboard/wt obj=/tmp/gtboard/obj（--keep，复跑省一次全量 schema 生成）
+rc=0

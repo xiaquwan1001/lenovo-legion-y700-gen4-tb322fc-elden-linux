@@ -1,0 +1,26 @@
+uname: 7.3.6-debug-vk189-suspend-ga6726a2def8f
+uptime: up 0 minute
+cmdline: console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal androidboot.force_normal_boot=1
+--- failed units ---
+phoc=1
+drm=connected
+--- hciconfig ---
+hci0:	Type: Primary  Bus: UART
+	BD Address: 00:00:00:00:00:00  ACL MTU: 0:0  SCO MTU: 0:0
+	DOWN INIT RUNNING 
+	RX bytes:228 acl:0 sco:0 events:1 errors:0
+	TX bytes:148969 acl:0 sco:0 commands:278 errors:0
+	Features: 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+	Packet type: DM1 DH1 HV1 
+	Link policy: 
+	Link mode: PERIPHERAL ACCEPT 
+
+--- dmesg bt ---
+[    3.869441] [     T90] Bluetooth: hci0: setting up wcn7850
+[    6.372149] [     T90] Bluetooth: hci0: QCA Product ID   :0x00000021
+[    6.372158] [     T90] Bluetooth: hci0: QCA SOC Version  :0x40210200
+[    6.372163] [     T90] Bluetooth: hci0: QCA ROM Version  :0x00000200
+[    6.372168] [     T90] Bluetooth: hci0: QCA Patch Version:0x00006d58
+[    6.372173] [     T90] Bluetooth: hci0: QCA controller version 0x02000200
+[    6.372179] [     T90] Bluetooth: hci0: QCA Downloading qca/brhbtfw20.tlv
+--- dt node ---

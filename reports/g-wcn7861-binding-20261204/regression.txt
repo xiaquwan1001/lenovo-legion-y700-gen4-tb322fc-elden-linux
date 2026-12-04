@@ -1,0 +1,13 @@
+[PASS] ssh            ssh up（0s，root@192.168.7.1）
+[PASS] session        phoc=1 phosh=1 phosh-osk-stevia=1
+[PASS] failed-units   systemctl --failed = 0
+[SKIP] windows        0 个 toplevel ⇒ SKIP 不判 FAIL：空输出既不能证明「窗口在」，也不能证明「桌面坏了」
+[PASS] screenshot     grab.png 89522 B > 20000（只证出帧，不证「桌面正常」）
+[PASS] topbar-color   (2400,20) 标定 (0,0,0) tol=16（横屏 3040x1902 · 有窗口态）· pixel (2400,20) = (0,0,0); want (0,0,0); tol 16; |Δ| = (0,0,0)
+[PASS] a11y           phosh 动作节点 206 个 ≥ 5
+[PASS] audio          Sink 含 Speaker: 56. 内置音频 Speaker playback       [vol: 0.58]
+[PASS] lock-state     state=no（原始证据见 lock-state.log）
+[SKIP] ui-row         未跑（--ui 才跑；会开 cc、约 1–2 分钟）
+== 8 PASS / 0 FAIL / 2 SKIP ==
+日志：/home/xuqianhui/y700-elden/out/device-regression/20261204-231216/（每项一个文件；截图 grab.png）
+结论：全 PASS（SKIP 不影响退码）

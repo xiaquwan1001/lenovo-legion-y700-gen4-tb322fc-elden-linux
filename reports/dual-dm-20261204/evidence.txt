@@ -1,0 +1,39 @@
+== boot 0 ==
+12月 04 23:11:39 elden (sd-pam)[1723]: pam_unix(systemd-user:session): session closed for user gdm-greeter
+12月 04 23:11:41 elden (sd-pam)[2192]: pam_unix(systemd-user:session): session closed for user gdm-greeter-2
+12月 04 23:11:42 elden (sd-pam)[4766]: pam_unix(systemd-user:session): session closed for user gdm-greeter
+12月 04 23:11:44 elden (sd-pam)[5697]: pam_unix(systemd-user:session): session closed for user gdm-greeter-2
+12月 04 23:11:45 elden (sd-pam)[6225]: pam_unix(systemd-user:session): session closed for user gdm-greeter
+12月 04 23:11:46 elden (sd-pam)[7009]: pam_unix(systemd-user:session): session closed for user gdm-greeter-2
+== boot -1 ==
+12月 04 23:11:34 elden systemd-logind[1210]: New session 'c7' of user 'gdm-greeter-2' with class 'greeter' and type 'wayland'.
+12月 04 23:11:34 elden (systemd)[7118]: pam_unix(systemd-user:session): session opened for user gdm-greeter-2(uid=60583) by gdm-greeter-2(uid=0)
+12月 04 23:11:34 elden systemd-logind[1210]: New session '21' of user 'gdm-greeter-2' with class 'manager-early' and type 'unspecified'.
+12月 04 23:11:35 elden systemd[1]: Started session-c7.scope - Session c7 of User gdm-greeter-2.
+12月 04 23:11:36 elden systemd[7118]: Reached target gnome-session-shutdown.target - Shutdown running GNOME Session.
+12月 04 23:11:36 elden gdm-launch-environment][7002]: pam_unix(gdm-launch-environment:session): session closed for user gdm-greeter-2
+== boot -2 ==
+12月 04 15:00:27 elden gdm-launch-environment][6929]: pam_unix(gdm-launch-environment:session): session closed for user gdm-greeter-2
+12月 04 15:00:32 elden (sd-pam)[2173]: pam_unix(systemd-user:session): session closed for user gdm-greeter-2
+12月 04 15:00:33 elden (sd-pam)[4613]: pam_unix(systemd-user:session): session closed for user gdm-greeter
+12月 04 15:00:36 elden (sd-pam)[6248]: pam_unix(systemd-user:session): session closed for user gdm-greeter
+12月 04 15:00:37 elden (sd-pam)[7046]: pam_unix(systemd-user:session): session closed for user gdm-greeter-2
+12月 04 23:11:30 elden systemd[1533]: Reached target gnome-session-shutdown.target - Shutdown running GNOME Session.
+== boot -3 ==
+12月 04 15:00:27 elden gdm-launch-environment][6858]: pam_unix(gdm-launch-environment:session): session closed for user gdm-greeter-2
+12月 04 15:00:30 elden (sd-pam)[1713]: pam_unix(systemd-user:session): session closed for user gdm-greeter
+12月 04 15:00:32 elden (sd-pam)[2212]: pam_unix(systemd-user:session): session closed for user gdm-greeter-2
+12月 04 15:00:35 elden (sd-pam)[5675]: pam_unix(systemd-user:session): session closed for user gdm-greeter-2
+12月 04 15:00:36 elden (sd-pam)[6248]: pam_unix(systemd-user:session): session closed for user gdm-greeter
+12月 04 15:00:37 elden (sd-pam)[6977]: pam_unix(systemd-user:session): session closed for user gdm-greeter-2
+== unit 证据 ==
+alias
+enabled
+alias
+/usr/lib/systemd/system/gdm.service
+== 进程链 ==
+    PID    PPID     ELAPSED COMMAND
+   1290       1       06:53 greetd
+   1310    1290       06:53 greetd
+   1808    1310       06:52 phoc
+   2137    1463       06:52 phosh

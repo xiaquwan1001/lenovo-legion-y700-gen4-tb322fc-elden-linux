@@ -1,0 +1,36 @@
+RUN y700-elden:g-wcn7861-gate -j16 → bash -c 
+  cd /home/xuqianhui/y700-elden
+  echo "[slot] SLOT_JOBS=$SLOT_JOBS SLOT_ID=$SLOT_ID"
+  JOBS=$SLOT_JOBS GATE_DTBS_REPO=/home/xuqianhui/elden-cache/src/geekidos-linux \
+    timeout -k 10 2400 scripts/gate-upstream-dtbs.sh \
+      patches/upstream/wcn7861-bt-binding-20261204 \
+      --base fe6ff8d5d675c --keep
+
+[slot] SLOT_JOBS=16 SLOT_ID=222007-2703265-y700-elden_g-wcn7861-gate
+----------------------------------------------------------------
+门禁: /home/xuqianhui/y700-elden/patches/upstream/wcn7861-bt-binding-20261204
+ 基线: fe6ff8d5d675c Linux 7.4-rc5
+ 仓库: /home/xuqianhui/elden-cache/src/geekidos-linux（git common dir）
+ 补丁: 1 枚（另 cover 0 枚不计），jobs=4，base=fe6ff8d5d675c
+----------------------------------------------------------------
+ worktree: 新建 /tmp/gate-dtbs/wcn7861-bt-binding-20261204
+   --check 0001-dt-bindings-Bluetooth-add-schema-for-Qualcomm-WCN7861.patch rc=0
+   --check: 1/1
+   成套 apply: 1/1
+   改动文件 1 个（binding 1 / dts 0）
+      Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861-bt.yaml
+   0001-dt-bindings-Bluetooth-add-schema-for-Qualcomm-WCN7861.patch: total: 0 errors, 1 warnings, 0 checks, 83 lines checked
+   全量 make dt_binding_check（7.4-rc5 上约 10 min/-j6，obj 增量后复跑很快）
+   rc=0（日志 g3-dt-binding-check.log，10867 行）
+----------------------------------------------------------------
+门禁汇总（系列 wcn7861-bt-binding-20261204，基线 fe6ff8d5d675）
+----------------------------------------------------------------
+  G1     GREEN 1/1 apply --check rc=0 + 成套 apply 落树
+  G2     GREEN 1 枚 0 ERROR（W 合计 1；口径=只看 E，逐枚日志 g2-checkpatch-*.log）
+  G3     GREEN dt_binding_check rc=0（含 CHKDT/LINT/STYLE/examples）
+  G4     SKIP 系列未改 arch/*/boot/dts/**/*.dts|dtsi（无 dtb 可检）
+  G5     SKIP 本次没编出 qcom/sm8750-lenovo-elden.dtb（G4 跳过或未过）⇒ 无 md5 可对照
+----------------------------------------------------------------
+RED=0 SKIP=2 日志=/tmp/gate-dtbs/wcn7861-bt-binding-20261204-logs
+保留 worktree=/tmp/gate-dtbs/wcn7861-bt-binding-20261204 obj=/tmp/gate-dtbs/wcn7861-bt-binding-20261204-obj（--keep，复跑可省一次全量编译）
+[run-gate-g] rc=0

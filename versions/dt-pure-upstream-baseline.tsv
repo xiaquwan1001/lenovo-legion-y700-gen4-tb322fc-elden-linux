@@ -16,3 +16,5 @@
 #         绝不出现「白名单外下降而白名单内不变」的行（那说明是漏计，不是真递减）。
 #  - 白名单内容 = versions/dt-local-binding-whitelist.tsv（8 条 keep-local，逐条带 reopen_when）。
 a6726a2def8f12b625e851930149c6be8fa82146	1	45	2026-12-01	v7.3.6-base
+# ★2026-12-04 lane g 测量用临时分支（tmp/wcn7861-bind，非发布树）：同一基线 v7.3.6-base 上只加 wcn7861-bt binding ⇒ run C 45→44（D07 消失、无新增）。此 sha 不是新基线，勿当 ratchet 起点。
+eafc1e5b4cb8e476a9369c8cd5991ec1694496f1	1	44	2026-12-04	v7.3.6-base

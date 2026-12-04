@@ -1,0 +1,8 @@
+[elden-to-bootloader] 内核 PSCI vendor-reset 钩子: 无（UTS 7.3.6-debug-vk189-suspend-ga6726a2def8f）
+[elden-to-bootloader] 自动选臂: --psci（钩子无，两者都可用）
+[elden-to-bootloader] 内核无 vendor-reset 钩子，但 `reboot bootloader` 仍可进 fastboot（2026-11-23 实测）
+[dry] systemctl reboot --reboot-argument=bootloader（systemd <257 回退位置参数）
+[to-bl] 发重启（arm=auto）：设备会断连，随后等 fastboot…
+[to-bl] ✅ fastboot 上线（HA2EXB0E，arm=auto，用时 14s）
+[to-bl] 下一步：进 fastboot 后先 `/home/xuqianhui/.local/opt/platform-tools/fastboot -s HA2EXB0E reboot-bootloader` 让 ABL 重新初始化再灌件（PITFALLS #650）
+[to-bl] 收尾提醒：拿到 shell 后立刻 scripts/slot-switch.sh status（槽属性留档，防 retry 抽干 #672）

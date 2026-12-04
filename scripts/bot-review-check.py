@@ -38,6 +38,9 @@
                          新发系列还没落 `logs/sent-*` 时 `patch_mids()` 取不到 MID ⇒ 恒「未核」，
                          这条路径用 patchwork `comments/` 面补上（详见 `patchwork_scan()`）。
                          **默认关闭**：不开这个开关时零 patchwork 请求、输出与改前逐行相同。
+      --key-migration-audit  只读审计：旧key→新key→系列→评级→状态（legacy-only = 迁移债）
+      --migrate-keys [--write]  把 legacy-only 行机械迁进台账：**默认 dry-run 零写入**，
+                           加 --write 才追加（只追加、不改旧行、不删行；按新 key 幂等）
       --json  --selftest
 
 缓存为什么默认读 0（2026-12-02 实测的假绿）：lore 的 `t.mbox.gz` **不回 ETag/Last-Modified**，
@@ -530,6 +533,66 @@ def key_migration_audit(findings, done_keys, out=None):
     return rows, unmatched
 
 
+MIGRATE_NOTE = "key 迁移：旧口径 key（含入口 mid）⇒ 新口径 key（bot-mid 基）"
+
+
+def migrate_rows(findings, done_keys):
+    """从扫描结果算「可机械迁移」的追加行（纯函数：不读写台账、不联网）。
+
+    机械迁移的判据 = `--key-migration-audit` 的 `legacy-only` 状态：新口径 key 不在台账、
+    且旧口径 `mid_key` 在台账 ⇒ 这条结论**已经**被人判定并登记过，只是登记的是随入口 mid
+    漂移的旧 key（入口 mid 一变就全扫假红）。追加新 key = 把同一判断换个更稳的身份证，
+    不改结论、不改处置、不新增判定。
+
+    不可机械迁移的两类（照实留在 `legacy-only`/`unhandled` 里，由报告逐条给理由）：
+      * `key` 为空 = 无评级行的普通机器人回帖，根本没有新口径 key 可写；
+      * 新口径 key 不在台账**且**旧口径也不在台账 = `unhandled`，是否算「已处理」是人的裁决，
+        工具不许替人判红为绿。
+
+    返回按新 key 去重、按（系列, 评级, 正文）排序的行：[新key, 旧key, 系列, 结论一句, 处置, 日期]。
+    """
+    today = datetime.date.today().isoformat()
+    rows, seen = [], set()
+    for f in sorted(findings, key=lambda x: (x["series"], x["level"], x["text"])):
+        nk, lk = f.get("key"), f.get("mid_key")
+        if not nk or not lk or nk in done_keys or lk not in done_keys:
+            continue
+        if nk in seen:
+            continue
+        seen.add(nk)
+        rows.append([nk, lk, f["series"], "[%s] %s" % (f["level"], f["text"]),
+                     MIGRATE_NOTE, today])
+    return rows
+
+
+def append_ledger(ledger, rows):
+    """把 `migrate_rows()` 的行**追加**进台账；只追加、不改旧行、不删行（写）。
+
+    幂等由两层保证：① 调用方 `migrate_rows()` 已排除台账里存在的新 key；② 这里再读一遍
+    磁盘上的 key 集合，重复 key 直接跳过 ⇒ 同一份台账上重复 `--write` 不产生新行。
+    追加段前写一行注释（来源 + 本轮日期），台账首列口径不变。
+    """
+    have = set()
+    if os.path.exists(ledger):
+        with open(ledger, encoding="utf-8") as f:
+            for line in f:
+                s = line.strip()
+                if s and not s.startswith("#"):
+                    have.add(s.split()[0])
+    # 去重只看磁盘现态（不拿入参 rows 当基线）：删掉这个过滤 ⇒ 第二次 --write 就重复追加，
+    # self-test 的「CLI --write 幂等」条会因此判红。
+    todo = [r for r in rows if r[0] not in have]
+    if not todo:
+        return 0
+    with open(ledger, "a", encoding="utf-8") as f:
+        f.write("# key 迁移（scripts/bot-review-check.py --migrate-keys --write）"
+                "来源：--key-migration-audit 的 legacy-only 行；本轮日期 %s；共 %d 行。\n"
+                % (todo[0][5], len(todo)))
+        for r in todo:
+            f.write("%s\t%s\t%s\t%s\t%s\n" % (r[0], r[2], r[3], r[4], r[5]))
+    return len(todo)
+
+
 def rc_for(findings, unverified):
     """退出码优先级：未处理 [High]=1 > 未处理 [Medium]/[Low]=3 > 扫描不完整=2 > 全绿=0。
 
@@ -928,6 +991,243 @@ Sashiko has reviewed this 3-patch series and found no issues.
     finally:
         subprocess.run = _real_run
 
+    # ---- 变异9（key 迁移 --migrate-keys）：dry-run 零写入；--write 只追加且幂等；unhandled 不得被洗白 ----
+    # 全部离线：用临时台账 + 假 http（同一份 mbox），不依赖网络、不碰仓内台账。
+    with tempfile.TemporaryDirectory() as root:
+        cache = os.path.join(root, "cache")
+        text = "Input: migrate-me finding about missing of_node_put"
+        s_dir = _fake_series(root, "s-mig", ["mig-1@example.org"])
+        http9 = lambda u: gzip.compress(_mbox("sashiko-outbox-mig@kernel.org", text))
+        raw9, _, _ = scan([s_dir], cache, set(), http=http9, err=open(os.devnull, "w"))
+        new_key, old_key = raw9[0]["key"], raw9[0]["mid_key"]
+        # CLI 侧用另一封机器人信（bot-mid 不同 ⇒ 新 key 不同），旧 key 仍 = 入口 mid 基 = old_key
+        cli_new_key = finding_key("sashiko-outbox-mig-cli@kernel.org", "Medium", text)
+        chk("变异9 CLI 夹具：bot-mid 不同 ⇒ 新 key 不同；入口 mid 不同 ⇒ 旧 key 也不同"
+            "（旧口径随入口漂移 = 本债的成因）",
+            cli_new_key != new_key
+            and finding_key("mig-cli@example.org", "Medium", text) != old_key,
+            (cli_new_key, new_key, old_key))
+        chk("变异9 前置：同一结论的新/旧口径 key 不同（迁移才有意义）",
+            new_key != old_key, (new_key, old_key))
+        # 台账只含旧口径 key（= 2026-12-02/03 那种行）⇒ 审计必判 legacy-only
+        led = os.path.join(root, "ledger.tsv")
+        open(led, "w", encoding="utf-8").write(
+            "# 列：key\tseries\t结论\t处置\t日期\n%s\ts-mig\t旧结论\t旧处置\t2026-12-02\n" % old_key)
+        led_keys = {old_key}
+        f9, _, _ = scan([s_dir], cache, led_keys, http=http9, err=open(os.devnull, "w"))
+        rows9, _ = key_migration_audit(dedupe(f9), led_keys, open(os.devnull, "w"))
+        chk("变异9 审计判出 legacy-only（迁移债存身）",
+            [r[4] for r in rows9] == ["legacy-only"], rows9)
+        plan = migrate_rows(dedupe(f9), led_keys)
+        chk("变异9 迁移行=旧key→新key 且不改结论/处置（处置列写迁移来源）",
+            len(plan) == 1 and plan[0][0] == new_key and plan[0][1] == old_key
+            and plan[0][2] == "s-mig" and MIGRATE_NOTE in plan[0][4], plan)
+        before9 = open(led, "rb").read()
+        chk("变异9 dry-run（migrate_rows）零副作用：只算清单，台账 sha 不变",
+            len(migrate_rows(dedupe(f9), led_keys)) == 1
+            and open(led, "rb").read() == before9, "台账被 dry-run 改了")
+        # 幂等的**唯一判据**在这里：第二遍（台账已含新 key）必须算出 0 行 ⇒ 落盘时无事可做。
+        # 变异：删掉 `append_ledger` 里 `r[0] not in have` 的过滤 ⇒ 本条与 CLI 幂等条同时红。
+        keys1 = led_keys | {new_key}
+        chk("变异9 幂等（单元面）：台账已有新 key ⇒ migrate_rows 算出 0 行（重复 --write 不追加）",
+            migrate_rows(dedupe(f9), keys1) == [], migrate_rows(dedupe(f9), keys1))
+        # --write：只追加。旧行逐字保留 + 新增一行带来源注释的新 key 行
+        n1 = append_ledger(led, plan)
+        after1 = open(led, encoding="utf-8").read()
+        lines1 = [l for l in after1.splitlines() if l.strip()]
+        chk("变异9 --write 追写 1 行且旧行逐字保留（不删不改）",
+            n1 == 1 and after1.startswith(before9.decode("utf-8"))
+            and ("%s\ts-mig\t" % new_key) in after1, (n1, lines1[-2:]))
+        # 幂等：同一台账重跑 --write ⇒ 0 行（按新 key 去重）
+        keys_after1 = {l.split()[0] for l in lines1 if not l.startswith("#")}
+        n2 = append_ledger(led, migrate_rows(dedupe(f9), keys_after1))
+        chk("变异9 --write 幂等：重跑追写 0 行且台账不再变",
+            n2 == 0 and open(led, encoding="utf-8").read() == after1, (n2,))
+        chk("变异9 --write 后台账行数=旧 2 行 + 注释 1 + 新 key 1（只追加）",
+            len(lines1) == 4 and len(keys_after1) == 2, lines1)
+        # 迁移后台账能真清掉 legacy-only（审计转 new-key-hit，否则迁移是白写）
+        f9b, _, _ = scan([s_dir], cache, keys_after1, http=http9, err=open(os.devnull, "w"))
+        rows9b, _ = key_migration_audit(dedupe(f9b), keys_after1, open(os.devnull, "w"))
+        chk("变异9 迁移后 legacy-only 消失（⇒ 审计能收敛到 0）",
+            [r[4] for r in rows9b] == ["new-key-hit"], rows9b)
+        # 反面：两口径都不在台账（unhandled）不得被当成可迁移项（不许替人判红为绿）
+        chk("变异9 unhandled 不进迁移清单（空台账 ⇒ 可迁移 0 行）",
+            migrate_rows(dedupe(f9), set()) == [], migrate_rows(dedupe(f9), set()))
+        # 反面：无评级行的普通回帖 key=None ⇒ 无新 key 可写 ⇒ 不进迁移清单
+        plain9 = [{"series": "s-mig", "level": "-", "text": "Re: [PATCH] plain",
+                   "key": None, "mid_key": old_key, "handled": False}]
+        chk("变异9 key=None（无评级行）不进迁移清单（无可迁移 key）",
+            migrate_rows(plain9, {old_key}) == [], migrate_rows(plain9, {old_key}))
+        # 入口形状：--write 单独给 ⇒ 拒用 rc=2（不隐式写台账）
+        _argv = sys.argv
+        sys.argv = ["bot-review-check.py", "--write"]
+        try:
+            rc9 = main()
+        finally:
+            sys.argv = _argv
+        chk("变异9 单独 --write（不配 --migrate-keys）⇒ rc=2 且不写台账",
+            rc9 == 2 and open(led, "rb").read() == after1.encode("utf-8"), rc9)
+        # 入口形状（CLI）：--migrate-keys --write 真追加、第二次 --write 幂等、不带 --write 的
+        # dry-run 零写入 —— 用 subprocess 真跑本脚本的 main() 路径（离线：--cache 指向预置缓存）。
+        led2 = os.path.join(root, "ledger-cli.tsv")
+        # CLI 侧台账里登记的旧口径 key = 该入口 mid 的 mid_key（不是 raw9 的 old_key：
+        # 入口 mid 不同 ⇒ 旧口径 key 也不同，这正是旧口径「随入口漂移」的债）
+        cli_old_key = finding_key("mig-cli@example.org", "Medium", text)
+        open(led2, "w", encoding="utf-8").write(
+            "# 列：key<TAB>series<TAB>结论<TAB>处置<TAB>日期\n"
+            "%s\ts-mig\t旧结论\t旧处置\t2026-12-02\n" % cli_old_key)
+        cli_cache = os.path.join(root, "cache-cli")
+        os.makedirs(cli_cache, exist_ok=True)
+        open(cache_path("mig-cli@example.org", cli_cache), "wb").write(gzip.compress(_mbox(
+            "sashiko-outbox-mig-cli@kernel.org", text)))
+        me = os.path.abspath(__file__)
+        if not os.path.exists(me):        # 自检脚本被复制到别处跑时退到 CWD 同名件
+            me = os.path.abspath("scripts/bot-review-check.py")
+
+        def _cli(*extra):
+            return subprocess.run([sys.executable, me, "--migrate-keys", "--offline",
+                                   "--mid", "mig-cli@example.org",
+                                   "--done-ledger", led2, "--cache", cli_cache, *extra],
+                                  capture_output=True, text=True)
+
+        _real_run9 = subprocess.run       # 兜一层：上游变异 8 会把 subprocess.run 换成假件；
+        subprocess.run = _real_run9       # 这里显式还原成真件（CLI 形状必须真跑子进程）
+        rc_cli = _cli("--write")
+        h_after_write = open(led2, "rb").read()
+        chk("变异9 CLI --write：rc=0 且追加 1 行新 key（旧行逐字保留）",
+            getattr(rc_cli, "returncode", None) == 0 and h_after_write.startswith(
+                ("# 列：key<TAB>series<TAB>结论<TAB>处置<TAB>日期\n%s\ts-mig\t" % cli_old_key).encode())
+            and any(l.startswith(cli_new_key.encode()) for l in h_after_write.splitlines()),
+            (type(rc_cli).__name__, getattr(rc_cli, "returncode", None),
+             str(getattr(rc_cli, "stderr", ""))[-200:]))
+        rc_cli2 = _cli("--write")
+        h_second = open(led2, "rb").read()
+        chk("变异9 CLI --write 幂等：第二次 rc=0 且台账 sha 不变",
+            rc_cli2.returncode == 0 and h_second == h_after_write,
+            (rc_cli2.returncode,))
+        # 反事实（不碰上面的台账，另开临时件）：真调 append_ledger 两次，第二次必须 0 行。
+        # 「幂等去重被删」这种变异只有直接看返回值才抓得到（sha 比较会被自己的 migrate_rows 洗掉）。
+        led_cf = os.path.join(root, "ledger-counterfactual.tsv")
+        open(led_cf, "w", encoding="utf-8").write("%s\ts-mig\t旧\t旧\t2026-12-02\n" % old_key)
+        cf1 = append_ledger(led_cf, plan)
+        cf_keys = {l.split()[0] for l in open(led_cf, encoding="utf-8").read().splitlines()
+                   if l.strip() and not l.startswith("#")}
+        cf2 = append_ledger(led_cf, plan)
+        chk("变异9 反事实：append_ledger 连调两次 ⇒ 第一次 1 行、第二次 0 行（真去重）",
+            cf1 == 1 and cf2 == 0 and cf_keys == {old_key, new_key}, (cf1, cf2, sorted(cf_keys)))
+        # dry-run 的判别力要用「还有待迁移行」的台账测：已清完的台账上 dry-run 恒无输出，
+        # 拿它当判据的话，把 dry-run 改成真写也测不出来。⇒ 换一份只含旧 key 的台账。
+        led3 = os.path.join(root, "ledger-dry.tsv")
+        open(led3, "w", encoding="utf-8").write(
+            "# 列：key<TAB>series<TAB>结论<TAB>处置<TAB>日期\n"
+            "%s\ts-mig\t旧结论\t旧处置\t2026-12-02\n" % cli_old_key)
+        h_dry_before = open(led3, "rb").read()
+
+        def _cli3(*extra):
+            return subprocess.run([sys.executable, me, "--migrate-keys", "--offline",
+                                   "--mid", "mig-cli@example.org",
+                                   "--done-ledger", led3, "--cache", cli_cache, *extra],
+                                  capture_output=True, text=True)
+
+        rc_cli3 = _cli3()
+        chk("变异9 CLI dry-run（无 --write）：rc=0、打印 1 行待迁移、台账 sha 不变（gate X1 同源判据）",
+            rc_cli3.returncode == 0 and "dry-run" in rc_cli3.stdout
+            and ("%s\t%s" % (cli_old_key, cli_new_key)) in rc_cli3.stdout
+            and open(led3, "rb").read() == h_dry_before,
+            (rc_cli3.returncode, rc_cli3.stdout[:160]))
+        # 同一份台账上 --write 必须真追加（证明上一条的「sha 不变」是 dry-run 生效，不是夹具空转）
+        rc_cli4 = _cli3("--write")
+        chk("变异9 阳性对照：同一夹具 --write 真追加（dry-run 的 sha 不变不是夹具空转）",
+            rc_cli4.returncode == 0 and open(led3, "rb").read() != h_dry_before
+            and cli_new_key in open(led3, encoding="utf-8").read(),
+            (rc_cli4.returncode, open(led3, encoding="utf-8").read()[-120:]))
+
+    # ---- 变异9b（仓内真台账的形状不变量：只读，不写、不联网）----
+    # 本 lane 对台账的授权只有「追加」⇒ 迁移后旧行必须逐字仍在原位。这里真读真算（不是恒真）。
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    real_led = os.path.join(repo, "versions", "bot-review-handled.tsv")
+    if not os.path.exists(real_led):     # 脚本被复制到别处跑时退回 CWD（仓根）
+        real_led = os.path.abspath("versions/bot-review-handled.tsv")
+    if os.path.exists(real_led):
+        with open(real_led, encoding="utf-8") as f:
+            rl = f.read().splitlines()
+        rl_keys = [l.split("\t")[0] for l in rl if l.strip() and not l.startswith("#")]
+        rl_data = [l for l in rl if l.strip() and not l.startswith("#")]
+        # 标记串只认 MIGRATE_NOTE（处置列首词）：认宽了会把旧轮次手写的
+        # 「（迁移自旧口径 key …）」旧形状误判成本工具的追加段（2026-12-04 实测过宽即红）。
+        mig_data = [l for l in rl_data if MIGRATE_NOTE in l]
+        chk("台账形状（真件）：每行 5 列且首列是 16 hex（--migrate-keys 写出的行同口径）",
+            all(len(l.split("\t")) == 5 and re.fullmatch(r"[0-9a-f]{16}", k)
+                for l, k in zip(rl_data, rl_keys)),
+            [l[:40] for l in rl_data if len(l.split("\t")) != 5][:3])
+        chk("台账形状（真件）：key 无重复（幂等的前提，重复 = 有东西绕过了去重）",
+            len(rl_keys) == len(set(rl_keys)),
+            sorted({k for k in rl_keys if rl_keys.count(k) > 1})[:5])
+        chk("台账形状（真件）：迁移行只可能出现在文件末尾连续段（只追加 ⇒ 旧行不会被插到中间）",
+            not mig_data or rl_data.index(mig_data[0]) + len(mig_data) == len(rl_data),
+            [rl_data.index(m) for m in mig_data][:3])
+    else:
+        chk("台账形状（真件）：仓内台账存在（缺失 = 本 lane 的产物边界被破坏）", False, real_led)
+
+    # ---- 变异10（审计的 legacy-only 判据本身必须会红）：gate 的 S1 就数这个字样 ----
+    # 反例（2026-12-04 实测）：`key_migration_audit()` 的 legacy-only 分支删掉 ⇒ 审计永远出得来
+    # 「仅旧口径兑住 0」，全仓扫也是绿的 ⇒ gate「legacy-only=0」变假绿（本 lane 的收敛判据失效）。
+    with tempfile.TemporaryDirectory() as root:
+        cache = os.path.join(root, "cache")
+        text = "Input: audit-only finding to verify legacy-only detection"
+        a_dir = _fake_series(root, "s-audit", ["aud-1@example.org"])
+        http10 = lambda u: gzip.compress(_mbox("sashiko-outbox-audit@kernel.org", text))
+        raw10, _, _ = scan([a_dir], cache, set(), http=http10, err=open(os.devnull, "w"))
+        raw10 = dedupe(raw10)
+        nk10, lk10 = raw10[0]["key"], raw10[0]["mid_key"]
+        sink10 = []
+
+        class _Sink10:
+            def write(self, s):
+                sink10.append(s)
+
+        r10, _ = key_migration_audit(raw10, {lk10}, _Sink10())
+        chk("变异10 台账只含旧 key ⇒ 审计必出 legacy-only 字样（gate S1 数它）",
+            [r[4] for r in r10] == ["legacy-only"]
+            and any("legacy-only" in s for s in sink10), (r10, sink10[:1]))
+        sink10.clear()
+        r10b, _ = key_migration_audit(raw10, {nk10}, _Sink10())
+        chk("变异10 阳性对照：新 key 入台账后 legacy-only 字样消失（收敛真的会被数到）",
+            [r[4] for r in r10b] == ["new-key-hit"]
+            and not any("legacy-only" in s for s in sink10), (r10b, sink10[:1]))
+        sink10.clear()
+        key_migration_audit(raw10, {lk10}, _Sink10())
+        chk("变异10 汇总行数字面 = 仅旧口径兑住 1（不是恒 0）",
+            any("仅旧口径兑住 1" in s for s in sink10), sink10[-1:])
+
+    # ---- 变异9c（dry-run 不变量的可机检形式）：带 --dry-run 的调用永不写 ----
+    with tempfile.TemporaryDirectory() as root:
+        text = "Input: dry-run invariant finding"
+        led = os.path.join(root, "led.tsv")
+        open(led, "w", encoding="utf-8").write(
+            "# hdr\n%s\ts\tc\td\t2026-12-02\n" % finding_key("dry@example.org", "Medium", text))
+        cc = os.path.join(root, "cache")
+        os.makedirs(cc, exist_ok=True)
+        open(cache_path("dry@example.org", cc), "wb").write(
+            gzip.compress(_mbox("sashiko-outbox-dry@kernel.org", text)))
+        me = os.path.abspath(__file__)
+        if not os.path.exists(me):
+            me = os.path.abspath("scripts/bot-review-check.py")
+        dry_new_key = finding_key("sashiko-outbox-dry@kernel.org", "Medium", text)
+        argv = [sys.executable, me, "--migrate-keys", "--offline", "--mid", "dry@example.org",
+                "--done-ledger", led, "--cache", cc]
+        h0 = open(led, "rb").read()
+        ra = subprocess.run(argv, capture_output=True, text=True)                     # 裸 dry-run
+        rb = subprocess.run(argv + ["--dry-run"], capture_output=True, text=True)     # 显式 dry-run
+        rc_ = subprocess.run(argv + ["--dry-run", "--write"], capture_output=True, text=True)
+        chk("变异9c --dry-run 不变量：裸跑 / --dry-run / --dry-run --write 三种调用都不写台账，"
+            "且都打印同一条待迁移映射（清单非空 ⇒ 不是夹具空转）",
+            h0 == open(led, "rb").read()
+            and all(r.returncode == 0
+                    and ("dry-run" in r.stdout)
+                    and ("\t%s\t" % dry_new_key) in r.stdout for r in (ra, rb, rc_)),
+            (ra.stdout[:90], rb.returncode, rc_.returncode, open(led, "rb").read() == h0))
+
     print("[selftest] %d/%d PASS" % (ok, total))
     return 0 if ok == total else 1
 
@@ -942,6 +1242,14 @@ def main():
     ap.add_argument("--key-migration-audit", action="store_true",
                     help="出一张「旧key→新key→系列→状态」映射表 + 汇总（默认关闭："
                          "不开时输出与退出码与不开时逐行相同；只读台账，不写）")
+    ap.add_argument("--migrate-keys", action="store_true",
+                    help="把审计里的 legacy-only 行算成「旧key → 新key」迁移清单："
+                         "**默认 dry-run（只打印将追加的行，零写入）**；加 --write 才追加进台账。"
+                         "只追加、不改旧行、不删行；幂等（新 key 已在台账就跳过）。需 --series-dir 或 --series/--mid")
+    ap.add_argument("--write", action="store_true",
+                    help="只配 --migrate-keys：从 dry-run 升级为真追加（其余路径不受影响）")
+    ap.add_argument("--dry-run", dest="dry_run", action="store_true",
+                    help="显式声明只打印不写（默认行为即 dry-run；给了 --write 时 --dry-run 优先 = 拒写）")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--done-ledger", "--mark-done", dest="done_ledger", metavar="FILE",
                     help="已处理台账（**只读**，不会写入）：每行首列 = 未处理判据里用的 key。"
@@ -1028,6 +1336,13 @@ def main():
             sources[src.split("(")[0]] = sources.get(src.split("(")[0], 0) + 1
             all_f += f
 
+    if a.write and not a.migrate_keys:
+        print("--write 只配 --migrate-keys 使用（其他路径不应写台账）", file=sys.stderr)
+        return 2
+    if a.dry_run and a.write:
+        # 两个开关同时给时保守取 dry-run：这一条路径保证「任何带 --dry-run 的调用都不写」。
+        print("--dry-run 与 --write 同时给出 ⇒ 按 dry-run 处理（不写台账）", file=sys.stderr)
+
     f2, unv2, src2 = scan(targets, a.cache, done_keys, cache_ttl=a.cache_ttl,
                           offline=a.offline)
     all_f += f2
@@ -1049,8 +1364,36 @@ def main():
 
     all_f = dedupe(all_f)
 
+    if a.migrate_keys:
+        # 迁移是「写台账」的开关：默认 dry-run，--write 才落盘。扫描本身只读，与审计同口径。
+        rows = migrate_rows(all_f, done_keys)
+        print("# key 迁移 %s（旧key\t新key\t系列\t评级）：可迁移 %d 行；台账 %s"
+              % ("--write（追加）" if a.write else "dry-run（不写）", len(rows),
+                 ledger or "未指定"))
+        for r in rows:
+            print("%s\t%s\t%s\t%s" % (r[1], r[0], r[2], r[3]))
+        if not rows:
+            print("# 无 legacy-only 行 ⇒ 无可迁移项（台账已是新口径）")
+        if a.write and not a.dry_run:
+            n = append_ledger(ledger, rows)
+            print("# 已追加 %d 行（重复跑同一台账 = 0 行；台账只追加，旧行不动）" % n,
+                  file=sys.stderr)
+        print("小结：key 迁移 %s：可迁移 %d 行（台账 %s）" % (
+            "写入" if (a.write and not a.dry_run) else "dry-run",
+            len(rows), ledger or "未指定"), file=sys.stderr)
+        return 0
+
     if a.key_migration_audit:
-        key_migration_audit(all_f, done_keys)
+        rows_audit, _unmatched = key_migration_audit(all_f, done_keys)
+        n_legacy_audit = sum(1 for r in rows_audit if r[4] == "legacy-only")
+        if n_legacy_audit:
+            # 只点名不自动写：是否算「已处理」是人的裁决，工具只把债列清楚（写台账要 --migrate-keys）
+            for r in rows_audit:
+                if r[4] == "legacy-only":
+                    print("legacy-only %s → %s（%s / %s）：台账只有旧口径 key，"
+                          "入口 mid 一变就假红" % (r[0], r[1], r[2], r[3]), file=sys.stderr)
+            print("⇒ 收敛：scripts/bot-review-check.py --migrate-keys --series-dir <目录>"
+                  "（默认 dry-run，加 --write 才追加台账）", file=sys.stderr)
 
     if a.json:
         print(json.dumps(all_f, ensure_ascii=False, indent=2))
