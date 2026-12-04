@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1202
+- 报告总数：1203
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -83,6 +83,7 @@
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
 | `apk` | 3 | `apk-roundtrip-device-20261203.md` |
+| `audio` | 3 | `audio-boot-race-20261204.md` |
 | `battmgr` | 3 | `battmgr-silent-success-prep-20261202.md` |
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
 | `c3` | 3 | `c3-spic-verdict-20261115.md` |
@@ -116,7 +117,6 @@
 | `tablet` | 3 | `tablet-night-runner-dryrun-20261031.md` |
 | `todo` | 3 | `todo-next-20261118.md` |
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
-| `audio` | 2 | `audio-restore-20261203.md` |
 | `aw86927` | 2 | `aw86927-series-20261027.md` |
 | `aw88461` | 2 | `aw88461-sashiko-review-20261201.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
@@ -1390,6 +1390,12 @@
 - `apk-install-verbs-20261129.md` — T51 第 4 步：`apk_install.py` 真装/卸载动词 + ssh 拓扑 + doctor §34 门（2026-11-29）
 - `apk-install-mvp-20261128.md` — APK 安装 MVP 第 1–3 步落地（plan / install-dry-run / verify）（2026-11-28）
 
+## `audio`（3）
+
+- `audio-boot-race-20261204.md` — 音频「驱动全丢」定因与修复件（2026-12-04 第十轮附带；**设备侧状态未收口**）
+- `audio-restore-20261203.md` — 设备「声音输入输出都不在」真因：WirePlumber 路由状态丢失（不是驱动加载失败）
+- `audio-path-verdict-20261201.md` — T80 真空⑤（听见）转机器判据：扬声器 → 空气 → 麦克风（2026-12-01）
+
 ## `battmgr`（3）
 
 - `battmgr-silent-success-prep-20261202.md` — `qcom_battmgr` 充电阈值「静默成功」—— 上游备料（1 枚，未投递）
@@ -1586,11 +1592,6 @@
 
 - `apt-upgrade-applied-20261129.md` — 设备 apt 升级已执行（A 档「安全优先」推荐方案，2026-11-29 晚，父代理）
 - `apt-upgrade-feasibility-20261129.md` — 板子 apt upgrade 可行性（设备侧只读评估，2026-11-29）
-
-## `audio`（2）
-
-- `audio-restore-20261203.md` — 设备「声音输入输出都不在」真因：WirePlumber 路由状态丢失（不是驱动加载失败）
-- `audio-path-verdict-20261201.md` — T80 真空⑤（听见）转机器判据：扬声器 → 空气 → 麦克风（2026-12-01）
 
 ## `aw86927`（2）
 

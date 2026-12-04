@@ -1,0 +1,19 @@
+# 用户会话内的音频自愈（2026-12-04 事故防复发）——起完 wireplumber 再检查一次，
+# 若只有「虚拟输出」就重启 wireplumber（最多 3 次）。判据与理由见
+# scripts/wireplumber-alsa-selfheal.sh 头注。
+[Unit]
+Description=Restart WirePlumber once if the ALSA card got no usable profile
+After=wireplumber.service
+# ★不要写 PartOf=wireplumber.service：本 unit 的动作就是重启 wireplumber，
+#   PartOf 会让它随重启被自己杀掉（2026-12-04 实测 = start-limit-hit）。
+
+[Service]
+Type=oneshot
+# 给 WirePlumber 一点时间完成首次 ACP 探测，避免与启动路径抢跑。
+ExecStartPre=/bin/sleep 5
+Restart=no
+ExecStart=/usr/local/sbin/wireplumber-alsa-selfheal.sh
+TimeoutStartSec=120
+
+[Install]
+WantedBy=default.target

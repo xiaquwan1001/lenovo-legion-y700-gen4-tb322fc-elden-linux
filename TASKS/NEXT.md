@@ -275,3 +275,4 @@
 - `reports/d10-monitor-20261204-e.md` — lane C：D10 e 轮（窗 1 h 14 min，人类 0 / 机器人 0；窗内唯一变化 = 我方 2 个外发动作）
 - `reports/bot-review-sweep-20261204-e.md` — lane D：bot 全扫 61 目标 / 未核 35 / 未处理 0；43 条 High·Medium 逐条取证（41 真 / 2 误报）；key 迁移债归零
 - `.pi/plans/2026-12-04-第十轮-派发/PLAN.md` — 本轮 PLAN + `gate.sh`（lane a/b/c/d 四档，父代理独立复跑）
+- `reports/audio-boot-race-20261204.md` — 音频「驱动全丢」定因 = 启动期 ACP 探测竞态（非驱动丢失）+ 修复件（wait/selfheal）+ 设备侧待重启收口
