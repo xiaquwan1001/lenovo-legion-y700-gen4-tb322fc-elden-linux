@@ -6,7 +6,7 @@
 #   §7 暂停令的恢复条件② = 「claim 校验输出接进发送预检（缺件即拒发）」。
 #   本脚本把六道门串成一次调用，产出可 grep 的 receipt，供 SEND 模板强制引用。
 #
-# 六道门（G1–G3/G5 逐枚补丁跑，G4/G6 每个系列跑一次）：
+# 七道门（G1–G3/G5 逐枚补丁跑，G4/G6/G8 每个系列跑一次）：
 #   G1 git apply --check   —— 在基线树（优先级：显式 --tree > --series 的 BASELINE.tsv tree_ref
 #                             （无映射/不一致/无文件 = rc=2，不静默回落 mainline，2026-12-04）>
 #                             默认 mainline v7.3.6-base（缺失回退 v7.3.6，--base 覆盖））的
@@ -37,6 +37,12 @@
 #                             默认只 [warn]（网络门不得默认把发送路径变红），加
 #                             `--blob-drift-strict` 则判红（「整轮没判到」不许当绿）。
 #                             默认不跑：离线/断网时 preflight 行为不变。
+#   G8 send-rate           —— 收件人频率闸（**默认硬门**，2026-12-05 事故）：判据脚本
+#                             scripts/send-rate.py，口径 = 每人域 / 每邮件列表 / 每**系列族**
+#                             每天最多 1 次投递（UTC 日界；台账 versions/send-log.tsv 由
+#                             logs/sent-*.txt 回填）。rc=1 ⇒ 拒发。事故原文：同日 3 小时给同一批
+#                             收件人重投 v2，Marcel Holtmann：「you were told multiple times
+#                             you send too many versions the same day」。
 #
 # 用法:
 #   scripts/send-preflight.sh --series <patches/upstream/某目录> [--tree <pristine>]
@@ -60,6 +66,7 @@ set -u
 REPO=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "not in repo" >&2; exit 2; }
 CLAIM_CHECK="$REPO/scripts/patch-claim-check.sh"
 RCPT_CHECK="$REPO/scripts/mail-rcpt-check.py"
+RATE_CHECK="$REPO/scripts/send-rate.py"
 MSG_STYLE="$REPO/scripts/msg-style-check.py"
 PRISTINE_SRC=/home/xuqianhui/elden-cache/src/geekidos-linux
 BASE_TAGS="v7.3.6-base v7.3.6"   # 顺序回退；--base 显式给时只试一个
@@ -469,6 +476,28 @@ if [ "$BLOB_DRIFT" = 1 ]; then
     esac
     say ""
   fi
+fi
+
+# G8 发信频率（2026-12-05 事故：同一 UTC 日给同一域发 v1/v2 两版，Marcel Holtmann 当面点名）：
+# 判据脚本 scripts/send-rate.py —— 每人域 / 每列表 / 每系列族 每天 ≤1 次投递。
+# 台账 = versions/send-log.tsv（从 logs/sent-*.txt 回填，不靠人记）；本门每次先跑一次
+# `--backfill`（dry-run，不写盘）让读数取最新，再 `--check`。rc=1 ⇒ 拒发；rc=2（无 SEND.sh/
+# 台账缺失）= 未判定，只 warn 不计入 verdict（与 G6 同口径；有 SEND.sh 时不会走到这里）。
+if [ -n "$SERIES" ] && [ -f "$RATE_CHECK" ]; then
+  say "===== G8 send-rate（每域/每列表/每系列族 每天 ≤1 次）====="
+  say "\$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数"
+  bf=$(python3 "$RATE_CHECK" --backfill 2>&1 | head -3); printf '%s\n' "$bf" >> "$RECEIPT"
+  printf '%s\n' "$bf" | sed 's/^/       /'
+  say "\$ python3 scripts/send-rate.py --check --from-send-sh $SEND_SH"
+  out=$(python3 "$RATE_CHECK" --check --from-send-sh "$SEND_SH" 2>&1); rc=$?
+  printf '%s\n' "$out" | tail -20 >> "$RECEIPT"
+  printf '%s\n' "$out" | tail -20 | sed 's/^/       /'
+  case $rc in
+    0) say "[ok]   G8 频率键今日均未用满（可发）" ;;
+    1) say "[FAIL] G8 今日已给同一域/列表/系列族发过 ⇒ 拒发（等下一个 UTC 日；别再同日投第二版）"; FAIL=1 ;;
+    *) say "[warn] G8 rc=$rc（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核" ;;
+  esac
+  say ""
 fi
 
 say "===== verdict ====="

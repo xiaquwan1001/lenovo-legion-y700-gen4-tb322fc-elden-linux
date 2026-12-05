@@ -515,3 +515,4 @@
 | 474 | **#844 `AInputEvent` 是 opaque：App 只走访问器，不要用结构体布局推断「输入 ABI 失配」** | [844](sessions/844-AInputEvent是opaque-不要用结构体布局推断输入ABI.md) <!-- created=2026-12-05, last=2026-12-05 --> |
 | 475 | **#845 向 ATL 的全部 pipe 盲写事件 ⇒ 污染 looper/命令管道，造出「热循环 + 反复 attach」的假象** | [845](sessions/845-向ATL全部pipe盲写事件会污染looper-只写attachLooper的输入管道.md) <!-- created=2026-12-05, last=2026-12-05 --> |
 | 476 | **#846 vscreen 下自动点击用 xdotool（XTEST），swaymsg/wlrctl 无效；首次点击常被焦点吞** | [846](sessions/846-vscreen下自动点击用xdotool-XTEST-swaymsg-wlrctl无效.md) <!-- created=2026-12-05, last=2026-12-05 --> |
+| 477 | **#847 同一 UTC 日给同一收件人域重投新版本 ⇒ 维护者当面点名；预检/批准/发送三道门都不判频率** | [847](sessions/847-同一UTC日给同一收件人域重投新版本.md) <!-- created=2026-12-05, last=2026-12-05 --> |

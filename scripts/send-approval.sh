@@ -65,6 +65,28 @@ done
 
 die() { echo "❌ $*" >&2; exit 2; }
 
+# ---------- 频率门（2026-12-05 事故后加）----------
+# 判据 = scripts/send-rate.py：每人域 / 每邮件列表 / 每系列族 每天 ≤1 次投递。
+# 为什么加在这里：--request / --approve 是“人能绕过”的两个口子（preflight 只是三次确认之一），
+# 若只堵 preflight，人仍可批下“同日第二版”再由 SEND.sh 直接发（SEND 只验 receipt+approval）。
+# 未拿 SEND.sh 或本仓缺脚本时**不假绿**：只 warn，不判红（口径与 preflight G6 一致）。
+RATE_WHY=""
+rate_gate() {
+	RATE_WHY=""
+	local rate="$REPO/scripts/send-rate.py" sh="${SEND_SH:-}" out rc
+	[ -f "$rate" ] || { echo "  [warn] 缺 scripts/send-rate.py ⇒ 频率门未判（先修工具）"; return 0; }
+	[ -n "$sh" ] && [ -f "$sh" ] || sh="$SERIES_DIR/SEND.sh"
+	[ -f "$sh" ] || { echo "  [warn] 无 SEND.sh ⇒ 频率门未判（手工发送务必自跑 send-rate.py --check）"; return 0; }
+	out=$(python3 "$rate" --check --from-send-sh "$sh" 2>&1); rc=$?
+	printf '%s\n' "$out" | sed 's/^/  /'
+	case $rc in
+	0) echo "  ✓ 频率门：今日无同域/同列表/同族重复（可发）" ;;
+	1) RATE_WHY="当日已给同一域/列表/系列族发过" ;;
+	*) echo "  [warn] 频率门 rc=$rc（用法/环境）⇒ 未判定，人工复核" ;;
+	esac
+	return $([ $rc -eq 1 ] && echo 1 || echo 0)
+}
+
 # ---------- 系列 / 投出件 / 指纹 ----------
 SERIES_DIR=""; NAME=""
 resolve_series() {
@@ -272,6 +294,8 @@ do_request() {
 	if [ -z "$SEND_SH" ] && [ -f "$SERIES_DIR/SEND.sh" ]; then
 		SEND_SH="$SERIES_DIR/SEND.sh"; send_sh_auto=1
 	fi
+	# 门 0（新增 2026-12-05）：频率。同日给同一域/列表/系列族发过 ⇒ 连申请单都不生成。
+	rate_gate || die "频率门拒：${RATE_WHY:-当日该收件人域/列表/系列族已发过}（等下一个 UTC 日；见 scripts/send-rate.py --stats）"
 	local -a artifacts=()
 	while IFS= read -r f; do artifacts+=("$f"); done < <(collect_artifacts "$SEND_SH")
 	[ ${#artifacts[@]} -gt 0 ] || die "没有可投出件：$SERIES_DIR（既无 *.patch 也解析不出 send 行）"
@@ -440,6 +464,8 @@ do_request() {
 
 do_approve() {
 	[ -n "$BY" ] || die "--approve 需要 --by <用户名>（= 谁批的）"
+	# 门 0（新增 2026-12-05）：批准也不能绕过频率门（否则可批下「同日第二版」）。
+	rate_gate || die "频率门拒：${RATE_WHY:-当日该收件人域/列表/系列族已发过}（等下一个 UTC 日）"
 	local row; row=$(row_of "$NAME")
 	[ -n "$row" ] || { echo "❌ 没有该系列的申请记录：$NAME ⇒ 先 --request 并把申请单给用户看" >&2; exit 1; }
 	local st fp by at rq doc note arts

@@ -23,6 +23,12 @@
 # 其余段落照 out/mail-20261202/SEND.sh 体例：凭据预检（#803）、dry-run、逐封发送、
 # Result 捕获、Subject N/M 断言（PITFALLS #812）。**本模板不真发**——send 函数体在
 # copy 时按系列填好后才能用；未填占位符时任何 --yes 调用都会被拒。
+#
+# 第三道硬门（2026-12-05 事故后加，`门 2`）：发信**频率**。判据 = scripts/send-rate.py：
+#   每人域 / 每邮件列表 / 每**系列族** 每天 ≤ 1 次投递（UTC 日界；台账 versions/send-log.tsv
+#   由 logs/sent-*.txt 回填）。事故原文：同日相隔 3 小时重投 v2，Marcel Holtmann 回
+#   “you were told multiple times you send too many versions the same day”。
+#   真发后本模板会自动 `send-rate.py --record --from-log <日志>`，下次不再靠人记。
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
 SERIES="@@SERIES@@"                       # ← copy 后必改
@@ -66,6 +72,20 @@ if [ "$APPROVAL_RC" -ne 0 ]; then
 fi
 echo "✓ 用户二次核对已批准且内容未变：$(printf '%s\n' "$APPROVAL_OUT" | grep '^fingerprint:' | head -1)"
 
+# ---- 门 2：发信频率（scripts/send-rate.py；2026-12-05 事故后加）----
+# 口径 = 每人域 / 每邮件列表 / 每系列族 每天 ≤1 次投递（UTC 日界）。
+# 为什么单独一道：preflight 的 G8 与 approval 的 rate_gate 都挡了，但 SEND.sh 可能带旧 receipt +
+# 早就 approved 的行 —— 发信前这一步必须是最后一次、当场的读数。
+RATE_SH="$REPO/scripts/send-rate.py"
+[ -f "$RATE_SH" ] || { echo "❌ 缺 $RATE_SH（频率门）⇒ 拒发"; exit 1; }
+RATE_OUT=$(python3 "$RATE_SH" --check --from-send-sh "$PWD/SEND.sh" 2>&1); RATE_RC=$?
+printf '%s\n' "$RATE_OUT" | sed 's/^/  /'
+if [ "$RATE_RC" -ne 0 ]; then
+	echo "❌ 频率门拒（rc=$RATE_RC）：同一天不给同一域/同一列表/同一系列族发第二个版本 ⇒ 等下一个 UTC 日"
+	echo "   （维护者原话：“you were told multiple times you send too many versions the same day”）"
+	[ "$SEND" = 1 ] && exit 1
+fi
+
 FROM="Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>"
 send() { # send <patch> <to> <cc> <tag>
 	local p=$1 to=$2 cc=$3 tag=$4
@@ -96,6 +116,9 @@ send() { # send <patch> <to> <cc> <tag>
 	local n; n=$(grep -c 'Result: 250' "$SENT" || true)
 	echo "  $tag Result:250 × $n (rc=$rc)"
 	[ "$rc" = 0 ] && [ "$n" -eq 1 ] || { echo "❌ $tag 发送未绿 ⇒ 不要盲目重试（#803），报告原文"; exit 1; }
+	# 发完立即记频率台账（不靠人记；缺失时 preflight G8 的 --backfill 还能从日志补回来）
+	python3 "$REPO/scripts/send-rate.py" --record --from-log "$SENT" --series "$SERIES" >/dev/null 2>&1 \
+		|| echo "  ⚠ 频率台账补记失败（下次 preflight G8 会从 $SENT 回填）"
 }
 
 # ---- ↓↓↓ copy 后按系列填写：逐封 send 段（照 out/mail-20261202/SEND.sh 体例）----

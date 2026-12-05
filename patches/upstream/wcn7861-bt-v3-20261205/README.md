@@ -1,6 +1,7 @@
 # WCN7861 Bluetooth：v3 备料（2026-12-05，**未发出**）
 
-> 沿革：v1 = `../wcn7861-bt-20261205/`（已投，MIDs 见其 `SENT.md`）；v2 = `../wcn7861-bt-v2-20261205/`（**未投**）。
+> 沿革：v1 = `../wcn7861-bt-20261205/`（**2026-12-05T01:59:45Z 已投**，MIDs 见其 `SENT.md`）；
+> v2 = `../wcn7861-bt-v2-20261205/`（**2026-12-05T05:00:48Z 已投**，见其 `SENT.md`；本行 2026-12-05 晚更正，旧文写「未投」是错的）。
 > 本目录 = v2 上的 CI 修复版，**零外发**；真发仍走 `scripts/send-approval.sh --request` + 用户二次核对。
 
 ## 内容与差异（相对 v2）
@@ -28,4 +29,9 @@
 
 ## 处置状态
 
-**未发**，等用户批准（与 12-09 四项上游 ping 同批决策；`sch-20261205-236ac9` 只出申请单，不发送）。
+**冻结，不发**（2026-12-05 晚裁定）。原因 = 维护者当面点名：v1 与 v2 同一 UTC 日相隔 3 小时重投（PITFALLS **#847**）。现由 `scripts/send-rate.py` 硬拦：同日 `family:wcn7861-bt` / `holtmann.org` / `linux-bluetooth@vger.kernel.org` 等 8 个频率键已用满 ⇒ `send-preflight` G8、`send-approval --request/--approve`、本目录 `SEND.sh` 门 2 三处同时拒发。
+
+解冻条件（三条都要）：
+1. 先回 Marcel 那封（致歉 + 说明我们已把频率做成硬门），文本草稿 `out/mail-20261205/reply-marcel-rate.md`（**未发**）；
+2. 与 v2 间隔 ≥ 36 h（不是跨 UTC 日就发）；
+3. v3 只在**有实质 review 需要回应**时投，不为自家 CI 样式项单独重投一版。

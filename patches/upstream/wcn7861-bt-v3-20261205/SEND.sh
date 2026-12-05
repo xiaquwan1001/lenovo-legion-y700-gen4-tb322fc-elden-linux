@@ -50,10 +50,14 @@ gate_approval() {
 	echo "  门 1：已批准且内容未变（$(printf '%s\n' "$out" | grep '^fingerprint:' | head -1)）"
 }
 
-echo "== 0) 门 0/1"
+echo "== 0) 门 0/1/2"
 G0=0; gate_preflight || G0=1
 G1=0; gate_approval || G1=1
-if [ "$SEND" = 1 ] && { [ "$G0" -ne 0 ] || [ "$G1" -ne 0 ]; }; then echo "❌ 真发需门 0/1 全绿 ⇒ 拒发"; exit 1; fi
+# 门 2（2026-12-05 加）：发信频率——同一天不给同一域/列表/系列族发第二版。
+# 事故原文（Marcel Holtmann）：“v1 was sent three hours before… you send too many versions the same day”。
+RATE_OUT=$(python3 "$REPO/scripts/send-rate.py" --check --from-send-sh "$PWD/SEND.sh" 2>&1); G2=$?
+if [ "$G2" -ne 0 ]; then echo "  门 2：频率门拒（rc=$G2）"; printf '%s\n' "$RATE_OUT" | sed 's/^/    /'; else echo "  门 2：今日无同域/同列表/同族重复"; fi
+if [ "$SEND" = 1 ] && { [ "$G0" -ne 0 ] || [ "$G1" -ne 0 ] || [ "$G2" -ne 0 ]; }; then echo "❌ 真发需门 0/1/2 全绿 ⇒ 拒发"; exit 1; fi
 
 mapfile -t PATCHES < <(ls -1 000[0-9]-*.patch 2>/dev/null | sort)
 echo "== 1) 件数 ${#PATCHES[@]}/${EXPECT}"
@@ -105,3 +109,6 @@ n=$(grep -c 'Result: 250' "$SENT" || true)
 echo "  Result:250 × $n（期望 $EXPECT，rc=$rc）"
 [ "$rc" = 0 ] && [ "$n" -eq "$EXPECT" ] || { echo "❌ 发送未全绿 ⇒ 不盲目重试（#803）；原文 $SENT"; exit 1; }
 echo "✓ 已发 $n 封；原文 = $SENT"
+# 发完记频率台账（幂等；漏记也能被 preflight G8 的 --backfill 从日志补回）
+python3 "$REPO/scripts/send-rate.py" --record --from-log "$SENT" --series "$SERIES" \
+	|| echo "  ⚠ 频率台账补记失败（下次 preflight G8 会从 $SENT 回填）"
