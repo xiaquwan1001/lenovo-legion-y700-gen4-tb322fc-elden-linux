@@ -94,10 +94,20 @@ lane_b() {
   ib=$(wc -c < INDEX.md); nb=$(wc -c < TASKS/NEXT.md)
   [ "$ib" -le 90000 ] && ok "B3 INDEX.md $ib B ≤ 90000" || fail "B3 INDEX.md 仍 $ib B（>90000）"
   [ "$nb" -le 55000 ] && ok "B3 TASKS/NEXT.md $nb B ≤ 55000" || fail "B3 TASKS/NEXT.md 仍 $nb B（>55000）"
-  local long_bytes
-  long_bytes=$(awk 'length($0)>300{s+=length($0)}END{print s+0}' INDEX.md)
-  [ "$long_bytes" -le 20000 ] && ok "B3 INDEX >300B 行累计 $long_bytes ≤ 20000" \
-    || fail "B3 INDEX 超长行累计 $long_bytes（>20000）"
+  # ★ 长度口径（2026-12-06 父代理钉死，别改）：`awk length()` 在 UTF-8 locale 下数**字符**，
+  #   门限 20000 是按**字符**定的（超长行 = 可读性问题）。同一遍在 `LC_ALL=C` 下是**字节**，
+  #   中文 3 B/字 ⇒ 读数约 2.2×（2026-12-05 实测 INDEX 19 051 字符 / 42 028 字节）。
+  #   两道读数一起打印，避免下一轮有人「换算成字节」后把门改成永远红或永远绿。
+  local long_chars long_bytes
+  long_chars=$(awk 'length($0)>300{s+=length($0)}END{print s+0}' INDEX.md)
+  long_bytes=$(LC_ALL=C awk 'length($0)>300{s+=length($0)}END{print s+0}' INDEX.md)
+  [ "$long_chars" -le 20000 ] && ok "B3 INDEX >300 字符行累计 $long_chars ≤ 20000（字节口径 $long_bytes，非门限）" \
+    || fail "B3 INDEX 超长行累计（字符）$long_chars > 20000"
+  # 余量提示：文件体积门贴顶时先下沉再追加（2026-12-05 实测 NEXT 只剩 43 B）
+  local nb_margin
+  nb_margin=$((55000 - $(wc -c < TASKS/NEXT.md)))
+  [ "$nb_margin" -ge 500 ] && ok "B3 NEXT 余量 ${nb_margin} B ≥ 500" \
+    || skip "B3 NEXT 余量仅 ${nb_margin} B（< 500）—— 下次追加前先下沉一段，别把门撞红"
 
   # B4 指针与开放项没被一起搬走
   grep -q 'INK-§0-20261205-轮次下沉' INDEX.md && ok "B4 INDEX 留指针" || fail "B4 INDEX 缺下沉指针"
