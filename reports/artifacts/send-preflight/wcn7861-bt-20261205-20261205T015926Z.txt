@@ -1,0 +1,124 @@
+# send-preflight receipt
+series: wcn7861-bt-20261205
+date_utc: 20261205T015926Z
+baseline_tag: t86-7.4-rc5
+tree: /tmp/send-preflight-apply-t86-7.4-rc5
+patches: 3
+  0000-cover-letter.patch
+  0001-dt-bindings-Bluetooth-add-schema-for-Qualcomm-WCN786.patch
+  0002-Bluetooth-hci_qca-add-WCN7861.patch
+
+--G1 mode: cumulative
+===== 0000-cover-letter.patch =====
+--G1 git apply --check
+[ok]   G1 跳过 cover letter（无 diff 体，不可 apply；不是缺陷）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/wcn7861-bt-20261205/0000-cover-letter.patch --tree /tmp/send-preflight-apply-t86-7.4-rc5
+== patch-claim-check: 0000-cover-letter.patch
+== pristine tree: /tmp/send-preflight-apply-t86-7.4-rc5
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+[ok]   G3 跳过 cover letter（checkpatch 对无 diff 的邮件必报『not a unified-diff patch』）
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/wcn7861-bt-20261205/0000-cover-letter.patch
+== patches/upstream/wcn7861-bt-20261205/0000-cover-letter.patch
+   subject: Bluetooth: qca: add WCN7861 support
+   长度: 正文 11 行(不含 1 行 trailer) / 最长行 73 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0001-dt-bindings-Bluetooth-add-schema-for-Qualcomm-WCN786.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-t86-7.4-rc5 apply --check patches/upstream/wcn7861-bt-20261205/0001-dt-bindings-Bluetooth-add-schema-for-Qualcomm-WCN786.patch   # 累积（已应用 0 枚）
+[ok]   G1 applies clean on t86-7.4-rc5（累积第 1 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/wcn7861-bt-20261205/0001-dt-bindings-Bluetooth-add-schema-for-Qualcomm-WCN786.patch --tree /tmp/send-preflight-apply-t86-7.4-rc5
+== patch-claim-check: 0001-dt-bindings-Bluetooth-add-schema-for-Qualcomm-WCN786.patch
+== pristine tree: /tmp/send-preflight-apply-t86-7.4-rc5
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-t86-7.4-rc5/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/wcn7861-bt-20261205/0001-dt-bindings-Bluetooth-add-schema-for-Qualcomm-WCN786.patch
+WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+#21: 
+new file mode 100644
+
+total: 0 errors, 1 warnings, 0 checks, 83 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH 1/2] dt-bindings: Bluetooth: add schema for Qualcomm WCN7861" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/wcn7861-bt-20261205/0001-dt-bindings-Bluetooth-add-schema-for-Qualcomm-WCN786.patch
+== patches/upstream/wcn7861-bt-20261205/0001-dt-bindings-Bluetooth-add-schema-for-Qualcomm-WCN786.patch
+   subject: dt-bindings: Bluetooth: add schema for Qualcomm WCN7861
+   长度: 正文 6 行(不含 2 行 trailer) / 最长行 73 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0002-Bluetooth-hci_qca-add-WCN7861.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-t86-7.4-rc5 apply --check patches/upstream/wcn7861-bt-20261205/0002-Bluetooth-hci_qca-add-WCN7861.patch   # 累积（已应用 1 枚）
+[ok]   G1 applies clean on t86-7.4-rc5（累积第 2 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/wcn7861-bt-20261205/0002-Bluetooth-hci_qca-add-WCN7861.patch --tree /tmp/send-preflight-apply-t86-7.4-rc5
+== patch-claim-check: 0002-Bluetooth-hci_qca-add-WCN7861.patch
+== pristine tree: /tmp/send-preflight-apply-t86-7.4-rc5
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-t86-7.4-rc5/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/wcn7861-bt-20261205/0002-Bluetooth-hci_qca-add-WCN7861.patch
+total: 0 errors, 0 warnings, 0 checks, 7 lines checked
+
+"[PATCH 2/2] Bluetooth: hci_qca: add WCN7861" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/wcn7861-bt-20261205/0002-Bluetooth-hci_qca-add-WCN7861.patch
+== patches/upstream/wcn7861-bt-20261205/0002-Bluetooth-hci_qca-add-WCN7861.patch
+   subject: Bluetooth: hci_qca: add WCN7861
+   长度: 正文 8 行(不含 2 行 trailer) / 最长行 73 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+[ok]   G1 累积回退完成（/tmp/send-preflight-apply-t86-7.4-rc5 已恢复 pristine）
+===== G4 mail-rcpt-check =====
+$ python3 scripts/mail-rcpt-check.py --from-send-sh /home/xuqianhui/y700-elden/patches/upstream/wcn7861-bt-20261205/SEND.sh
+OK        marcel@holtmann.org                           250  mail.holtmann.org | 2.1.5 Ok
+OK        luiz.dentz@gmail.com                          250  gmail-smtp-in.l.google.com | 2.1.5 OK 41be03b00d2f7-ce12357aa0fsi5860904a12.64 - gsmtp
+UNKNOWN   linux-bluetooth@vger.kernel.org               554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [183.163.13.23] blocked using zen.spamhaus.org; Lis
+UNKNOWN   brgl@kernel.org                               -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+UNKNOWN   robh@kernel.org                               -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+UNKNOWN   krzk+dt@kernel.org                            -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+UNKNOWN   conor+dt@kernel.org                           -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+UNKNOWN   devicetree@vger.kernel.org                    554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [183.163.13.23] blocked using zen.spamhaus.org; Lis
+UNKNOWN   linux-arm-msm@vger.kernel.org                 554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [183.163.13.23] blocked using zen.spamhaus.org; Lis
+UNKNOWN   linux-kernel@vger.kernel.org                  554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [183.163.13.23] blocked using zen.spamhaus.org; Lis
+UNKNOWN   xiaqinghuan@mail.ustc.edu.cn                  503  smtp.ustc.edu.cn | bad sequence of commands
+== 11 个收件人：OK=2 REJECTED=0 UNKNOWN=9（黑名单 1 条，其中命中 0）==
+   注意：UNKNOWN 不是判据（可能 greylist/网络/代理），别据此改名单。
+[ok]   G4 rcpt check 无 REJECTED
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/wcn7861-bt-20261205
+== 系列 wcn7861-bt-20261205：SEND.sh = patches/upstream/wcn7861-bt-20261205/SEND.sh
+== 列表收件人 4 个：linux-bluetooth@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+[ok]   linux-bluetooth@vger.kernel.org            lore        confirmed  since 2026-12-05
+[ok]   devicetree@vger.kernel.org                 lore        confirmed  since 2026-11-17
+[ok]   linux-arm-msm@vger.kernel.org              lore        confirmed  since 2026-11-27
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：4/4 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 7799074281b958c28c9b9b3c76db0123f18b0b07cd586501b0d07c366556fed0
+PREFLIGHT_OK wcn7861-bt-20261205 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/wcn7861-bt-20261205-20261205T015926Z.txt 20261205T015926Z 7799074281b958c28c9b9b3c76db0123f18b0b07cd586501b0d07c366556fed0

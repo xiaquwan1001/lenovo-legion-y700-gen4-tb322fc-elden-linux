@@ -52,3 +52,15 @@ fork 本身可以留着（不影响上游）；上游模板若自己修了，我
 - **等 1229766 跑完**：绿 ⇒ D8 结项、T106 的「MR 投递前必须绿」解除；红 ⇒ 取新首错再定因（可能是 kernel 侧正式编译错误，与本次 CI 配置无关）。
 - **可选上游贡献**：`mobian-ci.yml` 的 `MOBIAN_CI_PACKAGING_TOOLS` 是通用参数（无产品名、默认值不变），加上 `simple-ci.yml` 的 `-a arm64` 同样是通用修法，可以合成一个 MR 给 `Mobian-team/packaging-tools`（**未投**，需 §7 批准）。
 - 边界：本改动只影响我们自己 fork 的 CI 路径；未触碰 `Mobian-team` 的任何对象（未评论、未建 MR、未改分支）。
+
+## ★2026-12-05 验收（D8 结项）
+
+| 判据 | 读数 | 命令 |
+|---|---|---|
+| 父流水线 | `1229766` **success**（`mobian-sm8750-7.2` @ `064079b8`，12-04T13:38:39Z 收尾） | `GET /projects/120653/pipelines/1229766` |
+| 子流水线（foreign CI） | `1229767` **success**（同 sha，12-04T13:38:38Z） | `GET /projects/120653/pipelines/1229767` |
+| build-arm64-cross | job `10771730` **success**，artifacts `build-arm64-cross_mobian-sm8750-7.2.zip` | `GET /pipelines/1229767/jobs` |
+| **产物（原缺陷判据）** | zip 47 886 637 B / 6 项 / **2 枚 arm64 deb**：`linux-image-7.2-sm8750_7.2.15-1_arm64.deb`（38 554 400 B）、`linux-headers-7.2-sm8750_7.2.15-1_arm64.deb`（9 129 920 B） | `GET /jobs/10771730/artifacts` → `unzip -l` |
+
+⇒ 12-04 的 `dpkg-genbuildinfo: error: binary build with no binary artifacts found` **不再出现**，交叉构建真的产出了 arm64 二进制包。
+台账 `D8` = done（回退路径仍按本文 §3：把 `ci_config_path` 清空即回上游模板）。

@@ -23,7 +23,8 @@
   - WCN7861 **驱动侧 consumer 备料**（1 行 `qcom,wcn7861-bt`，四树 grep 0/0、lore 3/0、patchwork 0）= `reports/wcn7861-bt-driver-20261205.md`。
   - D10 通信（人类 2 条 = M10 Applied `6b032524be1` + aw86927 `Tested-by`）= `reports/d10-monitor-20261205.md`。
   - bot 全扫 64/64、未处理 0（纯覆盖债）= `reports/bot-review-sweep-20261205.md`。
-  - **下一步**：WCN7861 binding+driver 待用户批准后按序投（§7 逐次批准，台账 `D11`）；doctor §46 `wifi-ipv4` 启动早期假红待修（台账 `D10`，`PITFALLS #837`）。
+  - **2026-12-05 用户在场追加**：WCN7861 成对系列**已投**（3 封 250，lore 3/3）= `patches/upstream/wcn7861-bt-20261205/SENT.md`；**M3-DTS 与 M10 均 Applied**（板绑定 `65f5541e` / 板 DTS `ca0eb21c`(v7) / ADSP `6b032524be1`）；Mobian CI（D8）结项（子流水线 success + 2 枚 arm64 deb）。
+  - **下一步**：`D12` v7(已合入) vs v10 2/2 逐 hunk 裁定（发 delta 或不做）；doctor §46 `wifi-ipv4` 启动早期假红已修（`PITFALLS #837`，`D10` done）。
 
 > **★2026-12-03 待测项收口轮（父代理 + 5 lane）**：本轮四件读数各自落档，指针如下（每行一个报告，便于各自复核）。
 > - **D10 人类面 b 轮**（窗 9 h 50 min：人类 1 条 = Mark Brown 指 `audio-graph.yaml` 措辞；GitLab 14 对象零增量；需我方动作 2 条硬待批）= `reports/d10-monitor-20261203-b.md`。
