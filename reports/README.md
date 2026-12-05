@@ -4,14 +4,14 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1152
+- 报告总数：1156
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
-| `upstream` | 52 | `upstream-batch-20261209-20261205.md` |
+| `upstream` | 53 | `upstream-batch-20261209-20261205.md` |
 | `droidloom` | 48 | `droidloom-58-device-20261204.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 27 | `t82-0002-smmu-smr-20261204.md` |
@@ -23,9 +23,9 @@
 | `device` | 17 | `device-reboot-verify-20261205.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
+| `limbus` | 13 | `limbus-keys3-20261205.md` |
 | `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
 | `doc` | 12 | `doc-verify-20261205.md` |
-| `limbus` | 12 | `limbus-keys3-20261205.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `mail` | 12 | `mail-bounce-audit-20261201.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
@@ -39,11 +39,11 @@
 | `stevia` | 9 | `stevia-059-rebase-build-20261203.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
+| `atl` | 8 | `atl-default-arch-20261205.md` |
 | `bot` | 8 | `bot-review-sweep-20261205.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
-| `atl` | 7 | `atl-default-arch-20261205.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
 | `t83` | 7 | `t83-a-class-firmware-swap-20261201.md` |
@@ -127,6 +127,7 @@
 | `comm` | 2 | `comm-track-20261130.md` |
 | `coolapk` | 2 | `coolapk-publish-20261129.md` |
 | `coresight` | 2 | `coresight-subscription-state-20261202.md` |
+| `d10` | 2 | `d10-monitor-20261205-d.md` |
 | `d16` | 2 | `d16-sensorproxy-sync-20261127.md` |
 | `d18` | 2 | `d18-kbd-settings-v1-20261130.md` |
 | `d19` | 2 | `d19-apss-wdt-prep-20261125.md` |
@@ -200,7 +201,6 @@
 | `counts` | 1 | `counts-gate-20261107.md` |
 | `d` | 1 | `d-round-reply-drafts-20261202.md` |
 | `d1` | 1 | `d1-host-side-20261123.md` |
-| `d10` | 1 | `d10-monitor-20261205.md` |
 | `d12` | 1 | `d12-dts-v7-v10-20261205.md` |
 | `d13` | 1 | `d13-gesture-leniency-20261128.md` |
 | `d14` | 1 | `d14-reverse-wiring-20261128.md` |
@@ -426,9 +426,10 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
-## `upstream`（52）
+## `upstream`（53）
 
 - `upstream-batch-20261209-20261205.md` — 上游 12-09 批次备料（第十九轮 lane d，2026-12-05，只读）
+- `upstream-recheck-20261205.md` — 上游到期复核（第二十一轮 lane c，2026-12-05，只读）
 - `upstream-blob-baseline-plan-20261204.md` — blob 基线补齐清单 · `patches/upstream/` 逐系列 BASELINE.tsv 处置计划（2026-12-04，worker lane B2）
 - `upstream-preflight-tree-ref-20261204.md` — preflight G1 基线从系列 BASELINE.tsv 的 tree_ref 推导（任务 B1，2026-12-04）
 - `upstream-rebase-gates-20261204.md` — `patches/upstream/rebase-20261204/` 7 枚 rebase 件：四道门逐枚读数 + 可发判定（B2，2026-12-04，第九轮 lane B）
@@ -775,6 +776,22 @@
 - `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
 - `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
 
+## `limbus`（13）
+
+- `limbus-keys3-20261205.md` — limbus 剩余三键单变量矩阵（2026-12-05，第二十轮 lane a，**三键全阴性**）
+- `limbus-libbinder-surface-20261205.md` — limbus `libbinder` 内容面单变量实验（2026-12-05，第二十一轮 lane a）——**该面不可用此法测（中性化后 cell 起不来），已按预案立刻回滚**
+- `limbus-single-key-20261205.md` — T57 单键实验（第十九轮 lane a）：只改 `ro.product.name` ⇒ **阴性**，属性面这条键被削弱
+- `limbus-t57-next-20261205.md` — T57 第十八轮 lane d — limbus AppSealing 启动调查（属性面 / maps 面 / 子进程面，只读取证 + 单变量实验设计）
+- `limbus-appsealing-root-bypass-20261202.md` — Research: Limbus Company × AppSealing 2.35.1 `Root_Detection=1`（ErrCode 20059）在 droidloom cell 里的绕过/解决面
+- `limbus-appsealing-20261129.md` — Limbus Company（安卓版）在 droidloom 下启动即被 AppSealing 杀掉 —— 定因与通路（2026-11-29）
+- `limbus-hkr-fields-20261129.md` — Limbus AppSealing 取证字段考古 + 宿主 bind-mount 分类（2026-11-29，G lane 只读）
+- `limbus-logo-exit-20261129.md` — Limbus Company（安卓）「看到 logo 动画后退出」—— 精确时间线、分层证据与假说裁决（2026-11-29，lane M）
+- `limbus-mounts-experiment-20261129.md` — Limbus mounts 假说判决实验（2026-11-29，lane I2 重派版）
+- `limbus-prop-experiment-20261129.md` — limbus prop 伪装实验（2026-11-29 12:3x–12:5xCST）：6 个键全部生效，但引入 PM 解析副作用
+- `limbus-selinux-enforcing-20261129.md` — Limbus 线下一步：SELinux enforcing 单变量 —— 结论 = 本栈上不可行，无宿主侧开关（2026-11-29）
+- `limbus-syscall-20261129.md` — Limbus AppSealing 判据「系统调用层」取证（内核 kprobe 观测，2026-11-29，设备 lane H）
+- `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
+
 ## `phoc`（13）
 
 - `phoc-059-rebase-device-20261203.md` — phoc 0.59.0-rebase 件上机（T92，2026-12-03）
@@ -805,21 +822,6 @@
 - `doc-slim-20261102.md` — 文档精简 / 清理 / 修正审计（2026-11-02，只出报告，不改正文）
 - `doc-trim-20261102.md` — 文档精简执行报告（2026-11-02，搬家类 P2 + 剩余 P1 落地）
 - `doc-mail-audit-20261101.md` — 文档一致性审计 + 邮件分诊（2026-11-01，只读 lane）
-
-## `limbus`（12）
-
-- `limbus-keys3-20261205.md` — limbus 剩余三键单变量矩阵（2026-12-05，第二十轮 lane a，**三键全阴性**）
-- `limbus-single-key-20261205.md` — T57 单键实验（第十九轮 lane a）：只改 `ro.product.name` ⇒ **阴性**，属性面这条键被削弱
-- `limbus-t57-next-20261205.md` — T57 第十八轮 lane d — limbus AppSealing 启动调查（属性面 / maps 面 / 子进程面，只读取证 + 单变量实验设计）
-- `limbus-appsealing-root-bypass-20261202.md` — Research: Limbus Company × AppSealing 2.35.1 `Root_Detection=1`（ErrCode 20059）在 droidloom cell 里的绕过/解决面
-- `limbus-appsealing-20261129.md` — Limbus Company（安卓版）在 droidloom 下启动即被 AppSealing 杀掉 —— 定因与通路（2026-11-29）
-- `limbus-hkr-fields-20261129.md` — Limbus AppSealing 取证字段考古 + 宿主 bind-mount 分类（2026-11-29，G lane 只读）
-- `limbus-logo-exit-20261129.md` — Limbus Company（安卓）「看到 logo 动画后退出」—— 精确时间线、分层证据与假说裁决（2026-11-29，lane M）
-- `limbus-mounts-experiment-20261129.md` — Limbus mounts 假说判决实验（2026-11-29，lane I2 重派版）
-- `limbus-prop-experiment-20261129.md` — limbus prop 伪装实验（2026-11-29 12:3x–12:5xCST）：6 个键全部生效，但引入 PM 解析副作用
-- `limbus-selinux-enforcing-20261129.md` — Limbus 线下一步：SELinux enforcing 单变量 —— 结论 = 本栈上不可行，无宿主侧开关（2026-11-29）
-- `limbus-syscall-20261129.md` — Limbus AppSealing 判据「系统调用层」取证（内核 kprobe 观测，2026-11-29，设备 lane H）
-- `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
 
 ## `m3`（12）
 
@@ -986,6 +988,17 @@
 - `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
 - `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
 
+## `atl`（8）
+
+- `atl-default-arch-20261205.md` — ATL 默认档：`native_window.c` 两 hunk 校验落地 + 5 枚默认档全部 `5-window`（2026-12-05，第二十轮 lane b）
+- `atl-gles-surface-20261205.md` — ATL 真墙②（GLES/SurfaceView）：判据假阳性已修，gles3jni 前进到 5-window/ran_ok —— 2026-12-05 第十八轮 lane c
+- `atl-native-wrap-20261205.md` — ATL 真墙①：原生库 wrap/导出表（T105 §3 P2 前置，2026-12-05 第十六轮 lane d）
+- `atl-opensles-20261205.md` — ATL T107：OpenSLES 面（thin shim + 沙箱挂载 + 矩阵 + `--net` 语义），2026-12-05 第十七轮 lane a
+- `atl-opensles-standalone-20261205.md` — ATL OpenSLES：上游 `libopensles-standalone` 自编 + 与 shim 对照（2026-12-05，父代理续做）
+- `atl-p2-sandbox-20261205.md` — ATL P2：bwrap 沙箱 + `.desktop` 桌面集成（2026-12-05，第十六轮 lane c）
+- `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
+- `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
+
 ## `bot`（8）
 
 - `bot-review-sweep-20261205.md` — 机器人评审全扫 · 2026-12-05（第十五轮 lane b，只读常设全扫）
@@ -1029,16 +1042,6 @@
 - `wl2868c-v2-20261029.md` — wl2868c 驱动系列 v2 重生成（备料，不投递）— 2026-10-29
 - `wl2868c-20261028.md` — wl2868c binding（M4-1）重生成与 v2 投递 — 2026-10-28
 - `wl2868c-driver-20261028.md` — wl2868c 驱动本体：基线与上游可接受性 — 2026-10-28
-
-## `atl`（7）
-
-- `atl-default-arch-20261205.md` — ATL 默认档：`native_window.c` 两 hunk 校验落地 + 5 枚默认档全部 `5-window`（2026-12-05，第二十轮 lane b）
-- `atl-gles-surface-20261205.md` — ATL 真墙②（GLES/SurfaceView）：判据假阳性已修，gles3jni 前进到 5-window/ran_ok —— 2026-12-05 第十八轮 lane c
-- `atl-native-wrap-20261205.md` — ATL 真墙①：原生库 wrap/导出表（T105 §3 P2 前置，2026-12-05 第十六轮 lane d）
-- `atl-opensles-20261205.md` — ATL T107：OpenSLES 面（thin shim + 沙箱挂载 + 矩阵 + `--net` 语义），2026-12-05 第十七轮 lane a
-- `atl-opensles-standalone-20261205.md` — ATL OpenSLES：上游 `libopensles-standalone` 自编 + 与 shim 对照（2026-12-05，父代理续做）
-- `atl-p2-sandbox-20261205.md` — ATL P2：bwrap 沙箱 + `.desktop` 桌面集成（2026-12-05，第十六轮 lane c）
-- `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
 
 ## `camera`（7）
 
@@ -1590,6 +1593,11 @@
 - `coresight-subscription-state-20261202.md` — `coresight@lists.linaro.org` 订阅定因：点完邮件确认，主页仍 non-member（2026-12-02）
 - `coresight-list-subscribe-20261127.md` — 订阅 `coresight@lists.linaro.org` —— 网页操作指引（2026-11-27 晚，人工接手）
 
+## `d10`（2）
+
+- `d10-monitor-20261205-d.md` — D10 通信窗口监控（第二十一轮 lane c，2026-12-05，只读）
+- `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
+
 ## `d16`（2）
 
 - `d16-sensorproxy-sync-20261127.md` — D16 收尾：把「传感器出数后再起 iio-sensor-proxy」固化成单元（2026-11-27 晚，父代理上机）
@@ -1922,10 +1930,6 @@
 ## `d1`（1）
 
 - `d1-host-side-20261123.md` — D1 主机侧：hexagonrpcd 不进构建器 + 时间基线自愈（2026-11-23）
-
-## `d10`（1）
-
-- `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
 
 ## `d12`（1）
 

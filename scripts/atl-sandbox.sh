@@ -136,7 +136,10 @@ attribute() {
   nw="$(cnt 'android\.webkit\.WebView|WebViewFactory|ChromiumWebViewDelegate|WebViewLoader' "$log")"
   # 与 atl-run.sh 同步（2026-12-05）：GSK/GTK 的 `vkQueuePresentKHR(): … (VK_SUBOPTIMAL_KHR)` 是良性
   # 呈现提示，不清掉会把带原生库的 APK 一律误判成 vulkan（`swapchain` 命中）。
-  nv="$(LC_ALL=C grep -avE 'VK_SUBOPTIMAL_KHR|vkQueuePresentKHR' "$log" \
+  # 2026-12-05 第二十一轮收口补：GSK 在宿主显存紧张时会打 `Gdk-WARNING **: Vulkan: Loader Message:
+  # terminator_CreateDevice … vkCreateDevice … VK_ERROR_INITIALIZATION_FAILED`，App 照常出窗；
+  # 按「谁打印的」整行剥掉（App 行从不带 Gdk-/Gtk- 前缀）。
+  nv="$(LC_ALL=C grep -avE 'VK_SUBOPTIMAL_KHR|vkQueuePresentKHR|Gdk-WARNING|Gtk-WARNING' "$log" \
         | LC_ALL=C grep -acE 'vkCreate[A-Za-z]*|VK_ERROR_[A-Z_]+|libvulkan\.so|vkGetPhysicalDevice|swapchain' 2>/dev/null || true)"
   nv=$((nv + 0))
   # 与 atl-run.sh 同步（2026-12-05 第十八轮 lane c）：GLThread 的 `waiting … mHaveEglContext: false …

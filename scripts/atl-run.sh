@@ -113,7 +113,10 @@ attribute() {
   # GSK/GTK 自己会打 `vkQueuePresentKHR(): … (VK_SUBOPTIMAL_KHR)`：那是**良性**呈现提示
   # （窗口照常出、App 照常跑），2026-12-05 第十七轮实测：不清掉它会把 gles3jni/sdl2/tunnel
   # 一律误判成 vulkan 归因（`swapchain` 命中）。故 vulkan 计数在过滤后的行上做。
-  nv="$(grep -avE 'VK_SUBOPTIMAL_KHR|vkQueuePresentKHR' "$log" \
+  # 2026-12-05 第二十一轮收口补：`(android-translation-layer:N): Gdk-WARNING **: Vulkan: Loader
+  # Message: terminator_CreateDevice … vkCreateDevice … VK_ERROR_INITIALIZATION_FAILED` 也是 GSK
+  # 打印的（宿主显存紧张时必现，App 照常出窗），按「谁打印的」整行剥掉（App 行从不带 Gdk-/Gtk- 前缀）。
+  nv="$(grep -avE 'VK_SUBOPTIMAL_KHR|vkQueuePresentKHR|Gdk-WARNING|Gtk-WARNING' "$log" \
         | grep -acE 'vkCreate[A-Za-z]*|VK_ERROR_[A-Z_]+|libvulkan\.so|vkGetPhysicalDevice|swapchain' || true)"
   # GLThread 的 `waiting … mHaveEglContext: false mHaveEglSurface: false mWaitingForSurface: true` 是
   # **surface 到手之前的正常等待态**（gles3jni 在 surfaceCreated 之前连打 3~4 行，随后就 egl createSurface
