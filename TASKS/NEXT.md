@@ -15,6 +15,8 @@
 - **内核基线**：`clean/base`（= vk64 内核源 `d02658e63`，tag `baseline/clean-base`）为唯一功能基线；分界与旧树处置见归档。
 - **boot_b 形态 / 上机纪律 / 归因分层**：只在 `DEVICE/README.md` §1.1、`PITFALLS` #3/#115 维护，本文件不复述。
 
+> **📚 第二十六轮（3 lane：limbus 通道收窄 / 文档下沉 / ATL 音频判据）指针见 `reports/doc-trim4-20261205.md` §2。**
+
 > **★2026-12-05 第十五轮 → 第二十五轮（一天 11 轮）的逐轮叙事已逐字下沉**（原 `TASKS/NEXT.md` 20–84 行，零删改）→ `sessions/2026-12-05-§4-轮次叙事下沉.md`；抽段区间、sha 对与回滚见 `reports/doc-trim4-20261205.md`。本节只留开放项与指针。
 
 **12-05 收口后仍开放的项（短表；一行 = 现口径 + 指针；逐轮过程全文在上面那行指针里）**
@@ -24,7 +26,7 @@
 | **T108** | **前提被推翻并收口**：ATL 输入无 ABI 缺陷（App 只用 `AMotionEvent_*`/`AInputEvent_*` 访问器）；同轮音频改判 **audible** | `reports/atl-input-r25-20261205.md` · `scripts/atl-audio-probe.sh` |
 | **T105** | ATL 线在跑：默认档 5 枚全 `5-window ran_ok`、真墙①②③已跨过；剩 Unity `0xd8`（守卫只改死法、不改寿命） | `TASKS/next/T105.md` · `reports/atl-capability-r22-20261205.md` |
 | **T57** | limbus/AppSealing：属性面 + 三键 + `libbinder` 内容面 + syscall 面都取到证，**仍未给「如何过」**；syscall 面判「未观测通道命中」 | `TASKS/next/T57.md` · `reports/limbus-syscall-r24-20261205.md` |
-| **WCN7861（D14）** | v3 备料就绪但**未发**（12-06 解禁轮再投）；v2 的 CI 三项 FAIL 全是样式/元数据 | `patches/upstream/wcn7861-bt-v3-20261205/` · `reports/wcn7861-bt-ci-20261205.md` |
+| **WCN7861（D14）** | **v3 冻结不发**（2026-12-05 维护者 Krzysztof Kozlowski 点名「同日多版」；解冻三条件见其 README）；频率已成硬门（G8/rate_gate/门 2） | `patches/upstream/wcn7861-bt-v3-20261205/` · `reports/wcn7861-bt-ci-20261205.md` |
 | **T82** | binding 台账按可修性重分档 45 行；6 枚 `examples:` 排序补丁走 `patches/local/`（不进上游） | `TASKS/next/T82.md` · `reports/t82-binding-batch-r24-20261205.md` |
 | **D10 / bot 两面** | 常设：窗 3h47m 人类增量 0；`scripts/mailctl.py` 的 IMAP SEARCH `OR` 真 bug 已修（selftest 9→23） | `TASKS/dim/D10.md` · `reports/mailctl-search-fix-20261205.md` |
 

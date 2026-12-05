@@ -77,7 +77,13 @@
 > **📚 2026-12-05 全天轮次的逐轮叙事已逐字下沉**（原 `INDEX.md` 77–145 行）→ `archive/topics/INDEX-§0-20261205-轮次下沉.md`
 > （本仓内简称 **`INK-§0-20261205-轮次下沉`**＝第二十六轮 lane b 门 B4 的 grep 串，改名请同步 `gates/_common.sh`）；零删改，抽段区间 / sha 对 / 回滚见 `reports/doc-trim4-20261205.md`。当日读数查那里，**不要据此判现状**。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-05 22:5x CST（第二十五轮收口，2 lane，gate a/b 全 rc=0））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-06 00:0x CST（第二十六轮收口，3 lane，gate a/b/c 全 rc=0））
+> **第二十六轮（3 lane，父代理独立复跑 + 造坏对照）**：
+> ① limbus：非属性通道收窄成 **14 行判决矩阵**（6 in-window / 7 out / 1 undecided），`reports/limbus-channels-r26-20261205.md`、`TASKS/next/T57.md`。
+> ② 文档：12-05 轮次叙事逐字下沉 ⇒ INDEX 112131→79671 B、NEXT 98682→54957 B（零丢失复核），`reports/doc-trim4-20261205.md`。
+> ③ ATL：音频判据常态化为矩阵列（tunnel audible RMS=4632.3）、MediaCodec 判「整块未构造」，`reports/atl-audio-matrix-r26-20261205.md`。
+> ④ 发信：**频率硬门**（PITFALLS #847）三处接线；WCN7861 v3 **冻结不发**，`reports/send-rate-limit-20261205.md`。
+
 
 > **最近一轮摘要（第二十五轮 2026-12-05 22:5x；更早各轮的逐字叙事在上面那行指针里）**
 > ① **T108 前提被推翻并收口**：ATL 输入**没有** ABI 缺陷 —— App 只用 `AMotionEvent_*`/`AInputEvent_*` 访问器、不读结构体；「跳表只认 6..13」是索引=`type` 读错（1/2/3 = Down/Up/Move）⇒ `reports/atl-input-r25-20261205.md`、PITFALLS #844/#845/#846。

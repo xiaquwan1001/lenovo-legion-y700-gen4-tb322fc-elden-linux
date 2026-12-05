@@ -3,7 +3,7 @@
 | lane | 状态 | 父代理独立复核 | 读数 |
 |---|---|---|---|
 | a limbus 通道收窄 | ✅ 交付 | `gate.sh --lane a` **rc=0**（14/14 ok）；阴性对照「改坏 verdict 取值 ⇒ rc=1（A2 1 行 verdict 越界）」 | 矩阵 14 行 = 6 in-window / 7 out-of-window / 1 undecided；hackTime 47/49/47/81/87/89 ms（只读取回 6 份 `.hkr`）；NEG phoc hits 0（沿用 r24 §6）；锁窗 22:56:50–22:56:56 CST |
-| b 文档轮次下沉 | ⏳ 在跑 | — | 基线 INDEX 112 131 B / NEXT 98 682 B / 超长行 38 450 B |
+| b 文档轮次下沉 | ✅ 交付 | `gate.sh --lane b` **rc=0**；**逐行零丢失复核**（不信任子代理给的区间）：下沉件里「非原件行」**0**、原文件被删的 **58(INDEX)/188(NEXT) 行全部**在 sink 出现；7 段 sha 对逐条相符 | INDEX **112 131 → 80 374 B**、NEXT **98 682 → 54 957 B**、INDEX 超长行 **38 450 → 19 051 B**；`check-progress-counts --selftest` / `doc-assets` / `docs-health` / `doctor --staged-fast` 全绿；无 md 整件删除；孤儿名单 `out/doc-trim4/sessions-orphans.tsv` |
 | c ATL 音频判据+MediaCodec | ✅ 交付（父代理改 1 处数字 + 1 处门判据） | `gate.sh --lane c` **rc=0**；造坏对照：把唯一 `audio=audible` 行改成 `silent` ⇒ **rc=1**（修门后才红，见下） | 矩阵 6 行 / ran_ok=5；tunnel **audio=audible RMS=4632.3**（peak 32768 / ratio 0.0569，parec + 专用 null-sink + `--tap`）；`--self-test` **PASS=9 FAIL=0（5 NEG）**；MediaCodec **present 23（stub 14 / 真实现 9）: missing 9** ⇒ 判「整块未构造」；基线两前缀 md5 前后一致 |
 
 ## a 的复核锚点（父代理亲验，非子代理自报）
@@ -23,3 +23,9 @@
 2. **门自身太宽（新 PITFALLS #848）**：C4 初版 `grep -qi audible` 会命中 `audio_note` 里的 `AUDIBLE_RMS=200`，
    把唯一 audible 行改成 silent 仍判绿 ⇒ 改为「按表头列名取 `audio` 列字面值 == audible 且同行 `attribution == ran_ok`」；
    重跑：造坏 **rc=1**、恢复 **rc=0**。
+
+## b 的复核（父代理）
+- 独立算法：把 `git show HEAD:INDEX.md` / `TASKS/NEXT.md` 与下沉件做**多重集比对** ⇒ 下沉件 0 行非原件；被删行 0 行未进 sinks。
+- 新增行只有「指针 / 本轮摘要 / 开放项短表」：INDEX 8 行、NEXT 14 行（逐条看过内容）。
+- 我自己同步 §0 摘要时 FIRST 把 NEXT 推到 **55 251 B**（撞回门限 55 000）⇒ 已压缩成一行指针（54 957 B）后重跑门 rc=0 —— 记录在案，说明门在看我自己的改动。
+- 过时行更正：NEXT 短表原写「WCN7861 v3 备料就绪但未发（12-06 解禁轮再投）」，与同日裁定（**冻结不发**）矛盾，已改。
