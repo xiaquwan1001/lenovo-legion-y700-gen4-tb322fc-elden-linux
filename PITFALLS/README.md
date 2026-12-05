@@ -516,3 +516,4 @@
 | 475 | **#845 向 ATL 的全部 pipe 盲写事件 ⇒ 污染 looper/命令管道，造出「热循环 + 反复 attach」的假象** | [845](sessions/845-向ATL全部pipe盲写事件会污染looper-只写attachLooper的输入管道.md) <!-- created=2026-12-05, last=2026-12-05 --> |
 | 476 | **#846 vscreen 下自动点击用 xdotool（XTEST），swaymsg/wlrctl 无效；首次点击常被焦点吞** | [846](sessions/846-vscreen下自动点击用xdotool-XTEST-swaymsg-wlrctl无效.md) <!-- created=2026-12-05, last=2026-12-05 --> |
 | 477 | **#847 同一 UTC 日给同一收件人域重投新版本 ⇒ 维护者当面点名；预检/批准/发送三道门都不判频率** | [847](sessions/847-同一UTC日给同一收件人域重投新版本.md) <!-- created=2026-12-05, last=2026-12-05 --> |
+| 478 | **#848 判据正则太宽：`grep -qi audible` 命中备注里的 `AUDIBLE_RMS` ⇒ audible 行改成 silent 仍判绿** | [848](sessions/848-判据正则太宽-备注里的AUDIBLE_RMS让silent也算audible.md) <!-- created=2026-12-05, last=2026-12-05 --> |
