@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1172
+- 报告总数：1173
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -25,10 +25,10 @@
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
+| `atl` | 12 | `atl-audio-r23-20261205.md` |
 | `doc` | 12 | `doc-verify-20261205.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `mail` | 12 | `mail-bounce-audit-20261201.md` |
-| `atl` | 11 | `atl-audio-r23-20261205.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `osk` | 10 | `osk-ui-path-and-candidates-20261203.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
@@ -817,6 +817,21 @@
 - `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
 - `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
+## `atl`（12）
+
+- `atl-audio-r23-20261205.md` — ATL 音频「出声」机判（2026-12-05，第二十三轮 lane c）——T105 能力面 #5
+- `atl-audio-r24-20261205.md` — ATL 音频「真出声」第二轮：OpenSLES shim 升级为真实现 + probe 阻塞点定因（2026-12-05，第二十四轮 lane b）——T105 能力面 #5 / T107 余项
+- `atl-capability-r22-20261205.md` — ATL 能力面（2026-12-05，第二十二轮 lane b）——矩阵 + 一处真实缺口落地：shim 边界守卫
+- `atl-default-arch-20261205.md` — ATL 默认档：`native_window.c` 两 hunk 校验落地 + 5 枚默认档全部 `5-window`（2026-12-05，第二十轮 lane b）
+- `atl-gles-surface-20261205.md` — ATL 真墙②（GLES/SurfaceView）：判据假阳性已修，gles3jni 前进到 5-window/ran_ok —— 2026-12-05 第十八轮 lane c
+- `atl-input-r25-20261205.md` — ATL 输入事件：T108「ABI 失配」前提被推翻 + 音频 probe 达到 audible（2026-12-05，第二十五轮 lane a）
+- `atl-native-wrap-20261205.md` — ATL 真墙①：原生库 wrap/导出表（T105 §3 P2 前置，2026-12-05 第十六轮 lane d）
+- `atl-opensles-20261205.md` — ATL T107：OpenSLES 面（thin shim + 沙箱挂载 + 矩阵 + `--net` 语义），2026-12-05 第十七轮 lane a
+- `atl-opensles-standalone-20261205.md` — ATL OpenSLES：上游 `libopensles-standalone` 自编 + 与 shim 对照（2026-12-05，父代理续做）
+- `atl-p2-sandbox-20261205.md` — ATL P2：bwrap 沙箱 + `.desktop` 桌面集成（2026-12-05，第十六轮 lane c）
+- `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
+- `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
+
 ## `doc`（12）
 
 - `doc-verify-20261205.md` — 文档核实报告 — 2026-12-05 第十八轮 lane b（只读）
@@ -861,20 +876,6 @@
 - `mail-cleanup-20261102.md` — 邮件本地资产清理（2026-11-02）
 - `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
 - `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
-
-## `atl`（11）
-
-- `atl-audio-r23-20261205.md` — ATL 音频「出声」机判（2026-12-05，第二十三轮 lane c）——T105 能力面 #5
-- `atl-audio-r24-20261205.md` — ATL 音频「真出声」第二轮：OpenSLES shim 升级为真实现 + probe 阻塞点定因（2026-12-05，第二十四轮 lane b）——T105 能力面 #5 / T107 余项
-- `atl-capability-r22-20261205.md` — ATL 能力面（2026-12-05，第二十二轮 lane b）——矩阵 + 一处真实缺口落地：shim 边界守卫
-- `atl-default-arch-20261205.md` — ATL 默认档：`native_window.c` 两 hunk 校验落地 + 5 枚默认档全部 `5-window`（2026-12-05，第二十轮 lane b）
-- `atl-gles-surface-20261205.md` — ATL 真墙②（GLES/SurfaceView）：判据假阳性已修，gles3jni 前进到 5-window/ran_ok —— 2026-12-05 第十八轮 lane c
-- `atl-native-wrap-20261205.md` — ATL 真墙①：原生库 wrap/导出表（T105 §3 P2 前置，2026-12-05 第十六轮 lane d）
-- `atl-opensles-20261205.md` — ATL T107：OpenSLES 面（thin shim + 沙箱挂载 + 矩阵 + `--net` 语义），2026-12-05 第十七轮 lane a
-- `atl-opensles-standalone-20261205.md` — ATL OpenSLES：上游 `libopensles-standalone` 自编 + 与 shim 对照（2026-12-05，父代理续做）
-- `atl-p2-sandbox-20261205.md` — ATL P2：bwrap 沙箱 + `.desktop` 桌面集成（2026-12-05，第十六轮 lane c）
-- `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
-- `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
 
 ## `sensors`（11）
 

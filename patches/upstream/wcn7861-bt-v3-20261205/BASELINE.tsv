@@ -1,0 +1,4 @@
+# wcn7861-bt-v2-20261205 的 pre-image 基线（mainline v7.4-rc5 = t86-7.4-rc5 = fe6ff8d5d675c），与 v1 同树。
+# Bluetooth 件最终进 bluetooth-next；本地无该树克隆 ⇒ 记 mainline 现态，preflight 用显式 --base t86-7.4-rc5。
+# 0001 是新增文件（基线无 pre-image），故只登记 0002 改到的 blob。
+drivers/bluetooth/hci_qca.c	torvalds@v7.4-rc5	158f294c18902a0908a400fae552ed5ad9fe0240

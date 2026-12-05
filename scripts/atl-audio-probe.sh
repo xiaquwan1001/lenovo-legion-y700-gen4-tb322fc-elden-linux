@@ -27,8 +27,10 @@
 #   scripts/atl-audio-probe.sh --self-test          离线自检（不起 vscreen、不建 GUI）：
 #                                                   ① 全 0 静音夹具 ⇒ 必须判 silent（rc=1）
 #                                                   ② 440 Hz 正弦夹具 ⇒ 必须判 audible（rc=0）
-#   scripts/atl-audio-probe.sh --run <apk> [--out DIR] [-t 秒]
-#                                                   真跑：专用 null-sink + vscreen lob-remake + 沙箱
+#   scripts/atl-audio-probe.sh --run <apk> [--out DIR] [-t 秒] [--tap]
+#                                                   真跑：专用 null-sink + vscreen lob-remake + 沙箱；
+#                                                   --tap = 用 xdotool/XTEST 在应用窗口 3x3 网格真实点击
+#                                                   （需要点击才能出声的样本必须带）
 #   选项：-o/--out <目录>（默认 out/atl-audio-r23-20261205）；-t/--timeout <秒>（ATL 运行上限，默认 10）；
 #         --profile <vscreen profile>（默认 lob-remake）
 # 产物：<out>/selftest/{silent,sine}.wav + <out>/selftest/rms.tsv；真跑 <out>/<apk-stem>/{capture.wav,rms.tsv,run.log}
@@ -46,6 +48,7 @@ CAPTURE_SECONDS=14
 SANDBOX="$REPO_ROOT/scripts/atl-sandbox.sh"
 MODE=""
 APK=""
+TAP=0
 # 判据常量（s16 PCM，满量程 32768）
 EPS=32               # 静音门限（单帧 |sample|），约 -60 dBFS
 AUDIBLE_RMS=200      # 整窗 RMS 门限，约 -44 dBFS（底噪 ≈ 0，余量 >> 10 dB）
@@ -145,23 +148,66 @@ PY
   exit 0
 }
 
-# ---- 采集：专用 null-sink 的 monitor（pw-record 优先，parec 兜底） ----
+# ---- 采集：专用 null-sink 的 monitor（parec 优先，pw-record 兜底） ----
+# 顺序是判据的一部分（PITFALLS #841）：本机 pipewire 的 null-sink monitor 没有独立 pw Node，
+# `pw-record --target <sink>.monitor` 会静默回退默认 sink ⇒ 采到桌面声音（假 audible）。
+# parec -d <sink>.monitor 走 pulse 名字解析，精确命中。故 parec 在前。
 capture_start() { # <wav> ⇒ 打印 "recorder_pid capture_kind"
   local wav=$1 kind pid
-  if command -v pw-record >/dev/null 2>&1; then
-    timeout -k 2 "$CAPTURE_SECONDS" pw-record --target "$SINK_NAME.monitor" \
-      --rate 48000 --channels 2 --format s16 "$wav" >/dev/null 2>&1 &
-    pid=$!
-    kind=pw-record
-  elif command -v parec >/dev/null 2>&1; then
+  if command -v parec >/dev/null 2>&1; then
     timeout -k 2 "$CAPTURE_SECONDS" parec -d "$SINK_NAME.monitor" \
       --rate=48000 --channels=2 --format=s16le --file-format=wav "$wav" >/dev/null 2>&1 &
     pid=$!
     kind=parec
+  elif command -v pw-record >/dev/null 2>&1; then
+    timeout -k 2 "$CAPTURE_SECONDS" pw-record --target "$SINK_NAME.monitor" \
+      --rate 48000 --channels 2 --format s16 "$wav" >/dev/null 2>&1 &
+    pid=$!
+    kind=pw-record
   else
-    die_env "pw-record 与 parec 都不存在（宿主采集面缺失）"
+    die_env "parec 与 pw-record 都不存在（宿主采集面缺失）"
   fi
   echo "$pid $kind"
+}
+
+# ---- 交互注入：真实指针点击（xdotool 走 XWayland/XTEST，GTK 当真人事件收） ----
+# 为什么必须：endless-tunnel 只在 PlayTone() 时 Enqueue，进 PlayScene 需要一次按钮点击（
+# 上一轮把「没人点」误判成「ATL 输入 ABI 坏了」，真相见 reports/atl-input-r25-*.md）。
+find_app_window() { # ⇒ 打印 "<wid> <W> <H>"（取面积最大的 android-translation-layer 窗）
+  local w geo W H best="" bestarea=0 bestW=0 bestH=0
+  for w in $(vscreen exec "$PROFILE" -- xdotool search --class android-translation-layer 2>/dev/null); do
+    geo="$(vscreen exec "$PROFILE" -- xdotool getwindowgeometry --shell "$w" 2>/dev/null)" || continue
+    W=$(printf '%s\n' "$geo" | sed -n 's/^WIDTH=//p')
+    H=$(printf '%s\n' "$geo" | sed -n 's/^HEIGHT=//p')
+    [ -n "$W" ] && [ -n "$H" ] || continue
+    # 1x1 的占位窗（GTK/XWayland 辅助窗）不算，必须是真正的应用窗
+    [ "$W" -ge 100 ] && [ "$H" -ge 100 ] || continue
+    if [ $((W * H)) -gt "$bestarea" ]; then bestarea=$((W * H)); best="$w"; bestW=$W; bestH=$H; fi
+  done
+  [ -n "$best" ] && echo "$best $bestW $bestH"
+}
+
+tap_grid_loop() { # <秒>：在应用窗口上按 3x3 网格循环点击，直到超时
+  local dur=$1 t0 wid="" W=0 H=0 xf yf
+  t0=$(date +%s)
+  while [ $(( $(date +%s) - t0 )) -lt "$dur" ]; do
+    if [ -z "$wid" ] || ! vscreen exec "$PROFILE" -- xdotool getwindowgeometry --shell "$wid" >/dev/null 2>&1; then
+      wid=""
+      read -r wid W H <<<"$(find_app_window)"
+      [ -n "$wid" ] && { log "tap：窗口 $wid ${W}x${H}"; echo "found $wid ${W}x${H}" >>"${TAP_LOG:-/dev/null}"; }
+    fi
+    if [ -z "$wid" ] || [ "$W" -le 0 ]; then sleep 1; continue; fi
+    # 中心优先、再向四周加密：很多样本的按钮是居中的一块（如 endless-tunnel 的 Play 按钮
+    # 宽 0.4×屏高 ≈ 屏宽 22%），3x3 的 30%/70% 两列打不中；中心点要重复，因为第一次点击
+    # 常被窗管拿去给窗口焦点、应用收不到（实测首个 tap 只有 MOVE 无 BUTTON）。
+    for p in 50:50 50:50 50:40 50:60 45:50 55:50 50:30 50:70 40:50 60:50 50:20 50:80 20:50 80:50; do
+      xf=${p%%:*}; yf=${p##*:}
+      vscreen exec "$PROFILE" -- xdotool mousemove --window "$wid" $((W * xf / 100)) $((H * yf / 100)) \
+        mousedown 1 sleep 0.12 mouseup 1 >>"${TAP_LOG:-/dev/null}" 2>&1
+      echo "click $wid $((W * xf / 100)) $((H * yf / 100))" >>"${TAP_LOG:-/dev/null}"
+      sleep 0.4
+    done
+  done
 }
 
 # ---- 真跑 ----
@@ -201,11 +247,22 @@ do_run() {
     sleep 1; waited=$((waited + 1))
   done
   log "ATL 启动等待 ${waited}s；开始采集 ${CAPTURE_SECONDS}s（目标 = $SINK_NAME.monitor，非默认 sink）"
+  local tap_pid=""
+  if [ "$TAP" = 1 ]; then
+    if command -v xdotool >/dev/null 2>&1; then
+      # ATL 只跑 TIMEOUT 秒，点击窗口也要在这段时间内：多给 4 s 但不超过采集长度
+      ( tap_grid_loop $(( TIMEOUT + 4 )) ) & tap_pid=$!
+      log "交互注入：--tap 开启（3x3 网格，xdotool/XTEST）"
+    else
+      log "WARN: --tap 但缺 xdotool，跳过交互注入（大概率判 silent）"
+    fi
+  fi
 
   # ③ 采集 + 等沙箱收尾
   local wav="$run_dir/capture.wav"
   read -r rec_pid rec_kind <<<"$(capture_start "$wav")"
   wait "$sand_pid" 2>/dev/null || rc=$?
+  [ -n "$tap_pid" ] && { kill "$tap_pid" 2>/dev/null; wait "$tap_pid" 2>/dev/null || true; }
   wait "$rec_pid" 2>/dev/null || true
   trap - EXIT INT TERM
   pactl unload-module "$mod_id" >/dev/null 2>&1 || true
@@ -239,6 +296,7 @@ while [ $# -gt 0 ]; do
     -h|--help) usage; exit 0 ;;
     --self-test) MODE=selftest; shift ;;
     --run) MODE=run; shift; APK="${1:-}"; shift ;;
+    --tap) TAP=1; shift ;;
     -o|--out) OUT_ROOT="$2"; shift 2 ;;
     -p|--profile) PROFILE="$2"; shift 2 ;;
     -t|--timeout) TIMEOUT="$2"; shift 2 ;;

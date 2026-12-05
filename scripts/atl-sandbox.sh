@@ -48,7 +48,14 @@ set -uo pipefail
 SELF="$(basename "$0")"
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
-ATL_PREFIX="${ATL_PREFIX:-$HOME/.local/atl-20261204}"
+# 前缀探测（2026-12-05 r25）：未显式设 ATL_PREFIX 时，优先用带 libandroid 补丁的 wrap 前缀；
+# 否则会跑旧机器翻译层、得到 native_symbol 一类假阴性（见 PITFALLS #841 的上游坑）。
+if [ -z "${ATL_PREFIX:-}" ]; then
+	for _p in "$HOME/.local/atl-wrap-20261205" "$HOME/.local/atl-20261204"; do
+		[ -x "$_p/bin/android-translation-layer" ] && { ATL_PREFIX="$_p"; break; }
+	done
+	ATL_PREFIX="${ATL_PREFIX:-$HOME/.local/atl-20261204}"
+fi
 ATL_ART_OUT="${ATL_ART_OUT:-$REPO_ROOT/out/atl-20261204/src/art_standalone/out/host/linux-x86}"
 ATL_BIN="$ATL_PREFIX/bin/android-translation-layer"
 ATL_TEST_APKS="${ATL_TEST_APKS:-$REPO_ROOT/out/atl-20261204/src/atl_test_apks}"

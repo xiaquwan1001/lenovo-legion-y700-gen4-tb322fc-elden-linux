@@ -17,6 +17,13 @@
 - **内核基线**：`clean/base`（= vk64 内核源 `d02658e63`，tag `baseline/clean-base`）为唯一功能基线；分界与旧树处置见归档。
 - **boot_b 形态 / 上机纪律 / 归因分层**：只在 `DEVICE/README.md` §1.1、`PITFALLS` #3/#115 维护，本文件不复述。
 
+- **★2026-12-05 第二十五轮（2 lane，gate a/b 全 rc=0；账 = `.pi/plans/2026-12-05-第二十五轮-ATL输入实测-prefix探测-WCN7861v3备料/`）**：
+  - **T108 前提被推翻 + 收口（lane a）**：ATL 输入**没有 ABI 缺陷**——App 只用 `AMotionEvent_*`/`AInputEvent_*` 访问器、不读结构体；
+    上一轮的「跳表只认 6..13」是索引/条件码读错（索引=`type`，`sub 6; ja` 只排 `type>6`，1/2/3 正是 Down/Up/Move）。
+    `atl-audio-probe.sh --run tunnel --tap` = **audible（RMS=4632.4，rc=0）**，无 `--tap` = **silent（RMS=0.0，rc=1）**；
+    工具件：sandbox 默认前缀探测 wrap、probe `--tap`（xdotool/XTEST）+ parec 优先、shim 加 Enqueue 计数（self-test 仍 14/0）⇒ `reports/atl-input-r25-20261205.md`、PITFALLS **#844/#845/#846**
+  - **WCN7861 v3 备料（lane b，未发）**：只改 1/2 subject 加 `Bluetooth:` 前缀 + cover 说明 MAINTAINERS；两枚正文与 v2 逐字节同，
+    `msg-style GREEN`、`SEND.sh --dry-run` 3 封通过 ⇒ `patches/upstream/wcn7861-bt-v3-20261205/`
 - **★2026-12-05 第二十四轮（6 lane，gate a–f 全 rc=0，父代理逐条独立重跑；账 = `.pi/plans/2026-12-05-第二十四轮-limbus-syscall-ATL音频-droidloom-base-T82binding/`）**：
   - **limbus syscall 面（lane a，设备窗）= 「未观测通道命中」**：`/proc/self/maps` openat **19** + maps fd 复读 **1130**（单 tid）/ **1181**（全体 fd 82）；`ptrace` **3**（自瞄 fork 子进程，`NSpid` 实证）；`inotify` 1+1；`/system/build.prop` **0**（属性走 `/dev/__properties__` 86 事件）；另命中 `unshare(CLONE_NEWNS)` 2 + `mount` 15 + `/proc/self/fd` 全表枚举；阴性对照 phoc 通道命中 **0 行**。**口径修正：`Thread-3` 只有 10 个 syscall，不是判定线程 ⇒ 按进程族看**。边界：通道命中 ≠ 判据 ⇒ `reports/limbus-syscall-r24-20261205.md`、`TASKS/next/T57.md`
   - **ATL 音频（lane b）= shim 升级为真实现（机判 audible）+ 端到端阻塞在输入 ABI**：10 符号 + libpulse-simple，`--self-test` **PASS=14 FAIL=0**（S6 真连 null-sink **RMS=3327.2**）；probe 仍 `silent` 的根因 = App 只在 PlayTone 时 Enqueue、进 PlayScene 需点击，而 **ATL `AInputEvent` 24B vs App 期望 ≥44B** ⇒ **新卡 T108**（最小修法包已就绪）⇒ `reports/atl-audio-r24-20261205.md`、`TASKS/next/T105.md`

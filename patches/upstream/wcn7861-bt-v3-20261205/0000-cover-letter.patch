@@ -1,0 +1,40 @@
+From 7471553396b36306b112e5bad5591bccf1b689dc Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 5 Dec 2026 11:35:58 +0800
+Subject: [PATCH v3 0/2] Bluetooth: qca: add WCN7861 support
+
+WCN7861 is a UART-attached Bluetooth controller that speaks the same
+protocol as the WCN7850 but ships its own firmware and PMU rails.  Boards
+therefore describe it with a dedicated compatible instead of reusing
+qcom,wcn7850-bt.
+
+1/2 adds the binding for that compatible, so board devicetrees validate
+and the regulator requirements are checked instead of being skipped as
+unmatched.  2/2 adds the matching entry to hci_qca and reuses
+qca_soc_data_wcn7850; the firmware file names come from the device tree,
+so no separate soc_type is needed.
+
+Changes in v3:
+- 1/2: subject now carries the "Bluetooth: " prefix expected by the
+  subsystem CI.  No other change; 2/2 is unchanged.
+- 1/2: the new binding is covered by the existing Bluetooth subsystem
+  MAINTAINERS entry, so no MAINTAINERS file update is needed.
+
+Qianhui Xu (2):
+  Bluetooth: dt-bindings: qcom,wcn7861-bt: add binding
+  Bluetooth: hci_qca: add WCN7861
+
+ .../net/bluetooth/qcom,wcn7861-bt.yaml        | 72 +++++++++++++++++++
+ drivers/bluetooth/hci_qca.c                   |  1 +
+ 2 files changed, 73 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7861-bt.yaml
+
+---
+*** AI-assistance disclosure ***
+This series was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the checks quoted in the commit messages; the design decisions
+and any errors are the author's.
+
+-- 
+2.53.0

@@ -569,7 +569,13 @@ static SLresult bq_Enqueue(SLBufferQueueItf self, const void *pBuffer, SLuint32 
 	Player *p = PLAYER_BQ(self);
 	SLresult rc = SL_RESULT_SUCCESS;
 	int tail;
+	static unsigned long enq_total;
 	if (!pBuffer || size == 0) return SL_RESULT_PARAMETER_INVALID;
+	{
+		unsigned long n = __sync_add_and_fetch(&enq_total, 1);
+		if (n == 1 || n % 100 == 0)
+			fprintf(stderr, "[opensles-shim] Enqueue #%lu size=%u\n", n, (unsigned)size);
+	}
 	pthread_mutex_lock(&p->mu);
 	if (p->qc >= QCAP) {
 		rc = SL_RESULT_BUFFER_INSUFFICIENT;

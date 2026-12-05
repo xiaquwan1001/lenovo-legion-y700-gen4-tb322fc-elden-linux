@@ -512,3 +512,6 @@
 | 471 | **#841 `pw-record --target <非节点名>` 静默回退默认 monitor ⇒ 音频隔离判据假通过（假 audible / 假 silent 都能出现）** | [841](sessions/841-pw-record-target静默回退默认monitor.md) <!-- created=2026-12-05, last=2026-12-05 --> |
 | 472 | **#842 `pipewire-pulse` 对不存在的 `PULSE_SINK` 静默回退默认 sink ⇒「不存在的 sink」不能当阴性对照** | [842](sessions/842-pipewire-pulse对不存在PULSE_SINK静默回退.md) <!-- created=2026-12-05, last=2026-12-05 --> |
 | 473 | **#843 ftrace 每 CPU 环缓冲提到 256 MB ⇒ 设备硬复位（无关机序列、pstore 空，归因未证）** | [843](sessions/843-ftrace环缓冲256MB致设备硬复位.md) <!-- created=2026-12-05, last=2026-12-05 --> |
+| 474 | **#844 `AInputEvent` 是 opaque：App 只走访问器，不要用结构体布局推断「输入 ABI 失配」** | [844](sessions/844-AInputEvent是opaque-不要用结构体布局推断输入ABI.md) <!-- created=2026-12-05, last=2026-12-05 --> |
+| 475 | **#845 向 ATL 的全部 pipe 盲写事件 ⇒ 污染 looper/命令管道，造出「热循环 + 反复 attach」的假象** | [845](sessions/845-向ATL全部pipe盲写事件会污染looper-只写attachLooper的输入管道.md) <!-- created=2026-12-05, last=2026-12-05 --> |
+| 476 | **#846 vscreen 下自动点击用 xdotool（XTEST），swaymsg/wlrctl 无效；首次点击常被焦点吞** | [846](sessions/846-vscreen下自动点击用xdotool-XTEST-swaymsg-wlrctl无效.md) <!-- created=2026-12-05, last=2026-12-05 --> |

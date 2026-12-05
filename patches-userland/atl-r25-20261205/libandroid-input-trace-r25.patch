@@ -1,0 +1,168 @@
+diff --git a/src/libandroid/input.c b/src/libandroid/input.c
+index 269018c..9e5db63 100644
+--- a/src/libandroid/input.c
++++ b/src/libandroid/input.c
+@@ -2,6 +2,9 @@
+ #include <fcntl.h>
+ #include <stddef.h>
+ #include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
+ #include <unistd.h>
+ 
+ #include <gtk/gtk.h>
+@@ -75,6 +78,16 @@ struct AInputEvent {
+ 
+ typedef void AInputQueue;
+ 
++/* r25 诊断：ATL_INPUT_TRACE=1 时把输入面每个访问器/事件都打到 stderr */
++static int input_trace_enabled(void)
++{
++	static int cached = -1;
++	if (cached < 0)
++		cached = getenv("ATL_INPUT_TRACE") != NULL;
++	return cached;
++}
++#define ITRACE(...) do { if (input_trace_enabled()) fprintf(stderr, "[atl-input] " __VA_ARGS__); } while (0)
++
+ struct ALooper;
+ typedef int (*Looper_callbackFunc)(int fd, int events, void *data);
+ 
+@@ -85,12 +98,14 @@ float AMotionEvent_getAxisValue(const struct AInputEvent *motion_event, int32_t
+ 
+ size_t AMotionEvent_getPointerCount(const struct AInputEvent *motion_event)
+ {
++	ITRACE("getPointerCount -> 1\n");
+ 	return 1; // FIXME
+ }
+ 
+ int32_t AInputEvent_getType(const struct AInputEvent *event)
+ {
+ 	if (event) {
++		ITRACE("getType -> MOTION(%d)\n", AINPUT_EVENT_TYPE_MOTION);
+ 		return AINPUT_EVENT_TYPE_MOTION; // FIXME
+ 	} else {
+ 		return -1;
+@@ -100,15 +115,26 @@ int32_t AInputEvent_getType(const struct AInputEvent *event)
+ int32_t AInputEvent_getSource(const struct AInputEvent *event)
+ {
+ 	if (event) {
++		ITRACE("getSource -> TOUCHSCREEN(0x%x)\n", AINPUT_SOURCE_TOUCHSCREEN);
+ 		return AINPUT_SOURCE_TOUCHSCREEN; // FIXME
+ 	} else {
+ 		return -1;
+ 	}
+ }
+ 
++int32_t AInputEvent_getDeviceId(const struct AInputEvent *event)
++{
++	if (event) {
++		return 0; // FIXME: we don't track input devices, so report the virtual device id
++	} else {
++		return -1;
++	}
++}
++
+ int32_t AMotionEvent_getAction(const struct AInputEvent *motion_event)
+ {
+ 	if (motion_event) {
++		ITRACE("getAction -> %d\n", motion_event->action);
+ 		return motion_event->action;
+ 	} else {
+ 		return -1;
+@@ -118,6 +144,7 @@ int32_t AMotionEvent_getAction(const struct AInputEvent *motion_event)
+ int32_t AMotionEvent_getPointerId(const struct AInputEvent *motion_event, size_t pointer_index)
+ {
+ 	if (motion_event) {
++		ITRACE("getPointerId(%zu) -> 1\n", pointer_index);
+ 		return 1; // FIXME
+ 	} else {
+ 		return -1; // 0?
+@@ -127,6 +154,7 @@ int32_t AMotionEvent_getPointerId(const struct AInputEvent *motion_event, size_t
+ float AMotionEvent_getX(const struct AInputEvent *motion_event, size_t pointer_index)
+ {
+ 	if (motion_event) {
++		ITRACE("getX(%zu) -> %.1f\n", pointer_index, motion_event->x);
+ 		return motion_event->x;
+ 	} else {
+ 		return -1;
+@@ -136,6 +164,7 @@ float AMotionEvent_getX(const struct AInputEvent *motion_event, size_t pointer_i
+ float AMotionEvent_getY(const struct AInputEvent *motion_event, size_t pointer_index)
+ {
+ 	if (motion_event) {
++		ITRACE("getY(%zu) -> %.1f\n", pointer_index, motion_event->y);
+ 		return motion_event->y;
+ 	} else {
+ 		return -1;
+@@ -218,6 +247,9 @@ static gboolean on_event(GtkEventControllerLegacy *self, GdkEvent *event, int in
+ 		case GDK_TOUCH_END:
+ 		case GDK_TOUCH_UPDATE:
+ 			make_touch_event(event, self, &ainput_event);
++			ITRACE("on_event gdk_type=%d x=%.1f y=%.1f action=%d write_fd=%d size=%zu\n",
++				(int)gdk_event_get_event_type(event), ainput_event.x, ainput_event.y,
++				ainput_event.action, input_queue_pipe_fd, sizeof(struct AInputEvent));
+ 			write(input_queue_pipe_fd, &ainput_event, sizeof(struct AInputEvent));
+ 			break;
+ 		default:
+@@ -237,7 +269,8 @@ struct input_queue {
+ void AInputQueue_attachLooper(struct input_queue *queue, struct ALooper *looper, int ident, Looper_callbackFunc callback, void *data)
+ {
+ 	struct android_poll_source *poll_source = (struct android_poll_source *)data;
+-	//printf("AInputQueue_attachLooper called: queue: %p, looper: %p, ident: %d, callback %p, data: %p, process_func: %p\n", queue, looper, ident, callback, poll_source, poll_source ? poll_source->process : 0);
++	fprintf(stderr, "[atl-input] attachLooper queue=%p looper=%p ident=%d callback=%p data=%p process=%p\n",
++		(void *)queue, (void *)looper, ident, (void *)callback, data, poll_source ? (void *)poll_source->process : NULL);
+ 	if (poll_source == NULL)
+ 		return;
+ 	int input_queue_pipe[2];
+@@ -247,15 +280,25 @@ void AInputQueue_attachLooper(struct input_queue *queue, struct ALooper *looper,
+ 	}
+ 	fcntl(input_queue_pipe[0], F_SETFL, O_NONBLOCK);
+ 	ALooper_addFd(looper, input_queue_pipe[0], ident, (1 << 0) /*? ALOOPER_EVENT_INPUT*/, callback, data);
++	fprintf(stderr, "[atl-input] attachLooper pipe r=%d w=%d; g_signal_connect controller=%p\n",
++		input_queue_pipe[0], input_queue_pipe[1], (void *)queue->controller);
+ 	g_signal_connect(queue->controller, "event", G_CALLBACK(on_event), GINT_TO_POINTER(input_queue_pipe[1]));
+ 	queue->fd = input_queue_pipe[0];
+ }
+ 
+ int32_t AInputQueue_getEvent(struct input_queue *queue, struct AInputEvent **outEvent)
+ {
+-	if (read(queue->fd, &fixme_ugly_current_event, sizeof(struct AInputEvent)) == sizeof(struct AInputEvent)) {
++	ITRACE("getEvent enter fd=%d\n", queue ? queue->fd : -1);
++	ssize_t n = read(queue->fd, &fixme_ugly_current_event, sizeof(struct AInputEvent));
++	if (n == (ssize_t)sizeof(struct AInputEvent)) {
+ 		*outEvent = &fixme_ugly_current_event;
++		ITRACE("getEvent read=%zd x=%.1f y=%.1f action=%d\n", n,
++			fixme_ugly_current_event.x, fixme_ugly_current_event.y,
++			fixme_ugly_current_event.action);
+ 		return 0;
++	} else if (n >= 0) {
++		ITRACE("getEvent short/incomplete read=%zd\n", n);
++		return -1;
+ 	} else {
+ 		return -1; // no events or error
+ 	}
+@@ -271,6 +314,15 @@ void AInputQueue_finishEvent(AInputQueue *queue, struct AInputEvent *event, int
+ 	// should we do something here?
+ }
+ 
++int32_t AKeyEvent_getAction(const struct AInputEvent *key_event)
++{
++	ITRACE("getKeyAction -> 0 (stub)\n");
++	/* TODO: we only synthesize touch events (see make_touch_event), so a real
++	 * key event never reaches this; report AKEY_EVENT_ACTION_DOWN (0) just like
++	 * AKeyEvent_getKeyCode reports keycode 0. */
++	return 0;
++}
++
+ int32_t AKeyEvent_getKeyCode(struct AInputEvent *event)
+ {
+ 	/*
+@@ -281,6 +333,7 @@ int32_t AKeyEvent_getKeyCode(struct AInputEvent *event)
+ 	 * to not break Minecraft PE when we actually implement this function.
+ 	*/
+ 
++	ITRACE("getKeyCode -> 0 (stub)\n");
+ 	printf("HACK: getKeyCode stubbed, returning 0!");
+ 	return 0;
+ }
