@@ -1,4 +1,5 @@
 # D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
+> **2026-12-05 精简第二轮**：本主题前序 17 篇已出仓 → `~/elden-cache/trim2/20261205/reports/`（台账 `versions/trim2-20261205.tsv`；回滚 `scripts/trim2-20261205-rollback.sh`）。
 
 > **窗口**：上轮 `reports/comms-track-20261129-c.md` 收口 `2026-11-29T11:5xZ` → 本轮读数 `2026-11-29T22:2xZ`（≈10.5 h）。
 > 本轮文件命名按派工单 `reports/comm-track-20261130.md`（沿革序列为 `reports/comms-track-<date>[-x].md`）。

@@ -1,4 +1,5 @@
 # 磁盘清理执行（2026-11-25，用户授权「只删本项目的冗余垃圾，不动其他 tmp 文件」）
+> **2026-12-05 精简第二轮**：本主题前序 3 篇已出仓 → `~/elden-cache/trim2/20261205/reports/`（台账 `versions/trim2-20261205.tsv`；回滚 `scripts/trim2-20261205-rollback.sh`）。
 
 > 前置：`reports/repo-slim-candidates-20261125.md`（清单）+ `reports/tmp-forensics-20261125.md`（`/tmp` 归属取证）
 > + `reports/build-residue-verify-20261125.md`（`build/` 残渣可重建性）。**本文件记录实际执行与复核结果**。

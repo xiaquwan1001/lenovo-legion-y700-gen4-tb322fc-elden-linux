@@ -1,4 +1,5 @@
 # M8 mdss v5 + 回 sashiko/Konrad（2026-11-14，**已发送**）
+> **2026-12-05 精简第二轮**：本主题前序 4 篇已出仓 → `~/elden-cache/trim2/20261205/reports/`（台账 `versions/trim2-20261205.tsv`；回滚 `scripts/trim2-20261205-rollback.sh`）。
 
 > 触发：v4 投出后收到两条回信（2026-11-13）：
 > - **Konrad Dybcio** 给了 `Reviewed-by`（v4 3/3）；

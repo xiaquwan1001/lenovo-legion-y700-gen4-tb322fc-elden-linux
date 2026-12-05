@@ -1,4 +1,5 @@
 # 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
+> **2026-12-05 精简第二轮**：本主题前序 11 篇已出仓 → `~/elden-cache/trim2/20261205/reports/`（台账 `versions/trim2-20261205.tsv`；回滚 `scripts/trim2-20261205-rollback.sh`）。
 
 > **只读纪律**：本文件是本轮唯一写入；未发信、未回信、未推 MR、未改 `TASKS/`、未 `git commit`。
 > **增量基线** = `reports/comm-triage-20261126-d11.md`（覆盖到 **2026-11-26T05:55Z**）。

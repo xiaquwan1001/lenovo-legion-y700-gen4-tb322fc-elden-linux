@@ -1,0 +1,32 @@
+From 65f5541efa94ef8b505a85d402576e8d0b1338a2 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 26 Nov 2026 13:20:56 +0800
+Subject: dt-bindings: arm: qcom: document the Lenovo Legion Y700 Gen4
+
+The Lenovo Legion Y700 Gen4 is an SM8750 tablet that ships with the
+lenovo,elden board compatible. Add it to the SM8750 section of the
+Qualcomm board binding.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261126052057.1544590-2-xiaqinghuan@mail.ustc.edu.cn
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+---
+ Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index 210b79c2a918b..bb9649f78b5b2 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -1271,6 +1271,7 @@ properties:
+ 
+       - items:
+           - enum:
++              - lenovo,elden
+               - qcom,sm8750-mtp
+               - qcom,sm8750-qrd
+           - const: qcom,sm8750
+-- 
+cgit 1.3.1-korg
+

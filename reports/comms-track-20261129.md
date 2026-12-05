@@ -1,4 +1,5 @@
 # D10 通信跟踪（2026-11-29 06:0x–06:3x CST，只读为主；一处外发已报备）
+> **2026-12-05 精简第二轮**：本主题前序 9 篇已出仓 → `~/elden-cache/trim2/20261205/reports/`（台账 `versions/trim2-20261205.tsv`；回滚 `scripts/trim2-20261205-rollback.sh`）。
 
 > 常设 lane（用户 2026-11-23 定，每轮必派）。本轮**由父代理自跑**：原派的 `mail-io` 子代理卡在读邮箱那一步（无图形会话 ⇒ GNOME keyring 锁，python IMAP 脚本挂住 25 min 无输出），已 `stop` 并按规则 21「同一工单空转即父代理自己做」接手。
 > 口径：**只读**（GET / `gh api` / lore）；唯一外发 = 回复 droidloom `#65`（见 §3，按 AGENTS「默认一律允许 + 发完报备」）。

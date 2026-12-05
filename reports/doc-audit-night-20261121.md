@@ -1,4 +1,5 @@
 # 文档与踩坑精简（D6 lane）— 死指针 / 重复段 / 索引漂移 — 2026-11-21 夜
+> **2026-12-05 精简第二轮**：本主题前序 10 篇已出仓 → `~/elden-cache/trim2/20261205/reports/`（台账 `versions/trim2-20261205.tsv`；回滚 `scripts/trim2-20261205-rollback.sh`）。
 
 **范围**（TASKS §4.0 **D6 文档与踩坑精简**）：只修三类 —— ①死指针 ②重复段 ③索引漂移；
 只改 `INDEX.md` / `TASKS/README.md` / `PITFALLS/README.md`（`PITFALLS/sessions/` 未动）。
