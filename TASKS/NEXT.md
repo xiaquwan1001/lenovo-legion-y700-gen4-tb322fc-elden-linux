@@ -17,6 +17,11 @@
 - **内核基线**：`clean/base`（= vk64 内核源 `d02658e63`，tag `baseline/clean-base`）为唯一功能基线；分界与旧树处置见归档。
 - **boot_b 形态 / 上机纪律 / 归因分层**：只在 `DEVICE/README.md` §1.1、`PITFALLS` #3/#115 维护，本文件不复述。
 
+- **★2026-12-05 第二十三轮（4 lane，gate a–d 全 rc=0，父代理独立重跑；账 = `.pi/plans/2026-12-05-第二十三轮-maps内容面-N5-gmu-ATL音频-上游落点审计/`）**：
+  - **limbus maps 面（lane a）= 不可判定 + 抓到品牌条**：`/vendor/overlay/DroidloomFrameworkDisplayOverlay.apk` + idmap 在 6 份 maps 全文各命中 3 行；旧「0 命中」是小写 grep 漏检 ⇒ **PITFALLS #840**；推理边界写明（有品牌串不足以定罪）⇒ `reports/limbus-maps-content-20261205.md`
+  - **N5 gmu（lane b）= 驱动 quirk**：`GMU_BYTE_OFFSET` 归一化 ⇒ 两个 DT 形态功能等价，**板 DTS 可直接用上游 `0x3d6c000/0x32000`，无需再上机**；latent = legacy SPTPRAC 路径（a8xx 不可达）⇒ `reports/n5-gmu-dt-20261205.md`
+  - **ATL 音频（lane c）= 首次机判 `silent`**：`scripts/atl-audio-probe.sh`（null-sink 采集 + RMS 三态 + 静音反例自检）；tunnel `ran_ok` 但 RMS=0、根因 `SL_RESULT_FEATURE_UNSUPPORTED` ⇒ `reports/atl-audio-r23-20261205.md`
+  - **上游落点审计（lane d）**：10 项 = 还在 8 / 投错 1（camss 漏 Mauro）/ 已被做掉 1（M1-U6）/ 转移 0；lore 403 无判别力 ⇒ 用 vger 索引；明日重发需用户点头 + 申请单 ⇒ `reports/upstream-target-audit-20261205.md`
 - **★2026-12-05 第二十二轮（4 lane，gate a–d 全 rc=0，父代理独立重跑；账 = `.pi/plans/2026-12-05-第二十二轮-limbus如何过-ATL能力面-droidloom61-上游全盘/`）**：
   - **limbus「如何通过」（lane a）= 属性面结案、仍无可用路线**：静态 `.rodata` 明文只剩 ~17 条（键名/su 黑名单运行时解密）；uprobe 抓到 `Thread-3` 读 **6 个 `ro.*` + 7 个非 ro 键**；`ro.build.version.incremental` 单变量阴性（**2 个可见键**，非严格，修正初稿「1 键」说法）；剩余 maps 内容 / 未观测 syscall / libbinder 重编三面**未验证** ⇒ `reports/limbus-appsealing-howto-20261205.md`
   - **ATL 能力面（lane b）= 11 行矩阵 + shim 边界守卫**：非法 mutex 指针早拒（`EINVAL`，+40/−0）⇒ shim 内 SIGSEGV 消除、归因回 libunity；**不改运行寿命**（三档都 `atl_rc=10`、都 `5-window ran_ok`），对照实验证明死法只会后移（0xd8 → 0x150）⇒ `reports/atl-capability-r22-20261205.md`、`patches-userland/atl-20261205-r22/`

@@ -508,3 +508,4 @@
 | 467 | **#837 刚重启就立刻跑 doctor §46 ⇒ `wifi-ipv4` 假红** | [837](sessions/837-刚重启就立刻跑doctor46-wifi-ipv4假红.md) <!-- created=2026-12-05, last=2026-12-05 --> |
 | 468 | **#838 合成器/GSK 自己打的 VK 提示被当成 App 的 Vulkan 失败** | [838](sessions/838-合成器自己打的VK提示被当成App的Vulkan失败.md) <!-- created=2026-12-05, last=2026-12-05 --> |
 | 469 | **#839 GLThread「surface 到手前的正常等待」被当成 GL 失败 ⇒ `gles3jni` 长期判 `3-native/gl`，被误列为「真墙②」** | [839](sessions/839-GLThread等待行被当成GL失败.md) <!-- created=2026-12-05, last=2026-12-05 --> |
+| 470 | **#840 品牌串判据用大小写敏感 grep ⇒ 漏掉 `/vendor/overlay/Droidloom*.apk` 与 idmap 路径，「maps 面 0 命中」假阴性** | [840](sessions/840-品牌串判据大小写敏感漏检.md) <!-- created=2026-12-05, last=2026-12-05 --> |
