@@ -3,7 +3,7 @@
 
 为什么有这个（2026-12-05 事故，维护者当面点名）：
   WCN7861 Bluetooth 系列 **v1 2026-12-05T01:59:45Z** 投出，**v2 2026-12-05T05:00:48Z**（同一 UTC 日、
-  相隔 **3 小时 1 分**）又投一遍。Marcel Holtmann 回信：
+  相隔 **3 小时 1 分**）又投一遍。Krzysztof Kozlowski 回信：
   “v1 was sent three hours before. I think you just keep ignoring our feedback - you were told
    multiple times you send too many versions the same day.”
   ⇒ 现有门（preflight / send-approval）只看**内容**，**完全不看收件人当天已经收过几次**。

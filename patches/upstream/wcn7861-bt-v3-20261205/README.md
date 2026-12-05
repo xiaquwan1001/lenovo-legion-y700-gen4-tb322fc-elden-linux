@@ -32,6 +32,6 @@
 **冻结，不发**（2026-12-05 晚裁定）。原因 = 维护者当面点名：v1 与 v2 同一 UTC 日相隔 3 小时重投（PITFALLS **#847**）。现由 `scripts/send-rate.py` 硬拦：同日 `family:wcn7861-bt` / `holtmann.org` / `linux-bluetooth@vger.kernel.org` 等 8 个频率键已用满 ⇒ `send-preflight` G8、`send-approval --request/--approve`、本目录 `SEND.sh` 门 2 三处同时拒发。
 
 解冻条件（三条都要）：
-1. 先回 Marcel 那封（致歉 + 说明我们已把频率做成硬门），文本草稿 `out/mail-20261205/reply-marcel-rate.md`（**未发**）；
+1. 先回 Krzysztof 那封（致歉 + 说明频率已成硬门）—— **由用户本人发**（2026-12-05 用户裁定）；参考草稿 `out/mail-20261205/reply-marcel-rate.md`（agent 起草，用户自行取舍）；
 2. 与 v2 间隔 ≥ 36 h（不是跨 UTC 日就发）；
 3. v3 只在**有实质 review 需要回应**时投，不为自家 CI 样式项单独重投一版。

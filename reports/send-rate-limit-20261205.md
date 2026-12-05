@@ -1,6 +1,6 @@
 # 发信频率门（send-rate）—— 2026-12-05 事故与机制化
 
-> 触发：维护者 Marcel Holtmann 2026-12-05 回信
+> 触发：维护者 Krzysztof Kozlowski 2026-12-05 回信
 > “v1 was sent three hours before. I think you just keep ignoring our feedback - you were told
 > multiple times you send too many versions the same day.”
 > 本条 = 事故读数 + 判据口径 + 接线位置 + 复现命令；PITFALLS 条目 **#847**。
@@ -66,7 +66,7 @@ $ bash scripts/send-approval.sh --request --series patches/upstream/wcn7861-bt-v
 ## 5. v3 处置裁定（2026-12-05 晚，父代理）
 
 **冻结不发**，写进 `patches/upstream/wcn7861-bt-v3-20261205/README.md` §处置状态。解冻三条件：
-① 先回 Marcel 那封（草稿 `out/mail-20261205/reply-marcel-rate.md`，**未发**）；② 与 v2 间隔 ≥ 36 h；
+① 先回 Krzysztof 那封 —— **用户本人发**（2026-12-05 用户裁定；agent 草稿 `out/mail-20261205/reply-marcel-rate.md` 仅供参考）；② 与 v2 间隔 ≥ 36 h；
 ③ 只在有实质 review 需回应时投，**不再为自家 bluez CI 样式项单独重投一版**。
 
 同时更正一处旧台账错误：v3 的 README 原写「v2 未投」，与 `wcn7861-bt-v2-20261205/SENT.md`（实发 250×3）矛盾，已改。

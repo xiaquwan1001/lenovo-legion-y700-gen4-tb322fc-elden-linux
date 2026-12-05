@@ -127,3 +127,17 @@
   `m8-mdss-v6` 1/3 补 `Acked-by` 后的重投（**不发**）、`nt36536`/`novatek`/`aw88461` 后续版本（**不发**）。
 - 解除条件（需用户明确点头）：本地测试方案落地且至少在 1 个系列上跑通「编译 + 上机 + 判据」全链，再按系列逐个恢复。
 - 非内核面（GNOME GitLab 的 issue/评论/MR）不受本条约束，但仍走「先呈用户全文」。
+
+**★2026-12-05 机械化成硬门（事故驱动；取代本条里的「人肉自律」成分）**
+：WCN7861 同一天相隔 3 h 投 v1→v2，Marcel Holtmann 回「you were told multiple times you send too many
+versions the same day」。⇒ 频率不再靠自律，写成**默认硬门**（PITFALLS **#847**，全账 `reports/send-rate-limit-20261205.md`）：
+- 判据脚本 `scripts/send-rate.py`：键 = **个人地址域** / **邮件列表地址** / **`family:<系列名>`**（剥 `-vN`/`-日期`），
+  **1 次/天**（UTC 日界，`--cap` 可调）；另 `--warn-hours 24` 给跨日冷却 WARN（不拦截）。
+- 台账 `versions/send-log.tsv` **从 `logs/sent-*.txt` 回填**（`--backfill`，幂等）⇒ 不靠人记，漏记也不会让门变绿。
+- 接线三处，任一未过即拒发：`send-preflight.sh` **G8**（默认硬门）/ `send-approval.sh --request` 与 `--approve` 前置
+  `rate_gate()` / `SEND-TEMPLATE.sh` 门 2（发完自动 `--record`）。
+- 现态：WCN7861 **v3 冻结不发**（解冻三条件在其 README）；同日第二版在 12-05 已被三处同时拦住（实测 rc=1）。
+
+**★状态（2026-12-05 用户口头裁决）**：本节的「暂不发邮件」**自 2026-12-06 早上起解除**（恢复正常频率发信）；
+但上面的频率硬门（G8 / rate_gate / 门 2）**继续生效**，且 `send-approval.sh --request` 这道用户核对闸不变。
+单件是否可发仍按 §7 各行的「可发性」判，不由本条放行。
