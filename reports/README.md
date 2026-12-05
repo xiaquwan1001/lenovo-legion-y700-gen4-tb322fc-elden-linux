@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1238
+- 报告总数：1243
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -19,8 +19,8 @@
 | `t82` | 27 | `t82-0002-smmu-smr-20261204.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `mobian` | 23 | `mobian-ci-check-20261204.md` |
-| `bot` | 21 | `bot-review-sweep-20261205.md` |
-| `d10` | 21 | `d10-monitor-20261205.md` |
+| `bot` | 22 | `bot-review-sweep-20261205-b.md` |
+| `d10` | 22 | `d10-monitor-20261205-b.md` |
 | `doc` | 21 | `doc-health-list-20261130.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
@@ -119,6 +119,7 @@
 | `tablet` | 3 | `tablet-night-runner-dryrun-20261031.md` |
 | `todo` | 3 | `todo-next-20261118.md` |
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
+| `atl` | 2 | `atl-native-wrap-20261205.md` |
 | `aw86927` | 2 | `aw86927-series-20261027.md` |
 | `aw88461` | 2 | `aw88461-sashiko-review-20261201.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
@@ -200,6 +201,7 @@
 | `counts` | 1 | `counts-gate-20261107.md` |
 | `d` | 1 | `d-round-reply-drafts-20261202.md` |
 | `d1` | 1 | `d1-host-side-20261123.md` |
+| `d12` | 1 | `d12-dts-v7-v10-20261205.md` |
 | `d13` | 1 | `d13-gesture-leniency-20261128.md` |
 | `d14` | 1 | `d14-reverse-wiring-20261128.md` |
 | `daily` | 1 | `daily-linux-deploy-20261122.md` |
@@ -716,8 +718,9 @@
 - `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
 - `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
 
-## `bot`（21）
+## `bot`（22）
 
+- `bot-review-sweep-20261205-b.md` — 机器人评审全扫 · 2026-12-05（第十六轮 lane b，只读常设全扫）
 - `bot-review-sweep-20261205.md` — 机器人评审全扫 · 2026-12-05（第十五轮 lane b，只读常设全扫）
 - `bot-review-key-migration-20261204.md` — lane c —— bot-review「key 迁移债」收敛（2026-12-04 第十四轮）
 - `bot-review-series-backfill-20261204.md` — 机器人评审 G4：按 patchwork 全量 series 反查（lane D，2026-12-04）
@@ -740,8 +743,9 @@
 - `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
 - `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
-## `d10`（21）
+## `d10`（22）
 
+- `d10-monitor-20261205-b.md` — D10 通信只读巡检 · 2026-12-05 二轮（第十六轮 lane a）
 - `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
 - `d10-monitor-20261204-a.md` — D10 通信只读巡检 · 2026-12-04（a 轮 / 第六轮 lane A）
 - `d10-monitor-20261204-b.md` — D10 通信只读巡检 · 2026-12-04（b 轮 / 第七轮 lane A）
@@ -1635,6 +1639,11 @@
 - `apt-upgrade-applied-20261129.md` — 设备 apt 升级已执行（A 档「安全优先」推荐方案，2026-11-29 晚，父代理）
 - `apt-upgrade-feasibility-20261129.md` — 板子 apt upgrade 可行性（设备侧只读评估，2026-11-29）
 
+## `atl`（2）
+
+- `atl-native-wrap-20261205.md` — ATL 真墙①：原生库 wrap/导出表（T105 §3 P2 前置，2026-12-05 第十六轮 lane d）
+- `atl-p2-sandbox-20261205.md` — ATL P2：bwrap 沙箱 + `.desktop` 桌面集成（2026-12-05，第十六轮 lane c）
+
 ## `aw86927`（2）
 
 - `aw86927-series-20261027.md` — U4：`aw86927` 固件波形能力 5 提交上游系列草案（2026-10-27）
@@ -2008,6 +2017,10 @@
 ## `d1`（1）
 
 - `d1-host-side-20261123.md` — D1 主机侧：hexagonrpcd 不进构建器 + 时间基线自愈（2026-11-23）
+
+## `d12`（1）
+
+- `d12-dts-v7-v10-20261205.md` — D12 逐 hunk 裁定：已合入 v7（`ca0eb21c`）vs 我方 v10 2/2
 
 ## `d13`（1）
 

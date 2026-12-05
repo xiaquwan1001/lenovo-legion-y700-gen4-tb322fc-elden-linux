@@ -1,0 +1,48 @@
+From 0000000000000000000000000000000000000001 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Fri, 5 Dec 2026 10:50:00 +0800
+Subject: [PATCH 1/2] libandroid: add AKeyEvent_getAction
+
+NDK headers declare AKeyEvent_getAction() and native samples call it, but
+libandroid never exported it.  bionic_translation's shim linker resolves a
+library's undefined symbols with dlsym(RTLD_DEFAULT, "bionic_<sym>") first
+and dlsym(RTLD_DEFAULT, "<sym>") second (linker/linker.c:1824 and :1828), so
+a symbol that libandroid does not export is a hard link failure:
+"cannot locate symbol \"AKeyEvent_getAction\"" (linker/linker.c:1875) and
+then "failed to link libgame.so" (linker/linker.c:2929).
+
+libgame.so of ndk_sample_endless_tunnel is the measured case: the symbol is
+the first relocation that fails, so the whole NativeActivity cannot start.
+
+We only synthesize touch events (make_touch_event), so a key event never
+reaches this function; report AKEY_EVENT_ACTION_DOWN (0), in the same spirit
+as AKeyEvent_getKeyCode(), which reports keycode 0.
+
+Fork-local ATL patch; not sent upstream in this round.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ src/libandroid/input.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/src/libandroid/input.c b/src/libandroid/input.c
+--- a/src/libandroid/input.c
++++ b/src/libandroid/input.c
+
+@@ -271,6 +280,14 @@ void AInputQueue_finishEvent(AInputQueue *queue, struct AInputEvent *event, int
+ 	// should we do something here?
+ }
+ 
++int32_t AKeyEvent_getAction(const struct AInputEvent *key_event)
++{
++	/* TODO: we only synthesize touch events (see make_touch_event), so a real
++	 * key event never reaches this; report AKEY_EVENT_ACTION_DOWN (0) just like
++	 * AKeyEvent_getKeyCode reports keycode 0. */
++	return 0;
++}
++
+ int32_t AKeyEvent_getKeyCode(struct AInputEvent *event)
+ {
+ 	/*
+-- 
+2.47.0

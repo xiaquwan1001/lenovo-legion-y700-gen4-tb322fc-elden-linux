@@ -17,6 +17,12 @@
 - **内核基线**：`clean/base`（= vk64 内核源 `d02658e63`，tag `baseline/clean-base`）为唯一功能基线；分界与旧树处置见归档。
 - **boot_b 形态 / 上机纪律 / 归因分层**：只在 `DEVICE/README.md` §1.1、`PITFALLS` #3/#115 维护，本文件不复述。
 
+- **★2026-12-05 第十六轮（5 lane，gate a–e 全 rc=0；账 = `.pi/plans/2026-12-05-ATL-P2沙箱与D12裁定/`）**：
+  - **ATL P2 落地**（用户「至少一个继续 atl 路线」）：`scripts/atl-sandbox.sh`（bwrap：前缀 ro-bind + per-apk 可写区 + 断网需显式 `--net`）+ `scripts/atl-desktop.sh`（`.desktop` 装/卸 + `--residue` rc0/1/2）；`demo_app` 沙箱内 `stage=5-window/ran_ok/window_hit=1`（实渲染截图）、装→卸残留 0；两脚本 `--self-test` 7/8 各含 NEG = `reports/atl-p2-sandbox-20261205.md`。
+  - **ATL 真墙①定因（不是 wrap 表缺一行）**：tunnel 的 `failed to link libgame.so` = **9 枚缺符号**（报错原文被 fake logd 的 INFO 阈值吃掉，需 `ANDROID_LOG_TAGS='*:v'`）；两枚 `libandroid` API 缺口已补（缺项 9→7，`patches-userland/atl-20261205/`），余 7 枚全在 OpenSLES 面 ⇒ 立项 `TASKS/next/T107.md` = `reports/atl-native-wrap-20261205.md`。
+  - **D12 裁定（way 留到下一条会话的那条）**：v10 2/2 相对已合入 v7 只差 2 hunk / +10 −3 行（注释 + `pmic@2f` 4 条 `vin*-supply`，功能差 0 三层取证）⇒ **不发 delta**，折进下一版板 DTS 必含项；台账「3708 vs 4021 B」口径纠正 = v9-0002 vs v10-0002（v7=3741）= `reports/d12-dts-v7-v10-20261205.md`。
+  - **D10 增量**：人类 10 封（给我方 2 = Bjorn 两条 `Applied`，上轮已入账）；sashiko 在刚投的 WCN7861 上 **1×[High]（真）+ 1×[Medium] + 5×[Low]** ⇒ `reports/d10-monitor-20261205-b.md`。
+  - **bot 全扫 rc=2→1**：66 目标 / 未核 38 / 结论 68 / 未处理 7，全部集中在 WCN7861 系列；`[High]` 两次独立判真且**本机板 DTS 也写 `max-speed=<8000000>`**（`build/daily/.../sm8750-lenovo-elden.dts:3042`）⇒ 台账 **D14**（v2 respin，外发需批准）= `reports/bot-review-sweep-20261205-b.md`。
 - **★2026-12-05 第十五轮（5 lane，gate a–e 全 rc=0；账 = `.pi/plans/2026-12-05-第十五轮-门禁拆分与上机复验/`）**：
   - 门禁拆分工具化（`scripts/round-gate-split.sh` + `round-new.sh` 产 split 形态；十四轮 7 lane 拆分前后 rc 7/7 一致）= `reports/round-gate-split-20261205.md`。
   - 双 DM 修复**跨重启成立**（gdm-greeter 84→0、`--quick` 8P/0F/2S）= `reports/device-reboot-verify-20261205.md`。

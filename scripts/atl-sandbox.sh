@@ -1,0 +1,467 @@
+#!/usr/bin/env bash
+# atl-sandbox.sh — T105 P2：把 ATL 跑进 bwrap 沙箱（2026-12-05，第十六轮 lane c）
+#
+# 上游没有隔离层（决策⑦：bwrap 自建，不用 Flatpak），这个脚本只做「包一层沙箱 + 判出窗」，
+# 不碰 ATL 源码、不改 ~/.local/atl-20261204（只 **只读** 绑定它）。
+#
+# 沙箱形状（每一行都是可核对的约束，--dry-run 会把它逐行打出来）：
+#   · 根只来自 --ro-bind /usr /etc（+ /lib /lib64 /bin /sbin 四个 usr 软链），
+#     不绑定宿主 / 根 ⇒ 用户 HOME 整棵树在沙箱里看不见（这不是机密性沙箱，见报告「已知缺口」）；
+#   · ATL 前缀、art 产物、APK 三者 --ro-bind ⇒ 沙箱内对前缀的写入必然 EROFS；
+#   · per-apk 可写目录只有三个：appdata（ANDROID_APP_DATA_DIR）、art-cache（ANDROID_DATA/dex2oat）、
+#     home（沙箱内 HOME），再加一个 per-apk 的 /tmp ⇒ 卸载 = 删这三个目录；
+#   · --dev-bind /dev + --proc /proc（GTK/EGL 要 /dev/dri 与 /proc/self）；
+#   · 宿主 socket 共享：/tmp/.X11-unix（X11）、$XDG_RUNTIME_DIR（wayland socket + dbus + portal）、
+#     vscreen 的 runtime 目录（wayland-1 在 /tmp/vscreen/<profile>/run 下）；
+#   · 网络默认**不隔离**（与 P1 基线可比）；加 --net 才 `--unshare-net`（断网档）。
+#
+# ★ 显示隔离（照 scripts/atl-run.sh 的既有硬约束，2026-12-04 事故后写死）：
+#   外层自己 `env -u WAYLAND_DISPLAY -u DISPLAY` 剥掉宿主桌面变量，只认 vscreen profile（默认 lob-remake），
+#   内层再断言一次：`WAYLAND_DISPLAY` 必须为空、`DISPLAY` 不得等于宿主桌面（默认 :0）。
+#   断言不过 ⇒ 打 `REFUSE` 并 exit 2，一个窗口都不会建。
+#
+# 退出码：0 = ran_ok（生命周期跑到 + 无头屏上真出窗）；1 = 归因到某个失败阶段；2 = 环境不可用
+#          （缺 bwrap/vscreen/ATL/art、APK 不存在、显示隔离断言失败）。
+#
+# 用法：
+#   scripts/atl-sandbox.sh --help
+#   scripts/atl-sandbox.sh --list                       列出 APK 物料（原生库数/ABI）
+#   scripts/atl-sandbox.sh --dry-run <apk> [--net]      只自检 + 打印将执行的 argv（不启 vscreen、不跑 APK）
+#   scripts/atl-sandbox.sh --run <apk> [--net] [-t 秒]  真跑：vscreen exec <profile> 里 bwrap 跑 ATL + 出窗采样
+#   scripts/atl-sandbox.sh --self-test                  离线自检（不建 GUI 窗、不起 vscreen）
+#   选项：-t/--timeout <秒> 单次上限（默认 60）；--net = --unshare-net；-p/--profile（默认 lob-remake）；
+#         --__inner <apk>（内部用）vscreen exec 里重新进入本脚本、真正 bwrap 的那一层
+#
+# 产物：out/atl-p2-20261205/<apk>/ 下 stages.tsv / verdict.txt / bwrap-argv.txt /
+#       raw/{atl.log,inner.log,sway-watch.jsonl} + appdata/ art-cache/ home/ tmp/（可写区，删即净）。
+set -uo pipefail
+
+SELF="$(basename "$0")"
+REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+ATL_PREFIX="${ATL_PREFIX:-$HOME/.local/atl-20261204}"
+ATL_ART_OUT="${ATL_ART_OUT:-$REPO_ROOT/out/atl-20261204/src/art_standalone/out/host/linux-x86}"
+ATL_BIN="$ATL_PREFIX/bin/android-translation-layer"
+ATL_TEST_APKS="${ATL_TEST_APKS:-$REPO_ROOT/out/atl-20261204/src/atl_test_apks}"
+RUNNER="$REPO_ROOT/scripts/atl-run.sh"   # 只读复用它的窗口采样器（--__swaywatch），不改它
+
+PROFILE=lob-remake
+OUT_ROOT="${ATL_P2_OUT:-$REPO_ROOT/out/atl-p2-20261205}"
+TIMEOUT=60
+NET_ISOLATE=0
+MODE=""
+APK=""
+
+die_env() { echo "[env-unavailable] $*" >&2; exit 2; }
+log() { echo "[$SELF] $*"; }
+
+usage() { sed -n '2,39p' "$0" | sed 's/^# \{0,1\}//'; }
+
+# ---- bwrap argv 构造（--dry-run 打印的就是内层真正 exec 的那一串） ----
+bwrap_base_argv() {
+  printf '%s\n' \
+    --die-with-parent --unshare-pid \
+    --ro-bind /usr /usr --ro-bind /etc /etc \
+    --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+    --symlink usr/bin /bin --symlink usr/sbin /sbin \
+    --dev-bind /dev /dev --proc /proc
+  [ "$NET_ISOLATE" = 1 ] && printf '%s\n' --unshare-net
+  return 0
+}
+
+# 需要 SB_TMP / SB_APP_DATA / SB_ART_CACHE / SB_HOME / APK 已定义
+bwrap_run_argv() {
+  bwrap_base_argv
+  printf '%s\n' \
+    --ro-bind "$ATL_PREFIX" "$ATL_PREFIX" \
+    --ro-bind "$ATL_ART_OUT" "$ATL_ART_OUT"
+  # 先铺 /tmp（per-apk），再把 X11 socket / 运行时目录挂回去；APK 的 ro-bind 放在最后，免得被 /tmp 遮住
+  printf '%s\n' --bind "$SB_TMP" /tmp
+  [ -d /tmp/.X11-unix ] && printf '%s\n' --bind /tmp/.X11-unix /tmp/.X11-unix
+  [ -n "${XDG_RUNTIME_DIR:-}" ] && [ -d "${XDG_RUNTIME_DIR:-}" ] \
+    && printf '%s\n' --bind "$XDG_RUNTIME_DIR" "$XDG_RUNTIME_DIR"
+  [ -n "${VSCREEN_RUN_DIR:-}" ] && [ -d "${VSCREEN_RUN_DIR:-}" ] \
+    && printf '%s\n' --bind "$VSCREEN_RUN_DIR" "$VSCREEN_RUN_DIR"
+  printf '%s\n' \
+    --ro-bind "$APK" "$APK" \
+    --bind "$SB_APP_DATA" "$SB_APP_DATA" \
+    --bind "$SB_ART_CACHE" "$SB_ART_CACHE" \
+    --bind "$SB_HOME" "$SB_HOME" \
+    --setenv HOME "$SB_HOME" \
+    -- "$ATL_BIN" "$APK"
+}
+
+print_argv() { printf '  bwrap'; while IFS= read -r a; do printf ' %q' "$a"; done; printf '\n'; }
+
+# ---- 归因：与 scripts/atl-run.sh 的 cnt()/attribute() 逐字一致（抄写，不改原脚本） ----
+# 抄写而不是抽函数的好处 = 沙箱档与 P1 的 stages.tsv 读数可直接对表；两处若分叉，以 atl-run.sh 为准。
+cnt() { local n; n="$(LC_ALL=C grep -aciE "$1" "$2" 2>/dev/null)"; echo "$((n + 0))"; }
+
+attribute() {
+  local log="$1"
+  local nj nn ng nv nw ns nl nx
+  nj="$(cnt 'ClassNotFoundException|NoClassDefFoundError|NoSuchMethodError|NoSuchFieldError|AbstractMethodError' "$log")"
+  nn="$(cnt 'failed to link lib|Unable to load native library|undefined symbol:|cannot locate symbol|dlopen failed' "$log")"
+  nw="$(cnt 'android\.webkit\.WebView|WebViewFactory|ChromiumWebViewDelegate|WebViewLoader' "$log")"
+  nv="$(cnt 'vkCreate[A-Za-z]*|VK_ERROR_[A-Z_]+|libvulkan\.so|vkGetPhysicalDevice|swapchain' "$log")"
+  ng="$(cnt 'EGL_BAD_|eglCreate[A-Za-z]* failed|eglMakeCurrent failed|gdk_gl_context_make_current\(\) failed|mHaveEglContext: false|GLESv[23]|glGetError|GLUtils' "$log")"
+  ns="$(cnt 'system_server|systemservice|Pending exception |JNI DETECTED ERROR IN APPLICATION|NotificationManager|AccountManager|TelephonyManager|/sys/bus/iio|PackageParser.*(Unable|Unknown element)' "$log")"
+  nl="$(cnt 'onResume - yay!|onWindowFocusChanged - yay!|entering main loop' "$log")"
+  nx="$(cnt 'Fatal signal [0-9]+|SIGSEGV|SIGABRT' "$log")"
+
+  local stage attribution
+  if [ "$nj" -gt 0 ]; then stage=4-framework; attribution=java_class
+  elif [ "$nw" -gt 0 ]; then stage=4-framework; attribution=webview
+  elif [ "$nv" -gt 0 ]; then stage=3-native; attribution=vulkan
+  elif [ "$ng" -gt 0 ]; then stage=3-native; attribution=gl
+  elif [ "$nn" -gt 0 ]; then stage=3-native; attribution=native_symbol
+  elif [ "$ns" -gt 0 ] && [ "$nl" -eq 0 ]; then stage=4-framework; attribution=system_service
+  elif [ "$nl" -gt 0 ] && [ "${ATL_WINDOW_HIT:-0}" -gt 0 ]; then stage=5-window; attribution=ran_ok
+  elif [ "$nl" -gt 0 ]; then stage=4-framework; attribution=ran_nowindow
+  elif [ "$nx" -gt 0 ]; then stage=4-framework; attribution=unclear
+  else stage=2-art-boot; attribution=unclear
+  fi
+  printf '%s\t%s\tjava=%s native=%s gl=%s vulkan=%s webview=%s service=%s lifecycle=%s signal=%s\n' \
+    "$stage" "$attribution" "$nj" "$nn" "$ng" "$nv" "$nw" "$ns" "$nl" "$nx"
+}
+
+# ---- vscreen 小工具（与 atl-run.sh 同形：display 号要自己读回，exec 的 export 只进它自己的 subshell） ----
+vs_display() {
+  local d; d="$(cat "/tmp/vscreen/$PROFILE/display" 2>/dev/null || true)"
+  [ -n "$d" ] || d="$(vscreen status "$PROFILE" 2>/dev/null | sed -n 's/.*DISPLAY=\(:[0-9]*\).*/\1/p' | head -1)"
+  printf '%s' "$d"
+}
+vs_swaysock() {
+  local pid="$1" base="/tmp/vscreen/$PROFILE/run"
+  ls -t "$base/sway-ipc.$(id -u).$pid.sock" 2>/dev/null | head -1
+}
+
+# ---- 内层：vscreen exec 里执行，唯一真正建 bwrap 的地方 ----
+inner_main() {
+  local apk="$1"
+  if [ -n "${WAYLAND_DISPLAY:-}" ]; then
+    echo "REFUSE: 继承了 WAYLAND_DISPLAY=${WAYLAND_DISPLAY}（GTK 会打到用户真实桌面）" >&2
+    exit 2
+  fi
+  if [ -n "${DISPLAY:-}" ] && [ "${DISPLAY}" = "${ATL_HOST_DISPLAY:-:0}" ]; then
+    echo "REFUSE: DISPLAY=${DISPLAY} 是宿主桌面，拒绝建可见窗口" >&2
+    exit 2
+  fi
+  export GDK_BACKEND=x11
+  local req
+  for req in SB_HOME SB_APP_DATA SB_ART_CACHE SB_TMP RAW ATL_BIN ATL_ART_OUT; do
+    [ -n "${!req:-}" ] || die_env "内层缺环境变量 $req（应由外层导出）"
+  done
+  echo "inner: DISPLAY=${DISPLAY:-unset} WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-unset} profile=${VSCREEN_PROFILE:-?} host_display=${ATL_HOST_DISPLAY:-?}"
+  mkdir -p "$SB_HOME" "$SB_APP_DATA" "$SB_ART_CACHE" "$SB_TMP" "$RAW" || die_env "建不了沙箱可写区"
+  local rc=0
+  # 沙箱 argv ⇒ 数组（逐行；不 eval，避免空格/引号二次解释）
+  local -a argv=()
+  while IFS= read -r a; do argv+=("$a"); done < <(bwrap_run_argv)
+  LD_LIBRARY_PATH="$ATL_LD" PATH="$ATL_ART_OUT/bin:$PATH" \
+  ANDROID_DATA="$SB_ART_CACHE" ANDROID_APP_DATA_DIR="$SB_APP_DATA" \
+  timeout -k 5 "$TIMEOUT" bwrap "${argv[@]}" > "$RAW/atl.log" 2>&1 || rc=$?
+  echo "atl_rc=$rc" >> "$RAW/atl.log"
+  exit "$rc"
+}
+
+# ---- 物料清单 ----
+do_list() {
+  [ -d "$ATL_TEST_APKS" ] || die_env "找不到测试 APK 目录: $ATL_TEST_APKS"
+  command -v unzip >/dev/null || die_env "缺 unzip"
+  printf '%-46s %10s %5s  %s\n' APK BYTES N_SO ABIS
+  local f n_so abis
+  for f in "$ATL_TEST_APKS"/*.apk; do
+    n_so="$(unzip -Z1 "$f" 2>/dev/null | grep -c '\.so$')"
+    abis="$(unzip -Z1 "$f" 2>/dev/null | sed -n 's|^lib/\([^/]*\)/.*|\1|p' | sort -u | tr '\n' ',')"
+    printf '%-46s %10s %5s  %s\n' "$(basename "$f")" "$(stat -c%s "$f")" "${n_so:-0}" "${abis%,}"
+  done
+}
+
+# ---- 静态环境自检（--dry-run / --run 共用；dry-run 不启 vscreen） ----
+resolve_apk() {
+  [ -n "$APK" ] || { echo "[usage] 缺 APK 路径（--help）" >&2; exit 2; }
+  case "$APK" in /*) ;; *) APK="$PWD/$APK" ;; esac
+  [ -f "$APK" ] || die_env "APK 不存在: $APK"
+}
+sandbox_paths() {
+  APK_NAME="$(basename "$APK")"
+  STEM="${APK_NAME%.apk}"
+  RUN_DIR="$OUT_ROOT/$STEM"
+  RAW="$RUN_DIR/raw"
+  SB_APP_DATA="$RUN_DIR/appdata"
+  SB_ART_CACHE="$RUN_DIR/art-cache"
+  SB_HOME="$RUN_DIR/home"
+  SB_TMP="$RUN_DIR/tmp"
+  export RAW SB_APP_DATA SB_ART_CACHE SB_HOME SB_TMP
+}
+check_env() {
+  command -v bwrap >/dev/null   || die_env "缺 bwrap（决策⑦ 的沙箱层）"
+  command -v timeout >/dev/null || die_env "缺 timeout"
+  command -v unzip >/dev/null   || die_env "缺 unzip"
+  [ -x "$ATL_BIN" ] || die_env "ATL 二进制不可执行: $ATL_BIN（先 scripts/atl-p0-build.sh --step 4）"
+  [ -d "$ATL_ART_OUT/lib64" ] || die_env "art 产物目录不存在: $ATL_ART_OUT"
+}
+
+do_dry_run() {
+  resolve_apk
+  sandbox_paths
+  check_env
+  log "环境自检 OK：ATL=$ATL_BIN bwrap=$(bwrap --version) profile=$PROFILE"
+  log "沙箱可写区（per-apk）：appdata=$SB_APP_DATA art-cache=$SB_ART_CACHE home=$SB_HOME tmp=$SB_TMP"
+  log "网络隔离：$([ "$NET_ISOLATE" = 1 ] && echo 'unshare-net（断网）' || echo '关（沿用宿主网络）')"
+  log "bwrap argv："
+  bwrap_run_argv | print_argv
+  log "外层将执行：env -u WAYLAND_DISPLAY -u DISPLAY DISPLAY=<profile> vscreen exec $PROFILE -- \\"
+  log "              env -u WAYLAND_DISPLAY DISPLAY=<profile> $0 --__inner $APK"
+  log "（--dry-run 不起 vscreen、不跑 APK、不写任何目录）"
+  exit 0
+}
+
+# ---- 真跑 ----
+do_run() {
+  resolve_apk
+  sandbox_paths
+  check_env
+  command -v vscreen >/dev/null || die_env "找不到 vscreen（没有它就无法在不碰 :0 的前提下判出窗）"
+  [ -x "$RUNNER" ] || die_env "缺窗口采样器 $RUNNER（只读复用，不要改）"
+
+  mkdir -p "$RAW" "$SB_APP_DATA" "$SB_ART_CACHE" "$SB_HOME" "$SB_TMP" || die_env "无法创建输出目录 $RUN_DIR"
+  # 每次清空可写区 ⇒ 读数可复现（要留现场就自己先 cp 走）
+  rm -rf "${SB_APP_DATA:?}"/* "${SB_ART_CACHE:?}"/* "${SB_HOME:?}"/* "${SB_TMP:?}"/* 2>/dev/null || true
+  bwrap_run_argv > "$RUN_DIR/bwrap-argv.txt"
+
+  # headless 屏必须活着（否则没有 WM ⇒ 出窗判据无从谈起）
+  local pidfile="/tmp/vscreen/$PROFILE/sway.pid" spid=""
+  if [ -s "$pidfile" ] && kill -0 "$(cat "$pidfile" 2>/dev/null || echo 0)" 2>/dev/null; then
+    spid="$(cat "$pidfile")"
+  else
+    log "vscreen profile $PROFILE 未起，先 start"
+    vscreen start "$PROFILE" > "$RUN_DIR/vscreen-start.log" 2>&1 || die_env "vscreen start $PROFILE 失败（见 $RUN_DIR/vscreen-start.log）"
+    spid="$(cat "$pidfile" 2>/dev/null || true)"
+  fi
+  [ -n "$spid" ] || die_env "找不到 $pidfile ⇒ 无法在 headless 屏上判窗口"
+  local swayipc; swayipc="$(vs_swaysock "$spid")"
+  [ -n "$swayipc" ] && [ -S "$swayipc" ] || die_env "找不到 profile $PROFILE 的 sway ipc socket ⇒ 出窗判据无从谈起"
+  local vsdisp; vsdisp="$(vs_display)"
+  [ -n "$vsdisp" ] || die_env "读不到 profile $PROFILE 的 display ⇒ 无头屏不可用"
+
+  export ATL_HOST_DISPLAY="${ATL_HOST_DISPLAY:-${DISPLAY:-:0}}"
+  export VSCREEN_PROFILE="$PROFILE"
+  export SWAYSOCK="$swayipc"
+  export TIMEOUT
+  local watch="$RAW/sway-watch.jsonl"
+  : > "$watch"
+  log "跑 $APK_NAME（sandbox=bwrap profile=$PROFILE timeout=${TIMEOUT}s 宿主 DISPLAY=${ATL_HOST_DISPLAY} 已剥离）→ $RUN_DIR"
+
+  # 采样器与 ATL 并行（GTK 建窗异步，跑完再抓树必然是空树）：只读复用 atl-run.sh 的 --__swaywatch
+  env -u WAYLAND_DISPLAY -u DISPLAY DISPLAY="$vsdisp" \
+    vscreen exec "$PROFILE" -- env -u WAYLAND_DISPLAY DISPLAY="$vsdisp" \
+    "$RUNNER" --__swaywatch --__swaywatch-out "$watch" -t "$TIMEOUT" > "$RAW/sway-watch.err" 2>&1 &
+  local wpid=$!
+  env -u WAYLAND_DISPLAY -u DISPLAY DISPLAY="$vsdisp" \
+    vscreen exec "$PROFILE" -- env -u WAYLAND_DISPLAY DISPLAY="$vsdisp" \
+    "$0" --__inner "$APK" > "$RAW/inner.log" 2>&1
+  local run_rc=$?
+  local wait_end=$(( $(date +%s) + 25 ))
+  while [ "$(date +%s)" -lt "$wait_end" ] && ! LC_ALL=C grep -q '^WATCH_DONE$' "$watch" 2>/dev/null; do sleep 1; done
+  wait "$wpid" 2>/dev/null || true
+  log "内层 rc=$run_rc（REFUSE ⇒ 2）"
+
+  if [ "$run_rc" = 2 ] && LC_ALL=C grep -q '^REFUSE' "$RAW/inner.log" 2>/dev/null; then
+    sed 's/^/  /' "$RAW/inner.log" >&2
+    die_env "显示隔离断言失败 ⇒ 未跑 APK（这道闸就是要拦住 :0 泄漏）"
+  fi
+
+  # 出窗判据：采样期间任何一帧出现实窗（带 app_id 或非 swaybg 名字）即命中
+  local window_hit=0 window_hits=""
+  if [ -s "$watch" ]; then
+    window_hits="$(python3 - "$watch" <<'PY'
+import json, sys
+seen = set()
+for line in open(sys.argv[1], encoding='utf-8', errors='replace'):
+    line = line.strip()
+    if not line or line == 'WATCH_DONE':
+        continue
+    try:
+        rec = json.loads(line)
+    except Exception:
+        continue
+    if not isinstance(rec, dict):
+        continue
+    for _typ, aid, nm, pid in rec.get('win', []):
+        a, n = (aid or ''), (nm or '')
+        if a == '' and (n == '' or n == 'swaybg'):
+            continue
+        seen.add((a, n, str(pid)))
+print(';'.join(f'{a}|{n}|{p}' for a, n, p in sorted(seen)))
+PY
+)"
+    [ -n "$window_hits" ] && window_hit=1
+  fi
+
+  local atl_rc attr stage attribution counters
+  # 不锚行首：ART 的日志常以 NUL/无换行收尾，atl_rc 可能黏在最后一行尾部
+  atl_rc="$(LC_ALL=C grep -aoE 'atl_rc=[0-9]+' "$RAW/atl.log" 2>/dev/null | tail -1 | cut -d= -f2)"
+  [ -n "$atl_rc" ] || atl_rc="inner_rc=$run_rc/no-atl-rc"
+  attr="$(ATL_WINDOW_HIT="$window_hit" attribute "$RAW/atl.log")"
+  stage="$(printf '%s' "$attr" | cut -f1)"
+  attribution="$(printf '%s' "$attr" | cut -f2)"
+  counters="$(printf '%s' "$attr" | cut -f3)"
+
+  printf 'apk\tstage\tattribution\tcounters\tatl_rc\tinner_rc\twindow_hit\tsandbox\n' > "$RUN_DIR/stages.tsv"
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\tbwrap\n' "$APK_NAME" "$stage" "$attribution" \
+    "$counters" "$atl_rc" "$run_rc" "$window_hit" >> "$RUN_DIR/stages.tsv"
+  {
+    echo "apk=$APK_NAME"
+    echo "stage=$stage"
+    echo "attribution=$attribution"
+    echo "counters=$counters"
+    echo "atl_rc=$atl_rc inner_rc=$run_rc window_hit=$window_hit"
+    echo "window_hits=${window_hits:-none}"
+    echo "sandbox=bwrap(ro: /usr /etc $ATL_PREFIX $ATL_ART_OUT; rw: $SB_APP_DATA $SB_ART_CACHE $SB_HOME $SB_TMP)"
+    echo "net_isolate=$NET_ISOLATE"
+    echo "profile=$PROFILE host_display_stripped=yes (WAYLAND_DISPLAY 断言为空, DISPLAY!=${ATL_HOST_DISPLAY}) GDK_BACKEND=x11"
+    echo "raw=$RAW"
+  } > "$RUN_DIR/verdict.txt"
+  cat "$RUN_DIR/verdict.txt"
+  [ "$attribution" = ran_ok ] && exit 0
+  exit 1
+}
+
+# ---- 自检（离线、非 GUI、≤60 s） ----
+ST_PASS=0; ST_FAIL=0
+st_ok()   { ST_PASS=$((ST_PASS+1)); echo "  ok:   $*"; }
+st_fail() { ST_FAIL=$((ST_FAIL+1)); echo "  FAIL: $*"; }
+
+# 沙箱探针：在最小 bwrap 根里跑一条命令（离线、不建窗）
+probe_bwrap() { # probe_bwrap <shell 命令> [追加的 bwrap 挂载参数...]
+  local cmd="$1"; shift
+  local -a argv=()
+  while IFS= read -r a; do argv+=("$a"); done < <(bwrap_base_argv)
+  bwrap "${argv[@]}" "$@" -- /bin/sh -c "$cmd"
+}
+
+do_self_test() {
+  echo "== $SELF --self-test（离线；不启 vscreen、不建 GUI 窗）"
+  local tmp; tmp="$(mktemp -d)"
+  # shellcheck disable=SC2064
+  trap "rm -rf '$tmp'" EXIT
+  local demo="$ATL_TEST_APKS/demo_app.apk"
+
+  # S1 接口自证
+  if bash "$0" --help > "$tmp/help.txt" 2>&1 && grep -q -- '--run' "$tmp/help.txt" \
+     && grep -q -- '--dry-run' "$tmp/help.txt" && grep -q -- '--self-test' "$tmp/help.txt"; then
+    st_ok "S1 --help 列出 --run/--dry-run/--self-test"
+  else
+    st_fail "S1 --help 契约不全"
+  fi
+
+  # S2 --list 能读到物料（unzip 路径真跑）；先落盘再判，避免 pipefail 把 grep 的早退算成 SIGPIPE
+  if bash "$0" --list > "$tmp/list.txt" 2>&1 && grep -q 'demo_app.apk' "$tmp/list.txt"; then
+    st_ok "S2 --list 命中 demo_app.apk"
+  else
+    st_fail "S2 --list 未列出 demo_app.apk"
+  fi
+
+  # S3 --dry-run 的 argv：前缀只读绑定、可写区按 per-apk 落点、不启 vscreen
+  local argv="$tmp/argv.txt"
+  if [ -f "$demo" ] && bash "$0" --dry-run "$demo" > "$argv" 2>&1; then
+    if grep -qF -- "--ro-bind $ATL_PREFIX $ATL_PREFIX" "$argv" \
+       && ! grep -qF -- "--bind $ATL_PREFIX $ATL_PREFIX" "$argv" \
+       && grep -qF -- "--dev-bind /dev /dev" "$argv" \
+       && grep -qF -- "--proc /proc" "$argv" \
+       && grep -qF -- "atl-p2-20261205" "$argv" \
+       && ! grep -qF -- "--unshare-net" "$argv"; then
+      st_ok "S3 --dry-run argv：前缀 ro-bind、无 rw 前缀、dev-bind /dev、proc、per-apk appdata、默认不断网"
+    else
+      st_fail "S3 --dry-run argv 契约不全（见 $argv）"
+    fi
+  else
+    st_fail "S3 --dry-run 非零退出（见 $argv）"
+  fi
+
+  # S4 NEG：沙箱内写只读前缀必须失败（判据会红，不是摆设）
+  local roout
+  if command -v bwrap >/dev/null; then
+    roout="$(probe_bwrap "touch '$ATL_PREFIX/__atl_sandbox_probe' 2>&1; echo rc=\$?" \
+      --ro-bind "$ATL_PREFIX" "$ATL_PREFIX" 2>&1)"
+    if printf '%s' "$roout" | grep -q 'rc=[1-9]' && [ ! -e "$ATL_PREFIX/__atl_sandbox_probe" ]; then
+      st_ok "S4 NEG: 沙箱内写只读前缀被拒（$(printf '%s' "$roout" | tr '\n' ' ')）"
+    else
+      st_fail "S4 NEG 失效：只读前缀竟可写 ⇒ $roout"
+    fi
+  else
+    st_fail "S4 缺 bwrap，无法验证只读前缀"
+  fi
+
+  # S5 正断言：per-apk 可写区在沙箱内确实可写（否则就是「什么都没跑」的假绿）
+  local wrout
+  mkdir -p "$tmp/writable"
+  if command -v bwrap >/dev/null; then
+    wrout="$(probe_bwrap "echo hi > '$tmp/writable/probe' 2>&1; echo rc=\$?" \
+      --bind "$tmp/writable" "$tmp/writable" 2>&1)"
+    if printf '%s' "$wrout" | grep -q 'rc=0' && [ -s "$tmp/writable/probe" ]; then
+      st_ok "S5 沙箱内 per-apk 可写区可写"
+    else
+      st_fail "S5 可写区写不进：$wrout"
+    fi
+  else
+    st_fail "S5 缺 bwrap，无法验证可写区"
+  fi
+
+  # S6 NEG：内层见到 WAYLAND_DISPLAY ⇒ REFUSE + rc=2（显示隔离闸必须会红）
+  local o6 rc6
+  o6="$(env WAYLAND_DISPLAY=wayland-0 DISPLAY=:3 bash "$0" --__inner "$demo" 2>&1)"; rc6=$?
+  if [ "$rc6" = 2 ] && printf '%s' "$o6" | grep -q '^REFUSE'; then
+    st_ok "S6 NEG: WAYLAND_DISPLAY 非空 ⇒ REFUSE rc=2（$(printf '%s' "$o6" | head -1)）"
+  else
+    st_fail "S6 NEG 失效：WAYLAND_DISPLAY 非空时 rc=$rc6 且无 REFUSE"
+  fi
+
+  # S7 NEG：内层见到宿主 DISPLAY ⇒ REFUSE + rc=2
+  local o7 rc7
+  o7="$(env -u WAYLAND_DISPLAY DISPLAY=:0 ATL_HOST_DISPLAY=:0 bash "$0" --__inner "$demo" 2>&1)"; rc7=$?
+  if [ "$rc7" = 2 ] && printf '%s' "$o7" | grep -q '^REFUSE'; then
+    st_ok "S7 NEG: DISPLAY=:0（宿主桌面）⇒ REFUSE rc=2（$(printf '%s' "$o7" | head -1)）"
+  else
+    st_fail "S7 NEG 失效：DISPLAY=:0 时 rc=$rc7 且无 REFUSE"
+  fi
+
+  echo "== self-test: PASS=$ST_PASS FAIL=$ST_FAIL =="
+  [ "$ST_FAIL" = 0 ]
+}
+
+# ---------- 参数解析 ----------
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -h|--help) MODE=help; shift ;;
+    --list) MODE=list; shift ;;
+    --dry-run) MODE=dry; shift ;;
+    --run) MODE=run; shift ;;
+    --self-test) MODE=selftest; shift ;;
+    --__inner) MODE=inner; shift ;;
+    --net) NET_ISOLATE=1; shift ;;
+    -t|--timeout) TIMEOUT="${2:?--timeout 需要值}"; shift 2 ;;
+    -p|--profile) PROFILE="${2:?--profile 需要值}"; shift 2 ;;
+    -*) echo "[usage] 未知选项: $1（--help 看用法）" >&2; exit 2 ;;
+    *) [ -z "$APK" ] || { echo "[usage] 只接受一枚 APK" >&2; exit 2; }; APK="$1"; shift ;;
+  esac
+done
+
+# 内层需要的库路径（三段缺一不可，见 reports/t105-atl-p0-20261204.md §6.1）
+ATL_LIBDIR="$ATL_PREFIX/lib/x86_64-linux-gnu"
+ATL_LD="$ATL_LIBDIR/art:$ATL_LIBDIR:$ATL_ART_OUT/lib64:$ATL_ART_OUT/lib:$ATL_PREFIX/lib"
+# vscreen 的 runtime 目录（wayland-1 在它下面）⇒ 沙箱里也挂回去：dry-run 打印的 argv 与内层实际 exec 的必须同一串
+export VSCREEN_RUN_DIR="${VSCREEN_RUN_DIR:-/tmp/vscreen/$PROFILE/run}"
+export ATL_LD ATL_ART_OUT ATL_BIN TIMEOUT NET_ISOLATE
+
+case "${MODE:-}" in
+  help) usage; exit 0 ;;
+  list) do_list; exit 0 ;;
+  selftest) do_self_test; exit $? ;;
+  dry) do_dry_run ;;
+  run) do_run ;;
+  inner) inner_main "$APK" ;;
+  "") echo "[usage] 缺模式：--help / --list / --dry-run <apk> / --run <apk> / --self-test" >&2; exit 2 ;;
+esac
