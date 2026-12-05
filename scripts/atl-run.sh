@@ -110,7 +110,11 @@ attribute() {
   # 只有硬失败才计入 native_symbol 归因，否则任何带原生库的 APK 都会被误判成缺符号。
   nn="$(cnt 'failed to link lib|Unable to load native library|undefined symbol:|cannot locate symbol|dlopen failed' "$log")"
   nw="$(cnt 'android\.webkit\.WebView|WebViewFactory|ChromiumWebViewDelegate|WebViewLoader' "$log")"
-  nv="$(cnt 'vkCreate[A-Za-z]*|VK_ERROR_[A-Z_]+|libvulkan\.so|vkGetPhysicalDevice|swapchain' "$log")"
+  # GSK/GTK 自己会打 `vkQueuePresentKHR(): … (VK_SUBOPTIMAL_KHR)`：那是**良性**呈现提示
+  # （窗口照常出、App 照常跑），2026-12-05 第十七轮实测：不清掉它会把 gles3jni/sdl2/tunnel
+  # 一律误判成 vulkan 归因（`swapchain` 命中）。故 vulkan 计数在过滤后的行上做。
+  nv="$(grep -avE 'VK_SUBOPTIMAL_KHR|vkQueuePresentKHR' "$log" \
+        | grep -acE 'vkCreate[A-Za-z]*|VK_ERROR_[A-Z_]+|libvulkan\.so|vkGetPhysicalDevice|swapchain' || true)"
   ng="$(cnt 'EGL_BAD_|eglCreate[A-Za-z]* failed|eglMakeCurrent failed|gdk_gl_context_make_current\(\) failed|mHaveEglContext: false|GLESv[23]|glGetError|GLUtils' "$log")"
   ns="$(cnt 'system_server|systemservice|Pending exception |JNI DETECTED ERROR IN APPLICATION|NotificationManager|AccountManager|TelephonyManager|/sys/bus/iio|PackageParser.*(Unable|Unknown element)' "$log")"
   nl="$(cnt 'onResume - yay!|onWindowFocusChanged - yay!|entering main loop' "$log")"

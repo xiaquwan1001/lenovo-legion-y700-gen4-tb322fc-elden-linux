@@ -14,6 +14,12 @@
 #   · 宿主 socket 共享：/tmp/.X11-unix（X11）、$XDG_RUNTIME_DIR（wayland socket + dbus + portal）、
 #     vscreen 的 runtime 目录（wayland-1 在 /tmp/vscreen/<profile>/run 下）；
 #   · 网络默认**不隔离**（与 P1 基线可比）；加 --net 才 `--unshare-net`（断网档）。
+#     ★ 2026-12-05 落定（第十七轮 lane a）：就保持这个方向 —— 默认档 = 沿用宿主网络，`--net` 才断网。
+#     理由一句话：本面研究的变量是 APK 的 ATL 能力，不是网络策略，默认档必须与 P1/P2 历史读数同构，
+#     否则每换一次默认值，stages.tsv 就少一个可比基线。
+#   · OpenSLES shim（第十七轮 lane a）：本脚本按需把 `out/atl-t107-20261205/lib/libopensles_shim.so`
+#     `--ro-bind` 进沙箱并 `--setenv LD_PRELOAD`（默认自动探测：产物在就挂），不 install、不写前缀。
+#     `--opensles` 强制挂（产物缺 ⇒ 退出码 2），`--no-opensles` 关掉（对照跑）。
 #
 # ★ 显示隔离（照 scripts/atl-run.sh 的既有硬约束，2026-12-04 事故后写死）：
 #   外层自己 `env -u WAYLAND_DISPLAY -u DISPLAY` 剥掉宿主桌面变量，只认 vscreen profile（默认 lob-remake），
@@ -27,13 +33,16 @@
 #   scripts/atl-sandbox.sh --help
 #   scripts/atl-sandbox.sh --list                       列出 APK 物料（原生库数/ABI）
 #   scripts/atl-sandbox.sh --dry-run <apk> [--net]      只自检 + 打印将执行的 argv（不启 vscreen、不跑 APK）
-#   scripts/atl-sandbox.sh --run <apk> [--net] [-t 秒]  真跑：vscreen exec <profile> 里 bwrap 跑 ATL + 出窗采样
+#   scripts/atl-sandbox.sh --run <apk> [--net] [-t 秒] [--opensles|--no-opensles]
+#                                                       真跑：vscreen exec <profile> 里 bwrap 跑 ATL + 出窗采样
 #   scripts/atl-sandbox.sh --self-test                  离线自检（不建 GUI 窗、不起 vscreen）
 #   选项：-t/--timeout <秒> 单次上限（默认 60）；--net = --unshare-net；-p/--profile（默认 lob-remake）；
+#         --opensles / --no-opensles = 挂/不挂 OpenSLES shim（默认自动探测产物是否存在）；
 #         --__inner <apk>（内部用）vscreen exec 里重新进入本脚本、真正 bwrap 的那一层
 #
 # 产物：out/atl-p2-20261205/<apk>/ 下 stages.tsv / verdict.txt / bwrap-argv.txt /
 #       raw/{atl.log,inner.log,sway-watch.jsonl} + appdata/ art-cache/ home/ tmp/（可写区，删即净）。
+#       （第十七轮 lane a 的产物根用 ATL_P2_OUT=out/atl-t107-20261205 覆盖；矩阵 = scripts/atl-sandbox-matrix.sh）
 set -uo pipefail
 
 SELF="$(basename "$0")"
@@ -49,13 +58,29 @@ PROFILE=lob-remake
 OUT_ROOT="${ATL_P2_OUT:-$REPO_ROOT/out/atl-p2-20261205}"
 TIMEOUT=60
 NET_ISOLATE=0
+# OpenSLES shim：auto = 产物在就挂；on = 强制挂（缺则退出码 2）；off = 不挂
+# ★ 必须能从环境继承：--__inner 那层是重新进入本脚本、不带外层的开关，全靠这个变量传下去
+#   （否则外层 --no-opensles 跑出的是「挂了 shim」的结果，bwrap-argv.txt 也就成了假账）。
+OPENSLES_MODE="${OPENSLES_MODE:-auto}"
+OPENSLES_SHIM="${ATL_OPENSLES_SHIM:-$REPO_ROOT/out/atl-t107-20261205/lib/libopensles_shim.so}"
 MODE=""
 APK=""
 
 die_env() { echo "[env-unavailable] $*" >&2; exit 2; }
 log() { echo "[$SELF] $*"; }
 
-usage() { sed -n '2,39p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,/^set -uo pipefail$/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'; }
+
+# 本次运行到底挂不挂 shim ⇒ 打印 "1 <path>" 或 "0"
+opensles_resolve() {
+  case "$OPENSLES_MODE" in
+    off) echo 0; return 0 ;;
+    on)  [ -f "$OPENSLES_SHIM" ] || die_env "--opensles 但 shim 产物不存在：$OPENSLES_SHIM（先 scripts/atl-opensles-shim.sh --build）"
+         echo "1 $OPENSLES_SHIM"; return 0 ;;
+    *)   [ -f "$OPENSLES_SHIM" ] && { echo "1 $OPENSLES_SHIM"; return 0; }
+         echo 0; return 0 ;;
+  esac
+}
 
 # ---- bwrap argv 构造（--dry-run 打印的就是内层真正 exec 的那一串） ----
 bwrap_base_argv() {
@@ -82,6 +107,12 @@ bwrap_run_argv() {
     && printf '%s\n' --bind "$XDG_RUNTIME_DIR" "$XDG_RUNTIME_DIR"
   [ -n "${VSCREEN_RUN_DIR:-}" ] && [ -d "${VSCREEN_RUN_DIR:-}" ] \
     && printf '%s\n' --bind "$VSCREEN_RUN_DIR" "$VSCREEN_RUN_DIR"
+  # OpenSLES shim：只读挂到原路径 + LD_PRELOAD（沙箱内唯一生效面；宿主与系统路径都不写）
+  local os_on os_path
+  read -r os_on os_path <<<"$(opensles_resolve)"
+  if [ "$os_on" = 1 ]; then
+    printf '%s\n' --ro-bind "$os_path" "$os_path" --setenv LD_PRELOAD "$os_path"
+  fi
   printf '%s\n' \
     --ro-bind "$APK" "$APK" \
     --bind "$SB_APP_DATA" "$SB_APP_DATA" \
@@ -103,7 +134,11 @@ attribute() {
   nj="$(cnt 'ClassNotFoundException|NoClassDefFoundError|NoSuchMethodError|NoSuchFieldError|AbstractMethodError' "$log")"
   nn="$(cnt 'failed to link lib|Unable to load native library|undefined symbol:|cannot locate symbol|dlopen failed' "$log")"
   nw="$(cnt 'android\.webkit\.WebView|WebViewFactory|ChromiumWebViewDelegate|WebViewLoader' "$log")"
-  nv="$(cnt 'vkCreate[A-Za-z]*|VK_ERROR_[A-Z_]+|libvulkan\.so|vkGetPhysicalDevice|swapchain' "$log")"
+  # 与 atl-run.sh 同步（2026-12-05）：GSK/GTK 的 `vkQueuePresentKHR(): … (VK_SUBOPTIMAL_KHR)` 是良性
+  # 呈现提示，不清掉会把带原生库的 APK 一律误判成 vulkan（`swapchain` 命中）。
+  nv="$(LC_ALL=C grep -avE 'VK_SUBOPTIMAL_KHR|vkQueuePresentKHR' "$log" \
+        | LC_ALL=C grep -acE 'vkCreate[A-Za-z]*|VK_ERROR_[A-Z_]+|libvulkan\.so|vkGetPhysicalDevice|swapchain' 2>/dev/null || true)"
+  nv=$((nv + 0))
   ng="$(cnt 'EGL_BAD_|eglCreate[A-Za-z]* failed|eglMakeCurrent failed|gdk_gl_context_make_current\(\) failed|mHaveEglContext: false|GLESv[23]|glGetError|GLUtils' "$log")"
   ns="$(cnt 'system_server|systemservice|Pending exception |JNI DETECTED ERROR IN APPLICATION|NotificationManager|AccountManager|TelephonyManager|/sys/bus/iio|PackageParser.*(Unable|Unknown element)' "$log")"
   nl="$(cnt 'onResume - yay!|onWindowFocusChanged - yay!|entering main loop' "$log")"
@@ -210,6 +245,8 @@ do_dry_run() {
   log "环境自检 OK：ATL=$ATL_BIN bwrap=$(bwrap --version) profile=$PROFILE"
   log "沙箱可写区（per-apk）：appdata=$SB_APP_DATA art-cache=$SB_ART_CACHE home=$SB_HOME tmp=$SB_TMP"
   log "网络隔离：$([ "$NET_ISOLATE" = 1 ] && echo 'unshare-net（断网）' || echo '关（沿用宿主网络）')"
+  local os_line; os_line="$(opensles_resolve)" || exit 2
+  log "OpenSLES shim：$(printf '%s' "$os_line" | sed 's/^0$/关/; s/^1 /挂（LD_PRELOAD） /')"
   log "bwrap argv："
   bwrap_run_argv | print_argv
   log "外层将执行：env -u WAYLAND_DISPLAY -u DISPLAY DISPLAY=<profile> vscreen exec $PROFILE -- \\"
@@ -253,6 +290,8 @@ do_run() {
   local watch="$RAW/sway-watch.jsonl"
   : > "$watch"
   log "跑 $APK_NAME（sandbox=bwrap profile=$PROFILE timeout=${TIMEOUT}s 宿主 DISPLAY=${ATL_HOST_DISPLAY} 已剥离）→ $RUN_DIR"
+  local os_state; os_state="$(opensles_resolve)" || die_env "OpenSLES shim 解析失败"
+  log "OpenSLES shim：$(printf '%s' "$os_state" | sed 's/^0$/关（对照档）/; s/^1 /挂（LD_PRELOAD） /')"
 
   # 采样器与 ATL 并行（GTK 建窗异步，跑完再抓树必然是空树）：只读复用 atl-run.sh 的 --__swaywatch
   env -u WAYLAND_DISPLAY -u DISPLAY DISPLAY="$vsdisp" \
@@ -320,6 +359,7 @@ PY
     echo "atl_rc=$atl_rc inner_rc=$run_rc window_hit=$window_hit"
     echo "window_hits=${window_hits:-none}"
     echo "sandbox=bwrap(ro: /usr /etc $ATL_PREFIX $ATL_ART_OUT; rw: $SB_APP_DATA $SB_ART_CACHE $SB_HOME $SB_TMP)"
+    echo "opensles=$(case "$os_state" in 0) echo off ;; *) echo "shim:${os_state#1 }" ;; esac)"
     echo "net_isolate=$NET_ISOLATE"
     echo "profile=$PROFILE host_display_stripped=yes (WAYLAND_DISPLAY 断言为空, DISPLAY!=${ATL_HOST_DISPLAY}) GDK_BACKEND=x11"
     echo "raw=$RAW"
@@ -428,6 +468,43 @@ do_self_test() {
     st_fail "S7 NEG 失效：DISPLAY=:0 时 rc=$rc7 且无 REFUSE"
   fi
 
+  # S8 正断言：--opensles 时 bwrap argv 真的把 shim 只读挂进来并设 LD_PRELOAD（不是「--help 里写了」的假绿）
+  local a8="$tmp/argv-opensles.txt"
+  if [ -f "$OPENSLES_SHIM" ] && [ -f "$demo" ] \
+     && bash "$0" --dry-run "$demo" --opensles > "$a8" 2>&1; then
+    if grep -qF -- "--ro-bind $OPENSLES_SHIM $OPENSLES_SHIM" "$a8" \
+       && grep -qF -- "--setenv LD_PRELOAD $OPENSLES_SHIM" "$a8" \
+       && ! grep -qF -- "--bind $OPENSLES_SHIM $OPENSLES_SHIM" "$a8"; then
+      st_ok "S8 --opensles：shim ro-bind + LD_PRELOAD 进 argv（$(basename "$OPENSLES_SHIM")）"
+    else
+      st_fail "S8 --opensles argv 契约不全（见 $a8）"
+    fi
+  else
+    st_fail "S8 --dry-run --opensles 非零退出或 shim/APK 不在（见 $a8）"
+  fi
+
+  # S9 NEG：--no-opensles 时 argv 里不得出现 LD_PRELOAD（否则「关」是假的）
+  local a9="$tmp/argv-no-opensles.txt"
+  if [ -f "$demo" ] && bash "$0" --dry-run "$demo" --no-opensles > "$a9" 2>&1; then
+    if ! grep -qF -- "--setenv LD_PRELOAD" "$a9"; then
+      st_ok "S9 NEG: --no-opensles 的 argv 无 LD_PRELOAD"
+    else
+      st_fail "S9 NEG 失效：--no-opensles 竟然还带 LD_PRELOAD"
+    fi
+  else
+    st_fail "S9 --dry-run --no-opensles 非零退出（见 $a9）"
+  fi
+
+  # S10 传播断言：开关必须能从环境继承到 --__inner 那层（内层不带外层选项，全靠 env）
+  #     2026-12-05 实测过的真 bug：不 export ⇒ 内层按 auto 跑，外层 --no-opensles 的 argv 成了假账。
+  local a10="$tmp/argv-env-off.txt"
+  if [ -f "$demo" ] && OPENSLES_MODE=off bash "$0" --dry-run "$demo" > "$a10" 2>&1 \
+     && ! grep -qF -- "--setenv LD_PRELOAD" "$a10"; then
+    st_ok "S10 OPENSLES_MODE=off 经环境传播到 argv（无 LD_PRELOAD）"
+  else
+    st_fail "S10 环境传播失效：OPENSLES_MODE=off 仍挂 shim（见 $a10）"
+  fi
+
   echo "== self-test: PASS=$ST_PASS FAIL=$ST_FAIL =="
   [ "$ST_FAIL" = 0 ]
 }
@@ -442,6 +519,8 @@ while [ $# -gt 0 ]; do
     --self-test) MODE=selftest; shift ;;
     --__inner) MODE=inner; shift ;;
     --net) NET_ISOLATE=1; shift ;;
+    --opensles) OPENSLES_MODE=on; shift ;;
+    --no-opensles) OPENSLES_MODE=off; shift ;;
     -t|--timeout) TIMEOUT="${2:?--timeout 需要值}"; shift 2 ;;
     -p|--profile) PROFILE="${2:?--profile 需要值}"; shift 2 ;;
     -*) echo "[usage] 未知选项: $1（--help 看用法）" >&2; exit 2 ;;
@@ -449,12 +528,15 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-# 内层需要的库路径（三段缺一不可，见 reports/t105-atl-p0-20261204.md §6.1）
+# 内层需要的库路径（见 reports/t105-atl-p0-20261204.md §6.1）。
+# 第四段 java/dex/…/natives 是必需的：ATL 二进制的 RUNPATH 硬编码了构建时的前缀
+# （reports/atl-native-wrap-20261205.md §6），换前缀（如 atl-wrap-20261205）时 RUNPATH 指向不存在的路径，
+# 只能靠 LD_LIBRARY_PATH 把 libtranslation_layer_main.so 找回来。
 ATL_LIBDIR="$ATL_PREFIX/lib/x86_64-linux-gnu"
-ATL_LD="$ATL_LIBDIR/art:$ATL_LIBDIR:$ATL_ART_OUT/lib64:$ATL_ART_OUT/lib:$ATL_PREFIX/lib"
+ATL_LD="$ATL_LIBDIR/art:$ATL_LIBDIR:$ATL_LIBDIR/java/dex/android_translation_layer/natives:$ATL_ART_OUT/lib64:$ATL_ART_OUT/lib:$ATL_PREFIX/lib"
 # vscreen 的 runtime 目录（wayland-1 在它下面）⇒ 沙箱里也挂回去：dry-run 打印的 argv 与内层实际 exec 的必须同一串
 export VSCREEN_RUN_DIR="${VSCREEN_RUN_DIR:-/tmp/vscreen/$PROFILE/run}"
-export ATL_LD ATL_ART_OUT ATL_BIN TIMEOUT NET_ISOLATE
+export ATL_LD ATL_ART_OUT ATL_BIN TIMEOUT NET_ISOLATE OPENSLES_MODE OPENSLES_SHIM
 
 case "${MODE:-}" in
   help) usage; exit 0 ;;

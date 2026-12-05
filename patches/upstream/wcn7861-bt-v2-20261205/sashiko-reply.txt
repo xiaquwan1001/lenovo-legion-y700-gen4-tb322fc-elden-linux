@@ -1,0 +1,71 @@
+# sashiko 对 v1 的评审：逐条回应草案（v2 备料，2026-12-05）
+#
+# 状态 = DRAFT。本 lane 零外发；真发出前走 scripts/send-approval.sh --request + 用户二次核对。
+# 两封，各对应 sashiko 的一封回帖：① 1/2 的 5×[Low]；② 2/2 的 1×[High] + 1×[Medium]。
+# 每条 = 一句结论 + 一行依据（行号 / 树内用例）；v2 已改的条目写「改了什么」。
+
+=== MAIL 1 —— 回 <sashiko-outbox-250931@kernel.org>（1/2 的 5×[Low]）===
+
+To: devicetree@vger.kernel.org
+Cc: linux-bluetooth@vger.kernel.org, sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH 1/2] dt-bindings: bluetooth: qcom,wcn7861-bt: add binding
+In-Reply-To: <sashiko-outbox-250931@kernel.org>
+
+[Low] dt-bindings: qcom,wcn7861-bt.yaml duplicates qcom,wcn7850-bt.yaml
+
+Kept as a separate schema, as the directory already does per chip
+(qca2066, qca6390, qca9377, wcn3950, wcn3990, wcn6750, wcn6855, wcn7850);
+qcom,wcn7850-bt.yaml additionally carries five deprecated properties with
+a deprecation history that does not apply here.  The one real copy, the
+firmware-name node, is gone in v2.
+
+[Low] dt-bindings: redundant firmware-name definition in qcom,wcn7861-bt.yaml
+
+Dropped in v2; qcom,bluetooth-common.yaml supplies it through allOf.
+
+[Low] dt-bindings: redundant wording and capitalization in commit subject
+
+Subject is now "dt-bindings: bluetooth: qcom,wcn7861-bt: add binding".
+
+[Low] dt-bindings: top-level description states schema rationale not hardware
+
+Dropped in v2 -- the other qca bindings have no description, and the
+reason for the separate compatible belongs in the commit message.
+
+[Low] dt-bindings: bluetooth: WCN7861 example max-speed unsupported by hci_qca
+
+The example asks for 3200000 in v2, which qca_get_baudrate_value() maps
+to QCA_BAUDRATE_3200000 (hci_qca.c:1339).
+
+--
+Written with AI assistance (LLM); reviewed and edited by me.
+
+=== MAIL 2 —— 回 <sashiko-outbox-250938@kernel.org>（2/2 的 1×[High] + 1×[Medium]）===
+
+To: linux-bluetooth@vger.kernel.org
+Cc: devicetree@vger.kernel.org, sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH 2/2] Bluetooth: hci_qca: add WCN7861
+In-Reply-To: <sashiko-outbox-250938@kernel.org>
+
+[High] Bluetooth: hci_qca: WCN7861 8 Mbps max-speed silently mapped to 115200 bps
+
+Fixed in 1/2: the example asks for 3200000.  Adding an 8 Mbps case to
+qca_get_baudrate_value() is a separate driver change and is not attempted
+here; upstream has no such case (enum qca_baudrate ends at
+QCA_BAUDRATE_3500000, btqca.h:76), and no devicetree in the tree asks for
+8000000 while 75 ask for 3200000.  The board bluetooth node is not
+upstream yet; it comes with the WCN7861 board DTS and asks for 3200000.
+
+# ★父代理 2026-12-05 更正：此处原稿写「no rate code exists to send」，与厂商下游驱动
+# （btqca.h 的 0x15 = 8 Mbps + qca_peripheral_setup）不符；上句已改成「upstream has no
+# such case，驱动侧是另一件事」，不再断言速率码不存在。依据 = reports/wcn7861-baud-evidence-20261205.md §4。
+
+[Medium] Bluetooth: hci_qca: WCN7861 falls back to WCN7850 firmware in qca_uart_setup()
+
+Only for a devicetree that omits firmware-name, which every qca serial
+binding permits (minItems 1 is in qcom,bluetooth-common.yaml) because the
+file names are per board.  btqca.c has no WCN7861 default to fall back
+to, and the example gives both names.
+
+--
+Written with AI assistance (LLM); reviewed and edited by me.

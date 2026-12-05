@@ -17,6 +17,12 @@
 - **内核基线**：`clean/base`（= vk64 内核源 `d02658e63`，tag `baseline/clean-base`）为唯一功能基线；分界与旧树处置见归档。
 - **boot_b 形态 / 上机纪律 / 归因分层**：只在 `DEVICE/README.md` §1.1、`PITFALLS` #3/#115 维护，本文件不复述。
 
+- **★2026-12-05 第十七轮（4 lane，gate a–d 全 rc=0；账 = `.pi/plans/2026-12-05-第十七轮-ATL-OpenSLES与WCN7861-v2/`；用户常设授权「备料+编译上机+简洁草案+可复现+diff+可回滚，不必请示」）**：
+  - **ATL 真墙①跨过**：现成 `libOpenSLES` 不存在 ⇒ thin shim（7 枚符号，沙箱内挂载）⇒ `ndk_sample_endless_tunnel` **`5-window ran_ok`**（无 shim 对照 `native_symbol/rc=134`）；矩阵 4 枚 = `demo_app ran_ok` / `gles3jni gl` / `sdl2 ran_ok` / `tunnel ran_ok` = `reports/atl-opensles-20261205.md`、`TASKS/next/T107.md`。
+  - **判据修复**：归因把 GSK 良性 `vkQueuePresentKHR … VK_SUBOPTIMAL_KHR` 当 Vulkan 失败（4 枚全误判）⇒ `atl-run.sh` + `atl-sandbox.sh` 两处同修 = `PITFALLS #838`。
+  - **WCN7861 v2 备料**：`patches/upstream/wcn7861-bt-v2-20261205/`（cover + binding 例 `max-speed`→`3200000` + driver 逐字节同 v1）；四道门 `PREFLIGHT_OK` / checkpatch 0 ERROR / `msg-style VERDICT: GREEN` / `dt_binding_check` rc=0；sashiko 两封逐条回复草案；**未发**（台账 D14） = `reports/wcn7861-v2-20261205.md`。
+  - **设备取证把机器人口径推翻一半**：现役 fork 终态主机 **8000000**（tracefs）、控制器收 `0x15`=8 Mbps，214 KB TLV 下载全绿；缺陷只在 mainline 侧（无 8 Mbps case、`host_set_baudrate` void 丢 rc） = `reports/wcn7861-baud-evidence-20261205.md`。回信已去掉「无速率码可发」的过强断言。
+  - **常设两面**：窗 ≈1 h 06 min，三箱 0 新信、GitLab/GitHub 0 人类增量、bot 全扫 66/未处理 7 与上轮差 0 = `reports/d10-monitor-20261205-c.md` / `reports/bot-review-sweep-20261205-c.md`。
 - **★2026-12-05 第十六轮（5 lane，gate a–e 全 rc=0；账 = `.pi/plans/2026-12-05-ATL-P2沙箱与D12裁定/`）**：
   - **ATL P2 落地**（用户「至少一个继续 atl 路线」）：`scripts/atl-sandbox.sh`（bwrap：前缀 ro-bind + per-apk 可写区 + 断网需显式 `--net`）+ `scripts/atl-desktop.sh`（`.desktop` 装/卸 + `--residue` rc0/1/2）；`demo_app` 沙箱内 `stage=5-window/ran_ok/window_hit=1`（实渲染截图）、装→卸残留 0；两脚本 `--self-test` 7/8 各含 NEG = `reports/atl-p2-sandbox-20261205.md`。
   - **ATL 真墙①定因（不是 wrap 表缺一行）**：tunnel 的 `failed to link libgame.so` = **9 枚缺符号**（报错原文被 fake logd 的 INFO 阈值吃掉，需 `ANDROID_LOG_TAGS='*:v'`）；两枚 `libandroid` API 缺口已补（缺项 9→7，`patches-userland/atl-20261205/`），余 7 枚全在 OpenSLES 面 ⇒ 立项 `TASKS/next/T107.md` = `reports/atl-native-wrap-20261205.md`。
