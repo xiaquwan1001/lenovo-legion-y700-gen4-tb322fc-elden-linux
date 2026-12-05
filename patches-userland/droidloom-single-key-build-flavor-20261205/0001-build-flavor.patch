@@ -1,0 +1,16 @@
+--- a/runtime/droidloom-supervisor/src/development.rs
++++ b/runtime/droidloom-supervisor/src/development.rs
+@@ -2378,6 +2378,13 @@
+     let properties = crate::identity::product_properties(&properties, &crate::identity::host());
+     let properties = crate::app_properties::product_properties(&properties);
+     let properties = spec.graphics_backend.product_properties(&properties);
++
++    // T57 single-key experiment: override ro.build.flavor only.
++    let mut properties = properties;
++    if !properties.ends_with('\n') {
++        properties.push('\n');
++    }
++    properties.push_str("ro.build.flavor=TB322FC-user\n");
+     let source = spec.runtime_dir.join("android-product.prop");
+     fs::write(&source, properties)
+         .map_err(|source| io_error("write Android product properties", source))?;

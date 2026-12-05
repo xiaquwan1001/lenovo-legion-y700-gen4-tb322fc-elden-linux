@@ -17,6 +17,11 @@
 - **内核基线**：`clean/base`（= vk64 内核源 `d02658e63`，tag `baseline/clean-base`）为唯一功能基线；分界与旧树处置见归档。
 - **boot_b 形态 / 上机纪律 / 归因分层**：只在 `DEVICE/README.md` §1.1、`PITFALLS` #3/#115 维护，本文件不复述。
 
+- **★2026-12-05 第二十轮（4 lane，gate a–d 全 rc=0，父代理独立重跑；账 = `.pi/plans/2026-12-05-第二十轮-limbus三键-ATL默认档-sessions指针-DTS-delta/`）**：
+  - **limbus 剩余三键全阴性（lane a）**：fingerprint brand（`Lenovo`→`google`，严格单变量 1 行）/ `ro.build.flavor`（→`TB322FC-user`，1 行）/ `ro.product.device`（→`TB322FC`，暴露 3 个可见键、非严格单变量）—— 三条改完 `.hkr` 均 `Root_Detection=1`/`20059`/kill 2/存活 0.52–0.56 s ⇒ **品牌类键都不是判据**；阴性对照仍 kill；回滚 sha 全回 `0f175d5c…` ⇒ `reports/limbus-keys3-20261205.md`
+  - **ATL 默认档 5/5 全绿（lane b）**：`native_window.c` 两 hunk 空句柄校验 ⇒ 默认档（无 `ATL_DIRECT_EGL`）5 枚全 `5-window ran_ok`（含 `sample_unity`）；A/B 证明 `fault addr 0x968`（`XGetWindowAttributes+21`）被该补丁消掉；**默认档不必建 X11 子窗**；残留 `libpthread_bio` `fault 0xd8`（不致命，另立卡）⇒ `reports/atl-default-arch-20261205.md`
+  - **sessions 指针迁移（lane c）**：329 条合规指针上移到 `TASKS/sessions/README-trim3.md` ⇒ **164 篇出仓**（`~/elden-cache/trim3/20261205/`，账 164 行 + 回滚脚本）；reports 孤儿仍 0（1150 篇）⇒ `reports/trim3-pointer-20261205.md`
+  - **DTS v10 delta 备料（lane d，零外发）**：1 枚 delta（`sm8750-lenovo-elden.dts | 13 ++++++++++---` = 4 条 `vin*-supply` + 注释）+ 一页 cover；四门 = apply 0 offset / checkpatch **0E/0W/0C** / msg-style **GREEN** / dtbs_check 新增诊断 **0**；`SEND.sh --dry-run` 2 封 OK，**未发** ⇒ `reports/dts-delta-prep-20261205.md`
 - **★2026-12-05 第十九轮（4 lane，gate a–d 全 rc=0，父代理独立重跑；账 = `.pi/plans/2026-12-05-第十九轮-limbus单键-ATL-Vulkan-WSI-精简2-上游批次/`）**：
   - **limbus 单键实验（lane a）**：前置门过；**只改 `ro.product.name`（`bind_product_properties()` 一行）⇒ `.hkr` `Root_Detection` 仍 1 / 20059 / 存活 1.1 s / kill 2→2（与基线逐项同值）⇒ 该键不是判据**（属性面由「加强」收窄，非整面否证）；回滚逐字节核实；剩余单键矩阵 = fingerprint 前两段 / flavor / device ⇒ `reports/limbus-single-key-20261205.md`、`patches-userland/droidloom-single-key-product-name-20261205/`。
   - **ATL 真墙③（lane b）**：`sample_unity` `3-native/vulkan` → **`5-window ran_ok`**，矩阵 **5/5 全 ran_ok**（跨过条件 = ATL `ATL_DIRECT_EGL=1` 支）；定因 = `libandroid/native_window.c:299`（默认档不建子窗）+ `:417-423`（不校验就送 ICD）+ `:458`（caps 直转 ⇒ `XGetWindowAttributes(NULL,0)` 崩，`si_addr=0x968` 与 T105 tombstone 一致）；两 hunk 修法已出报告**未应用**；新增 `scripts/atl-vulkan-wsi.sh`（351 行，自检 17 PASS）⇒ `reports/atl-vulkan-wsi-20261205.md`。

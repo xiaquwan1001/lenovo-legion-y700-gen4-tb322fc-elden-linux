@@ -1,0 +1,10 @@
+== /home/xuqianhui/y700-elden/patches/upstream/elden-dts-v10-delta-20261205/0000-cover-letter.patch
+   subject: arm64: dts: qcom: sm8750-lenovo-elden: camera PMIC inputs
+   长度: 正文 20 行(不含 1 行 trailer) / 最长行 73 列 / 3 段
+   OK
+== /home/xuqianhui/y700-elden/patches/upstream/elden-dts-v10-delta-20261205/0001-arm64-dts-qcom-sm8750-lenovo-elden-describe-camera-P.patch
+   subject: arm64: dts: qcom: sm8750-lenovo-elden: describe camera
+   长度: 正文 13 行(不含 0 行 trailer) / 最长行 74 列 / 3 段
+   OK
+VERDICT: GREEN
+msg-style rc=0

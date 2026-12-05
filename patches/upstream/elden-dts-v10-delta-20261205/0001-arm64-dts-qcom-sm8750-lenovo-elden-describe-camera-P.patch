@@ -1,0 +1,57 @@
+From 57d03fe2cb7c384ca21e96207dba3249997fa0a2 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 5 Dec 2026 15:57:24 +0800
+Subject: [PATCH 1/1] arm64: dts: qcom: sm8750-lenovo-elden: describe camera
+ PMIC inputs
+
+Commit ca0eb21c2777 ("arm64: dts: qcom: sm8750-lenovo-elden: add Lenovo
+Legion Y700 Gen4") added the WL2868C camera PMIC with only its VSYS input
+described.  The binding keeps vin12/vin34/vin5/vin7-supply optional, but
+only because a board need not describe an input whose outputs it does not
+use; this board uses LDO1, LDO2, LDO3, LDO4, LDO5 and LDO7, so VIN12,
+VIN34, VIN5 and VIN7 are now declared.  They all point at the always-on
+system rail that vsys-supply already used, since the SPMI PMICs that
+generate it are not described yet.  The comment on that regulator now says
+which pins it feeds.  VIN6 is left out together with LDO6, which is not
+wired out on this board.
+
+Reported against v9 2/2: "missing vin*-supply properties on pmic@2f for
+active LDOs".
+---
+ arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+index 73f4452..5fb094d 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -46,9 +46,12 @@
+ 	};
+ 
+ 	/*
+-	 * VSYS of the camera PMIC is the always-on system rail of the tablet.
+-	 * The SPMI PMICs that generate it are not described yet, so it is
+-	 * modelled as a fixed regulator without a voltage constraint.
++	 * Always-on input rail of the camera PMIC: VSYS (control logic and
++	 * I2C) and the four LDO inputs.  The SPMI PMICs that generate it are
++	 * not described yet, so it is modelled as one fixed regulator without
++	 * a voltage constraint, standing in for those rails; the board's
++	 * actual input wiring is not documented in the sources this file
++	 * derives from.
+ 	 */
+ 	wl2868c_vsys: regulator-vsys {
+ 		compatible = "regulator-fixed";
+@@ -74,6 +77,10 @@
+ 		reset-gpios = <&tlmm 126 GPIO_ACTIVE_LOW>;
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&camera_pmic_default>;
++		vin12-supply = <&wl2868c_vsys>;
++		vin34-supply = <&wl2868c_vsys>;
++		vin5-supply = <&wl2868c_vsys>;
++		vin7-supply = <&wl2868c_vsys>;
+ 		vsys-supply = <&wl2868c_vsys>;
+ 
+ 		regulators {
+-- 
+2.53.0
+

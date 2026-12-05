@@ -1,0 +1,5 @@
+== 0001-arm64-dts-qcom-sm8750-lenovo-elden-describe-camera-P.patch
+total: 0 errors, 0 warnings, 0 checks, 25 lines checked
+== 0000-cover-letter.patch
+ERROR: Does not appear to be a unified-diff format patch
+total: 1 errors, 0 warnings, 0 checks, 0 lines checked

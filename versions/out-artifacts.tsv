@@ -28,3 +28,4 @@ out/d23-kdump-20261201	pending	**D23 崩溃取证（kdump）上机件**：`boot-
 out/sysroot-sid-arm64.bak-20261203	pending	T99/sysroot 整包刷新前的硬链接快照（2.6G）；确认新 sysroot 稳定后可删		reports/sysroot-forky-refresh-20261203.md	2026-12-03
 out/atl-20261204	verified	T105 P0 ATL 自编链产物（3.2G：wolfSSL --enable-jni / bionic_translation / art_standalone / ATL 本体 + atl_test_apks 源码树）；四步 rc=0 + demo APK 出窗；复现入口 scripts/atl-p0-build.sh	reports/ reports/t105-atl-p0-20261204.md	2026-12-04
 out/atl-t107-20261205	active	T107 真墙①（OpenSLES shim）验证产物 348M：shim 源码/构建/lib、4 枚 APK 沙箱运行读数、矩阵 tsv、tunnel verbose 对照；复现 scripts/atl-opensles-shim.sh + scripts/atl-sandbox-matrix.sh	reports/ reports/atl-opensles-20261205.md	2026-12-05
+out/atl-t110-20261205	active	ATL 默认档 native_window.c 两 hunk 校验产物（5 枚 APK 默认档全 5-window + A/B 对照 + 三次构建日志）；复现 = 新前缀 /.local/atl-20261205-patched 的 ninja install + scripts/atl-vulkan-wsi.sh --matrix（ATL_VKW_DIRECT_APKS=__none__）	reports/atl-default-arch-20261205.md	2026-12-05

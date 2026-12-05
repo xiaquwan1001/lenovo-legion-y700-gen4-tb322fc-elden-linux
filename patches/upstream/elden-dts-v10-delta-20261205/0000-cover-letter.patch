@@ -1,0 +1,36 @@
+From 66743fbc25e24595ff30d09e2bfd856571f85e0d Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 5 Dec 2026 15:56:05 +0800
+Subject: [PATCH 0/1] arm64: dts: qcom: sm8750-lenovo-elden: camera PMIC inputs
+
+Follow-up to commit ca0eb21c2777 ("arm64: dts: qcom: sm8750-lenovo-elden:
+add Lenovo Legion Y700 Gen4"), which took the board file from v7 of the
+series.  The v10 revision of that patch additionally described the four
+VIN inputs (VIN12, VIN34, VIN5, VIN7) of the WL2868C camera PMIC and
+rewrote the comment on its VSYS stand-in regulator; the binding keeps
+vin*-supply optional, but this board uses LDO1-5 and LDO7, so the inputs
+feeding the LDOs in use should be declared.  1/2 of the series
+(documenting "lenovo,elden" in qcom.yaml) already landed as 65f5541efa94,
+so this one-patch series carries just the remaining v10 delta against the
+applied state, not a repost of the whole patch.
+
+Base: the file as applied by ca0eb21c2777, byte-identical to the current
+qcom for-next state (checked 2026-12-05).  Built and checked against
+v7.4-rc3 (aebb7274476), the base the original series was developed and
+reviewed on.  git apply --check is clean; checkpatch.pl --strict
+--no-signoff reports 0 errors and 0 warnings; no binding changes, so
+dt_binding_check is not applicable; dtbs_check with CHECK_DTBS=1 on the
+board DTB reports no new diagnostics versus the applied state.
+
+Disclosure: prepared with an LLM coding assistant; the trees, the checks
+and every number in this letter were run and read by the author, who is
+responsible for the content.
+
+Qianhui Xu (1):
+  arm64: dts: qcom: sm8750-lenovo-elden: describe camera PMIC inputs
+
+ arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+--
+2.53.0
