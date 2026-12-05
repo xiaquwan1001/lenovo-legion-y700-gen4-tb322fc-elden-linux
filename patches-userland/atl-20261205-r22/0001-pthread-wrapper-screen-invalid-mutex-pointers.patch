@@ -1,0 +1,77 @@
+--- a/pthread_wrapper/libpthread.c
++++ b/pthread_wrapper/libpthread.c
+@@ -1,5 +1,6 @@
+ #include <stdint.h>
+ #include <stdbool.h>
++#include <stdio.h>
+ #include <unistd.h>
+ #include <memory.h>
+ #include <pthread.h>
+@@ -456,6 +457,37 @@
+ 
+ /* mutex */
+ 
++/*
++ * Callers can hand us a pointer that is not a bionic_mutex_t at all: code that
++ * walks a half-initialised record passes (NULL + struct offsets) here. The first
++ * dereference then faults inside the shim, so the tombstone blames the shim
++ * instead of the caller. Screened addresses are the ones that cannot be a real
++ * object: unaligned, or below the smallest user mapping. Pure arithmetic on
++ * purpose - this is the lock fast path.
++ */
++/* bionic's pthread_mutex_t is int32_t[10] on LP64, so 4-byte alignment is the
++ * ABI requirement even though our union also holds a pointer. Using
++ * __alignof__(bionic_mutex_t) here would reject valid mutexs that callers place
++ * at their bionic alignment (4). */
++#define BIONIC_MUTEX_PTR_PLAUSIBLE(m) \
++	((uintptr_t)(m) >= 0x10000 && ((uintptr_t)(m) & (sizeof(int32_t) - 1)) == 0)
++
++/* Returns EINVAL for a pointer that must not be dereferenced, 0 otherwise.
++ * EINVAL is what bionic's pthread_mutex_* document for an invalid mutex, so it
++ * is returned instead of pretending the lock was taken: a zero return hides the
++ * caller's defect and was measured to move the same fault a few fields further
++ * into the caller rather than remove it. One diagnostic line per rejected call
++ * keeps the rejection visible without inventing an out-of-band error channel. */
++static int bionic_mutex_screen(const bionic_mutex_t *mutex, const char *fn)
++{
++	if (BIONIC_MUTEX_PTR_PLAUSIBLE(mutex))
++		return 0;
++
++	fprintf(stderr, "libpthread_bio: %s: invalid mutex pointer %p, refusing (EINVAL)\n",
++		fn, (const void *)mutex);
++	return EINVAL;
++}
++
+ static void default_pthread_mutex_init(bionic_mutex_t *mutex)
+ {
+ 	assert(mutex);
+@@ -498,6 +530,9 @@
+ bionic_pthread_mutex_lock(bionic_mutex_t *mutex)
+ {
+ 	assert(mutex);
++	int screened = bionic_mutex_screen(mutex, __func__);
++	if (screened)
++		return screened;
+ 	INIT_IF_NOT_MAPPED(mutex, default_pthread_mutex_init);
+ 	return pthread_mutex_lock(mutex->glibc);
+ }
+@@ -505,6 +540,9 @@
+ int bionic_pthread_mutex_trylock(bionic_mutex_t *mutex)
+ {
+ 	assert(mutex);
++	int screened = bionic_mutex_screen(mutex, __func__);
++	if (screened)
++		return screened;
+ 	INIT_IF_NOT_MAPPED(mutex, default_pthread_mutex_init);
+ 	return pthread_mutex_trylock(mutex->glibc);
+ }
+@@ -512,6 +550,9 @@
+ int bionic_pthread_mutex_unlock(bionic_mutex_t *mutex)
+ {
+ 	assert(mutex);
++	int screened = bionic_mutex_screen(mutex, __func__);
++	if (screened)
++		return screened;
+ 	INIT_IF_NOT_MAPPED(mutex, default_pthread_mutex_init);
+ 	return pthread_mutex_unlock(mutex->glibc);
+ }

@@ -1,0 +1,15 @@
+--- /tmp/app_properties.rs.orig-r22	2026-12-05 18:35:09.542332410 +0800
++++ build/droidloom-54-src/runtime/droidloom-supervisor/src/app_properties.rs	2026-12-05 18:36:19.970459264 +0800
+@@ -79,8 +79,10 @@
+         let replacement = line.split_once('=').and_then(|(key, value)| {
+             let key = key.trim();
+             let value = value.trim();
+-            let replacement =
+-                if let Some((_, replacement)) = DEFAULTS.iter().find(|(name, _)| *name == key) {
++            let replacement: String =
++                if key == "ro.build.version.incremental" {
++                    "2026120500".to_owned()
++                } else if let Some((_, replacement)) = DEFAULTS.iter().find(|(name, _)| *name == key) {
+                     (*replacement).to_owned()
+                 } else {
+                     match build_field(key)? {
