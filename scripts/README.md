@@ -79,7 +79,7 @@
 | `scripts/android-linux-coexist-check.py` | 安卓/Linux「共存分区契约」核对（纯主机侧，只读 GPT 主表 dump）。 | 23 |
 | `scripts/android-slim-v3-build.sh` | RETIRED 2026-11-27：v3 super 已写入并 EDL 读回校验通过（一次性构建器），配方与判据在 reports/android-slim-v3-20261119.md；替代/复核：该报告 §7/§8；可复核：reports/disk-audit-20261126.md | 20 |
 | `scripts/assert-kernel-sane.sh` | 打包前的「内核身份 / 存活」硬门（pack-time gate）。 | 50 |
-| `scripts/atl-run.sh` | T105 P1：单个 APK 在 ATL 上的「到哪一阶段」夹具（2026-12-04，lane C） | 90 |
+| `scripts/atl-run.sh` | T105 P1：单个 APK 在 ATL 上的「到哪一阶段」夹具（2026-12-04，lane C） | 91 |
 | `scripts/bot-review-check.py` | (无头注释) | 116 |
 | `scripts/cam-load-verify.sh` | 在设备上当 root 跑：加载相机模块栈并做前后对拍（Q24 口径：加载后不要燄屏）。 | 11 |
 | `scripts/capability-audit.sh` | 设备能力集合的**只读**现查（DEVICE/CAPABILITIES.md 的复现入口） | 10 |
@@ -211,7 +211,7 @@
 | `scripts/deploy-zh-ime.sh` | 部署「触屏唤起的中文输入法」到设备（幂等） | 40 |
 | `scripts/dev-userdata-relabel.sh` | 设备侧（POSIX sh）：把 Android userdata（sda16）就地转成 Linux 数据分区 | 14 |
 | `scripts/device-job.sh` | 设备窗事务队列：把「一串必须串行的上机动作」变成可排队、可续跑、可回放的一笔事务 | 4 |
-| `scripts/device-lock.sh` | serialize exclusive access to the tablet across concurrent agents. | 160 |
+| `scripts/device-lock.sh` | serialize exclusive access to the tablet across concurrent agents. | 162 |
 | `scripts/device-window-collect.sh` | RETIRED 2026-11-27：2026-10-31 执行单配套的一次性窗口取证采集包，产物已在 reports/artifacts/device-window-20261031/；可复核：reports/script-audit-ssh-20261118.md | 21 |
 | `scripts/dpms-watch.sh` | Sample the panel / compositor state once a second into /root/dpms-watch.log. | 14 |
 | `scripts/driver-snapshot.sh` | 一次上机采集「尽可能多驱动」的状态快照，供两次启动（A/B）之间做 diff。 | 14 |
@@ -396,7 +396,7 @@
 | `scripts/abl-log.sh` | 从在机 Linux 读 ABL/PBL 启动日志（logfs 分区里的 UEFILOG1.TXT） | 17 |
 | `scripts/android-lpdump.py` | 只读解析 Qualcomm 线刷包里的「分段 super」（LP metadata + extents）。 | 17 |
 | `scripts/arm-console-run.sh` | 零写盘启动一个显示臂，用串口内核控制台取证（不依赖 SSH）。 | 38 |
-| `scripts/atl-pthread-probe.sh` | ATL 残留 `fault addr 0xd8` 的复现夹具（2026-12-05，第二十一轮 lane b） | 3 |
+| `scripts/atl-pthread-probe.sh` | ATL 残留 `fault addr 0xd8` 的复现夹具（2026-12-05，第二十一轮 lane b） | 12 |
 | `scripts/atspi-probe.py` | read/act on the device's AT-SPI accessibility tree (runs ON the device). | 26 |
 | `scripts/atspi-probe.sh` | host-side wrapper for scripts/atspi-probe.py (AT-SPI tree on the tablet). | 48 |
 | `scripts/b5-u2-atomic-timeline.sh` | RETIRED 2026-11-27：B5/U2 原子回调时序取证门，一次性取证，判据在 reports/b5-per-soc-cfg-design-20261027.md；可复核：reports/artifacts/tablet-offload-20261030/l2a-dep-grep-3.log | 11 |
@@ -485,8 +485,8 @@
 | `scripts/atl-gles-surface.sh` | 真墙②「GLES/SurfaceView 呈现」的两件事（2026-12-05 第十八轮 lane c） | 14 |
 | `scripts/atl-opensles-shim.sh` | T107：ATL 前缀里缺失的 OpenSLES 面（7 枚符号）的最小 provider（2026-12-05，第十七轮 lane a） | 8 |
 | `scripts/atl-sandbox-matrix.sh` | T107 沙箱档矩阵：同一批 APK 在 bwrap 沙箱里的「到哪一阶段」对照表（2026-12-05，第十七轮 lane a） | 10 |
-| `scripts/atl-sandbox.sh` | T105 P2：把 ATL 跑进 bwrap 沙箱（2026-12-05，第十六轮 lane c） | 62 |
-| `scripts/atl-vulkan-wsi.sh` | 真墙③「Vulkan WSI」的复现夹具 + 5 枚矩阵（2026-12-05 第十九轮 lane b） | 16 |
+| `scripts/atl-sandbox.sh` | T105 P2：把 ATL 跑进 bwrap 沙箱（2026-12-05，第十六轮 lane c） | 66 |
+| `scripts/atl-vulkan-wsi.sh` | 真墙③「Vulkan WSI」的复现夹具 + 5 枚矩阵（2026-12-05 第十九轮 lane b） | 18 |
 | `scripts/atl-wrap-repro.sh` | 重建「APK 里的 libgame.so 未解析符号 ⇄ bionic_translation wrap/导出表」的证据（2026-12-05，lane d） | 6 |
 | `scripts/blackbox.py` | UEFI 早期可见性「DDR 黑匣子」读写/解码工具（主机侧，经 ssh 走设备）。 | 25 |
 | `scripts/cc-panel-open-time.sh` | 机器判据：gnome-control-center 每次切面板的**重建耗时**（T76②） | 10 |

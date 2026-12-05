@@ -207,6 +207,7 @@ rm -f  scripts/atl-pthread-probe.sh
 | 1 | nvidia ICD，宿主 GPU `7.4/8.0 GiB` 被 `LimbusCompany.exe` 占（pid 4006924） | **3/5 `ran_ok`**；`ndk_sample_endless_tunnel`/`sample_unity_app` 落 `3-native/vulkan` 但 `window_hit=1` | `out/atl-l0check-20261205/matrix/` |
 | 2 | 同上 + `VK_DRIVER_FILES=lvp_icd.json`（软件 Vulkan） | **5/5 `5-window ran_ok`**，全 `vulkan=0` | `out/atl-l0check-lvp-20261205/matrix/` |
 | 3 | 同 #1（显存仍被占）+ 判据修复（下文） | **5/5 `5-window ran_ok`**，`sample_unity` 仍 `signal=2 / atl_rc=10` | `out/atl-l0check-nvfix-20261205/matrix/` |
+| 4 | **补测（用户退出游戏后）**：nvidia ICD，宿主 GPU 空载 `952/8188 MiB` | **5/5 `5-window ran_ok`**，全 `vulkan=0`、`vkCreateDevice` 失败 **0** 条，`sample_unity` 仍 `signal=2 / atl_rc=10` | `out/atl-l0check-clean-20261205/matrix/` |
 
 **差异成因（不是 APK/ATL 回归）**：#1 里 GTK/GSK 自己 `vkCreateDevice` 失败，打
 `(android-translation-layer:N): Gdk-WARNING **: Vulkan: Loader Message: terminator_CreateDevice … vkCreateDevice call` +
