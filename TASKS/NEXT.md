@@ -24,7 +24,7 @@
   - D10 通信（人类 2 条 = M10 Applied `6b032524be1` + aw86927 `Tested-by`）= `reports/d10-monitor-20261205.md`。
   - bot 全扫 64/64、未处理 0（纯覆盖债）= `reports/bot-review-sweep-20261205.md`。
   - **2026-12-05 用户在场追加**：WCN7861 成对系列**已投**（3 封 250，lore 3/3）= `patches/upstream/wcn7861-bt-20261205/SENT.md`；**M3-DTS 与 M10 均 Applied**（板绑定 `65f5541e` / 板 DTS `ca0eb21c`(v7) / ADSP `6b032524be1`）；Mobian CI（D8）结项（子流水线 success + 2 枚 arm64 deb）。
-  - **下一步**：`D12` v7(已合入) vs v10 2/2 逐 hunk 裁定（发 delta 或不做）；doctor §46 `wifi-ipv4` 启动早期假红已修（`PITFALLS #837`，`D10` done）。
+  - **下一步（用户 2026-12-05 裁定：留给下一条会话）**：`D12` v7(已合入) vs v10 2/2 逐 hunk 裁定（发 delta 或不做）；doctor §46 `wifi-ipv4` 启动早期假红已修（`PITFALLS #837`，`D10` done）。
 
 > **★2026-12-03 待测项收口轮（父代理 + 5 lane）**：本轮四件读数各自落档，指针如下（每行一个报告，便于各自复核）。
 > - **D10 人类面 b 轮**（窗 9 h 50 min：人类 1 条 = Mark Brown 指 `audio-graph.yaml` 措辞；GitLab 14 对象零增量；需我方动作 2 条硬待批）= `reports/d10-monitor-20261203-b.md`。
@@ -123,7 +123,7 @@
 | **T7** | 上游 DTS v10 在飞（v11 仅 cover 备料） | ⏸ upstream-gated（v10 在飞，v11 仅 cover 备料、不可发）；观察判据 = 至 2026-12-10 仍静默且 `qcom.yaml` 未取件 ⇒ 发一封 ping | `TASKS/next/T7.md` |
 | **T44** | droidloom 用户态「直接 Ubuntu 编译」立项 | ✅ **2026-12-05 用户验收通过**（真手指输入/Android ⌫/应用切换正常） | `TASKS/next/T44.md` |
 | **T49** | 宿主 OSK 数字键盘没有「切回 9 键」入口 | ✅ **2026-12-03 用户验收通过**（🌐 布局菜单 → `Keypad`；9 键入口常显补丁在机） | `TASKS/next/T49.md` |
-| **T51** | 自建原生 apk 包管理器 | ✅ **2026-12-03 用户验收通过**（GUI 观感 + 真点一次；`apk-roundtrip` 机判早已 PASS） | `TASKS/next/T51.md` |
+| **T51** | 自建原生 apk 包管理器 | ✅ **验收通过（12-03 机判+点选；12-05 用 `~/下载/elden-gui-test.apk` 实测 cell 内装/卸提示窗）** | `TASKS/next/T51.md` |
 | **T41** | Mobian 上游化通道 | 🟡 账号/分支就绪：fork `mobian-sm8750-7.2`=48bccc69 已推（基线 v7.2.15，+41197/−719），issue #61 已追问 MR 目标分支/LTS 代次/Source 命名/quilt-vs-树内；余 = 等维护者回复后开 MR | `TASKS/next/T41.md` |
 | **T28** | phosh：输入法弹窗「键盘意图」上游化 | 🟡 P2 件已出并留在役（T2/T5 协议层 PASS ×2）；未闭合 = 可视层（屏上无 popup）+ T3 `text_input_rectangle` 未达；余 = 人工解锁一次后按报告「一条龙」复跑 | `TASKS/next/T28.md` |
 | **T29** | phosh 手势交互/视觉打磨 + 上游化（U1–U6 已起草，逐件待裁） | ✅ 2026-11-30 收口（U1 已投 gmobile !131 且标题对齐 commit 前缀、U2 用户否掉、U3/U4 `pending_accept`=48 设备 px 已取齐并在机验证、U5 挂协议层、U6b 不发） | `TASKS/next/T29.md` |
