@@ -35,3 +35,5 @@
 - lore：`python3 scripts/mailctl.py lore all <msgid>` 逐枚现取 ⇒ 1/2、2/2 命中 **mboxrd 原文**（`Authentication-Results: smtp.subspace.kernel.org … remote-ip=202.38.64.46`），
   3/3 走 `lore-page` 通道亦命中（同一 Message-ID 页）⇒ **3/3 已进归档**。
 - patchwork：待 10–30 min 后复查 `wcn7861-bt` 系列应有 v2 新系列（旧 v1 应转 superseded）。
+- patchwork（2026-12-05 13:0x CST 现查，`?q=wcn7861&project=bluetooth`）：**`v2,1/2` 与 `v2,2/2` 均已入 `new`**；
+  v1 两枚仍在（`devicetree` 侧 v1 1/2 = `needs-ack`、v1 2/2 = `handled-elsewhere`，属自动流水线状态，不影响 v2 取代关系）。
