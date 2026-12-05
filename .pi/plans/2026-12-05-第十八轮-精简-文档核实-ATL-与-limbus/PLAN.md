@@ -105,3 +105,17 @@
 | 2026-12-05 14:3x | a | 步 1 由父代理直接执行、lane a 原 worker 因 O(n²) 孤儿反查卡死被中断后重派收尾 worker | 26 min 零动作；改「先 mv 三件、孤儿反查单遍 + 5 min 时间盒」 |
 | 2026-12-05 14:3x | b | 其「`docs/architecture.md` 死链」判**假阳性**（= 上游 droidloom 仓文档引用），不修 | `docs/` 不在本仓；INDEX:332/PITFALLS:427 原文带「架构 `docs/architecture.md:419`」语境 |
 | 2026-12-05 14:3x | — | 期间外部提交 `c043a354e9`（AGENTS.md 下沉到 `.pi/AGENT-OPS.md` §7）**非本轮产物**，但正好消灭 lane b 的第①项 FAIL | `git log -1 c043a354e9`；docs-health 1→0 FAIL |
+
+## 6. 收口读数（父代理，2026-12-05 14:2x CST）
+
+| 项 | 读数 | 命令 |
+|---|---|---|
+| gate | a/b/c/d 全 **rc=0**（父代理独立重跑） | `bash .pi/plans/<slug>/gate.sh --all` |
+| 提交 | `e2edcc0683`（本轮主体）+ `87aa9f4d8e`/`6f675ce65f`（HISTORY 派生件） | `git log --oneline -3` |
+| 远端 | github/main = origin/main = `6f675ce65f`（领先 0） | `git ls-remote --heads <remote> main` |
+| check-doctor | **rc=0**（fail=0 / warn=18） | `bash scripts/close-txn.sh` |
+| 计数门 | `check-progress-counts.sh --selftest` rc=0（G1 36/38 · G2 10/13 未变） | 同上 |
+| docs-health | 0 FAIL / 180 文档 / 14 项目 | `~/.pi/agent/bin/docs-health --brief` |
+| 工作区 | clean | `git status --short` |
+
+**已知非收敛（不是本轮引入）**：`scripts/gen-history.sh --check` 在任何提交之后都恒「落后 1 条」——日档由 git log 生成，最后一条提交的自身行不可能被自己包含。收尾时跑到 `--fix` 就够，不要为它追加提交（本轮实测追逐会产生无限提交链，已止于 3 条）。
