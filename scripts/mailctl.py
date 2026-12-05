@@ -155,6 +155,53 @@ def folder_list(a):
     return USTC_FOLDERS
 
 
+SEARCH_FIELDS = {"subject": ["SUBJECT"], "from": ["FROM"], "any": ["SUBJECT", "FROM"]}
+
+
+def imap_quote(w):
+    """IMAP quoted string：只转义 \\ 与 "（两者是唯一能提前终止引号的字符）。"""
+    return '"%s"' % w.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def imap_or_kw(since, words, field="subject"):
+    """构造只读 SEARCH 串：SINCE + 关键词 OR 链。
+
+    IMAP 的 OR 是**二元**运算符 ⇒ 必须左嵌套（OR OR k1 k2 k3），不能写 OR k1 k2 k3；
+    单关键词不加 OR（OR 少一个操作数会被服务器判 BAD）。
+    """
+    keys = ["HEADER %s %s" % (f, imap_quote(w))
+            for w in words for f in SEARCH_FIELDS[field]]
+    if not keys:
+        return "(SINCE %s)" % since
+    expr = keys[0]
+    for k in keys[1:]:
+        expr = "OR %s %s" % (expr, k)
+    return "(SINCE %s %s)" % (since, expr)
+
+
+def imap_kw_wellformed(kw):
+    """括号平衡 + 引号闭合（含 \\ 转义）；发往服务器前自检，避免把 BAD 当「无结果」。"""
+    depth, inq, i = 0, False, 0
+    while i < len(kw):
+        c = kw[i]
+        if inq:
+            if c == "\\":
+                i += 2
+                continue
+            if c == '"':
+                inq = False
+        elif c == '"':
+            inq = True
+        elif c == "(":
+            depth += 1
+        elif c == ")":
+            depth -= 1
+            if depth < 0:
+                return False
+        i += 1
+    return depth == 0 and not inq
+
+
 def ustc_list(a, conn=None):
     import imaplib
     since = (datetime.date.today() - datetime.timedelta(days=a.days)).strftime("%d-%b-%Y")
@@ -172,8 +219,11 @@ def ustc_list(a, conn=None):
             if a.sub == "search" and a.words:
                 # IMAP 全文搜索 Coremail 支持有限：先 HEADER 逐词 OR，粗筛即可
                 kws = [w for w in a.words if re.fullmatch(r"[!-~]+", w)]
-                if kws:
-                    kw = ["(SINCE %s OR %s)" % (since, " ".join("HEADER SUBJECT \"%s\"" % w for w in kws))]
+                field = getattr(a, "field", "subject")
+                q = imap_or_kw(since, kws, field)
+                if not imap_kw_wellformed(q):
+                    fail("内部错误：构造出的 SEARCH 串不平衡（%s）" % q, EXIT_USAGE)
+                kw = [q]
             typ, data = M.search(None, *kw)
             if typ != "OK":
                 errs.append("search %s -> %s" % (box, typ))
@@ -259,7 +309,9 @@ def outlook_list(a, env=None):
         rows = [r for r in rows if r["subject"] and r.get("id")]
     if a.sub == "search" and a.words:
         pat = re.compile("|".join(re.escape(w) for w in a.words), re.I)
-        rows = [r for r in rows if pat.search(r["subject"])]
+        field = getattr(a, "field", "subject")
+        cols = {"subject": ["subject"], "from": ["frm"], "any": ["subject", "frm"]}[field]
+        rows = [r for r in rows if any(pat.search(r.get(c) or "") for c in cols)]
     return rows
 
 
@@ -445,6 +497,7 @@ def cmd_selftest(a):
         def __init__(self, fetch_ok=True, peek_ok=True, ids=b"1 2"):
             self.boxes, self.selected, self.fetch_ok, self.peek_ok, self.ids = {}, None, fetch_ok, peek_ok, ids
             self.fetched = []
+            self.searched = []
 
         def login(self, u, p):
             assert u == USTC_USER
@@ -455,6 +508,7 @@ def cmd_selftest(a):
             return ("OK", [b"1"]) if box in self.boxes else ("NO", [b"no such"])
 
         def search(self, charset, *kw):
+            self.searched.append(kw)
             return "OK", [self.ids]
 
         def fetch(self, i, spec):
@@ -559,6 +613,89 @@ def cmd_selftest(a):
     # 阳性: json 序列化稳定
     t("阳性: --json 输出可序列化", isinstance(json.dumps([{"a": "中文"}], ensure_ascii=False), str))
 
+    # ---- search 语法断言（IMAP OR 是二元运算符：错拼会被服务器判 BAD 而不是「无结果」）
+    def kw_of(words, field="subject", days=4):
+        """跑一遍 ustc_list，回传 FakeIMAP 收到的 search 实参（离线）。"""
+        f = FakeIMAP()
+        f.boxes = {'"INBOX"': None}
+        ns = argparse.Namespace(sub="search", mailbox="INBOX", days=days, limit=0,
+                                words=words, json=False, field=field)
+        ustc_list(ns, conn=f)
+        return " ".join(f.searched[0])
+
+    def kw_valid(kw):
+        """按 IMAP key 参数个数解析（覆盖本工具发出的 SINCE/HEADER/OR）：多/少操作数即不合格。"""
+        if not imap_kw_wellformed(kw):
+            return False
+        toks = re.findall(r'"(?:[^"\\]|\\.)*"|\(|\)|[^\s()"]+', kw)
+        pos = 0
+
+        def key():
+            nonlocal pos
+            if pos >= len(toks):
+                raise ValueError("key 缺操作数")
+            k = toks[pos]
+            pos += 1
+            if k == "(":
+                while pos < len(toks) and toks[pos] != ")":
+                    key()
+                if pos >= len(toks):
+                    raise ValueError("括号未闭合")
+                pos += 1
+            elif k == "OR":
+                key()
+                key()
+            elif k == "HEADER":
+                if pos + 1 >= len(toks):
+                    raise ValueError("HEADER 缺参数")
+                pos += 2
+            elif k == "SINCE":
+                if pos >= len(toks):
+                    raise ValueError("SINCE 缺日期")
+                pos += 1
+            elif k == ")":
+                raise ValueError("意外 )")
+
+        try:
+            while pos < len(toks):
+                key()
+            return True
+        except ValueError:
+            return False
+
+    since = (datetime.date.today() - datetime.timedelta(days=4)).strftime("%d-%b-%Y")
+    # ① 单词：不得出现裸 OR（原 bug 的形态：(SINCE x OR HEADER SUBJECT "a")）
+    k1 = kw_of(["bluetooth"])
+    t("search①: 单词 kw 不含 OR", re.search(r"\bOR\b", k1) is None and k1.startswith("(SINCE "), k1)
+    t("search①: 单词 kw 形状 =(SINCE x HEADER SUBJECT \"bluetooth\")",
+      k1 == '(SINCE %s HEADER SUBJECT "bluetooth")' % since, k1)
+    # ② 多词：OR 次数 = 词数-1，左嵌套且括号平衡
+    words3 = ["qca", "wcn7861", "bluetooth"]
+    k3 = kw_of(words3)
+    t("search②: 多词 OR 次数 = 词数-1 (=2)", len(re.findall(r"\bOR\b", k3)) == len(words3) - 1, k3)
+    t("search②: 多词 kw 括号/引号平衡", imap_kw_wellformed(k3), k3)
+    t("search②: 多词 kw 是左嵌套二元 OR（OR OR k1 k2 k3）",
+      k3 == '(SINCE %s OR OR HEADER SUBJECT "qca" HEADER SUBJECT "wcn7861" HEADER SUBJECT "bluetooth")' % since, k3)
+    t("search②: --field any ⇒ subject OR from",
+      kw_of(["a", "b"], field="any") ==
+      '(SINCE %s OR OR OR HEADER SUBJECT "a" HEADER FROM "a" '
+      'HEADER SUBJECT "b" HEADER FROM "b")' % since,
+      kw_of(["a", "b"], field="any"))
+    t("search②: --field from ⇒ HEADER FROM",
+      'HEADER FROM "a"' in kw_of(["a"], field="from") and "SUBJECT" not in kw_of(["a"], field="from"))
+    # ③ 引号/反斜杠转义；含空格的关键词被白名单挡住，不得裸拼进命令
+    t("search③: 引号+反斜杠被转义", imap_quote('a"b\\c') == '"a\\"b\\\\c"', imap_quote('a"b\\c'))
+    kq = kw_of(['x"b'])
+    t("search③: 引号词进 kw 时已转义", 'HEADER SUBJECT "x\\"b"' in kq and imap_kw_wellformed(kq), kq)
+    ks = kw_of(["a b", "ok"])
+    t("search③: 含空格词被白名单剔除（不裸拼）", '"a b"' not in ks and 'HEADER SUBJECT "ok"' in ks, ks)
+    # ④ NEG：坏 kw 必须被判错，否则上述断言没有判别力
+    t("search④ NEG: 单操作数 OR 被判错", not kw_valid('(SINCE x OR HEADER SUBJECT "a")'))
+    t("search④ NEG: 括号不平衡被判错", not kw_valid('(SINCE x HEADER SUBJECT "a"'))
+    t("search④ NEG: 引号未闭合被判错", not kw_valid('(SINCE x HEADER SUBJECT "a)'))
+    t("search④ NEG: 正样本被 kw_valid 判对（校验器本身不总是 False）",
+      kw_valid(k1) and kw_valid(k3))
+
     fails = 0
     for name, ok, note in results:
         print("[%s] %s%s" % ("PASS" if ok else "FAIL", name, (" — " + note) if note else ""))
@@ -581,6 +718,8 @@ def main():
         p.add_argument("--limit", type=int, default=0)
         if name == "search":
             p.add_argument("words", nargs="+")
+            p.add_argument("--field", default="subject", choices=list(SEARCH_FIELDS),
+                           help="搜索字段（默认 subject；any = subject OR from）")
     p = sub.add_parser("show"); p.add_argument("num")
     p = sub.add_parser("fetch"); p.add_argument("num"); p.add_argument("-o", required=True)
     p = sub.add_parser("lore"); p.add_argument("list"); p.add_argument("msgid", nargs="+"); p.add_argument("-o", dest="outdir", default=None)

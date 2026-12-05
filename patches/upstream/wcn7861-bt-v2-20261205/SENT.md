@@ -37,3 +37,10 @@
 - patchwork：待 10–30 min 后复查 `wcn7861-bt` 系列应有 v2 新系列（旧 v1 应转 superseded）。
 - patchwork（2026-12-05 13:0x CST 现查，`?q=wcn7861&project=bluetooth`）：**`v2,1/2` 与 `v2,2/2` 均已入 `new`**；
   v1 两枚仍在（`devicetree` 侧 v1 1/2 = `needs-ack`、v1 2/2 = `handled-elsewhere`，属自动流水线状态，不影响 v2 取代关系）。
+
+## CI（linux-bluetooth / bluez.test.bot，2026-12-05 只读补记）
+
+- v2 1/2 的 CI 回执（IMAP 10872/10873，`2026-12-05T12:33:45Z`）：`CheckPatch FAIL`（**0 errors / 1 warning** = 新增文件 MAINTAINERS 提示）、`GitLint FAIL`（`create mode` 行 88>80，git 生成不可控）、`SubjectPrefix FAIL`（缺 `Bluetooth: ` 前缀）；其余 **9 项 PASS**（含 BuildKernel/CheckSparse/CheckKernelLLVM/BuildKernel32/IncrementalBuild）。
+- v1（10856/10857）：`CheckPatch`/`GitLint` 同样 FAIL，`SubjectPrefix PASS` ⇒ **v2 无回归**。
+- 处置（**未发，待批准**）：v3 = 1/2 subject 改 `Bluetooth: dt-bindings: qcom,wcn7861-bt: add binding` + cover 加一句 MAINTAINERS 说明；GitLint B1 建议在 cover 说明或接受。
+- 详表与判读：`reports/wcn7861-bt-ci-20261205.md`。

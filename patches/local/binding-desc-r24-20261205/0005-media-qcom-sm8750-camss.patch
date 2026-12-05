@@ -1,0 +1,74 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Fri, 5 Dec 2026 22:10:00 +0800
+Subject: [PATCH 5/6] dt-bindings: media: qcom,sm8750-camss: fix example style
+
+Three style rules from Documentation/devicetree/bindings/dts-coding-
+style.rst are violated by the example: interconnects is placed after
+interrupt-names although the natural sort order inside the standard
+property group requires it first (``Order of Properties in Device
+Node``), the interconnects entries that span two lines are not aligned
+with the opening '<' (``Indentation and wrapping``), and the csiphy_ep0
+label is never referenced.
+
+Found by ``scripts/dtc/dt-check-style --mode=strict`` (the checker run
+by ``make dt_binding_check``; strict mode is the submission mode of the
+tool); the diagnostics were: 1 x [property-order], 4 x [continuation-
+alignment], 1 x [unused-labels].
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ T82 ledger row: D27
+
+diff --git a/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/media/qcom,sm8750-camss.yaml b/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/media/qcom,sm8750-camss.yaml
+--- a/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/media/qcom,sm8750-camss.yaml
++++ b/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/media/qcom,sm8750-camss.yaml
+@@ -358,6 +358,19 @@ examples:
+                           "vfe_lite_csid",
+                           "qdss_debug_xo";
+ 
++            interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++                            &config_noc SLAVE_CAMERA_CFG QCOM_ICC_TAG_ACTIVE_ONLY>,
++                            <&mmss_noc MASTER_CAMNOC_HF QCOM_ICC_TAG_ALWAYS
++                            &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
++                            <&mmss_noc MASTER_CAMNOC_SF QCOM_ICC_TAG_ALWAYS
++                            &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
++                            <&mmss_noc MASTER_CAMNOC_NRT_ICP_SF QCOM_ICC_TAG_ALWAYS
++                            &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++            interconnect-names = "ahb",
++                                 "hf_mnoc",
++                                 "sf_mnoc",
++                                 "sf_icp_mnoc";
++
+             interrupts = <GIC_SPI 601 IRQ_TYPE_EDGE_RISING>,
+                          <GIC_SPI 603 IRQ_TYPE_EDGE_RISING>,
+                          <GIC_SPI 431 IRQ_TYPE_EDGE_RISING>,
+@@ -391,19 +404,6 @@ examples:
+                               "vfe_lite0",
+                               "vfe_lite1";
+ 
+-            interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
+-                             &config_noc SLAVE_CAMERA_CFG QCOM_ICC_TAG_ACTIVE_ONLY>,
+-                            <&mmss_noc MASTER_CAMNOC_HF QCOM_ICC_TAG_ALWAYS
+-                             &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
+-                            <&mmss_noc MASTER_CAMNOC_SF QCOM_ICC_TAG_ALWAYS
+-                             &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
+-                            <&mmss_noc MASTER_CAMNOC_NRT_ICP_SF QCOM_ICC_TAG_ALWAYS
+-                             &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
+-            interconnect-names = "ahb",
+-                                 "hf_mnoc",
+-                                 "sf_mnoc",
+-                                 "sf_icp_mnoc";
+-
+             iommus = <&apps_smmu 0x1c00 0x00>;
+ 
+             power-domains = <&camcc CAM_CC_TFE_0_GDSC>,
+@@ -425,7 +425,7 @@ examples:
+                 port@0 {
+                     reg = <0>;
+ 
+-                    csiphy_ep0: endpoint {
++                    endpoint {
+                         data-lanes = <0 1>;
+                         remote-endpoint = <&sensor_ep>;
+                     };

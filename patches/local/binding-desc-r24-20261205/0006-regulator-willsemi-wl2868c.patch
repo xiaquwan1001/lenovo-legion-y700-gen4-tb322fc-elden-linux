@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Fri, 5 Dec 2026 22:10:00 +0800
+Subject: [PATCH 6/6] dt-bindings: regulator: willsemi,wl2868c: sort example properties
+
+The example lists regulator-max-microvolt before regulator-min-
+microvolt, against the natural sort order required by
+Documentation/devicetree/bindings/dts-coding-style.rst (``Order of
+Properties in Device Node``).  Reorder the example only.
+
+Found by ``scripts/dtc/dt-check-style --mode=strict`` (the checker run
+by ``make dt_binding_check``; strict mode is the submission mode of the
+tool); the diagnostics were: 1 x [property-order].
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ T82 ledger row: D06
+
+diff --git a/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/regulator/willsemi,wl2868c.yaml b/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/regulator/willsemi,wl2868c.yaml
+--- a/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/regulator/willsemi,wl2868c.yaml
++++ b/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/regulator/willsemi,wl2868c.yaml
+@@ -59,8 +59,8 @@ examples:
+ 
+             regulators {
+                 ldo1 {
+-                    regulator-min-microvolt = <1200000>;
+                     regulator-max-microvolt = <1200000>;
++                    regulator-min-microvolt = <1200000>;
+                 };
+             };
+         };

@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Fri, 5 Dec 2026 22:10:00 +0800
+Subject: [PATCH 3/6] dt-bindings: media: galaxycore,gc08a8: fix example style
+
+Two style rules from Documentation/devicetree/bindings/dts-coding-
+style.rst are violated by the example: the supplies are placed after
+reset-gpios instead of the natural sort order inside the standard
+property group (``Order of Properties in Device Node``), and the
+sensor_out label is never referenced.
+
+Found by ``scripts/dtc/dt-check-style --mode=strict`` (the checker run
+by ``make dt_binding_check``; strict mode is the submission mode of the
+tool); the diagnostics were: 1 x [property-order], 1 x [unused-labels].
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ T82 ledger row: D26
+
+diff --git a/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/media/i2c/galaxycore,gc08a8.yaml b/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/media/i2c/galaxycore,gc08a8.yaml
+--- a/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/media/i2c/galaxycore,gc08a8.yaml
++++ b/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/media/i2c/galaxycore,gc08a8.yaml
+@@ -96,16 +96,17 @@ examples:
+             compatible = "galaxycore,gc08a8";
+             reg = <0x31>;
+ 
+-            clocks = <&gc08a8_clk>;
++            avdd-supply = <&gc08a8_avdd>;
+ 
+-            reset-gpios = <&pio 19 GPIO_ACTIVE_LOW>;
++            clocks = <&gc08a8_clk>;
+ 
+-            avdd-supply = <&gc08a8_avdd>;
+             dovdd-supply = <&gc08a8_dovdd>;
+             dvdd-supply = <&gc08a8_dvdd>;
+ 
++            reset-gpios = <&pio 19 GPIO_ACTIVE_LOW>;
++
+             port {
+-                sensor_out: endpoint {
++                endpoint {
+                     data-lanes = <1 2 3 4>;
+                     link-frequencies = /bits/ 64 <336000000>;
+                     remote-endpoint = <&seninf_csi_port_0_in>;

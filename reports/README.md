@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1164
+- 报告总数：1172
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -12,26 +12,27 @@
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `upstream` | 55 | `upstream-batch-20261209-20261205.md` |
-| `droidloom` | 49 | `droidloom-61-device-20261205.md` |
+| `droidloom` | 50 | `droidloom-61-base-diff-20261205.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
-| `t82` | 27 | `t82-0002-smmu-smr-20261204.md` |
+| `t82` | 28 | `t82-binding-batch-r24-20261205.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `mobian` | 23 | `mobian-ci-check-20261204.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
 | `device` | 17 | `device-reboot-verify-20261205.md` |
-| `limbus` | 15 | `limbus-appsealing-howto-20261205.md` |
+| `limbus` | 16 | `limbus-appsealing-howto-20261205.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
 | `doc` | 12 | `doc-verify-20261205.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `mail` | 12 | `mail-bounce-audit-20261201.md` |
+| `atl` | 11 | `atl-audio-r23-20261205.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
-| `atl` | 10 | `atl-audio-r23-20261205.md` |
 | `osk` | 10 | `osk-ui-path-and-candidates-20261203.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
+| `bot` | 9 | `bot-review-sweep-20261205-r24-c.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
@@ -40,7 +41,6 @@
 | `stevia` | 9 | `stevia-059-rebase-build-20261203.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
-| `bot` | 8 | `bot-review-sweep-20261205.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
@@ -58,6 +58,7 @@
 | `repo` | 5 | `repo-hygiene-20261203.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
+| `wcn7861` | 5 | `wcn7861-baud-evidence-20261205.md` |
 | `audio` | 4 | `audio-boot-race-20261204.md` |
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
@@ -78,7 +79,6 @@
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
 | `t101` | 4 | `t101-debug-img-20261204.md` |
 | `t84` | 4 | `t84-phosh-1165-comment-20261201.md` |
-| `wcn7861` | 4 | `wcn7861-baud-evidence-20261205.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
 | `apk` | 3 | `apk-roundtrip-device-20261203.md` |
@@ -86,6 +86,7 @@
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
 | `c3` | 3 | `c3-spic-verdict-20261115.md` |
 | `cc` | 3 | `cc-page-switch-visual-20261201.md` |
+| `d10` | 3 | `d10-monitor-20261205-d.md` |
 | `disk` | 3 | `disk-audit-20261126.md` |
 | `droid` | 3 | `droid-juicer-elden-20261203.md` |
 | `dts` | 3 | `dts-delta-prep-20261205.md` |
@@ -127,7 +128,6 @@
 | `comm` | 2 | `comm-track-20261130.md` |
 | `coolapk` | 2 | `coolapk-publish-20261129.md` |
 | `coresight` | 2 | `coresight-subscription-state-20261202.md` |
-| `d10` | 2 | `d10-monitor-20261205-d.md` |
 | `d16` | 2 | `d16-sensorproxy-sync-20261127.md` |
 | `d18` | 2 | `d18-kbd-settings-v1-20261130.md` |
 | `d19` | 2 | `d19-apss-wdt-prep-20261125.md` |
@@ -145,6 +145,7 @@
 | `integrity` | 2 | `integrity-h2-20261111.md` |
 | `lanes` | 2 | `lanes-consolidated-20261101.md` |
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
+| `mailctl` | 2 | `mailctl-search-fix-20261205.md` |
 | `mdss` | 2 | `mdss-v6-bot-triage-20261203.md` |
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
@@ -247,7 +248,6 @@
 | `m4c` | 1 | `m4c-loic-reply-draft-20261201.md` |
 | `m5` | 1 | `m5-dm-default-key-20261013.md` |
 | `mailbox` | 1 | `mailbox-cleanup-20261102.md` |
-| `mailctl` | 1 | `mailctl-20261201.md` |
 | `mainline` | 1 | `mainline-upstream-audit-20261122.md` |
 | `migration` | 1 | `migration-rebuild-audit-20261017.md` |
 | `misc` | 1 | `misc-20261117.md` |
@@ -485,8 +485,9 @@
 - `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
 - `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
 
-## `droidloom`（49）
+## `droidloom`（50）
 
+- `droidloom-61-base-diff-20261205.md` — droidloom「61 包 + base-49」vs 在机 55 组合三路只读比对（第二十四轮 lane c，2026-12-05）
 - `droidloom-61-device-20261205.md` — droidloom 61 上机（第二十二轮 lane c）：61 与 57/58/59 同困——base-49 上 Android boot 不完成 ⇒ 自动/手动回滚，设备停 55（2026-12-05）
 - `droidloom-58-device-20261204.md` — droidloom 58 上机首轮：cell 未起来（已回滚到 55）+ 两条判据工具缺陷（2026-12-04）
 - `droidloom-58-prep-20261204.md` — droidloom 58 升级脚本判据缺陷修（主机侧备料）— 2026-12-04（lane C / C1）
@@ -573,8 +574,9 @@
 - `q28-dossier-B-mail-external.md` — Q28 类现象 — 邮件与外部资料档（B 卷）
 - `q28-dossier-C-device-evidence.md` — Q28 dossier-C —— 设备实测证据（watchdog 日志 / journal 全 boot / dmesg / sysfs）
 
-## `t82`（27）
+## `t82`（28）
 
+- `t82-binding-batch-r24-20261205.md` — T82 binding「分批修」第一刀：本地 draft 绑定的 strict 风格批（2026-12-05 第二十四轮 lane d）
 - `t82-0002-smmu-smr-20261204.md` — T82 `0002`（删 q6apm-dai iommus 覆盖）定性：`SMR mask 0x80 out of range for SMMU (0x2)` = 本地 preserve 分支没给 `smr_mask_mask` 定宽的必然结果 ⇒ **裁决 ①（0002 标 REJECTED，保持下游 4 条精确 ID）**，系统性前提在 ③（`arm-smmu` + D37）
 - `t82-0003-0004-build-20261204.md` — T82 0003 复测件：0003(DT) + 0004(内核) 成对 boot.img（t82-0003-0004-20261204）
 - `t82-0003-0004-device-20261204.md` — T82 0003 复测：0003(DT) + 0004(内核) 成对件上机 = **PASS（0 条 context fault）**（2026-12-04 06:2x CST）
@@ -745,13 +747,14 @@
 - `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
 - `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
 
-## `limbus`（15）
+## `limbus`（16）
 
 - `limbus-appsealing-howto-20261205.md` — limbus 反作弊「如何通过」：把判定依据从猜键变成读出它实际读什么（2026-12-05 r22 lane a）
 - `limbus-keys3-20261205.md` — limbus 剩余三键单变量矩阵（2026-12-05，第二十轮 lane a，**三键全阴性**）
 - `limbus-libbinder-surface-20261205.md` — limbus `libbinder` 内容面单变量实验（2026-12-05，第二十一轮 lane a）——**该面不可用此法测（中性化后 cell 起不来），已按预案立刻回滚**
 - `limbus-maps-content-20261205.md` — T57 R2 — limbus `/proc/<pid>/maps` 内容面取证（第二十三轮 lane a，零改动只读）
 - `limbus-single-key-20261205.md` — T57 单键实验（第十九轮 lane a）：只改 `ro.product.name` ⇒ **阴性**，属性面这条键被削弱
+- `limbus-syscall-r24-20261205.md` — limbus AppSealing「非属性通道 / syscall 面」只读取证（第二十四轮 lane a，2026-12-05）
 - `limbus-t57-next-20261205.md` — T57 第十八轮 lane d — limbus AppSealing 启动调查（属性面 / maps 面 / 子进程面，只读取证 + 单变量实验设计）
 - `limbus-appsealing-root-bypass-20261202.md` — Research: Limbus Company × AppSealing 2.35.1 `Root_Detection=1`（ErrCode 20059）在 droidloom cell 里的绕过/解决面
 - `limbus-appsealing-20261129.md` — Limbus Company（安卓版）在 droidloom 下启动即被 AppSealing 杀掉 —— 定因与通路（2026-11-29）
@@ -859,6 +862,20 @@
 - `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
 - `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
+## `atl`（11）
+
+- `atl-audio-r23-20261205.md` — ATL 音频「出声」机判（2026-12-05，第二十三轮 lane c）——T105 能力面 #5
+- `atl-audio-r24-20261205.md` — ATL 音频「真出声」第二轮：OpenSLES shim 升级为真实现 + probe 阻塞点定因（2026-12-05，第二十四轮 lane b）——T105 能力面 #5 / T107 余项
+- `atl-capability-r22-20261205.md` — ATL 能力面（2026-12-05，第二十二轮 lane b）——矩阵 + 一处真实缺口落地：shim 边界守卫
+- `atl-default-arch-20261205.md` — ATL 默认档：`native_window.c` 两 hunk 校验落地 + 5 枚默认档全部 `5-window`（2026-12-05，第二十轮 lane b）
+- `atl-gles-surface-20261205.md` — ATL 真墙②（GLES/SurfaceView）：判据假阳性已修，gles3jni 前进到 5-window/ran_ok —— 2026-12-05 第十八轮 lane c
+- `atl-native-wrap-20261205.md` — ATL 真墙①：原生库 wrap/导出表（T105 §3 P2 前置，2026-12-05 第十六轮 lane d）
+- `atl-opensles-20261205.md` — ATL T107：OpenSLES 面（thin shim + 沙箱挂载 + 矩阵 + `--net` 语义），2026-12-05 第十七轮 lane a
+- `atl-opensles-standalone-20261205.md` — ATL OpenSLES：上游 `libopensles-standalone` 自编 + 与 shim 对照（2026-12-05，父代理续做）
+- `atl-p2-sandbox-20261205.md` — ATL P2：bwrap 沙箱 + `.desktop` 桌面集成（2026-12-05，第十六轮 lane c）
+- `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
+- `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
+
 ## `sensors`（11）
 
 - `sensors-attach-flap-pdleak-20261129.md` — 传感器链 33 小时静默死亡：`elden-sensorspd` 每 190 s 杀一次 → DSP PD 泄漏 → ENOSPC（2026-11-29 父代理现场）
@@ -872,19 +889,6 @@
 - `sensors-ssc-restored-20261127.md` — ★ 传感器回来了：主线 Linux 上 SSC 三属性全 true + `ssccli` 出真值（2026-11-27 收口）
 - `sensors-692-backport-test-20261126.md` — 工单 S2 — fastrpc SENSORS_PD 回移试验核（传感器 #692 根因假设检验）· 2026-11-26
 - `sensors-hexagonrpcd-20261126.md` — 工单 S：`hexagonrpcd -s` 开机即硬崩的根因分析与落地路线（2026-11-26）
-
-## `atl`（10）
-
-- `atl-audio-r23-20261205.md` — ATL 音频「出声」机判（2026-12-05，第二十三轮 lane c）——T105 能力面 #5
-- `atl-capability-r22-20261205.md` — ATL 能力面（2026-12-05，第二十二轮 lane b）——矩阵 + 一处真实缺口落地：shim 边界守卫
-- `atl-default-arch-20261205.md` — ATL 默认档：`native_window.c` 两 hunk 校验落地 + 5 枚默认档全部 `5-window`（2026-12-05，第二十轮 lane b）
-- `atl-gles-surface-20261205.md` — ATL 真墙②（GLES/SurfaceView）：判据假阳性已修，gles3jni 前进到 5-window/ran_ok —— 2026-12-05 第十八轮 lane c
-- `atl-native-wrap-20261205.md` — ATL 真墙①：原生库 wrap/导出表（T105 §3 P2 前置，2026-12-05 第十六轮 lane d）
-- `atl-opensles-20261205.md` — ATL T107：OpenSLES 面（thin shim + 沙箱挂载 + 矩阵 + `--net` 语义），2026-12-05 第十七轮 lane a
-- `atl-opensles-standalone-20261205.md` — ATL OpenSLES：上游 `libopensles-standalone` 自编 + 与 shim 对照（2026-12-05，父代理续做）
-- `atl-p2-sandbox-20261205.md` — ATL P2：bwrap 沙箱 + `.desktop` 桌面集成（2026-12-05，第十六轮 lane c）
-- `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
-- `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
 
 ## `osk`（10）
 
@@ -910,6 +914,18 @@
 - `b5-resoc-20261027.md` — B5 bonded-DSI 重构落地：第 1–3 步（行为中性，2026-10-27）
 - `b5-step4-master-from-cfg-20261027.md` — B5 第 4 步上机：master 改由 per-SoC cfg 决定（同值臂中性 + 判别臂否证「角色可自由换」）
 - `b5-dsi-resoc-20261013.md` — B5 — DSI 一族 per-SoC cfg 重构预研（与 Q28 合流）— 2026-10-13
+
+## `bot`（9）
+
+- `bot-review-sweep-20261205-r24-c.md` — 机器人评审全扫 · 2026-12-05 第四轮（第二十四轮 lane e，只读常设全扫）
+- `bot-review-sweep-20261205.md` — 机器人评审全扫 · 2026-12-05（第十五轮 lane b，只读常设全扫）
+- `bot-review-key-migration-20261204.md` — lane c —— bot-review「key 迁移债」收敛（2026-12-04 第十四轮）
+- `bot-review-series-backfill-20261204.md` — 机器人评审 G4：按 patchwork 全量 series 反查（lane D，2026-12-04）
+- `bot-review-tooling-20261204.md` — bot-review-check 工具改造 —— net_get 空 body 文案 + key 迁移债机检开关（2026-12-04，lane A / A3）
+- `bot-lowrisk-fixes-20261202-b.md` — 机器人评审低风险清账（第二轮）—— v4 之后的 3 条 Low（2026-12-02）
+- `bot-review-backlog-fixes-20261202.md` — 机器人历史评审清账 —— 4 件待办处置（2026-12-02）
+- `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
+- `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
 ## `camss`（9）
 
@@ -1006,17 +1022,6 @@
 - `voice-models-ondevice-20261130.md` — 语音模型按设备实测换件：终稿 small-q8_0（快 2.1×）、partial base-q8_0（单次 0.6 s）（2026-11-30）
 - `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
 - `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
-
-## `bot`（8）
-
-- `bot-review-sweep-20261205.md` — 机器人评审全扫 · 2026-12-05（第十五轮 lane b，只读常设全扫）
-- `bot-review-key-migration-20261204.md` — lane c —— bot-review「key 迁移债」收敛（2026-12-04 第十四轮）
-- `bot-review-series-backfill-20261204.md` — 机器人评审 G4：按 patchwork 全量 series 反查（lane D，2026-12-04）
-- `bot-review-tooling-20261204.md` — bot-review-check 工具改造 —— net_get 空 body 文案 + key 迁移债机检开关（2026-12-04，lane A / A3）
-- `bot-lowrisk-fixes-20261202-b.md` — 机器人评审低风险清账（第二轮）—— v4 之后的 3 条 Low（2026-12-02）
-- `bot-review-backlog-fixes-20261202.md` — 机器人历史评审清账 —— 4 件待办处置（2026-12-02）
-- `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
-- `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
 ## `m4`（8）
 
@@ -1174,6 +1179,14 @@
 - `usb-dual-port-attribution-20261029.md` — USB 双口优先级归因（lane F，2026-10-29）— 中途收口说明
 - `usb-dual-port-test-protocol-20261029.md` — 双口（长边 USB3 / 短边 USB2）归因：一次接线就能判定的测试协议
 
+## `wcn7861`（5）
+
+- `wcn7861-baud-evidence-20261205.md` — WCN7861 波特率取证（第十七轮 lane c，设备侧只读）
+- `wcn7861-bt-ci-20261205.md` — WCN7861 BT v2 —— linux-bluetooth CI（bluez.test.bot）结果判读（2026-12-05）
+- `wcn7861-bt-driver-20261205.md` — WCN7861 蓝牙驱动侧上游 consumer：现查 + 最小补丁 + 三门（第十五轮 lane e，只备料不投）
+- `wcn7861-v2-20261205.md` — WCN7861 Bluetooth v2 备料（第十七轮 lane b，2026-12-05）
+- `wcn7861-bt-binding-device-20261204.md` — wcn7861-bt binding：机械门 + 零写盘上机 + 邮件草稿（第十四轮 lane g）
+
 ## `audio`（4）
 
 - `audio-boot-race-20261204.md` — 音频「驱动全丢」定因与修复件（2026-12-04 第十轮附带；**设备侧状态未收口**）
@@ -1314,13 +1327,6 @@
 - `t84-rotation-suggest-mvp-20261201.md` — T84 第一步：phosh 旋转意图状态机（suggested-transform）+ 机判脚本
 - `t84-t85-upstream-verdict-20261201.md` — T84/T85 上游判定：该不该发、发到哪（含查重）— 2026-12-01/03
 
-## `wcn7861`（4）
-
-- `wcn7861-baud-evidence-20261205.md` — WCN7861 波特率取证（第十七轮 lane c，设备侧只读）
-- `wcn7861-bt-driver-20261205.md` — WCN7861 蓝牙驱动侧上游 consumer：现查 + 最小补丁 + 三门（第十五轮 lane e，只备料不投）
-- `wcn7861-v2-20261205.md` — WCN7861 Bluetooth v2 备料（第十七轮 lane b，2026-12-05）
-- `wcn7861-bt-binding-device-20261204.md` — wcn7861-bt binding：机械门 + 零写盘上机 + 邮件草稿（第十四轮 lane g）
-
 ## `主机侧`（4）
 
 - `主机侧-B13-20261117.md` — 主机侧 B13 — 脚本欠账清理（2026-11-17）
@@ -1363,6 +1369,12 @@
 - `cc-page-switch-visual-20261201.md` — T76② 第二步：「切页」的**视觉**耗时已转机判（2026-12-01）
 - `cc-panel-open-time-20261201.md` — T76② 「点条目切页有延迟」：把 cc 的面板重建耗时变成机器判据（2026-12-01）
 - `cc-interaction-deep-20261130.md` — cc-interaction-deep — gnome-control-center 48.4 侧栏三现象硬证据补齐（2026-11-30）
+
+## `d10`（3）
+
+- `d10-monitor-20261205-d.md` — D10 通信窗口监控（第二十一轮 lane c，2026-12-05，只读）
+- `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
+- `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
 
 ## `disk`（3）
 
@@ -1601,11 +1613,6 @@
 - `coresight-subscription-state-20261202.md` — `coresight@lists.linaro.org` 订阅定因：点完邮件确认，主页仍 non-member（2026-12-02）
 - `coresight-list-subscribe-20261127.md` — 订阅 `coresight@lists.linaro.org` —— 网页操作指引（2026-11-27 晚，人工接手）
 
-## `d10`（2）
-
-- `d10-monitor-20261205-d.md` — D10 通信窗口监控（第二十一轮 lane c，2026-12-05，只读）
-- `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
-
 ## `d16`（2）
 
 - `d16-sensorproxy-sync-20261127.md` — D16 收尾：把「传感器出数后再起 iio-sensor-proxy」固化成单元（2026-11-27 晚，父代理上机）
@@ -1690,6 +1697,11 @@
 
 - `m8-rsc-ownership-20261031.md` — M8 RSC 归属静态取证：RSC/RSCC 是否属于 MDSS 可复位域（2026-10-31）
 - `m8-dispcc-v2-20261029.md` — M8 dispcc v2：复位落点迁到显示侧（msm_mdss_reset）— 2026-10-29
+
+## `mailctl`（2）
+
+- `mailctl-search-fix-20261205.md` — mailctl.py `search` 修复（IMAP OR 二元运算符）— 2026-12-05 lane f
+- `mailctl-20261201.md` — mailctl-20261201 — 统一读信/查归档入口 scripts/mailctl.py
 
 ## `mdss`（2）
 
@@ -2122,10 +2134,6 @@
 ## `mailbox`（1）
 
 - `mailbox-cleanup-20261102.md` — 邮箱整理执行报告 2026-11-02（xiaqinghuan@mail.ustc.edu.cn @ mail.ustc.edu.cn:993）
-
-## `mailctl`（1）
-
-- `mailctl-20261201.md` — mailctl-20261201 — 统一读信/查归档入口 scripts/mailctl.py
 
 ## `mainline`（1）
 

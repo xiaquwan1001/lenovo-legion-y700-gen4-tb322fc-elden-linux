@@ -53,3 +53,4 @@
 | **T105** | ✅ P0 四步全绿（wolfSSL / bionic_translation / art_standalone / ATL + demo APK 出窗）；余 = 6 条先决决策 + 真实 APK 三档验证 | `TASKS/next/T105.md` |
 | **T106** | 🟡 常设：每轮只读取证 Mobian CI（#120653）是否仍红；2026-12-04 现查 = 新错 `build-arm64-cross` 缺 `-a arm64`（504 已不复现） | `TASKS/next/T106.md` |
 | **T107** | 🆕 ATL 真墙①余项 = OpenSLES 面（7 枚符号，非 wrap 表）；两枚 libandroid 缺口已补 | `TASKS/next/T107.md` |
+| **T108** | 🆕 ATL 输入事件 ABI 与 NativeActivity 期望不一致 ⇒ 需点击的 APK 全收不到有效输入（最小修法包已就绪） | `TASKS/next/T108.md` |

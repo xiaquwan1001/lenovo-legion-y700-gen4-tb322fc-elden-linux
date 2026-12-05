@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Fri, 5 Dec 2026 22:10:00 +0800
+Subject: [PATCH 1/6] dt-bindings: input: novatek,nt36536-ts: sort example properties
+
+The example lists firmware-name after spi-max-frequency, which breaks
+the property ordering required by Documentation/devicetree/bindings/dts-
+coding-style.rst
+(``Order of Properties in Device Node``: natural sort order inside the
+standard property group).  Move it next to the other standard
+properties; the example declares exactly the same properties.
+
+Found by ``scripts/dtc/dt-check-style --mode=strict`` (the checker run
+by ``make dt_binding_check``; strict mode is the submission mode of the
+tool); the diagnostics were: 1 x [property-order].
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ T82 ledger row: D08
+
+diff --git a/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/input/touchscreen/novatek,nt36536-ts.yaml b/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/input/touchscreen/novatek,nt36536-ts.yaml
+--- a/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/input/touchscreen/novatek,nt36536-ts.yaml
++++ b/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/input/touchscreen/novatek,nt36536-ts.yaml
+@@ -57,11 +57,12 @@ examples:
+             compatible = "novatek,nt36536-ts";
+             reg = <0>;
+ 
++            firmware-name = "novatek_ts_fw.bin";
++
+             interrupt-parent = <&tlmm>;
+             interrupts = <162 IRQ_TYPE_EDGE_FALLING>;
+ 
+             spi-max-frequency = <10000000>;
+-            firmware-name = "novatek_ts_fw.bin";
+             touchscreen-size-x = <19041>;
+             touchscreen-size-y = <30401>;
+         };

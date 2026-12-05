@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Fri, 5 Dec 2026 22:10:00 +0800
+Subject: [PATCH 4/6] dt-bindings: media: samsung,s5kjns: fix example style
+
+Same two style rules from Documentation/devicetree/bindings/dts-coding-
+style.rst as the gc08a8 binding: the supplies are placed after reset-
+gpios instead of the natural sort order inside the standard property
+group (``Order of Properties in Device Node``), and the sensor_out label
+is never referenced.
+
+Found by ``scripts/dtc/dt-check-style --mode=strict`` (the checker run
+by ``make dt_binding_check``; strict mode is the submission mode of the
+tool); the diagnostics were: 1 x [property-order], 1 x [unused-labels].
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ T82 ledger row: D25
+
+diff --git a/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/media/i2c/samsung,s5kjns.yaml b/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/media/i2c/samsung,s5kjns.yaml
+--- a/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/media/i2c/samsung,s5kjns.yaml
++++ b/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/media/i2c/samsung,s5kjns.yaml
+@@ -99,16 +99,17 @@ examples:
+             compatible = "samsung,s5kjns";
+             reg = <0x56>;
+ 
+-            clocks = <&s5kjns_clk>;
++            avdd-supply = <&s5kjns_avdd>;
+ 
+-            reset-gpios = <&pio 19 GPIO_ACTIVE_LOW>;
++            clocks = <&s5kjns_clk>;
+ 
+-            avdd-supply = <&s5kjns_avdd>;
+             dovdd-supply = <&s5kjns_dovdd>;
+             dvdd-supply = <&s5kjns_dvdd>;
+ 
++            reset-gpios = <&pio 19 GPIO_ACTIVE_LOW>;
++
+             port {
+-                sensor_out: endpoint {
++                endpoint {
+                     data-lanes = <1 2 3 4>;
+                     link-frequencies = /bits/ 64 <672000000>;
+                     remote-endpoint = <&seninf_csi_port_0_in>;

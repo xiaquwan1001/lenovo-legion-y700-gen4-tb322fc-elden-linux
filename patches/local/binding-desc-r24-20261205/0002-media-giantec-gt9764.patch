@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Fri, 5 Dec 2026 22:10:00 +0800
+Subject: [PATCH 2/6] dt-bindings: media: giantec,gt9764: sort example properties
+
+The example orders the supplies and the vendor properties against the
+natural sort order required by Documentation/devicetree/bindings/dts-
+coding-style.rst (``Order of Properties in Device Node``).  Reorder the
+example only; the same properties with the same values are declared.
+
+Found by ``scripts/dtc/dt-check-style --mode=strict`` (the checker run
+by ``make dt_binding_check``; strict mode is the submission mode of the
+tool); the diagnostics were: 2 x [property-order].
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ T82 ledger row: D22
+
+diff --git a/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/media/i2c/giantec,gt9764.yaml b/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/media/i2c/giantec,gt9764.yaml
+--- a/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/media/i2c/giantec,gt9764.yaml
++++ b/out/t82-binding-r24-20261205/baseline/Documentation/devicetree/bindings/media/i2c/giantec,gt9764.yaml
+@@ -62,10 +62,10 @@ examples:
+         lens@c {
+             compatible = "giantec,gt9764";
+             reg = <0x0c>;
+-            vddio-supply = <&camera_io>;
++            settling-time-us = <7000>;
+             vdd-supply = <&camera_af>;
++            vddio-supply = <&camera_io>;
+             giantec,aac-mode = <0x40>;
+             giantec,aac-timing = <0x7c>;
+-            settling-time-us = <7000>;
+         };
+     };

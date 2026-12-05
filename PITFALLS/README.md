@@ -509,3 +509,6 @@
 | 468 | **#838 合成器/GSK 自己打的 VK 提示被当成 App 的 Vulkan 失败** | [838](sessions/838-合成器自己打的VK提示被当成App的Vulkan失败.md) <!-- created=2026-12-05, last=2026-12-05 --> |
 | 469 | **#839 GLThread「surface 到手前的正常等待」被当成 GL 失败 ⇒ `gles3jni` 长期判 `3-native/gl`，被误列为「真墙②」** | [839](sessions/839-GLThread等待行被当成GL失败.md) <!-- created=2026-12-05, last=2026-12-05 --> |
 | 470 | **#840 品牌串判据用大小写敏感 grep ⇒ 漏掉 `/vendor/overlay/Droidloom*.apk` 与 idmap 路径，「maps 面 0 命中」假阴性** | [840](sessions/840-品牌串判据大小写敏感漏检.md) <!-- created=2026-12-05, last=2026-12-05 --> |
+| 471 | **#841 `pw-record --target <非节点名>` 静默回退默认 monitor ⇒ 音频隔离判据假通过（假 audible / 假 silent 都能出现）** | [841](sessions/841-pw-record-target静默回退默认monitor.md) <!-- created=2026-12-05, last=2026-12-05 --> |
+| 472 | **#842 `pipewire-pulse` 对不存在的 `PULSE_SINK` 静默回退默认 sink ⇒「不存在的 sink」不能当阴性对照** | [842](sessions/842-pipewire-pulse对不存在PULSE_SINK静默回退.md) <!-- created=2026-12-05, last=2026-12-05 --> |
+| 473 | **#843 ftrace 每 CPU 环缓冲提到 256 MB ⇒ 设备硬复位（无关机序列、pstore 空，归因未证）** | [843](sessions/843-ftrace环缓冲256MB致设备硬复位.md) <!-- created=2026-12-05, last=2026-12-05 --> |

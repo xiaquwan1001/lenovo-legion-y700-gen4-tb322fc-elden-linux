@@ -1,0 +1,10 @@
+# 不进上游，只证不回归 / local hygiene only, not an upstream submission
+# kernel tree = build/daily @ 4da9a8b69fc85 (daily line); baseline files copied byte-for-byte into out/t82-binding-r24-20261205/baseline/ before patching
+# patch paths carry the a/out/t82-binding-r24-20261205/baseline/ prefix so that `git apply --check` works from the project root; apply into a kernel tree with `git apply -p4`
+patch	target_in_kernel_tree	kernel_commit	ledger_row	baseline_sha256	patched_sha256	before_hits	after_hits
+0001-input-novatek-nt36536-ts.patch	Documentation/devicetree/bindings/input/touchscreen/novatek,nt36536-ts.yaml	4da9a8b69fc85	D08	d52710748eeed50d1f09ed173679427523418b7e016f5414a54fa8686054e36c	05f6c8a6c7fd07e85cdb4ebf407040d8cba70c64565c4f6b399d8e826f365ffe	1	0
+0002-media-giantec-gt9764.patch	Documentation/devicetree/bindings/media/i2c/giantec,gt9764.yaml	4da9a8b69fc85	D22	84997f62c2401bb849a2aab2305842b1ebdc4106857339059787d056d4632ac5	7a0a3505b5f4a97430c68a5cd5120a21ba903010d5d58369e4d01c052e9699ba	2	0
+0003-media-galaxycore-gc08a8.patch	Documentation/devicetree/bindings/media/i2c/galaxycore,gc08a8.yaml	4da9a8b69fc85	D26	c5e4d68da61b08af1347afc817a88663d3e9ab78bbfbdc6235486ddf7c0f261f	07a2441cb98f6bec4687e44480a29a28cf01ce7758086c9f1636a4abe0f3103a	2	0
+0004-media-samsung-s5kjns.patch	Documentation/devicetree/bindings/media/i2c/samsung,s5kjns.yaml	4da9a8b69fc85	D25	08503a616846f01b3d13be863c4a4e1e529089d61e582ec6f2c381b62c042e08	2a26a93930eb48e9a9b6dc8bc8020dd25a3546b2bd9906672921ed1e2b8ef442	2	0
+0005-media-qcom-sm8750-camss.patch	Documentation/devicetree/bindings/media/qcom,sm8750-camss.yaml	4da9a8b69fc85	D27	6bc2d3a61e4fd6f1f9f322df3731c502e7614eb9a49a2582b3954565d7879578	92f5e455dabc32fcca9175063341d05859f30631951c025c67fed19887fe6c7a	6	0
+0006-regulator-willsemi-wl2868c.patch	Documentation/devicetree/bindings/regulator/willsemi,wl2868c.yaml	4da9a8b69fc85	D06	6a669fcfa4984c54a96a7db9848e6054fc8e810d065dc57fb9158aab199f0fbc	0d2ce80c82aab370d74e491e317ac283b687f7c72a271e7deb72c9dca533c772	1	0
