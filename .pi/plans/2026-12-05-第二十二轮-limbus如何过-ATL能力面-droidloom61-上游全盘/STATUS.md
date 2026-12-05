@@ -38,3 +38,14 @@
 ## 3. 本轮硬线复述
 
 零外发（四 lane 全）；设备只 a/c 两窗、零分区零槽位写入、`adb -s`、`MDX5T…` 禁碰；GUI 只 `vscreen exec lob-remake`；lane 不碰 `TASKS/**`/`INDEX.md`、不 commit/push。
+
+## 4. 收口（2026-12-05 19:1x CST，已完成）
+
+- 四 lane gate 全 `rc=0`（父代理独立重跑；门侧同轮修 3 处假绿/假红并做变异验证）。
+- SSOT 已同步：`INDEX.md` §0（核对日期 + 第二十二轮块）· `TASKS/NEXT.md` 轮块 · `TASKS/UPSTREAM.md`（当前一页换 `reports/upstream-status-20261205.md`、M10 改 ✅ Applied `6b032524`）· `TASKS/next/T57.md`（属性面结案 + uprobe 口径）· `TASKS/next/T105.md`（能力面矩阵 + 守卫）· `TASKS/dim/D24.md`（61 上机同困 → 阻塞点在 base）。
+- `versions/out-artifacts.tsv` 补 2 行（两个 >200MB 的 lane 产物，verified）。
+- `check-doctor` **FAIL=0 / WARN=18**（全为已登记 C 类：源树不可核 23 行 / vk 账本例外 / 云盘归档 109 件 / divert 4 条未过期 2027-03-31 / coresight 订阅 unknown / send-preflight 全量自检 SKIP / 在机 UTS 多 vk / hci0 未上电 等；本轮无新增 WARN）。
+- 提交 `acee5b8337` + `87d17bd276`，`HEAD` = `origin/main` = `github/main`，工作区 clean。
+- 设备终态：release **55**、cell `Android is ready`、`systemctl --failed` 空、设备锁 free。
+
+**下一轮候选（不是本轮遗留）**：① limbus `/proc/self/maps` 内容面只读取证（R2，零风险）② N5 `gmu@3d37000` 单变量取证 ③ ATL 音频「出声」判据（`pw-record` RMS）。三项都零外发；12-09 上游四项 ping 仍受发信频率政策封锁（需用户点头）。
