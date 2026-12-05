@@ -139,7 +139,11 @@ attribute() {
   nv="$(LC_ALL=C grep -avE 'VK_SUBOPTIMAL_KHR|vkQueuePresentKHR' "$log" \
         | LC_ALL=C grep -acE 'vkCreate[A-Za-z]*|VK_ERROR_[A-Z_]+|libvulkan\.so|vkGetPhysicalDevice|swapchain' 2>/dev/null || true)"
   nv=$((nv + 0))
-  ng="$(cnt 'EGL_BAD_|eglCreate[A-Za-z]* failed|eglMakeCurrent failed|gdk_gl_context_make_current\(\) failed|mHaveEglContext: false|GLESv[23]|glGetError|GLUtils' "$log")"
+  # 与 atl-run.sh 同步（2026-12-05 第十八轮 lane c）：GLThread 的 `waiting … mHaveEglContext: false …
+  # mWaitingForSurface: true` 是 surface 到手之前的**正常等待态**，不是 GL 失败（gles3jni 随后就
+  # egl createSurface → onSurfaceCreated → onSurfaceChanged(960,493) 并真渲染，窗口像素抓取为证）。
+  # 真失败信号换成：EGL_BAD_*/eglCreate* failed/eglMakeCurrent failed/eglSwapBuffers failed/mSurfaceIsBad: true。
+  ng="$(cnt 'EGL_BAD_|eglCreate[A-Za-z]* failed|eglMakeCurrent failed|eglSwapBuffers failed|gdk_gl_context_make_current\(\) failed|mSurfaceIsBad: true|GLESv[23]|glGetError|GLUtils' "$log")"
   ns="$(cnt 'system_server|systemservice|Pending exception |JNI DETECTED ERROR IN APPLICATION|NotificationManager|AccountManager|TelephonyManager|/sys/bus/iio|PackageParser.*(Unable|Unknown element)' "$log")"
   nl="$(cnt 'onResume - yay!|onWindowFocusChanged - yay!|entering main loop' "$log")"
   nx="$(cnt 'Fatal signal [0-9]+|SIGSEGV|SIGABRT' "$log")"

@@ -1,0 +1,461 @@
+== elden check-doctor — /home/xuqianhui/y700-elden ==
+
+== 4. 已退场入口（2026-10-04 清理，见 archive/2026-10-04-retired-entrypoints/） ==（0.005s）
+  [ok]   无 .pi/pi-messenger.json
+  [ok]   无 .pi/messenger
+  [ok]   无 scripts/swarm.sh
+  [ok]   无 scripts/swarm-monitor.sh
+  [ok]   无 scripts/y700-swarm-reset.sh
+  [ok]   无 scripts/y700-harness-restart.sh
+  [ok]   无 scripts/start-y700-harness.sh
+  [ok]   无 scripts/apply-swarm-patch.sh
+  [ok]   无 patches/pi-messenger-swarm-detach-spawn.patch
+  [ok]   无 patches/pi-messenger-swarm-spawn.js.patched
+  [ok]   无 ~/.local/bin/flashing
+  [ok]   无 ~/.local/bin/eacndev
+  [ok]   无 ~/.local/bin/lob-remake
+
+== 5. vk 版本账（registry / manifest / 镜像内 UTS） ==（5.529s）
+  [ok]   registry vk50-200 单调、无重复（132 行）
+  [ok]   registry 号均有 manifest，且树自称 = 镜像内 = manifest
+
+== 5d. 内核身份表（号 ↔ 内核二进制 ↔ 源提交） ==
+  [ok]   生效时刻之后的镜像无硬错（在途豁免 0 个）
+  [warn] 源树不可核（geekidos-linux/ 不在盘，或 2026-11-21 恢复的 slim bundle 历史残缺）：23 行身份**暂不可核**、不是核过没问题 —— 逐行登记见 versions/kernel-src-archive.tsv（build/image/src_sha 三列与现扫描逐字一致才降级；恢复/补齐命令见该文件头）：736-chipid(a6726a2def8f) 736-dtsonly(a6726a2def8f) 736-replay(563bea0f74a5) m3v5-daily(24223e44ad80-dirty) m3v5-f2(24223e44ad80-dirty) m3v5-onboard-b(24223e44ad80-dirty) m3v5-onboard(24223e44ad80-dirty) t82-0003-0004-20261204(a6726a2def8f) t82-dtsfix-20261203-rd(a6726a2def8f) t82-dtsfix-20261203(a6726a2def8f) t82-dtsfix12-20261203(a6726a2def8f) t82-fixdts-0001-20261203(a6726a2def8f) t82-fixdts-0001-rd(a6726a2def8f) t82-preserve-mask-20261204(a6726a2def8f) vk172(24223e44ad80-dirty) vk173(24223e44ad80-dirty) vk181-daily(24223e44ad80-dirty) vk182-camssv3(24223e44ad80-dirty) vk183-fastrpc(24223e44ad80-dirty) vk192(4bdf1711b5c0) vk198(563bea0f74a5) vk199(a6726a2def8f) vk200(a6726a2def8f)
+  [warn] 账本已登记的例外（理由见 vk-ledger-known-issues.tsv）：736-chipid(uts_dup4) 736-dtsonly(uts_dup4) 736-replay(uts_dup2) lts72-20261203(uts_dup2) lts72-dbg-20261203(uts_dup2) lts72-dbg2-20261203(uts_dup2) lts72-dsc-20261203(uts_dup2) lts72-dtb736-20261203(uts_dup2) lts72-panel-20261203(uts_dup2) lts72-panel-dbg-20261203(uts_dup2) lts72-panel2-20261203(uts_dup2) m3v5-daily(uts_dup7) m3v5-f2(uts_dup7) m3v5-onboard-b(uts_dup7) m3v5-onboard(uts_dup7) t82-0003-0004-20261204(uts_dup4) t82-dtsfix-20261203-rd(uts_dup4) t82-dtsfix-20261203(uts_dup4) t82-dtsfix12-20261203(uts_dup4) t82-fixdts-0001-20261203(uts_dup4) t82-fixdts-0001-rd(uts_dup4) t82-preserve-mask-20261204(uts_dup4) vk172(uts_dup7) vk173(uts_dup7) vk181-daily(uts_dup7) vk182-camssv3(uts_dup7) vk183-fastrpc(uts_dup7) vk189(num_ne_tag(vk184)) vk197(num_ne_tag(vk184)) vk198(uts_dup2) vk199(uts_dup4) vk200(uts_dup4)
+  [warn] 无版本号构建拷贝 1 个（build-boot.sh 默认产物，不拦构建；收口时改名或删）：boot-elden.img
+  [ok]   registry 覆盖所有 ≥vk51 的现存构建号
+  [warn] 云盘归档 109 件（本地已删，可在 backup/out-history-20261105 ⇒ pan:backup/archive-20261203/y700-out-history-20261105.tar.zst 恢复；台账 versions/offsite-archives.tsv，逐件 sha 账见 versions/vk-kernel-identity-retired.tsv 的 offsite 行）：boot-elden-dtbo1.img boot-elden-dtbo2.img boot-elden-dtbo3.img boot-elden-f2fs-root.img boot-elden-gh612a.img boot-elden-gh612b.img boot-elden-gunyah1.img boot-elden-m8ab-base.img boot-elden-m8ab-v2.img boot-elden-vk127.img boot-elden-vk132.img boot-elden-vk133.img boot-elden-vk134.img boot-elden-vk135.img boot-elden-vk136.img boot-elden-vk137-q28base.img boot-elden-vk138-q28disp.img boot-elden-vk139-q28only0155.img boot-elden-vk140-q28disp73.img boot-elden-vk141-q28disp73.img boot-elden-vk142-q28disp73dt.img boot-elden-vk143-q28-73-0155only.img boot-elden-vk144-q28only0154.img boot-elden-vk145-q28daily.img boot-elden-vk146-BADSUSPEND.img boot-elden-vk147.img boot-elden-vk148.img boot-elden-vk149.img boot-elden-vk150-q28v2.img boot-elden-vk151.img boot-elden-vk152.img boot-elden-vk153.img boot-elden-vk154.img boot-elden-vk156.img boot-elden-vk157.img boot-elden-vk158.img boot-elden-vk159.img boot-elden-vk161.img boot-elden-vk162-fstype.img boot-elden-vk162-rescue.img boot-elden-vk163.img boot-elden-vk164-debianroot.img boot-elden-vk165-earlygadget.img boot-elden-vk166-dbg.img boot-elden-vk167-trace.img boot-elden-vk168-ramprobe.img boot-elden-vk169-trace2.img boot-elden-vk170-trace3.img boot-elden-vk171-swrerr.img boot-elden-vk174.img boot-elden-vk175.img boot-elden-vk176.img boot-elden-vk177.img boot-elden-vk178-b5verify.img boot-elden-vk179-b5step4a.img boot-elden-vk180-b5step4b.img boot-elden-vk64.img linuxstop1.img linuxstop2.img linuxstop3.img linuxstop4.img linuxstop5.img linuxstop6.img linuxstop7.img r20-stop1.img r20-stop2.img r20-stop3.img r20-stop4.img r20-stop5.img r20-stop6.img uefi-20261101-1005recipe-v0.img uefi-20261103-v2aligned.img uefi-20261104-dual.img uefi-20261104-dxe.img uefi-20261104-dxe10.img uefi-20261104-dxe11.img uefi-20261104-dxe2.img uefi-20261104-dxe3.img uefi-20261104-dxe4.img uefi-20261104-dxe5.img uefi-20261104-dxe6.img uefi-20261104-dxe7.img uefi-20261104-dxe8.img uefi-20261104-dxe9.img uefi-20261104-fbband.img uefi-20261104-fbfill.img uefi-20261104-m3block.img uefi-20261104-nocivac.img uefi-20261104-prepi.img uefi-20261104-prog.img uefi-20261104R10-r1.img uefi-20261104R11-r1.img uefi-20261104R12-r1.img uefi-20261104R13-r1.img uefi-20261104R14-r1.img uefi-20261104R15-noavbprobe-r1.img uefi-20261104R16-dtboclamp-r1.img uefi-20261104R17-bootmarkers-r1.img uefi-20261104R18-haltbeforejump-r1.img uefi-20261104R19-nvmarkers-r1.img uefi-20261104R2-r1.img uefi-20261104R2-r2.img uefi-20261104R20-stage-bisect-r1.img uefi-20261104R3-r1.img uefi-20261104R4-r1.img uefi-20261104R5-r1.img uefi-20261104R8-r1.img uefi-20261104R9-r1.img uefi-ddrmarks-sysram-rd.img
+  [ok]   已退役镜像 10 件（out/ 无文件，逐件登记见 versions/vk-kernel-identity-retired.tsv；身份表行保持原状不抽走）：boot-elden-vk184.img boot-elden-vk185-adsp.img boot-elden-vk187.img boot-elden-vk187b.img boot-elden-vk188.img boot-elden-vk188b.img boot-elden-vk190.img boot-elden-vk194.img boot-elden-vk195.img boot-elden-vk196.img
+  [warn] 内核身份表降级一致（C=2）：源树 geekidos-linux/ 不在盘或历史残缺（2026-11-21 slim bundle），只比了可离线核对的列（build/image/UTS/kbin/src_sha/tree_head）；src_ref、src_tag、号标签等树派生列**不可核** → 逐行登记 versions/kernel-src-archive.tsv（含删除日期/证据/恢复命令），恢复树后重跑 vk-identity.py 并清空该表
+
+== 5e. manifest 完整性（构建产物身份可对账） ==（0.690s）
+  [ok]   所有 ≥2026-10-10 的 manifest 含 config_sha256（白名单 4 / 历史 grandfather 19）
+
+== 5f. ABI 敏感项一致性（内核 ↔ 模块树） ==（1.091s）
+  [ok]   build/daily/.config ABI 敏感项与 SSOT 一致
+  [ok]   build/g7a-tree/.config ABI 敏感项与 SSOT 一致
+  [ok]   build/g7-tree/.config ABI 敏感项与 SSOT 一致
+  [ok]   build/nvt7-20261202/.config ABI 敏感项与 SSOT 一致
+  [warn] build/daily/vmlinux 无 .BTF 段（该树未开 CONFIG_DEBUG_INFO_BTF）⇒ struct device.of_node 偏移**未核**，不是核过没问题；要核就换开 BTF 的树或 nm/objdump 走 dwarf
+
+== 6. 静态卫生（重复 / 死代码 / bashism） ==（0.503s）
+  [ok]   设备锁单一真源（lib-device-lock.sh）
+  [ok]   #!/bin/sh 脚本无常见 bashism
+  [ok]   scripts/*.sh 无死脚本
+
+== 7. 入口文档完整性（围栏 / 截断 / 机器指针） ==（2.357s）
+  [ok]   受管入口文档围栏闭合、无截断标记
+  [ok]   无机器证据指针泄漏进入口文档
+  [ok]   受管入口文档均以换行结尾
+
+== 8. 索引↔磁盘对账（编号撞车=硬错 / 索引覆盖=仅声明角度）==
+  [ok]   已声明登记的角度：sessions/ 正文均被 README 引用
+  [ok]   文件名/条目编号无撞车
+  [ok]   PITFALLS 索引 #NNN 均有正文定义
+  [ok]   已归档豁免（正文在专题报告，行内 `archived=` 已标注）： #527  #528  #529  #530  #531  #532  #533  #579  #581  #582  #583  #584  #585  #586  #587  #588  #589  #590  #591  #592  #603  #604  #605  #606  #607  #608
+  [ok]   PITFALLS 索引条目均有 sessions 正文
+  [ok]   文档内手写条目计数与磁盘一致
+  [ok]   索引行长度合规（结论只在正文，索引只放一句话主题）
+  [ok]   入口文档表格结构完整（无被换行拆断的表格行）
+  [ok]   §8f 粗筛：reports/ 无孤儿（任一 md/sh/py/tsv 出现过文件名即算；真值以 §33 reports-orphan-check.py 为准）
+
+== 9. SESSIONS/ 快照一致性（委托 check-sessions.sh） ==（0.305s）
+  [ok]   SESSIONS 快照与源一致（checks OK=7 FAIL=0 == ALL PASS ）
+
+== 10. HISTORY 对账（days 覆盖 / README 不写死数字） ==（0.044s）
+  [ok]   HISTORY/README.md 无写死计数
+  [ok]   HISTORY/days 新鲜（覆盖 HEAD~1 190b319025；本次提交仅改文档，共 2349 条）
+
+== 11. 提交钩子生效性（hooksPath 必须指向 .githooks） ==（0.007s）
+  [ok]   core.hooksPath = .githooks
+  [ok]   .githooks/pre-commit 可执行
+  [ok]   .githooks/commit-msg 可执行
+
+== 12. 驱动模块化门禁（锚点不回退 / olddefconfig 幂等 / tristate 自洽） ==（0.122s）
+  [ok]   模块化 config 门禁通过（3 项 PASS）
+
+== 13. 文档引用的资产路径（委托 check-doc-assets.sh） ==（1.045s）
+  [ok]   文档资产路径齐全（checked=1600）
+
+== 14. 顶层布局注册表（委托 check-layout.sh） ==（0.505s）
+  [ok]   顶层条目全部已登记（entries=47）
+
+== 15. 时间序健康（INDEX §0 核对日期 vs 最新会话证据） ==（0.071s）
+  [ok]   INDEX.md §0 现在一页存在，核对日期 = 2026-12-05
+  [ok]   INDEX §0 未落后于最新会话证据（最新 = 2026-12-05）
+  [ok]   跨文档一致：INDEX §0 与 DEVICE §1.1 首条都指向 vk200
+
+== 16. TASKS §0 手写数字 ↔ 计数脚本对账（漂移门，PITFALLS #548） ==（0.057s）
+  [ok]   计数脚本可执行且输出可解析
+  [ok]   TASKS §0 两处手写数字均可抓取（完成度列 + 现状行）
+  [ok]   §0 手写 G1 数字与脚本现算一致
+  [ok]   §0 手写 G2 数字与脚本现算一致
+
+== 17. 设备命令静态卫生（timeout/BatchMode/管道/pkill） ==（0.888s）
+  [ok]   无未豁免命中（豁免 20 条已登记）
+  [ok]   豁免确实在生效（空表时 rc≠0）
+  [ok]   H6 反作弊通过（remoteproc state 写 stop/start 的反样本判红）
+
+== 18. 线刷包几何（rawprogram 预检：字段/越界/重叠/大小/缺件/split-super/偏移） ==（0.171s）
+  [ok]   检查器自检通过（内置坏包全被抓：R1 缺字段/R2 越界/R3 重叠/R4 超跨/R5 缺件/R6 split-super 缺片/R7 属性与偏移）
+  [ok]   官方包整包（6 XML / 153 节点 / super 8 片齐备）几何通过
+
+== 19. 槽位/分区归属工具自检（槽属性双表同改 / 缺条目必拒 / 标签→LUN 归属） ==（0.255s）
+  [ok]   自检通过（selftest OK（show / mark-successful 主备同改 / 缺条目必拒））
+  [ok]   partlun 自检通过（partlun selftest: PASS (FAIL=0)）
+
+== 20. 磁盘根镜像门（/init 与网络登入件：坏件必拒 / 好件必过） ==（0.477s）
+  [ok]   检查器自检通过（好件 PASS / 缺 /init 被抓 ≥2 条 / 无执行位被抓 / /init 分叉被抓）
+  [ok]   仓内无已知坏件 fixture（跳过反作弊实跑）
+  [warn] 夹具 /init 与真源已漂移（夹具 34584 B md5 01d9f620… vs 真源 35461 B md5 3ef91b48…）⇒ 夹具是历史快照，属预期；要重新采样就重建 fixture 并替换 init.inject
+  [ok]   已知好件通过（rootfs-minbase-gadget-20261119.ext4.img：6 项 ok，/init 与真源同字节）
+
+== 21. 写前预检（GPT 快照复验 P0-5 / dump 三值判定 P0-6） ==（0.835s）
+  [ok]   GPT 预检自检通过（selftest OK（好件必过 / 移动·跨度·消失·新增·主备不一致·CRC 坏·重名·非表件 必被抓））
+  [ok]   dump 判定自检通过（selftest OK（完整件必 present / 短读·空件·假成功·传输故障·静默失败·半件 必 error / 仅 PartitionNotFound 判 absent））
+  [ok]   官方包 LUN0 主备表自洽（16 分区）
+  [ok]   官方包 LUN4 主备表自洽（78 分区）
+  [ok]   写前复验跨来源一致（官方 259 快照 vs 设备 LUN0 现表：几何/字节数/guid 逐条相同）
+  [ok]   现场坏件被拒（MOVED=1 条 + 条目 CRC 不符）
+  [ok]   反作弊：stub(恒 0) 在坏件上判通过 ⇒ 上面的负例由真判据决定（不是环境噪声）
+  [ok]   传输故障未被当作「分区不存在」（error）
+  [ok]   仅 PartitionNotFound 判 absent（rc=10）
+
+== 22. 零到桌面链路门（链件/坑号/手册步 / 静态） ==（0.565s）
+  [ok]   deploy-desktop-shell.sh bash -n 通过
+  [ok]   time-sync.sh bash -n 通过
+  [ok]   deploy-desktop-shell.sh 有 --check 只读档（MODE=check）
+  [ok]   PKGS 含全部 7 个必需包（udev/phosh-osk-stub 等）
+  [ok]   scripts/deploy-desktop-shell.sh 含锚点 `elden-resource-sample.timer`
+  [ok]   rootfs/debian/units-extra/elden-resource-sample.timer 含锚点 `OnUnitActiveSec=30min`
+  [ok]   scripts/suspend-resource-sample.sh 含锚点 `tick)`
+  [ok]   rootfs/debian/stage.sh 含锚点 `units-extra`
+  [ok]   scripts/zero-to-desktop-check.sh 覆盖 S5–S12（8 步，--list 可机器读）
+  [ok]   scripts/zero-to-desktop-check.sh --dry-run 全步可离线展开（不连设备）
+  [ok]   PITFALLS 索引含 #681–#685
+  [ok]   RUNBOOK S1–S13 连续（13 步）
+  [ok]   RUNBOOK 每步都有「判据」段
+  [ok]   RUNBOOK 速查指向 deploy-desktop-shell.sh
+  [ok]   RUNBOOK 引用的 11 个仓内路径都在
+
+  [ok]   反作弊自检：删 udev ⇒ 抓到了：[FAIL] PKGS 缺必需包：udev（udev=#681 模块零自动加载 ⇒ DPU 聚合永不 bind）
+  [ok]   反作弊自检：删 phosh-osk-stub ⇒ 抓到了：[FAIL] PKGS 缺必需包：phosh-osk-stub（phosh-osk-stub=#682 缺 sm.puri.OSK0 ⇒ gnome-session-failed + 黑底转圈）
+  [ok]   反作弊自检：手册某步抽掉判据 ⇒ 抓到了：[FAIL] RUNBOOK 步骤缺判据：S3
+  [ok]   反作弊自检：手册删一个 ### SN 步 ⇒ 抓到了：[FAIL] RUNBOOK 步骤号不连续：缺 S4
+  [ok]   反作弊自检：未改副本 FAIL=0（门不是死门）
+  [ok]   反作弊自检通过（5/5）
+
+== 23. out/ 造件账本门（大件/多镜像 ↔ 报告） ==（1.943s）
+  [ok]   selftest 通过（4 类合成样本：报告命中 / 无报告 warn / 带理由豁免 / 空理由 FAIL）
+  [ok]   现有树实跑过（触发 13 个，WARN 1 条，豁免 1 条）
+
+== 24. scripts/README.md 索引新鲜度（生成器 ↔ 磁盘对账） ==（1.574s）
+  [ok]   反作弊①通过（副本上改坏指纹 ⇒ --check rc=1；真件未被触碰）
+  [ok]   反作弊②通过（新增脚本 ⇒ --check rc=1，门在读磁盘）
+  [ok]   反作弊②收尾：撤掉探针后 --check rc=0（可复原）
+  [ok]   scripts/README.md 最新（OK scripts/README.md 结构最新（结构指纹模式，482 个入口；不校验引用计数））
+
+== 25. out/ 造件生命周期账本（active/verified/superseded/pending ↔ 磁盘） ==（1.082s）
+  [ok]   selftest 通过（三类坏件：大件缺登记 / 非法状态词 / pending 失踪，各 1 条 FAIL）
+  [ok]   生命周期账本对账过（  [ok]   账本 24 条（active 2 / verified 5 / superseded 9 / pending 8）；>200MB 目录 10 个、缺登记 0；禁删类失踪 0）
+
+== 26. b 槽自签 AVB 链一致性（vbmeta_b ↔ avb.key ↔ boot_b） ==（1.690s）
+  [ok]   现役件与 avb.key 自洽（顶层 key + chain boot:3 + Flags + 整链验签）
+  [ok]   反作弊通过（翻字节 ⇒ --check rc=1，门在读签名）
+
+== 27. boot/vendor_boot cmdline 改写器（等长原地改写，含反例自检） ==（4.071s）
+  [ok]   selftest PASS（4 正例：boot v3/v4 + vendor v3/v4 的往返与 append；4 反例：坏 header_size / 截断件 / 坏 magic / 超长 cmdline）
+  [ok]   boot-ttygs0-boot.img：往返逐字节全等
+  [ok]   boot-ttygs0-vendor_boot.img：往返逐字节全等
+
+== 28. Linux→bootloader 软路径（lib-soft-bootloader 自检 + 反作弊 + 禁 eldroid-bootctl） ==（0.542s）
+  [ok]   自检 6/6 通过（已在 fastboot / rc=0 / rc=124 视已发出 / 不可达 / 始终不上线 / reboot-cmd 两形态）
+  [ok]   反作弊通过（改坏 rc=124 分支 ⇒ 自检变红）
+  [ok]   没有脚本再调设备侧 eldroid-bootctl reboot（注释除外）
+
+== 29. 上机候选件 sha 账目（候选件 ↔ .sha256/SHA256SUMS，账本状态 active/pending/verified） ==（5.465s）
+  [ok]   out-candidate-sha selftest PASS (6/6) ==
+  [ok]   out/min-restore-20261119/boot-nodp-linux.img  sha=7908e3f17ef3a394…（记录 boot-nodp-linux.img.sha256,versions/out-candidate-sha.tsv）
+  [ok]   out/min-restore-20261119/boot-nodp-test.img  sha=022698a16880bb50…（记录 boot-nodp-test.img.sha256,versions/out-candidate-sha.tsv）
+  [ok]   out/min-restore-20261119/boot-test-sda17.img  sha=49fb973828118a25…（记录 boot-test-sda17.img.sha256,versions/out-candidate-sha.tsv）
+  [ok]   out/min-restore-20261119/rootfs-minbase-gadget-20261119.ext4.img  sha=abf96ec47067b642…（记录 rootfs-minbase-gadget-20261119.sha256,versions/out-candidate-sha.tsv）
+  [ok]   out/vbmeta-b/vbmeta_b-flags3.img  sha=906e69221701805c…（记录 SHA256SUMS,SHA256SUMS.tsv,versions/out-candidate-sha.tsv）
+  [ok]   out/android-v3-bringup-20261120/boot-ttygs0-boot.img  sha=0dad04f1d2f41fc2…（记录 boot-ttygs0-boot.img.sha256,versions/out-candidate-sha.tsv）
+  [ok]   out/android-v3-bringup-20261120/boot-ttygs0-vendor_boot.img  sha=f63baa37cae93553…（记录 boot-ttygs0-vendor_boot.img.sha256,versions/out-candidate-sha.tsv）
+  [ok]   out/android-v3-bringup-20261120/metadata_stock.img  sha=a735fbc74abf0d96…（记录 metadata_stock.img.sha256,versions/out-candidate-sha.tsv）
+  [ok]   out/uefi-bslot-20261121/esp.img  sha=f25e7c8cf0001cfa…（记录 esp.img.sha256,versions/out-candidate-sha.tsv）
+  [ok]   out/uefi-bslot-20261121/esp4k.img  sha=af97b799153fc520…（记录 esp4k.img.sha256,versions/out-candidate-sha.tsv）
+  [ok]   out/g7-20261121/boot-with-rolehook.img  sha=727bb55f55efd93f…（记录 SHA256SUMS,versions/out-candidate-sha.tsv）
+  [ok]   out/g7-20261121/boot.img  sha=00912631825bc33a…（记录 SHA256SUMS,versions/out-candidate-sha.tsv）
+  [ok]   out/gunyah-wdt-20261125/boot-elden-gunyah-wdt.img  sha=cf5605d3dd64c91e…（记录 versions/out-candidate-sha.tsv）
+  [ok]   out/evidence-20261126/boot-evidence-dtb-ecc.img  sha=e759edd403d82647…（记录 SHA256SUMS）
+  [ok]   out/evidence-20261126/boot-evidence-ecc.img  sha=8aac7d3b88e1d068…（记录 SHA256SUMS）
+  [ok]   out/evidence-20261126/boot-evidence-ecc16.img  sha=3ccdd68bcfe0cff5…（记录 SHA256SUMS）
+  [ok]   out/evidence-20261126/boot-evidence-tty0only.img  sha=b1e190af7cd68cb5…（记录 SHA256SUMS）
+  [ok]   out/rescue-20261126/boot-rescue-sscmask.img  sha=f5f307adb1a00bf2…（记录 SHA256SUMS）
+  [ok]   out/fastrpc1-20261126/boot-elden-fastrpc1.img  sha=2050cf6c8bd93db8…（记录 versions/out-candidate-sha.tsv）
+  [ok]   out/d23-kdump-20261201/boot-elden-vk199-crashkernel.img  sha=e326fd0b6aa14d1a…（记录 SHA256SUMS.tsv）
+  [ok]   out/boot-elden-vk199.img  sha=90bbd750f771d70e…（记录 SHA256SUMS.tsv）
+  [ok]   候选件 sha：OK=21 WARN=0 FAIL=0 ==
+
+== 30. TASKS 章节路由（§N → 章节文件，拆分后防漏号/悬空） ==（0.088s）
+  [ok]   路由表可解析（7 条章节路由）
+  [ok]   路由表覆盖 §1–§7（7/7 命中）
+  [ok]   章节文件标题号与路由一致（7/7）
+  [ok]   活面 §N 引用可解析（792 文件 / 106 处引用，全部命中）
+  [ok]   维度文件可对账（NEXT.md 指针 25 = 磁盘 25 = 索引 25）
+
+== 31. reports/README.md 索引新鲜度（生成器 ↔ 磁盘对账） ==（0.233s）
+  [ok]   反作弊通过（新增 reports/zz-doctor-probe.md ⇒ --check rc=1，门在读磁盘）
+  [ok]   reports/README.md 最新（reports/README.md 是最新的（1249 篇））
+== 32. 用户态镜像一致性 + packaging verify 接线（A9/A10） ==（2.458s）
+  [ok] 镜像一致性门 PASS（同 sha 配对 34 ｜ 白名单漂移(WARN) 1 ｜ 白名单外漂移(FAIL) 0 ｜ 设备专有件(无副本) 110）
+  info 13 组同名不同内容已于 2026-11-27 逐组裁定（明细 reports/userland-mirror-adjudication-20261127.md）：
+  info   bash scripts/check-userland-mirror.sh --check ／ --diff <名> ／ reports/userland-mirror-gate-20261127.md
+  [ok] packaging verify.sh --offline：FAIL=0（43 条 ok，A–E/G 段）
+  info ==== verify: FAIL=0 WARN=0 ====
+
+== 33. reports/ 孤儿（角度层指针）真值门 — 委托 scripts/reports-orphan-check.py ==（11.987s）
+  [ok]   reports/ 无孤儿（判据刻度 = all：有指针 100.0% / 孤儿 0 篇, 已排除并发窗内 §31 探针）
+  [ok]   反作弊通过（--selftest 15 条断言，FAIL=0：假孤儿判红、补指针转绿、reports/README.md 不算指针）
+
+== 34. apk-install 自测门（plan/install/uninstall/verify + 兔子上位反例） ==（0.190s）
+  [ok]   自测全绿（13/13 hard checks + reversal=PASS -> SELF-TEST PASS）
+  [ok]   图形入口 apk-install-gui --selftest 全绿（PASS (4/4)）
+  [ok]   GUI 有 parse_apps 纯函数（列表解析可被自测覆盖）
+  [ok]   反作弊通过（R1 四连反例都在，且都判红；FAIL 行 = 0）
+
+== 35. sysroot lock 一致门（pkgs ↔ lock ↔ sysroot/debs，T47） ==（0.490s）
+  [ok]   自检通过：一致夹具绿 + 反作弊三连（改版本/删行/加不存在包）各自 FAIL 并点名
+  [ok]   lock 排序：688 条按 glibc UTF-8 语序干净（判定 collation = en_US.UTF-8）、重复 0、坏格式 0
+  [ok]   清单↔lock 覆盖：72/72 项全覆盖，缺失 0
+  [ok]   lock ↔ debs：lock 688 条 ↔ debs 688 件，死条目 0
+  [ok]   .pc 抽检 ↔ lock：11 条版本一致，跳过 0（lock 无该包），不符 0
+  [ok]   关键库抽检：4/4 在位
+  [ok]   sysroot 属主 = 当前用户（uid=1000）
+
+== 36. 设备固件台账门（/lib/firmware 手工注入件 ↔ versions/firmware-manifest.tsv 双向对账） ==（1.650s）
+  [ok]   firmware-audit --selftest：正例绿 + 三阴性对照（改 sha / 表多 ghost 行 / 删表行）各自判红
+  [ok]   设备固件台账双向一致：① 盘→表：设备 122 个文件，未记账 0，sha 不一致 0，坏行 0 ② 表→盘：台账 122 条，盘上缺失 0，sha 不一致 0，坏行 0 
+  [info] 设备 = elden-root:/lib/firmware，台账 = /home/xuqianhui/y700-elden/scripts/../versions/firmware-manifest.tsv ③ 台账按 replaceability 计数：upstream=101 unknown=2 selfmade=1 vendor-only=18  
+
+== 37. 纯上游 schema 下的板级 DTS 诊断数（run A vs run C，基线账 ratchet） ==（0.044s）
+  [ok]   账本命中：树 eafc1e5b4cb8（v7.3.6-base）run A=1 / run C=44，记于 2026-12-04 —— 数字即那次真跑的结果，本次不重跑（真跑 1–2 min，见本节头；FORCE=1 强制）
+
+== 38. repo 边界账（versions/repo-boundaries.tsv ↔ 磁盘 HEAD/kind/writable） ==（1.048s）
+  [ok]   反作弊通过（①不存在的 sha ⇒ rc=1 且判红：HEAD 不一致: 表=0000000000000000000000000000000000000000 现查=87b33c95463da8016765214f8c2fd4375fa9ec33 (wt/t84-rotation-suggest)）
+  [ok]   反作弊通过（②不在历史里的 sha ⇒ rc=1 且判红：HEAD 不一致: 表=deadbeefdeadbeefdeadbeefdeadbeefdeadbeef 现查=87b33c95463da8016765214f8c2fd4375fa9ec33 (wt/t84-rotation-suggest)）
+  [ok]   反作弊通过（③kind 写错 ⇒ rc=1 且判红：kind 非法: bogus-kind (wt/t84-rotation-suggest)）
+  [ok]   被委托件 --selftest PASS（译文：3 条阴性检出）
+  [warn] 该行待重审（主线线性前进，非漂移）：wt/t84-rotation-suggest 表=b75fd7952234 现查=87b33c95463d
+  [ok]   边界账 51 行 / 1 failures，全落在「本仓主 .git 的 worktree 主线前进」白名单（见本节头注释；该行待重审）
+
+== 39. 邮件列表订阅台账（versions/mail-subscriptions.tsv，PITFALLS #815） ==（0.383s）
+  [ok]   反作弊①通过（副本里把首条数据行 status 改成 maybe ⇒ rc=2：mail-sub-check: 订阅表非法: 第 13 行 status='maybe' 非法（只允许 confirmed|unconfirmed|unknown|not-needed））
+  [ok]   反作弊②通过（被委托件 --selftest PASS：阴性 15 条 / 阳性对照 4 条）
+  [warn] 订阅台账 1 个列表 unknown（无 per-list 判据可查 ⇒ 判据未核，不是绿）：coresight@lists.linaro.org 
+
+== 40. 上游风格校准（分类器 gold/阴性对照 + 台账结构） ==（0.334s）
+  [ok]   校准台账 8 行 / 7 列结构一致
+  [ok]   反作弊通过（duplicate-post 规则改成永不匹配 ⇒ --selftest rc=1：SELFTEST FAIL: "This duplicates Venkat's [PATCH v2] already posted last week" → None, expect duplicate-post）
+  [ok]   反作弊通过（claim-bogus 规则改成永不匹配 ⇒ --selftest rc=1：SELFTEST FAIL: 'All of these three claims are completely bogus.' → None, expect claim-bogus）
+  [ok]   分类器 gold 13/13 全过；规则改坏阴性对照 3 条均被检出（判据书 .pi/skills/upstream-kernel-style/SKILL.md）
+
+== 41. 旧会话归档索引一致（SESSIONS/ARCHIVE-INDEX.tsv ↔ 磁盘） ==（0.357s）
+  [ok]   反作弊①通过（被委托件 --selftest：21 条断言 FAIL=0，含 EXDEV/越界/被跟踪归档根三条安全线）
+  [ok]   反作弊②通过（合成索引指向不存在的归档件 ⇒ --check rc=1 并点名：  [bad] 索引行指向不存在：SESSIONS/archive/2026-01/ghost.jsonl）
+  [ok]   归档索引一致：PASS: 行 238（已归档 238，月桶 2），问题 0
+
+== 42. 投递前组合预检（send-preflight.sh：六道门接线 + 拒发能力） ==（0.208s）
+  [ok]   语法检查通过（bash -n）
+  [ok]   --help 列出 G1–G6 六道门（usage rc=2 是脚本自身契约）
+  [ok]   反作弊通过（不存在的系列目录 ⇒ rc=2：series dir not a directory: /home/xuqianhui/.cache/pi-tmp/send-preflight-probe.M4vFET/no-s）
+  [ok]   反作弊通过（没有 .patch 的系列目录 ⇒ rc=2：no .patch files in /home/xuqianhui/.cache/pi-tmp/send-preflight-probe.M4vFET/empty-series）
+  [ok]   反作弊通过（空 --allow-verbose 理由 ⇒ rc=2：--allow-verbose needs a non-empty reason）
+  [ok]   SEND 模板 guard 在位（patches/upstream/SEND-TEMPLATE.sh 含 PREFLIGHT_OK 判据）
+  [warn] SKIP 全量 --self-test（13.9 s，占全量档总预算一半以上；现态 4/4 绿但夹具/改件后必须复核）⇒ 这一面本轮判据未核，不是绿；要跑：FORCE=1 scripts/doctor/42-send-preflight.sh
+
+== 43. forky 桌面栈基线不变量门（T88/T89：官方包可解释 / 无自编覆盖层 / mesa 钉值） ==（14.367s）
+  [ok]   scripts/check-doctor.sh 已接线：ALL 含 43-desktop-baseline.py、FAST 不含（与 §36 同口径：需要一次 ssh ⇒ 只进全量）
+  [ok]   白名单条目合规且未过期（到期 2027-03-31，剩 116 天）：exact /usr/local/share/locale/zh_CN/LC_MESSAGES/phosh-osk-stevia.mo
+  [ok]   两件自编 mesa 的 sha256 钉值与 TASKS/next/T89.md §3 记录一致
+  [ok]   报告在，且 RUNBOOK-BRINGUP/ZERO-TO-DESKTOP.md 有指针
+  [info] 设备查询：单次 ssh（device-ctl ssh，LOCK_WAIT=900）取 15 段，耗时 14.3 s
+  [ok]   /etc/debian_version = forky/sid
+  [ok]   桌面栈 5 件版本 = 0.59.0-1 系（phosh 0.59.0-1+b1 phoc 0.59.0-1 phosh-osk-stevia 0.59.0-1 phosh-mobile-settings 0.59.0-1 phosh-tour 0.59.0-1）
+  [ok]   dpkg -S 解释三个执行体（phoc→phoc / phosh→phosh / phosh-osk-stevia→phosh-osk-stevia）
+  [ok]   Phosh-OSK Value = /usr/share/phosh-osk-stevia/mobi.phosh.Stevia.desktop，slave = /usr/share/phosh-osk-stevia/mobi.phosh.Stevia.service（dpkg 件）
+  [ok]   OSK 单启动者：ps | grep -cE '^phosh-osk-stev' = 1（2681    1587 phosh-osk-stevi）
+  [info] mobi.phosh.OSK.service（桌面用户视角）is-active = active（仅记录：判据看进程计数，unit 状态随会话是否在跑而变）
+  [ok]   dpkg -V phosh phoc phosh-osk-stevia phosh-mobile-settings phosh-tour libgmobile0 无输出（包内文件未被就地改）
+  [ok]   两件自编 mesa 的 sha256 与 T89 逐字节一致（libgallium-26.2.7-1.so / libEGL_mesa.so.0.0.0）
+  [ok]   apt-mark showhold 含 libegl-mesa0 mesa-libgallium
+  [warn] 本地 divert 已登记且未过期（到期 2027-03-31，剩 116 天，divert 名 local）：/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0 ← reports/forky-baseline-claim-audit-20261202.md
+  [warn] 本地 divert 已登记且未过期（到期 2027-03-31，剩 116 天，divert 名 elden-stevia-059-override）：/usr/bin/phosh-osk-stevia ← reports/stevia-059-rebase-device-20261203.md
+  [warn] 本地 divert 已登记且未过期（到期 2027-03-31，剩 116 天，divert 名 local）：/usr/lib/aarch64-linux-gnu/libgallium-26.2.7-1.so ← reports/forky-baseline-claim-audit-20261202.md
+  [warn] 本地 divert 已登记且未过期（到期 2027-03-31，剩 116 天，divert 名 elden-phoc-059-override）：/usr/bin/phoc ← reports/phoc-059-rebase-device-20261203.md
+  [info] 本地 divert 共 4 条，全部已登记且未过期（地图 versions/local-bins.tsv）
+  [warn] 白名单遗留件 ×1（到期 2027-03-31，剩 116 天）：/usr/local/share/locale/zh_CN/LC_MESSAGES/phosh-osk-stevia.mo —— 例 1014B 2026-11-29 14:29 → 包内 缺失；包内无同名件 ⇒ 不构成遮蔽（是包缺这条数据）；理由：包内无 zh_CN 翻译（phosh-osk-stevia-common 只有 22 个语言）；删前必须先有上游/Debian 的 zh_CN
+  [ok]   /etc/elden-soft-render 不存在（T89 之后走 GPU，不再需要 pixman 软合成）
+
+  [ok]   反作弊自检：伪造 /usr/local phoc 私有 bundle ⇒ 抓到了：[FAIL] /usr/local 出现未登记的桌面栈件：/usr/local/lib/phoc-ime-20261129/libphoc.so（自编覆盖层回来了；登记白名单或清掉，判据见本文件 RESIDUE_WHITELIST）
+  [ok]   反作弊自检：alternatives Value 改 /usr/local ⇒ 抓到了：[FAIL] Phosh-OSK Value = /usr/local/share/applications/sm.puri.OSK0.desktop（应 = dpkg 件 /usr/share/phosh-osk-stevia/mobi.phosh.Stevia.desktop；指向 /usr/local 即自编件回来了）
+  [ok]   反作弊自检：mesa sha256 改一位 ⇒ 抓到了：[FAIL] libgallium-26.2.7-1.so sha256 = d4638527379782988f88786f9036590e100fcf9caa69a6983baa06ceff2bb090 ≠ T89 钉值 d4638527379782988f88786f9036590e100fcf9caa69a6983baa06ceff2bb096（换了件就得同步改本门常量 + T89 记录 + 报告）
+  [ok]   反作弊自检：未登记 /usr/local stevia 件 ⇒ 抓到了：[FAIL] /usr/local 出现未登记的桌面栈件：/usr/local/share/phosh-osk-stevia/ime.json（自编覆盖层回来了；登记白名单或清掉，判据见本文件 RESIDUE_WHITELIST）
+  [ok]   反作弊自检：白名单过期（--now 2027-04-01）⇒ 抓到了：[FAIL] 白名单过期 1 天（到期 2027-03-31）：exact /usr/local/share/locale/zh_CN/LC_MESSAGES/phosh-osk-stevia.mo —— 先清理 /usr/local 或显式延期（改本文件常量）
+  [ok]   反作弊自检：两个 OSK 启动者（comm 截断名） ⇒ 抓到了：[FAIL] OSK 启动者 2 个 > 1（PITFALLS #818：撞名 ⇒ gnome-session 必需组件失败 ⇒ 整个会话重启）：2889 1507 phosh-osk-stevi | 7001 6230 phosh-osk-stevi
+  [ok]   反作弊自检：桌面栈版本漂到 0.46 ⇒ 抓到了：[FAIL] 桌面栈版本偏离 0.59.0-1 系：phoc=0.46.0-1（发行版件被自编件顶掉或源混了）
+  [ok]   反作弊自检：好件（T88/T89 基线快照） ⇒ FAIL=0（WARN=3）
+  [ok]   反作弊自检：设备离线 ⇒ 诚实 SKIP（warn，rc=0），不是 PASS
+  [ok]   反作弊自检：未登记的本地 divert（/usr/bin/phoc，elden-phoc-059-override） ⇒ 抓到了：[FAIL] 本地 divert 未在 versions/local-bins.tsv 登记：/usr/bin/phoc（divert 名 elden-phoc-059-override；dpkg-divert 原文：diversion of /usr/bin/phoc to /usr/bin/phoc.dpkg-dist by elden-phoc-059-override）—— 未登记即 FAIL：先按 path/divert/source/reexpire 登记再上机
+  [ok]   反作弊自检：已登记未过期的本地 divert ⇒ WARN ⇒ FAIL=0（WARN=4）：[warn] 本地 divert 已登记且未过期（到期 2027-03-31，剩 116 天，divert 名 local）：/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0 ← reports/desktop-baseline-gate-20261202.md
+  [ok]   反作弊自检：台账条目已过期 ⇒ FAIL ⇒ 抓到了：[FAIL] 本地 divert 台账条目已过期 338 天（到期 2026-01-01）：/usr/bin/phoc ← reports/desktop-baseline-gate-20261202.md —— 重新复核并改到期日，或撤 divert 回发行版件
+  [ok]   反作弊自检：台账文件缺失 ⇒ FAIL ⇒ 抓到了：[FAIL] 缺本地件台账 versions/local-bins.tsv（本地 divert 未登记即 FAIL：台账缺失不能当无事）—— 按表头 path/divert/source/reexpire 建表并逐条登记
+  [ok]   反作弊自检通过（13/13）
+
+== 44. payload .c 编译登记门（T101：拷进树 ≠ 被编译；无登记 ⇒ 静默 -ENODEV） ==（0.800s）
+  [ok]   scripts/check-doctor.sh 已接线：ALL 含 44-payload-kconfig.py、FAST 不含（需要扫 payload 树 ⇒ 只进全量，口径同 §43）
+  [ok]   scripts/payload-kconfig-coverage.py --selftest rc=0（反作弊 6 条全过）
+  [ok]   build/replay-20261129/pristine-7.2.15（v7.2.15-base..HEAD 新增件）每个 .c 都有同目录 Makefile 的 .o 登记 ⇒ rc=0
+  [ok]   钉点复跑：--base v7.2.15-base --at cc189448e ⇒ rc=1 且点名 panel-novatek-nt36536.c（检测器判别力在）
+  [ok]   报告在，且 TASKS/next/T101.md 有指针
+
+  [ok]   反作弊自检：好件（相对 base 无未登记新增）⇒ 检测器 rc=0：rc=0
+  [ok]   反作弊自检：新增未登记 .c ⇒ rc=1：rc=1
+  [ok]   反作弊自检：且逐条点名 forgotten.c：drivers/demo/forgotten.c
+  [ok]   反作弊自检：基线旧件 legacy.c 不在判据范围（只查新增）：drivers/demo/forgotten.c
+  [ok]   反作弊自检：补登记后 ⇒ rc=0（修法有效，不是恒红的死门）：rc=0 == payload-kconfig-coverage（payload 拷了 .c 却没人编它）
+  [ok]   反作弊自检：树缺失：检测器 rc=2（契约值）：rc=2
+  [ok]   反作弊自检：树缺失：本门 ⇒ 诚实 SKIP（warn、FAIL=0，不是 PASS）：FAIL=0 WARN=1
+  [ok]   反作弊自检：检测器跑不起来（桩件不存在）⇒ FAIL 而非静默：FAIL=1 ['[FAIL] 检测器 /home/xuqianhui/.cache/pi-tmp/doctor44-selftest.zo60q_9e/absent-detector.py 不可用（文件不存在）：本门跑不起来 ⇒ 不能当无事']
+  [ok]   反作弊自检：A2 rc=1 ⇒ 本门逐条 FAIL 并列出文件名：FAIL=2
+  [ok]   反作弊自检：A2 rc=0 ⇒ 本门判 ok（FAIL=0/WARN=0）：FAIL=0 WARN=0
+  [ok]   反作弊自检：A2 rc=2（base ref 坏）⇒ FAIL（不许当无事）：FAIL=1
+  [ok]   反作弊自检：A4 钉点被抓到 ⇒ ok（判别力在）：FAIL=0 []
+  [ok]   反作弊自检：A4 钉点变绿（本该抓到却没抓到）⇒ FAIL：FAIL=1 ['[FAIL] 钉点变绿：--base selftest-base --at HEAD 本该 rc=1 并点名 nothing.c，现在 rc=0 —— 要么检测器被改弱，要么 base ref 漂到钉点之后；两种都是门失效']
+  [ok]   反作弊自检：A4 钉点提交不在树里 ⇒ WARN SKIP（不判 FAIL/PASS）：FAIL=0 WARN=1
+  [ok]   反作弊自检：A3 副本 cd-no44 ⇒ FAIL（门写了没人跑）：FAIL=1 ['[FAIL] scripts/check-doctor.sh 的 ALL 不含 44-payload-kconfig.py（门写了没人跑 = 没有门；跑 scripts/check-doctor.sh --list 复查）']
+  [ok]   反作弊自检：A3 副本 cd-in-fast ⇒ FAIL（扫树件不许进 pre-commit 档）：FAIL=1 ['[FAIL] scripts/check-doctor.sh 把 44-payload-kconfig.py 放进了 FAST（本门要 git 扫 build/ 下的 payload 树，与 §43 同档次只进全量；移档请连同本文件头注「分档」一起改）']
+  [ok]   反作弊自检通过（16/16）
+  [ok]   A1 无泄漏：390 个可读进程（排除：宿主会话/无判决 provenance=322、非本用户=486），墙钟 0.066s（判据：WAYLAND_DISPLAY∈['wayland-0'] 或 DISPLAY∈[':0'] + provenance②②b③④；cwd 在仓库内只作报表证据，理由见本节头 ★ 与 reports/gate-user-display-leak-20261204.md §3）
+  [ok]   A2 无反向观测命中：无「已在 vscreen 里却仍带 WAYLAND_DISPLAY=wayland-0」的进程
+  [ok]   B1–B2 无裸跑建窗命令：语料 608 文件（允许清单 5、±3行已隔离 0、非宿主会话 45、文件级隔离 9、散文行 0、行内注记 0）
+  [ok]   C1 已接全量档（ALL 含 45-user-display-leak.py）
+  [ok]   C2 已接 fast 档（FAST 含 45-user-display-leak.py；墙钟读数见 reports/gate-user-display-leak-20261204.md）
+  [ok]   C3 允许清单 4 条，逐条有理由
+  [ok]   C4 唯一入口在机：/home/xuqianhui/bin/vscreen
+  [ok]   C5 报告在：reports/gate-user-display-leak-20261204.md
+  [info] 墙钟 1.447s（A 只读 /proc，B 只读 5 个模式的文本；预算与实测见 reports/gate-user-display-leak-20261204.md）
+
+  [ok]   反作弊自检：①B1 真树语料非空（空语料 = 恒绿死门）：语料 608 文件 / 允许清单 5
+  [ok]   反作弊自检：②B1 语料缺失 ⇒ SKIP 而非 PASS
+  [ok]   反作弊自检：③B2 裸跑 ATL ⇒ 红并点名：scripts/bare.sh:4
+  [ok]   反作弊自检：④B2 同一条命令 vscreen+env -u ⇒ 放行
+  [ok]   反作弊自检：⑤B3 `# display-leak-ok: 理由` ⇒ 放行且计入 SKIP 统计：注记 1 条
+  [ok]   反作弊自检：⑥B3 注记缺理由 ⇒ 不放行且自身成红
+  [ok]   反作弊自检：⑦B3 设备侧件（grim + ssh）⇒ 不误报
+  [ok]   反作弊自检：⑧B2 带路径的 *.apk ⇒ 红
+  [ok]   反作弊自检：⑨B4 裸词 .apk（endswith/比较）⇒ 不误报
+  [ok]   反作弊自检：⑩B2 散文行里的 `grim` ⇒ 不误报
+  [ok]   反作弊自检：⑪C1 ALL 去掉本门 ⇒ FAIL（门写了没人跑必被抓）
+  [ok]   反作弊自检：⑫A1 正例（WAYLAND_DISPLAY=wayland-0 + argv0=<ATL 前缀>/bin/android-translation-layer）⇒ 红：pid=3321173 provenance=['④argv0 是本项目建窗二进制(/home/xuqianhui/.cache/pi-tmp/doctor45-selftest.i0io_w5h/atl-selftest/bin/android-translation-layer)']
+  [ok]   反作弊自检：⑬A1 阴性控制（同 env，argv 无项目形状、HOME=真实家目录）⇒ 不命中：provenance 判别力在
+  [ok]   反作弊自检：⑭A1 DISPLAY=:0（无 WAYLAND_DISPLAY）⇒ 仍命中：pid=3324916 env={'WAYLAND_DISPLAY': '', 'DISPLAY': ':0'}
+  [ok]   反作弊自检：⑮A2 反向观测（VSCREEN_PROFILE + wayland-0）⇒ WARN 不 FAIL：a2=1 fail=0
+  [ok]   反作弊自检：⑯A1 scanned=0 ⇒ SKIP 而非 PASS：fail=0 warn=1
+  [ok]   反作弊自检：⑰夹具进程零残留（禁 pkill -f：按记录 pid + kill）：spawned=4
+  [ok]   反作弊自检通过（17/17）
+
+== 46. 设备部署门（进度最新且功能最全：在机 vk ≥ 账本末行 + 功能矩阵） ==（0.970s）
+  [ok]   scripts/check-doctor.sh 已接线：ALL 含 46-device-deployed.py、FAST 不含（需要一次 ssh ⇒ 只进全量，口径同 §36/§43）
+  [ok]   报告在：reports/device-deployed-gate-20261204.md
+  [ok]   uts：uname -r = 7.3.6-debug-vk189-suspend-ga6726a2def8f
+  [ok]   modules-dir：/lib/modules/7.3.6-debug-vk189-suspend-ga6726a2def8f 存在=yes，.ko* 数=1505
+  [ok]   vermagic：模块 vermagic 首词=7.3.6-debug-vk189-suspend-ga6726a2def8f vs uname -r=7.3.6-debug-vk189-suspend-ga6726a2def8f
+  [ok]   vk-current：在机 vk200 ≥ 期望 vk200（UTS 7.3.6-debug-vk189-suspend-ga6726a2def8f）
+  [ok]   audio-speaker：wpctl Sinks 含 Speaker：│  *   50. 内置音频 Speaker playback       [vol: 0.04]
+  [ok]   audio-mic：wpctl Sources 含 Microphone：│  *   51. 内置音频 Internal analog microphone (WCD939x AMIC1) [vol: 1.00]
+  [ok]   fastrpc-adsp：/dev/fastrpc-adsp = present
+  [ok]   qrtr-svc-400：qrtr-lookup svc 400 计数 = 1
+  [ok]   video-nodes：/dev/video* = 19 vs /sys/class/video4linux/video[0-9]* = 19
+  [ok]   smr-out-of-range：dmesg "SMR mask .* out of range" 计数 = 0（应 0；见 reports/t82-preserve-mask-device-20261204.md）
+  [ok]   drm-dsi-1：card0-DSI-1 = connected（connected 连接器：card0-DSI-1）
+  [ok]   wifi-ipv4：wlan0 IPv4 = 114.214.224.32/21
+  [ok]   bt-controller：bt 控制器 = hci0
+  [warn] 在机 UTS 命中多个 vk 行（vk199, vk200，共用同一提交）⇒ 内核面只判到最高匹配 vk200；两者差异只能由功能矩阵（如 smr-out-of-range）区分
+  [warn] bt 控制器 hci0 存在但 Powered: no（蓝牙栈未上电；不判 FAIL）
+  [info] 在机 vk = vk200（期望 vk200）；13 项判据全绿
+  [info] 探针读数见 out/device-deployed/latest.json（真机跑过才有；自检/负例不落盘）
+
+  [ok]   反作弊自检：健康桩（vk199 + 13 项全绿） ⇒ rc=0，抓到「13 项判据全绿」
+  [ok]   反作弊自检：落后一版（在机 vk198 < 期望 vk199） ⇒ rc=1，抓到「落后 1 个 vk」
+  [ok]   反作弊自检：缺 /dev/fastrpc-adsp ⇒ rc=1，抓到「fastrpc-adsp」
+  [ok]   反作弊自检：缺音频 Speaker sink ⇒ rc=1，抓到「audio-speaker」
+  [ok]   反作弊自检：SMR mask 越界 22 行 ⇒ rc=1，抓到「smr-out-of-range」
+  [ok]   反作弊自检：video 计数不符（17 vs 16） ⇒ rc=1，抓到「video-nodes」
+  [ok]   反作弊自检：vermagic 与 uname -r 不一致 ⇒ rc=1，抓到「vermagic」
+  [ok]   反作弊自检：模块树缺失（/lib/modules 不存在） ⇒ rc=1，抓到「modules-dir」
+  [ok]   反作弊自检：boot 早期无 IPv4（uptime 21 s）⇒ 时序 SKIP 不判红 ⇒ rc=0，抓到「PITFALLS #837」
+  [ok]   反作弊自检：uptime 200 s 仍无 IPv4 ⇒ 必须判红 ⇒ rc=1，抓到「wifi-ipv4」
+  [ok]   反作弊自检：首探无址 + 15 s 重试后有址 ⇒ 判绿 ⇒ rc=0，抓到「13 项判据全绿」
+  [ok]   反作弊自检：设备不可达 ⇒ 诚实 SKIP（rc=0），不是 PASS
+  [ok]   反作弊自检通过（12/12）
+
+== 47. 单一 display manager（gdm 必须 masked，桌面由 greetd 起） ==（0.940s）
+  [ok]   check-doctor ALL 含 §47
+  [ok]   services.tsv 登记 greetd（会话入口）
+  [ok]   services.tsv 未登记 gdm（不会被我们启用）
+  [ok]   display-manager ⇒ /usr/lib/systemd/system/greetd.service
+  [ok]   gdm is-enabled = masked
+  [ok]   gdm3 is-enabled = masked
+  [ok]   gdm3 进程 = 0
+  [ok]   phoc 进程 = 1（桌面归属唯一）
+  [ok]   90 s 内无 DM 会话抖动
+
+== 汇总: FAIL=0  WARN=17  墙钟=14.545s（预算：单门 16s / 总 20s，只 WARN） ==
+  04-retired.sh 0.005s
+  05-vk.sh 5.529s
+  05e-manifest.sh 0.690s
+  05f-abi.sh 1.091s
+  06-hygiene.sh 0.503s
+  s07-08-docs.py 2.357s
+  09-sessions.sh 0.305s
+  10-history.sh 0.044s
+  11-hooks.sh 0.007s
+  12-modular.sh 0.122s
+  13-assets.sh 1.045s
+  14-layout.sh 0.505s
+  15-timeline.sh 0.071s
+  s16-tasks-counts.py 0.057s
+  17-shell-hygiene.sh 0.888s
+  18-flashpkg-geometry.sh 0.171s
+  19-slotattr-selftest.sh 0.255s
+  20-rootfs-image.sh 0.477s
+  21-write-precheck.sh 0.835s
+  22-desktop-chain.py 0.565s
+  23-out-manifest.sh 1.943s
+  24-scripts-index.sh 1.574s
+  25-out-status.sh 1.082s
+  26-vbmeta-b-chain.sh 1.690s
+  27-bootimg-cmdline.sh 4.071s
+  28-soft-bl-selftest.sh 0.542s
+  29-out-candidate-sha.sh 5.465s
+  30-tasks-routing.py 0.088s
+  31-reports-index.sh 0.233s
+  32-userland-mirror.sh 2.458s
+  33-reports-orphan.sh 11.987s
+  34-apk-install.sh 0.190s
+  35-sysroot-lock.sh 0.490s
+  36-firmware-manifest.sh 1.650s
+  37-board-dts-pure-upstream.sh 0.044s
+  38-repo-boundaries.sh 1.048s
+  39-mail-subscriptions.sh 0.383s
+  40-style-calibration.sh 0.334s
+  41-session-archive.sh 0.357s
+  42-send-preflight.sh 0.208s
+  43-desktop-baseline.py 14.367s
+  44-payload-kconfig.py 0.800s
+  45-user-display-leak.py 4.556s
+  46-device-deployed.py 0.970s
+  47-single-dm.py 0.940s

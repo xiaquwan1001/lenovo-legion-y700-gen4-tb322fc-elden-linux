@@ -1,0 +1,18 @@
+# baseline 2026-12-05T13:17:39+08:00 HEAD 87b33c9546
+## du
+493M	runs
+127M	SESSIONS/archive
+18G	out
+23G	backup
+## df
+/dev/nvme0n1p2  937G  693G  197G   78% /
+## docs-health
+docs-health: 1 FAIL / 0 WARN / 0 NOTE · 177 个文档 · 15 个项目
+  FAIL size y700-elden/AGENTS.md: 11 KB > 10 KB — 项目 AGENTS.md >10 KB，常驻层只该留硬规则/指针
+## counts
+G1  完成 36 / 在范围 38（ID 总数 40，取消 2；未完成 2）  [✅33 🟢3 🟡2 ❌2]
+G2  完成 10 / 在范围 13（ID 总数 13，取消 0；未完成 3）  [✅7 🟢2 🎯1 🟡3]
+## vk-identity C
+G	WARN	云盘归档 109 件（本地已删，可在 backup/out-history-20261105 ⇒ pan:backup/archive-20261203/y700-out-history-20261105.tar.zst 恢复；台账 versions/offsite-archives.tsv，逐件 sha 账见 versions/vk-kernel-identity-retired.tsv 的 offsite 行）：boot-elden-dtbo1.img boot-elden-dtbo2.img boot-elden-dtbo3.img boot-elden-f2fs-root.img boot-elden-gh612a.img boot-elden-gh612b.img boot-elden-gunyah1.img boot-elden-m8ab-base.img boot-elden-m8ab-v2.img boot-elden-vk127.img boot-elden-vk132.img boot-elden-vk133.img boot-elden-vk134.img boot-elden-vk135.img boot-elden-vk136.img boot-elden-vk137-q28base.img boot-elden-vk138-q28disp.img boot-elden-vk139-q28only0155.img boot-elden-vk140-q28disp73.img boot-elden-vk141-q28disp73.img boot-elden-vk142-q28disp73dt.img boot-elden-vk143-q28-73-0155only.img boot-elden-vk144-q28only0154.img boot-elden-vk145-q28daily.img boot-elden-vk146-BADSUSPEND.img boot-elden-vk147.img boot-elden-vk148.img boot-elden-vk149.img boot-elden-vk150-q28v2.img boot-elden-vk151.img boot-elden-vk152.img boot-elden-vk153.img boot-elden-vk154.img boot-elden-vk156.img boot-elden-vk157.img boot-elden-vk158.img boot-elden-vk159.img boot-elden-vk161.img boot-elden-vk162-fstype.img boot-elden-vk162-rescue.img boot-elden-vk163.img boot-elden-vk164-debianroot.img boot-elden-vk165-earlygadget.img boot-elden-vk166-dbg.img boot-elden-vk167-trace.img boot-elden-vk168-ramprobe.img boot-elden-vk169-trace2.img boot-elden-vk170-trace3.img boot-elden-vk171-swrerr.img boot-elden-vk174.img boot-elden-vk175.img boot-elden-vk176.img boot-elden-vk177.img boot-elden-vk178-b5verify.img boot-elden-vk179-b5step4a.img boot-elden-vk180-b5step4b.img boot-elden-vk64.img linuxstop1.img linuxstop2.img linuxstop3.img linuxstop4.img linuxstop5.img linuxstop6.img linuxstop7.img r20-stop1.img r20-stop2.img r20-stop3.img r20-stop4.img r20-stop5.img r20-stop6.img uefi-20261101-1005recipe-v0.img uefi-20261103-v2aligned.img uefi-20261104-dual.img uefi-20261104-dxe.img uefi-20261104-dxe10.img uefi-20261104-dxe11.img uefi-20261104-dxe2.img uefi-20261104-dxe3.img uefi-20261104-dxe4.img uefi-20261104-dxe5.img uefi-20261104-dxe6.img uefi-20261104-dxe7.img uefi-20261104-dxe8.img uefi-20261104-dxe9.img uefi-20261104-fbband.img uefi-20261104-fbfill.img uefi-20261104-m3block.img uefi-20261104-nocivac.img uefi-20261104-prepi.img uefi-20261104-prog.img uefi-20261104R10-r1.img uefi-20261104R11-r1.img uefi-20261104R12-r1.img uefi-20261104R13-r1.img uefi-20261104R14-r1.img uefi-20261104R15-noavbprobe-r1.img uefi-20261104R16-dtboclamp-r1.img uefi-20261104R17-bootmarkers-r1.img uefi-20261104R18-haltbeforejump-r1.img uefi-20261104R19-nvmarkers-r1.img uefi-20261104R2-r1.img uefi-20261104R2-r2.img uefi-20261104R20-stage-bisect-r1.img uefi-20261104R3-r1.img uefi-20261104R4-r1.img uefi-20261104R5-r1.img uefi-20261104R8-r1.img uefi-20261104R9-r1.img uefi-ddrmarks-sysram-rd.img
+G	OK	已退役镜像 10 件（out/ 无文件，逐件登记见 versions/vk-kernel-identity-retired.tsv；身份表行保持原状不抽走）：boot-elden-vk184.img boot-elden-vk185-adsp.img boot-elden-vk187.img boot-elden-vk187b.img boot-elden-vk188.img boot-elden-vk188b.img boot-elden-vk190.img boot-elden-vk194.img boot-elden-vk195.img boot-elden-vk196.img
+C	2

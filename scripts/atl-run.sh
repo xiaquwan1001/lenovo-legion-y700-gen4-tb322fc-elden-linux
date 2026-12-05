@@ -115,7 +115,13 @@ attribute() {
   # 一律误判成 vulkan 归因（`swapchain` 命中）。故 vulkan 计数在过滤后的行上做。
   nv="$(grep -avE 'VK_SUBOPTIMAL_KHR|vkQueuePresentKHR' "$log" \
         | grep -acE 'vkCreate[A-Za-z]*|VK_ERROR_[A-Z_]+|libvulkan\.so|vkGetPhysicalDevice|swapchain' || true)"
-  ng="$(cnt 'EGL_BAD_|eglCreate[A-Za-z]* failed|eglMakeCurrent failed|gdk_gl_context_make_current\(\) failed|mHaveEglContext: false|GLESv[23]|glGetError|GLUtils' "$log")"
+  # GLThread 的 `waiting … mHaveEglContext: false mHaveEglSurface: false mWaitingForSurface: true` 是
+  # **surface 到手之前的正常等待态**（gles3jni 在 surfaceCreated 之前连打 3~4 行，随后就 egl createSurface
+  # → onSurfaceCreated → onSurfaceChanged(960,493) 并真渲染；2026-12-05 窗口像素抓取为证）。把它当失败
+  # 会让「已经出图」的 APK 永远停在 3-native/gl（与 2026-12-05 修掉的 GSK `VK_SUBOPTIMAL_KHR` 误判同类）。
+  # 真失败信号：EGL_BAD_* / eglCreate* failed / eglMakeCurrent failed / eglSwapBuffers failed（GLSurfaceView
+  # 在 createSurface 或 swap 失败时打的那两条）/ mSurfaceIsBad: true（surface 被标坏）/ gdk_gl_context_make_current() failed。
+  ng="$(cnt 'EGL_BAD_|eglCreate[A-Za-z]* failed|eglMakeCurrent failed|eglSwapBuffers failed|gdk_gl_context_make_current\(\) failed|mSurfaceIsBad: true|GLESv[23]|glGetError|GLUtils' "$log")"
   ns="$(cnt 'system_server|systemservice|Pending exception |JNI DETECTED ERROR IN APPLICATION|NotificationManager|AccountManager|TelephonyManager|/sys/bus/iio|PackageParser.*(Unable|Unknown element)' "$log")"
   nl="$(cnt 'onResume - yay!|onWindowFocusChanged - yay!|entering main loop' "$log")"
   nx="$(cnt 'Fatal signal [0-9]+|SIGSEGV|SIGABRT' "$log")"
