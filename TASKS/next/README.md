@@ -62,4 +62,5 @@
 | **T105** | ✅ ATL 主线结项：基线 4/4 `5-window ran_ok`，真墙①②③均已收口；余 = 上游 issue/MR（需批准） | `TASKS/next/T105.md` |
 | **T106** | ✅ 已绿（pipeline 1229766 / 子 1229767 / job 10771730 success，2026-12-04T13:38Z；产出 2 枚 arm64 deb） | `TASKS/next/T106.md` |
 | **T107** | 🟡 真墙①已跨过（真库沙箱档 ran_ok + audible RMS=5174.4）；余 = 上游缺口 issue/MR + shim 转正 | `TASKS/next/T107.md` |
+| **T109** | 🟡 **常设 lane**：ATL 上游化通道（把 `patches-userland/atl-*` 尽量回流，防下游补丁堆积）；台账初版 6 行、首轮定「可提/不提+理由」 | `TASKS/next/T109.md` |
 | **T108** | ✅ 结项：前提被推翻（ATL 输入无 ABI 缺陷，XTEST 点击有效）；同轮音频改判 audible | `TASKS/next/T108.md` |
