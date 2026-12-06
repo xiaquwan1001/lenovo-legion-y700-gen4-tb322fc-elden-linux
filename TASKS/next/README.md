@@ -64,3 +64,4 @@
 | **T107** | 🟡 真墙①已跨过（真库沙箱档 ran_ok + audible RMS=5174.4）；余 = 上游缺口 issue/MR + shim 转正 | `TASKS/next/T107.md` |
 | **T109** | 🟡 **常设 lane**：ATL 上游化通道（把 `patches-userland/atl-*` 尽量回流，防下游补丁堆积）；台账初版 6 行、首轮定「可提/不提+理由」 | `TASKS/next/T109.md` |
 | **T108** | ✅ 结项：前提被推翻（ATL 输入无 ABI 缺陷，XTEST 点击有效）；同轮音频改判 audible | `TASKS/next/T108.md` |
+| **T110** | 🟡 **常设 lane**：droidloom 下游补丁台账（`patches-userland/droidloom-*` + `patches/local/droidloom-*` 对账到上游 61/63）；首轮 22 行 = retire 15 / keep 7 / unknown 0，keep 首选投递 = Debian 打包回帖 `#106` | `TASKS/next/T110.md` |

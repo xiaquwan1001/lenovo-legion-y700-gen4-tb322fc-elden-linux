@@ -4,14 +4,14 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1215
+- 报告总数：1216
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
-| `droidloom` | 59 | `droidloom-61-promotion-batch1-20261206.md` |
+| `droidloom` | 60 | `droidloom-61-promotion-batch1-20261206.md` |
 | `upstream` | 55 | `upstream-batch-20261209-20261205.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 29 | `t82-d07-prep-r36-20261206.md` |
@@ -429,7 +429,7 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
-## `droidloom`（59）
+## `droidloom`（60）
 
 - `droidloom-61-promotion-batch1-20261206.md` — 61 转正评估 · 第一批（2026-12-06 第三十五轮）：audio / ime / camera(AE) / 持久性 3× —— 14/14 PASS，**已转正**
 - `droidloom-61-reboot-20261206.md` — droidloom 61 转正最后一条判据：主机重启后仍 ready（2026-12-06 第三十六轮）
@@ -438,6 +438,7 @@
 - `droidloom-composer-abi-r30-20261206.md` — droidloom 61 composer dylib ABI/依赖差分（第三十轮 lane a）
 - `droidloom-composer-instruction-diff-r31-20261206.md` — droidloom 61 vs 55 composer 指令流差分（第三十一轮 lane A）
 - `droidloom-generation-r28-20261206.md` — droidloom 代次排障（T104）——唯一变量面 = image 包的 `runtime/lib64/`（第二十八轮 lane f，2026-12-06）
+- `droidloom-patch-audit-r36-20261206.md` — droidloom 下游补丁对账（vs 上游 release 61）— 2026-12-06 第三十六轮
 - `droidloom-r34-61-first-run-20261206.md` — 第三十四轮：61 档首跑（合并 recipe 覆盖项）全绿 —— b2a 关单；物料清单/串口取证/回滚三处补洞
 - `droidloom-supervisor-repro-r29-20261206.md` — droidloom supervisor 可复现构建（第二十九轮 lane c）：在役件 `0f175d5c…` **逐字节复现成功**
 - `droidloom-61-base-diff-20261205.md` — droidloom「61 包 + base-49」vs 在机 55 组合三路只读比对（第二十四轮 lane c，2026-12-05）
