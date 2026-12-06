@@ -84,3 +84,55 @@ zwp_input_method_v2#48.done()
 
 `out/device-ctl/20261206-1008*/`（锁屏→解锁→键盘三态截图）、`/tmp/waydbg-zenity.log`（§2a）、
 stevia 的 `journalctl --user -u stevia-dbg`（§2b，`--collect` 单元日志随单元销毁，读数已抄在上面）。
+
+## 7. 追加取证（同日第二轮）：根因在 phoc 的**规范分支**，GTK3 是「binds v2 但不发 show_input_panel」的客户端
+
+在役 phoc 源码（`~/elden-cache/wt/phoc-059-rebase-20261202/src/input-method-relay.c:270-291`，即 §3 候选 1 的树）里：
+
+```c
+handle_text_input_enable (...)
+{
+  ...
+  if (!text_input_is_focused (text_input->input)) return;
+  /* TODO: only for osk input-methods */
+  if (wl_resource_get_version (text_input->input->resource) >=
+      ZWP_TEXT_INPUT_V3_SHOW_INPUT_PANEL_SINCE_VERSION)   /* == 2 */
+    return;                        /* v2 客户端必须显式发 show_input_panel */
+  activate_osk (text_input);
+}
+```
+
+⇒ 对 **绑定 v2 的客户端**，phoc 有意不在 `enable()` 上激活 IM，改由客户端发 `show_input_panel()`。实测两端：
+
+| 客户端 | 绑定版本 | `enable()` | `show_input_panel()` | 点进文本区后 OSK |
+|---|---|---|---|---|
+| GTK3（`zenity --entry`） | v2（`bind(28,"zwp_text_input_manager_v3",2,…)`） | 1 次 | **0 次** | **不弹**（`Visible` 恒 false） |
+| GTK4（`gnome-text-editor`） | v2 | 1 次 | **1 次**（点进文本区后） | **弹**（`Visible=true`，截图有完整键盘） |
+
+⇒ **GTK3 侧缺 `show_input_panel`**（GTK3 只发 enable+set_*+commit），phoc 的行为是 v2 规范允许的；
+这不是「stevia 坏」也不是「phoc 坏」，而是 **GTK3 在 text-input-v3 v2 下的路径缺一条请求**。
+三条可选修法（下一轮定）：① 给 phoc 加「v2 且收到 enable 但短期内没有 show_input_panel 时也 activate」的兼容分支
+（本地补丁，风险 = 焦点变化即弹键盘）；② 上游 GTK3 报缺陷（需外发批准）；③ 应用侧/打包侧只推 GTK4 版样本。
+**T98 的 press-activate 补丁在本轮没有被证伪**：本轮所有 tap 都落在错误的坐标上（见 §8），因此
+「按文本区能不能激活」这条**没有结论**，不能写成否定。
+
+## 8. `device-ctl tap` 的坐标系是错的（静默落点错误，必须先修再谈 tap 判据）
+
+- `tools/uinput-touch.c` 的屏幕尺寸只从 **环境变量** `VS_W/VS_H` 读（默认 **1904×3042** 竖屏）；
+  命令行 `tap X Y [W H]` 里的 W/H **被忽略**（`main()` 只把 argv[2]/argv[3] 当坐标；argv[4]/argv[5] 只在 swipe 分支用）。
+  `scripts/device-ctl tap X Y` 因此总是用默认 1904×3042，而调用方给的是**逻辑横屏**坐标（本机 1013×634）。
+- 实测（读回客户端侧 `wl_touch.down` 坐标，stevia 的 `WAYLAND_DEBUG`）：
+  意图点 `(560,405)`（逻辑）= 确定按钮；实际落地 `(365.9, 3.47)` ⇒ **横纵都被压扁/翻转**，点到的是屏幕底部。
+  换 `VS_W=1013 VS_H=634` 也不对（同样落到 `y≈3.5`）⇒ 声明范围不是唯一变量，output transform 也在参与。
+- 后果：**任何基于 tap 的判据（含历史 `PITFALLS #755/#799` 的「注入触摸点不动」）都可能只是在打偏**，
+  必须先用一次「读回落地坐标」校准，再判定；校准前 `device-ctl tap` 只当示意。
+- 下一轮修法（低风险）：让 `device-ctl tap` 收**逻辑坐标**、由脚本换算成面板原生坐标（读 `wlr-randr` 的 mode/transform
+  + 本机 scale），并把 `VS_W/VS_H` 显式传下去；再用「点确定按钮能关窗」做验收判据（本轮这个判据红着）。
+- 另：`ydotoold virtual device` 在 `/proc/bus/input/devices` 里是**完整键盘**（`EV_KEY` 全表），
+  与 `mobi.phosh.osk ignore-hw-keyboards=true` 叠加会抑制 OSK —— 但本轮把该键置 false **未**改变行为
+  （很可能 phosh 只在会话启动时读），因此这条**未证实**，判据 = 置 false + 重启会话后复跑 §2(b)。
+
+## 9. 设备复原（第二轮结束时，与 §5 同口径再核）
+
+`greetd active` / `phoc=1` / `systemctl --failed=0`；`mobi.phosh.OSK` 与 `ydotool` user 单元均 `active`；
+`stevia-dbg` 已 `stop`；zenity / gnome-text-editor 已关；`idle-delay=300`、`lock-enabled=true`、`ignore-hw-keyboards=true`。

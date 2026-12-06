@@ -517,3 +517,4 @@
 | 476 | **#846 vscreen 下自动点击用 xdotool（XTEST），swaymsg/wlrctl 无效；首次点击常被焦点吞** | [846](sessions/846-vscreen下自动点击用xdotool-XTEST-swaymsg-wlrctl无效.md) <!-- created=2026-12-05, last=2026-12-05 --> |
 | 477 | **#847 同一 UTC 日给同一收件人域重投新版本 ⇒ 维护者当面点名；预检/批准/发送三道门都不判频率** | [847](sessions/847-同一UTC日给同一收件人域重投新版本.md) <!-- created=2026-12-05, last=2026-12-05 --> |
 | 478 | **#848 判据正则太宽：`grep -qi audible` 命中备注里的 `AUDIBLE_RMS` ⇒ audible 行改成 silent 仍判绿** | [848](sessions/848-判据正则太宽-备注里的AUDIBLE_RMS让silent也算audible.md) <!-- created=2026-12-05, last=2026-12-05 --> |
+| 479 | **#849 `device-ctl tap` 坐标系错：`uinput-touch` 只认 `VS_W/VS_H` 环境变量（默认 1904×3042 竖屏），命令行 W/H 被静默忽略 ⇒ 逻辑坐标点全落偏（实测意图 (560,405) 落到 (365.9,3.47)）** | [849](sessions/849-device-ctl-tap坐标系错-uinput-touch只认VS_W环境变量.md) <!-- created=2026-12-06, last=2026-12-06 --> |
