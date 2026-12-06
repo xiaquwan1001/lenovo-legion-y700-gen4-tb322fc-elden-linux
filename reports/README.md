@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1214
+- 报告总数：1215
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -118,6 +118,7 @@
 | `t36` | 3 | `t36-e2e-20261202-b.md` |
 | `t55` | 3 | `t55-backspace-regression-20261203.md` |
 | `t57` | 3 | `t57-mounts-next-experiment-20261130.md` |
+| `t80` | 3 | `t80-a11y-click-r36-20261206.md` |
 | `t9` | 3 | `t9-sampler-restored-20261121.md` |
 | `t98` | 3 | `t98-device-acceptance-20261203.md` |
 | `tablet` | 3 | `tablet-night-runner-dryrun-20261031.md` |
@@ -163,7 +164,6 @@
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
 | `t58` | 2 | `t58-miss2-20261130.md` |
-| `t80` | 2 | `t80-tool-gaps-20261204.md` |
 | `t81` | 2 | `t81-deploy-put-20261130.md` |
 | `t85` | 2 | `t85-xdg-nav-prototype-20261201.md` |
 | `t86` | 2 | `t86-nt36536-v3-20261203.md` |
@@ -1599,6 +1599,12 @@
 - `t57-r0-selinux-refuted-20261130.md` — T57 R0 实测：AppSealing 判定线程**完全不看 SELinux**，唯一脏输入就是 mounts 文本（2026-11-30，设备只读 tracing）
 - `t57-r1-mounts-20261130.md` — T57 R1 实测：mounts 文本被洗干净后 AppSealing 照杀 ⇒ **mounts 被排除**（2026-11-30，设备写操作，已回滚）
 
+## `t80`（3）
+
+- `t80-a11y-click-r36-20261206.md` — T80 两条工具缺口：上机验收 + `a11y-click` 坐标系闸（第三十六轮 lane T80，2026-12-06 19:3x–20:0x CST）
+- `t80-tool-gaps-20261204.md` — T80 工具缺口实现（lane D，2026-12-04 06:0x CST，宿主侧离线）
+- `t80-atspi-pilot-20261203.md` — T80 AT-SPI 语义点选试点（2026-12-03 13:0x CST，设备上机）
+
 ## `t9`（3）
 
 - `t9-sampler-restored-20261121.md` — T9 资源采样器在重建根后消失 —— 本轮恢复 + 固化 + 首条真数据
@@ -1827,11 +1833,6 @@
 
 - `t58-miss2-20261130.md` — T58 工单 S — 销掉 `deploy-desktop-shell.sh --check` 的两处存量 MISS（2026-11-30）
 - `t58-voice-rtf-partial-20261130.md` — T58 二阶段 —— 端侧 RTF 优化候选 + 「真 partial」可行性判定（2026-11-30，主机侧 lane）
-
-## `t80`（2）
-
-- `t80-tool-gaps-20261204.md` — T80 工具缺口实现（lane D，2026-12-04 06:0x CST，宿主侧离线）
-- `t80-atspi-pilot-20261203.md` — T80 AT-SPI 语义点选试点（2026-12-03 13:0x CST，设备上机）
 
 ## `t81`（2）
 

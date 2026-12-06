@@ -33,7 +33,7 @@
 | **T77** | ✅ 入口已恢复（应用网格 Feedback → Haptic strength）；余 = 两份重复 .desktop | `TASKS/next/T77.md` |
 | **T78** | ✅ 已上机 pms 0.55.0-elden1；面板实测正常；余 = 震动手感调校 | `TASKS/next/T78.md` |
 | **T79** | 🟡 5 件已落地、投递已复核（`p-m-s#143` / `stevia!344` / `phosh!2005`）；余 = `phoc#125` 搬运 | `TASKS/next/T79.md` |
-| **T80** | 🟡 `device-ctl` + `device-regression` 已落地；余 = 撕屏取证/音色听感（归人）+ 两条工具缺口 | `TASKS/next/T80.md` |
+| **T80** | 🟡 两条工具缺口**已上机验收**（`kill-by-name` 真杀+零命中不假绿；`a11y-click` 加 `--origin` 闸，缺则 rc=7 拒点）；余 = 撕屏取证/音色听感（归人；`TASKS/HUMAN.md` H7） | `TASKS/next/T80.md` |
 | **T81** | ✅ 2026-11-30 结项（四处裸 `scp` 全切 `put`；MISS=0，两处阴性对照成立） | `TASKS/next/T81.md` |
 | **T82** | 🟡 台账 45 行已按可修性重分档；3 枚 binding 已实发（2 被拒）、6 枚 examples 排序补丁走 `patches/local/` | `TASKS/next/T82.md` |
 | **T83** | 🟡 零成本 3 件已备件（只 dry-run）；余 = 设备窗 + haptic/ACF 自造 | `TASKS/next/T83.md` |

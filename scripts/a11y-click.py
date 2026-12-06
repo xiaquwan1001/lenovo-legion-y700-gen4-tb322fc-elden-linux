@@ -3,29 +3,38 @@
 
 Why (T80, reports/t80-atspi-pilot-20261203.md §2/§3): `a11y-act` fires AT-SPI actions, but GTK4 list
 rows expose none (PITFALLS #799) and non-phosh windows are refused by its whitelist. Those nodes still
-report real `Component.GetExtents(SCREEN)` rectangles, so the fallback for "activate the row named X"
-is: name → extents → centre → `device-ctl tap X Y` (one pointer event, in the device-lock discipline).
+report `Component.GetExtents` rectangles, so the fallback for "activate the row named X" is:
+name → extents → centre → `device-ctl tap X Y` (one pointer event, in the device-lock discipline).
+
+**坐标系（2026-12-06 上机实测，PITFALLS #861）**：Wayland 客户端拿不到自己在屏幕上的位置，所以 AT-SPI
+extents 是**窗口/表面相对**的，不是屏幕坐标：`phosh-mobile-settings` 报 `[0,0,800,576]` 而实际渲染在逻辑
+~(53..106, 29..35)；GTK4 子节点的 x/y 甚至恒为 0（`elden-osk-flow-target` 的 text box 报 `[0,0,868,34]`，
+真实中心 = 逻辑 (506,316)）。因此**必须**用 `--origin DX,DY` 声明目标窗口左上角的逻辑屏幕坐标；
+缺它就 rc=7 拒绝，绝不按「extents 就是屏幕坐标」盲点。
 
 Input = the node list printed by `scripts/atspi-probe.sh --list --json` (the single AT-SPI
 implementation; `device-ctl a11y-dump` wraps the same script). `--nodes-json FILE|-` takes a saved
 dump and `--selftest` uses synthetic samples, so both work with no device at all.
 
 usage:
-  scripts/a11y-click.py NAME [--app APP] [--role ROLE] [--apply]
-  scripts/a11y-click.py NAME [--app APP] --dry-run        # print the commands, touch nothing
-  scripts/a11y-click.py NAME --nodes-json dump.json       # offline: rank a saved dump
+  scripts/a11y-click.py NAME --origin DX,DY [--app APP] [--role ROLE] [--apply]
+  scripts/a11y-click.py NAME --origin DX,DY --dry-run     # print the commands, touch nothing
+  scripts/a11y-click.py NAME --origin 0,0 --nodes-json dump.json   # offline: rank a saved dump
   scripts/a11y-click.py --selftest                        # synthetic samples, no device
 
+`--origin DX,DY` = 目标 surface 左上角的逻辑屏幕坐标（满屏/最大化的 surface 就是 `0,0`）。
+
 Output: one `node:` line per name match, `SKIP:` (with a reason) for matches that cannot be tapped,
-then `tap X Y` for the first usable one. `--apply` additionally runs `<scripts/device-ctl> tap X Y`.
+then `tap X Y` (= origin + extents 中心). `--apply` additionally runs `<scripts/device-ctl> tap X Y`.
 
 Exit codes:
-  0  extents available (tap printed; really sent only with --apply)
-  1  probe or tap command failed
-  2  usage error
+  0  extents available 且已声明 origin（tap 行打印；真发只有 --apply）
+  1  probe 或 tap 命令失败
+  2  用法错误（含 `--origin` 格式非法、`--apply`+`--dry-run` 互斥）
   4  no node matched NAME (within --app/--role)
   5  propagated from atspi-probe: AT-SPI bus/registry unreachable
   6  matched, but no candidate has usable extents (phosh reports INT32_MIN; T80 §2.3)
+  7  坐标系未声明（缺 `--origin`）⇒ 拒绝点击，一次 tap 都不发（PITFALLS #861）
 """
 
 import argparse
@@ -65,10 +74,22 @@ def usable_extents(extents):
     return True, ""
 
 
-def centre(extents):
-    """Centre of an already-validated rectangle (integer pixel coordinates)."""
+def centre(extents, origin=(0, 0)):
+    """Centre of an already-validated rectangle, offset by the surface origin (logical screen px)."""
     x, y, w, h = (int(v) for v in extents)
-    return x + w // 2, y + h // 2
+    ox, oy = origin
+    return ox + x + w // 2, oy + y + h // 2
+
+
+def parse_origin(text):
+    """'DX,DY' → (int, int); raises ValueError with a user-facing reason."""
+    parts = text.replace(" ", ",").split(",")
+    if len(parts) != 2 or not all(p.strip() for p in parts):
+        raise ValueError("--origin 要写成 'DX,DY'（两个整数逻辑像素位移），拿到 %r" % (text,))
+    dx, dy = (int(p) for p in parts)
+    if dx < 0 or dy < 0:
+        raise ValueError("--origin 不许为负（%d,%d）：窗口原点不会在屏幕外" % (dx, dy))
+    return dx, dy
 
 
 def raw_extents(node):
@@ -152,6 +173,8 @@ def parse_args(argv):
     parser.add_argument("--role", default=None, help="restrict to one AT-SPI role name")
     parser.add_argument("--nodes-json", default=None,
                         help="read a saved `atspi-probe.sh --list --json` dump instead of the device ('-' = stdin)")
+    parser.add_argument("--origin", default=None, metavar="DX,DY",
+                        help="target surface 左上角的逻辑屏幕坐标（满屏 surface = '0,0'）；缺它就 rc=7 拒绝点")
     parser.add_argument("--apply", action="store_true", help="really run `device-ctl tap X Y`")
     parser.add_argument("--dry-run", action="store_true", help="print the commands, touch no device")
     parser.add_argument("--selftest", action="store_true", help="run the offline synthetic self-test")
@@ -175,6 +198,13 @@ def run(args):
     if args.apply and args.dry_run:
         sys.stderr.write("a11y-click: --apply 与 --dry-run 互斥（--dry-run 不碰设备）\n")
         return 2
+    origin = None
+    if args.origin is not None:
+        try:
+            origin = parse_origin(args.origin)
+        except ValueError as exc:
+            sys.stderr.write("a11y-click: %s\n" % exc)
+            return 2
     if args.nodes_json is not None:
         try:
             nodes = load_nodes(args.nodes_json)
@@ -206,7 +236,14 @@ def run(args):
                          % len(matched))
         return 6
 
-    x, y = centre(chosen["extents"])
+    if origin is None:
+        # PITFALLS #861：extents 是 surface 相对的，没有 origin 就没有屏幕坐标 —— 宁可拒绝也不盲点。
+        sys.stderr.write("a11y-click: 坐标系未声明（缺 --origin DX,DY）⇒ 拒绝点击（rc=7）。\n"
+                         "  Wayland 上 AT-SPI extents 是目标 surface 的相对坐标，不是屏幕坐标；\n"
+                         "  满屏/最大化 surface 传 --origin 0,0，否则传该窗口左上角的逻辑屏幕坐标。\n")
+        return 7
+
+    x, y = centre(chosen["extents"], origin)
     print("tap %d %d" % (x, y))
     tap = build_tap_argv(x, y)
     if not args.apply:
@@ -269,9 +306,20 @@ def selftest():
                         break
             cases.append((label, ok, detail, text))
 
-        # ① 第三方 app 的 group 行有真 extents ⇒ 中心点 = (0+634//2, 200+96//2)
-        case("centre-int", ["Miui", "--nodes-json", dump], 0,
+        # ① 第三方 app 的 group 行有真 extents ⇒ 中心点 = (0+634//2, 200+96//2)（满屏 surface ⇒ origin 0,0）
+        case("centre-int", ["Miui", "--nodes-json", dump, "--origin", "0,0"], 0,
              needles=["tap 317 248", "extents=0,200,634,96"])
+        # ①' PITFALLS #861 的闸：缺 --origin ⇒ rc=7，**一条 tap 都不发**（不许盲点）
+        case("origin-missing-rc7", ["Miui", "--nodes-json", dump], 7,
+             needles=["坐标系未声明", "rc=7"], forbids=["tap ", "add --apply"])
+        # ①'' --origin 是位移不是替代：中心点 = origin + extents 中心（±1 内即整数算术正确）
+        case("origin-offset-centre", ["Miui", "--nodes-json", dump, "--origin", "100,50"], 0,
+             needles=["tap 417 298"])
+        # ①''' --origin 格式非法（只给一个数 / 负数）⇒ 用法错 rc=2
+        case("origin-format-rc2", ["Miui", "--nodes-json", dump, "--origin", "1"], 2,
+             needles=["--origin 要写成"])
+        case("origin-negative-rc2", ["Miui", "--nodes-json", dump, "--origin=-1,0"], 2,
+             needles=["不许为负"])
         # ② phosh 的节点（INT32_MIN 哨兵 / 真负坐标）必须如实 SKIP，不是点 (0,0)
         case("int32min-skip", ["图标", "--nodes-json", dump], 6,
              needles=["SKIP", "INT32_MIN", "坐标越界"], forbids=["tap "])
@@ -288,7 +336,7 @@ def selftest():
         # ⑥ depth 0 应用伪节点不是可点目标
         case("depth0-excluded", ["移动设备设置", "--nodes-json", dump], 4)
         # ⑦ 默认不点（无 --apply）；--apply 的 argv 形状固定
-        case("plan-only", ["123", "--nodes-json", dump], 0,
+        case("plan-only", ["123", "--nodes-json", dump, "--origin", "0,0"], 0,
              needles=["tap 120 1240", "add --apply"])
         tap = build_tap_argv(317, 248)
         cases.append(("tap-argv", tap == [DEVICE_CTL, "tap", "317", "248"],
@@ -302,6 +350,9 @@ def selftest():
         case("dry-run-no-probe", ["Miui", "--dry-run"], 0,
              needles=["atspi-probe.sh", "--json"])
         cases.append(("dry-run-probe-calls", PROBE_CALLS == before,
+                      "PROBE_CALLS %d -> %d" % (before, PROBE_CALLS), ""))
+        # ①'''' 走 --origin 的离线路径不调 probe（仍是纯算术）
+        cases.append(("origin-no-probe", PROBE_CALLS == before,
                       "PROBE_CALLS %d -> %d" % (before, PROBE_CALLS), ""))
         case("apply-dry-run-conflict", ["Miui", "--apply", "--dry-run"], 2,
              needles=["互斥"])
