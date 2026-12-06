@@ -126,3 +126,51 @@ cfab5662737cc50d	-	-	[Low] 判真；v4 的 description 只写硬件事实（WCN7
 a9b7c78c14946fc0	-	-	[Medium] 与 v3 的 e86698a3 同因；v4 一并修（fallback 时 firmware-name 必填）	2026-12-06
 9261504a34ea6c93	-	-	bluez.test.bot CI（无评级）：CheckPatch 1 warning = 新增文件需查 MAINTAINERS（机械提示）+ GitLint B1 = create mode 行 88>80（机械）。两者都只因『新建独立 schema 文件』产生；v4 折叠进 qcom,wcn7850-bt.yaml（不新增文件）后一并消失，无需单独修	2026-12-06
 b6500e92b001f890	-	-	bluez.test.bot CI on v2（无评级）：同一机械项（新增文件 ⇒ MAINTAINERS 提示 + gitlint create-mode 行 88>80）；v2 已被 v3/v4 取代，v4 不新增文件 ⇒ 消失	2026-12-06
+67f2a581ad315adc	-	-	[High] true-fixed：v17 0003 里 mux 选择挪到 pm_runtime_get_sync() 之后、且失败不再 goto out（只 dev_err+计数后继续 set_prtcap），故无「未取引用就 put」路径。指针 patches/upstream/dwc3-v17-20261130/v17-0003 §__dwc3_set_mode	2026-12-06
+c576ba261fd41bd4	-	-	[High] true-fixed：v17 0003 用 mux_control_select()（GPIO 路径已废），失败时写 active_port=-1 后继续执行 dwc3_set_prtcap()，注释明写「A failure here must not abort the mode change half-way」⇒ current_dr_role 不再留旧值、不会二次 exit	2026-12-06
+da07a19c098a2c29	-	-	[High] true-fixed：v17 0003 全文已无 flush_work()（grep flush_work patches/upstream/dwc3-v17-*/ = 0 命中），角色切换改成 mux_control_select() 的睡眠等待 + 异步 queue_work ⇒ suspend 期不再阻塞	2026-12-06
+0b7a73f6c3511ef4	-	-	[High] true-open：真 bug，v7.4-rc3 的 _dpu_crtc_get_gc_lut() 仍按 PGC_TBL_LEN 无条件读（dpu_crtc.c:831），上游未修；修法已在飞 = [PATCH v2] reject undersized gamma LUT blobs（2026-11-17 投，MID 20261117052046.32092-1，2026-11-29 ping）⇒ 归 M2/P3，等 review，不另做	2026-12-06
+efad3fde2738e630	-	-	[High] true-open：真 bug，v7.4-rc3 的 dpu_crtc_atomic_begin()→_dpu_crtc_setup_cp_blocks() 里 kzalloc_obj(*gc_lut)（dpu_crtc.c:886/931）在 atomic 上下文；最小修法 = atomic_check 里把 LUT 打包进 crtc state（或 crtc 初始化时一次分配），atomic_begin 只拷寄存器；属 M2 线新单枚（未备料），本轮不修	2026-12-06
+dde8ce3e54bb6c4b	-	-	[High] true-fixed：v3 0004 把 __csid_{aup,rup}_update() 改成「写完即清位」（patch:209/219/237/247），CAMSS_INIT_BUF_COUNT 的逐流写不再重发陈旧 RUP/AUP	2026-12-06
+eb82b5920858b881	-	-	[High] true-fixed：v3 0005 在 csid_configure_stream() 里 mask |= INFO_CAMIF_SOF|INFO_RUP_DONE（patch:49-52）⇒ csid_isr() 的 clear 分支可达；2026-10-28 上机双摄 90/90、错误 0→0（reports/m4-sashiko-triage-20261028.md §5）	2026-12-06
+4e1b1fe50784bacd	-	-	[High] true-fixed：v3 0004 `dt_id = port & 0x03`（patch:349），对齐上游 gen3 ad136e52634d 写法；原 vc=0 恒 0 的问题消失	2026-12-06
+5d3bebde31debacf	-	-	[High] false-positive（对本系列）：命中代码是 pristine 7.3.6 就有的 csid_set_stream() need_vc_update 门（camss-csid.c:775），非 patch 9（纯 DTS）引入；停流有 csid_set_power(0)+下次 power(1) 置位的兜底。判据=reports/m4-sashiko-triage-20261028.md F7；若真要改成独立 camss 修复线	2026-12-06
+eec47be03c1467ff	-	-	[High] true-fixed：elden-dts v8–v10 的 2/2 已先 enable &gpi_dma2(128) 与 &qupv3_2(132) 再 &i2c10(136)（archive/topics/patches-upstream/elden-dts-v10-20261126/v10-0002）；本 High 是 2026-10-28 wl2868c-v3 那代板件的状态	2026-12-06
+a617e4c8b20ebdf2	-	-	[High] true-fixed：wl2868c v5（2026-11-02）把 cci1_1 的 pin 从 gpio119/120 改成 gpio111/164 并在 commit 里点名 cci2 pads（archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0003:13-15,177,192）；后续 elden-dts 干脆只描述 cci0/cci1 bus0（daily DTS 无 cci1_1 节点）	2026-12-06
+7b6dbd8203789d52	-	-	[-] lkp W=1 真警告（core.c:171 mux_role set but not used），v17 0003 已无该局部变量（grep mux_role = 只有 dwc3_mux_role_set/get 函数名）⇒ 已消失；非缺陷，登记即清	2026-12-06
+818971978c3b38ca	-	-	[Medium] true-fixed：v17 1/3 用 graph.yaml port-base + unevaluatedProperties:false，endpoint@0/1 各自 required [usb-role-switch, mux-state]，endpoint 与<0x2..>都被禁（v17-0001 patch:60-98）	2026-12-06
+219180427d74517a	-	-	[Medium] true-fixed：v17 1/3 把 hs-port 形状改成 '^endpoint@[01]$' + patternProperties 负向排除（同上位置），v7 那种 hs-port endpoint pattern 已不存在	2026-12-06
+d16c7e7c280d6143	-	-	[Medium] true-fixed：v17 1/3 不再有 port@2（mux 用标准 mux-controls 属性，不建模成 graph port），顶层只有 port@0/port@1	2026-12-06
+41a52e901edbe662	-	-	[Low] true-fixed：同上——v17 1/3 弃 port@2 建模，改 port@0 下的 endpoint@0/1 + mux-controls，本 Low 随之消失	2026-12-06
+70978312a716b93b	-	-	[Medium] true-open：usb-psy-name（按名字查 power supply 的 string 属性）确未进 v17（grep usb-psy-name v17 = 0）；该枚现只活在 T82 草稿 board-dts-conformance-20261201/0004（draft，不投）。若再发须改 phandle 或写明理由 ⇒ 归 T82	2026-12-06
+abcb3b5d160e378e	-	-	[Medium] false-positive（判据不成立/设计取向）：v17 1/3 正文已给依据「一条被 mux 的数据流在该 port 的 OF graph 里就是一个 endpoint，不是独立 port」（v17-0001:12-15），维护者未反对；无 binding 规则禁止	2026-12-06
+06cff8dd5603c882	-	-	[Medium] true-fixed：v17 0003 用 port->seq = ++mux->seq + dwc3_role_mux_pick() 实现「最早请求者赢」（patch:415-423），不再是「port0 优先」的静态选择	2026-12-06
+fd0adc4f7f40de2e	-	-	[Medium] true-fixed：willsemi,wl2868c binding 由独立 wl2868c 系列提供且已进 regulator.git for-7.5 + linux-next（84e67d2ee13f），本系列不再需要自带 schema	2026-12-06
+4f916c5cae22eb2e	-	-	[Medium] false-positive（范围外且已被接受）：板 DTS 不声称可独立启动，v10 cover 有专节「Not described, not claimed」，Krzysztof 对 1/2 给了 Acked-by；同 reports/bot-review-backlog-triage-20261202.md #17 口径	2026-12-06
+1fce9953270cbc7c	-	-	[Medium] true-fixed：v4 0002 把 AW86938_PLAYCFG1_BST_MODE_MASK 从 GENMASK(5,5) 放宽到 GENMASK(6,5)（v4-0002 patch:27-28），1-bit 掩码问题消失	2026-12-06
+b23647d21e27a60d	-	-	[Medium] true-fixed：v4 0006 用 devm_add_action_or_reset(haptics->dev, aw86927_reset, haptics)（v4-0006 patch:146,174），reset 走 devres；v4 已于 2026-11-24 实投	2026-12-06
+b9ae7bf715155c0c	-	-	[Medium] true-fixed：v3 0001/cover 已改成「three full and two lite CSIDs, six CSIPHY, three full and two lite VFEs, three CSITPGs」（v3-0000:5-6）	2026-12-06
+9d37ad75c4d392af	-	-	[Medium] true-fixed：v3 0005 在 vfe_buf_done() 里消费后 output->frame_started=false（patch:137-143）并另处清零（154），sequence-1 下溢分支随之修掉	2026-12-06
+27f65f5a4749f658	-	-	[Medium] true-fixed：v3 cover「subscribe_event returns -ENOIOCTLCMD and the explicit unsubscribe_event op is dropped」（v3-0000 Changes in v2 段）⇒ 三态对齐	2026-12-06
+c9a8410e07b7aa8e	-	-	[Medium] true-open：v3 里 0002 仍是 0x54、0004 再改成 0x00（v3-0002:77/100/123/146 vs v3-0004:582-610），而 0002 提交信息仍写「clock lane at 0xc00」（表里是 0x0e00）；且 CSIPHY_SKEW_CAL 在 csiphy_gen2_config_lanes() 里 continue 不写硬件 ⇒ 眼下 no-op。修法=统一成一处并改 message；属 camss v3（未投）文案项	2026-12-06
+08d36587553fdc5f	-	-	[Medium] false-positive（既有上游同形，非本系列引入）：三影子位的无锁 RMW 与 camss-csid-gen3.c 一字不差同模式；v3 已给 980 加 reg_update_lock，老代不并进来（v3-0004 patch:209-268 + cover）	2026-12-06
+bc9cce62f94eebb8	-	-	[Medium] false-positive（同上）：v3 0004 已加 spinlock_t reg_update_lock 把三条命令路径与 ISR 串起来；未改的是 gen2/gen3/680（另开线）	2026-12-06
+fc4f511119d35814	-	-	[Medium] false-positive（同上）：vfe_reg_update()→camss_reg_update()→csid->res->hw_ops->reg_update 已进同一把 reg_update_lock（reports/m4-camss-series-20261029-v3/README.md 表第 3 行）	2026-12-06
+58d3efe5e60632c6	-	-	[Medium] false-positive（同上）：与 fc4f5111 同一条结论的另一封（vfe_reg_update vs csid_isr），处置同	2026-12-06
+85e4f65ca7c766d0	-	-	[Medium] true-fixed：出的板件系列（elden-dts v8–v10 2/2）已不含摄像头/镜头节点（grep cci/s5kjns/gt9764 = 0），这两个 compatible 的登记问题随节点一并出列；binding 本体走 M4-1 两枚	2026-12-06
+89ab9664659371ae	-	-	[Medium] true-fixed：同上（同一封的另一条：undocumented compatibles + incomplete sensor nodes）	2026-12-06
+ca1f8a81a279f37f	-	-	[Medium] false-positive（范围外且已被接受）：同 4f916c5c——板 DTS 不声称启动基础设施，v10 cover 专节声明，维护者 Acked 1/2	2026-12-06
+ad8ad62e83b4e8d1	-	-	[Medium] true-fixed：bus1 节点与 pinctrl 在后续版本一并出列（daily/v10 DTS 只有 cci0_0、cci1_0，无 cci*_1 状态），不再有「disabled 却占 pin」	2026-12-06
+490567b906669a05	-	-	[Medium] true-fixed：同上（同一结论的另一封）——v5 起 cci bus1 的 pin 组只留给真正 enable 的节点，后续 elden-dts 直接删掉 bus1 描述	2026-12-06
+e96bd28045553020	-	-	[Medium] true-fixed：v10 起 wl2868c_probe() 只在 value & WL2868C_SYS_ENABLE 时播种 chip->enabled（v12-0002 patch:384-385）；v9 还是无条件播种	2026-12-06
+5f9ea72354469be6	-	-	[Medium] true-fixed：v9 起 devm_regulator_get_enable("vsys") 提到 reset 动作之前（cover「vsys supply is enabled for as long as the driver is bound, before…」，v9-0002:284），v12 同	2026-12-06
+35a2790560daad18	-	-	[Medium] true-fixed：同 5f9ea723——v12 里 get_enable_optional(vsys) 在 291、reset 的 devm_add_action_or_reset 在 343 ⇒ 先上电后解复位	2026-12-06
+b446909fcfad792f	-	-	[Medium] true-fixed：v10 起同时 devm_regulator_get_enable_optional("vsys") 与 ("vin7")（v12-0002:291/295），vin7 供电的板子控制逻辑也有电	2026-12-06
+b2ac28bf20050f68	-	-	[Medium] true-fixed：同上（同一封的另一条：handle vin7-supply for control logic）	2026-12-06
+5e7b02707983f1ad	-	-	[Medium] true-fixed：同 e96bd280——SYS_EN 门控后，probe 不再把 firmware 预置的 LDO 位当成已使能，首个 enable() 不会顺带点亮预置输出	2026-12-06
+17fc56f36366ec51	-	-	[Low] true-fixed：系列已拆开——binding+driver 留 wl2868c 系列、SoC/板 DTS 与 qcom.yaml 进 elden-dts 1/2+2/2，不再一枚混三层	2026-12-06
+f54b16fc2b879045	-	-	[Low] true-fixed：qcom.yaml（lenovo,elden compatible）已移出 wl2868c 系列、进 elden-dts 1/2（v10-0001），本 Low 消失	2026-12-06
+d53629c9c9ecd366	-	-	[Low] true-fixed：bus1 disablement/pinctrl/order 三项随 later 版本出列（daily/v10 DTS 只描述 cci0_0 与 cci1_0）	2026-12-06
+cabd6c7c7f45caf2	-	-	[Low] true-fixed：现存 DTS 的 CCI pinctrl 节点只剩 cci0_0/cci1_0 两组且按字母序（daily sm8750-lenovo-elden.dts:2782/2805）	2026-12-06
+ccae275f247196f9	-	-	[Low] true-fixed：v12 0001 的 examples 里已无额外 provider 节点（只有 i2c{} + pmic@2f），并按同一条建议补了 vin12-supply（v12-0001:127）；剩下的 vreg_vsys 只是孤立 example 里的悬空 label，属常规写法	2026-12-06
+ca30027e18901a18	-	-	[Low] true-fixed：v12 0001 的 MAINTAINERS 段只登记 yaml 路径（v12-0001:143-149），drivers/regulator/wl2868c-regulator.c 放到驱动那枚再登记	2026-12-06
