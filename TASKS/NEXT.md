@@ -26,7 +26,7 @@
 | **T108** | **前提被推翻并收口**：ATL 输入无 ABI 缺陷（App 只用 `AMotionEvent_*`/`AInputEvent_*` 访问器）；同轮音频改判 **audible** | `reports/atl-input-r25-20261205.md` · `scripts/atl-audio-probe.sh` |
 | **T105** | ATL 线在跑：默认档 5 枚全 `5-window ran_ok`、真墙①②③已跨过；剩 Unity `0xd8`（守卫只改死法、不改寿命） | `TASKS/next/T105.md` · `reports/atl-capability-r22-20261205.md` |
 | **T57** | limbus/AppSealing：属性面 + 三键 + `libbinder` 内容面 + syscall 面都取到证，**仍未给「如何过」**；syscall 面判「未观测通道命中」 | `TASKS/next/T57.md` · `reports/limbus-syscall-r24-20261205.md` |
-| **WCN7861（D14）** | **v3 冻结不发**（2026-12-05 维护者 Krzysztof Kozlowski 点名「同日多版」；解冻三条件见其 README）；频率已成硬门（G8/rate_gate/门 2） | `patches/upstream/wcn7861-bt-v3-20261205/` · `reports/wcn7861-bt-ci-20261205.md` · `reports/comm-lane-r34-20261206.md`（第三十四轮通信 lane：Krzysztof 对 v2 的实质技术质询仍未答、sashiko `[Medium]` 灌错固件） |
+| **WCN7861（D14）** | **v3 冻结不发**（2026-12-05 维护者 Krzysztof Kozlowski 点名「同日多版」；解冻三条件见其 README）；频率已成硬门（G8/rate_gate/门 2） | `patches/upstream/wcn7861-bt-v3-20261205/` · `reports/wcn7861-bt-ci-20261205.md` · `reports/comm-lane-r34-20261206.md`（通信 lane：质询未答、sashiko `[Medium]` 灌错固件）· `reports/wcn7861-reply-draft-r34-20261206.md`（第三十四轮：答复稿结论=可复用 wcn7850 compatible，v4 只改 binding，风格门 GREEN，未发） |
 | **T82** | binding 台账按可修性重分档 45 行；6 枚 `examples:` 排序补丁走 `patches/local/`（不进上游） | `TASKS/next/T82.md` · `reports/t82-binding-batch-r24-20261205.md` |
 | **D10 / bot 两面** | 常设：窗 3h47m 人类增量 0；`scripts/mailctl.py` 的 IMAP SEARCH `OR` 真 bug 已修（selftest 9→23） | `TASKS/dim/D10.md` · `reports/mailctl-search-fix-20261205.md` |
 

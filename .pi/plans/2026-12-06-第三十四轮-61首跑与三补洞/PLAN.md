@@ -23,3 +23,5 @@
 2. **b2b 复现观察**：只在真复现时取 `out/*/serial-window*.log` + `/root/*apply*.log`；没有 shutdown/panic 标记 ⇒ 按 `~/hw-stability/AGENTS.md` 走硬件面。
 3. **bot-review MID 台账**：`python3 scripts/bot-review-check.py --series-dir patches/upstream` 现报 26 个系列「取不到任何 MID」⇒ 在飞系列（wcn7861-bt-v3、m8-mdss-v6、elden-dts-v10-delta、dwc3-v17、battmgr-sdp-v17…）缺 `logs/sent-*`/SENT.md 的 MID 记录，补台账后才能机检机器人评审。
 4. **`droidloom-package-helper setup`** 是否在升级末尾恢复（产品决策；`--from-recipe` 是最小修法）。
+5. **旧代次脚本收敛**：`droidloom-57/58/59-upgrade.sh` 仍是旧判据（`primary_ready`/`judge1` 假绿）且**没有** `merge_cell_overrides`/`cell.json` 回滚（`grep -c merge_cell_overrides` = 0）
+   ⇒ 要么把 #852/#854/#858 三处修一并回植，要么在 61 转正后标记退役（否则将来用它们升级会重演 b2a/假绿）。
