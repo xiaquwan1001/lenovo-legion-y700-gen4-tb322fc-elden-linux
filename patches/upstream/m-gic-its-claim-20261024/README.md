@@ -1,6 +1,8 @@
 # m-gic-its-claim-20261024 — irqchip/gic-v3-its：kexec 继承 LPI 表要「认领」而不是「重来」
 
 > 状态：**已投递（2026-10-24，用户批准）** `<20261024075856.835932-1-xiaqinghuan@mail.ustc.edu.cn>`；`/lkml/` 与 `/linux-arm-kernel/` 均已归档
+> **★2026-10-26 已撤回（M9 结项）：Marc Zyngier 判「nothing works at all」+「way too late」** ⇒ 本目录只作历史留档，**不再 ping、不再投**（撤回依据 `TASKS/UPSTREAM.md` M9 / M9-收口 行；撤回回信见该行）。
+> **★2026-12-06 更正（R1 判读）**：本文件第 42 行那个 `20261024073343.795643-1-…` 是**投递 dry-run 预生成**的 Message-ID，**不是实发 MID**（实发 MID = 上面那一枚，`reports/bot-review-class-c-r37-20261206.md` §1.9 给了 lore 200/404 两发读数）。
 > 关联：`reports/kexec-target-boots-20261024.md` §7/§8、`TASKS/sessions/2026-10-24-kexec-its-lpi-claim.md`、`PITFALLS #378/#379`
 
 ## 0. 一句话

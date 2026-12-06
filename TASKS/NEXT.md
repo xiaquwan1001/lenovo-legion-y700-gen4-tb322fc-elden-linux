@@ -100,7 +100,7 @@
 |---|---|---|---|
 | — | **已收口 48 项（前批 29 + 本批 19：T6、T38、T46–T48、T50、T52–T55、T59、T61–T66、T68）原文逐字下沉** | ✅ | `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` |
 | **T55** | droidloom 里 OSK 退格失效 | ✅ **2026-12-03 用户真机验收三条全过**（Android `⌫` 删、Android `Enter` 生效、桌面 foot `⌫` 仍删）。根因 = OSK 编辑键发 vk 私有顺序码 174（`PITFALLS #826`）；修件 `bc9f7ed0…` 在机 | `TASKS/next/T55.md`、`reports/t55-fixb-device-20261203.md` |
-| **T7** | 上游 DTS v10 在飞（v11 仅 cover 备料） | 🟡 **判据更新（2026-12-06 D10 现查）**：v10 `1/2` 已 Applied（`65f5541`）、板级 DTS 本体也已 Applied（`ca0eb21c`，内容是 **v7**）⇒ 「12-10 静默才 ping」**作废**；现未知量 = **v10 `2/2` delta 要不要发**（patchwork `15024580` 仍 `new`；先做完 `D12` 逐 hunk 比对，不得重投 v10）⇒ 放行见 `TASKS/HUMAN.md` H12 | `TASKS/next/T7.md` |
+| **T7** | 上游 DTS v10 在飞（v11 仅 cover 备料） | 🟡 **判据更新（2026-12-06 D10 现查）**：v10 `1/2` 已 Applied（`65f5541`）、板级 DTS 本体也已 Applied（`ca0eb21c`，内容是 **v7**）⇒ 「12-10 静默才 ping」**作废**；现未知量 = **v10 `2/2` delta 要不要发**（patchwork `15024580` 仍 `new`；先做完 `D12` 逐 hunk 比对，不得重投 v10）⇒ **12-06 14:04Z 已实发 delta**（`Result: 250`×2，MID `<20261206140441.3420706-1/-2>`，全账系列 `SENT.md`）⇒ 现只等归档/patchwork/评审 | `TASKS/next/T7.md` |
 | **T44** | droidloom 用户态「直接 Ubuntu 编译」立项 | ✅ **2026-12-05 用户验收通过**（真手指输入/Android ⌫/应用切换正常） | `TASKS/next/T44.md` |
 | **T49** | 宿主 OSK 数字键盘没有「切回 9 键」入口 | ✅ **2026-12-03 用户验收通过**（🌐 布局菜单 → `Keypad`；9 键入口常显补丁在机） | `TASKS/next/T49.md` |
 | **T51** | 自建原生 apk 包管理器 | ✅ **验收通过（12-03 机判+点选；12-05 用 `~/下载/elden-gui-test.apk` 实测 cell 内装/卸提示窗）** | `TASKS/next/T51.md` |

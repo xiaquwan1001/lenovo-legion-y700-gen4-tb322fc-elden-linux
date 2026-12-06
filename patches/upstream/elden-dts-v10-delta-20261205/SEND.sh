@@ -7,7 +7,7 @@
 #   bash SEND.sh --dry-run    # 追加 `git send-email --dry-run`
 #   bash SEND.sh --send       # 真发（须先过 send-approval --request/--approve + preflight）
 #
-# ★ 2026-12-05 本轮状态 = 只备料：--send 分支不允许执行（见 README「未发声明」）。
+# ★ 2026-12-06：--send 分支已接真发三道门（preflight receipt / 用户批准 / 频率门）；发后本目录出现 SENT.md ⇒ 再次 --send 被第 4 节拦住（防重投）。
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
 MODE=local
@@ -50,7 +50,7 @@ done
 [ "$(sed -n '/^Subject/,/^Qianhui Xu (1)/p' 0000-cover-letter.patch | wc -l)" -le 40 ] \
 	|| { echo "❌ cover 正文超过一页"; exit 1; }
 
-echo "== 4) 无 SENT 件（本轮只备料）"
+echo "== 4) 无 SENT 件（已发过则拒绝重跑 = 防重投）"
 compgen -G "SENT*" >/dev/null && { echo "❌ 出现 SENT 件"; exit 1; }
 compgen -G "sent/*" >/dev/null && { echo "❌ 出现 sent/ 件"; exit 1; }
 
@@ -76,6 +76,49 @@ if [ "$MODE" = dryrun ]; then
 	exit "$rc"
 fi
 
-echo "== 6) 真发 —— 本目录处于「只备料」状态，禁止 --send"
-echo "   流程：send-approval.sh --request --series . → 用户 --approve → send-preflight → 才允许重写本分支"
-exit 99
+echo "== 6) 真发门禁（preflight receipt → 用户二次核对批准 → 频率门）"
+REPO=$(git rev-parse --show-toplevel) || { echo "❌ 不在 git 仓库内"; exit 1; }
+SERIES=$(basename "$PWD")
+
+# ---- 门 0：preflight receipt（缺件 / 有 FAIL / 超过 24 h ⇒ 拒发）----
+PREFLIGHT_OK_LINE=$(grep -h "^PREFLIGHT_OK $SERIES " "$REPO"/reports/artifacts/send-preflight/"$SERIES"-*.txt 2>/dev/null | tail -1)
+[ -n "$PREFLIGHT_OK_LINE" ] || { echo "❌ 先跑 preflight：bash scripts/send-preflight.sh --series '$PWD' --send-sh '$PWD/SEND.sh'（无 PREFLIGHT_OK receipt）"; exit 1; }
+RECEIPT=$(echo "$PREFLIGHT_OK_LINE" | awk '{print $3}')
+grep -q 'VERDICT: FAIL' "$RECEIPT" && { echo "❌ receipt 有 VERDICT: FAIL ⇒ 拒发（$RECEIPT）"; exit 1; }
+TS=$(echo "$PREFLIGHT_OK_LINE" | awk '{print $4}')
+AGE=$(( $(date -u +%s) - $(date -u -d "${TS:0:8} ${TS:9:2}:${TS:11:2}:${TS:13:2}" +%s) ))
+[ "$AGE" -lt 86400 ] || { echo "❌ receipt 超过 24 h（age=${AGE}s）⇒ 重跑 preflight"; exit 1; }
+echo "  ✓ preflight receipt 绿且新鲜：$RECEIPT（age=${AGE}s）"
+
+# ---- 门 1：用户二次核对批准（approved 行 + 内容指纹一致）----
+APPROVAL_OUT=$(bash "$REPO/scripts/send-approval.sh" --status --series "$PWD" 2>&1); APPROVAL_RC=$?
+if [ "$APPROVAL_RC" -ne 0 ]; then
+	echo "❌ 未获用户二次核对批准（send-approval --status rc=$APPROVAL_RC）⇒ 拒发"
+	printf '%s\n' "$APPROVAL_OUT" | sed 's/^/  /'
+	exit 1
+fi
+echo "  ✓ 已批准且内容未变：$(printf '%s\n' "$APPROVAL_OUT" | grep '^fingerprint:' | head -1)"
+
+# ---- 门 2：发信频率（每人域 / 每列表 / 每系列族 每天 ≤1）----
+RATE_OUT=$(python3 "$REPO/scripts/send-rate.py" --check --from-send-sh "$PWD/SEND.sh" 2>&1); RATE_RC=$?
+printf '%s\n' "$RATE_OUT" | sed 's/^/  /'
+[ "$RATE_RC" -eq 0 ] || { echo "❌ 频率门拒（rc=$RATE_RC）⇒ 等下一个 UTC 日"; exit 1; }
+
+# ---- 门 3：凭据（#803：keyring 取不到就停，不盲目重试）----
+timeout -k 5 15 python3 -c 'import keyring,sys;sys.exit(0 if keyring.get_password("smtp","xiaqinghuan@mail.ustc.edu.cn") else 1)' \
+	|| { echo "❌ keyring 取不到 SMTP 密码（#803）⇒ 需解锁桌面会话后重跑"; exit 1; }
+echo "  ✓ keyring 可取"
+
+echo "== 7) 真发"
+SENT=logs/sent-$(date +%Y%m%dT%H%M%SZ).txt
+timeout -k 10 900 git send-email --confirm=never --no-annotate --no-chain-reply-to --thread \
+	--to="$TO" --cc="$CC" --suppress-cc=all --no-signed-off-cc --transfer-encoding=8bit \
+	"${PATCHES[@]}" > "$SENT" 2>&1
+rc=$?
+tail -8 "$SENT"
+n=$(grep -c 'Result: 250' "$SENT" || true)
+echo "  Result:250 × $n（期望 2）rc=$rc 日志=$SENT"
+[ "$rc" = 0 ] && [ "$n" -eq 2 ] || { echo "❌ 发送未绿 ⇒ 不要盲目重试（#803），报告原文"; exit 1; }
+python3 "$REPO/scripts/send-rate.py" --record --from-log "$SENT" --series "$SERIES" >/dev/null 2>&1 \
+	|| echo "  ⚠ 频率台账补记失败（下次 preflight G8 会从 $SENT 回填）"
+echo "→ 发完：① 写 SENT.md（每封 MID + Result）② lore t.mbox.gz 复核 ③ 更新 TASKS/HUMAN.md H12 与 TASKS/next/T7.md"

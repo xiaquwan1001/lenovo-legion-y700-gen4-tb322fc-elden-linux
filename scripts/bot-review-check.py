@@ -17,6 +17,12 @@
   * 频率（用户 2026-12-06 裁定）：同一系列 **≥30 min 才重扫**；`--series-dir` 全扫 ≈80 次 lore 请求，
     不要连跑。重扫用 `--cache-ttl 1800`，只扫真投过的系列（`logs/sent-*` / `SENT.md`）；
     只有 dry-run 的系列 = 「未投递」，不算「未核」。
+  * 「未投递」的两级判据（2026-12-06 第三十七轮 W1）：① 显式台账
+    `versions/bot-review-undelivered.tsv`（系列 / 证据文件:行 / 原话摘要 / 日期）——**每轮都校验**
+    该文件、该行号存在且该行仍含原话摘要、仍命中 `NOT_SENT_PATTERNS`，任一不成立 ⇒ 该行作废、
+    退回「未核」（fail-closed）；② 系列目录顶层 README/SEND/SENT/SEND.sh/GATES 里的自述原话。
+    只在「本轮没核到任何一封线程」时才走这两级：本地有 `logs/sent-*` 一类一手真发记录的系列
+    即使离线取不到，也照旧记「未核」——自述不许盖过真发记录。
   * MID 的第四来源（2026-12-06 加）：真发记录有一部分只落在 `out/mail-*/…`（`SENT.md`/`ping-*.txt`/
     `logs/*.txt`）而不是系列目录里 ⇒ `patch_mids()` 的头三个来源全落空、系列恒「未核」。
     第四来源必须**归属**才收：判据 a（本地定位：系列名或本系列独有的 Subject 3 连词，±10 行）、
@@ -49,6 +55,8 @@
                          **默认关闭**：不开这个开关时零 patchwork 请求、输出与改前逐行相同。
       --no-sent-records  关掉第 4 来源（`out/` 真发记录反查），复现改前行为
       --sent-mids <文件> 归属缓存（读+追加；默认 `versions/bot-review-sent-mids.tsv`）
+      --undelivered-ledger <文件> 「未投递」证据台账（默认 `versions/bot-review-undelivered.tsv`；
+                           每轮逐行校验证据文件:行，失效即退回「未核」）
       --lore-min-interval <秒>  lore 请求最小间隔（默认 1.0：候选多时必须串行限速）
       --key-migration-audit  只读审计：旧key→新key→系列→评级→状态（legacy-only = 迁移债）
       --migrate-keys [--write]  把 legacy-only 行机械迁进台账：**默认 dry-run 零写入**，
@@ -197,15 +205,96 @@ NOT_SENT_PATTERNS = [
     (re.compile(r"冻结不发|冻结"), "冻结"),
     (re.compile(r"只备料|仅备料"), "只备料"),
     (re.compile(r"exit\s+99"), "SEND.sh 硬拒（exit 99）"),
+    (re.compile(r"未真发"), "未真发"),
+    # 补丁头自己标 DRAFT（`Subject: [PATCH/DRAFT 1/1]`）：只在台账证据行上生效，
+    # 目录扫描的文件清单里没有 `.patch`，因此不会把「投过的 .patch」误伤。
+    (re.compile(r"\[[^\]]*DRAFT[^\]]*\]"), "PATCH 头 DRAFT"),
 ]
 
+UNDELIVERED_LEDGER_HEADER = "# 列（TAB）：系列目录<TAB>证据文件:行<TAB>原话摘要<TAB>登记日期"
 
-def not_sent_declaration(series_dir):
+
+def default_undelivered_ledger():
+    return os.path.join(REPO_ROOT, "versions", "bot-review-undelivered.tsv")
+
+
+def load_undelivered_ledger(path):
+    """读「系列自述未投递」台账 → [{series, file, line, where, quote, date}]。
+
+    行格式（TAB）：系列目录 / 证据文件:行 / 原话摘要 / 登记日期；`#` 开头与空行跳过。
+    坏行（缺列、行号不是整数、系列为空）直接跳过：台账坏了只能让证据变少，**不能**变成「未投递」。
+    """
+    rows = []
+    if not path or not os.path.exists(path):
+        return rows
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            s = line.rstrip("\n")
+            if not s.strip() or s.lstrip().startswith("#"):
+                continue
+            parts = s.split("\t")
+            if len(parts) < 3:
+                continue
+            series, where = parts[0].strip(), parts[1].strip()
+            m = re.match(r"^(.*):([0-9]+)$", where)
+            if not series or not m:
+                continue
+            rows.append({"series": os.path.basename(series.rstrip("/")),
+                         "file": m.group(1), "line": int(m.group(2)), "where": where,
+                         "quote": parts[2].strip(),
+                         "date": parts[3].strip() if len(parts) > 3 else ""})
+    return rows
+
+
+def ledger_evidence(row):
+    """校验台账一行证据**本轮仍成立** → (命中词, "文件:行")；不成立 → None（fail-closed）。
+
+    三件都要过：① 证据文件按原样 / 相对仓库根 / 相对当前目录能找到；② 行号在该文件范围内；
+    ③ 该行仍含台账记的「原话摘要」，且仍命中 `NOT_SENT_PATTERNS`。
+    任何一件不成立 = 证据被删/被改 ⇒ 调用方退回「未核」；台账不是口头承诺。
+    """
+    cands = [row["file"]]
+    if not os.path.isabs(row["file"]):
+        cands += [os.path.join(REPO_ROOT, row["file"]), os.path.join(os.getcwd(), row["file"])]
+    fp = next((p for p in cands if os.path.isfile(p)), None)
+    if fp is None:
+        return None
+    try:
+        with open(fp, encoding="utf-8", errors="replace") as f:
+            lines = f.read().splitlines()
+    except OSError:
+        return None
+    if not 1 <= row["line"] <= len(lines):
+        return None
+    line = lines[row["line"] - 1]
+    if row["quote"] and row["quote"] not in line:
+        return None
+    for rx, word in NOT_SENT_PATTERNS:
+        if rx.search(line):
+            return word, row["where"]
+    return None
+
+
+def not_sent_declaration(series_dir, ledger=None, err=None):
     """→ (命中词, 文件:行) 若该系列自述「没投过」；否则 None。
 
-    只读系列目录顶层的 README.md / SEND.md / SENT.md / SEND.sh（**不读 logs/**：
-    日志里出现「未投递」多是历史对比句，会误判）。命中第一处即返回。
+    两级，先台账后目录：
+      1. `versions/bot-review-undelivered.tsv` 里属于本系列的行 —— 必须过 `ledger_evidence()`
+         的文件/行/原话三项现存校验；校验不成立就打一行说明并继续看第 2 级（证据被删的台账行
+         不许把系列钉在「未投递」上）。
+      2. 系列目录顶层的 README.md / SEND.md / SENT.md / SEND.sh / GATES.md（**不读 logs/**：
+         日志里出现「未投递」多是历史对比句，会误判）。命中第一处即返回。
     """
+    base = os.path.basename(series_dir.rstrip("/"))
+    for row in ledger or ():
+        if row["series"] != base:
+            continue
+        got = ledger_evidence(row)
+        if got:
+            return got
+        if err is not None:
+            err.write("[未投递台账] %s 的证据本轮不成立（期望 %s 仍含「%s」）⇒ 该行作废\n"
+                      % (base, row["where"], row["quote"]))
     for fn in ("README.md", "SEND.md", "SENT.md", "SEND.sh", "GATES.md"):
         fp = os.path.join(series_dir, fn)
         if not os.path.isfile(fp):
@@ -219,6 +308,11 @@ def not_sent_declaration(series_dir):
         except OSError:
             continue
     return None
+
+
+# 一手真发记录的文件名形态（2026-12-06 实测四种）：`logs/sent-*.txt`（最老）、
+# `logs/40-sent.txt` / `40-sent.txt`（流水号前缀）、`*-sent.txt`、根目录 `0001-v2-sent.patch`。
+SENT_REC_NAME_RE = re.compile(r"(^sent-|[0-9-]sent\.|[-_]sent\.)", re.I)
 
 
 def patch_mids(series_dir, sent_records=None):
@@ -238,6 +332,7 @@ def patch_mids(series_dir, sent_records=None):
     2026-12-02 实测 ⇒ 只用 3 会得到 0 个 MID 并静默输出「没有机器人回复」（假绿）。
     """
     seen, mids = set(), []
+    _sent_name_re = SENT_REC_NAME_RE
 
     def add(src, mid):
         if mid not in seen:
@@ -248,7 +343,6 @@ def patch_mids(series_dir, sent_records=None):
     #   logs/sent-*.txt（最老）、logs/40-sent.txt / 40-sent.txt（流水号前缀）、
     #   *-sent.txt、以及根目录的 `0001-v2-sent.patch`（send-email 的日志被存成 .patch 名字）。
     # 旧实现只认 `logs/` 下 `sent-` 前缀 ⇒ 6 个系列明明有真发记录却被判「取不到 MID」（类 A）。
-    _sent_name_re = re.compile(r"(^sent-|[0-9-]sent\.|[-_]sent\.)", re.I)
     _cand = []
     for d in (series_dir, os.path.join(series_dir, "logs")):
         if not os.path.isdir(d):
@@ -821,45 +915,63 @@ def dedupe(findings):
 
 def scan(targets, cache, done_keys, cache_ttl=0, offline=False, http=None, err=None,
          record_files=None, sent_mids_path=None,
-         negative_ttl_days=SENT_MID_NEG_TTL_DAYS, today=None):
+         negative_ttl_days=SENT_MID_NEG_TTL_DAYS, today=None, undelivered_ledger=None):
     """扫一批目标目录；**任何一个系列取不到 MID/线程都只记「未核」并继续**。
 
-    返回 (findings, unverified, sources)。旧行为是第一个失败就 `return 2` 直接退出，
+    返回 (findings, unverified, sources, not_sent)。旧行为是第一个失败就 `return 2` 直接退出，
     2026-12-02 实测：`patches/upstream/ath12k-bdf-20261201` 排字母序第一 ⇒ 后面 50 个系列全未扫，
     stderr 只有一行，极易被读成「没事」。
 
     第 4 来源（`record_files` 非空时启用）：`build_sent_record_index()` 先在 `out/` 真发记录里捞候选
     （判据 a，本地），再逐条取线程确认 Subject（判据 b），取不到就不归属（判据 c）。
     归属/未归属的结论都落 `sent_mids_path` 的缓存，下一轮（窗口内）不再重复反查。
+
+    「未投递」判据（`undelivered_ledger` 非空时启用，默认就是仓内台账）：只在**本轮没核到任何一封**
+    时才走 `not_sent_declaration()`。三道护栏：① 台账行本轮要过文件/行/原话三项现存校验；
+    ② 系列自带一手真发记录（`SENT_REC_NAME_RE`）时自述无效、照旧记「未核」——自述不许盖过真发记录；
+    ③ 未投递不进 `unverified`（因此不参与 rc=2 的判断）。
     """
     err = err or sys.stderr
     findings, unverified, sources = [], [], {}
     not_sent = []
     today = today or datetime.date.today()
+    if undelivered_ledger is None:
+        undelivered_ledger = default_undelivered_ledger()
+    ledger_rows = (load_undelivered_ledger(undelivered_ledger)
+                   if isinstance(undelivered_ledger, str) else list(undelivered_ledger))
 
     def note(reason, target, detail=""):
         unverified.append({"target": target, "reason": reason, "detail": detail})
         err.write("未核 %s：%s%s（不是「没有机器人回复」）\n" %
                   (target, reason, ("；" + detail) if detail else ""))
 
+    def declare(target, decl):
+        # 未投递 ≠ 未核（2026-12-06 口径）：自述没投过是既定事实，不是「判据没成立」，
+        # 因此不进 unverified（不进 rc=2 的判据），单独一桶只为可读性打印。
+        not_sent.append({"target": target, "word": decl[0], "where": decl[1]})
+        err.write("未投递 %s：自述「%s」（%s）—— 不是未核，也不算没有机器人回复\n"
+                  % (target, decl[0], decl[1]))
+
     index = build_sent_record_index(targets, record_files) if record_files else {}
     cached = load_sent_mids(sent_mids_path)
     for t in targets:
         series = os.path.basename(t.rstrip("/"))
         tmids = patch_mids(t, sent_records=index.get(t) or [])
+        # 一手真发记录（系列自己的 logs/sent-* 等）：有它就绝不能被「自述未投递」盖掉。
+        # 文件名形态按 basename 判（patch_mids 的标签可能带 `logs/` 前缀）。
+        firsthand = any(not fn.startswith(SENT_REC_SRC + ":") and
+                        SENT_REC_NAME_RE.search(os.path.basename(fn))
+                        for fn, _ in tmids)
+        decl = not_sent_declaration(t, ledger_rows, err=err)
         if not tmids:
-            _decl = not_sent_declaration(t)
-            if _decl:
-                # 未投递 ≠ 未核（2026-12-06 口径）：自述没投过是既定事实，不是「判据没成立」，
-                # 因此不进 unverified（不进 rc=2 的判据），单独一桶只为可读性打印。
-                not_sent.append({"target": t, "word": _decl[0], "where": _decl[1]})
-                err.write("未投递 %s：自述「%s」（%s）—— 不是未核，也不算没有机器人回复\n"
-                          % (t, _decl[0], _decl[1]))
+            if decl:
+                declare(t, decl)
                 continue
             note("取不到任何 MID（系列目录无 logs/sent-*、.patch 无 Message-ID%s）"
                  % ("；`out/` 真发记录里也没有可归属的候选" if record_files else
                     "；第 4 来源已用 --no-sent-records 关掉"), t)
             continue
+        n_unv_before = len(unverified)
         scanned = noted = 0
         why_not = []
         for fn, mid in tmids:
@@ -900,10 +1012,20 @@ def scan(targets, cache, done_keys, cache_ttl=0, offline=False, http=None, err=N
                     err.write("[归属] %s mid=%s 依据=cache 出处=%s\n" % (t, mid, loc))
             scanned += 1
             findings += analyse_mbox(t, mid, raw, src, done_keys)
-        if not scanned and not noted:
+        if not scanned:
+            # 本轮一封线程都没核到：先看自述（台账 / 目录原话），且系列**没有一手真发记录**。
+            # 有真发记录 = 真投过，离线取不到只是判据没成立 ⇒ 仍记「未核」（fail-closed）。
+            if decl and not firsthand:
+                if unverified[n_unv_before:]:
+                    err.write("[未投递] %s：%d 条 MID/候选没取到（见上），但系列自述「%s」⇒ 按未投递计\n"
+                              % (t, len(unverified) - n_unv_before, decl[0]))
+                    del unverified[n_unv_before:]
+                declare(t, decl)
+                continue
             detail = ("；候选 %d 条全部没归成：%s" % (len(why_not), " ｜ ".join(why_not[:3]))) \
                 if why_not else ""
-            note("取不到任何可用 MID", t, detail)
+            if not noted:
+                note("取不到任何可用 MID", t, detail)
         elif why_not:
             err.write("[未归属] %s 另有 %d 条候选没归成：%s\n"
                       % (t, len(why_not), " ｜ ".join(why_not[:3])))
@@ -1406,6 +1528,88 @@ Sashiko has reviewed this 3-patch series and found no issues.
             len(unv_x) == 1 and not ns_x and unv_x[0]["reason"].startswith("取不到任何 MID"),
             (unv_x, ns_x))
 
+    # ---- 变异12（「未投递」台账：证据必须本轮现存，2026-12-06 第三十七轮 W1）----
+    # 台账一行 = 系列 / 证据文件:行 / 原话摘要；命中的前提是三件同时成立（文件在、行号在、原话在
+    # 且仍命中 NOT_SENT_PATTERNS）。证据被删/被改 ⇒ 退回「未核」（fail-closed），台账不能当口头承诺。
+    with tempfile.TemporaryDirectory() as root:
+        cache = os.path.join(root, "cache")
+        d_led = os.path.join(root, "ddd-ledgered")
+        os.makedirs(d_led, exist_ok=True)
+        open(os.path.join(d_led, "x.patch"), "w").write("Subject: [PATCH] x\n\n")
+        decl_fp = os.path.join(d_led, "NOTES.md")
+        open(decl_fp, "w").write("# 备料\n\n- 状态：**未投递**（等放行）\n")
+        led = os.path.join(root, "undelivered.tsv")
+        open(led, "w").write("ddd-ledgered\t%s:3\t**未投递**（等放行）\t2026-12-06\n" % decl_fp)
+        _f1, unv_led, _s1, ns_led = scan([d_led], cache, set(), http=_raises_http, err=_Sink(),
+                                         undelivered_ledger=led)
+        chk("变异12 ①台账命中且证据行现存 ⇒ 记未投递、不算未核",
+            not unv_led and len(ns_led) == 1 and ns_led[0]["where"].endswith("NOTES.md:3"),
+            (unv_led, ns_led))
+        chk("变异12 ①未投递时 rc 不为 2（既定事实，不是判据缺证据）",
+            rc_for([], unv_led) == 0, rc_for([], unv_led))
+        # ② 证据行被删（行号缩水、原话不在）⇒ 退回未核
+        open(decl_fp, "w").write("# 备料\n\n- 状态：已核定\n")
+        _f2, unv_led2, _s2, ns_led2 = scan([d_led], cache, set(), http=_raises_http, err=_Sink(),
+                                           undelivered_ledger=led)
+        chk("变异12 ②证据行被删 ⇒ 退回未核（台账不许变成口头承诺）",
+            len(unv_led2) == 1 and not ns_led2, (unv_led2, ns_led2))
+        # ③ 行号还在、原话被改 ⇒ 同样退回未核
+        open(decl_fp, "w").write("# 备料\n\n- 状态：**未投递**（已改口径）\n")
+        _f3, unv_led3, _s3, ns_led3 = scan([d_led], cache, set(), http=_raises_http, err=_Sink(),
+                                           undelivered_ledger=led)
+        chk("变异12 ③原话摘要对不上 ⇒ 退回未核",
+            len(unv_led3) == 1 and not ns_led3, (unv_led3, ns_led3))
+        # ④ 正面件：README 自述「未投递」（旧文未同步），但系列有真发记录且线程可读
+        #    ⇒ 照旧逐条扫出结论（自述/台账不许盖过真发记录）
+        d_pos = os.path.join(root, "eee-sent-with-stale-readme")
+        os.makedirs(os.path.join(d_pos, "logs"), exist_ok=True)
+        open(os.path.join(d_pos, "x.patch"), "w").write("Subject: [PATCH] demo: sent but stale README\n\n")
+        open(os.path.join(d_pos, "README.md"), "w").write(
+            "# 备料（**未投递**，旧文未同步）\n")
+        pos_mid = "20261206020202.222222-1-xiaqinghuan@mail.ustc.edu.cn"
+        open(os.path.join(d_pos, "logs", "sent-20261206T020202Z.txt"), "w").write(
+            "Message-ID: <%s>\n" % pos_mid)
+
+        def http_pos(url):
+            return gzip.compress(("""From 0000000000000000000000000000000000000002 Mon Sep 17 00:00:00 2001
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] demo: sent but stale README
+Message-ID: <sashiko-outbox-pos@kernel.org>
+
+- [Medium] demo: stale README must not hide a real thread
+""").encode())
+
+        f_pos, unv_pos, _s4, ns_pos = scan([d_pos], cache, set(), http=http_pos, err=_Sink(),
+                                           undelivered_ledger=led)
+        chk("变异12 ④正面件（有真发记录 + 线程可读）不被自述「未投递」误判",
+            len(f_pos) == 1 and not unv_pos and not ns_pos, (len(f_pos), unv_pos, ns_pos))
+        # ⑤ 反面：同上但线程取不到（离线）⇒ 仍记未核，不退回未投递
+        def http_down(url):
+            raise RuntimeError("empty body (curl rc=0, http=404)")
+
+        _f5, unv_led5, _s5, ns_led5 = scan([d_pos], cache, set(), http=http_down,
+                                           err=_Sink(), undelivered_ledger=led)
+        chk("变异12 ⑤有真发记录但取不到线程 ⇒ 仍是未核（自述不许盖过真发记录）",
+            len(unv_led5) == 1 and not ns_led5, (unv_led5, ns_led5))
+        # ⑥ 实战形状（2026-12-06 实测 4 个系列）：只有 `out/` 真发记录的**候选**、归属不上，
+        #    系列又自述未投递 ⇒ 也必须记未投递（旧代码只在「一条 MID 都没有」时才看自述）。
+        d_cand = os.path.join(root, "fff-unattributed-candidate")
+        os.makedirs(d_cand, exist_ok=True)
+        open(os.path.join(d_cand, "x.patch"), "w").write("Subject: [PATCH] zzz: unique candidate demo\n\n")
+        open(os.path.join(d_cand, "README.md"), "w").write("# 备料（**未投递**）\n")
+        rec_cand = os.path.join(root, "rec-cand.md")
+        open(rec_cand, "w").write(
+            "fff-unattributed-candidate\n"
+            "Message-ID: <20261206030303.333333-1-xiaqinghuan@mail.ustc.edu.cn>\n")
+
+        def http_cand(url):
+            raise RuntimeError("empty body (curl rc=0, http=404)")
+
+        _f6, unv_led6, _s6, ns_led6 = scan([d_cand], cache, set(), http=http_cand, err=_Sink(),
+                                           record_files=[rec_cand], undelivered_ledger=led)
+        chk("变异12 ⑥候选全部归属不上 + 自述未投递 ⇒ 记未投递（不被候选拖成未核）",
+            not unv_led6 and len(ns_led6) == 1, (unv_led6, ns_led6))
+
     # ---- 变异8（net_get 空 body 判定）：curl rc=0 但 body 空 ⇒ 报「empty body」而非「fetch failed rc=0」 ----
     # 旧代码 `rc!=0 or not stdout` 合并报错，把 204/静默关闭（传输成功无内容）误说成取失败。
     # 用假 subprocess.run 触发三种 rc=0 形状（离线，不真发请求）。
@@ -1869,6 +2073,10 @@ def main():
                                          "versions", "bot-review-sent-mids.tsv"),
                     help="归属缓存（读 + 追加；默认 versions/bot-review-sent-mids.tsv）："
                          "已归属的下一轮零反查，负缓存（依据 c:…）7 天后重试")
+    ap.add_argument("--undelivered-ledger", dest="undelivered_ledger", metavar="FILE",
+                    default=default_undelivered_ledger(),
+                    help="「未投递」证据台账（默认 versions/bot-review-undelivered.tsv）："
+                         "每轮逐行校验证据文件:行/原话是否仍存在，失效即退回「未核」")
     ap.add_argument("--lore-min-interval", type=float, default=1.0, metavar="SEC",
                     help="lore 请求的最小间隔秒数（默认 1.0：全扫 ≈110 条候选必须串行限速，"
                          "否则会碰 429）")
@@ -1955,7 +2163,8 @@ def main():
               % (len(record_files), os.path.relpath(a.sent_mids)), file=sys.stderr)
     f2, unv2, src2, not_sent = scan(targets, a.cache, done_keys, cache_ttl=a.cache_ttl,
                           offline=a.offline, record_files=record_files,
-                          sent_mids_path=a.sent_mids if a.sent_records else None)
+                          sent_mids_path=a.sent_mids if a.sent_records else None,
+                          undelivered_ledger=a.undelivered_ledger)
     all_f += f2
     unverified += unv2
     for k, v in src2.items():

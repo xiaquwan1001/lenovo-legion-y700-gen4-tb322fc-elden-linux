@@ -1,0 +1,12 @@
+# 列（TAB）：系列目录<TAB>证据文件:行<TAB>原话摘要<TAB>登记日期
+# 口径：系列**自述没投过**（未投递），不是「未核（判据未成立）」。scripts/bot-review-check.py 每轮
+# 逐行校验：证据文件存在 + 行号存在 + 该行仍含「原话摘要」且仍命中 NOT_SENT_PATTERNS；任一不成立
+# ⇒ 该行作废、系列退回「未核」（fail-closed）。未投递不计 rc=2；真发记录（logs/sent-*）优先于本表。
+# 登记 = 2026-12-06 第三十七轮 W1；证据与逐条原话见 reports/bot-review-undelivered-r37-20261206.md。
+patches/upstream/ath12k-bdf-20261201	patches/upstream/ath12k-bdf-20261201/0001-wifi-ath12k-wifi7-PEACH-hw2.0-enable-board-2.bin-API2-BDF-lookup.patch:2	Subject: [PATCH/DRAFT 1/1]	2026-12-06
+patches/upstream/charger-icl-20261125	patches/upstream/charger-icl-20261125/README.md:118	本系列**从未投递过**（冻结期）	2026-12-06
+patches/upstream/iris-rc5-20261130	patches/upstream/iris-rc5-20261130/README.md:42	**未真发**，等解冻	2026-12-06
+patches/upstream/m6-b5-v2-20261102	patches/upstream/m6-b5-v2-20261102/README.md:5	重出；未发送	2026-12-06
+patches/upstream/wayland-navigation-intent-20261129	patches/upstream/wayland-navigation-intent-20261129/README-rfc.md:1	RFC 草案配套文本（未投递，2026-12-01）	2026-12-06
+patches/upstream/wcn7861-bt-binding-20261204	out/mail-20261204/wcn7861-bt-binding/README.md:4	DRAFT ONLY / 不可单独投	2026-12-06
+patches/upstream/wcn7861-bt-v3-20261205	patches/upstream/wcn7861-bt-v3-20261205/README.md:32	**冻结，不发**（2026-12-05 晚裁定）	2026-12-06

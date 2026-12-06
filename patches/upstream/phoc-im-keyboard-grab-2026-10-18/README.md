@@ -1,6 +1,7 @@
 # phoc: input-method keyboard grab 销毁时 NULL 解引用（上游提交件）
 
-> 状态：**补丁已写好、已上机验证；MR 待推送**（GNOME GitLab 不允许 SSH 自动建 fork，见文末「待办」）。
+> 状态：**已投并已合入上游** —— GNOME GitLab `phoc` MR **!820** 合并，提交 **`bb1f7465`**（`author: Xu Qianhui`，`2026-10-26T15:01:08+01:00`；证据 = `reports/bot-review-class-c-r37-20261206.md` §1.6 的 GitLab API 读数）。
+> 旧状态（已过期）：「补丁已写好、已上机验证；MR 待推送」。
 > 归档日：2026-10-18。设备：TB322FC / Alpine 3.24.2 / phoc 0.55.1 / wlroots 0.20.0 / aarch64。
 
 ## 1. 缺陷

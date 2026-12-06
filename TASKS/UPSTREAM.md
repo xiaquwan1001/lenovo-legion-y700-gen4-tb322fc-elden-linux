@@ -32,6 +32,9 @@
 > **M1-U6 已撤下**（12-04 撤回，落点审计判「已被做掉」）⇒ dwc3 v17 补位；**同日多封在数学上不可能**（四稿 Cc 均含 `@kernel.org`+`linux-arm-msm`+`linux-kernel`，负控实测 rc=1）。
 > 台账漏记 12-03/12-04 三次外发已 `--record` 补记（37→40 条）；v3 冻结不动；delta 四门复跑 G0/G1/G2 绿、**G4 未重跑**。全账 `reports/mail-round-20261206.md`、门禁 `gate.sh`。
 
+> **★2026-12-06 第三十七轮（派生报告三件）**：`reports/comm-triage-r37-20261206.md`（巡检 ATL !368/!369、droidloom #106、M11/M8/M2 线程的最后人类发言与球在谁）、`reports/bot-review-class-c-r37-20261206.md`（类 C 8 条「到底投没投」逐条判读 + m-gic 那个 404 MID 查证 = dry-run 预生成值）、`reports/bot-review-undelivered-r37-20261206.md`（「未投递」台账化 + 7 条证据 file:line + 4 个变异验证）。
+> **★2026-12-06 14:04Z（第三十七轮 E lane）：M3-DTS v10 `2/2` delta 已实发**（cover + 1 枚，`base-commit: ca0eb21c2777`）：`Result: 250` × 2，MID `<20261206140441.3420706-1/-2>`；批准 = 用户 12-06「可以发邮件，注意每个投递对象的频率」+ 指纹 `f99fc8a6…`；preflight `20261206T140410Z` = OK；patchwork 系列 **`1233413`**（patch `15058937` `new`）；lore 两枚 200（`spf/dkim/dmarc` 全 pass）；频率台账 `versions/send-log.tsv 2026-12-06T14:04:40Z`。⇒ 12-10 名额空出，四封 ping 排期不变；**WCN7861 v4（H1）顺延 12-07 及以后**（同 `kernel.org`/`linux-arm-msm`/`linux-kernel` 键）。全账 `reports/mail-round-20261206b.md` 与系列 `patches/upstream/elden-dts-v10-delta-20261205/SENT.md`。
+
 > **★2026-12-05 07:3x–10:0xZ（D11 投递轮）：M3-DTS 与 M10 **均已 Applied**（Bjorn Andersson，linux-arm-msm for-next）；WCN7861 成对系列已投并过 lore 归档**
 > ① **M3-DTS = 合入**：`[PATCH v10 1/2] dt-bindings: arm: qcom: document the Lenovo Legion Y700 Gen4` ⇒ **Applied `65f5541efa94ef8b505a85d402576e8d0b1338a2`**（Bjorn 回信 INBOX UID 10844，`2026-12-05T05:36Z` 投递批次）；
 > 板级 DTS 本体 = **Applied `ca0eb21c27772d08352fa34281a7991ab1aaa898`**（patchwork `14991580` state=accepted 现查，对应 **v7** 代次；回信 INBOX UID 10845）。
@@ -141,6 +144,9 @@ versions the same day」。⇒ 频率不再靠自律，写成**默认硬门**（
 - 接线三处，任一未过即拒发：`send-preflight.sh` **G8**（默认硬门）/ `send-approval.sh --request` 与 `--approve` 前置
   `rate_gate()` / `SEND-TEMPLATE.sh` 门 2（发完自动 `--record`）。
 - 现态：WCN7861 **v3 冻结不发**（解冻三条件在其 README）；同日第二版在 12-05 已被三处同时拦住（实测 rc=1）。
+
+**★2026-12-06 用户裁决（ping 口径）**：**静默 >7 天、最后发言是我方**的线程**允许 ping 一次**；发 ping 前必须先过三道核对（由子代理做、父代理复核）：① **投递地址正确**（用完整树 `get_maintainer.pl` 对当前投出件现算，与当初 To/Cc 比对，回复型必须沿用原线程并补全列表）；② **列表已订阅**（`scripts/mail-sub-check.py`，未 confirmed 的 nonmember hold 会静默扣审）；③ **机器人反馈已读**（sashiko / lkp / patchwork 通知里若有真问题 ⇒ 先改或先答，不许用 ping 掩盖）。已被 applied / 被他人做掉 / 撤回件 / 未投备料 / 已被新版本取代 ⇒ 一律 **NO-PING**。频率硬门不变：同一 UTC 日只发一封（键 = 人域/列表/家族）。候选审计与建议发送日 = `reports/ping-candidates-r37-20261206.md`。
+**已排期（2026-12-06 落）**：12-08 aw86927 v4 ping（补 Cc `griffin.kroah@fairphone.com`）、12-10 m6-dsi-phy v3 ping（To 改 Dmitry 现址 `lumag@kernel.org`）、12-13 coresight v2 ping（**条件件**：`coresight@lists.linaro.org` 订阅仍 pending ⇒ 届时未 confirmed 就不 Cc 该列表）。10 条 NO-PING 的逐条理由（已合入 3 / 被自家新版取代 3 / 已自撤回 1 / 已在排期 3 / 非内核渠道 1）见该报告 §判定计数。
 
 **★状态（2026-12-05 用户口头裁决）**：本节的「暂不发邮件」**自 2026-12-06 早上起解除**（恢复正常频率发信）；
 但上面的频率硬门（G8 / rate_gate / 门 2）**继续生效**，且 `send-approval.sh --request` 这道用户核对闸不变。
