@@ -46,6 +46,7 @@
 > **★机器人评审 = 每轮必扫（用户 2026-12-02 要求）**：sashiko-bot / lkp / syzbot 的回复**不进** patchwork comments（`PITFALLS #814`），2026-12-02 那轮就是用户先发现、我们才去看的。
 > 机检入口 = `python3 scripts/bot-review-check.py --series patches/upstream/<系列>`（`--series-dir patches/upstream` 全扫；`--selftest` 67/67；退出码 1 = 有未处理 [High] / 3 = [Medium]/[Low] / 2 = 扫描不完整）；
 > 处理完用 `--record <key> --note …` 登记 key（只追加，不改旧行）。**频率：同一系列 ≥30 min 才重扫一次（用户 2026-12-06 裁定：本机资源优先；`--series-dir` 全扫一次 ≈80 次 lore 请求，别连跑）**，重扫时用 `--cache-ttl 1800`；**出 [High] 当轮处理，不许攒**（可先判读+登记处置，再随下一版修）。只扫**真投过**的系列（`logs/sent-*` 或 `SENT.md`）；只有 dry-run 的系列记「未投递」不算未核。
+> **⚠ 已知覆盖缺口（2026-12-06 第三十六轮实测，`out/bot-review-r36-20261206.log`）**：`--series-dir` 全扫时有 **41 个系列「取不到任何 MID」⇒ 恒未核**，根因 = 我们的真发记录在 `out/mail-*/`（`SENT.md`/`ping-*.txt`/`logs/`）而不是系列目录下的 `logs/sent-*`，而该工具的 `patch_mids()` 只认后者 3 个来源；其中**确有真投过的**系列（如 `elden-dts-v12-20261201`、`wcn7861-bt-binding-20261204`、`pstore-ram-initrd-overlap-20261116`）⇒ 这些系列的机器人回复**目前扫不到**（不是「没有回复」）。本轮所有**能取到 MID** 的条目状态均为「已处理」、无未处理 [High]。修法二选一：给 `bot-review-check.py` 加第 4 来源（扫 `out/mail-*/` 真发记录 + lore 反查确认），或给真投系列补 `logs/sent-*.txt`。
 > **D10 逐轮读数 → `TASKS/dim/D10.md`**（2026-11-30 的 g/h/i/j/k/l/m/n/o/p/q 各轮：窗口、判定词、全账路径都在该文件的「复扫轮次读数」表；本表不复述，避免两处漂移。**常设 lane 硬规则见上一行**）。
 > **📚 12-01 / 12-02 的「四条 lane 产物」叙事块已逐字下沉** → `sessions/2026-12-05-§4-轮次叙事下沉.md` §C。
 > **★2026-11-26 拆分**：本表只留「号 / 维度 / 状态 / 详情」；**开放项、需设备、权威指针逐行在 `TASKS/dim/D##.md`**
