@@ -1,6 +1,6 @@
-# 第三十五轮 r35（2026-12-06）：wcn7861 v4 备料 + 57/58/59 升级脚本退役
+# 第三十五轮 r35（2026-12-06）：wcn7861 v4 备料 + 57/58/59 升级脚本退役 + 61 转正窗口被 abrupt 复位打断
 
-- 交接来源：第三十四轮 handoff（剩余项 1、3；项 2「61 转正评估」与项 4/5 未动）
+- 交接来源：第三十四轮 handoff（剩余项 1、3；项 2「61 转正评估」本轮尝试，被设备复位打断 ⇒ §4）
 - 产物：
   - 系列 `patches/upstream/wcn7861-bt-v4-20261206/`（`0001` 单补丁 + `README.md` + `BASELINE.tsv` + `GATES.md` + `gate.sh` + `SEND.sh` + `logs/`）
   - 退役守卫：`scripts/droidloom-57-upgrade.sh` / `scripts/droidloom-58-upgrade.sh` / `scripts/droidloom-59-upgrade.sh`；机检 `scripts/doctor/48-cell-overrides.sh` A7
@@ -44,8 +44,31 @@
 - 机检：doctor §48 新增 **A7**（守卫在位 + 摘掉守卫必须判红）；§48 全绿 13 项
 - 索引：`scripts/README.md` 三行标「已退役」（手改三行；生成器引用计数按设计允许漂移，`--check` 仍 rc=0）
 
-## 3. 未动的剩余项（给下一个会话）
+## 3. 61 转正评估：窗口已建、判据已定义，执行被设备复位打断
 
-1. **61 转正评估**（handoff 项 2）：audio / 相机 / 输入法 / 持久性四组，判据同 55；持久性含 **1 次主机重启**（会打断本会话，需单独批）。
-2. 机器人评审 ≥30 min 重扫（用户 12-06 裁定）；b2b 只在复现时取证。
-3. wcn7861 v4 的**发送**与**回信** = 人工门。
+产物 `out/droidloom-r35-20261206/`：`window.sh`（探针先下发 / `APPLIED` 守卫 / boot_id 守卫 / 串口切片 / 必回滚）、
+`probe.sh`、55 基线读数（`acc55-audio` PASS tone 5456.3 / silent 0.0；`acc55-ime` PASS；
+`cam55.log` 相机 `cam -c 2 --capture=5` rc=0、AE debug 行 32 条）。
+
+判据（与 55 同口径）：audio = `acceptance-automation.sh audio`；ime = `acceptance-automation.sh ime`；
+camera = `cam --capture=5` rc=0 且 `Exposure` 行 ≥20；persist = 3 次 cell 重启（init pid 变化 + adb=1 + `diff-recipe rc=0`）。
+
+## 4. 设备事件：apply 启动 20 s 内整机 abrupt 复位（用户看到色带）→ 评估暂停（PITFALLS #859）
+
+时间线（设备本地 CST）：`16:13:17` apply 启动（第一步 `stop_all`）→ 串口 16:13:46 cell `init: powerctl_shutdown_time_ms:3308:0`
+→ `16:13:47 serial closed` → `16:14:20 serial open`（回来，boot_id `8e4e77db-…`，55 态健康：cell.json 51、adb=1、failed=0）。
+复位前串口 400 行、`journalctl -b -1` 尾部：**0 条** panic/Oops/systemd-shutdown；pstore 空；电池 97 %/33 °C 无 trip；
+host 内核在这段里没有任何输出（cell 日志占满），符合「硬挂、来不及打日志」。
+
+判读：**不能据此判「停 cell 必复位」**——同样的 teardown 当天 10+ 次未复位，且 12-05 20:48 有一次 cell 正常运行时也会 abrupt 断开。
+已按硬性规则 12 上交证据：`~/hw-stability/evidence/inbox/20261206-y700-elden-abrupt-reset-color-bands/`（MANIFEST + 串口切片 ×3 + journal + dmesg + 复位后锁屏截图 + 现场日志）。
+判别实验（需用户在场）：55 健康态**只** `systemctl --user stop droidloom.service`，不换文件，看色带/复位是否复现 ⇒ 区分「droidloom 停 cell 的显示面」 vs 「硬件/间歇」。
+
+窗口脚本本轮另修了自己的缺陷：前置判据依赖的探针原本在**前置之后**下发（`release` 读空 ⇒ 误判不在 55 并触发一次无谓回滚）；
+现改为先下发探针，且回滚只在 `APPLIED=1` 后执行。
+
+## 5. 剩余项（给下一个会话 / 人）
+
+1. **61 转正评估**（handoff 项 2）＝ **人工门**（需用户在场做上面那条判别实验后才重跑窗口）；持久性里的「1 次主机重启」也不适合无人值守。
+2. 机器人评审按用户 12-06 裁定：同一系列 ≥30 min（`--cache-ttl 1800`），只扫 `logs/sent-*` 或 SENT.md 的真投系列。
+3. wcn7861 v4 的**发送**与**回信** = 人工门（v3 冻结 + #847 频率门；回信 To/Cc 必须带三个列表）。

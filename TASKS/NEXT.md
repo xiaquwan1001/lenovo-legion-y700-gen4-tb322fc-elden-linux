@@ -28,6 +28,7 @@
 | **T57** | limbus/AppSealing：属性面 + 三键 + `libbinder` 内容面 + syscall 面都取到证，**仍未给「如何过」**；syscall 面判「未观测通道命中」 | `TASKS/next/T57.md` · `reports/limbus-syscall-r24-20261205.md` |
 | **WCN7861（D14）** | **v3 冻结不发**（2026-12-05 维护者 Krzysztof Kozlowski 点名「同日多版」；解冻三条件见其 README）；频率已成硬门（G8/rate_gate/门 2） | `patches/upstream/wcn7861-bt-v3-20261205/` · `reports/wcn7861-bt-ci-20261205.md` · `reports/comm-lane-r34-20261206.md`（通信 lane：质询未答、sashiko `[Medium]` 灌错固件）· `reports/wcn7861-reply-draft-r34-20261206.md`（第三十四轮：答复稿结论=可复用 wcn7850 compatible，v4 只改 binding，风格门 GREEN，未发） |
 | **WCN7861 v4（D14）** | **v4 单补丁已备料（未发）**：只改 `qcom,wcn7850-bt.yaml`（fallback 对 + `firmware-name` 必填，答 sashiko Medium），dt_binding_check 按诊断文本判绿；57/58/59 升级脚本同轮退役 | `patches/upstream/wcn7861-bt-v4-20261206/` · `reports/r35-wcn7861-v4-prep-and-legacy-retire-20261206.md` |
+| **droidloom 61 转正** | **评估窗口已建、判据已定（audio/ime/camera/persist 3×），执行被 abrupt 复位打断**：apply 启动 20 s 内整机复位，用户看到屏幕色带；零 panic/shutdown、pstore 空、电池 97 %/33 °C，55 态已自愈。重跑前置 = 55 态只 stop cell 的判别实验（需用户在场） | `out/droidloom-r35-20261206/window.sh` · `PITFALLS/sessions/859-61转正窗口被abrupt复位打断-停cell后色带-无panic.md` |
 | **T82** | binding 台账按可修性重分档 45 行；6 枚 `examples:` 排序补丁走 `patches/local/`（不进上游） | `TASKS/next/T82.md` · `reports/t82-binding-batch-r24-20261205.md` |
 | **D10 / bot 两面** | 常设：窗 3h47m 人类增量 0；`scripts/mailctl.py` 的 IMAP SEARCH `OR` 真 bug 已修（selftest 9→23） | `TASKS/dim/D10.md` · `reports/mailctl-search-fix-20261205.md` |
 
