@@ -1,8 +1,8 @@
 # PLAN: 2026-12-06 第三十一轮 — droidloom composer 指令流差分（T104 下一步 1/3 收口）
 
-> 承接第三十轮交接（HEAD `2e66812ea0`，工作区 clean）。本轮单 lane（A：纯主机离线）。
+> 承接第三十轮交接（HEAD `2e66812ea0`，工作区 clean）。本轮两 lane（A：composer 指令流差分；B：m8-mdss 预检复跑），均纯主机离线。
 > **零外发**；不改 `TASKS/README.md`、`INDEX.md`、`PITFALLS/*`、`DEVICE/*`、`RESOURCES/*`。
-> 门禁：`bash .pi/plans/2026-12-06-第三十一轮-composer-指令流差分/gate.sh --all`（另有 `--selftest` 阴性控制）。
+> 门禁：`bash .pi/plans/2026-12-06-第三十一轮-composer-指令流差分/gate.sh --all`（另有 `--selftest` 阴性控制）；lane B 的判据在 `--lane b`（receipt 存在 + 两条 verdict 行 + 基线等价性）。
 
 ## 0. 开工实测（父代理，2026-12-06 13:1x CST）
 
@@ -17,6 +17,7 @@
 
 | lane | 内容 | 文件边界 | gate | 资源 |
 |---|---|---|---|---|
+| **B** | m8-mdss v6 系列预检复跑（`send-preflight.sh --series`，`--no-rcpt`，零外发）：裸跑 vs 带既有 `--allow-verbose` 豁免两条 receipt；核基线 tag 与 BASELINE.tsv 的等价性 | `reports/send-preflight-m8-r31-20261206.md`、`reports/artifacts/send-preflight/m8-mdss-v6-20261202-2026*.txt`、`TASKS/UPSTREAM.md`（尾注一行） | `gate.sh --lane b` | 无 |
 | **A** | 对 T104 §下一步 1 的三函数做同窗口指令流 diff，判「61 是否读 55 路径永不写入的字段偏移」；取 61 源码（`v0.1.0-61`）核 `configure` 与调用侧，落 x12 FAIL 的可检验机制 | `out/droidloom-composer-abi-20261206/fdiff/**`、`scripts/droidloom-composer-diff/**`、`reports/droidloom-composer-instruction-diff-r31-20261206.md`、`TASKS/next/T104.md`、`build/droidloom-61-src/**`（未跟踪） | `gate.sh --lane a` | 无（不占 build/mem slot） |
 
 ## 2. 判据要点（机器部分见 `gate.sh`）

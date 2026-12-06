@@ -11,7 +11,7 @@ fail() { echo "  FAIL: $*"; RC=1; }
 ok()   { echo "  ok:   $*"; }
 skip() { echo "  SKIP: $*"; }
 
-LANES="a"
+LANES="a b"
 D=out/droidloom-composer-abi-20261206
 RPT=reports/droidloom-composer-instruction-diff-r31-20261206.md
 SRC=build/droidloom-61-src
@@ -122,12 +122,40 @@ selftest() {
 	rm -rf "$t"
 }
 
+lane_b() {
+	echo "== lane B: m8-mdss v6 预检复跑 =="
+	local rpt=reports/send-preflight-m8-r31-20261206.md
+	[ -s "$rpt" ] && ok "b1 报告在（$rpt）" || { fail "b1 缺 $rpt"; return; }
+	grep -q 'PREFLIGHT_FAIL m8-mdss-v6-20261202' "$rpt" && ok "b2 记了裸跑 FAIL receipt" || fail "b2 未记裸跑 receipt"
+	grep -q 'PREFLIGHT_OK m8-mdss-v6-20261202' "$rpt" && ok "b3 记了豁免后 OK receipt" || fail "b3 未记 OK receipt"
+	local n
+	n=$(ls reports/artifacts/send-preflight/m8-mdss-v6-20261202-2026*txt 2>/dev/null | wc -l | tr -d ' ')
+	[ "$n" -ge 2 ] && ok "b4 receipt 实物 $n 份（≥2）" || fail "b4 receipt 实物仅 $n 份"
+	grep -q 'PREFLIGHT_OK m8-mdss-v6-20261202' reports/artifacts/send-preflight/m8-mdss-v6-20261202-2026*.txt 2>/dev/null \
+		&& ok "b5 至少一份 receipt 含 PREFLIGHT_OK" || fail "b5 没有 PREFLIGHT_OK receipt"
+	grep -q 'PREFLIGHT_FAIL' reports/artifacts/send-preflight/m8-mdss-v6-20261202-2026*.txt 2>/dev/null \
+		&& ok "b6 至少一份 receipt 含 PREFLIGHT_FAIL（对照）" || fail "b6 无反例 receipt"
+	# b7 基线等价：两 tag 上四个 pre-image blob 相同（不依赖网络，本地树）
+	local T=$HOME/elden-cache/src/geekidos-linux
+	if [ -d "$T/.git" ]; then
+		local same=0 f
+		for f in Documentation/devicetree/bindings/display/msm/mdss-common.yaml \
+		         Documentation/devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml \
+		         drivers/gpu/drm/msm/msm_mdss.c arch/arm64/boot/dts/qcom/sm8750.dtsi; do
+			[ "$(git -C "$T" rev-parse -q --verify "v7.3-rc7:$f")" = "$(git -C "$T" rev-parse -q --verify "v7.3.6:$f")" ] && same=$((same+1))
+		done
+		[ "$same" = 4 ] && ok "b7 v7.3-rc7 与 v7.3.6 的 4 个 pre-image blob 相同" || fail "b7 仅 $same/4 blob 相同（基线不等价）"
+	else
+		skip "b7 本地 pristine 树不在（$T）"
+	fi
+}
+
 case "${1:-}" in
 --list) echo "lanes: $LANES"; exit 0 ;;
---lane) [ "${2:-}" = a ] || { echo "usage: $0 --lane a" >&2; exit 2; }; lane_a ;;
+--lane) case "${2:-}" in a|b) "lane_${2}" ;; *) echo "usage: $0 --lane a|b" >&2; exit 2 ;; esac ;;
 --all) for l in $LANES; do "lane_$l"; done ;;
 --selftest) selftest ;;
-*) echo "usage: $0 --lane a|--all|--list|--selftest" >&2; exit 2 ;;
+*) echo "usage: $0 --lane a|b|--all|--list|--selftest" >&2; exit 2 ;;
 esac
 [ "$RC" = 0 ] && echo "== RESULT: PASS (--all) ==" || echo "== RESULT: FAIL =="
 exit "$RC"

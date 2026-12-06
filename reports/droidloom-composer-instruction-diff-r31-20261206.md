@@ -74,6 +74,10 @@ composer 的 `DT_NEEDED` 只有 `libdroidloom_transport` / `libstd` / `libc`（r
 | **`DenialMessage` 判别值** | 19 变体 | **20 变体（`RefreshRates` 插在第 10 位）** | **位移：`Insets` 起 +1** |
 | **`AppliedDenialEvent` 判别值** | 10 变体 | **11 变体（`RefreshRates` 插在第 3 位）** | **位移：`Density` 起 +1** |
 
+**跨界通道（源码级）**：aidl 的 `graphics/droidloom-composer-aidl/src/denial.rs` 里
+`let event = task.binding.apply_event(session, message)?;`（55 树 444 行 / 61 树 481 行），`message: &DenialMessage`
+—— 枚举值由 **aidl 那份编译**解出、按引用交给 composer 那份编译去 `match`，这正是判别值必须逐版一致的通道。
+
 变体顺序（源码现查，`awk '/pub enum …/,/^}/'`）：
 
 ```

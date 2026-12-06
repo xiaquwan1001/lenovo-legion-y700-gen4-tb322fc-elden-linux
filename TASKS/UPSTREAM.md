@@ -145,3 +145,5 @@ versions the same day」。⇒ 频率不再靠自律，写成**默认硬门**（
 **★状态（2026-12-05 用户口头裁决）**：本节的「暂不发邮件」**自 2026-12-06 早上起解除**（恢复正常频率发信）；
 但上面的频率硬门（G8 / rate_gate / 门 2）**继续生效**，且 `send-approval.sh --request` 这道用户核对闸不变。
 单件是否可发仍按 §7 各行的「可发性」判，不由本条放行。
+
+**★2026-12-06 第三十一轮 lane B：m8-mdss v6 预检复跑（零外发、未开 SMTP）** —— 裸跑唯一红门 = G5（0003 的 `段落 4 > 3`），带 2026-12-02 同一 `--allow-verbose` 豁免后 `PREFLIGHT_OK`；基线解析到 v7.3.6 而 BASELINE.tsv 写 v7.3-rc7，**四个 pre-image blob 在两 tag 上逐字相同**（G1/G2 rc=0 不受影响）。读数、receipt 路径与复跑命令见 `reports/send-preflight-m8-r31-20261206.md`。
