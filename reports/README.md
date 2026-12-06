@@ -4,15 +4,15 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1197
+- 报告总数：1198
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
+| `droidloom` | 55 | `droidloom-b1-composer3-hal-symbol-break-20261206.md` |
 | `upstream` | 55 | `upstream-batch-20261209-20261205.md` |
-| `droidloom` | 54 | `droidloom-composer-abi-r30-20261206.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 28 | `t82-binding-batch-r24-20261205.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
@@ -428,6 +428,64 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
+## `droidloom`（55）
+
+- `droidloom-b1-composer3-hal-symbol-break-20261206.md` — droidloom 61 自洽集合取证（第三十二轮）：三个部署缺口（b1 / b2a / b2b）
+- `droidloom-composer-abi-r30-20261206.md` — droidloom 61 composer dylib ABI/依赖差分（第三十轮 lane a）
+- `droidloom-composer-instruction-diff-r31-20261206.md` — droidloom 61 vs 55 composer 指令流差分（第三十一轮 lane A）
+- `droidloom-generation-r28-20261206.md` — droidloom 代次排障（T104）——唯一变量面 = image 包的 `runtime/lib64/`（第二十八轮 lane f，2026-12-06）
+- `droidloom-supervisor-repro-r29-20261206.md` — droidloom supervisor 可复现构建（第二十九轮 lane c）：在役件 `0f175d5c…` **逐字节复现成功**
+- `droidloom-61-base-diff-20261205.md` — droidloom「61 包 + base-49」vs 在机 55 组合三路只读比对（第二十四轮 lane c，2026-12-05）
+- `droidloom-61-device-20261205.md` — droidloom 61 上机（第二十二轮 lane c）：61 与 57/58/59 同困——base-49 上 Android boot 不完成 ⇒ 自动/手动回滚，设备停 55（2026-12-05）
+- `droidloom-58-device-20261204.md` — droidloom 58 上机首轮：cell 未起来（已回滚到 55）+ 两条判据工具缺陷（2026-12-04）
+- `droidloom-58-prep-20261204.md` — droidloom 58 升级脚本判据缺陷修（主机侧备料）— 2026-12-04（lane C / C1）
+- `droidloom-59-device-20261204.md` — droidloom 59 上机：两次 apply 均未 ready（官方-only 也一样）⇒ 本机「追最新」卡在就绪判据而非 59 本身（2026-12-04）
+- `droidloom-59-ready-probe-20261204.md` — droidloom 59 就绪判据改：每次 poll 落日志 + 独立就绪信号做主判据（2026-12-04，主机侧）
+- `droidloom-61-62-rebase-20261204.md` — droidloom 61/62 取证 + rebase 可行性（第十四轮 lane f，只读/不上机/不外发）
+- `droidloom-7479-device-20261204.md` — droidloom `#74`/`#79` 复测（设备窗，2026-12-04 17:2x–17:3x CST）
+- `droidloom-issues-reply-prep-20261204.md` — droidloom issue 回复备料（#74 / #79 / #58）— 2026-12-04
+- `droidloom-rebase-58-20261204.md` — droidloom 本地 rebase 到上游最新（58）+ `#74`/`#79`/`#58` 回复备料 — 2026-12-04（lane H）
+- `droidloom-rebase-59-20261204.md` — droidloom 本地 rebase 到上游最新（59）— 2026-12-04（L2 lane，不上机/不外发）
+- `droidloom-55-upgrade-20261203.md` — droidloom 54→55 上机（T94，2026-12-03 设备窗）
+- `droidloom-cell-net-persist-20261203.md` — droidloom cell 出网持久化件（T102-1）——2026-12-03
+- `droidloom-issue48-20261203.md` — D24 — droidloom 上游 open issue 内容级聚类 + forks 现查 + 三态建议（2026-12-03）
+- `droidloom-upgrade-55-prep-20261202.md` — droidloom 54→55 升级件准备（修 004 判据 + 上游 55 物料核对 + 上机/回滚步骤）
+- `droidloom-rotation-20261130.md` — droidloom「旋转后 Android 分辨率 / 布局不对」定位（2026-11-30，子代理上机）
+- `droidloom-rotation-fix-20261130.md` — droidloom「旋转后合成空间不跟随」补丁（2026-11-30，叶级执行回执）
+- `droidloom-upstream-lane-20261130.md` — droidloom 常设 lane 第三轮（D24）：本地改动漂移清单 + 升级保改动机制 + 上游跟进草稿（2026-11-30）
+- `droidloom-52-remainder-20261129.md` — droidloom 0.1.0-52 余下三件重编（audio / devices / gpu-server，lane D 主机侧，2026-11-29）
+- `droidloom-52-wayland-t38-rebuild-20261129.md` — droidloom 0.1.0-52 重编 `droidloom-wayland`（T38/T43 两条 text_input 补丁回填）+ 上机替换（2026-11-29）
+- `droidloom-54-device-window-20261129.md` — droidloom 52→54 上机（2026-11-29，父代理）— **被 image 侧 input wire ABI 8 vs 9 挡住，已回滚**
+- `droidloom-54-pkg-prep-20261129.md` — droidloom 54 整包上机备料（2026-11-29，主机侧 lane）
+- `droidloom-54-rebuild-20261129.md` — droidloom 0.1.0-54 主机侧重编与验证（lane J，2026-11-29）
+- `droidloom-osk-backspace-20261129.md` — droidloom 里 OSK 退格失效（XHS 号段框）——三层定因、两枚补丁（2026-11-29）
+- `droidloom-eb-main-compare-20261128.md` — T42 残留：EvilBorsch eb/main 三条 commit vs 我方 00{2,3,4} 逐 hunk 对比（2026-11-28）
+- `droidloom-fork-survey-20261128.md` — droidloom 社区分支/分叉生态调查（2026-11-28）
+- `droidloom-osk-keypad-hide-20261128.md` — 新发现/回归记录（2026-11-28 收尾轮，用户真机报告）
+- `droidloom-upgrade-52-763-20261128.md` — droidloom 0.1.0-51 → 0.1.0-52（image）+ 本地 patch 重打 + `#763` 复判 —— T50 下一步第一动作
+- `droidloom-local-patches-20261127.md` — droidloom 本地 patch 备料 — 2026-11-27（D24 lane）
+- `droidloom-release-download-verify-20261127.md` — droidloom release 资产下载验证 + 「rayburst 报无效」取证（2026-11-27，父代理亲测）
+- `droidloom-t2-patches-t5-ime-20261127.md` — droidloom 本地 patch 落地（T2）+ 真重启后 IME 持久性（T5）—— 2026-11-27 深夜，上机
+- `droidloom-trime-default-20261127.md` — droidloom：Trime 落成默认中文输入法（T30）—— 2026-11-27 深夜，纯 adb 无人值守
+- `droidloom-upgrade-51-ime-20261127.md` — droidloom 0.1.0-49 → 0.1.0-51 升级 + 占位 IME 复判（T15/T3 收口，2026-11-27 晚，父代理上机）
+- `droidloom-upstream-cluster-20261127.md` — droidloom 上游缺陷聚类 + 社区分叉评估（D24 第二轮，主机侧，2026-11-27）
+- `droidloom-cell-network-20261126.md` — droidloom cell 无网根因（工单 D2）——U2 平板，2026-11-26
+- `droidloom-deploy-20261126.md` — droidloom 部署（工单 D）——U2 平板 TB322FC，2026-11-26
+- `droidloom-display-sizing-20261126.md` — droidloom 小红书「画面不全 / 同意弹窗被截断」定位（2026-11-26，父代理上机）
+- `droidloom-ime-keyboard-20261126.md` — droidloom 输入法：「输入第一个字符后键盘缩回、再也唤不出」（2026-11-26，父代理上机取证 + adb 自动化复现）
+- `droidloom-real-ime-20261126.md` — droidloom 真 IME 绕行（工单 D6）——Fossify Keyboard 装进 cell，三轮连续输入验收通过（2026-11-26）
+- `droidloom-upstream-lane-20261126.md` — droidloom 附属仓库整理 + 上游缺陷/社区分叉评估（D24 常设 lane，首轮 2026-11-26）
+- `droidloom-app-compat-20261125.md` — droidloom 应用兼容三问（GMS / Limbus Company / 小红书）——2026-11-25 静态取证
+- `droidloom-source-build-20261125.md` — droidloom 源码本地克隆与编译（2026-11-25 收尾轮）
+- `droidloom-l2-phoc-syncobj-20261111.md` — C12 L2：phoc 广告 `wp_linux_drm_syncobj_manager_v1`（主机侧全链打通 + aarch64 产物就位）
+- `droidloom-notifications-abi-20261111.md` — droidloom 通知通道 ABI 死循环定位（静态分析，2026-11-11）
+- `droidloom-status-20261111.md` — droidloom 现状与下一步（2026-11-11 盘点）
+- `droidloom-warn-20261111.md` — droidloom 告警收尾：doctor 全表 + invalid Android frame 定位（2026-11-11）
+- `droidloom-feasibility-20261110.md` — Waydroid 网络现状定案 + droidloom 可行性复评（2026-11-10，设备实测）
+- `droidloom-feasibility-20261108.md` — droidloom 可行性复核（2026-11-08）——在线增量 + 四门槛判定
+- `droidloom-build-device-plan-20261030.md` — droidloom 真实构建 + 上机计划（2026-10-31）
+- `droidloom-feasibility-plan-20261030.md` — droidloom 可行性规划（2026-10-30）
+
 ## `upstream`（55）
 
 - `upstream-batch-20261209-20261205.md` — 上游 12-09 批次备料（第十九轮 lane d，2026-12-05，只读）
@@ -485,63 +543,6 @@
 - `upstream-hits-20261012.md` — 上游命中与回移审计（7.2.y 稳定 / 7.3 周期 / lore 在途）
 - `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
 - `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
-
-## `droidloom`（54）
-
-- `droidloom-composer-abi-r30-20261206.md` — droidloom 61 composer dylib ABI/依赖差分（第三十轮 lane a）
-- `droidloom-composer-instruction-diff-r31-20261206.md` — droidloom 61 vs 55 composer 指令流差分（第三十一轮 lane A）
-- `droidloom-generation-r28-20261206.md` — droidloom 代次排障（T104）——唯一变量面 = image 包的 `runtime/lib64/`（第二十八轮 lane f，2026-12-06）
-- `droidloom-supervisor-repro-r29-20261206.md` — droidloom supervisor 可复现构建（第二十九轮 lane c）：在役件 `0f175d5c…` **逐字节复现成功**
-- `droidloom-61-base-diff-20261205.md` — droidloom「61 包 + base-49」vs 在机 55 组合三路只读比对（第二十四轮 lane c，2026-12-05）
-- `droidloom-61-device-20261205.md` — droidloom 61 上机（第二十二轮 lane c）：61 与 57/58/59 同困——base-49 上 Android boot 不完成 ⇒ 自动/手动回滚，设备停 55（2026-12-05）
-- `droidloom-58-device-20261204.md` — droidloom 58 上机首轮：cell 未起来（已回滚到 55）+ 两条判据工具缺陷（2026-12-04）
-- `droidloom-58-prep-20261204.md` — droidloom 58 升级脚本判据缺陷修（主机侧备料）— 2026-12-04（lane C / C1）
-- `droidloom-59-device-20261204.md` — droidloom 59 上机：两次 apply 均未 ready（官方-only 也一样）⇒ 本机「追最新」卡在就绪判据而非 59 本身（2026-12-04）
-- `droidloom-59-ready-probe-20261204.md` — droidloom 59 就绪判据改：每次 poll 落日志 + 独立就绪信号做主判据（2026-12-04，主机侧）
-- `droidloom-61-62-rebase-20261204.md` — droidloom 61/62 取证 + rebase 可行性（第十四轮 lane f，只读/不上机/不外发）
-- `droidloom-7479-device-20261204.md` — droidloom `#74`/`#79` 复测（设备窗，2026-12-04 17:2x–17:3x CST）
-- `droidloom-issues-reply-prep-20261204.md` — droidloom issue 回复备料（#74 / #79 / #58）— 2026-12-04
-- `droidloom-rebase-58-20261204.md` — droidloom 本地 rebase 到上游最新（58）+ `#74`/`#79`/`#58` 回复备料 — 2026-12-04（lane H）
-- `droidloom-rebase-59-20261204.md` — droidloom 本地 rebase 到上游最新（59）— 2026-12-04（L2 lane，不上机/不外发）
-- `droidloom-55-upgrade-20261203.md` — droidloom 54→55 上机（T94，2026-12-03 设备窗）
-- `droidloom-cell-net-persist-20261203.md` — droidloom cell 出网持久化件（T102-1）——2026-12-03
-- `droidloom-issue48-20261203.md` — D24 — droidloom 上游 open issue 内容级聚类 + forks 现查 + 三态建议（2026-12-03）
-- `droidloom-upgrade-55-prep-20261202.md` — droidloom 54→55 升级件准备（修 004 判据 + 上游 55 物料核对 + 上机/回滚步骤）
-- `droidloom-rotation-20261130.md` — droidloom「旋转后 Android 分辨率 / 布局不对」定位（2026-11-30，子代理上机）
-- `droidloom-rotation-fix-20261130.md` — droidloom「旋转后合成空间不跟随」补丁（2026-11-30，叶级执行回执）
-- `droidloom-upstream-lane-20261130.md` — droidloom 常设 lane 第三轮（D24）：本地改动漂移清单 + 升级保改动机制 + 上游跟进草稿（2026-11-30）
-- `droidloom-52-remainder-20261129.md` — droidloom 0.1.0-52 余下三件重编（audio / devices / gpu-server，lane D 主机侧，2026-11-29）
-- `droidloom-52-wayland-t38-rebuild-20261129.md` — droidloom 0.1.0-52 重编 `droidloom-wayland`（T38/T43 两条 text_input 补丁回填）+ 上机替换（2026-11-29）
-- `droidloom-54-device-window-20261129.md` — droidloom 52→54 上机（2026-11-29，父代理）— **被 image 侧 input wire ABI 8 vs 9 挡住，已回滚**
-- `droidloom-54-pkg-prep-20261129.md` — droidloom 54 整包上机备料（2026-11-29，主机侧 lane）
-- `droidloom-54-rebuild-20261129.md` — droidloom 0.1.0-54 主机侧重编与验证（lane J，2026-11-29）
-- `droidloom-osk-backspace-20261129.md` — droidloom 里 OSK 退格失效（XHS 号段框）——三层定因、两枚补丁（2026-11-29）
-- `droidloom-eb-main-compare-20261128.md` — T42 残留：EvilBorsch eb/main 三条 commit vs 我方 00{2,3,4} 逐 hunk 对比（2026-11-28）
-- `droidloom-fork-survey-20261128.md` — droidloom 社区分支/分叉生态调查（2026-11-28）
-- `droidloom-osk-keypad-hide-20261128.md` — 新发现/回归记录（2026-11-28 收尾轮，用户真机报告）
-- `droidloom-upgrade-52-763-20261128.md` — droidloom 0.1.0-51 → 0.1.0-52（image）+ 本地 patch 重打 + `#763` 复判 —— T50 下一步第一动作
-- `droidloom-local-patches-20261127.md` — droidloom 本地 patch 备料 — 2026-11-27（D24 lane）
-- `droidloom-release-download-verify-20261127.md` — droidloom release 资产下载验证 + 「rayburst 报无效」取证（2026-11-27，父代理亲测）
-- `droidloom-t2-patches-t5-ime-20261127.md` — droidloom 本地 patch 落地（T2）+ 真重启后 IME 持久性（T5）—— 2026-11-27 深夜，上机
-- `droidloom-trime-default-20261127.md` — droidloom：Trime 落成默认中文输入法（T30）—— 2026-11-27 深夜，纯 adb 无人值守
-- `droidloom-upgrade-51-ime-20261127.md` — droidloom 0.1.0-49 → 0.1.0-51 升级 + 占位 IME 复判（T15/T3 收口，2026-11-27 晚，父代理上机）
-- `droidloom-upstream-cluster-20261127.md` — droidloom 上游缺陷聚类 + 社区分叉评估（D24 第二轮，主机侧，2026-11-27）
-- `droidloom-cell-network-20261126.md` — droidloom cell 无网根因（工单 D2）——U2 平板，2026-11-26
-- `droidloom-deploy-20261126.md` — droidloom 部署（工单 D）——U2 平板 TB322FC，2026-11-26
-- `droidloom-display-sizing-20261126.md` — droidloom 小红书「画面不全 / 同意弹窗被截断」定位（2026-11-26，父代理上机）
-- `droidloom-ime-keyboard-20261126.md` — droidloom 输入法：「输入第一个字符后键盘缩回、再也唤不出」（2026-11-26，父代理上机取证 + adb 自动化复现）
-- `droidloom-real-ime-20261126.md` — droidloom 真 IME 绕行（工单 D6）——Fossify Keyboard 装进 cell，三轮连续输入验收通过（2026-11-26）
-- `droidloom-upstream-lane-20261126.md` — droidloom 附属仓库整理 + 上游缺陷/社区分叉评估（D24 常设 lane，首轮 2026-11-26）
-- `droidloom-app-compat-20261125.md` — droidloom 应用兼容三问（GMS / Limbus Company / 小红书）——2026-11-25 静态取证
-- `droidloom-source-build-20261125.md` — droidloom 源码本地克隆与编译（2026-11-25 收尾轮）
-- `droidloom-l2-phoc-syncobj-20261111.md` — C12 L2：phoc 广告 `wp_linux_drm_syncobj_manager_v1`（主机侧全链打通 + aarch64 产物就位）
-- `droidloom-notifications-abi-20261111.md` — droidloom 通知通道 ABI 死循环定位（静态分析，2026-11-11）
-- `droidloom-status-20261111.md` — droidloom 现状与下一步（2026-11-11 盘点）
-- `droidloom-warn-20261111.md` — droidloom 告警收尾：doctor 全表 + invalid Android frame 定位（2026-11-11）
-- `droidloom-feasibility-20261110.md` — Waydroid 网络现状定案 + droidloom 可行性复评（2026-11-10，设备实测）
-- `droidloom-feasibility-20261108.md` — droidloom 可行性复核（2026-11-08）——在线增量 + 四门槛判定
-- `droidloom-build-device-plan-20261030.md` — droidloom 真实构建 + 上机计划（2026-10-31）
-- `droidloom-feasibility-plan-20261030.md` — droidloom 可行性规划（2026-10-30）
 
 ## `q28`（33）
 
