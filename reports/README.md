@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1181
+- 报告总数：1182
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -93,6 +93,7 @@
 | `external` | 3 | `external-scan-20261112.md` |
 | `firmware` | 3 | `firmware-blob-reimplementation-feasibility-20261201.md` |
 | `forky` | 3 | `forky-abi20-abi21-rebuild-20261203.md` |
+| `g1` | 3 | `g1-38-osk-autoshow-relay-20261206.md` |
 | `g3` | 3 | `g3-claim-audit-20261129.md` |
 | `gate` | 3 | `gate-user-display-leak-20261204.md` |
 | `gmobile` | 3 | `gmobile-075-elden-deploy-20261129.md` |
@@ -140,7 +141,6 @@
 | `elden` | 2 | `elden-dts-v12-prep-20261201.md` |
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
-| `g1` | 2 | `g1-39-tcp-mtu-probing-20261206.md` |
 | `gtk4` | 2 | `gtk4-row-activation-automation-20261130.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
@@ -1420,6 +1420,12 @@
 - `forky-baseline-claim-audit-20261202.md` — T88 / T89 结项声明的独立复核审计（2026-12-02 21:3x CST，设备只读）
 - `forky-vs-minimal-install-diff-20261202.md` — 「Debian forky 现态」vs「自建最小化逐步安装的系统」— 差异账（2026-12-02，全程只读）
 
+## `g1`（3）
+
+- `g1-38-osk-autoshow-relay-20261206.md` — G1-38 取证（2026-12-06 第二十七轮 lane e）：OSK **自动弹出**断在 phoc→stevia 的 `activate`，不在客户端
+- `g1-39-tcp-mtu-probing-20261206.md` — G1-39 根治面：`tcp_mtu_probing=1` 能在确定性 PMTU 黑洞下自愈（2026-12-06）
+- `g1-23-windows-20261026.md` — G1-23 残留复核：三个长时窗（2026-10-26，日常线 vk163）
+
 ## `g3`（3）
 
 - `g3-claim-audit-20261129.md` — G3 说法核实（Alpine 期残留判定）— 2026-11-29 · lane D（只读）
@@ -1680,11 +1686,6 @@
 
 - `fastrpc-nonsecure-evidence-20261113.md` — fastrpc「为什么不能只写 non-secure 一行」证据包（B7）
 - `fastrpc-flood-rootcause-20261022.md` — fastrpc `-22` 刷屏根因：模块树 ABI 与内核不匹配（2026-10-22）
-
-## `g1`（2）
-
-- `g1-39-tcp-mtu-probing-20261206.md` — G1-39 根治面：`tcp_mtu_probing=1` 能在确定性 PMTU 黑洞下自愈（2026-12-06）
-- `g1-23-windows-20261026.md` — G1-23 残留复核：三个长时窗（2026-10-26，日常线 vk163）
 
 ## `gtk4`（2）
 

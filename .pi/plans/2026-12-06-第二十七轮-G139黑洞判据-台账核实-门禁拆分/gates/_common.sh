@@ -13,7 +13,7 @@ fail() { echo "  FAIL: $*"; RC=1; }
 ok()   { echo "  ok:   $*"; }
 skip() { echo "  SKIP: $*"; }
 
-LANES="a b c d"
+LANES="a b c d e"
 
 # ---------------------------------------------------------------- lane a: G1-39 黑洞判据
 lane_a() {
@@ -156,4 +156,30 @@ lane_d() {
 			fail "D5 $apk 档读数不符（stage='${stage:-缺}' verdict='${verdict:-缺}'；期望 5-window/ran_ok + audible）"
 		fi
 	done
+}
+
+# ---------------------------------------------------------------- lane e: G1-38 OSK 自动弹出断点取证（idle 轮追加）
+lane_e() {
+	echo "== lane e: G1-38 OSK 自动弹出（phoc→stevia relay）取证 =="
+	local rpt=reports/g1-38-osk-autoshow-relay-20261206.md
+	[ -s "$rpt" ] && ok "E1 报告落盘（$rpt，$(wc -c <"$rpt") B）" || fail "E1 缺报告 $rpt"
+	if grep -q 'zwp_input_method_v2#48.deactivate()' "$rpt" && grep -q 'zwp_text_input_v3#57.enable()' "$rpt"; then
+		ok "E2 报告含两段协议原始日志（客户端 enable / IM 侧只有 deactivate）"
+	else
+		fail "E2 报告缺协议原始日志（判据不可复核）"
+	fi
+	if grep -q 'SetVisible b true' "$rpt" && grep -q 'Visible=true' "$rpt"; then
+		ok "E3 报告含渲染面对照（SetVisible true ⇒ 出完整键盘）"
+	else
+		fail "E3 报告缺渲染面对照"
+	fi
+	if grep -q 'g1-38-osk-autoshow-relay-20261206.md' TASKS/G1.md; then
+		ok "E4 G1-38 行已指向本报告"
+	else
+		fail "E4 TASKS/G1.md 的 G1-38 行没有指向本报告"
+	fi
+	for k in 'idle-delay' 'lock-enabled' 'ignore-hw-keyboards'; do
+		grep -q "$k" "$rpt" || fail "E5 报告缺设备复原读数：$k"
+	done
+	grep -q 'idle-delay' "$rpt" && ok "E5 报告记录设备复原读数（三个 gsettings 键 + 单元状态）"
 }
