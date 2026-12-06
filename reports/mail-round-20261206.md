@@ -111,3 +111,20 @@ D6 冻结件 `wcn7861-bt-v3` 未动 · D7 负控（同日第二封必须 rc=1）
 **父代理复核（不采信自报）**：亲自跑 `bash gate.sh` ⇒ rc=0（8/8）；--self-test ⇒ PASS。复核中发现并修掉：① 自测里 `grep -qxF "-- 近…"` 把以 `--` 开头的模式当选项（改 `-e`）；② D4 用 `| tail -1` 取 rc 时拿到的是 tail 的退出码（改先整段取、再取末行）。
 
 ## 7. 收尾读数
+
+| 项 | 读数 | 命令 |
+|---|---|---|
+| `docs-health --brief` | **0 FAIL / 0 WARN / 0 NOTE**（180 文档 / 14 项目） | `~/.pi/agent/bin/docs-health --brief` |
+| `check-doctor.sh --staged-fast` | **FAIL=0**；WARN=3（全部 = 反作弊自检夹具内部计数，非仓内告警） | `scripts/check-doctor.sh --staged-fast` |
+| 本轮门禁 `gate.sh` | **rc=0（8/8 ok）** + `--self-test` **PASS** | `.pi/plans/2026-12-06-上游发信轮-ping备料/gate.sh` |
+| 索引再生成 | `reports/README.md` 1179 篇 / `scripts/README.md` 492 入口，均 `--check` 最新 | `reports-index.py --check` |
+| 提交 | `60f903148d`（已推 `github main`） | `git log --oneline -1` |
+
+收尾状态：工作区 clean；设备未碰（本轮无上机动作）；无外发、无审批件、无 patchwork 推送。
+
+## 需要用户干预（其余全部已做完）
+
+1. **政策闸**：`TASKS/UPSTREAM.md` §发信频率政策（2026-12-02）未解除前，12-09 起四封 ping 与 12-10 的 delta **都不能真发**；解除需用户点头。
+2. **逐件 `--approve`**：真发当天走 `send-approval.sh --request` → 用户 `--approve` → `send-preflight.sh`（G8 当场读数）。
+3. **优先级确认（可选）**：若认为 camss（球在 Loic）比 P3 更急，可与 12-11 互换；这只是排序，不影响任何门。
+4. **delta 的 G4**：真发轮要重跑 `dtbs_check`（本轮无内核树），或授权我用 `build-slot` 拉一份 7.4-rc3 树预跑。
