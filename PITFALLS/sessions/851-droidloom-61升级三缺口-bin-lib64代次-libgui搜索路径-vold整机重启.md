@@ -41,7 +41,10 @@ F linker : CANNOT LINK EXECUTABLE "/system/bin/surfaceflinger": cannot locate sy
 - 取法：`/proc/<cell-init>/root/...` 直接读 cell rootfs（`nsenter -t <init> -m` 后没有 `/bin/sh`/toybox，本轮踩过）。
 - x9（55 树 + 61 libgui = PASS）与这里不冲突：55 的 surfaceflinger 不引用该符号。
 
-## 缺口 3（b2b）：61 的 vold 失败 ⇒ init `reboot_on_failure` ⇒ **整机重启**
+## 缺口 3（b2b）：~~61 的 vold 失败 ⇒ init `reboot_on_failure` ⇒ 整机重启~~ **作废（2026-12-06）**
+
+> **本缺口结论已推翻**：这三行在 55 健康态的每次 cell 启动都会出现，后果是 **cell 级 init re-exec**，不是主机重启。
+> 见 **#853**（`sessions/853-…md`）与 `reports/droidloom-b2a-recipe-override-r33-20261206.md` §3。下面原文保留作沿革。
 
 ```
 vold: Failed to open default fstab: No such file or directory

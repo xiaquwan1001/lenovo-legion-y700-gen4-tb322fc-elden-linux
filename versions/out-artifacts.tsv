@@ -39,3 +39,6 @@ out/atl-audio-r27-real-opensles-b	verified	第二十七轮 lane d T107 音频判
 out/atl-audio-r27-real-opensles-c	verified	第二十七轮 lane d T107 音频判据 88M：真库档（相对 -o，验「相对路径缺陷已修」）：读数与 -b 逐位相同（RMS 5174.4）；同 -b 可重建	reports/atl-opensles-real-r27-20261206.md	2026-12-06
 out/atl-audio-r27-shimbase	verified	第二十七轮 lane d T107 音频判据 88M：shim 档 A/B 对照（r24 真实现）：capture.wav + verdict.tsv(audible, RMS 5044.0)；可删后去掉 ATL_OPENSLES_SHIM 重跑重建	reports/atl-opensles-real-r27-20261206.md	2026-12-06
 out/atl-audio-r27-real-opensles	verified	第二十七轮 lane d T107 音频判据 2.4M：缺陷复现件（相对 -o 失败那跑）：raw/atl.log 里就是 `can't create app data dir …` 原文，作为修复前证据保留	reports/atl-opensles-real-r27-20261206.md	2026-12-06
+out/atl-r28-20261206	verified	第二十八轮 ATL GLES 造件 898M：GLES 抓帧/日志基线（gles-default*、egl-probe、baseline）；可删后按 reports 内命令重跑重建	reports/atl-gles-r28-20261206.md	2026-12-06
+out/droidloom-supervisor-repro	verified	第二十九轮 supervisor 逐字节复现造件 850M（build/ + src-pathcheck/ + readings.txt，复现 0f175d5c…）；可删后重跑 scripts/droidloom-supervisor-repro.sh 重建	reports/droidloom-supervisor-repro-r29-20261206.md	2026-12-06
+out/limbus-bootimage-r30-20261206	verified	第三十轮 limbus bootimage 单键 NEGATIVE 造件 297M：属性面无差异的取证原件（01–03 前后读数、0x 清单）；重跑口径见 reports/limbus-singlekey-bootimage-r30-20261206.md	reports/limbus-bootimage-r30-20261206.md	2026-12-06
