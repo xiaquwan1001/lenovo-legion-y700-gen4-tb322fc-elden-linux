@@ -1,3 +1,5 @@
+> **RETIRED 2026-12-06（T110 #7）**：本目录只有 `0001`（host resolvers）退役，理由 = 上游已含 `8fea479`（在 61 内，判据 = `runtime/droidloom-supervisor/src/dhcp_responder.rs:55 const RESOLV_CONF`）；`0002`（text_input `held`）/`0003`（`key_target`）**仍 keep**。
+
 # droidloom 0.1.0-58 本机补丁集（2026-12-04 rebase）
 
 基线 = 上游 `denialwm/droidloom` `origin/main` HEAD **`250fe9d`「Package release 58」**（2026-12-03T21:23Z

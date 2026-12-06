@@ -34,8 +34,9 @@
 #
 # 2026-12-04 建（自 55 脚本派生，reports/droidloom-rebase-58-20261204.md lane H §5）：
 #   与 55 的差别：① 58 官方 runtime 的 /usr/bin 全量先装（上游 58 的 droidloom-applications /
-#   droidloom-doctor 也在包内），再用我们带 3 条 local 提交的 3 件覆盖（droidloomd /
-#   droidloom-wayland / droidloom-supervisor）；② helper 用 **58 官方件**（runuser-sbin-path
+#   droidloom-doctor 也在包内），再用我们带 2 条 local 提交的 3 件覆盖（droidloomd /
+#   droidloom-wayland / droidloom-supervisor；两条 = text_input 的 held、key_target 键路由；
+#   resolvers 那条已退役 = 上游 8fea479）；② helper 用 **58 官方件**（runuser-sbin-path
 #   已由上游 e22c6ff 收取，不再需要我方 004 编译件），判据 8 改为「官方 helper 在双路径且
 #   strings 含 /usr/sbin/runuser」；③ image 包只带 vendor.raw.img，system/product/system_ext
 #   仍来自 base-49，不许删。

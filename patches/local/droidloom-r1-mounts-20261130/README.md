@@ -1,3 +1,5 @@
+> **RETIRED 2026-12-06（T110 #17）**：理由 = 实验阴性（mounts 文本清洗后 `Kill Process` 仍 3、`ErrCode` 仍 `20059`），设备已回滚；上游替代 = 无（实验阴性）。文件保留作证据——在役 supervisor 复现配方仍引用本贴（`scripts/droidloom-supervisor-repro.sh` 的 reverse-check）。
+
 # T57 R1 本地补丁：mounts 文本清洗（O1+O2+O3），2026-11-30
 
 一次性实验补丁。基线 = `build/droidloom-54-src` HEAD `bb527c6` + 既有 7 文件本地补丁集

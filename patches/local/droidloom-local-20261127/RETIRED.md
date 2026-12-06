@@ -1,0 +1,1 @@
+> **RETIRED 2026-12-06（T110 #10–#13）**：本目录 4 贴全部退役，理由 = 上游已含等价改动；上游替代 = `001`→`55ceff2`（wifi provisioning，我方那版从未上机）、`002`→`d6a695d`（`--kill-child=KILL` + `SIGKILL`）、`003`→`8fea479`（host resolvers）、`004`→`e22c6ff`（runuser `/usr/sbin`，credited EvilBorsch）。四枚 sha 均已 `merge-base --is-ancestor <sha> v0.1.0-61` = YES；文件保留作证据。

@@ -1,3 +1,5 @@
+> **RETIRED 2026-12-06（T110 #16）**：理由 = 上游已含 `63d0443`（在 61 内，判据 = `git grep -c set_android_display_extent v0.1.0-61 -- graphics/droidloom-composer-aidl/src/denial.rs` = 6）；上游替代 = `63d0443`。文件保留作证据。
+
 # droidloom 54 本机补丁：旋转后合成空间不跟随（2026-11-30）
 
 对应 `reports/droidloom-rotation-20261130.md` R1 与上游

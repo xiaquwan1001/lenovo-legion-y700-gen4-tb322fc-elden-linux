@@ -39,6 +39,7 @@ RC=0
 SLOT_ID=
 ok()   { echo "  ok:   $*"; }
 warn() { echo "  WARN: $*"; }
+skip() { echo "  skip: $*"; }
 bad()  { echo "  FAIL: $*"; RC=1; }
 
 log() { mkdir -p "$OUT/logs"; }
@@ -127,8 +128,10 @@ self_test() {
 		bad "缺 runtime/droidloom-supervisor/src/development.rs"
 	fi
 
-	if [ -f "$REPO/patches/local/droidloom-r1-mounts-20261130/0001-r1-mounts-cleanup.patch" ] \
-	   && git -C "$SRC" apply --check -R "$REPO/patches/local/droidloom-r1-mounts-20261130/0001-r1-mounts-cleanup.patch" 2>/dev/null; then
+	local r1_patch=$REPO/patches/local/droidloom-r1-mounts-20261130/0001-r1-mounts-cleanup.patch
+	if [ ! -f "$r1_patch" ]; then
+		skip "r1-mounts retired (T110 #17)"
+	elif git -C "$SRC" apply --check -R "$r1_patch" 2>/dev/null; then
 		ok "R1 mounts 补丁已在树里（reverse-check 通过）"
 	elif [ -d "$SRC/.git" ]; then
 		warn "R1 mounts 补丁不在树里：先 git apply patches/local/droidloom-r1-mounts-20261130/0001-r1-mounts-cleanup.patch"

@@ -1,3 +1,5 @@
+> **RETIRED 2026-12-06（T110 #14–#15）**：本目录 4 贴全部退役，理由 = 被 `patches/local/droidloom-58/0002`（text_input `held`）/`0003`（`key_target`）的 rebase 形态取代（这两目录只是 51/52 期的行号上下文，不是独立资产）；上游替代 = 无（上游 61/63 仍无这两形态，见 T110 #8/#9）。文件保留作证据。
+
 # T43：droidloom-wayland 本机 IME 缓解（2026-11-28）
 
 对应 `reports/t38-keypad-rootcause-20261128.md` 因果链的**客户端两环**：Android 侧

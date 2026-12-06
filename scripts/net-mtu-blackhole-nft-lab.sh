@@ -135,6 +135,16 @@ setup() {
 	nrun $CL ip route add default via 10.199.1.1
 	nrun $SV ip route add default via 10.199.2.1
 	nrun $RT sysctl -q -w net.ipv4.ip_forward=1
+	# 关掉 TSO/GSO/GRO：否则 nft 的 forward 钩子看到的是 **GSO 聚合 skb**（如 1475 B），
+	# 会把「本该分成 1448+27 两帧、只丢首帧」的情况整包丢掉 —— 那是装置引入的第二个变量。
+	# 关掉后钩子看到的就是线上帧，丢的正好是 >1400 的那些。
+	local spec ns2 if2
+	for spec in "$CL:veth-cl" "$RT:veth-cl-r" "$RT:veth-sv-r" "$SV:veth-sv"; do
+		ns2=${spec%%:*}
+		if2=${spec##*:}
+		nrun "$ns2" ethtool -K "$if2" tso off gso off gro off >/dev/null 2>&1 ||
+			say "   !! ethtool -K $ns2:$if2 失败（缺 ethtool？GSO 聚合会重新引入误差）"
+	done
 	blackhole_on U || return 1
 	# 服务端与客户端都用 OpenSSL 3.5：默认曲线组 = X25519MLKEM768 ⇒ 现场同款
 	# （ECDSA P-256 自签证书，证书链小，不额外放大回程）
