@@ -165,3 +165,10 @@
   这六类动作（备料 / 编译 / 上机 / 简洁草案 / 可复现脚本 / diff+回滚方案）**一律不必逐次请示**，也**不受“发信暂停期”限制**；
   ATL 路线（构建/沙箱/补丁/上机验证）全线自主推进。**仍保留的两道闸**：① 真正**发出**内核补丁/上游信件前跑 `send-approval.sh --request` 并把摘要呈给用户（上条未废）；
   ② 任何会**写设备槽位/分区**的动作仍走 `device-lock.sh` + 显式回滚命令，并写进报告。
+
+  **★ATL 上游化常设授权（2026-12-06 用户口述：「可以，默认允许、发完报备即可。发之前先看这个仓库对贡献的要求以及是否有类似 issue/pr」）**：
+  上游 `gitlab.com/android_translation_layer/{android_translation_layer,bionic_translation,art_standalone}` 的 **issue / MR 投递默认允许**，
+  不再逐条请示（台账 = `TASKS/next/T109.md`）。**发前必须三件**：① 逐字读过目标仓的贡献要求（`CONTRIBUTING*` / `.gitlab/` issue-MR 模板 / MR 描述规范）；
+  ② 查重——同类 issue 与 MR（含 closed）都要查到，命中就回帖而不是新开；③ AI 辅助披露 + 每条论断的可复现证据（技能 `upstream-pr-etiquette`）。
+  发完**同一轮**把链接、iid、发送时间、以及“已核贡献要求/已核查重”的读数写进 `TASKS/next/T109.md` 台账与 `reports/`。频率：同一仓每轮 ≤1 条（`PITFALLS #847` 同类理由）。
+  注意：本条**不覆盖**内核补丁/上游信件（那些仍走上一条 `send-approval.sh` 闸），也不覆盖其他 GitLab/GNOME 项目。

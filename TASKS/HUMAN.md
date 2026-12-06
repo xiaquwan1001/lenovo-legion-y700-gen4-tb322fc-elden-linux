@@ -7,6 +7,9 @@
 
 ## A. 放行类（差你一句"可以发/可以写"）
 
+> **ATL 上游（`gitlab.com/android_translation_layer/*` 的 issue/MR）不在此列**：2026-12-06 用户改为「默认允许、发完报备」常设授权
+> （`.pi/AGENT-OPS.md` §7；台账 `TASKS/next/T109.md`），发前只需核贡献要求 + 查重。
+
 | # | 动作 | 我准备的件 | 判据 | 指针 |
 |---|---|---|---|---|
 | **H1** | 放行 **WCN7861 BT v4** 单补丁投递上游（v3 已被维护者判「同日多版」冻结） | `patches/upstream/wcn7861-bt-v4-20261206/`（只改 `qcom,wcn7850-bt.yaml`：fallback 对 + `firmware-name` 必填；风格门 GREEN、`dt_binding_check` 按诊断文本判绿） | 投后 `send-approval` 记录 + lore 归档 3/3 | `TASKS/NEXT.md` §4.0a WCN7861 v4 行 · `reports/r35-wcn7861-v4-prep-and-legacy-retire-20261206.md` |
