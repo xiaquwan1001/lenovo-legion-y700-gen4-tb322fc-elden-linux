@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1200
+- 报告总数：1201
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -86,6 +86,7 @@
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
 | `c3` | 3 | `c3-spic-verdict-20261115.md` |
 | `cc` | 3 | `cc-page-switch-visual-20261201.md` |
+| `comm` | 3 | `comm-lane-r34-20261206.md` |
 | `d10` | 3 | `d10-monitor-20261205-d.md` |
 | `disk` | 3 | `disk-audit-20261126.md` |
 | `droid` | 3 | `droid-juicer-elden-20261203.md` |
@@ -126,7 +127,6 @@
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
 | `cloud` | 2 | `cloud-archive-20261203.md` |
 | `code` | 2 | `code-boundary-preinject-20261031.md` |
-| `comm` | 2 | `comm-track-20261130.md` |
 | `coolapk` | 2 | `coolapk-publish-20261129.md` |
 | `coresight` | 2 | `coresight-subscription-state-20261202.md` |
 | `d16` | 2 | `d16-sensorproxy-sync-20261127.md` |
@@ -1396,6 +1396,12 @@
 - `cc-panel-open-time-20261201.md` — T76② 「点条目切页有延迟」：把 cc 的面板重建耗时变成机器判据（2026-12-01）
 - `cc-interaction-deep-20261130.md` — cc-interaction-deep — gnome-control-center 48.4 侧栏三现象硬证据补齐（2026-11-30）
 
+## `comm`（3）
+
+- `comm-lane-r34-20261206.md` — 通信只读 lane · 第三十四轮（2026-12-06）
+- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
+- `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
+
 ## `d10`（3）
 
 - `d10-monitor-20261205-d.md` — D10 通信窗口监控（第二十一轮 lane c，2026-12-05，只读）
@@ -1629,11 +1635,6 @@
 
 - `code-boundary-preinject-20261031.md` — code-boundary 投递前静态门禁独立复核 — 2026-10-31
 - `code-style-and-duty-overlap-audit-20261030.md` — 代码风格 / 上游规范 / 职责重复 / 需求对齐 审计（L5）
-
-## `comm`（2）
-
-- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
-- `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
 
 ## `coolapk`（2）
 

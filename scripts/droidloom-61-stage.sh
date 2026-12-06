@@ -28,6 +28,7 @@ STAGE=${STAGE:-$ROOT/out/droidloom-61/stage}
 DEVICE=${DEVICE:-$ROOT/scripts/device-ctl}
 DEV_PKG=${DEV_PKG:-/tmp/droidloom-61}
 DEV_SCRIPT_DIR=${DEV_SCRIPT_DIR:-/tmp}
+PERSIST_DIR=${PERSIST_DIR:-/root/droidloom-61-material}   # /tmp 是 tmpfs：复位后回滚还需要脚本/recipe
 
 # 61 发布包的 GitHub release digest（reports/droidloom-61-device-20261205.md §2 逐字）
 EXPECT_RUNTIME=${EXPECT_RUNTIME:-2fbfebcf4783e83b72bdb2812f4bcb43f68884201d57d7233f05056b91856a4f}
@@ -130,6 +131,7 @@ print_manifest() {
   $DEV_PKG/cell-spec-arm64.json   <- $RECIPE   # b2a 修复数据（#852）
   $DEV_SCRIPT_DIR/droidloom-61-upgrade.sh
   $DEV_SCRIPT_DIR/droidloom-cell-override.sh   # 升级脚本用 \$SCRIPT_DIR 找它
+  $PERSIST_DIR/{upgrade,override}.sh + cell-spec-arm64.json   # 持久副本（复位后 /tmp 丢，回滚靠它）
 EOF
 }
 
@@ -172,7 +174,9 @@ push() {
 	step timeout -k 10 120 "$DEVICE" ssh "printf '%s  %s\n%s  %s\n' $EXPECT_RUNTIME /tmp/droidloom-61-runtime.zst $EXPECT_IMAGE /tmp/droidloom-61-image.zst | sha256sum -c -" || return 1
 	step timeout -k 10 120 "$DEVICE" ssh "mkdir -p $DEV_PKG/runtime $DEV_PKG/image && tar --zstd -xf /tmp/droidloom-61-runtime.zst -C $DEV_PKG/runtime && tar --zstd -xf /tmp/droidloom-61-image.zst -C $DEV_PKG/image" || return 1
 	step timeout -k 10 120 "$DEVICE" ssh "ls $DEV_PKG/runtime/usr $DEV_PKG/image/usr/lib/droidloom/images/images >/dev/null" || return 1
-	ok "设备侧物料就绪（$DEV_PKG + $DEV_SCRIPT_DIR 两个工具/脚本）"
+	# tmpfs 保险：复位后 /tmp 全丢，回滚只剩这里
+	step timeout -k 10 120 "$DEVICE" ssh "mkdir -p $PERSIST_DIR && cp -a $DEV_SCRIPT_DIR/droidloom-61-upgrade.sh $DEV_SCRIPT_DIR/droidloom-cell-override.sh $DEV_PKG/cell-spec-arm64.json $PERSIST_DIR/ && sync" || return 1
+	ok "设备侧物料就绪（$DEV_PKG + $DEV_SCRIPT_DIR 脚本；持久副本 $PERSIST_DIR）"
 	print_manifest
 }
 

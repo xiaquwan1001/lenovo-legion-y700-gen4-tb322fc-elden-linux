@@ -100,7 +100,7 @@ scripts/droidloom-61-stage.sh --push      # /tmp/droidloom-61/{runtime,image,hos
 scripts/droidloom-61-stage.sh --selftest  # 1 正路 + 3 负路
 ```
 
-`--push` 之后窗口另把升级脚本/合并工具/recipe `cp -a` 到 `/root/droidloom-r34/` 并 `sync`（`/tmp` 是 tmpfs，复位即丢）。
+`--push` 自带持久副本：升级脚本/合并工具/recipe 同时 `cp -a` 到设备 `/root/droidloom-61-material/` 并 `sync`（`/tmp` 是 tmpfs，复位即丢；窗口另留一份 `/root/droidloom-r34/` 兼容旧用法）。
 
 ## 6. 回滚路径自证（#858）
 
@@ -123,3 +123,9 @@ v2 窗口在 61 全绿后显式回滚（本轮不改变项目默认版本）：
 4. **`droidloom-package-helper setup` 从未重跑**（`package-state.json` 记 54 而在役 55）：`--from-recipe` 是最小修法；
    是否在升级末尾恢复「跑 setup」仍是产品决策。
 5. **仓内 `packaging/debian/.work/payload49/base/…/images/*.img` 是 48 MiB 截断副本**（不是 base-49 取证源；见 `installd-impact.md` §0）。
+
+## 8. 通信 lane（只读，D10 常设）
+
+`reports/comm-lane-r34-20261206.md`：窗内人类待回应 **0**；补扫 D10 未监区间（12-05T12:43:31Z→12-06T06:00Z）有 3 件需动作——
+Krzysztof 对 wcn7861 v2 的实质技术质询（我方回信只答了频率）、sashiko `[Medium]`（复用 `qca_soc_data_wcn7850` 会灌错固件）、
+droidloom `#67`（Gibbz 要宿主日志 + 补丁 0043）。**本轮零外发**；这些留作下一轮外发批次的输入（发信仍需三件前提 + `send-approval`）。
