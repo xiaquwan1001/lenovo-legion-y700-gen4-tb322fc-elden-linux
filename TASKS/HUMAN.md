@@ -1,0 +1,38 @@
+# 需要人做的事（HUMAN 待办队列）
+
+> **本文件唯一职责**：把「agent 做不了、只有人能做/只有人能放行」的项集中一处，方便你有空时一次处理完。
+> 纪律：**能由 agent 自主推进的一律不进本文件**（那些在 `TASKS/NEXT.md` §4.0a / `TASKS/UPSTREAM.md` §7）；
+> 每条 = 一句动作 + 判据 + 我已备好的件 + 指针；做完把该行移到文件末「已完成」并写日期，**不删**。
+> 最后核对：**2026-12-06**（第三十六轮，`reports/` 与 `TASKS/next/` 现查）。
+
+## A. 放行类（差你一句"可以发/可以写"）
+
+| # | 动作 | 我准备的件 | 判据 | 指针 |
+|---|---|---|---|---|
+| **H1** | 放行 **WCN7861 BT v4** 单补丁投递上游（v3 已被维护者判「同日多版」冻结） | `patches/upstream/wcn7861-bt-v4-20261206/`（只改 `qcom,wcn7850-bt.yaml`：fallback 对 + `firmware-name` 必填；风格门 GREEN、`dt_binding_check` 按诊断文本判绿） | 投后 `send-approval` 记录 + lore 归档 3/3 | `TASKS/NEXT.md` §4.0a WCN7861 v4 行 · `reports/r35-wcn7861-v4-prep-and-legacy-retire-20261206.md` |
+| **H2** | 放行 **D9 arm-smmu `smr_mask_mask` 窄改** 投递（不依赖 fork ABI 的那条窄改） | 台账条目 D9 + 依据 `arm-smmu.c:1524-1526` 校验逻辑；备料可自主、**投递需批准** | 批准后我出补丁 + preflight，再报你确认实发 | `TASKS/next/T82.md` 余项 · `reports/preserve-abi-upstream-research-20261204.md` §更正A/B/C |
+| **H3** | 放行 **salsa 外部写**：fork `packaging-tools` 修 Mobian CI（`simple-ci.yml` 给 `dpkg-buildpackage` 加 `--host-arch=${BUILD_ARCH}`） | 定因已完成（job 10766710 首错 `dpkg-genbuildinfo: error: binary build with no binary artifacts found`） | fork 建好 + 本仓 `ci_config_path` 指过去 + T106 pipeline 转绿 | `TASKS/next/T106.md` · `reports/t106-mobian-ci-20261204.md` |
+| **H4** | 放行 **`droid-juicer` MR**（`lenovo,elden.toml` 16 件固件 + `MR-DESCRIPTION.md` 已写好，**未 push、未开 MR**） | 文件在 `TASKS/next/T88.md` 指针处；机制已验（partition 走 `/dev/disk/by-partlabel`、`dynpart = "super"`），整表未验 | MR 打开 + 维护者回 | `TASKS/next/T88.md` · `reports/droid-juicer-elden-20261203.md` §5 |
+
+## B. 真手指 / 现场目视类（设备在机时一次做完，顺序我排）
+
+| # | 动作 | 用时 | 判据 | 指针 |
+|---|---|---|---|---|
+| **H5** | **nt36536 触屏 `evtest` 真手指验收**（T86 只剩这一条：`reset-gpios` 不在设备 DT ⇒ 走 B「驱动 optional」路线） | ~5 min | `evtest` 出 X/Y 坐标 + 触摸/抬起事件成对 | `TASKS/next/T86.md` |
+| **H6** | **OSK 四类真人样本**（G1-38 唯一剩余）：Firefox / GTK3 / Qt 各一例「弹起·失焦收·Alt+Tab 漏收·无抖动」 | ~10 min | 四类各记一次现象（成功/失败都记） | `TASKS/G1.md` G1-38 行 · `PITFALLS #653` |
+| **H7** | **撕屏取证 + 音色听感**（T80 两条归人的判据） | ~10 min | 撕屏：滑窗时截图留档；音色：主观描述「闷/尖/正常」 | `TASKS/next/T80.md` |
+| **H8** | **物理重启许可**（每次需要时） | — | 2026-12-06 已批准一次（droidloom 61 跨重启判据） | 本文件末「已完成」H8 |
+
+## C. 需外部人回复（我催，不由你动手）
+
+| # | 等谁 | 在等什么 | 我的动作 |
+|---|---|---|---|
+| **H9** | Mobian 维护者 | `#61` 里选定 7.2/7.3 基线与先后顺序 | 到点催问（与 T41 MR 前置同一闸） |
+| **H10** | droidloom 上游 | base > `0.1.0-49` 发布（T104 复测 57+ 唯一阻塞） | 每轮现查发布页 |
+| **H11** | 内核维护者 | M3-DTS v10（观察期至 2026-12-10 ⇒ 到点发 ping）、M11 pstore v1、M8 mdss v5 | 到点 ping / 按回复出 v2 |
+
+## 已完成（不删）
+
+| # | 日期 | 结论 |
+|---|---|---|
+| H8 | 2026-12-06 | 用户批准重启一次 ⇒ 用于 droidloom 61 跨重启判据（`release=61` + `adb=1` + `cell.json 53` + `diff-recipe rc=0`） |

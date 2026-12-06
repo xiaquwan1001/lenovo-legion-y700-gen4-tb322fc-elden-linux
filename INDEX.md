@@ -101,6 +101,7 @@
 > （本仓内简称 **`INK-§0-20261205-轮次下沉`**＝第二十六轮 lane b 门 B4 的 grep 串，改名请同步 `gates/_common.sh`）；零删改，抽段区间 / sha 对 / 回滚见 `reports/doc-trim4-20261205.md`。当日读数查那里，**不要据此判现状**。
 
 ## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-06 00:0x CST（第二十六轮收口，3 lane，gate a/b/c 全 rc=0））
+> **只有人能做/能放行的事 → `TASKS/HUMAN.md`**（放行 / 真手指验收 / 等外部回复三类；agent 可自推的不进该文件）。
 > **第二十六轮（3 lane，父代理独立复跑 + 造坏对照）**：
 > ① limbus：非属性通道收窄成 **14 行判决矩阵**（6 in-window / 7 out / 1 undecided），`reports/limbus-channels-r26-20261205.md`、`TASKS/next/T57.md`。
 > ② 文档：12-05 轮次叙事逐字下沉 ⇒ INDEX 112131→79671 B、NEXT 98682→54957 B（零丢失复核），`reports/doc-trim4-20261205.md`。
