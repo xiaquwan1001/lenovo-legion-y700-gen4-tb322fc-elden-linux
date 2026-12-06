@@ -46,6 +46,14 @@
 # 依据：reports/droidloom-54-device-window-20261129.md（ABI 8 vs 9 真因与回滚实测）
 #       PITFALLS/sessions/612-droidloom-host-bins-need-matching-runtime.md
 # 纪律：POSIX sh；不停系统级无关服务；备份先于任何写入。
+#
+# 2026-12-06 退役（第三十四轮，PITFALLS #852/#854/#858 收口）：本脚本仍是**旧判据**——
+#   就绪只认 `droidloomctl status`（cell 重启 1 s 内的陈旧 ready 会假绿，#854）、apply 不合并
+#   cell.json 的 android_file_overrides（#852）、rollback 只回文件不恢复 cell.json（#858）。
+#   目标代次 57/58/59 已无升级场景（设备在 55，下一个是 61），保留只会复现 b2a 类事故
+#   （CANNOT LINK / start-limit-hit，且两个读数都判不出）。唯一支持的升级路径 =
+#   scripts/droidloom-61-upgrade.sh（物料走 scripts/droidloom-61-stage.sh）。
+#   --dry-run / --check / --selftest 仍可跑；--apply / --rollback 需显式 ELDEN_ALLOW_RETIRED=1。
 set -eu
 
 PKG_DIR=${PKG_DIR:-/tmp/droidloom-59}   # 设备侧物料目录（scp 进来；env 可覆写，供判据单测）
@@ -537,6 +545,14 @@ case "${1:---dry-run}" in
   --check) MODE=check ;;
   --selftest) MODE=selftest ;;
   *) usage ;;
+esac
+
+# 退役守卫（2026-12-06）：写入路径默认拒绝，见脚本头「2026-12-06 退役」段。
+case "$MODE" in
+  apply|rollback)
+    [ "${ELDEN_ALLOW_RETIRED:-0}" = 1 ] ||
+      die "已退役：升级请用 scripts/droidloom-61-upgrade.sh；确要旧代次自担风险 ⇒ ELDEN_ALLOW_RETIRED=1"
+    ;;
 esac
 
 case "$MODE" in

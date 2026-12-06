@@ -1,0 +1,87 @@
+# send-preflight receipt
+series: wcn7861-bt-v4-20261206
+date_utc: 20261206T080007Z
+baseline_tag: t86-7.4-rc5
+tree: /tmp/send-preflight-apply-t86-7.4-rc5
+patches: 1
+  0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+
+--G1 mode: single
+===== 0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-t86-7.4-rc5 apply --check patches/upstream/wcn7861-bt-v4-20261206/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+[ok]   G1 applies clean on t86-7.4-rc5
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/wcn7861-bt-v4-20261206/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch --tree /tmp/send-preflight-apply-t86-7.4-rc5
+== patch-claim-check: 0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+== pristine tree: /tmp/send-preflight-apply-t86-7.4-rc5
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-t86-7.4-rc5/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/wcn7861-bt-v4-20261206/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+total: 0 errors, 0 warnings, 0 checks, 48 lines checked
+
+"[PATCH v4] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/wcn7861-bt-v4-20261206/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+== patches/upstream/wcn7861-bt-v4-20261206/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+   subject: Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861
+   长度: 正文 7 行(不含 2 行 trailer) / 最长行 74 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== G4 mail-rcpt-check =====
+$ python3 scripts/mail-rcpt-check.py --from-send-sh patches/upstream/wcn7861-bt-v4-20261206/SEND.sh
+OK        marcel@holtmann.org                           250  mail.holtmann.org | 2.1.5 Ok
+OK        luiz.dentz@gmail.com                          250  gmail-smtp-in.l.google.com | 2.1.5 OK d9443c01a7336-2f1b7902b9fsi145045715ad.33 - gsmtp
+UNKNOWN   linux-bluetooth@vger.kernel.org               554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [223.246.96.39] blocked using zen.spamhaus.org; Lis
+UNKNOWN   brgl@kernel.org                               554  smtp1.kernel.org | 5.7.1 Service unavailable; Client host [223.246.96.39] blocked using zen.spamhaus.org; Lis
+UNKNOWN   robh@kernel.org                               554  smtp1.kernel.org | 5.7.1 Service unavailable; Client host [223.246.96.39] blocked using zen.spamhaus.org; Lis
+UNKNOWN   krzk+dt@kernel.org                            -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+UNKNOWN   conor+dt@kernel.org                           -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+OK        quic_bgodavar@quicinc.com                     250  mxa-0031df01.gslb.pphosted.com | 2.1.5 Recipient ok
+OK        quic_rjliao@quicinc.com                       250  mxa-0031df01.gslb.pphosted.com | 2.1.5 Recipient ok
+UNKNOWN   devicetree@vger.kernel.org                    554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [223.246.96.39] blocked using zen.spamhaus.org; Lis
+UNKNOWN   linux-arm-msm@vger.kernel.org                 554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [223.246.96.39] blocked using zen.spamhaus.org; Lis
+UNKNOWN   linux-kernel@vger.kernel.org                  554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [223.246.96.39] blocked using zen.spamhaus.org; Lis
+UNKNOWN   xiaqinghuan@mail.ustc.edu.cn                  503  smtp.ustc.edu.cn | bad sequence of commands
+== 13 个收件人：OK=4 REJECTED=0 UNKNOWN=9（黑名单 1 条，其中命中 0）==
+   注意：UNKNOWN 不是判据（可能 greylist/网络/代理），别据此改名单。
+[ok]   G4 rcpt check 无 REJECTED
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/wcn7861-bt-v4-20261206
+== 系列 wcn7861-bt-v4-20261206：SEND.sh = patches/upstream/wcn7861-bt-v4-20261206/SEND.sh
+== 列表收件人 4 个：linux-bluetooth@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+[ok]   linux-bluetooth@vger.kernel.org            lore        confirmed  since 2026-12-05
+[ok]   devicetree@vger.kernel.org                 lore        confirmed  since 2026-11-17
+[ok]   linux-arm-msm@vger.kernel.org              lore        confirmed  since 2026-11-27
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：4/4 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G8 send-rate（每域/每列表/每系列族 每天 ≤1 次）=====
+$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+backfill: 新事件 0，跳过 3，台账 /home/xuqianhui/y700-elden/versions/send-log.tsv（dry-run，--write 才落盘）
+  ! 跳过 /home/xuqianhui/y700-elden/patches/upstream/mdss-v5-q28-evidence-20261116/logs/sent-20261117-121711.txt：无 RCPT/无 Result:250/无时间戳
+  ! 跳过 /home/xuqianhui/y700-elden/out/mail-20261129/sent-ping-m2-a2-20261129.txt：无 RCPT/无 Result:250/无时间戳
+$ python3 scripts/send-rate.py --check --from-send-sh patches/upstream/wcn7861-bt-v4-20261206/SEND.sh
+send-rate: 判定日 2026-12-06（UTC）· 上限 1 次/天 · 收件人 13 个 · 键 10 个
+  devicetree@vger.kernel.org                 clear        
+  family:wcn7861-bt                          clear        
+  gmail.com                                  clear        
+  holtmann.org                               clear        
+  kernel.org                                 clear        
+  linux-arm-msm@vger.kernel.org              clear        
+  linux-bluetooth@vger.kernel.org            clear        
+  linux-kernel@vger.kernel.org               clear        
+  mail.ustc.edu.cn                           clear        
+  quicinc.com                                clear        
+[ok]   G8 频率键今日均未用满（可发）
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 20c67d8e5d61cbe6c5c3f6ed8f3fc77a9abc1f463b19a55bbab1e7a4092a8e93
+PREFLIGHT_OK wcn7861-bt-v4-20261206 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/wcn7861-bt-v4-20261206-20261206T080007Z.txt 20261206T080007Z 20c67d8e5d61cbe6c5c3f6ed8f3fc77a9abc1f463b19a55bbab1e7a4092a8e93

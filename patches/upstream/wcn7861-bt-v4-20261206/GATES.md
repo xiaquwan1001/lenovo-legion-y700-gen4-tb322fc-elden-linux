@@ -1,0 +1,29 @@
+# wcn7861-bt-v4 门禁账（2026-12-06，备料态，未外发）
+
+基线：mainline `v7.4-rc5` = `fe6ff8d5d675c`（`build/daily` 的 tag `t86-7.4-rc5`）。
+一次性 worktree：`/tmp/wt-wcn4`（`git -C build/daily worktree add --detach /tmp/wt-wcn4 fe6ff8d5d675c`，1.9 G，用完删）。
+
+| # | 门 | 命令 | 结果 |
+|---|---|---|---|
+| 1 | apply --check | `git -C /tmp/wt-wcn4 apply --check 0001-…patch` | **rc=0**，无 offset/fuzz |
+| 2 | checkpatch | `perl scripts/checkpatch.pl --strict --no-signoff 0001-…patch` | **0 errors / 0 warnings / 0 checks**（48 行），"ready for submission" |
+| 3 | msg-style | `python3 scripts/msg-style-check.py 0001-…patch` | **VERDICT: GREEN**（正文 7 行 / 最长 74 列 / 3 段） |
+| 4 | dt_binding_check | `./gate.sh /tmp/wt-wcn4` | **GATE PASS**（rc=0，本 binding 零诊断，`DTEX` 例子真产出；反向 apply 后树干净） |
+| 5 | 门自检（判别力） | `./gate.sh /tmp/wt-wcn4 --selftest` | **SELFTEST PASS**：例子去掉 `firmware-name` ⇒ 报 `'firmware-name' is a required property`（+ yamllint `empty-lines`）；**rc 仍是 0**，所以门判的是诊断文本不是 rc（#470/#471） |
+| 6 | send-preflight | `scripts/send-preflight.sh --series patches/upstream/wcn7861-bt-v4-20261206 --base t86-7.4-rc5 --send-sh …/SEND.sh` | **G1–G8 全绿**；收据 `reports/artifacts/send-preflight/wcn7861-bt-v4-20261206-20261206T080007Z.txt`（PREFLIGHT_OK） |
+| 7 | dry-run | `bash SEND.sh --dry-run` | 门 0 绿 / 门 1 未批准（预期，人工闸）/ 门 2 clear；**Subject 行数 1（期望 1）**；RCPT 13 个（To 3 + Cc 10） |
+| 8 | 收件人 | `./scripts/get_maintainer.pl --no-git-fallback --no-rolestats <binding>` | Bartosz / Marcel / Luiz / Rob / Krzysztof / Conor / Balakrishna / Rocky + linux-arm-msm + linux-bluetooth + devicetree；LKML 按惯例补 |
+
+## 反向证据（本轮实测，供后来者）
+
+- `make dt_binding_check` 的 **rc 不为 schema 诊断负责**：`Documentation/devicetree/bindings/Makefile`
+  里 `cmd_chk_bindings`/`cmd_yamllint`/`cmd_chk_style` 都是 `|| true`，`scripts/Makefile.dtbs` 的
+  `cmd_dtb_check` 也是 `... || true`。只有 **YAML 语法错** 才让 make 非 0（实测 rc=2）。
+  ⇒ 判据 = `rc==0 && 本文件零诊断 && DTEX 行存在`（`gate.sh` 已固化，`--selftest` 钉住）。
+- 例子里的 `firmware-name` 用占位名 `qca/nvm.bin`/`qca/rampatch.bin`，不写产品固件名（风格硬线）。
+
+## 仍需人工
+
+- 门 1 `send-approval`（v4 不发送，等用户放行 + #847 同日不重投）。
+- 回信正文（`reports/wcn7861-reply-draft-r34-20261206.md` §4.1）需用户润色后单独发，To/Cc 必须带
+  `devicetree@` / `linux-arm-msm@` / `linux-kernel@`。

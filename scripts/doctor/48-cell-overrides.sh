@@ -15,6 +15,10 @@
 #   A3 `scripts/droidloom-cell-override.sh` 必须实现 `--merge-recipe` 与 `--diff-recipe`，
 #      且 `--selftest` 真跑通过（纯夹具、零设备、~1 s）
 #   A4 反作弊：把 apply 分支里的调用摘掉（临时副本）⇒ A2 必须判红（判别力标定）
+#   A5 物料清单 `scripts/droidloom-61-stage.sh` 自检通过 + recipe 缺失时 --check 判红（反作弊）
+#   A6 61 脚本 rollback 既备份也恢复 `cell.json`（PITFALLS #858）+ 摘掉恢复 ⇒ 判红
+#   A7 旧代次 57/58/59 升级脚本必须带退役守卫（`apply|rollback` 分支需 ELDEN_ALLOW_RETIRED）
+#      + 摘掉守卫 ⇒ 判红（它们没有 #852/#854/#858 的修，留着会被误用）
 #
 # 三态：全绿 → [ok]；任一条坏 → [FAIL]；文件缺失 ⇒ FAIL（不是 SKIP：这些文件必须存在）。
 set -u
@@ -123,3 +127,28 @@ if [ -f "$UP" ]; then
     ok "A6 反作弊通过（摘掉恢复 ⇒ 判红）"
   fi
 fi
+
+# ---- A7 旧代次升级脚本必须显式退役（第三十四轮收口）----
+# 决定：57/58/59 三脚本不再回植 #852/#854/#858（目标代次已无升级场景：设备在 55，下一个是 61），
+# 改为**写入路径默认拒绝**。留白的风险是后人直接拿 59 脚本升级 ⇒ 重演 b2a/假绿；
+# 所以把「守卫在位」做成机检，并做一次摘守卫的反作弊。
+a7_check() {  # $1 = 脚本；要求 apply/rollback 分支有 ELDEN_ALLOW_RETIRED 硬拦
+  grep -q 'ELDEN_ALLOW_RETIRED' "$1" 2>/dev/null || return 1
+  grep -q '已退役' "$1" 2>/dev/null || return 1
+  # 守卫必须落在写入模式分支里（不是只有注释）
+  grep -qE '^[[:space:]]*apply\|rollback\)' "$1" 2>/dev/null
+}
+for r in 57 58 59; do
+  s="$HELPERS/droidloom-$r-upgrade.sh"
+  if [ ! -f "$s" ]; then bad "A7 缺 $s"; continue; fi
+  if a7_check "$s"; then
+    ok "A7 droidloom-$r-upgrade.sh 已退役（apply/rollback 需 ELDEN_ALLOW_RETIRED=1）"
+  else
+    bad "A7 droidloom-$r-upgrade.sh 没有退役守卫 ⇒ 用它升级会重演 #852/#854/#858"
+  fi
+  sed '/退役守卫/,$d' "$s" > "$tmpd/up-ret-$r.sh"
+  if a7_check "$tmpd/up-ret-$r.sh"; then
+    bad "A7 反作弊失败：摘掉守卫后对 droidloom-$r-upgrade.sh 仍判绿"
+  fi
+done
+ok "A7 反作弊通过（摘掉守卫 ⇒ 判红）"

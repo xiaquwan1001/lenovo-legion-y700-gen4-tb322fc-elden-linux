@@ -1,0 +1,4 @@
+# wcn7861-bt-v4-20261206 的 pre-image 基线（mainline v7.4-rc5 = build/daily tag t86-7.4-rc5 = fe6ff8d5d675c）。
+# 单补丁改既有文件 ⇒ 只登记被改的 blob。Bluetooth 件最终进 bluetooth-next；本地无该树克隆，
+# preflight 用显式 --base t86-7.4-rc5。
+Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml	torvalds@v7.4-rc5	8108ef83e99b9ea5a09d088c9fc92aac2e9b879d
