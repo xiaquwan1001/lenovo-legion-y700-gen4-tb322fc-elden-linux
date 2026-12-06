@@ -13,7 +13,7 @@
 | # | 动作 | 我准备的件 | 判据 | 指针 |
 |---|---|---|---|---|
 | **H1** | 放行 **WCN7861 BT v4** 单补丁投递上游（v3 已被维护者判「同日多版」冻结） | `patches/upstream/wcn7861-bt-v4-20261206/`（只改 `qcom,wcn7850-bt.yaml`：fallback 对 + `firmware-name` 必填；风格门 GREEN、`dt_binding_check` 按诊断文本判绿） | 投后 `send-approval` 记录 + lore 归档 3/3 | `TASKS/NEXT.md` §4.0a WCN7861 v4 行 · `reports/r35-wcn7861-v4-prep-and-legacy-retire-20261206.md` |
-| **H2** | 放行 **D9 arm-smmu `smr_mask_mask` 窄改** 投递（不依赖 fork ABI 的那条窄改） | 台账条目 D9 + 依据 `arm-smmu.c:1524-1526` 校验逻辑；备料可自主、**投递需批准** | 批准后我出补丁 + preflight，再报你确认实发 | `TASKS/next/T82.md` 余项 · `reports/preserve-abi-upstream-research-20261204.md` §更正A/B/C |
+| **H2** | ~~放行 **D9 arm-smmu 窄改**~~ ⇒ **已评估 HOLD（2026-12-04 21:2x）：编译过、上机无判别力、无 reproducer ⇒ 不投**；要重启此线先补 reproducer | 台账条目 D9 + 依据 `arm-smmu.c:1524-1526` 校验逻辑；备料可自主、**投递需批准** | 批准后我出补丁 + preflight，再报你确认实发 | `TASKS/next/T82.md` 余项 · `reports/preserve-abi-upstream-research-20261204.md` §更正A/B/C |
 | **H3** | 放行 **salsa 外部写**：fork `packaging-tools` 修 Mobian CI（`simple-ci.yml` 给 `dpkg-buildpackage` 加 `--host-arch=${BUILD_ARCH}`） | 定因已完成（job 10766710 首错 `dpkg-genbuildinfo: error: binary build with no binary artifacts found`） | fork 建好 + 本仓 `ci_config_path` 指过去 + T106 pipeline 转绿 | `TASKS/next/T106.md` · `reports/t106-mobian-ci-20261204.md` |
 | **H4** | 放行 **`droid-juicer` MR**（`lenovo,elden.toml` 16 件固件 + `MR-DESCRIPTION.md` 已写好，**未 push、未开 MR**） | 文件在 `TASKS/next/T88.md` 指针处；机制已验（partition 走 `/dev/disk/by-partlabel`、`dynpart = "super"`），整表未验 | MR 打开 + 维护者回 | `TASKS/next/T88.md` · `reports/droid-juicer-elden-20261203.md` §5 |
 
@@ -32,7 +32,9 @@
 |---|---|---|---|
 | **H9** | Mobian 维护者 | `#61` 里选定 7.2/7.3 基线与先后顺序 | 到点催问（与 T41 MR 前置同一闸） |
 | **H10** | droidloom 上游 | base > `0.1.0-49` 发布（T104 复测 57+ 唯一阻塞） | 每轮现查发布页 |
-| **H11** | 内核维护者 | M3-DTS v10（观察期至 2026-12-10 ⇒ 到点发 ping）、M11 pstore v1、M8 mdss v5 | 到点 ping / 按回复出 v2 |
+| **H11** | 内核维护者（**判据已更新 2026-12-06**） | ~~M3-DTS v10 待 12-10 ping~~ **作废**：v10 `1/2` 已 Applied（`65f5541`），欠的是 **v10 `2/2` delta** 要不要发（台账 `D12` hunk 比对未完）；M11 pstore v1 静默 **11.1 d**（线程 4 封全是我方）；M8 **mdss 已是 v6**（12-02 起在飞，H11 原写 v5 是旧读数） | 见 A 类 H12/H13 |
+| **H12** | **放行：M3-DTS v10 `2/2` delta 系列**（`patches/upstream/elden-dts-v10-delta-20261205/`，`SEND.sh --send` 现为 `exit 99`） | 发前须先做完 `D12` 逐 hunk 比对（v7 已合入 vs v10 增量），给「发 delta / 作废」的判定 | 投后 patchwork 状态 + lore 归档 | `TASKS/next/T7.md` |
+| **H13** | **放行：M11 pstore v1 第二封 ping**（静默 11.1 d、线程全我方；建议排 **12-09 批**而不是原定 12-14） | 草稿在 `reports/d10-monitor-r36-20261206.md` §1① | 投后看是否有回；仍无则按 §7 写「无回应」结项 | `TASKS/UPSTREAM.md` M11 行 |
 
 ## 已完成（不删）
 
