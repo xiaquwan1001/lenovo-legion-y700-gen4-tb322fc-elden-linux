@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1204
+- 报告总数：1206
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -111,6 +111,7 @@
 | `pending` | 3 | `pending-approvals-20261204.md` |
 | `pitfalls` | 3 | `pitfalls-condense-20261122.md` |
 | `power` | 3 | `power-key-wake-triage-20261202.md` |
+| `r35` | 3 | `r35-reset-audit-laneA-timeline-20261206.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
 | `sensor` | 3 | `sensor-claim-verify-20261126.md` |
 | `stale` | 3 | `stale-alpine-audit-docs-20261119.md` |
@@ -280,7 +281,6 @@
 | `project` | 1 | `project-audit-20261111.md` |
 | `py` | 1 | `py-static-scan-20261120.md` |
 | `qca` | 1 | `qca-fw-download-suspend-20261021.md` |
-| `r35` | 1 | `r35-wcn7861-v4-prep-and-legacy-retire-20261206.md` |
 | `reboot` | 1 | `reboot-bootloader-by-kernel-20261125.md` |
 | `rebuild` | 1 | `rebuild-corrupt-img-20261102.md` |
 | `reject` | 1 | `reject-handling-20261201.md` |
@@ -1549,6 +1549,12 @@
 - `power-thermal-audit-20261202.md` — 电源管理 / SoC 功耗 / 温控 体检（2026-12-02，只读）
 - `power-on-demand-20261125.md` — 按需使用节点 + 休眠：在既有 PM 方案之上的增量深化（TB322FC · 主线 7.3.1 · vk189）
 
+## `r35`（3）
+
+- `r35-reset-audit-laneA-timeline-20261206.md` — lane A — 2026-12-06 16:13 复位：时间线与并发重建（只读审计）
+- `r35-reset-audit-laneB-primitives-20261206.md` — Lane B：危险原语与历史先例审计（16:13 abrupt 复位，只读）
+- `r35-wcn7861-v4-prep-and-legacy-retire-20261206.md` — 第三十五轮 r35（2026-12-06）：wcn7861 v4 备料 + 57/58/59 升级脚本退役 + 61 转正窗口被 abrupt 复位打断
+
 ## `rayburst`（3）
 
 - `rayburst-ab-20261127.md` — rayburst/aria2 GitHub release 下载 hang 的 A/B 复现与定位（D20，2026-11-27）
@@ -2294,10 +2300,6 @@
 ## `qca`（1）
 
 - `qca-fw-download-suspend-20261021.md` — BT 固件下载窗口 × suspend：根因、修复与副作用（2026-10-21）
-
-## `r35`（1）
-
-- `r35-wcn7861-v4-prep-and-legacy-retire-20261206.md` — 第三十五轮 r35（2026-12-06）：wcn7861 v4 备料 + 57/58/59 升级脚本退役 + 61 转正窗口被 abrupt 复位打断
 
 ## `reboot`（1）
 

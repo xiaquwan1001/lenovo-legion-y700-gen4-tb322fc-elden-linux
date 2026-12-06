@@ -39,3 +39,18 @@
   ⇒ **0 复位**（`out/droidloom-r35-20261206/stopcell/`）。串口里同样的 `powerctl_shutdown_time_ms` + `loop3` 卸载之后正常继续。
 - 随即完整重跑 61 转正窗口：apply rc=0、四组判据 **14/14 PASS**、3 次 cell 重启全绿、回滚 55 成功，**boot_id 全程不变**（`reports/droidloom-61-promotion-batch1-20261206.md`）。
 - 结论修正：16:13 那次复位**不可复现**，不再阻塞 61 上机；按间歇性/硬件面挂账（证据已交 hw-stability）。以后 61 上机仍带 boot_id 守卫 + 串口切片。
+
+## 专项审计（2026-12-06，用户要求派子代理查「脚本孤儿/竞争/副作用」；两份报告在 reports/）
+
+- **lane A（时间线与并发，`reports/r35-reset-audit-laneA-timeline-20261206.md`）**：
+  16:13 复位前 10 s（16:13:37）ssh 已不通而串口仍收到客机日志到 16:13:47 ⇒ **先局部挂（网络/调度），后整机**；
+  第一次窗口的孤儿 `--rollback` **没有活到 16:13**：设备侧 `ready-probe-…T081127Z.log` 末行 08:11:32Z = `GREEN` 后结束
+  ⇒ 「孤儿 rollback 与 apply 并发」**证伪**；「停 cell ⇒ vold `reboot_on_failure` ⇒ init 关机」这条序列同日出现 ≥4 次，
+  其中 16:47 那次 apply 全绿未复位 ⇒ 该路径本身也**证伪**。
+- **lane B（危险原语，`reports/r35-reset-audit-laneB-primitives-20261206.md`）**：16:13 链路上**无可达**的
+  reboot/sysrq/fastboot/qbootctl/remoteproc/dd 原语；唯一重副作用 = `rm -rf $LIB/runtime*` + cell/droidloomd stop/start；
+  历史同型最接近 #855（cell teardown 伴随 abrupt、零标记、根因未定）。
+- **仍未解释的部分**：host 在 16:13:30–47 之间无任何内核消息即失去 ssh（串口继续 10 s）⇒ 与「硬挂/PMIC 复位」一致，
+  与色带目视一致；6 组对照 + 两次完整 apply 都 0 复位 ⇒ 挂账为间歇性/硬件面（证据包见 MANIFEST）。
+- **无论结论如何都补的防线**（已落地）：`droidloom-61-upgrade.sh` 设备侧单实例锁（flock，并发直接 die）、
+  `phase`/`PHASE_LOG` 阶段标记（带 boot_id，复位后指出死点）、`stop_all` 不再吞错；doctor §48 **A8**（含反作弊）；selftest 13/13。

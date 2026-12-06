@@ -53,7 +53,7 @@
 判据（与 55 同口径）：audio = `acceptance-automation.sh audio`；ime = `acceptance-automation.sh ime`；
 camera = `cam --capture=5` rc=0 且 `Exposure` 行 ≥20；persist = 3 次 cell 重启（init pid 变化 + adb=1 + `diff-recipe rc=0`）。
 
-## 4. 设备事件：apply 启动 20 s 内整机 abrupt 复位（用户看到色带）→ 判别实验 6 组 0 复现 → 重跑 PASS（PITFALLS #859）
+## 4. 设备事件：apply 启动 20 s 内整机 abrupt 复位（用户看到色带）→ 判别实验 6 组 0 复现 + 双 lane 审计 → 重跑 PASS（PITFALLS #859）
 
 时间线（设备本地 CST）：`16:13:17` apply 启动（第一步 `stop_all`）→ 串口 16:13:46 cell `init: powerctl_shutdown_time_ms:3308:0`
 → `16:13:47 serial closed` → `16:14:20 serial open`（回来，boot_id `8e4e77db-…`，55 态健康：cell.json 51、adb=1、failed=0）。
@@ -72,8 +72,16 @@ host 内核在这段里没有任何输出（cell 日志占满），符合「硬�
 窗口脚本本轮另修了自己的缺陷：前置判据依赖的探针原本在**前置之后**下发（`release` 读空 ⇒ 误判不在 55 并触发一次无谓回滚）；
 现改为先下发探针，且回滚只在 `APPLIED=1` 后执行。
 
+**专项审计（用户点名：怀疑脚本孤儿/竞争/副作用，已派两条 lane）**：
+- lane A（时间线/并发）`reports/r35-reset-audit-laneA-timeline-20261206.md`：16:13:37 ssh 先死、串口仍收到 16:13:47 ⇒
+  先局部挂后整机；第一次窗口的孤儿 `--rollback` 设备侧 `ready-probe-…T081127Z.log` 末行 08:11:32Z GREEN 后结束
+  ⇒ **未与 16:13 的 apply 并发**；「停 cell ⇒ vold `reboot_on_failure` ⇒ init 关机」同日 ≥4 次（含 16:47 绿轮）⇒ 该路径**证伪**。
+- lane B（危险原语）`reports/r35-reset-audit-laneB-primitives-20261206.md`：16:13 链路**无可达** reboot/sysrq/fastboot/qbootctl/
+  remoteproc/dd 原语；历史同型最接近 #855。
+- ⇒ 脚本侧未找到致因；仍按审计建议补防线（单实例锁 / 阶段标记 / stop_all 不吞错 + doctor §48 A8），并在 §5 转为默认 61。
+
 ## 5. 剩余项（给下一个会话 / 人）
 
-1. **61 转正裁决**（handoff 项 2）＝ **人工门**：本批 14/14 已过，余「改默认版本=61」（产品决定）与「1 次主机重启后仍 ready」（需计划内重启）。
+1. **61 已转正（用户 2026-12-06 批准）**：见 `reports/droidloom-61-promotion-batch1-20261206.md` §5；余「1 次主机重启后仍 ready」（需计划内重启）。
 2. 机器人评审按用户 12-06 裁定：同一系列 ≥30 min（`--cache-ttl 1800`），只扫 `logs/sent-*` 或 SENT.md 的真投系列。
 3. wcn7861 v4 的**发送**与**回信** = 人工门（v3 冻结 + #847 频率门；回信 To/Cc 必须带三个列表）。
