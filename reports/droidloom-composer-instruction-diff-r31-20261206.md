@@ -123,6 +123,22 @@ AppliedDenialEvent   54 ～55: FormatFeedback(1) Configure(2) Density(3) Keyboar
 
 **⇒ x12 FAIL 的可检验机制 = §4 的两处枚举中段插入导致 aidl↔composer 判别值错位**，不是内存越界、不是符号缺失。升级到 61 必须整组换：`composer` + `composer_aidl`（协议 crate 静态链进两者，随包一起换）——与 x11（61 aidl 对 + 55 composer）FAIL、61-full PASS 的现状一致。
 
+## 5.5 (b) 档的现有证据：x7 是**静默**停（不是报错停）
+
+从既有产物直接读（`out/droidloom-r28-20261206/x7/`，未重跑设备）：
+
+| 项 | 读数 | 出处 |
+|---|---|---|
+| 判据 1/2（journal 主信号 + `droidloomctl status` / adb） | **FAIL** | `x7/apply.log` |
+| 判据 3–8（journal 干净 / 无 failed unit / release=61 / wayland 在 / wlr-randr 非零 / helper 形态） | **PASS** | 同上 |
+| cell journal 里的错误行 | **0 条**（33 行全是 start/stop 与 ABI 横幅） | `x7/cell-journal.txt` |
+| 最后两条正向日志 | `Droidloom graphics: fallback targets allocated on demand` / `Droidloom direct input: connected to InputFlinger, wire ABI 9` | `x7/cell-journal.txt` tail |
+| `markers.txt`（property service / `ABI N !=` / panicked / boot phase / installd / health） | **空文件** | `x7/markers.txt` |
+
+⇒ (b) 不是「61 某个 dylib 加载失败被日志记下」，而是**cell 起来、wayland 侧连上了 InputFlinger，但没有 adbd、没有 ready**。
+要判就只能往 Android 侧追（SurfaceFlinger/composer3 服务注册面、cell 内 `logcat`、或 droidloom 自己的 trace 级别），
+这是独立一轮的取证工作，**不在本轮**。
+
 ## 6. 未闭合项
 
 - 该机制的**实时证据**（在机 `journalctl --user` 里错位消息的具体序列）尚未取；需上机复跑 x12 并抓 denial 侧日志（属设备动作，非本轮范围）。
