@@ -129,3 +129,19 @@ v2 窗口在 61 全绿后显式回滚（本轮不改变项目默认版本）：
 `reports/comm-lane-r34-20261206.md`：窗内人类待回应 **0**；补扫 D10 未监区间（12-05T12:43:31Z→12-06T06:00Z）有 3 件需动作——
 Krzysztof 对 wcn7861 v2 的实质技术质询（我方回信只答了频率）、sashiko `[Medium]`（复用 `qca_soc_data_wcn7850` 会灌错固件）、
 droidloom `#67`（Gibbz 要宿主日志 + 补丁 0043）。**本轮零外发**；这些留作下一轮外发批次的输入（发信仍需三件前提 + `send-approval`）。
+
+## 9. 机器人评审（wcn7861 系列，2026-12-06 判读）
+
+`scripts/bot-review-check.py` 现读（**一次扫描**，未连跑）：`wcn7861-bt-20261205` 8 条、`wcn7861-bt-v2-20261205` 4 条，
+其中 **1×[High] + 2×[Medium] + 7×[Low]** 未处理 → 已逐条判读并登记 `versions/bot-review-handled.tsv`：
+
+| 评级 | 结论 | 处置 |
+|---|---|---|
+| [High] 8 Mbps `max-speed` 被静默映射成 115200 | **判真**：上游 `qca_get_baudrate_value()` 无 8 Mbps 项（v7.4-rc5 最高 3500000），本机 8M 依赖未提交的 peripheral 协商 | v4 = binding 例子与 dts 降到 3000000（方向 `patches/candidate-bt-maxspeed-3000k.patch`）；cover 明说 8M 属另一系列 |
+| [Medium] fallback 会灌 WCN7850 默认固件（v2/v3 各一条） | **判真**：`firmware-name` 可选 + `qca_serdev_probe()` 忽略返回值 | v4 = fallback 对 `if/then` 要求 `firmware-name` 必填（driver 0 行，见 `reports/wcn7861-reply-draft-r34-20261206.md` §2.1） |
+| 7×[Low]（重复 schema / redundant `firmware-name` / subject 措辞 / description 写 schema 理由 / required 排序 / 例子速率 / 大小写） | 判真或随 v4 消失 | v4 删独立 schema 折叠进 `qcom,wcn7850-bt.yaml` ⇒ 重复类三条消失；其余按草稿 §4.3 重写 |
+| bluez.test.bot CI（无评级，v2/v3 各一条） | 机械项：新增文件触 MAINTAINERS 提示 + gitlint `create mode` 行 88>80 | v4 不新增文件 ⇒ 消失 |
+
+**工具侧修正（本轮）**：空正文机器人回帖不再算 finding；**无评级但有正文**的机器人回帖（lkp/bluez CI 类）现在有可登记 key
+（之前 `key=None` ⇒ 判读了也登记不上，全扫恒 rc=3）；`--selftest` 67/67。
+**频率**：用户 2026-12-06 裁定同一系列 ≥30 min 才重扫（全扫 ≈80 次 lore 请求，不连跑），已写进 `TASKS/NEXT.md` §4.0 与脚本头注。

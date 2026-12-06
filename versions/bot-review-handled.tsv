@@ -114,3 +114,15 @@ ef2c9004ae3dab79	sm8750-tnoc-periphid-20261127	（迁移自旧口径 key b02cef0
 f58b4c67b1efb2b2	-	-	真问题（文本）；v2 正文改用 sti_dvo_pre_enable() 理由 + doc 补 unprepare 清标志	2026-12-04
 a03a53c6bd7a6b3d	-	-	真问题；v3（drm-panel-failed-state-v6-20261204，2026-12-04T04:03:32Z 已发）把四个 helper 的状态检查全移进 follower_lock 且 prepare_failed 早退在锁内 ⇒ prepared&&prepare_failed 不可并存，sashiko 指出的 unprepare 态泄漏不可达	2026-12-04
 b139208a0a19cd02	-	-	真问题但纯 doc/措辞（follower_lock kernel-doc 未同步 + commit claim 过宽，4 个面板驱动仍无锁读标志）；裁决 = 当前不为两条 Low respin（v3 才发 0.3 h，Krzysztof 12-02 已因一天五版摘过件），折叠进下一次由人类评审触发的那一版（v4 改动面 = drm_panel.h doc 一处 + message 第三段）；证据 reports/panel-v3-send-rereview-20261204.md §4.1/§5	2026-12-04
+4089ef80c414b1e5	-	-	[High] 判真：上游 qca_get_baudrate_value() 无 8 Mbps 项（v7.4-rc5 最高 3500000），本机 8M 依赖未提交的 peripheral 速率协商。v4 裁决 = binding 例子与 dts 降到 3000000（方向见 patches/candidate-bt-maxspeed-3000k.patch），cover 明说 8M 属另一系列；v3 冻结不发（用户裁决 + #847 频率门）	2026-12-06
+e86698a3331bda42	-	-	[Medium] 判真：fallback 复用 qca_soc_data_wcn7850 时若省略 firmware-name 会灌 WCN7850 默认固件。v4 = fallback 对 if/then 要求 firmware-name 必填，driver 0 行；判读见 reports/wcn7861-reply-draft-r34-20261206.md §2.1	2026-12-06
+22600e3ae1829c37	-	-	[Low] 判真；v4 删独立 schema（改 fallback 对），重复 schema 问题随文件消失	2026-12-06
+a8f2d48119b787c9	-	-	[Low] 判真；v4 删独立 schema 后不再重复定义 firmware-name，改为 fallback 对上的 required	2026-12-06
+edc1ffddb120976c	-	-	[Low] 判真；v4 commit message 按 reports/wcn7861-reply-draft-r34-20261206.md §4.3 重写（msg-style GREEN）	2026-12-06
+cfab5662737cc50d	-	-	[Low] 判真；v4 的 description 只写硬件事实（WCN7850 同协议/同稳压），不写 schema 存在理由	2026-12-06
+35020b99af372e93	-	-	[Low] 判真（与 [High] 同源）；v4 例子 max-speed 改 3000000	2026-12-06
+5f004f82110ac3e7	-	-	[Low] v2 已被 v3/v4 取代；v4 subject 用 'qcom,wcn7850-bt: add WCN7861 fallback'，不再重复 Binding	2026-12-06
+3b1f6487352e72de	-	-	[Low] v2 已被取代；v4 里 fallback 对 required 列表按字母序（firmware-name 唯一项）	2026-12-06
+a9b7c78c14946fc0	-	-	[Medium] 与 v3 的 e86698a3 同因；v4 一并修（fallback 时 firmware-name 必填）	2026-12-06
+9261504a34ea6c93	-	-	bluez.test.bot CI（无评级）：CheckPatch 1 warning = 新增文件需查 MAINTAINERS（机械提示）+ GitLint B1 = create mode 行 88>80（机械）。两者都只因『新建独立 schema 文件』产生；v4 折叠进 qcom,wcn7850-bt.yaml（不新增文件）后一并消失，无需单独修	2026-12-06
+b6500e92b001f890	-	-	bluez.test.bot CI on v2（无评级）：同一机械项（新增文件 ⇒ MAINTAINERS 提示 + gitlint create-mode 行 88>80）；v2 已被 v3/v4 取代，v4 不新增文件 ⇒ 消失	2026-12-06

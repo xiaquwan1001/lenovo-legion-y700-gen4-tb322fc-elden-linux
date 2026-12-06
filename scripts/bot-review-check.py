@@ -14,6 +14,9 @@
   * 台账 key = sha256(**机器人那封信自己的** Message-ID + 评级 + 正文)[:16]（`finding_key()`）。
     不用抓取入口的线程 mid：每个 patch 线程的 mbox 都含同一封回帖，用入口 mid 会为同一条结论
     生成 N 个 key（2026-12-03 实测 v6 = 4 个），去重后只报一个、登记一个也清不干净。
+  * 频率（用户 2026-12-06 裁定）：同一系列 **≥30 min 才重扫**；`--series-dir` 全扫 ≈80 次 lore 请求，
+    不要连跑。重扫用 `--cache-ttl 1800`，只扫真投过的系列（`logs/sent-*` / `SENT.md`）；
+    只有 dry-run 的系列 = 「未投递」，不算「未核」。
   * 退出码（优先级从上到下）：
       1 = 有未处理的 [High]（扫描不完整时也照样报 1，未核清单同时打印）
       3 = 有未处理的 [Medium]/[Low]
@@ -221,6 +224,10 @@ def comment_entries(body):
     就会把同一封机器人信算成两个 key（2026-12-04 实测 patchwork 的 msgid 带尖括号、
     不去掉也会全偏）。
     """
+    # 空正文的机器人回帖（实测 bluez.test.bot 的 "RE: …" 回执只有空 body）不携带任何结论 ⇒ 同 noissue。
+    # 若把它记成 plain/未处理，全扫会对每个投过的系列恒 rc=3（2026-12-06 实测 wcn7861-bt 系列）。
+    if not body.strip():
+        return "noissue", []
     rates = RATE_RE.findall(body)
     if rates:
         return "rates", [(lv, " ".join(t.split())) for lv, t in rates]
@@ -407,11 +414,14 @@ def analyse(series_dir, mid, cache, done_keys, cache_ttl=0, offline=False, http=
             # 记成未处理会让全扫永远 rc=3（实测 dwc3-v17-20261130）。它不是待办，直接跳过。
             continue
         if kind == "plain":
+            # 无评级但有正文的机器人回帖（lkp/0day/CI 常这样）：给可登记 key，
+            # 否则「已判读」也永远记不上、全扫恒 rc=3（key=None 无法进台账）。
+            pkey = finding_key(bot_mid, "-", subj)
             findings.append({
                 "series": series,
                 "from": from_, "subject": subj, "level": "-", "text": subj,
-                "mid": mid, "bot_mid": bot_mid, "handled": False,
-                "key": None, "mid_key": None, "src": src,
+                "mid": mid, "bot_mid": bot_mid, "handled": pkey in done_keys,
+                "key": pkey, "mid_key": None, "src": src,
             })
             continue
         for level, text in entries:
@@ -708,6 +718,12 @@ def selftest():
     chk("抽出 2 条评级", [r[0] for r in rates] == ["High", "Low"], rates)
     # 阴性：人类回帖不应被判成机器人
     chk("人类不算机器人", not is_bot("Mark Brown <broonie@kernel.org>"))
+    # 空正文机器人回帖 = 无结论（bluez.test.bot 实测）；有正文无评级 = 可登记的 plain（有 key）
+    chk("空正文机器人回帖不产生 finding", comment_entries("\n\n")[0] == "noissue")
+    chk("有正文无评级仍是 plain", comment_entries("build FAILED for arm64\n")[0] == "plain")
+    pk = finding_key("bluez-reply@example.org", "-", "RE: abc")
+    chk("plain 的 key 可计算且稳定",
+        pk and pk == finding_key("bluez-reply@example.org", "-", "RE: abc") and len(pk) == 16)
     # 阴性：Anubis 挑战页（非 gzip）必须走「取不到」而不是「没有机器人回复」
     with tempfile.NamedTemporaryFile(suffix=".gz", delete=False) as f:
         f.write(b"<html>Anubis</html>")

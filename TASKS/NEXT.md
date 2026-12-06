@@ -41,8 +41,8 @@
 >
 > **★常设 lane（用户 2026-11-23 定；★2026-12-02 增「机器人评审」一项）**：每轮并行派发**至少一条通信 lane（D10）** —— 查邮件 INBOX + 我方在 **Mobian（gitlab.com/mobian1/*、salsa.debian.org/Mobian-team/*、droid-juicer MR）** 与 **phosh/phoc（gitlab.gnome.org/World/Phosh/*）** 的 MR/issue 回复；**只读，不回复不外发**（发信/推 MR 仍按 §7 逐次放行）。
 > **★机器人评审 = 每轮必扫（用户 2026-12-02 要求）**：sashiko-bot / lkp / syzbot 的回复**不进** patchwork comments（`PITFALLS #814`），2026-12-02 那轮就是用户先发现、我们才去看的。
-> 机检入口 = `python3 scripts/bot-review-check.py --series patches/upstream/<系列>`（`--series-dir patches/upstream` 全扫；`--self-test` 5/5；退出码 1 = 有未处理 [High] / 3 = [Medium]/[Low]）；
-> 处理完用 `--mark-done <台账>` 登记 key。**判据：投出后 ≥10 min 的每一轮都跑一次；出 [High] 当轮处理，不许攒。**
+> 机检入口 = `python3 scripts/bot-review-check.py --series patches/upstream/<系列>`（`--series-dir patches/upstream` 全扫；`--selftest` 67/67；退出码 1 = 有未处理 [High] / 3 = [Medium]/[Low] / 2 = 扫描不完整）；
+> 处理完用 `--record <key> --note …` 登记 key（只追加，不改旧行）。**频率：同一系列 ≥30 min 才重扫一次（用户 2026-12-06 裁定：本机资源优先；`--series-dir` 全扫一次 ≈80 次 lore 请求，别连跑）**，重扫时用 `--cache-ttl 1800`；**出 [High] 当轮处理，不许攒**（可先判读+登记处置，再随下一版修）。只扫**真投过**的系列（`logs/sent-*` 或 `SENT.md`）；只有 dry-run 的系列记「未投递」不算未核。
 > **D10 逐轮读数 → `TASKS/dim/D10.md`**（2026-11-30 的 g/h/i/j/k/l/m/n/o/p/q 各轮：窗口、判定词、全账路径都在该文件的「复扫轮次读数」表；本表不复述，避免两处漂移。**常设 lane 硬规则见上一行**）。
 > **📚 12-01 / 12-02 的「四条 lane 产物」叙事块已逐字下沉** → `sessions/2026-12-05-§4-轮次叙事下沉.md` §C。
 > **★2026-11-26 拆分**：本表只留「号 / 维度 / 状态 / 详情」；**开放项、需设备、权威指针逐行在 `TASKS/dim/D##.md`**
