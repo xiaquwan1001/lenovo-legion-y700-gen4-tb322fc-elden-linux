@@ -21,6 +21,7 @@
 | **a** | `G1-39` 根治判据：在设备上用 netns 搭**确定性 PMTU 黑洞**（客户端 MTU 1500 / 中间 1400 / 丢 ICMP frag-needed），
 三臂 A/B/C 验「ClientHello 1423 B（X25519MLKEM768）被静默丢 ⇒ 死锁」与 `tcp_mtu_probing=1` 能否自愈 | ① 实验室脚本 `--self-test` rc=0；② `out/net-mtu-lab-*/arms.tsv` 三行 verdict 与预期一致（A=hang, B=ok, C=ok）；③ 报告落 `reports/` | 是（root ssh，仅 netns/sysctl，不改真实网络） |
 | **b** | 上游 DTS delta 台账核实：G4 `dtbs_check` 12-06 01:25 后台实跑结果从未归档原始日志（README 表里有数字、`logs/` 里没文件），且 INDEX §0 写着「未重跑」 | ① delta 系列 `logs/dtbs-check-20261206*.txt` 在且含 md5 `50f7cede…`；② `scripts/gate-upstream-dtbs.sh --self-test` rc=0（现 rc=2，正样本目录被归档后指向空壳） | 否 |
+| **d**（idle 轮追加） | `T107` 音频面：真库 `libOpenSLES.so.1` 在沙箱档能否 `ran_ok` + **audible**；并修「脚本缺 +x」「相对 `-o` 必失败」两个缺陷 | ① `gates/d.sh` 通过；② 真库/shim 两档 `verdict.tsv` = `audible` 且 `stages.tsv` = `5-window/ran_ok`；③ 两脚本 `--self-test` rc=0 | 否（纯宿主 + vscreen） |
 | **c** | 门禁拆分：`scripts/round-gate-split.sh --write` 把本轮单体门禁拆成 `gates/_common.sh` + 逐 lane 入口 + 薄调度器（**唯一子代理执行**） | `round-gate-split.sh --check <本目录>` rc=0；`gate.sh --list` = `a b c`；`gate.sh --all` rc=0 | 否 |
 
 ## 纪律
