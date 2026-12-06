@@ -44,6 +44,14 @@
 > ④ **sysroot 整包刷新（用户授权）**：真漂移在账不在库 —— lock 702 行/170 个包重复、debs 707 个含 181 个旧版、5 个包盘上仍是旧库；刷新后 **lock 525 行、0 重复**，phoc 与 stevia **不加 `-Wl,--allow-shlib-undefined`** 即链过；phoc 重编逐字节相同（`9e422d7b…`），stevia `7b5ff612…`→`e223f94a…`。快照 `out/sysroot-sid-arm64.bak-20261203`（已入 `versions/out-artifacts.tsv`）。`reports/sysroot-forky-refresh-20261203.md`。
 > ⑤ **bettbox 逐节点 GitLab 可达性（30 节点 × 3 目标，三遍自恢复）**：**14 可达 / 15 个 406 / 1 死节点**；406 严格按出口 **/24 段聚集**（`66.90.98/99.x`、`50.7.250.x`、`50.7.253.x`、`23.237.196.x`）；另一发现 = **`curl -A 'Mozilla/5.0'` 本身会被 WAF 判 406**（同节点同分钟内 python-urllib/真 Firefox 200，curl CLI UA 200）⇒ 以后判 GitLab 可达性别用浏览器 UA 的 curl。`reports/bettbox-gitlab-node-matrix-20261203.md`。
 
+> **★ 2026-12-06 09:1x– CST（pi-auto 预约轮：频率门（PITFALLS #847）上线后第一轮上游发信 —— 零外发，4 份 ping 只备稿）**：
+> ① **12-09 批次四封 ping 草稿落 `out/mail-20261209/`**（A2 battmgr / P3 gamma LUT / camss v2 / dwc3 v17），**M1-U6 撤下**（他人 `15028414` 覆盖同一 hunk，我方 v1 已于 12-04 撤回）⇒ dwc3 v17 补位。
+> ② **必须错日**（不是偏好）：四封 Cc 均含 `@kernel.org` + `linux-arm-msm` + `linux-kernel`，`send-rate.py` 按收件人域计数 ⇒ **同一 UTC 日只能出一封**；负控实测「同日第二封 rc=1 / 收件面不相交 rc=0」。排期 = 12-09 A2 / 12-10 DTS delta / 12-11 P3 / 12-12 camss / 12-14 dwc3（设 14 d 静默门）。
+> ③ **频率读数落盘**：近 7 天 **40 条事件 / 42 键**；四稿 `--check` 全 rc=0。**发现台账漏记 3 次真实外发**（12-03 Loic 回信 / 12-03 panel 4/4 撤回 / 12-04 M1-U6 撤回，`send-mail-ustc.py` 不写日志）⇒ 已用 `--record` 补记（37→40 条，幂等复跑不重复）。
+> ④ **WCN7861 v3 仍冻结**：`--check` 已变绿（12-05 历史过 UTC 日界）**≠ 解冻**——36 h 间隔 / 实质 review 两条未满足；回 Marcel 那封 = 用户本人 12-05T14:59:39Z 已发（不代发、不催）。
+> ⑤ **elden DTS v10 `2/2` delta 四门复核**：G0 rc=0（for-next 现态与 `ca0eb21c` 逐字节同）/ G1 0E1W（W 为 `--no-tree` 环境性）/ G2 GREEN / G3 SKIP / **G4 dtbs_check 未重跑（无内核树，真发轮必须补）**；发送日仍 12-10。
+> ⑥ 门禁：`docs-health --brief` **0 FAIL / 0 WARN**；`check-doctor --staged-fast` **FAIL=0**（WARN=4 全部来自反作弊自检夹具）。全账 `reports/mail-round-20261206.md`。
+
 > **★ 2026-12-04 08:5x–10:0x CST（第七轮：进度核实 + 8 条 lane + panel core v2 实发 + droidloom 58 首上机）**（账 = `.pi/plans/2026-12-04-第七轮-派发/`，gate `--lane a..h` 全绿 rc=0）：
 > ① **panel core v2 已实发**（用户当日批准）：MID `<20261204011210.2494057-1-xiaqinghuan@mail.ustc.edu.cn>`、`Result: 250`×1、9 个 RCPT 无 REJECTED；两道硬门 = preflight `VERDICT: OK`（G1 apply@`drm-misc-next a5646fb8` / G2 / G3 strict 0E / G4 / G5 / G6）+ `send-approval --status` approved 指纹 `957a2ef6…`；报备 `out/mail-20261204/SENT.md`、系列 README 已记新 MID。**归档尚未进索引**（patchwork 仍只回 v1 `15051099`、lore 404），待重查补 id。
 > ② **DRM 系「结构性假红」已解**（lane F）：`send-preflight.sh` 的 `BASE_TAGS` 恒 mainline，而 DRM 系列基线是 `drm-misc-next` ⇒ 恒 G1 FAIL。新 `scripts/fetch-drm-misc-next.sh`（filtered+sparse，710 M，冷取 24 s）取树后 `--tree` 重跑 = `PREFLIGHT_OK`；blob 与 `BASELINE.tsv` 逐字一致。待立项：G1 基线应自 `BASELINE.tsv.tree_ref` 推导。

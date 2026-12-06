@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1178
+- 报告总数：1179
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -26,9 +26,9 @@
 | `atl` | 14 | `atl-audio-matrix-r26-20261205.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `doc` | 13 | `doc-trim4-20261205.md` |
+| `mail` | 13 | `mail-round-20261206.md` |
 | `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
-| `mail` | 12 | `mail-bounce-audit-20261201.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `osk` | 10 | `osk-ui-path-and-candidates-20261203.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
@@ -835,6 +835,22 @@
 - `doc-trim-20261102.md` — 文档精简执行报告（2026-11-02，搬家类 P2 + 剩余 P1 落地）
 - `doc-mail-audit-20261101.md` — 文档一致性审计 + 邮件分诊（2026-11-01，只读 lane）
 
+## `mail`（13）
+
+- `mail-round-20261206.md` — 上游发信轮（频率门上线后第一轮）—— 2026-12-06
+- `mail-bounce-audit-20261201.md` — 退信审计：aw88461 三版共 9 封退信，真因 = Cc 里的下游死地址（2026-12-01）
+- `mail-channel-hardening-20261201.md` — 邮件通道整改：alsa-devel 订阅状态核实 + 死地址黑名单机制化（2026-12-01）
+- `mail-sub-check-20261201.md` — 邮件列表订阅状态机判（#815 机制化）：列表台账 + `mail-sub-check.py` + 预检 G6（2026-12-01）
+- `mail-triage-20261201.md` — 邮件巡检报告 2026-12-01 — 重点找否定类回信
+- `mail-inbox-20261121.md` — 上游邮件收件核查（窗口 2026-11-15T00:00Z → 2026-11-21T02:00Z）
+- `mail-inbox-20261118.md` — 上游邮件收件核查（截止 2026-11-17 13:40 UTC / 11-17 21:40 CST）
+- `mail-draft-check-20261117.md` — 投递前静态核对工具 `scripts/mail-draft-check.py` + 一处真缺陷修复（2026-11-17 早）
+- `mail-send-20261114-mdss-v5.md` — M8 mdss v5 + 回 sashiko/Konrad（2026-11-14，**已发送**）
+- `mail-status-20261111.md` — 上游邮件投递状态查询（2026-11-11）
+- `mail-cleanup-20261102.md` — 邮件本地资产清理（2026-11-02）
+- `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
+- `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
+
 ## `phoc`（13）
 
 - `phoc-059-rebase-device-20261203.md` — phoc 0.59.0-rebase 件上机（T92，2026-12-03）
@@ -865,21 +881,6 @@
 - `m3-6-wireless-slice-20261013.md` — M3-6 无线片：就绪化 + M4 无线立项建议（2026-10-13）
 - `m3-missing-support-matrix-20261013.md` — M3 缺口矩阵 — 板 DTS 依赖项的上游支持面（2026-10-13）
 - `m3-series-plan-20261013.md` — M3 板支持系列 — 拆分计划与验收口径（2026-10-13）
-
-## `mail`（12）
-
-- `mail-bounce-audit-20261201.md` — 退信审计：aw88461 三版共 9 封退信，真因 = Cc 里的下游死地址（2026-12-01）
-- `mail-channel-hardening-20261201.md` — 邮件通道整改：alsa-devel 订阅状态核实 + 死地址黑名单机制化（2026-12-01）
-- `mail-sub-check-20261201.md` — 邮件列表订阅状态机判（#815 机制化）：列表台账 + `mail-sub-check.py` + 预检 G6（2026-12-01）
-- `mail-triage-20261201.md` — 邮件巡检报告 2026-12-01 — 重点找否定类回信
-- `mail-inbox-20261121.md` — 上游邮件收件核查（窗口 2026-11-15T00:00Z → 2026-11-21T02:00Z）
-- `mail-inbox-20261118.md` — 上游邮件收件核查（截止 2026-11-17 13:40 UTC / 11-17 21:40 CST）
-- `mail-draft-check-20261117.md` — 投递前静态核对工具 `scripts/mail-draft-check.py` + 一处真缺陷修复（2026-11-17 早）
-- `mail-send-20261114-mdss-v5.md` — M8 mdss v5 + 回 sashiko/Konrad（2026-11-14，**已发送**）
-- `mail-status-20261111.md` — 上游邮件投递状态查询（2026-11-11）
-- `mail-cleanup-20261102.md` — 邮件本地资产清理（2026-11-02）
-- `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
-- `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
 ## `sensors`（11）
 

@@ -56,7 +56,17 @@ git send-email --dry-run --confirm=never --to=... $SER/*.patch
 ## 3. 发送与归档纪律
 
 > **⏸ 投递冻结（用户 2026-10-13 决定）**：**不再发上游邮件**——所有系列只做备料（补丁 + README + 验收证据），**等项目收盘统一投递**。唯一已发出的例外 = **M3-1**（用户当时批准）。后续任何投递需用户明确批准。
+> **★2026-12-06 口径更正（本条旧文已被取代）**：现行规则 = `TASKS/UPSTREAM.md` **§发信频率政策**（2026-12-02 用户裁决：暂停到「本地测试方案」落地且 ≥1 系列跑通编译+上机+判据；逐件放行）+ **`scripts/send-rate.py` 频率硬门**（PITFALLS #847，1 次/人·列表·系列族·UTC 日）。本节旧文只作沿革。
 
+### 3.1 发信格式（2026-12-06 用户指示：参考 msm 系 cover 的写法）
+
+参照 `https://lore.kernel.org/linux-arm-msm/20261102190010.720443-1-robin.clark@oss.qualcomm.com` 那一版 cover 的形态，固化为：
+
+- **cover 末尾加 `base-commit: <sha>`**（新系列 = 它想落到的那个基线 tip；delta 系列 = 已 applied 的那枚）。审阅者据此判断能否应用，省一轮来回。
+- **changelog 每版一行 `Link: https://lore.kernel.org/<list>/<mid>`**（canonical 线程链接；`-vN` 之间互链，不要求读者去挖 lore）。依赖关系写在 cover 首行 `depends on: <link>`。
+- **`To:` / `Cc:` 一行一个地址**，不挤在一行里。cover 末尾保留 `git format-patch` 的 diffstat 块。
+- **链接必须用 `t.mbox.gz` 验**：`curl -sSL -o /dev/null -w '%{http_code}' https://lore.kernel.org/all/<mid>/t.mbox.gz` ⇒ 200=在档、**404=不存在**；
+  **不得**用页面状态码判存（本机默认 UA 下 lore 返回 Anubis 挑战页，**连不存在的 MID 也 200**，2026-12-06 实测阴性对照 200/7347 B —— 与 PITFALLS #444、#457 同类假绿）。
 
 - 英文 commit/补丁正文；`Signed-off-by: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>`。
 - 投递后到 lore 复核归档（技能 `upstream-mail-ustc`）；未在 lore 见到即视为未送达。

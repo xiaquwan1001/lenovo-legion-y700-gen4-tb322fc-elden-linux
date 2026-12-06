@@ -28,6 +28,10 @@
 
 > **★2026-12-05 20:1xZ 落点审计（第二十三轮 lane d，只读）= 明日重发决策的唯一供料**：10 项五面现查 ⇒ **还在 8 / 投错 1（camss 漏 `Cc: Mauro Carvalho Chehab <mchehab@kernel.org>`，补 Cc 即可，不需重投）/ 已被做掉 1（M1-U6：他人 `15028414`(11-27)`new` + `14638585`(06-22)`changes-requested` 在飞；我方 v1 已于 12-04 撤回）/ 转移 0**。两处须记的细节 = ① A2 的 `sre/linux-power-supply for-next` 已含他人 **taoyao** battmgr 改动（56 367 B vs torvalds 51 204 B）⇒ ping 前必须重验 5 hunk `git apply --check`；② P3 的 `msm-next` 与 torvalds 在 `dpu_crtc.c` **分叉**（msm-next 反而是旧 `dpu_crtc_reset` 形态）⇒ 基线只用 torvalds。**方法学**：lore 列表页在本机默认 UA 下一律 403（含不存在的列表）⇒ 不能用 lore 判列表存在性，改用 vger 静态索引（`linux-pstore` 0 行 = 确不存在；`dri-devel` 只在 fd.o）。重发仍受 §发信频率政策（需用户 `--approve`）。全账 `reports/upstream-target-audit-20261205.md`。
 
+> **★2026-12-06 09:1x 频率门首轮备料（零外发，供 12-09–12-14 用）**：四封 ping 草稿 + 错日排期落 `out/mail-20261209/`（A2 12-09 / DTS delta 12-10 / P3 12-11 / camss 12-12 / dwc3 v17 12-14）；
+> **M1-U6 已撤下**（12-04 撤回，落点审计判「已被做掉」）⇒ dwc3 v17 补位；**同日多封在数学上不可能**（四稿 Cc 均含 `@kernel.org`+`linux-arm-msm`+`linux-kernel`，负控实测 rc=1）。
+> 台账漏记 12-03/12-04 三次外发已 `--record` 补记（37→40 条）；v3 冻结不动；delta 四门复跑 G0/G1/G2 绿、**G4 未重跑**。全账 `reports/mail-round-20261206.md`、门禁 `gate.sh`。
+
 > **★2026-12-05 07:3x–10:0xZ（D11 投递轮）：M3-DTS 与 M10 **均已 Applied**（Bjorn Andersson，linux-arm-msm for-next）；WCN7861 成对系列已投并过 lore 归档**
 > ① **M3-DTS = 合入**：`[PATCH v10 1/2] dt-bindings: arm: qcom: document the Lenovo Legion Y700 Gen4` ⇒ **Applied `65f5541efa94ef8b505a85d402576e8d0b1338a2`**（Bjorn 回信 INBOX UID 10844，`2026-12-05T05:36Z` 投递批次）；
 > 板级 DTS 本体 = **Applied `ca0eb21c27772d08352fa34281a7991ab1aaa898`**（patchwork `14991580` state=accepted 现查，对应 **v7** 代次；回信 INBOX UID 10845）。
