@@ -37,11 +37,11 @@
   技能 = `~/.pi/agent/skills/software-development/upstream-kernel-style/SKILL.md`，机器检查 = `scripts/msg-style-check.py`。
   **（2026-12-04）通用技能已上提全局** `~/.pi/agent/skills/{android,software-development}/`；旧 `.pi/skills/<名>` 是历史写法，清单见 `.pi/skills/README.md`。
 
-**（沿革）★外发策略（2026-11-27 用户改）：默认一律允许，发完立刻报备**（不再逐条等放行；报备 = 同轮把 MID/链接、原始日志、lore/patchwork 复核结果写进对应 `SENT.md` 与报告）。仍需保留上面的三件前提（AI 披露 / 可复现证据 / 逐条回应）。历史口径「按系列逐次批准」已被本条取代；范例 = `out/mail-20261031/`（Sent[207]）。
+**外发策略**（2026-11-27 用户改；沿革、旧口径「按系列逐次批准」与范例 = `.pi/memory/MEMORY.md`「外发策略」）：**默认一律允许，发完立刻报备**（同轮把 MID/链接、原始日志、lore/patchwork 复核结果写进 `SENT.md` 与报告）；三件前提（AI 披露 / 可复现证据 / 逐条回应）不变。
 
 ---
 
-> 模型/别名/并发/限流口径见全局 `~/.pi/agent/rules/cross-project.md` + `~/.pi/agent/custom-providers.json` 与 `~/.pi/agent/settings.json` 的 `subagents` 段+ 技能 `ustc-model-gateway`、`subagent-dispatch`。
+> 模型/别名/并发/限流口径见全局 `~/.pi/agent/rules/cross-project.md` + `~/.pi/agent/models.json` 与 `~/.pi/agent/settings.json` 的 `subagents` 段 + 技能 `ustc-model-gateway`、`subagent-dispatch`。
 
 ## 项目记忆（2026-11-13 收束：只留「违反即事故」的一行判据；细节在指针处）
 
@@ -55,7 +55,7 @@
 - **不要在本机平板上编译**（过热 → 断电重启到 BL）：内核用 aarch64-linux-gnu，musl 用户态用 `~/toolchains/aarch64-linux-musl-cross`。
 - **自编件替发行版同名包的二进制，只 `install` 会被 apt 静默冲刷**（实测：phoc 被换回原件，功能消失但进程/桌面全正常）。必须 `dpkg-divert --divert <bin>.dpkg-dist` + `apt-mark hold`；脚本 `scripts/phoc-install.sh`，细则 `PITFALLS #654`。
 - 「收尾」= 产物落盘 + SSOT 同步 + 设备安全态 + `check-doctor` **FAIL=0**（WARN 必须逐条列出并归类：本轮修 / 已登记豁免；C 类存量 WARN 不阻塞收尾）+ 工作区 clean（全文 `.pi/AGENT-OPS.md` §5）。
-- 子代理派发口径 = 全局 `AGENTS.md` 硬性规则 8 + 技能 `subagent-dispatch`（别名/provider 清单不在本文件重写，现查 `custom-providers.json`）；本项目编排形状/递归条件见 `.pi/ORCHESTRATION.md` §4。
+- 子代理派发口径 = 全局 `AGENTS.md` 硬性规则 8 + 技能 `subagent-dispatch`（别名/provider 清单不在本文件重写，现查 `~/.pi/agent/models.json`）；本项目编排形状/递归条件见 `.pi/ORCHESTRATION.md` §4。
 - **其余判据不在本文件**（b 槽签名、双层压缩、kexec 取证、`build/*` 删除前 bundle、geekidos-linux 浅克隆、顶层布局登记、EDL 工具链、Q28 坏发协变量、`.pi/trash` 保护）：
   见 `.pi/memory/`（`MEMORY.md` / `failures-kernel*.md` / `failures-device.md` / `notes-display.md` / `notes-q28-vk127-20261017-18.md`〔Q28/vk127 线历史，2026-11-24 拆出〕）与 `PITFALLS/`；检索用 `mem <关键词>`。
 

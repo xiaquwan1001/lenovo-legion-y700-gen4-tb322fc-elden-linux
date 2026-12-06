@@ -1,7 +1,7 @@
 # y700-elden — 内核/引导类失败与洞察：槽位 / vbmeta / AVB 自签 / ABL-XBL / 密钥
 
 > 2026-11-26 从 `failures-kernel.md`（199 KB / 346 条）按主题机械拆分：**每条逐字搬移，未改一字**。
-> 检索口径不变：`mem -t project <关键词>`（= `~/.pi/agent/projects-memory/<repo>/` 软链到本目录，`find -name '*.md'`），拆分不需改工具。
+> 检索口径不变：`mem -t project <关键词>`（= 本目录；`mem -t project` 现扫 `$HOME` 4 层内 `.pi/memory`），拆分不需改工具。
 > 入口与本表 = `failures-kernel.md`（索引件）。
 
 ---
