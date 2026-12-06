@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1233
+- 报告总数：1235
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -24,7 +24,7 @@
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
 | `device` | 18 | `device-regression-r39-20261207.md` |
 | `mail` | 18 | `mail-calendar-r38-20261206.md` |
-| `doc` | 15 | `doc-trim5-20261206.md` |
+| `doc` | 16 | `doc-trim6-20261207.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `bot` | 14 | `bot-review-class-c-r37-20261206.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
@@ -50,11 +50,11 @@
 | `t83` | 7 | `t83-a-class-firmware-swap-20261201.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
+| `d10` | 6 | `d10-monitor-r40-20261207.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
 | `send` | 6 | `send-preflight-m8-r31-20261206.md` |
 | `wcn7861` | 6 | `wcn7861-reply-draft-r34-20261206.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
-| `d10` | 5 | `d10-monitor-r36-20261206.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
@@ -832,8 +832,9 @@
 - `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
 - `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
-## `doc`（15）
+## `doc`（16）
 
+- `doc-trim6-20261207.md` — 文档下沉第 6 刀（2026-12-07，第四十轮 lane b）——`TASKS/dim/D10.md` 早期轮次读数
 - `doc-trim5-20261206.md` — doc-trim5（2026-12-06 第三十八轮 lane DOC）— `TASKS/UPSTREAM.md` §7 一次性增量叙事逐字下沉
 - `doc-verify-t106-r36-20261206.md` — 文档核实 + 精简（第三十六轮 lane：T106 Mobian CI 复核 + `TASKS/next/README.md` 索引去漂移）
 - `doc-trim4-20261205.md` — doc-trim4（2026-12-05 第二十六轮 lane b）— 12-05 轮次叙事从 `INDEX.md` §0 / `TASKS/NEXT.md` §4 逐字下沉
@@ -1162,6 +1163,15 @@
 - `wayland-sponsor-choice-20261203.md` — wayland-protocols sponsor 选谁：成员项目候选对比与建议（2026-12-03）
 - `wayland-protocols-issue-20261129.md` — wayland-protocols 讨论 issue 投递报备（2026-11-29）
 
+## `d10`（6）
+
+- `d10-monitor-r40-20261207.md` — D10 通信巡检 — 第四十轮 r40（2026-12-06T22:23Z 现查，零外发）
+- `d10-monitor-r36-20261206.md` — D10 通信 lane — 第三十六轮 r36（2026-12-06T12:25Z 现查，零外发）
+- `d10-monitor-r38-20261206.md` — D10 通信巡检 — 第三十八轮 r38（2026-12-06T14:46Z 现查，零外发）
+- `d10-monitor-20261205-d.md` — D10 通信窗口监控（第二十一轮 lane c，2026-12-05，只读）
+- `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
+- `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
+
 ## `dwc3`（6）
 
 - `dwc3-v17-rebase-20261130.md` — dwc3 v16 → v17 rebase 到 v7.4-rc5（2026-11-30）
@@ -1196,14 +1206,6 @@
 - `build-residue-verify-20261125.md` — `build/` 对象残渣可重建性 —— 只读复核（2026-11-25）
 - `build-kernel-dsi-guard-20261124.md` — D5⑤：build-kernel.sh DSI 守卫 pristine 上游树假阳性 — 修复回执（2026-11-24）
 - `build-stage-no-danger-units-20261120.md` — lane C：构建器 stage 不装危险件（P0-2，2026-11-20）
-
-## `d10`（5）
-
-- `d10-monitor-r36-20261206.md` — D10 通信 lane — 第三十六轮 r36（2026-12-06T12:25Z 现查，零外发）
-- `d10-monitor-r38-20261206.md` — D10 通信巡检 — 第三十八轮 r38（2026-12-06T14:46Z 现查，零外发）
-- `d10-monitor-20261205-d.md` — D10 通信窗口监控（第二十一轮 lane c，2026-12-05，只读）
-- `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
-- `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
 
 ## `desktop`（5）
 
