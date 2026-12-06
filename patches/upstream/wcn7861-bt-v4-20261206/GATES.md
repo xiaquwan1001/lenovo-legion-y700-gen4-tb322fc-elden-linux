@@ -38,3 +38,12 @@
   ⇒ HEAD `fe6ff8d5d675c`（Linux 7.4-rc5）、`git status` 干净。真发日命令：
   `bash scripts/send-preflight.sh --series patches/upstream/wcn7861-bt-v4-20261206 --tree /tmp/pf-v4 --base t86-7.4-rc5 --send-sh …/SEND.sh`
   （树不在就 `git -C build/daily worktree add --detach /tmp/pf-v4 t86-7.4-rc5` 重建，≈1 min）。
+
+## 2026-12-07 UTC 名额复核（第四十一轮 lane c，零发送）
+
+- **频率门（12-07 UTC 判定日）**：`python3 scripts/send-rate.py --check --from-send-sh …/SEND.sh --date 2026-12-07`
+  ⇒ **10 键全 `clear`**（`devicetree@` / `family:wcn7861-bt` / `gmail.com` / `holtmann.org` / `kernel.org` /
+  `linux-arm-msm@` / `linux-bluetooth@` / `linux-kernel@` / `mail.ustc.edu.cn` / `quicinc.com`），rc=0。
+  （实测时刻 `2026-12-06T22:3xZ`；名额按 `--date` 判，12-07 UTC 日界从 `2026-12-07T00:00Z` 起算。）
+- **仍缺人工**：门 1 `send-approval`（`TASKS/HUMAN.md` **H1**）+ 回信正文润色；本件**不含任何发送动作**。
+- **preflight**：需在 12-07 UTC 当日重跑（G8 判「当日已用键」，跨日必红）⇒ 读数见本文件下一段。
