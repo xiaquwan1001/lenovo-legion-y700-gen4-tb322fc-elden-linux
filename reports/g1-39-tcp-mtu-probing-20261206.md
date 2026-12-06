@@ -53,7 +53,7 @@ ARM=B probing=0 groups=-groups X25519 port=9444 ch_len=234 rc=0 dur=0s verdict=o
 ARM=C probing=1 groups=default port=9445 ch_len=1468 rc=0 dur=3s verdict=ok
 ```
 
-C 臂 3–7 s（两次跑分别 3 s / 6 s / 7 s）的耗时 = 首次 RTO 后 MTU 探测把 MSS 降下来所需的时间；
+C 臂耗时 3–7 s（三次独立跑分别 3 s / 6 s / 7 s）的耗时 = 首次 RTO 后 MTU 探测把 MSS 降下来所需的时间；
 `arm-C.log` 里能看到 ClientHello 重传与握手最终完成。B 臂 0 s = 一次就过（无重传）。
 `--self-test`（离线，不连设备）覆盖：ClientHello 长度解析（正/反样本）、verdict 三态分类器（**rc=0 但没有
 `Verify return code: 0 (ok)` 不判 ok**）、臂表自洽、payload `dash -n`。
