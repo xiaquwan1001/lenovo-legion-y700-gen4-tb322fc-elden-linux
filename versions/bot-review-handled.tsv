@@ -174,3 +174,5 @@ d53629c9c9ecd366	-	-	[Low] true-fixed：bus1 disablement/pinctrl/order 三项随
 cabd6c7c7f45caf2	-	-	[Low] true-fixed：现存 DTS 的 CCI pinctrl 节点只剩 cci0_0/cci1_0 两组且按字母序（daily sm8750-lenovo-elden.dts:2782/2805）	2026-12-06
 ccae275f247196f9	-	-	[Low] true-fixed：v12 0001 的 examples 里已无额外 provider 节点（只有 i2c{} + pmic@2f），并按同一条建议补了 vin12-supply（v12-0001:127）；剩下的 vreg_vsys 只是孤立 example 里的悬空 label，属常规写法	2026-12-06
 ca30027e18901a18	-	-	[Low] true-fixed：v12 0001 的 MAINTAINERS 段只登记 yaml 路径（v12-0001:143-149），drivers/regulator/wl2868c-regulator.c 放到驱动那枚再登记	2026-12-06
+1fe4c83996fc6601	-	-	true-fixed（v6 已修）: MDSS core INT2 reset 的 binding 描述在 m8-mdss-v6-20261202 里改为 'MDSS core INT2 interrupt controller reset'（旧 v5 的 'misdescribed' 不成立）；T96 已登记处置，证据 patches/upstream/m8-mdss-v6-20261202/	2026-12-06
+48e4339d69c39917	-	-	true-fixed（v6 已修）: sm8750 dtsi 的第二个 reset 改成 DISP_CC_MDSS_CORE_INT2_BCR 并补说明（v5 的 'wrong DISP_CC_MDSS_CORE_INT2_BCR' 由 v6 承载）；T96 处置，证据 patches/upstream/m8-mdss-v6-20261202/	2026-12-06

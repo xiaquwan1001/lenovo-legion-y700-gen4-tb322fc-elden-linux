@@ -186,6 +186,41 @@ def mbox_bytes(blob):
         return blob
 
 
+# 自述「没投过」的关键词（类 B 口径，2026-12-06）：系列目录自己的 README/SEND 里写清了的，
+# 不该被记成「未核（判据未成立）」——那是**未投递**，语义完全不同（前者要人补证据，后者是既定事实）。
+NOT_SENT_PATTERNS = [
+    (re.compile(r"未投递"), "未投递"),
+    (re.compile(r"未外发"), "未外发"),
+    (re.compile(r"未发(?:信|送)?\b"), "未发"),
+    (re.compile(r"DRAFT\s*ONLY", re.I), "DRAFT ONLY"),
+    (re.compile(r"不可单独投"), "不可单独投"),
+    (re.compile(r"冻结不发|冻结"), "冻结"),
+    (re.compile(r"只备料|仅备料"), "只备料"),
+    (re.compile(r"exit\s+99"), "SEND.sh 硬拒（exit 99）"),
+]
+
+
+def not_sent_declaration(series_dir):
+    """→ (命中词, 文件:行) 若该系列自述「没投过」；否则 None。
+
+    只读系列目录顶层的 README.md / SEND.md / SENT.md / SEND.sh（**不读 logs/**：
+    日志里出现「未投递」多是历史对比句，会误判）。命中第一处即返回。
+    """
+    for fn in ("README.md", "SEND.md", "SENT.md", "SEND.sh", "GATES.md"):
+        fp = os.path.join(series_dir, fn)
+        if not os.path.isfile(fp):
+            continue
+        try:
+            with open(fp, encoding="utf-8", errors="replace") as f:
+                for i, line in enumerate(f, 1):
+                    for rx, word in NOT_SENT_PATTERNS:
+                        if rx.search(line):
+                            return word, "%s:%d" % (fn, i)
+        except OSError:
+            continue
+    return None
+
+
 def patch_mids(series_dir, sent_records=None):
     """MIDs 的四个来源（按可靠性排序，全部实查）：
 
@@ -209,19 +244,42 @@ def patch_mids(series_dir, sent_records=None):
             seen.add(mid)
             mids.append((src, mid))
 
-    logs = os.path.join(series_dir, "logs")
-    if os.path.isdir(logs):
-        for fn in sorted(os.listdir(logs)):
-            if not fn.startswith("sent-"):
+    # 来源 1：真发记录。文件名形态实测有四种（2026-12-06 补）：
+    #   logs/sent-*.txt（最老）、logs/40-sent.txt / 40-sent.txt（流水号前缀）、
+    #   *-sent.txt、以及根目录的 `0001-v2-sent.patch`（send-email 的日志被存成 .patch 名字）。
+    # 旧实现只认 `logs/` 下 `sent-` 前缀 ⇒ 6 个系列明明有真发记录却被判「取不到 MID」（类 A）。
+    _sent_name_re = re.compile(r"(^sent-|[0-9-]sent\.|[-_]sent\.)", re.I)
+    _cand = []
+    for d in (series_dir, os.path.join(series_dir, "logs")):
+        if not os.path.isdir(d):
+            continue
+        for fn in sorted(os.listdir(d)):
+            fp = os.path.join(d, fn)
+            if not os.path.isfile(fp):
                 continue
-            with open(os.path.join(logs, fn), encoding="utf-8", errors="replace") as f:
-                for m in MID_RE.finditer(f.read()):
-                    add(fn, m.group(1))
+            if not _sent_name_re.search(fn):
+                continue
+            if not fn.endswith((".txt", ".log", ".patch", ".md")):
+                continue
+            _cand.append((fn if d == series_dir else "logs/" + fn, fp))
+    for _label, _fp in _cand:
+        with open(_fp, encoding="utf-8", errors="replace") as f:
+            _txt = f.read()
+        for m in MID_RE.finditer(_txt):
+            add(_label, m.group(1))
+        # 同一份记录里也可能只写裸串（无 `Message-ID:` 前缀）
+        for m in SENT_MID_RE.finditer(_txt):
+            add(_label, m.group(1) or m.group(2))
+    # 来源 2：手记 MID。实测形态不止尖括号一种：`- Message-ID：\`20261027132944.242550-1-…\``（**全角冒号** + 裸串）
+    # 也会出现（`m1-pas-dtbfw-20261027/SENT.md`）⇒ 用 SENT_MID_RE 统一吃两种形态，避免「明明记了却读不到」。
+    _seen_files = set()
     for fn in sorted(os.listdir(series_dir)):
-        if fn.endswith(".md"):
-            with open(os.path.join(series_dir, fn), encoding="utf-8", errors="replace") as f:
-                for m in re.finditer(r"<([0-9]{14}\.[0-9]+-\d+-xiaqinghuan@mail\.ustc\.edu\.cn)>", f.read()):
-                    add(fn, m.group(1))
+        if not fn.endswith(".md"):
+            continue
+        _seen_files.add(fn)
+        with open(os.path.join(series_dir, fn), encoding="utf-8", errors="replace") as f:
+            for m in SENT_MID_RE.finditer(f.read()):
+                add(fn, m.group(1) or m.group(2))
     for fn in sorted(os.listdir(series_dir)):
         if not fn.endswith(".patch"):
             continue
@@ -776,6 +834,7 @@ def scan(targets, cache, done_keys, cache_ttl=0, offline=False, http=None, err=N
     """
     err = err or sys.stderr
     findings, unverified, sources = [], [], {}
+    not_sent = []
     today = today or datetime.date.today()
 
     def note(reason, target, detail=""):
@@ -789,6 +848,14 @@ def scan(targets, cache, done_keys, cache_ttl=0, offline=False, http=None, err=N
         series = os.path.basename(t.rstrip("/"))
         tmids = patch_mids(t, sent_records=index.get(t) or [])
         if not tmids:
+            _decl = not_sent_declaration(t)
+            if _decl:
+                # 未投递 ≠ 未核（2026-12-06 口径）：自述没投过是既定事实，不是「判据没成立」，
+                # 因此不进 unverified（不进 rc=2 的判据），单独一桶只为可读性打印。
+                not_sent.append({"target": t, "word": _decl[0], "where": _decl[1]})
+                err.write("未投递 %s：自述「%s」（%s）—— 不是未核，也不算没有机器人回复\n"
+                          % (t, _decl[0], _decl[1]))
+                continue
             note("取不到任何 MID（系列目录无 logs/sent-*、.patch 无 Message-ID%s）"
                  % ("；`out/` 真发记录里也没有可归属的候选" if record_files else
                     "；第 4 来源已用 --no-sent-records 关掉"), t)
@@ -840,7 +907,7 @@ def scan(targets, cache, done_keys, cache_ttl=0, offline=False, http=None, err=N
         elif why_not:
             err.write("[未归属] %s 另有 %d 条候选没归成：%s\n"
                       % (t, len(why_not), " ｜ ".join(why_not[:3])))
-    return findings, unverified, sources
+    return findings, unverified, sources, not_sent
 
 
 def key_migration_audit(findings, done_keys, out=None):
@@ -1017,6 +1084,11 @@ Sashiko AI review found 2 potential issues to consider:
 """
 
 
+def _raises_http(url):
+    """自检用：不该发请求的路径一旦发请求就炸（防止「未投递」口径偷偷走网络）。"""
+    raise AssertionError("unexpected HTTP: %s" % url)
+
+
 def _fake_series(root, name, mids):
     """造一个「有 logs/sent-*.txt」的系列夹具，patch_mids() 能真读出 MID。"""
     d = os.path.join(root, name)
@@ -1091,7 +1163,7 @@ def selftest():
         _fake_series(root, "bbb-has-bot", ["bbb-1@example.org"])
         targets = [os.path.join(root, "aaa-nomid"), os.path.join(root, "bbb-has-bot")]
         world = {"bbb-1@example.org": SELFTEST_MBOX}
-        f, unv, _ = scan(targets, cache, set(), http=lambda u: world[u.split("/all/")[1].split("/")[0]],
+        f, unv, _, _ns = scan(targets, cache, set(), http=lambda u: world[u.split("/all/")[1].split("/")[0]],
                          err=open(os.devnull, "w"))
         chk("变异1 第一个系列记为未核", len(unv) == 1 and unv[0]["target"].endswith("aaa-nomid"), unv)
         chk("变异1 后续系列仍被扫出评级（旧行为=短路 0 条）",
@@ -1114,7 +1186,7 @@ def selftest():
             return _gz.compress(SELFTEST_MBOX_LATER)
 
         # 默认 cache_ttl=0 ⇒ 必须重取，看到新回帖
-        f, _, srcs = scan([t1], cache, set(), http=http_new, err=open(os.devnull, "w"))
+        f, _, srcs, _ns = scan([t1], cache, set(), http=http_new, err=open(os.devnull, "w"))
         levels = sorted(x["level"] for x in f)
         chk("变异2 默认路径不用旧缓存（看到新回帖）",
             any("NOVEL late finding" in x["text"] for x in f), [x["text"][:30] for x in f])
@@ -1128,7 +1200,7 @@ def selftest():
             def write(self, s):
                 seen_err.append(s)
 
-        f2, _, srcs2 = scan([t1], cache, set(), cache_ttl=600, http=http_new, err=_Sink())
+        f2, _, srcs2, _ns = scan([t1], cache, set(), cache_ttl=600, http=http_new, err=_Sink())
         chk("变异2 --cache-ttl 复用时打印 age（不静默）",
             any("[缓存]" in s and "age=" in s for s in seen_err), seen_err[:2])
 
@@ -1154,22 +1226,22 @@ def selftest():
         mbox = _mbox("sashiko-outbox-shared@kernel.org", text)
         s = _fake_series(root, "s-shared", ["t1@example.org", "t2@example.org", "t3@example.org"])
         http = lambda u: gzip.compress(mbox)
-        raw, _, _ = scan([s], cache, set(), http=http, err=open(os.devnull, "w"))
+        raw, _, _, _ns = scan([s], cache, set(), http=http, err=open(os.devnull, "w"))
         chk("变异4 同一封回帖在 3 个线程里只给 1 个 key",
             len({x["key"] for x in raw}) == 1 and len(dedupe(raw)) == 1,
             [(x["key"], x["mid"]) for x in raw])
         one_key = dedupe(raw)[0]["key"]
-        after, _, _ = scan([s], cache, {one_key}, http=http, err=open(os.devnull, "w"))
+        after, _, _, _ns = scan([s], cache, {one_key}, http=http, err=open(os.devnull, "w"))
         chk("变异4 登记那一个 key ⇒ 三个线程全部算已处理（rc 不为 3）",
             all(x["handled"] for x in after) and rc_for(dedupe(after), []) == 0,
             [(x["handled"], x["mid_key"]) for x in after])
         # 兼容：台账里 2026-12-02 及更早的行是旧口径（key 含入口 mid），仍必须认（单线程系列）
         one = _fake_series(root, "s-one", ["solo@example.org"])
-        solo, _, _ = scan([one], cache, set(), http=http, err=open(os.devnull, "w"))
+        solo, _, _, _ns = scan([one], cache, set(), http=http, err=open(os.devnull, "w"))
         legacy_key = solo[0]["mid_key"]
         chk("变异4 旧口径 key（含入口 mid）与新口径不同（否则就不是兼容，而是没改）",
             legacy_key != solo[0]["key"], (legacy_key, solo[0]["key"]))
-        solo_old, _, _ = scan([one], cache, {legacy_key}, http=http, err=open(os.devnull, "w"))
+        solo_old, _, _, _ns = scan([one], cache, {legacy_key}, http=http, err=open(os.devnull, "w"))
         chk("变异4 旧口径 key（含入口 mid）仍被认作已处理",
             all(x["handled"] for x in solo_old) and rc_for(dedupe(solo_old), []) == 0,
             [(x["handled"], x["key"], x["mid_key"]) for x in solo_old])
@@ -1187,13 +1259,13 @@ Sashiko has reviewed this 3-patch series and found no issues.
 """
         s_dir = _fake_series(root, "s-noissue", ["noissue-1@example.org"])
         http = lambda u: gzip.compress(noissue)
-        f6, unv6, _ = scan([s_dir], cache, set(), http=http, err=open(os.devnull, "w"))
+        f6, unv6, _, _ns = scan([s_dir], cache, set(), http=http, err=open(os.devnull, "w"))
         chk("变异6 「found no issues」不产生未处理条目",
             len(f6) == 0 and rc_for([], unv6) == 0, [(x["level"], x["subject"][:30]) for x in f6])
         # 阳性对照：同一 fixture 去掉那句 ⇒ 必须仍然是未处理（证明这条判据有判别力，不是恒绿）
         noise = noissue.replace(b"found no issues", b"found 1 potential issue")
         http2 = lambda u: gzip.compress(noise)
-        f7, unv7, _ = scan([s_dir], cache, set(), http=http2, err=open(os.devnull, "w"))
+        f7, unv7, _, _ns = scan([s_dir], cache, set(), http=http2, err=open(os.devnull, "w"))
         chk("变异6 阳性对照：无评级行的普通回帖仍判未处理",
             len(dedupe(f7)) == 1 and rc_for(dedupe(f7), unv7) != 0,
             [(x["level"], x["subject"][:30]) for x in f7])
@@ -1210,11 +1282,11 @@ Sashiko has reviewed this 3-patch series and found no issues.
             "new@example.org": _mbox("sashiko-outbox-new@kernel.org", text),
         }
         http = lambda u: gzip.compress(mboxes[u.split("/all/")[1].split("/")[0]])
-        old_f, _, _ = scan([old_d], cache, set(), http=http, err=open(os.devnull, "w"))
+        old_f, _, _, _ns = scan([old_d], cache, set(), http=http, err=open(os.devnull, "w"))
         done = {dedupe(old_f)[0]["key"]}          # 上一版的那条已在台账里
         # 全扫：两个系列同一趟，顺序 = 字母序（旧系列在前），台账带 done
-        old_f2, _, _ = scan([old_d], cache, done, http=http, err=open(os.devnull, "w"))
-        new_f, _, _ = scan([new_d], cache, done, http=http, err=open(os.devnull, "w"))
+        old_f2, _, _, _ns = scan([old_d], cache, done, http=http, err=open(os.devnull, "w"))
+        new_f, _, _, _ns = scan([new_d], cache, done, http=http, err=open(os.devnull, "w"))
         chk("变异5 同一措辞但不同机器人信 ⇒ 不同 key（不是同一件事）",
             dedupe(old_f)[0]["key"] != dedupe(new_f)[0]["key"],
             (dedupe(old_f)[0]["key"], dedupe(new_f)[0]["key"]))
@@ -1231,7 +1303,7 @@ Sashiko has reviewed this 3-patch series and found no issues.
     with tempfile.TemporaryDirectory() as root:
         cache = os.path.join(root, "cache")
         s_dir = _fake_series(root, "not-in-local-cache", [])     # 本地零 MID
-        f0, unv0, _ = scan([s_dir], cache, set(), err=open(os.devnull, "w"))
+        f0, unv0, _, _ns = scan([s_dir], cache, set(), err=open(os.devnull, "w"))
         chk("变异7 反例前置：本地无 MID ⇒ 旧路径只能记「未核」",
             len(f0) == 0 and len(unv0) == 1 and rc_for(f0, unv0) == 2, (len(f0), unv0))
 
@@ -1300,6 +1372,40 @@ Sashiko has reviewed this 3-patch series and found no issues.
         chk("变异7 本地已有该 MID ⇒ 不误报「缓存外」",
             not any("[缓存外]" in s for s in errs), errs[:2])
 
+    # ---- 变异9（未核 vs 未投递 vs 类A 文件名形态，2026-12-06 全扫实测三条）----
+    # 背景：33 条「未核」里 19 条其实是系列 README 自述「未投递/草稿/冻结」、6 条是目录里有真发记录
+    # 但文件名不是 logs/sent-*（如 40-sent.txt）⇒ 全被记成「未核（判据未成立）」，语义全错。
+    with tempfile.TemporaryDirectory() as root:
+        cache = os.path.join(root, "cache")
+        # ① 自述未投递 ⇒ 进 not_sent 桶、不进 unverified（因此不让退出码变 2）
+        d_ns = os.path.join(root, "aaa-declared-not-sent")
+        os.makedirs(d_ns, exist_ok=True)
+        open(os.path.join(d_ns, "README.md"), "w").write("# 备料（2026-12-06，**未投递**）\n")
+        open(os.path.join(d_ns, "x.patch"), "w").write("Subject: [PATCH] x\n\n")
+        f_ns, unv_ns, _s, ns_bucket = scan([d_ns], cache, set(), http=_raises_http, err=_Sink())
+        chk("变异9 自述「未投递」⇒ 记未投递、不算未核（不进 rc=2 判据）",
+            not unv_ns and len(ns_bucket) == 1 and ns_bucket[0]["word"] == "未投递",
+            (unv_ns, ns_bucket))
+        chk("变异9 未投递时 rc 不为 2（语义 = 既定事实，不是判据缺证据）",
+            rc_for(f_ns, unv_ns) == 0, rc_for(f_ns, unv_ns))
+        # ② 类 A：真发记录叫 `40-sent.txt`（不带 logs/、不叫 sent-*），且 MID 写成裸串/尖括号
+        d_a = os.path.join(root, "bbb-flow-sent")
+        os.makedirs(d_a, exist_ok=True)
+        open(os.path.join(d_a, "x.patch"), "w").write("Subject: [PATCH] x\n\n")
+        open(os.path.join(d_a, "40-sent.txt"), "w").write(
+            "RCPT TO:<linux-arm-msm@vger.kernel.org>\n"
+            "Message-ID: <20261202010203.12345-1-xiaqinghuan@mail.ustc.edu.cn>\n")
+        got = [m for _, m in patch_mids(d_a)]
+        chk("变异9 类A 文件名形态（40-sent.txt）能读出 MID", got == ["20261202010203.12345-1-xiaqinghuan@mail.ustc.edu.cn"], got)
+        # ③ 两者都不满足 ⇒ 仍是未核（不许被 ① 的口径洗掉）
+        d_x = os.path.join(root, "ccc-silent")
+        os.makedirs(d_x, exist_ok=True)
+        open(os.path.join(d_x, "x.patch"), "w").write("Subject: [PATCH] x\n\n")
+        _f, unv_x, _s, ns_x = scan([d_x], cache, set(), http=_raises_http, err=_Sink())
+        chk("变异9 反例：既无 MID 也无自述 ⇒ 仍记未核（口径没放宽）",
+            len(unv_x) == 1 and not ns_x and unv_x[0]["reason"].startswith("取不到任何 MID"),
+            (unv_x, ns_x))
+
     # ---- 变异8（net_get 空 body 判定）：curl rc=0 但 body 空 ⇒ 报「empty body」而非「fetch failed rc=0」 ----
     # 旧代码 `rc!=0 or not stdout` 合并报错，把 204/静默关闭（传输成功无内容）误说成取失败。
     # 用假 subprocess.run 触发三种 rc=0 形状（离线，不真发请求）。
@@ -1359,7 +1465,7 @@ Sashiko has reviewed this 3-patch series and found no issues.
         text = "Input: migrate-me finding about missing of_node_put"
         s_dir = _fake_series(root, "s-mig", ["mig-1@example.org"])
         http9 = lambda u: gzip.compress(_mbox("sashiko-outbox-mig@kernel.org", text))
-        raw9, _, _ = scan([s_dir], cache, set(), http=http9, err=open(os.devnull, "w"))
+        raw9, _, _, _ns = scan([s_dir], cache, set(), http=http9, err=open(os.devnull, "w"))
         new_key, old_key = raw9[0]["key"], raw9[0]["mid_key"]
         # CLI 侧用另一封机器人信（bot-mid 不同 ⇒ 新 key 不同），旧 key 仍 = 入口 mid 基 = old_key
         cli_new_key = finding_key("sashiko-outbox-mig-cli@kernel.org", "Medium", text)
@@ -1375,7 +1481,7 @@ Sashiko has reviewed this 3-patch series and found no issues.
         open(led, "w", encoding="utf-8").write(
             "# 列：key\tseries\t结论\t处置\t日期\n%s\ts-mig\t旧结论\t旧处置\t2026-12-02\n" % old_key)
         led_keys = {old_key}
-        f9, _, _ = scan([s_dir], cache, led_keys, http=http9, err=open(os.devnull, "w"))
+        f9, _, _, _ns = scan([s_dir], cache, led_keys, http=http9, err=open(os.devnull, "w"))
         rows9, _ = key_migration_audit(dedupe(f9), led_keys, open(os.devnull, "w"))
         chk("变异9 审计判出 legacy-only（迁移债存身）",
             [r[4] for r in rows9] == ["legacy-only"], rows9)
@@ -1407,7 +1513,7 @@ Sashiko has reviewed this 3-patch series and found no issues.
         chk("变异9 --write 后台账行数=旧 2 行 + 注释 1 + 新 key 1（只追加）",
             len(lines1) == 4 and len(keys_after1) == 2, lines1)
         # 迁移后台账能真清掉 legacy-only（审计转 new-key-hit，否则迁移是白写）
-        f9b, _, _ = scan([s_dir], cache, keys_after1, http=http9, err=open(os.devnull, "w"))
+        f9b, _, _, _ns = scan([s_dir], cache, keys_after1, http=http9, err=open(os.devnull, "w"))
         rows9b, _ = key_migration_audit(dedupe(f9b), keys_after1, open(os.devnull, "w"))
         chk("变异9 迁移后 legacy-only 消失（⇒ 审计能收敛到 0）",
             [r[4] for r in rows9b] == ["new-key-hit"], rows9b)
@@ -1538,7 +1644,7 @@ Sashiko has reviewed this 3-patch series and found no issues.
         text = "Input: audit-only finding to verify legacy-only detection"
         a_dir = _fake_series(root, "s-audit", ["aud-1@example.org"])
         http10 = lambda u: gzip.compress(_mbox("sashiko-outbox-audit@kernel.org", text))
-        raw10, _, _ = scan([a_dir], cache, set(), http=http10, err=open(os.devnull, "w"))
+        raw10, _, _, _ns = scan([a_dir], cache, set(), http=http10, err=open(os.devnull, "w"))
         raw10 = dedupe(raw10)
         nk10, lk10 = raw10[0]["key"], raw10[0]["mid_key"]
         sink10 = []
@@ -1636,7 +1742,7 @@ Message-ID: <sashiko-outbox-%s>
             def write(self, s):
                 errs11.append(s)
 
-        fa, unva, srca = scan([a_dir], cache11, set(), http=http11, err=_Sink11(),
+        fa, unva, srca, _ns = scan([a_dir], cache11, set(), http=http11, err=_Sink11(),
                               record_files=[rec_a], sent_mids_path=tsv)
         chk("变异11 ①判据 a+b 成立 ⇒ 归属成功并扫出机器人结论（旧行为 = 未核）",
             len(fa) == 1 and fa[0]["series"] == "demo-a-20261206" and not unva,
@@ -1649,13 +1755,13 @@ Message-ID: <sashiko-outbox-%s>
             len(rows11) == 1 and rows11[0][:2] == ("demo-a-20261206", a_mid)
             and rows11[0][2].startswith("a+b:") and len(rows11[0][3]) == 10, rows11)
         # 第二轮：归属取自缓存（依据=cache），不重写缓存行、结论不变
-        fa2, unva2, _ = scan([a_dir], cache11, set(), http=http11, err=_Sink11(),
+        fa2, unva2, _, _ns = scan([a_dir], cache11, set(), http=http11, err=_Sink11(),
                              record_files=[rec_a], sent_mids_path=tsv)
         chk("变异11 ①第二轮用缓存归属（缓存行数不增、仍扫出同一条结论）",
             len(load_sent_mids(tsv)) == 1 and len(fa2) == 1 and not unva2
             and any("依据=cache" in s for s in errs11), (len(load_sent_mids(tsv)), len(fa2)))
 
-        fb, unvb, _ = scan([b_dir], cache11, set(), http=http11, err=_Sink11(),
+        fb, unvb, _, _ns = scan([b_dir], cache11, set(), http=http11, err=_Sink11(),
                            record_files=[rec_b], sent_mids_path=tsv)
         chk("变异11 ②关键词不够（Subject 不匹配）⇒ 不归属、系列仍记未核且原因是 b:",
             not fb and len(unvb) == 1 and "b:" in unvb[0]["detail"], (len(fb), unvb))
@@ -1664,24 +1770,24 @@ Message-ID: <sashiko-outbox-%s>
             [(r[0], r[1], r[2][:2], None) for r in load_sent_mids(tsv)],
             [r[:3] for r in load_sent_mids(tsv)])
 
-        fb2, unvb2, _ = scan([b2_dir], cache11, set(), http=http11, err=_Sink11(),
+        fb2, unvb2, _, _ns = scan([b2_dir], cache11, set(), http=http11, err=_Sink11(),
                               record_files=[rec_b2], sent_mids_path=tsv)
         chk("变异11 ②b 共享长前缀但尾部不同 ⇒ 不归属（7/8 词命中也不许当同一枚补丁）",
             not fb2 and len(unvb2) == 1 and "b:" in unvb2[0]["detail"], (len(fb2), unvb2))
 
-        fc, unvc, _ = scan([c_dir], cache11, set(), http=http11, err=_Sink11(),
+        fc, unvc, _, _ns = scan([c_dir], cache11, set(), http=http11, err=_Sink11(),
                             record_files=[rec_c], sent_mids_path=tsv)
         chk("变异11 ③lore 404 ⇒ 不归属、记未核且原因是 c:（不许当成没有回复）",
             not fc and len(unvc) == 1 and "c:" in unvc[0]["detail"], (len(fc), unvc))
         before11 = len(hits)
-        fd, unvd, _ = scan([c_dir], cache11, set(), http=http11, err=_Sink11(),
+        fd, unvd, _, _ns = scan([c_dir], cache11, set(), http=http11, err=_Sink11(),
                             record_files=[rec_c], sent_mids_path=tsv)
         chk("变异11 ③负缓存窗口内不重复反查（零新请求，仍记未核）",
             len(hits) == before11 and not fd and len(unvd) == 1, (len(hits), before11, unvd))
         # 反面：记录里既没有系列名也没有本系列的 Subject 片段 ⇒ 连候选都不是（判据 a 不过）
         rec_x = os.path.join(rec_dir, "unrelated.txt")
         open(rec_x, "w").write("Message-ID: <20261206040404.444444-1-xiaqinghuan@mail.ustc.edu.cn>\n")
-        fz, unvz, _ = scan([a_dir], cache11, set(), http=http11, err=_Sink11(),
+        fz, unvz, _, _ns = scan([a_dir], cache11, set(), http=http11, err=_Sink11(),
                            record_files=[rec_x], sent_mids_path=tsv)
         chk("变异11 反面：记录里无系列名/无本系列 Subject 片段 ⇒ 不产生候选（宁缺勿错）",
             not fz and len(unvz) == 1 and "候选" not in (unvz[0]["detail"] or ""),
@@ -1847,7 +1953,7 @@ def main():
         record_files = sent_record_files(REPO_ROOT)
         print("[来源] 第 4 源（out/ 真发记录）：%d 个文件；归属缓存 %s"
               % (len(record_files), os.path.relpath(a.sent_mids)), file=sys.stderr)
-    f2, unv2, src2 = scan(targets, a.cache, done_keys, cache_ttl=a.cache_ttl,
+    f2, unv2, src2, not_sent = scan(targets, a.cache, done_keys, cache_ttl=a.cache_ttl,
                           offline=a.offline, record_files=record_files,
                           sent_mids_path=a.sent_mids if a.sent_records else None)
     all_f += f2
@@ -1914,7 +2020,7 @@ def main():
 
     unhandled = [f for f in all_f if not f["handled"]]
     if unverified:
-        print("★ 扫描不完整：%d 个目标未核（逐条见上，判据未成立 ≠ 没有机器人回复）"
+        print("★ 扫描不完整：%d 个目标未核（逐条见上，判据未成立 ≠ 没有机器人回复；自述「未投递」的不计入）"
               % len(unverified), file=sys.stderr)
         for u in unverified:
             print("  - %s：%s%s" % (u["target"], u["reason"],
@@ -1923,11 +2029,13 @@ def main():
     if sources:
         print("数据来源：%s" % " ".join("%s=%d" % (k, v) for k, v in sorted(sources.items())),
               file=sys.stderr)
-    print("小结：%d 个目标，未核 %d，机器人结论 %d 条（未处理 %d：High %d / Medium %d / Low %d）" % (
-        len(targets), len(unverified), len(all_f), len(unhandled),
-        sum(1 for f in unhandled if f["level"] == "High"),
-        sum(1 for f in unhandled if f["level"] == "Medium"),
-        sum(1 for f in unhandled if f["level"] == "Low")), file=sys.stderr)
+    _ns = len(not_sent) if isinstance(not_sent, list) else 0
+    print("小结：%d 个目标，未核 %d，未投递 %d（自述没投过，不计入未核），机器人结论 %d 条"
+          "（未处理 %d：High %d / Medium %d / Low %d）" % (
+              len(targets), len(unverified), _ns, len(all_f), len(unhandled),
+              sum(1 for f in unhandled if f["level"] == "High"),
+              sum(1 for f in unhandled if f["level"] == "Medium"),
+              sum(1 for f in unhandled if f["level"] == "Low")), file=sys.stderr)
     return rc_for(all_f, unverified)
 
 
