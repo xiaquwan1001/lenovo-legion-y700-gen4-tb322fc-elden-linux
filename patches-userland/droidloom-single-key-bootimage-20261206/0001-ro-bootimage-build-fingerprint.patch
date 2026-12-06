@@ -1,0 +1,46 @@
+--- a/runtime/droidloom-supervisor/src/development.rs
++++ b/runtime/droidloom-supervisor/src/development.rs
+@@ -2378,6 +2378,43 @@
+     let properties = crate::identity::product_properties(&properties, &crate::identity::host());
+     let properties = crate::app_properties::product_properties(&properties);
+     let properties = spec.graphics_backend.product_properties(&properties);
++
++    // T57 single-key experiment: set ro.bootimage.build.fingerprint to the
++    // value Android derives for ro.build.fingerprint from these properties;
++    // the pinned image leaves the key unset, retail boot images carry it.
++    let mut properties = properties;
++    let mut fields: Vec<Option<String>> = [
++        "ro.product.brand",
++        "ro.product.name",
++        "ro.product.device",
++        "ro.build.version.release",
++        "ro.build.id",
++        "ro.build.version.incremental",
++        "ro.build.type",
++        "ro.build.tags",
++    ]
++    .into_iter()
++    .map(|key| {
++        properties
++            .lines()
++            .find_map(|line| line.strip_prefix(key)?.strip_prefix('=').map(str::to_owned))
++    })
++    .collect();
++    if fields[1].is_none() {
++        fields[1] = properties
++            .lines()
++            .find_map(|line| line.strip_prefix("ro.product.product.name=").map(str::to_owned));
++    }
++    if let [Some(brand), Some(name), Some(device), Some(release), Some(id), Some(incremental), Some(kind), Some(tags)] =
++        fields.as_slice()
++    {
++        if !properties.ends_with('\n') {
++            properties.push('\n');
++        }
++        properties.push_str(&format!(
++            "ro.bootimage.build.fingerprint={brand}/{name}/{device}:{release}/{id}/{incremental}:{kind}/{tags}\n"
++        ));
++    }
+     let source = spec.runtime_dir.join("android-product.prop");
+     fs::write(&source, properties)
+         .map_err(|source| io_error("write Android product properties", source))?;
