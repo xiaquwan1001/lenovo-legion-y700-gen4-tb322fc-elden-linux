@@ -45,10 +45,13 @@ fresh_ok() {  # $1 = 日志文件；mtime 在 FRESH 秒内
   [ $((now - mt)) -le "$FRESH" ]
 }
 boot_marker_ok() {  # $1 = 日志文件；最近一次 `serial open` 之后有内核启动头
+  # 边界：logrotate 可能把「开流标记」与「启动头」劈到相邻两份文件（无标记时，接受文件头 200 行内的启动头）
   [ -f "$1" ] || return 1
   awk '
     /^===== serial open / { seen=1; found=0; next }
-    seen && ( /^\[[ ]*0\.000000\]/ || /Booting Linux/ || /Linux version [0-9]/ ) { found=1 }
+    ( /^\[[ ]*0\.000000\]/ || /Booting Linux/ || /Linux version [0-9]/ ) {
+      if (seen) found=1; else if (NR <= 200) found=1
+    }
     END { exit(found ? 0 : 1) }
   ' "$1"
 }
@@ -110,6 +113,14 @@ elif boot_marker_ok "$tmpd/good.log"; then
   ok "A5 反作弊通过（无启动头 ⇒ A4 红；有启动头 ⇒ A4 绿）"
 else
   bad "A5 反作弊失败：带启动头的好样本被判红（A4 过严，会常态假红）"
+fi
+# 边界：启动头在「最后一次开流标记」之前、且不在文件头 200 行内 ⇒ 不算（logrotate 劈开的容忍只给文件头）
+for i in $(seq 1 250); do echo "noise $i"; done > "$tmpd/late.log"
+printf '[    0.000000] Booting Linux\n===== serial open /dev/ttyACM0 x =====\n[999.1][T1] noise\n' >> "$tmpd/late.log"
+if boot_marker_ok "$tmpd/late.log"; then
+  bad "A5 反作弊失败：启动头在开流标记之前（>200 行）仍被判绿（A4 判别力不足）"
+else
+  ok "A5 边界判别力通过（标记后的启动头才算）"
 fi
 touch -d '2 hours ago' "$tmpd/good.log" 2>/dev/null || true
 if fresh_ok "$tmpd/good.log"; then
