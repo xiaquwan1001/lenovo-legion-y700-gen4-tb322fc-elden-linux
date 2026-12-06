@@ -1,0 +1,12 @@
+# lane b 重活：scripts/gate-upstream-dtbs.sh --self-test（2026-12-06 09:38–09:5x，build-slot run y700-elden:dtbs-selftest -j8）
+# 正样本 = archive/topics/patches-upstream/elden-dts-v10-20261126（base fe6ff8d5d675c = 7.4-rc5）
+# 反样本 = 同系列改坏首条上下文行
+
+RUN y700-elden:dtbs-selftest -j8 → timeout -k 60 3300 bash scripts/gate-upstream-dtbs.sh --self-test
+[self-test 1/2] 正样本 /home/xuqianhui/y700-elden/archive/topics/patches-upstream/elden-dts-v10-20261126 期望 rc=0
+  实际 rc=0（日志 /tmp/gate-dtbs-selftest/positive.log）
+[self-test 2/2] 反样本（拷一份改坏一枚补丁的上下文行）期望 rc=1
+   改坏: v10-0002-arm64-dts-qcom-sm8750-lenovo-elden-add-Lenovo-Legion-Y700-Gen4.patch（首条上下文行 → GATE-SELFTEST-BROKEN-CONTEXT）
+   实际 rc=1（日志 /tmp/gate-dtbs-selftest/negative.log）
+----------------------------------------------------------------
+SELF-TEST PASS：正样本 rc=0，反样本 rc=1（日志 /tmp/gate-dtbs-selftest/）

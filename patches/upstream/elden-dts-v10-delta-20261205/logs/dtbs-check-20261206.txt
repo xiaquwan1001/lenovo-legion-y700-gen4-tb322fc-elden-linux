@@ -1,0 +1,27 @@
+# G4 dtbs_check 原始日志（2026-12-06T01:23:38Z–01:25:41Z，pi-auto 后台任务 bg-mxb5r441-2bdf）
+# 环境：源快照 aebb72744764（7.4.0-rc3）+ defconfig + CHECK_DTBS=1，build-slot -j8，
+#       工树 wt/dts-delta-g4-20261206/（本机现存，可复跑复算 md5）
+# 说明：基线 = `ca0eb21c2777` applied 状态；delta = 本系列 0001 再应用。
+# 结论：两侧诊断行均 0；NEW_DIAG=0；delta DTB md5 50f7cede1d01a45f9c1eb647b4577cc4
+#       = v10 GATES.md G7 记录值（⇒ delta 产出的 DTB ≡ 完整 v10 2/2 的 DTB）。
+== G4 dtbs_check 预跑 start 2026-12-06T01:23:38Z ==
+-- fetch snapshot aebb72744764
+-rw-rw-r-- 1 xuqianhui xuqianhui 274513553 Dec  6 09:24 linux-aebb72744764.tar.gz
+-- version: 7.4.0-rc3
+-- dts bytes: 2749
+-- build-slot granted -j8
+-- defconfig
+-- baseline build (applied 状态)
+   make rc=0 (base)
+   diag lines: 0
+4707d3defd057e70e3aa5216320ac777  /home/xuqianhui/y700-elden/wt/dts-delta-g4-20261206/obj/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+-- apply delta
+正在检查补丁 arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts...
+成功应用补丁 arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts。
+-- delta build
+   make rc=0 (delta)
+   diag lines: 0
+50f7cede1d01a45f9c1eb647b4577cc4  /home/xuqianhui/y700-elden/wt/dts-delta-g4-20261206/obj/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+-- 诊断比对（基线 vs delta）
+   NEW_DIAG=0（逐行相同）
+== G4 end 2026-12-06T01:25:41Z ==

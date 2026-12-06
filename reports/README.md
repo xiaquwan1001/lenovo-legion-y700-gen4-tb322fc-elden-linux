@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1179
+- 报告总数：1180
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -140,6 +140,7 @@
 | `elden` | 2 | `elden-dts-v12-prep-20261201.md` |
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
+| `g1` | 2 | `g1-39-tcp-mtu-probing-20261206.md` |
 | `gtk4` | 2 | `gtk4-row-activation-automation-20261130.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
@@ -226,7 +227,6 @@
 | `front` | 1 | `front-camera-flash-20261019.md` |
 | `fs` | 1 | `fs-dedup-20261127.md` |
 | `g0` | 1 | `g0-fstype-zero-write-20261025.md` |
-| `g1` | 1 | `g1-23-windows-20261026.md` |
 | `greetd` | 1 | `greetd-stop-verify-20261031.md` |
 | `handoff` | 1 | `handoff-20261203-round4.md` |
 | `haptic` | 1 | `haptic-sound-fix-20261130.md` |
@@ -1680,6 +1680,11 @@
 - `fastrpc-nonsecure-evidence-20261113.md` — fastrpc「为什么不能只写 non-secure 一行」证据包（B7）
 - `fastrpc-flood-rootcause-20261022.md` — fastrpc `-22` 刷屏根因：模块树 ABI 与内核不匹配（2026-10-22）
 
+## `g1`（2）
+
+- `g1-39-tcp-mtu-probing-20261206.md` — G1-39 根治面：`tcp_mtu_probing=1` 能在确定性 PMTU 黑洞下自愈（2026-12-06）
+- `g1-23-windows-20261026.md` — G1-23 残留复核：三个长时窗（2026-10-26，日常线 vk163）
+
 ## `gtk4`（2）
 
 - `gtk4-row-activation-automation-20261130.md` — GTK4 列表行激活自动化：指针点击与键盘导航都能过，`uinput-touch` 与 `ydotool click` 不能
@@ -2053,10 +2058,6 @@
 ## `g0`（1）
 
 - `g0-fstype-zero-write-20261025.md` — G0 达成：`/init` fstype 自动探测零写盘上机验证（2026-10-25）
-
-## `g1`（1）
-
-- `g1-23-windows-20261026.md` — G1-23 残留复核：三个长时窗（2026-10-26，日常线 vk163）
 
 ## `greetd`（1）
 

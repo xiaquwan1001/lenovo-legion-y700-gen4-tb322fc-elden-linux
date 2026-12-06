@@ -35,7 +35,7 @@
 | G1 `checkpatch.pl --strict --no-tree --no-signoff`（stdin，PITFALLS #725） | delta `0001`：**0E/0W/0C**（25 行）；cover `0000`：`ERROR: Does not appear to be a unified-diff format patch` = cover 无 diff 段的常规形态，gate 逐枚检查不含 cover；树内无 `ca0eb21c2777` 时会多一条 `Unknown commit id` WARNING（环境性，可 `git fetch` 该提交消除，非补丁问题） |
 | G2 `python3 scripts/msg-style-check.py patches/upstream/elden-dts-v10-delta-20261205/`（目录模式，cover+patch 全判） | **GREEN**，rc=0（`logs/msg-style-check.txt`） |
 | G3 `dt_binding_check` | **诚实 SKIP**：本系列 0 binding 变更（只动 board dts 一个文件），无 binding 可查 |
-| G4 `dtbs_check`（CHECK_DTBS=1，真 DTB） | 基线（ca0 applied）与 delta 后诊断**逐条相同**（各 2 条 = `lenovo,elden` 根节点缺 schema〔7.4-rc3 树还没有 1/2〕+ `willsemi,wl2868c` 缺 schema，均为 v10 已知既有）⇒ **新增诊断 0**；delta 后 DTB md5 = `50f7cede1d01a45f9c1eb647b4577cc4`，**与 v10 GATES.md 记录值逐字节相同** ⇒ 本 delta 产出的 DTB == 完整 v10 2/2 的 DTB |
+| G4 `dtbs_check`（CHECK_DTBS=1，真 DTB） | **2026-12-06 01:23–01:25Z 重跑并归档原始日志** → `logs/dtbs-check-20261206.txt`（源快照 `aebb72744764` = 7.4.0-rc3 + defconfig + `CHECK_DTBS=1`，工树 `wt/dts-delta-g4-20261206/` 本机现存）：基线（ca0 applied）与 delta 后**诊断行均 0**（`NEW_DIAG=0`，两次跑逐条相同）⇒ **新增诊断 0**；delta 后 DTB md5 = `50f7cede1d01a45f9c1eb647b4577cc4`，**与 v10 `GATES.md` 记录值逐字节相同** ⇒ 本 delta 产出的 DTB == 完整 v10 2/2 的 DTB。★与 2026-12-05 那轮「各 2 条既有诊断」的差别 = 那次树上没有 1/2 的 binding（`lenovo,elden` 与 `willsemi,wl2868c` 缺 schema）；12-06 这轮换了带 schema 的源快照 ⇒ 0 条。两轮结论同向（新增诊断 0），数字以归档日志为准 |
 
 构建环境：`build/elden-tree` @ `aebb72744764`（7.4-rc3）detached worktree `/tmp/dtsdelta/dtb`，
 defconfig + `CHECK_DTBS=1 qcom/sm8750-lenovo-elden.dtb`，`aarch64-linux-gnu-` + ccache

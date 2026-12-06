@@ -506,10 +506,22 @@ run_gate() {
 
 # --self-test：正样本必须 rc=0，反样本（改坏一枚补丁）必须 rc=1。
 # 两面都真跑并落日志 —— 「门会红」这件事只有真红过一次才算验过。
+#
+# 正样本夹具（2026-12-06 修）：v10 系列投出后 patch 件按 2026-12-02 的仓库整理
+# 移进 `archive/topics/patches-upstream/`，`patches/upstream/elden-dts-v10-20261126/`
+# 只剩 README/GATES 空壳 ⇒ 旧写法恒 rc=2（「只有 cover」）。现在按候选列表取第一个
+# 真带 *.patch 的目录，并把缺夹具报成一句可读的 ENV-FAIL。
+SELFTEST_FIXTURE_CANDIDATES=(
+	"$ROOT/patches/upstream/elden-dts-v10-20261126"
+	"$ROOT/archive/topics/patches-upstream/elden-dts-v10-20261126"
+)
 self_test() {
-	local pos="$ROOT/patches/upstream/elden-dts-v10-20261126"
+	local pos="" cand
+	for cand in "${SELFTEST_FIXTURE_CANDIDATES[@]}"; do
+		if ls -1 "$cand"/*.patch >/dev/null 2>&1; then pos=$cand; break; fi
+	done
+	[ -n "$pos" ] || die_env "自检正样本找不到（候选：${SELFTEST_FIXTURE_CANDIDATES[*]}；都缺 *.patch）"
 	local args=() pos_rc=0 neg_rc=0 broken="$SELFTEST_OUT/series-broken"
-	[ -d "$pos" ] || die_env "正样本目录不存在: $pos"
 	rm -rf "$SELFTEST_OUT"
 	mkdir -p "$SELFTEST_OUT"
 

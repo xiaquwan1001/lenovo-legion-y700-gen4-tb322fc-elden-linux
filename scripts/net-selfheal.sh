@@ -114,9 +114,38 @@ ensure_pmtu() {
 	fi
 }
 
+# ---------------------------------------------------------------- 4. PMTU 黑洞根治面（2026-12-06）
+# 1400 MTU 只是**规避**；根治面 = 内核 MTU 探测（`tcp_mtu_probing=1`）。
+# 依据 = 设备 netns 三臂实验（A=hang / B=ok 阴性对照 / C=ok；纯 sysctl 差异）：
+#   reports/g1-39-tcp-mtu-probing-20261206.md
+# mode 选 1（始终探测）而不是 2（只在收到 ICMP 黑洞时才开）：本现场上游把
+# ICMP frag-needed 吞掉了，mode 2 永远等不到那个信号（PITFALLS §49 #340–#342）。
+SYSCTL_DROPIN=/etc/sysctl.d/99-elden-mtu-probing.conf
+ensure_mtu_probing() {
+	cur=$(cat /proc/sys/net/ipv4/tcp_mtu_probing 2>/dev/null || echo '')
+	[ "$cur" = 1 ] || {
+		report "tcp_mtu_probing=${cur:-未知}（≠1，PMTU 黑洞下只能靠 mtu 1400 规避）"
+		[ "$CHECK_ONLY" = 1 ] || {
+			sysctl -w net.ipv4.tcp_mtu_probing=1 >/dev/null 2>&1 &&
+				log "tcp_mtu_probing -> 1（运行时生效）"
+			# 重启后要还在：drop-in 不在就补一份（幂等）
+			if [ ! -f "$SYSCTL_DROPIN" ]; then
+				mkdir -p "$(dirname "$SYSCTL_DROPIN")" 2>/dev/null
+				printf '%s\n' \
+					'# elden (TB322FC) — G1-39 PMTU 黑洞根治面：内核 MTU 探测始终开启' \
+					'# 依据 reports/g1-39-tcp-mtu-probing-20261206.md（netns 三臂：A=hang/B=ok/C=ok）' \
+					'# mode 1 = 始终探测（mode 2 依赖 ICMP frag-needed，本现场被上游吞掉）' \
+					'net.ipv4.tcp_mtu_probing = 1' >"$SYSCTL_DROPIN" &&
+					log "已写 $SYSCTL_DROPIN（重启后仍生效）"
+			fi
+		}
+	}
+}
+
 heal_zero_configs
 ensure_ca_bundle
 ensure_pmtu
+ensure_mtu_probing
 
 log "done, problems=$problems"
 [ "$CHECK_ONLY" = 1 ] && exit "$problems"
