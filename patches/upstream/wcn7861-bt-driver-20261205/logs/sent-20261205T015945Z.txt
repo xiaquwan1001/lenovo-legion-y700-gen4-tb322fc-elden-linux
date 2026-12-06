@@ -1,0 +1,38 @@
+# 2/2 单枚的发送记录（本目录对应的真发面）
+# 原件全文 = patches/upstream/wcn7861-bt-20261205/logs/sent-20261205T015945Z.txt（同一次 send-email 的 2/2 段，逐字抄录）
+# 2026-12-06 T111 补录：本目录此前只有 1 枚 .patch、无 logs/，全树扫描取不到 MID ⇒ 恒「未核」。
+0002-Bluetooth-hci_qca-add-WCN7861.patch
+OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<marcel@holtmann.org>
+RCPT TO:<luiz.dentz@gmail.com>
+RCPT TO:<linux-bluetooth@vger.kernel.org>
+RCPT TO:<brgl@kernel.org>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<linux-arm-msm@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	linux-bluetooth@vger.kernel.org
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 2/2] Bluetooth: hci_qca: add WCN7861
+Date: Sat,  5 Dec 2026 09:59:45 +0800
+Message-ID: <20261205015945.1695359-3-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205015945.1695359-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261205015945.1695359-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: 250 

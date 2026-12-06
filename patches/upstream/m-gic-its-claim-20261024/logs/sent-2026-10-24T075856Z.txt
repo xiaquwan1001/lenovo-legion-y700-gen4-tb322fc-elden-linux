@@ -1,0 +1,16 @@
+# 投递记录 —— 2026-10-24 15:58 +0800（07:58Z），单枚
+# 2026-12-06 T111 补录：本目录此前无 logs/、.patch 无 Message-ID，全树扫描取不到 MID ⇒ 恒「未核」。
+# 原件 send-email 日志未归档（仓内唯一一手记录 = 本目录 README.md:69-70「已发，SMTP Result: 250」）；
+# 下面 Message-ID 经 lore t.mbox.gz 复核 200（10 846 B），Subject 逐字与 README 一致。
+# 交叉证据：README.md:42 那个 `20261024073343.795643-1-…` 是 send-email --dry-run 预生成值，不是实发 MID。
+0001-irqchip-gic-v3-its-Claim-LPI-tables-inherited-across.patch
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Thomas Gleixner <tglx@linutronix.de>
+Cc: Marc Zyngier <maz@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] irqchip/gic-v3-its: Claim LPI tables inherited across kexec on DT
+Date: Sat, 24 Oct 2026 15:58:56 +0800
+Message-ID: <20261024075856.835932-1-xiaqinghuan@mail.ustc.edu.cn>
+
+Result: 250（README.md:69-70 原文；lore 200 = 10 846 B）

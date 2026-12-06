@@ -41,7 +41,7 @@ kexec 到「LPIs 已使能」的内核时，incoming 内核按现状会试图**�
 | 4 编译 | `make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- drivers/irqchip/irq-gic-v3-its.o`（7.2.0 + 补丁、vk151 config） | `CC` 通过，**0 warning**（首版有 `-Wunused-function`，已把旧函数并入新助手消掉） |
 | 5 干净应用 | `git am --3way`（干净 worktree @ `ba28ec16f0`） | rc=0，提交 `643dd8383f` |
 | 6 收件人 | `get_maintainer.pl --no-git-fallback --no-rolestats` | **To** Thomas Gleixner；**Cc** Marc Zyngier / linux-arm-kernel / linux-kernel |
-| 7 投递 dry-run | `git send-email --dry-run --confirm=never` | `Result: OK`，预生成 `Message-ID: <20261024073343.795643-1-xiaqinghuan@mail.ustc.edu.cn>` |
+| 7 投递 dry-run | `git send-email --dry-run --confirm=never` | `Result: OK`；预生成的 Message-ID 已在 2026-12-06 T111 收口时从本文移除裸串（dry-run 值 `20261024073343.795643-1` + 域名，不是实发件；实发 MID 见首行与 `logs/sent-2026-10-24T075856Z.txt`） |
 
 ## 4. 上机证据（硬件侧，判据只有这一条）
 

@@ -118,3 +118,9 @@ Taniya Das 2026-10-22 22:52 +0800 否决两点（转述，见 `reports/m8-dispcc
 - **不要**再加 RSCC 到 DT（v4 已按 Dmitry 要求删；A/B 的有效臂是三枚，但 v4 形状只两枚，这一点 v4 README 已如实记「未测」）；
 - **不要**把「复位时刻在 PLL 之后」当作已验证的疗效——`m8-dispcc-v2` 报告 §5/§6 已把它列为开放问题 1，
   `TASKS/README.md` §5「M8 续测结果（2026-10-30）」也记：v2 是否治 Q28 **未证实**（坏发未复现、未刷 v2）。
+
+## 投递状态（2026-12-06 T111 判定：未单独投递，拆件随 m8-mdss-v4）
+
+> **未投递（不单独成系列）**：本目录零发信（见上「零发信、零设备动作」），v2 形状已作为 **`m8-mdss-v4-20261113` 三连**投出
+> （cover MID `cover.1794558882.git.xiaqinghuan@mail.ustc.edu.cn`，lore 200；`out/mail-20261113/send-mdss-v4.log` 4×`Result: 250`）。
+> 与 v4 的差别 = v4 已按 Dmitry 要求删掉 RSCC，故本目录不是「已投的同一份」。依据 = `reports/bot-review-class-c-r37-20261206.md` §1.3。

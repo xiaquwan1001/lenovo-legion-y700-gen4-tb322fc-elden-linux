@@ -134,3 +134,9 @@ GNOME GitLab 侧：
    （非包内文件），导致 squeekboard 不随会话启动、phosh 启动即报
    `Unable to toggle OSK: ... sm.puri.OSK0 was not provided by any .service files`。
    上游 squeekboard 本就不提供 DBus service，靠 `sm.puri.OSK0.desktop` autostart 拉起。
+
+## 邮件台账（2026-12-06 T111 判定：未投递邮件 —— 走 GitLab MR 通道）
+
+> **未投递邮件**（本目录永远不会出现在邮件台账里）：件经 GNOME GitLab `phoc` **MR !820** 合并为提交 **`bb1f7465`**
+> （`author: Xu Qianhui`，`2026-10-26T15:01:08+01:00`）⇒ 非邮件通道，无 `Message-ID`。
+> 依据 = `reports/bot-review-class-c-r37-20261206.md` §1.6（`gitlab.gnome.org` commit 现查）。

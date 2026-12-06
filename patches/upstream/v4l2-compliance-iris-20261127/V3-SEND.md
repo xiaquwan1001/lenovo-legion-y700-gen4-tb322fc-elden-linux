@@ -204,7 +204,7 @@ To: linux-media@vger.kernel.org
 Cc: linux-arm-msm@vger.kernel.org, …, Stefan Schmidt <stefan.schmidt@linaro.org>, stable@vger.kernel.org
 Subject: [PATCH v3] media: iris: fill in a default colorspace for decoded formats
 Date: Sat, 28 Nov 2026 10:34:21 +0800          <- 由 send-email 重写（patch 内写的是 10:34:06）
-Message-ID: <20261128023421.4192096-xiaqinghuan@mail.ustc.edu.cn>
+Message-ID: （dry-run 预生成值，2026-12-06 T111 收口时移除裸串；实发 v3 MID 见本文首节与 logs/sent-20261128-083737.log）
 In-Reply-To: <20261127152024.2149804-1-xiaqinghuan@mail.ustc.edu.cn>
 References: <20261127152024.2149804-1-xiaqinghuan@mail.ustc.edu.cn>
 Result: OK
@@ -215,7 +215,8 @@ Result: OK
 
 ## 6. 发后复核判据（父代理收口用）
 
-1. 记下新 MID（`--dry-run` 显示的形态为 `<2026…-xiaqinghuan@mail.ustc.edu.cn>`，真发时以 STDOUT 为准；
+1. 记下新 MID（`--dry-run` 显示的形态为「`2026…` 前缀 + 本机 USTC 域名」，真发时以 STDOUT 为准；
+   **本文不留可被正则当成真 MID 的占位串**，否则 `bot-review-check` 会把它当候选去 lore 取线程，恒记「未核」；
    v2 的 `log/` 目录递送日志见 `logs/`，`Result: 250` 才算成功）。
 2. `curl -sS --noproxy '*' 'https://lore.kernel.org/linux-media/<新MID>/t.mbox.gz'` → HTTP 200 gzip；
    Subject 逐字 `[PATCH v3] media: iris: fill in a default colorspace for decoded formats`；

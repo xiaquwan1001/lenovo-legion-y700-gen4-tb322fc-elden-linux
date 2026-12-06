@@ -1,0 +1,13 @@
+# 投递记录 —— 2026-11-02 05:40Z，单封重投（v5 1/2）
+# 2026-12-06 T111 补录：本目录此前无 logs/、.patch 无 Message-ID，全树扫描取不到 MID ⇒ 恒「未核」。
+# 原件 send-email 日志未归档；证据链三面：① lore t.mbox.gz 200（7 948 B）；
+# ② archive/topics/upstream/upstream-status-20261105.md:42「11-02（05:40–06:06Z）dwc3 `v5 1/2` 单封重投 …
+# `179359806935.413510…`」（Sent Items [nnn] 回读）；③ Krzysztof Kozlowski 回信
+# <20261102-armored-arcane-serval-43faf4@quoll> 的 In-Reply-To 指向本 MID。
+0001-dt-bindings-usb-snps-dwc3-tighten-the-two-connector-shared-HS-bus.patch
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Subject: [PATCH v5 1/2] dt-bindings: usb: snps,dwc3: tighten the two connector shared HS bus rules
+Date: Mon, 2 Nov 2026 13:41:09 +0800
+Message-ID: <179359806935.413510.7108025505776923330@mail.ustc.edu.cn>
+
+Result: 250（原件日志缺；本节由 lore 200 + Sent Items 回读台账 + 第三方回信三面支撑）

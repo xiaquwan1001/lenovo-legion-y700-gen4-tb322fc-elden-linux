@@ -51,3 +51,9 @@ linux-kernel@vger.kernel.org
   driver policy (allowed in C) ✅
 - No `module_param`/debug hooks, no cmdline workarounds, no DSI/dispcc experiment
   hooks mixed in ✅
+
+## 投递状态（2026-12-06 T111 判定：未单独投递，拆件随 novatek-nt36536-panel-v2）
+
+> **未投递（不单独成系列）**：4 枚补丁 body 与 `novatek-nt36536-panel-v2-20261201` 的 2/4–5/4 逐字节相同（差异仅 `index` 缩写与签名），
+> 该系列 MID `<20261201103915.3503057-2..-5>`（lore 200）；lore `dri-devel` 最早的 nt36536 40Hz 件 = 2026-12-01，无 10-13 件。
+> 依据 = `reports/bot-review-class-c-r37-20261206.md` §1.5。
