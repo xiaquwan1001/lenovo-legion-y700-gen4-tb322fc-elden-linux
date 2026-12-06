@@ -19,6 +19,9 @@
 #   A6 61 脚本 rollback 既备份也恢复 `cell.json`（PITFALLS #858）+ 摘掉恢复 ⇒ 判红
 #   A7 旧代次 57/58/59 升级脚本必须带退役守卫（`apply|rollback` 分支需 ELDEN_ALLOW_RETIRED）
 #      + 摘掉守卫 ⇒ 判红（它们没有 #852/#854/#858 的修，留着会被误用）
+#   A8 升级脚本必须防并发与可事后定位（2026-12-06 #859 审计）：设备侧单实例锁（flock `LOCK_FILE`）、
+#      阶段标记（`phase` → `PHASE_LOG`，带 boot_id）、`stop_all` 不再吞 `|| true`；
+#      摘掉锁 ⇒ 判红（并发 apply/rollback 会互相停/起 cell 与 droidloomd）
 #
 # 三态：全绿 → [ok]；任一条坏 → [FAIL]；文件缺失 ⇒ FAIL（不是 SKIP：这些文件必须存在）。
 set -u
@@ -152,3 +155,29 @@ for r in 57 58 59; do
   fi
 done
 ok "A7 反作弊通过（摘掉守卫 ⇒ 判红）"
+
+# ---- A8 并发/事后定位防线（第三十五轮，#859 审计）----
+# 缺口：窗口 cleanup 的 rollback 与下一次 apply 可能同时在设备侧跑（SSH 超时只杀本地 ssh，不保证远端退出）；
+# 两个脚本各自 stop/start cell+droidloomd ⇒ 行为不可预测，且没有阶段标记时复位后不知道死在哪。
+a8_check() {  # $1 = 升级脚本
+  grep -q 'flock -n 8' "$1" 2>/dev/null || return 1
+  # 必须是**调用**（定义行带 `()`，不计）
+  [ "$(grep -cE '^[[:space:]]*acquire_upgrade_lock[[:space:]]*$' "$1" 2>/dev/null)" -ge 1 ] || return 1
+  grep -q 'PHASE_LOG' "$1" 2>/dev/null || return 1
+  grep -qE '^phase\(\)' "$1" 2>/dev/null || return 1
+  # stop_all 不得再用「命令 || true」吞错
+  ! sed -n '/^stop_all()/,/^}/p' "$1" | grep -q '|| true'
+}
+if [ -f "$UP" ]; then
+  if a8_check "$UP"; then
+    ok "A8 单实例锁 + 阶段标记在位，stop_all 不吞错（#859）"
+  else
+    bad "A8 $UP 缺并发/定位防线：需要 flock LOCK_FILE、phase/PHASE_LOG、stop_all 不吞错（#859）"
+  fi
+  sed 's/^    acquire_upgrade_lock$/# removed/' "$UP" > "$tmpd/up-lock.sh"
+  if a8_check "$tmpd/up-lock.sh"; then
+    bad "A8 反作弊失败：摘掉 acquire_upgrade_lock 仍判绿"
+  else
+    ok "A8 反作弊通过（摘掉单实例锁 ⇒ 判红）"
+  fi
+fi

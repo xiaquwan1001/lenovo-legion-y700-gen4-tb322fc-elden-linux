@@ -64,6 +64,13 @@
 #   `$SCRIPT_DIR/droidloom-cell-override.sh --merge-recipe <recipe>`（只改数据、不重启、带备份）；
 #   recipe 物料 = `$PKG_DIR/cell-spec-arm64.json`（从源码树 packaging/ 拷，image 包里没有），缺件只 WARN，
 #   因为缺覆盖项会被判据 1（cell 起不来）抓住并自动回滚。CELL_OVERRIDE=0 可关（A/B 测量用）。
+# 2026-12-06 第三十五轮（#859 审计，复位根因排查的防线）：
+#   ① 设备侧单实例锁 LOCK_FILE=/run/lock/droidloom-61-upgrade.lock（flock -n）——两个升级脚本同时跑会互停/互起
+#      cell 与 droidloomd；并发时第二个直接 die（rc=1），不再「看起来在跑」；
+#   ② 阶段标记 PHASE_LOG=/root/droidloom-61-phase.log（UTC + boot_id + phase=apply:stop_all/backup/install/
+#      merge_overrides/start_all/check_all）——整机复位后最后一行就是死点；
+#   ③ stop_all 不再 `|| true` 吞错：stop 返回非零落 WARNING。
+#   机检 = doctor §48 A8（含「摘掉锁 ⇒ 判红」反作弊），单测 13/13（新增 upgrade_lock 用例）。
 # 2026-12-05 建（自 droidloom-59-upgrade.sh 派生，第二十二轮 lane c）：RELEASE=61、PKG_DIR=/tmp/droidloom-61、
 #   备份目录 droidloom-backup-61-*；功能面逐字沿用 59 修好的就绪判据（journal "Android is ready" 主信号
 #   + ctl 辅助 + adb 备用 + poll 原文落日志）与 check_helper_004（61 官方 helper 仍无我方形态 A 改动，
@@ -103,6 +110,8 @@ CELL_OVERRIDE=${CELL_OVERRIDE:-1}                 # 1 = apply 时合并发布包
 CELL_RECIPE=${CELL_RECIPE:-}                      # 显式指定 recipe；默认 $PKG_DIR/cell-spec-<arch>.json
 KEEP_RUNTIME_LIB64_TAKE=${KEEP_RUNTIME_LIB64_TAKE:-}   # 空格分隔文件名：55 lib64 之上再叠 61 包里的这些件
 READY_SETTLE_S=${READY_SETTLE_S:-0}   # 首轮 poll 前的沉降（防 start 后 ctl 读到上一轮 ready 的陈旧态）
+LOCK_FILE=${LOCK_FILE:-/run/lock/droidloom-61-upgrade.lock}   # 单实例锁（#859 审计：禁止 apply/rollback 并发）
+PHASE_LOG=${PHASE_LOG:-/root/droidloom-61-phase.log}           # 阶段标记：复位/断链后能指出死在第几阶段
 ADB_SETTLE_S=${ADB_SETTLE_S:-60}      # 判据 2 的 adb 沉降窗口
 CELL_SERIAL=${CELL_SERIAL:-10.177.0.2:5555}   # 备用就绪信号（adb）的 serial；env 可覆写
 READY_LOG_DIR=${READY_LOG_DIR:-logs}          # poll 原文日志目录（设备侧 $PWD/logs/，不存在则建）
@@ -137,6 +146,30 @@ usys() { as_user systemctl --user "$@"; }
 
 log() { printf '[droidloom-61] %s\n' "$*"; }
 die() { log "FATAL: $*"; exit 1; }
+
+# 阶段标记（#859 审计建议）：带 UTC 时间与 boot_id 追加到 $PHASE_LOG —— 整机复位后 /root 里最后一行
+# 就是死点；不依赖 stdout 是否被 ssh 超时截断。
+phase() {
+  printf '%s boot_id=%s phase=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+    "$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)" "$*" >> "$PHASE_LOG" 2>/dev/null || true
+  log "PHASE $*"
+}
+
+# 单实例锁：两个升级脚本同时在设备侧跑会互相 stop/start cell 与 droidloomd（2026-12-06 #859 审计的
+# 竞争面）。返回 0=拿到、1=别人持有、2=锁文件不可打开（/run/lock 不可写）。
+try_upgrade_lock() {
+  exec 8>>"$LOCK_FILE" 2>/dev/null || return 2
+  flock -n 8 || return 1
+  return 0
+}
+acquire_upgrade_lock() {
+  _rc=0; try_upgrade_lock || _rc=$?
+  case "$_rc" in
+    0) ;;
+    1) die "另一个 droidloom 升级进程持有 $LOCK_FILE ⇒ 拒绝并发（#859）" ;;
+    *) die "无法打开锁文件 $LOCK_FILE（/run/lock 不可写？）" ;;
+  esac
+}
 
 usage() {
   sed -n '2,44p' "$0"
@@ -246,9 +279,11 @@ wait_cell_ready() {
 
 stop_all() {
   log "停止 cell（usys stop $USER_SVC）"
-  usys stop "$USER_SVC" || true
+  src=0; usys stop "$USER_SVC" || src=$?
+  [ "$src" -eq 0 ] || log "WARNING: usys stop 返回 $src（继续，但 teardown 可能没完成；#859 审计建议不再吞错）"
   log "停止 droidloomd（systemctl stop $SYS_SVC）"
-  systemctl stop "$SYS_SVC" || true
+  src=0; systemctl stop "$SYS_SVC" || src=$?
+  [ "$src" -eq 0 ] || log "WARNING: systemctl stop $SYS_SVC 返回 $src"
 }
 
 start_all() {
@@ -705,9 +740,20 @@ selftest() {
     exit 0
   )
 
+  # 用例 12（第三十五轮，#859 审计）：单实例锁必须挡住并发；释放后可再拿
+  run_case_upgrade_lock() (
+    td=$(mktemp -d); trap 'rm -rf "$td"' EXIT
+    export LOCK_FILE="$td/l"
+    acquire_upgrade_lock >/dev/null 2>&1 || exit 1
+    # 第二个进程抢同一把锁必须失败（等价于「另一个 apply 在跑」）
+    if flock -n "$td/l" true 2>/dev/null; then exit 1; fi
+    exec 8>&-          # 释放
+    flock -n "$td/l" true || exit 1
+  )
+
   total=0
   okcnt=0
-  for c in never_ready helper_runuser display_skip display_pass tristate ctl_stale_ready rollback_restores_celljson timeout_external journal_and_ctl_notready ctl_waiting_journal_ready primary_adb_boot cell_override_merge; do
+  for c in never_ready helper_runuser display_skip display_pass tristate ctl_stale_ready rollback_restores_celljson timeout_external journal_and_ctl_notready ctl_waiting_journal_ready primary_adb_boot cell_override_merge upgrade_lock; do
     total=$((total + 1))
     if "run_case_$c"; then
       okcnt=$((okcnt + 1))
@@ -760,17 +806,26 @@ case "$MODE" in
     exit "$crc"
     ;;
   rollback)
+    acquire_upgrade_lock
+    phase "rollback:start"
     rollback
     ;;
   apply)
     [ "$(id -u)" = 0 ] || die "需 root"
     [ -d "$PKG_DIR/host-bins" ] || die "缺 $PKG_DIR/host-bins/"
+    acquire_upgrade_lock
+    phase "apply:stop_all"
     stop_all
     ts=$(date +%Y%m%d-%H%M%S)
+    phase "apply:backup"
     backup_all "$BACKUP_ROOT/droidloom-backup-61-$ts"
+    phase "apply:install"
     install_new
+    phase "apply:merge_overrides"
     merge_cell_overrides
+    phase "apply:start_all"
     start_all
+    phase "apply:check_all"
     crc=0
     check_all || crc=$?
     if [ "$crc" -eq 1 ]; then

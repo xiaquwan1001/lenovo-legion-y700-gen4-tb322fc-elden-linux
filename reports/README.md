@@ -431,7 +431,7 @@
 
 ## `droidloom`（58）
 
-- `droidloom-61-promotion-batch1-20261206.md` — 61 转正评估 · 第一批（2026-12-06 第三十五轮）：audio / ime / camera(AE) / 持久性 3× —— 14/14 PASS
+- `droidloom-61-promotion-batch1-20261206.md` — 61 转正评估 · 第一批（2026-12-06 第三十五轮）：audio / ime / camera(AE) / 持久性 3× —— 14/14 PASS，**已转正**
 - `droidloom-b1-composer3-hal-symbol-break-20261206.md` — droidloom 61 自洽集合取证（第三十二轮）：三个部署缺口（b1 / b2a / b2b）
 - `droidloom-b2a-recipe-override-r33-20261206.md` — 第三十三轮：b2a 的根因是「升级不合并 recipe 的覆盖项」，b2b 的因果被判伪
 - `droidloom-composer-abi-r30-20261206.md` — droidloom 61 composer dylib ABI/依赖差分（第三十轮 lane a）
