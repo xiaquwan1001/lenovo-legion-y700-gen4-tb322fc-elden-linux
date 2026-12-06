@@ -1,0 +1,39 @@
+From 4719441dbf8d928561324849abfe41468295a3fe Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sun, 6 Dec 2026 19:08:46 +0800
+Subject: [PATCH 2/2] libandroid: add AInputEvent_getDeviceId
+
+AInputEvent_getType() and AInputEvent_getSource() exist, but
+AInputEvent_getDeviceId() does not, and the link rule is the same as for
+AKeyEvent_getAction (linker/linker.c:1824, :1828): libandroid has to export
+every NDK input accessor an app references. ndk_sample_endless_tunnel fails
+on it as soon as the previous symbol is resolved.
+
+We do not track input devices, so report the virtual device id 0 for a live
+event and -1 for NULL, like the two functions above.
+
+Assisted-by: pi coding agent (LLM)
+---
+ src/libandroid/input.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/src/libandroid/input.c b/src/libandroid/input.c
+index bedf73d..26ef2b0 100644
+--- a/src/libandroid/input.c
++++ b/src/libandroid/input.c
+@@ -106,6 +106,15 @@ int32_t AInputEvent_getSource(const struct AInputEvent *event)
+ 	}
+ }
+ 
++int32_t AInputEvent_getDeviceId(const struct AInputEvent *event)
++{
++	if (event) {
++		return 0; // FIXME: we don't track input devices, so report the virtual device id
++	} else {
++		return -1;
++	}
++}
++
+ int32_t AMotionEvent_getAction(const struct AInputEvent *motion_event)
+ {
+ 	if (motion_event) {

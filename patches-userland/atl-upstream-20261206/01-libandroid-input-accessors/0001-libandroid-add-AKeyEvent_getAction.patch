@@ -1,0 +1,41 @@
+From af61bf243ce876023c8ee0ba9c4ac1ea432af4c8 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sun, 6 Dec 2026 19:08:46 +0800
+Subject: [PATCH 1/2] libandroid: add AKeyEvent_getAction
+
+NDK headers declare AKeyEvent_getAction() and native apps call it, but
+libandroid does not export it. bionic_translation resolves an undefined
+symbol of a loaded library with dlsym(RTLD_DEFAULT, "bionic_<sym>") first
+and dlsym(RTLD_DEFAULT, "<sym>") second (linker/linker.c:1824, :1828), so a
+symbol libandroid does not export fails the link: `cannot locate symbol
+"AKeyEvent_getAction"` (linker/linker.c:1875), then `failed to link
+libgame.so` (linker/linker.c:2929). ndk_sample_endless_tunnel stops there.
+
+ATL only synthesizes touch events (make_touch_event), so no key event
+reaches this function; return AKEY_EVENT_ACTION_DOWN (0), matching
+AKeyEvent_getKeyCode(), which returns keycode 0.
+
+Assisted-by: pi coding agent (LLM)
+---
+ src/libandroid/input.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/src/libandroid/input.c b/src/libandroid/input.c
+index 269018c..bedf73d 100644
+--- a/src/libandroid/input.c
++++ b/src/libandroid/input.c
+@@ -271,6 +271,14 @@ void AInputQueue_finishEvent(AInputQueue *queue, struct AInputEvent *event, int
+ 	// should we do something here?
+ }
+ 
++int32_t AKeyEvent_getAction(const struct AInputEvent *key_event)
++{
++	/* TODO: we only synthesize touch events (see make_touch_event), so a real
++	 * key event never reaches this; report AKEY_EVENT_ACTION_DOWN (0) just like
++	 * AKeyEvent_getKeyCode reports keycode 0. */
++	return 0;
++}
++
+ int32_t AKeyEvent_getKeyCode(struct AInputEvent *event)
+ {
+ 	/*
