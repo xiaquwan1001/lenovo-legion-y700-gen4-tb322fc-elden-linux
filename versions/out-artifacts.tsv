@@ -42,3 +42,4 @@ out/atl-audio-r27-real-opensles	verified	第二十七轮 lane d T107 音频判�
 out/atl-r28-20261206	verified	第二十八轮 ATL GLES 造件 898M：GLES 抓帧/日志基线（gles-default*、egl-probe、baseline）；可删后按 reports 内命令重跑重建	reports/atl-gles-r28-20261206.md	2026-12-06
 out/droidloom-supervisor-repro	verified	第二十九轮 supervisor 逐字节复现造件 850M（build/ + src-pathcheck/ + readings.txt，复现 0f175d5c…）；可删后重跑 scripts/droidloom-supervisor-repro.sh 重建	reports/droidloom-supervisor-repro-r29-20261206.md	2026-12-06
 out/limbus-bootimage-r30-20261206	verified	第三十轮 limbus bootimage 单键 NEGATIVE 造件 297M：属性面无差异的取证原件（01–03 前后读数、0x 清单）；重跑口径见 reports/limbus-singlekey-bootimage-r30-20261206.md	reports/limbus-bootimage-r30-20261206.md	2026-12-06
+out/limbus-localversion-ab-20261206	verified	内核 A/B 两臂原始读数 + 构建日志（90 件）	reports/limbus-r36-localversion-ab-20261206.md	2026-12-06

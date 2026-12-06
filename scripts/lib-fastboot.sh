@@ -87,10 +87,28 @@ sshc() {
 #   本机「孤儿 fastboot 进程」计数（PITFALLS #658：隔壁项目的孤儿 fastboot 会抢走
 #   同一条 USB 调试通道，表现为我们的命令发出后设备黑屏崩溃）。
 #   模式写字符组 [f]astboot，避免 pgrep 匹配到自己所在的 shell（技能 pkill-self-match）。
+#   ★2026-12-06（第三十六轮，PITFALLS #862）：字符组只挡得住 pgrep 自身；**调用链里的脚本名/命令行**
+#   含 fastboot（`scripts/to-fastboot.sh --boot`、`d23-kdump-run.sh`、`trial.sh` 都会）就会被自匹配，
+#   表现为「本机有 4 个 fastboot 进程」把合法的上机窗口挡掉。修法两步：
+#     ① 模式收敛成「路径末段就是 fastboot 且后面跟空白/行尾」⇒ `to-fastboot.sh` 不再命中；
+#     ② 再把**自己的祖先进程链**整条排除（拿 /proc/<pid>/stat 的 ppid 往上走）。
 fborphans() {
-	local n
-	n=$(pgrep -fc '[f]astboot' 2>/dev/null || true)
-	printf '%s' "${n:-0}"
+	local out=0 pid p cmd
+	for pid in $(pgrep -f '(^|/)fastboot([[:space:]]|$)' 2>/dev/null || true); do
+		# ① 自己 + 祖先进程链排除
+		p=$pid
+		local mine=0
+		while [ "${p:-0}" -gt 1 ]; do
+			[ "$p" = "$$" ] && { mine=1; break; }
+			p=$(awk '{print $4}' "/proc/$p/stat" 2>/dev/null) || break
+		done
+		[ "$mine" = 1 ] && continue
+		# ② 空 cmdline（内核线程/已退出/僵尸）不算孤儿
+		cmd=$( { tr '\0' ' ' < "/proc/$pid/cmdline"; } 2>/dev/null ) || continue
+		[ -n "$cmd" ] || continue
+		out=$((out + 1))
+	done
+	printf '%s' "$out"
 }
 
 # fbprobe
