@@ -52,6 +52,12 @@
 #   wayland-info 的 wl_output；都取不到记 SKIP（不是 FAIL）。
 #   ③ 固定 25 s 等待改参数化轮询（READY_TIMEOUT_S / READY_POLL_S）。
 #
+# 2026-12-06 修（第三十三轮，PITFALLS #852）：升级路径**从不合并 cell.json 的 android_file_overrides**
+#   ⇒ 新版 recipe 新增的覆盖项（61 = `bin/installd`、`lib64/libgui.so`）永远装不上，表现为 61 档
+#   `surfaceflinger` 加载期 CANNOT LINK（b2a）。现在 apply 在「文件换完、cell 还没起」的窗口里调
+#   `$SCRIPT_DIR/droidloom-cell-override.sh --merge-recipe <recipe>`（只改数据、不重启、带备份）；
+#   recipe 物料 = `$PKG_DIR/cell-spec-arm64.json`（从源码树 packaging/ 拷，image 包里没有），缺件只 WARN，
+#   因为缺覆盖项会被判据 1（cell 起不来）抓住并自动回滚。CELL_OVERRIDE=0 可关（A/B 测量用）。
 # 2026-12-05 建（自 droidloom-59-upgrade.sh 派生，第二十二轮 lane c）：RELEASE=61、PKG_DIR=/tmp/droidloom-61、
 #   备份目录 droidloom-backup-61-*；功能面逐字沿用 59 修好的就绪判据（journal "Android is ready" 主信号
 #   + ctl 辅助 + adb 备用 + poll 原文落日志）与 check_helper_004（61 官方 helper 仍无我方形态 A 改动，
@@ -61,6 +67,7 @@
 # 纪律：POSIX sh；不停系统级无关服务；备份先于任何写入。
 set -eu
 
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)   # 本脚本同目录（--merge-recipe 找工具用）
 PKG_DIR=${PKG_DIR:-/tmp/droidloom-61}   # 设备侧物料目录（scp 进来；env 可覆写，供判据单测）
 RELEASE=61
 BACKUP_ROOT=/root
@@ -85,6 +92,8 @@ KEEP_RUNTIME_BIN=${KEEP_RUNTIME_BIN:-0}
 KEEP_RUNTIME_LIB=${KEEP_RUNTIME_LIB:-0}
 KEEP_RUNTIME_FRAMEWORK=${KEEP_RUNTIME_FRAMEWORK:-0}
 KEEP_RUNTIME_LIB64=${KEEP_RUNTIME_LIB64:-0}
+CELL_OVERRIDE=${CELL_OVERRIDE:-1}                 # 1 = apply 时合并发布包 recipe 的覆盖项（#852）
+CELL_RECIPE=${CELL_RECIPE:-}                      # 显式指定 recipe；默认 $PKG_DIR/cell-spec-<arch>.json
 KEEP_RUNTIME_LIB64_TAKE=${KEEP_RUNTIME_LIB64_TAKE:-}   # 空格分隔文件名：55 lib64 之上再叠 61 包里的这些件
 READY_SETTLE_S=${READY_SETTLE_S:-0}   # 首轮 poll 前的沉降（防 start 后 ctl 读到上一轮 ready 的陈旧态）
 ADB_SETTLE_S=${ADB_SETTLE_S:-60}      # 判据 2 的 adb 沉降窗口
@@ -258,6 +267,31 @@ backup_all() {
     [ -f "$BIN/$f" ] && cp -a "$BIN/$f" "$BACKUP/$f"
   done
   sha256sum "$BACKUP"/* > "$BACKUP/SHA256SUMS" 2>/dev/null || true
+}
+
+# 合并发布包 recipe 的 cell.json 覆盖项（#852）：文件已换、cell 未起时调用。
+# 失败只 WARN（判据 1 会抓 cell 起不来），绝不静默跳过而不留痕。
+merge_cell_overrides() {
+  [ "$CELL_OVERRIDE" = 1 ] || { log "CELL_OVERRIDE=0 ⇒ 跳过 cell.json 覆盖项合并（A/B 测量）"; return 0; }
+  tool="$SCRIPT_DIR/droidloom-cell-override.sh"
+  [ -f "$tool" ] || { log "WARNING: 缺 $tool ⇒ 无法合并覆盖项（#852，61 档 surfaceflinger 会 CANNOT LINK）"; return 0; }
+  recipe=${CELL_RECIPE:-}
+  if [ -z "$recipe" ]; then
+    for c in "$PKG_DIR/cell-spec-arm64.json" "$PKG_DIR/cell-spec-$(uname -m).json"; do
+      [ -f "$c" ] && { recipe=$c; break; }
+    done
+  fi
+  if [ -z "$recipe" ] || [ ! -f "$recipe" ]; then
+    log "WARNING: 缺 recipe（$PKG_DIR/cell-spec-<arch>.json；从源码树 packaging/ 拷）⇒ 跳过覆盖项合并"
+    log "         缺项会用「判据 1 cell 起不来 → 自动回滚」兜住，但这不是绿"
+    return 0
+  fi
+  log "合并 cell.json 覆盖项（recipe=$recipe）"
+  if sh "$tool" --merge-recipe "$recipe"; then
+    log "cell.json 覆盖项已与 recipe 对齐（$(sh "$tool" --diff-recipe "$recipe" >/dev/null 2>&1 && echo 'diff=0' || echo 'diff!=0'))"
+  else
+    log "WARNING: 覆盖项合并失败（见上）⇒ 判据 1 可能红；cell.json 已由工具自动恢复"
+  fi
 }
 
 install_new() {
@@ -500,7 +534,6 @@ check_all() {
 
 # ---- selftest（离线：宿主、纯夹具、零设备、零网络）----
 selftest() {
-  SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
   FIX="$SCRIPT_DIR/fake-pkg-droidloom-58"
   [ -d "$FIX" ] || { log "selftest FAIL: 缺夹具目录 $FIX"; return 1; }
   # poll 日志与主/备信号注入的默认隔离：selftest 里绝不读宿主真 journal / 真 adb
@@ -612,9 +645,29 @@ selftest() {
     exit 0
   )
 
+  # 用例 11（第三十三轮，#852）：apply 前的 cell.json 覆盖项合并必须真落盘，且 recipe 缺件只 WARN 不 die
+  run_case_cell_override_merge() (
+    td=$(mktemp -d)
+    printf '{"android_file_overrides":[]}\n' > "$td/cell.json"
+    printf '{"android_file_overrides":[{"source":"/x/libgui.so","target":"/system/lib64/libgui.so"}]}\n' > "$td/cell-spec-arm64.json"
+    export CELL_JSON="$td/cell.json" BACKUP_DIR="$td" PKG_DIR="$td" CELL_OVERRIDE=1 CELL_RECIPE=
+    merge_cell_overrides || exit 1
+    grep -q libgui "$td/cell.json" || exit 1
+    # 反例：recipe 缺失 ⇒ 返回 0（WARN，不 die），且 cell.json 不被改坏
+    rm -f "$td/cell-spec-arm64.json"
+    merge_cell_overrides || exit 1
+    python3 -c 'import json,sys;json.load(open(sys.argv[1]))' "$td/cell.json" || exit 1
+    # 反例：CELL_OVERRIDE=0 ⇒ 什么都不做
+    CELL_OVERRIDE=0
+    printf '{"android_file_overrides":[]}\n' > "$td/cell.json"
+    merge_cell_overrides || exit 1
+    grep -q libgui "$td/cell.json" && exit 1
+    exit 0
+  )
+
   total=0
   okcnt=0
-  for c in never_ready helper_runuser display_skip display_pass tristate ready_ctl timeout_external journal_and_ctl_notready ctl_waiting_journal_ready primary_adb_boot; do
+  for c in never_ready helper_runuser display_skip display_pass tristate ready_ctl timeout_external journal_and_ctl_notready ctl_waiting_journal_ready primary_adb_boot cell_override_merge; do
     total=$((total + 1))
     if "run_case_$c"; then
       okcnt=$((okcnt + 1))
@@ -676,6 +729,7 @@ case "$MODE" in
     ts=$(date +%Y%m%d-%H%M%S)
     backup_all "$BACKUP_ROOT/droidloom-backup-61-$ts"
     install_new
+    merge_cell_overrides
     start_all
     crc=0
     check_all || crc=$?
@@ -694,6 +748,7 @@ case "$MODE" in
     log " 3. 备份 $LIB/{runtime,images,droidloom-package-helper} $SHARE/package.json + 8 宿主件 -> $BACKUP_ROOT/droidloom-backup-61-<ts>/"
     log " 4. cp -a $PKG_DIR/image/usr/lib/droidloom/runtime 树 + package.json 到位（KEEP_IMAGES=1 则树不动；KEEP_VENDOR=1 则 vendor.raw.img 不动）"
     log " 5. install 61 官方 /usr/bin 全量 + 3 个带 local 提交的宿主件（$PKG_DIR/host-bins/）+ helper 双路径"
+    log " 5b. 合并发布包 recipe 的 cell.json 覆盖项（#852；CELL_OVERRIDE=0 可关；recipe 缺件只 WARN）"
     log " 6. start $SYS_SVC + $USER_SVC，轮询 ctl_ready（单次调用套 timeout ${CTL_TIMEOUT_S}s；连续 6 次非 ready 判失败；窗口 READY_TIMEOUT_S=${READY_TIMEOUT_S}s / 间隔 READY_POLL_S=${READY_POLL_S}s）"
     log " 7. 八判据（ctl ready / adb 10.177.0.2 / journal 无 ABI+error / --failed 空 / release=$RELEASE / wayland 进程 / 显示拓扑 wlr-randr--json 或 wayland-info（不可用=SKIP；旧 grim 判据已弃） / helper runuser 在位）；三态 rc：0=PASS 3=SKIP 1=FAIL；rc=1 才自动回滚"
     log "物料检查："

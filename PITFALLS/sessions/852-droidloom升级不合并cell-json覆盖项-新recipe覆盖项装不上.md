@@ -24,6 +24,16 @@ sh scripts/droidloom-cell-override.sh --diff-recipe /tmp/r33/cell-spec-arm64.jso
 sh scripts/droidloom-cell-override.sh --apply --from-recipe /tmp/r33/cell-spec-arm64.json
 ```
 
+## 静态门（check-doctor §48，2026-12-06 起）
+
+`scripts/doctor/48-cell-overrides.sh`（全量档）守 4 条：① 门接线在位；② `droidloom-61-upgrade.sh` 的 apply 流程
+**既定义也调用** `merge_cell_overrides`；③ 工具实现 `--merge-recipe` / `--diff-recipe` 且 `--selftest` 真跑通过；
+④ 反作弊：把 apply 里的调用摘掉 ⇒ ② 必须判红。⇒ 以后再有人「只换文件不合并」，check-doctor 直接红。
+
+升级脚本侧接线（已落）：`merge_cell_overrides()` 在 `install_new` 之后、`start_all` 之前调用，
+recipe 找 `$PKG_DIR/cell-spec-arm64.json`（或 `cell-spec-$(uname -m).json`）；缺件只 WARN（缺覆盖项会被「cell 起不来 → 自动回滚」兜住），
+`CELL_OVERRIDE=0` 可关（A/B 测量）。该脚本自检 11/11（新增用例 `cell_override_merge`）。
+
 ## 机制自证（55 态，零风险）
 
 把 61 的 `libgui.so` 放进 55 的 `runtime/lib64`（x9 已证无害）+ 一条覆盖项 ⇒

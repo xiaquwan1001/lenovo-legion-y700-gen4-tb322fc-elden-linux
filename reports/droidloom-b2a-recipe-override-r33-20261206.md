@@ -126,9 +126,11 @@ device entries: 51  61-recipe entries: 53
 
 ## 5. 下一轮第一件事
 
-1. **把「合并 recipe 覆盖项」接进升级路径**：`scripts/droidloom-61-upgrade.sh` 在 `--apply` 尾部（判据前）加一步
-   `sh scripts/droidloom-cell-override.sh --apply --from-recipe <包内 cell-spec-arm64.json>`，并把它写进 `PITFALLS #852` 的「机检」列（`--diff-recipe` 退出码）。
-   包内 recipe 不从 image 树带（`find` 已确认 `pkg/image` 里没有），要么从源码树 `build/droidloom-61-src/packaging/` 拷，要么写进升级脚本的物料清单。
+1. ~~把「合并 recipe 覆盖项」接进升级路径~~ **本轮已落**：`droidloom-61-upgrade.sh` 的 `--apply` 在 `install_new` 之后、
+   `start_all` 之前调用 `merge_cell_overrides()`（= `droidloom-cell-override.sh --merge-recipe <recipe>`，带备份、不重启、幂等）；
+   静态门 = `scripts/doctor/48-cell-overrides.sh`（doctor §48：接线 + 定义/调用都在 + 工具接口 + `--selftest` + 反作弊摘调用必须判红），
+   61 脚本自检 11/11（新增 `cell_override_merge` 用例）。
+   仍要做：recipe 物料要进物料清单 —— image 树里没有（`find` 已确认），要从源码树 `build/droidloom-61-src/packaging/cell-spec-arm64.json` 拷到 `/tmp/droidloom-61/`；缺件只 WARN（由「cell 起不来 → 自动回滚」兜住）。
 2. **61 档首跑**（有守卫）：先 `--diff-recipe` 确认漏项 = 0，再 `droidloom-61-upgrade.sh --apply`；由于 b2b 未定因，进 61 前先让 `boot_id` 守卫在位（本工具 `--apply` 自带），并把 `pstore`/串口落盘接上，避免又一次「重启后什么都没留下」。
 3. b2a 关单判据（机器可读）：61 档 `--apply` 后 ① `dmesg` 无 `'surfaceflinger' exited 4 times before boot completed`；② `logcat -b crash` 无 `CANNOT LINK EXECUTABLE "/system/bin/surfaceflinger"`；③ `count_proc surfaceflinger` = 1、`count_proc …composer3-service.droidloom` = 1；④ `droidloomctl status` = `Android is ready`。
 

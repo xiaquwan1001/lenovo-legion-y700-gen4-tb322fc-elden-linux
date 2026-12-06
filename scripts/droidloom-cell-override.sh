@@ -5,6 +5,7 @@
 #   sh droidloom-cell-override.sh --dry-run        # 默认：零写入，只核前置条件（55 态可跑）
 #   sh droidloom-cell-override.sh --apply          # 备份 cell.json -> 注入覆盖 -> 重启 cell -> 取证
 #                                                  # 失败/超时/主机重启 ⇒ 自动回滚 cell.json 并复验
+#   sh droidloom-cell-override.sh --merge-recipe F  # **只合并数据，不重启 cell**（升级脚本在 start 之前调它）
 #   sh droidloom-cell-override.sh --diff-recipe F   # 只读：发布包自带 cell-spec 与设备 cell.json 的漏项
 #   sh droidloom-cell-override.sh --apply --from-recipe F
 #                                                  # 按 recipe 合并**全部**漏项（升级路径的正解）
@@ -413,6 +414,18 @@ JSON
   [ "$(jsonctl count)" = 2 ] || { echo "SELFTEST FAIL: merge 后计数"; return 2; }
   [ -z "$(jsonctl recipe-missing "$d/recipe.json")" ] || { echo "SELFTEST FAIL: 合并后仍有漏项"; return 2; }
   out=$(jsonctl recipe-merge "$d/recipe.json"); [ "$out" = 'MERGED 0' ] || { echo "SELFTEST FAIL: merge 不幂等 ($out)"; return 2; }
+  # 7) --merge-recipe 端到端（离线：只碰 CELL_JSON / BACKUP_DIR，不重启 cell）
+  cp -a "$d/orig.json" "$plain"
+  cat > "$d/recipe2.json" <<'JSON'
+{"android_file_overrides":[{"source":"/a/libinputflinger.so","target":"/system/lib64/libinputflinger.so"},{"source":"/m.so","target":"/system/lib64/libm.so"}]}
+JSON
+  CELL_JSON=$plain BACKUP_DIR=$d sh "$0" --merge-recipe "$d/recipe2.json" > "$d/merge.log" 2>&1 \
+    || { echo "SELFTEST FAIL: --merge-recipe rc!=0"; return 2; }
+  [ "$(jsonctl count)" = 2 ] || { echo "SELFTEST FAIL: merge-recipe 后计数=$(jsonctl count)"; return 2; }
+  ls "$d"/droidloom-celljson-*.json >/dev/null 2>&1 || { echo "SELFTEST FAIL: merge-recipe 没备份"; return 2; }
+  out=$(CELL_JSON=$plain BACKUP_DIR=$d sh "$0" --merge-recipe "$d/recipe2.json" 2>&1) \
+    || { echo "SELFTEST FAIL: merge-recipe 第二次 rc!=0"; return 2; }
+  printf '%s' "$out" | grep -q '无漏项' || { echo "SELFTEST FAIL: merge-recipe 不幂等（$out）"; return 2; }
   echo 'SELFTEST PASS'
 }
 
@@ -428,11 +441,26 @@ while [ $# -gt 0 ]; do
     --replace) REPLACE=1 ;;
     --from-recipe) [ $# -ge 2 ] || die "--from-recipe 需要文件参数"; RECIPE=$2; shift ;;
     --diff-recipe) [ $# -ge 2 ] || die "--diff-recipe 需要文件参数"; RECIPE=$2; MODE=diffrecipe; shift ;;
+    --merge-recipe) [ $# -ge 2 ] || die "--merge-recipe 需要文件参数"; RECIPE=$2; MODE=mergerecipe; shift ;;
     -h|--help) usage ;;
     *) die "未知参数 $1（--help 看用法）" ;;
   esac
   shift
 done
+
+# 只合并数据：升级脚本在「文件已换、cell 还没起」的窗口里用它（不重启、不判就绪）。
+do_merge_recipe() {
+  [ -f "$RECIPE" ] || die "recipe 不存在：$RECIPE"
+  miss=$(jsonctl recipe-missing "$RECIPE") || die "recipe 不是合法 cell-spec"
+  n=$(printf '%s\n' "$miss" | grep -c . || true)
+  if [ "${n:-0}" -eq 0 ]; then log "merge: 无漏项（cell.json 已与 recipe 一致）"; return 0; fi
+  bak="$BACKUP_DIR/droidloom-celljson-$(date -u +%Y%m%dT%H%M%SZ).json"
+  cp -a "$CELL_JSON" "$bak"; log "备份：$bak"
+  out=$(jsonctl recipe-merge "$RECIPE") || { log "合并失败：$out"; cp -a "$bak" "$CELL_JSON"; return 1; }
+  log "merge: $out 条（合并后共 $(jsonctl count) 条）；新增："
+  printf '%s\n' "$miss" | sed 's/^/    + /'
+  return 0
+}
 
 do_diff_recipe() {
   [ -f "$RECIPE" ] || die "recipe 不存在：$RECIPE"
@@ -449,6 +477,7 @@ case "$MODE" in
   selftest) selftest; exit $? ;;
   status) do_status; exit 0 ;;
   diffrecipe) do_diff_recipe; exit $? ;;
+  mergerecipe) do_merge_recipe; exit $? ;;
   # 注意：$SKIPS 在子 shell 里不会回传，三种模式都就地判定
   dry) preflight; verdict; exit $? ;;
   apply) do_apply; exit $? ;;
