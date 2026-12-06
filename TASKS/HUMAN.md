@@ -25,6 +25,7 @@
 | **H6** | **OSK 四类真人样本**（G1-38 唯一剩余）：Firefox / GTK3 / Qt 各一例「弹起·失焦收·Alt+Tab 漏收·无抖动」 | ~10 min | 四类各记一次现象（成功/失败都记） | `TASKS/G1.md` G1-38 行 · `PITFALLS #653` |
 | **H7** | **撕屏取证 + 音色听感**（T80 两条归人的判据） | ~10 min | 撕屏：滑窗时截图留档；音色：主观描述「闷/尖/正常」 | `TASKS/next/T80.md` |
 | **H8** | **物理重启许可**（每次需要时） | — | 2026-12-06 已批准一次（droidloom 61 跨重启判据） | 本文件末「已完成」H8 |
+| **H14** | **一次计划内重启**（验 G1-39 修好的持久化面）：`mtu 1400` + NM dispatcher 是否在真重启后仍生效 | ~2 min | 判据 = `ip -o link show wlan0` 见 `mtu 1400`、`net-selfheal.sh --check` rc=0、`/etc/NetworkManager/dispatcher.d/50-net-selfheal` 存在；顺带可核 droidloom 61 第二次跨重启（非必需） | `reports/g1-39-pmtu-rootcause-r36-20261206.md` §8 |
 
 ## C. 需外部人回复（我催，不由你动手）
 
