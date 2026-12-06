@@ -1,0 +1,5 @@
+# battmgr-sdp-20261129-v17 的 pre-image 基线（mainline v7.4-rc4 = 上游 tag commit b6a9fa34ce418）。
+# tree_ref 写 torvalds@v7.4-rc4：目标树是 sre/linux-power-supply for-next，但本地无该克隆，
+# mainline rc4 是 pre-image 的代理（补丁 index 行 pre-image 前缀 58e238e6fb2a1 与本行 sha 同）。
+# 第三列 = 基线 tag 里该文件的 blob sha（`git -C ~/elden-cache/src/geekidos-linux rev-parse v7.4-rc4:<path>`）。
+drivers/power/supply/qcom_battmgr.c	torvalds@v7.4-rc4	58e238e6fb2a157c7c8b94ab10bcef90332df075

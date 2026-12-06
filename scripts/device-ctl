@@ -119,9 +119,11 @@ usage: scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
                            5=a11y bus 不通、6=节点无动作（GTK4 行，#799）
   assert-a11y <NAME> [--app APP]
                            断言 a11y 树里有名字含 NAME 的节点（a11y-dump --grep 非空输出 ⇒ rc=0）
-  tap X Y                  点按（uinput-touch tap）
-  swipe X1 Y1 X2 Y2 [ms]   直线滑动（ms 换算 steps = ms/20，默认 240 ms）
-  arc   X1 Y1 X2 Y2 [ms]   弧形滑动（uinput-touch hold-arc，默认 bow=25% 弦长）
+  tap X Y                  点按（uinput-touch tap）。X Y = **逻辑坐标**（= AT-SPI extents / phoc 逻辑布局，
+                           本机横屏 1013x634）。内部按 wlr-randr 的 mode/transform/scale 换算成面板原生坐标
+                           并显式传 VS_W/VS_H（PITFALLS #849；旧版把逻辑坐标当面板坐标 ⇒ 落点全偏）
+  swipe X1 Y1 X2 Y2 [ms]   直线滑动（坐标口径同 tap；ms 换算 steps = ms/20，默认 240 ms）
+  arc   X1 Y1 X2 Y2 [ms]   弧形滑动（坐标口径同 tap；uinput-touch hold-arc，默认 bow=25% 弦长）
   key <name|KEYCODE>       ydotool key（space=57 back=158 enter=28 esc=1 tab=15）
   type <text>              ydotool type
   put <本地文件> <设备绝对路径> [--mode 755] [--owner root:root]
@@ -143,6 +145,7 @@ usage: scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
 
 环境：TAB（默认 root@192.168.7.1）、DEV_UID（默认 1001）、LOCK_WAIT、S_TIMEOUT、DEVICE_CTL_OUT（日志根，默认 out/device-ctl）、
       UNLOCK_WAIT（unlock 复查上限，默认 15 s）、DEVICE_CTL_PX_PNG（assert-color 离线接缝：跳过取像素、直接读该 PNG；仅自检用）、
+      DEVICE_CTL_GEOM（tap/swipe/arc 的显示几何离线接缝："mode_w mode_h transform scale"；免 ssh 查 wlr-randr，仅自检用）、
       ATSPI_PROBE（a11y 子命令的实现路径，默认 scripts/atspi-probe.sh；自检用桩）、ATSPI_TIMEOUT（外层上限，默认 300 s）
 日志：out/device-ctl/<ts>/cmd.log；a11y 子命令另落 out/atspi-probe/<ts>/（probe 自己的产物）
 
@@ -347,36 +350,112 @@ cmd_grab() {
 	printf 'grabbed: %s (%s bytes)\n' "$out" "$(wc -c <"$out" 2>/dev/null || echo 0)"
 }
 
-# cmd_touch tap|swipe|arc ...
+# 显示几何：打印 "mode_w mode_h transform scale"（mode = 面板原生，本机 1904x3040）。
+# DEVICE_CTL_GEOM 提供离线接缝（自检用；格式 "mode_w mode_h transform scale"）。
+display_geom() {
+	if [ -n "${DEVICE_CTL_GEOM:-}" ]; then printf '%s\n' "$DEVICE_CTL_GEOM"; return 0; fi
+	local out
+	out=$(rrun "$AS_USER wlr-randr" 20) || return 1
+	printf '%s\n' "$out" | awk '
+		/px,/ {
+			m=$1; sub(/x/, " ", m)
+			if ($0 ~ /current/) cur=m; else if (first=="") first=m
+			next
+		}
+		/Transform:/ { t=$2 }
+		/Scale:/     { s=$2 }
+		END {
+			pick = (cur != "") ? cur : first
+			if (pick == "" || t == "" || s == "") exit 1
+			split(pick, a, " ")
+			printf "%d %d %d %s\n", a[1], a[2], t, s
+		}'
+}
+
+# touch_native <逻辑X> <逻辑Y> → "面板X 面板Y mode_w mode_h"（0）/ 1=取不到几何 / 2=坐标越界
+# 换算依据（PITFALLS #849 / reports/g1-38 §8）：libinput 对 DIRECT 触摸设备按 output transform
+# 旋转归一化坐标；本机 transform 90、scale 3 时实测 px=mode_w-ly*scale、py=lx*scale。
+touch_native() {
+	local lx=$1 ly=$2 geom mw mh t s
+	geom=$(display_geom) || return 1
+	read -r mw mh t s <<<"$geom"
+	[ -n "$mw" ] && [ -n "$mh" ] && [ -n "$t" ] && [ -n "$s" ] || return 1
+	awk -v lx="$lx" -v ly="$ly" -v mw="$mw" -v mh="$mh" -v t="$t" -v s="$s" '
+		BEGIN {
+			if (t == 90 || t == 270) { LW = mh / s; LH = mw / s } else { LW = mw / s; LH = mh / s }
+			if (lx + 0 < 0 || ly + 0 < 0 || lx + 0 > LW || ly + 0 > LH) exit 2
+			if (t == 90)       { px = mw - ly * s; py = lx * s }
+			else if (t == 270) { px = ly * s;      py = mh - lx * s }
+			else if (t == 180) { px = mw - lx * s; py = mh - ly * s }
+			else               { px = lx * s;      py = ly * s }
+			printf "%d %d %d %d\n", px + 0.5, py + 0.5, mw, mh
+		}'
+}
+
+# cmd_touch tap|swipe|arc ...（X Y 一律是逻辑坐标，见 usage）
 cmd_touch() {
 	local kind=$1
 	shift
-	local call n
+	local call n ms steps guarded rc
+	local -a lg=() nat=()
 	case "$kind" in
 	tap)
 		[ $# -eq 2 ] || die_usage "tap X Y"
 		is_uint "$1" && is_uint "$2" || die_usage "tap: 坐标必须是整数"
-		call="uinput-touch tap $1 $2" ;;
+		lg=("$1" "$2") ;;
 	swipe|arc)
 		[ $# -ge 4 ] && [ $# -le 5 ] || die_usage "$kind X1 Y1 X2 Y2 [ms]"
 		for n in "$1" "$2" "$3" "$4"; do is_uint "$n" || die_usage "$kind: 坐标必须是整数"; done
-		local ms=${5:-240} steps
+		ms=${5:-240}
 		is_uint "$ms" && [ "$ms" -gt 0 ] || die_usage "$kind: ms 必须是正整数"
 		steps=$((ms / 20)); [ "$steps" -ge 1 ] || steps=1
-		if [ "$kind" = swipe ]; then
-			call="uinput-touch swipe $1 $2 $3 $4 $steps"
-		else
-			# hold-arc 是 uinput-touch 里唯一带贝塞尔轨迹的形态；attach_ms=0 = 不等 daemon
-			call="uinput-touch hold-arc $1 $2 $3 $4 0 $steps"
-		fi ;;
+		lg=("$1" "$2" "$3" "$4") ;;
 	*) die_usage "内部错误：未知 touch 类型 $kind" ;;
 	esac
-	# 缺失时报错 + 指向 --install-uinput，不自动装
-	local guarded="if command -v uinput-touch >/dev/null 2>&1; then $call; else echo 'device-ctl: 设备端缺 uinput-touch（/usr/local/bin/uinput-touch）' >&2; exit 127; fi"
+	if [ "$DRY" = 1 ] && [ -z "${DEVICE_CTL_GEOM:-}" ]; then
+		if [ "$kind" = tap ]; then
+			printf '[dry-run] ssh -n %s %s   # 取 mode/transform/scale\n' "$TAB" "$(shq "$AS_USER wlr-randr")"
+			printf '[dry-run] %s uinput-touch tap <逻辑 %s %s → 面板原生现算>\n' "$AS_USER" "$1" "$2"
+		else
+			printf '[dry-run] ssh -n %s %s   # 取 mode/transform/scale\n' "$TAB" "$(shq "$AS_USER wlr-randr")"
+			printf '[dry-run] %s uinput-touch %s <逻辑 → 面板原生现算> [%s steps]\n' "$AS_USER" "$kind" "$steps"
+		fi
+		return 0
+	fi
+	# 逻辑 → 面板原生（每个端点各一次；同一个执行内几何只查一次，这里按调用各查一次也无副作用）
+	[ "$DRY" = 1 ] || need_device
+	local i j out_xy
+	for ((i = 0; i < ${#lg[@]}; i += 2)); do
+		out_xy=$(touch_native "${lg[i]}" "${lg[i+1]}")
+		rc=$?
+		if [ "$rc" = 2 ]; then
+			die_usage "$kind: 逻辑坐标 (${lg[i]},${lg[i+1]}) 越界（当前逻辑布局见 wlr-randr mode/transform/scale）"
+		elif [ "$rc" != 0 ]; then
+			echo "device-ctl: $kind 取显示几何失败（$AS_USER wlr-randr 无 mode/transform/scale；屏可能没起）" >&2
+			return 1
+		fi
+		nat+=("$out_xy")
+	done
+	# nat 每项 = "px py mode_w mode_h"；取第一项的模式尺寸作 VS_W/VS_H（同一次调用内一致）
+	local px py vw vh
+	read -r px py vw vh <<<"${nat[0]}"
+	if [ "$kind" = tap ]; then
+		call="VS_W=$vw VS_H=$vh uinput-touch tap $px $py"
+	else
+		local x1 y1 x2 y2
+		read -r x1 y1 _ _ <<<"${nat[0]}"
+		read -r x2 y2 _ _ <<<"${nat[1]}"
+		if [ "$kind" = swipe ]; then
+			call="VS_W=$vw VS_H=$vh uinput-touch swipe $x1 $y1 $x2 $y2 $steps"
+		else
+			# hold-arc 是 uinput-touch 里唯一带贝塞尔轨迹的形态；attach_ms=0 = 不等 daemon
+			call="VS_W=$vw VS_H=$vh uinput-touch hold-arc $x1 $y1 $x2 $y2 0 $steps"
+		fi
+	fi
+	guarded="if command -v uinput-touch >/dev/null 2>&1; then $call; else echo 'device-ctl: 设备端缺 uinput-touch（/usr/local/bin/uinput-touch）' >&2; exit 127; fi"
 	if [ "$DRY" = 1 ]; then rrun "$guarded" 30; return 0; fi
-	need_device
 	rrun "$guarded" 30
-	local rc=$?
+	rc=$?
 	if [ "$rc" = 127 ]; then
 		echo "device-ctl: 装它：先 tools/uinput-touch-build.sh 交叉编译，再 $SELF --install-uinput" >&2
 		return 1
@@ -1035,7 +1114,7 @@ selftest() {
 	check "help" 0 'usage:' --help
 	check "no-args-usage" 2 'usage:'
 	check "unknown-subcommand" 2 'usage:' no-such-subcommand
-	check "dry-run-tap" 0 'uinput-touch tap 100 200' --dry-run tap 100 200
+	check "dry-run-tap" 0 'uinput-touch tap' --dry-run tap 100 200
 	check "dry-run-grab" 0 'grim' --dry-run grab
 	check "dry-run-boot-bootloader" 0 'reboot' --dry-run boot-bootloader
 	check "boot-bootloader-needs-yes" 3 'yes' boot-bootloader
@@ -1044,6 +1123,25 @@ selftest() {
 	check "dry-run-assert-window" 0 'grep -E' --dry-run assert-window '.*'
 	check "dry-run-unlock" 0 'ydotool key 57:1 57:0' --dry-run unlock
 	check "dry-run-assert-color" 0 'frame.png' --dry-run assert-color 10 20 1 2 3
+	# tap 逻辑坐标换算（PITFALLS #849）：DEVICE_CTL_GEOM 离线接缝 = mode_w mode_h transform scale。
+	# 本机 1904x3040 / transform 90 / scale 3 ⇒ 逻辑 (560,405) 应换算成面板 (689,1680)。
+	total=$((total + 1))
+	out=$(DEVICE_CTL_GEOM='1904 3040 90 3' bash "$SELF" --dry-run tap 560 405 2>&1); rc=$?
+	if [ "$rc" = 0 ] && printf '%s\n' "$out" | grep -q 'VS_W=1904 VS_H=3040 uinput-touch tap 689 1680'; then
+		pass=$((pass + 1)); echo "[selftest] dry-run-tap-convert PASS (rc=$rc)"
+	else
+		echo "[selftest] dry-run-tap-convert FAIL (rc=$rc)"
+		printf '%s\n' "$out" | sed 's/^/           | /'
+	fi
+	# 阴性对照：越界逻辑坐标必须 rc=2，不得静默下发越界 tap
+	total=$((total + 1))
+	out=$(DEVICE_CTL_GEOM='1904 3040 90 3' bash "$SELF" --dry-run tap 2000 100 2>&1); rc=$?
+	if [ "$rc" = 2 ] && printf '%s\n' "$out" | grep -q '越界'; then
+		pass=$((pass + 1)); echo "[selftest] dry-run-tap-oob PASS (rc=$rc)"
+	else
+		echo "[selftest] dry-run-tap-oob FAIL (rc=$rc want=2)"
+		printf '%s\n' "$out" | sed 's/^/           | /'
+	fi
 	# a11y 子命令的 dry-run（均只打印，不连设备）
 	check "dry-run-a11y-dump" 0 'atspi-probe' --dry-run a11y-dump --grep 设置 --actions-only
 	check "dry-run-a11y-act-needs-yes" 3 '将点击的节点' --dry-run a11y-act 关闭

@@ -1,0 +1,116 @@
+# send-preflight receipt
+series: aw88461-20261201-v3
+date_utc: 20261206T034230Z
+baseline_tag: v7.3.6
+tree: /tmp/send-preflight-apply-v7.3.6
+baseline_source: BASELINE.tsv tree_ref=torvalds@v7.4-rc4（mainline ⇒ PRISTINE_SRC + BASE_TAGS）
+patches: 3
+  0000-cover-letter.patch
+  0001-ASoC-dt-bindings-awinic-aw88395-add-the-AW88461-vari.patch
+  0002-ASoC-codecs-aw88461-add-the-Awinic-AW88461-speaker-a.patch
+
+--G1 mode: cumulative
+===== 0000-cover-letter.patch =====
+--G1 git apply --check
+[ok]   G1 跳过 cover letter（无 diff 体，不可 apply；不是缺陷）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/aw88461-20261201-v3/0000-cover-letter.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: 0000-cover-letter.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+[ok]   G3 跳过 cover letter（checkpatch 对无 diff 的邮件必报『not a unified-diff patch』）
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/aw88461-20261201-v3/0000-cover-letter.patch
+== patches/upstream/aw88461-20261201-v3/0000-cover-letter.patch
+   subject: ASoC: aw88461: add the Awinic AW88461 speaker amplifier
+   长度: 正文 27 行(不含 1 行 trailer) / 最长行 73 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0001-ASoC-dt-bindings-awinic-aw88395-add-the-AW88461-vari.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/aw88461-20261201-v3/0001-ASoC-dt-bindings-awinic-aw88395-add-the-AW88461-vari.patch   # 累积（已应用 0 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 1 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/aw88461-20261201-v3/0001-ASoC-dt-bindings-awinic-aw88395-add-the-AW88461-vari.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: 0001-ASoC-dt-bindings-awinic-aw88395-add-the-AW88461-vari.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/aw88461-20261201-v3/0001-ASoC-dt-bindings-awinic-aw88395-add-the-AW88461-vari.patch
+total: 0 errors, 0 warnings, 0 checks, 23 lines checked
+
+"[PATCH v3 1/2] ASoC: dt-bindings: awinic,aw88395: add the AW88461 variant" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/aw88461-20261201-v3/0001-ASoC-dt-bindings-awinic-aw88395-add-the-AW88461-vari.patch
+== patches/upstream/aw88461-20261201-v3/0001-ASoC-dt-bindings-awinic-aw88395-add-the-AW88461-vari.patch
+   subject: ASoC: dt-bindings: awinic,aw88395: add the AW88461 variant
+   长度: 正文 5 行(不含 2 行 trailer) / 最长行 75 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0002-ASoC-codecs-aw88461-add-the-Awinic-AW88461-speaker-a.patch =====
+--G1 git apply --check
+$ git -C /tmp/send-preflight-apply-v7.3.6 apply --check patches/upstream/aw88461-20261201-v3/0002-ASoC-codecs-aw88461-add-the-Awinic-AW88461-speaker-a.patch   # 累积（已应用 1 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 2 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/aw88461-20261201-v3/0002-ASoC-codecs-aw88461-add-the-Awinic-AW88461-speaker-a.patch --tree /tmp/send-preflight-apply-v7.3.6
+== patch-claim-check: 0002-ASoC-codecs-aw88461-add-the-Awinic-AW88461-speaker-a.patch
+== pristine tree: /tmp/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/aw88461-20261201-v3/0002-ASoC-codecs-aw88461-add-the-Awinic-AW88461-speaker-a.patch
+WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+#83: 
+new file mode 100644
+
+total: 0 errors, 1 warnings, 0 checks, 697 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v3 2/2] ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/aw88461-20261201-v3/0002-ASoC-codecs-aw88461-add-the-Awinic-AW88461-speaker-a.patch
+== patches/upstream/aw88461-20261201-v3/0002-ASoC-codecs-aw88461-add-the-Awinic-AW88461-speaker-a.patch
+   subject: ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver
+   长度: 正文 8 行(不含 2 行 trailer) / 最长行 74 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+[ok]   G1 累积回退完成（/tmp/send-preflight-apply-v7.3.6 已恢复 pristine）
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/aw88461-20261201-v3
+== 系列 aw88461-20261201-v3：SEND.sh = patches/upstream/aw88461-20261201-v3/SEND.sh
+== 列表收件人 3 个：linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+[ok]   linux-sound@vger.kernel.org                lore        confirmed  since 2026-11-30
+[ok]   devicetree@vger.kernel.org                 lore        confirmed  since 2026-11-17
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：3/3 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G8 send-rate（每域/每列表/每系列族 每天 ≤1 次）=====
+$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+backfill: 新事件 0，跳过 3，台账 /home/xuqianhui/y700-elden/versions/send-log.tsv（dry-run，--write 才落盘）
+  ! 跳过 /home/xuqianhui/y700-elden/patches/upstream/mdss-v5-q28-evidence-20261116/logs/sent-20261117-121711.txt：无 RCPT/无 Result:250/无时间戳
+  ! 跳过 /home/xuqianhui/y700-elden/out/mail-20261129/sent-ping-m2-a2-20261129.txt：无 RCPT/无 Result:250/无时间戳
+$ python3 scripts/send-rate.py --check --from-send-sh 
+send-rate: 没有收件人可判（给 --to/--cc 或 --from-send-sh）
+[warn] G8 rc=2（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 20c67d8e5d61cbe6c5c3f6ed8f3fc77a9abc1f463b19a55bbab1e7a4092a8e93
+PREFLIGHT_OK aw88461-20261201-v3 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/aw88461-20261201-v3-20261206T034230Z.txt 20261206T034230Z 20c67d8e5d61cbe6c5c3f6ed8f3fc77a9abc1f463b19a55bbab1e7a4092a8e93

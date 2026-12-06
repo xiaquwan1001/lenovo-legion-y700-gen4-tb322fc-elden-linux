@@ -411,7 +411,8 @@ def main():
                 cnt.setdefault(k, []).append(r["utc"][:16])
         for k in sorted(cnt, key=lambda x: (-len(cnt[x]), x)):
             print("%-42s %d  %s" % (k, len(cnt[k]), " ".join(sorted(cnt[k]))))
-        print("-- 近 %d 天 %d 个键 / %d 条事件" % (a.days, len(cnt), len(rows)))
+        n_win = sum(1 for r in rows if r["utc"] >= since)
+        print("-- 近 %d 天 %d 个键 / %d 条事件" % (a.days, len(cnt), n_win))
         return 0
 
     if a.record:

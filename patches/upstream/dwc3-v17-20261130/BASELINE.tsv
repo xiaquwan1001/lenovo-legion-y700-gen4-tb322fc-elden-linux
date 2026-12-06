@@ -1,0 +1,11 @@
+# dwc3-v17-20261130 的 pre-image 基线（mainline v7.4-rc5 = 上游 tag commit fe6ff8d5d675c01793b9f051d16055dd4aa75244）。
+# tree_ref 写 torvalds@v7.4-rc5（本地镜像里的同名 tag 叫 t86-7.4-rc5；preflight 若走 BASELINE 需显式
+# --base t86-7.4-rc5，见 scripts/send-preflight.sh 的 mainline 分支默认 BASE_TAGS 仍是 v7.3.6）。
+# 六行 sha 与 v17 补丁 index 行 pre-image 前缀（6c0b8b653824 / edec139b68b5 / f4aa6a01e500 / 267c922ca11b /
+# 01ebd73198e0 / f3e37d383627）逐个相同 ⇒ 就是 rc5 的 blob。
+Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml	torvalds@v7.4-rc5	6c0b8b6538246adf746fe7ccd6df936131c61444
+drivers/usb/roles/class.c	torvalds@v7.4-rc5	edec139b68b52f26d3480649bb45bbf230d24cad
+drivers/usb/dwc3/core.c	torvalds@v7.4-rc5	f4aa6a01e50013bb3d33f5381999a09e10f039ac
+drivers/usb/dwc3/core.h	torvalds@v7.4-rc5	267c922ca11bb6b1f5ebc77895c47e34f36223ed
+drivers/usb/dwc3/debugfs.c	torvalds@v7.4-rc5	01ebd73198e03770b66ea948a9beb932470b6911
+drivers/usb/dwc3/drd.c	torvalds@v7.4-rc5	f3e37d383627a5c0ff05d5e9762a9426b440f66e

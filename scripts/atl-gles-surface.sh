@@ -207,7 +207,7 @@ run_one() { # $1 = apk 路径
   [ "$REAL_SL" = 1 ] && envs+=(ATL_OPENSLES_SHIM="$REAL_OPENSLES")
   if [ "$SANDBOX" = 1 ]; then
     env "${envs[@]}" ATL_P2_OUT="$OUT" timeout -k 20 $((TIMEOUT + 60)) \
-      bash "$REPO_ROOT/scripts/atl-sandbox.sh" --run "$apk" -t "$TIMEOUT" >"$run_dir/matrix-run.log" 2>&1 &
+      bash "$REPO_ROOT/scripts/atl-sandbox.sh" --run "$apk" -t "$TIMEOUT" -p "$PROFILE" >"$run_dir/matrix-run.log" 2>&1 &
   else
     env "${envs[@]}" timeout -k 20 $((TIMEOUT + 60)) \
       bash "$REPO_ROOT/scripts/atl-run.sh" -o "$OUT" -t "$TIMEOUT" "$apk" >"$run_dir/matrix-run.log" 2>&1 &

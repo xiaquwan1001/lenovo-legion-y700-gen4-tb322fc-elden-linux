@@ -1,0 +1,8 @@
+# aw88461-20261201-v3 的 pre-image 基线（mainline v7.4-rc4）。
+# README 记的 rebase 目标是 v7.4-rc3 = aebb72744764；2026-12-06 实测 pre-image blob 与 **v7.4-rc4** 相同
+# （Kconfig ba59dabeeccde / Makefile 3826f9e4fce8a 在 rc3→rc4 之间变过），故 tree_ref 记 v7.4-rc4（可复核）。
+# 目标树是 broonie/sound for-next，本地无该克隆 ⇒ 用 mainline 同 tag 作 pre-image 代理。
+# 0002 里的 sound/soc/codecs/aw88461.c 是新增文件（无 pre-image），故只登记三枚被改文件的 blob。
+Documentation/devicetree/bindings/sound/awinic,aw88395.yaml	torvalds@v7.4-rc4	b9abb10942badc81629e8446c3d932b27b30d747
+sound/soc/codecs/Kconfig	torvalds@v7.4-rc4	ba59dabeeccde59e3ed257db5f8f14c395b32b5c
+sound/soc/codecs/Makefile	torvalds@v7.4-rc4	3826f9e4fce8a219ac06ae2496fed83d5cd273ec

@@ -21,7 +21,7 @@ esac
 # 收件人沿用 v10（archive/topics/patches-upstream/elden-dts-v10-20261126/SEND.sh）的
 # get_maintainer 结果（同子系统同维护者；本机 linux/ 树缺 get_maintainer.pl，未重算）。
 TO="andersson@kernel.org,konradybcio@kernel.org"
-CC="robh@kernel.org,krzk+dt@kernel.org,conor+dt@kernel.org,devicetree@vger.kernel.org,linux-arm-msm@vger.kernel.org,linux-kernel@vger.kernel.org"
+CC="robh@kernel.org,krzk+dt@kernel.org,conor+dt@kernel.org,devicetree@vger.kernel.org,linux-arm-msm@vger.kernel.org,linux-kernel@vger.kernel.org,abelvesa@kernel.org"
 
 mapfile -t PATCHES < <(ls -1 *.patch | sort)
 

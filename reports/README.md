@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1182
+- 报告总数：1192
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `upstream` | 55 | `upstream-batch-20261209-20261205.md` |
-| `droidloom` | 50 | `droidloom-61-base-diff-20261205.md` |
+| `droidloom` | 52 | `droidloom-generation-r28-20261206.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 28 | `t82-binding-batch-r24-20261205.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
@@ -20,13 +20,13 @@
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
+| `limbus` | 18 | `limbus-singlekey-r28-20261206.md` |
 | `device` | 17 | `device-reboot-verify-20261205.md` |
-| `limbus` | 17 | `limbus-appsealing-howto-20261205.md` |
-| `atl` | 15 | `atl-opensles-real-r27-20261206.md` |
+| `atl` | 16 | `atl-gles-r28-20261206.md` |
+| `mail` | 16 | `mail-comm-close-r29-20261206.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `doc` | 13 | `doc-trim4-20261205.md` |
-| `mail` | 13 | `mail-round-20261206.md` |
 | `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
@@ -46,6 +46,7 @@
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
+| `repo` | 7 | `repo-slim-r28-20261206.md` |
 | `t83` | 7 | `t83-a-class-firmware-swap-20261201.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
@@ -55,7 +56,6 @@
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
-| `repo` | 5 | `repo-hygiene-20261203.md` |
 | `send` | 5 | `send-rate-limit-20261205.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
@@ -175,6 +175,7 @@
 | `Q24` | 1 | `Q24-Q28-INDEX.md` |
 | `a` | 1 | `a-slot-h5-three-way-20261121.md` |
 | `a830` | 1 | `a830-upstream-diff-20261129.md` |
+| `acceptance` | 1 | `acceptance-automation-r28-20261206.md` |
 | `adsp` | 1 | `adsp-pd-leak-static-analysis-20261129.md` |
 | `alsa` | 1 | `alsa-devel-subscribe-20261201.md` |
 | `arch` | 1 | `arch-audit-20261127.md` |
@@ -485,8 +486,10 @@
 - `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
 - `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
 
-## `droidloom`（50）
+## `droidloom`（52）
 
+- `droidloom-generation-r28-20261206.md` — droidloom 代次排障（T104）——唯一变量面 = image 包的 `runtime/lib64/`（第二十八轮 lane f，2026-12-06）
+- `droidloom-supervisor-repro-r29-20261206.md` — droidloom supervisor 可复现构建（第二十九轮 lane c）：在役件 `0f175d5c…` **逐字节复现成功**
 - `droidloom-61-base-diff-20261205.md` — droidloom「61 包 + base-49」vs 在机 55 组合三路只读比对（第二十四轮 lane c，2026-12-05）
 - `droidloom-61-device-20261205.md` — droidloom 61 上机（第二十二轮 lane c）：61 与 57/58/59 同困——base-49 上 Android boot 不完成 ⇒ 自动/手动回滚，设备停 55（2026-12-05）
 - `droidloom-58-device-20261204.md` — droidloom 58 上机首轮：cell 未起来（已回滚到 55）+ 两条判据工具缺陷（2026-12-04）
@@ -727,6 +730,27 @@
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
+## `limbus`（18）
+
+- `limbus-singlekey-r28-20261206.md` — limbus 反作弊 r28 lane e：属性面「入口级」新证（foreach/read 否证）+ 单键矩阵判决
+- `limbus-appsealing-howto-20261205.md` — limbus 反作弊「如何通过」：把判定依据从猜键变成读出它实际读什么（2026-12-05 r22 lane a）
+- `limbus-channels-r26-20261205.md` — limbus AppSealing「非属性通道」收窄成可判决矩阵（第二十六轮 lane a，只读取证，2026-12-05）
+- `limbus-keys3-20261205.md` — limbus 剩余三键单变量矩阵（2026-12-05，第二十轮 lane a，**三键全阴性**）
+- `limbus-libbinder-surface-20261205.md` — limbus `libbinder` 内容面单变量实验（2026-12-05，第二十一轮 lane a）——**该面不可用此法测（中性化后 cell 起不来），已按预案立刻回滚**
+- `limbus-maps-content-20261205.md` — T57 R2 — limbus `/proc/<pid>/maps` 内容面取证（第二十三轮 lane a，零改动只读）
+- `limbus-single-key-20261205.md` — T57 单键实验（第十九轮 lane a）：只改 `ro.product.name` ⇒ **阴性**，属性面这条键被削弱
+- `limbus-syscall-r24-20261205.md` — limbus AppSealing「非属性通道 / syscall 面」只读取证（第二十四轮 lane a，2026-12-05）
+- `limbus-t57-next-20261205.md` — T57 第十八轮 lane d — limbus AppSealing 启动调查（属性面 / maps 面 / 子进程面，只读取证 + 单变量实验设计）
+- `limbus-appsealing-root-bypass-20261202.md` — Research: Limbus Company × AppSealing 2.35.1 `Root_Detection=1`（ErrCode 20059）在 droidloom cell 里的绕过/解决面
+- `limbus-appsealing-20261129.md` — Limbus Company（安卓版）在 droidloom 下启动即被 AppSealing 杀掉 —— 定因与通路（2026-11-29）
+- `limbus-hkr-fields-20261129.md` — Limbus AppSealing 取证字段考古 + 宿主 bind-mount 分类（2026-11-29，G lane 只读）
+- `limbus-logo-exit-20261129.md` — Limbus Company（安卓）「看到 logo 动画后退出」—— 精确时间线、分层证据与假说裁决（2026-11-29，lane M）
+- `limbus-mounts-experiment-20261129.md` — Limbus mounts 假说判决实验（2026-11-29，lane I2 重派版）
+- `limbus-prop-experiment-20261129.md` — limbus prop 伪装实验（2026-11-29 12:3x–12:5xCST）：6 个键全部生效，但引入 PM 解析副作用
+- `limbus-selinux-enforcing-20261129.md` — Limbus 线下一步：SELinux enforcing 单变量 —— 结论 = 本栈上不可行，无宿主侧开关（2026-11-29）
+- `limbus-syscall-20261129.md` — Limbus AppSealing 判据「系统调用层」取证（内核 kprobe 观测，2026-11-29，设备 lane H）
+- `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
+
 ## `device`（17）
 
 - `device-reboot-verify-20261205.md` — 双 DM 修复后首次重启复验（lane d）— 2026-12-05 06:0x
@@ -747,28 +771,9 @@
 - `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
 - `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
 
-## `limbus`（17）
+## `atl`（16）
 
-- `limbus-appsealing-howto-20261205.md` — limbus 反作弊「如何通过」：把判定依据从猜键变成读出它实际读什么（2026-12-05 r22 lane a）
-- `limbus-channels-r26-20261205.md` — limbus AppSealing「非属性通道」收窄成可判决矩阵（第二十六轮 lane a，只读取证，2026-12-05）
-- `limbus-keys3-20261205.md` — limbus 剩余三键单变量矩阵（2026-12-05，第二十轮 lane a，**三键全阴性**）
-- `limbus-libbinder-surface-20261205.md` — limbus `libbinder` 内容面单变量实验（2026-12-05，第二十一轮 lane a）——**该面不可用此法测（中性化后 cell 起不来），已按预案立刻回滚**
-- `limbus-maps-content-20261205.md` — T57 R2 — limbus `/proc/<pid>/maps` 内容面取证（第二十三轮 lane a，零改动只读）
-- `limbus-single-key-20261205.md` — T57 单键实验（第十九轮 lane a）：只改 `ro.product.name` ⇒ **阴性**，属性面这条键被削弱
-- `limbus-syscall-r24-20261205.md` — limbus AppSealing「非属性通道 / syscall 面」只读取证（第二十四轮 lane a，2026-12-05）
-- `limbus-t57-next-20261205.md` — T57 第十八轮 lane d — limbus AppSealing 启动调查（属性面 / maps 面 / 子进程面，只读取证 + 单变量实验设计）
-- `limbus-appsealing-root-bypass-20261202.md` — Research: Limbus Company × AppSealing 2.35.1 `Root_Detection=1`（ErrCode 20059）在 droidloom cell 里的绕过/解决面
-- `limbus-appsealing-20261129.md` — Limbus Company（安卓版）在 droidloom 下启动即被 AppSealing 杀掉 —— 定因与通路（2026-11-29）
-- `limbus-hkr-fields-20261129.md` — Limbus AppSealing 取证字段考古 + 宿主 bind-mount 分类（2026-11-29，G lane 只读）
-- `limbus-logo-exit-20261129.md` — Limbus Company（安卓）「看到 logo 动画后退出」—— 精确时间线、分层证据与假说裁决（2026-11-29，lane M）
-- `limbus-mounts-experiment-20261129.md` — Limbus mounts 假说判决实验（2026-11-29，lane I2 重派版）
-- `limbus-prop-experiment-20261129.md` — limbus prop 伪装实验（2026-11-29 12:3x–12:5xCST）：6 个键全部生效，但引入 PM 解析副作用
-- `limbus-selinux-enforcing-20261129.md` — Limbus 线下一步：SELinux enforcing 单变量 —— 结论 = 本栈上不可行，无宿主侧开关（2026-11-29）
-- `limbus-syscall-20261129.md` — Limbus AppSealing 判据「系统调用层」取证（内核 kprobe 观测，2026-11-29，设备 lane H）
-- `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
-
-## `atl`（15）
-
+- `atl-gles-r28-20261206.md` — ATL 真墙②（GLES / SurfaceView）第二十八轮 lane d：可判 + 已跨（当前基线 4/4 `5-window ran_ok`）
 - `atl-opensles-real-r27-20261206.md` — T107 续做：真库 `libOpenSLES.so.1` 在沙箱档也 `5-window ran_ok` + **audible**（2026-12-06 第二十七轮 lane d）
 - `atl-audio-matrix-r26-20261205.md` — ATL 音频判据常态化 + MediaCodec 缺口取证（2026-12-05 第二十六轮 lane c）—— T105 能力面 #5/#8
 - `atl-audio-r23-20261205.md` — ATL 音频「出声」机判（2026-12-05，第二十三轮 lane c）——T105 能力面 #5
@@ -784,6 +789,25 @@
 - `atl-p2-sandbox-20261205.md` — ATL P2：bwrap 沙箱 + `.desktop` 桌面集成（2026-12-05，第十六轮 lane c）
 - `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
 - `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
+
+## `mail`（16）
+
+- `mail-comm-close-r29-20261206.md` — 通信收尾（第二十九轮 lane a，2026-12-06）—— 零外发
+- `mail-rate-rcpt-audit-20261206.md` — 邮件频率 + 收件人防重核查（第二十八轮 lane b）— 2026-12-06
+- `mail-round-20261206.md` — 上游发信轮（频率门上线后第一轮）—— 2026-12-06
+- `mail-target-review-20261206.md` — 邮件投递目标复核（2026-12-06，第二十八轮 lane c）—— 零外发、只读
+- `mail-bounce-audit-20261201.md` — 退信审计：aw88461 三版共 9 封退信，真因 = Cc 里的下游死地址（2026-12-01）
+- `mail-channel-hardening-20261201.md` — 邮件通道整改：alsa-devel 订阅状态核实 + 死地址黑名单机制化（2026-12-01）
+- `mail-sub-check-20261201.md` — 邮件列表订阅状态机判（#815 机制化）：列表台账 + `mail-sub-check.py` + 预检 G6（2026-12-01）
+- `mail-triage-20261201.md` — 邮件巡检报告 2026-12-01 — 重点找否定类回信
+- `mail-inbox-20261121.md` — 上游邮件收件核查（窗口 2026-11-15T00:00Z → 2026-11-21T02:00Z）
+- `mail-inbox-20261118.md` — 上游邮件收件核查（截止 2026-11-17 13:40 UTC / 11-17 21:40 CST）
+- `mail-draft-check-20261117.md` — 投递前静态核对工具 `scripts/mail-draft-check.py` + 一处真缺陷修复（2026-11-17 早）
+- `mail-send-20261114-mdss-v5.md` — M8 mdss v5 + 回 sashiko/Konrad（2026-11-14，**已发送**）
+- `mail-status-20261111.md` — 上游邮件投递状态查询（2026-11-11）
+- `mail-cleanup-20261102.md` — 邮件本地资产清理（2026-11-02）
+- `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
+- `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
 ## `m1`（15）
 
@@ -835,22 +859,6 @@
 - `doc-slim-20261102.md` — 文档精简 / 清理 / 修正审计（2026-11-02，只出报告，不改正文）
 - `doc-trim-20261102.md` — 文档精简执行报告（2026-11-02，搬家类 P2 + 剩余 P1 落地）
 - `doc-mail-audit-20261101.md` — 文档一致性审计 + 邮件分诊（2026-11-01，只读 lane）
-
-## `mail`（13）
-
-- `mail-round-20261206.md` — 上游发信轮（频率门上线后第一轮）—— 2026-12-06
-- `mail-bounce-audit-20261201.md` — 退信审计：aw88461 三版共 9 封退信，真因 = Cc 里的下游死地址（2026-12-01）
-- `mail-channel-hardening-20261201.md` — 邮件通道整改：alsa-devel 订阅状态核实 + 死地址黑名单机制化（2026-12-01）
-- `mail-sub-check-20261201.md` — 邮件列表订阅状态机判（#815 机制化）：列表台账 + `mail-sub-check.py` + 预检 G6（2026-12-01）
-- `mail-triage-20261201.md` — 邮件巡检报告 2026-12-01 — 重点找否定类回信
-- `mail-inbox-20261121.md` — 上游邮件收件核查（窗口 2026-11-15T00:00Z → 2026-11-21T02:00Z）
-- `mail-inbox-20261118.md` — 上游邮件收件核查（截止 2026-11-17 13:40 UTC / 11-17 21:40 CST）
-- `mail-draft-check-20261117.md` — 投递前静态核对工具 `scripts/mail-draft-check.py` + 一处真缺陷修复（2026-11-17 早）
-- `mail-send-20261114-mdss-v5.md` — M8 mdss v5 + 回 sashiko/Konrad（2026-11-14，**已发送**）
-- `mail-status-20261111.md` — 上游邮件投递状态查询（2026-11-11）
-- `mail-cleanup-20261102.md` — 邮件本地资产清理（2026-11-02）
-- `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
-- `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
 ## `phoc`（13）
 
@@ -1083,6 +1091,16 @@
 - `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
 - `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
 
+## `repo`（7）
+
+- `repo-slim-r28-20261206.md` — 仓库精简（第二十八轮 lane a，2026-12-06）：out/ 同 sha256 大件硬链接去重
+- `repo-slim2-r29-20261206.md` — 仓库精简第二刀（第二十九轮 lane b，2026-12-06）：`reports/artifacts/` 去重 + 老证据件 zstd 压缩
+- `repo-hygiene-20261203.md` — 仓库卫生三件（reports 索引 / PITFALLS 死链 / T70 备料件入仓）— 2026-12-03
+- `repo-boundary-map-20261201.md` — 报告：上游化子仓库/子树边界测绘（2026-12-01）
+- `repo-slim-exec-20261129.md` — 仓库减重执行（lane F，2026-11-29 晚）
+- `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
+- `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
+
 ## `t83`（7）
 
 - `t83-a-class-firmware-swap-20261201.md` — T83 · A 类「零成本减负 3 件」离线备件 + 可回滚脚本（2026-12-01，未上机）
@@ -1161,14 +1179,6 @@
 - `gpu-truth-20261129.md` — GPU 真值取证：sm8750 elden 在机（7.3.1 vk189 / a830 catalog）B1/B3/B4/B5/B6/B7 读数
 - `gpu-truth-external-20261129.md` — Adreno 830 chip id / speedbin 真值：外部 + 本地双路取证（主机 lane N，零设备）
 - `gpu-minfreq-ab-20261125.md` — GPU `min_freq` 525 → 160 MHz 的 A/B：**无收益**（2026-11-25 21:05，设备窗）
-
-## `repo`（5）
-
-- `repo-hygiene-20261203.md` — 仓库卫生三件（reports 索引 / PITFALLS 死链 / T70 备料件入仓）— 2026-12-03
-- `repo-boundary-map-20261201.md` — 报告：上游化子仓库/子树边界测绘（2026-12-01）
-- `repo-slim-exec-20261129.md` — 仓库减重执行（lane F，2026-11-29 晚）
-- `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
-- `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
 
 ## `send`（5）
 
@@ -1852,6 +1862,10 @@
 ## `a830`（1）
 
 - `a830-upstream-diff-20261129.md` — Adreno 830 / sm8750 GPU：本地补丁 vs 上游 mainline 对表去重（lane J，只读分析）
+
+## `acceptance`（1）
+
+- `acceptance-automation-r28-20261206.md` — 自动化验收（触屏 / 音频 / 输入法）建立与补完 — 第二十八轮 lane g（2026-12-06）
 
 ## `adsp`（1）
 

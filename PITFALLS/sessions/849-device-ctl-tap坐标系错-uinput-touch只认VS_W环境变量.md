@@ -41,3 +41,9 @@ wl_touch#35.down(253, 48818960, wl_surface#59, 0, 365.91796875, 3.47265625)
 - OSK 自动弹出的协议层取证（本轮主账）：`reports/g1-38-osk-autoshow-relay-20261206.md`（§7 规范分支、§8 本节）
 - 解锁口径：`device-ctl unlock` 只看 `LockedHint`/`ScreenSaver.GetActive`，在真锁屏上**误报 already unlocked**
   ⇒ 远程解锁 = `systemctl restart greetd` + `device-ctl key space`（本轮实测），判据 = 截图/a11y 里 `phosh lockscreen` 消失
+
+## 2026-12-06 修复（第二十八轮 lane g）
+
+- `scripts/device-ctl` 的 `tap/swipe/arc` 改为**逻辑坐标语义**（与 AT-SPI/grim 逻辑布局一致）：读 `wlr-randr` 的 mode/transform/scale 换到面板原生坐标，并显式传 `VS_W/VS_H`，越界 rc=2（不静默点偏）。
+- 判据：`device-ctl --selftest` **87/87**；设备实点正控 `CLICKS 0→1→2`、空白负控 `2→2→2`（`out/acceptance-r28-20261206/touch.log`）。
+- 兼容：历史按「面板坐标」手敲的旧命令需按逻辑坐标换算；`acceptance-automation.sh touch` 已用新语义。

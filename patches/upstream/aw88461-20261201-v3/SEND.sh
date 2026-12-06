@@ -22,7 +22,7 @@ for arg in "$@"; do
 done
 
 TO="broonie@kernel.org"
-CC="lgirdwood@gmail.com,robh@kernel.org,krzk+dt@kernel.org,conor+dt@kernel.org,wangweidong.a@awinic.com,perex@perex.cz,tiwai@suse.com,linux-sound@vger.kernel.org,devicetree@vger.kernel.org,alsa-devel@alsa-project.org,linux-kernel@vger.kernel.org"
+CC="lgirdwood@gmail.com,robh@kernel.org,krzk+dt@kernel.org,conor+dt@kernel.org,wangweidong.a@awinic.com,perex@perex.cz,tiwai@suse.com,linux-sound@vger.kernel.org,devicetree@vger.kernel.org,linux-kernel@vger.kernel.org"
 PREV="../aw88461-20261201-v2"
 mapfile -t PATCHES < <(ls -1 000*.patch | sort)
 

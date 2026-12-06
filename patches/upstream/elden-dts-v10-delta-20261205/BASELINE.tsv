@@ -1,0 +1,8 @@
+# elden-dts-v10-delta-20261205 的 pre-image 基线 = qcom for-next 上「v10 已 applied 2/2」的状态；
+# cover letter 的 base-commit 就是 ca0eb21c2777（上游 qcom for-next 提交）。
+# tree_ref 写 qcom@for-next 而不是 mainline：本补丁改的 arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+# 在 mainline 里还不存在（pre-image blob 73f4452 只存在于 qcom for-next）⇒ 拿 mainline 当基线会得到
+# 「文件不存在」的假红，绝不能回落。本地无 qcom for-next 克隆 ⇒ preflight --series 会明确报
+# 「别名 qcom 无本地克隆映射」，届时须显式 --tree <克隆> --base ca0eb21c2777。
+# 第三列 = 补丁 index 行给出的 pre-image 缩写 sha（本地无该树，无法展开成全 sha）。
+arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts	qcom@for-next	73f4452

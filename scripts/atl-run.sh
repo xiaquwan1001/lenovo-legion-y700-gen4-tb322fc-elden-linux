@@ -467,7 +467,7 @@ fi
 for pat in 'ClassNotFoundException|NoClassDefFoundError|NoSuchMethodError|NoSuchFieldError|AbstractMethodError' \
            'failed to link lib|Unable to load native library|undefined symbol|cannot locate symbol|dlopen failed' \
            'symbol may need to be wrapped|is not a prelinked library' \
-           'gdk_gl_context_make_current\(\) failed|mHaveEglContext: false' \
+           'eglMakeCurrent failed|eglSwapBuffers failed|gdk_gl_context_make_current\(\) failed|mSurfaceIsBad: true' \
            'not implemented yet|STUB:' \
            'EGL_BAD_|eglCreate|GLESv|glGetError' \
            'vkCreate|VK_ERROR_|libvulkan|swapchain' \

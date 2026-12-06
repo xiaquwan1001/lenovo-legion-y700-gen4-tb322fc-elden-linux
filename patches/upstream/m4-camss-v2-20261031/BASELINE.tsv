@@ -1,0 +1,5 @@
+# m4-camss-v2-20261031 的 pre-image 基线（mainline v7.3-rc7；cover letter 亦写明 "Both patches apply on v7.3-rc7"）。
+# tree_ref 写 torvalds@v7.3-rc7：目标树是 linux-media（linuxtv media.git），本地无该克隆 ⇒ 用 mainline
+# 同 tag 作 pre-image 代理；两行 sha 与补丁 index 行 pre-image 前缀（48459b46a9 / 0852eb6f13）逐个相同。
+drivers/media/platform/qcom/camss/camss-csid.c	torvalds@v7.3-rc7	48459b46a981bc7504cdde7d6f39fcc4a1e273de
+drivers/media/platform/qcom/camss/camss-video.c	torvalds@v7.3-rc7	0852eb6f13154cfae7147ce39d22de64d14a5cba

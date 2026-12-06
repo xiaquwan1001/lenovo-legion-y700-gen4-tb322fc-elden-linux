@@ -161,9 +161,10 @@ backup_all() {
 install_new() {
   log "安装 58 runtime/package.json（来自 $PKG_DIR）；TAKE_VENDOR=$TAKE_VENDOR"
   [ -d "$PKG_DIR/runtime/usr" ] || die "缺 $PKG_DIR/runtime/usr（先 scp 解包）"
-  # runtime 整目录替换（备份已在 backup_all 里），避免 52 残留与新树混装
-  rm -rf "$LIB/runtime"
-  cp -a "$PKG_DIR/runtime/usr/lib/droidloom/." "$LIB/"
+  # 2026-12-06 修（第二十八轮 lane f）：旧实现 `rm -rf $LIB/runtime` 后用 runtime 包（只带
+  # droidloom-package-helper）回填 ⇒ Android 运行时树被删空，本变体恒红。runtime 树归 image 包，
+  # 本变体语义是「只换宿主件 + vendor」，所以 $LIB/runtime 一律不动。
+  log "本变体不动 \$LIB/runtime（Android 运行时树归 image 包；vendor-only 语义 = 只换宿主件/vendor）"
   cp -a "$PKG_DIR/runtime/usr/share/droidloom/package.json" "$SHARE/package.json"
   # vendor-only：image 树里只取 vendor.raw.img；system/product/system_ext 绝不动
   if [ "$TAKE_VENDOR" = 58 ]; then

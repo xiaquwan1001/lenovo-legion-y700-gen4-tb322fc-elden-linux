@@ -1,0 +1,8 @@
+# m8-mdss-v6-20261202 的 pre-image 基线（mainline v7.3-rc7 = README §基线的 24a19b953e2a 同树同 tag）。
+# tree_ref 写 torvalds@v7.3-rc7：目标树是 msm-next（drm/msm.git），本地无该克隆 ⇒ 用 mainline 同 tag
+# 作 pre-image 代理；四行 sha 与补丁 index 行 pre-image 前缀（c6305a6e03346 / 46dc0d28da29a /
+# 9087c4b290dba / dd738d13df）逐个相同（2026-12-06 现查）。
+Documentation/devicetree/bindings/display/msm/mdss-common.yaml	torvalds@v7.3-rc7	c6305a6e033467b9a089d16aad27128f49427e78
+Documentation/devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml	torvalds@v7.3-rc7	46dc0d28da29a84c40b809d693e7f988edb41495
+drivers/gpu/drm/msm/msm_mdss.c	torvalds@v7.3-rc7	9087c4b290dba55822dbbce3b14d868e9f5790a7
+arch/arm64/boot/dts/qcom/sm8750.dtsi	torvalds@v7.3-rc7	dd738d13df8e04b0302c4b4d7ab21e318a9560a0

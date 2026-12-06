@@ -39,10 +39,10 @@ EXPECT=4      # 0000 cover + 0001..0003：**v6 重发整个三枚系列**（上�
               # 只发 1/3+2/3 会让 reviewer 收到残缺系列、且缺版本号；2026-12-02 父代理改）
 TOTAL=3       # Subject 里的 /3
 
-TO="linux-arm-msm@vger.kernel.org,dri-devel@lists.freedesktop.org"
+TO="linux-arm-msm@vger.kernel.org,dri-devel@lists.freedesktop.org,freedreno@lists.freedesktop.org"
 CC="devicetree@vger.kernel.org,linux-kernel@vger.kernel.org"
-CC="$CC,Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>"
-CC="$CC,Abel Vesa <abel.vesa@oss.qualcomm.com>,Bjorn Andersson <andersson@kernel.org>"
+CC="$CC,konradybcio@kernel.org,lumag@kernel.org"
+CC="$CC,abelvesa@kernel.org,Bjorn Andersson <andersson@kernel.org>,Rob Clark <robin.clark@oss.qualcomm.com>"
 
 # ---- 门 0：preflight receipt（缺件/过期/有 FAIL ⇒ 真发拒）----
 gate_preflight() {

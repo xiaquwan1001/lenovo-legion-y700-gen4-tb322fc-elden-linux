@@ -1,0 +1,5 @@
+# dpu-gamma-lut-v2-20261113-sent-20261117 的 pre-image 基线（mainline v7.3-rc7）。
+# tree_ref 写 torvalds@v7.3-rc7：目标树是 msm-next（drm/msm.git），本地无该克隆；README §3 的
+# 实测基线 666539eecd 是当时的 /tmp 工作树，其 blob 与 v7.3-rc7 同一个（补丁 index 行 pre-image
+# 前缀 42d0a529b4 与本行 sha 同，2026-12-06 现查）。
+drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c	torvalds@v7.3-rc7	42d0a529b4d515712de3ac2e6e46873406b61adc

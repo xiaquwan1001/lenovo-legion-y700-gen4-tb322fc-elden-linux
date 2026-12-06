@@ -15,6 +15,15 @@
 #   READY_POLL_S     轮询间隔，默认 5
 #   CTL_TIMEOUT_S    单次 droidloomctl status 的 timeout 上限，默认 20
 #                    （cell 未 ready 时 status 自身会阻塞 250 s：reports/droidloom-58-device-20261204.md §2.4）
+#   KEEP_IMAGES=1    设备现役 $LIB/runtime 树 + images 全不动（只换宿主件/package.json/helper）
+#   KEEP_VENDOR=1    runtime 树换新，但 vendor.raw.img 保留设备现役件
+#   KEEP_RUNTIME_BIN=1  runtime 树换新，但 runtime/bin/ 保留备份（设备现役）件
+#   KEEP_RUNTIME_LIB=1  runtime 树换新，但 framework/ 与 lib64/ 保留备份（设备现役）件
+#   KEEP_RUNTIME_FRAMEWORK=1 / KEEP_RUNTIME_LIB64=1  同上，但只保留其中一者（细分用）
+#   READY_SETTLE_S   首轮 ready poll 前的沉降秒数，默认 0（2026-12-06：start 后立刻读 ctl 会读到
+#                    上一轮 "Android is ready" 的陈旧态 ⇒ 假绿）
+#   ADB_SETTLE_S     判据 2 的 adb 沉降窗口，默认 60（同上，adb 在 cell 重启后 ~40 s 才回来）
+#                    （两个开关 = 2026-12-06 第二十八轮 lane f 的单变量对照；默认 0 = 整包）
 #
 # 仅 selftest 用的 env（真实设备路径不读它们，默认行为与 55 脚本等价）：
 #   DROIDLOOMCTL_BIN      替换 droidloomctl 二进制（夹具假 ctl）
@@ -67,6 +76,18 @@ TARGET_USER=${TARGET_USER:-xuqianhui1001}
 READY_TIMEOUT_S=${READY_TIMEOUT_S:-180}
 READY_POLL_S=${READY_POLL_S:-5}
 CTL_TIMEOUT_S=${CTL_TIMEOUT_S:-20}
+# 单变量对照开关（2026-12-06 第二十八轮 lane f；默认 0 = 整包行为不变）：
+#   KEEP_IMAGES=1  设备现役 $LIB/runtime 树 + images 全不动，只换宿主件/package.json/helper
+#   KEEP_VENDOR=1  runtime 树换新，但 vendor.raw.img 保留设备现役件
+KEEP_IMAGES=${KEEP_IMAGES:-0}
+KEEP_VENDOR=${KEEP_VENDOR:-0}
+KEEP_RUNTIME_BIN=${KEEP_RUNTIME_BIN:-0}
+KEEP_RUNTIME_LIB=${KEEP_RUNTIME_LIB:-0}
+KEEP_RUNTIME_FRAMEWORK=${KEEP_RUNTIME_FRAMEWORK:-0}
+KEEP_RUNTIME_LIB64=${KEEP_RUNTIME_LIB64:-0}
+KEEP_RUNTIME_LIB64_TAKE=${KEEP_RUNTIME_LIB64_TAKE:-}   # 空格分隔文件名：55 lib64 之上再叠 61 包里的这些件
+READY_SETTLE_S=${READY_SETTLE_S:-0}   # 首轮 poll 前的沉降（防 start 后 ctl 读到上一轮 ready 的陈旧态）
+ADB_SETTLE_S=${ADB_SETTLE_S:-60}      # 判据 2 的 adb 沉降窗口
 CELL_SERIAL=${CELL_SERIAL:-10.177.0.2:5555}   # 备用就绪信号（adb）的 serial；env 可覆写
 READY_LOG_DIR=${READY_LOG_DIR:-logs}          # poll 原文日志目录（设备侧 $PWD/logs/，不存在则建）
 READY_LOG=${READY_LOG:-}                      # 具体文件名惰性生成：ready-probe-<UTC>.log
@@ -117,8 +138,15 @@ ready_log() {
 # （droidloom-wayland 四通道握手的上游口径；L0 实测 apply 后 ~10 s 即出现，
 # 而 ctl status 同期被 'Waiting for Droidloom to respond' 阻塞 ⇒ 假阴性，reports/droidloom-59-device-20261204.md §2）。
 # timeout 必须套在外部命令 journalctl 一侧（as_user 是 shell 函数，别重犯 timeout <函数> 的 bug）。
+# 独立就绪信号（非阻塞）：journal 'Android is ready' 或 adb 侧 sys.boot_completed=1。
+# 2026-12-06 实测（第二十八轮 lane f）：`journalctl --user -u droidloom.service | grep 'Android is ready'`
+# 在**健康 55 与已 ready 的 61 宿主件组合上都是 0 命中**——该字符串只出现在 `droidloomctl status`
+# 的输出里。旧 primary_ready 因此恒假，把「就绪」全部压到会阻塞的 ctl 上。现以 adb 独立信号并列。
 primary_ready() {
-  [ "$(as_user timeout -k 5 "$CTL_TIMEOUT_S" "$JOURNALCTL_BIN" --user -u "$USER_SVC" -n 200 -o cat 2>/dev/null | grep -c 'Android is ready')" -ge 1 ]
+  if [ "$(as_user timeout -k 5 "$CTL_TIMEOUT_S" "$JOURNALCTL_BIN" --user -u "$USER_SVC" -n 200 -o cat 2>/dev/null | grep -c 'Android is ready')" -ge 1 ]; then
+    return 0
+  fi
+  [ "$(timeout -k 3 8 "$ADB_BIN" -s "$CELL_SERIAL" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' | tr -d '\n')" = 1 ]
 }
 
 # 备用就绪信号：adb 等到 device（整体 timeout 30）。
@@ -151,6 +179,10 @@ ctl_ready() { ctl_status | grep -qi ready; }
 # 每次 poll 原文（rc/耗时/输出头 3 行 + 主信号读数）都写进 ready_log 取证
 # （L0 上一轮就因 poll 原文没留档而无法定位假阴性，reports/droidloom-59-device-20261204.md §3/§4）。
 wait_cell_ready() {
+  if [ "$READY_SETTLE_S" -gt 0 ]; then
+    ready_log "settle ${READY_SETTLE_S}s before first poll"
+    sleep "$READY_SETTLE_S"
+  fi
   consec=0
   interval=$READY_POLL_S
   [ "$interval" -ge 1 ] || interval=1
@@ -229,22 +261,65 @@ backup_all() {
 }
 
 install_new() {
-  log "安装 61 runtime/images/package.json（来自 $PKG_DIR）"
+  log "安装 61 runtime/images/package.json（来自 $PKG_DIR）；KEEP_IMAGES=$KEEP_IMAGES KEEP_VENDOR=$KEEP_VENDOR"
   [ -d "$PKG_DIR/runtime/usr" ] || die "缺 $PKG_DIR/runtime/usr（先 scp 解包）"
-  if [ "${KEEP_IMAGES:-0}" = 1 ]; then
-    log "KEEP_IMAGES=1 ⇒ 保留设备现有 images（单变量：只换 runtime/宿主件/package.json）"
+  if [ "$KEEP_IMAGES" = 1 ]; then
+    log "KEEP_IMAGES=1 ⇒ 保留设备现役 \$LIB/runtime 树与 images（单变量：只换宿主件/package.json）"
   else
     [ -d "$PKG_DIR/image/usr" ] || die "缺 $PKG_DIR/image/usr（先 scp 解包）"
   fi
-  # runtime 整目录替换（备份已在 backup_all 里），避免 52 残留与新树混装
-  rm -rf "$LIB/runtime"
-  cp -a "$PKG_DIR/runtime/usr/lib/droidloom/." "$LIB/"
-  [ "${KEEP_IMAGES:-0}" = 1 ] || cp -a "$PKG_DIR/image/usr/lib/droidloom/." "$LIB/"
-  # images 只换包内实际带的文件（2026-11-29 实测：image-55 只带 vendor.raw.img（待上机核对，同 54 口径）；
+  # runtime 树（= image 包携带的 Android 运行时）整体替换；备份已在 backup_all 里。
+  # 2026-12-06 修（第二十八轮 lane f）：旧实现在 KEEP_IMAGES=1 时也 `rm -rf $LIB/runtime`
+  # 却只用 runtime 包（只带 helper）回填 ⇒ Android 运行时树被删空，实验恒红。
+  # 即 reports/droidloom-59-device-20261204.md / droidloom-61-device-20261205.md 的
+  # “保留 images 只换 runtime” 读数属该缺陷引起的假阴性。
+  if [ "$KEEP_IMAGES" = 1 ]; then
+    log "KEEP_IMAGES=1 ⇒ \$LIB/runtime 不动（设备现役树）"
+  else
+    rm -rf "$LIB/runtime"
+    cp -a "$PKG_DIR/image/usr/lib/droidloom/runtime" "$LIB/runtime"
+    cp -a "$PKG_DIR/image/usr/lib/droidloom/storage/." "$LIB/storage/" 2>/dev/null || true
+    ln -sfn runtime "$LIB/current"
+    if [ "$KEEP_RUNTIME_BIN" = 1 ]; then
+      rm -rf "$LIB/runtime/bin"
+      cp -a "$BACKUP/runtime/bin" "$LIB/runtime/bin"
+      log "KEEP_RUNTIME_BIN=1 ⇒ runtime/bin/ 保留备份件（$(ls "$LIB/runtime/bin" | wc -l) 个）"
+    fi
+    if [ "$KEEP_RUNTIME_FRAMEWORK" = 1 ]; then
+      rm -rf "$LIB/runtime/framework"
+      cp -a "$BACKUP/runtime/framework" "$LIB/runtime/framework"
+      log "KEEP_RUNTIME_FRAMEWORK=1 ⇒ runtime/framework 保留备份件"
+    fi
+    if [ "$KEEP_RUNTIME_LIB64" = 1 ]; then
+      rm -rf "$LIB/runtime/lib64"
+      cp -a "$BACKUP/runtime/lib64" "$LIB/runtime/lib64"
+      log "KEEP_RUNTIME_LIB64=1 ⇒ runtime/lib64 保留备份件"
+    fi
+    if [ -n "$KEEP_RUNTIME_LIB64_TAKE" ]; then
+      for f in $KEEP_RUNTIME_LIB64_TAKE; do
+        cp -a "$PKG_DIR/image/usr/lib/droidloom/runtime/lib64/$f" "$LIB/runtime/lib64/$f"
+        log "KEEP_RUNTIME_LIB64_TAKE ⇒ 叠加 61 的 lib64/$f"
+      done
+    fi
+    if [ "$KEEP_RUNTIME_LIB" = 1 ]; then
+      rm -rf "$LIB/runtime/framework" "$LIB/runtime/lib64"
+      cp -a "$BACKUP/runtime/framework" "$LIB/runtime/framework"
+      cp -a "$BACKUP/runtime/lib64" "$LIB/runtime/lib64"
+      log "KEEP_RUNTIME_LIB=1 ⇒ runtime/framework + runtime/lib64 保留备份件"
+    fi
+    if [ "$KEEP_VENDOR" = 1 ]; then
+      log "KEEP_VENDOR=1 ⇒ 保留设备现役 vendor.raw.img（只换 runtime 树 + 宿主件）"
+    else
+      install -m644 "$PKG_DIR/image/usr/lib/droidloom/images/images/vendor.raw.img" \
+        "$LIB/images/images/vendor.raw.img"
+    fi
+  fi
+  # images 只换包内实际带的文件（2026-11-29 实测：image 包只带 vendor.raw.img；
   #   system.img / product.img / system_ext.img 来自 base 包，不能删）
   if [ ! -f "$LIB/images/images/system.img" ]; then
-    log "WARNING: images/images/system.img 缺失（base 包的系统镜像不在 image-55 里）"
+    log "WARNING: images/images/system.img 缺失（base 包的系统镜像不在 image 包内）"
   fi
+  # helper 走下面 ⑤c 的双路径显式安装，这里不再整树拷贝 runtime 包的 usr/lib/droidloom。
   cp -a "$PKG_DIR/runtime/usr/share/droidloom/package.json" "$SHARE/package.json"
   # ⑤a 先装 61 官方 runtime 的 /usr/bin 全量（代次一致，避免旧件残留；PITFALLS #612）
   log "安装 61 官方 runtime /usr/bin 全量"
@@ -376,9 +451,14 @@ check_all() {
   skip=0
   # 1) droidloomctl status = ready
   judge1 || fail=1
-  # 2) adb 在线 10.177.0.2
+  # 2) adb 在线 10.177.0.2（带沉降：cell 重启后 adb 需数十秒才回来，旧写法在 start 后立即判会假红）
+  i=0
+  while [ "$i" -lt "$ADB_SETTLE_S" ]; do
+    if adb devices 2>/dev/null | grep -q '10\.177\.0\.2.*device'; then break; fi
+    i=$((i + 5)); [ "$i" -lt "$ADB_SETTLE_S" ] && sleep 5
+  done
   if adb devices 2>/dev/null | grep -q '10\.177\.0\.2.*device'; then
-    log "判据2 PASS: adb 10.177.0.2 device"
+    log "判据2 PASS: adb 10.177.0.2 device（沉降 ${i}s）"
   else log "判据2 FAIL: adb devices"; fail=1; fi
   # 3) journal 无 ABI/error（近 40 行）
   if { journalctl -u "$SYS_SVC" -n 40 -o cat 2>/dev/null
@@ -517,9 +597,24 @@ selftest() {
     printf '%s\n' "$out" | grep -q 'WARN' || exit 1
   )
 
+  # 正例 5（本工单，2026-12-06）：journal 无 ready，但 adb 侧 sys.boot_completed=1 ⇒ 主信号绿。
+  # 这是本机唯一可用的独立就绪信号（真机上 journal 从不出现 'Android is ready'）。
+  run_case_primary_adb_boot() (
+    td=$(mktemp -d)
+    trap 'rm -rf "$td"' EXIT
+    printf '#!/bin/sh\necho 1\n' > "$td/adb"
+    chmod +x "$td/adb"
+    export ADB_BIN="$td/adb" JOURNALCTL_BIN=false
+    export SELFTEST_NO_RUNUSER=1 USERENV="SELFTEST=1" CTL_TIMEOUT_S=1
+    primary_ready || exit 1
+    printf '#!/bin/sh\necho 0\n' > "$td/adb"
+    if primary_ready; then exit 1; fi
+    exit 0
+  )
+
   total=0
   okcnt=0
-  for c in never_ready helper_runuser display_skip display_pass tristate ready_ctl timeout_external journal_and_ctl_notready ctl_waiting_journal_ready; do
+  for c in never_ready helper_runuser display_skip display_pass tristate ready_ctl timeout_external journal_and_ctl_notready ctl_waiting_journal_ready primary_adb_boot; do
     total=$((total + 1))
     if "run_case_$c"; then
       okcnt=$((okcnt + 1))
@@ -597,7 +692,7 @@ case "$MODE" in
     log " 1. systemctl --user stop $USER_SVC"
     log " 2. systemctl stop $SYS_SVC"
     log " 3. 备份 $LIB/{runtime,images,droidloom-package-helper} $SHARE/package.json + 8 宿主件 -> $BACKUP_ROOT/droidloom-backup-61-<ts>/"
-    log " 4. cp -a $PKG_DIR/runtime/usr/lib/droidloom/. + $PKG_DIR/image/usr/lib/droidloom/. + package.json 到位"
+    log " 4. cp -a $PKG_DIR/image/usr/lib/droidloom/runtime 树 + package.json 到位（KEEP_IMAGES=1 则树不动；KEEP_VENDOR=1 则 vendor.raw.img 不动）"
     log " 5. install 61 官方 /usr/bin 全量 + 3 个带 local 提交的宿主件（$PKG_DIR/host-bins/）+ helper 双路径"
     log " 6. start $SYS_SVC + $USER_SVC，轮询 ctl_ready（单次调用套 timeout ${CTL_TIMEOUT_S}s；连续 6 次非 ready 判失败；窗口 READY_TIMEOUT_S=${READY_TIMEOUT_S}s / 间隔 READY_POLL_S=${READY_POLL_S}s）"
     log " 7. 八判据（ctl ready / adb 10.177.0.2 / journal 无 ABI+error / --failed 空 / release=$RELEASE / wayland 进程 / 显示拓扑 wlr-randr--json 或 wayland-info（不可用=SKIP；旧 grim 判据已弃） / helper runuser 在位）；三态 rc：0=PASS 3=SKIP 1=FAIL；rc=1 才自动回滚"
