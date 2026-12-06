@@ -247,7 +247,9 @@ c_screenshot() {
 	local shot=$LOGDIR/grab.png out rc=0 bytes
 	out=$("$DC" grab "$shot" 2>&1) || rc=$?
 	diag "$out"
-	bytes=$(wc -c <"$shot" 2>/dev/null || echo 0)
+	# grab 失败时目标文件可能根本不存在：`wc -c <"$shot"` 会把 shell 的重定向错误
+	# 打到 stderr 上（"没有那个文件或目录"），看起来像脚本挂了 ⇒ 先判存在再量。
+	if [ -f "$shot" ]; then bytes=$(wc -c <"$shot"); else bytes=0; fi
 	if [ "$rc" = 0 ] && [ "$bytes" -gt "$SHOT_MIN_BYTES" ]; then
 		CURST=PASS
 		CURDET="grab.png ${bytes} B > $SHOT_MIN_BYTES（只证出帧，不证「桌面正常」）"

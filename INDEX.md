@@ -100,7 +100,13 @@
 > **📚 2026-12-05 全天轮次的逐轮叙事已逐字下沉**（原 `INDEX.md` 77–145 行）→ `archive/topics/INDEX-§0-20261205-轮次下沉.md`
 > （本仓内简称 **`INK-§0-20261205-轮次下沉`**＝第二十六轮 lane b 门 B4 的 grep 串，改名请同步 `gates/_common.sh`）；零删改，抽段区间 / sha 对 / 回滚见 `reports/doc-trim4-20261205.md`。当日读数查那里，**不要据此判现状**。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-06 00:0x CST（第二十六轮收口，3 lane，gate a/b/c 全 rc=0））
+> **★ 2026-12-07 06:0x– CST（第三十九轮：T111 收口 / 上机回归 / 门禁拆分；需求 = 可上机、不发邮件、一个子代理拆门禁）**（账 = `TASKS/sessions/2026-12-07-第三十九轮.md`，gate `a/b/c` 全绿色）：
+> ① **T111 结项**：全树 `bot-review-check` 从 **rc=2（未核 1）→ rc=0（未核 0）**，唯一成因 = `v4l2-compliance-iris-20261127/V3-SEND.md` 里一句人话占位串被正则当真 MID（真发记录其实齐全）——修文档不改工具，`reports/t111-close-r39-20261207.md`。
+> ② **上机回归**：`device-regression.sh` **9 PASS / 0 FAIL / 1 SKIP**（首跑 2 FAIL 定因 = 屏 DPMS Off，唤醒后转绿）+ G1-39 两条持久化面 boot 后仍生效（`tcp_mtu_probing=1` / `mtu 1400` / `problems=0`）+ droidloom `Android is ready`，`reports/device-regression-r39-20261207.md`。
+> ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
+> ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
+
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-07 06:5x CST（第三十九轮收口，3 lane，gate a/b/c 全 rc=0））
 > **只有人能做/能放行的事 → `TASKS/HUMAN.md`**（放行 / 真手指验收 / 等外部回复三类；agent 可自推的不进该文件）。
 > **第二十六轮（3 lane，父代理独立复跑 + 造坏对照）**：
 > ① limbus：非属性通道收窄成 **14 行判决矩阵**（6 in-window / 7 out / 1 undecided），`reports/limbus-channels-r26-20261205.md`、`TASKS/next/T57.md`。

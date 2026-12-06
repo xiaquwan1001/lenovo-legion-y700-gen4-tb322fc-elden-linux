@@ -15,7 +15,8 @@
 #   A1 `scripts/check-doctor.sh` 的 ALL 含本门
 #   A2 unit 存在且 active（`systemctl is-active elden-serial-logger`）
 #   A3 日志存在、属主可读、mtime 新鲜（≤ LOG_FRESH_S，默认 600 s）
-#   A4 日志里「最近一次开流之后」必须出现内核启动头（`[    0.000000]` / `Booting Linux`）
+#   A4 三态（2026-12-07 收窄）：开流后 uptime 回绕（= 真重启）⇒ 必须出现内核启动头（缺失即红）；
+#      开流后 uptime 没回绕（设备没重启过）⇒ 无从判断 ⇒ 诚实 SKIP（旧形状会因此常态假红，见 PITFALLS #863 相邻轮记录）
 #   A5 反作弊：A3/A4 的判定函数对「陈旧日志」「无启动头日志」必须判红（判别力标定）
 # 设备端口不在（`/dev/ttyACM0` 不存在）= warn SKIP（rc 仍 0）：不是门坏了，是设备没插。
 set -u
@@ -56,6 +57,26 @@ boot_marker_ok() {  # $1 = 日志文件；最近一次 `serial open` 之后有�
   ' "$1"
 }
 
+uptime_wrap_ok() {  # $1 = 日志文件；最近一次 `serial open` 之后内核 uptime 回绕过（= 设备真重启过）
+  # 为什么需要它（2026-12-07 第三十九轮）：A4 原来的形状是「自开流以来必须有启动头」，
+  # 而开流可能发生在**设备没重启**的普通重连之后（实测 2026-12-06T19:28:11 那次）⇒ 门只能一直红，
+  # 红了也不代表通道坏，等于把「还没重启」误报成「重连逻辑空转」。三态口径：
+  #   uptime 回绕（真重启）+ 无启动头 ⇒ 红（这就是要抓的：重连逻辑没采到）；
+  #   uptime 回绕 + 有启动头 ⇒ 绿；
+  #   uptime 没回绕 ⇒ 本轮无从判断 ⇒ 诚实 SKIP（不是绿也不是红）。
+  # 判据只用日志里的内核时间戳 `[  62053.223185]`：相邻两行 uptime 递减 > 1 s 即回绕。
+  [ -f "$1" ] || return 1
+  awk '
+    /^===== serial open / { seen=1; prev=-1; next }
+    seen && match($0, /^\[[ ]*[0-9]+\.[0-9]+\]/) {
+      u = substr($0, 2, RLENGTH - 2) + 0
+      if (prev >= 0 && u < prev - 1) { wrap = 1 }
+      prev = u
+    }
+    END { exit(wrap ? 0 : 1) }
+  ' "$1"
+}
+
 # ---- A2 unit ----
 if systemctl cat "$UNIT" >/dev/null 2>&1; then
   st=$(systemctl is-active "$UNIT" 2>/dev/null || true)
@@ -85,8 +106,12 @@ else
     fi
     if boot_marker_ok "$LOG"; then
       ok "A4 最近一次开流之后采到过内核启动头（A4 口径：$LOG）"
+    elif uptime_wrap_ok "$LOG"; then
+      bad "A4 开流之后内核 uptime 回过绕（= 真重启过）却没有启动头 ⇒ 重连逻辑可能只在空转，重启证据会丢"
     else
-      bad "A4 自最近一次 serial open 以来没有内核启动头 ⇒ 重连逻辑可能只在空转，重启证据会丢"
+      open_at=$(grep -a -oE '^===== serial open .*[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]+' "$LOG" | tail -1 |
+                grep -aoE '[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]+')
+      warnf "A4 自最近一次开流（${open_at:-未知}）以来 uptime 未回绕 = 设备这段时间没重启过 ⇒ 本条无从判断（诚实 SKIP，等下次重启）"
     fi
   else
     bad "A3/A4 日志缺失或不可读：$LOG（由 $FANOUT 写入，0644 给非 dialout 读，PITFALLS #359）"
@@ -105,8 +130,19 @@ EOF
 cat > "$tmpd/bad.log" <<'EOF'
 ===== serial open /dev/ttyACM0 2026-12-06T14:03:21+08:00 =====
 [62053.223185][T1018492] init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+[   38.100000][    T1] ueventd: coldboot took 3s
 EOF
-# 开流之后没有启动头的日志必须判红（bad）；有启动头的必须判绿（good）
+cat > "$tmpd/wrap.log" <<'EOF'
+===== serial open /dev/ttyACM0 2026-12-06T14:03:21+08:00 =====
+[62053.223185][T1018492] surfaceflinger exited
+[    1.456789][    T1] ueventd: coldboot took 3s
+EOF
+cat > "$tmpd/noopen.log" <<'EOF'
+===== serial open /dev/ttyACM0 2026-12-06T14:03:21+08:00 =====
+[62053.223185][T1018492] surfaceflinger exited
+[62054.000001][T1018492] surfaceflinger exited
+EOF
+# 开流之后真重启过（uptime 回绕）但没有启动头 ⇒ 必须判红；有启动头 ⇒ 必须判绿
 if boot_marker_ok "$tmpd/bad.log"; then
   bad "A5 反作弊失败：无启动头日志被判绿（A4 没判别力）"
 elif boot_marker_ok "$tmpd/good.log"; then
@@ -114,9 +150,20 @@ elif boot_marker_ok "$tmpd/good.log"; then
 else
   bad "A5 反作弊失败：带启动头的好样本被判红（A4 过严，会常态假红）"
 fi
-# 边界：启动头在「最后一次开流标记」之前、且不在文件头 200 行内 ⇒ 不算（logrotate 劈开的容忍只给文件头）
+# 三态口径（2026-12-07 加）：回绕判据自己也要会红/会绿，否则「诚实 SKIP」会变成永久静默
+if uptime_wrap_ok "$tmpd/wrap.log" && ! boot_marker_ok "$tmpd/wrap.log"; then
+  ok "A5 回绕判别力通过（回绕 + 无启动头 ⇒ 判红那一支成立）"
+else
+  bad "A5 回绕判别力失败：回绕样本没被认出来（诚实 SKIP 会掩盖真重启）"
+fi
+if uptime_wrap_ok "$tmpd/noopen.log"; then
+  bad "A5 回绕判据过宽：没回绕的样本被当成重启过（会常态假红）"
+else
+  ok "A5 回绕判据不过宽（uptime 单调递增 ⇒ 不判重启）"
+fi
+# 边界：启动头在「最后一次开流标记」之前（>200 行）且标记后 uptime 回绕 ⇒ 仍要红（标记前的不算）
 for i in $(seq 1 250); do echo "noise $i"; done > "$tmpd/late.log"
-printf '[    0.000000] Booting Linux\n===== serial open /dev/ttyACM0 x =====\n[999.1][T1] noise\n' >> "$tmpd/late.log"
+printf '[    0.000000] Booting Linux\n===== serial open /dev/ttyACM0 x =====\n[999.1][T1] noise\n[  2.0][T1] after reboot\n' >> "$tmpd/late.log"
 if boot_marker_ok "$tmpd/late.log"; then
   bad "A5 反作弊失败：启动头在开流标记之前（>200 行）仍被判绿（A4 判别力不足）"
 else

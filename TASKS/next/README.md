@@ -65,4 +65,4 @@
 | **T109** | 🟡 **常设 lane**：ATL 上游化通道（把 `patches-userland/atl-*` 尽量回流，防下游补丁堆积）；台账初版 6 行、首轮定「可提/不提+理由」 | `TASKS/next/T109.md` |
 | **T108** | ✅ 结项：前提被推翻（ATL 输入无 ABI 缺陷，XTEST 点击有效）；同轮音频改判 audible | `TASKS/next/T108.md` |
 | **T110** | 🟡 **常设 lane**：droidloom 下游补丁台账（`patches-userland/droidloom-*` + `patches/local/droidloom-*` 对账到上游 61/63）；首轮 22 行 = retire 15 / keep 7 / unknown 0，keep 首选投递 = Debian 打包回帖 `#106` | `TASKS/next/T110.md` |
-| **T111** | 🟡 bot-review「未核」11 个历史目录收口（A 补 MID / B 自述未投 / C 作废），目标 = 全树重扫 rc 从 2 降到 0 或只剩真 [High] | `TASKS/next/T111.md` |
+| **T111** | ✅ 结项（2026-12-07 第三十九轮）：全树重扫 **rc 2 → 0 / 未核 0**（未投递 24 = 自述不计 rc，未处理 0）；最后一条 = `V3-SEND.md` 占位串被当真 MID，修文档不改口径 | `TASKS/next/T111.md` |
