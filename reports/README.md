@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1195
+- 报告总数：1196
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `upstream` | 55 | `upstream-batch-20261209-20261205.md` |
-| `droidloom` | 53 | `droidloom-composer-abi-r30-20261206.md` |
+| `droidloom` | 54 | `droidloom-composer-abi-r30-20261206.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 28 | `t82-binding-batch-r24-20261205.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
@@ -486,9 +486,10 @@
 - `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
 - `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
 
-## `droidloom`（53）
+## `droidloom`（54）
 
 - `droidloom-composer-abi-r30-20261206.md` — droidloom 61 composer dylib ABI/依赖差分（第三十轮 lane a）
+- `droidloom-composer-instruction-diff-r31-20261206.md` — droidloom 61 vs 55 composer 指令流差分（第三十一轮 lane A）
 - `droidloom-generation-r28-20261206.md` — droidloom 代次排障（T104）——唯一变量面 = image 包的 `runtime/lib64/`（第二十八轮 lane f，2026-12-06）
 - `droidloom-supervisor-repro-r29-20261206.md` — droidloom supervisor 可复现构建（第二十九轮 lane c）：在役件 `0f175d5c…` **逐字节复现成功**
 - `droidloom-61-base-diff-20261205.md` — droidloom「61 包 + base-49」vs 在机 55 组合三路只读比对（第二十四轮 lane c，2026-12-05）
