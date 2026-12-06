@@ -27,3 +27,14 @@
 - 门 1 `send-approval`（v4 不发送，等用户放行 + #847 同日不重投）。
 - 回信正文（`reports/wcn7861-reply-draft-r34-20261206.md` §4.1）需用户润色后单独发，To/Cc 必须带
   `devicetree@` / `linux-arm-msm@` / `linux-kernel@`。
+
+## 2026-12-06 22:5xZ（第三十八轮 L0 预跑，零发送）
+
+- 频率门：`python3 scripts/send-rate.py --check --from-send-sh …/SEND.sh --date 2026-12-07` ⇒ **10 键全 clear**（12-07 名额可用）。
+- preflight 当日跑必红：`G8` 判 `2026-12-06` 已被 `elden-dts-v10-delta-20261205`（14:04:40Z）用满
+  `kernel.org`/`linux-arm-msm`/`linux-kernel`/`devicetree` 四键 ⇒ 收据 `…-20261206T145318Z.txt` = `PREFLIGHT_FAIL`（**不是内容红**）。
+  真发日（12-07 UTC）重跑即应转绿。
+- 纯净树已备（`build/daily` 有 18 路径脏，不能当 apply 树）：`/tmp/pf-v4` = `git -C build/daily worktree add --detach /tmp/pf-v4 t86-7.4-rc5`
+  ⇒ HEAD `fe6ff8d5d675c`（Linux 7.4-rc5）、`git status` 干净。真发日命令：
+  `bash scripts/send-preflight.sh --series patches/upstream/wcn7861-bt-v4-20261206 --tree /tmp/pf-v4 --base t86-7.4-rc5 --send-sh …/SEND.sh`
+  （树不在就 `git -C build/daily worktree add --detach /tmp/pf-v4 t86-7.4-rc5` 重建，≈1 min）。
