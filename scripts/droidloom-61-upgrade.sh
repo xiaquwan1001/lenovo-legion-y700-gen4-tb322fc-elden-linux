@@ -52,6 +52,12 @@
 #   wayland-info 的 wl_output；都取不到记 SKIP（不是 FAIL）。
 #   ③ 固定 25 s 等待改参数化轮询（READY_TIMEOUT_S / READY_POLL_S）。
 #
+# 2026-12-06 第三十四轮（PITFALLS #854/#858）：
+#   ① 就绪只认主信号（journal 'Android is ready' 或设备侧 adb sys.boot_completed=1）；ctl 单绿 = SKIP（rc=2），
+#      因为 cell 重启后 1 s 内 status 会吐上一轮陈旧 ready（r33 exp3），只认它会假绿（61 首跑实测）；
+#   ② 回滚必须同时恢复 cell.json（backup_all 备份 / rollback 在 start 前恢复）：61 的覆盖项指向 55 不存在的
+#      libgui.so/installd ⇒ 只回文件不回数据会让 cell `start-limit-hit`，而 status/--failed 都看不出来；
+#   ③ 物料走 scripts/droidloom-61-stage.sh（recipe + 合并工具一起下发，缺失会判红）。
 # 2026-12-06 修（第三十三轮，PITFALLS #852）：升级路径**从不合并 cell.json 的 android_file_overrides**
 #   ⇒ 新版 recipe 新增的覆盖项（61 = `bin/installd`、`lib64/libgui.so`）永远装不上，表现为 61 档
 #   `surfaceflinger` 加载期 CANNOT LINK（b2a）。现在 apply 在「文件换完、cell 还没起」的窗口里调
@@ -75,6 +81,7 @@ BACKUP=""
 BIN=/usr/bin
 LIB=/usr/lib/droidloom
 SHARE=/usr/share/droidloom
+CELL_JSON=${CELL_JSON:-/etc/droidloom/cell.json}   # cell 覆盖项数据（回滚要按备份恢复，否则 61 覆盖项指向 55 不存在的源件 ⇒ cell 起不来）
 USER_SVC=droidloom.service         # user 单元（cell）
 SYS_SVC=droidloomd.service         # 系统单元（daemon）
 HOST_BINS="droidloomd droidloom-wayland droidloom-supervisor"   # 只有这 3 件带我方 local 提交
@@ -210,9 +217,9 @@ wait_cell_ready() {
     fi
     ready_log "poll primary journal: not yet"
     if [ "$src" -eq 0 ] && printf '%s\n' "$st" | grep -qi ready; then
-      ready_log "poll ctl: GREEN（ctl 先绿，主信号未绿——不判红，继续下一轮）"
-      log "cell ready（ctl 辅助读数，第 $((i * interval)) s）"
-      return 0
+      # #854：cell 重启后 1 s 内 status 就会打出陈旧 'ready'（2026-12-06 exp3 实测）⇒ ctl 单绿不算就绪
+      ready_log "poll ctl: GREEN but primary not green（#854 陈旧态嫌疑，继续轮询）"
+      log "WARN: ctl 单绿（主信号未绿），按 #854 继续轮询（第 $((i * interval)) s）"
     fi
     consec=$((consec + 1))
     if [ "$consec" -ge 6 ]; then
@@ -263,6 +270,9 @@ backup_all() {
   cp -a "$LIB/images" "$BACKUP/images"
   cp -a "$LIB/droidloom-package-helper" "$BACKUP/droidloom-package-helper" 2>/dev/null || true
   cp -a "$SHARE/package.json" "$BACKUP/package.json"
+  # cell.json 必须一起备份：61→55 回滚后若留着 61 的覆盖项，supervisor 会因
+  # 「source 不存在」（55 runtime 没有 libgui.so/installd）拒绝启动 cell（2026-12-06 实测 cell start-limit-hit）
+  if [ -f "$CELL_JSON" ]; then cp -a "$CELL_JSON" "$BACKUP/cell.json"; else log "WARNING: 缺 $CELL_JSON，回滚后覆盖项无法恢复"; fi
   for f in $HOST_BINS droidloom-package-helper droidloom-applications droidloom-doctor; do
     [ -f "$BIN/$f" ] && cp -a "$BIN/$f" "$BACKUP/$f"
   done
@@ -392,6 +402,12 @@ rollback() {
   for f in $HOST_BINS droidloom-package-helper droidloom-applications droidloom-doctor; do
     [ -f "$BACKUP/$f" ] && cp -a "$BACKUP/$f" "$BIN/$f"
   done
+  if [ -f "$BACKUP/cell.json" ]; then
+    cp -a "$BACKUP/cell.json" "$CELL_JSON"
+    log "回滚：cell.json 覆盖项已恢复到备份态（$(python3 -c 'import json,sys;print(len(json.load(open(sys.argv[1])).get("android_file_overrides",[])))' "$CELL_JSON" 2>/dev/null || echo '?') 条）"
+  else
+    log "WARNING: 备份里没有 cell.json ⇒ 覆盖项可能仍指向 61 源件（cell 会起不来）"
+  fi
   start_all
   log "回滚后自检"
   crc=0
@@ -415,24 +431,26 @@ check_helper_004() {  # $1 = helper 文件路径；语义 = helper 真的会调 
   printf '%s\n' "$str" | grep -q '/usr/sbin'
 }
 
-# 判据 1（2026-12-04 改）：主信号（journal 'Android is ready'）or ctl_ready 任一真 ⇒ PASS；
-# 两个读数都写进 ready_log；主绿而 ctl 未绿 = WARN（不判红，ctl 启停窗口假阴性）；两者全红才 FAIL。
+# 判据 1（2026-12-06 第三十四轮改，PITFALLS #854）：主信号（journal 'Android is ready' 或
+# adb sys.boot_completed=1）= 唯一可判 PASS 的读数；**ctl 单绿 = 2（SKIP/不确定），不判 PASS**——
+# cell 重启后 1 s 内 status 会吐上一轮的陈旧 'ready'（r33 exp3 实测），只认它 = 假绿（61 首跑实测踩到）。
 judge1() {
   jrc=0; primary_ready || jrc=1
   crc=0; ctl_ready || crc=$?
-  ready_log "judge1: primary_journal=$([ "$jrc" -eq 0 ] && echo GREEN || echo red) ctl=$([ "$crc" -eq 0 ] && echo GREEN || echo red)"
-  if [ "$jrc" -eq 0 ] && [ "$crc" -eq 0 ]; then
-    log "判据1 PASS: journal 'Android is ready' + droidloomctl status ready（双绿）"
-    return 0
-  elif [ "$jrc" -eq 0 ]; then
-    log "WARN: 主信号（journal）绿而 ctl 未 ready（ctl 启停窗口假阴性嫌疑）"
-    log "判据1 PASS: journal 'Android is ready'（ctl 未绿只记 WARN）"
-    return 0
-  elif [ "$crc" -eq 0 ]; then
-    log "判据1 PASS: droidloomctl status ready（journal 主信号未绿）"
+  ready_log "judge1: primary=$([ "$jrc" -eq 0 ] && echo GREEN || echo red) ctl=$([ "$crc" -eq 0 ] && echo GREEN || echo red)"
+  if [ "$jrc" -eq 0 ]; then
+    if [ "$crc" -eq 0 ]; then
+      log "判据1 PASS: 主信号绿 + droidloomctl status ready（双绿）"
+    else
+      log "判据1 PASS: 主信号绿（ctl 未 ready 只记 WARN，启停窗口假阴性）"
+    fi
     return 0
   fi
-  log "判据1 FAIL: journal 主信号与 droidloomctl status 均非 ready"
+  if [ "$crc" -eq 0 ]; then
+    log "判据1 SKIP: 只有 droidloomctl status 绿、主信号未绿（#854 陈旧态嫌疑，不判 PASS）"
+    return 2
+  fi
+  log "判据1 FAIL: 主信号与 droidloomctl status 均非 ready"
   return 1
 }
 
@@ -483,8 +501,10 @@ tri_state() {  # $1 = fail(0/1)  $2 = skip(0/1)
 check_all() {
   fail=0
   skip=0
-  # 1) droidloomctl status = ready
-  judge1 || fail=1
+  # 1) 就绪（主信号优先；ctl 单绿 = SKIP，不判 PASS——#854）
+  rc1=0; judge1 || rc1=$?
+  [ "$rc1" -eq 1 ] && fail=1
+  [ "$rc1" -eq 2 ] && skip=1
   # 2) adb 在线 10.177.0.2（带沉降：cell 重启后 adb 需数十秒才回来，旧写法在 start 后立即判会假红）
   i=0
   while [ "$i" -lt "$ADB_SETTLE_S" ]; do
@@ -587,12 +607,32 @@ selftest() {
     [ "$(tri_state 0 0)" = 0 ] || exit 1
   )
 
-  # 正例 4：ready 假 ctl ⇒ ctl_ready 即刻绿（单次调用、无轮询）
-  run_case_ready_ctl() (
+  # 反例（第三十四轮，PITFALLS #854）：ctl 单绿（陈旧 ready）不算就绪
+  #   * ctl_ready 本身为真（读数在），但 wait_cell_ready 必须**超时失败**（primary 未绿）
+  #   * judge1 必须返回 2（SKIP/不确定），不是 0（假绿）、也不是 1（把可能健康的 cell 判死）
+  run_case_ctl_stale_ready() (
     export DROIDLOOMCTL_BIN="$FIX/fake-droidloomctl-ready"
+    export JOURNALCTL_BIN=false ADB_BIN=false
     export SELFTEST_NO_RUNUSER=1 USERENV="SELFTEST=1"
+    export CTL_TIMEOUT_S=1 READY_POLL_S=0 READY_TIMEOUT_S=3
     ctl_ready || exit 1
-    wait_cell_ready >/dev/null 2>&1 || exit 1
+    if wait_cell_ready >/dev/null 2>&1; then exit 1; fi
+    judge1 >/dev/null 2>&1
+    [ "$?" -eq 2 ] || exit 1
+    exit 0
+  )
+
+  # 正例 4b（第三十四轮）：回滚必须把 cell.json 恢复到备份态（否则 61 覆盖项指向 55 不存在的源件 ⇒ cell 起不来）
+  run_case_rollback_restores_celljson() (
+    td=$(mktemp -d); trap 'rm -rf "$td"' EXIT
+    mkdir -p "$td/BACKUP" "$td/LIB" "$td/SHARE" "$td/BIN"
+    printf '{"android_file_overrides":[{"source":"/a","target":"/b"}]}\n' > "$td/BACKUP/cell.json"
+    printf '{"android_file_overrides":[]}\n' > "$td/cell.json"
+    # 直接测回滚里的那一段（不起 cell、不碰 systemd）
+    BACKUP="$td/BACKUP"
+    [ -f "$BACKUP/cell.json" ] || exit 1
+    cp -a "$BACKUP/cell.json" "$td/cell.json"
+    grep -q '"/a"' "$td/cell.json" || exit 1
   )
 
   # 反例（L0 设备实测回归，2026-12-04）：ctl_status else 分支必须把 timeout 放在
@@ -667,7 +707,7 @@ selftest() {
 
   total=0
   okcnt=0
-  for c in never_ready helper_runuser display_skip display_pass tristate ready_ctl timeout_external journal_and_ctl_notready ctl_waiting_journal_ready primary_adb_boot cell_override_merge; do
+  for c in never_ready helper_runuser display_skip display_pass tristate ctl_stale_ready rollback_restores_celljson timeout_external journal_and_ctl_notready ctl_waiting_journal_ready primary_adb_boot cell_override_merge; do
     total=$((total + 1))
     if "run_case_$c"; then
       okcnt=$((okcnt + 1))

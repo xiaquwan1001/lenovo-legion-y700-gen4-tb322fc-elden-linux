@@ -1,4 +1,4 @@
-<!-- 结构指纹 fp=0c04572025981eb9（--check 只比这个；引用计数不进指纹、随生成刷新） -->
+<!-- 结构指纹 fp=3ca1561ddd438e23（--check 只比这个；引用计数不进指纹、随生成刷新） -->
 <!-- 本文件由 scripts/gen-scripts-index.py 生成；不要手改。
      重新生成：python3 scripts/gen-scripts-index.py
      过期检查：python3 scripts/gen-scripts-index.py --check   (rc=1 = 需要重新生成) -->
@@ -7,8 +7,8 @@
 
 `scripts/` 是「命名即接口」的命令层：**没有统一 dispatch**，每个任务一个脚本。本索引给地图，不是规范。设计与统计口径见 `reports/scripts-index-20261120.md`（arch-audit P1#3）。
 
-- 入口总数：**505**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
-- 分组：门禁 148 / 设备操作 128 / 造件 84 / 取证 59 / 一次性 4 / 公共库 8 / 其它 74
+- 入口总数：**507**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
+- 分组：门禁 149 / 设备操作 128 / 造件 85 / 取证 59 / 一次性 4 / 公共库 8 / 其它 74
 - 引用数为 0 的孤立件：**3**（判定口径见下）
 
 ## 判据（怎么读这张表）
@@ -24,7 +24,7 @@
 
 > 本文件由生成器重写，**手改会被下一次生成覆盖**；要改内容就改被索引脚本的头注释，要改分组就改 `gen-scripts-index.py` 的 `GROUPS`。
 
-## 门禁（148）
+## 门禁（149）
 
 | 入口 | 用途 | 引用 |
 |---|---|---|
@@ -72,7 +72,8 @@
 | `scripts/doctor/46-device-deployed.py` | check-doctor §46：设备部署门（设备上跑的必须是**进度最新且功能最全**的那一版）。 | 13 |
 | `scripts/doctor/47-single-dm.py` | check-doctor §47：只能有一个 display manager，且必须是 greetd。 | 4 |
 | `scripts/doctor/48-cell-overrides.sh` | check-doctor §48：droidloom 升级路径必须合并 `cell.json` 的覆盖项。 | 4 |
-| `scripts/doctor/_lib.sh` | shellcheck shell=bash | 42 |
+| `scripts/doctor/49-serial-evidence.sh` | check-doctor §49：设备串口取证通道必须「活着 + 新鲜 + 真跨过一次启动」。 | 2 |
+| `scripts/doctor/_lib.sh` | shellcheck shell=bash | 43 |
 | `scripts/doctor/ab-bench.sh` | bench.sh — check-doctor 新旧 A/B（2026-11-05 脚本审计的验收装置） | 8 |
 | `scripts/acceptance-automation.sh` | 触屏 / 音频 / 输入法 三条设备验收链的自动化入口（2026-12-06 第二十八轮 lane g） | 2 |
 | `scripts/android-apk-pkgname.py` | 从 apk 里读 package 名（纯主机侧，无 aapt/jadx 依赖）。 | 4 |
@@ -89,7 +90,7 @@
 | `scripts/check-abi-config.sh` | 内核 .config 的 ABI 敏感项门禁（build/pack-time gate）。 | 36 |
 | `scripts/check-device-deployed.py` | 「设备部署 = 进度最新且功能最全」自动检测门（纯主机侧 + 一次只读 ssh）。 | 9 |
 | `scripts/check-doc-assets.sh` | 文档里用反引号写出的资产路径必须真实存在。 | 71 |
-| `scripts/check-doctor.sh` | elden 项目医生 — 机器账自检（只读，不改任何文件） | 485 |
+| `scripts/check-doctor.sh` | elden 项目医生 — 机器账自检（只读，不改任何文件） | 488 |
 | `scripts/check-ime-candidates.sh` | 中文候选条自检（OSK pipe completer 离线基测，只读设备） | 4 |
 | `scripts/check-init.sh` | init 单一真源 / 可运行性自检（主机侧，只读） | 14 |
 | `scripts/check-layout.sh` | 顶层布局注册表门（versions/layout.tsv ↔ 磁盘 ↔ INDEX.md） | 44 |
@@ -113,7 +114,7 @@
 | `scripts/droidloom-57-upgrade.sh` | droidloom 55→57 整包升级（宿主件 + runtime + images + package.json） | 1 |
 | `scripts/droidloom-58-upgrade.sh` | droidloom 55→58 整包升级（宿主件 + runtime + images + package.json） | 27 |
 | `scripts/droidloom-59-upgrade.sh` | droidloom 55→59 整包升级（宿主件 + runtime + images + package.json） | 13 |
-| `scripts/droidloom-61-upgrade.sh` | droidloom 55→61 整包升级（宿主件 + runtime + images + package.json） | 13 |
+| `scripts/droidloom-61-upgrade.sh` | droidloom 55→61 整包升级（宿主件 + runtime + images + package.json） | 17 |
 | `scripts/droidloom-cell-net.sh` | droidloom cell「出网」保持件（主机侧出件；设备上跑一次 apply，unit 负责跨重启） | 57 |
 | `scripts/droidloom-rb-fetch.py` | 用 rayburst/aria2 引擎的 JSON-RPC 下载并校验 sha256（替代手拼 curl/aria2c）。 | 0 |
 | `scripts/droidloom-symbol-matrix.sh` | droidloom runtime/bin ↔ runtime/lib64 的按名符号矩阵（第三十二轮定因工具） | 6 |
@@ -224,7 +225,7 @@
 | `scripts/droidloom-54-upgrade.sh` | droidloom 52→54 整包升级（宿主件 + runtime + images + package.json） | 18 |
 | `scripts/droidloom-55-upgrade.sh` | droidloom 54→55 整包升级（宿主件 + runtime + images + package.json） | 20 |
 | `scripts/droidloom-58-vendor-only.sh` | droidloom 58 vendor-only 变体（对照实验：只换 runtime + 3 件宿主件 + package.json + vendor.raw.img） | 15 |
-| `scripts/droidloom-cell-override.sh` | droidloom cell 文件覆盖（android_file_overrides）受控驱动 —— b2a 定因修复的落地工具 | 8 |
+| `scripts/droidloom-cell-override.sh` | droidloom cell 文件覆盖（android_file_overrides）受控驱动 —— b2a 定因修复的落地工具 | 10 |
 | `scripts/edl-peek.sh` | RETIRED 2026-11-27：本机 loader 无 peek 支持必然失败（PITFALLS #486 定案，脚本头已注明），DDR 回读走 reports/uefi-ddr-fallback-plan-20261101.md §1.4 路径；替代：fastboot boot Linux + probes/blackbox；可复核：reports/ltbox-evaluation-20261118.md | 11 |
 | `scripts/elden-powerlog.initd` | write a durable marker when OpenRC enters the shutdown | 27 |
 | `scripts/elden-to-bootloader.sh` | 设备侧「Linux → bootloader(fastboot)」单一入口（POSIX sh，可独立跑） | 18 |
@@ -310,7 +311,7 @@
 | `scripts/wd.sh` | 主机侧 Waydroid 快捷控制（**每次 <15s 返回，绝不长等待**） | 13 |
 | `scripts/win-x86-rootfs.sh` | 构建/部署 glibc aarch64 rootfs（Win-x86 转译 PoC 阶段A） | 21 |
 
-## 造件（84）
+## 造件（85）
 
 | 入口 | 用途 | 引用 |
 |---|---|---|
@@ -354,6 +355,7 @@
 | `scripts/c1-iprule-build.sh` | RETIRED 2026-11-27：C1 策略路由内核（vk95 一发）一次性构建器，C1 已由 vk103/vk126 落地，配方在 TASKS/reports C1 记录；可复核：reports/c1-iprule-vk95-20261011.md | 6 |
 | `scripts/detect-memory-corruption.py` | 找出「页缓存里的内容 ≠ 磁盘上的内容」的文件。 | 14 |
 | `scripts/dev-super-relabel.sh` | 设备侧（POSIX sh）：把 Android `super`（sda10，22 GiB 动态分区容器）转成 Linux 分区 | 18 |
+| `scripts/droidloom-61-stage.sh` | 61 档升级「物料清单」的唯一入口：校验 → 生成清单 → （可选）下发设备。 | 2 |
 | `scripts/droidloom-supervisor-repro.sh` | 逐字节复现在役 `/usr/bin/droidloom-supervisor`（0f175d5c…） | 9 |
 | `scripts/env-build.sh` | shared host build environment for the elden kernel tree. | 74 |
 | `scripts/esp-apply.sh` | 把主机侧目录树「一条命令」组装成 FAT32 镜像并写进 eldenesp 分区（S5 自动化）。 | 28 |

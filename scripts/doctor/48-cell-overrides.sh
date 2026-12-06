@@ -82,3 +82,44 @@ if [ -f "$UP" ]; then
     ok "A4 反作弊通过（摘掉调用 ⇒ A2 判红）"
   fi
 fi
+
+# ---- A5 物料清单必须含 recipe 与合并工具（第三十四轮）----
+# 缺口：升级脚本自己只是「有 recipe 就合并、没有就 WARN」。recipe 不在 image 包里，
+# 靠人手拷 ⇒ 迟早漏。物料入口 = scripts/droidloom-61-stage.sh（--check/--mirror/--push）。
+STAGE="$HELPERS/droidloom-61-stage.sh"
+if [ -f "$STAGE" ]; then
+  if out=$(bash "$STAGE" --selftest 2>&1) && printf '%s' "$out" | grep -q '1 正路全绿'; then
+    ok "A5 物料脚本自检通过（recipe 缺 / 缺 b2a 覆盖项 / host-bins 被改 三条负路 + 正路）"
+  else
+    bad "A5 物料脚本 --selftest 失败：$(printf '%s' "$out" | tail -2 | tr '\n' ' ')"
+  fi
+  # 反作弊：recipe 不可用时 --check 必须判红（证明 recipe 是硬要求，不是装饰）
+  if RECIPE=/nonexistent/cell-spec-arm64.json bash "$STAGE" --check >"$(mktemp -d)/o.log" 2>&1; then
+    bad "A5 反作弊失败：RECIPE=/nonexistent 时 --check 仍判绿（recipe 不是硬要求）"
+  else
+    ok "A5 反作弊通过（recipe 缺 ⇒ --check 判红）"
+  fi
+else
+  bad "A5 缺 $STAGE（recipe/工具没进物料清单，#852 的复发口子又开了）"
+fi
+
+# ---- A6 回滚必须同时恢复 cell.json（第三十四轮，PITFALLS #858）----
+# 事故：61→55 回滚只恢复 runtime/宿主件，cell.json 仍留着 61 的 53 条覆盖项 ⇒ supervisor 启动前校验
+# 「source 必须存在」失败（55 runtime 没有 libgui.so/installd）⇒ cell start-limit-hit、整机没有 Android。
+a6_check() {  # $1 = 升级脚本；要求既备份（CELL_JSON -> BACKUP）也恢复（BACKUP -> CELL_JSON）
+  grep -qF 'cp -a "$CELL_JSON" "$BACKUP/cell.json"' "$1" 2>/dev/null || return 1
+  grep -qF 'cp -a "$BACKUP/cell.json" "$CELL_JSON"' "$1" 2>/dev/null || return 1
+}
+if [ -f "$UP" ]; then
+  if a6_check "$UP"; then
+    ok "A6 rollback 备份并恢复 cell.json（否则 61→55 回滚后 cell 起不来）"
+  else
+    bad "A6 $UP 的 rollback 没有恢复 cell.json（#858：61 覆盖项指向 55 不存在的源件 ⇒ cell 起不来）"
+  fi
+  sed 's|cp -a "\$BACKUP/cell\.json" "\$CELL_JSON"|# removed by selftest|' "$UP" > "$tmpd/up-rollback.sh"
+  if a6_check "$tmpd/up-rollback.sh"; then
+    bad "A6 反作弊失败：摘掉 rollback 里的 cell.json 恢复仍判绿"
+  else
+    ok "A6 反作弊通过（摘掉恢复 ⇒ 判红）"
+  fi
+fi

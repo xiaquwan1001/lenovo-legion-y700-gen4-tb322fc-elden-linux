@@ -1,0 +1,119 @@
+#!/bin/bash
+# 49-serial-evidence.sh — check-doctor §49：设备串口取证通道必须「活着 + 新鲜 + 真跨过一次启动」。
+#
+# 立此节的原因（2026-12-06 第三十四轮，PITFALLS #853/#855）：
+#   61 档主机重启（14:0x）事后要查「有没有 shutdown/panic 标记」，而文档里一直写着
+#   「先接 pstore/串口落盘」——实际上 **`elden-serial-logger.service` 早已在役**（serial-fanout.sh，
+#   只读 /dev/ttyACM0，日志 /var/log/elden-serial/ttyACM0.log），那次重启的尾巴就在日志里：
+#   `serial closed … 14:02:57` 前最后一行是 surfaceflinger 反复退出，**没有任何 shutdown/panic**
+#   ⇒ abrupt 类。教训：取证通道要先核实是否已在役，而不是按旧文档再「接一条」。
+#   同时，通道的三种静默失效必须能被机检：
+#     ① unit 停了（节点消失/被杀） ② 日志不新鲜（DD 层断开，cat 空转）③ 自上次开流以来没跨过启动
+#   （重连逻辑坏了 ⇒ 看起来「没有输出」，实际是没采到）。
+#
+# 判据（只读、零设备写入；设备不在线 = 诚实 SKIP）：
+#   A1 `scripts/check-doctor.sh` 的 ALL 含本门
+#   A2 unit 存在且 active（`systemctl is-active elden-serial-logger`）
+#   A3 日志存在、属主可读、mtime 新鲜（≤ LOG_FRESH_S，默认 600 s）
+#   A4 日志里「最近一次开流之后」必须出现内核启动头（`[    0.000000]` / `Booting Linux`）
+#   A5 反作弊：A3/A4 的判定函数对「陈旧日志」「无启动头日志」必须判红（判别力标定）
+# 设备端口不在（`/dev/ttyACM0` 不存在）= warn SKIP（rc 仍 0）：不是门坏了，是设备没插。
+set -u
+. "$(dirname "$0")/_lib.sh"
+
+section '49. 设备串口取证通道在役且真跨过一次启动（PITFALLS #853/#855）'
+
+CDR="$ROOT/scripts/check-doctor.sh"
+LOG=${SERIAL_LOG:-/var/log/elden-serial/ttyACM0.log}
+PORT=${SERIAL_PORT:-/dev/ttyACM0}
+UNIT=${SERIAL_UNIT:-elden-serial-logger.service}
+FRESH=${LOG_FRESH_S:-600}
+FANOUT="$HELPERS/serial-fanout.sh"
+
+# ---- A1 接线 ----
+if grep -q 'ALL=.*49-serial-evidence' "$CDR" 2>/dev/null; then
+  ok "A1 接线在位（check-doctor ALL 含 49-serial-evidence.sh）"
+else
+  bad "A1 接 missing：scripts/check-doctor.sh 的 ALL 不含 49-serial-evidence.sh（门写了没人跑）"
+fi
+
+# ---- 纯判定函数（A5 用夹具复跑同一套逻辑）----
+fresh_ok() {  # $1 = 日志文件；mtime 在 FRESH 秒内
+  [ -f "$1" ] || return 1
+  [ -r "$1" ] || return 1
+  now=$(date +%s); mt=$(stat -c %Y "$1" 2>/dev/null) || return 1
+  [ $((now - mt)) -le "$FRESH" ]
+}
+boot_marker_ok() {  # $1 = 日志文件；最近一次 `serial open` 之后有内核启动头
+  [ -f "$1" ] || return 1
+  awk '
+    /^===== serial open / { seen=1; found=0; next }
+    seen && ( /^\[[ ]*0\.000000\]/ || /Booting Linux/ || /Linux version [0-9]/ ) { found=1 }
+    END { exit(found ? 0 : 1) }
+  ' "$1"
+}
+
+# ---- A2 unit ----
+if systemctl cat "$UNIT" >/dev/null 2>&1; then
+  st=$(systemctl is-active "$UNIT" 2>/dev/null || true)
+  if [ "$st" = active ]; then
+    ok "A2 $UNIT active（serial-fanout 在役）"
+  else
+    bad "A2 $UNIT 状态=$st（串口取证通道停摆）"
+  fi
+else
+  if [ -e "$PORT" ]; then
+    bad "A2 设备串口在（$PORT）但没有 $UNIT ⇒ 重启前后无落盘（旧纪律里的「先接串口」= 现在就要接）"
+  else
+    warnf "A2 无 $UNIT 且无 $PORT：设备未接（SKIP）"
+  fi
+fi
+
+# ---- A3/A4 日志 ----
+if [ ! -e "$PORT" ]; then
+  warnf "A3/A4 设备串口 $PORT 不在：跳过日志判据（诚实 SKIP）"
+else
+  if [ -f "$LOG" ] && [ -r "$LOG" ]; then
+    sz=$(stat -c %s "$LOG" 2>/dev/null || echo 0)
+    if fresh_ok "$LOG"; then
+      ok "A3 日志新鲜（$LOG，${sz} B，mtime $(stat -c %y "$LOG" | cut -d. -f1)）"
+    else
+      bad "A3 日志不新鲜（$LOG，最后写入 $(stat -c %y "$LOG" 2>/dev/null | cut -d. -f1)；阈值 ${FRESH}s）"
+    fi
+    if boot_marker_ok "$LOG"; then
+      ok "A4 最近一次开流之后采到过内核启动头（A4 口径：$LOG）"
+    else
+      bad "A4 自最近一次 serial open 以来没有内核启动头 ⇒ 重连逻辑可能只在空转，重启证据会丢"
+    fi
+  else
+    bad "A3/A4 日志缺失或不可读：$LOG（由 $FANOUT 写入，0644 给非 dialout 读，PITFALLS #359）"
+  fi
+fi
+
+# ---- A5 反作弊：判定函数必须有判别力 ----
+tmpd=$(mktemp -d)
+trap 'rm -rf "$tmpd"' EXIT INT TERM
+cat > "$tmpd/good.log" <<'EOF'
+===== serial open /dev/ttyACM0 2026-12-06T14:03:21+08:00 =====
+[    0.000000][    T0] Booting Linux on physical CPU 0x0000000000
+[    0.000000][    T0] Linux version 7.3.6-debug
+===== serial closed /dev/ttyACM0 (rc=0) 2026-12-06T15:00:00+08:00 =====
+EOF
+cat > "$tmpd/bad.log" <<'EOF'
+===== serial open /dev/ttyACM0 2026-12-06T14:03:21+08:00 =====
+[62053.223185][T1018492] init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+EOF
+# 开流之后没有启动头的日志必须判红（bad）；有启动头的必须判绿（good）
+if boot_marker_ok "$tmpd/bad.log"; then
+  bad "A5 反作弊失败：无启动头日志被判绿（A4 没判别力）"
+elif boot_marker_ok "$tmpd/good.log"; then
+  ok "A5 反作弊通过（无启动头 ⇒ A4 红；有启动头 ⇒ A4 绿）"
+else
+  bad "A5 反作弊失败：带启动头的好样本被判红（A4 过严，会常态假红）"
+fi
+touch -d '2 hours ago' "$tmpd/good.log" 2>/dev/null || true
+if fresh_ok "$tmpd/good.log"; then
+  bad "A5 反作弊失败：2 小时前的日志被判新鲜（A3 没判别力）"
+else
+  ok "A5 新鲜度判别力通过（2 h 前 = 不新鲜）"
+fi
