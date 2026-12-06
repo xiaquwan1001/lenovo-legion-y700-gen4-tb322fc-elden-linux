@@ -33,7 +33,7 @@
 | **H9** | Mobian 维护者 | `#61` 里选定 7.2/7.3 基线与先后顺序 | 到点催问（与 T41 MR 前置同一闸） |
 | **H10** | droidloom 上游 | base > `0.1.0-49` 发布（T104 复测 57+ 唯一阻塞） | 每轮现查发布页 |
 | **H11** | 内核维护者（**判据已更新 2026-12-06**） | ~~M3-DTS v10 待 12-10 ping~~ **作废**：v10 `1/2` 已 Applied（`65f5541`），欠的是 **v10 `2/2` delta** 要不要发（台账 `D12` hunk 比对未完）；M11 pstore v1 静默 **11.1 d**（线程 4 封全是我方）；M8 **mdss 已是 v6**（12-02 起在飞，H11 原写 v5 是旧读数） | 见 A 类 H12/H13 |
-| **H12** | **放行：M3-DTS v10 `2/2` delta 系列**（`patches/upstream/elden-dts-v10-delta-20261205/`，`SEND.sh --send` 现为 `exit 99`） | 发前须先做完 `D12` 逐 hunk 比对（v7 已合入 vs v10 增量），给「发 delta / 作废」的判定 | 投后 patchwork 状态 + lore 归档 | `TASKS/next/T7.md` |
+| **H12** | **放行：M3-DTS v10 `2/2` delta 系列**（`patches/upstream/elden-dts-v10-delta-20261205/`，`SEND.sh --send` 现为 `exit 99`） | **hunk 比对已完**（`patches/upstream/elden-dts-v10-delta-20261205/README.md` §基线现查：applied 件=v7 内容 129 行，delta = `+vin12/vin34/vin5/vin7-supply` 4 行 + VSYS 注释改写）；**`send-approval --request` 已出**（指纹 `d920bfd1…`，频率门 clear）——但 **preflight 未跑**：`BASELINE.tsv` 的 `tree_ref=qcom@for-next` 本地无克隆 ⇒ 正在浅克隆 for-next 补 receipt | 投后 patchwork 状态 + lore 归档 | `TASKS/next/T7.md` |
 | **H13** | **放行：M11 pstore v1 第二封 ping**（静默 11.1 d、线程全我方；建议排 **12-09 批**而不是原定 12-14） | 草稿在 `reports/d10-monitor-r36-20261206.md` §1① | 投后看是否有回；仍无则按 §7 写「无回应」结项 | `TASKS/UPSTREAM.md` M11 行 |
 
 ## 已完成（不删）
