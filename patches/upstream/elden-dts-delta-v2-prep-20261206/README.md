@@ -49,3 +49,10 @@ sashiko-bot 对 `[PATCH 1/1] … describe camera PMIC inputs`（MID `<2026120614
 ## 5. 未发声明
 
 本目录 **零外发**：无 `SENT.md`、无 `logs/sent-*`、无 SEND.sh（防止误发）；`send-approvals.tsv` 里**没有**本目录的行。
+
+## 6. 它是独立补丁，不是 v10 的回帖（2026-12-06 第三十八轮裁定，投 v2 时必须写进 cover）
+
+实发线程 `20261206140441.3420706-1` 里没有任何 `In-Reply-To` 指向 v10 的 cover ⇒ patchwork 会按**新 `1/1` 系列**记
+（系列 `1233413`），维护者在 patchwork 上看不到 v10 上下文。判决 = **接受这个事实**，不重开线程重投，改为在 v2 的 cover 里补一句：
+「This is an incremental patch on top of the already-applied `ca0eb21c2777`; it is standalone, not a v10 follow-up.」
+（一句话，不写沿革；符合风格门。）

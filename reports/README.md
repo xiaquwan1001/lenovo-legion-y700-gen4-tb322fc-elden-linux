@@ -4,14 +4,14 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1227
+- 报告总数：1231
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
-| `droidloom` | 61 | `droidloom-61-promotion-batch1-20261206.md` |
+| `droidloom` | 62 | `droidloom-61-promotion-batch1-20261206.md` |
 | `upstream` | 55 | `upstream-batch-20261209-20261205.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 29 | `t82-d07-prep-r36-20261206.md` |
@@ -22,11 +22,11 @@
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `atl` | 19 | `atl-gles-r28-20261206.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
+| `mail` | 18 | `mail-calendar-r38-20261206.md` |
 | `device` | 17 | `device-reboot-verify-20261205.md` |
-| `mail` | 17 | `mail-comm-close-r29-20261206.md` |
+| `doc` | 15 | `doc-trim5-20261206.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `bot` | 14 | `bot-review-class-c-r37-20261206.md` |
-| `doc` | 14 | `doc-verify-t106-r36-20261206.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
@@ -54,6 +54,7 @@
 | `send` | 6 | `send-preflight-m8-r31-20261206.md` |
 | `wcn7861` | 6 | `wcn7861-reply-draft-r34-20261206.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
+| `d10` | 5 | `d10-monitor-r36-20261206.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
@@ -65,7 +66,6 @@
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
 | `comm` | 4 | `comm-lane-r34-20261206.md` |
-| `d10` | 4 | `d10-monitor-r36-20261206.md` |
 | `g1` | 4 | `g1-38-osk-autoshow-relay-20261206.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
 | `gesture` | 4 | `gesture-apk-flows-20261201.md` |
@@ -430,7 +430,7 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
-## `droidloom`（61）
+## `droidloom`（62）
 
 - `droidloom-61-promotion-batch1-20261206.md` — 61 转正评估 · 第一批（2026-12-06 第三十五轮）：audio / ime / camera(AE) / 持久性 3× —— 14/14 PASS，**已转正**
 - `droidloom-61-reboot-20261206.md` — droidloom 61 转正最后一条判据：主机重启后仍 ready（2026-12-06 第三十六轮）
@@ -442,6 +442,7 @@
 - `droidloom-patch-audit-r36-20261206.md` — droidloom 下游补丁对账（vs 上游 release 61）— 2026-12-06 第三十六轮
 - `droidloom-r34-61-first-run-20261206.md` — 第三十四轮：61 档首跑（合并 recipe 覆盖项）全绿 —— b2a 关单；物料清单/串口取证/回滚三处补洞
 - `droidloom-supervisor-repro-r29-20261206.md` — droidloom supervisor 可复现构建（第二十九轮 lane c）：在役件 `0f175d5c…` **逐字节复现成功**
+- `droidloom-t110-106-reply-r38-20261206.md` — droidloom `#106` 回帖备料 —— r38 报告（2026-12-06，零外发）
 - `droidloom-t110-followup-r36-20261206.md` — T110 收尾（第二轮）：两处漂移 + retire 打标 + `#106` 回帖 — 2026-12-06 第三十六轮
 - `droidloom-61-base-diff-20261205.md` — droidloom「61 包 + base-49」vs 在机 55 组合三路只读比对（第二十四轮 lane c，2026-12-05）
 - `droidloom-61-device-20261205.md` — droidloom 61 上机（第二十二轮 lane c）：61 与 57/58/59 同困——base-49 上 Android boot 不完成 ⇒ 自动/手动回滚，设备停 55（2026-12-05）
@@ -788,6 +789,27 @@
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
+## `mail`（18）
+
+- `mail-calendar-r38-20261206.md` — 发信日历 r38（2026-12-07 → 12-15）：机器可读真源 + 逐稿 rc + 冲突矩阵
+- `mail-comm-close-r29-20261206.md` — 通信收尾（第二十九轮 lane a，2026-12-06）—— 零外发
+- `mail-rate-rcpt-audit-20261206.md` — 邮件频率 + 收件人防重核查（第二十八轮 lane b）— 2026-12-06
+- `mail-round-20261206.md` — 上游发信轮（频率门上线后第一轮）—— 2026-12-06
+- `mail-round-20261206b.md` — 投递轮账 —— 2026-12-06 下午（第三十七轮 E lane）
+- `mail-target-review-20261206.md` — 邮件投递目标复核（2026-12-06，第二十八轮 lane c）—— 零外发、只读
+- `mail-bounce-audit-20261201.md` — 退信审计：aw88461 三版共 9 封退信，真因 = Cc 里的下游死地址（2026-12-01）
+- `mail-channel-hardening-20261201.md` — 邮件通道整改：alsa-devel 订阅状态核实 + 死地址黑名单机制化（2026-12-01）
+- `mail-sub-check-20261201.md` — 邮件列表订阅状态机判（#815 机制化）：列表台账 + `mail-sub-check.py` + 预检 G6（2026-12-01）
+- `mail-triage-20261201.md` — 邮件巡检报告 2026-12-01 — 重点找否定类回信
+- `mail-inbox-20261121.md` — 上游邮件收件核查（窗口 2026-11-15T00:00Z → 2026-11-21T02:00Z）
+- `mail-inbox-20261118.md` — 上游邮件收件核查（截止 2026-11-17 13:40 UTC / 11-17 21:40 CST）
+- `mail-draft-check-20261117.md` — 投递前静态核对工具 `scripts/mail-draft-check.py` + 一处真缺陷修复（2026-11-17 早）
+- `mail-send-20261114-mdss-v5.md` — M8 mdss v5 + 回 sashiko/Konrad（2026-11-14，**已发送**）
+- `mail-status-20261111.md` — 上游邮件投递状态查询（2026-11-11）
+- `mail-cleanup-20261102.md` — 邮件本地资产清理（2026-11-02）
+- `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
+- `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
+
 ## `device`（17）
 
 - `device-reboot-verify-20261205.md` — 双 DM 修复后首次重启复验（lane d）— 2026-12-05 06:0x
@@ -808,25 +830,23 @@
 - `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
 - `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
 
-## `mail`（17）
+## `doc`（15）
 
-- `mail-comm-close-r29-20261206.md` — 通信收尾（第二十九轮 lane a，2026-12-06）—— 零外发
-- `mail-rate-rcpt-audit-20261206.md` — 邮件频率 + 收件人防重核查（第二十八轮 lane b）— 2026-12-06
-- `mail-round-20261206.md` — 上游发信轮（频率门上线后第一轮）—— 2026-12-06
-- `mail-round-20261206b.md` — 投递轮账 —— 2026-12-06 下午（第三十七轮 E lane）
-- `mail-target-review-20261206.md` — 邮件投递目标复核（2026-12-06，第二十八轮 lane c）—— 零外发、只读
-- `mail-bounce-audit-20261201.md` — 退信审计：aw88461 三版共 9 封退信，真因 = Cc 里的下游死地址（2026-12-01）
-- `mail-channel-hardening-20261201.md` — 邮件通道整改：alsa-devel 订阅状态核实 + 死地址黑名单机制化（2026-12-01）
-- `mail-sub-check-20261201.md` — 邮件列表订阅状态机判（#815 机制化）：列表台账 + `mail-sub-check.py` + 预检 G6（2026-12-01）
-- `mail-triage-20261201.md` — 邮件巡检报告 2026-12-01 — 重点找否定类回信
-- `mail-inbox-20261121.md` — 上游邮件收件核查（窗口 2026-11-15T00:00Z → 2026-11-21T02:00Z）
-- `mail-inbox-20261118.md` — 上游邮件收件核查（截止 2026-11-17 13:40 UTC / 11-17 21:40 CST）
-- `mail-draft-check-20261117.md` — 投递前静态核对工具 `scripts/mail-draft-check.py` + 一处真缺陷修复（2026-11-17 早）
-- `mail-send-20261114-mdss-v5.md` — M8 mdss v5 + 回 sashiko/Konrad（2026-11-14，**已发送**）
-- `mail-status-20261111.md` — 上游邮件投递状态查询（2026-11-11）
-- `mail-cleanup-20261102.md` — 邮件本地资产清理（2026-11-02）
-- `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
-- `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
+- `doc-trim5-20261206.md` — doc-trim5（2026-12-06 第三十八轮 lane DOC）— `TASKS/UPSTREAM.md` §7 一次性增量叙事逐字下沉
+- `doc-verify-t106-r36-20261206.md` — 文档核实 + 精简（第三十六轮 lane：T106 Mobian CI 复核 + `TASKS/next/README.md` 索引去漂移）
+- `doc-trim4-20261205.md` — doc-trim4（2026-12-05 第二十六轮 lane b）— 12-05 轮次叙事从 `INDEX.md` §0 / `TASKS/NEXT.md` §4 逐字下沉
+- `doc-verify-20261205.md` — 文档核实报告 — 2026-12-05 第十八轮 lane b（只读）
+- `doc-health-list-20261130.md` — 文档/工具卫生清单 — 2026-11-30（只读巡检；**只出清单，未改任何其它文件**）
+- `doc-audit-night-20261121.md` — 文档与踩坑精简（D6 lane）— 死指针 / 重复段 / 索引漂移 — 2026-11-21 夜
+- `doc-reality-audit-20261121.md` — 文档「与进度脱节」核实 + 收敛 — 2026-11-21
+- `doc-slim-plan-20261118.md` — 文档精简方案（只出方案，未改任何 SSOT；2026-11-18）
+- `doc-hygiene-20261117.md` — 文档/工具/工件卫生清理报告 (2026-11-17)
+- `doc-dedup-audit-20261112.md` — 文档重复描述（SSOT 违例）审计 — 2026-11-12
+- `doc-ime-scope-audit-20261111.md` — 文档口径核实：IME / 中文输入 真实进度与剩余动作（2026-11-11）
+- `doc-todo-20261111.md` — 文档整理待办分析（任务 D，2026-11-11，只读）
+- `doc-slim-20261102.md` — 文档精简 / 清理 / 修正审计（2026-11-02，只出报告，不改正文）
+- `doc-trim-20261102.md` — 文档精简执行报告（2026-11-02，搬家类 P2 + 剩余 P1 落地）
+- `doc-mail-audit-20261101.md` — 文档一致性审计 + 邮件分诊（2026-11-01，只读 lane）
 
 ## `m1`（15）
 
@@ -862,23 +882,6 @@
 - `bot-review-backlog-fixes-20261202.md` — 机器人历史评审清账 —— 4 件待办处置（2026-12-02）
 - `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
 - `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
-
-## `doc`（14）
-
-- `doc-verify-t106-r36-20261206.md` — 文档核实 + 精简（第三十六轮 lane：T106 Mobian CI 复核 + `TASKS/next/README.md` 索引去漂移）
-- `doc-trim4-20261205.md` — doc-trim4（2026-12-05 第二十六轮 lane b）— 12-05 轮次叙事从 `INDEX.md` §0 / `TASKS/NEXT.md` §4 逐字下沉
-- `doc-verify-20261205.md` — 文档核实报告 — 2026-12-05 第十八轮 lane b（只读）
-- `doc-health-list-20261130.md` — 文档/工具卫生清单 — 2026-11-30（只读巡检；**只出清单，未改任何其它文件**）
-- `doc-audit-night-20261121.md` — 文档与踩坑精简（D6 lane）— 死指针 / 重复段 / 索引漂移 — 2026-11-21 夜
-- `doc-reality-audit-20261121.md` — 文档「与进度脱节」核实 + 收敛 — 2026-11-21
-- `doc-slim-plan-20261118.md` — 文档精简方案（只出方案，未改任何 SSOT；2026-11-18）
-- `doc-hygiene-20261117.md` — 文档/工具/工件卫生清理报告 (2026-11-17)
-- `doc-dedup-audit-20261112.md` — 文档重复描述（SSOT 违例）审计 — 2026-11-12
-- `doc-ime-scope-audit-20261111.md` — 文档口径核实：IME / 中文输入 真实进度与剩余动作（2026-11-11）
-- `doc-todo-20261111.md` — 文档整理待办分析（任务 D，2026-11-11，只读）
-- `doc-slim-20261102.md` — 文档精简 / 清理 / 修正审计（2026-11-02，只出报告，不改正文）
-- `doc-trim-20261102.md` — 文档精简执行报告（2026-11-02，搬家类 P2 + 剩余 P1 落地）
-- `doc-mail-audit-20261101.md` — 文档一致性审计 + 邮件分诊（2026-11-01，只读 lane）
 
 ## `ime`（14）
 
@@ -1192,6 +1195,14 @@
 - `build-kernel-dsi-guard-20261124.md` — D5⑤：build-kernel.sh DSI 守卫 pristine 上游树假阳性 — 修复回执（2026-11-24）
 - `build-stage-no-danger-units-20261120.md` — lane C：构建器 stage 不装危险件（P0-2，2026-11-20）
 
+## `d10`（5）
+
+- `d10-monitor-r36-20261206.md` — D10 通信 lane — 第三十六轮 r36（2026-12-06T12:25Z 现查，零外发）
+- `d10-monitor-r38-20261206.md` — D10 通信巡检 — 第三十八轮 r38（2026-12-06T14:46Z 现查，零外发）
+- `d10-monitor-20261205-d.md` — D10 通信窗口监控（第二十一轮 lane c，2026-12-05，只读）
+- `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
+- `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
+
 ## `desktop`（5）
 
 - `desktop-baseline-b6-local-bins-20261203.md` — §43 B6 改成「本地 divert 登记制」（T92 待办 1）
@@ -1274,13 +1285,6 @@
 - `comm-triage-r37-20261206.md` — R2 外部回复巡检（第三十七轮，2026-12-06T14:0xZ 现查，零外发 / 零投递 / 零回帖）
 - `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
 - `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
-
-## `d10`（4）
-
-- `d10-monitor-r36-20261206.md` — D10 通信 lane — 第三十六轮 r36（2026-12-06T12:25Z 现查，零外发）
-- `d10-monitor-20261205-d.md` — D10 通信窗口监控（第二十一轮 lane c，2026-12-05，只读）
-- `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
-- `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
 
 ## `g1`（4）
 

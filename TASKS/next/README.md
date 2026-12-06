@@ -2,7 +2,7 @@
 
 > 本目录每个 `T##.md` = 拆分前 §4.0a「现役待办」表的**原行逐字**。
 > 派发入口仍是 `TASKS/NEXT.md` §4.0a 短表；已收口行（19 行）逐字在 `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md`。
-> 状态核对时点 **2026-12-06**（真值序：`TASKS/NEXT.md` §4 短表/§4.0a → 各 `T##.md` 末节 → 最新 `reports/`）。
+> 状态核对时点 **2026-12-06**（第三十八轮新增 T111）（真值序：`TASKS/NEXT.md` §4 短表/§4.0a → 各 `T##.md` 末节 → 最新 `reports/`）。
 
 | # | 一句话状态 | 文件 |
 |---|---|---|
@@ -65,3 +65,4 @@
 | **T109** | 🟡 **常设 lane**：ATL 上游化通道（把 `patches-userland/atl-*` 尽量回流，防下游补丁堆积）；台账初版 6 行、首轮定「可提/不提+理由」 | `TASKS/next/T109.md` |
 | **T108** | ✅ 结项：前提被推翻（ATL 输入无 ABI 缺陷，XTEST 点击有效）；同轮音频改判 audible | `TASKS/next/T108.md` |
 | **T110** | 🟡 **常设 lane**：droidloom 下游补丁台账（`patches-userland/droidloom-*` + `patches/local/droidloom-*` 对账到上游 61/63）；首轮 22 行 = retire 15 / keep 7 / unknown 0，keep 首选投递 = Debian 打包回帖 `#106` | `TASKS/next/T110.md` |
+| **T111** | 🟡 bot-review「未核」11 个历史目录收口（A 补 MID / B 自述未投 / C 作废），目标 = 全树重扫 rc 从 2 降到 0 或只剩真 [High] | `TASKS/next/T111.md` |
