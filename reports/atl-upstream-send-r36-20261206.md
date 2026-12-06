@@ -52,3 +52,14 @@
 
 - 关 MR / 删分支：`DELETE /projects/23475119/merge_requests/368`（无写上游仓的能力，不会污染 master）；fork 保留（下一单复用）。
 - 临时件已清：`/tmp/atl-mr1` worktree、`/tmp/.gltok`（token 文件，**不落仓**）。
+
+## 6. 追加：第 2 单也实发（用户裁定「选拒绝」后，2026-12-06 19:2x）
+
+- **MR !369**：https://gitlab.com/android_translation_layer/android_translation_layer/-/merge_requests/369
+  `libandroid: refuse a Vulkan surface without native handles`，分支 `libandroid-vk-null-handles` → `master`，
+  `sha 0763f77b`、`changes_count 1`（`src/libandroid/native_window.c` **+6 行**），**pipeline `3160357257` = success**。
+- **用户裁定**：走「拒绝」路线（`VK_ERROR_INITIALIZATION_FAILED`），不默认建 X11 子窗。为此在描述里补了一段口径：
+  *"Refuse rather than create a sub-surface: keeping the change local to this function matches how it already handles an unknown GDK backend, and a caller that does want a real surface creates one through `ANativeWindow_fromSurface()` / `ATL_DIRECT_EGL=1` anyway."*
+- 父代理复跑：`git apply --check` OK → `git am`（`0763f77`）→ push → `POST /projects/89936235/merge_requests`（带 `target_project_id`，即 `!368` 记的那条坑）→ **!369 opened** → pipeline success。
+- 两单关系：同一 pin `b87f0455f` 的两个独立分支，**不同文件、不同关注点**（输入访问器 / Vulkan 空句柄），都不是同一系列的再版；`!368` 绿后未改动。
+- 查重（发前重跑）：`vkCreateAndroidSurfaceKHR` 在 `state=all` 的 issues 与 MR 全量落盘里 **0 命中**（`Vulkan` 相关的 !2/!334/!60 均不碰此处）。
