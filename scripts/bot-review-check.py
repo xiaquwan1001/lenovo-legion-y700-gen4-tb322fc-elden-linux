@@ -17,6 +17,12 @@
   * 频率（用户 2026-12-06 裁定）：同一系列 **≥30 min 才重扫**；`--series-dir` 全扫 ≈80 次 lore 请求，
     不要连跑。重扫用 `--cache-ttl 1800`，只扫真投过的系列（`logs/sent-*` / `SENT.md`）；
     只有 dry-run 的系列 = 「未投递」，不算「未核」。
+  * MID 的第四来源（2026-12-06 加）：真发记录有一部分只落在 `out/mail-*/…`（`SENT.md`/`ping-*.txt`/
+    `logs/*.txt`）而不是系列目录里 ⇒ `patch_mids()` 的头三个来源全落空、系列恒「未核」。
+    第四来源必须**归属**才收：判据 a（本地定位：系列名或本系列独有的 Subject 3 连词，±10 行）、
+    b（lore 里**该 MID 那封信自己**的 Subject 与系列补丁 Subject 相等 / 整段包含）、
+    c（取不到就不归属，按「未核」并打印原因）。归属结果落 `versions/bot-review-sent-mids.tsv`，
+    下一轮零反查；`--no-sent-records` 关掉本来源（= 改前行为，A/B 用）。
   * 退出码（优先级从上到下）：
       1 = 有未处理的 [High]（扫描不完整时也照样报 1，未核清单同时打印）
       3 = 有未处理的 [Medium]/[Low]
@@ -41,6 +47,9 @@
                          新发系列还没落 `logs/sent-*` 时 `patch_mids()` 取不到 MID ⇒ 恒「未核」，
                          这条路径用 patchwork `comments/` 面补上（详见 `patchwork_scan()`）。
                          **默认关闭**：不开这个开关时零 patchwork 请求、输出与改前逐行相同。
+      --no-sent-records  关掉第 4 来源（`out/` 真发记录反查），复现改前行为
+      --sent-mids <文件> 归属缓存（读+追加；默认 `versions/bot-review-sent-mids.tsv`）
+      --lore-min-interval <秒>  lore 请求最小间隔（默认 1.0：候选多时必须串行限速）
       --key-migration-audit  只读审计：旧key→新key→系列→评级→状态（legacy-only = 迁移债）
       --migrate-keys [--write]  把 legacy-only 行机械迁进台账：**默认 dry-run 零写入**，
                            加 --write 才追加（只追加、不改旧行、不删行；按新 key 幂等）
@@ -50,7 +59,8 @@
 没法做条件请求；早先「有缓存就用」导致机器人在缓存后又回了帖，重跑命中旧 mbox、rc=0（假绿）。
 所以默认每次都重取（单系列 ~7 次请求，全部系列 80 次 ≈ 90 s）；要快就显式 `--cache-ttl`。
 
-数据来源：`https://lore.kernel.org/all/<mid>/t.mbox.gz`（PITFALLS #814：判「有没有人回」只认这条）。
+数据来源：`https://lore.kernel.org/all/<mid>/t.mbox.gz`（PITFALLS #814：判「有没有人回」只认这条）；
+MID 本身来自 `patch_mids()` 的四个来源（系列目录 3 个 + `out/` 真发记录反查 1 个，后者须过归属判据）。
 网络失败照实报「取不到」，不当成「没有机器人回复」（关键区别），并计入「未核」。
 """
 import argparse
@@ -231,7 +241,6 @@ SENT_REC_SRC = "sent-record"
 SENT_MID_RE = re.compile(r"<((?=[^<>\s@]*[0-9])[^<>\s@]+@mail\.ustc\.edu\.cn)>"
                          r"|\b([0-9]{8,14}\.[0-9]+-[0-9]+-xiaqinghuan@mail\.ustc\.edu\.cn)\b")
 SUBJECT_NGRAM = 3          # 判据 a/b 都要求「≥3 个连续词」
-SUBJECT_COVER = 0.8        # 判据 b 的弱形态：公共词序列还要覆盖较短一方 ≥80% 的词
 SENT_MIDS_HEADER = "# 列（TAB）：系列目录<TAB>Message-ID<TAB>归属依据<TAB>核查日期"
 SENT_MID_NEG_TTL_DAYS = 7  # 负缓存（依据 c:…）的重试窗口，过期后重新反查
 _SUBJ_CORPUS = {}
@@ -375,10 +384,14 @@ def subject_match(lore_subjects, series_subjects_):
     """判据 b：lore 线程里的 Subject 与该系列补丁 Subject 的词面命中。
 
     只认两种形状，**都要求 ≥3 个连续词**：
-      * `equal` —— 归一后完全相等（首选，绝大多数情形都走这条）；
-      * `words:N` —— 最长连续公共词序列 N≥3 且覆盖较短一方 ≥80% 的词（`(was: …)` 那类漂移）。
-    不允许「任意 3 个词」：`arm64 dts qcom` 在所有板级系列里都有，照字面收会把 m2 的 MID 塞给
-    m3-dwc3（2026-12-06 实测）—— 这正是「禁止把任意 MID 塞给任意系列」要防的事。
+      * `equal` —— 归一后完全相等（绝大多数情形走这条）；
+      * `contains` —— 较短那一方的每个词都作为**一段连续词**出现在较长一方里（≥3 词）。
+        覆盖的是「实发 Subject 与备料补丁 Subject 措辞略长/略短」这类漂移（实测例：
+        实发 `…add lenovo legion y700 gen4 a qualcomm sm8750 based tablet` vs
+        补丁 `…add lenovo legion y700`），而**不是**「共享前缀就算」。
+    为什么必须整段包含：只按「≥3 个通用词」或「覆盖 80% 词」收，会把共享长前缀的**另一枚补丁**
+    认成本系列 —— 2026-12-06 实测 `arm64 dts qcom sm8750 lenovo elden describe <…>` 前缀
+    让 wl2868c 线程（8 词里命中 7 词）归给了一个**从未投过**的板级 DTS 准备目录（假绿）。
     返回 (bool, 依据 | 拒绝原因)。
     """
     for ls in lore_subjects:
@@ -394,36 +407,39 @@ def subject_match(lore_subjects, series_subjects_):
             n = len(_longest_word_run(lw, sw))
             if n > best:
                 best = n
-            if n >= SUBJECT_NGRAM and n >= SUBJECT_COVER * min(len(lw), len(sw)):
-                return True, "words:%d" % n
+            if n >= SUBJECT_NGRAM and n == min(len(lw), len(sw)):
+                return True, "contains:%d" % n
     return False, "subject 不匹配（最长公共词序列 %d 词；lore=%s）" % (
         best, (lore_subjects[0][:60] if lore_subjects else "<无 Subject>"))
 
 
 def confirm_attribution(series_dir, mid, raw):
-    """把一条候选 MID 归给该系列，或说明哪条判据没过。返回 (bool, "b:…"|"c:…")。
+    """把一条候选 MID 归给该系列，或说明哪条判据没过。返回 (bool, 依据 | 拒绝原因)。
 
-    判据 c：线程取不到了（404/超时）—— 调用方在 fetch 那步就转成 c，这里只处理「取到了但不像」。
+    依据串的写法是**判据编号本身**（报告与 TSV 共用同一套字面）：
+      * `a+b:equal` / `a+b:contains:N` —— 判据 a（本地定位）与 b（lore Subject 比对）都成立 ⇒ 归属；
+      * `b:…` —— a 成立但 Subject 不像 ⇒ **不归属**（永久）；
+      * `c:…` —— 线程取不到（404/超时）⇒ **不归属**，按「未核」处理，7 天后重试。
+    判据 c 由调用方在 `fetch()` 失败那步写，这里只处理「取到了但不像」。
     """
     subjects = series_subjects(series_dir)
     if not subjects:
         return False, "c:系列没有可读的 .patch Subject（无从比对）"
-    lore = []
+    # **只认该 MID 那封信自己的 Subject**：`t.mbox.gz` 是整条线程，lore 还会把同批投递的兄弟
+    # 补丁并进同一个 mbox（2026-12-06 实测：wl2868c binding 的线程里含 elden 板 DTS 的补丁），
+    # 拿「线程里所有 Subject」比对会把 2026-10 的老线程归给一个从没投过的准备目录（假绿）。
     entry = None
     for head, _body in mbox_messages(raw):
-        m = SUBJ_RE.search(head)
-        if not m:
-            continue
-        ns = norm_subject(m.group(1))
-        lore.append(ns)
         bm = MID_RE.search(head)
-        if bm and bm.group(1) == mid:
-            entry = ns
-    if entry:
-        lore = [entry] + [x for x in lore if x != entry]
-    ok, why = subject_match(lore, subjects)
+        sm = SUBJ_RE.search(head)
+        if bm and sm and bm.group(1) == mid:
+            entry = norm_subject(sm.group(1))
+            break
+    if not entry:
+        return False, "c:线程里没有该 MID 的入口信（无从比对）"
+    ok, why = subject_match([entry], subjects)
     if ok:
-        return True, "b:" + why
+        return True, "a+b:" + why
     return False, "b:" + why
 
 
@@ -443,12 +459,16 @@ def load_sent_mids(path):
 
 
 def sent_mid_state(rows, series, mid, today=None, negative_ttl_days=SENT_MID_NEG_TTL_DAYS):
-    """缓存里这条候选的既有结论：'attr'（已归属）/ 'negative'（仍在负缓存窗口内）/ None（可重查）。"""
+    """缓存里这条候选的既有结论：'attr'（已归属）/ 'negative'（仍在负缓存窗口内）/ None（可重查）。
+
+    判据 a+b 成立才写 `a+b:…`（= 归属）；`b:`/`c:` 都是「不归属」的负结论 —— 只有 `c:`（取不到）
+    会过期重试，`b:`（Subject 不像）是确定性的，永久有效。
+    """
     today = today or datetime.date.today()
     for s, m, ev, date in rows:
         if s != series or m != mid:
             continue
-        if not ev.startswith("c:"):
+        if ev.startswith("a+b"):
             return "attr"
         try:
             age = (today - datetime.date.fromisoformat(date)).days
@@ -508,11 +528,6 @@ def comment_entries(body):
 
 def pw_http(url):
     """GET 一个 patchwork JSON 端点，返回原始字节；失败一律抛 RuntimeError（调用方转「未核」）。"""
-    if LORE_MIN_INTERVAL > 0:
-        gap = LORE_MIN_INTERVAL - (time.monotonic() - _LAST_NET[0])
-        if gap > 0:
-            time.sleep(gap)
-        _LAST_NET[0] = time.monotonic()
     r = subprocess.run(["curl", "-sS", "-A", "pi/1", "--max-time", "60", url],
                        capture_output=True)
     if r.returncode != 0 or not r.stdout:
@@ -774,8 +789,9 @@ def scan(targets, cache, done_keys, cache_ttl=0, offline=False, http=None, err=N
         series = os.path.basename(t.rstrip("/"))
         tmids = patch_mids(t, sent_records=index.get(t) or [])
         if not tmids:
-            note("取不到任何 MID（系列目录无 logs/sent-*、.patch 无 Message-ID；"
-                 "`out/` 真发记录里也没有可归属的候选）", t)
+            note("取不到任何 MID（系列目录无 logs/sent-*、.patch 无 Message-ID%s）"
+                 % ("；`out/` 真发记录里也没有可归属的候选" if record_files else
+                    "；第 4 来源已用 --no-sent-records 关掉"), t)
             continue
         scanned = noted = 0
         why_not = []
@@ -1589,12 +1605,19 @@ Message-ID: <sashiko-outbox-%s>
         # ③ 判据 c：lore 取不到（404）⇒ 不归属
         c_dir = _series("demo-c-20261206", "[PATCH] clk: qcom: gcc-sm8750: mark CX GDSCs as ALWAYS_ON")
         c_mid = "20261206030303.333333-1-xiaqinghuan@mail.ustc.edu.cn"
+        # ②b 共享长前缀、尾部不同 ⇒ 必须拒绝（2026-12-06 实测：wl2868c 线程被归给板级 DTS 准备目录）
+        b2_dir = _series("demo-b2-20261206", "[PATCH] arm64: dts: qcom: sm8750-lenovo-elden: describe camera")
+        b2_mid = "20261206020505.555555-1-xiaqinghuan@mail.ustc.edu.cn"
+        rec_b2 = os.path.join(rec_dir, "ping-demo-b2.txt")
+        open(rec_b2, "w").write("ping demo-b2-20261206\nMessage-ID: <%s>\n" % b2_mid)
         rec_c = os.path.join(rec_dir, "logs-sent-echo.txt")
         open(rec_c, "w").write("demo-c-20261206\n  Message-ID: <%s>\n" % c_mid)
 
         world = {
             a_mid: _thread("[PATCH] drm/panel: skip enable after a failed prepare", a_mid, True),
             b_mid: _thread("[PATCH] clk: qcom: gcc-sm8703: drop unused GDSC", b_mid, True),
+            b2_mid: _thread("[PATCH] arm64: dts: qcom: sm8750-lenovo-elden: describe the wl2868c regulators",
+                            b2_mid, True),
         }
         hits = []
 
@@ -1622,9 +1645,9 @@ Message-ID: <sashiko-outbox-%s>
             srca.get("sent-record") == 1 and rc_for(fa, unva) == 3,
             (srca, rc_for(fa, unva)))
         rows11 = load_sent_mids(tsv)
-        chk("变异11 ①归属结果落缓存：1 行 4 列，依据以 b: 开头、日期 10 字符",
+        chk("变异11 ①归属结果落缓存：1 行 4 列，依据以 a+b: 开头、日期 10 字符",
             len(rows11) == 1 and rows11[0][:2] == ("demo-a-20261206", a_mid)
-            and rows11[0][2].startswith("b:") and len(rows11[0][3]) == 10, rows11)
+            and rows11[0][2].startswith("a+b:") and len(rows11[0][3]) == 10, rows11)
         # 第二轮：归属取自缓存（依据=cache），不重写缓存行、结论不变
         fa2, unva2, _ = scan([a_dir], cache11, set(), http=http11, err=_Sink11(),
                              record_files=[rec_a], sent_mids_path=tsv)
@@ -1640,6 +1663,11 @@ Message-ID: <sashiko-outbox-%s>
             ("demo-b-20261206", b_mid, "b:", None) in
             [(r[0], r[1], r[2][:2], None) for r in load_sent_mids(tsv)],
             [r[:3] for r in load_sent_mids(tsv)])
+
+        fb2, unvb2, _ = scan([b2_dir], cache11, set(), http=http11, err=_Sink11(),
+                              record_files=[rec_b2], sent_mids_path=tsv)
+        chk("变异11 ②b 共享长前缀但尾部不同 ⇒ 不归属（7/8 词命中也不许当同一枚补丁）",
+            not fb2 and len(unvb2) == 1 and "b:" in unvb2[0]["detail"], (len(fb2), unvb2))
 
         fc, unvc, _ = scan([c_dir], cache11, set(), http=http11, err=_Sink11(),
                             record_files=[rec_c], sent_mids_path=tsv)

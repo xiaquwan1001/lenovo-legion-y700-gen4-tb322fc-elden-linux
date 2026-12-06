@@ -1,0 +1,1 @@
+> **RETIRED 2026-12-06（T110 #1）**：理由 = 实验阴性（`ro.build.version.incremental=2026120500` 后 `.hkr` 仍 `Root_Detection=1`/`ErrCode=20059`）；上游替代 = 无（实验阴性，判据 = `reports/limbus-appsealing-howto-20261205.md` §3，残留已由 R28 巡回滚）。文件保留作证据，勿再上机。

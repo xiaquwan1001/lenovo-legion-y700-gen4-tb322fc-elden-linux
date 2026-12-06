@@ -1,0 +1,307 @@
+# 列（TAB）：系列目录<TAB>Message-ID<TAB>归属依据<TAB>核查日期
+aw88461-20261201-v3	20261202003154.1321334-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings sound qcom sm8250 document widgets）	2026-12-06
+battmgr-sdp-20261129-v17	179591275081.1950356.3705166610865085128@mail.ustc.edu.cn	a+b:contains:10	2026-12-06
+battmgr-sdp-20261129-v17	179591275120.1950387.17579495841689048012@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=drm msm dpu reject undersized gamma lut blobs）	2026-12-06
+board-dts-conformance-20261201	20261013102927.1141696-2-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+board-dts-conformance-20261201	20261013102927.1141696-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+board-dts-conformance-20261201	179185039667.309517.8503800087166757122@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=sm8750 cambistmclkcc camcc together hard reset）	2026-12-06
+board-dts-conformance-20261201	20261013002124.332111-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=power supply qcom battmgr do not report power now on sm8750）	2026-12-06
+board-dts-conformance-20261201	20261013002124.332074-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=drm msm dpu add the missing gc block to the sm8750 dspp cata）	2026-12-06
+board-dts-conformance-20261201	20261013020425.408928-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=drm msm dpu reject undersized gamma lut blobs）	2026-12-06
+board-dts-conformance-20261201	20261013102927.1141696-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 5 词；lore=dt bindings usb snps dwc3 describe the two connector hs data）	2026-12-06
+board-dts-conformance-20261201	20261013102927.1141696-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+board-dts-conformance-20261201	20261017081320.220525-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+board-dts-conformance-20261201	20261017081320.220525-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 5 词；lore=dt bindings usb snps dwc3 describe the two connector hs data）	2026-12-06
+board-dts-conformance-20261201	20261017081320.220525-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+board-dts-conformance-20261201	20261019130041.305805-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=drm msm dsi phy program pll system muxes on the first phy en）	2026-12-06
+board-dts-conformance-20261201	20261019131848.344689-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb describe two connectors sharing one dwc3 hs data bus）	2026-12-06
+board-dts-conformance-20261201	20261019131848.344689-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 5 词；lore=dt bindings usb snps dwc3 describe two connectors sharing on）	2026-12-06
+board-dts-conformance-20261201	20261019131848.344689-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb roles look up role switches attached to a graph endpoint）	2026-12-06
+board-dts-conformance-20261201	20261022140811.469417-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=clk qcom dispcc sm8750 reset the mdss blocks at probe when t）	2026-12-06
+board-dts-conformance-20261201	20261201120357.2465896-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+board-dts-conformance-20261201	20261201120403.2467722-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+board-dts-conformance-20261201	20261201120404.2467804-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+board-dts-conformance-20261201	20261201130829.3644770-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+board-dts-conformance-20261201	20261201130828.3644649-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+board-dts-conformance-20261201	20261201120357.2465860-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+board-dts-conformance-20261201	20261201120325.2465287-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+board-dts-conformance-20261201	20261201120403.2467655-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+board-dts-conformance-20261201	20261201120331.2465331-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+board-dts-conformance-20261201	20261201123018.2965784-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+board-dts-conformance-20261201	20261201123018.2964988-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+board-dts-conformance-20261201	20261201131249.3954490-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+board-dts-pending-20261202	20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+board-dts-pending-20261202	20261031150154.1106455-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 fixes for two connectors sharing one hs bus）	2026-12-06
+board-dts-pending-20261202	20261104032706.210042-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 two type c connectors sharing one hs data bus）	2026-12-06
+board-dts-pending-20261202	20261126052057.1544590-3-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:10	2026-12-06
+board-dts-pending-20261202	20261126052057.1544590-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 7 词；lore=arm64 dts qcom sm8750 lenovo elden add the lenovo legion y70）	2026-12-06
+camss-csiphy-24-v2-20261117	20261028093003.722745-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=media camss add sm8750 support）	2026-12-06
+camss-icc-20261031	20261028034105.326535-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 3 词；lore=dt bindings media add the qualcomm sm8750 camera subsystem）	2026-12-06
+camss-icc-20261031	20261028034105.326535-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss add sm8750 support）	2026-12-06
+charger-icl-20261125	20261022140811.469417-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=clk qcom dispcc sm8750 reset the mdss blocks at probe when t）	2026-12-06
+coresight-moduletable-20261127	20261202014243.4150198-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+dpu-gamma-lut-v2-20261113-sent-20261117	179591275120.1950387.17579495841689048012@mail.ustc.edu.cn	a+b:equal	2026-12-06
+dwc3-v17-20261130	179591275081.1950356.3705166610865085128@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=power supply qcom battmgr do not report power now on sm8750）	2026-12-06
+dwc3-v17-20261130	179591275120.1950387.17579495841689048012@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=drm msm dpu reject undersized gamma lut blobs）	2026-12-06
+dwc3-v17-20261130	179630866936.3175234.9569113122711398222@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss video factor pipeline stream on off）	2026-12-06
+dwc3-v17-20261130	20261031041154.308030-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss csid power on unwind and vfe stream handling）	2026-12-06
+dwc3-v17-20261130	20261031041154.308030-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss video factor pipeline stream on off into a helpe）	2026-12-06
+dwc3-v17-20261130	20261117052046.32092-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=drm msm dpu reject undersized gamma lut blobs）	2026-12-06
+dwc3-v17-20261130	20261129091917.1324744-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=power supply qcom battmgr do not report power now on sm8750）	2026-12-06
+elden-dts-v10-delta-20261205	20261028120442.99375-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=regulator dt bindings willsemi wl2868c add the wl2868c camer）	2026-12-06
+elden-dts-v10-delta-20261205	20261031034300.272730-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=regulator add the wl2868c camera pmic and its users）	2026-12-06
+elden-dts-v10-delta-20261205	20261031034300.272730-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 7 词；lore=arm64 dts qcom sm8750 lenovo elden describe the wl2868c regu）	2026-12-06
+elden-dts-v10-delta-20261205	20261206012110.101578-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+elden-dts-v10-delta-20261205	20261206012110.101578-2-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+haptics-v3-20261118	20261027132929.242158-6-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:8	2026-12-06
+haptics-v3-20261118	20261027132929.242158-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+haptics-v3-20261118	20261027132929.242158-5-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:8	2026-12-06
+haptics-v3-20261118	20261027051048.213177-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings media i2c add gt9764 vcm and s5kjns sensor）	2026-12-06
+haptics-v3-20261118	20261027051048.213177-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings media i2c add giantec gt9764 camera lens actuato）	2026-12-06
+haptics-v3-20261118	20261027051048.213177-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings media i2c add samsung s5kjns image sensor）	2026-12-06
+haptics-v3-20261118	20261027051055.213301-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings regulator add will semiconductor wl2868c pmic）	2026-12-06
+haptics-v3-20261118	20261028120442.99375-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=regulator dt bindings willsemi wl2868c add the wl2868c camer）	2026-12-06
+haptics-v3-20261118	20261027132929.242158-2-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:9	2026-12-06
+haptics-v3-20261118	20261027132929.242158-3-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:7	2026-12-06
+haptics-v3-20261118	20261027132929.242158-4-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+haptics-v3-20261118	20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+haptics-v3-20261118	20261026123211.243224-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings usb snps dwc3 describe two connectors sharing on）	2026-12-06
+haptics-v3-20261118	20261026123211.243224-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb roles look up role switches attached to a graph endpoint）	2026-12-06
+haptics-v3-20261118	20261026123211.243224-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+haptics-v3-20261118	20261027132949.242685-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=power supply qcom battmgr do not report power now on sm8750）	2026-12-06
+haptics-v3-20261118	20261027132944.242550-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=remoteproc qcom q6v5 pas release the dtb firmware after load）	2026-12-06
+haptics-v3-20261118	20261024075856.835932-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=irqchip gic v3 its claim lpi tables inherited across kexec o）	2026-12-06
+haptics-v3-20261118	20261022140811.469417-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=clk qcom dispcc sm8750 reset the mdss blocks at probe when t）	2026-12-06
+haptics-v3-20261118	20261019130041.305805-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=drm msm dsi phy program pll system muxes on the first phy en）	2026-12-06
+haptics-v3-20261118	20261019131848.344689-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb describe two connectors sharing one dwc3 hs data bus）	2026-12-06
+haptics-v3-20261118	20261028034105.326535-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss add sm8750 support）	2026-12-06
+haptics-v3-20261118	20261028034105.326535-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings media add the qualcomm sm8750 camera subsystem）	2026-12-06
+haptics-v3-20261118	20261028034105.326535-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss csiphy add csiphy 2 4 0 lane settings for sm8750）	2026-12-06
+haptics-v3-20261118	20261028034105.326535-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss csid unwind the power on path through a single e）	2026-12-06
+haptics-v3-20261118	20261028034105.326535-5-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss csid add the 980 generation）	2026-12-06
+haptics-v3-20261118	20261028034105.326535-6-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss csid report frame starts from csid）	2026-12-06
+haptics-v3-20261118	20261028034105.326535-7-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss video check that a buffer is dma contiguous and ）	2026-12-06
+haptics-v3-20261118	20261028034105.326535-8-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss video stop the subdevices already started when a）	2026-12-06
+haptics-v3-20261118	20261028034105.326535-9-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss vfe add the gen4 block and sm8750 camera subsyst）	2026-12-06
+haptics-v3-20261118	20261028034105.326535-10-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=arm64 dts qcom sm8750 add the camera subsystem）	2026-12-06
+haptics-v3-20261118	20261028093003.722745-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss add sm8750 support）	2026-12-06
+haptics-v3-20261118	20261028093003.722745-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings media add the qualcomm sm8750 camera subsystem）	2026-12-06
+haptics-v3-20261118	20261028093003.722745-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss csiphy add csiphy 2 4 0 lane settings for sm8750）	2026-12-06
+haptics-v3-20261118	20261028093003.722745-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss csid unwind the power on path through a single e）	2026-12-06
+haptics-v3-20261118	20261028093003.722745-5-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss csid add the 980 generation）	2026-12-06
+haptics-v3-20261118	20261028093003.722745-6-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss csid report frame starts from csid）	2026-12-06
+haptics-v3-20261118	20261028093003.722745-7-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss video check that a buffer is dma contiguous and ）	2026-12-06
+haptics-v3-20261118	20261028093003.722745-8-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss video stop the subdevices already started when a）	2026-12-06
+haptics-v3-20261118	20261028093003.722745-9-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss vfe add the gen4 block and sm8750 camera subsyst）	2026-12-06
+haptics-v3-20261118	20261028093003.722745-10-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=arm64 dts qcom sm8750 add the camera subsystem）	2026-12-06
+haptics-v3-20261118	21a50901.1cd2b.1a17d4e339d.Coremail.feng110@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+haptics-v3-20261118	1df62120.1710a.1a175fb9ab1.Coremail.xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+haptics-v3-20261118	179310794919.246319.18194934566240136@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=power supply qcom battmgr do not report power now on sm8750）	2026-12-06
+m-gic-its-claim-20261024	179301488974.13269.12823732532276833194@mail.ustc.edu.cn	a+b:contains:10	2026-12-06
+m-gic-its-claim-20261024	179276335779.97093.2561281074827129812@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+m-gic-its-claim-20261024	20261027132929.242158-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=dt bindings input awinic aw86927 document the aw86937 varian）	2026-12-06
+m-gic-its-claim-20261024	20261027132929.242158-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=input aw86927 add support for awinic aw86937）	2026-12-06
+m-gic-its-claim-20261024	20261027132929.242158-5-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=input aw86927 handle the aw8693x play and boost register lay）	2026-12-06
+m-gic-its-claim-20261024	20261027132929.242158-6-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=input aw86927 stop playback over suspend and on shutdown）	2026-12-06
+m-gic-its-claim-20261024	20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+m-gic-its-claim-20261024	20261026123211.243224-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=dt bindings usb snps dwc3 describe two connectors sharing on）	2026-12-06
+m-gic-its-claim-20261024	20261026123211.243224-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb roles look up role switches attached to a graph endpoint）	2026-12-06
+m-gic-its-claim-20261024	20261026123211.243224-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+m-gic-its-claim-20261024	20261027132949.242685-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=power supply qcom battmgr do not report power now on sm8750）	2026-12-06
+m-gic-its-claim-20261024	20261027132944.242550-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=remoteproc qcom q6v5 pas release the dtb firmware after load）	2026-12-06
+m-gic-its-claim-20261024	20261022140811.469417-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=clk qcom dispcc sm8750 reset the mdss blocks at probe when t）	2026-12-06
+m-gic-its-claim-20261024	20261019130041.305805-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=drm msm dsi phy program pll system muxes on the first phy en）	2026-12-06
+m-gic-its-claim-20261024	20261019131848.344689-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb describe two connectors sharing one dwc3 hs data bus）	2026-12-06
+m-gic-its-claim-20261024	20261017081320.220525-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+m-gic-its-claim-20261024	20261027051055.213301-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=dt bindings regulator add will semiconductor wl2868c pmic）	2026-12-06
+m-gic-its-claim-20261024	20261027051048.213177-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=dt bindings media i2c add gt9764 vcm and s5kjns sensor）	2026-12-06
+m-gic-its-claim-20261024	20261027051048.213177-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=dt bindings media i2c add giantec gt9764 camera lens actuato）	2026-12-06
+m-gic-its-claim-20261024	20261027051048.213177-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=dt bindings media i2c add samsung s5kjns image sensor）	2026-12-06
+m-gic-its-claim-20261024	20261027132929.242158-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=input aw86927 add aw86937 support and fix the aw8693x layout）	2026-12-06
+m-gic-its-claim-20261024	20261027132929.242158-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=input aw86927 fix the 7 v boost reference for aw86938）	2026-12-06
+m-gic-its-claim-20261024	20261028034105.326535-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss add sm8750 support）	2026-12-06
+m-gic-its-claim-20261024	20261028034105.326535-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=dt bindings media add the qualcomm sm8750 camera subsystem）	2026-12-06
+m-gic-its-claim-20261024	20261028034105.326535-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss csiphy add csiphy 2 4 0 lane settings for sm8750）	2026-12-06
+m-gic-its-claim-20261024	20261028034105.326535-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss csid unwind the power on path through a single e）	2026-12-06
+m-gic-its-claim-20261024	20261028034105.326535-5-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss csid add the 980 generation）	2026-12-06
+m-gic-its-claim-20261024	20261028034105.326535-6-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss csid report frame starts from csid）	2026-12-06
+m-gic-its-claim-20261024	20261028034105.326535-7-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss video check that a buffer is dma contiguous and ）	2026-12-06
+m-gic-its-claim-20261024	20261028034105.326535-8-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss video stop the subdevices already started when a）	2026-12-06
+m-gic-its-claim-20261024	20261028034105.326535-9-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss vfe add the gen4 block and sm8750 camera subsyst）	2026-12-06
+m-gic-its-claim-20261024	20261028034105.326535-10-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=arm64 dts qcom sm8750 add the camera subsystem）	2026-12-06
+m-gic-its-claim-20261024	20261028093003.722745-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss add sm8750 support）	2026-12-06
+m-gic-its-claim-20261024	20261028093003.722745-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=dt bindings media add the qualcomm sm8750 camera subsystem）	2026-12-06
+m-gic-its-claim-20261024	20261028093003.722745-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss csiphy add csiphy 2 4 0 lane settings for sm8750）	2026-12-06
+m-gic-its-claim-20261024	20261028093003.722745-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss csid unwind the power on path through a single e）	2026-12-06
+m-gic-its-claim-20261024	20261028093003.722745-5-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss csid add the 980 generation）	2026-12-06
+m-gic-its-claim-20261024	20261028093003.722745-6-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss csid report frame starts from csid）	2026-12-06
+m-gic-its-claim-20261024	20261028093003.722745-7-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss video check that a buffer is dma contiguous and ）	2026-12-06
+m-gic-its-claim-20261024	20261028093003.722745-8-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss video stop the subdevices already started when a）	2026-12-06
+m-gic-its-claim-20261024	20261028093003.722745-9-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss vfe add the gen4 block and sm8750 camera subsyst）	2026-12-06
+m-gic-its-claim-20261024	20261028093003.722745-10-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=arm64 dts qcom sm8750 add the camera subsystem）	2026-12-06
+m-gic-its-claim-20261024	179276337975.97444.18043862696501391672@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=sm8750 bonded dual dsi nt36536 first dcs command dma）	2026-12-06
+m-gic-its-claim-20261024	179307220277.30752.10007519794631180288@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+m-gic-its-claim-20261024	21a50901.1cd2b.1a17d4e339d.Coremail.feng110@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+m2-2026-10-13	179179331695.677917.11557670447411700010@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=sm8750 cambistmclkcc camcc together hard reset the）	2026-12-06
+m2-2026-10-13	20261013002124.332074-1-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:12	2026-12-06
+m2-2026-10-13	179185706019.408862.3377489837866634553@mail.ustc.edu.cn	a+b:contains:12	2026-12-06
+m2-2026-10-13	20261013002124.332111-1-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:10	2026-12-06
+m2-2026-10-13	20261013020425.408928-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 3 词；lore=drm msm dpu reject undersized gamma lut blobs）	2026-12-06
+m2-2026-10-13	20261013102927.1141696-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+m2-2026-10-13	20261013102927.1141696-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=dt bindings usb snps dwc3 document usb psy name）	2026-12-06
+m2-2026-10-13	20261013102927.1141696-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=dt bindings usb snps dwc3 describe the two connector hs data）	2026-12-06
+m2-2026-10-13	20261013102927.1141696-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+m2-2026-10-13	20261017081320.220525-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+m2-2026-10-13	20261017081320.220525-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=dt bindings usb snps dwc3 describe the two connector hs data）	2026-12-06
+m2-2026-10-13	20261017081320.220525-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+m2-2026-10-13	20261019130041.305805-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=drm msm dsi phy program pll system muxes on the first phy en）	2026-12-06
+m2-2026-10-13	20261019131848.344689-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb describe two connectors sharing one dwc3 hs data bus）	2026-12-06
+m2-2026-10-13	20261019131848.344689-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=dt bindings usb snps dwc3 describe two connectors sharing on）	2026-12-06
+m2-2026-10-13	20261019131848.344689-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb roles look up role switches attached to a graph endpoint）	2026-12-06
+m2-2026-10-13	20261022140811.469417-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=clk qcom dispcc sm8750 reset the mdss blocks at probe when t）	2026-12-06
+m3-dwc3-v7-20261106	20261106114208.987284-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+m3-dwc3-v7-20261106	20261106114252.988023-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=regulator add the will semiconductor wl2868c camera pmic）	2026-12-06
+m3-dwc3-v7-20261106	20261106112811.963923-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+m3v5-fix-20261030	20261013102927.1141696-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+m3v5-fix-20261030	20261013102927.1141696-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 5 词；lore=dt bindings usb snps dwc3 describe the two connector hs data）	2026-12-06
+m3v5-fix-20261030	20261013102927.1141696-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 5 词；lore=dt bindings usb snps dwc3 document usb psy name）	2026-12-06
+m3v5-fix-20261030	20261017081320.220525-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 5 词；lore=dt bindings usb snps dwc3 describe the two connector hs data）	2026-12-06
+m3v5-fix-20261030	20261017081320.220525-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+m3v5-fix-20261030	20261013002124.332111-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=power supply qcom battmgr do not report power now on sm8750）	2026-12-06
+m3v5-fix-20261030	20261013002124.332074-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=drm msm dpu add the missing gc block to the sm8750 dspp cata）	2026-12-06
+m3v5-fix-20261030	20261013020425.408928-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=drm msm dpu reject undersized gamma lut blobs）	2026-12-06
+m3v5-fix-20261030	20261013102927.1141696-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+m3v5-fix-20261030	20261017081320.220525-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+m3v5-fix-20261030	20261019130041.305805-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=drm msm dsi phy program pll system muxes on the first phy en）	2026-12-06
+m3v5-fix-20261030	20261019131848.344689-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb describe two connectors sharing one dwc3 hs data bus）	2026-12-06
+m3v5-fix-20261030	20261019131848.344689-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 5 词；lore=dt bindings usb snps dwc3 describe two connectors sharing on）	2026-12-06
+m3v5-fix-20261030	20261019131848.344689-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb roles look up role switches attached to a graph endpoint）	2026-12-06
+m3v5-fix-20261030	20261022140811.469417-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=clk qcom dispcc sm8750 reset the mdss blocks at probe when t）	2026-12-06
+m3v5-fix-20261030	20261031150154.1106455-2-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:9	2026-12-06
+m3v5-fix-20261030	20261031150154.1106455-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=usb dwc3 fixes for two connectors sharing one hs bus）	2026-12-06
+m3v5-fix-20261030	20261106114208.987284-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=usb dwc3 two type c connectors sharing one hs data bus）	2026-12-06
+m4-camss-series-20261029-v3	20261028093003.722745-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+m4-camss-series-20261029-v3	20261028033242.306629-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+m4-camss-series-20261029-v3	20261028033242.306629-2-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+m4-camss-series-20261029-v3	20261028033242.306629-3-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+m4-camss-series-20261029-v3	20261028033242.306629-5-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+m4-camss-series-20261029-v3	20261028033242.306629-6-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+m4-camss-series-20261029-v3	20261028033242.306629-9-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+m4-camss-series-20261029-v3	20261028033242.306629-10-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+m4-camss-series-20261029-v3	20261028034105.326535-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+m4-camss-series-20261029-v3	20261028034105.326535-2-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:8	2026-12-06
+m4-camss-series-20261029-v3	20261028034105.326535-3-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:11	2026-12-06
+m4-camss-series-20261029-v3	20261028034105.326535-5-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+m4-camss-series-20261029-v3	20261028034105.326535-6-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+m4-camss-series-20261029-v3	20261028034105.326535-9-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:10	2026-12-06
+m4-camss-series-20261029-v3	20261028034105.326535-10-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+m4-camss-series-20261029-v3	20261028093003.722745-2-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:8	2026-12-06
+m4-camss-series-20261029-v3	20261028093003.722745-3-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:11	2026-12-06
+m4-camss-series-20261029-v3	20261028093003.722745-5-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+m4-camss-series-20261029-v3	20261028093003.722745-6-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+m4-camss-series-20261029-v3	20261028093003.722745-9-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:10	2026-12-06
+m4-camss-series-20261029-v3	20261028093003.722745-10-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+m4-camss-series-20261029-v3	20261028034105.326535-4-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:10	2026-12-06
+m4-camss-series-20261029-v3	20261028034105.326535-7-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:9	2026-12-06
+m4-camss-series-20261029-v3	20261028034105.326535-8-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:8	2026-12-06
+m4-camss-series-20261029-v3	20261027051055.213301-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings regulator add will semiconductor wl2868c pmic）	2026-12-06
+m4-camss-series-20261029-v3	20261027051048.213177-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 3 词；lore=dt bindings media i2c add samsung s5kjns image sensor）	2026-12-06
+m4-camss-series-20261029-v3	20261027051048.213177-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 3 词；lore=dt bindings media i2c add giantec gt9764 camera lens actuato）	2026-12-06
+m4-camss-series-20261029-v3	20261028093003.722745-4-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:10	2026-12-06
+m4-camss-series-20261029-v3	20261028093003.722745-7-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:9	2026-12-06
+m4-camss-series-20261029-v3	20261028093003.722745-8-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:8	2026-12-06
+m4-camss-series-20261029-v3	20261013102927.1141696-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+m4-camss-series-20261029-v3	758de0ec.1cae5.1a17d108e5b.Coremail.xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+m4-camss-series-20261029-v3	20261027132949.242685-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=power supply qcom battmgr do not report power now on sm8750）	2026-12-06
+m4-camss-series-20261029-v3	179318934146.107329.15810039464216984473@mail.ustc.edu.cn	a+b:equal	2026-12-06
+m4-camss-series-20261029-v3	179318935222.107529.54392791903989018@mail.ustc.edu.cn	a+b:equal	2026-12-06
+m4-camss-series-20261029-v3	20261028120432.99230-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings regulator add will semiconductor wl2868c pmic）	2026-12-06
+m4-camss-series-20261029-v3	20261027051048.213177-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 3 词；lore=dt bindings media i2c add gt9764 vcm and s5kjns sensor）	2026-12-06
+m4-camss-series-20261029-v3	20261028120442.99375-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=regulator dt bindings willsemi wl2868c add the wl2868c camer）	2026-12-06
+m4-camss-series-20261029-v3	20261027132929.242158-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=input aw86927 add aw86937 support and fix the aw8693x layout）	2026-12-06
+m4-camss-series-20261029-v3	20261027132929.242158-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=input aw86927 fix the 7 v boost reference for aw86938）	2026-12-06
+m4-camss-series-20261029-v3	20261027132929.242158-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings input awinic aw86927 document the aw86937 varian）	2026-12-06
+m4-camss-series-20261029-v3	20261027132929.242158-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=input aw86927 add support for awinic aw86937）	2026-12-06
+m4-camss-series-20261029-v3	20261027132929.242158-5-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=input aw86927 handle the aw8693x play and boost register lay）	2026-12-06
+m4-camss-series-20261029-v3	20261024075856.835932-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=irqchip gic v3 its claim lpi tables inherited across kexec o）	2026-12-06
+m4-camss-series-20261029-v3	20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+m4-camss-series-20261029-v3	20261026123211.243224-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings usb snps dwc3 describe two connectors sharing on）	2026-12-06
+m4-camss-series-20261029-v3	20261026123211.243224-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb roles look up role switches attached to a graph endpoint）	2026-12-06
+m4-camss-series-20261029-v3	20261026123211.243224-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+m4-camss-series-20261029-v3	20261027132944.242550-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=remoteproc qcom q6v5 pas release the dtb firmware after load）	2026-12-06
+m4-camss-series-20261029-v3	20261027132929.242158-6-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=input aw86927 stop playback over suspend and on shutdown）	2026-12-06
+m4-camss-series-20261029-v3	179318867727.88971.13007415873000488463@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=power supply qcom battmgr do not report power now on sm8750）	2026-12-06
+m4-camss-series-20261029-v3	179318866835.88849.1485640983989491497@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=clk qcom dispcc sm8750 reset the mdss blocks at）	2026-12-06
+m4-camss-series-20261029-v3	20261028120423.99034-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings regulator add will semiconductor wl2868c pmic）	2026-12-06
+m4-camss-series-20261029-v3	179325717815.489400.16602455641444097904@mail.ustc.edu.cn	a+b:equal	2026-12-06
+m4-camss-v2-20261031	20261031041154.308030-3-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:8	2026-12-06
+m4-camss-v2-20261031	20261029123107.28705-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=media camss three fixes for the csid power and vfe streaming）	2026-12-06
+m4-camss-v2-20261031	20261031041154.308030-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+m4-camss-v2-20261031	179630866936.3175234.9569113122711398222@mail.ustc.edu.cn	a+b:equal	2026-12-06
+m4-camss-v2-20261031	179591275081.1950356.3705166610865085128@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=power supply qcom battmgr do not report power now on sm8750）	2026-12-06
+m4-camss-v2-20261031	179591275120.1950387.17579495841689048012@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=drm msm dpu reject undersized gamma lut blobs）	2026-12-06
+m6-b5-v2-20261102	20261031150305.1107572-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 3 词；lore=drm msm dsi collect bonded command path data into per soc co）	2026-12-06
+novatek-nt36536-panel-v2-20261201	179611371702.1830771.5623175931444724109@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=novatek nt36536 touch spi no flash how should the firmware b）	2026-12-06
+nt36536-ts-20261201	20261202003154.1321334-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings sound qcom sm8250 document widgets）	2026-12-06
+nt36536-ts-20261201	179617158100.1340974.3877267448879700615@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings sound qcom sm8250 document widgets）	2026-12-06
+pstore-ram-initrd-overlap-20261116	20261116040049.434247-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+sm8250-widgets-20261202	179617158100.1340974.3877267448879700615@mail.ustc.edu.cn	a+b:equal	2026-12-06
+sm8750-adsp-nonsecure-20261107	179553333094.1285455.5088909578902233960@mail.ustc.edu.cn	c:取不到线程	2026-12-06
+sm8750-adsp-nonsecure-20261107	179553334050.1285678.9600414747998960135@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=dt bindings display msm mdss common describe）	2026-12-06
+sm8750-adsp-nonsecure-20261107	20261113155635.1677541-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=dt bindings display msm mdss common describe additional bloc）	2026-12-06
+sm8750-adsp-nonsecure-20261107	20261125022333.680119-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=dt bindings display msm mdss common describe additional bloc）	2026-12-06
+wcn7861-bt-v3-20261205	179636582424.1319810.274845245692270149@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=remoteproc qcom q6v5 pas release the dtb firmware after）	2026-12-06
+wcn7861-bt-v3-20261205	179591275081.1950356.3705166610865085128@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=power supply qcom battmgr do not report power now on sm8750）	2026-12-06
+wcn7861-bt-v3-20261205	179591275120.1950387.17579495841689048012@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=drm msm dpu reject undersized gamma lut blobs）	2026-12-06
+wcn7861-bt-v3-20261205	179630866936.3175234.9569113122711398222@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss video factor pipeline stream on off）	2026-12-06
+wcn7861-bt-v3-20261205	20261031041154.308030-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss csid power on unwind and vfe stream handling）	2026-12-06
+wcn7861-bt-v3-20261205	20261031041154.308030-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss video factor pipeline stream on off into a helpe）	2026-12-06
+wcn7861-bt-v3-20261205	20261117052046.32092-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=drm msm dpu reject undersized gamma lut blobs）	2026-12-06
+wcn7861-bt-v3-20261205	20261129091917.1324744-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=power supply qcom battmgr do not report power now on sm8750）	2026-12-06
+wl2868c-v12-20261117	20261027051055.213301-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 3 词；lore=dt bindings regulator add will semiconductor wl2868c pmic）	2026-12-06
+wl2868c-v12-20261117	20261027051048.213177-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings media i2c add samsung s5kjns image sensor）	2026-12-06
+wl2868c-v12-20261117	20261027051048.213177-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings media i2c add giantec gt9764 camera lens actuato）	2026-12-06
+wl2868c-v12-20261117	20261028034105.326535-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings media add the qualcomm sm8750 camera subsystem）	2026-12-06
+wl2868c-v12-20261117	20261028034105.326535-6-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss csid report frame starts from csid）	2026-12-06
+wl2868c-v12-20261117	20261028034105.326535-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss csid unwind the power on path through a single e）	2026-12-06
+wl2868c-v12-20261117	20261028034105.326535-5-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=media camss csid add the 980 generation）	2026-12-06
+wl2868c-v12-20261117	20261028034105.326535-8-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss video stop the subdevices already started when a）	2026-12-06
+wl2868c-v12-20261117	20261028034105.326535-10-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=arm64 dts qcom sm8750 add the camera subsystem）	2026-12-06
+wl2868c-v12-20261117	20261028034105.326535-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss csiphy add csiphy 2 4 0 lane settings for sm8750）	2026-12-06
+wl2868c-v12-20261117	20261028034105.326535-7-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss video check that a buffer is dma contiguous and ）	2026-12-06
+wl2868c-v12-20261117	20261028034105.326535-9-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=media camss vfe add the gen4 block and sm8750 camera subsyst）	2026-12-06
+wl2868c-v12-20261117	20261028093003.722745-5-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=media camss csid add the 980 generation）	2026-12-06
+wl2868c-v12-20261117	20261028093003.722745-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss csid unwind the power on path through a single e）	2026-12-06
+wl2868c-v12-20261117	20261028093003.722745-7-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss video check that a buffer is dma contiguous and ）	2026-12-06
+wl2868c-v12-20261117	20261028093003.722745-6-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=media camss csid report frame starts from csid）	2026-12-06
+wl2868c-v12-20261117	20261028093003.722745-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings media add the qualcomm sm8750 camera subsystem）	2026-12-06
+wl2868c-v12-20261117	20261028093003.722745-8-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss video stop the subdevices already started when a）	2026-12-06
+wl2868c-v12-20261117	20261028093003.722745-9-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=media camss vfe add the gen4 block and sm8750 camera subsyst）	2026-12-06
+wl2868c-v12-20261117	20261028093003.722745-10-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=arm64 dts qcom sm8750 add the camera subsystem）	2026-12-06
+wl2868c-v12-20261117	20261028093003.722745-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss csiphy add csiphy 2 4 0 lane settings for sm8750）	2026-12-06
+wl2868c-v12-20261117	20261027051048.213177-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings media i2c add gt9764 vcm and s5kjns sensor）	2026-12-06
+wl2868c-v12-20261117	20261028120442.99375-1-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:7	2026-12-06
+wl2868c-v12-20261117	20261028120432.99230-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 3 词；lore=dt bindings regulator add will semiconductor wl2868c pmic）	2026-12-06
+wl2868c-v12-20261117	20261028120423.99034-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 3 词；lore=dt bindings regulator add will semiconductor wl2868c pmic）	2026-12-06
+wl2868c-v12-20261117	20261027132929.242158-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=input aw86927 add aw86937 support and fix the aw8693x layout）	2026-12-06
+wl2868c-v12-20261117	20261027132929.242158-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=input aw86927 fix the 7 v boost reference for aw86938）	2026-12-06
+wl2868c-v12-20261117	20261027132929.242158-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings input awinic aw86927 document the aw86937 varian）	2026-12-06
+wl2868c-v12-20261117	20261027132929.242158-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=input aw86927 add support for awinic aw86937）	2026-12-06
+wl2868c-v12-20261117	20261027132929.242158-5-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=input aw86927 handle the aw8693x play and boost register lay）	2026-12-06
+wl2868c-v12-20261117	20261027132929.242158-6-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=input aw86927 stop playback over suspend and on shutdown）	2026-12-06
+wl2868c-v12-20261117	20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+wl2868c-v12-20261117	20261026123211.243224-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings usb snps dwc3 describe two connectors sharing on）	2026-12-06
+wl2868c-v12-20261117	20261026123211.243224-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb roles look up role switches attached to a graph endpoint）	2026-12-06
+wl2868c-v12-20261117	20261024075856.835932-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=irqchip gic v3 its claim lpi tables inherited across kexec o）	2026-12-06
+wl2868c-v12-20261117	20261026123211.243224-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-06
+wl2868c-v12-20261117	20261027132944.242550-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=remoteproc qcom q6v5 pas release the dtb firmware after load）	2026-12-06
+wl2868c-v12-20261117	20261027132949.242685-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=power supply qcom battmgr do not report power now on sm8750）	2026-12-06
+wl2868c-v12-20261117	20261028034105.326535-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss add sm8750 support）	2026-12-06
+wl2868c-v12-20261117	20261028093003.722745-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss add sm8750 support）	2026-12-06
+wl2868c-v12-20261117	179318866835.88849.1485640983989491497@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=clk qcom dispcc sm8750 reset the mdss blocks at）	2026-12-06
+wl2868c-v12-20261117	179318934146.107329.15810039464216984473@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss add sm8750 support）	2026-12-06
+wl2868c-v12-20261117	179318935222.107529.54392791903989018@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss add sm8750 support）	2026-12-06
+wl2868c-v12-20261117	20261031034300.272730-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 4 词；lore=regulator add the wl2868c camera pmic and its users）	2026-12-06
+wl2868c-v12-20261117	20261106113005.970822-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+wl2868c-v12-20261117	20261106114252.988023-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06
+wl2868c-v12-20261117	20261107015014.22374-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-06

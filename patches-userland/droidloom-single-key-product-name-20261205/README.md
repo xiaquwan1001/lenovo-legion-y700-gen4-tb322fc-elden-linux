@@ -1,3 +1,5 @@
+> **RETIRED 2026-12-06（T110 #2）**：理由 = 实验阴性；上游替代 = 无（实验阴性，判据 = `reports/limbus-single-key-20261205.md`）。文件保留作证据，勿再上机。
+
 # T57 单键实验：`ro.product.name=elden`（2026-12-05，阴性，已回滚）
 
 一次性实验补丁。基线 = `build/droidloom-54-src` HEAD `bb527c6` + 既有 7 文件本地补丁集

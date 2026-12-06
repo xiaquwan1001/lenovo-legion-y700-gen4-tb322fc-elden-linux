@@ -1,3 +1,5 @@
+> **RETIRED 2026-12-06（T110 #6）**：理由 = 实验阴性（键真生效，`.hkr` 仍 `Root_Detection=1`/`20059`）；上游替代 = 无（实验阴性，判据 = `reports/limbus-singlekey-bootimage-r30-20261206.md` §1–2）。文件保留作证据，勿再上机。
+
 # T57 单键实验：`ro.bootimage.build.fingerprint` 的**存在性**（2026-12-06，NEGATIVE，已回滚）
 
 一次性实验补丁。基线/回退路径同 `patches-userland/droidloom-single-key-build-flavor-20261205/README.md`

@@ -1,3 +1,5 @@
+> **RETIRED 2026-12-06（T110 #3）**：理由 = 实验阴性；上游替代 = 无（实验阴性，判据 = `reports/limbus-keys3-20261205.md` §3）。文件保留作证据，勿再上机。
+
 # T57 单键实验：`ro.build.fingerprint` 第 1 段（brand `Lenovo`→`google`）（2026-12-05，阴性，已回滚）
 
 一次性实验补丁，用于把 AppSealing `Root_Detection` 的判据定位到单个属性键。基线 =
