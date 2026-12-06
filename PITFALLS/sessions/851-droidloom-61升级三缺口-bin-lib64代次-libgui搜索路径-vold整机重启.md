@@ -51,6 +51,12 @@ init: Service vold has 'reboot_on_failure' option and failed, shutting down syst
 
 61 image 包比 55 多的唯一顶层件是 `./usr/lib/droidloom/storage/vold`；它与 fstab/bootctrl 失败的关系**未定**。
 
+## 部署面读数（55 态现查，给修法用）
+
+- droidloom 的 6 个 dylib 实际在 cell 的 **`/vendor/lib64/`**（来自 `vendor.raw.img`）；`/vendor/lib64/libgui.so` **不存在**；`/system/lib64/libgui.so` 存在但 `writeLaneGrant` = 0。
+- 两版 `surfaceflinger` / `composer3-service` **都没有 RUNPATH/RPATH**；cell 的 `/linkerconfig/*/ld.config.txt` 与 `linker.config.pb` 里也 grep 不到 `runtime/lib64`。
+- 已有 bind-mount 先例：`runtime/droidloom-supervisor/src/development.rs:48` 会把 `vendor/lib64/libdroidloom_selinux_compat.so` 覆盖到 `/vendor/lib64/`。⇒ 修法首选「启动 cell 时把 61 的 libgui bind-mount 到 `/system/lib64/libgui.so`」，不要默认往只读的 `/system` 写。
+
 ## 处置与纪律
 
 - 本轮已 `--rollback` 回 55 并复验：`release=55` / `runtime/lib64=20` / `Android is ready` / `systemctl --failed=0`。

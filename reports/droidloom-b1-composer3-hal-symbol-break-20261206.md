@@ -125,6 +125,22 @@ init: Service vold has 'reboot_on_failure' option and failed, shutting down syst
 
 ⇒ 「整组换到 61」需要的不是再换几个 dylib，而是**把 61 的 Android 侧依赖（libgui、vold 及其 fstab/bootctrl 配套）装进 cell 真正会读的位置**。
 
+### 3.4 部署面读数（给下一轮的修法指针；全部只读，55 态现查）
+
+| 面 | 读数 | 取法 |
+|---|---|---|
+| droidloom 的 6 个 dylib 实际位置 | **`/vendor/lib64/`**（cell 内；来自 `vendor.raw.img`） | `ls /proc/<cell-init>/root/vendor/lib64` |
+| `/vendor/lib64/libgui.so` | **不存在** | 同上 |
+| `/system/lib64/libgui.so` | 在，但 `writeLaneGrant` 定义数 = **0** | `nm -D` |
+| 两版 `surfaceflinger` 与 `composer3-service` 的 RPATH/RUNPATH | **都没有**（只有 `FLAGS_1 NOW PIE`） | `readelf -d` |
+| cell 的 linker 配置是否认识 `runtime/lib64` | **不认识**：`/linkerconfig/*/ld.config.txt` 与 `linker.config.pb` 里 grep 不到 | 同上 |
+| 已有的 bind-mount 先例 | 有：`runtime/droidloom-supervisor/src/development.rs:48` 把 `vendor/lib64/libdroidloom_selinux_compat.so` 覆盖到 `/vendor/lib64/...` | 61 源码 |
+
+⇒ 修法候选（都未验）：① 启动 cell 时把 61 的 `libgui.so` bind-mount 到 `/system/lib64/libgui.so`（有先例、不需改只读分区）；
+② 改 61 的 `vendor.raw.img` 同时带 `/vendor/lib64/libgui.so`（但 surfaceflinger 是 system namespace，vendor 路径不一定可见）；
+③ 给 surfaceflinger 的 linker namespace 加 `runtime/lib64`（要改 `ld.config`，属于改 Android 分区）。
+禁止用「直接写到 `/system/lib64`」作默认路线（只读分区）。
+
 ## 4. 对 T104 的修订
 
 - §下一步 1 的「整组换」范围补一句：**`runtime/bin` 也必须同代**（本轮给出 5 个符号的精确清单与机检脚本）。混装档（x11/x12）与 bin/lib64 混代档（x7/x10）是**两个不同的断点**：前者是运行期按值枚举判别值位移，后者是加载期 undefined symbol。
