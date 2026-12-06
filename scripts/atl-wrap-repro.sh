@@ -12,6 +12,9 @@
 #        · <prefix>/lib/x86_64-linux-gnu（ATL 的 libandroid / libc_bio / libpthread_bio / libdl_bio）
 #        · <prefix>/lib/x86_64-linux-gnu/art（art 的 liblog / libandroidfw）
 #        · 宿主 glibc/libm/libdl/libpthread/libEGL/libGLESv2/libstdc++/libgcc_s
+#        · <prefix>/share/bionic_translation/cfg.d/* 的每个映射目标，若该文件真在前缀里
+#          （linker/linker.c:1541-1547 只把 Android soname 换成映射目标，再由宿主 loader 找文件；
+#           装了这类库却不计入提供方，会把「已经装好的库」误报成缺项）
 #        · 上述 *_bio lib 里 `bionic_` 前缀的那一份（= bionic_translation 的 wrap 表本体：
 #          取名字时只差一个前缀，linker/linker.c:1824 先查这套）
 #   5) 差集 = 缺项，逐条打印；--check 在缺项为空时 rc=0、非空时 rc=1
@@ -110,6 +113,19 @@ nm -D --undefined-only "$SO" 2>/dev/null | awk 'NF>=2 {print $2}' | sed 's/@.*//
 log "未定义符号（静态全集）= $(wc -l <"$OUT/undefined.txt") 枚 → $OUT/undefined.txt"
 
 # ---- 4) 提供方 ----
+# cfg.d 的映射目标也算提供方（只在映射目标确实存在于前缀里时；见文件头 4 节）
+CFG_LIBS=()
+CFG_DIR="$PREFIX/share/bionic_translation/cfg.d"
+if [ -d "$CFG_DIR" ]; then
+	while read -r _to; do
+		[ -n "$_to" ] || continue
+		for _d in "$LIBDIR" "$PREFIX/lib"; do
+			if [ -e "$_d/$_to" ]; then CFG_LIBS+=("$_d/$_to"); break; fi
+		done
+	done < <(awk '!/^[[:space:]]*#/ && NF>=2 {print $2}' "$CFG_DIR"/* 2>/dev/null | sort -u)
+fi
+[ ${#CFG_LIBS[@]} -eq 0 ] || log "cfg.d 映射目标（前缀内已有）计入提供方: ${CFG_LIBS[*]}"
+
 : > "$OUT/providers.txt"
 for l in "$LIBDIR"/libc_bio.so.0 "$LIBDIR"/libpthread_bio.so.0 "$LIBDIR"/libdl_bio.so.0 \
          "$LIBDIR"/libandroid.so.0 "$LIBDIR"/libstdc++_bio.so.0 \
@@ -118,7 +134,7 @@ for l in "$LIBDIR"/libc_bio.so.0 "$LIBDIR"/libpthread_bio.so.0 "$LIBDIR"/libdl_b
          /usr/lib/x86_64-linux-gnu/libdl.so.2 /usr/lib/x86_64-linux-gnu/libpthread.so.0 \
          /usr/lib/x86_64-linux-gnu/libEGL.so.1 /usr/lib/x86_64-linux-gnu/libGLESv2.so.2 \
          /usr/lib/x86_64-linux-gnu/libstdc++.so.6 /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 \
-         "${EXTRA[@]+"${EXTRA[@]}"}"; do
+         "${EXTRA[@]+"${EXTRA[@]}"}" "${CFG_LIBS[@]+"${CFG_LIBS[@]}"}"; do
 	[ -e "$l" ] || { log "provider 缺文件（跳过）: $l"; continue; }
 	echo "$l" >> "$OUT/providers.txt"
 done
@@ -150,7 +166,7 @@ if [ -s "$OUT/missing.txt" ]; then
 	echo "== 缺项 = $(wc -l <"$OUT/missing.txt") 枚（前缀 $PREFIX）=="
 	while read -r s; do
 		case "$s" in
-			SL_*|sl[A-Z]*) echo "  $s	# OpenSLES 面：ATL 前缀里没有 libOpenSLES.so.1（cfg.d 第 8 行只做了映射，没人装这个库）" ;;
+			SL_*|sl[A-Z]*) echo "  $s	# OpenSLES 面：cfg.d 把 libOpenSLES.so 映射到 libOpenSLES.so.1，但前缀里没有这个文件（scripts/atl-opensles-install.sh 装它）" ;;
 			A*)            echo "  $s	# libandroid 面：看 $LIBDIR/libandroid.so.0 有没有导出（nm -D --defined-only）" ;;
 			*)             echo "  $s" ;;
 		esac

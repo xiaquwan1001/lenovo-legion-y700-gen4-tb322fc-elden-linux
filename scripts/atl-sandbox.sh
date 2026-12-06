@@ -18,7 +18,8 @@
 #     理由一句话：本面研究的变量是 APK 的 ATL 能力，不是网络策略，默认档必须与 P1/P2 历史读数同构，
 #     否则每换一次默认值，stages.tsv 就少一个可比基线。
 #   · OpenSLES shim（第十七轮 lane a）：本脚本按需把 `out/atl-t107-20261205/lib/libopensles_shim.so`
-#     `--ro-bind` 进沙箱并 `--setenv LD_PRELOAD`（默认自动探测：产物在就挂），不 install、不写前缀。
+#     `--ro-bind` 进沙箱并 `--setenv LD_PRELOAD`（默认自动探测：**前缀已装真库 `libOpenSLES.so.1` 就不挂**，
+#     没装才退回 shim —— 否则 shim 会盖住真库，见 scripts/atl-opensles-install.sh），不 install、不写前缀。
 #     `--opensles` 强制挂（产物缺 ⇒ 退出码 2），`--no-opensles` 关掉（对照跑）。
 #
 # ★ 显示隔离（照 scripts/atl-run.sh 的既有硬约束，2026-12-04 事故后写死）：
@@ -65,7 +66,11 @@ PROFILE=lob-remake
 OUT_ROOT="${ATL_P2_OUT:-$REPO_ROOT/out/atl-p2-20261205}"
 TIMEOUT=60
 NET_ISOLATE=0
-# OpenSLES shim：auto = 产物在就挂；on = 强制挂（缺则退出码 2）；off = 不挂
+# OpenSLES shim：auto = 前缀里已装真库就用真库、否则产物在就挂 shim；on = 强制挂（缺则退出码 2）；off = 不挂
+# ★ 2026-12-06（第三十六轮 lane ATL）：auto 档不再无脑 preload —— `LD_PRELOAD` 会盖住前缀里的真库。
+#   `scripts/atl-opensles-install.sh` 把上游 `libopensles-standalone` 装成前缀一等件后，正确做法就是让它走
+#   bionic_translation 的 cfg.d 映射；只有在真库缺席时才退回 shim。
+OPENSLES_REAL_LIB="${ATL_OPENSLES_REAL_LIB:-$ATL_PREFIX/lib/x86_64-linux-gnu/libOpenSLES.so.1}"
 # ★ 必须能从环境继承：--__inner 那层是重新进入本脚本、不带外层的开关，全靠这个变量传下去
 #   （否则外层 --no-opensles 跑出的是「挂了 shim」的结果，bwrap-argv.txt 也就成了假账）。
 OPENSLES_MODE="${OPENSLES_MODE:-auto}"
@@ -84,7 +89,9 @@ opensles_resolve() {
     off) echo 0; return 0 ;;
     on)  [ -f "$OPENSLES_SHIM" ] || die_env "--opensles 但 shim 产物不存在：$OPENSLES_SHIM（先 scripts/atl-opensles-shim.sh --build）"
          echo "1 $OPENSLES_SHIM"; return 0 ;;
-    *)   [ -f "$OPENSLES_SHIM" ] && { echo "1 $OPENSLES_SHIM"; return 0; }
+    *)   # auto：前缀装了真库 ⇒ 不 preload（否则 shim 会盖住真库）；没装 ⇒ 有 shim 就挂
+         [ -f "$OPENSLES_REAL_LIB" ] && { echo 0; return 0; }
+         [ -f "$OPENSLES_SHIM" ] && { echo "1 $OPENSLES_SHIM"; return 0; }
          echo 0; return 0 ;;
   esac
 }
@@ -517,6 +524,25 @@ do_self_test() {
     st_ok "S10 OPENSLES_MODE=off 经环境传播到 argv（无 LD_PRELOAD）"
   else
     st_fail "S10 环境传播失效：OPENSLES_MODE=off 仍挂 shim（见 $a10）"
+  fi
+
+  # S11/S12（2026-12-06 新增）：auto 档必须按「前缀有没有真库」分叉 —— 真库在就不许 preload
+  #     （否则 shim 盖住真库，T107 的「装库即解」在沙箱里被假绿掩盖）；真库缺席才退回 shim。
+  local a11="$tmp/argv-auto-reallib.txt" fakelib="$tmp/fake-prefix/lib/x86_64-linux-gnu/libOpenSLES.so.1"
+  mkdir -p "$(dirname "$fakelib")" && : > "$fakelib"
+  if [ -f "$demo" ] && OPENSLES_MODE=auto ATL_OPENSLES_REAL_LIB="$fakelib" bash "$0" --dry-run "$demo" > "$a11" 2>&1 \
+     && ! grep -qF -- "--setenv LD_PRELOAD" "$a11"; then
+    st_ok "S11 auto：前缀有 libOpenSLES.so.1 ⇒ 不 preload shim（让真库走 cfg.d 映射）"
+  else
+    st_fail "S11 失效：前缀装了真库，auto 档仍 preload shim（见 $a11）"
+  fi
+  local a12="$tmp/argv-auto-shimonly.txt"
+  if [ -f "$demo" ] && [ -f "$OPENSLES_SHIM" ] \
+     && OPENSLES_MODE=auto ATL_OPENSLES_REAL_LIB="$tmp/absent/libOpenSLES.so.1" bash "$0" --dry-run "$demo" > "$a12" 2>&1 \
+     && grep -qF -- "--setenv LD_PRELOAD $OPENSLES_SHIM" "$a12"; then
+    st_ok "S12 auto NEG 控制：真库缺席 + shim 在 ⇒ 退回 preload shim"
+  else
+    st_fail "S12 失效：真库缺席时 auto 档没有退回 shim（见 $a12）"
   fi
 
   echo "== self-test: PASS=$ST_PASS FAIL=$ST_FAIL =="
