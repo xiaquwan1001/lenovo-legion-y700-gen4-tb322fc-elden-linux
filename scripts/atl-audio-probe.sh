@@ -303,6 +303,12 @@ while [ $# -gt 0 ]; do
     *) echo "未知参数: $1" >&2; usage >&2; exit 2 ;;
   esac
 done
+# 相对路径就地绝对化（同 atl-sandbox.sh 的 2026-12-06 修复）：否则沙箱内层建 appdata 失败
+case "$OUT_ROOT" in /*) ;; *) OUT_ROOT="$PWD/$OUT_ROOT" ;; esac
+if [ -n "${APK:-}" ]; then
+	case "$APK" in /*) ;; *) APK="$PWD/$APK" ;; esac
+fi
+
 case "$MODE" in
   selftest) do_self_test ;;
   run) do_run ;;

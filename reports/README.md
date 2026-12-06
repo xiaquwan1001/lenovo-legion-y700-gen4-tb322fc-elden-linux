@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1180
+- 报告总数：1181
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -22,8 +22,8 @@
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
 | `device` | 17 | `device-reboot-verify-20261205.md` |
 | `limbus` | 17 | `limbus-appsealing-howto-20261205.md` |
+| `atl` | 15 | `atl-opensles-real-r27-20261206.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
-| `atl` | 14 | `atl-audio-matrix-r26-20261205.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `doc` | 13 | `doc-trim4-20261205.md` |
 | `mail` | 13 | `mail-round-20261206.md` |
@@ -767,6 +767,24 @@
 - `limbus-syscall-20261129.md` — Limbus AppSealing 判据「系统调用层」取证（内核 kprobe 观测，2026-11-29，设备 lane H）
 - `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
 
+## `atl`（15）
+
+- `atl-opensles-real-r27-20261206.md` — T107 续做：真库 `libOpenSLES.so.1` 在沙箱档也 `5-window ran_ok` + **audible**（2026-12-06 第二十七轮 lane d）
+- `atl-audio-matrix-r26-20261205.md` — ATL 音频判据常态化 + MediaCodec 缺口取证（2026-12-05 第二十六轮 lane c）—— T105 能力面 #5/#8
+- `atl-audio-r23-20261205.md` — ATL 音频「出声」机判（2026-12-05，第二十三轮 lane c）——T105 能力面 #5
+- `atl-audio-r24-20261205.md` — ATL 音频「真出声」第二轮：OpenSLES shim 升级为真实现 + probe 阻塞点定因（2026-12-05，第二十四轮 lane b）——T105 能力面 #5 / T107 余项
+- `atl-capability-r22-20261205.md` — ATL 能力面（2026-12-05，第二十二轮 lane b）——矩阵 + 一处真实缺口落地：shim 边界守卫
+- `atl-default-arch-20261205.md` — ATL 默认档：`native_window.c` 两 hunk 校验落地 + 5 枚默认档全部 `5-window`（2026-12-05，第二十轮 lane b）
+- `atl-gles-surface-20261205.md` — ATL 真墙②（GLES/SurfaceView）：判据假阳性已修，gles3jni 前进到 5-window/ran_ok —— 2026-12-05 第十八轮 lane c
+- `atl-input-r25-20261205.md` — ATL 输入事件：T108「ABI 失配」前提被推翻 + 音频 probe 达到 audible（2026-12-05，第二十五轮 lane a）
+- `atl-mediacodec-gap-r26-20261205.md` — ATL MediaCodec 面缺口取证（只读，2026-12-05 第二十六轮 lane c）—— T105 能力面 #8 首次盘点
+- `atl-native-wrap-20261205.md` — ATL 真墙①：原生库 wrap/导出表（T105 §3 P2 前置，2026-12-05 第十六轮 lane d）
+- `atl-opensles-20261205.md` — ATL T107：OpenSLES 面（thin shim + 沙箱挂载 + 矩阵 + `--net` 语义），2026-12-05 第十七轮 lane a
+- `atl-opensles-standalone-20261205.md` — ATL OpenSLES：上游 `libopensles-standalone` 自编 + 与 shim 对照（2026-12-05，父代理续做）
+- `atl-p2-sandbox-20261205.md` — ATL P2：bwrap 沙箱 + `.desktop` 桌面集成（2026-12-05，第十六轮 lane c）
+- `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
+- `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
+
 ## `m1`（15）
 
 - `m1-u6-pas-dtbfw-leak-20261027.md` — U6 终审：`qcom_q6v5_pas` 的 DTB 固件在成功路径泄漏（D6 丢弃依据被推翻）
@@ -784,23 +802,6 @@
 - `m1-rebase-7.3rc7-execution-20261013.md` — M1 重基到 7.3-rc7：解冲突与系列完成执行报告（2026-10-13）
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
-
-## `atl`（14）
-
-- `atl-audio-matrix-r26-20261205.md` — ATL 音频判据常态化 + MediaCodec 缺口取证（2026-12-05 第二十六轮 lane c）—— T105 能力面 #5/#8
-- `atl-audio-r23-20261205.md` — ATL 音频「出声」机判（2026-12-05，第二十三轮 lane c）——T105 能力面 #5
-- `atl-audio-r24-20261205.md` — ATL 音频「真出声」第二轮：OpenSLES shim 升级为真实现 + probe 阻塞点定因（2026-12-05，第二十四轮 lane b）——T105 能力面 #5 / T107 余项
-- `atl-capability-r22-20261205.md` — ATL 能力面（2026-12-05，第二十二轮 lane b）——矩阵 + 一处真实缺口落地：shim 边界守卫
-- `atl-default-arch-20261205.md` — ATL 默认档：`native_window.c` 两 hunk 校验落地 + 5 枚默认档全部 `5-window`（2026-12-05，第二十轮 lane b）
-- `atl-gles-surface-20261205.md` — ATL 真墙②（GLES/SurfaceView）：判据假阳性已修，gles3jni 前进到 5-window/ran_ok —— 2026-12-05 第十八轮 lane c
-- `atl-input-r25-20261205.md` — ATL 输入事件：T108「ABI 失配」前提被推翻 + 音频 probe 达到 audible（2026-12-05，第二十五轮 lane a）
-- `atl-mediacodec-gap-r26-20261205.md` — ATL MediaCodec 面缺口取证（只读，2026-12-05 第二十六轮 lane c）—— T105 能力面 #8 首次盘点
-- `atl-native-wrap-20261205.md` — ATL 真墙①：原生库 wrap/导出表（T105 §3 P2 前置，2026-12-05 第十六轮 lane d）
-- `atl-opensles-20261205.md` — ATL T107：OpenSLES 面（thin shim + 沙箱挂载 + 矩阵 + `--net` 语义），2026-12-05 第十七轮 lane a
-- `atl-opensles-standalone-20261205.md` — ATL OpenSLES：上游 `libopensles-standalone` 自编 + 与 shim 对照（2026-12-05，父代理续做）
-- `atl-p2-sandbox-20261205.md` — ATL P2：bwrap 沙箱 + `.desktop` 桌面集成（2026-12-05，第十六轮 lane c）
-- `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
-- `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
 
 ## `ime`（14）
 

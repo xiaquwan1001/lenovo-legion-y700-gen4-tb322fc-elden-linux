@@ -542,6 +542,14 @@ while [ $# -gt 0 ]; do
   esac
 done
 
+# 相对路径要在这里就地绝对化（2026-12-06 实测缺陷）：OUT_ROOT / APK 都会被塞进 bwrap 的
+# --bind 参数与 APP_DATA 路径；给相对路径时内层（工作目录可能不同）会在
+# "can't create app data dir …" 上失败，而报错文本完全看不出是相对路径的锅。
+case "$OUT_ROOT" in /*) ;; *) OUT_ROOT="$PWD/$OUT_ROOT" ;; esac
+if [ -n "${APK:-}" ]; then
+	case "$APK" in /*) ;; *) APK="$PWD/$APK" ;; esac
+fi
+
 # 内层需要的库路径（见 reports/t105-atl-p0-20261204.md §6.1）。
 # 第四段 java/dex/…/natives 是必需的：ATL 二进制的 RUNPATH 硬编码了构建时的前缀
 # （reports/atl-native-wrap-20261205.md §6），换前缀（如 atl-wrap-20261205）时 RUNPATH 指向不存在的路径，

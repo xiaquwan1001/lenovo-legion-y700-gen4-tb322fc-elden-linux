@@ -13,7 +13,7 @@ fail() { echo "  FAIL: $*"; RC=1; }
 ok()   { echo "  ok:   $*"; }
 skip() { echo "  SKIP: $*"; }
 
-LANES="a b c"
+LANES="a b c d"
 
 # ---------------------------------------------------------------- lane a: G1-39 黑洞判据
 lane_a() {
@@ -112,16 +112,48 @@ lane_c() {
 	else
 		fail "C2 缺 scripts/round-gate-split.sh"
 	fi
-	local list
+	local list want
+	want=$(printf '%s\n' $LANES | tr '\n' ' ')
 	list=$([ -x "$self/gate.sh" ] && bash "$self/gate.sh" --list 2>/dev/null | tr '\n' ' ')
-	if [ "$(echo "$list" | tr -s ' ')" = "a b c " ]; then
-		ok "C3 薄调度器 --list = a b c"
+	if [ "$(echo "$list" | tr -s ' ')" = "$(echo "$want" | tr -s ' ')" ]; then
+		ok "C3 薄调度器 --list = $LANES"
 	else
-		fail "C3 薄调度器 --list 异常（'$list'）"
+		fail "C3 薄调度器 --list 异常（'$list'，期望 '$want'）"
 	fi
-	local n
+	local n nwant
+	nwant=$(printf '%s\n' $LANES | grep -c .)
 	n=$(find "$self/gates" -maxdepth 1 -type f -name '*.sh' ! -name '_common.sh' 2>/dev/null | wc -l | tr -d ' ')
-	[ "$n" = 3 ] && ok "C4 gates/ 下 3 个 lane 入口" || fail "C4 gates/ 下 $n 个入口（应为 3）"
+	[ "$n" = "$nwant" ] && ok "C4 gates/ 下 $n 个 lane 入口（= LANES 数）" || fail "C4 gates/ 下 $n 个入口（应为 $nwant）"
 }
 
 
+
+# ---------------------------------------------------------------- lane d: T107 真库 OpenSLES 出声（idle 轮追加）
+lane_d() {
+	echo "== lane d: T107 真库 libOpenSLES 沙箱档 ran_ok + audible =="
+	local rpt=reports/atl-opensles-real-r27-20261206.md
+	[ -s "$rpt" ] && ok "D1 报告落盘（$rpt，$(wc -c <"$rpt") B）" || fail "D1 缺报告 $rpt"
+	[ -x scripts/atl-audio-probe.sh ] && ok "D2 atl-audio-probe.sh 有可执行位" || fail "D2 atl-audio-probe.sh 缺 +x（文档里的用法会 Permission denied）"
+	if timeout -k 10 180 bash scripts/atl-sandbox.sh --self-test >/tmp/g27d-sb.log 2>&1; then
+		ok "D3 atl-sandbox.sh --self-test rc=0（$(tail -1 /tmp/g27d-sb.log)）"
+	else
+		fail "D3 atl-sandbox.sh --self-test 非 0（/tmp/g27d-sb.log）"
+	fi
+	if timeout -k 10 240 bash scripts/atl-audio-probe.sh --self-test >/tmp/g27d-ap.log 2>&1; then
+		ok "D4 atl-audio-probe.sh --self-test rc=0（判据有牙：静音⇒silent / 正弦⇒audible）"
+	else
+		fail "D4 atl-audio-probe.sh --self-test 非 0（/tmp/g27d-ap.log）"
+	fi
+	local pair apk verdict stage
+	for pair in "real-lib:out/atl-audio-r27-real-opensles-c" "shim:out/atl-audio-r27-shimbase"; do
+		apk=${pair%%:*}; dir=${pair#*:}
+		# verdict.tsv 是**转义**写法（字面 `verdict\taudible`，不是真 tab）——2026-12-06 实测
+		verdict=$(sed -n 's/^verdict\\taudible$/audible/p' "$dir/ndk_sample_endless_tunnel/verdict.tsv" 2>/dev/null)
+		stage=$(awk -F'\t' 'NR==2{print $2"/"$3}' "$dir/ndk_sample_endless_tunnel-sandbox/ndk_sample_endless_tunnel/stages.tsv" 2>/dev/null)
+		if [ "$verdict" = audible ] && [ "$stage" = "5-window/ran_ok" ]; then
+			ok "D5 $apk 档：stage=$stage verdict=$verdict"
+		else
+			fail "D5 $apk 档读数不符（stage='${stage:-缺}' verdict='${verdict:-缺}'；期望 5-window/ran_ok + audible）"
+		fi
+	done
+}
