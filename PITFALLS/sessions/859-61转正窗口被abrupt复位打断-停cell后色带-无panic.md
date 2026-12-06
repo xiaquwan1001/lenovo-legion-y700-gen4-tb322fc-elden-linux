@@ -32,3 +32,10 @@
 - 窗口脚本自身也要防：前置判据依赖的探针必须在**前置之前**下发（本轮 v1 把 `device-ctl put` 放在前置之后，导致 `release` 读空、
   误判「不在 55」并触发一次无谓回滚；v2 已修）。回滚只在 `APPLIED=1` 后执行。
 - 色带这个观测要写进以后所有「61 上机」记录：它是复位前的唯一现场特征。
+
+## 追加（同日 16:5x 判别实验 + 重跑结果）
+
+- 对照（全部 55 健康态、零文件改动）：只停 cell ×3、停 cell+停 droidloomd、先 push 1.3 GB 物料（/tmp tmpfs）再停 cell
+  ⇒ **0 复位**（`out/droidloom-r35-20261206/stopcell/`）。串口里同样的 `powerctl_shutdown_time_ms` + `loop3` 卸载之后正常继续。
+- 随即完整重跑 61 转正窗口：apply rc=0、四组判据 **14/14 PASS**、3 次 cell 重启全绿、回滚 55 成功，**boot_id 全程不变**（`reports/droidloom-61-promotion-batch1-20261206.md`）。
+- 结论修正：16:13 那次复位**不可复现**，不再阻塞 61 上机；按间歇性/硬件面挂账（证据已交 hw-stability）。以后 61 上机仍带 boot_id 守卫 + 串口切片。

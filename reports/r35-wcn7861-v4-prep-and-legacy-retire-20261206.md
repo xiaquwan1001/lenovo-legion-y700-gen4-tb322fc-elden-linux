@@ -44,7 +44,7 @@
 - 机检：doctor §48 新增 **A7**（守卫在位 + 摘掉守卫必须判红）；§48 全绿 13 项
 - 索引：`scripts/README.md` 三行标「已退役」（手改三行；生成器引用计数按设计允许漂移，`--check` 仍 rc=0）
 
-## 3. 61 转正评估：窗口已建、判据已定义，执行被设备复位打断
+## 3. 61 转正评估：窗口已建、判据已定义（第一次执行被复位打断，重跑 14/14 PASS）
 
 产物 `out/droidloom-r35-20261206/`：`window.sh`（探针先下发 / `APPLIED` 守卫 / boot_id 守卫 / 串口切片 / 必回滚）、
 `probe.sh`、55 基线读数（`acc55-audio` PASS tone 5456.3 / silent 0.0；`acc55-ime` PASS；
@@ -53,7 +53,7 @@
 判据（与 55 同口径）：audio = `acceptance-automation.sh audio`；ime = `acceptance-automation.sh ime`；
 camera = `cam --capture=5` rc=0 且 `Exposure` 行 ≥20；persist = 3 次 cell 重启（init pid 变化 + adb=1 + `diff-recipe rc=0`）。
 
-## 4. 设备事件：apply 启动 20 s 内整机 abrupt 复位（用户看到色带）→ 评估暂停（PITFALLS #859）
+## 4. 设备事件：apply 启动 20 s 内整机 abrupt 复位（用户看到色带）→ 判别实验 6 组 0 复现 → 重跑 PASS（PITFALLS #859）
 
 时间线（设备本地 CST）：`16:13:17` apply 启动（第一步 `stop_all`）→ 串口 16:13:46 cell `init: powerctl_shutdown_time_ms:3308:0`
 → `16:13:47 serial closed` → `16:14:20 serial open`（回来，boot_id `8e4e77db-…`，55 态健康：cell.json 51、adb=1、failed=0）。
@@ -64,11 +64,16 @@ host 内核在这段里没有任何输出（cell 日志占满），符合「硬�
 已按硬性规则 12 上交证据：`~/hw-stability/evidence/inbox/20261206-y700-elden-abrupt-reset-color-bands/`（MANIFEST + 串口切片 ×3 + journal + dmesg + 复位后锁屏截图 + 现场日志）。
 判别实验（需用户在场）：55 健康态**只** `systemctl --user stop droidloom.service`，不换文件，看色带/复位是否复现 ⇒ 区分「droidloom 停 cell 的显示面」 vs 「硬件/间歇」。
 
+**判别实验（2026-12-06 16:40–16:47，全部 55 态、零文件改动）**：只停 cell ×3、停 cell→停 droidloomd（嵌套合成器退出）、
+先 push 物料（/tmp tmpfs 1.3 GB）再停 cell ⇒ **全部 0 复位**（`out/droidloom-r35-20261206/stopcell/`）。
+随后完整重跑窗口：apply rc=0、四组判据 **14/14 PASS**、3 次 cell 重启全绿、回滚 55 成功、**boot_id 全程不变**
+⇒ 16:13 那次不可复现，按间歇性/硬件面挂账（证据见上），不阻塞 61 上机（明细 `reports/droidloom-61-promotion-batch1-20261206.md`）。
+
 窗口脚本本轮另修了自己的缺陷：前置判据依赖的探针原本在**前置之后**下发（`release` 读空 ⇒ 误判不在 55 并触发一次无谓回滚）；
 现改为先下发探针，且回滚只在 `APPLIED=1` 后执行。
 
 ## 5. 剩余项（给下一个会话 / 人）
 
-1. **61 转正评估**（handoff 项 2）＝ **人工门**（需用户在场做上面那条判别实验后才重跑窗口）；持久性里的「1 次主机重启」也不适合无人值守。
+1. **61 转正裁决**（handoff 项 2）＝ **人工门**：本批 14/14 已过，余「改默认版本=61」（产品决定）与「1 次主机重启后仍 ready」（需计划内重启）。
 2. 机器人评审按用户 12-06 裁定：同一系列 ≥30 min（`--cache-ttl 1800`），只扫 `logs/sent-*` 或 SENT.md 的真投系列。
 3. wcn7861 v4 的**发送**与**回信** = 人工门（v3 冻结 + #847 频率门；回信 To/Cc 必须带三个列表）。
