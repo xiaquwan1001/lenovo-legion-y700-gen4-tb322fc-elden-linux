@@ -90,6 +90,23 @@ AppliedDenialEvent   54 ～55: FormatFeedback(1) Configure(2) Density(3) Keyboar
 
 `RefreshRates` 在 `DenialMessage` 里是**中段插入**（不是追加），这就是「尺寸不变、判别值整体位移」的成因；`AppliedDenialEvent` 同理。二进制侧：61 `apply_event` 的判别表覆盖 `0..=0x14`（`cmp x9,#0x9` / `sub x10,x9,#0xa; cmp #0x7` / `sub x10,x9,#0x12; cmp #0x2`），55 只覆盖 `0..=0x10`（`sub x10,x9,#0x5; cmp #0xb`）。
 
+## 4.5 适用范围（**别外推**）
+
+本轮机制只解释**混装**档，不能外推到「61 lib64 自身自洽」的档：
+
+| 档（`out/droidloom-r28-20261206/generations.tsv`） | 是否有「解码侧 vs match 侧不同编译」 | 本轮机制能否解释 |
+|---|---|---|
+| x11 = 55 树 + 61 composer **对**（aidl+composer） | **有**：`libdroidloom_denial_ipc/denial_protocol` 仍是 55（解码侧） | **能** |
+| x12 = 55 树 + 只叠 61 composer | **有**：aidl 55 解码、composer 61 match | **能** |
+| x7 = 61 lib64 全集（bin/framework 55） | 无（100% 61 自洽） | **不能** ⇒ 另一问题，未解 |
+| x10 = 55 树 + 61 的 7 个 droidloom dylib + libgui | 无（7 件里含 denial_ipc/denial_protocol 61） | **不能** ⇒ 同一未解问题 |
+| 061-full | 无 | **不能** ⇒ 同一未解问题 |
+
+解码侧证据：`libdroidloom_composer_aidl.dylib.so` 的 `DT_NEEDED` 里有 `libdroidloom_denial_ipc.dylib.so`（55/61 两份都是这 10 条、逐字相同），
+`DenialMessage` 由协议件解出后**按引用**穿过 aidl 交给 composer 的 `apply_event`（§4 源码行号）。所以只要 denial_ipc/protocol 与 composer 不是同一次编译，位移就成立。
+
+⇒ T104 若要继续 61 升级，问题是**两个**：(a) 混装档 = 本轮已解（必须整组换）；(b) 61 lib64 自洽档仍 FAIL = 本轮未解，需在机取证（`journalctl --user -u droidloom*` 与 AIDL `getDisplayConfigs` 调用侧），口径上与 (a) 分开记。
+
 ## 5. 对 T104 下一步 1 / 3 的正式答复
 
 > 问 1：61 是否读 55 路径永不写入的字段偏移？
