@@ -73,7 +73,7 @@ BASE_TAGS="v7.3.6-base v7.3.6"   # 顺序回退；--base 显式给时只试一�
 RECEIPT_DIR="$REPO/reports/artifacts/send-preflight"
 
 SELF_TEST=0
-SERIES="" NAME="" TREE="" BASE="" SEND_SH="" NO_RCPT=0 ALLOW_VERBOSE=""
+SERIES="" NAME="" TREE="" ORIG_TREE="" BASE="" SEND_SH="" NO_RCPT=0 ALLOW_VERBOSE=""
 BLOB_DRIFT=0 BLOB_DRIFT_STRICT=0
 DRIFT_CHECK="$REPO/scripts/upstream-blob-drift.sh"
 declare -a PATCHES=()
@@ -84,7 +84,7 @@ while [ $# -gt 0 ]; do
     --series) SERIES="${2:?}"; shift 2;;
     --patch) PATCHES+=("${2:?}"); shift 2;;
     --name) NAME="${2:?}"; shift 2;;
-    --tree) TREE="${2:?}"; shift 2;;
+    --tree) TREE="${2:?}"; ORIG_TREE="$TREE"; shift 2;;
     --base) BASE="${2:?}"; shift 2;;
     --send-sh) SEND_SH="${2:?}"; shift 2;;
     --no-rcpt) NO_RCPT=1; shift;;
@@ -239,6 +239,17 @@ fi
 if [ -n "$BASE" ] && [ "$TREE_FROM_BASELINE" = 0 ]; then BASE_TAGS="$BASE"; fi
 if [ "$TREE_FROM_BASELINE" = 1 ]; then
   : # BASE_TAG/RESET_REF 已在推导段定好（本地树的 HEAD，不在 PRISTINE_SRC 里解析）
+elif [ -n "$TREE" ] && [ "$TREE" != "$PRISTINE_SRC" ]; then
+  # 显式 --tree：tag/ref 必须**在该树里**解析（2026-12-06 修：此前不论 --tree 一律在 PRISTINE_SRC
+  # 里找 tag ⇒ 给别的树（如 qcom for-next）时恒 `cannot resolve baseline tag(s)` rc=2，
+  # 也就是说「用显式树做 preflight」这条路根本走不通，只能等别名映射（见 T103 只修了 BASELINE 分支）。
+  BASE_TAG=""
+  for t in $BASE_TAGS; do
+    if git -C "$TREE" rev-parse -q --verify "${t}^{commit}" >/dev/null 2>&1; then BASE_TAG=$t; break; fi
+  done
+  [ -n "$BASE_TAG" ] || { echo "cannot resolve baseline tag(s) [$BASE_TAGS] in --tree $TREE" >&2; exit 2; }
+  RESET_REF=$(git -C "$TREE" rev-parse -q --verify "${BASE_TAG}^{commit}")
+  BASELINE_SOURCE="显式 --tree $TREE @ ${BASE_TAG} (${RESET_REF})"
 else
   BASE_TAG=""
   for t in $BASE_TAGS; do
@@ -257,6 +268,16 @@ if [ ! -d "$APPLY_WT" ]; then
   fi
 fi
 if [ -z "$TREE" ]; then TREE=$APPLY_WT; fi
+# 外部 --tree 必须是干净的（2026-12-06）：脏树上的 apply --check 会被上一轮残留骗成假红，
+# 而「真应用」再往上叠会污染用户的树 ⇒ 拒跑，让人先处理。
+if [ -n "$ORIG_TREE" ] && [ "$TREE" = "$ORIG_TREE" ]; then
+  _dirty=$(git -C "$TREE" status --porcelain 2>/dev/null | wc -l)
+  if [ "${_dirty:-0}" -ne 0 ]; then
+    echo "external --tree is not clean ($_dirty paths): $TREE" >&2
+    echo "  preflight 会在这里真 apply；脏树既会假红也会被写脏 ⇒ 先 git -C $TREE checkout -- . / stash 再跑" >&2
+    exit 2
+  fi
+fi
 CHECKPATCH="$TREE/scripts/checkpatch.pl"
 [ -f "$CHECKPATCH" ] || { echo "checkpatch.pl not found in $TREE" >&2; exit 2; }
 
@@ -409,8 +430,22 @@ if [ "${#APPLIED[@]}" -gt 0 ]; then
       printf '%s\n' "[warn] G1 回退后 tree 不干净" >> "$RECEIPT"
     fi
   else
-    say "[warn] G1 累积回退跳过：$TREE 不是本脚本自建的缓存 worktree ⇒ 请手查残留（已真应用 ${#APPLIED[@]} 枚）"
-    printf '%s\n' "[warn] G1 累积回退跳过（外部 tree）" >> "$RECEIPT"
+    # 外部 --tree（用户显式指定）：不能 reset --hard（会误删用户树里的东西）⇒ 只回退**本脚本 apply 过的路径**。
+    # 2026-12-06 修：此前只 warn「请手查残留」，实测把补丁真留在 qcom-for-next 树上 ⇒ 下一轮 G1 直接 FAIL。
+    _revert=0
+    for _p in "${APPLIED[@]}"; do
+      while IFS= read -r _f; do
+        [ -n "$_f" ] || continue
+        git -C "$TREE" checkout -q -- "$_f" 2>/dev/null && _revert=$((_revert + 1))
+      done < <(sed -n 's|^+++ b/\(.*\)$|\1|p' "$_p" 2>/dev/null | grep -v '^/dev/null$')
+    done
+    _left=$(git -C "$TREE" status --porcelain 2>/dev/null | wc -l)
+    if [ "${_left:-0}" -eq 0 ]; then
+      say "[ok]   G1 外部 tree 回退完成（$_revert 个路径已 checkout 回 pristine）"
+    else
+      say "[warn] G1 外部 tree 回退后仍有 $_left 项未回退（可能含系列新建的文件，见 git status）"
+      printf '%s\n' "[warn] G1 外部 tree 回退后仍不干净（$_left 项）" >> "$RECEIPT"
+    fi
   fi
 fi
 

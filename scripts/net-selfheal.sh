@@ -142,10 +142,39 @@ ensure_mtu_probing() {
 	}
 }
 
+# ---------------------------------------------------------------- 5. 恒在（重启/换网后仍生效）
+# 2026-12-06 实测反例：`net-selfheal.service` 在 NM 激活 wlan0 **之前**跑完（problems=0），
+# 而 NM 之后才把 wlan0 拉起来 ⇒ 那次 `ensure_pmtu()` 看不到 UP 的 wlan0、静默返回，
+# wlan0 实际停在 **1500**，`--check` rc=1。openrc 的 `local` 载荷同理靠不住。
+# 修法 = 装一个 NetworkManager dispatcher（每次 wlan 起来/换网都跑一次本脚本），并把它纳入 --check。
+NM_DISPATCHER=/etc/NetworkManager/dispatcher.d/50-net-selfheal
+SELF_PATH=${SELF_PATH:-/usr/local/sbin/net-selfheal.sh}
+ensure_nm_dispatcher() {
+	[ -d /etc/NetworkManager/dispatcher.d ] || return 0   # 无 NM 的发行版跳过（openrc 走 local 载荷）
+	if [ ! -x "$NM_DISPATCHER" ]; then
+		report "$NM_DISPATCHER 缺失（NM 在 net-selfheal 之后才拉起 wlan0 ⇒ MTU 会停在 1500）"
+		[ "$CHECK_ONLY" = 1 ] && return 0
+		cat >"$NM_DISPATCHER" <<-EOS
+		#!/bin/sh
+		# elden (TB322FC) — G1-39：wlan 起来/换网后重跑自愈（否则 boot 顺序会让 MTU 停在 1500）
+		# 生成者 = scripts/net-selfheal.sh（幂等），判据 = net-selfheal.sh --check rc=0
+		case "\$1:\$2" in
+		wlan*:up|wlan*:dhcp4-change|wlan*:connectivity-change) ;;
+		*) exit 0 ;;
+		esac
+		[ -x "$SELF_PATH" ] || exit 0
+		exec "$SELF_PATH" >/dev/null 2>&1
+		EOS
+		chmod 755 "$NM_DISPATCHER" &&
+			log "已装 $NM_DISPATCHER（wlan up/dhcp4-change 时重跑自愈）"
+	fi
+}
+
 heal_zero_configs
 ensure_ca_bundle
 ensure_pmtu
 ensure_mtu_probing
+ensure_nm_dispatcher
 
 log "done, problems=$problems"
 [ "$CHECK_ONLY" = 1 ] && exit "$problems"

@@ -1,0 +1,9 @@
+# G1-39 r36 PMTU 黑洞实验室的跑场（宿主无 root 时用 rootless podman --privileged 拿 CAP_NET_ADMIN）
+# 构建：podman build --network=host -t elden-mtulab-deb:r36 -f scripts/lab/Containerfile.mtulab-deb scripts/lab
+# 为什么 Debian trixie：要 OpenSSL 3.5+（默认曲线组 X25519MLKEM768，ClientHello ~1470 B = 现场同款）
+FROM debian:trixie
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update >/dev/null && apt-get install -y --no-install-recommends \
+    openssl iproute2 nftables tcpdump netcat-openbsd iputils-ping ethtool \
+    bash coreutils procps ca-certificates >/dev/null && \
+    apt-get clean && rm -rf /var/lib/apt/lists/*

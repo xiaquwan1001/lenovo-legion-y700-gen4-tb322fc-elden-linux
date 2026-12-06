@@ -17,6 +17,8 @@ wired out on this board.
 
 Reported against v9 2/2: "missing vin*-supply properties on pmic@2f for
 active LDOs".
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
  arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 13 ++++++++++---
  1 file changed, 10 insertions(+), 3 deletions(-)

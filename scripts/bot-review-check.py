@@ -63,8 +63,12 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LORE = "https://lore.kernel.org/all/%s/t.mbox.gz"
+LORE_MIN_INTERVAL = 0.0     # lore 请求最小间隔（秒）；main() 按 --lore-min-interval 设
+_LAST_NET = [0.0]
 PATCHWORK = "https://patchwork.kernel.org/api/1.2"
 PW_PER_PAGE = 100
 RATE_RE = re.compile(r"^\s*[-*]\s*\[(High|Medium|Low)\]\s*(.+)$", re.M)
@@ -115,6 +119,11 @@ def net_get(url):
     body 字节逐位保留（body.endswith(b"\\n") 时也只是多剥掉 curl 自己加的那个分隔换行）。
     拿不到码（rc!=0 且无 -w 输出等）就不写 http code，不编造。
     """
+    if LORE_MIN_INTERVAL > 0:
+        gap = LORE_MIN_INTERVAL - (time.monotonic() - _LAST_NET[0])
+        if gap > 0:
+            time.sleep(gap)
+        _LAST_NET[0] = time.monotonic()
     r = subprocess.run(["curl", "-sS", "-A", "pi/1", "--max-time", "60",
                         "-w", "\\n%{http_code}", url], capture_output=True)
     body, code = r.stdout, ""
@@ -167,12 +176,19 @@ def mbox_bytes(blob):
         return blob
 
 
-def patch_mids(series_dir):
-    """MIDs 的三个来源（按可靠性排序，全部实查）：
+def patch_mids(series_dir, sent_records=None):
+    """MIDs 的四个来源（按可靠性排序，全部实查）：
 
     1. `logs/sent-*.txt` —— `git send-email` 的真发记录（**最可靠**：记的是实际发出去的 MID）；
     2. `SENT.md` / `*.md` 里手记的 MID；
-    3. `.patch` 自带 `Message-ID:`（仅当补丁是 `git format-patch --thread` 带出来的）。
+    3. `.patch` 自带 `Message-ID:`（仅当补丁是 `git format-patch --thread` 带出来的）；
+    4. **仓内真发记录反查**（`sent_records` = `sent_record_candidates()` 的结果）：
+       我们的投递记录有一部分只落在 `out/mail-*/…`（`SENT.md` / `ping-*.txt` / `logs/*.txt`），
+       系列目录里既没有 `sent-*` 也没有 `.md` MID ⇒ 2026-12-06 全扫 41 个系列恒「未核」（rc=2）。
+       **候选 ≠ 归属**：第 4 源的每一条都必须再由 `confirm_attribution()` 过 lore 的 Subject 比对
+       （判据 a 定位 / b 确认 / c 取不到就不归属），本函数只负责把它们并进 MID 列表，
+       并把来源标成 `sent-record:<出处>` 供调用方识别。不给 `sent_records` 时这一源不启用
+       （patchwork 反查路径要的是**纯本地** MID 集合，见 `patchwork_scan(local_mids=…)`）。
     为什么不能只看 3：我们的 .patch 是 format-patch 裸件，**没有 Message-ID**（发送时才生成），
     2026-12-02 实测 ⇒ 只用 3 会得到 0 个 MID 并静默输出「没有机器人回复」（假绿）。
     """
@@ -203,7 +219,261 @@ def patch_mids(series_dir):
             m = MID_RE.search(f.read(4000))
         if m:
             add(fn, m.group(1))
+    for mid, loc in sent_records or ():
+        add(SENT_REC_SRC + ":" + loc, mid)
     return mids
+
+
+SENT_REC_SRC = "sent-record"
+# 真发记录里的 Message-ID 两种实际形态：`<…@mail.ustc.edu.cn>`（SENT.md 表格里）与裸串（logs 里）。
+# 尖括号形态要求 local part 里**带数字**：`<xiaqinghuan@mail.ustc.edu.cn>` 是收件人地址、
+# 不是 Message-ID（2026-12-06 实测混进来 40 余条，全会变成 404 请求）。
+SENT_MID_RE = re.compile(r"<((?=[^<>\s@]*[0-9])[^<>\s@]+@mail\.ustc\.edu\.cn)>"
+                         r"|\b([0-9]{8,14}\.[0-9]+-[0-9]+-xiaqinghuan@mail\.ustc\.edu\.cn)\b")
+SUBJECT_NGRAM = 3          # 判据 a/b 都要求「≥3 个连续词」
+SUBJECT_COVER = 0.8        # 判据 b 的弱形态：公共词序列还要覆盖较短一方 ≥80% 的词
+SENT_MIDS_HEADER = "# 列（TAB）：系列目录<TAB>Message-ID<TAB>归属依据<TAB>核查日期"
+SENT_MID_NEG_TTL_DAYS = 7  # 负缓存（依据 c:…）的重试窗口，过期后重新反查
+_SUBJ_CORPUS = {}
+
+
+def norm_subject(subject):
+    """把 Subject 归一成可做词面对比的形式（去 `Re:`/`[PATCH vN M/N]`/`(was: …)`、统一小写标点）。"""
+    s = re.sub(r"(?i)^\s*re\s*:\s*", "", subject.strip())
+    s = re.sub(r"\[[^\]]*\]", " ", s)
+    s = re.sub(r"(?i)\(was:.*?\)", " ", s)
+    return " ".join(re.sub(r"[^0-9a-z]+", " ", s.lower()).split())
+
+
+def series_subjects(series_dir):
+    """该系列每一枚 `.patch` 的 Subject（归一后；含 cover letter）。"""
+    out = []
+    try:
+        names = sorted(os.listdir(series_dir))
+    except OSError:
+        return out
+    for fn in names:
+        if not fn.endswith(".patch"):
+            continue
+        with open(os.path.join(series_dir, fn), encoding="utf-8", errors="replace") as f:
+            head = f.read(4000)
+        m = SUBJ_RE.search(head)
+        if m:
+            out.append(norm_subject(m.group(1)))
+    return out
+
+
+def subject_ngrams(subjects, n=SUBJECT_NGRAM):
+    grams = set()
+    for s in subjects:
+        w = s.split()
+        for i in range(len(w) - n + 1):
+            grams.add(" ".join(w[i:i + n]))
+    return grams
+
+
+def distinctive_grams(series_dir):
+    """该系列 Subject 里**只属于它自己**的 3 词片段。
+
+    为什么要按兄弟系列的文档频率过滤：`arm64 dts qcom` / `qcom sm8750` 这类片段在同目录几乎所有
+    板级系列里都有，拿它当定位词会把上百条无关 MID 拉进来（2026-12-06 实测：m3-dwc3 与 m2 互相污染）。
+    过滤后判据 c 仍会拒掉误捕，但候选数从 ~500 降到 ~110（= 请求数），这是「宁缺勿错」的成本下限。
+    """
+    parent = os.path.dirname(os.path.abspath(series_dir))
+    if parent not in _SUBJ_CORPUS:
+        df = {}
+        try:
+            sibs = sorted(os.listdir(parent))
+        except OSError:
+            sibs = []
+        for d in sibs:
+            p = os.path.join(parent, d)
+            if os.path.isdir(p):
+                for g in subject_ngrams(series_subjects(p)):
+                    df[g] = df.get(g, 0) + 1
+        _SUBJ_CORPUS[parent] = df
+    df = _SUBJ_CORPUS[parent]
+    return {g for g in subject_ngrams(series_subjects(series_dir)) if df.get(g, 0) <= 1}
+
+
+def sent_record_files(repo):
+    """仓内真发记录文件（纯本地读）：`out/mail-*/**` 的 md/txt/log/json + `out/*/SENT.md`。"""
+    out_dir = os.path.join(repo, "out")
+    if not os.path.isdir(out_dir):
+        return []
+    files = []
+    for d in sorted(os.listdir(out_dir)):
+        p = os.path.join(out_dir, d)
+        if not os.path.isdir(p):
+            continue
+        if d.startswith("mail-"):
+            for root, _dirs, fns in os.walk(p):
+                for fn in sorted(fns):
+                    if fn.endswith((".md", ".txt", ".log", ".json")):
+                        files.append(os.path.join(root, fn))
+        elif os.path.exists(os.path.join(p, "SENT.md")):
+            files.append(os.path.join(p, "SENT.md"))
+    return files
+
+
+def build_sent_record_index(targets, files, window=10):
+    """一次扫完真发记录，给每个目标系列捞**候选** MID（判据 a，纯本地，不联网）。
+
+    判据 a：MID 所在行 ±`window` 行内出现 (i) 该系列目录名，或 (ii) 该系列补丁 Subject 的
+    3 连续词片段（且该片段只属于本系列）。候选 ≠ 归属 —— 归属必须过 `confirm_attribution()`。
+    返回 {系列目录: [(mid, "出处:行"), …]}（去重、保序）。
+    """
+    names = {os.path.basename(t.rstrip("/")): t for t in targets}
+    gram2series = {}
+    for t in targets:
+        for g in distinctive_grams(t):
+            gram2series.setdefault(g, set()).add(t)
+    index = {t: [] for t in targets}
+    seen = {t: set() for t in targets}
+    for path in files:
+        try:
+            with open(path, encoding="utf-8", errors="replace") as f:
+                lines = f.read().splitlines()
+        except OSError:
+            continue
+        mid_at = {}
+        for i, line in enumerate(lines):
+            found = [m.group(1) or m.group(2) for m in SENT_MID_RE.finditer(line)]
+            if found:
+                mid_at[i] = found
+        if not mid_at:
+            continue
+        for i, line in enumerate(lines):
+            low = line.lower()
+            hit = {s for n, s in names.items() if n in low}
+            if gram2series:
+                w = re.split(r"[^0-9a-z]+", low)
+                for k in range(len(w) - SUBJECT_NGRAM + 1):
+                    gs = gram2series.get(" ".join(w[k:k + SUBJECT_NGRAM]))
+                    if gs:
+                        hit |= gs
+            if not hit:
+                continue
+            loc = "%s:%d" % (os.path.relpath(path), i + 1)
+            for j in range(max(0, i - window), min(len(lines), i + window + 1)):
+                for mid in mid_at.get(j, ()):
+                    for s in hit:
+                        if mid in seen[s]:
+                            continue
+                        seen[s].add(mid)
+                        index[s].append((mid, loc))
+    return index
+
+
+def _longest_word_run(a, b):
+    import difflib
+    m = difflib.SequenceMatcher(a=a, b=b).find_longest_match(0, len(a), 0, len(b))
+    return a[m.a:m.a + m.size]
+
+
+def subject_match(lore_subjects, series_subjects_):
+    """判据 b：lore 线程里的 Subject 与该系列补丁 Subject 的词面命中。
+
+    只认两种形状，**都要求 ≥3 个连续词**：
+      * `equal` —— 归一后完全相等（首选，绝大多数情形都走这条）；
+      * `words:N` —— 最长连续公共词序列 N≥3 且覆盖较短一方 ≥80% 的词（`(was: …)` 那类漂移）。
+    不允许「任意 3 个词」：`arm64 dts qcom` 在所有板级系列里都有，照字面收会把 m2 的 MID 塞给
+    m3-dwc3（2026-12-06 实测）—— 这正是「禁止把任意 MID 塞给任意系列」要防的事。
+    返回 (bool, 依据 | 拒绝原因)。
+    """
+    for ls in lore_subjects:
+        if ls and ls in series_subjects_:
+            return True, "equal"
+    best = 0
+    for ls in lore_subjects:
+        lw = ls.split()
+        for ss in series_subjects_:
+            sw = ss.split()
+            if not lw or not sw:
+                continue
+            n = len(_longest_word_run(lw, sw))
+            if n > best:
+                best = n
+            if n >= SUBJECT_NGRAM and n >= SUBJECT_COVER * min(len(lw), len(sw)):
+                return True, "words:%d" % n
+    return False, "subject 不匹配（最长公共词序列 %d 词；lore=%s）" % (
+        best, (lore_subjects[0][:60] if lore_subjects else "<无 Subject>"))
+
+
+def confirm_attribution(series_dir, mid, raw):
+    """把一条候选 MID 归给该系列，或说明哪条判据没过。返回 (bool, "b:…"|"c:…")。
+
+    判据 c：线程取不到了（404/超时）—— 调用方在 fetch 那步就转成 c，这里只处理「取到了但不像」。
+    """
+    subjects = series_subjects(series_dir)
+    if not subjects:
+        return False, "c:系列没有可读的 .patch Subject（无从比对）"
+    lore = []
+    entry = None
+    for head, _body in mbox_messages(raw):
+        m = SUBJ_RE.search(head)
+        if not m:
+            continue
+        ns = norm_subject(m.group(1))
+        lore.append(ns)
+        bm = MID_RE.search(head)
+        if bm and bm.group(1) == mid:
+            entry = ns
+    if entry:
+        lore = [entry] + [x for x in lore if x != entry]
+    ok, why = subject_match(lore, subjects)
+    if ok:
+        return True, "b:" + why
+    return False, "b:" + why
+
+
+def load_sent_mids(path):
+    """读归属缓存 → [(系列, MID, 依据, 日期)]。依据以 `c:` 开头 = 上次没归成（负缓存，会过期重试）。"""
+    rows = []
+    if not path or not os.path.exists(path):
+        return rows
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            if not line.strip() or line.startswith("#"):
+                continue
+            c = line.rstrip("\n").split("\t")
+            if len(c) >= 4:
+                rows.append((c[0], c[1], c[2], c[3]))
+    return rows
+
+
+def sent_mid_state(rows, series, mid, today=None, negative_ttl_days=SENT_MID_NEG_TTL_DAYS):
+    """缓存里这条候选的既有结论：'attr'（已归属）/ 'negative'（仍在负缓存窗口内）/ None（可重查）。"""
+    today = today or datetime.date.today()
+    for s, m, ev, date in rows:
+        if s != series or m != mid:
+            continue
+        if not ev.startswith("c:"):
+            return "attr"
+        try:
+            age = (today - datetime.date.fromisoformat(date)).days
+        except ValueError:
+            return None      # 日期读不懂 ⇒ 当作可重查（宁可多请求，不拿坏行当结论）
+        if age < negative_ttl_days:
+            return "negative"
+    return None
+
+
+def append_sent_mid(path, series, mid, evidence, date=None):
+    """把一条归属结果追加进缓存（幂等：同 (系列, MID) 已有同依据行 ⇒ 不写）。返回写入行数。"""
+    if not path:
+        return 0
+    date = date or datetime.date.today().isoformat()
+    for s, m, ev, _d in load_sent_mids(path):
+        if s == series and m == mid and ev == evidence:
+            return 0
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    new = not os.path.exists(path) or os.path.getsize(path) == 0
+    with open(path, "a", encoding="utf-8") as f:
+        if new:
+            f.write(SENT_MIDS_HEADER + "\n")
+        f.write("%s\t%s\t%s\t%s\n" % (series, mid, evidence, date))
+    return 1
 
 
 def finding_key(msgid, level, text):
@@ -238,6 +508,11 @@ def comment_entries(body):
 
 def pw_http(url):
     """GET 一个 patchwork JSON 端点，返回原始字节；失败一律抛 RuntimeError（调用方转「未核」）。"""
+    if LORE_MIN_INTERVAL > 0:
+        gap = LORE_MIN_INTERVAL - (time.monotonic() - _LAST_NET[0])
+        if gap > 0:
+            time.sleep(gap)
+        _LAST_NET[0] = time.monotonic()
     r = subprocess.run(["curl", "-sS", "-A", "pi/1", "--max-time", "60", url],
                        capture_output=True)
     if r.returncode != 0 or not r.stdout:
@@ -395,7 +670,15 @@ def patchwork_scan(series_ids, submitter, done_keys, http=None, local_mids=None,
 
 def analyse(series_dir, mid, cache, done_keys, cache_ttl=0, offline=False, http=None):
     blob, src = fetch(mid, cache, cache_ttl=cache_ttl, offline=offline, http=http)
-    raw = mbox_bytes(blob)
+    return analyse_mbox(series_dir, mid, mbox_bytes(blob), src, done_keys), src
+
+
+def analyse_mbox(series_dir, mid, raw, src, done_keys):
+    """从**已取到的** mbox 字节里抽机器人结论（`scan()` 与 `analyse()` 共用）。
+
+    拆出来是为了第 4 来源：判定归属（`confirm_attribution()`）与随后的扫描必须看**同一份** mbox，
+    否则一个 MID 会被取两次（全扫一次 ≈110 条候选 × 2 = 220 次 lore 请求，2026-12-06 实测会碰 429）。
+    """
     findings = []
     series = os.path.basename(series_dir.rstrip("/"))
     for head, body in mbox_messages(raw):
@@ -436,7 +719,7 @@ def analyse(series_dir, mid, cache, done_keys, cache_ttl=0, offline=False, http=
                 "handled": key in done_keys or mid_key in done_keys,
                 "key": key, "mid_key": mid_key, "src": src,
             })
-    return findings, src
+    return findings
 
 
 def dedupe(findings):
@@ -463,38 +746,84 @@ def dedupe(findings):
     return [groups[k] for k in order]
 
 
-def scan(targets, cache, done_keys, cache_ttl=0, offline=False, http=None, err=None):
+def scan(targets, cache, done_keys, cache_ttl=0, offline=False, http=None, err=None,
+         record_files=None, sent_mids_path=None,
+         negative_ttl_days=SENT_MID_NEG_TTL_DAYS, today=None):
     """扫一批目标目录；**任何一个系列取不到 MID/线程都只记「未核」并继续**。
 
     返回 (findings, unverified, sources)。旧行为是第一个失败就 `return 2` 直接退出，
     2026-12-02 实测：`patches/upstream/ath12k-bdf-20261201` 排字母序第一 ⇒ 后面 50 个系列全未扫，
     stderr 只有一行，极易被读成「没事」。
+
+    第 4 来源（`record_files` 非空时启用）：`build_sent_record_index()` 先在 `out/` 真发记录里捞候选
+    （判据 a，本地），再逐条取线程确认 Subject（判据 b），取不到就不归属（判据 c）。
+    归属/未归属的结论都落 `sent_mids_path` 的缓存，下一轮（窗口内）不再重复反查。
     """
     err = err or sys.stderr
     findings, unverified, sources = [], [], {}
+    today = today or datetime.date.today()
 
     def note(reason, target, detail=""):
         unverified.append({"target": target, "reason": reason, "detail": detail})
         err.write("未核 %s：%s%s（不是「没有机器人回复」）\n" %
                   (target, reason, ("；" + detail) if detail else ""))
 
+    index = build_sent_record_index(targets, record_files) if record_files else {}
+    cached = load_sent_mids(sent_mids_path)
     for t in targets:
-        tmids = patch_mids(t)
+        series = os.path.basename(t.rstrip("/"))
+        tmids = patch_mids(t, sent_records=index.get(t) or [])
         if not tmids:
-            note("取不到任何 MID（没有 logs/sent-*、.patch 无 Message-ID）", t)
+            note("取不到任何 MID（系列目录无 logs/sent-*、.patch 无 Message-ID；"
+                 "`out/` 真发记录里也没有可归属的候选）", t)
             continue
+        scanned = noted = 0
+        why_not = []
         for fn, mid in tmids:
-            try:
-                f, src = analyse(t, mid, cache, done_keys,
-                                 cache_ttl=cache_ttl, offline=offline, http=http)
-            except RuntimeError as e:
-                note("取不到线程", t, "%s（%s）：%s" % (fn, mid, e))
+            is_cand = fn.startswith(SENT_REC_SRC + ":")
+            loc = fn.split(":", 1)[1] if is_cand else fn
+            # 缓存命中：已归属的直接算 MID（零请求）；负缓存窗口内的候选跳过重查
+            state = sent_mid_state(cached, series, mid, today, negative_ttl_days) if is_cand else None
+            if state == "negative":
+                why_not.append("c:%s（负缓存未过期）" % loc)
                 continue
+            try:
+                blob, src = fetch(mid, cache, cache_ttl=cache_ttl, offline=offline, http=http)
+            except RuntimeError as e:
+                if is_cand:
+                    append_sent_mid(sent_mids_path, series, mid, "c:取不到线程", today.isoformat())
+                    why_not.append("c:%s（%s）：%s" % (loc, mid, e))
+                else:
+                    note("取不到线程", t, "%s（%s）：%s" % (fn, mid, e))
+                    noted += 1
+                continue
+            raw = mbox_bytes(blob)
+            if is_cand and state != "attr":
+                ok, why = confirm_attribution(t, mid, raw)
+                if not ok:
+                    append_sent_mid(sent_mids_path, series, mid, why, today.isoformat())
+                    why_not.append("%s（%s）" % (why, loc))
+                    continue
+                if append_sent_mid(sent_mids_path, series, mid, why, today.isoformat()):
+                    err.write("[归属] %s mid=%s 依据=%s 出处=%s（记进 %s）\n"
+                              % (t, mid, why, loc, sent_mids_path))
             if src.startswith("cache"):
                 err.write("[缓存] %s mid=%s 来源=%s（--cache-ttl %s / --offline）\n"
                           % (t, mid, src, cache_ttl))
             sources[src.split("(")[0]] = sources.get(src.split("(")[0], 0) + 1
-            findings += f
+            if is_cand:
+                sources["sent-record"] = sources.get("sent-record", 0) + 1
+                if state == "attr":
+                    err.write("[归属] %s mid=%s 依据=cache 出处=%s\n" % (t, mid, loc))
+            scanned += 1
+            findings += analyse_mbox(t, mid, raw, src, done_keys)
+        if not scanned and not noted:
+            detail = ("；候选 %d 条全部没归成：%s" % (len(why_not), " ｜ ".join(why_not[:3]))) \
+                if why_not else ""
+            note("取不到任何可用 MID", t, detail)
+        elif why_not:
+            err.write("[未归属] %s 另有 %d 条候选没归成：%s\n"
+                      % (t, len(why_not), " ｜ ".join(why_not[:3])))
     return findings, unverified, sources
 
 
@@ -1216,6 +1545,120 @@ Sashiko has reviewed this 3-patch series and found no issues.
         chk("变异10 汇总行数字面 = 仅旧口径兑住 1（不是恒 0）",
             any("仅旧口径兑住 1" in s for s in sink10), sink10[-1:])
 
+    # ---- 变异11（第 4 来源：`out/` 真发记录反查）：真投过的系列必须扫得到，且不许把任意 MID 塞给它 ----
+    # 反例（2026-12-06 全扫实测）：41 个系列「取不到任何 MID」⇒ 恒未核（rc=2）；其中
+    # pstore-ram-initrd-overlap-20261116 确实投过，但记录不在 `logs/sent-*`（`logs/40-sent.txt`）⇒ 假缺口。
+    with tempfile.TemporaryDirectory() as root:
+        repo = os.path.join(root, "repo")
+        up = os.path.join(repo, "patches", "upstream")
+        rec_dir = os.path.join(repo, "out", "mail-20261206")
+        os.makedirs(rec_dir)
+
+        def _series(name, subject):
+            d = os.path.join(up, name)
+            os.makedirs(d)
+            open(os.path.join(d, "0001-demo.patch"), "w").write("Subject: %s\n\n" % subject)
+            return d
+
+        def _thread(entry_subject, mid, with_bot):
+            body = ("- [Medium] demo: sent-record attribution finding\n" if with_bot else "")
+            return gzip.compress(("""From 0000000000000000000000000000000000000001 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Subject: %s
+Message-ID: <%s>
+
+body
+From 0000000000000000000000000000000000000002 Mon Sep 17 00:00:00 2001
+From: sashiko-bot@kernel.org
+Subject: Re: %s
+Message-ID: <sashiko-outbox-%s>
+
+%s""" % (entry_subject, mid, entry_subject, mid, body)).encode())
+
+        # ① 判据 a+b 成立：系列名出现在 out/ 真发记录里，且 lore 的 Subject 与该系列补丁 Subject 相等
+        a_dir = _series("demo-a-20261206", "[PATCH] drm/panel: skip enable after a failed prepare")
+        a_mid = "20261206010101.111111-1-xiaqinghuan@mail.ustc.edu.cn"
+        rec_a = os.path.join(rec_dir, "SENT.md")
+        open(rec_a, "w").write("# 投递报备\n| 系列 | demo-a-20261206 |\n"
+                               "| Message-ID | `<%s>` |\n" % a_mid)
+        # ② 判据 a 过、b 不过：记录里点名了系列，但 lore 的 Subject 是另一枚补丁
+        b_dir = _series("demo-b-20261206", "[PATCH] wifi: ath12k: add board-2.bin BDF lookup")
+        b_mid = "20261206020202.222222-1-xiaqinghuan@mail.ustc.edu.cn"
+        rec_b = os.path.join(rec_dir, "ping-demo-b.txt")
+        open(rec_b, "w").write("ping demo-b-20261206\nMessage-ID: %s\n" % b_mid)   # 裸形态
+        # ③ 判据 c：lore 取不到（404）⇒ 不归属
+        c_dir = _series("demo-c-20261206", "[PATCH] clk: qcom: gcc-sm8750: mark CX GDSCs as ALWAYS_ON")
+        c_mid = "20261206030303.333333-1-xiaqinghuan@mail.ustc.edu.cn"
+        rec_c = os.path.join(rec_dir, "logs-sent-echo.txt")
+        open(rec_c, "w").write("demo-c-20261206\n  Message-ID: <%s>\n" % c_mid)
+
+        world = {
+            a_mid: _thread("[PATCH] drm/panel: skip enable after a failed prepare", a_mid, True),
+            b_mid: _thread("[PATCH] clk: qcom: gcc-sm8703: drop unused GDSC", b_mid, True),
+        }
+        hits = []
+
+        def http11(url):
+            mid = url.split("/all/")[1].split("/")[0]
+            hits.append(mid)
+            if mid not in world:
+                raise RuntimeError("empty body (curl rc=0, http=404)")
+            return world[mid]
+
+        tsv = os.path.join(root, "sent-mids.tsv")
+        cache11 = os.path.join(root, "cache")
+        errs11 = []
+
+        class _Sink11:
+            def write(self, s):
+                errs11.append(s)
+
+        fa, unva, srca = scan([a_dir], cache11, set(), http=http11, err=_Sink11(),
+                              record_files=[rec_a], sent_mids_path=tsv)
+        chk("变异11 ①判据 a+b 成立 ⇒ 归属成功并扫出机器人结论（旧行为 = 未核）",
+            len(fa) == 1 and fa[0]["series"] == "demo-a-20261206" and not unva,
+            (len(fa), unva))
+        chk("变异11 ①真发记录来源被点名（sources[sent-record]）且退出码按结论给",
+            srca.get("sent-record") == 1 and rc_for(fa, unva) == 3,
+            (srca, rc_for(fa, unva)))
+        rows11 = load_sent_mids(tsv)
+        chk("变异11 ①归属结果落缓存：1 行 4 列，依据以 b: 开头、日期 10 字符",
+            len(rows11) == 1 and rows11[0][:2] == ("demo-a-20261206", a_mid)
+            and rows11[0][2].startswith("b:") and len(rows11[0][3]) == 10, rows11)
+        # 第二轮：归属取自缓存（依据=cache），不重写缓存行、结论不变
+        fa2, unva2, _ = scan([a_dir], cache11, set(), http=http11, err=_Sink11(),
+                             record_files=[rec_a], sent_mids_path=tsv)
+        chk("变异11 ①第二轮用缓存归属（缓存行数不增、仍扫出同一条结论）",
+            len(load_sent_mids(tsv)) == 1 and len(fa2) == 1 and not unva2
+            and any("依据=cache" in s for s in errs11), (len(load_sent_mids(tsv)), len(fa2)))
+
+        fb, unvb, _ = scan([b_dir], cache11, set(), http=http11, err=_Sink11(),
+                           record_files=[rec_b], sent_mids_path=tsv)
+        chk("变异11 ②关键词不够（Subject 不匹配）⇒ 不归属、系列仍记未核且原因是 b:",
+            not fb and len(unvb) == 1 and "b:" in unvb[0]["detail"], (len(fb), unvb))
+        chk("变异11 ②负结论也落缓存（依据 b:… 一行，不把候选当归属）",
+            ("demo-b-20261206", b_mid, "b:", None) in
+            [(r[0], r[1], r[2][:2], None) for r in load_sent_mids(tsv)],
+            [r[:3] for r in load_sent_mids(tsv)])
+
+        fc, unvc, _ = scan([c_dir], cache11, set(), http=http11, err=_Sink11(),
+                            record_files=[rec_c], sent_mids_path=tsv)
+        chk("变异11 ③lore 404 ⇒ 不归属、记未核且原因是 c:（不许当成没有回复）",
+            not fc and len(unvc) == 1 and "c:" in unvc[0]["detail"], (len(fc), unvc))
+        before11 = len(hits)
+        fd, unvd, _ = scan([c_dir], cache11, set(), http=http11, err=_Sink11(),
+                            record_files=[rec_c], sent_mids_path=tsv)
+        chk("变异11 ③负缓存窗口内不重复反查（零新请求，仍记未核）",
+            len(hits) == before11 and not fd and len(unvd) == 1, (len(hits), before11, unvd))
+        # 反面：记录里既没有系列名也没有本系列的 Subject 片段 ⇒ 连候选都不是（判据 a 不过）
+        rec_x = os.path.join(rec_dir, "unrelated.txt")
+        open(rec_x, "w").write("Message-ID: <20261206040404.444444-1-xiaqinghuan@mail.ustc.edu.cn>\n")
+        fz, unvz, _ = scan([a_dir], cache11, set(), http=http11, err=_Sink11(),
+                           record_files=[rec_x], sent_mids_path=tsv)
+        chk("变异11 反面：记录里无系列名/无本系列 Subject 片段 ⇒ 不产生候选（宁缺勿错）",
+            not fz and len(unvz) == 1 and "候选" not in (unvz[0]["detail"] or ""),
+            (len(fz), unvz))
+
     # ---- 变异9c（dry-run 不变量的可机检形式）：带 --dry-run 的调用永不写 ----
     with tempfile.TemporaryDirectory() as root:
         text = "Input: dry-run invariant finding"
@@ -1249,6 +1692,7 @@ Sashiko has reviewed this 3-patch series and found no issues.
 
 
 def main():
+    global LORE_MIN_INTERVAL
     ap = argparse.ArgumentParser(
         description="把内核邮件列表上的机器人评审（sashiko 等）抽出来当机检项；"
                     "退出码 1=未处理[High] 3=未处理[Medium]/[Low] 2=扫描不完整 0=全绿。")
@@ -1284,6 +1728,16 @@ def main():
     ap.add_argument("--patchwork-submitter", metavar="EMAIL",
                     help="列出该 submitter 名下全部 series 反查（配合 --series-dir 时点名「缓存外」系列）；"
                          "需配 --patchwork-backfill")
+    ap.add_argument("--no-sent-records", dest="sent_records", action="store_false",
+                    help="关掉第 4 来源（`out/` 真发记录反查）：用于与改前行为逐行对照 / A-B 测量")
+    ap.add_argument("--sent-mids", dest="sent_mids", metavar="FILE",
+                    default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                         "versions", "bot-review-sent-mids.tsv"),
+                    help="归属缓存（读 + 追加；默认 versions/bot-review-sent-mids.tsv）："
+                         "已归属的下一轮零反查，负缓存（依据 c:…）7 天后重试")
+    ap.add_argument("--lore-min-interval", type=float, default=1.0, metavar="SEC",
+                    help="lore 请求的最小间隔秒数（默认 1.0：全扫 ≈110 条候选必须串行限速，"
+                         "否则会碰 429）")
     ap.add_argument("--selftest", "--self-test", dest="selftest", action="store_true",
                     help="离线自检（其余 scripts/ 用 --self-test，这里两个拼写等价）")
     a = ap.parse_args()
@@ -1359,8 +1813,15 @@ def main():
         # 两个开关同时给时保守取 dry-run：这一条路径保证「任何带 --dry-run 的调用都不写」。
         print("--dry-run 与 --write 同时给出 ⇒ 按 dry-run 处理（不写台账）", file=sys.stderr)
 
+    record_files = None
+    if a.sent_records:
+        LORE_MIN_INTERVAL = a.lore_min_interval
+        record_files = sent_record_files(REPO_ROOT)
+        print("[来源] 第 4 源（out/ 真发记录）：%d 个文件；归属缓存 %s"
+              % (len(record_files), os.path.relpath(a.sent_mids)), file=sys.stderr)
     f2, unv2, src2 = scan(targets, a.cache, done_keys, cache_ttl=a.cache_ttl,
-                          offline=a.offline)
+                          offline=a.offline, record_files=record_files,
+                          sent_mids_path=a.sent_mids if a.sent_records else None)
     all_f += f2
     unverified += unv2
     for k, v in src2.items():

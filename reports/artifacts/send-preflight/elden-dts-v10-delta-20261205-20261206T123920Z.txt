@@ -1,0 +1,97 @@
+# send-preflight receipt
+series: elden-dts-v10-delta-20261205
+date_utc: 20261206T123920Z
+baseline_tag: for-next
+tree: /home/xuqianhui/src/qcom-for-next
+baseline_source: 显式 --tree /home/xuqianhui/src/qcom-for-next @ for-next (1745cacf888d9be5893e00692bbca6259cc46fca)
+patches: 2
+  0000-cover-letter.patch
+  0001-arm64-dts-qcom-sm8750-lenovo-elden-describe-camera-P.patch
+
+--G1 mode: cumulative
+===== 0000-cover-letter.patch =====
+--G1 git apply --check
+[ok]   G1 跳过 cover letter（无 diff 体，不可 apply；不是缺陷）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/elden-dts-v10-delta-20261205/0000-cover-letter.patch --tree /home/xuqianhui/src/qcom-for-next
+== patch-claim-check: 0000-cover-letter.patch
+== pristine tree: /home/xuqianhui/src/qcom-for-next
+[ok]   [auto-backtick] grep 'lenovo,elden' found in pristine:
+       /home/xuqianhui/src/qcom-for-next/Documentation/devicetree/bindings/arm/qcom.yaml:1274:              - lenovo,elden
+       /home/xuqianhui/src/qcom-for-next/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts:13:	compatible = "lenovo,elden", "qcom,sm8750";
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+[ok]   G3 跳过 cover letter（checkpatch 对无 diff 的邮件必报『not a unified-diff patch』）
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/elden-dts-v10-delta-20261205/0000-cover-letter.patch
+== patches/upstream/elden-dts-v10-delta-20261205/0000-cover-letter.patch
+   subject: arm64: dts: qcom: sm8750-lenovo-elden: camera PMIC inputs
+   长度: 正文 20 行(不含 1 行 trailer) / 最长行 73 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0001-arm64-dts-qcom-sm8750-lenovo-elden-describe-camera-P.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/src/qcom-for-next apply --check patches/upstream/elden-dts-v10-delta-20261205/0001-arm64-dts-qcom-sm8750-lenovo-elden-describe-camera-P.patch   # 累积（已应用 0 枚）
+[ok]   G1 applies clean on for-next（累积第 1 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/elden-dts-v10-delta-20261205/0001-arm64-dts-qcom-sm8750-lenovo-elden-describe-camera-P.patch --tree /home/xuqianhui/src/qcom-for-next
+== patch-claim-check: 0001-arm64-dts-qcom-sm8750-lenovo-elden-describe-camera-P.patch
+== pristine tree: /home/xuqianhui/src/qcom-for-next
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/src/qcom-for-next/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/elden-dts-v10-delta-20261205/0001-arm64-dts-qcom-sm8750-lenovo-elden-describe-camera-P.patch
+WARNING: Unknown commit id 'ca0eb21c2777', maybe rebased or not pulled?
+#7: 
+Commit ca0eb21c2777 ("arm64: dts: qcom: sm8750-lenovo-elden: add Lenovo
+
+ERROR: Missing Signed-off-by: line(s)
+
+total: 1 errors, 1 warnings, 0 checks, 25 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH 1/1] arm64: dts: qcom: sm8750-lenovo-elden: describe camera" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[FAIL] G3 checkpatch ERROR（WARNING 不判红）；ERROR 原文：
+ERROR: Missing Signed-off-by: line(s)
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/elden-dts-v10-delta-20261205/0001-arm64-dts-qcom-sm8750-lenovo-elden-describe-camera-P.patch
+== patches/upstream/elden-dts-v10-delta-20261205/0001-arm64-dts-qcom-sm8750-lenovo-elden-describe-camera-P.patch
+   subject: arm64: dts: qcom: sm8750-lenovo-elden: describe camera
+   长度: 正文 13 行(不含 0 行 trailer) / 最长行 74 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+[warn] G1 累积回退跳过：/home/xuqianhui/src/qcom-for-next 不是本脚本自建的缓存 worktree ⇒ 请手查残留（已真应用 1 枚）
+[warn] G1 累积回退跳过（外部 tree）
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/elden-dts-v10-delta-20261205
+== 系列 elden-dts-v10-delta-20261205：SEND.sh = patches/upstream/elden-dts-v10-delta-20261205/SEND.sh
+== 列表收件人 3 个：devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+[ok]   devicetree@vger.kernel.org                 lore        confirmed  since 2026-11-17
+[ok]   linux-arm-msm@vger.kernel.org              lore        confirmed  since 2026-11-27
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：3/3 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G8 send-rate（每域/每列表/每系列族 每天 ≤1 次）=====
+$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+backfill: 新事件 0，跳过 3，台账 /home/xuqianhui/y700-elden/versions/send-log.tsv（dry-run，--write 才落盘）
+  ! 跳过 /home/xuqianhui/y700-elden/patches/upstream/mdss-v5-q28-evidence-20261116/logs/sent-20261117-121711.txt：无 RCPT/无 Result:250/无时间戳
+  ! 跳过 /home/xuqianhui/y700-elden/out/mail-20261129/sent-ping-m2-a2-20261129.txt：无 RCPT/无 Result:250/无时间戳
+$ python3 scripts/send-rate.py --check --from-send-sh 
+send-rate: 没有收件人可判（给 --to/--cc 或 --from-send-sh）
+[warn] G8 rc=2（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核
+
+===== verdict =====
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+script_sha256: 72291c9e189cc5d54e6b876773a7b99d2c47395e2c67b9c340595fee4b08e938
+PREFLIGHT_FAIL elden-dts-v10-delta-20261205 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/elden-dts-v10-delta-20261205-20261206T123920Z.txt 20261206T123920Z 72291c9e189cc5d54e6b876773a7b99d2c47395e2c67b9c340595fee4b08e938

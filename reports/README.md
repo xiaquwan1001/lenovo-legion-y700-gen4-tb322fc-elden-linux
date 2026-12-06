@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1217
+- 报告总数：1219
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -64,6 +64,8 @@
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
+| `d10` | 4 | `d10-monitor-r36-20261206.md` |
+| `g1` | 4 | `g1-38-osk-autoshow-relay-20261206.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
 | `gesture` | 4 | `gesture-apk-flows-20261201.md` |
 | `gitlab` | 4 | `gitlab-d-round-final-20261203.md` |
@@ -87,14 +89,12 @@
 | `c3` | 3 | `c3-spic-verdict-20261115.md` |
 | `cc` | 3 | `cc-page-switch-visual-20261201.md` |
 | `comm` | 3 | `comm-lane-r34-20261206.md` |
-| `d10` | 3 | `d10-monitor-20261205-d.md` |
 | `disk` | 3 | `disk-audit-20261126.md` |
 | `droid` | 3 | `droid-juicer-elden-20261203.md` |
 | `dts` | 3 | `dts-delta-prep-20261205.md` |
 | `external` | 3 | `external-scan-20261112.md` |
 | `firmware` | 3 | `firmware-blob-reimplementation-feasibility-20261201.md` |
 | `forky` | 3 | `forky-abi20-abi21-rebuild-20261203.md` |
-| `g1` | 3 | `g1-38-osk-autoshow-relay-20261206.md` |
 | `g3` | 3 | `g3-claim-audit-20261129.md` |
 | `gate` | 3 | `gate-user-display-leak-20261204.md` |
 | `gmobile` | 3 | `gmobile-075-elden-deploy-20261129.md` |
@@ -1261,6 +1261,20 @@
 - `c5-u7-gralloc-device-20261028.md` — C5/U7 容器相机 gralloc 崩溃：设备侧判别 E1/E2 与最小修法（2026-10-28）
 - `c5-u7-gralloc-layout-20261028.md` — C5/U7 容器相机「帧交给图形层」崩溃：gralloc 布局定位（2026-10-28）
 
+## `d10`（4）
+
+- `d10-monitor-r36-20261206.md` — D10 通信 lane — 第三十六轮 r36（2026-12-06T12:25Z 现查，零外发）
+- `d10-monitor-20261205-d.md` — D10 通信窗口监控（第二十一轮 lane c，2026-12-05，只读）
+- `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
+- `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
+
+## `g1`（4）
+
+- `g1-38-osk-autoshow-relay-20261206.md` — G1-38 取证（2026-12-06 第二十七轮 lane e）：OSK **自动弹出**断在 phoc→stevia 的 `activate`，不在客户端
+- `g1-39-pmtu-rootcause-r36-20261206.md` — G1-39 r36：PMTU 黑洞的根治点在**内核 TCP 黑洞检测**，但只治上行一半（2026-12-06）
+- `g1-39-tcp-mtu-probing-20261206.md` — G1-39 根治面：`tcp_mtu_probing=1` 能在确定性 PMTU 黑洞下自愈（2026-12-06）
+- `g1-23-windows-20261026.md` — G1-23 残留复核：三个长时窗（2026-10-26，日常线 vk163）
+
 ## `g7`（4）
 
 - `g7-flip-ondevice-20261123.md` — G7 换口实测（rev2，RAM 启动，2026-11-23 21:10–21:14）
@@ -1415,12 +1429,6 @@
 - `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
 - `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
 
-## `d10`（3）
-
-- `d10-monitor-20261205-d.md` — D10 通信窗口监控（第二十一轮 lane c，2026-12-05，只读）
-- `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
-- `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
-
 ## `disk`（3）
 
 - `disk-audit-20261126.md` — 磁盘空间审计（2026-11-26）—— 剩余 43 G 在哪里、要不要动
@@ -1456,12 +1464,6 @@
 - `forky-abi20-abi21-rebuild-20261203.md` — forky ABI 对齐：sysroot gnome-desktop 44.3(.so.20) → 51.0-1(.so.21)，phoc / stevia 重编（2026-12-03）
 - `forky-baseline-claim-audit-20261202.md` — T88 / T89 结项声明的独立复核审计（2026-12-02 21:3x CST，设备只读）
 - `forky-vs-minimal-install-diff-20261202.md` — 「Debian forky 现态」vs「自建最小化逐步安装的系统」— 差异账（2026-12-02，全程只读）
-
-## `g1`（3）
-
-- `g1-38-osk-autoshow-relay-20261206.md` — G1-38 取证（2026-12-06 第二十七轮 lane e）：OSK **自动弹出**断在 phoc→stevia 的 `activate`，不在客户端
-- `g1-39-tcp-mtu-probing-20261206.md` — G1-39 根治面：`tcp_mtu_probing=1` 能在确定性 PMTU 黑洞下自愈（2026-12-06）
-- `g1-23-windows-20261026.md` — G1-23 残留复核：三个长时窗（2026-10-26，日常线 vk163）
 
 ## `g3`（3）
 

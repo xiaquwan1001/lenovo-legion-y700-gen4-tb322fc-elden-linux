@@ -22,7 +22,7 @@
 #   sudo scripts/net-mtu-blackhole-nft-lab.sh --setup | --teardown    # 手工排障
 #   scripts/net-mtu-blackhole-nft-lab.sh --self-test                  # 离线，不需 root
 #
-# 产物：out/net-mtu-nft-lab-<ts>/{setup.txt,runs.tsv,arms.tsv,arm-*.log,clean.tsv,lab.log}
+# 产物：out/net-mtu-nft-lab-<ts>/{setup.txt,runs.tsv,arms.tsv,arm-*.log,lab.log}
 # 退出码：0 全部读数与预期一致 / 1 读数不符 / 2 用法错 / 3 前置缺失（非 root、缺 nft）
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -201,27 +201,6 @@ arm_once() {
 	printf '%s %s %s %s\n' "$rc" "$((t1 - t0))" "$ch" "$v"
 }
 
-# ---------------------------------------------------------------- 干净路径代价（arm E）
-# 打印 "probing mss ms"：MSS 取自传输中的 `ss -tin`（比抓包可靠 —— veth 上 TSO/GSO 会
-# 把首段显示成 5120 B 的聚合包，按 pcap 判「首段大小」会读错，这是本装置踩过的一脚）。
-clean_cost() {
-	local probing=$1 port=9442
-	nrun $SV sh -c "nohup nc -l -p $port >/dev/null 2>&1 &" 2>/dev/null
-	sleep 0.5
-	nrun $CL sysctl -q -w net.ipv4.tcp_mtu_probing="$probing"
-	nrun $CL ip route flush cache 2>/dev/null
-	local t0 t1 mss pid
-	t0=$(date +%s%3N)
-	nrun $CL timeout 20 sh -c "dd if=/dev/zero bs=1M count=4 2>/dev/null | nc -N 10.199.2.2 $port" >/dev/null 2>&1 &
-	pid=$!
-	sleep 0.25
-	mss=$(nrun $CL ss -tin dst 10.199.2.2 2>/dev/null |
-		sed -n 's/.*[[:space:]]mss:\([0-9]*\).*/\1/p' | sort -n | tail -1)
-	wait $pid 2>/dev/null
-	t1=$(date +%s%3N)
-	printf '%s %s %s\n' "$probing" "${mss:-?}" "$((t1 - t0))"
-}
-
 # ---------------------------------------------------------------- 离线自检
 self_test() {
 	local rc=0 tmp
@@ -313,17 +292,6 @@ run_all() {
 		say "   -> arm $a: 与期望一致 $ok/$RUNS"
 	done
 
-	# ---- arm E：干净路径代价（撤黑洞规则）
-	blackhole_off
-	say ""
-	say "== arm E（干净路径，黑洞规则已撤）：mode 0 vs 2 的首个数据段 / 4 MiB 传输耗时 =="
-	printf 'cl_probing\tss_mss_bytes\tms_4MiB\n' >"$OUT/clean.tsv"
-	local pp line
-	for pp in 0 2; do
-		line=$(clean_cost "$pp")
-		printf '%s\n' "$line" | tr ' ' '\t' >>"$OUT/clean.tsv"
-		say "   clean cl_probing=$pp ss_mss=$(printf '%s\n' "$line" | cut -d' ' -f2) ms_4MiB=$(printf '%s\n' "$line" | cut -d' ' -f3)"
-	done
 	say ""
 	say "-- arms.tsv"
 	sed 's/^/   /' "$OUT/arms.tsv" | tee -a "$LOG"
