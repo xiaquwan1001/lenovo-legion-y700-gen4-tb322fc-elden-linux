@@ -176,3 +176,6 @@ ccae275f247196f9	-	-	[Low] true-fixed：v12 0001 的 examples 里已无额外 pr
 ca30027e18901a18	-	-	[Low] true-fixed：v12 0001 的 MAINTAINERS 段只登记 yaml 路径（v12-0001:143-149），drivers/regulator/wl2868c-regulator.c 放到驱动那枚再登记	2026-12-06
 1fe4c83996fc6601	-	-	true-fixed（v6 已修）: MDSS core INT2 reset 的 binding 描述在 m8-mdss-v6-20261202 里改为 'MDSS core INT2 interrupt controller reset'（旧 v5 的 'misdescribed' 不成立）；T96 已登记处置，证据 patches/upstream/m8-mdss-v6-20261202/	2026-12-06
 48e4339d69c39917	-	-	true-fixed（v6 已修）: sm8750 dtsi 的第二个 reset 改成 DISP_CC_MDSS_CORE_INT2_BCR 并补说明（v5 的 'wrong DISP_CC_MDSS_CORE_INT2_BCR' 由 v6 承载）；T96 处置，证据 patches/upstream/m8-mdss-v6-20261202/	2026-12-06
+bc951d6bce648789	-	-	true-open（设计/文档面真问题，但**不重投、不回 sashiko 线程**）：① commit message 说 4 个 vin* 都指向『always-on system rail』，而同一补丁的 comment 已承认『actual input wiring is not documented』⇒ 两处口径矛盾，属实；② 占位 regulator 会掩盖真实父子供电路径（后续 SPMI PMIC 描述后需改回）。修法进 v2 备料（patches/upstream/elden-dts-delta-v2-prep-20261206/）：commit message 与注释统一成『vin* 暂接占位，物理来源未文档化』。触发条件 = 维护者要求修订；同日不重投（频率门）	2026-12-06
+65adec3076781e38	-	-	true-open（低风险、机械修）：v2 加 Fixes: ca0eb21c2777 ("arm64: dts: qcom: sm8750-lenovo-elden: add Lenovo Legion Y700 Gen4")。不在 sashiko 线程回帖，随 v2 一起出	2026-12-06
+4b7ea07c46f2f631	-	-	true-open（机械修）：commit message 末段『Reported against v9 2/2: …』是系列内上下文，提交历史里无意义 ⇒ v2 里移到 --- 撕线之下（不进 git log）	2026-12-06

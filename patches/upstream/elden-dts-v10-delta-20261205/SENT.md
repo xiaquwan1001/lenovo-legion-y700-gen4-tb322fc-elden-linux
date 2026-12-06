@@ -34,6 +34,13 @@
 
 ## 复核（发出后 ≈6 min 现查，2026-12-06T14:10Z）
 
+### sashiko 机器人回复（发出后 15 min，`sashiko-bot` 2026-12-06T14:19:43Z，bot-mid `sashiko-outbox-252478@kernel.org`）
+
+3 条意见：`[Medium]` 占位 regulator + commit message 口径矛盾、`[Low]` 缺 `Fixes:`、`[Low]` commit message 残留系列内修订注。
+**处置：不回 sashiko 线程**（项目口径）；三条均登记 `versions/bot-review-handled.tsv`（`bc951d6b…`/`65adec30…`/`4b7ea07c…`，全 true-open），
+修订备料 = `../elden-dts-delta-v2-prep-20261206/`（未发，触发条件见其 README §4）。
+
+
 | 项 | 读数 | 判据 |
 |---|---|---|
 | lore 归档 | 两枚 **200**：cover `all/…-1` 5 645 B、patch `all/…-2` 5 645 B（patch 同时命中 `linux-devicetree/…-2` 5 646 B 与 `linux-arm-msm/…-2` 3 642 B） | `t.mbox.gz` 状态码；页面状态码不作判据 |
