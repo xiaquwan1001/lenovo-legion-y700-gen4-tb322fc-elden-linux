@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1252
+- 报告总数：1253
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -45,11 +45,11 @@
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `repo` | 8 | `repo-slim-r28-20261206.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
+| `t84` | 8 | `t84-mr-progress1-20261207.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
 | `t83` | 7 | `t83-a-class-firmware-swap-20261201.md` |
-| `t84` | 7 | `t84-mr-progress1-20261207.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
@@ -1124,6 +1124,17 @@
 - `script-tidy-20261106.md` — 脚本 / 工具整理（2026-11-06 第四轮）
 - `script-audit-20261105.md` — 脚本工具审计与提速（2026-11-05）
 
+## `t84`（8）
+
+- `t84-mr-progress1-20261207.md` — T84 MR 进度（1/3）：`PhoshRotationSuggestion` 助手对象 + 单元测试（2026-12-07）
+- `t84-mr-progress2-20261207.md` — T84 MR 进度（2/3）：`rotation-manager.c` 接线 —— `suggested-transform` + 锁定时保 claim（2026-12-07）
+- `t84-mr-progress3-20261207.md` — T84 MR 进度（3/3）：旋转建议按钮层表面 + 几何单测（2026-12-07）
+- `t84-phosh-mr-2018-20261207.md` — T84 / phosh#1165 — 旋转建议按钮：完整 MR 已开（!2018）
+- `t84-phosh-1165-comment-20261201.md` — T84 phosh #1165 评论发帖实录 — 2026-12-01/03
+- `t84-rotate-button-ui-20261201.md` — T84 第二步：旋转建议按钮 UI（layer-shell 小圆钮）+ 位置几何机判
+- `t84-rotation-suggest-mvp-20261201.md` — T84 第一步：phosh 旋转意图状态机（suggested-transform）+ 机判脚本
+- `t84-t85-upstream-verdict-20261201.md` — T84/T85 上游判定：该不该发、发到哪（含查重）— 2026-12-01/03
+
 ## `wl2868c`（8）
 
 - `wl2868c-v10-landed-20261111.md` — wl2868c v10 落地 + 投递报告（2026-11-11）
@@ -1164,16 +1175,6 @@
 - `t83-fwgen-acf-20261201.md` — T83-A #16：speaker ACF（awinic/y700-gen4-speakers.bin）解析 + 只留 REG 段自造件判定
 - `t83-fwgen-haptic-bdf-20261201.md` — T83 · A/G 类「真自造」两件：haptic 波形 + ath12k BDF 容器（2026-12-01，host 侧）
 - `t83-haptic-device-window-20261201.md` — T83 haptic 件的真实设备窗（2026-12-01）
-
-## `t84`（7）
-
-- `t84-mr-progress1-20261207.md` — T84 MR 进度（1/3）：`PhoshRotationSuggestion` 助手对象 + 单元测试（2026-12-07）
-- `t84-mr-progress2-20261207.md` — T84 MR 进度（2/3）：`rotation-manager.c` 接线 —— `suggested-transform` + 锁定时保 claim（2026-12-07）
-- `t84-mr-progress3-20261207.md` — T84 MR 进度（3/3）：旋转建议按钮层表面 + 几何单测（2026-12-07）
-- `t84-phosh-1165-comment-20261201.md` — T84 phosh #1165 评论发帖实录 — 2026-12-01/03
-- `t84-rotate-button-ui-20261201.md` — T84 第二步：旋转建议按钮 UI（layer-shell 小圆钮）+ 位置几何机判
-- `t84-rotation-suggest-mvp-20261201.md` — T84 第一步：phosh 旋转意图状态机（suggested-transform）+ 机判脚本
-- `t84-t85-upstream-verdict-20261201.md` — T84/T85 上游判定：该不该发、发到哪（含查重）— 2026-12-01/03
 
 ## `waydroid`（7）
 

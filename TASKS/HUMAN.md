@@ -16,7 +16,6 @@
 | **H2** | ~~放行 **D9 arm-smmu 窄改**~~ ⇒ **已评估 HOLD（2026-12-04 21:2x）：编译过、上机无判别力、无 reproducer ⇒ 不投**；要重启此线先补 reproducer | 台账条目 D9 + 依据 `arm-smmu.c:1524-1526` 校验逻辑；备料可自主、**投递需批准** | 批准后我出补丁 + preflight，再报你确认实发 | `TASKS/next/T82.md` 余项 · `reports/preserve-abi-upstream-research-20261204.md` §更正A/B/C |
 | **H3** | 放行 **salsa 外部写**：fork `packaging-tools` 修 Mobian CI（`simple-ci.yml` 给 `dpkg-buildpackage` 加 `--host-arch=${BUILD_ARCH}`） | 定因已完成（job 10766710 首错 `dpkg-genbuildinfo: error: binary build with no binary artifacts found`） | fork 建好 + 本仓 `ci_config_path` 指过去 + T106 pipeline 转绿 | `TASKS/next/T106.md` · `reports/t106-mobian-ci-20261204.md` |
 | **H4** | 放行 **`droid-juicer` MR**（`lenovo,elden.toml` 16 件固件 + `MR-DESCRIPTION.md` 已写好，**未 push、未开 MR**） | 文件在 `TASKS/next/T88.md` 指针处；机制已验（partition 走 `/dev/disk/by-partlabel`、`dynpart = "super"`），整表未验 | MR 打开 + 维护者回 | `TASKS/next/T88.md` · `reports/droid-juicer-elden-20261203.md` §5 |
-| **H15** | 放行 **`phosh#1165` 回帖 + 「完整 MR」立项**（GNOME 面不在 2026-12-06「ATL 默认允许」授权内 ⇒ 回帖需呈全文） | **草稿已备（2026-12-07，本轮出）**：回帖 = `out/gitlab-20261207/phosh-1165-reply.md`（1034 字符 / 16 行；口径已翻转为「written by me, reviewed by tool」；只问一个决定 = 锁定时保 claim 的省电取舍）；MR 描述 = `out/gitlab-20261207/MR-DESCRIPTION.md`（1010 字符 / 20 行）；实现范围与判据 = `reports/h15-phosh-rotation-mr-scope-20261207.md`。上游意见原文（`guidog` 2026-12-06T18:12:31Z，note `2958629`）：「you can do a full MR right away and ask questions here if you get stuck」+「flip things around from "reviewed and edited by me" to "written by me, reviewed by $tool"」 | 回帖发出 + MR 链接落 `SENT.md`；描述里写明 AI 辅助与「主写/工具评审」分工 | `reports/h15-phosh-rotation-mr-scope-20261207.md` · `TASKS/next/T84.md` §2026-12-07 · `reports/d10-monitor-r40-20261207.md` §GNOME |
 
 ## B. 真手指 / 现场目视类（设备在机时一次做完，顺序我排）
 
@@ -41,5 +40,6 @@
 
 | # | 日期 | 结论 |
 |---|---|---|
+| H15 | 2026-12-07 | **已发**：phosh **!2018**（完整 MR，非 draft，13 文件，描述 1017 字符）+ issue `#1165` 回帖 note **2959024**；分支 `rotation-suggestion` HEAD `0055beb0a6`；构建判据 `out/phosh-fork-tests-20261207-112702.log`（ninja 992/992、meson test `Ok 2 / Fail 0`、`RESULT: PASS`）；AI 口径已翻转成「written by me, reviewed by my coding agent (pi)」；台账 `out/gitlab-20261207/SENT.md`，全账 `reports/t84-phosh-mr-2018-20261207.md` |
 | H12 | 2026-12-06 | **已发**：M3-DTS v10 `2/2` delta 系列（cover + 1 枚）`Result: 250` × 2，MID `<20261206140441.3420706-1/-2>`；批准 = 用户 2026-12-06「可以发邮件」+ 指纹 `f99fc8a6`；preflight `20261206T140410Z` OK；全账 `patches/upstream/elden-dts-v10-delta-20261205/SENT.md` |
 | H8 | 2026-12-06 | 用户批准重启一次 ⇒ 用于 droidloom 61 跨重启判据（`release=61` + `adb=1` + `cell.json 53` + `diff-recipe rc=0`） |
