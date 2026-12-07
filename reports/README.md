@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1279
+- 报告总数：1282
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -42,13 +42,13 @@
 | `stevia` | 9 | `stevia-059-rebase-build-20261203.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
+| `comm` | 8 | `comm-lane-r49-20261208.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `repo` | 8 | `repo-slim-r28-20261206.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `t84` | 8 | `t84-mr-progress1-20261207.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
-| `comm` | 7 | `comm-lane-r49-20261208.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
 | `t83` | 7 | `t83-a-class-firmware-swap-20261201.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
@@ -149,6 +149,7 @@
 | `h20` | 2 | `h20-phosh-1165-draft-r52-20261208.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
+| `konrad` | 2 | `konrad-style-feedback-r55-20261208.md` |
 | `lanes` | 2 | `lanes-consolidated-20261101.md` |
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
 | `mailctl` | 2 | `mailctl-search-fix-20261205.md` |
@@ -1108,6 +1109,17 @@
 - `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
 - `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
 
+## `comm`（8）
+
+- `comm-lane-r49-20261208.md` — 通信 lane r49（第四十九轮 lane D / D10 常设第十轮）— 2026-12-08 现查；**本轮零外发**
+- `comm-lane-r50-20261208.md` — 通信 lane r50（第五十轮 lane D / D10 常设第十一轮）— 2026-12-08 派工、现查 UTC 2026-12-07；**本轮零外发**
+- `comm-lane-r51-20261208.md` — 通信 lane r51（第五十一轮 lane B / D10 常设）— 2026-12-08 派工、现查 UTC 2026-12-07；**本轮外发 0 条（零外发）**
+- `comm-lane-r53-20261208.md` — 通信 lane r53（第五十三轮 lane B / D10 常设，只读）— 窗内 16 投递（人类 13）/ 状态级事件 2 / **本 lane 外发 0 条**
+- `comm-lane-r34-20261206.md` — 通信只读 lane · 第三十四轮（2026-12-06）
+- `comm-triage-r37-20261206.md` — R2 外部回复巡检（第三十七轮，2026-12-06T14:0xZ 现查，零外发 / 零投递 / 零回帖）
+- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
+- `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
+
 ## `m4`（8）
 
 - `m4-camss-v2-20261031.md` — M4 camss v2（v2 0/2）— 撕 2/3、按 Loic 形状重构 3/3（存量修复，不含 SM8750 enable）
@@ -1172,16 +1184,6 @@
 - `camera-linux-vk127-20261018.md` — Linux 侧相机在 7.3 vk127 上出流成功 + 冷起无桌面（greetd 崩）修复（2026-10-18）
 - `camera-ae-helper-20261017.md` — 相机 AE 上游正解落地：libcamera sensor helper（s5kjns / gc08a8）
 - `camera-vk127-20261017.md` — 相机在 vk127（M1-7.3 重放线）上跑通 + 容器侧 camera provider 缺口
-
-## `comm`（7）
-
-- `comm-lane-r49-20261208.md` — 通信 lane r49（第四十九轮 lane D / D10 常设第十轮）— 2026-12-08 现查；**本轮零外发**
-- `comm-lane-r50-20261208.md` — 通信 lane r50（第五十轮 lane D / D10 常设第十一轮）— 2026-12-08 派工、现查 UTC 2026-12-07；**本轮零外发**
-- `comm-lane-r51-20261208.md` — 通信 lane r51（第五十一轮 lane B / D10 常设）— 2026-12-08 派工、现查 UTC 2026-12-07；**本轮外发 0 条（零外发）**
-- `comm-lane-r34-20261206.md` — 通信只读 lane · 第三十四轮（2026-12-06）
-- `comm-triage-r37-20261206.md` — R2 外部回复巡检（第三十七轮，2026-12-06T14:0xZ 现查，零外发 / 零投递 / 零回帖）
-- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
-- `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
 
 ## `kernel`（7）
 
@@ -1819,6 +1821,11 @@
 
 - `integrity-h2-20261111.md` — H2 完整性巡检报告 — 2026-11-11
 - `integrity-audit-20261105.md` — 全仓数据完整性校验报告（lane V，2026-11-05）
+
+## `konrad`（2）
+
+- `konrad-style-feedback-r55-20261208.md` — r55 lane A — 回应 Konrad「LLM 啰嗦注释」批评 + 我方啰嗦面自查（2026-12-08）
+- `konrad-style-p0-apply-r56-20261208.md` — r56 lane A — Konrad 风格批评 P0 三处删改落地（备料树，零外发）（2026-12-08）
 
 ## `lanes`（2）
 

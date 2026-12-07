@@ -13,8 +13,7 @@ names.
 
 Also require two entries there: the driver reads firmware-name as an
 array of two strings and falls back to the WCN7850 rampatch when only one
-is given. dt_binding_check passes on qcom,wcn7850-bt.yaml with the pairing
-in the example.
+is given.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---

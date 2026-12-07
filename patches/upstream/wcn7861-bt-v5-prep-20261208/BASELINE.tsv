@@ -5,6 +5,8 @@
 Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml	torvalds@v7.4-rc5	ad811ed28c4f42510c9da09eb700031e7cb81f8d
 # 输入 sha：
 #   v4 补丁（本补丁的直接基线）sha256 = 68dbec68f16848ddee8366903f4eb2a934d9187312e176c564d870865f4a764e
-#   v5 补丁 sha256 = ed03283e3104e1636904834d5f18cf1bd1ee27f47799b2b5728e41b74b2b6372
+#   v5 补丁 sha256（2026-12-08 r56 删「dt_binding_check passes…」后，**当前**）= 83e0e130b9b1cf2d961b61185770f1876483a09f2d173c6a43c0b55f43c0206a
+#   v5 补丁 sha256（r53 出件时）= 0fac9884fb24996ff5424620a65ad1abdee8ff5e90feacb71221641d50781713（备份 out/konrad-p0-r56/ 同 sha）
+#   v5 补丁 sha256（r53 更早草稿，已废）= ed03283e3104e1636904834d5f18cf1bd1ee27f47799b2b5728e41b74b2b6372
 #   机械修依据 = versions/bot-review-handled.tsv 行 d0e59673f329f074（删 qca/ 前缀）与 8fe020bdfd21e16d（minItems: 2）；
 #   设计层待裁 = 行 76d382fdaabc328c（H19），见 README.md「一键改回」。

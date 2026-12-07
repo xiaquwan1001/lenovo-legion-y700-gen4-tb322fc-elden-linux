@@ -6,40 +6,29 @@ Subject: [PATCH v2 1/1] arm64: dts: qcom: sm8750-lenovo-elden: describe
 
 Commit ca0eb21c2777 ("arm64: dts: qcom: sm8750-lenovo-elden: add Lenovo
 Legion Y700 Gen4") added the WL2868C camera PMIC with only its VSYS input
-described.  The binding keeps vin12/vin34/vin5/vin7-supply optional, but
-only because a board need not describe an input whose outputs it does not
-use; this board uses LDO1, LDO2, LDO3, LDO4, LDO5 and LDO7, so VIN12,
-VIN34, VIN5 and VIN7 are now declared.  The SPMI PMICs that generate the
-rails feeding these inputs are not described yet, so the four inputs are
-tied to the same fixed-regulator placeholder that vsys-supply already uses;
-the comment on that placeholder now says which pins it stands in for and
-which inputs it feeds.  VIN6 is left out together with LDO6, which is not
-wired out on this board.
+described.  Declare the VIN12, VIN34, VIN5 and VIN7 inputs used by this
+board, tied to the same fixed-regulator placeholder as vsys-supply.
+VIN6 is left out together with LDO6, which is not wired out on this board.
 
 Fixes: ca0eb21c2777
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
- arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
-index 73f4452..5fb094d 100644
+index 73f4452..e76a97b 100644
 --- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
 +++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
-@@ -46,9 +46,12 @@
+@@ -46,9 +46,5 @@
  	};
  
- 	/*
+-	/*
 -	 * VSYS of the camera PMIC is the always-on system rail of the tablet.
 -	 * The SPMI PMICs that generate it are not described yet, so it is
 -	 * modelled as a fixed regulator without a voltage constraint.
-+	 * Always-on input rail of the camera PMIC: VSYS (control logic and
-+	 * I2C) and the four LDO inputs.  The SPMI PMICs that generate it are
-+	 * not described yet, so it is modelled as one fixed regulator without
-+	 * a voltage constraint, standing in for those rails; the board's
-+	 * actual input wiring is not documented in the sources this file
-+	 * derives from.
- 	 */
+-	 */
++	/* Placeholder for the camera PMIC inputs not described upstream yet. */
  	wl2868c_vsys: regulator-vsys {
  		compatible = "regulator-fixed";
 @@ -74,6 +77,10 @@
