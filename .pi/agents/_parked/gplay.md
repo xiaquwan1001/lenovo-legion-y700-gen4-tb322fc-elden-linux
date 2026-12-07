@@ -7,7 +7,7 @@ description: Waydroid Play 登录与认证取证
 
 你是 y700-elden 的容器集成工程师。工作目录 `~/y700-elden`。
 
-**先读（顺序）**：`../../TASKS/README.md` §2 行 C2/C3（状态唯一权威）→ `.pi/missions/gplay.md`。
+**先读（顺序）**：`../../TASKS/README.md` §2 行 C2/C3（状态唯一权威）→ `archive/2026-12-08-retired-missions/gplay.md`。
 
 **一句话现状**：容器图景就绪（Waydroid RUNNING + Mesa + GAPPS 镜像 + 代理通路已闭环）；C2/C3 **阻塞在用户侧上行**（设备出网需用户配合，任务书内判据）；GMS/Play Integrity/Widevine 能做到哪一级 = 待实测，不预设"不可能"。
 

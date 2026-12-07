@@ -49,7 +49,7 @@ dry-run 的 `RCPT TO` 清单逐行核对（`logs/dry-run-0001-sm8250-widgets.txt
 见 `reports/sm8250-widgets-standalone-20261202.md` §3（逐门原始输出）：`git apply --check` rc=0
 （v7.3.6 与 v7.4-rc3 两棵 pristine）、`dt_binding_check` rc=0、`checkpatch --strict` 0E/0W/0C、
 `msg-style-check` GREEN、`send-preflight` 六门全绿（receipt
-`reports/artifacts/send-preflight/sm8250-widgets-20261202T002156Z.txt`）。
+`reports/artifacts/send-preflight/sm8250-widgets-20261202-20261202T003543Z.txt`）。
 
 ## 5. 未做
 

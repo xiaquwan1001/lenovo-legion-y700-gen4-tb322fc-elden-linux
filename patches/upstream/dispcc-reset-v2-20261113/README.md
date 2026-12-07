@@ -22,7 +22,7 @@
 
 ## 1. 起点：RFC v1 的形状与两个否决
 
-`patches/upstream/q28-dispcc-2026-10-22/0001-clk-qcom-dispcc-sm8750-reset-MDSS-blocks-at-probe.patch`
+`archive/topics/patches-upstream/q28-dispcc-2026-10-22/0001-clk-qcom-dispcc-sm8750-reset-MDSS-blocks-at-probe.patch`
 （patchwork `14909706`，2026-10-22）：
 
 - 落点：`disp_cc_sm8750_probe()` 内、`clk_taycan_elu_pll_configure()` **之前**；

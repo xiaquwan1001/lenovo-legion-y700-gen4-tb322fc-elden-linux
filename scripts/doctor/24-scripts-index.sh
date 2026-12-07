@@ -80,3 +80,27 @@ if [ "$_rc" -eq 0 ]; then
 else
   bad "scripts/README.md 过期（rc=$_rc）→ 跑 python3 scripts/gen-scripts-index.py 重新生成"
 fi
+
+# ---- 退役不得静默（2026-12-08 仓库重整 lane C B0/A3）----
+# 判据：scripts/*.sh|*.py 前 8 行自报 `# RETIRED <date>` 的件，必须在 versions/retired-scripts.tsv 有行；
+#   且账行数 ≥ 自报数（账只能多不能少）。失败消息点名缺哪几件，不要求人再去 grep。
+RET_TSV="$ROOT/versions/retired-scripts.tsv"
+if [ ! -f "$RET_TSV" ]; then
+  warnf "SKIP 退役脚本台账未建（$RET_TSV）⇒ 「自报 RETIRED 必须有账行」判据未核"
+else
+  _self=$(cd "$ROOT" && { grep -l '^# *RETIRED' scripts/*.sh scripts/*.py 2>/dev/null | sed 's#.*/##' ; } | sort -u)
+  _n_self=$(printf '%s\n' "$_self" | grep -c . || true)
+  _n_tsv=$(awk -F'\t' 'NR>1 && $1 !~ /^#/ && $1 != "path" {n++} END{print n+0}' "$RET_TSV")
+  _missing=""
+  while IFS= read -r _b; do
+    [ -n "$_b" ] || continue
+    grep -qF "/$_b" "$RET_TSV" || _missing="$_missing $_b"
+  done <<< "$_self"
+  if [ -n "$_missing" ]; then
+    bad "自报 RETIRED 但台账无行（静默退役）：$_missing → 补 versions/retired-scripts.tsv（superseded_by 写清楚）"
+  elif [ "$_n_tsv" -lt "$_n_self" ]; then
+    bad "退役台账行数 $_n_tsv < 自报 RETIRED 件数 $_n_self（账不能比事实少）"
+  else
+    ok "退役台账覆盖自报 RETIRED 件（自报 $_n_self / 账 $_n_tsv 行）"
+  fi
+fi

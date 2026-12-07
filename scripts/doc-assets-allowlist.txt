@@ -91,3 +91,6 @@ reports/d10-monitor-20261205-c.md	2026-12-05 精简第二轮：日更序列旧�
 reports/disk-cleanup-20261116.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
 reports/disk-cleanup-20261119-validation-impact.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
 reports/mail-triage-20261121-night.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
+reports/comm-triage-20261123.md	历史轮次报告（墓碑 README 原文引用；该件当年未入库，2026-12-08 仓库重整 lane C B0 现查全仓 0 命中）
+reports/mail-triage-20261105.md	历史轮次报告（墓碑 README 原文引用；当年未入库，2026-12-08 现查全仓 0 命中）
+reports/mail-triage-20261030.md	历史轮次报告（墓碑 README 原文引用；当年未入库，2026-12-08 现查全仓 0 命中）

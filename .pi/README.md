@@ -21,20 +21,21 @@
 | `memory/` | **项目记忆本体（唯一可写面）**：`MEMORY.md` + 记忆类技能 `skills/*/SKILL.md` | ✅ track | 2026-11-02 从仓库外收回；`~/.pi/agent/projects-memory/y700-elden` 是指向本目录的**软链**（`mem -t project` 仍可用）。自检 = `scripts/check-project-memory.sh`；`.recovery-*`/`.retired-*` 派生历史不入库 |
 | `skills/` | **项目技能**（`SKILL.md` + `references/`）。与全局 `~/.pi/agent/skills/` 叠加 | ✅ track | `qualcomm-android-flashing` / `qualcomm-edl-flashing` / `gsi-device-adaptation` / `upstream-mail-ustc` / `vk-ledger-audit` / `waydroid-*` / `wifi-link-flap-triage` / `y700-adsp-ssc-sensors-bringup`。references 正文不入上下文，**用时 grep** |
 | `plans/` | `plan` 技能产出的方案草稿（非权威，落地后结论进领域层） | ✅ track | 临时规划产物 |
-| `missions/` | **子代理任务卡**（作为 `subagent({agent, task})` 派工的背景输入） | ✅ track | 文件名与 `agents/` 部分同名，语义不同（见下） |
-| `agents/` | **子代理角色卡（提示词源）**：一级 Lead（`physical-exec`/`doc-audit-lead`/`mail-io`/`code-boundary`）+ 二级叶级（`impl-worker`/`verify-worker`）+ 既有专题卡 | ✅ track | `subagent` 工具**按 `name` 直接读取**本目录 `*.md`（正文作 systemPrompt，`tools`/`model` 可被调用覆盖）；派工时也可只传 `agent` 名 |
+| ~~`missions/`~~ | ✅ **已退役（2026-12-08，仓库重整 B3）**：7 篇任务卡 → `archive/2026-12-08-retired-missions/`。派工背景走 `task` 正文 + `.pi/plans/<slug>/PLAN.md`；durable 记录走 pi-subagents 原生 `mission.*`（`~/.pi/agent/missions/`） | — | 旧目录名与原生 missions 混淆，且 54 天零更新 |
+| `agents/` | **子代理角色卡（提示词源）**：一级 Lead（`physical-exec`/`doc-audit-lead`/`mail-io`/`code-boundary`）+ 二级叶级（`impl-worker`/`verify-worker`）+ 专题卡（现役 15 张；`subagents.agentExcludeDirs` 排除的 9 张在 `_parked/`） | ✅ track | 原生发现面 = `.pi/agents/**/*.md`（pi-subagents 文档 agents.md）；`tools` 一律不写（继承），模型由网关走别名 |
 | ~~`workflows/`~~ | ✅ **已清空移除（2026-10-12）**：pi-subagents workflow 脚本（5 个）+ `plans/*-workflow.js`（5 个）已移入 `archive/2026-10-12-retired-pi-subagents-workflows/` | — | 旧方言已废弃、仅供追溯；复用须按 fabric 重写（`agents.run`/`Promise.allSettled`），**不要原地改语法** |
 | `sessions/` | 会话轨迹 `*.jsonl`（运行时产物） | ❌ ignore | **逐会话快照档案见 `../SESSIONS/`**（检索用 `sessfind <关键词>` / `pi --resume` picker；`sessidx`、`session_search` 均已不存在）；归档策略见 `../RESOURCES/README.md` §3。2026-11-02 已把 `~/.pi/agent/sessions/` 下残余的本项目会话（含旧 home 路径 `/home/xuqianhui1001/y700-elden` 起步的）并回本目录，全局不再留副本 |
 | `reports/` | `.pi/` 自己的审计/清理产物（非领域层报告；领域层报告在 `../reports/`） | ✅ track | 2026-11-26 审计 A4 登记进表 |
 | `rambuild/` | 内存盘构建区的清单快照（`manifest.tsv`） | ✅ track | 同上 |
 | `mcp.json` | MCP 服务器配置（37 B，当前为空壳） | ✅ track | 同上 |
 
-## `missions/` vs `agents/`（易混）
+## 派工背景 vs 角色卡（易混）
 
-- `missions/<x>.md` = **做什么**：某专题的完整背景、已有进展、验收判据（长文）。
-- `agents/<x>.md` = **谁来做**：front-matter（`name`/`description`/`model`/`tools`）+ 角色提示（短文）。
-  `subagent` 工具会读本目录（不递归），派工时用 `subagent({ agent: "<name>", task })` 直接引用；
-  若角色卡不在搜索路径或需要临时角色，仍可把正文拼进 `task`。
+- 派工背景 = `subagent({ agent, task })` 的 **`task` 正文** + `.pi/plans/<slug>/PLAN.md`（任务边界/验收/gate）；
+  durable 运行记录 = pi-subagents 原生 missions（`~/.pi/agent/missions/`，`mission.create/show/close`）。
+- `agents/<x>.md` = **谁来做**：front-matter（`name`/`description`/`model`/`thinking`）+ 角色提示（短文）。
+  原生发现面 = `.pi/agents/**/*.md`（不递归 `_parked/`：见 `settings.json` 的 `subagents.agentExcludeDirs`）；
+  派工时用 `subagent({ agent: "<name>", task })` 直接引用；**不写 `tools:`**（一律继承全局工具面）。
 
 ## 约定
 

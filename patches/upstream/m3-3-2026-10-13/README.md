@@ -38,4 +38,4 @@ sha256：0001 = `91a51def4950e167c7def0d21263131ef92eaf7353b555271fe0d78b6406823
 
 ## 发送纪律
 
-英文 commit + `Signed-off-by: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>`；在**树根**跑 `scripts/get_maintainer.pl` 取收件人（binding 维护者 Weidong Wang <wangweidong.a@awinic.com>、linux-sound）；`git send-email --dry-run --confirm=never`（git 2.53 无 `--no-confirm`）通过后发送；lore 复核归档（技能 `upstream-mail-ustc`）。
+英文 commit + `Signed-off-by: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>`；在**内核树根**跑 `$TREE/scripts/get_maintainer.pl`（树根 = `patches/current-tree` 指向的树；仓根没有此件）取收件人（binding 维护者 Weidong Wang <wangweidong.a@awinic.com>、linux-sound）；`git send-email --dry-run --confirm=never`（git 2.53 无 `--no-confirm`）通过后发送；lore 复核归档（技能 `upstream-mail-ustc`）。

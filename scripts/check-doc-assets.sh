@@ -38,6 +38,11 @@ default_files() {
 	[ -f PITFALLS/README.md ] && printf '%s\n' PITFALLS/README.md
 	# 当前页 = 文件名最大的 upstream-status-YYYYMMDD.md
 	ls reports/upstream-status-*.md 2>/dev/null | sort | tail -1
+	# 2026-12-08 仓库重整 lane C B0：墓碑 README 与资源台账也在扫描面。
+	# 原因：`patches/upstream/*/README.md` 里 53 处指针指向一个从不存在的
+	# `.pi/plans/2026-12-01-patch-dir-archive-candidates.md`，三周无人发现——扫描面缺这两类文件。
+	ls patches/upstream/*/README.md 2>/dev/null
+	[ -f RESOURCES/README.md ] && printf '%s\n' RESOURCES/README.md
 }
 
 if [ "${1:-}" = "--list" ]; then
@@ -54,7 +59,9 @@ fi
 [ ${#files[@]} -gt 0 ] || { echo "FAIL: 没有可扫描的文档"; exit 1; }
 
 # 提取 token：只认以已知资产根开头的路径
-PAT='`((patches|patches-userland|reports|scripts|rootfs|packaging|bootslot-b|DEVICE|TASKS|RESOURCES|PITFALLS|RUNBOOK-BRINGUP|INDEX\.md)[A-Za-z0-9._+%/<>{}…-]*)`'
+# `.pi/plans` 也纳入（2026-12-08 同上）：墓碑 README 的归档判据指针常指 `.pi/plans/*.md`，
+# 不加这一段则「指针指向不存在的计划件」永远判不出来。
+PAT='`((patches|patches-userland|reports|scripts|rootfs|packaging|bootslot-b|DEVICE|TASKS|RESOURCES|PITFALLS|RUNBOOK-BRINGUP|INDEX\.md|\.pi/plans)[A-Za-z0-9._+%/<>{}…-]*)`'
 
 missing=0
 skip=0

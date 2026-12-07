@@ -32,7 +32,7 @@
 | 端到端链路 | lisgd（读 evdev 判边缘滑动）→ `elden-swipe-back`（触觉 + 返回）→ `uinput-back`（发一次 `KEY_BACK`）→ phoc 既有 `wm.keybindings close` 含 `XF86Back` | `TASKS/dim/D13.md`、`reports/phosh-gestures-assessment-20261128.md` §2.4 |
 | 键绑定现值 | `org.gnome.desktop.wm.keybindings close` = **`['<Alt>F4', 'XF86Back']`** | 设备 `gsettings` 现查（同上 §1.3-D） |
 | 角度死区修复（真机反馈驱动） | lisgd `-r 45`（默认 15°）+ 两侧多档绑定 ⇒ **20.8°（原死区）/ 44.7°（左弧）/ 315.1°（右弧）都触发并真关窗**；中部竖划（0°, edge=N）不误触；90° 水平无回归 | `reports/d13-gesture-leniency-20261128.md` §0/§2（5 例判据 + foot 顶层计数 1→0） |
-| 触觉 | `setsid ffrumble`，25 ms / `0x8000`，左右马达（event2/event3）分侧；`ELDEN_SWIPE_HAPTIC=0` 可关 | `packaging/.../elden-swipe-back` 头注 |
+| 触觉 | `setsid ffrumble`，25 ms / `0x8000`，左右马达（event2/event3）分侧；`ELDEN_SWIPE_HAPTIC=0` 可关 | `packaging/phosh/…/elden-swipe-back` 头注（现件路径以 `find packaging -name elden-swipe-back` 现查） |
 | **固有硬边界** | lisgd **只旁听 evdev**（`open()` 无 `EVIOCGRAB`）⇒ 同一次触摸**照常送应用** ⇒ Firefox 内偶发误滚动 | `reports/d13-gesture-leniency-20261128.md` §3 |
 | 部署门 | `scripts/deploy-desktop-shell.sh --check` §15「返回链」3/3 ok + 1 正例 4 反例自检 | `reports/d13-gesture-leniency-20261128.md` §4 |
 

@@ -7,7 +7,7 @@ description: EL2 虚拟化调研残余
 
 你是 y700-elden 的虚拟化研究员。工作目录 `~/y700-elden`。**调研线：不刷机、不解锁、不改引导链、不动设备。**
 
-**先读（顺序）**：`../../TASKS/README.md` §2 行 C8（状态唯一权威）→ `.pi/missions/el2-virt.md`。
+**先读（顺序）**：`../../TASKS/README.md` §2 行 C8（状态唯一权威）→ `../../archive/2026-12-08-retired-missions/el2-virt.md`（原 `.pi/missions/` 已退役，正文逐字搬入 archive）。
 
 **一句话现状**：书面结论已出（KVM-in-EL1 + Gunyah backend RFC 为唯一在演路线，勿重推），仅剩一次**零成本上机探测**（任务书内判据，如 hyp 存在性寄存器）——探不到即正式关闭 C8。
 

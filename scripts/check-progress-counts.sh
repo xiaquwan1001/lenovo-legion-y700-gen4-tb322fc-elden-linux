@@ -10,9 +10,12 @@
 #   ❌ 取消 / ⛔ 搁置 ⇒ **不进分母**
 #   合并行（如 `| ✅ G1-12…21 |`，状态写在第 1 列）按区间展开计 ID 数。
 #
+# 2026-12-08（需求期封账，`.pi/plans/2026-12-08-上游化范式迁移.md` §2）：G1/G2 已封账只读，
+# 本脚本仍按行内标记现算，但 `--selftest` 断言的语义从「活动分母」改为「**封账快照**」。
+#
 # 用法：scripts/check-progress-counts.sh            # 人类可读
 #       scripts/check-progress-counts.sh --tsv      # 机器可读（键<TAB>值）
-#       scripts/check-progress-counts.sh --selftest  # 断言当前口径 36/38、10/13（漂了就 rc=1）
+#       scripts/check-progress-counts.sh --selftest  # 断言封账快照 36/38、10/13（漂了就 rc=1）
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 MODE=${1:-}
@@ -93,12 +96,15 @@ else:
               % (r['label'], r['complete'], r['in_scope'], r['total'], r['cancelled'], r['partial'], r['detail']))
 
 if mode == '--selftest':
-    exp = (("G1", 36, 38), ("G2", 10, 13))
+    # 语义（2026-12-08 封账后）：断言的是**封账快照**（历史定格），不是「活动分母」。
+    snap = (("G1", 36, 38), ("G2", 10, 13))
     bad = 0
-    for r, (lb, c, d) in zip(rows, exp):
+    for r, (lb, c, d) in zip(rows, snap):
         if (r['complete'], r['in_scope']) != (c, d):
-            print('FAIL: %s 口径 %d/%d ≠ 声明 %d/%d（先改 §0 口径注，别只改脚本）'
+            print('[封账快照] FAIL: %s 现算 %d/%d ≠ 封账快照 %d/%d（G1.md/G2.md 只读封账，行内标记不应再变）'
                   % (lb, r['complete'], r['in_scope'], c, d), file=sys.stderr)
             bad += 1
+    if not bad:
+        print('[封账快照] G1 36/38、G2 10/13 未漂（需求期封账，2026-12-08 定格）')
     sys.exit(1 if bad else 0)
 PY

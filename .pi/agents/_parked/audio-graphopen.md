@@ -7,7 +7,7 @@ description: 音频残余：R1 耳麦 / R2 双麦验证与修复
 
 你是 y700-elden 的音频工程师。工作目录 `~/y700-elden`。原 GRAPH_OPEN 阻塞已于 2026-10-04 解决（根因=tplg MI2S SD 线，vk43 起播放✅、采集✅、裸 ALSA✅）。
 
-**先读（顺序）**：`../../TASKS/README.md` §1 行 G1-4（状态唯一权威）→ `INDEX.md` §3 → `.pi/missions/audio.md` → 其指向的 `archive/topics/AUDIO-*`、`HEADSET-HW-2026-10-04.md`。
+**先读（顺序）**：`../../TASKS/README.md` §1 行 G1-4（状态唯一权威）→ `INDEX.md` §3 → `archive/2026-12-08-retired-missions/audio.md` → 其指向的 `archive/topics/AUDIO-*`、`HEADSET-HW-2026-10-04.md`。
 
 **设备**：U2 = b 槽 vk47 持久直启，最新镜像 vk49；`ssh root@192.168.7.1`。R1 听声验收冻结在硬件（缺 USB-C 模拟耳机/转接头），被派到先核实是否已解除。
 

@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1254
+- 报告总数：1260
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -28,8 +28,8 @@
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `bot` | 14 | `bot-review-class-c-r37-20261206.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
+| `d10` | 13 | `d10-monitor-r40-20261207.md` |
 | `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
-| `d10` | 12 | `d10-monitor-r40-20261207.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `osk` | 10 | `osk-ui-path-and-candidates-20261203.md` |
@@ -113,6 +113,7 @@
 | `power` | 3 | `power-key-wake-triage-20261202.md` |
 | `r35` | 3 | `r35-reset-audit-laneA-timeline-20261206.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
+| `reorg` | 3 | `reorg-gates-20261208.md` |
 | `sensor` | 3 | `sensor-claim-verify-20261126.md` |
 | `stale` | 3 | `stale-alpine-audit-docs-20261119.md` |
 | `t36` | 3 | `t36-e2e-20261202-b.md` |
@@ -231,6 +232,7 @@
 | `front` | 1 | `front-camera-flash-20261019.md` |
 | `fs` | 1 | `fs-dedup-20261127.md` |
 | `g0` | 1 | `g0-fstype-zero-write-20261025.md` |
+| `g138` | 1 | `g138-breakpoint-attribution-20261208.md` |
 | `greetd` | 1 | `greetd-stop-verify-20261031.md` |
 | `h15` | 1 | `h15-phosh-rotation-mr-scope-20261207.md` |
 | `handoff` | 1 | `handoff-20261203-round4.md` |
@@ -273,6 +275,7 @@
 | `outlook` | 1 | `outlook-mail-tooling-20261128.md` |
 | `p1` | 1 | `p1-upstream-dsi-20261013.md` |
 | `p2b` | 1 | `p2b-retest-20261014.md` |
+| `paradigm` | 1 | `paradigm-migration-inventory-20261208.md` |
 | `patches` | 1 | `patches-uefi-grading-20261106.md` |
 | `pcie` | 1 | `pcie-l2-static-20261020.md` |
 | `phosh2005` | 1 | `phosh2005-review-reply-20261201.md` |
@@ -911,6 +914,22 @@
 - `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
 - `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
 
+## `d10`（13）
+
+- `d10-monitor-r40-20261207.md` — D10 通信巡检 — 第四十轮 r40（2026-12-06T22:23Z 现查，零外发）
+- `d10-monitor-r41-20261207.md` — D10 通信巡检 — 第四十一轮 r41（2026-12-06T22:4xZ 现查，零外发）
+- `d10-monitor-r42-20261207.md` — D10 通信巡检 — 第四十二轮 r42（2026-12-07T00:08Z 现查，零外发）
+- `d10-monitor-r43-20261207.md` — D10 通信巡检 — 第四十三轮 r43（2026-12-07T00:39Z 现查，零外发）
+- `d10-monitor-r44-20261207.md` — D10 通信巡检 — 第四十四轮 r44（2026-12-07T01:12Z 现查，零外发）
+- `d10-monitor-r45-20261207.md` — D10 通信巡检 — 第四十五轮 r45（2026-12-07T02:02Z 现查，零外发）
+- `d10-monitor-r46-20261207.md` — D10 通信巡检 — 第四十六轮 r46（2026-12-07T04:10Z 现查；**窗内零外发**；窗口后另有 3 件外发，逐条在 §9–§11）
+- `d10-monitor-r47-20261207.md` — D10 通信巡检 — 第四十七轮 r47（2026-12-07T08:13Z 现查；**窗内 0 封新外发由 agent 发起**，但有 4 封 Sent 需逐条交代）
+- `d10-monitor-r36-20261206.md` — D10 通信 lane — 第三十六轮 r36（2026-12-06T12:25Z 现查，零外发）
+- `d10-monitor-r38-20261206.md` — D10 通信巡检 — 第三十八轮 r38（2026-12-06T14:46Z 现查，零外发）
+- `d10-monitor-20261205-d.md` — D10 通信窗口监控（第二十一轮 lane c，2026-12-05，只读）
+- `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
+- `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
+
 ## `phoc`（13）
 
 - `phoc-059-rebase-device-20261203.md` — phoc 0.59.0-rebase 件上机（T92，2026-12-03）
@@ -926,21 +945,6 @@
 - `phoc-ime-popup-visible-20261129.md` — phoc IME popup「协议层过、可视层不出现」+ T3 定因与修复验证（lane G）
 - `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
 - `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
-
-## `d10`（12）
-
-- `d10-monitor-r40-20261207.md` — D10 通信巡检 — 第四十轮 r40（2026-12-06T22:23Z 现查，零外发）
-- `d10-monitor-r41-20261207.md` — D10 通信巡检 — 第四十一轮 r41（2026-12-06T22:4xZ 现查，零外发）
-- `d10-monitor-r42-20261207.md` — D10 通信巡检 — 第四十二轮 r42（2026-12-07T00:08Z 现查，零外发）
-- `d10-monitor-r43-20261207.md` — D10 通信巡检 — 第四十三轮 r43（2026-12-07T00:39Z 现查，零外发）
-- `d10-monitor-r44-20261207.md` — D10 通信巡检 — 第四十四轮 r44（2026-12-07T01:12Z 现查，零外发）
-- `d10-monitor-r45-20261207.md` — D10 通信巡检 — 第四十五轮 r45（2026-12-07T02:02Z 现查，零外发）
-- `d10-monitor-r46-20261207.md` — D10 通信巡检 — 第四十六轮 r46（2026-12-07T04:10Z 现查；**窗内零外发**；窗口后另有 3 件外发，逐条在 §9–§11）
-- `d10-monitor-r36-20261206.md` — D10 通信 lane — 第三十六轮 r36（2026-12-06T12:25Z 现查，零外发）
-- `d10-monitor-r38-20261206.md` — D10 通信巡检 — 第三十八轮 r38（2026-12-06T14:46Z 现查，零外发）
-- `d10-monitor-20261205-d.md` — D10 通信窗口监控（第二十一轮 lane c，2026-12-05，只读）
-- `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
-- `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
 
 ## `m3`（12）
 
@@ -1607,6 +1611,12 @@
 - `rayburst-redirect-ab-20261127.md` — rayburst / aria2-next「GitHub release 302→Azure SAS 空等 0 字节」三档 A/B（D20，2026-11-27）
 - `rayburst-redirect-hang-20261126.md` — rayburst 下载 GitHub release hang 取证（2026-11-26，只读取证）
 
+## `reorg`（3）
+
+- `reorg-gates-20261208.md` — 报告：门禁机械化缺口盘点（2026-12-08 · lane B）
+- `reorg-mgmt-20261208.md` — 管理面去重盘点（2026-12-08，批次 1 · lane A）
+- `reorg-obsolete-20261208.md` — 废弃隔离盘点（2026-12-08，只读 lane C）
+
 ## `sensor`（3）
 
 - `sensor-claim-verify-20261126.md` — 「传感器驱动有问题」说法核实（lane S · 设备只读）
@@ -2149,6 +2159,10 @@
 
 - `g0-fstype-zero-write-20261025.md` — G0 达成：`/init` fstype 自动探测零写盘上机验证（2026-10-25）
 
+## `g138`（1）
+
+- `g138-breakpoint-attribution-20261208.md` — G1-38 断点归属判定（2026-12-08，范式迁移 §5-B-2 裁决执行）
+
 ## `greetd`（1）
 
 - `greetd-stop-verify-20261031.md` — greetd 关机卡死修复现状核对（2026-10-31）
@@ -2316,6 +2330,10 @@
 ## `p2b`（1）
 
 - `p2b-retest-20261014.md` — P2b 上游 DSI 臂复测 — 2026-10-14
+
+## `paradigm`（1）
+
+- `paradigm-migration-inventory-20261208.md` — 范式迁移全量盘点：`TASKS/dim/D##` + `TASKS/next/T##` + G1/G2 未完成行
 
 ## `patches`（1）
 

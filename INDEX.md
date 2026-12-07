@@ -106,7 +106,12 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-07 06:5x CST（第三十九轮收口，3 lane，gate a/b/c 全 rc=0））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-08 16:4x CST（仓库重整批次 2 收口，doctor --fast FAIL=0））
+> **仓库重整（2026-12-08，派单 = `.pi/plans/2026-12-08-仓库重整/PLAN.md`）**：三 lane 只读盘点（管理面去重 11 行 / 门禁缺口 125 行 / 废弃隔离 66 行）→ 批次 2 执行：
+> ① **不造轮子**：`.pi/agents/` 9 张零命中卡搬 `_parked/`（`subagents.agentExcludeDirs` 排除）、`.pi/missions/` 整目录退役、`CONCURRENCY.md` 收窄为项目增量、`maxSubagentDepth` 定 3。
+> ② **机械化**：doctor 新增 **§50–54**（pending / close-txn / host-queue / device-job / build-slot，全带阴性控制、进 fast）；退役脚本台账 `versions/retired-scripts.tsv` 接 §4+§24；`check-doc-assets` 扩扫描面并纳入 `.pi/plans`（修掉 53 处死指针）。
+> ③ **隔离**：tablet 夜间 runner 6 件 + 13 个零引用历史轮次目录进 `archive/`（带 MANIFEST/恢复方式）。
+> 盘点在 `reports/reorg-{mgmt,gates,obsolete}-20261208.md`；本轮记录 `TASKS/sessions/2026-12-08-仓库重整批次2.md`。
 > **只有人能做/能放行的事 → `TASKS/HUMAN.md`**（放行 / 真手指验收 / 等外部回复三类；agent 可自推的不进该文件）。
 > **第二十六轮（3 lane，父代理独立复跑 + 造坏对照）**：
 > ① limbus：非属性通道收窄成 **14 行判决矩阵**（6 in-window / 7 out / 1 undecided），`reports/limbus-channels-r26-20261205.md`、`TASKS/next/T57.md`。

@@ -1,0 +1,45 @@
+# 退役脚本台账（2026-12-08 仓库重整 lane C B0 建；机器判据见 scripts/doctor/04-retired.sh 与 24-scripts-index.sh）
+# 纳入判据：scripts/*.sh|*.py 里出现行首 `# RETIRED <date>` 注释 ⇒ 必须在此有行（全文件扫，不只看头 8 行）。
+# superseded_by = 现役取代者路径；一次性取证件写 `none（一次性取证件，结论/配方见 <报告>）`；未查明写 unknown。改账时保留行，只改值。
+path	retired_date	superseded_by	evidence
+scripts/android-slim-v3-build.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/disk-audit-20261126.md）	reports/disk-audit-20261126.md
+scripts/android-v3-bringup-walkthrough.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/android-a-slot-mech-rejudge-20261121.md）	reports/android-a-slot-mech-rejudge-20261121.md
+scripts/arm-window-hunt.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/scripts-hardening-2-20261121.md）	reports/scripts-hardening-2-20261121.md
+scripts/b3b-session-retry.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/script-cleanup-audit-20261112.md）	reports/script-cleanup-audit-20261112.md
+scripts/b5-u2-atomic-timeline.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/artifacts/tablet-offload-20261030/l2a-dep-grep-3.log）	reports/artifacts/tablet-offload-20261030/l2a-dep-grep-3.log
+scripts/bb-magic-scan.py	2026-11-27	none（一次性取证件，结论/配方见 reports/uefi-posctrl-20261103-summary.md）	reports/uefi-posctrl-20261103-summary.md
+scripts/blackout-passive-scan.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/audit-20261119/A3-scripts-audit.tsv）	reports/audit-20261119/A3-scripts-audit.tsv
+scripts/build-athm-probe.sh	2026-11-27	none（一次性取证件，结论/配方见 header 自述）	header 自述
+scripts/build-boot-slim.sh	2026-11-27	unknown（header 自述）	header 自述
+scripts/build-payload-hook.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/scripts-index-20261120.md）	reports/scripts-index-20261120.md
+scripts/c1-iprule-build.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/c1-iprule-vk95-20261011.md）	reports/c1-iprule-vk95-20261011.md
+scripts/deskstack-sample.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/scripts-index-20261120.md）	reports/scripts-index-20261120.md
+scripts/deskstack-switch.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/scripts-index-20261120.md）	reports/scripts-index-20261120.md
+scripts/device-window-collect.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/script-audit-ssh-20261118.md）	reports/script-audit-ssh-20261118.md
+scripts/edl-peek.sh	2026-11-27	unknown（reports/ltbox-evaluation-20261118.md）	reports/ltbox-evaluation-20261118.md
+scripts/fb-survey.py	2026-11-27	none（一次性取证件，结论/配方见 reports/uefi-payload-execution-20261104.md）	reports/uefi-payload-execution-20261104.md
+scripts/kexec-bs-cycle.sh	2026-11-27	unknown（reports/script-redundancy-audit-20261112.md）	reports/script-redundancy-audit-20261112.md
+scripts/kexec-diag-test.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/script-audit-ssh-20261118.md）	reports/script-audit-ssh-20261118.md
+scripts/lf2-expected.py	2026-11-27	none（一次性取证件，结论/配方见 reports/pstore-ram-initrd-guard-20261116.md）	reports/pstore-ram-initrd-guard-20261116.md
+scripts/mailbox-quota-reclaim-20261125.py	2026-11-27	none（一次性取证件，结论/配方见 reports/arch-audit-20261127.md）	reports/arch-audit-20261127.md
+scripts/make-gpt-only-xml.py	2026-11-27	none（一次性取证件，结论/配方见 reports/script-audit-edl-20261118.md）	reports/script-audit-edl-20261118.md
+scripts/n7-vk127-camera-blank.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/主机侧-B13-20261117.md）	reports/主机侧-B13-20261117.md
+scripts/oob-gs1-activate.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/audit-20261119/A3-scripts-audit.tsv）	reports/audit-20261119/A3-scripts-audit.tsv
+scripts/q26-recheck.sh	2026-11-27	unknown（header 自述）	header 自述
+scripts/q28-coldboot-collect.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/主机侧-B13-20261117.md）	reports/主机侧-B13-20261117.md
+scripts/q28-disp-ab-sample.sh	2026-11-27	unknown（reports/q28-v2-mdss-reset-20261023.md）	reports/q28-v2-mdss-reset-20261023.md
+scripts/q32-arm.sh	2026-11-27	unknown（reports/主机侧-B13-20261117.md）	reports/主机侧-B13-20261117.md
+scripts/qemu-ramoops-initrd-ab.sh	2026-11-27	unknown（reports/pstore-ram-initrd-guard-20261116.md）	reports/pstore-ram-initrd-guard-20261116.md
+scripts/real-vs-ladder.sh	2026-11-27	scripts/uefi-r21-sbstop-ladder.sh	reports/script-cleanup-audit-20261112.md
+scripts/retire-reboot2.sh	2026-11-27	unknown（header 自述）	header 自述
+scripts/sd-run-variant.sh	2026-11-27	unknown（reports/主机侧-B13-20261117.md）	reports/主机侧-B13-20261117.md
+scripts/sd-variant-build.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/artifacts/tablet-offload-20261030/l2a-offline-packages.md）	reports/artifacts/tablet-offload-20261030/l2a-offline-packages.md
+scripts/send-upstream-report.py	2026-11-27	none（一次性取证件，结论/配方见 reports/audit-20261119/A3-scripts-audit.tsv）	reports/audit-20261119/A3-scripts-audit.tsv
+scripts/skewcal-frame-stats.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/audit-20261119/A3-scripts-audit.tsv）	reports/audit-20261119/A3-scripts-audit.tsv
+scripts/skewcal-measure.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/audit-20261119/A3-scripts-audit.tsv）	reports/audit-20261119/A3-scripts-audit.tsv
+scripts/slotboot-run.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/lanes-consolidated-20261101.md）	reports/lanes-consolidated-20261101.md
+scripts/t14-rebuild.sh	2026-11-27	unknown（reports/scripts-index-20261120.md）	reports/scripts-index-20261120.md
+scripts/t5-q24-capture.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/script-cleanup-audit-20261112.md）	reports/script-cleanup-audit-20261112.md
+scripts/uefi-ddr-trial.sh	2026-11-27	unknown（reports/doc-slim-20261102.md）	reports/doc-slim-20261102.md
+scripts/wd-c1-noworkaround.dev.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/c1-noworkaround-20261013.md）	reports/c1-noworkaround-20261013.md
+scripts/wd-c1-verify.dev.sh	2026-11-27	none（一次性取证件，结论/配方见 reports/stale-alpine-audit-scripts-20261119.md）	reports/stale-alpine-audit-scripts-20261119.md

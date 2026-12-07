@@ -1,3 +1,9 @@
 {
-  "sessionDir": ".pi/sessions"
+  "sessionDir": ".pi/sessions",
+  "subagents": {
+    "agentExcludeDirs": [
+      "agents/_parked"
+    ],
+    "maxSubagentDepth": 3
+  }
 }

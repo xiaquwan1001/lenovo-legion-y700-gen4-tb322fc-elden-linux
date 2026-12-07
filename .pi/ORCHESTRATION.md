@@ -29,16 +29,19 @@
 | `code-boundary` | 代码边界检查：上游化三问门、checkpatch/DTC/ABI、下游隔离、单写者/模块边界 | 越界重构、无指派的功能实现 |
 
 二级执行（叶，可选）：`impl-worker`（有界实现）、`verify-worker`（只读独立复核），以及既有专题卡
-（`camera`/`bootchain`/`dt-ui`/`upstream-m`/`bench`/…，作为某个子任务的专才）。
+（`upstream-m`/`uefi`/`android-compat`/`userland-decouple`/`modular-kernel`/`el2-virt`/`github-facade`/`task-planner`，作为某个子任务的专才）。
+**30 天零命中的 9 张专题卡已搬 `.pi/agents/_parked/`（2026-12-08 仓库重整 B6）并由 project settings
+`subagents.agentExcludeDirs=["agents/_parked"]` 排除发现；恢复 = `git mv` 回上层，别只改排除表。**
 
 ---
 
 ## 3. 生效参数（配置真值，不在此发明）
 
-- `maxSubagentDepth: 2`（默认）—— root=0，L1=1，L2=2；**L3 被 subagent 工具拒绝**（`depth > maxSubagentDepth` 报错）。`0` 关闭派发。
-- 并发上限 = pi-subagents 的 `maxConcurrent`（现查 `~/.pi/agent/settings.json`，不在此写死）。
+- `maxSubagentDepth: 3`（2026-12-08 仓库重整 B1 实测后定）—— root=0，L1=1，L2=2，**L3=3（可选，只读复核）**；`depth > max` 报错。`0` 关闭派发。
+  **真值 = 本项目 `.pi/settings.json` 的 `subagents.maxSubagentDepth`**（全局 `~/.pi/agent/settings.json` 无此键 ⇒ 不写时默认 2，与全局规则 18 的「默认 3 层」不一致；本文件不再写死数字）。
+- 并发上限 = pi-subagents 真键名 `globalConcurrencyLimit` / `maxActiveAsyncRunsPerSession` / `maxSubagentSpawnsPerSession`（旧文写的 `maxConcurrent` **不存在**）；现查 `~/.pi/agent/settings.json`，不在此写死。
 - **树内配额（策略，非配置）**：总管同时 ≤ **4 个 L1**；每个 L1 同时 ≤ **3 个 L2**；
-  合计 ≤ 4 + 4×3 = **16**。L2 不得再派（深度与工具双重保证，见 §4）。
+  合计 ≤ 4 + 4×3 = **16**。L3 只读复核由 L1 按需派，不参与配额计数。
 - 值真源 = `~/.pi/agent/settings.json` 的 `subagents` 段（全局）+ 本项目 `.pi/settings.json`（覆盖）；provider/模型清单 = `~/.pi/agent/custom-providers.json`。
   **fabric.json 已于 2026-11-21 随 pi-fabric 卸载删除**（本项目 `.pi/fabric.json` 一并删除，2026-11-26 审计 A12）。**改后必须 `/reload` 才生效。**
 
@@ -46,12 +49,12 @@
 
 ## 4. 递归的硬条件（技术事实，派错就“静默不能派”）
 
-1. **L1 要能派 L2，角色卡/派工必须开 `allowNestedSubagents: true`**（worker/reviewer 已在 settings.json 开启）：
-   只有它会把 `subagent` 工具放进子代理工具集；不开 ⇒ L1 只是普通叶，**无法派 L2**（不是报错，是根本没工具）。
-2. **L2 是叶**：L2 角色不开 `allowNestedSubagents`，拿不到 `subagent` 工具，
-   再叠加 `maxSubagentDepth` 上限，形成双重硬闸。
-3. **`tools` 是完整白名单**（不是增量）：角色卡 front-matter 不列 `bash`/`read`/`edit`/`write`/`grep`/`find`/`ls` 就没有；
-   要 `web_*` 必须显式列。开 `allowNestedSubagents: true` 后 `subagent` 工具自动可用。
+1. **要派下一层，角色卡/派工必须开 `allowNestedSubagents: true`**（全局 settings 已给 researcher/reviewer/worker 开启）：
+   只有它会把 `subagent` 工具放进子代理工具集；不开 ⇒ 该子代理只是普通叶，**无法再派**（不是报错，是根本没工具）。
+2. **层级由 `maxSubagentDepth` 叠加角色卡开关双重闸**：叶角色不开 `allowNestedSubagents`，拿不到 `subagent` 工具；
+   开了也到不了第 4 层。
+3. **工具面一律继承（`tools: inherit`）**：角色卡 front-matter **不写 `tools:`/`excludeTools`**——写了就是严格 allowlist，
+   中途缺工具会直接失败（全局规则 24）。要收窄工具面用全局 `agentOverrides`，不在角色卡里写。
 4. **本项目模型一律用 ustc 池**（`custom.ustc-pool/*`，经本机 litellm 网关 `ustc-pool` 轮转 key）：
    默认 `ustc`、执行/实现 `ustc-glm`、研究 `ustc-dsf`、审计/边界检查 `ustc-qwen`。
    派工时写显式 `provider/model`（别名在会话内可能不解析）；池内 key 轮转/限流由 litellm 负责，不手动绑 key。
@@ -133,9 +136,9 @@ const r = await subagent({
 
 ## 9. 自检清单（改配置/角色卡后跑一遍）
 
-1. `python3 -m json.tool ~/.pi/agent/settings.json` 通过；`subagents.defaultModel` 指向 `custom.ustc-pool/*`（禁 `deepseek/*`、`custom.nexavlinks-com/*`），并发上限 = pi-subagents 的 `maxConcurrent`（现查值，不在此写死）。
+1. `python3 -m json.tool ~/.pi/agent/settings.json` 与 `.pi/settings.json` 均通过；`subagents.defaultModel` 指向 `custom.ustc-pool/*`（禁 `deepseek/*`、`custom.nexavlinks-com/*`）；并发键用真名（`globalConcurrencyLimit`/`maxActiveAsyncRunsPerSession`/`maxSubagentSpawnsPerSession`），现查不写死。
 2. 新角色卡（`.pi/agents/*.md`）能被 `subagent` 工具按名字解析；`model`/`thinking` 如期（未知模型会报 `Unknown subagent model` ⇒ 需 `/reload`）。
-3. 冒烟：总管派 1 个 L1（角色卡开 `allowNestedSubagents: true`），L1 再派 1 个 L2 跑一条 `echo` 并回传——证明深度 2 与递归工具授权可用。
+3. 冒烟：总管派 1 个 L1（角色卡开 `allowNestedSubagents: true`），L1 再派 1 个 L2 跑一条 `echo` 并回传——证明递归工具授权可用；L2→L3 同理（`maxSubagentDepth: 3` 已写进 `.pi/settings.json`）。
 4. 冒烟后核对 L2 回执确已产出，且 L2 工具集里没有 `subagent`（深度与工具双重闸）。
 5. `/reload` 后改动才进入运行中的会话；`scripts/check-doctor.sh` FAIL=0；`git commit`。
 
@@ -156,6 +159,7 @@ const r = await subagent({
 
 ## 10. 扩角色（保持单一真源）
 
-新增一级角色 = 新文件 `.pi/agents/<name>.md`（`name`/`description`/`model`/`thinking`/`tools` + 角色正文，
-正文里引用本文件而不复制行为标准）→ 在 §2 表加一行 → `.pi/README.md` 角色表同步。
+新增一级角色 = 新文件 `.pi/agents/<name>.md`（front-matter：`name`/`description`/`model`/`thinking`；**不写 `tools:`**，
+一律继承；角色正文引用本文件而不复制行为标准）→ 在 §2 表加一行 → `.pi/README.md` 角色表同步。
+**30 天零命中的卡先搬 `.pi/agents/_parked/`（由 `subagents.agentExcludeDirs` 排除），不要直接删。**
 新增二级 = 只加一个叶卡，并在 §2 末句列出；无需改协议。

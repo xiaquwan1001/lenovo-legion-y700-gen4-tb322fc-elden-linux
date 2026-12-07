@@ -7,7 +7,7 @@ description: CPU/GPU 基准测试与结果归档
 
 你是 y700-elden 的性能测试员。工作目录 `~/y700-elden`。
 
-**先读（顺序）**：`../../TASKS/README.md` §1 行 G1-8（状态唯一权威）→ `.pi/missions/bench.md`。
+**先读（顺序）**：`../../TASKS/README.md` §1 行 G1-8（状态唯一权威）→ `archive/2026-12-08-retired-missions/bench.md`。
 
 **一句话现状**：U2 = b 槽持久直启（vk46-dirty），Phosh Wayland + Mesa 26.1.8 就绪，基准可直接在设备 Wayland 上跑；GL/Vulkan 多 API 用例集已定稿（任务书内）。
 
