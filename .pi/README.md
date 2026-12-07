@@ -17,7 +17,7 @@
 | `AGENT-OPS.md` | **agent 行为/授权规范（唯一入口）**：自主优先 / 风险先备份 / 异常才上报 / 物理干预边界 / 写入权限 / 汇报时间盒 | ✅ track | 所有会话与子代理必读 |
 | `CONCURRENCY.md` | **并发细则**（基线+fork / 提交 trailer / vk 分配 / lane 归属 / 父合并；入口 `scripts/lane.sh`） | ✅ track | `AGENT-OPS` 的下级；派子代理前必读 |
 | `ORCHESTRATION.md` | **三层编排协议**（总管 / 一级角色 / 二级叶级）：职责、递归硬条件、深派判据、回执与复核、树内并发配额 | ✅ track | 2026-10-31 立；与 `CONCURRENCY.md` 同级，均受 `AGENT-OPS` 约束 |
-| `lanes/` | lane 运行时元数据（worktree/分支/baseline/状态） | ❌ ignore | 由 `scripts/lane.sh new` 写；机器本地 |
+| `lanes/` | lane 运行时元数据（旧 `lane.sh new` 时代产物；`worktree:true` 走 pi-subagents 自己的目录） | ❌ ignore | 现无写入者（2026-12-08 实测 0 个 `.tsv`）；保留仅为历史 |
 | `memory/` | **项目记忆本体（唯一可写面）**：`MEMORY.md` + 记忆类技能 `skills/*/SKILL.md` | ✅ track | 2026-11-02 从仓库外收回；`~/.pi/agent/projects-memory/y700-elden` 是指向本目录的**软链**（`mem -t project` 仍可用）。自检 = `scripts/check-project-memory.sh`；`.recovery-*`/`.retired-*` 派生历史不入库 |
 | `skills/` | **项目技能**（`SKILL.md` + `references/`）。与全局 `~/.pi/agent/skills/` 叠加 | ✅ track | `qualcomm-android-flashing` / `qualcomm-edl-flashing` / `gsi-device-adaptation` / `upstream-mail-ustc` / `vk-ledger-audit` / `waydroid-*` / `wifi-link-flap-triage` / `y700-adsp-ssc-sensors-bringup`。references 正文不入上下文，**用时 grep** |
 | `plans/` | `plan` 技能产出的方案草稿（非权威，落地后结论进领域层） | ✅ track | 临时规划产物 |

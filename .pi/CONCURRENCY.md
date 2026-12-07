@@ -12,7 +12,7 @@
    `.githooks` + `versions/` = 父会话专属；子代理只写派单白名单内的路径。
 2. **文件归属不重叠**：并发子代理的写路径必须互斥；跨路径需求 ⇒ 回父会话协调（不得私自扩权）。
 3. **设备是单一串行资源**：上机/刷写/复现一律 `scripts/device-lock.sh`（或多步事务 `scripts/device-job.sh`，它自己持锁）。
-4. **内核改动必走 worktree**：`geekidos-linux` 主 checkout 不允许多 agent 同改（用 `subagent({worktree:true})` 或 `scripts/lane.sh new`）。
+4. **内核改动必走 worktree**：`geekidos-linux` 主 checkout 不允许多 agent 同改（用 `subagent({worktree:true})`；`scripts/lane.sh new` 已于 2026-12-08 退役）。
 
 ## 2. 提交信息（`.githooks/commit-msg` 强校验）
 
