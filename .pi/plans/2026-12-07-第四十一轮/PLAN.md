@@ -15,6 +15,7 @@
 | **a** H15 备料 | `phosh#1165` 回帖草稿（口径翻转 + AI 披露）+ 完整 MR 描述草稿 + MR 实现范围（按 0.58 原型对照上游可接受面）+ `TASKS/next/T84.md` 追加立项段 | L0（本地起草） | `out/gitlab-20261207/*`（新建）、`reports/h15-phosh-rotation-mr-scope-20261207.md`（新建）、`TASKS/next/T84.md`（追加）、`TASKS/HUMAN.md`（H15 行指针） | `bash gate.sh --lane a` | 纯本地 |
 | **b** D10 r41 巡检 | 窗 `2026-12-06T22:23:48Z → 现查时刻`：USTC 三箱 + GNOME/Mobian/GitHub 对象 + lore 在飞线程 + bot-review 全树一次 | L0（只读，复用 `/tmp/d10r40/*` 脚本口径） | `reports/d10-monitor-r41-20261207.md`（新建）、`TASKS/dim/D10.md`（只追加 1 行表行） | `bash gate.sh --lane b` | 网络只读，串行 |
 | **c** H1 频率门复核 | 12-07 UTC 名额复核：`send-rate.py --check --from-send-sh wcn7861-bt-v4/SEND.sh --date 2026-12-07` + `send-preflight.sh`（树 `/tmp/pf-v4`）+ 三道核对 | L0（只读/本地 build） | `patches/upstream/wcn7861-bt-v4-20261206/GATES.md`（追加一段现查） | `bash gate.sh --lane c` | build 轻（≤1 min） |
+| **e** D10 r42 巡检 | 窗 `2026-12-06T22:56:46Z → 现查时刻`：同上五面 + bot-review（距 r41 已 ≥30 min） | L0（只读） | `reports/d10-monitor-r42-20261207.md`（新建）、`TASKS/dim/D10.md`（只追加 1 行） | `bash gate.sh --lane e` | 网络只读 |
 | **d** 文档下沉第 7 刀 | `TASKS/NEXT.md` §4.0a 四条已收口长行（`T57`/`T104`/`T105`/`T106`）逐字下沉 + 就地指针 | L0（本地） | `TASKS/NEXT.md`、`TASKS/sessions/2026-12-07-§4.0a收口行下沉-c.md`（新建）、`reports/doc-trim7-20261207.md`（新建） | `bash gate.sh --lane d` | 纯本地 |
 
 **顺序**：a（本地，不占网络）→ 等 ≥22:53Z → b → d（本地）→ 等 ≥00:00Z（12-07 UTC 日界）→ c → 收尾。

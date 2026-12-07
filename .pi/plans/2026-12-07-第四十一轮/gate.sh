@@ -10,10 +10,11 @@ fail() { echo "  FAIL: $*"; RC=1; }
 ok()   { echo "  ok:   $*"; }
 skip() { echo "  SKIP: $*"; }
 
-LANES="a b c d"
+LANES="a b c d e"
 OUT=out/gitlab-20261207
 REP_A=reports/h15-phosh-rotation-mr-scope-20261207.md
 REP_B=reports/d10-monitor-r41-20261207.md
+REP_E=reports/d10-monitor-r42-20261207.md
 REP_C=patches/upstream/wcn7861-bt-v4-20261206/GATES.md
 REP_D=reports/doc-trim7-20261207.md
 SINK_D=TASKS/sessions/2026-12-07-§4.0a收口行下沉-c.md
@@ -67,25 +68,33 @@ lane_a() {
   rm -rf "$t"
 }
 
-lane_b() {
-  echo "== lane b: D10 r41 巡检（只读） =="
-  [ -f "$REP_B" ] && ok "B1 报告在盘" || fail "B1 缺 $REP_B"
-  if [ -f "$REP_B" ]; then
-    for k in '2026-12-06T22:23' '零外发'; do
-      grep -qF -- "$k" "$REP_B" && ok "B2 报告含「$k」" || fail "B2 报告缺「$k」"
-    done
+d10_lane() {   # $1=前缀 $2=报告 $3=窗口起点 $4=D10.md 里应出现的报告名
+  local P=$1 REP=$2 WIN=$3 NAME=$4
+  echo "== lane $P: D10 巡检（只读） =="
+  [ -f "$REP" ] && ok "$P""1 报告在盘 $REP" || fail "$P""1 缺 $REP"
+  if [ -f "$REP" ]; then
+    grep -qF -- "$WIN" "$REP" && ok "$P""2 报告含窗口起点「$WIN」" || fail "$P""2 报告缺窗口起点「$WIN」"
+    grep -qF '零外发' "$REP" && ok "$P""2b 报告含零外发声明" || fail "$P""2b 报告缺零外发声明"
     for k in 'INBOX' 'lore' 'GitHub' 'bot-review' '需'; do
-      grep -qF -- "$k" "$REP_B" && ok "B3 覆盖面「$k」" || fail "B3 报告缺面「$k」"
+      grep -qF -- "$k" "$REP" && ok "$P""3 覆盖面「$k」" || fail "$P""3 报告缺面「$k」"
     done
-    grep -qE 'rc=[0-3]' "$REP_B" && ok "B4 含 bot-review rc 读数" || fail "B4 缺 bot-review rc"
-    grep -qF '未处理' "$REP_B" && ok "B5 含未处理计数" || fail "B5 缺未处理计数"
-    if grep -qE 'Result: 250|已发送|已 push|SEND\.sh --send' "$REP_B"; then
-      fail "B6 报告自述外发（本轮零外发）"
+    grep -qE 'rc=[0-3]' "$REP" && ok "$P""4 含 bot-review rc 读数" || fail "$P""4 缺 bot-review rc"
+    grep -qF '未处理' "$REP" && ok "$P""5 含未处理计数" || fail "$P""5 缺未处理计数"
+    if grep -qE 'Result: 250|已发送|已 push|SEND\.sh --send' "$REP"; then
+      fail "$P""6 报告自述外发（本轮零外发）"
     else
-      ok "B6 无外发动作自述"
+      ok "$P""6 无外发动作自述"
     fi
   fi
-  grep -qF 'd10-monitor-r41-20261207.md' TASKS/dim/D10.md && ok "B7 D10.md 有 r41 行" || fail "B7 D10.md 缺 r41 行"
+  grep -qF "$NAME" TASKS/dim/D10.md && ok "$P""7 D10.md 行指向 $NAME" || fail "$P""7 D10.md 缺指向 $NAME 的行"
+}
+
+lane_b() {
+  d10_lane b "$REP_B" '2026-12-06T22:23:48Z' 'd10-monitor-r41-20261207.md'
+}
+
+lane_e() {
+  d10_lane e "$REP_E" '2026-12-06T22:56:46Z' 'd10-monitor-r42-20261207.md'
 }
 
 lane_c() {
