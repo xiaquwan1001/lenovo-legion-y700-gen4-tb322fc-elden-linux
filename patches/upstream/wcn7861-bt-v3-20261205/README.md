@@ -29,7 +29,15 @@
 
 ## 处置状态
 
-**冻结，不发**（2026-12-05 晚裁定）。原因 = 维护者当面点名：v1 与 v2 同一 UTC 日相隔 3 小时重投（PITFALLS **#847**）。现由 `scripts/send-rate.py` 硬拦：同日 `family:wcn7861-bt` / `holtmann.org` / `linux-bluetooth@vger.kernel.org` 等 8 个频率键已用满 ⇒ `send-preflight` G8、`send-approval --request/--approve`、本目录 `SEND.sh` 门 2 三处同时拒发。
+> **★2026-12-07 更新：本目录 = 永久退役（不是「冻结待解」）。**
+> v4（`../wcn7861-bt-v4-20261206/`，**2026-12-07T05:22:22Z 已投**，`Result: 250`、lore 200、patchwork `15060414` `new`）
+> 换成了维护者更接受的做法：**不新建 `qcom,wcn7861-bt.yaml`**，而是在既有 `qcom,wcn7850-bt.yaml` 里写成 fallback 对
+> `qcom,wcn7861-bt, qcom,wcn7850-bt`（+ 对 WCN7861 强制 `firmware-name`）。
+> 因此本目录两枚都**没有投出去的必要**：1/2（新建 binding）= 被 v4 编辑既有 yaml 取代；
+> 2/2（`hci_qca` 加 WCN7861 匹配项）= **本来就不需要** —— fallback 对让既有 `qca_soc_data_wcn7850` 直接匹配，
+> 驱动侧零改动（v4 的 commit message 已写明这点）。下面的「解冻三条件」**作废**，不再尝试解冻。
+
+**历史状态（2026-12-05 裁定，已被上条取代）：冻结，不发。** 原因 = 维护者当面点名：v1 与 v2 同一 UTC 日相隔 3 小时重投（PITFALLS **#847**）。原因 = 维护者当面点名：v1 与 v2 同一 UTC 日相隔 3 小时重投（PITFALLS **#847**）。现由 `scripts/send-rate.py` 硬拦：同日 `family:wcn7861-bt` / `holtmann.org` / `linux-bluetooth@vger.kernel.org` 等 8 个频率键已用满 ⇒ `send-preflight` G8、`send-approval --request/--approve`、本目录 `SEND.sh` 门 2 三处同时拒发。
 
 解冻条件（三条都要）：
 1. 先回 Krzysztof 那封（致歉 + 说明频率已成硬门）—— **由用户本人发**（2026-12-05 用户裁定）；参考草稿 `out/mail-20261205/reply-marcel-rate.md`（agent 起草，用户自行取舍）；
