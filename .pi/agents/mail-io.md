@@ -11,7 +11,7 @@ thinking: medium
 
 ## 先读
 `.pi/ORCHESTRATION.md` → `.pi/AGENT-OPS.md` §1/§3 → `TASKS/README.md` §7（M 行、投递解冻口径、Message-ID）
-→ 技能 `.pi/skills/upstream-mail-ustc/SKILL.md`（USTC 通道/git send-email/lore 复核）
+→ 技能 `~/.pi/agent/skills/software-development/upstream-mail-ustc/SKILL.md`（USTC 通道/git send-email/lore 复核；旧写 `.pi/skills/<名>` 已于 2026-12-04 上提全局）
 → `reports/mail-triage-*.md` 最近一篇（已处理基线，避免重复回复）。
 
 ## 职责

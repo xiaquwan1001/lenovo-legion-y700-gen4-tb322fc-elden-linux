@@ -4,21 +4,21 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1264
+- 报告总数：1268
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
-| `droidloom` | 62 | `droidloom-61-promotion-batch1-20261206.md` |
+| `droidloom` | 63 | `droidloom-upstream-follow-r49-20261208.md` |
 | `upstream` | 55 | `upstream-batch-20261209-20261205.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 29 | `t82-d07-prep-r36-20261206.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `mobian` | 23 | `mobian-ci-check-20261204.md` |
-| `atl` | 21 | `atl-p0-e2e-r47-20261207.md` |
-| `limbus` | 21 | `limbus-r36-20261206.md` |
+| `atl` | 22 | `atl-capability-coverage-r49-20261208.md` |
+| `limbus` | 22 | `limbus-appsealing-static-r49-20261208.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
@@ -56,6 +56,7 @@
 | `send` | 6 | `send-preflight-m8-r31-20261206.md` |
 | `wcn7861` | 6 | `wcn7861-reply-draft-r34-20261206.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
+| `comm` | 5 | `comm-lane-r49-20261208.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
@@ -67,7 +68,6 @@
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
-| `comm` | 4 | `comm-lane-r34-20261206.md` |
 | `g1` | 4 | `g1-38-osk-autoshow-relay-20261206.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
 | `gesture` | 4 | `gesture-apk-flows-20261201.md` |
@@ -439,8 +439,9 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
-## `droidloom`（62）
+## `droidloom`（63）
 
+- `droidloom-upstream-follow-r49-20261208.md` — droidloom 上游跟进 · 第四十九轮（2026-12-08，零设备、零外发）
 - `droidloom-61-promotion-batch1-20261206.md` — 61 转正评估 · 第一批（2026-12-06 第三十五轮）：audio / ime / camera(AE) / 持久性 3× —— 14/14 PASS，**已转正**
 - `droidloom-61-reboot-20261206.md` — droidloom 61 转正最后一条判据：主机重启后仍 ready（2026-12-06 第三十六轮）
 - `droidloom-b1-composer3-hal-symbol-break-20261206.md` — droidloom 61 自洽集合取证（第三十二轮）：三个部署缺口（b1 / b2a / b2b）
@@ -684,8 +685,9 @@
 - `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
 - `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
 
-## `atl`（21）
+## `atl`（22）
 
+- `atl-capability-coverage-r49-20261208.md` — ATL 层能力覆盖面（2026-12-08，第四十九轮 lane B）——从 11 行能力表升级为带分母的覆盖面读数
 - `atl-p0-e2e-r47-20261207.md` — P0 链补丁面端到端（`ndk_sample_endless_tunnel` → `5-window`）— 第四十七轮 lane a（2026-12-07）
 - `atl-p0-step5-r45-20261207.md` — ATL P0 自编链补 `--step 5`（上游 libopensles-standalone → P0 前缀）（2026-12-07，第四十五轮 lane b）
 - `atl-gles-r28-20261206.md` — ATL 真墙②（GLES / SurfaceView）第二十八轮 lane d：可判 + 已跨（当前基线 4/4 `5-window ran_ok`）
@@ -708,8 +710,9 @@
 - `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
 - `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
 
-## `limbus`（21）
+## `limbus`（22）
 
+- `limbus-appsealing-static-r49-20261208.md` — Limbus × AppSealing 2.35.1 `libcovault-appsec.so` 静态取证（第四十九轮 lane A，2026-12-08）
 - `limbus-r36-20261206.md` — limbus r36（T57 第三十一轮）：判掉唯一 undecided 行 + 下一条可执行判据 = `uname()` / `.hkr KERNEL_VER`
 - `limbus-r36-localversion-ab-20261206.md` — limbus KERNEL_VER 内核 A/B（T57 第三十二轮）：`A`/`B` 两臂**都 kill** ⇒ 通道证真、判据证伪
 - `limbus-singlekey-bootimage-r30-20261206.md` — limbus 单键实验（第三十轮 lane b）：`ro.bootimage.build.fingerprint` 存在性
@@ -1238,6 +1241,14 @@
 - `build-kernel-dsi-guard-20261124.md` — D5⑤：build-kernel.sh DSI 守卫 pristine 上游树假阳性 — 修复回执（2026-11-24）
 - `build-stage-no-danger-units-20261120.md` — lane C：构建器 stage 不装危险件（P0-2，2026-11-20）
 
+## `comm`（5）
+
+- `comm-lane-r49-20261208.md` — 通信 lane r49（第四十九轮 lane D / D10 常设第十轮）— 2026-12-08 现查；**本轮零外发**
+- `comm-lane-r34-20261206.md` — 通信只读 lane · 第三十四轮（2026-12-06）
+- `comm-triage-r37-20261206.md` — R2 外部回复巡检（第三十七轮，2026-12-06T14:0xZ 现查，零外发 / 零投递 / 零回帖）
+- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
+- `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
+
 ## `desktop`（5）
 
 - `desktop-baseline-b6-local-bins-20261203.md` — §43 B6 改成「本地 divert 登记制」（T92 待办 1）
@@ -1321,13 +1332,6 @@
 - `c5-u7-container-camera-20261028.md` — C5/U7 容器相机：从「需装 APK」推进到「HAL 静态元数据为空」——真卡点换人（2026-10-28）
 - `c5-u7-gralloc-device-20261028.md` — C5/U7 容器相机 gralloc 崩溃：设备侧判别 E1/E2 与最小修法（2026-10-28）
 - `c5-u7-gralloc-layout-20261028.md` — C5/U7 容器相机「帧交给图形层」崩溃：gralloc 布局定位（2026-10-28）
-
-## `comm`（4）
-
-- `comm-lane-r34-20261206.md` — 通信只读 lane · 第三十四轮（2026-12-06）
-- `comm-triage-r37-20261206.md` — R2 外部回复巡检（第三十七轮，2026-12-06T14:0xZ 现查，零外发 / 零投递 / 零回帖）
-- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
-- `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
 
 ## `g1`（4）
 

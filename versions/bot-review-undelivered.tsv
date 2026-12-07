@@ -9,4 +9,4 @@ patches/upstream/iris-rc5-20261130	patches/upstream/iris-rc5-20261130/README.md:
 patches/upstream/m6-b5-v2-20261102	patches/upstream/m6-b5-v2-20261102/README.md:5	重出；未发送	2026-12-06
 patches/upstream/wayland-navigation-intent-20261129	patches/upstream/wayland-navigation-intent-20261129/README-rfc.md:1	RFC 草案配套文本（未投递，2026-12-01）	2026-12-06
 patches/upstream/wcn7861-bt-binding-20261204	out/mail-20261204/wcn7861-bt-binding/README.md:4	DRAFT ONLY / 不可单独投	2026-12-06
-patches/upstream/wcn7861-bt-v3-20261205	patches/upstream/wcn7861-bt-v3-20261205/README.md:32	**冻结，不发**（2026-12-05 晚裁定）	2026-12-06
+patches/upstream/wcn7861-bt-v3-20261205	patches/upstream/wcn7861-bt-v3-20261205/README.md:40	取代）：冻结，不发	2026-12-08

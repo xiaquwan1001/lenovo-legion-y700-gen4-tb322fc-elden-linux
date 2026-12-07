@@ -17,6 +17,12 @@
 
 > **📚 第二十六轮（3 lane：limbus 通道收窄 / 文档下沉 / ATL 音频判据）指针见 `reports/doc-trim4-20261205.md` §2。**
 
+> **📚 第四十九轮（2026-12-08，4 lane 全主机侧）指针**（过程与读数 = `TASKS/sessions/2026-12-08-第四十九轮.md`）：
+> limbus 静态取证 `reports/limbus-appsealing-static-r49-20261208.md`（**免重编路 = 0**）·
+> ATL 能力覆盖面 `reports/atl-capability-coverage-r49-20261208.md`（**ran_ok 11/16**、符号 198/3/55）·
+> droidloom 上游 `reports/droidloom-upstream-follow-r49-20261208.md`（**零推进**）·
+> 通信 `reports/comm-lane-r49-20261208.md`（人类 10 封、零外发、bot-review rc=3 / High 0）。
+
 > **★2026-12-05 第十五轮 → 第二十五轮（一天 11 轮）的逐轮叙事已逐字下沉**（原 `TASKS/NEXT.md` 20–84 行，零删改）→ `sessions/2026-12-05-§4-轮次叙事下沉.md`；抽段区间、sha 对与回滚见 `reports/doc-trim4-20261205.md`。本节只留开放项与指针。
 
 **12-05 收口后仍开放的项（短表；一行 = 现口径 + 指针；逐轮过程全文在上面那行指针里）**
