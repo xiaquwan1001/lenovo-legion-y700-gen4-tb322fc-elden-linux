@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1247
+- 报告总数：1249
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -19,8 +19,8 @@
 | `mobian` | 23 | `mobian-ci-check-20261204.md` |
 | `limbus` | 21 | `limbus-r36-20261206.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
+| `atl` | 20 | `atl-p0-step5-r45-20261207.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
-| `atl` | 19 | `atl-gles-r28-20261206.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
 | `device` | 18 | `device-regression-r39-20261207.md` |
 | `doc` | 18 | `doc-trim6-20261207.md` |
@@ -242,6 +242,7 @@
 | `init` | 1 | `init-systemd-vs-openrc-20261011.md` |
 | `joonhoe` | 1 | `joonhoe-kim-contact-20261019.md` |
 | `kaanapali` | 1 | `kaanapali-tnoc-periphid-20261127.md` |
+| `kbd` | 1 | `kbd-grid-dedup-r45-20261207.md` |
 | `kbuild` | 1 | `kbuild-dtbinst-race-20261129.md` |
 | `lane` | 1 | `lane-reboot2-audit-20261014.md` |
 | `libc` | 1 | `libc-musl-vs-glibc-20261011.md` |
@@ -725,6 +726,29 @@
 - `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
 - `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
 
+## `atl`（20）
+
+- `atl-p0-step5-r45-20261207.md` — ATL P0 自编链补 `--step 5`（上游 libopensles-standalone → P0 前缀）（2026-12-07，第四十五轮 lane b）
+- `atl-gles-r28-20261206.md` — ATL 真墙②（GLES / SurfaceView）第二十八轮 lane d：可判 + 已跨（当前基线 4/4 `5-window ran_ok`）
+- `atl-opensles-r36-20261206.md` — ATL 真墙①余项（OpenSLES 面 7 枚符号）第三十六轮 lane ATL：定因收口 = **整库缺失，装库即解**（2026-12-06）
+- `atl-opensles-real-r27-20261206.md` — T107 续做：真库 `libOpenSLES.so.1` 在沙箱档也 `5-window ran_ok` + **audible**（2026-12-06 第二十七轮 lane d）
+- `atl-upstream-r36-20261206.md` — ATL 上游化 lane 第一轮（r36）：台账补全 + 查重 + 备料（**零外发**，2026-12-06）
+- `atl-upstream-send-r36-20261206.md` — ATL 上游化第 1 单实发：MR !368（`libandroid` 两枚输入访问器）— 2026-12-06 第三十六轮
+- `atl-audio-matrix-r26-20261205.md` — ATL 音频判据常态化 + MediaCodec 缺口取证（2026-12-05 第二十六轮 lane c）—— T105 能力面 #5/#8
+- `atl-audio-r23-20261205.md` — ATL 音频「出声」机判（2026-12-05，第二十三轮 lane c）——T105 能力面 #5
+- `atl-audio-r24-20261205.md` — ATL 音频「真出声」第二轮：OpenSLES shim 升级为真实现 + probe 阻塞点定因（2026-12-05，第二十四轮 lane b）——T105 能力面 #5 / T107 余项
+- `atl-capability-r22-20261205.md` — ATL 能力面（2026-12-05，第二十二轮 lane b）——矩阵 + 一处真实缺口落地：shim 边界守卫
+- `atl-default-arch-20261205.md` — ATL 默认档：`native_window.c` 两 hunk 校验落地 + 5 枚默认档全部 `5-window`（2026-12-05，第二十轮 lane b）
+- `atl-gles-surface-20261205.md` — ATL 真墙②（GLES/SurfaceView）：判据假阳性已修，gles3jni 前进到 5-window/ran_ok —— 2026-12-05 第十八轮 lane c
+- `atl-input-r25-20261205.md` — ATL 输入事件：T108「ABI 失配」前提被推翻 + 音频 probe 达到 audible（2026-12-05，第二十五轮 lane a）
+- `atl-mediacodec-gap-r26-20261205.md` — ATL MediaCodec 面缺口取证（只读，2026-12-05 第二十六轮 lane c）—— T105 能力面 #8 首次盘点
+- `atl-native-wrap-20261205.md` — ATL 真墙①：原生库 wrap/导出表（T105 §3 P2 前置，2026-12-05 第十六轮 lane d）
+- `atl-opensles-20261205.md` — ATL T107：OpenSLES 面（thin shim + 沙箱挂载 + 矩阵 + `--net` 语义），2026-12-05 第十七轮 lane a
+- `atl-opensles-standalone-20261205.md` — ATL OpenSLES：上游 `libopensles-standalone` 自编 + 与 shim 对照（2026-12-05，父代理续做）
+- `atl-p2-sandbox-20261205.md` — ATL P2：bwrap 沙箱 + `.desktop` 桌面集成（2026-12-05，第十六轮 lane c）
+- `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
+- `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
+
 ## `gunyah`（20）
 
 - `gunyah-daily-line-20261126.md` — Gunyah 进「日常线」的可行性裁决（2026-11-26，lane G）
@@ -747,28 +771,6 @@
 - `gunyah-stage0-positive-20261024.md` — Gunyah 阶段 0/0b：**阳性** —— 本机确实跑在 Gunyah 下，且 SMCCC vendor-hyp 通道可用（2026-10-24）
 - `gunyah-vmm-first-attempt-20261024.md` — Gunyah VMM 第一步（2026-10-24 深夜）：用户态 harness 打通到 `VM_INIT`，RM 返回 **IRQ_INUSE(0x10)**
 - `gunyah-roadmap-20261021.md` — Gunyah 虚拟化线（拓展项）资产盘点 + 事实核查 + 分阶段规划
-
-## `atl`（19）
-
-- `atl-gles-r28-20261206.md` — ATL 真墙②（GLES / SurfaceView）第二十八轮 lane d：可判 + 已跨（当前基线 4/4 `5-window ran_ok`）
-- `atl-opensles-r36-20261206.md` — ATL 真墙①余项（OpenSLES 面 7 枚符号）第三十六轮 lane ATL：定因收口 = **整库缺失，装库即解**（2026-12-06）
-- `atl-opensles-real-r27-20261206.md` — T107 续做：真库 `libOpenSLES.so.1` 在沙箱档也 `5-window ran_ok` + **audible**（2026-12-06 第二十七轮 lane d）
-- `atl-upstream-r36-20261206.md` — ATL 上游化 lane 第一轮（r36）：台账补全 + 查重 + 备料（**零外发**，2026-12-06）
-- `atl-upstream-send-r36-20261206.md` — ATL 上游化第 1 单实发：MR !368（`libandroid` 两枚输入访问器）— 2026-12-06 第三十六轮
-- `atl-audio-matrix-r26-20261205.md` — ATL 音频判据常态化 + MediaCodec 缺口取证（2026-12-05 第二十六轮 lane c）—— T105 能力面 #5/#8
-- `atl-audio-r23-20261205.md` — ATL 音频「出声」机判（2026-12-05，第二十三轮 lane c）——T105 能力面 #5
-- `atl-audio-r24-20261205.md` — ATL 音频「真出声」第二轮：OpenSLES shim 升级为真实现 + probe 阻塞点定因（2026-12-05，第二十四轮 lane b）——T105 能力面 #5 / T107 余项
-- `atl-capability-r22-20261205.md` — ATL 能力面（2026-12-05，第二十二轮 lane b）——矩阵 + 一处真实缺口落地：shim 边界守卫
-- `atl-default-arch-20261205.md` — ATL 默认档：`native_window.c` 两 hunk 校验落地 + 5 枚默认档全部 `5-window`（2026-12-05，第二十轮 lane b）
-- `atl-gles-surface-20261205.md` — ATL 真墙②（GLES/SurfaceView）：判据假阳性已修，gles3jni 前进到 5-window/ran_ok —— 2026-12-05 第十八轮 lane c
-- `atl-input-r25-20261205.md` — ATL 输入事件：T108「ABI 失配」前提被推翻 + 音频 probe 达到 audible（2026-12-05，第二十五轮 lane a）
-- `atl-mediacodec-gap-r26-20261205.md` — ATL MediaCodec 面缺口取证（只读，2026-12-05 第二十六轮 lane c）—— T105 能力面 #8 首次盘点
-- `atl-native-wrap-20261205.md` — ATL 真墙①：原生库 wrap/导出表（T105 §3 P2 前置，2026-12-05 第十六轮 lane d）
-- `atl-opensles-20261205.md` — ATL T107：OpenSLES 面（thin shim + 沙箱挂载 + 矩阵 + `--net` 语义），2026-12-05 第十七轮 lane a
-- `atl-opensles-standalone-20261205.md` — ATL OpenSLES：上游 `libopensles-standalone` 自编 + 与 shim 对照（2026-12-05，父代理续做）
-- `atl-p2-sandbox-20261205.md` — ATL P2：bwrap 沙箱 + `.desktop` 桌面集成（2026-12-05，第十六轮 lane c）
-- `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
-- `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
 
 ## `phosh`（19）
 
@@ -2185,6 +2187,10 @@
 ## `kaanapali`（1）
 
 - `kaanapali-tnoc-periphid-20261127.md` — kaanapali（SM8850）TNOC periphid —— 缺口真、上游已覆盖 ⇒ **停手，不发系列** — 2026-11-27
+
+## `kbd`（1）
+
+- `kbd-grid-dedup-r45-20261207.md` — 键盘设置网格去重「落到设备」+ §23⑤ 现判 — 第四十五轮 lane a（2026-12-07）
 
 ## `kbuild`（1）
 

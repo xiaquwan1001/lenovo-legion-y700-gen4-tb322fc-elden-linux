@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # T105 ATL P0 自编链（2026-12-04，lane D）
-# 用法: atl-p0-build.sh [--step 1..4]   （无 --step = 全跑 1→4）
+# 用法: atl-p0-build.sh [--step 1..4|5]   （无 --step = 全跑 1→5）
 # 每步日志: out/atl-20261204/logs/step<N>-*.log
 # 产物前缀: ~/.local/atl-20261204 （不入系统路径）
+# ATL_P0_DRYRUN=1 = 离线接缝：每步只打印将执行的命令（[dry-run] 前缀）就成功返回，
+#                   不克隆/不编译/不安装/不写前缀（判据同样跳过）。
 set -euo pipefail
 
 DATE=20261204
@@ -13,8 +15,9 @@ SLOT=y700-elden:T105-p0
 WORK="$OUT/src"
 JOBS=8
 
-export WORK PREFIX JOBS ATL_PKGROOT ATL_PKGROOT_INC
-mkdir -p "$LOGS" "$WORK"
+export WORK PREFIX JOBS ATL_PKGROOT ATL_PKGROOT_INC OUT
+DRYRUN="${ATL_P0_DRYRUN:-0}"
+[ "$DRYRUN" = 1 ] || mkdir -p "$LOGS" "$WORK"
 cd "$(dirname "$0")/.."
 
 log() { echo "[$(date -Is)] $*"; }
@@ -23,6 +26,10 @@ log() { echo "[$(date -Is)] $*"; }
 run_step() {
   local n="$1" name="$2"; shift 2
   local lf="$LOGS/step$n-$name.log"
+  if [ "$DRYRUN" = 1 ]; then
+    printf '[dry-run] step %s (%s):' "$n" "$name"; printf ' %q' "$@"; echo
+    return 0
+  fi
   log "step $n ($name) 开始，日志 $lf"
   if "$@" >"$lf" 2>&1; then
     log "step $n ($name) rc=0"
@@ -50,6 +57,7 @@ step1_wolfssl() {
     [ -f configure ] || autoreconf -i
     ./configure --prefix="$PREFIX" --enable-jni
     make -j"$JOBS"; make install' || return $?
+  if [ "$DRYRUN" = 1 ]; then return 0; fi
   grep -q '^#define WOLFSSL_JNI' "$PREFIX/include/wolfssl/options.h" || {
     log "step1 判据失败: options.h 无 WOLFSSL_JNI"; return 1; }
   log "step1 判据: $(grep '^#define WOLFSSL_JNI' "$PREFIX/include/wolfssl/options.h")"
@@ -79,6 +87,7 @@ step2_bionic() {
         -Dc_link_args="-L$ATL_PKGROOT" -Dcpp_link_args="-L$ATL_PKGROOT"
     fi
     PKG_CONFIG_PATH="$ATL_PKGROOT/pkgconfig" ninja -C build install' || return $?
+  if [ "$DRYRUN" = 1 ]; then return 0; fi
   find "$PREFIX" -name 'libdl_bio*' | grep -q . || {
     log "step2 判据失败: 未找到 libdl_bio"; return 1; }
   log "step2 判据: $(find "$PREFIX" -name 'libdl_bio*' | head -1)"
@@ -121,6 +130,7 @@ step3_art() {
   run_step 3 art-install bash -ec '
     A="$WORK/art_standalone"; cd "$A"
     make install ____PREFIX="$PREFIX" ____LIBDIR=lib/x86_64-linux-gnu' || return $?
+  if [ "$DRYRUN" = 1 ]; then return 0; fi
   # 判据: dalvikvm64 --help 有输出
   local crit
   crit=$(for b in dalvikvm64 dalvikvm; do [ -x "$PREFIX/bin/$b" ] && b="$b" break; done; \
@@ -195,6 +205,7 @@ EOF
     fi
     ninja -C build
     ninja -C build install' || return $?
+  if [ "$DRYRUN" = 1 ]; then return 0; fi
   # 判据: android-translation-layer --help 有输出
   local crit
   crit=$(D="$PWD/$OUT/src/art_standalone/out/host/linux-x86" \
@@ -207,9 +218,47 @@ EOF
   log "$crit"
 }
 
+# step 5（2026-12-07，第四十五轮 lane b）：上游 libopensles-standalone → P0 前缀的一等件。
+# 定因见 reports/atl-opensles-r36-20261206.md：缺的是整块 libOpenSLES.so.1，上游子项目就是它。
+# 只编+装，判据复用 scripts/atl-opensles-install.sh（装/判在该脚本，不在这里重写）。
+step5_opensles() {
+  local S="$WORK/libopensles-standalone"
+  local STAGE_ABS="$PWD/$OUT/opensles-stage"
+  # 源树 = ATL 树内子项目；本轮已克隆（out/atl-20261204/src/...）就直接复用，不在才克隆
+  if [ ! -d "$S/.git" ]; then
+    run_step 5 opensles-clone timeout -k 60 1800 \
+      git clone --depth 1 \
+      https://gitlab.com/android_translation_layer/libopensles-standalone.git "$S" || return $?
+  fi
+  # meson 依赖 jni.pc（step4 的 atl-deps 写进 $PREFIX/lib/pkgconfig）+ sdl2/sndfile（宿主 -dev）
+  run_step 5 opensles-build timeout -k 60 1800 bash -ec '
+    S="$PWD/$WORK/libopensles-standalone"; cd "$S"
+    export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig:$PREFIX/lib/x86_64-linux-gnu/pkgconfig:$ATL_PKGROOT/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/share/pkgconfig"
+    [ -d build ] || meson setup build --prefix=/usr --libdir=lib/x86_64-linux-gnu
+    ninja -C build' || return $?
+  # 落到 staging（prefix=/usr + destdir ⇒ $STAGE/usr/lib/x86_64-linux-gnu/）；前缀本身由 install 脚本落
+  run_step 5 opensles-stage bash -ec '
+    ST="$PWD/$OUT/opensles-stage"; rm -rf "$ST"
+    meson install -C "$PWD/$WORK/libopensles-standalone/build" --destdir "$ST"' || return $?
+
+  local so
+  so=$(find "$STAGE_ABS" -name 'libOpenSLES.so.1.0.1' 2>/dev/null | head -1)
+  [ -n "$so" ] || so="$STAGE_ABS/usr/lib/x86_64-linux-gnu/libOpenSLES.so.1.0.1"
+  if [ ! -f "$so" ] && [ "$DRYRUN" != 1 ]; then
+    log "step5 判据失败: staging 里没有 libOpenSLES.so.1.0.1（见 $STAGE_ABS）"; return 1
+  fi
+  run_step 5 opensles-install bash scripts/atl-opensles-install.sh \
+    --prefix "$PREFIX" --lib "$so" || return $?
+  # 判据：--check rc=0 才算过（文件 + SONAME + 7/7 符号 + cfg.d 映射），不许「编过就算过」
+  run_step 5 opensles-check bash scripts/atl-opensles-install.sh \
+    --prefix "$PREFIX" --check || {
+    log "step5 判据失败: atl-opensles-install.sh --check rc≠0（缺库/SONAME/符号/cfg.d 映射，见 $LOGS/step5-opensles-check.log）"
+    return 1; }
+}
+
 main() {
   local steps
-  if [ "${1:-}" = "--step" ]; then steps="$2"; else steps="1 2 3 4"; fi
+  if [ "${1:-}" = "--step" ]; then steps="$2"; else steps="1 2 3 4 5"; fi
   local rc=0
   for s in $steps; do
     case "$s" in
@@ -217,6 +266,7 @@ main() {
       2) step2_bionic  || rc=$? ;;
       3) step3_art     || rc=$? ;;
       4) step4_atl     || rc=$? ;;
+      5) step5_opensles || rc=$? ;;
       *) echo "未知 step: $s"; exit 90 ;;
     esac
   done
