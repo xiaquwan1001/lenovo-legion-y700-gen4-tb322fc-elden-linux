@@ -245,16 +245,28 @@ def check_wired(rep, gate=GATE, cd_rel=CHECK_DOCTOR):
                % (CHECK_DOCTOR, gate))
 
 
+# 2026-12-08 仓库重整 C4：T## 已封账正文下沉后，A5 的发现路径多一跳 —— T101.md 只留
+# `> 正文逐字下沉：`<file>#<anchor>`` 指针，报告名在 sink 里。判据本体不变（读者必须能从任务
+# 文件找到那张报告），只是允许经指针追一层；指针坏了（目标不存在/不含报告名）仍判 FAIL。
+POINTER_RE = re.compile(r'正文逐字下沉：`([^`#]+)')
+
+
 def check_doc_pointer(rep):
-    """A5 报告在 + T101 正文有指针（判据不能只活在 reports/ 里）。"""
+    """A5 报告在 + T101 正文（或它指向的下沉件）有指针（判据不能只活在 reports/ 里）。"""
     rb = read_repo(TASK_DOC) or ''
+    name = os.path.basename(REPORT)
     if read_repo(REPORT) is None:
         rep.bad('缺口径报告 %s（检测器的假红边界与两态实测读数必须在报告里能读）' % REPORT)
-    elif os.path.basename(REPORT) not in rb:
-        rep.bad('%s 没有指向 %s（报告成孤儿：读任务的人不会知道有这道门）'
-                % (TASK_DOC, os.path.basename(REPORT)))
-    else:
+    elif name in rb:
         rep.ok('报告在，且 %s 有指针' % TASK_DOC)
+    else:
+        m = POINTER_RE.search(rb)
+        sink = read_repo(m.group(1)) if m else None
+        if m and sink is not None and name in sink:
+            rep.ok('报告在，且 %s 经下沉指针 `%s` 有指针' % (TASK_DOC, m.group(1)))
+        else:
+            rep.bad('%s 没有指向 %s（报告成孤儿：读任务的人不会知道有这道门）'
+                    % (TASK_DOC, name))
 
 
 def check_pin(rep, tree, base, pin=PIN_REF, want=PIN_FILE):
@@ -383,6 +395,35 @@ def selftest():
     finally:
         if saved_home is not None:
             os.environ['HOME'] = saved_home
+
+    # ⑯ A5 发现路径：正文指针 / 下沉指针 / 断链三态（2026-12-08 C4 后新增）
+    global ROOT
+    saved_root = ROOT
+    a5 = os.path.join(tmp, 'a5')
+    os.makedirs(os.path.join(a5, 'reports'), exist_ok=True)
+    os.makedirs(os.path.join(a5, 'TASKS', 'next'), exist_ok=True)
+    os.makedirs(os.path.join(a5, 'TASKS', 'sessions'), exist_ok=True)
+    with open(os.path.join(a5, REPORT), 'w') as f:
+        f.write('gate report\n')
+    sink_rel = 'TASKS/sessions/sink.md'
+    try:
+        ROOT = a5
+        with open(os.path.join(a5, TASK_DOC), 'w') as f:
+            f.write('> 正文逐字下沉：`%s#x`（2026-12-08）\n' % sink_rel)
+        with open(os.path.join(a5, sink_rel), 'w') as f:
+            f.write('body 见 %s\n' % os.path.basename(REPORT))
+        r = Report(); check_doc_pointer(r)
+        ck('A5 经下沉指针找到报告 ⇒ ok（C4 后多一跳）', r.fail == 0, 'FAIL=%d' % r.fail)
+        with open(os.path.join(a5, sink_rel), 'w') as f:
+            f.write('body 没提报告名\n')
+        r = Report(); check_doc_pointer(r)
+        ck('A5 指针目标不含报告名 ⇒ FAIL（断链不放过）', r.fail == 1, 'FAIL=%d' % r.fail)
+        with open(os.path.join(a5, TASK_DOC), 'w') as f:
+            f.write('正文，无指针\n')
+        r = Report(); check_doc_pointer(r)
+        ck('A5 正文既无指针也无下沉 ⇒ FAIL', r.fail == 1, 'FAIL=%d' % r.fail)
+    finally:
+        ROOT = saved_root
 
     # ⑤ 树缺失：检测器 rc=2，而本门必须翻译成 SKIP(warn) —— 不许 PASS、也不许 FAIL
     rc2, _ = run_argv(detector_argv('--check', os.path.join(tmp, 'absent'), '--base', BASE_REF))

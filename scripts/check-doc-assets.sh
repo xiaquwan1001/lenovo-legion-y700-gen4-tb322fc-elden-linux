@@ -43,6 +43,9 @@ default_files() {
 	# `.pi/plans/2026-12-01-patch-dir-archive-candidates.md`，三周无人发现——扫描面缺这两类文件。
 	ls patches/upstream/*/README.md 2>/dev/null
 	[ -f RESOURCES/README.md ] && printf '%s\n' RESOURCES/README.md
+	# 2026-12-08 仓库重整 C4：已封账 T##/D## 正文下沉件（正文离开 TASKS/next|dim 后，
+	# 资产路径不能因此失去校验面；ALL sessions 里另有 48 处历史死指针，故只收这一个新件）。
+	[ -f TASKS/sessions/2026-12-08-已封账T-D文下沉.md ] && printf '%s\n' TASKS/sessions/2026-12-08-已封账T-D文下沉.md
 }
 
 if [ "${1:-}" = "--list" ]; then

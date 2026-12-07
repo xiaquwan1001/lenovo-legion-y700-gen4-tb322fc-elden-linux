@@ -94,7 +94,7 @@ else
     rows=$(( $(grep -c '' "$MANIFEST") - 1 ))
     [ "$rows" -eq 40 ] && ok "c4-manifest.tsv 40 行" || bad "c4-manifest.tsv $rows 行（期望 40）"
     miss=0; scanned=0
-    while IFS=$'\t' read -r path sink rev; do
+    while IFS=$'\t' read -r path sink rev orig_lines; do
       case "$path" in path|''|'#'*) continue ;; esac
       scanned=$((scanned+1))
       if ! timeout -k 5 60 python3 scripts/doc-sink-verify.py \
