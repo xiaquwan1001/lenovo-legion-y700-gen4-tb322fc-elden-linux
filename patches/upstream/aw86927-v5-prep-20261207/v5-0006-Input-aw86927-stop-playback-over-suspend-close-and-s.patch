@@ -47,15 +47,11 @@ index 909451022..091bde6c2 100644
  	u16 level;
  };
  
-@@ -367,22 +370,30 @@ static int aw86927_haptics_play(struct input_dev *dev, void *data, struct ff_eff
+@@ -367,22 +370,27 @@ static int aw86927_haptics_play(struct input_dev *dev, void *data, struct ff_eff
  	struct aw86927_data *haptics = input_get_drvdata(dev);
  	int level;
  
-+	/*
-+	 * Ignore new effects while the chip is parked in standby (suspended) or
-+	 * while nobody has the device open: a queued effect would either fail or
-+	 * restart playback that close() already stopped.
-+	 */
++	/* A queued effect would restart playback that close() already stopped. */
 +	if (READ_ONCE(haptics->suspended) || !READ_ONCE(haptics->enabled))
 +		return 0;
 +

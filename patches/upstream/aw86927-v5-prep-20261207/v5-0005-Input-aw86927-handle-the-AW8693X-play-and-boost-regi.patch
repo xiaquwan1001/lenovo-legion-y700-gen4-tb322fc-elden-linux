@@ -31,15 +31,11 @@ diff --git a/drivers/input/misc/aw86927.c b/drivers/input/misc/aw86927.c
 index b2a343ec7..909451022 100644
 --- a/drivers/input/misc/aw86927.c
 +++ b/drivers/input/misc/aw86927.c
-@@ -49,6 +49,14 @@
+@@ -49,6 +49,11 @@
  #define AW86938_PLAYCFG1_BST_VOUT_VREFSET_MASK	GENMASK(4, 0)
  #define AW86938_PLAYCFG1_BST_7000MV		0x09
  
-+/*
-+ * On AW86937/AW86938, AUTO_BST remains at bit 4 of PLAYCFG3 while bit 2 is
-+ * BRK_BST_MD.  Playback is stopped by selecting PLAY_MODE_STOP in PLAYCFG3
-+ * and then issuing GO in PLAYCFG4, unlike AW86927's explicit STOP bit.
-+ */
++/* AW8693X: bit 2 is BRK_BST_MD, keep clear during RAM playback. */
 +#define AW8693X_PLAYCFG3_BRK_BST_MD_MASK	BIT(2)
 +#define AW8693X_PLAYCFG3_PLAY_MODE_STOP		3
 +

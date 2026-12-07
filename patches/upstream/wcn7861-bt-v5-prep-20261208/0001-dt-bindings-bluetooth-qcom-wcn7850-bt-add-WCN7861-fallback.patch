@@ -6,10 +6,8 @@ Subject: [PATCH v5] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861
 
 WCN7861 runs the WCN7850 UART protocol and needs the same regulators, so
 boards list it as a fallback pair and the driver needs no new match entry.
-firmware-name is mandatory for that pair: without it the driver would pick
-the WCN7850 default images hmtbtfw%02x.tlv and hmtnv%02x.bin, and btqca.c
-prepends the directory prefix itself, so the property holds bare file
-names.
+firmware-name is mandatory for that pair: without it the driver loads
+the WCN7850 default firmware images.
 
 Also require two entries there: the driver reads firmware-name as an
 array of two strings and falls back to the WCN7850 rampatch when only one

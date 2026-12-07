@@ -2239,12 +2239,22 @@ def main():
         print("数据来源：%s" % " ".join("%s=%d" % (k, v) for k, v in sorted(sources.items())),
               file=sys.stderr)
     _ns = len(not_sent) if isinstance(not_sent, list) else 0
+    # 三档计数含「无评级（[-]）」：r51 实测小结 129 vs 列表级手数 126 的 +3 差就是 3 条 [-]
+    # （plain 结论，如 lkp/0-day 的无评级回帖）没进 High/Medium/Low 三档 ⇒ 在这里显式给出第四档，
+    # 列表级计数从这行取，不再手工 grep ^\[High\]|Medium|Low（会漏 [-]）。退出码语义不变
+    # （rc_for 只看 High/Medium/Low，[-] 从来不参与定级）。
     print("小结：%d 个目标，未核 %d，未投递 %d（自述没投过，不计入未核），机器人结论 %d 条"
-          "（未处理 %d：High %d / Medium %d / Low %d）" % (
-              len(targets), len(unverified), _ns, len(all_f), len(unhandled),
+          "（High %d / Medium %d / Low %d / 无评级[-] %d；未处理 %d：High %d / Medium %d / Low %d / 无评级[-] %d）" % (
+              len(targets), len(unverified), _ns, len(all_f),
+              sum(1 for f in all_f if f["level"] == "High"),
+              sum(1 for f in all_f if f["level"] == "Medium"),
+              sum(1 for f in all_f if f["level"] == "Low"),
+              sum(1 for f in all_f if f["level"] == "-"),
+              len(unhandled),
               sum(1 for f in unhandled if f["level"] == "High"),
               sum(1 for f in unhandled if f["level"] == "Medium"),
-              sum(1 for f in unhandled if f["level"] == "Low")), file=sys.stderr)
+              sum(1 for f in unhandled if f["level"] == "Low"),
+              sum(1 for f in unhandled if f["level"] == "-")), file=sys.stderr)
     return rc_for(all_f, unverified)
 
 

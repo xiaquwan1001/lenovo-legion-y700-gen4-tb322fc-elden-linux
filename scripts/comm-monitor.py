@@ -296,21 +296,22 @@ def mail_addrs_has_self(addrs):
 
 
 def classify_mail(rows, since):
-    """窗口过滤 + 「我方在 To/Cc」判读。rows 里需有 to/cc（地址对列表，可为空）。"""
+    """窗口判定 = 投递面优先：传入的 rows 来自 mailctl 的 IMAP `SEARCH SINCE`（INTERNALDATE
+    口径，按投递日期筛），所以**每一行都已是「窗内投递」**；本函数不再按 `Date:` 头丢行。
+    `Date:` 头只作辅助注记（date_in_window / stale_date）：它由发件方自写，可以是旧日
+    ——实例：aw88461 v3 通告 `Date:`=12-04、实际 12-08 12:55Z 才投递（r53 口径发现）。
+    不直接改用 INTERNALDATE 的原因：mailctl 的 JSON 不带该字段（要另加一轮 IMAP FETCH），
+    且 INTERNALDATE 是服务器本地时区、跨箱不可移植；`SINCE` 搜索本身就是投递面口径，复用即可。
+    返回 (window, undated)：undated = `Date:` 读不懂的行（仍计入窗口，仅少一条辅助注记）。"""
     window, undated = [], []
     for r in rows:
         dt = mail_date(r.get("date", ""))
-        if dt is None and parse_iso(r.get("date", "")):
-            dt = parse_iso(r.get("date", ""))
         if dt is None:
-            undated.append(r)
-            continue
-        if dt < since:
-            continue
+            dt = parse_iso(r.get("date", ""))
         to_cc = (r.get("to") or []) + (r.get("cc") or [])
         frm = email.utils.parseaddr(r.get("frm", ""))[1].lower()
         self_in = mail_addrs_has_self(to_cc)
-        window.append({
+        row = {
             "mailbox": r.get("mailbox", ""),
             "seq": r.get("id", ""),
             "date": r.get("date", ""),
@@ -320,13 +321,21 @@ def classify_mail(rows, since):
             "from_self": frm in SELF_ADDRS,
             "self_in_to_cc": self_in,
             "actionable": bool(self_in and frm not in SELF_ADDRS),
-        })
+        }
+        if dt is None:
+            row["date_in_window"] = None   # Date 读不懂：只凭投递面在窗内
+            undated.append(r)
+        else:
+            row["date_in_window"] = dt >= since
+            row["stale_date"] = dt < since  # Date: 早于窗口但投递在窗内（不再因此丢行）
+        window.append(row)
     return window, undated
 
 
 def collect_mail(since, fixture=None):
     res = face_result("mail")
-    res["notes"].append("date = Date: 头（不是 INTERNALDATE、不是 UID）；seq = mailctl id")
+    res["notes"].append("窗口 = 投递面优先（mailctl SINCE/INTERNALDATE 口径）；Date: 头仅作辅助注记"
+                        "（date_in_window/stale_date），不再按它丢行；seq = mailctl id")
     fx = load_fixture(fixture, "mail")
     try:
         if fx is not None:
@@ -911,14 +920,18 @@ def run_selftest():
           and all(faces[f]["status"] != "error" for f in FACES),
           "statuses=%r" % {f: faces[f]["status"] for f in FACES})
 
-        # ② mail：「我方在 To/Cc」判读（阳性 1 条、他人线程 0、自发回显 0）
+        # ② mail：「我方在 To/Cc」判读（阳性 1 条）+ 投递面优先阴性：
+        # seq101 的 Date 早于窗口（旧判据会丢它）但投递在窗内 ⇒ 新判据必须计入且标 stale_date
         m = faces["mail"]
-        t("② mail 窗口 3 封 / 可动作 1 封 / Sent 窗内 1 封 / 可动作就是 To 有我方那封",
-          m["window_count"] == 3 and len(m["actionable"]) == 1
-          and m["actionable"][0]["seq"] == "100" and m["sent_window_count"] == 1,
-          "window=%s actionable=%s sent=%s" % (m["window_count"],
+        stale101 = [r for r in m["window"] if r["seq"] == "101"]
+        t("② mail 窗口 4 封（投递面优先：seq101 Date 旧仍计入）/ 可动作 2（100+101 都 To 我）/ Sent 1",
+          m["window_count"] == 4 and [a["seq"] for a in m["actionable"]] == ["100", "101"]
+          and m["actionable"][0]["seq"] == "100" and m["sent_window_count"] == 1
+          and len(stale101) == 1 and stale101[0].get("stale_date") is True
+          and stale101[0].get("date_in_window") is False,
+          "window=%s actionable=%s sent=%s stale101=%r" % (m["window_count"],
                                                [a["seq"] for a in m["actionable"]],
-                                               m["sent_window_count"]))
+                                               m["sent_window_count"], stale101))
 
         # ③ gitlab：对象数 = 常量长度，changed 只认 updated_at ≥ since
         g = faces["gitlab"]

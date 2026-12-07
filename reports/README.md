@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1282
+- 报告总数：1283
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -103,6 +103,7 @@
 | `hexagonrpcd` | 3 | `hexagonrpcd-heap-oob-20261127.md` |
 | `iris` | 3 | `iris-rc5-adaptation-20261130.md` |
 | `kexec` | 3 | `kexec-target-boots-20261024.md` |
+| `konrad` | 3 | `konrad-style-feedback-r55-20261208.md` |
 | `linux` | 3 | `linux-latest-alignment-route-20261129.md` |
 | `local` | 3 | `local-binding-audit-20261201.md` |
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
@@ -149,7 +150,6 @@
 | `h20` | 2 | `h20-phosh-1165-draft-r52-20261208.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
-| `konrad` | 2 | `konrad-style-feedback-r55-20261208.md` |
 | `lanes` | 2 | `lanes-consolidated-20261101.md` |
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
 | `mailctl` | 2 | `mailctl-search-fix-20261205.md` |
@@ -1571,6 +1571,12 @@
 - `kexec-vk147-display-inherit-20261023.md` — kexec 到 vk147（Q11 / C12 复跑）+ display unbind 副作用 — 2026-10-23
 - `kexec-plan-20261021.md` — kexec（Q11）可执行实验方案 — 2026-10-21
 
+## `konrad`（3）
+
+- `konrad-style-feedback-r55-20261208.md` — r55 lane A — 回应 Konrad「LLM 啰嗦注释」批评 + 我方啰嗦面自查（2026-12-08）
+- `konrad-style-p0-apply-r56-20261208.md` — r56 lane A — Konrad 风格批评 P0 三处删改落地（备料树，零外发）（2026-12-08）
+- `konrad-style-p1-apply-r57-20261208.md` — r57 lane A — Konrad 风格清单 P1 三处落实（#4/#5/#6，备料，零外发）2026-12-08
+
 ## `linux`（3）
 
 - `linux-latest-alignment-route-20261129.md` — 平板 Linux 逐层对齐最新上游 —— 路线（2026-11-29，父代理）
@@ -1821,11 +1827,6 @@
 
 - `integrity-h2-20261111.md` — H2 完整性巡检报告 — 2026-11-11
 - `integrity-audit-20261105.md` — 全仓数据完整性校验报告（lane V，2026-11-05）
-
-## `konrad`（2）
-
-- `konrad-style-feedback-r55-20261208.md` — r55 lane A — 回应 Konrad「LLM 啰嗦注释」批评 + 我方啰嗦面自查（2026-12-08）
-- `konrad-style-p0-apply-r56-20261208.md` — r56 lane A — Konrad 风格批评 P0 三处删改落地（备料树，零外发）（2026-12-08）
 
 ## `lanes`（2）
 
