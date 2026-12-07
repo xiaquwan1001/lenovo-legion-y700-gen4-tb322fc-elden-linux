@@ -40,7 +40,10 @@ check_tree() {
 		if [ -f "$manifest" ] && awk -F'\t' -v n="$name" '$1==n{f=1} END{exit !f}' "$manifest"; then
 			printf '  [FAIL] %sA3 归档目录复辟：.pi/plans/%s/ 同时出现在 %s\n' "$tag" "$name" "${manifest#$root/}"; fail=$((fail + 1))
 		fi
-		if [ ! -f "$d/gate.sh" ] && ! grep -qiE 'no-gate|无需门|门在 (TASKS|UPSTREAM|doctor)' "$d/PLAN.md" 2>/dev/null; then
+		# 常设 lane（`lane-*`）= 长期工作面的派单件，判据在 TASKS/UPSTREAM 台账行与 doctor 子门里，
+		# 不要求自带 gate.sh（2026-12-08 裁定，避免「为了消 WARN 而造一次性门」）。
+		if [ ! -f "$d/gate.sh" ] && ! grep -qiE 'no-gate|无需门|门在 (TASKS|UPSTREAM|doctor)' "$d/PLAN.md" 2>/dev/null \
+			&& [ "${name#lane-}" = "$name" ]; then
 			w1="$w1 $name"
 		fi
 	done
