@@ -1120,7 +1120,7 @@ if [ -f "$VI_BIN_SRC" ] && [ -f "$VI_DESK_SRC" ]; then
 			_st=$("${SSH[@]}" "sed -n 's/^RESULT //p' /tmp/voice-st.log | head -1" 2>/dev/null || true)
 			ok "设备上 --selftest 绿（${_st:-RESULT 未打印}）"
 		else
-			no "设备上 --selftest 红 ⇒ 看 /tmp/voice-st.log（STT 件不在位也会计 FAIL，先推 whisper-cli/模型）"
+			no "设备上 --selftest 红 ⇒ 看 /tmp/voice-st.log（13 条里有 FAIL；2026-12-07 起第 8 条缺 fixture 会自动现造，红通常意味着 whisper-cli/模型/ffmpeg 或 Wayland socket 真缺）"
 		fi
 	else
 		[ "$_rb" = "$_b" ] || { "${SCP[@]}" "$VI_BIN_SRC" "$TAB:$VI_BIN_DST" && "${SSH[@]}" "chmod 755 $VI_BIN_DST" && fix "已装 $VI_BIN_DST" || no "装 $VI_BIN_DST 失败"; }

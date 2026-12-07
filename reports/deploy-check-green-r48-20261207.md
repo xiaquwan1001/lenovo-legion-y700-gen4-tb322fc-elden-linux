@@ -77,3 +77,9 @@ env PATH=/nonexistent /bin/sh -c '<第 8 条判定>'   # ⇒ rc=1（现造失败
 
 设备：`git show HEAD^:packaging/elden-userland/extra/usr/local/bin/elden-voice-input` 再 `device-ctl put` 回去；
 仓内：`git checkout -- packaging/elden-userland/extra/usr/local/bin/elden-voice-input`。本轮未改 deploy 脚本本身。
+
+## 6. 同轮附带（文案纠正）
+
+`scripts/deploy-desktop-shell.sh` §22 的失败文案原文写「STT 件不在位也会计 FAIL，先推 whisper-cli/模型」——
+本轮实测已证伪（件都在位，红的是 fixture 判据）⇒ 改成「13 条里有 FAIL；2026-12-07 起第 8 条缺 fixture 会自动现造，
+红通常意味着 whisper-cli/模型/ffmpeg 或 Wayland socket 真缺」。改后 `--check` 仍 **rc=0 / MISS 0**（`/tmp/dc31.log`）。
