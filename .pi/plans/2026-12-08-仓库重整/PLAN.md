@@ -48,8 +48,8 @@
 | # | 事项 | 判据（机器可判） | 阻塞/风险 |
 |---|---|---|---|
 | C1 | `scripts/lane.sh` 拆成 `vk-alloc.sh`（只留 `alloc` + hooks/registry），worktree 生命周期交原生 `worktree:true`/`lane.*` | `grep -c 'cmd_new\|cmd_merge' scripts/vk-alloc.sh` = 0；`bash -n`；26 处引用全改指 | 26 个 tracked 引用需同轮改；`versions/vk-registry.tsv` 撞号风险 |
-| C2 | 抽 dedup 真值件：`lib-gate-report.sh`（5 份 `a_check_report`）、`doc-sink-verify.py`（6 份）、`56-mail-ledger.sh`（3 处阈值）、`57-lane-scope.sh`（10+ 份手写越界正则）、`58-no-send-claim.sh`（10+ 份「零外发」正则） | 每件带 `--selftest`；抽完后 `md5sum` 唯一、`grep -rc 'status --porcelain' .pi/plans/*/gate.sh` 归零 | 都在 archive 掉的轮次里，抽出来前先 `git mv` 回来读；纯脚本工作，无设备 |
-| C3 | `scripts/comm-monitor.py`（D10 六面一个脚本 + `--fixture` 离线自检 + `versions/lore-watch.tsv`） | `--selftest` 全绿（含 lore 字节变化的阴性对照）；真网络跑出合法 JSON | 本轮派了两个 worker 都被网关 `APIConnectionError` 打断（未落盘），下轮重派或 L0 自做 |
+| C2 | 抽 dedup 真值件：**已落 2 件**（`scripts/lane-scope-check.py`+doctor §55、`scripts/comm-monitor.py`+doctor §57）；**余下 4 件**：`lib-gate-report.sh`（5 份 `a_check_report`）、`doc-sink-verify.py`（6 份）、`mail-ledger` 阈值表（3 处）、`no-send-claim`（10+ 份「零外发」正则） | 每件带 `--selftest`；抽完后 `md5sum` 唯一、`grep -rc 'status --porcelain' .pi/plans/*/gate.sh` 归零 | 都在 archive 掉的轮次里，抽出来前先 `git mv` 回来读；纯脚本工作，无设备 |
+| C3 | ✅ **已完成**（2026-12-08）：`scripts/comm-monitor.py`（1007 行）+ `versions/lore-watch.tsv`，doctor §57 守不腐 | `--selftest` 8/8；真网络六面合法 JSON（40.3 s）；§57 进 fast | 一度被网关 `APIConnectionError` 打断，重派后完成并由父会话独立复跑 |
 | C4 | `TASKS/next/T##`（32 已封账）+ `TASKS/dim/D##`（9 已封账）正文下沉到 `sessions/`，文件留 1 行指针 | `scripts/doctor/30-tasks-routing.py` rc=0 + `check-doc-assets.sh` rc=0 | 只能迁正文不能动行；`TASKS/NEXT.md` 短表与 `next/README.md` 状态表是活面 |
 | C5 | `reports/q28-*` 5 件被取代版 → `archive/topics/q28-superseded/` + 13 处指针改指 | `grep -rn 'reports/q28-two-layers-20261010' . --include=*.md \| grep -v archive` = 0 | 8 处引用在历史件内部指，若判「历史互指不算活引用」可降级为 banner |
-| C6 | 派发侧修 `Output path claim`：默认给 `output: false` 或显式路径（PITFALLS #864） | 下一批并行 workflow 全绿且产物落盘 | 与 pi-subagents 版本行为相关，要做一次对照实验 |
+| C6 | 派发侧修 `Output path claim`：默认给 `output: false` 或显式路径（PITFALLS #864） | 下一批并行 workflow 全绿且产物落盘 | **对照实验已做**（2026-12-08）：带 `output:false` 的最小 researcher 探针**正常完成、无 claim 冲突**（对照 = 同批不带 output 的三个 workflow child 全部报 `Output path changed after it was claimed.`）⇒ 后续「子代理只交回执、父会话落盘」的派单统一带 `output:false`。附证：探针自报文件「9 行」，父会话 `wc -l`/`awk NR` 现查 = **8 行**（`read` 的分页提示口径 ≠ `wc -l`）—— 再次说明子代理自报必须复核 |
