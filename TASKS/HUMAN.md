@@ -30,7 +30,7 @@
 | **H7** | **撕屏取证 + 音色听感**（T80 两条归人的判据） | ~10 min | 撕屏：滑窗时截图留档；音色：主观描述「闷/尖/正常」 | `TASKS/next/T80.md`  （源 = `TASKS/next/T80.md`，2026-12-08 迁移盘点） |
 | **H8** | **物理重启许可**（每次需要时） | — | 2026-12-06 已批准一次（droidloom 61 跨重启判据） | 本文件末「已完成」H8 |
 | **H14** | **一次计划内重启**（验 G1-39 修好的持久化面）：`mtu 1400` + NM dispatcher 是否在真重启后仍生效 | ~2 min | 判据 = `ip -o link show wlan0` 见 `mtu 1400`、`net-selfheal.sh --check` rc=0、`/etc/NetworkManager/dispatcher.d/50-net-selfheal` 存在；顺带可核 droidloom 61 第二次跨重启（非必需） | `reports/g1-39-pmtu-rootcause-r36-20261206.md` §8 |
-| **H20** | **放行 phosh `#1165` 回帖**（`guidog` 新意见 note `2959358` @ `2026-12-07T10:48:05Z`：① “It's not only about the wording, it's how you handle LLM interaction.” ② 对 `!2018` 的实质技术质询 “Why would we need to claim the sensor with `orientation-lock` on?”） | **回帖稿已备 v2（2026-12-08 第五十四轮，未发）**：`out/gitlab-20261208-r52/comment-1165-draft.body.md`（**2484 字符**）+ 过闸清单 `comment-1165-draft.md`；第一问用 `!2018` 三条代码证据作答，并按用户指示加入 **AOSP 先例**（`android-9.0.0_r1` `PhoneWindowManager#1209`/`#7439`、`android-10.0.0_r1` `DisplayRotation.java#508`：锁定态仍听传感器**只为提建议**，与转屏是两条路径） ⇒ **待你放行** | 我出稿 → 你放行 → 回帖（同一仓每轮 ≤1 条） | `reports/comm-lane-r50-20261208.md` §3 · `TASKS/next/T84.md` |
+| **H20** | ~~放行 phosh `#1165` 回帖~~ ⇒ **✅ 2026-12-08 已发（用户会话内「h20 可以发了」）**：note **`2959582`** @ `2026-12-07T13:00:07Z`，`https://gitlab.gnome.org/World/Phosh/phosh/-/issues/1165#note_2959582`；正文 2483 字符、回读逐字一致；内容 = 正面回答 orientation-lock 为何仍 claim（`!2018` 三条代码证据）+ **AOSP 旋转建议先例**（android-9/10 带 tag 源码）+ LLM 协作口径；出口走 CERNET IPv6（代理 IPv4 被 CDN 406，见 PITFALLS #866）⇒ 现等 `guidog` 回应 | — | 已发；后续 = 等回复或按 review 改件 | `out/gitlab-20261208-r52/SENT.md` · `TASKS/next/T84.md` |
 
 ## C. 需外部人回复（我催，不由你动手）
 
