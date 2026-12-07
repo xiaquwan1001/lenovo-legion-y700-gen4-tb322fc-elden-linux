@@ -1,0 +1,88 @@
+# send-preflight receipt
+series: wcn7861-bt-v4-20261206
+date_utc: 20261207T052150Z
+baseline_tag: t86-7.4-rc5
+tree: /tmp/pf-v4
+baseline_source: 显式 --tree /tmp/pf-v4 @ t86-7.4-rc5 (fe6ff8d5d675c01793b9f051d16055dd4aa75244)
+patches: 1
+  0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+
+--G1 mode: single
+===== 0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch =====
+--G1 git apply --check
+$ git -C /tmp/pf-v4 apply --check patches/upstream/wcn7861-bt-v4-20261206/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+[ok]   G1 applies clean on t86-7.4-rc5
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/wcn7861-bt-v4-20261206/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch --tree /tmp/pf-v4
+== patch-claim-check: 0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+== pristine tree: /tmp/pf-v4
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/pf-v4/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/wcn7861-bt-v4-20261206/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+total: 0 errors, 0 warnings, 0 checks, 48 lines checked
+
+"[PATCH v4] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/wcn7861-bt-v4-20261206/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+== patches/upstream/wcn7861-bt-v4-20261206/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+   subject: Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861
+   长度: 正文 7 行(不含 2 行 trailer) / 最长行 74 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== G4 mail-rcpt-check =====
+$ python3 scripts/mail-rcpt-check.py --from-send-sh patches/upstream/wcn7861-bt-v4-20261206/SEND.sh
+OK        marcel@holtmann.org                           250  mail.holtmann.org | 2.1.5 Ok
+OK        luiz.dentz@gmail.com                          250  gmail-smtp-in.l.google.com | 2.1.5 OK 41be03b00d2f7-ce136a238fcsi8726166a12.33 - gsmtp
+UNKNOWN   linux-bluetooth@vger.kernel.org               554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [36.61.3.179] blocked using zen.spamhaus.org; Liste
+UNKNOWN   brgl@kernel.org                               -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+UNKNOWN   robh@kernel.org                               -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+UNKNOWN   krzk+dt@kernel.org                            -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+UNKNOWN   conor+dt@kernel.org                           -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+OK        quic_bgodavar@quicinc.com                     250  mxa-0031df01.gslb.pphosted.com | 2.1.5 Recipient ok
+OK        quic_rjliao@quicinc.com                       250  mxa-0031df01.gslb.pphosted.com | 2.1.5 Recipient ok
+UNKNOWN   devicetree@vger.kernel.org                    554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [36.61.3.179] blocked using zen.spamhaus.org; Liste
+UNKNOWN   linux-arm-msm@vger.kernel.org                 554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [36.61.3.179] blocked using zen.spamhaus.org; Liste
+UNKNOWN   linux-kernel@vger.kernel.org                  554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [36.61.3.179] blocked using zen.spamhaus.org; Liste
+UNKNOWN   xiaqinghuan@mail.ustc.edu.cn                  503  smtp.ustc.edu.cn | bad sequence of commands
+== 13 个收件人：OK=4 REJECTED=0 UNKNOWN=9（黑名单 1 条，其中命中 0）==
+   注意：UNKNOWN 不是判据（可能 greylist/网络/代理），别据此改名单。
+[ok]   G4 rcpt check 无 REJECTED
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/wcn7861-bt-v4-20261206
+== 系列 wcn7861-bt-v4-20261206：SEND.sh = patches/upstream/wcn7861-bt-v4-20261206/SEND.sh
+== 列表收件人 4 个：linux-bluetooth@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+[ok]   linux-bluetooth@vger.kernel.org            lore        confirmed  since 2026-12-05
+[ok]   devicetree@vger.kernel.org                 lore        confirmed  since 2026-11-17
+[ok]   linux-arm-msm@vger.kernel.org              lore        confirmed  since 2026-11-27
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：4/4 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G8 send-rate（每域/每列表/每系列族 每天 ≤1 次）=====
+$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+backfill: 新事件 2，跳过 5，台账 /home/xuqianhui/y700-elden/versions/send-log.tsv（dry-run，--write 才落盘）
+  + 2026-12-06T14:04:40Z  elden-dts-v10-delta-20261205  keys=devicetree@vger.kernel.org,family:elden-dts,kernel.org,linux-arm-msm@vger.kernel.org,linux-kernel@vger.kernel.org  n_msg=2
+  + 2026-12-05T01:59:45Z  wcn7861-bt-driver-20261205  keys=devicetree@vger.kernel.org,family:wcn7861-bt-driver,gmail.com,holtmann.org,kernel.org,linux-arm-msm@vger.kernel.org,linux-bluetooth@vger.kernel.org,linux-kernel@vger.kernel.org  n_msg=1
+$ python3 scripts/send-rate.py --check --from-send-sh patches/upstream/wcn7861-bt-v4-20261206/SEND.sh
+send-rate: 判定日 2026-12-07（UTC）· 上限 1 次/天 · 收件人 13 个 · 键 10 个
+  devicetree@vger.kernel.org                 clear        
+  family:wcn7861-bt                          clear        
+  gmail.com                                  clear        
+  holtmann.org                               clear        
+  kernel.org                                 clear        
+  linux-arm-msm@vger.kernel.org              clear        
+  linux-bluetooth@vger.kernel.org            clear        
+  linux-kernel@vger.kernel.org               clear        
+  mail.ustc.edu.cn                           clear        
+  quicinc.com                                clear        
+[ok]   G8 频率键今日均未用满（可发）
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 182fc7ab40de9e73f26e50bb8bb46da6b7655f92f6d48adf1a700504e3ab3274
+PREFLIGHT_OK wcn7861-bt-v4-20261206 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/wcn7861-bt-v4-20261206-20261207T052150Z.txt 20261207T052150Z 182fc7ab40de9e73f26e50bb8bb46da6b7655f92f6d48adf1a700504e3ab3274
