@@ -2,7 +2,8 @@
 
 > 状态：**批次 1 已收（三 lane 全交付，`gate.sh` FAIL=0）；批次 2 进行中**。
 > 批次 2 已执行（2026-12-08，全部 `check-doctor --fast` FAIL=0 后才进下一步）：B6 角色卡 9 张搬 `_parked/` + `agentExcludeDirs` 收口 · B2 tablet runner 6 件 → `archive/2026-12-08-retired-tablet-runners/` · B3 `.pi/missions/` 7 件 → `archive/2026-12-08-retired-missions/` · B1 depth 实测后定 3（`.pi/settings.json`）+ `maxConcurrent` 假键名更正 · B5 `CONCURRENCY.md` 收窄到项目增量（worktree/merge 证据交原生）· lane C B0/B1 修 53 处死指针 + `check-doc-assets.sh` 扩扫描面（含 `.pi/plans`）· PITFALLS #864。
-> 批次 2 待收：doctor 50–54（worker）、退役脚本台账 + §4/§24 断言（worker）、48 个历史轮次目录归档（等 50–54 落地后一次 `mv`）。
+> 批次 2 已收（2026-12-08 提交 `a141a1634f` + `b9fa54b8cf`）：doctor 50–54、退役脚本台账 + §4/§24 断言、13 个零引用历史轮次目录归档（`archive/2026-12-plans-rounds/`）。
+> **口径修正**：lane A 报 `.pi/missions` 10 件 ⇒ 实测 7 件；角色卡 `tools:` 实测 0/24；`.pi/lanes/*.tsv` = 0（lane 元数据机制已停用，只剩 `alloc` 在用）。lane B 报 doctor 登记门 48（PLAN 原写 49），本轮接线后 = **53**（`--list` 现查）。
 > 裁定的两处 lane 冲突：① lane A 要删 `close-txn` 的 `pending` 步但 lane B 的 51 门要断言它在位 ⇒ **保留**（同一求值器 `pending-queue.py`，两处只是触发面不同，不算重复判据）；② lane A 要「退役 `.pi/missions`」与 lane C 的 B6 重叠 ⇒ 已由 A 的行吸收，C 不再重复执行。
 > 用户三条硬要求（判据口径，不是愿景）：
 > ① **能复用 pi 原生能力/插件的部分不造轮子**；② **判据/门禁/调度机械化，agent 只负责生产**；③ **无用/过时/废弃件隔离**。
@@ -41,3 +42,14 @@
 - A 的 `retire` 行 → 真退役：删 timer/unit、`scripts/` 内件移 `archive/<date>-retired/<name>/` 首行写退役理由+取代者，SSOT 指针同步。
 - B 的 `promote` 行 → 提升为 `scripts/doctor/` 子门（复用 `gate-matrix` 定档，不新写测量器）。
 - C 的 `archive` 行 → `mv` 进 `archive/<date>-<topic>/` 并补一行索引；`retire-gate` 行 → 落成一条机检（优先接现有 `38-repo-boundaries.sh` / `24-scripts-index.sh`，不新建门）。
+
+## 4. 批次 3 待办（本轮未做，逐条可派/可验收）
+
+| # | 事项 | 判据（机器可判） | 阻塞/风险 |
+|---|---|---|---|
+| C1 | `scripts/lane.sh` 拆成 `vk-alloc.sh`（只留 `alloc` + hooks/registry），worktree 生命周期交原生 `worktree:true`/`lane.*` | `grep -c 'cmd_new\|cmd_merge' scripts/vk-alloc.sh` = 0；`bash -n`；26 处引用全改指 | 26 个 tracked 引用需同轮改；`versions/vk-registry.tsv` 撞号风险 |
+| C2 | 抽 dedup 真值件：`lib-gate-report.sh`（5 份 `a_check_report`）、`doc-sink-verify.py`（6 份）、`56-mail-ledger.sh`（3 处阈值）、`57-lane-scope.sh`（10+ 份手写越界正则）、`58-no-send-claim.sh`（10+ 份「零外发」正则） | 每件带 `--selftest`；抽完后 `md5sum` 唯一、`grep -rc 'status --porcelain' .pi/plans/*/gate.sh` 归零 | 都在 archive 掉的轮次里，抽出来前先 `git mv` 回来读；纯脚本工作，无设备 |
+| C3 | `scripts/comm-monitor.py`（D10 六面一个脚本 + `--fixture` 离线自检 + `versions/lore-watch.tsv`） | `--selftest` 全绿（含 lore 字节变化的阴性对照）；真网络跑出合法 JSON | 本轮派了两个 worker 都被网关 `APIConnectionError` 打断（未落盘），下轮重派或 L0 自做 |
+| C4 | `TASKS/next/T##`（32 已封账）+ `TASKS/dim/D##`（9 已封账）正文下沉到 `sessions/`，文件留 1 行指针 | `scripts/doctor/30-tasks-routing.py` rc=0 + `check-doc-assets.sh` rc=0 | 只能迁正文不能动行；`TASKS/NEXT.md` 短表与 `next/README.md` 状态表是活面 |
+| C5 | `reports/q28-*` 5 件被取代版 → `archive/topics/q28-superseded/` + 13 处指针改指 | `grep -rn 'reports/q28-two-layers-20261010' . --include=*.md \| grep -v archive` = 0 | 8 处引用在历史件内部指，若判「历史互指不算活引用」可降级为 banner |
+| C6 | 派发侧修 `Output path claim`：默认给 `output: false` 或显式路径（PITFALLS #864） | 下一批并行 workflow 全绿且产物落盘 | 与 pi-subagents 版本行为相关，要做一次对照实验 |
