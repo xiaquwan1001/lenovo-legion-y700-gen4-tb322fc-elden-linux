@@ -297,13 +297,19 @@ step_pending() {
 	S_DETAIL="$(printf '%s' "$P_OUT" | sed -n 's/^pending: //p' | tail -1)"
 
 	# 2026-12-08 仓库重整：把 host-queue 的最新 digest 也推到眼前（同一判据不再靠「记得看 out/host-queue」）。
-	# 只读、缺文件即跳过；ATTENTION 段非空 ⇒ 也算待处理（退码 3 与 pending 同义）。
-	local hq_digest="$ROOT/out/host-queue/latest.md" hq_attn=""
+	# 只读、缺文件即跳过。口径（2026-12-08 修）：`## 需要注意` 是 host-queue 自己定义的 attention_rc
+	# （如 bot-review rc=3 = 未处理 Medium，已登记台账 B10/H19）⇒ 只推到眼前、不改本步退码；
+	# 只有 `## 需要修`（非预期退码 / 超时）才算待处理。否则一条已登记的 Medium 会让收尾长期假红。
+	local hq_digest="$ROOT/out/host-queue/latest.md" hq_attn="" hq_err=""
 	if [ -f "$hq_digest" ]; then
 		hq_attn=$(awk '/^## 需要注意/{f=1;next} /^## /{f=0} f && NF' "$hq_digest" | head -3)
+		hq_err=$(awk '/^## 需要修/{f=1;next} /^## /{f=0} f && NF' "$hq_digest" | head -3)
 	fi
 	if [ -n "$hq_attn" ]; then
-		S_DETAIL="$S_DETAIL（host-queue ATTENTION：$(printf '%s' "$hq_attn" | tr '\n' ';' | cut -c1-120)）"
+		S_DETAIL="$S_DETAIL（host-queue 注意：$(printf '%s' "$hq_attn" | tr '\n' ';' | cut -c1-120)）"
+	fi
+	if [ -n "$hq_err" ]; then
+		S_DETAIL="$S_DETAIL（host-queue 需修：$(printf '%s' "$hq_err" | tr '\n' ';' | cut -c1-120)）"
 		return 3
 	fi
 	[ "$due" = "0" ] && return 0

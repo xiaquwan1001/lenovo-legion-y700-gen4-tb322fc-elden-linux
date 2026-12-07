@@ -1,0 +1,108 @@
+Received: from mail-pf1-f182.google.com (unknown [209.85.210.182])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgDnc0jVRhZro+o2AQ--.671S3;
+	Mon, 07 Dec 2026 13:40:39 +0800 (CST)
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b2f59de176so2221906b3a.2
+        for <xiaqinghuan@mail.ustc.edu.cn>; Sun, 06 Dec 2026 21:40:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796622037; x=1797226837; darn=mail.ustc.edu.cn;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cM64eX5NdeJ77ifDCv+sJ963/he6ouOyvfQW9W337Jc=;
+        b=dWTe8b12HIsrInvdO7FXw7gxJ8mZg+7zO0ATRjLa1k9+NjrsqLVbBSvmspWoDQ+OlX
+         ro+UTvYLLGUbPyke982mx5QZ0FLbKHuIjvxeSv4Yzia3krABjKC4g5WwDTLNK4MGxCAX
+         Ah7RWkzfqS4p5lTzcfh/hCpOM9GDS+Ub15H440SREWMdx2bVW7vf3YQWJFuFUbxzRFlN
+         SUaYf4w3mq8GOjpMTrm+xNQ37FikdCRYxI2xxXk+UU8Kqf8S4PEHsdZMSOPMb9pPxols
+         4NufQhNeKzd0kL3wVfJOjVYg8GwLqji3UahbjrMFnDb047gKW1AK99QquutNhJk3tBvd
+         mxPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796622037; x=1797226837;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cM64eX5NdeJ77ifDCv+sJ963/he6ouOyvfQW9W337Jc=;
+        b=DpjlP/qrVqGEHzLIorm4Yz00PwHQrXGyxH6DgD5eINmO90KY6c0crgeWf1jqDEtI5V
+         DHIfdzIbGhXPij2C+oMVL/+brplBPxKH/+tavBoe4dhMz8MytKjG4JeJVE72awniz5ip
+         F0o5X1ZS1WK0Wi1nLvJiFEvGTdWd6Eu/UCNW+Dx4dRNe1D3vvq3Lm459m+ZrI1fYzntA
+         pzsQhGvND7tIdhvmgcibzZNiwtCEvg7TOFSq+ajVyiIpVgXlF7pwHPzTfPZ39hLYefZN
+         DUKKTeaEkj1iUwmXoOhinng/aIIUp6556M5HuFDlSF7Xw+eWwJ1XJnFB/tAaQCQRb6aT
+         fZEg==
+X-Gm-Message-State: APuU4Z/zPLGH2WteZlWXzYG1PzWTZV/0qCIt2EhvsDjWXqRmhl4MKdq2
+	N0BOxbIMeCRL0/YhfjB6txtgupBle0sal9/gApylNc+ayl0j8MUwutit+n2O6+yM
+X-Gm-Gg: AZFdTZdluYffaCJcXNEovb4hiScZhtDYhSu9j8smbrjY3GTYivWB6d5MdEvowKlmeNW
+	D/QBkEwnMRJuTWX6RJ9jjKNZ9/Zr4XbDXiJN7vKRGzGZWOkfGWW/EW2ozoPYChVMkx0W4BV0dvm
+	3KGyh3j0AfQ8pLBV7628ZEZ6M+oEm/jED4HGeFlil3gU6PDsJ4l4rbmaGBxJydbDgMgJ+yeukuA
+	j7PrQU3/Hs0XFlXSd3JF9/Wf3lY9DUf1Y4YPnVdjhCIK+gmW0pp4CHzC64eZGz2FvtH5seAIAk9
+	E0c0KZ3UzMoNqq9d4Sln3jv0CAy+0diD3WjCJFQui2hQQNGV1OQBJX8gabczj6SZr6c1OHOwOc4
+	IWNipdXfq0y59hUlx/Ntl0VaSPd1PAS6cEeo87PkFbCVjv4r6ZFj36ugziW5seq6JDaHGm/autx
+	jwmMlPvD69o99pLCQ5SWxES634RhcxTWJ3/h56MdymLShzn9A85vSuH2mXO3dY1/VjnwaVRZp5I
+	Rws/WMgC7kkHIY7KF18AJyDy9ZVH+5rfgFBSXrtoyS7awLVo1iFRwaF/Epp/R/+j0DDg4q5apms
+	UMqTSTspConMKtABoduN94WBKXqnA4k59VSoRA==
+X-Received: by 2002:a05:6a00:1c8e:b0:89e:df2e:cebb with SMTP id d2e1a72fcca58-8de2edaa253mr8355547b3a.59.1796622037114;
+        Sun, 06 Dec 2026 21:40:37 -0800 (PST)
+Return-Path: <26rote@gmail.com>
+Received: from DESKTOP-NM9EKIA ([2001:e60:8509:32cb:bd2c:ba55:ddf7:bd83])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1dd454ab1sm767824b3a.41.2026.12.06.21.40.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 21:40:36 -0800 (PST)
+From: Joonhoe Kim <26rote@gmail.com>
+To: Zeknes <zeknes0202@163.com>
+Cc: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Griffin Kroah-Hartman <griffin.kroah@fairphone.com>,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] Input: aw86927 - handle the AW8693X play and boost register layout
+Date: Mon,  7 Dec 2026 14:40:33 +0900
+Message-ID: <20261207054033.1189-1-26rote@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.5
+In-Reply-To: <179661800997.426268.14973275805120373288@163.com>
+References: <20261124045040.559317-1-xiaqinghuan@mail.ustc.edu.cn> <20261124045040.559317-6-xiaqinghuan@mail.ustc.edu.cn> <179661800997.426268.14973275805120373288@163.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgDnc0jVRhZro+o2AQ--.671S3
+Authentication-Results: mailimap2024; spf=pass smtp.mail=26rote@gmail.
+	com; dkim=pass header.i=@gmail.com
+X-Coremail-Antispam: 1UD129KBjvdXoW7XF4UuFyfGF1DJr15KryDZFb_yoWDtrXE9F
+	WUu39rGa1rXr47Gan5ta98Zr43K3ykCasxKw4UXry2y3s5Gr1UArWYyr9xWa17Wa1rtrn7
+	urs2yrZ3Zwn5WjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbVkYjsxI4VWxJwAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1IIY67AE
+	w4v_Jr0_Jr4l8cAvFVCFI7AF0xCrM28CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2
+	IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E
+	87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c
+	8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_
+	Jr4lYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwI
+	xGrwACjI8F5VA0II8E6IAqYI8I648v4I1l7I0Y6sxI4wCY02Avz4vEIxC_GrWlc2IjII80
+	xcxEwVAKI48JMxvI42IY6xIIjxv20xvE14v26r1j6r1xMxvI42IY6xIIjxv20xvEc7CjxV
+	AFwI0_Jr0_Gr1lcIIF0xvEx4A2jsIE14v26r1j6r4UMxvI42IY6I8E87Iv6xkF7I0E14v2
+	6r1j6r4UMxAIw28IcxkI7VAKI48JMxCjnVCjjxCrMxC20s026xCaFVCjc4AY6r1j6r4UMI
+	8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AK
+	xVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF7vcSsGvfC2Kf
+	nxnUUI43ZEXa7xRA_-PJUUUUU==
+
+On Mon, 07 Dec 2026 12:33:29 +0800, Zeknes wrote:
+> Tested on two TB323FU tablets (mainline v7.3 plus this series, Fedora 45
+> aarch64): while playing, both chips read back PLAYCFG3 = 0x10 and
+> VBATCTRL = 0x00, i.e. AUTO_BST enabled, BRK_BST_MD clear and software VBAT
+> mode selected.
+
+I see the same with this patch on a Lenovo Y700 Gen 5 (TB323FU,
+Kaanapali) with two AW86937. On v7.3 with v4 of the series, and then
+with this patch on top, both chips give:
+
+                                     v4      v4 + this patch
+  VBATCTRL before any playback       0x00    0x00
+  PLAYCFG3 while playing             0x14    0x10
+  PLAYCFG3 after playback            0x17    0x13
+  VBATCTRL after playback            0x40    0x00
+
+Timed by polling the chip's state register (GLBRD5), a 500 ms rumble
+runs for 508 to 521 ms on both motors with the patch (522 to 560 ms
+with v4), and a 10 ms effect for 10 to 14 ms (33 to 37 ms with v4).
+
+The Tested-by that 5/6 carries is the one I sent for v2, after feeling
+both motors run; I had not read these two registers back.
+
+For this fix, if it is folded into v5 or sent as a follow-up:
+
+Tested-by: Joonhoe Kim <26rote@gmail.com> # Lenovo Y700 Gen 5 (TB323FU)

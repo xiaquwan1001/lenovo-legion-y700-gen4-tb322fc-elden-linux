@@ -1,0 +1,148 @@
+Received: from m2130.mail.163.com (unknown [1.95.21.30])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgAXnEAjNxZr3Ks2AQ--.206S2;
+	Mon, 07 Dec 2026 12:33:39 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Content-Type:MIME-Version:From:To:Subject:Date:
+	Message-ID; bh=jSrCo/PINIlEsOA7XdpvadRF95/0Iekp+S578yk7dzI=; b=X
+	yERq/wXqeioPVDN1+fS/LwEWhWeF2/0wTu8CMk8FLqbKDsxtYFk5u9LKDHahxV31
+	tmrUnu9ZYCpG+z0vQpy6qJmLUo/xeaAm2Qf4nypzQuL+oci48H/PBIKuiEv+7Nib
+	ltWKDCLJzFAcYbFWdWr54aF9RtqXDG8esQhos8ULuM=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+From: Zeknes <zeknes0202@163.com>
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Griffin Kroah-Hartman <griffin.kroah@fairphone.com>,
+ Joonhoe Kim <26rote@gmail.com>, linux-input@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] Input: aw86927 - handle the AW8693X play and boost
+ register layout
+Date: Mon, 07 Dec 2026 12:33:29 +0800
+Message-ID: <179661800997.426268.14973275805120373288@163.com>
+In-Reply-To: <20261124045040.559317-6-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261124045040.559317-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261124045040.559317-6-xiaqinghuan@mail.ustc.edu.cn>
+X-CM-TRANSID:_____wD3H_0aNxZrZ5q7MQ--.52832S2
+X-CM-SenderInfo: x2hn0vbvqsiji6rwjhhfrp/xtbC-ho0a2sWNxoEPwAA3Q
+Authentication-Results: mailimap2024; spf=pass smtp.mail=zeknes0202@16
+	3.com; dkim=pass header.i=@163.com
+X-Coremail-Antispam: 1UD129KBjvJXoWxZry8Gr47Zr4DXw4rXFWrZrb_yoWrAry8pF
+	45Ca4DtrWjgrWIkw1vkr1vvFyxurnagrsrX3sFg3s3J3ZxJw48Krn3tw1IyFyvyFy5Kw15
+	G3Z2vF1qvr4DW3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU8nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBab7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CIcVAF
+	z4kK6r1j6r18M28lY4IE4IxF12IF4wA2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI
+	8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E
+	87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I0E14v26F4UJVW0owAac4AC62xK8x
+	CEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80
+	ewAv7VC0I7IYx2IY67AKxVWUAVWUtwAv7VCY1x0262k0Y48FwI0_Jr0_Gr1lYx0Ex4A2js
+	IE14v26F4UJVW0owAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lw4AK0VCY07AI
+	YIkI8VC2zVAC3wCjxxvEa2IrMxkI7II2jI8vz4vEwIxGrwCYIxAIcVC0I7IYx2IY67AKxV
+	WUJVWUCwCYIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMxvI42IY6I8E87Iv67AKxVWU
+	JVW8JwCYIxAIcVC2z280aVCY1x0267AKxVWUJVW8JwCF04k20xvY0x0EwIxGrwCF72vE77
+	IF4wCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480
+	Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVCF04
+	k26cxKx2IYs7xG6r1j6r1xYxBIdaVFxhVjvjDU0xZFpf9x07b2qXLUUUUU=
+
+Hi Qianhui,
+
+While testing this series on the Lenovo Legion Tab Y700 Gen 5 (TB323FU, two
+AW86937 on one I2C bus), I found two register differences in patch 5/6:
+
+1. PLAYCFG3 (0x08) AUTO_BST stays at bit 4 on AW86937/AW86938, the same
+   position as on the AW86927; bit 2 is BRK_BST_MD. Writing BIT(2) instead
+   of BIT(4) therefore leaves AUTO_BST disabled during RAM playback and turns
+   the brake-boost mode on.
+
+2. VBATCTRL (0x4c) bit 6 selects the software tracked VBAT value when it is
+   cleared on AW86937/AW86938 as well as on the AW86927, so writing 1 selects
+   the RAM/hardware VBAT compensation instead.
+
+The proposed fix below programs PLAYCFG3 bit 4 for AUTO_BST, clears
+BRK_BST_MD on the AW8693x parts, and uses the software VBAT mode for every
+model. The AW86927 path is unchanged.
+
+Tested on two TB323FU tablets (mainline v7.3 plus this series, Fedora 45
+aarch64): while playing, both chips read back PLAYCFG3 = 0x10 and
+VBATCTRL = 0x00, i.e. AUTO_BST enabled, BRK_BST_MD clear and software VBAT
+mode selected. Without the fix the writes in 5/6 leave AUTO_BST (bit 4)
+clear and set bit 2 instead, and select the hardware VBAT compensation.
+The patch applies cleanly on top of v4 5/6 (and on top of the full 1/6-6/6
+series), checkpatch.pl --strict is clean, and
+drivers/input/misc/aw86927.o builds with W=1 and -Werror.
+
+Would you consider folding this into v5, or taking it as a follow-up?
+
+Thanks,
+Zeknes
+
+ drivers/input/misc/aw86927.c | 27 +++++++++++++--------------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/input/misc/aw86927.c b/drivers/input/misc/aw86927.c
+index 782ce3634..909451022 100644
+--- a/drivers/input/misc/aw86927.c
++++ b/drivers/input/misc/aw86927.c
+@@ -50,11 +50,11 @@
+ #define AW86938_PLAYCFG1_BST_7000MV		0x09
+ 
+ /*
+- * The AW8693x parts move auto-boost to bit 2 of PLAYCFG3 and stop playback
+- * by selecting the dedicated stop mode and then issuing a GO, unlike the
+- * AW86927 which has an explicit STOP bit in PLAYCFG4.
++ * On AW86937/AW86938, AUTO_BST remains at bit 4 of PLAYCFG3 while bit 2 is
++ * BRK_BST_MD.  Playback is stopped by selecting PLAY_MODE_STOP in PLAYCFG3
++ * and then issuing GO in PLAYCFG4, unlike AW86927's explicit STOP bit.
+  */
+-#define AW8693X_PLAYCFG3_AUTO_BST_MASK		BIT(2)
++#define AW8693X_PLAYCFG3_BRK_BST_MD_MASK	BIT(2)
+ #define AW8693X_PLAYCFG3_PLAY_MODE_STOP		3
+ 
+ #define AW86927_PLAYCFG2_REG			0x07
+@@ -290,7 +290,10 @@ static int aw86927_play_mode(struct aw86927_data *haptics, u8 play_mode)
+ 	case AW86927_RAM_MODE:
+ 		err = regmap_update_bits(haptics->regmap,
+ 					 AW86927_PLAYCFG3_REG,
+-					 AW86927_PLAYCFG3_PLAY_MODE_MASK,
++					 haptics->model == AW86927 ?
++					 AW86927_PLAYCFG3_PLAY_MODE_MASK :
++					 AW86927_PLAYCFG3_PLAY_MODE_MASK |
++					 AW8693X_PLAYCFG3_BRK_BST_MD_MASK,
+ 					 FIELD_PREP(AW86927_PLAYCFG3_PLAY_MODE_MASK,
+ 						    AW86927_PLAYCFG3_PLAY_MODE_RAM));
+ 		if (err)
+@@ -313,8 +316,7 @@ static int aw86927_play_mode(struct aw86927_data *haptics, u8 play_mode)
+ 					 AW86927_VBATCTRL_REG,
+ 					 AW86927_VBATCTRL_VBAT_MODE_MASK,
+ 					 FIELD_PREP(AW86927_VBATCTRL_VBAT_MODE_MASK,
+-						    haptics->model == AW86927 ?
+-						    AW86927_VBATCTRL_VBAT_MODE_SW : 1));
++						    AW86927_VBATCTRL_VBAT_MODE_SW));
+ 		if (err)
+ 			return err;
+ 
+@@ -393,13 +395,9 @@ static int aw86927_play_sine(struct aw86927_data *haptics)
+ 		return err;
+ 
+ 	err = regmap_update_bits(haptics->regmap, AW86927_PLAYCFG3_REG,
+-				 haptics->model == AW86927 ?
+-				 AW86927_PLAYCFG3_AUTO_BST_MASK :
+-				 AW8693X_PLAYCFG3_AUTO_BST_MASK,
+-				 haptics->model == AW86927 ?
++				 AW86927_PLAYCFG3_AUTO_BST_MASK,
+ 				 FIELD_PREP(AW86927_PLAYCFG3_AUTO_BST_MASK,
+-					    AW86927_PLAYCFG3_AUTO_BST_ENABLE) :
+-				 AW8693X_PLAYCFG3_AUTO_BST_MASK);
++					    AW86927_PLAYCFG3_AUTO_BST_ENABLE));
+ 	if (err)
+ 		return err;
+ 
+@@ -639,7 +637,8 @@ static int aw86927_haptic_init(struct aw86927_data *haptics)
+ 				 AW86927_PLAYCFG3_REG,
+ 				 haptics->model == AW86927 ?
+ 				 AW86927_PLAYCFG3_AUTO_BST_MASK :
+-				 AW8693X_PLAYCFG3_AUTO_BST_MASK, 0);
++				 AW86927_PLAYCFG3_AUTO_BST_MASK |
++				 AW8693X_PLAYCFG3_BRK_BST_MD_MASK, 0);
+ 	if (err)
+ 		return err;

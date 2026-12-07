@@ -20,6 +20,7 @@
 #   S2 真件只读跑 pending 步：`CTX_OUT=<tmp> --json` rc=0、steps[0]=pending/status=PASS，
 #      且 logdir 落在临时目录（证明默认跑不会往仓里写日志）
 #   S3 门不是恒绿：桩 doctor 判红 ⇒ 主件 `--only doctor --json` 必 rc=1 且 status=FAIL
+#   S4 host-queue digest 口径：仅 `## 需要注意` ⇒ rc=0/PASS；含 `## 需要修` ⇒ rc=3/ATTN
 #   X1 副本把 ALL_STEPS 里的 pending 删掉 ⇒ A7 必红（点名 ALL_STEPS）
 #   X2 副本把用法 `exit 2` 改成 `exit 0` ⇒ A4 必红（三态退码被削平）
 #   X3 副本删掉 https 拒推分支 ⇒ A5 必红
@@ -173,6 +174,30 @@ print("%s|%s|%s" % (steps[0].get("name"), steps[0].get("status"), d.get("logdir"
 		else
 			bad "S3 桩 doctor 判红时期望主件 rc=1 + status=FAIL，现查 rc=$_rc：$(printf '%s' "$_js" | cut -c1-120)"
 		fi
+
+		# S4 host-queue digest 口径（2026-12-08 修）：`需要注意` 只推到眼前不改退码；`需要修` 才 ATTN
+		mkdir -p "$TMPD/s4repo/scripts" "$TMPD/s4repo/out/host-queue"
+		cp "$MAIN" "$TMPD/s4repo/scripts/close-txn.sh"
+		cp "$HELPERS/pending-queue.py" "$TMPD/s4repo/scripts/pending-queue.py"
+		printf '# d\n\n## 需要注意（不算失败，但该看一下）\n- bot-review-all：rc=3（日志 bot-review-all.log）\n\n## 全部作业\n' \
+			>"$TMPD/s4repo/out/host-queue/latest.md"
+		_rc=0
+		_js=$(CTX_OUT="$TMPD/s4out" timeout -k 5 120 bash "$TMPD/s4repo/scripts/close-txn.sh" --only pending --json 2>&1) || _rc=$?
+		if [ "$_rc" -eq 0 ] && printf '%s' "$_js" | grep -q '"name":"pending","status":"PASS"'; then
+			ok "S4 digest 仅「需要注意」⇒ rc=0 / PASS（已登记 Medium 不把收尾判红）"
+		else
+			bad "S4 digest 仅「需要注意」时期望 rc=0/PASS，现查 rc=$_rc：$(printf '%s' "$_js" | cut -c1-120)"
+		fi
+		printf '# d\n\n## 需要修（非预期退码 / 超时）\n- pending-due：rc=7（日志 pending-due.log）\n\n## 全部作业\n' \
+			>"$TMPD/s4repo/out/host-queue/latest.md"
+		_rc=0
+		_js=$(CTX_OUT="$TMPD/s4out2" timeout -k 5 120 bash "$TMPD/s4repo/scripts/close-txn.sh" --only pending --json 2>&1) || _rc=$?
+		if [ "$_rc" -eq 3 ] && printf '%s' "$_js" | grep -q '"name":"pending","status":"ATTN"'; then
+			ok "S4 digest 含「需要修」⇒ rc=3 / ATTN（真错误不被吞）"
+		else
+			bad "S4 digest 含「需要修」时期望 rc=3/ATTN，现查 rc=$_rc：$(printf '%s' "$_js" | cut -c1-120)"
+		fi
+		rm -rf "$TMPD/s4repo" "$TMPD/s4out" "$TMPD/s4out2"
 	fi
 fi
 

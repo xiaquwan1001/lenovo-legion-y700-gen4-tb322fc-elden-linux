@@ -53,3 +53,19 @@
 | C4 | `TASKS/next/T##`（32 已封账）+ `TASKS/dim/D##`（9 已封账）正文下沉到 `sessions/`，文件留 1 行指针 | `scripts/doctor/30-tasks-routing.py` rc=0 + `check-doc-assets.sh` rc=0 | 只能迁正文不能动行；`TASKS/NEXT.md` 短表与 `next/README.md` 状态表是活面 |
 | C5 | **判定「已在 SSOT 声明，不再动」**：`reports/q28-DOSSIER.md` 首块已写「散落过程稿收敛于此、旧报告只作证据附件（见 `q28-INDEX.md`）」⇒ 5 件被取代版**已有上位声明**，再搬会破 6–13 处引用 | `head -5 reports/q28-DOSSIER.md` 含该声明 | 若将来要真隔离，先用 `reports/q28-INDEX.md` 标 superseded 再批量 `git mv` |
 | C6 | 派发侧修 `Output path claim`：默认给 `output: false` 或显式路径（PITFALLS #864） | 下一批并行 workflow 全绿且产物落盘 | **对照实验已做**（2026-12-08）：带 `output:false` 的最小 researcher 探针**正常完成、无 claim 冲突**（对照 = 同批不带 output 的三个 workflow child 全部报 `Output path changed after it was claimed.`）⇒ 后续「子代理只交回执、父会话落盘」的派单统一带 `output:false`。附证：探针自报文件「9 行」，父会话 `wc -l`/`awk NR` 现查 = **8 行**（`read` 的分页提示口径 ≠ `wc -l`）—— 再次说明子代理自报必须复核 |
+
+## 5. 批次 3 执行（2026-12-08，L0 派单 + 独立复核）
+
+> 开工前现查（2026-12-07T09:3xZ）：`gate.sh`（批次 1）FAIL=0；`check-doctor --fast` FAIL=0；工作区 clean @ `d39465c4c6`。
+> 批次基线 commit（C4 多重集回找取原文用）= **d39465c4c6**。
+
+| lane | 边界（只写） | 任务 | 判据 |
+|---|---|---|---|
+| **P1 · 报告契约库** | `scripts/lib-gate-report.sh`；5 处 `a_check_report` 定义点（`.pi/plans/2026-12-05-{第十五轮,第十七轮,第十八轮,第十九轮,第二十轮,ATL-P2}*/` 内 `gate.sh`/`gates/_common.sh`） | 把 5 份同名不同口径压成 1 个可参数化函数（最小字节 + N 组 `\|` 交替 pattern），5 处改成调用本库 | `bash scripts/lib-gate-report.sh --selftest` rc=0（含每条 pattern 缺失必红的阴性控制）；5 处旧门对同一组正/负夹具的判定**与改前逐条一致**（改前先跑一遍留输出） |
+| **P2 · 文档下沉多重集** | `scripts/doc-sink-verify.py`、`scripts/doctor/58-doc-sink.sh`、4 份 `.pi/plans/*/checks/lines_kept.py`、2 份 `sink_d10.py` | 抽 1 个多重集回找器（`--baseline/--baseline-rev/--current/--sink/--negctl/--selftest`，支持 `git show <rev>:<path>` 取基线），4 份 lines_kept 改薄壳调用；2 份 sink_d10 = 已执行的一次性搬运器，退役留 README 指针 | `python3 scripts/doc-sink-verify.py --selftest` rc=0（删一行必红）；`md5sum .pi/plans/*/checks/lines_kept.py \| awk '{print $1}' \| sort -u \| wc -l` = 1；`58-doc-sink.sh` 自检含反作弊 |
+| **P3 · 台账/外发判据** | `scripts/mail-ledger-check.py`、`scripts/no-send-claim-check.py`、`versions/mail-ledger-thresholds.tsv`、`scripts/doctor/59-mail-ledger.sh`、`scripts/doctor/60-no-send-claim.sh` | 阈值表化（第三十七/三十九/二十九轮三处读数）+ 「自称零外发 ⇒ 正文不得有实发痕迹」判据（`Result: 250`/`已发送`/`SEND.sh --send`/`gh issue comment --` 等） | 两脚本 `--selftest` rc=0（含阴性控制）；tsv 表头固定且每行带 `evidence`；`59/60` 单独手跑无 `[FAIL]` |
+| **T · 已封账正文下沉**（P2 落地后） | `TASKS/next/T*.md`（32）、`TASKS/dim/D*.md`（9）、`TASKS/sessions/2026-12-08-已封账T-D文下沉.md`、`.pi/plans/2026-12-08-仓库重整/c4-manifest.tsv` | 已封账 41 件正文逐字下沉一个 sessions 文件，原位留 1 行指针（标题 + 🔒 + 指针）；**只迁正文，不动 `TASKS/next/README.md`/`TASKS/dim/README.md` 状态表行** | 每件：`doc-sink-verify.py --baseline-rev d39465c4c6:<path> --current <path> --sink <sink>` 多重集 0 缺 + 当前位置 ≤ 6 行且含指向 sink 的指针；`30-tasks-routing.py` rc=0；`check-doc-assets.sh` rc=0；`c4-manifest.tsv` 41 行 |
+
+**门**：`gate-b3.sh`（本目录）把上表判据机械化为 A 静态 + S 自测两层；L0 在 P1–P3 合并后自己登记 doctor 58–60（避免三 worker 同写 `check-doctor.sh`），再跑 `--fast`。
+
+**禁**：worker 不改 `scripts/check-doctor.sh`；不碰 `TASKS/next/README.md` 状态行；不发任何邮件；不写 `archive/`（退役件留 README 指针即可，隔离动作单列）。
