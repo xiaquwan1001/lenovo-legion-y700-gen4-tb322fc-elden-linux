@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1240
+- 报告总数：1242
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -49,6 +49,7 @@
 | `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
 | `t83` | 7 | `t83-a-class-firmware-swap-20261201.md` |
+| `t84` | 7 | `t84-mr-progress1-20261207.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
@@ -59,7 +60,6 @@
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
-| `t84` | 5 | `t84-mr-progress1-20261207.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
 | `audio` | 4 | `audio-boot-race-20261204.md` |
@@ -1156,6 +1156,16 @@
 - `t83-fwgen-haptic-bdf-20261201.md` — T83 · A/G 类「真自造」两件：haptic 波形 + ath12k BDF 容器（2026-12-01，host 侧）
 - `t83-haptic-device-window-20261201.md` — T83 haptic 件的真实设备窗（2026-12-01）
 
+## `t84`（7）
+
+- `t84-mr-progress1-20261207.md` — T84 MR 进度（1/3）：`PhoshRotationSuggestion` 助手对象 + 单元测试（2026-12-07）
+- `t84-mr-progress2-20261207.md` — T84 MR 进度（2/3）：`rotation-manager.c` 接线 —— `suggested-transform` + 锁定时保 claim（2026-12-07）
+- `t84-mr-progress3-20261207.md` — T84 MR 进度（3/3）：旋转建议按钮层表面 + 几何单测（2026-12-07）
+- `t84-phosh-1165-comment-20261201.md` — T84 phosh #1165 评论发帖实录 — 2026-12-01/03
+- `t84-rotate-button-ui-20261201.md` — T84 第二步：旋转建议按钮 UI（layer-shell 小圆钮）+ 位置几何机判
+- `t84-rotation-suggest-mvp-20261201.md` — T84 第一步：phosh 旋转意图状态机（suggested-transform）+ 机判脚本
+- `t84-t85-upstream-verdict-20261201.md` — T84/T85 上游判定：该不该发、发到哪（含查重）— 2026-12-01/03
+
 ## `waydroid`（7）
 
 - `waydroid-proxy-err-20261030.md` — Waydroid 容器内浏览器 `ERR_PROXY_CONNECTION_FAILED` — 只读取证
@@ -1242,14 +1252,6 @@
 - `gpu-truth-20261129.md` — GPU 真值取证：sm8750 elden 在机（7.3.1 vk189 / a830 catalog）B1/B3/B4/B5/B6/B7 读数
 - `gpu-truth-external-20261129.md` — Adreno 830 chip id / speedbin 真值：外部 + 本地双路取证（主机 lane N，零设备）
 - `gpu-minfreq-ab-20261125.md` — GPU `min_freq` 525 → 160 MHz 的 A/B：**无收益**（2026-11-25 21:05，设备窗）
-
-## `t84`（5）
-
-- `t84-mr-progress1-20261207.md` — T84 MR 进度（1/3）：`PhoshRotationSuggestion` 助手对象 + 单元测试（2026-12-07）
-- `t84-phosh-1165-comment-20261201.md` — T84 phosh #1165 评论发帖实录 — 2026-12-01/03
-- `t84-rotate-button-ui-20261201.md` — T84 第二步：旋转建议按钮 UI（layer-shell 小圆钮）+ 位置几何机判
-- `t84-rotation-suggest-mvp-20261201.md` — T84 第一步：phosh 旋转意图状态机（suggested-transform）+ 机判脚本
-- `t84-t85-upstream-verdict-20261201.md` — T84/T85 上游判定：该不该发、发到哪（含查重）— 2026-12-01/03
 
 ## `tasks`（5）
 
