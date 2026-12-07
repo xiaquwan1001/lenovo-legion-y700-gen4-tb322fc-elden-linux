@@ -7,6 +7,10 @@
 #   scripts/gen-history.sh --stats    # 现查全部统计（总提交数 / 逐日 / type 分布）。README 不写死数字，写死必漂。
 #
 # 纪律：days/*.md 是派生物，永不手工编辑；HISTORY/README.md 不写死任何计数。
+#
+# 2026-12-08：**派生件自身的重生成提交不进 days/**（`收尾：重生 HISTORY …`）。否则
+# 「生成 → 提交 → 再生成」永远落后 1 条（新提交改变了 HEAD 计数），close-txn 的 gens 步恒 STALE。
+# 只影响派生日文件；`git log` / `git rev-list` 原文不受影响。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 DAYS="HISTORY/days"
@@ -33,10 +37,11 @@ if [ "${1:-}" = "--stats" ]; then
 fi
 
 if [ "${1:-}" = "--check" ]; then
+  SKIP_RE='^收尾：重生 HISTORY'
   total=$(cat "$DAYS"/*.md | grep -cE '^- [0-9a-f]{7,} ' || true)
-  head=$(git rev-list --count HEAD)
+  head=$(git rev-list --count HEAD --invert-grep --grep="$SKIP_RE")
   # 回填历史分支（history/*）的提交也要计入：它们不是 HEAD 祖先但已进 days/
-  hist=$(git rev-list --count HEAD $(git for-each-ref --format='%(refname:short)' 'refs/heads/history/*' 'refs/remotes/*/history/*' 2>/dev/null | sort -u) 2>/dev/null || echo "$head")
+  hist=$(git rev-list --count HEAD $(git for-each-ref --format='%(refname:short)' 'refs/heads/history/*' 'refs/remotes/*/history/*' 2>/dev/null | sort -u) --invert-grep --grep="$SKIP_RE" 2>/dev/null || echo "$head")
   echo "days 条目合计 = $total"
   echo "git rev-list --count HEAD = $head（含回填历史分支 = $hist）"
   head=$hist
@@ -64,7 +69,8 @@ done
 
 tmp=$(mktemp)
 # shellcheck disable=SC2086
-git -c core.abbrev="$ABBREV" log $RANGE --format=%ad'%x09'%h'%x09'%s --date=short | tac > "$tmp"
+git -c core.abbrev="$ABBREV" log $RANGE --invert-grep --grep='^收尾：重生 HISTORY' \
+  --format=%ad'%x09'%h'%x09'%s --date=short | tac > "$tmp"
 
 keep=""
 for date in $(cut -f1 "$tmp" | sort -u); do
