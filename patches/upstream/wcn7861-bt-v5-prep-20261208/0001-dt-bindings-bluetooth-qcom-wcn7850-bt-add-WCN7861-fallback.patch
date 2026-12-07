@@ -1,0 +1,85 @@
+From ff3fdb769b2c53b30642c545f57de8bb54d220c0 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Mon, 7 Dec 2026 20:45:55 +0800
+Subject: [PATCH v5] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861
+ fallback
+
+WCN7861 runs the WCN7850 UART protocol and needs the same regulators, so
+boards list it as a fallback pair and the driver needs no new match entry.
+firmware-name is mandatory for that pair: without it the driver would pick
+the WCN7850 default images hmtbtfw%02x.tlv and hmtnv%02x.bin, and btqca.c
+prepends the directory prefix itself, so the property holds bare file
+names.
+
+Also require two entries there: the driver reads firmware-name as an
+array of two strings and falls back to the WCN7850 rampatch when only one
+is given. dt_binding_check passes on qcom,wcn7850-bt.yaml with the pairing
+in the example.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ .../net/bluetooth/qcom,wcn7850-bt.yaml        | 26 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 4 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
+index 8108ef83e99b9..ad811ed28c4f4 100644
+--- a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
++++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
+@@ -4,7 +4,7 @@
+ $id: http://devicetree.org/schemas/net/bluetooth/qcom,wcn7850-bt.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ 
+-title: Qualcomm WCN7850 Bluetooth
++title: Qualcomm WCN7850 and WCN7861 Bluetooth
+ 
+ maintainers:
+   - Bartosz Golaszewski <brgl@bgdev.pl>
+@@ -13,8 +13,14 @@ maintainers:
+ 
+ properties:
+   compatible:
+-    enum:
+-      - qcom,wcn7850-bt
++    oneOf:
++      - items:
++          - enum:
++              - qcom,wcn7861-bt
++          - const: qcom,wcn7850-bt
++
++      - enum:
++          - qcom,wcn7850-bt
+ 
+   enable-gpios:
+     maxItems: 1
+@@ -73,6 +79,17 @@ allOf:
+   - $ref: bluetooth-controller.yaml#
+   - $ref: qcom,bluetooth-common.yaml
+   - $ref: /schemas/serial/serial-peripheral-props.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,wcn7861-bt
++    then:
++      properties:
++        firmware-name:
++          minItems: 2
++      required:
++        - firmware-name
+ 
+ unevaluatedProperties: false
+ 
+@@ -80,8 +97,9 @@ examples:
+   - |
+     serial {
+         bluetooth {
+-            compatible = "qcom,wcn7850-bt";
++            compatible = "qcom,wcn7861-bt", "qcom,wcn7850-bt";
+ 
++            firmware-name = "nvm.bin", "rampatch.bin";
+             max-speed = <3200000>;
+             vddaon-supply = <&vreg_pmu_aon_0p59>;
+             vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
+-- 
+2.53.0
+

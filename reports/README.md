@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1276
+- 报告总数：1279
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -53,9 +53,9 @@
 | `t83` | 7 | `t83-a-class-firmware-swap-20261201.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
+| `wcn7861` | 7 | `wcn7861-v5-prep-r53-20261208.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
 | `send` | 6 | `send-preflight-m8-r31-20261206.md` |
-| `wcn7861` | 6 | `wcn7861-reply-draft-r34-20261206.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
@@ -146,6 +146,7 @@
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
 | `gtk4` | 2 | `gtk4-row-activation-automation-20261130.md` |
+| `h20` | 2 | `h20-phosh-1165-draft-r52-20261208.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
 | `lanes` | 2 | `lanes-consolidated-20261101.md` |
@@ -235,7 +236,7 @@
 | `g138` | 1 | `g138-breakpoint-attribution-20261208.md` |
 | `greetd` | 1 | `greetd-stop-verify-20261031.md` |
 | `h15` | 1 | `h15-phosh-rotation-mr-scope-20261207.md` |
-| `h20` | 1 | `h20-phosh-1165-draft-r52-20261208.md` |
+| `h9` | 1 | `h9-qcom-61-freshness-r54-20261208.md` |
 | `handoff` | 1 | `handoff-20261203-round4.md` |
 | `haptic` | 1 | `haptic-sound-fix-20261130.md` |
 | `hexagonrpc` | 1 | `hexagonrpc-upstream-registry-write-20261127.md` |
@@ -1222,6 +1223,16 @@
 - `wayland-sponsor-choice-20261203.md` — wayland-protocols sponsor 选谁：成员项目候选对比与建议（2026-12-03）
 - `wayland-protocols-issue-20261129.md` — wayland-protocols 讨论 issue 投递报备（2026-11-29）
 
+## `wcn7861`（7）
+
+- `wcn7861-v5-prep-r53-20261208.md` — WCN7861 v5 备料报告（第五十三轮 lane A，2026-12-08）
+- `wcn7861-reply-draft-r34-20261206.md` — WCN7861 BT 回复草稿（第 34 轮，2026-12-06，只读+起草，未外发）
+- `wcn7861-baud-evidence-20261205.md` — WCN7861 波特率取证（第十七轮 lane c，设备侧只读）
+- `wcn7861-bt-ci-20261205.md` — WCN7861 BT v2 —— linux-bluetooth CI（bluez.test.bot）结果判读（2026-12-05）
+- `wcn7861-bt-driver-20261205.md` — WCN7861 蓝牙驱动侧上游 consumer：现查 + 最小补丁 + 三门（第十五轮 lane e，只备料不投）
+- `wcn7861-v2-20261205.md` — WCN7861 Bluetooth v2 备料（第十七轮 lane b，2026-12-05）
+- `wcn7861-bt-binding-device-20261204.md` — wcn7861-bt binding：机械门 + 零写盘上机 + 邮件草稿（第十四轮 lane g）
+
 ## `dwc3`（6）
 
 - `dwc3-v17-rebase-20261130.md` — dwc3 v16 → v17 rebase 到 v7.4-rc5（2026-11-30）
@@ -1239,15 +1250,6 @@
 - `send-prep-three-series-20261202.md` — 三个待投上游系列的投递备料（SEND.sh + preflight + 待批准摘要）
 - `send-approval-gate-20261201.md` — 发信前二次核对闸门（send-approval）上线报告（2026-12-01）
 - `send-preflight-g5-20261201.md` — send-preflight 接入 G5 msg-style 风格门（2026-12-01）
-
-## `wcn7861`（6）
-
-- `wcn7861-reply-draft-r34-20261206.md` — WCN7861 BT 回复草稿（第 34 轮，2026-12-06，只读+起草，未外发）
-- `wcn7861-baud-evidence-20261205.md` — WCN7861 波特率取证（第十七轮 lane c，设备侧只读）
-- `wcn7861-bt-ci-20261205.md` — WCN7861 BT v2 —— linux-bluetooth CI（bluez.test.bot）结果判读（2026-12-05）
-- `wcn7861-bt-driver-20261205.md` — WCN7861 蓝牙驱动侧上游 consumer：现查 + 最小补丁 + 三门（第十五轮 lane e，只备料不投）
-- `wcn7861-v2-20261205.md` — WCN7861 Bluetooth v2 备料（第十七轮 lane b，2026-12-05）
-- `wcn7861-bt-binding-device-20261204.md` — wcn7861-bt binding：机械门 + 零写盘上机 + 邮件草稿（第十四轮 lane g）
 
 ## `build`（5）
 
@@ -1803,6 +1805,11 @@
 - `gtk4-row-activation-automation-20261130.md` — GTK4 列表行激活自动化：指针点击与键盘导航都能过，`uinput-touch` 与 `ydotool click` 不能
 - `gtk4-row-tap-interval-20261130.md` — 连点间隔实测：真指针 60/100/250/500 ms 共 25 次，第二下点击**一次没丢**；>8 px 拖动才丢
 
+## `h20`（2）
+
+- `h20-phosh-1165-draft-r52-20261208.md` — H20 — phosh#1165 回帖稿（r52 lane A，2026-12-08）
+- `h20-phosh-1165-draft-r54-20261208.md` — H20（phosh#1165）回帖稿 v2 —— 加 AOSP「旋转建议」平台先例（第五十四轮 lane A）
+
 ## `hw`（2）
 
 - `hw-capability-drivers-20261127.md` — 硬件能力集合 × 驱动面审计（lane A）— 2026-11-27
@@ -2187,9 +2194,9 @@
 
 - `h15-phosh-rotation-mr-scope-20261207.md` — H15 备料：phosh#1165「旋转建议」完整 MR 的实现范围与判据（2026-12-07，零外发）
 
-## `h20`（1）
+## `h9`（1）
 
-- `h20-phosh-1165-draft-r52-20261208.md` — H20 — phosh#1165 回帖稿（r52 lane A，2026-12-08）
+- `h9-qcom-61-freshness-r54-20261208.md` — H9（`qcom-linux#61` 催问稿）新鲜度复核 + 一页决策单 — 2026-12-08（第五十四轮 lane B）
 
 ## `handoff`（1）
 
