@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1260
+- 报告总数：1262
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -60,6 +60,7 @@
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
+| `reorg` | 5 | `reorg-comm-monitor-20261208.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
 | `audio` | 4 | `audio-boot-race-20261204.md` |
@@ -113,7 +114,6 @@
 | `power` | 3 | `power-key-wake-triage-20261202.md` |
 | `r35` | 3 | `r35-reset-audit-laneA-timeline-20261206.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
-| `reorg` | 3 | `reorg-gates-20261208.md` |
 | `sensor` | 3 | `sensor-claim-verify-20261126.md` |
 | `stale` | 3 | `stale-alpine-audit-docs-20261119.md` |
 | `t36` | 3 | `t36-e2e-20261202-b.md` |
@@ -1268,6 +1268,14 @@
 - `gpu-truth-external-20261129.md` — Adreno 830 chip id / speedbin 真值：外部 + 本地双路取证（主机 lane N，零设备）
 - `gpu-minfreq-ab-20261125.md` — GPU `min_freq` 525 → 160 MHz 的 A/B：**无收益**（2026-11-25 21:05，设备窗）
 
+## `reorg`（5）
+
+- `reorg-comm-monitor-20261208.md` — D10 通信巡检机械化 — 交付进度（2026-12-08）
+- `reorg-gates-20261208.md` — 报告：门禁机械化缺口盘点（2026-12-08 · lane B）
+- `reorg-lane-scope-20261208.md` — 报告：lane 写者边界判据机械化（2026-12-08 · lane worker）
+- `reorg-mgmt-20261208.md` — 管理面去重盘点（2026-12-08，批次 1 · lane A）
+- `reorg-obsolete-20261208.md` — 废弃隔离盘点（2026-12-08，只读 lane C）
+
 ## `tasks`（5）
 
 - `tasks-5-7-sink-20261128.md` — §5/§7 D6 残留叙事下沉：搬 1 块（GAPS 0 块），三道台账门全绿
@@ -1610,12 +1618,6 @@
 - `rayburst-ab-20261127.md` — rayburst/aria2 GitHub release 下载 hang 的 A/B 复现与定位（D20，2026-11-27）
 - `rayburst-redirect-ab-20261127.md` — rayburst / aria2-next「GitHub release 302→Azure SAS 空等 0 字节」三档 A/B（D20，2026-11-27）
 - `rayburst-redirect-hang-20261126.md` — rayburst 下载 GitHub release hang 取证（2026-11-26，只读取证）
-
-## `reorg`（3）
-
-- `reorg-gates-20261208.md` — 报告：门禁机械化缺口盘点（2026-12-08 · lane B）
-- `reorg-mgmt-20261208.md` — 管理面去重盘点（2026-12-08，批次 1 · lane A）
-- `reorg-obsolete-20261208.md` — 废弃隔离盘点（2026-12-08，只读 lane C）
 
 ## `sensor`（3）
 

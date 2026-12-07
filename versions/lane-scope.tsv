@@ -1,0 +1,66 @@
+# versions/lane-scope.tsv — lane 写者边界的唯一真值（判据 = scripts/lane-scope-check.py，门 = scripts/doctor/55-lane-scope.sh）
+#
+# 为什么有这张表（2026-12-08 仓库重整，reports/reorg-gates-20261208.md §1.2 ⑨）：
+#   `.pi/CONCURRENCY.md` §1「单写者／文件归属不重叠」此前只被 10+ 个派发轮各写一份手写正则守着，
+#   互相不一致、轮次一归档就无人守（`scripts/lane.sh` 至今 0 处越界检查）。本表把「谁能写哪里」
+#   从散文+正则变成一张可机械比对的表，判据本身由 lane-scope-check.py 实现一次。
+#
+# 列：lane<TAB>path_glob<TAB>note（note = 一句「为什么这条这么划」）
+#
+# lane 列三态（机械语义，实现见 scripts/lane-scope-check.py 的 classify()）：
+#   ssot    = 硬禁区。领域层 SSOT／入口契约／提交纪律：只有父会话能写，**任何 `--allow` 都开不了**。
+#             子 lane 需要动到这里 ⇒ 回父会话协调（CONCURRENCY §1 第 2 条「跨路径需求 ⇒ 回父会话」）。
+#   parent  = 父会话默认归属（软）。父会话直接写；lane 只有在派单 `--allow` 里显式列出时才可写。
+#   <角色>  = 该角色的常设可写区（派单点名即可写）。角色名取 `.pi/ORCHESTRATION.md` §2/§4 的常驻卡与二级卡：
+#             physical-exec / doc-audit-lead / mail-io / code-boundary / impl-worker / verify-worker。
+#
+# 判据（对每条改动路径，按顺序取第一条命中的行）：
+#   `--lane parent`         ⇒ 表中任意行都合法（总管是 main 的唯一写者），只有**未登记**路径判红；
+#   `--lane <角色>`         ⇒ 本角色行 ∪（`--allow` 里的派单 glob ∩ 非 ssot 行）合法；
+#   表中**没有**任何行覆盖的路径 ⇒ 一律判红（fail-closed：先在本表登记归属，或交给父会话）。
+# glob 口径：`*` 不跨 `/`，`**` 跨层，`?` 单字符；路径均相对仓库根。
+#
+lane	path_glob	note
+ssot	INDEX.md	状态摘要唯一入口（INDEX §0），改一处等于改全项目当前口径
+ssot	*.md	顶层入口/契约文档（AGENTS/README/PROGRESS/REPOS 及 INDEX），读者按它找路
+ssot	TASKS/**	域层 SSOT：目标/缺口/上游台账/会话叙事，子 lane 只读（落章与计数由父在 merge 时提交）
+ssot	DEVICE/**	设备现态唯一记录（SN/hwboardid/容量/分区/GPT），写错会误导上机动作
+ssot	RESOURCES/**	资源与资产台账，仓库瘦身与清理的唯一依据
+ssot	PITFALLS/**	踩坑经验唯一入口（违反即事故的判据来源）
+ssot	.githooks/**	提交信息 trailer 强校验，改它等于改提交纪律本身
+ssot	versions/**	vk 号/台账唯一真源；CONCURRENCY §3：lane 不提交 registry，父在 merge 时一并提交
+ssot	.pi/*.md	agent 行为/编排/并发契约（AGENT-OPS/ORCHESTRATION/CONCURRENCY/README），派工前提
+ssot	.pi/settings.json	子代理与模型闸位真值，改错会让派发静默降级
+ssot	.pi/agents/**	角色卡即提示词（派工单的执行口径），改了等于改所有人的行为
+ssot	.pi/skills/**	技能语料（评审风格/设备纪律等），跨轮复用
+ssot	.pi/memory/**	失败模式与迁移记忆，收尾要拿它对照「是否重犯」
+ssot	.pi/pending/**	待批台账真值（AGENT-OPS §5），每天被 host-queue 读
+ssot	.pi/host-queue/**	只读巡检队列真值（timer 每 15 min 无人值守跑）
+ssot	.pi/device-jobs/**	设备窗事务队列真值，写错会串行化失效
+parent	.pi/plans/**	计划目录：父会话建与归档；轮次内 gate.sh/gates/*.sh 属**报告类一次性件**（丢弃无损失），故默认父会话、派单可用 --allow 打开；长期结论请写 reports/ 而不是计划目录
+parent	.pi/reports/**	编排层报告（派发/收尾回执），与 reports/ 同口径但属编排面，默认父会话
+parent	scripts/check-doctor.sh	doctor 门注册表（ALL/FAST 接线）：接线由父会话做，门本体在 scripts/ 归实现 lane
+parent	archive/**	归档动作（退役计划/退场入口 mv 进 archive/）：父会话执行；lane 需写归档件时由派单开
+parent	HISTORY/**	历史沿革叙事：只在口径变更时由父会话追加
+parent	SESSIONS/**	会话快照与归档索引（41-session-archive 的对面）
+impl-worker	scripts/**	有界实现：只写派单点名的脚本/门，新门的注册留给父会话
+impl-worker	reports/**	实现与取证报告（33-reports-orphan 盯引用，写了就要被引用）
+impl-worker	patches/**	补丁草稿与系列目录（内核侧 dts/binding 切片）
+impl-worker	probes/**	一次性探针与取证件（按需复跑，非长期资产）
+doc-audit-lead	reports/**	审计报告（状态漂移/死链/编号/孤儿件）的唯一落点
+code-boundary	patches/**	上游化三问门/ABI/下游隔离的补丁草稿，与 impl-worker 共用同一目录
+code-boundary	reference/**	上游参照切片（只读参照集，边界判定用）
+mail-io	patches/**	邮件系列目录（v1..vN 与 cover），与 impl-worker 共用同一目录
+mail-io	out/mail-*/**	邮件工作目录（收件/草稿/投递日志）：gitignore 不纳管，但 git status 会看到，必须有人认领
+mail-io	reports/**	收信分诊与发信报告的唯一落点（42-send-preflight 的对面）
+physical-exec	scripts/**	构建/打包/设备侧脚本（build-kernel/uefi/device-ctl 一族）
+physical-exec	packaging/**	打包件（轮子/deb/线刷包描述）
+physical-exec	initramfs/**	initramfs 源与脚本
+physical-exec	rootfs/**	用户态镜像源（alpine/deb 工作树，多数被 gitignore）
+physical-exec	tools/**	自研小工具（avbtool/l2-extract/apk-install 一族）
+physical-exec	patches-userland/**	用户态补丁（fork/覆盖层修改）
+physical-exec	dl-cam/**	相机 HAL 交叉编译工作区（大部分 gitignore，仍然要有人认领）
+physical-exec	backup/**	设备备份台账与文本证据（大件不入库，台账要入库）
+physical-exec	assets/**	原厂资产提取树（多数 gitignore）
+physical-exec	out/**	造件与 manifest（25-out-status 台账对面；大件不入库，manifest 入库）
+verify-worker	reports/**	只读独立复核报告（worker 自报不可信 ⇒ L1 复跑结论的唯一落点）
