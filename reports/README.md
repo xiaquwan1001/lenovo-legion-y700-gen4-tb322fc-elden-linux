@@ -4,14 +4,14 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1274
+- 报告总数：1276
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
-| `droidloom` | 63 | `droidloom-upstream-follow-r49-20261208.md` |
+| `droidloom` | 64 | `droidloom-100-assess-r52-20261208.md` |
 | `upstream` | 55 | `upstream-batch-20261209-20261205.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 29 | `t82-d07-prep-r36-20261206.md` |
@@ -235,6 +235,7 @@
 | `g138` | 1 | `g138-breakpoint-attribution-20261208.md` |
 | `greetd` | 1 | `greetd-stop-verify-20261031.md` |
 | `h15` | 1 | `h15-phosh-rotation-mr-scope-20261207.md` |
+| `h20` | 1 | `h20-phosh-1165-draft-r52-20261208.md` |
 | `handoff` | 1 | `handoff-20261203-round4.md` |
 | `haptic` | 1 | `haptic-sound-fix-20261130.md` |
 | `hexagonrpc` | 1 | `hexagonrpc-upstream-registry-write-20261127.md` |
@@ -439,8 +440,9 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
-## `droidloom`（63）
+## `droidloom`（64）
 
+- `droidloom-100-assess-r52-20261208.md` — droidloom#100 评估（第五十二轮 lane B，2026-12-08）
 - `droidloom-upstream-follow-r49-20261208.md` — droidloom 上游跟进 · 第四十九轮（2026-12-08，零设备、零外发）
 - `droidloom-61-promotion-batch1-20261206.md` — 61 转正评估 · 第一批（2026-12-06 第三十五轮）：audio / ime / camera(AE) / 持久性 3× —— 14/14 PASS，**已转正**
 - `droidloom-61-reboot-20261206.md` — droidloom 61 转正最后一条判据：主机重启后仍 ready（2026-12-06 第三十六轮）
@@ -2184,6 +2186,10 @@
 ## `h15`（1）
 
 - `h15-phosh-rotation-mr-scope-20261207.md` — H15 备料：phosh#1165「旋转建议」完整 MR 的实现范围与判据（2026-12-07，零外发）
+
+## `h20`（1）
+
+- `h20-phosh-1165-draft-r52-20261208.md` — H20 — phosh#1165 回帖稿（r52 lane A，2026-12-08）
 
 ## `handoff`（1）
 

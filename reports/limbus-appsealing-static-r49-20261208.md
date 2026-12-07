@@ -62,7 +62,7 @@
 | 16 | 目录遍历 + `readlink` 抹链 | `0xd1100`：`lstat @0xd3360`、`readlink @0xd3388`、`readdir @0xd34a8`、`closedir @0xd3a2c`；`0x45078`：`readdir @0x46588`、`lstat @0x46778`、`readlink @0x467a0`、`access @0x46de8` | `reports/limbus-syscall-r24-20261205.md`（`/proc/self/fd` 全表枚举 3270 `readlinkat`） | **架构性不可达** |
 | 17 | Emulator / Houdini | func `0xd640c`：`Emulator_Detection @0xd6b04`、`Emulator_ProductName @0xd6b10`、`HoudiniSystem @0xd6aa8`、`/data/ @0xd543c` | `reports/limbus-hkr-fields-20261129.md`（`.hkr` `Emulator_*` 全空） | **已阴性** |
 | 18 | USB 调试 / 开发者选项 | 文案 `0x14db90`（USB debugging）/`0x14dc30`（Developer Options）；判定文案槽在 §2 同表 | `reports/limbus-logo-exit-20261129.md` §H1（`adb_enabled 0` 无效） | **已阴性** |
-| 19 | `/system/etc/hosts` 被改（Payment Bypass 位） | `.so` 0 字面（`open/fopen` 25 次是运行期观测，路径来自密文面） | `reports/limbus-appsealing-root-bypass-20261202.md` F1#8（无内容比对） | **未否证**（缺内容比对，本表按「须重建 image」记账：改镜像文件才可动） |
+| 19 | `/system/etc/hosts` 被改（Payment Bypass 位） | `.so` 0 字面（`open/fopen` 25 次是运行期观测，路径来自密文面） | **2026-12-08 第五十轮已补内容比对**：`reports/limbus-hosts-r50-20261208.md`（镜像侧 `sha256 425c3e71…1ff4`、2 行 / 56 B，与 AOSP 原版**逐字节 diff=0**；override 表无 hosts） | **已阴性**（原版，未被改；r50 实测推翻本行旧判「未否证」） |
 | 20 | `ro.*` 属性面 | **`.so` 无 `__system_property_get` 导入**（`13-nm-D-undefined.txt` 全表核过）；仅 `ro.build.version.sdk=` `0x14d060` 与 `/system/build.prop` `0x14d078`（xunwind 取 SDK 用） | `reports/limbus-prop-experiment-20261129.md`、`reports/limbus-singlekey-bootimage-r30-20261206.md`（三键全阴性） | **已阴性** |
 | 21 | 自身完整性 / sealed dex 自校验 | `25ea0`（`%s/sealed%d.obk` `0x154458` 族）、`7667c`（`%s/appsealing.dex`、`seal eh.bdc`）、`0x3ca78`（`%s/%s.ehk`）、`0x600c0` | `reports/limbus-appsealing-20261129.md` §5（止损条件：不改 APK） | **架构性不可达**（改它就是越界 patch/hook） |
 | 22 | 加密检测载荷本体 | `assets/AppSealing/` 21 件：`di` 87936 B H=8.00、`si` 194933 B H=7.05、`0.t/1.t/2.t/5.t` H=7.99、`hr` 7776 B H=7.98（均含 ~12 B 明文头后即随机） | —（本轮新增） | **架构性不可达**（静态不可读） |
@@ -70,7 +70,7 @@
 | 24 | 判定后的执行体（alert + kill + SIGALRM） | `signal(14)/alarm` 组合、`popen/system` 3 处、文案 `Insufficient memory, Kill Process …` `0x15491b` | `reports/limbus-logo-exit-20261129.md` §2.3 | **免重编可改**（但属「判定之后」，改了也不改结论 ⇒ 无收益） |
 
 **四类计数（24 行）**：**已阴性 10 行**（#6/7/10/11/12/13/14/17/18/20）、**免重编可改 1 行**（#24，且与判定无关）、
-**须重建 image 3 行**（#9/19/23）、**架构性不可达 10 行**（#1/2/3/4/5/8/15/16/21/22）。
+**须重建 image 2 行**（#9/23；#19 已由 r50 `reports/limbus-hosts-r50-20261208.md` 判「已阴性」）、**架构性不可达 10 行**（#1/2/3/4/5/8/15/16/21/22）。
 
 ---
 
