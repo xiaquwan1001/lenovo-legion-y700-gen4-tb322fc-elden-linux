@@ -37,6 +37,21 @@ WARN_ADJ = [
     r"\bbetter\b", r"moderni[sz]e", r"clean\s+up", r"streamline",
 ]
 
+# r58 新增 warn 级规则（reports/konrad-style-feedback-r55-20261208.md §3；R1/R3/R5）。
+# 一律 warn：不进 BLOCK 判定；rc 语义不变（0 绿 / 1 红 / 2 仅 warn）。
+# R1 阈值：.dts/.dtsi 连续块注释 ≥4 行、.c ≥5 行；≥7 行标 HIGH。
+R1_THRESHOLDS = {".dts": 4, ".dtsi": 4, ".c": 5}
+R1_HIGH = 7
+# R1 例外：注释里含数字寄存器/偏移引用则不判。
+R1_EXEMPT_RE = re.compile(r"0x[0-9a-fA-F]+|\bbit\s+\d+\b|\bREG_", re.I)
+# R3 测试叙述句（失败才值得写）。
+R3_RE = re.compile(
+    r"(dt_binding_check|checkpatch|dtbs_check|build(ing)? (the )?kernel)\b"
+    r".{0,40}(\bpass(es|ed)?\b|\bis clean\b|\bcleanly\b)", re.I)
+# R5 「无影响」安抚句。
+R5_RE = re.compile(
+    r"unaffected|no (functional )?change(s)? for|unchanged for", re.I)
+
 SUBJECT_MAX = 75
 BODY_MAX_LINES = 20
 COVER_MAX_LINES = 30
@@ -71,7 +86,69 @@ def split_message(text):
         if re.match(r"^[^ \t].*\(\d+\):$", ln) or ln == "-- ":
             break
         body.append(ln)
-    return subject, body
+    return subject, body, start
+
+
+def _diff_new_lines(text):
+    """Yield (path, lineno_in_patch, added_body) for each '^+' line in the diff."""
+    path = None
+    for i, ln in enumerate(text.splitlines(), 1):
+        m = re.match(r"^\+\+\+ b/(\S+)", ln)
+        if m:
+            path = m.group(1)
+            continue
+        if ln.startswith("+") and not ln.startswith("+++"):
+            yield path, i, ln[1:]
+
+
+def check_r1(name, text):
+    """R1：按文件聚合 '^+' 新增行里的连续块注释行数（r55 §3 命中 #1/#5）。
+
+    含寄存器/偏移引用（0x… / bit N / REG_）的注释豁免；≥7 行标 HIGH。
+    """
+    f = []
+    in_comment = False          # 跨行的 /* … */ 状态
+    run_path, run_start = None, 0
+    run_len, run_text = 0, ""
+
+    def flush():
+        if not run_len or run_path is None:
+            return
+        thresh = R1_THRESHOLDS.get(os.path.splitext(run_path)[1])
+        if not thresh or run_len < thresh or R1_EXEMPT_RE.search(run_text):
+            return
+        high = " HIGH（≥%d 行，Konrad r55 #1 量级）" % R1_HIGH \
+            if run_len >= R1_HIGH else ""
+        f.append(("WARN", "R1 diff 块注释连续 %d 行 ≥ 阈值 %d%s: %s:%d"
+                  % (run_len, thresh, high, run_path, run_start)))
+
+    for path, lineno, body in _diff_new_lines(text):
+        opens = body.count("/*")
+        closes = body.count("*/")
+        starts_here = opens > 0 and not in_comment
+        is_comment = in_comment or opens > 0
+        if is_comment and path == run_path:
+            run_len += 1
+            run_text += body + "\n"
+        elif is_comment:
+            flush()
+            run_path, run_start, run_len, run_text = path, lineno, 1, body + "\n"
+        else:
+            flush()
+            run_path, run_start, run_len, run_text = None, 0, 0, ""
+        prev_in = in_comment
+        in_comment = (in_comment or opens > 0) and closes < opens \
+            + (1 if prev_in and opens == 0 else 0)
+    flush()
+    return f
+
+
+def _body_rule_warn(name, body, body_start, rule, regex, label):
+    """R3/R5：commit 正文逐行匹配，首个命中给 warn（带 补丁:行号）。"""
+    for j, ln in enumerate(body):
+        if regex.search(ln):
+            return [("WARN", "%s %s: %s:%d" % (rule, label, name, body_start + j))]
+    return []
 
 
 def patch_paths(text):
@@ -114,8 +191,8 @@ def count_paragraphs(body):
     return paras
 
 
-def check_message(name, subject, body, generic_driver):
-    """Return (findings, n_warn_adj) where findings = list of (level, msg)."""
+def check_message(name, subject, body, generic_driver, body_start=1):
+    """Return findings = list of (level, msg).  body_start 供子规则报行号用。"""
     f = []
 
     def red(m):
@@ -194,8 +271,11 @@ def check_message(name, subject, body, generic_driver):
 def check_patch_file(path, generic_driver):
     with open(path, encoding="utf-8", errors="replace") as fh:
         text = fh.read()
-    subject, body = split_message(text)
-    findings = check_message(path, subject, body, generic_driver)
+    subject, body, body_start = split_message(text)
+    findings = check_message(path, subject, body, generic_driver, body_start)
+    findings += check_r1(path, text)
+    findings += _body_rule_warn(path, body, body_start, "R3", R3_RE, "测试叙述句")
+    findings += _body_rule_warn(path, body, body_start, "R5", R5_RE, "「无影响」安抚句")
     return subject, body, findings
 
 
@@ -299,6 +379,37 @@ def selftest():
         "clock: rework the rate rounding helper",
         "This significantly improves the code and greatly makes it better.\n"
         "The old approach was not optimal.\n")))
+
+    # r58: R1/R3/R5 —— NEG = 必命中（仅 warn ⇒ rc 2），POS = 干净不误报（rc 0）。
+    diff = "--- a/arch/arm64/boot/dts/qcom/foo.dts\n+++ b/arch/arm64/boot/dts/qcom/foo.dts\n"
+    r1_neg = _mk("arm64: dts: qcom: add foo node",
+                 "The board wires the sensor to i2c3 with an active-low\n"
+                 "interrupt and a fixed 1.8 V supply.\n",
+                 "arch/arm64/boot/dts/qcom/foo.dts") \
+        + "@@ -0,0 +1,4 @@\n" \
+        + "+/* The panel is powered from a fixed rail that stays on across\n" \
+        + "+ * suspend, and the reset line must be held low for a while\n" \
+        + "+ * before the host may talk to it, so describe the delays here\n" \
+        + "+ * instead of open-coding them in the driver. */\n"
+    cases.append(("R1 NEG: dts 4 行块注释判 warn", 2, r1_neg))
+    r1_pos = r1_neg.replace("must be held low for a while",
+                            "must see 0x14 on the rail")
+    cases.append(("R1 POS: 含寄存器引用豁免", 0, r1_pos))
+    cases.append(("R3 NEG: 测试叙述句判 warn", 2, _mk(
+        "wifi: wcn7861: set the BDF variant",
+        "Both dt_binding_check and checkpatch pass cleanly on the\n"
+        "resulting tree.\n")))
+    cases.append(("R3 POS: 只报失败不判", 0, _mk(
+        "wifi: wcn7861: set the BDF variant",
+        "dtbs_check reported two errors on the first spin; both are\n"
+        "fixed by constraining the variant string.\n")))
+    cases.append(("R5 NEG: 「无影响」安抚句判 warn", 2, _mk(
+        "Input: aw86927: clamp boost voltage",
+        "Older variants are unaffected by this clamp.\n")))
+    cases.append(("R5 POS: 正常行为描述不判", 0, _mk(
+        "Input: aw86927: clamp boost voltage",
+        "Older variants keep the previous behaviour because their\n"
+        "boost reference differs.\n")))
 
     ok = True
     with tempfile.TemporaryDirectory() as td:

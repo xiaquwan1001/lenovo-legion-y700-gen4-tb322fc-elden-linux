@@ -1,8 +1,7 @@
 From 60fb91bbe795435c1be5798b777a5a44c4a27ef7 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 24 Nov 2026 08:37:47 +0800
-Subject: [PATCH v5 5/6] Input: aw86927 - handle the AW8693X play and boost
- register layout
+Subject: [PATCH v5 5/6] Input: aw86927 - handle the AW8693X play and boost register layout
 
 AW86937 and AW86938 share the AW86927 register map with two differences
 that matter for playback:
