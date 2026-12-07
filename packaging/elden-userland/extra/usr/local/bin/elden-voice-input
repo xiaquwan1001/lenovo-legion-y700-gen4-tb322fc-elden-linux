@@ -165,8 +165,17 @@ cmd_selftest() {
 	# 6-7 Wayland 环境
 	chk "6 XDG_RUNTIME_DIR 可推断/已设"   test -d "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
 	chk "7 Wayland socket 在位"          test -S "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/$WL"
-	# 8 fixture wav 在位（--wav 无人验证入口的输入件）
-	chk "8 fixture wav 在位（/tmp 或 voice-stt 产物）" sh -c 'test -f /tmp/voice-stt-fixture.wav || test -f /tmp/voice-input.wav'
+	# 8 fixture wav 可提供（--wav 无人验证入口的输入件）。2026-12-07：原来只断言「/tmp 里已有 wav」，
+	#   设备重启/清 /tmp 后这条恒 FAIL（deploy --check 因此常红，而 whisper-cli 与模型其实都在位）。
+	#   改成「缺就现造」：用 ffmpeg 造 1 s 门控正弦落 /tmp/elden-voice-fixture.wav —— 它只证明
+	#   「无人值守下 --wav 入口有可用的输入件」；**真语音识别质量**由 tools/voice-stt 的 e2e 验，不在本自检。
+	chk "8 fixture wav 在位/可造（--wav 无人验证入口的输入件）" sh -c '
+		test -f /tmp/voice-stt-fixture.wav || test -f /tmp/voice-input.wav || {
+			command -v ffmpeg >/dev/null 2>&1 || exit 1
+			ffmpeg -loglevel error -y -f lavfi -i sine=frequency=440:duration=1 \
+				-ar 16000 -ac 1 -c:a pcm_s16le /tmp/elden-voice-fixture.wav >/dev/null 2>&1 || exit 1
+		}
+		test -s /tmp/voice-stt-fixture.wav || test -s /tmp/voice-input.wav || test -s /tmp/elden-voice-fixture.wav'
 	# 9-11 底噪自适应门行为（ffmpeg 现造样本，主机/设备都能跑）
 	#      第 10 条改用「0.2s 有声/0.2s 无声」的门控正弦：纯持续正弦的地板≈峰值，会被自适应门正确拦下。
 	_sd=$(mktemp -d)

@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1251
+- 报告总数：1252
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -138,6 +138,7 @@
 | `d3` | 2 | `d3-ime-userdir-fallback-20261124.md` |
 | `d9` | 2 | `d9-arm-smmu-qcom-smr-mask-prep-20261204.md` |
 | `debian` | 2 | `debian-root-accounts-sensors-20261026.md` |
+| `deploy` | 2 | `deploy-check-green-r48-20261207.md` |
 | `docs` | 2 | `docs-slim-20261114.md` |
 | `drm` | 2 | `drm-misc-next-tree-20261204.md` |
 | `elden` | 2 | `elden-dts-v12-prep-20261201.md` |
@@ -210,7 +211,6 @@
 | `d13` | 1 | `d13-gesture-leniency-20261128.md` |
 | `d14` | 1 | `d14-reverse-wiring-20261128.md` |
 | `daily` | 1 | `daily-linux-deploy-20261122.md` |
-| `deploy` | 1 | `deploy-gate-expectations-r46-20261207.md` |
 | `determinism` | 1 | `determinism-gap-and-q28-plan-20261023.md` |
 | `dispcc` | 1 | `dispcc-battmgr-20261028.md` |
 | `distro` | 1 | `distro-upstream-feasibility-20261121.md` |
@@ -1740,6 +1740,11 @@
 - `debian-root-accounts-sensors-20261026.md` — Debian 根 ①：accounts-daemon 竞态 + ADSP fastrpc 非安全域（`/dev/fastrpc-adsp`）
 - `debian-waydroid-20261026.md` — Debian 根 ②：Waydroid 容器/会话已起，Android 卡在 sensors HAL
 
+## `deploy`（2）
+
+- `deploy-check-green-r48-20261207.md` — `deploy-desktop-shell.sh --check` 转全绿（语音输入 selftest 第 8 条）— 第四十八轮 lane a（2026-12-07）
+- `deploy-gate-expectations-r46-20261207.md` — deploy 门期望值对齐设备现态（OSK 包名 / pms 版本允许集）— 第四十六轮 lane a（2026-12-07）
+
 ## `docs`（2）
 
 - `docs-slim-20261114.md` — 文档入口收敛（第二轮：减少入口 / 去重 / 时间序权重）— 2026-11-14
@@ -2061,10 +2066,6 @@
 ## `daily`（1）
 
 - `daily-linux-deploy-20261122.md` — 设备进入「日常 Linux」的部署件与工具（主机侧改造 + 清单）
-
-## `deploy`（1）
-
-- `deploy-gate-expectations-r46-20261207.md` — deploy 门期望值对齐设备现态（OSK 包名 / pms 版本允许集）— 第四十六轮 lane a（2026-12-07）
 
 ## `determinism`（1）
 
