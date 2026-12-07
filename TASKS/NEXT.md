@@ -23,6 +23,12 @@
 > droidloom 上游 `reports/droidloom-upstream-follow-r49-20261208.md`（**零推进**）·
 > 通信 `reports/comm-lane-r49-20261208.md`（人类 10 封、零外发、bot-review rc=3 / High 0）。
 
+> **📚 第五十轮（2026-12-08，3 缺口收口 + 通信）指针**（过程与读数 = `TASKS/sessions/2026-12-08-第五十轮.md`）：
+> ATL GL 判据噪声已修（`PITFALLS #865`；自检 15/0）·
+> jsoncpp 缺口 `--check` **25 → 3**（墙移到 OpenXR runtime）·
+> limbus `/system/etc/hosts` = **原版**（diff=0，「须重建 image」3 → 2）·
+> 通信 `reports/comm-lane-r50-20261208.md`（人类 4 封；**H20 = 放行 phosh#1165 回帖**；3 条 Medium 均判 red 已入账）。
+
 > **★2026-12-05 第十五轮 → 第二十五轮（一天 11 轮）的逐轮叙事已逐字下沉**（原 `TASKS/NEXT.md` 20–84 行，零删改）→ `sessions/2026-12-05-§4-轮次叙事下沉.md`；抽段区间、sha 对与回滚见 `reports/doc-trim4-20261205.md`。本节只留开放项与指针。
 
 **12-05 收口后仍开放的项（短表；一行 = 现口径 + 指针；逐轮过程全文在上面那行指针里）**

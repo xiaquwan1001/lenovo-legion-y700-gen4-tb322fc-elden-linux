@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1272
+- 报告总数：1274
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -15,8 +15,8 @@
 | `upstream` | 55 | `upstream-batch-20261209-20261205.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 29 | `t82-d07-prep-r36-20261206.md` |
+| `atl` | 25 | `atl-capability-coverage-r49-20261208.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
-| `atl` | 24 | `atl-capability-coverage-r49-20261208.md` |
 | `limbus` | 23 | `limbus-appsealing-static-r49-20261208.md` |
 | `mobian` | 23 | `mobian-ci-check-20261204.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
@@ -48,11 +48,11 @@
 | `t84` | 8 | `t84-mr-progress1-20261207.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
+| `comm` | 7 | `comm-lane-r49-20261208.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
 | `t83` | 7 | `t83-a-class-firmware-swap-20261201.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
-| `comm` | 6 | `comm-lane-r49-20261208.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
 | `send` | 6 | `send-preflight-m8-r31-20261206.md` |
 | `wcn7861` | 6 | `wcn7861-reply-draft-r34-20261206.md` |
@@ -631,6 +631,34 @@
 - `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
 - `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
 
+## `atl`（25）
+
+- `atl-capability-coverage-r49-20261208.md` — ATL 层能力覆盖面（2026-12-08，第四十九轮 lane B）——从 11 行能力表升级为带分母的覆盖面读数
+- `atl-coverage-rebaseline-r51-20261208.md` — ATL 覆盖面重基线（2026-12-08，第五十一轮 lane A）——修后夹具全语料 16 枚重跑
+- `atl-gl-noise-r50-20261208.md` — ATL GL 判据噪声单点修（2026-12-08，第五十轮 lane A）
+- `atl-jsoncpp-r50-20261208.md` — ATL jsoncpp 缺口可行性（2026-12-08，第五十轮 lane B）
+- `atl-p0-e2e-r47-20261207.md` — P0 链补丁面端到端（`ndk_sample_endless_tunnel` → `5-window`）— 第四十七轮 lane a（2026-12-07）
+- `atl-p0-step5-r45-20261207.md` — ATL P0 自编链补 `--step 5`（上游 libopensles-standalone → P0 前缀）（2026-12-07，第四十五轮 lane b）
+- `atl-gles-r28-20261206.md` — ATL 真墙②（GLES / SurfaceView）第二十八轮 lane d：可判 + 已跨（当前基线 4/4 `5-window ran_ok`）
+- `atl-opensles-r36-20261206.md` — ATL 真墙①余项（OpenSLES 面 7 枚符号）第三十六轮 lane ATL：定因收口 = **整库缺失，装库即解**（2026-12-06）
+- `atl-opensles-real-r27-20261206.md` — T107 续做：真库 `libOpenSLES.so.1` 在沙箱档也 `5-window ran_ok` + **audible**（2026-12-06 第二十七轮 lane d）
+- `atl-upstream-r36-20261206.md` — ATL 上游化 lane 第一轮（r36）：台账补全 + 查重 + 备料（**零外发**，2026-12-06）
+- `atl-upstream-send-r36-20261206.md` — ATL 上游化第 1 单实发：MR !368（`libandroid` 两枚输入访问器）— 2026-12-06 第三十六轮
+- `atl-audio-matrix-r26-20261205.md` — ATL 音频判据常态化 + MediaCodec 缺口取证（2026-12-05 第二十六轮 lane c）—— T105 能力面 #5/#8
+- `atl-audio-r23-20261205.md` — ATL 音频「出声」机判（2026-12-05，第二十三轮 lane c）——T105 能力面 #5
+- `atl-audio-r24-20261205.md` — ATL 音频「真出声」第二轮：OpenSLES shim 升级为真实现 + probe 阻塞点定因（2026-12-05，第二十四轮 lane b）——T105 能力面 #5 / T107 余项
+- `atl-capability-r22-20261205.md` — ATL 能力面（2026-12-05，第二十二轮 lane b）——矩阵 + 一处真实缺口落地：shim 边界守卫
+- `atl-default-arch-20261205.md` — ATL 默认档：`native_window.c` 两 hunk 校验落地 + 5 枚默认档全部 `5-window`（2026-12-05，第二十轮 lane b）
+- `atl-gles-surface-20261205.md` — ATL 真墙②（GLES/SurfaceView）：判据假阳性已修，gles3jni 前进到 5-window/ran_ok —— 2026-12-05 第十八轮 lane c
+- `atl-input-r25-20261205.md` — ATL 输入事件：T108「ABI 失配」前提被推翻 + 音频 probe 达到 audible（2026-12-05，第二十五轮 lane a）
+- `atl-mediacodec-gap-r26-20261205.md` — ATL MediaCodec 面缺口取证（只读，2026-12-05 第二十六轮 lane c）—— T105 能力面 #8 首次盘点
+- `atl-native-wrap-20261205.md` — ATL 真墙①：原生库 wrap/导出表（T105 §3 P2 前置，2026-12-05 第十六轮 lane d）
+- `atl-opensles-20261205.md` — ATL T107：OpenSLES 面（thin shim + 沙箱挂载 + 矩阵 + `--net` 语义），2026-12-05 第十七轮 lane a
+- `atl-opensles-standalone-20261205.md` — ATL OpenSLES：上游 `libopensles-standalone` 自编 + 与 shim 对照（2026-12-05，父代理续做）
+- `atl-p2-sandbox-20261205.md` — ATL P2：bwrap 沙箱 + `.desktop` 桌面集成（2026-12-05，第十六轮 lane c）
+- `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
+- `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
+
 ## `q24`（25）
 
 - `q24-cam-on-retire-20261127.md` — Q24「相机常驻 + 熄屏」实测 → `cam-mode-off` 退役、改默认相机常驻（2026-11-27）
@@ -658,33 +686,6 @@
 - `q24-s123-20261012.md` — Q24 受控复现（2026-10-12 第 3 轮）：干净无相机台架 + 三值仪表硬门 + 首例硬门有效死亡
 - `q24-stageA-20261012.md` — Q24 阶段 A（安全采集）实测 + 设备挂死事件（2026-10-12）
 - `q24-repro-20261011.md` — Q24 复现 + RPMh 现场取证（2026-10-11）
-
-## `atl`（24）
-
-- `atl-capability-coverage-r49-20261208.md` — ATL 层能力覆盖面（2026-12-08，第四十九轮 lane B）——从 11 行能力表升级为带分母的覆盖面读数
-- `atl-gl-noise-r50-20261208.md` — ATL GL 判据噪声单点修（2026-12-08，第五十轮 lane A）
-- `atl-jsoncpp-r50-20261208.md` — ATL jsoncpp 缺口可行性（2026-12-08，第五十轮 lane B）
-- `atl-p0-e2e-r47-20261207.md` — P0 链补丁面端到端（`ndk_sample_endless_tunnel` → `5-window`）— 第四十七轮 lane a（2026-12-07）
-- `atl-p0-step5-r45-20261207.md` — ATL P0 自编链补 `--step 5`（上游 libopensles-standalone → P0 前缀）（2026-12-07，第四十五轮 lane b）
-- `atl-gles-r28-20261206.md` — ATL 真墙②（GLES / SurfaceView）第二十八轮 lane d：可判 + 已跨（当前基线 4/4 `5-window ran_ok`）
-- `atl-opensles-r36-20261206.md` — ATL 真墙①余项（OpenSLES 面 7 枚符号）第三十六轮 lane ATL：定因收口 = **整库缺失，装库即解**（2026-12-06）
-- `atl-opensles-real-r27-20261206.md` — T107 续做：真库 `libOpenSLES.so.1` 在沙箱档也 `5-window ran_ok` + **audible**（2026-12-06 第二十七轮 lane d）
-- `atl-upstream-r36-20261206.md` — ATL 上游化 lane 第一轮（r36）：台账补全 + 查重 + 备料（**零外发**，2026-12-06）
-- `atl-upstream-send-r36-20261206.md` — ATL 上游化第 1 单实发：MR !368（`libandroid` 两枚输入访问器）— 2026-12-06 第三十六轮
-- `atl-audio-matrix-r26-20261205.md` — ATL 音频判据常态化 + MediaCodec 缺口取证（2026-12-05 第二十六轮 lane c）—— T105 能力面 #5/#8
-- `atl-audio-r23-20261205.md` — ATL 音频「出声」机判（2026-12-05，第二十三轮 lane c）——T105 能力面 #5
-- `atl-audio-r24-20261205.md` — ATL 音频「真出声」第二轮：OpenSLES shim 升级为真实现 + probe 阻塞点定因（2026-12-05，第二十四轮 lane b）——T105 能力面 #5 / T107 余项
-- `atl-capability-r22-20261205.md` — ATL 能力面（2026-12-05，第二十二轮 lane b）——矩阵 + 一处真实缺口落地：shim 边界守卫
-- `atl-default-arch-20261205.md` — ATL 默认档：`native_window.c` 两 hunk 校验落地 + 5 枚默认档全部 `5-window`（2026-12-05，第二十轮 lane b）
-- `atl-gles-surface-20261205.md` — ATL 真墙②（GLES/SurfaceView）：判据假阳性已修，gles3jni 前进到 5-window/ran_ok —— 2026-12-05 第十八轮 lane c
-- `atl-input-r25-20261205.md` — ATL 输入事件：T108「ABI 失配」前提被推翻 + 音频 probe 达到 audible（2026-12-05，第二十五轮 lane a）
-- `atl-mediacodec-gap-r26-20261205.md` — ATL MediaCodec 面缺口取证（只读，2026-12-05 第二十六轮 lane c）—— T105 能力面 #8 首次盘点
-- `atl-native-wrap-20261205.md` — ATL 真墙①：原生库 wrap/导出表（T105 §3 P2 前置，2026-12-05 第十六轮 lane d）
-- `atl-opensles-20261205.md` — ATL T107：OpenSLES 面（thin shim + 沙箱挂载 + 矩阵 + `--net` 语义），2026-12-05 第十七轮 lane a
-- `atl-opensles-standalone-20261205.md` — ATL OpenSLES：上游 `libopensles-standalone` 自编 + 与 shim 对照（2026-12-05，父代理续做）
-- `atl-p2-sandbox-20261205.md` — ATL P2：bwrap 沙箱 + `.desktop` 桌面集成（2026-12-05，第十六轮 lane c）
-- `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
-- `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
 
 ## `limbus`（23）
 
@@ -1169,6 +1170,16 @@
 - `camera-ae-helper-20261017.md` — 相机 AE 上游正解落地：libcamera sensor helper（s5kjns / gc08a8）
 - `camera-vk127-20261017.md` — 相机在 vk127（M1-7.3 重放线）上跑通 + 容器侧 camera provider 缺口
 
+## `comm`（7）
+
+- `comm-lane-r49-20261208.md` — 通信 lane r49（第四十九轮 lane D / D10 常设第十轮）— 2026-12-08 现查；**本轮零外发**
+- `comm-lane-r50-20261208.md` — 通信 lane r50（第五十轮 lane D / D10 常设第十一轮）— 2026-12-08 派工、现查 UTC 2026-12-07；**本轮零外发**
+- `comm-lane-r51-20261208.md` — 通信 lane r51（第五十一轮 lane B / D10 常设）— 2026-12-08 派工、现查 UTC 2026-12-07；**本轮外发 0 条（零外发）**
+- `comm-lane-r34-20261206.md` — 通信只读 lane · 第三十四轮（2026-12-06）
+- `comm-triage-r37-20261206.md` — R2 外部回复巡检（第三十七轮，2026-12-06T14:0xZ 现查，零外发 / 零投递 / 零回帖）
+- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
+- `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
+
 ## `kernel`（7）
 
 - `kernel-736-boot-verify-20261129.md` — 7.3.6 日常基线 · 零写盘上机验证（T68 收尾，2026-11-29）
@@ -1208,15 +1219,6 @@
 - `wayland-public-discussion-plan-20261203.md` — wayland 公开讨论投放方案（2026-12-03）
 - `wayland-sponsor-choice-20261203.md` — wayland-protocols sponsor 选谁：成员项目候选对比与建议（2026-12-03）
 - `wayland-protocols-issue-20261129.md` — wayland-protocols 讨论 issue 投递报备（2026-11-29）
-
-## `comm`（6）
-
-- `comm-lane-r49-20261208.md` — 通信 lane r49（第四十九轮 lane D / D10 常设第十轮）— 2026-12-08 现查；**本轮零外发**
-- `comm-lane-r50-20261208.md` — 通信 lane r50（第五十轮 lane D / D10 常设第十一轮）— 2026-12-08 派工、现查 UTC 2026-12-07；**本轮零外发**
-- `comm-lane-r34-20261206.md` — 通信只读 lane · 第三十四轮（2026-12-06）
-- `comm-triage-r37-20261206.md` — R2 外部回复巡检（第三十七轮，2026-12-06T14:0xZ 现查，零外发 / 零投递 / 零回帖）
-- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
-- `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
 
 ## `dwc3`（6）
 
