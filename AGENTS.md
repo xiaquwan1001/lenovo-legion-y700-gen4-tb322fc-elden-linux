@@ -26,6 +26,7 @@
 - **存储**：Linux 容量按项目体量一次给足（`DEVICE/README.md` §3），扩容首选回收 Android 专属分区；不写死配置。
 - **文档 SSOT**：唯一入口 `INDEX.md`（其 §0 = 状态摘要，§2「入口阶梯」= 阅读顺序 + 时间序权重）；分层与清单见 `INDEX.md` §2。
 - **构建抢槽位（2026-12-04 起自动）**：内核构建全走 `kbuild()`（`scripts/env-build.sh`）⇒ 开编自动 `build-slot take`、结束（含失败）自动 `drop`，并行度用**授予值**；`ELDEN_NO_SLOT=1` 关掉（A/B 测量用）、`ELDEN_SLOT_STRICT=1` 改成「拿不到就不编」。手动 `build-slot take/drop` 只用于非 kbuild 的构建（预算/口径 = 全局规则 17，本文件不重写）。
+- **chroot 构建免密入口（2026-12-07 用户授权）**：phosh/phoc 一类 chroot 构建只走 `sudo -n /usr/local/sbin/elden-chroot-build <源树> --name <名> [--test <名>…] -- <meson 参数…>`（该脚本 root 拥有、sudoers 只放行这一条；构建命令在 chroot 内**降权 uid 1000**，源树白名单 = `~/y700-elden` / `~/elden-cache` / `~/src` / `/tmp`）。仓库封装 = `scripts/build-phosh-fork-tests.sh`（`--detach` 后台）。**不要再写 `sudo bash scripts/...`** —— 那条不在免密面内，会卡密码提示。
 - **上机先过 QEMU**：凡是要烧设备/人肉看屏/`fastboot` 的验证，先写一条 QEMU 对照（`scripts/qemu-full-chain-smoke.sh`，单轮 ~35 s），
   QEMU 判不了的面（真外设、EFI-stub 差异、电源域）显式写「需上机」。调研结论 = `reports/qemu-usage-survey-20261112.md`（`-M virt,acpi=off`、`ramfb` 能出字、`virtio-gpu` 不能）。
 - **能力缺口默认上游化（2026-11-25 用户定）**：上游缺能力/驱动/控制链/接口时（范例 = 数据线 SDP 只 100 mA，mainline 无 charger 控制链），默认动作 = 查上游是否已有人在做 + 按 `TASKS/README.md` §7 口径**尝试提 PR/MR/issue**（内核邮件系列 / GitLab MR / GitHub PR），并把「缺口」写成台账待办行；本机规避只作「上游未合入前的临时手段」与之并列记录，不得用规避替代立项。投递仍按 §7 逐次批准，立项/备料/门禁/文本起草不等放行。
