@@ -47,3 +47,15 @@
   （实测时刻 `2026-12-06T22:3xZ`；名额按 `--date` 判，12-07 UTC 日界从 `2026-12-07T00:00Z` 起算。）
 - **仍缺人工**：门 1 `send-approval`（`TASKS/HUMAN.md` **H1**）+ 回信正文润色；本件**不含任何发送动作**。
 - **preflight**：需在 12-07 UTC 当日重跑（G8 判「当日已用键」，跨日必红）⇒ 读数见本文件下一段。
+
+### 12-07 UTC 日界后 preflight 复跑（2026-12-07T00:00:12Z，零发送）
+
+命令：`bash scripts/send-preflight.sh --series patches/upstream/wcn7861-bt-v4-20261206 --tree /tmp/pf-v4 --base t86-7.4-rc5 --send-sh …/SEND.sh`
+
+- **`VERDICT: OK`** ⇒ **`PREFLIGHT_OK`**（r40 记的「当日跑必红」已按预期解除：12-06 的键用满属昨日）。
+- 收据：`reports/artifacts/send-preflight/wcn7861-bt-v4-20261206-20261207T000012Z.txt`（`script_sha256: 182fc7ab…`）。
+- 逐门：G1 apply clean on `t86-7.4-rc5` / G2 claim rc=0 / G3 checkpatch 无 ERROR / G4 rcpt 无 REJECTED / G5 msg-style 绿 /
+  G6 四个列表全 `confirmed`（linux-bluetooth@ since 2026-12-05、devicetree@ 11-17、linux-arm-msm@ 11-27、linux-kernel@ 11-27）/
+  G8 频率键 10 个全 `clear`（判定日 2026-12-07）。
+- 树现态：`/tmp/pf-v4` @ `fe6ff8d5d675c`（Linux 7.4-rc5），`git status` 干净。
+- **仍未发**：门 1 `send-approval`（H1 人工放行）缺席 ⇒ 本文件只证明「内容/地址/频率/订阅全绿，随时可发」。
