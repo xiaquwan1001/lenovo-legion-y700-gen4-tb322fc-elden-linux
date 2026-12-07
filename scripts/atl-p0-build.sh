@@ -143,6 +143,31 @@ step3_art() {
   log "step3 判据 dalvikvm64 --help 前几行:"
   log "$crit"
 }
+# 本仓自己的 ATL 源码补丁（patches-userland/atl-*）：P0 链必须带上，否则前缀里的 libandroid 少了
+# `AKeyEvent_getAction` / `AInputEvent_getDeviceId` 两枚导出 ⇒ `ndk_sample_endless_tunnel` 回到
+# `3-native/native_symbol`（2026-12-07 第四十七轮实测：源树打过补丁但没重编，`--help` 判据抓不到）。
+# 幂等：`git apply --check` 过了才打；打不上就跳过（已被判据 `atl-wrap-repro --check` 兜住）。
+apply_local_atl_patches() {
+  local T="$1" p f first
+  for p in "$PWD"/patches-userland/atl-*/*.patch; do
+    [ -f "$p" ] || continue
+    # 幂等判据必须是「内容已在」而不是「补丁还能 apply」：实测对一个已打过的树 `git apply --check`
+    # 仍会成功（上下文照旧匹配）⇒ 二次打补丁会在同一文件里**重复定义函数**（2026-12-07 真踩，构建报
+    # duplicate definition）。这里取补丁第一行新增内容，在它作用到的文件里 grep，命中即跳过。
+    f=$(sed -n 's|^+++ b/||p' "$p" | head -1)
+    first=$(sed -n '/^+[^+]/p' "$p" | head -1 | sed 's/^+//')
+    if [ -n "$f" ] && [ -n "$first" ] && [ -f "$T/$f" ] && grep -Fq -- "$first" "$T/$f"; then
+      log "step4 跳过本地补丁 ${p#"$PWD"/}（内容已在 $f）"
+      continue
+    fi
+    if git -C "$T" apply --check "$p" 2>/dev/null; then
+      git -C "$T" apply "$p" && log "step4 已打本地补丁 ${p#"$PWD"/}"
+    else
+      log "step4 跳过本地补丁 ${p#"$PWD"/}（上下文不符；判据在 atl-wrap-repro --check 与 step4 第二条判据）"
+    fi
+  done
+}
+
 step4_atl() {
   local T="$OUT/src/android_translation_layer"
   if [ ! -d "$T/.git" ]; then
@@ -150,6 +175,7 @@ step4_atl() {
       git clone --depth 1 \
       https://gitlab.com/android_translation_layer/android_translation_layer.git "$T" || return $?
   fi
+  if [ "$DRYRUN" = 1 ]; then echo '[dry-run] step 4 (atl-patches): git apply patches-userland/atl-*/*.patch'; else apply_local_atl_patches "$T"; fi
   # 补件: 缺的 -dev 包(libportal/libsecret/libspeechd/libopenxr/libgcrypt/libgpg-error)
   # + jni_upcall_gen 的三个 jar(asm/asm-tree/java-getopt) + jni.pc(指 pkgroot 内 JVM)
   if [ ! -f "$ATL_PKGROOT/libportal.so" ] || [ ! -f "$PREFIX/share/atl-java-tools/asm-9.8.jar" ] || [ ! -f "$PREFIX/lib/pkgconfig/jni.pc" ]; then
@@ -216,6 +242,17 @@ EOF
   fi
   log "step4 判据 android-translation-layer --help 前 5 行:"
   log "$crit"
+  # 第二条判据（2026-12-07 加）：前缀里的 libandroid 要真导出那两枚访问器 —— `--help` 抓不到这个，
+  # 而它决定 OpenSLES 那枚 NativeActivity 能不能起来。
+  local miss
+  miss=$(bash scripts/atl-wrap-repro.sh --check -p "$PREFIX" 2>&1 | sed -n 's/^== 缺项 = \([0-9][0-9]*\).*/\1/p' | head -1)
+  if [ "${miss:-}" = 0 ]; then
+    log "step4 判据 libandroid 面: 缺项 = 0"
+  else
+    log "step4 判据失败: 前缀缺项 = ${miss:-?}（`scripts/atl-wrap-repro.sh --check -p $PREFIX` 现查）"
+    bash scripts/atl-wrap-repro.sh --check -p "$PREFIX" 2>&1 | sed -n '2,6p' | sed 's/^/       /'
+    return 1
+  fi
 }
 
 # step 5（2026-12-07，第四十五轮 lane b）：上游 libopensles-standalone → P0 前缀的一等件。

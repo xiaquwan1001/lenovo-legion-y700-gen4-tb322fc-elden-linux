@@ -24,7 +24,7 @@
 | 项 | 现口径（2026-12-05 第二十五轮收口） | 指针 |
 |---|---|---|
 | **T108** | **前提被推翻并收口**：ATL 输入无 ABI 缺陷（App 只用 `AMotionEvent_*`/`AInputEvent_*` 访问器）；同轮音频改判 **audible** | `reports/atl-input-r25-20261205.md` · `scripts/atl-audio-probe.sh` |
-| **T105** | ATL 线在跑：默认档 5 枚全 `5-window ran_ok`、真墙①②③已跨过；剩 Unity `0xd8`（守卫只改死法、不改寿命） | `TASKS/next/T105.md` · `reports/atl-capability-r22-20261205.md` |
+| **T105** | ATL 线在跑：默认档 5 枚全 `5-window ran_ok`、真墙①②③已跨过；剩 Unity `0xd8`（守卫只改死法、不改寿命） ；**★2026-12-07 第四十七轮：P0 链产物端到端打通**（P0 前缀缺的两枚 libandroid 访问器补丁已编进：step4 幂等上补丁 + `atl-wrap-repro --check` 缺项=0 判据；`ndk_sample_endless_tunnel` 3-native→**5-window/ran_ok**，阴性对照仍 3-native）| `TASKS/next/T105.md` · `reports/atl-capability-r22-20261205.md` · `reports/atl-p0-e2e-r47-20261207.md` |
 | **T57** | 🟢 **2026-12-07 第四十轮收口（取证完成、无可行过法）**：属性面 5 键 + 内核串 A/B + mounts 切片 + SELinux 可达性 + syscall 面全阴性；剩余三格（uname 数值段 / maps 逐事件复读 / libbinder 重编）均裁定不投 | `TASKS/next/T57.md` §「第四十轮 L0 处置」 · `reports/limbus-r36-localversion-ab-20261206.md` |
 | **WCN7861（D14）** | **v3 冻结不发**（2026-12-05 维护者 Krzysztof Kozlowski 点名「同日多版」；解冻三条件见其 README）；频率已成硬门（G8/rate_gate/门 2） | `patches/upstream/wcn7861-bt-v3-20261205/` · `reports/wcn7861-bt-ci-20261205.md` · `reports/comm-lane-r34-20261206.md`（通信 lane：质询未答、sashiko `[Medium]` 灌错固件）· `reports/wcn7861-reply-draft-r34-20261206.md`（第三十四轮：答复稿结论=可复用 wcn7850 compatible，v4 只改 binding，风格门 GREEN，未发） |
 | **WCN7861 v4（D14）** | **v4 单补丁已备料（未发）**：只改 `qcom,wcn7850-bt.yaml`（fallback 对 + `firmware-name` 必填，答 sashiko Medium），dt_binding_check 按诊断文本判绿；57/58/59 升级脚本同轮退役 | `patches/upstream/wcn7861-bt-v4-20261206/` · `reports/r35-wcn7861-v4-prep-and-legacy-retire-20261206.md` |
