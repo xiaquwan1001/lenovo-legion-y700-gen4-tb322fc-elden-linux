@@ -36,7 +36,7 @@
 
 | # | 等谁 | 在等什么 | 我的动作 |
 |---|---|---|---|
-| **H9** | Mobian 维护者 | `#61` 里选定 7.2/7.3 基线与先后顺序 | 到点催问（与 T41 MR 前置同一闸） |
+| **H9** | Mobian 维护者 | `#61` 里选定 7.2/7.3 基线与先后顺序 | **催问稿已备（2026-12-08 第五十一轮，未发）**：`out/gitlab-20261208-r51/comment-61-draft{,.body}.md` + `claims.tsv`（19 条论断带绝对路径）⇒ **待你放行**；**到点重算 = `2026-12-08T03:18:35Z`**（我方末条 +5 d；第五十轮写的「已到」是算错，本轮已更正）⇒ 建议发信窗口 `12-08T03:19Z` 之后 |
 | **H10** | droidloom 上游 | base > `0.1.0-49` 发布（T104 复测 57+ 唯一阻塞） | 每轮现查发布页 |
 | **H11** | 内核维护者（**判据已更新 2026-12-06 第三十八轮**） | v10 `1/2` 已 Applied（`65f5541`）；**v10 `2/2` delta 已于 2026-12-06T14:04:40Z 实发**（`Result: 250` ×2，MID `<20261206140441.3420706-1/-2>`，patchwork 系列 `1233413` `new`）⇒ 等 Bjorn 取件；**它是独立补丁、不是 v10 的回帖**（线程无 `In-Reply-To` 到 v10，patchwork 会按新 `1/1` 系列记）⇒ 若维护者问上下文，答「增量、叠加在已合入的 `ca0eb21c2777` 之上」（v2 备料里已写这句）。M11 pstore v1 静默 **11.2 d**（线程 4 封全是我方）；M8 **mdss 已是 v6**（12-02 起在飞）；A2 battmgr v3 静默 **7.3 d** 已进 7 d 口径（12-09 ping 已排） | 见 A 类 H13（H12 已于 12-06 发） |
 | **H13** | **放行：M11 pstore v1 第二封 ping（末封）** —— **已定 2026-12-15 UTC**（原建议 12-09 与 A2 ping 撞 `kernel.org`/`linux-kernel`/vger 三键 ⇒ 第三十八轮改期，日历真源 `out/mail-20261209/CALENDAR.tsv`） | 稿 = `out/mail-20261209/ping-08-pstore-v1-ping2.txt`（收件面已按 R37 #13 改对：补 `linux-fsdevel@` + `viro/brauner/jack`，删 `linux-arm-msm@`）；该系列**没有 `SEND.sh`**，实走 `scripts/send-mail-ustc.py` | ~~**发前必须先把 `linux-fsdevel@` 订阅确认**~~ ⇒ **✅ 2026-12-07T04:20Z 已完成**（订阅请求 + 回确认两步，Welcome INBOX UID `1723412922`；`versions/mail-subscriptions.tsv` 该行 `unknown → confirmed`；台账 `out/mail-20261207/SENT.md`）⇒ 本条**只剩放行**（见给 H16 的一次性放行）；事后看有无回；仍无则按 §7 写「无回应」结项（末封，不再 ping） | `TASKS/UPSTREAM.md` M11 行 · `reports/mail-calendar-r38-20261206.md` |
