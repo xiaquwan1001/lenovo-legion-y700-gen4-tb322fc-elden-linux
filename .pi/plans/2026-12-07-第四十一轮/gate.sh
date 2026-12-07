@@ -17,6 +17,8 @@ REP_B=reports/d10-monitor-r41-20261207.md
 REP_E=reports/d10-monitor-r42-20261207.md
 REP_C=patches/upstream/wcn7861-bt-v4-20261206/GATES.md
 REP_D=reports/doc-trim7-20261207.md
+SINK_U=TASKS/sessions/2026-12-07-§7历史指针行下沉-d.md
+BASE_U=.pi/plans/2026-12-07-第四十一轮/baseline/UPSTREAM.md
 SINK_D=TASKS/sessions/2026-12-07-§4.0a收口行下沉-c.md
 BASE_D=.pi/plans/2026-12-07-第四十一轮/baseline/NEXT.md
 KEEP=.pi/plans/2026-12-07-第四十一轮/checks/lines_kept.py
@@ -131,6 +133,18 @@ lane_d() {
   [ "$now" -lt "$lim" ] && ok "D4 NEXT.md ${base}→${now} B（阈值 <${lim}）" || fail "D4 无实质缩小（${base}→${now}，阈值 <${lim}）"
   [ "$(grep -c '已收口 ⇒ 原文逐字见归档' TASKS/NEXT.md)" -eq 4 ] && ok "D5 指针行 4 条" || fail "D5 指针行数 != 4"
   [ -f "$REP_D" ] && ok "D6 报告在盘" || fail "D6 缺 $REP_D"
+  # D8-D11 第二刀：TASKS/UPSTREAM.md §7 历史指针行
+  [ -f "$SINK_U" ] && ok "D8 UPSTREAM 归档件在盘" || fail "D8 缺 $SINK_U"
+  if python3 "$KEEP" "$BASE_U" TASKS/UPSTREAM.md "$SINK_U" >/tmp/gate41-u-keep.log 2>&1; then
+    ok "D9 UPSTREAM 多重集回找 rc=0（$(head -1 /tmp/gate41-u-keep.log)）"
+  else
+    fail "D9 UPSTREAM 多重集回找丢行"
+  fi
+  local ubase unow ulim
+  ubase=$(wc -c <"$BASE_U"); unow=$(wc -c <TASKS/UPSTREAM.md); ulim=$(( ubase * 98 / 100 ))
+  [ "$unow" -lt "$ulim" ] && ok "D10 UPSTREAM.md ${ubase}→${unow} B（阈值 <${ulim}）" || fail "D10 UPSTREAM.md 无缩小"
+  grep -qF '投递口径' TASKS/UPSTREAM.md && grep -qF 'audio-graph.yaml' TASKS/UPSTREAM.md \
+    && ok "D11 活约束仍在（投递口径 / Mark Brown 措辞要求）" || fail "D11 活约束被误搬（投递口径 或 audio-graph 措辞要求 不见了）"
   local t; t=$(mktemp -d)
   sed '1d' TASKS/NEXT.md >"$t/new.md"; : >"$t/e.md"
   if python3 "$KEEP" "$BASE_D" "$t/new.md" "$t/e.md" >/dev/null 2>&1; then
