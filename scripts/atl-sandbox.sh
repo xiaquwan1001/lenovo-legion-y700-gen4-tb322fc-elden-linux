@@ -160,7 +160,15 @@ attribute() {
   # mWaitingForSurface: true` 是 surface 到手之前的**正常等待态**，不是 GL 失败（gles3jni 随后就
   # egl createSurface → onSurfaceCreated → onSurfaceChanged(960,493) 并真渲染，窗口像素抓取为证）。
   # 真失败信号换成：EGL_BAD_*/eglCreate* failed/eglMakeCurrent failed/eglSwapBuffers failed/mSurfaceIsBad: true。
-  ng="$(cnt 'EGL_BAD_|eglCreate[A-Za-z]* failed|eglMakeCurrent failed|eglSwapBuffers failed|gdk_gl_context_make_current\(\) failed|mSurfaceIsBad: true|GLESv[23]|glGetError|GLUtils' "$log")"
+  # 2026-12-08 第五十轮口径修（与 atl-run.sh 同步，证据 = out/atl-gl-noise-r50-20261208/）：
+  # ① `glGetError` 改 `(^|[^A-Za-z_])` 显式边界：`eglGetError: 12288`（= EGL_SUCCESS）是 `glGetError` 的
+  #    前缀超串，宽正则会把 Moonlight 的成功读回误归 gl（\b 也不行，e 是词字符）。
+  # ② GSK 自打的 `gdk_gl_context_make_current() failed`（带 `(android-translation-layer:N): Gdk-WARNING`
+  #    前缀，sdl2 实测 5 行）按「谁打印的」剥离，不计 gl；App 的 GL 失败行从不带 Gdk-/Gtk- 前缀。
+  # GSK 自打行按「谁打印的」剥离后在干净流上计数（cnt() 第二参是文件名，过滤内容必须走管道）
+  ng="$(LC_ALL=C grep -avE 'Gdk-WARNING.*gdk_gl_context_make_current' "$log" 2>/dev/null \
+        | LC_ALL=C grep -aciE 'EGL_BAD_|eglCreate[A-Za-z]* failed|eglMakeCurrent failed|eglSwapBuffers failed|mSurfaceIsBad: true|GLESv[23]|GLUtils|(^|[^A-Za-z_])glGetError' 2>/dev/null)"
+  ng=$((ng + 0))
   ns="$(cnt 'system_server|systemservice|Pending exception |JNI DETECTED ERROR IN APPLICATION|NotificationManager|AccountManager|TelephonyManager|/sys/bus/iio|PackageParser.*(Unable|Unknown element)' "$log")"
   nl="$(cnt 'onResume - yay!|onWindowFocusChanged - yay!|entering main loop' "$log")"
   nx="$(cnt 'Fatal signal [0-9]+|SIGSEGV|SIGABRT' "$log")"
@@ -544,6 +552,23 @@ do_self_test() {
   else
     st_fail "S12 失效：真库缺席时 auto 档没有退回 shim（见 $a12）"
   fi
+
+  # S13–S15（2026-12-08 第五十轮）：GL 归因正则的 NEG/POS 自检（离线，直接仿 attribute() 的计数口径）。
+  # NEG ≥2：① `eglGetError: 12288`（EGL_SUCCESS，glGetError 的前缀超串）不算 gl；
+  #         ② GSK 自打的 `gdk_gl_context_make_current() failed`（带 Gdk-WARNING 前缀）不算 gl；
+  # POS ≥1：真失败（GLESv2/eglMakeCurrent failed 等）仍算 gl。
+  local gl_pat='EGL_BAD_|eglCreate[A-Za-z]* failed|eglMakeCurrent failed|eglSwapBuffers failed|mSurfaceIsBad: true|GLESv[23]|GLUtils|(^|[^A-Za-z_])glGetError'
+  local f13="$tmp/gl-neg-egl.txt" f14="$tmp/gl-neg-gsk.txt" f15="$tmp/gl-pos.txt"
+  printf 'EGL::: eglGetError: 12288\n' > "$f13"
+  printf '(android-translation-layer:999): Gdk-WARNING **: 12:00:00.000: gdk_gl_context_make_current() failed\n' > "$f14"
+  printf 'GLESv2: eglMakeCurrent failed (EGL_BAD_ALLOC)\n' > "$f15"
+  local n13 n14 n15
+  n13="$(LC_ALL=C grep -aciE "$gl_pat" "$f13" 2>/dev/null)"; n13=$((n13+0))
+  n14="$(LC_ALL=C grep -avE 'Gdk-WARNING.*gdk_gl_context_make_current' "$f14" 2>/dev/null | LC_ALL=C grep -aciE "$gl_pat" 2>/dev/null)"; n14=$((n14+0))
+  n15="$(LC_ALL=C grep -aciE "$gl_pat" "$f15" 2>/dev/null)"; n15=$((n15+0))
+  if [ "$n13" = 0 ]; then st_ok "S13 NEG: eglGetError: 12288 不计 gl（gl=0）"; else st_fail "S13 失效：eglGetError: 12288 被计 gl（gl=$n13）"; fi
+  if [ "$n14" = 0 ]; then st_ok "S14 NEG: GSK 自打 gdk_gl_context 行不计 gl（gl=0）"; else st_fail "S14 失效：GSK 自打行被计 gl（gl=$n14）"; fi
+  if [ "$n15" -gt 0 ]; then st_ok "S15 POS: 真失败（eglMakeCurrent failed）仍计 gl（gl=$n15）"; else st_fail "S15 失效：真失败没被计 gl"; fi
 
   echo "== self-test: PASS=$ST_PASS FAIL=$ST_FAIL =="
   [ "$ST_FAIL" = 0 ]

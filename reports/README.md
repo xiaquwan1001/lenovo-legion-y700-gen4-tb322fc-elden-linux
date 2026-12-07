@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1268
+- 报告总数：1272
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -16,9 +16,9 @@
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 29 | `t82-d07-prep-r36-20261206.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
+| `atl` | 24 | `atl-capability-coverage-r49-20261208.md` |
+| `limbus` | 23 | `limbus-appsealing-static-r49-20261208.md` |
 | `mobian` | 23 | `mobian-ci-check-20261204.md` |
-| `atl` | 22 | `atl-capability-coverage-r49-20261208.md` |
-| `limbus` | 22 | `limbus-appsealing-static-r49-20261208.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
@@ -52,11 +52,11 @@
 | `t83` | 7 | `t83-a-class-firmware-swap-20261201.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
+| `comm` | 6 | `comm-lane-r49-20261208.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
 | `send` | 6 | `send-preflight-m8-r31-20261206.md` |
 | `wcn7861` | 6 | `wcn7861-reply-draft-r34-20261206.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
-| `comm` | 5 | `comm-lane-r49-20261208.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
@@ -659,6 +659,59 @@
 - `q24-stageA-20261012.md` — Q24 阶段 A（安全采集）实测 + 设备挂死事件（2026-10-12）
 - `q24-repro-20261011.md` — Q24 复现 + RPMh 现场取证（2026-10-11）
 
+## `atl`（24）
+
+- `atl-capability-coverage-r49-20261208.md` — ATL 层能力覆盖面（2026-12-08，第四十九轮 lane B）——从 11 行能力表升级为带分母的覆盖面读数
+- `atl-gl-noise-r50-20261208.md` — ATL GL 判据噪声单点修（2026-12-08，第五十轮 lane A）
+- `atl-jsoncpp-r50-20261208.md` — ATL jsoncpp 缺口可行性（2026-12-08，第五十轮 lane B）
+- `atl-p0-e2e-r47-20261207.md` — P0 链补丁面端到端（`ndk_sample_endless_tunnel` → `5-window`）— 第四十七轮 lane a（2026-12-07）
+- `atl-p0-step5-r45-20261207.md` — ATL P0 自编链补 `--step 5`（上游 libopensles-standalone → P0 前缀）（2026-12-07，第四十五轮 lane b）
+- `atl-gles-r28-20261206.md` — ATL 真墙②（GLES / SurfaceView）第二十八轮 lane d：可判 + 已跨（当前基线 4/4 `5-window ran_ok`）
+- `atl-opensles-r36-20261206.md` — ATL 真墙①余项（OpenSLES 面 7 枚符号）第三十六轮 lane ATL：定因收口 = **整库缺失，装库即解**（2026-12-06）
+- `atl-opensles-real-r27-20261206.md` — T107 续做：真库 `libOpenSLES.so.1` 在沙箱档也 `5-window ran_ok` + **audible**（2026-12-06 第二十七轮 lane d）
+- `atl-upstream-r36-20261206.md` — ATL 上游化 lane 第一轮（r36）：台账补全 + 查重 + 备料（**零外发**，2026-12-06）
+- `atl-upstream-send-r36-20261206.md` — ATL 上游化第 1 单实发：MR !368（`libandroid` 两枚输入访问器）— 2026-12-06 第三十六轮
+- `atl-audio-matrix-r26-20261205.md` — ATL 音频判据常态化 + MediaCodec 缺口取证（2026-12-05 第二十六轮 lane c）—— T105 能力面 #5/#8
+- `atl-audio-r23-20261205.md` — ATL 音频「出声」机判（2026-12-05，第二十三轮 lane c）——T105 能力面 #5
+- `atl-audio-r24-20261205.md` — ATL 音频「真出声」第二轮：OpenSLES shim 升级为真实现 + probe 阻塞点定因（2026-12-05，第二十四轮 lane b）——T105 能力面 #5 / T107 余项
+- `atl-capability-r22-20261205.md` — ATL 能力面（2026-12-05，第二十二轮 lane b）——矩阵 + 一处真实缺口落地：shim 边界守卫
+- `atl-default-arch-20261205.md` — ATL 默认档：`native_window.c` 两 hunk 校验落地 + 5 枚默认档全部 `5-window`（2026-12-05，第二十轮 lane b）
+- `atl-gles-surface-20261205.md` — ATL 真墙②（GLES/SurfaceView）：判据假阳性已修，gles3jni 前进到 5-window/ran_ok —— 2026-12-05 第十八轮 lane c
+- `atl-input-r25-20261205.md` — ATL 输入事件：T108「ABI 失配」前提被推翻 + 音频 probe 达到 audible（2026-12-05，第二十五轮 lane a）
+- `atl-mediacodec-gap-r26-20261205.md` — ATL MediaCodec 面缺口取证（只读，2026-12-05 第二十六轮 lane c）—— T105 能力面 #8 首次盘点
+- `atl-native-wrap-20261205.md` — ATL 真墙①：原生库 wrap/导出表（T105 §3 P2 前置，2026-12-05 第十六轮 lane d）
+- `atl-opensles-20261205.md` — ATL T107：OpenSLES 面（thin shim + 沙箱挂载 + 矩阵 + `--net` 语义），2026-12-05 第十七轮 lane a
+- `atl-opensles-standalone-20261205.md` — ATL OpenSLES：上游 `libopensles-standalone` 自编 + 与 shim 对照（2026-12-05，父代理续做）
+- `atl-p2-sandbox-20261205.md` — ATL P2：bwrap 沙箱 + `.desktop` 桌面集成（2026-12-05，第十六轮 lane c）
+- `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
+- `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
+
+## `limbus`（23）
+
+- `limbus-appsealing-static-r49-20261208.md` — Limbus × AppSealing 2.35.1 `libcovault-appsec.so` 静态取证（第四十九轮 lane A，2026-12-08）
+- `limbus-hosts-r50-20261208.md` — limbus `/system/etc/hosts` 内容面判死（第五十轮 lane C，2026-12-08）
+- `limbus-r36-20261206.md` — limbus r36（T57 第三十一轮）：判掉唯一 undecided 行 + 下一条可执行判据 = `uname()` / `.hkr KERNEL_VER`
+- `limbus-r36-localversion-ab-20261206.md` — limbus KERNEL_VER 内核 A/B（T57 第三十二轮）：`A`/`B` 两臂**都 kill** ⇒ 通道证真、判据证伪
+- `limbus-singlekey-bootimage-r30-20261206.md` — limbus 单键实验（第三十轮 lane b）：`ro.bootimage.build.fingerprint` 存在性
+- `limbus-singlekey-r28-20261206.md` — limbus 反作弊 r28 lane e：属性面「入口级」新证（foreach/read 否证）+ 单键矩阵判决
+- `limbus-appsealing-howto-20261205.md` — limbus 反作弊「如何通过」：把判定依据从猜键变成读出它实际读什么（2026-12-05 r22 lane a）
+- `limbus-channels-r26-20261205.md` — limbus AppSealing「非属性通道」收窄成可判决矩阵（第二十六轮 lane a，只读取证，2026-12-05）
+- `limbus-keys3-20261205.md` — limbus 剩余三键单变量矩阵（2026-12-05，第二十轮 lane a，**三键全阴性**）
+- `limbus-libbinder-surface-20261205.md` — limbus `libbinder` 内容面单变量实验（2026-12-05，第二十一轮 lane a）——**该面不可用此法测（中性化后 cell 起不来），已按预案立刻回滚**
+- `limbus-maps-content-20261205.md` — T57 R2 — limbus `/proc/<pid>/maps` 内容面取证（第二十三轮 lane a，零改动只读）
+- `limbus-single-key-20261205.md` — T57 单键实验（第十九轮 lane a）：只改 `ro.product.name` ⇒ **阴性**，属性面这条键被削弱
+- `limbus-syscall-r24-20261205.md` — limbus AppSealing「非属性通道 / syscall 面」只读取证（第二十四轮 lane a，2026-12-05）
+- `limbus-t57-next-20261205.md` — T57 第十八轮 lane d — limbus AppSealing 启动调查（属性面 / maps 面 / 子进程面，只读取证 + 单变量实验设计）
+- `limbus-appsealing-root-bypass-20261202.md` — Research: Limbus Company × AppSealing 2.35.1 `Root_Detection=1`（ErrCode 20059）在 droidloom cell 里的绕过/解决面
+- `limbus-appsealing-20261129.md` — Limbus Company（安卓版）在 droidloom 下启动即被 AppSealing 杀掉 —— 定因与通路（2026-11-29）
+- `limbus-hkr-fields-20261129.md` — Limbus AppSealing 取证字段考古 + 宿主 bind-mount 分类（2026-11-29，G lane 只读）
+- `limbus-logo-exit-20261129.md` — Limbus Company（安卓）「看到 logo 动画后退出」—— 精确时间线、分层证据与假说裁决（2026-11-29，lane M）
+- `limbus-mounts-experiment-20261129.md` — Limbus mounts 假说判决实验（2026-11-29，lane I2 重派版）
+- `limbus-prop-experiment-20261129.md` — limbus prop 伪装实验（2026-11-29 12:3x–12:5xCST）：6 个键全部生效，但引入 PM 解析副作用
+- `limbus-selinux-enforcing-20261129.md` — Limbus 线下一步：SELinux enforcing 单变量 —— 结论 = 本栈上不可行，无宿主侧开关（2026-11-29）
+- `limbus-syscall-20261129.md` — Limbus AppSealing 判据「系统调用层」取证（内核 kprobe 观测，2026-11-29，设备 lane H）
+- `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
+
 ## `mobian`（23）
 
 - `mobian-ci-check-20261204.md` — Mobian CI 定期检查 — 2026-12-04
@@ -684,56 +737,6 @@
 - `mobian-daily-pkgs-20261107.md` — Debian sid + Phosh 日用必备包清单调研（2026-11-07）
 - `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
 - `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
-
-## `atl`（22）
-
-- `atl-capability-coverage-r49-20261208.md` — ATL 层能力覆盖面（2026-12-08，第四十九轮 lane B）——从 11 行能力表升级为带分母的覆盖面读数
-- `atl-p0-e2e-r47-20261207.md` — P0 链补丁面端到端（`ndk_sample_endless_tunnel` → `5-window`）— 第四十七轮 lane a（2026-12-07）
-- `atl-p0-step5-r45-20261207.md` — ATL P0 自编链补 `--step 5`（上游 libopensles-standalone → P0 前缀）（2026-12-07，第四十五轮 lane b）
-- `atl-gles-r28-20261206.md` — ATL 真墙②（GLES / SurfaceView）第二十八轮 lane d：可判 + 已跨（当前基线 4/4 `5-window ran_ok`）
-- `atl-opensles-r36-20261206.md` — ATL 真墙①余项（OpenSLES 面 7 枚符号）第三十六轮 lane ATL：定因收口 = **整库缺失，装库即解**（2026-12-06）
-- `atl-opensles-real-r27-20261206.md` — T107 续做：真库 `libOpenSLES.so.1` 在沙箱档也 `5-window ran_ok` + **audible**（2026-12-06 第二十七轮 lane d）
-- `atl-upstream-r36-20261206.md` — ATL 上游化 lane 第一轮（r36）：台账补全 + 查重 + 备料（**零外发**，2026-12-06）
-- `atl-upstream-send-r36-20261206.md` — ATL 上游化第 1 单实发：MR !368（`libandroid` 两枚输入访问器）— 2026-12-06 第三十六轮
-- `atl-audio-matrix-r26-20261205.md` — ATL 音频判据常态化 + MediaCodec 缺口取证（2026-12-05 第二十六轮 lane c）—— T105 能力面 #5/#8
-- `atl-audio-r23-20261205.md` — ATL 音频「出声」机判（2026-12-05，第二十三轮 lane c）——T105 能力面 #5
-- `atl-audio-r24-20261205.md` — ATL 音频「真出声」第二轮：OpenSLES shim 升级为真实现 + probe 阻塞点定因（2026-12-05，第二十四轮 lane b）——T105 能力面 #5 / T107 余项
-- `atl-capability-r22-20261205.md` — ATL 能力面（2026-12-05，第二十二轮 lane b）——矩阵 + 一处真实缺口落地：shim 边界守卫
-- `atl-default-arch-20261205.md` — ATL 默认档：`native_window.c` 两 hunk 校验落地 + 5 枚默认档全部 `5-window`（2026-12-05，第二十轮 lane b）
-- `atl-gles-surface-20261205.md` — ATL 真墙②（GLES/SurfaceView）：判据假阳性已修，gles3jni 前进到 5-window/ran_ok —— 2026-12-05 第十八轮 lane c
-- `atl-input-r25-20261205.md` — ATL 输入事件：T108「ABI 失配」前提被推翻 + 音频 probe 达到 audible（2026-12-05，第二十五轮 lane a）
-- `atl-mediacodec-gap-r26-20261205.md` — ATL MediaCodec 面缺口取证（只读，2026-12-05 第二十六轮 lane c）—— T105 能力面 #8 首次盘点
-- `atl-native-wrap-20261205.md` — ATL 真墙①：原生库 wrap/导出表（T105 §3 P2 前置，2026-12-05 第十六轮 lane d）
-- `atl-opensles-20261205.md` — ATL T107：OpenSLES 面（thin shim + 沙箱挂载 + 矩阵 + `--net` 语义），2026-12-05 第十七轮 lane a
-- `atl-opensles-standalone-20261205.md` — ATL OpenSLES：上游 `libopensles-standalone` 自编 + 与 shim 对照（2026-12-05，父代理续做）
-- `atl-p2-sandbox-20261205.md` — ATL P2：bwrap 沙箱 + `.desktop` 桌面集成（2026-12-05，第十六轮 lane c）
-- `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
-- `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
-
-## `limbus`（22）
-
-- `limbus-appsealing-static-r49-20261208.md` — Limbus × AppSealing 2.35.1 `libcovault-appsec.so` 静态取证（第四十九轮 lane A，2026-12-08）
-- `limbus-r36-20261206.md` — limbus r36（T57 第三十一轮）：判掉唯一 undecided 行 + 下一条可执行判据 = `uname()` / `.hkr KERNEL_VER`
-- `limbus-r36-localversion-ab-20261206.md` — limbus KERNEL_VER 内核 A/B（T57 第三十二轮）：`A`/`B` 两臂**都 kill** ⇒ 通道证真、判据证伪
-- `limbus-singlekey-bootimage-r30-20261206.md` — limbus 单键实验（第三十轮 lane b）：`ro.bootimage.build.fingerprint` 存在性
-- `limbus-singlekey-r28-20261206.md` — limbus 反作弊 r28 lane e：属性面「入口级」新证（foreach/read 否证）+ 单键矩阵判决
-- `limbus-appsealing-howto-20261205.md` — limbus 反作弊「如何通过」：把判定依据从猜键变成读出它实际读什么（2026-12-05 r22 lane a）
-- `limbus-channels-r26-20261205.md` — limbus AppSealing「非属性通道」收窄成可判决矩阵（第二十六轮 lane a，只读取证，2026-12-05）
-- `limbus-keys3-20261205.md` — limbus 剩余三键单变量矩阵（2026-12-05，第二十轮 lane a，**三键全阴性**）
-- `limbus-libbinder-surface-20261205.md` — limbus `libbinder` 内容面单变量实验（2026-12-05，第二十一轮 lane a）——**该面不可用此法测（中性化后 cell 起不来），已按预案立刻回滚**
-- `limbus-maps-content-20261205.md` — T57 R2 — limbus `/proc/<pid>/maps` 内容面取证（第二十三轮 lane a，零改动只读）
-- `limbus-single-key-20261205.md` — T57 单键实验（第十九轮 lane a）：只改 `ro.product.name` ⇒ **阴性**，属性面这条键被削弱
-- `limbus-syscall-r24-20261205.md` — limbus AppSealing「非属性通道 / syscall 面」只读取证（第二十四轮 lane a，2026-12-05）
-- `limbus-t57-next-20261205.md` — T57 第十八轮 lane d — limbus AppSealing 启动调查（属性面 / maps 面 / 子进程面，只读取证 + 单变量实验设计）
-- `limbus-appsealing-root-bypass-20261202.md` — Research: Limbus Company × AppSealing 2.35.1 `Root_Detection=1`（ErrCode 20059）在 droidloom cell 里的绕过/解决面
-- `limbus-appsealing-20261129.md` — Limbus Company（安卓版）在 droidloom 下启动即被 AppSealing 杀掉 —— 定因与通路（2026-11-29）
-- `limbus-hkr-fields-20261129.md` — Limbus AppSealing 取证字段考古 + 宿主 bind-mount 分类（2026-11-29，G lane 只读）
-- `limbus-logo-exit-20261129.md` — Limbus Company（安卓）「看到 logo 动画后退出」—— 精确时间线、分层证据与假说裁决（2026-11-29，lane M）
-- `limbus-mounts-experiment-20261129.md` — Limbus mounts 假说判决实验（2026-11-29，lane I2 重派版）
-- `limbus-prop-experiment-20261129.md` — limbus prop 伪装实验（2026-11-29 12:3x–12:5xCST）：6 个键全部生效，但引入 PM 解析副作用
-- `limbus-selinux-enforcing-20261129.md` — Limbus 线下一步：SELinux enforcing 单变量 —— 结论 = 本栈上不可行，无宿主侧开关（2026-11-29）
-- `limbus-syscall-20261129.md` — Limbus AppSealing 判据「系统调用层」取证（内核 kprobe 观测，2026-11-29，设备 lane H）
-- `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
 
 ## `android`（20）
 
@@ -1206,6 +1209,15 @@
 - `wayland-sponsor-choice-20261203.md` — wayland-protocols sponsor 选谁：成员项目候选对比与建议（2026-12-03）
 - `wayland-protocols-issue-20261129.md` — wayland-protocols 讨论 issue 投递报备（2026-11-29）
 
+## `comm`（6）
+
+- `comm-lane-r49-20261208.md` — 通信 lane r49（第四十九轮 lane D / D10 常设第十轮）— 2026-12-08 现查；**本轮零外发**
+- `comm-lane-r50-20261208.md` — 通信 lane r50（第五十轮 lane D / D10 常设第十一轮）— 2026-12-08 派工、现查 UTC 2026-12-07；**本轮零外发**
+- `comm-lane-r34-20261206.md` — 通信只读 lane · 第三十四轮（2026-12-06）
+- `comm-triage-r37-20261206.md` — R2 外部回复巡检（第三十七轮，2026-12-06T14:0xZ 现查，零外发 / 零投递 / 零回帖）
+- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
+- `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
+
 ## `dwc3`（6）
 
 - `dwc3-v17-rebase-20261130.md` — dwc3 v16 → v17 rebase 到 v7.4-rc5（2026-11-30）
@@ -1240,14 +1252,6 @@
 - `build-residue-verify-20261125.md` — `build/` 对象残渣可重建性 —— 只读复核（2026-11-25）
 - `build-kernel-dsi-guard-20261124.md` — D5⑤：build-kernel.sh DSI 守卫 pristine 上游树假阳性 — 修复回执（2026-11-24）
 - `build-stage-no-danger-units-20261120.md` — lane C：构建器 stage 不装危险件（P0-2，2026-11-20）
-
-## `comm`（5）
-
-- `comm-lane-r49-20261208.md` — 通信 lane r49（第四十九轮 lane D / D10 常设第十轮）— 2026-12-08 现查；**本轮零外发**
-- `comm-lane-r34-20261206.md` — 通信只读 lane · 第三十四轮（2026-12-06）
-- `comm-triage-r37-20261206.md` — R2 外部回复巡检（第三十七轮，2026-12-06T14:0xZ 现查，零外发 / 零投递 / 零回帖）
-- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
-- `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
 
 ## `desktop`（5）
 

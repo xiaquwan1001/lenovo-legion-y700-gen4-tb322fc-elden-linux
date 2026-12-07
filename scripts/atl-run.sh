@@ -124,7 +124,18 @@ attribute() {
   # 会让「已经出图」的 APK 永远停在 3-native/gl（与 2026-12-05 修掉的 GSK `VK_SUBOPTIMAL_KHR` 误判同类）。
   # 真失败信号：EGL_BAD_* / eglCreate* failed / eglMakeCurrent failed / eglSwapBuffers failed（GLSurfaceView
   # 在 createSurface 或 swap 失败时打的那两条）/ mSurfaceIsBad: true（surface 被标坏）/ gdk_gl_context_make_current() failed。
-  ng="$(cnt 'EGL_BAD_|eglCreate[A-Za-z]* failed|eglMakeCurrent failed|eglSwapBuffers failed|gdk_gl_context_make_current\(\) failed|mSurfaceIsBad: true|GLESv[23]|glGetError|GLUtils' "$log")"
+  # 2026-12-08 第五十轮口径修（两条噪声，前后证据 = out/atl-gl-noise-r50-20261208/）：
+  # ① `glGetError` 用 `(^|[^A-Za-z_])` 词边界而非 `\b`：`\b` 仍会命中 `eglGetError: 12288`（= EGL_SUCCESS，
+  #    Moonlight 实测被误归 gl）；`e` 是词字符，\b 在 eglGetError 的 g 前不成立，但前缀子串匹配照样中，
+  #    故必须用「前一字符非字母/下划线/行首」的显式边界。
+  # ② `gdk_gl_context_make_current() failed` 只在**行首前缀带 `(android-translation-layer:N): Gdk-WARNING`**
+  #    时才算 gl —— GSK 自己也会打这行（sdl2 实测 5 行全带该前缀，App 照常出窗跑通）；口径 =「谁打印的」：
+  #    App 的 GL 失败行从不带 Gdk-/Gtk- 日志前缀，带前缀的按良性噪声不计。
+  # GSK 自打的 gdk_gl_context_make_current 行已按「谁打印」剥离（见上注），只在干净流上计数
+  # （注意：cnt() 的第二参是文件名，过滤后的内容必须走管道，不能当参数传）
+  ng="$(LC_ALL=C grep -avE 'Gdk-WARNING.*gdk_gl_context_make_current' "$log" 2>/dev/null \
+        | LC_ALL=C grep -aciE 'EGL_BAD_|eglCreate[A-Za-z]* failed|eglMakeCurrent failed|eglSwapBuffers failed|mSurfaceIsBad: true|GLESv[23]|GLUtils|(^|[^A-Za-z_])glGetError' 2>/dev/null)"
+  ng=$((ng + 0))
   ns="$(cnt 'system_server|systemservice|Pending exception |JNI DETECTED ERROR IN APPLICATION|NotificationManager|AccountManager|TelephonyManager|/sys/bus/iio|PackageParser.*(Unable|Unknown element)' "$log")"
   nl="$(cnt 'onResume - yay!|onWindowFocusChanged - yay!|entering main loop' "$log")"
   nx="$(cnt 'Fatal signal [0-9]+|SIGSEGV|SIGABRT' "$log")"
@@ -467,7 +478,7 @@ fi
 for pat in 'ClassNotFoundException|NoClassDefFoundError|NoSuchMethodError|NoSuchFieldError|AbstractMethodError' \
            'failed to link lib|Unable to load native library|undefined symbol|cannot locate symbol|dlopen failed' \
            'symbol may need to be wrapped|is not a prelinked library' \
-           'eglMakeCurrent failed|eglSwapBuffers failed|gdk_gl_context_make_current\(\) failed|mSurfaceIsBad: true' \
+           'eglMakeCurrent failed|eglSwapBuffers failed|mSurfaceIsBad: true' \
            'not implemented yet|STUB:' \
            'EGL_BAD_|eglCreate|GLESv|glGetError' \
            'vkCreate|VK_ERROR_|libvulkan|swapchain' \
