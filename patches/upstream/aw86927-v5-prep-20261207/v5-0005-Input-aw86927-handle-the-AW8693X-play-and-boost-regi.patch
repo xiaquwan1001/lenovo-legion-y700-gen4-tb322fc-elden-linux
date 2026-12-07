@@ -30,7 +30,7 @@ diff --git a/drivers/input/misc/aw86927.c b/drivers/input/misc/aw86927.c
 index b2a343ec7..909451022 100644
 --- a/drivers/input/misc/aw86927.c
 +++ b/drivers/input/misc/aw86927.c
-@@ -49,6 +49,11 @@
+@@ -49,6 +49,10 @@
  #define AW86938_PLAYCFG1_BST_VOUT_VREFSET_MASK	GENMASK(4, 0)
  #define AW86938_PLAYCFG1_BST_7000MV		0x09
  
