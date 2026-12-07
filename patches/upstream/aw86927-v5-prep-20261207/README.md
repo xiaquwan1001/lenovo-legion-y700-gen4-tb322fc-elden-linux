@@ -37,3 +37,16 @@
 4. `send-approval --request` 后等用户放行（**H18**）。
 
 **不做的**：不在本目录改驱动代码；不动 `build/daily`（下游树，与上游 5/6 基线不同，`git apply --check` 不通过是预期的）。
+
+---
+
+## 2026-12-07 晚：v5 已出件（`send-approval` 待用户批准）
+
+- 出件：`v5-0000-cover-letter.patch` + `v5-0001..0006`（`git format-patch -6 --cover-letter --subject-prefix='PATCH v5'`）。
+  只有 5/6 与 v4 不同（AUTO_BST 位、BRK_BST_MD、software VBAT），提交信息按**正确**寄存器语义重写；5/6 带 Joonhoe 的 Tested-by。
+- 门（全跑，读数见 `GATES-v5.md`）：6 枚 `git am` rc=0；出件树与端到端重放树 tree sha 相同（`bd2e5ea5…`）；
+  `checkpatch --strict` **0 ERROR**（1/6、2/6 的 `Unknown commit id` 是本机 replay 树历史压缩所致，Fixes sha 已用 GitHub API 证实）；
+  `W=1 KCFLAGS=-Werror` 编译 rc=0 零 warning；`SEND.sh` dry-run 通过（7 封，收件人 = v4 + Cc 两位测试者）。
+- 回信草稿：`reply-testers.txt`（同线程答 Zeknes/Joonhoe，请 Zeknes 确认是否要给 Tested-by）。
+- 外部动作（需批准）：① `bash SEND.sh --yes` 发 v5 七封；② 发 `reply-testers.txt`（同线程）。
+  `dt_binding_check` 未重跑（3/6 与 v4 逐字相同，v4 已 rc=0）。

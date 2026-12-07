@@ -1,0 +1,80 @@
+From 5b704a427b63030531b4fe9347e35c4b9e9d8a1d Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Mon, 7 Dec 2026 18:20:11 +0800
+Subject: [PATCH v5 0/6] Input: aw86927 - add AW86937 support and fix the AW8693x register layout
+
+*** AI-assistance disclosure ***
+This cover letter and the six patches below were prepared with the help
+of an LLM coding assistant.  The author reviewed every line, ran every
+gate quoted below, and takes full responsibility for the content.
+
+This series adds support for the Awinic AW86937 LRA haptic IC on top of
+the existing AW86927/AW86938 driver, fixes two register definitions that
+are wrong on the AW8693x parts, and stops playback over suspend, close
+and shutdown.
+
+Patch 1 fixes the 7 V boost reference value that the AW86938 support
+introduced (0x11 programs 9 V, not 7 V).  Patch 2 widens the AW86938
+boost mode mask.  Patch 3 documents the awinic,aw86937 compatible as
+another member of the AW86927 fallback group; detection stays on the chip
+ID.  Patch 4 adds the chip ID and init path.  Patch 5 handles the AW8693x
+register layout differences.  Patch 6 parks the part in standby on
+suspend, refuses new effects while the device is closed or suspended,
+asserts reset on shutdown, and drains the work item from a devres action.
+
+What changed in v5
+==================
+
+Only 5/6 changed.  The v4 version programmed PLAYCFG3 bit 2 as AUTO_BST
+on AW86937/AW86938 and selected the hardware VBAT compensation.  Both
+assumptions were wrong, as two independent reports on Lenovo Legion Tab
+Y700 Gen 5 (TB323FU, two AW86937 on one I2C bus) show:
+
+  - AUTO_BST stays at bit 4 of PLAYCFG3 on AW86937/AW86938; bit 2 is
+    BRK_BST_MD (brake-boost mode), which has to be cleared during RAM
+    playback.
+  - VBATCTRL bit 6 means the same on all three parts: 0 selects the
+    software tracked VBAT value, 1 the RAM/hardware compensation.
+
+Patch 5 now programs AUTO_BST at bit 4 for every model, clears
+BRK_BST_MD on the AW8693x parts, and uses the software VBAT mode for all
+models.  The AW86927 path is unchanged.
+
+Measured on TB323FU with mainline v7.3 plus the series, before and after
+this patch (register read back through the driver, timings by polling
+GLBRD5):
+
+                                     v4      v4 + this patch
+  VBATCTRL before any playback       0x00    0x00
+  PLAYCFG3 while playing             0x14    0x10
+  PLAYCFG3 after playback            0x17    0x13
+  VBATCTRL after playback            0x40    0x00
+  500 ms rumble                      522-560 ms  508-521 ms
+  10 ms effect                       33-37 ms    10-14 ms
+
+Patch 5 carries Joonhoe Kim's Tested-by for this change.  Zeknes reported
+the same register readings on two TB323FU units; if he wants to add a
+Tested-by, a follow-up is welcome.
+
+Gates run on this revision: checkpatch.pl --strict reports 0 errors, the
+driver builds with W=1 and -Werror, and the series applies cleanly on
+v7.3.6.  Patch 3 is unchanged since v4 and its dt_binding_check result
+from v4 still applies.
+
+
+
+Qianhui Xu (6):
+  Input: aw86927 - fix the 7 V boost reference for AW86938
+  Input: aw86927 - widen the AW86938 boost mode mask
+  dt-bindings: input: awinic,aw86927: document the AW86937 variant
+  Input: aw86927 - add support for Awinic AW86937
+  Input: aw86927 - handle the AW8693X play and boost register layout
+  Input: aw86927 - stop playback over suspend, close and shutdown
+
+ .../bindings/input/awinic,aw86927.yaml        |   1 +
+ drivers/input/misc/aw86927.c                  | 190 +++++++++++++++---
+ 2 files changed, 167 insertions(+), 24 deletions(-)
+
+-- 
+2.53.0
+

@@ -1,0 +1,141 @@
+From 60fb91bbe795435c1be5798b777a5a44c4a27ef7 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Tue, 24 Nov 2026 08:37:47 +0800
+Subject: [PATCH v5 5/6] Input: aw86927 - handle the AW8693X play and boost
+ register layout
+
+AW86937 and AW86938 share the AW86927 register map with two differences
+that matter for playback:
+
+  - the boost mode in PLAYCFG1 is a two-bit field at bit 5 instead of
+    bit 7;
+  - stopping is a two-step sequence: select PLAY_MODE_STOP in PLAYCFG3
+    and then issue GO in PLAYCFG4, as the dedicated STOP bit does not
+    exist for these parts.  A standby timeout after that is a real
+    failure, so return it instead of forcing the state machine.
+
+AUTO_BST is at bit 4 of PLAYCFG3 on all three parts; on AW86937/AW86938
+bit 2 is BRK_BST_MD, which selects the brake-boost mode and has to stay
+clear during RAM playback.  VBATCTRL bit 6 keeps the same meaning as
+well: 0 selects the software tracked VBAT value, 1 the RAM/hardware
+compensation.  Program both bits per model instead of assuming the
+AW8693X layout differs.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Tested-by: Joonhoe Kim <26rote@gmail.com> # Lenovo Y700 Gen 5 (TB323FU)
+---
+ drivers/input/misc/aw86927.c | 60 +++++++++++++++++++++++++++---------
+ 1 file changed, 46 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/input/misc/aw86927.c b/drivers/input/misc/aw86927.c
+index b2a343ec7..909451022 100644
+--- a/drivers/input/misc/aw86927.c
++++ b/drivers/input/misc/aw86927.c
+@@ -49,6 +49,14 @@
+ #define AW86938_PLAYCFG1_BST_VOUT_VREFSET_MASK	GENMASK(4, 0)
+ #define AW86938_PLAYCFG1_BST_7000MV		0x09
+ 
++/*
++ * On AW86937/AW86938, AUTO_BST remains at bit 4 of PLAYCFG3 while bit 2 is
++ * BRK_BST_MD.  Playback is stopped by selecting PLAY_MODE_STOP in PLAYCFG3
++ * and then issuing GO in PLAYCFG4, unlike AW86927's explicit STOP bit.
++ */
++#define AW8693X_PLAYCFG3_BRK_BST_MD_MASK	BIT(2)
++#define AW8693X_PLAYCFG3_PLAY_MODE_STOP		3
++
+ #define AW86927_PLAYCFG2_REG			0x07
+ 
+ #define AW86927_PLAYCFG3_REG			0x08
+@@ -282,7 +290,10 @@ static int aw86927_play_mode(struct aw86927_data *haptics, u8 play_mode)
+ 	case AW86927_RAM_MODE:
+ 		err = regmap_update_bits(haptics->regmap,
+ 					 AW86927_PLAYCFG3_REG,
+-					 AW86927_PLAYCFG3_PLAY_MODE_MASK,
++					 haptics->model == AW86927 ?
++					 AW86927_PLAYCFG3_PLAY_MODE_MASK :
++					 AW86927_PLAYCFG3_PLAY_MODE_MASK |
++					 AW8693X_PLAYCFG3_BRK_BST_MD_MASK,
+ 					 FIELD_PREP(AW86927_PLAYCFG3_PLAY_MODE_MASK,
+ 						    AW86927_PLAYCFG3_PLAY_MODE_RAM));
+ 		if (err)
+@@ -290,9 +301,14 @@ static int aw86927_play_mode(struct aw86927_data *haptics, u8 play_mode)
+ 
+ 		err = regmap_update_bits(haptics->regmap,
+ 					 AW86927_PLAYCFG1_REG,
+-					 AW86927_PLAYCFG1_BST_MODE_MASK,
++					 haptics->model == AW86927 ?
++					 AW86927_PLAYCFG1_BST_MODE_MASK :
++					 AW86938_PLAYCFG1_BST_MODE_MASK,
++					 haptics->model == AW86927 ?
+ 					 FIELD_PREP(AW86927_PLAYCFG1_BST_MODE_MASK,
+-						    AW86927_PLAYCFG1_BST_MODE_BYPASS));
++						    AW86927_PLAYCFG1_BST_MODE_BYPASS) :
++					 FIELD_PREP(AW86938_PLAYCFG1_BST_MODE_MASK,
++						    AW86938_PLAYCFG1_BST_MODE_BYPASS));
+ 		if (err)
+ 			return err;
+ 
+@@ -312,23 +328,38 @@ static int aw86927_play_mode(struct aw86927_data *haptics, u8 play_mode)
+ 
+ static int aw86927_stop(struct aw86927_data *haptics)
+ {
++	bool aw8693x = haptics->model != AW86927;
+ 	int err;
+ 
+-	err = regmap_write(haptics->regmap, AW86927_PLAYCFG4_REG, AW86927_PLAYCFG4_STOP);
++	if (aw8693x) {
++		err = regmap_update_bits(haptics->regmap, AW86927_PLAYCFG3_REG,
++					 AW86927_PLAYCFG3_PLAY_MODE_MASK,
++					 AW8693X_PLAYCFG3_PLAY_MODE_STOP);
++		if (err)
++			return err;
++	}
++
++	err = regmap_write(haptics->regmap, AW86927_PLAYCFG4_REG,
++			   aw8693x ? AW86927_PLAYCFG4_GO : AW86927_PLAYCFG4_STOP);
+ 	if (err) {
+ 		dev_err(haptics->dev, "Failed to stop playback: %d\n", err);
+ 		return err;
+ 	}
+ 
+ 	err = aw86927_wait_enter_standby(haptics);
+-	if (err) {
+-		dev_err(haptics->dev, "Failed to enter standby, trying to force it\n");
+-		err = aw86927_play_mode(haptics, AW86927_STANDBY_MODE);
+-		if (err)
+-			return err;
+-	}
++	if (!err)
++		return 0;
+ 
+-	return 0;
++	/*
++	 * The AW8693x reliably reaches standby through the stop mode above, so a
++	 * timeout there is fatal; the AW86927 sometimes needs the nudge.
++	 */
++	if (aw8693x)
++		return err;
++
++	dev_err(haptics->dev, "Failed to enter standby, trying to force it\n");
++
++	return aw86927_play_mode(haptics, AW86927_STANDBY_MODE);
+ }
+ 
+ static int aw86927_haptics_play(struct input_dev *dev, void *data, struct ff_effect *effect)
+@@ -604,9 +635,10 @@ static int aw86927_haptic_init(struct aw86927_data *haptics)
+ 
+ 	err = regmap_update_bits(haptics->regmap,
+ 				 AW86927_PLAYCFG3_REG,
+-				 AW86927_PLAYCFG3_AUTO_BST_MASK,
+-				 FIELD_PREP(AW86927_PLAYCFG3_AUTO_BST_MASK,
+-					    AW86927_PLAYCFG3_AUTO_BST_DISABLE));
++				 haptics->model == AW86927 ?
++				 AW86927_PLAYCFG3_AUTO_BST_MASK :
++				 AW86927_PLAYCFG3_AUTO_BST_MASK |
++				 AW8693X_PLAYCFG3_BRK_BST_MD_MASK, 0);
+ 	if (err)
+ 		return err;
+ 
+-- 
+2.53.0
+
