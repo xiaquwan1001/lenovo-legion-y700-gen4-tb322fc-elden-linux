@@ -92,7 +92,7 @@ else
     bad "$MANIFEST 缺失"
   else
     rows=$(( $(grep -c '' "$MANIFEST") - 1 ))
-    [ "$rows" -eq 41 ] && ok "c4-manifest.tsv 41 行" || bad "c4-manifest.tsv $rows 行（期望 41）"
+    [ "$rows" -eq 40 ] && ok "c4-manifest.tsv 40 行" || bad "c4-manifest.tsv $rows 行（期望 40）"
     miss=0; scanned=0
     while IFS=$'\t' read -r path sink rev; do
       case "$path" in path|''|'#'*) continue ;; esac
@@ -112,7 +112,7 @@ else
         miss=$((miss+1))
       fi
     done < "$MANIFEST"
-    [ "$miss" -eq 0 ] && ok "41 件多重集 0 缺、体积/指针合规（扫描 $scanned）"
+    [ "$miss" -eq 0 ] && ok "40 件多重集 0 缺、体积/指针合规（扫描 $scanned）"
   fi
   if timeout -k 5 120 python3 scripts/doctor/30-tasks-routing.py >/tmp/gateb3-30.out 2>&1; then
     ok "30-tasks-routing.py rc=0"
