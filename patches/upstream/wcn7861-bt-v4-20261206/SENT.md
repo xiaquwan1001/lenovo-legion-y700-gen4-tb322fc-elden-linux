@@ -26,7 +26,7 @@ Result: 250        （1 封，rc=0）
 | 面 | 读数 |
 |---|---|
 | lore（主判据） | `https://lore.kernel.org/all/20261207052222.211349-1-xiaqinghuan@mail.ustc.edu.cn/t.mbox.gz` ⇒ **http 200**（第 1 次 404、20 s 后 200，3 597 B）；`/raw` 可取，`Authentication-Results: smtp.subspace.kernel.org … smtp.remote-ip=202.38.64.46` |
-| patchwork | `project=395(bluetooth)` + `submitter` 面查询，3 min 内**仍未出现**（现有最新仍是 12-05 的 v2 ×2）⇒ 记「索引滞后/未入档」，**下一轮 D10 复核**；不用它当判据 |
+| patchwork | **已入档**（发送后 ~25 min 复查）：`project=395(bluetooth)` + `submitter=xiaqinghuan@mail.ustc.edu.cn` ⇒ **id `15060414`、state `new`、date `2026-12-07T05:22:22`**，标题 `[v4] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861 fallback`。（发送后 3 min 首查时尚未出现 = 索引滞后，非投递问题） |
 
 ## 口径决定（记一笔，免得下轮重推）
 
