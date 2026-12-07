@@ -26,20 +26,20 @@ has_all() { local f=$1 desc=$2; shift 2; local re
 # ================= lane a：limbus 剩余三键 =================
 A_REPORT=reports/limbus-keys3-20261205.md
 A_OUT=out/limbus-keys3-20261205
-a_check_report() {
-	local f=$1
-	ne_bytes "$f" 2200 || return 1
-	has_all "$f" "三键齐" 'ro\.build\.fingerprint' || return 1
-	has_all "$f" "flavor" 'ro\.build\.flavor' || return 1
-	has_all "$f" "device 键" 'ro\.product\.device' || return 1
-	has_all "$f" "前置门" 'resolve-activity' || return 1
-	has_all "$f" "hkr 判据" 'Root_Detection' || return 1
-	has_all "$f" "存活" '存活' || return 1
-	has_all "$f" "回滚+sha" '回滚' || return 1
-	has_all "$f" "锁窗" 'device-job|device-lock|设备锁' || return 1
-	has_all "$f" "本轮时间戳" '2026-12-0[56]' || return 1
-	return 0
-}
+# 报告契约改成共用库（scripts/lib-gate-report.sh）；本 lane 口径 = 字节下限 + 9 组 pattern
+source "$REPO/scripts/lib-gate-report.sh"
+GATE_REPORT_MIN=2200
+GATE_REPORT_NEED=(
+	'ro\.build\.fingerprint'
+	'ro\.build\.flavor'
+	'ro\.product\.device'
+	'resolve-activity'
+	'Root_Detection'
+	'存活'
+	'回滚'
+	'device-job|device-lock|设备锁'
+	'2026-12-0[56]'
+)
 lane_a() {
 	echo "== lane a =="
 	local f=$A_REPORT

@@ -28,17 +28,17 @@ has_all() { local f=$1 desc=$2; shift 2; local re
 A_REPORT=reports/trim-20261205.md
 A_TSV=versions/trim-20261205.tsv
 A_ROLLBACK=scripts/trim-20261205-rollback.sh
-a_check_report() { # $1 = report
-	local f=$1
-	ne_bytes "$f" 2000 || return 1
-	has_all "$f" "MANIFEST 口径" 'MANIFEST' || return 1
-	has_all "$f" "前后 du 读数" 'du -sh' || return 1
-	has_all "$f" "回滚" '回滚' || return 1
-	has_all "$f" "门读数" 'check-doc-assets|check-progress-counts|docs-health' || return 1
-	has_all "$f" "没做什么" '没做|未做|不动' || return 1
-	has_all "$f" "本轮时间戳" '2026-12-0[56]' || return 1
-	return 0
-}
+# 报告契约改成共用库（scripts/lib-gate-report.sh）；本 lane 口径 = 字节下限 + 6 组 pattern
+source "$REPO/scripts/lib-gate-report.sh"
+GATE_REPORT_MIN=2000
+GATE_REPORT_NEED=(
+	'MANIFEST'
+	'du -sh'
+	'回滚'
+	'check-doc-assets|check-progress-counts|docs-health'
+	'没做|未做|不动'
+	'2026-12-0[56]'
+)
 # MANIFEST 行契约：<relpath>\t<bytes>\t<sha256>\t<mtime>；relpath 必须在归档根下实存且字节吻合
 a_check_tsv() { # $1 = tsv
 	local f=$1 bad=0 n=0 p b s m ap ab

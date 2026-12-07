@@ -30,10 +30,10 @@ run_selftest() { # $1 = 路径, $2 = 解释器
 
 echo "== C2 · P1 报告契约库 =="
 run_selftest scripts/lib-gate-report.sh bash
-n_def=$(grep -rc 'a_check_report() {' --include='*.sh' .pi/plans 2>/dev/null | awk -F: '{s+=$2} END{print s+0}')
+n_def=$(grep -r 'a_check_report() {' --include='*.sh' .pi/plans 2>/dev/null | grep -v 'gate-b3.sh' | grep -c 'a_check_report() {')
 [ "$n_def" -eq 0 ] && ok "5 处 a_check_report 定义点已改调用（现存定义 = 0）" \
   || bad "仍有 $n_def 处 a_check_report() 定义（应全部改调 scripts/lib-gate-report.sh）"
-n_call=$(grep -rl 'lib-gate-report\.sh' --include='*.sh' .pi/plans 2>/dev/null | wc -l)
+n_call=$(grep -rl 'lib-gate-report\.sh' --include='*.sh' .pi/plans 2>/dev/null | grep -v 'gate-b3.sh' | wc -l)
 [ "$n_call" -ge 5 ] && ok "$n_call 处计划门 source lib-gate-report.sh（≥5）" \
   || bad "source 本库的计划门只有 $n_call 处（期望 ≥5）"
 
@@ -54,12 +54,12 @@ echo "== C2 · P3 台账/外发判据 =="
 run_selftest scripts/mail-ledger-check.py python3
 run_selftest scripts/no-send-claim-check.py python3
 if [ -f versions/mail-ledger-thresholds.tsv ]; then
-  hdr=$(head -1 versions/mail-ledger-thresholds.tsv)
+  hdr=$(grep -v '^#' versions/mail-ledger-thresholds.tsv | grep -v '^[[:space:]]*$' | head -1)
   case "$hdr" in
     scope*metric*op*limit*evidence*) ok "mail-ledger-thresholds.tsv 表头合规" ;;
     *) bad "mail-ledger-thresholds.tsv 表头不符（$hdr）" ;;
   esac
-  rows=$(( $(grep -c '' versions/mail-ledger-thresholds.tsv) - 1 ))
+  rows=$(( $(grep -v '^#' versions/mail-ledger-thresholds.tsv | grep -vc '^[[:space:]]*$') - 1 ))
   [ "$rows" -ge 3 ] && ok "阈值表数据行 $rows ≥ 3" || bad "阈值表数据行 $rows < 3"
 else
   bad "versions/mail-ledger-thresholds.tsv 缺失"

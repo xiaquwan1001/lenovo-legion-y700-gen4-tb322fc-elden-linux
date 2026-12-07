@@ -1,39 +1,28 @@
 #!/usr/bin/env python3
-"""多重集行保持校验：基线每一行都必须在「新 D10.md ∪ 下沉归档件」里按出现次数找回。
+"""薄壳：文档下沉多重集回找（旧 CLI `<baseline> <current> <sink>...` 原样转发）。
 
-用法：python3 checks/lines_kept.py <baseline> <new.md> <archive.md> [<archive2.md> ...]
-退出码：0 = 全部行按多重集找回；1 = 有行丢失/次数不足（打印前 10 条）
+真值脚本 = `scripts/doc-sink-verify.py`（本仓唯一实现）。2026-12-08 仓库重整批次 3 lane P2
+把 4 份 plan-local `lines_kept.py`（原 3 份同 md5 + 1 份不同口径）收成同一份薄壳：
+判据改动只改真值件，这里不再持有任何比较逻辑。用法/退出码见真值件 `--help`。
 """
-import collections
+import os
+import subprocess
 import sys
 
-
-def counts(path):
-    c = collections.Counter()
-    with open(path, encoding='utf-8') as f:
-        for line in f.read().split('\n'):
-            c[line] += 1
-    return c
+HERE = os.path.dirname(os.path.abspath(__file__))
+VERIFY = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..',
+                                     'scripts', 'doc-sink-verify.py'))
 
 
 def main(argv):
-    if len(argv) < 4:
+    if len(argv) < 3:
         print('用法：lines_kept.py <baseline> <new.md> <archive.md> [...]', file=sys.stderr)
         return 2
-    base = counts(argv[1])
-    got = collections.Counter()
-    for p in argv[2:]:
-        got.update(counts(p))
-    missing = []
-    for line, n in base.items():
-        if got[line] < n:
-            missing.append((line, n, got[line]))
-    print('baseline lines=%d distinct=%d | union distinct=%d | missing=%d'
-          % (sum(base.values()), len(base), len(got), len(missing)))
-    for line, n, g in missing[:10]:
-        print('  MISSING need=%d got=%d: %r' % (n, g, line[:160]))
-    return 0 if not missing else 1
+    if not os.path.isfile(VERIFY):
+        print('缺真值件 %s' % VERIFY, file=sys.stderr)
+        return 2
+    return subprocess.call([sys.executable, VERIFY] + list(argv))
 
 
 if __name__ == '__main__':
-    sys.exit(main(sys.argv))
+    sys.exit(main(sys.argv[1:]))

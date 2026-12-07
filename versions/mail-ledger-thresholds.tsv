@@ -1,0 +1,31 @@
+# versions/mail-ledger-thresholds.tsv — 通信台账阈值表的唯一真值（判据 = scripts/mail-ledger-check.py，门 = scripts/doctor/59-mail-ledger.sh）
+#
+# 为什么有这张表（2026-12-08 仓库重整，reports/reorg-gates-20261208.md §1.2 ⑧）：
+#   「bot-review 未核 N / 未投递 M 读数必须达到某轮阈值」这条判据，此前被第三十七 / 第三十九 /
+#   第二十九轮三份 gate 各硬编码一遍（未核 ≤13 / 未投递 ≥17、未核 0 / 未投递 24、已修系列 ≥3）。
+#   轮次一归档这些阈值就随计划进 archive，口径散落、没人能一条命令复核。本表把阈值搬出来：
+#   改阈值 = 改本表，不改代码；代码只做「从报告抽读数 → 按 op 比对」。
+#
+# 列：scope<TAB>metric<TAB>op<TAB>limit<TAB>evidence
+#   scope    = 判据归属的轮次（本表用 rNN 短名；报告文件名里带轮次号，人工对得上）
+#   metric   = 被检读数，取值 未核 / 未投递 / 系列 / rc（抽取口径见 scripts/mail-ledger-check.py 头注释）
+#   op       = le（每个读数 ≤ limit）/ ge（每个读数 ≥ limit）/ eq（每个读数 == limit，rc 只能用 eq）
+#   limit    = 整数阈值
+#   evidence = 这条阈值的可复现出处（文件:行 + 原文口径）。空 = 拍脑袋，判据脚本直接判表坏。
+#
+# 读数口径（机械）：
+#   * 未核 / 未投递 / 系列 只认**紧贴**指标名的数字（`未核 0`、`**未核 0**`），markdown 表格里
+#     「| **未核** | **1** |」这种分列读数不认（列顺序不可机械判定）。一个指标抽到多个读数时
+#     **全部**参与比对，任一违约即红（报告同时引用基线与改后读数时宁可误红，不许挑有利的凑绿）。
+#   * rc 取报告里**最后一处**（当前读数在结论段，前文的 rc 多是历史对照/探针）。
+#   * 某 scope 一行读数都抽不到 ⇒ 「缺读数」判红（缺读数 ≠ 达标）。
+#   * 第三十七轮 G5 那条「--no-sent-records 下未投递 ≥16」不单列：它与 G3a 同源同一份报告、
+#     报告里不可区分（是同一门第二次运行的对照读数），单列会让抽取歧义。
+#
+scope	metric	op	limit	evidence
+r37	未核	le	13	.pi/plans/2026-12-06-第三十七轮/gate.sh:56（G3b `[ "$n_unv" -le 13 ]`）；口径推导 reports/bot-review-undelivered-r37-20261206.md:125「未核 = 21 − 8 = 13」
+r37	未投递	ge	17	.pi/plans/2026-12-06-第三十七轮/gate.sh:55（G3a `[ "$n_und" -ge 17 ]`）；口径推导 reports/bot-review-undelivered-r37-20261206.md:124「未投递上限 = 10 + 7 = 17」
+r39	未核	le	0	.pi/plans/2026-12-07-第三十九轮-T111收口-上机回归-门禁拆分/gates/_common.sh:22（A1 要求报告含「未核 0」）；读数 reports/t111-close-r39-20261207.md:17
+r39	未投递	ge	24	.pi/plans/2026-12-07-第三十九轮-T111收口-上机回归-门禁拆分/gates/_common.sh:22（A1 要求报告含「未投递 24」）；读数 reports/t111-close-r39-20261207.md:67
+r39	rc	eq	0	.pi/plans/2026-12-07-第三十九轮-T111收口-上机回归-门禁拆分/gates/_common.sh:43（S1 全树 --offline 必须 rc=0）；报告末处读数 reports/t111-close-r39-20261207.md:56「期望 未核 0 / rc=0」
+r29	系列	ge	3	archive/2026-12-plans-rounds/2026-12-06-第二十九轮-通信收尾-精简二刀-supervisor复现/gate.sh:24（lane a 的 a2：`[ "$n" -ge 3 ]` 已修系列 ≥3）；原读数来自 out/mail-close-r29/send-targets.tsv 的 Y 行数（报告 reports/mail-comm-close-r29-20261206.md:18 汇总为「13 行：9 Y + 4 复核无改动的 N」）

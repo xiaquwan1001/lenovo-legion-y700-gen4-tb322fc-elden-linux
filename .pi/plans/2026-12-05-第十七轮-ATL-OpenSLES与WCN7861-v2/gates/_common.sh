@@ -25,19 +25,19 @@ has_all() { local f=$1 desc=$2; shift 2; local re
 
 # ================= lane a：ATL T107 OpenSLES =================
 A_REPORT=reports/atl-opensles-20261205.md
-a_check_report() { # $1 = report
-	local f=$1
-	ne_bytes "$f" 1500 || return 1
-	has_all "$f" "OpenSLES 面" 'OpenSLES|slCreateEngine' || return 1
-	has_all "$f" "挂载方式" 'LD_PRELOAD|cfg\.d' || return 1
-	has_all "$f" "tunnel 读数" 'tunnel|ndk_sample_endless_tunnel' || return 1
-	has_all "$f" "不回归" 'gles3jni' || return 1
-	has_all "$f" "--net 语义" '\-\-net' || return 1
-	has_all "$f" "沙箱矩阵" '矩阵|matrix' || return 1
-	has_all "$f" "回滚" '回滚' || return 1
-	has_all "$f" "本轮时间戳" '2026-12-0[45]' || return 1
-	return 0
-}
+# 报告契约改成共用库（scripts/lib-gate-report.sh）；本 lane 口径 = 字节下限 + 8 组 pattern
+source "$REPO/scripts/lib-gate-report.sh"
+GATE_REPORT_MIN=1500
+GATE_REPORT_NEED=(
+	'OpenSLES|slCreateEngine'
+	'LD_PRELOAD|cfg\.d'
+	'tunnel|ndk_sample_endless_tunnel'
+	'gles3jni'
+	'\-\-net'
+	'矩阵|matrix'
+	'回滚'
+	'2026-12-0[45]'
+)
 lane_a() {
 	echo "== lane a =="
 	local s=scripts/atl-opensles-shim.sh m=scripts/atl-sandbox-matrix.sh f=$A_REPORT

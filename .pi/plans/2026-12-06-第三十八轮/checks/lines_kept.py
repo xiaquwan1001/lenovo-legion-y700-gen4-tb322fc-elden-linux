@@ -1,22 +1,28 @@
 #!/usr/bin/env python3
-"""门禁辅助：多重集行保持校验（基线每一行都必须在 新文件 ∪ 归档 中按出现次数找回）。"""
-import collections, sys
+"""薄壳：文档下沉多重集回找（旧 CLI `<baseline> <current> <sink>...` 原样转发）。
 
-base, live, arch = sys.argv[1:4]
+真值脚本 = `scripts/doc-sink-verify.py`（本仓唯一实现）。2026-12-08 仓库重整批次 3 lane P2
+把 4 份 plan-local `lines_kept.py`（原 3 份同 md5 + 1 份不同口径）收成同一份薄壳：
+判据改动只改真值件，这里不再持有任何比较逻辑。用法/退出码见真值件 `--help`。
+"""
+import os
+import subprocess
+import sys
 
-def lines(p):
-    try:
-        with open(p, encoding='utf-8') as f:
-            return f.read().splitlines()
-    except FileNotFoundError:
-        return []
+HERE = os.path.dirname(os.path.abspath(__file__))
+VERIFY = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..',
+                                     'scripts', 'doc-sink-verify.py'))
 
-b = collections.Counter(lines(base))
-have = collections.Counter(lines(live)) + collections.Counter(lines(arch))
-missing = b - have
-if missing:
-    print("丢失/改写了 %d 行（示例 8 条）：" % sum(missing.values()))
-    for ln, cnt in list(missing.items())[:8]:
-        print("  x%d | %s" % (cnt, ln[:110]))
-    sys.exit(1)
-print("行多重集校验通过：基线 %d 行全部在 新§7∪归档 中按次数找回" % sum(b.values()))
+
+def main(argv):
+    if len(argv) < 3:
+        print('用法：lines_kept.py <baseline> <new.md> <archive.md> [...]', file=sys.stderr)
+        return 2
+    if not os.path.isfile(VERIFY):
+        print('缺真值件 %s' % VERIFY, file=sys.stderr)
+        return 2
+    return subprocess.call([sys.executable, VERIFY] + list(argv))
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

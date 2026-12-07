@@ -31,18 +31,18 @@ has_all() { # has_all <file> <desc> <regex>...
 }
 
 # ================= lane a：D10 常设通信（只读） =================
-a_check_report() { # $1 = report path；X 阴性对照复用
-	local f=$1
-	ne_bytes "$f" 1800 || return 1
-	has_all "$f" "凭据来源" 'tokens\.env' || return 1
-	has_all "$f" "GitLab/GitHub API 证据" 'salsa\.debian\.org|api\.github\.com|gitlab\.(gnome|com)' || return 1
-	has_all "$f" "邮箱面" 'INBOX|imap|IMAP|mailctl' || return 1
-	has_all "$f" "窗口起止" '窗[ 起止]|窗口' || return 1
-	has_all "$f" "人类回帖计数" '人类|human' || return 1
-	has_all "$f" "本轮时间戳" '2026-12-0[45]' || return 1
-	has_all "$f" "零外发声明" '零外发|未外发|不外发' || return 1
-	return 0
-}
+# 报告契约改成共用库（scripts/lib-gate-report.sh）；本 lane 口径 = 字节下限 + 7 组 pattern
+source "$REPO/scripts/lib-gate-report.sh"
+GATE_REPORT_MIN=1800
+GATE_REPORT_NEED=(
+	'tokens\.env'
+	'salsa\.debian\.org|api\.github\.com|gitlab\.(gnome|com)'
+	'INBOX|imap|IMAP|mailctl'
+	'窗[ 起止]|窗口'
+	'人类|human'
+	'2026-12-0[45]'
+	'零外发|未外发|不外发'
+)
 lane_a() {
 	echo "== lane a =="
 	local f=reports/d10-monitor-20261205-b.md

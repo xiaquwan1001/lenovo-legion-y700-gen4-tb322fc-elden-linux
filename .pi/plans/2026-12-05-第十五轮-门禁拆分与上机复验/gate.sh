@@ -25,18 +25,17 @@ esac
 
 # ---------- lane a：D10 常设通信（tokens.env 直用） ----------
 A_REPORT=reports/d10-monitor-20261205.md
-a_check_report() { # $1 = report path；X 阴性对照复用
-  local f=$1
-  [ -s "$f" ] || { echo "report missing/empty"; return 1; }
-  [ "$(wc -c <"$f")" -ge 1800 ] || { echo "report too small: $(wc -c <"$f") B < 1800"; return 1; }
-  grep -q 'tokens\.env' "$f" || { echo "缺凭据来源（tokens.env）"; return 1; }
-  grep -qE 'salsa\.debian\.org|api\.github\.com|gitlab\.(gnome|com)' "$f" || { echo "缺 GitLab/GitHub API 证据"; return 1; }
-  grep -qE 'INBOX|imap|IMAP|mailctl' "$f" || { echo "缺邮箱面"; return 1; }
-  grep -qE '窗[ 起止]|窗口' "$f" || { echo "缺窗口起止"; return 1; }
-  grep -qE '人类|human' "$f" || { echo "缺人类回帖计数/判定"; return 1; }
-  grep -qE '2026-12-0[45]' "$f" || { echo "缺本轮时间戳"; return 1; }
-  return 0
-}
+# 报告契约改成共用库（scripts/lib-gate-report.sh）；本 lane 口径 = 字节下限 + 6 组 pattern
+source "$REPO/scripts/lib-gate-report.sh"
+GATE_REPORT_MIN=1800
+GATE_REPORT_NEED=(
+  'tokens\.env'
+  'salsa\.debian\.org|api\.github\.com|gitlab\.(gnome|com)'
+  'INBOX|imap|IMAP|mailctl'
+  '窗[ 起止]|窗口'
+  '人类|human'
+  '2026-12-0[45]'
+)
 lane_a() {
   echo "== lane a =="
   if a_check_report "$A_REPORT"; then ok "A1 报告结构与四面证据（$(wc -c <"$A_REPORT") B）"; else fail "A1 $(a_check_report "$A_REPORT")"; fi
