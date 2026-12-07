@@ -6,7 +6,7 @@
   每一步的现象都指向下一层（像内核坏 / 像屏坏 / 像源坏），真因都在上一层。修复被固化在
   `scripts/deploy-desktop-shell.sh` + `RUNBOOK-BRINGUP/ZERO-TO-DESKTOP.md` 两处，
   但这两处与 PITFALLS 之间**没有任何机器校验**：
-    · 有人从 `PKGS` 里删掉 `udev` / `phosh-osk-stub` ⇒ 设备侧 `--check` 仍会跑，
+    · 有人从 `PKGS` 里删掉 `udev` / `phosh-osk-stevia` ⇒ 设备侧 `--check` 仍会跑，
       但「缺少的那一项」本身不再被检查（udev 一度就只写在注释里，不在 PKGS）；
     · 有人改 `time-sync.sh` 去掉 `stop chronyd` 或 HTTP Date 兜底 ⇒ 冷起时钟回不来；
     · 有人重排 RUNBOOK 的 S 步 ⇒ 溯源表里的步号指向空。
@@ -15,7 +15,7 @@
   A 链件在且语法过：deploy-desktop-shell.sh（bash -n）/ time-sync.sh / ZERO-TO-DESKTOP.md
   B 每个静默失败坑在**可执行件**里有对应判据锚点（不是只在注释里提一句）
   C PITFALLS 索引里有 #681–#685，且 RUNBOOK S1–S12 连续、每步都有判据
-  D 反作弊自检：把 `udev` / `phosh-osk-stub` 从 PKGS 副本里删掉，本节**必须** FAIL
+  D 反作弊自检：把 `udev` / `phosh-osk-stevia` 从 PKGS 副本里删掉，本节**必须** FAIL
     （门自己空转 = 比没有门更糟，口径同 §18/§19/§20）
 
 用法：
@@ -78,7 +78,7 @@ def packages(text):
 # 包 → 为什么必须有（坑号）。删掉任何一个都是「静默失败回来」。
 PKG_REQUIRED = [
     ('udev', '#681 模块零自动加载 ⇒ DPU 聚合永不 bind'),
-    ('phosh-osk-stub', '#682 缺 sm.puri.OSK0 ⇒ gnome-session-failed + 黑底转圈'),
+    ('phosh-osk-stevia', '#682 缺 OSK 会话总线 ⇒ gnome-session-failed + 黑底转圈（0.59 起包名 stub→stevia）'),
     ('libglib2.0-bin', 'gsettings 缺失 ⇒ gnome-session 环境探测报错'),
     ('phoc', '合成器本体'), ('phosh', 'shell 本体'),
     ('greetd', '显示管理器；无它 shell 不会起'), ('seatd', 'LIBSEAT_BACKEND=seatd 后端'),
@@ -101,7 +101,7 @@ ANCHORS = [
     ('#681', SCRIPT, 'systemd-udevd', '服务状态判据（不是「装了就行」）'),
     ('#681', SCRIPT, '/dev/dri/card0', '显示链结果判据'),
     ('#681', SCRIPT, 'aggregate not bound', 'DPU 聚合判据'),
-    ('#682', SCRIPT, 'phosh-osk-stub', '会话必需组件'),
+    ('#682', SCRIPT, 'phosh-osk-stevia', '会话必需组件（0.59 起包名 stub→stevia）'),
     ('#683', SCRIPT, 'elden-soft-render', 'Mesa 不认 GPU 时的软合成开关'),
     ('#683', RUNBOOK, 'trixie-backports', '硬件渲染档（Mesa 26.1.6）'),
     ('#684', TSYNC, 'systemctl stop chronyd', '先停服务再 chronyd -q'),
@@ -148,7 +148,7 @@ def check_static():
             ' '.join(missing),
             '；'.join('%s=%s' % (p, why) for p, why in PKG_REQUIRED if p in missing)))
     else:
-        ok('PKGS 含全部 %d 个必需包（udev/phosh-osk-stub 等）' % len(PKG_REQUIRED))
+        ok('PKGS 含全部 %d 个必需包（udev/phosh-osk-stevia 等）' % len(PKG_REQUIRED))
     # B2 非包资产锚点（2026-11-21）：重建根丢的是「资产」不是「包」——T9 采样器（脚本+timer+/var/lib/elden）
     # 在 11-19 重建后整个消失，而设备上"没有数据"会被读成"还没到下结论的时候"。
     # 这里钉住 deploy 脚本里的 §12 与两枚手写单元的落点，删掉任一处即 FAIL。
@@ -263,7 +263,7 @@ def run_gate(root):
 
 
 def selftest():
-    """合成副本：删掉 PKGS 里的 udev / phosh-osk-stub，本门必须 FAIL。"""
+    """合成副本：删掉 PKGS 里的 udev / phosh-osk-stevia，本门必须 FAIL。"""
     print('\n== 22-selftest 反作弊（删包 / 抽判据 / 断步号必被抓） ==')
     tmp = tempfile.mkdtemp(prefix='desk-chain-st.')
     try:
@@ -297,7 +297,7 @@ def selftest():
             return 1
         bad_count = 0
         cases = [('udev', '删 udev'),
-                 ('phosh-osk-stub', '删 phosh-osk-stub')]
+                 ('phosh-osk-stevia', '删 phosh-osk-stevia')]
         for pkg, label in cases:
             mutated = drop_from_pkgs(good, pkg)
             if mutated == good:

@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1249
+- 报告总数：1250
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -210,6 +210,7 @@
 | `d13` | 1 | `d13-gesture-leniency-20261128.md` |
 | `d14` | 1 | `d14-reverse-wiring-20261128.md` |
 | `daily` | 1 | `daily-linux-deploy-20261122.md` |
+| `deploy` | 1 | `deploy-gate-expectations-r46-20261207.md` |
 | `determinism` | 1 | `determinism-gap-and-q28-plan-20261023.md` |
 | `dispcc` | 1 | `dispcc-battmgr-20261028.md` |
 | `distro` | 1 | `distro-upstream-feasibility-20261121.md` |
@@ -2059,6 +2060,10 @@
 ## `daily`（1）
 
 - `daily-linux-deploy-20261122.md` — 设备进入「日常 Linux」的部署件与工具（主机侧改造 + 清单）
+
+## `deploy`（1）
+
+- `deploy-gate-expectations-r46-20261207.md` — deploy 门期望值对齐设备现态（OSK 包名 / pms 版本允许集）— 第四十六轮 lane a（2026-12-07）
 
 ## `determinism`（1）
 

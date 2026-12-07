@@ -19,7 +19,7 @@
 #   TAB=root@192.168.7.1 scripts/deploy-desktop-shell.sh
 #
 # 判据（--check 退出码 0 = 已达标）：
-#   a) 包齐：udev phosh phoc greetd seatd gnome-session-bin phosh-osk-stub libglib2.0-bin
+#   a) 包齐：udev phosh phoc greetd seatd gnome-session-bin phosh-osk-stevia libglib2.0-bin
 #      gnome-settings-daemon upower dbus-x11 xwayland（2026-11-30 加，PITFALLS #787）
 #   a2) systemd-udevd = active + /dev/dri/card0 + /dev/fb0 + DPU 聚合 bound（PITFALLS #681：
 #      装有 udev 但服务没起来 = 零模块加载，症状与「显示链坏」无法区分）
@@ -32,7 +32,7 @@
 #      + `SubState=running` 且 `NRestarts=0` + 本 boot 无 `Could not attach to FastRPC node`（PITFALLS #772/#773）
 #
 # 回归门：scripts/doctor/22-desktop-chain.py（check-doctor §22）静态校验「包集/服务/坑号/手册步」
-#   四者不漂移——例如有人从 PKGS 里删掉 udev 或 phosh-osk-stub，§22 立刻 FAIL。
+#   四者不漂移——例如有人从 PKGS 里删掉 udev 或 phosh-osk-stevia，§22 立刻 FAIL。
 #
 # 纪律：设备访问走 scripts/lib-device-lock.sh（device_lock_acquire，见下方 MODE 解析后）；
 #       apt 只装不升级；不动机器人内核/引导。
@@ -56,7 +56,9 @@ put_file() { # put_file <src> <dst> <mode> [owner]
 }
 SESS_USER=$ROOT/packaging/elden-userland/files/usr/local/sbin/elden-session-user
 ENSURE_USER=$ROOT/rootfs/debian/ensure-desktop-user.sh
-PKGS="udev phosh phoc greetd seatd gnome-session-bin phosh-osk-stub libglib2.0-bin gnome-settings-daemon upower dbus-x11 xwayland" # xwayland: 2026-11-30 加入（PITFALLS #787：自编 phoc 的 Xwayland 基线依赖，不该靠临时装）
+PKGS="udev phosh phoc greetd seatd gnome-session-bin phosh-osk-stevia libglib2.0-bin gnome-settings-daemon upower dbus-x11 xwayland" # xwayland: 2026-11-30 加入（PITFALLS #787：自编 phoc 的 Xwayland 基线依赖，不该靠临时装）
+# 2026-12-07：OSK 件 phosh-osk-stub → phosh-osk-stevia（phosh 0.59 栈改名；#682 的事故语义不变 =
+# 「没有 OSK 会话总线必黑底转圈」，设备现态 `phosh-osk-stevia 0.59.0-1`，`phosh-osk-stub` 不在位）
 MODE=run
 case "${1:-}" in
 	--check) MODE=check ;;
@@ -1238,7 +1240,7 @@ if [ -f "$KBD_SRC" ] && [ -f "$KBD_DESK_SRC" ]; then
 	fi
 fi
 
-echo "== 24) 移动设置（phosh-mobile-settings 0.55.0-elden1，T78：震动强度 UI 的唯一系统入口）=="
+echo "== 24) 移动设置（phosh-mobile-settings：允许集 0.55.0-elden1 / 官方 0.59.0-1，T78：震动强度 UI 的唯一系统入口）=="
 #   为什么是 0.55 而不是 0.59：pms 0.56+ 要求 gtk4>=4.22 / libadwaita>=1.9，trixie 只有 4.18.6/1.7.6，
 #   且 0.59 用了 `AdwSidebar`/`GtkSvg`/`adw_view_stack_page_set_section_title` 等真 API（不是版本门误报）⇒
 #   0.55.0 是最后一个与设备栈完全对齐的上游版本；它的 Feedback 面板与 0.59 是同一个
@@ -1246,6 +1248,16 @@ echo "== 24) 移动设置（phosh-mobile-settings 0.55.0-elden1，T78：震动�
 #   0.46（trixie 仓库版）**不可用**：绑 `sm.puri.phosh.plugins`，而 phosh 0.59 已改名 `mobi.phosh.shell.plugins` ⇒ 启动即 GLib-GIO-ERROR。
 PMS_DEB=$ROOT/out/pms-0.55.0-elden1/phosh-mobile-settings_0.55.0-elden1_arm64.deb
 PMS_VER=0.55.0-elden1
+# 2026-12-07（第四十六轮）：允许集而非单值 —— 设备 2026-12 已随 phosh 栈对齐到**发行版官方包**
+# `phosh-mobile-settings 0.59.0-1`（T88 裁决：长期基线 = 对齐发行版全量包）；只认自编 0.55.0-elden1
+# 会让每日门永久假红（实测 --check MISS）。0.46（trixie 仓库版）仍不许：见上方注释的 plugins 前缀改名。
+PMS_VER_OK="0.55.0-elden1 0.59.0-1"
+pms_ver_ok() { # pms_ver_ok <dpkg Version> ⇒ 0 = 允许集内
+	case " $PMS_VER_OK " in
+		*" ${1:-} "*) [ -n "${1:-}" ] && return 0 ;;
+	esac
+	return 1
+}
 if [ -f "$PMS_DEB" ]; then
 	_pv=$("${SSH[@]}" "dpkg-query -W -f='\${Version}' phosh-mobile-settings 2>/dev/null" || true)
 	_pb=$("${SSH[@]}" "test -x /usr/bin/phosh-mobile-settings && echo yes" || true)
@@ -1254,22 +1266,22 @@ if [ -f "$PMS_DEB" ]; then
 	_ph=$("${SSH[@]}" "strings /usr/bin/phosh-mobile-settings 2>/dev/null | grep -c max-haptic-strength" || true)
 	_pk=$("${SSH[@]}" "gsettings list-keys org.sigxcpu.feedbackd 2>/dev/null | grep -cx max-haptic-strength" || true)
 	if [ "$MODE" = check ]; then
-		[ "$_pv" = "$PMS_VER" ] && ok "phosh-mobile-settings 版本 = $PMS_VER" \
-			|| no "phosh-mobile-settings 版本 ${_pv:-未装}（期望 $PMS_VER）⇒ 重跑本脚本"
+		pms_ver_ok "$_pv" && ok "phosh-mobile-settings 版本 = $_pv（允许集：$PMS_VER_OK）" \
+			|| no "phosh-mobile-settings 版本 ${_pv:-未装}（期望 $PMS_VER_OK）⇒ 重跑本脚本"
 		[ "$_pb" = yes ] && ok "二进制 /usr/bin/phosh-mobile-settings 在位" || no "/usr/bin/phosh-mobile-settings 缺"
 		[ "$_pd" = yes ] && ok "应用网格入口 mobi.phosh.MobileSettings.desktop 在位" || no "MobileSettings.desktop 缺（应用网格看不到「移动设置」）"
 		[ "$_pg" = yes ] && ok "gschema 件 mobi.phosh.MobileSettings 在位" || no "gschema 件缺（启动会 GLib-GIO-ERROR）"
 		case "$_ph" in ''|0) no "二进制里 grep max-haptic-strength = ${_ph:-0}（Feedback 面板写入路径丢）";; *) ok "二进制含 max-haptic-strength（$_ph 处）";; esac
 		case "$_pk" in ''|0) no "gsettings 缺 org.sigxcpu.feedbackd max-haptic-strength（feedbackd 降级/未装）";; *) ok "gsettings 有 max-haptic-strength 键";; esac
 	else
-		if [ "$_pv" != "$PMS_VER" ]; then
+		if ! pms_ver_ok "$_pv"; then
 			"${SCP[@]}" "$PMS_DEB" "$TAB:/tmp/pms-elden.deb" \
 				&& "${SSH[@]}" "dpkg -i /tmp/pms-elden.deb >/tmp/pms-install.log 2>&1 || apt-get -y -f install >>/tmp/pms-install.log 2>&1; glib-compile-schemas /usr/share/glib-2.0/schemas >/dev/null 2>&1; update-desktop-database /usr/share/applications >/dev/null 2>&1; rm -f /tmp/pms-elden.deb" \
 				&& fix "已装 phosh-mobile-settings $PMS_VER" \
 				|| no "装 pms 失败（看设备 /tmp/pms-install.log；回退 = apt-get remove phosh-mobile-settings）"
 			_pv=$("${SSH[@]}" "dpkg-query -W -f='\${Version}' phosh-mobile-settings 2>/dev/null" || true)
 		fi
-		[ "$_pv" = "$PMS_VER" ] && ok "装完版本 = $PMS_VER" || no "装完版本仍为 ${_pv:-缺}"
+		pms_ver_ok "$_pv" && ok "装完版本 = $_pv（允许集：$PMS_VER_OK）" || no "装完版本仍为 ${_pv:-缺}（期望 $PMS_VER_OK）"
 	fi
 	# 会话用户能看到它（Desktop 文件权限/前缀不是 root-only）；UI 是否真显示只能人眼（Screenshot 判据见 T78）
 	# 注：上游 .desktop 的 `OnlyShowIn=Phosh;` 会被 desktop-file-validate 判「unregistered value」——那是上游用私有值，
