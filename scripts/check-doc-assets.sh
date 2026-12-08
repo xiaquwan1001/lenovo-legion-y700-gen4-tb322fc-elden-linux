@@ -46,6 +46,9 @@ default_files() {
 	# 2026-12-08 仓库重整 C4：已封账 T##/D## 正文下沉件（正文离开 TASKS/next|dim 后，
 	# 资产路径不能因此失去校验面；ALL sessions 里另有 48 处历史死指针，故只收这一个新件）。
 	[ -f TASKS/sessions/2026-12-08-已封账T-D文下沉.md ] && printf '%s\n' TASKS/sessions/2026-12-08-已封账T-D文下沉.md
+	# 2026-12-08 仓库重整批次 4 lane A：`INDEX.md` 头部 21 段轮次日志 + `TASKS/NEXT.md` §4.0a 一行的
+	# 行内叙事下沉件（正文离开 INDEX/NEXT 后，其资产路径不能因此失去校验面）。
+	[ -f TASKS/sessions/2026-12-08-INDEX轮次日志下沉.md ] && printf '%s\n' TASKS/sessions/2026-12-08-INDEX轮次日志下沉.md
 }
 
 if [ "${1:-}" = "--list" ]; then

@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1307
+- 报告总数：1312
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -22,15 +22,16 @@
 | `device` | 21 | `device-net-dns-r63-20261208.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
+| `doc` | 19 | `doc-drift4-20261208.md` |
 | `mail` | 19 | `mail-style-audit-20261208.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
-| `doc` | 18 | `doc-trim6-20261207.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `bot` | 14 | `bot-review-class-c-r37-20261206.md` |
 | `d10` | 14 | `d10-monitor-r40-20261207.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
+| `repo` | 12 | `repo-slim-exec-20261208.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `osk` | 10 | `osk-ui-path-and-candidates-20261203.md` |
 | `t84` | 10 | `t84-guido-r59-fork-corrupt-20261208.md` |
@@ -40,7 +41,6 @@
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
 | `nt36536` | 9 | `nt36536-patch7-hotplug-20261202.md` |
-| `repo` | 9 | `repo-slim-exec-20261208.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `stevia` | 9 | `stevia-059-rebase-build-20261203.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
@@ -192,6 +192,7 @@
 | `autonomous` | 1 | `autonomous-test-cycle-20261125.md` |
 | `b1` | 1 | `b1-csiphy-recheck-20261113.md` |
 | `b2` | 1 | `b2-camss-0003-recheck-20261113.md` |
+| `backlog` | 1 | `backlog-inventory-20261208.md` |
 | `backup` | 1 | `backup-triage-20261118.md` |
 | `beacon` | 1 | `beacon-recheck-20261110.md` |
 | `best` | 1 | `best-state-and-gap-20261122.md` |
@@ -819,6 +820,28 @@
 - `gunyah-vmm-first-attempt-20261024.md` — Gunyah VMM 第一步（2026-10-24 深夜）：用户态 harness 打通到 `VM_INIT`，RM 返回 **IRQ_INUSE(0x10)**
 - `gunyah-roadmap-20261021.md` — Gunyah 虚拟化线（拓展项）资产盘点 + 事实核查 + 分阶段规划
 
+## `doc`（19）
+
+- `doc-drift4-20261208.md` — 现态更正审计（批次 4 · lane C，2026-12-08，只读）
+- `doc-trim6-20261207.md` — 文档下沉第 6 刀（2026-12-07，第四十轮 lane b）——`TASKS/dim/D10.md` 早期轮次读数
+- `doc-trim7-20261207.md` — 文档下沉第 7 刀：`TASKS/NEXT.md` §4.0a 已收口长行（2026-12-07，第四十一轮 lane d）
+- `doc-trim8-20261207.md` — 文档下沉第 8 刀：`TASKS/dim/D10.md` 早期读数表行（2026-12-07，第四十三轮 lane a）
+- `doc-trim5-20261206.md` — doc-trim5（2026-12-06 第三十八轮 lane DOC）— `TASKS/UPSTREAM.md` §7 一次性增量叙事逐字下沉
+- `doc-verify-t106-r36-20261206.md` — 文档核实 + 精简（第三十六轮 lane：T106 Mobian CI 复核 + `TASKS/next/README.md` 索引去漂移）
+- `doc-trim4-20261205.md` — doc-trim4（2026-12-05 第二十六轮 lane b）— 12-05 轮次叙事从 `INDEX.md` §0 / `TASKS/NEXT.md` §4 逐字下沉
+- `doc-verify-20261205.md` — 文档核实报告 — 2026-12-05 第十八轮 lane b（只读）
+- `doc-health-list-20261130.md` — 文档/工具卫生清单 — 2026-11-30（只读巡检；**只出清单，未改任何其它文件**）
+- `doc-audit-night-20261121.md` — 文档与踩坑精简（D6 lane）— 死指针 / 重复段 / 索引漂移 — 2026-11-21 夜
+- `doc-reality-audit-20261121.md` — 文档「与进度脱节」核实 + 收敛 — 2026-11-21
+- `doc-slim-plan-20261118.md` — 文档精简方案（只出方案，未改任何 SSOT；2026-11-18）
+- `doc-hygiene-20261117.md` — 文档/工具/工件卫生清理报告 (2026-11-17)
+- `doc-dedup-audit-20261112.md` — 文档重复描述（SSOT 违例）审计 — 2026-11-12
+- `doc-ime-scope-audit-20261111.md` — 文档口径核实：IME / 中文输入 真实进度与剩余动作（2026-11-11）
+- `doc-todo-20261111.md` — 文档整理待办分析（任务 D，2026-11-11，只读）
+- `doc-slim-20261102.md` — 文档精简 / 清理 / 修正审计（2026-11-02，只出报告，不改正文）
+- `doc-trim-20261102.md` — 文档精简执行报告（2026-11-02，搬家类 P2 + 剩余 P1 落地）
+- `doc-mail-audit-20261101.md` — 文档一致性审计 + 邮件分诊（2026-11-01，只读 lane）
+
 ## `mail`（19）
 
 - `mail-style-audit-20261208.md` — 2026-12-01..12-08 已发出邮件风格回审
@@ -862,27 +885,6 @@
 - `phosh-replies-20261128.md` — phosh/gmobile 三封维护者回复处置 + 协议层讨论起头（2026-11-28）
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
-
-## `doc`（18）
-
-- `doc-trim6-20261207.md` — 文档下沉第 6 刀（2026-12-07，第四十轮 lane b）——`TASKS/dim/D10.md` 早期轮次读数
-- `doc-trim7-20261207.md` — 文档下沉第 7 刀：`TASKS/NEXT.md` §4.0a 已收口长行（2026-12-07，第四十一轮 lane d）
-- `doc-trim8-20261207.md` — 文档下沉第 8 刀：`TASKS/dim/D10.md` 早期读数表行（2026-12-07，第四十三轮 lane a）
-- `doc-trim5-20261206.md` — doc-trim5（2026-12-06 第三十八轮 lane DOC）— `TASKS/UPSTREAM.md` §7 一次性增量叙事逐字下沉
-- `doc-verify-t106-r36-20261206.md` — 文档核实 + 精简（第三十六轮 lane：T106 Mobian CI 复核 + `TASKS/next/README.md` 索引去漂移）
-- `doc-trim4-20261205.md` — doc-trim4（2026-12-05 第二十六轮 lane b）— 12-05 轮次叙事从 `INDEX.md` §0 / `TASKS/NEXT.md` §4 逐字下沉
-- `doc-verify-20261205.md` — 文档核实报告 — 2026-12-05 第十八轮 lane b（只读）
-- `doc-health-list-20261130.md` — 文档/工具卫生清单 — 2026-11-30（只读巡检；**只出清单，未改任何其它文件**）
-- `doc-audit-night-20261121.md` — 文档与踩坑精简（D6 lane）— 死指针 / 重复段 / 索引漂移 — 2026-11-21 夜
-- `doc-reality-audit-20261121.md` — 文档「与进度脱节」核实 + 收敛 — 2026-11-21
-- `doc-slim-plan-20261118.md` — 文档精简方案（只出方案，未改任何 SSOT；2026-11-18）
-- `doc-hygiene-20261117.md` — 文档/工具/工件卫生清理报告 (2026-11-17)
-- `doc-dedup-audit-20261112.md` — 文档重复描述（SSOT 违例）审计 — 2026-11-12
-- `doc-ime-scope-audit-20261111.md` — 文档口径核实：IME / 中文输入 真实进度与剩余动作（2026-11-11）
-- `doc-todo-20261111.md` — 文档整理待办分析（任务 D，2026-11-11，只读）
-- `doc-slim-20261102.md` — 文档精简 / 清理 / 修正审计（2026-11-02，只出报告，不改正文）
-- `doc-trim-20261102.md` — 文档精简执行报告（2026-11-02，搬家类 P2 + 剩余 P1 落地）
-- `doc-mail-audit-20261101.md` — 文档一致性审计 + 邮件分诊（2026-11-01，只读 lane）
 
 ## `m1`（15）
 
@@ -983,6 +985,21 @@
 - `m3-6-wireless-slice-20261013.md` — M3-6 无线片：就绪化 + M4 无线立项建议（2026-10-13）
 - `m3-missing-support-matrix-20261013.md` — M3 缺口矩阵 — 板 DTS 依赖项的上游支持面（2026-10-13）
 - `m3-series-plan-20261013.md` — M3 板支持系列 — 拆分计划与验收口径（2026-10-13）
+
+## `repo`（12）
+
+- `repo-slim-exec-20261208.md` — 仓库精简执行报告（A 类，2026-12-08）
+- `repo-slim4-b1-20261208.md` — 仓库重整批次 4 · lane B1（worktree 与 logs 回收）· 2026-12-08
+- `repo-slim4-b2-20261208.md` — 仓库重整批次 4 · lane B2（原厂 ROM 压缩 + out 候选清单）
+- `repo-slim4-b3-20261208.md` — 仓库重整批次 4 · lane B3：`out/` 回收执行（2026-12-08）
+- `repo-slim-r28-20261206.md` — 仓库精简（第二十八轮 lane a，2026-12-06）：out/ 同 sha256 大件硬链接去重
+- `repo-slim2-r29-20261206.md` — 仓库精简第二刀（第二十九轮 lane b，2026-12-06）：`reports/artifacts/` 去重 + 老证据件 zstd 压缩
+- `repo-slim3-r30-20261206.md` — 仓库精简第三刀（第三十轮 lane c，2026-12-06）：`reports/artifacts` 已无可压件 + `SESSIONS/archive` 出仓**否决**
+- `repo-hygiene-20261203.md` — 仓库卫生三件（reports 索引 / PITFALLS 死链 / T70 备料件入仓）— 2026-12-03
+- `repo-boundary-map-20261201.md` — 报告：上游化子仓库/子树边界测绘（2026-12-01）
+- `repo-slim-exec-20261129.md` — 仓库减重执行（lane F，2026-11-29 晚）
+- `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
+- `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
 
 ## `sensors`（11）
 
@@ -1095,18 +1112,6 @@
 - `nt36536-ts-v3c-partition-length-20261202.md` — nt36536-ts v3c —— 分区载荷长度（`size + 1`）修进 v3 并真机自证（2026-12-02）
 - `nt36536-ts-v4-bot-review-20261202.md` — nt36536-ts v3 发出后的机器人评审处置 → v4 备件（2026-12-02 13:0x CST）
 - `nt36536-vendor-dtb-20261202.md` — T86 lane B：vendor DTB/DTBO 里触屏节点的 reset / 供电取证（独立复核）
-
-## `repo`（9）
-
-- `repo-slim-exec-20261208.md` — 仓库精简执行报告（A 类，2026-12-08）
-- `repo-slim-r28-20261206.md` — 仓库精简（第二十八轮 lane a，2026-12-06）：out/ 同 sha256 大件硬链接去重
-- `repo-slim2-r29-20261206.md` — 仓库精简第二刀（第二十九轮 lane b，2026-12-06）：`reports/artifacts/` 去重 + 老证据件 zstd 压缩
-- `repo-slim3-r30-20261206.md` — 仓库精简第三刀（第三十轮 lane c，2026-12-06）：`reports/artifacts` 已无可压件 + `SESSIONS/archive` 出仓**否决**
-- `repo-hygiene-20261203.md` — 仓库卫生三件（reports 索引 / PITFALLS 死链 / T70 备料件入仓）— 2026-12-03
-- `repo-boundary-map-20261201.md` — 报告：上游化子仓库/子树边界测绘（2026-12-01）
-- `repo-slim-exec-20261129.md` — 仓库减重执行（lane F，2026-11-29 晚）
-- `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
-- `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
 
 ## `scripts`（9）
 
@@ -2045,6 +2050,10 @@
 ## `b2`（1）
 
 - `b2-camss-0003-recheck-20261113.md` — B2 复核：camss `0003`（起流失败回退）独立评估 —— **结论：已由我们的 v2 系列自行收录，不再独立投递**
+
+## `backlog`（1）
+
+- `backlog-inventory-20261208.md` — 现役待办盘点（lane D · 2026-12-08）
 
 ## `backup`（1）
 

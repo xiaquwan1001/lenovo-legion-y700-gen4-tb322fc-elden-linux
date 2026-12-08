@@ -1,0 +1,62 @@
+id	item	status	blocker	autonomous	next_command	pointer
+M3-DTS	elden 板 DTS：v10 3/3 已投、1/2 与板级本体已 Applied；12-06 delta（<20261206140441.3420706-1>）等 Bjorn 取件；12-15 复查取件回执。源=NEXT:115(T7)+UPSTREAM:64+HUMAN:41(H11)	在飞·等取件（12-15 复查）	external	yes	python3 scripts/patch-monitor.py --grep elden	TASKS/UPSTREAM.md:64
+B1	A2 battmgr 第二封 ping：12-11 档（原 12-09，频率门改期）；线程仍无人类回则发。源=CALENDAR ping-01+UPSTREAM:62(M2)	待发·等放行（H16）	human	no	ls out/mail-20261209/ping-01-a2-battmgr.txt && bash out/mail-20261209/gate.sh	.pi/pending/ledger.jsonl:1
+B2	P3 DPU gamma-LUT 第二封 ping：12-13 档（原 12-09 改期）。源=CALENDAR ping-02+UPSTREAM:62(M2)	待发·等放行（H16）	human	no	ls out/mail-20261209/ping-02-p3-gamma-lut.txt && bash out/mail-20261209/gate.sh	.pi/pending/ledger.jsonl:4
+M3	dwc3 v17 板支持系列（4 封 250，末封是 sashiko 机器人）；UPSTREAM 写「未排期 ping」而日历已排 12-16 ⇒ 两处口径需并。源=CALENDAR ping-04	在飞·等评审	external	yes	python3 scripts/comm-monitor.py --since 2026-12-08T00:00:00Z	TASKS/UPSTREAM.md:63
+M4	M4-c camss v2（series 1197609）：按 Loic 是否回定，复判日 12-12；日历 ping-03 排 12-14	在飞·等回复	external	yes	python3 scripts/comm-monitor.py --since 2026-12-08T00:00:00Z	TASKS/UPSTREAM.md:66
+M6	M6 DSI-PHY v3：等 msm-next 取件（判据 PLL_SYSTEM_MUXES 2→3）；UPSTREAM 写「无排期」而日历 ping-06 排 12-12 ⇒ 口径需并。源=CALENDAR ping-06	在飞·等取件	external	yes	python3 scripts/comm-monitor.py --since 2026-12-08T00:00:00Z	TASKS/UPSTREAM.md:68
+M8	M8 mdss v6（4 封 250，lore 在档）：等 review，下一轮只读复查线程末封	在飞·等评审	external	yes	python3 scripts/comm-monitor.py --since 2026-12-08T00:00:00Z	TASKS/UPSTREAM.md:70
+M11	M11 pstore v1：12-14 复审满 4 周 + 末封 ping；H13 文本写 12-15、日历 ping-08 排 12-17 ⇒ 以日历为准。源=CALENDAR ping-08+HUMAN:42(H13)	等回复·ping 12-17	human	no	ls out/mail-20261209/ping-08-pstore-v1-ping2.txt && bash out/mail-20261209/gate.sh	TASKS/UPSTREAM.md:73
+G-E2	G-E2 aw86937 双马达触觉：UPSTREAM 写「12-08 发 v4 ping」，但 ledger B12 已判 ping-05 撤销、日历该行 CANCELLED ⇒ 行需改口径	口径矛盾·待裁	human	no	grep -n 'ping-05' out/mail-20261209/CALENDAR.tsv	TASKS/UPSTREAM.md:111
+B17	wcn7861-bt v5（Luiz 催的 respin）：#1 走现案、发送日 12-15 已拍、备料门全绿；等 send-approval --request/--approve。源=HUMAN:21(H19)+UPSTREAM:34(B10)+CALENDAR 12-15	备料完成·等放行	human	no	ls patches/upstream/wcn7861-bt-v5-20261208/SEND.sh && bash scripts/send-approval.sh --request --series patches/upstream/wcn7861-bt-v5-20261208	.pi/pending/ledger.jsonl:41
+B15	aw86927 v5 测试者回信（Zeknes+Joonhoe）：稿 ≤20 行已备，最早 12-09T00:00Z（频率门）	待发·等频门	external	yes	python3 scripts/send-rate.py --check --series aw86927-v5-testers-reply --date 2026-12-09	.pi/pending/ledger.jsonl:39
+B14	Konrad 风格回信（LKML 10k 语料三分对照 + 技能固化）：lane J 产物在跑，最早 12-10T00:00Z	在做·等频门	external	yes	ls reports/konrad-lkml-style-r61-20261208.md out/konrad-style-tuning-20261208/	.pi/pending/ledger.jsonl:38
+B16	dwc3 binding 单枚（snps,dwc3-common.yaml 声明 usb-psy-name）：前置 = elden-dts 采用 v17 形状 + dwc3-v17 有结论	blocked·等前置	external	no	python3 /tmp/r61-probe/repro.py	.pi/pending/ledger.jsonl:40
+B8	drm panel core v4：12-04 已回信问「v4 还是 follow-up」，等维护者答复决定是否出 v4	等回复	external	no	ls patches/upstream/drm-panel-failed-state-v8-20261204/README.md	.pi/pending/ledger.jsonl:5
+T85	xdg-nav / wp_navigation_intent_v1：RFC XML + phoc 服务端原型 + demo 已出；等 fd.o #343 ack（notes 匿名 401，需登录复核）。源=B9(ledger:6)+UPSTREAM:84	在飞·等 ack	human	no	python3 scripts/comm-monitor.py --since 2026-12-01T00:00:00Z	TASKS/NEXT.md:146
+H2	D9 arm-smmu 窄改：2026-12-04 已判 HOLD（编译过、上机无判别力、无 reproducer）⇒ 不投；重启需先补 reproducer	已 HOLD·待裁是否重启	human	no	sed -n '16p' TASKS/HUMAN.md	TASKS/HUMAN.md:16
+H3	放行 salsa 外部写：fork packaging-tools 修 Mobian CI（`dpkg-buildpackage --host-arch`）；定因已完（job 10766710）	等放行	human	no	sed -n '17p' TASKS/HUMAN.md	TASKS/HUMAN.md:17
+H16	一次性放行 7 封 ping（12-11..12-17）：引擎无放行则空转；每封当天三条硬门当场重跑	等放行	human	no	ls out/mail-20261209/CALENDAR.tsv && bash out/mail-20261209/gate.sh	TASKS/HUMAN.md:19
+H6	OSK 四类真人样本（Firefox/GTK3/Qt 各一例）：HUMAN 行自标「⚠ 盘点标记过期（G1-38 正文已否定该动作），处置待裁决」	口径过期·待裁	human	no	sed -n '29p' TASKS/HUMAN.md	TASKS/HUMAN.md:29
+H8	物理重启许可（常设，每次需要时问）	常设·等许可	device	no	sed -n '31p' TASKS/HUMAN.md	TASKS/HUMAN.md:31
+H14	一次计划内重启验 G1-39 持久化面（mtu 1400 + NM dispatcher）	等设备窗	device	no	sed -n '32p' TASKS/HUMAN.md	TASKS/HUMAN.md:32
+H10	droidloom 上游 base > 0.1.0-49 发布（T104 复测 57+ 唯一阻塞）：每轮现查发布页	等外部	external	yes	sed -n '40p' TASKS/HUMAN.md	TASKS/HUMAN.md:40
+T41	Mobian qcom-linux #61：fork 分支已推、issue 已追问（note 843512）；余 = 等维护者选 7.2/7.3 与先后后开 MR。源=HUMAN:39(H9)+UPSTREAM:82	在飞·等回复	external	no	python3 scripts/comm-monitor.py --since 2026-12-07T12:52:19Z	TASKS/NEXT.md:119
+T67	LTS 7.2.15 重放件：显示面已翻绿（含 0004/0005）；余 = Mobian MR 投递（§7 批准）+ LTS 件 reboot 卡 droidloom 收尾	余两项·混合阻塞	external	no	python3 scripts/comm-monitor.py --since 2026-12-08T00:00:00Z	TASKS/NEXT.md:127
+T69	GPU/内核差量：A 类删 ~330 行 + B 类 10 项照抄上游；3 枚草案 `git apply --check` 通过但未编译未上机	待落地·主机侧可自主	none	yes	git -C /tmp/w740 log --oneline -1 && ls reports/t69-gpu-rc4-replay-20261203.md	TASKS/NEXT.md:128
+T56	§7 M 系列 5 条漂移已合并结项（🟢）；余 = 等维护者，12-09 时间闸后再议 ping	已结项·余等回复	external	yes	python3 scripts/comm-monitor.py --since 2026-12-08T00:00:00Z	TASKS/NEXT.md:130
+T37	D10 四线程常设跟踪（gmobile !131 / droidloom #69 / phoc #125 / phoc !829）：余 = !829 归档复核 + #125 搬运待裁	常设·两处待裁	human	no	python3 scripts/comm-monitor.py --since 2026-12-08T00:00:00Z	TASKS/NEXT.md:132
+T79	上游评审风格整改：5 件已落地；余 = `phoc#125` 搬运/关 MR 待裁 + `stevia#127` 回帖草稿待放行	余两项·待裁	human	no	sed -n '134p' TASKS/NEXT.md	TASKS/NEXT.md:134
+T80	设备自动化调试基础设施：a11y-click 已接统一入口（selftest 95/95）；余 = 撕屏取证与音色听感（=H7，归人）+ 两条工具缺口。源=HUMAN:30(H7)	余归人+工具债	human	no	ls scripts/device-ctl scripts/a11y-click.py && bash scripts/device-ctl --help	TASKS/NEXT.md:135
+T73	droidloom #79 旋转后合成空间不跟随：补丁出件、12-04 已回帖（configure=0 ⇒ 主因判给 phoc）；57+ 复测受阻 base-49	在飞·等作者回应	external	no	python3 scripts/comm-monitor.py --since 2026-12-04T00:00:00Z	TASKS/NEXT.md:137
+T74	凭据真源 keyring + fd.o #343：三面 200、实质回复已投；余 = 等回应 + 出 `wp_navigation_intent_v1` interface XML RFC	余一项·可自主写	none	yes	ls patches/upstream/wayland-navigation-intent-20261129/	TASKS/NEXT.md:138
+T76	设置交互（gnome-control-center 48.4）延迟：已结案 8 px 拖动阈值；余 = 真手指触摸链 / OSK layer、phosh revealer 排队	余设备面	device	no	ls scripts/device-regression.sh && bash scripts/device-ctl who	TASKS/NEXT.md:140
+T82	板级 DT/驱动上游规范差集：45→40（0003+0004 成对已验）；余 = 13 缺 schema（可自造 1 条 D07）+ 5 wontfix-binding + D18–D21 等 dwc3 v17	余三项·D07 可自主	external	yes	ls versions/dt-conformance-ledger.tsv && bash scripts/gate-board-dts-pure-upstream.sh	TASKS/NEXT.md:143
+T83	私有固件 blob 分级：A 类 haptic/ACF 已上机；BDF 判明当前内核不可行 ⇒ 余 = 先改内核 + 重做容器	余一项·需上机	device	no	ls scripts/firmware-swap-a-class.sh && bash scripts/firmware-swap-a-class.sh --check	TASKS/NEXT.md:144
+T86	nt36536 触屏：v5 已发、v6 备件不发；余 = 真手指 `evtest` 验收（=H5）。源=HUMAN:28(H5)+UPSTREAM:88	余一项·归人	human	no	sed -n '28p' TASKS/HUMAN.md	TASKS/NEXT.md:147
+T88	桌面栈基线对齐发行版：P0–P3 已执行；余 = P5 13 件 resend + 本地 11 件打 deb/divert + droid-juicer !46 追加（=H3/H4）。源=HUMAN:17/18+UPSTREAM:96	余两项·混合阻塞	human	no	sed -n '149p' TASKS/NEXT.md	TASKS/NEXT.md:149
+T110	droidloom 下游补丁台账常设 lane（22 行 ⇒ retire 15/keep 7）：首选投递 = Debian 打包回帖 #106；余 = 等 #106 回复	常设·等回复	external	yes	python3 scripts/comm-monitor.py --since 2026-12-06T12:15:00Z	TASKS/NEXT.md:44
+T105	ATL native runtime：P0 链端到端已通；UPSTREAM 记「8 条先决决策余 6 条 + 上游 issue/MR（需批准）」	余决策+外发	human	no	sed -n '39p' TASKS/NEXT.md	TASKS/NEXT.md:39
+T107	ATL OpenSLES 面：`atl-p0-build.sh --step 5` 已接；余 = 上游缺口 issue/MR（需批准）+ shim 转正。源=D15(ledger:33)	余两项·一可自主	human	no	ls scripts/atl-p0-build.sh && bash scripts/atl-p0-build.sh --step 5	TASKS/NEXT.md:167
+T109	ATL 上游化常设 lane：11 行台账、3 条「该提」已全部发完（MR !368/!369）；余 = 只看维护者回复	常设·等回复	external	yes	python3 scripts/comm-monitor.py --since 2026-12-08T00:00:00Z	TASKS/NEXT.md:168
+T89	mesa turnip device table 补 0x44050001：本机已收口（GL renderer 830v1）；余 = 上游化（1 行补丁未投）	余一项·可自主	none	yes	ls TASKS/next/T89.md && grep -n 'turnip' TASKS/UPSTREAM.md	TASKS/UPSTREAM.md:89
+T28	phoc `zwp_input_popup_surface`（P2）：2 补丁 +469/+79 已出未投；余 = 按 trixie sysroot 重编预检后投	备料·门禁可自主	none	yes	grep -n "P2" reports/phoc-ime-popup-mr-20261129.md	TASKS/NEXT.md:120
+T95	stevia!348 / phosh#1329：我方末条 12-02，12-07 复核零新回复；无待投内容	在飞·等回复	external	yes	python3 scripts/comm-monitor.py --since 2026-12-07T00:00:00Z	TASKS/UPSTREAM.md:90
+G-E3a	GTK3 text-input-v3 v2 客户端不发 `show_input_panel()`（G1-38 OSK 自动弹出归属定因）：先查上游 GTK GitLab 是否已有 issue/已修	缺口·未查上游	none	yes	python3 scripts/comm-monitor.py --since 2026-12-08T00:00:00Z	TASKS/UPSTREAM.md:112
+N2	nt36536 panel 4 枚增强 v3（5 封 250）：等 dri-devel 评论；patchwork.freedesktop 全 404 ⇒ 网页复核待做	在飞·复核待做	external	yes	python3 scripts/comm-monitor.py --since 2026-12-08T00:00:00Z	TASKS/UPSTREAM.md:113
+N3	iris 板级 DTS 节点（`&iris{okay}` + vpu35_p4）：随下一版板 DTS（v11+）一起投，不单独立项	缺口·随版本	external	no	grep -n 'iris' TASKS/UPSTREAM.md	TASKS/UPSTREAM.md:114
+N4	tplg 二进制投 linux-firmware（`qcom/sm8750/LENOVO/…`）：备料未起；投递前需用户裁许可证	缺口·备料未起	human	yes	grep -n 'N4' TASKS/UPSTREAM.md	TASKS/UPSTREAM.md:115
+APSS-WDT	sm8750 APSS watchdog（+binding）：备料 2026-11-26 静态复核中等偏强；余 = 上机只读 devmem 守门后按 §7 投	备料·需上机	device	no	ls patches/local/apss-wdt-20261125/ && bash scripts/device-ctl who	TASKS/UPSTREAM.md:76
+M-phosh-2013	phosh app-grid 长按菜单暴露 force-adaptive（MR !2013，pipeline 18/18）：等维护者 review	在飞·等评审	external	yes	python3 scripts/comm-monitor.py --since 2026-12-08T00:00:00Z	TASKS/UPSTREAM.md:78
+T84	phosh 旋转意图建议按钮：MR !2018 + #1165 note 2959024 已投；余 = 设备窗 + 等 guidog 落点答复	在飞·等评审+设备窗	external	no	python3 scripts/comm-monitor.py --since 2026-12-08T00:00:00Z	TASKS/NEXT.md:145
+stevia-28-57	stevia completer 注册表 / pipe 协议（#28/#57）：现状账 + 草案 U3 已出；余 = 给 #57 提 MR 或评论	备料·可自主起草	none	yes	ls patches-userland/stevia-059-20261129/	TASKS/UPSTREAM.md:94
+stevia-layout	stevia 功能键进 layout（#96/#62；layout/0006 修 #127）：两枚补丁已出；首选投 layout/0006	备料·可自主起草	none	yes	ls patches-userland/stevia-059-20261129/layout/	TASKS/UPSTREAM.md:95
+coresight-P	coresight moduletable 第二封 ping（12-18）：`linux-arm-kernel`；H17 已裁「订阅无需做」⇒ 恢复 Cc 列表。源=CALENDAR ping-07	待发·等放行（H16）	human	no	ls out/mail-20261209/ping-07-coresight.txt && bash out/mail-20261209/gate.sh	out/mail-20261209/CALENDAR.tsv:9
+B13	外部构建仓 tb322fc-r2-kernel-public-build：U1 a 槽 SUSFS root 内核唯一源是 GitHub artifact（有保留期）⇒ 先下载归档 + 记 sha256，可自主	可自主·有效期约束	none	yes	grep -n 'artifact' reports/tb322fc-r2-kernel-public-build-audit-20261207.md	.pi/pending/ledger.jsonl:37
+B5	droidloom #58/#83/#74/#69/#79 回复：等 55/57/59 设备读数到手后逐条回帖（受 C1 上游代次阻塞）	blocked·等读数	external	no	sed -n '7p' .pi/pending/ledger.jsonl	.pi/pending/ledger.jsonl:7
+D7	droidloom 58 复测：#83 resize 真因已 fixed（122d4e7/release 58）+ #74/#79 真机复测；需设备窗且 base > 0.1.0-49	blocked·等设备窗	device	no	ls scripts/device-regression.sh && bash scripts/device-ctl who	.pi/pending/ledger.jsonl:25
+D13	熄屏状态单靠触摸屏唤醒（touch-to-wake）：低优先级；正解 = 上游 phoc 换两行顺序（发信暂停期不投）	低优先·等上游	device	no	grep -n '822' PITFALLS/README.md	.pi/pending/ledger.jsonl:31
+C1	droidloom 57/58/59 全挂（阻塞点 = 上游 base 代次）：对方出新 base 后重跑设备读数	blocked·等上游	external	no	sed -n '8p' .pi/pending/ledger.jsonl	.pi/pending/ledger.jsonl:8
+D4	coresight@lists.linaro.org 订阅状态 unknown：H17（2026-12-07）已判「无需订阅」⇒ 本条应改表为 not-needed 后关闭。源=HUMAN:22(H17)	待改表关账	external	no	python3 scripts/mail-sub-check.py --all	.pi/pending/ledger.jsonl:13
+B3	aw86927 v4 第二封 ping：已撤（与 B12 同一事件；v5 已于 12-08 实投）	已撤·不动作	none	no	sed -n '2p' .pi/pending/ledger.jsonl	.pi/pending/ledger.jsonl:2
+B7	nt36536 v5 重投：已撤（Krzysztof 12-02 明确 drop）	已撤·不动作	none	no	sed -n '18p' .pi/pending/ledger.jsonl	.pi/pending/ledger.jsonl:18

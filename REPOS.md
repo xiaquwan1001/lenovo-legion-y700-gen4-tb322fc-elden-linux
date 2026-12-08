@@ -18,14 +18,14 @@
 - **patches/upstream/（118 个系列目录）**：纯文本补丁系列 + SENT.md 台账，对应上树的逐系列
   topic 分支；**可写**，由 `SEND-TEMPLATE.sh`/`send-approval.sh` 消费。谁在用：grep 实测
   reports/ 与 TASKS 内大量引用（见 reports/repo-boundary-map-20261201.md）。
-- **内核 worktree（一次性 topic 面，可弃/归档）**：
-  - `wt/nt36536-20261201`（detached `23868db124957fdd1bab5a9a410f18a4a2707fa4`）
-  - `wt/fastrpc-sensorspd-test`（detached `4da9a8b69fc85fb1dd100c63f5a1b02eb730571a`）
-  - `build/daily`（同 4da9a8b，构建 worktree）、`build/g7b-vk185`（`ec74c4795a43db620071628f43d138ff5b749b4b`）
-  - 以上 gitdir 都指向 `~/elden-cache/src/geekidos-linux/.git/worktrees/*`，**内容先确认
-    已进 patches/upstream 或已发送再弃**。
-- **失败/残留克隆（可删）**：`wt/linux-7.4-rc3`（599M，裸仓库，无 checkout、HEAD 无法解析）、
-  `wt/linux-gs-7.4-rc3`（17M，同状）。判据：`git -C wt/linux-7.4-rc3 rev-parse HEAD` 报错。
+- **内核 worktree（一次性 topic 面，**2026-12-08 已全部回收**）**：
+  退役清单（每条含 HEAD sha、dirty.diff、还原命令）= `backup/wt-archive-20261208/<name>/MANIFEST.md`；
+  回收动作 = `git -C ~/elden-cache/src/geekidos-linux worktree remove --force` 或 `rm -rf`（无 `.git` 的快照）。
+  - `wt/nt36536-20261201`（`13713f7651075`，clean）· `wt/fastrpc-sensorspd-test`（`4da9a8b69fc85`，dirty 2 件已存档）
+  - `wt/linux-7.4-rc3`（599M 裸残留）· `wt/linux-gs-7.4-rc3`（17M 裸残留）· `wt/dts-delta-g4-20261206`
+  - 仍在用：`build/daily`（`4da9a8b`）、`build/g7b-vk185`（`ec74c479`）—— gitdir 指向同一主仓，构建面不回收。
+  - 判据（现查）：`git -C ~/elden-cache/src/geekidos-linux worktree list` 不再列出 `wt/` 项；
+    边界账 `versions/repo-boundaries.tsv` 已同步（47 行 / 0 failures）。
 - **参考下游树（只读）**：`external/qcom-linux-sdm670-7.3`（Mobian
   `salsa.debian.org/Mobian-team/devices/kernels/qcom-linux.git`，detached `3c1fc08f…`）；
   `build/mobian-mr-20261129/qcom-linux`（指向 `git@salsa.debian.org:xuqianhui/qcom-linux.git`
@@ -55,9 +55,10 @@
 
 ## (c) 研究/一次性面
 
-- `wt/t84-rotation-suggest`：**本仓主 .git 的 worktree**（gitdir=/home/xuqianhui/y700-elden/.git），
-  分支 main `4d294b984577c34b553c783dbe5beadbeaadf163`，remote 指向
-  `xiaquwan1001/lenovo-legion-y700-gen4-tb322fc-elden-linux`（他人参考仓）。**可写**，注意它共享本仓 git。
+- `wt/t84-rotation-suggest`：**源码快照（无 `.git`）** = `phosh-0.58.0/` 拷贝 + `tests/`（T84 rotation-suggestion 的
+  WIP 树）；`scripts/rotate-suggest-test.sh` 硬编码本路径。2026-12-08 回收时整树归档为
+  `backup/wt-archive-20261208/t84-rotation-suggest/tree.tar.zst`（1394 项），同日按该件还原回位（14 MB）。
+  还原命令：`tar --zstd -xf backup/wt-archive-20261208/t84-rotation-suggest/tree.tar.zst -C wt`。
 - `build/mesa-a830-26.1.6`（mesa 交叉构建产物，非 git）、`build/grub-arm64`、`build/uefi-woa-prep`、
   `build/voice-20261129`、`build/replay-20261129`（deb/复现产物）、`build/build`（空）、`build/tools`
   （交叉脚本）：构建产物/工具，**可弃可重建**，删除前按项目规则走 out-archive/bundle 流程。
