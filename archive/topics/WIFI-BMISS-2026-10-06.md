@@ -374,3 +374,35 @@ scp scripts/blackout-passive-scan.sh root@192.168.7.1:/tmp/ && ssh root@192.168.
 - 故本文「换真 AP（ustcnet/vivo）即正常」只能证明**触发需 AP 侧时序配合**，**不能**排除**版本/DTB 变量**——若为 DTB 增量连带副作用，则只在特定 AP 的 beacon/DTIM 时序下暴露是合理的。
 - 本文关于**机制**的观测（`beacon rx` ~0.5/s、每 ~16.4–17.7 s bmiss、~130 s 自校正、被动扫描能收到该 AP、双管理器/PS/DHCP 已排除）**仍然有效**，保留作证据。
 - **下一步**：版本/DTB 单变量 bisect（`fastboot boot` vk40/vk47/vk53/vk61/vk63 零写盘），见 `TASKS.md §5 Q26`。
+
+---
+
+## 14. 追加（2026-12-08）：口径更正 + 频段/带宽收窄（P40 热点 2.4 GHz 模式实测正常）
+
+> 用户口径（2026-12-08）：**不是「5 GHz 不行」**——同机连 ustcnet 5805 MHz 正常、连 vivo 也正常，是这个 AP 本身（`beacon rx` 恒 1、每 10–15 s 拆链、200 s 拿不到 IPv4，关 powersave 无效）。
+
+### 14.1 本节新实测（平板 = 在机 vk200/7.3.6，ath12k WCN7861；P40 Pro 热点）
+
+| 项 | 读数 | 判据 |
+|---|---|---|
+| P40 当前热点形态 | `dumpsys wifi`：`mCurrentSoftApConfiguration.mBand: 1`、`SoftApInfo{bandwidth=2, frequency=2457, wifiStandard=4}` = **2.4 GHz / 20 MHz / 11n** | P40 adb `shell dumpsys wifi`（2026-12-08 21:5x） |
+| P40 2.4 GHz 连接 | assoc→4-way→DHCP 一次成，`192.168.43.167/24`；90 s 窗口 `beacon rx` 50→881（**9.8/s**，= 100 TU）、`connected time` 连续、0 次 BEACON-LOSS | 平板 `iw dev wlan0 station dump` 每 5 s 采样 18 次 |
+| P40 5 GHz 模式的 AP 侧参数 | `frequency=5745, bandwidth=4`(=80 MHz), `generation=5`(=11ac)，唯一 BSS；事件日志里 client 1↔0 反复抖动 | P40 `dumpsys wifi` 的 `mWifiLogProto` event_type=2 记录（21:11–21:17） |
+| P40 5 GHz 模式的客户端失败链 | `RX AssocResp … status=0` → 6 s 后 `CTRL-EVENT-BEACON-LOSS` → `reason=4 locally_generated` → `WPA: 4-Way Handshake failed - pre-shared key may be incorrect`（PSK 与 2.4 GHz 模式同一把，误报） | 平板 `journalctl -b`（21:12:57–21:17，138 次 `freq=5745` 重试） |
+| 对照 ustcnet 5 GHz | 5805 MHz，`VHT operation: channel width 0 (20 or 40 MHz)` = **20 MHz**，`beacon rx` ≈6/s | `iw dev wlan0 scan` + station dump |
+| 对照 vivo 5 GHz | 5180 MHz，assoc 后 4-way 立即完成（`CTRL-EVENT-CONNECTED`），15 s 拿 IPv4 | `journalctl -b`（21:32:55） |
+
+### 14.2 结论与剩余变量
+
+1. **推翻「5 GHz 频段不行」**：同机 5 GHz 在 ustcnet(5805/20 MHz) 与 vivo(5180) 均正常；P40 热点 5 GHz 模式失败。
+2. **推翻「P40 热点整体不可用」**：同一 SSID/同一 PSK 的 **2.4 GHz 模式**（2457/20 MHz/11n）实测全好（DHCP、beacon 速率、无拆链）。
+3. 失败面收窄为：**该 AP 的 5 GHz 模式（5745/80 MHz/11ac）× WCN7861**。assoc 能成、AssocResp 能收到，之后连 EAPOL/beacon 都收不到（`beacon rx` 恒 1）⇒ 疑点在 **80 MHz/VHT 关联后的客户端 RX（调谐/带宽切换）**，而不是 PS、DHCP、AP 不发 beacon（2.4 GHz 模式已把这些全部排除）。
+4. 与 §12.3 的老结论关系：那条「客户端固件对已关联 vdev 的睡眠拍子」是在 **5 GHz/80 MHz** 下测的；2.4 GHz 模式不复现 ⇒ 该机制只在 80 MHz 场景触发（此前「~130 s 自校正」在 2026-12-08 的 5 GHz 模式里也未出现，是持续失败而非 2 min 黑屏）。
+
+### 14.3 下一步（一次只需用户切一次热点频段）
+
+1. 手机热点切回 5 GHz（设置→个人热点→AP 频段→5 GHz）后：
+   - 复现基线（正常关联）→ 记录 `iw dev wlan0 info` 的 channel/width 与 assoc 后 `beacon rx`；
+   - 客户端单变量：停 NM 管理该设备，用自定义 `wpa_supplicant.conf` 加 `disable_vht=1`（或 `disable_he=1` + `disable_ht40=1`）重连，看是否仍 BEACON-LOSS。
+   - 判据：禁用 VHT 后 `beacon rx` ≥5/s 且 4-way 完成 ⇒ 命中 80 MHz/VHT；仍失败 ⇒ 转抓 AP beacon（monitor）对比 vivo 5 GHz 的 HT/VHT/HE IE 与 DTIM。
+2. 若确认 80 MHz 为触发面：AP 侧无法选带宽（Huawei 热点无宽度选项），客户端规避 = 该 profile 固定禁用 VHT/HE；根治仍需 ath12k 侧定位（`bmiss` 语义补丁已证明无效，见 §5/§6）。

@@ -35,7 +35,7 @@
 
 - **正文 = `DEVICE/dev-terminal.md`**：最小工具集（gh/glab/mosh/rg/fzf/gdb/python-venv…）、代理栈两选一（`mihomo.service` 无头默认 / bettbox GUI 互斥）、WiFi 实测矩阵与验收命令、四条已知坑。
 - **一句话判据**：只在平板做轻量工作（读码/改文/提 PR/抓页），**编内核仍然回主机**（平板过热会断电重启到 BL）。
-- **WiFi 现态**：vivo X200 Ultra 热点可用（priority 10）；**P40 Pro 热点不可用**（`beacon rx` 恒 1、每 10–15 s 拆链，关 powersave 无效，同机连 ustcnet 5 GHz 正常 ⇒ AP 组合问题）；ustcnet 通但代理节点全黑洞。
+- **WiFi 现态**：vivo X200 Ultra 热点可用（priority 10）；**P40 Pro 热点的 5 GHz 模式不可用**（5745/80 MHz/11ac：assoc 后 6 s BEACON-LOSS、`beacon rx` 恒 1、每 10–15 s 拆链、200 s 无 IPv4，关 powersave 无效），**其 2.4 GHz 模式正常**（2026-12-08 实测 2457/20 MHz：秒连、`beacon rx` 9.8/s、秒拿 DHCP）；同机连 ustcnet 5 GHz（5805/20 MHz）与 vivo 5 GHz（5180）均正常 ⇒ 不是频段问题，是该 AP 的 5 GHz 模式组合问题（PITFALLS #129）；ustcnet 通但代理节点全黑洞。
 
 ### 1.1 内核与软件基线
 
