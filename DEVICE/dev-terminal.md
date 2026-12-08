@@ -16,7 +16,7 @@
 | Python/调试/下载 | `python3-pip`(26.3, 带 venv)、`gdb 18.1`、`aria2`、`git-lfs` | pip 装东西用 `python3 -m venv`（forky 是 PEP 668 externally-managed） |
 | Node 版本管理 | **`fnm 1.39.0`**（上游 `Schniz/fnm` 的 **`fnm-arm64.zip`**，`fnm-linux.zip` 是 x86_64 会报「可执行文件格式错误」） | 共享目录 `FNM_DIR=/usr/local/share/fnm`（hook 在 `/etc/profile.d/zz-fnm.sh`，`--use-on-cd`），**不装 apt 的 `nodejs`/`npm`**（apt `npm` 会拖 375 个包） |
 | Node/npm | `node v26.14.0`（LTS，fnm 装）+ `npm 11.21.3` | `npm view express version` 走代理实测通（5.3.0） |
-| SSH 客户端辅助 | `netcat-openbsd` | `~/.ssh/config` 里 GitHub 的 `ProxyCommand ... nc -X connect -x 127.0.0.1:7890` 靠它 |
+| SSH 客户端辅助 | `netcat-openbsd`、`git-credential-glab`（平板变体，见 §2b） | `~/.ssh/config` 里 GitHub 的 `ProxyCommand ... nc -X connect -x 127.0.0.1:7890` 靠 nc |
 
 （不装 apt `nodejs`/`npm` 的理由：两者 375 包 / 37 MB，且与 fnm 的 PATH 打架。）
 
@@ -39,8 +39,10 @@ systemctl stop mihomo && /usr/share/Bettbox/Bettbox &
 - 同步内容：`id_rsa(.pub)`、`config`、`known_hosts`（主机条目在前 + 设备原有条目去重合并，旧文件留 `.bak-*`）、`pi-tunnel(.pub)`、`vlab-vm14838.pem`。
 - **`authorized_keys` 未动**（设备原有的入站授权保持原样）。
 - 实测（2026-12-08，走 mihomo 代理）：`ssh -T` 五个站点全绿 —— github.com=`xiaquwan1001`、gitlab.com=`xiaquwan1001`、gitlab.gnome.org=`xuqianhui1001`、git.ustc.edu.cn=`xqh`、salsa.debian.org=`xuqianhui`；`git ls-remote` 实测 github / salsa / gitlab.gnome.org(`World/Phosh/phosh.git`、`GNOME/libadwaita.git`) 均出 SHA。
-- **glab**：`~/.config/glab-cli/{config.yml,aliases.yml}` 已同步（两账户），版本与主机一致 1.53.0；**三个 host 的 token 在主机上就已过期**（`glab auth status` 报 `Invalid token`，平板同口径）⇒ 要用 glab API 得先重建 PAT 再 `pi-cred sync-glab --apply` 后重拷 config。
-- 因平板没装 `git-credential-glab`，`glab config set git_protocol ssh -h <host>` 三个 host 全设成 ssh（SSH 密钥已可用，https 反而没凭据）。
+- **glab**：`~/.config/glab-cli/{config.yml,aliases.yml}` 已同步（两账户），版本与主机一致 1.53.0，`git_protocol` 保持 **https**（与主机同口径）。
+- **git 的 GitLab 凭据（2026-12-08 补）**：`/usr/local/bin/git-credential-glab` = **平板变体**（主机版只服务 `git.ustc.edu.cn`，其余实例在主机上走 keyring 系列 helper；平板无 keyring ⇒ 变体按 `host → tokens.env 键` 映射，覆盖不了再退回 `glab auth git-credential` 并套硬超时）。`.gitconfig` 里 `git.ustc.edu.cn`/`gitlab.com`/`gitlab.gnome.org`/`salsa.debian.org`/`gitlab.freedesktop.org` 五个主机都挂这个 helper（root + 1001 两账户），GitHub 仍走 `gh auth git-credential`。
+- **token 真源与真假警报**：`~/.config/pi-auto/tokens.env`（0600，从主机同步）里的 token 实测**全部有效** —— `glab auth status` 报的 `Invalid token provided in configuration file` 是 **glab 1.53 状态探测的假警报**（三个站点 `glab api --hostname <host> /user` 都返回正常 JSON，`printf 'protocol=https\nhost=<host>\n\n' | git credential fill` 也都出 token）；别据此重建 PAT。
+- `glab api` 写法的坑：`glab api user` / `glab api /user` 都报 `unknown command`，必须 `glab api --hostname <host> /user`（`-h` 在部分子命令里是 help）。
 
 ## 3. WiFi 实测矩阵（2026-12-08，`iw dev wlan0 station dump` 的 `beacon rx` 判读）
 
