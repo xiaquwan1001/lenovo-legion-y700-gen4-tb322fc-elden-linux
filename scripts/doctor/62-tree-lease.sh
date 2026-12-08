@@ -8,10 +8,12 @@
 # 判据（全部只读；首版三条都是 WARN —— 存量 worktree/树会让 FAIL 恒红，先点名、后收紧）：
 #   ① `/tmp` 下 mtime 晚于本门上线日（2026-12-08）且是 git 树的目录 ⇒ WARN 并点名（兼容期不 FAIL）。
 #   ② lease 过期未回收（委托 `tree-lease.sh gc` 的 dry-run，读 `DRY <id>` 行）⇒ WARN 并点名。
+#      额外租约根（`TREE_GATE_EXTRA_ROOTS` / `TREE_LEASE_EXTRA_ROOTS`，默认 `/dev/shm/elden`）
+#      用 `tree-lease gc --path <根>` 一并扫；白名单随之补 `<根>/active/`。
 #   ③ 已登记但不在 `~/elden-cache/trees/active/` 也不在白名单的 git worktree（五个 base 仓逐个
 #      `worktree list`；只看一个 base 会漏 4 个，见报告 §1.4）⇒ WARN 并点名数量。
-#   X 反作弊：`--selftest` 用临时夹具造三类坏件各 1 条（新树 / 过期 lease / 外在 worktree）并断言
-#      检测函数能抓到；干净夹具（旧树 / active 内 worktree）必须不被误报。先跑反作弊、再跑真值。
+#   X 反作弊：`--selftest` 用临时夹具造四类坏件各 1 条（新树 / 过期 lease / 外在 worktree /
+#      额外根里的过期 lease）并断言检测函数能抓到；干净夹具必须不被误报。先反作弊、再真值。
 # 分档：只读 + 5 次 `git worktree list` + 一次 /tmp 一级目录 find（实测 <0.5 s）⇒ 进 fast 档。
 # 兼容期口径：①②③ 都不判 FAIL；`/tmp` 是 tmpfs 时①自然空（树随重启消失），口径同报告 §5.3。
 . "$(dirname "$0")/_lib.sh"
@@ -21,10 +23,15 @@ SINCE_EPOCH="${TREE_GATE_SINCE_EPOCH:-$(date -d '2026-12-08' +%s 2>/dev/null || 
 TMP_ROOTS="${TREE_GATE_TMP_ROOTS:-/tmp}"
 TREES_ROOT="${TREE_LEASE_ROOT:-$HOME/elden-cache/trees}"
 ACTIVE_DIR="$TREES_ROOT/active"
+# 额外租约根：租约根随树根的地方（rambuild 的 /dev/shm/elden，LEASE_ROOT=$RAM_ROOT）默认根看不见
+# ⇒ 用 tree-lease `--path` 一并扫（TREE_LEASE_EXTRA_ROOTS 同口径）。不存在就空，不算 FAIL。
+EXTRA_ROOTS="${TREE_GATE_EXTRA_ROOTS:-${TREE_LEASE_EXTRA_ROOTS:-/dev/shm/elden}}"
+EXTRA_ROOTS="$(for _r in $EXTRA_ROOTS; do [ -d "$_r" ] && printf '%s ' "$_r"; done)"
 # 五个 base 仓（报告 §1.4 实测清单）+ 可用 TREE_GATE_BASES 覆盖/追加（空格分隔）
 BASES="${TREE_GATE_BASES:-$HOME/elden-cache/src/geekidos-linux $HOME/elden-cache/build/replay-20261129/pristine-7.3.6 $ROOT/build/elden-tree $HOME/src/upstream/aalc-pr $HOME/elden-cache/build/phoc-mr-20261128}"
 # 白名单前缀（带尾斜杠 ⇒ 前缀匹配不会误吞兄弟目录）
 WL="$ACTIVE_DIR/ $TREES_ROOT/pi/ $ROOT/build/"
+for _r in $EXTRA_ROOTS; do WL="$WL$_r/active/ "; done
 
 FAILS=0
 bad() { FAILS=$((FAILS + 1)); printf '  [FAIL] %s\n' "$1"; }
@@ -71,10 +78,19 @@ scan_worktrees() { # 读 $BASES / $WL ⇒ 每行一个「未登记（不在 acti
 	done
 }
 
-reclaimable_leases() { # 读 $TREES_ROOT ⇒ 每行一个 `gc` dry-run 判可回收的 lease id
+reclaimable_leases() { # 读 $TREES_ROOT / $EXTRA_ROOTS ⇒ 每行一个 `gc` dry-run 判可回收的 lease id
 	[ -f "$TL" ] || return 0
-	TREE_LEASE_ROOT="$TREES_ROOT" TREE_LEASE_DIR="$TREES_ROOT/.leases" \
-		bash "$TL" gc 2>/dev/null | awk '/^DRY /{print $2}'
+	local r
+	for r in "$TREES_ROOT" $EXTRA_ROOTS; do
+		[ -d "$r/.leases" ] || continue
+		if [ "$r" = "$TREES_ROOT" ]; then
+			TREE_LEASE_ROOT="$TREES_ROOT" TREE_LEASE_DIR="$TREES_ROOT/.leases" \
+				bash "$TL" gc 2>/dev/null | awk '/^DRY /{print $2}'
+		else
+			TREE_LEASE_ROOT="$TREES_ROOT" TREE_LEASE_DIR="$TREES_ROOT/.leases" \
+				bash "$TL" gc --path "$r" 2>/dev/null | awk '/^DRY /{print $2}'
+		fi
+	done
 }
 
 print_names() { # $1 = 多行路径；$2 = 上限；打印「a、b…（共 N 个）」
@@ -148,7 +164,19 @@ run_selftest() { # 临时夹具：三类坏件各 1 条必须被抓；干净夹�
 		st_bad "X3 未登记 worktree 判据失效（抓到 $n 条：$(printf '%s' "$out" | tr '\n' ' ')）"
 	fi
 
-	printf 'selftest: %s/%s 通过（3 类坏件各 1 条 + 2 条干净对照不误报）\n' "$((3 - fails))" 3
+	# (d) 额外租约根：根 2 的过期租约必须被 EXTRA_ROOTS 扫到（rambuild 的 /dev/shm 那类根）
+	local root2="$tmpd/trees2"
+	mkdir -p "$root2/.leases" "$root2/active"
+	TREE_LEASE_ROOT="$root2" TREE_LEASE_DIR="$root2/.leases" TREE_LEASE_NOW=2000 \
+		bash "$TL" take "doctor62:selftest" exp2 --base "$base" --ttl 10 >/dev/null 2>&1
+	out="$(TREES_ROOT="$tmpd/trees" EXTRA_ROOTS="$root2" reclaimable_leases)"
+	if printf '%s\n' "$out" | grep -qx exp2; then
+		st_ok "X4 额外根判据：EXTRA_ROOTS 里的过期 lease 被 gc dry-run 点名（--path 接线）"
+	else
+		st_bad "X4 额外根判据失效（输出：$(printf '%s' "$out" | tr '\n' ' ')）"
+	fi
+
+	printf 'selftest: %s/%s 通过（4 类坏件各 1 条 + 2 条干净对照不误报）\n' "$((4 - fails))" 4
 	return "$fails"
 }
 
@@ -175,7 +203,7 @@ fi
 # ② 过期 lease
 _rec="$(reclaimable_leases)"
 if [ -n "$_rec" ]; then
-	warnf "② 过期未回收的 lease：$(print_names "$_rec" 8) ⇒ 跑 scripts/tree-lease.sh gc 复核后 --apply"
+	warnf "② 过期未回收的 lease：$(print_names "$_rec" 8) ⇒ 跑 scripts/tree-lease.sh gc 复核后 --apply（额外根加 --path <根>）"
 else
 	ok "② 无过期/可回收的 lease"
 fi

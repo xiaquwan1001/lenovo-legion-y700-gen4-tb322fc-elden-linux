@@ -103,6 +103,7 @@
 - **失败先复盘**：长任务反复失败无进展时，先落盘复盘（操作史/根因/文件清单）再换方案（同全局 `~/.pi/agent/AGENTS.md`）。
 - 不硬编码其他机器的 home 路径；用 `~` 与项目相对路径。
 - **内核/上游一次性树一律 `scripts/tree-lease.sh take <owner> <tag> --base <repo>`**：树根 = `~/elden-cache/trees/active/`（lease 状态在 `~/elden-cache/trees/.leases/`，收尾 `tree-lease gc` 复核）；**`/tmp` 只放可随时删的中间产物**（日志/obj/临时探针），文档里的 `/tmp/<name>` 是历史复现路径、不是现行约定（策略与判据 = `reports/tmp-tree-policy-20261208.md` §4/§6，门 = `scripts/doctor/62-tree-lease.sh`）。
+  **租约根随树根的地方**（典型 = `rambuild.sh` 的 `/dev/shm/elden`，`LEASE_ROOT=$RAM_ROOT`）用 `tree-lease list|gc --path <根>` 或 `TREE_LEASE_EXTRA_ROOTS=<根>` 才看得见；§62 默认就扫 `/dev/shm/elden`（读数 = `reports/tree-lease-path-and-62-cleanup-20261208.md`）。
 
 ---
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# tree-lease.sh — 一次性内核/上游树的「地契」登记簿（take / list / renew / release / gc）。
+# tree-lease.sh — 一次性内核/上游树的「地契」登记簿（take / list / renew / release / gc；额外租约根 `--path`）。
 #
 # 为什么有它（reports/tmp-tree-policy-20261208.md §4）：agent 每建一棵干净树就 `git worktree add`
 # 到 /tmp（74 份报告有足迹），建树动作里没有 owner/到期，收尾也没有触发点；/tmp 又不是 tmpfs
@@ -16,7 +16,13 @@
 #   tree-lease renew <id> [--ttl S]     续租
 #   tree-lease release <id>             worktree remove --force + 删 lease
 #   tree-lease gc [--apply]             默认 dry-run；--apply 才删；含未提交改动的树一律跳过并点名
-#   tree-lease --selftest               4 条阴控 + 1 条正控（临时 base 仓夹具，不碰真仓）
+#   tree-lease --selftest               5 条阴控 + 1 条正控（临时 base 仓夹具，不碰真仓）
+#
+# 额外租约根（--path <root>，可重复；等价 env TREE_LEASE_EXTRA_ROOTS）：租约根随树根的地方
+# 看不见（典型 = rambuild 的 `/dev/shm/elden`，LEASE_ROOT=$RAM_ROOT ⇒ lease 在 <root>/.leases）。
+# list/brief/json/gc/renew/release 都接受 --path；<root>/.leases/<id>.lease 与 <root>/active/<tag>
+# 按同一套判据处理。gc 只回收 --path 指到根里的过期/失踪租约，不动别的根。
+# 建树仍只走 take（树根由 TREE_LEASE_ROOT 决定，rambuild 就是这么用的）。
 #
 # lease 文件 = TSV 一行（列固定，少列也按空读）：
 #   id  tag  owner  round  created  ttl  pid  path  base
@@ -34,9 +40,17 @@ SELF_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
 SELF="$SELF_DIR/$(basename -- "$0")"
 
 TREES_ROOT="${TREE_LEASE_ROOT:-$HOME/elden-cache/trees}"
+# TREE_LEASE_DIR 只当「主根内的状态目录」用：只换 TREE_LEASE_ROOT 而忘了换 DIR 时，租约会被写进
+# 另一个根的 .leases（自测 2026-12-08 实测到了）⇒ 不落在主根下就忽略并提示。
+if [ -n "${TREE_LEASE_DIR:-}" ] && [ "${TREE_LEASE_DIR#"$TREES_ROOT"/}" = "$TREE_LEASE_DIR" ]; then
+	printf 'tree-lease: 注意：TREE_LEASE_DIR=%s 不在 TREE_LEASE_ROOT=%s 下，改用根内 .leases\n' \
+		"$TREE_LEASE_DIR" "$TREES_ROOT" >&2
+	TREE_LEASE_DIR=""
+fi
 STATE_DIR="${TREE_LEASE_DIR:-$TREES_ROOT/.leases}"
 ACTIVE_DIR="$TREES_ROOT/active"
 GC_LOG="$TREES_ROOT/gc.log"
+EXTRA_ROOTS="${TREE_LEASE_EXTRA_ROOTS:-}"   # 空格/冒号分隔的额外租约根
 
 DEFAULT_TTL=604800     # 7 天（§5.2：白天建树/隔天再用是常态，不能照 CPU 槽位的 2 h）
 GRACE_SEC=90           # pid 已死后再宽限（同 build-slot）
@@ -46,6 +60,36 @@ human_age() { local s=$1; if [ "$s" -lt 60 ]; then echo "${s}s"; elif [ "$s" -lt
 die() { printf 'tree-lease: %s\n' "$2" >&2; exit "$1"; }
 lease_file() { printf '%s/%s.lease' "$STATE_DIR" "$1"; }
 lease_get() { cut -f"$2" "$1" 2>/dev/null; }
+
+# ---- 多租约根：主根（TREE_LEASE_ROOT / TREE_LEASE_DIR）在前，额外根来自 --path / env
+leases_dir_of() { if [ "$1" = "$TREES_ROOT" ]; then printf '%s' "$STATE_DIR"; else printf '%s/.leases' "$1"; fi; }
+active_dir_of() { if [ "$1" = "$TREES_ROOT" ]; then printf '%s' "$ACTIVE_DIR"; else printf '%s/active' "$1"; fi; }
+roots_list() { # 去重、跳过不存在且无 .leases 的根；主根总是列出
+  local r seen=" "
+  for r in "$TREES_ROOT" $(printf '%s' "$EXTRA_ROOTS" | tr ':' ' '); do
+    [ -n "$r" ] || continue
+    case "$seen" in *" $r "*) continue ;; esac
+    seen="$seen$r "
+    printf '%s\n' "$r"
+  done
+}
+add_extra_root() { # <root>：追加额外租约根（--path 用）
+  [ -n "$1" ] || die 2 "--path 需要一个目录（租约根，其下有 .leases/）"
+  [ -d "$1" ] || die 2 "--path 目录不存在：$1"
+  case " $EXTRA_ROOTS " in *" $1 "*) return 0 ;; esac
+  EXTRA_ROOTS="${EXTRA_ROOTS:+$EXTRA_ROOTS }$1"
+}
+resolve_lease() { # <id> ⇒ 在全部根里找一个 lease 文件；重名/找不到都报错
+  local id="$1" r f hits=0 found=""
+  while IFS= read -r r; do
+    f="$(leases_dir_of "$r")/$id.lease"
+    [ -e "$f" ] || continue
+    hits=$((hits + 1)); found="$f"
+  done < <(roots_list)
+  [ "$hits" -lt 2 ] || die 2 "id '$id' 在多个租约根里同名（用 TREE_LEASE_ROOT 或 --path 指明根）"
+  [ "$hits" -eq 1 ] || die 1 "无此 lease：$id"
+  printf '%s' "$found"
+}
 
 # lease 状态：fresh / expired / pid-gone（后两者 = 可回收）
 lease_state() {
@@ -132,12 +176,12 @@ do_renew() {
   while [ "$#" -gt 0 ]; do
     case "$1" in
     --ttl) ttl="${2:-}"; shift 2 || shift || true ;;
+    --path) add_extra_root "${2:-}"; shift 2 || shift || true ;;
     *) die 2 "renew: 未知参数 $1" ;;
     esac
   done
   [ -n "$id" ] || die 2 "renew: 需要 <id>"
-  local f; f="$(lease_file "$id")"
-  [ -e "$f" ] || die 1 "renew: 无此 lease：$id"
+  local f; f="$(resolve_lease "$id")"
   case "${ttl:-0}" in ''|*[!0-9]*) die 2 "renew: --ttl 必须是非负整数" ;; esac
   [ -n "$ttl" ] || ttl="$(lease_get "$f" 6)"
   awk -F'\t' -v OFS='\t' -v c="$(now_epoch)" -v t="$ttl" '{$5=c; $6=t; print}' "$f" >"$f.tmp" &&
@@ -146,11 +190,18 @@ do_renew() {
 }
 
 do_release() {
-  local id="${1:-}"
-  [ -n "$id" ] || die 2 "release: 需要 <id>"
+  local id=""
+  local id_args=()
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+    --path) add_extra_root "${2:-}"; shift 2 || shift || true ;;
+    *) id_args+=("$1"); shift ;;
+    esac
+  done
+  [ "${#id_args[@]}" -gt 0 ] || die 2 "release: 需要 <id>"
   local f path base
-  f="$(lease_file "$id")"
-  [ -e "$f" ] || die 1 "release: 无此 lease：$id"
+  f="$(resolve_lease "${id_args[0]}")"
+  id="${id_args[0]}"
   path="$(lease_get "$f" 8)"; base="$(lease_get "$f" 9)"
   if [ -e "$path" ]; then
     if [ -n "$base" ] && git -C "$base" rev-parse --git-dir >/dev/null 2>&1; then
@@ -170,22 +221,30 @@ do_release() {
 }
 
 # ---------------------------------------------------------------- list / brief / json
-list_rows() { # 每行：state<TAB>id<TAB>owner<TAB>age<TAB>ttl<TAB>pid<TAB>path
-  local f
-  for f in "$STATE_DIR"/*.lease; do
-    [ -e "$f" ] || continue
-    local id owner created ttl pid path age
-    id="$(lease_get "$f" 1)"; owner="$(lease_get "$f" 3)"; created="$(lease_get "$f" 5)"
-    ttl="$(lease_get "$f" 6)"; pid="$(lease_get "$f" 7)"; path="$(lease_get "$f" 8)"
-    age=$(( $(now_epoch) - ${created:-0} ))
-    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$(lease_state "$f")" "$id" "$owner" "$age" "$ttl" "$pid" "$path"
-  done
+list_rows() { # 每行：state<TAB>id<TAB>owner<TAB>age<TAB>ttl<TAB>pid<TAB>path<TAB>root
+  local r f
+  while IFS= read -r r; do
+    for f in "$(leases_dir_of "$r")"/*.lease; do
+      [ -e "$f" ] || continue
+      local id owner created ttl pid path age
+      id="$(lease_get "$f" 1)"; owner="$(lease_get "$f" 3)"; created="$(lease_get "$f" 5)"
+      ttl="$(lease_get "$f" 6)"; pid="$(lease_get "$f" 7)"; path="$(lease_get "$f" 8)"
+      age=$(( $(now_epoch) - ${created:-0} ))
+      printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$(lease_state "$f")" "$id" "$owner" "$age" "$ttl" "$pid" "$path" "$r"
+    done
+  done < <(roots_list)
 }
 
 do_list() {
-  printf '== 内核树 leases（%s；根 = %s）==\n' "$(date '+%F %T')" "$TREES_ROOT"
-  local state id owner age ttl pid path n=0
-  while IFS=$'\t' read -r state id owner age ttl pid path; do
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+    --path) add_extra_root "${2:-}"; shift 2 || shift || true ;;
+    *) die 2 "list: 未知参数 $1（只认 --path <root>）" ;;
+    esac
+  done
+  printf '== 内核树 leases（%s；根 = %s）==\n' "$(date '+%F %T')" "$(printf '%s' "$(roots_list)" | paste -sd '、' -)"
+  local state id owner age ttl pid path root n=0
+  while IFS=$'\t' read -r state id owner age ttl pid path root; do
     [ -n "${id:-}" ] || continue
     n=$((n + 1))
     local flag=""
@@ -198,18 +257,26 @@ do_list() {
   done < <(list_rows)
   [ "$n" -eq 0 ] && echo "  （无 lease）"
   # active/ 下没有 lease 的目录：只报，不删（可能是别人手工建的树，交人工裁决）
-  local d
-  for d in "$ACTIVE_DIR"/*/; do
-    [ -d "$d" ] || continue
-    [ -e "$(lease_file "$(basename "$d")")" ] && continue
-    printf '  [unregistered] %s 没有 lease（只报不删）\n' "${d%/}"
-  done
+  local d r
+  while IFS= read -r r; do
+    for d in "$(active_dir_of "$r")"/*/; do
+      [ -d "$d" ] || continue
+      [ -e "$(leases_dir_of "$r")/$(basename "$d").lease" ] && continue
+      printf '  [unregistered] %s 没有 lease（只报不删）\n' "${d%/}"
+    done
+  done < <(roots_list)
   printf '结论：收尾跑 `tree-lease gc`（dry-run）确认可回收项；能删的再 `gc --apply`。\n'
 }
 
 do_brief() {
-  local state id owner age ttl pid path used=0 expired=0 gone=0
-  while IFS=$'\t' read -r state id owner age ttl pid path; do
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+    --path) add_extra_root "${2:-}"; shift 2 || shift || true ;;
+    *) die 2 "brief: 未知参数 $1（只认 --path <root>）" ;;
+    esac
+  done
+  local state id owner age ttl pid path root used=0 expired=0 gone=0
+  while IFS=$'\t' read -r state id owner age ttl pid path root; do
     [ -n "${id:-}" ] || continue
     used=$((used + 1))
     case "$state" in expired) expired=$((expired + 1)) ;; pid-gone) gone=$((gone + 1)) ;; esac
@@ -219,33 +286,45 @@ do_brief() {
 }
 
 do_json() {
-  local state id tag owner round created ttl pid path base age sep="" items="["
-  local f
-  for f in "$STATE_DIR"/*.lease; do
-    [ -e "$f" ] || continue
-    id="$(lease_get "$f" 1)"; tag="$(lease_get "$f" 2)"; owner="$(lease_get "$f" 3)"
-    round="$(lease_get "$f" 4)"; created="$(lease_get "$f" 5)"; ttl="$(lease_get "$f" 6)"
-    pid="$(lease_get "$f" 7)"; path="$(lease_get "$f" 8)"; base="$(lease_get "$f" 9)"
-    state="$(lease_state "$f")"; age=$(( $(now_epoch) - ${created:-0} ))
-    items+="${sep}{\"id\":\"${id}\",\"tag\":\"${tag}\",\"owner\":\"${owner}\",\"round\":\"${round}\",\"created\":${created:-0},\"ttl\":${ttl:-0},\"pid\":\"${pid}\",\"ageSec\":${age},\"state\":\"${state}\",\"path\":\"${path}\",\"base\":\"${base}\"}"
-    sep=","
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+    --path) add_extra_root "${2:-}"; shift 2 || shift || true ;;
+    *) die 2 "json: 未知参数 $1（只认 --path <root>）" ;;
+    esac
   done
-  items+="]"
-  printf '{"ts":"%s","root":"%s","leases":%s}\n' "$(date -Iseconds)" "$TREES_ROOT" "$items"
+  local state id tag owner round created ttl pid path base age r sep="" items="[" roots_json="[" rsep=""
+  local f
+  while IFS= read -r r; do
+    roots_json+="${rsep}\"${r}\""; rsep=","
+    for f in "$(leases_dir_of "$r")"/*.lease; do
+      [ -e "$f" ] || continue
+      id="$(lease_get "$f" 1)"; tag="$(lease_get "$f" 2)"; owner="$(lease_get "$f" 3)"
+      round="$(lease_get "$f" 4)"; created="$(lease_get "$f" 5)"; ttl="$(lease_get "$f" 6)"
+      pid="$(lease_get "$f" 7)"; path="$(lease_get "$f" 8)"; base="$(lease_get "$f" 9)"
+      state="$(lease_state "$f")"; age=$(( $(now_epoch) - ${created:-0} ))
+      items+="${sep}{\"id\":\"${id}\",\"tag\":\"${tag}\",\"owner\":\"${owner}\",\"round\":\"${round}\",\"created\":${created:-0},\"ttl\":${ttl:-0},\"pid\":\"${pid}\",\"ageSec\":${age},\"state\":\"${state}\",\"path\":\"${path}\",\"base\":\"${base}\",\"leaseRoot\":\"${r}\"}"
+      sep=","
+    done
+  done < <(roots_list)
+  items+="]"; roots_json+="]"
+  printf '{"ts":"%s","root":"%s","roots":%s,"leases":%s}\n' "$(date -Iseconds)" "$TREES_ROOT" "$roots_json" "$items"
 }
 
 # ---------------------------------------------------------------- gc
-gc_log() { [ -d "$TREES_ROOT" ] && printf '%s %s\n' "$(date -u +%FT%TZ)" "$*" >>"$GC_LOG" 2>/dev/null || true; }
+gc_log() { local msg="$1" root="${2:-$TREES_ROOT}"; [ -d "$root" ] && printf '%s %s\n' "$(date -u +%FT%TZ)" "$msg" >>"$root/gc.log" 2>/dev/null || true; }
 
 do_gc() {
   local apply=0
-  case "${1:-}" in
-  --apply) apply=1 ;;
-  '') ;;
-  *) die 2 "gc: 未知参数 $1（只认 --apply）" ;;
-  esac
-  local f id state path base reason n=0 skipped=0
-  for f in "$STATE_DIR"/*.lease; do
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+    --apply) apply=1; shift ;;
+    --path) add_extra_root "${2:-}"; shift 2 || shift || true ;;
+    *) die 2 "gc: 未知参数 $1（只认 --apply / --path <root>）" ;;
+    esac
+  done
+  local f id state path base reason n=0 skipped=0 r
+  for r in $(roots_list); do
+  for f in "$(leases_dir_of "$r")"/*.lease; do
     [ -e "$f" ] || continue
     id="$(lease_get "$f" 1)"; path="$(lease_get "$f" 8)"; base="$(lease_get "$f" 9)"
     state="$(lease_state "$f")"
@@ -284,8 +363,9 @@ do_gc() {
       fi
     fi
     rm -f "$f"
-    gc_log "GC $id $reason $path"
+    gc_log "GC $id $reason $path" "$r"
     printf 'GC %s (%s：%s)\n' "$id" "$reason" "$path"
+  done
   done
   if [ "$apply" = 1 ]; then
     printf '结论：gc --apply 回收 %s 条，跳过 %s 条（含未提交改动/base 不可用）。\n' "$n" "$skipped"
@@ -385,11 +465,28 @@ do_selftest() {
     st_bad "N4 阴控：含未提交改动的树没被跳过"
   fi
 
+  # N5 阴控：额外租约根（--path）—— 根 2 里的过期租约，不给 --path 时看不见，给了 gc 才点名
+  local root2="$tmpd/trees2"
+  mkdir -p "$root2/.leases" "$root2/active"
+  TREE_LEASE_ROOT="$root2" TREE_LEASE_DIR="$root2/.leases" TREE_LEASE_NOW=3000000 \
+    "$SELF" take "selftest:extra" extra --base "$base" --ttl 10 >/dev/null 2>&1
+  local no_path out2
+  no_path="$(TREE_LEASE_NOW=3000011 "$SELF" list 2>&1)"
+  out2="$(TREE_LEASE_NOW=3000011 "$SELF" gc --path "$root2" 2>&1)"
+  if printf '%s\n' "$no_path" | grep -q ' extra '; then
+    st_bad "N5 阴控：未给 --path 却看见了根 2 的 lease（默认根走漏）"
+  elif printf '%s\n' "$out2" | grep -q '^DRY extra (expired'; then
+    st_ok "N5 阴控：额外租约根 --path 生效（不给看不见 / 给了 gc 点名）"
+  else
+    st_bad "N5 阴控：gc --path 没看到根 2 的过期 lease（输出：$(printf '%s' "$out2" | head -1)）"
+  fi
+  "$SELF" release extra --path "$root2" >/dev/null 2>&1 || true
+
   # 清夹具（dirty 树带未提交改动，用 release --force 语义清掉后再删临时根）
   "$SELF" release dirty >/dev/null 2>&1 || true
   "$SELF" release exp >/dev/null 2>&1 || true
 
-  printf 'selftest: %s/%s 通过（1 正控 + 4 阴控）\n' "$pass" "$((pass + fail))"
+  printf 'selftest: %s/%s 通过（1 正控 + 5 阴控）\n' "$pass" "$((pass + fail))"
   return "$rc"
 }
 
@@ -401,9 +498,9 @@ case "$cmd" in
 take) do_take "$@" ;;
 renew) do_renew "$@" ;;
 release) do_release "$@" ;;
-list) do_list ;;
-brief) do_brief ;;
-json) do_json ;;
+list) do_list "$@" ;;
+brief) do_brief "$@" ;;
+json) do_json "$@" ;;
 gc) do_gc "$@" ;;
 --selftest | selftest) do_selftest ;;
 -h | --help | help) usage ;;

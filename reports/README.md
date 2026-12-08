@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1320
+- 报告总数：1325
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -25,9 +25,9 @@
 | `doc` | 19 | `doc-drift4-20261208.md` |
 | `mail` | 19 | `mail-style-audit-20261208.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
+| `d10` | 15 | `d10-monitor-r64-20261208.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `bot` | 14 | `bot-review-class-c-r37-20261206.md` |
-| `d10` | 14 | `d10-monitor-r40-20261207.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
@@ -45,10 +45,10 @@
 | `stevia` | 9 | `stevia-059-rebase-build-20261203.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
+| `wcn7861` | 9 | `wcn7861-bt-v5-prep-20261208.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `t83` | 8 | `t83-a-class-device-r60-20261208.md` |
-| `wcn7861` | 8 | `wcn7861-bt-v5-prep-20261208.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
@@ -128,6 +128,7 @@
 | `t98` | 3 | `t98-device-acceptance-20261203.md` |
 | `tablet` | 3 | `tablet-night-runner-dryrun-20261031.md` |
 | `todo` | 3 | `todo-next-20261118.md` |
+| `tree` | 3 | `tree-lease-impl-20261208.md` |
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
 | `aw88461` | 2 | `aw88461-sashiko-review-20261201.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
@@ -175,7 +176,6 @@
 | `t69` | 2 | `t69-a830-drafts-20261208.md` |
 | `t81` | 2 | `t81-deploy-put-20261130.md` |
 | `t85` | 2 | `t85-xdg-nav-prototype-20261201.md` |
-| `tree` | 2 | `tree-lease-impl-20261208.md` |
 | `v4l2` | 2 | `v4l2-compliance-overlap-20261128.md` |
 | `v4l2loopback` | 2 | `v4l2loopback-73-upgrade-20261112.md` |
 | `vk127` | 2 | `vk127-sampling-20261017.md` |
@@ -239,6 +239,7 @@
 | `foot` | 1 | `foot-text-input-evidence-20261202.md` |
 | `front` | 1 | `front-camera-flash-20261019.md` |
 | `fs` | 1 | `fs-dedup-20261127.md` |
+| `g` | 1 | `g-e3a-gtk3-text-input-upstream-20261208.md` |
 | `g0` | 1 | `g0-fstype-zero-write-20261025.md` |
 | `g138` | 1 | `g138-breakpoint-attribution-20261208.md` |
 | `greetd` | 1 | `greetd-stop-verify-20261031.md` |
@@ -327,6 +328,7 @@
 | `t74` | 1 | `t74-xdg-nav-rfc-final-20261208.md` |
 | `t79` | 1 | `t79-reply-archive-20261201.md` |
 | `t8` | 1 | `t8-elden-wake-check-20261127.md` |
+| `t89` | 1 | `t89-turnip-upstream-prep-20261208.md` |
 | `t92` | 1 | `t92-p8-fold-compensation-20261203.md` |
 | `task` | 1 | `task-inventory-20261107.md` |
 | `tb322fc` | 1 | `tb322fc-r2-kernel-public-build-audit-20261207.md` |
@@ -889,6 +891,24 @@
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
+## `d10`（15）
+
+- `d10-monitor-r64-20261208.md` — D10 六面通信巡检 r64（2026-12-08）— 只读：人类新回信 1 封（Loic Poulain，WCN7861 driver 用 fallback compatible 之问）/ 其余五面零增量
+- `d10-monitor-r40-20261207.md` — D10 通信巡检 — 第四十轮 r40（2026-12-06T22:23Z 现查，零外发）
+- `d10-monitor-r41-20261207.md` — D10 通信巡检 — 第四十一轮 r41（2026-12-06T22:4xZ 现查，零外发）
+- `d10-monitor-r42-20261207.md` — D10 通信巡检 — 第四十二轮 r42（2026-12-07T00:08Z 现查，零外发）
+- `d10-monitor-r43-20261207.md` — D10 通信巡检 — 第四十三轮 r43（2026-12-07T00:39Z 现查，零外发）
+- `d10-monitor-r44-20261207.md` — D10 通信巡检 — 第四十四轮 r44（2026-12-07T01:12Z 现查，零外发）
+- `d10-monitor-r45-20261207.md` — D10 通信巡检 — 第四十五轮 r45（2026-12-07T02:02Z 现查，零外发）
+- `d10-monitor-r46-20261207.md` — D10 通信巡检 — 第四十六轮 r46（2026-12-07T04:10Z 现查；**窗内零外发**；窗口后另有 3 件外发，逐条在 §9–§11）
+- `d10-monitor-r47-20261207.md` — D10 通信巡检 — 第四十七轮 r47（2026-12-07T08:13Z 现查；**窗内 0 封新外发由 agent 发起**，但有 4 封 Sent 需逐条交代）
+- `d10-monitor-r48-20261207.md` — D10 通信巡检 — 第四十八轮 r48（2026-12-07T09:38Z 现查；**窗内 agent 零外发**）
+- `d10-monitor-r36-20261206.md` — D10 通信 lane — 第三十六轮 r36（2026-12-06T12:25Z 现查，零外发）
+- `d10-monitor-r38-20261206.md` — D10 通信巡检 — 第三十八轮 r38（2026-12-06T14:46Z 现查，零外发）
+- `d10-monitor-20261205-d.md` — D10 通信窗口监控（第二十一轮 lane c，2026-12-05，只读）
+- `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
+- `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
+
 ## `m1`（15）
 
 - `m1-u6-pas-dtbfw-leak-20261027.md` — U6 终审：`qcom_q6v5_pas` 的 DTB 固件在成功路径泄漏（D6 丢弃依据被推翻）
@@ -923,23 +943,6 @@
 - `bot-review-backlog-fixes-20261202.md` — 机器人历史评审清账 —— 4 件待办处置（2026-12-02）
 - `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
 - `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
-
-## `d10`（14）
-
-- `d10-monitor-r40-20261207.md` — D10 通信巡检 — 第四十轮 r40（2026-12-06T22:23Z 现查，零外发）
-- `d10-monitor-r41-20261207.md` — D10 通信巡检 — 第四十一轮 r41（2026-12-06T22:4xZ 现查，零外发）
-- `d10-monitor-r42-20261207.md` — D10 通信巡检 — 第四十二轮 r42（2026-12-07T00:08Z 现查，零外发）
-- `d10-monitor-r43-20261207.md` — D10 通信巡检 — 第四十三轮 r43（2026-12-07T00:39Z 现查，零外发）
-- `d10-monitor-r44-20261207.md` — D10 通信巡检 — 第四十四轮 r44（2026-12-07T01:12Z 现查，零外发）
-- `d10-monitor-r45-20261207.md` — D10 通信巡检 — 第四十五轮 r45（2026-12-07T02:02Z 现查，零外发）
-- `d10-monitor-r46-20261207.md` — D10 通信巡检 — 第四十六轮 r46（2026-12-07T04:10Z 现查；**窗内零外发**；窗口后另有 3 件外发，逐条在 §9–§11）
-- `d10-monitor-r47-20261207.md` — D10 通信巡检 — 第四十七轮 r47（2026-12-07T08:13Z 现查；**窗内 0 封新外发由 agent 发起**，但有 4 封 Sent 需逐条交代）
-- `d10-monitor-r48-20261207.md` — D10 通信巡检 — 第四十八轮 r48（2026-12-07T09:38Z 现查；**窗内 agent 零外发**）
-- `d10-monitor-r36-20261206.md` — D10 通信 lane — 第三十六轮 r36（2026-12-06T12:25Z 现查，零外发）
-- `d10-monitor-r38-20261206.md` — D10 通信巡检 — 第三十八轮 r38（2026-12-06T14:46Z 现查，零外发）
-- `d10-monitor-20261205-d.md` — D10 通信窗口监控（第二十一轮 lane c，2026-12-05，只读）
-- `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
-- `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
 
 ## `ime`（14）
 
@@ -1164,6 +1167,18 @@
 - `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
 - `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
 
+## `wcn7861`（9）
+
+- `wcn7861-bt-v5-prep-20261208.md` — WCN7861 BT v5 备料报告（2026-12-08，第 63 轮 lane E，**零外发**）
+- `wcn7861-reply-loic-20261208.md` — wcn7861 回 Loic 草稿（2026-12-08，零外发）
+- `wcn7861-v5-prep-r53-20261208.md` — WCN7861 v5 备料报告（第五十三轮 lane A，2026-12-08）
+- `wcn7861-reply-draft-r34-20261206.md` — WCN7861 BT 回复草稿（第 34 轮，2026-12-06，只读+起草，未外发）
+- `wcn7861-baud-evidence-20261205.md` — WCN7861 波特率取证（第十七轮 lane c，设备侧只读）
+- `wcn7861-bt-ci-20261205.md` — WCN7861 BT v2 —— linux-bluetooth CI（bluez.test.bot）结果判读（2026-12-05）
+- `wcn7861-bt-driver-20261205.md` — WCN7861 蓝牙驱动侧上游 consumer：现查 + 最小补丁 + 三门（第十五轮 lane e，只备料不投）
+- `wcn7861-v2-20261205.md` — WCN7861 Bluetooth v2 备料（第十七轮 lane b，2026-12-05）
+- `wcn7861-bt-binding-device-20261204.md` — wcn7861-bt binding：机械门 + 零写盘上机 + 邮件草稿（第十四轮 lane g）
+
 ## `m4`（8）
 
 - `m4-camss-v2-20261031.md` — M4 camss v2（v2 0/2）— 撕 2/3、按 Loic 形状重构 3/3（存量修复，不含 SM8750 enable）
@@ -1196,17 +1211,6 @@
 - `t83-fwgen-acf-20261201.md` — T83-A #16：speaker ACF（awinic/y700-gen4-speakers.bin）解析 + 只留 REG 段自造件判定
 - `t83-fwgen-haptic-bdf-20261201.md` — T83 · A/G 类「真自造」两件：haptic 波形 + ath12k BDF 容器（2026-12-01，host 侧）
 - `t83-haptic-device-window-20261201.md` — T83 haptic 件的真实设备窗（2026-12-01）
-
-## `wcn7861`（8）
-
-- `wcn7861-bt-v5-prep-20261208.md` — WCN7861 BT v5 备料报告（2026-12-08，第 63 轮 lane E，**零外发**）
-- `wcn7861-v5-prep-r53-20261208.md` — WCN7861 v5 备料报告（第五十三轮 lane A，2026-12-08）
-- `wcn7861-reply-draft-r34-20261206.md` — WCN7861 BT 回复草稿（第 34 轮，2026-12-06，只读+起草，未外发）
-- `wcn7861-baud-evidence-20261205.md` — WCN7861 波特率取证（第十七轮 lane c，设备侧只读）
-- `wcn7861-bt-ci-20261205.md` — WCN7861 BT v2 —— linux-bluetooth CI（bluez.test.bot）结果判读（2026-12-05）
-- `wcn7861-bt-driver-20261205.md` — WCN7861 蓝牙驱动侧上游 consumer：现查 + 最小补丁 + 三门（第十五轮 lane e，只备料不投）
-- `wcn7861-v2-20261205.md` — WCN7861 Bluetooth v2 备料（第十七轮 lane b，2026-12-05）
-- `wcn7861-bt-binding-device-20261204.md` — wcn7861-bt binding：机械门 + 零写盘上机 + 邮件草稿（第十四轮 lane g）
 
 ## `wl2868c`（8）
 
@@ -1750,6 +1754,12 @@
 - `todo-reconcile-20261117.md` — 待办对账 — `todo-inventory-20261113.md` → 2026-11-17 真实状态
 - `todo-inventory-20261113.md` — 当前待办 + 待测 全量清单（2026-11-13）
 
+## `tree`（3）
+
+- `tree-lease-impl-20261208.md` — 内核树 lease/地契落地（lane J）——实现与验收
+- `tree-lease-path-and-62-cleanup-20261208.md` — tree-lease `--path` + §62 降数量（2026-12-08 第六十四轮）
+- `tree-lease-wiring-20261208.md` — 内核树 lease 接线（lane L）：6 处旧调用面接进 `scripts/tree-lease.sh`
+
 ## `apt`（2）
 
 - `apt-upgrade-applied-20261129.md` — 设备 apt 升级已执行（A 档「安全优先」推荐方案，2026-11-29 晚，父代理）
@@ -1984,11 +1994,6 @@
 
 - `t85-xdg-nav-prototype-20261201.md` — T85 第三步：xdg_nav_v1 服务端原型 + 最小客户端 demo（2026-12-01）
 - `t85-xdg-nav-rfc-20261201.md` — T85：xdg-nav 协议 interface XML RFC 草案 + 投前查重（2026-12-01）
-
-## `tree`（2）
-
-- `tree-lease-impl-20261208.md` — 内核树 lease/地契落地（lane J）——实现与验收
-- `tree-lease-wiring-20261208.md` — 内核树 lease 接线（lane L）：6 处旧调用面接进 `scripts/tree-lease.sh`
 
 ## `v4l2`（2）
 
@@ -2246,6 +2251,10 @@
 ## `fs`（1）
 
 - `fs-dedup-20261127.md` — 仓库文件去重（2026-11-27）—— B1 git 面聚类 / B2 backup/ 内硬链 / B3 sessions gzip 兼容性
+
+## `g`（1）
+
+- `g-e3a-gtk3-text-input-upstream-20261208.md` — G-E3a 定因（研究面）：GTK3 不调 `show_input_panel()`，上游怎么看
 
 ## `g0`（1）
 
@@ -2598,6 +2607,10 @@
 ## `t8`（1）
 
 - `t8-elden-wake-check-20261127.md` — T8：`elden-wake` 纳入 `deploy-desktop-shell.sh --check`（2026-11-27）
+
+## `t89`（1）
+
+- `t89-turnip-upstream-prep-20261208.md` — T89 余项：turnip a830 `0x44050001` 上游备料（lane P，2026-12-08）
 
 ## `t92`（1）
 
