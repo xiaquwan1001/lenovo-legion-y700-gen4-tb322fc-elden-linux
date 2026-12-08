@@ -52,6 +52,27 @@ R3_RE = re.compile(
 R5_RE = re.compile(
     r"unaffected|no (functional )?change(s)? for|unchanged for", re.I)
 
+# r61 新增 warn 级规则（同规则书 §3；R2/R4/R6）。同样只 warn：不进 BLOCK 判定。
+# R2 注释-commit 复述：commit message 词袋对新增注释词袋的覆盖率 > R2_OVERLAP 判 warn；
+#    分母 = 注释侧去 stopword 后的词数（「注释有多少是在复述 message」），
+#    注释词数 < R2_MIN_TOKENS 不判（太短的注释覆盖率无意义）。
+R2_OVERLAP = 0.6
+R2_MIN_TOKENS = 6
+R2_STOPWORDS = frozenset(
+    "a an and are as at be because been before but by can could did do does "
+    "for from had has have he her his if in into is it its may must no not of "
+    "on only or our shall she should so than that the their them then there "
+    "these they this those to up was we were what when which while who why "
+    "will with would you your via per also all any each more most some such"
+    .split())
+# R4 跨文件实现复述：binding/DT 补丁正文里的 drivers/ 侧符号（文件名 .c/.h、drivers/ 路径、
+#    foo() 形式的函数名）。只在该补丁不往 drivers/** 落代码时判（写驱动的补丁说自己的文件正常）。
+R4_SYM_RE = re.compile(
+    r"\b[\w./-]+\.(?:c|h)\b|\bdrivers/[\w./-]+|\b[a-z_][a-z0-9_]{3,}\(\)")
+# R6 重复注释块：归一化后长度 ≥ R6_MIN_LEN、出现 ≥2 次判 warn（不判 `{ }` 之类短注释）。
+R6_MIN_REPEAT = 2
+R6_MIN_LEN = 20
+
 SUBJECT_MAX = 75
 BODY_MAX_LINES = 20
 COVER_MAX_LINES = 30
@@ -140,6 +161,128 @@ def check_r1(name, text):
         in_comment = (in_comment or opens > 0) and closes < opens \
             + (1 if prev_in and opens == 0 else 0)
     flush()
+    return f
+
+
+def _strip_comment_marks(text):
+    """去掉注释定界符与行首 '*'，供 R2/R6 做纯文本比较。
+
+    行尾注释（`code; /* … */`）只留注释部分 —— R6 比的是注释文本，不是同一行代码。
+    """
+    m = re.search(r"/\*|//", text)
+    if m:
+        text = text[m.start():]
+    text = re.sub(r"/\*+|\*+/|//", " ", text)
+    return re.sub(r"(?m)^\s*\*+(?!/)", " ", text)
+
+
+def _added_comments(text):
+    """Yield (path, lineno, comment_text) for every comment block in '^+' lines.
+
+    `/* … */`（含跨行）与连续的 `//` 行各算一块；diff 上下文行不打断块状态
+    （与 check_r1 同口径）。
+    """
+    path = None
+    in_block = False
+    buf, start_path, start_line = [], None, 0
+
+    def emit():
+        return (start_path, start_line, "\n".join(buf)) if buf and start_path else None
+
+    for i, ln in enumerate(text.splitlines(), 1):
+        m = re.match(r"^\+\+\+ b/(\S+)", ln)
+        if m:
+            path = m.group(1)
+            continue
+        if not ln.startswith("+") or ln.startswith("+++"):
+            continue
+        body = ln[1:]
+        if in_block:
+            buf.append(body)
+            if "*/" in body:
+                in_block = False
+                out = emit()
+                buf = []
+                if out:
+                    yield out
+            continue
+        opens = body.count("/*")
+        if opens and "*/" in body[body.index("/*"):]:   # 单行块注释
+            yield path, i, body
+            continue
+        if opens:
+            in_block = True
+            buf, start_path, start_line = [body], path, i
+            continue
+        stripped = body.lstrip()
+        if stripped.startswith("//"):
+            if not buf:
+                buf, start_path, start_line = [], path, i
+            buf.append(body)
+            continue
+        out = emit()
+        buf = []
+        if out:
+            yield out
+    out = emit()
+    if out:
+        yield out
+
+
+def _word_bag(text):
+    """Lower-case word/identifier bag of text, stopwords removed."""
+    return {w for w in re.findall(r"[a-z_][a-z0-9_]{1,}", text.lower())
+            if w not in R2_STOPWORDS}
+
+
+def check_r2(name, text, body):
+    """R2：commit message 与新增注释的词袋覆盖率（注释侧为分母）。"""
+    comments = list(_added_comments(text))
+    if not comments:
+        return []
+    c_bag = _word_bag("\n".join(c[2] for c in comments))
+    if len(c_bag) < R2_MIN_TOKENS:
+        return []
+    m_bag = _word_bag("\n".join(body))
+    ratio = len(c_bag & m_bag) / len(c_bag)
+    if ratio <= R2_OVERLAP:
+        return []
+    path, lineno, _ = comments[0]
+    return [("WARN", "R2 注释复述 message %.2f > %.2f（注释词 %d 个）: %s:%d"
+             % (ratio, R2_OVERLAP, len(c_bag), path, lineno))]
+
+
+def check_r4(name, text, body, body_start, paths):
+    """R4：binding/DT 补丁正文点名 drivers/ 侧实现符号（r55 §3 命中 #4）。"""
+    if not paths:
+        return []
+    docs_only = all(p.startswith("Documentation/devicetree/bindings/")
+                    or re.match(r"^arch/[^/]+/boot/dts/", p) for p in paths)
+    if not docs_only:
+        return []
+    for j, ln in enumerate(body):
+        m = R4_SYM_RE.search(ln)
+        if m:
+            return [("WARN", "R4 binding/DT 正文提 drivers/ 符号 %r: %s:%d"
+                     % (m.group(0), name, body_start + j))]
+    return []
+
+
+def check_r6(name, text):
+    """R6：同一补丁内归一化后重复出现的注释块（r55 §3 命中 #8）。"""
+    seen = {}
+    for path, lineno, raw in _added_comments(text):
+        norm = re.sub(r"\s+", " ", _strip_comment_marks(raw)).strip().lower()
+        if len(norm) < R6_MIN_LEN:
+            continue
+        seen.setdefault(norm, []).append((path, lineno))
+    f = []
+    for norm, hits in seen.items():
+        if len(hits) < R6_MIN_REPEAT:
+            continue
+        path, lineno = hits[0]
+        f.append(("WARN", "R6 注释块重复 %d 次（归一化 %d 字符）: %s:%d"
+                  % (len(hits), len(norm), path, lineno)))
     return f
 
 
@@ -276,6 +419,9 @@ def check_patch_file(path, generic_driver):
     findings += check_r1(path, text)
     findings += _body_rule_warn(path, body, body_start, "R3", R3_RE, "测试叙述句")
     findings += _body_rule_warn(path, body, body_start, "R5", R5_RE, "「无影响」安抚句")
+    findings += check_r2(path, text, body)
+    findings += check_r4(path, text, body, body_start, patch_paths(text))
+    findings += check_r6(path, text)
     return subject, body, findings
 
 
@@ -410,6 +556,47 @@ def selftest():
         "Input: aw86927: clamp boost voltage",
         "Older variants keep the previous behaviour because their\n"
         "boost reference differs.\n")))
+
+    # r61: R2/R4/R6 —— 同样 NEG（必命中，仅 warn）+ POS（不误报）。
+    r2_neg = _mk("Input: aw86927: lengthen the boost settle delay",
+                 "The boost converter needs a longer settle delay before\n"
+                 "playback starts because the reference ramps slower than\n"
+                 "the default timeout expects.\n") \
+        + "@@ -39,2 +39,5 @@\n" \
+        + "+/* The boost converter needs a longer settle delay before\n" \
+        + "+ * playback starts because the reference ramps slower than\n" \
+        + "+ * the default timeout expects. */\n"
+    cases.append(("R2 NEG: 注释复述 message 判 warn", 2, r2_neg))
+    cases.append(("R2 POS: 注释补新信息不判", 0, _mk(
+        "Input: aw86927: lengthen the boost settle delay",
+        "Bit 2 of PLAYCFG3 is BRK_BST_MD on the AW8693X parts; keep\n"
+        "it clear while the RAM waveform is running.\n") \
+        + "@@ -39,1 +39,1 @@\n" \
+        + "+/* Reference ramp measured at 4 ms on the AW86937 EVT unit. */\n"))
+    bind = "Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml"
+    cases.append(("R4 NEG: binding 正文提 btqca.c 判 warn", 2, _mk(
+        "dt-bindings: bluetooth: qcom: add WCN7861 fallback",
+        "The WCN7861 part uses hmtbtfw20.tlv instead of the WCN7850\n"
+        "default images that btqca.c loads.\n", bind)))
+    cases.append(("R4 POS: binding 正文不点名实现文件", 0, _mk(
+        "dt-bindings: bluetooth: qcom: add WCN7861 fallback",
+        "The WCN7861 part needs its own firmware file names, so the\n"
+        "compatible gains a fallback to the existing binding.\n", bind)))
+    r6_block = "/* Same text about the legacy combined RUP and AUP commands */"
+    cases.append(("R6 NEG: 同文本注释块出现 2 次判 warn", 2, _mk(
+        "Input: aw86927: describe the RAM waveform format",
+        "PLAYCFG3 bit 2 selects the break mode; the RAM waveform\n"
+        "header must match the 16-bit layout below.\n") \
+        + "@@ -10,1 +10,1 @@\n+" + r6_block + "\n" \
+        + "@@ -20,1 +20,1 @@\n+" + r6_block + "\n"))
+    cases.append(("R6 POS: 措辞不同的两块注释不判", 0, _mk(
+        "Input: aw86927: describe the RAM waveform format",
+        "PLAYCFG3 bit 2 selects the break mode; the RAM waveform\n"
+        "header must match the 16-bit layout below.\n") \
+        + "@@ -10,1 +10,1 @@\n"
+        + "+/* Legacy combined RUP and AUP commands on the first CSID block. */\n" \
+        + "@@ -20,1 +20,1 @@\n"
+        + "+/* Split AUP and RUP commands, so the second block needs two writes. */\n"))
 
     ok = True
     with tempfile.TemporaryDirectory() as td:
