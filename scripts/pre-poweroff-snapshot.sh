@@ -19,7 +19,7 @@ mkdir -p logs .pi/handoff
 snap() {
   local ts head now f
   now=$(date '+%F %T %Z'); ts=$(date '+%Y%m%d-%H%M')
-  f=".pi/handoff/POWEROFF-$(date +%Y%m%d)-$(date +%H%M).md"
+  f=".pi/handoff/POWEROFF-$(date +%Y%m%d).md"   # 固定名，每次覆盖（正文含时刻）
   {
     echo "# 断电快照 $(date '+%F %T %Z')  （deadline 23:30 CST）"
     echo
