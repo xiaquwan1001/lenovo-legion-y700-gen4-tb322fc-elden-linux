@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1293
+- 报告总数：1295
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -14,7 +14,7 @@
 | `droidloom` | 65 | `droidloom-100-assess-r52-20261208.md` |
 | `upstream` | 55 | `upstream-batch-20261209-20261205.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
-| `t82` | 29 | `t82-d07-prep-r36-20261206.md` |
+| `t82` | 30 | `t82-dt-diffset-attribution-r60-20261208.md` |
 | `atl` | 26 | `atl-368-review-r59-20261208.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `limbus` | 23 | `limbus-appsealing-static-r49-20261208.md` |
@@ -47,10 +47,10 @@
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `repo` | 8 | `repo-slim-r28-20261206.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
+| `t83` | 8 | `t83-a-class-device-r60-20261208.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
-| `t83` | 7 | `t83-a-class-firmware-swap-20261201.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
 | `wcn7861` | 7 | `wcn7861-v5-prep-r53-20261208.md` |
@@ -606,8 +606,9 @@
 - `q28-dossier-B-mail-external.md` — Q28 类现象 — 邮件与外部资料档（B 卷）
 - `q28-dossier-C-device-evidence.md` — Q28 dossier-C —— 设备实测证据（watchdog 日志 / journal 全 boot / dmesg / sysfs）
 
-## `t82`（29）
+## `t82`（30）
 
+- `t82-dt-diffset-attribution-r60-20261208.md` — T82 纯上游 DT schema 差集归因（第六十轮 lane E，2026-12-08）
 - `t82-d07-prep-r36-20261206.md` — D07（`qcom,wcn7861-bt`）判定：**由在飞 v4 承载，不新开系列** + 四变体实测（R36，零外发）
 - `t82-binding-batch-r24-20261205.md` — T82 binding「分批修」第一刀：本地 draft 绑定的 strict 风格批（2026-12-05 第二十四轮 lane d）
 - `t82-0002-smmu-smr-20261204.md` — T82 `0002`（删 q6apm-dai iommus 覆盖）定性：`SMR mask 0x80 out of range for SMMU (0x2)` = 本地 preserve 分支没给 `smr_mask_mask` 定宽的必然结果 ⇒ **裁决 ①（0002 标 REJECTED，保持下游 4 条精确 ID）**，系统性前提在 ③（`arm-smmu` + D37）
@@ -1170,6 +1171,17 @@
 - `script-tidy-20261106.md` — 脚本 / 工具整理（2026-11-06 第四轮）
 - `script-audit-20261105.md` — 脚本工具审计与提速（2026-11-05）
 
+## `t83`（8）
+
+- `t83-a-class-device-r60-20261208.md` — T83 · A 类「零成本 3 件」真上机（第六十轮 lane F，2026-12-08）
+- `t83-a-class-firmware-swap-20261201.md` — T83 · A 类「零成本减负 3 件」离线备件 + 可回滚脚本（2026-12-01，未上机）
+- `t83-bdf-kernel-prereq-20261201.md` — T83 · BDF 件的内核前置：让 7.3.6 树真的去读 `board-2.bin`（草案，不上机）
+- `t83-device-readonly-forensics-20261201.md` — T83 三件固件替换前的设备只读取证（2026-12-01）
+- `t83-device-window-plan-20261201.md` — T83 设备窗执行预案 · haptic / BDF / speaker ACF（2026-12-01，host 侧）
+- `t83-fwgen-acf-20261201.md` — T83-A #16：speaker ACF（awinic/y700-gen4-speakers.bin）解析 + 只留 REG 段自造件判定
+- `t83-fwgen-haptic-bdf-20261201.md` — T83 · A/G 类「真自造」两件：haptic 波形 + ath12k BDF 容器（2026-12-01，host 侧）
+- `t83-haptic-device-window-20261201.md` — T83 haptic 件的真实设备窗（2026-12-01）
+
 ## `wl2868c`（8）
 
 - `wl2868c-v10-landed-20261111.md` — wl2868c v10 落地 + 投递报告（2026-11-11）
@@ -1200,16 +1212,6 @@
 - `kernel-upstream-delta-20261129.md` — 最新上游内核源码增量调研（对齐我们的工作面）— 2026-11-29
 - `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
 - `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
-
-## `t83`（7）
-
-- `t83-a-class-firmware-swap-20261201.md` — T83 · A 类「零成本减负 3 件」离线备件 + 可回滚脚本（2026-12-01，未上机）
-- `t83-bdf-kernel-prereq-20261201.md` — T83 · BDF 件的内核前置：让 7.3.6 树真的去读 `board-2.bin`（草案，不上机）
-- `t83-device-readonly-forensics-20261201.md` — T83 三件固件替换前的设备只读取证（2026-12-01）
-- `t83-device-window-plan-20261201.md` — T83 设备窗执行预案 · haptic / BDF / speaker ACF（2026-12-01，host 侧）
-- `t83-fwgen-acf-20261201.md` — T83-A #16：speaker ACF（awinic/y700-gen4-speakers.bin）解析 + 只留 REG 段自造件判定
-- `t83-fwgen-haptic-bdf-20261201.md` — T83 · A/G 类「真自造」两件：haptic 波形 + ath12k BDF 容器（2026-12-01，host 侧）
-- `t83-haptic-device-window-20261201.md` — T83 haptic 件的真实设备窗（2026-12-01）
 
 ## `waydroid`（7）
 
