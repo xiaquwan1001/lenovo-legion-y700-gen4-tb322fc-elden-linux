@@ -82,15 +82,46 @@ REPLY_OWN_LINES_WARN = 12
 REPLY_OWN_LINES_HIGH = 22
 R8_GREET_RE = re.compile(
     r"(?i)^\s*(hi|hello|hey|dear|greetings|good (morning|afternoon|evening))\b")
+# r63（reports/mail-style-audit-20261208.md §3）：R9 的两处实测漏判 --
+#   ① 回信是 75 列硬折行，`feel free` 被折成 `feel\nfree`，逐行匹配漏掉 ⇒ 匹配前先归一空白；
+#   ② 我们真实写过的纯客套句（"Sorry for the late reply"、"Sorry about that"、
+#      "thanks for reading it"）不在词表里 ⇒ 补进 R9，并新增 R9b 整行客套判据。
+# 全部改成非捕获组：`findall` 现在返回命中串本身（原来返回元组，报到报文里只剩第一组）。
 R9_META_RE = re.compile(
-    r"(?i)(hope (this|that|it) (helps|is)|let me know|feel free|"
-    r"happy to (help|answer|clarify|do)|would you prefer|any (thoughts|feedback)|"
-    r"please (let me know|advise|confirm)|don'?t hesitate|just a (quick|gentle) (note|ping))")
-R9_META_LIMIT = 1     # 命中 >1 处才 warn（单词级巧合不判）
+    r"(?i)(?:hope (?:this|that|it) (?:helps|is)|let me know|feel free|"
+    r"happy to (?:help|answer|clarify|do)|would you prefer|any (?:thoughts|feedback)|"
+    r"please (?:let me know|advise|confirm)|don'?t hesitate|just a (?:quick|gentle) (?:note|ping)|"
+    r"sorry for the (?:late reply|late response|delay|noise|churn)|sorry about that|"
+    r"apologies for the (?:late reply|late response|delay|noise|churn)|"
+    r"thanks for (?:reading|reviewing|looking at (?:it|this))|"
+    r"if you (?:want|prefer)|would you like|tell me how)")
+R9_META_LIMIT = 1     # 行内命中 >1 处才 warn（单词级巧合不判）
+# R9b：整行只有客套话（"Thanks for the review." / "Sorry about that."）-- 单条也判。
+# 这是 Konrad 点名的那类填充句；原来被 R9_META_LIMIT=1 放过。
+R9_ACK_RE = re.compile(
+    r"(?i)^\s*(?:thanks|thank you|cheers|much appreciated|sorry|apologies)\b"
+    r"[^.>\n]{0,40}[.!]?\s*$")
+# 回信尾部：git 签名分隔 + 我们强制的 AI 披露块 + "Regards, / Qianhui" 落款。
+# 这一段是政策/工具生成的样板，不是作者正文；原来只认 `-- `（两短横），我方一律写 `---`，
+# 于是每封回信被多算 4-5 行，把 10 行的回信顶过 R7=12 的界。
+REPLY_SIGNOFF_RE = re.compile(r"(?i)^(?:regards|best regards|thanks|thank you|cheers|sincerely)\b[,.!]?$")
+REPLY_NAME_RE = re.compile(r"^[A-Z][\w'.-]+(?: [A-Z][\w'.-]+)?$")
+# 强制披露段（≤5 行）也不计入作者正文：它是工具/政策样板，每封固定出现，
+# 不区分长短就会把一封 10 行回信顶过 R7=12。
+REPLY_DISCLOSURE_RE = re.compile(
+    r"(?i)(ai[- ]assist|prepared with (?:the help of )?(?:an )?(?:ai|llm)|"
+    r"llm coding assistant|ai assistance|help of an llm)")
+REPLY_DISCLOSURE_MAX_LINES = 5
 
 SUBJECT_MAX = 75
 BODY_MAX_LINES = 20
-COVER_MAX_LINES = 30
+# cover letter 与单补丁 message 是两类东西，不能共用一套行数预算（2026-12-08 裁定，
+# 依据 = reports/mail-style-audit-20261208.md §3.4 U2 + LKML 10,000 封同类分位：
+#   人类 cover 中位 31 / p75 53 / p86 78；人类单补丁 中位 13 / p86 30。
+# 旧值 30 = 单补丁 p86 被套到 cover 上 ⇒ 把「在人类常态内」的 cover 判红（漏掉真越界的反面：过度严）。
+# 现：cover 超 53 行 WARN、超 78（人类 p86）RED；单补丁仍走 BODY_MAX_LINES。
+COVER_MAX_LINES = 78      # 人类 cover p86
+COVER_WARN_LINES = 53     # 人类 cover p75
 LINE_MAX = 75
 MAX_PARAS = 3
 
@@ -367,10 +398,13 @@ def check_message(name, subject, body, generic_driver, body_start=1):
     if len(subject) > SUBJECT_MAX:
         red("subject %d > %d 字符" % (len(subject), SUBJECT_MAX))
     content = [ln for ln in core if ln.strip() and not ln.strip().startswith(">")]
-    limit = COVER_MAX_LINES if re.search(r"cover[- ]letter|0/0*",
-                                         os.path.basename(name)) else BODY_MAX_LINES
+    is_cover = bool(re.search(r"cover[- ]letter|0/0*", os.path.basename(name)))
+    limit = COVER_MAX_LINES if is_cover else BODY_MAX_LINES
     if len(content) > limit:
         red("正文非空行 %d > %d" % (len(content), limit))
+    elif is_cover and len(content) > COVER_WARN_LINES:
+        warn("cover 正文非空行 %d > %d（人类 cover p75；p86=%d 才判红）"
+             % (len(content), COVER_WARN_LINES, COVER_MAX_LINES))
     long_lines = [ln for ln in body if len(ln) > LINE_MAX]
     if long_lines:
         red("%d 行超过 %d 列（最长 %d）" % (len(long_lines), LINE_MAX,
@@ -444,6 +478,22 @@ def check_patch_file(path, generic_driver):
 
 
 # ---------------------------------------------------------------- reply 模式（r62）
+def _drop_disclosure_paragraphs(own):
+    """Drop forced AI-disclosure paragraphs; they are policy boilerplate, not prose."""
+    out, para = [], []
+    for ln in own + [""]:
+        if ln.strip():
+            para.append(ln)
+            continue
+        if para:
+            head = "\n".join(para[:2])
+            if not (REPLY_DISCLOSURE_RE.search(head)
+                    and len(para) <= REPLY_DISCLOSURE_MAX_LINES):
+                out += para
+            para = []
+    return out
+
+
 def reply_findings(path):
     """回复邮件的 warn 检查（R7 长度 / R8 问候 / R9 meta 套话 / R10 顶部回复）。"""
     with open(path, encoding="utf-8", errors="replace") as fh:
@@ -456,11 +506,34 @@ def reply_findings(path):
             break
     quote = [ln for ln in lines if ln.startswith(">")]
     own = [ln for ln in lines if ln.strip() and not ln.startswith(">")]
-    # 去掉签名/trailer 段（"-- " 之后）
+    # 去掉签名/披露样板段（`--` / `---` 之后）。
+    # `---` 只有在尾部（剩余 ≤6 行且含披露或落款）才算分隔线；否则它是正文里的
+    # 水平线/围栏（.md 草稿），当分隔会静默截掉后文。
     for i, ln in enumerate(own):
-        if ln.strip() == "--":
+        s = ln.strip()
+        if s == "--":
             own = own[:i]
             break
+        if s == "---":
+            tail = own[i + 1:]
+            if len([x for x in tail if x.strip()]) <= 6 and (
+                    REPLY_DISCLOSURE_RE.search("\n".join(tail))
+                    or any(REPLY_SIGNOFF_RE.match(x.strip()) for x in tail)):
+                own = own[:i]
+            break
+    # 再去尾部落款（"Regards," 一行 + 可选姓名一行），最多剥两轮
+    for _ in range(2):
+        while own and not own[-1].strip():
+            own.pop()
+        if own and REPLY_NAME_RE.match(own[-1].strip()):
+            own.pop()
+            while own and not own[-1].strip():
+                own.pop()
+        if own and REPLY_SIGNOFF_RE.match(own[-1].strip()):
+            own.pop()
+            continue
+        break
+    own = _drop_disclosure_paragraphs(own)
     findings = []
     n = len(own)
     if n > REPLY_OWN_LINES_WARN:
@@ -469,13 +542,19 @@ def reply_findings(path):
                          % (n, REPLY_OWN_LINES_WARN)))
     head = "\n".join(own[:2])
     if R8_GREET_RE.search(head):
-        findings.append(("WARN", "R8 开头问候语（LKML 人类回复仅 15%% 以问候开场）"))
+        findings.append(("WARN", "R8 开头问候语（LKML 人类回复仅 15% 以问候开场）"))
     # 引号内出现套话 = 在举例/引用它，不算自己写；先剥掉 "..." 与 `...`。
+    # 再归一空白：回信是 75 列折行，跨行的套话（`feel\nfree`）逐行匹配必漏。
     spoken = re.sub(r'"[^"\n]*"|`[^`\n]*`', " ", " ".join(own))
+    spoken = re.sub(r"\s+", " ", spoken)
     hits = R9_META_RE.findall(spoken)
     if len(hits) > R9_META_LIMIT:
         findings.append(("WARN", "R9 meta/客套套话 %d 处（人类回复 4.6%%）：%s"
-                         % (len(hits), ", ".join(sorted({h[0] for h in hits})))))
+                         % (len(hits), ", ".join(sorted(set(hits))))))
+    ack = [ln.strip() for ln in own if R9_ACK_RE.match(ln.strip())]
+    if ack:
+        findings.append(("WARN", "R9b 整行只有客套话（人类回复 4.6%% 带 meta 套话）：%s"
+                         % " | ".join(a[:48] for a in ack[:3])))
     # R10 顶部回复：全部自有正文都在第一段引用之前，且引用块在后面
     first_q = next((i for i, ln in enumerate(lines) if ln.startswith(">")), None)
     if quote and first_q is not None:
@@ -697,6 +776,19 @@ def selftest():
         "Short answer: yes.\n\n> quoted line one\n> quoted line two\n"))
     reply_cases.append(("reply NEG 引用在前作答在后", False,
         "> quoted line one\n\nYes.\n"))
+    # r63 三条回归例：每条都能判死对应的修复（回退任一项，本组即 FAIL）
+    reply_cases.append(("reply NEG 披露+落款不计长", False,
+        "\n".join("own prose line %d stays short." % i for i in range(10)) + "\n\n"
+        "Disclosure: this reply was prepared with the help of an LLM coding\n"
+        "assistant; the author re-checked the facts and takes responsibility\n"
+        "for the content.\n"
+        "\nBest regards,\nQianhui Xu\n"))
+    reply_cases.append(("reply POS 折行套话", True,
+        "> quoted line\n\nAgreed, will fix.\n\n"
+        "If that is just my misreading, feel\nfree to ignore, and let me\n"
+        "know if you would rather have it as a v4.\n"))
+    reply_cases.append(("reply POS 整行客套", True,
+        "Hi,\n\nThanks for the review.\n\nAgreed, the claim is too broad; fixed in v4.\n"))
 
     ok = True
     with tempfile.TemporaryDirectory() as td:
@@ -720,6 +812,22 @@ def selftest():
                 ok = False
             print("selftest: %-22s expect_warn=%s got=%s [%s]"
                   % (desc, expect_warn, got_warn, status))
+        # 2026-12-08（第六十三轮）：cover 类行数预算按人类 cover 同类分位标定
+        # （中位 31 / p75 53 嗇 WARN / p86 78 嗇 RED），不再沿用单补丁 p86=30。
+        # 两例都是「拿旧阈值必错」的判别力销：60 行在旧值下 RED（过度严）、80 行任何时候都 RED。
+        for n, expect in ((60, 2), (80, 1)):
+            text = ("Subject: [PATCH 0/1] drm/panel: foo: add a mode\n\n"
+                    + "\n".join("Panel %d was measured at 60 Hz with the vendor timing set." % i
+                                for i in range(n)) + "\n")
+            p = os.path.join(td, "0000-cover-letter.patch")
+            with open(p, "w", encoding="utf-8") as fh:
+                fh.write(text)
+            rc = run([p])
+            status = "ok" if rc == expect else "FAIL"
+            if rc != expect:
+                ok = False
+            print("selftest: %-22s expect=%d got=%d [%s]"
+                  % ("cover %d 行" % n, expect, rc, status))
     print("selftest:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
