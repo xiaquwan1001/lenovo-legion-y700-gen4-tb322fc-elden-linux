@@ -1,0 +1,138 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+ath12k: start a station vdev in the mode the BSS actually uses
+
+A station that associates to a VHT-only BSS on 5 GHz is still started in
+HE/EHT phymode, because the phymode is derived from the channel width and
+only downgraded when the device itself lacks EHT support. The firmware then
+runs an HE vdev on a BSS that never advertised HE and reports beacon loss
+(WMI_ROAM_REASON_BEACON_MISS) a few seconds after association, so no DHCP
+lease is ever acquired.
+
+Downgrade the phymode to the matching VHT mode when the BSS does not advertise
+HE support. 2.4 GHz HT-only APs are left untouched on purpose: they work in
+HE mode today.
+
+Groundwork and measurements (VHT-only AP: assoc ok, 4-way ok, beacon rx stuck
+at 1, link torn down after ~10 s, firmware event reason 2):
+- patches/local/ath12k-vht-only-20261208/README.md
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index 7872e7cb3c06..7278a02b132a 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -11251,6 +11251,56 @@ void ath12k_mac_op_remove_chanctx(struct ieee80211_hw *hw,
+ }
+ EXPORT_SYMBOL(ath12k_mac_op_remove_chanctx);
+ 
++static enum wmi_phy_mode
++ath12k_mac_down_grade_eht_mode(enum wmi_phy_mode mode)
++{
++	switch (mode) {
++	case MODE_11BE_EHT20:
++		return MODE_11AX_HE20;
++	case MODE_11BE_EHT40:
++		return MODE_11AX_HE40;
++	case MODE_11BE_EHT80:
++		return MODE_11AX_HE80;
++	case MODE_11BE_EHT80_80:
++		return MODE_11AX_HE80_80;
++	case MODE_11BE_EHT160:
++	case MODE_11BE_EHT160_160:
++	case MODE_11BE_EHT320:
++		return MODE_11AX_HE160;
++	case MODE_11BE_EHT20_2G:
++		return MODE_11AX_HE20_2G;
++	case MODE_11BE_EHT40_2G:
++		return MODE_11AX_HE40_2G;
++	default:
++		return mode;
++	}
++}
++
++static enum wmi_phy_mode
++ath12k_mac_down_grade_he_mode(enum wmi_phy_mode mode)
++{
++	switch (mode) {
++	case MODE_11AX_HE20:
++		return MODE_11AC_VHT20;
++	case MODE_11AX_HE40:
++		return MODE_11AC_VHT40;
++	case MODE_11AX_HE80:
++		return MODE_11AC_VHT80;
++	case MODE_11AX_HE80_80:
++		return MODE_11AC_VHT80_80;
++	case MODE_11AX_HE160:
++		return MODE_11AC_VHT160;
++	case MODE_11AX_HE20_2G:
++		return MODE_11AC_VHT20_2G;
++	case MODE_11AX_HE40_2G:
++		return MODE_11AC_VHT40_2G;
++	case MODE_11AX_HE80_2G:
++		return MODE_11AC_VHT80_2G;
++	default:
++		return mode;
++	}
++}
++
+ static enum wmi_phy_mode
+ ath12k_mac_check_down_grade_phy_mode(struct ath12k *ar,
+ 				     enum wmi_phy_mode mode,
+@@ -11277,34 +11327,7 @@ ath12k_mac_check_down_grade_phy_mode(struct ath12k *ar,
+ 	if (eht_cap && eht_cap->has_eht)
+ 		return mode;
+ 
+-	switch (mode) {
+-	case MODE_11BE_EHT20:
+-		down_mode = MODE_11AX_HE20;
+-		break;
+-	case MODE_11BE_EHT40:
+-		down_mode = MODE_11AX_HE40;
+-		break;
+-	case MODE_11BE_EHT80:
+-		down_mode = MODE_11AX_HE80;
+-		break;
+-	case MODE_11BE_EHT80_80:
+-		down_mode = MODE_11AX_HE80_80;
+-		break;
+-	case MODE_11BE_EHT160:
+-	case MODE_11BE_EHT160_160:
+-	case MODE_11BE_EHT320:
+-		down_mode = MODE_11AX_HE160;
+-		break;
+-	case MODE_11BE_EHT20_2G:
+-		down_mode = MODE_11AX_HE20_2G;
+-		break;
+-	case MODE_11BE_EHT40_2G:
+-		down_mode = MODE_11AX_HE40_2G;
+-		break;
+-	default:
+-		down_mode = mode;
+-		break;
+-	}
++	down_mode = ath12k_mac_down_grade_eht_mode(mode);
+ 
+ 	ath12k_dbg(ar->ab, ATH12K_DBG_MAC,
+ 		   "mac vdev start phymode %s downgrade to %s\n",
+@@ -11414,6 +11437,23 @@ ath12k_mac_vdev_start_restart(struct ath12k_link_vif *arvif,
+ 	arg.mode = ath12k_mac_check_down_grade_phy_mode(ar, arg.mode,
+ 							chandef->chan->band,
+ 							ahvif->vif->type);
++
++	/* A station must start the vdev in the mode the BSS actually uses: when the
++	 * BSS does not advertise HE, running an HE/EHT vdev makes the firmware
++	 * report beacon loss a few seconds after association. 2.4 GHz HT-only APs
++	 * work in HE mode today, so only the 5 GHz case is downgraded here.
++	 */
++	if (ahvif->vif->type == NL80211_IFTYPE_STATION &&
++	    chandef->chan->band == NL80211_BAND_5GHZ && !link_conf->he_support) {
++		enum wmi_phy_mode sta_mode = ath12k_mac_down_grade_he_mode(arg.mode);
++
++		if (sta_mode != arg.mode) {
++			ath12k_dbg(ar->ab, ATH12K_DBG_MAC,
++				   "mac vdev start phymode %s for VHT-only BSS\n",
++				   ath12k_mac_phymode_str(sta_mode));
++			arg.mode = sta_mode;
++		}
++	}
+ 	arg.min_power = 0;
+ 	arg.max_power = chandef->chan->max_power;
+ 	arg.max_reg_power = chandef->chan->max_reg_power;
