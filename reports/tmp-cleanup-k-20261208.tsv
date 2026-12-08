@@ -1,0 +1,279 @@
+path	bytes	kind	head_sha	dirty	action	manifest
+/tmp/p059	8374424054	deb-unpack	NOHEAD	0	rm-rf-after-tar	backup/tmp-archive-20261208/p059-k/MANIFEST.md
+/tmp/nvt-hotplug	7396688156	evidence-dir	NOHEAD	0	rm-rf-after-tar	backup/tmp-archive-20261208/nvt-hotplug-k/MANIFEST.md
+/tmp/dl52tgt	5056053460	cargo-target	NOHEAD	0	rm-rf-after-tar	backup/tmp-archive-20261208/dl52tgt-k/MANIFEST.md
+/tmp/bdfk-check	4030556819	kernel-build-tree	a6726a2def8f12b625e851930149c6be8fa82146	0	rm-rf-after-tar	backup/tmp-archive-20261208/bdfk-check-k/MANIFEST.md
+/tmp/rv419	1757840	evidence-dir	NOHEAD	0	rm-rf-after-tar	backup/tmp-archive-20261208/rv419-k/MANIFEST.md
+/tmp/r481-base	2942304825		39cafedb5dc93852b62457f57cd0e07683677367	0	kept-recent-mtime	
+/tmp/drmpanel/mlcheck	1992621320	kernel-clone	ca0fb2ad03e2636cfbf112ea7a5eff448fa84aaf	0	kept-out-of-scope-kernel-clone	
+/tmp/t82boot2	1916698056	kernel-worktree	a6726a2def8f12b625e851930149c6be8fa82146	2	worktree-removed	backup/tmp-archive-20261208/t82boot2-k/MANIFEST.md
+/tmp/base-wt	1714794484	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/base-wt-k/MANIFEST.md
+/tmp/b6-apply	1713778079	kernel-clone	NOHEAD	41	kept-out-of-scope-kernel-clone	
+/tmp/pf-v4	1707494847		fe6ff8d5d675c01793b9f051d16055dd4aa75244	0	kept-recent-mtime	
+/tmp/iris-rc5	1685274917	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/iris-rc5-k/MANIFEST.md
+/tmp/nvt-style	1677642925	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/nvt-style-k/MANIFEST.md
+/tmp/dwc3-v12-base	1676074390	kernel-worktree	3502de9217cc601b9f444cc8ce70f94748962201	0	worktree-removed	backup/tmp-archive-20261208/dwc3-v12-base-k/MANIFEST.md
+/tmp/dwc3-v10-final	1676070796	kernel-worktree	ea0f09c58514a015646e9f6fadde3a599c259507	106	worktree-removed	backup/tmp-archive-20261208/dwc3-v10-final-k/MANIFEST.md
+/tmp/dwc3-base-1121	1676042100	kernel-worktree	aebb7274476403040d582c61478df8f4a7bf9cd3	106	worktree-removed	backup/tmp-archive-20261208/dwc3-base-1121-k/MANIFEST.md
+/tmp/aw86927-v5-e2e	1647230942		e2e3264e01363cfe37d3b6a7d7f21f1eee394354	0	kept-recent-mtime	
+/tmp/aw86927-v5	1647230850		5b704a427b63030531b4fe9347e35c4b9e9d8a1d	0	kept-recent-mtime	
+/tmp/aw86927-v5-r59	1647230454		61716b552874d6bcf9fd873c5bbb1399e046e100	0	kept-recent-mtime	
+/tmp/t86-r61	1647219709		c48de70ff065dd380fdb1b4518d0825d9808f3d3	0	kept-recent-mtime	
+/tmp/gtboard/wt	1642933153	kernel-worktree	eafc1e5b4cb8e476a9369c8cd5991ec1694496f1	16	kept-recent-activity	
+/tmp/send-preflight-apply-v7.3.6	1642610655		1a0388846138eda9f6eb4258ff227a223afc2f52	0	kept-recent-mtime	
+/tmp/patch-claim-check-pristine	1642610654		1a0388846138eda9f6eb4258ff227a223afc2f52	0	kept-live-reference	
+/tmp/t82send/wt	1642552397	kernel-worktree	41f5cbb1b03b66a9430460e6cedb9b998a722174	3	worktree-removed	backup/tmp-archive-20261208/t82send__wt-k/MANIFEST.md
+/tmp/r59-verify/wt	1642547624		dcbd9a089a00bd0434118fc53b1c785254e1f42a	0	kept-recent-mtime	
+/tmp/aw86927-v5-r59-amtest	1642544001		41f5cbb1b03b66a9430460e6cedb9b998a722174	0	kept-recent-mtime	
+/tmp/t86-r61-am	1642543999		f5b206e3f7939b0a5c458ca6ec74c712e9122ea3	0	kept-recent-mtime	
+/tmp/up-pristine-736	1642543995		41f5cbb1b03b66a9430460e6cedb9b998a722174	0	kept-live-reference	
+/tmp/r59-pf-tree	1642543991		41f5cbb1b03b66a9430460e6cedb9b998a722174	0	kept-recent-mtime	
+/tmp/r59-amcheck/wt	1642543983		41f5cbb1b03b66a9430460e6cedb9b998a722174	0	kept-recent-mtime	
+/tmp/mobian-src	1617944358	kernel-worktree	48bccc6970e08dd51b4dd5874a0a37704d5278c5	0	worktree-removed	backup/tmp-archive-20261208/mobian-src-k/MANIFEST.md
+/tmp/hap-amtest	1549785962	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/hap-amtest-k/MANIFEST.md
+/tmp/dwc3-am-20261121	1511926871	kernel-worktree	51f63f8edfc995f26484b255d35a4bf4c75447d4	31188	worktree-removed	backup/tmp-archive-20261208/dwc3-am-20261121-k/MANIFEST.md
+/tmp/dwc3-v12-ctl	1511910425	kernel-worktree	aebb7274476403040d582c61478df8f4a7bf9cd3	31159	worktree-removed	backup/tmp-archive-20261208/dwc3-v12-ctl-k/MANIFEST.md
+/tmp/elden-gate	1485120865	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/elden-gate-k/MANIFEST.md
+/tmp/gate-dwc3	1483513416	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/gate-dwc3-k/MANIFEST.md
+/tmp/gate-wl	1483507197	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/gate-wl-k/MANIFEST.md
+/tmp/gate-haptics	1483500554	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/gate-haptics-k/MANIFEST.md
+/tmp/v13-verify/tree	1483492019	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/v13-verify__tree-k/MANIFEST.md
+/tmp/dwc3-v11-apply	1483488795	kernel-worktree	aebb7274476403040d582c61478df8f4a7bf9cd3	32320	worktree-removed	backup/tmp-archive-20261208/dwc3-v11-apply-k/MANIFEST.md
+/tmp/dwc3-v11-base	1483488794	kernel-worktree	aebb7274476403040d582c61478df8f4a7bf9cd3	32320	worktree-removed	backup/tmp-archive-20261208/dwc3-v11-base-k/MANIFEST.md
+/tmp/v11-verify	1483488791	kernel-worktree	aebb7274476403040d582c61478df8f4a7bf9cd3	32320	worktree-removed	backup/tmp-archive-20261208/v11-verify-k/MANIFEST.md
+/tmp/dwc3-v10-verify	1483488498	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/dwc3-v10-verify-k/MANIFEST.md
+/tmp/dwc3-amtest	1483488494	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/dwc3-amtest-k/MANIFEST.md
+/tmp/dwc3-v10	1483488491	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/dwc3-v10-k/MANIFEST.md
+/tmp/aw86927-v4	1483478746	kernel-worktree	377104c5fa93e52f1f989ba3bddd085b778a13e6	32209	worktree-removed	backup/tmp-archive-20261208/aw86927-v4-k/MANIFEST.md
+/tmp/hap-v3-verify	1483474835	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/hap-v3-verify-k/MANIFEST.md
+/tmp/hap-v3	1483474828	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/hap-v3-k/MANIFEST.md
+/tmp/muxes-v2	1483471402	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/muxes-v2-k/MANIFEST.md
+/tmp/b18-dtb-wt	1455823159	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/b18-dtb-wt-k/MANIFEST.md
+/tmp/pp-f350	739736917	nonkernel-worktree	405c0ff053f75bd115161b124252ea518ba8fc5d	1	worktree-removed	backup/tmp-archive-20261208/pp-f350-k/MANIFEST.md
+/tmp/fold-upstream	520005006	nonkernel-clone	85dcac82467c36f03549129527bbd9efd8b5cc5d	0	rm-rf	backup/tmp-archive-20261208/fold-upstream-k/MANIFEST.md
+/tmp/phoc-rb-5180895	452638308	nonkernel-worktree	6704573aceeaf33248bae5741f02ecc3656125d3	11	worktree-removed	backup/tmp-archive-20261208/phoc-rb-5180895-k/MANIFEST.md
+/tmp/aalc-pr-settled	449488144	nonkernel-clone	77594356e3d0116d029da53cb4fbbbeda62cc77e	1	rm-rf	backup/tmp-archive-20261208/aalc-pr-settled-k/MANIFEST.md
+/tmp/triage-verify/r	414448227	nonkernel-clone	NOHEAD	0	rm-rf-after-tar	backup/tmp-archive-20261208/triage-verify__r-k/MANIFEST.md
+/tmp/laneB-repo	412317833	nonkernel-clone	612d4ddd443b40d03c07d2c62c0926fc092dd201	29	rm-rf	backup/tmp-archive-20261208/laneB-repo-k/MANIFEST.md
+/tmp/aalc-0010	401237106	nonkernel-clone	754b37e585a3fab8e9cabf96ec2f1594d2639f40	3	rm-rf-after-tar	backup/tmp-archive-20261208/aalc-0010-k/MANIFEST.md
+/tmp/r421rv/copy3	377348455	nonkernel-clone	0ba7575c80389bcf2f33567ae08568ef10a2e88a	9	rm-rf	backup/tmp-archive-20261208/r421rv__copy3-k/MANIFEST.md
+/tmp/rv419/repoA	371027443	nonkernel-clone	c70c4ff93d73af0b56f6462611a444d5091d9ee8	1329	rm-rf	backup/tmp-archive-20261208/rv419__repoA-k/MANIFEST.md
+/tmp/rv419/repo2	371027438	nonkernel-clone	c70c4ff93d73af0b56f6462611a444d5091d9ee8	1329	rm-rf	backup/tmp-archive-20261208/rv419__repo2-k/MANIFEST.md
+/tmp/rv419/repo7	371027436	nonkernel-clone	c70c4ff93d73af0b56f6462611a444d5091d9ee8	1329	rm-rf	backup/tmp-archive-20261208/rv419__repo7-k/MANIFEST.md
+/tmp/rv419/repo1	371027435	nonkernel-clone	c70c4ff93d73af0b56f6462611a444d5091d9ee8	1329	rm-rf	backup/tmp-archive-20261208/rv419__repo1-k/MANIFEST.md
+/tmp/rv419/repo6	371027435	nonkernel-clone	c70c4ff93d73af0b56f6462611a444d5091d9ee8	1329	rm-rf	backup/tmp-archive-20261208/rv419__repo6-k/MANIFEST.md
+/tmp/rv419/repo4	371027427	nonkernel-clone	c70c4ff93d73af0b56f6462611a444d5091d9ee8	1329	rm-rf	backup/tmp-archive-20261208/rv419__repo4-k/MANIFEST.md
+/tmp/rv419/repo8	371027130	nonkernel-clone	c70c4ff93d73af0b56f6462611a444d5091d9ee8	1329	rm-rf	backup/tmp-archive-20261208/rv419__repo8-k/MANIFEST.md
+/tmp/rv419/repo3	371027085	nonkernel-clone	c70c4ff93d73af0b56f6462611a444d5091d9ee8	1329	rm-rf	backup/tmp-archive-20261208/rv419__repo3-k/MANIFEST.md
+/tmp/rv419/repo9	371022155	nonkernel-clone	c70c4ff93d73af0b56f6462611a444d5091d9ee8	1329	rm-rf	backup/tmp-archive-20261208/rv419__repo9-k/MANIFEST.md
+/tmp/pf-src	348055041	nonkernel-clone	be044470cae96a98344191f52df0639d63947099	0	rm-rf-after-tar	backup/tmp-archive-20261208/pf-src-k/MANIFEST.md
+/tmp/r420rv/gp3	334926591	nonkernel-clone	50b94c47a46e856a8c3c2c48cd63722e0ff808c1	0	rm-rf-after-tar	backup/tmp-archive-20261208/r420rv__gp3-k/MANIFEST.md
+/tmp/r420rv/gp5	334926591	nonkernel-clone	50b94c47a46e856a8c3c2c48cd63722e0ff808c1	0	rm-rf-after-tar	backup/tmp-archive-20261208/r420rv__gp5-k/MANIFEST.md
+/tmp/r420rv/gp4	334919001	nonkernel-clone	c57bd40742218f3c7f04845ecd68b8fe77a73831	0	rm-rf-after-tar	backup/tmp-archive-20261208/r420rv__gp4-k/MANIFEST.md
+/tmp/r420rv/gp-work2	334876888	nonkernel-clone	5a7be63e81abc8772a721e57508e65a4ecb0c0b7	0	rm-rf-after-tar	backup/tmp-archive-20261208/r420rv__gp-work2-k/MANIFEST.md
+/tmp/r420rv/gp-work	334694569	nonkernel-clone	9fa0eefaafd8c79696508f1cf9d492f2c8f81d61	0	rm-rf-after-tar	backup/tmp-archive-20261208/r420rv__gp-work-k/MANIFEST.md
+/tmp/cigate.ydwz/repo	331302856	nonkernel-clone	d96fe5aced8cf0309076cd6b3bb2d09ffbbbdd80	14	rm-rf	backup/tmp-archive-20261208/cigate.ydwz__repo-k/MANIFEST.md
+/tmp/r454base0	293576115		0e4f1bb3b9618d02e77277b3969e4e5daa6236d9	0	kept-recent-mtime	
+/tmp/pa2	229824439	nonkernel-clone	61bef715e9bfa308709061da65cbfca8642d0d02	0	rm-rf	backup/tmp-archive-20261208/pa2-k/MANIFEST.md
+/tmp/upstream-pi-subagents	219766163	nonkernel-clone	0e1d14dd059c72e8658c136b85b92146b801d1fd	0	rm-rf	backup/tmp-archive-20261208/upstream-pi-subagents-k/MANIFEST.md
+/tmp/psa-fork	213306189	nonkernel-clone	90e1f796708b0d061891cc549bb2c4244f8101b8	0	rm-rf	backup/tmp-archive-20261208/psa-fork-k/MANIFEST.md
+/tmp/aalc-upcheck	180149531	nonkernel-clone	NOHEAD	866	rm-rf-after-tar	backup/tmp-archive-20261208/aalc-upcheck-k/MANIFEST.md
+/tmp/aalc-upcheck2	179866850	nonkernel-clone	NOHEAD	850	rm-rf-after-tar	backup/tmp-archive-20261208/aalc-upcheck2-k/MANIFEST.md
+/tmp/l11/api-enhanced	170603273	nonkernel-clone	23d9e9d7ee5dfeccfc3b15916ccd9da1f76d3ea4	0	rm-rf	backup/tmp-archive-20261208/l11__api-enhanced-k/MANIFEST.md
+/tmp/l3-h	125921225	nonkernel-clone	175caea2fc9176b6f1e64608423bb01d133b1cbe	8	rm-rf	backup/tmp-archive-20261208/l3-h-k/MANIFEST.md
+/tmp/cc48/gtk4	117296653	nonkernel-clone	4f34f49bc8ce1b04118f7b3d52b26c8aef3d8405	0	rm-rf	backup/tmp-archive-20261208/cc48__gtk4-k/MANIFEST.md
+/tmp/r421rv/neg	111765202	nonkernel-clone	fa1dde3aad90232dabecd50a618a9cdd1220148c	0	rm-rf	backup/tmp-archive-20261208/r421rv__neg-k/MANIFEST.md
+/tmp/r421rv/neg2	111713244	nonkernel-clone	0ba7575c80389bcf2f33567ae08568ef10a2e88a	1319	rm-rf	backup/tmp-archive-20261208/r421rv__neg2-k/MANIFEST.md
+/tmp/r421rv/copy	111712069	nonkernel-clone	0ba7575c80389bcf2f33567ae08568ef10a2e88a	1320	rm-rf	backup/tmp-archive-20261208/r421rv__copy-k/MANIFEST.md
+/tmp/a3wt	103923807		2bef728449ede6a48bcbc3cc74f374ea701b277f	0	kept-recent-mtime	
+/tmp/a5wt	103823259		3ebb5216d8fe1acf8dd5398e8bc67b6e6ca376c0	0	kept-recent-mtime	
+/tmp/a4wt	103699228		0e1c3bf38fcc64cb072ec35452cc73409390853c	0	kept-recent-mtime	
+/tmp/a2wt	103691386		8a3cb69220aacb5975b958da8e8bfa0c23a0a62d	0	kept-recent-mtime	
+/tmp/a1wt	103638662		7eb60f87e6109a3ca93119541c254e6d7fcb0b0d	0	kept-recent-mtime	
+/tmp/rv426	97616774	nonkernel-clone	968595c4b0cdb65c6e36e27b0e60fe478c10828d	0	rm-rf-after-tar	backup/tmp-archive-20261208/rv426-k/MANIFEST.md
+/tmp/phosh-mr-20261130	95027556	nonkernel-clone	bc6975ae836da1014a741ba9260f7d5c8181a4df	0	rm-rf	backup/tmp-archive-20261208/phosh-mr-20261130-k/MANIFEST.md
+/tmp/phoc-g2	63175618	nonkernel-worktree	bb5e912093d6494a5c25f5d8baa8e18f6417f5dd	0	worktree-removed	backup/tmp-archive-20261208/phoc-g2-k/MANIFEST.md
+/tmp/rv-repo	61207908	nonkernel-clone	174d134bcd7891b76001aee912ec3193ba2081c2	6	rm-rf	backup/tmp-archive-20261208/rv-repo-k/MANIFEST.md
+/tmp/cc48/gnome-control-center	59997221	nonkernel-clone	337685c69fcb4975ef03472a39a33548de469f3b	0	rm-rf	backup/tmp-archive-20261208/cc48__gnome-control-center-k/MANIFEST.md
+/tmp/phoc-nav	47606234	nonkernel-clone	39fbebde2c8aafba24c6e67e7900578a3b5fd0f0	3	kept-recent-activity	
+/tmp/ci-repro2	46018901	nonkernel-clone	ad20d330e157dabb733bd32b34d305c754cb3863	0	rm-rf	backup/tmp-archive-20261208/ci-repro2-k/MANIFEST.md
+/tmp/ci-repro	45268595	nonkernel-clone	9217829058e84190021f09e0229df531af4da1b8	0	rm-rf	backup/tmp-archive-20261208/ci-repro-k/MANIFEST.md
+/tmp/dp-clone	44925917	nonkernel-clone	ae53c54aec553d31ccad774b55ab93d21c617a1d	0	rm-rf	backup/tmp-archive-20261208/dp-clone-k/MANIFEST.md
+/tmp/pp-ime	29774225	nonkernel-worktree	16697206df8863e180a44097d8becd600818e2c1	3	worktree-removed	backup/tmp-archive-20261208/pp-ime-k/MANIFEST.md
+/tmp/pp-form	29766408	nonkernel-worktree	16697206df8863e180a44097d8becd600818e2c1	5	worktree-removed	backup/tmp-archive-20261208/pp-form-k/MANIFEST.md
+/tmp/gm-7.4rc3-final	29762941	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/gm-7.4rc3-final-k/MANIFEST.md
+/tmp/pp-update	29762582	nonkernel-worktree	16697206df8863e180a44097d8becd600818e2c1	2	worktree-removed	backup/tmp-archive-20261208/pp-update-k/MANIFEST.md
+/tmp/glib-src	29136832	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/glib-src-k/MANIFEST.md
+/tmp/lalc-v6	23430864	nonkernel-clone	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/lalc-v6-k/MANIFEST.md
+/tmp/pms-apps-git	21630473	nonkernel-clone	16690cc82a47566cdfdcd3f22560f87b53aba159	0	rm-rf-after-tar	backup/tmp-archive-20261208/pms-apps-git-k/MANIFEST.md
+/tmp/pms-apps-check	21604481	nonkernel-clone	50b559e85c4ba376fb54fc0fbebbd2344d5d6bac	7	rm-rf-after-tar	backup/tmp-archive-20261208/pms-apps-check-k/MANIFEST.md
+/tmp/ti/foot	20323183	nonkernel-clone	7b91cd92c30563be153f82769a9a6681bc554785	0	rm-rf	backup/tmp-archive-20261208/ti__foot-k/MANIFEST.md
+/tmp/piliplus	19125603	nonkernel-clone	217fb54f51f6764176319bbdedab2a7522d75401	0	rm-rf	backup/tmp-archive-20261208/piliplus-k/MANIFEST.md
+/tmp/pi-auto-base	18873431	nonkernel-clone	2ebc1c4f99084ee7162306f3e4d5d2372fdb7252	2	rm-rf	backup/tmp-archive-20261208/pi-auto-base-k/MANIFEST.md
+/tmp/phosh-mr2005	16622256	nonkernel-clone	1cee9e7e4ae4e2ab7f4f63e055ffa2cc20eff099	0	rm-rf	backup/tmp-archive-20261208/phosh-mr2005-k/MANIFEST.md
+/tmp/psub-main-check	16159522		84735ce7dda0bcd0e720d45bcef6320b4bff3454	4	kept-recent-mtime	
+/tmp/dl-mr-20261130	15662782	nonkernel-clone	1e53484f8961f5e4915eb8fa769c307d059b57bc	0	rm-rf	backup/tmp-archive-20261208/dl-mr-20261130-k/MANIFEST.md
+/tmp/phosh2005	14223197	nonkernel-clone	a15d9b6d0b5ae38b4adc76b91949ab15af6b8ed2	0	rm-rf	backup/tmp-archive-20261208/phosh2005-k/MANIFEST.md
+/tmp/lckit-srcbase	13951546	nonkernel-clone	b741ef237325cc70721e6dd7987898e32e58dbbd	0	rm-rf	backup/tmp-archive-20261208/lckit-srcbase-k/MANIFEST.md
+/tmp/phosh-up	12162552		88a0e2375404973e82565ad303ccd21dab2681c1	0	kept-live-reference	
+/tmp/rg-compare/repo	11465824	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/rg-compare__repo-k/MANIFEST.md
+/tmp/gfp	10881922	nonkernel-clone	d40ffa5631b6bf79d69ffddf168f9def9994e4f5	0	rm-rf-after-tar	backup/tmp-archive-20261208/gfp-k/MANIFEST.md
+/tmp/phosh-src	9690317	nonkernel-clone	d587ead710b22c3f318df60ac457f44684ae0493	0	rm-rf	backup/tmp-archive-20261208/phosh-src-k/MANIFEST.md
+/tmp/patchcheck/phosh-0.46.0	8358893	nonkernel-clone	ae2d72c8323355ac2e95062c5d3990dd51c3c623	1	rm-rf-after-tar	backup/tmp-archive-20261208/patchcheck__phosh-0.46.0-k/MANIFEST.md
+/tmp/gl-bkl	7874847	nonkernel-clone	381476444fbbbcf0c5e8e3c2e2166647e9134ab5	0	rm-rf	backup/tmp-archive-20261208/gl-bkl-k/MANIFEST.md
+/tmp/phosh-pristine-1130	7631871	nonkernel-worktree	d587ead710b22c3f318df60ac457f44684ae0493	0	worktree-removed	backup/tmp-archive-20261208/phosh-pristine-1130-k/MANIFEST.md
+/tmp/base/phosh	5652903	nonkernel-clone	NOHEAD	29	rm-rf-after-tar	backup/tmp-archive-20261208/base__phosh-k/MANIFEST.md
+/tmp/tc	4623731		NOHEAD	0	kept-recent-mtime	
+/tmp/hello	4545616	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/hello-k/MANIFEST.md
+/tmp/phosh-git	4398985	nonkernel-clone	70c51fe1060fce78a5e26907321aed2585a9221f	1117	rm-rf	backup/tmp-archive-20261208/phosh-git-k/MANIFEST.md
+/tmp/gvfs-src	4304197	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/gvfs-src-k/MANIFEST.md
+/tmp/phosh-mobile-settings	3998737	nonkernel-clone	d7e91a7a569c5de104369f8ba5933a5b882fc4c9	0	rm-rf	backup/tmp-archive-20261208/phosh-mobile-settings-k/MANIFEST.md
+/tmp/pms-git	3896155	nonkernel-clone	d7e91a7a569c5de104369f8ba5933a5b882fc4c9	0	rm-rf	backup/tmp-archive-20261208/pms-git-k/MANIFEST.md
+/tmp/p2005chk	3469287	nonkernel-clone	NOHEAD	1	rm-rf-after-tar	backup/tmp-archive-20261208/p2005chk-k/MANIFEST.md
+/tmp/pqtest	3108010	nonkernel-clone	NOHEAD	1	rm-rf-after-tar	backup/tmp-archive-20261208/pqtest-k/MANIFEST.md
+/tmp/phoc-mr-fix	3016241	nonkernel-clone	b28828e016910a08d2989fc86b4d87d2970b075b	0	rm-rf	backup/tmp-archive-20261208/phoc-mr-fix-k/MANIFEST.md
+/tmp/phoc-verify	3011383	nonkernel-clone	39b9216e759b5e188b549b97ca2d268a3ae50ca4	0	rm-rf	backup/tmp-archive-20261208/phoc-verify-k/MANIFEST.md
+/tmp/phoc-pristine-t98	2983787	nonkernel-clone	224c00698873800c6948760073d29c2715c6614f	0	rm-rf-after-tar	backup/tmp-archive-20261208/phoc-pristine-t98-k/MANIFEST.md
+/tmp/phoc-main-clone	2913719	nonkernel-clone	51808950fc4fb2cf3fc4c22d1d608b5ee9038fe9	0	rm-rf	backup/tmp-archive-20261208/phoc-main-clone-k/MANIFEST.md
+/tmp/phoc-829	2883113	nonkernel-clone	c2d2bf38e362a34f54b1895f5287842af33451fe	0	rm-rf	backup/tmp-archive-20261208/phoc-829-k/MANIFEST.md
+/tmp/phoc-src	2861057	nonkernel-clone	caebbe49fc18ae34af73e8517ced4313000ab65c	0	rm-rf	backup/tmp-archive-20261208/phoc-src-k/MANIFEST.md
+/tmp/audio-share	2816918	nonkernel-clone	342751fe675367483170b002ec6054e243966dc0	0	rm-rf	backup/tmp-archive-20261208/audio-share-k/MANIFEST.md
+/tmp/wptest	2745638	nonkernel-clone	ee78491a237eaff9389a0ccf8680521d074407d3	2	rm-rf	backup/tmp-archive-20261208/wptest-k/MANIFEST.md
+/tmp/udisks-src	2500601	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/udisks-src-k/MANIFEST.md
+/tmp/pchk348	2472405	nonkernel-clone	46fb5a67196f2ac67322b7f7755f2ea33409a9e1	0	rm-rf-after-tar	backup/tmp-archive-20261208/pchk348-k/MANIFEST.md
+/tmp/stevia-final	2472368	nonkernel-clone	de4975e8c3f8e2e9f00a59543c4683a012c303b7	0	rm-rf-after-tar	backup/tmp-archive-20261208/stevia-final-k/MANIFEST.md
+/tmp/rv-stevia	2472340	nonkernel-clone	7fa7a4bd28649da475804a2233f8da79b8a797b2	0	rm-rf-after-tar	backup/tmp-archive-20261208/rv-stevia-k/MANIFEST.md
+/tmp/stevia-pristine-t98	2448730	nonkernel-clone	760e5ae51e3e06fb2c2fd0b979496768d3181bb3	14	rm-rf-after-tar	backup/tmp-archive-20261208/stevia-pristine-t98-k/MANIFEST.md
+/tmp/stevia-clean	2435473	nonkernel-clone	NOHEAD	284	rm-rf-after-tar	backup/tmp-archive-20261208/stevia-clean-k/MANIFEST.md
+/tmp/stevia-mr	2381937	nonkernel-clone	32d3f319196a39e4416cd184dfe89598fa5d16c3	0	rm-rf	backup/tmp-archive-20261208/stevia-mr-k/MANIFEST.md
+/tmp/h-chk	2347504	nonkernel-clone	810aba74e86109f08f34af6d32632ac4d6eaaeda	0	rm-rf	backup/tmp-archive-20261208/h-chk-k/MANIFEST.md
+/tmp/oskchk	2347504	nonkernel-clone	810aba74e86109f08f34af6d32632ac4d6eaaeda	0	rm-rf	backup/tmp-archive-20261208/oskchk-k/MANIFEST.md
+/tmp/osks/osk-0004-gate	2205169	nonkernel-clone	e3cb23fc1cecc400d9fc21b8a7e4f13f4b87c816	2	rm-rf-after-tar	backup/tmp-archive-20261208/osks__osk-0004-gate-k/MANIFEST.md
+/tmp/osk-t49/gitchk	2198987	nonkernel-clone	d0b7519d0b8be286edc3669c1cc41f81d31fe7be	0	rm-rf-after-tar	backup/tmp-archive-20261208/osk-t49__gitchk-k/MANIFEST.md
+/tmp/wp-src	1885493	nonkernel-clone	ee78491a237eaff9389a0ccf8680521d074407d3	0	rm-rf	backup/tmp-archive-20261208/wp-src-k/MANIFEST.md
+/tmp/stevia-push	1825150	nonkernel-worktree	86aac6edee30ea22a539477ee2623264bb05ad0c	0	worktree-removed	backup/tmp-archive-20261208/stevia-push-k/MANIFEST.md
+/tmp/base/phoc	1745979	nonkernel-clone	NOHEAD	26	rm-rf-after-tar	backup/tmp-archive-20261208/base__phoc-k/MANIFEST.md
+/tmp/verify-iiop	1690971	nonkernel-clone	0085ddf8ecb173a1c5fcf2344aa40e561125354f	1	rm-rf	backup/tmp-archive-20261208/verify-iiop-k/MANIFEST.md
+/tmp/ssc-prep/iio-sensor-proxy	1676126	nonkernel-clone	0085ddf8ecb173a1c5fcf2344aa40e561125354f	2	rm-rf	backup/tmp-archive-20261208/ssc-prep__iio-sensor-proxy-k/MANIFEST.md
+/tmp/osk046s	1656386	nonkernel-clone	NOHEAD	24	rm-rf-after-tar	backup/tmp-archive-20261208/osk046s-k/MANIFEST.md
+/tmp/osks/phosh-osk-stub-0.46.0	1637829	nonkernel-clone	NOHEAD	24	rm-rf-after-tar	backup/tmp-archive-20261208/osks__phosh-osk-stub-0.46.0-k/MANIFEST.md
+/tmp/pV2	1501045	nonkernel-clone	NOHEAD	1	rm-rf-after-tar	backup/tmp-archive-20261208/pV2-k/MANIFEST.md
+/tmp/dtb-base	1330950	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/dtb-base-k/MANIFEST.md
+/tmp/wt/lock-decouple	1329004		25a1af4417947347e305c88887143bcaa1668f65	0	kept-recent-mtime	
+/tmp/l11/ncm-api-rs	1208468	nonkernel-clone	133b65bfe482e41ebccf018870d3fce07bf58eb3	0	rm-rf	backup/tmp-archive-20261208/l11__ncm-api-rs-k/MANIFEST.md
+/tmp/final/w	855374	kernel-clone	NOHEAD	5	kept-out-of-scope-kernel-clone	
+/tmp/wdrepo	760913	nonkernel-clone	a1a1936a7ed74e1537deeb3420302997869d8a4d	0	rm-rf	backup/tmp-archive-20261208/wdrepo-k/MANIFEST.md
+/tmp/ac/w	648535	kernel-clone	NOHEAD	4	kept-out-of-scope-kernel-clone	
+/tmp/v4l2send	627784	nonkernel-clone	0b914586048a467e4eda355ff4fc6498acde2fd8	0	rm-rf-after-tar	backup/tmp-archive-20261208/v4l2send-k/MANIFEST.md
+/tmp/ssc-prep/libssc	586906	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/ssc-prep__libssc-k/MANIFEST.md
+/tmp/aosp-extras	563798	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/aosp-extras-k/MANIFEST.md
+/tmp/aosp-extras/core	563798	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/aosp-extras__core-k/MANIFEST.md
+/tmp/fcp	558608	nonkernel-clone	55368511fd9fcc2dd83e6cc016d2e9aeffbe986c	0	rm-rf	backup/tmp-archive-20261208/fcp-k/MANIFEST.md
+/tmp/iio-0003/tree	519584	nonkernel-clone	49c1c2f4d23b120c100a25670cc3495799ac406a	1	rm-rf-after-tar	backup/tmp-archive-20261208/iio-0003__tree-k/MANIFEST.md
+/tmp/l4-clone	488942	nonkernel-clone	db1b528bd65f7372a954fc07b010f5f3ff0351ec	8	rm-rf	backup/tmp-archive-20261208/l4-clone-k/MANIFEST.md
+/tmp/gl-up	466843	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/gl-up-k/MANIFEST.md
+/tmp/pkgtools-fork	441669	nonkernel-clone	4f428858188bb4ee172c53b18a63228a6604cd8f	0	rm-rf	backup/tmp-archive-20261208/pkgtools-fork-k/MANIFEST.md
+/tmp/osk46v	429843	nonkernel-clone	NOHEAD	2	rm-rf-after-tar	backup/tmp-archive-20261208/osk46v-k/MANIFEST.md
+/tmp/gm-131	425418	nonkernel-clone	4865aa8de663cd51be06c1e91da7c51de4b5338f	0	rm-rf	backup/tmp-archive-20261208/gm-131-k/MANIFEST.md
+/tmp/gmobile-amend	422836	nonkernel-clone	760ea80067d874469905663e00c1bf7bd4761e89	0	rm-rf	backup/tmp-archive-20261208/gmobile-amend-k/MANIFEST.md
+/tmp/gm-mr	422779	nonkernel-clone	ac5aae2a6e20c792ca743cc99105b03175b5acb1	0	rm-rf	backup/tmp-archive-20261208/gm-mr-k/MANIFEST.md
+/tmp/r355/applytest	392450	nonkernel-clone	683253da7911c68222a6c67e122f95f6c6698721	3	rm-rf-after-tar	backup/tmp-archive-20261208/r355__applytest-k/MANIFEST.md
+/tmp/r355/v1	392450	nonkernel-clone	197b7aa38ce476032c67f9179ab67452b1b9281d	3	rm-rf-after-tar	backup/tmp-archive-20261208/r355__v1-k/MANIFEST.md
+/tmp/r355/t2	385521	nonkernel-clone	71c201aeba21b4297e4f3e5823622f0d3ee2e7b0	1	rm-rf-after-tar	backup/tmp-archive-20261208/r355__t2-k/MANIFEST.md
+/tmp/r355/v2	385521	nonkernel-clone	197b7aa38ce476032c67f9179ab67452b1b9281d	1	rm-rf-after-tar	backup/tmp-archive-20261208/r355__v2-k/MANIFEST.md
+/tmp/r355/t1	383359	nonkernel-clone	71c201aeba21b4297e4f3e5823622f0d3ee2e7b0	2	rm-rf-after-tar	backup/tmp-archive-20261208/r355__t1-k/MANIFEST.md
+/tmp/r355/applytest2	376431	nonkernel-clone	abf306a100365b834a3cef2d4f56c4a3253e6528	0	rm-rf-after-tar	backup/tmp-archive-20261208/r355__applytest2-k/MANIFEST.md
+/tmp/cbd-test	352400	nonkernel-clone	c13213ee71a189f4bc74d5754c645bc12bf52c01	0	rm-rf	backup/tmp-archive-20261208/cbd-test-k/MANIFEST.md
+/tmp/ktree	312064	nonkernel-clone	NOHEAD	2	rm-rf-after-tar	backup/tmp-archive-20261208/ktree-k/MANIFEST.md
+/tmp/applyt	266695	kernel-clone	9e73102629f64370215df21202d08d3576ee76ce	5	kept-out-of-scope-kernel-clone	
+/tmp/ac3/w	232974	kernel-clone	NOHEAD	3	kept-out-of-scope-kernel-clone	
+/tmp/eas-cap-applychk	228092	nonkernel-clone	373af5e66a006d44e725f42e36fcbb5114ea148f	0	rm-rf-after-tar	backup/tmp-archive-20261208/eas-cap-applychk-k/MANIFEST.md
+/tmp/rep	228078	nonkernel-clone	8b3da9eb75a5aec4591e594d9d488caa0cf16efd	0	rm-rf-after-tar	backup/tmp-archive-20261208/rep-k/MANIFEST.md
+/tmp/upnl/a	225165	kernel-clone	f7dfcec5d8a026f712f3a2122b67f41751955fd6	0	kept-out-of-scope-kernel-clone	
+/tmp/stevia-verify	191452	nonkernel-clone	7196b2c12802458c9f07be78b2539d8f52b9abd5	12	rm-rf-after-tar	backup/tmp-archive-20261208/stevia-verify-k/MANIFEST.md
+/tmp/libssc-src	180875	nonkernel-clone	033e2a32095c024d6dbdfb1d4ae1db4a94be32f1	0	rm-rf	backup/tmp-archive-20261208/libssc-src-k/MANIFEST.md
+/tmp/hrpcd-patch	180145	nonkernel-clone	da7a3742ab8d5273a281b70ee11f16fb2cb6a690	0	rm-rf	backup/tmp-archive-20261208/hrpcd-patch-k/MANIFEST.md
+/tmp/pip2	179935	nonkernel-clone	7d70e5f7a5b567c269bde8d3939cfa0e64f0decd	0	rm-rf	backup/tmp-archive-20261208/pip2-k/MANIFEST.md
+/tmp/stevia-v2	175718	nonkernel-clone	1f0387178a4dc4f1e02864ecb1d1b0e88a56f9df	2	rm-rf-after-tar	backup/tmp-archive-20261208/stevia-v2-k/MANIFEST.md
+/tmp/base-0001	168139	nonkernel-clone	da7a3742ab8d5273a281b70ee11f16fb2cb6a690	0	rm-rf	backup/tmp-archive-20261208/base-0001-k/MANIFEST.md
+/tmp/hexagonrpc	168047	nonkernel-clone	da7a3742ab8d5273a281b70ee11f16fb2cb6a690	0	rm-rf	backup/tmp-archive-20261208/hexagonrpc-k/MANIFEST.md
+/tmp/hexagonrpc-src	162113	nonkernel-clone	da7a3742ab8d5273a281b70ee11f16fb2cb6a690	0	rm-rf	backup/tmp-archive-20261208/hexagonrpc-src-k/MANIFEST.md
+/tmp/gl-got	159929	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/gl-got-k/MANIFEST.md
+/tmp/final-check	154137	nonkernel-clone	50e3bd6b64050c2a638ca5b52088b0d7db8d52fd	0	rm-rf-after-tar	backup/tmp-archive-20261208/final-check-k/MANIFEST.md
+/tmp/bc	153502	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/bc-k/MANIFEST.md
+/tmp/gfp-rev3	148555	nonkernel-clone	2ad88221c963b081299e97b3ddaa9084f2aea03a	3	rm-rf-after-tar	backup/tmp-archive-20261208/gfp-rev3-k/MANIFEST.md
+/tmp/ac4/w	137134	kernel-clone	NOHEAD	1	kept-out-of-scope-kernel-clone	
+/tmp/upnl/w	111014	nonkernel-clone	e4684cc44682575326caee523c2f7c1e15162f64	3	rm-rf-after-tar	backup/tmp-archive-20261208/upnl__w-k/MANIFEST.md
+/tmp/dju46	110325	nonkernel-clone	b8795b9ce227c9c90d0d63f885d29b565ece3e93	0	rm-rf	backup/tmp-archive-20261208/dju46-k/MANIFEST.md
+/tmp/upnl/aw	109551	nonkernel-clone	3210db66e779ba890625d488479c3391e049219d	2	rm-rf-after-tar	backup/tmp-archive-20261208/upnl__aw-k/MANIFEST.md
+/tmp/dju	107623	nonkernel-clone	a160267cd087609711ab741e4a364d30f5b73a13	0	rm-rf	backup/tmp-archive-20261208/dju-k/MANIFEST.md
+/tmp/psv-clone	106879	nonkernel-clone	d39badaf9a1c82af9f9fcee219e94db379b50435	0	rm-rf	backup/tmp-archive-20261208/psv-clone-k/MANIFEST.md
+/tmp/drmpanel/repo	105915	kernel-clone	17501edc756dde0fc20da7a0ee149cf841f7de20	0	kept-out-of-scope-kernel-clone	
+/tmp/ac2/w	94415	nonkernel-clone	32cd1706fbf5f6d40aa9e4901b9352c6db4925b6	0	rm-rf-after-tar	backup/tmp-archive-20261208/ac2__w-k/MANIFEST.md
+/tmp/botsw-f/v2tree	88915	kernel-clone	e07aa7c4dc48c28c998cf23fe40a3428f82b4168	2	kept-out-of-scope-kernel-clone	
+/tmp/botsw-f/v1tree	88846	kernel-clone	131c355d754c9142ba20c349e005b4814306557b	2	kept-out-of-scope-kernel-clone	
+/tmp/r75chk	87828	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/r75chk-k/MANIFEST.md
+/tmp/ac5/w	82622	nonkernel-clone	NOHEAD	1	rm-rf-after-tar	backup/tmp-archive-20261208/ac5__w-k/MANIFEST.md
+/tmp/rej	82606	nonkernel-clone	NOHEAD	1	rm-rf-after-tar	backup/tmp-archive-20261208/rej-k/MANIFEST.md
+/tmp/ver/w	77459	nonkernel-clone	NOHEAD	1	rm-rf-after-tar	backup/tmp-archive-20261208/ver__w-k/MANIFEST.md
+/tmp/coolapk-cli	77045	nonkernel-clone	619fe09f222600971a79297cf622c3b5e8ae120d	0	rm-rf	backup/tmp-archive-20261208/coolapk-cli-k/MANIFEST.md
+/tmp/mk2	75062	nonkernel-clone	fddd8755d603bf88ae124164b4052539122f9b8b	1	rm-rf-after-tar	backup/tmp-archive-20261208/mk2-k/MANIFEST.md
+/tmp/phosh-reclaim/patchgen	74318	nonkernel-clone	3a6de052a1725b5884285c9192a05592a7fb390b	0	rm-rf-after-tar	backup/tmp-archive-20261208/phosh-reclaim__patchgen-k/MANIFEST.md
+/tmp/mk3	71087	nonkernel-clone	3476a897a2fe4edc5e39c56b22607c6e147f528b	1	rm-rf-after-tar	backup/tmp-archive-20261208/mk3-k/MANIFEST.md
+/tmp/b18-lcgit	68173	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/b18-lcgit-k/MANIFEST.md
+/tmp/r12	65429	nonkernel-clone	f368799d2f1142ea4739718562c561479eeec8f9	0	rm-rf-after-tar	backup/tmp-archive-20261208/r12-k/MANIFEST.md
+/tmp/r11	64679	nonkernel-clone	44e122d8ff5826cb6f4c3c5aff22894990a78e4e	0	rm-rf-after-tar	backup/tmp-archive-20261208/r11-k/MANIFEST.md
+/tmp/vtree	60974	nonkernel-clone	NOHEAD	3	rm-rf-after-tar	backup/tmp-archive-20261208/vtree-k/MANIFEST.md
+/tmp/r15	59112	nonkernel-clone	543a6d507899d5d2925ea8bcdae49ee3ce0284e7	0	rm-rf-after-tar	backup/tmp-archive-20261208/r15-k/MANIFEST.md
+/tmp/p2005git	57886	nonkernel-clone	de23a90db6c1a916468183b86a96176be7073539	1	rm-rf-after-tar	backup/tmp-archive-20261208/p2005git-k/MANIFEST.md
+/tmp/mk4	54192	nonkernel-clone	5a59070ce6d4337aa4ac80c9867c66f88c960268	2	rm-rf-after-tar	backup/tmp-archive-20261208/mk4-k/MANIFEST.md
+/tmp/r10	53800	nonkernel-clone	68c20b41d9632edfd841fcf0c221b7eb3f7a94cc	0	rm-rf-after-tar	backup/tmp-archive-20261208/r10-k/MANIFEST.md
+/tmp/p2005v	50950	nonkernel-clone	NOHEAD	1	rm-rf-after-tar	backup/tmp-archive-20261208/p2005v-k/MANIFEST.md
+/tmp/r24d/verify	49828	nonkernel-clone	NOHEAD	1	rm-rf-after-tar	backup/tmp-archive-20261208/r24d__verify-k/MANIFEST.md
+/tmp/r13	47972	nonkernel-clone	a417c10e11c6f3e552e19865b1e33e9294af623b	1	rm-rf-after-tar	backup/tmp-archive-20261208/r13-k/MANIFEST.md
+/tmp/r14	47469	nonkernel-clone	afc69e026d2cc3337d5d81ba69547093a380016f	1	rm-rf-after-tar	backup/tmp-archive-20261208/r14-k/MANIFEST.md
+/tmp/mk5	45420	nonkernel-clone	b155e674e8758c128fafb4e6a704b0d3ed31931a	1	rm-rf-after-tar	backup/tmp-archive-20261208/mk5-k/MANIFEST.md
+/tmp/mk	45198	nonkernel-clone	1b4dc4e1d1cc8196ec6cecd582e802079cbbd8f9	1	rm-rf-after-tar	backup/tmp-archive-20261208/mk-k/MANIFEST.md
+/tmp/r9	41509	nonkernel-clone	14a9e9419d5b855dd552f926c7559ef73ee8e76e	0	rm-rf-after-tar	backup/tmp-archive-20261208/r9-k/MANIFEST.md
+/tmp/mk6	40641	nonkernel-clone	0f988a286561a81e2724d9ec76696f12b03deebc	0	rm-rf-after-tar	backup/tmp-archive-20261208/mk6-k/MANIFEST.md
+/tmp/r8	40539	nonkernel-clone	95a0d2e672bd1f3001c05c2ee3d2752157a070c1	0	rm-rf-after-tar	backup/tmp-archive-20261208/r8-k/MANIFEST.md
+/tmp/z1	39794	nonkernel-clone	6fb8f234c2a1f3eb25036f72e51ce135ab0f84ed	1	rm-rf-after-tar	backup/tmp-archive-20261208/z1-k/MANIFEST.md
+/tmp/z2	37546	nonkernel-clone	8b7a4acc95740a2be7dd244a6623e4b797ba5bf8	0	rm-rf-after-tar	backup/tmp-archive-20261208/z2-k/MANIFEST.md
+/tmp/dtsdelta/work	36587	nonkernel-clone	657343cd4ae4b6744f89846ece739043f19126ac	0	rm-rf-after-tar	backup/tmp-archive-20261208/dtsdelta__work-k/MANIFEST.md
+/tmp/dtsdelta/work2	34777	nonkernel-clone	eced6e7c5948f4530f70c07cd13d468dc31b4bf5	0	rm-rf-after-tar	backup/tmp-archive-20261208/dtsdelta__work2-k/MANIFEST.md
+/tmp/w7861repo	31511	nonkernel-clone	9b5f1910f084305a5cbd4a445e59198c0a73c398	0	rm-rf-after-tar	backup/tmp-archive-20261208/w7861repo-k/MANIFEST.md
+/tmp/applytest	31376	nonkernel-clone	NOHEAD	2	rm-rf-after-tar	backup/tmp-archive-20261208/applytest-k/MANIFEST.md
+/tmp/csiphy-misc-check	30525	kernel-broken-git	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/csiphy-misc-check-k/MANIFEST.md
+/tmp/mft	30490	nonkernel-clone	95d98ea15338503b770948449b1df650a9c6c8a4	0	rm-rf-after-tar	backup/tmp-archive-20261208/mft-k/MANIFEST.md
+/tmp/dtsdelta/target	29298	nonkernel-clone	NOHEAD	1	rm-rf-after-tar	backup/tmp-archive-20261208/dtsdelta__target-k/MANIFEST.md
+/tmp/l11/NeteaseCloudMusicApi	29171	nonkernel-clone	b976e68cc3a068342a87f921f9bf086a611aaea0	0	rm-rf	backup/tmp-archive-20261208/l11__NeteaseCloudMusicApi-k/MANIFEST.md
+/tmp/dtsdelta/base	29004	nonkernel-clone	NOHEAD	1	rm-rf-after-tar	backup/tmp-archive-20261208/dtsdelta__base-k/MANIFEST.md
+/tmp/foldtest	28835	nonkernel-clone	7938e23fb11c24b47ce6e8f01ece953ef6b1fc41	0	rm-rf-after-tar	backup/tmp-archive-20261208/foldtest-k/MANIFEST.md
+/tmp/prc-e2e2	28584	nonkernel-clone	e57b461120c14645f9e2fb65f68e7143ae6dce56	2	rm-rf-after-tar	backup/tmp-archive-20261208/prc-e2e2-k/MANIFEST.md
+/tmp/upstream-blob-drift-selftest/upstream	27718	nonkernel-clone	360f476368c246d5122e1dd6eb096300b1b957c1	0	rm-rf-after-tar	backup/tmp-archive-20261208/upstream-blob-drift-selftest__upstream-k/MANIFEST.md
+/tmp/mk7	26934	nonkernel-clone	0b2946e70e13798e4c8c972fcc3fc177eeed7698	0	rm-rf-after-tar	backup/tmp-archive-20261208/mk7-k/MANIFEST.md
+/tmp/pi-review-chain-e2e	26893	nonkernel-clone	8cd8ba11afd3db53f407b9cc3af101911510fad2	1	rm-rf-after-tar	backup/tmp-archive-20261208/pi-review-chain-e2e-k/MANIFEST.md
+/tmp/verify-v10	26339	nonkernel-clone	NOHEAD	0	rm-rf	backup/tmp-archive-20261208/verify-v10-k/MANIFEST.md
+/tmp/aptest/r	26261	nonkernel-clone	NOHEAD	1	rm-rf-after-tar	backup/tmp-archive-20261208/aptest__r-k/MANIFEST.md
+/tmp/PiliPlus	20672	nonkernel-clone	f241855153d9956f5461932d234fbd4fcea3d8fc	0	rm-rf	backup/tmp-archive-20261208/PiliPlus-k/MANIFEST.md
+/tmp/pi-archimedes	16467	nonkernel-clone	da8384c5be2e09bc9b3c5e3d7cd6c3b3aba767ac	0	rm-rf	backup/tmp-archive-20261208/pi-archimedes-k/MANIFEST.md
+/tmp/droid-juicer	665	nonkernel-clone	2dead7cca2b0bf443b3a00e4d1a28a140aa7e135	0	rm-rf	backup/tmp-archive-20261208/droid-juicer-k/MANIFEST.md
+/tmp/ident-test/t	248	kernel-broken-git	NOHEAD	0	kept-small-broken	
+/tmp/midtest	200	nonkernel-clone	02f937d0bee6a999b65b5c38ae39b6b6748fd533	0	rm-rf-after-tar	backup/tmp-archive-20261208/midtest-k/MANIFEST.md
+/tmp/bundle-merge	115	nonkernel-clone	NOHEAD	0	rm-rf-after-tar	backup/tmp-archive-20261208/bundle-merge-k/MANIFEST.md
+/tmp/lane1-gate	79	kernel-broken-git	NOHEAD	0	kept-small-broken	
+/tmp/aalc-up-main	73	nonkernel-worktree	454792ea2f4b483a561a56f731b2f3234ebfcd85	850	worktree-removed	backup/tmp-archive-20261208/aalc-up-main-k/MANIFEST.md
+/tmp/mobian/droid-juicer	21	kernel-broken-git	NOHEAD	0	kept-small-broken	
+/tmp/audit-fix	0	kernel-broken-git	NOHEAD	0	kept-small-broken	
+/tmp/driftlab/vendor	0	kernel-broken-git	NOHEAD	0	kept-small-broken	
+/tmp/giteeapi	0	kernel-broken-git	NOHEAD	0	kept-small-broken	
+/tmp/growloop-smoke	0	kernel-broken-git	NOHEAD	0	kept-small-broken	
+/tmp/iceland-linux	0	kernel-broken-git	NOHEAD	0	kept-small-broken	
+/tmp/iceland-mainline	0	kernel-broken-git	NOHEAD	0	kept-small-broken	
+/tmp/laneB-apply	0	kernel-broken-git	NOHEAD	0	kept-small-broken	
+/tmp/lckit-srcfix	0	kernel-broken-git	NOHEAD	0	kept-small-broken	
+/tmp/ncmapi	0	kernel-broken-git	NOHEAD	0	kept-small-broken	
+/tmp/qcom-ptool	0	kernel-broken-git	NOHEAD	0	kept-small-broken	
+/tmp/rs_probe	0	kernel-broken-git	NOHEAD	0	kept-small-broken	
+/tmp/subagent-ab/i1	0	kernel-broken-git	NOHEAD	0	kept-small-broken	
+/tmp/subagent-ab/i2	0	kernel-broken-git	NOHEAD	0	kept-small-broken	
