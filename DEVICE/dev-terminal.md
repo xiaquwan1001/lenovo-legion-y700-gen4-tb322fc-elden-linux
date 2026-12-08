@@ -14,8 +14,11 @@
 | 连接韧性 | `mosh`（含 `mosh-server`）、`autossh`、`socat` | 平板 WiFi 抖动时不掉 tmux 会话 |
 | 搜索/浏览 | `ripgrep`(rg)、`fd-find`(fdfind)、`fzf`、`bat`(batcat)、`tree` | 原有：git/curl/vim/tmux/gcc/clang/cmake/ninja/jq/rsync/htop/python3 |
 | Python/调试/下载 | `python3-pip`(26.3, 带 venv)、`gdb 18.1`、`aria2`、`git-lfs` | pip 装东西用 `python3 -m venv`（forky 是 PEP 668 externally-managed） |
+| Node 版本管理 | **`fnm 1.39.0`**（上游 `Schniz/fnm` 的 **`fnm-arm64.zip`**，`fnm-linux.zip` 是 x86_64 会报「可执行文件格式错误」） | 共享目录 `FNM_DIR=/usr/local/share/fnm`（hook 在 `/etc/profile.d/zz-fnm.sh`，`--use-on-cd`），**不装 apt 的 `nodejs`/`npm`**（apt `npm` 会拖 375 个包） |
+| Node/npm | `node v26.14.0`（LTS，fnm 装）+ `npm 11.21.3` | `npm view express version` 走代理实测通（5.3.0） |
+| SSH 客户端辅助 | `netcat-openbsd` | `~/.ssh/config` 里 GitHub 的 `ProxyCommand ... nc -X connect -x 127.0.0.1:7890` 靠它 |
 
-**故意不装**：`npm` 会拖 375 个包 / 37 MB（`nodejs` 本体只 20 包 / 16 MB）。要跑 pi 或前端工具链再单装 `nodejs npm`。
+（不装 apt `nodejs`/`npm` 的理由：两者 375 包 / 37 MB，且与 fnm 的 PATH 打架。）
 
 ## 2. 代理栈（两选一，互斥：都占 7890/9090）
 
@@ -29,6 +32,15 @@ systemctl stop mihomo && /usr/share/Bettbox/Bettbox &
 - **自动注入**：`/etc/profile.d/zz-proxy.sh` 只在 `127.0.0.1:7890` 真能连上时才 `export http(s)_proxy/all_proxy/no_proxy`（宿主同口径的 no_proxy 白名单）；代理没起就什么都不设，不会把整机网络搞死。
 - 非登录 shell / GUI 程序不走这段，需要显式 `https_proxy=http://127.0.0.1:7890`。
 - 订阅更新：GUI 里手动更新 profile；或从主机重拷 `profiles/*.yaml` → `/etc/mihomo/config.yaml`（拷完 `mihomo -t -d /etc/mihomo` 验一次）。
+
+## 2b. SSH 密钥与 config（2026-12-08 从主机整体同步）
+
+- **单一密钥策略照抄主机**：全站只用 `~/.ssh/id_rsa`（RSA4096），同步到 `/root/.ssh` 与 `/home/xuqianhui1001/.ssh` 两处（600 / 目录 700）。
+- 同步内容：`id_rsa(.pub)`、`config`、`known_hosts`（主机条目在前 + 设备原有条目去重合并，旧文件留 `.bak-*`）、`pi-tunnel(.pub)`、`vlab-vm14838.pem`。
+- **`authorized_keys` 未动**（设备原有的入站授权保持原样）。
+- 实测（2026-12-08，走 mihomo 代理）：`ssh -T` 五个站点全绿 —— github.com=`xiaquwan1001`、gitlab.com=`xiaquwan1001`、gitlab.gnome.org=`xuqianhui1001`、git.ustc.edu.cn=`xqh`、salsa.debian.org=`xuqianhui`；`git ls-remote` 实测 github / salsa / gitlab.gnome.org(`World/Phosh/phosh.git`、`GNOME/libadwaita.git`) 均出 SHA。
+- **glab**：`~/.config/glab-cli/{config.yml,aliases.yml}` 已同步（两账户），版本与主机一致 1.53.0；**三个 host 的 token 在主机上就已过期**（`glab auth status` 报 `Invalid token`，平板同口径）⇒ 要用 glab API 得先重建 PAT 再 `pi-cred sync-glab --apply` 后重拷 config。
+- 因平板没装 `git-credential-glab`，`glab config set git_protocol ssh -h <host>` 三个 host 全设成 ssh（SSH 密钥已可用，https 反而没凭据）。
 
 ## 3. WiFi 实测矩阵（2026-12-08，`iw dev wlan0 station dump` 的 `beacon rx` 判读）
 
@@ -55,4 +67,6 @@ ssh root@192.168.7.1 'mihomo -t -d /etc/mihomo'                                 
 - 拷主机 `.gitconfig` 到别的机器会带进**主机专属 credential helper**（`git-credential-pifile`/`-keyring`/`-oauth-refresh`/`-glab`），路径在平板上不存在 ⇒ 必须删掉，只留 `!/usr/bin/gh auth git-credential`。
 - 主机 `~/.config/gh/hosts.yml` 里的 token 字段不足以直接复用（平板上实测报 `token is invalid`）；正确做法 `gh auth token | ssh root@… 'gh auth login --with-token'`。
 - 设备侧 `pkill -f "/usr/share/Bettbox/Bettbox"` 会**自匹配 ssh 命令自己**（rc=255 掉线）；写字符组 `[B]ettbox`（见技能 `pkill-self-match`）。
+- fnm 的官方 `fnm-linux.zip` 是 **x86_64**，aarch64 必须取 **`fnm-arm64.zip`**（装错只在执行时报「可执行文件格式错误」）。
+- `~/.ssh/config` 的 GitHub 段用 `nc -X connect` 走本地 7890；没装 `netcat-openbsd` 时 `ssh -T git@github.com` 会直接报 `ProxyCommand` 失败。
 - bettbox GUI 首次启动会打印 `[Script] Execution failed: JS Script Error: main is not defined` —— 是主机配置里带的脚本，不影响代理（实测 7890 出网 200）。
