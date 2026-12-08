@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1298
+- 报告总数：1299
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -14,7 +14,7 @@
 | `droidloom` | 65 | `droidloom-100-assess-r52-20261208.md` |
 | `upstream` | 55 | `upstream-batch-20261209-20261205.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
-| `t82` | 30 | `t82-dt-diffset-attribution-r60-20261208.md` |
+| `t82` | 31 | `t82-dt-diffset-attribution-r60-20261208.md` |
 | `atl` | 26 | `atl-368-review-r59-20261208.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `limbus` | 23 | `limbus-appsealing-static-r49-20261208.md` |
@@ -606,9 +606,10 @@
 - `q28-dossier-B-mail-external.md` — Q28 类现象 — 邮件与外部资料档（B 卷）
 - `q28-dossier-C-device-evidence.md` — Q28 dossier-C —— 设备实测证据（watchdog 日志 / journal 全 boot / dmesg / sysfs）
 
-## `t82`（30）
+## `t82`（31）
 
 - `t82-dt-diffset-attribution-r60-20261208.md` — T82 纯上游 DT schema 差集归因（第六十轮 lane E，2026-12-08）
+- `t82-dwc3-upstream-r61-20261208.md` — T82 dwc3 五条纯上游差集的上游化备料（第六十一轮 lane G，2026-12-08）
 - `t82-d07-prep-r36-20261206.md` — D07（`qcom,wcn7861-bt`）判定：**由在飞 v4 承载，不新开系列** + 四变体实测（R36，零外发）
 - `t82-binding-batch-r24-20261205.md` — T82 binding「分批修」第一刀：本地 draft 绑定的 strict 风格批（2026-12-05 第二十四轮 lane d）
 - `t82-0002-smmu-smr-20261204.md` — T82 `0002`（删 q6apm-dai iommus 覆盖）定性：`SMR mask 0x80 out of range for SMMU (0x2)` = 本地 preserve 分支没给 `smr_mask_mask` 定宽的必然结果 ⇒ **裁决 ①（0002 标 REJECTED，保持下游 4 条精确 ID）**，系统性前提在 ③（`arm-smmu` + D37）
