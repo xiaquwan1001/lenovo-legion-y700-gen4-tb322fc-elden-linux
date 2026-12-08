@@ -1,0 +1,30 @@
+# reply-luiz.txt — 回 Luiz Augusto von Dentz 2026-12-07T20:27:54Z 那封
+# 取证：`python3 scripts/mailctl.py show 11277`（IMAP seq 11277，In-Reply-To 指
+# bluez.test.bot 的 CI 回信，References 含我们 v4 的 MID）。本文件只备料，未外发。
+# 取 `## BODY` 之后的正文当回信正文（12 行、纯 ASCII）。
+# 头：
+#   To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+#   Cc: linux-bluetooth@vger.kernel.org
+#   （= reply-all 他那封：他 To 只有 linux-bluetooth、Cc 我们。**不再加** devicetree/
+#   arm-msm/lkml：v5 那次提交本身就是给那些列表的答复，回信只认线程。
+#   代价对比见 reports/wcn7861-bt-v5-prep-20261208.md §5.2。）
+#   Subject: Re: [v4] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861
+#     fallback
+#   In-Reply-To: 下面这一行就是原 MID（不折行、别改写）
+#   <CABBYNZKHtV2cmnQLw=JUZQf9FVt2d3sBQp79J3kcxBja3RP2Ow@mail.gmail.com>
+#   References: <20261207052222.211349-1-xiaqinghuan@mail.ustc.edu.cn> + 上面的 MID
+# 头块是注释（`#` 起），正文判据只算 `## BODY` 之下。
+## BODY
+
+Hi Luiz,
+
+All three are addressed in v5:
+- example: qca/ prefix dropped (the driver prepends it).
+- firmware-name: minItems 2 for the WCN7861 pair, else the driver falls
+  back to the WCN7850 rampatch.
+- fallback: in software this is the WCN7850 (same vregs, same UART and
+  patch path); only image names differ, and they come from
+  firmware-name -- which is what Krzysztof asked for on v2 ("why it
+  cannot use same fallback since driver code is THE SAME").
+
+Drafted with an LLM assistant; I verified every claim, decisions mine.

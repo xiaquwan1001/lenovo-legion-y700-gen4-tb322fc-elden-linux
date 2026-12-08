@@ -1,0 +1,11 @@
+# wcn7861-bt-v5-20261208 的 pre-image 基线（同 v4：mainline v7.4-rc5 = build/daily tag t86-7.4-rc5 = fe6ff8d5d675c）。
+# 单补丁改既有文件 ⇒ 只登记被改的 blob。Bluetooth 件最终进 bluetooth-next；本地无该树克隆，
+# preflight 用显式 --base t86-7.4-rc5。
+# 纯净树 = /tmp/pf-v4（git -C build/daily worktree add --detach /tmp/pf-v4 fe6ff8d5d675c，git status 干净）。
+Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml	torvalds@v7.4-rc5	ad811ed28c4f42510c9da09eb700031e7cb81f8d
+# 输入 sha：
+#   v5 补丁（本目录 0001，2026-12-08 出件）sha256 = cd8f43f1979032502565bc407f1d3c5f0be2d3ebc95a42a38d7b5b68041d890d
+#   v4 补丁（本补丁的直接基线）= ../wcn7861-bt-v4-20261206/0001-*.patch
+#   机械修依据 = versions/bot-review-handled.tsv 行 d0e59673f329f074（删例子 qca/ 前缀）
+#                与 8fe020bdfd21e16d（then 里补 firmware-name: minItems: 2）；
+#   设计层待裁 = 行 76d382fdaabc328c（TASKS/HUMAN.md H19），见 README.md「若裁独立 compatible」。

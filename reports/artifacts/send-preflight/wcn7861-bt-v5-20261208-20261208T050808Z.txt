@@ -1,0 +1,93 @@
+# send-preflight receipt
+series: wcn7861-bt-v5-20261208
+date_utc: 20261208T050808Z
+baseline_tag: t86-7.4-rc5
+tree: /tmp/pf-v4
+baseline_source: 显式 --tree /tmp/pf-v4 @ t86-7.4-rc5 (fe6ff8d5d675c01793b9f051d16055dd4aa75244)
+patches: 1
+  0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+
+--G1 mode: single
+===== 0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch =====
+--G1 git apply --check
+$ git -C /tmp/pf-v4 apply --check patches/upstream/wcn7861-bt-v5-20261208/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+[ok]   G1 applies clean on t86-7.4-rc5
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/wcn7861-bt-v5-20261208/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch --tree /tmp/pf-v4
+== patch-claim-check: 0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+== pristine tree: /tmp/pf-v4
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/pf-v4/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/wcn7861-bt-v5-20261208/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+total: 0 errors, 0 warnings, 0 checks, 51 lines checked
+
+"[PATCH v5] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/wcn7861-bt-v5-20261208/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+== patches/upstream/wcn7861-bt-v5-20261208/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+   subject: Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861
+   长度: 正文 8 行(不含 2 行 trailer) / 最长行 74 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== G4 mail-rcpt-check =====
+$ python3 scripts/mail-rcpt-check.py --from-send-sh patches/upstream/wcn7861-bt-v5-20261208/SEND.sh
+UNKNOWN   JUZQf9FVt2d3sBQp79J3kcxBja3RP2Ow@mail.gmail.com -    - | 无 MX 且域名不可解析
+OK        marcel@holtmann.org                           250  mail.holtmann.org | 2.1.5 Ok
+OK        luiz.dentz@gmail.com                          250  gmail-smtp-in.l.google.com | 2.1.5 OK 41be03b00d2f7-ce139ef0030si13491784a12.252 - gsmtp
+UNKNOWN   linux-bluetooth@vger.kernel.org               554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [183.163.30.108] blocked using zen.spamhaus.org; Li
+UNKNOWN   brgl@kernel.org                               -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+UNKNOWN   robh@kernel.org                               -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+UNKNOWN   krzk+dt@kernel.org                            -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+UNKNOWN   conor+dt@kernel.org                           -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+OK        quic_bgodavar@quicinc.com                     250  mxa-0031df01.gslb.pphosted.com | 2.1.5 Recipient ok
+OK        quic_rjliao@quicinc.com                       250  mxa-0031df01.gslb.pphosted.com | 2.1.5 Recipient ok
+UNKNOWN   devicetree@vger.kernel.org                    554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [183.163.30.108] blocked using zen.spamhaus.org; Li
+UNKNOWN   linux-arm-msm@vger.kernel.org                 554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [183.163.30.108] blocked using zen.spamhaus.org; Li
+UNKNOWN   linux-kernel@vger.kernel.org                  554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [183.163.30.108] blocked using zen.spamhaus.org; Li
+UNKNOWN   xiaqinghuan@mail.ustc.edu.cn                  503  smtp.ustc.edu.cn | bad sequence of commands
+== 14 个收件人：OK=4 REJECTED=0 UNKNOWN=10（黑名单 1 条，其中命中 0）==
+   注意：UNKNOWN 不是判据（可能 greylist/网络/代理），别据此改名单。
+[ok]   G4 rcpt check 无 REJECTED
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/wcn7861-bt-v5-20261208
+== 系列 wcn7861-bt-v5-20261208：SEND.sh = patches/upstream/wcn7861-bt-v5-20261208/SEND.sh
+== 列表收件人 4 个：linux-bluetooth@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+[ok]   linux-bluetooth@vger.kernel.org            lore        confirmed  since 2026-12-05
+[ok]   devicetree@vger.kernel.org                 lore        confirmed  since 2026-11-17
+[ok]   linux-arm-msm@vger.kernel.org              lore        confirmed  since 2026-11-27
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：4/4 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G8 send-rate（每域/每列表/每系列族 每天 ≤1 次）=====
+$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+backfill: 新事件 3，跳过 5，台账 /home/xuqianhui/y700-elden/versions/send-log.tsv（dry-run，--write 才落盘）
+  + 2026-12-08T00:39:32Z  aw86927-v5-prep-20261207  keys=163.com,devicetree@vger.kernel.org,family:aw86927,gmail.com,kernel.org,linux-input@vger.kernel.org,linux-kernel@vger.kernel.org,oss.qualcomm.com  n_msg=7
+  + 2026-12-06T14:04:40Z  elden-dts-v10-delta-20261205  keys=devicetree@vger.kernel.org,family:elden-dts,kernel.org,linux-arm-msm@vger.kernel.org,linux-kernel@vger.kernel.org  n_msg=2
+$ python3 scripts/send-rate.py --check --from-send-sh patches/upstream/wcn7861-bt-v5-20261208/SEND.sh
+  WARN  冷却：family:wcn7861-bt 在 2026-12-07T05:22:22Z 已发过（wcn7861-bt-v4-20261206）⇒ 同族连投会被维护者点名，建议 ≥24h 间隔
+❌ 拒发：4 个频率键在 2026-12-08 已用满（devicetree@vger.kernel.org, gmail.com, kernel.org, linux-kernel@vger.kernel.org）
+   维护者口径：“you were told multiple times you send too many versions the same day” ⇒ 同一天不给同一域/同一列表/同一系列族发第二个版本；等下一个 UTC 日。
+send-rate: 判定日 2026-12-08（UTC）· 上限 1 次/天 · 收件人 14 个 · 键 11 个
+  devicetree@vger.kernel.org                 BLOCKED      2026-12-08T00:39:32Z(aw86927-v5-prep-20261207)
+  family:wcn7861-bt                          clear        
+  gmail.com                                  BLOCKED      2026-12-08T00:39:32Z(aw86927-v5-prep-20261207)
+  holtmann.org                               clear        
+  kernel.org                                 BLOCKED      2026-12-08T00:39:32Z(aw86927-v5-prep-20261207)
+  linux-arm-msm@vger.kernel.org              clear        
+  linux-bluetooth@vger.kernel.org            clear        
+  linux-kernel@vger.kernel.org               BLOCKED      2026-12-08T00:39:32Z(aw86927-v5-prep-20261207)
+  mail.gmail.com                             clear        
+  mail.ustc.edu.cn                           clear        
+  quicinc.com                                clear        
+[FAIL] G8 今日已给同一域/列表/系列族发过 ⇒ 拒发（等下一个 UTC 日；别再同日投第二版）
+
+===== verdict =====
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+script_sha256: 182fc7ab40de9e73f26e50bb8bb46da6b7655f92f6d48adf1a700504e3ab3274
+PREFLIGHT_FAIL wcn7861-bt-v5-20261208 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/wcn7861-bt-v5-20261208-20261208T050808Z.txt 20261208T050808Z 182fc7ab40de9e73f26e50bb8bb46da6b7655f92f6d48adf1a700504e3ab3274
