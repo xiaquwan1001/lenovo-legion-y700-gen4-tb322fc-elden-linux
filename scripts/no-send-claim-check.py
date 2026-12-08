@@ -47,7 +47,10 @@ GENERATED = ('reports/README.md', 'scripts/README.md', 'INDEX.md')
 GENERATED_PREFIX = ('HISTORY/days/',)
 # 长期台账/清单：一行一条目的历史表，「某日零外发」与同行/别行的「Result: 250」属于**不同条目**，
 # 不是同一件事的自述（2026-12-08 第六十三轮实测假红：TASKS/HUMAN.md 的 H1 行）
-LEDGER_DOCS = ('TASKS/HUMAN.md', 'TASKS/README.md', 'TASKS/NEXT.md')
+# `TASKS/UPSTREAM.md`（2026-12-08 批次 4 lane E，用户授权）= 逐行台账（每行自带日期/轮次），
+# 文档级「零外发」在它身上不可判（行 93/165 是各轮真历史条目，行 159 是同日另一条投递）；
+# 既有先例 = HUMAN/README/NEXT。文档级真假仍逐条由人核（同轮已把 UPSTREAM l.158 的假「零外发」标作废）。
+LEDGER_DOCS = ('TASKS/HUMAN.md', 'TASKS/README.md', 'TASKS/NEXT.md', 'TASKS/UPSTREAM.md')
 
 EXCERPT = 96             # 证据行截断长度（doctor 输出要能一行读完）
 

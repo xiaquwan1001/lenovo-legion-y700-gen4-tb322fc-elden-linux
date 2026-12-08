@@ -16,6 +16,10 @@ bash 刷机路径多做的四件事，这里用 python 独立实现，不引入 
   R6 **split-super 齐备**（2026-11-19，LTBox 评估 P1-4）：`super_1.img…super_N.img` 这类分片
      （stem 必须是 `super`；**只管 super**，见下）索引必须 1..N 连续且**每片都在盘上**；缺一片 ⇒ 整体拒绝，
      **不受 `--allow-missing` 影响**（半截 super 会写出一个「能装但起不来」的镜像，比直接失败更贵）。
+     2026-12-08 起增 `--allow-compressed`：某片 `<name>` 不在盘上但其 `<name>.zst` 在 ⇒ 视为「在盘但压缩」
+     （记 warn 并点名），撤片/索引不连续仍硬拒。**没有 `.zst` 兄弟件的一律照旧硬拒**。
+     ⚠ 该开关只放宽「齐备性」，压缩件的尺寸/跨度判据在这一档仍不成立（§18 用
+     `scripts/compressed-img-manifest.py` 的 sha256 台账兜底）。
      官方 15.10.259 包实测 = `super_1..super_8`（label 均 `super`）。**范围限定 `stem == super`**：
      同一包里还声明了 `userdata_1..11.img` 但**刻意不带件**（`/data` 由 `fastboot -w` 现建），
      若把 R6 泛化到所有 `<stem>_<n>`，官方包会假 FAIL=11（本轮实测踩到）。
@@ -138,6 +142,14 @@ def selftest():
             fails.append("split-super 缺片未被检出（假阴性）")
         if main([spl, "--lun-sectors", "1000", "--allow-missing"]) == 0:
             fails.append("split-super 缺片被 --allow-missing 放过（必须硬拒）")
+        # R6-c1：缺片但有 .zst 兄弟件 + --allow-compressed ⇒ 必须放过（正控）
+        open(os.path.join(d, "super_2.img.zst"), "wb").write(b"\0" * 16)
+        if main([spl, "--lun-sectors", "1000", "--allow-compressed"]) != 0:
+            fails.append("--allow-compressed 对「有 .zst 兄弟件」的缺片仍硬拒（假阳性）")
+        # R6-c2：没有 .zst 兄弟件的缺片 ⇒ 开了 --allow-compressed 也必须硬拒（负控）
+        os.unlink(os.path.join(d, "super_2.img.zst"))
+        if main([spl, "--lun-sectors", "1000", "--allow-compressed"]) == 0:
+            fails.append("--allow-compressed 放过了无 .zst 的缺片（负控失效）")
 
         # R7-a：属性存在但不可解析（旧实现 int("1_0") = 10，静默按错值写）
         at = os.path.join(d, "attr.xml")
@@ -174,6 +186,9 @@ def main(argv=None):
                     help="缺件只 warn（默认 FAIL）；**不适用于 split-super 分片组**（那类永远硬拒）")
     ap.add_argument("--exempt-missing", action="append", default=[], metavar="LABEL",
                     help="该 label 的缺件只 warn（默认已豁免 userdata：官方包刻意不带件）。可重复")
+    ap.add_argument("--allow-compressed", action="store_true",
+                    help="split-super 分片若只有 <name>.zst（原件已压缩）则视为在盘（记 warn）；"
+                         "没有 .zst 的缺片仍硬拒")
     ap.add_argument("--lenient-attrs", action="store_true",
                     help="放宽 R7：几何属性允许下划线/空白等 int() 能吃掉的写法（默认严格）")
     ap.add_argument("--json", action="store_true")
@@ -286,6 +301,9 @@ def main(argv=None):
                     if label in exempt_missing:
                         warns.append(msg.replace("（默认拒绝；--allow-missing 才降级）",
                                                  "（label=%s 刻意不带件，豁免）" % label))
+                    elif a.allow_compressed and os.path.exists(path + ".zst"):
+                        warns.append(msg.replace("（默认拒绝；--allow-missing 才降级）",
+                                                 "（原件已压缩：存在 %s.zst ⇒ 尺寸/跨度未核）" % fn))
                     else:
                         (warns if a.allow_missing else fails).append(msg)
                 else:
@@ -316,9 +334,14 @@ def main(argv=None):
                          f"（qdl 会把整组当整件写 ⇒ 半截镜像）")
         for i in sorted(idxs):
             f2 = f"{stem}_{i}.{ext}"
-            if not os.path.exists(os.path.join(pkg, f2)):
-                fails.append(f"LUN{lun} split 组 {stem}_*<n>.{ext} 缺片 {f2}"
-                             f"（硬拒：--allow-missing 不适用于分片组）")
+            if os.path.exists(os.path.join(pkg, f2)):
+                continue
+            if a.allow_compressed and os.path.exists(os.path.join(pkg, f2 + ".zst")):
+                warns.append(f"LUN{lun} split 组 {f2} 原件已压缩（存在 {f2}.zst）⇒ 齐备性成立，"
+                             f"尺寸/跨度未核")
+                continue
+            fails.append(f"LUN{lun} split 组 {stem}_*<n>.{ext} 缺片 {f2}"
+                         f"（硬拒：--allow-missing 不适用于分片组）")
 
     out = {
         "xmls": [os.path.basename(x) for x in a.xmls],
