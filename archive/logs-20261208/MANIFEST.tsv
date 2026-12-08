@@ -1,0 +1,6 @@
+orig_path	bytes_before	files_before	archive	after_bytes	restore
+logs/archived-20261204	116874717	2	archived-20261204.tar.zst	116502166	cd /home/xuqianhui/y700-elden && tar --zstd -xf archive/logs-20261208/archived-20261204.tar.zst
+logs/android-v3-S2-20261120-202620	96516648	13	android-v3-S2-20261120-202620.tar.zst	19684	cd /home/xuqianhui/y700-elden && tar --zstd -xf archive/logs-20261208/android-v3-S2-20261120-202620.tar.zst
+logs/a-slot-analysis-20261121	8460466	6	a-slot-analysis-20261121.tar.zst	68988	cd /home/xuqianhui/y700-elden && tar --zstd -xf archive/logs-20261208/a-slot-analysis-20261121.tar.zst
+logs/device-s1-113527	16813686	11	device-s1-113527.tar.zst	28537	cd /home/xuqianhui/y700-elden && tar --zstd -xf archive/logs-20261208/device-s1-113527.tar.zst
+logs/archive-20261208	2472698	7	archive-20261208.tar.zst	2462655	cd /home/xuqianhui/y700-elden && tar --zstd -xf archive/logs-20261208/archive-20261208.tar.zst

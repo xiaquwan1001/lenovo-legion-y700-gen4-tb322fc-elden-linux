@@ -299,3 +299,5 @@ reports/artifacts/**/cache/
 
 # 旧会话归档（session-archive.py 产物：mv+SHA256SUMS+ROLLBACK；本机证据不入 git）
 /SESSIONS/archive/
+# 2026-12-08 仓库重整批次 4：logs 批次归档件（119 MB tar.zst，账目在 MANIFEST.tsv）
+/archive/logs-20261208/*.tar.zst
