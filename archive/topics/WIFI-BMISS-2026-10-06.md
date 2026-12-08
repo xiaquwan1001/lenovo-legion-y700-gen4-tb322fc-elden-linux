@@ -406,3 +406,59 @@ scp scripts/blackout-passive-scan.sh root@192.168.7.1:/tmp/ && ssh root@192.168.
    - 客户端单变量：停 NM 管理该设备，用自定义 `wpa_supplicant.conf` 加 `disable_vht=1`（或 `disable_he=1` + `disable_ht40=1`）重连，看是否仍 BEACON-LOSS。
    - 判据：禁用 VHT 后 `beacon rx` ≥5/s 且 4-way 完成 ⇒ 命中 80 MHz/VHT；仍失败 ⇒ 转抓 AP beacon（monitor）对比 vivo 5 GHz 的 HT/VHT/HE IE 与 DTIM。
 2. 若确认 80 MHz 为触发面：AP 侧无法选带宽（Huawei 热点无宽度选项），客户端规避 = 该 profile 固定禁用 VHT/HE；根治仍需 ath12k 侧定位（`bmiss` 语义补丁已证明无效，见 §5/§6）。
+
+---
+
+## 15. 追加（2026-12-08 夜）：5 GHz 复测收口 —— 客户端单变量 + 固件事件 + 空口抓包，判「Y700/ath12k 侧」
+
+> 前置：用户把 P40 热点切回 5 GHz（`dumpsys wifi`：`frequency=5745, bandwidth=4(=80MHz), wifiStandard=5(11ac)`）。
+> 方法：停 NetworkManager，用自定义 `wpa_supplicant`（`/tmp/wpa-p40-*.conf`）+ `iw dev wlan0 station dump` 采样；空口用 `mon0` + tcpdump；固件侧 `ath12k.debug_mask=2`。
+
+### 15.1 客户端单变量（同一 AP/同一 PSK，2026-12-08 22:16–22:28）
+
+| 客户端配置 | assoc 后 channel/width | 4-way | `beacon rx` | 链路寿命 | 结果 |
+|---|---|---|---|---|---|
+| NM 默认（VHT/HE 全开） | 149 / **80 MHz**（center1 5775） | ❌ 未完成（6 s 时 BEACON-LOSS） | **恒 1** | ~6 s | ❌ |
+| `disable_vht=1` | 149 / **40 MHz**（center1 5755） | ✅ `Key negotiation completed` | **恒 1** | ~9–12 s 后 BEACON-LOSS | ❌ |
+| `disable_vht=1` + `disable_ht40=1` | 149 / **20 MHz**（center1 5745） | ✅ 完成 | **恒 1** | ~9–12 s 后 BEACON-LOSS | ❌ |
+| 对照：ustcnet（HE AP） | 161 / 40 MHz | ✅ 完成 | 51→255（**9.8/s**）、DHCP 拿到 `114.214.230.81/21` | 稳定 | ✅ |
+
+⇒ **与带宽/VHT 无关**：20 MHz、主信道与 AP 完全对齐时仍收不到 beacon 上送。
+附：本机 wpa_supplicant 2.11 **不支持 `disable_he`**（`Line 8: unknown network field 'disable_he'` ⇒ 配置整体不加载），要用 HE 相关开关得先确认该构建的 `CONFIG_HE`。
+
+### 15.2 空口抓包：AP 一直在发 beacon（不是 AP 停发）
+
+`mon0`（type monitor，ch149/HT20）+ `tcpdump -i mon0` 30 s（当时无客户端关联）：
+- 抓到 **166 个 Beacon**（BSSID `b6:bc:5e:67:dc:df`、6 Mb/s、5745 MHz、signal −52…−54 dBm），另有邻区 RTS；
+- ⇒ 空口上 AP 的 beacon 正常；**客户端已关联时收不到/不上送**才是问题面（与 §12.3 被动扫描结论一致）。
+- 方法坑：先建 `mon0` 会占住信道 ⇒ `wpa_supplicant` 无法扫描、根本不发起 assoc（本次第一版抓包 0 个客户端帧即因此）；先关联再建 `mon0` 则 `iw dev mon0 set channel` 报 `Device or resource busy`。同 phy 上 monitor+managed 不能并发工作。
+
+### 15.3 固件事件（`debug_mask=2`，HT20 配置）
+
+```
+WMI peer create vdev_id 0 peer_addr b6:bc:5e:67:dc:df ml_flags 0x0
+vdev start id 0x0 freq 0x1671 mode 0x1a      # 0x1671=5745; mode 0x1a=MODE_11BE_EHT80
+vdev start id 0x0 freq 0x1671 mode 0x19      # 0x19=EHT40
+vdev start id 0x0 freq 0x1671 mode 0x18      # 0x18=EHT20
+WMI mgmt vdev up id 0x0 assoc id 11 bssid b6:bc:5e:67:dc:df
++6.3 s: wmi roam event vdev 0 reason 2 rssi -49      # reason 2 = WMI_ROAM_REASON_BEACON_MISS
+        time out while waiting for fw stats done → WMI vdev down/stop → peer delete
+```
+- `mode` 语义：`ath12k_phymodes[band][width]`（`mac.c:199`）+ `ath12k_mac_check_down_grade_phy_mode()`（`mac.c:11255`）只按**设备是否支持 EHT** 降级，**从不按 BSS 能力降级**；STA 侧 phymode 永远是 EHT20/40/80（本 AP 是 VHT-only）。
+- 即：固件被要求以 **EHT 模式**跑一个 **11ac(VHT-only) BSS**，随后固件自报 beacon miss。
+
+### 15.4 现场 AP 普查：唯一的「5 GHz 且无 HE」就是 P40 热点
+
+`iw dev wlan0 scan` 全量（2026-12-08 22:5x，5 GHz 段）：P40 `5745 HE=0 VHT=1`；校园网所有 5 GHz BSS（5240/5300/5805/5825）全部 `HE=1`。2.4 GHz 的 P40（HT-only，HE=0 VHT=0）实测可用（§14）。
+
+⇒ 相关性成立：**失败 ⇔ 5 GHz BSS 为 VHT-only（无 HE Operation）**；HE AP（ustcnet/vivo）与 2.4 GHz HT AP 都不触发。
+
+### 15.5 判责与下一步（Y700/ath12k 侧）
+
+证据链：AP beacon 在空口（15.2）→ 关联/unicast 在 20/40 MHz 正常（EAPOL 完成，15.1）→ 固件报 `BEACON_MISS`（15.3）→ `connection_loss_work` 拆链 → 无 DHCP。**这是客户端固件/驱动侧问题**，AP 侧不可改（Huawei 热点无带宽/HE 开关）。
+
+给 y700 项目 agent 的候选方向：
+1. **驱动侧候选**：`ath12k_mac_vdev_start()` 在 STA 关联 VHT-only BSS 时把 `arg.mode` 降到 `MODE_11AC_VHT*`（判据：`link_conf->he_support/eht_support` 或 beacon 的 HE Operation 存在性）。现在代码只做 EHT→HE 降级（`mac.c:11255`），从不降到 VHT。
+2. **固件侧**：现用 `WLAN.GNG.1.0-03869…`（2025-05-29 build）；项目已知只能跑 stock `amss20` 套（§12.1），若要换版先解决 MHI `-110`。
+3. **旁路验证**（10 秒，任何人可做）：另一台客户端（vivo/笔记本）连同一 P40 5 GHz 热点，若能稳定在线 ⇒ 彻底排除 AP 侧。
+4. 判别「固件是否真收到 beacon」：`ath12k` 目前只有 host 侧 `beacon rx` 计数；要拿固件侧计数需 `WMI_REQUEST_STATS` 的 pdev/vdev stats（本机触发就 `time out while waiting for fw stats done`，本身也是一条待查线索）。
