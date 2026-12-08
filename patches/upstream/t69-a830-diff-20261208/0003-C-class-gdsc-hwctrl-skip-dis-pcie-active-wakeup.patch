@@ -1,0 +1,157 @@
+From: y700-elden <elden@local>
+Subject: [PATCH] clk: qcom: gdsc/sm8750: keep HW-sequencer and PCIe GDSCs out of the software power path
+
+Host: v7.4-rc5 (fe6ff8d5d675c01793b9f051d16055dd4aa75244)
+Purpose: 上游候选（需要时另起系列走 §7）
+
+Basis
+- reports/t69-gpu-rc4-replay-20261203.md §4 C1/C2 and §5 (0001/0002/0003)
+- Code is already in the running kernel (build/replay-20261129/pristine-7.3.6,
+  commit 3a3f694f2 "elden payload v2"), so this is a re-derivation of the
+  upstreamable form, not a new experiment.
+
+Content
+1. gdsc.h/gdsc.c: new HW_CTRL_SKIP_DIS flag. On a GDSC with HW_CTRL the
+   hardware may collapse the domain itself; writing SW_COLLAPSE from the
+   software path races with that sequencer. With the flag, gdsc_toggle_logic()
+   returns early when HW_CONTROL is already asserted, and gdsc_disable() drops
+   only the ICC bandwidth and regulator votes. The icc_set_bw() failure path in
+   gdsc_toggle_logic() grows an err_disable_icc rollback.
+2. dispcc-sm8750.c: mdss_gdsc and mdss_int2_gdsc take the flag - they are wired
+   to the display hardware sequencer.
+3. gcc-sm8750.c: gcc_pcie_0_gdsc and gcc_pcie_0_phy_gdsc get
+   .pd.flags = GENPD_FLAG_ACTIVE_WAKEUP (genpd side, not gdsc .flags), so a
+   WAKE# assertion from the endpoint is not lost while the domain is collapsed.
+
+Board-level items that have no host in this tree (no sm8750-lenovo-elden.dts
+upstream yet; they travel with M3-DTS v11):
+- C4 zap firmware-name: &gpu_zap_shader { firmware-name =
+  "qcom/sm8750/gen80000_zap.mbn"; } - adreno_gpu.c returns -ENOENT for a830
+  without it (catalog has no .zapfw for gen80000). Upstream puts it in the board
+  DTS (sm8750-mtp.dts:942, sm8750-qrd.dts:865), so elden must too.
+  Fragment kept at patches-userland/gpu-rc4-20261203/0004-elden-board-gpu-wiring.dtsi.
+- C5 gpuss0/1 graded cooling: upstream sm8750.dtsi:6945-7143 has the zones but
+  cooling-maps use <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>; elden keeps the
+  4-step ladder. Ships with M3-DTS patches/.../0010-thermal-graded-trips.patch
+  (see T69 §4 C5), not here.
+
+Reviewer questions this answers
+- "why a private flag instead of using HW_CTRL?": HW_CTRL still lets the software
+  path write the collapse bit on enable and waits for the sequencer on disable;
+  for mdss that wait is the race.
+- "why .pd.flags instead of gdsc .flags?": GENPD_FLAG_ACTIVE_WAKEUP is consumed
+  by genpd, not by the gdsc core.
+
+---
+ drivers/clk/qcom/dispcc-sm8750.c |    4 ++--
+ drivers/clk/qcom/gcc-sm8750.c    |    2 ++
+ drivers/clk/qcom/gdsc.c          |   19 +++++++++++++++++++
+ drivers/clk/qcom/gdsc.h          |    2 ++
+ 4 files changed, 25 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/clk/qcom/dispcc-sm8750.c b/drivers/clk/qcom/dispcc-sm8750.c
+index 3205ce5c1ad9e..395efc399f0f4 100644
+--- a/drivers/clk/qcom/dispcc-sm8750.c
++++ b/drivers/clk/qcom/dispcc-sm8750.c
+@@ -1759,7 +1759,7 @@ static struct gdsc mdss_gdsc = {
+ 		.name = "mdss_gdsc",
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+-	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE,
++	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE | HW_CTRL_SKIP_DIS,
+ };
+ 
+ static struct gdsc mdss_int2_gdsc = {
+@@ -1771,7 +1771,7 @@ static struct gdsc mdss_int2_gdsc = {
+ 		.name = "mdss_int2_gdsc",
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+-	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE,
++	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE | HW_CTRL_SKIP_DIS,
+ };
+ 
+ static struct clk_regmap *disp_cc_sm8750_clocks[] = {
+diff --git a/drivers/clk/qcom/gcc-sm8750.c b/drivers/clk/qcom/gcc-sm8750.c
+index 80b8ec119c553..be7884fbf581e 100644
+--- a/drivers/clk/qcom/gcc-sm8750.c
++++ b/drivers/clk/qcom/gcc-sm8750.c
+@@ -2889,6 +2889,7 @@ static struct gdsc gcc_pcie_0_gdsc = {
+ 	.collapse_mask = BIT(0),
+ 	.pd = {
+ 		.name = "gcc_pcie_0_gdsc",
++		.flags = GENPD_FLAG_ACTIVE_WAKEUP,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+@@ -2903,6 +2904,7 @@ static struct gdsc gcc_pcie_0_phy_gdsc = {
+ 	.collapse_mask = BIT(2),
+ 	.pd = {
+ 		.name = "gcc_pcie_0_phy_gdsc",
++		.flags = GENPD_FLAG_ACTIVE_WAKEUP,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+diff --git a/drivers/clk/qcom/gdsc.c b/drivers/clk/qcom/gdsc.c
+index be9c14eb7b064..e51402ccd07a0 100644
+--- a/drivers/clk/qcom/gdsc.c
++++ b/drivers/clk/qcom/gdsc.c
+@@ -148,6 +148,7 @@ static int gdsc_toggle_logic(struct gdsc *sc, enum gdsc_status status,
+ 		bool wait)
+ {
+ 	int ret;
++	u32 val;
+ 
+ 	if (status == GDSC_ON && sc->rsupply) {
+ 		ret = regulator_enable(sc->rsupply);
+@@ -161,6 +162,14 @@ static int gdsc_toggle_logic(struct gdsc *sc, enum gdsc_status status,
+ 			goto err_disable_supply;
+ 	}
+ 
++	if (status == GDSC_ON && sc->flags & HW_CTRL_SKIP_DIS) {
++		ret = regmap_read(sc->regmap, sc->gdscr, &val);
++		if (ret)
++			goto err_disable_icc;
++		if (val & HW_CONTROL_MASK)
++			return 0;
++	}
++
+ 	ret = gdsc_update_collapse_bit(sc, status == GDSC_OFF);
+ 
+ 	/* If disabling votable gdscs, don't poll on status */
+@@ -205,6 +214,9 @@ static int gdsc_toggle_logic(struct gdsc *sc, enum gdsc_status status,
+ 
+ 	return ret;
+ 
++err_disable_icc:
++	if (status == GDSC_ON)
++		icc_set_bw(sc->icc_path, 0, 0);
+ err_disable_supply:
+ 	if (status == GDSC_ON && sc->rsupply)
+ 		regulator_disable(sc->rsupply);
+@@ -350,6 +362,13 @@ static int gdsc_disable(struct generic_pm_domain *domain)
+ 
+ 	/* Turn off HW trigger mode if supported */
+ 	if (sc->flags & HW_CTRL) {
++		if (sc->flags & HW_CTRL_SKIP_DIS) {
++			ret = icc_set_bw(sc->icc_path, 0, 0);
++			if (ret)
++				return ret;
++			return sc->rsupply ? regulator_disable(sc->rsupply) : 0;
++		}
++
+ 		ret = gdsc_hwctrl(sc, false);
+ 		if (ret < 0)
+ 			return ret;
+diff --git a/drivers/clk/qcom/gdsc.h b/drivers/clk/qcom/gdsc.h
+index 2f9665b664e60..6e7f0a65fbce0 100644
+--- a/drivers/clk/qcom/gdsc.h
++++ b/drivers/clk/qcom/gdsc.h
+@@ -69,6 +69,8 @@ struct gdsc {
+ #define RETAIN_FF_ENABLE	BIT(7)
+ #define NO_RET_PERIPH	BIT(8)
+ #define HW_CTRL_TRIGGER	BIT(9)
++/* Leave power gating to hardware when the software vote is released. */
++#define HW_CTRL_SKIP_DIS	BIT(10)
+ 	struct reset_controller_dev	*rcdev;
+ 	unsigned int			*resets;
+ 	unsigned int			reset_count;

@@ -1,0 +1,316 @@
+From: y700-elden <elden@local>
+Subject: [T69-NOT-UPSTREAM] arm64: dts: qcom: sm8750: align the elden GPU/GMU nodes with v7.4
+
+Host: build/replay-20261129/pristine-7.3.6 (v7.3.6 + elden payload；本仓本地 replay 树)
+Purpose: replay 时不得带过去（不做上游件）
+
+This is not a submission candidate. It is the executable form of the "B class"
+replay action in reports/t69-gpu-rc4-replay-20261203.md §3: the local
+sm8750.dtsi GPU/GMU blocks carry downstream copies where upstream v7.4-rc5 has a
+value already verified on sm8750 hardware, so the replay takes the upstream value.
+
+Replay only. Do not queue this in SEND.sh / BASELINE.tsv.
+
+Basis
+- reports/t69-gpu-rc4-replay-20261203.md §3 (B3/B4/B6/B7/B8; B5 deliberately
+  not taken, B1 already settled at 0x44050001)
+- speedbin premise (measured, reports/device-probe-20261201.md §2.3): qfprom cell
+  gpu-speed-bin@138,0 = 0xE8 = 232 -> speedbin 2 under both mappings.
+
+Changes
+- B4 gpu@3d00000 reg: 0x60000 -> 0x6d000 and drop the third window
+  cx_dbgc (0x3d61000/0x800) plus its reg-names entry. Nothing reads it
+  (the driver looks up kgsl_3d0_reg_memory and cx_mem only) and upstream
+  sm8750.dtsi:2186-2190 has two windows.
+- B6 gmu clocks: add GCC_DDRSS_GPU_AXI_CLK / "axi" (upstream sm8750.dtsi:2377-2385).
+  a6xx_gmu resolves clocks by name, so a missing "axi" is a probe difference.
+- B7 gmu_opp_table: drop opp-687500000 (SVS_L1). Upstream sm8750.dtsi:2401-2414
+  has 500/650 only; this is the C3 "take upstream" ruling. Roll-back condition:
+  if 1.1 GHz sustained load produces GMU HFI timeouts or the GMU stays pinned at
+  650 MHz, add the three lines back in the elden board DTS, not here.
+- B8 gpu_opp_table: take upstream sm8750.dtsi:2216-2353 verbatim (17 opp nodes,
+  opp-supported-hw 0x1f/0x0f/0x05/0x02/0x01/0x10, incl. the 900 MHz dual-SKU
+  pair). B3 (speedbins) and B8 (opp-supported-hw) must move together: for bin 2
+  the enabled set is the same 14 points (160...1100 MHz), 1100 MHz needs
+  0x05 (bit 0 or bit 2) upstream and 0xc (bit 2 or bit 3) locally - both hit.
+  Points this device cannot use (1150/1200) are dead entries, not a regression.
+
+Not in this patch, on purpose
+- B5 GMU base/size (local 3d37000/0x68000 vs upstream 3d6c000/0x32000): cannot
+  be decided from source (both overlap gpucc, both have run on real hardware
+  once); the value stays local until a dmesg/A-B run decides it - see §3 B5.
+- B1 chip id: already 0x44050001 on both sides, nothing to do.
+- B2/B9/B10 live in a6xx_catalog.c, they are handled by the A patch.
+
+Reviewer question this answers: "you dropped 14 tuned OPP points, why?"
+- The 14 enabled points are unchanged; only the description grew to the upstream
+  SKU table. Reverting to the local table would re-introduce B3/B8 coupling.
+
+---
+ arch/arm64/boot/dts/qcom/sm8750.dtsi |  194 +++++++++++++++++++---------------
+ 1 file changed, 107 insertions(+), 87 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8750.dtsi b/arch/arm64/boot/dts/qcom/sm8750.dtsi
+index 6577f3ee0..d6c2ce9c5 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8750.dtsi
+@@ -3771,12 +3771,10 @@ camcc: clock-controller@ade0000 {
+ 
+ 		gpu: gpu@3d00000 {
+ 			compatible = "qcom,adreno-44050001", "qcom,adreno";
+-			reg = <0x0 0x03d00000 0x0 0x60000>,
+-			      <0x0 0x03d9e000 0x0 0x2000>,
+-			      <0x0 0x03d61000 0x0 0x800>;
++			reg = <0x0 0x03d00000 0x0 0x6d000>,
++			      <0x0 0x03d9e000 0x0 0x2000>;
+ 			reg-names = "kgsl_3d0_reg_memory",
+-				    "cx_mem",
+-				    "cx_dbgc";
++				    "cx_mem";
+ 
+ 			interrupts = <GIC_SPI 300 IRQ_TYPE_LEVEL_HIGH>;
+ 
+@@ -3804,115 +3802,140 @@ gpu_zap_shader: zap-shader {
+ 
+ 			gpu_opp_table: opp-table {
+ 				compatible = "operating-points-v2-adreno",
+-						"operating-points-v2";
++					     "operating-points-v2";
+ 
+-				opp-1100000000 {
+-					opp-hz = /bits/ 64 <1100000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L3>;
+-					opp-peak-kBps = <18597656>;
+-					opp-supported-hw = <0xc>;
+-					qcom,opp-acd-level = <0x88295ffd>;
++				opp-160000000 {
++					opp-hz = /bits/ 64 <160000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D3>;
++					opp-peak-kBps = <2136718>;
++					opp-supported-hw = <0x1f>;
+ 				};
+ 
+-				opp-1050000000 {
+-					opp-hz = /bits/ 64 <1050000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L1>;
+-					opp-peak-kBps = <18597656>;
+-					opp-supported-hw = <0xe>;
+-					qcom,opp-acd-level = <0xa8295ffd>;
++				opp-222000000 {
++					opp-hz = /bits/ 64 <222000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D2>;
++					opp-peak-kBps = <2136718>;
++					opp-supported-hw = <0x1f>;
+ 				};
+ 
+-				opp-967000000 {
+-					opp-hz = /bits/ 64 <967000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_NOM_L1>;
+-					opp-peak-kBps = <18597656>;
+-					opp-supported-hw = <0xe>;
+-					qcom,opp-acd-level = <0x882a5ffd>;
++				opp-342000000 {
++					opp-hz = /bits/ 64 <342000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D1>;
++					opp-peak-kBps = <5285156>;
++					opp-supported-hw = <0x1f>;
+ 				};
+ 
+-				opp-900000000 {
+-					opp-hz = /bits/ 64 <900000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_NOM>;
+-					opp-peak-kBps = <16500000>;
+-					opp-supported-hw = <0xf>;
+-					qcom,opp-acd-level = <0x882a5ffd>;
++				opp-389000000 {
++					opp-hz = /bits/ 64 <389000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D0>;
++					opp-peak-kBps = <6074218>;
++					qcom,opp-acd-level = <0xc8285ffd>;
++					opp-supported-hw = <0x1f>;
+ 				};
+ 
+-				opp-832000000 {
+-					opp-hz = /bits/ 64 <832000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L2>;
+-					opp-peak-kBps = <16500000>;
+-					opp-supported-hw = <0xf>;
+-					qcom,opp-acd-level = <0x882a5ffd>;
++				opp-443000000 {
++					opp-hz = /bits/ 64 <443000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS>;
++					opp-peak-kBps = <6074218>;
++					qcom,opp-acd-level = <0xc02e5ffd>;
++					opp-supported-hw = <0x1f>;
+ 				};
+ 
+-				opp-734000000 {
+-					opp-hz = /bits/ 64 <734000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L1>;
+-					opp-peak-kBps = <12449218>;
+-					opp-supported-hw = <0xf>;
+-					qcom,opp-acd-level = <0xa82a5ffd>;
++				opp-525000000 {
++					opp-hz = /bits/ 64 <525000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_L1>;
++					opp-peak-kBps = <6074218>;
++					qcom,opp-acd-level = <0xc02e5ffd>;
++					opp-supported-hw = <0x1f>;
++				};
++
++				opp-607000000 {
++					opp-hz = /bits/ 64 <607000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_SVS>;
++					opp-peak-kBps = <8171875>;
++					qcom,opp-acd-level = <0xa82e5ffd>;
++					opp-supported-hw = <0x1f>;
+ 				};
+ 
+ 				opp-660000000 {
+ 					opp-hz = /bits/ 64 <660000000>;
+ 					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L0>;
+ 					opp-peak-kBps = <8171875>;
+-					opp-supported-hw = <0xf>;
+ 					qcom,opp-acd-level = <0x882c5ffd>;
++					opp-supported-hw = <0x1f>;
+ 				};
+ 
+-				opp-607000000 {
+-					opp-hz = /bits/ 64 <607000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_SVS>;
+-					opp-peak-kBps = <8171875>;
+-					opp-supported-hw = <0xf>;
+-					qcom,opp-acd-level = <0xa82e5ffd>;
++				opp-734000000 {
++					opp-hz = /bits/ 64 <734000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L1>;
++					opp-peak-kBps = <12449218>;
++					qcom,opp-acd-level = <0xa82a5ffd>;
++					opp-supported-hw = <0x1f>;
+ 				};
+ 
+-				opp-525000000 {
+-					opp-hz = /bits/ 64 <525000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_L1>;
+-					opp-peak-kBps = <6074218>;
+-					opp-supported-hw = <0xf>;
+-					qcom,opp-acd-level = <0xc02e5ffd>;
++				opp-832000000 {
++					opp-hz = /bits/ 64 <832000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L2>;
++					opp-peak-kBps = <16500000>;
++					qcom,opp-acd-level = <0x882a5ffd>;
++					opp-supported-hw = <0x1f>;
+ 				};
+ 
+-				opp-443000000 {
+-					opp-hz = /bits/ 64 <443000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS>;
+-					opp-peak-kBps = <6074218>;
+-					opp-supported-hw = <0xf>;
+-					qcom,opp-acd-level = <0xc02e5ffd>;
++				opp-900000000-0 {
++					opp-hz = /bits/ 64 <900000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_NOM>;
++					opp-peak-kBps = <16500000>;
++					qcom,opp-acd-level = <0x882a5ffd>;
++					opp-supported-hw = <0x0f>;
+ 				};
+ 
+-				opp-389000000 {
+-					opp-hz = /bits/ 64 <389000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D0>;
+-					opp-peak-kBps = <6074218>;
+-					opp-supported-hw = <0xf>;
+-					qcom,opp-acd-level = <0xc8285ffd>;
++				/* Only applicable for SKUs which has 900Mhz as Fmax */
++				opp-900000000-1 {
++					opp-hz = /bits/ 64 <900000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_NOM>;
++					opp-peak-kBps = <18597656>;
++					qcom,opp-acd-level = <0x882a5ffd>;
++					opp-supported-hw = <0x10>;
+ 				};
+ 
+-				opp-342000000 {
+-					opp-hz = /bits/ 64 <342000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D1>;
+-					opp-peak-kBps = <5285156>;
+-					opp-supported-hw = <0xf>;
++				opp-967000000 {
++					opp-hz = /bits/ 64 <967000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_NOM_L1>;
++					opp-peak-kBps = <18597656>;
++					qcom,opp-acd-level = <0x882a5ffd>;
++					opp-supported-hw = <0x0f>;
+ 				};
+ 
+-				opp-222000000 {
+-					opp-hz = /bits/ 64 <222000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D2>;
+-					opp-peak-kBps = <2136718>;
+-					opp-supported-hw = <0xf>;
++				opp-1050000000 {
++					opp-hz = /bits/ 64 <1050000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L1>;
++					opp-peak-kBps = <18597656>;
++					qcom,opp-acd-level = <0xa8295ffd>;
++					opp-supported-hw = <0x0f>;
+ 				};
+ 
+-				opp-160000000 {
+-					opp-hz = /bits/ 64 <160000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D3>;
+-					opp-peak-kBps = <2136718>;
+-					opp-supported-hw = <0xf>;
++				opp-1100000000 {
++					opp-hz = /bits/ 64 <1100000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L3>;
++					opp-peak-kBps = <18597656>;
++					qcom,opp-acd-level = <0x88295ffd>;
++					opp-supported-hw = <0x05>;
++				};
++
++				opp-1150000000 {
++					opp-hz = /bits/ 64 <1150000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L3>;
++					opp-peak-kBps = <18597656>;
++					qcom,opp-acd-level = <0x88295ffd>;
++					opp-supported-hw = <0x02>;
++				};
++
++				opp-1200000000 {
++					opp-hz = /bits/ 64 <1200000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L4>;
++					opp-peak-kBps = <18597656>;
++					qcom,opp-acd-level = <0x88295ffd>;
++					opp-supported-hw = <0x01>;
+ 				};
+ 			};
+ 		};
+@@ -3930,11 +3953,13 @@ gmu: gmu@3d37000 {
+ 			clocks = <&gpucc GPU_CC_AHB_CLK>,
+ 				 <&gpucc GPU_CC_CX_GMU_CLK>,
+ 				 <&gpucc GPU_CC_CXO_CLK>,
++				 <&gcc GCC_DDRSS_GPU_AXI_CLK>,
+ 				 <&gcc GCC_GPU_GEMNOC_GFX_CLK>,
+ 				 <&gpucc GPU_CC_HUB_CX_INT_CLK>;
+ 			clock-names = "ahb",
+ 				      "gmu",
+ 				      "cxo",
++				      "axi",
+ 				      "memnoc",
+ 				      "hub";
+ 
+@@ -3961,11 +3986,6 @@ opp-650000000 {
+ 					opp-hz = /bits/ 64 <650000000>;
+ 					opp-level = <RPMH_REGULATOR_LEVEL_SVS>;
+ 				};
+-
+-				opp-687500000 {
+-					opp-hz = /bits/ 64 <687500000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L1>;
+-				};
+ 			};
+ 		};
+ 

@@ -1,0 +1,734 @@
+# T69 a830 drafts — final in-tree diffs, exported before tree-lease release
+# exported: 2026-12-08T18:57:08+08:00
+# tree 1: ~/elden-cache/trees/active/t69-a830-local-7.3.6 @ eafc1e5b4cb8 (base build/replay-20261129/pristine-7.3.6)
+#   = 0001 (A class, 3 files) + 0002 (B class, sm8750.dtsi)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8750.dtsi b/arch/arm64/boot/dts/qcom/sm8750.dtsi
+index 6577f3ee0..d6c2ce9c5 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8750.dtsi
+@@ -3771,12 +3771,10 @@ camcc: clock-controller@ade0000 {
+ 
+ 		gpu: gpu@3d00000 {
+ 			compatible = "qcom,adreno-44050001", "qcom,adreno";
+-			reg = <0x0 0x03d00000 0x0 0x60000>,
+-			      <0x0 0x03d9e000 0x0 0x2000>,
+-			      <0x0 0x03d61000 0x0 0x800>;
++			reg = <0x0 0x03d00000 0x0 0x6d000>,
++			      <0x0 0x03d9e000 0x0 0x2000>;
+ 			reg-names = "kgsl_3d0_reg_memory",
+-				    "cx_mem",
+-				    "cx_dbgc";
++				    "cx_mem";
+ 
+ 			interrupts = <GIC_SPI 300 IRQ_TYPE_LEVEL_HIGH>;
+ 
+@@ -3804,115 +3802,140 @@ gpu_zap_shader: zap-shader {
+ 
+ 			gpu_opp_table: opp-table {
+ 				compatible = "operating-points-v2-adreno",
+-						"operating-points-v2";
++					     "operating-points-v2";
+ 
+-				opp-1100000000 {
+-					opp-hz = /bits/ 64 <1100000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L3>;
+-					opp-peak-kBps = <18597656>;
+-					opp-supported-hw = <0xc>;
+-					qcom,opp-acd-level = <0x88295ffd>;
++				opp-160000000 {
++					opp-hz = /bits/ 64 <160000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D3>;
++					opp-peak-kBps = <2136718>;
++					opp-supported-hw = <0x1f>;
+ 				};
+ 
+-				opp-1050000000 {
+-					opp-hz = /bits/ 64 <1050000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L1>;
+-					opp-peak-kBps = <18597656>;
+-					opp-supported-hw = <0xe>;
+-					qcom,opp-acd-level = <0xa8295ffd>;
++				opp-222000000 {
++					opp-hz = /bits/ 64 <222000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D2>;
++					opp-peak-kBps = <2136718>;
++					opp-supported-hw = <0x1f>;
+ 				};
+ 
+-				opp-967000000 {
+-					opp-hz = /bits/ 64 <967000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_NOM_L1>;
+-					opp-peak-kBps = <18597656>;
+-					opp-supported-hw = <0xe>;
+-					qcom,opp-acd-level = <0x882a5ffd>;
++				opp-342000000 {
++					opp-hz = /bits/ 64 <342000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D1>;
++					opp-peak-kBps = <5285156>;
++					opp-supported-hw = <0x1f>;
+ 				};
+ 
+-				opp-900000000 {
+-					opp-hz = /bits/ 64 <900000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_NOM>;
+-					opp-peak-kBps = <16500000>;
+-					opp-supported-hw = <0xf>;
+-					qcom,opp-acd-level = <0x882a5ffd>;
++				opp-389000000 {
++					opp-hz = /bits/ 64 <389000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D0>;
++					opp-peak-kBps = <6074218>;
++					qcom,opp-acd-level = <0xc8285ffd>;
++					opp-supported-hw = <0x1f>;
+ 				};
+ 
+-				opp-832000000 {
+-					opp-hz = /bits/ 64 <832000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L2>;
+-					opp-peak-kBps = <16500000>;
+-					opp-supported-hw = <0xf>;
+-					qcom,opp-acd-level = <0x882a5ffd>;
++				opp-443000000 {
++					opp-hz = /bits/ 64 <443000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS>;
++					opp-peak-kBps = <6074218>;
++					qcom,opp-acd-level = <0xc02e5ffd>;
++					opp-supported-hw = <0x1f>;
+ 				};
+ 
+-				opp-734000000 {
+-					opp-hz = /bits/ 64 <734000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L1>;
+-					opp-peak-kBps = <12449218>;
+-					opp-supported-hw = <0xf>;
+-					qcom,opp-acd-level = <0xa82a5ffd>;
++				opp-525000000 {
++					opp-hz = /bits/ 64 <525000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_L1>;
++					opp-peak-kBps = <6074218>;
++					qcom,opp-acd-level = <0xc02e5ffd>;
++					opp-supported-hw = <0x1f>;
++				};
++
++				opp-607000000 {
++					opp-hz = /bits/ 64 <607000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_SVS>;
++					opp-peak-kBps = <8171875>;
++					qcom,opp-acd-level = <0xa82e5ffd>;
++					opp-supported-hw = <0x1f>;
+ 				};
+ 
+ 				opp-660000000 {
+ 					opp-hz = /bits/ 64 <660000000>;
+ 					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L0>;
+ 					opp-peak-kBps = <8171875>;
+-					opp-supported-hw = <0xf>;
+ 					qcom,opp-acd-level = <0x882c5ffd>;
++					opp-supported-hw = <0x1f>;
+ 				};
+ 
+-				opp-607000000 {
+-					opp-hz = /bits/ 64 <607000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_SVS>;
+-					opp-peak-kBps = <8171875>;
+-					opp-supported-hw = <0xf>;
+-					qcom,opp-acd-level = <0xa82e5ffd>;
++				opp-734000000 {
++					opp-hz = /bits/ 64 <734000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L1>;
++					opp-peak-kBps = <12449218>;
++					qcom,opp-acd-level = <0xa82a5ffd>;
++					opp-supported-hw = <0x1f>;
+ 				};
+ 
+-				opp-525000000 {
+-					opp-hz = /bits/ 64 <525000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_L1>;
+-					opp-peak-kBps = <6074218>;
+-					opp-supported-hw = <0xf>;
+-					qcom,opp-acd-level = <0xc02e5ffd>;
++				opp-832000000 {
++					opp-hz = /bits/ 64 <832000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L2>;
++					opp-peak-kBps = <16500000>;
++					qcom,opp-acd-level = <0x882a5ffd>;
++					opp-supported-hw = <0x1f>;
+ 				};
+ 
+-				opp-443000000 {
+-					opp-hz = /bits/ 64 <443000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS>;
+-					opp-peak-kBps = <6074218>;
+-					opp-supported-hw = <0xf>;
+-					qcom,opp-acd-level = <0xc02e5ffd>;
++				opp-900000000-0 {
++					opp-hz = /bits/ 64 <900000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_NOM>;
++					opp-peak-kBps = <16500000>;
++					qcom,opp-acd-level = <0x882a5ffd>;
++					opp-supported-hw = <0x0f>;
+ 				};
+ 
+-				opp-389000000 {
+-					opp-hz = /bits/ 64 <389000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D0>;
+-					opp-peak-kBps = <6074218>;
+-					opp-supported-hw = <0xf>;
+-					qcom,opp-acd-level = <0xc8285ffd>;
++				/* Only applicable for SKUs which has 900Mhz as Fmax */
++				opp-900000000-1 {
++					opp-hz = /bits/ 64 <900000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_NOM>;
++					opp-peak-kBps = <18597656>;
++					qcom,opp-acd-level = <0x882a5ffd>;
++					opp-supported-hw = <0x10>;
+ 				};
+ 
+-				opp-342000000 {
+-					opp-hz = /bits/ 64 <342000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D1>;
+-					opp-peak-kBps = <5285156>;
+-					opp-supported-hw = <0xf>;
++				opp-967000000 {
++					opp-hz = /bits/ 64 <967000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_NOM_L1>;
++					opp-peak-kBps = <18597656>;
++					qcom,opp-acd-level = <0x882a5ffd>;
++					opp-supported-hw = <0x0f>;
+ 				};
+ 
+-				opp-222000000 {
+-					opp-hz = /bits/ 64 <222000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D2>;
+-					opp-peak-kBps = <2136718>;
+-					opp-supported-hw = <0xf>;
++				opp-1050000000 {
++					opp-hz = /bits/ 64 <1050000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L1>;
++					opp-peak-kBps = <18597656>;
++					qcom,opp-acd-level = <0xa8295ffd>;
++					opp-supported-hw = <0x0f>;
+ 				};
+ 
+-				opp-160000000 {
+-					opp-hz = /bits/ 64 <160000000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D3>;
+-					opp-peak-kBps = <2136718>;
+-					opp-supported-hw = <0xf>;
++				opp-1100000000 {
++					opp-hz = /bits/ 64 <1100000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L3>;
++					opp-peak-kBps = <18597656>;
++					qcom,opp-acd-level = <0x88295ffd>;
++					opp-supported-hw = <0x05>;
++				};
++
++				opp-1150000000 {
++					opp-hz = /bits/ 64 <1150000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L3>;
++					opp-peak-kBps = <18597656>;
++					qcom,opp-acd-level = <0x88295ffd>;
++					opp-supported-hw = <0x02>;
++				};
++
++				opp-1200000000 {
++					opp-hz = /bits/ 64 <1200000000>;
++					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L4>;
++					opp-peak-kBps = <18597656>;
++					qcom,opp-acd-level = <0x88295ffd>;
++					opp-supported-hw = <0x01>;
+ 				};
+ 			};
+ 		};
+@@ -3930,11 +3953,13 @@ gmu: gmu@3d37000 {
+ 			clocks = <&gpucc GPU_CC_AHB_CLK>,
+ 				 <&gpucc GPU_CC_CX_GMU_CLK>,
+ 				 <&gpucc GPU_CC_CXO_CLK>,
++				 <&gcc GCC_DDRSS_GPU_AXI_CLK>,
+ 				 <&gcc GCC_GPU_GEMNOC_GFX_CLK>,
+ 				 <&gpucc GPU_CC_HUB_CX_INT_CLK>;
+ 			clock-names = "ahb",
+ 				      "gmu",
+ 				      "cxo",
++				      "axi",
+ 				      "memnoc",
+ 				      "hub";
+ 
+@@ -3961,11 +3986,6 @@ opp-650000000 {
+ 					opp-hz = /bits/ 64 <650000000>;
+ 					opp-level = <RPMH_REGULATOR_LEVEL_SVS>;
+ 				};
+-
+-				opp-687500000 {
+-					opp-hz = /bits/ 64 <687500000>;
+-					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L1>;
+-				};
+ 			};
+ 		};
+ 
+diff --git a/drivers/clk/qcom/gcc-sm8750.c b/drivers/clk/qcom/gcc-sm8750.c
+index 045595d1c..7a52d55ad 100644
+--- a/drivers/clk/qcom/gcc-sm8750.c
++++ b/drivers/clk/qcom/gcc-sm8750.c
+@@ -3191,7 +3191,6 @@ static const struct regmap_config gcc_sm8750_regmap_config = {
+ };
+ 
+ static const struct qcom_cc_desc gcc_sm8750_desc = {
+-	.use_rpm = true,
+ 	.config = &gcc_sm8750_regmap_config,
+ 	.clks = gcc_sm8750_clocks,
+ 	.num_clks = ARRAY_SIZE(gcc_sm8750_clocks),
+diff --git a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
+index 573a1401d..90a0c7ffb 100644
+--- a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
+@@ -2088,272 +2088,6 @@ static const struct adreno_reglist_pipe a810_dyn_pwrup_reglist_regs[] = {
+ };
+ DECLARE_ADRENO_REGLIST_PIPE_LIST(a810_dyn_pwrup_reglist);
+ 
+-static const struct adreno_reglist_pipe a830_nonctxt_regs[] = {
+-	{ REG_A8XX_CP_SMMU_STREAM_ID_LPAC, 0x00000101, BIT(PIPE_NONE) },
+-	{ REG_A8XX_GRAS_DBG_ECO_CNTL, 0x00000800, BIT(PIPE_BR) | BIT(PIPE_BV) },
+-	{ REG_A6XX_PC_AUTO_VERTEX_STRIDE, 0x00000001, BIT(PIPE_BR) | BIT(PIPE_BV) },
+-	{ REG_A8XX_PC_VIS_STREAM_CNTL, 0x10010000, BIT(PIPE_BR) | BIT(PIPE_BV) },
+-	{ REG_A8XX_PC_CONTEXT_SWITCH_STABILIZE_CNTL_1, 0x00000002, BIT(PIPE_BR) | BIT(PIPE_BV) },
+-	{ REG_A8XX_PC_CHICKEN_BITS_1, 0x00000003, BIT(PIPE_BR) | BIT(PIPE_BV) },
+-	{ REG_A8XX_PC_CHICKEN_BITS_2, 0x00000200, BIT(PIPE_BR) | BIT(PIPE_BV) },
+-	/* Disable BR throttling */
+-	{ REG_A8XX_PC_CHICKEN_BITS_3, 0x00400000, BIT(PIPE_BR) | BIT(PIPE_BV) },
+-	{ REG_A8XX_PC_CHICKEN_BITS_4, 0x00500050, BIT(PIPE_BR) | BIT(PIPE_BV) },
+-	/* Configure GBIF GX registers */
+-	{ REG_A8XX_UCHE_GBIF_GX_CONFIG, 0x010240e0, BIT(PIPE_NONE) },
+-	{ REG_A8XX_RBBM_GBIF_CLIENT_QOS_CNTL, 0x22122212, BIT(PIPE_NONE) },
+-	/* Enable full concurrent resolve and unresolves */
+-	{ REG_A7XX_RB_CCU_CNTL, 0x00000068, BIT(PIPE_BR) },
+-	{ REG_A8XX_RB_GC_GMEM_PROTECT, 0x0c000000, BIT(PIPE_BR) },
+-	/* Configure number of outstanding transactions to 32 */
+-	{ REG_A8XX_RB_RESOLVE_PREFETCH_CNTL, 0x00000007, BIT(PIPE_BR) },
+-	/* Configure UCHE request time out to 16 cycles for CCU/UCHE arbitration */
+-	{ REG_A8XX_RB_CMP_DBG_ECO_CNTL, 0x00004000, BIT(PIPE_BR) },
+-	{ REG_A8XX_RBBM_NC_MODE_CNTL, 0x00000001, BIT(PIPE_NONE) },
+-	{ REG_A8XX_RBBM_SLICE_NC_MODE_CNTL, 0x00000001, BIT(PIPE_NONE) },
+-	{ REG_A8XX_RBBM_WAIT_IDLE_CLOCKS_CNTL, 0x00000030, BIT(PIPE_NONE) },
+-	{ REG_A8XX_RBBM_WAIT_IDLE_CLOCKS_CNTL2, 0x00000030, BIT(PIPE_NONE) },
+-	{ REG_A8XX_RBBM_CGC_P2S_CNTL, 0x00000040, BIT(PIPE_NONE) },
+-	/* Enable contribution of all shader stages to SP perfcounters */
+-	{ REG_A6XX_SP_PERFCTR_SHADER_MASK, 0x0000003f, BIT(PIPE_NONE) },
+-	/*
+-	 * BIT(26): Limit the number of wave-slots for Eviction buffer to 1 per ALU GRP
+-	 * BIT(30): Disable LPAC auto-promotion
+-	 */
+-	{ REG_A7XX_SP_CHICKEN_BITS_1, BIT(26) | BIT(30), BIT(PIPE_NONE) },
+-	/*
+-	 * BIT(22): Disable PS out of order retire
+-	 * BIT(23): Enable half wave mode and MM instruction src&dst is half precision
+-	 */
+-	{ REG_A7XX_SP_CHICKEN_BITS_2, BIT(22) | BIT(23), BIT(PIPE_NONE) },
+-	{ REG_A7XX_SP_CHICKEN_BITS_3, 0x00300000, BIT(PIPE_NONE) },
+-	{ REG_A7XX_SP_HLSQ_TIMEOUT_THRESHOLD_DP, 0x00000080, BIT(PIPE_NONE) },
+-	{ REG_A6XX_TPL1_DBG_ECO_CNTL, 0x10000000, BIT(PIPE_NONE) },
+-	/* Enable cubemap small miplevel optimization settings */
+-	/* BIT(26): Disable final clamp for bicubic filtering */
+-	{ REG_A6XX_TPL1_DBG_ECO_CNTL1, 0x04000724, BIT(PIPE_NONE) },
+-	/* Disable tag bank id hashing */
+-	{ REG_A6XX_UCHE_MODE_CNTL, 0x00080000, BIT(PIPE_NONE) },
+-	{ REG_A8XX_UCHE_CCHE_MODE_CNTL, 0x00001000, BIT(PIPE_NONE) },
+-	/* Limit gmem number of ways for GMEM requests in each set */
+-	{ REG_A8XX_UCHE_CCHE_CACHE_WAYS, 0x00000800, BIT(PIPE_NONE) },
+-	/* Disable write slow pointer in data phase queue */
+-	{ REG_A8XX_UCHE_HW_DBG_CNTL, BIT(8), BIT(PIPE_NONE) },
+-	/* Configure UCHE to CCU switchthreshold timeout cycles */
+-	{ REG_A8XX_UCHE_VARB_IDLE_TIMEOUT, 0x00000020, BIT(PIPE_NONE) },
+-	{ REG_A7XX_VFD_DBG_ECO_CNTL, 0x00008000, BIT(PIPE_BR) | BIT(PIPE_BV) },
+-	{ REG_A8XX_VFD_CB_BV_THRESHOLD, 0x00500050, BIT(PIPE_BR) | BIT(PIPE_BV) },
+-	{ REG_A8XX_VFD_CB_BR_THRESHOLD, 0x00600060, BIT(PIPE_BR) | BIT(PIPE_BV) },
+-	{ REG_A8XX_VFD_CB_BUSY_REQ_CNT, 0x00200020, BIT(PIPE_BR) | BIT(PIPE_BV) },
+-	{ REG_A8XX_VFD_CB_LP_REQ_CNT, 0x00100020, BIT(PIPE_BR) | BIT(PIPE_BV) },
+-	{ REG_A8XX_VPC_FLATSHADE_MODE_CNTL, 0x00000001, BIT(PIPE_BR) | BIT(PIPE_BV) },
+-	/* Disable redundant tile data optimization */
+-	{ REG_A8XX_VSC_KMD_DBG_ECO_CNTL, BIT(11), BIT(PIPE_NONE) },
+-	{ },
+-};
+-
+-static const u32 a830_protect_regs[] = {
+-	A6XX_PROTECT_RDONLY(0x00000, 0x03a3),
+-	A6XX_PROTECT_RDONLY(0x003b4, 0x008b),
+-	A6XX_PROTECT_NORDWR(0x00440, 0x001f),
+-	A6XX_PROTECT_RDONLY(0x00580, 0x005f),
+-	A6XX_PROTECT_NORDWR(0x005e0, 0x011f),
+-	A6XX_PROTECT_RDONLY(0x0074a, 0x0005),
+-	A6XX_PROTECT_RDONLY(0x00759, 0x0026),
+-	A6XX_PROTECT_RDONLY(0x00789, 0x0000),
+-	A6XX_PROTECT_RDONLY(0x0078c, 0x0013),
+-	A6XX_PROTECT_NORDWR(0x00800, 0x0029),
+-	A6XX_PROTECT_NORDWR(0x00837, 0x00af),
+-	A6XX_PROTECT_RDONLY(0x008e7, 0x00c9),
+-	A6XX_PROTECT_NORDWR(0x008ec, 0x00c3),
+-	A6XX_PROTECT_NORDWR(0x009b1, 0x0250),
+-	A6XX_PROTECT_RDONLY(0x00ce0, 0x0001),
+-	A6XX_PROTECT_RDONLY(0x00df0, 0x0000),
+-	A6XX_PROTECT_NORDWR(0x00df1, 0x0000),
+-	A6XX_PROTECT_NORDWR(0x00e01, 0x0000),
+-	A6XX_PROTECT_NORDWR(0x00e03, 0x1fff),
+-	A6XX_PROTECT_NORDWR(0x03c00, 0x00c5),
+-	A6XX_PROTECT_RDONLY(0x03cc6, 0x1fff),
+-	A6XX_PROTECT_NORDWR(0x08600, 0x01ff),
+-	A6XX_PROTECT_NORDWR(0x08e00, 0x00ff),
+-	A6XX_PROTECT_RDONLY(0x08f00, 0x0000),
+-	A6XX_PROTECT_NORDWR(0x08f01, 0x01be),
+-	A6XX_PROTECT_NORDWR(0x09600, 0x01ff),
+-	A6XX_PROTECT_RDONLY(0x0981a, 0x02e5),
+-	A6XX_PROTECT_NORDWR(0x09e00, 0x01ff),
+-	A6XX_PROTECT_NORDWR(0x0a600, 0x01ff),
+-	A6XX_PROTECT_NORDWR(0x0ae00, 0x0000),
+-	A6XX_PROTECT_NORDWR(0x0ae02, 0x0004),
+-	A6XX_PROTECT_NORDWR(0x0ae08, 0x0006),
+-	A6XX_PROTECT_NORDWR(0x0ae10, 0x036f),
+-	A6XX_PROTECT_NORDWR(0x0b600, 0x1fff),
+-	A6XX_PROTECT_NORDWR(0x0dc00, 0x1fff),
+-	A6XX_PROTECT_RDONLY(0x0fc00, 0x1fff),
+-	A6XX_PROTECT_NORDWR(0x18400, 0x003f),
+-	A6XX_PROTECT_RDONLY(0x18440, 0x013f),
+-	A6XX_PROTECT_NORDWR(0x18580, 0x1fff),
+-	A6XX_PROTECT_NORDWR(0x1b400, 0x1fff),
+-	A6XX_PROTECT_NORDWR(0x1f400, 0x0477),
+-	A6XX_PROTECT_RDONLY(0x1f878, 0x0787),
+-	A6XX_PROTECT_NORDWR(0x1f930, 0x0329),
+-	A6XX_PROTECT_NORDWR(0x20000, 0x1fff),
+-	A6XX_PROTECT_NORDWR(0x27800, 0x007f),
+-	A6XX_PROTECT_RDONLY(0x27880, 0x0381),
+-	A6XX_PROTECT_NORDWR(0x27882, 0x0001),
+-	A6XX_PROTECT_NORDWR(0x27c02, 0x0000),
+-};
+-DECLARE_ADRENO_PROTECT(a830_protect, 15);
+-
+-static const u32 a830_pwrup_reglist_regs[] = {
+-	REG_A6XX_UCHE_MODE_CNTL,
+-	REG_A8XX_UCHE_VARB_IDLE_TIMEOUT,
+-	REG_A8XX_UCHE_GBIF_GX_CONFIG,
+-	REG_A8XX_UCHE_CACHE_WAYS,
+-	REG_A8XX_UCHE_CCHE_MODE_CNTL,
+-	REG_A8XX_UCHE_CCHE_CACHE_WAYS,
+-	REG_A8XX_UCHE_CCHE_GC_GMEM_RANGE_MIN,
+-	REG_A8XX_UCHE_CCHE_GC_GMEM_RANGE_MIN + 1,
+-	REG_A8XX_UCHE_CCHE_LPAC_GMEM_RANGE_MIN,
+-	REG_A8XX_UCHE_CCHE_LPAC_GMEM_RANGE_MIN + 1,
+-	REG_A8XX_UCHE_CCHE_TRAP_BASE,
+-	REG_A8XX_UCHE_CCHE_TRAP_BASE + 1,
+-	REG_A8XX_UCHE_CCHE_WRITE_THRU_BASE,
+-	REG_A8XX_UCHE_CCHE_WRITE_THRU_BASE + 1,
+-	REG_A8XX_UCHE_HW_DBG_CNTL,
+-	REG_A8XX_UCHE_WRITE_THRU_BASE,
+-	REG_A8XX_UCHE_WRITE_THRU_BASE + 1,
+-	REG_A8XX_UCHE_TRAP_BASE,
+-	REG_A8XX_UCHE_TRAP_BASE + 1,
+-	REG_A8XX_UCHE_CLIENT_PF,
+-	REG_A8XX_VSC_KMD_DBG_ECO_CNTL,
+-	REG_A8XX_RB_CMP_NC_MODE_CNTL,
+-	REG_A7XX_SP_HLSQ_TIMEOUT_THRESHOLD_DP,
+-	REG_A8XX_SP_HLSQ_GC_GMEM_RANGE_MIN,
+-	REG_A8XX_SP_HLSQ_GC_GMEM_RANGE_MIN + 1,
+-	REG_A7XX_SP_READ_SEL,
+-	REG_A6XX_TPL1_NC_MODE_CNTL,
+-	REG_A6XX_TPL1_DBG_ECO_CNTL,
+-	REG_A6XX_TPL1_DBG_ECO_CNTL1,
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(1),
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(2),
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(3),
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(4),
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(5),
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(6),
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(7),
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(8),
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(9),
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(10),
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(11),
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(12),
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(13),
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(14),
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(15),
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(16),
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(17),
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(18),
+-	REG_A8XX_TPL1_BICUBIC_WEIGHTS_TABLE(19),
+-};
+-DECLARE_ADRENO_REGLIST_LIST(a830_pwrup_reglist);
+-
+-static const u32 a830_ifpc_reglist_regs[] = {
+-	REG_A8XX_RBBM_NC_MODE_CNTL,
+-	REG_A8XX_RBBM_SLICE_INTERFACE_HANG_INT_CNTL,
+-	REG_A8XX_RBBM_SLICE_NC_MODE_CNTL,
+-	REG_A6XX_SP_NC_MODE_CNTL,
+-	REG_A8XX_SP_HLSQ_LPAC_GMEM_RANGE_MIN,
+-	REG_A8XX_SP_HLSQ_LPAC_GMEM_RANGE_MIN + 1,
+-	REG_A7XX_SP_CHICKEN_BITS_1,
+-	REG_A7XX_SP_CHICKEN_BITS_2,
+-	REG_A7XX_SP_CHICKEN_BITS_3,
+-	REG_A6XX_SP_PERFCTR_SHADER_MASK,
+-	REG_A8XX_CP_PROTECT_GLOBAL(0),
+-	REG_A8XX_CP_PROTECT_GLOBAL(1),
+-	REG_A8XX_CP_PROTECT_GLOBAL(2),
+-	REG_A8XX_CP_PROTECT_GLOBAL(3),
+-	REG_A8XX_CP_PROTECT_GLOBAL(4),
+-	REG_A8XX_CP_PROTECT_GLOBAL(5),
+-	REG_A8XX_CP_PROTECT_GLOBAL(6),
+-	REG_A8XX_CP_PROTECT_GLOBAL(7),
+-	REG_A8XX_CP_PROTECT_GLOBAL(8),
+-	REG_A8XX_CP_PROTECT_GLOBAL(9),
+-	REG_A8XX_CP_PROTECT_GLOBAL(10),
+-	REG_A8XX_CP_PROTECT_GLOBAL(11),
+-	REG_A8XX_CP_PROTECT_GLOBAL(12),
+-	REG_A8XX_CP_PROTECT_GLOBAL(13),
+-	REG_A8XX_CP_PROTECT_GLOBAL(14),
+-	REG_A8XX_CP_PROTECT_GLOBAL(15),
+-	REG_A8XX_CP_PROTECT_GLOBAL(16),
+-	REG_A8XX_CP_PROTECT_GLOBAL(17),
+-	REG_A8XX_CP_PROTECT_GLOBAL(18),
+-	REG_A8XX_CP_PROTECT_GLOBAL(19),
+-	REG_A8XX_CP_PROTECT_GLOBAL(20),
+-	REG_A8XX_CP_PROTECT_GLOBAL(21),
+-	REG_A8XX_CP_PROTECT_GLOBAL(22),
+-	REG_A8XX_CP_PROTECT_GLOBAL(23),
+-	REG_A8XX_CP_PROTECT_GLOBAL(24),
+-	REG_A8XX_CP_PROTECT_GLOBAL(25),
+-	REG_A8XX_CP_PROTECT_GLOBAL(26),
+-	REG_A8XX_CP_PROTECT_GLOBAL(27),
+-	REG_A8XX_CP_PROTECT_GLOBAL(28),
+-	REG_A8XX_CP_PROTECT_GLOBAL(29),
+-	REG_A8XX_CP_PROTECT_GLOBAL(30),
+-	REG_A8XX_CP_PROTECT_GLOBAL(31),
+-	REG_A8XX_CP_PROTECT_GLOBAL(32),
+-	REG_A8XX_CP_PROTECT_GLOBAL(33),
+-	REG_A8XX_CP_PROTECT_GLOBAL(34),
+-	REG_A8XX_CP_PROTECT_GLOBAL(35),
+-	REG_A8XX_CP_PROTECT_GLOBAL(36),
+-	REG_A8XX_CP_PROTECT_GLOBAL(37),
+-	REG_A8XX_CP_PROTECT_GLOBAL(38),
+-	REG_A8XX_CP_PROTECT_GLOBAL(39),
+-	REG_A8XX_CP_PROTECT_GLOBAL(40),
+-	REG_A8XX_CP_PROTECT_GLOBAL(41),
+-	REG_A8XX_CP_PROTECT_GLOBAL(42),
+-	REG_A8XX_CP_PROTECT_GLOBAL(43),
+-	REG_A8XX_CP_PROTECT_GLOBAL(44),
+-	REG_A8XX_CP_PROTECT_GLOBAL(45),
+-	REG_A8XX_CP_PROTECT_GLOBAL(46),
+-	REG_A8XX_CP_PROTECT_GLOBAL(63),
+-	REG_A8XX_CP_INTERRUPT_STATUS_MASK_GLOBAL,
+-};
+-DECLARE_ADRENO_REGLIST_LIST(a830_ifpc_reglist);
+-
+-static const struct adreno_reglist_pipe a830_dyn_pwrup_reglist_regs[] = {
+-	{ REG_A8XX_CP_HW_FAULT_STATUS_MASK_PIPE, 0, BIT(PIPE_BR) |
+-		BIT(PIPE_BV) | BIT(PIPE_LPAC) | BIT(PIPE_AQE0) |
+-		BIT(PIPE_AQE1) | BIT(PIPE_DDE_BR) | BIT(PIPE_DDE_BV) },
+-	{ REG_A8XX_CP_INTERRUPT_STATUS_MASK_PIPE, 0, BIT(PIPE_BR) |
+-		BIT(PIPE_BV) | BIT(PIPE_LPAC) | BIT(PIPE_AQE0) |
+-		BIT(PIPE_AQE1) | BIT(PIPE_DDE_BR) | BIT(PIPE_DDE_BV) },
+-	{ REG_A8XX_CP_PROTECT_CNTL_PIPE, 0, BIT(PIPE_BR) | BIT(PIPE_BV) | BIT(PIPE_LPAC) },
+-	{ REG_A8XX_CP_PROTECT_PIPE(15), 0, BIT(PIPE_BR) | BIT(PIPE_BV) | BIT(PIPE_LPAC) },
+-	{ REG_A8XX_GRAS_TSEFE_DBG_ECO_CNTL, 0, BIT(PIPE_BV) | BIT(PIPE_BR) },
+-	{ REG_A8XX_GRAS_NC_MODE_CNTL, 0, BIT(PIPE_BV) | BIT(PIPE_BR) },
+-	{ REG_A8XX_GRAS_DBG_ECO_CNTL, 0, BIT(PIPE_BV) | BIT(PIPE_BR) },
+-	{ REG_A7XX_RB_CCU_CNTL, 0, BIT(PIPE_BR) },
+-	{ REG_A8XX_RB_CCU_NC_MODE_CNTL, 0, BIT(PIPE_BR) },
+-	{ REG_A8XX_RB_CMP_NC_MODE_CNTL, 0, BIT(PIPE_BR) },
+-	{ REG_A8XX_RB_RESOLVE_PREFETCH_CNTL, 0, BIT(PIPE_BR) },
+-	{ REG_A8XX_RB_CMP_DBG_ECO_CNTL, 0, BIT(PIPE_BR) },
+-	{ REG_A8XX_RB_GC_GMEM_PROTECT, 0, BIT(PIPE_BR) },
+-	{ REG_A6XX_RB_CONTEXT_SWITCH_GMEM_SAVE_RESTORE_ENABLE, 0, BIT(PIPE_BR) },
+-	{ REG_A8XX_VPC_FLATSHADE_MODE_CNTL, 0, BIT(PIPE_BV) | BIT(PIPE_BR) },
+-	{ REG_A8XX_PC_CHICKEN_BITS_1, 0, BIT(PIPE_BV) | BIT(PIPE_BR) },
+-	{ REG_A8XX_PC_CHICKEN_BITS_2, 0, BIT(PIPE_BV) | BIT(PIPE_BR) },
+-	{ REG_A8XX_PC_CHICKEN_BITS_3, 0, BIT(PIPE_BV) | BIT(PIPE_BR) },
+-	{ REG_A8XX_PC_CHICKEN_BITS_4, 0, BIT(PIPE_BV) | BIT(PIPE_BR) },
+-	{ REG_A6XX_PC_AUTO_VERTEX_STRIDE, 0, BIT(PIPE_BR) | BIT(PIPE_BV) },
+-	{ REG_A8XX_PC_VIS_STREAM_CNTL, 0, BIT(PIPE_BR) | BIT(PIPE_BV) },
+-	{ REG_A8XX_PC_CONTEXT_SWITCH_STABILIZE_CNTL_1, 0, BIT(PIPE_BR) | BIT(PIPE_BV) },
+-	{ REG_A8XX_VFD_CB_BV_THRESHOLD, 0, BIT(PIPE_BV) | BIT(PIPE_BR) },
+-	{ REG_A8XX_VFD_CB_BR_THRESHOLD, 0, BIT(PIPE_BV) | BIT(PIPE_BR) },
+-	{ REG_A8XX_VFD_CB_BUSY_REQ_CNT, 0, BIT(PIPE_BV) | BIT(PIPE_BR) },
+-	{ REG_A8XX_VFD_CB_LP_REQ_CNT, 0, BIT(PIPE_BV) | BIT(PIPE_BR) },
+-	{ REG_A7XX_VFD_DBG_ECO_CNTL, 0, BIT(PIPE_BR) | BIT(PIPE_BV) },
+-};
+-DECLARE_ADRENO_REGLIST_PIPE_LIST(a830_dyn_pwrup_reglist);
+-
+ static const struct adreno_reglist_pipe a840_nonctxt_regs[] = {
+ 	{ REG_A8XX_CP_SMMU_STREAM_ID_LPAC, 0x00000101, BIT(PIPE_NONE) },
+ 	{ REG_A8XX_GRAS_DBG_ECO_CNTL, 0x00000800, BIT(PIPE_BV) | BIT(PIPE_BR) },
+@@ -2705,49 +2439,6 @@ static const struct adreno_info a8xx_gpus[] = {
+ 			{ 357, 2 },
+ 			{ 284, 3 },
+ 		),
+-	}, {
+-		.chip_ids = ADRENO_CHIP_IDS(0x44050001),
+-		.family = ADRENO_8XX_GEN1,
+-		.fw = {
+-			[ADRENO_FW_SQE] = "gen80000_sqe.fw",
+-			[ADRENO_FW_GMU] = "gen80000_gmu.bin",
+-			[ADRENO_FW_AQE] = "gen80000_aqe.fw",
+-		},
+-		.gmem = 12 * SZ_1M,
+-		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
+-			  ADRENO_QUIRK_HAS_HW_APRIV |
+-			  ADRENO_QUIRK_PREEMPTION |
+-			  ADRENO_QUIRK_IFPC,
+-		.funcs = &a8xx_gpu_funcs,
+-		.a6xx = &(const struct a6xx_info) {
+-			.protect = &a830_protect,
+-			.nonctxt_reglist = a830_nonctxt_regs,
+-			.pwrup_reglist = &a830_pwrup_reglist,
+-			.dyn_pwrup_reglist = &a830_dyn_pwrup_reglist,
+-			.ifpc_reglist = &a830_ifpc_reglist,
+-			.gbif_cx = a840_gbif,
+-			.max_slices = 3,
+-			.gmu_chipid = 0x8000100,
+-			.bcms = (const struct a6xx_bcm[]) {
+-				{ .name = "SH0", .buswidth = 16 },
+-				{ .name = "MC0", .buswidth = 4 },
+-				{
+-					.name = "ACV",
+-					.fixed = true,
+-					.perfmode = BIT(2),
+-					.perfmode_bw = 10687500,
+-				},
+-				{ /* sentinel */ },
+-			},
+-		},
+-		.preempt_record_size = 13536 * SZ_1K,
+-		.speedbins = ADRENO_SPEEDBINS(
+-			{ 0xbe, 0 },
+-			{ 0xdd, 1 },
+-			{ 0xe8, 2 },
+-			{ 0xf2, 3 },
+-		),
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(0x44050a01),
+ 		.family = ADRENO_8XX_GEN2,
+diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.h b/drivers/gpu/drm/msm/adreno/adreno_gpu.h
+index d14161546..e0d0043cd 100644
+--- a/drivers/gpu/drm/msm/adreno/adreno_gpu.h
++++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.h
+@@ -609,11 +609,6 @@ static inline int adreno_is_x285(struct adreno_gpu *gpu)
+ 	return gpu->info->chip_ids[0] == 0x44070001;
+ }
+ 
+-static inline int adreno_is_a830(struct adreno_gpu *gpu)
+-{
+-	return gpu->info->chip_ids[0] == 0x44050001;
+-}
+-
+ static inline int adreno_is_a840(struct adreno_gpu *gpu)
+ {
+ 	return gpu->info->chip_ids[0] == 0x44050a01;
+
+# tree 2: ~/elden-cache/trees/active/t69-a830-v7.4-rc5 @ fe6ff8d5d675c (v7.4-rc5)
+#   = 0003 (C class, 4 files)
+
+diff --git a/drivers/clk/qcom/dispcc-sm8750.c b/drivers/clk/qcom/dispcc-sm8750.c
+index 3205ce5c1ad9e..395efc399f0f4 100644
+--- a/drivers/clk/qcom/dispcc-sm8750.c
++++ b/drivers/clk/qcom/dispcc-sm8750.c
+@@ -1759,7 +1759,7 @@ static struct gdsc mdss_gdsc = {
+ 		.name = "mdss_gdsc",
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+-	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE,
++	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE | HW_CTRL_SKIP_DIS,
+ };
+ 
+ static struct gdsc mdss_int2_gdsc = {
+@@ -1771,7 +1771,7 @@ static struct gdsc mdss_int2_gdsc = {
+ 		.name = "mdss_int2_gdsc",
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+-	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE,
++	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE | HW_CTRL_SKIP_DIS,
+ };
+ 
+ static struct clk_regmap *disp_cc_sm8750_clocks[] = {
+diff --git a/drivers/clk/qcom/gcc-sm8750.c b/drivers/clk/qcom/gcc-sm8750.c
+index 80b8ec119c553..be7884fbf581e 100644
+--- a/drivers/clk/qcom/gcc-sm8750.c
++++ b/drivers/clk/qcom/gcc-sm8750.c
+@@ -2889,6 +2889,7 @@ static struct gdsc gcc_pcie_0_gdsc = {
+ 	.collapse_mask = BIT(0),
+ 	.pd = {
+ 		.name = "gcc_pcie_0_gdsc",
++		.flags = GENPD_FLAG_ACTIVE_WAKEUP,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+@@ -2903,6 +2904,7 @@ static struct gdsc gcc_pcie_0_phy_gdsc = {
+ 	.collapse_mask = BIT(2),
+ 	.pd = {
+ 		.name = "gcc_pcie_0_phy_gdsc",
++		.flags = GENPD_FLAG_ACTIVE_WAKEUP,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+diff --git a/drivers/clk/qcom/gdsc.c b/drivers/clk/qcom/gdsc.c
+index be9c14eb7b064..e51402ccd07a0 100644
+--- a/drivers/clk/qcom/gdsc.c
++++ b/drivers/clk/qcom/gdsc.c
+@@ -148,6 +148,7 @@ static int gdsc_toggle_logic(struct gdsc *sc, enum gdsc_status status,
+ 		bool wait)
+ {
+ 	int ret;
++	u32 val;
+ 
+ 	if (status == GDSC_ON && sc->rsupply) {
+ 		ret = regulator_enable(sc->rsupply);
+@@ -161,6 +162,14 @@ static int gdsc_toggle_logic(struct gdsc *sc, enum gdsc_status status,
+ 			goto err_disable_supply;
+ 	}
+ 
++	if (status == GDSC_ON && sc->flags & HW_CTRL_SKIP_DIS) {
++		ret = regmap_read(sc->regmap, sc->gdscr, &val);
++		if (ret)
++			goto err_disable_icc;
++		if (val & HW_CONTROL_MASK)
++			return 0;
++	}
++
+ 	ret = gdsc_update_collapse_bit(sc, status == GDSC_OFF);
+ 
+ 	/* If disabling votable gdscs, don't poll on status */
+@@ -205,6 +214,9 @@ static int gdsc_toggle_logic(struct gdsc *sc, enum gdsc_status status,
+ 
+ 	return ret;
+ 
++err_disable_icc:
++	if (status == GDSC_ON)
++		icc_set_bw(sc->icc_path, 0, 0);
+ err_disable_supply:
+ 	if (status == GDSC_ON && sc->rsupply)
+ 		regulator_disable(sc->rsupply);
+@@ -350,6 +362,13 @@ static int gdsc_disable(struct generic_pm_domain *domain)
+ 
+ 	/* Turn off HW trigger mode if supported */
+ 	if (sc->flags & HW_CTRL) {
++		if (sc->flags & HW_CTRL_SKIP_DIS) {
++			ret = icc_set_bw(sc->icc_path, 0, 0);
++			if (ret)
++				return ret;
++			return sc->rsupply ? regulator_disable(sc->rsupply) : 0;
++		}
++
+ 		ret = gdsc_hwctrl(sc, false);
+ 		if (ret < 0)
+ 			return ret;
+diff --git a/drivers/clk/qcom/gdsc.h b/drivers/clk/qcom/gdsc.h
+index 2f9665b664e60..6e7f0a65fbce0 100644
+--- a/drivers/clk/qcom/gdsc.h
++++ b/drivers/clk/qcom/gdsc.h
+@@ -69,6 +69,8 @@ struct gdsc {
+ #define RETAIN_FF_ENABLE	BIT(7)
+ #define NO_RET_PERIPH	BIT(8)
+ #define HW_CTRL_TRIGGER	BIT(9)
++/* Leave power gating to hardware when the software vote is released. */
++#define HW_CTRL_SKIP_DIS	BIT(10)
+ 	struct reset_controller_dev	*rcdev;
+ 	unsigned int			*resets;
+ 	unsigned int			reset_count;
