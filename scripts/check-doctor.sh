@@ -74,6 +74,7 @@
 #   58-doc-sink.sh        文档下沉多重集真值件（doc-sink-verify --selftest + lines_kept 副本 md5 唯一）[全量+fast]
 #   59-mail-ledger.sh     通信台账阈值表（versions/mail-ledger-thresholds.tsv ↔ mail-ledger-check）  [全量+fast]
 #   60-no-send-claim.sh   「自称零外发 ⇒ 正文无实发痕迹」事后判据（no-send-claim-check）              [全量+fast]
+#   61-firmware-swap.sh   A 类固件换装/回滚门（回滚选择器 --last/--since/--only + 无选择器拒跑，PITFALLS #869）[全量]
 #
 # 验收用环境变量（正常使用无需设置）：
 #   ELF_ROOT=<dir>        被检查的树（默认 = 本脚本上一级）—— A/B 时指向主仓
@@ -90,7 +91,7 @@ SEC_TIMEOUT="${ELF_SEC_TIMEOUT:-600}"
 export ROOT HELPERS
 
 # 子门清单：按输出顺序排列（数字 = 与旧版 §N 对齐）。
-ALL="04-retired.sh 05-vk.sh 05e-manifest.sh 05f-abi.sh 06-hygiene.sh s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 12-modular.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 20-rootfs-image.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 24-scripts-index.sh 25-out-status.sh 26-vbmeta-b-chain.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 29-out-candidate-sha.sh 30-tasks-routing.py 31-reports-index.sh 32-userland-mirror.sh 33-reports-orphan.sh 34-apk-install.sh 35-sysroot-lock.sh 36-firmware-manifest.sh 37-board-dts-pure-upstream.sh 38-repo-boundaries.sh 39-mail-subscriptions.sh 40-style-calibration.sh 41-session-archive.sh s38-upstream-ledger.py 42-send-preflight.sh 43-desktop-baseline.py 44-payload-kconfig.py 45-user-display-leak.py 46-device-deployed.py 47-single-dm.py 48-cell-overrides.sh 49-serial-evidence.sh 50-pending-ledger.sh 51-close-txn.sh 52-host-queue.sh 53-device-job.sh 54-build-slot.sh 55-lane-scope.sh 56-plans-hygiene.sh 57-comm-monitor.sh 58-doc-sink.sh 59-mail-ledger.sh 60-no-send-claim.sh"
+ALL="04-retired.sh 05-vk.sh 05e-manifest.sh 05f-abi.sh 06-hygiene.sh s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 12-modular.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 20-rootfs-image.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 24-scripts-index.sh 25-out-status.sh 26-vbmeta-b-chain.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 29-out-candidate-sha.sh 30-tasks-routing.py 31-reports-index.sh 32-userland-mirror.sh 33-reports-orphan.sh 34-apk-install.sh 35-sysroot-lock.sh 36-firmware-manifest.sh 37-board-dts-pure-upstream.sh 38-repo-boundaries.sh 39-mail-subscriptions.sh 40-style-calibration.sh 41-session-archive.sh s38-upstream-ledger.py 42-send-preflight.sh 43-desktop-baseline.py 44-payload-kconfig.py 45-user-display-leak.py 46-device-deployed.py 47-single-dm.py 48-cell-overrides.sh 49-serial-evidence.sh 50-pending-ledger.sh 51-close-txn.sh 52-host-queue.sh 53-device-job.sh 54-build-slot.sh 55-lane-scope.sh 56-plans-hygiene.sh 57-comm-monitor.sh 58-doc-sink.sh 59-mail-ledger.sh 60-no-send-claim.sh 61-firmware-swap.sh"
 # 2026-11-29 加 36（P3 固件清单化）：设备 /lib/firmware 手工注入件台账双向门（versions/firmware-manifest.tsv ↔
 #   设备只读 sha 对账，判定器 = scripts/firmware-audit.sh --check/--selftest；设备不可达 rc=77 诚实 SKIP 为 warn。
 #   --check 需 ssh elden-root（~2 s，设备侧只读），只进全量档（fast 档保持纯 host）。详见子门头注释。

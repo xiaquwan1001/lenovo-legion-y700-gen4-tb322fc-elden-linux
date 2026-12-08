@@ -146,23 +146,44 @@ if [ "$SELFTEST_ONLY" = 0 ]; then
 			bad "S1 --only pending --dry-run 期望 rc=0 + argv 含 pending-queue.py --brief，现查 rc=$_rc：$(printf '%s' "$_out" | tail -1 | cut -c1-120)"
 		fi
 
-		# S2 真件只读跑 pending 步（写盘锁定在临时目录）
-		_rc=0
-		_js=$(CTX_OUT="$TMPD/out" timeout -k 5 120 bash "$MAIN" --only pending --json 2>&1) || _rc=$?
-		_sum=$(printf '%s' "$_js" | timeout -k 2 10 python3 -c '
+		# S2 pending 步：**桩台账**（due=0 与 due=1 各断言一次）。
+		# 2026-12-08 修（PITFALLS #870）：旧版拿**生产**台账跑，仓里只要有一条合法到期项就判红
+		# ⇒ 自检结果 = 仓库状态而不是代码状态，pre-commit 被卡。桩 repo 里脚本、待批台账全在临时目录
+		# （与 S4 同一套路），生产台账一次都不读。
+		mkdir -p "$TMPD/s2repo/scripts" "$TMPD/s2repo/.pi/pending"
+		cp "$MAIN" "$TMPD/s2repo/scripts/close-txn.sh"
+		cp "$HELPERS/pending-queue.py" "$TMPD/s2repo/scripts/pending-queue.py"
+		s2_run() { # $1=trigger.date  $2=CTX_OUT 子目录  ⇒ 打印 name|status|logdir|detail|rc
+			printf '{"id":"S2X","kind":"ping","title":"S2 fixture","action":"self-test stub, no action","trigger":{"date":"%s"},"owner":"agent","state":"open"}\n' "$1" \
+				>"$TMPD/s2repo/.pi/pending/ledger.jsonl"
+			local rc=0 js line
+			js=$(CTX_OUT="$TMPD/$2" timeout -k 5 120 bash "$TMPD/s2repo/scripts/close-txn.sh" --only pending --json 2>&1) || rc=$?
+			line=$(printf '%s' "$js" | timeout -k 2 10 python3 -c '
 import json, sys
 try:
     d = json.load(sys.stdin)
 except Exception:
-    print("unparsable|-|-"); raise SystemExit(0)
+    print("x|x|x|x"); raise SystemExit(0)
 steps = d.get("steps") or [{}]
-print("%s|%s|%s" % (steps[0].get("name"), steps[0].get("status"), d.get("logdir", "")))' 2>/dev/null)
-	IFS='|' read -r _name _status _logdir <<<"${_sum:-x|x|}"
-		if [ "$_rc" -eq 0 ] && [ "$_name" = pending ] && [ "$_status" = PASS ] && [ "${_logdir#"$TMPD"}" != "$_logdir" ]; then
-			ok "S2 pending 步 rc=0 / status=PASS，日志落临时目录（未写仓 out/close-txn）"
+s = steps[0]
+print("%s|%s|%s|%s" % (s.get("name"), s.get("status"), d.get("logdir", ""), (s.get("detail") or "")))' 2>/dev/null | tail -1)
+			printf '%s|%s\n' "${line:-x|x|x|x}" "$rc"
+		}
+		_sum=$(s2_run 2100-01-01 s2out0)
+		IFS='|' read -r _name _status _logdir _detail _rc <<<"${_sum:-x|x|x|x|x}"
+		if [ "$_rc" -eq 0 ] && [ "$_name" = pending ] && [ "$_status" = PASS ] && printf '%s' "$_detail" | grep -q 'due=0' && [ "${_logdir#"$TMPD"}" != "$_logdir" ]; then
+			ok "S2 桩台账 due=0 ⇒ pending 步 rc=0 / PASS，日志落临时目录（未写仓 out/close-txn）"
 		else
-			bad "S2 pending 步期望 rc=0 且 steps[0]=pending/PASS、logdir 在临时目录；现查 rc=$_rc name=$_name status=$_status logdir=${_logdir:-?}"
+			bad "S2 桩台账 due=0 期望 rc=0 + steps[0]=pending/PASS + detail 含 due=0 + logdir 在临时目录；现查 rc=$_rc name=$_name status=$_status logdir=${_logdir:-?} detail=${_detail:-?}"
 		fi
+		_sum=$(s2_run "$(date -u +%F)" s2out1)
+		IFS='|' read -r _name _status _logdir _detail _rc <<<"${_sum:-x|x|x|x|x}"
+		if [ "$_rc" -eq 3 ] && [ "$_name" = pending ] && [ "$_status" = ATTN ] && printf '%s' "$_detail" | grep -q 'due=1 \[S2X\]'; then
+			ok "S2 桩台账 due=1 ⇒ pending 步 rc=3 / ATTN 且点名到期项（到期是真信息，不判 FAIL）"
+		else
+			bad "S2 桩台账 due=1 期望 rc=3 + steps[0]=pending/ATTN + detail 点名 due=1 [S2X]；现查 rc=$_rc name=$_name status=$_status detail=${_detail:-?}"
+		fi
+		rm -rf "$TMPD/s2repo" "$TMPD/s2out0" "$TMPD/s2out1"
 
 		# S3 门不是恒绿：桩 doctor 判红 ⇒ 主件 rc=1
 		printf '#!/bin/bash\necho %s\nexit 1\n' "'{\"fail\":2,\"warn\":0}'" >"$TMPD/doctor"

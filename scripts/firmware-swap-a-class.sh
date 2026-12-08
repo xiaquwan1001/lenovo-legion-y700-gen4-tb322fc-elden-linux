@@ -11,8 +11,12 @@
 #   scripts/firmware-swap-a-class.sh --check              # 默认。只读设备 sha/size，逐件给 verdict，不写任何东西
 #   scripts/firmware-swap-a-class.sh --apply              # 计划（dry-run）：列出备份/替换/移除动作，不动设备
 #   scripts/firmware-swap-a-class.sh --apply --yes        # 真执行（设备窗）：备份 + 两侧 sha 复核 + 失败原子回滚
-#   scripts/firmware-swap-a-class.sh --rollback           # 按设备 ledger 回滚（dry-run）
-#   scripts/firmware-swap-a-class.sh --rollback --yes     # 真回滚：逐件复原并复核 sha
+#   scripts/firmware-swap-a-class.sh --rollback           # 列 ledger 全量（dry-run；--yes 必须带选择器）
+#   scripts/firmware-swap-a-class.sh --rollback --last                # dry-run：只列最后一次 apply 的 batch
+#   scripts/firmware-swap-a-class.sh --rollback --since 2026-12-08    # dry-run：只列该 UTC 日/时刻起的行
+#   scripts/firmware-swap-a-class.sh --rollback --only qcom/vpu/x.mbn  # dry-run：只列指定件
+#   scripts/firmware-swap-a-class.sh --rollback --last --yes          # 真回滚选中行：逐件复原并复核 sha
+#   （--all 显式表示"整份历史"，PITFALLS #869：不带选择器时 --yes 直接拒跑）
 #   scripts/firmware-swap-a-class.sh --selftest           # mktemp 夹具自检（不联网不碰设备）
 #
 # verdict：
@@ -257,16 +261,54 @@ do_apply() {
 }
 
 # ---------- --rollback ----------
+# 选择器（PITFALLS #869：旧版按整份 ledger 倒回**所有**历史行，含本轮的无关件 ⇒ 越出改动面）：
+#   --last         只取 utc 最大的一批（一次 apply 的所有行共享同一 utc ⇒ batch）
+#   --since <ts>   只取 utc 以 <ts> 开头的行（`-` 会被忽略，`2026-12-08` = 当日全部）
+#   --only <rel,…> 只取指定件
+#   --all          整份历史（必须显式写出来）
+# 不带选择器时：dry-run 只列全量并提示；`--yes` 拒跑（rc=2）。
+rb_select_lines() { # $1=ledger 全量文件 ⇒ stdout 打印选中的行
+  case "$RB_SELECT" in
+    all) cat "$1" ;;
+    last)
+      _t=$(cut -f4 "$1" | sed '/^$/d' | sort | tail -1)
+      [ -n "$_t" ] && awk -F'\t' -v t="$_t" '$4==t' "$1"
+      ;;
+    since) awk -F'\t' -v s="$RB_SINCE" 'index($4,s)==1' "$1" ;;
+    only)
+      printf '%s\n' "$RB_ONLY" | tr ',' '\n' | sed '/^$/d' >"$TMPD/rb_only"
+      awk -F'\t' 'NR==FNR{want[$0]=1;next} want[$1]' "$TMPD/rb_only" "$1"
+      ;;
+  esac
+}
+
 do_rollback() {
   led=$(dev_sh "cat '$FW_BACKUP_DIR/ledger.tsv' 2>/dev/null")
   if [ -z "$led" ]; then fail "无 ledger：$FW_BACKUP_DIR/ledger.tsv（没 apply 过？）"; return 1; fi
-  info "ledger（$FW_BACKUP_DIR/ledger.tsv）："
-  printf '%s\n' "$led" | while IFS= read -r l; do printf '  %s\n' "$l"; done
+  printf '%s\n' "$led" >"$TMPD/rb_all"
+  n_all=$(awk 'NF' "$TMPD/rb_all" | wc -l | tr -d ' ')
+  if [ "$RB_SELECT" = none ]; then
+    info "ledger 全量 $n_all 行（未选 batch）："
+    sed 's/^/  /' "$TMPD/rb_all"
+    if [ "$APPLY_YES" = 1 ]; then
+      fail '拒绝按整份历史 ledger 回滚（PITFALLS #869：会连带倒回更早的无关件）——显式选 --last / --since <日期> / --only <rel,…>，确实要全量再写 --all'
+      return 2
+    fi
+    info 'dry-run：未动设备。真回滚必须带选择器（--last/--since/--only/--all）+ --yes。'
+    return 0
+  fi
+  rb_select_lines "$TMPD/rb_all" >"$TMPD/rb_sel"
+  n_sel=$(awk 'NF' "$TMPD/rb_sel" | wc -l | tr -d ' ')
+  info "选择器 $RB_SELECT ⇒ 选中 $n_sel/$n_all 行："
+  sed 's/^/  /' "$TMPD/rb_sel"
+  [ "$n_sel" = 0 ] && { fail "选择器 $RB_SELECT 没选中任何行（ts 前缀/rel 写错？）"; return 1; }
   if [ "$APPLY_YES" != "1" ]; then info 'dry-run：未动设备。真回滚加 --yes。'; return 0; fi
   rc=0
-  printf '%s\n' "$led" | cut -f1 > "$TMPD/led_rels"
-  for rel in $(sed '1!G;h;$!d' "$TMPD/led_rels"); do
-    bsha=$(printf '%s\n' "$led" | awk -F'\t' -v p="$rel" '$1==p{print $2; exit}')
+  # 同一件可能被 apply 多次：在**选中集合**里取最早那行的 before sha（= 该 batch 改动前的状态），
+  # 处理顺序 = 时间逆序（后改先回）。
+  cut -f1 "$TMPD/rb_sel" | awk '!seen[$0]++' >"$TMPD/rb_rels"
+  for rel in $(sed '1!G;h;$!d' "$TMPD/rb_rels"); do
+    bsha=$(awk -F'\t' -v p="$rel" '$1==p{print $2; exit}' "$TMPD/rb_sel")
     if ! dev_sh "mkdir -p '$(dirname "$FW_DEV_ROOT/$rel")' && $(place_sh "$FW_BACKUP_DIR/$rel" "$rel")"; then
       fail "$rel：回滚落位失败"; rc=1; continue
     fi
@@ -328,13 +370,39 @@ do_selftest() {
   plan_into "$T/plan_idem"
   [ -s "$T/plan_idem" ] && { fail "selftest: plan 非空（应幂等）"; _fail=1; } || pass 'selftest: plan 为空（幂等）'
 
-  echo '--- 正例 4：--rollback --yes 复原'
+  echo '--- 正例 4：--rollback --all --yes 复原（选择器显式给全量）'
+  RB_SELECT=all
   do_rollback >/dev/null 2>&1; _rc=$?
   chk "$_rc" '--rollback 执行 rc=0'
   _old=$(printf 'fixture-old\n' | sha256sum | cut -d' ' -f1)
   _b=$(sha256sum "$FW/qcom/sm8750/a_rep.bin" | cut -d' ' -f1)
   [ "$_b" = "$_old" ] && pass 'selftest: 回滚后 == 原件' || { fail "selftest: 回滚后 sha=$_b ≠ 原件 $_old"; _fail=1; }
   [ -f "$FW/a_rm.bin" ] && pass 'selftest: quarantine 件已搬回' || { fail 'selftest: quarantine 件未搬回'; _fail=1; }
+
+  echo '--- 正例 5：选择器只覆盖本轮 batch（PITFALLS #869 的回归）'
+  # 造一行"半年前"的历史行 + 对应备份件：不带选择器/--since/--last 时**不许**动它
+  printf 'legacy-orig\n' >"$BAK/legacy.bin"
+  printf 'legacy-now\n'  >"$FW/legacy.bin"
+  _lb=$(sha256sum "$BAK/legacy.bin" | cut -d' ' -f1)
+  _la=$(sha256sum "$FW/legacy.bin"  | cut -d' ' -f1)
+  printf 'legacy.bin\t%s\t%s\t20200101T000000Z\tquarantine\n' "$_lb" "$_la" >>"$BAK/ledger.tsv"
+  RB_SELECT=none; APPLY_YES=1
+  do_rollback >/dev/null 2>&1; _rc=$?
+  [ "$_rc" = 2 ] && pass 'selftest: 无选择器 --yes ⇒ rc=2（拒跑整份历史）' || { fail "selftest: 无选择器 --yes 应 rc=2，实得 $_rc"; _fail=1; }
+  [ "$(cat "$FW/legacy.bin")" = legacy-now ] && pass 'selftest: 拒跑时设备件未被倒回' || { fail 'selftest: 拒跑时设备件被改了'; _fail=1; }
+  RB_SELECT=last
+  do_rollback >/dev/null 2>&1; _rc=$?
+  [ "$_rc" = 0 ] && pass 'selftest: --last 回滚 rc=0' || { fail "selftest: --last 应 rc=0，实得 $_rc"; _fail=1; }
+  [ "$(cat "$FW/legacy.bin")" = legacy-now ] && pass 'selftest: --last 不碰更早 batch 的件' || { fail 'selftest: --last 倒回了更早 batch 的件'; _fail=1; }
+  RB_SELECT=since; RB_SINCE=$(date -u +%Y%m%d)
+  do_rollback >/dev/null 2>&1; _rc=$?
+  [ "$_rc" = 0 ] && pass 'selftest: --since <今天> rc=0' || { fail "selftest: --since 应 rc=0，实得 $_rc"; _fail=1; }
+  [ "$(cat "$FW/legacy.bin")" = legacy-now ] && pass 'selftest: --since <今天> 不碰 2020 年的行' || { fail 'selftest: --since 倒回了 2020 年的行'; _fail=1; }
+  RB_SELECT=only; RB_ONLY=legacy.bin
+  do_rollback >/dev/null 2>&1; _rc=$?
+  [ "$_rc" = 0 ] && [ "$(cat "$FW/legacy.bin")" = legacy-orig ] && pass 'selftest: --only legacy.bin 定向复原' || { fail "selftest: --only 未定向复原（rc=$_rc）"; _fail=1; }
+  RB_SELECT=none; RB_SINCE=""; RB_ONLY=""
+  rm -f "$BAK/legacy.bin" "$FW/legacy.bin"
 
   echo '--- 负例 1：候选件 sha 与登记值不符（模拟下载被篡改）必须 rc=1'
   T2="$T/table2.tsv"
@@ -359,16 +427,28 @@ do_selftest() {
 # ---------- main ----------
 MODE=check
 APPLY_YES=0
-for a in "$@"; do
-  case "$a" in
+RB_SELECT=none
+RB_SINCE=""
+RB_ONLY=""
+while [ $# -gt 0 ]; do
+  case "$1" in
     --check) MODE=check ;;
     --apply) MODE=apply ;;
     --rollback) MODE=rollback ;;
     --selftest) MODE=selftest ;;
     --yes) APPLY_YES=1 ;;
-    -h|--help) sed -n '2,30p' "$0"; exit 0 ;;
-    *) fail "未知参数 $a（--check/--apply/--rollback/--selftest/--yes）"; exit 2 ;;
+    --last) RB_SELECT=last ;;
+    --all) RB_SELECT=all ;;
+    --since)
+      [ $# -ge 2 ] || { fail '--since 缺参数（YYYY-MM-DD 或 YYYYMMDDTHHMMSSZ）'; exit 2; }
+      RB_SINCE=$(printf '%s' "$2" | tr -d '-'); RB_SELECT=since; shift ;;
+    --only)
+      [ $# -ge 2 ] || { fail '--only 缺参数（rel[,rel,…]）'; exit 2; }
+      RB_ONLY=$2; RB_SELECT=only; shift ;;
+    -h|--help) sed -n '2,40p' "$0"; exit 0 ;;
+    *) fail "未知参数 $1（--check/--apply/--rollback/--selftest/--yes/--last/--since/--only/--all）"; exit 2 ;;
   esac
+  shift
 done
 
 if [ "$MODE" = "selftest" ]; then do_selftest; exit $?; fi
