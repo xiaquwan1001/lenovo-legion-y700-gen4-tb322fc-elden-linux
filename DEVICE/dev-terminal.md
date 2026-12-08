@@ -49,7 +49,7 @@ systemctl stop mihomo && /usr/share/Bettbox/Bettbox &
 | AP | 频段 | 结果 |
 |---|---|---|
 | **ustcnet**（校园） | 5 GHz 5805 | 连通、`beacon rx` ≈6/s 正常；**但节点全是黑洞**（`curl https://api.github.com` 超时、`ping 223.5.5.5` 通）⇒ 只能当无代理出口 |
-| **P40 Pro 热点（5 GHz 模式）** | 5745（80 MHz，11ac/`wifiStandard=5`） | **不可用**：关联成功但 6 s 内 BEACON-LOSS、4-way 未完成、`beacon rx` 恒 = 1、每 10–15 s 拆链、200 s 内从不拿到 IPv4。关 `powersave` 无效。⇒ 该 AP 的 5 GHz 模式 × ath12k（不是频段问题：同机连 ustcnet 5805/20 MHz 正常、连 vivo 5180 正常）。`connection.autoconnect` 已置 no |
+| **P40 Pro 热点（5 GHz 模式）** | 5745（11ac/**VHT-only，无 HE Operation**） | **不可用**：关联成功但 6 s 内 BEACON-LOSS、4-way 未完成、`beacon rx` 恒 = 1、每 10–15 s 拆链、200 s 内从不拿到 IPv4。关 `powersave` 无效；**客户端强制 20/40 MHz 仍失败**（`disable_vht=1` / +`disable_ht40=1`），空口抓包证明 AP beacon 正常、固件报 `BEACON_MISS` ⇒ 判 **Y700/ath12k 侧**（不是频段问题：ustcnet 5805/40 MHz、vivo 5180 均正常）。证据 = `archive/topics/WIFI-BMISS-2026-10-06.md` §15。`connection.autoconnect` 已置 no |
 | **P40 Pro 热点（2.4 GHz 模式）** | 2457（20 MHz，11n） | **可用**（2026-12-08 实测）：秒连、`beacon rx` 9.8/s、秒拿 `192.168.43.167/24`、DHCP 正常。⇒ 同一热点换 2.4 GHz 即好，失败只落在其 5 GHz 模式 |
 | **vivo X200 Ultra 热点** | 手机热点 | **可用**：约 15 s 拿到 IPv4、`beacon rx` ≈6/s、github 直连 4 s / 走代理 0.8 s。`autoconnect=yes priority=10`（ustcnet 优先级 0） |
 
