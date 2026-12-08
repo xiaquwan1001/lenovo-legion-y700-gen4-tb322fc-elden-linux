@@ -54,3 +54,22 @@
 1. C 的「立即可改」逐条落地 + 复跑门；
 2. B 的 `out/<dir>` 删除候选由 L0 批准/驳回，并把结论写进 `RESOURCES/README.md §3` 指针；
 3. D 的 top 5 排进下一轮派单（本对话内继续，或 `auto_switch handoff`）。
+
+## 5. 执行记录（2026-12-08 收口）
+
+> 结论：**全部落地**，`gate.sh` **FAIL=0**；`check-doctor --fast` **FAIL=0 WARN=0**；`docs-health` 0 FAIL；
+> `reports-index --check` / `reports-orphan-check --check` rc=0；工作区 clean（提交 `ea323c7ab1` / `79e5d4e88b` / `cee35bfd24`）。
+
+| lane | 结果 | 复核方式（L0 独立跑） |
+|---|---|---|
+| A 文档精简 | INDEX 92 171→30 359 B（21 段下沉）、NEXT 59 241→53 932 B | `doc-sink-verify` 两对：missing 4 行**全部**是本轮有意更正（`doc-sink-allowed.tsv` 逐行申报）；删掉一条申报 ⇒ gate 判红（负控实测） |
+| B1 worktree+logs | wt/ 7 件 10.11 GiB + logs 5 批（净 122 MB） | `git worktree list`（主仓 + geekidos）均清爽；MANIFEST 7 份在 `backup/wt-archive-20261208/` |
+| B2 ROM 压缩 | 5 件 zstd，16.79→11.31 GB，逐件解压回读 sha256 | `compressed-img-manifest.py --pkg` 5/0 failures；§18 端到端负控点名判红 |
+| B3 out/ 回收 | 3 项 831 MB（8 项因活引用/禁删台账留 keep） | `out-status` / `out-candidate-sha` 全绿；`out/g7-20261121` 按 L0 裁定 A 保留 |
+| C 更正审计 | 26 行（① 18 已落 / ② 4 由 L0 裁定 / ③ 4 豁免） | 逐条 `git diff` 抽查 5 条；`30-tasks-routing`、`check-doc-assets` rc=0 |
+| D 待办盘点 | 61 行（autonomous 24 / human 19 / external 25 / device 7） | 三个计数（20/19/12）与 blocker 分布独立复跑一致 |
+| E 更正落地 | 17/17 条 + UPSTREAM §60 假自述作废 + LEDGER_DOCS 增 UPSTREAM | `no-send-claim-check --selftest` 16/16 + 手造阴性对照（普通报告仍判红） |
+
+**新增/改动的判据件**：`scripts/compressed-img-manifest.py`（新，4/4 自测）、`scripts/rawprogram-preflight.py`（`--allow-compressed` + 2 例 selftest）、`scripts/doctor/18-flashpkg-geometry.sh`（压缩态降级 + `FLASHPKG_PKG` 正/负控）、`versions/repo-boundaries.tsv`（47 行）、`versions/out-artifacts.tsv`（atl-r28 → superseded）。
+
+**未做**：`.pi/sessions/` 1.19 GB（需用户裁决）；`out/` 8 项 keep（需先改活脚本默认根）；`§29` 存量 WARN 1 条（`out/d23-kdump` 记录指向已归档的 vk199 件）。
