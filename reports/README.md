@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1304
+- 报告总数：1307
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -19,11 +19,11 @@
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `limbus` | 23 | `limbus-appsealing-static-r49-20261208.md` |
 | `mobian` | 23 | `mobian-ci-check-20261204.md` |
+| `device` | 21 | `device-net-dns-r63-20261208.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `mail` | 19 | `mail-style-audit-20261208.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
-| `device` | 18 | `device-regression-r39-20261207.md` |
 | `doc` | 18 | `doc-trim6-20261207.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `bot` | 14 | `bot-review-class-c-r37-20261206.md` |
@@ -749,6 +749,30 @@
 - `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
 - `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
 
+## `device`（21）
+
+- `device-net-dns-r63-20261208.md` — 设备网络（#3）：github 类域名被劫持到黑洞 IP —— 判据、证据、已落修法
+- `device-piliplus-bg-and-heat-r63-20261208.md` — PiliPlus 后台播放「杀不掉」与「发热」取证（r63，2026-12-08）
+- `device-reboot-hang-r63-20261208.md` — 2026-12-08「重启卡在只剩一个光标的空白屏 / 关不掉机」取证（r63，只读取证）
+- `device-regression-r39-20261207.md` — 上机回归 lane（2026-12-07 第三十九轮 lane b）
+- `device-reboot-verify-20261205.md` — 双 DM 修复后首次重启复验（lane d）— 2026-12-05 06:0x
+- `device-deployed-gate-20261204.md` — 设备部署门：设备上跑的必须是「进度最新且功能最全」的那一版（2026-12-04，第十一轮 lane G）
+- `device-frame-20261204.md` — D5 收尾：设备只读回归 screenshot / topbar-color 两项红的真因 = 屏 DPMS=Off（空闲熄屏），并修掉唤醒助手自身两个缺陷
+- `device-regression-topbar-orientation-20261203.md` — device-regression 顶栏颜色判据改成方向自适应（假 FAIL 修正）
+- `device-desktop-stack-deviations-20261202.md` — 本机平板桌面栈 vs 发行版包管理 — 逐项对账（2026-12-02，全程只读）
+- `device-thermal-check-20261202.md` — 设备发热排查（2026-12-02 11:0x CST，只读 + 清理一个残留）
+- `device-probe-20261201.md` — 设备只读取证 — GPU speedbin / 音频 aw88461 / 健康速览（2026-12-01）
+- `device-automation-inventory-20261130.md` — 设备自动化调试/控制能力盘点（TB322FC / elden）
+- `device-ctl-20261130.md` — device-ctl — 平板统一控制 CLI（工单 B 落地报告）
+- `device-ctl-integration-20261130.md` — 工单 G：`scripts/device-ctl` 接入清单（只读盘点，2026-11-30）
+- `device-regression-20261130.md` — 统一设备回归入口 `scripts/device-regression.sh`（2026-11-30）
+- `device-window-20261121-night.md` — 设备窗口清单（2026-11-21 夜，待用户放行）
+- `device-status-20261119.md` — 设备可用性核查：U2 `HA2EXB0E` —— 「ABL 内存类硬件故障 / 全原厂态等送修 ⇒ 不再上机」作废（2026-11-19）
+- `device-session-20261116-vk192.md` — vk192 上机 + 持久化（2026-11-16）
+- `device-session-20261113-vk191.md` — 设备会话 — 2026-11-13 夜：vk191 ramdisk 零写盘验证 + s2idle 复测
+- `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
+- `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
+
 ## `android`（20）
 
 - `android-native-runtime-selection-20261204.md` — 选型研究：不依赖 AOSP 镜像、APK「原生进程」运行 —— 自研补充下的长期选择（2026-12-04）
@@ -838,27 +862,6 @@
 - `phosh-replies-20261128.md` — phosh/gmobile 三封维护者回复处置 + 协议层讨论起头（2026-11-28）
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
-
-## `device`（18）
-
-- `device-regression-r39-20261207.md` — 上机回归 lane（2026-12-07 第三十九轮 lane b）
-- `device-reboot-verify-20261205.md` — 双 DM 修复后首次重启复验（lane d）— 2026-12-05 06:0x
-- `device-deployed-gate-20261204.md` — 设备部署门：设备上跑的必须是「进度最新且功能最全」的那一版（2026-12-04，第十一轮 lane G）
-- `device-frame-20261204.md` — D5 收尾：设备只读回归 screenshot / topbar-color 两项红的真因 = 屏 DPMS=Off（空闲熄屏），并修掉唤醒助手自身两个缺陷
-- `device-regression-topbar-orientation-20261203.md` — device-regression 顶栏颜色判据改成方向自适应（假 FAIL 修正）
-- `device-desktop-stack-deviations-20261202.md` — 本机平板桌面栈 vs 发行版包管理 — 逐项对账（2026-12-02，全程只读）
-- `device-thermal-check-20261202.md` — 设备发热排查（2026-12-02 11:0x CST，只读 + 清理一个残留）
-- `device-probe-20261201.md` — 设备只读取证 — GPU speedbin / 音频 aw88461 / 健康速览（2026-12-01）
-- `device-automation-inventory-20261130.md` — 设备自动化调试/控制能力盘点（TB322FC / elden）
-- `device-ctl-20261130.md` — device-ctl — 平板统一控制 CLI（工单 B 落地报告）
-- `device-ctl-integration-20261130.md` — 工单 G：`scripts/device-ctl` 接入清单（只读盘点，2026-11-30）
-- `device-regression-20261130.md` — 统一设备回归入口 `scripts/device-regression.sh`（2026-11-30）
-- `device-window-20261121-night.md` — 设备窗口清单（2026-11-21 夜，待用户放行）
-- `device-status-20261119.md` — 设备可用性核查：U2 `HA2EXB0E` —— 「ABL 内存类硬件故障 / 全原厂态等送修 ⇒ 不再上机」作废（2026-11-19）
-- `device-session-20261116-vk192.md` — vk192 上机 + 持久化（2026-11-16）
-- `device-session-20261113-vk191.md` — 设备会话 — 2026-11-13 夜：vk191 ramdisk 零写盘验证 + s2idle 复测
-- `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
-- `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
 
 ## `doc`（18）
 
