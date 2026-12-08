@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1295
+- 报告总数：1297
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -122,6 +122,7 @@
 | `t55` | 3 | `t55-backspace-regression-20261203.md` |
 | `t57` | 3 | `t57-mounts-next-experiment-20261130.md` |
 | `t80` | 3 | `t80-a11y-click-r36-20261206.md` |
+| `t86` | 3 | `t86-reset-optional-r61-20261208.md` |
 | `t9` | 3 | `t9-sampler-restored-20261121.md` |
 | `t98` | 3 | `t98-device-acceptance-20261203.md` |
 | `tablet` | 3 | `tablet-night-runner-dryrun-20261031.md` |
@@ -157,6 +158,7 @@
 | `mdss` | 2 | `mdss-v6-bot-triage-20261203.md` |
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
+| `msg` | 2 | `msg-style-r246-r61-20261208.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
@@ -171,7 +173,6 @@
 | `t58` | 2 | `t58-miss2-20261130.md` |
 | `t81` | 2 | `t81-deploy-put-20261130.md` |
 | `t85` | 2 | `t85-xdg-nav-prototype-20261201.md` |
-| `t86` | 2 | `t86-nt36536-v3-20261203.md` |
 | `v4l2` | 2 | `v4l2-compliance-overlap-20261128.md` |
 | `v4l2loopback` | 2 | `v4l2loopback-73-upgrade-20261112.md` |
 | `vk127` | 2 | `vk127-sampling-20261017.md` |
@@ -265,7 +266,6 @@
 | `misc` | 1 | `misc-20261117.md` |
 | `moonlight` | 1 | `moonlight-client-deploy-20261127.md` |
 | `motor` | 1 | `motor-haptics-vk127-20261017.md` |
-| `msg` | 1 | `msg-style-rules-r58-20261208.md` |
 | `mu` | 1 | `mu-memmap-20261115.md` |
 | `n2` | 1 | `n2-panel-replay-20261201.md` |
 | `n5` | 1 | `n5-gmu-dt-20261205.md` |
@@ -1695,6 +1695,12 @@
 - `t80-tool-gaps-20261204.md` — T80 工具缺口实现（lane D，2026-12-04 06:0x CST，宿主侧离线）
 - `t80-atspi-pilot-20261203.md` — T80 AT-SPI 语义点选试点（2026-12-03 13:0x CST，设备上机）
 
+## `t86`（3）
+
+- `t86-reset-optional-r61-20261208.md` — T86 lane H（第六十一轮）—— nt36536 `reset-gpios` 可选化 + 上机 probe 取证
+- `t86-nt36536-v3-20261203.md` — nt36536-ts v6 草案 —— T86 三处缺口的取证与「可上机的 v3」判定（2026-12-03）
+- `t86-nt36536-reset-power-forensics-20261202.md` — T86 取证：NT36536（`spi0.0` / `spi4` CS0）的 reset 线与供电真值
+
 ## `t9`（3）
 
 - `t9-sampler-restored-20261121.md` — T9 资源采样器在重建根后消失 —— 本轮恢复 + 固化 + 首条真数据
@@ -1874,6 +1880,11 @@
 - `modular-driver-audit-20261026.md` — modular-driver-audit — 7.3 日常线（build/vk151）驱动模块化第二层审计
 - `modular-mobian-transition-20261026.md` — 驱动模块化 × Alpine→Mobian 迁移：交界面核对与落点改判（2026-10-26 续）
 
+## `msg`（2）
+
+- `msg-style-r246-r61-20261208.md` — 第六十一轮 lane I —— R2/R4/R6 三条风格规则做进 `scripts/msg-style-check.py`（2026-12-08）
+- `msg-style-rules-r58-20261208.md` — msg-style-check R1/R3/R5 规则化（r58 lane B）— 读数 + 一次真缺陷修复
+
 ## `pstore`（2）
 
 - `pstore-ram-initrd-guard-20261116.md` — pstore/ram 拒绝与 initrd 重叠的 zone —— 落地与门禁（2026-11-16）
@@ -1943,11 +1954,6 @@
 
 - `t85-xdg-nav-prototype-20261201.md` — T85 第三步：xdg_nav_v1 服务端原型 + 最小客户端 demo（2026-12-01）
 - `t85-xdg-nav-rfc-20261201.md` — T85：xdg-nav 协议 interface XML RFC 草案 + 投前查重（2026-12-01）
-
-## `t86`（2）
-
-- `t86-nt36536-v3-20261203.md` — nt36536-ts v6 草案 —— T86 三处缺口的取证与「可上机的 v3」判定（2026-12-03）
-- `t86-nt36536-reset-power-forensics-20261202.md` — T86 取证：NT36536（`spi0.0` / `spi4` CS0）的 reset 线与供电真值
 
 ## `v4l2`（2）
 
@@ -2325,10 +2331,6 @@
 ## `motor`（1）
 
 - `motor-haptics-vk127-20261017.md` — 马达（aw86927/aw86937 haptics）为何不工作 — vk127 上机诊断（2026-10-17）
-
-## `msg`（1）
-
-- `msg-style-rules-r58-20261208.md` — msg-style-check R1/R3/R5 规则化（r58 lane B）— 读数 + 一次真缺陷修复
 
 ## `mu`（1）
 
