@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1325
+- 报告总数：1333
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -14,7 +14,7 @@
 | `droidloom` | 65 | `droidloom-100-assess-r52-20261208.md` |
 | `upstream` | 55 | `upstream-batch-20261209-20261205.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
-| `t82` | 32 | `t82-d07-dt-fallback-20261208.md` |
+| `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
 | `atl` | 26 | `atl-368-review-r59-20261208.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `limbus` | 23 | `limbus-appsealing-static-r49-20261208.md` |
@@ -25,15 +25,16 @@
 | `doc` | 19 | `doc-drift4-20261208.md` |
 | `mail` | 19 | `mail-style-audit-20261208.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
-| `d10` | 15 | `d10-monitor-r64-20261208.md` |
+| `d10` | 16 | `d10-monitor-r64-20261208.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `bot` | 14 | `bot-review-class-c-r37-20261206.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
-| `phoc` | 13 | `phoc-059-rebase-device-20261203.md` |
+| `phoc` | 14 | `phoc-stack-r65-20261208.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `repo` | 12 | `repo-slim-exec-20261208.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `osk` | 10 | `osk-ui-path-and-candidates-20261203.md` |
+| `stevia` | 10 | `stevia-draft-r65-20261208.md` |
 | `t84` | 10 | `t84-guido-r59-fork-corrupt-20261208.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
@@ -42,7 +43,6 @@
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
 | `nt36536` | 9 | `nt36536-patch7-hotplug-20261202.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
-| `stevia` | 9 | `stevia-059-rebase-build-20261203.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
 | `wcn7861` | 9 | `wcn7861-bt-v5-prep-20261208.md` |
@@ -131,6 +131,7 @@
 | `tree` | 3 | `tree-lease-impl-20261208.md` |
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
 | `aw88461` | 2 | `aw88461-sashiko-review-20261201.md` |
+| `backlog` | 2 | `backlog-consistency-r65-20261208.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
 | `cloud` | 2 | `cloud-archive-20261203.md` |
 | `code` | 2 | `code-boundary-preinject-20261031.md` |
@@ -161,6 +162,7 @@
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
 | `msg` | 2 | `msg-style-r246-r61-20261208.md` |
+| `n2` | 2 | `n2-patchwork-r65-20261208.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
@@ -191,11 +193,11 @@
 | `alsa` | 1 | `alsa-devel-subscribe-20261201.md` |
 | `arch` | 1 | `arch-audit-20261127.md` |
 | `assets` | 1 | `assets-inventory-20261023.md` |
+| `ath12k` | 1 | `ath12k-vht-only-r65-20261208.md` |
 | `atspi` | 1 | `atspi-probe-20261130.md` |
 | `autonomous` | 1 | `autonomous-test-cycle-20261125.md` |
 | `b1` | 1 | `b1-csiphy-recheck-20261113.md` |
 | `b2` | 1 | `b2-camss-0003-recheck-20261113.md` |
-| `backlog` | 1 | `backlog-inventory-20261208.md` |
 | `backup` | 1 | `backup-triage-20261118.md` |
 | `beacon` | 1 | `beacon-recheck-20261110.md` |
 | `best` | 1 | `best-state-and-gap-20261122.md` |
@@ -272,7 +274,7 @@
 | `moonlight` | 1 | `moonlight-client-deploy-20261127.md` |
 | `motor` | 1 | `motor-haptics-vk127-20261017.md` |
 | `mu` | 1 | `mu-memmap-20261115.md` |
-| `n2` | 1 | `n2-panel-replay-20261201.md` |
+| `n4` | 1 | `n4-tplg-r65-20261208.md` |
 | `n5` | 1 | `n5-gmu-dt-20261205.md` |
 | `n6` | 1 | `n6-gate-dtbs-20261201.md` |
 | `native` | 1 | `native-apk-install-feasibility-20261128.md` |
@@ -611,11 +613,12 @@
 - `q28-dossier-B-mail-external.md` — Q28 类现象 — 邮件与外部资料档（B 卷）
 - `q28-dossier-C-device-evidence.md` — Q28 dossier-C —— 设备实测证据（watchdog 日志 / journal 全 boot / dmesg / sysfs）
 
-## `t82`（32）
+## `t82`（33）
 
 - `t82-d07-dt-fallback-20261208.md` — D07（`serial@898000/bluetooth`, `qcom,wcn7861-bt`）本机验证：binding 半 + 板 DTS fallback 对
 - `t82-dt-diffset-attribution-r60-20261208.md` — T82 纯上游 DT schema 差集归因（第六十轮 lane E，2026-12-08）
 - `t82-dwc3-upstream-r61-20261208.md` — T82 dwc3 五条纯上游差集的上游化备料（第六十一轮 lane G，2026-12-08）
+- `t82-r65-20261208.md` — T82 第六十五轮 lane a — 两枚 binding 草案复核 + 台账 wontfix 行收口（2026-12-08）
 - `t82-d07-prep-r36-20261206.md` — D07（`qcom,wcn7861-bt`）判定：**由在飞 v4 承载，不新开系列** + 四变体实测（R36，零外发）
 - `t82-binding-batch-r24-20261205.md` — T82 binding「分批修」第一刀：本地 draft 绑定的 strict 风格批（2026-12-05 第二十四轮 lane d）
 - `t82-0002-smmu-smr-20261204.md` — T82 `0002`（删 q6apm-dai iommus 覆盖）定性：`SMR mask 0x80 out of range for SMMU (0x2)` = 本地 preserve 分支没给 `smr_mask_mask` 定宽的必然结果 ⇒ **裁决 ①（0002 标 REJECTED，保持下游 4 条精确 ID）**，系统性前提在 ③（`arm-smmu` + D37）
@@ -891,9 +894,10 @@
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
-## `d10`（15）
+## `d10`（16）
 
 - `d10-monitor-r64-20261208.md` — D10 六面通信巡检 r64（2026-12-08）— 只读：人类新回信 1 封（Loic Poulain，WCN7861 driver 用 fallback compatible 之问）/ 其余五面零增量
+- `d10-monitor-r65-20261208.md` — D10 六面通信巡检 r65（2026-12-08/09）— 只读：六面零真人增量 / 台账面有 **2 件今天到期**
 - `d10-monitor-r40-20261207.md` — D10 通信巡检 — 第四十轮 r40（2026-12-06T22:23Z 现查，零外发）
 - `d10-monitor-r41-20261207.md` — D10 通信巡检 — 第四十一轮 r41（2026-12-06T22:4xZ 现查，零外发）
 - `d10-monitor-r42-20261207.md` — D10 通信巡检 — 第四十二轮 r42（2026-12-07T00:08Z 现查，零外发）
@@ -961,8 +965,9 @@
 - `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
 - `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
 
-## `phoc`（13）
+## `phoc`（14）
 
+- `phoc-stack-r65-20261208.md` — phoc r65 补丁栈主机侧出件（lane b，第六十五轮）
 - `phoc-059-rebase-device-20261203.md` — phoc 0.59.0-rebase 件上机（T92，2026-12-03）
 - `phoc-059-rebase-build-20261202.md` — T88-P4 · phoc 0.59.0 补丁 rebase + sid sysroot 交叉编（lane F，2026-12-02）
 - `phoc-input-popup-mr-prep-20261202.md` — phoc `zwp_input_popup_surface_v2` —— MR 备料（rebase + 门禁 + 描述，未投递）
@@ -1033,6 +1038,19 @@
 - `osk-voice-vosk-bridge-20261130.md` — OSK 自带语音输入键接活（Stevia 0.59 → whisper.cpp 桥）—— lane 报告（2026-11-30）
 - `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
 - `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
+
+## `stevia`（10）
+
+- `stevia-draft-r65-20261208.md` — stevia 两件起草（第六十五轮 lane c）—— #57 评论稿 + layout/0006 投前自检
+- `stevia-059-rebase-build-20261203.md` — stevia 0.59 + 10 枚 rebase 补丁 交叉编（T93「编译」半，2026-12-03）
+- `stevia-059-rebase-device-20261203.md` — stevia 0.59 + rebase 补丁集 上机（T93 后半，2026-12-03）
+- `stevia-127-cleanup-mr-20261203.md` — stevia `#127` cleanup MR — 备料（2026-12-03，备料轮**未外发**）
+- `stevia-059-rebase-prep-20261202.md` — stevia 0.59 本机补丁集 rebase + 设备侧待测准备（2026-12-02，lane G）
+- `stevia-backspace-fix-20261202.md` — stevia OSK「退格键完全没反应」回归：定位、修法、落盘与上机（2026-12-02 16:2x CST）
+- `stevia-127-trace-20261201.md` — stevia#127 最小复现 + Wayland 消息取证（2026-12-01）
+- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
+- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
+- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
 
 ## `t84`（10）
 
@@ -1130,18 +1148,6 @@
 - `scripts-hardening-2-20261121.md` — scripts-hardening-2-20261121.md — 脚本整改批 2（D5 小批：build-kernel 守卫假阳性 + 3 个 BROKEN 加 #701 门）
 - `scripts-index-20261120.md` — scripts/ 索引（arch-audit P1#3）— 生成器 + 地图
 - `scripts-index-gate-20261120.md` — scripts/README.md 索引新鲜度门（check-doctor §24）— 2026-11-20
-
-## `stevia`（9）
-
-- `stevia-059-rebase-build-20261203.md` — stevia 0.59 + 10 枚 rebase 补丁 交叉编（T93「编译」半，2026-12-03）
-- `stevia-059-rebase-device-20261203.md` — stevia 0.59 + rebase 补丁集 上机（T93 后半，2026-12-03）
-- `stevia-127-cleanup-mr-20261203.md` — stevia `#127` cleanup MR — 备料（2026-12-03，备料轮**未外发**）
-- `stevia-059-rebase-prep-20261202.md` — stevia 0.59 本机补丁集 rebase + 设备侧待测准备（2026-12-02，lane G）
-- `stevia-backspace-fix-20261202.md` — stevia OSK「退格键完全没反应」回归：定位、修法、落盘与上机（2026-12-02 16:2x CST）
-- `stevia-127-trace-20261201.md` — stevia#127 最小复现 + Wayland 消息取证（2026-12-01）
-- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
-- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
-- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
 
 ## `userland`（9）
 
@@ -1770,6 +1776,11 @@
 - `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
 - `aw88461-upstream-prep-20261201.md` — aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
 
+## `backlog`（2）
+
+- `backlog-consistency-r65-20261208.md` — 台账/文档口径一致性（第六十五轮 lane e，2026-12-08）
+- `backlog-inventory-20261208.md` — 现役待办盘点（lane D · 2026-12-08）
+
 ## `c1`（2）
 
 - `c1-noworkaround-20261013.md` — C1 端到端验收：去 workaround 后容器原生出网（vk126-c1）— 2026-10-13
@@ -1920,6 +1931,11 @@
 - `msg-style-r246-r61-20261208.md` — 第六十一轮 lane I —— R2/R4/R6 三条风格规则做进 `scripts/msg-style-check.py`（2026-12-08）
 - `msg-style-rules-r58-20261208.md` — msg-style-check R1/R3/R5 规则化（r58 lane B）— 读数 + 一次真缺陷修复
 
+## `n2`（2）
+
+- `n2-patchwork-r65-20261208.md` — N2 — nt36536 panel v3 在 patchwork.freedesktop.org 的网页复核 r65（2026-12-08）
+- `n2-panel-replay-20261201.md` — N2 重放：nt36536 panel 4 枚 → v7.4-rc5（2026-12-01）
+
 ## `pstore`（2）
 
 - `pstore-ram-initrd-guard-20261116.md` — pstore/ram 拒绝与 initrd 重叠的 zone —— 落地与门禁（2026-11-16）
@@ -2060,6 +2076,10 @@
 
 - `assets-inventory-20261023.md` — 资产盘点与台账对账（2026-10-23）
 
+## `ath12k`（1）
+
+- `ath12k-vht-only-r65-20261208.md` — ath12k VHT-only BSS 降级 — 第六十五轮 lane f
+
 ## `atspi`（1）
 
 - `atspi-probe-20261130.md` — AT-SPI 语义点选工具（`scripts/atspi-probe.*`）— 建置与实测
@@ -2075,10 +2095,6 @@
 ## `b2`（1）
 
 - `b2-camss-0003-recheck-20261113.md` — B2 复核：camss `0003`（起流失败回退）独立评估 —— **结论：已由我们的 v2 系列自行收录，不再独立投递**
-
-## `backlog`（1）
-
-- `backlog-inventory-20261208.md` — 现役待办盘点（lane D · 2026-12-08）
 
 ## `backup`（1）
 
@@ -2384,9 +2400,9 @@
 
 - `mu-memmap-20261115.md` — 2026-11-15 Mu UEFI 重打：把 0xD65C0000–0xFC800000 纳入 EFI 可见内存图 + AllocatePages/内存图插桩
 
-## `n2`（1）
+## `n4`（1）
 
-- `n2-panel-replay-20261201.md` — N2 重放：nt36536 panel 4 枚 → v7.4-rc5（2026-12-01）
+- `n4-tplg-r65-20261208.md` — N4 — tplg 投 linux-firmware 备料 r65（2026-12-08）
 
 ## `n5`（1）
 
