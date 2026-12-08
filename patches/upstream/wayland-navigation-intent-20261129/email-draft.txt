@@ -1,0 +1,59 @@
+Subject: [RFC] wp_navigation_intent_v1: back/forward intent and availability
+To: wayland-devel@lists.freedesktop.org (thread: wayland-protocols issue #343)
+
+(Not sent. Draft only. Channel decision, length limit and AI disclosure
+follow ~/.pi/agent/skills/software-development/upstream-pr-etiquette.)
+
+A compositor already has to interpret edge swipes, and core Wayland already
+lets it claim the touch stream (wl_touch.cancel). What is missing is a place
+to put the answer. Today the only shell-side action left is closing the view,
+which is wrong for any client with a history of its own, and a hardware back
+key or a mouse back button has no navigation meaning in any protocol either.
+
+Proposal: wp_navigation_intent_v1, two messages and nothing else.
+
+  wp_navigation_intent_manager_v1.get_navigation_intent(wl_surface)
+      -> wp_navigation_intent_v1                (per surface add-on object)
+
+  wp_navigation_intent_v1.set_availability(direction, availability)   C->S
+  wp_navigation_intent_v1.intent(direction)                           S->C
+
+direction = {back, forward}, availability = {unavailable, available},
+default unavailable. The compositor delivers intent on the object of the
+surface the input arrived on; the client keeps availability current as its
+own history changes. XML is in this thread and in #343.
+
+What it is not: not a gesture protocol. Recognition, edge geometry,
+velocity, thresholds, claiming the sequence and the fallback action (close,
+go home, switch app) all stay compositor policy and appear nowhere in the
+XML. It carries no distance, no progress and no phase, so it cannot drive a
+finger-following animation; that was deliberate after #343 and I am not
+proposing to add it back.
+
+Relation to existing protocols:
+ - wp_pointer_gesture_swipe_v1/pinch_v1 are touchpad only, report raw
+   geometry and a begin/update/end cycle. We reuse none of that: one event
+   per decision, no serial (wl_touch.cancel has usually taken the sequence,
+   so the client has no input event to compare a serial with).
+ - xdg-shell: no dependency, and wl_surface is the object, so popups and
+   input-method surfaces can answer too. We do not read or change any shell
+   state; maximize/tile/resize do not change what "back" means.
+ - !526 / !229: those carry actions to a subscriber and have no notion of
+   the surface under the finger and no "would this do anything" state. If
+   !526 later anchors to a surface and carries availability, this becomes an
+   action name there instead.
+ - xdg_activation_v1 is unrelated; only its naming style is similar.
+
+One question, and it is the whole review: availability is per surface here,
+because the object is per surface and there is no shell dependency to name a
+toplevel. If maintainers want the state on xdg_toplevel instead, the intent
+event stays on the surface object and set_availability moves; I will take
+that as the answer rather than argue it.
+
+Prototype: phoc has a draft edge-swipe gesture (phoc!829) that I would change
+to send intent and read availability, plus a small GTK client that flips
+availability — not waiting for full toolkit support.
+
+Assisted-by: custom.ustc-pool/ustc-glm (pi coding agent 1.8.0) — drafted with
+an LLM coding agent and edited and proofread by the author; the content,
+decisions and measurements are the author's.
