@@ -1,0 +1,21 @@
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, linux-bluetooth@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] Bluetooth: hci_qca: add WCN7861
+In-Reply-To: <CAFEp6-20w7jL2tsL26Z9712vHJoWeCMZMB44PZBbJ2Zu_=pTyQ@mail.gmail.com>
+References: <20261205015945.1695359-1-xiaqinghuan@mail.ustc.edu.cn> <20261205015945.1695359-3-xiaqinghuan@mail.ustc.edu.cn> <CAFEp6-20w7jL2tsL26Z9712vHJoWeCMZMB44PZBbJ2Zu_=pTyQ@mail.gmail.com>
+
+Hi Loic,
+
+You are right -- v5 does exactly that:
+- the driver patch is gone, and the binding lists WCN7861 as a pair with
+  WCN7850 as fallback: compatible = "qcom,wcn7861-bt", "qcom,wcn7850-bt".
+  The driver reaches WCN7850 through the fallback, and the image names
+  come from firmware-name.
+- WCN7861 stays first only because it names the part: firmware images and
+  PMU rails are board-specific, so the name keeps a future board from
+  loading WCN7850 blobs. Against unmodified upstream schemas the bare
+  string matches no schema; with the pair our board DTS validates cleanly.
+- Do you agree with dropping the WCN7861 entry from the driver in v5, or
+  would you rather keep a single entry? Both are fine on our side.
+
+Drafted with an LLM assistant; I verified every claim, decisions mine.
