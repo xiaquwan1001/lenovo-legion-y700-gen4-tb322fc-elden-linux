@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1297
+- 报告总数：1298
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -74,6 +74,7 @@
 | `gesture` | 4 | `gesture-apk-flows-20261201.md` |
 | `gitlab` | 4 | `gitlab-d-round-final-20261203.md` |
 | `host` | 4 | `host-stability-20261023.md` |
+| `konrad` | 4 | `konrad-lkml-style-r61-20261208.md` |
 | `out` | 4 | `out-android-purge-20261126.md` |
 | `panel` | 4 | `panel-core-v4-sashiko-20261204.md` |
 | `patch` | 4 | `patch-claim-override-20261202.md` |
@@ -104,7 +105,6 @@
 | `hexagonrpcd` | 3 | `hexagonrpcd-heap-oob-20261127.md` |
 | `iris` | 3 | `iris-rc5-adaptation-20261130.md` |
 | `kexec` | 3 | `kexec-target-boots-20261024.md` |
-| `konrad` | 3 | `konrad-style-feedback-r55-20261208.md` |
 | `linux` | 3 | `linux-latest-alignment-route-20261129.md` |
 | `local` | 3 | `local-binding-audit-20261201.md` |
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
@@ -1396,6 +1396,13 @@
 - `host-mem-stress-bios-round2-20261020.md` — 新 BIOS 轮（调内存稳定性）压测结论：**未修好**，且拿到 DRAM 级硬证据
 - `host-memory-bitflip-rootcause-20261020.md` — 宿主「静默文件损坏」真因 = 内存页缓存位翻转（非磁盘）
 
+## `konrad`（4）
+
+- `konrad-lkml-style-r61-20261208.md` — r61 / lane J — 按 LKML 实测语料调上游写作风格（回应 Konrad「chatty comments」，2026-12-08）
+- `konrad-style-feedback-r55-20261208.md` — r55 lane A — 回应 Konrad「LLM 啰嗦注释」批评 + 我方啰嗦面自查（2026-12-08）
+- `konrad-style-p0-apply-r56-20261208.md` — r56 lane A — Konrad 风格批评 P0 三处删改落地（备料树，零外发）（2026-12-08）
+- `konrad-style-p1-apply-r57-20261208.md` — r57 lane A — Konrad 风格清单 P1 三处落实（#4/#5/#6，备料，零外发）2026-12-08
+
 ## `out`（4）
 
 - `out-android-purge-20261126.md` — out/ Android 镜像构建工作区删除账（2026-11-26，用户授权）
@@ -1586,12 +1593,6 @@
 - `kexec-target-boots-20261024.md` — kexec 目标其实**启动到了用户态**：冷/暖/kexec 这条轴的真正断点在 GIC ITS，不在显示 — 2026-10-24
 - `kexec-vk147-display-inherit-20261023.md` — kexec 到 vk147（Q11 / C12 复跑）+ display unbind 副作用 — 2026-10-23
 - `kexec-plan-20261021.md` — kexec（Q11）可执行实验方案 — 2026-10-21
-
-## `konrad`（3）
-
-- `konrad-style-feedback-r55-20261208.md` — r55 lane A — 回应 Konrad「LLM 啰嗦注释」批评 + 我方啰嗦面自查（2026-12-08）
-- `konrad-style-p0-apply-r56-20261208.md` — r56 lane A — Konrad 风格批评 P0 三处删改落地（备料树，零外发）（2026-12-08）
-- `konrad-style-p1-apply-r57-20261208.md` — r57 lane A — Konrad 风格清单 P1 三处落实（#4/#5/#6，备料，零外发）2026-12-08
 
 ## `linux`（3）
 

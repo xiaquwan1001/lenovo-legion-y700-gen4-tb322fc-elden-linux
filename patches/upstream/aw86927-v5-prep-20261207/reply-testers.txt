@@ -3,24 +3,17 @@ In-Reply-To: <179661800997.426268.14973275805120373288@163.com>
 To: Zeknes <zeknes0202@163.com>
 Cc: Joonhoe Kim <26rote@gmail.com>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Griffin Kroah-Hartman <griffin.kroah@fairphone.com>, linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
 
-Hi Zeknes, Joonhoe,
+You are right on both counts. The bad bits came from 5/6 itself, so folding the
+fix into it beats sending a follow-up that leaves a known-wrong 5/6 on the list.
 
-Thanks for the measurements and for the patch.  You are right on both
-counts, so I folded the fix into v5 5/6 instead of sending it as a
-follow-up: the wrong bits were introduced by that patch, and shipping a
-known-bad 5/6 upstream first would only create churn.
+v5 5/6 programs AUTO_BST at bit 4 for every model, clears BRK_BST_MD (bit 2) on the
+AW8693x parts and uses the software tracked VBAT mode everywhere; the AW86927 path is
+unchanged. The cover letter quotes your register table and timings, and 5/6 carries
+Joonhoe's Tested-by. Zeknes: for a Tested-by on the two TB323FU units, send the exact
+tag line and I will add it.
 
-v5 5/6 now programs AUTO_BST at bit 4 for every model, clears BRK_BST_MD
-(bit 2) on the AW8693x parts, and uses the software tracked VBAT mode for
-all models.  The AW86927 path is unchanged.  The v5 cover letter quotes
-your register table and timings, and 5/6 carries Joonhoe's Tested-by.
-
-Zeknes: if you want a Tested-by on 5/6 for the two TB323FU units, reply
-with the exact tag line and I will add it before or after the resend, as
-the maintainer prefers.
-
-This message was prepared with the help of an LLM coding assistant; I
-reviewed every line and take responsibility for the content.
+This message was prepared with the help of an LLM coding assistant; I reviewed every
+line and take responsibility for the content.
 
 Thanks,
 Qianhui
