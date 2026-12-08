@@ -70,6 +70,17 @@ L0 = 父会话（只写本文件 + `gate.sh` + 裁定 + 派单）；L1 = 域级�
 - `--full`：额外跑 `scripts/gate-board-dts-pure-upstream.sh --whitelist`（lane a）与 lane 日志里的编译 rc 行核对。
 - L0 只核 gate + 每 lane 报告「§0 一行结论」+ 数字行，不复跑长编译（规则 7）。
 
+## 3.9 断电恢复（2026-12-09 06:0x，L0 补记）
+
+2026-12-08 23:29:22 非正常掉电（比 `--loop 23:29` deadline 早 ~40 s），丢失形态 = 写未落盘：
+
+- lane a：补丁 0001/0002 在（23:26 已提交），**报告 + 台账 5 条 wontfix 未落盘** → 补做（run `1518fa37`）。
+- lane d：**零落盘**（日志停在 patchwork API 往复）→ 从零重做（run `7f7afc72`）。
+- lane f：取证结论只在 subagent artifact 的 `LANE-f.md`（已回收进本目录）；补丁在但 `README.md`/`TESTPLAN.md` 为 0 字节、报告未落盘 → 按 `LANE-f.md §7` 补做（run `0ebe5e6f`）。
+- lane b/c/e：产物完整，gate 已绿（lane e 之前假红的成因 = `.pi/pending/ledger.jsonl` 尾部 37 字节 NUL，截断即绿）。
+
+过程与 git 修复：`TASKS/sessions/2026-12-09-断电恢复与git修复.md`。验收仍以 `gate.sh --lane all` FAIL=0 为准。
+
 ## 4. 收口
 - L0 提交（按 lane 分提交）、更新 `reports/backlog-inventory-20261208.tsv` 指针或由 lane e 产出新表、`check-doctor.sh` FAIL=0。
 - 本批不新增 HUMAN 行；若 lane 撞出需人的项，写进 lane 报告并以一行「需人」标注，由 L0 决定是否并入 `TASKS/HUMAN.md`。
