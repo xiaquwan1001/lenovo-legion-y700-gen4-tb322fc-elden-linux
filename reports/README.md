@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1317
+- 报告总数：1319
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -172,6 +172,7 @@
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
 | `t58` | 2 | `t58-miss2-20261130.md` |
+| `t69` | 2 | `t69-a830-drafts-20261208.md` |
 | `t81` | 2 | `t81-deploy-put-20261130.md` |
 | `t85` | 2 | `t85-xdg-nav-prototype-20261201.md` |
 | `v4l2` | 2 | `v4l2-compliance-overlap-20261128.md` |
@@ -322,7 +323,7 @@
 | `t51` | 1 | `t51-gui-duplicate-decision-20261130.md` |
 | `t66` | 1 | `t66-desktop-059-device-20261129.md` |
 | `t67` | 1 | `t67-lts72-device-20261203.md` |
-| `t69` | 1 | `t69-gpu-rc4-replay-20261203.md` |
+| `t74` | 1 | `t74-xdg-nav-rfc-final-20261208.md` |
 | `t79` | 1 | `t79-reply-archive-20261201.md` |
 | `t8` | 1 | `t8-elden-wake-check-20261127.md` |
 | `t92` | 1 | `t92-p8-fold-compensation-20261203.md` |
@@ -1969,6 +1970,11 @@
 - `t58-miss2-20261130.md` — T58 工单 S — 销掉 `deploy-desktop-shell.sh --check` 的两处存量 MISS（2026-11-30）
 - `t58-voice-rtf-partial-20261130.md` — T58 二阶段 —— 端侧 RTF 优化候选 + 「真 partial」可行性判定（2026-11-30，主机侧 lane）
 
+## `t69`（2）
+
+- `t69-a830-drafts-20261208.md` — T69 a830 三枚草案重建 + 真编（lane N，2026-12-08）
+- `t69-gpu-rc4-replay-20261203.md` — T69① — Adreno 830 GPU 差量在 v7.4-rc4 基线上的重放判定（只读分析 + 补丁草案）
+
 ## `t81`（2）
 
 - `t81-deploy-put-20261130.md` — T81 进度：部署路径裸 `scp` → `device-ctl put`（§16 键盘设置 + §13 ab-mark-successful）
@@ -2576,9 +2582,9 @@
 
 - `t67-lts72-device-20261203.md` — T67 上机首验：LTS 7.2.15 重放件（2026-12-03 13:0x–13:1x CST，零写盘 `fastboot boot`）
 
-## `t69`（1）
+## `t74`（1）
 
-- `t69-gpu-rc4-replay-20261203.md` — T69① — Adreno 830 GPU 差量在 v7.4-rc4 基线上的重放判定（只读分析 + 补丁草案）
+- `t74-xdg-nav-rfc-final-20261208.md` — T74 余项 — `wp_navigation_intent_v1` interface XML RFC 定稿（2026-12-08）
 
 ## `t79`（1）
 
