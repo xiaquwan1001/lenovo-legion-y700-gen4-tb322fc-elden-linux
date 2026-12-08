@@ -57,7 +57,8 @@ R5_RE = re.compile(
 #    分母 = 注释侧去 stopword 后的词数（「注释有多少是在复述 message」），
 #    注释词数 < R2_MIN_TOKENS 不判（太短的注释覆盖率无意义）。
 R2_OVERLAP = 0.6
-R2_MIN_TOKENS = 6
+R2_MIN_TOKENS = 12
+R2_MIN_LINES = 2      # 单行注释覆盖率无意义（r61 噪声统计：29 条命中里 9 条是 <=10 词单行）
 R2_STOPWORDS = frozenset(
     "a an and are as at be because been before but by can could did do does "
     "for from had has have he her his if in into is it its may must no not of "
@@ -71,7 +72,7 @@ R4_SYM_RE = re.compile(
     r"\b[\w./-]+\.(?:c|h)\b|\bdrivers/[\w./-]+|\b[a-z_][a-z0-9_]{3,}\(\)")
 # R6 重复注释块：归一化后长度 ≥ R6_MIN_LEN、出现 ≥2 次判 warn（不判 `{ }` 之类短注释）。
 R6_MIN_REPEAT = 2
-R6_MIN_LEN = 20
+R6_MIN_LEN = 40       # 20 时误报：27 字符小节标签 / 81 字符 SPDX 头（r61 噪声统计）
 
 SUBJECT_MAX = 75
 BODY_MAX_LINES = 20
@@ -237,7 +238,8 @@ def _word_bag(text):
 
 def check_r2(name, text, body):
     """R2：commit message 与新增注释的词袋覆盖率（注释侧为分母）。"""
-    comments = list(_added_comments(text))
+    comments = [c for c in _added_comments(text)
+                if len([ln for ln in c[2].splitlines() if ln.strip()]) >= R2_MIN_LINES]
     if not comments:
         return []
     c_bag = _word_bag("\n".join(c[2] for c in comments))
@@ -275,6 +277,8 @@ def check_r6(name, text):
         norm = re.sub(r"\s+", " ", _strip_comment_marks(raw)).strip().lower()
         if len(norm) < R6_MIN_LEN:
             continue
+        if norm.startswith("spdx-") or "copyright" in norm or "license" in norm:
+            continue          # 头部法律样板，重复是正常的
         seen.setdefault(norm, []).append((path, lineno))
     f = []
     for norm, hits in seen.items():
