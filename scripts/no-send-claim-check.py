@@ -17,6 +17,12 @@
     时**不算**痕迹（提到命令名 ≠ 真发过）。`Result: 250` / `已发送` 这类「已发生」断言天然不会被
     否定词命中，因此这条消解只对命令名有效，不构成凑绿通道。
   * 无声明 ⇒ 不适用，rc=0（判据只管「自称零外发」的自述）。
+  * 否定消解的**后缀**形态（2026-12-08 第六十三轮实测假红）：中文里否定词常跟在命令名后面
+    （「`git send-email` 未跑」「`SEND.sh --send` 没调用」），原先只看命中前 16 字符 ⇒ 这类句子被误判。
+    现按「命令名后 24 字符内出现 未/没/无 + 跑|调|执行|用|推|发|回」同样消解。
+  * **生成件不适用**（同轮第二条假红）：`reports/README.md`、`scripts/README.md`、`HISTORY/days/*.md`
+    这类由生成器产出的索引会同时包含「零外发」与历史条目里的「已发送」——它不是任何一轮的
+    「本轮无外发」声明。这类路径默认跳过（`--include-generated` 可强制检查）。
 
 用法：
   scripts/no-send-claim-check.py --file reports/d10-monitor-r47-20261207.md
@@ -26,6 +32,7 @@
 """
 import argparse
 import os
+import re
 import sys
 import tempfile
 
@@ -34,6 +41,10 @@ TRACES = ('Result: 250', '已发送', '已 push', '已评论',
           'SEND.sh --send', 'gh issue comment --', 'git send-email')
 NEGATIONS = ('未跑', '未调用', '未执行', '未使用', '未推', '未回', '没有', '不外发')
 NEG_WINDOW = 16          # 命中前多少个字符内出现否定词才算「被否定」
+NEG_AFTER_RE = re.compile(r'[^\n]{0,24}(?:未|没|没有|无)\s*(?:跑|调|调用|执行|使用|推|发|回)')
+# 生成器产出的索引/日文件：不是「本轮无外发」的自述，判据不适用
+GENERATED = ('reports/README.md', 'scripts/README.md', 'INDEX.md')
+GENERATED_PREFIX = ('HISTORY/days/',)
 
 EXCERPT = 96             # 证据行截断长度（doctor 输出要能一行读完）
 
@@ -57,6 +68,8 @@ def scan(text):
                 start = i + len(tok)
                 if any(n in line[max(0, i - NEG_WINDOW):i] for n in NEGATIONS):
                     continue
+                if NEG_AFTER_RE.search(line[i + len(tok):]):
+                    continue
                 traces.append((ln, tok, line))
     return claims, traces
 
@@ -66,8 +79,16 @@ def excerpt(line):
     return s if len(s) <= EXCERPT else s[:EXCERPT] + '…'
 
 
-def check_file(path):
+def is_generated(path):
+    norm = path.replace(os.sep, '/')
+    return (norm in GENERATED or os.path.basename(norm) in [g.split('/')[-1] for g in GENERATED]
+            or any('/' + p in norm or norm.startswith(p) for p in GENERATED_PREFIX))
+
+
+def check_file(path, include_generated=False):
     """→ (rc, 输出行)。文件读不到 ⇒ Fatal（判据未核 ≠ 绿）。"""
+    if not include_generated and is_generated(path):
+        return 0, ['  [ok]   %s 是生成件（索引/日文件）⇒ 判据不适用' % path]
     try:
         with open(path, encoding='utf-8', errors='replace') as fh:
             text = fh.read()
@@ -125,6 +146,19 @@ def selftest():
     chk('负④ 声明 + `gh issue comment --`', run('d4.md', '零外发。\ngh issue comment --body ok\n'), 1)
     chk('负⑤ 声明 + `git send-email`（无否定词）', run('d5.md', '本报告零外发。\n用 git send-email 投了两封。\n'), 1)
 
+    # ---- 2026-12-08 新增：后缀否定 + 生成件 ----
+    chk('正⑥ 声明 + 命令名后置否定（`git send-email` 未跑）',
+        run('c6.md', '状态：零外发（`git send-email` 未跑；`send-approval.sh --request` 未调用）。\n'), 0)
+    chk('负⑥ 声明 + 命令名后**无**否定（git send-email 跑过）',
+        run('d6.md', '零外发。\ngit send-email 跑过三封。\n'), 1)
+    gen = os.path.join(tmpd, 'reports', 'README.md')
+    os.makedirs(os.path.dirname(gen), exist_ok=True)
+    with open(gen, 'w', encoding='utf-8') as fh:
+        fh.write('# 索引\n\n- 某轮「零外发」\n- 另一份：**已发送** 3 封\n')
+    chk('正⑦ 生成件索引（声明与历史痕迹并存）⇒ 不适用', check_file(gen)[0], 0)
+    chk('负⑦ 同一生成件加 --include-generated ⇒ 仍判红（证明跳过不是瞎绿）',
+        check_file(gen, include_generated=True)[0], 1)
+
     # ---- 用法/环境 ----
     try:
         check_file('/nonexistent/no-send-claim.md')
@@ -143,7 +177,9 @@ def main(argv):
         description='文件自称「零外发/未外发」时，正文不得出现实发痕迹。')
     ap.add_argument('--file', action='append', default=[], metavar='FILE',
                     help='被检文件（可重复；任一违约即 rc=1）')
-    ap.add_argument('--selftest', action='store_true', help='夹具自测（5 正 5 负）')
+    ap.add_argument('--selftest', action='store_true', help='夹具自测（7 正 6 负）')
+    ap.add_argument('--include-generated', action='store_true',
+                    help='不跳过生成件（默认跳过 reports/README.md 等索引）')
     args = ap.parse_args(argv)
 
     if args.selftest:
@@ -155,7 +191,7 @@ def main(argv):
     n_claims = 0
     for path in args.file:
         try:
-            rc, lines = check_file(path)
+            rc, lines = check_file(path, include_generated=args.include_generated)
         except Fatal as e:
             sys.stderr.write('no-send-claim-check: 判据未核（rc=2）：%s\n' % e)
             return 2

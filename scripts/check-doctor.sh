@@ -221,6 +221,14 @@ for s in $LIST; do
     SECS_MS[$s]=0
     continue
   fi
+  # 2026-12-08：模式位闸。59/60 曾以 100644 入库 ⇒ `timeout "$f"` 报 Permission denied、
+  # 段内只有两行 timeout 错误，调度器只对「空文件」报子门无输出 ⇒ 两门**从未执行却计绿**。
+  # 现在非可执行一律 FAIL（大声红），不再依赖 stdout 是否为空
+  if [ ! -x "$f" ]; then
+    printf '\n== %s ==\n  [FAIL] 子门脚本不可执行（模式位缺 +x，本段未运行）: %s\n' "$s" "$f" > "$out"
+    SECS_MS[$s]=0
+    continue
+  fi
   START_NS[$s]=$(date +%s%N)
   # 结束时刻由子门自己的后台子 shell 落盘（不能用「wait 返回后取 now」：先 wait 完长件后，
   # 早退件的 wait 立即返回，那样量出来的是「轮到它的时间」而不是它自己的耗时，实测全被拖成总墙钟）
