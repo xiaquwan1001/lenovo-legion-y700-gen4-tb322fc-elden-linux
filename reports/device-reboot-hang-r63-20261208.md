@@ -352,3 +352,16 @@ shutdown 已走完），卡的是之后的 scope stop job；且两次干净重�
 
 **仍未证的一条**（必须人工）：真重启一次，`journalctl -b -1 | grep -c "session-c1.scope: Stopping timed out"` 应为 0，
 关机墙钟从 ~90 s 降到 <15 s。**这次重启必须有人在物理现场**（配置没生效时可长按）。
+
+## §7 回访（14:30，用户重启后）：§6 的 C1 **没生效**，真修法是 `DefaultTimeoutStopSec=15s`
+
+- 回归现象：能正常关机了，但 journal 仍 `job session-c1.scope/stop 卡住、耗尽 90 s`。
+- 时序原因：`Stopping session-c1.scope` 在 **14:28:57** 就开始等，而我们的 shutdown 服务
+  直到 **14:30:28**（scope 被 90 s 超时杀掉之后）才 `Starting` ⇒ `WantedBy=poweroff.target` 太晚。
+- 落地：`/etc/systemd/system.conf` → `DefaultTimeoutStopSec=15s`（备份 `systemd.conf.bak-r63-20261208`）。
+  证据：4 次 boot 共 694 次停止事件，除 session scope 外最长 **1 s**。
+- **端到端验证（无需重启）**：探针服务忽略 SIGTERM，`systemctl stop` 计时 —— 改前 90 s、改后 **15 s**；
+  `busctl … DefaultTimeoutStopUSec` = `15000000`；已存在的 `session-c1.scope` 也变为 15 s
+  ⇒ 下次关机应从 ~90 s 降到 ~15 s。
+- 新坑：值行带行内注释会让 systemd 解析失败并**静默回落 90 s**（`cat-config` 看着对、`busctl` 才知道）。
+- 回滚：恢复 `system.conf.bak-r63-20261208` + `systemctl daemon-reexec`。

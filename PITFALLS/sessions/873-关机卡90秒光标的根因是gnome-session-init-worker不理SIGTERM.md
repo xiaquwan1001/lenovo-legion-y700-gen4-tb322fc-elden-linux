@@ -34,3 +34,37 @@ journalctl -b -3 | grep -E "session-c1.scope.*(timed out|Killing)"
 + droidloom 的 lxcfs/surfaceflinger 收尾）」**归因错了** —— 实测 `user@0`/`user-runtime-dir@0` 224–540 ms 停完、
 `droidloomd` 82 ms、`lxcfs` 47 ms、`lxc-monitord` 1 ms、cell 的 49 条 loop unmount 全在 1 s 内；
 真卡点是本条的 session init worker。
+
+## 追加（同日 14:30 实测回访：第一版修法**没生效**，根因在时间点而不在杀法）
+
+用户重启后回归：**能正常关机了，但 journal 仍报 `job session-c1.scope/stop 卡住、耗尽 90 s 配额`**。
+`journalctl -b -1` 的时序（决定性）：
+
+```
+14:28:57 systemd[1]: Stopping session-c1.scope - Session c1 of User xuqianhui1001...
+14:28:58 systemd[1487]: Reached target gnome-session-shutdown.target
+14:30:27 systemd[1]: session-c1.scope: Stopping timed out. Killing.      ← 90 s 到点
+14:30:27 systemd[1]: Stopped session-c1.scope
+14:30:28 systemd[1]: Starting elden-reap-session-worker.service …        ← 我们的服务这时才跑
+14:30:28 elden-reap-session-worker.sh[93467]: 无需处理（宽限第 0s 已退出）
+```
+
+⇒ `WantedBy=poweroff.target` 的服务是在 **scope stop 已经等满 90 s 之后**才被拉起（`Before=shutdown.target`
+只保证「先于 shutdown.target 被 reached」，不保证「先于 scope 的 stop job」）。**杀得太晚 = 等于没杀。**
+
+**真修法（已落并实测）**：`/etc/systemd/system.conf` 里 `DefaultTimeoutStopSec=15s`（备份 `.bak-r63-20261208`）。
+依据：4 次 boot 共 **694 次停止事件**，除 session scope 外**最长 1 s**（`waydroid-container` 1 s、
+`droidloomd` 82 ms、`lxcfs` 47 ms）⇒ 15 s 对谁都够。
+
+**不需要重启的端到端验证（这次做了）**：造一个忽略 SIGTERM 的探针服务
+`systemd-run --unit=r63-stop-probe3 bash -c 'trap "" TERM; sleep 200'` + `systemctl stop` 计时：
+改前 **90 s**、改后 **15 s**（`Failed with result 'timeout'` + `status=9/KILL`）；
+`busctl get-property … DefaultTimeoutStopUSec` = `15000000`；连**已存在**的 `session-c1.scope` 也变成 15 s。
+
+**新坑（差点骗过自己）**：systemd 配置文件**值行后面不能带行内注释** ——
+`DefaultTimeoutStopSec=15s   # 说明` 会让整串当值 ⇒ 解析失败 ⇒ **静默回落到 90 s**（`cat-config` 看着像生效、
+`busctl` 仍是 90000000）。注释必须单起一行。判据 = `busctl get-property … DefaultTimeoutStopUSec`，
+不是 `grep` 配置文件。
+
+**保留**：`elden-reap-session-worker`（shutdown 类）留着当保险 —— 它现在每轮输出「无需处理（宽限第 0s 已退出）」，
+零成本；将来若有人把 `DefaultTimeoutStopSec` 改回去，它仍能在 shutdown.target 阶段兜一次（只是晚）。
