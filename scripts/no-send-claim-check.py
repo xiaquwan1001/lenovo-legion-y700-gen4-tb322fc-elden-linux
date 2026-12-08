@@ -45,6 +45,9 @@ NEG_AFTER_RE = re.compile(r'[^\n]{0,24}(?:未|没|没有|无)\s*(?:跑|调|调�
 # 生成器产出的索引/日文件：不是「本轮无外发」的自述，判据不适用
 GENERATED = ('reports/README.md', 'scripts/README.md', 'INDEX.md')
 GENERATED_PREFIX = ('HISTORY/days/',)
+# 长期台账/清单：一行一条目的历史表，「某日零外发」与同行/别行的「Result: 250」属于**不同条目**，
+# 不是同一件事的自述（2026-12-08 第六十三轮实测假红：TASKS/HUMAN.md 的 H1 行）
+LEDGER_DOCS = ('TASKS/HUMAN.md', 'TASKS/README.md', 'TASKS/NEXT.md')
 
 EXCERPT = 96             # 证据行截断长度（doctor 输出要能一行读完）
 
@@ -80,7 +83,10 @@ def excerpt(line):
 
 
 def is_generated(path):
+    """→ True = 判据不适用（生成件索引 / 长期台账）。"""
     norm = path.replace(os.sep, '/')
+    if any(norm.endswith(d) for d in LEDGER_DOCS):
+        return True
     return (norm in GENERATED or os.path.basename(norm) in [g.split('/')[-1] for g in GENERATED]
             or any('/' + p in norm or norm.startswith(p) for p in GENERATED_PREFIX))
 
@@ -88,7 +94,7 @@ def is_generated(path):
 def check_file(path, include_generated=False):
     """→ (rc, 输出行)。文件读不到 ⇒ Fatal（判据未核 ≠ 绿）。"""
     if not include_generated and is_generated(path):
-        return 0, ['  [ok]   %s 是生成件（索引/日文件）⇒ 判据不适用' % path]
+        return 0, ['  [ok]   %s 是生成件/长期台账（索引、日文件、HUMAN 表）⇒ 判据不适用' % path]
     try:
         with open(path, encoding='utf-8', errors='replace') as fh:
             text = fh.read()
@@ -156,6 +162,11 @@ def selftest():
     with open(gen, 'w', encoding='utf-8') as fh:
         fh.write('# 索引\n\n- 某轮「零外发」\n- 另一份：**已发送** 3 封\n')
     chk('正⑦ 生成件索引（声明与历史痕迹并存）⇒ 不适用', check_file(gen)[0], 0)
+    led = os.path.join(tmpd, 'TASKS', 'HUMAN.md')
+    os.makedirs(os.path.dirname(led), exist_ok=True)
+    with open(led, 'w', encoding='utf-8') as fh:
+        fh.write('| H1 | 放行投递 ~~⇒ 已发~~ | ... 本日零外发 ... `Result: 250` |\n')
+    chk('正⑧ 长期台账（同行含「本日零外发」与历史 `Result: 250`）⇒ 不适用', check_file(led)[0], 0)
     chk('负⑦ 同一生成件加 --include-generated ⇒ 仍判红（证明跳过不是瞎绿）',
         check_file(gen, include_generated=True)[0], 1)
 
