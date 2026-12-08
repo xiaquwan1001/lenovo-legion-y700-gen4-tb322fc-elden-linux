@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1319
+- 报告总数：1320
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -175,6 +175,7 @@
 | `t69` | 2 | `t69-a830-drafts-20261208.md` |
 | `t81` | 2 | `t81-deploy-put-20261130.md` |
 | `t85` | 2 | `t85-xdg-nav-prototype-20261201.md` |
+| `tree` | 2 | `tree-lease-impl-20261208.md` |
 | `v4l2` | 2 | `v4l2-compliance-overlap-20261128.md` |
 | `v4l2loopback` | 2 | `v4l2loopback-73-upgrade-20261112.md` |
 | `vk127` | 2 | `vk127-sampling-20261017.md` |
@@ -334,7 +335,6 @@
 | `tidy` | 1 | `tidy-audit-20261110.md` |
 | `tooling` | 1 | `tooling-hang-investigation-20261109.md` |
 | `touch` | 1 | `touch-input-infrastructure-survey-20261201.md` |
-| `tree` | 1 | `tree-lease-impl-20261208.md` |
 | `triage` | 1 | `triage-20261202.md` |
 | `trim` | 1 | `trim-20261205.md` |
 | `trim2` | 1 | `trim2-20261205.md` |
@@ -1985,6 +1985,11 @@
 - `t85-xdg-nav-prototype-20261201.md` — T85 第三步：xdg_nav_v1 服务端原型 + 最小客户端 demo（2026-12-01）
 - `t85-xdg-nav-rfc-20261201.md` — T85：xdg-nav 协议 interface XML RFC 草案 + 投前查重（2026-12-01）
 
+## `tree`（2）
+
+- `tree-lease-impl-20261208.md` — 内核树 lease/地契落地（lane J）——实现与验收
+- `tree-lease-wiring-20261208.md` — 内核树 lease 接线（lane L）：6 处旧调用面接进 `scripts/tree-lease.sh`
+
 ## `v4l2`（2）
 
 - `v4l2-compliance-overlap-20261128.md` — v4l2-compliance 3 贴（已发系列 1224591）Fixes/Cc-stable/残项核定（2026-11-28，限时简报）
@@ -2625,10 +2630,6 @@
 ## `touch`（1）
 
 - `touch-input-infrastructure-survey-20261201.md` — 深度调研：为触屏而生的协议 / 框架 / 意图基础设施全景（Linux 移动端缺的基础设施层）
-
-## `tree`（1）
-
-- `tree-lease-impl-20261208.md` — 内核树 lease/地契落地（lane J）——实现与验收
 
 ## `triage`（1）
 
