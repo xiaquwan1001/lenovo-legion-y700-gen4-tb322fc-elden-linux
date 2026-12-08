@@ -1,0 +1,71 @@
+# ath12k VHT-only BSS 降级 — 上机测试计划（A/B，需上机）
+
+对象：Y700（TB322FC / SM8750P，WCN7850，ath12k），内核 = 自编 7.3.6 + 本目录 `0001-*.patch`。
+被测 AP：P40 热点，5 GHz / 5745 MHz / VHT-only（`iw scan` 读 `HE=0 VHT=1`）；
+2.4 GHz P40（HT-only）与校内 HE AP（ustcnet / vivo）作回归对照。
+
+判据只看**固件/驱动侧读得出来的数**，不靠"感觉能上网"。
+
+## 0. 前置（两轮都要做）
+
+```sh
+# 目标侧
+ssh <dev> 'dmesg -C'                                  # 清环
+ssh <dev> 'echo 2 > /sys/module/ath12k/parameters/debug_mask'   # 固件事件可见
+# 连接（wpa_supplicant / nmcli 任一，命令按现场现态）
+ssh <dev> 'wpa_cli -i wlan0 select_network <id>'
+```
+
+## A 轮（现状，无补丁）
+
+预期读数（2026-12-08 已实测，见 `archive/topics/WIFI-BMISS-2026-10-06.md` §15.3）：
+
+- `dmesg | grep 'vdev start'` → `freq 5745 mode 0x1a`（EHT80；20/40 MHz 时 0x19/0x18）
+- assoc 与 4-way 成功（`wlan0: associated`、`EAPOL-Key` 4 条）
+- `+6~10 s` → `wmi roam event ... reason 2`（BEACON_MISS）
+- `iw dev wlan0 link` 变 `Not connected`，无 DHCP 租约
+- `ath12k` 的 `beacon rx` 计数停在个位数
+
+A 轮 PASS 定义 = **复现**以上链条（否则整条假设不成立，先停下报告，不改判据）。
+
+## B 轮（打补丁后）
+
+预期：
+
+- 关联完成后有一次 vdev 重起：`dmesg` 里出现
+  `mac vdev <id> start ... mode 0x0a`（VHT80）/`0x09`（VHT40）/`0x08`（VHT20）
+  ——值对应 `MODE_11AC_VHT80/40/20`；随后 `mac vdev start phymode ... for VHT-only BSS`
+  一类的 debug 行（若 `debug_mask` 含 MAC 位）。
+- `reason 2` 事件**不再出现**（≥60 s 窗口）
+- `iw dev wlan0 link` 的单播收包计数持续增长；`beacon rx` 增长
+- 拿到 DHCP 地址并保持 ≥60 s（`ping -c 20 <gw>` 丢包 ≤1）
+
+B 轮 PASS 定义 = 上列 5 条**全部**成立。
+
+## C 回归（B 轮同一次开机内跑，防"修好一个坏一群"）
+
+| 场景 | 不得回归的读数 |
+|---|---|
+| 5 GHz HE AP（ustcnet 5 GHz） | `vdev start mode` 仍是 EHT/HE（`0x1a/0x19/0x18` 或 `0x12/0x11/0x10`），无 `reason 2`，能 DHCP |
+| 2.4 GHz P40（HT-only） | `mode 0x17/0x16`（HE20_2G/HE40_2G 系）保持原值，连接稳定 |
+| 断开重连 3 次 | 每次都有 assoc + DHCP，无 `failed to start vdev ... in the mode of the BSS` |
+
+## 已知风险（B 轮要专门盯）
+
+1. **peer 是否被 vdev stop 清掉**：补丁在 `BSS_CHANGED_ASSOC` 里把 vdev stop→start 一次，
+   此时固件里 peer（AP sta）已由 `sta_state(NONE→AUTH)` 建好。若固件在 vdev stop 时删 peer，
+   随后的 `peer assoc` 会失败 → 现象 = `ath12k: failed to ... peer` / assoc 直接掉。
+   出现即 B 轮失败，改走报告 §7 的替代实现（`vdev_start_delay` 路线）。
+2. **vdev stop 在"未 up"状态下是否被固件接受**：失败会打
+   `failed to stop WMI vdev` 或 `failed to synchronize setup for vdev`，并且补丁会**放弃**降级
+   （vdev 保持停止 → 连接必掉），所以这一条必须现场看清。
+3. 若 `vdev start mode` 仍是 EHT 而连接变好/变坏：说明 phymode 不是病因，回退补丁并改判责。
+
+## 上机步骤收尾
+
+```sh
+ssh <dev> 'dmesg | tail -100 > /tmp/ab-$(date +%s).log'
+scp <dev>:/tmp/ab-*.log ./
+```
+
+落盘后把两轮读数写回 `reports/ath12k-vht-only-r65-20261208.md` 的 §5 表（替换「未做」）。

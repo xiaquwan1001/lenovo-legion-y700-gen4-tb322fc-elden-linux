@@ -1,0 +1,131 @@
+wifi: ath12k: start a station vdev in the mode the BSS uses
+
+A station starts its vdev while authenticating, i.e. before the
+capabilities of the BSS are known, and ath12k_mac_vdev_start_restart()
+picks the phymode from the channel width alone, downgrading only when the
+device itself lacks EHT. A station that later associates to a 5 GHz BSS
+without HE support therefore runs an HE/EHT vdev on a VHT BSS; firmware
+then reports beacon loss (WMI_ROAM_REASON_BEACON_MISS, reason 2) a few
+seconds after association and the link is torn down before DHCP
+completes.
+
+Restart the vdev once the association is done, which is the first point
+where link_conf->he_support is valid, and downgrade the phymode to the
+matching VHT mode when the BSS has no HE. 2.4 GHz HT-only APs are left
+untouched on purpose, they work in HE mode today.
+
+---
+ drivers/net/wireless/ath/ath12k/mac.c | 73 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index 56578321e..66ee1c8e0 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -265,6 +265,8 @@ static int ath12k_start_vdev_delay(struct ath12k *ar,
+ static void ath12k_mac_stop(struct ath12k *ar);
+ static int ath12k_mac_vdev_create(struct ath12k *ar, struct ath12k_link_vif *arvif);
+ static int ath12k_mac_vdev_delete(struct ath12k *ar, struct ath12k_link_vif *arvif);
++static int ath12k_mac_vdev_start(struct ath12k_link_vif *arvif,
++				 struct ieee80211_chanctx_conf *ctx);
+ 
+ static const char *ath12k_mac_phymode_str(enum wmi_phy_mode mode)
+ {
+@@ -4441,6 +4443,41 @@ static int ath12k_mac_fils_discovery(struct ath12k_link_vif *arvif,
+ 	return ret;
+ }
+ 
++/*
++ * The vdev is started while authenticating, before anything is known about the
++ * BSS, and that start picks an HE/EHT mode for every 5 GHz channel. A station
++ * that associated to a BSS without HE therefore runs its vdev in a mode the BSS
++ * does not use, which firmware answers with WMI_ROAM_REASON_BEACON_MISS a few
++ * seconds later. Restart the vdev once the BSS capabilities are known so that
++ * the start picks the mode the BSS actually uses.
++ */
++static void ath12k_mac_sta_recalc_vdev_phymode(struct ath12k *ar,
++					       struct ath12k_link_vif *arvif,
++					       struct ieee80211_bss_conf *link_conf)
++{
++	struct ieee80211_chanctx_conf *ctx;
++	int ret;
++
++	if (!link_conf || arvif->ahvif->vdev_type != WMI_VDEV_TYPE_STA ||
++	    link_conf->he_support || arvif->is_up)
++		return;
++
++	ctx = wiphy_dereference(ath12k_ar_to_hw(ar)->wiphy,
++				link_conf->chanctx_conf);
++	if (!ctx || ctx->def.chan->band != NL80211_BAND_5GHZ)
++		return;
++
++	ret = ath12k_mac_vdev_stop(arvif);
++	if (ret)
++		return;
++
++	ret = ath12k_mac_vdev_start(arvif, ctx);
++	if (ret)
++		ath12k_warn(ar->ab,
++			    "failed to start vdev %i in the mode of the BSS: %d\n",
++			    arvif->vdev_id, ret);
++}
++
+ void ath12k_mac_op_vif_cfg_changed(struct ieee80211_hw *hw,
+ 				   struct ieee80211_vif *vif,
+ 				   u64 changed)
+@@ -4486,6 +4523,7 @@ void ath12k_mac_op_vif_cfg_changed(struct ieee80211_hw *hw,
+ 			 * bss info does not exist
+ 			 */
+ 			info = ath12k_mac_get_link_bss_conf(arvif);
++			ath12k_mac_sta_recalc_vdev_phymode(ar, arvif, info);
+ 			ath12k_bss_assoc(ar, arvif, info);
+ 
+ 			/* exclude assoc link as it is done above */
+@@ -11238,6 +11276,25 @@ void ath12k_mac_op_remove_chanctx(struct ieee80211_hw *hw,
+ }
+ EXPORT_SYMBOL(ath12k_mac_op_remove_chanctx);
+ 
++static enum wmi_phy_mode
++ath12k_mac_down_grade_he_mode(enum wmi_phy_mode mode)
++{
++	switch (mode) {
++	case MODE_11AX_HE20:
++		return MODE_11AC_VHT20;
++	case MODE_11AX_HE40:
++		return MODE_11AC_VHT40;
++	case MODE_11AX_HE80:
++		return MODE_11AC_VHT80;
++	case MODE_11AX_HE80_80:
++		return MODE_11AC_VHT80_80;
++	case MODE_11AX_HE160:
++		return MODE_11AC_VHT160;
++	default:
++		return mode;
++	}
++}
++
+ static enum wmi_phy_mode
+ ath12k_mac_check_down_grade_phy_mode(struct ath12k *ar,
+ 				     enum wmi_phy_mode mode,
+@@ -11401,6 +11458,22 @@ ath12k_mac_vdev_start_restart(struct ath12k_link_vif *arvif,
+ 	arg.mode = ath12k_mac_check_down_grade_phy_mode(ar, arg.mode,
+ 							chandef->chan->band,
+ 							ahvif->vif->type);
++
++	/* Only meaningful once associated, before that the capabilities of the
++	 * BSS are not known yet.
++	 */
++	if (ahvif->vif->type == NL80211_IFTYPE_STATION &&
++	    ahvif->vif->cfg.assoc &&
++	    chandef->chan->band == NL80211_BAND_5GHZ && !link_conf->he_support) {
++		enum wmi_phy_mode bss_mode = ath12k_mac_down_grade_he_mode(arg.mode);
++
++		if (bss_mode != arg.mode) {
++			ath12k_dbg(ar->ab, ATH12K_DBG_MAC,
++				   "mac vdev start phymode %s, the BSS has no HE\n",
++				   ath12k_mac_phymode_str(bss_mode));
++			arg.mode = bss_mode;
++		}
++	}
+ 	arg.min_power = 0;
+ 	arg.max_power = chandef->chan->max_power;
+ 	arg.max_reg_power = chandef->chan->max_reg_power;
