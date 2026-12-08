@@ -4,18 +4,18 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1283
+- 报告总数：1293
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
-| `droidloom` | 64 | `droidloom-100-assess-r52-20261208.md` |
+| `droidloom` | 65 | `droidloom-100-assess-r52-20261208.md` |
 | `upstream` | 55 | `upstream-batch-20261209-20261205.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 29 | `t82-d07-prep-r36-20261206.md` |
-| `atl` | 25 | `atl-capability-coverage-r49-20261208.md` |
+| `atl` | 26 | `atl-368-review-r59-20261208.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `limbus` | 23 | `limbus-appsealing-static-r49-20261208.md` |
 | `mobian` | 23 | `mobian-ci-check-20261204.md` |
@@ -33,6 +33,7 @@
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `osk` | 10 | `osk-ui-path-and-candidates-20261203.md` |
+| `t84` | 10 | `t84-guido-r59-fork-corrupt-20261208.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
@@ -46,7 +47,6 @@
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `repo` | 8 | `repo-slim-r28-20261206.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
-| `t84` | 8 | `t84-mr-progress1-20261207.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
@@ -56,6 +56,7 @@
 | `wcn7861` | 7 | `wcn7861-v5-prep-r53-20261208.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
 | `send` | 6 | `send-preflight-m8-r31-20261206.md` |
+| `aw86927` | 5 | `aw86927-v5-r1-trim-r59-20261208.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
@@ -126,7 +127,6 @@
 | `tablet` | 3 | `tablet-night-runner-dryrun-20261031.md` |
 | `todo` | 3 | `todo-next-20261118.md` |
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
-| `aw86927` | 2 | `aw86927-series-20261027.md` |
 | `aw88461` | 2 | `aw88461-sashiko-review-20261201.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
 | `cloud` | 2 | `cloud-archive-20261203.md` |
@@ -151,6 +151,7 @@
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
 | `lanes` | 2 | `lanes-consolidated-20261101.md` |
+| `m` | 2 | `m-series-silence-r59-20261208.md` |
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
 | `mailctl` | 2 | `mailctl-search-fix-20261205.md` |
 | `mdss` | 2 | `mdss-v6-bot-triage-20261203.md` |
@@ -236,6 +237,7 @@
 | `g0` | 1 | `g0-fstype-zero-write-20261025.md` |
 | `g138` | 1 | `g138-breakpoint-attribution-20261208.md` |
 | `greetd` | 1 | `greetd-stop-verify-20261031.md` |
+| `h14` | 1 | `h14-reboot-persist-r59-20261208.md` |
 | `h15` | 1 | `h15-phosh-rotation-mr-scope-20261207.md` |
 | `h9` | 1 | `h9-qcom-61-freshness-r54-20261208.md` |
 | `handoff` | 1 | `handoff-20261203-round4.md` |
@@ -254,7 +256,6 @@
 | `libc` | 1 | `libc-musl-vs-glibc-20261011.md` |
 | `lockscreen` | 1 | `lockscreen-swipe-diag-20261129.md` |
 | `ltbox` | 1 | `ltbox-evaluation-20261118.md` |
-| `m` | 1 | `m-series-preserve-mask-prep-20261204.md` |
 | `m11` | 1 | `m11-pstore-state-probe-20261201.md` |
 | `m4c` | 1 | `m4c-loic-reply-draft-20261201.md` |
 | `m5` | 1 | `m5-dm-default-key-20261013.md` |
@@ -264,6 +265,7 @@
 | `misc` | 1 | `misc-20261117.md` |
 | `moonlight` | 1 | `moonlight-client-deploy-20261127.md` |
 | `motor` | 1 | `motor-haptics-vk127-20261017.md` |
+| `msg` | 1 | `msg-style-rules-r58-20261208.md` |
 | `mu` | 1 | `mu-memmap-20261115.md` |
 | `n2` | 1 | `n2-panel-replay-20261201.md` |
 | `n5` | 1 | `n5-gmu-dt-20261205.md` |
@@ -442,9 +444,10 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
-## `droidloom`（64）
+## `droidloom`（65）
 
 - `droidloom-100-assess-r52-20261208.md` — droidloom#100 评估（第五十二轮 lane B，2026-12-08）
+- `droidloom-issue-candidates-r59-20261208.md` — droidloom issue 候选（第五十九轮 lane C，2026-12-08，只读、零外发）
 - `droidloom-upstream-follow-r49-20261208.md` — droidloom 上游跟进 · 第四十九轮（2026-12-08，零设备、零外发）
 - `droidloom-61-promotion-batch1-20261206.md` — 61 转正评估 · 第一批（2026-12-06 第三十五轮）：audio / ime / camera(AE) / 持久性 3× —— 14/14 PASS，**已转正**
 - `droidloom-61-reboot-20261206.md` — droidloom 61 转正最后一条判据：主机重启后仍 ready（2026-12-06 第三十六轮）
@@ -635,8 +638,9 @@
 - `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
 - `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
 
-## `atl`（25）
+## `atl`（26）
 
+- `atl-368-review-r59-20261208.md` — ATL MR !368 评审回复（r59）：`LINKER_DIE_AT_RUNTIME` 取证 + B 路线维持 + 已回帖
 - `atl-capability-coverage-r49-20261208.md` — ATL 层能力覆盖面（2026-12-08，第四十九轮 lane B）——从 11 行能力表升级为带分母的覆盖面读数
 - `atl-coverage-rebaseline-r51-20261208.md` — ATL 覆盖面重基线（2026-12-08，第五十一轮 lane A）——修后夹具全语料 16 枚重跑
 - `atl-gl-noise-r50-20261208.md` — ATL GL 判据噪声单点修（2026-12-08，第五十轮 lane A）
@@ -1001,6 +1005,19 @@
 - `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
 - `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
 
+## `t84`（10）
+
+- `t84-guido-r59-fork-corrupt-20261208.md` — t84 / phosh !2018：guido 二次评审的处置起点 + fork 仓损坏恢复（r59 lane 中断）
+- `t84-guido-r59b-20261208.md` — t84 / phosh !2018：按 guidog 评审改出 `SENSOR_SUGGEST` 档（r59b）
+- `t84-mr-progress1-20261207.md` — T84 MR 进度（1/3）：`PhoshRotationSuggestion` 助手对象 + 单元测试（2026-12-07）
+- `t84-mr-progress2-20261207.md` — T84 MR 进度（2/3）：`rotation-manager.c` 接线 —— `suggested-transform` + 锁定时保 claim（2026-12-07）
+- `t84-mr-progress3-20261207.md` — T84 MR 进度（3/3）：旋转建议按钮层表面 + 几何单测（2026-12-07）
+- `t84-phosh-mr-2018-20261207.md` — T84 / phosh#1165 — 旋转建议按钮：完整 MR 已开（!2018）
+- `t84-phosh-1165-comment-20261201.md` — T84 phosh #1165 评论发帖实录 — 2026-12-01/03
+- `t84-rotate-button-ui-20261201.md` — T84 第二步：旋转建议按钮 UI（layer-shell 小圆钮）+ 位置几何机判
+- `t84-rotation-suggest-mvp-20261201.md` — T84 第一步：phosh 旋转意图状态机（suggested-transform）+ 机判脚本
+- `t84-t85-upstream-verdict-20261201.md` — T84/T85 上游判定：该不该发、发到哪（含查重）— 2026-12-01/03
+
 ## `b5`（9）
 
 - `b5-apss-wdt-static-review-20261126.md` — B5 APSS Watchdog 备料静态复核（2026-11-26）
@@ -1153,17 +1170,6 @@
 - `script-tidy-20261106.md` — 脚本 / 工具整理（2026-11-06 第四轮）
 - `script-audit-20261105.md` — 脚本工具审计与提速（2026-11-05）
 
-## `t84`（8）
-
-- `t84-mr-progress1-20261207.md` — T84 MR 进度（1/3）：`PhoshRotationSuggestion` 助手对象 + 单元测试（2026-12-07）
-- `t84-mr-progress2-20261207.md` — T84 MR 进度（2/3）：`rotation-manager.c` 接线 —— `suggested-transform` + 锁定时保 claim（2026-12-07）
-- `t84-mr-progress3-20261207.md` — T84 MR 进度（3/3）：旋转建议按钮层表面 + 几何单测（2026-12-07）
-- `t84-phosh-mr-2018-20261207.md` — T84 / phosh#1165 — 旋转建议按钮：完整 MR 已开（!2018）
-- `t84-phosh-1165-comment-20261201.md` — T84 phosh #1165 评论发帖实录 — 2026-12-01/03
-- `t84-rotate-button-ui-20261201.md` — T84 第二步：旋转建议按钮 UI（layer-shell 小圆钮）+ 位置几何机判
-- `t84-rotation-suggest-mvp-20261201.md` — T84 第一步：phosh 旋转意图状态机（suggested-transform）+ 机判脚本
-- `t84-t85-upstream-verdict-20261201.md` — T84/T85 上游判定：该不该发、发到哪（含查重）— 2026-12-01/03
-
 ## `wl2868c`（8）
 
 - `wl2868c-v10-landed-20261111.md` — wl2868c v10 落地 + 投递报告（2026-11-11）
@@ -1252,6 +1258,14 @@
 - `send-prep-three-series-20261202.md` — 三个待投上游系列的投递备料（SEND.sh + preflight + 待批准摘要）
 - `send-approval-gate-20261201.md` — 发信前二次核对闸门（send-approval）上线报告（2026-12-01）
 - `send-preflight-g5-20261201.md` — send-preflight 接入 G5 msg-style 风格门（2026-12-01）
+
+## `aw86927`（5）
+
+- `aw86927-v5-r1-trim-r59-20261208.md` — aw86927 v5 R1 注释压缩（r59 lane A）— 读数与证据
+- `aw86927-v5-segments-r58-20261208.md` — aw86927 v5 段落压缩（r58 lane A）— 读数与未闭合项
+- `aw86927-v5-send-prep-r59-20261208.md` — aw86927 v5 投前预检（r59，H18 已放行，卡频率门）
+- `aw86927-series-20261027.md` — U4：`aw86927` 固件波形能力 5 提交上游系列草案（2026-10-27）
+- `aw86927-series-v2-20261027.md` — aw86927 系列 v2（无固件路径）构建与门禁（2026-10-27 晚）
 
 ## `build`（5）
 
@@ -1708,11 +1722,6 @@
 - `apt-upgrade-applied-20261129.md` — 设备 apt 升级已执行（A 档「安全优先」推荐方案，2026-11-29 晚，父代理）
 - `apt-upgrade-feasibility-20261129.md` — 板子 apt upgrade 可行性（设备侧只读评估，2026-11-29）
 
-## `aw86927`（2）
-
-- `aw86927-series-20261027.md` — U4：`aw86927` 固件波形能力 5 提交上游系列草案（2026-10-27）
-- `aw86927-series-v2-20261027.md` — aw86927 系列 v2（无固件路径）构建与门禁（2026-10-27 晚）
-
 ## `aw88461`（2）
 
 - `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
@@ -1832,6 +1841,11 @@
 
 - `lanes-consolidated-20261101.md` — 2026-11-01 四 lane 收口 + 设备现状（整理件）
 - `lanes-20261027-verified.md` — 三条 lane 收口：编排者独立复核（2026-10-27，模型 `custom-nexavlinks-com/deepseek-v4.1-flash`）
+
+## `m`（2）
+
+- `m-series-silence-r59-20261208.md` — Research: M 系列静默天数现查 + 12-09 ping 稿数字核对（r59 lane D，2026-12-07）
+- `m-series-preserve-mask-prep-20261204.md` — M 系列 · arm-smmu preserve-mask 上游化备料（lane c，2026-12-04）
 
 ## `m8`（2）
 
@@ -2198,6 +2212,10 @@
 
 - `greetd-stop-verify-20261031.md` — greetd 关机卡死修复现状核对（2026-10-31）
 
+## `h14`（1）
+
+- `h14-reboot-persist-r59-20261208.md` — H14 上机：一次计划内重启验 G1-39 持久化面（第五十九轮 lane B）
+
 ## `h15`（1）
 
 - `h15-phosh-rotation-mr-scope-20261207.md` — H15 备料：phosh#1165「旋转建议」完整 MR 的实现范围与判据（2026-12-07，零外发）
@@ -2270,10 +2288,6 @@
 
 - `ltbox-evaluation-20261118.md` — LTBox 评估：校验逻辑能否抽成 CLI / 接 MCP（R5）
 
-## `m`（1）
-
-- `m-series-preserve-mask-prep-20261204.md` — M 系列 · arm-smmu preserve-mask 上游化备料（lane c，2026-12-04）
-
 ## `m11`（1）
 
 - `m11-pstore-state-probe-20261201.md` — M11 pstore `state=handled-elsewhere` 定因（probe，2026-11-30T14:1xZ 现查）
@@ -2309,6 +2323,10 @@
 ## `motor`（1）
 
 - `motor-haptics-vk127-20261017.md` — 马达（aw86927/aw86937 haptics）为何不工作 — vk127 上机诊断（2026-10-17）
+
+## `msg`（1）
+
+- `msg-style-rules-r58-20261208.md` — msg-style-check R1/R3/R5 规则化（r58 lane B）— 读数 + 一次真缺陷修复
 
 ## `mu`（1）
 
