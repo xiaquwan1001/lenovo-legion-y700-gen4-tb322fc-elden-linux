@@ -74,6 +74,20 @@ R4_SYM_RE = re.compile(
 R6_MIN_REPEAT = 2
 R6_MIN_LEN = 40       # 20 时误报：27 字符小节标签 / 81 字符 SPDX 头（r61 噪声统计）
 
+# r62 新增 warn 级规则（reports/konrad-lkml-style-r61-20261208.md §3；R7/R8/R9/R10）。
+# 只对**回复邮件**生效（`--reply` 模式）：commit message 与 reply 是两种文体。
+# 阈值全部来自 10,000 封 LKML（2026-12-04 04:55 .. 2026-12-08 03:33 UTC）人类消息分布：
+#   own-lines p50=7 / p75=12 / p90=22；greeting 开场 15%；meta 套话 4.6%；top-post 1.7%。
+REPLY_OWN_LINES_WARN = 12
+REPLY_OWN_LINES_HIGH = 22
+R8_GREET_RE = re.compile(
+    r"(?i)^\s*(hi|hello|hey|dear|greetings|good (morning|afternoon|evening))\b")
+R9_META_RE = re.compile(
+    r"(?i)(hope (this|that|it) (helps|is)|let me know|feel free|"
+    r"happy to (help|answer|clarify|do)|would you prefer|any (thoughts|feedback)|"
+    r"please (let me know|advise|confirm)|don'?t hesitate|just a (quick|gentle) (note|ping))")
+R9_META_LIMIT = 1     # 命中 >1 处才 warn（单词级巧合不判）
+
 SUBJECT_MAX = 75
 BODY_MAX_LINES = 20
 COVER_MAX_LINES = 30
@@ -429,6 +443,74 @@ def check_patch_file(path, generic_driver):
     return subject, body, findings
 
 
+# ---------------------------------------------------------------- reply 模式（r62）
+def reply_findings(path):
+    """回复邮件的 warn 检查（R7 长度 / R8 问候 / R9 meta 套话 / R10 顶部回复）。"""
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        text = fh.read()
+    lines = text.splitlines()
+    # 去掉 header 段（第一个空行之前）
+    for i, ln in enumerate(lines):
+        if not ln.strip():
+            lines = lines[i + 1:]
+            break
+    quote = [ln for ln in lines if ln.startswith(">")]
+    own = [ln for ln in lines if ln.strip() and not ln.startswith(">")]
+    # 去掉签名/trailer 段（"-- " 之后）
+    for i, ln in enumerate(own):
+        if ln.strip() == "--":
+            own = own[:i]
+            break
+    findings = []
+    n = len(own)
+    if n > REPLY_OWN_LINES_WARN:
+        lvl = "WARN(HIGH)" if n > REPLY_OWN_LINES_HIGH else "WARN"
+        findings.append((lvl, "R7 自有正文 %d 行 > %d（LKML 人类回复 p75=12 / p90=22）"
+                         % (n, REPLY_OWN_LINES_WARN)))
+    head = "\n".join(own[:2])
+    if R8_GREET_RE.search(head):
+        findings.append(("WARN", "R8 开头问候语（LKML 人类回复仅 15%% 以问候开场）"))
+    # 引号内出现套话 = 在举例/引用它，不算自己写；先剥掉 "..." 与 `...`。
+    spoken = re.sub(r'"[^"\n]*"|`[^`\n]*`', " ", " ".join(own))
+    hits = R9_META_RE.findall(spoken)
+    if len(hits) > R9_META_LIMIT:
+        findings.append(("WARN", "R9 meta/客套套话 %d 处（人类回复 4.6%%）：%s"
+                         % (len(hits), ", ".join(sorted({h[0] for h in hits})))))
+    # R10 顶部回复：全部自有正文都在第一段引用之前，且引用块在后面
+    first_q = next((i for i, ln in enumerate(lines) if ln.startswith(">")), None)
+    if quote and first_q is not None:
+        after = [ln for ln in lines[first_q:] if ln.strip() and not ln.startswith(">")]
+        if not after:
+            findings.append(("WARN", "R10 顶部回复（全文在引用之前；人类回复仅 1.7% 这样写，"
+                                     "应逐段交错引用）"))
+    print("== %s" % path)
+    print("   自有正文 %d 行 / 引用 %d 行" % (n, len(quote)))
+    if not findings:
+        print("   OK")
+    for lvl, msg in findings:
+        print("   %s: %s" % (lvl, msg))
+    return findings
+
+
+def run_reply(paths):
+    files = []
+    for p in paths:
+        if os.path.isdir(p):
+            files += [os.path.join(p, n) for n in sorted(os.listdir(p))
+                      if n.endswith((".txt", ".md", ".eml"))]
+        elif os.path.isfile(p):
+            files.append(p)
+    if not files:
+        print("no reply files found", file=sys.stderr)
+        return 2
+    any_warn = False
+    for p in files:
+        if reply_findings(p):
+            any_warn = True
+    print("VERDICT: %s" % ("WARN" if any_warn else "GREEN"))
+    return 2 if any_warn else 0
+
+
 def run(paths):
     any_red = any_warn = False
     patch_files = []
@@ -602,6 +684,20 @@ def selftest():
         + "@@ -20,1 +20,1 @@\n"
         + "+/* Split AUP and RUP commands, so the second block needs two writes. */\n"))
 
+    # ---- reply 模式（r62）：正/负对照 ----
+    reply_cases = []  # (desc, expect_warn, reply_text)
+    reply_cases.append(("reply POS 全命中", True,
+        "Hi Konrad,\n\nFair point.\n\n" + "\n".join("filler own line %d here." % i
+        for i in range(16)) + "\n\nHope this helps, let me know if you disagree.\n"
+        "\n> quoted parent line\n> another quoted line\n"))
+    reply_cases.append(("reply NEG 交错短回复", False,
+        "On Mon, X wrote:\n> quoted line\n\nAgreed, I will drop it.\n\n> more quote\n"
+        "\nDone in v3.\n"))
+    reply_cases.append(("reply POS 顶部回复", True,
+        "Short answer: yes.\n\n> quoted line one\n> quoted line two\n"))
+    reply_cases.append(("reply NEG 引用在前作答在后", False,
+        "> quoted line one\n\nYes.\n"))
+
     ok = True
     with tempfile.TemporaryDirectory() as td:
         for desc, expect, text in cases:
@@ -613,6 +709,17 @@ def selftest():
             if rc != expect:
                 ok = False
             print("selftest: %-16s expect=%d got=%d [%s]" % (desc, expect, rc, status))
+        for desc, expect_warn, text in reply_cases:
+            p = os.path.join(td, "reply.txt")
+            with open(p, "w", encoding="utf-8") as fh:
+                fh.write(text)
+            got = reply_findings(p)
+            got_warn = bool(got)
+            status = "ok" if got_warn == expect_warn else "FAIL"
+            if got_warn != expect_warn:
+                ok = False
+            print("selftest: %-22s expect_warn=%s got=%s [%s]"
+                  % (desc, expect_warn, got_warn, status))
     print("selftest:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
@@ -621,6 +728,11 @@ def main(argv):
     if "--selftest" in argv:
         return selftest()
     paths = [a for a in argv[1:] if not a.startswith("-")]
+    if "--reply" in argv:
+        if not paths:
+            print("用法: msg-style-check.py --reply <reply.txt|dir/>")
+            return 2
+        return run_reply(paths)
     if not paths:
         print(__doc__)
         return 2

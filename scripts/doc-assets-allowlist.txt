@@ -94,3 +94,4 @@ reports/mail-triage-20261121-night.md	2026-12-05 精简第二轮：日更序列�
 reports/comm-triage-20261123.md	历史轮次报告（墓碑 README 原文引用；该件当年未入库，2026-12-08 仓库重整 lane C B0 现查全仓 0 命中）
 reports/mail-triage-20261105.md	历史轮次报告（墓碑 README 原文引用；当年未入库，2026-12-08 现查全仓 0 命中）
 reports/mail-triage-20261030.md	历史轮次报告（墓碑 README 原文引用；当年未入库，2026-12-08 现查全仓 0 命中）
+scripts/send-mail-ustc.py	PITFALLS #871：该路径**故意**不存在（仓内多处历史文档带 scripts/ 前缀），真件 = ~/.local/bin/send-mail-ustc.py；2026-12-08 立
