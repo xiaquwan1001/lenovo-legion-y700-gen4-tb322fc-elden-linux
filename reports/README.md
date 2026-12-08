@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1303
+- 报告总数：1304
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -48,12 +48,12 @@
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `t83` | 8 | `t83-a-class-device-r60-20261208.md` |
+| `wcn7861` | 8 | `wcn7861-bt-v5-prep-20261208.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
-| `wcn7861` | 7 | `wcn7861-v5-prep-r53-20261208.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
 | `send` | 6 | `send-preflight-m8-r31-20261206.md` |
 | `aw86927` | 5 | `aw86927-v5-r1-trim-r59-20261208.md` |
@@ -1186,6 +1186,17 @@
 - `t83-fwgen-haptic-bdf-20261201.md` — T83 · A/G 类「真自造」两件：haptic 波形 + ath12k BDF 容器（2026-12-01，host 侧）
 - `t83-haptic-device-window-20261201.md` — T83 haptic 件的真实设备窗（2026-12-01）
 
+## `wcn7861`（8）
+
+- `wcn7861-bt-v5-prep-20261208.md` — WCN7861 BT v5 备料报告（2026-12-08，第 63 轮 lane E，**零外发**）
+- `wcn7861-v5-prep-r53-20261208.md` — WCN7861 v5 备料报告（第五十三轮 lane A，2026-12-08）
+- `wcn7861-reply-draft-r34-20261206.md` — WCN7861 BT 回复草稿（第 34 轮，2026-12-06，只读+起草，未外发）
+- `wcn7861-baud-evidence-20261205.md` — WCN7861 波特率取证（第十七轮 lane c，设备侧只读）
+- `wcn7861-bt-ci-20261205.md` — WCN7861 BT v2 —— linux-bluetooth CI（bluez.test.bot）结果判读（2026-12-05）
+- `wcn7861-bt-driver-20261205.md` — WCN7861 蓝牙驱动侧上游 consumer：现查 + 最小补丁 + 三门（第十五轮 lane e，只备料不投）
+- `wcn7861-v2-20261205.md` — WCN7861 Bluetooth v2 备料（第十七轮 lane b，2026-12-05）
+- `wcn7861-bt-binding-device-20261204.md` — wcn7861-bt binding：机械门 + 零写盘上机 + 邮件草稿（第十四轮 lane g）
+
 ## `wl2868c`（8）
 
 - `wl2868c-v10-landed-20261111.md` — wl2868c v10 落地 + 投递报告（2026-11-11）
@@ -1236,16 +1247,6 @@
 - `wayland-public-discussion-plan-20261203.md` — wayland 公开讨论投放方案（2026-12-03）
 - `wayland-sponsor-choice-20261203.md` — wayland-protocols sponsor 选谁：成员项目候选对比与建议（2026-12-03）
 - `wayland-protocols-issue-20261129.md` — wayland-protocols 讨论 issue 投递报备（2026-11-29）
-
-## `wcn7861`（7）
-
-- `wcn7861-v5-prep-r53-20261208.md` — WCN7861 v5 备料报告（第五十三轮 lane A，2026-12-08）
-- `wcn7861-reply-draft-r34-20261206.md` — WCN7861 BT 回复草稿（第 34 轮，2026-12-06，只读+起草，未外发）
-- `wcn7861-baud-evidence-20261205.md` — WCN7861 波特率取证（第十七轮 lane c，设备侧只读）
-- `wcn7861-bt-ci-20261205.md` — WCN7861 BT v2 —— linux-bluetooth CI（bluez.test.bot）结果判读（2026-12-05）
-- `wcn7861-bt-driver-20261205.md` — WCN7861 蓝牙驱动侧上游 consumer：现查 + 最小补丁 + 三门（第十五轮 lane e，只备料不投）
-- `wcn7861-v2-20261205.md` — WCN7861 Bluetooth v2 备料（第十七轮 lane b，2026-12-05）
-- `wcn7861-bt-binding-device-20261204.md` — wcn7861-bt binding：机械门 + 零写盘上机 + 邮件草稿（第十四轮 lane g）
 
 ## `dwc3`（6）
 
