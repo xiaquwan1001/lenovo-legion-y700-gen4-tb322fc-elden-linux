@@ -76,6 +76,6 @@ if [ -z "$LOOP_AT" ]; then snap; exit 0; fi
 echo "[$(date '+%T')] loop until $LOOP_AT every ${INTERVAL}s" | tee -a "$LOG"
 while :; do
   snap
-  now=$(date +%H%M); [ "$now" \>= "$(echo "$LOOP_AT" | tr -d ':')" ] && { echo "[$(date '+%T')] reached $LOOP_AT, stop" | tee -a "$LOG"; break; }
+  now=$(date +%H%M); cmp=$(echo "$LOOP_AT" | tr -d ':'); if [ "$now" -ge "$cmp" ]; then echo "[$(date '+%T')] reached $LOOP_AT, stop" | tee -a "$LOG"; break; fi
   sleep "$INTERVAL"
 done
