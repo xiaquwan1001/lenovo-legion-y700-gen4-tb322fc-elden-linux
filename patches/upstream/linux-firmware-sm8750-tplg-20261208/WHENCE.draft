@@ -1,0 +1,56 @@
+WHENCE draft — SM8750 / Lenovo Legion Y700 Gen4 AudioReach topology
+=================================================================
+Status: DRAFT. Not submitted. Licence decision pending (see LICENSE-ASSESSMENT.md).
+
+Where this goes
+---------------
+The file belongs in the *existing* upstream stanza
+
+    Driver: Qualcomm ASoC tplg Firmware          (WHENCE, ~line 10957 in main @ 2026-12-08)
+
+whose licence paragraph already reads, verbatim:
+
+    Licence: Redistributable. See LICENCE.linaro for details
+    SPDX-License-Identifier: BSD-3-Clause
+
+    Originates from https://github.com/linux-msm/audioreach-topology.git
+
+(that paragraph is shared by every qcom/*/*-tplg.bin entry, so no new licence
+file is needed; the file lives at LICENSES/LICENCE.linaro in the current tree).
+
+Lines to insert — alphabetically before the two existing qcom/sm8750 entries
+(`qcom/sm8750/SM8750-MTP-tplg.bin`, `qcom/sm8750/SM8750-QRD-tplg.bin`):
+
+    File: qcom/sm8750/LENOVO/TB322FC/audioreach-tplg.bin
+    Link: qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin -> LENOVO/TB322FC/audioreach-tplg.bin
+
+Rationale for the pair (matches the sc8280xp / x1e80100 / glymur precedents):
+  * the flat Link name is *not* free-form: the kernel composes
+    "qcom/%s/%s-tplg.bin" from card->driver_name and card->name
+    (sound/soc/qcom/qdsp6/topology.c: audioreach_tplg_init()), and on this board
+    /proc/asound/cards reads "0 [LenovoY700Gen4]: sm8750 - Lenovo-Y700-Gen4",
+    i.e. the kernel asks for exactly qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin;
+  * the nested path carries the vendor + machine model, same shape as
+    qcom/sc8280xp/LENOVO/21BX/audioreach-tplg.bin (X13s) and
+    qcom/x1e80100/LENOVO/83ED/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin.
+
+Precedent lines copied for reference (main @ 2026-12-08, verbatim):
+    File: qcom/glymur/LENOVO/22A8/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin
+    Link: qcom/glymur/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin -> LENOVO/22A8/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin
+    File: qcom/sc8280xp/LENOVO/21BX/audioreach-tplg.bin
+    Link: qcom/sc8280xp/SC8280XP-LENOVO-X13S-tplg.bin -> LENOVO/21BX/audioreach-tplg.bin
+
+Per-file version line (draft; the block-level "Version:/Info:" trailer of the
+Qualcomm stanza is bumped by whoever merges the batch, not by this file):
+    Version: built from audioreach-topology 993a17dcb672357998a463a73f120064d6c74f4f (2026-09-18)
+
+NOT claimed: that 993a17d corresponds to a released audioreach-topology tag.
+The clone used for the rebuild was shallow (`git describe` rc=128, no tag), so
+the commit id + date is all the evidence we have. If a tag is required by the
+maintainers, resolve it before sending -- do not invent "v1.0.x".
+
+Open naming question for the user: this is a tablet, so the Lenovo machine
+identifier is the model code TB322FC (no 4-char MTM such as 21BX/83ED exists).
+Two options, both consistent with the kernel path:
+    a) qcom/sm8750/LENOVO/TB322FC/audioreach-tplg.bin      (chosen above)
+    b) qcom/sm8750/LENOVO/Lenovo-Legion-Y700-Gen4/audioreach-tplg.bin
