@@ -65,6 +65,8 @@ rc=0。原始日志：`out/t82-r60/gate-20261208-090821.log`；gate 分轮日志
 | 根节点 `compatible: 'oneOf' conditional failed` + `failed to match ['lenovo,elden','qcom,sm8750']`（2） | arm/qcom.yaml：boards enum 加 lenovo,elden | 随板级支持系列把 lenovo,elden 写进 qcom.yaml |
 | gcc `power-domains [[36,0],[36,8]] too long`（1） | qcom,sm8750-gcc.yaml：minItems 1→2、加 MX PD | gcc 系列里放宽 maxItems（核对 MX PD 语义是否该上游） |
 | dwc3 `usb@a600000` 组：usb-psy-name type（1）、endpoint mux-state ×2、endpoint `mux-state/usb-role-switch unexpected`（1）、顶层 19 属性 `Unevaluated`（1），共 5 | snps,dwc3-common.yaml：本地加了 usb-psy-name/port-select-gpios/mux-state/usb-role-switch/hs-port；dr_mode/phys/snps 组上游 dwc3-common 有却被 `qcom,snps-dwc3.yaml` 顶层 `unevaluatedProperties: false` 拒 | 先上游讨论 dr_mode/phys/snps 组在 qcom,snps-dwc3 下被拒的机制（可能是 $ref/unevaluated 组合坑），再补 usb-psy-name 等本地新增四属性 |
+
+> **2026-12-08 r61 更新（lane G，`reports/t82-dwc3-upstream-r61-20261208.md`）**：上面这条「③ 5 条」已细化到**3 件事** —— 端点 `mux-state`/`usb-role-switch` + `port-select-gpios` = **改我们 DT**（在飞 dwc3-v17 的 `mux-controls` + `endpoint@0/@1` 形状，探针 F2：簇 19→1）；顶层 19 属性簇 = **机制连带**（其中 17 个上游早有声明，三种候选机制改法全部试错不成立）；`usb-psy-name` = **上游真缺**（`core.c` 在读、`v7.3.6-base` bindings 0 处声明），出件前置 = DT 先收口（台账 B16）。本轮不出件；本行原口径（③ 5 条）保留作历史。
 | `awinic,aw88461` fail-match ×2 | awinic,aw88395.yaml：enum 加 aw88461 + 条件 required | aw88461 随驱动系列补 compatible/属性 |
 | `awinic,aw86937` fail-match ×2 + ram-waveform-index type ×2 | awinic,aw86927.yaml：enum 加 aw86937 + firmware-name/awinic,ram-waveform-index | 同上随 haptic 驱动系列 |
 | q6apm `dais:iommus`/`iommus too long`（2） | qcom,q6apm-dai.yaml：maxItems 改 4 | 放宽 iommus maxItems（先核对 4 条 SID 是否都必要） |
