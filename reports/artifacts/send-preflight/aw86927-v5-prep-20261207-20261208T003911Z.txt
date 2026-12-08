@@ -1,0 +1,252 @@
+# send-preflight receipt
+series: aw86927-v5-prep-20261207
+date_utc: 20261208T003911Z
+baseline_tag: v7.3.6-base
+tree: /tmp/r59-pf-tree
+baseline_source: 显式 --tree /tmp/r59-pf-tree @ v7.3.6-base (41f5cbb1b03b66a9430460e6cedb9b998a722174)
+patches: 7
+  v5-0000-cover-letter.patch
+  v5-0001-Input-aw86927-fix-the-7-V-boost-reference-for-AW8693.patch
+  v5-0002-Input-aw86927-widen-the-AW86938-boost-mode-mask.patch
+  v5-0003-dt-bindings-input-awinic-aw86927-document-the-AW8693.patch
+  v5-0004-Input-aw86927-add-support-for-Awinic-AW86937.patch
+  v5-0005-Input-aw86927-handle-the-AW8693X-play-and-boost-regi.patch
+  v5-0006-Input-aw86927-stop-playback-over-suspend-close-and-s.patch
+
+--G1 mode: cumulative
+===== v5-0000-cover-letter.patch =====
+--G1 git apply --check
+[ok]   G1 跳过 cover letter（无 diff 体，不可 apply；不是缺陷）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/aw86927-v5-prep-20261207/v5-0000-cover-letter.patch --tree /tmp/r59-pf-tree
+== patch-claim-check: v5-0000-cover-letter.patch
+== pristine tree: /tmp/r59-pf-tree
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+[ok]   G3 跳过 cover letter（checkpatch 对无 diff 的邮件必报『not a unified-diff patch』）
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/aw86927-v5-prep-20261207/v5-0000-cover-letter.patch
+== patches/upstream/aw86927-v5-prep-20261207/v5-0000-cover-letter.patch
+   subject: Input: aw86927 - add AW86937 support and fix the AW8693x register layout
+   长度: 正文 22 行(不含 2 行 trailer) / 最长行 73 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v5-0001-Input-aw86927-fix-the-7-V-boost-reference-for-AW8693.patch =====
+--G1 git apply --check
+$ git -C /tmp/r59-pf-tree apply --check patches/upstream/aw86927-v5-prep-20261207/v5-0001-Input-aw86927-fix-the-7-V-boost-reference-for-AW8693.patch   # 累积（已应用 0 枚）
+[ok]   G1 applies clean on v7.3.6-base（累积第 1 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/aw86927-v5-prep-20261207/v5-0001-Input-aw86927-fix-the-7-V-boost-reference-for-AW8693.patch --tree /tmp/r59-pf-tree
+== patch-claim-check: v5-0001-Input-aw86927-fix-the-7-V-boost-reference-for-AW8693.patch
+== pristine tree: /tmp/r59-pf-tree
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/r59-pf-tree/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/aw86927-v5-prep-20261207/v5-0001-Input-aw86927-fix-the-7-V-boost-reference-for-AW8693.patch
+WARNING: Unknown commit id 'df53055c540f', maybe rebased or not pulled?
+#15: 
+Fixes: df53055c540f ("Input: aw86927 - add support for Awinic AW86938")
+
+total: 0 errors, 1 warnings, 0 checks, 8 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v5 1/6] Input: aw86927 - fix the 7 V boost reference for" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/aw86927-v5-prep-20261207/v5-0001-Input-aw86927-fix-the-7-V-boost-reference-for-AW8693.patch
+== patches/upstream/aw86927-v5-prep-20261207/v5-0001-Input-aw86927-fix-the-7-V-boost-reference-for-AW8693.patch
+   subject: Input: aw86927 - fix the 7 V boost reference for
+   长度: 正文 7 行(不含 3 行 trailer) / 最长行 73 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v5-0002-Input-aw86927-widen-the-AW86938-boost-mode-mask.patch =====
+--G1 git apply --check
+$ git -C /tmp/r59-pf-tree apply --check patches/upstream/aw86927-v5-prep-20261207/v5-0002-Input-aw86927-widen-the-AW86938-boost-mode-mask.patch   # 累积（已应用 1 枚）
+[ok]   G1 applies clean on v7.3.6-base（累积第 2 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/aw86927-v5-prep-20261207/v5-0002-Input-aw86927-widen-the-AW86938-boost-mode-mask.patch --tree /tmp/r59-pf-tree
+== patch-claim-check: v5-0002-Input-aw86927-widen-the-AW86938-boost-mode-mask.patch
+== pristine tree: /tmp/r59-pf-tree
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/r59-pf-tree/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/aw86927-v5-prep-20261207/v5-0002-Input-aw86927-widen-the-AW86938-boost-mode-mask.patch
+WARNING: Unknown commit id 'df53055c540f', maybe rebased or not pulled?
+#13: 
+Fixes: df53055c540f ("Input: aw86927 - add support for Awinic AW86938")
+
+total: 0 errors, 1 warnings, 0 checks, 8 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v5 2/6] Input: aw86927 - widen the AW86938 boost mode mask" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/aw86927-v5-prep-20261207/v5-0002-Input-aw86927-widen-the-AW86938-boost-mode-mask.patch
+== patches/upstream/aw86927-v5-prep-20261207/v5-0002-Input-aw86927-widen-the-AW86938-boost-mode-mask.patch
+   subject: Input: aw86927 - widen the AW86938 boost mode mask
+   长度: 正文 6 行(不含 3 行 trailer) / 最长行 73 列 / 1 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v5-0003-dt-bindings-input-awinic-aw86927-document-the-AW8693.patch =====
+--G1 git apply --check
+$ git -C /tmp/r59-pf-tree apply --check patches/upstream/aw86927-v5-prep-20261207/v5-0003-dt-bindings-input-awinic-aw86927-document-the-AW8693.patch   # 累积（已应用 2 枚）
+[ok]   G1 applies clean on v7.3.6-base（累积第 3 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/aw86927-v5-prep-20261207/v5-0003-dt-bindings-input-awinic-aw86927-document-the-AW8693.patch --tree /tmp/r59-pf-tree
+== patch-claim-check: v5-0003-dt-bindings-input-awinic-aw86927-document-the-AW8693.patch
+== pristine tree: /tmp/r59-pf-tree
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/r59-pf-tree/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/aw86927-v5-prep-20261207/v5-0003-dt-bindings-input-awinic-aw86927-document-the-AW8693.patch
+total: 0 errors, 0 warnings, 0 checks, 7 lines checked
+
+"[PATCH v5 3/6] dt-bindings: input: awinic,aw86927: document the" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/aw86927-v5-prep-20261207/v5-0003-dt-bindings-input-awinic-aw86927-document-the-AW8693.patch
+== patches/upstream/aw86927-v5-prep-20261207/v5-0003-dt-bindings-input-awinic-aw86927-document-the-AW8693.patch
+   subject: dt-bindings: input: awinic,aw86927: document the
+   长度: 正文 5 行(不含 3 行 trailer) / 最长行 73 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v5-0004-Input-aw86927-add-support-for-Awinic-AW86937.patch =====
+--G1 git apply --check
+$ git -C /tmp/r59-pf-tree apply --check patches/upstream/aw86927-v5-prep-20261207/v5-0004-Input-aw86927-add-support-for-Awinic-AW86937.patch   # 累积（已应用 3 枚）
+[ok]   G1 applies clean on v7.3.6-base（累积第 4 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/aw86927-v5-prep-20261207/v5-0004-Input-aw86927-add-support-for-Awinic-AW86937.patch --tree /tmp/r59-pf-tree
+== patch-claim-check: v5-0004-Input-aw86927-add-support-for-Awinic-AW86937.patch
+== pristine tree: /tmp/r59-pf-tree
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/r59-pf-tree/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/aw86927-v5-prep-20261207/v5-0004-Input-aw86927-add-support-for-Awinic-AW86937.patch
+total: 0 errors, 0 warnings, 0 checks, 30 lines checked
+
+"[PATCH v5 4/6] Input: aw86927 - add support for Awinic AW86937" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/aw86927-v5-prep-20261207/v5-0004-Input-aw86927-add-support-for-Awinic-AW86937.patch
+== patches/upstream/aw86927-v5-prep-20261207/v5-0004-Input-aw86927-add-support-for-Awinic-AW86937.patch
+   subject: Input: aw86927 - add support for Awinic AW86937
+   长度: 正文 4 行(不含 3 行 trailer) / 最长行 74 列 / 1 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v5-0005-Input-aw86927-handle-the-AW8693X-play-and-boost-regi.patch =====
+--G1 git apply --check
+$ git -C /tmp/r59-pf-tree apply --check patches/upstream/aw86927-v5-prep-20261207/v5-0005-Input-aw86927-handle-the-AW8693X-play-and-boost-regi.patch   # 累积（已应用 4 枚）
+[ok]   G1 applies clean on v7.3.6-base（累积第 5 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/aw86927-v5-prep-20261207/v5-0005-Input-aw86927-handle-the-AW8693X-play-and-boost-regi.patch --tree /tmp/r59-pf-tree
+== patch-claim-check: v5-0005-Input-aw86927-handle-the-AW8693X-play-and-boost-regi.patch
+== pristine tree: /tmp/r59-pf-tree
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/r59-pf-tree/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/aw86927-v5-prep-20261207/v5-0005-Input-aw86927-handle-the-AW8693X-play-and-boost-regi.patch
+total: 0 errors, 0 warnings, 0 checks, 96 lines checked
+
+"[PATCH v5 5/6] Input: aw86927 - handle the AW8693X play and boost register layout" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/aw86927-v5-prep-20261207/v5-0005-Input-aw86927-handle-the-AW8693X-play-and-boost-regi.patch
+== patches/upstream/aw86927-v5-prep-20261207/v5-0005-Input-aw86927-handle-the-AW8693X-play-and-boost-regi.patch
+   subject: Input: aw86927 - handle the AW8693X play and boost register layout
+   长度: 正文 14 行(不含 3 行 trailer) / 最长行 71 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v5-0006-Input-aw86927-stop-playback-over-suspend-close-and-s.patch =====
+--G1 git apply --check
+$ git -C /tmp/r59-pf-tree apply --check patches/upstream/aw86927-v5-prep-20261207/v5-0006-Input-aw86927-stop-playback-over-suspend-close-and-s.patch   # 累积（已应用 5 枚）
+[ok]   G1 applies clean on v7.3.6-base（累积第 6 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/aw86927-v5-prep-20261207/v5-0006-Input-aw86927-stop-playback-over-suspend-close-and-s.patch --tree /tmp/r59-pf-tree
+== patch-claim-check: v5-0006-Input-aw86927-stop-playback-over-suspend-close-and-s.patch
+== pristine tree: /tmp/r59-pf-tree
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/r59-pf-tree/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/aw86927-v5-prep-20261207/v5-0006-Input-aw86927-stop-playback-over-suspend-close-and-s.patch
+total: 0 errors, 0 warnings, 0 checks, 200 lines checked
+
+"[PATCH v5 6/6] Input: aw86927 - stop playback over suspend, close and shutdown" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/aw86927-v5-prep-20261207/v5-0006-Input-aw86927-stop-playback-over-suspend-close-and-s.patch
+== patches/upstream/aw86927-v5-prep-20261207/v5-0006-Input-aw86927-stop-playback-over-suspend-close-and-s.patch
+   subject: Input: aw86927 - stop playback over suspend, close and shutdown
+   长度: 正文 14 行(不含 2 行 trailer) / 最长行 73 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+[ok]   G1 外部 tree 回退完成（6 个路径已 checkout 回 pristine）
+===== G4 mail-rcpt-check =====
+$ python3 scripts/mail-rcpt-check.py --from-send-sh patches/upstream/aw86927-v5-prep-20261207/SEND.sh
+OK        dmitry.torokhov@gmail.com                     250  gmail-smtp-in.l.google.com | 2.1.5 OK 41be03b00d2f7-ce123858363si19965062a12.355 - gsmtp
+UNKNOWN   robh@kernel.org                               554  smtp1.kernel.org | 5.7.1 Service unavailable; Client host [183.163.30.108] blocked using zen.spamhaus.org; Li
+UNKNOWN   krzk+dt@kernel.org                            554  smtp1.kernel.org | 5.7.1 Service unavailable; Client host [183.163.30.108] blocked using zen.spamhaus.org; Li
+UNKNOWN   conor+dt@kernel.org                           -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+UNKNOWN   devicetree@vger.kernel.org                    554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [183.163.30.108] blocked using zen.spamhaus.org; Li
+UNKNOWN   linux-input@vger.kernel.org                   554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [183.163.30.108] blocked using zen.spamhaus.org; Li
+UNKNOWN   linux-kernel@vger.kernel.org                  554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [183.163.30.108] blocked using zen.spamhaus.org; Li
+OK        zeknes0202@163.com                            250  163mx01.mxmail.netease.com | Mail OK
+OK        26rote@gmail.com                              250  gmail-smtp-in.l.google.com | 2.1.5 OK d2e1a72fcca58-8e1e29af5e0si9070510b3a.0 - gsmtp
+== 9 个收件人：OK=3 REJECTED=0 UNKNOWN=6（黑名单 1 条，其中命中 0）==
+   注意：UNKNOWN 不是判据（可能 greylist/网络/代理），别据此改名单。
+[ok]   G4 rcpt check 无 REJECTED
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/aw86927-v5-prep-20261207
+== 系列 aw86927-v5-prep-20261207：SEND.sh = patches/upstream/aw86927-v5-prep-20261207/SEND.sh
+== 列表收件人 3 个：devicetree@vger.kernel.org, linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+[ok]   devicetree@vger.kernel.org                 lore        confirmed  since 2026-11-17
+[ok]   linux-input@vger.kernel.org                lore        confirmed  since 2026-11-17
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：3/3 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G8 send-rate（每域/每列表/每系列族 每天 ≤1 次）=====
+$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+backfill: 新事件 2，跳过 5，台账 /home/xuqianhui/y700-elden/versions/send-log.tsv（dry-run，--write 才落盘）
+  + 2026-12-06T14:04:40Z  elden-dts-v10-delta-20261205  keys=devicetree@vger.kernel.org,family:elden-dts,kernel.org,linux-arm-msm@vger.kernel.org,linux-kernel@vger.kernel.org  n_msg=2
+  + 2026-12-05T01:59:45Z  wcn7861-bt-driver-20261205  keys=devicetree@vger.kernel.org,family:wcn7861-bt-driver,gmail.com,holtmann.org,kernel.org,linux-arm-msm@vger.kernel.org,linux-bluetooth@vger.kernel.org,linux-kernel@vger.kernel.org  n_msg=1
+$ python3 scripts/send-rate.py --check --from-send-sh patches/upstream/aw86927-v5-prep-20261207/SEND.sh
+send-rate: 判定日 2026-12-08（UTC）· 上限 1 次/天 · 收件人 9 个 · 键 7 个
+  163.com                                    clear        
+  devicetree@vger.kernel.org                 clear        
+  family:aw86927                             clear        
+  gmail.com                                  clear        
+  kernel.org                                 clear        
+  linux-input@vger.kernel.org                clear        
+  linux-kernel@vger.kernel.org               clear        
+[ok]   G8 频率键今日均未用满（可发）
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 182fc7ab40de9e73f26e50bb8bb46da6b7655f92f6d48adf1a700504e3ab3274
+PREFLIGHT_OK aw86927-v5-prep-20261207 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/aw86927-v5-prep-20261207-20261208T003911Z.txt 20261208T003911Z 182fc7ab40de9e73f26e50bb8bb46da6b7655f92f6d48adf1a700504e3ab3274
