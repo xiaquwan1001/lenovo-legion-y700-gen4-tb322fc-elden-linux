@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1312
+- 报告总数：1317
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -14,7 +14,7 @@
 | `droidloom` | 65 | `droidloom-100-assess-r52-20261208.md` |
 | `upstream` | 55 | `upstream-batch-20261209-20261205.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
-| `t82` | 31 | `t82-dt-diffset-attribution-r60-20261208.md` |
+| `t82` | 32 | `t82-d07-dt-fallback-20261208.md` |
 | `atl` | 26 | `atl-368-review-r59-20261208.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `limbus` | 23 | `limbus-appsealing-static-r49-20261208.md` |
@@ -86,6 +86,7 @@
 | `session` | 4 | `session-progress-audit-20261202.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
 | `t101` | 4 | `t101-debug-img-20261204.md` |
+| `tmp` | 4 | `tmp-cleanup-20261208.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
 | `apk` | 3 | `apk-roundtrip-device-20261203.md` |
@@ -330,9 +331,9 @@
 | `tf` | 1 | `tf-g16-retest-20261026.md` |
 | `thermal` | 1 | `thermal-baseline-20261125.md` |
 | `tidy` | 1 | `tidy-audit-20261110.md` |
-| `tmp` | 1 | `tmp-forensics-20261125.md` |
 | `tooling` | 1 | `tooling-hang-investigation-20261109.md` |
 | `touch` | 1 | `touch-input-infrastructure-survey-20261201.md` |
+| `tree` | 1 | `tree-lease-impl-20261208.md` |
 | `triage` | 1 | `triage-20261202.md` |
 | `trim` | 1 | `trim-20261205.md` |
 | `trim2` | 1 | `trim2-20261205.md` |
@@ -607,8 +608,9 @@
 - `q28-dossier-B-mail-external.md` — Q28 类现象 — 邮件与外部资料档（B 卷）
 - `q28-dossier-C-device-evidence.md` — Q28 dossier-C —— 设备实测证据（watchdog 日志 / journal 全 boot / dmesg / sysfs）
 
-## `t82`（31）
+## `t82`（32）
 
+- `t82-d07-dt-fallback-20261208.md` — D07（`serial@898000/bluetooth`, `qcom,wcn7861-bt`）本机验证：binding 半 + 板 DTS fallback 对
 - `t82-dt-diffset-attribution-r60-20261208.md` — T82 纯上游 DT schema 差集归因（第六十轮 lane E，2026-12-08）
 - `t82-dwc3-upstream-r61-20261208.md` — T82 dwc3 五条纯上游差集的上游化备料（第六十一轮 lane G，2026-12-08）
 - `t82-d07-prep-r36-20261206.md` — D07（`qcom,wcn7861-bt`）判定：**由在飞 v4 承载，不新开系列** + 四变体实测（R36，零外发）
@@ -1492,6 +1494,13 @@
 - `t101-lts72-qmpphy-gap-20261204.md` — T101 lane A：`phy@88e8000`（QMP USB3/DP combo）在 7.2.15 树上「不 match」—— **否证**
 - `t101-dsc-device-20261203.md` — T101 DSC all-slices backport 上机：竖带消失（人眼 PASS）
 - `t101-payload-kconfig-gate-20261203.md` — T101：payload 拷进树的 `.c` 有没有人编译它 —— 检测器口径与 §44 门接线（2026-12-03）
+
+## `tmp`（4）
+
+- `tmp-cleanup-20261208.md` — /tmp 陈旧内核树清理（lane H，2026-12-08）
+- `tmp-cleanup-k-20261208.md` — /tmp 第二轮回收（lane K，2026-12-08）
+- `tmp-tree-policy-20261208.md` — /tmp 内核树生命周期策略（lane I：只评估与提议，不改代码）
+- `tmp-forensics-20261125.md` — /tmp 大件归属取证（只读取证 lane）— 2026-11-25
 
 ## `主机侧`（4）
 
@@ -2603,10 +2612,6 @@
 
 - `tidy-audit-20261110.md` — 项目整理核对报告（2026-11-10，只读盘点）
 
-## `tmp`（1）
-
-- `tmp-forensics-20261125.md` — /tmp 大件归属取证（只读取证 lane）— 2026-11-25
-
 ## `tooling`（1）
 
 - `tooling-hang-investigation-20261109.md` — 工具挂死调查：ssh+fastboot 复合命令整条挂住、timeout 失效（2026-11-09）
@@ -2614,6 +2619,10 @@
 ## `touch`（1）
 
 - `touch-input-infrastructure-survey-20261201.md` — 深度调研：为触屏而生的协议 / 框架 / 意图基础设施全景（Linux 移动端缺的基础设施层）
+
+## `tree`（1）
+
+- `tree-lease-impl-20261208.md` — 内核树 lease/地契落地（lane J）——实现与验收
 
 ## `triage`（1）
 
