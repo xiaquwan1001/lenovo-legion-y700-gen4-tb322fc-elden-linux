@@ -55,6 +55,8 @@ snap() {
     echo "## 3. 已确认结论（人工摘录，断电前最后一次更新）"
     echo
     echo "- **lane c 完成**：stevia #57 = 评论稿 \`patches-userland/stevia-059-20261129/r65-issue57-comment.md\`（1185 字符/20 行，查重 13 URL，无重复劳动）；layout/0006 **不投**（#127 已被我方关闭、第 2 段在 main 上 apply 失败；0007 保持本机）。"
+    echo "- **lane f 代码取证（已完成，补丁未出）**：树 `/tmp/up-pristine-736`（7.3.6 `41f5cbb1b`）。`mac.c:197` phymodes 表 / `mac.c:11242` `ath12k_mac_check_down_grade_phy_mode()` / `mac.c:11254` `if (mode < MODE_11BE_EHT20) return mode;` / `mac.c:11256-11265` 唯一判据是**本机** `eht_cap->has_eht` / `mac.c:11269+` 降级只到 HE（无 VHT 分支）/ `mac.c:11400` `arg.mode = ath12k_phymodes[band][width]` / `mac.c:11401` 唯一改写点。⇒ STA 侧起点恒 EHT、与 BSS 能力无关（与 §15.3 固件 mode 0x1a/0x19/0x18 对上）。**未做**：时序结论（vdev_start 时 `link_conf->he_support` 可否用）、上游是否已修、补丁、编译、上机判据——明天从 `reports/ath12k-vht-only-r65-*.md`（若存在）+ `/tmp/up-pristine-736` 续。"
+    echo "- **lane f 待办**：① 查 `ath12k_mac_vdev_start`/`assign_vif_chanctx` 的 bss_conf 时序；② lore/上游 grep 是否已修；③ 补丁草案 + 单对象编译；④ A/B 上机判据；⑤ 用户侧旁路验证（另一客户端连同一 P40 5G）。"
     echo "- **WiFi 5 GHz**：判客户端固件/驱动侧；首要嫌疑 = ath12k phymode 只做 EHT→HE、不按 BSS 降到 VHT；lane f 正在取证 + 出补丁草案。"
     echo "- 本批全部禁止面：不 commit(L0 统一)/不外发/不碰设备 —— 快照提交是唯一例外。"
     echo
