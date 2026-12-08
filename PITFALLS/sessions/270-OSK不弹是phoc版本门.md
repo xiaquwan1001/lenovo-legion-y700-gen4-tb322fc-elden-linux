@@ -37,6 +37,10 @@ handle_text_input_enable (...)
   只剩 `handle_text_input_show_input_panel()` 一条 activate 路径。
 - 现实后果：**GTK 从不发 `show_input_panel`** ⇒ 在 phoc 上「聚焦即弹键盘」对 GTK 应用结构性不成立，
   与 `fcitx5`/`stevia`/`wvkbd` 都无关。
+- ★**2026-12-08 更正上面那句机制**：「phoc 广告 v2 ⇒ 每个客户端都是 v2」是**错的** —— 对象版本 = **客户端自己 bind 的版本**。
+  设备实测（`out/g-e3a-disambig-20261208/`）：GTK3 3.24 客户端 `bind(…, 1)` ⇒ 走 `enable`→`activate_osk`，OSK `Visible=true`；
+  GTK4（`zenity 4.2.2`）`bind(…, 2)` ⇒ 被门挡掉（连 `done` 都没有），点一下输入框才弹。
+  ⇒ 这条坑**只对 v2 客户端成立**（GTK4/WebKitGTK 系），GTK3 一直是好的；2026-12-06 那份「GTK3 bind 2」是 GTK4 样本被贴错标签。
 - 这也解释了为什么 2026-10-20 那一版能弹：当时的 `elden-ime-focusd` 是**直接调 `sm.puri.OSK0.SetVisible(true)`**，
   绕开了这条协议链（不是 `activate` 生效）。
 

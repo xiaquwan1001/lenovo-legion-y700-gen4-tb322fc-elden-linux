@@ -129,4 +129,9 @@
 ---
 
 
-> **G-E3a 2026-12-08 研究结论（`reports/g-e3a-gtk3-text-input-upstream-20261208.md`）**：GTK3 **调不了** `show_input_panel()`（上游 GTK3 把 `zwp_text_input_manager_v3` 硬编码绑 v1，`imwayland.c:743-744`；而该 request 是 `since=2`）；协议层 **不必须**发 `activate`（`text-input-unstable-v3.xml:518-526` 只说 hints 可忽略）；phoc 两条路径都在（`src/input-method-relay.c` `handle_text_input_enable()` / `handle_text_input_show_input_panel()`），`activate` 被「客户端版本 ≥2」门挡住（门由上游 `832125ad` 引入）⇒ **本机用已有 1-hunk 补丁 `patches/phoc-osk-versiongate-20261111/` 收口**，无「升包即好」路径。⚠ 同时推翻两处旧前提：① 2026-12-06 报告把 `zenity --entry` 当 GTK3（zenity 4.x = GTK4）；② `PITFALLS #615`「每客户端都是 v2」不成立（对象版本 = 客户端 bind 版本）。**待一条设备侧 30 s 消歧命令**（`zenity --version` + `WAYLAND_DEBUG=1 zenity --entry | grep text_input_manager_v3` + `gtk3-demo` 对照）才能结这项。
+> **G-E3a 2026-12-08 研究结论（`reports/g-e3a-gtk3-text-input-upstream-20261208.md`）**：GTK3 **调不了** `show_input_panel()`（上游 GTK3 把 `zwp_text_input_manager_v3` 硬编码绑 v1，`imwayland.c:743-744`；而该 request 是 `since=2`）；协议层 **不必须**发 `activate`（`text-input-unstable-v3.xml:518-526` 只说 hints 可忽略）；phoc 两条路径都在（`src/input-method-relay.c` `handle_text_input_enable()` / `handle_text_input_show_input_panel()`），`activate` 被「客户端版本 ≥2」门挡住（门由上游 `832125ad` 引入）⇒ **本机用已有 1-hunk 补丁 `patches/phoc-osk-versiongate-20261111/` 收口**，无「升包即好」路径。⚠ 同时推翻两处旧前提：① 2026-12-06 报告把 `zenity --entry` 当 GTK3（zenity 4.x = GTK4）；② `PITFALLS #615`「每客户端都是 v2」不成立（对象版本 = 客户端 bind 版本）。**★2026-12-08 设备侧已消歧（`out/g-e3a-disambig-20261208/`，探针 `tools/ime-bind-version-probe.py`）**：
+GTK3 3.24 绑 **v1** ⇒ `enable` 即 `activate_osk`，OSK `Visible=true`（**GTK3 本来就没坏**）；
+GTK4（`zenity 4.2.2`）绑 **v2** ⇒ 被版本门挡掉（无 `done`），点一下输入框才弹 ⇒ **受影响的是 GTK4 这一侧**，
+「GTK3 发不出 show_input_panel ⇒ 是缺口」撤掉；`PITFALLS #615` 的「每个客户端都是 v2」同轮更正。
+**余** = 把 `patches/phoc-osk-versiongate-20261111/` 补进 0.59 构建链并上机（在役 T98 件 `82c0c595…` 不含它），
+上机判据 = 同一 A/B（`sm.puri.OSK0 Visible`）+ GTK3 探针 / zenity / foot 三窗不双弹。
