@@ -45,8 +45,20 @@
 # 退出码: 0 全绿; 1 有 FAIL; 2 环境不满足（树/补丁缺失、worktree 建不出来）。
 set -u
 
+# pre-commit hook 会导出 GIT_DIR/GIT_INDEX_FILE 等（PITFALLS #874）：本脚本只在显式 -C/路径上工作，
+# 继承 hook 环境会让 `worktree add` 拿父仓的 index 而建不出树 ⇒ 入口处一律剥掉。
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY \
+      GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_PREFIX GIT_QUARANTINE_PATH
+
+SELF="$(readlink -f "$0")"
 PRISTINE_SRC=/home/xuqianhui/elden-cache/src/geekidos-linux
-DEFAULT_TREE=/tmp/patch-claim-check-pristine
+# 长期单例（tree-lease `--ttl 0`）：pristine 树按 tag 跨轮复用、不参与自动回收。
+# 旧路径 /tmp/patch-claim-check-pristine 仍然可用（PATCH_CLAIM_TREE 覆盖）。
+TREE_LEASE="${PATCH_CLAIM_LEASE:-$(dirname "$SELF")/tree-lease.sh}"
+TREES_ROOT="${PATCH_CLAIM_TREES_ROOT:-${TREE_LEASE_ROOT:-$HOME/elden-cache/trees}}"
+ACTIVE_DIR="$TREES_ROOT/active"
+DEFAULT_TREE="${PATCH_CLAIM_TREE:-$ACTIVE_DIR/patch-claim-pristine}"
+LEASE_TTL="${PATCH_CLAIM_TREE_TTL:-0}"
 PRISTINE_TAGS="v7.3.6-base v7.3.6"
 
 PATCH=""
@@ -81,15 +93,44 @@ say() { echo "$*"; }
 pass() { say "[ok]   $*"; }
 fail_line() { say "[FAIL] $*"; fail=1; }
 
+active_tag() { # $1 = 树路径 → 若它就在 $ACTIVE_DIR/<tag> 下则打印 tag（否则 rc=1）
+  local p="$1" t
+  case "$p" in "$ACTIVE_DIR"/*) ;; *) return 1 ;; esac
+  t="${p#"$ACTIVE_DIR"/}"
+  case "$t" in */*|"") return 1 ;; esac
+  printf '%s' "$t"
+}
+
+lease_renew() { # 树已在 ⇒ 有租约就续（心跳）；没租约只提示，不凭空造（tree-lease 没有 adopt）
+  local tag
+  tag=$(active_tag "$DEFAULT_TREE") || return 0
+  if [ -e "$TREES_ROOT/.leases/$tag.lease" ]; then
+    TREE_LEASE_ROOT="$TREES_ROOT" "$TREE_LEASE" renew "$tag" >/dev/null 2>&1 || true
+  else
+    echo "patch-claim-check: 提示：$DEFAULT_TREE 在 active/ 但没有 lease 登记（tree-lease list 会报 unregistered）；删掉它重跑或手工 tree-lease take 补登记" >&2
+  fi
+  return 0
+}
+
 resolve_tree() {
   # $1 = 期望的树目录（可能为空）→ echo 解析后的 pristine 目录，失败返回非 0
   if [ -n "$1" ]; then
     [ -d "$1" ] || { echo "tree not a directory: $1" >&2; return 2; }
     echo "$1"; return 0
   fi
-  if [ -d "$DEFAULT_TREE" ]; then echo "$DEFAULT_TREE"; return 0; fi
+  if [ -d "$DEFAULT_TREE" ]; then lease_renew; echo "$DEFAULT_TREE"; return 0; fi
+  local tag wt_tag
   for tag in $PRISTINE_TAGS; do
     if git -C "$PRISTINE_SRC" rev-parse -q --verify "$tag" >/dev/null 2>&1; then
+      if wt_tag=$(active_tag "$DEFAULT_TREE"); then
+        mkdir -p "$ACTIVE_DIR"
+        if TREE_LEASE_ROOT="$TREES_ROOT" "$TREE_LEASE" take "y700-elden:patch-claim-check" "$wt_tag" \
+             --base "$PRISTINE_SRC" --sha "$tag" --ttl "$LEASE_TTL" >/dev/null 2>&1; then
+          echo "$DEFAULT_TREE"; return 0
+        fi
+        continue
+      fi
+      # 兼容：PATCH_CLAIM_TREE 指到 active/ 之外（如旧的 /tmp 路径）⇒ 老路建树，不登记
       mkdir -p "$(dirname "$DEFAULT_TREE")"
       if git -C "$PRISTINE_SRC" worktree add --detach "$DEFAULT_TREE" "$tag" >/dev/null 2>&1; then
         echo "$DEFAULT_TREE"; return 0

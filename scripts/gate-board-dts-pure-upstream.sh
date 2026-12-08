@@ -62,14 +62,20 @@
 #
 # 环境变量（自检/调用方用，正常使用不需设）:
 #   GATE_PURE_TAG=<tag>           基线 tag，默认 v7.3.6-base（本树里 pristine linux-7.3.6 的标记名）
-#   GATE_PURE_WT_ROOT=<dir>       worktree/obj/日志根，默认 /tmp/gtboard（日志目录恒留）
+#   GATE_PURE_WT_ROOT=<dir>       worktree 根，默认 ~/elden-cache/trees/active（= active/ 时接 tree-lease 登记）
+#   GATE_PURE_WORK_ROOT=<dir>     obj/日志根，默认 ~/elden-cache/trees/gate-pure（日志目录恒留）
 #   GATE_PURE_TSV=<file>          基线账本路径，默认 <repo>/versions/dt-pure-upstream-baseline.tsv
 #   GATE_PURE_WHITELIST=<file>    白名单路径，默认 <repo>/versions/dt-local-binding-whitelist.tsv
 #   GATE_PURE_INJECT_BROKEN_DTS=1 只给 --self-test 用：往板 DTS 的 gpio-keys 节点插一个未声明属性
 #
-# 约束: 不联网；不改被检树（只在 /tmp 下建 worktree）；不 commit；写盘 = 上述 /tmp 目录 + TSV。
+# 约束: 不联网；不改被检树（只在 ~/elden-cache/trees 下建 worktree）；不 commit；写盘 = 上述目录 + TSV。
 
 set -eu
+
+# pre-commit hook 会导出 GIT_DIR/GIT_INDEX_FILE 等（PITFALLS #874）：本脚本只在显式 -C/路径上工作，
+# 继承 hook 环境会让 `worktree add` 拿父仓的 index 而建不出树 ⇒ 入口处一律剥掉。
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY \
+      GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_PREFIX GIT_QUARANTINE_PATH
 
 SELF="$(readlink -f "$0")"
 ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
@@ -78,7 +84,15 @@ TREE_DEFAULT="$ROOT/build/replay-20261129/pristine-7.3.6"
 KERNEL_BASE_TAG="${GATE_PURE_TAG:-v7.3.6-base}"
 BOARD_DTB=qcom/sm8750-lenovo-elden.dtb
 CROSS=aarch64-linux-gnu-
-WT_ROOT="${GATE_PURE_WT_ROOT:-/tmp/gtboard}"
+TREES_ROOT="${TREE_LEASE_ROOT:-$HOME/elden-cache/trees}"
+ACTIVE_DIR="$TREES_ROOT/active"
+WT_ROOT="${GATE_PURE_WT_ROOT:-$ACTIVE_DIR}"              # 树根（默认 active/，接 tree-lease）
+WORK_ROOT="${GATE_PURE_WORK_ROOT:-$TREES_ROOT/gate-pure}" # obj/日志（不是 worktree，不占 active/）
+# tree-lease：树根 = active/ 时建树/收尾都走租约（owner=y700-elden:gate-board-dts-pure）。
+# TTL 0 = 不自动回收（--keep 的缓存树跨轮复用）；不 keep 时 cleanup 会 release。
+TREE_LEASE="${GATE_PURE_TREE_LEASE:-$ROOT/scripts/tree-lease.sh}"
+LEASE_TTL="${GATE_PURE_LEASE_TTL:-0}"
+LEASE_ID=""
 TSV="${GATE_PURE_TSV:-$ROOT/versions/dt-pure-upstream-baseline.tsv}"
 WL_FILE="${GATE_PURE_WHITELIST:-$ROOT/versions/dt-local-binding-whitelist.tsv}"
 
@@ -172,6 +186,11 @@ cleanup() {
 		say "保留 worktree=$WT obj=$OBJ（--keep，复跑省一次全量 schema 生成）"
 		return 0
 	fi
+	if [ -n "$LEASE_ID" ]; then
+		lease_release   # release 自己做 worktree remove --force + prune
+		rm -rf "$OBJ"
+		return 0
+	fi
 	git -C "$TREE" worktree remove --force "$WT" >/dev/null 2>&1 || rm -rf "$WT"
 	git -C "$TREE" worktree prune >/dev/null 2>&1 || true
 	rm -rf "$OBJ"
@@ -180,28 +199,70 @@ cleanup() {
 
 common_abs() { ( cd "$1" && readlink -f "$(git rev-parse --git-common-dir)" ) 2>/dev/null; }
 
-setup_worktree() {
-	WT="$WT_ROOT/wt"
-	OBJ="$WT_ROOT/obj"
-	LOGDIR="$WT_ROOT/logs"
-	mkdir -p "$WT_ROOT" "$LOGDIR"
+# ---------------------------------------------------------------- lease（树地契）
+# 树根不在 active/（GATE_PURE_WT_ROOT 指到别处）⇒ 不登记：登记簿的路径就是 active/<tag>，
+# 两套树根混用会让 lease 路径与实际树错位。--self-test 正是靠这一点不碰真登记簿。
+lease_ready() { [ "$(readlink -f "$WT_ROOT" 2>/dev/null)" = "$(readlink -f "$ACTIVE_DIR" 2>/dev/null)" ]; }
+lease_renew() { # $1=tag —— 已在租就续（心跳）；不在租返回 1
+	[ -e "$TREES_ROOT/.leases/$1.lease" ] || return 1
+	TREE_LEASE_ROOT="$TREES_ROOT" "$TREE_LEASE" renew "$1" >/dev/null 2>&1 || return 1
+	LEASE_ID="$1"; return 0
+}
+lease_take() { # $1=tag
+	LEASE_ID="$1"   # 先占上：take 被打断时收尾才知道该清哪棵树
+	TREE_LEASE_ROOT="$TREES_ROOT" "$TREE_LEASE" take "y700-elden:gate-board-dts-pure" "$1" \
+		--base "$TREE" --sha HEAD --ttl "$LEASE_TTL" >>"$LOGDIR/worktree.log" 2>&1 || return 1
+	return 0
+}
+# 收尾：有租约走 release；lease 还没写出来（`worktree add` 中途被 timeout/SIGTERM 打断）时补一手
+# worktree remove —— 否则留下一棵「无主树」，正是本节要灭的那种。
+lease_release() {
+	[ -n "$LEASE_ID" ] || return 0
+	local tag="$LEASE_ID"
+	LEASE_ID=""
+	if [ -e "$TREES_ROOT/.leases/$tag.lease" ]; then
+		TREE_LEASE_ROOT="$TREES_ROOT" "$TREE_LEASE" release "$tag" >/dev/null 2>&1 \
+			|| say " warn: tree-lease release $tag 失败（可手动重试）"
+	elif [ -d "$WT_ROOT/$tag" ]; then
+		git -C "$TREE" worktree remove --force "$WT_ROOT/$tag" >/dev/null 2>&1 || rm -rf "$WT_ROOT/$tag"
+		git -C "$TREE" worktree prune >/dev/null 2>&1 || true
+	fi
+	return 0
+}
 
-	# 复用同一路径 worktree（--keep 复跑、selftest 两个例子）：
+setup_worktree() {
+	local tag="gate-pure-wt" ours=0 leased=0
+	WT="$WT_ROOT/$tag"
+	OBJ="$WORK_ROOT/obj"
+	LOGDIR="$WORK_ROOT/logs"
+	mkdir -p "$WT_ROOT" "$WORK_ROOT" "$LOGDIR"
+
+	# 复用同一路径 worktree（--keep 复跑、selftest 四个例子）：
 	# 主 worktree 的 git-common-dir 是相对路径（`.git`），链接 worktree 是绝对路径 ⇒ 两边都
 	# 先 cd 到根再 readlink -f 才比得上，否则会把自家的 worktree 当「别人的」删掉。
 	if [ -d "$WT" ] && \
 	   git -C "$WT" rev-parse --is-inside-work-tree >/dev/null 2>&1 && \
-	   [ "$(common_abs "$WT")" = "$(common_abs "$TREE")" ]; then
+	   [ "$(common_abs "$WT")" = "$(common_abs "$TREE")" ]; then ours=1; fi
+	if lease_ready && lease_renew "$tag"; then leased=1; fi
+
+	if [ "$ours" = 1 ] && { ! lease_ready || [ "$leased" = 1 ]; }; then
 		say " worktree: 复用 $WT（回 HEAD 并 clean -xffd）"
 		timeout -k 10 600 git -C "$WT" checkout --detach --force HEAD >>"$LOGDIR/worktree.log" 2>&1 \
 			|| die_env "worktree 回 HEAD 失败（见 $LOGDIR/worktree.log）"
 		timeout -k 10 600 git -C "$WT" clean -xffdq || die_env "worktree clean 失败"
 	else
+		# 残留目录 / 别的仓库的 worktree / 树在 active/ 却没 lease 登记：清掉重建，不猜。
+		lease_release
 		[ -e "$WT" ] && rm -rf "$WT"
 		git -C "$TREE" worktree prune >/dev/null 2>&1 || true
-		say " worktree: 新建 $WT"
-		timeout -k 10 900 git -C "$TREE" worktree add --detach "$WT" HEAD \
-			>>"$LOGDIR/worktree.log" 2>&1 || die_env "worktree add 失败（见 $LOGDIR/worktree.log）"
+		if lease_ready; then
+			say " worktree: tree-lease take $tag（新建 $WT）"
+			lease_take "$tag" || die_env "tree-lease take 失败（tag=$tag，看 scripts/tree-lease.sh list）"
+		else
+			say " worktree: 新建 $WT（树根不在 active/ ⇒ 不登记租约）"
+			timeout -k 10 900 git -C "$TREE" worktree add --detach "$WT" HEAD \
+				>>"$LOGDIR/worktree.log" 2>&1 || die_env "worktree add 失败（见 $LOGDIR/worktree.log）"
+		fi
 	fi
 }
 
@@ -500,7 +561,7 @@ report_field() {
 # ③ 白名单模式两栅相加 = 全量 run C（白名单没有重复/多余计入）；
 # ④ 白名单去掉一条 ⇒ 白名单外 +N（N>0）且 rc=1（即 --expect 判的是白名单外那一栅）。
 self_test() {
-	local st_root="$WT_ROOT-selftest"
+	local st_root="$TREES_ROOT/gate-pure-selftest"
 	local pos_tsv="$st_root/pos.tsv" neg_tsv="$st_root/neg.tsv"
 	local pos_rc=0 neg_rc=0 pos_c="" neg_c=""
 	local wl_rc=0 wlred_rc=0 wl_out="" wl_in="" red_out="" red_in="" red_n=""
@@ -508,7 +569,7 @@ self_test() {
 
 	# 正例：仓库真树、真板 DTS、原样 binding ⇒ rc=0（首次记账）
 	say "[self-test 1/4] 正例（未改动的板 DTS）期望 rc=0"
-	GATE_PURE_WT_ROOT="$st_root/wt" GATE_PURE_TSV="$pos_tsv" \
+	GATE_PURE_WT_ROOT="$st_root/wt" GATE_PURE_WORK_ROOT="$st_root/work" GATE_PURE_TSV="$pos_tsv" \
 		bash "$SELF" --tree "$TREE" --jobs "$JOBS" --keep >"$st_root/positive.log" 2>&1 || pos_rc=$?
 	pos_c="$(awk -F'\t' '!/^#/ && NF>=5 {v=$3} END{print v}' "$pos_tsv" 2>/dev/null || true)"
 	say "   实际 rc=$pos_rc，run C = ${pos_c:-?}（日志 $st_root/positive.log）"
@@ -520,7 +581,7 @@ self_test() {
 	local expect_neg=""
 	expect_neg=$((pos_c + 1))
 	say "[self-test 2/4] 反例（gpio-keys 加一个未声明属性）期望 run C = $pos_c + 1，rc=1"
-	GATE_PURE_WT_ROOT="$st_root/wt" GATE_PURE_TSV="$neg_tsv" GATE_PURE_INJECT_BROKEN_DTS=1 \
+	GATE_PURE_WT_ROOT="$st_root/wt" GATE_PURE_WORK_ROOT="$st_root/work" GATE_PURE_TSV="$neg_tsv" GATE_PURE_INJECT_BROKEN_DTS=1 \
 		bash "$SELF" --tree "$TREE" --jobs "$JOBS" --keep --expect "$pos_c" \
 		>"$st_root/negative.log" 2>&1 || neg_rc=$?
 	neg_c="$(grep -oE '^run C.*诊断 = [0-9]+' "$st_root/negative.log" | grep -oE '[0-9]+$' || true)"
@@ -528,7 +589,7 @@ self_test() {
 
 	# 白名单正例：真白名单 ⇒ rc=0，两栅相加必定 = 全量 run C（白名单件互不重复计入）
 	say "[self-test 3/4] 白名单正例（$WL_FILE）期望 rc=0 且 白名单外+白名单内 = 全量 $pos_c"
-	GATE_PURE_WT_ROOT="$st_root/wt" GATE_PURE_TSV="$st_root/wl.tsv" \
+	GATE_PURE_WT_ROOT="$st_root/wt" GATE_PURE_WORK_ROOT="$st_root/work" GATE_PURE_TSV="$st_root/wl.tsv" \
 		bash "$SELF" --tree "$TREE" --jobs "$JOBS" --keep --whitelist \
 		>"$st_root/whitelist.log" 2>&1 || wl_rc=$?
 	wl_out="$(report_field "$st_root/whitelist.log" 白名单外诊断)"
@@ -544,7 +605,7 @@ self_test() {
 		!done && $1==d {done=1; next}
 		{print}' "$WL_FILE" >"$red_wl"
 	say "[self-test 4/4] 白名单反例（删掉 $dropped）期望 白名单外 = ${wl_out:-?} + N（N>0），rc=1"
-	GATE_PURE_WT_ROOT="$st_root/wt" GATE_PURE_TSV="$st_root/wlneg.tsv" GATE_PURE_WHITELIST="$red_wl" \
+	GATE_PURE_WT_ROOT="$st_root/wt" GATE_PURE_WORK_ROOT="$st_root/work" GATE_PURE_TSV="$st_root/wlneg.tsv" GATE_PURE_WHITELIST="$red_wl" \
 		bash "$SELF" --tree "$TREE" --jobs "$JOBS" --keep --whitelist --expect "${wl_out:-0}" \
 		>"$st_root/whitelist-neg.log" 2>&1 || wlred_rc=$?
 	red_out="$(report_field "$st_root/whitelist-neg.log" 白名单外诊断)"
@@ -553,9 +614,9 @@ self_test() {
 	say "   实际 rc=$wlred_rc，白名单外 = ${red_out:-?}（N = ${red_n:-?}），白名单内 = ${red_in:-?}（日志 $st_root/whitelist-neg.log）"
 
 	# 清掉自检的 worktree/obj，日志与账本留着当证据
-	git -C "$TREE" worktree remove --force "$st_root/wt/wt" >/dev/null 2>&1 || rm -rf "$st_root/wt/wt"
+	git -C "$TREE" worktree remove --force "$st_root/wt/gate-pure-wt" >/dev/null 2>&1 || rm -rf "$st_root/wt/gate-pure-wt"
 	git -C "$TREE" worktree prune >/dev/null 2>&1 || true
-	rm -rf "$st_root/wt/obj"
+	rm -rf "$st_root/work"
 
 	hr
 	local ok=1 why=""

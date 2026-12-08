@@ -33,10 +33,15 @@
 #     `,<DT_SCHEMA_FILES>` 当**一个** `grep -F` 固定串，实测命中 0 个文件
 #     ⇒ 限定的只是「例子 dtb 全不编」，等于假绿。所以这里永远跑全量。
 #
-# 约束: 不联网；只读系列目录；写盘限于 /tmp（worktree + obj + 日志）；
-#       不改仓库任何既有文件；不外发、不 commit。
+# 约束: 不联网；只读系列目录；写盘限于 ~/elden-cache/trees/{active（worktree）,gate-dtbs（obj/日志）}
+#       （GATE_DTBS_WT_ROOT / GATE_DTBS_WORK_ROOT 可覆盖）；不改仓库任何既有文件；不外发、不 commit。
 
 set -eu
+
+# pre-commit hook 会导出 GIT_DIR/GIT_INDEX_FILE 等（PITFALLS #874）：本脚本只在显式 -C/路径上工作，
+# 继承 hook 环境会让 `worktree add` 拿父仓的 index 而建不出树 ⇒ 入口处一律剥掉。
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY \
+      GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_PREFIX GIT_QUARANTINE_PATH
 
 SELF="$(readlink -f "$0")"
 ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
@@ -47,8 +52,15 @@ BASE_DEFAULT=fe6ff8d5d675c	# 7.4-rc5（上游发包默认基线，见 TASKS/READ
 # 本仓唯一机型（AGENTS.md：「机型唯一」）⇒ 诊断/md5 只看这一枚 dtb。
 BOARD_DTB=qcom/sm8750-lenovo-elden.dtb
 DTSTREE_ARM64=arch/arm64/boot/dts
-WT_ROOT=/tmp/gate-dtbs
+WT_ROOT=${GATE_DTBS_WT_ROOT:-${TREE_LEASE_ROOT:-$HOME/elden-cache/trees}/active}   # 树根（默认 active/，接 tree-lease）
+WORK_ROOT=${GATE_DTBS_WORK_ROOT:-${TREE_LEASE_ROOT:-$HOME/elden-cache/trees}/gate-dtbs}  # obj/日志（不是 worktree，不占 active/）
 SELFTEST_OUT=/tmp/gate-dtbs-selftest
+# tree-lease：树根 = active/ 时建树/收尾都走租约（owner=y700-elden:gate-upstream-dtbs）。
+# TTL 0 = 不自动回收：本门的树本来就是 --keep 跨轮复用的缓存；不 keep 时 cleanup 会 release。
+TREE_LEASE=${GATE_DTBS_TREE_LEASE:-$ROOT/scripts/tree-lease.sh}
+TREES_ROOT=${TREE_LEASE_ROOT:-$HOME/elden-cache/trees}
+ACTIVE_DIR=$TREES_ROOT/active
+LEASE_TTL=${GATE_DTBS_LEASE_TTL:-0}
 
 CROSS=aarch64-linux-gnu-
 JOBS=4		# 默认不抢满核：门禁是后台批量活，预算见 build-slot
@@ -68,6 +80,38 @@ hr() { printf '%s\n' "----------------------------------------------------------
 
 # 规范化某个 worktree 的 git common dir（主/链接 worktree 的相对 vs 绝对差异）
 common_abs() { ( cd "$1" && readlink -f "$(git rev-parse --git-common-dir)" ) 2>/dev/null; }
+
+# ---------------------------------------------------------------- lease（树地契）
+# 树根不在 active/（GATE_DTBS_WT_ROOT 指到别处）⇒ 不登记：登记簿的路径就是 active/<tag>，
+# 两套树根混用会让 lease 路径与实际树错位。
+LEASE_ID=""
+lease_ready() { [ "$(readlink -f "$WT_ROOT" 2>/dev/null)" = "$(readlink -f "$ACTIVE_DIR" 2>/dev/null)" ]; }
+lease_renew() { # $1=tag —— 已在租就续（心跳）；不在租返回 1
+	[ -e "$TREES_ROOT/.leases/$1.lease" ] || return 1
+	TREE_LEASE_ROOT="$TREES_ROOT" "$TREE_LEASE" renew "$1" >/dev/null 2>&1 || return 1
+	LEASE_ID="$1"; return 0
+}
+lease_take() { # $1=tag $2=committish
+	LEASE_ID="$1"   # 先占上：take 被打断时收尾才知道该清哪棵树
+	TREE_LEASE_ROOT="$TREES_ROOT" "$TREE_LEASE" take "y700-elden:gate-upstream-dtbs" "$1" \
+		--base "$KREPO" --sha "$2" --ttl "$LEASE_TTL" >>"$LOGDIR/worktree.log" 2>&1 || return 1
+	return 0
+}
+# 收尾：有租约走 release；lease 还没写出来（`worktree add` 中途被 timeout/SIGTERM 打断）时补一手
+# worktree remove —— 否则留下一棵「无主树」，正是本节要灭的那种。
+lease_release() {
+	[ -n "$LEASE_ID" ] || return 0
+	local tag="$LEASE_ID"
+	LEASE_ID=""
+	if [ -e "$TREES_ROOT/.leases/$tag.lease" ]; then
+		TREE_LEASE_ROOT="$TREES_ROOT" "$TREE_LEASE" release "$tag" >/dev/null 2>&1 \
+			|| say " warn: tree-lease release $tag 失败（可手动重试）"
+	elif [ -d "$WT_ROOT/$tag" ]; then
+		git -C "$KREPO" worktree remove --force "$WT_ROOT/$tag" >/dev/null 2>&1 || rm -rf "$WT_ROOT/$tag"
+		git -C "$KREPO" worktree prune >/dev/null 2>&1 || true
+	fi
+	return 0
+}
 
 # record <门名> <GREEN|RED|SKIP> <一句话证据>
 record() {
@@ -114,8 +158,12 @@ DTS_CHANGED=()
 cleanup() {
 	[ -n "$WT" ] || return 0
 	[ "${KEEP}" = 1 ] && { say "保留 worktree=$WT obj=$OBJ（--keep，复跑可省一次全量编译）"; return 0; }
-	git -C "$KREPO" worktree remove --force "$WT" >/dev/null 2>&1 || rm -rf "$WT"
-	git -C "$KREPO" worktree prune >/dev/null 2>&1 || true
+	if [ -n "$LEASE_ID" ]; then
+		lease_release   # release 自己做 worktree remove --force + prune
+	else
+		git -C "$KREPO" worktree remove --force "$WT" >/dev/null 2>&1 || rm -rf "$WT"
+		git -C "$KREPO" worktree prune >/dev/null 2>&1 || true
+	fi
 	rm -rf "$OBJ"
 	return 0
 }
@@ -123,30 +171,39 @@ cleanup() {
 # setup_worktree <series-dir>
 # 复用同路径 worktree：dt_binding_check 全量要 ~10 min（-j6），复跑靠的是同一份 obj 增量。
 setup_worktree() {
-	local series="$1" name
+	local series="$1" name ours=0 leased=0
 	name="$(basename "$series")"
 	WT="$WT_ROOT/$name"
-	OBJ="$WT_ROOT/$name-obj"
-	LOGDIR="$WT_ROOT/$name-logs"
-	mkdir -p "$WT_ROOT" "$LOGDIR"
+	OBJ="$WORK_ROOT/$name-obj"
+	LOGDIR="$WORK_ROOT/$name-logs"
+	mkdir -p "$WT_ROOT" "$WORK_ROOT" "$LOGDIR"
 
 	# 主 worktree 里 `rev-parse --git-common-dir` 回相对路径（`.git`），
 	# 链接 worktree 里回绝对路径 ⇒ 两边都先 cd 到根再 readlink -f 才能比。
 	if [ -d "$WT" ] && \
 	   git -C "$WT" rev-parse --is-inside-work-tree >/dev/null 2>&1 && \
-	   [ "$(common_abs "$WT")" = "$(common_abs "$KREPO")" ]; then
+	   [ "$(common_abs "$WT")" = "$(common_abs "$KREPO")" ]; then ours=1; fi
+	if lease_ready && lease_renew "$name"; then leased=1; fi
+
+	if [ "$ours" = 1 ] && { ! lease_ready || [ "$leased" = 1 ]; }; then
 		say " worktree: 复用 $WT（回基线 $(git -C "$WT" rev-parse --short=12 "$BASE") + clean -xffd）"
 		timeout -k 10 600 git -C "$WT" checkout --detach --force "$BASE" >>"$LOGDIR/worktree.log" 2>&1 \
 			|| die_env "worktree 回基线失败（见 $LOGDIR/worktree.log）"
 		timeout -k 10 600 git -C "$WT" clean -xffdq || die_env "worktree clean 失败"
 	else
-		# 残留目录/别的仓库的 worktree：清掉重建，不猜。
+		# 残留目录 / 别的仓库的 worktree / 树在 active/ 却没 lease 登记：清掉重建，不猜。
 		# prune 必须先跑：目录被删但注册还在时，`worktree add` 会报「丢失但已经注册」。
+		lease_release
 		[ -e "$WT" ] && rm -rf "$WT"
 		git -C "$KREPO" worktree prune >/dev/null 2>&1 || true
-		say " worktree: 新建 $WT"
-		timeout -k 10 900 git -C "$KREPO" worktree add --detach "$WT" "$BASE" \
-			>>"$LOGDIR/worktree.log" 2>&1 || die_env "worktree add 失败（见 $LOGDIR/worktree.log）"
+		if lease_ready; then
+			say " worktree: tree-lease take $name（新建 $WT）"
+			lease_take "$name" "$BASE" || die_env "tree-lease take 失败（tag=$name，看 scripts/tree-lease.sh list）"
+		else
+			say " worktree: 新建 $WT（树根不在 active/ ⇒ 不登记租约）"
+			timeout -k 10 900 git -C "$KREPO" worktree add --detach "$WT" "$BASE" \
+				>>"$LOGDIR/worktree.log" 2>&1 || die_env "worktree add 失败（见 $LOGDIR/worktree.log）"
+		fi
 	fi
 	[ -x "$WT/scripts/checkpatch.pl" ] || die_env "基线树里没有 scripts/checkpatch.pl（基线 $BASE 不对劲）"
 }

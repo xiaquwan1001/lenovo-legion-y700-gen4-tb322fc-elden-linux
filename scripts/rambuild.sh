@@ -18,19 +18,32 @@
 # 注意（2026-10-15 实测）：pi.bash 里的 `rm -rf` 会被换成“移入 ~/.pi/trash”，对 tmpfs 报
 #   EXDEV 且删不掉 ⇒ 本脚本一律用 /bin/rm -rf。
 #
-# Env：ROOT RAM_ROOT KREPO JOBS MIN_AVAIL_GIB
+# Env：ROOT RAM_ROOT KREPO JOBS MIN_AVAIL_GIB RAMBUILD_LEASE_ROOT RAMBUILD_LEASE_TTL
+#
+# 树一律经 scripts/tree-lease.sh 登记（owner=elden:rambuild，收尾见 lease_free），不再裸
+# `git worktree add`。树根**留在 RAM_ROOT**（本脚本要的就是 tmpfs 树，不搬去
+# ~/elden-cache/trees/active/），租约根随树根 ⇒ 树与租约同生灭；换根 = RAMBUILD_LEASE_ROOT。
 set -euo pipefail
+
+# pre-commit hook 会导出 GIT_DIR/GIT_INDEX_FILE 等（PITFALLS #874）：本脚本只在显式 -C <repo> 上工作，
+# 继承 hook 环境会让 `worktree add`（以及 snapshot/evict 的 git 调用）拿外层仓的 index 而失败
+# ⇒ 入口处一律剥掉。
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY \
+      GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_PREFIX GIT_QUARANTINE_PATH
 
 ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
 RAM_ROOT=${RAM_ROOT:-/dev/shm/elden}
 KREPO=${KREPO:-$ROOT/geekidos-linux}
+TREE_LEASE=${RAMBUILD_TREE_LEASE:-$ROOT/scripts/tree-lease.sh}
+LEASE_ROOT=${RAMBUILD_LEASE_ROOT:-$RAM_ROOT}
+LEASE_TTL=${RAMBUILD_LEASE_TTL:-7200}   # 同 CPU 槽位量级：RAM 树跨轮用几小时，不是 7 天
 SNAP_ROOT=${SNAP_ROOT:-$ROOT/.pi/rambuild}
 MANIFEST=$SNAP_ROOT/manifest.tsv
 RESULTS=${RESULTS:-$ROOT/reports/rambuild-measure.tsv}
 LOGDIR=${LOGDIR:-$ROOT/logs}
 MIN_AVAIL_GIB=${MIN_AVAIL_GIB:-12}
 
-usage() { sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-1}"; }
+usage() { sed -n '2,33p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-1}"; }
 die()   { echo "rambuild: $*" >&2; exit 1; }
 
 mem_avail_mb() { awk '/^MemAvailable:/{printf "%d", $2/1024}' /proc/meminfo; }
@@ -40,6 +53,50 @@ shm_used_mb()  { awk '/^Shmem:/{printf "%d", $2/1024}' /proc/meminfo; }
 require_table()  { [ -f "$MANIFEST" ] || { mkdir -p "$SNAP_ROOT"; printf '# name\tbase\tpath\tcreated\n' > "$MANIFEST"; }; }
 row_of()  { require_table; awk -F'\t' -v n="$1" '$1==n{print; exit}' "$MANIFEST"; }
 field()   { row_of "$1" | cut -f"$2"; }
+
+# ---------------------------------------------------------------- lease（tree-lease 登记）
+# PATH 约定：t-<name> 是 tag，树 = $LEASE_ROOT/active/<tag>（由 tree-lease take 建）。
+# LEASE_TAG/LEASE_PATH 是全局：lease_take 不能用命令替换调用（子 shell 设的全局传不回来，
+# 收尾 trap 就看不到它，实测 rsync 失败时树与租约都留了下来）。
+LEASE_TAG=""
+LEASE_PATH=""
+lease_common() { TREE_LEASE_ROOT="$LEASE_ROOT" "$TREE_LEASE" "$@"; }
+lease_exists() { [ -e "$LEASE_ROOT/.leases/$1.lease" ]; }
+
+# 退出/信号收尾（EXIT INT TERM）：只回收**没接进 manifest** 的树。接进 manifest 的树是本脚本的
+# 产物，删它只有 evict 一个入口 —— 否则正常跑完 `new`/`mirror` 会把刚建好的树删掉。
+# lease 还没写出来（`worktree add` 中途被 timeout/SIGTERM 打断）时租约不存在，但半成品树已经在
+# 盘上 ⇒ 这里补一手 worktree remove（否则就是「无主树」，正是本节要灭的那种）。
+lease_free() {
+  [ -n "$LEASE_TAG" ] || return 0
+  local tag="$LEASE_TAG" path="$LEASE_ROOT/active/$LEASE_TAG"
+  LEASE_TAG=""
+  if lease_exists "$tag"; then
+    lease_common release "$tag" >/dev/null 2>&1 \
+      || echo "rambuild: 警告：tree-lease release $tag 失败（可 tree-lease release $tag 重试）" >&2
+  elif [ -d "$path" ]; then
+    git -C "$KREPO" worktree remove --force "$path" >/dev/null 2>&1 || /bin/rm -rf "$path"
+    git -C "$KREPO" worktree prune >/dev/null 2>&1 || true
+  fi
+  return 0
+}
+trap lease_free EXIT INT TERM
+
+# lease_take <tag> <committish> → 建树 + 登记，结果写 LEASE_TAG / LEASE_PATH
+lease_take() {
+  local tag="$1" ref="$2" out
+  LEASE_TAG="$1"; LEASE_PATH=""   # 先占上：take 被打断时收尾才知道该清哪棵树
+  [ -x "$TREE_LEASE" ] || { echo "rambuild: 缺 $TREE_LEASE" >&2; return 1; }
+  # 目录已失踪但租约还在（/dev/shm 被清、被手工 rm）⇒ 先清租约再重建
+  if lease_exists "$tag" && [ ! -d "$LEASE_ROOT/active/$tag" ]; then
+    lease_common release "$tag" >/dev/null 2>&1 || true
+  fi
+  out=$(lease_common take "elden:rambuild" "$tag" --base "$KREPO" --sha "$ref" --ttl "$LEASE_TTL") || return 1
+  LEASE_TAG="$tag"
+  LEASE_PATH=$(printf '%s\n' "$out" | awk '/^TAKEN /{print $NF}')
+  [ -n "$LEASE_PATH" ] || { echo "rambuild: tree-lease take 没回树路径：$tag" >&2; return 1; }
+}
+lease_keep() { LEASE_TAG=""; }   # 树已接进 manifest ⇒ 收尾不再回收
 
 cmd_status() {
   echo "[rambuild] RAM_ROOT=$RAM_ROOT fs=$(fs_of "$RAM_ROOT" 2>/dev/null || echo missing) used=$( [ -d "$RAM_ROOT" ] && avail_mb "$RAM_ROOT" >/dev/null && { df -BM --output=used "$RAM_ROOT"|tail -1|tr -dc '0-9'; } || echo 0)MB avail=$( [ -d "$RAM_ROOT" ] && avail_mb "$RAM_ROOT" || echo 0)MB"
@@ -75,9 +132,15 @@ cmd_ensure() {
     case "$n" in \#*|"") continue;; esac
     if [ -d "$p" ]; then echo "[ensure] ok      $n"; continue; fi
     echo "[ensure] 重建    $n  ($b → $p)"
-    git -C "$KREPO" worktree add --detach "$p" "$b" >/dev/null
+    lease_take "t-$n" "$b" || die "tree-lease take 失败：t-$n（base=$b）"
+    p=$LEASE_PATH
+    # manifest 里记的是旧根（如 /dev/shm/elden/t-<name>）⇒ 跟着租约路径走，避免两处路径各说各话
+    if [ "$(field "$n" 3)" != "$p" ]; then
+      awk -F'\t' -v OFS='\t' -v n="$n" -v np="$p" '$1==n{$3=np} {print}' "$MANIFEST" >"$MANIFEST.tmp" && mv "$MANIFEST.tmp" "$MANIFEST"
+    fi
     [ -f "$SNAP_ROOT/$n/.config" ] && cp -a "$SNAP_ROOT/$n/.config" "$p/.config"
     [ -f "$SNAP_ROOT/$n/diff.patch" ] && git -C "$p" apply --whitespace=nowarn "$SNAP_ROOT/$n/diff.patch" 2>/dev/null || true
+    lease_keep
   done < "$MANIFEST"
   echo "[ensure] 完成"
 }
@@ -85,11 +148,15 @@ cmd_ensure() {
 cmd_new() { # name base-ref [--kernel|--bare]
   local name=${1:?usage: rambuild.sh new <name> <base-ref>} base=${2:?缺 base-ref}
   cmd_guard 3
-  local path=$RAM_ROOT/t-$name
+  local tag="t-$name" path
+  path="$LEASE_ROOT/active/$tag"
   [ -e "$path" ] && die "已存在：$path（先 evict $name）"
-  git -C "$KREPO" worktree add --detach "$path" "$base"
+  lease_exists "$tag" && die "已有 lease：$tag（先 evict $name 或 tree-lease release $tag）"
+  lease_take "$tag" "$base" || die "tree-lease take 失败：$tag（base=$base）"
+  path=$LEASE_PATH
   [ -f "$KREPO/.config" ] && cp -a "$KREPO/.config" "$path/.config" 2>/dev/null || true
   require_table; printf '%s\t%s\t%s\t%s\n' "$name" "$base" "$path" "$(date -F'%F %T')" >> "$MANIFEST" 2>/dev/null || printf '%s\t%s\t%s\t%s\n' "$name" "$base" "$path" "$(date '+%F %T')" >> "$MANIFEST"
+  lease_keep
   echo "[new] $name → $path（$(fs_of "$path")）"
 }
 
@@ -99,14 +166,18 @@ cmd_mirror() { # existing-tree name —— 内存盘建**独立登记**的 workt
   command -v rsync >/dev/null || die "缺 rsync"
   local need=$(( $(du -sm "$src" | cut -f1) / 1024 + 1 ))
   cmd_guard "$need"
-  local dst=$RAM_ROOT/t-$name sha
+  local dst sha tag="t-$name"
+  dst="$LEASE_ROOT/active/$tag"
   [ -e "$dst" ] && die "已存在：$dst（先 evict $name）"
+  lease_exists "$tag" && die "已有 lease：$tag（先 evict $name 或 tree-lease release $tag）"
   sha=$(git -C "$src" rev-parse HEAD)
   # 先登记独立 worktree —— 不要用 cp -a 复制（会把同一个 .git 指针带过去，两个工作树共用一份元数据）
-  git -C "$KREPO" worktree add --detach "$dst" "$sha" >/dev/null
+  lease_take "$tag" "$sha" || die "tree-lease take 失败：$tag（sha=$sha）"
+  dst=$LEASE_PATH
   echo "[mirror] rsync $src/ → $dst/（排除 .git，--delete，约 ${need}GiB）"
   rsync -a --delete --exclude='.git' "$src/" "$dst/"
   require_table; printf '%s\t%s\t%s\t%s\n' "$name" "mirror:$sha" "$dst" "$(date '+%F %T')" >> "$MANIFEST"
+  lease_keep
   mkdir -p "$SNAP_ROOT/$name"; [ -f "$dst/.config" ] && cp -a "$dst/.config" "$SNAP_ROOT/$name/.config" || true
   echo "[mirror] 完成（$dst，$(fs_of "$dst")，HEAD=$sha）；两側一致性：diff -r --no-dereference --brief"
 }
@@ -137,13 +208,19 @@ cmd_snapshot() { # name   （也接受 tree 路径）
 
 cmd_evict() { # name
   local name=${1:?usage: rambuild.sh evict <name>}
-  local path; path=$(field "$name" 3); [ -n "$path" ] || path=$RAM_ROOT/t-$name
+  local path; path=$(field "$name" 3); [ -n "$path" ] || path=$LEASE_ROOT/active/t-$name
   [ -d "$path" ] || die "无此树：$path"
   if pgrep -af 'make' | grep -q "$path"; then die "该树上有 make 在跑（$path）→ 拒绝删除"; fi
   cmd_snapshot "$name"
-  echo "[evict] /bin/rm -rf $path"
-  /bin/rm -rf "$path"
-  git -C "$KREPO" worktree prune
+  if lease_exists "t-$name"; then
+    echo "[evict] tree-lease release t-$name（$path）"
+    lease_common release "t-$name" >/dev/null \
+      || { echo "[evict] release 失败，退回 /bin/rm -rf $path" >&2; /bin/rm -rf "$path"; git -C "$KREPO" worktree prune; }
+  else
+    echo "[evict] /bin/rm -rf $path"
+    /bin/rm -rf "$path"
+    git -C "$KREPO" worktree prune
+  fi
   require_table; awk -F'\t' -v n="$name" '$1!=n' "$MANIFEST" > "$MANIFEST.tmp" && mv "$MANIFEST.tmp" "$MANIFEST"
   echo "[evict] 完成（快照保留在 $SNAP_ROOT/$name）"
 }

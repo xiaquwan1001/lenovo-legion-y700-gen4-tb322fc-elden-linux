@@ -81,7 +81,7 @@ case "$RC" in
     ok "纯上游 schema 诊断数：run A=${A:-?} / run C=${C:-?}（树 ${SHA:0:12}，$BOARD_TAG）—— ${VERDICT#判据: }"
     ;;
   1)
-    bad "纯上游 schema 诊断数门红：run A=${A:-?} / run C=${C:-?}（树 ${SHA:0:12}）—— ${VERDICT#判据: }；日志 /tmp/gtboard/logs/run-{a,c}.log"
+    bad "纯上游 schema 诊断数门红：run A=${A:-?} / run C=${C:-?}（树 ${SHA:0:12}）—— ${VERDICT#判据: }；日志 ~/elden-cache/trees/gate-pure/logs/run-{a,c}.log"
     grep -E '^arch/[^:]*\.dtb: ' "$OUT" | head -5 | sed 's/^/         /'
     ;;
   2)

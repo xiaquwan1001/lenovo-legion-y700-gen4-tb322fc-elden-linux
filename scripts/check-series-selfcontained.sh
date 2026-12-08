@@ -5,29 +5,74 @@
 #   scripts/check-series-selfcontained.sh <patch-dir> [<base-ref>] [--repo <kernel-repo>]
 #   scripts/check-series-selfcontained.sh --self-test
 #
-# 作用: 在干净临时 worktree（git worktree add --detach 到 /tmp 唯一目录）里，
+# 作用: 在干净临时 worktree（`tree-lease take` 建到 ~/elden-cache/trees/active/cssc-<pid>-<n>，
+#   租约 owner=y700-elden:cssc、TTL 1800 s）里，
 #   对 <patch-dir> 内每个 *.patch 按文件名序依次 git apply --check / git am --3way，
 #   检查: ① 系列自足性（任一枚 apply/am 失败即 FAIL）② 顺序依赖可整串重放
 #   ③ 是否缺 cover letter（缺则 WARN）。输出 PASS/FAIL/WARN + 计数，退出码 0/1。
 #   cover letter 判定: 文件名匹配 *0000* 或 *cover*。
+#   （2026-12-08：从 `mktemp -d /tmp/cssc-XXXXXX` 改成 tree-lease —— 旧写法连 trap 都没有，
+#   被 timeout/SIGKILL 打断就留一棵无主树在 /tmp，既看不出归属也无人回收；现在有 owner +
+#   TTL（gc 可收）+ EXIT/INT/TERM 收尾。）
 #
 # <base-ref>: git commit（在 --repo 解析出的仓库内）；缺省 = 该仓库 HEAD。
 # --repo: 内核仓库路径；缺省依次尝试 $CSSC_REPO → 当前 git toplevel →
 #   ./build/*/ 中包含 <base-ref> 的第一个仓库。
 #
 # --self-test: 在 /tmp 造临时仓库自检（正例 2 枚 PASS + 负例缺依赖 FAIL），不碰本仓库。
-# 约束: 不联网；除 scripts/ 外不写仓库任何路径；收尾 worktree remove --force + prune。
+# 约束: 不联网；除 scripts/ 外不写仓库任何路径；收尾 `tree-lease release`（含 worktree remove --force + prune）。
 
 set -u
+
+# pre-commit hook 会导出 GIT_DIR/GIT_INDEX_FILE/GIT_PREFIX 等（PITFALLS #874）：本脚本与它造的
+# 夹具一律在**显式 -C <repo>** 上工作，继承 hook 的环境只会指错仓（worktree add 拿父仓 index 建
+# 不出来，且方向随机：有时假绿）⇒ 入口处一律剥掉。
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY \
+      GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_PREFIX GIT_QUARANTINE_PATH
 
 SELF="$(readlink -f "$0")"
 PASS=0; FAIL=0; WARN=0
 
+TREE_LEASE="${CSSC_TREE_LEASE:-$(dirname "$SELF")/tree-lease.sh}"
+LEASE_TTL="${CSSC_LEASE_TTL:-1800}"
+LEASE_ROOT="${CSSC_TREE_LEASE_ROOT:-}"   # 空 = 用 tree-lease 的默认根（--self-test 会指到临时目录）
+LEASE_ID=""                             # 本轮租约（全局：EXIT/INT/TERM trap 用）
+SELFTEST_TMP=""                          # --self-test 的夹具根（同上，trap 里清）
+
 say() { printf '%s\n' "$*"; }
 die() { say "FATAL: $*" >&2; exit 2; }
 
-cleanup_worktree() { # $1=repo $2=wt
+cssc_lease() { # 租约根只在 --self-test 里被指到夹具目录（$LEASE_ROOT 空 = tree-lease 默认根）
+	if [ -n "$LEASE_ROOT" ]; then
+		TREE_LEASE_ROOT="$LEASE_ROOT" "$TREE_LEASE" "$@"
+	else
+		"$TREE_LEASE" "$@"
+	fi
+}
+
+# 只回收本进程还没清掉的租约（timeout/SIGTERM 也不会把树留在磁盘上）。
+# lease 还没写出来（`worktree add` 中途被打断）时租约不存在，但半成品树已在盘上 ⇒ 补一手 remove。
+release_lease() {
+	[ -n "${LEASE_ID:-}" ] || return 0
+	local tag="$LEASE_ID" root="${LEASE_ROOT:-$HOME/elden-cache/trees}"
+	LEASE_ID=""
+	if [ -e "$root/.leases/$tag.lease" ]; then
+		cssc_lease release "$tag" >/dev/null 2>&1 \
+			|| say "WARN  tree-lease release $tag 失败（可手动 scripts/tree-lease.sh release $tag）" >&2
+	elif [ -d "$root/active/$tag" ]; then
+		rm -rf "$root/active/$tag"
+	fi
+	return 0
+}
+# 退出收尾（EXIT INT TERM）：先回收租约（树随租约消失），再清 --self-test 夹具
+trap 'release_lease; [ -n "${SELFTEST_TMP:-}" ] && rm -rf "$SELFTEST_TMP"' EXIT INT TERM
+
+cleanup_worktree() { # $1=repo $2=wt —— 有租约时 release 同时做 worktree remove --force + prune
 	[ -n "${1:-}" ] && [ -n "${2:-}" ] || return 0
+	if [ -n "${LEASE_ID:-}" ]; then
+		release_lease
+		return 0
+	fi
 	git -C "$1" worktree remove --force "$2" >/dev/null 2>&1
 	git -C "$1" worktree prune >/dev/null 2>&1
 }
@@ -35,17 +80,22 @@ cleanup_worktree() { # $1=repo $2=wt
 # run_gate <patch-dir> <repo> <base-ref> <label>
 run_gate() {
 	local dir="$1" repo="$2" base="$3" label="$4"
-	local patches=() p rc
-	local wt; wt=$(mktemp -d /tmp/cssc-XXXXXX)
+	local patches=() p rc out tag
+	local wt=""
 
 	if ! git -C "$repo" rev-parse --verify --quiet "${base}^{commit}" >/dev/null; then
 		say "FAIL  $label: base-ref '$base' 不在仓库 $repo"
-		FAIL=$((FAIL+1)); rmdir "$wt" 2>/dev/null; return 1
-	fi
-	if ! git -C "$repo" worktree add --detach "$wt" "$base" >/dev/null 2>&1; then
-		say "FAIL  $label: 无法创建临时 worktree $wt"
 		FAIL=$((FAIL+1)); return 1
 	fi
+	# tag 带 pid + 序号：同机并发两个门互不撞（旧写法靠 mktemp 的唯一目录名）
+	tag="cssc-$$-$RANDOM"
+	LEASE_ID="$tag"   # 先占上：take 被打断时收尾才知道该清哪棵树
+	if ! out=$(cssc_lease take "y700-elden:cssc" "$tag" --base "$repo" --sha "$base" --ttl "$LEASE_TTL" 2>&1); then
+		say "FAIL  $label: 无法创建临时 worktree（tree-lease take 失败：$out）"
+		release_lease; FAIL=$((FAIL+1)); return 1
+	fi
+	wt=$(printf '%s\n' "$out" | awk '/^TAKEN /{print $NF}')
+	[ -n "$wt" ] || { say "FAIL  $label: tree-lease take 没回树路径（$out）"; FAIL=$((FAIL+1)); release_lease; return 1; }
 
 	# shellcheck disable=SC2044  # 文件名无空格是内核补丁目录约定；有则逐个报错
 	for p in $(find "$dir" -maxdepth 1 -name '*.patch' | sort); do
@@ -122,6 +172,9 @@ self_test() {
 	local t; t=$(mktemp -d /tmp/cssc-selftest-XXXXXX)
 	local repo="$t/repo" dir="$t/patches"
 	local rc=0
+	# 自检不碰真登记簿（~/elden-cache/trees）：租约根与树都放到自检目录里
+	SELFTEST_TMP="$t"
+	LEASE_ROOT="$t/trees"
 	git init -q "$repo"
 	git -C "$repo" -c user.email=a@b -c user.name=t commit -q --allow-empty -m base
 	mkdir -p "$dir"
@@ -148,7 +201,7 @@ self_test() {
 	# 判定: 正例必须 PASS 且 2 ok；负例必须 FAIL 且停在 0002
 	[[ "$out1" == *"PASS  selftest-positive"* ]] || { say "SELF-TEST FAIL: 正例未 PASS"; rc=1; }
 	[[ "$out2" == *"FAIL  selftest-negative: 序列在 0002-"* ]] || { say "SELF-TEST FAIL: 负例未 FAIL"; rc=1; }
-	rm -rf "$t"
+	rm -rf "$t"; SELFTEST_TMP=""
 	if [ "$rc" -eq 0 ]; then say "SELF-TEST: PASS"; else say "SELF-TEST: FAIL"; fi
 	return $rc
 }

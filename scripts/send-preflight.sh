@@ -64,11 +64,22 @@
 set -u
 
 REPO=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "not in repo" >&2; exit 2; }
+# 之后的 git 调用一律走显式 -C/路径；pre-commit hook 导出的 GIT_DIR/GIT_INDEX_FILE 会让
+# `worktree add` 拿父仓的 index 而建不出树（PITFALLS #874）⇒ 入口处剥掉（REPO 已在上行取好）。
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY \
+      GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_PREFIX GIT_QUARANTINE_PATH
 CLAIM_CHECK="$REPO/scripts/patch-claim-check.sh"
 RCPT_CHECK="$REPO/scripts/mail-rcpt-check.py"
 RATE_CHECK="$REPO/scripts/send-rate.py"
 MSG_STYLE="$REPO/scripts/msg-style-check.py"
 PRISTINE_SRC=/home/xuqianhui/elden-cache/src/geekidos-linux
+# apply worktree = 每 base tag 一棵的**长期单例缓存**（tree-lease `--ttl 0`，在 active/ 下即 §62 ③
+# 白名单内）。旧路径 /tmp/send-preflight-apply-<tag> 不再新建（既有树不碰，换回旧行为：
+# SEND_PREFLIGHT_APPLY_ROOT=/tmp）。
+TREE_LEASE="${SEND_PREFLIGHT_TREE_LEASE:-$REPO/scripts/tree-lease.sh}"
+TREES_ROOT="${TREE_LEASE_ROOT:-$HOME/elden-cache/trees}"
+ACTIVE_DIR="$TREES_ROOT/active"
+APPLY_ROOT="${SEND_PREFLIGHT_APPLY_ROOT:-$ACTIVE_DIR}"
 BASE_TAGS="v7.3.6-base v7.3.6"   # 顺序回退；--base 显式给时只试一个
 RECEIPT_DIR="$REPO/reports/artifacts/send-preflight"
 
@@ -258,13 +269,24 @@ else
   [ -n "$BASE_TAG" ] || { echo "cannot resolve baseline tag(s) [$BASE_TAGS] in $PRISTINE_SRC" >&2; exit 2; }
 fi
 
-APPLY_WT=/tmp/send-preflight-apply-"$BASE_TAG"
+APPLY_WT_DEFAULT="$APPLY_ROOT/send-preflight-apply-$BASE_TAG"   # §421 的相等比较用它（别写死 /tmp）
+APPLY_WT="$APPLY_WT_DEFAULT"
 if [ ! -d "$APPLY_WT" ]; then
   if [ -n "$TREE" ]; then
     [ -d "$TREE" ] || { echo "tree not a directory: $TREE" >&2; exit 2; }
     APPLY_WT=$TREE
-  elif ! git -C "$PRISTINE_SRC" worktree add --detach "$APPLY_WT" "$BASE_TAG" >/dev/null 2>&1; then
-    echo "cannot materialize apply worktree at $BASE_TAG" >&2; exit 2
+  else
+    # tag 里有 '/' 等（base 可能是分支名）或根被改到 active/ 之外 ⇒ 不登记，老路建树
+    APPLY_TAG="send-preflight-apply-$BASE_TAG"
+    case "$APPLY_TAG" in *[!A-Za-z0-9._-]*|"") APPLY_TAG="" ;; esac
+    if [ -n "$APPLY_TAG" ] && [ "$APPLY_ROOT" = "$ACTIVE_DIR" ]; then
+      mkdir -p "$ACTIVE_DIR"
+      TREE_LEASE_ROOT="$TREES_ROOT" "$TREE_LEASE" take "y700-elden:send-preflight" "$APPLY_TAG" \
+        --base "$PRISTINE_SRC" --sha "$BASE_TAG" --ttl 0 >/dev/null 2>&1 \
+        || { echo "cannot materialize apply worktree at $BASE_TAG" >&2; exit 2; }
+    elif ! git -C "$PRISTINE_SRC" worktree add --detach "$APPLY_WT" "$BASE_TAG" >/dev/null 2>&1; then
+      echo "cannot materialize apply worktree at $BASE_TAG" >&2; exit 2
+    fi
   fi
 fi
 if [ -z "$TREE" ]; then TREE=$APPLY_WT; fi
@@ -418,7 +440,7 @@ done
 # 只在**我们自己建的**缓存 worktree 上做（$APPLY_WT 由本脚本创建、$TREE 未由 --tree 指定），
 # 用户 --tree 指定的树一律不动，只报警。
 if [ "${#APPLIED[@]}" -gt 0 ]; then
-  if [ "$TREE" = "$APPLY_WT" ] && { [ "$APPLY_WT" = "/tmp/send-preflight-apply-$BASE_TAG" ] || [ "$TREE_FROM_BASELINE" = 1 ]; }; then
+  if [ "$TREE" = "$APPLY_WT" ] && { [ "$APPLY_WT" = "$APPLY_WT_DEFAULT" ] || [ "$TREE_FROM_BASELINE" = 1 ]; }; then
     # 累积模式会把补丁真应用进树；BASELINE 推导的树虽然来自缓存，也是我们自动选的，
     # 同样必须恢复 pristine（否则下一轮 G1 会看到脏树退回逐枚，甚至累积假绿）。
     git -C "$TREE" reset --hard -q "${RESET_REF:-$BASE_TAG}" >/dev/null 2>&1
