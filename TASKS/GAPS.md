@@ -128,3 +128,5 @@
 
 ---
 
+
+> **G-E3a 2026-12-08 研究结论（`reports/g-e3a-gtk3-text-input-upstream-20261208.md`）**：GTK3 **调不了** `show_input_panel()`（上游 GTK3 把 `zwp_text_input_manager_v3` 硬编码绑 v1，`imwayland.c:743-744`；而该 request 是 `since=2`）；协议层 **不必须**发 `activate`（`text-input-unstable-v3.xml:518-526` 只说 hints 可忽略）；phoc 两条路径都在（`src/input-method-relay.c` `handle_text_input_enable()` / `handle_text_input_show_input_panel()`），`activate` 被「客户端版本 ≥2」门挡住（门由上游 `832125ad` 引入）⇒ **本机用已有 1-hunk 补丁 `patches/phoc-osk-versiongate-20261111/` 收口**，无「升包即好」路径。⚠ 同时推翻两处旧前提：① 2026-12-06 报告把 `zenity --entry` 当 GTK3（zenity 4.x = GTK4）；② `PITFALLS #615`「每客户端都是 v2」不成立（对象版本 = 客户端 bind 版本）。**待一条设备侧 30 s 消歧命令**（`zenity --version` + `WAYLAND_DEBUG=1 zenity --entry | grep text_input_manager_v3` + `gtk3-demo` 对照）才能结这项。
