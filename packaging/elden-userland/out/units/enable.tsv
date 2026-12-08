@@ -21,3 +21,4 @@ ath12k-retry	default	multi-user.target
 hexagonrpcd-adsp-sensorspd	default	multi-user.target
 waydroid-container	default	multi-user.target
 camera-modules	default	multi-user.target
+elden-reap-session-worker	shutdown	poweroff.target reboot.target halt.target
