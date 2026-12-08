@@ -102,6 +102,7 @@
 - **一次正反判断**：同一方案/推理/建议只做一次正反判断，不重复论证（正文口径；全局同 `~/.pi/agent/AGENTS.md`「硬性规则」第 6 条）。
 - **失败先复盘**：长任务反复失败无进展时，先落盘复盘（操作史/根因/文件清单）再换方案（同全局 `~/.pi/agent/AGENTS.md`）。
 - 不硬编码其他机器的 home 路径；用 `~` 与项目相对路径。
+- **内核/上游一次性树一律 `scripts/tree-lease.sh take <owner> <tag> --base <repo>`**：树根 = `~/elden-cache/trees/active/`（lease 状态在 `~/elden-cache/trees/.leases/`，收尾 `tree-lease gc` 复核）；**`/tmp` 只放可随时删的中间产物**（日志/obj/临时探针），文档里的 `/tmp/<name>` 是历史复现路径、不是现行约定（策略与判据 = `reports/tmp-tree-policy-20261208.md` §4/§6，门 = `scripts/doctor/62-tree-lease.sh`）。
 
 ---
 

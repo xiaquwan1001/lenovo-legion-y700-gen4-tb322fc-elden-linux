@@ -4,6 +4,7 @@
     "agentExcludeDirs": [
       "agents/_parked"
     ],
-    "maxSubagentDepth": 3
+    "maxSubagentDepth": 3,
+    "worktreeBaseDir": "~/elden-cache/trees/pi"
   }
 }
