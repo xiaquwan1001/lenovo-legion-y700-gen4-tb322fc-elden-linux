@@ -304,8 +304,7 @@ v2 客户端靠 `show_input_panel`）落在裁量范围内；代价是 v2 客户
 
 ## 9. 下一步（真正值得做的两条，均非本轮范围）
 
-1. **设备侧 30 s 消歧**（需上机/需授权）：`zenity --version` + `WAYLAND_DEBUG=1 zenity --entry 2>&1 | grep -m2 'text_input_manager_v3'`
-   + 用 **zenity 3.44.x / `gtk3-demo`** 做 v1 对照 ⇒ 一次把 §5.1 的矛盾 A 关掉（若 v1 也无 activate，则改判 phoc 焦点分支）。
+1. ~~**设备侧 30 s 消歧**~~ ⇒ **2026-12-08 已做，见 §11**（矛盾 A 关闭；结论方向也改了：受影响的是 **GTK4**，GTK3 一直是好的）。
 2. **给 0.59 构建链补 `EXTRA_DIR`**：`~/elden-cache/wt/phoc-059-rebase-20261202` 未带 #615 补丁 —— 这是本机 OSK
    自动弹出的**实际**待办（1 hunk，已有补丁文件，2026-11-11 曾验证过），与上游无关。
 
@@ -329,3 +328,35 @@ v2 客户端靠 `show_input_panel`）落在裁量范围内；代价是 v2 客户
 - GNOME/gtk **#3984** — 只作「GTK3 当年 text-input-v3 有打包面问题」的旁注，不含 OSK 请求表态，不支撑任何裁定。
 - `imputnet/helium-linux` #407 — Chromium 系客户端的个案，与 GTK 无关（其「GTK also binds version 1」一句与 E1 方向一致，仅作旁证）。
 - 各类 SEO/发行版 wiki（ArchWiki fcitx5 等）— 无原始引用价值。
+
+
+---
+
+## 11. 2026-12-08 设备侧实测（矛盾 A 关闭；受影响客户端从 GTK3 改判 GTK4）
+
+设备 = TB322FC，会话 `c1`（`phoc` = T98 件 `82c0c595…`、`phosh-osk-stevia` 在跑），探针 =
+`tools/ime-bind-version-probe.py`（GTK3 3.24 客户端，3 s 窗口）；GTK4 对照 = `zenity 4.2.2`。
+OSK 可见性不看像素先看事实源：stevia 的 `sm.puri.OSK0` 有 `Visible` 属性 + `SetVisible(bool)`，
+每次测量前先 `SetVisible(false)` 做基线。原始日志/截图 = `out/g-e3a-disambig-20261208/`（gitignore）。
+
+| 量 | GTK3（`python3-gi` + Gtk 3.24） | GTK4（`zenity 4.2.2`，`ldd` 里 gtk-4 计数 = 1） |
+|---|---|---|
+| `zwp_text_input_manager_v3` 的 bind 版本（phoc 广告 2） | **1** | **2** |
+| `enable` 后的请求序列 | `enable` → `set_surrounding_text` → `set_text_change_cause` → `set_content_type` → `set_cursor_rectangle` → `commit`（无 `show_input_panel`、无 `activate`） | 同左 + `set_available_actions`（v2 才有）；同样**无** `show_input_panel` |
+| phoc 回包 | 2× `done` | **0 个 `done`**（`enable`/`commit` 都被版本门挡掉，等于没处理） |
+| `sm.puri.OSK0 Visible`（基线 false） | **true** ⇒ OSK 自动弹出 | **false** ⇒ 不弹；`a11y-click`/tap 一次输入框后 **true** ⇒「点一下才弹」= T98 的按下路径 |
+
+判读：
+
+1. **矛盾 A 关闭**：2026-12-06 那份「GTK3 bind 2」的样本确实是 GTK4 的 `zenity`；真 GTK3 绑 **1**，与上游
+   `imwayland.c:743-744` 一致。`PITFALLS #615` 的机制句「phoc 广告 v2 ⇒ 每个客户端都是 v2」同样作废。
+2. **方向修正（本轮新结论）**：`handle_text_input_enable()` 的版本门 `version >= SHOW_INPUT_PANEL_SINCE_VERSION(2) ⇒ return`
+   只挡 v2 客户端 —— 也就是 **GTK4 / 所有按 v2 绑的客户端**：它们的 `enable` 既不激活 OSK、也拿不到 `done`，
+   而 GTK4 只在**点按**时才发 `show_input_panel`（与 §3 的 WebKit/GTK 4.14 记录同向），所以表现为「点一下才弹」。
+   GTK3（v1）走的是 enable→`activate_osk` 老路，**本来就是好的**——「GTK3 发不出 show_input_panel ⇒ 是缺口」
+   这个立论要撤：GTK3 的请求面残缺属实，但它不构成 OSK 不弹的成因。
+3. 因此 `patches/phoc-osk-versiongate-20261111/`（去门，enable 一律 `activate_osk`）仍然是**正解**，而且它要修的
+   是 GTK4 这一侧；在役 T98 件**没有**这枚补丁（`reports/t98-ime-deactivate-20261203.md:31` 也记着门还在），
+   所以 §9 的第 2 条（给 0.59 构建链补上补丁并上机）才是这条线的实际待办。
+4. 未验：装上此后 GTK4 是否**无需点按**即弹（预期是，因为门被删）；也未验 GTK3 与 T98 按下路径叠加后有没有
+   双弹/抖动。上机验证判据 = 同一 A/B（`Visible` 属性）+ 三条窗口（GTK3 探针 / zenity / foot）。
