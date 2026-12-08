@@ -132,8 +132,14 @@ PY
   # 文档门
   bash scripts/check-doc-assets.sh >/tmp/gate-r65e-docassets.log 2>&1 \
     && ok "check-doc-assets rc=0" || fail "check-doc-assets rc!=0（见 /tmp/gate-r65e-docassets.log）"
-  local out; out=$(bash scripts/check-doctor.sh --only 15,39 2>&1)
-  echo "$out" | grep -q 'FAIL=0' && ok "doctor 15,39 FAIL=0" || fail "doctor 15,39 有 FAIL"
+  # check-doctor 的 --only 只接受单个选择器（无逗号列表）⇒ 分两次跑
+  local o15 o39
+  o15=$(bash scripts/check-doctor.sh --only 15 2>&1); o39=$(bash scripts/check-doctor.sh --only 39 2>&1)
+  if echo "$o15" | grep -q 'FAIL=0' && echo "$o39" | grep -q 'FAIL=0'; then
+    ok "doctor --only 15 / --only 39 各 FAIL=0"
+  else
+    fail "doctor --only 15 或 --only 39 有 FAIL"
+  fi
 }
 
 lane_f() {
