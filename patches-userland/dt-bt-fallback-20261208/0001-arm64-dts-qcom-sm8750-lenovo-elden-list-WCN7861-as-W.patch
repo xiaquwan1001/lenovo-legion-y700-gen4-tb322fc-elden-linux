@@ -1,0 +1,31 @@
+From a3b62ac989269f9f10d5c1824f6ca5d312b64396 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Tue, 8 Dec 2026 16:12:35 +0800
+Subject: [PATCH] arm64: dts: qcom: sm8750-lenovo-elden: list WCN7861 as
+ WCN7850 BT fallback
+
+The Bluetooth node declares only qcom,wcn7861-bt. WCN7861 runs the WCN7850
+UART protocol and needs the same supplies, so list the pair and let the
+WCN7850 binding validate the node.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@ustc.edu.cn>
+---
+ arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+index aa28614b111a4..c83a08575d62f 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -3025,7 +3025,7 @@ &uart14 {
+ 
+ 	/* WCN7861 Peach/Brahma v2 uses the WCN7850 UART protocol. */
+ 	bluetooth {
+-		compatible = "qcom,wcn7861-bt";
++		compatible = "qcom,wcn7861-bt", "qcom,wcn7850-bt";
+ 
+ 		firmware-name = "brhbtnv20.bin", "brhbtfw20.tlv";
+ 		/* Android-assigned public address, stored little-endian in DT. */
+-- 
+2.53.0
+
