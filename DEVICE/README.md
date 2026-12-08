@@ -31,6 +31,12 @@
 - **纪律**：任何「取不到画面/复验失败」的结论之前，先唤醒再看一眼，否则会把熄屏误判成功能坏。
 - **设备侧命令口径（现役 Debian 13 trixie 根）**：哪些 Alpine/busybox 期写法已过时或**会打爆设备**（`wlr-randr --off` 让 phoc 退出、`pkill -f` 自匹配、`apk`/`rc-service`/`/root/glibc-rootfs` 废路径…）逐条审计 = `reports/in-device-stale-commands-audit-20261129.md`（有害 6 / 过时 9 / 废路径 4 组，含改法）。
 
+### 1.1b 平板当开发终端（主机断电时的替代工作面，2026-12-08 加）
+
+- **正文 = `DEVICE/dev-terminal.md`**：最小工具集（gh/glab/mosh/rg/fzf/gdb/python-venv…）、代理栈两选一（`mihomo.service` 无头默认 / bettbox GUI 互斥）、WiFi 实测矩阵与验收命令、四条已知坑。
+- **一句话判据**：只在平板做轻量工作（读码/改文/提 PR/抓页），**编内核仍然回主机**（平板过热会断电重启到 BL）。
+- **WiFi 现态**：vivo X200 Ultra 热点可用（priority 10）；**P40 Pro 热点不可用**（`beacon rx` 恒 1、每 10–15 s 拆链，关 powersave 无效，同机连 ustcnet 5 GHz 正常 ⇒ AP 组合问题）；ustcnet 通但代理节点全黑洞。
+
 ### 1.1 内核与软件基线
 
 > **注（2026-11-20 批二，A4 判「三代口径叠写」）**：本节按时间**倒序**叠写，★/★★/★★★ 只是不同年代的标记层；**现态 = 日期最新的最顶条目**，其下所有旧条目（含旧「现态」字样）均为历史沿革，读现态不需要往下看。冲突时按 `INDEX.md` §2 时间序裁决。

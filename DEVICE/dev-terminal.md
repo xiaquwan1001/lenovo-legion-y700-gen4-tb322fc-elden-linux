@@ -1,0 +1,58 @@
+# 平板当开发终端（主机断电时的替代工作面）
+
+> 立档 2026-12-08。入口指针 = `DEVICE/README.md` §1.1b。适用范围：**只在平板上做轻量工作**（读代码、改文档/脚本、小改补丁、`gh` 提 PR、抓网页、传文件），
+> **不**在平板上编内核（项目硬规则：不要在本机平板上编译，过热 → 断电重启到 BL）。
+
+## 1. 已装的最小集（2026-12-08 实测，平板 = Debian forky/sid aarch64，根 190G 用 113G）
+
+| 用途 | 包/来源 | 备注 |
+|---|---|---|
+| 代理客户端（GUI） | `bettbox 1.20.3+2026120101`（官方 `Bettbox-1.20.3-linux-arm64.deb`，36% 体积是 `BettboxCore`） | 主机的 bettbox 配置已拷到 `~xuqianhui1001/.local/share/com.appshub.bettbox`（含订阅 profile + token）；旧配置在 `config.json.bak-20261127-*` |
+| 代理内核（无头） | `/usr/local/bin/mihomo` v1.19.34（上游 `MetaCubeX/mihomo`，静态 arm64）+ `/etc/mihomo/{config.yaml,geoip.metadb,GeoSite.dat,ASN.mmdb}` | 配置/geo 从 bettbox 目录拷出；`systemd/mihomo.service` **已 enable**，mixed-port 7890 |
+| GitHub CLI | `gh 2.106.1`（官方 arm64 deb，比 Debian 的 2.46 新） | 用主机同 token；`gh auth setup-git` 已写 `credential.https://github.com.helper`（root 与 1001 两账户都配了） |
+| GitLab CLI | `glab 1.53`（Debian） | 未登录（要 token 时手工 `glab auth login`） |
+| 连接韧性 | `mosh`（含 `mosh-server`）、`autossh`、`socat` | 平板 WiFi 抖动时不掉 tmux 会话 |
+| 搜索/浏览 | `ripgrep`(rg)、`fd-find`(fdfind)、`fzf`、`bat`(batcat)、`tree` | 原有：git/curl/vim/tmux/gcc/clang/cmake/ninja/jq/rsync/htop/python3 |
+| Python/调试/下载 | `python3-pip`(26.3, 带 venv)、`gdb 18.1`、`aria2`、`git-lfs` | pip 装东西用 `python3 -m venv`（forky 是 PEP 668 externally-managed） |
+
+**故意不装**：`npm` 会拖 375 个包 / 37 MB（`nodejs` 本体只 20 包 / 16 MB）。要跑 pi 或前端工具链再单装 `nodejs npm`。
+
+## 2. 代理栈（两选一，互斥：都占 7890/9090）
+
+```sh
+# A. 无头（默认，已 enable，SSH 开发走这条）
+systemctl start|stop|status mihomo
+# B. GUI（bettbox；起之前先 stop mihomo）
+systemctl stop mihomo && /usr/share/Bettbox/Bettbox &
+```
+
+- **自动注入**：`/etc/profile.d/zz-proxy.sh` 只在 `127.0.0.1:7890` 真能连上时才 `export http(s)_proxy/all_proxy/no_proxy`（宿主同口径的 no_proxy 白名单）；代理没起就什么都不设，不会把整机网络搞死。
+- 非登录 shell / GUI 程序不走这段，需要显式 `https_proxy=http://127.0.0.1:7890`。
+- 订阅更新：GUI 里手动更新 profile；或从主机重拷 `profiles/*.yaml` → `/etc/mihomo/config.yaml`（拷完 `mihomo -t -d /etc/mihomo` 验一次）。
+
+## 3. WiFi 实测矩阵（2026-12-08，`iw dev wlan0 station dump` 的 `beacon rx` 判读）
+
+| AP | 频段 | 结果 |
+|---|---|---|
+| **ustcnet**（校园） | 5 GHz 5805 | 连通、`beacon rx` ≈6/s 正常；**但节点全是黑洞**（`curl https://api.github.com` 超时、`ping 223.5.5.5` 通）⇒ 只能当无代理出口 |
+| **P40 Pro 热点** | 5 GHz 5745（唯一 BSS，无 2.4G） | **不可用**：关联成功但 `beacon rx` 恒 = 1、每 10–15 s 拆链、200 s 内从不拿到 IPv4。关 `powersave` 无效；同机同 5 GHz 连 ustcnet 正常 ⇒ **AP 组合问题，不是频段问题**。`connection.autoconnect` 已置 no |
+| **vivo X200 Ultra 热点** | 手机热点 | **可用**：约 15 s 拿到 IPv4、`beacon rx` ≈6/s、github 直连 4 s / 走代理 0.8 s。`autoconnect=yes priority=10`（ustcnet 优先级 0） |
+
+## 4. 验收命令（换机/重装后按顺序跑）
+
+```sh
+ssh root@192.168.7.1 'nmcli -t -f NAME,DEVICE connection show --active | head -3'   # 在哪个 AP 上
+ssh root@192.168.7.1 'iw dev wlan0 station dump | grep -E "beacon rx|signal"'       # ≥5/s 才算链路正常
+ssh root@192.168.7.1 'systemctl is-active mihomo; curl -sS --proxy http://127.0.0.1:7890 -o /dev/null -w "%{http_code}\n" https://api.github.com/'
+ssh root@192.168.7.1 'gh auth status; git ls-remote https://github.com/appshubcc/Bettbox HEAD'
+ssh root@192.168.7.1 'mihomo -t -d /etc/mihomo'                                     # 订阅/配置是否还合法
+```
+
+预期：`200` / `Logged in ... xiaquwan1001` / `configuration file ... test is successful`。
+
+## 5. 已知坑
+
+- 拷主机 `.gitconfig` 到别的机器会带进**主机专属 credential helper**（`git-credential-pifile`/`-keyring`/`-oauth-refresh`/`-glab`），路径在平板上不存在 ⇒ 必须删掉，只留 `!/usr/bin/gh auth git-credential`。
+- 主机 `~/.config/gh/hosts.yml` 里的 token 字段不足以直接复用（平板上实测报 `token is invalid`）；正确做法 `gh auth token | ssh root@… 'gh auth login --with-token'`。
+- 设备侧 `pkill -f "/usr/share/Bettbox/Bettbox"` 会**自匹配 ssh 命令自己**（rc=255 掉线）；写字符组 `[B]ettbox`（见技能 `pkill-self-match`）。
+- bettbox GUI 首次启动会打印 `[Script] Execution failed: JS Script Error: main is not defined` —— 是主机配置里带的脚本，不影响代理（实测 7890 出网 200）。
