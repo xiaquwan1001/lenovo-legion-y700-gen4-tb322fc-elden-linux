@@ -76,3 +76,13 @@
 ## 6. deploy.sh
 
 见本目录 `deploy.sh`（**默认 `--dry-run`**；`--apply` 实际落；`--rollback` 恢复 `/usr/bin/phosh-osk-stub` divert 件为现役）。动作 = scp overlay tar → 解到 `/` → `glib-compile-schemas /usr/local/share/glib-2.0/schemas` → 重启会话内 OSK 进程。**不自动改 `scripts/ime-single-stack.sh`**（§4/§5 的同批改法需人工过目）。
+
+## 7. r65 增补（2026-12-08）：上游投递面再裁定
+
+- **`layout/0006` / `0007` 均不再投递**：母 issue `#127` 已于 2026-12-02 关闭（我们自认原复现段有误、并撤回 `!344`），
+  且我方 cleanup MR **`!348`（2026-12-04 merged）删掉了 `on_keypad_symbol_pressed()`** ⇒ `0006` 的 keypad 段在上游 `main` 已无落点，
+  主布局段又反向于上游 `main:332` 的 `KEY_BACKSPACE` 键事件默认。两件**仅作本机串联件保留**（顺序 `0006`→`0007`，已验 `--check` 全绿）。
+  裁定与命令读数 = `reports/stevia-draft-r65-20261208.md` §3。**设备行为不变**：默认走上游语义，droidloom 用 `POS_BACKSPACE_VIA_IM=delete-surrounding`。
+- **`#57`（completer 注册表 / pipe 协议）= 评论稿**，无补丁：`r65-issue57-comment.md`（1185 字符 / 20 行，含 AI 披露行）。
+  依据 = `PosCompleter` 已有 `set_surrounding_text`/`set_selected` vfunc（`src/pos-completer.h:50,70`），而 pipe completer 只实现 4 个 vfunc
+  （`src/completers/pos-completer-pipe.c:380-383`）⇒ 缺的是实现不是 API。查重表（`#57` open+`helpwanted`、无实现 MR；`#28/#29/#32/#108/#109` 同族）见报告 §1。
