@@ -1,4 +1,4 @@
-<!-- 结构指纹 fp=57159f87d35797a1（--check 只比这个；引用计数不进指纹、随生成刷新） -->
+<!-- 结构指纹 fp=63bf8a1b2a112f68（--check 只比这个；引用计数不进指纹、随生成刷新） -->
 <!-- 本文件由 scripts/gen-scripts-index.py 生成；不要手改。
      重新生成：python3 scripts/gen-scripts-index.py
      过期检查：python3 scripts/gen-scripts-index.py --check   (rc=1 = 需要重新生成) -->
@@ -7,8 +7,8 @@
 
 `scripts/` 是「命名即接口」的命令层：**没有统一 dispatch**，每个任务一个脚本。本索引给地图，不是规范。设计与统计口径见 `reports/scripts-index-20261120.md`（arch-audit P1#3）。
 
-- 入口总数：**539**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
-- 分组：门禁 169 / 设备操作 131 / 造件 88 / 取证 60 / 一次性 4 / 公共库 8 / 其它 79
+- 入口总数：**540**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
+- 分组：门禁 170 / 设备操作 131 / 造件 88 / 取证 60 / 一次性 4 / 公共库 8 / 其它 79
 - 引用数为 0 的孤立件：**1**（判定口径见下）
 
 ## 判据（怎么读这张表）
@@ -24,7 +24,7 @@
 
 > 本文件由生成器重写，**手改会被下一次生成覆盖**；要改内容就改被索引脚本的头注释，要改分组就改 `gen-scripts-index.py` 的 `GROUPS`。
 
-## 门禁（169）
+## 门禁（170）
 
 | 入口 | 用途 | 引用 |
 |---|---|---|
@@ -34,13 +34,13 @@
 | `scripts/doctor/05f-abi.sh` | §5f ABI 敏感项一致性（内核 ↔ 模块树）。 | 11 |
 | `scripts/doctor/06-hygiene.sh` | §6 静态卫生（防造轮回退）：设备锁单一真源 + bashism + 死脚本。 | 17 |
 | `scripts/doctor/09-sessions.sh` | §9 SESSIONS/ 快照一致性（委托 scripts/check-sessions.sh）。 | 11 |
-| `scripts/doctor/10-history.sh` | §10 HISTORY 对账（<0.1 s）。 | 11 |
+| `scripts/doctor/10-history.sh` | §10 HISTORY 对账（<0.1 s）。 | 12 |
 | `scripts/doctor/11-hooks.sh` | §11 提交钩子生效性（hooksPath 必须指向 .githooks）。 | 11 |
 | `scripts/doctor/12-modular.sh` | §12 驱动模块化门禁（锚点不回退 / olddefconfig 幂等 / tristate 自洽）。 | 9 |
 | `scripts/doctor/13-assets.sh` | §13 文档引用的资产路径存在性（委托 scripts/check-doc-assets.sh）。 | 13 |
 | `scripts/doctor/14-layout.sh` | §14 顶层布局注册表（委托 scripts/check-layout.sh）。 | 11 |
 | `scripts/doctor/15-timeline.sh` | §15 时间序健康：INDEX.md §0「现在一页」是否存在且没落后于最新会话证据。 | 22 |
-| `scripts/doctor/17-shell-hygiene.sh` | §17 设备命令静态卫生（委托 scripts/check-shell-hygiene.py）。 | 12 |
+| `scripts/doctor/17-shell-hygiene.sh` | §17 设备命令静态卫生（委托 scripts/check-shell-hygiene.py）。 | 13 |
 | `scripts/doctor/18-flashpkg-geometry.sh` | §18 线刷包几何自检（委托 scripts/rawprogram-preflight.py） | 8 |
 | `scripts/doctor/19-slotattr-selftest.sh` | §19 槽位属性工具自检（委托 slot-attr.py --selftest） | 8 |
 | `scripts/doctor/20-rootfs-image.sh` | §20 磁盘根镜像「起得来 / 登得入」写前门（委托 scripts/rootfs-image-check.py） | 8 |
@@ -51,7 +51,7 @@
 | `scripts/doctor/25-out-status.sh` | §25 out/ 造件生命周期账本门（委托 scripts/out-status.py --check）。 | 14 |
 | `scripts/doctor/26-vbmeta-b-chain.sh` | §26 b 槽自签 AVB 链一致性门（委托 scripts/build-vbmeta-b.sh --check）。 | 8 |
 | `scripts/doctor/27-bootimg-cmdline.sh` | §27 boot/vendor_boot cmdline 改写器自检门（委托脚本自带 --selftest）。 | 9 |
-| `scripts/doctor/28-soft-bl-selftest.sh` | §28 Linux→bootloader 软路径门（lib-soft-bootloader 自检 + 反作弊 + 反回归） | 8 |
+| `scripts/doctor/28-soft-bl-selftest.sh` | §28 Linux→bootloader 软路径门（lib-soft-bootloader 自检 + 反作弊 + 反回归） | 9 |
 | `scripts/doctor/29-out-candidate-sha.sh` | §29 上机候选件 sha 账目门（委托 scripts/out-candidate-sha.py --check） | 7 |
 | `scripts/doctor/30-tasks-routing.py` | TASKS 台账「章节路由」门（2026-11-26 拆分后新增） | 14 |
 | `scripts/doctor/31-reports-index.sh` | §31 reports/README.md 新鲜度门（委托 scripts/reports-index.py --check）。 | 12 |
@@ -62,21 +62,21 @@
 | `scripts/doctor/36-firmware-manifest.sh` | §36 设备固件台账双向门（P3 固件清单化 lane，2026-11-29）。 | 8 |
 | `scripts/doctor/37-board-dts-pure-upstream.sh` | §37 纯上游 schema 下的板级 DTS 诊断数门（T82 第一件）。 | 16 |
 | `scripts/doctor/38-repo-boundaries.sh` | §38 repo 边界账门（versions/repo-boundaries.tsv ↔ 磁盘）。 | 10 |
-| `scripts/doctor/39-mail-subscriptions.sh` | §39 邮件列表订阅台账门（PITFALLS #815 的机制化）。 | 9 |
+| `scripts/doctor/39-mail-subscriptions.sh` | §39 邮件列表订阅台账门（PITFALLS #815 的机制化）。 | 10 |
 | `scripts/doctor/40-style-calibration.sh` | §40 上游风格校准门（reviewer 批评 → 本地规则，2026-12-01 新要求之一）。 | 10 |
 | `scripts/doctor/41-session-archive.sh` | §41 旧会话归档索引一致门（ARCHIVE-INDEX.tsv ↔ 磁盘）。 | 12 |
 | `scripts/doctor/42-send-preflight.sh` | §42 投递前组合预检门（send-preflight.sh 的接线与拒发能力）。 | 14 |
 | `scripts/doctor/43-desktop-baseline.py` | check-doctor §43：forky 桌面栈基线不变量门（T88/T89 固化成机器判据）。 | 37 |
 | `scripts/doctor/44-payload-kconfig.py` | check-doctor §44：payload 拷进树的 `.c` 必须有人编译它（T101 固化成机器判据）。 | 7 |
-| `scripts/doctor/45-user-display-leak.py` | check-doctor §45：本项目工具链的 GUI 客户端不得连在用户图形会话上。 | 28 |
+| `scripts/doctor/45-user-display-leak.py` | check-doctor §45：本项目工具链的 GUI 客户端不得连在用户图形会话上。 | 29 |
 | `scripts/doctor/46-device-deployed.py` | check-doctor §46：设备部署门（设备上跑的必须是**进度最新且功能最全**的那一版）。 | 13 |
 | `scripts/doctor/47-single-dm.py` | check-doctor §47：只能有一个 display manager，且必须是 greetd。 | 4 |
 | `scripts/doctor/48-cell-overrides.sh` | check-doctor §48：droidloom 升级路径必须合并 `cell.json` 的覆盖项。 | 4 |
 | `scripts/doctor/49-serial-evidence.sh` | check-doctor §49：设备串口取证通道必须「活着 + 新鲜 + 真跨过一次启动」。 | 3 |
 | `scripts/doctor/50-pending-ledger.sh` | §50 待批台账门（`.pi/pending/ledger.jsonl` 是常驻真值，不是当轮报告）。 | 6 |
 | `scripts/doctor/51-close-txn.sh` | §51 收尾事务门（`scripts/close-txn.sh` 是收尾的唯一命令版，每条会话都跑）。 | 6 |
-| `scripts/doctor/52-host-queue.sh` | §52 只读巡检队列门（`elden-host-queue.timer` 每 15 min 无人值守跑）。 | 5 |
-| `scripts/doctor/53-device-job.sh` | §53 设备窗事务门（`.pi/AGENT-OPS.md` §2「设备窗 = 一笔事务」的机器面）。 | 5 |
+| `scripts/doctor/52-host-queue.sh` | §52 只读巡检队列门（`elden-host-queue.timer` 每 15 min 无人值守跑）。 | 6 |
+| `scripts/doctor/53-device-job.sh` | §53 设备窗事务门（`.pi/AGENT-OPS.md` §2「设备窗 = 一笔事务」的机器面）。 | 6 |
 | `scripts/doctor/54-build-slot.sh` | §54 构建资源槽自取自放门（`AGENTS.md`「构建抢槽位」是硬规则，泄漏连累所有 lane）。 | 6 |
 | `scripts/doctor/55-lane-scope.sh` | §55 lane 写者边界门（versions/lane-scope.tsv ↔ 工作区真实改动）。 | 9 |
 | `scripts/doctor/56-plans-hygiene.sh` | §56 计划目录结构与门禁在位（`.pi/plans/<slug>/`）。 | 4 |
@@ -85,7 +85,7 @@
 | `scripts/doctor/59-mail-ledger.sh` | §59 台账阈值表门（versions/mail-ledger-thresholds.tsv ↔ scripts/mail-ledger-check.py）。 | 8 |
 | `scripts/doctor/60-no-send-claim.sh` | §60 「自称零外发 ⇒ 正文不得有实发痕迹」门（judge = scripts/no-send-claim-check.py）。 | 8 |
 | `scripts/doctor/61-firmware-swap.sh` | §61 A 类固件换装/回滚门（scripts/firmware-swap-a-class.sh）。 | 4 |
-| `scripts/doctor/62-tree-lease.sh` | §62 内核树地契门（`/tmp` 新树 / 过期 lease / 未登记 worktree，三判据只 WARN）。 | 18 |
+| `scripts/doctor/62-tree-lease.sh` | §62 内核树地契门（`/tmp` 新树 / 过期 lease / 未登记 worktree，三判据只 WARN）。 | 24 |
 | `scripts/doctor/_lib.sh` | shellcheck shell=bash | 63 |
 | `scripts/doctor/ab-bench.sh` | bench.sh — check-doctor 新旧 A/B（2026-11-05 脚本审计的验收装置） | 10 |
 | `scripts/acceptance-automation.sh` | 触屏 / 音频 / 输入法 三条设备验收链的自动化入口（2026-12-06 第二十八轮 lane g） | 3 |
@@ -97,13 +97,13 @@
 | `scripts/assert-kernel-sane.sh` | 打包前的「内核身份 / 存活」硬门（pack-time gate）。 | 50 |
 | `scripts/atl-audio-probe.sh` | T105 能力面 #5：把 ATL「音频出声」变成机判（2026-12-05，第二十三轮 lane c） | 42 |
 | `scripts/atl-run.sh` | T105 P1：单个 APK 在 ATL 上的「到哪一阶段」夹具（2026-12-04，lane C） | 121 |
-| `scripts/bot-review-check.py` | 把「机器人评审」变成每轮必扫的机检项（2026-12-02 用户要求）。 | 177 |
+| `scripts/bot-review-check.py` | 把「机器人评审」变成每轮必扫的机检项（2026-12-02 用户要求）。 | 179 |
 | `scripts/cam-load-verify.sh` | 在设备上当 root 跑：加载相机模块栈并做前后对拍（Q24 口径：加载后不要燄屏）。 | 11 |
 | `scripts/capability-audit.sh` | 设备能力集合的**只读**现查（DEVICE/CAPABILITIES.md 的复现入口） | 10 |
 | `scripts/check-abi-config.sh` | 内核 .config 的 ABI 敏感项门禁（build/pack-time gate）。 | 36 |
 | `scripts/check-device-deployed.py` | 「设备部署 = 进度最新且功能最全」自动检测门（纯主机侧 + 一次只读 ssh）。 | 8 |
-| `scripts/check-doc-assets.sh` | 文档里用反引号写出的资产路径必须真实存在。 | 80 |
-| `scripts/check-doctor.sh` | elden 项目医生 — 机器账自检（只读，不改任何文件） | 538 |
+| `scripts/check-doc-assets.sh` | 文档里用反引号写出的资产路径必须真实存在。 | 85 |
+| `scripts/check-doctor.sh` | elden 项目医生 — 机器账自检（只读，不改任何文件） | 543 |
 | `scripts/check-ime-candidates.sh` | 中文候选条自检（OSK pipe completer 离线基测，只读设备） | 4 |
 | `scripts/check-init.sh` | init 单一真源 / 可运行性自检（主机侧，只读） | 14 |
 | `scripts/check-layout.sh` | 顶层布局注册表门（versions/layout.tsv ↔ 磁盘 ↔ INDEX.md） | 43 |
@@ -120,7 +120,7 @@
 | `scripts/d23-kdump-run.sh` | D23 崩溃取证通道：kdump 可行性实测的一条链（主机侧驱动，默认 --dry-run） | 27 |
 | `scripts/deploy-bt-suspend-guard.sh` | 把 BT suspend 保护钩子部署到设备并验证。 | 10 |
 | `scripts/deploy-haptic-sound.sh` | 部署/自检「aw86927 震动 + 按键音」两件本地补件。 | 11 |
-| `scripts/device-ctl` | 平板（TB322FC/elden）宿主机侧统一控制 CLI | 913 |
+| `scripts/device-ctl` | 平板（TB322FC/elden）宿主机侧统一控制 CLI | 917 |
 | `scripts/device-ctl-selftest.sh` | device-ctl 的离线自检入口（不碰设备；check-doctor / 提交前跑） | 9 |
 | `scripts/device-regression-selftest.sh` | scripts/device-regression.sh 的离线自检（绝不连设备） | 4 |
 | `scripts/device-regression.sh` | 把已落地的机器判据接成**一条命令**的设备回归入口 | 71 |
@@ -128,17 +128,18 @@
 | `scripts/driver-snapshot-diff.sh` | 比对两次 driver-snapshot.sh 的输出，按「变了什么」排序输出。 | 10 |
 | `scripts/droidloom-57-upgrade.sh` | droidloom 55→57 整包升级（宿主件 + runtime + images + package.json） | 2 |
 | `scripts/droidloom-58-upgrade.sh` | droidloom 55→58 整包升级（宿主件 + runtime + images + package.json） | 28 |
-| `scripts/droidloom-59-upgrade.sh` | droidloom 55→59 整包升级（宿主件 + runtime + images + package.json） | 14 |
+| `scripts/droidloom-59-upgrade.sh` | droidloom 55→59 整包升级（宿主件 + runtime + images + package.json） | 15 |
 | `scripts/droidloom-61-upgrade.sh` | droidloom 55→61 整包升级（宿主件 + runtime + images + package.json） | 42 |
 | `scripts/droidloom-cell-net.sh` | droidloom cell「出网」保持件（主机侧出件；设备上跑一次 apply，unit 负责跨重启） | 57 |
 | `scripts/droidloom-rb-fetch.py` | 用 rayburst/aria2 引擎的 JSON-RPC 下载并校验 sha256（替代手拼 curl/aria2c）。 | 0 |
+| `scripts/droidloom-rotation-check.sh` | 「宿主旋转后 Android 是否被非等比拉伸 / 是否留旧方向窗口」的判据脚本 | 3 |
 | `scripts/droidloom-symbol-matrix.sh` | droidloom runtime/bin ↔ runtime/lib64 的按名符号矩阵（第三十二轮定因工具） | 6 |
 | `scripts/dump-verdict.py` | 「这次 dump 失败了吗？还是分区真的不存在？」的唯一判据。 | 18 |
 | `scripts/env-build-slot-selftest.sh` | scripts/env-build.sh 的 kbuild() 资源槽集成自检（不真编译） | 6 |
 | `scripts/firmware-audit.sh` | 设备 /lib/firmware 手工注入件台账双向闸（P3 固件清单化 lane，2026-11-29）。 | 21 |
-| `scripts/gate-board-dts-pure-upstream.sh` | 纯上游 schema 下的板级 DTS 诊断数门（T82 第一件，2026-12-01） | 55 |
+| `scripts/gate-board-dts-pure-upstream.sh` | 纯上游 schema 下的板级 DTS 诊断数门（T82 第一件，2026-12-01） | 57 |
 | `scripts/gate-matrix.py` | 仓库门禁分级验收矩阵（2026-12-01 工单 B）。 | 16 |
-| `scripts/gate-upstream-dtbs.sh` | 上游补丁系列的 DTS 机械门（缺口 N6，2026-12-01） | 41 |
+| `scripts/gate-upstream-dtbs.sh` | 上游补丁系列的 DTS 机械门（缺口 N6，2026-12-01） | 49 |
 | `scripts/gen-scripts-index.py` | 生成 scripts/ 索引（scripts/README.md + 机读 TSV），可重跑、可挂门。 | 98 |
 | `scripts/gesture-apk-flows-fs-cases.sh` | fullscreen_state 的判定夹具（唯一一份真值表） | 7 |
 | `scripts/gesture-apk-flows-selftest.sh` | scripts/gesture-apk-flows.sh 的离线自检（绝不连设备） | 7 |
@@ -153,16 +154,16 @@
 | `scripts/lib-gate-report.sh` | 报告契约（跨轮共用）：字节下限 + N 组必备 pattern（grep -E，可用 \| 交替）。 | 8 |
 | `scripts/mail-draft-check.py` | 投递前静态核对 `send-mail-ustc.py` 草稿（离线，零网络）。 | 40 |
 | `scripts/mail-ledger-check.py` | 通信台账阈值表的唯一判据（真值表 = versions/mail-ledger-thresholds.tsv）。 | 10 |
-| `scripts/mail-rcpt-check.py` | 发信前逐收件人做 SMTP RCPT 预检（空发件人 + 不投数据）。 | 43 |
-| `scripts/mail-sub-check.py` | 内核子系统邮件列表的**订阅状态机判**（PITFALLS #815 的机制化）。 | 152 |
+| `scripts/mail-rcpt-check.py` | 发信前逐收件人做 SMTP RCPT 预检（空发件人 + 不投数据）。 | 48 |
+| `scripts/mail-sub-check.py` | 内核子系统邮件列表的**订阅状态机判**（PITFALLS #815 的机制化）。 | 158 |
 | `scripts/mobian-daily-baseline.sh` | 把 Debian/Mobian 目标根补齐到「日用可用」（幂等；主机侧驱动） | 38 |
-| `scripts/msg-style-check.py` | 内核补丁 commit message 风格门（2026-12-03，判据 = Konrad Dybcio 原话， | 652 |
+| `scripts/msg-style-check.py` | 内核补丁 commit message 风格门（2026-12-03，判据 = Konrad Dybcio 原话， | 667 |
 | `scripts/no-send-claim-check.py` | 「自称零外发 ⇒ 正文不得有实发痕迹」的唯一判据。 | 8 |
 | `scripts/osk-flows-selftest.sh` | scripts/osk-flows.sh 的离线自检（**绝不连设备**） | 6 |
 | `scripts/osk-flows.sh` | 把 phosh/Stevia 侧四件「真人手指」验收改成**机器判据**（T55 / T49 / T58 / T28） | 31 |
 | `scripts/out-archive.py` | out/*.img 归档器 —— out/ 只留在用件与取证件，历史镜像 mv 到 backup/out-history-<date>/。 | 65 |
 | `scripts/out-manifest-check.py` | out/ 造件「报告↔镜像」账本门（2026-11-20，arch-audit P0#2） | 17 |
-| `scripts/patch-claim-check.sh` | 修前向门禁：补丁 commit message 里的论断必须能在 pristine 上游树里找到。 | 544 |
+| `scripts/patch-claim-check.sh` | 修前向门禁：补丁 commit message 里的论断必须能在 pristine 上游树里找到。 | 552 |
 | `scripts/pending-queue.py` | 「待人工 / 待外发 / 待设备」台账的求值器（只读，绝不外发任何东西）。 | 36 |
 | `scripts/phosh059-stage-check.sh` | phosh059-stage-check.sh - offline dependency check for the phosh 0.59 stage dir. | 7 |
 | `scripts/preinstall-soname-check.sh` | 上机**前**查一个交叉编件的动态库依赖能不能在设备上解析（PITFALLS #823） | 13 |
@@ -174,19 +175,19 @@
 | `scripts/rootfs-image-check.py` | 磁盘根 ext4 镜像「能不能起 / 能不能登入」的写前门（主机侧，只读） | 9 |
 | `scripts/round-gate-split.sh` | 把「一轮一坨」的 gate.sh 拆成逐 lane 入口 + 共享库 + 薄调度器 | 6 |
 | `scripts/round-new.sh` | 派发轮骨架生成器：一条命令产出 PLAN.md + gate.sh，不再手抄样板 | 7 |
-| `scripts/doctor/s07-08-docs.py` | check-doctor §7/§8 入口文档与索引对账（纯文本判据）。 | 53 |
+| `scripts/doctor/s07-08-docs.py` | check-doctor §7/§8 入口文档与索引对账（纯文本判据）。 | 55 |
 | `scripts/doctor/s16-tasks-counts.py` | check-doctor §16：TASKS §0 手写数字 ↔ 计数脚本自动比对。 | 22 |
 | `scripts/doctor/s38-upstream-ledger.py` | check-doctor 子门：TASKS/UPSTREAM.md 上游对象台账的结构门。 | 2 |
-| `scripts/send-approval.sh` | — 发信前「用户显式二次核对」的申请/批准台账（2026-12-01 用户要求）。 | 252 |
-| `scripts/send-preflight.sh` | 投递前组合预检（恢复条件②，TASKS/UPSTREAM.md §7）。 | 204 |
+| `scripts/send-approval.sh` | — 发信前「用户显式二次核对」的申请/批准台账（2026-12-01 用户要求）。 | 266 |
+| `scripts/send-preflight.sh` | 投递前组合预检（恢复条件②，TASKS/UPSTREAM.md §7）。 | 220 |
 | `scripts/serial-console.sh` | 设备串口控制台（/dev/ttyACM0）的**唯一仲裁入口** | 2 |
 | `scripts/sleep-policy.sh` | 设备「待机策略」开关：待机（关屏）时是否允许 SSH/网络继续可用 | 3 |
-| `scripts/slot-switch.sh` | A/B 槽位「一键往返切换 + 槽属性自检」（../TASKS/README.md §2 C7） | 72 |
+| `scripts/slot-switch.sh` | A/B 槽位「一键往返切换 + 槽属性自检」（../TASKS/README.md §2 C7） | 77 |
 | `scripts/t14-rebuild.sh` | RETIRED 2026-11-27：T14 Mobian 换根重建 recipe 可执行化，T14 已收口，配方权威在 reports/t14-userland-recipe-20261111.md §3；配方：reports/t14-userland-recipe-20261111.md；可复核：reports/scripts-index-20261120.md | 8 |
 | `scripts/test-bt-guard.sh` | 对 50-elden-bt-guard 做注入式单元测试（不需要真机、不动本机 BT） | 6 |
 | `scripts/test-init-preflight.sh` | `initramfs/init` 的 preflight 回归测试（免 root、离线） | 6 |
 | `scripts/test-lib-wait.sh` | scripts/lib-wait.sh + lib-ssh.sh 的自检（不需要设备） | 9 |
-| `scripts/to-bootloader.sh` | 主机侧「Linux → bootloader」驱动 + 判据（配套设备侧 elden-to-bootloader） | 38 |
+| `scripts/to-bootloader.sh` | 主机侧「Linux → bootloader」驱动 + 判据（配套设备侧 elden-to-bootloader） | 41 |
 | `scripts/trial.sh` | 统一的「一次设备实验」闸门与记录（无 record 不得写 verdict）。 | 160 |
 | `scripts/trim-20261205-rollback.sh` | 第十八轮仓库精简的回滚器（把 2026-12-05 移出仓的件搬回原位） | 2 |
 | `scripts/uefi-boot-trial.sh` | 一次「UEFI 异类载荷 fastboot boot」上机实验的全过程取证（G1-29 线） | 30 |
@@ -207,7 +208,7 @@
 | `scripts/arm-window-hunt.sh` | RETIRED 2026-11-27：坏发窗口多臂交替的一次性取证执行器，配方与结论在 reports/ 显示臂相关报告；可复核：reports/scripts-hardening-2-20261121.md | 37 |
 | `scripts/as-client-deploy.sh` | 把 Audio Share 的 Linux 客户端（deb 包：as-client + GUI + 图标 + user unit）装到平板 | 1 |
 | `scripts/ath12k-load.sh` | ★★★ RETIRED（2026-11-22 脚本审计批 1，reports/scripts-audit-20261122.md §3）★★★ | 57 |
-| `scripts/ath12k-retry.sh` | ath12k (WCN7861 "Peach") boot-time re-probe. | 69 |
+| `scripts/ath12k-retry.sh` | ath12k (WCN7861 "Peach") boot-time re-probe. | 70 |
 | `scripts/atl-audio-matrix.sh` | 把「音频到底出声没」变成矩阵的常驻一列（2026-12-05，第二十六轮 lane c） | 8 |
 | `scripts/atl-desktop.sh` | T105 P2：per-apk `.desktop` 的生成 / 安装 / 卸载 / 残留判据（2026-12-05，第十六轮 lane c） | 14 |
 | `scripts/audio-alsa-init.sh` | put the Lenovo-Y700-Gen4 (TB322FC/elden) sound card into | 25 |
@@ -238,12 +239,12 @@
 | `scripts/deploy-zh-ime.sh` | 部署「触屏唤起的中文输入法」到设备（幂等） | 40 |
 | `scripts/dev-userdata-relabel.sh` | 设备侧（POSIX sh）：把 Android userdata（sda16）就地转成 Linux 数据分区 | 14 |
 | `scripts/device-job.sh` | 设备窗事务队列：把「一串必须串行的上机动作」变成可排队、可续跑、可回放的一笔事务 | 16 |
-| `scripts/device-lock.sh` | serialize exclusive access to the tablet across concurrent agents. | 179 |
+| `scripts/device-lock.sh` | serialize exclusive access to the tablet across concurrent agents. | 182 |
 | `scripts/device-window-collect.sh` | RETIRED 2026-11-27：2026-10-31 执行单配套的一次性窗口取证采集包，产物已在 reports/artifacts/device-window-20261031/；可复核：reports/script-audit-ssh-20261118.md | 22 |
 | `scripts/dpms-watch.sh` | Sample the panel / compositor state once a second into /root/dpms-watch.log. | 14 |
 | `scripts/driver-snapshot.sh` | 一次上机采集「尽可能多驱动」的状态快照，供两次启动（A/B）之间做 diff。 | 15 |
 | `scripts/droidloom-54-upgrade.sh` | droidloom 52→54 整包升级（宿主件 + runtime + images + package.json） | 18 |
-| `scripts/droidloom-55-upgrade.sh` | droidloom 54→55 整包升级（宿主件 + runtime + images + package.json） | 18 |
+| `scripts/droidloom-55-upgrade.sh` | droidloom 54→55 整包升级（宿主件 + runtime + images + package.json） | 19 |
 | `scripts/droidloom-58-vendor-only.sh` | droidloom 58 vendor-only 变体（对照实验：只换 runtime + 3 件宿主件 + package.json + vendor.raw.img） | 17 |
 | `scripts/droidloom-cell-override.sh` | droidloom cell 文件覆盖（android_file_overrides）受控驱动 —— b2a 定因修复的落地工具 | 20 |
 | `scripts/edl-peek.sh` | RETIRED 2026-11-27：本机 loader 无 peek 支持必然失败（PITFALLS #486 定案，脚本头已注明），DDR 回读走 reports/uefi-ddr-fallback-plan-20261101.md §1.4 路径；替代：fastboot boot Linux + probes/blackbox；可复核：reports/ltbox-evaluation-20261118.md | 12 |
@@ -292,7 +293,7 @@
 | `scripts/payload-modules-load.sh` | load the modularized payload drivers (ATH12K, QDSP6 | 42 |
 | `scripts/phoc-059-deploy.sh` | phoc 0.59 上机部署/回滚脚本（y700-elden / TB322FC） | 23 |
 | `scripts/phosh-gesture-metrics.sh` | phosh/phoc 手势量化「实测侧」只读采集（设备侧执行） | 12 |
-| `scripts/pre-poweroff-snapshot.sh` | 断电前中间产物落盘（幂等，可反复跑；也在明天继续用） | 1 |
+| `scripts/pre-poweroff-snapshot.sh` | 断电前中间产物落盘（幂等，可反复跑；也在明天继续用） | 4 |
 | `scripts/probe-camera-sensors.sh` | TB322FC (elden/SM8750) 相机 + 传感器 只读探测 | 11 |
 | `scripts/q26-recheck.sh` | Q26 vk62 单变量复核（主机侧，零写盘 fastboot boot）。 | 34 |
 | `scripts/recover-lun4-slotguid.sh` | 修「ABL 报 ValidateSlotGuids: BootableSlot _<x> does not have valid guids ⇒ 掉 fastboot」。 | 6 |
@@ -350,18 +351,18 @@
 | `scripts/apply-kernel-fragment.sh` | 把配置片段合并进内核树 .config，并导出新快照 | 42 |
 | `scripts/asset-install-linux.sh` | 把 assets/android-20261119/ 里的原厂安卓资产装到 Linux 桌面 | 20 |
 | `scripts/atl-opensles-install.sh` | 把上游现成的 libOpenSLES 装成 ATL 前缀里的一等件（T107 真墙①余项的收口，2026-12-06） | 28 |
-| `scripts/atl-p0-build.sh` | T105 ATL P0 自编链（2026-12-04，lane D） | 38 |
+| `scripts/atl-p0-build.sh` | T105 ATL P0 自编链（2026-12-04，lane D） | 39 |
 | `scripts/b3b-session-retry.sh` | RETIRED 2026-11-27：B3-b 用户态重启会话对照，单次实验，判据与结果在 reports/q28-b1-firstsample-20261015.md；可复核：reports/script-cleanup-audit-20261112.md | 12 |
 | `scripts/bench-install.sh` | 设备侧：安装可选基准工具（需要网络） | 14 |
 | `scripts/boot-img-cmdline.py` | 从一个已存在的 boot.img 里取出 kernel/ramdisk/dtb， | 58 |
-| `scripts/bootimg-replace-kernel.py` | 只替换 Android boot image 的内核段，其余逐字节保留。 | 20 |
+| `scripts/bootimg-replace-kernel.py` | 只替换 Android boot image 的内核段，其余逐字节保留。 | 22 |
 | `scripts/build-athm-probe.sh` | Q26 Step A probe: CONFIG_ATH12K=m single-shot build. | 6 |
 | `scripts/build-boot-slim.sh` | G1-30（= G1-29 路线 C）：最小 initramfs 版 boot.img | 14 |
 | `scripts/build-boot.sh` | 打包 fastboot 可启动 boot.img（kernel + Alpine rootfs ramdisk + DTB） | 190 |
 | `scripts/build-droidloom-userland-crates.sh` | 主机交叉编 droidloom 4 个「C 依赖」件（不走 Arch ARM sysroot） | 25 |
 | `scripts/build-ffrumble.sh` | 交叉编译 ffrumble（aw86927 FF_RUMBLE 宿主侧阳性对照工具） | 14 |
 | `scripts/build-initramfs.sh` | 可复现地构建 initramfs 资产（唯一真源 = initramfs/init） | 31 |
-| `scripts/build-kernel.sh` | rebuild kernel/DTB for TB322FC (elden), with ccache. | 178 |
+| `scripts/build-kernel.sh` | rebuild kernel/DTB for TB322FC (elden), with ccache. | 182 |
 | `scripts/build-locked-chain.sh` | 为 **BL locked** 单元生成 b 槽 mainline 自洽链（AOSP testkey） | 26 |
 | `scripts/build-manifest.sh` | record everything needed to identify/rebuild a boot image. | 31 |
 | `scripts/build-modular-overlay.sh` | layer the modularized payload driver bundle | 13 |
@@ -372,7 +373,7 @@
 | `scripts/build-phoc046-trixie.sh` | 在 Debian trixie arm64 chroot 里编「设备在版 phoc 0.46 + edge-swipe 补丁」 | 2 |
 | `scripts/build-phosh-arm64.sh` | 产出带「output power 失败即视为屏亮」修复的 aarch64 phosh | 8 |
 | `scripts/build-phosh-fork-tests.sh` | 在 arm64-sid chroot 里真构建 phosh 树并跑单元测试 | 9 |
-| `scripts/build-phosh-upstream-fix.sh` | 用「上游 main 源树 + 本地补丁」编 aarch64 phosh（验证上游补丁用） | 14 |
+| `scripts/build-phosh-upstream-fix.sh` | 用「上游 main 源树 + 本地补丁」编 aarch64 phosh（验证上游补丁用） | 16 |
 | `scripts/build-sensord.sh` | 编译 eldroid-sensord（C4 数据源 daemon）： | 11 |
 | `scripts/build-vbmeta-b.sh` | 重签 b 槽自签 AVB vbmeta（自签链，把 chain `boot` 指向**现役** avb.key） | 17 |
 | `scripts/audio-tplg/build.sh` | 构建 TB322FC 的 AudioReach topology (Lenovo-Y700-Gen4-tplg.bin) | 125 |
@@ -394,7 +395,7 @@
 | `scripts/fetch-x86-assets.sh` | 主机侧下载 Win-x86 转译 PoC 所需离线资产到 pkgs-x86/ | 10 |
 | `scripts/ffs-extract.py` | 解厂商 UEFI 固件（FV/FFS/section 递归 + LZMA/GUID 段） | 23 |
 | `scripts/gapps-mirror-setup.sh` | 把 GAPPS system 镜像接入本地 OTA 源（生成 GAPPS.json + 软链） | 8 |
-| `scripts/gen-history.sh` | 从 git log 机械生成 HISTORY/days/*.md，并现查统计。 | 154 |
+| `scripts/gen-history.sh` | 从 git log 机械生成 HISTORY/days/*.md，并现查统计。 | 156 |
 | `scripts/gen-pinyin-aux.py` | 给 elden-pinyin-completer 生成「音节切分 + 词频」辅助索引（aux）。 | 7 |
 | `scripts/gen-pinyin-lexicon.py` | 从 CC-CEDICT 生成「拼音 → 词」候选词库（供 elden-pinyin-completer 用）。 | 14 |
 | `scripts/gen-sessions.py` | 从 git show <REV>:RESOURCES.md 的 §4 会话索引机械生成 SESSIONS/ 角度文件夹。 | 22 |
@@ -417,7 +418,7 @@
 | `scripts/rambuild.sh` | 内存盘构建区（RAM build scratch）辅助（见 .pi/plans/2026-10-15_081500-内存盘构建区规划.md） | 15 |
 | `scripts/rebuild-vk64-image.sh` | 重建 Q24/N5b 台架镜像 out/boot-elden-vk64.img | 28 |
 | `scripts/repo-slim.py` | 通用「仓库减重归档器」（dry-run 默认，**绝不 rm**）。 | 7 |
-| `scripts/reports-index.py` | 由文件名 + 首个 `# ` 标题生成 `reports/README.md`（只读报告，只写这一个文件）。 | 84 |
+| `scripts/reports-index.py` | 由文件名 + 首个 `# ` 标题生成 `reports/README.md`（只读报告，只写这一个文件）。 | 85 |
 | `scripts/sd-variant-build.sh` | RETIRED 2026-11-27：sleep-death 候选内核/boot.img 一次性构建器（wt-sleepdeath worktree 口径），实验已完成；可复核：reports/artifacts/tablet-offload-20261030/l2a-offline-packages.md | 8 |
 | `scripts/setup-session-greetd.sh` | switch the TB322FC Alpine session between the | 30 |
 | `scripts/sign-boot-b.sh` | Sign a mainline boot image for slot b (self-signed AVB, see bootslot-b/README.md). | 44 |
@@ -499,7 +500,7 @@
 | `scripts/android-assets-extract-20261119.py` | ★ STALE 复判（2026-11-23，D5 批 4 / reports/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。 | 17 |
 | `scripts/mailbox-cleanup-20261102.py` | ★ STALE 复判（2026-11-23，D5 批 4 / reports/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。 | 17 |
 | `scripts/mailbox-quota-reclaim-20261125.py` | 邮箱到 2 万封上限后的「按规则回收」（2026-11-25 用户授权）。 | 4 |
-| `scripts/mailctl.py` | 统一读信 / 查归档入口（替代每次现写一次性脚本）。 | 47 |
+| `scripts/mailctl.py` | 统一读信 / 查归档入口（替代每次现写一次性脚本）。 | 53 |
 
 ## 公共库（8）
 
@@ -524,14 +525,14 @@
 | `scripts/atl-gles-surface.sh` | 真墙②「GLES/SurfaceView 呈现」的两件事（2026-12-05 第十八轮 lane c） | 18 |
 | `scripts/atl-opensles-shim.sh` | T107 + r24：ATL 前缀里缺失的 OpenSLES 面（7 枚符号）的真实现（2026-12-05，第二十四轮 lane b） | 20 |
 | `scripts/atl-sandbox-matrix.sh` | T107 沙箱档矩阵：同一批 APK 在 bwrap 沙箱里的「到哪一阶段」对照表（2026-12-05，第十七轮 lane a） | 18 |
-| `scripts/atl-sandbox.sh` | T105 P2：把 ATL 跑进 bwrap 沙箱（2026-12-05，第十六轮 lane c） | 103 |
+| `scripts/atl-sandbox.sh` | T105 P2：把 ATL 跑进 bwrap 沙箱（2026-12-05，第十六轮 lane c） | 104 |
 | `scripts/atl-vulkan-wsi.sh` | 真墙③「Vulkan WSI」的复现夹具 + 5 枚矩阵（2026-12-05 第十九轮 lane b） | 16 |
-| `scripts/atl-wrap-repro.sh` | 重建「APK 里的 libgame.so 未解析符号 ⇄ bionic_translation wrap/导出表」的证据（2026-12-05，lane d） | 26 |
+| `scripts/atl-wrap-repro.sh` | 重建「APK 里的 libgame.so 未解析符号 ⇄ bionic_translation wrap/导出表」的证据（2026-12-05，lane d） | 27 |
 | `scripts/blackbox.py` | UEFI 早期可见性「DDR 黑匣子」读写/解码工具（主机侧，经 ssh 走设备）。 | 25 |
 | `scripts/droidloom-composer-diff/calls.sh` | for each symbol defined in both: diff the multiset of bl callees (normalized to last path segment) | 1 |
 | `scripts/droidloom-composer-diff/calls2.sh` | 调用集合差分（保留 +0xNN：只有 delta=0 才是真正的函数入口调用） | 1 |
 | `scripts/cc-panel-open-time.sh` | 机器判据：gnome-control-center 每次切面板的**重建耗时**（T76②） | 10 |
-| `scripts/comm-monitor.py` | D10 六面通信巡检的机械读数器（只读；不发信/不回帖/不碰设备）。 | 57 |
+| `scripts/comm-monitor.py` | D10 六面通信巡检的机械读数器（只读；不发信/不回帖/不碰设备）。 | 59 |
 | `scripts/coolapk-publish.py` | 通过本机 coolapk-desktop 的 Agent Bridge（MCP over HTTP）发布动态。 | 2 |
 | `scripts/deskstack-switch.sh` | RETIRED 2026-11-27：0.58 vs 0.59 桌面栈整档 A/B 对照执行器，对照已完成，配方在 reports/；可复核：reports/scripts-index-20261120.md | 6 |
 | `scripts/elden-backlight-floor.sh` | 背光下限守护（防止「看起来像黑屏」） | 24 |
@@ -577,7 +578,7 @@
 | `scripts/droidloom-composer-diff/run.sh` | 一键复跑第三十一轮 lane A（纯主机离线，<60 s） | 10 |
 | `scripts/scale.sh` | Live scale change for DSI-1 via wlr-randr (no phoc restart needed). | 24 |
 | `scripts/sd-run-variant.sh` | RETIRED 2026-11-27：sleep-death 候选零写上机执行器，该轮变体实验已完成，配方在 reports/ sleepdeath 系列报告；可复核：reports/主机侧-B13-20261117.md | 18 |
-| `scripts/send-rate.py` | 每收件人域 / 每邮件列表 / 每系列的**每日发信频率闸**（2026-12-05 立）。 | 160 |
+| `scripts/send-rate.py` | 每收件人域 / 每邮件列表 / 每系列的**每日发信频率闸**（2026-12-05 立）。 | 193 |
 | `scripts/send-upstream-report.py` | RETIRED 2026-11-27：cambistmclkcc 上游报告+patch 的一次性发送件（已发出），存档在 mail.ustc 与 reports/；可复核：reports/audit-20261119/A3-scripts-audit.tsv | 7 |
 | `scripts/sess.sh` | 本项目（y700-elden）的会话检索入口。 | 32 |
 | `scripts/session-archive.py` | 旧会话「抽标签 + 归档」机制（dry-run 默认，**绝不 rm**）。 | 12 |
@@ -589,7 +590,7 @@
 | `scripts/sysroot-add-debs.sh` | 通用：把 trixie arm64 的 deb 解进 sysroot（供交叉编） | 10 |
 | `scripts/sysroot-add.sh` | 给交叉编 sysroot 加依赖：**零 root**、闭包自动解析、版本落 lock（T47 第 2/3 步，2026-11-28） | 35 |
 | `scripts/time-sync.sh` | wait for network, step the clock from NTP, then keep chronyd | 66 |
-| `scripts/tree-lease.sh` | 一次性内核/上游树的「地契」登记簿（take / list / renew / release / gc；额外租约根 `--path`）。 | 33 |
+| `scripts/tree-lease.sh` | 一次性内核/上游树的「地契」登记簿（take / list / renew / release / gc；额外租约根 `--path`）。 | 46 |
 | `scripts/trim2-20261205-rollback.sh` | 2026-12-05 精简第二轮回滚：把 ~/elden-cache/trim2/20261205/ 下的出仓件按 versions/trim2-20261205.tsv 逆序 mv 回仓根。 | 74 |
 | `scripts/trim3-20261205-rollback.sh` | 把 2026-12-05 第三批出仓的 TASKS/sessions 会话件按账逐件 mv 回仓根。 | 3 |
 | `scripts/uefi-oneshot.sh` | 真载荷单档一发：换新 UEFI 会话 → 载 preamble → 打一个 stage → 判读 | 21 |

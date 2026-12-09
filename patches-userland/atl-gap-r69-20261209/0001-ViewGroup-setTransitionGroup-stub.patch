@@ -1,0 +1,12 @@
+--- out/atl-20261204/src/android_translation_layer/src/api-impl/android/view/ViewGroup.java	2026-12-04 11:31:31.528866849 +0800
++++ out/atl-gap-r69/patch-work/src/android/view/ViewGroup.java	2026-12-09 12:54:55.770086761 +0800
+@@ -642,6 +642,9 @@
+ 	public boolean getClipToPadding() { return false; }
+ 
+ 	public boolean isTransitionGroup() { return false; }
++	// r69 gap fix: androidx compose callers invoke ViewGroup.setTransitionGroup(Z)V
++	// (resolved up from AndroidComposeView); ATL stub lacked it => NoSuchMethodError.
++	public void setTransitionGroup(boolean transitionGroup) { /* no-op stub */ }
+ 
+ 	public static class LayoutParams {
+ 		public static final int FILL_PARENT = -1;

@@ -15,7 +15,25 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-09（12:1x CST，第六十八轮：外发就绪 + ath12k-rescan 饥饿修复 + B21 v13 投递件，doctor fast FAIL=0））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-09（13:4x CST，第六十九轮：六方向并行 —— ATL 缺口 / phosh-phoc 断点 / droidloom 判据脚本 / limbus 裁决 / 设备旋转 / D10，doctor fast FAIL=0））
+
+> **★ 2026-12-09 13:4x CST（第六十九轮 = 零实发；6 lane 全收；账 = `TASKS/sessions/2026-12-09-第六十九轮.md`，一页读数 = `reports/round-69-summary-20261209.md`）**：
+> ① **a ATL 缺口收口**：`AndroidComposeView.setTransitionGroup(Z)V` 判层 = `api-impl` 的 `ViewGroup` 桩缺 setter（不是缺系统服务）⇒ 已实现，
+> spic `java_class/SIGABRT` → **`5-window/ran_ok`**，覆盖面 **11/16 → 12/16**（阴性对照只差 jar 仍 `java_class`）；`Restarter` 判「非单签名可收口」只出判词。
+> ② **b phosh/phoc**：`!2018` 无新评审 ⇒ 未改版（pipeline `1161145` = `manual/Blocked`）；T28 断点落到函数+行号
+> （`input-popup.c:83`，早退 `:90/:95/:102` + `relay.c:231` 门A）⇒ 已给一条可上机区分实验；`!2013` 已 closed、`phoc#125` 指向 `phoc!829`（→ HUMAN）。
+> ③ **c droidloom**：上游零推进（仍 `0.1.0-63`、`origin/main` 距离 0、`#106` 零回复）；T110 台账 retire 0 / keep 7 / unknown 0；
+> 新增判据脚本 `scripts/droidloom-rotation-check.sh`（`--selftest` PASS=12 FAIL=0，含造坏与容差两侧）。
+> ④ **d limbus 反作弊裁决**：**推荐放弃在 droidloom 上过关**、明确不做「重建 image identity/props 面」，四条路线各带推翻条件；
+> 新证 = PI 客户端 94 类/225 方法引用全在 `classes2.dex` 且调用点在 `firebase/auth/internal/{zzb,zze}`（**PI 属 Firebase Auth，不是 AppSealing**）、
+> `.so` 明文 PI/SafetyNet/Widevine **0** 命中。
+> ⑤ **e 设备（零写盘）**：**T73 在 release 61 不复现** —— 旋转每步触发 `xdg_toplevel.configure`（12-04 期 = 0）、`mBounds` `1902×2898 ↔ 3039×1761`、
+> 两向截图无拉伸、90→normal→90 逐项一致；完整性面判否：**GMS 包 0/139**、`media.drm` 服务不存在、DRM 仅 `clearkey`。
+> ⑥ **f D10**：零实发（`send-log` 12-09 仍 2 条）；窗内增量 4 封全不需行动；bot-review 未处理 **High 0**；B14 三闸全绿 ⇒ **2026-12-10T00:10Z 可发**。
+> ⑦ **工具面**：新 `PITFALLS #879`（`send-rate` 重复 `--cc` 只取最后一个 ⇒ 频门假绿）、**#880**（门禁引号包 glob + 族通配串 lane ⇒ 判据假红）、
+> **#881**（子代理后台 `nohup` 占设备锁，失败后留 2 小时空锁）；`#866` 出口口径补正（GitLab 只有列表端点可读）。
+> **设备现态（2026-12-09 13:0x 复核：lane e 收尾读数）**：在机 **vk200**（`7.3.6-debug-vk189-suspend-ga6726a2def8f`），`slot _b` Active=1/Successful=1，
+> `systemctl --failed` 空、设备锁 free。细节与沿革只读 `DEVICE/README.md` §1.1。
 > **★ 2026-12-09 12:1x CST（第六十八轮 = 零实发；3 lane 全收；账 = `TASKS/sessions/2026-12-09-第六十八轮.md`，一页读数 = `reports/round-68-summary-20261209.md`）**：
 > ① **a 外发就绪**：B14 回 Konrad（12-11）五门逐条实测 —— 频门 **rc=0**、申请单 pending（指纹 `1b002880…`，等用户 `--approve`，`HUMAN H24`）、风格门 **GREEN**、`out/mail-20261209/gate.sh` rc=0；三个统计数字（10,000 / p86 / p70.7）已指回 `corpus/`；B15（12-20）/B17（12-15）就绪 rc=0；D10：人类 11 封全无关、H22 tplg **lore 已进档**（12-16 未回再 ping）、bot-review High 0。
 > ② **b ath12k-rescan 饥饿修好并上机两轮**：对照 **+248.97 s** → 修法 **+9.3 s**（同一镜像零写盘；wlan0 `UP 114.214.230.81/21`）；**实证纠偏 = drop-in 改不掉主 unit 的 `After=`** ⇒ 落件改整件 unit + `apply.sh`（`patches/local/ath12k-vht-only-20261208/systemd/`），新 `PITFALLS #878`；收尾 vk200 / slot b Active=1 Successful=1 / unit sha 复原。

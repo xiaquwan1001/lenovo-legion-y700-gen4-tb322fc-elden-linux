@@ -23,6 +23,10 @@
 | **H17** | ~~登录 Postorius 点一次 Subscribe（`coresight@lists.linaro.org`）~~ ⇒ **✅ 无需做：2026-12-07 用户转述列表所有者答复「不需要」**（Mathieu Poirier `2026-12-02T14:11:48Z`：该列表 10 多年从没「批准」过谁，官方 acceptance 不是交互前提）。处置 = `versions/mail-subscriptions.tsv` 该行改 **`not-needed`**（evidence 引原文与 MID），`mail-sub-check --all` ⇒ `unknown 0`、`check-doctor --only 39` **WARN=0**；12-18 的 coresight ping（~~12-13~~ r62/r63 顺延后按 CALENDAR）恢复 **Cc 该列表**（正文那句「订阅 pending 所以不 Cc」已删）。若仍进 moderator 队列，**只向 owner 问一次**，不再申请订阅 | — | 判据已达成（台账 `not-needed` + 39 门 WARN 0） | `versions/mail-subscriptions.tsv` · `reports/d10-monitor-r46-20261207.md` §9 |
 
 
+| **H25** | **裁定 phosh/phoc 面以后怎么回**：`phosh!2013` 已被 guidog 关闭并留下流程要求「@xuqianhui1001 you need to really put a human in the loop」（`2026-11-30T06:51:23Z`）⇒ 需你定口径：这一面（含 `phosh!2018` / `#1165` / `phoc#125`）的后续回帖是否**一律你本人过目后再发**（当前常设口径是「默认允许、发完报备」） | 无（口径问题）；现状读数 = `reports/d10-monitor-r69-20261209.md` §3 表 | 你一句裁定，我写进 `.pi/AGENT-OPS.md` §7 的例外清单 | `reports/phosh-phoc-follow-r69-20261209.md` §1 |
+| **H26** | **要不要开 `phoc!829` 这条线**：`phoc#125`（back 手势）维护者 2026-11-28 明确指向「不是 phoc 代码，而是 toolkit/protocol 集成，见我给 `!829` 的意见，你去捡起来最好了」⇒ 这是新的工作面（协议层 + toolkit 消费端），不是补几行 phoc | 已有底料：`patches/upstream/wayland-navigation-intent-20261129/xdg-nav-v1.xml`（RFC 草案，scanner 三连绿）+ `0001-phoc-xdg-nav-v1-server-prototype.patch` + `demo/mininav.c`（实编通过） | 你裁「开 / 不开」；开的话我按 `!829` 的意见逐条对表出件（不外发） | `TASKS/next/T35.md`、`TASKS/next/T85.md` |
+| **H27** | **批准在 droidloom cell 装包**（只在你确实要测 G2 C2 时才需要）：① 装 GApps add-on 才有 GMS（**会清 `data_dir` = 清掉 cell 现有应用数据**）；② 装 SPIC 取 `deviceRecognitionVerdict`（单个只读 APK） | 取证面已到命令级 = `reports/limbus-g2-integrity-r69-20261209.md` §2（G1–G10）；现状 = GMS 包 0/139、DRM 仅 clearkey | 批准前不动；批准后按 §2 逐条采集并回填 §4 表 | `reports/limbus-g2-integrity-r69-20261209.md` §4b/§6 |
+
 ## B. 真手指 / 现场目视类（设备在机时一次做完，顺序我排）
 
 | # | 动作 | 用时 | 判据 | 指针 |
