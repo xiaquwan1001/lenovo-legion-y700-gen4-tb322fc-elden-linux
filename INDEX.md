@@ -19,7 +19,9 @@
 > **★ 2026-12-09 06:0x–06:4x CST（第六十六轮 = 断电恢复轮；账 = `TASKS/sessions/2026-12-09-断电恢复与git修复.md`）**：
 > ① 开机发现仓库不可用 —— 2026-12-08 **23:29:22 非正常掉电**把 `.git/refs/heads/main` 指向 0 字节 commit、`index` cache-tree 引用缺失子树、`.pi/pending/ledger.jsonl` 尾部写进 37 字节 NUL；已全修（`git fsck` rc=0，HEAD = `7ce9ce7793`，含「树不完整」第二层损坏的修法）；**判据教训**：断电后必须 `git fsck` 全量 + `find .git/objects -size 0`，`--connectivity-only` 会漏报。
 > ② 断电丢掉的三件 lane 补做完成：lane a `reports/t82-r65-20261208.md`（两枚 binding 纯上游树 apply/validate 绿）、lane d N4/N2/D10 三报告 + tplg 备料目录、lane f ath12k 补丁草案（**原判据被推翻**：`link_conf->he_support` 在 vdev_start 恒 false ⇒ 改 `BSS_CHANGED_ASSOC` 后 stop→start，checkpatch 0E0W、单对象编译 rc=0）。`gate.sh --lane all` = **FAIL=0 SKIP=0**。
-> ③ 新增两条人侧项：H22（N4 tplg 4 条裁定）、H23（ath12k A/B 上机 + 旁路验证）。
+> ③ **N4 tplg 已投 linux-firmware**（2026-12-09T01:55Z，1 封 `Result: 250`，MID `<20261209015542.2776979-1-…>`；形态 = git binary diff，`WHENCE` 两行 + 18236 B 载荷；判据 = 打到上游 WHENCE 快照后产物 sha256 与设备件逐字节同；`patches/upstream/linux-firmware-sm8750-tplg-20261208/SENT.md`；lore 归档待复核，12-16 未进档就 ping）。
+> ④ **§62 tree-lease 迁移**：回收 **17 棵 / 18.92 GiB**（`reports/tree-lease-migration-20261209.md`），③ 22→5、① 8→7，剩余全是硬约束在用树。
+> ⑤ **ath12k VHT-only A/B 第一轮**（零写盘 `fastboot boot`）：补丁能编能起、5 GHz **HE** AP 拿到 DHCP（`114.214.230.81`）；但**降级分支没触发**（关联后 stop→start 仍 `mode 0x1a`，疑内层 `cfg.assoc` 为 false）+ **P40 Pro profile PSK 错**（`WRONG_KEY`）⇒ 判据未达成，台账 `B20` + 人侧 `H23`，报告 `reports/ath12k-vht-ab-r66-20261209.md`；设备已回 `boot_b`（vk200）。
 > **设备现态（2026-12-09 06:4x 复核：`ssh elden` 只读 `uname -r` 与 `systemctl --failed` 均与下句一致）**：在机 **vk200**（`uname -r` = `7.3.6-debug-vk189-suspend-ga6726a2def8f`，`boot_b` sha `7bb214c4…2bb3bd` = `out/boot-elden-vk200.img`；`systemctl --failed` 空）。细节与沿革只读 `DEVICE/README.md` §1.1。
 > **r49–r63 摘要不在本节**（已逐字下沉，见 §0 下方指针与 `TASKS/sessions/`）；本节只保证「现态一句 + 最近一轮指针」。
 > **仓库重整（2026-12-08，派单 = `.pi/plans/2026-12-08-仓库重整/PLAN.md`）**：三 lane 只读盘点（管理面去重 11 行 / 门禁缺口 125 行 / 废弃隔离 66 行）→ 批次 2 执行：
