@@ -63,7 +63,7 @@
 | 2 | **USB ACM 串口**（零网络兜底） | 没网、没 ssh、要看 console | `scripts/acm-sh.py`（`/dev/ttyACM1`，`console=ttyGS0`） | 能拿到 shell / 能看到 `dmesg` |
 | 3 | **fastboot**（引导/槽/分区） | 换 boot 件、看槽属性、进 EDL | `timeout -k 5 20 fastboot -s $SN getvar product`（**< 5 s**） | 槽四项：`current-slot`/`slot-successful:X`/`slot-unbootable:X`/`slot-retry-count:X` |
 | 4 | **EDL 9008**（写盘/救砖/GPT） | 分区表、根镜像、读回校验 | `fastboot -s $SN oem edl` → `lsusb \| grep 05c6:9008` → `~/edl/qdl/build/qdl …` | **一次会话一件事**（`#675`）；写后**设备端** `qdl sha256` 对主机 `sha256sum`（`#669`） |
-| 5 | **adb**（仅 Android 槽） | 安卓面取证/装包 | `timeout 20 adb devices` | 必须见 `HA2EXB0E`；`MDX5T20730009849`（P40pro）/`emulator-5554` **不是本机，禁写** |
+| 5 | **adb**（仅 Android 槽） | 安卓面取证/装包 | `timeout 20 adb devices` | 必须见 `HA2EXB0E`；`MDX5T20730009849`（P40pro）**不是本机，禁写**（模拟器已于 2026-12-09 退役） |
 
 **通道之间怎么切换**（Linux → fastboot/EDL 是「单向门」，进了就回不来，除非重启）：
 

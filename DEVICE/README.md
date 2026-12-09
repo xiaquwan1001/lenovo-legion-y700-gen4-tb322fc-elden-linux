@@ -298,7 +298,7 @@ timeout 10 ssh -o BatchMode=yes -o ConnectTimeout=5 root@192.168.7.1 'uname -r' 
 
 **② 判读规则（不要越级下结论）**
 - 三条 USB/adb/fastboot 全空 **且** `lsusb` 无任何 `05c6:*`/`18d1:*` ⇒ **「未连接/未上电」**，不是故障；先要人插线/上电。
-- `adb devices` 里有别的机器（如 `MDX5T20730009849` = P40pro、`emulator-5554`）**不是本机**；一律带 `-s HA2EXB0E` 或 `-s 51318dc0`，**禁止对它们做任何写操作**。
+- `adb devices` 里有别的机器（如 `MDX5T20730009849` = P40pro）**不是本机**（模拟器 2026-12-09 已退役，本机不再有 emulator-5554）；一律带 `-s HA2EXB0E` 或 `-s 51318dc0`，**禁止对它们做任何写操作**。
 - ★**判「设备现态」唯一口径 = `scripts/device-ctl who`**（2026-12-02 立）：本机平板**始终在 Linux**，现态只看 USB-NCM `ssh 192.168.7.1`（`uname -r` 有值 = 在线）；**不许**用 `adb devices` 非空推断「本机在 Android」—— 2026-12-02 父代理就把 P40pro 误判成本机并取消了设备面工作（实测 `uname -r` = `7.3.6-debug-vk189-…`）。
 - 只有「在线且同一现象可重复 + 硬件四道门全过」才允许写硬件结论（四道门：`RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md` §1.2）。
 - 2026-11-19 19:xx 实测：`lsusb` 只有 root hub/自身 gadget/键鼠/`12d1:108a`(Huawei)、`fastboot devices` 空、`adb` 只有上面两台 ⇒ **未连接**。
