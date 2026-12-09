@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1364
+- 报告总数：1365
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -304,6 +304,7 @@
 | `project` | 1 | `project-audit-20261111.md` |
 | `py` | 1 | `py-static-scan-20261120.md` |
 | `qca` | 1 | `qca-fw-download-suspend-20261021.md` |
+| `r70` | 1 | `r70-review.md` |
 | `reboot` | 1 | `reboot-bootloader-by-kernel-20261125.md` |
 | `rebuild` | 1 | `rebuild-corrupt-img-20261102.md` |
 | `reject` | 1 | `reject-handling-20261201.md` |
@@ -2550,6 +2551,10 @@
 ## `qca`（1）
 
 - `qca-fw-download-suspend-20261021.md` — BT 固件下载窗口 × suspend：根因、修复与副作用（2026-10-21）
+
+## `r70`（1）
+
+- `r70-review.md` — r70 复核账（reviewer 独立复核 + L0 处置）— 2026-12-09
 
 ## `reboot`（1）
 

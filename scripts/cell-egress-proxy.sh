@@ -101,7 +101,11 @@ do_revert() {
 	cell_nft delete table ip "$CELL_TABLE" 2>/dev/null
 	dev "adb -s 10.177.0.2:5555 shell pkill -f mihomo-t113" 2>/dev/null
 	dev "adb -s 10.177.0.2:5555 shell rm -rf $CELL_DIR /data/local/tmp/tlsprobe /data/local/tmp/chello.bin /data/local/tmp/chello-sni.bin" 2>/dev/null
-	do_check && log "revert 后 check 为红 = 已还原（预期）" || log "revert 完成（check 红即已拆干净）"
+	if do_check >/dev/null 2>&1; then
+		log "revert 后 check 仍绿 = 仍有残留（表/进程还在），请人工复查"
+		return 1
+	fi
+	log "revert 完成：check 为红 = 表/进程已拆干净（预期）"
 }
 
 # ---------------------------------------------------------------- check（只读）

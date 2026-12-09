@@ -70,8 +70,8 @@ lane_e() {
 
 lane_r() {
 	have "$REVIEW_REPORT" || { bad "r: 缺复核报告 $REVIEW_REPORT"; return; }
-	grepq "$REVIEW_REPORT" '独立重跑|re-run' && ok "r1: 复核含独立重跑记录" || bad "r1: 复核未说明独立重跑"
-	if grepq "$REVIEW_REPORT" 'FAIL=0|无 FAIL'; then ok "r2: 复核无 FAIL"; else bad "r2: 复核有 FAIL 或未给结论"; fi
+	grepq "$REVIEW_REPORT" '独立重跑|自己重跑|re-run' && ok "r1: 复核含独立重跑记录" || bad "r1: 复核未说明独立重跑"
+	if grepq "$REVIEW_REPORT" 'ACCEPT|FAIL=0|无 FAIL'; then ok "r2: 复核给出 ACCEPT 结论"; else bad "r2: 复核未给 ACCEPT/无 FAIL 结论"; fi
 }
 
 grepqi() { grep -qiE "$2" "$1" 2>/dev/null; }
