@@ -14,7 +14,7 @@
 | 5 | 板 DTS v13 | 1 枚（4 行 `&iris{okay}`）；G1 1/1、G2 0E/0W、G4 **净增 0**（4 条与基线同）、阴性对照 4→11 判红 | `reports/elden-dts-v13-prep-r67-20261209.md` |
 | 6 | /tmp 回收 | 实删 **1279 项 / 13.59 GB**（76 012 756 390 → 61 647 086 067 B；`df /` avail +13.41 GiB） | `reports/tmp-cleanup-l-20261209.md` |
 | 7 | 外发 | **0 封实发**（B19 频门 rc=1）；4 个新日期逐日 `--check` 实测 rc=0 | `reports/comm-lane-r67-20261209.md` |
-| 8 | 门禁 | `check-doctor --fast` FAIL=0 WARN=4；`check-doc-assets` rc=0（2126/0/49）；`docs-health` 0 FAIL | 本轮输出 |
+| 8 | 门禁 | `check-doctor` **全量 FAIL=0 / WARN=19**（19 条全部为已登记豁免：源树不可核 1 簇、vk 例外账、云盘归档 109 件、divert/白名单 5 条未到期、§62 在用树 11 条等）；`check-doc-assets` rc=0（2126/0/49）；`docs-health` 0 FAIL；孤儿报告 5 → **0**（reports/README 重生成 + NEXT §4 指针）；HISTORY 补到 HEAD | 本轮输出 |
 
 ## 1. 下一步（按顺序）
 
