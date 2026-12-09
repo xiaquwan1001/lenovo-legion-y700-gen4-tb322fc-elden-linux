@@ -44,5 +44,5 @@
 ## 4. 本轮变化（SSOT）
 
 - 新 `PITFALLS #878`（systemd `After=` 不能经 drop-in 重置 + RAM 冷起饥饿链）。
-- ledger：`B14` → 申请单 pending（等用户 `--approve`）；`B21` → 投递件已落 `patches/upstream/`（+ Subject 版本号待裁）；`B17/B15` 就绪读数入 note。
+- ledger：`B14` → **用户已批**（approved，by user，指纹 `1b002880…`）⇒ 前移 **2026-12-10T00:10Z**（12-10 频门 rc=0；B15 改 12-20 后空出）；`B21` → 投递件已落 `patches/upstream/`（+ Subject 版本号待裁）；`B17/B15` 就绪读数入 note。
 - `TASKS/HUMAN.md`：新增 **H24 = 放行 B14**（12-11 前）；H23 仍等 P40 窗口。

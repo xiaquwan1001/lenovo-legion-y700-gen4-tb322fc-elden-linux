@@ -3,7 +3,7 @@
 > **本文件唯一职责**：把「agent 做不了、只有人能做/只有人能放行」的项集中一处，方便你有空时一次处理完。
 > 纪律：**能由 agent 自主推进的一律不进本文件**（那些在 `TASKS/NEXT.md` §4.0a / `TASKS/UPSTREAM.md` §7）；
 > 每条 = 一句动作 + 判据 + 我已备好的件 + 指针；做完把该行移到文件末「已完成」并写日期，**不删**。
-> 最后核对：**2026-12-09**（第六十八轮（r68）收口：H24 B14 已放行（12-11 发）；`out/mail-20261209/CALENDAR.tsv` 与 `reports/round-68-summary-20261209.md` 现查）。
+> 最后核对：**2026-12-09**（第六十八轮（r68）收口：H24 B14 已放行（12-10 发）；`out/mail-20261209/CALENDAR.tsv` 与 `reports/round-68-summary-20261209.md` 现查）。
 
 ## A. 放行类（差你一句"可以发/可以写"）
 
@@ -51,7 +51,7 @@
 
 | # | 日期 | 结论 |
 |---|---|---|
-| H24 | 2026-12-09 | **已放行**：B14 回 Konrad（用户会话内「可以放行」）⇒ `send-approval --approve --by user`（指纹 `1b002880…`）；发信日 **2026-12-11**（当天重跑频门+风格门后实发，MID/record/lore/SENT 按 RUNBOOK） |
+| H24 | 2026-12-09 | **已放行**：B14 回 Konrad（用户会话内「可以放行」）⇒ `send-approval --approve --by user`（指纹 `1b002880…`）；发信日 **2026-12-10T00:10Z**（B15 改 12-20 后 12-10 空出，频门 rc=0；当天重跑频门+风格门后实发，MID/record/lore/SENT 按 RUNBOOK） |
 | H15 | 2026-12-07 | **已发**：phosh **!2018**（完整 MR，非 draft，13 文件，描述 1017 字符）+ issue `#1165` 回帖 note **2959024**；分支 `rotation-suggestion` HEAD `0055beb0a6`；构建判据 `out/phosh-fork-tests-20261207-112702.log`（ninja 992/992、meson test `Ok 2 / Fail 0`、`RESULT: PASS`）；AI 口径已翻转成「written by me, reviewed by my coding agent (pi)」；台账 `out/gitlab-20261207/SENT.md`，全账 `reports/t84-phosh-mr-2018-20261207.md`  （源 = `TASKS/next/T84.md`，2026-12-08 迁移盘点） |
 | H12 | 2026-12-06 | **已发**：M3-DTS v10 `2/2` delta 系列（cover + 1 枚）`Result: 250` × 2，MID `<20261206140441.3420706-1/-2>`；批准 = 用户 2026-12-06「可以发邮件」+ 指纹 `f99fc8a6`；preflight `20261206T140410Z` OK；全账 `patches/upstream/elden-dts-v10-delta-20261205/SENT.md` |
 | H8 | 2026-12-06 | 用户批准重启一次 ⇒ 用于 droidloom 61 跨重启判据（`release=61` + `adb=1` + `cell.json 53` + `diff-recipe rc=0`） |

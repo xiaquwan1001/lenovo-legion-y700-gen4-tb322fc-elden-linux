@@ -107,3 +107,9 @@ bash out/mail-20261209/gate.sh
 1. B14 待用户 `--approve`（批准前 `--status` 恒 pending，12-11 发信日由单一执行者按 RUNBOOK B 节走五步）。
 2. aw86927 线程 lore 404 未深究（r65/r67 同现象，8 条结论已从缓存取得，不影响处置计数）。
 3. `mail-20261209/gate.sh` D5 的 4 条日期漂移 WARN 属 r67 改期遗留（gate 仍 rc=0），如需消除须改 ping 草稿 STATUS 行——非本 lane 允许写面，留给 L0 收口。
+
+## 收口后追加（L0，2026-12-09T04:3xZ）
+
+- 用户会话内「可以放行」⇒ `send-approval --approve --by user` 完成，`--status` = **approved**（指纹 `1b002880…`，与申请时一致）。
+- **改期一天**：B15（aw86927 测试者回信）已在 r67 改到 12-20 ⇒ 12-10 不再被占；`send-rate --check --date 2026-12-10` **rc=0** ⇒ B14 前移 **2026-12-10T00:10Z**（原 12-11；12-11 亦 clear，留作顺延位）。CALENDAR 尾注与 ledger `B14` 已同步。
+- 发信日仍按五门：频门 → 风格门 →（已 approved，无需再 request）→ 实发抓 MID → `send-rate --record` → `lore-search` → `SENT.md`。
