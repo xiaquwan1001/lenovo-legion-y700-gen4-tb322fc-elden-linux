@@ -1,0 +1,83 @@
+# send-preflight receipt
+series: linux-firmware-sm8750-tplg-20261208
+date_utc: 20261209T015509Z
+baseline_tag: lf-main-20261209
+tree: /tmp/lf-baseline
+baseline_source: 显式 --tree /tmp/lf-baseline @ lf-main-20261209 (1720334cc199bce25a8aa45bcef43df4a650287f)
+patches: 1
+  0001-qcom-add-audioreach-tplg-for-Lenovo-Legion-Y700-Gen4.patch
+
+--G1 mode: single
+===== 0001-qcom-add-audioreach-tplg-for-Lenovo-Legion-Y700-Gen4.patch =====
+--G1 git apply --check
+$ git -C /tmp/lf-baseline apply --check patches/upstream/linux-firmware-sm8750-tplg-20261208/0001-qcom-add-audioreach-tplg-for-Lenovo-Legion-Y700-Gen4.patch
+[ok]   G1 applies clean on lf-main-20261209
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/linux-firmware-sm8750-tplg-20261208/0001-qcom-add-audioreach-tplg-for-Lenovo-Legion-Y700-Gen4.patch --tree /tmp/lf-baseline
+== patch-claim-check: 0001-qcom-add-audioreach-tplg-for-Lenovo-Legion-Y700-Gen4.patch
+== pristine tree: /tmp/lf-baseline
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/lf-baseline/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/linux-firmware-sm8750-tplg-20261208/0001-qcom-add-audioreach-tplg-for-Lenovo-Legion-Y700-Gen4.patch
+No typos will be found - file '/tmp/lf-baseline/scripts/spelling.txt': No such file or directory
+No structs that should be const will be found - file '/tmp/lf-baseline/scripts/const_structs.checkpatch': No such file or directory
+WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+#36: 
+new file mode 100644
+
+total: 0 errors, 1 warnings, 0 checks, 8 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH] qcom: add audioreach tplg for Lenovo Legion Y700 Gen4" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/linux-firmware-sm8750-tplg-20261208/0001-qcom-add-audioreach-tplg-for-Lenovo-Legion-Y700-Gen4.patch
+== patches/upstream/linux-firmware-sm8750-tplg-20261208/0001-qcom-add-audioreach-tplg-for-Lenovo-Legion-Y700-Gen4.patch
+   subject: qcom: add audioreach tplg for Lenovo Legion Y700 Gen4
+   长度: 正文 7 行(不含 2 行 trailer) / 最长行 72 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== G4 mail-rcpt-check =====
+$ python3 scripts/mail-rcpt-check.py --from-send-sh /home/xuqianhui/y700-elden/patches/upstream/linux-firmware-sm8750-tplg-20261208/SEND.sh
+UNKNOWN   linux-firmware@kernel.org                     554  smtp1.kernel.org | 5.7.1 Service unavailable; Client host [36.61.3.84] blocked using zen.spamhaus.org; Listed
+OK        srinivas.kandagatla@oss.qualcomm.com          250  mxa-0031df01.gslb.pphosted.com | 2.1.5 Recipient ok
+UNKNOWN   linux-arm-msm@vger.kernel.org                 554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [36.61.3.84] blocked using zen.spamhaus.org; Listed
+UNKNOWN   xiaqinghuan@mail.ustc.edu.cn                  503  smtp.ustc.edu.cn | bad sequence of commands
+== 4 个收件人：OK=1 REJECTED=0 UNKNOWN=3（黑名单 1 条，其中命中 0）==
+   注意：UNKNOWN 不是判据（可能 greylist/网络/代理），别据此改名单。
+[ok]   G4 rcpt check 无 REJECTED
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/linux-firmware-sm8750-tplg-20261208
+== 系列 linux-firmware-sm8750-tplg-20261208：SEND.sh = patches/upstream/linux-firmware-sm8750-tplg-20261208/SEND.sh
+== 列表收件人 1 个：linux-arm-msm@vger.kernel.org
+[ok]   linux-arm-msm@vger.kernel.org              lore        confirmed  since 2026-11-27
+== 结论：1/1 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G8 send-rate（每域/每列表/每系列族 每天 ≤1 次）=====
+$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+backfill: 新事件 3，跳过 5，台账 /home/xuqianhui/y700-elden/versions/send-log.tsv（dry-run，--write 才落盘）
+  + 2026-12-08T00:39:32Z  aw86927-v5-prep-20261207  keys=163.com,devicetree@vger.kernel.org,family:aw86927,gmail.com,kernel.org,linux-input@vger.kernel.org,linux-kernel@vger.kernel.org,oss.qualcomm.com  n_msg=7
+  + 2026-12-06T14:04:40Z  elden-dts-v10-delta-20261205  keys=devicetree@vger.kernel.org,family:elden-dts,kernel.org,linux-arm-msm@vger.kernel.org,linux-kernel@vger.kernel.org  n_msg=2
+$ python3 scripts/send-rate.py --check --from-send-sh /home/xuqianhui/y700-elden/patches/upstream/linux-firmware-sm8750-tplg-20261208/SEND.sh
+send-rate: 判定日 2026-12-09（UTC）· 上限 1 次/天 · 收件人 4 个 · 键 5 个
+  family:linux-firmware-sm8750-tplg          clear        
+  kernel.org                                 clear        
+  linux-arm-msm@vger.kernel.org              clear        
+  mail.ustc.edu.cn                           clear        
+  oss.qualcomm.com                           clear        
+[ok]   G8 频率键今日均未用满（可发）
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 5a967ef99c3e3422ea260f851a9d9e2870bc7819dab847cfe05bd66e39fa76f9
+PREFLIGHT_OK linux-firmware-sm8750-tplg-20261208 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/linux-firmware-sm8750-tplg-20261208-20261209T015509Z.txt 20261209T015509Z 5a967ef99c3e3422ea260f851a9d9e2870bc7819dab847cfe05bd66e39fa76f9

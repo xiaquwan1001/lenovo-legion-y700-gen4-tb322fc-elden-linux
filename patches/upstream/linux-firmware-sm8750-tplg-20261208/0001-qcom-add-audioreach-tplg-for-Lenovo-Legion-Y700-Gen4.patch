@@ -1,0 +1,87 @@
+From ef6207130d6dfdaab8f4332e4c4110916b9461be Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Wed, 9 Dec 2026 09:52:31 +0800
+Subject: [PATCH] qcom: add audioreach tplg for Lenovo Legion Y700 Gen4
+ (TB322FC)
+
+Built from linux-msm/audioreach-topology at
+993a17dcb672357998a463a73f120064d6c74f4f, the last upstream commit
+that reproduces this binary byte for byte with m4 + alsatplg.
+
+The kernel asks for qcom/<card driver_name>/<card name>-tplg.bin, which
+on this board is qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin, so ship the file
+under the model path and provide that name as a Link.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ WHENCE                                         |   2 ++
+ qcom/sm8750/LENOVO/TB322FC/audioreach-tplg.bin | Bin 0 -> 18236 bytes
+ 2 files changed, 2 insertions(+)
+ create mode 100644 qcom/sm8750/LENOVO/TB322FC/audioreach-tplg.bin
+
+diff --git a/WHENCE b/WHENCE
+index 69f3a7c..aa30ca3 100644
+--- a/WHENCE
++++ b/WHENCE
+@@ -10997,6 +10997,8 @@ File: qcom/sm8650/ayaneo/ps2/SM8650-APS2-tplg.bin
+ File: qcom/sm8650/SM8650-HDK-tplg.bin
+ File: qcom/sm8650/SM8650-QRD-tplg.bin
+ File: qcom/sm8650/SM8650-MTP-tplg.bin
++File: qcom/sm8750/LENOVO/TB322FC/audioreach-tplg.bin
++Link: qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin -> LENOVO/TB322FC/audioreach-tplg.bin
+ File: qcom/sm8750/SM8750-MTP-tplg.bin
+ File: qcom/sm8750/SM8750-QRD-tplg.bin
+ File: qcom/x1e80100/LENOVO/21N1/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin
+diff --git a/qcom/sm8750/LENOVO/TB322FC/audioreach-tplg.bin b/qcom/sm8750/LENOVO/TB322FC/audioreach-tplg.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..ef5556029d12742a27695f30d7b3605b72beb738
+GIT binary patch
+literal 18236
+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
+JWGEJ^{{TaQwkZGr
+
+literal 0
+HcmV?d00001
+
+-- 
+2.53.0
+

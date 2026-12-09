@@ -1,0 +1,19 @@
+0001-qcom-add-audioreach-tplg-for-Lenovo-Legion-Y700-Gen4.patch
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<linux-firmware@kernel.org>
+RCPT TO:<srinivas.kandagatla@oss.qualcomm.com>
+RCPT TO:<linux-arm-msm@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: linux-firmware@kernel.org
+Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org
+Subject: [PATCH] qcom: add audioreach tplg for Lenovo Legion Y700 Gen4 (TB322FC)
+Date: Wed,  9 Dec 2026 09:55:42 +0800
+Message-ID: <20261209015542.2776935-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
