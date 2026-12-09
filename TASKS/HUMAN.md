@@ -27,7 +27,6 @@
 | **H26** | **要不要开 `phoc!829` 这条线**：`phoc#125`（back 手势）维护者 2026-11-28 明确指向「不是 phoc 代码，而是 toolkit/protocol 集成，见我给 `!829` 的意见，你去捡起来最好了」⇒ 这是新的工作面（协议层 + toolkit 消费端），不是补几行 phoc | 已有底料：`patches/upstream/wayland-navigation-intent-20261129/xdg-nav-v1.xml`（RFC 草案，scanner 三连绿）+ `0001-phoc-xdg-nav-v1-server-prototype.patch` + `demo/mininav.c`（实编通过） | 你裁「开 / 不开」；开的话我按 `!829` 的意见逐条对表出件（不外发） | `TASKS/next/T35.md`、`TASKS/next/T85.md` |
 | **H27** | **批准在 droidloom cell 装包**（只在你确实要测 G2 C2 时才需要）：① 装 GApps add-on 才有 GMS（**会清 `data_dir` = 清掉 cell 现有应用数据**）；② 装 SPIC 取 `deviceRecognitionVerdict`（单个只读 APK） | 取证面已到命令级 = `reports/limbus-g2-integrity-r69-20261209.md` §2（G1–G10）；现状 = GMS 包 0/139、DRM 仅 clearkey | 批准前不动；批准后按 §2 逐条采集并回填 §4 表 | `reports/limbus-g2-integrity-r69-20261209.md` §4b/§6 |
 
-| **H28** | **fd.o `#343` 回 Fred Funk（KWin）那一条，需要你在浏览器点一次「Comment」**：API POST 连续两次 `400 recognized as spam`（2026-12-09，同一账号 12-04 时还能发 ⇒ Akismet 又拦了；`PITFALLS` 记在 T74 小节）；网页登录态路径历史上可发（11-30 note `3818137`/`3818229` 就是这样发的） | 正文已备：`out/wayland-343-20261209/reply-fredfunk.txt`（13 行，含 AI 披露；要点 = 手势留在合成器 ⇒ 实时反馈由合成器画；把逐帧进度交给 App 是 agx 明确移出范围的那一条） | 你贴完我回读 note id 并记账到 `reports/`；若你想改措辞直接改那个文件 | `reports/t74-xdg-nav-rfc-final-20261208.md`、`TASKS/next/T85.md` |
 
 ## B. 真手指 / 现场目视类（设备在机时一次做完，顺序我排）
 
@@ -63,3 +62,4 @@
 | H8 | 2026-12-06 | 用户批准重启一次 ⇒ 用于 droidloom 61 跨重启判据（`release=61` + `adb=1` + `cell.json 53` + `diff-recipe rc=0`） |
 | H21+ | 2026-12-09 | **已发**：回 Loic Poulain（wcn7861-bt v4 `2/2` fallback 提问）—— MID `<179678663006.2882865.11928220831810406634@mail.ustc.edu.cn>`、11 收件人、`Result: 250`、`send-rate --record` 已记；频率门人工改道（2 个满键）记录在 `versions/send-log-overrides.tsv`；SENT = `patches/upstream/wcn7861-bt-v5-20261208/SENT.md` ｜
 | H22 | 2026-12-09 | **已投** linux-firmware：`[PATCH] qcom: add audioreach tplg for Lenovo Legion Y700 Gen4 (TB322FC)`，MID `<20261209015542.2776979-1-xiaqinghuan@mail.ustc.edu.cn>`、`Result: 250`、preflight `VERDICT: OK`、用户四条裁定按「投 / 路径 a / 不加版权行 / Version 只写 commit id」执行；lore 归档待复核（2026-12-16 未进档就 ping） | `patches/upstream/linux-firmware-sm8750-tplg-20261208/SENT.md` |
+| H28 | 2026-12-09 | **✅ 你已发**：fd.o `wayland/wayland-protocols#343` 回 Fred Funk（KWin）—— note **`3842658`**，`2026-12-09T06:02:06.070Z`，正文 = `out/wayland-343-20261209/reply-fredfunk.txt`（13 行，含 AI 披露）；回读逐字比对一致（PAT `GET /notes?sort=desc` 首条）；上下文 = Fred Funk `3841524`（12-08T20:18:36Z，希望手势进行中实时反馈 + 愿意做 kwin 示例）。余 = 等 agx 对我方 12-04 两问（前缀 / per-surface vs per-toplevel）表态，才开 Draft MR |
