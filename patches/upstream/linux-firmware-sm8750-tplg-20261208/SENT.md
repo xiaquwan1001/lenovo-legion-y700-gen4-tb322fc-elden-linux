@@ -46,7 +46,14 @@
 - 上游 `README.md` §Submission paths 允许「**git binary diff to `linux-firmware@kernel.org`**」，
   本件即按此形态发（`git format-patch -1 --binary`，4450 B，包含 `GIT binary patch` 段）。
 - 基线树不是内核树：G1 在 `/tmp/lf-baseline`（上游 main 的 WHENCE 快照 + `scripts/checkpatch.pl`）上跑，
-  `--base lf-main-20261209` 为该快照 tag。
+  `--base lf-main-20261209` 为该快照 tag。该临时树**已删**（§62 树地契门不留 `/tmp` 树）；
+  要复跑 preflight 先按下面三行重建（WHENCE 快照 sha256 = `daee36107600614f…`，545658 B）：
+
+  ```sh
+  mkdir -p /tmp/lf-baseline/scripts && cd /tmp/lf-baseline && git init -q .
+  curl -sS 'https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain/WHENCE?h=main' -o WHENCE
+  cp /tmp/up-pristine-736/scripts/checkpatch.pl scripts/ && git add -A && git -c user.name=b -c user.email=b@l commit -qm base && git tag lf-main-20261209
+  ```
 
 ## 6. 未核（诚实记录）
 
