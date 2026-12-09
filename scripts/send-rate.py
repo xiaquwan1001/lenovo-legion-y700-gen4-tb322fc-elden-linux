@@ -69,6 +69,16 @@ LIST_DOMAINS = {
     "lists.sourceforge.net",
     "lore.kernel.org",  # 只作防御：从未见真实收件人用，误配就按列表算
 }
+# `kernel.org` 域下既有**个人**（robh@ / krzk+dt@ / konradybcio@）也有**列表**（linux-firmware@kernel.org 等）。
+# 2026-12-09（r67）实测缺陷：列表地址被当成个人 ⇒ 派生域键 `kernel.org`，于是「给 linux-firmware 投一封」
+# 就把当天所有 kernel.org 个人联系全封掉（回 Loic 那封就是这么被误拦的）。列表地址一律只按地址计。
+KERNEL_ORG_LISTS = {
+    "linux-firmware", "linux-kernel", "linux-arm-msm", "linux-usb", "linux-input",
+    "linux-pm", "linux-media", "linux-bluetooth", "linux-wireless", "linux-fsdevel",
+    "linux-arm-kernel", "linux-clk", "linux-gpio", "linux-iio", "linux-sound",
+    "devicetree", "dri-devel", "freedreno", "netdev", "bpf", "kexec", "stable",
+    "patches", "alsa-devel", "soc", "rust-for-linux", "lkml", "workflows",
+}
 ADDR_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 RCPT_RE = re.compile(r"^RCPT TO:<([^>]+)>", re.M)
 MSGID_RE = re.compile(r"^Message-ID:\s*(<[^>]+>)", re.M)
@@ -77,6 +87,10 @@ VOLATILE = re.compile(r"-(v\d+|sent|r\d+|prep)(-[\w.]+)?$")
 # 散件（`out/mail-<日期>/` 里的回信/ping）不参与「系列族」维度：一天里给不同人回不同信是正常的，
 # 那种情况只靠「收件人域 / 列表」两维卡频率。
 ADHOC_PREFIXES = ("mail-", "ping-", "reply-")
+# 人工改道记录（append-only）。硬门必须留一个**显式、可审计、带理由**的口子：
+# 否则「用户裁决要发」时只能手工绕过，事后查不到是谁为什么放的行。
+OVERRIDES = Path("versions/send-log-overrides.tsv")
+OVERRIDE_MIN_REASON = 12
 
 
 # ---------------------------------------------------------------- 键推导
@@ -103,6 +117,17 @@ def load_recipient_parser():
 parse_recipients = load_recipient_parser()
 
 
+def is_list_addr(addr):
+    """该地址是邮件列表吗（列表只按地址计键，**不**派生个人域键）。"""
+    a = addr.strip().lower()
+    local, _, dom = a.rpartition("@")
+    if dom in LIST_DOMAINS:
+        return True
+    if dom == "kernel.org":
+        return local in KERNEL_ORG_LISTS or local.startswith("linux-")
+    return False
+
+
 def keys_for(addrs, series=None):
     """地址集合 → 频率键集合（列表按地址、个人按域、另加 series family）。"""
     keys = set()
@@ -110,8 +135,7 @@ def keys_for(addrs, series=None):
         a = a.strip().lower()
         if not a:
             continue
-        dom = a.rsplit("@", 1)[-1]
-        keys.add(a if dom in LIST_DOMAINS else dom)
+        keys.add(a if is_list_addr(a) else a.rsplit("@", 1)[-1])
     if series and not series.lower().startswith(ADHOC_PREFIXES):
         keys.add("family:" + series_family(series))
     return keys
@@ -248,16 +272,44 @@ def backfill(repo, write=False):
 
 
 # ---------------------------------------------------------------- check / stats
+def effective_keys(row):
+    """台账行的频率键：**由 addresses + series 现算**（keys 列只是缓存）。
+    2026-12-09（r67）：分类规则修好后（列表地址不再派生个人域键），存量行的缓存键是旧规则的产物
+    ⇒ 一律现算，避免「改了判据但历史行仍按旧键拦人」。addresses 缺失时才退回缓存列。"""
+    raw = row.get("addresses") or []
+    addrs = raw if isinstance(raw, list) else [a for a in str(raw).split(",")]
+    addrs = [a.strip() for a in addrs if str(a).strip()]
+    if not addrs:
+        ks = row.get("keys") or []
+        return set(ks if isinstance(ks, list) else [k for k in str(ks).split(",") if k])
+    return keys_for(addrs, row.get("series"))
+
+
 def check(rows, keys, date, cap):
     hit = {}
     for r in rows:
         if r["utc"][:10] != date:
             continue
-        for k in r["keys"]:
+        for k in effective_keys(r):
             if k in keys:
                 hit.setdefault(k, []).append((r["utc"], r["series"], r["msgid_first"]))
     blocked = {k: v for k, v in hit.items() if len(v) >= cap}
     return hit, blocked
+
+
+def record_override(repo, date, series, blocked, reason, keys=()):
+    """把一次人工改道写进审计文件（append-only）：谁在什么日子、放过了哪些键、理由。"""
+    p = Path(repo) / OVERRIDES
+    fresh = not p.exists()
+    reason = " ".join(str(reason).split())
+    with p.open("a", encoding="utf-8") as f:
+        if fresh:
+            f.write("# 频率门人工改道记录（append-only，审计用）\n")
+            f.write("# utc\tdate\tseries\tblocked_keys\tkeys\treason\n")
+        f.write("%s\t%s\t%s\t%s\t%s\t%s\n" % (
+            datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), date, series or "-",
+            ",".join(sorted(blocked)), ",".join(sorted(keys)), reason))
+    return p
 
 
 def cooldown_warns(rows, keys, now, hours):
@@ -269,7 +321,7 @@ def cooldown_warns(rows, keys, now, hours):
     for r in rows:
         if r["utc"] < edge:
             continue
-        for k in r["keys"]:
+        for k in effective_keys(r):
             if k in keys and k.startswith("family:"):
                 out.append((k, r["utc"], r["series"]))
     return out
@@ -353,6 +405,22 @@ def selftest():
     led.write_text(led.read_text() + "garbage-line\n", encoding="utf-8")
     want(len(read_ledger(led)) == 1, "NEG：坏行被跳过而不是当成事件")
 
+    # 2026-12-09（r67）：列表地址不许派生个人域键 + 改道审计
+    kl = keys_for(["linux-firmware@kernel.org", "robh@kernel.org"])
+    want("linux-firmware@kernel.org" in kl, "kernel.org 上的列表 → 键=列表地址")
+    want("robh@kernel.org" in kl or "kernel.org" in kl, "kernel.org 上的个人 → 键=域（仍算一次）")
+    want("kernel.org" not in keys_for(["linux-firmware@kernel.org"]),
+         "NEG：列表地址不派生个人域键（否则一次列表投递封掉当天所有 kernel.org 个人）")
+    want("kernel.org" in keys_for(["robh@kernel.org"]), "个人 kernel.org 仍按域计")
+    strow = {"utc": "2026-12-09T01:55:42Z", "series": "linux-firmware-sm8750-tplg-20261208",
+             "keys": ["kernel.org", "oss.qualcomm.com"],          # 旧规则缓存（故意写脏）
+             "addresses": ["linux-firmware@kernel.org", "srinivas.kandagatla@oss.qualcomm.com"],
+             "n_msg": "1", "msgid_first": "-", "source": "test"}
+    want("kernel.org" not in effective_keys(strow), "存量行按 addresses 现算 ⇒ 旧缓存域键不再拦人")
+    ov = record_override(repo, "2026-12-09", "reply-x", {"oss.qualcomm.com"}, "测试理由：对方主动提问需当日回复", {"a@x.org"})
+    want(ov.exists() and "oss.qualcomm.com" in ov.read_text(encoding="utf-8"), "改道记录落盘（含键与理由）")
+    want(ov.read_text(encoding="utf-8").count("reply-x") == 1, "改道记录 append（一条一行）")
+
     print("PASS=%d FAIL=%d" % (passes, fails))
     return 0 if fails == 0 else 1
 
@@ -366,6 +434,8 @@ def main():
     ap.add_argument("--date", default=datetime.now(timezone.utc).strftime("%Y-%m-%d"),
                     help="判定日（UTC，默认今天）")
     ap.add_argument("--cap", type=int, default=1, help="每键每天最多投递次数（默认 1）")
+    ap.add_argument("--override-reason", dest="override_reason", default=None,
+                    help="人工改道：键已满仍放行，并把理由写进 versions/send-log-overrides.tsv（≥%d 字）" % OVERRIDE_MIN_REASON)
     ap.add_argument("--from-send-sh", dest="from_send_sh", default=None)
     ap.add_argument("--to", default="")
     ap.add_argument("--cc", default="")
@@ -407,7 +477,7 @@ def main():
         for r in rows:
             if r["utc"] < since:
                 continue
-            for k in r["keys"]:
+            for k in effective_keys(r):
                 cnt.setdefault(k, []).append(r["utc"][:16])
         for k in sorted(cnt, key=lambda x: (-len(cnt[x]), x)):
             print("%-42s %d  %s" % (k, len(cnt[k]), " ".join(sorted(cnt[k]))))
@@ -479,6 +549,18 @@ def main():
             state = "BLOCKED" if k in blocked else ("已用 %d/%d" % (len(prev), a.cap) if prev else "clear")
             print("  %-42s %-12s %s" % (k, state, " ".join("%s(%s)" % (u, s) for u, s, _ in prev)))
     if blocked:
+        if a.override_reason is not None:
+            reason = " ".join(a.override_reason.split())
+            if len(reason) < OVERRIDE_MIN_REASON:
+                print("send-rate: --override-reason 太短（%d < %d 字）⇒ 不认" % (len(reason), OVERRIDE_MIN_REASON),
+                      file=sys.stderr)
+                return 2
+            p = record_override(a.repo, a.date, series, blocked, reason, keys)
+            print("⚠ OVERRIDE：%s 已用满的键 %s 按人工理由放行" % (a.date, ", ".join(sorted(blocked))),
+                  file=sys.stderr)
+            print("   理由：%s" % reason, file=sys.stderr)
+            print("   改道记录已追加：%s（append-only，审计用）" % p, file=sys.stderr)
+            return 0
         print("❌ 拒发：%d 个频率键在 %s 已用满（%s）" % (len(blocked), a.date, ", ".join(sorted(blocked))),
               file=sys.stderr)
         print("   维护者口径：“you were told multiple times you send too many versions the same day” "
