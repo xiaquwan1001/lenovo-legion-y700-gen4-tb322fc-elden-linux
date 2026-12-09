@@ -57,7 +57,7 @@
 判词与证据 = `reports/aw86927-v5-bot-triage-r72-20261210.md`。**v6 必改清单（6 条 true-open）**：
 
 1. `b53bf164e9b658b6` P1 — `aw86927_shutdown()` 补 `disable_irq()`（`i2c_device_shutdown()` 只在 `driver->shutdown==NULL` 时兜底）。
-2. `707fca1609ba983c` P1 — shutdown 取 `input_dev->mutex` 并置 `suspended`，`close()` 见标志即返回（否则持 fd 进程可并发 close iales I2C）。
+2. `707fca1609ba983c` P1 — shutdown 取 `input_dev->mutex` 并置 `suspended`，`close()` 见标志即返回（否则持 fd 进程可并发 close 并发 I2C）。
 3. `a894a811c262cad7` P2 — 2/6 并入 5/6（2/6 单独零功能：mask 唯一使用点在 5/6），删「bootloader 残留 bit6」句。
 4. `7e9527945d350b5f` P2 — 5/6 提交信息删 VBATCTRL / 「per model」句（该处 base 与 v5 逐字相同）。
 5. `53eb4798ea8aa01a` P2 — 核实 `git log -S AW8693X_PLAYCFG3_PLAY_MODE_STOP` 后给 5/6 补 `Fixes:`。
