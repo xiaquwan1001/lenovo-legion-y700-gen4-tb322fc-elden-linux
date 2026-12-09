@@ -50,3 +50,18 @@
 - 回信草稿：`reply-testers.txt`（同线程答 Zeknes/Joonhoe，请 Zeknes 确认是否要给 Tested-by）。
 - 外部动作（需批准）：① `bash SEND.sh --yes` 发 v5 七封；② 发 `reply-testers.txt`（同线程）。
   `dt_binding_check` 未重跑（3/6 与 v4 逐字相同，v4 已 rc=0）。
+
+## ★2026-12-10 r72：v5 的 8 条 sashiko 结论已判读登记（= v6 待办）
+
+`bot-review-check.py --series-dir patches/upstream --cache-ttl 1800` 复跑后**未处理 0**（8 条均已 `--record`），
+判词与证据 = `reports/aw86927-v5-bot-triage-r72-20261210.md`。**v6 必改清单（6 条 true-open）**：
+
+1. `b53bf164e9b658b6` P1 — `aw86927_shutdown()` 补 `disable_irq()`（`i2c_device_shutdown()` 只在 `driver->shutdown==NULL` 时兜底）。
+2. `707fca1609ba983c` P1 — shutdown 取 `input_dev->mutex` 并置 `suspended`，`close()` 见标志即返回（否则持 fd 进程可并发 close iales I2C）。
+3. `a894a811c262cad7` P2 — 2/6 并入 5/6（2/6 单独零功能：mask 唯一使用点在 5/6），删「bootloader 残留 bit6」句。
+4. `7e9527945d350b5f` P2 — 5/6 提交信息删 VBATCTRL / 「per model」句（该处 base 与 v5 逐字相同）。
+5. `53eb4798ea8aa01a` P2 — 核实 `git log -S AW8693X_PLAYCFG3_PLAY_MODE_STOP` 后给 5/6 补 `Fixes:`。
+6. `80e8485beb75fe75` P3 — 3 处多行注释改 `/*` 独立一行 + ` * `（文件内既有做法）。
+
+**只写 cover 回应、不改代码（2 条 design-note）**：`72d32247791ed43b`（resume/restore 共用是 `.rst` 认可做法）、
+`ed3a8174ebb42c12`（`aw86927_stop()` 末行直返风格自洽，bot 自述非 bug）。
