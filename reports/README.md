@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1335
+- 报告总数：1342
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -25,7 +25,7 @@
 | `doc` | 19 | `doc-drift4-20261208.md` |
 | `mail` | 19 | `mail-style-audit-20261208.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
-| `d10` | 16 | `d10-monitor-r64-20261208.md` |
+| `d10` | 17 | `d10-monitor-r67-20261209.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `bot` | 14 | `bot-review-class-c-r37-20261206.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
@@ -33,12 +33,12 @@
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `repo` | 12 | `repo-slim-exec-20261208.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
+| `comm` | 10 | `comm-lane-r67-20261209.md` |
 | `osk` | 10 | `osk-ui-path-and-candidates-20261203.md` |
 | `stevia` | 10 | `stevia-draft-r65-20261208.md` |
 | `t84` | 10 | `t84-guido-r59-fork-corrupt-20261208.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
-| `comm` | 9 | `comm-lane-r49-20261208.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
 | `nt36536` | 9 | `nt36536-patch7-hotplug-20261202.md` |
@@ -64,6 +64,7 @@
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
 | `reorg` | 5 | `reorg-comm-monitor-20261208.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
+| `tmp` | 5 | `tmp-cleanup-l-20261209.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
 | `audio` | 4 | `audio-boot-race-20261204.md` |
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
@@ -86,11 +87,11 @@
 | `session` | 4 | `session-progress-audit-20261202.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
 | `t101` | 4 | `t101-debug-img-20261204.md` |
-| `tmp` | 4 | `tmp-cleanup-20261208.md` |
 | `tree` | 4 | `tree-lease-migration-20261209.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
 | `apk` | 3 | `apk-roundtrip-device-20261203.md` |
+| `ath12k` | 3 | `ath12k-vht-ab-r66-20261209.md` |
 | `battmgr` | 3 | `battmgr-silent-success-prep-20261202.md` |
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
 | `c3` | 3 | `c3-spic-verdict-20261115.md` |
@@ -98,6 +99,7 @@
 | `disk` | 3 | `disk-audit-20261126.md` |
 | `droid` | 3 | `droid-juicer-elden-20261203.md` |
 | `dts` | 3 | `dts-delta-prep-20261205.md` |
+| `elden` | 3 | `elden-dts-v13-prep-r67-20261209.md` |
 | `external` | 3 | `external-scan-20261112.md` |
 | `firmware` | 3 | `firmware-blob-reimplementation-feasibility-20261201.md` |
 | `forky` | 3 | `forky-abi20-abi21-rebuild-20261203.md` |
@@ -130,7 +132,6 @@
 | `tablet` | 3 | `tablet-night-runner-dryrun-20261031.md` |
 | `todo` | 3 | `todo-next-20261118.md` |
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
-| `ath12k` | 2 | `ath12k-vht-ab-r66-20261209.md` |
 | `aw88461` | 2 | `aw88461-sashiko-review-20261201.md` |
 | `backlog` | 2 | `backlog-consistency-r65-20261208.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
@@ -148,7 +149,6 @@
 | `deploy` | 2 | `deploy-check-green-r48-20261207.md` |
 | `docs` | 2 | `docs-slim-20261114.md` |
 | `drm` | 2 | `drm-misc-next-tree-20261204.md` |
-| `elden` | 2 | `elden-dts-v12-prep-20261201.md` |
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
 | `gtk4` | 2 | `gtk4-row-activation-automation-20261130.md` |
@@ -166,6 +166,7 @@
 | `n2` | 2 | `n2-patchwork-r65-20261208.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
+| `round` | 2 | `round-67-summary-20261209.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
 | `shutdown` | 2 | `shutdown-console-spam-20261125.md` |
 | `style` | 2 | `style-remediation-20261202.md` |
@@ -253,6 +254,7 @@
 | `hexagonrpc` | 1 | `hexagonrpc-upstream-registry-write-20261127.md` |
 | `hide` | 1 | `hide-android-partitions-20261119.md` |
 | `hwdec` | 1 | `hwdec-iris-sm8750-feasibility-20261127.md` |
+| `hygiene` | 1 | `hygiene-r67-20261209.md` |
 | `iio` | 1 | `iio-proxy-patches-20261128.md` |
 | `in` | 1 | `in-device-stale-commands-audit-20261129.md` |
 | `init` | 1 | `init-systemd-vs-openrc-20261011.md` |
@@ -308,7 +310,6 @@
 | `reports` | 1 | `reports-index-backfill-20261127.md` |
 | `resource` | 1 | `resource-revue-20261119.md` |
 | `rime` | 1 | `rime-completer-userdir-20261124.md` |
-| `round` | 1 | `round-gate-split-20261205.md` |
 | `round4` | 1 | `round4-verification-20261203.md` |
 | `round9` | 1 | `round9-verification-20261204.md` |
 | `shellcheck` | 1 | `shellcheck-fix-20261120.md` |
@@ -894,8 +895,9 @@
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
-## `d10`（16）
+## `d10`（17）
 
+- `d10-monitor-r67-20261209.md` — D10 monitor r67（2026-12-09）— 只读巡检：Mobian / droid-juicer / phosh / phoc / ATL / droidloom **全部零新回复**
 - `d10-monitor-r64-20261208.md` — D10 六面通信巡检 r64（2026-12-08）— 只读：人类新回信 1 封（Loic Poulain，WCN7861 driver 用 fallback compatible 之问）/ 其余五面零增量
 - `d10-monitor-r65-20261208.md` — D10 六面通信巡检 r65（2026-12-08/09）— 只读：六面零真人增量 / 台账面有 **2 件今天到期**
 - `d10-monitor-r40-20261207.md` — D10 通信巡检 — 第四十轮 r40（2026-12-06T22:23Z 现查，零外发）
@@ -1026,6 +1028,19 @@
 - `sensors-692-backport-test-20261126.md` — 工单 S2 — fastrpc SENSORS_PD 回移试验核（传感器 #692 根因假设检验）· 2026-11-26
 - `sensors-hexagonrpcd-20261126.md` — 工单 S：`hexagonrpcd -s` 开机即硬崩的根因分析与落地路线（2026-11-26）
 
+## `comm`（10）
+
+- `comm-lane-r67-20261209.md` — comm-lane r67（2026-12-09）— lane b 通信与外发：**B19 未发（频率门 rc=1，按停手条件停）** + 收信分诊 + bot-review
+- `comm-lane-r49-20261208.md` — 通信 lane r49（第四十九轮 lane D / D10 常设第十轮）— 2026-12-08 现查；**本轮零外发**
+- `comm-lane-r50-20261208.md` — 通信 lane r50（第五十轮 lane D / D10 常设第十一轮）— 2026-12-08 派工、现查 UTC 2026-12-07；**本轮零外发**
+- `comm-lane-r51-20261208.md` — 通信 lane r51（第五十一轮 lane B / D10 常设）— 2026-12-08 派工、现查 UTC 2026-12-07；**本轮外发 0 条（零外发）**
+- `comm-lane-r53-20261208.md` — 通信 lane r53（第五十三轮 lane B / D10 常设，只读）— 窗内 16 投递（人类 13）/ 状态级事件 2 / **本 lane 外发 0 条**
+- `comm-lane-r63-20261208.md` — 通信 lane r63（D10 常设，只读巡检）— 人类新信 1（我方收件面，r53 窗末之后）/ bot 新 High 0 / 到期台账 0 / 频门 rc=0
+- `comm-lane-r34-20261206.md` — 通信只读 lane · 第三十四轮（2026-12-06）
+- `comm-triage-r37-20261206.md` — R2 外部回复巡检（第三十七轮，2026-12-06T14:0xZ 现查，零外发 / 零投递 / 零回帖）
+- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
+- `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
+
 ## `osk`（10）
 
 - `osk-ui-path-and-candidates-20261203.md` — 9 键键盘的 UI 路径 + 候选词塌缩修复（2026-12-03 08:3x–09:0x）
@@ -1088,18 +1103,6 @@
 - `camss-v3-reply-draft-20261029.md` — camss 线程回信（2026-10-29，**已发送**）
 - `camss-v3-vs-upstream-v6-20261029.md` — camss v3 候选 × 上游高通 v6 逐枚对照 — 2026-10-29
 - `camss-upstream-response-20261028.md` — camss（M4）上游回信与元数据整改 — 2026-10-28
-
-## `comm`（9）
-
-- `comm-lane-r49-20261208.md` — 通信 lane r49（第四十九轮 lane D / D10 常设第十轮）— 2026-12-08 现查；**本轮零外发**
-- `comm-lane-r50-20261208.md` — 通信 lane r50（第五十轮 lane D / D10 常设第十一轮）— 2026-12-08 派工、现查 UTC 2026-12-07；**本轮零外发**
-- `comm-lane-r51-20261208.md` — 通信 lane r51（第五十一轮 lane B / D10 常设）— 2026-12-08 派工、现查 UTC 2026-12-07；**本轮外发 0 条（零外发）**
-- `comm-lane-r53-20261208.md` — 通信 lane r53（第五十三轮 lane B / D10 常设，只读）— 窗内 16 投递（人类 13）/ 状态级事件 2 / **本 lane 外发 0 条**
-- `comm-lane-r63-20261208.md` — 通信 lane r63（D10 常设，只读巡检）— 人类新信 1（我方收件面，r53 窗末之后）/ bot 新 High 0 / 到期台账 0 / 频门 rc=0
-- `comm-lane-r34-20261206.md` — 通信只读 lane · 第三十四轮（2026-12-06）
-- `comm-triage-r37-20261206.md` — R2 外部回复巡检（第三十七轮，2026-12-06T14:0xZ 现查，零外发 / 零投递 / 零回帖）
-- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
-- `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
 
 ## `m3v5`（9）
 
@@ -1351,6 +1354,14 @@
 - `tasks-slim-20261107.md` — tasks-slim-20261107 — 任务 C：10 个超长表格单元格下沉复核
 - `tasks-narrative-archive-20261019.md` — TASKS §1/§2「长叙事」归档（2026-10-19 表格结构修复时搬出）
 
+## `tmp`（5）
+
+- `tmp-cleanup-l-20261209.md` — /tmp 第三轮回收（lane d，2026-12-09 10:3x–10:4x CST，r67）
+- `tmp-cleanup-20261208.md` — /tmp 陈旧内核树清理（lane H，2026-12-08）
+- `tmp-cleanup-k-20261208.md` — /tmp 第二轮回收（lane K，2026-12-08）
+- `tmp-tree-policy-20261208.md` — /tmp 内核树生命周期策略（lane I：只评估与提议，不改代码）
+- `tmp-forensics-20261125.md` — /tmp 大件归属取证（只读取证 lane）— 2026-11-25
+
 ## `usb`（5）
 
 - `usb-charging-dualport-20261126.md` — 双口同插「插着充不进电」定因与修复（2026-11-26，U1 在机）
@@ -1506,13 +1517,6 @@
 - `t101-dsc-device-20261203.md` — T101 DSC all-slices backport 上机：竖带消失（人眼 PASS）
 - `t101-payload-kconfig-gate-20261203.md` — T101：payload 拷进树的 `.c` 有没有人编译它 —— 检测器口径与 §44 门接线（2026-12-03）
 
-## `tmp`（4）
-
-- `tmp-cleanup-20261208.md` — /tmp 陈旧内核树清理（lane H，2026-12-08）
-- `tmp-cleanup-k-20261208.md` — /tmp 第二轮回收（lane K，2026-12-08）
-- `tmp-tree-policy-20261208.md` — /tmp 内核树生命周期策略（lane I：只评估与提议，不改代码）
-- `tmp-forensics-20261125.md` — /tmp 大件归属取证（只读取证 lane）— 2026-11-25
-
 ## `tree`（4）
 
 - `tree-lease-migration-20261209.md` — §62 内核树地契门整改（/tmp 遗留树回收 + 在用树留存判据）· 2026-12-09
@@ -1538,6 +1542,12 @@
 - `apk-roundtrip-device-20261203.md` — APK 全链一条命令：真装真卸 roundtrip **PASS**（2026-12-03 18:53 CST）
 - `apk-install-verbs-20261129.md` — T51 第 4 步：`apk_install.py` 真装/卸载动词 + ssh 拓扑 + doctor §34 门（2026-11-29）
 - `apk-install-mvp-20261128.md` — APK 安装 MVP 第 1–3 步落地（plan / install-dry-run / verify）（2026-11-28）
+
+## `ath12k`（3）
+
+- `ath12k-vht-ab-r66-20261209.md` — ath12k VHT-only 降级：A/B 上机（第六十六轮，2026-12-09 10:00–10:15）
+- `ath12k-vht-ab-r67-20261209.md` — ath12k VHT-only 降级：判据修复 + 重编 + 零写盘上机（第六十七轮，2026-12-09 10:34–10:55）
+- `ath12k-vht-only-r65-20261208.md` — ath12k VHT-only BSS 降级 — 第六十五轮 lane f
 
 ## `battmgr`（3）
 
@@ -1580,6 +1590,12 @@
 - `dts-delta-prep-20261205.md` — elden DTS v10 `2/2` delta 备料报告（2026-12-05，lane d，**未发**）
 - `dts-v10-sashiko-20261126.md` — elden 板 DTS v10 —— sashiko 复审两条 `[Medium]` 的处置裁决（2026-11-26，**不发信**）
 - `dts-v9-prep-20261126.md` — elden 板 DTS v8 → v9 备料报告（2026-11-26，**只备料，未投递**）
+
+## `elden`（3）
+
+- `elden-dts-v13-prep-r67-20261209.md` — elden 板 DTS v13 备料（第六十七轮 lane c，第二次派发，2026-12-09）
+- `elden-dts-v12-prep-20261201.md` — elden-dts-v12 备料（2026-12-01）
+- `elden-v10-vin-supply-20261126.md` — elden 板 DTS v9 2/2「缺 vin*-supply」定因 + v10 备料（2026-11-26）
 
 ## `external`（3）
 
@@ -1772,11 +1788,6 @@
 - `apt-upgrade-applied-20261129.md` — 设备 apt 升级已执行（A 档「安全优先」推荐方案，2026-11-29 晚，父代理）
 - `apt-upgrade-feasibility-20261129.md` — 板子 apt upgrade 可行性（设备侧只读评估，2026-11-29）
 
-## `ath12k`（2）
-
-- `ath12k-vht-ab-r66-20261209.md` — ath12k VHT-only 降级：A/B 上机（第六十六轮，2026-12-09 10:00–10:15）
-- `ath12k-vht-only-r65-20261208.md` — ath12k VHT-only BSS 降级 — 第六十五轮 lane f
-
 ## `aw88461`（2）
 
 - `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
@@ -1862,11 +1873,6 @@
 - `drm-misc-next-tree-20261204.md` — drm-misc-next 基线树取用 + preflight 重跑（lane F，2026-12-04）
 - `drm-panel-core-prep-20261203.md` — drm/panel core 侧「prepare 失败」状态 · 备料报告（2026-12-03）
 
-## `elden`（2）
-
-- `elden-dts-v12-prep-20261201.md` — elden-dts-v12 备料（2026-12-01）
-- `elden-v10-vin-supply-20261126.md` — elden 板 DTS v9 2/2「缺 vin*-supply」定因 + v10 备料（2026-11-26）
-
 ## `f2fs`（2）
 
 - `f2fs-host-bench-20261025.md` — f2fs 主机 loop 台架 + discard 能力实测（G1，2026-10-25）
@@ -1951,6 +1957,11 @@
 
 - `qemu-full-chain-20261113.md` — B16：QEMU 复刻 GRUB → vk188 → 串口 dmesg 全链（2026-11-13，主机侧）
 - `qemu-usage-survey-20261112.md` — QEMU 可用于哪些排错面 —— 技术评估（2026-11-12）
+
+## `round`（2）
+
+- `round-67-summary-20261209.md` — 第六十七轮一页（2026-12-09）—— P40 热点挂起 + 4 lane 收口
+- `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
 
 ## `route`（2）
 
@@ -2318,6 +2329,10 @@
 
 - `hwdec-iris-sm8750-feasibility-20261127.md` — Y700(TB322FC / SM8750) 主线硬件视频解码（qcom iris）可行性 + 上机备料
 
+## `hygiene`（1）
+
+- `hygiene-r67-20261209.md` — 主机卫生 + 机检清单（lane d，r67，2026-12-09 10:3x–10:5x CST）
+
 ## `iio`（1）
 
 - `iio-proxy-patches-20261128.md` — iio-sensor-proxy 3.9：claim 竞态 + ALS 抖动 两条补丁与 arm64 deb（2026-11-28，lane S2 后续）
@@ -2537,10 +2552,6 @@
 ## `rime`（1）
 
 - `rime-completer-userdir-20261124.md` — Rime completer 的 user-data：真因、`deployment_tasks.cc:90` 语义、修复与免触摸验证（2026-11-24 D3 主机侧）
-
-## `round`（1）
-
-- `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
 
 ## `round4`（1）
 

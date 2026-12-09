@@ -15,7 +15,15 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-09（06:4x CST，第六十六轮：断电恢复 + r65 三 lane 补齐，doctor fast FAIL=0））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-09（11:4x CST，第六十七轮：P40 热点挂起 + 4 lane 收口，doctor fast FAIL=0））
+> **★ 2026-12-09 11:4x CST（第六十七轮 = 用户交办「P40 先记下、其余全派」；账 = `TASKS/sessions/2026-12-09-第六十七轮.md`，一页读数 = `reports/round-67-summary-20261209.md`）**：
+> ① **4 lane 全收**（`gate.sh --all` PASS=22 FAIL=0 SKIP=1）：a ath12k 判据修复 + 零写盘上机（`0002` +24/−18、checkpatch 0E/0W/0C、整核 `-vk202-ath12k` rc=0；**`mode 0x0a` 降级判据 SKIP-需 P40 窗口**）· b 外发/通信（**0 封实发**，B19 频门 rc=1）· c 板 DTS **v13 备料**（1 枚 4 行 `&iris{okay}`；G4 净增 0 诊断、阴性对照判红）· d 主机卫生（`/tmp` 实删 **1279 项 13.59 GB**，`df` avail +13.41 GiB）。
+> ② **推翻 r66 归因**：`op_vif_cfg_changed(BSS_CHANGED_ASSOC)` 对非 MLD STA 不可达（`mlme.c:4456-4460`），r66 的 stop→start 是 `op_change_chanctx` 的 vdev-not-up 分支 ⇒ 0002 改成 `he_support` 显式传参 + hook 挪到 `op_bss_info_changed`；顺带定因 `ath12k-rescan` 不是失败而是 +240 s 才跑（被 `elden-sensorproxy-sync` 的 `TimeoutStartSec=240` 饿死）。
+> ③ **P40 热点 = 只记账不测**（用户 2026-12-09：手机被别的项目占用）：口令明文只存主机 `~/.config/elden/p40-hotspot.psk`（0600，仓库外，gate 有「仓库零明文」判据）；`TASKS/HUMAN.md` H23 / ledger `B20` = 等用户宣布窗口。
+> ④ **外发改期（逐日实测 rc=0）**：B19 → **12-10**、B14 → 12-11、B15 → **12-20**、`ping-01` 12-11 → **12-19**（7 封 ping 全保留）；另修掉 `out/mail-20261209/gate.sh` 两处**自毁判据**（D4 guard 无刷新入口 ⇒ 加 `--refresh-guard`；D5 拿草稿旧日期当判据 ⇒ 改以 CALENDAR 为准）。
+> ⑤ 新增 **`PITFALLS #876`**：派单写过期代次 ⇒ 子代理仓库考古空转（lane c 第一次 22 min 零产物，已停重派）；板 DTS 代次口径校正为「v11 已归档 / 当前未投件 v12 / 下一版 v13」。
+> **设备现态（2026-12-09 11:4x 复核：`ssh elden` 只读 `uname -r`）**：在机 **vk200**（`7.3.6-debug-vk189-suspend-ga6726a2def8f`），`slot b` Active=1/Successful=1。细节与沿革只读 `DEVICE/README.md` §1.1。
+> **r66 及更早**：断电恢复轮（git 修复 + r65 三 lane 补齐）原文仍在下一段，只作沿革。
 > **★ 2026-12-09 06:0x–06:4x CST（第六十六轮 = 断电恢复轮；账 = `TASKS/sessions/2026-12-09-断电恢复与git修复.md`）**：
 > ① 开机发现仓库不可用 —— 2026-12-08 **23:29:22 非正常掉电**把 `.git/refs/heads/main` 指向 0 字节 commit、`index` cache-tree 引用缺失子树、`.pi/pending/ledger.jsonl` 尾部写进 37 字节 NUL；已全修（`git fsck` rc=0，HEAD = `7ce9ce7793`，含「树不完整」第二层损坏的修法）；**判据教训**：断电后必须 `git fsck` 全量 + `find .git/objects -size 0`，`--connectivity-only` 会漏报。
 > ② 断电丢掉的三件 lane 补做完成：lane a `reports/t82-r65-20261208.md`（两枚 binding 纯上游树 apply/validate 绿）、lane d N4/N2/D10 三报告 + tplg 备料目录、lane f ath12k 补丁草案（**原判据被推翻**：`link_conf->he_support` 在 vdev_start 恒 false ⇒ 改 `BSS_CHANGED_ASSOC` 后 stop→start，checkpatch 0E0W、单对象编译 rc=0）。`gate.sh --lane all` = **FAIL=0 SKIP=0**。

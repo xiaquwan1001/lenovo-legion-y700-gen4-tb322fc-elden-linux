@@ -29,6 +29,9 @@
 > limbus `/system/etc/hosts` = **原版**（diff=0，「须重建 image」3 → 2）·
 > 通信 `reports/comm-lane-r50-20261208.md`（人类 4 封；**H20 = 放行 phosh#1165 回帖**；3 条 Medium 均判 red 已入账）。
 
+> **📚 第六十七轮（2026-12-09，4 lane）指针**（过程 = `TASKS/sessions/2026-12-09-第六十七轮.md`，一页读数 = `reports/round-67-summary-20261209.md`）：
+> ath12k 降级判据修复与零写盘上机读数看 `reports/ath12k-vht-ab-r67-20261209.md`；B19 频门未发与改期依据看 `reports/comm-lane-r67-20261209.md`、收信分诊与 bot-review 读数看 `reports/d10-monitor-r67-20261209.md`。
+> `/tmp` 第三轮回收的删留判据看 `reports/tmp-cleanup-l-20261209.md`；本轮机检漂移清单（D1–D17）与 docs-health 读数看 `reports/hygiene-r67-20261209.md`。
 > **★2026-12-05 第十五轮 → 第二十五轮（一天 11 轮）的逐轮叙事已逐字下沉**（原 `TASKS/NEXT.md` 20–84 行，零删改）→ `sessions/2026-12-05-§4-轮次叙事下沉.md`；抽段区间、sha 对与回滚见 `reports/doc-trim4-20261205.md`。本节只留开放项与指针。
 
 **12-05 收口后仍开放的项（短表；一行 = 现口径 + 指针；逐轮过程全文在上面那行指针里）**

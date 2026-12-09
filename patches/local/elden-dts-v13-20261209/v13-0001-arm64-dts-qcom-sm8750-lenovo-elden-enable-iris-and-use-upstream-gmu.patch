@@ -1,0 +1,39 @@
+From cadf9d5d7594d4cf08b7901ffd7f014c8376b48c Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Wed, 9 Dec 2026 11:00:21 +0800
+Subject: [PATCH v13 1/1] arm64: dts: qcom: sm8750-lenovo-elden: enable iris video
+ codec
+
+The iris codec is wired on this board and the signed firmware
+(vpu35_p4.mbn) is available from the stock firmware, so enable the node
+like sm8750-mtp.dts does.  No firmware-name override is needed as the
+driver default name matches.
+
+The GMU keeps the sm8750.dtsi form (gmu@3d6c000, reg 0x03d6c000/0x32000)
+with no board override: the a6xx gmu driver derives its mmio offset from
+the GPU base, so both the vendor 0x3d37000/0x68000 and the upstream
+mappings are functional, and the upstream one is kept.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+index 73f4452f46120..c462ec82a76c5 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -61,6 +61,10 @@ &gpi_dma2 {
+ 	status = "okay";
+ };
+ 
++&iris {
++	status = "okay";
++};
++
+ &qupv3_2 {
+ 	status = "okay";
+ };
+-- 
+2.53.0
+
