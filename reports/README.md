@@ -4,14 +4,14 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1358
+- 报告总数：1360
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
-| `droidloom` | 68 | `droidloom-rotation-criteria-r69-20261209.md` |
+| `droidloom` | 69 | `droidloom-gapps-r69b-20261209.md` |
 | `upstream` | 55 | `upstream-batch-20261209-20261205.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
@@ -205,6 +205,7 @@
 | `bettbox` | 1 | `bettbox-gitlab-node-matrix-20261203.md` |
 | `bigfile` | 1 | `bigfile-verdict-20261120.md` |
 | `bootimg` | 1 | `bootimg-v4-cmdline-20261120.md` |
+| `bt` | 1 | `bt-a2dp-sbc-r69c-20261209.md` |
 | `c0` | 1 | `c0-android-baseline-20261011.md` |
 | `c4` | 1 | `c4-route-c-20261011.md` |
 | `c9` | 1 | `c9-cases-20261013.md` |
@@ -453,8 +454,9 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
-## `droidloom`（68）
+## `droidloom`（69）
 
+- `droidloom-gapps-r69b-20261209.md` — droidloom cell（release 61）GApps add-on 安装实验（第六十九轮 lane g，2026-12-09）
 - `droidloom-rotation-criteria-r69-20261209.md` — droidloom 旋转判据脚本化（T73）· 第六十九轮（2026-12-09）
 - `droidloom-rotation-r69-20261209.md` — droidloom T73 旋转复测（cell release 61）+ 完整性只读读数（lane e，2026-12-09 12:5x–13:1x CST）
 - `droidloom-upstream-follow-r69-20261209.md` — droidloom 上游跟读 + T110 台账复核 · 第六十九轮（2026-12-09，零设备、零外发、零写盘到 ~/src）
@@ -2148,6 +2150,10 @@
 ## `bootimg`（1）
 
 - `bootimg-v4-cmdline-20261120.md` — boot-img-cmdline.py 支持 boot image header v4（lane A / P0-4，主机侧，2026-11-20）
+
+## `bt`（1）
+
+- `bt-a2dp-sbc-r69c-20261209.md` — BT A2DP「SBC 单边无声」定因 —— iQOO TWS 2（2026-12-09，lane h / r69c）
 
 ## `c0`（1）
 

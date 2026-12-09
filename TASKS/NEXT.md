@@ -41,7 +41,8 @@
 > droidloom 上游零推进 + T110（0/7/0）+ 旋转判据脚本看 `reports/droidloom-upstream-follow-r69-20261209.md`、`reports/droidloom-rotation-criteria-r69-20261209.md`；
 > limbus 裁决（**推荐放弃**，四条路线带推翻条件）与 G2 C2 取证面看 `reports/limbus-verdict-r69-20261209.md`、`reports/limbus-g2-integrity-r69-20261209.md`；
 > **T73 在 release 61 不复现**（configure 每步 ≥1、mBounds/尺寸同步翻转、两向截图无拉伸）看 `reports/droidloom-rotation-r69-20261209.md`；
-> D10 零实发 + B14 三闸全绿看 `reports/d10-monitor-r69-20261209.md`（B14 12-10 实发五步复核句 = `reports/comm-lane-r69-20261209.md`）；新坑 `PITFALLS #879/#880/#881`。
+> D10 零实发 + B14 三闸全绿看 `reports/d10-monitor-r69-20261209.md`（B14 12-10 实发五步复核句 = `reports/comm-lane-r69-20261209.md`）；新坑 `PITFALLS #879/#880/#881`；
+> 用户报的蓝牙 A2DP 新 bug（iQOO TWS 2：普通 SBC 只有右声道）已定因 = **耳机侧 JOINT_STEREO 缺陷**（空口抓帧证明主机左右满幅），零改动规避 = `a2dp-sink-sbc_xq` 已持久化 ⇒ `TASKS/next/T112.md`、`reports/bt-a2dp-sbc-r69c-20261209.md`、新 `PITFALLS #882`。
 > **★2026-12-05 第十五轮 → 第二十五轮（一天 11 轮）的逐轮叙事已逐字下沉**（原 `TASKS/NEXT.md` 20–84 行，零删改）→ `sessions/2026-12-05-§4-轮次叙事下沉.md`；抽段区间、sha 对与回滚见 `reports/doc-trim4-20261205.md`。本节只留开放项与指针。
 
 **12-05 收口后仍开放的项（短表；一行 = 现口径 + 指针；逐轮过程全文在上面那行指针里）**
