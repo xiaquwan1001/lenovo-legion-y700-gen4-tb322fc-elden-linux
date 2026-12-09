@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1333
+- 报告总数：1335
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -87,6 +87,7 @@
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
 | `t101` | 4 | `t101-debug-img-20261204.md` |
 | `tmp` | 4 | `tmp-cleanup-20261208.md` |
+| `tree` | 4 | `tree-lease-migration-20261209.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
 | `apk` | 3 | `apk-roundtrip-device-20261203.md` |
@@ -128,8 +129,8 @@
 | `t98` | 3 | `t98-device-acceptance-20261203.md` |
 | `tablet` | 3 | `tablet-night-runner-dryrun-20261031.md` |
 | `todo` | 3 | `todo-next-20261118.md` |
-| `tree` | 3 | `tree-lease-impl-20261208.md` |
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
+| `ath12k` | 2 | `ath12k-vht-ab-r66-20261209.md` |
 | `aw88461` | 2 | `aw88461-sashiko-review-20261201.md` |
 | `backlog` | 2 | `backlog-consistency-r65-20261208.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
@@ -193,7 +194,6 @@
 | `alsa` | 1 | `alsa-devel-subscribe-20261201.md` |
 | `arch` | 1 | `arch-audit-20261127.md` |
 | `assets` | 1 | `assets-inventory-20261023.md` |
-| `ath12k` | 1 | `ath12k-vht-only-r65-20261208.md` |
 | `atspi` | 1 | `atspi-probe-20261130.md` |
 | `autonomous` | 1 | `autonomous-test-cycle-20261125.md` |
 | `b1` | 1 | `b1-csiphy-recheck-20261113.md` |
@@ -1513,6 +1513,13 @@
 - `tmp-tree-policy-20261208.md` — /tmp 内核树生命周期策略（lane I：只评估与提议，不改代码）
 - `tmp-forensics-20261125.md` — /tmp 大件归属取证（只读取证 lane）— 2026-11-25
 
+## `tree`（4）
+
+- `tree-lease-migration-20261209.md` — §62 内核树地契门整改（/tmp 遗留树回收 + 在用树留存判据）· 2026-12-09
+- `tree-lease-impl-20261208.md` — 内核树 lease/地契落地（lane J）——实现与验收
+- `tree-lease-path-and-62-cleanup-20261208.md` — tree-lease `--path` + §62 降数量（2026-12-08 第六十四轮）
+- `tree-lease-wiring-20261208.md` — 内核树 lease 接线（lane L）：6 处旧调用面接进 `scripts/tree-lease.sh`
+
 ## `主机侧`（4）
 
 - `主机侧-B13-20261117.md` — 主机侧 B13 — 脚本欠账清理（2026-11-17）
@@ -1760,16 +1767,15 @@
 - `todo-reconcile-20261117.md` — 待办对账 — `todo-inventory-20261113.md` → 2026-11-17 真实状态
 - `todo-inventory-20261113.md` — 当前待办 + 待测 全量清单（2026-11-13）
 
-## `tree`（3）
-
-- `tree-lease-impl-20261208.md` — 内核树 lease/地契落地（lane J）——实现与验收
-- `tree-lease-path-and-62-cleanup-20261208.md` — tree-lease `--path` + §62 降数量（2026-12-08 第六十四轮）
-- `tree-lease-wiring-20261208.md` — 内核树 lease 接线（lane L）：6 处旧调用面接进 `scripts/tree-lease.sh`
-
 ## `apt`（2）
 
 - `apt-upgrade-applied-20261129.md` — 设备 apt 升级已执行（A 档「安全优先」推荐方案，2026-11-29 晚，父代理）
 - `apt-upgrade-feasibility-20261129.md` — 板子 apt upgrade 可行性（设备侧只读评估，2026-11-29）
+
+## `ath12k`（2）
+
+- `ath12k-vht-ab-r66-20261209.md` — ath12k VHT-only 降级：A/B 上机（第六十六轮，2026-12-09 10:00–10:15）
+- `ath12k-vht-only-r65-20261208.md` — ath12k VHT-only BSS 降级 — 第六十五轮 lane f
 
 ## `aw88461`（2）
 
@@ -2075,10 +2081,6 @@
 ## `assets`（1）
 
 - `assets-inventory-20261023.md` — 资产盘点与台账对账（2026-10-23）
-
-## `ath12k`（1）
-
-- `ath12k-vht-only-r65-20261208.md` — ath12k VHT-only BSS 降级 — 第六十五轮 lane f
 
 ## `atspi`（1）
 
