@@ -41,3 +41,19 @@
 - `versions/send-log.tsv` 2026-12-09 事件数 = **2**（01:55:42Z tplg / 03:23:58Z reply-loic，均在本轮前）⇒ 本轮零实发。
 - 设备收尾：内核 vk200（`7.3.6-debug-vk189-suspend-ga6726a2def8f`）、slot `_b` Active=1/Successful=1、
   `window-policy` sha256 前后一致（`8e7d18da…d5`）、transform 回 normal、`device-lock.sh --status` = **free**、`systemctl --failed` 空。
+
+## 5. 收尾机检（`scripts/check-doctor.sh` 全量，2026-12-09 13:5x CST）
+
+- **FAIL=0**（rc=0）。首次全量 4 FAIL，全部是本轮自招、当轮修掉：
+  ① `scripts/README.md` 过期（新增 `droidloom-rotation-check.sh`）⇒ `gen-scripts-index.py` 重生成（540 入口）；
+  ② `reports/README.md` 过期 ⇒ `reports-index.py` 重生成（1358 篇 / 353 组）；
+  ③ 孤儿报告 1 篇 `comm-lane-r69-20261209.md` ⇒ 在 `TASKS/NEXT.md` r69 指针块补指针（现 100.0% / 孤儿 0）；
+  ④ 门 §60「自称零外发却有实发痕迹」= `comm-lane-r69` 的 12-10 RUNBOOK 表里写了期望回执行 `Result: 250` ⇒
+     改为「成功时是 `Result: 2xx`（本轮未执行）」的期望式表述（**门没错，是措辞把「未来期望」写成了「已发生」**）。
+- **WARN 20 条，全为存量/已登记类**（逐类）：内核源树 23 行「暂不可核」+ 身份表降级一致（`versions/kernel-src-archive.tsv`）、
+  vk 账本登记例外 6 条、无版本号构建拷贝 1 个（`boot-elden.img`）、云盘归档 109 件（`versions/offsite-archives.tsv`）、
+  `build/daily/vmlinux` 无 BTF、kexec 夹具 `/init` 历史快照漂移、`out/d23-kdump` 缺 vk199 镜像、订阅台账 1 个 `unknown`
+  （`linux-firmware@`）、§42 preflight 全量自检按预算 SKIP、4 条已登记本地 divert + 1 条白名单遗留件（均 2027-03-31 到期）、
+  在机 UTS 命中 vk199/vk200 两行、bt `hci0` 未上电、`/tmp` 6 棵新建树 + 5 条未登记 worktree（tree-lease 类）。
+  **没有一条由本轮引入**。
+- 收尾状态：工作区 clean、`origin` 与 `github` 双远端已推到 `821b50acff`、build-slot/mem-slot/设备锁全空。
