@@ -78,15 +78,15 @@ lane_b() {
 
 # --- lane c: M3-DTS v11 备料 ---------------------------------------------
 lane_c() {
-	echo "== lane c: elden DTS v11 备料 =="
-	need_file 'patches/local/elden-dts-v11-20261209/*.patch'
-	local rep; rep=$(ls -1 reports/elden-dts-v11-prep-r67-*.md 2>/dev/null | tail -1)
-	[ -n "$rep" ] && ok "报告：$rep" || bad "缺 reports/elden-dts-v11-prep-r67-*.md"
+	echo "== lane c: elden DTS v13 备料 =="
+	need_file 'patches/local/elden-dts-v13-20261209/*.patch'
+	local rep; rep=$(ls -1 reports/elden-dts-v13-prep-r67-*.md 2>/dev/null | tail -1)
+	[ -n "$rep" ] && ok "报告：$rep" || bad "缺 reports/elden-dts-v13-prep-r67-*.md"
 	if [ -n "$rep" ]; then
-		need_grep "$rep" 'dtbs_check|gate-upstream-dtbs' 'dtbs_check 门读数已记'
+		need_grep "$rep" 'dtbs_check|gate-upstream-dtbs' 'N6 五门读数已记'
 		need_grep "$rep" 'iris|gmu' 'N3/N5 两项已落'
 	fi
-	local d; d=$(ls -1d patches/local/elden-dts-v11-20261209 2>/dev/null | head -1)
+	local d; d=$(ls -1d patches/local/elden-dts-v13-20261209 2>/dev/null | head -1)
 	if [ -n "$d" ]; then
 		if compgen -G "$d/*.patch" >/dev/null; then ok "补丁件在（$(ls -1 "$d"/*.patch | wc -l) 枚）"; else bad "$d 内无 .patch"; fi
 	fi

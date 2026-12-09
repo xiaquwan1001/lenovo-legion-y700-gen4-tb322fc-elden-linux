@@ -21,7 +21,7 @@
 |---|---|---|---|---|---|
 | **a** | ath12k 降级判据修复 + 重编 + 上机（零写盘）；顺带查 `ath12k-rescan.service` 在实验核上失败 | physical-exec:custom.ustc-pool/ustc-glm | `patches/local/ath12k-vht-only-20261208/**`、`reports/ath12k-vht-ab-r67-*.md`、`logs/ath12k-r67-*`、`out/ath12k-r67/**`、tree-lease 新树 | `gate.sh --lane a` | **独占设备**；`build-slot`（kbuild 自动）；`fastboot boot` 零写盘，收尾必须回 boot_b |
 | **b** | 通信与外发：B19 回 Loic 实发 + D10 收信分诊 + bot-review 扫描 + GitLab/Mobian/ATL 巡检 | mail-io:custom.ustc-pool/ustc-glm | `out/mail-20261209/**`、`patches/upstream/wcn7861-bt-v5-20261208/SENT.md`、`patches/upstream/aw86927-v5-prep-20261207/SENT.md`、`reports/{d10-monitor,comm-lane,bot-review}-r67-*.md` | `gate.sh --lane b` | 无设备；**外发只允许 B19 这一封** |
-| **c** | M3-DTS v11 备料：N3 `&iris{okay}` + N5 `gmu@3d37000` 上游形态 + 全量 `dtbs_check`（不出门、不投） | code-boundary:custom.ustc-pool/ustc-qwen | `patches/local/elden-dts-v11-20261209/**`、`reports/elden-dts-v11-prep-r67-*.md`、tree-lease 新树 | `gate.sh --lane c` | `build-slot`（dtbs_check） |
+| **c** | M3-DTS **v13** 备料（v11 已归档、v12 是当前未投件，L0 2026-12-09 定名）：N3 `&iris{okay}` + N5 `gmu@3d37000` 上游形态 + `gate-upstream-dtbs.sh` 五门（不出门、不投） | code-boundary:custom.ustc-pool/ustc-qwen | `patches/local/elden-dts-v13-20261209/**`、`reports/elden-dts-v13-prep-r67-*.md`、tree-lease 新树 | `gate.sh --lane c` | `build-slot`（dtbs_check） |
 | **d** | 主机卫生与机检：/tmp 第三轮回收（B18）+ tree-lease gc + 磁盘 + docs-health/孤儿报告/台账口径清单 | doc-audit-lead:custom.ustc-pool/ustc-qwen | `reports/{tmp-cleanup-l,hygiene-r67}-*.md|.tsv`、`/tmp` 内按报告删除项 | `gate.sh --lane d` | 无设备（**不跑设备子门**，见 §3） |
 
 **禁止面（全部 lane）**：不 `git push`、不 `git commit`（L0 统一提交）；不改 `INDEX.md`/`TASKS/*.md`/`versions/`/`.pi/pending/ledger.jsonl`（**SSOT 与台账归 L0**，要改就写进回执让 L0 落）；不动别的 lane 的文件面；不删 `backup/`；不写设备持久化状态。
@@ -43,9 +43,9 @@
 3. 只读巡检：Mobian `#61`、droid-juicer `!46`、phosh `!2018`/`#1165`、phoc `#125`、ATL `!368`/`!369`、droidloom `#74/#79/#83/#106` —— 每条给「零新回复 / 有新回复（链接+一句结论）」。
 4. **除 B19 外零外发**；不许自行准备第 2 封。
 
-### c — M3-DTS v11 备料
-1. 基线 = 上游树（tree-lease take，tag 记在报告）+ 已 Applied 内容（`65f5541`/`ca0eb21c`）；把 **N3**（`&iris{okay}` + 上游 `vpu35_p4.mbn`）与 **N5**（`gmu@3d37000` 用上游形态）落成 `patches/local/elden-dts-v11-20261209/`。
-2. 门：对 pristine 树 `git apply --check` rc=0；`scripts/gate-upstream-dtbs.sh`（N6 门）对 `sm8750-lenovo-elden.dts` rc=0 并留正/反样本读数；`dtbs_check` 报错逐条归类（本板问题 / 上游 schema 问题）。
+### c — M3-DTS v13 备料（★2026-12-09 第一次派发空转 22 min 被停，第二次派发收窄为「给路径 + 用 N6 门一键跑」）
+1. 基线 = 当前未投件 `patches/upstream/elden-dts-v12-20261201` + 已 Applied（`ca0eb21c2777` 板 DTS、v10 `2/2` delta）；把 **N3**（`&iris{okay}` + 上游 `vpu35_p4.mbn`）与 **N5**（`gmu@3d37000` 上游形态）落成 `patches/local/elden-dts-v13-20261209/`。
+2. 门：`scripts/gate-upstream-dtbs.sh <系列目录>` 五门（G1 apply / G2 checkpatch / G3 dt_binding_check / G4 dtbs_check / G5 DTB md5）一键跑 + 阴性对照必红（改错 `reg` 一位）。
 3. 不出门、不投、不写 `TASKS/UPSTREAM.md`（M3-DTS 行由 L0 更新）。
 
 ### d — 主机卫生与机检
