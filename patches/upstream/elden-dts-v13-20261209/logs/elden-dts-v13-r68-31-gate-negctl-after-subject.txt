@@ -1,0 +1,36 @@
+----------------------------------------------------------------
+门禁: /tmp/r68-negctl2/negative-control
+ 基线: ca0eb21c27772 arm64: dts: qcom: sm8750-lenovo-elden: add Lenovo Legion Y700 Gen4
+ 仓库: /home/xuqianhui/elden-cache/src/geekidos-linux（git common dir）
+ 补丁: 1 枚（另 cover 0 枚不计），jobs=4，base=ca0eb21c2777
+----------------------------------------------------------------
+ worktree: 复用 /home/xuqianhui/elden-cache/trees/active/negative-control（回基线 ca0eb21c2777 + clean -xffd）
+   --check v13-neg-0001-broken-gmu-reg.patch rc=0
+   --check: 1/1
+   成套 apply: 1/1
+   改动文件 1 个（binding 0 / dts 1）
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+   v13-neg-0001-broken-gmu-reg.patch: total: 0 errors, 0 warnings, 0 checks, 17 lines checked
+   目标 dtb: qcom/sm8750-lenovo-elden.dtb
+   诊断: 合计 11 条；qcom/sm8750-lenovo-elden.dtb 11 条
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: Warning (pci_device_reg): Failed prerequisite 'reg_format'
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: Warning (pci_device_bus_num): Failed prerequisite 'reg_format'
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: Warning (i2c_bus_reg): Failed prerequisite 'reg_format'
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: Warning (spi_bus_reg): Failed prerequisite 'reg_format'
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: soc@0 (simple-bus): gmu@3d6c000:reg:1: [0] is too short
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: soc@0 (simple-bus): gmu@3d6c000:reg:1: [0] is too short
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: /soc@0/geniqup@8c0000/i2c@888000/pmic@2f: failed to match any schema with compatible: ['willsemi,wl2868c']
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: gmu@3d6c000 (qcom,adreno-gmu-830.1): reg: [[0, 64405504, 0, 204800], [0]] is too long
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: clock-controller@aaf0000 (qcom,sm8750-videocc): clocks: [[36], [108], [37]] is too long
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: watchdog@16410000 (qcom,apss-wdt-sm8750): compatible: 'oneOf' conditional failed, one must be fixed:
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: /soc@0/watchdog@16410000: failed to match any schema with compatible: ['qcom,apss-wdt-sm8750', 'qcom,kpss-wdt']
+----------------------------------------------------------------
+门禁汇总（系列 negative-control，基线 ca0eb21c2777）
+----------------------------------------------------------------
+  G1     GREEN 1/1 apply --check rc=0 + 成套 apply 落树
+  G2     GREEN 1 枚 0 ERROR（W 合计 0；口径=只看 E，逐枚日志 g2-checkpatch-*.log）
+  G3     SKIP 系列未改 Documentation/devicetree/bindings（无 binding 可检）
+  G4     RED  11 条诊断（qcom/sm8750-lenovo-elden.dtb 11 条），见 g4-dtbs-check.log
+  G5     SKIP 系列目录无 README.md/GATES.md/logs ⇒ 无 md5 记录
+----------------------------------------------------------------
+RED=1 SKIP=2 日志=/home/xuqianhui/elden-cache/trees/gate-dtbs/negative-control-logs

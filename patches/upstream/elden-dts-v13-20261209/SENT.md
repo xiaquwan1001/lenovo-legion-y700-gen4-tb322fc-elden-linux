@@ -2,13 +2,14 @@
 
 > 本轮（第六十八轮 2026-12-09）只备件、不实发 ⇒ 以下所有栏位待投出当天按 `logs/sent-*.txt` 的
 > **原始 stdout** 回填，不许猜 MID（PITFALLS：真 MID 只认 `--send` 的 stdout）。
+> **Subject 版本号（2026-12-09 用户裁定）**：内容首次公开 ⇒ `[PATCH 1/1]`；`v13` 只作本地代次/目录名。
 > 五步 runbook = `README.md` §5；门禁读数 = `reports/elden-dts-v13-send-r68-20261209.md`。
 
 ## 待发件
 
 | 枚 | Subject | Message-ID（待填） | Result |
 |---|---|---|---|
-| 1/1 | `[PATCH v13 1/1] arm64: dts: qcom: sm8750-lenovo-elden: enable iris video codec` | （待填） | （待填 `Result: 250`） |
+| 1/1 | `[PATCH 1/1] arm64: dts: qcom: sm8750-lenovo-elden: enable iris video codec` | （待填） | （待填 `Result: 250`） |
 
 - 基线 / base-commit：`ca0eb21c2777`（qcom for-next，v10 `2/2` 的 applied 件）
 - To：`andersson@kernel.org, konradybcio@kernel.org`

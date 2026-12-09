@@ -1,0 +1,32 @@
+----------------------------------------------------------------
+门禁: /home/xuqianhui/y700-elden/patches/upstream/elden-dts-v13-20261209
+ 基线: ca0eb21c27772 arm64: dts: qcom: sm8750-lenovo-elden: add Lenovo Legion Y700 Gen4
+ 仓库: /home/xuqianhui/elden-cache/src/geekidos-linux（git common dir）
+ 补丁: 1 枚（另 cover 0 枚不计），jobs=4，base=ca0eb21c2777
+----------------------------------------------------------------
+ worktree: 复用 /home/xuqianhui/elden-cache/trees/active/elden-dts-v13-20261209（回基线 ca0eb21c2777 + clean -xffd）
+   --check v13-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-and-use-upstream-gmu.patch rc=0
+   --check: 1/1
+   成套 apply: 1/1
+   改动文件 1 个（binding 0 / dts 1）
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+   v13-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-and-use-upstream-gmu.patch: total: 0 errors, 0 warnings, 0 checks, 10 lines checked
+   目标 dtb: qcom/sm8750-lenovo-elden.dtb
+   诊断: 合计 4 条；qcom/sm8750-lenovo-elden.dtb 4 条
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: /soc@0/geniqup@8c0000/i2c@888000/pmic@2f: failed to match any schema with compatible: ['willsemi,wl2868c']
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: clock-controller@aaf0000 (qcom,sm8750-videocc): clocks: [[36], [108], [37]] is too long
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: watchdog@16410000 (qcom,apss-wdt-sm8750): compatible: 'oneOf' conditional failed, one must be fixed:
+      arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: /soc@0/watchdog@16410000: failed to match any schema with compatible: ['qcom,apss-wdt-sm8750', 'qcom,kpss-wdt']
+   复算 md5: 130efddd1d910c56e2df4f44437df36b  qcom/sm8750-lenovo-elden.dtb
+   记录(全量) 130efddd1d910c56e2df4f44437df36b = 一致
+----------------------------------------------------------------
+门禁汇总（系列 elden-dts-v13-20261209，基线 ca0eb21c2777）
+----------------------------------------------------------------
+  G1     GREEN 1/1 apply --check rc=0 + 成套 apply 落树
+  G2     GREEN 1 枚 0 ERROR（W 合计 0；口径=只看 E，逐枚日志 g2-checkpatch-*.log）
+  G3     SKIP 系列未改 Documentation/devicetree/bindings（无 binding 可检）
+  G4     RED  4 条诊断（qcom/sm8750-lenovo-elden.dtb 4 条），见 g4-dtbs-check.log
+  G5     GREEN 1 条 md5 记录一致（130efddd1d910c56e2df4f44437df36b；截断值已判=0）
+----------------------------------------------------------------
+RED=1 SKIP=1 日志=/home/xuqianhui/elden-cache/trees/gate-dtbs/elden-dts-v13-20261209-logs
+保留 worktree=/home/xuqianhui/elden-cache/trees/active/elden-dts-v13-20261209 obj=/home/xuqianhui/elden-cache/trees/gate-dtbs/elden-dts-v13-20261209-obj（--keep，复跑可省一次全量编译）

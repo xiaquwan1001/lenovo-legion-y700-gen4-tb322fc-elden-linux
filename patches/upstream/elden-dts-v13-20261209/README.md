@@ -9,6 +9,8 @@
 | 文件 | 内容 |
 |---|---|
 | `v13-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-and-use-upstream-gmu.patch` | `&iris { status = "okay"; };`（+4 行）；GMU 走 `sm8750.dtsi` 上游形态 ⇒ 板级零 diff，只在 commit message 记一句 why |
+
+- **Subject 版本号**：`[PATCH 1/1]`（2026-12-09 用户裁定）。内容首次公开，`v13` 只作本地代次/目录名；SEND.sh 从 patch 头动态取 Subject。
 | `BASELINE.tsv` | pre-image 基线取证（`qcom@for-next`，pre-image blob `73f4452`） |
 | `SEND.sh` | 投递脚本（照 `../SEND-TEMPLATE.sh`，`send <patch>` 形态；不带参数或 `--dry-run` = 不发） |
 | `SENT.md` | 发信后回填（MID 留空） |

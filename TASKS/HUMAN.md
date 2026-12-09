@@ -3,7 +3,7 @@
 > **本文件唯一职责**：把「agent 做不了、只有人能做/只有人能放行」的项集中一处，方便你有空时一次处理完。
 > 纪律：**能由 agent 自主推进的一律不进本文件**（那些在 `TASKS/NEXT.md` §4.0a / `TASKS/UPSTREAM.md` §7）；
 > 每条 = 一句动作 + 判据 + 我已备好的件 + 指针；做完把该行移到文件末「已完成」并写日期，**不删**。
-> 最后核对：**2026-12-09**（第六十八轮（r68）收口：新增 H24 放行 B14；`out/mail-20261209/CALENDAR.tsv` 与 `reports/round-68-summary-20261209.md` 现查）。
+> 最后核对：**2026-12-09**（第六十八轮（r68）收口：H24 B14 已放行（12-11 发）；`out/mail-20261209/CALENDAR.tsv` 与 `reports/round-68-summary-20261209.md` 现查）。
 
 ## A. 放行类（差你一句"可以发/可以写"）
 
@@ -22,7 +22,6 @@
 | **H21** | **放行回 Loic Poulain**（wcn7861-bt v4 `2/2` inline）：他问「`Is there a reason not to use "qcom,wcn7850-bt" as fallback compatible?`」（2026-12-08T11:22:04Z，seq 11475/11476，MID `<CAFEp6-20w7jL2tsL26Z9712vHJoWeCMZMB44PZBbJ2Zu_=pTyQ@mail.gmail.com>`）—— v5 **已经就是 fallback 对**，所以这是一封「你说的对 + 证据 + 问一句边界」的短回信 | 草稿 `patches/upstream/wcn7861-bt-v5-20261208/reply-loic.txt`（≤18 行，含 AI 披露）；证据 = `reports/t82-d07-dt-fallback-20261208.md`（单独 compatible ⇒ run C 44；pair ⇒ 43，D07 消失；只改 DT 不动 binding ⇒ run A 0→1） | **✅ 2026-12-08 已放行**（会话内「放行」）⇒ 审批已 approved（指纹 `938359c1…`，`--by user`）；**12-08 频门拒发**（`oss.qualcomm.com` 被 aw86927-v5 当日用满）⇒ **✅ 2026-12-09T03:23:58Z 已发**（用户裁决「对方主动问了 ⇒ 现在就发」）：MID `<179678663006.2882865.11928220831810406634@mail.ustc.edu.cn>`；频率门当日 2 个满键（linux-arm-msm@vger / oss.qualcomm.com，来自 01:55:42Z 的 tplg）按**人工改道**放行，理由记 `versions/send-log-overrides.tsv`；风格门 WARN（行数/问候）只记不拦。台账 `B19` = done。逐条命令 = `out/mail-20261209/RUNBOOK-20261209.md` §C | `reports/wcn7861-reply-loic-20261208.md` · `reports/d10-monitor-r64-20261208.md` §2-A1 |
 | **H17** | ~~登录 Postorius 点一次 Subscribe（`coresight@lists.linaro.org`）~~ ⇒ **✅ 无需做：2026-12-07 用户转述列表所有者答复「不需要」**（Mathieu Poirier `2026-12-02T14:11:48Z`：该列表 10 多年从没「批准」过谁，官方 acceptance 不是交互前提）。处置 = `versions/mail-subscriptions.tsv` 该行改 **`not-needed`**（evidence 引原文与 MID），`mail-sub-check --all` ⇒ `unknown 0`、`check-doctor --only 39` **WARN=0**；12-18 的 coresight ping（~~12-13~~ r62/r63 顺延后按 CALENDAR）恢复 **Cc 该列表**（正文那句「订阅 pending 所以不 Cc」已删）。若仍进 moderator 队列，**只向 owner 问一次**，不再申请订阅 | — | 判据已达成（台账 `not-needed` + 39 门 WARN 0） | `versions/mail-subscriptions.tsv` · `reports/d10-monitor-r46-20261207.md` §9 |
 
-| **H24** | **放行 B14 回 Konrad Dybcio**（2026-12-08 他反馈「LLM 注释太啰嗦，按 LKML 真实语料调」，我方已做 10,000 封三分对照并落成技能硬线）—— 发信日 **2026-12-11**（频门已实测 rc=0） | 正文 `out/mail-20261209/reply-konrad/reply.txt`（8 行 / 接力线程 / 含 AI 披露）；申请单 `out/mail-20261209/APPROVAL-REQUEST.md`（指纹 `1b002880…`，To/Cc 见 reply.txt 头：Konrad + 8 Cc） | 你一句「批准」⇒ `bash scripts/send-approval.sh --approve --series out/mail-20261209/reply-konrad --send-sh out/mail-20261209/reply-konrad/SEND-REPLY.sh --by user`；12-11 当天必须重跑频门/风格门后实发 | `reports/outbound-r68-lanea-20261209.md` · `reports/konrad-lkml-style-r61-20261208.md` · ledger `B14` |
 
 ## B. 真手指 / 现场目视类（设备在机时一次做完，顺序我排）
 
@@ -52,6 +51,7 @@
 
 | # | 日期 | 结论 |
 |---|---|---|
+| H24 | 2026-12-09 | **已放行**：B14 回 Konrad（用户会话内「可以放行」）⇒ `send-approval --approve --by user`（指纹 `1b002880…`）；发信日 **2026-12-11**（当天重跑频门+风格门后实发，MID/record/lore/SENT 按 RUNBOOK） |
 | H15 | 2026-12-07 | **已发**：phosh **!2018**（完整 MR，非 draft，13 文件，描述 1017 字符）+ issue `#1165` 回帖 note **2959024**；分支 `rotation-suggestion` HEAD `0055beb0a6`；构建判据 `out/phosh-fork-tests-20261207-112702.log`（ninja 992/992、meson test `Ok 2 / Fail 0`、`RESULT: PASS`）；AI 口径已翻转成「written by me, reviewed by my coding agent (pi)」；台账 `out/gitlab-20261207/SENT.md`，全账 `reports/t84-phosh-mr-2018-20261207.md`  （源 = `TASKS/next/T84.md`，2026-12-08 迁移盘点） |
 | H12 | 2026-12-06 | **已发**：M3-DTS v10 `2/2` delta 系列（cover + 1 枚）`Result: 250` × 2，MID `<20261206140441.3420706-1/-2>`；批准 = 用户 2026-12-06「可以发邮件」+ 指纹 `f99fc8a6`；preflight `20261206T140410Z` OK；全账 `patches/upstream/elden-dts-v10-delta-20261205/SENT.md` |
 | H8 | 2026-12-06 | 用户批准重启一次 ⇒ 用于 droidloom 61 跨重启判据（`release=61` + `adb=1` + `cell.json 53` + `diff-recipe rc=0`） |

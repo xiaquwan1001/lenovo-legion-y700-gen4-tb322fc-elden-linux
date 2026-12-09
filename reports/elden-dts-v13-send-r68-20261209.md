@@ -26,7 +26,7 @@ negative-control/v13-neg-0001-broken-gmu-reg.patch
 
 | 文件 | 说明 |
 |---|---|
-| `v13-0001-…enable-iris-and-use-upstream-gmu.patch` | 与 r67 件 **sha256 逐字节相同** = `a2177e5a9033e6fd6c072a10187c13fd0603512b327b0b2428c9ec604cd1150b`（`logs/elden-dts-v13-r68-00-sha.txt`）⇒ 门禁读数可跨代次对照 |
+| `v13-0001-…enable-iris-and-use-upstream-gmu.patch` | r67 件正文逐字节相同；**2026-12-09 收口裁定把 Subject 改成 `[PATCH 1/1]`**（用户原话「改 [PATCH 1/1]」）⇒ 当前 sha256 = `6dccee11f4d8993c172f9a0d575d91107cb2764df42a0a278d7a3c007b0d7b3c`（见 §11） |
 | `README.md` | 收件面（两条 get_maintainer 现算口径 + 存档路径）/ 基线 `ca0eb21c2777` / **为什么只 1 枚**（5 条理由）/ 12-21 五步 runbook |
 | `BASELINE.tsv` | pre-image 取证：`qcom@for-next` + blob `73f4452`；并写明「preflight 别名表无 qcom 克隆映射 ⇒ 必须显式 `--base`，绝不回落 mainline」 |
 | `SEND.sh` | 照 `../SEND-TEMPLATE.sh` 的 `send <patch> <to> <cc> <tag>` 形态；门 0/1/2 只在 `--yes` 硬拦（故 `--dry-run` 可跑，见 §5.4）；断言 = 件数 / Subject N/M（#812）/ From+SoB / 单文件 / 目标板文件 / `&iris` 在位 / **新增行不得出现 gmu** / 纯 ASCII / SENT.md 已填 MID 即拒重跑 |
@@ -185,7 +185,7 @@ $ bash SEND.sh --dry-run            # 改 SEND.sh 前 = logs/elden-dts-v13-r68-2
   门 2：频率门拒（rc=1，4 键 BLOCKED @2026-12-09）                # 与 §7 的 12-21 clear 形成对照
 == dry-run v13-0001-iris-okay
   RCPT TO:<andersson@kernel.org> … RCPT TO:<abelvesa@kernel.org>（9 个，无多余 cc）
-  Subject: [PATCH v13 1/1] arm64: dts: qcom: sm8750-lenovo-elden: enable iris video codec
+  Subject: [PATCH 1/1] arm64: dts: qcom: sm8750-lenovo-elden: enable iris video codec
   Subject 编号 ✓（#812）→ (dry-run only；真发：bash SEND.sh --yes)
 ```
 
@@ -287,3 +287,17 @@ checkpatch `0 errors / 0 warnings / 0 checks`（§3 G2、§5.3 G3 两条独立�
 4. **§8 两个待确认项**（gmu 段落取舍、使能收益未实测）未由 lane 擅自改动，需 L0/用户拍板后再决定是否出 v13b。
 5. 树缓存：`--keep` 留了 `~/elden-cache/trees/{active,gate-dtbs}/{elden-dts-v13-20261209,negative-control,send-preflight-apply-ca0eb21c2777}*`
    供复跑（TTL=0 不自动回收）；`/tmp/r68-negctl/` 为一次性阴性对照目录，可随手删。
+
+## 11. 收口后裁定（2026-12-09，用户「改 [PATCH 1/1]」）
+
+- **Subject**：`[PATCH v13 1/1]` → `[PATCH 1/1]`。理由 = 内容首次公开；`v13` 是本地代次/目录名，公开线程只到 v10（v11/v12 从未投），
+  写 v13 会让上游误以为跳过两版评审。patch 正文（含 Signed-off-by / commit message）零改动。
+- **当前件 sha256** = `6dccee11f4d8993c172f9a0d575d91107cb2764df42a0a278d7a3c007b0d7b3c`。
+- **重跑读数（同基线 `ca0eb21c2777`）**：
+  - 五门 `logs/elden-dts-v13-r68-30-gate-after-subject.txt`：G1 GREEN / G2 GREEN（0E/0W/0C）/ G3 SKIP / G4 RED 4 条（存量，净增 0）/ G5 GREEN `130efddd…`；
+  - 阴性对照 `logs/elden-dts-v13-r68-31-gate-negctl-after-subject.txt`：G4 4 → 11（仍判红，门非橡皮章）；
+  - `msg-style-check --patch` = GREEN / 0 WARN；
+  - `send-preflight`（`--series … --base ca0eb21c2777 --send-sh SEND.sh`）= 内容门全绿，仅 **G8 今日频率红**（12-21 当天重跑）；
+    receipt = `reports/artifacts/send-preflight/elden-dts-v13-20261209-20261209T041540Z.txt`；
+  - `SEND.sh --dry-run` rc=0，从 patch 头取到 `Subject: [PATCH 1/1]`（`logs/elden-dts-v13-r68-33-dryrun-after-subject.txt`）。
+- **keep 树可回收**：`negative-control` 目录在 r68 未随件落 `patches/upstream/`，阴性对照件仍在 `patches/local/elden-dts-v13-20261209/negative-control/`。

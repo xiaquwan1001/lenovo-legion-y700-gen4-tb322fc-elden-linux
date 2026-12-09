@@ -1,0 +1,41 @@
+== 0) 门 0/1/2
+  门 0：无 PREFLIGHT_OK receipt ⇒ 先跑 scripts/send-preflight.sh --series patches/upstream/elden-dts-v13-20261209 --base ca0eb21c2777 --send-sh /home/xuqianhui/y700-elden/patches/upstream/elden-dts-v13-20261209/SEND.sh
+  门 1：未获用户二次核对批准（rc=1）
+    series: elden-dts-v13-20261209
+    status: no-approval
+    fingerprint: -
+    current: -
+    by: -
+    approved_utc: -
+    requested_utc: -
+    request_doc: -
+    artifacts: -
+    先申请：scripts/send-approval.sh --request --series patches/upstream/elden-dts-v13-20261209 --send-sh /home/xuqianhui/y700-elden/patches/upstream/elden-dts-v13-20261209/SEND.sh
+    用户核对申请单后：scripts/send-approval.sh --approve --series patches/upstream/elden-dts-v13-20261209 --by <user>
+  门 2：频率门拒（rc=1）
+    ❌ 拒发：4 个频率键在 2026-12-09 已用满（devicetree@vger.kernel.org, kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org）
+       维护者口径：“you were told multiple times you send too many versions the same day” ⇒ 同一天不给同一域/同一列表/同一系列族发第二个版本；等下一个 UTC 日。
+    send-rate: 判定日 2026-12-09（UTC）· 上限 1 次/天 · 收件人 9 个 · 键 5 个
+      devicetree@vger.kernel.org                 BLOCKED      2026-12-09T03:23:58Z(reply-loic)
+      family:elden-dts                           clear        
+      kernel.org                                 BLOCKED      2026-12-09T03:23:58Z(reply-loic)
+      linux-arm-msm@vger.kernel.org              BLOCKED      2026-12-09T01:55:42Z(linux-firmware-sm8750-tplg-20261208) 2026-12-09T03:23:58Z(reply-loic)
+      linux-kernel@vger.kernel.org               BLOCKED      2026-12-09T03:23:58Z(reply-loic)
+== 1) 件数 / 形状（1 枚，无 cover）
+== 2) 内容与签名断言
+  v13-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-and-use-upstream-gmu.patch → [PATCH 1/1] arm64: dts: qcom: sm8750-lenovo-elden: enable iris video
+== dry-run v13-0001-iris-okay
+  RCPT TO:<andersson@kernel.org>
+  RCPT TO:<konradybcio@kernel.org>
+  RCPT TO:<robh@kernel.org>
+  RCPT TO:<krzk+dt@kernel.org>
+  RCPT TO:<conor+dt@kernel.org>
+  RCPT TO:<devicetree@vger.kernel.org>
+  RCPT TO:<linux-arm-msm@vger.kernel.org>
+  RCPT TO:<linux-kernel@vger.kernel.org>
+  RCPT TO:<abelvesa@kernel.org>
+  Subject: [PATCH 1/1] arm64: dts: qcom: sm8750-lenovo-elden: enable iris video codec
+  Message-ID: <20261209041724.347508-1-xiaqinghuan@mail.ustc.edu.cn>
+  Subject 编号 ✓ Subject: [PATCH 1/1]
+  (dry-run only；真发：bash SEND.sh --yes)
+== 结束（SEND=0）

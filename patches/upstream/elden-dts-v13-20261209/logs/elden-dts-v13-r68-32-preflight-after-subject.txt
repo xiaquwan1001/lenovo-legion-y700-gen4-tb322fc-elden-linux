@@ -1,0 +1,53 @@
+# send-preflight receipt
+series: elden-dts-v13-20261209
+date_utc: 20261209T041540Z
+baseline_tag: ca0eb21c2777
+tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-ca0eb21c2777
+patches: 1
+  v13-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-and-use-upstream-gmu.patch
+
+--G1 mode: single
+===== v13-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-and-use-upstream-gmu.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-ca0eb21c2777 apply --check patches/upstream/elden-dts-v13-20261209/v13-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-and-use-upstream-gmu.patch
+[ok]   G1 applies clean on ca0eb21c2777
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/elden-dts-v13-20261209/v13-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-and-use-upstream-gmu.patch --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-ca0eb21c2777
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-ca0eb21c2777/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/elden-dts-v13-20261209/v13-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-and-use-upstream-gmu.patch
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/elden-dts-v13-20261209/v13-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-and-use-upstream-gmu.patch
+[ok]   G5 msg-style 绿
+
+===== G4 mail-rcpt-check =====
+$ python3 scripts/mail-rcpt-check.py --from-send-sh /home/xuqianhui/y700-elden/patches/upstream/elden-dts-v13-20261209/SEND.sh
+[ok]   G4 rcpt check 无 REJECTED
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/elden-dts-v13-20261209
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G8 send-rate（每域/每列表/每系列族 每天 ≤1 次）=====
+$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+       backfill: 新事件 3，跳过 5，台账 /home/xuqianhui/y700-elden/versions/send-log.tsv（dry-run，--write 才落盘）
+         + 2026-12-08T00:39:32Z  aw86927-v5-prep-20261207  keys=163.com,devicetree@vger.kernel.org,family:aw86927,gmail.com,kernel.org,linux-input@vger.kernel.org,linux-kernel@vger.kernel.org,oss.qualcomm.com  n_msg=7
+         + 2026-12-06T14:04:40Z  elden-dts-v10-delta-20261205  keys=devicetree@vger.kernel.org,family:elden-dts,kernel.org,linux-arm-msm@vger.kernel.org,linux-kernel@vger.kernel.org  n_msg=2
+$ python3 scripts/send-rate.py --check --from-send-sh /home/xuqianhui/y700-elden/patches/upstream/elden-dts-v13-20261209/SEND.sh
+       ❌ 拒发：4 个频率键在 2026-12-09 已用满（devicetree@vger.kernel.org, kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org）
+          维护者口径：“you were told multiple times you send too many versions the same day” ⇒ 同一天不给同一域/同一列表/同一系列族发第二个版本；等下一个 UTC 日。
+       send-rate: 判定日 2026-12-09（UTC）· 上限 1 次/天 · 收件人 10 个 · 键 6 个
+         devicetree@vger.kernel.org                 BLOCKED      2026-12-09T03:23:58Z(reply-loic)
+         family:elden-dts                           clear        
+         kernel.org                                 BLOCKED      2026-12-09T03:23:58Z(reply-loic)
+         linux-arm-msm@vger.kernel.org              BLOCKED      2026-12-09T01:55:42Z(linux-firmware-sm8750-tplg-20261208) 2026-12-09T03:23:58Z(reply-loic)
+         linux-kernel@vger.kernel.org               BLOCKED      2026-12-09T03:23:58Z(reply-loic)
+         mail.ustc.edu.cn                           clear        
+[FAIL] G8 今日已给同一域/列表/系列族发过 ⇒ 拒发（等下一个 UTC 日；别再同日投第二版）
+
+===== verdict =====
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+script_sha256: 5a967ef99c3e3422ea260f851a9d9e2870bc7819dab847cfe05bd66e39fa76f9
+PREFLIGHT_FAIL elden-dts-v13-20261209 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/elden-dts-v13-20261209-20261209T041540Z.txt 20261209T041540Z 5a967ef99c3e3422ea260f851a9d9e2870bc7819dab847cfe05bd66e39fa76f9
+receipt: /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/elden-dts-v13-20261209-20261209T041540Z.txt

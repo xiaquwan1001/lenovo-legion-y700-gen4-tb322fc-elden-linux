@@ -33,12 +33,12 @@
 
 ## 3. lane c — B21 板 DTS v13 投递件（12-21，只备件）
 
-- 成件 `patches/upstream/elden-dts-v13-20261209/`：patch（sha `a2177e5a…`，与 r67 逐字节同）+ README + BASELINE.tsv + SEND.sh + SENT 模板 + GATES.md。
+- 成件 `patches/upstream/elden-dts-v13-20261209/`：patch（正文与 r67 同；**收口后按用户裁定 Subject 改 `[PATCH 1/1]`** ⇒ sha `6dccee11…`）+ README + BASELINE.tsv + SEND.sh + SENT 模板 + GATES.md。
 - 五门：G1 GREEN 1/1｜G2 GREEN `0 errors, 0 warnings, 0 checks`｜G3 SKIP（未改 binding）｜**G4 RED 4 条 = 存量**（无补丁基线也 4 条，`diff rc=0` ⇒ 净增 0；无一条涉 iris/gmu）｜G5 GREEN md5 `130efddd…` 与 r67 独立记录一致。
 - 阴性对照：由投递件本体现场生成（`&gmu reg` 多一 cell）⇒ G4 **4 → 11**，新增直指 `gmu@3d6c000:reg` ⇒ 门非橡皮章。
 - `send-preflight`（`--series … --base ca0eb21c2777 --send-sh SEND.sh`）：G1/G2/G3/G4 rcpt/G5/G6 全 ok；**唯一红 = G8 频率**（今日 4 键已被真实投递占满）⇒ `VERDICT: FAIL`、receipt `reports/artifacts/send-preflight/elden-dts-v13-20261209-20261209T035554Z.txt`；**12-21 当天必须重跑**（receipt <24 h）。
 - 风格门 `--patch`：GREEN / WARN 0；12-21 频门 **rc=0**（5 键 clear）。
-- **L0 发现的投前待裁定项**：patch Subject 现为 `[PATCH v13 1/1]`（项目代次口径），而公开线程只到 v10、v11/v12 从未投 ⇒ 会在上游表现为「跳过 v11/v12 的 v13」。12-21 投前需裁定：保持 v13 / 改成 `[PATCH 1/1]`（内容首次公开）。
+- **投前待裁已结（2026-12-09 用户裁定）**：Subject 改 `[PATCH 1/1]`（内容首次公开；v13 只作本地代次）。改后重跑：五门同前（G4 存量 4 条净增 0）、阴性对照 4→11、preflight 内容门全绿仅 G8 今日红、dry-run rc=0（`logs/elden-dts-v13-r68-{30,31,32,33}-*`）。
 - 报告：`reports/elden-dts-v13-send-r68-20261209.md`。
 
 ## 4. 本轮变化（SSOT）
