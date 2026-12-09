@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1360
+- 报告总数：1364
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -30,13 +30,14 @@
 | `bot` | 14 | `bot-review-class-c-r37-20261206.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `phoc` | 14 | `phoc-stack-r65-20261208.md` |
+| `repo` | 13 | `repo-hygiene-r70-20261209.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
-| `repo` | 12 | `repo-slim-exec-20261208.md` |
 | `comm` | 11 | `comm-lane-r67-20261209.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `osk` | 10 | `osk-ui-path-and-candidates-20261203.md` |
 | `stevia` | 10 | `stevia-draft-r65-20261208.md` |
 | `t84` | 10 | `t84-guido-r59-fork-corrupt-20261208.md` |
+| `wcn7861` | 10 | `wcn7861-krzysztof-thread-r70-20261209.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
@@ -45,7 +46,6 @@
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
-| `wcn7861` | 9 | `wcn7861-bt-v5-prep-20261208.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `t83` | 8 | `t83-a-class-device-r60-20261208.md` |
@@ -63,6 +63,7 @@
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
 | `reorg` | 5 | `reorg-comm-monitor-20261208.md` |
+| `round` | 5 | `round-67-summary-20261209.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `tmp` | 5 | `tmp-cleanup-l-20261209.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
@@ -87,7 +88,6 @@
 | `progress` | 4 | `progress-audit-20261118.md` |
 | `q32` | 4 | `q32-matrix-20261024.md` |
 | `research` | 4 | `research-next-20261102.md` |
-| `round` | 4 | `round-67-summary-20261209.md` |
 | `session` | 4 | `session-progress-audit-20261202.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
 | `t101` | 4 | `t101-debug-img-20261204.md` |
@@ -321,6 +321,7 @@
 | `t100` | 1 | `t100-osk-draggable-20261204.md` |
 | `t102` | 1 | `t102-cellnet-persistence-20261204.md` |
 | `t111` | 1 | `t111-close-r39-20261207.md` |
+| `t113` | 1 | `t113-egress-r70-20261209.md` |
 | `t28` | 1 | `t28-relay-r69-20261209.md` |
 | `t29` | 1 | `t29-u3u4-pending-accept-20261130.md` |
 | `t36b` | 1 | `t36b-fullscreen-source-20261203.md` |
@@ -996,6 +997,22 @@
 - `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
 - `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
+## `repo`（13）
+
+- `repo-hygiene-r70-20261209.md` — r70 仓库整理报告（L1 汇总）— 2026-12-09
+- `repo-slim-exec-20261208.md` — 仓库精简执行报告（A 类，2026-12-08）
+- `repo-slim4-b1-20261208.md` — 仓库重整批次 4 · lane B1（worktree 与 logs 回收）· 2026-12-08
+- `repo-slim4-b2-20261208.md` — 仓库重整批次 4 · lane B2（原厂 ROM 压缩 + out 候选清单）
+- `repo-slim4-b3-20261208.md` — 仓库重整批次 4 · lane B3：`out/` 回收执行（2026-12-08）
+- `repo-slim-r28-20261206.md` — 仓库精简（第二十八轮 lane a，2026-12-06）：out/ 同 sha256 大件硬链接去重
+- `repo-slim2-r29-20261206.md` — 仓库精简第二刀（第二十九轮 lane b，2026-12-06）：`reports/artifacts/` 去重 + 老证据件 zstd 压缩
+- `repo-slim3-r30-20261206.md` — 仓库精简第三刀（第三十轮 lane c，2026-12-06）：`reports/artifacts` 已无可压件 + `SESSIONS/archive` 出仓**否决**
+- `repo-hygiene-20261203.md` — 仓库卫生三件（reports 索引 / PITFALLS 死链 / T70 备料件入仓）— 2026-12-03
+- `repo-boundary-map-20261201.md` — 报告：上游化子仓库/子树边界测绘（2026-12-01）
+- `repo-slim-exec-20261129.md` — 仓库减重执行（lane F，2026-11-29 晚）
+- `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
+- `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
+
 ## `m3`（12）
 
 - `m3-v5-selfcontained-20261031.md` — M3 v5 系列自足性门禁 + cover letter — 2026-10-31
@@ -1010,21 +1027,6 @@
 - `m3-6-wireless-slice-20261013.md` — M3-6 无线片：就绪化 + M4 无线立项建议（2026-10-13）
 - `m3-missing-support-matrix-20261013.md` — M3 缺口矩阵 — 板 DTS 依赖项的上游支持面（2026-10-13）
 - `m3-series-plan-20261013.md` — M3 板支持系列 — 拆分计划与验收口径（2026-10-13）
-
-## `repo`（12）
-
-- `repo-slim-exec-20261208.md` — 仓库精简执行报告（A 类，2026-12-08）
-- `repo-slim4-b1-20261208.md` — 仓库重整批次 4 · lane B1（worktree 与 logs 回收）· 2026-12-08
-- `repo-slim4-b2-20261208.md` — 仓库重整批次 4 · lane B2（原厂 ROM 压缩 + out 候选清单）
-- `repo-slim4-b3-20261208.md` — 仓库重整批次 4 · lane B3：`out/` 回收执行（2026-12-08）
-- `repo-slim-r28-20261206.md` — 仓库精简（第二十八轮 lane a，2026-12-06）：out/ 同 sha256 大件硬链接去重
-- `repo-slim2-r29-20261206.md` — 仓库精简第二刀（第二十九轮 lane b，2026-12-06）：`reports/artifacts/` 去重 + 老证据件 zstd 压缩
-- `repo-slim3-r30-20261206.md` — 仓库精简第三刀（第三十轮 lane c，2026-12-06）：`reports/artifacts` 已无可压件 + `SESSIONS/archive` 出仓**否决**
-- `repo-hygiene-20261203.md` — 仓库卫生三件（reports 索引 / PITFALLS 死链 / T70 备料件入仓）— 2026-12-03
-- `repo-boundary-map-20261201.md` — 报告：上游化子仓库/子树边界测绘（2026-12-01）
-- `repo-slim-exec-20261129.md` — 仓库减重执行（lane F，2026-11-29 晚）
-- `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
-- `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
 
 ## `comm`（11）
 
@@ -1092,6 +1094,19 @@
 - `t84-rotate-button-ui-20261201.md` — T84 第二步：旋转建议按钮 UI（layer-shell 小圆钮）+ 位置几何机判
 - `t84-rotation-suggest-mvp-20261201.md` — T84 第一步：phosh 旋转意图状态机（suggested-transform）+ 机判脚本
 - `t84-t85-upstream-verdict-20261201.md` — T84/T85 上游判定：该不该发、发到哪（含查重）— 2026-12-01/03
+
+## `wcn7861`（10）
+
+- `wcn7861-krzysztof-thread-r70-20261209.md` — WCN7861 BT binding × Krzysztof Kozlowski —— 往来全账 / 风格偏好 / v5 投前裁定
+- `wcn7861-bt-v5-prep-20261208.md` — WCN7861 BT v5 备料报告（2026-12-08，第 63 轮 lane E，**零外发**）
+- `wcn7861-reply-loic-20261208.md` — wcn7861 回 Loic 草稿（2026-12-08，零外发）
+- `wcn7861-v5-prep-r53-20261208.md` — WCN7861 v5 备料报告（第五十三轮 lane A，2026-12-08）
+- `wcn7861-reply-draft-r34-20261206.md` — WCN7861 BT 回复草稿（第 34 轮，2026-12-06，只读+起草，未外发）
+- `wcn7861-baud-evidence-20261205.md` — WCN7861 波特率取证（第十七轮 lane c，设备侧只读）
+- `wcn7861-bt-ci-20261205.md` — WCN7861 BT v2 —— linux-bluetooth CI（bluez.test.bot）结果判读（2026-12-05）
+- `wcn7861-bt-driver-20261205.md` — WCN7861 蓝牙驱动侧上游 consumer：现查 + 最小补丁 + 三门（第十五轮 lane e，只备料不投）
+- `wcn7861-v2-20261205.md` — WCN7861 Bluetooth v2 备料（第十七轮 lane b，2026-12-05）
+- `wcn7861-bt-binding-device-20261204.md` — wcn7861-bt binding：机械门 + 零写盘上机 + 邮件草稿（第十四轮 lane g）
 
 ## `b5`（9）
 
@@ -1188,18 +1203,6 @@
 - `voice-models-ondevice-20261130.md` — 语音模型按设备实测换件：终稿 small-q8_0（快 2.1×）、partial base-q8_0（单次 0.6 s）（2026-11-30）
 - `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
 - `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
-
-## `wcn7861`（9）
-
-- `wcn7861-bt-v5-prep-20261208.md` — WCN7861 BT v5 备料报告（2026-12-08，第 63 轮 lane E，**零外发**）
-- `wcn7861-reply-loic-20261208.md` — wcn7861 回 Loic 草稿（2026-12-08，零外发）
-- `wcn7861-v5-prep-r53-20261208.md` — WCN7861 v5 备料报告（第五十三轮 lane A，2026-12-08）
-- `wcn7861-reply-draft-r34-20261206.md` — WCN7861 BT 回复草稿（第 34 轮，2026-12-06，只读+起草，未外发）
-- `wcn7861-baud-evidence-20261205.md` — WCN7861 波特率取证（第十七轮 lane c，设备侧只读）
-- `wcn7861-bt-ci-20261205.md` — WCN7861 BT v2 —— linux-bluetooth CI（bluez.test.bot）结果判读（2026-12-05）
-- `wcn7861-bt-driver-20261205.md` — WCN7861 蓝牙驱动侧上游 consumer：现查 + 最小补丁 + 三门（第十五轮 lane e，只备料不投）
-- `wcn7861-v2-20261205.md` — WCN7861 Bluetooth v2 备料（第十七轮 lane b，2026-12-05）
-- `wcn7861-bt-binding-device-20261204.md` — wcn7861-bt binding：机械门 + 零写盘上机 + 邮件草稿（第十四轮 lane g）
 
 ## `m4`（8）
 
@@ -1358,6 +1361,14 @@
 - `reorg-lane-scope-20261208.md` — 报告：lane 写者边界判据机械化（2026-12-08 · lane worker）
 - `reorg-mgmt-20261208.md` — 管理面去重盘点（2026-12-08，批次 1 · lane A）
 - `reorg-obsolete-20261208.md` — 废弃隔离盘点（2026-12-08，只读 lane C）
+
+## `round`（5）
+
+- `round-67-summary-20261209.md` — 第六十七轮一页（2026-12-09）—— P40 热点挂起 + 4 lane 收口
+- `round-68-summary-20261209.md` — 第六十八轮一页读数（2026-12-09）
+- `round-69-summary-20261209.md` — 第六十九轮一页读数（2026-12-09）
+- `round-70-summary-20261209.md` — 第七十轮一页读数（2026-12-09）
+- `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
 
 ## `tasks`（5）
 
@@ -1529,13 +1540,6 @@
 - `research-horizontal-sm8750-20261101.md` — 横向同芯片调研：SM8750/SM8750P 平台上的 Linux/UEFI 真机进展（截至 2026-11-01）
 - `research-vertical-y700-lineage-20261101.md` — 纵向同产品线调研：Lenovo Legion Y700 五代（TB-9707F → TB323FU）与 Legion Tab 命名 —— 2026-11-01
 - `research-waydroid-sensors-hal-20261011.md` — 调研：Waydroid 传感器 HAL 的社区/上游经验（2026-10-11）
-
-## `round`（4）
-
-- `round-67-summary-20261209.md` — 第六十七轮一页（2026-12-09）—— P40 热点挂起 + 4 lane 收口
-- `round-68-summary-20261209.md` — 第六十八轮一页读数（2026-12-09）
-- `round-69-summary-20261209.md` — 第六十九轮一页读数（2026-12-09）
-- `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
 
 ## `session`（4）
 
@@ -2614,6 +2618,10 @@
 ## `t111`（1）
 
 - `t111-close-r39-20261207.md` — T111 收口（2026-12-07 第三十九轮 lane a）—— 全树 bot-review 扫描 rc=2 → rc=0
+
+## `t113`（1）
+
+- `t113-egress-r70-20261209.md` — T113 lane a 收口：cell → Google 受控出网通路 + 真实 PI `deviceRecognitionVerdict` 读数（第七十轮 lane a，2026-12-09）
 
 ## `t28`（1）
 

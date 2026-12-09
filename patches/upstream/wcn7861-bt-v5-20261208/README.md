@@ -37,6 +37,14 @@ commit message 同步改写（裸文件名 + 两条目理由；不点 `drivers/`
 - `./SEND.sh --dry-run` 期望 **1 封 / 13 RCPT**。
 - 读数与原始输出见本目录 `GATES.md` 与 `reports/wcn7861-bt-v5-prep-20261208.md` §2。
 
+## 已定（2026-12-09）
+
+- **H19 = A（现案）**：用户 2026-12-09 会话内裁定保持 fallback pair；下面「若 H19 裁成独立 compatible」的改回点**保留但本轮不执行**。
+  依据 = 上游 `hci_qca.c` 无 WCN7861 专属代码（下游那些来自本仓补丁），sashiko 的「software cannot use such to match」不成立。
+- **AI 披露已加**：补丁 `---` 撕线之下 4 行（`*** AI-assistance disclosure ***`），commit message 一字未动；
+  补丁 sha256 `cd8f43f1…890d` → **`389cb8f9…1080`**（`BASELINE.tsv:7` 已同步）。复跑：`msg-style` GREEN、`mailinfo` rc=0、`dt_binding_check` GATE PASS。
+- 发送日 = **2026-12-15**（B17）；当日必须重跑 preflight（receipt <24 h）。
+
 ## 未决 / 留给下发前
 
 1. **发送日未定**（人拍）：12-09..12-17 每天都有已排件撞键，详见报告 §5（建议 12-15 让位或 12-18）。

@@ -64,3 +64,4 @@ physical-exec	backup/**	设备备份台账与文本证据（大件不入库，�
 physical-exec	assets/**	原厂资产提取树（多数 gitignore）
 physical-exec	out/**	造件与 manifest（25-out-status 台账对面；大件不入库，manifest 入库）
 verify-worker	reports/**	只读独立复核报告（worker 自报不可信 ⇒ L1 复跑结论的唯一落点）
+parent	RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md	2026-12-09 仓库整理 lane B 修死链（persistent-overlay 路径改 rootfs/），父会话提交

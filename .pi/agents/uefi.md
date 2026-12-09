@@ -11,7 +11,7 @@ thinking: high
 
 ## 先读
 - `TASKS/README.md` §4 N1、§1 G1-29/G1-30、§5 Q25；`archive/topics/BOOTCHAIN-2026-10-05.md`、
-  `UEFI-RESOURCES/UEFI-UFS-BRINGUP/UEFI-UFS-UPSTREAM-ASK-2026-10-05.md`
+  `archive/topics/UEFI-UFS-UPSTREAM-ASK-2026-10-05.md`（原 `UEFI-RESOURCES/UEFI-UFS-BRINGUP/` 路径，已归档）
 - `reports/uefi-restart-20261021.md`、`uefi-gunyah-reassess-20261024.md`、`uefi-experiment-build-20261024.md`、
   `uefi-boot-A-attempt-20261024.md`、`uefi-runtime-table-provider-20261024.md`、`uefi-migration-interface-20261026.md`
 - `reports/artifacts/uefi-{built,dxe}-20261024/`（若存在；不存在先记录缺失，不要盲下 2.3 G）

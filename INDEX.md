@@ -15,7 +15,20 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-09（13:4x CST，第六十九轮：六方向并行 —— ATL 缺口 / phosh-phoc 断点 / droidloom 判据脚本 / limbus 裁决 / 设备旋转 / D10，doctor fast FAIL=0））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-09（18:2x CST，第七十轮：T113 cell 出网取到真实 PI 读数 + Krzysztof 线程处置 + 仓库整理 + phosh CI 修复））
+
+> **★ 2026-12-09 18:2x CST（第七十轮；派单 = `.pi/plans/2026-12-09-第七十轮/PLAN.md`，gate `--lane a/e` 全绿）**：
+> ① **a T113 收口（真读数，非 SKIP）**：给 cell 一条受控出网通路 ⇒ `cell → droidguard.googleapis.com:443` **通**（阴性对照直连 8 s Timeout/0 B；阳性 TLS 1.3、`PEER-CN=upload.video.google.com`），
+> SPIC 回 **`deviceRecognitionVerdict: []`**（`MEETS_*`=0、`NO_INTEGRITY`；logcat `requestIntegrityToken() finished`，r69b 是 `-17` 超时）⇒ **阻断②（环境性）打掉，阻断①（无 TEE 证明锚）结构性不变**（有读数、仍进不了 DEVICE 档）；
+> 通路形态 = cell netns `OUTPUT nat` → cell 内 mihomo（redir + fake-ip DNS + `MATCH,ws`）→ 工作站 mixed 17890；**否决**原建议的宿主 `prerouting`（supervisor input 链 drop iif=dlh1001 + 本内核无 `nft_redir`）；
+> 工具 `scripts/cell-egress-proxy.sh`（apply/revert/check/--selftest）；回滚核实 = `net-selfheal --check` rc=0 / release 61 / 包数 139 / gms 0 / nft 6 原表 / `/data/local/tmp/mihomo-t113` 已删。
+> ② **e Krzysztof 线程**：他 2026-12-09T08:04:03Z 那封是**回 v4**（MID `<20261209-manipulative-cinnamon-lizard-0afd8c@quoll>`；贴文里的 12-07 13:22 是引用的我方 v4 时间）；
+> v5 已把他 12-05 三条（build 命令行 / 无关 schema 段 / fallback 论证）全部关掉（`msg-style` GREEN、`grep dt_binding_check|make` = 0）；**回信定 12-10**（approved，指纹 `234879aa…d155`，频门八键 clear）。
+> ③ **H19 已裁 = A（fallback pair + `firmware-name` 两项）**；AI 披露已进 v5 补丁 `---` 撕线之下（sha `cd8f43f1…890d` → `389cb8f9…1080`，`BASELINE.tsv` 同步，门全绿）；**「不另发答 Krzysztof 的回信」旧口径作废**。
+> ④ **phosh !2018 CI 已修绿**：唯一失败项 = `commit-log-check`，根因 = MR 头 commit subject `rotation-manager: add …` 违反 `.gitlab-ci/commit-rules.yml` 的 `^[^:]+: [a-z]`（描述须大写）⇒ 改 `Add` 后 force-push（`ba689419` → `aed8d78`），pipeline **1161994 = 18 success / 0 failed / 2 manual**。
+> ⑤ **仓库整理域（L1 自派 4 叶）**：死链 8 处已修、死脚本 30 个登记、移件 12 件入 `.pi/trash`；编译 lane 实测 **`out/boot-elden.img` 实为 lts72-dsc 实验内核**（在机 vk200 本身三列对齐 PASS）、现役脚本 7 处过时构建命令（如 `deploy-v4l2loopback.sh:64` 的 `-j26`）⇒ 处置并入 `TASKS/`。
+> ⑥ **读数**：`gate.sh --lane a` = 11 PASS / 0 FAIL；`--lane e` = 6 PASS / 0 FAIL；零外发（12-09 仍 2 封）。
+> **设备现态（2026-12-09 18:1x 复核：L0 锁内只读）**：在机 **vk200**（`7.3.6-debug-vk189-suspend-ga6726a2def8f`），cell `u1001` running / `Android is ready` / **release 61** / 包数 **139** / gms 0。细节与沿革只读 `DEVICE/README.md` §1.1。
 
 > **★ 2026-12-09 13:4x CST（第六十九轮 = 零实发；6 lane 全收；账 = `TASKS/sessions/2026-12-09-第六十九轮.md`，一页读数 = `reports/round-69-summary-20261209.md`）**：
 > ① **a ATL 缺口收口**：`AndroidComposeView.setTransitionGroup(Z)V` 判层 = `api-impl` 的 `ViewGroup` 桩缺 setter（不是缺系统服务）⇒ 已实现，

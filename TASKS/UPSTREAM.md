@@ -158,6 +158,18 @@ versions the same day」。⇒ 频率不再靠自律，写成**默认硬门**（
 **★2026-12-07 04:1xZ 日历快照**：`out/mail-20261209/CALENDAR.tsv` 第 1 行 = **WCN7861 BT v4 @ 12-07**，其前置 **H1 未放行** ⇒ 当日名额尚未消耗（不是撞键，是差一句批准）；~~本日零外发、12-07 名额未消耗~~ **作废（同日 `2026-12-07T05:22:22Z` H1 已放行并投出：MID `<20261207052222.211349-1-xiaqinghuan@mail.ustc.edu.cn>`、patchwork `15060414` `new` ⇒ 12-07 名额已消耗，见下一条）**。第 2 行起 8 封 ping（12-08→12-15）同因缺放行 ⇒ 已合并成 **`TASKS/HUMAN.md` H16 一次性常设放行单**（8 份稿 + 每封三条硬门 + 条件件两处）。本日可做的部分已做完并留证：12-08 `aw86927` ping 的频率预读 `send-rate.py --check --date 2026-12-08` ⇒ **rc=0（7 键全 clear）**；`bash out/mail-20261209/gate.sh` ⇒ **rc=0（D1–D8 全绿，D4 只报 info）**，其中 D1–D8 的修复与自证见 `reports/d10-monitor-r46-20261207.md` §6。 **★条件件已解一件**：`linux-fsdevel@vger.kernel.org` 已于 `04:20Z` 收到 Welcome（TSV 转 confirmed）⇒ 12-15 的 pstore ping 不再被订阅阻塞；剩 `coresight@lists.linaro.org` 仍 unknown（只有人能解 = 登录 Postorius 点 Subscribe，`TASKS/HUMAN.md` **H17**）⇒ 12-13 那封按原口径**不 Cc 该列表**即可发。
 **★2026-12-07 05:2xZ 更新（H1 已放行并投出）**：WCN7861 BT v4 单补丁 `2026-12-07T05:22:22Z` **已发**（`Result: 250`，MID `<20261207052222.211349-1-xiaqinghuan@mail.ustc.edu.cn>`，lore `t.mbox.gz` **200**/3 597 B，patchwork **`15060414` `new`**（`2026-12-07T05:22:22`））⇒ **12-07 名额已消耗**（九键用满，见 `versions/send-log.tsv`）。全账 = `patches/upstream/wcn7861-bt-v4-20261206/SENT.md`、`out/mail-20261207/SENT.md`；H1 已结。配套口径：**不另发答 Krzysztof 的回信**（v4 的 commit message 即答案，且同日四键已满 ⇒ 再发即「same day multi-version」形态）。**12-13 coresight ping 改 Cc 列表**：所有者答复「不需要 official acceptance」⇒ 台账该行 `not-needed`，稿子恢复 Cc、删掉「订阅 pending」那句（`out/mail-20261209/ping-07-coresight.txt`）。12-08 起仍按 H16 的 8 封 ping 日历走。
 
+**★2026-12-09 17:4x CST 更新（H19 已裁 A + 披露落地 + 回信定 12-10）**：
+① **H19 = A（现案）**，用户 2026-12-09 会话内裁定：v5 保持 fallback pair（`compatible = "qcom,wcn7861-bt", "qcom,wcn7850-bt"` + `firmware-name` 必填且 `minItems: 2`），
+不改独立 compatible。依据 = 上游 `hci_qca.c` **无** WCN7861 专属代码（下游那些 `case QCA_WCN7861:` / `qca_wcn7861_uses_current_baudrate()` 来自本仓补丁 0004 等），
+故 sashiko 引的「software cannot use such to match」不成立；量化 = 纯上游 schema 诊断 44→43（`reports/t82-d07-dt-fallback-20261208.md`）。
+独立 compatible 留作「7861 特化将来上游化时」的纯增量路径（改回点 `patches/upstream/wcn7861-bt-v5-20261208/README.md`）。
+② **AI 披露**（同日同批裁定）已写进 v5 补丁 `---` 撕线之下 4 行（**不动 commit message**）：补丁 sha256 `cd8f43f1…890d` → `389cb8f9…1080`，
+`BASELINE.tsv:7` 已同步；复跑 `msg-style` GREEN / `mailinfo` rc=0 / `dt_binding_check` GATE PASS（`/tmp/pf-v4`@`t86-7.4-rc5`）。
+③ **回 Krzysztof 的信定 12-10 发**（他 2026-12-09T08:04:03Z 对 v4 的「Same comments」；我方 12-05 两封只答了频率、技术线程零回复）：
+投出件 `out/mail-20261210/reply-krzysztof/reply.txt`（8 行正文 + AI 披露；`In-Reply-To` = 他那封），审批 **approved**（by user，指纹 `234879aa…d155`），
+频门 12-10 八键 clear（rc=0），RUNBOOK = `out/mail-20261210/RUNBOOK.md`。**仓内旧口径「不另发答 Krzysztof 的回信」自本条起作废**（其前提「v4 的 message 即答案」已被 12-09 那封否证）。
+全账 = `reports/wcn7861-krzysztof-thread-r70-20261209.md`。
+
 **★状态（2026-12-05 用户口头裁决）**：本节的「暂不发邮件」**自 2026-12-06 早上起解除**（恢复正常频率发信）；
 但上面的频率硬门（G8 / rate_gate / 门 2）**继续生效**，且 `send-approval.sh --request` 这道用户核对闸不变。
 单件是否可发仍按 §7 各行的「可发性」判，不由本条放行。

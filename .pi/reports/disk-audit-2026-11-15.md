@@ -95,7 +95,7 @@ HEAD `ec74c4795a`（detached，= tag `vk185`），`status` 干净；`.o` 6.15 G/
 | `out/*.img`（23 件 1.7 G） | **半可复现** | 每件有 `out/<name>.manifest`（身份账入库），归 `versions/vk-kernel-identity.tsv`（138 行）。重建依赖对应内核树 + `scripts/build-boot.sh`，但**历史镜像不是字节可复现**（ccache/时间戳/工具链漂移）→ 按证据对待 |
 | `out/debian/elden-rootfs-*.tar.zst`（605 M） | **可复现** | `rootfs/debian/build-rootfs.sh`、`rootfs/build-rootfs.sh` |
 | `out/r21-sbstop-pc{1,2,69}`（各 641 M） | **需人判断** | SB 停止实验的三份整包产物；生成脚本见 `scripts/`（r21 相关），未逐一核 |
-| `backup/official-rom-15.10.259`（16 G） | **不可再生（保留）** | `RESOURCES/README.md:192`：「官方全量线刷包…2026-11-03 从 `~/文档` 收归项目」；`reports/asset-slim-20261112.md:46`：11-11 裁决「官方固件不可再生 ⇒ 保留」；`backup/stock-259/SHA256SUMS` 为其 13 分区子集校验表 |
+| `backup/official-rom-15.10.259`（16 G） | **不可再生（保留）** | `RESOURCES/README.md:192`：「官方全量线刷包…2026-11-03 从 `~/文档` 收归项目」；`archive/2026-11-19-docs-audit-retired/superseded/asset-slim-20261112.md:46`：11-11 裁决「官方固件不可再生 ⇒ 保留」；`backup/stock-259/SHA256SUMS` 为其 13 分区子集校验表 |
 | `backup/out-history-20261105`（7.6 G） | **不可删（门禁耦合）** | `scripts/out-archive.py` 头注 + `ARCHIVE.tsv` 逐件 sha256；`scripts/vk-identity.py` 与 `check-doctor §5d` **扫这个目录**，删/压会破版本账（`asset-slim:49`） |
 | `backup/fw/`（782 M） | **不可再生（真机采集）** | `backup/fw/README.md`：来源 = 真机 UFS 分区 `probe.sh` 采集 + EDL 包；`backup/lun4-gpt-*/SHA256SUMS`、`backup/avf/SHA256SUMS` 齐 |
 | `backup/git-slim-20261113`（1.2 G） | **不可再生（历史保险），但内容多为旧代** | 3 个 `--all` bundle；`reports/git-slim-exec-20261113.md` 有生成命令与 `git bundle verify` 判据 |
@@ -176,7 +176,7 @@ HEAD `ec74c4795a`（detached，= tag `vk185`），`status` 干净；`.o` 6.15 G/
 
 > 补充（**零风险、不删文件**）：`backup/official-rom-15.10.259/NON-HLOS.bin`(350 M) 与 `backup/fw/tb322fc-edl/NON-HLOS.bin`
 > **sha256 完全相同**（`5d411ac0263ad968…`）但**两个 inode**；`backup/fw/tb322fc-edl/*` 与官方包同名同尺寸合计 **563 MB**（`boot.img` 除外）。
-> 做法（沿用 `reports/asset-slim-20261112.md` 的 `os.link` 手法）：先 sha256 全量确认 → `os.link` 同 inode，可回收 **≈0.5 GB**，路径与内容都不变、完全可逆。
+> 做法（沿用 `archive/2026-11-19-docs-audit-retired/superseded/asset-slim-20261112.md` 的 `os.link` 手法）：先 sha256 全量确认 → `os.link` 同 inode，可回收 **≈0.5 GB**，路径与内容都不变、完全可逆。
 > 另：`backup/` 现有 47 个已硬链接文件、apparent 额外 0.88 GB 已被去重（无需再动）。
 
 ### 4.3 不可删项

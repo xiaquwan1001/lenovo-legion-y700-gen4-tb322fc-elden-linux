@@ -18,6 +18,11 @@ Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
  .../net/bluetooth/qcom,wcn7850-bt.yaml        | 26 ++++++++++++++++---
  1 file changed, 22 insertions(+), 4 deletions(-)
 
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line and checked every claim against the tree; the
+design decisions and any errors are the author's.
+
 diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
 index 8108ef83e99b9..ad811ed28c4f4 100644
 --- a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml

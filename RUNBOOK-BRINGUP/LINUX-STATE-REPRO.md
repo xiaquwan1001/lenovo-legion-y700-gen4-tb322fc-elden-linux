@@ -332,7 +332,7 @@ bash scripts/linux-state-audit.sh --snapshot versions/state-$(date +%Y%m%d-%H%M)
 **已修的 6 条**（抽检成立后才改）：`build-boot.sh` 根 label、`to-fastboot.sh`/`slot-switch.sh` 的软复位静默空等（`PITFALLS #690`）、
 本文件 S7 的设备侧 `python3`、`f2fs-migration.md` 全文作废抬头（`/dev/sda18` 现为 ESP）。
 **剩余 C 类**（`n5b-vk64-death-rate` / `kexec-bs-cycle` / `arm-window-hunt` / `uefi-*` 六件的 `reboot2` 调用、
-`openrc-enable.sh` / `fix-logind-poweroff.sh` / `persistent-overlay/restore.sh` / `deploy-zh-ime.sh`（squeekboard 栈））
+`openrc-enable.sh` / `fix-logind-poweroff.sh` / `rootfs/persistent-overlay/restore.sh` / `deploy-zh-ime.sh`（squeekboard 栈））
 按「一次一个 cohort」推进，未改前**不要照跑**。
 
 ## 9. 2026-11-19 晚的上机教训（#693，镜像侧待执行）
