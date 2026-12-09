@@ -69,3 +69,17 @@ scp <dev>:/tmp/ab-*.log ./
 ```
 
 落盘后把两轮读数写回 `reports/ath12k-vht-only-r65-20261208.md` 的 §5 表（替换「未做」）。
+
+## 上机实测（2026-12-09 第一轮）—— 结论：**本判据未达成，先修再测**
+
+实跑记录与读数 = `reports/ath12k-vht-ab-r66-20261209.md`。两条必须先解决：
+
+1. **降级分支没触发**：关联后确实发生 `WMI vdev stop` → `vdev start`，但两次都是 `mode 0x1a`(EHT80)，
+   且 `debug_mask=18`(WMI|MAC) 下没有本补丁的 `mac vdev start phymode … the BSS has no HE` 行
+   ⇒ 内层判据 `ahvif->vif->cfg.assoc` 在 `BSS_CHANGED_ASSOC` 时为 false（外层 `!he_support` 显然成立）。
+   修法方向：内层去掉 `cfg.assoc` 依赖，或把 `he_support` 显式传进 `ath12k_mac_vdev_start_restart()`。
+2. **P40 Pro 的 NM profile PSK 是错的**（`WPA: 4-Way Handshake failed - pre-shared key may be incorrect`
+   → `SSID-TEMP-DISABLED reason=WRONG_KEY`）⇒ 修好之前 §5 的 B/C 判据无法采数。
+
+另：`fastboot boot` 起的核照旧首探测 `mhi: -110`，需要用户态重绑（`ath12k-rescan.service` 在实验核上没成功，
+手工 `echo 0000:01:00.0 > /sys/bus/pci/drivers/ath12k_wifi7_pci/bind` 1–2 次即成功）。
