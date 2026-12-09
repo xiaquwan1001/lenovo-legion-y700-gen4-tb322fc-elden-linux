@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1365
+- 报告总数：1374
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -15,14 +15,14 @@
 | `upstream` | 55 | `upstream-batch-20261209-20261205.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
-| `atl` | 27 | `atl-gap-r69-20261209.md` |
+| `atl` | 28 | `atl-gap-r69-20261209.md` |
 | `limbus` | 25 | `limbus-g2-integrity-r69-20261209.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `mobian` | 23 | `mobian-ci-check-20261204.md` |
+| `phosh` | 22 | `phosh-abi21-rebuild-r71-20261209.md` |
 | `device` | 21 | `device-net-dns-r63-20261208.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
-| `phosh` | 20 | `phosh-phoc-follow-r69-20261209.md` |
 | `d10` | 19 | `d10-monitor-r67-20261209.md` |
 | `doc` | 19 | `doc-drift4-20261208.md` |
 | `mail` | 19 | `mail-style-audit-20261208.md` |
@@ -64,6 +64,7 @@
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
 | `reorg` | 5 | `reorg-comm-monitor-20261208.md` |
 | `round` | 5 | `round-67-summary-20261209.md` |
+| `sensor` | 5 | `sensor-autorotate-r71-20261209.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `tmp` | 5 | `tmp-cleanup-l-20261209.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
@@ -121,7 +122,6 @@
 | `power` | 3 | `power-key-wake-triage-20261202.md` |
 | `r35` | 3 | `r35-reset-audit-laneA-timeline-20261206.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
-| `sensor` | 3 | `sensor-claim-verify-20261126.md` |
 | `stale` | 3 | `stale-alpine-audit-docs-20261119.md` |
 | `t36` | 3 | `t36-e2e-20261202-b.md` |
 | `t55` | 3 | `t55-backspace-regression-20261203.md` |
@@ -155,6 +155,7 @@
 | `gtk4` | 2 | `gtk4-row-activation-automation-20261130.md` |
 | `h20` | 2 | `h20-phosh-1165-draft-r52-20261208.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
+| `hygiene` | 2 | `hygiene-r67-20261209.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
 | `lanes` | 2 | `lanes-consolidated-20261101.md` |
 | `m` | 2 | `m-series-silence-r59-20261208.md` |
@@ -255,7 +256,6 @@
 | `hexagonrpc` | 1 | `hexagonrpc-upstream-registry-write-20261127.md` |
 | `hide` | 1 | `hide-android-partitions-20261119.md` |
 | `hwdec` | 1 | `hwdec-iris-sm8750-feasibility-20261127.md` |
-| `hygiene` | 1 | `hygiene-r67-20261209.md` |
 | `iio` | 1 | `iio-proxy-patches-20261128.md` |
 | `in` | 1 | `in-device-stale-commands-audit-20261129.md` |
 | `init` | 1 | `init-systemd-vs-openrc-20261011.md` |
@@ -305,12 +305,14 @@
 | `py` | 1 | `py-static-scan-20261120.md` |
 | `qca` | 1 | `qca-fw-download-suspend-20261021.md` |
 | `r70` | 1 | `r70-review.md` |
+| `r71` | 1 | `r71-review-20261209.md` |
 | `reboot` | 1 | `reboot-bootloader-by-kernel-20261125.md` |
 | `rebuild` | 1 | `rebuild-corrupt-img-20261102.md` |
 | `reject` | 1 | `reject-handling-20261201.md` |
 | `replay` | 1 | `replay-2026-10-17-m1-73-vk127.md` |
 | `reports` | 1 | `reports-index-backfill-20261127.md` |
 | `resource` | 1 | `resource-revue-20261119.md` |
+| `reviewer` | 1 | `reviewer-style-matrix-r71-20261209.md` |
 | `rime` | 1 | `rime-completer-userdir-20261124.md` |
 | `round4` | 1 | `round4-verification-20261203.md` |
 | `round9` | 1 | `round9-verification-20261204.md` |
@@ -349,6 +351,7 @@
 | `trim2` | 1 | `trim2-20261205.md` |
 | `trim3` | 1 | `trim3-pointer-20261205.md` |
 | `trime` | 1 | `trime-droidloom-keyboard-20261128.md` |
+| `turnip` | 1 | `turnip-upstream-r71-20261209.md` |
 | `twrp` | 1 | `twrp-parity-edl-dload-20261020.md` |
 | `u3` | 1 | `u3-rpmhpd-presync-floor-20261027.md` |
 | `u4` | 1 | `u4-aw86927-sramwindow-20261027.md` |
@@ -658,9 +661,10 @@
 - `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
 - `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
 
-## `atl`（27）
+## `atl`（28）
 
 - `atl-gap-r69-20261209.md` — ATL 能力缺口收口（lane a，2026-12-09 第六十九轮）
+- `atl-pilinara-r71-20261209.md` — ATL 第七十一轮（lane a）：服务面补完 + 安卓版 PiliNara + limbus 能否用 ATL 替代 droidloom
 - `atl-368-review-r59-20261208.md` — ATL MR !368 评审回复（r59）：`LINKER_DIE_AT_RUNTIME` 取证 + B 路线维持 + 已回帖
 - `atl-capability-coverage-r49-20261208.md` — ATL 层能力覆盖面（2026-12-08，第四十九轮 lane B）——从 11 行能力表升级为带分母的覆盖面读数
 - `atl-coverage-rebaseline-r51-20261208.md` — ATL 覆盖面重基线（2026-12-08，第五十一轮 lane A）——修后夹具全语料 16 枚重跑
@@ -770,6 +774,31 @@
 - `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
 - `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
 
+## `phosh`（22）
+
+- `phosh-abi21-rebuild-r71-20261209.md` — phosh 0.59.0 重编到 forky ABI21（r71）— 一页结果（2026-12-09）
+- `phosh-phoc-follow-r69-20261209.md` — phosh/phoc 只读跟进（lane b，2026-12-09 第六十九轮）
+- `phosh-reclaim-reinstall-r71-20261209.md` — phosh reclaim 件装回 r71（2026-12-09）— P0/P1 完成，P2 阻塞上报
+- `phosh-1329-reply-draft-20261203.md` — phosh `#1329` 实质答复草稿（2026-12-03，**★已外发：note `2955276`**，`2026-12-03T05:01:19Z`）
+- `phosh-gesture-bar-issue-20261202.md` — Research: phosh 底部手势条（home bar）占用/遮挡 app 底部像素 — 上游 issue 备料
+- `phosh-pipeline-1156439-20261202.md` — phosh fork pipeline `1156439` 收口（2026-12-02）
+- `phosh-touch-ux-gap-vs-ios-android-harmony-20261201.md` — 深度调研：mobian+phosh 相对 iOS / Android / HarmonyOS 的触屏交互缺口（含旋转意图专章）
+- `phosh-appmenu-20261130.md` — phosh 应用网格长按菜单：「标记为适合移动应用」+「卸载」（2026-11-30）
+- `phosh-brightness-slider-color-20261130.md` — phosh 亮度条「丢色」结案报告（brightness slider has no fill）
+- `phosh-settings-interaction-20261130.md` — 用户态交互调查：gnome-control-center 48.4 侧栏「hover 残留 / 切页延迟 / 快点丢切换」（实为 gnome-control-center 48.4，非 phosh 快速设置）
+- `phosh-059-alignment-feasibility-20261129.md` — phosh 系 0.59 对齐可行性（lane K，实测，2026-11-29）
+- `phosh-059-build-20261129.md` — phosh 0.59 本体交叉编 — 一页结果（2026-11-29）
+- `phosh-gesture-visual-hostprep-20261129.md` — phosh 手势量化主机侧备料 + phoc 交叉编 + T28 P2 决策材料 — 2026-11-29
+- `phosh-main-cross-env-20261129.md` — phosh `main` 交叉编/回归环境跑通 + T53 补丁零回归（2026-11-29 无人值守轮）
+- `phosh-u1-u6-drafts-20261129.md` — U1–U6 上游件草案包（T29 上游化六件） — 2026-11-29
+- `phosh-upgrade-decision-20261129.md` — 决策：phosh 系组件包要不要全部更新到最新（2026-11-29，父代理综合 K/L/M/N 四条 lane）
+- `phosh-gestures-assessment-20261128.md` — T29 上游化评估（主机侧那半）· phosh/phoc 手势导航交互 + 视觉效果
+- `phosh-ime-popup-research-20261128.md` — phosh/phoc「输入法弹窗 / 键盘意图」上游化调研 — 2026-11-28
+- `phosh-reclaim-patch-20261128.md` — phosh 0.46：SensorProxy 重启后重新 claim 加速度计 —— 补丁 + 交叉编可装件
+- `phosh-replies-20261128.md` — phosh/gmobile 三封维护者回复处置 + 协议层讨论起头（2026-11-28）
+- `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
+- `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
+
 ## `device`（21）
 
 - `device-net-dns-r63-20261208.md` — 设备网络（#3）：github 类域名被劫持到黑洞 IP —— 判据、证据、已落修法
@@ -839,29 +868,6 @@
 - `gunyah-stage0-positive-20261024.md` — Gunyah 阶段 0/0b：**阳性** —— 本机确实跑在 Gunyah 下，且 SMCCC vendor-hyp 通道可用（2026-10-24）
 - `gunyah-vmm-first-attempt-20261024.md` — Gunyah VMM 第一步（2026-10-24 深夜）：用户态 harness 打通到 `VM_INIT`，RM 返回 **IRQ_INUSE(0x10)**
 - `gunyah-roadmap-20261021.md` — Gunyah 虚拟化线（拓展项）资产盘点 + 事实核查 + 分阶段规划
-
-## `phosh`（20）
-
-- `phosh-phoc-follow-r69-20261209.md` — phosh/phoc 只读跟进（lane b，2026-12-09 第六十九轮）
-- `phosh-1329-reply-draft-20261203.md` — phosh `#1329` 实质答复草稿（2026-12-03，**★已外发：note `2955276`**，`2026-12-03T05:01:19Z`）
-- `phosh-gesture-bar-issue-20261202.md` — Research: phosh 底部手势条（home bar）占用/遮挡 app 底部像素 — 上游 issue 备料
-- `phosh-pipeline-1156439-20261202.md` — phosh fork pipeline `1156439` 收口（2026-12-02）
-- `phosh-touch-ux-gap-vs-ios-android-harmony-20261201.md` — 深度调研：mobian+phosh 相对 iOS / Android / HarmonyOS 的触屏交互缺口（含旋转意图专章）
-- `phosh-appmenu-20261130.md` — phosh 应用网格长按菜单：「标记为适合移动应用」+「卸载」（2026-11-30）
-- `phosh-brightness-slider-color-20261130.md` — phosh 亮度条「丢色」结案报告（brightness slider has no fill）
-- `phosh-settings-interaction-20261130.md` — 用户态交互调查：gnome-control-center 48.4 侧栏「hover 残留 / 切页延迟 / 快点丢切换」（实为 gnome-control-center 48.4，非 phosh 快速设置）
-- `phosh-059-alignment-feasibility-20261129.md` — phosh 系 0.59 对齐可行性（lane K，实测，2026-11-29）
-- `phosh-059-build-20261129.md` — phosh 0.59 本体交叉编 — 一页结果（2026-11-29）
-- `phosh-gesture-visual-hostprep-20261129.md` — phosh 手势量化主机侧备料 + phoc 交叉编 + T28 P2 决策材料 — 2026-11-29
-- `phosh-main-cross-env-20261129.md` — phosh `main` 交叉编/回归环境跑通 + T53 补丁零回归（2026-11-29 无人值守轮）
-- `phosh-u1-u6-drafts-20261129.md` — U1–U6 上游件草案包（T29 上游化六件） — 2026-11-29
-- `phosh-upgrade-decision-20261129.md` — 决策：phosh 系组件包要不要全部更新到最新（2026-11-29，父代理综合 K/L/M/N 四条 lane）
-- `phosh-gestures-assessment-20261128.md` — T29 上游化评估（主机侧那半）· phosh/phoc 手势导航交互 + 视觉效果
-- `phosh-ime-popup-research-20261128.md` — phosh/phoc「输入法弹窗 / 键盘意图」上游化调研 — 2026-11-28
-- `phosh-reclaim-patch-20261128.md` — phosh 0.46：SensorProxy 重启后重新 claim 加速度计 —— 补丁 + 交叉编可装件
-- `phosh-replies-20261128.md` — phosh/gmobile 三封维护者回复处置 + 协议层讨论起头（2026-11-28）
-- `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
-- `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
 ## `d10`（19）
 
@@ -1371,6 +1377,14 @@
 - `round-70-summary-20261209.md` — 第七十轮一页读数（2026-12-09）
 - `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
 
+## `sensor`（5）
+
+- `sensor-autorotate-r71-20261209.md` — lane e — phosh 自动旋转失效分层定位（2026-12-09，设备只读）
+- `sensor-orientation-undefined-r71-20261209.md` — `AccelerometerOrientation="undefined"` 只读定因（r71 lane，2026-12-09）
+- `sensor-claim-verify-20261126.md` — 「传感器驱动有问题」说法核实（lane S · 设备只读）
+- `sensor-libssc-prep-20261126.md` — 传感器用户态备料：libssc + iio-sensor-proxy(SSC) arm64 包（lane L · 主机侧，零设备）
+- `sensor-ssc-deploy-20261126.md` — SSC 传感器用户态部署尝试（2026-11-26 08:2x–09:1x）—— 装包成功、出数失败、**并触发一次可复现的启动硬崩循环**
+
 ## `tasks`（5）
 
 - `tasks-5-7-sink-20261128.md` — §5/§7 D6 残留叙事下沉：搬 1 块（GAPS 0 块），三道台账门全绿
@@ -1745,12 +1759,6 @@
 - `rayburst-redirect-ab-20261127.md` — rayburst / aria2-next「GitHub release 302→Azure SAS 空等 0 字节」三档 A/B（D20，2026-11-27）
 - `rayburst-redirect-hang-20261126.md` — rayburst 下载 GitHub release hang 取证（2026-11-26，只读取证）
 
-## `sensor`（3）
-
-- `sensor-claim-verify-20261126.md` — 「传感器驱动有问题」说法核实（lane S · 设备只读）
-- `sensor-libssc-prep-20261126.md` — 传感器用户态备料：libssc + iio-sensor-proxy(SSC) arm64 包（lane L · 主机侧，零设备）
-- `sensor-ssc-deploy-20261126.md` — SSC 传感器用户态部署尝试（2026-11-26 08:2x–09:1x）—— 装包成功、出数失败、**并触发一次可复现的启动硬崩循环**
-
 ## `stale`（3）
 
 - `stale-alpine-audit-docs-20261119.md` — 文档层「过时 Alpine 件」审计（只读，2026-11-19）
@@ -1925,6 +1933,11 @@
 
 - `hw-capability-drivers-20261127.md` — 硬件能力集合 × 驱动面审计（lane A）— 2026-11-27
 - `hw-capability-firmware-20261127.md` — 硬件能力集合补完 × 固件面审计（lane B）— 2026-11-27
+
+## `hygiene`（2）
+
+- `hygiene-r67-20261209.md` — 主机卫生 + 机检清单（lane d，r67，2026-12-09 10:3x–10:5x CST）
+- `hygiene-r71-20261209.md` — r71 lane d 报告 —— 过时构建命令收口 + 文档机检（2026-12-09）
 
 ## `integrity`（2）
 
@@ -2356,10 +2369,6 @@
 
 - `hwdec-iris-sm8750-feasibility-20261127.md` — Y700(TB322FC / SM8750) 主线硬件视频解码（qcom iris）可行性 + 上机备料
 
-## `hygiene`（1）
-
-- `hygiene-r67-20261209.md` — 主机卫生 + 机检清单（lane d，r67，2026-12-09 10:3x–10:5x CST）
-
 ## `iio`（1）
 
 - `iio-proxy-patches-20261128.md` — iio-sensor-proxy 3.9：claim 竞态 + ALS 抖动 两条补丁与 arm64 deb（2026-11-28，lane S2 后续）
@@ -2556,6 +2565,10 @@
 
 - `r70-review.md` — r70 复核账（reviewer 独立复核 + L0 处置）— 2026-12-09
 
+## `r71`（1）
+
+- `r71-review-20261209.md` — r71 L3 独立复核（只读）— 2026-12-09
+
 ## `reboot`（1）
 
 - `reboot-bootloader-by-kernel-20261125.md` — vk189/vk192 能不能 `reboot bootloader`：**与内核版本无关**，卡在「systemd → `reboot(2)`」这半段
@@ -2579,6 +2592,10 @@
 ## `resource`（1）
 
 - `resource-revue-20261119.md` — 资源重审 — 按新口径「快速从原厂 Android → 能力完整 Linux」（2026-11-19）
+
+## `reviewer`（1）
+
+- `reviewer-style-matrix-r71-20261209.md` — r71 / lane c — 真人审阅者「AI 辅助回复」风格矩阵 + 本轮回信草稿
 
 ## `rime`（1）
 
@@ -2731,6 +2748,10 @@
 ## `trime`（1）
 
 - `trime-droidloom-keyboard-20261128.md` — T32 — Trime 在 droidloom 内「不唤键盘」：取证与层次结论（2026-11-28，上机，纯 adb + 宿主 grim）
+
+## `turnip`（1）
+
+- `turnip-upstream-r71-20261209.md` — Turnip / Mesa 上游现查 — lane b（第七十一轮，2026-12-09）
 
 ## `twrp`（1）
 

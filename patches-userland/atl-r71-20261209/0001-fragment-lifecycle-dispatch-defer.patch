@@ -1,0 +1,105 @@
+--- a/src/api-impl/android/app/Activity.java
++++ b/src/api-impl/android/app/Activity.java
+@@ -150,16 +150,26 @@
+ 	protected void onCreate(Bundle savedInstanceState) {
+ 		Slog.i(TAG, "- onCreate - yay!");
+ 
++		onCreateProbeCount++;
++		probeLifecycle("stub-onCreate-entry");
++
+ 		for (Fragment fragment : fragments) {
+ 			fragment.onCreate(savedInstanceState);
+ 		}
+ 
++		probeLifecycle("stub-onCreate-exit");
+ 		return;
+ 	}
+ 
+ 	@Export
+ 	protected void onPostCreate(Bundle savedInstanceState) {
+ 		Slog.i(TAG, "- onPostCreate - yay!");
++		/* AOSP dispatches the committed fragment transactions' activity-created state
++		 * here (Activity.performCreate → FragmentManager.dispatchActivityCreated), i.e.
++		 * after onCreate returned. */
++		for (Fragment fragment : fragments) {
++			fragment.onActivityCreated(savedInstanceState);
++		}
+ 		return;
+ 	}
+ 
+@@ -615,21 +625,50 @@
+ 		return lifecycleCallbacks.toArray(new Application.ActivityLifecycleCallbacks[0]);
+ 	}
+ 
++	/* r71 probe: log the APK-side androidx Lifecycle state around the framework lifecycle
++	 * dispatch, reflective so the stub stays free of androidx compile-time deps.
++	 * Diagnostic only: reads state, never writes it. */
++	private static final String LIFECYCLE_PROBE_TAG = "ATL_LIFECYCLE_PROBE";
++	private int onCreateProbeCount = 0;
++
++	static void probeLifecycle(String where, Activity activity) {
++		String state;
++		try {
++			Object lifecycle = activity.getClass().getMethod("getLifecycle").invoke(activity);
++			Object current = lifecycle.getClass().getMethod("getCurrentState").invoke(lifecycle);
++			state = "state=" + current + " lifecycle=" + lifecycle.getClass().getName();
++		} catch (NoSuchMethodException e) {
++			state = "no-lifecycle-api";
++		} catch (Throwable t) {
++			state = "probe-error " + t;
++		}
++		Slog.i(LIFECYCLE_PROBE_TAG, where + " activity=" + activity.getClass().getName()
++			+ "@" + Integer.toHexString(System.identityHashCode(activity))
++			+ " onCreate_calls=" + activity.onCreateProbeCount + " " + state);
++	}
++
++	private void probeLifecycle(String where) {
++		probeLifecycle(where, this);
++	}
++
+ 	/* called from native code around the lifecycle methods, like the ones in AOSP's Activity */
+ 	@Export
+ 	private void dispatchActivityPostCreated() {
++		probeLifecycle("postCreated");
+ 		for (Application.ActivityLifecycleCallbacks callback : getLifecycleCallbacks())
+ 			callback.onActivityPostCreated(this, null);
+ 	}
+ 
+ 	@Export
+ 	private void dispatchActivityPostStarted() {
++		probeLifecycle("postStarted");
+ 		for (Application.ActivityLifecycleCallbacks callback : getLifecycleCallbacks())
+ 			callback.onActivityPostStarted(this);
+ 	}
+ 
+ 	@Export
+ 	private void dispatchActivityPostResumed() {
++		probeLifecycle("postResumed");
+ 		for (Application.ActivityLifecycleCallbacks callback : getLifecycleCallbacks())
+ 			callback.onActivityPostResumed(this);
+ 	}
+--- a/src/api-impl/android/app/FragmentTransaction.java
++++ b/src/api-impl/android/app/FragmentTransaction.java
+@@ -71,6 +71,7 @@
+ 		fragment.containerViewId = containerViewId;
+ 		if (!activity.fragments.contains(fragment))
+ 			activity.fragments.add(fragment);
++		Activity.probeLifecycle("commit-before-attach", activity);
+ 		fragment.onAttach(activity);
+ 		fragment.onCreate(null);
+ 		ViewGroup container = containerViewId != 0 ? (ViewGroup)activity.findViewById(containerViewId) : null;
+@@ -80,8 +81,11 @@
+ 			container.addView(fragment.view);
+ 		}
+ 		fragment.onViewCreated(fragment.view, null);
+-		fragment.onActivityCreated(null);
+-		fragment.onStart();
+-		fragment.onResume();
++		/* AOSP only runs the structural part of a committed transaction here; the
++		 * fragment's onActivityCreated/onStart/onResume are dispatched by the host
++		 * activity (FragmentManager.dispatchActivityCreated et al). Dispatching them
++		 * from commit() pushed androidx.lifecycle to CREATED/RESUMED before
++		 * ComponentActivity.onCreate could restore its saved state. */
++		Activity.probeLifecycle("commit-done", activity);
+ 	}
+ }

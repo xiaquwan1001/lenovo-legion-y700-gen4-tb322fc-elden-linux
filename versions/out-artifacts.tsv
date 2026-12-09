@@ -44,3 +44,4 @@ out/droidloom-supervisor-repro	verified	第二十九轮 supervisor 逐字节复�
 out/limbus-bootimage-r30-20261206	verified	第三十轮 limbus bootimage 单键 NEGATIVE 造件 297M：属性面无差异的取证原件（01–03 前后读数、0x 清单）；重跑口径见 reports/limbus-singlekey-bootimage-r30-20261206.md	reports/limbus-bootimage-r30-20261206.md	2026-12-06
 out/limbus-localversion-ab-20261206	verified	内核 A/B 两臂原始读数 + 构建日志（90 件）	reports/limbus-r36-localversion-ab-20261206.md	2026-12-06
 out/droidloom-gapps-r69b	verified	第六十九轮 lane g GApps 实验造件 4.1G（LiteGapps add-on + SPIC 变体 + 屏证 + 41 件读数）；**cell 回滚备份 = cell-u1001-pre-gapps-20261209.tar.zst（1.78G，sha256 fffb89dc…1d8a，`zstd -t` rc=0 已验）**；同名未压缩 .tar 已于 2026-12-09 删除（内容同 zst，回收 1.7G）	reports/droidloom-gapps-r69b-20261209.md	2026-12-09
+out/atl-r71	active	第七十一轮 lane a ATL 实验造件（APK 语料 + 前缀副本 + vscreen 出窗证据；PiliNara 安卓版 APK 与 atl.log/截图）	reports/atl-pilinara-r71-20261209.md	2026-12-09

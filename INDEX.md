@@ -15,7 +15,18 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-09（18:2x CST，第七十轮：T113 cell 出网取到真实 PI 读数 + Krzysztof 线程处置 + 仓库整理 + phosh CI 修复））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-09（21:2x CST，第七十一轮：ATL 服务面/PiliNara、Turnip 上游、审阅者矩阵、仓库遗留、自动旋转修复））
+> **★ 2026-12-09 21:2x CST（第七十一轮；派单 = `.pi/plans/2026-12-09-第七十一轮/PLAN.md`，gate `--lane a..e` 全绿 13/8/9/6/11）**：
+> ① **ATL（lane a）**：`FragmentTransaction.commit()` 同步派发 fragment 生命周期是 flower_finder `Restarter` 的真因 ⇒ 交还宿主 Activity 派发后 `5-window/ran_ok`（零回归）；
+> 安卓版 **PiliNara** 两档判词（arm64 APK 在 x86_64 宿主 = ABI 面墙；x86_64 变体卡 ATL api-impl 缺类，未到 Impeller）；
+> **limbus 用 ATL 替代 droidloom = 不能**（ABI/形态/密文判定体三重独立否决）。
+> ② **Turnip（lane b）**：上游 `main` 已收 DRM `0xffff44050001`（`2061a5ee`，2026-08-19）⇒ 上游不必再投；`26.2` 分支仍缺 ⇒ 本机 Debian 26.2 线继续自维护，撤销触发 = 发行版件跨 26.3。
+> ③ **审阅者矩阵（lane c）**：7 人风格/格式偏好矩阵落盘（每条带 MID/note 指针），2 封草稿风格门 GREEN、零实发；Konrad 那封收尾 ack 判「不回」。
+> ④ **自动旋转（lane e/e2/e3/e4）**：根因 = 12-02 forky 刷新把 `phosh 0.59.0-elden1` 降级成原生件（reclaim 补丁丢失）；已用 sysroot 51.0 重编 ABI21 件 `0.59.0-1+b1+elden1` 装回并 hold，
+> `restart greetd` 后 **phosh 启动 1 s 即 ClaimAccelerometer**，用户实测**自动旋转已生效**；遗留仅属性面 `AccelerometerOrientation=undefined`（不影响功能）。
+> ⑤ **门禁教训（本轮自查）**：`gate.sh` 原用 `grep 'FAIL=0'` 判定 doctor 汇总，被各门 selftest 字串骗成假绿 ⇒ 改为行首锚定最终汇总 + `verdict.txt` 用 `-s`，并对其余「子串可满足」判据逐条收紧+阴性对照（`reports/r71-review-20261209.md`）。
+> ⑥ 读数：`check-doctor` **FAIL=0 / WARN=20**、四条 lane 门禁复跑全绿、零外发；H31（旋转物理验收）已完成，H30（#343 回 @agx）**放行已给但 API 被反垃圾挡 ⇒ 待浏览器粘贴**（`out/gitlab-20261209-r71/BLOCKED.md`）。
+
 
 > **★ 2026-12-09 18:2x CST（第七十轮；派单 = `.pi/plans/2026-12-09-第七十轮/PLAN.md`，gate `--lane a/e` 全绿）**：
 > ① **a T113 收口（真读数，非 SKIP）**：给 cell 一条受控出网通路 ⇒ `cell → droidguard.googleapis.com:443` **通**（阴性对照直连 8 s Timeout/0 B；阳性 TLS 1.3、`PEER-CN=upload.video.google.com`），

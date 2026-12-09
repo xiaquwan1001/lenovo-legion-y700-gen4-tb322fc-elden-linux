@@ -1,0 +1,156 @@
+r71 诊断桩（只用于探针前缀 ~/.local/atl-r71-probe，不进交付补丁 0001）
+基线 = 0001 应用后的 ATL 树；apply 顺序：0001 → 本目录 0001。
+
+--- a/src/api-impl/android/app/Activity.java
++++ b/src/api-impl/android/app/Activity.java
+@@ -11,6 +11,7 @@
+ import android.content.pm.PackageParser;
+ import android.content.res.Configuration;
+ import android.content.res.Resources;
++import android.media.session.MediaController;
+ import android.net.Uri;
+ import android.os.Build;
+ import android.os.Bundle;
+@@ -732,6 +733,11 @@
+ 	public void closeOptionsMenu() {
+ 	}
+ 
++	/* r71 诊断桩：android.app.Activity.setMediaController 在 ATL b87f0455 里缺（PiliNara 的
++	 * audio_service 初始化会调）。仅探针前缀使用。 */
++	public void setMediaController(MediaController controller) {}
++
++
+ 	public void finishActivity(int requestCode) {
+ 		/* TODO: track started activities so we can finish the right one here */
+ 		Slog.w(TAG, "finishActivity: stub");
+--- /dev/null
++++ b/src/api-impl/android/media/session/MediaController.java
+@@ -0,0 +1,89 @@
++package android.media.session;
++
++import android.content.Context;
++import android.media.MediaMetadata;
++import android.os.Bundle;
++import android.os.Handler;
++import android.os.ResultReceiver;
++import android.view.KeyEvent;
++import java.util.List;
++
++/* r71 诊断桩（仅 ~/.local/atl-r71-probe 用，不进交付补丁）：
++ * PiliNara 的 androidx.startup 在 Activity.onCreate 之前就 new MediaController + registerCallback，
++ * 而 ATL b87f0455 的 MediaController 只有 <init>(Context,Token)/getMetadata/getQueueTitle，
++ * 且没有 Callback / PlaybackInfo 内部类（unzip -l hax.jar 实测缺）。
++ * 目的 = 只回答一个问题：把这道桩层墙抹平后，Flutter 引擎能不能起来。 */
++public class MediaController {
++
++	public MediaController(Context context, MediaSession.Token token) {}
++
++	public MediaMetadata getMetadata() {
++		return new MediaMetadata();
++	}
++
++	public CharSequence getQueueTitle() {
++		return null;
++	}
++
++	public void registerCallback(Callback callback, Handler handler) {}
++
++	public void unregisterCallback(Callback callback) {}
++
++	public void dispatchMediaButtonEvent(KeyEvent event) {}
++
++	public void sendCommand(String command, Bundle args, ResultReceiver cb) {}
++
++	public android.app.PendingIntent getSessionActivity() {
++		return null;
++	}
++
++	public PlaybackState getPlaybackState() {
++		return null;
++	}
++
++	public List<MediaSession.QueueItem> getQueue() {
++		return null;
++	}
++
++	public static abstract class Callback {
++		public Callback() {}
++
++		public void onSessionDestroyed() {}
++
++		public void onSessionEvent(String event, Bundle extras) {}
++
++		public void onPlaybackStateChanged(PlaybackState state) {}
++
++		public void onMetadataChanged(MediaMetadata metadata) {}
++
++		public void onQueueChanged(List<MediaSession.QueueItem> queue) {}
++
++		public void onQueueTitleChanged(CharSequence title) {}
++
++		public void onExtrasChanged(Bundle extras) {}
++
++		public void onAudioInfoChanged(PlaybackInfo info) {}
++	}
++
++	public static class PlaybackInfo {
++		public int getPlaybackType() {
++			return 0;
++		}
++
++		public android.media.AudioAttributes getAudioAttributes() {
++			return null;
++		}
++
++		public int getVolumeControl() {
++			return 0;
++		}
++
++		public int getMaxVolume() {
++			return 0;
++		}
++
++		public int getCurrentVolume() {
++			return 0;
++		}
++	}
++}
+--- /dev/null
++++ b/src/api-impl/android/media/Image.java
+@@ -0,0 +1,22 @@
++package android.media;
++
++import android.hardware.HardwareBuffer;
++
++/* r71 诊断桩（仅 ~/.local/atl-r71-probe）：libflutter.so 在 JNI 注册阶段做
++ * FindClass("android/media/Image") 并取 getHardwareBuffer；ATL b87f0455 没有这个类
++ * （实测 STRAWTOGRASP: FindClass(android/media/Image) returning NULL → FATAL）。 */
++public class Image implements AutoCloseable {
++	public int getFormat() { return 0; }
++	public int getWidth() { return 0; }
++	public int getHeight() { return 0; }
++	public long getTimestamp() { return 0; }
++	public HardwareBuffer getHardwareBuffer() { return null; }
++	public Plane[] getPlanes() { return new Plane[0]; }
++	public void close() {}
++
++	public static abstract class Plane {
++		public abstract int getRowStride();
++		public abstract int getPixelStride();
++		public abstract java.nio.ByteBuffer getBuffer();
++	}
++}
+--- /dev/null
++++ b/src/api-impl/android/hardware/HardwareBuffer.java
+@@ -0,0 +1,11 @@
++package android.hardware;
++
++/* r71 诊断桩（仅 ~/.local/atl-r71-probe）：libflutter.so 的 platform_view JNI 注册会取
++ * android/media/Image.getHardwareBuffer()Landroid/hardware/HardwareBuffer; 的方法 id。 */
++public class HardwareBuffer implements AutoCloseable {
++	public int getWidth() { return 0; }
++	public int getHeight() { return 0; }
++	public int getFormat() { return 0; }
++	public int getUsage() { return 0; }
++	public void close() {}
++}
