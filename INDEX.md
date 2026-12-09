@@ -15,7 +15,13 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-09（11:4x CST，第六十七轮：P40 热点挂起 + 4 lane 收口，doctor fast FAIL=0））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-09（12:1x CST，第六十八轮：外发就绪 + ath12k-rescan 饥饿修复 + B21 v13 投递件，doctor fast FAIL=0））
+> **★ 2026-12-09 12:1x CST（第六十八轮 = 零实发；3 lane 全收；账 = `TASKS/sessions/2026-12-09-第六十八轮.md`，一页读数 = `reports/round-68-summary-20261209.md`）**：
+> ① **a 外发就绪**：B14 回 Konrad（12-11）五门逐条实测 —— 频门 **rc=0**、申请单 pending（指纹 `1b002880…`，等用户 `--approve`，`HUMAN H24`）、风格门 **GREEN**、`out/mail-20261209/gate.sh` rc=0；三个统计数字（10,000 / p86 / p70.7）已指回 `corpus/`；B15（12-20）/B17（12-15）就绪 rc=0；D10：人类 11 封全无关、H22 tplg **lore 已进档**（12-16 未回再 ping）、bot-review High 0。
+> ② **b ath12k-rescan 饥饿修好并上机两轮**：对照 **+248.97 s** → 修法 **+9.3 s**（同一镜像零写盘；wlan0 `UP 114.214.230.81/21`）；**实证纠偏 = drop-in 改不掉主 unit 的 `After=`** ⇒ 落件改整件 unit + `apply.sh`（`patches/local/ath12k-vht-only-20261208/systemd/`），新 `PITFALLS #878`；收尾 vk200 / slot b Active=1 Successful=1 / unit sha 复原。
+> ③ **c B21 v13 投递件成件**（12-21）：`patches/upstream/elden-dts-v13-20261209/`；G1/G2/G5 绿、G3 SKIP、G4 RED 4 条 = 存量（净增 0）、阴性对照 4→11 红；preflight 内容门全绿、仅 G8 频率红（今日 4 键满，12-21 当天必须重跑）；12-21 频门 rc=0；**投前待裁 = Subject 版本号（v13 vs 1/1）**。
+> ④ **本轮零实发**（`send-log` 12-09 仍 2 条：01:55 tplg / 03:23 回 Loic）；`gate.sh --all` = **PASS=38 FAIL=0 SKIP=0**。
+> **设备现态（2026-12-09 12:1x 复核：`ssh elden` 只读 `uname -r` + `slot-switch.sh status`）**：在机 **vk200**（`7.3.6-debug-vk189-suspend-ga6726a2def8f`），`slot b` Active=1/Successful=1。细节与沿革只读 `DEVICE/README.md` §1.1。
 > **★ 2026-12-09 11:4x CST（第六十七轮 = 用户交办「P40 先记下、其余全派」；账 = `TASKS/sessions/2026-12-09-第六十七轮.md`，一页读数 = `reports/round-67-summary-20261209.md`）**：
 > ① **4 lane 全收**（`gate.sh --all` PASS=22 FAIL=0 SKIP=1）：a ath12k 判据修复 + 零写盘上机（`0002` +24/−18、checkpatch 0E/0W/0C、整核 `-vk202-ath12k` rc=0；**`mode 0x0a` 降级判据 SKIP-需 P40 窗口**）· b 外发/通信（**0 封实发**，B19 频门 rc=1）· c 板 DTS **v13 备料**（1 枚 4 行 `&iris{okay}`；G4 净增 0 诊断、阴性对照判红）· d 主机卫生（`/tmp` 实删 **1279 项 13.59 GB**，`df` avail +13.41 GiB）。
 > ② **推翻 r66 归因**：`op_vif_cfg_changed(BSS_CHANGED_ASSOC)` 对非 MLD STA 不可达（`mlme.c:4456-4460`），r66 的 stop→start 是 `op_change_chanctx` 的 vdev-not-up 分支 ⇒ 0002 改成 `he_support` 显式传参 + hook 挪到 `op_bss_info_changed`；顺带定因 `ath12k-rescan` 不是失败而是 +240 s 才跑（被 `elden-sensorproxy-sync` 的 `TimeoutStartSec=240` 饿死）。

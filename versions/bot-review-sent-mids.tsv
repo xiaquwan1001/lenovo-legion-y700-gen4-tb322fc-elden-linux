@@ -351,3 +351,8 @@ aw86927-v5-prep-20261207	20261028093003.722745-9-xiaqinghuan@mail.ustc.edu.cn	b:
 aw86927-v5-prep-20261207	179310794919.246319.18194934566240136@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=power supply qcom battmgr do not report power now on sm8750）	2026-12-08
 linux-firmware-sm8750-tplg-20261208	20261126052057.1544590-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 4 词；lore=arm64 dts qcom sm8750 lenovo elden add lenovo legion y700 ge）	2026-12-09
 linux-firmware-sm8750-tplg-20261208	20261126052057.1544590-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 4 词；lore=arm64 dts qcom sm8750 lenovo elden add the lenovo legion y70）	2026-12-09
+m2-2026-10-13	179185706019.408862.3377489837866634553@mail.ustc.edu.cn	c:取不到线程	2026-12-09
+m3-dwc3-v7-20261106	20261106114208.987284-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-09
+m4-camss-series-20261029-v3	20261028093003.722745-8-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-09
+m4-camss-series-20261029-v3	179318934146.107329.15810039464216984473@mail.ustc.edu.cn	c:取不到线程	2026-12-09
+m4-camss-v2-20261031	179630866936.3175234.9569113122711398222@mail.ustc.edu.cn	c:取不到线程	2026-12-09

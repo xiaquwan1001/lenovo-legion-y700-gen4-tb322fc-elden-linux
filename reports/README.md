@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1342
+- 报告总数：1347
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -25,7 +25,7 @@
 | `doc` | 19 | `doc-drift4-20261208.md` |
 | `mail` | 19 | `mail-style-audit-20261208.md` |
 | `phosh` | 19 | `phosh-1329-reply-draft-20261203.md` |
-| `d10` | 17 | `d10-monitor-r67-20261209.md` |
+| `d10` | 18 | `d10-monitor-r67-20261209.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `bot` | 14 | `bot-review-class-c-r37-20261206.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
@@ -66,10 +66,12 @@
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `tmp` | 5 | `tmp-cleanup-l-20261209.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
+| `ath12k` | 4 | `ath12k-rescan-r68-20261209.md` |
 | `audio` | 4 | `audio-boot-race-20261204.md` |
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
+| `elden` | 4 | `elden-dts-v13-prep-r67-20261209.md` |
 | `g1` | 4 | `g1-38-osk-autoshow-relay-20261206.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
 | `gate` | 4 | `gate-health-r63-20261208.md` |
@@ -78,6 +80,7 @@
 | `host` | 4 | `host-stability-20261023.md` |
 | `konrad` | 4 | `konrad-lkml-style-r61-20261208.md` |
 | `out` | 4 | `out-android-purge-20261126.md` |
+| `outbound` | 4 | `outbound-r68-lanea-20261209.md` |
 | `panel` | 4 | `panel-core-v4-sashiko-20261204.md` |
 | `patch` | 4 | `patch-claim-override-20261202.md` |
 | `phosh059` | 4 | `phosh059-deps-completion-20261129.md` |
@@ -91,7 +94,6 @@
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
 | `apk` | 3 | `apk-roundtrip-device-20261203.md` |
-| `ath12k` | 3 | `ath12k-vht-ab-r66-20261209.md` |
 | `battmgr` | 3 | `battmgr-silent-success-prep-20261202.md` |
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
 | `c3` | 3 | `c3-spic-verdict-20261115.md` |
@@ -99,7 +101,6 @@
 | `disk` | 3 | `disk-audit-20261126.md` |
 | `droid` | 3 | `droid-juicer-elden-20261203.md` |
 | `dts` | 3 | `dts-delta-prep-20261205.md` |
-| `elden` | 3 | `elden-dts-v13-prep-r67-20261209.md` |
 | `external` | 3 | `external-scan-20261112.md` |
 | `firmware` | 3 | `firmware-blob-reimplementation-feasibility-20261201.md` |
 | `forky` | 3 | `forky-abi20-abi21-rebuild-20261203.md` |
@@ -114,12 +115,12 @@
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
 | `m2` | 3 | `m2-a2-vendor-qbg-20261028.md` |
 | `m8ab` | 3 | `m8ab-readback-bootb-20261031.md` |
-| `outbound` | 3 | `outbound-20261204-b.md` |
 | `pending` | 3 | `pending-approvals-20261204.md` |
 | `pitfalls` | 3 | `pitfalls-condense-20261122.md` |
 | `power` | 3 | `power-key-wake-triage-20261202.md` |
 | `r35` | 3 | `r35-reset-audit-laneA-timeline-20261206.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
+| `round` | 3 | `round-67-summary-20261209.md` |
 | `sensor` | 3 | `sensor-claim-verify-20261126.md` |
 | `stale` | 3 | `stale-alpine-audit-docs-20261119.md` |
 | `t36` | 3 | `t36-e2e-20261202-b.md` |
@@ -166,7 +167,6 @@
 | `n2` | 2 | `n2-patchwork-r65-20261208.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
-| `round` | 2 | `round-67-summary-20261209.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
 | `shutdown` | 2 | `shutdown-console-spam-20261125.md` |
 | `style` | 2 | `style-remediation-20261202.md` |
@@ -895,9 +895,10 @@
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
-## `d10`（17）
+## `d10`（18）
 
 - `d10-monitor-r67-20261209.md` — D10 monitor r67（2026-12-09）— 只读巡检：Mobian / droid-juicer / phosh / phoc / ATL / droidloom **全部零新回复**
+- `d10-monitor-r68-20261209.md` — D10 monitor r68（2026-12-09，lane a）— INBOX 增量 / H22 tplg 进档 / bot-review 一次
 - `d10-monitor-r64-20261208.md` — D10 六面通信巡检 r64（2026-12-08）— 只读：人类新回信 1 封（Loic Poulain，WCN7861 driver 用 fallback compatible 之问）/ 其余五面零增量
 - `d10-monitor-r65-20261208.md` — D10 六面通信巡检 r65（2026-12-08/09）— 只读：六面零真人增量 / 台账面有 **2 件今天到期**
 - `d10-monitor-r40-20261207.md` — D10 通信巡检 — 第四十轮 r40（2026-12-06T22:23Z 现查，零外发）
@@ -1370,6 +1371,13 @@
 - `usb-dual-port-attribution-20261029.md` — USB 双口优先级归因（lane F，2026-10-29）— 中途收口说明
 - `usb-dual-port-test-protocol-20261029.md` — 双口（长边 USB3 / 短边 USB2）归因：一次接线就能判定的测试协议
 
+## `ath12k`（4）
+
+- `ath12k-rescan-r68-20261209.md` — ath12k-rescan 饥饿修复：drop-in 最小改 + 对照/修法两轮上机（第六十八轮 lane b，2026-12-09）
+- `ath12k-vht-ab-r66-20261209.md` — ath12k VHT-only 降级：A/B 上机（第六十六轮，2026-12-09 10:00–10:15）
+- `ath12k-vht-ab-r67-20261209.md` — ath12k VHT-only 降级：判据修复 + 重编 + 零写盘上机（第六十七轮，2026-12-09 10:34–10:55）
+- `ath12k-vht-only-r65-20261208.md` — ath12k VHT-only BSS 降级 — 第六十五轮 lane f
+
 ## `audio`（4）
 
 - `audio-boot-race-20261204.md` — 音频「驱动全丢」定因与修复件（2026-12-04 第十轮附带；**设备侧状态未收口**）
@@ -1397,6 +1405,13 @@
 - `c5-u7-container-camera-20261028.md` — C5/U7 容器相机：从「需装 APK」推进到「HAL 静态元数据为空」——真卡点换人（2026-10-28）
 - `c5-u7-gralloc-device-20261028.md` — C5/U7 容器相机 gralloc 崩溃：设备侧判别 E1/E2 与最小修法（2026-10-28）
 - `c5-u7-gralloc-layout-20261028.md` — C5/U7 容器相机「帧交给图形层」崩溃：gralloc 布局定位（2026-10-28）
+
+## `elden`（4）
+
+- `elden-dts-v13-prep-r67-20261209.md` — elden 板 DTS v13 备料（第六十七轮 lane c，第二次派发，2026-12-09）
+- `elden-dts-v13-send-r68-20261209.md` — B21 板 DTS v13 投递件（第六十八轮 lane c，2026-12-09）—— **只备件，不实发，不 `--request`**
+- `elden-dts-v12-prep-20261201.md` — elden-dts-v12 备料（2026-12-01）
+- `elden-v10-vin-supply-20261126.md` — elden 板 DTS v9 2/2「缺 vin*-supply」定因 + v10 备料（2026-11-26）
 
 ## `g1`（4）
 
@@ -1453,6 +1468,13 @@
 - `out-status-ledger-20261120.md` — out/ 造件生命周期账本（out-status.py + versions/out-artifacts.tsv）— 2026-11-20
 - `out-uefi-trim-20261106.md` — `out/r21-sbstop` 处置：先记指纹与可复现性缺口（2026-11-06）→ **同日已执行清仓**
 - `out-archive-20261105.md` — `out/` 历史镜像归档执行（2026-11-05）—— 114 件 / 7.66 GiB
+
+## `outbound`（4）
+
+- `outbound-r68-lanea-20261209.md` — r68 lane a — 外发就绪（B14 五门 + B15/B17 就绪核对 + D10 分诊）· 2026-12-09
+- `outbound-20261204-b.md` — 外发三件（用户 2026-12-04「全部按推荐做，允许外发」）：M1-U6 撤回 / fd.o #343 描述+回帖 / T105 八条决策落字
+- `outbound-batch-20261204.md` — 对外批（2026-12-04 09:0xZ，用户「批准推荐的外发，刚刚提到的内容都可以操作」）
+- `outbound-review-20261203.md` — 外发件核验报告 — 2026-12-03（reviewer lane，**零外发、零写入上游**）
 
 ## `panel`（4）
 
@@ -1543,12 +1565,6 @@
 - `apk-install-verbs-20261129.md` — T51 第 4 步：`apk_install.py` 真装/卸载动词 + ssh 拓扑 + doctor §34 门（2026-11-29）
 - `apk-install-mvp-20261128.md` — APK 安装 MVP 第 1–3 步落地（plan / install-dry-run / verify）（2026-11-28）
 
-## `ath12k`（3）
-
-- `ath12k-vht-ab-r66-20261209.md` — ath12k VHT-only 降级：A/B 上机（第六十六轮，2026-12-09 10:00–10:15）
-- `ath12k-vht-ab-r67-20261209.md` — ath12k VHT-only 降级：判据修复 + 重编 + 零写盘上机（第六十七轮，2026-12-09 10:34–10:55）
-- `ath12k-vht-only-r65-20261208.md` — ath12k VHT-only BSS 降级 — 第六十五轮 lane f
-
 ## `battmgr`（3）
 
 - `battmgr-silent-success-prep-20261202.md` — `qcom_battmgr` 充电阈值「静默成功」—— 上游备料（1 枚，未投递）
@@ -1590,12 +1606,6 @@
 - `dts-delta-prep-20261205.md` — elden DTS v10 `2/2` delta 备料报告（2026-12-05，lane d，**未发**）
 - `dts-v10-sashiko-20261126.md` — elden 板 DTS v10 —— sashiko 复审两条 `[Medium]` 的处置裁决（2026-11-26，**不发信**）
 - `dts-v9-prep-20261126.md` — elden 板 DTS v8 → v9 备料报告（2026-11-26，**只备料，未投递**）
-
-## `elden`（3）
-
-- `elden-dts-v13-prep-r67-20261209.md` — elden 板 DTS v13 备料（第六十七轮 lane c，第二次派发，2026-12-09）
-- `elden-dts-v12-prep-20261201.md` — elden-dts-v12 备料（2026-12-01）
-- `elden-v10-vin-supply-20261126.md` — elden 板 DTS v9 2/2「缺 vin*-supply」定因 + v10 备料（2026-11-26）
 
 ## `external`（3）
 
@@ -1681,12 +1691,6 @@
 - `m8ab-restart-20261030.md` — M8 A/B 续测（2026-10-30）：基线臂三发正常，坏发未复现
 - `m8ab-build-20261029.md` — M8 v2 真机 A/B 两镜像臂构建报告（lane G，2026-10-29）
 
-## `outbound`（3）
-
-- `outbound-20261204-b.md` — 外发三件（用户 2026-12-04「全部按推荐做，允许外发」）：M1-U6 撤回 / fd.o #343 描述+回帖 / T105 八条决策落字
-- `outbound-batch-20261204.md` — 对外批（2026-12-04 09:0xZ，用户「批准推荐的外发，刚刚提到的内容都可以操作」）
-- `outbound-review-20261203.md` — 外发件核验报告 — 2026-12-03（reviewer lane，**零外发、零写入上游**）
-
 ## `pending`（3）
 
 - `pending-approvals-20261204.md` — 待人工 / 待外发 / 待设备清单（2026-12-04 第九轮收口时点）
@@ -1716,6 +1720,12 @@
 - `rayburst-ab-20261127.md` — rayburst/aria2 GitHub release 下载 hang 的 A/B 复现与定位（D20，2026-11-27）
 - `rayburst-redirect-ab-20261127.md` — rayburst / aria2-next「GitHub release 302→Azure SAS 空等 0 字节」三档 A/B（D20，2026-11-27）
 - `rayburst-redirect-hang-20261126.md` — rayburst 下载 GitHub release hang 取证（2026-11-26，只读取证）
+
+## `round`（3）
+
+- `round-67-summary-20261209.md` — 第六十七轮一页（2026-12-09）—— P40 热点挂起 + 4 lane 收口
+- `round-68-summary-20261209.md` — 第六十八轮一页读数（2026-12-09）
+- `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
 
 ## `sensor`（3）
 
@@ -1957,11 +1967,6 @@
 
 - `qemu-full-chain-20261113.md` — B16：QEMU 复刻 GRUB → vk188 → 串口 dmesg 全链（2026-11-13，主机侧）
 - `qemu-usage-survey-20261112.md` — QEMU 可用于哪些排错面 —— 技术评估（2026-11-12）
-
-## `round`（2）
-
-- `round-67-summary-20261209.md` — 第六十七轮一页（2026-12-09）—— P40 热点挂起 + 4 lane 收口
-- `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
 
 ## `route`（2）
 

@@ -1,0 +1,27 @@
+# ath12k-rescan.service — r68 修正版整件（lane b，2026-12-09）
+#
+# 为什么是整件而不是 drop-in（实证，2026-12-09 设备 systemd 262）：
+#   systemd 的依赖列表（After= 等）**不能经 drop-in 重置**——drop-in 里 `After=`（空赋值）
+#   只影响 drop-in 自身贡献的条目，主 unit 文件里的 After=multi-user.target 原样保留
+#   （实测：装 10-order.conf + daemon-reload 后 `systemctl show -p After` 仍含 multi-user.target，
+#   饥饿排序不变）。因此「去掉 After=multi-user.target」必须落在主 unit 文件上。
+#   ExecStartPre 的追加可以用 drop-in（10-order.conf 保留此能力，但注意：若整件与 drop-in
+#   同时在位，ExecStartPre 会出现两次 = sleep 40 —— 二选一，勿叠加）。
+#
+# 相对原版的全部差异（仅两处）：
+#   After=multi-user.target  →  After=systemd-udevd.service
+#   （新增）ExecStartPre=/bin/sleep 20
+# 其余（Description / Type=oneshot / ExecStart / WantedBy）逐字未动。
+# 详见 ath12k-rescan-unit-README.md 与 reports/ath12k-rescan-r68-20261209.md。
+
+[Unit]
+Description=PCI rescan to recover ath12k early-boot -110 (minbase boot timing)
+After=systemd-udevd.service
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sleep 20
+ExecStart=/bin/sh -c "echo 1 > /sys/bus/pci/devices/0000:01:00.0/remove; sleep 2; echo 1 > /sys/bus/pci/rescan"
+
+[Install]
+WantedBy=multi-user.target

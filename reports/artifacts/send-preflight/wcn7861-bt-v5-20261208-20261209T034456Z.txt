@@ -1,0 +1,59 @@
+# send-preflight receipt
+series: wcn7861-bt-v5-20261208
+date_utc: 20261209T034456Z
+baseline_tag: v7.3.6
+tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+baseline_source: BASELINE.tsv tree_ref=torvalds@v7.4-rc5（mainline ⇒ PRISTINE_SRC + BASE_TAGS）
+patches: 1
+  0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+
+--G1 mode: single
+===== 0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6 apply --check patches/upstream/wcn7861-bt-v5-20261208/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+[ok]   G1 applies clean on v7.3.6
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/wcn7861-bt-v5-20261208/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+== patch-claim-check: 0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+== pristine tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/wcn7861-bt-v5-20261208/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+total: 0 errors, 0 warnings, 0 checks, 51 lines checked
+
+"[PATCH v5] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/wcn7861-bt-v5-20261208/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+== patches/upstream/wcn7861-bt-v5-20261208/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+   subject: Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861
+   长度: 正文 8 行(不含 2 行 trailer) / 最长行 74 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/wcn7861-bt-v5-20261208
+== 系列 wcn7861-bt-v5-20261208：SEND.sh = patches/upstream/wcn7861-bt-v5-20261208/SEND.sh
+== 列表收件人 4 个：linux-bluetooth@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+[ok]   linux-bluetooth@vger.kernel.org            lore        confirmed  since 2026-12-05
+[ok]   devicetree@vger.kernel.org                 lore        confirmed  since 2026-11-17
+[ok]   linux-arm-msm@vger.kernel.org              lore        confirmed  since 2026-11-27
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：4/4 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G8 send-rate（每域/每列表/每系列族 每天 ≤1 次）=====
+$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+backfill: 新事件 3，跳过 5，台账 /home/xuqianhui/y700-elden/versions/send-log.tsv（dry-run，--write 才落盘）
+  + 2026-12-08T00:39:32Z  aw86927-v5-prep-20261207  keys=163.com,devicetree@vger.kernel.org,family:aw86927,gmail.com,kernel.org,linux-input@vger.kernel.org,linux-kernel@vger.kernel.org,oss.qualcomm.com  n_msg=7
+  + 2026-12-06T14:04:40Z  elden-dts-v10-delta-20261205  keys=devicetree@vger.kernel.org,family:elden-dts,kernel.org,linux-arm-msm@vger.kernel.org,linux-kernel@vger.kernel.org  n_msg=2
+$ python3 scripts/send-rate.py --check --from-send-sh 
+send-rate: 没有收件人可判（给 --to/--cc 或 --from-send-sh）
+[warn] G8 rc=2（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 5a967ef99c3e3422ea260f851a9d9e2870bc7819dab847cfe05bd66e39fa76f9
+PREFLIGHT_OK wcn7861-bt-v5-20261208 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/wcn7861-bt-v5-20261208-20261209T034456Z.txt 20261209T034456Z 5a967ef99c3e3422ea260f851a9d9e2870bc7819dab847cfe05bd66e39fa76f9
