@@ -1,6 +1,7 @@
 # pipewire-sbc-channel-mode-20261209 — 上游化立项备料（T112）
 
-**状态：备料完成，未外发。** 不 POST、不开 MR、不发邮件。
+**状态（2026-12-09）：用户已放行「可以投」，但 API 实投被反垃圾拦** —— `POST /projects/pipewire%2Fpipewire/issues` = **HTTP 409 `needs_captcha_response`（spam_log_id 58022）**，需网页 reCAPTCHA。
+⇒ 改由用户在浏览器一键发（`TASKS/HUMAN.md` H29）：标题 = `issue-draft.md` 首行去 `# `，正文 = 其余全文（含 AI 披露行）。发完把 iid/URL 记回本文件与 `TASKS/next/T112.md`。
 
 ## 内容
 - `issue-draft.md` — 拟提交到 gitlab.freedesktop.org/pipewire/pipewire 的新 issue 草稿（正文不含机型名，型号只在 evidence 附录）。

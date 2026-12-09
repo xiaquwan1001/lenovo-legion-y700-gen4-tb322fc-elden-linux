@@ -27,6 +27,8 @@
 | **H26** | **要不要开 `phoc!829` 这条线**：`phoc#125`（back 手势）维护者 2026-11-28 明确指向「不是 phoc 代码，而是 toolkit/protocol 集成，见我给 `!829` 的意见，你去捡起来最好了」⇒ 这是新的工作面（协议层 + toolkit 消费端），不是补几行 phoc | 已有底料：`patches/upstream/wayland-navigation-intent-20261129/xdg-nav-v1.xml`（RFC 草案，scanner 三连绿）+ `0001-phoc-xdg-nav-v1-server-prototype.patch` + `demo/mininav.c`（实编通过） | 你裁「开 / 不开」；开的话我按 `!829` 的意见逐条对表出件（不外发） | `TASKS/next/T35.md`、`TASKS/next/T85.md` |
 
 
+| **H29** | **pipewire 新 issue：请在浏览器点一次 Create**（API 被反垃圾拦，`409 needs_captcha_response`）：`gitlab.freedesktop.org/pipewire/pipewire` → New issue | 标题 = `patches-userland/pipewire-sbc-channel-mode-20261209/issue-draft.md` 首行去 `# `；正文 = 其余全文（含 AI 披露行，已按 upstream-pr-etiquette 写：短文、无机型名、可复现空口证据、根因文件:行、提案与被否退路） | 你创建后我回读 iid/URL 记进 `TASKS/next/T112.md` 与本目录 README；若你想改措辞直接改 issue-draft.md | `reports/bt-a2dp-sbc-r69c-20261209.md`、`TASKS/next/T112.md` |
+
 ## B. 真手指 / 现场目视类（设备在机时一次做完，顺序我排）
 
 | # | 动作 | 用时 | 判据 | 指针 |

@@ -361,3 +361,5 @@ aw86927-v5-prep-20261207	20261209015542.2776979-1-xiaqinghuan@mail.ustc.edu.cn	b
 linux-firmware-sm8750-tplg-20261208	20261208003938.641444-7-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=input aw86927 stop playback over suspend close and shutdown）	2026-12-09
 linux-firmware-sm8750-tplg-20261208	179678663006.2882865.11928220831810406634@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=bluetooth hci qca add wcn7861）	2026-12-09
 wcn7861-bt-v2-20261205	20261207052222.211349-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=bluetooth dt bindings qcom wcn7850 bt add wcn7861 fallback）	2026-12-09
+elden-dts-v10-delta-20261205	179679625835.4019180.14963105166187788552@mail.ustc.edu.cn	a+b:contains:7	2026-12-09
+wl2868c-v12-20261117	20261107015014.22374-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-09
