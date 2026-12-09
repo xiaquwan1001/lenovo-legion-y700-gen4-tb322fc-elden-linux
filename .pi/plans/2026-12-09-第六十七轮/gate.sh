@@ -52,7 +52,14 @@ lane_b() {
 	echo "== lane b: 通信与外发 =="
 	local rep; rep=$(ls -1 reports/d10-monitor-r67-*.md 2>/dev/null | tail -1)
 	[ -n "$rep" ] && ok "D10 报告：$rep" || bad "缺 reports/d10-monitor-r67-*.md"
-	need_file 'reports/{comm-lane,bot-review}-r67-*.md' || true
+	# 注：compgen -G 不做 brace 展开，多形态 glob 必须分开写（r67 修）
+	local any=0
+	for g in reports/comm-lane-r67-*.md reports/bot-review-r67-*.md; do
+		if compgen -G "$g" >/dev/null 2>&1; then any=1; ok "产物在：$g"; fi
+	done
+	[ "$any" -eq 1 ] || bad "缺 reports/comm-lane-r67-*.md 或 reports/bot-review-r67-*.md"
+	# 门读数可能落在任一 lane b 报告里，逐个查
+	local allrep=(reports/d10-monitor-r67-*.md reports/comm-lane-r67-*.md reports/bot-review-r67-*.md)
 	local sent
 	sent=$(grep -l '2026120900[0-9][0-9]' patches/upstream/wcn7861-bt-v5-20261208/SENT.md 2>/dev/null)
 	if [ -n "$sent" ]; then
@@ -60,7 +67,7 @@ lane_b() {
 		need_grep "patches/upstream/wcn7861-bt-v5-20261208/SENT.md" '<2026120900[0-9]{6}\.[0-9]+' 'MID 已在 SENT 记账'
 	else
 		# 未发必须带门的原始读数（failed-closed 也算诚实）
-		if [ -n "$rep" ] && grep -Eq '未发|NOT SENT|频门.*rc=1' "$rep"; then
+		if grep -Eqs '未发|NOT SENT|频门.*rc=1' "${allrep[@]}"; then
 			ok "B19 未发但报告给了门读数（诚实失败）"
 		else bad "B19 既无发送记录也无门读数"; fi
 	fi
