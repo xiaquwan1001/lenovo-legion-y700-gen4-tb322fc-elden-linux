@@ -81,5 +81,29 @@ scp <dev>:/tmp/ab-*.log ./
 2. **P40 Pro 的 NM profile PSK 是错的**（`WPA: 4-Way Handshake failed - pre-shared key may be incorrect`
    → `SSID-TEMP-DISABLED reason=WRONG_KEY`）⇒ 修好之前 §5 的 B/C 判据无法采数。
 
-另：`fastboot boot` 起的核照旧首探测 `mhi: -110`，需要用户态重绑（`ath12k-rescan.service` 在实验核上没成功，
-手工 `echo 0000:01:00.0 > /sys/bus/pci/drivers/ath12k_wifi7_pci/bind` 1–2 次即成功）。
+另：`fastboot boot` 起的核照旧首探测 `mhi: -110`，需要用户态重绑。
+**r67 更正（vk202 实测，见 `reports/ath12k-vht-ab-r67-20261209.md` §2）**：`ath12k-rescan.service`
+被 `After=multi-user.target` 串在 `elden-sensorproxy-sync`（`TimeoutStartSec=240`）后面，
+`fastboot boot` 上 SSC 加速度计不出流 ⇒ sync 跑满 240 s 超时 ⇒ multi-user +240 s 才完成 ⇒
+rescan 实际在 **+4 min** 才跑（vk202 本轮成功）。r66 vk201 的「连续两轮失败」= 在 +4 min 前就判负手工 bind。
+⇒ 实验核上机后**至少等 5 min**再判 rescan 死活，或直接手工 bind。
+
+## P40 窗口判据（r67 立，三行；窗口 = 用户告知的 P40 Pro 热点可用时段）
+
+前置（一次性，主机侧；口令明文只在 `~/.config/elden/p40-hotspot.psk`，仓库零明文）：
+
+```sh
+# 修 NM profile 的 PSK（r66 因 WRONG_KEY 连 4-way 都没过）：
+PSK=$(cat ~/.config/elden/p40-hotspot.psk)   # 0600，仅主机
+ssh elden-root "nmcli con mod 'P40 Pro' 802-11-wireless-security.psk '$PSK'"
+# 之后才允许设备侧 nmcli con up 'P40 Pro'
+```
+
+| # | 判据（缺一即未达成，不许写「能起能编」充数） | 读法 |
+|---|---|---|
+| 1 | 关联后 vdev 重起以 **VHT** 模式启动：`mode 0x0a`(VHT80)/`0x09`/`0x08` + debug 行 `mac vdev start phymode … the BSS has no HE`（`debug_mask=18`） | `ssh <dev> 'journalctl -k -b \| grep -E "vdev start.*mode 0x0[89a]\|the BSS has no HE"'` |
+| 2 | `reason 2`(BEACON_MISS) 在关联后 **≥60 s** 不出现；`beacon rx` 单调增 | `iw dev wlan0 link` + `journalctl -k -b \| grep -c 'reason 2'` |
+| 3 | DHCP 拿到并保持 ≥60 s（`ping -c 20 <gw>` 丢包 ≤1） | `ip -4 addr show wlan0` |
+
+回归同窗必测：ustcnet 5 GHz HE AP 仍是 `mode 0x1a` 系、tx bitrate HE-MCS（r67 vk202 已预验：344 MBit/s HE-MCS 7、DHCP 正常）。
+状态行：**mode 0x0a 判据 = SKIP-需P40窗口**（r66/r67 两轮均无 P40 窗口，热点被他项占用）。

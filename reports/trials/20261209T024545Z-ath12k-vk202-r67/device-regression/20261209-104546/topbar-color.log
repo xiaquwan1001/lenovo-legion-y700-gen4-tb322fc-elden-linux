@@ -1,0 +1,7 @@
+[lock] acquired（1 pid=769300）
+failed to create display
+device-ctl: 远端 grim 取帧失败（屏可能已熄：#464 DPMS Off；先 scripts/wake-screen.sh 或 device-ctl grab 唤醒）
+[lock] acquired（1 pid=769319）
+failed to create display
+device-ctl: 远端 grim 取帧失败（屏可能已熄：#464 DPMS Off；先 scripts/wake-screen.sh 或 device-ctl grab 唤醒）
+--> [FAIL] (2400,20) 既非无窗态 (6,73,93) 也非有窗态 (0,0,0)（tol=16 · 横屏）· device-ctl: 远端 grim 取帧失败（屏可能已熄：#464 DPMS Off；先 scripts/wake-screen.sh 或 device-ctl grab 唤醒）

@@ -1,0 +1,3 @@
+[lock] acquired（1 pid=769112）
+ssh up（0s，root@192.168.7.1）
+--> [PASS] ssh up（0s，root@192.168.7.1）

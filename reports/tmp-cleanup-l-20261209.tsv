@@ -1,0 +1,1897 @@
+path	du_bytes	verdict	reason
+/tmp/trixie-sysroot	2693350363	kept	kept-toolchain: arm64 交叉编译 sysroot（789 包闭包，patches-userland/zh-ime-rime-20261123/{BUILD.md:36,sound/README.md:43} 仍把它当现行路径）⇒ 不是可弃中间产物；位置违 AGENT-OPS §3 tree-lease 条，见回执
+/tmp/t82v-wt	1642928101	deleted	rm-rebuildable-git-archive: `git -C …/pristine-7.3.6 archive a6726a2de | tar -x -C /tmp/t82v-wt`（原命令仍在 reports/t82-d28d29-verify-20261202.md:21）；无 .git、48h 内零写入、零非-md 引用；cat-file 判据不适用于非 git 目录，改用『报告留了原样重建命令』
+/tmp/up-pristine-736	1642543995	kept	kept-other-lane-domain: ath12k VHT 线参照树（HEAD 41f5cbb1b03b:OK、dirty=0、对象库在 pristine-7.3.6），r65/r66 报告与 scripts/pre-poweroff-snapshot.sh:58 仍引用；lane a 本轮同域作业 ⇒ 不在本轮删
+/tmp/t82-stylecheck	1642543945	kept	kept-cat-file-fail: linked worktree 的 gitdir 指向已删的 /tmp/bdfk-check/.git/worktrees/t82-stylecheck ⇒ `rev-parse HEAD` UNRESOLVED，命中停手条件（cat-file -e 不通过一律留）。1.64 GB 待 L0 决
+/tmp/vendor_a.img	1537212416	kept	kept-unreproducible: super.img 提取出的 vendor 分区镜像（1.54 GB），全盘 maxdepth3 未找到 super.img 原件；out/vendor-extract-20261127 只剩 1.5 MB 配置 ⇒ 删了要回设备重导
+/tmp/droidloom-59	1485419600	kept	kept-unjudged: md=9 nmd=1 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/dl49	1449846466	deleted	rm-unpack-dup: 目录根有 .PKGINFO/.MTREE/.BUILDINFO + usr/ = droidloom-image 0.49 包的解包件；压缩件同型（dl-image-*.tar.zst）仍在盘上 ⇒ 可重解
+/tmp/droidloom-55	1264353617	deleted	rm-unpack-dup: 55 版物料目录（image=1 198 596 118 B 与 /tmp/img55 同尺寸）；已被 57/58/59/61 取代，压缩件 dl-image-55.tar.zst + dl-rt-55.tar.zst 保留；脚本默认值 scripts/droidloom-55-upgrade.sh 是一次性旧版本
+/tmp/img55	1198596118	deleted	rm-unpack-dup: 同上，55 版解包件（.PKGINFO+usr，1 198 596 118 B）；与 /tmp/droidloom-55/image 同尺寸，压缩原件 /tmp/dl-image-55.tar.zst（67 MB）保留
+/tmp/r24	942821505	kept	kept-evidence-<14d: 4 个 .trace（900 MB），12-05（4 天）设备 trace，未过期
+/tmp/dl52build	812249051	kept	kept-unique-source-delta: 与 ~/dl-droidloom-52/droidloom（**无 .git**）比有 6 个源文件不同（main.rs/text_input.rs/development*.rs/dhcp_responder.rs）⇒ 唯一改动无处可复原，见回执请 L0 先落 patches-userland/
+/tmp/dl0004	812248656	kept	kept-unique-source-delta: 同上（5 个源文件差异，md=0）
+/tmp/dis_va.txt	719482677	deleted	rm-derived-dump: 反汇编文本（719 482 677 B），零引用，可用 objdump 从同一 .so 重出
+/tmp/apk-base-347	568181114	kept	kept-uncertain-attribution: 6 个 APK 成品（含 347 版），零引用但是否可由现有流水线重出无法证明；今天另有 lane 在做 350 版
+/tmp/s4-android-build	547635229	deleted	rm-buildart: CACHEDIR.TAG 在 = cargo CARGO_TARGET_DIR，重编即生成
+/tmp/esp-full.bin	536870912	kept	kept-unreproducible: 设备 ESP 分块 cat 出来的镜像（reports/bl-stuck-20261116.md:37），源分块已不在 /tmp
+/tmp/gopeed-flutter3	503723437	kept	kept-source-tree: 含源码 + .dart_tool 的 flutter 工作副本（非纯产物），12-06
+/tmp/gh-init	488270276	deleted	rm-buildart: GRADLE_USER_HOME 形态（caches/ daemon/ native/ init.d/）= gradle 依赖缓存，重跑自动重下
+/tmp/se	488114091	deleted	rm-buildart: SETools 1.2.3 的 pip/venv 解包（SETools/ *.dist-info/ __pycache__/ _cffi_backend*.so），pip 重装即回
+/tmp/c4drop	481590053	kept	kept-evidence-<14d: 11-29 前后对照 bin/log/png，报告级证据，未到 14 天线
+/tmp/dl5758	474682146	kept	kept-unjudged: md=2 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/paseo19.apk	383932366	kept	kept-unjudged: md=0 nmd=0 m=12-03
+/tmp/kbuild-base-g5	368844971	deleted	rm-buildart: 内核构建输出目录；引用只出现在 archive/topics/patches-upstream/dwc3-v10-20261120/runs/*.log（历史取证），非活脚本
+/tmp/kbuild-v10-g2	368409013	deleted	rm-buildart: 同上（runs/G3-W1-build.log 等 4 个归档日志命中）
+/tmp/erofs49	342770657	deleted	rm-unpack-dup: erofs 镜像解包根（apex/bin/bootstrap-apex/bugreports）= 49 版镜像展开件，可由镜像重解
+/tmp/t86c	331323695	kept	kept-evidence-<14d: t86 线 chk/chk2…/bid 试验目录（12-03，6 天），同族 t86b 被 24 篇报告引用
+/tmp/debx	315174103	kept	kept-unjudged: md=2 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/appsec-dex	310953796	kept	kept-contains-notes: 顶层 FINDINGS.md（自撰取证笔记，md=0 引用 ⇒ 正文未入库），归属不明
+/tmp/dl52b1	299443085	kept	kept-unique-source-delta: 同上（5 个源文件差异）
+/tmp/dl52chk	299441014	kept	kept-unique-source-delta: 同上（5 个源文件差异）
+/tmp/r454base0	293576115	deleted	rm-worktree: linked worktree（gitdir=~/lobcorp-remake-rs/.git/worktrees/r454base0），cat-file -e 0e4f1bb3b961^{commit} OK、dirty=0、对象库在主仓 ⇒ `git -C ~/lobcorp-remake-rs worktree add --detach /tmp/r454base0 0e4f1bb3b961` 复原；唯一非-md 引用是本轮自己的 reports/tmp-cleanup-k-20261208.tsv
+/tmp/ncm-cold-before	271707536	kept	kept-evidence: 11-19 NCM 冷启动抓包/计时证据，报告引用 4 处
+/tmp/verify-delalloc2.bin	268435456	deleted	rm-fixture: /dev/urandom 填充的 delalloc 试验块（非零数据、零引用），dd 一条命令可重出
+/tmp/frv	263966097	deleted	rm-buildart-bootimage: bd/ bd.cpio rt/ rt.cpio = boot 镜像拆包/回包中间件，脚本可重出
+/tmp/ncm-cold-after	262382004	kept	kept-evidence: 同上，报告引用 3 处
+/tmp/p9head	247965773	kept	kept-repo-snapshot-drift: lobcorp-remake-rs 的无 .git 快照，与工作树差 1208 处 ⇒ 无法证明内容都在对象库里
+/tmp/basechk	241208869	kept	kept-repo-snapshot-drift: a/ b 两份快照，各含仓库里没有的 assets/download-state.json
+/tmp/ltsdeb	237195369	deleted	rm-unpack-dup: 内核模块 deb 解包（boot/lib/usr）；同内容压缩件 /tmp/lts72-modules.tar.gz、/tmp/lts72-dsc-modules.tar.gz 保留
+/tmp/t101-verify-old	237195369	deleted	rm-unpack-dup: 与 /tmp/ltsdeb 同字节数（237 195 369）的第二次解包，boot/lib/usr 同构
+/tmp/appsec-root	235912334	kept	kept-contains-notes: 同上（FINDINGS.md，md=2 只引用目录不引用笔记全文）
+/tmp/appsec-so	235855660	kept	kept-contains-notes: 同上
+/tmp/audit-logs	227494754	kept	kept-evidence: 462 个按日设备日志 tar（11-12 起），取证类不可重出
+/tmp/pi-hub-ui-r2	220174586	kept	kept-evidence-<14d: 12-04 UI 截图序列（78 项）
+/tmp/sidx	218758257	kept	kept-evidence-<14d: apt 仓库 Packages/Sources 索引快照（11-29），10 天未到线
+/tmp/cv5lib	196697819	deleted	rm-buildart: python site-packages 解包（cv2/numpy/numpy.libs + dist-info），pip 重装即回
+/tmp/r355base	187550151	kept	kept-repo-snapshot-drift: 同上（差 1316 处）
+/tmp/rd	158033506	deleted	rm-buildart-bootimage: bootx/kernel/ramdisk.cpio/ramdisk.gz/recx = boot 镜像拼装中间件
+/tmp/atl-d2-debs	151424636	kept	kept-unjudged: md=0 nmd=2 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/dlcap	151424636	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/s2-index.pkl	145478444	deleted	rm-derived-dump: pickle 索引（img_len 直方图类），11-17 生成、零引用、脚本可重建
+/tmp/spd-ustc.tar.xz	142995456	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/g950.zip	140319124	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/droidloom-57	131274608	deleted	rm-unpack-dup: 57 版物料目录，压缩件仍在 /tmp/dl5758/droidloom-{image,runtime}-0.1.0-57-*.pkg.tar.zst ⇒ 可重解
+/tmp/ramoops-ab	130814387	kept	kept-unreproducible: 设备 ramoops/pstore 取证件（11-16），不可重出
+/tmp/t86b	124660015	kept	kept-unjudged: md=24 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/drvq	124541811	kept	kept-unjudged: md=17 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/chk-boot	120274763	deleted	rm-buildart: b.gz/k.bin/k.gz = 内核镜像对照件，build-kernel.sh 可重出；零引用
+/tmp/rt2	120000352	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/dtbinst-dst-1	118685441	deleted	rm-buildart-dtb-dup: 11-29 dtb-installer 试验的 15 份同内容副本之一（首 3 文件前 8 MiB md5 一致：2865fd8b2106/4a24809882e8/2d3169d29594），内容 = 构建出的 .dtb 树，零引用
+/tmp/dtbinst-dst-2	118685441	deleted	rm-buildart-dtb-dup: 11-29 dtb-installer 试验的 15 份同内容副本之一（首 3 文件前 8 MiB md5 一致：2865fd8b2106/4a24809882e8/2d3169d29594），内容 = 构建出的 .dtb 树，零引用
+/tmp/dtbinst-dst-5	118685441	deleted	rm-buildart-dtb-dup: 11-29 dtb-installer 试验的 15 份同内容副本之一（首 3 文件前 8 MiB md5 一致：2865fd8b2106/4a24809882e8/2d3169d29594），内容 = 构建出的 .dtb 树，零引用
+/tmp/dtbinst-dst-6	118685441	deleted	rm-buildart-dtb-dup: 11-29 dtb-installer 试验的 15 份同内容副本之一（首 3 文件前 8 MiB md5 一致：2865fd8b2106/4a24809882e8/2d3169d29594），内容 = 构建出的 .dtb 树，零引用
+/tmp/dtbinst-fixed-1	118685441	deleted	rm-buildart-dtb-dup: 同上 15 份同内容副本之一（首 3 文件前 8 MiB md5 一致），零引用
+/tmp/dtbinst-fixed-2	118685441	deleted	rm-buildart-dtb-dup: 同上 15 份同内容副本之一（首 3 文件前 8 MiB md5 一致），零引用
+/tmp/dtbinst-fixed-3	118685441	deleted	rm-buildart-dtb-dup: 同上 15 份同内容副本之一（首 3 文件前 8 MiB md5 一致），零引用
+/tmp/dtbinst-fixed-4	118685441	deleted	rm-buildart-dtb-dup: 同上 15 份同内容副本之一（首 3 文件前 8 MiB md5 一致），零引用
+/tmp/dtbinst-fixed-5	118685441	deleted	rm-buildart-dtb-dup: 同上 15 份同内容副本之一（首 3 文件前 8 MiB md5 一致），零引用
+/tmp/dtbinst-fixed-6	118685441	deleted	rm-buildart-dtb-dup: 同上 15 份同内容副本之一（首 3 文件前 8 MiB md5 一致），零引用
+/tmp/dtbinst-fixed-7	118685441	deleted	rm-buildart-dtb-dup: 同上 15 份同内容副本之一（首 3 文件前 8 MiB md5 一致），零引用
+/tmp/dtbinst-fixed-8	118685441	deleted	rm-buildart-dtb-dup: 同上 15 份同内容副本之一（首 3 文件前 8 MiB md5 一致），零引用
+/tmp/dtbinst-fixed-j1-1	118685441	deleted	rm-buildart-dtb-dup: 同上 15 份同内容副本之一（首 3 文件前 8 MiB md5 一致），零引用
+/tmp/dtbinst-fixed-j1-2	118685441	deleted	rm-buildart-dtb-dup: 同上 15 份同内容副本之一（首 3 文件前 8 MiB md5 一致），零引用
+/tmp/dtbinst-fixed-j1-3	118685441	deleted	rm-buildart-dtb-dup: 同上 15 份同内容副本之一（首 3 文件前 8 MiB md5 一致），零引用
+/tmp/lt-c2.jsonl	116543690	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/pristine	116262424	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 AGENTS.md），无法证明内容都在别处 ⇒ 默认留
+/tmp/tests-backup-r210	111642219	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/scp59	99391260	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pall	99094908	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 pyproject.toml），无法证明内容都在别处 ⇒ 默认留
+/tmp/route-c-breakthrough	97801595	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/scp57	96000356	kept	kept-unjudged: md=1 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/l1c	95779188	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/p8c	95779188	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/e-ui-check	94137163	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 .pi），无法证明内容都在别处 ⇒ 默认留
+/tmp/dtcon	93113616	kept	kept-unjudged: md=18 nmd=1 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r24-l0-probe3	91800115	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r24-l0-probe	91123587	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/sbx-probe3	88564886	deleted	rm-buildart: 含 CACHEDIR.TAG = 构建缓存目录
+/tmp/r24-l0-probe2	88433403	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/wt30-vendor-dirty.patch	88368966	kept	kept-unjudged: md=0 nmd=0 m=11-30
+/tmp/boot-elden-vk199-crashkernel-nottygs.img	85848064	kept	kept-unjudged: md=0 nmd=0 m=12-01
+/tmp/d23-repro.img	85848064	kept	kept-unjudged: md=0 nmd=0 m=12-01
+/tmp/k-unp	85835660	kept	kept-unjudged: md=14 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/unp-pm	85835660	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/replay7215-mods	85818155	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/v2-new.img	85815296	kept	kept-unjudged: md=2 nmd=0 m=11-20
+/tmp/lts72-ko2	85780027	deleted	rm-unpack-dup: 同上第二轮
+/tmp/lts72-ko	85774043	deleted	rm-unpack-dup: 只含 lib/（模块解包），压缩原件 /tmp/lts72-modules.tar.gz 在
+/tmp/boot-elden.pre-t82-preserve-mask.img	85544960	kept	kept-unjudged: md=0 nmd=0 m=12-03
+/tmp/t101-step1.img	85536768	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/phosh059-b	85189015	kept	kept-unjudged: md=3 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/phosh-main-env	83082421	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/sbx-probe	83072730	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/base-q8_0.bin	81768585	kept	kept-unjudged: md=0 nmd=0 m=11-30
+/tmp/ncmm	78756974	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r369_flowtest	77131626	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/retention-du2	75497472	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/gopeed-api	74472344	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/els-Image	72626188	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/els-Image2	72626188	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/p40-Image	72626188	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/dl61	68519616	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/dl-image-55.tar.zst	67582649	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/ff-p1-3686409	66970410	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/route-b-re	66846880	kept	kept-contains-notes: 目录根有自撰 FINDINGS/NOTES/PLAN/audit 文本
+/tmp/ff-cold-1674052	66305435	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/ff-cold-1816978	66200679	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/ff-coldshot-1827186	66172157	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/ff-coldshot-1825363	66149138	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/ff-p1b-3692363	66122052	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/ff-burst-1832082	66115584	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/ff-cold-1818433	66068657	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/ff-menu-3695702	65953618	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/S.txt	64774812	kept	kept-plain-text-uncited: .txt 常是取证正文，零引用也不删（保守）
+/tmp/t82rd	64748553	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/rd-boot-elden-vk199.img.cpio.gz	64595425	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/vk192-initrd.img	64595425	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/ff-pim-3411072	63385213	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/lts72.Image	63042048	kept	kept-unjudged: md=0 nmd=0 m=12-03
+/tmp/deb-forensic	62891031	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/deb-after	62889083	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pkgcache.bin	61197697	kept	kept-unjudged: md=0 nmd=0 m=12-01
+/tmp/srcpkgcache.bin	61114605	kept	kept-unjudged: md=0 nmd=0 m=12-01
+/tmp/fnt-check	59472406	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/deb	57919765	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/debs	57841537	kept	kept-unjudged: md=2 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/rv426p	54720887	kept	kept-contains-notes: 目录根有自撰 FINDINGS/NOTES/PLAN/audit 文本
+/tmp/r442fake2	54205916	kept	kept-contains-notes: 目录根有自撰 FINDINGS/NOTES/PLAN/audit 文本
+/tmp/ppdeb	53506138	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/v6deb	53506138	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/t101sim	53257303	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/issue-repro-347	50554295	kept	kept-contains-notes: 目录根有自撰 FINDINGS/NOTES/PLAN/audit 文本
+/tmp/issue-repros	50397702	kept	kept-contains-notes: 目录根有自撰 FINDINGS/NOTES/PLAN/audit 文本
+/tmp/issue-repro-refresh	50371964	kept	kept-contains-notes: 目录根有自撰 FINDINGS/NOTES/PLAN/audit 文本
+/tmp/asm_vanilla.il	50232926	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/p118.patch	49659688	kept	kept-unjudged: md=0 nmd=0 m=12-03
+/tmp/fakeroot	48696415	kept	kept-unjudged: md=2 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/d8-art.zip	47886637	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/t106-art2.zip	47886637	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/ppdeb350	47643413	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/c443	47424163	kept	kept-contains-notes: 目录根有自撰 FINDINGS/NOTES/PLAN/audit 文本
+/tmp/rv446	47029709	kept	kept-contains-notes: 目录根有自撰 FINDINGS/NOTES/PLAN/audit 文本
+/tmp/r445rev-truth	47013913	kept	kept-contains-notes: 目录根有自撰 FINDINGS/NOTES/PLAN/audit 文本
+/tmp/r445root	47001316	kept	kept-contains-notes: 目录根有自撰 FINDINGS/NOTES/PLAN/audit 文本
+/tmp/glk-batch	45127478	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/retention-du	43220992	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/systemd-262.2	43043538	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/t108-strace.txt	42737387	kept	kept-unjudged: md=0 nmd=0 m=12-05
+/tmp/lt-append.jsonl	40000360	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/verify2	38601493	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/verify-xcap	38599836	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/stevia-x	38024141	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 meson.build），无法证明内容都在别处 ⇒ 默认留
+/tmp/rv-b	38013293	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 meson.build），无法证明内容都在别处 ⇒ 默认留
+/tmp/tsprobe	37340026	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/e50.zip	36620282	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/pi-hub-ui-r11-v3	35680383	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/rt55	34566579	kept	kept-unjudged: md=2 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/dl52rt	34164597	kept	kept-unjudged: md=2 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/v4gate	34004157	kept	kept-unjudged: md=6 nmd=10 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/t110deb	33990604	kept	kept-unjudged: md=2 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/e47.zip	33877979	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/fi	33177600	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/laneR379-run1	32620546	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/dtbc	32272420	kept	kept-unjudged: md=5 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/gopeed-flutter2	32219029	kept	kept-contains-notes: 目录根有自撰 FINDINGS/NOTES/PLAN/audit 文本
+/tmp/eas-cap-obj	32125966	kept	kept-unjudged: md=3 nmd=4 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pristine30	32011794	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 AGENTS.md），无法证明内容都在别处 ⇒ 默认留
+/tmp/w740-out	31865569	kept	kept-unjudged: md=1 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pcievd-obj	31129381	kept	kept-unjudged: md=4 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/t82v-obj	30916989	kept	kept-unjudged: md=7 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/b51	30699688	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/art-fr	30283344	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/lt-a3.jsonl	30000200	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/frames	29829939	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/kb-apss-base	29769868	kept	kept-unjudged: md=3 nmd=2 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/kb-apss-dtsonly	29763978	kept	kept-unjudged: md=1 nmd=2 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/kb-apss-patched	29746424	kept	kept-unjudged: md=5 nmd=6 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/schema-v16.json	29204983	kept	kept-unjudged: md=0 nmd=0 m=11-25
+/tmp/schema-v15.json	29204901	kept	kept-unjudged: md=0 nmd=0 m=11-25
+/tmp/stevia-pristine	28901140	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 meson.build），无法证明内容都在别处 ⇒ 默认留
+/tmp/t82send4	28819973	kept	kept-unjudged: md=3 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/atl	28625446	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r428bak	28524588	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/repack	26606479	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/phosh059-destdir	26603016	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/phoshx	26602021	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/vdeb	26602021	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pms-apps-build-cross	26411983	kept	kept-unjudged: md=5 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/base-deb	25705042	kept	kept-unjudged: md=2 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/mesa-cand	24374416	kept	kept-unjudged: md=12 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/libgallium-clean.so	24374208	kept	kept-unjudged: md=1 nmd=0 m=11-29
+/tmp/pms-vers	23696614	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/t82-sound-dtbo	23345628	kept	kept-unjudged: md=1 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/dtbo-x	23344321	kept	kept-unjudged: md=5 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/t82-smr-probe	23133631	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r436pre	22626093	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/t99	22537050	kept	kept-unjudged: md=3 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/t82v	22517667	kept	kept-unjudged: md=11 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r444	22467384	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/t82-0001-unpack	21450035	kept	kept-unjudged: md=2 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/counters.png	21435591	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/t82.k.gz	21085753	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/vk192-Image	21053516	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/t83-bdf	20792554	kept	kept-unjudged: md=1 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pms-apps	20521028	kept	kept-nested-git: 2-3 层内有 .git（未逐个过 cat-file 判据）
+/tmp/lts72-dsc-modules.tar.gz	20321556	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/lts72-sm8750-modules.tar.gz	20319804	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/lts72-modules.tar.gz	20175848	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/grub-patch	20124233	kept	kept-unjudged: md=0 nmd=1 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/grubsrc	20122173	kept	kept-unjudged: md=2 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/phoc059-abi21-build	20054817	kept	kept-unjudged: md=12 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/gsd49-b	19997429	kept	kept-unjudged: md=7 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pi-hub-ui-r6	19271029	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pdfsplit	18865836	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/phoc059-build	18486722	kept	kept-unjudged: md=2 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/dwt	18169282	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/src	17411436	kept	kept-unjudged: md=6 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r56_cargo_final.log	17101802	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/piliplus_v7.deb	16920632	kept	kept-unjudged: md=0 nmd=0 m=11-30
+/tmp/piliplus_arm64_v4.deb	16919550	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/payloadbak	16646144	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/headchk	16261616	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/teedump-selftest	16225407	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/psub-main-check	16159522	kept	kept-dirty-tree: linked-wt dirty=4（含未提交改动不删）
+/tmp/dl54-pin-test	15890569	deleted	rm-buildart: 含 CACHEDIR.TAG = 构建缓存目录
+/tmp/gnome-settings-daemon-49.1	15346935	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 meson.build），无法证明内容都在别处 ⇒ 默认留
+/tmp/sel	15202888	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/a3.out	15144082	kept	kept-unjudged: md=0 nmd=0 m=12-01
+/tmp/art-f350	15144082	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/Packages.gz	15021209	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/P.gz	15021209	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/ncm-head.tar	14643200	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/pi-hub-ui-r10	14268576	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/unr22	14213784	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/ncm-head	13845039	kept	kept-contains-notes: 目录根有自撰 FINDINGS/NOTES/PLAN/audit 文本
+/tmp/r431rv_bak	13618757	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/l1-idx.pkl	13518509	kept	kept-unjudged: md=0 nmd=0 m=11-30
+/tmp/piliplus_v8.deb	13402112	kept	kept-unjudged: md=0 nmd=0 m=11-30
+/tmp/clk.wav	13107244	kept	kept-unjudged: md=0 nmd=0 m=12-05
+/tmp/minincm_0.46.1_arm64.deb	12955280	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/shot-test	12465246	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/ffprof	12251226	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/sid-sources.xz	12204952	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/redirect1	11887847	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/auth-simple	11402545	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/certcheck	11366522	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pi-hub-android-v0.2.0-release.apk	11366518	kept	kept-unjudged: md=0 nmd=0 m=12-05
+/tmp/pi-hub-android-v0.3.1-release.apk	11366518	kept	kept-unjudged: md=0 nmd=0 m=12-05
+/tmp/ci-apk-v040	11333372	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/dl-rt-55.tar.zst	11259348	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/_day24.mixed	11186700	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/jtest	10813452	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/tri-sources.xz	10538456	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/fid	10485760	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/r430rv	10278412	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/dtbinst-dst-4	9993737	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/det-copy.onnx	9929594	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/det_direct.onnx	9929594	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/gesture-apk-flows-selftest.JsSeSC	9865540	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/bundle-phoc-ime	9855506	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/deploy_nodes_gen.json	9831463	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/P.xz	9614192	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/gesture-apk-flows-selftest.tolQKU	9571679	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r337	9190153	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/rv-b2	9136885	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r37	8977710	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/gsdrep	8970548	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/g	8968166	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/phoc-0003-clean	8906456	kept	kept-unjudged: md=0 nmd=0 m=11-29
+/tmp/phoc-deployed	8906384	kept	kept-unjudged: md=0 nmd=0 m=11-29
+/tmp/n2-panel-out	8873034	kept	kept-unjudged: md=11 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/phoc-diag	8846920	kept	kept-unjudged: md=0 nmd=0 m=11-29
+/tmp/vendor_ramdisk.bin	8633118	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/r423neg	8419588	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/_atp-arch	8383821	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/gate-r423-b2-slotstates.json	8298512	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/h-study	8290254	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/batch.dis	8245645	kept	kept-unjudged: md=0 nmd=0 m=12-03
+/tmp/atl.tgz	8226746	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/r444rv	8194064	kept	kept-contains-notes: 目录根有自撰 FINDINGS/NOTES/PLAN/audit 文本
+/tmp/dis.txt	8154712	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/r311anim	8111460	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/fl	7880390	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/ph046	7756248	kept	kept-unjudged: md=32 nmd=1 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/phosh58	7691342	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/g.part	7680000	kept	kept-unjudged: md=0 nmd=0 m=12-05
+/tmp/p2.cil	7589049	kept	kept-unjudged: md=0 nmd=0 m=12-01
+/tmp/policy.cil	7589049	kept	kept-unjudged: md=0 nmd=0 m=12-01
+/tmp/r435claim-tools	7500968	kept	kept-contains-notes: 目录根有自撰 FINDINGS/NOTES/PLAN/audit 文本
+/tmp/deploy_probe.json	7437618	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/fbd-lane-g	7383916	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 AGENTS.md），无法证明内容都在别处 ⇒ 默认留
+/tmp/sid-debs	7382528	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/aria-img.log	7330583	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/dis-b2.txt	7266229	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/pi-hub-web-r10	6559320	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/glkbak2	6545482	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/t79	6417467	kept	kept-contains-notes: 目录根有自撰 FINDINGS/NOTES/PLAN/audit 文本
+/tmp/t.pdf	6401467	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/f2neg	6359412	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 .pi），无法证明内容都在别处 ⇒ 默认留
+/tmp/f2copy	6359038	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 .pi），无法证明内容都在别处 ⇒ 默认留
+/tmp/l3copy	6339260	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 .pi），无法证明内容都在别处 ⇒ 默认留
+/tmp/r203l	6004676	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/libcamera-src	5905773	kept	kept-unjudged: md=1 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/vivo_tomb2.txt	5877949	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/ktlstage	5874090	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/s2-baseline-analyze.log	5797235	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/chunks	5689137	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/r26-mc	5676801	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/shots	5611080	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/t29	5518879	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/dbg.wav	5439532	kept	kept-unjudged: md=0 nmd=0 m=12-05
+/tmp/retention-check	5420230	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/phoc-fresh-check	5414254	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pi-hub-ui-r11	5391232	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/b18-lcchk	5139605	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/cfart	5135512	kept	kept-unjudged: md=1 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/lc-pristine	5134829	kept	kept-unjudged: md=1 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/lobSurvey	5129704	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pi-hub-ui-r7	5089876	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/jieba_dict.txt	5071852	kept	kept-unjudged: md=2 nmd=2 m=11-21
+/tmp/r369_offline	5021089	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/atl-ab-copy	4942941	kept	kept-unjudged: md=1 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/atl-ab-old-1	4931996	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/atl-env-new	4929114	kept	kept-unjudged: md=1 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/atl-ab-old-2	4929091	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/atl-env-old	4922900	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/clean	4891081	kept	kept-unjudged: md=16 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/edit	4843428	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/p59c	4842195	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/p59v	4842195	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/rv427	4724449	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/lf2-test	4711847	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/pi-hub-ui-lw	4703761	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/repro	4639899	deleted	rm-buildart: 含 CACHEDIR.TAG = 构建缓存目录
+/tmp/lm	4634432	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/kb-battmgr-for-next	4595621	kept	kept-unjudged: md=7 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/init_boot_ramdisk.cpio	4537344	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/tinycrate	4537232	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/r36	4463611	kept	kept-unjudged: md=1 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pb2	4457001	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/patchgen	4441464	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/game.asm	4414729	kept	kept-unjudged: md=0 nmd=0 m=12-05
+/tmp/nav3.png	4404216	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/v2-story.png	4401976	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/dl61src.tar.gz	4319269	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/v2-lobby.png	4264007	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/langtest-probe-bilingual.png	4263903	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/langtest-llc-lobby.png	4262087	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/pi-hub-ui-r9	4225778	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/final-state.png	4220576	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/langtest-llc-full.png	4216436	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/langtest-probe-mainui.png	4214018	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/psub-harness	4150503	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/dl-src-55.tar.gz	4148814	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/rt292	4115545	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/phoc-ime-bundle.tgz	4099229	kept	kept-unjudged: md=0 nmd=0 m=11-29
+/tmp/lt-r3.jsonl	4081308	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/ego_bak.json	4053407	kept	kept-unjudged: md=0 nmd=0 m=12-01
+/tmp/rp-team2.png	4012683	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/rp-team.png	4012282	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/stevia-meson	3977753	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 meson.build），无法证明内容都在别处 ⇒ 默认留
+/tmp/cdsp.mbn	3920296	kept	kept-unjudged: md=0 nmd=0 m=11-27
+/tmp/wv	3892550	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/rot_portrait.png	3878881	kept	kept-unjudged: md=0 nmd=0 m=11-30
+/tmp/t101log	3868640	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/mm-arm	3854067	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/t101cfg	3843759	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/human-scan	3792938	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/t55work	3780428	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/nav1.png	3751091	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/osk-build-sound	3738242	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/osk-build	3734732	kept	kept-unjudged: md=7 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/esc-diagram3.png	3730767	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/entry-2158.png	3725737	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/p5root	3697897	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/creativecenter-v3.index.f4b4925b.js	3661414	kept	kept-unjudged: md=0 nmd=0 m=12-05
+/tmp/v2-after.png	3640433	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/battle-geometry-20261115-200452	3597849	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/nav2.png	3595700	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/t84gen	3575478	kept	kept-unjudged: md=4 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/tutorial-r1	3556050	kept	kept-nested-git: 2-3 层内有 .git（未逐个过 cat-file 判据）
+/tmp/ncm_4.16.0	3489852	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/aux-out2-local	3476919	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pi-hub-ui-audit	3456533	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/hrpcd-g-5aed5eb	3381787	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/sysroot-forensics	3380155	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/t108	3358946	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/vivo_tomb.txt	3352812	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/p046s	3325869	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/pa-ci2.txt	3311339	kept	kept-unjudged: md=0 nmd=0 m=12-01
+/tmp/wlroots-0.20.2	3307072	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/hrpcd-build	3299610	kept	kept-unjudged: md=2 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/nav4.png	3291536	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/recon	3265669	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/hrpcd-build2	3263541	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pwc	3258483	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/stress_1.99.0_1_5.rlib	3227458	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/lm_1.99.1_3.rlib	3220938	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/hrpcd-chk-eaf877c	3208240	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/hrpcd-chk-43636c0	3207150	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/hrpcd-g-be972b8	3205676	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/hrpcd-g-7e5f067	3205025	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/f4.png	3162388	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/botsw-cache-Arv6	3110567	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/dev-ghostlock	3108888	kept	kept-unjudged: md=0 nmd=0 m=11-29
+/tmp/lt-a2.jsonl	3095000	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/hrpcd-f-63d872a	3067448	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/hrpcd-f-620f393	3066731	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/setools-x	3056599	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/brs-c-ZxbJ	3038659	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/vivo_14.png	3001182	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/pi-hub-web-audit	2991520	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r363_crossrun2.json	2968740	kept	kept-unjudged: md=0 nmd=0 m=12-01
+/tmp/t83dl	2964449	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/rd3	2944547	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/laned	2921318	kept	kept-unjudged: md=8 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/claim-check.png	2891913	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/old_page.json	2872895	kept	kept-unjudged: md=0 nmd=0 m=12-03
+/tmp/cn_head.json	2849332	kept	kept-unjudged: md=0 nmd=0 m=12-05
+/tmp/containment_nodes.before.json	2849332	kept	kept-unjudged: md=0 nmd=0 m=12-05
+/tmp/brsweep-cache	2840904	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r437rel_neg	2747353	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/lanec-probe1	2713665	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/lanec-probe-cache	2713665	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/sessidx-probe	2698990	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/brc-full-cache	2697713	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/botsw-cache-1Yyx	2691032	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/binder_region.dis	2686000	kept	kept-unjudged: md=0 nmd=0 m=11-25
+/tmp/agent_nodes.disk.json	2684976	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/agent_nodes_gen.json	2684976	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/agent_nodes_new.json	2684976	kept	kept-unjudged: md=0 nmd=0 m=12-03
+/tmp/an.new	2684976	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/ks-neg	2680710	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/now-0925.png	2677899	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/r331shots	2670531	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/limbus-shot.png	2664427	kept	kept-unjudged: md=0 nmd=0 m=11-29
+/tmp/urc	2664057	kept	kept-unjudged: md=2 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pi-subagents-0.90.0.tgz	2660621	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/obs_sizes.txt	2642996	kept	kept-unjudged: md=0 nmd=0 m=12-03
+/tmp/brc2.V4jH0m	2621177	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/brc-cache-1796259801	2621177	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/t96full	2621177	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/rpt	2607783	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/lm-s1.png	2606484	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/dhlocal	2592620	kept	kept-unjudged: md=1 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/vivo_r0.png	2588336	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/node-compile-cache	2578852	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/media.txt	2538161	kept	kept-unjudged: md=0 nmd=0 m=12-03
+/tmp/vivo_cam2.png	2519217	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/gsd48	2518995	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/glkdiff	2493256	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pw	2480348	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/wx-up	2452080	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/vpu35_p4_s7.mbn	2409160	kept	kept-unjudged: md=0 nmd=0 m=11-27
+/tmp/stevia-059-overlay.prev.tar	2406400	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/t83dev	2404864	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/w2.txt	2381102	kept	kept-unjudged: md=0 nmd=0 m=12-01
+/tmp/rv	2366895	kept	kept-unjudged: md=3 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/stevia-destdir	2343309	kept	kept-unjudged: md=6 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/kirin-gmock-install	2342806	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/ovlx	2342573	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/stevia-old	2342533	kept	kept-unjudged: md=1 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/vivo_r1.png	2333700	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/libcanberra-0.30	2332161	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 configure），无法证明内容都在别处 ⇒ 默认留
+/tmp/negtest	2324587	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/librime-1.13.1.tar.gz	2318336	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/t92base	2306938	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 meson.build），无法证明内容都在别处 ⇒ 默认留
+/tmp/pi-hub-ui	2297618	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r403cold	2280076	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/phosh-osk-stevia	2277160	kept	kept-unjudged: md=1 nmd=0 m=12-03
+/tmp/oskdiag	2273316	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/stevia-bin	2273288	kept	kept-unjudged: md=0 nmd=0 m=11-29
+/tmp/steviaov	2273288	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/rv-baseline-bin	2271664	kept	kept-unjudged: md=3 nmd=0 m=12-03
+/tmp/stevia-binary-BASELINE	2271664	kept	kept-unjudged: md=4 nmd=1 m=12-03
+/tmp/rec3.mkv	2265091	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/peach-board-2.bin	2253964	kept	kept-unjudged: md=2 nmd=0 m=12-01
+/tmp/applytest-b2	2227689	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/applytest-b2p	2227689	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/applytest2	2226032	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/new_agent_generate_alpha.json	2225770	kept	kept-unjudged: md=0 nmd=0 m=11-27
+/tmp/phosh.zip	2224457	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/fl501	2212201	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/laneE-gate-grT0	2210455	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/rpt3	2198594	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/userns_probe2	2140496	kept	kept-unjudged: md=0 nmd=0 m=11-29
+/tmp/userns_probe	2140048	kept	kept-unjudged: md=0 nmd=0 m=11-29
+/tmp/pmtest	2139368	kept	kept-unjudged: md=0 nmd=0 m=11-28
+/tmp/pms-apps-build	2125130	kept	kept-unjudged: md=8 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/dl51chk	2102039	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/t43-pristine	2102039	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/t43-verify	2102039	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/uefisecapp_a.bin	2097152	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/r293	2092843	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/cf.zip	2078218	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/brc	2044149	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/brc2	2044149	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pG	2036212	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/lc	2021954	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/patchtest	2014313	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/be.ll	2007535	kept	kept-unjudged: md=0 nmd=0 m=11-28
+/tmp/pD	2004043	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/lmf	1984149	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/atl-wrap-exp	1955536	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/sndgen	1948540	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/mutlab	1935813	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/dd0	1901040	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/rt3s.2505612	1897285	kept	kept-unjudged: md=0 nmd=0 m=11-29
+/tmp/plat_sepolicy.cil	1891111	kept	kept-unjudged: md=0 nmd=0 m=12-01
+/tmp/r363_crossrun3.json	1882369	kept	kept-unjudged: md=0 nmd=0 m=12-01
+/tmp/r429rv_log_norectmeta.json	1874075	kept	kept-unjudged: md=0 nmd=0 m=12-05
+/tmp/r363_crossrun_extra.json	1873465	kept	kept-unjudged: md=0 nmd=0 m=12-01
+/tmp/lt-small.jsonl	1857000	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/after-back.png	1842551	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/diagram.png	1842551	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/t55-base.2Pt88r	1831069	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 meson.build），无法证明内容都在别处 ⇒ 默认留
+/tmp/t55-base-keep	1831069	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 meson.build），无法证明内容都在别处 ⇒ 默认留
+/tmp/railway-line-overview.png	1824314	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/railway-view2.png	1824314	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/rp-after-enter3.png	1824314	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/dtbinst-dst-x	1809358	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/t10766710.txt	1807861	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/trace_10766710.txt	1807861	kept	kept-unjudged: md=1 nmd=0 m=12-04
+/tmp/trace.txt	1807861	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/trace_clean.txt	1807351	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/dtbinst-dst-3	1782541	kept	kept-unjudged: md=0 nmd=1 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/phoc-patched-stripped	1775896	kept	kept-unjudged: md=0 nmd=0 m=11-29
+/tmp/appsec	1774064	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/diag2-esc.png	1750390	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/glk-diff2	1742960	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/after-confirm.png	1734414	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/diagram3.png	1734414	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/esc-on-diagram.png	1734414	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/railway-page.png	1734414	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/rp2.png	1734414	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/glk-diff	1731901	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/dsh-ref	1715244	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/lt-c1.jsonl	1697530	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/lt-n1.jsonl	1697530	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/forfeit-confirm.png	1681366	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/lg	1669828	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/t.apk.d	1669828	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/gear-win.png	1660421	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/kb-dwc3-v12	1649502	kept	kept-unjudged: md=0 nmd=7 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/kb-dwc3-v11	1649470	kept	kept-unjudged: md=9 nmd=9 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/kb-dwc3-1121	1648979	kept	kept-unjudged: md=8 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/kbuild-dwc3-v10	1648972	kept	kept-unjudged: md=1 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/kbuild-hap-v3	1648965	kept	kept-unjudged: md=2 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/kbuild-amtest	1648755	kept	kept-unjudged: md=2 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/kbuild-dwc3	1648755	kept	kept-unjudged: md=4 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/kbuild-hap	1648748	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/m12-build	1646254	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/osk-0006-after	1639329	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 meson.build），无法证明内容都在别处 ⇒ 默认留
+/tmp/osk-0006-before	1638341	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 meson.build），无法证明内容都在别处 ⇒ 默认留
+/tmp/rw	1628664	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 meson.build），无法证明内容都在别处 ⇒ 默认留
+/tmp/rp-node01.png	1625567	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/vivo_230.png	1620025	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/mailsweep	1617679	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/after-linediagram.png	1612880	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/rp-after-enter2.png	1612880	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/rp-after-enter.png	1612880	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/rp-after-start.png	1612880	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/osk-pristine	1611574	kept	kept-unjudged: md=2 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/headstate	1600426	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/wl11-kbuild	1598006	kept	kept-unjudged: md=4 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/after-disembark.png	1597628	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/iio-patch-20261128	1596972	kept	kept-unjudged: md=1 nmd=4 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r430design	1574965	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/ci-trace	1567108	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r363-del.txt	1562160	kept	kept-unjudged: md=0 nmd=0 m=12-01
+/tmp/demo.ppm	1555215	kept	kept-unjudged: md=0 nmd=0 m=12-05
+/tmp/gles.ppm	1555215	kept	kept-unjudged: md=0 nmd=0 m=12-05
+/tmp/r363-del-all.txt	1548133	kept	kept-unjudged: md=0 nmd=0 m=12-01
+/tmp/r357-e2e	1536566	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/g14a-trace.raw	1530728	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/g14a-trace.log	1530436	kept	kept-unjudged: md=3 nmd=0 m=12-04
+/tmp/dispatch-samples.txt	1515597	kept	kept-plain-text-uncited: .txt 常是取证正文，零引用也不删（保守）
+/tmp/rel	1512027	kept	kept-unjudged: md=1 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/gm031	1508871	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/avd-17.png	1499321	kept	kept-unjudged: md=0 nmd=0 m=11-28
+/tmp/gnome-settings-daemon-49.1.tar.xz	1489824	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/r334frame2	1477591	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pF	1474790	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pV	1474790	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/hrpcd-arm64	1471678	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pA	1462097	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/wlr-check	1455752	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/lockcheck.png	1454189	kept	kept-unjudged: md=0 nmd=0 m=11-30
+/tmp/reg-shot.png	1454141	kept	kept-unjudged: md=2 nmd=0 m=11-30
+/tmp/reg-shot2.png	1453316	kept	kept-unjudged: md=0 nmd=0 m=11-30
+/tmp/client-full.log	1443648	kept	kept-unjudged: md=1 nmd=0 m=11-30
+/tmp/r2	1440181	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r358	1431548	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/t58-x8.wav	1420030	kept	kept-unjudged: md=0 nmd=1 m=11-30
+/tmp/csiphy-base	1408866	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/l1.png	1403482	kept	kept-unjudged: md=0 nmd=0 m=11-30
+/tmp/r295	1402807	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/w3.png	1401916	kept	kept-unjudged: md=0 nmd=0 m=11-30
+/tmp/w4b.png	1401916	kept	kept-unjudged: md=0 nmd=0 m=11-30
+/tmp/rp-gear.png	1398785	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/avd-6.png	1380890	kept	kept-unjudged: md=0 nmd=0 m=11-28
+/tmp/tmux-server-1009717.log	1354905	kept	kept-unjudged: md=0 nmd=0 m=11-25
+/tmp/rpt2	1350516	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/smoke-native	1333273	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/wt	1329004	kept	kept-nested-git: 2-3 层内有 .git（未逐个过 cat-file 判据）
+/tmp/rptdoc	1320934	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/d10r41	1313181	kept	kept-unjudged: md=17 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/atl-dev	1307596	kept	kept-unjudged: md=2 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/l2.png	1305600	kept	kept-unjudged: md=0 nmd=0 m=11-30
+/tmp/basecheck	1299754	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 .pi），无法证明内容都在别处 ⇒ 默认留
+/tmp/wb_sheet.png	1298911	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/wake-a.png	1290626	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/wake-b.png	1290626	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/g5.png	1290300	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/src-backup-pre-uncrust	1289344	kept	kept-repo-snapshot: 目录是项目树/上游源码树（命中 meson.build），无法证明内容都在别处 ⇒ 默认留
+/tmp/agent_nodes_before.json	1289334	kept	kept-unjudged: md=0 nmd=0 m=11-26
+/tmp/_ignore.json	1288192	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/steam_png.txt	1287480	kept	kept-unjudged: md=0 nmd=0 m=12-03
+/tmp/b.897839	1276724	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/vivo-pair	1268781	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/d3.png	1258040	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/bcons	1253569	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r150probe	1251813	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/emu26.png	1250158	kept	kept-unjudged: md=0 nmd=0 m=11-29
+/tmp/pE	1238451	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/phosh_0.59~rc1.orig.tar.xz	1237168	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/grub-build	1236772	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/r451probe_24	1233783	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r451probe	1231858	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r451probe_22	1228837	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/superhead.bin	1228800	kept	kept-unjudged: md=0 nmd=0 m=12-03
+/tmp/r451g_22_24270	1225883	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r451g_21_86	1222423	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r451probe_20	1220693	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r451g_22_3897	1220371	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/emu20.png	1219512	kept	kept-unjudged: md=0 nmd=0 m=11-29
+/tmp/r449_ptr1	1216854	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r452_probe	1216099	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/grim-test.png	1215900	kept	kept-unjudged: md=0 nmd=0 m=11-29
+/tmp/pi-hub-web-r5	1198761	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pi-hub-web-r7	1197779	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/fb	1187654	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pkgtest	1182087	kept	kept-unjudged: md=8 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/stevia-main	1179644	kept	kept-unjudged: md=10 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r451g_23_16489	1174832	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/ignore-me	1172243	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/pw-patches.json	1164881	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/cold_1.png	1163377	kept	kept-unjudged: md=0 nmd=0 m=11-30
+/tmp/m-fullscreen.png	1159542	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/atlprobe-test.wav	1151020	kept	kept-unjudged: md=0 nmd=0 m=12-05
+/tmp/d10r40	1133290	kept	kept-unjudged: md=11 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/atl-opensles-install.Jg09Ed	1131756	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/atl-opensles-install.rZMemf	1131756	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/atl-opensles-install.svnnku	1131756	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/apv	1130496	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pi-hub-web-r9	1130259	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/neg	1129660	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/dpkg-build-lts2.log	1123813	kept	kept-unjudged: md=1 nmd=0 m=11-29
+/tmp/glk-base	1110653	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/glkbase	1110653	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/atl-wrap-syms-after2	1110479	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/lt-r4.jsonl	1108890	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/fixed2.png	1100446	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/cur	1099672	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pB	1099672	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pC	1099672	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/lcnews2.json	1098826	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/glkrepro	1097149	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/vrep2	1097149	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/vrepro	1097149	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/r437cap_recheck.json	1090141	kept	kept-unjudged: md=0 nmd=0 m=12-05
+/tmp/aalc-20261117-170746.log.clean	1089369	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/z0.png	1089316	kept	kept-unjudged: md=0 nmd=0 m=11-30
+/tmp/dpkg-build-lts.log	1087596	kept	kept-unjudged: md=2 nmd=0 m=11-29
+/tmp/r413_probe_armor.json	1087205	kept	kept-unjudged: md=0 nmd=0 m=12-03
+/tmp/old_armor.json	1077183	kept	kept-unjudged: md=0 nmd=0 m=12-03
+/tmp/kotlin-daemon.2026-12-04.16-31-47-197.02.log	1076558	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/arm3.png	1070560	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/r451probe_25	1067956	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/rd-boot-elden-t82-dtsfix-20261203.img.cpio.gz	1067632	kept	kept-compact-original: 压缩件体积小、是同类展开件的复原源 ⇒ 只删展开件
+/tmp/cur2	1062385	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/pb	1062385	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/gx	1062245	deleted	rm-scratch-uncited: 零引用（3212 篇 .md + 8132 个非-md 全扫）+ mtime 早于 2026-11-25 + 无 NOTES/patch + 非 git 树 + 非项目树
+/tmp/rec2.mkv	1058960	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/e4-paste.png	1056090	kept	kept-unjudged: md=0 nmd=0 m=11-29
+/tmp/glk-cur	1055859	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/rev_r450_run	1055259	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/kotlin-daemon.2026-12-04.16-31-47-197.01.log	1054282	kept	kept-unjudged: md=0 nmd=0 m=12-04
+/tmp/kotlin-daemon.2026-12-06.16-48-07-588.02.log	1053727	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/e1-osk-on-wtype.png	1052200	kept	kept-unjudged: md=0 nmd=0 m=11-29
+/tmp/wp-install	1051407	kept	kept-unjudged: md=5 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/ml	1049916	kept	kept-unjudged: md=0 nmd=0 且 mtime 晚于 11-25 ⇒ 归属不明默认留
+/tmp/kotlin-daemon.2026-12-06.16-48-07-588.01.log	1048728	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/kotlin-daemon.2026-12-06.10-10-02-179.01.log	1048706	kept	kept-unjudged: md=0 nmd=0 m=12-06
+/tmp/kotlin-daemon.2026-12-05.09-58-14-424.01.log	1048685	kept	kept-unjudged: md=0 nmd=0 m=12-05
+/tmp/rb28.sent	1048576	kept	kept-unjudged: md=0 nmd=0 m=12-02
+/tmp/zeros-1MiB.bin	1048576	deleted	rm-scratch-uncited: 零引用 + mtime 早于 2026-11-25 + 扩展名非唯一文本类
+/tmp/lyt	974461	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dt	973888	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dt3	973888	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/osk-check	958781	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/base.npy	921728	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/manifest_swap.json	904056	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/g4s12	880565	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/makedumpfile-master	878621	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/glk-v2	865146	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/glk-verify	865146	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/counters2.png	827633	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/f_aw.xml	803678	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sprite_manifest.preR122.json	765253	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/elden-tree-inconfig-backup	759124	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/proot-src	752223	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/l6-v5.log	744154	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/now3-sm.png	740616	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/onfull.png	632333	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ppv	620697	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/cp_f000003-confirm-dialog.png	608094	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dc	558992	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/aop_a.bin	524288	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sh.bin	524288	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/console-e4.txt	524276	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pstore-d1.txt	524276	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pstore-icU.txt	524276	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kb-dwc3-v10sent	520003	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kb-dwc3-base	519795	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/python3-setools_4.6.0-2build3_amd64.deb	509198	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ci-2419.log	500959	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/apply3	494879	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/osk-apply-test2	494306	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/osk-wire	494249	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/osk-haptic-b	480045	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/osk-layout-b	479692	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/htest	479582	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/osk-haptic-a	479582	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/osk-layout-a	479582	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/cmt1.png	434270	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/cmp_stat2.png	401570	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/osk46-base	394345	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/att.pdf	391086	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v11build	365642	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/xblcfg_a.cur	352256	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/i_16763_back.json	350874	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b6-a	349602	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fgtk	340839	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gh_rm_drv.dis	340137	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/g7a-c1.config	331145	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ref1280.png	330795	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v618	323541	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ime-src	313655	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/verify-f.log	296324	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/proto-inc	296312	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/g_92.json	291634	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/verify-batch3c.log	289695	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ours_withplate.png	289626	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lckit-basebin	278016	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gate-flutter.log	270564	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/verifyMain3.log	260143	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/verifyA.log	255729	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/verifyB.log	254483	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gates-lane-d3.log	253062	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ours_noskip.png	251387	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/l6-ft.log	243395	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r-03.png	239443	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/wlp-36.png	236194	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/g7a-probe.pp	231749	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/crop_0261121-124110_f000002.jpg.png	230767	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/t11-run4.log	228872	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pstore-e4.txt	218430	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dmesg-ramoops-0.txt	218330	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ch-new	216644	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ours_gray50.png	213494	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b17	209850	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/old.dts	209431	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/res.txt	205013	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/final-g7a2.dts.solved	203157	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/n2-full.log	203061	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ego_outline_on2.png	203012	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/f_p2.xml	201048	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b6-b	189171	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b6-dwc3-v9	189171	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b6	188534	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kirin-guiqol-shots	187473	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ft.log	186663	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lm-state.jpg	178694	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sub3.json	175835	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sub.json	173663	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/p10-baseline-dart.txt	172504	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lk	163851	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/deploy_on.png	160812	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/places.c	160590	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/restore-good2-20261117_204844	156045	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/q-04.png	153740	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/elden-nodp.dtb	153133	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/config-x86	149969	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/flutter-test2.log	149927	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sex	144508	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rq-3.png	142488	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/classicui-test.png	140738	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/libegl1-x	139840	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/wl2868c.txt	138130	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r-04.png	137565	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/e4_out.txt	134478	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sm-v7.0.dtsi	132691	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rep-5.png	131490	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b18-gen	130937	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/mmdebstrap_1.5.7-3_all.deb	130440	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rebuild_retry1.log	129138	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rep-2.png	121160	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/a2xx-1.h	121032	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/a2xx-2.h	121032	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/a2xx-3.h	121032	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lanec	118477	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/old_master_detail_1280x720.png	105912	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/elden-apt-history.log	100165	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/hexagonrpc-0.3.2	99519	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v11base	98549	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/q3bak	96126	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gl-dj-issues.json	95082	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lm-r10.jpg	89301	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/reports-README-before.md	83447	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/det_b.json	77321	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/p_phoc.json	75900	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ng_core.c	75161	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/un_core.c	75161	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/crop_0261120-104039_f000025.jpg.png	74511	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kotlin-daemon.2026-11-19.06-18-50-279.00.log	74157	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fastrpc.c	73268	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rec2.json	72682	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/librime-piped.link	72616	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/crop_61121-083817-1_f000006.jpg.png	72487	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ktl-build-base.log	67381	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/avb_slot_verify.c	66553	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v-09.png	65120	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/z9-09.png	65120	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rf-last.log	64658	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/talloc-dev	64475	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gvfsvol.c	64272	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/phocsrc	64062	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b18-simple-pristine.cpp	63397	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pkg__computesdk_pi-loops.json	60939	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ps-wf.md	59031	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/boundary.new.json	58470	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/d59	58411	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/p59s.c	58411	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/vk-after192.tsv	57875	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/o03bkeep.txt	55300	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/phosh-bld	54938	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kb-grid.png	54798	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/option_rs_backup.rs	54096	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fade_runB.log	52933	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ego_outline_crops.png	51850	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/g3.tsv	50928	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/a03b2.txt	50536	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/STATUS.before.md	49599	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dsi_phy_7nm-master.c	47664	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fade_before.log	45957	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ref_zoom.png	44010	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gate-rust.log	41385	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/setools_4.6.0-2build3_amd64.deb	40838	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/p59chk	40048	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/blk.c	39924	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ops.cpp	39863	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fsm.cpp	35483	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/model-speed-index.ts.bak-222608	34548	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/multiimgoem_b.bin	32768	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kotlin-daemon.2026-11-22.06-30-17-160.00.log	32696	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/build-phosh8.log	32514	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/new03.md	31120	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/03c_body.txt	29728	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/osk-apply-build	28714	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/osk-wire-build	28714	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/aw86927-p6-final.c	28663	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/d19_verify.log	28645	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/verify-out.log	27893	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/deadcode.json	27132	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kt-ci2.log	27096	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sq_WL2868C.json	27009	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/scripts-bak-1795173002	26910	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/series2.log	26229	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/drd-hook.c	26150	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/drd-keep-hook.c	26150	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/activity.c	25887	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pb_fmt.dart	25749	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ncm-gate-t5-2.log	25693	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/l6-verify2.log	25683	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/new-3ph.c	25327	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/phosh-home.c	24988	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/l.909644	24745	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sa_lun0.img	24576	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/monitor.c.orig-0580	24142	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lane-policy-test3.log	24116	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gtkimmodule.c	23218	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/idx_hashes.txt	23042	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/style2.log	22250	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/style.log	22135	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/on_f000002.jpg	22047	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/as-client-x86	21912	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/d13.txt	21854	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/m2_logo.png	21623	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dt-check	20957	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/audit-bak.md	20193	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v74.c	20045	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gate-negB.log	19589	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/cargo_test_r17c.log	19524	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/before-cargo-test.log	19372	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/mailprobe.json	19167	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lp_reader.cpp	19037	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/reader2.cpp	19037	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/reader.cpp	19037	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rp.cpp	19037	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gate-after.log	18894	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gate-after-3dtb.log	18889	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gate-before.log	18889	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/n5b.orig	18812	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/p07-build2.log	18710	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b2-VcomUnlockCli.log	17488	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/main-VcomUnlockCli.log	17488	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/f-suite-VcomUnlockCli.log	17487	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/m2-VcomUnlockCli.log	17463	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ps-models.md	17360	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/bootimg.h	17317	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lp_writer.cpp	17305	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-dsiphy-v2	17284	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pk	17272	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/y-check.yaml	17145	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/stress_fail_1.99.1_3_1.log	16997	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/libphosh-0.45-dev_0.54.0-1_amd64.deb	16764	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/main-fixed.dart	16702	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sampling-lane	15936	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/mdss.c	15879	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/aw-v3-build.log	15820	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/next-msm_mdss.c	15679	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ng_msm_mdss.c	15679	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/6-num_add_int	15616	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/orig_audit.py	15126	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/metadata_format.h	14932	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/docs_edit2.py	14626	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/golden1.log	14606	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r12f-harness.log	14338	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/inbox5.txt	14108	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fs.json	14037	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dwc3-yaml.baseline.6c0b8b6.yaml	13600	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/in2.json	13403	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/new-core.c	12020	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/slim_docs.py	12010	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/base-core.c	11941	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/avb_vbmeta_image.h	11913	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dsi1c.json	11727	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b-crop-cancel_text.png	11677	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pc1m-test	11620	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lp_utility.cpp	11578	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/utility.cpp	11578	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ng_class.c	11324	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/m2-VerdictHonesty.log	10974	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/q-elden.json	10760	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/instr11.log	10677	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ltbox-meta3.err	10471	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lint3.log	10367	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/build.log	10324	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/globtest	10306	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fmt_song.dart	10218	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/verify-out.4030033	10050	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r53_ui_agent.log	9943	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v_test-defeat-panel-variant.log	9747	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lane-kotlin-notif-avd.log	9716	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/avd-a34c.log	9616	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/k.json	9536	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/next-wl.c	9477	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/chkw-linux-arm-msm	9428	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/chkw-linux-devicetree	9407	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/splash.c	9339	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/instr12.log	9003	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/prooted-1438276-RTfTZJ	8872	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/verify-merge3-1257.log	8860	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pg-test.sh	8859	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/catbar_results.png	8756	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r82b_rerun.log	8696	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b3-OpLogging.log	8547	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/f-suite-OpLogging.log	8547	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kt-suite-OpLogging.log	8547	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/m2-OpLogging.log	8547	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/o-OpLogging.txt	8547	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-linux-devicetree	8538	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ic.cmds	8200	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/msm_mdss.c	8192	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dtbscheck-mutual.log	7895	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/catbar_suggest.png	7759	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/f_pstore.xml	7746	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v10-cover-body.txt	7656	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ol1.log	7528	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/opm.c	7466	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rec_88.txt	7327	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r10_plan_104.md	7268	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/arch-full.tsv	7075	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/m2-Kirin9000.log	7022	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ts_block.cpp	6903	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/cloud_tests_add.rs	6841	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/bg.txt	6627	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/split_api2.py	6533	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/blockA.txt	6420	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/run-test-reward-gate.log	6337	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/new-claim.log	6252	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sg_tail.dart	6252	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/post-test-classify-states.log	6227	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/byname.txt	6225	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/mr_build.sh	6185	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/g_test-battle-commit-guard.out	6032	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rf-test-battle-commit-guard.py.log	5996	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/test-battle-commit-guard.log	5996	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/arch-consistency-check.sh	5899	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/maint-1.log	5871	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/maint-3.log	5871	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/mus-3.log	5871	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/qdbg	5810	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/shotA	5810	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/g5-failing-rel.txt	5701	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fold-issue.md	5650	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/hitcounts.txt	5641	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sec12.md	5562	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v_test-defeat-click-retry.log	5399	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ab-without.dts	5384	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/base_before2.json	5233	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fin_test-road-miss-evidence.py.out	5131	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/doc_r75.py	5002	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/env_all.txt	4855	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/jina.txt	4734	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/split_p1.py	4670	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/venvbase-test-classify-states.log	4651	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/post-test-liveness.log	4598	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rf-test-liveness.py.log	4598	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/venvbase-test-liveness.log	4598	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gl-dj46.json	4546	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/run-test-game-hang.log	4476	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sec9.md	4428	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/after_rebuild.log	4353	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/capk-probe	4142	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/perfprobe.c	4131	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/upd2.json	4124	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/o.1052129	4035	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/login-android-lint.log	4020	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fin_test-frame-tap.py.out	4000	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ft-final.log	4000	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/reg2_test-frame-tap.py.out	4000	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/test-defeat-panel-variant.log	3979	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/partition_opener.cpp	3966	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/our-wf.yml	3956	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/test-run-failed-actuator.py.log	3903	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/tc_settings_19.md	3872	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/old-freeze.txt	3839	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rb.py	3719	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/tfb.out	3710	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/f-suite-LogMerge.log	3659	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fin_test-pending-run-policy.py.out	3641	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lane-c-s4.md	3612	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ti.md	3522	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lambda.txt	3501	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/overlap.txt	3481	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/globtest2	3452	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/errs.json	3371	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/s181.md	3352	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/m2-PwnJumpTable.log	3313	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/graph-final.txt	3287	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/limbus-boot-20261123-1904.log	3284	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r49_b.py	3266	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b13-param.py	3251	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/next-mdss.c	3243	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/tok4.log	3232	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/tok2.py	3090	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/litellm-smoke3.log	3049	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/doc_head.txt	3002	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/f-suite-ModemLinePolicy.log	2979	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/re-mdss-3q.txt	2974	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/g7-suites.log	2966	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/csi2-master.c	2932	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/u_dsi_phy_7nm.c	2932	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/glk1check.cpp	2918	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/mk_drive_d44.py	2887	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/mods.json	2850	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pin_audit	2809	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/retry-icU.out	2788	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/black.png	2759	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/triage-audit.txt	2711	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/docedit_dp.py	2672	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kbuild-unpatched-20261116.log	2590	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/post-test-battle-geometry-math.log	2572	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/reg_test-battle-geometry-math.py.out	2572	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/s_Legion.json	2545	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sec187.md	2538	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/y9	2484	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/reg_test-wait-started.py.out	2483	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/main-gates.log	2436	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/final-normal.txt	2398	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/final-GuiQol.log	2374	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fin_test-ocr-memo.py.out	2363	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/d11.2	2361	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v11.diff.2	2361	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/03b-add.md	2333	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/glk-loop.log	2328	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fakes_fmt.dart	2326	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/tp_build2.log	2297	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kt-build-1115.log	2264	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/final-20261121-kdump-1752.md	2257	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/laneG-build2.log	2253	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/f-suite-BatteryGate.log	2220	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/a3gen.py	2211	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sec_audit.md	2200	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/tok_check.py	2189	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/new-csi2.h	2166	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/csiphy_diff.py	2156	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b3-DloadSentinel.log	2131	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/base-csi2.h	2098	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/t3.rmeta	2097	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/live-s1.txt	2057	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/patch_ptr.py	2028	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r83_c2_build.log	2010	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/m-suite-Extractor.log	1996	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fin_test-mirror-text-fallback.py.out	1986	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/aiter_lines	1972	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pollharness.log	1968	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fin_test-commit-thresholds.py.out	1961	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/reg2_test-commit-thresholds.py.out	1961	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lp_tables.py	1940	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/main-UsbUpdateVerdict.log	1922	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/limbus-sum-e.md	1908	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/limbus-sum-d.md	1905	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/refine.py	1900	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b4-StableParity.log	1889	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/limbus-rep-add4.md	1889	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/s_StableParity.log	1889	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/StableParity.log	1889	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/o_test-battle-result-actuator.py.log	1885	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/readcmds.txt	1853	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/vend240.json	1829	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lane-i-help.txt	1824	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/n5b-fb.log	1796	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/m2-FlashPolicy.log	1793	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/todo3.py	1741	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lg-real.log	1737	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/newA.md	1732	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/limbus-ego-frame-scan.py	1713	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fin_test-defense-guard.py.out	1702	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gen_stage1.py	1687	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/build-vk192ubwc.log	1678	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/p5.json	1672	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/summary-add.md	1671	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rule6.md	1618	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/membw.c	1501	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/anubis.py	1496	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ktl-commitmsg3.txt	1494	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/f_test-replay.out	1477	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pw.py	1477	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rt-test-replay.py.log	1477	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/mem_append.md	1457	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kt-commit-d27.txt	1455	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/limbus-commitmsg-4.txt	1443	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fix_prop.py	1423	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/suite2-StableParity.log	1398	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/d10_new.txt	1348	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fin_test-weekly-bonus-guard.py.out	1338	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rt-test-weekly-bonus-guard.py.log	1338	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/k.log	1316	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/f-suite-UsbTransport.log	1298	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kt-suite-UsbTransport.log	1298	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/mk-osk.sh	1286	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/final-build.log	1284	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/p07-i11.log	1284	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/traydbg	1284	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/verify_moves.py	1281	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/aw-6-msg3.txt	1280	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/measure4.py	1280	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sp3.bin	1280	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/doc_env.txt	1278	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/deploy-drift.sh	1264	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/mdss-next.c	1248	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/s5rewrite.py	1245	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/p3.py	1226	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/venvtest-test-state-dispatch.log	1192	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/f-UdevNotice.log	1191	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r5-UdevNotice.log	1191	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/reg_test-debounce-stable.py.out	1175	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/utest.py	1175	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/s2-msg2.txt	1163	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/laneD-lines.py	1161	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dwc3-dup-note.txt	1159	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/a1_sweep.py	1117	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rm2-4.log	1107	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rm2-8.log	1107	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/limbus-neg-scores.py	1102	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/main-OtaPlan.log	1099	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/bounce.py	1063	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r92_verify_postboot.log	1041	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/live-s2.txt	1025	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/docaudit	1014	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/resolve_g1.py	1009	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/mr-pipes.json	995	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/mem-entry.md	991	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/mr-note.json	976	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/w6.py	964	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/br-riscv-linux.json	941	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kirin-approval-audit-cf61e3ed9a12483a88a12dfd13cbf243.jsonl	930	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ci-watch-0350.log	924	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/real-fx.log	924	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/restored_caret.png	911	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/warnB-tests.log	911	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ktl_g4.sh	908	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fin_test-drag-path.py.out	905	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rt-test-drag-path.py.log	905	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pyflakes-fixed.txt	898	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fin_test-ocr-thread-cost.py.out	890	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/d10b_get.py	885	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fake_inline.py	881	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/limbus-card-scores.py	879	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ref_names.txt	876	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/probe_forfeit2.py	859	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ktl_suite_e.sh	856	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ffi_dart_e.py	853	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/coolapk-MEMORY.md	852	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v3-adb-patch.sh	850	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dbg64.py	849	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ui.sh	848	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/limbus-dbg2.py	843	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fin_test-evidence.py.out	841	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kt-doc.py	828	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/cmp_migrate.py	825	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lr-metrics-totals.csv	816	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/chk_phase.py	785	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/banner.txt	768	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/boundary.py	767	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/m8v5-mod.sh	730	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/probe_forfeit10.py	716	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fix4.py	709	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/m8v4-msg.txt	705	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/limbus-03b-add3.md	694	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pwc.py	689	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/useradd.md	683	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/cpu-bench-b.py	677	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/limbus-ocr-frames.py	675	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/an_stuck.py	671	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/art.py	660	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/tw	650	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/i3-read-cost.py	648	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/final-UsbRedlineGate.log	646	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r5-UsbRedlineGate.log	646	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ci-watch-0360.log	638	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fin_test-metrics-parent.py.out	638	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/arch-audit-3.sh	597	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/check_enk.py	595	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ex8.py	593	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/grub.cfg	588	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/bb-restore.log	573	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/buildlinux2.log	573	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/amc_deploy.txt	570	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/reg_test-clear-pending-run.py.out	565	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/venvtest-test-clear-pending-run.log	565	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/onnx_check.py	561	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v12.sh	558	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/p18-cc-stub	557	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/arch_gates.py	554	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/u08_probe_test.dart	535	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fmtfiles.txt	530	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/test-battle-commit-trace.out	527	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/netease-build-r1.log	526	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ktl_main_verify.sh	519	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b3-VersionMetadata.log	515	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/final-VersionMetadata.log	515	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/s-VersionMetadata.log	515	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/limbus-ocr-frames2.py	495	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/els-hb.sh	493	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/zoomfind.py	493	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/cmsg_d38.txt	473	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/arch-audit-1.sh	465	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/t2-debootstrap.sh	457	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/vulture-before.txt	454	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/vulture-fixed.txt	454	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/read-perf.py	449	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/zram-generator.conf	445	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/final-tests.txt	442	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/unlockstr.py	434	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/limbus-move-sec.py	428	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/t8.out	424	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/esp-clean.sh	420	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/campaign.out	418	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/waitprobe.sh	413	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/mut3b.py	412	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rp.log	409	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/6-num_add_int.ll	393	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/two.sh	383	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fix_ui_refs.py	364	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/i3_hits.py	352	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/post-test-game-restart-hook.log	340	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dump_frame.py	337	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/up-dsi_host.c	313	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/up-dsi_manager.c	313	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kp.cpp	305	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lfb-event.c	305	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/spi2.bin	304	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/o6	289	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dgtest	286	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/camstat.py	272	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/frame_ocr.py	271	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/arch-audit-21.sh	267	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b3-FastbootReads.log	263	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/g-suite-FastbootReads.log	263	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/s-FastbootReads.log	263	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/nt-probe3.sh	257	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/as-gui-smoke-cfg3	256	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/limbus-gate-j1.log	252	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sha_pieces.txt	250	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/an2.txt	247	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/suite2-OtaPlan.log	247	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/arch-audit-20.sh	246	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v13-blobs.txt	246	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ev_before.txt	235	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/and-bootconfig.txt	232	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b18-scripts.log	221	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/bumpcli.py	220	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/xprobe.py	216	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lane-i-e2-match-cost.txt	213	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r73msg.txt	212	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lane-i-e2-profile.txt	210	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ensure_md.py	196	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/copy.sha	195	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pa_resize.log	191	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kt-info.err	188	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/s-OemInfoUi.log	181	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/od-gate-uefi-flashed-trial.sh	164	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b2-UsbUpdateUi.log	163	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gate-v8-final-3dtb.log	159	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/e2-chk-linux-devicetree-2.raw	146	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/e2-chk-lkml-3.raw	146	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/phy.c	141	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/od-gate-neg-linux-state-audit.sh	140	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lr-after.md5	132	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pwtest	117	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/q26-log-fail	110	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/test-projects.conf	110	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/arch.err	107	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v-old.txt	107	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/precache.log	103	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/mk-mids.py	95	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sshgh.txt	94	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/wv-plain.log	93	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dchk_settings.log	92	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/e2-pw-q.json	83	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/.hygiene-h5.txt	81	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b_VcomUnlockCli.log	78	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fin_test-perf-patches.py.out	73	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/a2-clippy.log	72	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/am-249204.log	72	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/salsa-search2.json	68	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/stash.out	62	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pp_v6.deb.aria2	61	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/g_au2.log	51	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gate80.log	43	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/g7a-mods	41	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/clone-gs.log	38	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/limbus-batch-ts2	32	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gl-dj46-notes.json	30	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/m-suite-PreOpBackup.log	30	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sshustc.txt	25	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ao.json	16	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fs_mgr_avb.cpp	14	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fsslot.cpp	14	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/out.js	14	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/phy-csi2.c	14	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pu	14	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pg-state-empty.lastdump	11	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/elden-t	10	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/vendor-version.bak	6	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fb_fastboot.log	5	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fb_ramdisk.log	5	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fb_xloader.log	5	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/vkid-now.txt	4	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/c-14971025.json	2	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/c-14980388.json	2	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/c-14991580.json	2	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ncm-lane-tasks.json	2	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/0DHHh2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/0RMm31	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/0Y5tZ1	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/1794958272	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/1794958274	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/1Oe8Ln	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/2fl807	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/6nuBIx	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/72lyJy	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/7LSybn	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/A2fIOb	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/A2jcgF	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/aalcbase	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/aalc-head	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/aalc-pristine	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/aalc-recon	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/aalc-v161	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/abcprobe2.ivfTit	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/abcprobe.CBfRP1	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ablx	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/AdJDrj	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ajBvbJ	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/appimage-out	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/appimg-x	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/appim-test	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/archprobe	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/artdl	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/as-build	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/as-gui-smoke-cfg	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/as-gui-smoke-cfg2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/at-main.c	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/aw4-am	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/aw4-logs	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/aw86927-v4-out	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b18-chk	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/b190	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/basefmt	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/basehead	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/battle-fail-frames	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/BHoo0A	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/bi-full.1182537	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/bl-20261116	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/bootsmt	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/bP5pnx	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/bsplit	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ccwrap	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/cfgchk	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ch-base	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/chk	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/chk2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/chk3	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/chk4	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/chkguard	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/chk-linux-arm-msm	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/chk-linux-devicetree	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/chk-linux-usb	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/chkw-linux-regulator	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ch_out	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/citest	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ck	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/claim-lane	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/cmp191	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/cmpfs	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/copyto_probe	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/cprobe	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/csiphy-out	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ctl	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/cv2t.4	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/da_test	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/da_test2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/da_test3	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/DBFNz0	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dbgwin-data	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dbgwin-data2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dbgwin-data3	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/debcheck	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/deb-out	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/deb-out3	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/debverify	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dl.log	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dOdFcF	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dts-a	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dts-b	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dtsvenv	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/dwc3-v10-msg	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/e2-lore-v11	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/e2_out	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/EfxcGN	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/elden-empty	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/enh	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/eqbin	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/eqtest	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/esp-bad	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/evconv	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/Ewz3iY	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/expl-xc	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/f1qrNr	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fakehome-limbus2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fbprobe	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fbtest	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/FdP6b5	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/final2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/final_split	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fk28	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fmtchk	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fold-live	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fsck-out.txt	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/fwd	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/g4chk	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/g7a-rb	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/g7a-unpack	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/g7b-ink	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/g7b-vk	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/g7dt	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gate-lane1	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/g-lane	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gold-old	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gptmin-chk	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gpt-mut	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/graphtest	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/greetd-0.10.3	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/growloop	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gschemas-0004	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gsjs	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/gsnotif	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/h2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/h3	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/h5	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/H6d9RC	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/h7	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/h8	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/h9	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/hap219	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/harness3	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/harness4	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/harness5	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/harness_base	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/healsim	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/healsim2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/healstage	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/hfs	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/hh-test	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/hh-test2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/hi9CxA	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/hidetest	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/hl	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ht	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/hv_run1	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/hv_run2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/hw4	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/hwdbg	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/hwn-conc	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/hwn-test	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/hwreport-1904	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/hwreport-20261122-1627	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/hz-probe	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/i3-lane	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/IAtqzD	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ign.txt	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/initcmds	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/jSQ0P6	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/jV1KA2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kd2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kirin-guiqol-corrupt-f05fadbd	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kirin-guiqol-roundtrip-5465b001	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kirin-guiqol-window-3338523b	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kirin-tool-1000	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kirin-tool-test-settings	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/klm	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/klog-vcom	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kotlin-compiler-client-13522339035941323155-is-running	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kotlin-compiler-client-15482853737015917895-is-running	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kotlin-compiler-client-3503891179709700854-is-running	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kotlin-compiler-client-4399543785094004421-is-running	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kotlin-compiler-client-6911031422757555473-is-running	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kotlin-compiler-client-9498471294090574603-is-running	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kotlin-compiler-client-9954961745328525091-is-running	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kotlin-compiler-in-android-15032563735308719439.alive	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kotlin-compiler-in-android-18024554308429614642.alive	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kotlin-compiler-in-android-3732901613340030104.alive	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kotlin-daemon.2026-11-14.22-05-40-663.00.log.lck	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kotlin-daemon.2026-11-20.20-21-31-835.00.log.lck	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ksurel	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ktl-g4-logs	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ktlog	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kt-smoke	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kt-stub-test	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/kt-test	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/l1-prefix	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/L4fmt	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lab2x	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lane-b2-stub	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/laneB-orig	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/laneb-stall	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lane-claim	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lane-claim18	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/laneDumpSpritesVerify	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/laneH	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lane-i-legacy	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/laneprompt	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lb-bak	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lb-probe-check	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lckit-build	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lckit-build2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lckit-build3	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lckit-fixbin	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lckit-memleak	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lckit-verify	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lcsnap	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/leg2lane	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lexi	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lexi2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lf2-v2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lg2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lgf	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lgs_backup	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lg-test	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lgtest	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lMon3Z	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lm_save	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore218217	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-b4	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-check2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-dri-devel	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-dts	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-gam	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-hap	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-konrad	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-li7	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-linux-arm-msm	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-linux-input	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-linux-kernel	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-m8v4	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-m8v4b	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-m9	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-real7	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-real-mid	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-sashiko	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-v11	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-v11-cover	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-v11-linux-arm-msm	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-v11-linux-devicetree	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-v11-linux-usb	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-v2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-wl	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-wl12	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lore-wrong	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lp2.h	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lpsmoke	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lr-restore	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lrsrc	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lr-timings	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lv	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lv3	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lv4	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/lv5	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/m3s	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/m8v4-out	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/m8v5-modroot	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/mdl-probe	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/Mjlo3B	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/mmd	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTemp0JeOWu	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTemp0UmtXg	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTemp2tLDG4	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTemp2Yl3OP	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTemp3MpvDI	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTemp59QwMl	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTemp5KJubj	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTemp5uoNDH	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTemp6cBVFB	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTemp6Y98bC	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTemp8EXqmD	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTemp8lNTtr	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTemp9Jgsk1	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTemp9K0Lkt	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTemp9PAbUk	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempAsPLdV	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempbMamkJ	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempBR2Ube	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempcESkD4	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempCGqV5V	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempCkgf8h	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempcUwi8G	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempdbLdlZ	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempdHE0hj	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempDYk80O	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempEGhqgR	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempejG0Jj	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempeVgRRP	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempFWUvnV	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempFZJAYd	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempgADVxI	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempGGHuL5	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempgGKQqL	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempGlZMKr	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempHxIJfJ	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempHzwPGZ	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempiC72DD	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempiDmdoJ	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempiDxyU7	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempiHTgDS	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempiYwNt3	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempJYO9RF	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempKwZtUr	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempkZbIWX	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempL76tWf	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempmRd3k9	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempmUAJfH	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempMUWspM	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempNCyEBG	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempNnSV8Q	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempNOrnn4	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempnwiwzA	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempP7HJKc	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempppaKES	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempPvDf4q	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempQnnk5r	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempRhn86p	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempRKf3nR	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempspmWRb	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempSUNew5	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTemptpVWyS	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempTsGhyj	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempuvND55	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempUXsNtH	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempvbWowZ	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempvD5NMK	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempVIxVTt	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempW8wZfx	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempWKyj8f	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempwXzftz	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempx2TpZZ	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempx3rPoh	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempYSY2Bj	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempz9YobF	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempzCUyYJ	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempZgz6Vi	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempZRCt6i	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/MSBuildTempzxMshF	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/msh	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/mXRYe2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/NAtuKJ	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ncm_4.0.0	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ncm_4.25.0	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ncmapi-pkg	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ncm-appimage	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ncm-dist	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ncm-gate	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ncm-gates	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ncm-slice2-step3-backup	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ncm-verify	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/nightgates	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/no-fonts	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/NuGetScratchxuqianhui	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ocrmeas	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/orph_oct.txt	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/p09	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/p1	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/p3-extract	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/p3-proto	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pcg-test	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pcg-test2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/perf-integrity-smoke	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pf-patches	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pg-stage	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pg-test	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pibr	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pi-root-patch	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pi-work	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pkg	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/plan-B.err	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/plugtest	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/plugtest2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/probe.err	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/probe-smoke-aggr	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/probe-smoke-both	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/probe-smoke-clam	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/probe-smoke-slots	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/proot-1276929-hDfwlj	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/proot-1364732-5ZNFtA	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/proot-1385230-9Oxtuy	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/proot-1413218-dV3cxF	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/proot-1438276-lxJKxD	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/proot-new	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/proot-x	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/protected2.txt	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/prov_err.log	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/push2.log	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pw33877	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pwtest2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pwtest3	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pwtest4	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pwtest5	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pwtest6	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pwtest7	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pwtest8	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/pybase	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/q26-log-fb	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/q26-log-linux	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/qcom-v6	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/qhE85K	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/quser-deb	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r12h_ddt	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r16b	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r17arch	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r4ssh-1794994304-1143258	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r83_c2_probe_out	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r83_compose	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/r83_final_probe	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rA	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/Ra3zJn	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rapid-extract	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rapid-whl	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rB	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rdchk	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rdchk2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/reborn	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rec	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rec2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rec-bench	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/recbench	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rec-bench2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rec-bench3	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rec-bench4	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/repro1990.log	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/restore-good-20261117_200534	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rev3	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rg	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rimeprobe	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rotest	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rotverify	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rpp	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rt3b	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rtPUnD	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/runafter	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/runbase	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/rvTEkh	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/send-pg	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sHDCfx	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/simloop	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/smoke216	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/smoke-bin	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/smoke-state	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/sr-loop.cpp	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/stock-backup	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/subagent-eval	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/SUKcZd	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/SvBgui	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/t9test	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/tC3TW9	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/title-body.json	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/TLOjwf	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/tmux-smoke	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/UDIFFI	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/uefi-dtb	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ui_copy	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ulsb	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/unitv2.yI3LZa	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/unitv3.3xuJzx	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/unitv4.ZRYS18	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/unitv.MkUnaz	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/up-ubwc	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ustc-verify	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/utpchk	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/UxrDqC	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/UYixg0	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/Uzemi4	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v10-final	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v13work	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v14-patches	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v2fix	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v3adbmnt	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/v8cand	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/vbm	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/vbtest	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/vdtest.iPL9TM	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/venv-lz4	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/vk192un	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/VzBS4L	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/waqfJE	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/warnafter	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/warnbase	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/wbg	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/wiD692	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/wjNV7B	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/wl11-out	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/wl.c	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/wt-snapshot	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/XabNfd	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/xp	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/xp2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/xp3	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/xt	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/xt2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/xt3	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/xt4	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/xt5	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/y4MblA	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ychk	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ychk2	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ypeJHQ	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/yRVDHW	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/zfonts	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/Zow7S3	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/zsmwebp	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ztest	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/ZType4	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/zzz1	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件
+/tmp/.ptdot	0	deleted	rm-scratch-uncited-tail: <1 MiB + 零引用 + mtime 早于 2026-11-25 + 非 patch/密钥/压缩件

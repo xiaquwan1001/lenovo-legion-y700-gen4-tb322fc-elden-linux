@@ -1,0 +1,3 @@
+[lock] acquired（1 pid=769154）
+2
+--> [FAIL] systemctl --failed = 2 个单元失败

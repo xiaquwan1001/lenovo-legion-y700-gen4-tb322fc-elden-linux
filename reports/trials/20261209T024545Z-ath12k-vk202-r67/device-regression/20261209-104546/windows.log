@@ -1,0 +1,4 @@
+[lock] acquired（1 pid=769174）
+wlrctl: ../main.c:177: main: Assertion `state.display' failed.
+device-ctl: wlrctl toplevel list 失败（rc=255；SSH 不通或合成器不在）
+--> [FAIL] windows rc=1（device-ctl: wlrctl toplevel list 失败（rc=255；SSH 不通或合成器不在））

@@ -1,0 +1,977 @@
+12月 09 10:44:14 elden kernel: Booting Linux on physical CPU 0x0000000000 [0x514f0014]
+12月 09 10:44:14 elden kernel: Linux version 7.3.6-debug-vk189-suspend-vk202-ath12k-ga6726a2def8f-dirty (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec  9 10:42:01 CST 2026
+12月 09 10:44:14 elden kernel: KASLR enabled
+12月 09 10:44:14 elden kernel: random: crng init done
+12月 09 10:44:14 elden kernel: Machine model: Lenovo Legion Y700 Gen4
+12月 09 10:44:14 elden kernel: printk: debug: ignoring loglevel setting.
+12月 09 10:44:14 elden kernel: efi: UEFI not found.
+12月 09 10:44:14 elden kernel: [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+12月 09 10:44:14 elden kernel: Reserved memory: created CMA memory pool at 0x00000000f2c00000, size 12 MiB
+12月 09 10:44:14 elden kernel: OF: reserved mem: initialized node adsp-rpc-remote-heap, compatible id shared-dma-pool
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x00000000f2c00000..0x00000000f37fffff (12288 KiB) map reusable adsp-rpc-remote-heap
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x0000000080000000..0x0000000080dfffff (14336 KiB) nomap non-reusable gunyah-hyp@80000000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x0000000080e00000..0x0000000080e3ffff (256 KiB) nomap non-reusable cpusys-vm-mem@80e00000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x0000000081200000..0x00000000813fffff (2048 KiB) nomap non-reusable cpucp@81200000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x0000000081a00000..0x0000000081a3ffff (256 KiB) nomap non-reusable xbl-dtlog@81a00000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x0000000081c00000..0x0000000081c5ffff (384 KiB) nomap non-reusable aop-image@81c00000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x0000000081c60000..0x0000000081c7ffff (128 KiB) nomap non-reusable aop-cmd-db@81c60000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x0000000081c80000..0x0000000081cf3fff (464 KiB) nomap non-reusable aop-tme-uefi-merged@81c80000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x0000000081d00000..0x0000000081efffff (2048 KiB) nomap non-reusable smem@81d00000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x0000000081f00000..0x0000000081ffffff (1024 KiB) nomap non-reusable pdp-ns-shared@81f00000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x0000000082000000..0x000000008237ffff (3584 KiB) nomap non-reusable cpucp-scandump@82000000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x0000000082380000..0x000000008239ffff (128 KiB) nomap non-reusable adsp-mhi@82380000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x00000000823a0000..0x00000000823dffff (256 KiB) nomap non-reusable soccp-sdi@823a0000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x00000000823e0000..0x000000008245ffff (512 KiB) nomap non-reusable pmic-minii-dump@823e0000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x00000000824a0000..0x000000008259ffff (1024 KiB) nomap non-reusable pvmfw@824a0000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x0000000082600000..0x00000000826fffff (1024 KiB) nomap non-reusable global-sync@82600000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x0000000082700000..0x00000000827fffff (1024 KiB) nomap non-reusable tz-stat@82700000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x0000000082800000..0x00000000847fffff (32768 KiB) nomap non-reusable qdss@82800000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x0000000084a00000..0x00000000892fffff (74752 KiB) nomap non-reusable dsm-partition-1@84a00000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x0000000089300000..0x0000000089d7ffff (10752 KiB) nomap non-reusable dsm-partition-2@89300000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x000000008ba00000..0x000000009affffff (251904 KiB) nomap non-reusable mpss@8ba00000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x000000009b000000..0x000000009b07ffff (512 KiB) nomap non-reusable q6-mpss-dtb@9b000000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x000000009b080000..0x000000009b08ffff (64 KiB) nomap non-reusable ipa-fw@9b080000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x000000009b090000..0x000000009b099fff (40 KiB) nomap non-reusable ipa-gsi@9b090000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x000000009b09a000..0x000000009b09bfff (8 KiB) nomap non-reusable gpu-micro-code@9b09a000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x000000009b0a0000..0x000000009b27ffff (1920 KiB) nomap non-reusable spss@9b0a0000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x000000009b280000..0x000000009b2bffff (256 KiB) nomap non-reusable spu-tz-shared@9b280000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x000000009b2c0000..0x000000009b2fffff (256 KiB) nomap non-reusable spu-modem-shared@9b2c0000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x000000009b300000..0x000000009bafffff (8192 KiB) nomap non-reusable camera@9b300000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x000000009bb00000..0x000000009c2fffff (8192 KiB) nomap non-reusable camera-2@9bb00000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x000000009c300000..0x000000009cafffff (8192 KiB) nomap non-reusable video@9c300000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x000000009cb00000..0x000000009d1fffff (7168 KiB) nomap non-reusable cvp@9cb00000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x000000009d200000..0x000000009eafffff (25600 KiB) nomap non-reusable cdsp@9d200000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x000000009eb00000..0x000000009eb7ffff (512 KiB) nomap non-reusable q6-cdsp-dtb@9eb00000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x000000009ec00000..0x000000009ed7ffff (1536 KiB) nomap non-reusable soccp@9ec00000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x000000009ed80000..0x000000009edfffff (512 KiB) nomap non-reusable q6-adsp-dtb@9ed80000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x000000009ee00000..0x00000000a287ffff (59904 KiB) nomap non-reusable adspslpi@9ee00000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x00000000b8000000..0x00000000b81bffff (1792 KiB) nomap non-reusable xbl-ramdump@b8000000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x00000000d4e23000..0x00000000d50fffff (2932 KiB) nomap non-reusable hwfence-shbuf@d4e23000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x00000000d8000000..0x00000000d85fffff (6144 KiB) nomap non-reusable tz-merged@d8000000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x00000000f3800000..0x00000000f7bfffff (69632 KiB) nomap non-reusable trust-ui-vm@f3800000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x00000000f7c00000..0x00000000fc7fffff (77824 KiB) nomap non-reusable oem-vm@f7c00000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x00000000ff800000..0x00000000ffffffff (8192 KiB) nomap non-reusable llcc-lpi@ff800000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x00000000c2000000..0x00000000c23fffff (4096 KiB) nomap non-reusable ramoops@c2000000
+12月 09 10:44:14 elden kernel: OF: reserved mem: 0x00000000fc800000..0x00000000ff2fffff (44032 KiB) nomap non-reusable splash_region
+12月 09 10:44:14 elden kernel: NUMA: Faking a node at [mem 0x0000000081960000-0x0000000bffffffff]
+12月 09 10:44:14 elden kernel: NODE_DATA(0) allocated [mem 0xbfe0f8440-0xbfe0fac3f]
+12月 09 10:44:14 elden kernel: cma: Reserved 32 MiB at 0x00000000f0c00000
+12月 09 10:44:14 elden kernel: psci: probing for conduit method from DT.
+12月 09 10:44:14 elden kernel: psci: PSCIv1.1 detected in firmware.
+12月 09 10:44:14 elden kernel: psci: Using standard PSCI v0.2 function IDs
+12月 09 10:44:14 elden kernel: psci: MIGRATE_INFO_TYPE not supported.
+12月 09 10:44:14 elden kernel: psci: SMC Calling Convention v1.3
+12月 09 10:44:14 elden kernel: psci: OSI mode supported.
+12月 09 10:44:14 elden kernel: Zone ranges:
+12月 09 10:44:14 elden kernel:   DMA      [mem 0x0000000081960000-0x00000000ffffffff]
+12月 09 10:44:14 elden kernel:   DMA32    empty
+12月 09 10:44:14 elden kernel:   Normal   [mem 0x0000000100000000-0x0000000bffffffff]
+12月 09 10:44:14 elden kernel: Movable zone start for each node
+12月 09 10:44:14 elden kernel: Early memory node ranges
+12月 09 10:44:14 elden kernel:   node   0: [mem 0x0000000081960000-0x00000000819fffff]
+12月 09 10:44:14 elden kernel:   node   0: [mem 0x0000000081a40000-0x0000000081bfffff]
+12月 09 10:44:14 elden kernel:   node   0: [mem 0x0000000081cf4000-0x0000000081cfffff]
+12月 09 10:44:14 elden kernel:   node   0: [mem 0x0000000082460000-0x000000008249ffff]
+12月 09 10:44:14 elden kernel:   node   0: [mem 0x0000000084800000-0x00000000849fffff]
+12月 09 10:44:14 elden kernel:   node   0: [mem 0x0000000089d80000-0x000000008b9fffff]
+12月 09 10:44:14 elden kernel:   node   0: [mem 0x000000009b09c000-0x000000009b09ffff]
+12月 09 10:44:14 elden kernel:   node   0: [mem 0x000000009eb80000-0x000000009ebfffff]
+12月 09 10:44:14 elden kernel:   node   0: [mem 0x00000000a2880000-0x00000000b7ffffff]
+12月 09 10:44:14 elden kernel:   node   0: [mem 0x00000000b81c0000-0x00000000c1ffffff]
+12月 09 10:44:14 elden kernel:   node   0: [mem 0x00000000c2400000-0x00000000d4e22fff]
+12月 09 10:44:14 elden kernel:   node   0: [mem 0x00000000d5100000-0x00000000d7ffffff]
+12月 09 10:44:14 elden kernel:   node   0: [mem 0x00000000e3720000-0x00000000f37fffff]
+12月 09 10:44:14 elden kernel:   node   0: [mem 0x00000000ff300000-0x00000000ff7fffff]
+12月 09 10:44:14 elden kernel:   node   0: [mem 0x0000000880000000-0x00000008af6fffff]
+12月 09 10:44:14 elden kernel:   node   0: [mem 0x00000008b0000000-0x00000008b54fffff]
+12月 09 10:44:14 elden kernel:   node   0: [mem 0x00000008c0000000-0x0000000bffffffff]
+12月 09 10:44:14 elden kernel: Initmem setup node 0 [mem 0x0000000081960000-0x0000000bffffffff]
+12月 09 10:44:14 elden kernel: On node 0, zone DMA: 6496 pages in unavailable ranges
+12月 09 10:44:14 elden kernel: On node 0, zone DMA: 64 pages in unavailable ranges
+12月 09 10:44:14 elden kernel: On node 0, zone DMA: 244 pages in unavailable ranges
+12月 09 10:44:14 elden kernel: On node 0, zone DMA: 1888 pages in unavailable ranges
+12月 09 10:44:14 elden kernel: On node 0, zone DMA: 9056 pages in unavailable ranges
+12月 09 10:44:14 elden kernel: On node 0, zone DMA: 21376 pages in unavailable ranges
+12月 09 10:44:14 elden kernel: On node 0, zone DMA: 30364 pages in unavailable ranges
+12月 09 10:44:14 elden kernel: On node 0, zone DMA: 15072 pages in unavailable ranges
+12月 09 10:44:14 elden kernel: On node 0, zone DMA: 15488 pages in unavailable ranges
+12月 09 10:44:14 elden kernel: On node 0, zone DMA: 448 pages in unavailable ranges
+12月 09 10:44:14 elden kernel: On node 0, zone DMA: 1024 pages in unavailable ranges
+12月 09 10:44:14 elden kernel: On node 0, zone DMA: 733 pages in unavailable ranges
+12月 09 10:44:14 elden kernel: On node 0, zone DMA: 14112 pages in unavailable ranges
+12月 09 10:44:14 elden kernel: On node 0, zone DMA: 47872 pages in unavailable ranges
+12月 09 10:44:14 elden kernel: On node 0, zone Normal: 2048 pages in unavailable ranges
+12月 09 10:44:14 elden kernel: On node 0, zone Normal: 2304 pages in unavailable ranges
+12月 09 10:44:14 elden kernel: On node 0, zone Normal: 11008 pages in unavailable ranges
+12月 09 10:44:14 elden kernel: percpu: Embedded 33 pages/cpu s95768 r8192 d31208 u135168
+12月 09 10:44:14 elden kernel: pcpu-alloc: s95768 r8192 d31208 u135168 alloc=33*4096
+12月 09 10:44:14 elden kernel: pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+12月 09 10:44:14 elden kernel: Detected PIPT I-cache on CPU0
+12月 09 10:44:14 elden kernel: CPU features: detected: Address authentication (architected QARMA5 algorithm)
+12月 09 10:44:14 elden kernel: CPU features: detected: GICv3 CPU interface
+12月 09 10:44:14 elden kernel: CPU features: detected: Spectre-v4
+12月 09 10:44:14 elden kernel: CPU features: detected: Spectre-BHB
+12月 09 10:44:14 elden kernel: CPU features: detected: Broken CNTVOFF_EL2
+12月 09 10:44:14 elden kernel: alternatives: applying boot alternatives
+12月 09 10:44:14 elden kernel: Kernel command line: console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal androidboot.force_normal_boot=1
+12月 09 10:44:14 elden kernel: Unknown kernel command line parameters "elden_root=LABEL=linux", will be passed to user space.
+12月 09 10:44:14 elden kernel: printk: log buffer data + meta data: 1048576 + 3670016 = 4718592 bytes
+12月 09 10:44:14 elden kernel: Dentry cache hash table entries: 2097152 (order: 12, 16777216 bytes, linear)
+12月 09 10:44:14 elden kernel: Inode-cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+12月 09 10:44:14 elden kernel: software IO TLB: area num 8.
+12月 09 10:44:14 elden kernel: software IO TLB: mapped [mem 0x00000000ecc00000-0x00000000f0c00000] (64MB)
+12月 09 10:44:14 elden kernel: Fallback order for Node 0: 0 
+12月 09 10:44:14 elden kernel: Built 1 zonelists, mobility grouping on.  Total pages: 3916403
+12月 09 10:44:14 elden kernel: Policy zone: Normal
+12月 09 10:44:14 elden kernel: mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+12月 09 10:44:14 elden kernel: SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+12月 09 10:44:14 elden kernel: ftrace: allocating 82460 entries in 324 pages
+12月 09 10:44:14 elden kernel: ftrace: allocated 324 pages with 3 groups
+12月 09 10:44:14 elden kernel: rcu: Preemptible hierarchical RCU implementation.
+12月 09 10:44:14 elden kernel: rcu:         RCU event tracing is enabled.
+12月 09 10:44:14 elden kernel: rcu:         RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=8.
+12月 09 10:44:14 elden kernel:         Trampoline variant of Tasks RCU enabled.
+12月 09 10:44:14 elden kernel:         Rude variant of Tasks RCU enabled.
+12月 09 10:44:14 elden kernel:         Tracing variant of Tasks RCU enabled.
+12月 09 10:44:14 elden kernel: rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+12月 09 10:44:14 elden kernel: rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+12月 09 10:44:14 elden kernel: RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+12月 09 10:44:14 elden kernel: RCU Tasks Rude: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+12月 09 10:44:14 elden kernel: NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+12月 09 10:44:14 elden kernel: GICv3: 988 SPIs implemented
+12月 09 10:44:14 elden kernel: GICv3: 1024 Extended SPIs implemented
+12月 09 10:44:14 elden kernel: Root IRQ handler: gic_handle_irq
+12月 09 10:44:14 elden kernel: GICv3: GICv3 features: 16 PPIs, DirectLPI
+12月 09 10:44:14 elden kernel: GICv3: GICD_CTLR.DS=1, SCR_EL3.FIQ=0
+12月 09 10:44:14 elden kernel: GICv3: Enabling SGIs without active state
+12月 09 10:44:14 elden kernel: GICv3: CPU0: found redistributor 0 region 0:0x0000000016080000
+12月 09 10:44:14 elden kernel: ITS [mem 0x16040000-0x1607ffff]
+12月 09 10:44:14 elden kernel: ITS@0x0000000016040000: Devices Table too large, reduce ids 32->19
+12月 09 10:44:14 elden kernel: ITS@0x0000000016040000: Devices too large, reduce ITS pages 1024->256
+12月 09 10:44:14 elden kernel: ITS@0x0000000016040000: allocated 131072 Devices @880800000 (indirect, esz 8, psz 4K, shr 1)
+12月 09 10:44:14 elden kernel: ITS@0x0000000016040000: allocated 4096 Interrupt Collections @8802f9000 (flat, esz 1, psz 4K, shr 1)
+12月 09 10:44:14 elden kernel: GICv3: using LPI property table @0x0000000880310000
+12月 09 10:44:14 elden kernel: GICv3: CPU0: using allocated LPI pending table @0x0000000880320000
+12月 09 10:44:14 elden kernel: rcu: srcu_init: Setting srcu_struct sizes based on contention.
+12月 09 10:44:14 elden kernel: clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+12月 09 10:44:14 elden kernel: arch_timer: cp15 timer running at 19.20MHz (virt).
+12月 09 10:44:14 elden kernel: clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+12月 09 10:44:14 elden kernel: sched_clock: 56 bits at 19MHz, resolution 52ns, wraps every 4398046511078ns
+12月 09 10:44:14 elden kernel: arm-pv: using stolen time PV
+12月 09 10:44:14 elden kernel: Console: colour dummy device 80x25
+12月 09 10:44:14 elden kernel: printk: legacy console [tty0] enabled
+12月 09 10:44:14 elden kernel: Calibrating delay loop (skipped), value calculated using timer frequency.. 38.40 BogoMIPS (lpj=76800)
+12月 09 10:44:14 elden kernel: pid_max: default: 32768 minimum: 301
+12月 09 10:44:14 elden kernel: VFS: Disk quotas dquot_6.6.0
+12月 09 10:44:14 elden kernel: VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+12月 09 10:44:14 elden kernel: Mount-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+12月 09 10:44:14 elden kernel: Mountpoint-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+12月 09 10:44:14 elden kernel: VFS: Finished mounting rootfs on nullfs
+12月 09 10:44:14 elden kernel: rcu: Hierarchical SRCU implementation.
+12月 09 10:44:14 elden kernel: rcu:         Max phase no-delay instances is 1000.
+12月 09 10:44:14 elden kernel: Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+12月 09 10:44:14 elden kernel: EFI services will not be available.
+12月 09 10:44:14 elden kernel: smp: Bringing up secondary CPUs ...
+12月 09 10:44:14 elden kernel: Detected PIPT I-cache on CPU1
+12月 09 10:44:14 elden kernel: GICv3: CPU1: found redistributor 100 region 0:0x00000000160c0000
+12月 09 10:44:14 elden kernel: GICv3: CPU1: using allocated LPI pending table @0x0000000880330000
+12月 09 10:44:14 elden kernel: CPU1: Booted secondary processor 0x0000000100 [0x514f0014]
+12月 09 10:44:14 elden kernel: Detected PIPT I-cache on CPU2
+12月 09 10:44:14 elden kernel: GICv3: CPU2: found redistributor 200 region 0:0x0000000016100000
+12月 09 10:44:14 elden kernel: GICv3: CPU2: using allocated LPI pending table @0x0000000880340000
+12月 09 10:44:14 elden kernel: CPU2: Booted secondary processor 0x0000000200 [0x514f0014]
+12月 09 10:44:14 elden kernel: Detected PIPT I-cache on CPU3
+12月 09 10:44:14 elden kernel: GICv3: CPU3: found redistributor 300 region 0:0x0000000016140000
+12月 09 10:44:14 elden kernel: GICv3: CPU3: using allocated LPI pending table @0x0000000880350000
+12月 09 10:44:14 elden kernel: CPU3: Booted secondary processor 0x0000000300 [0x514f0014]
+12月 09 10:44:14 elden kernel: Detected PIPT I-cache on CPU4
+12月 09 10:44:14 elden kernel: GICv3: CPU4: found redistributor 400 region 0:0x0000000016180000
+12月 09 10:44:14 elden kernel: GICv3: CPU4: using allocated LPI pending table @0x0000000880360000
+12月 09 10:44:14 elden kernel: CPU4: Booted secondary processor 0x0000000400 [0x514f0014]
+12月 09 10:44:14 elden kernel: Detected PIPT I-cache on CPU5
+12月 09 10:44:14 elden kernel: GICv3: CPU5: found redistributor 500 region 0:0x00000000161c0000
+12月 09 10:44:14 elden kernel: GICv3: CPU5: using allocated LPI pending table @0x0000000880370000
+12月 09 10:44:14 elden kernel: CPU5: Booted secondary processor 0x0000000500 [0x514f0014]
+12月 09 10:44:14 elden kernel: Detected PIPT I-cache on CPU6
+12月 09 10:44:14 elden kernel: GICv3: CPU6: found redistributor 10000 region 0:0x0000000016200000
+12月 09 10:44:14 elden kernel: GICv3: CPU6: using allocated LPI pending table @0x0000000880380000
+12月 09 10:44:14 elden kernel: CPU6: Booted secondary processor 0x0000010000 [0x513f0014]
+12月 09 10:44:14 elden kernel: Detected PIPT I-cache on CPU7
+12月 09 10:44:14 elden kernel: GICv3: CPU7: found redistributor 10100 region 0:0x0000000016240000
+12月 09 10:44:14 elden kernel: GICv3: CPU7: using allocated LPI pending table @0x0000000880390000
+12月 09 10:44:14 elden kernel: CPU7: Booted secondary processor 0x0000010100 [0x513f0014]
+12月 09 10:44:14 elden kernel: smp: Brought up 1 node, 8 CPUs
+12月 09 10:44:14 elden kernel: SMP: Total of 8 processors activated.
+12月 09 10:44:14 elden kernel: CPU: All CPU(s) started at EL1
+12月 09 10:44:14 elden kernel: CPU features: detected: Branch Target Identification
+12月 09 10:44:14 elden kernel: CPU features: detected: ARMv8.4 Translation Table Level
+12月 09 10:44:14 elden kernel: CPU features: detected: Instruction cache invalidation not required for I/D coherence
+12月 09 10:44:14 elden kernel: CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+12月 09 10:44:14 elden kernel: CPU features: detected: Common not Private translations
+12月 09 10:44:14 elden kernel: CPU features: detected: CRC32 instructions
+12月 09 10:44:14 elden kernel: CPU features: detected: Data independent timing control (DIT)
+12月 09 10:44:14 elden kernel: CPU features: detected: E0PD
+12月 09 10:44:14 elden kernel: CPU features: detected: Enhanced Counter Virtualization
+12月 09 10:44:14 elden kernel: CPU features: detected: Enhanced Counter Virtualization (CNTPOFF)
+12月 09 10:44:14 elden kernel: CPU features: detected: Enhanced Privileged Access Never
+12月 09 10:44:14 elden kernel: CPU features: detected: Enhanced Virtualization Traps
+12月 09 10:44:14 elden kernel: CPU features: detected: Fine Grained Traps
+12月 09 10:44:14 elden kernel: CPU features: detected: Generic authentication (architected QARMA5 algorithm)
+12月 09 10:44:14 elden kernel: CPU features: detected: RCpc load-acquire (LDAPR)
+12月 09 10:44:14 elden kernel: CPU features: detected: LSE atomic instructions
+12月 09 10:44:14 elden kernel: CPU features: detected: Privileged Access Never
+12月 09 10:44:14 elden kernel: CPU features: detected: PMUv3
+12月 09 10:44:14 elden kernel: CPU features: detected: RAS Extension Support
+12月 09 10:44:14 elden kernel: CPU features: detected: RASv1p1 Extension Support
+12月 09 10:44:14 elden kernel: CPU features: detected: Random Number Generator
+12月 09 10:44:14 elden kernel: CPU features: detected: Speculation barrier (SB)
+12月 09 10:44:14 elden kernel: CPU features: detected: Stage-2 Force Write-Back
+12月 09 10:44:14 elden kernel: CPU features: detected: TLB range maintenance instructions
+12月 09 10:44:14 elden kernel: CPU features: detected: XNX
+12月 09 10:44:14 elden kernel: CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+12月 09 10:44:14 elden kernel: alternatives: applying system-wide alternatives
+12月 09 10:44:14 elden kernel: CPU features: detected: Activity Monitors Unit (AMU) on CPU0-7
+12月 09 10:44:14 elden kernel: CPU features: detected: Hardware dirty bit management on CPU0-7
+12月 09 10:44:14 elden kernel: Memory: 15097532K/15665612K available (27648K kernel code, 10988K rwdata, 19276K rodata, 4608K init, 2715K bss, 508524K reserved, 45056K cma-reserved)
+12月 09 10:44:14 elden kernel: devtmpfs: initialized
+12月 09 10:44:14 elden kernel: posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+12月 09 10:44:14 elden kernel: futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+12月 09 10:44:14 elden kernel: 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+12月 09 10:44:14 elden kernel: 0 pages in range for non-PLT usage
+12月 09 10:44:14 elden kernel: 507920 pages in range for PLT usage
+12月 09 10:44:14 elden kernel: DMI: not present or invalid.
+12月 09 10:44:14 elden kernel: NET: Registered PF_NETLINK/PF_ROUTE protocol family
+12月 09 10:44:14 elden kernel: DMA: preallocated 2048 KiB GFP_KERNEL pool for atomic allocations
+12月 09 10:44:14 elden kernel: DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+12月 09 10:44:14 elden kernel: audit: initializing netlink subsys (disabled)
+12月 09 10:44:14 elden kernel: audit: type=2000 audit(0.020:1): state=initialized audit_enabled=0 res=1
+12月 09 10:44:14 elden kernel: thermal_sys: Registered thermal governor 'step_wise'
+12月 09 10:44:14 elden kernel: thermal_sys: Registered thermal governor 'power_allocator'
+12月 09 10:44:14 elden kernel: cpuidle: using governor menu
+12月 09 10:44:14 elden kernel: NET: Registered PF_QIPCRTR protocol family
+12月 09 10:44:14 elden kernel: hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+12月 09 10:44:14 elden kernel: ASID allocator initialised with 65536 entries
+12月 09 10:44:14 elden kernel: Serial: AMBA PL011 UART driver
+12月 09 10:44:14 elden kernel: printk: legacy console [ramoops-1] enabled
+12月 09 10:44:14 elden kernel: pstore: Registered ramoops as persistent store backend
+12月 09 10:44:14 elden kernel: ramoops: using 0x400000@0xc2000000, ecc: 0
+12月 09 10:44:14 elden kernel: CPUidle PSCI: Initialized CPU PM domain topology using OSI mode
+12月 09 10:44:14 elden kernel: /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/phy@ae95000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae95000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/phy@ae97000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae97000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae95000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae96000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae96000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+12月 09 10:44:14 elden kernel: /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@af54000
+12月 09 10:44:14 elden kernel: /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+12月 09 10:44:14 elden kernel: /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+12月 09 10:44:14 elden kernel: /soc@0/isp@ad27000: Fixed dependency cycle(s) with /soc@0/cci@ac7b000/i2c-bus@0/camera@56
+12月 09 10:44:14 elden kernel: /soc@0/cci@ac7b000/i2c-bus@0/camera@56: Fixed dependency cycle(s) with /soc@0/isp@ad27000
+12月 09 10:44:14 elden kernel: /soc@0/isp@ad27000: Fixed dependency cycle(s) with /soc@0/cci@ac7c000/i2c-bus@0/camera@31
+12月 09 10:44:14 elden kernel: /soc@0/cci@ac7c000/i2c-bus@0/camera@31: Fixed dependency cycle(s) with /soc@0/isp@ad27000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@af54000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+12月 09 10:44:14 elden kernel: /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+12月 09 10:44:14 elden kernel: /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae95000
+12月 09 10:44:14 elden kernel: /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae97000
+12月 09 10:44:14 elden kernel: /soc@0/tmc@1004f000: Fixed dependency cycle(s) with /soc@0/ctcu@10001000
+12月 09 10:44:14 elden kernel: /soc@0/tmc@10048000: Fixed dependency cycle(s) with /soc@0/ctcu@10001000
+12月 09 10:44:14 elden kernel: /soc@0/replicator@1004e000: Fixed dependency cycle(s) with /soc@0/tmc@10048000
+12月 09 10:44:14 elden kernel: /soc@0/tmc@1004f000: Fixed dependency cycle(s) with /soc@0/replicator@1004e000
+12月 09 10:44:14 elden kernel: /soc@0/ctcu@10001000: Fixed dependency cycle(s) with /soc@0/tmc@1004f000
+12月 09 10:44:14 elden kernel: /soc@0/replicator@1004e000: Fixed dependency cycle(s) with /soc@0/tmc@1004f000
+12月 09 10:44:14 elden kernel: /soc@0/tmc@10048000: Fixed dependency cycle(s) with /soc@0/replicator@1004e000
+12月 09 10:44:14 elden kernel: /soc@0/ctcu@10001000: Fixed dependency cycle(s) with /soc@0/tmc@10048000
+12月 09 10:44:14 elden kernel: /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/stm@10002000
+12月 09 10:44:14 elden kernel: /soc@0/stm@10002000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+12月 09 10:44:14 elden kernel: /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/tpda@10004000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10004000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@1000f000: Fixed dependency cycle(s) with /soc@0/tpda@10004000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10004000: Fixed dependency cycle(s) with /soc@0/tpdm@1000f000
+12月 09 10:44:14 elden kernel: /soc@0/funnel@10b04000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+12月 09 10:44:14 elden kernel: /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/funnel@10b04000
+12月 09 10:44:14 elden kernel: /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+12月 09 10:44:14 elden kernel: /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+12月 09 10:44:14 elden kernel: /soc@0/replicator@1004e000: Fixed dependency cycle(s) with /soc@0/replicator@10046000
+12月 09 10:44:14 elden kernel: /soc@0/replicator@10046000: Fixed dependency cycle(s) with /soc@0/replicator@1004e000
+12月 09 10:44:14 elden kernel: /soc@0/replicator@10b06000: Fixed dependency cycle(s) with /soc@0/replicator@10046000
+12月 09 10:44:14 elden kernel: /soc@0/replicator@10046000: Fixed dependency cycle(s) with /soc@0/replicator@10b06000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10803000: Fixed dependency cycle(s) with /soc@0/tpdm@10800000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@10800000: Fixed dependency cycle(s) with /soc@0/tpda@10803000
+12月 09 10:44:14 elden kernel: /soc@0/funnel@10804000: Fixed dependency cycle(s) with /soc@0/tpda@10803000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10803000: Fixed dependency cycle(s) with /soc@0/funnel@10804000
+12月 09 10:44:14 elden kernel: /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/funnel@10804000
+12月 09 10:44:14 elden kernel: /soc@0/funnel@10804000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+12月 09 10:44:14 elden kernel: /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@1082c000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@1082c000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+12月 09 10:44:14 elden kernel: /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@10841000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@10841000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10851000: Fixed dependency cycle(s) with /soc@0/tpdm@1084e000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@1084e000: Fixed dependency cycle(s) with /soc@0/tpda@10851000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10851000: Fixed dependency cycle(s) with /soc@0/tpdm@1084f000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@1084f000: Fixed dependency cycle(s) with /soc@0/tpda@10851000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10851000: Fixed dependency cycle(s) with /soc@0/tpdm@10850000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@10850000: Fixed dependency cycle(s) with /soc@0/tpda@10851000
+12月 09 10:44:14 elden kernel: /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpda@10851000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10851000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10986000: Fixed dependency cycle(s) with /soc@0/tpdm@10980000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@10980000: Fixed dependency cycle(s) with /soc@0/tpda@10986000
+12月 09 10:44:14 elden kernel: /soc@0/funnel@10987000: Fixed dependency cycle(s) with /soc@0/tpda@10986000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10986000: Fixed dependency cycle(s) with /soc@0/funnel@10987000
+12月 09 10:44:14 elden kernel: /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/funnel@10987000
+12月 09 10:44:14 elden kernel: /soc@0/funnel@10987000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+12月 09 10:44:14 elden kernel: /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a3000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@109a3000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+12月 09 10:44:14 elden kernel: /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a4000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@109a4000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+12月 09 10:44:14 elden kernel: /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a5000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@109a5000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+12月 09 10:44:14 elden kernel: /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a6000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@109a6000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+12月 09 10:44:14 elden kernel: /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a7000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@109a7000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+12月 09 10:44:14 elden kernel: /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a8000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@109a8000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+12月 09 10:44:14 elden kernel: /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a9000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@109a9000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+12月 09 10:44:14 elden kernel: /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109aa000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@109aa000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@109d0000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+12月 09 10:44:14 elden kernel: /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109d0000
+12月 09 10:44:14 elden kernel: /soc@0/tmc@10b05000: Fixed dependency cycle(s) with /soc@0/funnel@10b04000
+12月 09 10:44:14 elden kernel: /soc@0/funnel@10b04000: Fixed dependency cycle(s) with /soc@0/tmc@10b05000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/funnel@10b04000
+12月 09 10:44:14 elden kernel: /soc@0/funnel@10b04000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+12月 09 10:44:14 elden kernel: /soc@0/replicator@10b06000: Fixed dependency cycle(s) with /soc@0/tmc@10b05000
+12月 09 10:44:14 elden kernel: /soc@0/tmc@10b05000: Fixed dependency cycle(s) with /soc@0/replicator@10b06000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@10b0d000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b0d000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@10b0c000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b0c000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@10b0b000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b0b000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@10b0a000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b0a000
+12月 09 10:44:14 elden kernel: /soc@0/tpdm@10b09000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b09000
+12月 09 10:44:14 elden kernel: /soc@0/interrupt-controller@16000000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@16000000
+12月 09 10:44:14 elden kernel: /soc@0/ufs@1d84000: Fixed dependency cycle(s) with /soc@0/phy@1d80000
+12月 09 10:44:14 elden kernel: /soc@0/phy@1d80000: Fixed dependency cycle(s) with /soc@0/ufs@1d84000
+12月 09 10:44:14 elden kernel: /soc@0/rsc@16500000/regulators-0: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-0/bob2
+12月 09 10:44:14 elden kernel: /soc@0/rsc@16500000/regulators-0: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-0/bob1
+12月 09 10:44:14 elden kernel: /soc@0/rsc@16500000/regulators-1: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-1/smps1
+12月 09 10:44:14 elden kernel: /soc@0/rsc@16500000/regulators-3: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-3/smps3
+12月 09 10:44:14 elden kernel: /soc@0/rsc@16500000/regulators-1: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-4/smps7
+12月 09 10:44:14 elden kernel: /soc@0/rsc@16500000/regulators-4: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-1/smps1
+12月 09 10:44:14 elden kernel: /soc@0/rsc@16500000/regulators-4: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-4/smps7
+12月 09 10:44:14 elden kernel: /tpdm-cdsp-llm: Fixed dependency cycle(s) with /soc@0/tpda@10986000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10986000: Fixed dependency cycle(s) with /tpdm-cdsp-llm
+12月 09 10:44:14 elden kernel: /tpdm-cdsp-llm2: Fixed dependency cycle(s) with /soc@0/tpda@10986000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10986000: Fixed dependency cycle(s) with /tpdm-cdsp-llm2
+12月 09 10:44:14 elden kernel: /tpdm-modem1: Fixed dependency cycle(s) with /soc@0/tpda@10803000
+12月 09 10:44:14 elden kernel: /soc@0/tpda@10803000: Fixed dependency cycle(s) with /tpdm-modem1
+12月 09 10:44:14 elden kernel: /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@43: Fixed dependency cycle(s) with /pmic-glink/connector@0
+12月 09 10:44:14 elden kernel: /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@43
+12月 09 10:44:14 elden kernel: /soc@0/phy@88e8000: Fixed dependency cycle(s) with /pmic-glink/connector@0
+12月 09 10:44:14 elden kernel: /soc@0/usb@a600000: Fixed dependency cycle(s) with /pmic-glink/connector@0
+12月 09 10:44:14 elden kernel: /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+12月 09 10:44:14 elden kernel: /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/usb@a600000
+12月 09 10:44:14 elden kernel: /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@42: Fixed dependency cycle(s) with /pmic-glink/connector@1
+12月 09 10:44:14 elden kernel: /pmic-glink/connector@1: Fixed dependency cycle(s) with /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@42
+12月 09 10:44:14 elden kernel: /soc@0/usb@a600000: Fixed dependency cycle(s) with /pmic-glink/connector@1
+12月 09 10:44:14 elden kernel: /pmic-glink/connector@1: Fixed dependency cycle(s) with /soc@0/usb@a600000
+12月 09 10:44:14 elden kernel: HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+12月 09 10:44:14 elden kernel: HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+12月 09 10:44:14 elden kernel: HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+12月 09 10:44:14 elden kernel: HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+12月 09 10:44:14 elden kernel: HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+12月 09 10:44:14 elden kernel: HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+12月 09 10:44:14 elden kernel: HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+12月 09 10:44:14 elden kernel: HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+12月 09 10:44:14 elden kernel: raid6: using neon recovery algorithm
+12月 09 10:44:14 elden kernel: iommu: Default domain type: Translated
+12月 09 10:44:14 elden kernel: iommu: DMA domain TLB invalidation policy: strict mode
+12月 09 10:44:14 elden kernel: SCSI subsystem initialized
+12月 09 10:44:14 elden kernel: libata version 3.00 loaded.
+12月 09 10:44:14 elden kernel: usbcore: registered new interface driver usbfs
+12月 09 10:44:14 elden kernel: usbcore: registered new interface driver hub
+12月 09 10:44:14 elden kernel: usbcore: registered new device driver usb
+12月 09 10:44:14 elden kernel: pps_core: LinuxPPS API ver. 1 registered
+12月 09 10:44:14 elden kernel: pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+12月 09 10:44:14 elden kernel: PTP clock support registered
+12月 09 10:44:14 elden kernel: EDAC MC: Ver: 3.0.0
+12月 09 10:44:14 elden kernel: scmi_core: SCMI protocol bus registered
+12月 09 10:44:14 elden kernel: FPGA manager framework
+12月 09 10:44:14 elden kernel: Advanced Linux Sound Architecture Driver Initialized.
+12月 09 10:44:14 elden kernel: Bluetooth: Core ver 2.22
+12月 09 10:44:14 elden kernel: NET: Registered PF_BLUETOOTH protocol family
+12月 09 10:44:14 elden kernel: Bluetooth: HCI device and connection manager initialized
+12月 09 10:44:14 elden kernel: Bluetooth: HCI socket layer initialized
+12月 09 10:44:14 elden kernel: Bluetooth: L2CAP socket layer initialized
+12月 09 10:44:14 elden kernel: Bluetooth: SCO socket layer initialized
+12月 09 10:44:14 elden kernel: vgaarb: loaded
+12月 09 10:44:14 elden kernel: clocksource: Switched to clocksource arch_sys_counter
+12月 09 10:44:14 elden kernel: NET: Registered PF_INET protocol family
+12月 09 10:44:14 elden kernel: IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+12月 09 10:44:14 elden kernel: tcp_listen_portaddr_hash hash table entries: 8192 (order: 5, 131072 bytes, linear)
+12月 09 10:44:14 elden kernel: Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+12月 09 10:44:14 elden kernel: TCP established hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+12月 09 10:44:14 elden kernel: TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+12月 09 10:44:14 elden kernel: TCP: Hash tables configured (established 131072 bind 65536)
+12月 09 10:44:14 elden kernel: UDP hash table entries: 8192 (order: 7, 524288 bytes, linear)
+12月 09 10:44:14 elden kernel: NET: Registered PF_UNIX/PF_LOCAL protocol family
+12月 09 10:44:14 elden kernel: RPC: Registered named UNIX socket transport module.
+12月 09 10:44:14 elden kernel: RPC: Registered udp transport module.
+12月 09 10:44:14 elden kernel: RPC: Registered tcp transport module.
+12月 09 10:44:14 elden kernel: RPC: Registered tcp-with-tls transport module.
+12月 09 10:44:14 elden kernel: RPC: Registered tcp NFSv4.1 backchannel transport module.
+12月 09 10:44:14 elden kernel: PCI: CLS 0 bytes, default 64
+12月 09 10:44:14 elden kernel: Unpacking initramfs...
+12月 09 10:44:14 elden kernel: Initialise system trusted keyrings
+12月 09 10:44:14 elden kernel: workingset: timestamp_bits=42 (anon: 37) max_order=22 bucket_order=0 (anon: 0)
+12月 09 10:44:14 elden kernel: squashfs: version 4.0 (2009/01/31) Phillip Lougher
+12月 09 10:44:14 elden kernel: NFS: Registering the id_resolver key type
+12月 09 10:44:14 elden kernel: Key type id_resolver registered
+12月 09 10:44:14 elden kernel: Key type id_legacy registered
+12月 09 10:44:14 elden kernel: nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+12月 09 10:44:14 elden kernel: nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+12月 09 10:44:14 elden kernel: Key type asymmetric registered
+12月 09 10:44:14 elden kernel: Asymmetric key parser 'x509' registered
+12月 09 10:44:14 elden kernel: Block layer SCSI generic (bsg) driver version 0.4 loaded (major 240)
+12月 09 10:44:14 elden kernel: io scheduler mq-deadline registered
+12月 09 10:44:14 elden kernel: io scheduler kyber registered
+12月 09 10:44:14 elden kernel: io scheduler bfq registered
+12月 09 10:44:14 elden kernel: xor: measuring software checksum speed
+12月 09 10:44:14 elden kernel:    eor3            : 36684 MB/sec
+12月 09 10:44:14 elden kernel:    32regs          : 22023 MB/sec
+12月 09 10:44:14 elden kernel:    8regs           : 22028 MB/sec
+12月 09 10:44:14 elden kernel: xor: using function: eor3 (36684 MB/sec)
+12月 09 10:44:14 elden kernel: raid6: int64x1  gen()  3881 MB/s
+12月 09 10:44:14 elden kernel: raid6: int64x2  gen()  5014 MB/s
+12月 09 10:44:14 elden kernel: raid6: int64x4  gen()  5828 MB/s
+12月 09 10:44:14 elden kernel: raid6: int64x8  gen()  4381 MB/s
+12月 09 10:44:14 elden kernel: raid6: neonx1   gen()  9551 MB/s
+12月 09 10:44:14 elden kernel: raid6: neonx2   gen() 10903 MB/s
+12月 09 10:44:14 elden kernel: raid6: neonx4   gen() 11488 MB/s
+12月 09 10:44:14 elden kernel: raid6: neonx8   gen() 11396 MB/s
+12月 09 10:44:14 elden kernel: raid6: using algorithm neonx4 gen() 11488 MB/s
+12月 09 10:44:14 elden kernel: raid6: .... xor() 9393 MB/s, rmw enabled
+12月 09 10:44:14 elden kernel: ledtrig-cpu: registered to indicate activity on CPUs
+12月 09 10:44:14 elden kernel: vreg_s1d_0p97: Setting 880000-1100000uV
+12月 09 10:44:14 elden kernel: vreg_s7i_1p2: Setting 1224000-1340000uV
+12月 09 10:44:14 elden kernel: vreg_s8i_0p9: Setting 900000-972000uV
+12月 09 10:44:14 elden kernel: vreg_s3d_1p2: Setting 1200000-1300000uV
+12月 09 10:44:14 elden kernel: vreg_l1i_1p2: Setting 1200000-1200000uV
+12月 09 10:44:14 elden kernel: vreg_s4d_0p85: Setting 500000-1036000uV
+12月 09 10:44:14 elden kernel: vreg_l2i_1p2: Setting 1200000-1200000uV
+12月 09 10:44:14 elden kernel: vreg_l1d_1p2: Setting 1200000-1200000uV
+12月 09 10:44:14 elden kernel: vreg_l3i_0p88: Setting 880000-912000uV
+12月 09 10:44:14 elden kernel: vreg_l2d_0p88: Setting 880000-912000uV
+12月 09 10:44:14 elden kernel: vreg_l3d_0p88: Setting 880000-920000uV
+12月 09 10:44:14 elden kernel: Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+12月 09 10:44:14 elden kernel: msm_serial: driver initialized
+12月 09 10:44:14 elden kernel: SuperH (H)SCI(F) driver initialized
+12月 09 10:44:14 elden kernel: STM32 USART driver initialized
+12月 09 10:44:14 elden kernel: loop: module loaded
+12月 09 10:44:14 elden kernel: megasas: 07.734.00.00-rc1
+12月 09 10:44:14 elden kernel: spmi_pmic_arb c400000.spmi: PMIC arbiter version v7 (0x70020000)
+12月 09 10:44:14 elden kernel: tun: Universal TUN/TAP device driver, 1.6
+12月 09 10:44:14 elden kernel: VFIO - User Level meta-driver version: 0.3
+12月 09 10:44:14 elden kernel: usbcore: registered new interface driver usb-storage
+12月 09 10:44:14 elden kernel: mousedev: PS/2 mouse device common for all mice
+12月 09 10:44:14 elden kernel: rtc-pm8xxx c400000.spmi:pmic@0:rtc@6100: registered as rtc0
+12月 09 10:44:14 elden kernel: rtc-pm8xxx c400000.spmi:pmic@0:rtc@6100: setting system clock to 1970-01-23T11:14:01 UTC (1941241)
+12月 09 10:44:14 elden kernel: i2c_dev: i2c /dev entries driver
+12月 09 10:44:14 elden kernel: input: pmic_pwrkey as /devices/platform/soc@0/c400000.spmi/spmi-0/0-00/c400000.spmi:pmic@0:pon@1300/c400000.spmi:pmic@0:pon@1300:pwrkey/input/input0
+12月 09 10:44:14 elden kernel: input: pmic_resin as /devices/platform/soc@0/c400000.spmi/spmi-0/0-00/c400000.spmi:pmic@0:pon@1300/c400000.spmi:pmic@0:pon@1300:resin/input/input1
+12月 09 10:44:14 elden kernel: Bluetooth: HCI UART driver ver 2.3
+12月 09 10:44:14 elden kernel: Bluetooth: HCI UART protocol H4 registered
+12月 09 10:44:14 elden kernel: Bluetooth: HCI UART protocol LL registered
+12月 09 10:44:14 elden kernel: Bluetooth: HCI UART protocol Broadcom registered
+12月 09 10:44:14 elden kernel: Bluetooth: HCI UART protocol QCA registered
+12月 09 10:44:14 elden kernel: Bluetooth: HCI UART protocol Marvell registered
+12月 09 10:44:14 elden kernel: arm-scmi arm-scmi.1.auto: Using scmi_mailbox_transport
+12月 09 10:44:14 elden kernel: arm-scmi arm-scmi.1.auto: SCMI max-rx-timeout: 30ms / max-msg-size: 104bytes / max-msg: 20
+12月 09 10:44:14 elden kernel: arm-scmi arm-scmi.1.auto: SCMI Notifications - Core Enabled.
+12月 09 10:44:14 elden kernel: arm-scmi arm-scmi.1.auto: SCMI Protocol v2.0 'Qualcomm:' Firmware version 0x20000
+12月 09 10:44:14 elden kernel: arm-scmi arm-scmi.1.auto: Enabling SCMI Quirk [quirk_perf_level_get_fc_force]
+12月 09 10:44:14 elden kernel: arm-scmi arm-scmi.1.auto: Enabling SCMI Quirk [quirk_clock_rates_triplet_out_of_spec]
+12月 09 10:44:14 elden kernel: cpu cpu0: EM: OPP:384000 is inefficient
+12月 09 10:44:14 elden kernel: cpu cpu0: EM: created perf domain
+12月 09 10:44:14 elden kernel: cpu cpu6: EM: created perf domain
+12月 09 10:44:14 elden kernel: scmi-perf-domain scmi_dev.4: Initialized 2 performance domains
+12月 09 10:44:14 elden kernel: SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+12月 09 10:44:14 elden kernel: clocksource: arch_mmio_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+12月 09 10:44:14 elden kernel: arch-timer-mmio 16800000.timer: mmio timer running at 19.20MHz (virt)
+12月 09 10:44:14 elden kernel: hid: raw HID events driver (C) Jiri Kosina
+12月 09 10:44:14 elden kernel: usbcore: registered new interface driver usbhid
+12月 09 10:44:14 elden kernel: usbhid: USB HID core driver
+12月 09 10:44:14 elden kernel: hw perfevents: enabled with armv8_pmuv3 PMU driver, 13 (0,80000fff) counters available
+12月 09 10:44:14 elden kernel: watchdog: NMI not fully supported
+12月 09 10:44:14 elden kernel: watchdog: Hard watchdog permanently disabled
+12月 09 10:44:14 elden kernel: Initializing XFRM netlink socket
+12月 09 10:44:14 elden kernel: NET: Registered PF_INET6 protocol family
+12月 09 10:44:14 elden kernel: Segment Routing with IPv6
+12月 09 10:44:14 elden kernel: In-situ OAM (IOAM) with IPv6
+12月 09 10:44:14 elden kernel: NET: Registered PF_PACKET protocol family
+12月 09 10:44:14 elden kernel: Bluetooth: HIDP (Human Interface Emulation) ver 1.2
+12月 09 10:44:14 elden kernel: Bluetooth: HIDP socket layer initialized
+12月 09 10:44:14 elden kernel: Key type dns_resolver registered
+12月 09 10:44:14 elden kernel: registered taskstats version 1
+12月 09 10:44:14 elden kernel: Loading compiled-in X.509 certificates
+12月 09 10:44:14 elden kernel: Demotion targets for Node 0: null
+12月 09 10:44:14 elden kernel: Btrfs loaded, zoned=no, fsverity=no
+12月 09 10:44:14 elden kernel: qcom_scm: convention: smc arm 64
+12月 09 10:44:14 elden kernel: qcom_scm firmware:scm: qseecom: found qseecom with version 0x1402000
+12月 09 10:44:14 elden kernel: qcom_scm firmware:scm: qseecom: untested machine, skipping
+12月 09 10:44:14 elden kernel: qcom-ice 1d88000.crypto: Found QC Inline Crypto Engine (ICE) v4.0.3
+12月 09 10:44:14 elden kernel: qcom-ice 1d88000.crypto: QC Hardware Key Manager (HWKM) version v2
+12月 09 10:44:14 elden kernel: qcom-ice 1d88000.crypto: Not using HWKM. Supporting raw keys only.
+12月 09 10:44:14 elden kernel: vreg_s1g_0p5: Setting 300000-700000uV
+12月 09 10:44:14 elden kernel: vreg_s3g_1p8: Setting 1856000-2000000uV
+12月 09 10:44:14 elden kernel: vreg_s4g_0p75: Setting 300000-900000uV
+12月 09 10:44:14 elden kernel: vreg_l1g_0p91: Setting 912000-936000uV
+12月 09 10:44:14 elden kernel: vreg_s2j_1p1: Setting 1000000-1100000uV
+12月 09 10:44:14 elden kernel: vreg_l2g_1p8: Setting 1200000-1856000uV
+12月 09 10:44:14 elden kernel: arm-smmu 3da0000.iommu: probing hardware configuration...
+12月 09 10:44:14 elden kernel: arm-smmu 3da0000.iommu: SMMUv2 with:
+12月 09 10:44:14 elden kernel: vreg_s3j_1p1: Setting 1000000-1100000uV
+12月 09 10:44:14 elden kernel: arm-smmu 3da0000.iommu:         stage 1 translation
+12月 09 10:44:14 elden kernel: arm-smmu 3da0000.iommu:         coherent table walk
+12月 09 10:44:14 elden kernel: arm-smmu 3da0000.iommu:         stream matching with 24 register groups
+12月 09 10:44:14 elden kernel: arm-smmu 3da0000.iommu:         21 context banks (0 stage-2 only)
+12月 09 10:44:14 elden kernel: arm-smmu 3da0000.iommu:         Supported page sizes: 0x61311000
+12月 09 10:44:14 elden kernel: arm-smmu 3da0000.iommu:         Stage-1: 48-bit VA -> 36-bit IPA
+12月 09 10:44:14 elden kernel: arm-smmu 3da0000.iommu:         preserved 0 boot mappings
+12月 09 10:44:14 elden kernel: vreg_l1j_0p91: Setting 880000-920000uV
+12月 09 10:44:14 elden kernel: platform 3d00000.gpu: Adding to iommu group 0
+12月 09 10:44:14 elden kernel: platform 3d37000.gmu: Adding to iommu group 1
+12月 09 10:44:14 elden kernel: arm-smmu 15000000.iommu: probing hardware configuration...
+12月 09 10:44:14 elden kernel: arm-smmu 15000000.iommu: SMMUv2 with:
+12月 09 10:44:14 elden kernel: arm-smmu 15000000.iommu:         stage 1 translation
+12月 09 10:44:14 elden kernel: arm-smmu 15000000.iommu:         coherent table walk
+12月 09 10:44:14 elden kernel: arm-smmu 15000000.iommu:         stream matching with 132 register groups
+12月 09 10:44:14 elden kernel: arm-smmu 15000000.iommu:         83 context banks (0 stage-2 only)
+12月 09 10:44:14 elden kernel: arm-smmu 15000000.iommu:         Supported page sizes: 0x61311000
+12月 09 10:44:14 elden kernel: arm-smmu 15000000.iommu:         Stage-1: 36-bit VA -> 36-bit IPA
+12月 09 10:44:14 elden kernel: platform 800000.dma-controller: Adding to iommu group 2
+12月 09 10:44:14 elden kernel: platform 8c0000.geniqup: Adding to iommu group 3
+12月 09 10:44:14 elden kernel: platform a00000.dma-controller: Adding to iommu group 4
+12月 09 10:44:14 elden kernel: platform ac0000.geniqup: Adding to iommu group 5
+12月 09 10:44:14 elden kernel: platform 1dc4000.dma-controller: Adding to iommu group 6
+12月 09 10:44:14 elden kernel: platform 1dfa000.crypto: Adding to iommu group 6
+12月 09 10:44:14 elden kernel: platform 8804000.mmc: Adding to iommu group 7
+12月 09 10:44:14 elden kernel: platform a600000.usb: Adding to iommu group 8
+12月 09 10:44:14 elden kernel: platform aa00000.video-codec: Adding to iommu group 9
+12月 09 10:44:14 elden kernel: platform ad27000.isp: Adding to iommu group 10
+12月 09 10:44:14 elden kernel: platform 1d84000.ufs: Adding to iommu group 11
+12月 09 10:44:14 elden kernel: amba 10048000.tmc: Adding to iommu group 12
+12月 09 10:44:14 elden kernel: amba 1004f000.tmc: Adding to iommu group 13
+12月 09 10:44:14 elden kernel: DSI PLL(0) lock failed, status=0x00000000
+12月 09 10:44:14 elden kernel: PLL(0) lock failed
+12月 09 10:44:14 elden kernel: disp_cc_mdss_pclk1_clk_src: orphan reparent failed: -110
+12月 09 10:44:14 elden kernel: DSI PLL(0) lock failed, status=0x00000000
+12月 09 10:44:14 elden kernel: PLL(0) lock failed
+12月 09 10:44:14 elden kernel: disp_cc_mdss_pclk0_clk_src: orphan reparent failed: -110
+12月 09 10:44:14 elden kernel: DSI PLL(0) lock failed, status=0x00000000
+12月 09 10:44:14 elden kernel: PLL(0) lock failed
+12月 09 10:44:14 elden kernel: disp_cc_mdss_byte1_clk_src: orphan reparent failed: -110
+12月 09 10:44:14 elden kernel: DSI PLL(0) lock failed, status=0x00000000
+12月 09 10:44:14 elden kernel: PLL(0) lock failed
+12月 09 10:44:14 elden kernel: disp_cc_mdss_byte0_clk_src: orphan reparent failed: -110
+12月 09 10:44:14 elden kernel: platform ae01000.display-controller: Adding to iommu group 14
+12月 09 10:44:14 elden kernel: platform ae01000.display-controller: boot framebuffer mapped before SID switch: iova=0x00000000fc800000 size=2b00000 translated=0x00000000fc800000
+12月 09 10:44:14 elden kernel: msm_dsi ae94000.dsi: Failed to create device link (0x180) with supplier ae96000.dsi for /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0
+12月 09 10:44:14 elden kernel: remoteproc remoteproc0: adsp is available
+12月 09 10:44:14 elden kernel: remoteproc remoteproc1: cdsp is available
+12月 09 10:44:14 elden kernel: qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 88e8000.phy for /pmic-glink/connector@0
+12月 09 10:44:14 elden kernel: geni_i2c 884000.i2c: Bus frequency not specified, default to 100kHz.
+12月 09 10:44:14 elden kernel: Freeing initrd memory: 63080K
+12月 09 10:44:14 elden kernel: remoteproc remoteproc0: powering up adsp
+12月 09 10:44:14 elden kernel: remoteproc remoteproc0: Booting fw image qcom/sm8750/adsp.mdt, size 8364
+12月 09 10:44:14 elden kernel: remoteproc remoteproc1: powering up cdsp
+12月 09 10:44:14 elden kernel: remoteproc remoteproc1: Booting fw image qcom/sm8750/cdsp.mdt, size 5084
+12月 09 10:44:14 elden kernel: geni_i2c 888000.i2c: Bus frequency not specified, default to 100kHz.
+12月 09 10:44:14 elden kernel: 898000.serial: ttyHS1 MMIO:0x0000000000898000 (irq = 213, base_baud = 0) is a MSM
+12月 09 10:44:14 elden kernel: serial serial0: tty port ttyHS1 registered
+12月 09 10:44:14 elden kernel: novatek-nvt36xxx-spi spi0.0: stock SPI CS setup/hold delays: 300 ns
+12月 09 10:44:14 elden kernel: geni_i2c a94000.i2c: Bus frequency not specified, default to 100kHz.
+12月 09 10:44:14 elden kernel: qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0042 for /pmic-glink/connector@1
+12月 09 10:44:14 elden kernel: qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0043 for /pmic-glink/connector@0
+12月 09 10:44:14 elden kernel: geni_i2c a98000.i2c: Bus frequency not specified, default to 100kHz.
+12月 09 10:44:14 elden kernel: remoteproc remoteproc1: remote processor cdsp is now up
+12月 09 10:44:14 elden kernel: remoteproc remoteproc0: remote processor adsp is now up
+12月 09 10:44:14 elden kernel: PDR: Indication received from msm/adsp/charger_pd, state: 0x1fffffff, trans-id: 1
+12月 09 10:44:14 elden kernel: PDR: Indication received from msm/adsp/audio_pd, state: 0x1fffffff, trans-id: 1
+12月 09 10:44:14 elden kernel: qcom,apr 6800000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:3
+12月 09 10:44:14 elden kernel: input: aw86927-haptics as /devices/platform/soc@0/ac0000.geniqup/a98000.i2c/i2c-6/6-005a/input/input3
+12月 09 10:44:14 elden kernel: input: aw86927-haptics as /devices/platform/soc@0/ac0000.geniqup/a98000.i2c/i2c-6/6-005b/input/input4
+12月 09 10:44:14 elden kernel: vreg_bob1: Setting 3032000-3992000uV
+12月 09 10:44:14 elden kernel: vreg_s5f_0p5: Setting 500000-1000000uV
+12月 09 10:44:14 elden kernel: vreg_l1f_0p88: Setting 880000-920000uV
+12月 09 10:44:14 elden kernel: vreg_l2f_1p2: Setting 1200000-1200000uV
+12月 09 10:44:14 elden kernel: vreg_l3f_1p8: Setting 1800000-1800000uV
+12月 09 10:44:14 elden kernel: vreg_bob2: Setting 3000000-3000000uV
+12月 09 10:44:14 elden kernel: vreg_l1b_1p8: Setting 1800000-1800000uV
+12月 09 10:44:14 elden kernel: vreg_l2b_3p0: Setting 3008000-3048000uV
+12月 09 10:44:14 elden kernel: vreg_l6b_1p8: Setting 1800000-3008000uV
+12月 09 10:44:14 elden kernel: vreg_l7b_1p8: Setting 1800000-3008000uV
+12月 09 10:44:14 elden kernel: sdhci_msm 8804000.mmc: Got CD GPIO
+12月 09 10:44:14 elden kernel: novatek-nvt36xxx-spi spi0.0: stock SPI CS setup/hold delays: 300 ns
+12月 09 10:44:14 elden kernel: input: NVTCapacitiveTouchScreen as /devices/platform/soc@0/ac0000.geniqup/a90000.spi/spi_master/spi0/spi0.0/input/input5
+12月 09 10:44:14 elden kernel: novatek-nvt36xxx-spi spi0.0: registered NVT36xxx touchscreen as panel follower
+12月 09 10:44:14 elden kernel: qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+12月 09 10:44:14 elden kernel: qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+12月 09 10:44:14 elden kernel: qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+12月 09 10:44:14 elden kernel: qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+12月 09 10:44:14 elden kernel: qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+12月 09 10:44:14 elden kernel: Bluetooth: hci0: setting up wcn7850
+12月 09 10:44:14 elden kernel: ufshcd-qcom 1d84000.ufs: freq-table-hz property not specified
+12月 09 10:44:14 elden kernel: ufshcd-qcom 1d84000.ufs: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+12月 09 10:44:14 elden kernel: ufshcd-qcom 1d84000.ufs: ufshcd_populate_vreg: Unable to find vccq2-supply regulator, assuming enabled
+12月 09 10:44:14 elden kernel: ufshcd-qcom 1d84000.ufs: MCQ resource not found in device tree
+12月 09 10:44:14 elden kernel: ufshcd-qcom 1d84000.ufs: MCQ mode is disabled, err=-19
+12月 09 10:44:14 elden kernel: scsi host0: ufshcd
+12月 09 10:44:14 elden kernel: mmc0: SDHCI controller on 8804000.mmc [8804000.mmc] using ADMA 64-bit
+12月 09 10:44:14 elden kernel: scsi 0:0:0:49488: Well-known LUN    SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+12月 09 10:44:14 elden kernel: scsi 0:0:0:49476: Well-known LUN    SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+12月 09 10:44:14 elden kernel: scsi 0:0:0:49456: Well-known LUN    SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+12月 09 10:44:14 elden kernel: scsi 0:0:0:0: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+12月 09 10:44:14 elden kernel: scsi 0:0:0:1: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+12月 09 10:44:14 elden kernel: sd 0:0:0:0: [sda] 123871232 4096-byte logical blocks: (507 GB/473 GiB)
+12月 09 10:44:14 elden kernel: sd 0:0:0:0: [sda] Write Protect is off
+12月 09 10:44:14 elden kernel: sd 0:0:0:0: [sda] Mode Sense: 00 32 00 10
+12月 09 10:44:14 elden kernel: sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+12月 09 10:44:14 elden kernel: sd 0:0:0:0: [sda] Preferred minimum I/O size 524288 bytes
+12月 09 10:44:14 elden kernel: sd 0:0:0:0: [sda] Optimal transfer size 524288 bytes
+12月 09 10:44:14 elden kernel: scsi 0:0:0:2: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+12月 09 10:44:14 elden kernel: sd 0:0:0:1: [sdb] 5120 4096-byte logical blocks: (21.0 MB/20.0 MiB)
+12月 09 10:44:14 elden kernel: sd 0:0:0:1: [sdb] Write Protect is off
+12月 09 10:44:14 elden kernel: sd 0:0:0:1: [sdb] Mode Sense: 00 32 00 10
+12月 09 10:44:14 elden kernel: sd 0:0:0:1: [sdb] Write cache: enabled, read cache: enabled, supports DPO and FUA
+12月 09 10:44:14 elden kernel: sd 0:0:0:1: [sdb] Preferred minimum I/O size 524288 bytes
+12月 09 10:44:14 elden kernel: sd 0:0:0:1: [sdb] Optimal transfer size 524288 bytes
+12月 09 10:44:14 elden kernel: scsi 0:0:0:3: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+12月 09 10:44:14 elden kernel: sd 0:0:0:2: [sdc] 5120 4096-byte logical blocks: (21.0 MB/20.0 MiB)
+12月 09 10:44:14 elden kernel: sd 0:0:0:2: [sdc] Write Protect is off
+12月 09 10:44:14 elden kernel: sd 0:0:0:2: [sdc] Mode Sense: 00 32 00 10
+12月 09 10:44:14 elden kernel: sd 0:0:0:2: [sdc] Write cache: enabled, read cache: enabled, supports DPO and FUA
+12月 09 10:44:14 elden kernel: sd 0:0:0:2: [sdc] Preferred minimum I/O size 524288 bytes
+12月 09 10:44:14 elden kernel: sd 0:0:0:2: [sdc] Optimal transfer size 524288 bytes
+12月 09 10:44:14 elden kernel: scsi 0:0:0:4: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+12月 09 10:44:14 elden kernel: sd 0:0:0:3: [sdd] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+12月 09 10:44:14 elden kernel: sd 0:0:0:3: [sdd] Write Protect is off
+12月 09 10:44:14 elden kernel: sd 0:0:0:3: [sdd] Mode Sense: 00 32 00 10
+12月 09 10:44:14 elden kernel: sd 0:0:0:3: [sdd] Write cache: enabled, read cache: enabled, supports DPO and FUA
+12月 09 10:44:14 elden kernel: sd 0:0:0:3: [sdd] Preferred minimum I/O size 524288 bytes
+12月 09 10:44:14 elden kernel: sd 0:0:0:3: [sdd] Optimal transfer size 524288 bytes
+12月 09 10:44:14 elden kernel: scsi 0:0:0:5: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+12月 09 10:44:14 elden kernel: sd 0:0:0:4: [sde] 1048576 4096-byte logical blocks: (4.29 GB/4.00 GiB)
+12月 09 10:44:14 elden kernel: sd 0:0:0:4: [sde] Write Protect is off
+12月 09 10:44:14 elden kernel: sd 0:0:0:4: [sde] Mode Sense: 00 32 00 10
+12月 09 10:44:14 elden kernel: sd 0:0:0:4: [sde] Write cache: enabled, read cache: enabled, supports DPO and FUA
+12月 09 10:44:14 elden kernel: sd 0:0:0:4: [sde] Preferred minimum I/O size 524288 bytes
+12月 09 10:44:14 elden kernel: sd 0:0:0:4: [sde] Optimal transfer size 524288 bytes
+12月 09 10:44:14 elden kernel: qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier a600000.usb for /pmic-glink/connector@1
+12月 09 10:44:14 elden kernel: qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier a600000.usb for /pmic-glink/connector@0
+12月 09 10:44:14 elden kernel:  sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15 sda16 sda17
+12月 09 10:44:14 elden kernel: sd 0:0:0:0: [sda] Attached SCSI disk
+12月 09 10:44:14 elden kernel: sd 0:0:0:5: [sdf] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+12月 09 10:44:14 elden kernel: sd 0:0:0:5: [sdf] Write Protect is off
+12月 09 10:44:14 elden kernel: sd 0:0:0:5: [sdf] Mode Sense: 00 32 00 10
+12月 09 10:44:14 elden kernel: sd 0:0:0:5: [sdf] Write cache: enabled, read cache: enabled, supports DPO and FUA
+12月 09 10:44:14 elden kernel: sd 0:0:0:5: [sdf] Preferred minimum I/O size 524288 bytes
+12月 09 10:44:14 elden kernel: sd 0:0:0:5: [sdf] Optimal transfer size 524288 bytes
+12月 09 10:44:14 elden kernel: input: gpio-keys as /devices/platform/gpio-keys/input/input6
+12月 09 10:44:14 elden kernel: cfg80211: Loading compiled-in X.509 certificates for regulatory database
+12月 09 10:44:14 elden kernel: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+12月 09 10:44:14 elden kernel: Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+12月 09 10:44:14 elden kernel: faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+12月 09 10:44:14 elden kernel: cfg80211: failed to load regulatory.db
+12月 09 10:44:14 elden kernel: clk: Not disabling unused clocks
+12月 09 10:44:14 elden kernel: PM: genpd: Not disabling unused power domains
+12月 09 10:44:14 elden kernel: ALSA device list:
+12月 09 10:44:14 elden kernel:   No soundcards found.
+12月 09 10:44:14 elden kernel:  sdb: sdb1 sdb2 sdb3 sdb4 sdb5
+12月 09 10:44:14 elden kernel: sd 0:0:0:1: [sdb] Attached SCSI disk
+12月 09 10:44:14 elden kernel:  sdc: sdc1 sdc2 sdc3 sdc4 sdc5
+12月 09 10:44:14 elden kernel: sd 0:0:0:2: [sdc] Attached SCSI disk
+12月 09 10:44:14 elden kernel:  sdd: sdd1 sdd2 sdd3
+12月 09 10:44:14 elden kernel: sd 0:0:0:3: [sdd] Attached SCSI disk
+12月 09 10:44:14 elden kernel:  sde: sde1 sde2 sde3 sde4 sde5 sde6 sde7 sde8 sde9 sde10 sde11 sde12 sde13 sde14 sde15 sde16 sde17 sde18 sde19 sde20 sde21 sde22 sde23 sde24 sde25 sde26 sde27 sde28 sde29 sde30 sde31 sde32 sde33 sde34 sde35 sde36 sde37 sde38 sde39 sde40 sde41 sde42 sde43 sde44 sde45 sde46 sde47 sde48 sde49 sde50 sde51 sde52 sde53 sde54 sde55 sde56 sde57 sde58 sde59 sde60 sde61 sde62 sde63 sde64 sde65 sde66 sde67 sde68 sde69 sde70 sde71 sde72 sde73 sde74 sde75 sde76 sde77 sde78
+12月 09 10:44:14 elden kernel: sd 0:0:0:4: [sde] Attached SCSI disk
+12月 09 10:44:14 elden kernel: mmc0: new high speed SDXC card at address b368
+12月 09 10:44:14 elden kernel: mmcblk0: mmc0:b368 CBADS 58.6 GiB
+12月 09 10:44:14 elden kernel:  mmcblk0: p1
+12月 09 10:44:14 elden kernel:  sdf: sdf1 sdf2 sdf3 sdf4 sdf5
+12月 09 10:44:14 elden kernel: sd 0:0:0:5: [sdf] Attached SCSI disk
+12月 09 10:44:14 elden kernel: qcom-pcie 1c00000.pcie: iATU: unroll T, 8 ob, 8 ib, align 4K, limit 1024G
+12月 09 10:44:14 elden kernel: Bluetooth: hci0: QCA Product ID   :0x00000021
+12月 09 10:44:14 elden kernel: Bluetooth: hci0: QCA SOC Version  :0x40210200
+12月 09 10:44:14 elden kernel: Bluetooth: hci0: QCA ROM Version  :0x00000200
+12月 09 10:44:14 elden kernel: Bluetooth: hci0: QCA Patch Version:0x00006d58
+12月 09 10:44:14 elden kernel: Bluetooth: hci0: QCA controller version 0x02000200
+12月 09 10:44:14 elden kernel: Bluetooth: hci0: QCA Downloading qca/brhbtfw20.tlv
+12月 09 10:44:14 elden kernel: qcom-pcie 1c00000.pcie: PCIe Gen.3 x2 link up
+12月 09 10:44:14 elden kernel: qcom-pcie 1c00000.pcie: PCI host bridge to bus 0000:00
+12月 09 10:44:14 elden kernel: pci_bus 0000:00: root bus resource [bus 00-ff]
+12月 09 10:44:14 elden kernel: pci_bus 0000:00: root bus resource [io  0x0000-0xfffff]
+12月 09 10:44:14 elden kernel: pci_bus 0000:00: root bus resource [mem 0x40300000-0x63ffffff]
+12月 09 10:44:14 elden kernel: pci_bus 0000:00: root bus resource [mem 0x400000000-0x6ffffffff]
+12月 09 10:44:14 elden kernel: pci 0000:00:00.0: [17cb:011c] type 01 class 0x060400 PCIe Root Port
+12月 09 10:44:14 elden kernel: pci 0000:00:00.0: BAR 0 [mem 0x00000000-0x00000fff]
+12月 09 10:44:14 elden kernel: pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+12月 09 10:44:14 elden kernel: pci 0000:00:00.0:   bridge window [io  0x0000-0x0fff]
+12月 09 10:44:14 elden kernel: pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+12月 09 10:44:14 elden kernel: pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+12月 09 10:44:14 elden kernel: pci 0000:00:00.0: PME# supported from D0 D3hot D3cold
+12月 09 10:44:14 elden kernel: pci 0000:00:00.0: Adding to iommu group 15
+12月 09 10:44:14 elden kernel: pci 0000:01:00.0: [17cb:110e] type 00 class 0x028000 PCIe Endpoint
+12月 09 10:44:14 elden kernel: pci 0000:01:00.0: BAR 0 [mem 0x00000000-0x001fffff 64bit]
+12月 09 10:44:14 elden kernel: pci 0000:01:00.0: BAR 2 [mem 0x00000000-0x00007fff 64bit]
+12月 09 10:44:14 elden kernel: pci 0000:01:00.0: PME# supported from D0 D3hot D3cold
+12月 09 10:44:14 elden kernel: pci 0000:01:00.0: Adding to iommu group 15
+12月 09 10:44:14 elden kernel: pci 0000:01:00.0: ASPM: default states L0s L1
+12月 09 10:44:14 elden kernel: pci 0000:00:00.0: bridge window [io  0x1000-0x0fff] to [bus 01-ff] add_size 1000
+12月 09 10:44:14 elden kernel: pci 0000:00:00.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 01-ff] add_size 200000 add_align 100000
+12月 09 10:44:14 elden kernel: pci 0000:00:00.0: bridge window [mem 0x40300000-0x405fffff]: assigned
+12月 09 10:44:14 elden kernel: pci 0000:00:00.0: bridge window [mem 0x400000000-0x4001fffff 64bit pref]: assigned
+12月 09 10:44:14 elden kernel: pci 0000:00:00.0: BAR 0 [mem 0x40600000-0x40600fff]: assigned
+12月 09 10:44:14 elden kernel: pci 0000:00:00.0: bridge window [io  0x1000-0x1fff]: assigned
+12月 09 10:44:14 elden kernel: pci 0000:01:00.0: BAR 0 [mem 0x40400000-0x405fffff 64bit]: assigned
+12月 09 10:44:14 elden kernel: pci 0000:01:00.0: BAR 2 [mem 0x40300000-0x40307fff 64bit]: assigned
+12月 09 10:44:14 elden kernel: pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+12月 09 10:44:14 elden kernel: pci 0000:00:00.0:   bridge window [io  0x1000-0x1fff]
+12月 09 10:44:14 elden kernel: pci 0000:00:00.0:   bridge window [mem 0x40300000-0x405fffff]
+12月 09 10:44:14 elden kernel: pci 0000:00:00.0:   bridge window [mem 0x400000000-0x4001fffff 64bit pref]
+12月 09 10:44:14 elden kernel: pci_bus 0000:00: resource 4 [io  0x0000-0xfffff]
+12月 09 10:44:14 elden kernel: pci_bus 0000:00: resource 5 [mem 0x40300000-0x63ffffff]
+12月 09 10:44:14 elden kernel: pci_bus 0000:00: resource 6 [mem 0x400000000-0x6ffffffff]
+12月 09 10:44:14 elden kernel: pci_bus 0000:01: resource 0 [io  0x1000-0x1fff]
+12月 09 10:44:14 elden kernel: pci_bus 0000:01: resource 1 [mem 0x40300000-0x405fffff]
+12月 09 10:44:14 elden kernel: pci_bus 0000:01: resource 2 [mem 0x400000000-0x4001fffff 64bit pref]
+12月 09 10:44:14 elden kernel: pcieport 0000:00:00.0: PME: Signaling with IRQ 234
+12月 09 10:44:14 elden kernel: pcieport 0000:00:00.0: AER: enabled with IRQ 234
+12月 09 10:44:14 elden kernel: ath12k_wifi7_pci 0000:01:00.0: BAR 0 [mem 0x40400000-0x405fffff 64bit]: assigned
+12月 09 10:44:14 elden kernel: ath12k_wifi7_pci 0000:01:00.0: enabling device (0000 -> 0002)
+12月 09 10:44:14 elden kernel: ath12k_wifi7_pci 0000:01:00.0: Wi-Fi 7 Hardware name: peach hw2.0
+12月 09 10:44:14 elden kernel: ath12k_wifi7_pci 0000:01:00.0: MSI vectors: 32
+12月 09 10:44:14 elden kernel: mhi mhi0: Requested to power ON
+12月 09 10:44:14 elden kernel: mhi mhi0: Power on setup success
+12月 09 10:44:14 elden kernel: mhi mhi0: Wait for device to enter SBL or Mission mode
+12月 09 10:44:14 elden kernel: qcom-apm gprsvc:service:2:3: CMD timeout for [1001021] opcode
+12月 09 10:44:14 elden kernel: platform 6800000.remoteproc:glink-edge:gpr:service@3:dais: Adding to iommu group 16
+12月 09 10:44:14 elden kernel: qcom,apr 6800000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:7
+12月 09 10:44:14 elden kernel: rx_macro 6ac0000.codec: Driver needs fixing: Unsorted reg_defaults, sorting the copy
+12月 09 10:44:14 elden kernel: qcom-soundwire 7630000.soundwire: dout-ports (0) mismatch with controller (1)
+12月 09 10:44:14 elden kernel: wcd939x_codec audio-codec: bound sdw:2:0:0217:010e:00:4 (ops wcd_sdw_component_ops)
+12月 09 10:44:14 elden kernel: wcd939x_codec audio-codec: bound sdw:3:0:0217:010e:00:3 (ops wcd_sdw_component_ops)
+12月 09 10:44:14 elden kernel: wsa_macro 6aa0000.codec: Driver needs fixing: Unsorted reg_defaults, sorting the copy
+12月 09 10:44:14 elden kernel: wsa_macro 6b00000.codec: Driver needs fixing: Unsorted reg_defaults, sorting the copy
+12月 09 10:44:14 elden kernel: snd-sc8280xp sound: ASoC: Parent card not yet available, widget card binding deferred
+12月 09 10:44:14 elden kernel: ALSA: Control name 'stream0.vol_ctrl0 MultiMedia1 Playback Volume' truncated to 'stream0.vol_ctrl0 MultiMedia1 Playback Volu'
+12月 09 10:44:14 elden kernel: ALSA: Control name 'stream1.vol_ctrl1 MultiMedia2 Playback Volume' truncated to 'stream1.vol_ctrl1 MultiMedia2 Playback Volu'
+12月 09 10:44:14 elden kernel: input: Lenovo-Y700-Gen4 Headset Jack as /devices/platform/sound/sound/card0/input7
+12月 09 10:44:14 elden kernel: ath12k_wifi7_pci 0000:01:00.0: failed to set mhi state: POWER_ON(2)
+12月 09 10:44:14 elden kernel: ath12k_wifi7_pci 0000:01:00.0: failed to start mhi: -110
+12月 09 10:44:14 elden kernel: ath12k_wifi7_pci 0000:01:00.0: failed to power up :-110
+12月 09 10:44:14 elden kernel: ath12k_wifi7_pci 0000:01:00.0: failed to create soc 0 core: -110
+12月 09 10:44:14 elden kernel: ath12k_wifi7_pci 0000:01:00.0: unable to create hw group
+12月 09 10:44:14 elden kernel: ath12k_wifi7_pci 0000:01:00.0: failed to init core: -110
+12月 09 10:44:14 elden kernel: ath12k_wifi7_pci 0000:01:00.0: probe with driver ath12k_wifi7_pci failed with error -110
+12月 09 10:44:14 elden kernel: Freeing unused kernel memory: 4608K
+12月 09 10:44:14 elden kernel: Run /init as init process
+12月 09 10:44:14 elden kernel:   with arguments:
+12月 09 10:44:14 elden kernel:     /init
+12月 09 10:44:14 elden kernel:   with environment:
+12月 09 10:44:14 elden kernel:     HOME=/
+12月 09 10:44:14 elden kernel:     TERM=linux
+12月 09 10:44:14 elden kernel:     elden_root=LABEL=linux
+12月 09 10:44:14 elden unknown: [init] root fs type=tmpfs on_initramfs=1
+12月 09 10:44:14 elden unknown: [init] sleep policy: mem_sleep=[s2idle] deep
+12月 09 10:44:14 elden unknown: [init] disk root requested: LABEL=linux
+12月 09 10:44:14 elden unknown: [init] resolved LABEL=linux -> /dev/sda17
+12月 09 10:44:14 elden unknown: [init] root fstype: ext4
+12月 09 10:44:14 elden unknown: [init] DBG mount start: dev=/dev/sda17 fstype=ext4 target=/newroot cmdline_elden_root=LABEL=linux
+12月 09 10:44:14 elden kernel: EXT4-fs (sda17): mounted filesystem e9c4b307-f508-4ba8-811f-026847ef1578 r/w with ordered data mode. Quota mode: none.
+12月 09 10:44:14 elden unknown: [init] DBG mount ok: 13 mounts; newroot has 22 entries
+12月 09 10:44:14 elden unknown: [init] trace fd opened on newroot/var/tmp/elden-init-trace.log
+12月 09 10:44:14 elden unknown: [init] switching root to /dev/sda17 (/init)
+12月 09 10:44:14 elden unknown: [init] DBG newinit: /init size=35461 sha=2d1137f76d99 shebang=#!/bin/sh
+12月 09 10:44:14 elden unknown: [init] root fs type=ext2/ext3 on_initramfs=0
+12月 09 10:44:14 elden unknown: [init] sleep policy: mem_sleep=[s2idle] deep
+12月 09 10:44:14 elden unknown: [camera] no modules for 7.3.6-debug-vk189-suspend-vk202-ath12k-ga6726a2def8f-dirty (nothing under /usr/lib/modules/7.3.6-debug-vk189-suspend-vk202-ath12k-ga6726a2def8f-dirty)
+12月 09 10:44:14 elden unknown: [payload] no modules for 7.3.6-debug-vk189-suspend-vk202-ath12k-ga6726a2def8f-dirty
+12月 09 10:44:14 elden unknown: [init] Alpine rootfs up, kernel 7.3.6-debug-vk189-suspend-vk202-ath12k-ga6726a2def8f-dirty
+12月 09 10:44:14 elden kernel: printk: legacy console [ttyGS0] enabled
+12月 09 10:44:14 elden kernel: configfs-gadget.g1 gadget.0: HOST MAC 02:1e:5e:ed:e1:02
+12月 09 10:44:14 elden kernel: configfs-gadget.g1 gadget.0: MAC 02:1e:5e:ed:e1:01
+12月 09 10:44:14 elden unknown: [usb-gadget] bound to a600000.usb
+12月 09 10:44:14 elden unknown: [init] systemd mode: handing PID1 to /sbin/init
+12月 09 10:44:14 elden unknown: [init] usb0 up: 192.168.7.1, ssh root@192.168.7.1 (no password)
+12月 09 10:44:14 elden systemd[1]: System time advanced to built-in epoch: Thu 2026-11-05 23:40:21 CST
+12月 09 10:44:14 elden systemd[1]: systemd 262.2-1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +LIBARCHIVE)
+12月 09 10:44:14 elden systemd[1]: Detected architecture arm64.
+12月 09 10:44:14 elden systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+12月 09 10:44:14 elden systemd[1]: Queued start job for default target graphical.target.
+12月 09 10:44:14 elden systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+12月 09 10:44:14 elden systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+12月 09 10:44:14 elden systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+12月 09 10:44:14 elden systemd[1]: Created slice user.slice - User and Session Slice.
+12月 09 10:44:14 elden systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+12月 09 10:44:14 elden systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+12月 09 10:44:14 elden systemd[1]: proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point skipped, unmet condition check ConditionPathExists=/proc/sys/fs/binfmt_misc
+12月 09 10:44:14 elden systemd[1]: Expecting device dev-ttyGS0.device - /dev/ttyGS0...
+12月 09 10:44:14 elden systemd[1]: Reached target imports.target - Image Downloads.
+12月 09 10:44:14 elden systemd[1]: Reached target remote-fs.target - Remote File Systems.
+12月 09 10:44:14 elden systemd[1]: Reached target slices.target - Slice Units.
+12月 09 10:44:14 elden systemd[1]: Reached target swap.target - Swaps.
+12月 09 10:44:14 elden systemd[1]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+12月 09 10:44:14 elden systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+12月 09 10:44:14 elden systemd[1]: Listening on systemd-factory-reset.socket - Factory Reset Management.
+12月 09 10:44:14 elden systemd[1]: Listening on systemd-hostnamed.socket - Hostname Service Socket.
+12月 09 10:44:14 elden systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+12月 09 10:44:14 elden systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+12月 09 10:44:14 elden systemd[1]: Listening on systemd-mute-console.socket - Console Output Muting Service Socket.
+12月 09 10:44:14 elden systemd[1]: Listening on systemd-oomd.socket - Userspace Out-Of-Memory (OOM) Killer Socket.
+12月 09 10:44:14 elden systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-os
+12月 09 10:44:14 elden systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+12月 09 10:44:14 elden systemd[1]: Listening on systemd-resolved-monitor.socket - Resolve Monitor Varlink Socket.
+12月 09 10:44:14 elden systemd[1]: Listening on systemd-resolved-varlink.socket - Resolve Service Varlink Socket.
+12月 09 10:44:14 elden systemd[1]: Listening on systemd-sysinstall.socket - System Install Tool.
+12月 09 10:44:14 elden systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+12月 09 10:44:14 elden systemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.
+12月 09 10:44:14 elden systemd[1]: Listening on systemd-userdbd.socket - User Database Manager Socket.
+12月 09 10:44:14 elden systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+12月 09 10:44:14 elden systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+12月 09 10:44:14 elden systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+12月 09 10:44:14 elden systemd[1]: Starting conf2-compile.service - KYSDK CONF2 COMPILE CONFIG FILE...
+12月 09 10:44:14 elden systemd[1]: Starting fake-hwclock-load.service - Restore the current clock...
+12月 09 10:44:14 elden systemd[1]: kmod-static-nodes.service - Create List of Static Device Nodes skipped, unmet condition check ConditionFileNotEmpty=/lib/modules/7.3.6-debug-vk189-suspend-vk202-ath12k-ga6726a2def8f-dirty/modules.devname
+12月 09 10:44:14 elden systemd[1]: modprobe@configfs.service - Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+12月 09 10:44:14 elden systemd[1]: modprobe@drm.service - Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+12月 09 10:44:14 elden systemd[1]: modprobe@efi_pstore.service - Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore
+12月 09 10:44:14 elden systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+12月 09 10:44:14 elden systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+12月 09 10:44:14 elden systemd[1]: Starting systemd-journald.service - Journal Service...
+12月 09 10:44:14 elden systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+12月 09 10:44:14 elden systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+12月 09 10:44:14 elden systemd[1]: systemd-pcrosseparator.service - TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+12月 09 10:44:14 elden systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+12月 09 10:44:14 elden systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+12月 09 10:44:14 elden systemd[1]: systemd-pcrnvdone.service - TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+12月 09 10:44:14 elden systemd[1]: systemd-pcrproduct.service - TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+12月 09 10:44:14 elden systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+12月 09 10:44:14 elden systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+12月 09 10:44:14 elden systemd[1]: modprobe@fuse.service: Deactivated successfully.
+12月 09 10:44:14 elden systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+12月 09 10:44:14 elden systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+12月 09 10:44:14 elden systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+12月 09 10:44:14 elden systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+12月 09 10:44:14 elden systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+12月 09 10:44:14 elden systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+12月 09 10:44:14 elden systemd[1]: sys-fs-fuse-connections.mount - FUSE Control File System skipped, unmet condition check ConditionPathExists=/sys/fs/fuse/connections
+12月 09 10:44:14 elden systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+12月 09 10:44:14 elden systemd[1]: fake-hwclock-load.service: Deactivated successfully.
+12月 09 10:44:14 elden systemd[1]: Finished fake-hwclock-load.service - Restore the current clock.
+12月 09 10:44:14 elden systemd-journald[445]: Collecting audit messages is disabled.
+12月 09 10:44:14 elden systemd[1]: systemd-fsck-root.service - File System Check on Root Device skipped, unmet condition check ConditionPathIsReadWrite=!/
+12月 09 10:44:14 elden systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+12月 09 10:44:14 elden systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+12月 09 10:44:14 elden systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+12月 09 10:44:14 elden kernel: EXT4-fs (sda17): re-mounted e9c4b307-f508-4ba8-811f-026847ef1578.
+12月 09 10:44:14 elden systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+12月 09 10:44:14 elden systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, unmet condition check ConditionNeedsUpdate=/etc
+12月 09 10:44:14 elden systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+12月 09 10:44:14 elden systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+12月 09 10:44:14 elden systemd[1]: systemd-sysusers.service - Create System Users skipped, no trigger condition checks were met.
+12月 09 10:44:14 elden systemd[1]: Starting systemd-journalctl.socket - Journal Log Access Socket...
+12月 09 10:44:14 elden systemd[1]: Starting systemd-oomd.service - Userspace Out-Of-Memory (OOM) Killer...
+12月 09 10:44:14 elden systemd[1]: Starting systemd-resolved.service - Network Name Resolution...
+12月 09 10:44:14 elden systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+12月 09 10:44:14 elden systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+12月 09 10:44:14 elden systemd[1]: Started systemd-journald.service - Journal Service.
+12月 09 10:44:14 elden systemd-journald[445]: Received client request to flush runtime journal.
+12月 09 10:44:14 elden systemd-journald[445]: /var/log/journal/63060d1578094016ad09168f8ddca062/system.journal: Realtime clock jumped backwards relative to last journal entry, rotating.
+12月 09 10:44:14 elden systemd-journald[445]: Rotating system journal.
+12月 09 10:44:15 elden systemd-journald[445]: /var/log/journal/63060d1578094016ad09168f8ddca062/user-1001.journal: Realtime clock jumped backwards relative to last journal entry, rotating.
+12月 09 10:44:15 elden kernel:  MultiMedia2 Playback: ASoC: no backend DAIs enabled for MultiMedia2 Playback, possibly missing ALSA mixer-based routing or UCM profile
+12月 09 10:44:23 elden kernel: auxiliary aux_bridge.aux_bridge.0: deferred probe pending: aux_bridge.aux_bridge: failed to acquire drm_bridge
+12月 09 10:44:23 elden kernel: auxiliary pmic_glink.altmode.0: deferred probe pending: pmic_glink_altmode.pmic_glink_altmode: failed to acquire mode-switch for port: 0
+12月 09 10:44:23 elden kernel: platform af54000.displayport-controller: deferred probe pending: (reason unknown)
+12月 09 10:44:23 elden kernel: gcc-sm8750 100000.clock-controller: sync_state() pending due to 1760000.clock-controller
+12月 09 10:44:23 elden kernel: qnoc-sm8750 interconnect-1: sync_state() pending due to 1dfa000.crypto
+12月 09 10:44:23 elden kernel: qnoc-sm8750 1700000.interconnect: sync_state() pending due to 1dfa000.crypto
+12月 09 10:44:23 elden kernel: qnoc-sm8750 interconnect-1: sync_state() pending due to aa00000.video-codec
+12月 09 10:44:23 elden kernel: qnoc-sm8750 1780000.interconnect: sync_state() pending due to aa00000.video-codec
+12月 09 10:44:23 elden kernel: qnoc-sm8750 1600000.interconnect: sync_state() pending due to aa00000.video-codec
+12月 09 10:44:23 elden kernel: gcc-sm8750 100000.clock-controller: sync_state() pending due to aa00000.video-codec
+12月 09 10:44:23 elden kernel: video_cc-sm8750 aaf0000.clock-controller: sync_state() pending due to aa00000.video-codec
+12月 09 10:44:23 elden kernel: qnoc-sm8750 interconnect-1: sync_state() pending due to ad27000.isp
+12月 09 10:44:23 elden kernel: qnoc-sm8750 1780000.interconnect: sync_state() pending due to ad27000.isp
+12月 09 10:44:23 elden kernel: qnoc-sm8750 1600000.interconnect: sync_state() pending due to ad27000.isp
+12月 09 10:44:23 elden kernel: gcc-sm8750 100000.clock-controller: sync_state() pending due to ad27000.isp
+12月 09 10:44:23 elden kernel: gcc-sm8750 100000.clock-controller: sync_state() pending due to ade0000.clock-controller
+12月 09 10:44:23 elden kernel: gcc-sm8750 100000.clock-controller: sync_state() pending due to 3d37000.gmu
+12月 09 10:44:23 elden kernel: gxclkctl-kaanapali 3d64000.clock-controller: sync_state() pending due to 3d37000.gmu
+12月 09 10:44:23 elden kernel: sm8750-gpucc 3d90000.clock-controller: sync_state() pending due to 3d37000.gmu
+12月 09 10:44:23 elden kernel: qcom-rpmhpd 16500000.rsc:power-controller: sync_state() pending due to ade0000.clock-controller
+12月 09 10:44:23 elden kernel: qcom-rpmhpd 16500000.rsc:power-controller: sync_state() pending due to aa00000.video-codec
+12月 09 10:44:23 elden kernel: qcom-rpmhpd 16500000.rsc:power-controller: sync_state() pending due to 1760000.clock-controller
+12月 09 10:44:23 elden kernel: qnoc-sm8750 interconnect-1: sync_state() pending due to 240b3400.pmu
+12月 09 10:44:23 elden kernel: qnoc-sm8750 interconnect-1: sync_state() pending due to 240b7400.pmu
+12月 09 10:44:23 elden kernel: qnoc-sm8750 24100000.interconnect: sync_state() pending due to 240b7400.pmu
+12月 09 10:44:23 elden kernel: qnoc-sm8750 24100000.interconnect: sync_state() pending due to 240b3400.pmu
+12月 09 10:44:23 elden kernel: qnoc-sm8750 24100000.interconnect: sync_state() pending due to ad27000.isp
+12月 09 10:44:23 elden kernel: qnoc-sm8750 24100000.interconnect: sync_state() pending due to aa00000.video-codec
+12月 09 10:44:23 elden kernel: qcom-rpmhpd 16500000.rsc:power-controller: sync_state() pending due to af54000.displayport-controller
+12月 09 10:44:23 elden kernel: disp_cc-sm8750 af00000.clock-controller: sync_state() pending due to af54000.displayport-controller
+12月 09 10:44:33 elden kernel: Bluetooth: hci0: QCA Downloading qca/brhbtnv20.bin
+12月 09 10:44:33 elden kernel: Bluetooth: hci0: QCA FW build version: BTFW.BRAHMA.2.0.0-00306-PATCHZ-1_DEF NVM_LABEL:BTFW.BRAHMA.2.0.0-00262-PATCHZ-1_DEF
+12月 09 10:44:33 elden kernel: Bluetooth: hci0: QCA setup on UART is completed
+12月 09 10:44:33 elden kernel: Bluetooth: hci0: HFP non-HCI data transport is supported
+12月 09 10:44:34 elden kernel: Bluetooth: MGMT ver 1.23
+12月 09 10:48:16 elden kernel: pci 0000:01:00.0: [17cb:110e] type 00 class 0x028000 PCIe Endpoint
+12月 09 10:48:16 elden kernel: pci 0000:01:00.0: BAR 0 [mem 0x40400000-0x405fffff 64bit]
+12月 09 10:48:16 elden kernel: pci 0000:01:00.0: BAR 2 [mem 0x40300000-0x40307fff 64bit]
+12月 09 10:48:16 elden kernel: pci 0000:01:00.0: PME# supported from D0 D3hot D3cold
+12月 09 10:48:16 elden kernel: pci 0000:01:00.0: Adding to iommu group 15
+12月 09 10:48:16 elden kernel: pci 0000:01:00.0: ASPM: default states L0s L1
+12月 09 10:48:16 elden kernel: pci 0000:01:00.0: BAR 0 [mem 0x40400000-0x405fffff 64bit]: assigned
+12月 09 10:48:16 elden kernel: pci 0000:01:00.0: BAR 2 [mem 0x40300000-0x40307fff 64bit]: assigned
+12月 09 10:48:16 elden kernel: ath12k_wifi7_pci 0000:01:00.0: BAR 0 [mem 0x40400000-0x405fffff 64bit]: assigned
+12月 09 10:48:16 elden kernel: ath12k_wifi7_pci 0000:01:00.0: Wi-Fi 7 Hardware name: peach hw2.0
+12月 09 10:48:16 elden kernel: ath12k_wifi7_pci 0000:01:00.0: MSI vectors: 32
+12月 09 10:48:16 elden kernel: mhi mhi0: Requested to power ON
+12月 09 10:48:16 elden kernel: mhi mhi0: Power on setup success
+12月 09 10:48:16 elden kernel: mhi mhi0: Wait for device to enter SBL or Mission mode
+12月 09 10:48:17 elden kernel: ath12k_wifi7_pci 0000:01:00.0: chip_id 0x2 chip_family 0x4 board_id 0xff soc_id 0x40210200
+12月 09 10:48:17 elden kernel: ath12k_wifi7_pci 0000:01:00.0: fw_version 0x100effff fw_build_timestamp 2025-05-29 06:58 fw_build_id QC_IMAGE_VERSION_STRING=WLAN.GNG.1.0-03869-QCAGNGSWPL_V1.0_V2.0_SILICONZ-1.108007.3.112099.4
+12月 09 10:48:17 elden kernel: ath12k_wifi7_pci 0000:01:00.0: fw_caps 0xf
+12月 09 10:48:17 elden kernel: ath12k_wifi7_pci 0000:01:00.0: qmi TME-L power-on hardware-restricted (stock-compatible, continuing)
+12月 09 10:48:17 elden kernel: ath12k_wifi7_pci 0000:01:00.0: qmi AUX_UC request succeeded
+12月 09 10:48:17 elden kernel: ath12k_wifi7_pci 0000:01:00.0: qmi FW_INIT_DONE received: hang_offset_valid=0 hang_offset=0 hang_length_valid=0 hang_length=0 soft_sku_valid=1 soft_sku=0x1
+12月 09 10:48:22 elden kernel: wlan0: authenticate with 30:5f:77:13:2d:e0 (local address=02:00:82:b2:f8:3a)
+12月 09 10:48:22 elden kernel: wlan0: send auth to 30:5f:77:13:2d:e0 (try 1/3)
+12月 09 10:48:22 elden kernel: wlan0: authenticated
+12月 09 10:48:22 elden kernel: wlan0: associate with 30:5f:77:13:2d:e0 (try 1/3)
+12月 09 10:48:22 elden kernel: wlan0: RX AssocResp from 30:5f:77:13:2d:e0 (capab=0x8001 status=0 aid=1)
+12月 09 10:48:22 elden kernel: wlan0: associated
+12月 09 10:50:53 elden kernel: ucsi_glink.pmic_glink_ucsi pmic_glink.ucsi.0: PPM init failed, stop trying

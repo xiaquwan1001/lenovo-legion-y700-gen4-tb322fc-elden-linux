@@ -1,0 +1,8 @@
+12月 09 10:44:14 elden systemd[1]: Starting elden-sensorproxy-sync.service - Restart iio-sensor-proxy once the SSC accelerometer streams (D16 boot race)...
+12月 09 10:48:14 elden systemd[1]: elden-sensorproxy-sync.service: start operation timed out. Terminating.
+12月 09 10:48:14 elden systemd[1]: elden-sensorproxy-sync.service: Main process exited, code=killed, status=15/TERM
+12月 09 10:48:14 elden systemd[1]: elden-sensorproxy-sync.service: Failed with result 'timeout'.
+12月 09 10:48:14 elden systemd[1]: Failed to start elden-sensorproxy-sync.service - Restart iio-sensor-proxy once the SSC accelerometer streams (D16 boot race).
+12月 09 10:48:14 elden systemd[1]: Starting ath12k-rescan.service - PCI rescan to recover ath12k early-boot -110 (minbase boot timing)...
+12月 09 10:48:17 elden systemd[1]: ath12k-rescan.service: Deactivated successfully.
+12月 09 10:48:17 elden systemd[1]: Finished ath12k-rescan.service - PCI rescan to recover ath12k early-boot -110 (minbase boot timing).

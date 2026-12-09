@@ -33,10 +33,10 @@ for p in $P/rime/0003-*.patch $P/rime/0004-*.patch $P/rime/0005-*.patch \
          $P/layout/0004-*.patch $P/po/0005-*.patch $P/layout/0006-*.patch; do
   patch -p1 -N < "$p" || echo "!! 检查 $p（Reversed = 已打过）"
 done
-export PKG_CONFIG_LIBDIR=/tmp/trixie-sysroot/root/usr/lib/aarch64-linux-gnu/pkgconfig:/tmp/trixie-sysroot/root/usr/share/pkgconfig
-export PKG_CONFIG_SYSROOT_DIR=/tmp/trixie-sysroot/root
+export PKG_CONFIG_LIBDIR=~/elden-cache/sysroot/trixie/root/usr/lib/aarch64-linux-gnu/pkgconfig:~/elden-cache/sysroot/trixie/root/usr/share/pkgconfig
+export PKG_CONFIG_SYSROOT_DIR=~/elden-cache/sysroot/trixie/root
 build-slot take y700-elden:osk --jobs 8
-meson setup "$B" --cross-file /tmp/trixie-sysroot/cross.txt -Drime=true -Dman=false -Dgtk_doc=false -Dtests=false
+meson setup "$B" --cross-file ~/elden-cache/sysroot/trixie/cross.txt -Drime=true -Dman=false -Dgtk_doc=false -Dtests=false
 ninja -C "$B"
 build-slot drop <id>
 ```
@@ -65,8 +65,8 @@ scripts/ime-single-stack.sh        # C1–C8 全绿；C8 = 震动在位
 ```sh
 # 顺序同 §1，末尾多一枚 0003；0003 是对「已打前 5 枚」的树出的，直接套 pristine 会 offset -14（内容一致）
 cd /tmp/osk-src && patch -p1 -N < $P/layout/0003-osk-stub-keypad-menu-return.patch
-export PKG_CONFIG_LIBDIR=/tmp/trixie-sysroot/root/usr/lib/aarch64-linux-gnu/pkgconfig:/tmp/trixie-sysroot/root/usr/share/pkgconfig
-export PKG_CONFIG_SYSROOT_DIR=/tmp/trixie-sysroot/root
+export PKG_CONFIG_LIBDIR=~/elden-cache/sysroot/trixie/root/usr/lib/aarch64-linux-gnu/pkgconfig:~/elden-cache/sysroot/trixie/root/usr/share/pkgconfig
+export PKG_CONFIG_SYSROOT_DIR=~/elden-cache/sysroot/trixie/root
 ninja -C /tmp/osk-build          # 增量 15 步
 ```
 

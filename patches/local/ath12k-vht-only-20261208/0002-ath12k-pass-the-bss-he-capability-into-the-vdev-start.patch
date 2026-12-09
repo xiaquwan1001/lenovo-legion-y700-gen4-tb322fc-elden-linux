@@ -1,0 +1,158 @@
+wifi: ath12k: pass the BSS HE capability into the vdev start
+
+The first version of this hook relied on ahvif->vif->cfg.assoc inside
+ath12k_mac_vdev_start_restart() and on the restart running from
+ath12k_mac_op_vif_cfg_changed().  Neither holds on the path that needs
+the downgrade: a BSS without HE is always a non-MLD association, and
+mac80211 delivers BSS_CHANGED_ASSOC for those through
+ieee80211_bss_info_change_notify() (ieee80211_vif_cfg_change_notify()
+is only called on the MLO branch of ieee80211_set_associated()), so
+ath12k_mac_op_vif_cfg_changed() never saw the association and
+cfg.assoc was never evaluated.
+
+Make the BSS capability an explicit argument of
+ath12k_mac_vdev_start_restart(): callers that start a vdev before the
+capabilities of the BSS are known pass true and keep the previous
+behaviour, and the association-time restart passes link_conf->he_support,
+which is valid at that point.  Move the restart into the
+BSS_CHANGED_ASSOC branch of ath12k_mac_op_bss_info_changed(), where
+cfg.assoc is already true and he_support has been taken from the
+association response.
+
+---
+ drivers/net/wireless/ath/ath12k/mac.c | 42 ++++++++++++++++++++---------------
+ 1 file changed, 24 insertions(+), 18 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index 66ee1c8e0..9c61414df 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -266,7 +266,8 @@ static void ath12k_mac_stop(struct ath12k *ar);
+ static int ath12k_mac_vdev_create(struct ath12k *ar, struct ath12k_link_vif *arvif);
+ static int ath12k_mac_vdev_delete(struct ath12k *ar, struct ath12k_link_vif *arvif);
+ static int ath12k_mac_vdev_start(struct ath12k_link_vif *arvif,
+-				 struct ieee80211_chanctx_conf *ctx);
++				 struct ieee80211_chanctx_conf *ctx,
++				 bool bss_he_support);
+ 
+ static const char *ath12k_mac_phymode_str(enum wmi_phy_mode mode)
+ {
+@@ -4448,8 +4449,10 @@ static int ath12k_mac_fils_discovery(struct ath12k_link_vif *arvif,
+  * BSS, and that start picks an HE/EHT mode for every 5 GHz channel. A station
+  * that associated to a BSS without HE therefore runs its vdev in a mode the BSS
+  * does not use, which firmware answers with WMI_ROAM_REASON_BEACON_MISS a few
+- * seconds later. Restart the vdev once the BSS capabilities are known so that
+- * the start picks the mode the BSS actually uses.
++ * seconds later. Restart the vdev once the BSS capabilities are known (this
++ * runs from the BSS_CHANGED_ASSOC branch of ath12k_mac_op_bss_info_changed(),
++ * where link_conf->he_support is valid) so that the start picks the mode the
++ * BSS actually uses.
+  */
+ static void ath12k_mac_sta_recalc_vdev_phymode(struct ath12k *ar,
+ 					       struct ath12k_link_vif *arvif,
+@@ -4471,7 +4474,7 @@ static void ath12k_mac_sta_recalc_vdev_phymode(struct ath12k *ar,
+ 	if (ret)
+ 		return;
+ 
+-	ret = ath12k_mac_vdev_start(arvif, ctx);
++	ret = ath12k_mac_vdev_start(arvif, ctx, link_conf->he_support);
+ 	if (ret)
+ 		ath12k_warn(ar->ab,
+ 			    "failed to start vdev %i in the mode of the BSS: %d\n",
+@@ -4523,7 +4526,6 @@ void ath12k_mac_op_vif_cfg_changed(struct ieee80211_hw *hw,
+ 			 * bss info does not exist
+ 			 */
+ 			info = ath12k_mac_get_link_bss_conf(arvif);
+-			ath12k_mac_sta_recalc_vdev_phymode(ar, arvif, info);
+ 			ath12k_bss_assoc(ar, arvif, info);
+ 
+ 			/* exclude assoc link as it is done above */
+@@ -5020,10 +5022,12 @@ static void ath12k_mac_bss_info_changed(struct ath12k *ar,
+ 	}
+ 
+ 	if (changed & BSS_CHANGED_ASSOC) {
+-		if (vif->cfg.assoc)
++		if (vif->cfg.assoc) {
++			ath12k_mac_sta_recalc_vdev_phymode(ar, arvif, info);
+ 			ath12k_bss_assoc(ar, arvif, info);
+-		else
++		} else {
+ 			ath12k_bss_disassoc(ar, arvif);
++		}
+ 	}
+ 
+ 	if (changed & BSS_CHANGED_TXPOWER) {
+@@ -11422,7 +11426,7 @@ ath12k_mac_mlo_get_vdev_args(struct ath12k_link_vif *arvif,
+ static int
+ ath12k_mac_vdev_start_restart(struct ath12k_link_vif *arvif,
+ 			      struct ieee80211_chanctx_conf *ctx,
+-			      bool restart)
++			      bool restart, bool bss_he_support)
+ {
+ 	struct ath12k *ar = arvif->ar;
+ 	struct ath12k_base *ab = ar->ab;
+@@ -11459,12 +11463,13 @@ ath12k_mac_vdev_start_restart(struct ath12k_link_vif *arvif,
+ 							chandef->chan->band,
+ 							ahvif->vif->type);
+ 
+-	/* Only meaningful once associated, before that the capabilities of the
+-	 * BSS are not known yet.
++	/* A station starts its vdev while authenticating, before the capabilities
++	 * of the BSS are known, so callers pass bss_he_support=true until the
++	 * association is done. The only caller that knows the BSS capabilities
++	 * (ath12k_mac_sta_recalc_vdev_phymode()) passes the actual value.
+ 	 */
+ 	if (ahvif->vif->type == NL80211_IFTYPE_STATION &&
+-	    ahvif->vif->cfg.assoc &&
+-	    chandef->chan->band == NL80211_BAND_5GHZ && !link_conf->he_support) {
++	    chandef->chan->band == NL80211_BAND_5GHZ && !bss_he_support) {
+ 		enum wmi_phy_mode bss_mode = ath12k_mac_down_grade_he_mode(arg.mode);
+ 
+ 		if (bss_mode != arg.mode) {
+@@ -11574,15 +11579,16 @@ ath12k_mac_vdev_start_restart(struct ath12k_link_vif *arvif,
+ }
+ 
+ static int ath12k_mac_vdev_start(struct ath12k_link_vif *arvif,
+-				 struct ieee80211_chanctx_conf *ctx)
++				 struct ieee80211_chanctx_conf *ctx,
++				 bool bss_he_support)
+ {
+-	return ath12k_mac_vdev_start_restart(arvif, ctx, false);
++	return ath12k_mac_vdev_start_restart(arvif, ctx, false, bss_he_support);
+ }
+ 
+ static int ath12k_mac_vdev_restart(struct ath12k_link_vif *arvif,
+ 				   struct ieee80211_chanctx_conf *ctx)
+ {
+-	return ath12k_mac_vdev_start_restart(arvif, ctx, true);
++	return ath12k_mac_vdev_start_restart(arvif, ctx, true, true);
+ }
+ 
+ struct ath12k_mac_change_chanctx_arg {
+@@ -11788,7 +11794,7 @@ ath12k_mac_update_vif_chan(struct ath12k *ar,
+ 				continue;
+ 			}
+ 
+-			ret = ath12k_mac_vdev_start(arvif, vifs[i].new_ctx);
++			ret = ath12k_mac_vdev_start(arvif, vifs[i].new_ctx, true);
+ 			if (ret)
+ 				ath12k_warn(ab, "failed to start vdev %d: %d\n",
+ 					    arvif->vdev_id, ret);
+@@ -11967,7 +11973,7 @@ static int ath12k_start_vdev_delay(struct ath12k *ar,
+ 
+ 	chanctx	= wiphy_dereference(ath12k_ar_to_hw(arvif->ar)->wiphy,
+ 				    link_conf->chanctx_conf);
+-	ret = ath12k_mac_vdev_start(arvif, chanctx);
++	ret = ath12k_mac_vdev_start(arvif, chanctx, true);
+ 	if (ret) {
+ 		ath12k_warn(ab, "failed to start vdev %i addr %pM on freq %d: %d\n",
+ 			    arvif->vdev_id, vif->addr,
+@@ -12456,7 +12462,7 @@ ath12k_mac_op_assign_vif_chanctx(struct ieee80211_hw *hw,
+ 		goto out;
+ 	}
+ 
+-	ret = ath12k_mac_vdev_start(arvif, ctx);
++	ret = ath12k_mac_vdev_start(arvif, ctx, true);
+ 	if (ret) {
+ 		ath12k_warn(ab, "failed to start vdev %i addr %pM on freq %d: %d\n",
+ 			    arvif->vdev_id, vif->addr,

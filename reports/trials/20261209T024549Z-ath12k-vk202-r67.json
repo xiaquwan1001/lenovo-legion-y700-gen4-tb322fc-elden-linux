@@ -1,0 +1,86 @@
+{
+  "label": "ath12k-vk202-r67",
+  "ts": "2026-12-09T02:45:49Z",
+  "vk": "vk202-ath12k",
+  "image": "out/ath12k-r67/boot-elden-vk202-ath12k.img",
+  "image_sha256": "b19cc902a619068a1b7352ba55923ee465135dd736b9a17e53ce573ab976d6bf",
+  "manifest": "",
+  "kernel_uts": "",
+  "kernel_payload_sha256": "",
+  "config_sha256": "",
+  "dtb_packed_sha256": "",
+  "reset_type": "warm",
+  "deploy": "fastboot-boot",
+  "probe": "regression",
+  "verdict": "RAW",
+  "log_dir": "/home/xuqianhui/y700-elden/reports/trials/20261209T024545Z-ath12k-vk202-r67",
+  "note": "r67 lane a: 0001+0002 vk202 zero-disk boot; gate OK pre-reboot (succ=1 retry=7); force=device-already-in-fastboot; readings mhi-110 count + rescan timing；regression 有 FAIL（probe_ok=false）—— verdict 仍由原判据决定，逐项见 probe_regression",
+  "probe_regression": {
+    "device": "TB322FC/elden",
+    "rc": 1,
+    "ok": false,
+    "logdir": "/home/xuqianhui/y700-elden/reports/trials/20261209T024545Z-ath12k-vk202-r67/device-regression/20261209-104546",
+    "summary": {
+      "pass": 3,
+      "fail": 6,
+      "skip": 1
+    },
+    "checks": [
+      {
+        "name": "ssh",
+        "status": "PASS",
+        "detail": "ssh up（0s，root@192.168.7.1）"
+      },
+      {
+        "name": "session",
+        "status": "FAIL",
+        "detail": "缺 phosh phosh-osk-stevia（phoc=1 phosh=0 phosh-osk-stevia=0）"
+      },
+      {
+        "name": "failed-units",
+        "status": "FAIL",
+        "detail": "systemctl --failed = 2 个单元失败"
+      },
+      {
+        "name": "windows",
+        "status": "FAIL",
+        "detail": "windows rc=1（device-ctl: wlrctl toplevel list 失败（rc=255；SSH 不通或合成器不在））"
+      },
+      {
+        "name": "screenshot",
+        "status": "FAIL",
+        "detail": "grab rc=1 bytes=0（阈值 20000；只证出帧，不证「桌面正常」）"
+      },
+      {
+        "name": "topbar-color",
+        "status": "FAIL",
+        "detail": "(2400,20) 既非无窗态 (6,73,93) 也非有窗态 (0,0,0)（tol=16 · 横屏）· device-ctl: 远端 grim 取帧失败（屏可能已熄：#464 DPMS Off；先 scripts/wake-screen.sh 或 device-ctl grab 唤醒）"
+      },
+      {
+        "name": "a11y",
+        "status": "FAIL",
+        "detail": "a11y-dump rc=5（4=无匹配 5=bus 不通 6=无动作）"
+      },
+      {
+        "name": "audio",
+        "status": "PASS",
+        "detail": "Sink 含 Speaker: 59. 内置音频 Speaker playback       [vol: 0.40]"
+      },
+      {
+        "name": "lock-state",
+        "status": "PASS",
+        "detail": "state=no（原始证据见 lock-state.log）"
+      },
+      {
+        "name": "ui-row",
+        "status": "SKIP",
+        "detail": "未跑（--ui 才跑；会开 cc、约 1–2 分钟）"
+      }
+    ]
+  },
+  "probe_regression_json": "/home/xuqianhui/y700-elden/reports/trials/20261209T024545Z-ath12k-vk202-r67/regression.json",
+  "probe_pass": 3,
+  "probe_fail": 6,
+  "probe_skip": 1,
+  "probe_ok": false
+}

@@ -6,7 +6,8 @@
 
 | 文件 | 内容 |
 |---|---|
-| `0001-ath12k-start-sta-vdev-in-the-mode-the-bss-uses.patch` | 唯一一枚草案（`drivers/net/wireless/ath/ath12k/mac.c`，+73 行） |
+| `0001-ath12k-start-sta-vdev-in-the-mode-the-bss-uses.patch` | 第一枚（`drivers/net/wireless/ath/ath12k/mac.c`，+73 行） |
+| `0002-ath12k-pass-the-bss-he-capability-into-the-vdev-start.patch` | r67 修正（在 0001 之上，+23/−18）：内层判据 `cfg.assoc` 换成显式入参 `bss_he_support`；recalc 调用从 `op_vif_cfg_changed` 挪到 `op_bss_info_changed` 的 `BSS_CHANGED_ASSOC` 分支（非 MLD 关联的 `BSS_CHANGED_ASSOC` 走 bss_info 通知，`op_vif_cfg_changed` 对目标场景不可达；见 `reports/ath12k-vht-ab-r67-20261209.md` §1） |
 
 ## 宿主树 / 基线
 

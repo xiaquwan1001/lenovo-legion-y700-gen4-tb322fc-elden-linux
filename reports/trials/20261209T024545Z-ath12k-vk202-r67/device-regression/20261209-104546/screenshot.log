@@ -1,0 +1,9 @@
+[lock] acquired（1 pid=769196）
+failed to create display
+failed to connect socket `/run/user/1001/.ydotool_socket': No such file or directory
+Please check if ydotoold is running.
+failed to connect socket `/run/user/1001/.ydotool_socket': No such file or directory
+Please check if ydotoold is running.
+failed to create display
+device-ctl: 远端 grim 失败（屏可能已熄/合成器不出帧；wake-screen.sh 可先唤醒）
+--> [FAIL] grab rc=1 bytes=0（阈值 20000；只证出帧，不证「桌面正常」）

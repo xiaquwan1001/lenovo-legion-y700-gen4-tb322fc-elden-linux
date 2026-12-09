@@ -1,0 +1,18 @@
+{
+  "label": "ath12k-vk202-r67-verdict",
+  "ts": "2026-12-09T02:53:15Z",
+  "vk": "vk202-ath12k",
+  "image": "out/ath12k-r67/boot-elden-vk202-ath12k.img",
+  "image_sha256": "b19cc902a619068a1b7352ba55923ee465135dd736b9a17e53ce573ab976d6bf",
+  "manifest": "",
+  "kernel_uts": "",
+  "kernel_payload_sha256": "",
+  "config_sha256": "",
+  "dtb_packed_sha256": "",
+  "reset_type": "warm",
+  "deploy": "none",
+  "probe": "none",
+  "verdict": "GOOD",
+  "log_dir": "",
+  "note": "vk202 fastboot boot round1: boot OK 10.06s; mhi -110 count=1 (first probe, #34); rescan ran at +240s (starved by elden-sensorproxy-sync 240s timeout on fastboot boot; SSC accel not streaming) and SUCCEEDED -> wlan0 + ustcnet HE AP DHCP OK, tx 344 MBit/s HE-MCS7 (no false downgrade for HE AP). mode-0x0a criterion = SKIP (needs P40 window). Evidence: reports/trials/20261209T024545Z-ath12k-vk202-r67/"
+}

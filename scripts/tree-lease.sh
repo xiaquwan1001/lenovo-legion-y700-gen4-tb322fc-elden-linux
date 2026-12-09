@@ -251,7 +251,10 @@ do_list() {
     [ "$state" = expired ] && flag=" ← 过期未回收（gc 可清）"
     [ "$state" = pid-gone ] && flag=" ← pid $pid 已不在（gc 可清）"
     [ "$ttl" = 0 ] && flag=" ← ttl=0（长期单例，不自动回收）"
-    [ -e "$path" ] || flag="$flag ← 目录已失踪（gc 清 lease）"
+    if [ ! -e "$path" ]; then flag="$flag ← 目录已失踪（gc 清 lease）"
+    elif [ -n "$(git -C "$path" status --porcelain 2>/dev/null)" ]; then
+      flag="$flag ← 目录有未提交改动（gc 一律 SKIP，不回收）"
+    fi
     printf '  %-10s %-24s owner=%-34s 已租 %-6s ttl=%-8s %s%s\n' \
       "$state" "$id" "$owner" "$(human_age "$age")" "$ttl" "$path" "$flag"
   done < <(list_rows)
@@ -265,7 +268,7 @@ do_list() {
       printf '  [unregistered] %s 没有 lease（只报不删）\n' "${d%/}"
     done
   done < <(roots_list)
-  printf '结论：收尾跑 `tree-lease gc`（dry-run）确认可回收项；能删的再 `gc --apply`。\n'
+  printf '结论：收尾跑 `tree-lease gc`（默认就是 dry-run，**没有** --dry-run 开关）确认可回收项；能删的再 `gc --apply`。\n'
 }
 
 do_brief() {

@@ -50,7 +50,7 @@
 
 ### d — 主机卫生与机检
 1. B18 `/tmp` 第三轮回收：按 `reports/tmp-cleanup-k-20261208.md` 的保留清单重跑，**删除判据加一条**「HEAD 存在于本地对象库（`git cat-file -e`）才可删」；落 `reports/tmp-cleanup-l-20261209.{md,tsv}`（回收字节数现测）。
-2. `tree-lease list` / `gc --dry-run` 读数 + 磁盘 `df -h` / `du -sb /tmp ~/elden-cache` 前后对照。
+2. `tree-lease list` / `tree-lease gc`（默认 dry-run，无 `--dry-run` 开关）读数 + 磁盘 `df -h` / `du -sb /tmp ~/elden-cache` 前后对照。
 3. 机检清单（只报不改）：`docs-health --brief`、`scripts/check-doc-assets.sh`、孤儿报告（近 7 天 `reports/*.md` 无引用）、`ledger.jsonl` 一致性（`state=open` 里 `trigger.date` 已过期的行）。
 4. **不跑 `check-doctor` 的设备子门**（lane a 持锁），`--fast` 档允许；拿不到就 SKIP 并写明原因。
 

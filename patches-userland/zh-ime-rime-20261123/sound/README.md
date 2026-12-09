@@ -40,10 +40,10 @@ sysroot 里的 `glib-compile-resources` 是 aarch64 件，跑不起来（`qemu-a
 ⇒ meson 必须叠一个 overlay cross-file，把该工具指回宿主：
 
 ```sh
-meson setup "$B" --cross-file /tmp/trixie-sysroot/cross.txt --cross-file /tmp/cross-hosttools.ini \
+meson setup "$B" --cross-file ~/elden-cache/sysroot/trixie/cross.txt --cross-file /tmp/cross-hosttools.ini \
       -Drime=true -Dman=false -Dgtk_doc=false -Dtests=false
 ```
 
 `/tmp/cross-hosttools.ini` 内容 = `[binaries] glib-compile-resources = '/usr/bin/glib-compile-resources'`
-+ `c_args/c_link_args` 加 `--sysroot=/tmp/trixie-sysroot/root` 与
++ `c_args/c_link_args` 加 `--sysroot=$HOME/elden-cache/sysroot/trixie/root`（**ini 里 `~` 不展开，必须写 `$HOME` 绝对路径**）与
 `-Wno-error=format-nonliteral -Wno-error=declaration-after-statement`（rime 补丁的既有告警，与本轮新代码无关）。

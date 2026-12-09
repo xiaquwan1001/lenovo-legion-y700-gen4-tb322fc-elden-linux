@@ -1,0 +1,43 @@
+[lock] acquired（1 pid=769392）
+E 10:44:22.738964             mod.rt ../src/modules/module-rt.c:295:pw_rtkit_bus_get: Failed to connect to session bus: Failed to connect to socket /run/user/0/bus: 权限不够
+PipeWire 'pipewire-0' [1.6.11, xuqianhui1001@elden, cookie:3159058382]
+ └─ Clients:
+        33. WirePlumber                         [1.6.11, xuqianhui1001@elden, pid:1383]
+        34. pipewire                            [1.6.11, xuqianhui1001@elden, pid:1387]
+        44. pw-cat                              [1.6.11, xuqianhui1001@elden, pid:1415]
+        50. WirePlumber [client]                [1.6.11, xuqianhui1001@elden, pid:1383]
+        62. wpctl                               [1.6.11, xuqianhui1001@elden, pid:1824]
+
+Audio
+ ├─ Devices:
+ │      51. 内置音频                        [alsa]
+ │  
+ ├─ Sinks:
+ │  *   59. 内置音频 Speaker playback       [vol: 0.40]
+ │  
+ ├─ Sources:
+ │  *   60. 内置音频 Internal analog microphone (WCD939x AMIC1) [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        49. pw-cat                                                      
+             52. output_FL       > Speaker playback:playback_FL	[active]
+             53. output_FR       > Speaker playback:playback_FR	[active]
+
+Video
+ ├─ Devices:
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+ └─ Default Configured Devices:
+         0. Audio/Sink    alsa_output.platform-sound.HiFi__Speaker__sink
+         1. Audio/Source  alsa_input.platform-sound.HiFi__Mic__source
+--> [PASS] Sink 含 Speaker: 59. 内置音频 Speaker playback       [vol: 0.40]
