@@ -1,0 +1,11 @@
+From   : Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To     : Zeknes <zeknes0202@163.com>
+Cc     : Joonhoe Kim <26rote@gmail.com>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Griffin Kroah-Hartman <griffin.kroah@fairphone.com>, linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] Input: aw86927 - handle the AW8693X play and boost register layout
+Message-ID: <179679643272.105148.13923061759014878370@mail.ustc.edu.cn>
+In-Reply-To: <179661800997.426268.14973275805120373288@163.com>
+正文行数: 14 | 字节: 678
+非 ASCII 字符: 无（纯 ASCII ✅）
+收件人合计: 6 个
+
+已发送 OK

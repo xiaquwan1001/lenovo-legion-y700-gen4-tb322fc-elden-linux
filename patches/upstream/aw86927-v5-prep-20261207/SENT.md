@@ -31,3 +31,16 @@
   四键在 2026-12-08 已用满（就是这 7 封消耗的）⇒ 最早 **2026-12-09T00:00Z**，已排计时器。
 - 等 Dmitry / Rob / sashiko。有 review 就按 review-chain 出改版；**同日不投第二版**（#847）。
 - 台账：`TASKS/UPSTREAM.md` M4 行、`.pi/pending/ledger.jsonl` B11 状态、`TASKS/HUMAN.md` H18 已在同轮更新。
+
+## 2026-12-09T06:07:26Z — 回两位测试者（B15，v5 已投后）
+
+| 项 | 值 |
+|---|---|
+| MID | `<179679643272.105148.13923061759014878370@mail.ustc.edu.cn>` |
+| Subject | `Re: [PATCH] Input: aw86927 - handle the AW8693X play and boost register layout` |
+| In-Reply-To | `<179661800997.426268.14973275805120373288@163.com>`（Zeknes 12-08 那封） |
+| 收件 | To `zeknes0202@163.com`；Cc Joonhoe Kim / Dmitry Torokhov / Griffin Kroah-Hartman / linux-input / linux-kernel = **6** |
+| 正文 | 14 行 / 678 B / 纯 ASCII；`msg-style-check --reply` = GREEN |
+| 频率门 | 当日 gmail.com（Dmitry/Joonhoe 域）与 linux-kernel 两键已满 ⇒ 用户 2026-12-09 指示「立刻发（需要对方真实测试）」⇒ `--override-reason` 改道（`versions/send-log-overrides.tsv`） |
+| 记账 | `send-rate --record` keys=6、series `aw86927-v5-prep-20261207`；ledger B15 → done |
+| lore | 2026-12-09T06:09Z 三次 404（摄取延迟）⇒ **06:11Z 起 `/all/<MID>/t.mbox.gz` = 200**（在档） |
