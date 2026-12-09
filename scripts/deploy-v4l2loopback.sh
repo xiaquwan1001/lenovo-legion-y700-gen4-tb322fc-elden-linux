@@ -21,7 +21,8 @@ SRC=$ROOT/build/extmod/v4l2loopback
 PATCH=$ROOT/patches/extmod/0001-v4l2loopback-min-4-buffers.patch
 PATCH2=$ROOT/patches/extmod/0002-v4l2loopback-mjpeg-sizeimage-2bytes.patch
 SKIP_BUILD=${SKIP_BUILD:-0}
-CROSS=${CROSS:-aarch64-linux-gnu-}
+# 交叉工具链/ARCH 口径统一由 scripts/env-build.sh 提供（ccache aarch64-linux-gnu-）；
+# 本脚本预留的 CROSS 覆盖位因此撤掉（env-build 会无条件重设 CROSS_COMPILE）。
 
 say() { printf '[v4l2loopback] %s\n' "$*"; }
 # shellcheck disable=SC2086
@@ -61,7 +62,14 @@ if [ "$SKIP_BUILD" = 0 ]; then
 	printf '%s\n' "$UTS" > "$RELF"
 	printf '#define UTS_RELEASE "%s"\n' "$UTS" > "$UTSH"
 	say "编译（KDIR=$KSRC）"
-	make -C "$KSRC" M="$SRC" ARCH=arm64 CROSS_COMPILE="$CROSS" LD=ld.lld modules -j26 \
+	# 走 kbuild()（不是裸 make）：这是**在机内核**的 out-of-tree 模块编译，与内核构建抢同一批
+	# CPU，必须同一套槽位口径（旧版裸 `-j` 写死 26，与硬规则 17 冲突）。vermagic 由上面临时改 UTS
+	# 生成文件保证，kbuild 只接管 -j（= build-slot 授予值）与 ARCH/CROSS_COMPILE/ccache 口径。
+	KDIR=$KSRC
+	export KDIR
+	# shellcheck disable=SC1091
+	. "$ROOT/scripts/env-build.sh"
+	kbuild M="$SRC" LD=ld.lld modules \
 		> /tmp/v4l2-build.log 2>&1 || { say "编译失败，见 /tmp/v4l2-build.log"; exit 1; }
 	cp -f "$RELBK" "$RELF"; cp -f "$UTSBK" "$UTSH"
 	cp "$SRC/v4l2loopback.ko" "$OUT/v4l2loopback.ko"

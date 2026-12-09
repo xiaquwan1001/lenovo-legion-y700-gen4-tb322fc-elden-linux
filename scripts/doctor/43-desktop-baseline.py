@@ -16,7 +16,7 @@
     A4 报告存在且被 RUNBOOK 指针引用（判据不能只活在 reports/ 里成孤儿）
   B 设备（一次 ssh 取全；设备不可达 ⇒ `[warn] SKIP 设备离线（不判 PASS）`，rc=0，口径同 §36）
     B1 `/etc/debian_version` 含 forky/sid
-    B2 桌面栈 5 件版本 = `0.59.0-1` 系（发行版件；`+bN` 允许）
+    B2 桌面栈 5 件版本 = `0.59.0-1` 系（发行版件；`+bN` 允许；**例外** = 已注册的自编 phosh 件 `+bN+eldenM`）
     B3 `dpkg -S` 能解释三个执行体（/usr/bin/phoc、/usr/libexec/phosh、/usr/bin/phosh-osk-stevia）
     B4 `update-alternatives --query Phosh-OSK` 的 Value 指向 dpkg 件
        `/usr/share/phosh-osk-stevia/mobi.phosh.Stevia.desktop`，slave 指向同包的 `.service`
@@ -79,6 +79,22 @@ CHECK_DOCTOR = 'scripts/check-doctor.sh'
 # 桌面栈包：版本必须是 0.59.0-1 系（forky/testing 的同一套；+bN = binNMU，允许）
 PKG_BASE = '0.59.0-1'
 PKG_VERSION_RE = re.compile(r'^' + re.escape(PKG_BASE) + r'(\+b\d+)?$')
+# 自编件注册（2026-12-09 第七十一轮）：phosh/phosh-common 换成我方 ABI21 重编件（reclaim 0001/0002 +
+# report-scale，`NEEDED libgnome-desktop-3.so.21`），版本号特意高于发行版二进制 = `+b1+elden1`。
+# **只认这里登记的确切版本**：其它 `+elden*` 版本或来源不明的版本仍判 FAIL —— 本门原判据的目的
+# （发行版件被自编件顶掉而不自知）不变。证据/回退：reports/phosh-abi21-rebuild-r71-20261209.md、
+# reports/phosh-reclaim-reinstall-r71-20261209.md。到期复核 = 2027-03-31。
+ELDEN_PKG_PINS = {
+    'phosh': '0.59.0-1+b1+elden1',
+    'phosh-common': '0.59.0-1+b1+elden1',
+}
+ELDEN_PIN_DUE = '2027-03-31'
+# 自编 phosh 必须 hold：缺 hold ⇒ apt 升级把 reclaim 补丁件冲掉（就是 r71 自动旋转失效的成因）
+HOLD_REQUIRED_ELDEN = ['phosh', 'phosh-common']
+
+
+def _version_ok(pkg, ver):
+    return bool(PKG_VERSION_RE.match(ver)) or ELDEN_PKG_PINS.get(pkg) == ver
 DESKTOP_PKGS = ['phosh', 'phoc', 'phosh-osk-stevia', 'phosh-mobile-settings', 'phosh-tour']
 
 # 三个实际执行体 → 必须拥有它的包（V1）
@@ -472,7 +488,7 @@ def check_device(rep, sec):
     if missing:
         rep.bad('桌面栈缺包：%s（forky 应整包提供 0.59.0-1 系）' % ' '.join(missing))
     badver = ['%s=%s' % (p, rows[p][0]) for p in DESKTOP_PKGS
-              if p in rows and not PKG_VERSION_RE.match(rows[p][0])]
+              if p in rows and not _version_ok(p, rows[p][0])]
     notinst = [p for p in DESKTOP_PKGS
                if p in rows and 'installed' not in rows[p][1].replace('not-installed', '')]
     if badver:
@@ -557,6 +573,15 @@ def check_device(rep, sec):
                 % ' '.join(nohold))
     else:
         rep.ok('apt-mark showhold 含 %s' % ' '.join(HOLD_REQUIRED))
+
+    nohold_elden = [p for p in HOLD_REQUIRED_ELDEN if p not in holds]
+    if nohold_elden:
+        rep.bad('自编 phosh 未 hold：%s（缺 hold ⇒ 下次 apt 升级把 reclaim 补丁件冲掉，'
+                '正是 2026-12-09 自动旋转失效的成因；复核到期 %s）'
+                % (' '.join(nohold_elden), ELDEN_PIN_DUE))
+    else:
+        rep.ok('apt-mark showhold 含自编件 %s（复核到期 %s）'
+               % (' '.join(HOLD_REQUIRED_ELDEN), ELDEN_PIN_DUE))
 
     divert = sec.get('DIVERT', [])
     ours = parse_diverts(divert)
@@ -655,11 +680,12 @@ def check_all(rep):
 
 
 # ---------------------------------------------------------------- 反作弊自检（桩数据）
-# 桩 = 2026-12-02 真机快照（去掉重复的 locale 行，保留每类 1–2 条）。改动这里 = 改"好件"的定义。
+# 桩 = 2026-12-09 真机快照（原 2026-12-02 快照；r71 起 phosh 换我方 ABI21 件 `+b1+elden1` 并 hold
+#      ⇒ "好件"的定义随之更新）。去掉重复的 locale 行，保留每类 1–2 条。改动这里 = 改"好件"的定义。
 FIXTURE = {
     'DEBIAN_VERSION': ['forky/sid'],
     'PKGS': ['phoc|0.59.0-1|install ok installed',
-             'phosh|0.59.0-1+b1|install ok installed',
+             'phosh|0.59.0-1+b1+elden1|install ok installed',
              'phosh-mobile-settings|0.59.0-1|install ok installed',
              'phosh-osk-stevia|0.59.0-1|install ok installed',
              'phosh-tour|0.59.0-1|install ok installed'],
@@ -683,7 +709,8 @@ FIXTURE = {
     'OSKNAMES': ['2889    1507 phosh-osk-stevi'],
     'OSKUNIT': ['active'],
     'DPKGV': [],
-    'HOLDS': ['libegl-mesa0', 'mesa-libgallium'],
+    'HOLDS': ['libegl-mesa0', 'mesa-libgallium', 'iio-sensor-proxy',
+              'libssc2', 'libssc-bin', 'phosh', 'phosh-common'],
     # 探针自 2026-12-03 起给每行打标：RAW|（`local diversion …`，即我方无 --package 的）、
     # UNOWNED|（具名但行尾包名不是已安装包 ⇒ 我方具名安装）、PKG|（发版包自己的 divert，不归我们管）。
     # 好件 = 两条本地 mesa divert + 一条 base-files 发行版 divert。
@@ -825,6 +852,26 @@ def selftest():
     case('桌面栈版本漂到 0.46',
          fixture(overrides={'PKGS': ['phoc|0.46.0-1|install ok installed']}),
          '版本偏离')
+    # ⑥b 自编 phosh：注册版本必须绿（否则装了我们自己的件就永远红 = 死门）
+    _pkgs_elden = ['phoc|0.59.0-1|install ok installed',
+                   'phosh|0.59.0-1+b1+elden1|install ok installed',
+                   'phosh-mobile-settings|0.59.0-1|install ok installed',
+                   'phosh-osk-stevia|0.59.0-1|install ok installed',
+                   'phosh-tour|0.59.0-1|install ok installed']
+    case('自编 phosh 已注册（+b1+elden1）⇒ 不许红',
+         fixture(overrides={'PKGS': _pkgs_elden,
+                            'HOLDS': FIXTURE['HOLDS'] + HOLD_REQUIRED_ELDEN}),
+         '', expect_fail=False)
+    # ⑥c 未注册的 elden 版本（换了件没登记）⇒ 必须红
+    case('自编 phosh 未注册版本（+elden9）',
+         fixture(overrides={'PKGS': [p.replace('+elden1', '+elden9') for p in _pkgs_elden],
+                            'HOLDS': FIXTURE['HOLDS'] + HOLD_REQUIRED_ELDEN}),
+         '版本偏离')
+    # ⑥d 注册版本但在 hold 面掉了 ⇒ 必须红
+    case('自编 phosh 掉了 hold',
+         fixture(overrides={'PKGS': _pkgs_elden,
+                            'HOLDS': [h for h in FIXTURE['HOLDS'] if h not in HOLD_REQUIRED_ELDEN]}),
+         '未 hold')
     # ⑦ 好件必须绿（白名单条目走 WARN 不 FAIL —— 否则门是"永远 FAIL"的死门）
     case('好件（T88/T89 基线快照）', fixture(), '', today=datetime.date(2026, 12, 2), expect_fail=False)
     # ⑧ 设备离线必须诚实 SKIP（warn，不判 PASS 也不判 FAIL）

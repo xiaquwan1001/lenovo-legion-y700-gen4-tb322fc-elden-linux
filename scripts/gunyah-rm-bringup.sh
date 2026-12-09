@@ -22,8 +22,13 @@ BUILD=${BUILD:-1}
 
 if [ "$BUILD" = 1 ]; then
 	echo "[gunyah] build dtbo.ko (KSRC=$KSRC)"
-	make -s -C "$KSRC" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LOCALVERSION= \
-		M=elden-gunyah-dtbo modules >/dev/null
+	# 走 kbuild()：这是内核 out-of-tree 模块编译（不是「非内核构建」），旧版裸 make 绕过了
+	# build-slot 与 ccache/ARCH 口径（单线程不占槽，所以没有并发危害，但口径漂移一样要收）。
+	KDIR=$KSRC
+	export KDIR
+	# shellcheck disable=SC1091
+	. "$ROOT/scripts/env-build.sh"
+	kbuild -s LOCALVERSION= M=elden-gunyah-dtbo modules >/dev/null
 	KREL=$($SSH 'uname -r')
 	aarch64-linux-gnu-gcc -static -O2 -o "$KSRC/elden-rmtest/rmtest" "$KSRC/elden-rmtest/rmtest.c"
 	scp -q "$KSRC/elden-rmtest/rmtest" "$TAB:/tmp/rmtest"

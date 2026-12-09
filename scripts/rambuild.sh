@@ -239,15 +239,22 @@ cmd_measure() { # <tree> <label> <make targets...>
   : > "$csv"
   ( while :; do printf '%s\t%s\t%s\n' "$(date +%s)" "$(mem_avail_mb)" "$(shm_used_mb)" >> "$csv"; sleep 5; done ) &
   local sampler=$!
-  echo "[measure] label=$label tree=$tree fs=$fs targets=$* JOBS=${JOBS:-$(nproc)} KBUILD_BUILD_TIMESTAMP=$KBUILD_BUILD_TIMESTAMP"
+  echo "[measure] label=$label tree=$tree fs=$fs targets=$* JOBS=${JOBS:-$(nproc)}（kbuild 取 build-slot 授予值） KBUILD_BUILD_TIMESTAMP=$KBUILD_BUILD_TIMESTAMP"
   local t0 ts0; ts0=$(date +%s); t0=$SECONDS
-  make -C "$tree" -j"${JOBS:-$(nproc)}" LOCALVERSION= "$@" > "$log" 2>&1 && rc=0 || rc=$?
+  # 编译走 kbuild()：本函数第 234 行已 source env-build.sh，旧版却仍裸 make ⇒ 拿不到 build-slot
+  # 授予的并行度，A/B 两轮的 -j 与并发纪律也对不上 kbuild 这一条唯一实现。
+  # KDIR 指到被测树（kbuild 用 $KDIR）；LOCALVERSION= 照旧显式清空，A/B 构建身份不变。
+  local kdir_save=$KDIR
+  KDIR=$tree
+  kbuild LOCALVERSION= "$@" > "$log" 2>&1 && rc=0 || rc=$?
+  KDIR=$kdir_save
   local wall=$((SECONDS-t0)); kill "$sampler" 2>/dev/null || true; wait "$sampler" 2>/dev/null || true
   local mmin; mmin=$(awk -F'\t' 'NR==1{m=$2} $2<m{m=$2} END{print m}' "$csv")
   local img=$tree/arch/arm64/boot/Image.gz dtb=$tree/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
   local sha_img=- sha_dtb=- uts_rel=- uts_ver=-
   [ -f "$img" ] && sha_img=$(sha256sum "$img" | cut -c1-16)
   [ -f "$dtb" ] && sha_dtb=$(sha256sum "$dtb" | cut -c1-16)
+  # 查询（kernelrelease 只是一个变量求值，不编译、不产对象、不占槽）——故意不走 kbuild。
   uts_rel=$(make -s -C "$tree" ARCH=arm64 kernelrelease 2>/dev/null || true)
   # 注意：set -o pipefail + grep -m1 会让上游 strings 收 SIGPIPE ⇒ 管道状态非 0（曾把 '-'
   # 拼进本字段并撑破 tsv 行）。这里用 || true 忽略管道状态，只取输出。

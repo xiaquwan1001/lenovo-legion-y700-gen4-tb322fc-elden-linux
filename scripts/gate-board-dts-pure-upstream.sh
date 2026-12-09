@@ -39,8 +39,9 @@
 #           再删掉本地新增的 6 个 binding（清单见下面两个数组，逐条可审）
 #   run W = 只在 --whitelist 时跑：run C + `git checkout HEAD -- <白名单 path>`（回填白名单件）
 #   每轮: rm -f $OBJ/Documentation/devicetree/bindings/processed-schema.json
-#         make -j$JOBS -C $WT ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=$OBJ \
+#         make -j<build-slot 授予值> -C $WT ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=$OBJ \
 #              CHECK_DTBS=1 W=1 qcom/sm8750-lenovo-elden.dtb
+#   （make 实际由 kmake() 发起：编前 build-slot take、编后用授予值当 -j、编后 drop）
 #   （W=1 与报告 §6 C4 同口径；dtc 的 `Warning (...)` 行不落进诊断计数，单列打印）
 #
 # 判绿口径（PITFALLS #696）:
@@ -96,7 +97,7 @@ LEASE_ID=""
 TSV="${GATE_PURE_TSV:-$ROOT/versions/dt-pure-upstream-baseline.tsv}"
 WL_FILE="${GATE_PURE_WHITELIST:-$ROOT/versions/dt-local-binding-whitelist.tsv}"
 
-JOBS=4
+JOBS=4	# 只是向 build-slot 申请的并行度：实得值可能更小（kmake 用授予值编）
 KEEP=0
 EXPECT=""
 WL=0
@@ -143,6 +144,29 @@ LOCAL_ADDED_BINDINGS=(
 say() { printf '%s\n' "$*"; }
 die_env() { say "ENV-FAIL: $*" >&2; exit 2; }
 hr() { printf '%s\n' "----------------------------------------------------------------"; }
+
+# kmake <超时秒数> <make 目标/变量...> —— 本门的内核构建通道。
+# 为什么要它：下面三类 make 都是内核构建，旧版用自建 `make -j$JOBS` 通道 ⇒ build-slot 只在
+# 注释里，槽位纪律只覆盖 kbuild() 这一条实现。不能直接换成 kbuild()：kbuild 是 shell 函数，
+# 套不进本轮原有的 `timeout` 边界（那是卡死 dt-validate/make 挂死的，不是装饰）。所以这里
+# 复用**同一套槽位口径**：编前 take、用授予值当 -j、编后 drop（drop 恒在 make 之后）。
+# 拿不到槽位时按原 JOBS 编并打印警告（与 kbuild 同口径：不静默提速）。
+kmake() {
+	local dur=$1; shift
+	local owner jobs=$JOBS g rc=0
+	owner="y700-elden:kbuild-$(basename "${0%.sh}")"
+	if command -v build-slot >/dev/null 2>&1 &&
+		g=$(build-slot take "$owner" --jobs "$jobs" --pid $$ --quiet 2>/dev/null) &&
+		[ -n "$g" ] && [ "$g" -ge 1 ] 2>/dev/null; then
+		[ "$g" = "$jobs" ] || say "   build-slot: 申请 -j$jobs，实得 -j$g（他人在用，口径见硬规则 17）"
+		jobs=$g
+	else
+		say "   WARNING: build-slot 未取到槽位，按 -j$jobs 直接编（未公示）"
+	fi
+	timeout -k 10 "$dur" make -j"$jobs" -C "$WT" ARCH=arm64 CROSS_COMPILE="$CROSS" O="$OBJ" "$@" || rc=$?
+	build-slot drop --owner "$owner" >/dev/null 2>&1 || true
+	return $rc
+}
 
 usage() {
 	# 打印文件头的注释块（从第 3 行起，遇到第一行非注释就停），头注释怎么长都不用改行号
@@ -276,8 +300,7 @@ run_dtbs() {
 	local log="$1" rc=0
 	# 换了 binding 之后 processed-schema.json 不会被重建（PITFALLS #696）⇒ 每轮都删，强制重生成
 	rm -f "$OBJ/Documentation/devicetree/bindings/processed-schema.json"
-	timeout -k 10 3600 make -j"$JOBS" -C "$WT" ARCH=arm64 CROSS_COMPILE="$CROSS" O="$OBJ" \
-		CHECK_DTBS=1 W=1 "$BOARD_DTB" >"$log" 2>&1 || rc=$?
+	kmake 3600 CHECK_DTBS=1 W=1 "$BOARD_DTB" >"$log" 2>&1 || rc=$?
 
 	if grep -qE '^Traceback|TypeError' "$log"; then
 		grep -E '^Traceback|^TypeError' "$log" | head -3 | sed 's/^/      /'
@@ -437,8 +460,7 @@ run_gate() {
 	hr
 
 	local rc=0
-	timeout -k 10 900 make -j"$JOBS" -C "$WT" ARCH=arm64 CROSS_COMPILE="$CROSS" O="$OBJ" \
-		defconfig >"$LOGDIR/defconfig.log" 2>&1 \
+	kmake 900 defconfig >"$LOGDIR/defconfig.log" 2>&1 \
 		|| die_env "defconfig 失败（见 $LOGDIR/defconfig.log）"
 
 	# 跑 A 之前的现态：树内 binding 相对基线的差集（清单对不对，先看一眼）

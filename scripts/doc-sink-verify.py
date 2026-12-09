@@ -46,13 +46,31 @@ def read_text(path):
         return f.read()
 
 
+GIT_ENV_SCRUB = ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY',
+                 'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_COMMON_DIR')
+
+
+def _git_env(**extra):
+    """干净 git 环境：剥掉调用方可能继承的 GIT_DIR/GIT_WORK_TREE/GIT_INDEX_FILE 等。
+
+    2026-12-09 实测：在 `GIT_DIR=<仓库绝对路径>` 下跑 `--selftest`，第 8 例（临时仓 `git show`）
+    会必红（9/10，rc=1）——临时仓的 `git init/commit/show` 全都指向了外层仓。pre-commit 钩子在
+    doc 类提交上因此误报 `[FAIL] S1 真值件 --selftest`。
+    """
+    env = dict(os.environ)
+    for k in GIT_ENV_SCRUB:
+        env.pop(k, None)
+    env.update(extra)
+    return env
+
+
 def git_show_text(spec, cwd=None):
     """`git show <REV>:<PATH>` 的全文；取不到一律抛 OSError（不许当成 0 行）。"""
     rev, sep, path = spec.partition(':')
     if not sep or not rev or not path:
         raise ValueError('--baseline-rev 需 REV:PATH（现查 %r）' % spec)
     r = subprocess.run(['git', 'show', '%s:%s' % (rev, path)],
-                       cwd=cwd or REPO, capture_output=True, text=True)
+                       cwd=cwd or REPO, capture_output=True, text=True, env=_git_env())
     if r.returncode != 0:
         last = (r.stderr or '').strip().splitlines()[-1:] or ['rc!=0']
         raise OSError('git show %s 失败：%s' % (spec, last[0]))
@@ -271,6 +289,22 @@ def selftest():
         else:
             cases.append(('8 --baseline-rev 跳过（宿主无 git）', True, 'SKIP'))
 
+        # 8b 继承 GIT_DIR=<本仓绝对路径> 时第 8 例必须仍绿（pre-commit 钩子就是这么跑的）
+        if _git_available():
+            _old = os.environ.get('GIT_DIR')
+            os.environ['GIT_DIR'] = REPO
+            try:
+                rev_ok_env = _rev_case(tmp, base_txt, cur, sink)
+            finally:
+                if _old is None:
+                    os.environ.pop('GIT_DIR', None)
+                else:
+                    os.environ['GIT_DIR'] = _old
+            cases.append(('8b 继承 GIT_DIR=<repo> 时 --baseline-rev 仍 rc=0',
+                          rev_ok_env, 'rev 用例在 GIT_DIR 下未通过'))
+        else:
+            cases.append(('8b GIT_DIR 用例跳过（宿主无 git）', True, 'SKIP'))
+
         # 9 IO：基线不存在 ⇒ rc=2（不静默当成 0 行）
         rc, out = _call(['--baseline', os.path.join(tmp, 'nope.md'),
                          '--current', cur, '--sink', sink])
@@ -302,12 +336,11 @@ def _rev_case(tmp, base_txt, cur, sink):
 
     先证 rc=0，再把归档件删一行 ⇒ 必须 rc=1（rev 路径不是恒绿）。
     """
-    repo = os.path.join(tmp, 'revrepo')
-    os.makedirs(repo)
+    repo = tempfile.mkdtemp(prefix='revrepo-', dir=tmp)   # 每次独立，避免 8 与 8b 复用同一仓
     with open(os.path.join(repo, 'base.md'), 'w', encoding='utf-8') as f:
         f.write(base_txt)
-    env = dict(os.environ, GIT_AUTHOR_NAME='selftest', GIT_AUTHOR_EMAIL='s@e',
-               GIT_COMMITTER_NAME='selftest', GIT_COMMITTER_EMAIL='s@e')
+    env = _git_env(GIT_AUTHOR_NAME='selftest', GIT_AUTHOR_EMAIL='s@e',
+                   GIT_COMMITTER_NAME='selftest', GIT_COMMITTER_EMAIL='s@e')
     cmds = [['git', 'init', '-q'], ['git', 'add', 'base.md'],
             ['git', 'commit', '-qm', 'fixture']]
     for c in cmds:

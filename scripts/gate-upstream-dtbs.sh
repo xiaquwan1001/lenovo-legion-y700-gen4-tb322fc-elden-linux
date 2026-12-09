@@ -63,7 +63,7 @@ ACTIVE_DIR=$TREES_ROOT/active
 LEASE_TTL=${GATE_DTBS_LEASE_TTL:-0}
 
 CROSS=aarch64-linux-gnu-
-JOBS=4		# 默认不抢满核：门禁是后台批量活，预算见 build-slot
+JOBS=4		# 只是向 build-slot 申请的并行度；实得值可能更小（kmake 用授予值编）
 BASE="$BASE_DEFAULT"
 KEEP=0
 EXTRA_BINDINGS=()	# 系列外依赖的 binding yaml（临时并进树，只为让 dtbs_check 能匹配）
@@ -77,6 +77,29 @@ say() { printf '%s\n' "$*"; }
 die_env() { say "ENV-FAIL: $*" >&2; exit 2; }
 
 hr() { printf '%s\n' "----------------------------------------------------------------"; }
+
+# kmake <超时秒数> <make 目标/变量...> —— 本门的内核构建通道。
+# 为什么要它：G3/G4 的 make 是内核构建，旧版用自建 `make -j$JOBS` 通道 ⇒ build-slot 只在
+# 注释里，槽位纪律只覆盖 kbuild() 这一条实现。不能直接换成 kbuild()：kbuild 是 shell 函数，
+# 套不进本轮原有的 `timeout` 边界（那是卡死 dt-validate/make 挂死的，不是装饰）。所以这里
+# 复用**同一套槽位口径**：编前 take、用授予值当 -j、编后 drop（drop 恒在 make 之后）。
+# 拿不到槽位时按原 JOBS 编并打印警告（与 kbuild 同口径：不静默提速）。
+kmake() {
+	local dur=$1; shift
+	local owner jobs=$JOBS g rc=0
+	owner="y700-elden:kbuild-$(basename "${0%.sh}")"
+	if command -v build-slot >/dev/null 2>&1 &&
+		g=$(build-slot take "$owner" --jobs "$jobs" --pid $$ --quiet 2>/dev/null) &&
+		[ -n "$g" ] && [ "$g" -ge 1 ] 2>/dev/null; then
+		[ "$g" = "$jobs" ] || say "   build-slot: 申请 -j$jobs，实得 -j$g（他人在用，口径见硬规则 17）"
+		jobs=$g
+	else
+		say "   WARNING: build-slot 未取到槽位，按 -j$jobs 直接编（未公示）"
+	fi
+	timeout -k 10 "$dur" make -j"$jobs" -C "$WT" ARCH=arm64 CROSS_COMPILE="$CROSS" O="$OBJ" "$@" || rc=$?
+	build-slot drop --owner "$owner" >/dev/null 2>&1 || true
+	return $rc
+}
 
 # 规范化某个 worktree 的 git common dir（主/链接 worktree 的相对 vs 绝对差异）
 common_abs() { ( cd "$1" && readlink -f "$(git rev-parse --git-common-dir)" ) 2>/dev/null; }
@@ -333,8 +356,8 @@ gate_binding_check() {
 	fi
 	say "   全量 make dt_binding_check（7.4-rc5 上约 10 min/-j6，obj 增量后复跑很快）"
 	local rc=0
-	timeout -k 10 3600 make -j"$JOBS" -C "$WT" ARCH=arm64 CROSS_COMPILE="$CROSS" O="$OBJ" \
-		dt_binding_check >"$LOGDIR/g3-dt-binding-check.log" 2>&1 || rc=$?
+	# 全量 dt_binding_check（kmake = 内核构建通道：build-slot 授予的 -j + 原超时边界）
+	kmake 3600 dt_binding_check >"$LOGDIR/g3-dt-binding-check.log" 2>&1 || rc=$?
 	say "   rc=$rc（日志 g3-dt-binding-check.log，$(wc -l <"$LOGDIR/g3-dt-binding-check.log") 行）"
 	if [ "$rc" != 0 ]; then
 		grep -E 'ERROR|Error|error:' "$LOGDIR/g3-dt-binding-check.log" | head -10 | sed 's/^/      /' || true
@@ -371,8 +394,7 @@ gate_dtbs_check() {
 	[ -f "$WT/$DTSTREE_ARM64/${BOARD_DTB%.dtb}.dts" ] || { record G4 SKIP "树内无 ${BOARD_DTB%.dtb}.dts（该基线还没有这块板）"; return 0; }
 
 	local rc=0
-	timeout -k 10 900 make -j"$JOBS" -C "$WT" ARCH=arm64 CROSS_COMPILE="$CROSS" O="$OBJ" \
-		defconfig >"$LOGDIR/g4-defconfig.log" 2>&1 || rc=$?
+	kmake 900 defconfig >"$LOGDIR/g4-defconfig.log" 2>&1 || rc=$?
 	[ "$rc" = 0 ] || { record G4 RED "defconfig rc=$rc"; return 1; }
 
 	# binding 变了 processed-schema.json 不一定重建（PITFALLS #696）⇒ 删掉强制全量重生成，
@@ -381,8 +403,7 @@ gate_dtbs_check() {
 
 	say "   目标 dtb: ${targets[*]}"
 	rc=0
-	timeout -k 10 3600 make -j"$JOBS" -C "$WT" ARCH=arm64 CROSS_COMPILE="$CROSS" O="$OBJ" \
-		CHECK_DTBS=1 "${targets[@]}" >"$LOGDIR/g4-dtbs-check.log" 2>&1 || rc=$?
+	kmake 3600 CHECK_DTBS=1 "${targets[@]}" >"$LOGDIR/g4-dtbs-check.log" 2>&1 || rc=$?
 
 	# rc 不可作判据（cmd_dtb_check 带 `|| true`）；例外是构建失败/校验器崩溃，那 rc 会非 0
 	if grep -qE '^Traceback|TypeError' "$LOGDIR/g4-dtbs-check.log"; then
