@@ -258,6 +258,22 @@ for rel, pat, ang in COUNT_RULES:
 emit('STALECOUNT', stale)
 emit('IDXROW', IDXROW)
 
+# ---- 8d2. 索引表必须由 `scripts/pitfalls-index.py` 从 sessions/ 重建出**同一张表** ----
+# 立此判据的原因（2026-12-09 手工维护面审计）：§8d/§8e 只保「号唯一」「索引不悬空」，不保
+# 「索引行本身是否跟正文同步」——45 天里 513 行表被手改 349 次，标题/链接与正文漂移从来不过门。
+# 判据 = 生成器的 `--check`（只读比对，0 写）：不一致就 FAIL，处置 = 跑 `pitfalls-index.py --write`
+# 重建（人工列 `created=/last=/archived=` 与指向 reports/ 的行由生成器白名单原样搬运）。
+IDXGEN = []
+if os.path.isfile(os.path.join(root, 'scripts', 'pitfalls-index.py')):
+    import subprocess as _sp
+    _r = _sp.run([sys.executable, os.path.join(root, 'scripts', 'pitfalls-index.py'), '--check'],
+                 cwd=root, stdout=_sp.PIPE, stderr=_sp.STDOUT, text=True)
+    if _r.returncode != 0:
+        _lines = [ln.strip() for ln in _r.stdout.split('\n') if ln.strip()]
+        IDXGEN.append('索引表与 sessions/ 不同步（%s）；处置 = `scripts/pitfalls-index.py --write`' %
+                      (_lines[0] if _lines else 'rc=%d' % _r.returncode))
+emit('IDXGEN', IDXGEN)
+
 # ---- 8e. 表格结构完整性（GFM：遇首个非 `|` 行即终止表格）----
 # 立此判据的原因（2026-10-19 实测）：TASKS/README.md 有 4 处把一个表格行写成跨 4–6 个物理行的
 # 整段叙事（续行不以 `|` 开头）⇒ 源文件看着能读，渲染出来该行后半截 + 其后**全部数据行**
@@ -349,6 +365,9 @@ MSG = {
                    '文档手写计数已过期（改为不写死数字，或同步修正）'),
     'IDXROW': ('bad', '索引行长度合规（结论只在正文，索引只放一句话主题）',
                '索引行超长（内容应搬进正文，索引留一段主题 + 链接）'),
+    # 2026-12-09：索引表由 `scripts/pitfalls-index.py` 从 sessions/ 生成，手改后必须重新生成
+    'IDXGEN': ('bad', 'PITFALLS 索引表可由 sessions/ 重建出同一张表',
+               'PITFALLS 索引表已与正文漂移（手改所致）'),
     'TBL': ('bad', '入口文档表格结构完整（无被换行拆断的表格行）',
             '表格行被换行拆开（合并成一行，叙事搬去 reports/）'),
     'ORPHANR': ('warn', '§8f 粗筛：reports/ 无孤儿（任一 md/sh/py/tsv 出现过文件名即算；真值以 §33 reports-orphan-check.py 为准）',
@@ -357,7 +376,8 @@ MSG = {
 GROUPS = [
     ('== 7. 入口文档完整性（围栏 / 截断 / 机器指针）==', ['FENCE', 'LEAK', 'TAIL']),
     ('== 8. 索引↔磁盘对账（编号撞车=硬错 / 索引覆盖=仅声明角度）==',
-     ['ORPHAN', 'DUPNUM', 'DANGLING', 'ARCHIVED', 'REPORTS_ONLY', 'STALECOUNT', 'IDXROW', 'TBL', 'ORPHANR']),
+     ['ORPHAN', 'DUPNUM', 'DANGLING', 'ARCHIVED', 'REPORTS_ONLY', 'STALECOUNT', 'IDXROW',
+      'IDXGEN', 'TBL', 'ORPHANR']),
 ]
 _res = dict(_RESULTS)
 if _TSV:
