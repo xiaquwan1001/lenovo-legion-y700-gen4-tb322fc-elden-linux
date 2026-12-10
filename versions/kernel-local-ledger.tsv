@@ -1,0 +1,68 @@
+# versions/kernel-local-ledger.tsv — 内核「永久本地件」台账（唯一真源）
+#
+# 为什么要有：下游 payload 里有一批**上游永远不会有**的东西（板级 hack、厂商固件前提、碎片 config）。
+# 以前它们没有登记处，只能靠人记；后果先例 = arm-smmu 测宽补丁只活在临时 worktree 里，靠 check-doctor 才抓回
+# （reports/divergence-convergence-20261211.md §8.1）。
+#
+# 列：path / class / upstream / note / owner / recheck
+#   class   = 永久本地 | 在飞 | 等抬基线     （三选一）
+#             永久本地 = 上游不会收，别再等；改动前后都要按 note 的风险口径复核
+#             在飞     = 已投/备料，上游合入后从树里删
+#             等抬基线 = 上游已合或将在某个版本合入，抬到该版本即删本地件
+#   upstream= 该件在**上游的表现**（含版本号与 commit，取数日）
+#   recheck = 下次复核的触发条件（不是日期占位）
+#
+# 机器检查：`scripts/kernel-local-ledger.py --check`
+#   A 档覆盖 = `git diff --name-status <base>..<head>` 里所有 `A`（新增文件）必须在表中出现；
+#   M 档增量（上游已有文件上的改动）**不在本门覆盖范围**，逐条在下面 §2 以 symbol 形式登记。
+#
+# 取数：2026-12-10，树 = build/replay-20261129/pristine-7.3.6 @ b479fc447，上游 = torvalds 7.4-rc6 逐文件 blob 比对
+#       （方法见 reports/upstream-divergence-plan-20261210.md §1）。26 个新增文件对上游 7.4-rc6 全部 **不存在**。
+
+# ---- §1 新增文件（A 档，26 条；机检覆盖） ----
+path	class	upstream	note	owner	recheck
+Documentation/devicetree/bindings/regulator/willsemi,wl2868c.yaml	等抬基线	regulator.git for-7.5：84e67d2ee13f（binding）+ 602f57223457（driver）	抬到 ≥7.5 时删本地 binding+driver+dtsi 片段	T88/抬基线	基线 ≥7.5
+drivers/regulator/wl2868c-regulator.c	等抬基线	同上（7.4-rc6 仍无）	同上；删前确认 dtsi 里的 regulator 节点改指上游 compatible	T88/抬基线	基线 ≥7.5
+Documentation/devicetree/bindings/media/qcom,sm8750-camss.yaml	在飞	camss v2 系列（patches/upstream/m4-camss-v2-20261031/）	合入后按上游 binding 覆盖	M4	camss 系列合入
+drivers/media/platform/qcom/camss/camss-csid-980.c	在飞	同上；上游 camss-csid-980.c 不存在	camss 系列合入后以上游为基重贴	M4	camss 系列合入
+drivers/media/platform/qcom/camss/camss-vfe-gen4.c	在飞	同上	同上	M4	camss 系列合入
+drivers/media/i2c/gc08a8.c	在飞	M4-1 媒体件（gc08a8/s5kjns 传感器 binding 已投 2026-10-27）	合入后删本地驱动	M4	传感器件合入
+Documentation/devicetree/bindings/media/i2c/galaxycore,gc08a8.yaml	在飞	同上	同上	M4	传感器件合入
+drivers/media/i2c/s5kjns.c	在飞	同上	同上	M4	传感器件合入
+Documentation/devicetree/bindings/media/i2c/samsung,s5kjns.yaml	在飞	同上	同上	M4	传感器件合入
+drivers/media/i2c/gt9764.c	在飞	M4-1 VCM 件（gt9764 binding 已投 2026-10-27）	同上	M4	VCM 件合入
+Documentation/devicetree/bindings/media/i2c/giantec,gt9764.yaml	在飞	同上	同上	M4	VCM 件合入
+drivers/input/touchscreen/novatek-nvt36xxx-spi.c	在飞	T86 v5 已投（7 封 250）；驱动上游无	v6 备料未发（措辞噪声）；上机 evtest 后定	T86	v6 实投
+Documentation/devicetree/bindings/input/touchscreen/novatek,nt36536-ts.yaml	在飞	同上	同上	T86	同上
+sound/soc/codecs/aw88461.c	在飞	upstream 无；Marco Giunta 评审 12-10，10 枚增量备料（aw88461-followup-20261210）	合入后删本地驱动与 aw88395 binding 增量	M4/G-E1	维护者取件
+arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts	在飞	M3-DTS v13 备料（投递排 2026-12-21）	合入后本地板 DTS 只作备份	M3-DTS	2026-12-21
+arch/arm64/configs/android-userdata.config	永久本地	上游无「碎片 config」形态（我们是 defconfig + 10 个 fragment）	改这些碎片必须同步 `scripts/check-modular-config.sh` 门禁	本地	形态不变即不复核
+arch/arm64/configs/containers.config	永久本地	同上	同上	本地	同上
+arch/arm64/configs/f2fs-rootfs.config	永久本地	同上	同上	本地	同上
+arch/arm64/configs/ntsync.config	永久本地	同上	同上	本地	同上
+arch/arm64/configs/qcom-battery.config	永久本地	同上	同上	本地	同上
+arch/arm64/configs/qcom-bluetooth.config	永久本地	同上	同上	本地	同上
+arch/arm64/configs/qcom-camera.config	永久本地	同上	同上	本地	同上
+arch/arm64/configs/qcom-power.config	永久本地	同上	同上	本地	同上
+arch/arm64/configs/qcom-sensors.config	永久本地	同上	同上	本地	同上
+arch/arm64/configs/tablet-input.config	永久本地	同上	同上	本地	同上
+include/linux/pwrseq/qcom_wcn.h	永久本地	上游只有 wcn7850 的 pwrseq；WCN7861 板支持分片 M3-6 **2026-11-29 用户裁决关闭**	这块只可能是本地件；若重开 M3-6 再改 class	M3-6（已裁）	用户重开 M3-6
+
+# ---- §2 上游已有文件上的「永久本地」改动（symbol 级，人工维护；机检不覆盖） ----
+# 判据：上游 7.4-rc6 没有该符号/行为，且没有在飞系列打算收它。
+path	symbol	class	note	owner	recheck
+drivers/gpu/drm/panel/panel-novatek-nt36536.c	nt36536 panel 增量（force_hz / 165 Hz / backlight 前置）	在飞	上游**已有**该驱动（7.3.6 起），我们超前 124 行；抬 7.4 时以上游为基重贴	M3/N2	抬基线 7.4
+drivers/net/wireless/ath/ath12k/hw.h	MHI_TIMEOUT_DEFAULT_MS 90000→3000	永久本地	不做板上 90 s 阻塞启动；上游异步 probe 落地后回收（无排期）	
+drivers/bluetooth/hci_qca.c	WCN7861 inband-sleep guard	永久本地	WCN7861 pwrseq/TME-L 前提；M3-6 已裁	M3-6	
+drivers/bluetooth/btqca.c	WCN7861 TME-L firmware 初始化	永久本地	同上	M3-6	
+drivers/iommu/arm/arm-smmu/arm-smmu.c	arm_smmu_measure_smr_mask_width()	永久本地	preserve-boot-mappings 路径下 SMR 位宽；`check-doctor` 的 smr-out-of-range 就是它的判据	本地	每次抬基线复核
+drivers/firmware/psci/psci.c	PSCI SYSTEM_RESET2 vendor-reset	永久本地	reboot2 进 fastboot/EDL 的唯一内核路径；属「不能换只能上游化」	
+drivers/leds/flash/leds-qcom-flash.c	NTC 温度保护	永久本地	板级热设计；上游无对应	本地	
+drivers/phy/phy-nxp-ptn3222.c	ptn3222 红驱动/方向控制	永久本地	上游该文件已改，抬基线时按上游为基重贴	本地	抬基线 7.4
+drivers/power/supply/qcom_battmgr.c	QCOM_BATTMGR_SM8750 + current_inverted	在飞	A2 battmgr v3 在飞（ping 到期 2026-12-11）	M2	维护者取件
+drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c	行宽由 dce_bytes_per_line*8 推导	在飞	待上游化（DSI/DPU 每行差一拍）	N2/待立项	备料
+drivers/gpu/drm/msm/dsi/dsi_manager.c	bonded-DMA 全 atomic 形态	在飞	7.3.8 已按全 atomic 接；等 M3 系列评审结论	M3	M3 合入
+drivers/gpu/drm/msm/msm_iommu.c	continuous-splash（msm_iommu_record_boot_framebuffer / disp_get_splash）	永久本地	H2 已判 HOLD（无 reproducer）；改动前先立 reproducer	TASKS/HUMAN H2 解冻
+drivers/usb/dwc3/*	dwc3 v17 系列	在飞	M3 在飞（ping 2026-12-16）	M3	维护者取件
+sound/soc/qcom/qdsp6/audioreach.c	send_cmd_sync 返回值检查	待上游化	上游无此检查；可作独立小贴	（未排期）	立项
+sound/soc/qcom/qdsp6/audioreach.c	audioreach_gpr_dest_domain()	等抬基线	上游 ≥7.4 已含；抬 7.4 时删本地副本（已回移，差异为零）	抬基线	基线 ≥7.4

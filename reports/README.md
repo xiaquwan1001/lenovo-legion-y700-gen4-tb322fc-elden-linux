@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1415
+- 报告总数：1416
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -269,6 +269,7 @@
 | `libc` | 1 | `libc-musl-vs-glibc-20261011.md` |
 | `lockscreen` | 1 | `lockscreen-swipe-diag-20261129.md` |
 | `ltbox` | 1 | `ltbox-evaluation-20261118.md` |
+| `lts` | 1 | `lts-738-s1-20261210.md` |
 | `m11` | 1 | `m11-pstore-state-probe-20261201.md` |
 | `m4c` | 1 | `m4c-loic-reply-draft-20261201.md` |
 | `m5` | 1 | `m5-dm-default-key-20261013.md` |
@@ -2461,6 +2462,10 @@
 ## `ltbox`（1）
 
 - `ltbox-evaluation-20261118.md` — LTBox 评估：校验逻辑能否抽成 CLI / 接 MCP（R5）
+
+## `lts`（1）
+
+- `lts-738-s1-20261210.md` — S1：内核基座 7.3.6 → stable 7.3.8（重放 13 枚 + 双向保留门）
 
 ## `m11`（1）
 

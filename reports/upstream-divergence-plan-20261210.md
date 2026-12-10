@@ -117,13 +117,14 @@ ssh elden-root 'apt-mark showhold; dpkg-divert --list | grep -c elden; dpkg -V'
 > 共同纪律：每阶段在**独立 worktree** 里做，不碰在机树；每阶段产出**新的 `patches/replay-<日期>/`**（可复现序列）；
 > 上机一律 `fastboot boot` 零写盘先验，写盘后冷启复核；每阶段结束 `check-doctor` FAIL=0 才算过。
 
-### S0 结构整改：把 148 文件的 squash 按桶拆成可独立取舍的序列（**先做，风险 0**）
-- 做法：对 `3a3f694f2` 按 §2 的桶做路径切分（`git diff <commit>^ <commit> -- <pathspec>`）生成 12 枚补丁，
-  每枚单独 `git am` 到 pristine 7.3.6 上验 rc=0；顺序 = 基础（dtsi/defconfig/bindings/Kconfig-Makefile）→ 驱动 → 板级。
+### S0 结构整改：把 148 文件的 squash 按桶拆成可独立取舍的序列 —— **✅ 已完成（2026-12-10 22:1x CST）**
+- 做法：对累计 diff 按 §2 的桶做路径切分（`git checkout <HEAD> -- <pathspec>` + 分桶提交 + `git format-patch`）生成 **13 枚**补丁，
+  每枚单独 `git am` 到 pristine 7.3.6 上验 rc=0；顺序 = 板级/arch → 显示 → GPU → iris → camss → 触屏 → 触觉 → 音频 → 无线 → BT → USB → 电源 → 杂项。
   细粒度拆分目标形状**已有现成判据**：`reports/mobian-7.3-rebase-preflight-r73-20261210.md` §6 的 quilt 初判
-  （26 个下游独有文件 ⇒ ~15–20 枚；上游已有文件上的增量 ⇒ ~30–40 枚；必须独立成枚的边界 5 条）。S0 只做**粗切 12 桶**，细切留到真正 quilt 化时。
-- 产出：`patches/replay-<新日期>/`（12+6 枚），`README.md` 逐枚写"上游状态（D/C/A）与处置"。
-- 门：`for p in 000*.patch; do git am $p; done` 全绿；`make defconfig` + `qcom/sm8750-lenovo-elden.dtb`；树 HEAD 与 `b479fc447` **内容级相同**（`git diff --stat` 空）。
+  （26 个下游独有文件 ⇒ ~15–20 枚；上游已有文件上的增量 ⇒ ~30–40 枚；必须独立成枚的边界 5 条）。S0 只做**粗切 13 桶**，细切留到真正 quilt 化时。
+- 产出：`patches/replay-20261210/`（**13 枚** + `README.md` 逐枚写「文件数/净行/上游 7.4 状态/用法」）。
+- **验收读数**：13/13 `git am` rc=0；放完后 tree hash = `932ccecb9dfc70ba1a10300f266ee81312f90e80` = 目标树（`git diff --stat HEAD b479fc447` 空）；
+  `make defconfig` rc=0 + `qcom/sm8750-lenovo-elden.dtb` rc=0（153 136 B）；槽位 `slots run s0:dtb-gate` -j6/4096 MB 自动释放。
 - 回滚：纯新增目录，删掉即可。
 
 ### S1 吃 7.3.8（stopgap，半日；**冲突裁决已有前车，可直接复用**）
