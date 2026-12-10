@@ -1,0 +1,118 @@
+From: y700-elden local patch (T114)
+Subject: [PATCH] cursor: Only activate the input method on a tap, not on any touch down
+
+T98 made a press on a surface the input method is enabled for re-send
+`activate` so that tapping a text field brings the OSK back after it was
+hidden (a client that keeps keyboard focus never sends `enable` again).
+
+For touch that fires on touch down, where a tap and the start of a drag are
+indistinguishable: dragging a page to scroll it with the OSK hidden popped the
+OSK back up on every scroll.
+
+Record the touch down and only activate when the touch ends within
+PHOC_TAP_MAX_DISTANCE logical pixels of where it started and within
+PHOC_TAP_MAX_DURATION_MS. Pointer presses keep activating on press: a mouse
+click is an unambiguous request.
+
+The touch point is destroyed by send_touch_up(), so the surface is taken
+before sending the up event.
+--- a/src/cursor.c
++++ b/src/cursor.c
+@@ -36,6 +36,13 @@
+ 
+ #define PHOC_ANIM_DURATION_SUGGEST_STATE_CHANGE 200
+ 
++/* A touch only counts as a tap if it ends close to where it started and quickly.
++ * Only a tap asks the input method to show its surface again: dragging to scroll
++ * a page starts with the very same touch down, so activating on touch down would
++ * pop up the OSK on every scroll. */
++#define PHOC_TAP_MAX_DISTANCE 10.0 /* logical pixels */
++#define PHOC_TAP_MAX_DURATION_MS 400
++
+ enum {
+   PROP_0,
+   PROP_SEAT,
+@@ -53,6 +60,16 @@
+ 
+   gboolean                   has_pointer_motion;
+ 
++  /* Touch down that may still turn out to be a tap, see
++   * phoc_cursor_handle_touch_up() */
++  struct {
++    gboolean  pending;
++    int32_t   touch_id;
++    double    x;
++    double    y;
++    uint32_t  time_msec;
++  } tap;
++
+   /* State of the animated view when cursor touches a screen edge */
+   struct {
+     PhocColorRect         *rect;
+@@ -1618,6 +1635,8 @@
+   touch_point = phoc_cursor_add_touch_point (self, event);
+   lx = touch_point->lx;
+   ly = touch_point->ly;
++  /* Forget about an earlier touch, this one is the pending candidate now */
++  priv->tap.pending = FALSE;
+   handle_gestures_for_event_at (self, lx, ly, PHOC_EVENT_TOUCH_BEGIN, event, sizeof (*event));
+ 
+   if (seat->touch_id == -1 && priv->mode == PHOC_CURSOR_PASSTHROUGH) {
+@@ -1650,8 +1669,13 @@
+     phoc_input_method_relay_im_submit (&seat->im_relay, surface);
+ 
+     /* Tapping a text field asks for the OSK even if the client kept keyboard
+-     * focus and therefore never re-sends `enable`. */
+-    phoc_input_method_relay_im_activate (&seat->im_relay, surface);
++     * focus and therefore never re-sends `enable`. Whether this touch is a tap
++     * is only known once it ends. */
++    priv->tap.pending = TRUE;
++    priv->tap.touch_id = event->touch_id;
++    priv->tap.x = lx;
++    priv->tap.y = ly;
++    priv->tap.time_msec = event->time_msec;
+   }
+ }
+ 
+@@ -1663,6 +1687,7 @@
+   struct wlr_touch_point *point;
+   PhocTouchPoint *touch_point;
+   PhocCursorPrivate *priv = phoc_cursor_get_instance_private (self);
++  gboolean tapped = FALSE;
+ 
+   g_assert (PHOC_IS_CURSOR (self));
+ 
+@@ -1671,6 +1696,18 @@
+   if (!touch_point)
+     return;
+ 
++  /* A drag that scrolls a page began with the same touch down but ends away
++   * from where it started (or much later), so it must not show the OSK. */
++  if (priv->tap.pending && priv->tap.touch_id == event->touch_id) {
++    const double dx = touch_point->lx - priv->tap.x;
++    const double dy = touch_point->ly - priv->tap.y;
++    const guint32 duration = event->time_msec - priv->tap.time_msec;
++
++    tapped = dx * dx + dy * dy <= PHOC_TAP_MAX_DISTANCE * PHOC_TAP_MAX_DISTANCE &&
++             duration <= PHOC_TAP_MAX_DURATION_MS;
++  }
++  priv->tap.pending = FALSE;
++
+   handle_gestures_for_event_at (self, touch_point->lx, touch_point->ly,
+                                 PHOC_EVENT_TOUCH_END, event, sizeof (*event));
+   phoc_cursor_remove_touch_point (self, event->touch_id);
+@@ -1691,7 +1728,13 @@
+     phoc_cursor_update_focus (self);
+   }
+ 
+-  send_touch_up (self->seat, point->surface, event);
++  /* send_touch_up() destroys the touch point, so keep the surface around */
++  struct wlr_surface *surface = point->surface;
++
++  send_touch_up (self->seat, surface, event);
++
++  if (tapped && surface)
++    phoc_input_method_relay_im_activate (&self->seat->im_relay, surface);
+ }
+ 
+ 
