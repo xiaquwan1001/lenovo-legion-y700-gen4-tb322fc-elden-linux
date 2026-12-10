@@ -118,7 +118,7 @@ collect() {
   # ── lane 表（PLAN.md 里 `| **a** | <域> | …`）
   LANES=$(grep -E '^[[:space:]]*\|[[:space:]]*\*\*[a-z]\*\*' "$f_plan" | sed -E 's/^[[:space:]]*\|[[:space:]]*\*\*([a-z])\*\*[[:space:]]*\|[[:space:]]*([^|]*).*/\1\t\2/' | sed -E 's/[[:space:]]+$//')
   if [ -z "$LANES" ]; then
-    TODO+=("PLAN.md 未解析出 lane 表（形态 `| **a** | <域> |`）⇒ lane 方向 TODO")
+    TODO+=("PLAN.md 未解析出 lane 表（形态 '| **a** | <域> |'）⇒ lane 方向 TODO")
     LANE_N=0
   else
     LANE_N=$(printf '%s\n' "$LANES" | grep -c .)

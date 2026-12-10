@@ -1,0 +1,21 @@
+--- a/data/mobi.phosh.osk.gschema.xml
++++ b/data/mobi.phosh.osk.gschema.xml
+@@ -28,6 +28,18 @@
+       </description>
+     </key>
+ 
++    <key name="candidate-bar-only" type='b'>
++      <default>false</default>
++      <summary>Only show the completion bar instead of the whole keyboard</summary>
++      <description>
++        When enabled the on screen keyboard only shows the completion bar and
++        hides the keyboard below it. This is useful when a hardware keyboard is
++        attached and only the completions are wanted. The surface shrinks to the
++        height of the completion bar in that case so it doesn't cover other
++        content.
++      </description>
++    </key>
++
+     <key name="ignore-hw-keyboards" type='b'>
+       <default>false</default>
+       <summary>Whether to ignore attached hardware keyboards</summary>

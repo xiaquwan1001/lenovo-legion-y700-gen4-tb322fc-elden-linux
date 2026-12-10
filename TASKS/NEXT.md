@@ -53,7 +53,8 @@
 > **📚 第七十二轮续（10:0xCST）**：T114 本地 tap 判定已上机（`345d1e64…`，四条自检 4/4，报告 `reports/phoc-t114-tap-r72-20261210.md`；
 > 人肉验收 T114-a…g 见该报告 §5）· T114 上游化草案（issue/MR 双形态 + 三案对比 + 机检）在 `patches/upstream/phoc-osk-activate-intent-20261210/`
 > （关键现查：上游 `phoc` main 无 tap/press→activate 钩子；`zwp_text_input_v3` v2 的 `show_input_panel` 已是官方意图通道，wayland-protocols 1.48 起）·
-> 会话重启取证 `reports/session-abort-forensics-r72-20261210.md`（真因 = `gnome-session-init-worker` 撞 `TransactionIsDestructive` ⇒ SIGABRT ⇒ 重拉循环，见 `PITFALLS #889`）。
+> 会话重启取证 `reports/session-abort-forensics-r72-20261210.md`（真因 = `gnome-session-init-worker` 撞 `TransactionIsDestructive` ⇒ SIGABRT ⇒ 重拉循环，见 `PITFALLS #889`）·
+> T124 GPU 挂死的复现尝试（4 种压力 ~7 min 在当前 7.3.6 上 hangcheck 0 次，但 `DSI-1 atomic EBUSY` 90 s 内 7 次可复现；事故内核是 7.3.1）见 `reports/t124-gpu-hang-repro-r72-20261210.md`。
 
 
 > **★2026-12-05 第十五轮 → 第二十五轮（一天 11 轮）的逐轮叙事已逐字下沉**（原 `TASKS/NEXT.md` 20–84 行，零删改）→ `sessions/2026-12-05-§4-轮次叙事下沉.md`；抽段区间、sha 对与回滚见 `reports/doc-trim4-20261205.md`。本节只留开放项与指针。

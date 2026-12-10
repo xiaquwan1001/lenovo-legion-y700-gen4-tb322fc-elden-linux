@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1384
+- 报告总数：1386
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -56,6 +56,7 @@
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
 | `aw86927` | 6 | `aw86927-v5-bot-triage-r72-20261210.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
+| `round` | 6 | `round-72-summary-20261210.md` |
 | `send` | 6 | `send-preflight-m8-r31-20261206.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
@@ -63,7 +64,6 @@
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
 | `reorg` | 5 | `reorg-comm-monitor-20261208.md` |
-| `round` | 5 | `round-67-summary-20261209.md` |
 | `sensor` | 5 | `sensor-autorotate-r71-20261209.md` |
 | `session` | 5 | `session-abort-forensics-r72-20261210.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
@@ -326,6 +326,7 @@
 | `t102` | 1 | `t102-cellnet-persistence-20261204.md` |
 | `t111` | 1 | `t111-close-r39-20261207.md` |
 | `t113` | 1 | `t113-egress-r70-20261209.md` |
+| `t124` | 1 | `t124-gpu-hang-repro-r72-20261210.md` |
 | `t28` | 1 | `t28-relay-r69-20261209.md` |
 | `t29` | 1 | `t29-u3u4-pending-accept-20261130.md` |
 | `t36b` | 1 | `t36b-fullscreen-source-20261203.md` |
@@ -1318,6 +1319,15 @@
 - `dwc3-v10-plan-20261120.md` — dwc3 v9 → v10 备料方案（lane D，2026-11-20）
 - `dwc3-v9-plan-20261111.md` — dwc3 系列 v9 重构方案（Rob Herring 结构性反对 → port@0 双 endpoint + gpio-mux）
 
+## `round`（6）
+
+- `round-72-summary-20261210.md` — 第七十二轮一页读数（2026-12-10）
+- `round-67-summary-20261209.md` — 第六十七轮一页（2026-12-09）—— P40 热点挂起 + 4 lane 收口
+- `round-68-summary-20261209.md` — 第六十八轮一页读数（2026-12-09）
+- `round-69-summary-20261209.md` — 第六十九轮一页读数（2026-12-09）
+- `round-70-summary-20261209.md` — 第七十轮一页读数（2026-12-09）
+- `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
+
 ## `send`（6）
 
 - `send-preflight-m8-r31-20261206.md` — m8-mdss v6 系列投递预检复跑（第三十一轮 lane B）
@@ -1374,14 +1384,6 @@
 - `reorg-lane-scope-20261208.md` — 报告：lane 写者边界判据机械化（2026-12-08 · lane worker）
 - `reorg-mgmt-20261208.md` — 管理面去重盘点（2026-12-08，批次 1 · lane A）
 - `reorg-obsolete-20261208.md` — 废弃隔离盘点（2026-12-08，只读 lane C）
-
-## `round`（5）
-
-- `round-67-summary-20261209.md` — 第六十七轮一页（2026-12-09）—— P40 热点挂起 + 4 lane 收口
-- `round-68-summary-20261209.md` — 第六十八轮一页读数（2026-12-09）
-- `round-69-summary-20261209.md` — 第六十九轮一页读数（2026-12-09）
-- `round-70-summary-20261209.md` — 第七十轮一页读数（2026-12-09）
-- `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
 
 ## `sensor`（5）
 
@@ -2658,6 +2660,10 @@
 ## `t113`（1）
 
 - `t113-egress-r70-20261209.md` — T113 lane a 收口：cell → Google 受控出网通路 + 真实 PI `deviceRecognitionVerdict` 读数（第七十轮 lane a，2026-12-09）
+
+## `t124`（1）
+
+- `t124-gpu-hang-repro-r72-20261210.md` — T124 复现 lane（r72）— Firefox GPU 挂死可复现触发路径 + 归因分层读数
 
 ## `t28`（1）
 

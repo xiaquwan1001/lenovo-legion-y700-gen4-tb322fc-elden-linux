@@ -1,0 +1,86 @@
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -134,6 +134,8 @@
+   PosShortcutsBar            *shortcuts_bar;
+   PhoshOskFeatures            osk_features;
+   GdkModifierType             latched_modifiers;
++  /* Only show the completion bar, hide the keyboard itself */
++  gboolean                    candidate_bar_only;
+ 
+   /* TODO: this should be an interface for different keyboard drivers */
+   PosVkDriver                *keyboard_driver;
+@@ -1440,6 +1442,19 @@
+ 
+ 
+ static void
++pos_input_surface_set_candidate_bar_only (PosInputSurface *self, gboolean candidate_bar_only)
++{
++  if (self->candidate_bar_only == candidate_bar_only)
++    return;
++
++  self->candidate_bar_only = candidate_bar_only;
++  g_debug ("Candidate bar only: %d", candidate_bar_only);
++
++  gtk_widget_set_visible (GTK_WIDGET (self->deck), !candidate_bar_only);
++}
++
++
++static void
+ pos_input_surface_set_osk_features (PosInputSurface *self, PhoshOskFeatures osk_features)
+ {
+   if (self->osk_features == osk_features)
+@@ -1962,6 +1977,18 @@
+ }
+ 
+ 
++/* The keyboard's minimum height doesn't apply when only the completion bar is shown:
++   the surface then shrinks to the bar's own height so it doesn't cover other content */
++static int
++surface_height (int preferred, guint min_height, gboolean candidate_bar_only)
++{
++  if (candidate_bar_only)
++    return preferred;
++
++  return MAX (preferred, (int) min_height);
++}
++
++
+ static void
+ pos_input_surface_check_resize (GtkContainer *container)
+ {
+@@ -1974,7 +2001,7 @@
+   gtk_widget_get_preferred_size (GTK_WIDGET (self), &min, NULL);
+   g_object_get (self, "height", &height, NULL);
+ 
+-  min.height = MAX (min.height, self->min_height);
++  min.height = surface_height (min.height, self->min_height, self->candidate_bar_only);
+ 
+   if (gtk_widget_get_mapped (GTK_WIDGET (self)) && min.height != height) {
+     phosh_layer_surface_set_size (PHOSH_LAYER_SURFACE (self), -1, min.height);
+@@ -2400,6 +2427,15 @@
+ 
+ 
+ static void
++on_candidate_bar_only_changed (PosInputSurface *self, const char *key, GSettings *settings)
++{
++  pos_input_surface_set_candidate_bar_only (self,
++                                            g_settings_get_boolean (settings,
++                                                                    "candidate-bar-only"));
++}
++
++
++static void
+ on_completion_mode_changed (PosInputSurface *self, const char *key, GSettings *settings)
+ {
+   PhoshOskCompletionModeFlags mode;
+@@ -2563,6 +2599,10 @@
+                             G_CALLBACK (on_completion_mode_changed),
+                             self);
+   on_completion_mode_changed (self, NULL, self->osk_settings);
++  g_signal_connect_swapped (self->osk_settings, "changed::candidate-bar-only",
++                            G_CALLBACK (on_candidate_bar_only_changed),
++                            self);
++  on_candidate_bar_only_changed (self, NULL, self->osk_settings);
+   g_settings_bind (self->osk_settings, "osk-features", self, "osk-features", G_SETTINGS_BIND_GET);
+ 
+   if (!pos_osk_widget_set_layout (POS_OSK_WIDGET (self->osk_terminal),
