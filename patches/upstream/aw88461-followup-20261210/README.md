@@ -10,11 +10,11 @@ Marco 原文：「I see that Mark has already applied the series, so please trea
 address with incremental patches on top, rather than as a v4.」⇒ 命名 `aw88461-followup-20261210/`；
 `TASKS/NEXT.md` 指针同此名（旧口径「v4」作废）。
 
-## 1. 逐条判词（10 组，含取舍理由）
+## 1. 逐条判词（11 组，含取舍理由）
 
 | # | Marco 意见（出处） | 判词 | 落在哪 |
 |---|---|---|---|
-| 1 | `AW88461_I2SEN` 定义成 `BIT(3)`；I2SCTRL1 的 bit3 是 I2SSR 最高位，`0b1000` 恰好是 48 kHz 码；真正的 I2SEN = SYSCTRL bit6 从未置位（12052 §2 / 12054 宏段） | **成立，已修** | 0002（`AW88461_I2SSR_48KHZ=8` 显式；I2SEN=BIT(6)，start 置 / stop 清） |
+| 1 | `AW88461_I2SEN` 定义成 `BIT(3)`；I2SCTRL1 的 bit3 是 I2SSR 最高位，`0b1000` 恰好是 48 kHz 码；真正的 I2SEN = SYSCTRL bit6 从未置位（12052 §2 / 12054 宏段） | **成立，已修**（`I2SEN = SYSCTRL bit 6` 的出处 = Marco 引数据手册；树内无该位定义，`aw88261.h` 只给 `SYSCTRL_REG 0x04`） | 0002（`AW88461_I2SSR_48KHZ=8` 显式；I2SEN=BIT(6)，start 置 / stop 清） |
 | 2 | `hw_params()` 与 `recover()` 写 I2SCTRL1 的 `GENMASK(9,0)`，clobber I2SMD 并覆盖 I2SSR | **成立，已修** | 0002（逐字段掩码 I2SSR/I2SBCK/I2SFS，`I2SCTRL1_MASK` 只含这三段） |
 | 3 | mixer 控制是用户态 ABI：名字 `Playback Volume`、无类型 0–1023（底部全等于 mute）、反向 | **成立，已修**；`Playback Switch`/profile get-set 留给 ABI 小系列（理由：profile 尚未暴露，静音语义要单独定） | 0005（`PCM Playback Volume` + `DECLARE_TLV_DB_MINMAX(-9623, 0)` + 去掉 profile 偏移） |
 | 4 | 应与 aw88261 对齐；start/stop 用 PCM trigger 的 work item 而非 DAPM event（要说明或改） | **部分接受**：work item 保留（序列含 I2C + PLL/ready 轮询会睡，trigger 可在原子上下文调用），**但未验证 DAPM-only 时 PLL 是否先于 BCK 锁定** ⇒ 回信承诺上机验证后再改或写清约束 | `reply-marco-driver.txt`；代码暂不动 |
@@ -22,7 +22,7 @@ address with incremental patches on top, rather than as a v4.」⇒ 命名 `aw88
 | 6 | binding：`reset-gpios` 应可选（RSTN 可拉高）、`firmware-name` 不应必填（驱动有默认名）、`awinic,sync-flag: false` 描述驱动不是硬件、`dvdd-supply` 的 else 分支要放行 AW88461 | **四条全部成立** | 0001；驱动侧配套 = 0003（默认名 `aw88461_acf.bin` + 可选 reset ⇒ 无 RSTN 时故障只能 park + `devm_regulator_get_enable_optional("dvdd")`） |
 | 7 | `select FW_LOADER` 不需要 | **成立** | 0004 |
 | 8 | 可读性：`*_REG`/`*_MASK`/`*_SOFT_RESET_VALUE` 命名、if 链改 switch、`devm_kzalloc_flex()`、`__free(firmware)` 替 `release_firmware()`、`devm_kzalloc_obj()`、`dev_err_probe()`、stop 里 goto 统一、删三元、延迟/轮询具名、去魔法数 | **全部接受**；`.h` 拆分（Marco 标为 optional）留到 profile 控制落地时 | 0006（具名延迟 + 厂商值）、0007（loader）、0008（probe）、0009（stop 路径）、0010（命名） |
-| 9 | loader 里那段寄存器地址白名单「数据手册和厂商驱动里都找不到，这些区间哪来的？」 | **成立**：来源是早前一轮评审建议 + 一张 ACF 镜像，**无法指到手册/aw882xx** ⇒ 直接删（regmap `max_register=0x7f` 已挡越界，`0xff` 哨兵仍跳过） | 0007 |
+| 9 | loader 里那段寄存器地址白名单「数据手册和厂商驱动里都找不到，这些区间哪来的？」 | **成立**：来源是早前一轮评审建议 + 一张 ACF 镜像，**无法指到手册/aw882xx** ⇒ 直接删（regmap `max_register=0x7f` 已挡越界；`0xff` 哨兵**仍要求 value=0**，非零哨兵不再被静默丢弃而是写寄存器失败——复核 §差异 9 之后收紧） | 0007 |
 | 10 | 功能面缺口：8 k–192 kHz、16/20/24/32 bit、left/right justified、TDM + `set_tdm_slot()`、24-bit 槽的 48fs I2SBCK、8/16/32 kHz 的 CCO_MUX、profile info/get/set | **认账，但不在本集**：目标板只跑 48 kHz 立体声 I2S，这些路径在本机**无法被验证**；按 aw88261 模板另起一个系列 | 回信承诺；`TASKS/UPSTREAM.md` G-E1 行追加待办 |
 | 11 | 流程：两天内 3 个系列太快，要给人类时间 | **接受** | 回信；`PITFALLS` 无新增（已由「投前 _ 频率门」覆盖） |
 
@@ -51,9 +51,10 @@ address with incremental patches on top, rather than as a v4.」⇒ 命名 `aw88
 | G4 dt_binding_check | `PATH=$HOME/.local/bin:$PATH make … DT_SCHEMA_FILES=…/awinic,aw88395.yaml dt_binding_check` | **rc=0**（无诊断；见 `gates-lane-0001-0005.log` G4） |
 | G5 binding 语义 | `dt-validate` 对 3 个手工 DTB（`out/aw88461-marco-r72/*.dts`） | 改后 aw88461+dvdd+sync-flag **0 条**；aw88395+dvdd 仍判 False schema；aw88261 缺 dvdd 仍判 required。**改前同一 DTB 报 4 条**（G5b 对照） |
 | G6 提交信息 | `scripts/msg-style-check.py <目录>` | **VERDICT: GREEN**（封面 + 10 枚全 OK；R2 注释复述比已降到 0.60 以下） |
+| G6b trailer（2026-12-10 复核后新增） | `awk '/^---$/{exit}{print}' 0*.patch \| grep -c '^Signed-off-by:'` | **11/11 = 1**（复核抓到 0000、0006–0010 六枚为 0；已 `git rebase --signoff` + 封面补 SoB。**此后以「trailer=0 即 FAIL」为判据**，不能只看 msg-style 的 GREEN） |
 | G7 回信 | `scripts/msg-style-check.py --reply <每封>` | **3/3 GREEN**（各 12 行自有正文） |
 
-- `gates-lane-0001-0005.log` = 本轮 lane 对 0001–0005 的原始输出（含 G4/G5/G5b）；0006–0010 由父代理同口径复跑。
+- `gates-lane-0001-0005.log` = 本轮 lane 对 0001–0005 的原始输出（含 G4/G5/G5b）；**日志里写的路径是旧目录名 `aw88461-v4-20261210/`（已迁），且 G3 用的是另一棵树 `mine@fc269bcf`** —— 读它时按「读数对应 0001–0005」理解，0006–0010 由父代理同口径复跑（本表 G2/G3/G6b）。
 - **未跑**：真机播放回归（见 §4）。
 
 ## 3. 回信（3 封，逐封对应三封原信；msg-style-check --reply 全 GREEN）
@@ -64,7 +65,7 @@ address with incremental patches on top, rather than as a v4.」⇒ 命名 `aw88
 | `reply-marco-binding.txt` | 12053（binding 四条；带 To/Cc/In-Reply-To/References 头） | 12 行 |
 | `reply-marco-driver.txt` | 12054（driver 逐段；带 To/Cc/In-Reply-To/References 头） | 12 行 |
 
-均含 `*** AI-assistance disclosure ***`；VERDICT: GREEN（`scripts/msg-style-check.py --reply`）。
+三封的 `*** AI-assistance disclosure ***` **都在正文开头**（`AGENTS.md` 三件前提 ①；2026-12-10 按复核意见从末尾挪到开头，并同时压行以守住 R7=12）；VERDICT: GREEN（`scripts/msg-style-check.py --reply`）。
 回信里每条论断的出处 = `claims.tsv`（C0–C11：v3 已合入的 commit、aw88261.h 的行号、`dt-validate` 的 DTB 读数…）。
 
 ## 4. 未验证面（发前必须知道）

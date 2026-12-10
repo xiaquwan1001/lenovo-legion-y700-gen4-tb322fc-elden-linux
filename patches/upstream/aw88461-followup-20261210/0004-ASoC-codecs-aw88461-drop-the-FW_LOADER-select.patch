@@ -1,4 +1,4 @@
-From 706df0056535953e8762f047033f00832bfa94c7 Mon Sep 17 00:00:00 2001
+From 0da118baaf8ed475e0ab12cd3a11d2ffe2ec93eb Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 10:52:33 +0800
 Subject: [PATCH 04/10] ASoC: codecs: aw88461: drop the FW_LOADER select

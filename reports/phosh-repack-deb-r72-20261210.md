@@ -56,7 +56,7 @@ dpkg-deb --root-owner-group -b $D/common $D/phosh-common_0.59.0-1+b1+elden2_all.
 
 | 判据 | 读数 |
 |---|---|
-| `dpkg -l phosh phosh-common` | 两行均 `ii … 0.59.0-1+b1+elden2` |
+| `dpkg -l phosh phosh-common` | 两行均 `hi … 0.59.0-1+b1+elden2`（`h` = `apt-mark hold`，见 §6.1；版本号无误） |
 | `dpkg -V phosh phoc phosh-osk-stevia phosh-mobile-settings phosh-tour libgmobile0` | **输出为空，rc=0** |
 | `/usr/libexec/phosh` sha256 | `261ca8ea…`（= lane K 的新件，功能不变） |
 | 会话 | `pgrep -c -x phosh` = **1**；`systemctl --user list-jobs` = `No jobs running.` |

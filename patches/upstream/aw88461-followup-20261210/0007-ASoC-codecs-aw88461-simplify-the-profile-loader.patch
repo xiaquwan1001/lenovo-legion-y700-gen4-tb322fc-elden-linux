@@ -1,4 +1,4 @@
-From f12588fc187ccf26601c1b00134d76383459b60b Mon Sep 17 00:00:00 2001
+From 0c9f793f970c2d1242614c85bdae5fba3419fe3f Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 11:00:34 +0800
 Subject: [PATCH 07/10] ASoC: codecs: aw88461: simplify the profile loader
@@ -8,7 +8,11 @@ disappear, allocate the image with devm_kzalloc_flex(), and keep the
 register section as a pointer into that copy instead of duplicating it.
 
 The register-address whitelist had no source other than one ACF image, and
-regmap already rejects writes past max_register, so drop it.
+regmap already rejects writes past max_register, so drop it.  The section
+still must encode unused registers as 0xff with a zero value; a non-zero
+sentinel is no longer dropped silently but fails the register write.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
 *** AI-assistance disclosure ***
 This patch was prepared with the help of an LLM coding assistant.  The
@@ -16,14 +20,23 @@ author reviewed every line, checked every quoted claim against the tree,
 and ran the gates quoted in the cover letter; the design decisions and
 any errors are the author's.
 
- sound/soc/codecs/aw88461.c | 67 ++++++++++----------------------------
- 1 file changed, 18 insertions(+), 49 deletions(-)
+ sound/soc/codecs/aw88461.c | 69 +++++++++++---------------------------
+ 1 file changed, 19 insertions(+), 50 deletions(-)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index f8ab01e0a5aa..ac26cb0d01fa 100644
+index 153ed9ba6041..b3c6a36c81ac 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
-@@ -367,12 +367,11 @@ static int aw88461_music_profile(struct aw_device *aw_dev, u32 hdr_version)
+@@ -114,7 +114,7 @@ static int aw88461_apply_seq(struct aw88461 *amp)
+ 		address = get_unaligned_le16(amp->seq + i);
+ 		value = get_unaligned_le16(amp->seq + i + 2);
+ 		/* PID 2308 has no software VCALB register; ff is its sentinel. */
+-		if (address == 0xff)
++		if (address == 0xff && !value)
+ 			continue;
+ 		if (address == AW88461_SYSINTM)
+ 			value = 0xffff;
+@@ -366,12 +366,11 @@ static int aw88461_music_profile(struct aw_device *aw_dev, u32 hdr_version)
  static int aw88461_load_profile(struct aw88461 *amp)
  {
  	struct aw_device *aw_dev = &amp->aw_dev;
@@ -38,7 +51,7 @@ index f8ab01e0a5aa..ac26cb0d01fa 100644
  	int idx, ret;
  
  	ret = device_property_read_string(aw_dev->dev, "firmware-name", &name);
-@@ -381,62 +380,32 @@ static int aw88461_load_profile(struct aw88461 *amp)
+@@ -380,62 +379,32 @@ static int aw88461_load_profile(struct aw88461 *amp)
  	ret = request_firmware(&fw, name, aw_dev->dev);
  	if (ret)
  		return ret;

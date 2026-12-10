@@ -50,7 +50,7 @@ index 6ec05c0cd62f..e867de83f8e1 100644
  	help
  	  Enable playback through the Awinic AW88461 amplifier, using the
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 13144a6b2d6f..43d8d4325c38 100644
+index 13144a6b2d6f..989f43b26e56 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
 @@ -12,35 +12,62 @@
@@ -107,8 +107,8 @@ index 13144a6b2d6f..43d8d4325c38 100644
 +#define AW88461_I2SSR_MASK		GENMASK(3, 0)
 +#define AW88461_I2SBCK_MASK		GENMASK(5, 4)
 +#define AW88461_I2SFS_MASK		GENMASK(7, 6)
-+#define AW88461_I2SMD_MASK		GENMASK(9, 8)
-+#define AW88461_I2SCTRL1_MASK	(AW88461_I2SSR_MASK | AW88461_I2SBCK_MASK | AW88461_I2SFS_MASK)
++#define AW88461_I2SCTRL1_MASK	(AW88461_I2SSR_MASK | AW88461_I2SBCK_MASK | \
++				 AW88461_I2SFS_MASK)
 +#define AW88461_I2SSR_48KHZ	8
 +/*
 + * SYSCTRL2.VOL is a linear attenuation in 1023 steps of 0.0940625 dB, i.e.
@@ -150,7 +150,8 @@ index 13144a6b2d6f..43d8d4325c38 100644
  		address = get_unaligned_le16(amp->seq + i);
  		value = get_unaligned_le16(amp->seq + i + 2);
  		/* PID 2308 has no software VCALB register; ff is its sentinel. */
- 		if (address == 0xff)
+-		if (address == 0xff)
++		if (address == 0xff && !value)
  			continue;
 -		if (address == AW88461_SYSINTM)
 +		if (address == AW88461_SYSINTM_REG)
@@ -262,7 +263,7 @@ index 13144a6b2d6f..43d8d4325c38 100644
  }
  
  static int aw88461_stop(struct aw88461 *amp)
-@@ -193,26 +228,33 @@ static int aw88461_stop(struct aw88461 *amp)
+@@ -193,26 +228,34 @@ static int aw88461_stop(struct aw88461 *amp)
  	if (!amp->powered)
  		return 0;
  	amp->powered = false;
@@ -281,7 +282,8 @@ index 13144a6b2d6f..43d8d4325c38 100644
 -		return aw88461_down(amp, ret);
 -	ret = regmap_update_bits(map, AW88461_SYSCTRL, AW88461_HMUTE, AW88461_HMUTE);
 +		goto down;
-+	ret = regmap_update_bits(map, AW88461_SYSCTRL_REG, AW88461_HMUTE_MASK, AW88461_HMUTE_MASK);
++	ret = regmap_update_bits(map, AW88461_SYSCTRL_REG,
++				 AW88461_HMUTE_MASK, AW88461_HMUTE_MASK);
  	if (ret)
 -		return aw88461_down(amp, ret);
 -	usleep_range(10000, 10500);
@@ -312,7 +314,7 @@ index 13144a6b2d6f..43d8d4325c38 100644
  }
  
  static bool aw88461_active(struct aw88461 *amp)
-@@ -228,16 +270,16 @@ static int aw88461_start(struct aw88461 *amp)
+@@ -228,16 +271,16 @@ static int aw88461_start(struct aw88461 *amp)
  
  	if (amp->powered || !aw88461_active(amp))
  		return 0;
@@ -335,7 +337,7 @@ index 13144a6b2d6f..43d8d4325c38 100644
  	if (ret) {
  		dev_err(amp->aw_dev.dev, "PLL lock failed: %d, status %#x\n", ret, status);
  		goto down;
-@@ -248,45 +290,49 @@ static int aw88461_start(struct aw88461 *amp)
+@@ -248,45 +291,49 @@ static int aw88461_start(struct aw88461 *amp)
  	 */
  	if (!aw88461_active(amp))
  		return aw88461_stop(amp);
@@ -402,7 +404,7 @@ index 13144a6b2d6f..43d8d4325c38 100644
  	if (ret)
  		goto down;
  	return 0;
-@@ -326,76 +372,45 @@ static int aw88461_music_profile(struct aw_device *aw_dev, u32 hdr_version)
+@@ -326,76 +373,45 @@ static int aw88461_music_profile(struct aw_device *aw_dev, u32 hdr_version)
  static int aw88461_load_profile(struct aw88461 *amp)
  {
  	struct aw_device *aw_dev = &amp->aw_dev;
@@ -498,7 +500,7 @@ index 13144a6b2d6f..43d8d4325c38 100644
  }
  
  static int aw88461_hw_params(struct snd_pcm_substream *substream,
-@@ -421,11 +436,12 @@ static int aw88461_hw_params(struct snd_pcm_substream *substream,
+@@ -421,11 +437,12 @@ static int aw88461_hw_params(struct snd_pcm_substream *substream,
  		return -EINVAL;
  	}
  	frame = params_physical_width(params) == 16 ? 0 : 2;
@@ -515,7 +517,7 @@ index 13144a6b2d6f..43d8d4325c38 100644
  	if (ret)
  		return aw88461_down(amp, ret);
  	amp->i2sctrl1 = val;
-@@ -503,13 +519,13 @@ static int aw88461_volume_put(struct snd_kcontrol *kcontrol,
+@@ -503,13 +520,13 @@ static int aw88461_volume_put(struct snd_kcontrol *kcontrol,
  	long volume = value->value.integer.value[0];
  	int ret;
  
@@ -531,7 +533,7 @@ index 13144a6b2d6f..43d8d4325c38 100644
  		if (ret)
  			return aw88461_down(amp, ret);
  	}
-@@ -517,9 +533,13 @@ static int aw88461_volume_put(struct snd_kcontrol *kcontrol,
+@@ -517,9 +534,13 @@ static int aw88461_volume_put(struct snd_kcontrol *kcontrol,
  	return 1;
  }
  
@@ -547,7 +549,7 @@ index 13144a6b2d6f..43d8d4325c38 100644
  };
  
  static int aw88461_event(struct snd_soc_dapm_widget *w,
-@@ -586,34 +606,38 @@ static int aw88461_probe(struct i2c_client *client)
+@@ -586,34 +607,38 @@ static int aw88461_probe(struct i2c_client *client)
  	unsigned int id;
  	int ret;
  
@@ -596,7 +598,7 @@ index 13144a6b2d6f..43d8d4325c38 100644
  	if (ret)
  		return ret;
  	if (id != AW88461_CHIP_ID)
-@@ -621,6 +645,8 @@ static int aw88461_probe(struct i2c_client *client)
+@@ -621,6 +646,8 @@ static int aw88461_probe(struct i2c_client *client)
  	ret = aw88461_load_profile(amp);
  	if (ret)
  		return dev_err_probe(&client->dev, ret, "amplifier profile load failed\n");

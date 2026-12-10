@@ -1,4 +1,4 @@
-From 185cf30968562b2bc72c6e7763b5d7ae378b57e3 Mon Sep 17 00:00:00 2001
+From 9085440f14d5ee024e464a349d3497c30308ca3f Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 10:52:30 +0800
 Subject: [PATCH 03/10] ASoC: codecs: aw88461: support boards without RSTN and
@@ -23,7 +23,7 @@ any errors are the author's.
  1 file changed, 11 insertions(+), 2 deletions(-)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 1ab00801467c..9de268a5e40d 100644
+index 45e0e6f83655..e921069203e3 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
 @@ -12,6 +12,7 @@
@@ -42,7 +42,7 @@ index 1ab00801467c..9de268a5e40d 100644
  #define AW88461_SOFT_RESET	0x55aa
  #define AW88461_PWDN		BIT(0)
  #define AW88461_AMPPD		BIT(1)
-@@ -158,6 +160,9 @@ static int aw88461_down(struct aw88461 *amp, int error)
+@@ -157,6 +159,9 @@ static int aw88461_down(struct aw88461 *amp, int error)
  static int aw88461_recover(struct aw88461 *amp, unsigned int status)
  {
  	dev_err(amp->aw_dev.dev, "amplifier fault, status %#x\n", status);
@@ -52,7 +52,7 @@ index 1ab00801467c..9de268a5e40d 100644
  	aw88461_reset(amp);
  	usleep_range(1000, 1200);
  	gpiod_set_value_cansleep(amp->reset, 0);
-@@ -351,7 +356,7 @@ static int aw88461_load_profile(struct aw88461 *amp)
+@@ -350,7 +355,7 @@ static int aw88461_load_profile(struct aw88461 *amp)
  
  	ret = device_property_read_string(aw_dev->dev, "firmware-name", &name);
  	if (ret)
@@ -61,7 +61,7 @@ index 1ab00801467c..9de268a5e40d 100644
  	ret = request_firmware(&fw, name, aw_dev->dev);
  	if (ret)
  		return ret;
-@@ -620,7 +625,11 @@ static int aw88461_probe(struct i2c_client *client)
+@@ -619,7 +624,11 @@ static int aw88461_probe(struct i2c_client *client)
  	amp->aw_dev.regmap = devm_regmap_init_i2c(client, &aw88461_regmap_config);
  	if (IS_ERR(amp->aw_dev.regmap))
  		return PTR_ERR(amp->aw_dev.regmap);

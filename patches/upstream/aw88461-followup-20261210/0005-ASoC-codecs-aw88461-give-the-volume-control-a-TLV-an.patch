@@ -1,4 +1,4 @@
-From b8933880940c871457341acf64538cee1d4ced51 Mon Sep 17 00:00:00 2001
+From ab45d80a4f49e1f803ad5ca6638d8c045bb7b419 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 10:54:53 +0800
 Subject: [PATCH 05/10] ASoC: codecs: aw88461: give the volume control a TLV
@@ -27,7 +27,7 @@ any errors are the author's.
  1 file changed, 26 insertions(+), 11 deletions(-)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 9de268a5e40d..68816993e95c 100644
+index e921069203e3..6ee9568c8e5c 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
 @@ -17,6 +17,7 @@
@@ -38,8 +38,8 @@ index 9de268a5e40d..68816993e95c 100644
  #include <sound/soc.h>
  
  #include "aw88395/aw88395_device.h"
-@@ -44,6 +45,12 @@
- #define AW88461_I2SMD		GENMASK(9, 8)
+@@ -43,6 +44,12 @@
+ #define AW88461_I2SFS		GENMASK(7, 6)
  #define AW88461_I2SCTRL1_MASK	(AW88461_I2SSR | AW88461_I2SBCK | AW88461_I2SFS)
  #define AW88461_I2SSR_48KHZ	8
 +/*
@@ -51,7 +51,7 @@ index 9de268a5e40d..68816993e95c 100644
  #define AW88461_NOISE_GATE	BIT(0)
  #define AW88461_PLL_LOCK		(BIT(4) | BIT(0))
  #define AW88461_BOOST_READY	BIT(9)
-@@ -143,7 +150,8 @@ static int aw88461_down(struct aw88461 *amp, int error)
+@@ -142,7 +149,8 @@ static int aw88461_down(struct aw88461 *amp, int error)
  	if (regmap_update_bits(map, AW88461_SYSCTRL, AW88461_I2SEN, 0))
  		dev_err(amp->aw_dev.dev, "failed to disable the I2S interface\n");
  	/* Write the register directly: aw88461_set_volume() is defined below. */
@@ -61,7 +61,7 @@ index 9de268a5e40d..68816993e95c 100644
  		dev_err(amp->aw_dev.dev, "failed to reset the volume\n");
  	if (regmap_update_bits(map, AW88461_SYSCTRL,
  			       AW88461_AMPPD | AW88461_PWDN,
-@@ -179,7 +187,8 @@ static int aw88461_recover(struct aw88461 *amp, unsigned int status)
+@@ -178,7 +186,8 @@ static int aw88461_recover(struct aw88461 *amp, unsigned int status)
  static int aw88461_set_volume(struct aw88461 *amp, unsigned int attenuation)
  {
  	return regmap_update_bits(amp->aw_dev.regmap, AW88461_SYSCTRL2,
@@ -71,7 +71,7 @@ index 9de268a5e40d..68816993e95c 100644
  }
  
  static int aw88461_fade(struct aw88461 *amp, int from, int to,
-@@ -210,8 +219,8 @@ static int aw88461_stop(struct aw88461 *amp)
+@@ -209,8 +218,8 @@ static int aw88461_stop(struct aw88461 *amp)
  				 AW88461_ULS_HMUTE, AW88461_ULS_HMUTE);
  	if (ret)
  		return aw88461_down(amp, ret);
@@ -82,7 +82,7 @@ index 9de268a5e40d..68816993e95c 100644
  	if (ret)
  		return aw88461_down(amp, ret);
  	ret = regmap_update_bits(map, AW88461_SYSCTRL, AW88461_HMUTE, AW88461_HMUTE);
-@@ -305,8 +314,8 @@ static int aw88461_start(struct aw88461 *amp)
+@@ -304,8 +313,8 @@ static int aw88461_start(struct aw88461 *amp)
  				 AW88461_HMUTE | AW88461_ULS_HMUTE, 0);
  	if (ret)
  		goto down;
@@ -93,7 +93,7 @@ index 9de268a5e40d..68816993e95c 100644
  	if (ret)
  		goto down;
  	return 0;
-@@ -524,13 +533,13 @@ static int aw88461_volume_put(struct snd_kcontrol *kcontrol,
+@@ -523,13 +532,13 @@ static int aw88461_volume_put(struct snd_kcontrol *kcontrol,
  	long volume = value->value.integer.value[0];
  	int ret;
  
@@ -109,7 +109,7 @@ index 9de268a5e40d..68816993e95c 100644
  		if (ret)
  			return aw88461_down(amp, ret);
  	}
-@@ -538,9 +547,13 @@ static int aw88461_volume_put(struct snd_kcontrol *kcontrol,
+@@ -537,9 +546,13 @@ static int aw88461_volume_put(struct snd_kcontrol *kcontrol,
  	return 1;
  }
  
@@ -125,7 +125,7 @@ index 9de268a5e40d..68816993e95c 100644
  };
  
  static int aw88461_event(struct snd_soc_dapm_widget *w,
-@@ -615,7 +628,7 @@ static int aw88461_probe(struct i2c_client *client)
+@@ -614,7 +627,7 @@ static int aw88461_probe(struct i2c_client *client)
  	amp->aw_dev.chip_id = AW88461_CHIP_ID;
  	amp->aw_dev.prof_info.prof_type = AW88395_DEV_NONE_TYPE_ID;
  	/* Play at the profile level until userspace sets a volume. */
@@ -134,7 +134,7 @@ index 9de268a5e40d..68816993e95c 100644
  	ret = device_property_read_u32(&client->dev, "awinic,audio-channel", &amp->aw_dev.channel);
  	if (ret && device_property_present(&client->dev, "awinic,audio-channel"))
  		return ret;
-@@ -646,6 +659,8 @@ static int aw88461_probe(struct i2c_client *client)
+@@ -645,6 +658,8 @@ static int aw88461_probe(struct i2c_client *client)
  	ret = aw88461_load_profile(amp);
  	if (ret)
  		return dev_err_probe(&client->dev, ret, "amplifier profile load failed\n");

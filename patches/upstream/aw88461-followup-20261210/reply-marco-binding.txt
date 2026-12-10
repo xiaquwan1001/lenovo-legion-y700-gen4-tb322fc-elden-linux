@@ -2,24 +2,20 @@ To: Marco Giunta <marco_giunta@outlook.it>
 Cc: alsa-devel@alsa-project.org, broonie@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org, krzk+dt@kernel.org, lgirdwood@gmail.com, linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, perex@perex.cz, robh@kernel.org, tiwai@suse.com, wangweidong.a@awinic.com
 Subject: Re: [PATCH v3 1/2] ASoC: dt-bindings: awinic,aw88395: add the AW88461 variant
 In-Reply-To: <SN6PR19MB2303D97C08A4E455D5312E8FFC552@SN6PR19MB2303.namprd19.prod.outlook.com>
-References: <20261201060310.2982169-1-xiaqinghuan@mail.ustc.edu.cn> <SN6PR19MB23034C28CA28448103776330FC552@SN6PR19MB2303.namprd19.prod.outlook.com>
+References: <20261201060310.2982169-2-xiaqinghuan@mail.ustc.edu.cn> <SN6PR19MB2303D97C08A4E455D5312E8FFC552@SN6PR19MB2303.namprd19.prod.outlook.com>
 
-Agreed on all four, and you are right that the patch was more than the
-compatible line needed:
+*** AI-assistance disclosure ***
+This reply was prepared with an LLM coding assistant; I reviewed every line and
+checked every claim against the tree, and the decisions and any errors are mine.
 
-* reset-gpios is optional again; the driver parks the amplifier when the line
-  is absent, since the fault bits of SYSST are sticky and cannot be cleared
-  without it.
-* firmware-name is not required; the driver falls back to "aw88461_acf.bin"
-  the way AW88261 does with its default name.
-* awinic,sync-flag is no longer rejected - it describes what the driver
-  implements, not the hardware.
-* The else branch that forbade dvdd-supply for everything but AW88261 now
-  allows it for the AW88461 too, and the driver enables the supply with
-  devm_regulator_get_enable_optional().
+Agreed on all four - the patch was more than the compatible line needed.
+reset-gpios and firmware-name are optional again (the driver parks the
+amplifier without RSTN, since the SYSST fault bits are sticky, and falls back
+to "aw88461_acf.bin" like AW88261), awinic,sync-flag is no longer rejected
+because it describes the driver and not the part, and the dvdd-supply branch
+allows the supply for the AW88461, which the driver now enables with
+devm_regulator_get_enable_optional().
 
 ---
-*** AI-assistance disclosure ***
-This reply was prepared with the help of an LLM coding assistant.  I reviewed
-every line, checked every claim against the tree, and the decisions and any
-errors are mine.
+Regards,
+Qianhui Xu

@@ -2,23 +2,22 @@ To: Marco Giunta <marco_giunta@outlook.it>
 Cc: alsa-devel@alsa-project.org, broonie@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org, krzk+dt@kernel.org, lgirdwood@gmail.com, linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, perex@perex.cz, robh@kernel.org, tiwai@suse.com, wangweidong.a@awinic.com
 Subject: Re: [PATCH v3 2/2] ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver
 In-Reply-To: <SN6PR19MB23031A4D5E001CD5AA267EF6FC552@SN6PR19MB2303.namprd19.prod.outlook.com>
-References: <20261201060310.2982169-1-xiaqinghuan@mail.ustc.edu.cn> <SN6PR19MB23034C28CA28448103776330FC552@SN6PR19MB2303.namprd19.prod.outlook.com>
+References: <20261201060310.2982169-3-xiaqinghuan@mail.ustc.edu.cn> <SN6PR19MB23031A4D5E001CD5AA267EF6FC552@SN6PR19MB2303.namprd19.prod.outlook.com>
 
-Both bugs confirmed and fixed: I2SEN is SYSCTRL bit 6 (I2SCTRL1 bit 3 is the
-top bit of I2SSR and 0b1000 is the 48 kHz code), and the I2SCTRL1 writes
-use per-field masks now.  Volume is "PCM Playback Volume" with
-DECLARE_TLV_DB_MINMAX(-9623, 0), no profile offset and no magic numbers;
-"Playback Switch" and profile get/set wait for a small ABI series.
-Everything else is in except two: the .h split waits for the profile
-controls, and the address whitelist is dropped - you are right that there
-is no source for it (it came from an earlier suggestion and one image).
+*** AI-assistance disclosure ***
+This reply was prepared with an LLM coding assistant; I reviewed every line and
+checked every claim against the tree, and the decisions and any errors are mine.
+
+Both bugs confirmed and fixed: I2SEN is SYSCTRL bit 6 (bit 3 of I2SCTRL1 is
+I2SSR's 48 kHz code), and the I2SCTRL1 writes use per-field masks.  Volume is a
+typed "PCM Playback Volume" (DECLARE_TLV_DB_MINMAX(-9623, 0), no profile offset,
+no magic numbers); "Playback Switch" and profiles wait for an ABI series.
+Everything else is in except two: the .h split waits for the profile controls,
+and the whitelist is dropped - you are right that there is no source for it.
 The trigger work item stays because the sequence sleeps and the trigger is
-callable in atomic context; I will test whether DAPM alone locks the PLL
-before BCK starts, then move it or say why not.  Rates/formats/TDM/CCO_MUX
-come next; timeouts follow aw882xx now.
+callable in atomic context; I will test whether DAPM alone locks the PLL, then
+move it or say why not.  Rates/formats/TDM/CCO_MUX follow as the next series.
 
 ---
-*** AI-assistance disclosure ***
-This reply was prepared with the help of an LLM coding assistant.  I reviewed
-every line, checked every claim against the tree, and the decisions and any
-errors are mine.
+Regards,
+Qianhui Xu

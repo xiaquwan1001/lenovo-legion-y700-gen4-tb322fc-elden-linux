@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1390
+- 报告总数：1392
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -72,6 +72,7 @@
 | `ath12k` | 4 | `ath12k-rescan-r68-20261209.md` |
 | `audio` | 4 | `audio-boot-race-20261204.md` |
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
+| `aw88461` | 4 | `aw88461-followup-review-r72-20261210.md` |
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
 | `elden` | 4 | `elden-dts-v13-prep-r67-20261209.md` |
@@ -97,7 +98,6 @@
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
 | `apk` | 3 | `apk-roundtrip-device-20261203.md` |
-| `aw88461` | 3 | `aw88461-marco-triage-r72-20261210.md` |
 | `battmgr` | 3 | `battmgr-silent-success-prep-20261202.md` |
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
 | `c3` | 3 | `c3-spic-verdict-20261115.md` |
@@ -307,6 +307,7 @@
 | `qca` | 1 | `qca-fw-download-suspend-20261021.md` |
 | `r70` | 1 | `r70-review.md` |
 | `r71` | 1 | `r71-review-20261209.md` |
+| `r72` | 1 | `r72-close-audit-20261210.md` |
 | `reboot` | 1 | `reboot-bootloader-by-kernel-20261125.md` |
 | `rebuild` | 1 | `rebuild-corrupt-img-20261102.md` |
 | `reject` | 1 | `reject-handling-20261201.md` |
@@ -1449,6 +1450,13 @@
 - `audit-overview-20261013.md` — 项目审计总览（2026-10-13）
 - `audit-early-reboot-20261012.md` — 审计报告：历史脚本「过早复位 / 进 fastboot」模式（early-reboot）
 
+## `aw88461`（4）
+
+- `aw88461-followup-review-r72-20261210.md` — aw88461 followup 系列 — 独立复核（r72，read-only）
+- `aw88461-marco-triage-r72-20261210.md` — aw88461 —— Marco Giunta 三封评审的判读与增量补丁（r72，2026-12-10）
+- `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
+- `aw88461-upstream-prep-20261201.md` — aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
+
 ## `bl`（4）
 
 - `bl-stuck-20261118-forensics.md` — 卡 BL 现况取证 + 原厂全量线刷预案（2026-11-17 18:53，只读；用户将亲自刷机）
@@ -1621,12 +1629,6 @@
 - `apk-roundtrip-device-20261203.md` — APK 全链一条命令：真装真卸 roundtrip **PASS**（2026-12-03 18:53 CST）
 - `apk-install-verbs-20261129.md` — T51 第 4 步：`apk_install.py` 真装/卸载动词 + ssh 拓扑 + doctor §34 门（2026-11-29）
 - `apk-install-mvp-20261128.md` — APK 安装 MVP 第 1–3 步落地（plan / install-dry-run / verify）（2026-11-28）
-
-## `aw88461`（3）
-
-- `aw88461-marco-triage-r72-20261210.md` — aw88461 —— Marco Giunta 三封评审的判读与增量补丁（r72，2026-12-10）
-- `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
-- `aw88461-upstream-prep-20261201.md` — aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
 
 ## `battmgr`（3）
 
@@ -2588,6 +2590,10 @@
 ## `r71`（1）
 
 - `r71-review-20261209.md` — r71 L3 独立复核（只读）— 2026-12-09
+
+## `r72`（1）
+
+- `r72-close-audit-20261210.md` — r72 收口声明独立审计（只读，2026-12-10）
 
 ## `reboot`（1）
 

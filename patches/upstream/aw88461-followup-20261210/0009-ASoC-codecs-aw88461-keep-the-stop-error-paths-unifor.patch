@@ -1,4 +1,4 @@
-From e2711bc78acbecf96da7155b1795a493d214b32a Mon Sep 17 00:00:00 2001
+From e7e7c2578d055c132ed677b4a48058a1d6a882de Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 11:01:08 +0800
 Subject: [PATCH 09/10] ASoC: codecs: aw88461: keep the stop error paths
@@ -8,6 +8,8 @@ aw88461_stop() mixed returns with the goto used by the rest of the power
 sequences and ended with a ternary that only saved two lines.  Use the same
 'down' label everywhere and give the fade arguments names that say what
 they are.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
 *** AI-assistance disclosure ***
 This patch was prepared with the help of an LLM coding assistant.  The
@@ -19,10 +21,10 @@ any errors are the author's.
  1 file changed, 17 insertions(+), 12 deletions(-)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 494747246299..a6a41fac699d 100644
+index 7dabe5e8242f..8b8b1b3e35ad 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
-@@ -203,20 +203,21 @@ static int aw88461_set_volume(struct aw88461 *amp, unsigned int attenuation)
+@@ -202,20 +202,21 @@ static int aw88461_set_volume(struct aw88461 *amp, unsigned int attenuation)
  				  min(attenuation, (unsigned int)AW88461_MUTE_VOL));
  }
  
@@ -50,7 +52,7 @@ index 494747246299..a6a41fac699d 100644
  }
  
  static int aw88461_stop(struct aw88461 *amp)
-@@ -230,26 +231,30 @@ static int aw88461_stop(struct aw88461 *amp)
+@@ -229,26 +230,30 @@ static int aw88461_stop(struct aw88461 *amp)
  	ret = regmap_update_bits(map, AW88461_SYSCTRL,
  				 AW88461_ULS_HMUTE, AW88461_ULS_HMUTE);
  	if (ret)

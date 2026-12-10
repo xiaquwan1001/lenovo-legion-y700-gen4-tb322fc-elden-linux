@@ -1,4 +1,4 @@
-From 6691dc8a6baf59bcb42706f34fdcc20520fe088d Mon Sep 17 00:00:00 2001
+From 60eacbacf88d5cd86de0542cad6199773125d3d4 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 11:00:47 +0800
 Subject: [PATCH 08/10] ASoC: codecs: aw88461: use dev_err_probe() in the probe
@@ -7,6 +7,8 @@ Subject: [PATCH 08/10] ASoC: codecs: aw88461: use dev_err_probe() in the probe
 The audio-channel property is mandatory for this compatible, so a missing
 property is a probe error rather than something to tolerate silently, and
 the regmap and channel failures now say what went wrong.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
 *** AI-assistance disclosure ***
 This patch was prepared with the help of an LLM coding assistant.  The
@@ -18,10 +20,10 @@ any errors are the author's.
  1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index ac26cb0d01fa..494747246299 100644
+index b3c6a36c81ac..7dabe5e8242f 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
-@@ -601,24 +601,24 @@ static int aw88461_probe(struct i2c_client *client)
+@@ -600,24 +600,24 @@ static int aw88461_probe(struct i2c_client *client)
  	unsigned int id;
  	int ret;
  

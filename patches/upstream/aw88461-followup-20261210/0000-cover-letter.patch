@@ -37,9 +37,10 @@ Qianhui Xu (10):
 
  .../devicetree/bindings/sound/awinic,aw88395.yaml  |  21 +-
  sound/soc/codecs/Kconfig                           |   1 -
- sound/soc/codecs/aw88461.c                         | 342 ++++++++------
- 3 files changed, 194 insertions(+), 170 deletions(-)
+ sound/soc/codecs/aw88461.c                         | 344 ++++++++------
+ 3 files changed, 196 insertions(+), 171 deletions(-)
 
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
 *** AI-assistance disclosure ***
 This series was prepared with the help of an LLM coding assistant.  The
