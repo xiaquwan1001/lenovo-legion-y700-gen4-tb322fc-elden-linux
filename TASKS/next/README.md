@@ -66,3 +66,12 @@
 | **T108** | ✅ 结项：前提被推翻（ATL 输入无 ABI 缺陷，XTEST 点击有效）；同轮音频改判 audible → 已封账 2026-12-08 | `TASKS/next/T108.md` |
 | **T110** | 🟡 **常设 lane**：droidloom 下游补丁台账（`patches-userland/droidloom-*` + `patches/local/droidloom-*` 对账到上游 61/63）；首轮 22 行 = retire 15 / keep 7 / unknown 0，keep 首选投递 = Debian 打包回帖 `#106` | `TASKS/next/T110.md` |
 | **T111** | ✅ 结项（2026-12-07 第三十九轮）：全树重扫 **rc 2 → 0 / 未核 0**（未投递 24 = 自述不计 rc，未处理 0）；最后一条 = `V3-SEND.md` 占位串被当真 MID，修文档不改口径 → 已封账 2026-12-08 | `TASKS/next/T111.md` |
+| **T114** | 🟡 OSK 无「意图收起」+ 滚动反复弹键盘（r72 定因：phoc T98 钩子 `cursor.c:1654`→`relay.c:722-742`） | `TASKS/next/T114.md` |
+| **T115** | 🟡 外接键盘 Alt+Tab 应复用抽屉 switcher（r72：零代码 gsettings 可验） | `TASKS/next/T115.md` |
+| **T116** | 🟡 中文候选不受 word 补全开关控制（r72：stevia `pos-input-surface.c:2705-2706` 硬编码绕过） | `TASKS/next/T116.md` |
+| **T117** | 🟡 中文候选上屏自带空格（r72 一行：`pos-input-surface.c:488-489`） | `TASKS/next/T117.md` |
+| **T118** | 🟡 外接键盘进不了 IMF + 候选栏常驻 + 状态栏语言 icon（r72：4a 上游缺能力/4b 需补丁/4c 接口现成） | `TASKS/next/T118.md` |
+| **T119** | ✅ 2026-12-10 已修（删未受 dpkg 管理的 `bettbox.desktop`，`ux-probe` P4 转 PASS） | `TASKS/next/T119.md` |
+| **T120** | 🟡 外接键鼠：鼠标拖 bar / Esc / Alt+F4（r72：handle 带 15 px；Esc 上游缺能力；Alt+F4 待插上复测） | `TASKS/next/T120.md` |
+| **T121** | 🟡 电源键不熄屏 + 传感器（r72：S4 orientation=undefined 真红；电源键被会话层吞；USB host 未现） | `TASKS/next/T121.md` |
+| **T122** | 🟡 系统级文本选择手柄/浮动工具栏（r72：GTK3/4 自带，门=事件源 TOUCHSCREEN；壳层无实现） | `TASKS/next/T122.md` |

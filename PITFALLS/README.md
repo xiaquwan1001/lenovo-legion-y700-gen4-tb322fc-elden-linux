@@ -699,3 +699,5 @@
 | 666 | **#884** 门禁判据写成「子串出现即绿」必被自己的自检输出骗过；`-f` 也骗得过 0 字节产物 | [884](sessions/884-门禁判据子串可满足-假绿.md) |
 | 667 | **#885** 自检脚本（selftest）对环境变量敏感：继承 `GIT_DIR` 会把临时夹具仓指回外层仓，pre-commit 上必假红 | [885](sessions/885-selftest对环境变量敏感-GIT_DIR污染临时仓.md) |
 | 668 | **#886** 门禁的「阳性对照」拿真实收件域当夹具 ⇒ 真台账一用满，对照被误拦成假红（判据自毁） | [886](sessions/886-门禁阳性对照用真实域当夹具-被判据自毁成假红.md) |
+| 669 | **#887** UX 抽检判据三坑：`/sys/bus/iio/devices` 不是本机传感器面；`kbd` handler ≠ 外接键鼠；logind 的 `HandlePowerKey` 被会话抑制锁覆盖 | [887](sessions/887-UX抽检判据三坑-IIO-sysfs不是传感器面-kbd handler不等于外接键鼠-logind值被抑制锁覆盖.md) |
+| 670 | **#888** 非交互会话里 `keyring.get_password()` 会无限阻塞 ⇒ 发信脚本静默空转（0 输出 / 0 字节 log / 邮件没发） | [888](sessions/888-非交互会话里-keyring-get_password-无限阻塞-发信静默空转.md) |

@@ -44,6 +44,12 @@
 > D10 零实发 + B14 三闸全绿看 `reports/d10-monitor-r69-20261209.md`（B14 12-10 实发五步复核句 = `reports/comm-lane-r69-20261209.md`）；新坑 `PITFALLS #879/#880/#881`；
 > 用户报的蓝牙 A2DP 新 bug（iQOO TWS 2：普通 SBC 只有右声道）已定因 = **耳机侧 JOINT_STEREO 缺陷**（空口抓帧证明主机左右满幅），零改动规避 = `a2dp-sink-sbc_xq` 已持久化 ⇒ `TASKS/next/T112.md`、`reports/bt-a2dp-sbc-r69c-20261209.md`、新 `PITFALLS #882`。
 > GApps 装上了（用户授权，已回滚）：LiteGapps arm64 17.0 → `droidloom-gapps` add-on，GMS/Play/GSF 在 cell 内；**PI 请求已入 Finsky**（回包 −17），两道门 = 无 TEE 证明锚（结构性）+ cell→Google 无通路（环境性）⇒ 决策项 `TASKS/next/T113.md`、读数 `reports/droidloom-gapps-r69b-20261209.md`。
+> **📚 第七十二轮（2026-12-10，4 lane + 常驻 UX 抽检）指针**：B14 回信已实发（`out/konrad-style-tuning-20261208/SENT.md`，MID `…524918…`）·
+> 真机取证 `reports/ux-device-forensics-r72-20261210.md`（传感器链活但 orientation undefined、电源键被会话层吞、USB host 未现）·
+> 输入法四条的逐行定因 `reports/ux-ime-line-r72-20261210.md` · 外接键鼠与壳层手势的逐行定因 `reports/ux-input-shell-r72-20261210.md` ·
+> 壳层应用两条的定因 `reports/ux-shell-apps-r72-20261210.md` · 通信分诊与 bot 未处理 8 条登记 `reports/d10-monitor-r72-20261210.md`。
+> 常驻抽检入口 = `TASKS/UX-FIELD.md` + `scripts/ux-probe.sh`（条目 T114–T122）。
+
 > **★2026-12-05 第十五轮 → 第二十五轮（一天 11 轮）的逐轮叙事已逐字下沉**（原 `TASKS/NEXT.md` 20–84 行，零删改）→ `sessions/2026-12-05-§4-轮次叙事下沉.md`；抽段区间、sha 对与回滚见 `reports/doc-trim4-20261205.md`。本节只留开放项与指针。
 
 **12-05 收口后仍开放的项（短表；一行 = 现口径 + 指针；逐轮过程全文在上面那行指针里）**
@@ -110,6 +116,7 @@
 | **D23** | 崩溃取证通道（用户 2026-11-26「先修取证」） | ❌ **关闭（2026-12-01 用户裁决：kdump 实测 4 轮无 vmcore ⇒ 测不到就不要了）**；保留降级能力 = 串口抓「崩溃前」输出 + journal boot 边界 | `TASKS/dim/D23.md`、`reports/d23-kdump-20261201.md` |
 | **D24** | droidloom 附属仓库整理 + 上游缺陷/社区分叉评估（用户 2026-11-26 设常设 lane；**首轮已收口 2026-11-26，待办见行内**） | 🟡 第三轮已收口（J1 5/6 在位、004 已补回、上游 55 零成本）；横竖屏根因已锁 ⇒ 上游 #79 + 本机 `T73`；**2026-12-04 `#74`/`#79` 均已回帖**（读数取 55，`#79` 给出旋转证据、`#74` 报本机复现不出）；余 = 等 base > 0.1.0-49 再复测 57+ | `TASKS/dim/D24.md`、`reports/droidloom-7479-device-20261204.md` |
 | **D25** | 应用网格长按菜单：标记「适合移动应用」+ 卸载（用户 2026-11-30 需求；**两项在机可用 + 真删已验证 + 标记项已投上游 !2013**） | ✅ 2026-11-30 收口（用户实测卸载 Zutty 真删；标记项 MR [phosh !2013](https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/2013) pipeline 18/18 绿） | `TASKS/dim/D25.md` |
+| **D26** | 真机交互抽检（**常驻**，用户 2026-12-10 交办：模拟日常与开发情景、定期抽检） | 🟡 在跑（机检 `ux-probe.sh` + user 级 6 h timer；首轮 PASS 12/FAIL 1/SKIP 2，FAIL=S4 orientation=undefined） | `TASKS/dim/D26.md` · `TASKS/UX-FIELD.md` |
 
 **维度互斥/依赖**：D1 必须先于 D7（ESP 在机的面）；D3④ 与 D1 共用一次上机窗；D4 与 D1 争同一收发窗口（**分时**）；D2 的 G7 与 D4 不可同轮（都要 a/b 槽控制权）。
 

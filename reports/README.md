@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1374
+- 报告总数：1381
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -22,14 +22,14 @@
 | `phosh` | 22 | `phosh-abi21-rebuild-r71-20261209.md` |
 | `device` | 21 | `device-net-dns-r63-20261208.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
+| `d10` | 20 | `d10-monitor-r72-20261210.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
-| `d10` | 19 | `d10-monitor-r67-20261209.md` |
 | `doc` | 19 | `doc-drift4-20261208.md` |
 | `mail` | 19 | `mail-style-audit-20261208.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
+| `phoc` | 15 | `phoc-p2-trixie-precheck-r72-20261210.md` |
 | `bot` | 14 | `bot-review-class-c-r37-20261206.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
-| `phoc` | 14 | `phoc-stack-r65-20261208.md` |
 | `repo` | 13 | `repo-hygiene-r70-20261209.md` |
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `comm` | 11 | `comm-lane-r67-20261209.md` |
@@ -54,9 +54,9 @@
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
+| `aw86927` | 6 | `aw86927-v5-bot-triage-r72-20261210.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
 | `send` | 6 | `send-preflight-m8-r31-20261206.md` |
-| `aw86927` | 5 | `aw86927-v5-r1-trim-r59-20261208.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
@@ -93,6 +93,7 @@
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
 | `t101` | 4 | `t101-debug-img-20261204.md` |
 | `tree` | 4 | `tree-lease-migration-20261209.md` |
+| `ux` | 4 | `ux-device-forensics-r72-20261210.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
 | `apk` | 3 | `apk-roundtrip-device-20261203.md` |
@@ -846,6 +847,29 @@
 - `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
 - `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
 
+## `d10`（20）
+
+- `d10-monitor-r72-20261210.md` — D10 通信 lane r72（2026-12-10，UTC 12-09T22:35Z 采数）— 收信 / bot-review / 平台面三面读数
+- `d10-monitor-r67-20261209.md` — D10 monitor r67（2026-12-09）— 只读巡检：Mobian / droid-juicer / phosh / phoc / ATL / droidloom **全部零新回复**
+- `d10-monitor-r68-20261209.md` — D10 monitor r68（2026-12-09，lane a）— INBOX 增量 / H22 tplg 进档 / bot-review 一次
+- `d10-monitor-r69-20261209.md` — D10 monitor r69（2026-12-09，lane f）— INBOX 增量 / 七面线程态势 / bot-review 一次 / B14 前置复核
+- `d10-monitor-r64-20261208.md` — D10 六面通信巡检 r64（2026-12-08）— 只读：人类新回信 1 封（Loic Poulain，WCN7861 driver 用 fallback compatible 之问）/ 其余五面零增量
+- `d10-monitor-r65-20261208.md` — D10 六面通信巡检 r65（2026-12-08/09）— 只读：六面零真人增量 / 台账面有 **2 件今天到期**
+- `d10-monitor-r40-20261207.md` — D10 通信巡检 — 第四十轮 r40（2026-12-06T22:23Z 现查，零外发）
+- `d10-monitor-r41-20261207.md` — D10 通信巡检 — 第四十一轮 r41（2026-12-06T22:4xZ 现查，零外发）
+- `d10-monitor-r42-20261207.md` — D10 通信巡检 — 第四十二轮 r42（2026-12-07T00:08Z 现查，零外发）
+- `d10-monitor-r43-20261207.md` — D10 通信巡检 — 第四十三轮 r43（2026-12-07T00:39Z 现查，零外发）
+- `d10-monitor-r44-20261207.md` — D10 通信巡检 — 第四十四轮 r44（2026-12-07T01:12Z 现查，零外发）
+- `d10-monitor-r45-20261207.md` — D10 通信巡检 — 第四十五轮 r45（2026-12-07T02:02Z 现查，零外发）
+- `d10-monitor-r46-20261207.md` — D10 通信巡检 — 第四十六轮 r46（2026-12-07T04:10Z 现查；**窗内零外发**；窗口后另有 3 件外发，逐条在 §9–§11）
+- `d10-monitor-r47-20261207.md` — D10 通信巡检 — 第四十七轮 r47（2026-12-07T08:13Z 现查；**窗内 0 封新外发由 agent 发起**，但有 4 封 Sent 需逐条交代）
+- `d10-monitor-r48-20261207.md` — D10 通信巡检 — 第四十八轮 r48（2026-12-07T09:38Z 现查；**窗内 agent 零外发**）
+- `d10-monitor-r36-20261206.md` — D10 通信 lane — 第三十六轮 r36（2026-12-06T12:25Z 现查，零外发）
+- `d10-monitor-r38-20261206.md` — D10 通信巡检 — 第三十八轮 r38（2026-12-06T14:46Z 现查，零外发）
+- `d10-monitor-20261205-d.md` — D10 通信窗口监控（第二十一轮 lane c，2026-12-05，只读）
+- `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
+- `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
+
 ## `gunyah`（20）
 
 - `gunyah-daily-line-20261126.md` — Gunyah 进「日常线」的可行性裁决（2026-11-26，lane G）
@@ -868,28 +892,6 @@
 - `gunyah-stage0-positive-20261024.md` — Gunyah 阶段 0/0b：**阳性** —— 本机确实跑在 Gunyah 下，且 SMCCC vendor-hyp 通道可用（2026-10-24）
 - `gunyah-vmm-first-attempt-20261024.md` — Gunyah VMM 第一步（2026-10-24 深夜）：用户态 harness 打通到 `VM_INIT`，RM 返回 **IRQ_INUSE(0x10)**
 - `gunyah-roadmap-20261021.md` — Gunyah 虚拟化线（拓展项）资产盘点 + 事实核查 + 分阶段规划
-
-## `d10`（19）
-
-- `d10-monitor-r67-20261209.md` — D10 monitor r67（2026-12-09）— 只读巡检：Mobian / droid-juicer / phosh / phoc / ATL / droidloom **全部零新回复**
-- `d10-monitor-r68-20261209.md` — D10 monitor r68（2026-12-09，lane a）— INBOX 增量 / H22 tplg 进档 / bot-review 一次
-- `d10-monitor-r69-20261209.md` — D10 monitor r69（2026-12-09，lane f）— INBOX 增量 / 七面线程态势 / bot-review 一次 / B14 前置复核
-- `d10-monitor-r64-20261208.md` — D10 六面通信巡检 r64（2026-12-08）— 只读：人类新回信 1 封（Loic Poulain，WCN7861 driver 用 fallback compatible 之问）/ 其余五面零增量
-- `d10-monitor-r65-20261208.md` — D10 六面通信巡检 r65（2026-12-08/09）— 只读：六面零真人增量 / 台账面有 **2 件今天到期**
-- `d10-monitor-r40-20261207.md` — D10 通信巡检 — 第四十轮 r40（2026-12-06T22:23Z 现查，零外发）
-- `d10-monitor-r41-20261207.md` — D10 通信巡检 — 第四十一轮 r41（2026-12-06T22:4xZ 现查，零外发）
-- `d10-monitor-r42-20261207.md` — D10 通信巡检 — 第四十二轮 r42（2026-12-07T00:08Z 现查，零外发）
-- `d10-monitor-r43-20261207.md` — D10 通信巡检 — 第四十三轮 r43（2026-12-07T00:39Z 现查，零外发）
-- `d10-monitor-r44-20261207.md` — D10 通信巡检 — 第四十四轮 r44（2026-12-07T01:12Z 现查，零外发）
-- `d10-monitor-r45-20261207.md` — D10 通信巡检 — 第四十五轮 r45（2026-12-07T02:02Z 现查，零外发）
-- `d10-monitor-r46-20261207.md` — D10 通信巡检 — 第四十六轮 r46（2026-12-07T04:10Z 现查；**窗内零外发**；窗口后另有 3 件外发，逐条在 §9–§11）
-- `d10-monitor-r47-20261207.md` — D10 通信巡检 — 第四十七轮 r47（2026-12-07T08:13Z 现查；**窗内 0 封新外发由 agent 发起**，但有 4 封 Sent 需逐条交代）
-- `d10-monitor-r48-20261207.md` — D10 通信巡检 — 第四十八轮 r48（2026-12-07T09:38Z 现查；**窗内 agent 零外发**）
-- `d10-monitor-r36-20261206.md` — D10 通信 lane — 第三十六轮 r36（2026-12-06T12:25Z 现查，零外发）
-- `d10-monitor-r38-20261206.md` — D10 通信巡检 — 第三十八轮 r38（2026-12-06T14:46Z 现查，零外发）
-- `d10-monitor-20261205-d.md` — D10 通信窗口监控（第二十一轮 lane c，2026-12-05，只读）
-- `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
-- `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
 
 ## `doc`（19）
 
@@ -953,6 +955,24 @@
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
 
+## `phoc`（15）
+
+- `phoc-p2-trixie-precheck-r72-20261210.md` — phoc IM popup（P2）— trixie sysroot 重编预检（第七十二轮，2026-12-10）
+- `phoc-stack-r65-20261208.md` — phoc r65 补丁栈主机侧出件（lane b，第六十五轮）
+- `phoc-059-rebase-device-20261203.md` — phoc 0.59.0-rebase 件上机（T92，2026-12-03）
+- `phoc-059-rebase-build-20261202.md` — T88-P4 · phoc 0.59.0 补丁 rebase + sid sysroot 交叉编（lane F，2026-12-02）
+- `phoc-input-popup-mr-prep-20261202.md` — phoc `zwp_input_popup_surface_v2` —— MR 备料（rebase + 门禁 + 描述，未投递）
+- `phoc-text-input-relay-source-audit-20261202.md` — Research: phoc text-input → OSK 链路源码审计（set_cursor_rectangle / enable-disable）
+- `phoc-xwayland-path-fix-20261130.md` — phoc 0.59 Xwayland 路径修正（T72 / PITFALLS #787）— 2026-11-30
+- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
+- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
+- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
+- `phoc-ime-popup-mr-20261129.md` — phoc IME popup MR 底稿（T28 P2）— 2026-11-29
+- `phoc-ime-popup-probe-20261129.md` — phoc IME popup 探针 lane 报告 — 2026-11-29 晚
+- `phoc-ime-popup-visible-20261129.md` — phoc IME popup「协议层过、可视层不出现」+ T3 定因与修复验证（lane G）
+- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
+- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
+
 ## `bot`（14）
 
 - `bot-review-class-c-r37-20261206.md` — 类 C 8 条「到底投没投」逐条判读 + m-gic MID 查证（R1 lane，第 37 轮）
@@ -986,23 +1006,6 @@
 - `ime-phosh-fcitx5-invest-20261110.md` — 主机侧调研：Phosh(phoc) × fcitx5 × OSK 共存可行性（2026-11-10）
 - `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
 - `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
-
-## `phoc`（14）
-
-- `phoc-stack-r65-20261208.md` — phoc r65 补丁栈主机侧出件（lane b，第六十五轮）
-- `phoc-059-rebase-device-20261203.md` — phoc 0.59.0-rebase 件上机（T92，2026-12-03）
-- `phoc-059-rebase-build-20261202.md` — T88-P4 · phoc 0.59.0 补丁 rebase + sid sysroot 交叉编（lane F，2026-12-02）
-- `phoc-input-popup-mr-prep-20261202.md` — phoc `zwp_input_popup_surface_v2` —— MR 备料（rebase + 门禁 + 描述，未投递）
-- `phoc-text-input-relay-source-audit-20261202.md` — Research: phoc text-input → OSK 链路源码审计（set_cursor_rectangle / enable-disable）
-- `phoc-xwayland-path-fix-20261130.md` — phoc 0.59 Xwayland 路径修正（T72 / PITFALLS #787）— 2026-11-30
-- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
-- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
-- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
-- `phoc-ime-popup-mr-20261129.md` — phoc IME popup MR 底稿（T28 P2）— 2026-11-29
-- `phoc-ime-popup-probe-20261129.md` — phoc IME popup 探针 lane 报告 — 2026-11-29 晚
-- `phoc-ime-popup-visible-20261129.md` — phoc IME popup「协议层过、可视层不出现」+ T3 定因与修复验证（lane G）
-- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
-- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
 ## `repo`（13）
 
@@ -1295,6 +1298,15 @@
 - `wayland-sponsor-choice-20261203.md` — wayland-protocols sponsor 选谁：成员项目候选对比与建议（2026-12-03）
 - `wayland-protocols-issue-20261129.md` — wayland-protocols 讨论 issue 投递报备（2026-11-29）
 
+## `aw86927`（6）
+
+- `aw86927-v5-bot-triage-r72-20261210.md` — aw86927 v5 — sashiko-bot 8 条未处理结论判读（r72，只读零外发）
+- `aw86927-v5-r1-trim-r59-20261208.md` — aw86927 v5 R1 注释压缩（r59 lane A）— 读数与证据
+- `aw86927-v5-segments-r58-20261208.md` — aw86927 v5 段落压缩（r58 lane A）— 读数与未闭合项
+- `aw86927-v5-send-prep-r59-20261208.md` — aw86927 v5 投前预检（r59，H18 已放行，卡频率门）
+- `aw86927-series-20261027.md` — U4：`aw86927` 固件波形能力 5 提交上游系列草案（2026-10-27）
+- `aw86927-series-v2-20261027.md` — aw86927 系列 v2（无固件路径）构建与门禁（2026-10-27 晚）
+
 ## `dwc3`（6）
 
 - `dwc3-v17-rebase-20261130.md` — dwc3 v16 → v17 rebase 到 v7.4-rc5（2026-11-30）
@@ -1312,14 +1324,6 @@
 - `send-prep-three-series-20261202.md` — 三个待投上游系列的投递备料（SEND.sh + preflight + 待批准摘要）
 - `send-approval-gate-20261201.md` — 发信前二次核对闸门（send-approval）上线报告（2026-12-01）
 - `send-preflight-g5-20261201.md` — send-preflight 接入 G5 msg-style 风格门（2026-12-01）
-
-## `aw86927`（5）
-
-- `aw86927-v5-r1-trim-r59-20261208.md` — aw86927 v5 R1 注释压缩（r59 lane A）— 读数与证据
-- `aw86927-v5-segments-r58-20261208.md` — aw86927 v5 段落压缩（r58 lane A）— 读数与未闭合项
-- `aw86927-v5-send-prep-r59-20261208.md` — aw86927 v5 投前预检（r59，H18 已放行，卡频率门）
-- `aw86927-series-20261027.md` — U4：`aw86927` 固件波形能力 5 提交上游系列草案（2026-10-27）
-- `aw86927-series-v2-20261027.md` — aw86927 系列 v2（无固件路径）构建与门禁（2026-10-27 晚）
 
 ## `build`（5）
 
@@ -1583,6 +1587,13 @@
 - `tree-lease-impl-20261208.md` — 内核树 lease/地契落地（lane J）——实现与验收
 - `tree-lease-path-and-62-cleanup-20261208.md` — tree-lease `--path` + §62 降数量（2026-12-08 第六十四轮）
 - `tree-lease-wiring-20261208.md` — 内核树 lease 接线（lane L）：6 处旧调用面接进 `scripts/tree-lease.sh`
+
+## `ux`（4）
+
+- `ux-device-forensics-r72-20261210.md` — UX 真机只读取证 · 第七十二轮 lane A（2026-12-10）
+- `ux-ime-line-r72-20261210.md` — 输入法/OSK 用户四条 —— 主机侧只读定因（第七十二轮 lane B，2026-12-10）
+- `ux-input-shell-r72-20261210.md` — 外接键鼠 / 壳层交互 — 主机侧只读定位（第七十二轮 lane C，2026-12-10）
+- `ux-shell-apps-r72-20261210.md` — r72 lane D — 壳层/应用层定因：bettbox 双图标 + 无文本选择手柄/浮动工具栏（2026-12-10）
 
 ## `主机侧`（4）
 
