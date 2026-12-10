@@ -701,3 +701,4 @@
 | 668 | **#886** 门禁的「阳性对照」拿真实收件域当夹具 ⇒ 真台账一用满，对照被误拦成假红（判据自毁） | [886](sessions/886-门禁阳性对照用真实域当夹具-被判据自毁成假红.md) |
 | 669 | **#887** UX 抽检判据三坑：`/sys/bus/iio/devices` 不是本机传感器面；`kbd` handler ≠ 外接键鼠；logind 的 `HandlePowerKey` 被会话抑制锁覆盖 | [887](sessions/887-UX抽检判据三坑-IIO-sysfs不是传感器面-kbd handler不等于外接键鼠-logind值被抑制锁覆盖.md) |
 | 670 | **#888** 非交互会话里 `keyring.get_password()` 会无限阻塞 ⇒ 发信脚本静默空转（0 输出 / 0 字节 log / 邮件没发） | [888](sessions/888-非交互会话里-keyring-get_password-无限阻塞-发信静默空转.md) |
+| 671 | **#889** greetd 重拉会话时 `gnome-session-init-worker` 撞 systemd `TransactionIsDestructive` ⇒ SIGABRT ⇒ 无限重启循环 | [889](sessions/889-greetd重拉会话撞gnome-session-init-worker-TransactionIsDestructive-无限重启.md) |
