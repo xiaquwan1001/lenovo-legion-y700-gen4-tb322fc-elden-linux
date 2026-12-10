@@ -67,7 +67,7 @@
 | **T110** | 🟡 **常设 lane**：droidloom 下游补丁台账（`patches-userland/droidloom-*` + `patches/local/droidloom-*` 对账到上游 61/63）；首轮 22 行 = retire 15 / keep 7 / unknown 0，keep 首选投递 = Debian 打包回帖 `#106` | `TASKS/next/T110.md` |
 | **T111** | ✅ 结项（2026-12-07 第三十九轮）：全树重扫 **rc 2 → 0 / 未核 0**（未投递 24 = 自述不计 rc，未处理 0）；最后一条 = `V3-SEND.md` 占位串被当真 MID，修文档不改口径 → 已封账 2026-12-08 | `TASKS/next/T111.md` |
 | **T114** | 🟡 OSK 无「意图收起」+ 滚动反复弹键盘（r72 定因：phoc T98 钩子 `cursor.c:1654`→`relay.c:722-742`） | `TASKS/next/T114.md` |
-| **T115** | 🟡 外接键盘 Alt+Tab 应复用抽屉 switcher（r72：零代码 gsettings 可验） | `TASKS/next/T115.md` |
+| **T115** | 🟡 已上机：Alt+Tab 展开不再聚焦搜索框（lane K，+41/−6）；余 = .deb 收口（lane M）+ 插键人肉验收 + 循环切换未实现 | `TASKS/next/T115.md` |
 | **T116** | 🟡 已修并部署（r72：pipe 回落 `completion_enabled`，件 `733828df…`）⇒ 待人肉验收 H31 | `TASKS/next/T116.md` |
 | **T117** | 🟡 已修并部署（末字符 ASCII 才补空格）⇒ 待人肉验收 H31 | `TASKS/next/T117.md` |
 | **T118** | 🟡 4a 上游缺能力（前置）/ 4b 已出件未部署（默认关）/ 4c 接口现成待实现 | `TASKS/next/T118.md` |

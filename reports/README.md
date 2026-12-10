@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1387
+- 报告总数：1388
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -19,7 +19,7 @@
 | `limbus` | 25 | `limbus-g2-integrity-r69-20261209.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `mobian` | 23 | `mobian-ci-check-20261204.md` |
-| `phosh` | 22 | `phosh-abi21-rebuild-r71-20261209.md` |
+| `phosh` | 23 | `phosh-alt-tab-r72-20261210.md` |
 | `device` | 21 | `device-net-dns-r63-20261208.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `d10` | 20 | `d10-monitor-r72-20261210.md` |
@@ -776,8 +776,9 @@
 - `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
 - `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
 
-## `phosh`（22）
+## `phosh`（23）
 
+- `phosh-alt-tab-r72-20261210.md` — phosh T115 二阶：Alt+Tab 展开概览不再聚焦搜索框（第七十二轮 lane K，2026-12-10）
 - `phosh-abi21-rebuild-r71-20261209.md` — phosh 0.59.0 重编到 forky ABI21（r71）— 一页结果（2026-12-09）
 - `phosh-phoc-follow-r69-20261209.md` — phosh/phoc 只读跟进（lane b，2026-12-09 第六十九轮）
 - `phosh-reclaim-reinstall-r71-20261209.md` — phosh reclaim 件装回 r71（2026-12-09）— P0/P1 完成，P2 阻塞上报
