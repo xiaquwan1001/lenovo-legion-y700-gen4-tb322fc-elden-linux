@@ -1,4 +1,4 @@
-<!-- 结构指纹 fp=bac0f4212bbc1fb2（--check 只比这个；引用计数不进指纹、随生成刷新） -->
+<!-- 结构指纹 fp=a73ba1cd72598af9（--check 只比这个；引用计数不进指纹、随生成刷新） -->
 <!-- 本文件由 scripts/gen-scripts-index.py 生成；不要手改。
      重新生成：python3 scripts/gen-scripts-index.py
      过期检查：python3 scripts/gen-scripts-index.py --check   (rc=1 = 需要重新生成) -->
@@ -7,9 +7,9 @@
 
 `scripts/` 是「命名即接口」的命令层：**没有统一 dispatch**，每个任务一个脚本。本索引给地图，不是规范。设计与统计口径见 `reports/scripts-index-20261120.md`（arch-audit P1#3）。
 
-- 入口总数：**549**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
-- 分组：门禁 173 / 设备操作 131 / 造件 89 / 取证 62 / 一次性 4 / 公共库 8 / 其它 82
-- 引用数为 0 的孤立件：**2**（判定口径见下）
+- 入口总数：**550**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
+- 分组：门禁 173 / 设备操作 132 / 造件 89 / 取证 62 / 一次性 4 / 公共库 8 / 其它 82
+- 引用数为 0 的孤立件：**3**（判定口径见下）
 
 ## 判据（怎么读这张表）
 
@@ -157,7 +157,7 @@
 | `scripts/mail-rcpt-check.py` | 发信前逐收件人做 SMTP RCPT 预检（空发件人 + 不投数据）。 | 48 |
 | `scripts/mail-sub-check.py` | 内核子系统邮件列表的**订阅状态机判**（PITFALLS #815 的机制化）。 | 162 |
 | `scripts/mobian-daily-baseline.sh` | 把 Debian/Mobian 目标根补齐到「日用可用」（幂等；主机侧驱动） | 38 |
-| `scripts/msg-style-check.py` | 内核补丁 commit message 风格门（2026-12-03，判据 = Konrad Dybcio 原话， | 706 |
+| `scripts/msg-style-check.py` | 内核补丁 commit message 风格门（2026-12-03，判据 = Konrad Dybcio 原话， | 714 |
 | `scripts/no-send-claim-check.py` | 「自称零外发 ⇒ 正文不得有实发痕迹」的唯一判据。 | 8 |
 | `scripts/osk-flows-selftest.sh` | scripts/osk-flows.sh 的离线自检（**绝不连设备**） | 6 |
 | `scripts/osk-flows.sh` | 把 phosh/Stevia 侧四件「真人手指」验收改成**机器判据**（T55 / T49 / T58 / T28） | 31 |
@@ -179,12 +179,12 @@
 | `scripts/doctor/s07-08-docs.py` | check-doctor §7/§8 入口文档与索引对账（纯文本判据）。 | 56 |
 | `scripts/doctor/s16-tasks-counts.py` | check-doctor §16：TASKS §0 手写数字 ↔ 计数脚本自动比对。 | 22 |
 | `scripts/doctor/s38-upstream-ledger.py` | check-doctor 子门：TASKS/UPSTREAM.md 上游对象台账的结构门。 | 2 |
-| `scripts/send-approval.sh` | — 发信前「用户显式二次核对」的申请/批准台账（2026-12-01 用户要求）。 | 269 |
-| `scripts/send-preflight.sh` | 投递前组合预检（恢复条件②，TASKS/UPSTREAM.md §7）。 | 222 |
+| `scripts/send-approval.sh` | — 发信前「用户显式二次核对」的申请/批准台账（2026-12-01 用户要求）。 | 273 |
+| `scripts/send-preflight.sh` | 投递前组合预检（恢复条件②，TASKS/UPSTREAM.md §7）。 | 231 |
 | `scripts/serial-console.sh` | 设备串口控制台（/dev/ttyACM0）的**唯一仲裁入口** | 3 |
 | `scripts/sleep-policy.sh` | 设备「待机策略」开关：待机（关屏）时是否允许 SSH/网络继续可用 | 3 |
 | `scripts/slot-switch.sh` | A/B 槽位「一键往返切换 + 槽属性自检」（../TASKS/README.md §2 C7） | 78 |
-| `scripts/t120-drag-probe.sh` | T120 最小修（phosh home.c 展开态 drag_mode）判据探针 | 1 |
+| `scripts/t120-drag-probe.sh` | T120 最小修（phosh home.c 展开态 drag_mode）判据探针 | 3 |
 | `scripts/t14-rebuild.sh` | RETIRED 2026-11-27：T14 Mobian 换根重建 recipe 可执行化，T14 已收口，配方权威在 reports/t14-userland-recipe-20261111.md §3；配方：reports/t14-userland-recipe-20261111.md；可复核：reports/scripts-index-20261120.md | 8 |
 | `scripts/test-bt-guard.sh` | 对 50-elden-bt-guard 做注入式单元测试（不需要真机、不动本机 BT） | 6 |
 | `scripts/test-init-preflight.sh` | `initramfs/init` 的 preflight 回归测试（免 root、离线） | 6 |
@@ -202,7 +202,7 @@
 | `scripts/zero-to-desktop-check.sh` | 「起机 → 桌面」这一段（RUNBOOK S5–S12）的一条命令自检 | 32 |
 | `scripts/zst-archive-20261129.py` | lane F 一次性减重执行器（zstd -19 归档 + 全件反向验证 + 删原件）。 | 4 |
 
-## 设备操作（131）
+## 设备操作（132）
 
 | 入口 | 用途 | 引用 |
 |---|---|---|
@@ -316,6 +316,7 @@
 | `scripts/slot-attr.py` | read/patch the A/B slot metadata stored in the GPT | 306 |
 | `scripts/slotboot-run.sh` | RETIRED 2026-11-27：P2 槽位正常启动路径单次上机（2026-11-01），产物在 reports/artifacts/uefi-slotboot-20261101；可复核：reports/lanes-consolidated-20261101.md | 23 |
 | `scripts/start-desktop.sh` | Phosh (Wayland) desktop on the TB322FC panel. | 78 |
+| `scripts/t120-drag-device-probe.sh` | T120（phosh home 展开态可拖拽）真机三态探针 | 0 |
 | `scripts/to-fastboot.sh` | reliable Linux → fastboot（软路径，唯一实现见 scripts/lib-soft-bootloader.sh） | 123 |
 | `scripts/uefi-a-slot-prepare.sh` | 让 **a 槽**能跑自研件（G1-29 flashed 形态的前置；幂等） | 40 |
 | `scripts/uefi-flashed-trial.sh` | flashed 形态（写 boot_a）一发的**免屏计时判据**取证（G1-29 线） | 42 |
@@ -506,7 +507,7 @@
 | `scripts/android-assets-extract-20261119.py` | ★ STALE 复判（2026-11-23，D5 批 4 / reports/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。 | 17 |
 | `scripts/mailbox-cleanup-20261102.py` | ★ STALE 复判（2026-11-23，D5 批 4 / reports/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。 | 17 |
 | `scripts/mailbox-quota-reclaim-20261125.py` | 邮箱到 2 万封上限后的「按规则回收」（2026-11-25 用户授权）。 | 4 |
-| `scripts/mailctl.py` | 统一读信 / 查归档入口（替代每次现写一次性脚本）。 | 69 |
+| `scripts/mailctl.py` | 统一读信 / 查归档入口（替代每次现写一次性脚本）。 | 74 |
 
 ## 公共库（8）
 
@@ -586,7 +587,7 @@
 | `scripts/droidloom-composer-diff/run.sh` | 一键复跑第三十一轮 lane A（纯主机离线，<60 s） | 10 |
 | `scripts/scale.sh` | Live scale change for DSI-1 via wlr-randr (no phoc restart needed). | 24 |
 | `scripts/sd-run-variant.sh` | RETIRED 2026-11-27：sleep-death 候选零写上机执行器，该轮变体实验已完成，配方在 reports/ sleepdeath 系列报告；可复核：reports/主机侧-B13-20261117.md | 18 |
-| `scripts/send-rate.py` | 发信频率/节奏闸：每域/列表/系列族每天 ≤1；目标子系统列表 7 天 ≤2；同系列族间隔 ≥2 天；答复只按地址 ≤3/天。 | 232 |
+| `scripts/send-rate.py` | 发信频率/节奏闸：每域/列表/系列族每天 ≤1；目标子系统列表 7 天 ≤2；同系列族间隔 ≥2 天；答复只按地址 ≤3/天。 | 237 |
 | `scripts/send-upstream-report.py` | RETIRED 2026-11-27：cambistmclkcc 上游报告+patch 的一次性发送件（已发出），存档在 mail.ustc 与 reports/；可复核：reports/audit-20261119/A3-scripts-audit.tsv | 7 |
 | `scripts/sess.sh` | 本项目（y700-elden）的会话检索入口。 | 32 |
 | `scripts/session-archive.py` | 旧会话「抽标签 + 归档」机制（dry-run 默认，**绝不 rm**）。 | 12 |
@@ -613,4 +614,5 @@
 没有脚本、也没有文档提到这些 basename。**不等于可删**：很多是人手跑的入口。处置建议 = 要么在 `TASKS/README.md` 或某报告里落一条指针（变活），要么标「一次性」并说明留档理由。
 
 - `scripts/pitfalls-id.sh` — PITFALLS 条目号分配器 / 校验器（不写任何文件）。
+- `scripts/t120-drag-device-probe.sh` — T120（phosh home 展开态可拖拽）真机三态探针
 - `scripts/droidloom-rb-fetch.py` — 用 rayburst/aria2 引擎的 JSON-RPC 下载并校验 sha256（替代手拼 curl/aria2c）。

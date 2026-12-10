@@ -63,6 +63,9 @@
 > 收口独立复核（产出方之外重跑）：aw88461 系列 10 枚 + 3 封回信见 `reports/aw88461-followup-review-r72-20261210.md`（抓出 6 枚缺 SoB / 回信 References 接错线程，均已修）；本轮闭包读数见 `reports/r72-close-audit-20261210.md`（设备 `dpkg -V` 空、doctor FAIL=0、零外发；唯一 cannot-verify = 会话 `systemctl --user` 不可达）。
 
 
+> **⏭ 下一轮（第七十四轮）派发必须带 ATL 路线**（用户 2026-12-10 明确交办「下一轮派发的时候带上 atl 路线」）：
+> 入口 = `reports/atl-capability-coverage-r49-20261208.md`（ran_ok 12/16 覆盖面与分母）+ `reports/atl-gap-r69-20261209.md`（`setTransitionGroup` 收口后的新缺口）
+> + `TASKS/dim/D*.md` 里 ATL 维度行；必须给的是「下一个能力缺口 → 可实现/语义不可达判词 + 判据（同一前缀只差 jar 的 before/after verdict 对）」。
 > **📚 第七十三轮（2026-12-10，6 lane + 1 补派，零外发）指针**：Mobian 7.3 基线定案与 quilt 化备料（`reports/round-73-summary-20261210.md`，含 11 枚 patch 树级等价判据）·
 > `Pipeline #1161145` 陈旧件判读与 `abi-compliance-checker` 不阻塞合并的实证、谁在等谁表见 `reports/phosh-pipeline-r73-20261210.md`（含 H25/H26 现态）。
 > **★2026-12-05 第十五轮 → 第二十五轮（一天 11 轮）的逐轮叙事已逐字下沉**（原 `TASKS/NEXT.md` 20–84 行，零删改）→ `sessions/2026-12-05-§4-轮次叙事下沉.md`；抽段区间、sha 对与回滚见 `reports/doc-trim4-20261205.md`。本节只留开放项与指针。

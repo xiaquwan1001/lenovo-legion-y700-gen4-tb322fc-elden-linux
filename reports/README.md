@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1402
+- 报告总数：1404
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -26,7 +26,7 @@
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `doc` | 19 | `doc-drift4-20261208.md` |
 | `mail` | 19 | `mail-style-audit-20261208.md` |
-| `phoc` | 17 | `phoc-p2-trixie-precheck-r72-20261210.md` |
+| `phoc` | 18 | `phoc-p2-trixie-precheck-r72-20261210.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `bot` | 14 | `bot-review-class-c-r37-20261206.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
@@ -58,6 +58,7 @@
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
 | `aw86927` | 6 | `aw86927-v5-bot-triage-r72-20261210.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
+| `aw88461` | 5 | `aw88461-followup-review-r72-20261210.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
@@ -72,7 +73,6 @@
 | `ath12k` | 4 | `ath12k-rescan-r68-20261209.md` |
 | `audio` | 4 | `audio-boot-race-20261204.md` |
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
-| `aw88461` | 4 | `aw88461-followup-review-r72-20261210.md` |
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
 | `elden` | 4 | `elden-dts-v13-prep-r67-20261209.md` |
@@ -948,9 +948,10 @@
 - `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
 - `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
-## `phoc`（17）
+## `phoc`（18）
 
 - `phoc-p2-trixie-precheck-r72-20261210.md` — phoc IM popup（P2）— trixie sysroot 重编预检（第七十二轮，2026-12-10）
+- `phoc-t114-publish-r73-20261210.md` — T114 phoc 上游投递（r73，2026-12-10）— issue #436 + MR !830 已发
 - `phoc-t114-tap-r72-20261210.md` — phoc T114 落地：输入法 activate 从「按键即发」改成「tap 才发」（第七十二轮 lane F，2026-12-10）
 - `phoc-t114-upstream-r73-20261210.md` — T114 上游化成品包（第七十三轮 lane c，2026-12-10）
 - `phoc-stack-r65-20261208.md` — phoc r65 补丁栈主机侧出件（lane b，第六十五轮）
@@ -1351,6 +1352,14 @@
 - `dwc3-v10-plan-20261120.md` — dwc3 v9 → v10 备料方案（lane D，2026-11-20）
 - `dwc3-v9-plan-20261111.md` — dwc3 系列 v9 重构方案（Rob Herring 结构性反对 → port@0 双 endpoint + gpio-mux）
 
+## `aw88461`（5）
+
+- `aw88461-followup-review-r72-20261210.md` — aw88461 followup 系列 — 独立复核（r72，read-only）
+- `aw88461-marco-triage-r72-20261210.md` — aw88461 —— Marco Giunta 三封评审的判读与增量补丁（r72，2026-12-10）
+- `aw88461-replies-sent-r73-20261210.md` — aw88461 三封回信已实发（r73，2026-12-10）
+- `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
+- `aw88461-upstream-prep-20261201.md` — aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
+
 ## `build`（5）
 
 - `build-env-cross-vs-podman-20261128.md` — 交叉编 sysroot vs podman：长期手动管理负担评估（2026-11-28，用户提问）
@@ -1459,13 +1468,6 @@
 - `audit-20261029-pending-consistency.md` — 审计报告：文档与事实一致性（Lane A，2026-10-29 待办口径）
 - `audit-overview-20261013.md` — 项目审计总览（2026-10-13）
 - `audit-early-reboot-20261012.md` — 审计报告：历史脚本「过早复位 / 进 fastboot」模式（early-reboot）
-
-## `aw88461`（4）
-
-- `aw88461-followup-review-r72-20261210.md` — aw88461 followup 系列 — 独立复核（r72，read-only）
-- `aw88461-marco-triage-r72-20261210.md` — aw88461 —— Marco Giunta 三封评审的判读与增量补丁（r72，2026-12-10）
-- `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
-- `aw88461-upstream-prep-20261201.md` — aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
 
 ## `bl`（4）
 
