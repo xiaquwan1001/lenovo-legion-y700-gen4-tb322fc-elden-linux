@@ -1,7 +1,7 @@
 From 20eec1dc824793cb3ab672ef12e3fd053c2888b6 Mon Sep 17 00:00:00 2001
 From: x <x@x>
 Date: Thu, 10 Dec 2026 23:10:42 +0800
-Subject: [PATCH 14/14] =?UTF-8?q?elden=200015:=20sm8750.dtsi=20=E6=8C=89?=
+Subject: [PATCH 14/15] =?UTF-8?q?elden=200015:=20sm8750.dtsi=20=E6=8C=89?=
  =?UTF-8?q?=E4=B8=8A=E6=B8=B8=207.4=20=E5=8E=BB=E9=87=8D=EF=BC=88gpu/gpucc?=
  =?UTF-8?q?/gxclkctl/adreno=5Fsmmu/gmu=20=E5=8F=96=E4=B8=8A=E6=B8=B8?=
  =?UTF-8?q?=EF=BC=8Cgcc=20power-domains=20=E5=8F=96=E6=9C=AC=E6=9C=BA=20CX?=

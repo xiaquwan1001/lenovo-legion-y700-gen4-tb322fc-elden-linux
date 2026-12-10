@@ -1,0 +1,58 @@
+From dece4c3a1d69da64325201c5d4580669870ef32d Mon Sep 17 00:00:00 2001
+From: x <x@x>
+Date: Thu, 10 Dec 2026 23:17:04 +0800
+Subject: [PATCH 15/15] =?UTF-8?q?elden=200016:=20camss=20=E4=BC=A0?=
+ =?UTF-8?q?=E6=84=9F=E5=99=A8=E8=B7=9F=E4=B8=8A=207.4=20=E7=9A=84=20v4l2?=
+ =?UTF-8?q?=5Fsubdev=20pad=20ops=20=E6=96=B0=E7=AD=BE=E5=90=8D=EF=BC=88set?=
+ =?UTF-8?q?=5Ffmt/get=5Fselection=20=E5=8A=A0=20client=5Finfo=EF=BC=89?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+上游 7.4 给 v4l2_subdev_pad_ops.set_fmt/get_selection/set_selection 加了 const
+struct v4l2_subdev_client_info *ci 形参；gc08a8/s5kjns 是本地新驱动，必须跟着改签名。
+---
+ drivers/media/i2c/gc08a8.c | 2 ++
+ drivers/media/i2c/s5kjns.c | 2 ++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/drivers/media/i2c/gc08a8.c b/drivers/media/i2c/gc08a8.c
+index 86c81428d..63567e205 100644
+--- a/drivers/media/i2c/gc08a8.c
++++ b/drivers/media/i2c/gc08a8.c
+@@ -609,6 +609,7 @@ static int gc08a8_init_controls(struct gc08a8 *sensor)
+ }
+ 
+ static int gc08a8_set_fmt(struct v4l2_subdev *sd,
++			  const struct v4l2_subdev_client_info *ci,
+ 			  struct v4l2_subdev_state *state,
+ 			  struct v4l2_subdev_format *format)
+ {
+@@ -665,6 +666,7 @@ static int gc08a8_enum_size(struct v4l2_subdev *sd,
+ }
+ 
+ static int gc08a8_get_selection(struct v4l2_subdev *sd,
++				const struct v4l2_subdev_client_info *ci,
+ 				struct v4l2_subdev_state *state,
+ 				struct v4l2_subdev_selection *sel)
+ {
+diff --git a/drivers/media/i2c/s5kjns.c b/drivers/media/i2c/s5kjns.c
+index 3b1c7e893..5c740c16a 100644
+--- a/drivers/media/i2c/s5kjns.c
++++ b/drivers/media/i2c/s5kjns.c
+@@ -524,6 +524,7 @@ static int s5kjns_init_controls(struct s5kjns *sensor)
+ }
+ 
+ static int s5kjns_set_fmt(struct v4l2_subdev *sd,
++			  const struct v4l2_subdev_client_info *ci,
+ 			  struct v4l2_subdev_state *state,
+ 			  struct v4l2_subdev_format *format)
+ {
+@@ -580,6 +581,7 @@ static int s5kjns_enum_size(struct v4l2_subdev *sd,
+ }
+ 
+ static int s5kjns_get_selection(struct v4l2_subdev *sd,
++				const struct v4l2_subdev_client_info *ci,
+ 				struct v4l2_subdev_state *state,
+ 				struct v4l2_subdev_selection *sel)
+ {
