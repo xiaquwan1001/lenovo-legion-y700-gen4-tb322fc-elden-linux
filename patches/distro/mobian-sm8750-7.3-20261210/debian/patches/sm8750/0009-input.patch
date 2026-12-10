@@ -1,0 +1,2583 @@
+From: Xuqianhui <xuqianhui@debian.org>
+Date: Wed, 10 Dec 2026 12:00:00 +0800
+Subject: [PATCH 9] input/leds/backlight: nt36536 touchscreen, aw86927 haptics, qcom flash LED, aw99706
+
+Imported from the elden kernel tree (SM8750 / Lenovo Legion Y700 4th gen),
+rebased on 7.3.8; see debian/README.sm8750-linux for patch provenance.
+---
+ drivers/input/misc/aw86927.c                     | 405 ++++++++--
+ drivers/input/touchscreen/Kconfig                |  13 +
+ drivers/input/touchscreen/Makefile               |   1 +
+ drivers/input/touchscreen/novatek-nvt36xxx-spi.c | 926 +++++++++++++++++++++++
+ drivers/leds/flash/Kconfig                       |   1 +
+ drivers/leds/flash/leds-qcom-flash.c             | 592 ++++++++++-----
+ drivers/video/backlight/aw99706.c                |  11 +-
+ 7 files changed, 1703 insertions(+), 246 deletions(-)
+
+diff --git a/drivers/input/misc/aw86927.c b/drivers/input/misc/aw86927.c
+index f53b8f004cb3..1ac99ecde641 100644
+--- a/drivers/input/misc/aw86927.c
++++ b/drivers/input/misc/aw86927.c
+@@ -10,13 +10,17 @@
+ #include <linux/bitfield.h>
+ #include <linux/bits.h>
+ #include <linux/delay.h>
++#include <linux/firmware.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/i2c.h>
+ #include <linux/input.h>
+ #include <linux/module.h>
++#include <linux/pm.h>
++#include <linux/property.h>
+ #include <linux/regmap.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/types.h>
++#include <linux/unaligned.h>
+ 
+ #define AW86927_RSTCFG_REG			0x00
+ #define AW86927_RSTCFG_SOFTRST			0xaa
+@@ -47,7 +51,11 @@
+ #define AW86938_PLAYCFG1_BST_MODE_MASK		GENMASK(5, 5)
+ #define AW86938_PLAYCFG1_BST_MODE_BYPASS	0
+ #define AW86938_PLAYCFG1_BST_VOUT_VREFSET_MASK	GENMASK(4, 0)
+-#define AW86938_PLAYCFG1_BST_7000MV		0x11
++#define AW86938_PLAYCFG1_BST_7000MV		0x09
++
++#define AW8693X_PLAYCFG3_AUTO_BST_MASK		BIT(2)
++#define AW8693X_PLAYCFG3_PLAY_MODE_STOP		3
++#define AW8693X_TMCFG_REG			0x5e
+ 
+ #define AW86927_PLAYCFG2_REG			0x07
+ 
+@@ -62,6 +70,11 @@
+ #define AW86927_PLAYCFG4_STOP			BIT(1)
+ #define AW86927_PLAYCFG4_GO			BIT(0)
+ 
++/* AW8693X continuous (auto-sine) playback registers (from vendor haptic.ko). */
++#define AW8693X_CONTCFG6_REG			0x1d
++#define AW8693X_CONTCFG7_REG			0x1e
++#define AW8693X_CONTCFG9_REG			0x20
++
+ #define AW86927_WAVCFG1_REG			0x0a
+ #define AW86927_WAVCFG1_WAVSEQ1_MASK		GENMASK(6, 0)
+ 
+@@ -146,6 +159,7 @@
+ #define AW86927_CHIPIDH_REG			0x57
+ #define AW86927_CHIPIDL_REG			0x58
+ #define AW86927_CHIPID				0x9270
++#define AW86937_CHIPID				0x9370
+ #define AW86938_CHIPID				0x9380
+ 
+ #define AW86927_TMCFG_REG			0x5b
+@@ -182,6 +196,7 @@ enum aw86927_work_mode {
+ 
+ enum aw86927_model {
+ 	AW86927,
++	AW86937,
+ 	AW86938,
+ };
+ 
+@@ -193,7 +208,9 @@ struct aw86927_data {
+ 	struct i2c_client *client;
+ 	struct regmap *regmap;
+ 	struct gpio_desc *reset_gpio;
++	bool suspended;
+ 	u16 level;
++	u32 waveform_index;
+ };
+ 
+ static const struct regmap_config aw86927_regmap_config = {
+@@ -286,11 +303,10 @@ static int aw86927_play_mode(struct aw86927_data *haptics, u8 play_mode)
+ 		if (err)
+ 			return err;
+ 
+-		err = regmap_update_bits(haptics->regmap,
+-					 AW86927_PLAYCFG1_REG,
+-					 AW86927_PLAYCFG1_BST_MODE_MASK,
+-					 FIELD_PREP(AW86927_PLAYCFG1_BST_MODE_MASK,
+-						    AW86927_PLAYCFG1_BST_MODE_BYPASS));
++		err = regmap_update_bits(haptics->regmap, AW86927_PLAYCFG1_REG,
++					 haptics->model == AW86927 ?
++					 AW86927_PLAYCFG1_BST_MODE_MASK :
++					 AW86938_PLAYCFG1_BST_MODE_MASK, 0);
+ 		if (err)
+ 			return err;
+ 
+@@ -298,7 +314,8 @@ static int aw86927_play_mode(struct aw86927_data *haptics, u8 play_mode)
+ 					 AW86927_VBATCTRL_REG,
+ 					 AW86927_VBATCTRL_VBAT_MODE_MASK,
+ 					 FIELD_PREP(AW86927_VBATCTRL_VBAT_MODE_MASK,
+-						    AW86927_VBATCTRL_VBAT_MODE_SW));
++						    haptics->model == AW86927 ?
++						    AW86927_VBATCTRL_VBAT_MODE_SW : 1));
+ 		if (err)
+ 			return err;
+ 
+@@ -312,13 +329,26 @@ static int aw86927_stop(struct aw86927_data *haptics)
+ {
+ 	int err;
+ 
+-	err = regmap_write(haptics->regmap, AW86927_PLAYCFG4_REG, AW86927_PLAYCFG4_STOP);
++	/* AW8693x stops by issuing GO in the dedicated stop mode. */
++	if (haptics->model != AW86927) {
++		err = regmap_update_bits(haptics->regmap, AW86927_PLAYCFG3_REG,
++					 AW86927_PLAYCFG3_PLAY_MODE_MASK,
++					 AW8693X_PLAYCFG3_PLAY_MODE_STOP);
++		if (err)
++			return err;
++	}
++
++	err = regmap_write(haptics->regmap, AW86927_PLAYCFG4_REG,
++			   haptics->model == AW86927 ? AW86927_PLAYCFG4_STOP :
++			   AW86927_PLAYCFG4_GO);
+ 	if (err) {
+ 		dev_err(haptics->dev, "Failed to stop playback: %d\n", err);
+ 		return err;
+ 	}
+ 
+ 	err = aw86927_wait_enter_standby(haptics);
++	if (err && haptics->model != AW86927)
++		return err;
+ 	if (err) {
+ 		dev_err(haptics->dev, "Failed to enter standby, trying to force it\n");
+ 		err = aw86927_play_mode(haptics, AW86927_STANDBY_MODE);
+@@ -334,22 +364,25 @@ static int aw86927_haptics_play(struct input_dev *dev, void *data, struct ff_eff
+ 	struct aw86927_data *haptics = input_get_drvdata(dev);
+ 	int level;
+ 
++	if (haptics->suspended)
++		return 0;
++
+ 	level = effect->u.rumble.strong_magnitude;
+ 	if (!level)
+ 		level = effect->u.rumble.weak_magnitude;
+ 
+ 	/* If level does not change, don't restart playback */
+-	if (haptics->level == level)
++	if (READ_ONCE(haptics->level) == level)
+ 		return 0;
+ 
+-	haptics->level = level;
++	WRITE_ONCE(haptics->level, level);
+ 
+ 	schedule_work(&haptics->play_work);
+ 
+ 	return 0;
+ }
+ 
+-static int aw86927_play_sine(struct aw86927_data *haptics)
++static int aw86927_play_sine(struct aw86927_data *haptics, u16 level)
+ {
+ 	int err;
+ 
+@@ -362,16 +395,17 @@ static int aw86927_play_sine(struct aw86927_data *haptics)
+ 		return err;
+ 
+ 	err = regmap_update_bits(haptics->regmap, AW86927_PLAYCFG3_REG,
+-				 AW86927_PLAYCFG3_AUTO_BST_MASK,
+-				 FIELD_PREP(AW86927_PLAYCFG3_AUTO_BST_MASK,
+-					    AW86927_PLAYCFG3_AUTO_BST_ENABLE));
++				 haptics->model == AW86927 ?
++				 AW86927_PLAYCFG3_AUTO_BST_MASK : AW8693X_PLAYCFG3_AUTO_BST_MASK,
++				 haptics->model == AW86927 ?
++				 AW86927_PLAYCFG3_AUTO_BST_MASK : AW8693X_PLAYCFG3_AUTO_BST_MASK);
+ 	if (err)
+ 		return err;
+ 
+-	/* Set waveseq 1 to the first wave */
++	/* Loop the selected motor waveform. */
+ 	err = regmap_update_bits(haptics->regmap, AW86927_WAVCFG1_REG,
+ 				 AW86927_WAVCFG1_WAVSEQ1_MASK,
+-				 FIELD_PREP(AW86927_WAVCFG1_WAVSEQ1_MASK, 1));
++				 FIELD_PREP(AW86927_WAVCFG1_WAVSEQ1_MASK, haptics->waveform_index));
+ 	if (err)
+ 		return err;
+ 
+@@ -390,7 +424,7 @@ static int aw86927_play_sine(struct aw86927_data *haptics)
+ 	if (err)
+ 		return err;
+ 
+-	err = regmap_write(haptics->regmap, AW86927_PLAYCFG2_REG, haptics->level * 0x80 / 0xffff);
++	err = regmap_write(haptics->regmap, AW86927_PLAYCFG2_REG, level * 0x80 / 0xffff);
+ 	if (err)
+ 		return err;
+ 
+@@ -402,6 +436,61 @@ static int aw86927_play_sine(struct aw86927_data *haptics)
+ 	return 0;
+ }
+ 
++/*
++ * Vendor AW8693X continuous (auto dynamic sine) playback path, reverse
++ * engineered from Lenovo's stock haptic.ko (aw8693x_cont_config).
++ * The chip generates the drive waveform internally at f0, so no SRAM
++ * waveform needs to be streamed. Parameters match the elden device tree
++ * (haptic_hv_l/r: cont_drv1_lvl=0x7f, cont_drv1_time=0x04).
++ */
++static int aw8693x_cont_play(struct aw86927_data *haptics)
++{
++	int err;
++
++	/* PLAYCFG3[1:0] = 2 -> continuous mode; bit2 = 1 (vendor quirk). */
++	err = regmap_update_bits(haptics->regmap, AW86927_PLAYCFG3_REG,
++				 GENMASK(1, 0), 2);
++	if (err)
++		return err;
++	err = regmap_update_bits(haptics->regmap, AW86927_PLAYCFG3_REG,
++				 BIT(2), BIT(2));
++	if (err)
++		return err;
++
++	/* PLAYCFG1 bit5 = 0 (vendor BST config). */
++	err = regmap_update_bits(haptics->regmap, AW86927_PLAYCFG1_REG,
++				 BIT(5), 0);
++	if (err)
++		return err;
++
++	/* VBATCTRL bit6 = 1. */
++	err = regmap_update_bits(haptics->regmap, AW86927_VBATCTRL_REG,
++				 BIT(6), BIT(6));
++	if (err)
++		return err;
++
++	/* CONTCFG6: bit7 flag = 0, [6:0] = drive level (DT cont_drv1_lvl). */
++	err = regmap_update_bits(haptics->regmap, AW8693X_CONTCFG6_REG, BIT(7), 0);
++	if (err)
++		return err;
++	err = regmap_update_bits(haptics->regmap, AW8693X_CONTCFG6_REG,
++				 GENMASK(6, 0), 0x7f);
++	if (err)
++		return err;
++
++	/* CONTCFG7 = cont_drv1_time, CONTCFG9 = 0xff (vendor values). */
++	err = regmap_write(haptics->regmap, AW8693X_CONTCFG7_REG, 0x04);
++	if (err)
++		return err;
++	err = regmap_write(haptics->regmap, AW8693X_CONTCFG9_REG, 0xff);
++	if (err)
++		return err;
++
++	/* GO */
++	return regmap_write(haptics->regmap, AW86927_PLAYCFG4_REG,
++			    AW86927_PLAYCFG4_GO);
++}
++
+ static void aw86927_close(struct input_dev *input)
+ {
+ 	struct aw86927_data *haptics = input_get_drvdata(input);
+@@ -409,6 +498,7 @@ static void aw86927_close(struct input_dev *input)
+ 	int err;
+ 
+ 	cancel_work_sync(&haptics->play_work);
++	WRITE_ONCE(haptics->level, 0);
+ 
+ 	err = aw86927_stop(haptics);
+ 	if (err)
+@@ -420,12 +510,17 @@ static void aw86927_haptics_play_work(struct work_struct *work)
+ 	struct aw86927_data *haptics =
+ 		container_of(work, struct aw86927_data, play_work);
+ 	struct device *dev = &haptics->client->dev;
++	u16 level = READ_ONCE(haptics->level);
+ 	int err;
+ 
+-	if (haptics->level)
+-		err = aw86927_play_sine(haptics);
+-	else
++	if (level) {
++		if (haptics->model == AW86927)
++			err = aw86927_play_sine(haptics, level);
++		else
++			err = aw8693x_cont_play(haptics);
++	} else {
+ 		err = aw86927_stop(haptics);
++	}
+ 
+ 	if (err)
+ 		dev_err(dev, "Failed to execute work command: %d\n", err);
+@@ -443,10 +538,76 @@ static void aw86927_hw_reset(struct aw86927_data *haptics)
+ 	usleep_range(8000, 8500);
+ }
+ 
++static int aw8693x_haptic_init(struct aw86927_data *haptics)
++{
++	static const struct reg_sequence analog_init[] = {
++		{ 0x6f, 0x1c }, { 0x70, 0x0e }, { 0x72, 0x03 },
++		{ 0x77, 0x80 }, { 0x7d, 0x41 },
++	};
++	int err, lock_err;
++
++	/* 24 kHz RAM playback, direct gain, edge interrupt. */
++	err = regmap_update_bits(haptics->regmap, AW86927_SYSCTRL4_REG,
++				 AW86927_SYSCTRL4_WAVDAT_MODE_MASK |
++				 AW86927_SYSCTRL4_GAIN_BYPASS_MASK, 1);
++	if (err)
++		return err;
++
++	err = regmap_update_bits(haptics->regmap, AW86927_CONTCFG1_REG, BIT(7), 0);
++	if (err)
++		return err;
++	err = regmap_update_bits(haptics->regmap, AW86927_CONTCFG5_REG,
++				 AW86927_CONTCFG5_BRK_GAIN_MASK, 8);
++	if (err)
++		return err;
++	err = regmap_write(haptics->regmap, AW86927_CONTCFG10_REG, 8);
++	if (err)
++		return err;
++
++	err = regmap_update_bits(haptics->regmap, AW86927_PWMCFG1_REG,
++				 AW86927_PWMCFG1_PRC_EN_MASK, 0);
++	if (err)
++		return err;
++	err = regmap_write(haptics->regmap, AW86927_PWMCFG3_REG, 0xbf);
++	if (err)
++		return err;
++	err = regmap_write(haptics->regmap, AW86927_PWMCFG4_REG, 0x32);
++	if (err)
++		return err;
++	/* Hardware battery compensation reference: 4.2 V. */
++	err = regmap_update_bits(haptics->regmap, AW86927_DETCFG1_REG, GENMASK(6, 4), 0x30);
++	if (err)
++		return err;
++
++	err = regmap_write(haptics->regmap, AW8693X_TMCFG_REG, AW86927_TMCFG_UNLOCK);
++	if (err)
++		return err;
++	/* Keep the reset undervoltage threshold selected by the vendor. */
++	err = regmap_update_bits(haptics->regmap, 0x56, GENMASK(1, 0), 0);
++	if (!err)
++		err = regmap_multi_reg_write(haptics->regmap, analog_init, ARRAY_SIZE(analog_init));
++	lock_err = regmap_write(haptics->regmap, AW8693X_TMCFG_REG, AW86927_TMCFG_LOCK);
++	if (err || lock_err)
++		return err ?: lock_err;
++
++	/* RAM loop uses bypass with automatic boost. Limit boost to 7 V. */
++	err = regmap_update_bits(haptics->regmap, AW86938_PLAYCFG1_REG,
++				 AW86938_PLAYCFG1_BST_VOUT_VREFSET_MASK,
++				 AW86938_PLAYCFG1_BST_7000MV);
++	if (err)
++		return err;
++
++	return regmap_update_bits(haptics->regmap, AW86927_PLAYCFG3_REG,
++				  AW8693X_PLAYCFG3_AUTO_BST_MASK, 0);
++}
++
+ static int aw86927_haptic_init(struct aw86927_data *haptics)
+ {
+ 	int err;
+ 
++	if (haptics->model != AW86927)
++		return aw8693x_haptic_init(haptics);
++
+ 	err = regmap_update_bits(haptics->regmap,
+ 				 AW86927_SYSCTRL4_REG,
+ 				 AW86927_SYSCTRL4_WAVDAT_MODE_MASK,
+@@ -578,26 +739,13 @@ static int aw86927_haptic_init(struct aw86927_data *haptics)
+ 	if (err)
+ 		return err;
+ 
+-	switch (haptics->model) {
+-	case AW86927:
+-		err = regmap_update_bits(haptics->regmap,
+-					 AW86927_PLAYCFG1_REG,
+-					 AW86927_PLAYCFG1_BST_VOUT_VREFSET_MASK,
+-					 FIELD_PREP(AW86927_PLAYCFG1_BST_VOUT_VREFSET_MASK,
+-						    AW86927_PLAYCFG1_BST_8500MV));
+-		if (err)
+-			return err;
+-		break;
+-	case AW86938:
+-		err = regmap_update_bits(haptics->regmap,
+-					 AW86938_PLAYCFG1_REG,
+-					 AW86938_PLAYCFG1_BST_VOUT_VREFSET_MASK,
+-					 FIELD_PREP(AW86938_PLAYCFG1_BST_VOUT_VREFSET_MASK,
+-						    AW86938_PLAYCFG1_BST_7000MV));
+-		if (err)
+-			return err;
+-		break;
+-	}
++	err = regmap_update_bits(haptics->regmap,
++				 AW86927_PLAYCFG1_REG,
++				 AW86927_PLAYCFG1_BST_VOUT_VREFSET_MASK,
++				 FIELD_PREP(AW86927_PLAYCFG1_BST_VOUT_VREFSET_MASK,
++					    AW86927_PLAYCFG1_BST_8500MV));
++	if (err)
++		return err;
+ 
+ 	err = regmap_update_bits(haptics->regmap,
+ 				 AW86927_PLAYCFG3_REG,
+@@ -610,10 +758,100 @@ static int aw86927_haptic_init(struct aw86927_data *haptics)
+ 	return 0;
+ }
+ 
++static int aw86927_ram_load(struct aw86927_data *haptics, const char *name)
++{
++	const struct firmware *fw;
++	u8 readback[16];
++	u16 checksum = 0;
++	unsigned int base, first, start, end, i;
++	/*
++	 * AW86927 exposes a 4 KiB SRAM window (base 0x800..0x1000).
++	 * AW86937/AW86938 use the same base with a larger window; the
++	 * Lenovo Y700-Gen4 (AW86937) vendor waveform reaches 0x1ef5, so
++	 * accept up to 0x2000 for those parts instead of rejecting the
++	 * firmware outright (which broke probe with -EINVAL).
++	 */
++	unsigned int sram_end = haptics->model == AW86927 ? 0x1000 : 0x2000;
++	int err, disable_err;
++
++	err = request_firmware(&fw, name, haptics->dev);
++	if (err)
++		return err;
++
++	err = -EINVAL;
++	if (fw->size < 9 || fw->size > sram_end - AW86927_RAM_BASE_ADDR)
++		goto release;
++	for (i = 2; i < fw->size; i++)
++		checksum += fw->data[i];
++	base = get_unaligned_be16(fw->data + 2);
++	first = get_unaligned_be16(fw->data + 5);
++	if (checksum != get_unaligned_be16(fw->data) ||
++	    base < 0x800 || base + fw->size - 4 > sram_end ||
++	    first <= base || (first - base - 1) % 4 ||
++	    first >= base + fw->size - 4 ||
++	    haptics->waveform_index > (first - base - 1) / 4)
++		goto release;
++	i = 5 + (haptics->waveform_index - 1) * 4;
++	start = get_unaligned_be16(fw->data + i);
++	end = get_unaligned_be16(fw->data + i + 2);
++	if (start < first || end < start || end >= base + fw->size - 4)
++		goto release;
++
++	err = aw86927_stop(haptics);
++	if (err)
++		goto release;
++	err = regmap_update_bits(haptics->regmap, AW86927_SYSCTRL3_REG,
++				 AW86927_SYSCTRL3_EN_RAMINIT_MASK,
++				 AW86927_SYSCTRL3_EN_RAMINIT_MASK);
++	if (err)
++		goto release;
++	usleep_range(1000, 1500);
++	err = regmap_write(haptics->regmap, AW86927_BASEADDRH_REG, base >> 8);
++	if (!err)
++		err = regmap_write(haptics->regmap, AW86927_BASEADDRL_REG, base & 0xff);
++	if (!err)
++		err = regmap_write(haptics->regmap, AW86927_RAMADDRH_REG, base >> 8);
++	if (!err)
++		err = regmap_write(haptics->regmap, AW86927_RAMADDRL_REG, base & 0xff);
++	/* Keep transfers within the controller's FIFO path. */
++	for (i = 4; !err && i < fw->size; i += 16)
++		err = regmap_noinc_write(haptics->regmap, AW86927_RAMDATA_REG,
++					 fw->data + i, min_t(size_t, 16, fw->size - i));
++	/* Verify SRAM before exposing an input device. */
++	if (!err)
++		err = regmap_write(haptics->regmap, AW86927_RAMADDRH_REG, base >> 8);
++	if (!err)
++		err = regmap_write(haptics->regmap, AW86927_RAMADDRL_REG, base & 0xff);
++	for (i = 4; !err && i < fw->size; i += sizeof(readback)) {
++		size_t len = min_t(size_t, sizeof(readback), fw->size - i);
++
++		err = regmap_noinc_read(haptics->regmap, AW86927_RAMDATA_REG, readback, len);
++		if (!err && memcmp(readback, fw->data + i, len))
++			err = -EILSEQ;
++	}
++	disable_err = regmap_update_bits(haptics->regmap, AW86927_SYSCTRL3_REG,
++					 AW86927_SYSCTRL3_EN_RAMINIT_MASK, 0);
++	if (!err)
++		err = disable_err;
++release:
++	release_firmware(fw);
++	return err;
++}
++
+ static int aw86927_ram_init(struct aw86927_data *haptics)
+ {
++	const char *firmware;
+ 	int err;
+ 
++	if (device_property_present(haptics->dev, "firmware-name")) {
++		err = device_property_read_string(haptics->dev, "firmware-name", &firmware);
++		if (err)
++			return err;
++		return aw86927_ram_load(haptics, firmware);
++	}
++	if (haptics->model == AW86937 || haptics->waveform_index != 1)
++		return -EINVAL;
++
+ 	err = aw86927_wait_enter_standby(haptics);
+ 	if (err)
+ 		return err;
+@@ -624,6 +862,8 @@ static int aw86927_ram_init(struct aw86927_data *haptics)
+ 				 AW86927_SYSCTRL3_EN_RAMINIT_MASK,
+ 				 FIELD_PREP(AW86927_SYSCTRL3_EN_RAMINIT_MASK,
+ 					    AW86927_SYSCTRL3_EN_RAMINIT_ON));
++	if (err)
++		return err;
+ 
+ 	/* AW86938 wants a 1ms delay here */
+ 	usleep_range(1000, 1500);
+@@ -750,6 +990,9 @@ static int aw86927_detect(struct aw86927_data *haptics)
+ 	case AW86927_CHIPID:
+ 		haptics->model = AW86927;
+ 		break;
++	case AW86937_CHIPID:
++		haptics->model = AW86937;
++		break;
+ 	case AW86938_CHIPID:
+ 		haptics->model = AW86938;
+ 		break;
+@@ -761,9 +1004,17 @@ static int aw86927_detect(struct aw86927_data *haptics)
+ 	return 0;
+ }
+ 
++static void aw86927_reset(void *data)
++{
++	struct aw86927_data *haptics = data;
++
++	gpiod_set_value_cansleep(haptics->reset_gpio, 1);
++}
++
+ static int aw86927_probe(struct i2c_client *client)
+ {
+ 	struct aw86927_data *haptics;
++	unsigned int irq_status;
+ 	int err;
+ 
+ 	haptics = devm_kzalloc(&client->dev, sizeof(struct aw86927_data), GFP_KERNEL);
+@@ -772,6 +1023,15 @@ static int aw86927_probe(struct i2c_client *client)
+ 
+ 	haptics->dev = &client->dev;
+ 	haptics->client = client;
++	haptics->waveform_index = 1;
++	if (device_property_present(haptics->dev, "awinic,ram-waveform-index")) {
++		err = device_property_read_u32(haptics->dev, "awinic,ram-waveform-index",
++					       &haptics->waveform_index);
++		if (err)
++			return err;
++	}
++	if (!haptics->waveform_index || haptics->waveform_index > 127)
++		return -EINVAL;
+ 
+ 	i2c_set_clientdata(client, haptics);
+ 
+@@ -780,15 +1040,19 @@ static int aw86927_probe(struct i2c_client *client)
+ 		return dev_err_probe(haptics->dev, PTR_ERR(haptics->regmap),
+ 					"Failed to allocate register map\n");
+ 
+-	haptics->input_dev = devm_input_allocate_device(haptics->dev);
+-	if (!haptics->input_dev)
+-		return -ENOMEM;
+-
+ 	haptics->reset_gpio = devm_gpiod_get(haptics->dev, "reset", GPIOD_OUT_HIGH);
+ 	if (IS_ERR(haptics->reset_gpio))
+ 		return dev_err_probe(haptics->dev, PTR_ERR(haptics->reset_gpio),
+ 				     "Failed to get reset gpio\n");
+ 
++	err = devm_add_action_or_reset(haptics->dev, aw86927_reset, haptics);
++	if (err)
++		return err;
++
++	haptics->input_dev = devm_input_allocate_device(haptics->dev);
++	if (!haptics->input_dev)
++		return -ENOMEM;
++
+ 	/* Hardware reset */
+ 	aw86927_hw_reset(haptics);
+ 
+@@ -821,6 +1085,11 @@ static int aw86927_probe(struct i2c_client *client)
+ 	if (err)
+ 		return dev_err_probe(haptics->dev, err, "Failed to configure interrupt masks\n");
+ 
++	/* Clear reset-time latched status before enabling the interrupt handler. */
++	err = regmap_read(haptics->regmap, AW86927_SYSINT_REG, &irq_status);
++	if (err)
++		return dev_err_probe(haptics->dev, err, "Failed to clear interrupt status\n");
++
+ 	err = devm_request_threaded_irq(haptics->dev, client->irq, NULL,
+ 					aw86927_irq, IRQF_ONESHOT, NULL, haptics);
+ 	if (err)
+@@ -860,8 +1129,54 @@ static int aw86927_probe(struct i2c_client *client)
+ 	return 0;
+ }
+ 
++static void aw86927_shutdown(struct i2c_client *client)
++{
++	struct aw86927_data *haptics = i2c_get_clientdata(client);
++
++	disable_work_sync(&haptics->play_work);
++	aw86927_reset(haptics);
++}
++
++static int aw86927_suspend(struct device *dev)
++{
++	struct aw86927_data *haptics = dev_get_drvdata(dev);
++	int ret;
++
++	guard(mutex)(&haptics->input_dev->mutex);
++
++	/* Block requests from the memless effect timer before draining work. */
++	scoped_guard(spinlock_irq, &haptics->input_dev->event_lock) {
++		haptics->suspended = true;
++	}
++	cancel_work_sync(&haptics->play_work);
++	ret = aw86927_stop(haptics);
++
++	scoped_guard(spinlock_irq, &haptics->input_dev->event_lock) {
++		if (ret)
++			haptics->suspended = false;
++		else
++			WRITE_ONCE(haptics->level, 0);
++	}
++
++	return ret;
++}
++
++static int aw86927_resume(struct device *dev)
++{
++	struct aw86927_data *haptics = dev_get_drvdata(dev);
++
++	guard(mutex)(&haptics->input_dev->mutex);
++	guard(spinlock_irq)(&haptics->input_dev->event_lock);
++	haptics->suspended = false;
++
++	return 0;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(aw86927_pm_ops, aw86927_suspend, aw86927_resume);
++
+ static const struct of_device_id aw86927_of_id[] = {
+ 	{ .compatible = "awinic,aw86927" },
++	{ .compatible = "awinic,aw86937" },
+ 	{ /* sentinel */ }
+ };
+ 
+@@ -871,8 +1186,10 @@ static struct i2c_driver aw86927_driver = {
+ 	.driver = {
+ 		.name = "aw86927-haptics",
+ 		.of_match_table = aw86927_of_id,
++		.pm = pm_sleep_ptr(&aw86927_pm_ops),
+ 	},
+ 	.probe = aw86927_probe,
++	.shutdown = aw86927_shutdown,
+ };
+ 
+ module_i2c_driver(aw86927_driver);
+diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscreen/Kconfig
+index 9b9ae8ac3f7f..48e5200d1e3d 100644
+--- a/drivers/input/touchscreen/Kconfig
++++ b/drivers/input/touchscreen/Kconfig
+@@ -701,6 +701,19 @@ config TOUCHSCREEN_NOVATEK_NVT_TS
+ 	  To compile this driver as a module, choose M here: the
+ 	  module will be called novatek-nvt-ts.
+ 
++config TOUCHSCREEN_NOVATEK_NVT36XXX_SPI
++	tristate "Novatek NVT36xxx SPI touchscreen support"
++	depends on SPI
++	depends on DRM_PANEL
++	select FW_LOADER
++	help
++	  Say Y here if you have a Novatek NVT36xxx family touchscreen
++	  connected over SPI. The driver supports NT36536 no-flash host
++	  firmware download and high-resolution multitouch event reporting.
++
++	  To compile this driver as a module, choose M here: the module will
++	  be called novatek-nvt36xxx-spi.
++
+ config TOUCHSCREEN_IMAGIS
+ 	tristate "Imagis touchscreen support"
+ 	depends on I2C
+diff --git a/drivers/input/touchscreen/Makefile b/drivers/input/touchscreen/Makefile
+index bfd9de83389d..0bddb56aa79b 100644
+--- a/drivers/input/touchscreen/Makefile
++++ b/drivers/input/touchscreen/Makefile
+@@ -69,6 +69,7 @@ obj-$(CONFIG_TOUCHSCREEN_MMS114)	+= mms114.o
+ obj-$(CONFIG_TOUCHSCREEN_MSG2638)	+= msg2638.o
+ obj-$(CONFIG_TOUCHSCREEN_MTOUCH)	+= mtouch.o
+ obj-$(CONFIG_TOUCHSCREEN_NOVATEK_NVT_TS)	+= novatek-nvt-ts.o
++obj-$(CONFIG_TOUCHSCREEN_NOVATEK_NVT36XXX_SPI) += novatek-nvt36xxx-spi.o
+ obj-$(CONFIG_TOUCHSCREEN_HP600)		+= hp680_ts_input.o
+ obj-$(CONFIG_TOUCHSCREEN_HP7XX)		+= jornada720_ts.o
+ obj-$(CONFIG_TOUCHSCREEN_IPAQ_MICRO)	+= ipaq-micro-ts.o
+diff --git a/drivers/input/touchscreen/novatek-nvt36xxx-spi.c b/drivers/input/touchscreen/novatek-nvt36xxx-spi.c
+new file mode 100644
+index 000000000000..3f0092e7da7f
+--- /dev/null
++++ b/drivers/input/touchscreen/novatek-nvt36xxx-spi.c
+@@ -0,0 +1,926 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * Minimal SPI input driver for Novatek NVT36xxx touch controllers.
++ *
++ * The event packet format and SPI framing are based on the Novatek NVT36xxx
++ * Android driver. NT36536 no-flash firmware upload uses the memory map and
++ * auto-copy mode in the shipped Lenovo driver, and Lenovo-provided firmware.
++ */
++
++#include <linux/delay.h>
++#include <linux/firmware.h>
++#include <linux/input.h>
++#include <linux/input/mt.h>
++#include <linux/input/touchscreen.h>
++#include <linux/interrupt.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/pinctrl/consumer.h>
++#include <linux/property.h>
++#include <linux/spi/spi.h>
++#include <linux/unaligned.h>
++
++#include <drm/drm_panel.h>
++
++#define NVT_POINT_DATA_LEN	108
++#define NVT_POINT_CHECKSUM_LEN	65
++#define NVT_MAX_TOUCHES		10
++#define NVT_TOUCH_RECORD_LEN	6
++
++#define NVT_TOUCH_ENTER		1
++#define NVT_TOUCH_MOVING	2
++
++#define NVT_FW_XFER_LEN		15360
++#define NVT_FW_MAX_PARTITIONS	32
++#define NVT_FW_END_FLAG_LEN	3
++#define NVT_EXPECTED_PID	0x6097
++
++/* Shipped NT36536 profile: trim 15,*,*,23,65,03; three-byte CRC lengths. */
++#define NVT_EVENT_BUF_ADDR	0x130900
++#define NVT_EVENT_RESET_COMPLETE 0x60
++#define NVT_EVENT_FWINFO	0x78
++#define NVT_EVENT_HOST_CMD	0x50
++#define NVT_RESET_STATE_INIT	0xa0
++#define NVT_RESET_STATE_MAX	0xaf
++
++#define NVT_ENG_RST_ADDR		0x7fff80
++#define NVT_CHIP_VER_TRIM_ADDR	0x1fb104
++#define NVT_SWRST_N8_ADDR	0x1fb43e
++#define NVT_BOOT_RDY_ADDR	0x1fb50d
++#define NVT_TX_AUTO_COPY_EN	0x1fc825
++#define NVT_ENB_CASC_ADDR	0x1fb12c
++#define NVT_SPI_DMA_TX_INFO	0x1fc814
++#define NVT_ILM_LENGTH_ADDR	0x1fcc34
++#define NVT_DLM_LENGTH_ADDR	0x1fcc44
++#define NVT_ILM_DES_ADDR	0x1fcc30
++#define NVT_DLM_DES_ADDR	0x1fcc40
++#define NVT_G_ILM_CHECKSUM_ADDR	0x1fcc38
++#define NVT_G_DLM_CHECKSUM_ADDR	0x1fcc48
++
++struct nvt36xxx_partition {
++	u32 bin_addr;
++	u32 sram_addr;
++	u32 size;
++	u32 crc;
++};
++
++struct nvt36xxx {
++	struct spi_device *spi;
++	struct input_dev *input;
++	struct touchscreen_properties prop;
++	const char *firmware_name;
++	/* Serializes SPI transfers and the shared transfer buffers. */
++	struct mutex lock;
++	/* Serializes panel power transitions against input open/close. */
++	struct mutex state_lock;
++	struct drm_panel_follower panel_follower;
++	struct work_struct firmware_work;
++	bool firmware_loaded;
++	bool chip_identified;
++	bool is_cascade;
++	bool input_open;
++	bool irq_enabled;
++	int firmware_error;
++	u8 *fwbuf;
++	/* Separate allocations keep streaming DMA buffers off shared cache lines. */
++	u8 *tx;
++	u8 *rx;
++	u8 point_data[NVT_POINT_DATA_LEN + 1];
++};
++
++static int nvt36xxx_spi_read(struct nvt36xxx *nvt, u8 *buf, size_t len)
++{
++	struct spi_transfer xfer = {
++		.tx_buf = nvt->tx,
++		.rx_buf = nvt->rx,
++		.len = len + 1,
++	};
++	int error;
++
++	if (len < 2 || len > NVT_POINT_DATA_LEN + 1)
++		return -EINVAL;
++
++	guard(mutex)(&nvt->lock);
++
++	memset(nvt->tx, 0, len + 1);
++	memset(nvt->rx, 0, len + 1);
++	memcpy(nvt->tx, buf, len);
++	nvt->tx[0] &= 0x7f;
++
++	/* Match Lenovo's single full-duplex transfer with one dummy byte. */
++	error = spi_sync_transfer(nvt->spi, &xfer, 1);
++	if (error)
++		return error;
++
++	memcpy(buf + 1, nvt->rx + 2, len - 1);
++	return 0;
++}
++
++static int nvt36xxx_spi_write(struct nvt36xxx *nvt, const u8 *buf,
++			      size_t len)
++{
++	int error;
++
++	if (!len || len > NVT_FW_XFER_LEN + 1)
++		return -EINVAL;
++
++	guard(mutex)(&nvt->lock);
++
++	memcpy(nvt->fwbuf, buf, len);
++	nvt->fwbuf[0] |= BIT(7);
++	error = spi_write(nvt->spi, nvt->fwbuf, len);
++
++	return error;
++}
++
++static int nvt36xxx_spi_write_chunk(struct nvt36xxx *nvt, u8 addr,
++				    const u8 *data, size_t len)
++{
++	if (!len || len > NVT_FW_XFER_LEN)
++		return -EINVAL;
++
++	guard(mutex)(&nvt->lock);
++
++	nvt->fwbuf[0] = addr | BIT(7);
++	memcpy(nvt->fwbuf + 1, data, len);
++
++	return spi_write(nvt->spi, nvt->fwbuf, len + 1);
++}
++
++static int nvt36xxx_set_page(struct nvt36xxx *nvt, u32 addr)
++{
++	u8 buf[] = {
++		0xff,
++		(addr >> 15) & 0xff,
++		(addr >> 7) & 0xff,
++	};
++
++	return nvt36xxx_spi_write(nvt, buf, sizeof(buf));
++}
++
++static int nvt36xxx_write_addr(struct nvt36xxx *nvt, u32 addr, u8 value)
++{
++	u8 buf[] = { addr & 0x7f, value };
++	int error;
++
++	error = nvt36xxx_set_page(nvt, addr);
++	if (error)
++		return error;
++
++	return nvt36xxx_spi_write(nvt, buf, sizeof(buf));
++}
++
++static int nvt36xxx_read_addr(struct nvt36xxx *nvt, u32 addr, u8 *value)
++{
++	u8 buf[] = { addr & 0x7f, 0 };
++	int error;
++
++	error = nvt36xxx_set_page(nvt, addr);
++	if (error)
++		return error;
++
++	error = nvt36xxx_spi_read(nvt, buf, sizeof(buf));
++	if (!error)
++		*value = buf[1];
++
++	return error;
++}
++
++static int nvt36xxx_log_trim_id(struct nvt36xxx *nvt, u32 addr)
++{
++	u8 buf[7] = { addr & 0x7f };
++	int error;
++
++	error = nvt36xxx_set_page(nvt, addr);
++	if (error)
++		return error;
++
++	error = nvt36xxx_spi_write(nvt, buf, sizeof(buf));
++	if (error)
++		return error;
++
++	buf[0] = addr & 0x7f;
++	error = nvt36xxx_spi_read(nvt, buf, sizeof(buf));
++	if (error)
++		return error;
++
++	dev_info(&nvt->spi->dev,
++		 "trim ID %02x %02x %02x %02x %02x %02x\n",
++		 buf[1], buf[2], buf[3], buf[4], buf[5], buf[6]);
++	/* Match the first stock table entry for the observed NT36536 silicon. */
++	if (buf[1] != 0x15 || buf[4] != 0x23 ||
++	    buf[5] != 0x65 || buf[6] != 0x03)
++		return -ENODEV;
++
++	return 0;
++}
++
++static int nvt36xxx_bootloader_reset(struct nvt36xxx *nvt)
++{
++	int error;
++
++	error = nvt36xxx_write_addr(nvt, NVT_SWRST_N8_ADDR, 0x69);
++	if (error)
++		return error;
++	usleep_range(5000, 5500);
++
++	return 0;
++}
++
++static int nvt36xxx_identify(struct nvt36xxx *nvt)
++{
++	u8 value;
++	int error;
++
++	dev_info(&nvt->spi->dev, "NT36536 identification: engineering reset\n");
++	error = nvt36xxx_write_addr(nvt, NVT_ENG_RST_ADDR, 0x5a);
++	if (error)
++		return error;
++	usleep_range(1000, 1500);
++	/* Stock probe waits another 10 ms before its first bootloader reset. */
++	usleep_range(10000, 11000);
++
++	error = nvt36xxx_bootloader_reset(nvt);
++	if (error)
++		return error;
++	error = nvt36xxx_log_trim_id(nvt, NVT_CHIP_VER_TRIM_ADDR);
++	if (error)
++		return error;
++
++	error = nvt36xxx_read_addr(nvt, NVT_ENB_CASC_ADDR, &value);
++	if (error)
++		return error;
++	nvt->is_cascade = !(value & BIT(0));
++	dev_info(&nvt->spi->dev, "NT36536 hardware cascade=%u strap=%02x\n",
++		 nvt->is_cascade, value);
++	return 0;
++}
++
++static int nvt36xxx_add_partition(const struct firmware *fw,
++				  struct nvt36xxx_partition *partitions,
++				  unsigned int *num_partitions,
++				  u32 bin_addr, u32 sram_addr,
++				  u32 size, u32 crc)
++{
++	struct nvt36xxx_partition *partition;
++
++	if (!size)
++		return 0;
++	if (*num_partitions >= NVT_FW_MAX_PARTITIONS)
++		return -E2BIG;
++	if (bin_addr >= fw->size || size >= fw->size - bin_addr)
++		return -EINVAL;
++	if (sram_addr > 0x7fffff || size > 0x7fffff - sram_addr)
++		return -EINVAL;
++
++	partition = &partitions[(*num_partitions)++];
++	partition->bin_addr = bin_addr;
++	partition->sram_addr = sram_addr;
++	partition->size = size;
++	partition->crc = crc;
++
++	return 0;
++}
++
++static int nvt36xxx_parse_firmware(const struct firmware *fw,
++				   struct nvt36xxx_partition *partitions,
++				   unsigned int *num_partitions,
++				   bool *cascade)
++{
++	const u8 *data = fw->data;
++	u32 header_end, limit, pos;
++	u32 bin_addr, sram_addr, size, crc;
++	unsigned int i;
++	int error;
++
++	if (fw->size < 4096 ||
++	    memcmp(data + fw->size - NVT_FW_END_FLAG_LEN,
++		   "NVT", NVT_FW_END_FLAG_LEN))
++		return -EINVAL;
++	if (data[fw->size - 4096] + data[fw->size - 4095] != 0xff)
++		return -EINVAL;
++
++	header_end = get_unaligned_le32(data);
++	if (header_end < 0x30 || header_end > fw->size || header_end % 16)
++		return -EINVAL;
++	/* Overlay images need a separate DLM header parser. */
++	if (data[0x28] & BIT(4))
++		return -EOPNOTSUPP;
++
++	*cascade = !!(data[0x20] & BIT(1));
++	/* This uploader does not implement the optional cascade DMA setup. */
++	if (*cascade && (data[0x29] & BIT(0)))
++		return -EOPNOTSUPP;
++	*num_partitions = 0;
++
++	/*
++	 * The ILM file offset can include more than the two cascade headers.
++	 * Stock finds the first header's end from its self-copy descriptor,
++	 * then locates the second header relative to that boundary.
++	 */
++	limit = header_end;
++	for (pos = 0x30; pos <= header_end - 0x10; pos += 0x10) {
++		if (get_unaligned_le32(data + pos + 4) &&
++		    !get_unaligned_le32(data + pos + 8)) {
++			limit = pos + 0x10;
++			break;
++		}
++	}
++	if (*cascade && limit > header_end / 2)
++		return -EINVAL;
++
++	for (i = 0; i < 2; i++) {
++		pos = i * 12;
++		bin_addr = get_unaligned_le32(data + pos);
++		sram_addr = get_unaligned_le32(data + pos + 4);
++		size = get_unaligned_le32(data + pos + 8);
++		crc = get_unaligned_le32(data + 0x18 + i * 4);
++		if (!size)
++			return -EINVAL;
++
++		error = nvt36xxx_add_partition(fw, partitions,
++					       num_partitions, bin_addr,
++					       sram_addr, size, crc);
++		if (error)
++			return error;
++	}
++
++	for (pos = 0x30; pos <= limit - 0x10; pos += 0x10) {
++		sram_addr = get_unaligned_le32(data + pos);
++		size = get_unaligned_le32(data + pos + 4);
++		bin_addr = get_unaligned_le32(data + pos + 8);
++		crc = get_unaligned_le32(data + pos + 12);
++
++		error = nvt36xxx_add_partition(fw, partitions,
++					       num_partitions, bin_addr,
++					       sram_addr, size, crc);
++		if (error)
++			return error;
++	}
++
++	if (*cascade) {
++		pos = 2 * limit - 0x10;
++		sram_addr = get_unaligned_le32(data + pos);
++		size = get_unaligned_le32(data + pos + 4);
++		bin_addr = get_unaligned_le32(data + pos + 8);
++		crc = get_unaligned_le32(data + pos + 12);
++		if (!size || bin_addr != limit)
++			return -EINVAL;
++		error = nvt36xxx_add_partition(fw, partitions, num_partitions,
++					       bin_addr, sram_addr, size, crc);
++		if (error)
++			return error;
++	}
++
++	return *num_partitions >= 2 ? 0 : -EINVAL;
++}
++
++static int nvt36xxx_write_partition(struct nvt36xxx *nvt,
++				    const struct firmware *fw,
++				    const struct nvt36xxx_partition *partition)
++{
++	size_t remaining = partition->size + 1;
++	u32 bin_addr = partition->bin_addr;
++	u32 sram_addr = partition->sram_addr;
++	int error;
++
++	while (remaining) {
++		size_t len = min_t(size_t, remaining, NVT_FW_XFER_LEN);
++
++		error = nvt36xxx_set_page(nvt, sram_addr);
++		if (error)
++			return error;
++
++		error = nvt36xxx_spi_write_chunk(nvt, sram_addr & 0x7f,
++						 fw->data + bin_addr, len);
++		if (error)
++			return error;
++
++		sram_addr += len;
++		bin_addr += len;
++		remaining -= len;
++	}
++
++	return 0;
++}
++
++static int nvt36xxx_write_le24(struct nvt36xxx *nvt, u32 addr, u32 value)
++{
++	u8 buf[] = {
++		addr & 0x7f,
++		value & 0xff,
++		(value >> 8) & 0xff,
++		(value >> 16) & 0xff,
++	};
++	int error;
++
++	error = nvt36xxx_set_page(nvt, addr);
++	if (error)
++		return error;
++
++	return nvt36xxx_spi_write(nvt, buf, sizeof(buf));
++}
++
++static int nvt36xxx_write_le32(struct nvt36xxx *nvt, u32 addr, u32 value)
++{
++	u8 buf[] = {
++		addr & 0x7f,
++		value & 0xff,
++		(value >> 8) & 0xff,
++		(value >> 16) & 0xff,
++		(value >> 24) & 0xff,
++	};
++	int error;
++
++	error = nvt36xxx_set_page(nvt, addr);
++	if (error)
++		return error;
++
++	return nvt36xxx_spi_write(nvt, buf, sizeof(buf));
++}
++
++static int nvt36xxx_set_crc_banks(struct nvt36xxx *nvt,
++				  const struct nvt36xxx_partition *partitions)
++{
++	int error;
++
++	error = nvt36xxx_write_le24(nvt, NVT_ILM_DES_ADDR,
++				    partitions[0].sram_addr);
++	if (error)
++		return error;
++	error = nvt36xxx_write_le24(nvt, NVT_ILM_LENGTH_ADDR,
++				    partitions[0].size);
++	if (error)
++		return error;
++	error = nvt36xxx_write_le32(nvt, NVT_G_ILM_CHECKSUM_ADDR,
++				    partitions[0].crc);
++	if (error)
++		return error;
++
++	error = nvt36xxx_write_le24(nvt, NVT_DLM_DES_ADDR,
++				    partitions[1].sram_addr);
++	if (error)
++		return error;
++	error = nvt36xxx_write_le24(nvt, NVT_DLM_LENGTH_ADDR,
++				    partitions[1].size);
++	if (error)
++		return error;
++
++	return nvt36xxx_write_le32(nvt, NVT_G_DLM_CHECKSUM_ADDR,
++				   partitions[1].crc);
++}
++
++static int nvt36xxx_wait_dma(struct nvt36xxx *nvt)
++{
++	u8 value;
++	int error, retry;
++
++	for (retry = 0; retry < 200; retry++) {
++		error = nvt36xxx_read_addr(nvt, NVT_TX_AUTO_COPY_EN, &value);
++		if (error)
++			return error;
++		if (!value)
++			return 0;
++		usleep_range(1000, 1500);
++	}
++
++	dev_err(&nvt->spi->dev, "NT36536 auto-copy timed out, status=%02x\n", value);
++	return -ETIMEDOUT;
++}
++
++static int nvt36xxx_wait_reset(struct nvt36xxx *nvt)
++{
++	u8 buf[] = { NVT_EVENT_RESET_COMPLETE, 0, 0, 0, 0, 0 };
++	int error, retry;
++
++	error = nvt36xxx_set_page(nvt, NVT_EVENT_BUF_ADDR);
++	if (error)
++		return error;
++
++	for (retry = 0; retry < 100; retry++) {
++		usleep_range(10000, 11000);
++		buf[0] = NVT_EVENT_RESET_COMPLETE;
++		error = nvt36xxx_spi_read(nvt, buf, sizeof(buf));
++		if (error)
++			return error;
++		if (buf[1] >= NVT_RESET_STATE_INIT &&
++		    buf[1] <= NVT_RESET_STATE_MAX)
++			return 0;
++	}
++
++	dev_err(&nvt->spi->dev,
++		"firmware reset-state timeout: %02x %02x %02x %02x %02x\n",
++		buf[1], buf[2], buf[3], buf[4], buf[5]);
++	return -ETIMEDOUT;
++}
++
++static int nvt36xxx_check_firmware_info(struct nvt36xxx *nvt)
++{
++	u8 buf[39] = { NVT_EVENT_FWINFO };
++	u16 pid;
++	int error;
++
++	error = nvt36xxx_set_page(nvt, NVT_EVENT_BUF_ADDR | NVT_EVENT_FWINFO);
++	if (error)
++		return error;
++
++	error = nvt36xxx_spi_read(nvt, buf, sizeof(buf));
++	if (error)
++		return error;
++	if (buf[1] + buf[2] != 0xff)
++		return -EIO;
++
++	pid = (buf[36] << 8) | buf[35];
++	dev_info(&nvt->spi->dev,
++		 "firmware version %02x.%02x event protocol %02x PID %04x\n",
++		 buf[1], buf[14], buf[13], pid);
++
++	return pid == NVT_EXPECTED_PID ? 0 : -ENODEV;
++}
++
++static int nvt36xxx_upload_firmware_once(struct nvt36xxx *nvt,
++					 const struct firmware *fw)
++{
++	struct nvt36xxx_partition partitions[NVT_FW_MAX_PARTITIONS] = {};
++	unsigned int num_partitions, i;
++	bool cascade;
++	u8 reset_status[] = { NVT_EVENT_RESET_COMPLETE, 0, 0, 0, 0, 0, 0 };
++	u8 crc_command[] = { NVT_EVENT_HOST_CMD, 0xae, 0 };
++	int error;
++
++	error = nvt36xxx_parse_firmware(fw, partitions, &num_partitions, &cascade);
++	if (error)
++		return error;
++
++	dev_info(&nvt->spi->dev,
++		 "host-downloading %u partitions%s\n", num_partitions,
++		 cascade ? " with cascade auto-copy" : "");
++
++	if (!nvt->chip_identified) {
++		error = nvt36xxx_identify(nvt);
++		if (error)
++			return error;
++		nvt->chip_identified = true;
++	}
++
++	/* Stock selects auto-copy from the image header, not the chip strap. */
++	/* Stock starts firmware download with a new bootloader reset. */
++	dev_info(&nvt->spi->dev, "chip identified: starting firmware download\n");
++	error = nvt36xxx_bootloader_reset(nvt);
++	if (error)
++		return error;
++
++	error = nvt36xxx_set_crc_banks(nvt, partitions);
++	if (error)
++		return error;
++
++	if (cascade) {
++		error = nvt36xxx_write_addr(nvt, NVT_TX_AUTO_COPY_EN, 0x56);
++		if (error)
++			return error;
++	}
++
++	for (i = 0; i < num_partitions; i++) {
++		error = nvt36xxx_write_partition(nvt, fw, &partitions[i]);
++		if (error)
++			return error;
++	}
++	dev_info(&nvt->spi->dev, "firmware SRAM transfer complete\n");
++
++	if (cascade) {
++		error = nvt36xxx_wait_dma(nvt);
++		if (error)
++			return error;
++		dev_info(&nvt->spi->dev, "cascade auto-copy complete\n");
++	}
++
++	/* Match the stock reset-status clear and firmware CRC command. */
++	error = nvt36xxx_set_page(nvt, NVT_EVENT_BUF_ADDR);
++	if (error)
++		return error;
++	error = nvt36xxx_spi_write(nvt, reset_status, sizeof(reset_status));
++	if (error)
++		return error;
++	error = nvt36xxx_spi_write(nvt, crc_command, sizeof(crc_command));
++	if (error)
++		return error;
++	error = nvt36xxx_write_addr(nvt, NVT_BOOT_RDY_ADDR, 1);
++	if (error)
++		return error;
++	dev_info(&nvt->spi->dev, "firmware boot-ready asserted\n");
++
++	error = nvt36xxx_wait_reset(nvt);
++	if (error)
++		return error;
++
++	return nvt36xxx_check_firmware_info(nvt);
++}
++
++static int nvt36xxx_upload_firmware(struct nvt36xxx *nvt)
++{
++	const struct firmware *fw;
++	int error;
++
++	error = request_firmware(&fw, nvt->firmware_name, &nvt->spi->dev);
++	if (error)
++		return error;
++
++	/* Leave a failed transport or firmware state for diagnosis until reset. */
++	error = nvt36xxx_upload_firmware_once(nvt, fw);
++
++	release_firmware(fw);
++	return error;
++}
++
++static bool nvt36xxx_valid_checksum(const u8 *data)
++{
++	u8 checksum = 0;
++	int i;
++
++	for (i = 0; i < NVT_POINT_CHECKSUM_LEN - 1; i++)
++		checksum += data[i + 1];
++
++	checksum = ~checksum + 1;
++	return checksum == data[NVT_POINT_CHECKSUM_LEN];
++}
++
++static irqreturn_t nvt36xxx_irq(int irq, void *dev_id)
++{
++	struct nvt36xxx *nvt = dev_id;
++	int error, i;
++
++	memset(nvt->point_data, 0, sizeof(nvt->point_data));
++	error = nvt36xxx_spi_read(nvt, nvt->point_data,
++				  sizeof(nvt->point_data));
++	if (error)
++		return IRQ_HANDLED;
++
++	if (!nvt36xxx_valid_checksum(nvt->point_data))
++		return IRQ_HANDLED;
++
++	for (i = 0; i < NVT_MAX_TOUCHES; i++) {
++		unsigned int offset = 1 + NVT_TOUCH_RECORD_LEN * i;
++		u8 status = nvt->point_data[offset] & 0x7;
++		u8 id = (nvt->point_data[offset] >> 3) - 1;
++		unsigned int x, y, width;
++
++		if (id >= NVT_MAX_TOUCHES)
++			continue;
++		if (status != NVT_TOUCH_ENTER && status != NVT_TOUCH_MOVING)
++			continue;
++
++		x = (nvt->point_data[offset + 1] << 8) |
++		    nvt->point_data[offset + 2];
++		y = (nvt->point_data[offset + 3] << 8) |
++		    nvt->point_data[offset + 4];
++		if (x > nvt->prop.max_x || y > nvt->prop.max_y)
++			continue;
++		width = nvt->point_data[offset + 5];
++		if (!width)
++			width = 1;
++
++		input_mt_slot(nvt->input, id);
++		input_mt_report_slot_state(nvt->input, MT_TOOL_FINGER, true);
++		touchscreen_report_pos(nvt->input, &nvt->prop, x, y, true);
++		input_report_abs(nvt->input, ABS_MT_TOUCH_MAJOR, width);
++		input_report_abs(nvt->input, ABS_MT_PRESSURE, 1);
++	}
++
++	input_mt_sync_frame(nvt->input);
++	input_sync(nvt->input);
++
++	return IRQ_HANDLED;
++}
++
++static int nvt36xxx_open(struct input_dev *input)
++{
++	struct nvt36xxx *nvt = input_get_drvdata(input);
++
++	guard(mutex)(&nvt->state_lock);
++
++	nvt->input_open = true;
++	if (nvt->firmware_loaded && !nvt->irq_enabled) {
++		enable_irq(nvt->spi->irq);
++		nvt->irq_enabled = true;
++	}
++
++	return 0;
++}
++
++static void nvt36xxx_close(struct input_dev *input)
++{
++	struct nvt36xxx *nvt = input_get_drvdata(input);
++
++	guard(mutex)(&nvt->state_lock);
++
++	if (nvt->irq_enabled) {
++		disable_irq(nvt->spi->irq);
++		nvt->irq_enabled = false;
++	}
++	nvt->input_open = false;
++}
++
++static void nvt36xxx_firmware_work(struct work_struct *work)
++{
++	struct nvt36xxx *nvt = container_of(work, struct nvt36xxx,
++					     firmware_work);
++	int error;
++
++	guard(mutex)(&nvt->state_lock);
++
++	if (nvt->firmware_loaded)
++		return;
++
++	error = pinctrl_pm_select_default_state(&nvt->spi->dev);
++	if (!error)
++		error = nvt36xxx_upload_firmware(nvt);
++	nvt->firmware_error = error;
++	if (error) {
++		dev_err(&nvt->spi->dev, "panel-time firmware upload failed: %d\n",
++			error);
++		return;
++	}
++
++	nvt->firmware_loaded = true;
++	if (nvt->input_open && !nvt->irq_enabled) {
++		enable_irq(nvt->spi->irq);
++		nvt->irq_enabled = true;
++	}
++}
++
++static int nvt36xxx_panel_prepared(struct drm_panel_follower *follower)
++{
++	struct nvt36xxx *nvt = container_of(follower, struct nvt36xxx,
++					     panel_follower);
++
++	dev_info(&nvt->spi->dev, "panel prepared: scheduling firmware upload\n");
++	schedule_work(&nvt->firmware_work);
++	return 0;
++}
++
++static int nvt36xxx_panel_unpreparing(struct drm_panel_follower *follower)
++{
++	struct nvt36xxx *nvt = container_of(follower, struct nvt36xxx,
++					     panel_follower);
++	int i;
++
++	cancel_work_sync(&nvt->firmware_work);
++
++	guard(mutex)(&nvt->state_lock);
++
++	if (nvt->irq_enabled) {
++		disable_irq(nvt->spi->irq);
++		nvt->irq_enabled = false;
++	}
++	for (i = 0; i < NVT_MAX_TOUCHES; i++) {
++		input_mt_slot(nvt->input, i);
++		input_mt_report_slot_state(nvt->input, MT_TOOL_FINGER, false);
++	}
++	input_mt_sync_frame(nvt->input);
++	input_sync(nvt->input);
++	nvt->firmware_loaded = false;
++	nvt->firmware_error = -EAGAIN;
++
++	return pinctrl_pm_select_sleep_state(&nvt->spi->dev);
++}
++
++static const struct drm_panel_follower_funcs nvt36xxx_panel_follower_funcs = {
++	.panel_prepared = nvt36xxx_panel_prepared,
++	.panel_unpreparing = nvt36xxx_panel_unpreparing,
++};
++
++static void nvt36xxx_cancel_firmware_work(void *data)
++{
++	struct nvt36xxx *nvt = data;
++
++	cancel_work_sync(&nvt->firmware_work);
++}
++
++static int nvt36xxx_probe(struct spi_device *spi)
++{
++	struct device *dev = &spi->dev;
++	struct nvt36xxx *nvt;
++	struct input_dev *input;
++	int error;
++
++	nvt = devm_kzalloc(dev, sizeof(*nvt), GFP_KERNEL);
++	if (!nvt)
++		return -ENOMEM;
++
++	input = devm_input_allocate_device(dev);
++	if (!input)
++		return -ENOMEM;
++
++	nvt->spi = spi;
++	nvt->input = input;
++	mutex_init(&nvt->lock);
++	mutex_init(&nvt->state_lock);
++	INIT_WORK(&nvt->firmware_work, nvt36xxx_firmware_work);
++	nvt->firmware_error = -EAGAIN;
++	spi_set_drvdata(spi, nvt);
++
++	nvt->fwbuf = devm_kmalloc(dev, NVT_FW_XFER_LEN + 1, GFP_KERNEL);
++	if (!nvt->fwbuf)
++		return -ENOMEM;
++	nvt->tx = devm_kmalloc(dev, NVT_POINT_DATA_LEN + 2, GFP_KERNEL);
++	if (!nvt->tx)
++		return -ENOMEM;
++	nvt->rx = devm_kmalloc(dev, NVT_POINT_DATA_LEN + 2, GFP_KERNEL);
++	if (!nvt->rx)
++		return -ENOMEM;
++
++	if (device_property_read_string(dev, "firmware-name",
++					&nvt->firmware_name))
++		nvt->firmware_name = "novatek_ts_csot_3k_fw.bin";
++
++	spi->mode = SPI_MODE_0;
++	spi->bits_per_word = 8;
++	/* The shipped driver sets these before spi_setup(). */
++	spi->cs_setup.value = 300;
++	spi->cs_setup.unit = SPI_DELAY_UNIT_NSECS;
++	spi->cs_hold.value = 300;
++	spi->cs_hold.unit = SPI_DELAY_UNIT_NSECS;
++	error = spi_setup(spi);
++	if (error)
++		return dev_err_probe(dev, error, "failed to configure SPI\n");
++	dev_info(dev, "stock SPI CS setup/hold delays: 300 ns\n");
++
++	input->name = "NVTCapacitiveTouchScreen";
++	input->id.bustype = BUS_SPI;
++	input->dev.parent = dev;
++	input->open = nvt36xxx_open;
++	input->close = nvt36xxx_close;
++	input_set_drvdata(input, nvt);
++
++	input_set_abs_params(input, ABS_MT_POSITION_X, 0, 19040, 0, 0);
++	input_set_abs_params(input, ABS_MT_POSITION_Y, 0, 30400, 0, 0);
++	input_set_abs_params(input, ABS_MT_TOUCH_MAJOR, 0, 255, 0, 0);
++	input_set_abs_params(input, ABS_MT_PRESSURE, 0, 1, 0, 0);
++	touchscreen_parse_properties(input, true, &nvt->prop);
++
++	error = input_mt_init_slots(input, NVT_MAX_TOUCHES,
++				    INPUT_MT_DIRECT | INPUT_MT_DROP_UNUSED);
++	if (error)
++		return error;
++
++	error = devm_request_threaded_irq(dev, spi->irq, NULL, nvt36xxx_irq,
++					  IRQF_ONESHOT | IRQF_NO_AUTOEN |
++					  IRQF_TRIGGER_FALLING,
++					  dev_name(dev), nvt);
++	if (error)
++		return dev_err_probe(dev, error, "failed to request IRQ\n");
++
++	if (drm_is_panel_follower(dev)) {
++		error = devm_add_action_or_reset(dev,
++						 nvt36xxx_cancel_firmware_work, nvt);
++		if (error)
++			return error;
++
++		nvt->panel_follower.funcs = &nvt36xxx_panel_follower_funcs;
++		error = devm_drm_panel_add_follower(dev, &nvt->panel_follower);
++		if (error)
++			return dev_err_probe(dev, error,
++					     "failed to follow display panel\n");
++
++	} else {
++		error = nvt36xxx_upload_firmware(nvt);
++		nvt->firmware_error = error;
++		if (error)
++			return dev_err_probe(dev, error, "failed to upload %s\n",
++					     nvt->firmware_name);
++		nvt->firmware_loaded = true;
++	}
++
++	error = input_register_device(input);
++	if (error)
++		return error;
++
++	dev_info(dev, "registered NVT36xxx touchscreen%s\n",
++		 drm_is_panel_follower(dev) ? " as panel follower" : "");
++	return 0;
++}
++
++static const struct of_device_id nvt36xxx_of_match[] = {
++	{ .compatible = "novatek,nt36536-ts" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, nvt36xxx_of_match);
++
++static const struct spi_device_id nvt36xxx_spi_ids[] = {
++	{ "nt36536-ts" },
++	{ }
++};
++MODULE_DEVICE_TABLE(spi, nvt36xxx_spi_ids);
++
++static struct spi_driver nvt36xxx_driver = {
++	.driver = {
++		.name = "novatek-nvt36xxx-spi",
++		.of_match_table = nvt36xxx_of_match,
++	},
++	.probe = nvt36xxx_probe,
++	.id_table = nvt36xxx_spi_ids,
++};
++module_spi_driver(nvt36xxx_driver);
++
++MODULE_DESCRIPTION("Novatek NVT36xxx SPI touchscreen driver");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/leds/flash/Kconfig b/drivers/leds/flash/Kconfig
+index 9b6dd3f1ffe8..856730ecf1ad 100644
+--- a/drivers/leds/flash/Kconfig
++++ b/drivers/leds/flash/Kconfig
+@@ -77,6 +77,7 @@ config LEDS_MT6370_FLASH
+ 
+ config LEDS_QCOM_FLASH
+ 	tristate "LED support for flash module inside Qualcomm PMIC"
++	depends on POWER_SUPPLY
+ 	depends on MFD_SPMI_PMIC || COMPILE_TEST
+ 	depends on LEDS_CLASS && OF
+ 	depends on V4L2_FLASH_LED_CLASS || !V4L2_FLASH_LED_CLASS
+diff --git a/drivers/leds/flash/leds-qcom-flash.c b/drivers/leds/flash/leds-qcom-flash.c
+index b03a6833e3e3..4a6e6996def6 100644
+--- a/drivers/leds/flash/leds-qcom-flash.c
++++ b/drivers/leds/flash/leds-qcom-flash.c
+@@ -4,6 +4,11 @@
+  */
+ 
+ #include <linux/bitfield.h>
++#include <linux/delay.h>
++#include <linux/devm-helpers.h>
++#include <linux/jiffies.h>
++#include <linux/math64.h>
++#include <linux/power_supply.h>
+ #include <linux/bits.h>
+ #include <linux/leds.h>
+ #include <linux/led-class-flash.h>
+@@ -15,7 +20,7 @@
+ 
+ /* registers definitions */
+ #define FLASH_REVISION_REG		0x00
+-#define FLASH_4CH_REVISION_V0P1		0x01
++#define FLASH_4CH_REVISION_V2P0		0x01
+ 
+ #define FLASH_TYPE_REG			0x04
+ #define FLASH_TYPE_VAL			0x18
+@@ -75,16 +80,21 @@
+ #define FLASH_TIMEOUT_STEP_US		10000
+ 
+ #define UA_PER_MA			1000
++#define FLASH_LMH_CURRENT_UA		1000000
++#define FLASH_BATTERY_CURRENT_MAX_UA	4500000
++#define FLASH_LED_VOLTAGE_MV		3900
++#define FLASH_CONVERTER_EFFICIENCY	900
+ 
+ /* thermal threshold constants */
+ #define OTST_3CH_MIN_VAL		3
+ #define OTST1_4CH_MIN_VAL		0
+-#define OTST1_4CH_V0P1_MIN_VAL		3
++#define OTST1_4CH_V1P0_MIN_VAL		3
+ #define OTST2_4CH_MIN_VAL		0
+ 
+ #define OTST1_MAX_CURRENT_MA		1000
+ #define OTST2_MAX_CURRENT_MA		500
+ #define OTST3_MAX_CURRENT_MA		200
++#define OTST1_4CH_MAX_CURRENT_MA		200
+ 
+ enum hw_type {
+ 	QCOM_MVFLASH_3CH,
+@@ -115,6 +125,7 @@ enum {
+ 	REG_THERM_THRSH2,
+ 	REG_THERM_THRSH3,
+ 	REG_TORCH_CLAMP,
++	REG_MITIGATION_SW,
+ 	REG_MAX_COUNT,
+ };
+ 
+@@ -163,17 +174,22 @@ static const struct reg_field mvflash_4ch_regs[REG_MAX_COUNT] = {
+ 	[REG_THERM_THRSH1]	= REG_FIELD(0x7a, 0, 2),
+ 	[REG_THERM_THRSH2]	= REG_FIELD(0x78, 0, 2),
+ 	[REG_TORCH_CLAMP]	= REG_FIELD(0xed, 0, 6),
++	[REG_MITIGATION_SW]	= REG_FIELD(0x65, 0, 0),
+ };
+ 
+ struct qcom_flash_data {
+-	struct v4l2_flash	**v4l2_flash;
++	struct power_supply	*battery;
++	u32			battery_current_limit_ua;
++	u32			battery_voltage_min_uv;
++	u32			strobe_current_ua;
++	int			lmh_enabled;
+ 	struct regmap_field     *r_fields[REG_MAX_COUNT];
+ 	struct mutex		lock;
+ 	enum hw_type		hw_type;
+-	u32			total_ma;
+-	u8			leds_count;
++	u32			total_ua;
+ 	u8			max_channels;
+ 	u8			chan_en_bits;
++	u8			used_channels;
+ 	u8			revision;
+ 	u8			torch_clamp;
+ };
+@@ -181,63 +197,181 @@ struct qcom_flash_data {
+ struct qcom_flash_led {
+ 	struct qcom_flash_data		*flash_data;
+ 	struct led_classdev_flash	flash;
+-	u32				max_flash_current_ma;
+-	u32				max_torch_current_ma;
++	struct delayed_work		timeout_work;
++	unsigned long			strobe_deadline;
++	enum led_mode			mode;
++	bool				timer_armed;
++	u32				max_flash_current_ua;
++	u32				max_torch_current_ua;
+ 	u32				max_timeout_ms;
+-	u32				flash_current_ma;
++	u32				flash_current_ua;
+ 	u32				flash_timeout_ms;
+-	u32				current_in_use_ma;
++	u32				current_in_use_ua;
+ 	u8				*chan_id;
+ 	u8				chan_count;
+ 	bool				enabled;
+ };
+ 
++struct qcom_flash_supply_match {
++	struct fwnode_handle *fwnode;
++	struct power_supply *battery;
++};
++
++static int qcom_flash_match_battery(struct power_supply *psy, void *data)
++{
++	struct qcom_flash_supply_match *match = data;
++
++	/* Some firmware nodes expose battery, USB and wireless supplies together. */
++	if (psy->desc->type != POWER_SUPPLY_TYPE_BATTERY || !psy->dev.parent ||
++	    dev_fwnode(psy->dev.parent) != match->fwnode)
++		return 0;
++	if (match->battery)
++		return -EINVAL;
++
++	match->battery = power_supply_get_by_name(psy->desc->name);
++	return match->battery ? 0 : -EPROBE_DEFER;
++}
++
++static void qcom_flash_put_battery(void *data)
++{
++	power_supply_put(data);
++}
++
++static int qcom_flash_get_battery(struct device *dev, struct qcom_flash_data *flash_data)
++{
++	struct qcom_flash_supply_match match = {};
++	int rc;
++
++	if (!device_property_present(dev, "power-supplies"))
++		return 0;
++
++	rc = device_property_read_u32(dev, "qcom,battery-current-limit-microamp",
++				      &flash_data->battery_current_limit_ua);
++	if (rc)
++		return rc;
++	if (!flash_data->battery_current_limit_ua ||
++	    flash_data->battery_current_limit_ua > FLASH_BATTERY_CURRENT_MAX_UA)
++		return -EINVAL;
++
++	rc = device_property_read_u32(dev, "qcom,battery-voltage-min-microvolt",
++				      &flash_data->battery_voltage_min_uv);
++	if (rc)
++		return rc;
++	if (!flash_data->battery_voltage_min_uv)
++		return -EINVAL;
++
++	match.fwnode = fwnode_find_reference(dev_fwnode(dev), "power-supplies", 0);
++	if (IS_ERR(match.fwnode))
++		return PTR_ERR(match.fwnode);
++
++	rc = power_supply_for_each_psy(&match, qcom_flash_match_battery);
++	fwnode_handle_put(match.fwnode);
++	if (rc) {
++		if (match.battery)
++			power_supply_put(match.battery);
++		return rc;
++	}
++	if (!match.battery)
++		return -EPROBE_DEFER;
++
++	flash_data->battery = match.battery;
++	return devm_add_action_or_reset(dev, qcom_flash_put_battery, match.battery);
++}
++
++static int get_battery_flash_current(struct qcom_flash_data *flash_data, u32 *current_ua)
++{
++	union power_supply_propval resistance, ocv, battery_current;
++	s64 safe_ua, discharge_ua, voltage_uv, power_uw, available_ua;
++	int rc;
++
++	if (!flash_data->battery)
++		return 0;
++
++	rc = power_supply_get_property(flash_data->battery, POWER_SUPPLY_PROP_INTERNAL_RESISTANCE,
++				       &resistance);
++	if (rc)
++		return rc;
++	rc = power_supply_get_property(flash_data->battery, POWER_SUPPLY_PROP_VOLTAGE_OCV, &ocv);
++	if (rc)
++		return rc;
++	rc = power_supply_get_property(flash_data->battery, POWER_SUPPLY_PROP_CURRENT_NOW,
++				       &battery_current);
++	if (rc)
++		return rc;
++	if (resistance.intval <= 0 || ocv.intval <= 0)
++		return -ENODATA;
++
++	voltage_uv = (s64)ocv.intval - flash_data->battery_voltage_min_uv;
++	if (voltage_uv <= 0) {
++		*current_ua = 0;
++		return 0;
++	}
++	safe_ua = min_t(s64, flash_data->battery_current_limit_ua,
++			div_s64(voltage_uv * 1000000, resistance.intval));
++	/* Charging power can disappear when USB is disconnected; do not budget it. */
++	discharge_ua = max_t(s64, 0, -(s64)battery_current.intval);
++	if (discharge_ua >= safe_ua) {
++		*current_ua = 0;
++		return 0;
++	}
++
++	voltage_uv = (s64)ocv.intval - div_s64(safe_ua * resistance.intval, 1000000);
++	power_uw = div_s64(voltage_uv * (safe_ua - discharge_ua), 1000000);
++	/* 3.5 V LED drop + 400 mV headroom, with 90% converter efficiency. */
++	available_ua = div_s64(power_uw * FLASH_CONVERTER_EFFICIENCY, FLASH_LED_VOLTAGE_MV);
++	*current_ua = min_t(s64, *current_ua, available_ua);
++	return 0;
++}
++
++static int set_flash_mitigation(struct qcom_flash_data *flash_data)
++{
++	bool enable = flash_data->strobe_current_ua >= FLASH_LMH_CURRENT_UA;
++	int rc;
++
++	if (flash_data->hw_type != QCOM_MVFLASH_4CH || enable == flash_data->lmh_enabled)
++		return 0;
++
++	rc = regmap_field_write(flash_data->r_fields[REG_MITIGATION_SW], enable);
++	if (rc) {
++		/* The write may have reached the PMIC despite the transport error. */
++		flash_data->lmh_enabled = -1;
++		return rc;
++	}
++	flash_data->lmh_enabled = enable;
++	if (enable)
++		usleep_range(500, 600);
++
++	return 0;
++}
++
+ static int set_flash_module_en(struct qcom_flash_led *led, bool en)
+ {
+ 	struct qcom_flash_data *flash_data = led->flash_data;
+-	u8 led_mask = 0, enable;
++	u8 led_mask = 0, chan_en;
+ 	int i, rc;
+ 
+ 	for (i = 0; i < led->chan_count; i++)
+ 		led_mask |= BIT(led->chan_id[i]);
+ 
+-	mutex_lock(&flash_data->lock);
++	chan_en = flash_data->chan_en_bits;
+ 	if (en)
+-		flash_data->chan_en_bits |= led_mask;
++		chan_en |= led_mask;
+ 	else
+-		flash_data->chan_en_bits &= ~led_mask;
++		chan_en &= ~led_mask;
+ 
+-	enable = !!flash_data->chan_en_bits;
+-	rc = regmap_field_write(flash_data->r_fields[REG_MODULE_EN], enable);
+-	if (rc)
+-		dev_err(led->flash.led_cdev.dev, "write module_en failed, rc=%d\n", rc);
+-	mutex_unlock(&flash_data->lock);
++	rc = regmap_field_write(flash_data->r_fields[REG_MODULE_EN], !!chan_en);
++	if (!rc)
++		flash_data->chan_en_bits = chan_en;
+ 
+ 	return rc;
+ }
+ 
+-static int update_allowed_flash_current(struct qcom_flash_led *led, u32 *current_ma, bool strobe)
++static int get_allowed_flash_current(struct qcom_flash_led *led, u32 *current_ua)
+ {
+ 	struct qcom_flash_data *flash_data = led->flash_data;
+-	u32 therm_ma, avail_ma, thrsh[3], min_thrsh, sts;
+-	int rc = 0;
+-
+-	mutex_lock(&flash_data->lock);
+-	/*
+-	 * Put previously allocated current into allowed budget in either of these two cases:
+-	 * 1) LED is disabled;
+-	 * 2) LED is enabled repeatedly
+-	 */
+-	if (!strobe || led->current_in_use_ma != 0) {
+-		if (flash_data->total_ma >= led->current_in_use_ma)
+-			flash_data->total_ma -= led->current_in_use_ma;
+-		else
+-			flash_data->total_ma = 0;
+-
+-		led->current_in_use_ma = 0;
+-		if (!strobe)
+-			goto unlock;
+-	}
++	u32 therm_ma, avail_ua, thrsh[3], min_thrsh, sts;
++	int count = flash_data->hw_type == QCOM_MVFLASH_3CH ? 3 : 2;
++	int rc, ret, i;
+ 
+ 	/*
+ 	 * Cache the default thermal threshold settings, and set them to the lowest levels before
+@@ -248,26 +382,26 @@ static int update_allowed_flash_current(struct qcom_flash_led *led, u32 *current
+ 	 */
+ 	rc = regmap_field_read(flash_data->r_fields[REG_THERM_THRSH1], &thrsh[0]);
+ 	if (rc < 0)
+-		goto unlock;
++		return rc;
+ 
+ 	rc = regmap_field_read(flash_data->r_fields[REG_THERM_THRSH2], &thrsh[1]);
+ 	if (rc < 0)
+-		goto unlock;
++		return rc;
+ 
+ 	if (flash_data->hw_type == QCOM_MVFLASH_3CH) {
+ 		rc = regmap_field_read(flash_data->r_fields[REG_THERM_THRSH3], &thrsh[2]);
+ 		if (rc < 0)
+-			goto unlock;
++			return rc;
+ 	}
+ 
+ 	min_thrsh = OTST_3CH_MIN_VAL;
+ 	if (flash_data->hw_type == QCOM_MVFLASH_4CH)
+-		min_thrsh = (flash_data->revision == FLASH_4CH_REVISION_V0P1) ?
+-			OTST1_4CH_V0P1_MIN_VAL : OTST1_4CH_MIN_VAL;
++		min_thrsh = (flash_data->revision == FLASH_4CH_REVISION_V2P0) ?
++			OTST1_4CH_MIN_VAL : OTST1_4CH_V1P0_MIN_VAL;
+ 
+ 	rc = regmap_field_write(flash_data->r_fields[REG_THERM_THRSH1], min_thrsh);
+ 	if (rc < 0)
+-		goto unlock;
++		goto restore;
+ 
+ 	if (flash_data->hw_type == QCOM_MVFLASH_4CH)
+ 		min_thrsh = OTST2_4CH_MIN_VAL;
+@@ -300,44 +434,33 @@ static int update_allowed_flash_current(struct qcom_flash_led *led, u32 *current
+ 		else if (sts & FLASH_STS_3CH_OTST1)
+ 			therm_ma = OTST1_MAX_CURRENT_MA;
+ 	} else {
+-		if (sts & FLASH_STS_4CH_OTST2)
++		if (sts & FLASH_STS_4CH_OTST1)
++			therm_ma = OTST1_4CH_MAX_CURRENT_MA;
++		else if (sts & FLASH_STS_4CH_OTST2)
+ 			therm_ma = OTST2_MAX_CURRENT_MA;
+-		else if (sts & FLASH_STS_4CH_OTST1)
+-			therm_ma = OTST1_MAX_CURRENT_MA;
+ 	}
+ 
+-	/* Calculate the allowed flash current for the request */
+-	if (therm_ma <= flash_data->total_ma)
+-		avail_ma = 0;
+-	else
+-		avail_ma = therm_ma - flash_data->total_ma;
+-
+-	*current_ma = min_t(u32, *current_ma, avail_ma);
+-	led->current_in_use_ma = *current_ma;
+-	flash_data->total_ma += led->current_in_use_ma;
+-
+-	dev_dbg(led->flash.led_cdev.dev, "allowed flash current: %dmA, total current: %dmA\n",
+-					led->current_in_use_ma, flash_data->total_ma);
+-
+ restore:
+-	/* Restore to default thermal threshold settings */
+-	rc = regmap_field_write(flash_data->r_fields[REG_THERM_THRSH1], thrsh[0]);
+-	if (rc < 0)
+-		goto unlock;
+-
+-	rc = regmap_field_write(flash_data->r_fields[REG_THERM_THRSH2], thrsh[1]);
+-	if (rc < 0)
+-		goto unlock;
++	/* Try all restores, preserving the first error. Never enable on a failed check. */
++	for (i = 0; i < count; i++) {
++		ret = regmap_field_write(flash_data->r_fields[REG_THERM_THRSH1 + i], thrsh[i]);
++		if (!rc)
++			rc = ret;
++	}
++	if (rc)
++		return rc;
+ 
+-	if (flash_data->hw_type == QCOM_MVFLASH_3CH)
+-		rc = regmap_field_write(flash_data->r_fields[REG_THERM_THRSH3], thrsh[2]);
++	avail_ua = therm_ma * UA_PER_MA;
++	if (avail_ua <= flash_data->total_ua)
++		avail_ua = 0;
++	else
++		avail_ua -= flash_data->total_ua;
+ 
+-unlock:
+-	mutex_unlock(&flash_data->lock);
+-	return rc;
++	*current_ua = min(*current_ua, avail_ua);
++	return 0;
+ }
+ 
+-static int set_flash_current(struct qcom_flash_led *led, u32 current_ma, enum led_mode mode)
++static int set_flash_current(struct qcom_flash_led *led, u32 current_ua, enum led_mode mode)
+ {
+ 	struct qcom_flash_data *flash_data = led->flash_data;
+ 	u32 itarg_ua, ires_ua;
+@@ -348,14 +471,11 @@ static int set_flash_current(struct qcom_flash_led *led, u32 current_ma, enum le
+ 	 * Split the current across the channels and set the
+ 	 * IRESOLUTION and ITARGET registers accordingly.
+ 	 */
+-	itarg_ua = (current_ma * UA_PER_MA) / led->chan_count + 1;
++	itarg_ua = current_ua / led->chan_count;
+ 	ires_ua = (mode == FLASH_MODE) ? FLASH_IRES_UA : TORCH_IRES_UA;
+ 
+ 	for (i = 0; i < led->chan_count; i++) {
+-		u8 itarget = 0;
+-
+-		if (itarg_ua > ires_ua)
+-			itarget = itarg_ua / ires_ua - 1;
++		u8 itarget = itarg_ua / ires_ua - 1;
+ 
+ 		chan_id = led->chan_id[i];
+ 
+@@ -397,11 +517,12 @@ static int set_flash_timeout(struct qcom_flash_led *led, u32 timeout_ms)
+ 	for (i = 0; i < led->chan_count; i++) {
+ 		chan_id = led->chan_id[i];
+ 
+-		timer = timeout_ms / FLASH_TIMER_STEP_MS;
+-		timer = clamp_t(u8, timer, 0, FLASH_TIMER_VAL_MASK);
+-
+-		if (timeout_ms)
++		timer = 0;
++		if (timeout_ms) {
++			timer = clamp_t(u32, timeout_ms / FLASH_TIMER_STEP_MS,
++					1, FLASH_TIMER_VAL_MASK + 1) - 1;
+ 			timer |= FLASH_TIMER_EN_BIT;
++		}
+ 
+ 		rc = regmap_fields_write(flash_data->r_fields[REG_CHAN_TIMER], chan_id, timer);
+ 		if (rc)
+@@ -417,9 +538,12 @@ static int set_flash_strobe(struct qcom_flash_led *led, enum led_strobe strobe,
+ 	u8 strobe_sel, chan_en, chan_id, chan_mask = 0;
+ 	int rc, i;
+ 
+-	/* Set SW strobe config for all channels connected to the LED */
++	/* Configure the strobe only when enabling; disabling must clear channels first. */
+ 	for (i = 0; i < led->chan_count; i++) {
+ 		chan_id = led->chan_id[i];
++		chan_mask |= BIT(chan_id);
++		if (!state)
++			continue;
+ 
+ 		if (strobe == SW_STROBE)
+ 			strobe_sel = FIELD_PREP(FLASH_STROBE_HW_SW_SEL_BIT, SW_STROBE_VAL);
+@@ -434,8 +558,6 @@ static int set_flash_strobe(struct qcom_flash_led *led, enum led_strobe strobe,
+ 				flash_data->r_fields[REG_CHAN_STROBE], chan_id, strobe_sel);
+ 		if (rc)
+ 			return rc;
+-
+-		chan_mask |= BIT(chan_id);
+ 	}
+ 
+ 	/* Enable/disable flash channels */
+@@ -448,6 +570,128 @@ static int set_flash_strobe(struct qcom_flash_led *led, enum led_strobe strobe,
+ 	return 0;
+ }
+ 
++/* The caller holds flash_data->lock across each complete hardware transition. */
++static int qcom_flash_disable(struct qcom_flash_led *led)
++{
++	struct qcom_flash_data *flash_data = led->flash_data;
++	int rc, ret;
++
++	led->timer_armed = false;
++	cancel_delayed_work(&led->timeout_work);
++	rc = set_flash_strobe(led, SW_STROBE, false);
++	if (rc)
++		return rc;
++
++	flash_data->total_ua -= led->current_in_use_ua;
++	if (led->mode == FLASH_MODE)
++		flash_data->strobe_current_ua -= led->current_in_use_ua;
++	led->current_in_use_ua = 0;
++	rc = set_flash_module_en(led, false);
++	ret = set_flash_mitigation(flash_data);
++	return rc ? rc : ret;
++}
++
++static void qcom_flash_timeout_work(struct work_struct *work)
++{
++	struct qcom_flash_led *led = container_of(to_delayed_work(work),
++						struct qcom_flash_led, timeout_work);
++	int rc;
++
++	mutex_lock(&led->flash_data->lock);
++	if (!led->timer_armed)
++		goto unlock;
++	/* An old timeout may have started running while a new strobe held the lock. */
++	if (time_before(jiffies, led->strobe_deadline)) {
++		mod_delayed_work(system_dfl_wq, &led->timeout_work, led->strobe_deadline - jiffies);
++		goto unlock;
++	}
++
++	rc = qcom_flash_disable(led);
++	if (rc)
++		dev_err(led->flash.led_cdev.dev, "flash timeout cleanup failed: %d\n", rc);
++unlock:
++	mutex_unlock(&led->flash_data->lock);
++}
++
++static int qcom_flash_apply(struct qcom_flash_led *led, u32 current_ua,
++			    enum led_mode mode, enum led_strobe strobe, bool enable)
++{
++	struct qcom_flash_data *flash_data = led->flash_data;
++	u32 step_ua = led->chan_count * (mode == FLASH_MODE ? FLASH_IRES_UA : TORCH_IRES_UA);
++	int rc, ret;
++
++	mutex_lock(&flash_data->lock);
++	rc = qcom_flash_disable(led);
++	if (rc || !enable)
++		goto unlock;
++
++	if (mode == FLASH_MODE)
++		current_ua = led->flash_current_ua;
++
++	rc = get_allowed_flash_current(led, &current_ua);
++	if (rc)
++		goto unlock;
++	rc = get_battery_flash_current(flash_data, &current_ua);
++	if (rc)
++		goto unlock;
++
++	current_ua = rounddown(current_ua, step_ua);
++	if (!current_ua) {
++		rc = -EBUSY;
++		goto unlock;
++	}
++
++	led->mode = mode;
++	led->current_in_use_ua = current_ua;
++	flash_data->total_ua += current_ua;
++	if (mode == FLASH_MODE)
++		flash_data->strobe_current_ua += current_ua;
++	rc = set_flash_current(led, current_ua, mode);
++	if (rc)
++		goto disable;
++
++	rc = set_flash_timeout(led, mode == FLASH_MODE ? led->flash_timeout_ms : 0);
++	if (rc)
++		goto disable;
++
++	rc = set_flash_mitigation(flash_data);
++	if (rc)
++		goto disable;
++	rc = set_flash_module_en(led, true);
++	if (rc)
++		goto disable;
++
++	rc = set_flash_strobe(led, strobe, true);
++	if (!rc) {
++		if (mode == FLASH_MODE && strobe == SW_STROBE) {
++			led->timer_armed = true;
++			led->strobe_deadline = jiffies + msecs_to_jiffies(led->flash_timeout_ms);
++			mod_delayed_work(system_dfl_wq, &led->timeout_work,
++					 msecs_to_jiffies(led->flash_timeout_ms));
++		}
++		goto unlock;
++	}
++
++disable:
++	ret = qcom_flash_disable(led);
++	if (ret)
++		dev_err(led->flash.led_cdev.dev, "flash disable failed: %d\n", ret);
++unlock:
++	mutex_unlock(&flash_data->lock);
++	return rc;
++}
++
++static u32 qcom_flash_torch_current(struct qcom_flash_led *led, enum led_brightness brightness)
++{
++	u32 step_ua = TORCH_IRES_UA * led->chan_count;
++	u32 current_ua = brightness * led->max_torch_current_ua / LED_FULL;
++
++	if (!brightness)
++		return 0;
++
++	return max(step_ua, rounddown(current_ua, step_ua));
++}
++
+ static inline struct qcom_flash_led *flcdev_to_qcom_fled(struct led_classdev_flash *flcdev)
+ {
+ 	return container_of(flcdev, struct qcom_flash_led, flash);
+@@ -457,7 +701,9 @@ static int qcom_flash_brightness_set(struct led_classdev_flash *fled_cdev, u32 b
+ {
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+ 
+-	led->flash_current_ma = min_t(u32, led->max_flash_current_ma, brightness / UA_PER_MA);
++	mutex_lock(&led->flash_data->lock);
++	led->flash_current_ua = min(brightness, led->max_flash_current_ua);
++	mutex_unlock(&led->flash_data->lock);
+ 	return 0;
+ }
+ 
+@@ -465,43 +711,26 @@ static int qcom_flash_timeout_set(struct led_classdev_flash *fled_cdev, u32 time
+ {
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+ 
++	mutex_lock(&led->flash_data->lock);
+ 	led->flash_timeout_ms = timeout / USEC_PER_MSEC;
++	mutex_unlock(&led->flash_data->lock);
+ 	return 0;
+ }
+ 
+ static int qcom_flash_strobe_set(struct led_classdev_flash *fled_cdev, bool state)
+ {
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+-	int rc;
+ 
+-	rc = set_flash_strobe(led, SW_STROBE, false);
+-	if (rc)
+-		return rc;
+-
+-	rc = update_allowed_flash_current(led, &led->flash_current_ma, state);
+-	if (rc < 0)
+-		return rc;
+-
+-	rc = set_flash_current(led, led->flash_current_ma, FLASH_MODE);
+-	if (rc)
+-		return rc;
+-
+-	rc = set_flash_timeout(led, led->flash_timeout_ms);
+-	if (rc)
+-		return rc;
+-
+-	rc = set_flash_module_en(led, state);
+-	if (rc)
+-		return rc;
+-
+-	return set_flash_strobe(led, SW_STROBE, state);
++	return qcom_flash_apply(led, 0, FLASH_MODE, SW_STROBE, state);
+ }
+ 
+ static int qcom_flash_strobe_get(struct led_classdev_flash *fled_cdev, bool *state)
+ {
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+ 
++	mutex_lock(&led->flash_data->lock);
+ 	*state = led->enabled;
++	mutex_unlock(&led->flash_data->lock);
+ 	return 0;
+ }
+ 
+@@ -586,36 +815,9 @@ static int qcom_flash_led_brightness_set(struct led_classdev *led_cdev,
+ {
+ 	struct led_classdev_flash *fled_cdev = lcdev_to_flcdev(led_cdev);
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+-	u32 current_ma = brightness * led->max_torch_current_ma / LED_FULL;
+-	bool enable = !!brightness;
+-	int rc;
+ 
+-	rc = set_flash_strobe(led, SW_STROBE, false);
+-	if (rc)
+-		return rc;
+-
+-	rc = set_flash_module_en(led, false);
+-	if (rc)
+-		return rc;
+-
+-	rc = update_allowed_flash_current(led, &current_ma, enable);
+-	if (rc < 0)
+-		return rc;
+-
+-	rc = set_flash_current(led, current_ma, TORCH_MODE);
+-	if (rc)
+-		return rc;
+-
+-	/* Disable flash timeout for torch LED */
+-	rc = set_flash_timeout(led, 0);
+-	if (rc)
+-		return rc;
+-
+-	rc = set_flash_module_en(led, enable);
+-	if (rc)
+-		return rc;
+-
+-	return set_flash_strobe(led, SW_STROBE, enable);
++	return qcom_flash_apply(led, qcom_flash_torch_current(led, brightness),
++				TORCH_MODE, SW_STROBE, !!brightness);
+ }
+ 
+ static const struct led_flash_ops qcom_flash_ops = {
+@@ -627,20 +829,16 @@ static const struct led_flash_ops qcom_flash_ops = {
+ };
+ 
+ #if IS_ENABLED(CONFIG_V4L2_FLASH_LED_CLASS)
+-static int qcom_flash_external_strobe_set(struct v4l2_flash *v4l2_flash, bool enable)
++static void qcom_flash_v4l2_release(void *data)
+ {
+-	struct led_classdev_flash *fled_cdev = v4l2_flash->fled_cdev;
+-	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+-	int rc;
++	v4l2_flash_release(data);
++}
+ 
+-	rc = set_flash_module_en(led, enable);
+-	if (rc)
+-		return rc;
++static int qcom_flash_external_strobe_set(struct v4l2_flash *v4l2_flash, bool enable)
++{
++	struct qcom_flash_led *led = flcdev_to_qcom_fled(v4l2_flash->fled_cdev);
+ 
+-	if (enable)
+-		return set_flash_strobe(led, HW_STROBE, true);
+-	else
+-		return set_flash_strobe(led, SW_STROBE, false);
++	return qcom_flash_apply(led, 0, FLASH_MODE, HW_STROBE, enable);
+ }
+ 
+ static enum led_brightness
+@@ -648,13 +846,9 @@ qcom_flash_intensity_to_led_brightness(struct v4l2_flash *v4l2_flash, s32 intens
+ {
+ 	struct led_classdev_flash *fled_cdev = v4l2_flash->fled_cdev;
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+-	u32 current_ma = intensity / UA_PER_MA;
+-
+-	current_ma = min_t(u32, current_ma, led->max_torch_current_ma);
+-	if (!current_ma)
+-		return LED_OFF;
++	u32 current_ua = min_t(u32, intensity, led->max_torch_current_ua);
+ 
+-	return (current_ma * LED_FULL) / led->max_torch_current_ma;
++	return DIV_ROUND_UP(current_ua * LED_FULL, led->max_torch_current_ua);
+ }
+ 
+ static s32 qcom_flash_brightness_to_led_intensity(struct v4l2_flash *v4l2_flash,
+@@ -663,7 +857,7 @@ static s32 qcom_flash_brightness_to_led_intensity(struct v4l2_flash *v4l2_flash,
+ 	struct led_classdev_flash *fled_cdev = v4l2_flash->fled_cdev;
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+ 
+-	return (brightness * led->max_torch_current_ma * UA_PER_MA) / LED_FULL;
++	return qcom_flash_torch_current(led, brightness);
+ }
+ 
+ static const struct v4l2_flash_ops qcom_v4l2_flash_ops = {
+@@ -675,7 +869,6 @@ static const struct v4l2_flash_ops qcom_v4l2_flash_ops = {
+ static int
+ qcom_flash_v4l2_init(struct device *dev, struct qcom_flash_led *led, struct fwnode_handle *fwnode)
+ {
+-	struct qcom_flash_data *flash_data = led->flash_data;
+ 	struct v4l2_flash_config v4l2_cfg = { 0 };
+ 	struct led_flash_setting *intensity = &v4l2_cfg.intensity;
+ 	struct v4l2_flash *v4l2_flash;
+@@ -684,7 +877,7 @@ qcom_flash_v4l2_init(struct device *dev, struct qcom_flash_led *led, struct fwno
+ 		return 0;
+ 
+ 	intensity->min = intensity->step = TORCH_IRES_UA * led->chan_count;
+-	intensity->max = led->max_torch_current_ma * UA_PER_MA;
++	intensity->max = led->max_torch_current_ua;
+ 	intensity->val = min_t(u32, intensity->max, TORCH_CURRENT_DEFAULT_UA);
+ 
+ 	strscpy(v4l2_cfg.dev_name, led->flash.led_cdev.dev->kobj.name,
+@@ -701,8 +894,7 @@ qcom_flash_v4l2_init(struct device *dev, struct qcom_flash_led *led, struct fwno
+ 	if (IS_ERR(v4l2_flash))
+ 		return PTR_ERR(v4l2_flash);
+ 
+-	flash_data->v4l2_flash[flash_data->leds_count] = v4l2_flash;
+-	return 0;
++	return devm_add_action_or_reset(dev, qcom_flash_v4l2_release, v4l2_flash);
+ }
+ # else
+ static int
+@@ -756,6 +948,9 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 
+ 		/* Make chan_id indexing from 0 */
+ 		led->chan_id[i] = channels[i] - 1;
++		if (flash_data->used_channels & BIT(led->chan_id[i]))
++			return dev_err_probe(dev, -EINVAL, "Duplicate LED source\n");
++		flash_data->used_channels |= BIT(led->chan_id[i]);
+ 	}
+ 
+ 	rc = fwnode_property_read_u32(node, "led-max-microamp", &current_ua);
+@@ -764,13 +959,11 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 		return rc;
+ 	}
+ 
+-	if (current_ua == 0) {
+-		dev_err(dev, "led-max-microamp shouldn't be 0\n");
+-		return -EINVAL;
+-	}
+-
+ 	current_ua = min_t(u32, current_ua, TORCH_CURRENT_MAX_UA * led->chan_count);
+-	led->max_torch_current_ma = current_ua / UA_PER_MA;
++	current_ua = rounddown(current_ua, TORCH_IRES_UA * led->chan_count);
++	if (!current_ua)
++		return -EINVAL;
++	led->max_torch_current_ua = current_ua;
+ 
+ 	torch_clamp = (current_ua / led->chan_count) / TORCH_IRES_UA;
+ 	if (torch_clamp != 0)
+@@ -790,6 +983,9 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 
+ 		current_ua = min_t(u32, current_ua, FLASH_CURRENT_MAX_UA * led->chan_count);
+ 		current_ua = min_t(u32, current_ua, FLASH_TOTAL_CURRENT_MAX_UA);
++		current_ua = rounddown(current_ua, FLASH_IRES_UA * led->chan_count);
++		if (!current_ua)
++			return -EINVAL;
+ 
+ 		/* Initialize flash class LED device brightness settings */
+ 		brightness = &flash->brightness;
+@@ -797,8 +993,8 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 		brightness->max = current_ua;
+ 		brightness->val = min_t(u32, current_ua, FLASH_CURRENT_DEFAULT_UA);
+ 
+-		led->max_flash_current_ma = current_ua / UA_PER_MA;
+-		led->flash_current_ma = brightness->val / UA_PER_MA;
++		led->max_flash_current_ua = current_ua;
++		led->flash_current_ua = brightness->val;
+ 
+ 		rc = fwnode_property_read_u32(node, "flash-max-timeout-us", &timeout_us);
+ 		if (rc < 0) {
+@@ -808,6 +1004,9 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 		}
+ 
+ 		timeout_us = min_t(u32, timeout_us, FLASH_TIMEOUT_MAX_US);
++		timeout_us = rounddown(timeout_us, FLASH_TIMEOUT_STEP_US);
++		if (!timeout_us)
++			return -EINVAL;
+ 
+ 		/* Initialize flash class LED device timeout settings */
+ 		timeout = &flash->timeout;
+@@ -819,6 +1018,11 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 		flash->ops = &qcom_flash_ops;
+ 	}
+ 
++	rc = devm_delayed_work_autocancel(dev, &led->timeout_work, qcom_flash_timeout_work);
++	if (rc)
++		return rc;
++
++	flash->led_cdev.flags |= LED_CORE_SUSPENDRESUME;
+ 	flash->led_cdev.brightness_set_blocking = qcom_flash_led_brightness_set;
+ 
+ 	init_data.fwnode = node;
+@@ -922,8 +1126,26 @@ static int qcom_flash_led_probe(struct platform_device *pdev)
+ 	}
+ 	devm_kfree(dev, regs); /* devm_regmap_field_bulk_alloc() makes copies */
+ 
+-	platform_set_drvdata(pdev, flash_data);
+-	mutex_init(&flash_data->lock);
++	rc = qcom_flash_get_battery(dev, flash_data);
++	if (rc)
++		return dev_err_probe(dev, rc, "Failed to get flash battery supply\n");
++
++	rc = devm_mutex_init(dev, &flash_data->lock);
++	if (rc)
++		return rc;
++
++	/* Do not inherit armed channels from firmware when enabling the module. */
++	rc = regmap_field_write(flash_data->r_fields[REG_CHAN_EN], 0);
++	if (rc)
++		return rc;
++	rc = regmap_field_write(flash_data->r_fields[REG_MODULE_EN], 0);
++	if (rc)
++		return rc;
++	if (flash_data->hw_type == QCOM_MVFLASH_4CH) {
++		rc = regmap_field_write(flash_data->r_fields[REG_MITIGATION_SW], 0);
++		if (rc)
++			return rc;
++	}
+ 
+ 	count = device_get_child_node_count(dev);
+ 	if (count == 0 || count > flash_data->max_channels) {
+@@ -931,41 +1153,18 @@ static int qcom_flash_led_probe(struct platform_device *pdev)
+ 		return -EINVAL;
+ 	}
+ 
+-	flash_data->v4l2_flash = devm_kcalloc(dev, count,
+-			sizeof(*flash_data->v4l2_flash), GFP_KERNEL);
+-	if (!flash_data->v4l2_flash)
+-		return -ENOMEM;
+-
+ 	device_for_each_child_node_scoped(dev, child) {
+ 		led = devm_kzalloc(dev, sizeof(*led), GFP_KERNEL);
+-		if (!led) {
+-			rc = -ENOMEM;
+-			goto release;
+-		}
++		if (!led)
++			return -ENOMEM;
+ 
+ 		led->flash_data = flash_data;
+ 		rc = qcom_flash_register_led_device(dev, child, led);
+ 		if (rc < 0)
+-			goto release;
+-
+-		flash_data->leds_count++;
++			return rc;
+ 	}
+ 
+ 	return regmap_field_write(flash_data->r_fields[REG_TORCH_CLAMP], flash_data->torch_clamp);
+-release:
+-	while (flash_data->v4l2_flash[flash_data->leds_count] && flash_data->leds_count)
+-		v4l2_flash_release(flash_data->v4l2_flash[flash_data->leds_count--]);
+-	return rc;
+-}
+-
+-static void qcom_flash_led_remove(struct platform_device *pdev)
+-{
+-	struct qcom_flash_data *flash_data = platform_get_drvdata(pdev);
+-
+-	while (flash_data->v4l2_flash[flash_data->leds_count] && flash_data->leds_count)
+-		v4l2_flash_release(flash_data->v4l2_flash[flash_data->leds_count--]);
+-
+-	mutex_destroy(&flash_data->lock);
+ }
+ 
+ static const struct of_device_id qcom_flash_led_match_table[] = {
+@@ -980,7 +1179,6 @@ static struct platform_driver qcom_flash_led_driver = {
+ 		.of_match_table = qcom_flash_led_match_table,
+ 	},
+ 	.probe = qcom_flash_led_probe,
+-	.remove = qcom_flash_led_remove,
+ };
+ 
+ module_platform_driver(qcom_flash_led_driver);
+diff --git a/drivers/video/backlight/aw99706.c b/drivers/video/backlight/aw99706.c
+index c4a66b59ecf1..32b27580e78c 100644
+--- a/drivers/video/backlight/aw99706.c
++++ b/drivers/video/backlight/aw99706.c
+@@ -389,6 +389,12 @@ static int aw99706_probe(struct i2c_client *client)
+ 		return dev_err_probe(dev, PTR_ERR(aw->regmap),
+ 				     "Failed to init regmap\n");
+ 
++	aw->hwen_gpio = devm_gpiod_get(aw->dev, "enable", GPIOD_OUT_HIGH);
++	if (IS_ERR(aw->hwen_gpio))
++		return dev_err_probe(dev, PTR_ERR(aw->hwen_gpio),
++				     "Failed to get enable gpio\n");
++	usleep_range(1000, 2000);
++
+ 	ret = aw99706_chip_id_read(aw);
+ 	if (ret != AW99706_ID)
+ 		return dev_err_probe(dev, -ENODEV,
+@@ -396,11 +402,6 @@ static int aw99706_probe(struct i2c_client *client)
+ 
+ 	aw99706_dt_parse(aw, &props);
+ 
+-	aw->hwen_gpio = devm_gpiod_get(aw->dev, "enable", GPIOD_OUT_LOW);
+-	if (IS_ERR(aw->hwen_gpio))
+-		return dev_err_probe(dev, PTR_ERR(aw->hwen_gpio),
+-				     "Failed to get enable gpio\n");
+-
+ 	ret = aw99706_hw_init(aw);
+ 	if (ret < 0)
+ 		return dev_err_probe(dev, ret,

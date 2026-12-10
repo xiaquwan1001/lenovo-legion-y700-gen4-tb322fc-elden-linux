@@ -1,0 +1,5 @@
+linux-@KVER@-@KVENDOR@ (7.3.8-1) unstable; urgency=medium
+
+  * Initial 7.3 release for @KVENDOR@ (Lenovo Legion Y700 4th gen, codename elden)
+
+ -- Xuqianhui <xuqianhui@debian.org>  Wed, 10 Dec 2026 12:00:00 +0800

@@ -1,0 +1,2036 @@
+From: Xuqianhui <xuqianhui@debian.org>
+Date: Wed, 10 Dec 2026 12:00:00 +0800
+Subject: [PATCH 0010] clk/phy/pci/power/regulator/iommu/firmware: sm8750 platform updates
+
+Imported from the elden kernel tree (SM8750 / Lenovo Legion Y700 4th gen),
+rebased on 7.3.8; see debian/README.sm8750-linux for patch provenance.
+---
+ drivers/clk/clk.c                          |  69 ++-
+ drivers/clk/qcom/dispcc-sm8750.c           |   4 +-
+ drivers/clk/qcom/gcc-sm8750.c              |   3 +
+ drivers/clk/qcom/gdsc.c                    |  19 +
+ drivers/clk/qcom/gdsc.h                    |   2 +
+ drivers/firmware/psci/psci.c               |  43 ++
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c |  49 ++
+ drivers/iommu/arm/arm-smmu/arm-smmu.c      |  81 +++-
+ drivers/iommu/arm/arm-smmu/arm-smmu.h      |   1 +
+ drivers/pci/controller/dwc/pcie-qcom.c     |   4 +
+ drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.c   |   5 +
+ drivers/phy/phy-nxp-ptn3222.c              |  68 +++
+ drivers/phy/qualcomm/phy-qcom-qmp-pcie.c   |  18 +
+ drivers/pmdomain/qcom/rpmhpd.c             |   8 +
+ drivers/power/sequencing/Kconfig           |   1 +
+ drivers/power/sequencing/pwrseq-qcom-wcn.c | 698 ++++++++++++++++++++++++++++-
+ drivers/power/supply/qcom_battmgr.c        | 115 ++++-
+ drivers/regulator/Kconfig                  |  11 +
+ drivers/regulator/Makefile                 |   1 +
+ drivers/regulator/wl2868c-regulator.c      | 140 ++++++
+ include/linux/pwrseq/qcom_wcn.h            |  36 ++
+ 21 files changed, 1359 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index d045e8d3222b..913055910396 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -115,6 +115,7 @@ struct clk_parent_map {
+  *
+  */
+ struct clk_core {
++	bool orphan_reparent_failed;
+ 	const char		*name;
+ 	const struct clk_ops	*ops;
+ 	struct clk_hw		*hw;
+@@ -3937,6 +3938,55 @@ static inline void clk_debug_unregister(struct clk_core *core)
+ }
+ #endif
+ 
++static int clk_core_reparent_orphan_nolock(struct clk_core *orphan,
++					   struct clk_core *parent)
++{
++	bool parent_ops_enabled = false;
++	bool parent_migration_enabled = false;
++	bool core_migration_enabled = false;
++	unsigned long flags;
++	int ret;
++
++	if (orphan->flags & CLK_OPS_PARENT_ENABLE) {
++		ret = clk_core_prepare_enable(parent);
++		if (ret)
++			return ret;
++		parent_ops_enabled = true;
++	}
++
++	if (orphan->prepare_count) {
++		ret = clk_core_prepare_enable(parent);
++		if (ret)
++			goto err_disable_ops_parent;
++		parent_migration_enabled = true;
++
++		ret = clk_core_enable_lock(orphan);
++		if (ret)
++			goto err_disable_migration_parent;
++		core_migration_enabled = true;
++	}
++
++	flags = clk_enable_lock();
++	clk_reparent(orphan, parent);
++	clk_enable_unlock(flags);
++
++	if (core_migration_enabled)
++		clk_core_disable_lock(orphan);
++	if (parent_ops_enabled)
++		clk_core_disable_unprepare(parent);
++
++	/* Keep the migration reference on the new parent. */
++	return 0;
++
++err_disable_migration_parent:
++	if (parent_migration_enabled)
++		clk_core_disable_unprepare(parent);
++err_disable_ops_parent:
++	if (parent_ops_enabled)
++		clk_core_disable_unprepare(parent);
++	return ret;
++}
++
+ static void clk_core_reparent_orphans_nolock(void)
+ {
+ 	struct clk_core *orphan;
+@@ -3950,15 +4000,24 @@ static void clk_core_reparent_orphans_nolock(void)
+ 		struct clk_core *parent = __clk_init_parent(orphan);
+ 
+ 		/*
+-		 * We need to use __clk_set_parent_before() and _after() to
+-		 * properly migrate any prepare/enable count of the orphan
++		 * We need to migrate any prepare/enable count of the orphan
+ 		 * clock. This is important for CLK_IS_CRITICAL clocks, which
+ 		 * are enabled during init but might not have a parent yet.
+ 		 */
+ 		if (parent) {
+-			/* update the clk tree topology */
+-			__clk_set_parent_before(orphan, parent);
+-			__clk_set_parent_after(orphan, parent, NULL);
++			int ret;
++
++			if (orphan->orphan_reparent_failed)
++				continue;
++
++			ret = clk_core_reparent_orphan_nolock(orphan, parent);
++			if (ret) {
++				orphan->orphan_reparent_failed = true;
++				pr_err_ratelimited("%s: orphan reparent failed: %d\n",
++						   orphan->name, ret);
++				continue;
++			}
++
+ 			__clk_recalc_accuracies(orphan);
+ 			__clk_recalc_rates(orphan, true, 0);
+ 
+diff --git a/drivers/clk/qcom/dispcc-sm8750.c b/drivers/clk/qcom/dispcc-sm8750.c
+index 18e86b80e581..e1d9534c0eba 100644
+--- a/drivers/clk/qcom/dispcc-sm8750.c
++++ b/drivers/clk/qcom/dispcc-sm8750.c
+@@ -1759,7 +1759,7 @@ static struct gdsc mdss_gdsc = {
+ 		.name = "mdss_gdsc",
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+-	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE,
++	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE | HW_CTRL_SKIP_DIS,
+ };
+ 
+ static struct gdsc mdss_int2_gdsc = {
+@@ -1771,7 +1771,7 @@ static struct gdsc mdss_int2_gdsc = {
+ 		.name = "mdss_int2_gdsc",
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+-	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE,
++	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE | HW_CTRL_SKIP_DIS,
+ };
+ 
+ static struct clk_regmap *disp_cc_sm8750_clocks[] = {
+diff --git a/drivers/clk/qcom/gcc-sm8750.c b/drivers/clk/qcom/gcc-sm8750.c
+index 6cfe90122268..045595d1cd94 100644
+--- a/drivers/clk/qcom/gcc-sm8750.c
++++ b/drivers/clk/qcom/gcc-sm8750.c
+@@ -2889,6 +2889,7 @@ static struct gdsc gcc_pcie_0_gdsc = {
+ 	.collapse_mask = BIT(0),
+ 	.pd = {
+ 		.name = "gcc_pcie_0_gdsc",
++		.flags = GENPD_FLAG_ACTIVE_WAKEUP,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+@@ -2903,6 +2904,7 @@ static struct gdsc gcc_pcie_0_phy_gdsc = {
+ 	.collapse_mask = BIT(2),
+ 	.pd = {
+ 		.name = "gcc_pcie_0_phy_gdsc",
++		.flags = GENPD_FLAG_ACTIVE_WAKEUP,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+@@ -3189,6 +3191,7 @@ static const struct regmap_config gcc_sm8750_regmap_config = {
+ };
+ 
+ static const struct qcom_cc_desc gcc_sm8750_desc = {
++	.use_rpm = true,
+ 	.config = &gcc_sm8750_regmap_config,
+ 	.clks = gcc_sm8750_clocks,
+ 	.num_clks = ARRAY_SIZE(gcc_sm8750_clocks),
+diff --git a/drivers/clk/qcom/gdsc.c b/drivers/clk/qcom/gdsc.c
+index b99d70149af3..499e5a348c07 100644
+--- a/drivers/clk/qcom/gdsc.c
++++ b/drivers/clk/qcom/gdsc.c
+@@ -147,6 +147,7 @@ static int gdsc_update_collapse_bit(struct gdsc *sc, bool val)
+ static int gdsc_toggle_logic(struct gdsc *sc, enum gdsc_status status,
+ 		bool wait)
+ {
++	u32 val;
+ 	int ret;
+ 
+ 	if (status == GDSC_ON && sc->rsupply) {
+@@ -161,6 +162,14 @@ static int gdsc_toggle_logic(struct gdsc *sc, enum gdsc_status status,
+ 			goto err_disable_supply;
+ 	}
+ 
++	if (status == GDSC_ON && sc->flags & HW_CTRL_SKIP_DIS) {
++		ret = regmap_read(sc->regmap, sc->gdscr, &val);
++		if (ret)
++			goto err_disable_icc;
++		if (val & HW_CONTROL_MASK)
++			return 0;
++	}
++
+ 	ret = gdsc_update_collapse_bit(sc, status == GDSC_OFF);
+ 
+ 	/* If disabling votable gdscs, don't poll on status */
+@@ -205,6 +214,9 @@ static int gdsc_toggle_logic(struct gdsc *sc, enum gdsc_status status,
+ 
+ 	return ret;
+ 
++err_disable_icc:
++	if (status == GDSC_ON)
++		icc_set_bw(sc->icc_path, 0, 0);
+ err_disable_supply:
+ 	if (status == GDSC_ON && sc->rsupply)
+ 		regulator_disable(sc->rsupply);
+@@ -350,6 +362,13 @@ static int gdsc_disable(struct generic_pm_domain *domain)
+ 
+ 	/* Turn off HW trigger mode if supported */
+ 	if (sc->flags & HW_CTRL) {
++		if (sc->flags & HW_CTRL_SKIP_DIS) {
++			ret = icc_set_bw(sc->icc_path, 0, 0);
++			if (ret)
++				return ret;
++			return sc->rsupply ? regulator_disable(sc->rsupply) : 0;
++		}
++
+ 		ret = gdsc_hwctrl(sc, false);
+ 		if (ret < 0)
+ 			return ret;
+diff --git a/drivers/clk/qcom/gdsc.h b/drivers/clk/qcom/gdsc.h
+index 2f9665b664e6..6e7f0a65fbce 100644
+--- a/drivers/clk/qcom/gdsc.h
++++ b/drivers/clk/qcom/gdsc.h
+@@ -69,6 +69,8 @@ struct gdsc {
+ #define RETAIN_FF_ENABLE	BIT(7)
+ #define NO_RET_PERIPH	BIT(8)
+ #define HW_CTRL_TRIGGER	BIT(9)
++/* Leave power gating to hardware when the software vote is released. */
++#define HW_CTRL_SKIP_DIS	BIT(10)
+ 	struct reset_controller_dev	*rcdev;
+ 	unsigned int			*resets;
+ 	unsigned int			reset_count;
+diff --git a/drivers/firmware/psci/psci.c b/drivers/firmware/psci/psci.c
+index e73bae6cb23a..7fa6b89aa4c3 100644
+--- a/drivers/firmware/psci/psci.c
++++ b/drivers/firmware/psci/psci.c
+@@ -18,6 +18,7 @@
+ #include <linux/psci.h>
+ #include <linux/reboot.h>
+ #include <linux/slab.h>
++#include <linux/string.h>
+ #include <linux/suspend.h>
+ 
+ #include <uapi/linux/psci.h>
+@@ -306,9 +307,51 @@ static int get_set_conduit_method(const struct device_node *np)
+ 	return 0;
+ }
+ 
++/*
++ * SM8750 (Lenovo "elden" TB322FC) reboot-mode -> PSCI SYSTEM_RESET2 vendor resets.
++ *
++ * Upstream drives this through the psci-reboot-mode driver plus a 13-patch
++ * reboot-mode/MFD series that is not merged as of v7.2.  This is a minimal
++ * device-side hook so that `reboot bootloader` / `reboot edl` reach firmware.
++ * reset_type/cookie values match the upstream sm8750 DT
++ * ([PATCH v22] arm64: dts: qcom: sm8750: add reboot-mode support).
++ *
++ * If the SMC returns (firmware rejected or ignored the vendor reset) we fall
++ * through to the normal reboot path, so an unsupported type cannot wedge boot.
++ */
++#define PSCI_ELDEN_RESET_TYPE_EDL		0x80000000
++#define PSCI_ELDEN_RESET_TYPE_BOOTLOADER	0x80010001
++
++static void psci_elden_try_vendor_reset(const char *cmd)
++{
++	u32 reset_type, cookie;
++
++	if (!cmd)
++		return;
++
++	if (!strcmp(cmd, "edl")) {
++		reset_type = PSCI_ELDEN_RESET_TYPE_EDL;
++		cookie = 0x1;
++	} else if (!strcmp(cmd, "bootloader")) {
++		reset_type = PSCI_ELDEN_RESET_TYPE_BOOTLOADER;
++		cookie = 0x2;
++	} else {
++		return;
++	}
++
++	pr_info("psci: SYSTEM_RESET2 vendor reset_type=0x%08x cookie=0x%x (cmd=%s)\n",
++		reset_type, cookie, cmd);
++	invoke_psci_fn(PSCI_FN_NATIVE(1_1, SYSTEM_RESET2), reset_type,
++		       cookie, 0);
++	/* Only reached if firmware did not reset the SoC. */
++}
++
+ static int psci_sys_reset(struct notifier_block *nb, unsigned long action,
+ 			  void *data)
+ {
++	if (psci_system_reset2_supported)
++		psci_elden_try_vendor_reset(data);
++
+ 	if ((reboot_mode == REBOOT_WARM || reboot_mode == REBOOT_SOFT) &&
+ 	    psci_system_reset2_supported) {
+ 		/*
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+index 795e8ec7e8fa..d141f6576a3b 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+@@ -454,6 +454,8 @@ static int qcom_smmu_cfg_probe(struct arm_smmu_device *smmu)
+ 	unsigned int last_s2cr;
+ 	u32 reg;
+ 	u32 smr;
++	bool preserve = smmu->preserve_boot_mappings;
++	bool exid = false;
+ 	int i;
+ 
+ 	/*
+@@ -486,6 +488,7 @@ static int qcom_smmu_cfg_probe(struct arm_smmu_device *smmu)
+ 	else
+ 		last_s2cr = ARM_SMMU_GR0_S2CR(smmu->num_mapping_groups - 1);
+ 
++	if (!preserve) {
+ 	/*
+ 	 * With some firmware versions writes to S2CR of type FAULT are
+ 	 * ignored, and writing BYPASS will end up written as FAULT in the
+@@ -513,10 +516,56 @@ static int qcom_smmu_cfg_probe(struct arm_smmu_device *smmu)
+ 			smmu->num_mapping_groups = 128;
+ 		}
+ 	}
++	} else {
++		reg = arm_smmu_gr0_read(smmu, ARM_SMMU_GR0_sCR0);
++		exid = reg & ARM_SMMU_sCR0_EXIDENABLE;
++		if (smmu->num_mapping_groups > 128)
++			smmu->num_mapping_groups = 128;
++	}
+ 
+ 	for (i = 0; i < smmu->num_mapping_groups; i++) {
+ 		smr = arm_smmu_gr0_read(smmu, ARM_SMMU_GR0_SMR(i));
+ 
++		if (preserve) {
++			u32 s2cr = arm_smmu_gr0_read(smmu,
++						      ARM_SMMU_GR0_S2CR(i));
++			bool valid = exid ? s2cr & ARM_SMMU_S2CR_EXIDVALID :
++					    smr & ARM_SMMU_SMR_VALID;
++			u32 decoded_smr = smr;
++			u32 type;
++			u32 cbndx;
++
++			if (!valid)
++				continue;
++			if (!exid)
++				decoded_smr &= ~ARM_SMMU_SMR_VALID;
++
++			smmu->smrs[i].id = FIELD_GET(ARM_SMMU_SMR_ID,
++						     decoded_smr);
++			smmu->smrs[i].mask = FIELD_GET(ARM_SMMU_SMR_MASK,
++						       decoded_smr);
++			/*
++			 * The generic mask-width test is intentionally skipped while
++			 * preserving live firmware mappings. Accept mask bits that the
++			 * hardware is demonstrably using in those imported mappings.
++			 */
++			smmu->smr_mask_mask |= smmu->smrs[i].mask;
++			smmu->smrs[i].valid = true;
++
++			type = FIELD_GET(ARM_SMMU_S2CR_TYPE, s2cr);
++			cbndx = FIELD_GET(ARM_SMMU_S2CR_CBNDX, s2cr);
++			smmu->s2crs[i].type = type;
++			smmu->s2crs[i].privcfg =
++				FIELD_GET(ARM_SMMU_S2CR_PRIVCFG, s2cr);
++			smmu->s2crs[i].cbndx = cbndx;
++			smmu->s2crs[i].count = 1;
++			if (type == S2CR_TYPE_TRANS &&
++			    cbndx < smmu->num_context_banks)
++				set_bit(cbndx, smmu->context_map);
++
++			continue;
++		}
++
+ 		if (FIELD_GET(ARM_SMMU_SMR_VALID, smr)) {
+ 			/* Ignore valid bit for SMR mask extraction. */
+ 			smr &= ~ARM_SMMU_SMR_VALID;
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.c b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+index 889a0966d36c..bcc4f902b50e 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+@@ -1162,6 +1162,63 @@ static void arm_smmu_master_install_s2crs(struct arm_smmu_master_cfg *cfg,
+ 	}
+ }
+ 
++static int arm_smmu_map_boot_framebuffer(struct iommu_domain *domain,
++					 struct device *dev)
++{
++	struct device_node *node;
++	struct resource res;
++	phys_addr_t base, translated, addr;
++	size_t size;
++	int ret;
++
++	/* The display is still fetching the MDSS reserved framebuffer. */
++	if (!of_device_is_compatible(dev->of_node, "qcom,sm8750-dpu"))
++		return 0;
++
++	node = of_parse_phandle(dev->parent->of_node, "memory-region", 0);
++	if (!node)
++		return 0;
++	ret = of_address_to_resource(node, 0, &res);
++	of_node_put(node);
++	if (ret)
++		return ret;
++	base = res.start;
++	size = resource_size(&res);
++	if (!size || res.end > DMA_BIT_MASK(32) ||
++	    !IS_ALIGNED(base, SZ_4K) || !IS_ALIGNED(size, SZ_4K))
++		return -EINVAL;
++
++	translated = iommu_iova_to_phys(domain, base);
++	if (translated == base) {
++		/* A pre-existing first page does not prove the whole range exists. */
++		for (addr = base; addr - base < size; addr += SZ_4K)
++			if (iommu_iova_to_phys(domain, addr) != addr)
++				return -EEXIST;
++		return 0;
++	}
++	if (translated)
++		return dev_err_probe(dev, -EEXIST,
++				     "boot framebuffer IOVA is already occupied\n");
++
++	ret = iommu_map(domain, base, base, size, IOMMU_READ, GFP_KERNEL);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "failed to map boot framebuffer before SID switch\n");
++
++	translated = iommu_iova_to_phys(domain, base);
++	dev_info(dev,
++		 "boot framebuffer mapped before SID switch: iova=%pa size=%zx translated=%pa\n",
++		 &base, size, &translated);
++	if (translated != base) {
++		size_t unmapped = iommu_unmap(domain, base, size);
++
++		WARN_ON(unmapped != size);
++		return -EFAULT;
++	}
++
++	return 0;
++}
++
+ static int arm_smmu_attach_dev(struct iommu_domain *domain, struct device *dev,
+ 			       struct iommu_domain *old)
+ {
+@@ -1202,6 +1259,10 @@ static int arm_smmu_attach_dev(struct iommu_domain *domain, struct device *dev,
+ 		goto rpm_put;
+ 	}
+ 
++	ret = arm_smmu_map_boot_framebuffer(domain, dev);
++	if (ret)
++		goto rpm_put;
++
+ 	/* Looks ok, so add the device to the domain */
+ 	arm_smmu_master_install_s2crs(cfg, S2CR_TYPE_TRANS,
+ 				      smmu_domain->cfg.cbndx, fwspec);
+@@ -2061,6 +2122,9 @@ static int arm_smmu_device_dt_probe(struct arm_smmu_device *smmu,
+ 		return -ENODEV;
+ 	}
+ 
++	smmu->preserve_boot_mappings =
++		of_property_read_bool(dev->of_node, "qcom,preserve-boot-mappings");
++
+ 	if (of_dma_is_coherent(dev->of_node))
+ 		smmu->features |= ARM_SMMU_FEAT_COHERENT_WALK;
+ 
+@@ -2077,6 +2141,9 @@ static void arm_smmu_rmr_install_bypass_smr(struct arm_smmu_device *smmu)
+ 	INIT_LIST_HEAD(&rmr_list);
+ 	iort_get_rmr_sids(dev_fwnode(smmu->dev), &rmr_list);
+ 
++	if (smmu->preserve_boot_mappings && list_empty(&rmr_list))
++		return;
++
+ 	/*
+ 	 * Rather than trying to look at existing mappings that
+ 	 * are setup by the firmware and then invalidate the ones
+@@ -2224,8 +2291,10 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
+ 	/* Check for RMRs and install bypass SMRs if any */
+ 	arm_smmu_rmr_install_bypass_smr(smmu);
+ 
+-	arm_smmu_device_reset(smmu);
+-	arm_smmu_test_smr_masks(smmu);
++	if (!smmu->preserve_boot_mappings) {
++		arm_smmu_device_reset(smmu);
++		arm_smmu_test_smr_masks(smmu);
++	}
+ 
+ 	err = iommu_device_sysfs_add(&smmu->iommu, smmu->dev, NULL,
+ 				     "smmu.%pa", &smmu->ioaddr);
+@@ -2246,9 +2315,11 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
+ 	 * enable pm_runtime.
+ 	 */
+ 	if (dev->pm_domain) {
+-		pm_runtime_set_active(dev);
+-		pm_runtime_enable(dev);
+-		arm_smmu_rpm_use_autosuspend(smmu);
++		if (!smmu->preserve_boot_mappings) {
++			pm_runtime_set_active(dev);
++			pm_runtime_enable(dev);
++			arm_smmu_rpm_use_autosuspend(smmu);
++		}
+ 	}
+ 
+ 	return 0;
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.h b/drivers/iommu/arm/arm-smmu/arm-smmu.h
+index 26d2e33cd328..297eff9b19c7 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu.h
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu.h
+@@ -287,6 +287,7 @@ struct arm_smmu_smr {
+ };
+ 
+ struct arm_smmu_device {
++	bool preserve_boot_mappings;
+ 	struct device			*dev;
+ 
+ 	void __iomem			*base;
+diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
+index 13c172bf4933..c7923f110c25 100644
+--- a/drivers/pci/controller/dwc/pcie-qcom.c
++++ b/drivers/pci/controller/dwc/pcie-qcom.c
+@@ -27,6 +27,7 @@
+ #include <linux/pci-pwrctrl.h>
+ #include <linux/pm_opp.h>
+ #include <linux/pm_runtime.h>
++#include <linux/pm_wakeup.h>
+ #include <linux/platform_device.h>
+ #include <linux/phy/pcie.h>
+ #include <linux/phy/phy.h>
+@@ -2406,6 +2407,9 @@ static int qcom_pcie_suspend_noirq(struct device *dev)
+ 		if (pcie->use_pm_opp)
+ 			dev_pm_opp_set_opp(pcie->pci->dev, NULL);
+ 	} else {
++		/* The active controller still needs its power domain. */
++		device_set_awake_path(dev);
++
+ 		/*
+ 		 * Set minimum bandwidth required to keep data path
+ 		 * functional during suspend.
+diff --git a/drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.c b/drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.c
+index c5ced87944b6..6657b12ca67d 100644
+--- a/drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.c
++++ b/drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.c
+@@ -122,6 +122,11 @@ static const struct of_device_id pwrseq_pwrctrl_of_match[] = {
+ 		.compatible = "pci17cb,1107",
+ 		.data = &pwrseq_pwrctrl_qcom_wcn_pdata,
+ 	},
++	{
++		/* ATH12K Peach v2 package used by Lenovo elden. */
++		.compatible = "pci17cb,110e",
++		.data = &pwrseq_pwrctrl_qcom_wcn_pdata,
++	},
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, pwrseq_pwrctrl_of_match);
+diff --git a/drivers/phy/phy-nxp-ptn3222.c b/drivers/phy/phy-nxp-ptn3222.c
+index 6cb79b5c4fdb..e1e08e9a71b5 100644
+--- a/drivers/phy/phy-nxp-ptn3222.c
++++ b/drivers/phy/phy-nxp-ptn3222.c
+@@ -3,11 +3,13 @@
+  * Copyright (c) 2024, Linaro Limited
+  */
+ 
++#include <linux/delay.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/i2c.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/phy/phy.h>
++#include <linux/property.h>
+ #include <linux/regmap.h>
+ #include <linux/regulator/consumer.h>
+ 
+@@ -18,11 +20,21 @@ struct ptn3222 {
+ 	struct phy *phy;
+ 	struct gpio_desc *reset_gpio;
+ 	struct regulator_bulk_data *supplies;
++	struct regmap *regmap;
++	const u32 *override_sequence;
++	unsigned int override_sequence_count;
++};
++
++static const struct regmap_config ptn3222_regmap_config = {
++	.reg_bits = 8,
++	.val_bits = 8,
++	.max_register = 0xff,
+ };
+ 
+ static int ptn3222_init(struct phy *phy)
+ {
+ 	struct ptn3222 *ptn3222 = phy_get_drvdata(phy);
++	unsigned int i;
+ 	int ret;
+ 
+ 	ret = regulator_bulk_enable(NUM_SUPPLIES, ptn3222->supplies);
+@@ -30,6 +42,18 @@ static int ptn3222_init(struct phy *phy)
+ 		return ret;
+ 
+ 	gpiod_set_value_cansleep(ptn3222->reset_gpio, 0);
++	usleep_range(1000, 2000);
++
++	for (i = 0; i < ptn3222->override_sequence_count; i += 2) {
++		ret = regmap_write(ptn3222->regmap,
++				   ptn3222->override_sequence[i + 1],
++				   ptn3222->override_sequence[i]);
++		if (ret) {
++			gpiod_set_value_cansleep(ptn3222->reset_gpio, 1);
++			regulator_bulk_disable(NUM_SUPPLIES, ptn3222->supplies);
++			return ret;
++		}
++	}
+ 
+ 	return 0;
+ }
+@@ -59,6 +83,41 @@ static const struct regulator_bulk_data ptn3222_supplies[NUM_SUPPLIES] = {
+ 	}
+ };
+ 
++static int ptn3222_parse_override_sequence(struct device *dev,
++					   struct ptn3222 *ptn3222)
++{
++	const char *property = "qcom,param-override-seq-c1";
++	u32 *values;
++	int count;
++	int ret;
++
++	if (!device_property_present(dev, property))
++		return 0;
++
++	count = device_property_count_u32(dev, property);
++	if (count < 0)
++		return dev_err_probe(dev, count,
++				     "failed to count override sequence\n");
++	if (!count || count % 2)
++		return dev_err_probe(dev, -EINVAL,
++				     "invalid override sequence length %d\n", count);
++
++	values = devm_kcalloc(dev, count, sizeof(*values), GFP_KERNEL);
++	if (!values)
++		return -ENOMEM;
++
++	ret = device_property_read_u32_array(dev, property, values, count);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "failed to read override sequence\n");
++
++	/* Qualcomm's downstream property stores value/register pairs. */
++	ptn3222->override_sequence = values;
++	ptn3222->override_sequence_count = count;
++
++	return 0;
++}
++
+ static int ptn3222_probe(struct i2c_client *client)
+ {
+ 	struct device *dev = &client->dev;
+@@ -72,6 +131,15 @@ static int ptn3222_probe(struct i2c_client *client)
+ 
+ 	ptn3222->client = client;
+ 
++	ptn3222->regmap = devm_regmap_init_i2c(client, &ptn3222_regmap_config);
++	if (IS_ERR(ptn3222->regmap))
++		return dev_err_probe(dev, PTR_ERR(ptn3222->regmap),
++				     "failed to initialize regmap\n");
++
++	ret = ptn3222_parse_override_sequence(dev, ptn3222);
++	if (ret)
++		return ret;
++
+ 	ptn3222->reset_gpio = devm_gpiod_get_optional(dev, "reset",
+ 						      GPIOD_OUT_HIGH);
+ 	if (IS_ERR(ptn3222->reset_gpio))
+diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c b/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
+index 17c53ae62fac..ea1c9bd8a6ff 100644
+--- a/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
++++ b/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
+@@ -17,6 +17,7 @@
+ #include <linux/phy/pcie.h>
+ #include <linux/phy/phy.h>
+ #include <linux/platform_device.h>
++#include <linux/pm_wakeup.h>
+ #include <linux/regmap.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/reset.h>
+@@ -6288,6 +6289,7 @@ static int qmp_pcie_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	qmp->dev = dev;
++	dev_set_drvdata(dev, qmp);
+ 
+ 	qmp->cfg = of_device_get_match_data(dev);
+ 	if (!qmp->cfg)
+@@ -6498,11 +6500,27 @@ static const struct of_device_id qmp_pcie_of_match_table[] = {
+ };
+ MODULE_DEVICE_TABLE(of, qmp_pcie_of_match_table);
+ 
++static int qmp_pcie_suspend_noirq(struct device *dev)
++{
++	struct qmp_pcie *qmp = dev_get_drvdata(dev);
++
++	/* A retained link still needs its PHY power domain. */
++	if (qmp->phy->power_count)
++		device_set_awake_path(dev);
++
++	return 0;
++}
++
++static const struct dev_pm_ops qmp_pcie_pm_ops = {
++	.suspend_noirq = qmp_pcie_suspend_noirq,
++};
++
+ static struct platform_driver qmp_pcie_driver = {
+ 	.probe		= qmp_pcie_probe,
+ 	.driver = {
+ 		.name	= "qcom-qmp-pcie-phy",
+ 		.of_match_table = qmp_pcie_of_match_table,
++		.pm = pm_ptr(&qmp_pcie_pm_ops),
+ 	},
+ };
+ 
+diff --git a/drivers/pmdomain/qcom/rpmhpd.c b/drivers/pmdomain/qcom/rpmhpd.c
+index 90743275942d..df064b496755 100644
+--- a/drivers/pmdomain/qcom/rpmhpd.c
++++ b/drivers/pmdomain/qcom/rpmhpd.c
+@@ -41,6 +41,7 @@
+  * @addr:		Resource address as looped up using resource name from
+  *			cmd-db
+  * @state_synced:	Indicator that sync_state has been invoked for the rpmhpd resource
++ * @presync_floor:	Clamp to the lowest functional corner before sync_state
+  */
+ struct rpmhpd {
+ 	struct device	*dev;
+@@ -57,6 +58,7 @@ struct rpmhpd {
+ 	const char	*res_name;
+ 	u32		addr;
+ 	bool		state_synced;
++	bool		presync_floor;
+ };
+ 
+ struct rpmhpd_desc {
+@@ -118,6 +120,7 @@ static struct rpmhpd gbx = {
+ static struct rpmhpd gfx = {
+ 	.pd = { .name = "gfx", },
+ 	.res_name = "gfx.lvl",
++	.presync_floor = true,
+ };
+ 
+ static struct rpmhpd gfx1 = {
+@@ -231,6 +234,7 @@ static struct rpmhpd qphy = {
+ static struct rpmhpd gmxc = {
+ 	.pd = { .name = "gmxc", },
+ 	.res_name = "gmxc.lvl",
++	.presync_floor = true,
+ };
+ 
+ /* Eliza RPMH powerdomains */
+@@ -967,6 +971,10 @@ static int rpmhpd_aggregate_corner(struct rpmhpd *pd, unsigned int corner)
+ 
+ 	if (pd->state_synced) {
+ 		to_active_sleep(pd, corner, &this_active_corner, &this_sleep_corner);
++	} else if (pd->presync_floor) {
++		/* Keep GMU-managed rails alive but low until sync_state. */
++		to_active_sleep(pd, max(corner, pd->enable_corner),
++				&this_active_corner, &this_sleep_corner);
+ 	} else {
+ 		/* Clamp to highest corner if sync_state hasn't happened */
+ 		this_active_corner = pd->level_count - 1;
+diff --git a/drivers/power/sequencing/Kconfig b/drivers/power/sequencing/Kconfig
+index 226c62704d9b..b0eb33ecb3a6 100644
+--- a/drivers/power/sequencing/Kconfig
++++ b/drivers/power/sequencing/Kconfig
+@@ -17,6 +17,7 @@ config POWER_SEQUENCING_QCOM_WCN
+ 	tristate "Qualcomm WCN family PMU driver"
+ 	default m if ARCH_QCOM
+ 	depends on OF || COMPILE_TEST
++	depends on QCOM_AOSS_QMP || QCOM_AOSS_QMP=n
+ 	help
+ 	  Say Y here to enable the power sequencing driver for Qualcomm
+ 	  WCN Bluetooth/WLAN chipsets.
+diff --git a/drivers/power/sequencing/pwrseq-qcom-wcn.c b/drivers/power/sequencing/pwrseq-qcom-wcn.c
+index 1e893565bf59..0a9aed98f2a1 100644
+--- a/drivers/power/sequencing/pwrseq-qcom-wcn.c
++++ b/drivers/power/sequencing/pwrseq-qcom-wcn.c
+@@ -9,26 +9,48 @@
+ #include <linux/gpio/consumer.h>
+ #include <linux/jiffies.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/of.h>
++#include <linux/overflow.h>
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+ #include <linux/regulator/consumer.h>
++#include <linux/pwrseq/consumer.h>
+ #include <linux/pwrseq/provider.h>
++#include <linux/pwrseq/qcom_wcn.h>
++#include <linux/slab.h>
++#include <linux/soc/qcom/qcom_aoss.h>
+ #include <linux/string.h>
+ #include <linux/types.h>
+ 
++struct pwrseq_qcom_wcn_vreg_cfg {
++	unsigned int min_uV;
++	unsigned int max_uV;
++	unsigned int load_uA;
++};
++
+ struct pwrseq_qcom_wcn_pdata {
+ 	const char *const *vregs;
++	const struct pwrseq_qcom_wcn_vreg_cfg *vreg_cfgs;
+ 	size_t num_vregs;
+ 	unsigned int pwup_delay_ms;
+ 	unsigned int gpio_enable_delay_ms;
++	unsigned int bt_reset_delay_ms;
++	unsigned int bt_wlan_off_delay_ms;
++	unsigned int bt_power_off_delay_ms;
+ 	const struct pwrseq_target_data **targets;
+ 	bool has_vddio; /* separate VDD IO regulator */
+ 	int (*match)(struct pwrseq_device *pwrseq, struct device *dev);
+ };
+ 
++struct pwrseq_qcom_wcn_map {
++	const char *from;
++	const char *to;
++};
++
+ struct pwrseq_qcom_wcn_ctx {
+ 	struct pwrseq_device *pwrseq;
++	struct device *dev;
+ 	struct device_node *of_node;
+ 	const struct pwrseq_qcom_wcn_pdata *pdata;
+ 	struct regulator_bulk_data *regs;
+@@ -37,9 +59,206 @@ struct pwrseq_qcom_wcn_ctx {
+ 	struct gpio_desc *wlan_gpio;
+ 	struct gpio_desc *xo_clk_gpio;
+ 	struct clk *clk;
++	struct qmp *qmp;
++	/* Serializes shared WLAN/BT PDC register updates. */
++	struct mutex pdc_lock;
++	struct pwrseq_qcom_wcn_map *vreg_pdc_map;
++	size_t num_vreg_pdc_map;
++	struct pwrseq_qcom_wcn_map *pmu_vreg_map;
++	size_t num_pmu_vreg_map;
+ 	unsigned long last_gpio_enable_jf;
+ };
+ 
++#define PWRSEQ_QCOM_WCN_QMP_MSG_LEN	64
++
++static int
++pwrseq_qcom_wcn_parse_map(struct pwrseq_qcom_wcn_ctx *ctx,
++			  const char *property,
++			  struct pwrseq_qcom_wcn_map **map,
++			  size_t *num_map)
++{
++	struct device_node *np = ctx->of_node;
++	const char *value;
++	char *entry;
++	char *sep;
++	int count;
++	int ret;
++	int i, j;
++
++	if (!of_property_present(np, property))
++		return 0;
++
++	count = of_property_count_strings(np, property);
++	if (count < 1)
++		return dev_err_probe(ctx->dev, count < 0 ? count : -EINVAL,
++				     "%s must contain from:to entries\n",
++				     property);
++
++	*num_map = count;
++	*map = devm_kcalloc(ctx->dev, *num_map, sizeof(**map), GFP_KERNEL);
++	if (!*map)
++		return -ENOMEM;
++
++	for (i = 0; i < *num_map; i++) {
++		ret = of_property_read_string_index(np, property, i, &value);
++		if (ret)
++			return ret;
++
++		entry = devm_kstrdup(ctx->dev, value, GFP_KERNEL);
++		if (!entry)
++			return -ENOMEM;
++
++		sep = strchr(entry, ':');
++		if (!sep || sep == entry || !sep[1] || strchr(sep + 1, ':'))
++			return dev_err_probe(ctx->dev, -EINVAL,
++					     "%s entry %s must be exactly from:to\n",
++					     property, value);
++
++		*sep = '\0';
++		(*map)[i].from = entry;
++		(*map)[i].to = sep + 1;
++
++		for (j = 0; j < i; j++) {
++			if (!strcmp((*map)[j].from, (*map)[i].from))
++				return dev_err_probe(ctx->dev, -EINVAL,
++						     "%s contains duplicate key %s\n",
++						     property, (*map)[i].from);
++		}
++	}
++
++	return 0;
++}
++
++static const char *
++pwrseq_qcom_wcn_map_find(const struct pwrseq_qcom_wcn_map *map,
++			 size_t num_map, const char *key)
++{
++	size_t i;
++
++	for (i = 0; i < num_map; i++) {
++		if (!strcmp(map[i].from, key))
++			return map[i].to;
++	}
++
++	return NULL;
++}
++
++static int pwrseq_qcom_wcn_validate_maps(struct pwrseq_qcom_wcn_ctx *ctx)
++{
++	char msg[PWRSEQ_QCOM_WCN_QMP_MSG_LEN];
++	const char *pdc;
++	int len;
++	size_t i;
++
++	for (i = 0; i < ctx->num_vreg_pdc_map; i++) {
++		pdc = ctx->vreg_pdc_map[i].to;
++		if (strcmp(pdc, "rf") && strcmp(pdc, "bb"))
++			return dev_err_probe(ctx->dev, -EINVAL,
++					     "Invalid PDC domain %s for rail %s\n",
++					     pdc, ctx->vreg_pdc_map[i].from);
++
++		len = snprintf(msg, sizeof(msg),
++			       "{class: wlan_pdc, ss: %s, res: %s.v, dwnval: %u}",
++			       pdc, ctx->vreg_pdc_map[i].from, U32_MAX);
++		if (len >= sizeof(msg))
++			return dev_err_probe(ctx->dev, -E2BIG,
++					     "PDC mapping for %s exceeds the AOSS message limit\n",
++					     ctx->vreg_pdc_map[i].from);
++	}
++
++	for (i = 0; i < ctx->num_pmu_vreg_map; i++) {
++		if (strnlen(ctx->pmu_vreg_map[i].from,
++			    PWRSEQ_QCOM_WCN_PMU_PIN_NAME_LEN + 1) >
++		    PWRSEQ_QCOM_WCN_PMU_PIN_NAME_LEN)
++			return dev_err_probe(ctx->dev, -E2BIG,
++					     "PMU pin name %s exceeds the QMI limit\n",
++					     ctx->pmu_vreg_map[i].from);
++
++		pdc = pwrseq_qcom_wcn_map_find(ctx->vreg_pdc_map,
++					       ctx->num_vreg_pdc_map,
++					       ctx->pmu_vreg_map[i].to);
++		if (!pdc)
++			return dev_err_probe(ctx->dev, -EINVAL,
++					     "PMU pin %s maps to unknown rail %s\n",
++					     ctx->pmu_vreg_map[i].from,
++					     ctx->pmu_vreg_map[i].to);
++	}
++
++	return 0;
++}
++
++static int
++pwrseq_qcom_wcn_qmp_send(struct pwrseq_qcom_wcn_ctx *ctx, const char *msg)
++{
++	int ret;
++
++	lockdep_assert_held(&ctx->pdc_lock);
++
++	dev_dbg(ctx->dev, "AOSS QMP tx: %s\n", msg);
++	ret = qmp_send(ctx->qmp, "%s", msg);
++	if (ret)
++		dev_err(ctx->dev, "AOSS QMP result=%d: %s\n", ret, msg);
++	else
++		dev_dbg(ctx->dev, "AOSS QMP result=0: %s\n", msg);
++
++	return ret;
++}
++
++static void pwrseq_qcom_wcn_qmp_put(void *data)
++{
++	struct pwrseq_qcom_wcn_ctx *ctx = data;
++
++	qmp_put(ctx->qmp);
++}
++
++static int pwrseq_qcom_wcn_pdc_init(struct pwrseq_qcom_wcn_ctx *ctx)
++{
++	struct device_node *np = ctx->of_node;
++	const char *msg;
++	int count = 0;
++	int i, ret;
++
++	if (!of_property_present(np, "qcom,pdc-init-table") &&
++	    !ctx->num_vreg_pdc_map && !ctx->num_pmu_vreg_map)
++		return 0;
++
++	ctx->qmp = qmp_get(ctx->dev);
++	if (IS_ERR(ctx->qmp))
++		return dev_err_probe(ctx->dev, PTR_ERR(ctx->qmp),
++				     "Failed to acquire the AOSS QMP channel\n");
++
++	ret = devm_add_action_or_reset(ctx->dev, pwrseq_qcom_wcn_qmp_put, ctx);
++	if (ret)
++		return ret;
++
++	if (!of_property_present(np, "qcom,pdc-init-table"))
++		return 0;
++
++	count = of_property_count_strings(np, "qcom,pdc-init-table");
++	if (count < 0)
++		return dev_err_probe(ctx->dev, count,
++				     "Invalid WLAN PDC initialization table\n");
++
++	mutex_lock(&ctx->pdc_lock);
++	for (i = 0; i < count; i++) {
++		ret = of_property_read_string_index(np, "qcom,pdc-init-table",
++						    i, &msg);
++		if (ret)
++			break;
++
++		ret = pwrseq_qcom_wcn_qmp_send(ctx, msg);
++		if (ret)
++			break;
++	}
++	mutex_unlock(&ctx->pdc_lock);
++	if (ret)
++		return ret;
++
++	dev_dbg(ctx->dev, "Configured WLAN PDC with %d AOSS messages\n", count);
++
++	return 0;
++}
++
+ static void pwrseq_qcom_wcn_ensure_gpio_delay(struct pwrseq_qcom_wcn_ctx *ctx)
+ {
+ 	unsigned long diff_jiffies;
+@@ -75,18 +294,123 @@ static const struct pwrseq_unit_data pwrseq_qcom_wcn_vddio_unit_data = {
+ 	.disable = pwrseq_qcom_wcn_vddio_disable,
+ };
+ 
++static int pwrseq_qcom_wcn_vregs_unvote(struct pwrseq_qcom_wcn_ctx *ctx,
++					size_t count)
++{
++	const struct pwrseq_qcom_wcn_vreg_cfg *cfg;
++	int first_err = 0;
++	int ret;
++
++	if (!ctx->pdata->vreg_cfgs)
++		return 0;
++
++	while (count--) {
++		cfg = &ctx->pdata->vreg_cfgs[count];
++
++		if (cfg->load_uA) {
++			ret = regulator_set_load(ctx->regs[count].consumer, 0);
++			if (ret < 0 && !first_err)
++				first_err = ret;
++		}
++
++		if (cfg->min_uV) {
++			ret = regulator_set_voltage(ctx->regs[count].consumer, 0,
++						    cfg->max_uV);
++			if (ret && !first_err)
++				first_err = ret;
++		}
++	}
++
++	return first_err;
++}
++
++static int pwrseq_qcom_wcn_vregs_configure(struct pwrseq_qcom_wcn_ctx *ctx)
++{
++	const struct pwrseq_qcom_wcn_vreg_cfg *cfg;
++	int voltage;
++	int ret;
++	int i;
++
++	if (!ctx->pdata->vreg_cfgs)
++		return 0;
++
++	for (i = 0; i < ctx->pdata->num_vregs; i++) {
++		cfg = &ctx->pdata->vreg_cfgs[i];
++
++		if (cfg->min_uV) {
++			ret = regulator_set_voltage(ctx->regs[i].consumer,
++						    cfg->min_uV, cfg->max_uV);
++			if (ret) {
++				dev_err(ctx->dev,
++					"Failed to set %s voltage to %u-%u uV: %d\n",
++					ctx->regs[i].supply, cfg->min_uV,
++					cfg->max_uV, ret);
++				goto err_unvote;
++			}
++		}
++
++		if (cfg->load_uA) {
++			ret = regulator_set_load(ctx->regs[i].consumer,
++						 cfg->load_uA);
++			if (ret < 0) {
++				dev_err(ctx->dev,
++					"Failed to set %s load to %u uA: %d\n",
++					ctx->regs[i].supply, cfg->load_uA, ret);
++				goto err_unvote;
++			}
++		}
++
++		voltage = regulator_get_voltage(ctx->regs[i].consumer);
++		dev_dbg(ctx->dev,
++			"Voted %s voltage=%d uV range=%u-%u uV load=%u uA\n",
++			 ctx->regs[i].supply, voltage, cfg->min_uV,
++			 cfg->max_uV, cfg->load_uA);
++	}
++
++	return 0;
++
++err_unvote:
++	pwrseq_qcom_wcn_vregs_unvote(ctx, i + 1);
++	return ret;
++}
++
+ static int pwrseq_qcom_wcn_vregs_enable(struct pwrseq_device *pwrseq)
+ {
+ 	struct pwrseq_qcom_wcn_ctx *ctx = pwrseq_device_get_drvdata(pwrseq);
++	int ret;
++	int i;
++
++	ret = pwrseq_qcom_wcn_vregs_configure(ctx);
++	if (ret)
++		return ret;
++
++	ret = regulator_bulk_enable(ctx->pdata->num_vregs, ctx->regs);
++	if (ret) {
++		pwrseq_qcom_wcn_vregs_unvote(ctx, ctx->pdata->num_vregs);
++		return ret;
++	}
++
++	if (ctx->pdata->vreg_cfgs) {
++		for (i = 0; i < ctx->pdata->num_vregs; i++)
++			dev_dbg(ctx->dev, "Enabled %s at %d uV\n",
++				ctx->regs[i].supply,
++				 regulator_get_voltage(ctx->regs[i].consumer));
++	}
+ 
+-	return regulator_bulk_enable(ctx->pdata->num_vregs, ctx->regs);
++	return 0;
+ }
+ 
+ static int pwrseq_qcom_wcn_vregs_disable(struct pwrseq_device *pwrseq)
+ {
+ 	struct pwrseq_qcom_wcn_ctx *ctx = pwrseq_device_get_drvdata(pwrseq);
++	int ret;
++	int unvote_ret;
++
++	ret = regulator_bulk_disable(ctx->pdata->num_vregs, ctx->regs);
++	unvote_ret = pwrseq_qcom_wcn_vregs_unvote(ctx,
++						  ctx->pdata->num_vregs);
+ 
+-	return regulator_bulk_disable(ctx->pdata->num_vregs, ctx->regs);
++	return ret ? ret : unvote_ret;
+ }
+ 
+ static const struct pwrseq_unit_data pwrseq_qcom_wcn_vregs_unit_data = {
+@@ -166,9 +490,50 @@ static const struct pwrseq_unit_data *pwrseq_qcom_wcn6855_unit_deps[] = {
+ static int pwrseq_qcom_wcn_bt_enable(struct pwrseq_device *pwrseq)
+ {
+ 	struct pwrseq_qcom_wcn_ctx *ctx = pwrseq_device_get_drvdata(pwrseq);
++	int wlan_state;
++
++	/*
++	 * Some WCN platforms require a fresh reset interval after the shared
++	 * regulators have been voted.  This callback runs after its regulator
++	 * dependencies, so hold BT_EN low here rather than relying on the value
++	 * selected when the GPIO was first acquired at probe time.
++	 */
++	if (ctx->pdata->bt_reset_delay_ms) {
++		gpiod_set_value_cansleep(ctx->bt_gpio, 0);
++		dev_dbg(ctx->dev,
++			"Holding BT_EN low for %u ms after regulator enable\n",
++			 ctx->pdata->bt_reset_delay_ms);
++		msleep(ctx->pdata->bt_reset_delay_ms);
++	}
++
++	/*
++	 * When WLAN_EN is low, allow the shared AON output to fully discharge
++	 * before releasing BT_EN.  WLAN may already be owned by another consumer,
++	 * so observe its current level without changing it.
++	 */
++	if (ctx->pdata->bt_wlan_off_delay_ms && ctx->wlan_gpio) {
++		wlan_state = gpiod_get_value_cansleep(ctx->wlan_gpio);
++		if (wlan_state < 0) {
++			dev_warn(ctx->dev,
++				 "Failed to read WLAN_EN before BT_EN release: %d\n",
++				 wlan_state);
++		} else if (!wlan_state) {
++			dev_dbg(ctx->dev,
++				"Observed WLAN_EN=0 before BT_EN release\n");
++			dev_dbg(ctx->dev,
++				"Waiting %u ms for WLAN-off AON discharge\n",
++				 ctx->pdata->bt_wlan_off_delay_ms);
++			msleep(ctx->pdata->bt_wlan_off_delay_ms);
++		} else {
++			dev_dbg(ctx->dev,
++				"Observed WLAN_EN=1 before BT_EN release\n");
++		}
++	}
+ 
+ 	pwrseq_qcom_wcn_ensure_gpio_delay(ctx);
+ 	gpiod_set_value_cansleep(ctx->bt_gpio, 1);
++	if (ctx->pdata->bt_reset_delay_ms)
++		dev_dbg(ctx->dev, "Released BT_EN after reset sequence\n");
+ 	ctx->last_gpio_enable_jf = jiffies;
+ 
+ 	return 0;
+@@ -179,6 +544,12 @@ static int pwrseq_qcom_wcn_bt_disable(struct pwrseq_device *pwrseq)
+ 	struct pwrseq_qcom_wcn_ctx *ctx = pwrseq_device_get_drvdata(pwrseq);
+ 
+ 	gpiod_set_value_cansleep(ctx->bt_gpio, 0);
++	if (ctx->pdata->bt_power_off_delay_ms) {
++		dev_dbg(ctx->dev,
++			"Holding BT_EN low for %u ms before regulator disable\n",
++			 ctx->pdata->bt_power_off_delay_ms);
++		msleep(ctx->pdata->bt_power_off_delay_ms);
++	}
+ 
+ 	return 0;
+ }
+@@ -401,6 +772,45 @@ static const struct pwrseq_qcom_wcn_pdata pwrseq_wcn7850_of_data = {
+ 	.targets = pwrseq_qcom_wcn_targets,
+ };
+ 
++/*
++ * Lenovo's downstream Peach CNSS node votes these exact external PMIC
++ * ranges before WLAN_EN.  Merely enabling the variable RPMh regulators leaves
++ * S4D/S5F/S7I at their lowest constraints (500/500/1224 mV), which is below
++ * the WCN7861 AON, digital and RFA requirements.  These votes are independent
++ * of the firmware's stock-compatible, non-fatal TME result.
++ */
++static const struct pwrseq_qcom_wcn_vreg_cfg pwrseq_wcn7861_vreg_cfgs[] = {
++	/* vdd (same S5F rail as vdddig) */
++	{ 876000, 1000000, 0 },
++	/* vddio */
++	{ 1800000, 1800000, 30000 },
++	/* vddio1p2 */
++	{ 1200000, 1200000, 30000 },
++	/* vddaon (S4D) */
++	{ 876000, 1036000, 0 },
++	/* vdddig (S5F) */
++	{ 876000, 1000000, 0 },
++	/* vddrfa1p2 (S7I) */
++	{ 1312000, 1340000, 0 },
++	/* vddrfa1p8 (S3G) */
++	{ 1860000, 2000000, 0 },
++};
++
++static_assert(ARRAY_SIZE(pwrseq_wcn7861_vreg_cfgs) ==
++	      ARRAY_SIZE(pwrseq_wcn7850_vregs));
++
++static const struct pwrseq_qcom_wcn_pdata pwrseq_wcn7861_of_data = {
++	.vregs = pwrseq_wcn7850_vregs,
++	.vreg_cfgs = pwrseq_wcn7861_vreg_cfgs,
++	.num_vregs = ARRAY_SIZE(pwrseq_wcn7850_vregs),
++	/* Match the Peach btpower reset/AON sequence around BT_EN. */
++	.bt_reset_delay_ms = 50,
++	.bt_wlan_off_delay_ms = 100,
++	.bt_power_off_delay_ms = 100,
++	.pwup_delay_ms = 50,
++	.targets = pwrseq_qcom_wcn_targets,
++};
++
+ static int pwrseq_qcom_wcn_match_regulator(struct pwrseq_device *pwrseq,
+ 					   struct device *dev,
+ 					   const char *name)
+@@ -454,6 +864,256 @@ static int pwrseq_qcom_wcn3990_match(struct pwrseq_device *pwrseq,
+ 	return pwrseq_qcom_wcn_match_regulator(pwrseq, dev, "vdd-1.8-xo-supply");
+ }
+ 
++struct pwrseq_qcom_wcn_pdc_vote {
++	u32 wake_volt;
++	u32 sleep_volt;
++	bool wake_valid;
++	bool sleep_valid;
++};
++
++static struct platform_driver pwrseq_qcom_wcn_driver;
++
++static int pwrseq_qcom_wcn_adjust_voltage(u32 voltage, u32 ir_drop,
++					  u32 *adjusted)
++{
++	u32 rounded;
++
++	if (check_add_overflow(voltage, 3U, &rounded))
++		return -ERANGE;
++
++	rounded &= ~3U;
++	if (rounded < 16U)
++		return -ERANGE;
++
++	if (check_add_overflow(rounded - 16U, ir_drop, adjusted))
++		return -ERANGE;
++
++	return 0;
++}
++
++static int
++pwrseq_qcom_wcn_vote_index(struct pwrseq_qcom_wcn_ctx *ctx, const char *rail)
++{
++	size_t i;
++
++	for (i = 0; i < ctx->num_vreg_pdc_map; i++) {
++		if (!strcmp(ctx->vreg_pdc_map[i].from, rail))
++			return i;
++	}
++
++	return -ENOENT;
++}
++
++static int
++pwrseq_qcom_wcn_send_voltage(struct pwrseq_qcom_wcn_ctx *ctx,
++			     const char *rail, const char *pdc,
++			     const char *sequence, u32 voltage)
++{
++	char msg[PWRSEQ_QCOM_WCN_QMP_MSG_LEN];
++	int len;
++
++	len = snprintf(msg, sizeof(msg),
++		       "{class: wlan_pdc, ss: %s, res: %s.v, %s: %u}",
++		       pdc, rail, sequence, voltage);
++	if (len >= sizeof(msg))
++		return -E2BIG;
++
++	return pwrseq_qcom_wcn_qmp_send(ctx, msg);
++}
++
++static int
++pwrseq_qcom_wcn_apply_ol_cpr(struct pwrseq_qcom_wcn_ctx *ctx,
++			     const struct pwrseq_qcom_wcn_pmu_param *params,
++			     size_t num_params)
++{
++	struct pwrseq_qcom_wcn_pdc_vote *votes;
++	char pin[PWRSEQ_QCOM_WCN_PMU_PIN_NAME_LEN + 1];
++	const char *rail;
++	const char *pdc;
++	u32 wake_volt;
++	u32 sleep_volt;
++	size_t valid = 0;
++	size_t mapped = 0;
++	size_t unknown = 0;
++	int index;
++	int ret;
++	size_t i;
++
++	votes = kcalloc(ctx->num_vreg_pdc_map, sizeof(*votes), GFP_KERNEL);
++	if (!votes)
++		return -ENOMEM;
++
++	for (i = 0; i < num_params; i++) {
++		memcpy(pin, params[i].pin_name,
++		       PWRSEQ_QCOM_WCN_PMU_PIN_NAME_LEN);
++		pin[PWRSEQ_QCOM_WCN_PMU_PIN_NAME_LEN] = '\0';
++
++		if (!pin[0]) {
++			dev_err(ctx->dev, "OL-CPR[%zu] has an empty PMU pin name\n", i);
++			ret = -EINVAL;
++			goto out_free;
++		}
++
++		if (!params[i].wake_volt_valid &&
++		    !params[i].sleep_volt_valid) {
++			dev_dbg(ctx->dev,
++				"OL-CPR[%zu] pin=%s has no valid voltage\n",
++				 i, pin);
++			continue;
++		}
++		valid++;
++
++		rail = pwrseq_qcom_wcn_map_find(ctx->pmu_vreg_map,
++						ctx->num_pmu_vreg_map, pin);
++		if (!rail) {
++			dev_warn(ctx->dev,
++				 "OL-CPR[%zu] pin=%s has no platform mapping (wake_valid=%u wake=%u sleep_valid=%u sleep=%u)\n",
++				 i, pin, params[i].wake_volt_valid,
++				 params[i].wake_volt, params[i].sleep_volt_valid,
++				 params[i].sleep_volt);
++			unknown++;
++			continue;
++		}
++
++		index = pwrseq_qcom_wcn_vote_index(ctx, rail);
++		if (index < 0) {
++			ret = index;
++			goto out_free;
++		}
++
++		pdc = ctx->vreg_pdc_map[index].to;
++		wake_volt = 0;
++		sleep_volt = 0;
++
++		if (params[i].wake_volt_valid) {
++			ret = pwrseq_qcom_wcn_adjust_voltage(params[i].wake_volt,
++							     30U, &wake_volt);
++			if (ret) {
++				dev_err(ctx->dev,
++					"OL-CPR[%zu] invalid wake voltage %u for %s: %d\n",
++					i, params[i].wake_volt, pin, ret);
++				goto out_free;
++			}
++
++			votes[index].wake_volt = max(votes[index].wake_volt,
++						     wake_volt);
++			votes[index].wake_valid = true;
++		}
++
++		if (params[i].sleep_volt_valid) {
++			ret = pwrseq_qcom_wcn_adjust_voltage(params[i].sleep_volt,
++							     10U, &sleep_volt);
++			if (ret) {
++				dev_err(ctx->dev,
++					"OL-CPR[%zu] invalid sleep voltage %u for %s: %d\n",
++					i, params[i].sleep_volt, pin, ret);
++				goto out_free;
++			}
++
++			votes[index].sleep_volt = max(votes[index].sleep_volt,
++						      sleep_volt);
++			votes[index].sleep_valid = true;
++		}
++
++		dev_dbg(ctx->dev,
++			"OL-CPR[%zu] pin=%s rail=%s ss=%s wake_valid=%u wake=%u upval=%u sleep_valid=%u sleep=%u dwnval=%u\n",
++			 i, pin, rail, pdc, params[i].wake_volt_valid,
++			 params[i].wake_volt, wake_volt,
++			 params[i].sleep_volt_valid, params[i].sleep_volt,
++			 sleep_volt);
++		mapped++;
++	}
++
++	if (!valid) {
++		dev_dbg(ctx->dev, "OL-CPR contains no requested voltage votes\n");
++		ret = 0;
++		goto out_free;
++	}
++
++	if (!mapped) {
++		ret = -ENODATA;
++		goto out_free;
++	}
++
++	for (i = 0; i < ctx->num_vreg_pdc_map; i++) {
++		rail = ctx->vreg_pdc_map[i].from;
++		pdc = ctx->vreg_pdc_map[i].to;
++
++		dev_dbg(ctx->dev,
++			"OL-CPR aggregate rail=%s ss=%s up_valid=%u upval=%u down_valid=%u dwnval=%u\n",
++			 rail, pdc, votes[i].wake_valid, votes[i].wake_volt,
++			 votes[i].sleep_valid, votes[i].sleep_volt);
++
++		if (votes[i].wake_valid && votes[i].wake_volt) {
++			ret = pwrseq_qcom_wcn_send_voltage(ctx, rail, pdc,
++							   "upval",
++							    votes[i].wake_volt);
++			if (ret)
++				goto out_free;
++		}
++
++		if (votes[i].sleep_valid && votes[i].sleep_volt) {
++			ret = pwrseq_qcom_wcn_send_voltage(ctx, rail, pdc,
++							   "dwnval",
++							    votes[i].sleep_volt);
++			if (ret)
++				goto out_free;
++		}
++	}
++
++	dev_dbg(ctx->dev,
++		"Applied OL-CPR votes from %zu mapped PMU entries (%zu unmapped)\n",
++		 mapped, unknown);
++	ret = 0;
++
++out_free:
++	kfree(votes);
++	return ret;
++}
++
++int pwrseq_qcom_wcn_set_ol_cpr(struct device *consumer,
++			       const struct pwrseq_qcom_wcn_pmu_param *params,
++			       size_t num_params)
++{
++	struct pwrseq_qcom_wcn_ctx *ctx;
++	struct pwrseq_desc *desc;
++	struct device *provider;
++	int ret;
++
++	if (!consumer || !params || !num_params ||
++	    num_params > PWRSEQ_QCOM_WCN_PMU_MAX_PARAMS)
++		return -EINVAL;
++
++	desc = pwrseq_get(consumer, "wlan");
++	if (IS_ERR(desc))
++		return PTR_ERR(desc);
++
++	provider = pwrseq_to_device(desc);
++	if (!provider || !provider->parent ||
++	    provider->parent->driver != &pwrseq_qcom_wcn_driver.driver) {
++		ret = -EOPNOTSUPP;
++		goto out_put;
++	}
++
++	ctx = dev_get_drvdata(provider);
++	if (!ctx || ctx->pdata != &pwrseq_wcn7861_of_data || !ctx->qmp ||
++	    !ctx->num_vreg_pdc_map ||
++	    !ctx->num_pmu_vreg_map) {
++		ret = -ENODEV;
++		goto out_put;
++	}
++
++	/* Reapplying the same PDC TCS values during recovery is idempotent. */
++	mutex_lock(&ctx->pdc_lock);
++	ret = pwrseq_qcom_wcn_apply_ol_cpr(ctx, params, num_params);
++	mutex_unlock(&ctx->pdc_lock);
++
++out_put:
++	pwrseq_put(desc);
++	return ret;
++}
++EXPORT_SYMBOL_GPL(pwrseq_qcom_wcn_set_ol_cpr);
++
+ static int pwrseq_qcom_wcn_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+@@ -465,13 +1125,43 @@ static int pwrseq_qcom_wcn_probe(struct platform_device *pdev)
+ 	if (!ctx)
+ 		return -ENOMEM;
+ 
++	ctx->dev = dev;
+ 	ctx->of_node = dev->of_node;
++	mutex_init(&ctx->pdc_lock);
+ 
+ 	ctx->pdata = device_get_match_data(dev);
+ 	if (!ctx->pdata)
+ 		return dev_err_probe(dev, -ENODEV,
+ 				     "Failed to obtain platform data\n");
+ 
++	ret = pwrseq_qcom_wcn_parse_map(ctx, "qcom,vreg-pdc-map",
++					&ctx->vreg_pdc_map,
++				       &ctx->num_vreg_pdc_map);
++	if (ret)
++		return ret;
++
++	ret = pwrseq_qcom_wcn_parse_map(ctx, "qcom,pmu-vreg-map",
++					&ctx->pmu_vreg_map,
++				       &ctx->num_pmu_vreg_map);
++	if (ret)
++		return ret;
++
++	if (!!ctx->num_vreg_pdc_map != !!ctx->num_pmu_vreg_map)
++		return dev_err_probe(dev, -EINVAL,
++				     "Both PDC and PMU mapping tables are required\n");
++
++	ret = pwrseq_qcom_wcn_validate_maps(ctx);
++	if (ret)
++		return ret;
++
++	/*
++	 * Newer WCN devices require the host AOSS to configure their PDC
++	 * resources before any external supply or WLAN_EN vote is made.
++	 */
++	ret = pwrseq_qcom_wcn_pdc_init(ctx);
++	if (ret)
++		return ret;
++
+ 	ctx->regs = devm_kcalloc(dev, ctx->pdata->num_vregs,
+ 				 sizeof(*ctx->regs), GFP_KERNEL);
+ 	if (!ctx->regs)
+@@ -562,6 +1252,10 @@ static const struct of_device_id pwrseq_qcom_wcn_of_match[] = {
+ 		.compatible = "qcom,wcn7850-pmu",
+ 		.data = &pwrseq_wcn7850_of_data,
+ 	},
++	{
++		.compatible = "qcom,wcn7861-pmu",
++		.data = &pwrseq_wcn7861_of_data,
++	},
+ 	{
+ 		.compatible = "qcom,wcn6750-pmu",
+ 		.data = &pwrseq_wcn6750_of_data,
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index 636d6f6acecc..bf7bf459b26e 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -24,6 +24,7 @@ enum qcom_battmgr_variant {
+ 	QCOM_BATTMGR_SC8280XP,
+ 	QCOM_BATTMGR_SM8350,
+ 	QCOM_BATTMGR_SM8550,
++	QCOM_BATTMGR_SM8750,
+ 	QCOM_BATTMGR_X1E80100,
+ };
+ 
+@@ -298,6 +299,9 @@ struct qcom_battmgr_usb {
+ 	unsigned int current_max;
+ 	unsigned int current_limit;
+ 	unsigned int usb_type;
++	unsigned int adapter_type;
++	int requested_current_limit;
++	bool current_limit_set;
+ };
+ 
+ struct qcom_battmgr_wireless {
+@@ -325,6 +329,7 @@ struct qcom_battmgr {
+ 	struct completion ack;
+ 
+ 	bool service_up;
++	bool current_inverted;
+ 
+ 	struct qcom_battmgr_info info;
+ 	struct qcom_battmgr_status status;
+@@ -561,6 +566,11 @@ static int qcom_battmgr_bat_get_property(struct power_supply *psy,
+ 		break;
+ 	case POWER_SUPPLY_PROP_CURRENT_NOW:
+ 		val->intval = battmgr->status.current_now;
++		if (battmgr->current_inverted) {
++			if (val->intval == INT_MIN)
++				return -ERANGE;
++			val->intval = -val->intval;
++		}
+ 		break;
+ 	case POWER_SUPPLY_PROP_POWER_NOW:
+ 		val->intval = battmgr->status.power_now;
+@@ -917,9 +927,10 @@ static const enum power_supply_property sm8550_bat_props[] = {
+ 	POWER_SUPPLY_PROP_TIME_TO_EMPTY_AVG,
+ 	POWER_SUPPLY_PROP_INTERNAL_RESISTANCE,
+ 	POWER_SUPPLY_PROP_STATE_OF_HEALTH,
+-	POWER_SUPPLY_PROP_POWER_NOW,
+ 	POWER_SUPPLY_PROP_CHARGE_CONTROL_START_THRESHOLD,
+ 	POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD,
++	/* Keep last: SM8750 reports maximum load instead of present power. */
++	POWER_SUPPLY_PROP_POWER_NOW,
+ };
+ 
+ static const struct power_supply_desc sm8550_bat_psy_desc = {
+@@ -932,6 +943,16 @@ static const struct power_supply_desc sm8550_bat_psy_desc = {
+ 	.property_is_writeable = qcom_battmgr_bat_is_writeable,
+ };
+ 
++static const struct power_supply_desc sm8750_bat_psy_desc = {
++	.name = "qcom-battmgr-bat",
++	.type = POWER_SUPPLY_TYPE_BATTERY,
++	.properties = sm8550_bat_props,
++	.num_properties = ARRAY_SIZE(sm8550_bat_props) - 1,
++	.get_property = qcom_battmgr_bat_get_property,
++	.set_property = qcom_battmgr_bat_set_property,
++	.property_is_writeable = qcom_battmgr_bat_is_writeable,
++};
++
+ static int qcom_battmgr_ac_get_property(struct power_supply *psy,
+ 					enum power_supply_property psp,
+ 					union power_supply_propval *val)
+@@ -1044,6 +1065,62 @@ static int qcom_battmgr_usb_get_property(struct power_supply *psy,
+ 	return 0;
+ }
+ 
++/* Called with battmgr->lock held, like every other property transaction. */
++static int qcom_battmgr_set_usb_current_limit(struct qcom_battmgr *battmgr, int ua)
++{
++	int ret;
++
++	ret = qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_GET,
++					    USB_ADAP_TYPE, 0);
++	if (ret)
++		return ret;
++
++	/* Other charger types negotiate their input limit in firmware. */
++	switch (battmgr->usb.adapter_type) {
++	case POWER_SUPPLY_USB_TYPE_SDP:
++	case POWER_SUPPLY_USB_TYPE_CDP:
++	case POWER_SUPPLY_USB_TYPE_PD:
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	return qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
++					    USB_INPUT_CURR_LIMIT, ua);
++}
++
++static int qcom_battmgr_usb_set_property(struct power_supply *psy,
++					 enum power_supply_property psp,
++					 const union power_supply_propval *val)
++{
++	struct qcom_battmgr *battmgr = power_supply_get_drvdata(psy);
++	int ret;
++
++	if (psp != POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT || val->intval < 0)
++		return -EINVAL;
++
++	mutex_lock(&battmgr->lock);
++	if (!battmgr->service_up) {
++		ret = -EAGAIN;
++		goto out;
++	}
++
++	ret = qcom_battmgr_set_usb_current_limit(battmgr, val->intval);
++	if (!ret) {
++		battmgr->usb.requested_current_limit = val->intval;
++		battmgr->usb.current_limit_set = true;
++	}
++out:
++	mutex_unlock(&battmgr->lock);
++	return ret;
++}
++
++static int qcom_battmgr_usb_is_writeable(struct power_supply *psy,
++					 enum power_supply_property psp)
++{
++	return psp == POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT;
++}
++
+ static const enum power_supply_property sc8280xp_usb_props[] = {
+ 	POWER_SUPPLY_PROP_ONLINE,
+ };
+@@ -1082,6 +1159,8 @@ static const struct power_supply_desc sm8350_usb_psy_desc = {
+ 	.properties = sm8350_usb_props,
+ 	.num_properties = ARRAY_SIZE(sm8350_usb_props),
+ 	.get_property = qcom_battmgr_usb_get_property,
++	.set_property = qcom_battmgr_usb_set_property,
++	.property_is_writeable = qcom_battmgr_usb_is_writeable,
+ 	.usb_types = BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) |
+ 		     BIT(POWER_SUPPLY_USB_TYPE_SDP)     |
+ 		     BIT(POWER_SUPPLY_USB_TYPE_DCP)     |
+@@ -1507,6 +1586,14 @@ static void qcom_battmgr_sm8350_callback(struct qcom_battmgr *battmgr,
+ 			break;
+ 		}
+ 		break;
++	case BATTMGR_USB_PROPERTY_SET:
++		if (payload_len != sizeof(resp->intval) ||
++		    le32_to_cpu(resp->intval.property) != USB_INPUT_CURR_LIMIT) {
++			battmgr->error = -EPROTO;
++			break;
++		}
++		battmgr->error = le32_to_cpu(resp->intval.result) ? -EREMOTEIO : 0;
++		break;
+ 	case BATTMGR_USB_PROPERTY_GET:
+ 		property = le32_to_cpu(resp->intval.property);
+ 		if (payload_len != sizeof(resp->intval)) {
+@@ -1537,6 +1624,9 @@ static void qcom_battmgr_sm8350_callback(struct qcom_battmgr *battmgr,
+ 		case USB_CURR_MAX:
+ 			battmgr->usb.current_max = le32_to_cpu(resp->intval.value);
+ 			break;
++		case USB_ADAP_TYPE:
++			battmgr->usb.adapter_type = le32_to_cpu(resp->intval.value);
++			break;
+ 		case USB_INPUT_CURR_LIMIT:
+ 			battmgr->usb.current_limit = le32_to_cpu(resp->intval.value);
+ 			break;
+@@ -1621,9 +1711,21 @@ static void qcom_battmgr_enable_worker(struct work_struct *work)
+ 	};
+ 	int ret;
+ 
++	mutex_lock(&battmgr->lock);
+ 	ret = qcom_battmgr_request(battmgr, &req, sizeof(req));
+-	if (ret)
++	if (ret) {
+ 		dev_err(battmgr->dev, "failed to request power notifications\n");
++		goto out;
++	}
++
++	if (battmgr->usb.current_limit_set) {
++		ret = qcom_battmgr_set_usb_current_limit(battmgr,
++							 battmgr->usb.requested_current_limit);
++		if (ret)
++			dev_warn(battmgr->dev, "failed to restore USB current limit: %d\n", ret);
++	}
++out:
++	mutex_unlock(&battmgr->lock);
+ }
+ 
+ static void qcom_battmgr_pdr_notify(void *priv, int state)
+@@ -1644,6 +1746,7 @@ static const struct of_device_id qcom_battmgr_of_variants[] = {
+ 	{ .compatible = "qcom,sc8180x-pmic-glink", .data = (void *)QCOM_BATTMGR_SC8280XP },
+ 	{ .compatible = "qcom,sc8280xp-pmic-glink", .data = (void *)QCOM_BATTMGR_SC8280XP },
+ 	{ .compatible = "qcom,sm8550-pmic-glink", .data = (void *)QCOM_BATTMGR_SM8550 },
++	{ .compatible = "qcom,sm8750-pmic-glink", .data = (void *)QCOM_BATTMGR_SM8750 },
+ 	{ .compatible = "qcom,x1e80100-pmic-glink", .data = (void *)QCOM_BATTMGR_X1E80100 },
+ 	/* Unmatched devices falls back to QCOM_BATTMGR_SM8350 */
+ 	{}
+@@ -1667,6 +1770,8 @@ static int qcom_battmgr_probe(struct auxiliary_device *adev,
+ 		return -ENOMEM;
+ 
+ 	battmgr->dev = dev;
++	battmgr->current_inverted = device_property_read_bool(dev->parent,
++							      "qcom,battery-current-inverted");
+ 
+ 	psy_cfg.drv_data = battmgr;
+ 	psy_cfg.fwnode = dev_fwnode(&adev->dev);
+@@ -1717,7 +1822,11 @@ static int qcom_battmgr_probe(struct auxiliary_device *adev,
+ 			return dev_err_probe(dev, PTR_ERR(battmgr->wls_psy),
+ 					     "failed to register wireless charing power supply\n");
+ 	} else {
+-		if (battmgr->variant == QCOM_BATTMGR_SM8550)
++		battmgr->unit = QCOM_BATTMGR_UNIT_mAh;
++
++		if (battmgr->variant == QCOM_BATTMGR_SM8750)
++			psy_desc = &sm8750_bat_psy_desc;
++		else if (battmgr->variant == QCOM_BATTMGR_SM8550)
+ 			psy_desc = &sm8550_bat_psy_desc;
+ 		else
+ 			psy_desc = &sm8350_bat_psy_desc;
+diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
+index 9e4d3b859ed1..e027de05dcf0 100644
+--- a/drivers/regulator/Kconfig
++++ b/drivers/regulator/Kconfig
+@@ -1859,6 +1859,17 @@ config REGULATOR_VQMMC_IPQ4019
+ 	  This driver provides support for the VQMMC LDO I/0
+ 	  voltage regulator of the IPQ4019 SD/EMMC controller.
+ 
++config REGULATOR_WL2868C
++	tristate "Will Semiconductor WL2868C regulator"
++	depends on I2C
++	select REGMAP_I2C
++	help
++	  Support the seven LDO outputs of the Will Semiconductor WL2868C
++	  camera power management IC.
++
++	  To compile this driver as a module, choose M here: the
++	  module will be called wl2868c-regulator.
++
+ config REGULATOR_WM831X
+ 	tristate "Wolfson Microelectronics WM831x PMIC regulators"
+ 	depends on MFD_WM831X
+diff --git a/drivers/regulator/Makefile b/drivers/regulator/Makefile
+index 5a764cec8df8..d7069595880c 100644
+--- a/drivers/regulator/Makefile
++++ b/drivers/regulator/Makefile
+@@ -212,6 +212,7 @@ obj-$(CONFIG_REGULATOR_RZG2L_VBCTRL) += renesas-usb-vbus-regulator.o
+ obj-$(CONFIG_REGULATOR_VCTRL) += vctrl-regulator.o
+ obj-$(CONFIG_REGULATOR_VEXPRESS) += vexpress-regulator.o
+ obj-$(CONFIG_REGULATOR_VQMMC_IPQ4019) += vqmmc-ipq4019-regulator.o
++obj-$(CONFIG_REGULATOR_WL2868C) += wl2868c-regulator.o
+ obj-$(CONFIG_REGULATOR_WM831X) += wm831x-dcdc.o
+ obj-$(CONFIG_REGULATOR_WM831X) += wm831x-isink.o
+ obj-$(CONFIG_REGULATOR_WM831X) += wm831x-ldo.o
+diff --git a/drivers/regulator/wl2868c-regulator.c b/drivers/regulator/wl2868c-regulator.c
+new file mode 100644
+index 000000000000..beeb6e31bd3d
+--- /dev/null
++++ b/drivers/regulator/wl2868c-regulator.c
+@@ -0,0 +1,140 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Will Semiconductor WL2868C seven-channel camera regulator. */
++
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
++#include <linux/i2c.h>
++#include <linux/module.h>
++#include <linux/regmap.h>
++#include <linux/regulator/driver.h>
++
++#define WL2868C_DEVICE_ID		0x00
++#define WL2868C_LDO_ENABLE	0x0e
++#define WL2868C_SYS_ENABLE	BIT(7)
++
++static int wl2868c_enable(struct regulator_dev *rdev)
++{
++	return regmap_update_bits(rdev->regmap, WL2868C_LDO_ENABLE,
++				  WL2868C_SYS_ENABLE | rdev->desc->enable_mask,
++				  WL2868C_SYS_ENABLE | rdev->desc->enable_mask);
++}
++
++static int wl2868c_is_enabled(struct regulator_dev *rdev)
++{
++	unsigned int mask = WL2868C_SYS_ENABLE | rdev->desc->enable_mask;
++	unsigned int value;
++	int ret;
++
++	ret = regmap_read(rdev->regmap, WL2868C_LDO_ENABLE, &value);
++	if (ret)
++		return ret;
++	return (value & mask) == mask;
++}
++
++static const struct regulator_ops wl2868c_ops = {
++	.list_voltage = regulator_list_voltage_linear,
++	.map_voltage = regulator_map_voltage_linear,
++	.set_voltage_sel = regulator_set_voltage_sel_regmap,
++	.get_voltage_sel = regulator_get_voltage_sel_regmap,
++	.enable = wl2868c_enable,
++	.disable = regulator_disable_regmap,
++	.is_enabled = wl2868c_is_enabled,
++};
++
++#define WL2868C_LDO(_num, _supply, _min, _mask) {		\
++	.name = "ldo" #_num,				\
++	.of_match = "ldo" #_num,				\
++	.regulators_node = "regulators",			\
++	.id = (_num) - 1,				\
++	.type = REGULATOR_VOLTAGE,			\
++	.owner = THIS_MODULE,				\
++	.ops = &wl2868c_ops,				\
++	.supply_name = _supply,				\
++	.min_uV = _min,					\
++	.uV_step = 8000,					\
++	.n_voltages = (_mask) + 1,			\
++	.vsel_reg = 0x02 + (_num),			\
++	.vsel_mask = _mask,				\
++	.enable_reg = WL2868C_LDO_ENABLE,			\
++	.enable_mask = BIT((_num) - 1),			\
++	.enable_time = 150,				\
++}
++
++static const struct regulator_desc wl2868c_regulators[] = {
++	WL2868C_LDO(1, "vin12", 496000, 0x7f),
++	WL2868C_LDO(2, "vin12", 496000, 0x7f),
++	WL2868C_LDO(3, "vin34", 1504000, 0xff),
++	WL2868C_LDO(4, "vin34", 1504000, 0xff),
++	WL2868C_LDO(5, "vin5", 1504000, 0xff),
++	WL2868C_LDO(6, "vin6", 1504000, 0xff),
++	WL2868C_LDO(7, "vin7", 1504000, 0xff),
++};
++
++static const struct regmap_config wl2868c_regmap_config = {
++	.reg_bits = 8,
++	.val_bits = 8,
++	.max_register = 0x25,
++};
++
++static void wl2868c_reset(void *data)
++{
++	gpiod_set_value_cansleep(data, 1);
++}
++
++static int wl2868c_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct regulator_config config = { .dev = dev };
++	struct regulator_dev *rdev;
++	struct gpio_desc *reset;
++	unsigned int id;
++	int ret, i;
++
++	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
++	if (IS_ERR(reset))
++		return dev_err_probe(dev, PTR_ERR(reset), "Failed to get reset GPIO\n");
++
++	if (reset) {
++		ret = devm_add_action_or_reset(dev, wl2868c_reset, reset);
++		if (ret)
++			return ret;
++		fsleep(1000);
++	}
++
++	config.regmap = devm_regmap_init_i2c(client, &wl2868c_regmap_config);
++	if (IS_ERR(config.regmap))
++		return dev_err_probe(dev, PTR_ERR(config.regmap), "Failed to create regmap\n");
++
++	ret = regmap_read(config.regmap, WL2868C_DEVICE_ID, &id);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to read device ID\n");
++	if (id != 0x82)
++		return dev_err_probe(dev, -ENODEV, "Unexpected device ID: %#x\n", id);
++
++	for (i = 0; i < ARRAY_SIZE(wl2868c_regulators); i++) {
++		rdev = devm_regulator_register(dev, &wl2868c_regulators[i], &config);
++		if (IS_ERR(rdev))
++			return dev_err_probe(dev, PTR_ERR(rdev),
++					     "Failed to register LDO%d\n", i + 1);
++	}
++
++	return 0;
++}
++
++static const struct of_device_id wl2868c_of_match[] = {
++	{ .compatible = "willsemi,wl2868c" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, wl2868c_of_match);
++
++static struct i2c_driver wl2868c_driver = {
++	.driver = {
++		.name = "wl2868c",
++		.of_match_table = wl2868c_of_match,
++	},
++	.probe = wl2868c_probe,
++};
++module_i2c_driver(wl2868c_driver);
++
++MODULE_DESCRIPTION("Will Semiconductor WL2868C regulator driver");
++MODULE_LICENSE("GPL");
+diff --git a/include/linux/pwrseq/qcom_wcn.h b/include/linux/pwrseq/qcom_wcn.h
+new file mode 100644
+index 000000000000..c3795d70e7c7
+--- /dev/null
++++ b/include/linux/pwrseq/qcom_wcn.h
+@@ -0,0 +1,36 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef __POWER_SEQUENCING_QCOM_WCN_H__
++#define __POWER_SEQUENCING_QCOM_WCN_H__
++
++#include <linux/errno.h>
++#include <linux/kconfig.h>
++#include <linux/types.h>
++
++struct device;
++
++#define PWRSEQ_QCOM_WCN_PMU_PIN_NAME_LEN	32
++#define PWRSEQ_QCOM_WCN_PMU_MAX_PARAMS		16
++
++struct pwrseq_qcom_wcn_pmu_param {
++	u8 pin_name[PWRSEQ_QCOM_WCN_PMU_PIN_NAME_LEN];
++	u32 wake_volt_valid;
++	u32 wake_volt;
++	u32 sleep_volt_valid;
++	u32 sleep_volt;
++};
++
++#if IS_REACHABLE(CONFIG_POWER_SEQUENCING_QCOM_WCN)
++int pwrseq_qcom_wcn_set_ol_cpr(struct device *consumer,
++			       const struct pwrseq_qcom_wcn_pmu_param *params,
++			       size_t num_params);
++#else
++static inline int
++pwrseq_qcom_wcn_set_ol_cpr(struct device *consumer,
++			   const struct pwrseq_qcom_wcn_pmu_param *params,
++			   size_t num_params)
++{
++	return -EOPNOTSUPP;
++}
++#endif
++
++#endif /* __POWER_SEQUENCING_QCOM_WCN_H__ */

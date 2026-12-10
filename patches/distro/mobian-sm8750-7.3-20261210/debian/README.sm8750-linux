@@ -1,0 +1,9 @@
+Patches origin
+--------------
+
+For out-of-tree device support, patches were imported from the following
+community-maintained kernel forks:
+  * sm8750: https://github.com/xuqianhui/elden-linux (Lenovo Legion Y700 4th gen / SM8750)
+
+Those patchsets were last synced on the following dates:
+  * sm8750: 2026-12-10

@@ -1,0 +1,69 @@
+From: Xuqianhui <xuqianhui@debian.org>
+Date: Wed, 10 Dec 2026 12:00:00 +0800
+Subject: [PATCH 0011] coresight/ntsync: ctcu/tpda updates, ntsync selftest, sm8750-linux readme
+
+Imported from the elden kernel tree (SM8750 / Lenovo Legion Y700 4th gen),
+rebased on 7.3.8; see debian/README.sm8750-linux for patch provenance.
+---
+ README.sm8750-linux                               | 12 ++++++++++++
+ drivers/hwtracing/coresight/coresight-ctcu-core.c |  1 +
+ drivers/hwtracing/coresight/coresight-tpda.c      |  1 +
+ tools/testing/selftests/drivers/ntsync/ntsync.c   |  3 ++-
+ 4 files changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/README.sm8750-linux b/README.sm8750-linux
+new file mode 100644
+index 000000000000..eddd48f8aa08
+--- /dev/null
++++ b/README.sm8750-linux
+@@ -0,0 +1,12 @@
++Linux 7.2 LTS with enablement for the Lenovo Y700 Gen 4 tablet
++(TB322FC, codename "elden", Qualcomm SM8750).
++
++Source package: linux (binary packages linux-image-7.2-sm8750,
++linux-headers-7.2-sm8750). Device config fragment:
++debian/config/arm64/config.elden.
++
++The enablement payload (board DTS + drivers) is carried directly in
++this branch, mirroring how mobian-sdm670-7.3 carries sdm670 patches
++in debian/patches; here the payload is pre-applied in-tree because it
++originates from the project's replay tree (see
++reports/kernel-lts-replay-20261129.md).
+diff --git a/drivers/hwtracing/coresight/coresight-ctcu-core.c b/drivers/hwtracing/coresight/coresight-ctcu-core.c
+index 9043cad42f01..a7caa5b00b6d 100644
+--- a/drivers/hwtracing/coresight/coresight-ctcu-core.c
++++ b/drivers/hwtracing/coresight/coresight-ctcu-core.c
+@@ -295,6 +295,7 @@ static const struct of_device_id ctcu_match[] = {
+ 	{.compatible = "qcom,sa8775p-ctcu", .data = &sa8775p_cfgs},
+ 	{}
+ };
++MODULE_DEVICE_TABLE(of, ctcu_match);
+ 
+ static struct platform_driver ctcu_driver = {
+ 	.probe          = ctcu_platform_probe,
+diff --git a/drivers/hwtracing/coresight/coresight-tpda.c b/drivers/hwtracing/coresight/coresight-tpda.c
+index 89c8f71f0aff..5d622d7b88f8 100644
+--- a/drivers/hwtracing/coresight/coresight-tpda.c
++++ b/drivers/hwtracing/coresight/coresight-tpda.c
+@@ -622,6 +622,7 @@ static const struct amba_id tpda_ids[] = {
+ 	},
+ 	{ 0, 0, NULL },
+ };
++MODULE_DEVICE_TABLE(amba, tpda_ids);
+ 
+ static struct amba_driver tpda_driver = {
+ 	.drv = {
+diff --git a/tools/testing/selftests/drivers/ntsync/ntsync.c b/tools/testing/selftests/drivers/ntsync/ntsync.c
+index 1f0dc43bb4c0..38d8bd4a71ac 100644
+--- a/tools/testing/selftests/drivers/ntsync/ntsync.c
++++ b/tools/testing/selftests/drivers/ntsync/ntsync.c
+@@ -1277,7 +1277,8 @@ TEST(alert_all)
+ #define STRESS_LOOPS 10000
+ #define STRESS_THREADS 4
+ 
+-static unsigned int stress_counter;
++/* The ioctl-based mutex is invisible to the compiler. */
++static volatile unsigned int stress_counter;
+ static int stress_device, stress_start_event, stress_mutex;
+ 
+ static void *stress_thread(void *arg)

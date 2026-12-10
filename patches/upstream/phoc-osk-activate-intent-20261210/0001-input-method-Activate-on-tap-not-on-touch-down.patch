@@ -1,0 +1,191 @@
+From: upstream contributor <dev@example.org>
+Date: Wed, 10 Dec 2026 14:00:00 +0000
+Subject: [PATCH] input-method: Activate on tap, not on touch down
+
+Hiding the OSK does not change keyboard focus, so a client that keeps
+focus never re-sends `enable` and tapping the text field does nothing.
+Sending `activate` on every touch-down where text input is enabled
+restores that path but pops up the keyboard on every drag-to-scroll:
+a scroll and a tap are the same touch-down event.
+
+Record the touch-down position and time; activate only when the touch
+ends within PHOC_TAP_MAX_DISTANCE logical pixels of the start and
+within PHOC_TAP_MAX_DURATION_MS. A pointer press still activates on
+press: a mouse click is unambiguous, a touch down is not. The client
+cannot help - zwp_input_method_v2 has no visibility state, deactivate
+is not sent when the IM hides itself, and show_input_panel repeated
+calls are ignored while focus is held.
+
+To test: focus an entry, dismiss the keyboard, drag three screens -
+keyboard stays hidden; tap the entry - it shows again.
+---
+--- a/src/cursor.c
++++ b/src/cursor.c
+@@ -35,6 +35,13 @@
+ 
+ #define PHOC_ANIM_DURATION_SUGGEST_STATE_CHANGE 200
+ 
++/* A touch only counts as a tap if it ends close to where it started and quickly.
++ * Only a tap asks the input method to show its surface again: dragging to scroll
++ * a page starts with the very same touch down, so activating on touch down would
++ * pop up the keyboard on every scroll. */
++#define PHOC_TAP_MAX_DISTANCE 10.0 /* logical pixels */
++#define PHOC_TAP_MAX_DURATION_MS 400
++
+ enum {
+   PROP_0,
+   PROP_SEAT,
+@@ -52,6 +59,16 @@
+ 
+   gboolean                   has_pointer_motion;
+ 
++
++  /* Touch down that may still turn out to be a tap, see
++   * phoc_cursor_handle_touch_up() */
++  struct {
++    gboolean  pending;
++    int32_t   touch_id;
++    double    x;
++    double    y;
++    uint32_t  time_msec;
++  } tap;
+   /* State of the animated view when cursor touches a screen edge */
+   struct {
+     PhocColorRect         *rect;
+@@ -1382,11 +1399,19 @@
+     }
+   }
+ 
+-  if (!phoc_handle_shell_reveal (surface, lx, ly, PHOC_SHELL_REVEAL_POINTER_THRESHOLD) && !is_touch)
++  bool shell_revealed = phoc_handle_shell_reveal (surface, lx, ly,
++                                                  PHOC_SHELL_REVEAL_POINTER_THRESHOLD);
++  if (!shell_revealed && !is_touch)
+     send_pointer_button (seat, surface, time, button, state);
+ 
+-  if (surface)
++  if (surface) {
+     phoc_input_method_relay_im_submit (&seat->im_relay, surface);
++
++    /* A pointer press on a text field is an unambiguous request for the input
++     * method, even when the client kept focus and never re-sends `enable`. */
++    if (state == WLR_BUTTON_PRESSED && !shell_revealed && !is_touch)
++      phoc_input_method_relay_im_activate (&seat->im_relay, surface);
++  }
+ }
+ 
+ 
+@@ -1562,6 +1587,8 @@
+   touch_point = phoc_cursor_add_touch_point (self, event);
+   lx = touch_point->lx;
+   ly = touch_point->ly;
++  /* Forget about an earlier touch, this one is the pending candidate now */
++  priv->tap.pending = FALSE;
+   handle_gestures_for_event_at (self, lx, ly, PHOC_EVENT_TOUCH_BEGIN, event, sizeof (*event));
+ 
+   if (seat->touch_id == -1 && priv->mode == PHOC_CURSOR_PASSTHROUGH) {
+@@ -1592,6 +1619,15 @@
+     }
+ 
+     phoc_input_method_relay_im_submit (&seat->im_relay, surface);
++
++    /* Tapping a text field asks for the OSK even if the client kept keyboard
++     * focus and therefore never re-sends `enable`. Whether this touch is a tap
++     * is only known once it ends. */
++    priv->tap.pending = TRUE;
++    priv->tap.touch_id = event->touch_id;
++    priv->tap.x = lx;
++    priv->tap.y = ly;
++    priv->tap.time_msec = event->time_msec;
+   }
+ }
+ 
+@@ -1603,6 +1639,7 @@
+   struct wlr_touch_point *point;
+   PhocTouchPoint *touch_point;
+   PhocCursorPrivate *priv = phoc_cursor_get_instance_private (self);
++  gboolean tapped = FALSE;
+ 
+   g_assert (PHOC_IS_CURSOR (self));
+ 
+@@ -1611,6 +1648,18 @@
+   if (!touch_point)
+     return;
+ 
++  /* A drag that scrolls a page began with the same touch down but ends away
++   * from where it started (or much later), so it must not show the OSK. */
++  if (priv->tap.pending && priv->tap.touch_id == event->touch_id) {
++    const double dx = touch_point->lx - priv->tap.x;
++    const double dy = touch_point->ly - priv->tap.y;
++    const guint32 duration = event->time_msec - priv->tap.time_msec;
++
++    tapped = dx * dx + dy * dy <= PHOC_TAP_MAX_DISTANCE * PHOC_TAP_MAX_DISTANCE &&
++             duration <= PHOC_TAP_MAX_DURATION_MS;
++  }
++  priv->tap.pending = FALSE;
++
+   handle_gestures_for_event_at (self, touch_point->lx, touch_point->ly,
+                                 PHOC_EVENT_TOUCH_END, event, sizeof (*event));
+   phoc_cursor_remove_touch_point (self, event->touch_id);
+@@ -1631,7 +1680,13 @@
+     phoc_cursor_update_focus (self);
+   }
+ 
+-  send_touch_up (self->seat, point->surface, event);
++  /* send_touch_up() destroys the touch point, so keep the surface around */
++  struct wlr_surface *surface = point->surface;
++
++  send_touch_up (self->seat, surface, event);
++
++  if (tapped && surface)
++    phoc_input_method_relay_im_activate (&self->seat->im_relay, surface);
+ }
+ 
+ 
+--- a/src/input-method-relay.c
++++ b/src/input-method-relay.c
+@@ -633,3 +633,34 @@
+ 
+   submit_preedit (self, text_input);
+ }
++
++/**
++ * phoc_input_method_relay_im_activate:
++ * @self: The relay
++ * @surface: The surface the press or tap happened on
++ *
++ * Ask the input method to show its surface again if the given surface has an
++ * enabled text input.
++ *
++ * Hiding the keyboard does not change the client's keyboard focus, so a client
++ * that keeps focus has no reason to send enable again. Without this, tapping a
++ * text field after the keyboard was dismissed does nothing.
++ */
++void
++phoc_input_method_relay_im_activate (PhocInputMethodRelay *self, struct wlr_surface *surface)
++{
++  PhocTextInput *text_input;
++
++  g_return_if_fail (self);
++  g_return_if_fail (surface);
++
++  if (!self->input_method || !phoc_input_method_relay_is_enabled (self, surface))
++    return;
++
++  text_input = relay_get_focused_text_input (self);
++  if (!text_input)
++    return;
++
++  g_debug ("Activating the input method for surface %p", (void *)surface);
++  activate_osk (text_input);
++}
+--- a/src/input-method-relay.h
++++ b/src/input-method-relay.h
+@@ -47,6 +47,8 @@
+                                          struct wlr_surface   *surface);
+ void phoc_input_method_relay_im_submit  (PhocInputMethodRelay *self,
+                                          struct wlr_surface   *surface);
++void phoc_input_method_relay_im_activate (PhocInputMethodRelay *self,
++                                          struct wlr_surface   *surface);
+ 
+ 
+ G_END_DECLS

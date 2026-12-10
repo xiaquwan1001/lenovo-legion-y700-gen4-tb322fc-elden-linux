@@ -15,7 +15,16 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-10（11:2x CST，第七十二轮收口：真机 UX 抽检常驻、T114–T124、aw88461 评审判读、phosh .deb 重打包））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-10（15:1x CST，第七十三轮收口：Mobian 7.3 + quilt 化备料、T114 上游成品包、通信闸门、T120 局部修））
+> **★ 2026-12-10 15:1x CST（第七十三轮；派单 = `.pi/plans/2026-12-10-第七十三轮/{PLAN.md,gate.sh}`，一页 = `reports/round-73-summary-20261210.md`；`gate.sh --all` = PASS=58 / FAIL=0 / SKIP=1）**：
+> ① **Mobian 上游动向定案**：per-device 分支已整体迁 **7.3**（4 个 SoC 到 7.3.8，12-06/07；7.2 线停 11-01/02），新设备 `milos` 走「新切 `mobian-<soc>-7.3` + `wip/<user>/7.3-<soc>` + draft MR `!65`」；**形态 = quilt + 4 层 fragment、`Source: linux-7.3-<soc>`、目标分支不含 `debian/`**；issue **#61 仍零回复 6 天**（`reports/mobian-upstream-survey-r73-20261210.md`）。
+> ② **两件备料做实**：树内 `wip/mobian-sm8750-7.3`（base `upstream/7.3.8` = `5c986616`，6 枚提交全重放 + 8 处冲突裁决，`183 files +40710 −655`）= `reports/mobian-7.3-rebase-preflight-r73-20261210.md`；`patches/distro/mobian-sm8750-7.3-20261210/`（`Source: linux-7.3-sm8750` + `config/sm8750.config` 660 行 + **11 枚 quilt patch**，硬判据 = 非 debian 路径 0 差异，L0 独立复跑）= `reports/mobian-7.3-quilt-pack-r73-20261210.md`。
+> ③ **「Pipeline #1161145 failed」= 陈旧件**（旧 sha `ba689419f4` 的 commit-log 小写问题，r70 已修）；当前 MR 头管线 `1161994` = 18 success / 0 failed / 2 manual；`abi-compliance-checker` **不阻塞合并**（近 5 个已合 MR 管线全是 `manual`）⇒ **不 play**。
+> ④ **T114 上游成品包备好（零外发）**：补丁 +91/−3 + issue 27 行 + MR 28 行 + `SEND-PLAN.md`；L0 复核 = 被改文件与 `v0.59.0` 逐字节相同、`#409`/`#430` 真实同题、三态 MR 无同修法、失败来自环境 wlroots 头（阴性对照）= `reports/phoc-t114-upstream-r73-20261210.md`；**等 H25 一句放行**。
+> ⑤ **通信**：无新的我方线程来信；12-10 只 1 封实发（B14 `01:14:13Z`）；逐日频门 12-11…12-21 **除 12-15 外全 rc=0**（12-15 假红 = `send-rate.py --date` 不移动节奏层 `now`，见 `scripts/send-rate.py:721`）；aw88461 整包只差 `BASELINE.tsv` + `SEND.sh` + 放行（新台账 `B22` / 人工门 **H35**）。
+> ⑥ **T120 局部修**：展开态 `drag_mode=NONE` 降级删掉（**+5/−7**，718/718 PASS，**未部署**）；「放宽折叠态 15 px 把手」经几何复算判无效（surface 只有 15 px 在屏）；顶栏抽屉/Esc/Alt+F4 仍未修 = `reports/phosh-t120-drag-r73-20261210.md`。
+> ⑦ 收口：`check-doctor` **FAIL=0**；**零外发 / 零推仓 / 零设备写入**；本轮新坑 = `send-rate --date` 语义、salsa `v7.3.8` 不存在（只有 `upstream/7.3.8`）、共享 phosh 树被并发还原、chroot 编译错误被 `tail -20` 吃掉。
+
 > **★ 2026-12-10 11:2x CST（第七十二轮收口；过程 = `TASKS/sessions/2026-12-10-第七十二轮.md`，一页 = `reports/round-72-summary-20261210.md`）**：
 > ① **常驻真机 UX 抽检（D26）**：`TASKS/UX-FIELD.md`（情景矩阵 + 判据清单）+ `scripts/ux-probe.sh`（13 条机检、三态、`--selftest`）+ user 级 systemd timer `elden-ux-probe.timer`（6 h，active）；台账条目 = T114–T122。
 > ② **本机 UX 修复**：T114 = phoc tap 判定（`im_activate` 移到 touch-up，位移 ≤10 px 且 ≤400 ms，`/usr/bin/phoc` = `345d1e64…`；上游化草案 `patches/upstream/phoc-osk-activate-intent-20261210/`）；T116/T117 = stevia 中文候选空格 + word 补全门控（`733828df…`）；T119 = 删未受 dpkg 管理的 `bettbox.desktop`；T121 = 电源键/旋转（用户验收通过）；T123 = 会话重拉真因 `gnome-session-init-worker` 撞 `TransactionIsDestructive`（`PITFALLS #889`）。
