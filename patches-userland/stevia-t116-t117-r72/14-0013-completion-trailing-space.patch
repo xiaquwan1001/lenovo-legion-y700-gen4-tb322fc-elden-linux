@@ -1,0 +1,55 @@
+From: elden lane <elden@localhost>
+Subject: [PATCH] pos-input-surface: only add a trailing space to word completions
+
+on_completion_selected() appended a space to every completion that does not go
+through lookup_completion().  That fallback is the word completion semantic
+(after picking "hello" you want to type on), but it also hits completers that
+never implement lookup_completion(), i.e. every CJK candidate of the pipe
+completer: picking a character left a space in the text.
+
+Decide per completion instead: only a completion that ends in an ASCII letter
+or digit gets the space.  Candidates that are words of their own - CJK ones -
+are committed as they are.
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -471,6 +471,28 @@
+ }
+ 
+ 
++/* Word completers (presage among them) are picked to fill in the rest of a
++   word, so the committed word has to be followed by a space for the user to
++   continue typing.  Candidates that are words of their own (CJK ones, which
++   never go through lookup_completion) must not get one: the space stays in the
++   text.  Decide per completion: only a trailing ASCII letter or digit - as in
++   "hel<lo>" - asks for the space. */
++static gboolean
++completion_wants_trailing_space (const char *completion)
++{
++  const char *last;
++  gunichar ch;
++
++  if (completion == NULL || *completion == '\0')
++    return FALSE;
++
++  last = g_utf8_find_prev_char (completion, completion + strlen (completion));
++  ch = g_utf8_get_char_validated (last, -1);
++
++  return ch < 0x80 && g_ascii_isalnum ((gchar) ch);
++}
++
++
+ static void
+ on_completion_selected (PosInputSurface *self, const char *completion)
+ {
+@@ -485,8 +507,10 @@
+ 
+   if (lookup)
+     send = g_strdup (lookup);
+-  else
++  else if (completion_wants_trailing_space (completion))
+     send = g_strdup_printf ("%s ", completion);
++  else
++    send = g_strdup (completion);
+ 
+   /* Some completers like uim need more control than just submitting the selection */
+   if (pos_completer_set_selected (self->completer, completion) == FALSE)

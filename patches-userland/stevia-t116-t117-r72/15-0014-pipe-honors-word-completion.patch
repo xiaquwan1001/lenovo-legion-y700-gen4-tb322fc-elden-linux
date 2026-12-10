@@ -1,0 +1,51 @@
+From: elden lane <elden@localhost>
+Subject: [PATCH] pos-input-surface: keep the pipe completer behind the word completion switch
+
+The pipe completer is listed in completer_composes_by_itself() so that it also
+works on clients that never advertise CONTENT_HINT_COMPLETION.  That list wins
+over completion_enabled, which is what the "word completion" switch in the
+layout menu sets: with the switch off the pipe completer still produced
+candidates.
+
+pipe does not compose inside the client, it only fills the completion bar, so
+it belongs to a different group than Rime: it keeps the "no client hint needed"
+behaviour but stays subject to the user's switch.  Split the check and gate the
+pipe case on completion_enabled.
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -2710,7 +2710,24 @@
+ 
+   name = pos_completer_get_name (completer);
+ 
+-  return g_strcmp0 (name, "Rime") == 0 || g_strcmp0 (name, "pipe") == 0;
++  return g_strcmp0 (name, "Rime") == 0;
++}
++
++/* The pipe completer doesn't compose inside the client either - it only fills
++   the completion bar - so it must work without the client's completion hint
++   too.  It is however the completer that produces candidates, so it stays
++   subject to the word completion switch of the layout menu. */
++static gboolean
++completer_only_fills_completion_bar (PosCompleter *completer)
++{
++  const char *name;
++
++  if (completer == NULL)
++    return FALSE;
++
++  name = pos_completer_get_name (completer);
++
++  return g_strcmp0 (name, "pipe") == 0;
+ }
+ 
+ gboolean
+@@ -2729,6 +2746,9 @@
+   if (completer_composes_by_itself (self->completer))
+     return TRUE;
+ 
++  if (completer_only_fills_completion_bar (self->completer))
++    return self->completion_enabled;
++
+   /* Layout has an "implicit" completer (e.g. varnam) */
+   child = hdy_deck_get_visible_child (self->deck);
+   if (POS_IS_OSK_WIDGET (child) &&
