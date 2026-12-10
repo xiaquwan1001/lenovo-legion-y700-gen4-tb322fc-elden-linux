@@ -96,13 +96,14 @@ run_checks() {
 	fi
 	[ "$(kv isensor)" = "active" ] && ok "S2 iio-sensor-proxy = active" || skip "S2 iio-sensor-proxy = $(kv isensor)（inactive/failed ⇒ 自动旋转与亮度自适应断链）"
 	[ -n "$(kv fastrpc)" ] && ok "S3 fastrpc 节点在：$(kv fastrpc)" || skip "S3 /dev/fastrpc-* 缺失（ADSP/SSC 未起）"
+	# S4 口径（2026-12-10 修正，第二次）：`undefined` **不是故障** —— r71 已定因并实测
+	# （reports/sensor-orientation-undefined-r71-20261209.md：平放/未倾斜 35° 时 `orientation_calc()` 返回 prev，
+	#  初值即 undefined；phosh 在 undefined 时保持当前 transform，用户实测旋转正常）⇒ 只能当信息行，不许判红。
 	local ori; ori=$(kv orientation)
 	if [ -z "$ori" ]; then
 		skip "S4 AccelerometerOrientation 取不到"
-	elif [ "$ori" = "undefined" ]; then
-		bad "S4 AccelerometerOrientation = undefined ⇒ 方向不可用（自动旋转失效的机检面，见 reports/sensor-orientation-undefined-r71-20261209.md）"
 	else
-		ok "S4 AccelerometerOrientation = $ori"
+		skip "S4 AccelerometerOrientation = $ori（信息行：undefined = 平放/未倾斜的正常初值，非故障，旋转靠人肉转一次验）"
 	fi
 
 	# --- H 硬件/电源面 ----------------------------------------------

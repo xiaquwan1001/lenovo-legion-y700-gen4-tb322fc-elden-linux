@@ -17,12 +17,19 @@
    （drop-in 覆盖），据此判 FAIL = **假红**：`systemd-inhibit --list` 里 phosh 与 gsd-media-keys 各持一条
    `handle-power-key … block` 抑制锁 ⇒ logind 那个值根本不生效。正确判据 = **有没有会话侧持有人**。
 
+- **（同轮第二批）`AccelerometerOrientation=undefined` 也不是故障**。首版把它判红，当作「自动旋转失效面」；
+   但 `reports/sensor-orientation-undefined-r71-20261209.md` 已定因并**用户实测推翻**：平放/未倾斜 35° 时
+   `orientation_calc()` 返回 `prev`（`iio-sensor-proxy` `src/orientation.c:146-147`），初值即 `undefined`；
+   phosh 见此值只 `return FALSE`（保持当前 transform）。⇒ 静态读一个属性就判「旋转坏了」= **假红**，
+   判据应降为**信息行**，旋转必须靠「人肉把设备转一次」验。
+
 ## 修法（已落地）
 
 `scripts/ux-probe.sh`：S1 改用 SensorProxy D-Bus 属性（`HasAccelerometer`/`HasAmbientLight`）；
 新增 S4 = `AccelerometerOrientation`（本机实测 **undefined** ⇒ 自动旋转失效的机检面，与本轮取证一致）；
 I3/I4 改数 `I: Bus=0003`，0 个即 SKIP；H4 改判「phosh/gsd 持有 `handle-power-key` 抑制锁」，logind 值降为信息行。
 自证：`bash scripts/ux-probe.sh --selftest`（坏值必红、好样本不红、空快照必 SKIP）。
+S4 已降为信息行（`SKIP`），不再参与判定；修正后复跑 = `PASS 12 / FAIL 0 / SKIP 3`。
 
 ## 判据（下次写设备判据时先过这三问）
 

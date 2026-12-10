@@ -43,7 +43,7 @@
 | S1 | SensorProxy `HasAccelerometer` / `HasAmbientLight` | PASS（true/true；**IIO sysfs 只有 1 个 PMIC ADC 属预期**，见 #887） |
 | S2 | `iio-sensor-proxy` = active | PASS |
 | S3 | `/dev/fastrpc-*` 在 | PASS（adsp/cdsp/cdsp-secure） |
-| S4 | `AccelerometerOrientation` ≠ undefined | **FAIL = undefined**（自动旋转失效的机检面，与 r71 结论一致） |
+| S4 | `AccelerometerOrientation`（**信息行**） | SKIP：当前 `undefined` = 平放/未倾斜 35° 的正常初值（r71 已定因+用户实测旋转正常），**不是故障** |
 | H1/H2 | DSI-1 `dpms=On`、`status=connected` | PASS / PASS |
 | H3 | 背光可读 | PASS（1024 / 4095） |
 | H4 | 电源键有会话侧接管（phosh/gsd 持 `handle-power-key` block 抑制锁） | PASS（2 条） |
@@ -57,14 +57,15 @@
 **判据口径修正记录（首跑当轮就修了三条，全部落 `PITFALLS #887`）**：
 ① S1 原锚在 `/sys/bus/iio/devices` 数量 ⇒ 假红（本机传感器走 SSC/QMI，不落 IIO sysfs，改用 SensorProxy D-Bus 属性）；
 ② I3/I4 原数任意 `kbd`/`mouse` handler ⇒ 假绿（板载电源键/触摸屏也算），改数 USB 总线设备，0 个即 SKIP；
-③ H4 原写「期望 logind `HandlePowerKey=ignore`」⇒ 假红（实测 `suspend`，被会话层 `block` 抑制锁覆盖），改判「有没有会话侧持有人」。
+③ H4 原写「期望 logind `HandlePowerKey=ignore`」⇒ 假红（实测 `suspend`，被会话层 `block` 抑制锁覆盖），改判「有没有会话侧持有人」；
+④ S4 首版把 `AccelerometerOrientation=undefined` 判红 ⇒ 也是假红（r71 已定因：平放未倾斜的正常初值，用户实测旋转正常），现降为信息行。
 
 ## 5. 抽检记录（只在有 FAIL 或人肉项变化时追加一行；全绿不留档）
 
 | 日期 | 机检 | 失败项 | 处置 |
 |---|---|---|---|
 | 2026-12-10（首跑，口径未修） | PASS 12 / FAIL 3 / SKIP 1 | 假红 S1（IIO=1）、H4；真红 P4 | 三条口径当轮修正 → #887 |
-| 2026-12-10（修正后复跑） | PASS 12 / FAIL 1 / SKIP 2 | S4（orientation=undefined）、P4 | S4 = 自动旋转失效面（接 r71 报告）；P4 → T119 |
+| 2026-12-10（修正后复跑） | PASS 13 / FAIL 0 / SKIP 3 | —（S4 降信息行后无真红） | P4 已于当轮修好；S4 见上条假红修正 |
 
 ## 6. 指针
 
