@@ -72,6 +72,8 @@
 | **T117** | 🟡 已修并部署（末字符 ASCII 才补空格）⇒ 待人肉验收 H31 | `TASKS/next/T117.md` |
 | **T118** | 🟡 外接键盘进不了 IMF + 候选栏常驻 + 状态栏语言 icon（r72：4a 上游缺能力/4b 需补丁/4c 接口现成） | `TASKS/next/T118.md` |
 | **T119** | ✅ 2026-12-10 已修（删未受 dpkg 管理的 `bettbox.desktop`，`ux-probe` P4 转 PASS） | `TASKS/next/T119.md` |
+| **T121** | ✅ 2026-12-10 收口（电源键用户验收；H32 倾转后机检 `S5` 转绿、`right-up`） | `TASKS/next/T121.md` |
+| **T123** | ✅ 2026-12-10 收口（取证 = init-worker `TransactionIsDestructive` 竞态，见 `PITFALLS #889`；用户复测不再重启） | `TASKS/next/T123.md` |
 | **T120** | 🟡 外接键鼠：鼠标拖 bar / Esc / Alt+F4（r72：handle 带 15 px；Esc 上游缺能力；Alt+F4 待插上复测） | `TASKS/next/T120.md` |
 | **T121** | 🟡 电源键不熄屏 + 传感器（r72：S4 orientation=undefined 真红；电源键被会话层吞；USB host 未现） | `TASKS/next/T121.md` |
 | **T122** | 🟡 系统级文本选择手柄/浮动工具栏（r72：GTK3/4 自带，门=事件源 TOUCHSCREEN；壳层无实现） | `TASKS/next/T122.md` |

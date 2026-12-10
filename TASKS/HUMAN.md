@@ -33,6 +33,7 @@
 | **H30** | **按一次电源键**（5 秒；验 T121 的熄屏链） | ~5 s | 点亮状态按一次 ⇒ 立刻熄灭（`dpms=Off`）；再按 ⇒ 点亮。若**不熄灭**，立刻回报，我按 `journalctl -b \| grep -i "power key"` 判是键没到还是动作没跑（2026-12-10 已用 uinput 注入 `KEY_POWER` 验证过全链是通的） | `TASKS/next/T121.md` |
 | **H31** | **中文候选不再带空格 + word 补全门控生效**（2 分钟；验 T117/T116，`2026-12-10 09:31` 已部署新件 `733828df…`） | ~2 min | ① 中文输入连点两个候选 ⇒ 上屏两字之间**无空格**；② 布局菜单关掉 word 补全 ⇒ 打 `nihao` **无中文候选**，打开后恢复；③ 英文词补全选词仍自动补空格。任一不符立刻回报，回滚 = `cp -a /usr/bin/phosh-osk-stevia.dpkg-dist /usr/bin/phosh-osk-stevia`（旧件 sha `bc9f7ed0…`） | `TASKS/next/T116.md`、`T117.md`、`reports/stevia-t116-t117-r72-20261210.md` |
 | **H32** | **倾一次设备（10 秒；验 T121 自动旋转回归）** | ~10 s | 竖持 3 s → 横持 3 s → 放平；我这边读 `AccelerometerOrientation` 是否出现 `left-up/right-up/normal` 且 journal 出现 `orientation changed`。若**一直是 undefined** ⇒ 确认是重启后的回归，我按 r71 配方查方向计算链 | `TASKS/next/T121.md` |
+| **H33** | **T114 人肉验收（3 分钟）**：拖拽滚动不弹键盘 | ~3 min | ① Firefox 聚焦搜索框 → 键盘弹起 → 下滑收起；② **同一页面拖拽滚动 3 屏** ⇒ 键盘**保持收起**（`busctl --user get-property sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 Visible` 仍 `b false`）；③ 轻点输入框 ⇒ 正常弹起（`b true`）。不过就回滚：`install -m 0755 /root/bak-ux-r72/phoc-82c0c595-20261203 /usr/bin/phoc && systemctl restart greetd` | `TASKS/next/T114.md`、`reports/phoc-t114-tap-r72-20261210.md` §5 |
 
 | # | 动作 | 用时 | 判据 | 指针 |
 |---|---|---|---|---|
