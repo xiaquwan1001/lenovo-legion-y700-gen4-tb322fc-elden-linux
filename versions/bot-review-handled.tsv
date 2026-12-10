@@ -191,3 +191,4 @@ b53bf164e9b658b6	-	-	true-open（r72 triage）：i2c_device_shutdown() 仅在 dr
 7e9527945d350b5f	-	-	true-open（r72 triage）：5/6 未动 VBATCTRL（base:298-301 与 v5:314-318 逐字相同），per-model 只 PLAYCFG3 BRK_BST_MD（v5:291-296）⇒ 提交信息 VBATCTRL/『per model』句不实。v6 改：删该句	2026-12-10
 ed3a8174ebb42c12	-	-	design-note（r72 triage）：bot 自述非 bug；aw86927_stop（v5:328-365）内已有早返回，末行直返风格自洽，checkpatch --strict 0 warning ⇒ 不改代码，v6 cover 一句说明	2026-12-10
 80e8485beb75fe75	-	-	true-open（r72 triage）：v5 新增 3 处多行注释把正文放 /* 行（v5:458-461、829-832、866-869），本文件既有做法是 /* 独占一行（base:2、base:206）⇒ 文件内不一致。v6 改：3 处改 /* 换行 + * 	2026-12-10
+aad130ca8f6309e8	-	-	fixed in v3: faulted flag removed; aw88461_recover() resets and replays ACF/I2S (r74 D10 judged, grep faulted=0 in v3+followup)	2026-12-10

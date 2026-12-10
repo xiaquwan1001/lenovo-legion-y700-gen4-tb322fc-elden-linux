@@ -403,3 +403,6 @@ wl2868c-v12-20261117	20261102060458.461372-5-xiaqinghuan@mail.ustc.edu.cn	b:subj
 wl2868c-v12-20261117	20261102060458.461372-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-10
 wl2868c-v12-20261117	20261031034300.272730-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=arm64 dts qcom sm8750 lenovo elden describe the wl2868c regu）	2026-12-10
 wl2868c-v12-20261117	20261022140811.469417-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=clk qcom dispcc sm8750 reset the mdss blocks at probe when t）	2026-12-10
+aw86927-v5-prep-20261207	179679625835.4019180.14963105166187788552@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=arm64 dts qcom sm8750 lenovo elden describe）	2026-12-10
+aw86927-v5-prep-20261207	179686524918.952331.4912531992509984381@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=arm64 dts qcom sm8750 lenovo elden describe）	2026-12-10
+aw88461-followup-20261210	20261201060310.2982169-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 5 词；lore=asoc dt bindings awinic aw88395 add the aw88461 variant）	2026-12-10
