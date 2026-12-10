@@ -363,3 +363,8 @@ linux-firmware-sm8750-tplg-20261208	179678663006.2882865.11928220831810406634@ma
 wcn7861-bt-v2-20261205	20261207052222.211349-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=bluetooth dt bindings qcom wcn7850 bt add wcn7861 fallback）	2026-12-09
 elden-dts-v10-delta-20261205	179679625835.4019180.14963105166187788552@mail.ustc.edu.cn	a+b:contains:7	2026-12-09
 wl2868c-v12-20261117	20261107015014.22374-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-09
+aw88461-followup-20261210	20261022140811.469417-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=clk qcom dispcc sm8750 reset the mdss blocks at probe when t）	2026-12-10
+aw88461-followup-20261210	20261106112811.963923-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 two type c connectors sharing one hs data bus）	2026-12-10
+aw88461-followup-20261210	20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-10
+aw88461-followup-20261210	20261031150154.1106455-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb dwc3 fixes for two connectors sharing one hs bus）	2026-12-10
+aw88461-followup-20261210	20261104032706.210042-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 two type c connectors sharing one hs data bus）	2026-12-10

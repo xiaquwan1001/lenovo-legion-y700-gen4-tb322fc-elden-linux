@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""send-rate.py — 每收件人域 / 每邮件列表 / 每系列的**每日发信频率闸**（2026-12-05 立）。
+"""send-rate.py — 发信频率/节奏闸：每域/列表/系列族每天 ≤1；目标子系统列表 7 天 ≤2；同系列族间隔 ≥2 天；答复只按地址 ≤3/天。
 
 为什么有这个（2026-12-05 事故，维护者当面点名）：
   WCN7861 Bluetooth 系列 **v1 2026-12-05T01:59:45Z** 投出，**v2 2026-12-05T05:00:48Z**（同一 UTC 日、
@@ -9,6 +9,23 @@
   ⇒ 现有门（preflight / send-approval）只看**内容**，**完全不看收件人当天已经收过几次**。
   本脚本补这一面：**同一收件人域一天最多一次投递；同一邮件列表一天最多一次；同一系列族
   （`-v2`/`-v3`/`-sent-日期` 等后缀剥掉后同名）一天最多一次。**
+
+第二段（2026-12-10 立，`Marco Giunta` 口径）：只卡「一天一次」不够——**11-30 投 aw88461 v1、
+12-01 投 v3、12-02 投 sm8250-widgets**，每次都跨了 UTC 日，闸门全绿，但同一个人两天内收到 3 个系列。
+Marco 原文（aw88461 评审，INBOX 12052 末段）：
+  “you sent 3 series in the span of 2 days. Please don't do that. … please give actual humans
+   time to look into the code before resubmitting, unless something is seriously broken.”
+⇒ 新增两层**节奏**（只对新系列/新版本，答复不受限，见下「类别」）：
+  · **窗口**：同一**目标子系统列表**（linux-sound / linux-bluetooth / linux-input …），滚动 7 天内 ≤2 次
+    投递（第三次起硬拦）——「两天三系列」直接不可能。全仓广播列表（lkml / devicetree / arm-msm /
+    dri-devel / arm-kernel）**不计**：实测历史 44 个 series 事件里 36 个都 Cc 这几张，按它们算等于
+    把上游线全卡死；维护者感知的「你发太快」落在目标列表上。
+  · **间隔**：同一系列族两版之间 ≥2 天（48 h）——给人类时间；真有急修走 `--override-reason`（审计）。
+
+类别（台账行与待发件都按 series 名判定，台账不加列、无需迁移）
+  · `series` = 新系列 / 新版本（`<名>-v2`、`<名>-20261205` …）：受全部三层（日 / 窗口 / 间隔）。
+  · `reply`  = 回信与散件（`mail-*` / `reply-*` / `ping-*` / `*-reply`）：**不受上两段限制**——
+    逐条回应是维护者要的行为，卡它就等于逼人拖着不回；只按**具体地址**限 ≤3 封/天（`--reply-cap`）。
 
 口径（三件，缺一不可）
   1. 个人地址 → 键 = **域**（`holtmann.org` / `kernel.org` / `gmail.com` …）：
@@ -33,6 +50,8 @@
   scripts/send-rate.py --record --from-log patches/upstream/<系列>/logs/sent-<UTC>.txt
   scripts/send-rate.py --stats [--days 7]        # 近 N 天每键投递数（人看/审计）
   scripts/send-rate.py --self-test               # 离线自检（含 NEG：被拦必须拦）
+  scripts/send-rate.py --check --no-pace …       # 只跑「一天一次」那层（A/B 或诊断用，正常别关）
+  scripts/send-rate.py --pace-cap N --pace-window-days D --family-gap-days G --reply-cap R
 
 退出码：0 = 当天该键组合无超额（可发）；1 = 有键超额（**拒发**）；2 = 用法/环境错。
 边界：本闸只判频率，**不判内容/收件人是否合理**（那是 preflight G1–G7 与 approval 的事）。
@@ -92,6 +111,24 @@ ADHOC_PREFIXES = ("mail-", "ping-", "reply-")
 OVERRIDES = Path("versions/send-log-overrides.tsv")
 OVERRIDE_MIN_REASON = 12
 
+# 节奏层缺省（口径见文件头「第二段」）。数字来源 = Marco Giunta 2026-12-09 原话 + 本仓
+# 2026-11-30/12-01/12-02 那次真实投递序列（三天三系列，旧闸全绿）：
+PACE_WINDOW_DAYS_DEFAULT = 7
+PACE_CAP_DEFAULT = 2
+FAMILY_GAP_DAYS_DEFAULT = 2
+REPLY_CAP_DEFAULT = 3
+
+# 广播型列表：几乎每封都会 Cc，按它们算频率 = 整个上游线被卡死（2026-12-10 实测：历史 44 个 series
+# 事件里 36 个都会踩上 devicetree/arm-msm/dri-devel/lkml 的计数）。维护者感知的「你发太快」发生在
+# **目标子系统列表**（linux-sound / linux-bluetooth / linux-input …），不在这几张全仓广播上。
+BROADCAST_LISTS = {
+    "linux-kernel@vger.kernel.org",
+    "devicetree@vger.kernel.org",
+    "linux-arm-msm@vger.kernel.org",
+    "dri-devel@lists.freedesktop.org",
+    "linux-arm-kernel@lists.infradead.org",
+}
+
 
 # ---------------------------------------------------------------- 键推导
 def load_recipient_parser():
@@ -126,6 +163,23 @@ def is_list_addr(addr):
     if dom == "kernel.org":
         return local in KERNEL_ORG_LISTS or local.startswith("linux-")
     return False
+
+
+def event_kind(series):
+    """台账行/待发件的类别：`reply`（回信/散件）或 `series`（新系列/新版本）。
+
+    只看 series 名，不需要台账新列 —— 存量 66 行一律按同一规则现判，回填/历史口径不变。
+    """
+    s = (series or "").strip().lower()
+    if not s:
+        return "series"
+    if s.startswith(ADHOC_PREFIXES) or s.endswith("-reply") or "-reply-" in s:
+        return "reply"
+    return "series"
+
+
+def parse_utc(stamp):
+    return datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
 
 
 def keys_for(addrs, series=None):
@@ -297,6 +351,64 @@ def check(rows, keys, date, cap):
     return hit, blocked
 
 
+def pace_keys(addrs):
+    """节奏层的键：只取**目标子系统列表**（列表地址、减去广播列表）。
+
+    为什么不按人域/个人地址：2026-12-10 实录里 DT 三位维护者（robh / conor+dt / krzk+dt）7 天内各收到
+    **12** 个 series（不同子系统、每封都 Cc devicetree），按人卡会把整条 DT 上游线押死；
+    而 Marco 那次「3 series / 2 days」全落在 `linux-sound@vger.kernel.org` 上 —— 目标列表才是受体。
+    个人地址的频率由上一层「1 次/天/域」管。
+    """
+    return {a.strip().lower() for a in addrs
+            if a.strip() and is_list_addr(a) and a.strip().lower() not in BROADCAST_LISTS}
+
+
+def check_pace(rows, addrs, series, now, window_days, cap, family_gap_days):
+    """Marco 口径的两层节奏（只累计 `series` 类事件；答复不占额度也不被拦）。
+
+    · 窗口：同一**目标列表**滚动 `window_days` 天内 ≤ `cap` 次；
+    · 间隔：同一**系列族**两版之间 ≥ `family_gap_days` 天。
+    返回 (violations, window)：violations = [{"reason", "key", "utc", "series", "n"}]，
+    window = {键: [(utc, series), …]}（滚动窗口内已用的次数，供人读）。
+    """
+    violations, window = [], {}
+    cand_lists = pace_keys(addrs)
+    cand_family = {k for k in keys_for(addrs, series) if k.startswith("family:")}
+    edge = now - timedelta(days=window_days)
+    for r in rows:
+        if event_kind(r["series"]) != "series":
+            continue
+        try:
+            when = parse_utc(r["utc"])
+        except ValueError:
+            continue
+        if family_gap_days > 0:
+            for k in sorted(effective_keys(r) & cand_family):
+                if now - when < timedelta(days=family_gap_days):
+                    violations.append({"reason": "family-gap", "key": k, "utc": r["utc"],
+                                       "series": r["series"], "n": 1})
+        if window_days > 0 and when >= edge:
+            for k in sorted(pace_keys(r["addresses"]) & cand_lists):
+                window.setdefault(k, []).append((r["utc"], r["series"]))
+    for k, evs in window.items():
+        if cap > 0 and len(evs) >= cap:
+            violations.append({"reason": "pace", "key": k, "utc": evs[-1][0],
+                               "series": evs[-1][1], "n": len(evs)})
+    return violations, window
+
+
+def check_replies(rows, addrs, date, cap):
+    """答复只按**具体地址**计：同一地址同一 UTC 日最多 `cap` 封。返回 (已用数, 是否拦)。"""
+    want = {a.lower() for a in addrs}
+    n = 0
+    for r in rows:
+        if r["utc"][:10] != date or event_kind(r["series"]) != "reply":
+            continue
+        if want & {a.lower() for a in r["addresses"]}:
+            n += 1
+    return n, (cap > 0 and n >= cap)
+
+
 def record_override(repo, date, series, blocked, reason, keys=()):
     """把一次人工改道写进审计文件（append-only）：谁在什么日子、放过了哪些键、理由。"""
     p = Path(repo) / OVERRIDES
@@ -421,6 +533,73 @@ def selftest():
     want(ov.exists() and "oss.qualcomm.com" in ov.read_text(encoding="utf-8"), "改道记录落盘（含键与理由）")
     want(ov.read_text(encoding="utf-8").count("reply-x") == 1, "改道记录 append（一条一行）")
 
+    # ---- 2026-12-10（Marco 口径）：节奏层（窗口 + 间隔）与答复类别 ----
+    def srow(utc, series, addrs, msgid="-"):
+        return {"utc": utc, "series": series, "keys": sorted(keys_for(addrs, series)),
+                "addresses": [a.lower() for a in addrs], "n_msg": "1",
+                "msgid_first": msgid, "source": "test"}
+
+    want(event_kind("mail-20261202") == "reply" and event_kind("reply-loic") == "reply"
+         and event_kind("wcn7861-bt-reply") == "reply", "类别：散件/回信 ⇒ reply")
+    want(event_kind("aw88461-20261201-v3") == "series"
+         and event_kind("sm8250-widgets-20261202") == "series", "类别：新版本/新系列 ⇒ series")
+
+    # 真实事故序列回放（11-30 v1、12-01 v3、12-02 第三个系列）
+    ls = ["linux-sound@vger.kernel.org", "broonie@kernel.org"]
+    hist = [srow("2026-11-30T15:28:38Z", "aw88461-20261201", ls),
+            srow("2026-12-01T06:03:08Z", "aw88461-20261201-v3", ls)]
+    addrs3 = ["linux-sound@vger.kernel.org"]
+    keys3 = keys_for(addrs3, "sm8250-widgets-20261202")
+    _, blocked_old = check(hist, keys3, "2026-12-02", 1)
+    want(not blocked_old, "旧规则（一天一次）对 12-02 第三个系列是绿的 = 事故原样复现")
+    pace3, win3 = check_pace(hist, addrs3, "sm8250-widgets-20261202", parse_utc("2026-12-02T00:31:54Z"), 7, 2, 2)
+    want(any(v["reason"] == "pace" and v["key"] == "linux-sound@vger.kernel.org" for v in pace3),
+         "NEG：7 天窗口内第 3 次 ⇒ 节奏层拦住（两天三系列不再可能）")
+    pace2, _ = check_pace(hist[:1], addrs3, "sm8250-widgets-20261202", parse_utc("2026-12-02T00:31:54Z"), 7, 2, 2)
+    want(not [v for v in pace2 if v["reason"] == "pace"], "窗口内第 2 次 ⇒ 放行（≤2 次/7 天）")
+    old = [srow("2026-11-20T00:00:00Z", "z-old-1", ls), srow("2026-11-21T00:00:00Z", "z-old-2", ls)]
+    pace_slide, _ = check_pace(old, ["linux-sound@vger.kernel.org"], "z-new-20261202", 
+                               parse_utc("2026-12-02T00:00:00Z"), 7, 2, 2)
+    want(not [v for v in pace_slide if v["reason"] == "pace"], "窗口滑过（>7 天）⇒ 不占额度")
+
+    # 同系列族两版间隔 ≥2 天
+    fam = ["linux-sound@vger.kernel.org"]
+    one = [srow("2026-12-09T10:00:00Z", "aw88461-20261201", fam)]
+    kf = keys_for(fam, "aw88461-20261201-v3")
+    # 只看间隔层：窗口调 0 天，避免面量被 pace 混进来
+    gap_bad, _ = check_pace(one, fam, "aw88461-20261201-v3", parse_utc("2026-12-10T12:00:00Z"), 0, 2, 2)
+    want(any(v["reason"] == "family-gap" for v in gap_bad), "NEG：同族 26 h 后重投 ⇒ 间隔层拦")
+    gap_ok, _ = check_pace(one, fam, "aw88461-20261201-v3", parse_utc("2026-12-11T11:00:00Z"), 0, 2, 2)
+    want(not [v for v in gap_ok if v["reason"] == "family-gap"], "同族 49 h 后（≥2 天）⇒ 放行")
+
+    # 答复：不占人域/列表/系列族额度，只按地址限 3 封/天
+    rep = [srow("2026-12-10T02:00:00Z", "mail-20261210", ["marco.giunta@outlook.it"]),
+           srow("2026-12-10T03:00:00Z", "mail-20261210", ["marco.giunta@outlook.it"])]
+    want(check_replies(rep, ["marco.giunta@outlook.it"], "2026-12-10", 3) == (2, False),
+         "答复 2 封/天 ⇒ 仍可发（Marco 三封信可以当天逐封回）")
+    rep3 = rep + [srow("2026-12-10T04:00:00Z", "mail-20261210", ["marco.giunta@outlook.it"])]
+    want(check_replies(rep3, ["marco.giunta@outlook.it"], "2026-12-10", 3) == (3, True),
+         "NEG：答复第 4 封/天同址 ⇒ 拦（防刷屏）")
+    want(check_replies(rep3, ["other@example.com"], "2026-12-10", 3) == (0, False),
+         "NEG：别的地址不计入（按地址而非按域）")
+    pace_rep, _ = check_pace(rep3, ["marco.giunta@outlook.it"], "mail-20261210", 
+                             parse_utc("2026-12-10T05:00:00Z"), 1, 1, 2)
+    want(not pace_rep, "答复不占节奏层额度（每天 1 次/窗口 1 次的极端参数下也不拦）")
+    pace_mix, _ = check_pace(rep3 + one, ["marco.giunta@outlook.it"], "mail-20261210",
+                             parse_utc("2026-12-10T05:00:00Z"), 7, 2, 2)
+    want(not [v for v in pace_mix if v["reason"] == "pace"], "节奏层只累计 series 行，reply 行被跳过")
+
+    # 广播列表不计：一周边 12 封都 Cc devicetree 也不该拦；目标列表 2 次就拦
+    dt = [srow("2026-12-0%dT00:00:00Z" % d, "dt-batch-%d" % d, ["devicetree@vger.kernel.org"]) for d in (3, 4, 5, 6)]
+    pace_dt, _ = check_pace(dt, ["devicetree@vger.kernel.org"], "dt-batch-20261207", parse_utc("2026-12-07T00:00:00Z"), 7, 2, 2)
+    want(not [v for v in pace_dt if v["reason"] == "pace"],
+         "NEG：devicetree 这类全仓广播不占节奏额度（否则整个 DT 线发不出去）")
+    lsnd = [srow("2026-11-30T15:28:38Z", "aw88461-20261201", ls),
+            srow("2026-12-01T06:03:08Z", "aw88461-20261201-v3", ls)]
+    pace_snd, _ = check_pace(lsnd, ["linux-sound@vger.kernel.org"], "sm8250-widgets-20261202", parse_utc("2026-12-02T00:31:54Z"), 7, 2, 2)
+    want("linux-sound@vger.kernel.org" in {v["key"] for v in pace_snd if v["reason"] == "pace"},
+         "目标列表（linux-sound）2 次后第三次 ⇒ 拦")
+
     print("PASS=%d FAIL=%d" % (passes, fails))
     return 0 if fails == 0 else 1
 
@@ -434,6 +613,16 @@ def main():
     ap.add_argument("--date", default=datetime.now(timezone.utc).strftime("%Y-%m-%d"),
                     help="判定日（UTC，默认今天）")
     ap.add_argument("--cap", type=int, default=1, help="每键每天最多投递次数（默认 1）")
+    ap.add_argument("--pace-window-days", dest="pace_window_days", type=int, default=PACE_WINDOW_DAYS_DEFAULT,
+                    help="节奏层：滚动窗口天数（默认 %d；0 = 关窗口规则）" % PACE_WINDOW_DAYS_DEFAULT)
+    ap.add_argument("--pace-cap", dest="pace_cap", type=int, default=PACE_CAP_DEFAULT,
+                    help="节奏层：窗口内同一人域/列表最多几次投递（默认 %d）" % PACE_CAP_DEFAULT)
+    ap.add_argument("--family-gap-days", dest="family_gap_days", type=int, default=FAMILY_GAP_DAYS_DEFAULT,
+                    help="节奏层：同一系列族两版之间最少隔多少天（默认 %d；0 = 关）" % FAMILY_GAP_DAYS_DEFAULT)
+    ap.add_argument("--reply-cap", dest="reply_cap", type=int, default=REPLY_CAP_DEFAULT,
+                    help="答复：同一地址一天最多几封（默认 %d）" % REPLY_CAP_DEFAULT)
+    ap.add_argument("--no-pace", dest="no_pace", action="store_true",
+                    help="只跑「一天一次」那层（诊断/A-B 用；正常投递不要关）")
     ap.add_argument("--override-reason", dest="override_reason", default=None,
                     help="人工改道：键已满仍放行，并把理由写进 versions/send-log-overrides.tsv（≥%d 字）" % OVERRIDE_MIN_REASON)
     ap.add_argument("--from-send-sh", dest="from_send_sh", default=None)
@@ -528,44 +717,104 @@ def main():
         print("send-rate: 没有收件人可判（给 --to/--cc 或 --from-send-sh）", file=sys.stderr)
         return 2
     keys = keys_for(addrs, series)
-    hit, blocked = check(rows, keys, a.date, a.cap)
-    warns = cooldown_warns(rows, keys, datetime.now(timezone.utc), a.warn_hours)
+    kind = event_kind(series)
+    now = datetime.now(timezone.utc)
+    pace, window, reply_used = [], {}, 0
+    if kind == "reply":
+        # 答复：不占「人域/列表/系列族」额度（逐条回应是维护者要的行为），只按具体地址限流
+        reply_used, reply_blocked = check_replies(rows, addrs, a.date, a.reply_cap)
+        hit, blocked = {}, {}
+    else:
+        reply_blocked = False
+        hit, blocked = check(rows, keys, a.date, a.cap)
+        if not a.no_pace:
+            pace, window = check_pace(rows, addrs, series, now, a.pace_window_days,
+                                      a.pace_cap, a.family_gap_days)
+    pace_blocked = {v["key"] for v in pace}
+    blocked_all = set(blocked) | pace_blocked
+    warns = [] if kind == "reply" else cooldown_warns(rows, keys, now, a.warn_hours)
     if warns and not a.json:
         for k, u, s in warns:
             print("  WARN  冷却：%s 在 %s 已发过（%s）⇒ 同族连投会被维护者点名，建议 ≥%dh 间隔" % (
                 k, u, s, max(a.warn_hours, 1)), file=sys.stderr)
+    if pace and not a.json:
+        for v in pace:
+            if v["reason"] == "family-gap":
+                print("  PACE  %s：同系列族 %s 已发过（%s）⇒ 两版间隔 ≥%d 天（Marco 口径：给人类时间）" % (
+                    v["key"], v["series"], v["utc"], a.family_gap_days), file=sys.stderr)
+            else:
+                print("  PACE  %s：滚动 %d 天内已 %d 次（最近 %s / %s）⇒ 上限 %d 次" % (
+                    v["key"], a.pace_window_days, v["n"], v["utc"], v["series"], a.pace_cap),
+                    file=sys.stderr)
+        print("  PACE  广播列表不计频率（%s）：%d 张。" % (
+            "/".join(sorted(b.split("@")[0] for b in BROADCAST_LISTS)), len(BROADCAST_LISTS)),
+            file=sys.stderr)
+    if kind == "reply" and not a.json:
+        print("  REPLY 类别=答复（不占人域/列表/系列族额度）：同一地址今日已 %d 封，上限 %d" % (
+            reply_used, a.reply_cap), file=sys.stderr)
 
     if a.json:
         import json
-        print(json.dumps({"date": a.date, "cap": a.cap, "keys": sorted(keys),
+        print(json.dumps({"date": a.date, "cap": a.cap, "kind": kind, "keys": sorted(keys),
                           "hit": {k: v for k, v in hit.items()},
-                          "blocked": sorted(blocked),
-                          "cooldown_warns": [{"key": k, "utc": u, "series": s} for k, u, s in warns]}, ensure_ascii=False, indent=2))
+                          "blocked": sorted(blocked_all),
+                          "blocked_day": sorted(blocked),
+                          "blocked_pace": sorted(pace_blocked),
+                          "pace": pace,
+                          "pace_window": {k: [list(e) for e in v] for k, v in window.items()},
+                          "reply_used": reply_used,
+                          "cooldown_warns": [{"key": k, "utc": u, "series": s} for k, u, s in warns]},
+                         ensure_ascii=False, indent=2))
     else:
-        print("send-rate: 判定日 %s（UTC）· 上限 %d 次/天 · 收件人 %d 个 · 键 %d 个" % (
-            a.date, a.cap, len(addrs), len(keys)))
+        print("send-rate: 判定日 %s（UTC）· 类别 %s · 上限 %d 次/天 · 收件人 %d 个 · 键 %d 个" % (
+            a.date, kind, a.cap, len(addrs), len(keys)))
+        if kind != "reply" and not a.no_pace:
+            print("           节奏层：%d 天内同一目标列表 ≤%d 次（广播列表不计）；同系列族两版间隔 ≥%d 天" % (
+                a.pace_window_days, a.pace_cap, a.family_gap_days))
         for k in sorted(keys):
             prev = hit.get(k, [])
-            state = "BLOCKED" if k in blocked else ("已用 %d/%d" % (len(prev), a.cap) if prev else "clear")
-            print("  %-42s %-12s %s" % (k, state, " ".join("%s(%s)" % (u, s) for u, s, _ in prev)))
-    if blocked:
-        if a.override_reason is not None:
+            win = window.get(k, [])
+            if k in blocked:
+                state = "BLOCKED"
+            elif k in pace_blocked:
+                state = "PACE-BLOCKED"
+            elif prev:
+                state = "已用 %d/%d" % (len(prev), a.cap)
+            elif win:
+                state = "窗口 %d/%d" % (len(win), a.pace_cap)
+            else:
+                state = "clear"
+            detail = " ".join("%s(%s)" % (u, s) for u, s, _ in prev) or \
+                     " ".join("%s(%s)" % (u, s) for u, s in win)
+            print("  %-42s %-14s %s" % (k, state, detail))
+    if blocked_all:
+        if kind == "reply":
+            print("❌ 拒发：按地址计今日答复额度已满（已 %d 封，上限 %d）" % (reply_used, a.reply_cap),
+                  file=sys.stderr)
+        elif a.override_reason is not None:
             reason = " ".join(a.override_reason.split())
             if len(reason) < OVERRIDE_MIN_REASON:
                 print("send-rate: --override-reason 太短（%d < %d 字）⇒ 不认" % (len(reason), OVERRIDE_MIN_REASON),
                       file=sys.stderr)
                 return 2
-            p = record_override(a.repo, a.date, series, blocked, reason, keys)
-            print("⚠ OVERRIDE：%s 已用满的键 %s 按人工理由放行" % (a.date, ", ".join(sorted(blocked))),
+            p = record_override(a.repo, a.date, series, blocked_all, reason, keys)
+            print("⚠ OVERRIDE：%s 已用满的键 %s 按人工理由放行" % (a.date, ", ".join(sorted(blocked_all))),
                   file=sys.stderr)
             print("   理由：%s" % reason, file=sys.stderr)
             print("   改道记录已追加：%s（append-only，审计用）" % p, file=sys.stderr)
             return 0
-        print("❌ 拒发：%d 个频率键在 %s 已用满（%s）" % (len(blocked), a.date, ", ".join(sorted(blocked))),
-              file=sys.stderr)
-        print("   维护者口径：“you were told multiple times you send too many versions the same day” "
-              "⇒ 同一天不给同一域/同一列表/同一系列族发第二个版本；等下一个 UTC 日。", file=sys.stderr)
-        return 1
+        else:
+            print("❌ 拒发：%d 个频率键在 %s 已用满（%s）" % (len(blocked_all), a.date,
+                                                          ", ".join(sorted(blocked_all))), file=sys.stderr)
+            if pace_blocked:
+                print("   节奏层（Marco 口径，INBOX 12052）：同一目标列表 %d 天内 ≤%d 次、同系列族间隔 ≥%d 天。"
+                      % (a.pace_window_days, a.pace_cap, a.family_gap_days), file=sys.stderr)
+                print("   要么等窗口滑过/间隔够了，要么 --override-reason 写明对方要求加快或急修。",
+                      file=sys.stderr)
+            if blocked:
+                print("   维护者口径：“you were told multiple times you send too many versions the same day” "
+                      "⇒ 同一天不给同一域/同一列表/同一系列族发第二个版本；等下一个 UTC 日。", file=sys.stderr)
+            return 1
     return 0
 
 

@@ -75,6 +75,10 @@ address with incremental patches on top, rather than as a v4.」⇒ 命名 `aw88
    发前若要上机，需把驱动进内核并放一段音频，看 `dmesg` 有无 `PLL lock failed` / `amplifier ready failed`。
 2. `set_tdm_slot`/全速率/CCO_MUX/profile 控制等 10 号项未做（已在回信与封面声明为下一系列）。
 3. `PITFALLS`/`TASKS` 里的「v4」旧名作废：本目录 = 唯一真源（原 `aw88461-v4-20261210/` 已并入并删除）。
+4. **发信门（2026-12-10 起硬门）**：Marco 的「两天三系列」反馈已入闸 ⇒ `scripts/send-rate.py` 第二段
+   （目标列表 7 天 ≤2、同族间隔 ≥2 天；`--self-test` 42/0，报告 `reports/send-pace-gate-20261210.md`）。
+   本集 2026-12-10 判定 = **rc=1**（`kernel.org` 当日已有 1 次 series）⇒ 最早顺延到下一个 UTC 日；
+   三封回信（`reply-marco-*.txt`）属 reply 类，不受该门限制。
 
 ## 5. 复现
 

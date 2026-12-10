@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1392
+- 报告总数：1393
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -52,12 +52,12 @@
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
+| `send` | 7 | `send-pace-gate-20261210.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
 | `aw86927` | 6 | `aw86927-v5-bot-triage-r72-20261210.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
 | `round` | 6 | `round-72-summary-20261210.md` |
-| `send` | 6 | `send-preflight-m8-r31-20261206.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
@@ -1285,6 +1285,16 @@
 - `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
 - `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
 
+## `send`（7）
+
+- `send-pace-gate-20261210.md` — 发信节奏闸（send-rate.py 第二段）—— 2026-12-10
+- `send-preflight-m8-r31-20261206.md` — m8-mdss v6 系列投递预检复跑（第三十一轮 lane B）
+- `send-rate-limit-20261205.md` — 发信频率门（send-rate）—— 2026-12-05 事故与机制化
+- `send-approval-fixes-20261204.md` — send-approval.sh：两个 L0 实测缺陷的修法与自测（lane G，2026-12-04）
+- `send-prep-three-series-20261202.md` — 三个待投上游系列的投递备料（SEND.sh + preflight + 待批准摘要）
+- `send-approval-gate-20261201.md` — 发信前二次核对闸门（send-approval）上线报告（2026-12-01）
+- `send-preflight-g5-20261201.md` — send-preflight 接入 G5 msg-style 风格门（2026-12-01）
+
 ## `waydroid`（7）
 
 - `waydroid-proxy-err-20261030.md` — Waydroid 容器内浏览器 `ERR_PROXY_CONNECTION_FAILED` — 只读取证
@@ -1331,15 +1341,6 @@
 - `round-69-summary-20261209.md` — 第六十九轮一页读数（2026-12-09）
 - `round-70-summary-20261209.md` — 第七十轮一页读数（2026-12-09）
 - `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
-
-## `send`（6）
-
-- `send-preflight-m8-r31-20261206.md` — m8-mdss v6 系列投递预检复跑（第三十一轮 lane B）
-- `send-rate-limit-20261205.md` — 发信频率门（send-rate）—— 2026-12-05 事故与机制化
-- `send-approval-fixes-20261204.md` — send-approval.sh：两个 L0 实测缺陷的修法与自测（lane G，2026-12-04）
-- `send-prep-three-series-20261202.md` — 三个待投上游系列的投递备料（SEND.sh + preflight + 待批准摘要）
-- `send-approval-gate-20261201.md` — 发信前二次核对闸门（send-approval）上线报告（2026-12-01）
-- `send-preflight-g5-20261201.md` — send-preflight 接入 G5 msg-style 风格门（2026-12-01）
 
 ## `build`（5）
 

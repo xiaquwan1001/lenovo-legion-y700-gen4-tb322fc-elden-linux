@@ -163,6 +163,19 @@
   批准记录落 `versions/send-approvals.tsv`，规则性反馈落 `versions/send-calibration.tsv`（校准台账）。
   **issue 评论 / 回信**（非新补丁）不在本闸内，仍按原「默认允许、发完报备」。
 
+  **★发信频率/节奏闸（三条硬线，`scripts/send-rate.py`；preflight 的 G8 门自己跑）**：
+  ① **每天**：同一收件人域 / 同一邮件列表 / 同一系列族 ≤1 次投递（2026-12-05，Marcel Holtmann 点名）。
+  ② **节奏层**（2026-12-10 用户指令，Marco Giunta 反馈）：同一**目标子系统列表**（linux-sound / linux-bluetooth /
+  linux-input …）**7 天内 ≤2 次**；同一系列族两版之间 **≥2 天**（48 h）。全仓广播列表（lkml / devicetree /
+  arm-msm / dri-devel / arm-kernel）**不计**（每封都 Cc，按它们算等于把上游线全卡死）；
+  个人域的频率由 ① 管（DT 三位维护者 7 天各收 12 个 series 是常态，按人卡会押死整条 DT 线）。
+  ③ **答复不受 ①② 限**（`mail-*` / `reply-*` / `*-reply` 类别；逐条回应是维护者要的行为），只按**地址**限 ≤3 封/天。
+  口径开关：`--pace-cap` / `--pace-window-days` / `--family-gap-days` / `--reply-cap`；**绕过必须留审计** =
+  `--override-reason "<≥12 字：对方要求加快 / 真坏了>"` 写进 `versions/send-log-overrides.tsv`。
+  Marco 原话（aw88461，INBOX 12052）：「you sent 3 series in the span of 2 days. Please don't do that. …
+  please give actual humans time to look into the code before resubmitting, unless something is seriously broken.」
+  ⇒ **sashiko 反馈本身不构成立刻重投的理由**；自检 `scripts/send-rate.py --self-test`（42/0，含 NEG）。
+
   **★常设授权（2026-12-05 用户口述：「备料+编译上机+简洁草案+可复现+diff+可回滚——以后都这样，无需等人授权。atl都可以做」）**：
   这六类动作（备料 / 编译 / 上机 / 简洁草案 / 可复现脚本 / diff+回滚方案）**一律不必逐次请示**，也**不受“发信暂停期”限制**；
   ATL 路线（构建/沙箱/补丁/上机验证）全线自主推进。**仍保留的两道闸**：① 真正**发出**内核补丁/上游信件前跑 `send-approval.sh --request` 并把摘要呈给用户（上条未废）；

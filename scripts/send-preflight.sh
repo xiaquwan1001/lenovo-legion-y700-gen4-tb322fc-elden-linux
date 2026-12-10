@@ -37,12 +37,17 @@
 #                             默认只 [warn]（网络门不得默认把发送路径变红），加
 #                             `--blob-drift-strict` 则判红（「整轮没判到」不许当绿）。
 #                             默认不跑：离线/断网时 preflight 行为不变。
-#   G8 send-rate           —— 收件人频率闸（**默认硬门**，2026-12-05 事故）：判据脚本
-#                             scripts/send-rate.py，口径 = 每人域 / 每邮件列表 / 每**系列族**
-#                             每天最多 1 次投递（UTC 日界；台账 versions/send-log.tsv 由
-#                             logs/sent-*.txt 回填）。rc=1 ⇒ 拒发。事故原文：同日 3 小时给同一批
-#                             收件人重投 v2，Marcel Holtmann：「you were told multiple times
-#                             you send too many versions the same day」。
+#   G8 send-rate           —— 收件人频率闸（**默认硬门**，2026-12-05 事故 + 2026-12-10 节奏层）：
+#                             判据脚本 scripts/send-rate.py，口径 = ① 每人域 / 每邮件列表 / 每**系列族**
+#                             每天最多 1 次投递（UTC 日界）；② 同一**目标子系统列表** 7 天内 ≤2 次、
+#                             同系列族两版间隔 ≥2 天（广播列表 lkml/devicetree/arm-msm/dri-devel/
+#                             arm-kernel 不计）；③ 答复（mail-*/reply-*）不占上述额度，只按地址 ≤3 封/天。
+#                             台账 versions/send-log.tsv 由 logs/sent-*.txt 回填。rc=1 ⇒ 拒发。
+#                             事故原文：同日 3 小时给同一批收件人重投 v2，Marcel Holtmann：
+#                             「you were told multiple times you send too many versions the same day」；
+#                             节奏层原文：Marco Giunta「you sent 3 series in the span of 2 days.
+#                             Please don't do that. … give actual humans time to look into the code
+#                             before resubmitting, unless something is seriously broken.」
 #
 # 用法:
 #   scripts/send-preflight.sh --series <patches/upstream/某目录> [--tree <pristine>]
@@ -535,13 +540,15 @@ if [ "$BLOB_DRIFT" = 1 ]; then
   fi
 fi
 
-# G8 发信频率（2026-12-05 事故：同一 UTC 日给同一域发 v1/v2 两版，Marcel Holtmann 当面点名）：
-# 判据脚本 scripts/send-rate.py —— 每人域 / 每列表 / 每系列族 每天 ≤1 次投递。
+# G8 发信频率（2026-12-05 事故：同一 UTC 日给同一域发 v1/v2 两版，Marcel Holtmann 当面点名；
+# 2026-12-10 追加节奏层：Marco Giunta 点名「两天三系列」）：判据脚本 scripts/send-rate.py ——
+# ① 每人域 / 每列表 / 每系列族 每天 ≤1 次；② 同一目标子系统列表 7 天内 ≤2 次、同系列族两版间隔 ≥2 天
+# （广播列表不计）；③ 答复不占上述额度。
 # 台账 = versions/send-log.tsv（从 logs/sent-*.txt 回填，不靠人记）；本门每次先跑一次
 # `--backfill`（dry-run，不写盘）让读数取最新，再 `--check`。rc=1 ⇒ 拒发；rc=2（无 SEND.sh/
 # 台账缺失）= 未判定，只 warn 不计入 verdict（与 G6 同口径；有 SEND.sh 时不会走到这里）。
 if [ -n "$SERIES" ] && [ -f "$RATE_CHECK" ]; then
-  say "===== G8 send-rate（每域/每列表/每系列族 每天 ≤1 次）====="
+  say "===== G8 send-rate（每域/列表/系列族 每天 ≤1；目标列表 7 天 ≤2；同族间隔 ≥2 天）====="
   say "\$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数"
   bf=$(python3 "$RATE_CHECK" --backfill 2>&1 | head -3); printf '%s\n' "$bf" >> "$RECEIPT"
   printf '%s\n' "$bf" | sed 's/^/       /'
@@ -551,7 +558,7 @@ if [ -n "$SERIES" ] && [ -f "$RATE_CHECK" ]; then
   printf '%s\n' "$out" | tail -20 | sed 's/^/       /'
   case $rc in
     0) say "[ok]   G8 频率键今日均未用满（可发）" ;;
-    1) say "[FAIL] G8 今日已给同一域/列表/系列族发过 ⇒ 拒发（等下一个 UTC 日；别再同日投第二版）"; FAIL=1 ;;
+    1) say "[FAIL] G8 频率/节奏门拦：同日同域/列表/系列族已发过、或目标列表 7 天内已 2 次、或同族两版间隔不足 2 天（Marco 口径）⇒ 拒发；确实要发（对方要求加快/真坏了）用 --override-reason 记审计"; FAIL=1 ;;
     *) say "[warn] G8 rc=$rc（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核" ;;
   esac
   say ""
