@@ -48,7 +48,7 @@
  static void
  pos_input_surface_check_resize (GtkContainer *container)
  {
-@@ -1974,7 +2001,7 @@
+@@ -1974,9 +2001,10 @@
    gtk_widget_get_preferred_size (GTK_WIDGET (self), &min, NULL);
    g_object_get (self, "height", &height, NULL);
  
@@ -56,8 +56,11 @@
 +  min.height = surface_height (min.height, self->min_height, self->candidate_bar_only);
  
    if (gtk_widget_get_mapped (GTK_WIDGET (self)) && min.height != height) {
++    g_debug ("Surface height: %d", min.height);
      phosh_layer_surface_set_size (PHOSH_LAYER_SURFACE (self), -1, min.height);
-@@ -2400,6 +2427,15 @@
+     /* Don't interfere with animation */
+     if (self->animation.progress >= 1.0)
+@@ -2400,6 +2428,15 @@
  
  
  static void
@@ -73,7 +76,7 @@
  on_completion_mode_changed (PosInputSurface *self, const char *key, GSettings *settings)
  {
    PhoshOskCompletionModeFlags mode;
-@@ -2563,6 +2599,10 @@
+@@ -2563,6 +2600,10 @@
                              G_CALLBACK (on_completion_mode_changed),
                              self);
    on_completion_mode_changed (self, NULL, self->osk_settings);
