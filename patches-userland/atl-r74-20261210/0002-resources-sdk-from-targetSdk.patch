@@ -1,0 +1,57 @@
+--- a/src/api-impl/android/os/Build.java
++++ b/src/api-impl/android/os/Build.java
+@@ -121,6 +121,7 @@
+ 			String SDK_INT_str = System.getProperty("Build.VERSION.SDK_INT");
+ 			String mainApkPath;
+ 			int SDK_INT_tmp = Build.VERSION_CODES.GINGERBREAD;
++			int resourcesSdkTmp = SDK_INT_tmp;
+ 			if (SDK_INT_str != null) {
+ 				// Always force SDK_INT to be at least 1 as 0 is used to detect early accesses.
+ 				SDK_INT_tmp = Integer.parseInt(SDK_INT_str);
+@@ -138,6 +139,11 @@
+ 					SDK_INT_tmp = EarlyPackageParser.parseMinSdkInt(mainApk, SDK_INT_tmp);
+ 					// Always ensure the SDK int is at least gingerbread for older applications.
+ 					SDK_INT_tmp = Math.max(SDK_INT_tmp, Build.VERSION_CODES.GINGERBREAD);
++					// Resource qualifiers are compiled against the app's compileSdk, and a -vNN entry only
++					// matches on a device whose SDK is >= NN. The real device SDK is unknown here, so take
++					// the highest level the app itself declares; using minSdk made every -vNN entry
++					// unmatchable (e.g. drawable-v24 for an app with minSdk 21 => Resources$NotFoundException).
++					resourcesSdkTmp = Math.max(SDK_INT_tmp, EarlyPackageParser.parseTargetSdkInt(mainApk, SDK_INT_tmp));
+ 				}
+ 			}
+ 
+@@ -145,7 +151,7 @@
+ 			String RESOURCES_SDK_INT_str = System.getProperty("Build.VERSION.RESOURCES_SDK_INT");
+ 
+ 			SDK_INT = SDK_INT_tmp;
+-			RESOURCES_SDK_INT = (RESOURCES_SDK_INT_str != null) ? Math.max(Integer.parseInt(RESOURCES_SDK_INT_str), 1) : SDK_INT_tmp;
++			RESOURCES_SDK_INT = (RESOURCES_SDK_INT_str != null) ? Math.max(Integer.parseInt(RESOURCES_SDK_INT_str), 1) : resourcesSdkTmp;
+ 		}
+ 
+ 		/**
+--- a/src/api-impl/android/atl/EarlyPackageParser.java
++++ b/src/api-impl/android/atl/EarlyPackageParser.java
+@@ -21,6 +21,14 @@
+ 	private EarlyPackageParser() {}
+ 
+ 	public static int parseMinSdkInt(File apk, int def) {
++		return parseUsesSdkInt(apk, "minSdkVersion", def);
++	}
++
++	public static int parseTargetSdkInt(File apk, int def) {
++		return parseUsesSdkInt(apk, "targetSdkVersion", def);
++	}
++
++	private static int parseUsesSdkInt(File apk, String attribute, int def) {
+ 		try (ZipFile zipFile = new ZipFile(apk)) {
+ 			ZipEntry zipEntry = zipFile.getEntry(ANDROID_MANIFEST_FILENAME);
+ 			byte[] bytes;
+@@ -37,7 +45,7 @@
+ 				while (eventType != XmlPullParser.END_DOCUMENT) {
+ 					if (eventType == XmlPullParser.START_TAG && parser.getName().equals("uses-sdk")) {
+ 						for (int i = 0; i < parser.getAttributeCount(); i++) {
+-							if (parser.getAttributeName(i).equals("minSdkVersion")) {
++							if (parser.getAttributeName(i).equals(attribute)) {
+ 								return parser.getAttributeIntValue(i, def);
+ 							}
+ 						}

@@ -77,6 +77,13 @@
 > 决定性取证 = `WAYLAND_DEBUG=1 firefox` 收到了 `wl_touch.down/up` + 自建标定页计数/滚动/地址栏聚焦弹 OSK，报告 `reports/firefox-touch-injection-r74-20261210.md`、
 > 新坑 `PITFALLS #895`；工具改动 = `scripts/osk-retrigger-probe.sh`（`lg2ph`/`ph2lg` + transform 解析 + selftest 10/10）与标定页 `scripts/touch-probe.html`。
 > **⇒ 不要按「Firefox 触摸 bug」立项**；r73 三面结论不受影响（只把「上滑拖拽」口径改成实际为向下拖）。
+> **ATL 路线（r74 lane 交付，用户 12-10 交办）**：缺口 = `flower_finder` 出窗首帧自杀（`Resources$NotFoundException 0x7f07009a`）；
+> 判词 = **可实现、已实现**（根因 = ATL 拿 `minSdkVersion(21)` 当资源限定符 SDK ⇒ 所有 `-vNN(NN>21)` 永不命中；修 `RESOURCES_SDK_INT = max(minSdk,targetSdk)`，
+> 并补上被暴露的 API 30 签名 `WindowInsets.inset(IIII)`）；before/after verdict 对 = 同前缀只差 `api-impl.jar`：
+> `service=3 signal=1 atl_rc=134`（SIGABRT、`colors=1`）→ `service=0 signal=0 atl_rc=124`（正常寿命、`colors=619`）；
+> 报告 `reports/atl-gap-r74-20261210.md`、补丁 `patches-userland/atl-r74-20261210/`、重跑入口 `scripts/atl-api-impl-patch.sh`（`atl-sandbox.sh --atl-arg` 可透传）。
+> 零回归 = 5 枚对照 APK 与 r71 逐项相同。**下一个候选**：`PiliNara` 长尾（`android.graphics` 整面桩化，立项量级）、
+> OpenXR 两枚（缺宿主 runtime，非 ATL）、`sample_unity_app`（既定不自研 WSI）。
 > **📚 第七十三轮（2026-12-10，6 lane + 1 补派，零外发）指针**：Mobian 7.3 基线定案与 quilt 化备料（`reports/round-73-summary-20261210.md`，含 11 枚 patch 树级等价判据）·
 > `Pipeline #1161145` 陈旧件判读与 `abi-compliance-checker` 不阻塞合并的实证、谁在等谁表见 `reports/phosh-pipeline-r73-20261210.md`（含 H25/H26 现态）。
 > **★2026-12-05 第十五轮 → 第二十五轮（一天 11 轮）的逐轮叙事已逐字下沉**（原 `TASKS/NEXT.md` 20–84 行，零删改）→ `sessions/2026-12-05-§4-轮次叙事下沉.md`；抽段区间、sha 对与回滚见 `reports/doc-trim4-20261205.md`。本节只留开放项与指针。

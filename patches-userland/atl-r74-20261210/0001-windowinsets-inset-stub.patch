@@ -1,0 +1,13 @@
+--- a/src/api-impl/android/view/WindowInsets.java
++++ b/src/api-impl/android/view/WindowInsets.java
+@@ -25,6 +25,10 @@
+ 		return this;
+ 	}
+ 
++	public WindowInsets inset(int left, int top, int right, int bottom) {
++		return this;
++	}
++
+ 	public int getSystemWindowInsetLeft() {
+ 		return 0;
+ 	}

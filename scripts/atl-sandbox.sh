@@ -34,11 +34,14 @@
 #   scripts/atl-sandbox.sh --help
 #   scripts/atl-sandbox.sh --list                       列出 APK 物料（原生库数/ABI）
 #   scripts/atl-sandbox.sh --dry-run <apk> [--net]      只自检 + 打印将执行的 argv（不启 vscreen、不跑 APK）
-#   scripts/atl-sandbox.sh --run <apk> [--net] [-t 秒] [--opensles|--no-opensles]
+#   scripts/atl-sandbox.sh --run <apk> [--net] [-t 秒] [--opensles|--no-opensles] [--atl-arg ARG]…
 #                                                       真跑：vscreen exec <profile> 里 bwrap 跑 ATL + 出窗采样
 #   scripts/atl-sandbox.sh --self-test                  离线自检（不建 GUI 窗、不起 vscreen）
 #   选项：-t/--timeout <秒> 单次上限（默认 60）；--net = --unshare-net；-p/--profile（默认 lob-remake）；
 #         --opensles / --no-opensles = 挂/不挂 OpenSLES shim（默认自动探测产物是否存在）；
+#         --atl-arg ARG = 原样透传给 ATL 二进制的一个参数（可重复，按给出顺序，排在 APK 之前），
+#                         例：`--atl-arg --sdk-int --atl-arg 30`；只改本次运行的 argv，不改任何前缀（r74）
+#                         dry-run 的 bwrap argv 会把它打出来；verdict.txt 记一行 atl_args=… 留痕
 #         --__inner <apk>（内部用）vscreen exec 里重新进入本脚本、真正 bwrap 的那一层
 #
 # 产物：out/atl-p2-20261205/<apk>/ 下 stages.tsv / verdict.txt / bwrap-argv.txt /
@@ -77,6 +80,8 @@ OPENSLES_MODE="${OPENSLES_MODE:-auto}"
 OPENSLES_SHIM="${ATL_OPENSLES_SHIM:-$REPO_ROOT/out/atl-t107-20261205/lib/libopensles_shim.so}"
 MODE=""
 APK=""
+# 原样透传给 ATL 的额外参数（r74）：--__inner 那层要重新解析，靠同一串参数再传一遍（见 do_run 的内层调用）
+ATL_EXTRA_ARGS=()
 
 die_env() { echo "[env-unavailable] $*" >&2; exit 2; }
 log() { echo "[$SELF] $*"; }
@@ -133,7 +138,7 @@ bwrap_run_argv() {
     --bind "$SB_ART_CACHE" "$SB_ART_CACHE" \
     --bind "$SB_HOME" "$SB_HOME" \
     --setenv HOME "$SB_HOME" \
-    -- "$ATL_BIN" "$APK"
+    -- "$ATL_BIN" ${ATL_EXTRA_ARGS[@]+"${ATL_EXTRA_ARGS[@]}"} "$APK"
 }
 
 print_argv() { printf '  bwrap'; while IFS= read -r a; do printf ' %q' "$a"; done; printf '\n'; }
@@ -327,9 +332,13 @@ do_run() {
     vscreen exec "$PROFILE" -- env -u WAYLAND_DISPLAY DISPLAY="$vsdisp" \
     "$RUNNER" --__swaywatch --__swaywatch-out "$watch" -t "$TIMEOUT" > "$RAW/sway-watch.err" 2>&1 &
   local wpid=$!
+  # 透传参数必须重新包成 --atl-arg 对：内层是本脚本自己，会把裸参数当未知选项拒掉
+  local -a fwd_args=()
+  local _a
+  for _a in ${ATL_EXTRA_ARGS[@]+"${ATL_EXTRA_ARGS[@]}"}; do fwd_args+=(--atl-arg "$_a"); done
   env -u WAYLAND_DISPLAY -u DISPLAY DISPLAY="$vsdisp" \
     vscreen exec "$PROFILE" -- env -u WAYLAND_DISPLAY DISPLAY="$vsdisp" \
-    "$0" --__inner "$APK" > "$RAW/inner.log" 2>&1
+    "$0" --__inner "$APK" ${fwd_args[@]+"${fwd_args[@]}"} > "$RAW/inner.log" 2>&1
   local run_rc=$?
   local wait_end=$(( $(date +%s) + 25 ))
   while [ "$(date +%s)" -lt "$wait_end" ] && ! LC_ALL=C grep -q '^WATCH_DONE$' "$watch" 2>/dev/null; do sleep 1; done
@@ -390,6 +399,7 @@ PY
     echo "sandbox=bwrap(ro: /usr /etc $ATL_PREFIX $ATL_ART_OUT; rw: $SB_APP_DATA $SB_ART_CACHE $SB_HOME $SB_TMP)"
     echo "opensles=$(case "$os_state" in 0) echo off ;; *) echo "shim:${os_state#1 }" ;; esac)"
     echo "net_isolate=$NET_ISOLATE"
+    echo "atl_args=$( [ ${#ATL_EXTRA_ARGS[@]} -eq 0 ] && echo none || printf '%s' "${ATL_EXTRA_ARGS[*]}" )"
     echo "profile=$PROFILE host_display_stripped=yes (WAYLAND_DISPLAY 断言为空, DISPLAY!=${ATL_HOST_DISPLAY}) GDK_BACKEND=x11"
     echo "raw=$RAW"
   } > "$RUN_DIR/verdict.txt"
@@ -588,6 +598,7 @@ while [ $# -gt 0 ]; do
     --no-opensles) OPENSLES_MODE=off; shift ;;
     -t|--timeout) TIMEOUT="${2:?--timeout 需要值}"; shift 2 ;;
     -p|--profile) PROFILE="${2:?--profile 需要值}"; shift 2 ;;
+    --atl-arg) ATL_EXTRA_ARGS+=("${2:?--atl-arg 需要值}"); shift 2 ;;
     -*) echo "[usage] 未知选项: $1（--help 看用法）" >&2; exit 2 ;;
     *) [ -z "$APK" ] || { echo "[usage] 只接受一枚 APK" >&2; exit 2; }; APK="$1"; shift ;;
   esac

@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1411
+- 报告总数：1412
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -15,7 +15,7 @@
 | `upstream` | 55 | `upstream-batch-20261209-20261205.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
-| `atl` | 28 | `atl-gap-r69-20261209.md` |
+| `atl` | 29 | `atl-gap-r74-20261210.md` |
 | `mobian` | 26 | `mobian-7.3-quilt-pack-r73-20261210.md` |
 | `phosh` | 26 | `phosh-alt-tab-r72-20261210.md` |
 | `limbus` | 25 | `limbus-g2-integrity-r69-20261209.md` |
@@ -666,8 +666,9 @@
 - `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
 - `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
 
-## `atl`（28）
+## `atl`（29）
 
+- `atl-gap-r74-20261210.md` — ATL 第七十四轮（lane ATL）：下一个能力缺口 → 判词 + before/after verdict 对
 - `atl-gap-r69-20261209.md` — ATL 能力缺口收口（lane a，2026-12-09 第六十九轮）
 - `atl-pilinara-r71-20261209.md` — ATL 第七十一轮（lane a）：服务面补完 + 安卓版 PiliNara + limbus 能否用 ATL 替代 droidloom
 - `atl-368-review-r59-20261208.md` — ATL MR !368 评审回复（r59）：`LINKER_DIE_AT_RUNTIME` 取证 + B 路线维持 + 已回帖
