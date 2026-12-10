@@ -1,4 +1,4 @@
-<!-- 结构指纹 fp=0c0f12e5ed4cb44f（--check 只比这个；引用计数不进指纹、随生成刷新） -->
+<!-- 结构指纹 fp=682b1caafc061371（--check 只比这个；引用计数不进指纹、随生成刷新） -->
 <!-- 本文件由 scripts/gen-scripts-index.py 生成；不要手改。
      重新生成：python3 scripts/gen-scripts-index.py
      过期检查：python3 scripts/gen-scripts-index.py --check   (rc=1 = 需要重新生成) -->
@@ -7,8 +7,8 @@
 
 `scripts/` 是「命名即接口」的命令层：**没有统一 dispatch**，每个任务一个脚本。本索引给地图，不是规范。设计与统计口径见 `reports/scripts-index-20261120.md`（arch-audit P1#3）。
 
-- 入口总数：**552**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
-- 分组：门禁 173 / 设备操作 132 / 造件 89 / 取证 63 / 一次性 4 / 公共库 8 / 其它 83
+- 入口总数：**553**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
+- 分组：门禁 173 / 设备操作 132 / 造件 89 / 取证 64 / 一次性 4 / 公共库 8 / 其它 83
 - 引用数为 0 的孤立件：**3**（判定口径见下）
 
 ## 判据（怎么读这张表）
@@ -433,7 +433,7 @@
 | `scripts/uefi-r21-p7-ladder.sh` | UEFI R21「p7 / preamble7」一族镜像的**唯一重建入口**（G1-29 线，纯主机侧） | 153 |
 | `scripts/uefi-repack-v2aligned.py` | 把 UEFI payload（BootShim + FD）打成一个 **ABL 会真跳进去** 的 boot.img。 | 23 |
 
-## 取证（63）
+## 取证（64）
 
 | 入口 | 用途 | 引用 |
 |---|---|---|
@@ -468,8 +468,9 @@
 | `scripts/linux-state-audit.sh` | ★ STALE 头注（2026-11-23，D5 批 4 / reports/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。 | 38 |
 | `scripts/lisgd-swipe-config-probe.sh` | **设备侧**：起一只「测试用 lisgd」，注入指定几何的滑动， | 8 |
 | `scripts/logfs-decode.py` | 解析 `logfs` 分区（8 MiB = 10 × 64 KiB 环形 ABL 日志）。 | 15 |
+| `scripts/mail-style-audit.py` | 回信「像不像人写的」审计（2026-12-10，判据 = Marco Giunta 投诉原文） | 1 |
 | `scripts/n5b-vk64-death-rate.sh` | N5b：在 vk64（7.2 血统）RAM 内核上重复 | 44 |
-| `scripts/osk-retrigger-probe.sh` | 「T114 / phoc issue #436：拖拽滚动时 OSK 反复弹起」诚实复现探针 | 7 |
+| `scripts/osk-retrigger-probe.sh` | 「T114 / phoc issue #436：拖拽滚动时 OSK 反复弹起」诚实复现探针 | 8 |
 | `scripts/out-candidate-sha.py` | 「上机候选件」的 sha 账目门（out/ 生命周期账本 ↔ 件 ↔ 记录）。 | 11 |
 | `scripts/out-status.py` | out/ 造件生命周期账本门（2026-11-20，arch-audit P1#6） | 22 |
 | `scripts/q28-clkdiag.sh` | 设备侧**只读**取证：一次冷起后立刻跑，用来区分 | 20 |

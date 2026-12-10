@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1408
+- 报告总数：1409
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -153,6 +153,7 @@
 | `drm` | 2 | `drm-misc-next-tree-20261204.md` |
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
+| `firefox` | 2 | `firefox-touch-injection-r74-20261210.md` |
 | `gtk4` | 2 | `gtk4-row-activation-automation-20261130.md` |
 | `h20` | 2 | `h20-phosh-1165-draft-r52-20261208.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
@@ -241,7 +242,6 @@
 | `evidence` | 1 | `evidence-channel-20261126.md` |
 | `f1` | 1 | `f1-f3-wcn-firstprobe-20261014.md` |
 | `feedbackd` | 1 | `feedbackd-0811-upgrade-20261130.md` |
-| `firefox` | 1 | `firefox-crash-20261125.md` |
 | `foot` | 1 | `foot-text-input-evidence-20261202.md` |
 | `front` | 1 | `front-camera-flash-20261019.md` |
 | `fs` | 1 | `fs-dedup-20261127.md` |
@@ -1957,6 +1957,11 @@
 - `fastrpc-nonsecure-evidence-20261113.md` — fastrpc「为什么不能只写 non-secure 一行」证据包（B7）
 - `fastrpc-flood-rootcause-20261022.md` — fastrpc `-22` 刷屏根因：模块树 ABI 与内核不匹配（2026-10-22）
 
+## `firefox`（2）
+
+- `firefox-touch-injection-r74-20261210.md` — Firefox「触摸完全无响应」查清：是本脚本坐标映射漏了镜像，不是 Firefox 的问题（r74，2026-12-10）
+- `firefox-crash-20261125.md` — 「Firefox 刚刚崩溃」取证：**不是 Firefox 的 bug，是合成器/会话先死了**（2026-11-25）
+
 ## `gtk4`（2）
 
 - `gtk4-row-activation-automation-20261130.md` — GTK4 列表行激活自动化：指针点击与键盘导航都能过，`uinput-touch` 与 `ydotool click` 不能
@@ -2342,10 +2347,6 @@
 ## `feedbackd`（1）
 
 - `feedbackd-0811-upgrade-20261130.md` — 设备 feedbackd 0.8.2 → 0.8.11 升级：删掉我们的 aw86927 udev workaround（2026-11-30，设备写操作）
-
-## `firefox`（1）
-
-- `firefox-crash-20261125.md` — 「Firefox 刚刚崩溃」取证：**不是 Firefox 的 bug，是合成器/会话先死了**（2026-11-25）
 
 ## `foot`（1）
 

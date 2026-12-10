@@ -73,6 +73,10 @@
 > **⏭ 下一轮（第七十四轮）派发必须带 ATL 路线**（用户 2026-12-10 明确交办「下一轮派发的时候带上 atl 路线」）：
 > 入口 = `reports/atl-capability-coverage-r49-20261208.md`（ran_ok 12/16 覆盖面与分母）+ `reports/atl-gap-r69-20261209.md`（`setTransitionGroup` 收口后的新缺口）
 > + `TASKS/dim/D*.md` 里 ATL 维度行；必须给的是「下一个能力缺口 → 可实现/语义不可达判词 + 判据（同一前缀只差 jar 的 before/after verdict 对）」。
+> **📚 第七十四轮（2026-12-10 晚）指针**：「Firefox 对注入触摸完全不响应」已查清 = **本脚本坐标映射漏了 Transform 270 的 x 轴镜像**（`lg2ph` 少了 `NAT_W-`）；
+> 决定性取证 = `WAYLAND_DEBUG=1 firefox` 收到了 `wl_touch.down/up` + 自建标定页计数/滚动/地址栏聚焦弹 OSK，报告 `reports/firefox-touch-injection-r74-20261210.md`、
+> 新坑 `PITFALLS #895`；工具改动 = `scripts/osk-retrigger-probe.sh`（`lg2ph`/`ph2lg` + transform 解析 + selftest 10/10）与标定页 `scripts/touch-probe.html`。
+> **⇒ 不要按「Firefox 触摸 bug」立项**；r73 三面结论不受影响（只把「上滑拖拽」口径改成实际为向下拖）。
 > **📚 第七十三轮（2026-12-10，6 lane + 1 补派，零外发）指针**：Mobian 7.3 基线定案与 quilt 化备料（`reports/round-73-summary-20261210.md`，含 11 枚 patch 树级等价判据）·
 > `Pipeline #1161145` 陈旧件判读与 `abi-compliance-checker` 不阻塞合并的实证、谁在等谁表见 `reports/phosh-pipeline-r73-20261210.md`（含 H25/H26 现态）。
 > **★2026-12-05 第十五轮 → 第二十五轮（一天 11 轮）的逐轮叙事已逐字下沉**（原 `TASKS/NEXT.md` 20–84 行，零删改）→ `sessions/2026-12-05-§4-轮次叙事下沉.md`；抽段区间、sha 对与回滚见 `reports/doc-trim4-20261205.md`。本节只留开放项与指针。

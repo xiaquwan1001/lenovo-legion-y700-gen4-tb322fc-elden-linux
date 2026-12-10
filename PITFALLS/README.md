@@ -707,3 +707,4 @@
 | 674 | **#892** phosh 的 Screenshot D-Bus 方法**拒绝覆盖已存在文件**：只看返回假的 `false` 不看文件，读数全是上一轮的旧图 | [892](sessions/892-phosh-Screenshot-DBuss拒绝覆盖已存在文件-读数全是旧图.md) |
 | 675 | **#893** 设备侧触摸注入「静默空转」两连坑：root 建的 fifo 会话用户写不进 + phoc 抱着已销毁的 event inode | [893](sessions/893-设备侧触摸注入静默空转-fifo权限与phoc死inode.md) |
 | 676 | **#894** OSK 实验的两个「看起来该成立、实际不成立」的前提：Escape 不隐藏 OSK；greetd 重启后停在 greeter 锁屏 | [894](sessions/894-OSK实验的两个假前提-Escape不隐藏OSK与greetd重启停在greeter锁屏.md) |
+| 677 | **#895** 触摸注入坐标漏了 Transform 270 的 x 轴镜像 ⇒「Firefox 不响应触摸」是假象 | [895](sessions/895-触摸注入坐标漏镜像-Firefox不响应触摸是假象.md) |

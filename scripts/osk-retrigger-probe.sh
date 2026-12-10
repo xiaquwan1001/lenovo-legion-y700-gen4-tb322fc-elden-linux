@@ -113,6 +113,42 @@ selftest() {
 	out=$(check_readings "$tmp/green.log"); echo "$out" | grep -q "VERDICT: NOT-REPRODUCED" && ok "造绿1: drag 阶段恒 false → 判不复发" || { bad "造绿1 失败"; echo "$out"; rc_all=1; }
 	out=$(check_readings "$tmp/red2.log");  echo "$out" | grep -q "REPRODUCED"              && ok "造红2: 稠密采样 true → 判红" || { bad "造红2 失败"; echo "$out"; rc_all=1; }
 	rm -rf "$tmp"
+	map_selftest || rc_all=1
+	return $rc_all
+}
+
+# 坐标映射自证（离线）：锚点 = 2026-12-10 实测三点（页内 client + wl_touch surface-local）；
+# 阴性对照 = 旧映射（漏镜像）在屏幕下半部会偏出 1000+ px，必须被认出来。
+map_selftest() {
+	local rc_all=0 got N=1904
+	NAT_W=1904; NAT_H=3040; SCALE=3; TRANSFORM=270
+	map_eq() { # map_eq <fn> <a> <b> <expect_x> <expect_y> <tol> <说明>
+		local out x y
+		out=$("$1" "$2" "$3"); x=${out% *}; y=${out#* }
+		if [ $(( x > $4 ? x-$4 : $4-x )) -le "$6" ] && [ $(( y > $5 ? y-$5 : $5-y )) -le "$6" ]; then
+			ok "$7: $1($2,$3) = ($x,$y)"
+		else bad "$7: $1($2,$3) = ($x,$y) 期望 ($4,$5)±$6"; return 1; fi
+	}
+	map_eq ph2lg 960 1500 500 315 2 "锚点1" || rc_all=1
+	map_eq ph2lg 1544 2400 800 120 2 "锚点2" || rc_all=1
+	map_eq ph2lg 1067 330 110 279 2 "锚点3" || rc_all=1
+	map_eq lg2ph 500 315 959 1500 3 "逆映射1" || rc_all=1
+	# 往返（整屏网格，容差 2 px）
+	local i j rt bad_rt=0
+	for i in 50 300 600 900; do for j in 50 200 400 600; do
+		got=$(lg2ph $i $j); rt=$(ph2lg ${got% *} ${got#* })
+		[ "$(( ${rt% *} > i ? ${rt% *}-i : i-${rt% *} ))" -le 2 ] && \
+		[ "$(( ${rt#* } > j ? ${rt#* }-j : j-${rt#* } ))" -le 2 ] || { bad_rt=1; echo "    往返失败 ($i,$j)→$got→$rt"; }
+	done; done
+	[ $bad_rt -eq 0 ] && ok "往返 lg2ph/ph2lg（16 点，容差 2 px）" || { bad "往返映射不一致"; rc_all=1; }
+	# 阴性对照：漏镜像的旧映射把屏幕底部（ly=600）映射到 nat_x=1800，正确值应是 104
+	local newx oldx
+	newx=$(lg2ph 500 600 | cut -d' ' -f1); oldx=$(( 600*3 ))
+	if [ "$newx" -le 120 ] && [ $(( oldx - newx )) -gt 1000 ]; then
+		ok "阴性对照: 屏幕底部 ly=600 新映射 nat_x=$newx，旧（漏镜像）映射=$oldx ⇒ 判别力成立"
+	else bad "阴性对照失败: new=$newx old=$oldx"; rc_all=1; fi
+	TRANSFORM=0
+	map_eq lg2ph 500 600 1500 1800 1 "transform=0 直映射（未旋转屏）" || rc_all=1
 	return $rc_all
 }
 
@@ -289,13 +325,31 @@ probe_geometry() {
 	LOG_W=$(awk -v w="$BUF_W" -v s="$SCALE" 'BEGIN{printf "%d", (w/s)+0.5}')
 	LOG_H=$(awk -v h="$BUF_H" -v s="$SCALE" 'BEGIN{printf "%d", (h/s)+0.5}')
 	[ "$BUF_H" -gt "$BUF_W" ] && ROTATED=0 || ROTATED=1
-	echo "  native=${NAT_W}x${NAT_H} 缓冲=${BUF_W}x${BUF_H} scale=$SCALE 逻辑=${LOG_W}x${LOG_H} rotated=$ROTATED"
+	TRANSFORM=$(sed -n 's/^ *Transform: \([0-9]*\)$/\1/p' "$out" 2>/dev/null | head -1)
+	[ -n "${TRANSFORM:-}" ] || TRANSFORM=0
+	echo "  native=${NAT_W}x${NAT_H} 缓冲=${BUF_W}x${BUF_H} scale=$SCALE 逻辑=${LOG_W}x${LOG_H} rotated=$ROTATED transform=$TRANSFORM"
 }
-lg2ph() { # 逻辑坐标 → uinput native 坐标。Transform 270（横屏）下 native 轴与视觉轴互换：
-  # nat_x = ly·scale、nat_y = lx·scale（2026-12-10 标定：总管 native(100,60) 拉开左上抽屉、native(952,2950) 关抽屉，
-  # 两点都只有 a 映射自洽 ⇒ nat=(3·ly, 3·lx)；勿再改）
-	awk -v lx="$1" -v ly="$2" -v s="$SCALE" -v rot="${ROTATED:-0}" \
-		'BEGIN{ if (rot==1) printf "%d %d", (ly*s)+0.5, (lx*s)+0.5; else printf "%d %d", (lx*s)+0.5, (ly*s)+0.5 }'
+# 触摸坐标映射（2026-12-10 第七十四轮标定，PITFALLS #895）：**Transform 270 下 x 轴带镜像**，
+# nat_x = NAT_W - ly·scale（不是 ly·scale）。旧写法漏了这个镜像 ⇒ 点屏幕顶部实际落到接近底部
+# ⇒ 「Firefox 不响应触摸」是本脚本的假象（报告 reports/firefox-touch-injection-r74-20261210.md）。
+# 标定数据（页内 client 坐标 + WAYLAND_DEBUG 的 wl_touch 坐标，见报告 §2）：
+#   注入 nat(960,1500)  ⇒ 屏幕逻辑 (500,315)
+#   注入 nat(1544,2400) ⇒ 屏幕逻辑 (800,120)
+#   注入 nat(1067,330)  ⇒ 屏幕逻辑 (110,279)
+# 90/180 两档是按同一套轴互换推出来的，**本机未标定**（只跑过 270 与 0），别当已验证用。
+lg2ph() { # 逻辑屏幕坐标 → uinput native 坐标
+	awk -v lx="$1" -v ly="$2" -v s="$SCALE" -v tf="${TRANSFORM:-0}" -v nw="${NAT_W:-1904}" -v nh="${NAT_H:-3040}" \
+		'BEGIN{ if (tf==270) printf "%d %d", nw-(ly*s)+0.5, (lx*s)+0.5;
+		        else if (tf==180) printf "%d %d", nw-(lx*s)+0.5, nh-(ly*s)+0.5;
+		        else if (tf==90)  printf "%d %d", (ly*s)+0.5, nh-(lx*s)+0.5;
+		        else              printf "%d %d", (lx*s)+0.5, (ly*s)+0.5 }'
+}
+ph2lg() { # uinput native 坐标 → 逻辑屏幕坐标（lg2ph 的逆）
+	awk -v px="$1" -v py="$2" -v s="$SCALE" -v tf="${TRANSFORM:-0}" -v nw="${NAT_W:-1904}" -v nh="${NAT_H:-3040}" \
+		'BEGIN{ if (tf==270) printf "%d %d", (py/s)+0.5, ((nw-px)/s)+0.5;
+		        else if (tf==180) printf "%d %d", ((nw-px)/s)+0.5, ((nh-py)/s)+0.5;
+		        else if (tf==90)  printf "%d %d", ((nh-py)/s)+0.5, (px/s)+0.5;
+		        else              printf "%d %d", (px/s)+0.5, (py/s)+0.5 }'
 }
 
 # ---------- 场景 ----------

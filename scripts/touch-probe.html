@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><title>r74-touch</title>
+<style>body{background:#111;color:#eee;font:28px monospace;padding:20px}#c{color:#7f7;font-size:40px}</style>
+<h1 id=t>r74 touch probe</h1>
+<div id=c>pointerdown=0 touchstart=0 mousedown=0 click=0 touchend=0</div>
+<div id=l>last: none</div>
+<p><a id=a href="?nav=1">NAV-LINK</a></p>
+<div id=pad></div>
+<script>
+var n={pointerdown:0,touchstart:0,mousedown:0,click:0,touchend:0}, last='none';
+function upd(e){ if(e.type in n)n[e.type]++; var c=e.touches&&e.touches[0];
+ var x=(c?c.clientX:e.clientX), y=(c?c.clientY:e.clientY);
+ last=e.type+' client('+Math.round(x)+','+Math.round(y)+') ptype='+(e.pointerType||'-');
+ document.getElementById('c').textContent='pointerdown='+n.pointerdown+' touchstart='+n.touchstart+' mousedown='+n.mousedown+' click='+n.click+' touchend='+n.touchend;
+ document.getElementById('l').textContent='last: '+last;}
+['pointerdown','pointerup','touchstart','touchend','mousedown','mouseup','click','wheel'].forEach(function(t){document.addEventListener(t,upd,{passive:true});});
+var p=document.getElementById('pad'); for(var i=0;i<150;i++){var d=document.createElement('div');d.textContent='line '+i; p.appendChild(d);}
+</script>
