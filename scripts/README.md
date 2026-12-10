@@ -1,4 +1,4 @@
-<!-- 结构指纹 fp=a73ba1cd72598af9（--check 只比这个；引用计数不进指纹、随生成刷新） -->
+<!-- 结构指纹 fp=e59063f2c3d97404（--check 只比这个；引用计数不进指纹、随生成刷新） -->
 <!-- 本文件由 scripts/gen-scripts-index.py 生成；不要手改。
      重新生成：python3 scripts/gen-scripts-index.py
      过期检查：python3 scripts/gen-scripts-index.py --check   (rc=1 = 需要重新生成) -->
@@ -7,9 +7,9 @@
 
 `scripts/` 是「命名即接口」的命令层：**没有统一 dispatch**，每个任务一个脚本。本索引给地图，不是规范。设计与统计口径见 `reports/scripts-index-20261120.md`（arch-audit P1#3）。
 
-- 入口总数：**550**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
-- 分组：门禁 173 / 设备操作 132 / 造件 89 / 取证 62 / 一次性 4 / 公共库 8 / 其它 82
-- 引用数为 0 的孤立件：**3**（判定口径见下）
+- 入口总数：**551**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
+- 分组：门禁 173 / 设备操作 132 / 造件 89 / 取证 63 / 一次性 4 / 公共库 8 / 其它 82
+- 引用数为 0 的孤立件：**4**（判定口径见下）
 
 ## 判据（怎么读这张表）
 
@@ -154,10 +154,10 @@
 | `scripts/lib-gate-report.sh` | 报告契约（跨轮共用）：字节下限 + N 组必备 pattern（grep -E，可用 \| 交替）。 | 8 |
 | `scripts/mail-draft-check.py` | 投递前静态核对 `send-mail-ustc.py` 草稿（离线，零网络）。 | 40 |
 | `scripts/mail-ledger-check.py` | 通信台账阈值表的唯一判据（真值表 = versions/mail-ledger-thresholds.tsv）。 | 10 |
-| `scripts/mail-rcpt-check.py` | 发信前逐收件人做 SMTP RCPT 预检（空发件人 + 不投数据）。 | 48 |
+| `scripts/mail-rcpt-check.py` | 发信前逐收件人做 SMTP RCPT 预检（空发件人 + 不投数据）。 | 49 |
 | `scripts/mail-sub-check.py` | 内核子系统邮件列表的**订阅状态机判**（PITFALLS #815 的机制化）。 | 162 |
 | `scripts/mobian-daily-baseline.sh` | 把 Debian/Mobian 目标根补齐到「日用可用」（幂等；主机侧驱动） | 38 |
-| `scripts/msg-style-check.py` | 内核补丁 commit message 风格门（2026-12-03，判据 = Konrad Dybcio 原话， | 714 |
+| `scripts/msg-style-check.py` | 内核补丁 commit message 风格门（2026-12-03，判据 = Konrad Dybcio 原话， | 716 |
 | `scripts/no-send-claim-check.py` | 「自称零外发 ⇒ 正文不得有实发痕迹」的唯一判据。 | 8 |
 | `scripts/osk-flows-selftest.sh` | scripts/osk-flows.sh 的离线自检（**绝不连设备**） | 6 |
 | `scripts/osk-flows.sh` | 把 phosh/Stevia 侧四件「真人手指」验收改成**机器判据**（T55 / T49 / T58 / T28） | 31 |
@@ -433,7 +433,7 @@
 | `scripts/uefi-r21-p7-ladder.sh` | UEFI R21「p7 / preamble7」一族镜像的**唯一重建入口**（G1-29 线，纯主机侧） | 153 |
 | `scripts/uefi-repack-v2aligned.py` | 把 UEFI payload（BootShim + FD）打成一个 **ABL 会真跳进去** 的 boot.img。 | 23 |
 
-## 取证（62）
+## 取证（63）
 
 | 入口 | 用途 | 引用 |
 |---|---|---|
@@ -469,6 +469,7 @@
 | `scripts/lisgd-swipe-config-probe.sh` | **设备侧**：起一只「测试用 lisgd」，注入指定几何的滑动， | 8 |
 | `scripts/logfs-decode.py` | 解析 `logfs` 分区（8 MiB = 10 × 64 KiB 环形 ABL 日志）。 | 15 |
 | `scripts/n5b-vk64-death-rate.sh` | N5b：在 vk64（7.2 血统）RAM 内核上重复 | 44 |
+| `scripts/osk-retrigger-probe.sh` | 「T114 / phoc issue #436：拖拽滚动时 OSK 反复弹起」诚实复现探针 | 0 |
 | `scripts/out-candidate-sha.py` | 「上机候选件」的 sha 账目门（out/ 生命周期账本 ↔ 件 ↔ 记录）。 | 11 |
 | `scripts/out-status.py` | out/ 造件生命周期账本门（2026-11-20，arch-audit P1#6） | 22 |
 | `scripts/q28-clkdiag.sh` | 设备侧**只读**取证：一次冷起后立刻跑，用来区分 | 20 |
@@ -519,7 +520,7 @@
 | `scripts/lib-hosttools.sh` | 主机侧外部工具（fastboot / adb）落点解析（2026-11-21） | 20 |
 | `scripts/lib-serial-source.sh` | 串口日志的唯一采集实现（被 suspend/n5b 等采集脚本 source）。 | 12 |
 | `scripts/lib-soft-bootloader.sh` | Linux → bootloader 软路径（唯一实现；2026-11-24 按 PITFALLS #712 重写） | 50 |
-| `scripts/lib-ssh.sh` | 设备 SSH 调用的单一实现（选项统一 + 一次往返批量取状态） | 47 |
+| `scripts/lib-ssh.sh` | 设备 SSH 调用的单一实现（选项统一 + 一次往返批量取状态） | 49 |
 | `scripts/lib-wait.sh` | 「等设备到某个状态」的单一实现（check-first + 指数退避 + 换代判据） | 40 |
 
 ## 其它（82）
@@ -587,7 +588,7 @@
 | `scripts/droidloom-composer-diff/run.sh` | 一键复跑第三十一轮 lane A（纯主机离线，<60 s） | 10 |
 | `scripts/scale.sh` | Live scale change for DSI-1 via wlr-randr (no phoc restart needed). | 24 |
 | `scripts/sd-run-variant.sh` | RETIRED 2026-11-27：sleep-death 候选零写上机执行器，该轮变体实验已完成，配方在 reports/ sleepdeath 系列报告；可复核：reports/主机侧-B13-20261117.md | 18 |
-| `scripts/send-rate.py` | 发信频率/节奏闸：每域/列表/系列族每天 ≤1；目标子系统列表 7 天 ≤2；同系列族间隔 ≥2 天；答复只按地址 ≤3/天。 | 237 |
+| `scripts/send-rate.py` | 发信频率/节奏闸：每域/列表/系列族每天 ≤1；目标子系统列表 7 天 ≤2；同系列族间隔 ≥2 天；答复只按地址 ≤3/天。 | 241 |
 | `scripts/send-upstream-report.py` | RETIRED 2026-11-27：cambistmclkcc 上游报告+patch 的一次性发送件（已发出），存档在 mail.ustc 与 reports/；可复核：reports/audit-20261119/A3-scripts-audit.tsv | 7 |
 | `scripts/sess.sh` | 本项目（y700-elden）的会话检索入口。 | 32 |
 | `scripts/session-archive.py` | 旧会话「抽标签 + 归档」机制（dry-run 默认，**绝不 rm**）。 | 12 |
@@ -614,5 +615,6 @@
 没有脚本、也没有文档提到这些 basename。**不等于可删**：很多是人手跑的入口。处置建议 = 要么在 `TASKS/README.md` 或某报告里落一条指针（变活），要么标「一次性」并说明留档理由。
 
 - `scripts/pitfalls-id.sh` — PITFALLS 条目号分配器 / 校验器（不写任何文件）。
+- `scripts/osk-retrigger-probe.sh` — 「T114 / phoc issue #436：拖拽滚动时 OSK 反复弹起」诚实复现探针
 - `scripts/t120-drag-device-probe.sh` — T120（phosh home 展开态可拖拽）真机三态探针
 - `scripts/droidloom-rb-fetch.py` — 用 rayburst/aria2 引擎的 JSON-RPC 下载并校验 sha256（替代手拼 curl/aria2c）。

@@ -63,6 +63,8 @@
 > 收口独立复核（产出方之外重跑）：aw88461 系列 10 枚 + 3 封回信见 `reports/aw88461-followup-review-r72-20261210.md`（抓出 6 枚缺 SoB / 回信 References 接错线程，均已修）；本轮闭包读数见 `reports/r72-close-audit-20261210.md`（设备 `dpkg -V` 空、doctor FAIL=0、零外发；唯一 cannot-verify = 会话 `systemctl --user` 不可达）。
 
 
+> **📚 第七十三轮续（OSK 事件）指针**：phoc issue #436 的「拖拽滚动弹 OSK」经代码面证伪（上游 `v0.59.0`/`main` 全树 `im_activate` 零命中，现象来自我们本地 T98 补丁）⇒
+> 逐句判定与撤回稿见 `reports/osk-code-logic-r73-20261210.md`（`out/gitlab-r73-phoc/reply-guidog-draft.md`）；T120 上机读数（配件 ②折叠拖展开 PASS / ③鼠标点输入框弹 OSK PASS / ①展开态拖拽 SKIP 且几何被拒）见 `reports/t120-device-verify-r73-20261210.md`。
 > **⏭ 下一轮（第七十四轮）派发必须带 ATL 路线**（用户 2026-12-10 明确交办「下一轮派发的时候带上 atl 路线」）：
 > 入口 = `reports/atl-capability-coverage-r49-20261208.md`（ran_ok 12/16 覆盖面与分母）+ `reports/atl-gap-r69-20261209.md`（`setTransitionGroup` 收口后的新缺口）
 > + `TASKS/dim/D*.md` 里 ATL 维度行；必须给的是「下一个能力缺口 → 可实现/语义不可达判词 + 判据（同一前缀只差 jar 的 before/after verdict 对）」。

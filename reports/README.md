@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1404
+- 报告总数：1406
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -34,8 +34,8 @@
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `stevia` | 12 | `stevia-candidate-only-r72-20261210.md` |
 | `comm` | 11 | `comm-lane-r67-20261209.md` |
+| `osk` | 11 | `osk-code-logic-r73-20261210.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
-| `osk` | 10 | `osk-ui-path-and-candidates-20261203.md` |
 | `t84` | 10 | `t84-guido-r59-fork-corrupt-20261208.md` |
 | `wcn7861` | 10 | `wcn7861-krzysztof-thread-r70-20261209.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
@@ -328,6 +328,7 @@
 | `t111` | 1 | `t111-close-r39-20261207.md` |
 | `t113` | 1 | `t113-egress-r70-20261209.md` |
 | `t115` | 1 | `t115-mru-r72-20261210.md` |
+| `t120` | 1 | `t120-device-verify-r73-20261210.md` |
 | `t124` | 1 | `t124-gpu-hang-repro-r72-20261210.md` |
 | `t28` | 1 | `t28-relay-r69-20261209.md` |
 | `t29` | 1 | `t29-u3u4-pending-accept-20261130.md` |
@@ -1081,6 +1082,20 @@
 - `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
 - `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
 
+## `osk`（11）
+
+- `osk-code-logic-r73-20261210.md` — OSK「拖拽滚动反复弹起」代码逻辑对照 —— 回应 guidog 的质疑（r73 lane g2，2026-12-10）
+- `osk-ui-path-and-candidates-20261203.md` — 9 键键盘的 UI 路径 + 候选词塌缩修复（2026-12-03 08:3x–09:0x）
+- `osk-user-feedback-20261203.md` — 用户验收反馈处理（H1/H2/C8/P5 + 符号层空白 + foot 焦点）· 2026-12-03 08:0x–08:4x
+- `osk-drag-handle-ownership-20261202.md` — T87-T4：OSK 可见区「拖动手柄」归属取证（PhoshHome vs Stevia）
+- `osk-hide-eval-20261202.md` — 研究：本机 OSK 没有「收起」入口（焦点在 foot 这类非文本输入客户端时）
+- `osk-stevia-blank-row-20261202.md` — Stevia 0.59「字母键盘上方一行空白」根因与修复（2026-12-02，只读诊断）
+- `osk-flows-20261201.md` — OSK 四项流程判据（T55 / T49 / T58 / T28）——机器判定与人工边界
+- `osk-t49-keypad-roundtrip-20261201.md` — T49 数字键盘回程：从「真手指」改成机器判据（2026-12-01 上机 PASS）
+- `osk-voice-vosk-bridge-20261130.md` — OSK 自带语音输入键接活（Stevia 0.59 → whisper.cpp 桥）—— lane 报告（2026-11-30）
+- `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
+- `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
+
 ## `sensors`（11）
 
 - `sensors-attach-flap-pdleak-20261129.md` — 传感器链 33 小时静默死亡：`elden-sensorspd` 每 190 s 杀一次 → DSP PD 泄漏 → ENOSPC（2026-11-29 父代理现场）
@@ -1094,19 +1109,6 @@
 - `sensors-ssc-restored-20261127.md` — ★ 传感器回来了：主线 Linux 上 SSC 三属性全 true + `ssccli` 出真值（2026-11-27 收口）
 - `sensors-692-backport-test-20261126.md` — 工单 S2 — fastrpc SENSORS_PD 回移试验核（传感器 #692 根因假设检验）· 2026-11-26
 - `sensors-hexagonrpcd-20261126.md` — 工单 S：`hexagonrpcd -s` 开机即硬崩的根因分析与落地路线（2026-11-26）
-
-## `osk`（10）
-
-- `osk-ui-path-and-candidates-20261203.md` — 9 键键盘的 UI 路径 + 候选词塌缩修复（2026-12-03 08:3x–09:0x）
-- `osk-user-feedback-20261203.md` — 用户验收反馈处理（H1/H2/C8/P5 + 符号层空白 + foot 焦点）· 2026-12-03 08:0x–08:4x
-- `osk-drag-handle-ownership-20261202.md` — T87-T4：OSK 可见区「拖动手柄」归属取证（PhoshHome vs Stevia）
-- `osk-hide-eval-20261202.md` — 研究：本机 OSK 没有「收起」入口（焦点在 foot 这类非文本输入客户端时）
-- `osk-stevia-blank-row-20261202.md` — Stevia 0.59「字母键盘上方一行空白」根因与修复（2026-12-02，只读诊断）
-- `osk-flows-20261201.md` — OSK 四项流程判据（T55 / T49 / T58 / T28）——机器判定与人工边界
-- `osk-t49-keypad-roundtrip-20261201.md` — T49 数字键盘回程：从「真手指」改成机器判据（2026-12-01 上机 PASS）
-- `osk-voice-vosk-bridge-20261130.md` — OSK 自带语音输入键接活（Stevia 0.59 → whisper.cpp 桥）—— lane 报告（2026-11-30）
-- `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
-- `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
 
 ## `t84`（10）
 
@@ -2686,6 +2688,10 @@
 ## `t115`（1）
 
 - `t115-mru-r72-20261210.md` — T115 二阶：Alt+Tab 在运行窗口间步进（真机已验，2026-12-10）
+
+## `t120`（1）
+
+- `t120-device-verify-r73-20261210.md` — T120 上机验收（r73）：phosh 0.59.0-1+b1+elden7 部署 + uinput 虚拟键鼠探针
 
 ## `t124`（1）
 

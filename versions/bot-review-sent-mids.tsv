@@ -368,3 +368,38 @@ aw88461-followup-20261210	20261106112811.963923-1-xiaqinghuan@mail.ustc.edu.cn	b
 aw88461-followup-20261210	20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-10
 aw88461-followup-20261210	20261031150154.1106455-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=usb dwc3 fixes for two connectors sharing one hs bus）	2026-12-10
 aw88461-followup-20261210	20261104032706.210042-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 two type c connectors sharing one hs data bus）	2026-12-10
+aw88461-20261201-v3	20261130234745.1063224-3-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-10
+aw88461-20261201-v3	20261130234745.1063224-2-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-10
+aw88461-20261201-v3	20261130152838.979263-3-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-10
+aw88461-20261201-v3	20261130152838.979263-2-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-10
+aw88461-20261201-v3	20261130152838.979263-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-10
+aw88461-20261201-v3	179688833352.884616.17789967785359407865@mail.ustc.edu.cn	a+b:equal	2026-12-10
+aw88461-20261201-v3	179688833891.884747.3640909126048405176@mail.ustc.edu.cn	a+b:equal	2026-12-10
+aw88461-20261201-v3	179688834419.884897.12892276800127849329@mail.ustc.edu.cn	a+b:contains:7	2026-12-10
+elden-dts-v10-delta-20261205	179678663006.2882865.11928220831810406634@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=bluetooth hci qca add wcn7861）	2026-12-10
+elden-dts-v10-delta-20261205	179679643272.105148.13923061759014878370@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=input aw86927 handle the aw8693x play and boost）	2026-12-10
+elden-dts-v10-delta-20261205	179686524918.952331.4912531992509984381@mail.ustc.edu.cn	a+b:contains:7	2026-12-10
+linux-firmware-sm8750-tplg-20261208	20261206140441.3420706-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=arm64 dts qcom sm8750 lenovo elden describe camera pmic inpu）	2026-12-10
+linux-firmware-sm8750-tplg-20261208	20261206140441.3420706-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=arm64 dts qcom sm8750 lenovo elden camera pmic inputs）	2026-12-10
+linux-firmware-sm8750-tplg-20261208	20261126002157.1954799-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 4 词；lore=arm64 dts qcom sm8750 lenovo elden add lenovo legion y700 ge）	2026-12-10
+linux-firmware-sm8750-tplg-20261208	20261126002157.1954799-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 4 词；lore=arm64 dts qcom sm8750 lenovo elden add the lenovo legion y70）	2026-12-10
+linux-firmware-sm8750-tplg-20261208	20261125091309.124354-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 4 词；lore=arm64 dts qcom sm8750 lenovo elden add lenovo legion y700 ge）	2026-12-10
+linux-firmware-sm8750-tplg-20261208	20261125091309.124354-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 4 词；lore=arm64 dts qcom sm8750 lenovo elden add the lenovo legion y70）	2026-12-10
+linux-firmware-sm8750-tplg-20261208	20261117052137.32833-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-10
+linux-firmware-sm8750-tplg-20261208	20261117052029.31900-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 4 词；lore=arm64 dts qcom sm8750 lenovo elden add lenovo legion y700 ge）	2026-12-10
+linux-firmware-sm8750-tplg-20261208	20261104032648.209747-6-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=arm64 dts qcom sm8750 lenovo elden describe the wl2868c regu）	2026-12-10
+linux-firmware-sm8750-tplg-20261208	20261104032648.209747-5-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 4 词；lore=arm64 dts qcom sm8750 lenovo elden add the lenovo legion y70）	2026-12-10
+linux-firmware-sm8750-tplg-20261208	20261104032648.209747-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=regulator add the will semiconductor wl2868c camera pmic）	2026-12-10
+linux-firmware-sm8750-tplg-20261208	20261102060458.461372-5-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=arm64 dts qcom sm8750 lenovo elden describe the wl2868c regu）	2026-12-10
+linux-firmware-sm8750-tplg-20261208	20261022140811.469417-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=clk qcom dispcc sm8750 reset the mdss blocks at probe when t）	2026-12-10
+m6-b5-v2-20261102	20261104032648.209747-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=regulator add the will semiconductor wl2868c camera pmic）	2026-12-10
+m6-b5-v2-20261102	20261102060458.461372-5-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=arm64 dts qcom sm8750 lenovo elden describe the wl2868c regu）	2026-12-10
+m6-b5-v2-20261102	20261102060458.461372-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=regulator add the will semiconductor wl2868c camera pmic）	2026-12-10
+wcn7861-bt-v2-20261205	20261205015945.1695359-3-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-10
+wl2868c-v12-20261117	20261104032648.209747-6-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=arm64 dts qcom sm8750 lenovo elden describe the wl2868c regu）	2026-12-10
+wl2868c-v12-20261117	20261104032648.209747-5-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=arm64 dts qcom sm8750 lenovo elden add the lenovo legion y70）	2026-12-10
+wl2868c-v12-20261117	20261104032648.209747-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-10
+wl2868c-v12-20261117	20261102060458.461372-5-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=arm64 dts qcom sm8750 lenovo elden describe the wl2868c regu）	2026-12-10
+wl2868c-v12-20261117	20261102060458.461372-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-10
+wl2868c-v12-20261117	20261031034300.272730-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=arm64 dts qcom sm8750 lenovo elden describe the wl2868c regu）	2026-12-10
+wl2868c-v12-20261117	20261022140811.469417-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=clk qcom dispcc sm8750 reset the mdss blocks at probe when t）	2026-12-10
