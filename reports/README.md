@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1382
+- 报告总数：1384
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -26,8 +26,8 @@
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `doc` | 19 | `doc-drift4-20261208.md` |
 | `mail` | 19 | `mail-style-audit-20261208.md` |
+| `phoc` | 16 | `phoc-p2-trixie-precheck-r72-20261210.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
-| `phoc` | 15 | `phoc-p2-trixie-precheck-r72-20261210.md` |
 | `bot` | 14 | `bot-review-class-c-r37-20261206.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `repo` | 13 | `repo-hygiene-r70-20261209.md` |
@@ -65,6 +65,7 @@
 | `reorg` | 5 | `reorg-comm-monitor-20261208.md` |
 | `round` | 5 | `round-67-summary-20261209.md` |
 | `sensor` | 5 | `sensor-autorotate-r71-20261209.md` |
+| `session` | 5 | `session-abort-forensics-r72-20261210.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `tmp` | 5 | `tmp-cleanup-l-20261209.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
@@ -89,7 +90,6 @@
 | `progress` | 4 | `progress-audit-20261118.md` |
 | `q32` | 4 | `q32-matrix-20261024.md` |
 | `research` | 4 | `research-next-20261102.md` |
-| `session` | 4 | `session-progress-audit-20261202.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
 | `t101` | 4 | `t101-debug-img-20261204.md` |
 | `tree` | 4 | `tree-lease-migration-20261209.md` |
@@ -937,6 +937,25 @@
 - `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
 - `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
+## `phoc`（16）
+
+- `phoc-p2-trixie-precheck-r72-20261210.md` — phoc IM popup（P2）— trixie sysroot 重编预检（第七十二轮，2026-12-10）
+- `phoc-t114-tap-r72-20261210.md` — phoc T114 落地：输入法 activate 从「按键即发」改成「tap 才发」（第七十二轮 lane F，2026-12-10）
+- `phoc-stack-r65-20261208.md` — phoc r65 补丁栈主机侧出件（lane b，第六十五轮）
+- `phoc-059-rebase-device-20261203.md` — phoc 0.59.0-rebase 件上机（T92，2026-12-03）
+- `phoc-059-rebase-build-20261202.md` — T88-P4 · phoc 0.59.0 补丁 rebase + sid sysroot 交叉编（lane F，2026-12-02）
+- `phoc-input-popup-mr-prep-20261202.md` — phoc `zwp_input_popup_surface_v2` —— MR 备料（rebase + 门禁 + 描述，未投递）
+- `phoc-text-input-relay-source-audit-20261202.md` — Research: phoc text-input → OSK 链路源码审计（set_cursor_rectangle / enable-disable）
+- `phoc-xwayland-path-fix-20261130.md` — phoc 0.59 Xwayland 路径修正（T72 / PITFALLS #787）— 2026-11-30
+- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
+- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
+- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
+- `phoc-ime-popup-mr-20261129.md` — phoc IME popup MR 底稿（T28 P2）— 2026-11-29
+- `phoc-ime-popup-probe-20261129.md` — phoc IME popup 探针 lane 报告 — 2026-11-29 晚
+- `phoc-ime-popup-visible-20261129.md` — phoc IME popup「协议层过、可视层不出现」+ T3 定因与修复验证（lane G）
+- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
+- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
+
 ## `m1`（15）
 
 - `m1-u6-pas-dtbfw-leak-20261027.md` — U6 终审：`qcom_q6v5_pas` 的 DTB 固件在成功路径泄漏（D6 丢弃依据被推翻）
@@ -954,24 +973,6 @@
 - `m1-rebase-7.3rc7-execution-20261013.md` — M1 重基到 7.3-rc7：解冲突与系列完成执行报告（2026-10-13）
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
-
-## `phoc`（15）
-
-- `phoc-p2-trixie-precheck-r72-20261210.md` — phoc IM popup（P2）— trixie sysroot 重编预检（第七十二轮，2026-12-10）
-- `phoc-stack-r65-20261208.md` — phoc r65 补丁栈主机侧出件（lane b，第六十五轮）
-- `phoc-059-rebase-device-20261203.md` — phoc 0.59.0-rebase 件上机（T92，2026-12-03）
-- `phoc-059-rebase-build-20261202.md` — T88-P4 · phoc 0.59.0 补丁 rebase + sid sysroot 交叉编（lane F，2026-12-02）
-- `phoc-input-popup-mr-prep-20261202.md` — phoc `zwp_input_popup_surface_v2` —— MR 备料（rebase + 门禁 + 描述，未投递）
-- `phoc-text-input-relay-source-audit-20261202.md` — Research: phoc text-input → OSK 链路源码审计（set_cursor_rectangle / enable-disable）
-- `phoc-xwayland-path-fix-20261130.md` — phoc 0.59 Xwayland 路径修正（T72 / PITFALLS #787）— 2026-11-30
-- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
-- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
-- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
-- `phoc-ime-popup-mr-20261129.md` — phoc IME popup MR 底稿（T28 P2）— 2026-11-29
-- `phoc-ime-popup-probe-20261129.md` — phoc IME popup 探针 lane 报告 — 2026-11-29 晚
-- `phoc-ime-popup-visible-20261129.md` — phoc IME popup「协议层过、可视层不出现」+ T3 定因与修复验证（lane G）
-- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
-- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
 ## `bot`（14）
 
@@ -1390,6 +1391,14 @@
 - `sensor-libssc-prep-20261126.md` — 传感器用户态备料：libssc + iio-sensor-proxy(SSC) arm64 包（lane L · 主机侧，零设备）
 - `sensor-ssc-deploy-20261126.md` — SSC 传感器用户态部署尝试（2026-11-26 08:2x–09:1x）—— 装包成功、出数失败、**并触发一次可复现的启动硬崩循环**
 
+## `session`（5）
+
+- `session-abort-forensics-r72-20261210.md` — lane G 真机取证：phosh 会话 SIGABRT 重启（r72，2026-12-10）
+- `session-progress-audit-20261202.md` — 会话进度核实（只读审计）— 2026-12-02
+- `session-plan-20261121-night.md` — 2026-11-21 晚 — 进度整理 / 待办 / 子代理编队（协调层文件）
+- `session-2026-10-13-evening.md` — 会话记录 — 2026-10-13 晚（M1 重基 + 上游化多片备料 + 新树首次上机）
+- `session-2026-10-13.md` — 2026-10-13 会话小结（设备 4 样本 · 上游 6 封 · 订阅 1 项）
+
 ## `tasks`（5）
 
 - `tasks-5-7-sink-20261128.md` — §5/§7 D6 残留叙事下沉：搬 1 块（GAPS 0 块），三道台账门全绿
@@ -1560,13 +1569,6 @@
 - `research-horizontal-sm8750-20261101.md` — 横向同芯片调研：SM8750/SM8750P 平台上的 Linux/UEFI 真机进展（截至 2026-11-01）
 - `research-vertical-y700-lineage-20261101.md` — 纵向同产品线调研：Lenovo Legion Y700 五代（TB-9707F → TB323FU）与 Legion Tab 命名 —— 2026-11-01
 - `research-waydroid-sensors-hal-20261011.md` — 调研：Waydroid 传感器 HAL 的社区/上游经验（2026-10-11）
-
-## `session`（4）
-
-- `session-progress-audit-20261202.md` — 会话进度核实（只读审计）— 2026-12-02
-- `session-plan-20261121-night.md` — 2026-11-21 晚 — 进度整理 / 待办 / 子代理编队（协调层文件）
-- `session-2026-10-13-evening.md` — 会话记录 — 2026-10-13 晚（M1 重基 + 上游化多片备料 + 新树首次上机）
-- `session-2026-10-13.md` — 2026-10-13 会话小结（设备 4 样本 · 上游 6 封 · 订阅 1 项）
 
 ## `suspend`（4）
 

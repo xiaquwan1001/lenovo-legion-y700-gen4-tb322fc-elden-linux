@@ -43,6 +43,7 @@
 | S1 | SensorProxy `HasAccelerometer` / `HasAmbientLight` | PASS（true/true；**IIO sysfs 只有 1 个 PMIC ADC 属预期**，见 #887） |
 | S2 | `iio-sensor-proxy` = active | PASS |
 | S3 | `/dev/fastrpc-*` 在 | PASS（adsp/cdsp/cdsp-secure） |
+| S5 | 本 boot 是否出现过 `orientation changed`（方向算出过） | **FAIL 0 次**（accel 有数但方向从未算出 ⇒ 自动旋转不可用，2026-12-10 用户报） |
 | S4 | `AccelerometerOrientation`（**信息行**） | SKIP：当前 `undefined` = 平放/未倾斜 35° 的正常初值（r71 已定因+用户实测旋转正常），**不是故障** |
 | H1/H2 | DSI-1 `dpms=On`、`status=connected` | PASS / PASS |
 | H3 | 背光可读 | PASS（1024 / 4095） |

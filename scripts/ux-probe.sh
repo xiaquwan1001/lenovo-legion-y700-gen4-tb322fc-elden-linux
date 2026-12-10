@@ -41,6 +41,7 @@ echo "uptime=$(cut -d. -f1 /proc/uptime)"
 echo "usb_in=$(grep -c '^I: Bus=0003' /proc/bus/input/devices 2>/dev/null)"
 echo "accel=$(gdbus call --system --dest net.hadess.SensorProxy --object-path /net/hadess/SensorProxy --method org.freedesktop.DBus.Properties.Get net.hadess.SensorProxy HasAccelerometer 2>/dev/null | tr -dc 'a-z')"
 echo "als=$(gdbus call --system --dest net.hadess.SensorProxy --object-path /net/hadess/SensorProxy --method org.freedesktop.DBus.Properties.Get net.hadess.SensorProxy HasAmbientLight 2>/dev/null | tr -dc 'a-z')"
+echo "orient_events=$(journalctl -b -o cat 2>/dev/null | grep -ci 'orientation changed')"
 echo "orientation=$(gdbus call --system --dest net.hadess.SensorProxy --object-path /net/hadess/SensorProxy --method org.freedesktop.DBus.Properties.Get net.hadess.SensorProxy AccelerometerOrientation 2>/dev/null | tr -d "<>,()' ")"
 echo "iio_n=$(ls /sys/bus/iio/devices/ 2>/dev/null | grep -c '^iio:device')"
 echo "iio_names=$(for d in /sys/bus/iio/devices/iio:device*; do [ -r "$d/name" ] && cat "$d/name"; done 2>/dev/null | tr '\n' ',')"
@@ -99,11 +100,20 @@ run_checks() {
 	# S4 口径（2026-12-10 修正，第二次）：`undefined` **不是故障** —— r71 已定因并实测
 	# （reports/sensor-orientation-undefined-r71-20261209.md：平放/未倾斜 35° 时 `orientation_calc()` 返回 prev，
 	#  初值即 undefined；phosh 在 undefined 时保持当前 transform，用户实测旋转正常）⇒ 只能当信息行，不许判红。
-	local ori; ori=$(kv orientation)
+	local ori; ori=$(kv orientation); local ev; ev=$(kv orient_events)
 	if [ -z "$ori" ]; then
 		skip "S4 AccelerometerOrientation 取不到"
 	else
-		skip "S4 AccelerometerOrientation = $ori（信息行：undefined = 平放/未倾斜的正常初值，非故障，旋转靠人肉转一次验）"
+		skip "S4 AccelerometerOrientation = $ori（信息行：平放时 undefined 属正常初值，不参与判定）"
+	fi
+	# S5 = 本 boot 是否**曾经**算出过方向（journal 里的 orientation changed）。0 条 + 用户报「旋转不工作」= 真红；
+	# 单看属性会把「平放」与「坏了」混为一谈（2026-12-10 用户报重启后无自动旋转，S4 单看判不出来）。
+	if [ -z "$ev" ]; then
+		skip "S5 orientation-changed 计数取不到（journalctl 不可用）"
+	elif [ "$ev" -ge 1 ] 2>/dev/null; then
+		ok "S5 本 boot 已算出过方向（orientation changed × $ev）⇒ 传感器→方向链路在工作"
+	else
+		bad "S5 本 boot 零次 orientation changed（accel 有数但方向从未算出）⇒ 自动旋转不可用的机检面（需配合「倾斜设备再读」确认）"
 	fi
 
 	# --- H 硬件/电源面 ----------------------------------------------
