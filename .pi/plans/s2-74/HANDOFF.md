@@ -8,17 +8,18 @@
 - 基座 = torvalds **v7.4-rc6**（`292ac9b69`，tree `5f43bb84d`）；本地 tag `v7.4-base` = `a2a317968`。
   rc **没有 tarball**（kernel.org/USTC/TUNA 全 404）⇒ 只能 `git clone --depth 1 -b v7.4-rc6` 走 git.kernel.org **noproxy 直连**（90 s / 2.1 GB）。
 - 工作树 `/home/xuqianhui/elden-cache/wt/lts-74`（分支 `lts-74`，重放仓 `/home/xuqianhui/elden-cache/build/replay-20261129/pristine-7.3.6`）。
-  HEAD 系列 = `v7.4-base` + 15 枚（0003/a830 有意跳过：上游 `a8xx_catalog.c` 整篇取代）。
+  HEAD 系列 = `v7.4-base` + 16 枚（0003/a830 有意跳过：上游 `a8xx_catalog.c` 整篇取代）。
 - 双向保留门已 PASS（6 条例外逐条 `--allow PATH=理由`，见 `patches/replay-20261210-74/README.md`）；selftest 4/4。
-- `build-kernel.sh dtbs` rc=0，`sm8750-lenovo-elden.dtb` = 153380 B。
+- `build-kernel.sh dtbs` / `Image.gz dtbs modules`（23:18:55）/ `dtbs_check` 三条 **rc=0**；dtb = 153380 B。
+- 编译期踩到 7.4 的 `v4l2_subdev_pad_ops` 新形参（`client_info`）：`gc08a8.c`/`s5kjns.c` 四处签名 + 两处 `init_state` 调用点已跟改。
 - 设备现役 = vk202（7.3.8）在 boot_b，SSH 通（`192.168.7.1`，主机侧 `enx021e5eede102` 192.168.7.9）。
   设备 Mesa `26.2.8-2` ⇒ a830 chip id 本地降级 `0x44050000`（上游是 `0x44050001`）。
 
 ## 待办（按顺序，全部非人工）
 
-1. **等编译**：后台 `Image.gz dtbs modules` 在 `/tmp/lts74-build2.log`（round-2，已修 `v4l2_subdev_client_info` 签名问题）。
-   `pgrep -f 'build-kernel.sh'` 空 = 跑完。看 `grep -E 'error:|错误：' /tmp/lts74-build2.log` 与 modpost 警告。
-2. `dtbs_check`：`cd ~/elden-cache/wt/lts-74 && make ARCH=arm64 W=1 CHECK_DTBS=y qcom/sm8750-lenovo-elden.dtb`（约 20 min，用 `slots run` 或直接跑并 `timeout -k`）。
+1. ~~等编译~~ → **rc=0**（`/tmp/lts74-build3.log`，`Image.gz` 21 242 164 B，符号守卫 OK，`warning:` 0）。
+2. ~~`dtbs_check`~~ → **rc=0 / 3 warning**（`/tmp/lts74-dtbscheck.log`）：`splash_region` 无 unit name、
+   `dsi@ae96000` 多余 cells（都本板可修，不阻塞）、coresight `arm,primecell-periphid` 不在上游 schema（上游缺口）。
 3. 模块部署：`DEPLOY_ANY_UTS=1 bash scripts/deploy-modules.sh --from ~/elden-cache/wt/lts-74 --lock`；
    vk 号先 `scripts/vk-alloc.sh alloc s2-74 "<note>"`；打包：
    `KDIR=~/elden-cache/wt/lts-74 VERSION=vk<新号> RAMDISK=/home/xuqianhui/y700-elden/out/ramdisk-vk181-working.cpio.gz bash scripts/build-boot.sh`
