@@ -5,6 +5,10 @@
 > 原始读数：`out/osk-r73-manual/{A,B,C}/{readings.tsv,env.txt,shots/}`；拖拽期稠密采样的 `true` 计数已抄进 `readings.tsv`
 > 的 `drag-poll` 行（设备侧 `/tmp/oskr73-*/vis-<face>-s1.log` 在收尾清理中已删，原始行号不可再查——这是本轮的一个可复现性折扣，已照实记）。
 > 前置 lane 的诚实复盘（含发行版原件 sha 链、前半段的设备侧坑）：`reports/osk-repro-stock-r73-20261210-lane.md`。
+> **★2026-12-10 第七十四轮补正（不影响本报告任何结论）**：本驱动写死的 native 坐标存在**方向镜像**（`scripts/osk-retrigger-probe.sh` 的
+> `lg2ph` 当时漏了 `Transform 270` 的 `nat_x = 1904 - ly*scale`）⇒ 报告正文里凡写「拖拽向上/上滑」的地方，
+> **实际执行的是向下拖**（`1600→500` ⇒ 屏幕 ly 101→468）。判据（`sm.puri.OSK0 Visible` 采样 + 件 sha）与「触摸按下落在已启用 text-input 的表面上」
+> 这条被测路径都不受影响；细节与新映射见 `PITFALLS #895`、`reports/firefox-touch-injection-r74-20261210.md`。
 
 ## §0 结论（一句话 + 四行读数）
 
