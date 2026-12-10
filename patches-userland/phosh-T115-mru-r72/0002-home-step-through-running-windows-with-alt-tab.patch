@@ -1,0 +1,251 @@
+Subject: [PATCH 2/2] home: step through the running windows with Alt+Tab
+
+The compositor's switch-applications binding only toggles between the two
+most recently used windows, so a third window can't be reached at all. The
+overview already has the real window switcher; make repeated Alt+Tab presses
+walk through it.
+
+Reuse org.gnome.shell.keybindings' shift-overview-up/down: phosh doesn't
+consume them today and adding a schema key would need gsettings-desktop-
+schemas changes. The first press unfolds the overview on the active window,
+following presses pick the next (or previous) activity. The order is
+snapshotted from the most recently used list on the first press so the
+activations the cycling itself triggers don't reshuffle it mid-way.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+
+*** AI-assistance disclosure ***
+This patch was prepared with an LLM coding assistant; I reviewed every line
+and the decisions and any errors are mine.
+---
+--- a/src/home.c
++++ b/src/home.c
+@@ -31,6 +31,12 @@
+ #define KEYBINDINGS_SCHEMA_ID "org.gnome.shell.keybindings"
+ #define KEYBINDING_KEY_TOGGLE_OVERVIEW "toggle-overview"
+ #define KEYBINDING_KEY_TOGGLE_APPLICATION_VIEW "toggle-application-view"
++/* Stepping through the running windows reuses GNOME's (by phosh unconsumed)
++ * shift-overview-{up,down} slots: phosh has no "next window" keybinding of its
++ * own and adding a schema key would need a gsettings-desktop-schemas change.
++ * Defaults live in the user's dconf (see scripts/ux-keybindings.sh). */
++#define KEYBINDING_KEY_CYCLE_APPLICATION_VIEW_NEXT "shift-overview-up"
++#define KEYBINDING_KEY_CYCLE_APPLICATION_VIEW_PREV "shift-overview-down"
+ 
+ #define PHOSH_SETTINGS "mobi.phosh.shell"
+ 
+@@ -535,6 +541,38 @@
+ 
+ 
+ static void
++cycle_application_view (PhoshHome *self, gint direction)
++{
++  g_return_if_fail (PHOSH_IS_HOME (self));
++
++  g_debug ("cycle application view: direction=%d state=%d", direction, self->state);
++  /* First press opens the switcher on the current window, following presses
++   * step through the windows while it stays unfolded. */
++  if (self->state != PHOSH_HOME_STATE_UNFOLDED) {
++    self->focus_app_switcher = TRUE;
++    phosh_home_set_state (self, PHOSH_HOME_STATE_UNFOLDED);
++    return;
++  }
++
++  phosh_overview_cycle_activity (self->overview, direction);
++}
++
++
++static void
++cycle_application_view_next_action (GSimpleAction *action, GVariant *param, gpointer data)
++{
++  cycle_application_view (PHOSH_HOME (data), 1);
++}
++
++
++static void
++cycle_application_view_prev_action (GSimpleAction *action, GVariant *param, gpointer data)
++{
++  cycle_application_view (PHOSH_HOME (data), -1);
++}
++
++
++static void
+ add_keybindings (PhoshHome *self)
+ {
+   const GActionEntry super_entries[] = {
+@@ -557,6 +595,18 @@
+                                KEYBINDING_KEY_TOGGLE_APPLICATION_VIEW,
+                                toggle_application_view_action);
+ 
++  PHOSH_UTIL_BUILD_KEYBINDING (actions,
++                               builder,
++                               settings,
++                               KEYBINDING_KEY_CYCLE_APPLICATION_VIEW_NEXT,
++                               cycle_application_view_next_action);
++
++  PHOSH_UTIL_BUILD_KEYBINDING (actions,
++                               builder,
++                               settings,
++                               KEYBINDING_KEY_CYCLE_APPLICATION_VIEW_PREV,
++                               cycle_application_view_prev_action);
++
+   phosh_shell_add_global_keyboard_action_entries (phosh_shell_get_default (),
+                                                   (GActionEntry*) actions->data,
+                                                   actions->len,
+@@ -748,6 +798,10 @@
+                     on_keybindings_changed, self,
+                     "swapped-signal::changed::" KEYBINDING_KEY_TOGGLE_APPLICATION_VIEW,
+                     on_keybindings_changed, self,
++                    "swapped-signal::changed::" KEYBINDING_KEY_CYCLE_APPLICATION_VIEW_NEXT,
++                    on_keybindings_changed, self,
++                    "swapped-signal::changed::" KEYBINDING_KEY_CYCLE_APPLICATION_VIEW_PREV,
++                    on_keybindings_changed, self,
+                     NULL);
+   add_keybindings (self);
+ 
+--- a/src/overview.c
++++ b/src/overview.c
+@@ -63,6 +63,12 @@
+   PhoshAppTracker    *app_tracker;     /* unowned */
+   PhoshSplashManager *splash_manager;  /* unowned */
+ 
++  /* Running activities ordered by use, most recently used first (unowned) */
++  GList              *mru;
++  /* Activities a keyboard cycle walks through, snapshotted when it starts (unowned) */
++  GList              *cycle;
++  guint               cycle_index;
++
+   int has_activities;
+ } PhoshOverviewPrivate;
+ 
+@@ -378,6 +384,22 @@
+ 
+   if (priv->activity == activity)
+     priv->activity = NULL;
++
++  priv->mru = g_list_remove (priv->mru, activity);
++  priv->cycle = g_list_remove (priv->cycle, activity);
++}
++
++
++static void
++mru_promote (PhoshOverview *self, PhoshActivity *activity)
++{
++  PhoshOverviewPrivate *priv = phosh_overview_get_instance_private (self);
++
++  if (!activity)
++    return;
++
++  priv->mru = g_list_remove (priv->mru, activity);
++  priv->mru = g_list_prepend (priv->mru, activity);
+ }
+ 
+ 
+@@ -394,6 +416,7 @@
+     activity = find_activity_by_toplevel (overview, toplevel);
+     priv->activity = activity;
+     g_return_if_fail (PHOSH_IS_ACTIVITY (activity));
++    mru_promote (overview, activity);
+     scroll_to_activity (overview, activity);
+   }
+ }
+@@ -549,6 +572,7 @@
+   if (phosh_toplevel_is_activated (toplevel)) {
+     scroll_to_activity (self, PHOSH_ACTIVITY (activity));
+     priv->activity = PHOSH_ACTIVITY (activity);
++    mru_promote (self, PHOSH_ACTIVITY (activity));
+   }
+ }
+ 
+@@ -871,6 +895,10 @@
+   g_return_if_fail (PHOSH_IS_OVERVIEW (self));
+   priv = phosh_overview_get_instance_private (self);
+ 
++  /* A new keyboard cycle starts from a fresh snapshot the next time it's used */
++  g_clear_pointer (&priv->cycle, g_list_free);
++  priv->cycle_index = 0;
++
+   phosh_app_grid_reset (PHOSH_APP_GRID (priv->app_grid));
+ }
+ 
+@@ -904,6 +932,71 @@
+   return TRUE;
+ }
+ 
++
++/**
++ * phosh_overview_cycle_activity:
++ * @self: The overview
++ * @direction: `1` for the next activity, `-1` for the previous one
++ *
++ * Move the window switcher to the next (or previous) running activity, wrapping
++ * around at both ends. The first call after the overview was unfolded
++ * snapshots the most recently used order, so repeated presses walk the windows
++ * in the order the user last used them while the activations triggered by the
++ * cycling itself can't reshuffle that order mid-way.
++ *
++ * Returns: %TRUE if another activity was picked.
++ */
++gboolean
++phosh_overview_cycle_activity (PhoshOverview *self, gint direction)
++{
++  PhoshOverviewPrivate *priv;
++  PhoshActivity *activity;
++  guint n;
++
++  g_return_val_if_fail (PHOSH_IS_OVERVIEW (self), FALSE);
++  priv = phosh_overview_get_instance_private (self);
++
++  if (!priv->cycle) {
++    /* No activation seen yet (e.g. windows predate the shell): fall back to the
++     * carousel order, which is what the switcher shows anyway. */
++    if (priv->mru)
++      priv->cycle = g_list_copy (priv->mru);
++    else
++      priv->cycle = gtk_container_get_children (GTK_CONTAINER (priv->carousel_running_activities));
++    priv->cycle_index = 0;
++  }
++
++  /* Windows can close while the switcher is open */
++  for (GList *l = priv->cycle; l;) {
++    GList *next = l->next;
++    if (!phosh_overview_get_toplevel_from_activity (self, PHOSH_ACTIVITY (l->data)))
++      priv->cycle = g_list_delete_link (priv->cycle, l);
++    l = next;
++  }
++
++  n = g_list_length (priv->cycle);
++  g_debug ("Cycling (%d): mru=%u cycle=%u index=%u", direction,
++           g_list_length (priv->mru), n, priv->cycle_index);
++  if (n < 2)
++    return FALSE;
++
++  if (direction < 0)
++    priv->cycle_index = (priv->cycle_index + n - 1) % n;
++  else
++    priv->cycle_index = (priv->cycle_index + 1) % n;
++
++  activity = PHOSH_ACTIVITY (g_list_nth_data (priv->cycle, priv->cycle_index));
++  if (!activity)
++    return FALSE;
++  g_debug ("Cycling to %s (%s)", phosh_activity_get_app_id (activity),
++           phosh_toplevel_get_title (phosh_overview_get_toplevel_from_activity (self, activity)));
++
++  /* on_page_changed() activates the toplevel of the page we scroll to */
++  hdy_carousel_scroll_to (priv->carousel_running_activities, GTK_WIDGET (activity));
++  gtk_widget_grab_focus (GTK_WIDGET (activity));
++  return TRUE;
++}
++
+ 
+ void
+ phosh_overview_focus_app_search (PhoshOverview *self)
+--- a/src/overview.h
++++ b/src/overview.h
+@@ -25,6 +25,7 @@
+ void       phosh_overview_reset (PhoshOverview *self);
+ void       phosh_overview_focus_app_search (PhoshOverview *self);
+ gboolean   phosh_overview_focus_active_activity (PhoshOverview *self);
++gboolean   phosh_overview_cycle_activity (PhoshOverview *self, gint direction);
+ gboolean   phosh_overview_has_running_activities (PhoshOverview *self);
+ gboolean   phosh_overview_handle_search (PhoshOverview *self, GdkEvent *event);
+ PhoshAppGrid *phosh_overview_get_app_grid (PhoshOverview *self);

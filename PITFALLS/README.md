@@ -704,3 +704,4 @@
 | 671 | **#889** greetd 重拉会话时 `gnome-session-init-worker` 撞 systemd `TransactionIsDestructive` ⇒ SIGABRT ⇒ 无限重启循环 | [889](sessions/889-greetd重拉会话撞gnome-session-init-worker-TransactionIsDestructive-无限重启.md) |
 | 672 | **#890** 双引号串里的反引号会被当命令执行 —— 提示文案/DOC 例句写进脚本就炸（本轮 `round-close.sh` 自伤） | [890](sessions/890-双引号里的反引号在命令替换中被当命令执行-工具自伤.md) |
 | 673 | **#891** 两个会话同时写同一棵临时内核树：lane 的 rebase 会改写另一方刚建的提交，两边还会各导出一份补丁目录 | [891](sessions/891-两个会话同时写同一棵临时内核树-rebase改写他人提交与双份产物.md) |
+| 674 | **#892** phosh 的 Screenshot D-Bus 方法**拒绝覆盖已存在文件**：只看返回假的 `false` 不看文件，读数全是上一轮的旧图 | [892](sessions/892-phosh-Screenshot-DBuss拒绝覆盖已存在文件-读数全是旧图.md) |

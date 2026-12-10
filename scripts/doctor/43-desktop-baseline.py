@@ -81,15 +81,16 @@ PKG_BASE = '0.59.0-1'
 PKG_VERSION_RE = re.compile(r'^' + re.escape(PKG_BASE) + r'(\+b\d+)?$')
 # 自编件注册（2026-12-09 第七十一轮）：phosh/phosh-common 换成我方 ABI21 重编件（reclaim 0001/0002 +
 # report-scale，`NEEDED libgnome-desktop-3.so.21`），版本号特意高于发行版二进制 = `+b1+elden1`。
-# 2026-12-10 第七十二轮：T115 二阶改动（`phosh_overview_focus_active_activity()` + `home.c` 字段）重打进
-# deb，revision 递增为 `+b1+elden2`（旧 `elden1` 不再登记：同一注册一次只认设备上实际装的那一版，
-# 两版同时认会让「装回旧件却不自知」溜过门）。
+# 2026-12-10 第七十三轮：T115 二阶（Alt+Tab 在运行窗口间步进：`phosh_overview_cycle_activity()` +
+# `cycle_application_view_{next,prev}`）重打进 deb，revision 递增为 `+b1+elden6`
+# （`elden2` = 一阶、`elden3/4/5` = 本轮中间构建，都**不**再登记：同一注册一次只认设备上实际装的那一版，
+# 两版同时认会让「装回旧件却不自知」溜过门）。证据 = reports/t115-mru-r72-20261210.md。
 # **只认这里登记的确切版本**：其它 `+elden*` 版本或来源不明的版本仍判 FAIL —— 本门原判据的目的
 # （发行版件被自编件顶掉而不自知）不变。证据/回退：reports/phosh-abi21-rebuild-r71-20261209.md、
 # reports/phosh-reclaim-reinstall-r71-20261209.md。到期复核 = 2027-03-31。
 ELDEN_PKG_PINS = {
-    'phosh': '0.59.0-1+b1+elden2',
-    'phosh-common': '0.59.0-1+b1+elden2',
+    'phosh': '0.59.0-1+b1+elden6',
+    'phosh-common': '0.59.0-1+b1+elden6',
 }
 ELDEN_PIN_DUE = '2027-03-31'
 # 自编 phosh 必须 hold：缺 hold ⇒ apt 升级把 reclaim 补丁件冲掉（就是 r71 自动旋转失效的成因）
@@ -683,12 +684,12 @@ def check_all(rep):
 
 
 # ---------------------------------------------------------------- 反作弊自检（桩数据）
-# 桩 = 2026-12-10 真机快照（r71 起 phosh 换我方 ABI21 件；r72 起 `+b1+elden2`）并 hold
+# 桩 = 2026-12-10 真机快照（r71 起 phosh 换我方 ABI21 件；r72 起 `+b1+elden6`）并 hold
 #      ⇒ "好件"的定义随之更新）。去掉重复的 locale 行，保留每类 1–2 条。改动这里 = 改"好件"的定义。
 FIXTURE = {
     'DEBIAN_VERSION': ['forky/sid'],
     'PKGS': ['phoc|0.59.0-1|install ok installed',
-             'phosh|0.59.0-1+b1+elden2|install ok installed',
+             'phosh|0.59.0-1+b1+elden6|install ok installed',
              'phosh-mobile-settings|0.59.0-1|install ok installed',
              'phosh-osk-stevia|0.59.0-1|install ok installed',
              'phosh-tour|0.59.0-1|install ok installed'],
@@ -857,17 +858,17 @@ def selftest():
          '版本偏离')
     # ⑥b 自编 phosh：注册版本必须绿（否则装了我们自己的件就永远红 = 死门）
     _pkgs_elden = ['phoc|0.59.0-1|install ok installed',
-                   'phosh|0.59.0-1+b1+elden2|install ok installed',
+                   'phosh|0.59.0-1+b1+elden6|install ok installed',
                    'phosh-mobile-settings|0.59.0-1|install ok installed',
                    'phosh-osk-stevia|0.59.0-1|install ok installed',
                    'phosh-tour|0.59.0-1|install ok installed']
-    case('自编 phosh 已注册（+b1+elden2）⇒ 不许红',
+    case('自编 phosh 已注册（+b1+elden6）⇒ 不许红',
          fixture(overrides={'PKGS': _pkgs_elden,
                             'HOLDS': FIXTURE['HOLDS'] + HOLD_REQUIRED_ELDEN}),
          '', expect_fail=False)
     # ⑥c 未注册的 elden 版本（换了件没登记）⇒ 必须红
     case('自编 phosh 未注册版本（+elden9）',
-         fixture(overrides={'PKGS': [p.replace('+elden2', '+elden9') for p in _pkgs_elden],
+         fixture(overrides={'PKGS': [p.replace('+elden6', '+elden9') for p in _pkgs_elden],
                             'HOLDS': FIXTURE['HOLDS'] + HOLD_REQUIRED_ELDEN}),
          '版本偏离')
     # ⑥d 注册版本但在 hold 面掉了 ⇒ 必须红
