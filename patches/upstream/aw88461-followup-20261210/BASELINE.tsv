@@ -1,0 +1,10 @@
+# aw88461-followup-20261210 的 pre-image 基线。
+# 本系列 = 「叠在已合入的 v3 之上」的增量（v3 指 patches/upstream/aw88461-20261201-v3，cover MID
+# <20261130234745.1063224-1-xiaqinghuan@mail.ustc.edu.cn>，patchwork 15039558/15039559）。
+# 因此 pre-image 不是 mainline tag，而是 **v3 应用到 broonie/sound for-7.5 之后**的树：
+#   tree_ref = broonie/sound for-7.5 + 2f1e8c7f7cd3 + e316e097ee60
+#   本地代理件 = /tmp/r73-aw88461-base 的 commit f8943fa8851c（commit message 逐字记了上游那两个 sha）
+# 2026-12-10 现算：`git -C /tmp/r73-aw88461-base rev-parse HEAD:<path>`（三枚被改文件全登记；无新增文件）。
+Documentation/devicetree/bindings/sound/awinic,aw88395.yaml	broonie/sound@for-7.5+2f1e8c7f7cd3+e316e097ee60	20a74e9d1b769af4edd6355e36224a8d264d2634
+sound/soc/codecs/Kconfig	broonie/sound@for-7.5+2f1e8c7f7cd3+e316e097ee60	6ec05c0cd62fc31baafaa72d954e6ab23dd8c524
+sound/soc/codecs/aw88461.c	broonie/sound@for-7.5+2f1e8c7f7cd3+e316e097ee60	13144a6b2d6f5a9e37192e87817fcf54b7578944
