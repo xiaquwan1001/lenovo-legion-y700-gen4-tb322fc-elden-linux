@@ -1,0 +1,83 @@
+From 72c650ff69b097c0e745f076c3d4912261f61418 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 10 Dec 2026 20:00:37 +0800
+Subject: [PATCH 12/12] ASoC: codecs: aw88461: skip the reset pulse when RSTN
+ is absent
+
+reset-gpios is optional and the probe gets it with
+devm_gpiod_get_optional(), but the pulse that follows still ran
+unconditionally: a board without the line pays two delays for nothing,
+and gpiod_set_value_cansleep() rejects the NULL descriptor.
+
+Move the pulse into one helper that returns early without the descriptor,
+as aw88399 does, and call it from the probe and from the fault recovery
+path.  The devm action that parks the amplifier on detach gets the same
+guard.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+---
+ sound/soc/codecs/aw88461.c | 25 ++++++++++++++++++-------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
+
+diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
+index daf10bdc6c20..c8357182e11d 100644
+--- a/sound/soc/codecs/aw88461.c
++++ b/sound/soc/codecs/aw88461.c
+@@ -98,9 +98,25 @@ static void aw88461_reset(void *data)
+ {
+ 	struct aw88461 *amp = data;
+ 
++	if (!amp->reset)
++		return;
+ 	gpiod_set_value_cansleep(amp->reset, 1);
+ }
+ 
++/*
++ * RSTN is optional: a board may tie it high, in which case there is no line
++ * to pulse.
++ */
++static void aw88461_hw_reset(struct aw88461 *amp)
++{
++	if (!amp->reset)
++		return;
++	gpiod_set_value_cansleep(amp->reset, 1);
++	usleep_range(AW88461_RESET_DELAY_US, AW88461_RESET_DELAY_US + 200);
++	gpiod_set_value_cansleep(amp->reset, 0);
++	usleep_range(AW88461_RESET_SETTLE_US, AW88461_RESET_SETTLE_US + 500);
++}
++
+ static int aw88461_apply_seq(struct aw88461 *amp)
+ {
+ 	struct regmap *map = amp->aw_dev.regmap;
+@@ -183,10 +199,7 @@ static int aw88461_recover(struct aw88461 *amp, unsigned int status)
+ 	/* The fault bits are sticky: without RSTN there is no way to clear them. */
+ 	if (!amp->reset)
+ 		return aw88461_down(amp, -EIO);
+-	aw88461_reset(amp);
+-	usleep_range(AW88461_RESET_DELAY_US, AW88461_RESET_DELAY_US + 200);
+-	gpiod_set_value_cansleep(amp->reset, 0);
+-	usleep_range(AW88461_RESET_SETTLE_US, AW88461_RESET_SETTLE_US + 500);
++	aw88461_hw_reset(amp);
+ 	amp->powered = false;
+ 	if (aw88461_apply_seq(amp))
+ 		return -EIO;
+@@ -635,9 +648,7 @@ static int aw88461_probe(struct i2c_client *client)
+ 	ret = devm_add_action_or_reset(&client->dev, aw88461_reset, amp);
+ 	if (ret)
+ 		return ret;
+-	usleep_range(AW88461_RESET_DELAY_US, AW88461_RESET_DELAY_US + 200);
+-	gpiod_set_value_cansleep(amp->reset, 0);
+-	usleep_range(AW88461_RESET_SETTLE_US, AW88461_RESET_SETTLE_US + 500);
++	aw88461_hw_reset(amp);
+ 	ret = regmap_read(amp->aw_dev.regmap, AW88461_ID_REG, &id);
+ 	if (ret)
+ 		return ret;
+-- 
+2.53.0
+

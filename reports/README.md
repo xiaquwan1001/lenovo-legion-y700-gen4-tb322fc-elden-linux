@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1409
+- 报告总数：1411
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -20,7 +20,7 @@
 | `phosh` | 26 | `phosh-alt-tab-r72-20261210.md` |
 | `limbus` | 25 | `limbus-g2-integrity-r69-20261209.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
-| `d10` | 21 | `d10-monitor-r72-20261210.md` |
+| `d10` | 22 | `d10-monitor-r72-20261210.md` |
 | `device` | 21 | `device-net-dns-r63-20261208.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
@@ -57,8 +57,8 @@
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
 | `aw86927` | 6 | `aw86927-v5-bot-triage-r72-20261210.md` |
+| `aw88461` | 6 | `aw88461-followup-review-r72-20261210.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
-| `aw88461` | 5 | `aw88461-followup-review-r72-20261210.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
@@ -811,10 +811,11 @@
 - `q24-stageA-20261012.md` — Q24 阶段 A（安全采集）实测 + 设备挂死事件（2026-10-12）
 - `q24-repro-20261011.md` — Q24 复现 + RPMh 现场取证（2026-10-11）
 
-## `d10`（21）
+## `d10`（22）
 
 - `d10-monitor-r72-20261210.md` — D10 通信 lane r72（2026-12-10，UTC 12-09T22:35Z 采数）— 收信 / bot-review / 平台面三面读数
 - `d10-monitor-r73-20261210.md` — D10 通信闸门 lane e（第七十三轮，2026-12-10）— 收信分诊 / 12-11→12-21 逐日频门 / aw88461 齐备度
+- `d10-monitor-r74-20261210.md` — D10 通信闸门 lane（第七十四轮，2026-12-10）— 48 h 收信分诊 / Mobian·phosh 面 / 机器人评审复扫
 - `d10-monitor-r67-20261209.md` — D10 monitor r67（2026-12-09）— 只读巡检：Mobian / droid-juicer / phosh / phoc / ATL / droidloom **全部零新回复**
 - `d10-monitor-r68-20261209.md` — D10 monitor r68（2026-12-09，lane a）— INBOX 增量 / H22 tplg 进档 / bot-review 一次
 - `d10-monitor-r69-20261209.md` — D10 monitor r69（2026-12-09，lane f）— INBOX 增量 / 七面线程态势 / bot-review 一次 / B14 前置复核
@@ -1347,6 +1348,15 @@
 - `aw86927-series-20261027.md` — U4：`aw86927` 固件波形能力 5 提交上游系列草案（2026-10-27）
 - `aw86927-series-v2-20261027.md` — aw86927 系列 v2（无固件路径）构建与门禁（2026-10-27 晚）
 
+## `aw88461`（6）
+
+- `aw88461-followup-review-r72-20261210.md` — aw88461 followup 系列 — 独立复核（r72，read-only）
+- `aw88461-marco-reply-r74-20261210.md` — aw88461 / Marco Giunta —— 回信文风审计 + 两枚驱动增量（r74，2026-12-10）
+- `aw88461-marco-triage-r72-20261210.md` — aw88461 —— Marco Giunta 三封评审的判读与增量补丁（r72，2026-12-10）
+- `aw88461-replies-sent-r73-20261210.md` — aw88461 三封回信已实发（r73，2026-12-10）
+- `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
+- `aw88461-upstream-prep-20261201.md` — aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
+
 ## `dwc3`（6）
 
 - `dwc3-v17-rebase-20261130.md` — dwc3 v16 → v17 rebase 到 v7.4-rc5（2026-11-30）
@@ -1355,14 +1365,6 @@
 - `dwc3-v11-20261121.md` — dwc3 v11：sashiko 4 条逐条判定 + 改补丁 + 门禁（2026-11-21）
 - `dwc3-v10-plan-20261120.md` — dwc3 v9 → v10 备料方案（lane D，2026-11-20）
 - `dwc3-v9-plan-20261111.md` — dwc3 系列 v9 重构方案（Rob Herring 结构性反对 → port@0 双 endpoint + gpio-mux）
-
-## `aw88461`（5）
-
-- `aw88461-followup-review-r72-20261210.md` — aw88461 followup 系列 — 独立复核（r72，read-only）
-- `aw88461-marco-triage-r72-20261210.md` — aw88461 —— Marco Giunta 三封评审的判读与增量补丁（r72，2026-12-10）
-- `aw88461-replies-sent-r73-20261210.md` — aw88461 三封回信已实发（r73，2026-12-10）
-- `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
-- `aw88461-upstream-prep-20261201.md` — aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
 
 ## `build`（5）
 

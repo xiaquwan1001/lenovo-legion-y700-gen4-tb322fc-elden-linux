@@ -9,4 +9,6 @@ cc1c4493efae20a5dbf25ddb3ccfa3c57cefd85b8a64cc1cdfeb2f1db5ff3fee  0007-ASoC-code
 600d20b0e1bd53ff1de458539e6e83d23aba8fe0ed949b5e2503aec88ddfe977  0008-ASoC-codecs-aw88461-use-dev_err_probe-in-the-probe-p.patch
 6472852a5f33008db75e60fb910132c5c3cf683f08b2ef29538b083c1a389c8a  0009-ASoC-codecs-aw88461-keep-the-stop-error-paths-unifor.patch
 f45060486f01bd34b883d5fb68f161f8e25690b843a1d5b4aedf7aba74b955e0  0010-ASoC-codecs-aw88461-name-registers-and-masks-consist.patch
-6fbca4458e01c3173aa934fe351d8c0022b1dd5deebe281332c7800db9ce2707  series.diff
+872ba1e3f3b07f5dd1b1faac87afe9140d9e88ae3059b5bb8b2c053a0dc23951  0011-ASoC-codecs-aw88461-request-the-DVDD-supply-uncondit.patch
+0826a3c24db45773c9a083e97203b0e881d5b50499d12fb9130ecac9f8b69a50  0012-ASoC-codecs-aw88461-skip-the-reset-pulse-when-RSTN-i.patch
+b2fd97b4f2c54dc12fc86baa1e310fb5a7b6a8c74c9071a6bdc7c19c8b8f52be  series.diff

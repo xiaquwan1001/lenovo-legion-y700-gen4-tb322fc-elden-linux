@@ -1,0 +1,41 @@
+From f1b61cce8c0d3c83273f3df8c33848f6d2d2040f Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 10 Dec 2026 19:59:28 +0800
+Subject: [PATCH 11/12] ASoC: codecs: aw88461: request the DVDD supply
+ unconditionally
+
+DVDD is a pin on this part, so a board that leaves dvdd-supply out has no
+rail to fall back to.  The optional lookup succeeds without enabling
+anything and the probe only fails later, at the first register access.
+
+Use the plain get-and-enable helper, as aw88261 does.  Both forms end in
+_devm_regulator_get_enable(), so the devm disable on detach and the probe
+unwind order are the same (drivers/regulator/devres.c:80).
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+---
+ sound/soc/codecs/aw88461.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
+index 989f43b26e56..daf10bdc6c20 100644
+--- a/sound/soc/codecs/aw88461.c
++++ b/sound/soc/codecs/aw88461.c
+@@ -625,7 +625,7 @@ static int aw88461_probe(struct i2c_client *client)
+ 	if (IS_ERR(amp->aw_dev.regmap))
+ 		return dev_err_probe(&client->dev, PTR_ERR(amp->aw_dev.regmap),
+ 				     "failed to init the regmap\n");
+-	ret = devm_regulator_get_enable_optional(&client->dev, "dvdd");
++	ret = devm_regulator_get_enable(&client->dev, "dvdd");
+ 	if (ret)
+ 		return dev_err_probe(&client->dev, ret, "failed to enable the DVDD supply\n");
+ 	/* RSTN can be tied high on a board, so the line is optional. */
+-- 
+2.53.0
+

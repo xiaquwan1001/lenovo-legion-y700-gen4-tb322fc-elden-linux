@@ -50,7 +50,7 @@ index 6ec05c0cd62f..e867de83f8e1 100644
  	help
  	  Enable playback through the Awinic AW88461 amplifier, using the
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 13144a6b2d6f..989f43b26e56 100644
+index 13144a6b2d6f..c8357182e11d 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
 @@ -12,35 +12,62 @@
@@ -136,7 +136,32 @@ index 13144a6b2d6f..989f43b26e56 100644
  
  struct aw88461 {
  	struct aw_device aw_dev;
-@@ -80,27 +107,27 @@ static int aw88461_apply_seq(struct aw88461 *amp)
+@@ -71,36 +98,52 @@ static void aw88461_reset(void *data)
+ {
+ 	struct aw88461 *amp = data;
+ 
++	if (!amp->reset)
++		return;
+ 	gpiod_set_value_cansleep(amp->reset, 1);
+ }
+ 
++/*
++ * RSTN is optional: a board may tie it high, in which case there is no line
++ * to pulse.
++ */
++static void aw88461_hw_reset(struct aw88461 *amp)
++{
++	if (!amp->reset)
++		return;
++	gpiod_set_value_cansleep(amp->reset, 1);
++	usleep_range(AW88461_RESET_DELAY_US, AW88461_RESET_DELAY_US + 200);
++	gpiod_set_value_cansleep(amp->reset, 0);
++	usleep_range(AW88461_RESET_SETTLE_US, AW88461_RESET_SETTLE_US + 500);
++}
++
+ static int aw88461_apply_seq(struct aw88461 *amp)
+ {
+ 	struct regmap *map = amp->aw_dev.regmap;
  	unsigned int i, address, value;
  	int ret;
  
@@ -176,7 +201,7 @@ index 13144a6b2d6f..989f43b26e56 100644
  		}
  		ret = regmap_write(map, address, value);
  		if (ret)
-@@ -126,18 +153,21 @@ static int aw88461_down(struct aw88461 *amp, int error)
+@@ -126,18 +169,21 @@ static int aw88461_down(struct aw88461 *amp, int error)
  	struct regmap *map = amp->aw_dev.regmap;
  
  	amp->powered = false;
@@ -206,19 +231,18 @@ index 13144a6b2d6f..989f43b26e56 100644
  		dev_err(amp->aw_dev.dev, "failed to power down the amplifier\n");
  	return error;
  }
-@@ -150,39 +180,44 @@ static int aw88461_down(struct aw88461 *amp, int error)
+@@ -150,39 +196,41 @@ static int aw88461_down(struct aw88461 *amp, int error)
  static int aw88461_recover(struct aw88461 *amp, unsigned int status)
  {
  	dev_err(amp->aw_dev.dev, "amplifier fault, status %#x\n", status);
+-	aw88461_reset(amp);
+-	usleep_range(1000, 1200);
+-	gpiod_set_value_cansleep(amp->reset, 0);
+-	usleep_range(2000, 2500);
 +	/* The fault bits are sticky: without RSTN there is no way to clear them. */
 +	if (!amp->reset)
 +		return aw88461_down(amp, -EIO);
- 	aw88461_reset(amp);
--	usleep_range(1000, 1200);
-+	usleep_range(AW88461_RESET_DELAY_US, AW88461_RESET_DELAY_US + 200);
- 	gpiod_set_value_cansleep(amp->reset, 0);
--	usleep_range(2000, 2500);
-+	usleep_range(AW88461_RESET_SETTLE_US, AW88461_RESET_SETTLE_US + 500);
++	aw88461_hw_reset(amp);
  	amp->powered = false;
  	if (aw88461_apply_seq(amp))
  		return -EIO;
@@ -263,7 +287,7 @@ index 13144a6b2d6f..989f43b26e56 100644
  }
  
  static int aw88461_stop(struct aw88461 *amp)
-@@ -193,26 +228,34 @@ static int aw88461_stop(struct aw88461 *amp)
+@@ -193,26 +241,34 @@ static int aw88461_stop(struct aw88461 *amp)
  	if (!amp->powered)
  		return 0;
  	amp->powered = false;
@@ -314,7 +338,7 @@ index 13144a6b2d6f..989f43b26e56 100644
  }
  
  static bool aw88461_active(struct aw88461 *amp)
-@@ -228,16 +271,16 @@ static int aw88461_start(struct aw88461 *amp)
+@@ -228,16 +284,16 @@ static int aw88461_start(struct aw88461 *amp)
  
  	if (amp->powered || !aw88461_active(amp))
  		return 0;
@@ -337,7 +361,7 @@ index 13144a6b2d6f..989f43b26e56 100644
  	if (ret) {
  		dev_err(amp->aw_dev.dev, "PLL lock failed: %d, status %#x\n", ret, status);
  		goto down;
-@@ -248,45 +291,49 @@ static int aw88461_start(struct aw88461 *amp)
+@@ -248,45 +304,49 @@ static int aw88461_start(struct aw88461 *amp)
  	 */
  	if (!aw88461_active(amp))
  		return aw88461_stop(amp);
@@ -404,7 +428,7 @@ index 13144a6b2d6f..989f43b26e56 100644
  	if (ret)
  		goto down;
  	return 0;
-@@ -326,76 +373,45 @@ static int aw88461_music_profile(struct aw_device *aw_dev, u32 hdr_version)
+@@ -326,76 +386,45 @@ static int aw88461_music_profile(struct aw_device *aw_dev, u32 hdr_version)
  static int aw88461_load_profile(struct aw88461 *amp)
  {
  	struct aw_device *aw_dev = &amp->aw_dev;
@@ -500,7 +524,7 @@ index 13144a6b2d6f..989f43b26e56 100644
  }
  
  static int aw88461_hw_params(struct snd_pcm_substream *substream,
-@@ -421,11 +437,12 @@ static int aw88461_hw_params(struct snd_pcm_substream *substream,
+@@ -421,11 +450,12 @@ static int aw88461_hw_params(struct snd_pcm_substream *substream,
  		return -EINVAL;
  	}
  	frame = params_physical_width(params) == 16 ? 0 : 2;
@@ -517,7 +541,7 @@ index 13144a6b2d6f..989f43b26e56 100644
  	if (ret)
  		return aw88461_down(amp, ret);
  	amp->i2sctrl1 = val;
-@@ -503,13 +520,13 @@ static int aw88461_volume_put(struct snd_kcontrol *kcontrol,
+@@ -503,13 +533,13 @@ static int aw88461_volume_put(struct snd_kcontrol *kcontrol,
  	long volume = value->value.integer.value[0];
  	int ret;
  
@@ -533,7 +557,7 @@ index 13144a6b2d6f..989f43b26e56 100644
  		if (ret)
  			return aw88461_down(amp, ret);
  	}
-@@ -517,9 +534,13 @@ static int aw88461_volume_put(struct snd_kcontrol *kcontrol,
+@@ -517,9 +547,13 @@ static int aw88461_volume_put(struct snd_kcontrol *kcontrol,
  	return 1;
  }
  
@@ -549,7 +573,7 @@ index 13144a6b2d6f..989f43b26e56 100644
  };
  
  static int aw88461_event(struct snd_soc_dapm_widget *w,
-@@ -586,34 +607,38 @@ static int aw88461_probe(struct i2c_client *client)
+@@ -586,34 +620,36 @@ static int aw88461_probe(struct i2c_client *client)
  	unsigned int id;
  	int ret;
  
@@ -578,7 +602,7 @@ index 13144a6b2d6f..989f43b26e56 100644
 -	amp->reset = devm_gpiod_get(&client->dev, "reset", GPIOD_OUT_HIGH);
 +		return dev_err_probe(&client->dev, PTR_ERR(amp->aw_dev.regmap),
 +				     "failed to init the regmap\n");
-+	ret = devm_regulator_get_enable_optional(&client->dev, "dvdd");
++	ret = devm_regulator_get_enable(&client->dev, "dvdd");
 +	if (ret)
 +		return dev_err_probe(&client->dev, ret, "failed to enable the DVDD supply\n");
 +	/* RSTN can be tied high on a board, so the line is optional. */
@@ -589,16 +613,15 @@ index 13144a6b2d6f..989f43b26e56 100644
  	if (ret)
  		return ret;
 -	usleep_range(1000, 1200);
-+	usleep_range(AW88461_RESET_DELAY_US, AW88461_RESET_DELAY_US + 200);
- 	gpiod_set_value_cansleep(amp->reset, 0);
+-	gpiod_set_value_cansleep(amp->reset, 0);
 -	usleep_range(2000, 2500);
 -	ret = regmap_read(amp->aw_dev.regmap, AW88461_ID, &id);
-+	usleep_range(AW88461_RESET_SETTLE_US, AW88461_RESET_SETTLE_US + 500);
++	aw88461_hw_reset(amp);
 +	ret = regmap_read(amp->aw_dev.regmap, AW88461_ID_REG, &id);
  	if (ret)
  		return ret;
  	if (id != AW88461_CHIP_ID)
-@@ -621,6 +646,8 @@ static int aw88461_probe(struct i2c_client *client)
+@@ -621,6 +657,8 @@ static int aw88461_probe(struct i2c_client *client)
  	ret = aw88461_load_profile(amp);
  	if (ret)
  		return dev_err_probe(&client->dev, ret, "amplifier profile load failed\n");

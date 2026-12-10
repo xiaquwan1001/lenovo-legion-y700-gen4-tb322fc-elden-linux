@@ -494,8 +494,16 @@ def _drop_disclosure_paragraphs(own):
     return out
 
 
-def reply_findings(path):
-    """回复邮件的 warn 检查（R7 长度 / R8 问候 / R9 meta 套话 / R10 顶部回复）。"""
+def reply_parts(path):
+    """Return (lines, quote, own) of a reply file.
+
+    `own` = the author's own prose with every non-prose layer removed: headers before the
+    first blank line, quoted `>` lines, the `--`/`---` signature+disclosure block, the
+    closing "Regards, / Name", and the forced AI-disclosure paragraph.  Exposed as a
+    function because `mail-style-audit.py` must judge exactly the same span this gate
+    counts as 作者正文 -- a second extraction path would drift and make the two readings
+    incomparable.
+    """
     with open(path, encoding="utf-8", errors="replace") as fh:
         text = fh.read()
     lines = text.splitlines()
@@ -534,6 +542,12 @@ def reply_findings(path):
             continue
         break
     own = _drop_disclosure_paragraphs(own)
+    return lines, quote, own
+
+
+def reply_findings(path, quiet=False):
+    """回复邮件的 warn 检查（R7 长度 / R8 问候 / R9 meta 套话 / R10 顶部回复）。"""
+    lines, quote, own = reply_parts(path)
     findings = []
     n = len(own)
     if n > REPLY_OWN_LINES_WARN:
@@ -562,12 +576,13 @@ def reply_findings(path):
         if not after:
             findings.append(("WARN", "R10 顶部回复（全文在引用之前；人类回复仅 1.7% 这样写，"
                                      "应逐段交错引用）"))
-    print("== %s" % path)
-    print("   自有正文 %d 行 / 引用 %d 行" % (n, len(quote)))
-    if not findings:
-        print("   OK")
-    for lvl, msg in findings:
-        print("   %s: %s" % (lvl, msg))
+    if not quiet:
+        print("== %s" % path)
+        print("   自有正文 %d 行 / 引用 %d 行" % (n, len(quote)))
+        if not findings:
+            print("   OK")
+        for lvl, msg in findings:
+            print("   %s: %s" % (lvl, msg))
     return findings
 
 

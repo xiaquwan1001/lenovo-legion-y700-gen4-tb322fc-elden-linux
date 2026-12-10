@@ -1,0 +1,66 @@
+# 0011 / 0012 的门禁原始输出（2026-12-10 r74；零外发，未动 versions/send-log.tsv）
+# 树：/tmp/aw88461-r72/tree（pre-image f8943fa8851c + 0001..0012 十二个 commit，HEAD 72c650ff69b0）
+# O 目录：/tmp/aw88461-r72/b（既有配置，未重新 config）
+
+########## G1 顺序落地（干净 worktree，从 pre-image 基线起 12 枚全 apply）
+$ git -C /tmp/aw88461-r74-apply reset --hard f8943fa8851c && git clean -fd    # → 基线，工作区空
+$ for f in 00(01..12)*.patch: git apply --check "$f" && git apply "$f"
+OK   0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8846.patch
+OK   0002-ASoC-codecs-aw88461-fix-the-I2S-enable-bit-and-the-I.patch
+OK   0003-ASoC-codecs-aw88461-support-boards-without-RSTN-and-.patch
+OK   0004-ASoC-codecs-aw88461-drop-the-FW_LOADER-select.patch
+OK   0005-ASoC-codecs-aw88461-give-the-volume-control-a-TLV-an.patch
+OK   0006-ASoC-codecs-aw88461-use-named-delays-and-poll-timeou.patch
+OK   0007-ASoC-codecs-aw88461-simplify-the-profile-loader.patch
+OK   0008-ASoC-codecs-aw88461-use-dev_err_probe-in-the-probe-p.patch
+OK   0009-ASoC-codecs-aw88461-keep-the-stop-error-paths-unifor.patch
+OK   0010-ASoC-codecs-aw88461-name-registers-and-masks-consist.patch
+OK   0011-ASoC-codecs-aw88461-request-the-DVDD-supply-uncondit.patch
+OK   0012-ASoC-codecs-aw88461-skip-the-reset-pulse-when-RSTN-i.patch
+$ git -C /tmp/aw88461-r74-apply diff --shortstat
+ 3 files changed, 210 insertions(+), 174 deletions(-)
+
+########## G1b 落地结果 ≡ 提交历史 ≡ series.diff（逐字节）
+$ git -C /tmp/aw88461-r74-apply diff | sha256sum
+b2fd97b4f2c54dc12fc86baa1e310fb5a7b6a8c74c9071a6bdc7c19c8b8f52be  -
+$ git -C /tmp/aw88461-r72/tree diff f8943fa8851c | sha256sum
+b2fd97b4f2c54dc12fc86baa1e310fb5a7b6a8c74c9071a6bdc7c19c8b8f52be  -
+$ sha256sum series.diff
+b2fd97b4f2c54dc12fc86baa1e310fb5a7b6a8c74c9071a6bdc7c19c8b8f52be  patches/upstream/aw88461-followup-20261210/series.diff
+
+########## G2 checkpatch --strict（0011 / 0012）
+--- 0011-ASoC-codecs-aw88461-request-the-DVDD-supply-uncondit.patch
+total: 0 errors, 0 warnings, 0 checks, 8 lines checked
+--- 0012-ASoC-codecs-aw88461-skip-the-reset-pulse-when-RSTN-i.patch
+total: 0 errors, 0 warnings, 0 checks, 46 lines checked
+
+########## G3 编译 W=1
+$ touch tree/sound/soc/codecs/aw88461.c
+$ make -C tree O=/tmp/aw88461-r72/b ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- W=1 sound/soc/codecs/aw88461.o
+make: 进入目录“/tmp/aw88461-r72/tree”
+make[1]: 进入目录“/tmp/aw88461-r72/b”
+  CC [M]  sound/soc/codecs/aw88461.o
+make[1]: 离开目录“/tmp/aw88461-r72/b”
+make: 离开目录“/tmp/aw88461-r72/tree”
+rc=0
+
+########## G4 提交信息 + trailer（README §2b G6b 判据：--- 之前 SoB 必须 =1）
+--- 0011-ASoC-codecs-aw88461-request-the-DVDD-supply-uncondit.patch
+== patches/upstream/aw88461-followup-20261210/0011-ASoC-codecs-aw88461-request-the-DVDD-supply-uncondit.patch
+   subject: ASoC: codecs: aw88461: request the DVDD supply
+   长度: 正文 7 行(不含 2 行 trailer) / 最长行 73 列 / 3 段
+   OK
+VERDICT: GREEN
+rc=0
+SoB(--- 之前) = 1
+--- 0012-ASoC-codecs-aw88461-skip-the-reset-pulse-when-RSTN-i.patch
+== patches/upstream/aw88461-followup-20261210/0012-ASoC-codecs-aw88461-skip-the-reset-pulse-when-RSTN-i.patch
+   subject: ASoC: codecs: aw88461: skip the reset pulse when RSTN
+   长度: 正文 9 行(不含 2 行 trailer) / 最长行 73 列 / 3 段
+   OK
+VERDICT: GREEN
+rc=0
+SoB(--- 之前) = 1
+
+########## G5 dt_binding_check
+未跑：0011/0012 只改 sound/soc/codecs/aw88461.c，不动 Documentation/devicetree/bindings/**。
