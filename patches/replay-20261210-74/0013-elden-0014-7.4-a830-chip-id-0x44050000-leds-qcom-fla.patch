@@ -1,0 +1,70 @@
+From c50063edc37584dfaff41178f80e8f46a9574946 Mon Sep 17 00:00:00 2001
+From: x <x@x>
+Date: Thu, 10 Dec 2026 23:06:32 +0800
+Subject: [PATCH 13/14] =?UTF-8?q?elden=200014:=207.4=20=E5=9F=BA=E7=BA=BF?=
+ =?UTF-8?q?=E9=80=82=E9=85=8D=EF=BC=88a830=20chip=20id=20=E9=99=8D?=
+ =?UTF-8?q?=E7=BA=A7=200x44050000=EF=BC=8Cleds-qcom-flash=20=E8=B7=9F?=
+ =?UTF-8?q?=E6=96=B0=20devm=20=E5=8A=A9=E6=89=8B=EF=BC=89?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+a830 由上游 a8xx_catalog.c 接管，本树 314 行 a6xx_catalog 副本删除；但设备 Mesa
+26.2.8-2 只认 830v0 的 0x44050000，故先把 chip id 降级两行，Mesa >= 26.3.1 后删。
+leds-qcom-flash 保留我们的 LMH/电池限流改写，只把两处 devm_kzalloc 换成上游 7.4 的
+devm_kzalloc_obj 形态。
+---
+ drivers/gpu/drm/msm/adreno/a8xx_catalog.c | 3 ++-
+ drivers/gpu/drm/msm/adreno/adreno_gpu.h   | 2 +-
+ drivers/leds/flash/leds-qcom-flash.c      | 4 ++--
+ 3 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/adreno/a8xx_catalog.c b/drivers/gpu/drm/msm/adreno/a8xx_catalog.c
+index eb805168e..d22db08dc 100644
+--- a/drivers/gpu/drm/msm/adreno/a8xx_catalog.c
++++ b/drivers/gpu/drm/msm/adreno/a8xx_catalog.c
+@@ -1532,7 +1532,8 @@ DECLARE_ADRENO_REGLIST_PIPE_LIST(a850_dyn_pwrup_reglist);
+ 
+ static const struct adreno_info a8xx_gpus[] = {
+ 	{
+-		.chip_ids = ADRENO_CHIP_IDS(0x44050001),
++		/* Downstream: Mesa < 26.3.1 only knows 830v0 chip id 0x44050000. */
++		.chip_ids = ADRENO_CHIP_IDS(0x44050000),
+ 		.family = ADRENO_8XX_GEN1,
+ 		.fw = {
+ 			[ADRENO_FW_SQE] = "gen80000_sqe.fw",
+diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.h b/drivers/gpu/drm/msm/adreno/adreno_gpu.h
+index 4b2156825..dff271b42 100644
+--- a/drivers/gpu/drm/msm/adreno/adreno_gpu.h
++++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.h
+@@ -614,7 +614,7 @@ static inline int adreno_is_x285_family(const struct adreno_gpu *gpu)
+ 
+ static inline int adreno_is_a830(struct adreno_gpu *gpu)
+ {
+-	return gpu->info->chip_ids[0] == 0x44050001;
++	return gpu->info->chip_ids[0] == 0x44050000;
+ }
+ 
+ static inline int adreno_is_a840(struct adreno_gpu *gpu)
+diff --git a/drivers/leds/flash/leds-qcom-flash.c b/drivers/leds/flash/leds-qcom-flash.c
+index 4a6e6996d..a441b9404 100644
+--- a/drivers/leds/flash/leds-qcom-flash.c
++++ b/drivers/leds/flash/leds-qcom-flash.c
+@@ -1049,7 +1049,7 @@ static int qcom_flash_led_probe(struct platform_device *pdev)
+ 	int count, i, rc;
+ 	u32 val, reg_base;
+ 
+-	flash_data = devm_kzalloc(dev, sizeof(*flash_data), GFP_KERNEL);
++	flash_data = devm_kzalloc_obj(dev, *flash_data);
+ 	if (!flash_data)
+ 		return -ENOMEM;
+ 
+@@ -1154,7 +1154,7 @@ static int qcom_flash_led_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	device_for_each_child_node_scoped(dev, child) {
+-		led = devm_kzalloc(dev, sizeof(*led), GFP_KERNEL);
++		led = devm_kzalloc_obj(dev, *led);
+ 		if (!led)
+ 			return -ENOMEM;
+ 

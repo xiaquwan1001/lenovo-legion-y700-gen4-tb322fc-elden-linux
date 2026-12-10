@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1416
+- 报告总数：1417
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -160,6 +160,7 @@
 | `hygiene` | 2 | `hygiene-r67-20261209.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
 | `lanes` | 2 | `lanes-consolidated-20261101.md` |
+| `lts` | 2 | `lts-738-s1-20261210.md` |
 | `m` | 2 | `m-series-silence-r59-20261208.md` |
 | `m8` | 2 | `m8-rsc-ownership-20261031.md` |
 | `mailctl` | 2 | `mailctl-search-fix-20261205.md` |
@@ -269,7 +270,6 @@
 | `libc` | 1 | `libc-musl-vs-glibc-20261011.md` |
 | `lockscreen` | 1 | `lockscreen-swipe-diag-20261129.md` |
 | `ltbox` | 1 | `ltbox-evaluation-20261118.md` |
-| `lts` | 1 | `lts-738-s1-20261210.md` |
 | `m11` | 1 | `m11-pstore-state-probe-20261201.md` |
 | `m4c` | 1 | `m4c-loic-reply-draft-20261201.md` |
 | `m5` | 1 | `m5-dm-default-key-20261013.md` |
@@ -1999,6 +1999,11 @@
 - `lanes-consolidated-20261101.md` — 2026-11-01 四 lane 收口 + 设备现状（整理件）
 - `lanes-20261027-verified.md` — 三条 lane 收口：编排者独立复核（2026-10-27，模型 `custom-nexavlinks-com/deepseek-v4.1-flash`）
 
+## `lts`（2）
+
+- `lts-738-s1-20261210.md` — S1：内核基座 7.3.6 → stable 7.3.8（重放 13 枚 + 双向保留门）
+- `lts-74-s2-20261210.md` — S2：内核基座 7.3.8 → 7.4-rc6（按上游新形状重贴）— 进行中读数
+
 ## `m`（2）
 
 - `m-series-silence-r59-20261208.md` — Research: M 系列静默天数现查 + 12-09 ping 稿数字核对（r59 lane D，2026-12-07）
@@ -2462,10 +2467,6 @@
 ## `ltbox`（1）
 
 - `ltbox-evaluation-20261118.md` — LTBox 评估：校验逻辑能否抽成 CLI / 接 MCP（R5）
-
-## `lts`（1）
-
-- `lts-738-s1-20261210.md` — S1：内核基座 7.3.6 → stable 7.3.8（重放 13 枚 + 双向保留门）
 
 ## `m11`（1）
 

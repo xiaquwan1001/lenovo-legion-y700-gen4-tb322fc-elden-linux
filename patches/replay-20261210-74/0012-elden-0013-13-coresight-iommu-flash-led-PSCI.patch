@@ -1,0 +1,1663 @@
+From d139d1196dfd6965a5adb81baf7c28d7272f573d Mon Sep 17 00:00:00 2001
+From: elden-replay <elden@localhost>
+Date: Thu, 10 Dec 2026 22:18:36 +0800
+Subject: [PATCH 12/14] =?UTF-8?q?elden=200013/13:=20=E6=97=B6=E9=92=9F/cor?=
+ =?UTF-8?q?esight/iommu/flash-led/PSCI=20=E7=AD=89=E6=9D=82=E9=A1=B9?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+分叉拆桶第 13/13 枚（见 patches/replay-20261210/README.md）。上游：arm-smmu 测宽/PSCI vendor reset/flash-led NTC 上游无 ⇒ 永久本地或待上游化
+本枚只含该桶路径 19 个文件；13 枚全放后树与 b479fc4471fd 逐字节一致。
+---
+ .../bindings/clock/qcom,sm8750-gcc.yaml       |   2 +
+ .../devicetree/bindings/iommu/arm,smmu.yaml   |   8 +
+ .../bindings/leds/qcom,spmi-flash-led.yaml    |  29 +
+ drivers/clk/clk.c                             |  69 +-
+ drivers/clk/qcom/dispcc-sm8750.c              |   4 +-
+ drivers/clk/qcom/gcc-sm8750.c                 |   2 +
+ drivers/clk/qcom/gdsc.c                       |  19 +
+ drivers/clk/qcom/gdsc.h                       |   2 +
+ drivers/firmware/psci/psci.c                  |  43 ++
+ .../hwtracing/coresight/coresight-ctcu-core.c |   1 +
+ drivers/hwtracing/coresight/coresight-tpda.c  |   1 +
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c    |  49 ++
+ drivers/iommu/arm/arm-smmu/arm-smmu.c         | 119 +++-
+ drivers/iommu/arm/arm-smmu/arm-smmu.h         |   1 +
+ drivers/leds/flash/Kconfig                    |   1 +
+ drivers/leds/flash/leds-qcom-flash.c          | 596 ++++++++++++------
+ drivers/media/mc/mc-entity.c                  |   9 +
+ drivers/video/backlight/aw99706.c             |  11 +-
+ .../testing/selftests/drivers/ntsync/ntsync.c |   3 +-
+ 19 files changed, 752 insertions(+), 217 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/clock/qcom,sm8750-gcc.yaml b/Documentation/devicetree/bindings/clock/qcom,sm8750-gcc.yaml
+index 59da3eb2b..f75b42ab7 100644
+--- a/Documentation/devicetree/bindings/clock/qcom,sm8750-gcc.yaml
++++ b/Documentation/devicetree/bindings/clock/qcom,sm8750-gcc.yaml
+@@ -35,8 +35,10 @@ properties:
+       - description: USB3 Phy wrapper pipe clock source
+ 
+   power-domains:
++    minItems: 1
+     items:
+       - description: CX power domain
++      - description: MX power domain
+ 
+ required:
+   - compatible
+diff --git a/Documentation/devicetree/bindings/iommu/arm,smmu.yaml b/Documentation/devicetree/bindings/iommu/arm,smmu.yaml
+index 6748351c7..a96e9d273 100644
+--- a/Documentation/devicetree/bindings/iommu/arm,smmu.yaml
++++ b/Documentation/devicetree/bindings/iommu/arm,smmu.yaml
+@@ -19,6 +19,14 @@ description: |+
+   conditions.
+ 
+ properties:
++  qcom,preserve-boot-mappings:
++    type: boolean
++    description:
++      Firmware leaves active DMA streams using this SMMU. Import their stream
++      and context-bank assignments without resetting the SMMU or probing live
++      stream registers. Runtime power management remains disabled while
++      preserving these firmware-owned mappings.
++
+   $nodename:
+     pattern: "^iommu@[0-9a-f]*"
+   compatible:
+diff --git a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
+index 3bfa24ff5..a959806f0 100644
+--- a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
++++ b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
+@@ -36,6 +36,35 @@ properties:
+   reg:
+     maxItems: 1
+ 
++  power-supplies:
++    description:
++      Provider of the battery supplying the flash controller. If the provider
++      exposes multiple power supplies, exactly one must be of battery type.
++      The battery must supply open-circuit voltage, current and internal resistance.
++    maxItems: 1
++
++  qcom,battery-current-limit-microamp:
++    description: Maximum battery discharge current allowed during a flash.
++    minimum: 1
++    maximum: 4500000
++
++  qcom,battery-voltage-min-microvolt:
++    description: Minimum loaded battery voltage, including the required droop margin.
++    minimum: 1
++
++allOf:
++  - if:
++      required:
++        - power-supplies
++    then:
++      required:
++        - qcom,battery-current-limit-microamp
++        - qcom,battery-voltage-min-microvolt
++
++dependentRequired:
++  qcom,battery-current-limit-microamp: [power-supplies]
++  qcom,battery-voltage-min-microvolt: [power-supplies]
++
+ patternProperties:
+   "^led-[0-3]$":
+     type: object
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index 4d2cc86bf..469493ce0 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -116,6 +116,7 @@ struct clk_parent_map {
+  *
+  */
+ struct clk_core {
++	bool orphan_reparent_failed;
+ 	const char		*name;
+ 	const struct clk_ops	*ops;
+ 	struct clk_hw		*hw;
+@@ -3938,6 +3939,55 @@ static inline void clk_debug_unregister(struct clk_core *core)
+ }
+ #endif
+ 
++static int clk_core_reparent_orphan_nolock(struct clk_core *orphan,
++					   struct clk_core *parent)
++{
++	bool parent_ops_enabled = false;
++	bool parent_migration_enabled = false;
++	bool core_migration_enabled = false;
++	unsigned long flags;
++	int ret;
++
++	if (orphan->flags & CLK_OPS_PARENT_ENABLE) {
++		ret = clk_core_prepare_enable(parent);
++		if (ret)
++			return ret;
++		parent_ops_enabled = true;
++	}
++
++	if (orphan->prepare_count) {
++		ret = clk_core_prepare_enable(parent);
++		if (ret)
++			goto err_disable_ops_parent;
++		parent_migration_enabled = true;
++
++		ret = clk_core_enable_lock(orphan);
++		if (ret)
++			goto err_disable_migration_parent;
++		core_migration_enabled = true;
++	}
++
++	flags = clk_enable_lock();
++	clk_reparent(orphan, parent);
++	clk_enable_unlock(flags);
++
++	if (core_migration_enabled)
++		clk_core_disable_lock(orphan);
++	if (parent_ops_enabled)
++		clk_core_disable_unprepare(parent);
++
++	/* Keep the migration reference on the new parent. */
++	return 0;
++
++err_disable_migration_parent:
++	if (parent_migration_enabled)
++		clk_core_disable_unprepare(parent);
++err_disable_ops_parent:
++	if (parent_ops_enabled)
++		clk_core_disable_unprepare(parent);
++	return ret;
++}
++
+ static void clk_core_reparent_orphans_nolock(void)
+ {
+ 	struct clk_core *orphan;
+@@ -3951,15 +4001,24 @@ static void clk_core_reparent_orphans_nolock(void)
+ 		struct clk_core *parent = __clk_init_parent(orphan);
+ 
+ 		/*
+-		 * We need to use __clk_set_parent_before() and _after() to
+-		 * properly migrate any prepare/enable count of the orphan
++		 * We need to migrate any prepare/enable count of the orphan
+ 		 * clock. This is important for CLK_IS_CRITICAL clocks, which
+ 		 * are enabled during init but might not have a parent yet.
+ 		 */
+ 		if (parent) {
+-			/* update the clk tree topology */
+-			__clk_set_parent_before(orphan, parent);
+-			__clk_set_parent_after(orphan, parent, NULL);
++			int ret;
++
++			if (orphan->orphan_reparent_failed)
++				continue;
++
++			ret = clk_core_reparent_orphan_nolock(orphan, parent);
++			if (ret) {
++				orphan->orphan_reparent_failed = true;
++				pr_err_ratelimited("%s: orphan reparent failed: %d\n",
++						   orphan->name, ret);
++				continue;
++			}
++
+ 			__clk_recalc_accuracies(orphan);
+ 			__clk_recalc_rates(orphan, true, 0);
+ 
+diff --git a/drivers/clk/qcom/dispcc-sm8750.c b/drivers/clk/qcom/dispcc-sm8750.c
+index 3205ce5c1..395efc399 100644
+--- a/drivers/clk/qcom/dispcc-sm8750.c
++++ b/drivers/clk/qcom/dispcc-sm8750.c
+@@ -1759,7 +1759,7 @@ static struct gdsc mdss_gdsc = {
+ 		.name = "mdss_gdsc",
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+-	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE,
++	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE | HW_CTRL_SKIP_DIS,
+ };
+ 
+ static struct gdsc mdss_int2_gdsc = {
+@@ -1771,7 +1771,7 @@ static struct gdsc mdss_int2_gdsc = {
+ 		.name = "mdss_int2_gdsc",
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+-	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE,
++	.flags = POLL_CFG_GDSCR | HW_CTRL | RETAIN_FF_ENABLE | HW_CTRL_SKIP_DIS,
+ };
+ 
+ static struct clk_regmap *disp_cc_sm8750_clocks[] = {
+diff --git a/drivers/clk/qcom/gcc-sm8750.c b/drivers/clk/qcom/gcc-sm8750.c
+index 80b8ec119..be7884fbf 100644
+--- a/drivers/clk/qcom/gcc-sm8750.c
++++ b/drivers/clk/qcom/gcc-sm8750.c
+@@ -2889,6 +2889,7 @@ static struct gdsc gcc_pcie_0_gdsc = {
+ 	.collapse_mask = BIT(0),
+ 	.pd = {
+ 		.name = "gcc_pcie_0_gdsc",
++		.flags = GENPD_FLAG_ACTIVE_WAKEUP,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+@@ -2903,6 +2904,7 @@ static struct gdsc gcc_pcie_0_phy_gdsc = {
+ 	.collapse_mask = BIT(2),
+ 	.pd = {
+ 		.name = "gcc_pcie_0_phy_gdsc",
++		.flags = GENPD_FLAG_ACTIVE_WAKEUP,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+diff --git a/drivers/clk/qcom/gdsc.c b/drivers/clk/qcom/gdsc.c
+index be9c14eb7..a2d89ba20 100644
+--- a/drivers/clk/qcom/gdsc.c
++++ b/drivers/clk/qcom/gdsc.c
+@@ -147,6 +147,7 @@ static int gdsc_update_collapse_bit(struct gdsc *sc, bool val)
+ static int gdsc_toggle_logic(struct gdsc *sc, enum gdsc_status status,
+ 		bool wait)
+ {
++	u32 val;
+ 	int ret;
+ 
+ 	if (status == GDSC_ON && sc->rsupply) {
+@@ -161,6 +162,14 @@ static int gdsc_toggle_logic(struct gdsc *sc, enum gdsc_status status,
+ 			goto err_disable_supply;
+ 	}
+ 
++	if (status == GDSC_ON && sc->flags & HW_CTRL_SKIP_DIS) {
++		ret = regmap_read(sc->regmap, sc->gdscr, &val);
++		if (ret)
++			goto err_disable_icc;
++		if (val & HW_CONTROL_MASK)
++			return 0;
++	}
++
+ 	ret = gdsc_update_collapse_bit(sc, status == GDSC_OFF);
+ 
+ 	/* If disabling votable gdscs, don't poll on status */
+@@ -205,6 +214,9 @@ static int gdsc_toggle_logic(struct gdsc *sc, enum gdsc_status status,
+ 
+ 	return ret;
+ 
++err_disable_icc:
++	if (status == GDSC_ON)
++		icc_set_bw(sc->icc_path, 0, 0);
+ err_disable_supply:
+ 	if (status == GDSC_ON && sc->rsupply)
+ 		regulator_disable(sc->rsupply);
+@@ -350,6 +362,13 @@ static int gdsc_disable(struct generic_pm_domain *domain)
+ 
+ 	/* Turn off HW trigger mode if supported */
+ 	if (sc->flags & HW_CTRL) {
++		if (sc->flags & HW_CTRL_SKIP_DIS) {
++			ret = icc_set_bw(sc->icc_path, 0, 0);
++			if (ret)
++				return ret;
++			return sc->rsupply ? regulator_disable(sc->rsupply) : 0;
++		}
++
+ 		ret = gdsc_hwctrl(sc, false);
+ 		if (ret < 0)
+ 			return ret;
+diff --git a/drivers/clk/qcom/gdsc.h b/drivers/clk/qcom/gdsc.h
+index 2f9665b66..6e7f0a65f 100644
+--- a/drivers/clk/qcom/gdsc.h
++++ b/drivers/clk/qcom/gdsc.h
+@@ -69,6 +69,8 @@ struct gdsc {
+ #define RETAIN_FF_ENABLE	BIT(7)
+ #define NO_RET_PERIPH	BIT(8)
+ #define HW_CTRL_TRIGGER	BIT(9)
++/* Leave power gating to hardware when the software vote is released. */
++#define HW_CTRL_SKIP_DIS	BIT(10)
+ 	struct reset_controller_dev	*rcdev;
+ 	unsigned int			*resets;
+ 	unsigned int			reset_count;
+diff --git a/drivers/firmware/psci/psci.c b/drivers/firmware/psci/psci.c
+index e73bae6cb..7fa6b89aa 100644
+--- a/drivers/firmware/psci/psci.c
++++ b/drivers/firmware/psci/psci.c
+@@ -18,6 +18,7 @@
+ #include <linux/psci.h>
+ #include <linux/reboot.h>
+ #include <linux/slab.h>
++#include <linux/string.h>
+ #include <linux/suspend.h>
+ 
+ #include <uapi/linux/psci.h>
+@@ -306,9 +307,51 @@ static int get_set_conduit_method(const struct device_node *np)
+ 	return 0;
+ }
+ 
++/*
++ * SM8750 (Lenovo "elden" TB322FC) reboot-mode -> PSCI SYSTEM_RESET2 vendor resets.
++ *
++ * Upstream drives this through the psci-reboot-mode driver plus a 13-patch
++ * reboot-mode/MFD series that is not merged as of v7.2.  This is a minimal
++ * device-side hook so that `reboot bootloader` / `reboot edl` reach firmware.
++ * reset_type/cookie values match the upstream sm8750 DT
++ * ([PATCH v22] arm64: dts: qcom: sm8750: add reboot-mode support).
++ *
++ * If the SMC returns (firmware rejected or ignored the vendor reset) we fall
++ * through to the normal reboot path, so an unsupported type cannot wedge boot.
++ */
++#define PSCI_ELDEN_RESET_TYPE_EDL		0x80000000
++#define PSCI_ELDEN_RESET_TYPE_BOOTLOADER	0x80010001
++
++static void psci_elden_try_vendor_reset(const char *cmd)
++{
++	u32 reset_type, cookie;
++
++	if (!cmd)
++		return;
++
++	if (!strcmp(cmd, "edl")) {
++		reset_type = PSCI_ELDEN_RESET_TYPE_EDL;
++		cookie = 0x1;
++	} else if (!strcmp(cmd, "bootloader")) {
++		reset_type = PSCI_ELDEN_RESET_TYPE_BOOTLOADER;
++		cookie = 0x2;
++	} else {
++		return;
++	}
++
++	pr_info("psci: SYSTEM_RESET2 vendor reset_type=0x%08x cookie=0x%x (cmd=%s)\n",
++		reset_type, cookie, cmd);
++	invoke_psci_fn(PSCI_FN_NATIVE(1_1, SYSTEM_RESET2), reset_type,
++		       cookie, 0);
++	/* Only reached if firmware did not reset the SoC. */
++}
++
+ static int psci_sys_reset(struct notifier_block *nb, unsigned long action,
+ 			  void *data)
+ {
++	if (psci_system_reset2_supported)
++		psci_elden_try_vendor_reset(data);
++
+ 	if ((reboot_mode == REBOOT_WARM || reboot_mode == REBOOT_SOFT) &&
+ 	    psci_system_reset2_supported) {
+ 		/*
+diff --git a/drivers/hwtracing/coresight/coresight-ctcu-core.c b/drivers/hwtracing/coresight/coresight-ctcu-core.c
+index a2709bdea..5152fc317 100644
+--- a/drivers/hwtracing/coresight/coresight-ctcu-core.c
++++ b/drivers/hwtracing/coresight/coresight-ctcu-core.c
+@@ -295,6 +295,7 @@ static const struct of_device_id ctcu_match[] = {
+ 	{.compatible = "qcom,sa8775p-ctcu", .data = &sa8775p_cfgs},
+ 	{}
+ };
++MODULE_DEVICE_TABLE(of, ctcu_match);
+ 
+ static struct platform_driver ctcu_driver = {
+ 	.probe          = ctcu_platform_probe,
+diff --git a/drivers/hwtracing/coresight/coresight-tpda.c b/drivers/hwtracing/coresight/coresight-tpda.c
+index 9f1502fdf..5dfbbe68c 100644
+--- a/drivers/hwtracing/coresight/coresight-tpda.c
++++ b/drivers/hwtracing/coresight/coresight-tpda.c
+@@ -622,6 +622,7 @@ static const struct amba_id tpda_ids[] = {
+ 	},
+ 	{ 0, 0, NULL },
+ };
++MODULE_DEVICE_TABLE(amba, tpda_ids);
+ 
+ static struct amba_driver tpda_driver = {
+ 	.drv = {
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+index 795e8ec7e..d141f6576 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+@@ -454,6 +454,8 @@ static int qcom_smmu_cfg_probe(struct arm_smmu_device *smmu)
+ 	unsigned int last_s2cr;
+ 	u32 reg;
+ 	u32 smr;
++	bool preserve = smmu->preserve_boot_mappings;
++	bool exid = false;
+ 	int i;
+ 
+ 	/*
+@@ -486,6 +488,7 @@ static int qcom_smmu_cfg_probe(struct arm_smmu_device *smmu)
+ 	else
+ 		last_s2cr = ARM_SMMU_GR0_S2CR(smmu->num_mapping_groups - 1);
+ 
++	if (!preserve) {
+ 	/*
+ 	 * With some firmware versions writes to S2CR of type FAULT are
+ 	 * ignored, and writing BYPASS will end up written as FAULT in the
+@@ -513,10 +516,56 @@ static int qcom_smmu_cfg_probe(struct arm_smmu_device *smmu)
+ 			smmu->num_mapping_groups = 128;
+ 		}
+ 	}
++	} else {
++		reg = arm_smmu_gr0_read(smmu, ARM_SMMU_GR0_sCR0);
++		exid = reg & ARM_SMMU_sCR0_EXIDENABLE;
++		if (smmu->num_mapping_groups > 128)
++			smmu->num_mapping_groups = 128;
++	}
+ 
+ 	for (i = 0; i < smmu->num_mapping_groups; i++) {
+ 		smr = arm_smmu_gr0_read(smmu, ARM_SMMU_GR0_SMR(i));
+ 
++		if (preserve) {
++			u32 s2cr = arm_smmu_gr0_read(smmu,
++						      ARM_SMMU_GR0_S2CR(i));
++			bool valid = exid ? s2cr & ARM_SMMU_S2CR_EXIDVALID :
++					    smr & ARM_SMMU_SMR_VALID;
++			u32 decoded_smr = smr;
++			u32 type;
++			u32 cbndx;
++
++			if (!valid)
++				continue;
++			if (!exid)
++				decoded_smr &= ~ARM_SMMU_SMR_VALID;
++
++			smmu->smrs[i].id = FIELD_GET(ARM_SMMU_SMR_ID,
++						     decoded_smr);
++			smmu->smrs[i].mask = FIELD_GET(ARM_SMMU_SMR_MASK,
++						       decoded_smr);
++			/*
++			 * The generic mask-width test is intentionally skipped while
++			 * preserving live firmware mappings. Accept mask bits that the
++			 * hardware is demonstrably using in those imported mappings.
++			 */
++			smmu->smr_mask_mask |= smmu->smrs[i].mask;
++			smmu->smrs[i].valid = true;
++
++			type = FIELD_GET(ARM_SMMU_S2CR_TYPE, s2cr);
++			cbndx = FIELD_GET(ARM_SMMU_S2CR_CBNDX, s2cr);
++			smmu->s2crs[i].type = type;
++			smmu->s2crs[i].privcfg =
++				FIELD_GET(ARM_SMMU_S2CR_PRIVCFG, s2cr);
++			smmu->s2crs[i].cbndx = cbndx;
++			smmu->s2crs[i].count = 1;
++			if (type == S2CR_TYPE_TRANS &&
++			    cbndx < smmu->num_context_banks)
++				set_bit(cbndx, smmu->context_map);
++
++			continue;
++		}
++
+ 		if (FIELD_GET(ARM_SMMU_SMR_VALID, smr)) {
+ 			/* Ignore valid bit for SMR mask extraction. */
+ 			smr &= ~ARM_SMMU_SMR_VALID;
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.c b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+index 8d50a4ad2..866e05052 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+@@ -1025,6 +1025,42 @@ static void arm_smmu_test_smr_masks(struct arm_smmu_device *smmu)
+ 	smmu->smr_mask_mask = FIELD_GET(ARM_SMMU_SMR_MASK, smr);
+ }
+ 
++/*
++ * With boot mappings preserved, arm_smmu_device_reset() never runs, so neither
++ * does arm_smmu_test_smr_masks(), and smr_mask_mask only holds the mask bits
++ * that the firmware SMRs happen to use.  Measure the implemented width on a
++ * group that no boot mapping occupies, and leave the group invalid:
++ * SMR.VALID is bit 31, which ARM_SMMU_SMR_MASK covers, so writing that macro
++ * would make the group match every stream on an enabled SMMU.
++ */
++static void arm_smmu_measure_smr_mask_width(struct arm_smmu_device *smmu)
++{
++	u32 mask_bits = GENMASK(30, 16);
++	u32 smr, val;
++	int i;
++
++	if (!smmu->smrs)
++		return;
++	/* With external IDs the SMR fields are not used */
++	if (arm_smmu_gr0_read(smmu, ARM_SMMU_GR0_sCR0) & ARM_SMMU_sCR0_EXIDENABLE)
++		return;
++
++	for (i = 0; i < smmu->num_mapping_groups; i++)
++		if (!smmu->smrs[i].valid)
++			break;
++	if (i == smmu->num_mapping_groups)
++		return;
++
++	smr = arm_smmu_gr0_read(smmu, ARM_SMMU_GR0_SMR(i));
++	arm_smmu_gr0_write(smmu, ARM_SMMU_GR0_SMR(i), mask_bits);
++	val = arm_smmu_gr0_read(smmu, ARM_SMMU_GR0_SMR(i));
++	arm_smmu_gr0_write(smmu, ARM_SMMU_GR0_SMR(i), smr);
++
++	smmu->smr_mask_mask |= (val & mask_bits) >> 16;
++	dev_notice(smmu->dev, "\tpreserved SMR mask width 0x%x\n",
++		   smmu->smr_mask_mask);
++}
++
+ static int arm_smmu_find_sme(struct arm_smmu_device *smmu, u16 id, u16 mask)
+ {
+ 	struct arm_smmu_smr *smrs = smmu->smrs;
+@@ -1162,6 +1198,63 @@ static void arm_smmu_master_install_s2crs(struct arm_smmu_master_cfg *cfg,
+ 	}
+ }
+ 
++static int arm_smmu_map_boot_framebuffer(struct iommu_domain *domain,
++					 struct device *dev)
++{
++	struct device_node *node;
++	struct resource res;
++	phys_addr_t base, translated, addr;
++	size_t size;
++	int ret;
++
++	/* The display is still fetching the MDSS reserved framebuffer. */
++	if (!of_device_is_compatible(dev->of_node, "qcom,sm8750-dpu"))
++		return 0;
++
++	node = of_parse_phandle(dev->parent->of_node, "memory-region", 0);
++	if (!node)
++		return 0;
++	ret = of_address_to_resource(node, 0, &res);
++	of_node_put(node);
++	if (ret)
++		return ret;
++	base = res.start;
++	size = resource_size(&res);
++	if (!size || res.end > DMA_BIT_MASK(32) ||
++	    !IS_ALIGNED(base, SZ_4K) || !IS_ALIGNED(size, SZ_4K))
++		return -EINVAL;
++
++	translated = iommu_iova_to_phys(domain, base);
++	if (translated == base) {
++		/* A pre-existing first page does not prove the whole range exists. */
++		for (addr = base; addr - base < size; addr += SZ_4K)
++			if (iommu_iova_to_phys(domain, addr) != addr)
++				return -EEXIST;
++		return 0;
++	}
++	if (translated)
++		return dev_err_probe(dev, -EEXIST,
++				     "boot framebuffer IOVA is already occupied\n");
++
++	ret = iommu_map(domain, base, base, size, IOMMU_READ, GFP_KERNEL);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "failed to map boot framebuffer before SID switch\n");
++
++	translated = iommu_iova_to_phys(domain, base);
++	dev_info(dev,
++		 "boot framebuffer mapped before SID switch: iova=%pa size=%zx translated=%pa\n",
++		 &base, size, &translated);
++	if (translated != base) {
++		size_t unmapped = iommu_unmap(domain, base, size);
++
++		WARN_ON(unmapped != size);
++		return -EFAULT;
++	}
++
++	return 0;
++}
++
+ static int arm_smmu_attach_dev(struct iommu_domain *domain, struct device *dev,
+ 			       struct iommu_domain *old)
+ {
+@@ -1202,6 +1295,10 @@ static int arm_smmu_attach_dev(struct iommu_domain *domain, struct device *dev,
+ 		goto rpm_put;
+ 	}
+ 
++	ret = arm_smmu_map_boot_framebuffer(domain, dev);
++	if (ret)
++		goto rpm_put;
++
+ 	/* Looks ok, so add the device to the domain */
+ 	arm_smmu_master_install_s2crs(cfg, S2CR_TYPE_TRANS,
+ 				      smmu_domain->cfg.cbndx, fwspec);
+@@ -2059,6 +2156,9 @@ static int arm_smmu_device_dt_probe(struct arm_smmu_device *smmu,
+ 		return -ENODEV;
+ 	}
+ 
++	smmu->preserve_boot_mappings =
++		of_property_read_bool(dev->of_node, "qcom,preserve-boot-mappings");
++
+ 	if (of_dma_is_coherent(dev->of_node))
+ 		smmu->features |= ARM_SMMU_FEAT_COHERENT_WALK;
+ 
+@@ -2075,6 +2175,9 @@ static void arm_smmu_rmr_install_bypass_smr(struct arm_smmu_device *smmu)
+ 	INIT_LIST_HEAD(&rmr_list);
+ 	iort_get_rmr_sids(dev_fwnode(smmu->dev), &rmr_list);
+ 
++	if (smmu->preserve_boot_mappings && list_empty(&rmr_list))
++		return;
++
+ 	/*
+ 	 * Rather than trying to look at existing mappings that
+ 	 * are setup by the firmware and then invalidate the ones
+@@ -2221,8 +2324,12 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
+ 	/* Check for RMRs and install bypass SMRs if any */
+ 	arm_smmu_rmr_install_bypass_smr(smmu);
+ 
+-	arm_smmu_device_reset(smmu);
+-	arm_smmu_test_smr_masks(smmu);
++	if (!smmu->preserve_boot_mappings) {
++		arm_smmu_device_reset(smmu);
++		arm_smmu_test_smr_masks(smmu);
++	} else {
++		arm_smmu_measure_smr_mask_width(smmu);
++	}
+ 
+ 	err = iommu_device_sysfs_add(&smmu->iommu, smmu->dev, NULL,
+ 				     "smmu.%pa", &smmu->ioaddr);
+@@ -2243,9 +2350,11 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
+ 	 * enable pm_runtime.
+ 	 */
+ 	if (dev->pm_domain) {
+-		pm_runtime_set_active(dev);
+-		pm_runtime_enable(dev);
+-		arm_smmu_rpm_use_autosuspend(smmu);
++		if (!smmu->preserve_boot_mappings) {
++			pm_runtime_set_active(dev);
++			pm_runtime_enable(dev);
++			arm_smmu_rpm_use_autosuspend(smmu);
++		}
+ 	}
+ 
+ 	return 0;
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.h b/drivers/iommu/arm/arm-smmu/arm-smmu.h
+index 26d2e33cd..297eff9b1 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu.h
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu.h
+@@ -287,6 +287,7 @@ struct arm_smmu_smr {
+ };
+ 
+ struct arm_smmu_device {
++	bool preserve_boot_mappings;
+ 	struct device			*dev;
+ 
+ 	void __iomem			*base;
+diff --git a/drivers/leds/flash/Kconfig b/drivers/leds/flash/Kconfig
+index 9b6dd3f1f..856730ecf 100644
+--- a/drivers/leds/flash/Kconfig
++++ b/drivers/leds/flash/Kconfig
+@@ -77,6 +77,7 @@ config LEDS_MT6370_FLASH
+ 
+ config LEDS_QCOM_FLASH
+ 	tristate "LED support for flash module inside Qualcomm PMIC"
++	depends on POWER_SUPPLY
+ 	depends on MFD_SPMI_PMIC || COMPILE_TEST
+ 	depends on LEDS_CLASS && OF
+ 	depends on V4L2_FLASH_LED_CLASS || !V4L2_FLASH_LED_CLASS
+diff --git a/drivers/leds/flash/leds-qcom-flash.c b/drivers/leds/flash/leds-qcom-flash.c
+index 4e62a210c..4a6e6996d 100644
+--- a/drivers/leds/flash/leds-qcom-flash.c
++++ b/drivers/leds/flash/leds-qcom-flash.c
+@@ -4,6 +4,11 @@
+  */
+ 
+ #include <linux/bitfield.h>
++#include <linux/delay.h>
++#include <linux/devm-helpers.h>
++#include <linux/jiffies.h>
++#include <linux/math64.h>
++#include <linux/power_supply.h>
+ #include <linux/bits.h>
+ #include <linux/leds.h>
+ #include <linux/led-class-flash.h>
+@@ -15,7 +20,7 @@
+ 
+ /* registers definitions */
+ #define FLASH_REVISION_REG		0x00
+-#define FLASH_4CH_REVISION_V0P1		0x01
++#define FLASH_4CH_REVISION_V2P0		0x01
+ 
+ #define FLASH_TYPE_REG			0x04
+ #define FLASH_TYPE_VAL			0x18
+@@ -75,16 +80,21 @@
+ #define FLASH_TIMEOUT_STEP_US		10000
+ 
+ #define UA_PER_MA			1000
++#define FLASH_LMH_CURRENT_UA		1000000
++#define FLASH_BATTERY_CURRENT_MAX_UA	4500000
++#define FLASH_LED_VOLTAGE_MV		3900
++#define FLASH_CONVERTER_EFFICIENCY	900
+ 
+ /* thermal threshold constants */
+ #define OTST_3CH_MIN_VAL		3
+ #define OTST1_4CH_MIN_VAL		0
+-#define OTST1_4CH_V0P1_MIN_VAL		3
++#define OTST1_4CH_V1P0_MIN_VAL		3
+ #define OTST2_4CH_MIN_VAL		0
+ 
+ #define OTST1_MAX_CURRENT_MA		1000
+ #define OTST2_MAX_CURRENT_MA		500
+ #define OTST3_MAX_CURRENT_MA		200
++#define OTST1_4CH_MAX_CURRENT_MA		200
+ 
+ enum hw_type {
+ 	QCOM_MVFLASH_3CH,
+@@ -115,6 +125,7 @@ enum {
+ 	REG_THERM_THRSH2,
+ 	REG_THERM_THRSH3,
+ 	REG_TORCH_CLAMP,
++	REG_MITIGATION_SW,
+ 	REG_MAX_COUNT,
+ };
+ 
+@@ -163,17 +174,22 @@ static const struct reg_field mvflash_4ch_regs[REG_MAX_COUNT] = {
+ 	[REG_THERM_THRSH1]	= REG_FIELD(0x7a, 0, 2),
+ 	[REG_THERM_THRSH2]	= REG_FIELD(0x78, 0, 2),
+ 	[REG_TORCH_CLAMP]	= REG_FIELD(0xed, 0, 6),
++	[REG_MITIGATION_SW]	= REG_FIELD(0x65, 0, 0),
+ };
+ 
+ struct qcom_flash_data {
+-	struct v4l2_flash	**v4l2_flash;
++	struct power_supply	*battery;
++	u32			battery_current_limit_ua;
++	u32			battery_voltage_min_uv;
++	u32			strobe_current_ua;
++	int			lmh_enabled;
+ 	struct regmap_field     *r_fields[REG_MAX_COUNT];
+ 	struct mutex		lock;
+ 	enum hw_type		hw_type;
+-	u32			total_ma;
+-	u8			leds_count;
++	u32			total_ua;
+ 	u8			max_channels;
+ 	u8			chan_en_bits;
++	u8			used_channels;
+ 	u8			revision;
+ 	u8			torch_clamp;
+ };
+@@ -181,63 +197,181 @@ struct qcom_flash_data {
+ struct qcom_flash_led {
+ 	struct qcom_flash_data		*flash_data;
+ 	struct led_classdev_flash	flash;
+-	u32				max_flash_current_ma;
+-	u32				max_torch_current_ma;
++	struct delayed_work		timeout_work;
++	unsigned long			strobe_deadline;
++	enum led_mode			mode;
++	bool				timer_armed;
++	u32				max_flash_current_ua;
++	u32				max_torch_current_ua;
+ 	u32				max_timeout_ms;
+-	u32				flash_current_ma;
++	u32				flash_current_ua;
+ 	u32				flash_timeout_ms;
+-	u32				current_in_use_ma;
++	u32				current_in_use_ua;
+ 	u8				*chan_id;
+ 	u8				chan_count;
+ 	bool				enabled;
+ };
+ 
++struct qcom_flash_supply_match {
++	struct fwnode_handle *fwnode;
++	struct power_supply *battery;
++};
++
++static int qcom_flash_match_battery(struct power_supply *psy, void *data)
++{
++	struct qcom_flash_supply_match *match = data;
++
++	/* Some firmware nodes expose battery, USB and wireless supplies together. */
++	if (psy->desc->type != POWER_SUPPLY_TYPE_BATTERY || !psy->dev.parent ||
++	    dev_fwnode(psy->dev.parent) != match->fwnode)
++		return 0;
++	if (match->battery)
++		return -EINVAL;
++
++	match->battery = power_supply_get_by_name(psy->desc->name);
++	return match->battery ? 0 : -EPROBE_DEFER;
++}
++
++static void qcom_flash_put_battery(void *data)
++{
++	power_supply_put(data);
++}
++
++static int qcom_flash_get_battery(struct device *dev, struct qcom_flash_data *flash_data)
++{
++	struct qcom_flash_supply_match match = {};
++	int rc;
++
++	if (!device_property_present(dev, "power-supplies"))
++		return 0;
++
++	rc = device_property_read_u32(dev, "qcom,battery-current-limit-microamp",
++				      &flash_data->battery_current_limit_ua);
++	if (rc)
++		return rc;
++	if (!flash_data->battery_current_limit_ua ||
++	    flash_data->battery_current_limit_ua > FLASH_BATTERY_CURRENT_MAX_UA)
++		return -EINVAL;
++
++	rc = device_property_read_u32(dev, "qcom,battery-voltage-min-microvolt",
++				      &flash_data->battery_voltage_min_uv);
++	if (rc)
++		return rc;
++	if (!flash_data->battery_voltage_min_uv)
++		return -EINVAL;
++
++	match.fwnode = fwnode_find_reference(dev_fwnode(dev), "power-supplies", 0);
++	if (IS_ERR(match.fwnode))
++		return PTR_ERR(match.fwnode);
++
++	rc = power_supply_for_each_psy(&match, qcom_flash_match_battery);
++	fwnode_handle_put(match.fwnode);
++	if (rc) {
++		if (match.battery)
++			power_supply_put(match.battery);
++		return rc;
++	}
++	if (!match.battery)
++		return -EPROBE_DEFER;
++
++	flash_data->battery = match.battery;
++	return devm_add_action_or_reset(dev, qcom_flash_put_battery, match.battery);
++}
++
++static int get_battery_flash_current(struct qcom_flash_data *flash_data, u32 *current_ua)
++{
++	union power_supply_propval resistance, ocv, battery_current;
++	s64 safe_ua, discharge_ua, voltage_uv, power_uw, available_ua;
++	int rc;
++
++	if (!flash_data->battery)
++		return 0;
++
++	rc = power_supply_get_property(flash_data->battery, POWER_SUPPLY_PROP_INTERNAL_RESISTANCE,
++				       &resistance);
++	if (rc)
++		return rc;
++	rc = power_supply_get_property(flash_data->battery, POWER_SUPPLY_PROP_VOLTAGE_OCV, &ocv);
++	if (rc)
++		return rc;
++	rc = power_supply_get_property(flash_data->battery, POWER_SUPPLY_PROP_CURRENT_NOW,
++				       &battery_current);
++	if (rc)
++		return rc;
++	if (resistance.intval <= 0 || ocv.intval <= 0)
++		return -ENODATA;
++
++	voltage_uv = (s64)ocv.intval - flash_data->battery_voltage_min_uv;
++	if (voltage_uv <= 0) {
++		*current_ua = 0;
++		return 0;
++	}
++	safe_ua = min_t(s64, flash_data->battery_current_limit_ua,
++			div_s64(voltage_uv * 1000000, resistance.intval));
++	/* Charging power can disappear when USB is disconnected; do not budget it. */
++	discharge_ua = max_t(s64, 0, -(s64)battery_current.intval);
++	if (discharge_ua >= safe_ua) {
++		*current_ua = 0;
++		return 0;
++	}
++
++	voltage_uv = (s64)ocv.intval - div_s64(safe_ua * resistance.intval, 1000000);
++	power_uw = div_s64(voltage_uv * (safe_ua - discharge_ua), 1000000);
++	/* 3.5 V LED drop + 400 mV headroom, with 90% converter efficiency. */
++	available_ua = div_s64(power_uw * FLASH_CONVERTER_EFFICIENCY, FLASH_LED_VOLTAGE_MV);
++	*current_ua = min_t(s64, *current_ua, available_ua);
++	return 0;
++}
++
++static int set_flash_mitigation(struct qcom_flash_data *flash_data)
++{
++	bool enable = flash_data->strobe_current_ua >= FLASH_LMH_CURRENT_UA;
++	int rc;
++
++	if (flash_data->hw_type != QCOM_MVFLASH_4CH || enable == flash_data->lmh_enabled)
++		return 0;
++
++	rc = regmap_field_write(flash_data->r_fields[REG_MITIGATION_SW], enable);
++	if (rc) {
++		/* The write may have reached the PMIC despite the transport error. */
++		flash_data->lmh_enabled = -1;
++		return rc;
++	}
++	flash_data->lmh_enabled = enable;
++	if (enable)
++		usleep_range(500, 600);
++
++	return 0;
++}
++
+ static int set_flash_module_en(struct qcom_flash_led *led, bool en)
+ {
+ 	struct qcom_flash_data *flash_data = led->flash_data;
+-	u8 led_mask = 0, enable;
++	u8 led_mask = 0, chan_en;
+ 	int i, rc;
+ 
+ 	for (i = 0; i < led->chan_count; i++)
+ 		led_mask |= BIT(led->chan_id[i]);
+ 
+-	mutex_lock(&flash_data->lock);
++	chan_en = flash_data->chan_en_bits;
+ 	if (en)
+-		flash_data->chan_en_bits |= led_mask;
++		chan_en |= led_mask;
+ 	else
+-		flash_data->chan_en_bits &= ~led_mask;
++		chan_en &= ~led_mask;
+ 
+-	enable = !!flash_data->chan_en_bits;
+-	rc = regmap_field_write(flash_data->r_fields[REG_MODULE_EN], enable);
+-	if (rc)
+-		dev_err(led->flash.led_cdev.dev, "write module_en failed, rc=%d\n", rc);
+-	mutex_unlock(&flash_data->lock);
++	rc = regmap_field_write(flash_data->r_fields[REG_MODULE_EN], !!chan_en);
++	if (!rc)
++		flash_data->chan_en_bits = chan_en;
+ 
+ 	return rc;
+ }
+ 
+-static int update_allowed_flash_current(struct qcom_flash_led *led, u32 *current_ma, bool strobe)
++static int get_allowed_flash_current(struct qcom_flash_led *led, u32 *current_ua)
+ {
+ 	struct qcom_flash_data *flash_data = led->flash_data;
+-	u32 therm_ma, avail_ma, thrsh[3], min_thrsh, sts;
+-	int rc = 0;
+-
+-	mutex_lock(&flash_data->lock);
+-	/*
+-	 * Put previously allocated current into allowed budget in either of these two cases:
+-	 * 1) LED is disabled;
+-	 * 2) LED is enabled repeatedly
+-	 */
+-	if (!strobe || led->current_in_use_ma != 0) {
+-		if (flash_data->total_ma >= led->current_in_use_ma)
+-			flash_data->total_ma -= led->current_in_use_ma;
+-		else
+-			flash_data->total_ma = 0;
+-
+-		led->current_in_use_ma = 0;
+-		if (!strobe)
+-			goto unlock;
+-	}
++	u32 therm_ma, avail_ua, thrsh[3], min_thrsh, sts;
++	int count = flash_data->hw_type == QCOM_MVFLASH_3CH ? 3 : 2;
++	int rc, ret, i;
+ 
+ 	/*
+ 	 * Cache the default thermal threshold settings, and set them to the lowest levels before
+@@ -248,26 +382,26 @@ static int update_allowed_flash_current(struct qcom_flash_led *led, u32 *current
+ 	 */
+ 	rc = regmap_field_read(flash_data->r_fields[REG_THERM_THRSH1], &thrsh[0]);
+ 	if (rc < 0)
+-		goto unlock;
++		return rc;
+ 
+ 	rc = regmap_field_read(flash_data->r_fields[REG_THERM_THRSH2], &thrsh[1]);
+ 	if (rc < 0)
+-		goto unlock;
++		return rc;
+ 
+ 	if (flash_data->hw_type == QCOM_MVFLASH_3CH) {
+ 		rc = regmap_field_read(flash_data->r_fields[REG_THERM_THRSH3], &thrsh[2]);
+ 		if (rc < 0)
+-			goto unlock;
++			return rc;
+ 	}
+ 
+ 	min_thrsh = OTST_3CH_MIN_VAL;
+ 	if (flash_data->hw_type == QCOM_MVFLASH_4CH)
+-		min_thrsh = (flash_data->revision == FLASH_4CH_REVISION_V0P1) ?
+-			OTST1_4CH_V0P1_MIN_VAL : OTST1_4CH_MIN_VAL;
++		min_thrsh = (flash_data->revision == FLASH_4CH_REVISION_V2P0) ?
++			OTST1_4CH_MIN_VAL : OTST1_4CH_V1P0_MIN_VAL;
+ 
+ 	rc = regmap_field_write(flash_data->r_fields[REG_THERM_THRSH1], min_thrsh);
+ 	if (rc < 0)
+-		goto unlock;
++		goto restore;
+ 
+ 	if (flash_data->hw_type == QCOM_MVFLASH_4CH)
+ 		min_thrsh = OTST2_4CH_MIN_VAL;
+@@ -300,44 +434,33 @@ static int update_allowed_flash_current(struct qcom_flash_led *led, u32 *current
+ 		else if (sts & FLASH_STS_3CH_OTST1)
+ 			therm_ma = OTST1_MAX_CURRENT_MA;
+ 	} else {
+-		if (sts & FLASH_STS_4CH_OTST2)
++		if (sts & FLASH_STS_4CH_OTST1)
++			therm_ma = OTST1_4CH_MAX_CURRENT_MA;
++		else if (sts & FLASH_STS_4CH_OTST2)
+ 			therm_ma = OTST2_MAX_CURRENT_MA;
+-		else if (sts & FLASH_STS_4CH_OTST1)
+-			therm_ma = OTST1_MAX_CURRENT_MA;
+ 	}
+ 
+-	/* Calculate the allowed flash current for the request */
+-	if (therm_ma <= flash_data->total_ma)
+-		avail_ma = 0;
+-	else
+-		avail_ma = therm_ma - flash_data->total_ma;
+-
+-	*current_ma = min_t(u32, *current_ma, avail_ma);
+-	led->current_in_use_ma = *current_ma;
+-	flash_data->total_ma += led->current_in_use_ma;
+-
+-	dev_dbg(led->flash.led_cdev.dev, "allowed flash current: %dmA, total current: %dmA\n",
+-					led->current_in_use_ma, flash_data->total_ma);
+-
+ restore:
+-	/* Restore to default thermal threshold settings */
+-	rc = regmap_field_write(flash_data->r_fields[REG_THERM_THRSH1], thrsh[0]);
+-	if (rc < 0)
+-		goto unlock;
+-
+-	rc = regmap_field_write(flash_data->r_fields[REG_THERM_THRSH2], thrsh[1]);
+-	if (rc < 0)
+-		goto unlock;
++	/* Try all restores, preserving the first error. Never enable on a failed check. */
++	for (i = 0; i < count; i++) {
++		ret = regmap_field_write(flash_data->r_fields[REG_THERM_THRSH1 + i], thrsh[i]);
++		if (!rc)
++			rc = ret;
++	}
++	if (rc)
++		return rc;
+ 
+-	if (flash_data->hw_type == QCOM_MVFLASH_3CH)
+-		rc = regmap_field_write(flash_data->r_fields[REG_THERM_THRSH3], thrsh[2]);
++	avail_ua = therm_ma * UA_PER_MA;
++	if (avail_ua <= flash_data->total_ua)
++		avail_ua = 0;
++	else
++		avail_ua -= flash_data->total_ua;
+ 
+-unlock:
+-	mutex_unlock(&flash_data->lock);
+-	return rc;
++	*current_ua = min(*current_ua, avail_ua);
++	return 0;
+ }
+ 
+-static int set_flash_current(struct qcom_flash_led *led, u32 current_ma, enum led_mode mode)
++static int set_flash_current(struct qcom_flash_led *led, u32 current_ua, enum led_mode mode)
+ {
+ 	struct qcom_flash_data *flash_data = led->flash_data;
+ 	u32 itarg_ua, ires_ua;
+@@ -348,14 +471,11 @@ static int set_flash_current(struct qcom_flash_led *led, u32 current_ma, enum le
+ 	 * Split the current across the channels and set the
+ 	 * IRESOLUTION and ITARGET registers accordingly.
+ 	 */
+-	itarg_ua = (current_ma * UA_PER_MA) / led->chan_count + 1;
++	itarg_ua = current_ua / led->chan_count;
+ 	ires_ua = (mode == FLASH_MODE) ? FLASH_IRES_UA : TORCH_IRES_UA;
+ 
+ 	for (i = 0; i < led->chan_count; i++) {
+-		u8 itarget = 0;
+-
+-		if (itarg_ua > ires_ua)
+-			itarget = itarg_ua / ires_ua - 1;
++		u8 itarget = itarg_ua / ires_ua - 1;
+ 
+ 		chan_id = led->chan_id[i];
+ 
+@@ -397,11 +517,12 @@ static int set_flash_timeout(struct qcom_flash_led *led, u32 timeout_ms)
+ 	for (i = 0; i < led->chan_count; i++) {
+ 		chan_id = led->chan_id[i];
+ 
+-		timer = timeout_ms / FLASH_TIMER_STEP_MS;
+-		timer = clamp_t(u8, timer, 0, FLASH_TIMER_VAL_MASK);
+-
+-		if (timeout_ms)
++		timer = 0;
++		if (timeout_ms) {
++			timer = clamp_t(u32, timeout_ms / FLASH_TIMER_STEP_MS,
++					1, FLASH_TIMER_VAL_MASK + 1) - 1;
+ 			timer |= FLASH_TIMER_EN_BIT;
++		}
+ 
+ 		rc = regmap_fields_write(flash_data->r_fields[REG_CHAN_TIMER], chan_id, timer);
+ 		if (rc)
+@@ -417,9 +538,12 @@ static int set_flash_strobe(struct qcom_flash_led *led, enum led_strobe strobe,
+ 	u8 strobe_sel, chan_en, chan_id, chan_mask = 0;
+ 	int rc, i;
+ 
+-	/* Set SW strobe config for all channels connected to the LED */
++	/* Configure the strobe only when enabling; disabling must clear channels first. */
+ 	for (i = 0; i < led->chan_count; i++) {
+ 		chan_id = led->chan_id[i];
++		chan_mask |= BIT(chan_id);
++		if (!state)
++			continue;
+ 
+ 		if (strobe == SW_STROBE)
+ 			strobe_sel = FIELD_PREP(FLASH_STROBE_HW_SW_SEL_BIT, SW_STROBE_VAL);
+@@ -434,8 +558,6 @@ static int set_flash_strobe(struct qcom_flash_led *led, enum led_strobe strobe,
+ 				flash_data->r_fields[REG_CHAN_STROBE], chan_id, strobe_sel);
+ 		if (rc)
+ 			return rc;
+-
+-		chan_mask |= BIT(chan_id);
+ 	}
+ 
+ 	/* Enable/disable flash channels */
+@@ -448,6 +570,128 @@ static int set_flash_strobe(struct qcom_flash_led *led, enum led_strobe strobe,
+ 	return 0;
+ }
+ 
++/* The caller holds flash_data->lock across each complete hardware transition. */
++static int qcom_flash_disable(struct qcom_flash_led *led)
++{
++	struct qcom_flash_data *flash_data = led->flash_data;
++	int rc, ret;
++
++	led->timer_armed = false;
++	cancel_delayed_work(&led->timeout_work);
++	rc = set_flash_strobe(led, SW_STROBE, false);
++	if (rc)
++		return rc;
++
++	flash_data->total_ua -= led->current_in_use_ua;
++	if (led->mode == FLASH_MODE)
++		flash_data->strobe_current_ua -= led->current_in_use_ua;
++	led->current_in_use_ua = 0;
++	rc = set_flash_module_en(led, false);
++	ret = set_flash_mitigation(flash_data);
++	return rc ? rc : ret;
++}
++
++static void qcom_flash_timeout_work(struct work_struct *work)
++{
++	struct qcom_flash_led *led = container_of(to_delayed_work(work),
++						struct qcom_flash_led, timeout_work);
++	int rc;
++
++	mutex_lock(&led->flash_data->lock);
++	if (!led->timer_armed)
++		goto unlock;
++	/* An old timeout may have started running while a new strobe held the lock. */
++	if (time_before(jiffies, led->strobe_deadline)) {
++		mod_delayed_work(system_dfl_wq, &led->timeout_work, led->strobe_deadline - jiffies);
++		goto unlock;
++	}
++
++	rc = qcom_flash_disable(led);
++	if (rc)
++		dev_err(led->flash.led_cdev.dev, "flash timeout cleanup failed: %d\n", rc);
++unlock:
++	mutex_unlock(&led->flash_data->lock);
++}
++
++static int qcom_flash_apply(struct qcom_flash_led *led, u32 current_ua,
++			    enum led_mode mode, enum led_strobe strobe, bool enable)
++{
++	struct qcom_flash_data *flash_data = led->flash_data;
++	u32 step_ua = led->chan_count * (mode == FLASH_MODE ? FLASH_IRES_UA : TORCH_IRES_UA);
++	int rc, ret;
++
++	mutex_lock(&flash_data->lock);
++	rc = qcom_flash_disable(led);
++	if (rc || !enable)
++		goto unlock;
++
++	if (mode == FLASH_MODE)
++		current_ua = led->flash_current_ua;
++
++	rc = get_allowed_flash_current(led, &current_ua);
++	if (rc)
++		goto unlock;
++	rc = get_battery_flash_current(flash_data, &current_ua);
++	if (rc)
++		goto unlock;
++
++	current_ua = rounddown(current_ua, step_ua);
++	if (!current_ua) {
++		rc = -EBUSY;
++		goto unlock;
++	}
++
++	led->mode = mode;
++	led->current_in_use_ua = current_ua;
++	flash_data->total_ua += current_ua;
++	if (mode == FLASH_MODE)
++		flash_data->strobe_current_ua += current_ua;
++	rc = set_flash_current(led, current_ua, mode);
++	if (rc)
++		goto disable;
++
++	rc = set_flash_timeout(led, mode == FLASH_MODE ? led->flash_timeout_ms : 0);
++	if (rc)
++		goto disable;
++
++	rc = set_flash_mitigation(flash_data);
++	if (rc)
++		goto disable;
++	rc = set_flash_module_en(led, true);
++	if (rc)
++		goto disable;
++
++	rc = set_flash_strobe(led, strobe, true);
++	if (!rc) {
++		if (mode == FLASH_MODE && strobe == SW_STROBE) {
++			led->timer_armed = true;
++			led->strobe_deadline = jiffies + msecs_to_jiffies(led->flash_timeout_ms);
++			mod_delayed_work(system_dfl_wq, &led->timeout_work,
++					 msecs_to_jiffies(led->flash_timeout_ms));
++		}
++		goto unlock;
++	}
++
++disable:
++	ret = qcom_flash_disable(led);
++	if (ret)
++		dev_err(led->flash.led_cdev.dev, "flash disable failed: %d\n", ret);
++unlock:
++	mutex_unlock(&flash_data->lock);
++	return rc;
++}
++
++static u32 qcom_flash_torch_current(struct qcom_flash_led *led, enum led_brightness brightness)
++{
++	u32 step_ua = TORCH_IRES_UA * led->chan_count;
++	u32 current_ua = brightness * led->max_torch_current_ua / LED_FULL;
++
++	if (!brightness)
++		return 0;
++
++	return max(step_ua, rounddown(current_ua, step_ua));
++}
++
+ static inline struct qcom_flash_led *flcdev_to_qcom_fled(struct led_classdev_flash *flcdev)
+ {
+ 	return container_of(flcdev, struct qcom_flash_led, flash);
+@@ -457,7 +701,9 @@ static int qcom_flash_brightness_set(struct led_classdev_flash *fled_cdev, u32 b
+ {
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+ 
+-	led->flash_current_ma = min_t(u32, led->max_flash_current_ma, brightness / UA_PER_MA);
++	mutex_lock(&led->flash_data->lock);
++	led->flash_current_ua = min(brightness, led->max_flash_current_ua);
++	mutex_unlock(&led->flash_data->lock);
+ 	return 0;
+ }
+ 
+@@ -465,43 +711,26 @@ static int qcom_flash_timeout_set(struct led_classdev_flash *fled_cdev, u32 time
+ {
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+ 
++	mutex_lock(&led->flash_data->lock);
+ 	led->flash_timeout_ms = timeout / USEC_PER_MSEC;
++	mutex_unlock(&led->flash_data->lock);
+ 	return 0;
+ }
+ 
+ static int qcom_flash_strobe_set(struct led_classdev_flash *fled_cdev, bool state)
+ {
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+-	int rc;
+ 
+-	rc = set_flash_strobe(led, SW_STROBE, false);
+-	if (rc)
+-		return rc;
+-
+-	rc = update_allowed_flash_current(led, &led->flash_current_ma, state);
+-	if (rc < 0)
+-		return rc;
+-
+-	rc = set_flash_current(led, led->flash_current_ma, FLASH_MODE);
+-	if (rc)
+-		return rc;
+-
+-	rc = set_flash_timeout(led, led->flash_timeout_ms);
+-	if (rc)
+-		return rc;
+-
+-	rc = set_flash_module_en(led, state);
+-	if (rc)
+-		return rc;
+-
+-	return set_flash_strobe(led, SW_STROBE, state);
++	return qcom_flash_apply(led, 0, FLASH_MODE, SW_STROBE, state);
+ }
+ 
+ static int qcom_flash_strobe_get(struct led_classdev_flash *fled_cdev, bool *state)
+ {
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+ 
++	mutex_lock(&led->flash_data->lock);
+ 	*state = led->enabled;
++	mutex_unlock(&led->flash_data->lock);
+ 	return 0;
+ }
+ 
+@@ -586,36 +815,9 @@ static int qcom_flash_led_brightness_set(struct led_classdev *led_cdev,
+ {
+ 	struct led_classdev_flash *fled_cdev = lcdev_to_flcdev(led_cdev);
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+-	u32 current_ma = brightness * led->max_torch_current_ma / LED_FULL;
+-	bool enable = !!brightness;
+-	int rc;
+ 
+-	rc = set_flash_strobe(led, SW_STROBE, false);
+-	if (rc)
+-		return rc;
+-
+-	rc = set_flash_module_en(led, false);
+-	if (rc)
+-		return rc;
+-
+-	rc = update_allowed_flash_current(led, &current_ma, enable);
+-	if (rc < 0)
+-		return rc;
+-
+-	rc = set_flash_current(led, current_ma, TORCH_MODE);
+-	if (rc)
+-		return rc;
+-
+-	/* Disable flash timeout for torch LED */
+-	rc = set_flash_timeout(led, 0);
+-	if (rc)
+-		return rc;
+-
+-	rc = set_flash_module_en(led, enable);
+-	if (rc)
+-		return rc;
+-
+-	return set_flash_strobe(led, SW_STROBE, enable);
++	return qcom_flash_apply(led, qcom_flash_torch_current(led, brightness),
++				TORCH_MODE, SW_STROBE, !!brightness);
+ }
+ 
+ static const struct led_flash_ops qcom_flash_ops = {
+@@ -627,20 +829,16 @@ static const struct led_flash_ops qcom_flash_ops = {
+ };
+ 
+ #if IS_ENABLED(CONFIG_V4L2_FLASH_LED_CLASS)
+-static int qcom_flash_external_strobe_set(struct v4l2_flash *v4l2_flash, bool enable)
++static void qcom_flash_v4l2_release(void *data)
+ {
+-	struct led_classdev_flash *fled_cdev = v4l2_flash->fled_cdev;
+-	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+-	int rc;
++	v4l2_flash_release(data);
++}
+ 
+-	rc = set_flash_module_en(led, enable);
+-	if (rc)
+-		return rc;
++static int qcom_flash_external_strobe_set(struct v4l2_flash *v4l2_flash, bool enable)
++{
++	struct qcom_flash_led *led = flcdev_to_qcom_fled(v4l2_flash->fled_cdev);
+ 
+-	if (enable)
+-		return set_flash_strobe(led, HW_STROBE, true);
+-	else
+-		return set_flash_strobe(led, SW_STROBE, false);
++	return qcom_flash_apply(led, 0, FLASH_MODE, HW_STROBE, enable);
+ }
+ 
+ static enum led_brightness
+@@ -648,13 +846,9 @@ qcom_flash_intensity_to_led_brightness(struct v4l2_flash *v4l2_flash, s32 intens
+ {
+ 	struct led_classdev_flash *fled_cdev = v4l2_flash->fled_cdev;
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+-	u32 current_ma = intensity / UA_PER_MA;
+-
+-	current_ma = min_t(u32, current_ma, led->max_torch_current_ma);
+-	if (!current_ma)
+-		return LED_OFF;
++	u32 current_ua = min_t(u32, intensity, led->max_torch_current_ua);
+ 
+-	return (current_ma * LED_FULL) / led->max_torch_current_ma;
++	return DIV_ROUND_UP(current_ua * LED_FULL, led->max_torch_current_ua);
+ }
+ 
+ static s32 qcom_flash_brightness_to_led_intensity(struct v4l2_flash *v4l2_flash,
+@@ -663,7 +857,7 @@ static s32 qcom_flash_brightness_to_led_intensity(struct v4l2_flash *v4l2_flash,
+ 	struct led_classdev_flash *fled_cdev = v4l2_flash->fled_cdev;
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+ 
+-	return (brightness * led->max_torch_current_ma * UA_PER_MA) / LED_FULL;
++	return qcom_flash_torch_current(led, brightness);
+ }
+ 
+ static const struct v4l2_flash_ops qcom_v4l2_flash_ops = {
+@@ -675,7 +869,6 @@ static const struct v4l2_flash_ops qcom_v4l2_flash_ops = {
+ static int
+ qcom_flash_v4l2_init(struct device *dev, struct qcom_flash_led *led, struct fwnode_handle *fwnode)
+ {
+-	struct qcom_flash_data *flash_data = led->flash_data;
+ 	struct v4l2_flash_config v4l2_cfg = { 0 };
+ 	struct led_flash_setting *intensity = &v4l2_cfg.intensity;
+ 	struct v4l2_flash *v4l2_flash;
+@@ -684,7 +877,7 @@ qcom_flash_v4l2_init(struct device *dev, struct qcom_flash_led *led, struct fwno
+ 		return 0;
+ 
+ 	intensity->min = intensity->step = TORCH_IRES_UA * led->chan_count;
+-	intensity->max = led->max_torch_current_ma * UA_PER_MA;
++	intensity->max = led->max_torch_current_ua;
+ 	intensity->val = min_t(u32, intensity->max, TORCH_CURRENT_DEFAULT_UA);
+ 
+ 	strscpy(v4l2_cfg.dev_name, led->flash.led_cdev.dev->kobj.name,
+@@ -701,8 +894,7 @@ qcom_flash_v4l2_init(struct device *dev, struct qcom_flash_led *led, struct fwno
+ 	if (IS_ERR(v4l2_flash))
+ 		return PTR_ERR(v4l2_flash);
+ 
+-	flash_data->v4l2_flash[flash_data->leds_count] = v4l2_flash;
+-	return 0;
++	return devm_add_action_or_reset(dev, qcom_flash_v4l2_release, v4l2_flash);
+ }
+ # else
+ static int
+@@ -756,6 +948,9 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 
+ 		/* Make chan_id indexing from 0 */
+ 		led->chan_id[i] = channels[i] - 1;
++		if (flash_data->used_channels & BIT(led->chan_id[i]))
++			return dev_err_probe(dev, -EINVAL, "Duplicate LED source\n");
++		flash_data->used_channels |= BIT(led->chan_id[i]);
+ 	}
+ 
+ 	rc = fwnode_property_read_u32(node, "led-max-microamp", &current_ua);
+@@ -764,13 +959,11 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 		return rc;
+ 	}
+ 
+-	if (current_ua == 0) {
+-		dev_err(dev, "led-max-microamp shouldn't be 0\n");
+-		return -EINVAL;
+-	}
+-
+ 	current_ua = min_t(u32, current_ua, TORCH_CURRENT_MAX_UA * led->chan_count);
+-	led->max_torch_current_ma = current_ua / UA_PER_MA;
++	current_ua = rounddown(current_ua, TORCH_IRES_UA * led->chan_count);
++	if (!current_ua)
++		return -EINVAL;
++	led->max_torch_current_ua = current_ua;
+ 
+ 	torch_clamp = (current_ua / led->chan_count) / TORCH_IRES_UA;
+ 	if (torch_clamp != 0)
+@@ -790,6 +983,9 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 
+ 		current_ua = min_t(u32, current_ua, FLASH_CURRENT_MAX_UA * led->chan_count);
+ 		current_ua = min_t(u32, current_ua, FLASH_TOTAL_CURRENT_MAX_UA);
++		current_ua = rounddown(current_ua, FLASH_IRES_UA * led->chan_count);
++		if (!current_ua)
++			return -EINVAL;
+ 
+ 		/* Initialize flash class LED device brightness settings */
+ 		brightness = &flash->brightness;
+@@ -797,8 +993,8 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 		brightness->max = current_ua;
+ 		brightness->val = min_t(u32, current_ua, FLASH_CURRENT_DEFAULT_UA);
+ 
+-		led->max_flash_current_ma = current_ua / UA_PER_MA;
+-		led->flash_current_ma = brightness->val / UA_PER_MA;
++		led->max_flash_current_ua = current_ua;
++		led->flash_current_ua = brightness->val;
+ 
+ 		rc = fwnode_property_read_u32(node, "flash-max-timeout-us", &timeout_us);
+ 		if (rc < 0) {
+@@ -808,6 +1004,9 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 		}
+ 
+ 		timeout_us = min_t(u32, timeout_us, FLASH_TIMEOUT_MAX_US);
++		timeout_us = rounddown(timeout_us, FLASH_TIMEOUT_STEP_US);
++		if (!timeout_us)
++			return -EINVAL;
+ 
+ 		/* Initialize flash class LED device timeout settings */
+ 		timeout = &flash->timeout;
+@@ -819,6 +1018,11 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 		flash->ops = &qcom_flash_ops;
+ 	}
+ 
++	rc = devm_delayed_work_autocancel(dev, &led->timeout_work, qcom_flash_timeout_work);
++	if (rc)
++		return rc;
++
++	flash->led_cdev.flags |= LED_CORE_SUSPENDRESUME;
+ 	flash->led_cdev.brightness_set_blocking = qcom_flash_led_brightness_set;
+ 
+ 	init_data.fwnode = node;
+@@ -845,7 +1049,7 @@ static int qcom_flash_led_probe(struct platform_device *pdev)
+ 	int count, i, rc;
+ 	u32 val, reg_base;
+ 
+-	flash_data = devm_kzalloc_obj(dev, *flash_data);
++	flash_data = devm_kzalloc(dev, sizeof(*flash_data), GFP_KERNEL);
+ 	if (!flash_data)
+ 		return -ENOMEM;
+ 
+@@ -922,8 +1126,26 @@ static int qcom_flash_led_probe(struct platform_device *pdev)
+ 	}
+ 	devm_kfree(dev, regs); /* devm_regmap_field_bulk_alloc() makes copies */
+ 
+-	platform_set_drvdata(pdev, flash_data);
+-	mutex_init(&flash_data->lock);
++	rc = qcom_flash_get_battery(dev, flash_data);
++	if (rc)
++		return dev_err_probe(dev, rc, "Failed to get flash battery supply\n");
++
++	rc = devm_mutex_init(dev, &flash_data->lock);
++	if (rc)
++		return rc;
++
++	/* Do not inherit armed channels from firmware when enabling the module. */
++	rc = regmap_field_write(flash_data->r_fields[REG_CHAN_EN], 0);
++	if (rc)
++		return rc;
++	rc = regmap_field_write(flash_data->r_fields[REG_MODULE_EN], 0);
++	if (rc)
++		return rc;
++	if (flash_data->hw_type == QCOM_MVFLASH_4CH) {
++		rc = regmap_field_write(flash_data->r_fields[REG_MITIGATION_SW], 0);
++		if (rc)
++			return rc;
++	}
+ 
+ 	count = device_get_child_node_count(dev);
+ 	if (count == 0 || count > flash_data->max_channels) {
+@@ -931,41 +1153,18 @@ static int qcom_flash_led_probe(struct platform_device *pdev)
+ 		return -EINVAL;
+ 	}
+ 
+-	flash_data->v4l2_flash = devm_kzalloc_objs(dev, *flash_data->v4l2_flash,
+-						   count);
+-	if (!flash_data->v4l2_flash)
+-		return -ENOMEM;
+-
+ 	device_for_each_child_node_scoped(dev, child) {
+-		led = devm_kzalloc_obj(dev, *led);
+-		if (!led) {
+-			rc = -ENOMEM;
+-			goto release;
+-		}
++		led = devm_kzalloc(dev, sizeof(*led), GFP_KERNEL);
++		if (!led)
++			return -ENOMEM;
+ 
+ 		led->flash_data = flash_data;
+ 		rc = qcom_flash_register_led_device(dev, child, led);
+ 		if (rc < 0)
+-			goto release;
+-
+-		flash_data->leds_count++;
++			return rc;
+ 	}
+ 
+ 	return regmap_field_write(flash_data->r_fields[REG_TORCH_CLAMP], flash_data->torch_clamp);
+-release:
+-	while (flash_data->v4l2_flash[flash_data->leds_count] && flash_data->leds_count)
+-		v4l2_flash_release(flash_data->v4l2_flash[flash_data->leds_count--]);
+-	return rc;
+-}
+-
+-static void qcom_flash_led_remove(struct platform_device *pdev)
+-{
+-	struct qcom_flash_data *flash_data = platform_get_drvdata(pdev);
+-
+-	while (flash_data->v4l2_flash[flash_data->leds_count] && flash_data->leds_count)
+-		v4l2_flash_release(flash_data->v4l2_flash[flash_data->leds_count--]);
+-
+-	mutex_destroy(&flash_data->lock);
+ }
+ 
+ static const struct of_device_id qcom_flash_led_match_table[] = {
+@@ -980,7 +1179,6 @@ static struct platform_driver qcom_flash_led_driver = {
+ 		.of_match_table = qcom_flash_led_match_table,
+ 	},
+ 	.probe = qcom_flash_led_probe,
+-	.remove = qcom_flash_led_remove,
+ };
+ 
+ module_platform_driver(qcom_flash_led_driver);
+diff --git a/drivers/media/mc/mc-entity.c b/drivers/media/mc/mc-entity.c
+index 7938f785e..97613c6ac 100644
+--- a/drivers/media/mc/mc-entity.c
++++ b/drivers/media/mc/mc-entity.c
+@@ -1269,11 +1269,20 @@ EXPORT_SYMBOL_GPL(media_create_pad_links);
+ 
+ void __media_entity_remove_links(struct media_entity *entity)
+ {
++	struct media_device *mdev = entity->graph_obj.mdev;
+ 	struct media_link *link, *tmp;
+ 
+ 	list_for_each_entry_safe(link, tmp, &entity->links, list)
+ 		__media_entity_remove_link(entity, link);
+ 
++	/* Ancillary links have no backlink in the sink entity's list. */
++	list_for_each_entry_safe(link, tmp, &mdev->links, graph_obj.list) {
++		if ((link->flags & MEDIA_LNK_FL_LINK_TYPE) ==
++		    MEDIA_LNK_FL_ANCILLARY_LINK &&
++		    link->gobj1 == &entity->graph_obj)
++			__media_entity_remove_link(entity, link);
++	}
++
+ 	entity->num_links = 0;
+ 	entity->num_backlinks = 0;
+ }
+diff --git a/drivers/video/backlight/aw99706.c b/drivers/video/backlight/aw99706.c
+index 43f82c83f..0e67394fd 100644
+--- a/drivers/video/backlight/aw99706.c
++++ b/drivers/video/backlight/aw99706.c
+@@ -389,6 +389,12 @@ static int aw99706_probe(struct i2c_client *client)
+ 		return dev_err_probe(dev, PTR_ERR(aw->regmap),
+ 				     "Failed to init regmap\n");
+ 
++	aw->hwen_gpio = devm_gpiod_get(aw->dev, "enable", GPIOD_OUT_HIGH);
++	if (IS_ERR(aw->hwen_gpio))
++		return dev_err_probe(dev, PTR_ERR(aw->hwen_gpio),
++				     "Failed to get enable gpio\n");
++	usleep_range(1000, 2000);
++
+ 	ret = aw99706_chip_id_read(aw);
+ 	if (ret != AW99706_ID)
+ 		return dev_err_probe(dev, -ENODEV,
+@@ -396,11 +402,6 @@ static int aw99706_probe(struct i2c_client *client)
+ 
+ 	aw99706_dt_parse(aw, &props);
+ 
+-	aw->hwen_gpio = devm_gpiod_get(aw->dev, "enable", GPIOD_OUT_LOW);
+-	if (IS_ERR(aw->hwen_gpio))
+-		return dev_err_probe(dev, PTR_ERR(aw->hwen_gpio),
+-				     "Failed to get enable gpio\n");
+-
+ 	ret = aw99706_hw_init(aw);
+ 	if (ret < 0)
+ 		return dev_err_probe(dev, ret,
+diff --git a/tools/testing/selftests/drivers/ntsync/ntsync.c b/tools/testing/selftests/drivers/ntsync/ntsync.c
+index 1f0dc43bb..38d8bd4a7 100644
+--- a/tools/testing/selftests/drivers/ntsync/ntsync.c
++++ b/tools/testing/selftests/drivers/ntsync/ntsync.c
+@@ -1277,7 +1277,8 @@ TEST(alert_all)
+ #define STRESS_LOOPS 10000
+ #define STRESS_THREADS 4
+ 
+-static unsigned int stress_counter;
++/* The ioctl-based mutex is invisible to the compiler. */
++static volatile unsigned int stress_counter;
+ static int stress_device, stress_start_event, stress_mutex;
+ 
+ static void *stress_thread(void *arg)

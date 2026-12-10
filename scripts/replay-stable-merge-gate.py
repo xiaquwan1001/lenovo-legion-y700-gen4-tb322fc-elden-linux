@@ -77,7 +77,8 @@ def check_file(tree, path, our_base, our_head, new_base, merged):
     return problems, len(miss_ours), len(miss_ups)
 
 
-def gate(tree, paths, our_base, our_head, new_base, merged="HEAD", verbose=True):
+def gate(tree, paths, our_base, our_head, new_base, merged="HEAD", verbose=True, allow=None):
+    allow = allow or {}
     if not paths:
         a = set(changed_files(tree, our_base, our_head))
         b = set(changed_files(tree, our_base, new_base))
@@ -87,6 +88,11 @@ def gate(tree, paths, our_base, our_head, new_base, merged="HEAD", verbose=True)
     fails = 0
     for p in paths:
         problems, mo, mu = check_file(tree, p, our_base, our_head, new_base, merged)
+        if problems and p in allow:
+            status = "allow"
+            if verbose:
+                print(f"  [{status}] {p} —— {'; '.join(problems)} ⇒ 已声明例外：{allow[p]}")
+            continue
         status = "ok" if not problems else "FAIL"
         if verbose:
             print(f"  [{status}] {p}" + (f" —— {'; '.join(problems)}" if problems else f"（我方 {mo} / 上游 {mu} 缺行=0）"))
@@ -164,6 +170,8 @@ def main():
     ap.add_argument("--new-base", default="v7.3.8-base")
     ap.add_argument("--merged", default="HEAD")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--allow", action="append", default=[], metavar="PATH=理由",
+                    help="声明例外（可重复）：缺行是**有意的**，理由必须写清（例 a6xx_catalog.c=被上游 a8xx_catalog.c 取代）")
     ap.add_argument("paths", nargs="*")
     a = ap.parse_args()
     if a.selftest:
@@ -172,8 +180,15 @@ def main():
     if not os.path.isdir(os.path.join(tree, ".git")) and not os.path.exists(os.path.join(tree, ".git")):
         print(f"ERROR: {tree} 不是 git 树", file=sys.stderr)
         return 2
-    fails = gate(tree, a.paths, a.our_base, a.our_head, a.new_base, merged=a.merged)
-    print(f"== {fails} 个文件缺行 ==" if fails else "== PASS：两侧新增行全部保留 ==")
+    allow = {}
+    for item in a.allow:
+        k, _, why = item.partition("=")
+        if not why.strip():
+            print(f"ERROR: --allow {item!r} 缺理由（写 PATH=为什么这是有意的）", file=sys.stderr)
+            return 2
+        allow[k.strip()] = why.strip()
+    fails = gate(tree, a.paths, a.our_base, a.our_head, a.new_base, merged=a.merged, allow=allow)
+    print(f"== {fails} 个文件缺行 ==" if fails else f"== PASS：两侧新增行全部保留（例外 {len(allow)} 条已声明） ==")
     return 1 if fails else 0
 
 

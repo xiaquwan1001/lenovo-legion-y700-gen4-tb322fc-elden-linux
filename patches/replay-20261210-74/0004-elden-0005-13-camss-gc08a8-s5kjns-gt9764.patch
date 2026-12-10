@@ -1,0 +1,4653 @@
+From 2155f38bb991e79dd1470b231fc4c8f65416ec7f Mon Sep 17 00:00:00 2001
+From: elden-replay <elden@localhost>
+Date: Thu, 10 Dec 2026 22:18:36 +0800
+Subject: [PATCH 04/14] =?UTF-8?q?elden=200005/13:=20camss=20=E4=B8=8E?=
+ =?UTF-8?q?=E7=9B=B8=E6=9C=BA=E4=BC=A0=E6=84=9F=E5=99=A8=EF=BC=88gc08a8/s5?=
+ =?UTF-8?q?kjns/gt9764=EF=BC=89?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+分叉拆桶第 5/13 枚（见 patches/replay-20261210/README.md）。上游：无 camss-csid-980；camss v2 在飞
+本枚只含该桶路径 21 个文件；13 枚全放后树与 b479fc4471fd 逐字节一致。
+---
+ .../bindings/media/i2c/galaxycore,gc08a8.yaml | 117 +++
+ .../bindings/media/i2c/giantec,gt9764.yaml    |  71 ++
+ .../bindings/media/i2c/samsung,s5kjns.yaml    | 120 +++
+ .../bindings/media/qcom,sm8750-camss.yaml     | 435 +++++++++
+ drivers/media/i2c/Kconfig                     |  34 +
+ drivers/media/i2c/Makefile                    |   3 +
+ drivers/media/i2c/gc08a8.c                    | 898 ++++++++++++++++++
+ drivers/media/i2c/gt9764.c                    | 254 +++++
+ drivers/media/i2c/s5kjns.c                    | 825 ++++++++++++++++
+ drivers/media/platform/qcom/camss/Makefile    |   2 +
+ .../platform/qcom/camss/camss-csid-980.c      | 468 +++++++++
+ .../media/platform/qcom/camss/camss-csid.c    |  45 +-
+ .../media/platform/qcom/camss/camss-csid.h    |   9 +-
+ .../qcom/camss/camss-csiphy-3ph-1-0.c         | 125 +++
+ .../platform/qcom/camss/camss-vfe-gen4.c      | 212 +++++
+ drivers/media/platform/qcom/camss/camss-vfe.c |  69 +-
+ drivers/media/platform/qcom/camss/camss-vfe.h |   5 +
+ .../media/platform/qcom/camss/camss-video.c   |  78 +-
+ .../media/platform/qcom/camss/camss-video.h   |   1 +
+ drivers/media/platform/qcom/camss/camss.c     | 377 ++++++++
+ drivers/media/platform/qcom/camss/camss.h     |   2 +
+ 21 files changed, 4088 insertions(+), 62 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/media/i2c/galaxycore,gc08a8.yaml
+ create mode 100644 Documentation/devicetree/bindings/media/i2c/giantec,gt9764.yaml
+ create mode 100644 Documentation/devicetree/bindings/media/i2c/samsung,s5kjns.yaml
+ create mode 100644 Documentation/devicetree/bindings/media/qcom,sm8750-camss.yaml
+ create mode 100644 drivers/media/i2c/gc08a8.c
+ create mode 100644 drivers/media/i2c/gt9764.c
+ create mode 100644 drivers/media/i2c/s5kjns.c
+ create mode 100644 drivers/media/platform/qcom/camss/camss-csid-980.c
+ create mode 100644 drivers/media/platform/qcom/camss/camss-vfe-gen4.c
+
+diff --git a/Documentation/devicetree/bindings/media/i2c/galaxycore,gc08a8.yaml b/Documentation/devicetree/bindings/media/i2c/galaxycore,gc08a8.yaml
+new file mode 100644
+index 000000000..3ddcc1600
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/i2c/galaxycore,gc08a8.yaml
+@@ -0,0 +1,117 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++# Copyright (c) 2023 MediaTek Inc.
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/i2c/galaxycore,gc08a8.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: GalaxyCore gc08a8 1/4" 8M Pixel MIPI CSI-2 sensor
++
++maintainers:
++  - Elden Mainline Agent <elden-mainline@localhost>
++
++description:
++  The gc08a8 is a raw image sensor with an MIPI CSI-2 image data
++  interface and CCI (I2C compatible) control bus. The output format
++  is raw Bayer.
++
++allOf:
++  - $ref: /schemas/media/video-interface-devices.yaml#
++
++properties:
++  compatible:
++    const: galaxycore,gc08a8
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++    description: 19.2 MHz input clock.
++
++  dovdd-supply: true
++
++  avdd-supply: true
++
++  dvdd-supply: true
++
++  power-domains:
++    maxItems: 1
++
++  reset-gpios:
++    description: Reference to the GPIO connected to the RESETB pin.
++    maxItems: 1
++
++  port:
++    $ref: /schemas/graph.yaml#/$defs/port-base
++    additionalProperties: false
++    description:
++      Output port node, single endpoint describing the CSI-2 transmitter.
++
++    properties:
++      endpoint:
++        $ref: /schemas/media/video-interfaces.yaml#
++        unevaluatedProperties: false
++
++        properties:
++          data-lanes:
++            items:
++              - const: 1
++              - const: 2
++              - const: 3
++              - const: 4
++
++          link-frequencies:
++            items:
++              - const: 336000000
++
++        required:
++          - data-lanes
++          - link-frequencies
++
++    required:
++      - endpoint
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - dovdd-supply
++  - avdd-supply
++  - dvdd-supply
++  - reset-gpios
++  - port
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        sensor@31 {
++            compatible = "galaxycore,gc08a8";
++            reg = <0x31>;
++
++            clocks = <&gc08a8_clk>;
++
++            reset-gpios = <&pio 19 GPIO_ACTIVE_LOW>;
++
++            avdd-supply = <&gc08a8_avdd>;
++            dovdd-supply = <&gc08a8_dovdd>;
++            dvdd-supply = <&gc08a8_dvdd>;
++
++            port {
++                sensor_out: endpoint {
++                    data-lanes = <1 2 3 4>;
++                    link-frequencies = /bits/ 64 <336000000>;
++                    remote-endpoint = <&seninf_csi_port_0_in>;
++                };
++            };
++        };
++    };
++
++...
+diff --git a/Documentation/devicetree/bindings/media/i2c/giantec,gt9764.yaml b/Documentation/devicetree/bindings/media/i2c/giantec,gt9764.yaml
+new file mode 100644
+index 000000000..7c5cc66e3
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/i2c/giantec,gt9764.yaml
+@@ -0,0 +1,71 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/i2c/giantec,gt9764.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Giantec GT9764 camera lens actuator
++
++maintainers:
++  - Elden Mainline Agent <elden-mainline@localhost>
++
++description:
++  I2C-controlled lens actuator with a 10-bit position DAC and advanced actuator
++  control (AAC). AAC parameters depend on the lens module's mechanical response.
++
++properties:
++  compatible:
++    const: giantec,gt9764
++
++  reg:
++    maxItems: 1
++
++  vddio-supply:
++    description: Digital I/O supply.
++
++  vdd-supply:
++    description: Actuator supply, independently switched for the lens.
++
++  giantec,aac-mode:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    maximum: 255
++    description: Module-specified AAC mode configuration (register 0x06).
++
++  giantec,aac-timing:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    maximum: 255
++    description: Module-specified AAC timing configuration (register 0x07).
++
++  settling-time-us:
++    minimum: 1
++    description:
++      Minimum interval after programming a lens position before issuing
++      another position command, based on the lens module's damping response.
++
++required:
++  - compatible
++  - reg
++  - vddio-supply
++  - vdd-supply
++  - giantec,aac-mode
++  - giantec,aac-timing
++  - settling-time-us
++
++additionalProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        lens@c {
++            compatible = "giantec,gt9764";
++            reg = <0x0c>;
++            vddio-supply = <&camera_io>;
++            vdd-supply = <&camera_af>;
++            giantec,aac-mode = <0x40>;
++            giantec,aac-timing = <0x7c>;
++            settling-time-us = <7000>;
++        };
++    };
+diff --git a/Documentation/devicetree/bindings/media/i2c/samsung,s5kjns.yaml b/Documentation/devicetree/bindings/media/i2c/samsung,s5kjns.yaml
+new file mode 100644
+index 000000000..e80f425c7
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/i2c/samsung,s5kjns.yaml
+@@ -0,0 +1,120 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/i2c/samsung,s5kjns.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Samsung S5KJNS image sensor
++
++maintainers:
++  - Elden Mainline Agent <elden-mainline@localhost>
++
++description:
++  The s5kjns is a raw image sensor with an MIPI CSI-2 image data
++  interface and CCI (I2C compatible) control bus. The output format
++  is raw Bayer.
++
++allOf:
++  - $ref: /schemas/media/video-interface-devices.yaml#
++
++properties:
++  compatible:
++    const: samsung,s5kjns
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++    description: 19.2 MHz input clock.
++
++  dovdd-supply: true
++
++  avdd-supply: true
++
++  dvdd-supply: true
++
++  lens-focus: true
++
++  flash-leds: true
++
++  power-domains:
++    maxItems: 1
++
++  reset-gpios:
++    description: Reference to the GPIO connected to the RESETB pin.
++    maxItems: 1
++
++  port:
++    $ref: /schemas/graph.yaml#/$defs/port-base
++    additionalProperties: false
++    description:
++      Output port node, single endpoint describing the CSI-2 transmitter.
++
++    properties:
++      endpoint:
++        $ref: /schemas/media/video-interfaces.yaml#
++        unevaluatedProperties: false
++
++        properties:
++          data-lanes:
++            items:
++              - const: 1
++              - const: 2
++              - const: 3
++              - const: 4
++
++          link-frequencies:
++            items:
++              - const: 672000000
++
++        required:
++          - data-lanes
++          - link-frequencies
++
++    required:
++      - endpoint
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - dovdd-supply
++  - avdd-supply
++  - dvdd-supply
++  - reset-gpios
++  - port
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        sensor@56 {
++            compatible = "samsung,s5kjns";
++            reg = <0x56>;
++
++            clocks = <&s5kjns_clk>;
++
++            reset-gpios = <&pio 19 GPIO_ACTIVE_LOW>;
++
++            avdd-supply = <&s5kjns_avdd>;
++            dovdd-supply = <&s5kjns_dovdd>;
++            dvdd-supply = <&s5kjns_dvdd>;
++
++            port {
++                sensor_out: endpoint {
++                    data-lanes = <1 2 3 4>;
++                    link-frequencies = /bits/ 64 <672000000>;
++                    remote-endpoint = <&seninf_csi_port_0_in>;
++                };
++            };
++        };
++    };
++
++...
+diff --git a/Documentation/devicetree/bindings/media/qcom,sm8750-camss.yaml b/Documentation/devicetree/bindings/media/qcom,sm8750-camss.yaml
+new file mode 100644
+index 000000000..e0e0722a8
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/qcom,sm8750-camss.yaml
+@@ -0,0 +1,435 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/qcom,sm8750-camss.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm SM8750 Camera Subsystem (CAMSS)
++
++maintainers:
++  - Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
++
++description:
++  The CAMSS IP is a CSI decoder and ISP present on Qualcomm platforms.
++
++properties:
++  compatible:
++    const: qcom,sm8750-camss
++
++  dma-coherent: true
++
++  reg:
++    maxItems: 19
++
++  reg-names:
++    items:
++      - const: csid0
++      - const: csid1
++      - const: csid2
++      - const: csid_lite0
++      - const: csid_lite1
++      - const: csiphy0
++      - const: csiphy1
++      - const: csiphy2
++      - const: csiphy3
++      - const: csiphy4
++      - const: csiphy5
++      - const: csitpg0
++      - const: csitpg1
++      - const: csitpg2
++      - const: vfe0
++      - const: vfe1
++      - const: vfe2
++      - const: vfe_lite0
++      - const: vfe_lite1
++
++  clocks:
++    maxItems: 35
++
++  clock-names:
++    items:
++      - const: camnoc_nrt_axi
++      - const: camnoc_rt_axi
++      - const: cpas_ahb
++      - const: cpas_fast_ahb
++      - const: cpas_vfe0
++      - const: cpas_vfe1
++      - const: cpas_vfe2
++      - const: cpas_vfe_lite
++      - const: csid
++      - const: csid_csiphy_rx
++      - const: csiphy0
++      - const: csiphy0_timer
++      - const: csiphy1
++      - const: csiphy1_timer
++      - const: csiphy2
++      - const: csiphy2_timer
++      - const: csiphy3
++      - const: csiphy3_timer
++      - const: csiphy4
++      - const: csiphy4_timer
++      - const: csiphy5
++      - const: csiphy5_timer
++      - const: gcc_axi_hf
++      - const: gcc_axi_sf
++      - const: vfe0
++      - const: vfe0_fast_ahb
++      - const: vfe1
++      - const: vfe1_fast_ahb
++      - const: vfe2
++      - const: vfe2_fast_ahb
++      - const: vfe_lite
++      - const: vfe_lite_ahb
++      - const: vfe_lite_cphy_rx
++      - const: vfe_lite_csid
++      - const: qdss_debug_xo
++
++  interrupts:
++    maxItems: 16
++
++  interrupt-names:
++    items:
++      - const: csid0
++      - const: csid1
++      - const: csid2
++      - const: csid_lite0
++      - const: csid_lite1
++      - const: csiphy0
++      - const: csiphy1
++      - const: csiphy2
++      - const: csiphy3
++      - const: csiphy4
++      - const: csiphy5
++      - const: vfe0
++      - const: vfe1
++      - const: vfe2
++      - const: vfe_lite0
++      - const: vfe_lite1
++
++  interconnects:
++    maxItems: 4
++
++  interconnect-names:
++    items:
++      - const: ahb
++      - const: hf_mnoc
++      - const: sf_mnoc
++      - const: sf_icp_mnoc
++
++  iommus:
++    maxItems: 1
++
++  power-domains:
++    items:
++      - description:
++          IFE0 GDSC - Global Distributed Switch Controller for IFE0.
++      - description:
++          IFE1 GDSC - Global Distributed Switch Controller for IFE1.
++      - description:
++          IFE2 GDSC - Global Distributed Switch Controller for IFE2.
++      - description:
++          Titan GDSC - Global Distributed Switch Controller for the entire camss.
++
++  power-domain-names:
++    items:
++      - const: ife0
++      - const: ife1
++      - const: ife2
++      - const: top
++
++  vdd-csiphy0-0p9-supply:
++    description:
++      Phandle to a 0.9V regulator supply to CSIPHY0 core block.
++
++  vdd-csiphy0-1p2-supply:
++    description:
++      Phandle to a 1.2V regulator supply to CSIPHY0 pll block.
++
++  vdd-csiphy1-0p9-supply:
++    description:
++      Phandle to a 0.9V regulator supply to CSIPHY1 core block.
++
++  vdd-csiphy1-1p2-supply:
++    description:
++      Phandle to a 1.2V regulator supply to CSIPHY1 pll block.
++
++  vdd-csiphy2-0p9-supply:
++    description:
++      Phandle to a 0.9V regulator supply to CSIPHY2 core block.
++
++  vdd-csiphy2-1p2-supply:
++    description:
++      Phandle to a 1.2V regulator supply to CSIPHY2 pll block.
++
++  vdd-csiphy3-0p9-supply:
++    description:
++      Phandle to a 0.9V regulator supply to CSIPHY3 core block.
++
++  vdd-csiphy3-1p2-supply:
++    description:
++      Phandle to a 1.2V regulator supply to CSIPHY3 pll block.
++
++  vdd-csiphy4-0p9-supply:
++    description:
++      Phandle to a 0.9V regulator supply to CSIPHY4 core block.
++
++  vdd-csiphy4-1p2-supply:
++    description:
++      Phandle to a 1.2V regulator supply to CSIPHY4 pll block.
++
++  vdd-csiphy5-0p9-supply:
++    description:
++      Phandle to a 0.9V regulator supply to CSIPHY5 core block.
++
++  vdd-csiphy5-1p2-supply:
++    description:
++      Phandle to a 1.2V regulator supply to CSIPHY5 pll block.
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    description:
++      CSI input ports.
++
++    patternProperties:
++      "^port@[0-5]$":
++        $ref: /schemas/graph.yaml#/$defs/port-base
++        unevaluatedProperties: false
++        description:
++          Input ports for receiving CSI data on CSIPHY 0-5.
++
++        properties:
++          endpoint:
++            $ref: video-interfaces.yaml#
++            unevaluatedProperties: false
++
++            properties:
++              data-lanes:
++                minItems: 1
++                maxItems: 4
++
++              bus-type:
++                enum:
++                  - 1 # MEDIA_BUS_TYPE_CSI2_CPHY
++                  - 4 # MEDIA_BUS_TYPE_CSI2_DPHY
++
++            required:
++              - data-lanes
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - clocks
++  - clock-names
++  - interrupts
++  - interrupt-names
++  - interconnects
++  - interconnect-names
++  - iommus
++  - power-domains
++  - power-domain-names
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/qcom,sm8750-gcc.h>
++    #include <dt-bindings/clock/qcom,sm8750-camcc.h>
++    #include <dt-bindings/interconnect/qcom,icc.h>
++    #include <dt-bindings/interconnect/qcom,sm8750-rpmh.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/power/qcom-rpmpd.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        isp@ad27000 {
++            compatible = "qcom,sm8750-camss";
++
++            reg = <0x0 0x0ad27000 0x0 0x2b00>,
++                  <0x0 0x0ad2a000 0x0 0x2b00>,
++                  <0x0 0x0ad2d000 0x0 0x2b00>,
++                  <0x0 0x0ad6d000 0x0 0xa00>,
++                  <0x0 0x0ad72000 0x0 0xa00>,
++                  <0x0 0x0ada9000 0x0 0x2000>,
++                  <0x0 0x0adab000 0x0 0x2000>,
++                  <0x0 0x0adad000 0x0 0x2000>,
++                  <0x0 0x0adaf000 0x0 0x2000>,
++                  <0x0 0x0adb1000 0x0 0x2000>,
++                  <0x0 0x0adb3000 0x0 0x2000>,
++                  <0x0 0x0ad8b000 0x0 0x400>,
++                  <0x0 0x0ad8c000 0x0 0x400>,
++                  <0x0 0x0ad8d000 0x0 0x400>,
++                  <0x0 0x0ac86000 0x0 0x10000>,
++                  <0x0 0x0ac96000 0x0 0x10000>,
++                  <0x0 0x0aca6000 0x0 0x10000>,
++                  <0x0 0x0ad6e000 0x0 0x3000>,
++                  <0x0 0x0ad73000 0x0 0x3000>;
++            reg-names = "csid0",
++                        "csid1",
++                        "csid2",
++                        "csid_lite0",
++                        "csid_lite1",
++                        "csiphy0",
++                        "csiphy1",
++                        "csiphy2",
++                        "csiphy3",
++                        "csiphy4",
++                        "csiphy5",
++                        "csitpg0",
++                        "csitpg1",
++                        "csitpg2",
++                        "vfe0",
++                        "vfe1",
++                        "vfe2",
++                        "vfe_lite0",
++                        "vfe_lite1";
++
++            clocks = <&camcc CAM_CC_CAMNOC_NRT_AXI_CLK>,
++                     <&camcc CAM_CC_CAMNOC_RT_AXI_CLK>,
++                     <&camcc CAM_CC_CAM_TOP_AHB_CLK>,
++                     <&camcc CAM_CC_CAM_TOP_FAST_AHB_CLK>,
++                     <&camcc CAM_CC_CAMNOC_RT_TFE_0_MAIN_CLK>,
++                     <&camcc CAM_CC_CAMNOC_RT_TFE_1_MAIN_CLK>,
++                     <&camcc CAM_CC_CAMNOC_RT_TFE_2_MAIN_CLK>,
++                     <&camcc CAM_CC_CAMNOC_RT_IFE_LITE_CLK>,
++                     <&camcc CAM_CC_CSID_CLK>,
++                     <&camcc CAM_CC_CSID_CSIPHY_RX_CLK>,
++                     <&camcc CAM_CC_CSIPHY0_CLK>,
++                     <&camcc CAM_CC_CSI0PHYTIMER_CLK>,
++                     <&camcc CAM_CC_CSIPHY1_CLK>,
++                     <&camcc CAM_CC_CSI1PHYTIMER_CLK>,
++                     <&camcc CAM_CC_CSIPHY2_CLK>,
++                     <&camcc CAM_CC_CSI2PHYTIMER_CLK>,
++                     <&camcc CAM_CC_CSIPHY3_CLK>,
++                     <&camcc CAM_CC_CSI3PHYTIMER_CLK>,
++                     <&camcc CAM_CC_CSIPHY4_CLK>,
++                     <&camcc CAM_CC_CSI4PHYTIMER_CLK>,
++                     <&camcc CAM_CC_CSIPHY5_CLK>,
++                     <&camcc CAM_CC_CSI5PHYTIMER_CLK>,
++                     <&gcc GCC_CAMERA_HF_AXI_CLK>,
++                     <&gcc GCC_CAMERA_SF_AXI_CLK>,
++                     <&camcc CAM_CC_TFE_0_MAIN_CLK>,
++                     <&camcc CAM_CC_TFE_0_MAIN_FAST_AHB_CLK>,
++                     <&camcc CAM_CC_TFE_1_MAIN_CLK>,
++                     <&camcc CAM_CC_TFE_1_MAIN_FAST_AHB_CLK>,
++                     <&camcc CAM_CC_TFE_2_MAIN_CLK>,
++                     <&camcc CAM_CC_TFE_2_MAIN_FAST_AHB_CLK>,
++                     <&camcc CAM_CC_IFE_LITE_CLK>,
++                     <&camcc CAM_CC_IFE_LITE_AHB_CLK>,
++                     <&camcc CAM_CC_IFE_LITE_CPHY_RX_CLK>,
++                     <&camcc CAM_CC_IFE_LITE_CSID_CLK>,
++                     <&camcc CAM_CC_QDSS_DEBUG_XO_CLK>;
++            clock-names = "camnoc_nrt_axi",
++                          "camnoc_rt_axi",
++                          "cpas_ahb",
++                          "cpas_fast_ahb",
++                          "cpas_vfe0",
++                          "cpas_vfe1",
++                          "cpas_vfe2",
++                          "cpas_vfe_lite",
++                          "csid",
++                          "csid_csiphy_rx",
++                          "csiphy0",
++                          "csiphy0_timer",
++                          "csiphy1",
++                          "csiphy1_timer",
++                          "csiphy2",
++                          "csiphy2_timer",
++                          "csiphy3",
++                          "csiphy3_timer",
++                          "csiphy4",
++                          "csiphy4_timer",
++                          "csiphy5",
++                          "csiphy5_timer",
++                          "gcc_axi_hf",
++                          "gcc_axi_sf",
++                          "vfe0",
++                          "vfe0_fast_ahb",
++                          "vfe1",
++                          "vfe1_fast_ahb",
++                          "vfe2",
++                          "vfe2_fast_ahb",
++                          "vfe_lite",
++                          "vfe_lite_ahb",
++                          "vfe_lite_cphy_rx",
++                          "vfe_lite_csid",
++                          "qdss_debug_xo";
++
++            interrupts = <GIC_SPI 601 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 603 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 431 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 605 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 376 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 477 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 478 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 479 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 448 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 122 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 89 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 433 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 436 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 457 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 606 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 377 IRQ_TYPE_EDGE_RISING>;
++            interrupt-names = "csid0",
++                              "csid1",
++                              "csid2",
++                              "csid_lite0",
++                              "csid_lite1",
++                              "csiphy0",
++                              "csiphy1",
++                              "csiphy2",
++                              "csiphy3",
++                              "csiphy4",
++                              "csiphy5",
++                              "vfe0",
++                              "vfe1",
++                              "vfe2",
++                              "vfe_lite0",
++                              "vfe_lite1";
++
++            interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++                             &config_noc SLAVE_CAMERA_CFG QCOM_ICC_TAG_ACTIVE_ONLY>,
++                            <&mmss_noc MASTER_CAMNOC_HF QCOM_ICC_TAG_ALWAYS
++                             &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
++                            <&mmss_noc MASTER_CAMNOC_SF QCOM_ICC_TAG_ALWAYS
++                             &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
++                            <&mmss_noc MASTER_CAMNOC_NRT_ICP_SF QCOM_ICC_TAG_ALWAYS
++                             &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++            interconnect-names = "ahb",
++                                 "hf_mnoc",
++                                 "sf_mnoc",
++                                 "sf_icp_mnoc";
++
++            iommus = <&apps_smmu 0x1c00 0x00>;
++
++            power-domains = <&camcc CAM_CC_TFE_0_GDSC>,
++                            <&camcc CAM_CC_TFE_1_GDSC>,
++                            <&camcc CAM_CC_TFE_2_GDSC>,
++                            <&camcc CAM_CC_TITAN_TOP_GDSC>;
++            power-domain-names = "ife0",
++                                 "ife1",
++                                 "ife2",
++                                 "top";
++
++            vdd-csiphy0-0p9-supply = <&vreg_0p9_supply>;
++            vdd-csiphy0-1p2-supply = <&vreg_1p2_supply>;
++
++            ports {
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                port@0 {
++                    reg = <0>;
++
++                    csiphy_ep0: endpoint {
++                        data-lanes = <0 1>;
++                        remote-endpoint = <&sensor_ep>;
++                    };
++                };
++            };
++        };
++    };
+diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
+index 11c302525..be4e44a4a 100644
+--- a/drivers/media/i2c/Kconfig
++++ b/drivers/media/i2c/Kconfig
+@@ -90,6 +90,18 @@ config VIDEO_GC05A2
+ 	  To compile this driver as a module, choose M here: the
+ 	  module will be called gc05a2.
+ 
++config VIDEO_GC08A8
++	tristate "GalaxyCore GC08A8 sensor support"
++	depends on I2C && VIDEO_DEV
++	select V4L2_CCI_I2C
++	select V4L2_FWNODE
++	help
++	  Support the GalaxyCore GC08A8 image sensor with a 19.2 MHz clock
++	  and four-lane MIPI CSI-2 output at 3264x2448.
++
++	  To compile this driver as a module, choose M here: the
++	  module will be called gc08a8.
++
+ config VIDEO_GC08A3
+ 	tristate "GalaxyCore gc08a3 sensor support"
+ 	select V4L2_CCI_I2C
+@@ -858,6 +870,18 @@ config VIDEO_S5K6A3
+ 	  This is a V4L2 sensor driver for Samsung S5K6A3 raw
+ 	  camera sensor.
+ 
++config VIDEO_S5KJNS
++	tristate "Samsung S5KJNS sensor support"
++	depends on I2C && VIDEO_DEV
++	select V4L2_CCI_I2C
++	select V4L2_FWNODE
++	help
++	  Support the Samsung S5KJNS image sensor with a 19.2 MHz clock
++	  and four-lane MIPI CSI-2 output at 4080x3072.
++
++	  To compile this driver as a module, choose M here: the
++	  module will be called s5kjns.
++
+ config VIDEO_S5KJN1
+ 	tristate "Samsung S5KJN1 sensor support"
+ 	select V4L2_CCI_I2C
+@@ -994,6 +1018,16 @@ config VIDEO_DW9768
+ 	  capability. This is designed for linear control of
+ 	  voice coil motors, controlled via I2C serial interface.
+ 
++config VIDEO_GT9764
++	tristate "Giantec GT9764 lens actuator support"
++	depends on PM
++	help
++	  This is a driver for the Giantec GT9764 camera lens actuator,
++	  controlled over I2C.
++
++	  To compile this driver as a module, choose M here: the
++	  module will be called gt9764.
++
+ config VIDEO_DW9807_VCM
+ 	tristate "DW9807 lens voice coil support"
+ 	help
+diff --git a/drivers/media/i2c/Makefile b/drivers/media/i2c/Makefile
+index 59e31af45..a4eedfdfb 100644
+--- a/drivers/media/i2c/Makefile
++++ b/drivers/media/i2c/Makefile
+@@ -41,7 +41,9 @@ obj-$(CONFIG_VIDEO_GC0308) += gc0308.o
+ obj-$(CONFIG_VIDEO_GC0310) += gc0310.o
+ obj-$(CONFIG_VIDEO_GC05A2) += gc05a2.o
+ obj-$(CONFIG_VIDEO_GC08A3) += gc08a3.o
++obj-$(CONFIG_VIDEO_GC08A8) += gc08a8.o
+ obj-$(CONFIG_VIDEO_GC2145) += gc2145.o
++obj-$(CONFIG_VIDEO_GT9764) += gt9764.o
+ obj-$(CONFIG_VIDEO_HI556) += hi556.o
+ obj-$(CONFIG_VIDEO_HI846) += hi846.o
+ obj-$(CONFIG_VIDEO_HI847) += hi847.o
+@@ -138,6 +140,7 @@ obj-$(CONFIG_VIDEO_S5K5BAF) += s5k5baf.o
+ obj-$(CONFIG_VIDEO_S5K6A3) += s5k6a3.o
+ obj-$(CONFIG_VIDEO_S5KJN1) += s5kjn1.o
+ obj-$(CONFIG_VIDEO_S5KJN5) += s5kjn5.o
++obj-$(CONFIG_VIDEO_S5KJNS) += s5kjns.o
+ obj-$(CONFIG_VIDEO_SAA6588) += saa6588.o
+ obj-$(CONFIG_VIDEO_SAA6752HS) += saa6752hs.o
+ obj-$(CONFIG_VIDEO_SAA7110) += saa7110.o
+diff --git a/drivers/media/i2c/gc08a8.c b/drivers/media/i2c/gc08a8.c
+new file mode 100644
+index 000000000..86c81428d
+--- /dev/null
++++ b/drivers/media/i2c/gc08a8.c
+@@ -0,0 +1,898 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* GalaxyCore GC08A8, 19.2 MHz input, four-lane RAW10. */
++
++#include <linux/clk.h>
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
++#include <linux/i2c.h>
++#include <linux/module.h>
++#include <linux/pm_runtime.h>
++#include <linux/regulator/consumer.h>
++
++#include <media/v4l2-cci.h>
++#include <media/v4l2-ctrls.h>
++#include <media/v4l2-fwnode.h>
++#include <media/v4l2-subdev.h>
++
++#define GC08A8_WIDTH 3264
++#define GC08A8_HEIGHT 2448
++#define GC08A8_HTS 3652
++#define GC08A8_VTS 2548
++#define GC08A8_EXPOSURE_MAX (GC08A8_VTS - 16)
++#define GC08A8_CODE MEDIA_BUS_FMT_SRGGB10_1X10
++#define GC08A8_PIXEL_RATE 281600000
++
++static const s64 gc08a8_link_freq[] = { 336000000 };
++static const char * const gc08a8_supply_names[] = { "dovdd", "dvdd", "avdd" };
++
++struct gc08a8 {
++	struct v4l2_subdev sd;
++	struct media_pad pad;
++	struct v4l2_ctrl_handler ctrls;
++	struct regmap *regmap;
++	struct clk *xclk;
++	struct gpio_desc *reset;
++	struct regulator_bulk_data supplies[ARRAY_SIZE(gc08a8_supply_names)];
++	bool streaming;
++};
++
++static struct gc08a8 *to_gc08a8(struct v4l2_subdev *sd)
++{
++	return container_of(sd, struct gc08a8, sd);
++}
++
++static const struct cci_reg_sequence gc08a8_init_regs[] = {
++	{ CCI_REG8(0x031c), 0x60 },
++	{ CCI_REG8(0x0337), 0x03 },
++	{ CCI_REG8(0x0335), 0x51 },
++	{ CCI_REG8(0x0336), 0x69 },
++	{ CCI_REG8(0x0383), 0xbb },
++	{ CCI_REG8(0x031a), 0x00 },
++	{ CCI_REG8(0x0321), 0x10 },
++	{ CCI_REG8(0x0327), 0x03 },
++	{ CCI_REG8(0x0325), 0x40 },
++	{ CCI_REG8(0x0326), 0x2c },
++	{ CCI_REG8(0x0314), 0x11 },
++	{ CCI_REG8(0x0315), 0xd6 },
++	{ CCI_REG8(0x0316), 0x01 },
++	{ CCI_REG8(0x0334), 0x40 },
++	{ CCI_REG8(0x0324), 0x42 },
++	{ CCI_REG8(0x031c), 0x00 },
++	{ CCI_REG8(0x031c), 0x9f },
++	{ CCI_REG8(0x039a), 0x43 },
++	{ CCI_REG8(0x0084), 0x30 },
++	{ CCI_REG8(0x02b3), 0x08 },
++	{ CCI_REG8(0x0057), 0x0c },
++	{ CCI_REG8(0x05c3), 0x50 },
++	{ CCI_REG8(0x0311), 0x90 },
++	{ CCI_REG8(0x05a0), 0x02 },
++	{ CCI_REG8(0x0074), 0x0a },
++	{ CCI_REG8(0x0059), 0x11 },
++	{ CCI_REG8(0x0070), 0x05 },
++	{ CCI_REG8(0x0101), 0x00 },
++	{ CCI_REG8(0x0344), 0x00 },
++	{ CCI_REG8(0x0345), 0x06 },
++	{ CCI_REG8(0x0346), 0x00 },
++	{ CCI_REG8(0x0347), 0x04 },
++	{ CCI_REG8(0x0348), 0x0c },
++	{ CCI_REG8(0x0349), 0xd0 },
++	{ CCI_REG8(0x034a), 0x09 },
++	{ CCI_REG8(0x034b), 0x9c },
++	{ CCI_REG8(0x0202), 0x09 },
++	{ CCI_REG8(0x0203), 0x08 },
++	{ CCI_REG8(0x0340), 0x09 },
++	{ CCI_REG8(0x0341), 0xf4 },
++	{ CCI_REG8(0x0342), 0x07 },
++	{ CCI_REG8(0x0343), 0x22 },
++	{ CCI_REG8(0x0219), 0x05 },
++	{ CCI_REG8(0x0226), 0x00 },
++	{ CCI_REG8(0x0227), 0x28 },
++	{ CCI_REG8(0x0e0a), 0x00 },
++	{ CCI_REG8(0x0e0b), 0x00 },
++	{ CCI_REG8(0x0e24), 0x04 },
++	{ CCI_REG8(0x0e25), 0x04 },
++	{ CCI_REG8(0x0e26), 0x00 },
++	{ CCI_REG8(0x0e27), 0x10 },
++	{ CCI_REG8(0x0e01), 0x74 },
++	{ CCI_REG8(0x0e03), 0x47 },
++	{ CCI_REG8(0x0e04), 0x33 },
++	{ CCI_REG8(0x0e05), 0x44 },
++	{ CCI_REG8(0x0e06), 0x44 },
++	{ CCI_REG8(0x0e0c), 0x1e },
++	{ CCI_REG8(0x0e17), 0x3a },
++	{ CCI_REG8(0x0e18), 0x3c },
++	{ CCI_REG8(0x0e19), 0x40 },
++	{ CCI_REG8(0x0e1a), 0x42 },
++	{ CCI_REG8(0x0e28), 0x21 },
++	{ CCI_REG8(0x0e2b), 0x68 },
++	{ CCI_REG8(0x0e2c), 0x0d },
++	{ CCI_REG8(0x0e2d), 0x08 },
++	{ CCI_REG8(0x0e34), 0xf4 },
++	{ CCI_REG8(0x0e35), 0x44 },
++	{ CCI_REG8(0x0e36), 0x07 },
++	{ CCI_REG8(0x0e38), 0x39 },
++	{ CCI_REG8(0x0210), 0x13 },
++	{ CCI_REG8(0x0218), 0x00 },
++	{ CCI_REG8(0x0241), 0x88 },
++	{ CCI_REG8(0x0e32), 0x00 },
++	{ CCI_REG8(0x0e33), 0x18 },
++	{ CCI_REG8(0x0e42), 0x03 },
++	{ CCI_REG8(0x0e43), 0x80 },
++	{ CCI_REG8(0x0e44), 0x04 },
++	{ CCI_REG8(0x0e45), 0x00 },
++	{ CCI_REG8(0x0e4f), 0x04 },
++	{ CCI_REG8(0x057a), 0x20 },
++	{ CCI_REG8(0x0381), 0x7c },
++	{ CCI_REG8(0x0382), 0x9b },
++	{ CCI_REG8(0x0384), 0xfb },
++	{ CCI_REG8(0x0389), 0x38 },
++	{ CCI_REG8(0x038a), 0x03 },
++	{ CCI_REG8(0x0390), 0x6a },
++	{ CCI_REG8(0x0391), 0x0f },
++	{ CCI_REG8(0x0392), 0x60 },
++	{ CCI_REG8(0x0393), 0xc1 },
++	{ CCI_REG8(0x0396), 0x3f },
++	{ CCI_REG8(0x0398), 0x22 },
++	{ CCI_REG8(0x031c), 0x80 },
++	{ CCI_REG8(0x03fe), 0x10 },
++	{ CCI_REG8(0x03fe), 0x00 },
++	{ CCI_REG8(0x031c), 0x9f },
++	{ CCI_REG8(0x03fe), 0x00 },
++	{ CCI_REG8(0x03fe), 0x00 },
++	{ CCI_REG8(0x03fe), 0x00 },
++	{ CCI_REG8(0x03fe), 0x00 },
++	{ CCI_REG8(0x031c), 0x80 },
++	{ CCI_REG8(0x03fe), 0x10 },
++	{ CCI_REG8(0x03fe), 0x00 },
++	{ CCI_REG8(0x031c), 0x9f },
++	{ CCI_REG8(0x0360), 0x01 },
++	{ CCI_REG8(0x0360), 0x00 },
++	{ CCI_REG8(0x0316), 0x09 },
++	{ CCI_REG8(0x0a67), 0x80 },
++	{ CCI_REG8(0x0313), 0x00 },
++	{ CCI_REG8(0x0a53), 0x0e },
++	{ CCI_REG8(0x0a65), 0x17 },
++	{ CCI_REG8(0x0a68), 0xa1 },
++	{ CCI_REG8(0x0a58), 0x00 },
++	{ CCI_REG8(0x0ace), 0x0c },
++	{ CCI_REG8(0x00a4), 0x00 },
++	{ CCI_REG8(0x00a5), 0x01 },
++	{ CCI_REG8(0x00a7), 0x09 },
++	{ CCI_REG8(0x00a8), 0x9c },
++	{ CCI_REG8(0x00a9), 0x0c },
++	{ CCI_REG8(0x00aa), 0xd0 },
++	{ CCI_REG8(0x0a8a), 0x00 },
++	{ CCI_REG8(0x0a8b), 0xe0 },
++	{ CCI_REG8(0x0a8c), 0x13 },
++	{ CCI_REG8(0x0a8d), 0xe8 },
++	{ CCI_REG8(0x0a90), 0x0a },
++	{ CCI_REG8(0x0a91), 0x10 },
++	{ CCI_REG8(0x0a92), 0xf8 },
++	{ CCI_REG8(0x0a71), 0xf2 },
++	{ CCI_REG8(0x0a72), 0x12 },
++	{ CCI_REG8(0x0a73), 0x64 },
++	{ CCI_REG8(0x0a75), 0x41 },
++	{ CCI_REG8(0x0a70), 0x07 },
++	{ CCI_REG8(0x0313), 0x80 },
++	{ CCI_REG8(0x00a0), 0x01 },
++	{ CCI_REG8(0x0080), 0xd2 },
++	{ CCI_REG8(0x0081), 0x3f },
++	{ CCI_REG8(0x0087), 0x51 },
++	{ CCI_REG8(0x0089), 0x03 },
++	{ CCI_REG8(0x009b), 0x40 },
++	{ CCI_REG8(0x0096), 0x81 },
++	{ CCI_REG8(0x0097), 0x08 },
++	{ CCI_REG8(0x05a0), 0x82 },
++	{ CCI_REG8(0x05ac), 0x00 },
++	{ CCI_REG8(0x05ad), 0x01 },
++	{ CCI_REG8(0x05ae), 0x00 },
++	{ CCI_REG8(0x0800), 0x0a },
++	{ CCI_REG8(0x0801), 0x14 },
++	{ CCI_REG8(0x0802), 0x28 },
++	{ CCI_REG8(0x0803), 0x34 },
++	{ CCI_REG8(0x0804), 0x0e },
++	{ CCI_REG8(0x0805), 0x33 },
++	{ CCI_REG8(0x0806), 0x03 },
++	{ CCI_REG8(0x0807), 0x8a },
++	{ CCI_REG8(0x0808), 0x3e },
++	{ CCI_REG8(0x0809), 0x00 },
++	{ CCI_REG8(0x080a), 0x28 },
++	{ CCI_REG8(0x080b), 0x03 },
++	{ CCI_REG8(0x080c), 0x1d },
++	{ CCI_REG8(0x080d), 0x03 },
++	{ CCI_REG8(0x080e), 0x16 },
++	{ CCI_REG8(0x080f), 0x03 },
++	{ CCI_REG8(0x0810), 0x10 },
++	{ CCI_REG8(0x0811), 0x03 },
++	{ CCI_REG8(0x0812), 0x00 },
++	{ CCI_REG8(0x0813), 0x00 },
++	{ CCI_REG8(0x0814), 0x01 },
++	{ CCI_REG8(0x0815), 0x00 },
++	{ CCI_REG8(0x0816), 0x01 },
++	{ CCI_REG8(0x0817), 0x00 },
++	{ CCI_REG8(0x0818), 0x00 },
++	{ CCI_REG8(0x0819), 0x0a },
++	{ CCI_REG8(0x081a), 0x01 },
++	{ CCI_REG8(0x081b), 0x6c },
++	{ CCI_REG8(0x081c), 0x00 },
++	{ CCI_REG8(0x081d), 0x0b },
++	{ CCI_REG8(0x081e), 0x02 },
++	{ CCI_REG8(0x081f), 0x00 },
++	{ CCI_REG8(0x0820), 0x00 },
++	{ CCI_REG8(0x0821), 0x0c },
++	{ CCI_REG8(0x0822), 0x02 },
++	{ CCI_REG8(0x0823), 0xd9 },
++	{ CCI_REG8(0x0824), 0x00 },
++	{ CCI_REG8(0x0825), 0x0d },
++	{ CCI_REG8(0x0826), 0x03 },
++	{ CCI_REG8(0x0827), 0xf0 },
++	{ CCI_REG8(0x0828), 0x00 },
++	{ CCI_REG8(0x0829), 0x0e },
++	{ CCI_REG8(0x082a), 0x05 },
++	{ CCI_REG8(0x082b), 0x94 },
++	{ CCI_REG8(0x082c), 0x09 },
++	{ CCI_REG8(0x082d), 0x6e },
++	{ CCI_REG8(0x082e), 0x07 },
++	{ CCI_REG8(0x082f), 0xe6 },
++	{ CCI_REG8(0x0830), 0x10 },
++	{ CCI_REG8(0x0831), 0x0e },
++	{ CCI_REG8(0x0832), 0x0b },
++	{ CCI_REG8(0x0833), 0x2c },
++	{ CCI_REG8(0x0834), 0x14 },
++	{ CCI_REG8(0x0835), 0xae },
++	{ CCI_REG8(0x0836), 0x0f },
++	{ CCI_REG8(0x0837), 0xc4 },
++	{ CCI_REG8(0x0838), 0x18 },
++	{ CCI_REG8(0x0839), 0x0e },
++	{ CCI_REG8(0x05ac), 0x01 },
++	{ CCI_REG8(0x059a), 0x00 },
++	{ CCI_REG8(0x059b), 0x00 },
++	{ CCI_REG8(0x059c), 0x01 },
++	{ CCI_REG8(0x0598), 0x00 },
++	{ CCI_REG8(0x0597), 0x14 },
++	{ CCI_REG8(0x05ab), 0x09 },
++	{ CCI_REG8(0x05a4), 0x02 },
++	{ CCI_REG8(0x05a3), 0x05 },
++	{ CCI_REG8(0x05a0), 0xc2 },
++	{ CCI_REG8(0x0207), 0xc4 },
++	{ CCI_REG8(0x0208), 0x01 },
++	{ CCI_REG8(0x0209), 0x78 },
++	{ CCI_REG8(0x0204), 0x04 },
++	{ CCI_REG8(0x0205), 0x00 },
++	{ CCI_REG8(0x0040), 0x22 },
++	{ CCI_REG8(0x0041), 0x20 },
++	{ CCI_REG8(0x0043), 0x10 },
++	{ CCI_REG8(0x0044), 0x00 },
++	{ CCI_REG8(0x0046), 0x08 },
++	{ CCI_REG8(0x0047), 0xf0 },
++	{ CCI_REG8(0x0048), 0x0f },
++	{ CCI_REG8(0x004b), 0x0f },
++	{ CCI_REG8(0x004c), 0x00 },
++	{ CCI_REG8(0x0050), 0x5c },
++	{ CCI_REG8(0x0051), 0x44 },
++	{ CCI_REG8(0x005b), 0x03 },
++	{ CCI_REG8(0x00c0), 0x00 },
++	{ CCI_REG8(0x00c1), 0x80 },
++	{ CCI_REG8(0x00c2), 0x31 },
++	{ CCI_REG8(0x00c3), 0x00 },
++	{ CCI_REG8(0x0460), 0x04 },
++	{ CCI_REG8(0x0462), 0x08 },
++	{ CCI_REG8(0x0464), 0x0e },
++	{ CCI_REG8(0x0466), 0x0a },
++	{ CCI_REG8(0x0468), 0x12 },
++	{ CCI_REG8(0x046a), 0x12 },
++	{ CCI_REG8(0x046c), 0x10 },
++	{ CCI_REG8(0x046e), 0x0c },
++	{ CCI_REG8(0x0461), 0x03 },
++	{ CCI_REG8(0x0463), 0x03 },
++	{ CCI_REG8(0x0465), 0x03 },
++	{ CCI_REG8(0x0467), 0x03 },
++	{ CCI_REG8(0x0469), 0x04 },
++	{ CCI_REG8(0x046b), 0x04 },
++	{ CCI_REG8(0x046d), 0x04 },
++	{ CCI_REG8(0x046f), 0x04 },
++	{ CCI_REG8(0x0470), 0x04 },
++	{ CCI_REG8(0x0472), 0x10 },
++	{ CCI_REG8(0x0474), 0x26 },
++	{ CCI_REG8(0x0476), 0x38 },
++	{ CCI_REG8(0x0478), 0x20 },
++	{ CCI_REG8(0x047a), 0x30 },
++	{ CCI_REG8(0x047c), 0x38 },
++	{ CCI_REG8(0x047e), 0x60 },
++	{ CCI_REG8(0x0471), 0x05 },
++	{ CCI_REG8(0x0473), 0x05 },
++	{ CCI_REG8(0x0475), 0x05 },
++	{ CCI_REG8(0x0477), 0x05 },
++	{ CCI_REG8(0x0479), 0x04 },
++	{ CCI_REG8(0x047b), 0x04 },
++	{ CCI_REG8(0x047d), 0x04 },
++	{ CCI_REG8(0x047f), 0x04 },
++};
++
++static const struct cci_reg_sequence gc08a8_3264x2448_regs[] = {
++	{ CCI_REG8(0x031c), 0x60 },
++	{ CCI_REG8(0x0337), 0x03 },
++	{ CCI_REG8(0x0335), 0x51 },
++	{ CCI_REG8(0x0336), 0x69 },
++	{ CCI_REG8(0x0383), 0xbb },
++	{ CCI_REG8(0x031a), 0x00 },
++	{ CCI_REG8(0x0321), 0x10 },
++	{ CCI_REG8(0x0327), 0x03 },
++	{ CCI_REG8(0x0325), 0x40 },
++	{ CCI_REG8(0x0326), 0x2c },
++	{ CCI_REG8(0x0314), 0x11 },
++	{ CCI_REG8(0x0315), 0xd6 },
++	{ CCI_REG8(0x0316), 0x01 },
++	{ CCI_REG8(0x0334), 0x40 },
++	{ CCI_REG8(0x0324), 0x42 },
++	{ CCI_REG8(0x031c), 0x00 },
++	{ CCI_REG8(0x031c), 0x9f },
++	{ CCI_REG8(0x0344), 0x00 },
++	{ CCI_REG8(0x0345), 0x06 },
++	{ CCI_REG8(0x0346), 0x00 },
++	{ CCI_REG8(0x0347), 0x04 },
++	{ CCI_REG8(0x0348), 0x0c },
++	{ CCI_REG8(0x0349), 0xd0 },
++	{ CCI_REG8(0x034a), 0x09 },
++	{ CCI_REG8(0x034b), 0x9c },
++	{ CCI_REG8(0x0202), 0x09 },
++	{ CCI_REG8(0x0203), 0x08 },
++	{ CCI_REG8(0x0340), 0x09 },
++	{ CCI_REG8(0x0341), 0xf4 },
++	{ CCI_REG8(0x0342), 0x07 },
++	{ CCI_REG8(0x0343), 0x22 },
++	{ CCI_REG8(0x0226), 0x00 },
++	{ CCI_REG8(0x0227), 0x28 },
++	{ CCI_REG8(0x0e38), 0x39 },
++	{ CCI_REG8(0x0210), 0x13 },
++	{ CCI_REG8(0x0218), 0x00 },
++	{ CCI_REG8(0x0241), 0x88 },
++	{ CCI_REG8(0x0392), 0x60 },
++	{ CCI_REG8(0x031c), 0x80 },
++	{ CCI_REG8(0x03fe), 0x10 },
++	{ CCI_REG8(0x03fe), 0x00 },
++	{ CCI_REG8(0x031c), 0x9f },
++	{ CCI_REG8(0x03fe), 0x00 },
++	{ CCI_REG8(0x03fe), 0x00 },
++	{ CCI_REG8(0x03fe), 0x00 },
++	{ CCI_REG8(0x03fe), 0x00 },
++	{ CCI_REG8(0x031c), 0x80 },
++	{ CCI_REG8(0x03fe), 0x10 },
++	{ CCI_REG8(0x03fe), 0x00 },
++	{ CCI_REG8(0x031c), 0x9f },
++	{ CCI_REG8(0x00a2), 0x00 },
++	{ CCI_REG8(0x00a3), 0x00 },
++	{ CCI_REG8(0x00ab), 0x00 },
++	{ CCI_REG8(0x00ac), 0x00 },
++	{ CCI_REG8(0x05a0), 0x82 },
++	{ CCI_REG8(0x05ac), 0x00 },
++	{ CCI_REG8(0x05ad), 0x01 },
++	{ CCI_REG8(0x05ae), 0x00 },
++	{ CCI_REG8(0x0800), 0x0a },
++	{ CCI_REG8(0x0801), 0x14 },
++	{ CCI_REG8(0x0802), 0x28 },
++	{ CCI_REG8(0x0803), 0x34 },
++	{ CCI_REG8(0x0804), 0x0e },
++	{ CCI_REG8(0x0805), 0x33 },
++	{ CCI_REG8(0x0806), 0x03 },
++	{ CCI_REG8(0x0807), 0x8a },
++	{ CCI_REG8(0x0808), 0x3e },
++	{ CCI_REG8(0x0809), 0x00 },
++	{ CCI_REG8(0x080a), 0x28 },
++	{ CCI_REG8(0x080b), 0x03 },
++	{ CCI_REG8(0x080c), 0x1d },
++	{ CCI_REG8(0x080d), 0x03 },
++	{ CCI_REG8(0x080e), 0x16 },
++	{ CCI_REG8(0x080f), 0x03 },
++	{ CCI_REG8(0x0810), 0x10 },
++	{ CCI_REG8(0x0811), 0x03 },
++	{ CCI_REG8(0x0812), 0x00 },
++	{ CCI_REG8(0x0813), 0x00 },
++	{ CCI_REG8(0x0814), 0x01 },
++	{ CCI_REG8(0x0815), 0x00 },
++	{ CCI_REG8(0x0816), 0x01 },
++	{ CCI_REG8(0x0817), 0x00 },
++	{ CCI_REG8(0x0818), 0x00 },
++	{ CCI_REG8(0x0819), 0x0a },
++	{ CCI_REG8(0x081a), 0x01 },
++	{ CCI_REG8(0x081b), 0x6c },
++	{ CCI_REG8(0x081c), 0x00 },
++	{ CCI_REG8(0x081d), 0x0b },
++	{ CCI_REG8(0x081e), 0x02 },
++	{ CCI_REG8(0x081f), 0x00 },
++	{ CCI_REG8(0x0820), 0x00 },
++	{ CCI_REG8(0x0821), 0x0c },
++	{ CCI_REG8(0x0822), 0x02 },
++	{ CCI_REG8(0x0823), 0xd9 },
++	{ CCI_REG8(0x0824), 0x00 },
++	{ CCI_REG8(0x0825), 0x0d },
++	{ CCI_REG8(0x0826), 0x03 },
++	{ CCI_REG8(0x0827), 0xf0 },
++	{ CCI_REG8(0x0828), 0x00 },
++	{ CCI_REG8(0x0829), 0x0e },
++	{ CCI_REG8(0x082a), 0x05 },
++	{ CCI_REG8(0x082b), 0x94 },
++	{ CCI_REG8(0x082c), 0x09 },
++	{ CCI_REG8(0x082d), 0x6e },
++	{ CCI_REG8(0x082e), 0x07 },
++	{ CCI_REG8(0x082f), 0xe6 },
++	{ CCI_REG8(0x0830), 0x10 },
++	{ CCI_REG8(0x0831), 0x0e },
++	{ CCI_REG8(0x0832), 0x0b },
++	{ CCI_REG8(0x0833), 0x2c },
++	{ CCI_REG8(0x0834), 0x14 },
++	{ CCI_REG8(0x0835), 0xae },
++	{ CCI_REG8(0x0836), 0x0f },
++	{ CCI_REG8(0x0837), 0xc4 },
++	{ CCI_REG8(0x0838), 0x18 },
++	{ CCI_REG8(0x0839), 0x0e },
++	{ CCI_REG8(0x05ac), 0x01 },
++	{ CCI_REG8(0x059a), 0x00 },
++	{ CCI_REG8(0x059b), 0x00 },
++	{ CCI_REG8(0x059c), 0x01 },
++	{ CCI_REG8(0x0598), 0x00 },
++	{ CCI_REG8(0x0597), 0x14 },
++	{ CCI_REG8(0x05ab), 0x09 },
++	{ CCI_REG8(0x05a4), 0x02 },
++	{ CCI_REG8(0x05a3), 0x05 },
++	{ CCI_REG8(0x05a0), 0xc2 },
++	{ CCI_REG8(0x0207), 0xc4 },
++	{ CCI_REG8(0x0204), 0x04 },
++	{ CCI_REG8(0x0205), 0x00 },
++	{ CCI_REG8(0x0050), 0x5c },
++	{ CCI_REG8(0x0051), 0x44 },
++	{ CCI_REG8(0x009a), 0x00 },
++	{ CCI_REG8(0x0351), 0x00 },
++	{ CCI_REG8(0x0352), 0x06 },
++	{ CCI_REG8(0x0353), 0x00 },
++	{ CCI_REG8(0x0354), 0x08 },
++	{ CCI_REG8(0x034c), 0x0c },
++	{ CCI_REG8(0x034d), 0xc0 },
++	{ CCI_REG8(0x034e), 0x09 },
++	{ CCI_REG8(0x034f), 0x90 },
++	{ CCI_REG8(0x0114), 0x03 },
++	{ CCI_REG8(0x0180), 0x65 },
++	{ CCI_REG8(0x0181), 0xf0 },
++	{ CCI_REG8(0x0185), 0x01 },
++	{ CCI_REG8(0x0115), 0x30 },
++	{ CCI_REG8(0x011b), 0x12 },
++	{ CCI_REG8(0x011c), 0x12 },
++	{ CCI_REG8(0x0121), 0x06 },
++	{ CCI_REG8(0x0122), 0x06 },
++	{ CCI_REG8(0x0123), 0x15 },
++	{ CCI_REG8(0x0124), 0x01 },
++	{ CCI_REG8(0x0125), 0x13 },
++	{ CCI_REG8(0x0126), 0x08 },
++	{ CCI_REG8(0x0129), 0x06 },
++	{ CCI_REG8(0x012a), 0x08 },
++	{ CCI_REG8(0x012b), 0x08 },
++	{ CCI_REG8(0x0a73), 0x60 },
++	{ CCI_REG8(0x0a70), 0x11 },
++	{ CCI_REG8(0x0313), 0x80 },
++	{ CCI_REG8(0x0aff), 0x00 },
++	{ CCI_REG8(0x0aff), 0x00 },
++	{ CCI_REG8(0x0aff), 0x00 },
++	{ CCI_REG8(0x0aff), 0x00 },
++	{ CCI_REG8(0x0aff), 0x00 },
++	{ CCI_REG8(0x0aff), 0x00 },
++	{ CCI_REG8(0x0aff), 0x00 },
++	{ CCI_REG8(0x0aff), 0x00 },
++	{ CCI_REG8(0x0a70), 0x00 },
++	{ CCI_REG8(0x00a4), 0x80 },
++	{ CCI_REG8(0x0316), 0x01 },
++	{ CCI_REG8(0x0a67), 0x00 },
++	{ CCI_REG8(0x0084), 0x10 },
++	{ CCI_REG8(0x0102), 0x09 },
++};
++
++static int gc08a8_power_on(struct device *dev)
++{
++	struct gc08a8 *sensor = to_gc08a8(dev_get_drvdata(dev));
++	int i, ret;
++
++	gpiod_set_value_cansleep(sensor->reset, 1);
++	fsleep(1000);
++	for (i = 0; i < ARRAY_SIZE(sensor->supplies); i++) {
++		ret = regulator_enable(sensor->supplies[i].consumer);
++		if (ret)
++			goto disable_supplies;
++		fsleep(1000);
++	}
++
++	ret = clk_prepare_enable(sensor->xclk);
++	if (ret)
++		goto disable_supplies;
++	fsleep(10000);
++	gpiod_set_value_cansleep(sensor->reset, 0);
++	fsleep(3000);
++	return 0;
++
++disable_supplies:
++	while (i--) {
++		regulator_disable(sensor->supplies[i].consumer);
++		fsleep(1000);
++	}
++	return ret;
++}
++
++static int gc08a8_power_off(struct device *dev)
++{
++	struct gc08a8 *sensor = to_gc08a8(dev_get_drvdata(dev));
++	int i;
++
++	gpiod_set_value_cansleep(sensor->reset, 1);
++	fsleep(3000);
++	clk_disable_unprepare(sensor->xclk);
++	fsleep(10000);
++	for (i = ARRAY_SIZE(sensor->supplies) - 1; i >= 0; i--) {
++		regulator_disable(sensor->supplies[i].consumer);
++		fsleep(1000);
++	}
++	return 0;
++}
++
++static int gc08a8_set_ctrl(struct v4l2_ctrl *ctrl)
++{
++	struct gc08a8 *sensor = container_of(ctrl->handler, struct gc08a8, ctrls);
++	struct device *dev = sensor->sd.dev;
++	u16 reg;
++	int ret = 0, release;
++
++	switch (ctrl->id) {
++	case V4L2_CID_EXPOSURE:
++		reg = 0x0202;
++		break;
++	case V4L2_CID_ANALOGUE_GAIN:
++		reg = 0x0204;
++		break;
++	default:
++		return 0;
++	}
++
++	ret = pm_runtime_get_if_in_use(dev);
++	if (ret <= 0)
++		return ret;
++	ret = 0;
++
++	cci_write(sensor->regmap, CCI_REG8(0x0104), 1, &ret);
++	cci_write(sensor->regmap, CCI_REG8(reg), ctrl->val >> 8, &ret);
++	cci_write(sensor->regmap, CCI_REG8(reg + 1), ctrl->val & 0xff, &ret);
++	/* Release group hold even when a control write failed. */
++	release = cci_write(sensor->regmap, CCI_REG8(0x0104), 0, NULL);
++	pm_runtime_put(dev);
++	return ret ? ret : release;
++}
++
++static const struct v4l2_ctrl_ops gc08a8_ctrl_ops = {
++	.s_ctrl = gc08a8_set_ctrl,
++};
++
++static int gc08a8_init_controls(struct gc08a8 *sensor)
++{
++	struct v4l2_ctrl_handler *hdl = &sensor->ctrls;
++	struct v4l2_fwnode_device_properties props;
++	struct v4l2_ctrl *ctrl;
++	int ret;
++
++	ret = v4l2_fwnode_device_parse(sensor->sd.dev, &props);
++	if (ret)
++		return ret;
++	v4l2_ctrl_handler_init(hdl, 8);
++	ctrl = v4l2_ctrl_new_int_menu(hdl, NULL, V4L2_CID_LINK_FREQ, 0, 0,
++				      gc08a8_link_freq);
++	if (ctrl)
++		ctrl->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++	v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_PIXEL_RATE,
++			  GC08A8_PIXEL_RATE, GC08A8_PIXEL_RATE, 1, GC08A8_PIXEL_RATE);
++	ctrl = v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_HBLANK,
++				 GC08A8_HTS - GC08A8_WIDTH, GC08A8_HTS - GC08A8_WIDTH,
++				 1, GC08A8_HTS - GC08A8_WIDTH);
++	if (ctrl)
++		ctrl->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++	ctrl = v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_VBLANK,
++				 GC08A8_VTS - GC08A8_HEIGHT, GC08A8_VTS - GC08A8_HEIGHT,
++				 1, GC08A8_VTS - GC08A8_HEIGHT);
++	if (ctrl)
++		ctrl->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++	v4l2_ctrl_new_std(hdl, &gc08a8_ctrl_ops, V4L2_CID_EXPOSURE,
++			  4, GC08A8_EXPOSURE_MAX, 1, 0x0904);
++	v4l2_ctrl_new_std(hdl, &gc08a8_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
++			  1024, 16384, 1, 1024);
++	v4l2_ctrl_new_fwnode_properties(hdl, &gc08a8_ctrl_ops, &props);
++	if (hdl->error) {
++		ret = hdl->error;
++		v4l2_ctrl_handler_free(hdl);
++		return ret;
++	}
++	sensor->sd.ctrl_handler = hdl;
++	return 0;
++}
++
++static int gc08a8_set_fmt(struct v4l2_subdev *sd,
++			  struct v4l2_subdev_state *state,
++			  struct v4l2_subdev_format *format)
++{
++	struct gc08a8 *sensor = to_gc08a8(sd);
++
++	if (format->pad)
++		return -EINVAL;
++	if (format->which == V4L2_SUBDEV_FORMAT_ACTIVE && sensor->streaming)
++		return -EBUSY;
++
++	format->format = (struct v4l2_mbus_framefmt) {
++		.width = GC08A8_WIDTH,
++		.height = GC08A8_HEIGHT,
++		.code = GC08A8_CODE,
++		.field = V4L2_FIELD_NONE,
++		.colorspace = V4L2_COLORSPACE_RAW,
++		.ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT,
++		.quantization = V4L2_QUANTIZATION_FULL_RANGE,
++		.xfer_func = V4L2_XFER_FUNC_NONE,
++	};
++	*v4l2_subdev_state_get_format(state, 0) = format->format;
++	return 0;
++}
++
++static int gc08a8_init_state(struct v4l2_subdev *sd,
++			     struct v4l2_subdev_state *state)
++{
++	struct v4l2_subdev_format format = { .which = V4L2_SUBDEV_FORMAT_TRY };
++
++	return gc08a8_set_fmt(sd, state, &format);
++}
++
++static int gc08a8_enum_code(struct v4l2_subdev *sd,
++			    struct v4l2_subdev_state *state,
++			    struct v4l2_subdev_mbus_code_enum *code)
++{
++	if (code->pad || code->index)
++		return -EINVAL;
++	code->code = GC08A8_CODE;
++	return 0;
++}
++
++static int gc08a8_enum_size(struct v4l2_subdev *sd,
++			    struct v4l2_subdev_state *state,
++			    struct v4l2_subdev_frame_size_enum *size)
++{
++	if (size->pad || size->index || size->code != GC08A8_CODE)
++		return -EINVAL;
++	size->min_width = GC08A8_WIDTH;
++	size->max_width = GC08A8_WIDTH;
++	size->min_height = GC08A8_HEIGHT;
++	size->max_height = GC08A8_HEIGHT;
++	return 0;
++}
++
++static int gc08a8_get_selection(struct v4l2_subdev *sd,
++				struct v4l2_subdev_state *state,
++				struct v4l2_subdev_selection *sel)
++{
++	if (sel->pad)
++		return -EINVAL;
++	switch (sel->target) {
++	case V4L2_SEL_TGT_NATIVE_SIZE:
++	case V4L2_SEL_TGT_CROP:
++	case V4L2_SEL_TGT_CROP_DEFAULT:
++	case V4L2_SEL_TGT_CROP_BOUNDS:
++		sel->r = (struct v4l2_rect) {
++			.width = GC08A8_WIDTH,
++			.height = GC08A8_HEIGHT,
++		};
++		return 0;
++	default:
++		return -EINVAL;
++	}
++}
++
++static int gc08a8_s_stream(struct v4l2_subdev *sd, int enable)
++{
++	struct gc08a8 *sensor = to_gc08a8(sd);
++	struct v4l2_subdev_state *state;
++	int ret = 0;
++
++	state = v4l2_subdev_lock_and_get_active_state(sd);
++	if (sensor->streaming == !!enable)
++		goto unlock;
++	if (!enable) {
++		ret = cci_write(sensor->regmap, CCI_REG8(0x0100), 0, NULL);
++		sensor->streaming = false;
++		/* Reset and remove power even if the stream-off write failed. */
++		pm_runtime_put_sync(sd->dev);
++		goto unlock;
++	}
++
++	ret = pm_runtime_resume_and_get(sd->dev);
++	if (ret < 0)
++		goto unlock;
++	cci_multi_reg_write(sensor->regmap, gc08a8_init_regs,
++			    ARRAY_SIZE(gc08a8_init_regs), &ret);
++	cci_multi_reg_write(sensor->regmap, gc08a8_3264x2448_regs,
++			    ARRAY_SIZE(gc08a8_3264x2448_regs), &ret);
++	if (!ret)
++		ret = __v4l2_ctrl_handler_setup(&sensor->ctrls);
++	cci_write(sensor->regmap, CCI_REG8(0x0100), 1, &ret);
++	if (ret)
++		pm_runtime_put_sync(sd->dev);
++	else
++		sensor->streaming = true;
++unlock:
++	v4l2_subdev_unlock_state(state);
++	return ret;
++}
++
++static const struct v4l2_subdev_video_ops gc08a8_video_ops = {
++	.s_stream = gc08a8_s_stream,
++};
++
++static const struct v4l2_subdev_pad_ops gc08a8_pad_ops = {
++	.enum_mbus_code = gc08a8_enum_code,
++	.enum_frame_size = gc08a8_enum_size,
++	.get_fmt = v4l2_subdev_get_fmt,
++	.set_fmt = gc08a8_set_fmt,
++	.get_selection = gc08a8_get_selection,
++};
++
++static const struct v4l2_subdev_ops gc08a8_ops = {
++	.video = &gc08a8_video_ops,
++	.pad = &gc08a8_pad_ops,
++};
++
++static const struct v4l2_subdev_internal_ops gc08a8_internal_ops = {
++	.init_state = gc08a8_init_state,
++};
++
++static int gc08a8_check_endpoint(struct device *dev)
++{
++	struct v4l2_fwnode_endpoint bus = { .bus_type = V4L2_MBUS_CSI2_DPHY };
++	struct fwnode_handle *ep;
++	unsigned long bitmap;
++	int ret, i;
++
++	ep = fwnode_graph_get_next_endpoint(dev_fwnode(dev), NULL);
++	if (!ep)
++		return -EINVAL;
++	ret = v4l2_fwnode_endpoint_alloc_parse(ep, &bus);
++	fwnode_handle_put(ep);
++	if (ret)
++		goto free;
++	ret = -EINVAL;
++	if (bus.bus.mipi_csi2.num_data_lanes != 4)
++		goto free;
++	for (i = 0; i < 4; i++)
++		if (bus.bus.mipi_csi2.data_lanes[i] != i + 1)
++			goto free;
++	ret = v4l2_link_freq_to_bitmap(dev, bus.link_frequencies,
++				       bus.nr_of_link_frequencies, gc08a8_link_freq,
++				       ARRAY_SIZE(gc08a8_link_freq), &bitmap);
++free:
++	v4l2_fwnode_endpoint_free(&bus);
++	return ret;
++}
++
++static int gc08a8_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct gc08a8 *sensor;
++	u64 id;
++	int ret, i;
++
++	ret = gc08a8_check_endpoint(dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "Unsupported CSI-2 endpoint\n");
++	sensor = devm_kzalloc(dev, sizeof(*sensor), GFP_KERNEL);
++	if (!sensor)
++		return -ENOMEM;
++	sensor->regmap = devm_cci_regmap_init_i2c(client, 16);
++	if (IS_ERR(sensor->regmap))
++		return dev_err_probe(dev, PTR_ERR(sensor->regmap), "Failed to create regmap\n");
++	sensor->xclk = devm_v4l2_sensor_clk_get(dev, NULL);
++	if (IS_ERR(sensor->xclk))
++		return dev_err_probe(dev, PTR_ERR(sensor->xclk), "Failed to get sensor clock\n");
++	if (clk_get_rate(sensor->xclk) != 19200000)
++		return dev_err_probe(dev, -EINVAL, "Only a 19.2 MHz input clock is supported\n");
++	for (i = 0; i < ARRAY_SIZE(sensor->supplies); i++)
++		sensor->supplies[i].supply = gc08a8_supply_names[i];
++	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(sensor->supplies), sensor->supplies);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to get supplies\n");
++	sensor->reset = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
++	if (IS_ERR(sensor->reset))
++		return dev_err_probe(dev, PTR_ERR(sensor->reset), "Failed to get reset GPIO\n");
++
++	v4l2_i2c_subdev_init(&sensor->sd, client, &gc08a8_ops);
++	sensor->sd.internal_ops = &gc08a8_internal_ops;
++	sensor->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
++	sensor->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
++	sensor->pad.flags = MEDIA_PAD_FL_SOURCE;
++
++	ret = gc08a8_power_on(dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to power sensor\n");
++	ret = cci_read(sensor->regmap, CCI_REG16(0x03f0), &id, NULL);
++	gc08a8_power_off(dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to read sensor ID\n");
++	if (id != 0x08a8)
++		return dev_err_probe(dev, -ENODEV, "Unexpected sensor ID: %#llx\n", id);
++
++	ret = gc08a8_init_controls(sensor);
++	if (ret)
++		return ret;
++	ret = media_entity_pads_init(&sensor->sd.entity, 1, &sensor->pad);
++	if (ret)
++		goto free_controls;
++	sensor->sd.state_lock = sensor->ctrls.lock;
++	ret = v4l2_subdev_init_finalize(&sensor->sd);
++	if (ret)
++		goto clean_entity;
++
++	pm_runtime_set_suspended(dev);
++	pm_runtime_enable(dev);
++	ret = v4l2_async_register_subdev_sensor(&sensor->sd);
++	if (ret)
++		goto disable_pm;
++	return 0;
++
++disable_pm:
++	pm_runtime_disable(dev);
++	v4l2_subdev_cleanup(&sensor->sd);
++clean_entity:
++	media_entity_cleanup(&sensor->sd.entity);
++free_controls:
++	v4l2_ctrl_handler_free(&sensor->ctrls);
++	return ret;
++}
++
++static void gc08a8_remove(struct i2c_client *client)
++{
++	struct v4l2_subdev *sd = i2c_get_clientdata(client);
++	struct gc08a8 *sensor = to_gc08a8(sd);
++
++	v4l2_async_unregister_subdev(sd);
++	pm_runtime_disable(sd->dev);
++	if (!pm_runtime_status_suspended(sd->dev))
++		gc08a8_power_off(sd->dev);
++	pm_runtime_set_suspended(sd->dev);
++	v4l2_subdev_cleanup(sd);
++	media_entity_cleanup(&sd->entity);
++	v4l2_ctrl_handler_free(&sensor->ctrls);
++}
++
++static int gc08a8_suspend(struct device *dev)
++{
++	struct v4l2_subdev *sd = dev_get_drvdata(dev);
++	struct gc08a8 *sensor = to_gc08a8(sd);
++	struct v4l2_subdev_state *state;
++	int ret;
++
++	state = v4l2_subdev_lock_and_get_active_state(sd);
++	ret = sensor->streaming ? -EBUSY : pm_runtime_force_suspend(dev);
++	v4l2_subdev_unlock_state(state);
++	return ret;
++}
++
++static const struct dev_pm_ops gc08a8_pm_ops = {
++	SYSTEM_SLEEP_PM_OPS(gc08a8_suspend, pm_runtime_force_resume)
++	RUNTIME_PM_OPS(gc08a8_power_off, gc08a8_power_on, NULL)
++};
++
++static const struct of_device_id gc08a8_of_match[] = {
++	{ .compatible = "galaxycore,gc08a8" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, gc08a8_of_match);
++
++static struct i2c_driver gc08a8_driver = {
++	.driver = {
++		.name = "gc08a8",
++		.of_match_table = gc08a8_of_match,
++		.pm = pm_ptr(&gc08a8_pm_ops),
++	},
++	.probe = gc08a8_probe,
++	.remove = gc08a8_remove,
++};
++module_i2c_driver(gc08a8_driver);
++
++MODULE_DESCRIPTION("GalaxyCore GC08A8 image sensor driver");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/media/i2c/gt9764.c b/drivers/media/i2c/gt9764.c
+new file mode 100644
+index 000000000..fec5a10f6
+--- /dev/null
++++ b/drivers/media/i2c/gt9764.c
+@@ -0,0 +1,254 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Giantec GT9764 camera lens actuator. */
++
++#include <linux/delay.h>
++#include <linux/i2c.h>
++#include <linux/module.h>
++#include <linux/pm_runtime.h>
++#include <linux/property.h>
++#include <linux/regulator/consumer.h>
++#include <media/v4l2-async.h>
++#include <media/v4l2-ctrls.h>
++#include <media/v4l2-device.h>
++
++#define GT9764_CONTROL		0x02
++#define GT9764_POSITION		0x03
++#define GT9764_AAC_MODE		0x06
++#define GT9764_AAC_TIMING		0x07
++#define GT9764_POSITION_MAX	1023
++#define GT9764_POSITION_INIT	512
++
++struct gt9764 {
++	struct v4l2_subdev sd;
++	struct v4l2_ctrl_handler ctrls;
++	struct v4l2_ctrl *focus;
++	struct regulator_bulk_data supplies[2];
++	u32 aac_mode;
++	u32 aac_timing;
++	u32 settling_time;
++};
++
++static struct gt9764 *to_gt9764(struct v4l2_subdev *sd)
++{
++	return container_of(sd, struct gt9764, sd);
++}
++
++static int gt9764_set_position(struct gt9764 *lens, u16 position)
++{
++	struct i2c_client *client = v4l2_get_subdevdata(&lens->sd);
++
++	int ret;
++
++	ret = i2c_smbus_write_word_swapped(client, GT9764_POSITION, position);
++	if (!ret)
++		fsleep(lens->settling_time);
++	return ret;
++}
++
++static int gt9764_power_off(struct device *dev)
++{
++	struct gt9764 *lens = to_gt9764(dev_get_drvdata(dev));
++	int ret;
++
++	ret = regulator_bulk_disable(ARRAY_SIZE(lens->supplies), lens->supplies);
++	/* AN971 requires at least 100 ms off before the next power-up. */
++	fsleep(100000);
++	return ret;
++}
++
++static int gt9764_power_on(struct device *dev)
++{
++	struct gt9764 *lens = to_gt9764(dev_get_drvdata(dev));
++	struct i2c_client *client = v4l2_get_subdevdata(&lens->sd);
++	const struct {
++		u8 reg;
++		u8 value;
++	} init[] = {
++		{ GT9764_CONTROL, 0x02 },
++		{ GT9764_POSITION, GT9764_POSITION_INIT >> 8 },
++		{ GT9764_POSITION + 1, GT9764_POSITION_INIT & 0xff },
++		{ GT9764_AAC_MODE, lens->aac_mode },
++		{ GT9764_AAC_TIMING, lens->aac_timing },
++	};
++	unsigned int i;
++	int ret;
++
++	ret = regulator_enable(lens->supplies[0].consumer);
++	if (ret)
++		return ret;
++	ret = regulator_enable(lens->supplies[1].consumer);
++	if (ret) {
++		regulator_disable(lens->supplies[0].consumer);
++		return ret;
++	}
++	fsleep(10000);
++
++	for (i = 0; i < ARRAY_SIZE(init); i++) {
++		ret = i2c_smbus_write_byte_data(client, init[i].reg, init[i].value);
++		if (ret)
++			goto power_off;
++		fsleep(100);
++	}
++
++	fsleep(lens->settling_time);
++	if (lens->focus->cur.val == GT9764_POSITION_INIT)
++		return 0;
++	ret = gt9764_set_position(lens, lens->focus->cur.val);
++	if (!ret)
++		return 0;
++
++power_off:
++	gt9764_power_off(dev);
++	return ret;
++}
++
++static int gt9764_set_ctrl(struct v4l2_ctrl *ctrl)
++{
++	struct gt9764 *lens = container_of(ctrl->handler, struct gt9764, ctrls);
++	int ret;
++
++	if (ctrl->id != V4L2_CID_FOCUS_ABSOLUTE)
++		return -EINVAL;
++	ret = pm_runtime_get_if_in_use(lens->sd.dev);
++	if (ret <= 0)
++		return ret;
++
++	ret = gt9764_set_position(lens, ctrl->val);
++	pm_runtime_put(lens->sd.dev);
++	return ret;
++}
++
++static const struct v4l2_ctrl_ops gt9764_ctrl_ops = {
++	.s_ctrl = gt9764_set_ctrl,
++};
++
++static int gt9764_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
++{
++	struct gt9764 *lens = to_gt9764(sd);
++	int ret;
++
++	mutex_lock(lens->ctrls.lock);
++	ret = pm_runtime_resume_and_get(sd->dev);
++	mutex_unlock(lens->ctrls.lock);
++	return ret;
++}
++
++static int gt9764_close(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
++{
++	struct gt9764 *lens = to_gt9764(sd);
++	int ret;
++
++	mutex_lock(lens->ctrls.lock);
++	ret = pm_runtime_put_sync(sd->dev);
++	mutex_unlock(lens->ctrls.lock);
++	return ret < 0 ? ret : 0;
++}
++
++static const struct v4l2_subdev_internal_ops gt9764_internal_ops = {
++	.open = gt9764_open,
++	.close = gt9764_close,
++};
++
++static const struct v4l2_subdev_ops gt9764_subdev_ops = { };
++
++static int gt9764_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct gt9764 *lens;
++	int ret;
++
++	lens = devm_kzalloc(dev, sizeof(*lens), GFP_KERNEL);
++	if (!lens)
++		return -ENOMEM;
++
++	ret = device_property_read_u32(dev, "giantec,aac-mode", &lens->aac_mode);
++	if (ret)
++		return ret;
++	ret = device_property_read_u32(dev, "giantec,aac-timing", &lens->aac_timing);
++	if (ret)
++		return ret;
++	if (lens->aac_mode > 0xff || lens->aac_timing > 0xff)
++		return -EINVAL;
++
++	ret = device_property_read_u32(dev, "settling-time-us", &lens->settling_time);
++	if (ret)
++		return ret;
++	if (!lens->settling_time)
++		return -EINVAL;
++
++	lens->supplies[0].supply = "vddio";
++	lens->supplies[1].supply = "vdd";
++	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(lens->supplies), lens->supplies);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to get supplies\n");
++
++	v4l2_i2c_subdev_init(&lens->sd, client, &gt9764_subdev_ops);
++	lens->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
++	lens->sd.internal_ops = &gt9764_internal_ops;
++	lens->sd.entity.function = MEDIA_ENT_F_LENS;
++	v4l2_ctrl_handler_init(&lens->ctrls, 1);
++	lens->focus = v4l2_ctrl_new_std(&lens->ctrls, &gt9764_ctrl_ops,
++					V4L2_CID_FOCUS_ABSOLUTE, 0,
++					GT9764_POSITION_MAX, 1, GT9764_POSITION_INIT);
++	ret = lens->ctrls.error;
++	if (ret)
++		goto free_ctrls;
++	lens->sd.ctrl_handler = &lens->ctrls;
++
++	ret = media_entity_pads_init(&lens->sd.entity, 0, NULL);
++	if (ret)
++		goto free_ctrls;
++
++	pm_runtime_set_suspended(dev);
++	pm_runtime_enable(dev);
++	ret = v4l2_async_register_subdev(&lens->sd);
++	if (ret) {
++		pm_runtime_disable(dev);
++		media_entity_cleanup(&lens->sd.entity);
++		goto free_ctrls;
++	}
++	return 0;
++
++free_ctrls:
++	v4l2_ctrl_handler_free(&lens->ctrls);
++	return ret;
++}
++
++static void gt9764_remove(struct i2c_client *client)
++{
++	struct v4l2_subdev *sd = i2c_get_clientdata(client);
++	struct gt9764 *lens = to_gt9764(sd);
++
++	v4l2_async_unregister_subdev(sd);
++	pm_runtime_disable(sd->dev);
++	if (!pm_runtime_status_suspended(sd->dev))
++		gt9764_power_off(sd->dev);
++	pm_runtime_set_suspended(sd->dev);
++	media_entity_cleanup(&sd->entity);
++	v4l2_ctrl_handler_free(&lens->ctrls);
++}
++
++static const struct dev_pm_ops gt9764_pm_ops = {
++	SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume)
++	RUNTIME_PM_OPS(gt9764_power_off, gt9764_power_on, NULL)
++};
++
++static const struct of_device_id gt9764_of_match[] = {
++	{ .compatible = "giantec,gt9764" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, gt9764_of_match);
++
++static struct i2c_driver gt9764_driver = {
++	.driver = {
++		.name = "gt9764",
++		.of_match_table = gt9764_of_match,
++		.pm = pm_ptr(&gt9764_pm_ops),
++	},
++	.probe = gt9764_probe,
++	.remove = gt9764_remove,
++};
++module_i2c_driver(gt9764_driver);
++
++MODULE_DESCRIPTION("Giantec GT9764 lens actuator driver");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/media/i2c/s5kjns.c b/drivers/media/i2c/s5kjns.c
+new file mode 100644
+index 000000000..3b1c7e893
+--- /dev/null
++++ b/drivers/media/i2c/s5kjns.c
+@@ -0,0 +1,825 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Samsung S5KJNS, 19.2 MHz input, four-lane RAW10. */
++
++#include <linux/clk.h>
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
++#include <linux/i2c.h>
++#include <linux/module.h>
++#include <linux/pm_runtime.h>
++#include <linux/regulator/consumer.h>
++
++#include <media/v4l2-cci.h>
++#include <media/v4l2-ctrls.h>
++#include <media/v4l2-fwnode.h>
++#include <media/v4l2-subdev.h>
++
++#define S5KJNS_WIDTH 4080
++#define S5KJNS_HEIGHT 3072
++#define S5KJNS_HTS 5840
++#define S5KJNS_VTS 3184
++#define S5KJNS_EXPOSURE_MAX (S5KJNS_VTS - 10)
++#define S5KJNS_CODE MEDIA_BUS_FMT_SGRBG10_1X10
++/* 19.2 MHz / 3 * 131 * 4 / 6, rounded to whole pixels per second. */
++#define S5KJNS_PIXEL_RATE 558933333
++
++static const s64 s5kjns_link_freq[] = { 672000000 };
++static const char * const s5kjns_supply_names[] = { "dovdd", "dvdd", "avdd" };
++
++struct s5kjns {
++	struct v4l2_subdev sd;
++	struct media_pad pad;
++	struct v4l2_ctrl_handler ctrls;
++	struct regmap *regmap;
++	struct clk *xclk;
++	struct gpio_desc *reset;
++	struct regulator_bulk_data supplies[ARRAY_SIZE(s5kjns_supply_names)];
++	bool streaming;
++};
++
++static const char * const s5kjns_test_pattern_menu[] = {
++	"Disabled",
++	"Solid color",
++	"Color bars",
++	"Fade to grey color bars",
++	"PN9",
++};
++
++static struct s5kjns *to_s5kjns(struct v4l2_subdev *sd)
++{
++	return container_of(sd, struct s5kjns, sd);
++}
++
++static const struct cci_reg_sequence s5kjns_reset_regs[] = {
++	{ CCI_REG16(0x6028), 0x4000 },
++	{ CCI_REG16(0x0000), 0x0001 },
++	{ CCI_REG16(0x0000), 0x38ee },
++	{ CCI_REG16(0x001e), 0x000b },
++	{ CCI_REG16(0x6028), 0x4000 },
++	{ CCI_REG16(0x6010), 0x0001 },
++};
++
++static const struct cci_reg_sequence s5kjns_init_regs[] = {
++	{ CCI_REG16(0x6226), 0x0001 },
++	{ CCI_REG16(0x6028), 0x2400 },
++	{ CCI_REG16(0x602a), 0x35cc },
++	{ CCI_REG16(0x6f12), 0x1c80 },
++	{ CCI_REG16(0x6f12), 0x0024 },
++	{ CCI_REG16(0x6f12), 0xa88c },
++	{ CCI_REG16(0x6f12), 0x0024 },
++	{ CCI_REG16(0x602a), 0x1354 },
++	{ CCI_REG16(0x6f12), 0x0100 },
++	{ CCI_REG16(0x6f12), 0x7017 },
++	{ CCI_REG16(0x602a), 0x13b2 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x602a), 0x1236 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x602a), 0x1a0a },
++	{ CCI_REG16(0x6f12), 0x4c0a },
++	{ CCI_REG16(0x602a), 0x2210 },
++	{ CCI_REG16(0x6f12), 0x3401 },
++	{ CCI_REG16(0x602a), 0x2176 },
++	{ CCI_REG16(0x6f12), 0x6400 },
++	{ CCI_REG16(0x602a), 0x222e },
++	{ CCI_REG16(0x6f12), 0x0001 },
++	{ CCI_REG16(0x602a), 0x06b6 },
++	{ CCI_REG16(0x6f12), 0x0a00 },
++	{ CCI_REG16(0x602a), 0x06bc },
++	{ CCI_REG16(0x6f12), 0x1001 },
++	{ CCI_REG16(0x602a), 0x2140 },
++	{ CCI_REG16(0x6f12), 0x0101 },
++	{ CCI_REG16(0x602a), 0x1a0e },
++	{ CCI_REG16(0x6f12), 0x9600 },
++	{ CCI_REG16(0x602a), 0x19fc },
++	{ CCI_REG16(0x6f12), 0x0b00 },
++	{ CCI_REG16(0x6028), 0x4000 },
++	{ CCI_REG16(0xf44e), 0x0011 },
++	{ CCI_REG16(0xf44c), 0x0b0b },
++	{ CCI_REG16(0xf44a), 0x0006 },
++	{ CCI_REG16(0x0118), 0x0002 },
++	{ CCI_REG16(0x011a), 0x0001 },
++	{ CCI_REG16(0x0fea), 0x1940 },
++	{ CCI_REG16(0x6028), 0x4000 },
++	{ CCI_REG16(0xb13a), 0x4000 },
++	{ CCI_REG16(0xb134), 0x0040 },
++};
++
++static const struct cci_reg_sequence s5kjns_4080x3072_regs[] = {
++	{ CCI_REG16(0x6028), 0x2400 },
++	{ CCI_REG16(0x602a), 0x1a28 },
++	{ CCI_REG16(0x6f12), 0x4c00 },
++	{ CCI_REG16(0x602a), 0x065a },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x602a), 0x139e },
++	{ CCI_REG16(0x6f12), 0x0100 },
++	{ CCI_REG16(0x602a), 0x139c },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x602a), 0x13a0 },
++	{ CCI_REG16(0x6f12), 0x0a00 },
++	{ CCI_REG16(0x6f12), 0x0120 },
++	{ CCI_REG16(0x602a), 0x2072 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x602a), 0x1a64 },
++	{ CCI_REG16(0x6f12), 0x0301 },
++	{ CCI_REG16(0x6f12), 0xff00 },
++	{ CCI_REG16(0x602a), 0x19e6 },
++	{ CCI_REG16(0x6f12), 0x0200 },
++	{ CCI_REG16(0x602a), 0x1a30 },
++	{ CCI_REG16(0x6f12), 0x3401 },
++	{ CCI_REG16(0x602a), 0x19f4 },
++	{ CCI_REG16(0x6f12), 0x0606 },
++	{ CCI_REG16(0x602a), 0x19f8 },
++	{ CCI_REG16(0x6f12), 0x1010 },
++	{ CCI_REG16(0x602a), 0x1b26 },
++	{ CCI_REG16(0x6f12), 0x6f80 },
++	{ CCI_REG16(0x6f12), 0xa060 },
++	{ CCI_REG16(0x602a), 0x1a3c },
++	{ CCI_REG16(0x6f12), 0x6207 },
++	{ CCI_REG16(0x602a), 0x1a48 },
++	{ CCI_REG16(0x6f12), 0x6207 },
++	{ CCI_REG16(0x602a), 0x1444 },
++	{ CCI_REG16(0x6f12), 0x2000 },
++	{ CCI_REG16(0x6f12), 0x2000 },
++	{ CCI_REG16(0x602a), 0x144c },
++	{ CCI_REG16(0x6f12), 0x3f00 },
++	{ CCI_REG16(0x6f12), 0x3f00 },
++	{ CCI_REG16(0x602a), 0x7f6c },
++	{ CCI_REG16(0x6f12), 0x0100 },
++	{ CCI_REG16(0x6f12), 0x2f00 },
++	{ CCI_REG16(0x6f12), 0xfa00 },
++	{ CCI_REG16(0x6f12), 0x2400 },
++	{ CCI_REG16(0x6f12), 0xe500 },
++	{ CCI_REG16(0x602a), 0x0650 },
++	{ CCI_REG16(0x6f12), 0x0600 },
++	{ CCI_REG16(0x602a), 0x0654 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x602a), 0x1a46 },
++	{ CCI_REG16(0x6f12), 0x8a00 },
++	{ CCI_REG16(0x602a), 0x1a52 },
++	{ CCI_REG16(0x6f12), 0xbf00 },
++	{ CCI_REG16(0x602a), 0x0674 },
++	{ CCI_REG16(0x6f12), 0x0500 },
++	{ CCI_REG16(0x6f12), 0x0500 },
++	{ CCI_REG16(0x6f12), 0x0500 },
++	{ CCI_REG16(0x6f12), 0x0500 },
++	{ CCI_REG16(0x602a), 0x0668 },
++	{ CCI_REG16(0x6f12), 0x0800 },
++	{ CCI_REG16(0x6f12), 0x0800 },
++	{ CCI_REG16(0x6f12), 0x0800 },
++	{ CCI_REG16(0x6f12), 0x0800 },
++	{ CCI_REG16(0x602a), 0x0684 },
++	{ CCI_REG16(0x6f12), 0x4001 },
++	{ CCI_REG16(0x602a), 0x0688 },
++	{ CCI_REG16(0x6f12), 0x4001 },
++	{ CCI_REG16(0x602a), 0x147c },
++	{ CCI_REG16(0x6f12), 0x1000 },
++	{ CCI_REG16(0x602a), 0x1480 },
++	{ CCI_REG16(0x6f12), 0x1000 },
++	{ CCI_REG16(0x602a), 0x19f6 },
++	{ CCI_REG16(0x6f12), 0x0904 },
++	{ CCI_REG16(0x602a), 0x0812 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x602a), 0x1a02 },
++	{ CCI_REG16(0x6f12), 0x1800 },
++	{ CCI_REG16(0x602a), 0x2104 },
++	{ CCI_REG16(0x6f12), 0x0018 },
++	{ CCI_REG16(0x602a), 0x2148 },
++	{ CCI_REG16(0x6f12), 0x0100 },
++	{ CCI_REG16(0x602a), 0x2042 },
++	{ CCI_REG16(0x6f12), 0x1a00 },
++	{ CCI_REG16(0x602a), 0x0874 },
++	{ CCI_REG16(0x6f12), 0x0100 },
++	{ CCI_REG16(0x602a), 0x09c0 },
++	{ CCI_REG16(0x6f12), 0x2008 },
++	{ CCI_REG16(0x602a), 0x09c4 },
++	{ CCI_REG16(0x6f12), 0x2000 },
++	{ CCI_REG16(0x602a), 0x19fe },
++	{ CCI_REG16(0x6f12), 0x0e1c },
++	{ CCI_REG16(0x602a), 0x4d92 },
++	{ CCI_REG16(0x6f12), 0x0100 },
++	{ CCI_REG16(0x602a), 0x8a88 },
++	{ CCI_REG16(0x6f12), 0x0100 },
++	{ CCI_REG16(0x602a), 0x4d94 },
++	{ CCI_REG16(0x6f12), 0x0005 },
++	{ CCI_REG16(0x6f12), 0x000a },
++	{ CCI_REG16(0x6f12), 0x0010 },
++	{ CCI_REG16(0x6f12), 0x0810 },
++	{ CCI_REG16(0x6f12), 0x000a },
++	{ CCI_REG16(0x6f12), 0x0040 },
++	{ CCI_REG16(0x6f12), 0x0810 },
++	{ CCI_REG16(0x6f12), 0x0810 },
++	{ CCI_REG16(0x6f12), 0x8002 },
++	{ CCI_REG16(0x6f12), 0xfd03 },
++	{ CCI_REG16(0x6f12), 0x0010 },
++	{ CCI_REG16(0x6f12), 0x1510 },
++	{ CCI_REG16(0x602a), 0x3570 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x602a), 0x3574 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x602a), 0x21e4 },
++	{ CCI_REG16(0x6f12), 0x0400 },
++	{ CCI_REG16(0x602a), 0x21ec },
++	{ CCI_REG16(0x6f12), 0x5000 },
++	{ CCI_REG16(0x602a), 0x2080 },
++	{ CCI_REG16(0x6f12), 0x0101 },
++	{ CCI_REG16(0x6f12), 0xff00 },
++	{ CCI_REG16(0x6f12), 0x7f01 },
++	{ CCI_REG16(0x6f12), 0x0001 },
++	{ CCI_REG16(0x6f12), 0x8001 },
++	{ CCI_REG16(0x6f12), 0xd244 },
++	{ CCI_REG16(0x6f12), 0xd244 },
++	{ CCI_REG16(0x6f12), 0x14f4 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x602a), 0x20ba },
++	{ CCI_REG16(0x6f12), 0x121c },
++	{ CCI_REG16(0x6f12), 0x111c },
++	{ CCI_REG16(0x6f12), 0x54f4 },
++	{ CCI_REG16(0x602a), 0x120e },
++	{ CCI_REG16(0x6f12), 0x1000 },
++	{ CCI_REG16(0x602a), 0x212e },
++	{ CCI_REG16(0x6f12), 0x0200 },
++	{ CCI_REG16(0x602a), 0x13ae },
++	{ CCI_REG16(0x6f12), 0x0101 },
++	{ CCI_REG16(0x602a), 0x0718 },
++	{ CCI_REG16(0x6f12), 0x0001 },
++	{ CCI_REG16(0x602a), 0x0710 },
++	{ CCI_REG16(0x6f12), 0x0002 },
++	{ CCI_REG16(0x6f12), 0x0804 },
++	{ CCI_REG16(0x6f12), 0x0100 },
++	{ CCI_REG16(0x602a), 0x1b5c },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x602a), 0x0786 },
++	{ CCI_REG16(0x6f12), 0x7701 },
++	{ CCI_REG16(0x602a), 0x2022 },
++	{ CCI_REG16(0x6f12), 0x0500 },
++	{ CCI_REG16(0x6f12), 0x0500 },
++	{ CCI_REG16(0x602a), 0x1360 },
++	{ CCI_REG16(0x6f12), 0x0100 },
++	{ CCI_REG16(0x602a), 0x1376 },
++	{ CCI_REG16(0x6f12), 0x0100 },
++	{ CCI_REG16(0x6f12), 0x6038 },
++	{ CCI_REG16(0x6f12), 0x7038 },
++	{ CCI_REG16(0x6f12), 0x8038 },
++	{ CCI_REG16(0x602a), 0x1386 },
++	{ CCI_REG16(0x6f12), 0x0b00 },
++	{ CCI_REG16(0x602a), 0x06fa },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x602a), 0x4a94 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x602a), 0x0a76 },
++	{ CCI_REG16(0x6f12), 0x1000 },
++	{ CCI_REG16(0x602a), 0x0aee },
++	{ CCI_REG16(0x6f12), 0x1000 },
++	{ CCI_REG16(0x602a), 0x0b66 },
++	{ CCI_REG16(0x6f12), 0x1000 },
++	{ CCI_REG16(0x602a), 0x0bde },
++	{ CCI_REG16(0x6f12), 0x1000 },
++	{ CCI_REG16(0x602a), 0x0be8 },
++	{ CCI_REG16(0x6f12), 0x3000 },
++	{ CCI_REG16(0x6f12), 0x3000 },
++	{ CCI_REG16(0x602a), 0x0c56 },
++	{ CCI_REG16(0x6f12), 0x1000 },
++	{ CCI_REG16(0x602a), 0x0c60 },
++	{ CCI_REG16(0x6f12), 0x3000 },
++	{ CCI_REG16(0x6f12), 0x3000 },
++	{ CCI_REG16(0x602a), 0x0cb6 },
++	{ CCI_REG16(0x6f12), 0x0100 },
++	{ CCI_REG16(0x602a), 0x0cf2 },
++	{ CCI_REG16(0x6f12), 0x0001 },
++	{ CCI_REG16(0x602a), 0x0cf0 },
++	{ CCI_REG16(0x6f12), 0x0101 },
++	{ CCI_REG16(0x602a), 0x11b8 },
++	{ CCI_REG16(0x6f12), 0x0100 },
++	{ CCI_REG16(0x602a), 0x11f6 },
++	{ CCI_REG16(0x6f12), 0x0020 },
++	{ CCI_REG16(0x602a), 0x4a74 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x602a), 0x218e },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x602a), 0x2268 },
++	{ CCI_REG16(0x6f12), 0xf279 },
++	{ CCI_REG16(0x602a), 0x5006 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x602a), 0x500e },
++	{ CCI_REG16(0x6f12), 0x0100 },
++	{ CCI_REG16(0x602a), 0x4e70 },
++	{ CCI_REG16(0x6f12), 0x2062 },
++	{ CCI_REG16(0x6f12), 0x5501 },
++	{ CCI_REG16(0x602a), 0x06dc },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6f12), 0x0000 },
++	{ CCI_REG16(0x6028), 0x4000 },
++	{ CCI_REG16(0xf46a), 0xae80 },
++	{ CCI_REG16(0x0344), 0x0000 },
++	{ CCI_REG16(0x0346), 0x0000 },
++	{ CCI_REG16(0x0348), 0x1fff },
++	{ CCI_REG16(0x034a), 0x181f },
++	{ CCI_REG16(0x034c), 0x0ff0 },
++	{ CCI_REG16(0x034e), 0x0c00 },
++	{ CCI_REG16(0x0350), 0x0008 },
++	{ CCI_REG16(0x0352), 0x0008 },
++	{ CCI_REG16(0x0900), 0x0122 },
++	{ CCI_REG16(0x0380), 0x0002 },
++	{ CCI_REG16(0x0382), 0x0002 },
++	{ CCI_REG16(0x0384), 0x0002 },
++	{ CCI_REG16(0x0386), 0x0002 },
++	{ CCI_REG16(0x0110), 0x1002 },
++	{ CCI_REG16(0x0114), 0x0301 },
++	{ CCI_REG16(0x0116), 0x3000 },
++	{ CCI_REG16(0x0136), 0x1300 },
++	{ CCI_REG16(0x013e), 0x00c8 },
++	{ CCI_REG16(0x0300), 0x0006 },
++	{ CCI_REG16(0x0302), 0x0001 },
++	{ CCI_REG16(0x0304), 0x0003 },
++	{ CCI_REG16(0x0306), 0x0083 },
++	{ CCI_REG16(0x0308), 0x0008 },
++	{ CCI_REG16(0x030a), 0x0001 },
++	{ CCI_REG16(0x030c), 0x0000 },
++	{ CCI_REG16(0x030e), 0x0003 },
++	{ CCI_REG16(0x0310), 0x0069 },
++	{ CCI_REG16(0x0312), 0x0000 },
++	{ CCI_REG16(0x080e), 0x0000 },
++	{ CCI_REG16(0x0340), 0x0c70 },
++	{ CCI_REG16(0x0342), 0x16d0 },
++	{ CCI_REG16(0x0702), 0x0000 },
++	{ CCI_REG16(0x0202), 0x0100 },
++	{ CCI_REG16(0x0200), 0x0100 },
++	{ CCI_REG16(0x0d00), 0x0101 },
++	{ CCI_REG16(0x0d02), 0x0101 },
++	{ CCI_REG16(0x0d04), 0x0102 },
++	{ CCI_REG16(0x6226), 0x0000 },
++};
++
++static int s5kjns_power_on(struct device *dev)
++{
++	struct s5kjns *sensor = to_s5kjns(dev_get_drvdata(dev));
++	int i, ret;
++
++	gpiod_set_value_cansleep(sensor->reset, 1);
++	fsleep(1000);
++	for (i = 0; i < ARRAY_SIZE(sensor->supplies); i++) {
++		ret = regulator_enable(sensor->supplies[i].consumer);
++		if (ret)
++			goto disable_supplies;
++		fsleep(1000);
++	}
++
++	gpiod_set_value_cansleep(sensor->reset, 0);
++	fsleep(1000);
++	ret = clk_prepare_enable(sensor->xclk);
++	if (ret) {
++		gpiod_set_value_cansleep(sensor->reset, 1);
++		fsleep(1000);
++		goto disable_supplies;
++	}
++	fsleep(15000);
++	return 0;
++
++disable_supplies:
++	while (i--) {
++		regulator_disable(sensor->supplies[i].consumer);
++		fsleep(1000);
++	}
++	return ret;
++}
++
++static int s5kjns_power_off(struct device *dev)
++{
++	struct s5kjns *sensor = to_s5kjns(dev_get_drvdata(dev));
++	int i;
++
++	clk_disable_unprepare(sensor->xclk);
++	fsleep(10000);
++	gpiod_set_value_cansleep(sensor->reset, 1);
++	fsleep(1000);
++	for (i = ARRAY_SIZE(sensor->supplies) - 1; i >= 0; i--) {
++		regulator_disable(sensor->supplies[i].consumer);
++		fsleep(1000);
++	}
++	return 0;
++}
++
++static int s5kjns_set_ctrl(struct v4l2_ctrl *ctrl)
++{
++	struct s5kjns *sensor = container_of(ctrl->handler, struct s5kjns, ctrls);
++	struct device *dev = sensor->sd.dev;
++	u16 reg;
++	int ret = 0, release;
++
++	switch (ctrl->id) {
++	case V4L2_CID_EXPOSURE:
++		reg = 0x0202;
++		break;
++	case V4L2_CID_ANALOGUE_GAIN:
++		reg = 0x0204;
++		break;
++	case V4L2_CID_TEST_PATTERN:
++		reg = 0x0601;
++		break;
++	default:
++		return 0;
++	}
++
++	ret = pm_runtime_get_if_in_use(dev);
++	if (ret <= 0)
++		return ret;
++	ret = 0;
++
++	cci_write(sensor->regmap, CCI_REG16(0x6028), 0x4000, &ret);
++	if (ctrl->id == V4L2_CID_TEST_PATTERN) {
++		cci_write(sensor->regmap, CCI_REG8(reg), ctrl->val, &ret);
++		pm_runtime_put(dev);
++		return ret;
++	}
++
++	cci_write(sensor->regmap, CCI_REG8(0x0104), 1, &ret);
++	cci_write(sensor->regmap, CCI_REG8(reg), ctrl->val >> 8, &ret);
++	cci_write(sensor->regmap, CCI_REG8(reg + 1), ctrl->val & 0xff, &ret);
++	/* Release group hold even when a control write failed. */
++	release = cci_write(sensor->regmap, CCI_REG8(0x0104), 0, NULL);
++	pm_runtime_put(dev);
++	return ret ? ret : release;
++}
++
++static const struct v4l2_ctrl_ops s5kjns_ctrl_ops = {
++	.s_ctrl = s5kjns_set_ctrl,
++};
++
++static int s5kjns_init_controls(struct s5kjns *sensor)
++{
++	struct v4l2_ctrl_handler *hdl = &sensor->ctrls;
++	struct v4l2_fwnode_device_properties props;
++	struct v4l2_ctrl *ctrl;
++	int ret;
++
++	ret = v4l2_fwnode_device_parse(sensor->sd.dev, &props);
++	if (ret)
++		return ret;
++	v4l2_ctrl_handler_init(hdl, 9);
++	ctrl = v4l2_ctrl_new_int_menu(hdl, NULL, V4L2_CID_LINK_FREQ, 0, 0,
++				      s5kjns_link_freq);
++	if (ctrl)
++		ctrl->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++	v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_PIXEL_RATE,
++			  S5KJNS_PIXEL_RATE, S5KJNS_PIXEL_RATE, 1, S5KJNS_PIXEL_RATE);
++	ctrl = v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_HBLANK,
++				 S5KJNS_HTS - S5KJNS_WIDTH, S5KJNS_HTS - S5KJNS_WIDTH,
++				 1, S5KJNS_HTS - S5KJNS_WIDTH);
++	if (ctrl)
++		ctrl->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++	ctrl = v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_VBLANK,
++				 S5KJNS_VTS - S5KJNS_HEIGHT, S5KJNS_VTS - S5KJNS_HEIGHT,
++				 1, S5KJNS_VTS - S5KJNS_HEIGHT);
++	if (ctrl)
++		ctrl->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++	v4l2_ctrl_new_std(hdl, &s5kjns_ctrl_ops, V4L2_CID_EXPOSURE,
++			  2, S5KJNS_EXPOSURE_MAX, 1, 0x0100);
++	v4l2_ctrl_new_std(hdl, &s5kjns_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
++			  32, 2048, 1, 32);
++	v4l2_ctrl_new_std_menu_items(hdl, &s5kjns_ctrl_ops, V4L2_CID_TEST_PATTERN,
++				     ARRAY_SIZE(s5kjns_test_pattern_menu) - 1,
++				     0, 0, s5kjns_test_pattern_menu);
++	v4l2_ctrl_new_fwnode_properties(hdl, &s5kjns_ctrl_ops, &props);
++	if (hdl->error) {
++		ret = hdl->error;
++		v4l2_ctrl_handler_free(hdl);
++		return ret;
++	}
++	sensor->sd.ctrl_handler = hdl;
++	return 0;
++}
++
++static int s5kjns_set_fmt(struct v4l2_subdev *sd,
++			  struct v4l2_subdev_state *state,
++			  struct v4l2_subdev_format *format)
++{
++	struct s5kjns *sensor = to_s5kjns(sd);
++
++	if (format->pad)
++		return -EINVAL;
++	if (format->which == V4L2_SUBDEV_FORMAT_ACTIVE && sensor->streaming)
++		return -EBUSY;
++
++	format->format = (struct v4l2_mbus_framefmt) {
++		.width = S5KJNS_WIDTH,
++		.height = S5KJNS_HEIGHT,
++		.code = S5KJNS_CODE,
++		.field = V4L2_FIELD_NONE,
++		.colorspace = V4L2_COLORSPACE_RAW,
++		.ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT,
++		.quantization = V4L2_QUANTIZATION_FULL_RANGE,
++		.xfer_func = V4L2_XFER_FUNC_NONE,
++	};
++	*v4l2_subdev_state_get_format(state, 0) = format->format;
++	return 0;
++}
++
++static int s5kjns_init_state(struct v4l2_subdev *sd,
++			     struct v4l2_subdev_state *state)
++{
++	struct v4l2_subdev_format format = { .which = V4L2_SUBDEV_FORMAT_TRY };
++
++	return s5kjns_set_fmt(sd, state, &format);
++}
++
++static int s5kjns_enum_code(struct v4l2_subdev *sd,
++			    struct v4l2_subdev_state *state,
++			    struct v4l2_subdev_mbus_code_enum *code)
++{
++	if (code->pad || code->index)
++		return -EINVAL;
++	code->code = S5KJNS_CODE;
++	return 0;
++}
++
++static int s5kjns_enum_size(struct v4l2_subdev *sd,
++			    struct v4l2_subdev_state *state,
++			    struct v4l2_subdev_frame_size_enum *size)
++{
++	if (size->pad || size->index || size->code != S5KJNS_CODE)
++		return -EINVAL;
++	size->min_width = S5KJNS_WIDTH;
++	size->max_width = S5KJNS_WIDTH;
++	size->min_height = S5KJNS_HEIGHT;
++	size->max_height = S5KJNS_HEIGHT;
++	return 0;
++}
++
++static int s5kjns_get_selection(struct v4l2_subdev *sd,
++				struct v4l2_subdev_state *state,
++				struct v4l2_subdev_selection *sel)
++{
++	if (sel->pad)
++		return -EINVAL;
++	switch (sel->target) {
++	case V4L2_SEL_TGT_NATIVE_SIZE:
++	case V4L2_SEL_TGT_CROP_BOUNDS:
++		sel->r = (struct v4l2_rect) { .width = 8192, .height = 6176 };
++		return 0;
++	case V4L2_SEL_TGT_CROP:
++	case V4L2_SEL_TGT_CROP_DEFAULT:
++		/* Two-by-two binning followed by an eight-pixel output crop. */
++		sel->r = (struct v4l2_rect) {
++			.left = 16,
++			.top = 16,
++			.width = S5KJNS_WIDTH * 2,
++			.height = S5KJNS_HEIGHT * 2,
++		};
++		return 0;
++	default:
++		return -EINVAL;
++	}
++}
++
++static int s5kjns_s_stream(struct v4l2_subdev *sd, int enable)
++{
++	struct s5kjns *sensor = to_s5kjns(sd);
++	struct v4l2_subdev_state *state;
++	int ret = 0;
++
++	state = v4l2_subdev_lock_and_get_active_state(sd);
++	if (sensor->streaming == !!enable)
++		goto unlock;
++	if (!enable) {
++		ret = cci_write(sensor->regmap, CCI_REG8(0x0100), 0, NULL);
++		sensor->streaming = false;
++		/* Reset and remove power even if the stream-off write failed. */
++		pm_runtime_put_sync(sd->dev);
++		goto unlock;
++	}
++
++	ret = pm_runtime_resume_and_get(sd->dev);
++	if (ret < 0)
++		goto unlock;
++	cci_multi_reg_write(sensor->regmap, s5kjns_reset_regs,
++			    ARRAY_SIZE(s5kjns_reset_regs), &ret);
++	if (ret)
++		goto power_off;
++	fsleep(13000);
++	cci_multi_reg_write(sensor->regmap, s5kjns_init_regs,
++			    ARRAY_SIZE(s5kjns_init_regs), &ret);
++	cci_multi_reg_write(sensor->regmap, s5kjns_4080x3072_regs,
++			    ARRAY_SIZE(s5kjns_4080x3072_regs), &ret);
++	if (!ret)
++		ret = __v4l2_ctrl_handler_setup(&sensor->ctrls);
++	cci_write(sensor->regmap, CCI_REG16(0x6028), 0x4000, &ret);
++	cci_write(sensor->regmap, CCI_REG16(0x0100), 0x0100, &ret);
++power_off:
++	if (ret)
++		pm_runtime_put_sync(sd->dev);
++	else
++		sensor->streaming = true;
++unlock:
++	v4l2_subdev_unlock_state(state);
++	return ret;
++}
++
++static const struct v4l2_subdev_video_ops s5kjns_video_ops = {
++	.s_stream = s5kjns_s_stream,
++};
++
++static const struct v4l2_subdev_pad_ops s5kjns_pad_ops = {
++	.enum_mbus_code = s5kjns_enum_code,
++	.enum_frame_size = s5kjns_enum_size,
++	.get_fmt = v4l2_subdev_get_fmt,
++	.set_fmt = s5kjns_set_fmt,
++	.get_selection = s5kjns_get_selection,
++};
++
++static const struct v4l2_subdev_ops s5kjns_ops = {
++	.video = &s5kjns_video_ops,
++	.pad = &s5kjns_pad_ops,
++};
++
++static const struct v4l2_subdev_internal_ops s5kjns_internal_ops = {
++	.init_state = s5kjns_init_state,
++};
++
++static int s5kjns_check_endpoint(struct device *dev)
++{
++	struct v4l2_fwnode_endpoint bus = { .bus_type = V4L2_MBUS_CSI2_DPHY };
++	struct fwnode_handle *ep;
++	unsigned long bitmap;
++	int ret, i;
++
++	ep = fwnode_graph_get_next_endpoint(dev_fwnode(dev), NULL);
++	if (!ep)
++		return -EINVAL;
++	ret = v4l2_fwnode_endpoint_alloc_parse(ep, &bus);
++	fwnode_handle_put(ep);
++	if (ret)
++		goto free;
++	ret = -EINVAL;
++	if (bus.bus.mipi_csi2.num_data_lanes != 4)
++		goto free;
++	for (i = 0; i < 4; i++)
++		if (bus.bus.mipi_csi2.data_lanes[i] != i + 1)
++			goto free;
++	ret = v4l2_link_freq_to_bitmap(dev, bus.link_frequencies,
++				       bus.nr_of_link_frequencies, s5kjns_link_freq,
++				       ARRAY_SIZE(s5kjns_link_freq), &bitmap);
++free:
++	v4l2_fwnode_endpoint_free(&bus);
++	return ret;
++}
++
++static int s5kjns_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct s5kjns *sensor;
++	u64 id;
++	int ret, i;
++
++	ret = s5kjns_check_endpoint(dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "Unsupported CSI-2 endpoint\n");
++	sensor = devm_kzalloc(dev, sizeof(*sensor), GFP_KERNEL);
++	if (!sensor)
++		return -ENOMEM;
++	sensor->regmap = devm_cci_regmap_init_i2c(client, 16);
++	if (IS_ERR(sensor->regmap))
++		return dev_err_probe(dev, PTR_ERR(sensor->regmap), "Failed to create regmap\n");
++	sensor->xclk = devm_v4l2_sensor_clk_get(dev, NULL);
++	if (IS_ERR(sensor->xclk))
++		return dev_err_probe(dev, PTR_ERR(sensor->xclk), "Failed to get sensor clock\n");
++	if (clk_get_rate(sensor->xclk) != 19200000)
++		return dev_err_probe(dev, -EINVAL, "Only a 19.2 MHz input clock is supported\n");
++	for (i = 0; i < ARRAY_SIZE(sensor->supplies); i++)
++		sensor->supplies[i].supply = s5kjns_supply_names[i];
++	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(sensor->supplies), sensor->supplies);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to get supplies\n");
++	sensor->reset = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
++	if (IS_ERR(sensor->reset))
++		return dev_err_probe(dev, PTR_ERR(sensor->reset), "Failed to get reset GPIO\n");
++
++	v4l2_i2c_subdev_init(&sensor->sd, client, &s5kjns_ops);
++	sensor->sd.internal_ops = &s5kjns_internal_ops;
++	sensor->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
++	sensor->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
++	sensor->pad.flags = MEDIA_PAD_FL_SOURCE;
++
++	ret = s5kjns_power_on(dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to power sensor\n");
++	ret = cci_read(sensor->regmap, CCI_REG16(0x0000), &id, NULL);
++	s5kjns_power_off(dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to read sensor ID\n");
++	if (id != 0x38ee)
++		return dev_err_probe(dev, -ENODEV, "Unexpected sensor ID: %#llx\n", id);
++
++	ret = s5kjns_init_controls(sensor);
++	if (ret)
++		return ret;
++	ret = media_entity_pads_init(&sensor->sd.entity, 1, &sensor->pad);
++	if (ret)
++		goto free_controls;
++	sensor->sd.state_lock = sensor->ctrls.lock;
++	ret = v4l2_subdev_init_finalize(&sensor->sd);
++	if (ret)
++		goto clean_entity;
++
++	pm_runtime_set_suspended(dev);
++	pm_runtime_enable(dev);
++	ret = v4l2_async_register_subdev_sensor(&sensor->sd);
++	if (ret)
++		goto disable_pm;
++	return 0;
++
++disable_pm:
++	pm_runtime_disable(dev);
++	v4l2_subdev_cleanup(&sensor->sd);
++clean_entity:
++	media_entity_cleanup(&sensor->sd.entity);
++free_controls:
++	v4l2_ctrl_handler_free(&sensor->ctrls);
++	return ret;
++}
++
++static void s5kjns_remove(struct i2c_client *client)
++{
++	struct v4l2_subdev *sd = i2c_get_clientdata(client);
++	struct s5kjns *sensor = to_s5kjns(sd);
++
++	v4l2_async_unregister_subdev(sd);
++	pm_runtime_disable(sd->dev);
++	if (!pm_runtime_status_suspended(sd->dev))
++		s5kjns_power_off(sd->dev);
++	pm_runtime_set_suspended(sd->dev);
++	v4l2_subdev_cleanup(sd);
++	media_entity_cleanup(&sd->entity);
++	v4l2_ctrl_handler_free(&sensor->ctrls);
++}
++
++static int s5kjns_suspend(struct device *dev)
++{
++	struct v4l2_subdev *sd = dev_get_drvdata(dev);
++	struct s5kjns *sensor = to_s5kjns(sd);
++	struct v4l2_subdev_state *state;
++	int ret;
++
++	state = v4l2_subdev_lock_and_get_active_state(sd);
++	ret = sensor->streaming ? -EBUSY : pm_runtime_force_suspend(dev);
++	v4l2_subdev_unlock_state(state);
++	return ret;
++}
++
++static const struct dev_pm_ops s5kjns_pm_ops = {
++	SYSTEM_SLEEP_PM_OPS(s5kjns_suspend, pm_runtime_force_resume)
++	RUNTIME_PM_OPS(s5kjns_power_off, s5kjns_power_on, NULL)
++};
++
++static const struct of_device_id s5kjns_of_match[] = {
++	{ .compatible = "samsung,s5kjns" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, s5kjns_of_match);
++
++static struct i2c_driver s5kjns_driver = {
++	.driver = {
++		.name = "s5kjns",
++		.of_match_table = s5kjns_of_match,
++		.pm = pm_ptr(&s5kjns_pm_ops),
++	},
++	.probe = s5kjns_probe,
++	.remove = s5kjns_remove,
++};
++module_i2c_driver(s5kjns_driver);
++
++MODULE_DESCRIPTION("Samsung S5KJNS image sensor driver");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/media/platform/qcom/camss/Makefile b/drivers/media/platform/qcom/camss/Makefile
+index 27898b3cc..1ac787164 100644
+--- a/drivers/media/platform/qcom/camss/Makefile
++++ b/drivers/media/platform/qcom/camss/Makefile
+@@ -8,6 +8,7 @@ qcom-camss-objs += \
+ 		camss-csid-4-7.o \
+ 		camss-csid-340.o \
+ 		camss-csid-680.o \
++		camss-csid-980.o \
+ 		camss-csid-gen2.o \
+ 		camss-csid-gen3.o \
+ 		camss-csiphy.o \
+@@ -27,6 +28,7 @@ qcom-camss-objs += \
+ 		camss-vfe-680.o \
+ 		camss-vfe-gen1.o \
+ 		camss-vfe-gen3.o \
++		camss-vfe-gen4.o \
+ 		camss-vfe-vbif.o \
+ 		camss-video.o
+ 
+diff --git a/drivers/media/platform/qcom/camss/camss-csid-980.c b/drivers/media/platform/qcom/camss/camss-csid-980.c
+new file mode 100644
+index 000000000..8acc1efea
+--- /dev/null
++++ b/drivers/media/platform/qcom/camss/camss-csid-980.c
+@@ -0,0 +1,468 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * camss-csid-980.c
++ *
++ * Qualcomm MSM Camera Subsystem - CSID (CSI Decoder) Module
++ *
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++#include <linux/completion.h>
++#include <linux/delay.h>
++#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/kernel.h>
++#include "camss.h"
++#include "camss-csid.h"
++#include "camss-csid-gen3.h"
++
++/* Reset and Command Registers */
++#define CSID_RST_CFG				0xC
++#define		RST_MODE				BIT(0)
++#define		RST_LOCATION				BIT(4)
++
++/* Reset and Command Registers */
++#define CSID_RST_CMD				0x10
++#define		SELECT_HW_RST				BIT(0)
++#define		SELECT_IRQ_RST				BIT(2)
++#define CSID_IRQ_CMD				0x14
++#define		IRQ_CMD_CLEAR				BIT(0)
++
++/* Register Update Commands, RUP/AUP */
++#define CSID_RUP_CMD				0x18
++#define CSID_AUP_CMD				0x1C
++#define		CSID_RUP_AUP_RDI(rdi)			(BIT(8) << (rdi))
++#define CSID_RUP_AUP_CMD			0x20
++#define		RUP_SET					BIT(0)
++
++#define CSID_LITE_RUP_AUP_CMD			0x18
++#define		CSID_LITE_RUP_RDI(rdi)		(BIT(4) << (rdi))
++#define		CSID_LITE_AUP_RDI(rdi)		(BIT(20) << (rdi))
++
++/* Top level interrupt registers */
++#define CSID_TOP_IRQ_STATUS			(csid_is_lite(csid) ? 0x7C : 0x84)
++#define CSID_TOP_IRQ_MASK			(csid_is_lite(csid) ? 0x80 : 0x88)
++#define CSID_TOP_IRQ_CLEAR			(csid_is_lite(csid) ? 0x84 : 0x8C)
++#define		INFO_RST_DONE				BIT(0)
++#define		BUF_DONE_IRQ_STATUS			BIT(csid_is_lite(csid) ? 13 : 3)
++
++/* Buffer done interrupt registers */
++#define CSID_BUF_DONE_IRQ_STATUS		(csid_is_lite(csid) ? 0x8C : 0xA4)
++#define		BUF_DONE_IRQ_STATUS_RDI_OFFSET		(csid_is_lite(csid) ? 1 : 16)
++#define CSID_BUF_DONE_IRQ_MASK			(csid_is_lite(csid) ? 0x90 : 0xA8)
++#define CSID_BUF_DONE_IRQ_CLEAR			(csid_is_lite(csid) ? 0x94 : 0xAC)
++
++/* CSI2 RX Configuration */
++#define CSID_CSI2_RX_CFG0			(csid_is_lite(csid) ? 0x200 : 0x400)
++#define		CSI2_RX_CFG0_NUM_ACTIVE_LANES		0
++#define		CSI2_RX_CFG0_PHY_SEL_BASE_IDX		1
++#define		CSI2_RX_CFG0_DL0_INPUT_SEL		4
++#define		CSI2_RX_CFG0_PHY_NUM_SEL		20
++#define CSID_CSI2_RX_CFG1			(csid_is_lite(csid) ? 0x204 : 0x404)
++#define		CSI2_RX_CFG1_ECC_CORRECTION_EN		BIT(0)
++#define		CSI2_RX_CFG1_VC_MODE			BIT(2)
++
++#define MSM_CSID_MAX_SRC_STREAMS_980		(csid_is_lite(csid) ? 4 : 5)
++
++#define CSID_RDI_CFG0(rdi)                                  \
++	({                                                  \
++		__typeof__(rdi) _rdi = (rdi);               \
++		csid_is_lite(csid) ? 0x500 + 0x100 * _rdi : \
++				     0xE00 + 0x200 * _rdi;  \
++	})
++#define		RDI_CFG0_RETIME_BS			BIT(5)
++#define		RDI_CFG0_TIMESTAMP_EN			BIT(6)
++#define		RDI_CFG0_TIMESTAMP_STB_SEL		BIT(8)
++#define		RDI_CFG0_DECODE_FORMAT			12
++#define		RDI_CFG0_DT				16
++#define		RDI_CFG0_VC				22
++#define		RDI_CFG0_DT_ID				27
++#define		RDI_CFG0_EN				BIT(31)
++
++/* RDI Control and Configuration */
++#define CSID_RDI_CTRL(rdi)                                  \
++	({                                                  \
++		__typeof__(rdi) _rdi = (rdi);               \
++		csid_is_lite(csid) ? 0x504 + 0x100 * _rdi : \
++				     0xE04 + 0x200 * _rdi;  \
++	})
++#define		RDI_CTRL_START_CMD			BIT(0)
++
++#define CSID_RDI_CFG1(rdi)                                  \
++	({                                                  \
++		__typeof__(rdi) _rdi = (rdi);               \
++		csid_is_lite(csid) ? 0x510 + 0x100 * _rdi : \
++				     0xE10 + 0x200 * _rdi;  \
++	})
++#define		RDI_CFG1_PACKING_FORMAT_MIPI		BIT(15)
++
++/* RDI Pixel Store Configuration */
++#define CSID_RDI_PIX_STORE_CFG0(rdi)		(0xE14 + 0x200 * (rdi))
++#define		RDI_PIX_STORE_CFG0_EN			BIT(0)
++#define		RDI_PIX_STORE_CFG0_MIN_HBI		1
++
++/* RDI IRQ Status in wrapper */
++#define CSID_CSI2_RDIN_IRQ_STATUS(rdi) \
++	((csid_is_lite(csid) ? 0xEC : 0x114) + 0x10 * (rdi))
++#define CSID_CSI2_RDIN_IRQ_MASK(rdi) \
++	((csid_is_lite(csid) ? 0xF0 : 0x118) + 0x10 * (rdi))
++#define CSID_CSI2_RDIN_IRQ_CLEAR(rdi) \
++	((csid_is_lite(csid) ? 0xF4 : 0x11C) + 0x10 * (rdi))
++#define		INFO_RUP_DONE				BIT(23)
++#define		INFO_CAMIF_SOF				BIT(4)
++#define CSID_RDI_TOP_IRQ(rdi)		BIT((csid_is_lite(csid) ? 8 : 16) + (rdi))
++#define CSID_RDI_IRQ_PATTERN(rdi) \
++	((csid_is_lite(csid) ? 0x548 : 0xE50) + (csid_is_lite(csid) ? 0x100 : 0x200) * (rdi))
++#define CSID_RDI_IRQ_PERIOD(rdi)		(CSID_RDI_IRQ_PATTERN(rdi) + 4)
++#define CSID_RDI_SOF_TS(rdi) \
++	((csid_is_lite(csid) ? 0x594 : 0xEA0) + (csid_is_lite(csid) ? 0x100 : 0x200) * (rdi))
++#define CSID_RDI_EOF_TS(rdi)		(CSID_RDI_SOF_TS(rdi) + 0x10)
++
++static void __csid_full_aup_rup_trigger(struct csid_device *csid)
++{
++	/* trigger SET in combined register */
++	writel(RUP_SET, csid->base + CSID_RUP_AUP_CMD);
++}
++
++static void __csid_aup_update(struct csid_device *csid, int port_id)
++{
++	if (csid_is_lite(csid)) {
++		/* CSID Lites in v980 follow the legacy way of a combined RUP
++		 * and AUP commands without an explicit SET register.
++		 */
++		csid->reg_update |= CSID_LITE_AUP_RDI(port_id);
++		writel(csid->reg_update, csid->base + CSID_LITE_RUP_AUP_CMD);
++	} else {
++		csid->aup_update |= CSID_RUP_AUP_RDI(port_id);
++		writel(csid->aup_update, csid->base + CSID_AUP_CMD);
++
++		/* CSID Fulls in v980 split AUP and RUP commands, which requires
++		 * additional SET operation to make registers modification take
++		 * effect.
++		 */
++		__csid_full_aup_rup_trigger(csid);
++	}
++}
++
++static void __csid_rup_update(struct csid_device *csid, int port_id)
++{
++	if (csid_is_lite(csid)) {
++		/* CSID Lites in v980 follow the legacy way of a combined RUP
++		 * and AUP commands without an explicit SET register.
++		 */
++		csid->reg_update |= CSID_LITE_RUP_RDI(port_id);
++		writel(csid->reg_update, csid->base + CSID_LITE_RUP_AUP_CMD);
++	} else {
++		csid->rup_update |= CSID_RUP_AUP_RDI(port_id);
++		writel(csid->rup_update, csid->base + CSID_RUP_CMD);
++
++		/* CSID Fulls in v980 split AUP and RUP commands, which requires
++		 * additional SET operation to make registers modification take
++		 * effect.
++		 */
++		__csid_full_aup_rup_trigger(csid);
++	}
++}
++
++static void __csid_aup_rup_clear(struct csid_device *csid, int port_id)
++{
++	/* Hardware clears the registers upon consuming the settings */
++	if (csid_is_lite(csid)) {
++		csid->reg_update &= ~CSID_LITE_RUP_RDI(port_id);
++		csid->reg_update &= ~CSID_LITE_AUP_RDI(port_id);
++	} else {
++		csid->aup_update &= ~CSID_RUP_AUP_RDI(port_id);
++		csid->rup_update &= ~CSID_RUP_AUP_RDI(port_id);
++	}
++}
++
++static void __csid_configure_rx(struct csid_device *csid,
++				struct csid_phy_config *phy)
++{
++	int val;
++
++	val = (phy->lane_cnt - 1) << CSI2_RX_CFG0_NUM_ACTIVE_LANES;
++	val |= phy->lane_assign << CSI2_RX_CFG0_DL0_INPUT_SEL;
++	val |= (phy->csiphy_id + CSI2_RX_CFG0_PHY_SEL_BASE_IDX)
++	       << CSI2_RX_CFG0_PHY_NUM_SEL;
++	writel(val, csid->base + CSID_CSI2_RX_CFG0);
++
++	val = CSI2_RX_CFG1_ECC_CORRECTION_EN;
++	writel(val, csid->base + CSID_CSI2_RX_CFG1);
++}
++
++static void __csid_configure_rx_vc(struct csid_device *csid, int vc)
++{
++	int val;
++
++	if (vc > 3) {
++		val = readl(csid->base + CSID_CSI2_RX_CFG1);
++		val |= CSI2_RX_CFG1_VC_MODE;
++		writel(val, csid->base + CSID_CSI2_RX_CFG1);
++	}
++}
++
++static void __csid_ctrl_rdi(struct csid_device *csid, int enable, u8 rdi)
++{
++	int val = 0;
++	u32 rdi_ctrl_offset = CSID_RDI_CTRL(rdi);
++
++	if (enable)
++		val = RDI_CTRL_START_CMD;
++
++	writel(val, csid->base + rdi_ctrl_offset);
++}
++
++static void __csid_configure_rdi_pix_store(struct csid_device *csid, u8 rdi)
++{
++	u32 val;
++
++	/*
++	 * Configure pixel store to allow absorption of hblanking or idle time.
++	 * This helps with horizontal crop and prevents line buffer conflicts.
++	 * Reset state is 0x8 which has MIN_HBI=4, we keep the default MIN_HBI
++	 * and just enable the pixel store functionality.
++	 */
++	val = (4 << RDI_PIX_STORE_CFG0_MIN_HBI) | RDI_PIX_STORE_CFG0_EN;
++	writel(val, csid->base + CSID_RDI_PIX_STORE_CFG0(rdi));
++}
++
++static void __csid_configure_rdi_stream(struct csid_device *csid, u8 enable, u8 port, u8 vc)
++{
++	u32 val;
++
++	/* Source pads matching RDI channels on hardware.
++	 * E.g. Pad 1 -> RDI0, Pad 2 -> RDI1, etc.
++	 */
++	struct v4l2_mbus_framefmt *input_format = &csid->fmt[MSM_CSID_PAD_FIRST_SRC + port];
++	const struct csid_format_info *format = csid_get_fmt_entry(csid->res->formats->formats,
++								   csid->res->formats->nformats,
++								   input_format->code);
++
++	/*
++	 * DT_ID is a two bit bitfield that is concatenated with
++	 * the four least significant bits of the five bit VC
++	 * bitfield to generate an internal CID value.
++	 *
++	 * CSID_RDI_CFG0(vc)
++	 * DT_ID : 28:27
++	 * VC    : 26:22
++	 * DT    : 21:16
++	 *
++	 * CID   : VC 3:0 << 2 | DT_ID 1:0
++	 */
++	u8 dt_id = vc & 0x03;
++	u32 rdi_cfg0_offset = CSID_RDI_CFG0(port);
++	u32 rdi_cfg1_offset = CSID_RDI_CFG1(port);
++	u32 rdi_ctrl_offset = CSID_RDI_CTRL(port);
++
++	val = RDI_CFG0_TIMESTAMP_EN;
++	val |= RDI_CFG0_TIMESTAMP_STB_SEL;
++	val |= RDI_CFG0_RETIME_BS;
++
++	/* note: for non-RDI path, this should be format->decode_format */
++	val |= DECODE_FORMAT_PAYLOAD_ONLY << RDI_CFG0_DECODE_FORMAT;
++	val |= vc << RDI_CFG0_VC;
++	val |= format->data_type << RDI_CFG0_DT;
++	val |= dt_id << RDI_CFG0_DT_ID;
++	writel(val, csid->base + rdi_cfg0_offset);
++
++	val = RDI_CFG1_PACKING_FORMAT_MIPI;
++	writel(val, csid->base + rdi_cfg1_offset);
++	writel(1, csid->base + CSID_RDI_IRQ_PATTERN(port));
++	writel(0, csid->base + CSID_RDI_IRQ_PERIOD(port));
++
++	/* Configure pixel store using dedicated register in 980 */
++	if (!csid_is_lite(csid))
++		__csid_configure_rdi_pix_store(csid, port);
++
++	val = 0;
++	writel(val, csid->base + rdi_ctrl_offset);
++
++	val = readl(csid->base + rdi_cfg0_offset);
++
++	if (enable)
++		val |= RDI_CFG0_EN;
++
++	writel(val, csid->base + rdi_cfg0_offset);
++}
++
++static void csid_configure_stream(struct csid_device *csid, u8 enable)
++{
++	u8 i, k;
++
++	__csid_configure_rx(csid, &csid->phy);
++
++	for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS_980; i++) {
++		if (csid->phy.en_vc & BIT(i)) {
++			u32 mask = readl(csid->base + CSID_CSI2_RDIN_IRQ_MASK(i));
++
++			writel(INFO_CAMIF_SOF, csid->base + CSID_CSI2_RDIN_IRQ_CLEAR(i));
++			mask = enable ? mask | INFO_CAMIF_SOF : mask & ~INFO_CAMIF_SOF;
++			writel(mask, csid->base + CSID_CSI2_RDIN_IRQ_MASK(i));
++			mask = readl(csid->base + CSID_TOP_IRQ_MASK);
++			mask = enable ? mask | CSID_RDI_TOP_IRQ(i) : mask & ~CSID_RDI_TOP_IRQ(i);
++			writel(mask, csid->base + CSID_TOP_IRQ_MASK);
++			writel(IRQ_CMD_CLEAR, csid->base + CSID_IRQ_CMD);
++			__csid_configure_rdi_stream(csid, enable, i, 0);
++			__csid_configure_rx_vc(csid, 0);
++
++			for (k = 0; enable && k < CAMSS_INIT_BUF_COUNT; k++) {
++				__csid_aup_update(csid, i);
++				__csid_rup_update(csid, i);
++			}
++
++			__csid_ctrl_rdi(csid, enable, i);
++		}
++	}
++}
++
++static int csid_configure_testgen_pattern(struct csid_device *csid, s32 val)
++{
++	return 0;
++}
++
++static void csid_subdev_reg_update(struct csid_device *csid, int port_id,
++				   bool clear)
++{
++	if (clear)
++		__csid_aup_rup_clear(csid, port_id);
++	else
++		__csid_aup_update(csid, port_id);
++}
++
++static u64 csid_read_timestamp(struct csid_device *csid, u32 offset)
++{
++	u32 hi, lo;
++
++	do {
++		hi = readl(csid->base + offset + 4);
++		lo = readl(csid->base + offset);
++	} while (hi != readl(csid->base + offset + 4));
++
++	return (u64)hi << 32 | lo;
++}
++
++/**
++ * csid_isr - CSID module interrupt service routine
++ * @irq: Interrupt line
++ * @dev: CSID device
++ *
++ * Return IRQ_HANDLED on success
++ */
++static irqreturn_t csid_isr(int irq, void *dev)
++{
++	struct csid_device *csid = dev;
++	u32 val, buf_done_val;
++	u8 reset_done;
++	int i;
++
++	val = readl(csid->base + CSID_TOP_IRQ_STATUS);
++	writel(val, csid->base + CSID_TOP_IRQ_CLEAR);
++
++	reset_done = val & INFO_RST_DONE;
++
++	buf_done_val = readl(csid->base + CSID_BUF_DONE_IRQ_STATUS);
++	writel(buf_done_val, csid->base + CSID_BUF_DONE_IRQ_CLEAR);
++
++	for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS_980; i++) {
++		if (csid->phy.en_vc & BIT(i)) {
++			bool done = buf_done_val & BIT(BUF_DONE_IRQ_STATUS_RDI_OFFSET + i);
++
++			val = readl(csid->base + CSID_CSI2_RDIN_IRQ_STATUS(i));
++			writel(val, csid->base + CSID_CSI2_RDIN_IRQ_CLEAR(i));
++
++			if (val & INFO_RUP_DONE)
++				csid_subdev_reg_update(csid, i, true);
++
++			if (val & INFO_CAMIF_SOF) {
++				/* A new SOF may follow an as-yet unhandled completion. */
++				if (done && csid_read_timestamp(csid, CSID_RDI_EOF_TS(i)) <
++				    csid_read_timestamp(csid, CSID_RDI_SOF_TS(i))) {
++					camss_buf_done(csid->camss, csid->id, i);
++					done = false;
++				}
++				camss_frame_start(csid->camss, csid->id, i);
++			}
++
++			if (done)
++				camss_buf_done(csid->camss, csid->id, i);
++		}
++	}
++
++	val = IRQ_CMD_CLEAR;
++	writel(val, csid->base + CSID_IRQ_CMD);
++
++	if (reset_done)
++		complete(&csid->reset_complete);
++
++	return IRQ_HANDLED;
++}
++
++/**
++ * csid_reset - Trigger reset on CSID module and wait to complete
++ * @csid: CSID device
++ *
++ * Return 0 on success or a negative error code otherwise
++ */
++static int csid_reset(struct csid_device *csid)
++{
++	unsigned long time;
++	u32 val;
++	int i;
++
++	reinit_completion(&csid->reset_complete);
++
++	val = INFO_RST_DONE | BUF_DONE_IRQ_STATUS;
++	writel(val, csid->base + CSID_TOP_IRQ_CLEAR);
++	writel(val, csid->base + CSID_TOP_IRQ_MASK);
++
++	val = 0;
++	for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS_980; i++) {
++		if (csid->phy.en_vc & BIT(i)) {
++			/*
++			 * Only need to clear buf done IRQ status here,
++			 * RUP done IRQ status will be cleared once isr
++			 * strobe generated by CSID_RST_CMD
++			 */
++			val |= BIT(BUF_DONE_IRQ_STATUS_RDI_OFFSET + i);
++		}
++	}
++	writel(val, csid->base + CSID_BUF_DONE_IRQ_CLEAR);
++	writel(val, csid->base + CSID_BUF_DONE_IRQ_MASK);
++
++	/* Clear all IRQ status with CLEAR bits set */
++	val = IRQ_CMD_CLEAR;
++	writel(val, csid->base + CSID_IRQ_CMD);
++
++	val = RST_LOCATION | RST_MODE;
++	writel(val, csid->base + CSID_RST_CFG);
++
++	val = SELECT_HW_RST | SELECT_IRQ_RST;
++	writel(val, csid->base + CSID_RST_CMD);
++
++	time = wait_for_completion_timeout(&csid->reset_complete,
++					   msecs_to_jiffies(CSID_RESET_TIMEOUT_MS));
++
++	if (!time) {
++		dev_err(csid->camss->dev, "CSID reset timeout\n");
++		return -ETIMEDOUT;
++	}
++
++	return 0;
++}
++
++static void csid_subdev_init(struct csid_device *csid)
++{
++	csid->testgen.nmodes = CSID_PAYLOAD_MODE_DISABLED;
++}
++
++const struct csid_hw_ops csid_ops_980 = {
++	.configure_stream = csid_configure_stream,
++	.configure_testgen_pattern = csid_configure_testgen_pattern,
++	.hw_version = csid_hw_version,
++	.isr = csid_isr,
++	.reset = csid_reset,
++	.src_pad_code = csid_src_pad_code,
++	.subdev_init = csid_subdev_init,
++	.reg_update = csid_subdev_reg_update,
++};
+diff --git a/drivers/media/platform/qcom/camss/camss-csid.c b/drivers/media/platform/qcom/camss/camss-csid.c
+index 51f20907f..e65d054ed 100644
+--- a/drivers/media/platform/qcom/camss/camss-csid.c
++++ b/drivers/media/platform/qcom/camss/camss-csid.c
+@@ -696,44 +696,28 @@ static int csid_set_power(struct v4l2_subdev *sd, int on)
+ 
+ 		ret = pm_runtime_resume_and_get(dev);
+ 		if (ret < 0)
+-			return ret;
++			goto put_parent;
+ 
+ 		ret = regulator_bulk_enable(csid->num_supplies,
+ 					    csid->supplies);
+-		if (ret < 0) {
+-			pm_runtime_put_sync(dev);
+-			return ret;
+-		}
++		if (ret < 0)
++			goto put_pm;
+ 
+ 		ret = csid_set_clock_rates(csid);
+-		if (ret < 0) {
+-			regulator_bulk_disable(csid->num_supplies,
+-					       csid->supplies);
+-			pm_runtime_put_sync(dev);
+-			return ret;
+-		}
++		if (ret < 0)
++			goto disable_regulators;
+ 
+ 		ret = camss_enable_clocks(csid->nclocks, csid->clock, dev);
+-		if (ret < 0) {
+-			regulator_bulk_disable(csid->num_supplies,
+-					       csid->supplies);
+-			pm_runtime_put_sync(dev);
+-			return ret;
+-		}
++		if (ret < 0)
++			goto disable_regulators;
+ 
+ 		csid->phy.need_vc_update = true;
+ 
+ 		enable_irq(csid->irq);
+ 
+ 		ret = csid->res->hw_ops->reset(csid);
+-		if (ret < 0) {
+-			disable_irq(csid->irq);
+-			camss_disable_clocks(csid->nclocks, csid->clock);
+-			regulator_bulk_disable(csid->num_supplies,
+-					       csid->supplies);
+-			pm_runtime_put_sync(dev);
+-			return ret;
+-		}
++		if (ret < 0)
++			goto disable_clocks;
+ 
+ 		csid->res->hw_ops->hw_version(csid);
+ 	} else {
+@@ -746,6 +730,17 @@ static int csid_set_power(struct v4l2_subdev *sd, int on)
+ 	}
+ 
+ 	return ret;
++
++disable_clocks:
++	disable_irq(csid->irq);
++	camss_disable_clocks(csid->nclocks, csid->clock);
++disable_regulators:
++	regulator_bulk_disable(csid->num_supplies, csid->supplies);
++put_pm:
++	pm_runtime_put_sync(dev);
++put_parent:
++	csid->res->parent_dev_ops->put(camss, csid->id);
++	return ret;
+ }
+ 
+ /*
+diff --git a/drivers/media/platform/qcom/camss/camss-csid.h b/drivers/media/platform/qcom/camss/camss-csid.h
+index 5296b10f6..2015da56c 100644
+--- a/drivers/media/platform/qcom/camss/camss-csid.h
++++ b/drivers/media/platform/qcom/camss/camss-csid.h
+@@ -154,7 +154,13 @@ struct csid_device {
+ 	void __iomem *base;
+ 	u32 irq;
+ 	char irq_name[30];
+-	u32 reg_update;
++	union {
++		u32 reg_update;
++		struct {
++			u32 rup_update;
++			u32 aup_update;
++		};
++	};
+ 	struct camss_clock *clock;
+ 	int nclocks;
+ 	struct regulator_bulk_data *supplies;
+@@ -216,6 +222,7 @@ extern const struct csid_hw_ops csid_ops_4_1;
+ extern const struct csid_hw_ops csid_ops_4_7;
+ extern const struct csid_hw_ops csid_ops_340;
+ extern const struct csid_hw_ops csid_ops_680;
++extern const struct csid_hw_ops csid_ops_980;
+ extern const struct csid_hw_ops csid_ops_gen2;
+ extern const struct csid_hw_ops csid_ops_gen3;
+ 
+diff --git a/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c b/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c
+index 638f77263..df2752279 100644
+--- a/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c
++++ b/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c
+@@ -804,6 +804,123 @@ csiphy_lane_regs lane_regs_sm8650[] = {
+ 	{0x0c10, 0x52, 0x00, CSIPHY_DEFAULT_PARAMS},
+ };
+ 
++/* 3nm 2PH v 2.3.0/2.4.0 2p5Gbps 4 lane DPHY mode */
++static const struct
++csiphy_lane_regs lane_regs_2_4_0[] = {
++	/* LN 0 */
++	{0x0094, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x00A0, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0090, 0x0F, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0098, 0x08, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0094, 0x07, 0xD1, CSIPHY_DEFAULT_PARAMS},
++	{0x0030, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0000, 0x8C, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0038, 0xFE, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x002C, 0x01, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0034, 0x0F, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x001C, 0x0A, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0014, 0x60, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x003C, 0xB8, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0004, 0x0C, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0020, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0008, 0x19, 0x00, CSIPHY_SETTLE_CNT_LOWER_BYTE},
++	{0x0010, 0x52, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0094, 0xD7, 0x00, CSIPHY_SKEW_CAL},
++	{0x005C, 0x54, 0x00, CSIPHY_SKEW_CAL},
++	{0x0060, 0xFD, 0x00, CSIPHY_SKEW_CAL},
++	{0x0064, 0x7F, 0x00, CSIPHY_SKEW_CAL},
++
++	/* LN 2 */
++	{0x0494, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x04A0, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0490, 0x0F, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0498, 0x08, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0494, 0x07, 0xD1, CSIPHY_DEFAULT_PARAMS},
++	{0x0430, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0400, 0x8C, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0438, 0xFE, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x042C, 0x01, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0434, 0x0F, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x041C, 0x0A, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0414, 0x60, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x043C, 0xB8, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0404, 0x0C, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0420, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0408, 0x19, 0x00, CSIPHY_SETTLE_CNT_LOWER_BYTE},
++	{0x0410, 0x52, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0494, 0xD7, 0x00, CSIPHY_SKEW_CAL},
++	{0x045C, 0x54, 0x00, CSIPHY_SKEW_CAL},
++	{0x0460, 0xFD, 0x00, CSIPHY_SKEW_CAL},
++	{0x0464, 0x7F, 0x00, CSIPHY_SKEW_CAL},
++
++	/* LN 4 */
++	{0x0894, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x08A0, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0890, 0x0F, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0898, 0x08, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0894, 0x07, 0xD1, CSIPHY_DEFAULT_PARAMS},
++	{0x0830, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0800, 0x8C, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0838, 0xFE, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x082C, 0x01, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0834, 0x0F, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x081C, 0x0A, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0814, 0x60, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x083C, 0xB8, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0804, 0x0C, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0820, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0808, 0x19, 0x00, CSIPHY_SETTLE_CNT_LOWER_BYTE},
++	{0x0810, 0x52, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0894, 0xD7, 0x00, CSIPHY_SKEW_CAL},
++	{0x085C, 0x54, 0x00, CSIPHY_SKEW_CAL},
++	{0x0860, 0xFD, 0x00, CSIPHY_SKEW_CAL},
++	{0x0864, 0x7F, 0x00, CSIPHY_SKEW_CAL},
++
++	/* LN 6 */
++	{0x0C94, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0CA0, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0C90, 0x0F, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0C98, 0x08, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0C94, 0x07, 0xD1, CSIPHY_DEFAULT_PARAMS},
++	{0x0C30, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0C00, 0x8C, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0C38, 0xFE, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0C2C, 0x01, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0C34, 0x0F, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0C1C, 0x0A, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0C14, 0x60, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0C3C, 0xB8, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0C04, 0x0C, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0C20, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0C08, 0x19, 0x00, CSIPHY_SETTLE_CNT_LOWER_BYTE},
++	{0x0C10, 0x52, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0C94, 0xD7, 0x00, CSIPHY_SKEW_CAL},
++	{0x0C5C, 0x54, 0x00, CSIPHY_SKEW_CAL},
++	{0x0C60, 0xFD, 0x00, CSIPHY_SKEW_CAL},
++	{0x0C64, 0x7F, 0x00, CSIPHY_SKEW_CAL},
++
++	/* LN CLK */
++	{0x0E94, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0EA0, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0E90, 0x0F, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0E98, 0x08, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0E94, 0x07, 0xD1, CSIPHY_DEFAULT_PARAMS},
++	{0x0E30, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0E28, 0x04, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0E00, 0x80, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0E0C, 0xFF, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0E38, 0x1F, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0E2C, 0x01, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0E34, 0x0F, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0E1C, 0x0A, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0E14, 0x60, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0E3C, 0xB8, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0E04, 0x0C, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0E20, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
++	{0x0E08, 0x19, 0x00, CSIPHY_SETTLE_CNT_LOWER_BYTE},
++	{0x0E10, 0x52, 0x00, CSIPHY_DEFAULT_PARAMS},
++};
++
+ /* 4nm 2PH v 2.1.2 2p5Gbps 4 lane DPHY mode */
+ static const struct
+ csiphy_lane_regs lane_regs_x1e80100[] = {
+@@ -1139,6 +1256,7 @@ static bool csiphy_is_gen2(u32 version)
+ 	case CAMSS_845:
+ 	case CAMSS_8550:
+ 	case CAMSS_8650:
++	case CAMSS_8750:
+ 	case CAMSS_8775P:
+ 	case CAMSS_X1E80100:
+ 		ret = true;
+@@ -1259,6 +1377,13 @@ static int csiphy_init(struct csiphy_device *csiphy)
+ 		regs->lane_regs = &lane_regs_sa8775p[0];
+ 		regs->lane_array_size = ARRAY_SIZE(lane_regs_sa8775p);
+ 		break;
++	case CAMSS_8750:
++		/* CSPHY v2.4.0 is backward compatible with v2.3.0 settings */
++		regs->lane_regs = &lane_regs_2_4_0[0];
++		regs->lane_array_size = ARRAY_SIZE(lane_regs_2_4_0);
++		regs->offset = 0x1000;
++		regs->common_status_offset = 0x138;
++		break;
+ 	default:
+ 		break;
+ 	}
+diff --git a/drivers/media/platform/qcom/camss/camss-vfe-gen4.c b/drivers/media/platform/qcom/camss/camss-vfe-gen4.c
+new file mode 100644
+index 000000000..2ee82898f
+--- /dev/null
++++ b/drivers/media/platform/qcom/camss/camss-vfe-gen4.c
+@@ -0,0 +1,212 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * camss-vfe-gen4.c
++ *
++ * Qualcomm MSM Camera Subsystem - VFE (Video Front End) Module gen4
++ *
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++#include <linux/interrupt.h>
++#include <linux/io.h>
++
++#include "camss.h"
++#include "camss-vfe.h"
++
++#define BUS_REG_BASE				(vfe_is_lite(vfe) ? 0x200 : 0x800)
++
++#define VFE_BUS_WM_CGC_OVERRIDE			(BUS_REG_BASE + 0x08)
++#define		WM_CGC_OVERRIDE_ALL			(0x7FFFFFF)
++
++#define VFE_BUS_WM_TEST_BUS_CTRL		(BUS_REG_BASE + 0x128)
++
++#define VFE_BUS_WM_CFG(n)			(BUS_REG_BASE + 0x500 + (n) * 0x100)
++#define		WM_CFG_EN				BIT(0)
++#define		WM_CFG_MODE				BIT(16)
++#define VFE_BUS_WM_IMAGE_ADDR(n)		(BUS_REG_BASE + 0x504 + (n) * 0x100)
++#define VFE_BUS_WM_FRAME_INCR(n)		(BUS_REG_BASE + 0x508 + (n) * 0x100)
++#define VFE_BUS_WM_IMAGE_CFG_0(n)		(BUS_REG_BASE + 0x50C + (n) * 0x100)
++#define		WM_IMAGE_CFG_0_DEFAULT_WIDTH		(0xFFFF)
++#define VFE_BUS_WM_IMAGE_CFG_2(n)		(BUS_REG_BASE + 0x514 + (n) * 0x100)
++#define		WM_IMAGE_CFG_2_DEFAULT_STRIDE		(0xFFFF)
++#define VFE_BUS_WM_PACKER_CFG(n)		(BUS_REG_BASE + 0x518 + (n) * 0x100)
++
++#define VFE_BUS_WM_IRQ_SUBSAMPLE_PERIOD(n)	(BUS_REG_BASE + 0x530 + (n) * 0x100)
++#define VFE_BUS_WM_IRQ_SUBSAMPLE_PATTERN(n)	(BUS_REG_BASE + 0x534 + (n) * 0x100)
++
++/* VFE lite has no such registers */
++#define VFE_BUS_WM_FRAMEDROP_PERIOD(n)		(BUS_REG_BASE + 0x538 + (n) * 0x100)
++#define VFE_BUS_WM_FRAMEDROP_PATTERN(n)		(BUS_REG_BASE + 0x53C + (n) * 0x100)
++
++#define VFE_BUS_WM_MMU_PREFETCH_CFG(n)		(BUS_REG_BASE + 0x560 + (n) * 0x100)
++#define VFE_BUS_WM_MMU_PREFETCH_MAX_OFFSET(n)	(BUS_REG_BASE + 0x564 + (n) * 0x100)
++
++/*
++ * IFE write master client IDs
++ *
++ * VIDEO_FULL			0
++ * VIDEO_DC4_Y			1
++ * VIDEO_DC4_C			2
++ * VIDEO_DC16_Y			3
++ * VIDEO_DC16_C			4
++ * DISPLAY_DS2_Y		5
++ * DISPLAY_DS2_C		6
++ * FD_Y				7
++ * FD_C				8
++ * IR_OUT			9
++ * STATS_AEC_BG			10
++ * STATS_AEC_BHIST		11
++ * STATS_TINTLESS_BG		12
++ * STATS_AWB_BG			13
++ * STATS_AWB_BFW		14
++ * STATS_AF_BHIST		15
++ * STATS_ALSC_BG		16
++ * STATS_FLICKER_BAYERRS	17
++ * STATS_TMC_BHIST		18
++ * PDAF_0			19
++ * PDAF_1			20
++ * PDAF_2			21
++ * PDAF_3			22
++ * RDI0				23
++ * RDI1				24
++ * RDI2				25
++ * RDI3				26
++ * RDI4				27
++ *
++ * IFE Lite write master client IDs
++ *
++ * RDI0			0
++ * RDI1			1
++ * RDI2			2
++ * RDI3			3
++ * GAMMA		4
++ * STATES_BE		5
++ */
++#define RDI_WM(n) ((vfe_is_lite(vfe) ? 0x0 : 0x17) + (n))
++
++static void vfe_wm_start(struct vfe_device *vfe, u8 wm, struct vfe_line *line)
++{
++	struct v4l2_pix_format_mplane *pix =
++		&line->video_out.active_fmt.fmt.pix_mp;
++
++	wm = RDI_WM(wm);
++
++	/* no clock gating at bus input */
++	writel(WM_CGC_OVERRIDE_ALL, vfe->base + VFE_BUS_WM_CGC_OVERRIDE);
++
++	writel(0x0, vfe->base + VFE_BUS_WM_TEST_BUS_CTRL);
++
++	writel(ALIGN(pix->plane_fmt[0].bytesperline, 16) * pix->height >> 8,
++	       vfe->base + VFE_BUS_WM_FRAME_INCR(wm));
++	writel((WM_IMAGE_CFG_0_DEFAULT_WIDTH & 0xFFFF),
++	       vfe->base + VFE_BUS_WM_IMAGE_CFG_0(wm));
++	writel(WM_IMAGE_CFG_2_DEFAULT_STRIDE,
++	       vfe->base + VFE_BUS_WM_IMAGE_CFG_2(wm));
++	writel(0, vfe->base + VFE_BUS_WM_PACKER_CFG(wm));
++
++	/* no dropped frames, one irq per frame */
++	if (!vfe_is_lite(vfe)) {
++		writel(0, vfe->base + VFE_BUS_WM_FRAMEDROP_PERIOD(wm));
++		writel(1, vfe->base + VFE_BUS_WM_FRAMEDROP_PATTERN(wm));
++	}
++
++	writel(0, vfe->base + VFE_BUS_WM_IRQ_SUBSAMPLE_PERIOD(wm));
++	writel(1, vfe->base + VFE_BUS_WM_IRQ_SUBSAMPLE_PATTERN(wm));
++
++	writel(1, vfe->base + VFE_BUS_WM_MMU_PREFETCH_CFG(wm));
++	writel(0xFFFFFFFF, vfe->base + VFE_BUS_WM_MMU_PREFETCH_MAX_OFFSET(wm));
++
++	writel(WM_CFG_EN | WM_CFG_MODE, vfe->base + VFE_BUS_WM_CFG(wm));
++}
++
++static void vfe_wm_stop(struct vfe_device *vfe, u8 wm)
++{
++	wm = RDI_WM(wm);
++	writel(0, vfe->base + VFE_BUS_WM_CFG(wm));
++}
++
++static void vfe_wm_update(struct vfe_device *vfe, u8 wm, u32 addr,
++			  struct vfe_line *line)
++{
++	wm = RDI_WM(wm);
++	writel(addr >> 8, vfe->base + VFE_BUS_WM_IMAGE_ADDR(wm));
++}
++
++static void vfe_reg_update(struct vfe_device *vfe, enum vfe_line_id line_id)
++{
++	int port_id = line_id;
++
++	camss_reg_update(vfe->camss, vfe->id, port_id, false);
++}
++
++static inline void vfe_reg_update_clear(struct vfe_device *vfe,
++					enum vfe_line_id line_id)
++{
++	int port_id = line_id;
++
++	camss_reg_update(vfe->camss, vfe->id, port_id, true);
++}
++
++static int vfe_prepare_buffer(struct camss_video *video, struct vb2_buffer *vb)
++{
++	struct camss_buffer *buf = container_of(to_vb2_v4l2_buffer(vb),
++					      struct camss_buffer, vb);
++	struct v4l2_pix_format_mplane *pix = &video->active_fmt.fmt.pix_mp;
++
++	/* Image addresses and frame increments are expressed in 256-byte units. */
++	if (!IS_ALIGNED(buf->addr[0], 256) ||
++	    !IS_ALIGNED(pix->plane_fmt[0].bytesperline * pix->height, 256))
++		return -EINVAL;
++
++	return 0;
++}
++
++static const struct camss_video_ops vfe_video_ops_gen4 = {
++	.prepare_buffer = vfe_prepare_buffer,
++	.queue_buffer = vfe_queue_buffer_v2,
++	.flush_buffers = vfe_flush_buffers,
++};
++
++static void vfe_subdev_init(struct device *dev, struct vfe_device *vfe)
++{
++	unsigned int i;
++
++	vfe->video_ops = vfe_video_ops_gen4;
++	for (i = 0; i < vfe->res->line_num; i++)
++		vfe->line[i].video_out.vb2_q.min_queued_buffers = CAMSS_INIT_BUF_COUNT;
++}
++
++static void vfe_global_reset(struct vfe_device *vfe)
++{
++	vfe_isr_reset_ack(vfe);
++}
++
++static irqreturn_t vfe_isr(int irq, void *dev)
++{
++	/* nop */
++	return IRQ_HANDLED;
++}
++
++static int vfe_halt(struct vfe_device *vfe)
++{
++	/* rely on vfe_disable_output() to stop the VFE */
++	return 0;
++}
++
++const struct vfe_hw_ops vfe_ops_gen4 = {
++	.global_reset = vfe_global_reset,
++	.hw_version = vfe_hw_version,
++	.isr = vfe_isr,
++	.pm_domain_off = vfe_pm_domain_off,
++	.pm_domain_on = vfe_pm_domain_on,
++	.reg_update = vfe_reg_update,
++	.reg_update_clear = vfe_reg_update_clear,
++	.subdev_init = vfe_subdev_init,
++	.vfe_disable = vfe_disable,
++	.vfe_enable = vfe_enable_v2,
++	.vfe_halt = vfe_halt,
++	.vfe_wm_start = vfe_wm_start,
++	.vfe_wm_stop = vfe_wm_stop,
++	.vfe_buf_done = vfe_buf_done,
++	.frame_start = vfe_frame_start,
++	.vfe_wm_update = vfe_wm_update,
++};
+diff --git a/drivers/media/platform/qcom/camss/camss-vfe.c b/drivers/media/platform/qcom/camss/camss-vfe.c
+index ad09593f5..7a38376d7 100644
+--- a/drivers/media/platform/qcom/camss/camss-vfe.c
++++ b/drivers/media/platform/qcom/camss/camss-vfe.c
+@@ -20,6 +20,7 @@
+ #include <linux/spinlock.h>
+ #include <media/media-entity.h>
+ #include <media/v4l2-device.h>
++#include <media/v4l2-event.h>
+ #include <media/v4l2-subdev.h>
+ 
+ #include "camss-vfe.h"
+@@ -352,6 +353,7 @@ static u32 vfe_src_pad_code(struct vfe_line *line, u32 sink_code,
+ 	case CAMSS_845:
+ 	case CAMSS_8550:
+ 	case CAMSS_8650:
++	case CAMSS_8750:
+ 	case CAMSS_8775P:
+ 	case CAMSS_X1E80100:
+ 		switch (sink_code) {
+@@ -442,6 +444,34 @@ u32 vfe_hw_version(struct vfe_device *vfe)
+ 	return hw_version;
+ }
+ 
++void vfe_frame_start(struct vfe_device *vfe, int wm)
++{
++	struct v4l2_event event = { .type = V4L2_EVENT_FRAME_SYNC };
++	struct vfe_output *output;
++	struct vfe_line *line;
++	unsigned long flags;
++
++	spin_lock_irqsave(&vfe->output_lock, flags);
++	if (vfe->wm_output_map[wm] == VFE_LINE_NONE)
++		goto out_unlock;
++
++	line = &vfe->line[vfe->wm_output_map[wm]];
++	output = &line->output;
++	if (output->state != VFE_OUTPUT_ON)
++		goto out_unlock;
++
++	/* Count frames even when there is no buffer available for capture. */
++	event.u.frame_sync.frame_sequence = output->sequence++;
++	output->frame_started = true;
++	spin_unlock_irqrestore(&vfe->output_lock, flags);
++
++	v4l2_event_queue(line->subdev.devnode, &event);
++	return;
++
++out_unlock:
++	spin_unlock_irqrestore(&vfe->output_lock, flags);
++}
++
+ /*
+  * vfe_buf_done - Process write master done interrupt
+  * @vfe: VFE Device
+@@ -449,13 +479,14 @@ u32 vfe_hw_version(struct vfe_device *vfe)
+  */
+ void vfe_buf_done(struct vfe_device *vfe, int wm)
+ {
+-	struct vfe_line *line = &vfe->line[vfe->wm_output_map[wm]];
++	struct vfe_line *line;
+ 	const struct vfe_hw_ops *ops = vfe->res->hw_ops;
+ 	struct camss_buffer *ready_buf;
+ 	struct vfe_output *output;
+ 	unsigned long flags;
+ 	u32 index;
+ 	u64 ts = ktime_get_ns();
++	enum vb2_buffer_state state = VB2_BUF_STATE_DONE;
+ 
+ 	spin_lock_irqsave(&vfe->output_lock, flags);
+ 
+@@ -464,7 +495,8 @@ void vfe_buf_done(struct vfe_device *vfe, int wm)
+ 				    "Received wm done for unmapped index\n");
+ 		goto out_unlock;
+ 	}
+-	output = &vfe->line[vfe->wm_output_map[wm]].output;
++	line = &vfe->line[vfe->wm_output_map[wm]];
++	output = &line->output;
+ 
+ 	ready_buf = output->buf[0];
+ 	if (!ready_buf) {
+@@ -474,7 +506,13 @@ void vfe_buf_done(struct vfe_device *vfe, int wm)
+ 	}
+ 
+ 	ready_buf->vb.vb2_buf.timestamp = ts;
+-	ready_buf->vb.sequence = output->sequence++;
++	if (ops->frame_start) {
++		ready_buf->vb.sequence = output->sequence - 1;
++		if (!output->frame_started)
++			state = VB2_BUF_STATE_ERROR;
++	} else {
++		ready_buf->vb.sequence = output->sequence++;
++	}
+ 
+ 	index = 0;
+ 	output->buf[0] = output->buf[1];
+@@ -494,7 +532,7 @@ void vfe_buf_done(struct vfe_device *vfe, int wm)
+ 
+ 	spin_unlock_irqrestore(&vfe->output_lock, flags);
+ 
+-	vb2_buffer_done(&ready_buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
++	vb2_buffer_done(&ready_buf->vb.vb2_buf, state);
+ 
+ 	return;
+ 
+@@ -540,6 +578,7 @@ int vfe_enable_output_v2(struct vfe_line *line)
+ 	output->state = VFE_OUTPUT_ON;
+ 
+ 	output->sequence = 0;
++	output->frame_started = false;
+ 	output->wait_reg_update = 0;
+ 	reinit_completion(&output->reg_update);
+ 
+@@ -552,7 +591,9 @@ int vfe_enable_output_v2(struct vfe_line *line)
+ 		output->gen2.active_num++;
+ 		ops->vfe_wm_update(vfe, output->wm_idx[0],
+ 				   output->buf[i]->addr[0], line);
+-		ops->reg_update(vfe, line->id);
++
++		if (!vfe->res->reg_update_after_csid_config)
++			ops->reg_update(vfe, line->id);
+ 	}
+ 
+ 	spin_unlock_irqrestore(&vfe->output_lock, flags);
+@@ -1963,8 +2004,23 @@ static int vfe_link_setup(struct media_entity *entity,
+ 	return 0;
+ }
+ 
++static int vfe_subscribe_event(struct v4l2_subdev *sd, struct v4l2_fh *fh,
++			       struct v4l2_event_subscription *sub)
++{
++	struct vfe_line *line = v4l2_get_subdevdata(sd);
++	struct vfe_device *vfe = to_vfe(line);
++
++	if (!vfe->res->hw_ops->frame_start ||
++	    sub->type != V4L2_EVENT_FRAME_SYNC || sub->id)
++		return -EINVAL;
++
++	return v4l2_event_subscribe(fh, sub, 16, NULL);
++}
++
+ static const struct v4l2_subdev_core_ops vfe_core_ops = {
+ 	.s_power = vfe_set_power,
++	.subscribe_event = vfe_subscribe_event,
++	.unsubscribe_event = v4l2_event_subdev_unsubscribe,
+ };
+ 
+ static const struct v4l2_subdev_video_ops vfe_video_ops = {
+@@ -2009,6 +2065,7 @@ static int vfe_bpl_align_rdi(struct vfe_device *vfe)
+ 	case CAMSS_845:
+ 	case CAMSS_8550:
+ 	case CAMSS_8650:
++	case CAMSS_8750:
+ 	case CAMSS_8775P:
+ 	case CAMSS_X1E80100:
+ 		ret = 16;
+@@ -2070,6 +2127,8 @@ int msm_vfe_register_entities(struct vfe_device *vfe,
+ 		v4l2_subdev_init(sd, &vfe_v4l2_ops);
+ 		sd->internal_ops = &vfe_v4l2_internal_ops;
+ 		sd->flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
++		if (vfe->res->hw_ops->frame_start)
++			sd->flags |= V4L2_SUBDEV_FL_HAS_EVENTS;
+ 		if (i == VFE_LINE_PIX && vfe->res->is_lite == false)
+ 			snprintf(sd->name, ARRAY_SIZE(sd->name), "%s%d_%s",
+ 				 MSM_VFE_NAME, vfe->id, "pix");
+diff --git a/drivers/media/platform/qcom/camss/camss-vfe.h b/drivers/media/platform/qcom/camss/camss-vfe.h
+index ae9dad353..621eee07d 100644
+--- a/drivers/media/platform/qcom/camss/camss-vfe.h
++++ b/drivers/media/platform/qcom/camss/camss-vfe.h
+@@ -77,6 +77,7 @@ struct vfe_output {
+ 	};
+ 	enum vfe_output_state state;
+ 	unsigned int sequence;
++	bool frame_started;
+ 
+ 	int wait_reg_update;
+ 	struct completion sof;
+@@ -118,6 +119,7 @@ struct vfe_hw_ops {
+ 			     struct vfe_line *line);
+ 	void (*vfe_wm_stop)(struct vfe_device *vfe, u8 wm);
+ 	void (*vfe_buf_done)(struct vfe_device *vfe, int port_id);
++	void (*frame_start)(struct vfe_device *vfe, int port_id);
+ 	void (*vfe_wm_update)(struct vfe_device *vfe, u8 wm, u32 addr,
+ 			      struct vfe_line *line);
+ };
+@@ -133,6 +135,7 @@ struct vfe_isr_ops {
+ 
+ struct vfe_subdev_resources {
+ 	bool is_lite;
++	bool reg_update_after_csid_config;
+ 	u8 line_num;
+ 	bool has_pd;
+ 	char *pd_name;
+@@ -249,6 +252,7 @@ extern const struct vfe_hw_ops vfe_ops_340;
+ extern const struct vfe_hw_ops vfe_ops_480;
+ extern const struct vfe_hw_ops vfe_ops_680;
+ extern const struct vfe_hw_ops vfe_ops_gen3;
++extern const struct vfe_hw_ops vfe_ops_gen4;
+ 
+ int vfe_get(struct vfe_device *vfe);
+ void vfe_put(struct vfe_device *vfe);
+@@ -284,6 +288,7 @@ int vfe_enable_v2(struct vfe_line *line);
+  * @wm: Write master id
+  */
+ void vfe_buf_done(struct vfe_device *vfe, int wm);
++void vfe_frame_start(struct vfe_device *vfe, int wm);
+ 
+ /*
+  * vfe_get_output_v2 - Get vfe output line
+diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/media/platform/qcom/camss/camss-video.c
+index 0852eb6f1..ee9ffd043 100644
+--- a/drivers/media/platform/qcom/camss/camss-video.c
++++ b/drivers/media/platform/qcom/camss/camss-video.c
+@@ -155,7 +155,10 @@ static int video_buf_init(struct vb2_buffer *vb)
+ 	const struct v4l2_pix_format_mplane *format =
+ 						&video->active_fmt.fmt.pix_mp;
+ 	struct sg_table *sgt;
+-	unsigned int i;
++	struct scatterlist *sg;
++	dma_addr_t end;
++	unsigned int i, j;
++	size_t contiguous;
+ 
+ 	for (i = 0; i < format->num_planes; i++) {
+ 		sgt = vb2_dma_sg_plane_desc(vb, i);
+@@ -163,6 +166,16 @@ static int video_buf_init(struct vb2_buffer *vb)
+ 			return -EFAULT;
+ 
+ 		buffer->addr[i] = sg_dma_address(sgt->sgl);
++		end = buffer->addr[i];
++		contiguous = 0;
++		for_each_sgtable_dma_sg(sgt, sg, j) {
++			if (sg_dma_address(sg) != end)
++				break;
++			contiguous += sg_dma_len(sg);
++			end += sg_dma_len(sg);
++		}
++		if (contiguous < format->plane_fmt[i].sizeimage)
++			return -EINVAL;
+ 	}
+ 
+ 	if (format->pixelformat == V4L2_PIX_FMT_NV12 ||
+@@ -193,6 +206,9 @@ static int video_buf_prepare(struct vb2_buffer *vb)
+ 
+ 	vbuf->field = V4L2_FIELD_NONE;
+ 
++	if (video->ops->prepare_buffer)
++		return video->ops->prepare_buffer(video, vb);
++
+ 	return 0;
+ }
+ 
+@@ -249,11 +265,37 @@ static int video_prepare_streaming(struct vb2_queue *q)
+ 	return ret;
+ }
+ 
++/* Stop the started subdevices, excluding the one that failed to start. */
++static void video_stop_subdevices(struct camss_video *video,
++				  struct media_entity *stop)
++{
++	struct media_entity *entity = &video->vdev.entity;
++	struct v4l2_subdev *subdev;
++	struct media_pad *pad;
++	int ret;
++
++	while (entity != stop) {
++		pad = &entity->pads[0];
++		if (!(pad->flags & MEDIA_PAD_FL_SINK))
++			break;
++		pad = media_pad_remote_pad_first(pad);
++		if (!pad || !is_media_entity_v4l2_subdev(pad->entity))
++			break;
++		entity = pad->entity;
++		if (entity == stop)
++			break;
++		subdev = media_entity_to_v4l2_subdev(entity);
++		ret = v4l2_subdev_call(subdev, video, s_stream, 0);
++		if (ret && ret != -ENOIOCTLCMD)
++			dev_err(video->camss->dev, "Video pipeline stop failed: %d\n", ret);
++	}
++}
++
+ static int video_start_streaming(struct vb2_queue *q, unsigned int count)
+ {
+ 	struct camss_video *video = vb2_get_drv_priv(q);
+ 	struct video_device *vdev = &video->vdev;
+-	struct media_entity *entity;
++	struct media_entity *entity = &vdev->entity;
+ 	struct media_pad *pad;
+ 	struct v4l2_subdev *subdev;
+ 	int ret;
+@@ -268,7 +310,6 @@ static int video_start_streaming(struct vb2_queue *q, unsigned int count)
+ 	if (ret < 0)
+ 		goto error;
+ 
+-	entity = &vdev->entity;
+ 	while (1) {
+ 		pad = &entity->pads[0];
+ 		if (!(pad->flags & MEDIA_PAD_FL_SINK))
+@@ -289,6 +330,7 @@ static int video_start_streaming(struct vb2_queue *q, unsigned int count)
+ 	return 0;
+ 
+ error:
++	video_stop_subdevices(video, entity);
+ 	video_device_pipeline_stop(vdev);
+ 
+ flush_buffers:
+@@ -300,35 +342,9 @@ static int video_start_streaming(struct vb2_queue *q, unsigned int count)
+ static void video_stop_streaming(struct vb2_queue *q)
+ {
+ 	struct camss_video *video = vb2_get_drv_priv(q);
+-	struct video_device *vdev = &video->vdev;
+-	struct media_entity *entity;
+-	struct media_pad *pad;
+-	struct v4l2_subdev *subdev;
+-	int ret;
+-
+-	entity = &vdev->entity;
+-	while (1) {
+-		pad = &entity->pads[0];
+-		if (!(pad->flags & MEDIA_PAD_FL_SINK))
+-			break;
+-
+-		pad = media_pad_remote_pad_first(pad);
+-		if (!pad || !is_media_entity_v4l2_subdev(pad->entity))
+-			break;
+-
+-		entity = pad->entity;
+-		subdev = media_entity_to_v4l2_subdev(entity);
+-
+-		ret = v4l2_subdev_call(subdev, video, s_stream, 0);
+-
+-		if (ret) {
+-			dev_err(video->camss->dev, "Video pipeline stop failed: %d\n", ret);
+-			return;
+-		}
+-	}
+-
+-	video_device_pipeline_stop(vdev);
+ 
++	video_stop_subdevices(video, NULL);
++	video_device_pipeline_stop(&video->vdev);
+ 	video->ops->flush_buffers(video, VB2_BUF_STATE_ERROR);
+ }
+ 
+diff --git a/drivers/media/platform/qcom/camss/camss-video.h b/drivers/media/platform/qcom/camss/camss-video.h
+index d3e56e240..af046ecb7 100644
+--- a/drivers/media/platform/qcom/camss/camss-video.h
++++ b/drivers/media/platform/qcom/camss/camss-video.h
+@@ -28,6 +28,7 @@ struct camss_buffer {
+ struct camss_video;
+ 
+ struct camss_video_ops {
++	int (*prepare_buffer)(struct camss_video *vid, struct vb2_buffer *vb);
+ 	int (*queue_buffer)(struct camss_video *vid, struct camss_buffer *buf);
+ 	int (*flush_buffers)(struct camss_video *vid,
+ 			     enum vb2_buffer_state state);
+diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
+index f8e5cf9f3..4ea77bf13 100644
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@ -4103,6 +4103,349 @@ static const struct resources_icc icc_res_sa8775p[] = {
+ 	},
+ };
+ 
++static const struct camss_subdev_resources csiphy_res_8750[] = {
++	/* CSIPHY0 */
++	{
++		.regulators = {
++			{ .supply = "vdd-csiphy0-0p9", .init_load_uA = 148000 },
++			{ .supply = "vdd-csiphy0-1p2", .init_load_uA = 14660 }
++		},
++		.clock = { "csiphy0", "csiphy0_timer",
++			   "cpas_ahb", "cpas_fast_ahb" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000 },
++				{ 0 },
++				{ 0 } },
++		.reg = { "csiphy0" },
++		.interrupt = { "csiphy0" },
++		.csiphy = {
++			.id = 0,
++			.hw_ops = &csiphy_ops_3ph_1_0,
++			.formats = &csiphy_formats_sdm845
++		}
++	},
++	/* CSIPHY1 */
++	{
++		.regulators = {
++			{ .supply = "vdd-csiphy1-0p9", .init_load_uA = 148000 },
++			{ .supply = "vdd-csiphy1-1p2", .init_load_uA = 14660 }
++		},
++		.clock = { "csiphy1", "csiphy1_timer",
++			   "cpas_ahb", "cpas_fast_ahb" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000 },
++				{ 0 },
++				{ 0 } },
++		.reg = { "csiphy1" },
++		.interrupt = { "csiphy1" },
++		.csiphy = {
++			.id = 1,
++			.hw_ops = &csiphy_ops_3ph_1_0,
++			.formats = &csiphy_formats_sdm845
++		}
++	},
++	/* CSIPHY2 */
++	{
++		.regulators = {
++			{ .supply = "vdd-csiphy2-0p9", .init_load_uA = 148000 },
++			{ .supply = "vdd-csiphy2-1p2", .init_load_uA = 14660 }
++		},
++		.clock = { "csiphy2", "csiphy2_timer",
++			   "cpas_ahb", "cpas_fast_ahb" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000 },
++				{ 0 },
++				{ 0 } },
++		.reg = { "csiphy2" },
++		.interrupt = { "csiphy2" },
++		.csiphy = {
++			.id = 2,
++			.hw_ops = &csiphy_ops_3ph_1_0,
++			.formats = &csiphy_formats_sdm845
++		}
++	},
++	/* CSIPHY3 */
++	{
++		.regulators = {
++			{ .supply = "vdd-csiphy3-0p9", .init_load_uA = 148000 },
++			{ .supply = "vdd-csiphy3-1p2", .init_load_uA = 14660 }
++		},
++		.clock = { "csiphy3", "csiphy3_timer",
++			   "cpas_ahb", "cpas_fast_ahb" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000 },
++				{ 0 },
++				{ 0 } },
++		.reg = { "csiphy3" },
++		.interrupt = { "csiphy3" },
++		.csiphy = {
++			.id = 3,
++			.hw_ops = &csiphy_ops_3ph_1_0,
++			.formats = &csiphy_formats_sdm845
++		}
++	},
++	/* CSIPHY4 */
++	{
++		.regulators = {
++			{ .supply = "vdd-csiphy4-0p9", .init_load_uA = 148000 },
++			{ .supply = "vdd-csiphy4-1p2", .init_load_uA = 14660 }
++		},
++		.clock = { "csiphy4", "csiphy4_timer",
++			   "cpas_ahb", "cpas_fast_ahb" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000 },
++				{ 0 },
++				{ 0 } },
++		.reg = { "csiphy4" },
++		.interrupt = { "csiphy4" },
++		.csiphy = {
++			.id = 4,
++			.hw_ops = &csiphy_ops_3ph_1_0,
++			.formats = &csiphy_formats_sdm845
++		}
++	},
++	/* CSIPHY5 */
++	{
++		.regulators = {
++			{ .supply = "vdd-csiphy5-0p9", .init_load_uA = 148000 },
++			{ .supply = "vdd-csiphy5-1p2", .init_load_uA = 14660 }
++		},
++		.clock = { "csiphy5", "csiphy5_timer",
++			   "cpas_ahb", "cpas_fast_ahb" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000 },
++				{ 0 },
++				{ 0 } },
++		.reg = { "csiphy5" },
++		.interrupt = { "csiphy5" },
++		.csiphy = {
++			.id = 5,
++			.hw_ops = &csiphy_ops_3ph_1_0,
++			.formats = &csiphy_formats_sdm845
++		}
++	},
++};
++
++static const struct camss_subdev_resources csid_res_8750[] = {
++	/* CSID0 */
++	{
++		.clock = { "csid", "csid_csiphy_rx" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000, 480000000 } },
++		.reg = { "csid0" },
++		.interrupt = { "csid0" },
++		.csid = {
++			.is_lite = false,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_980,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID1 */
++	{
++		.clock = { "csid", "csid_csiphy_rx" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000, 480000000 } },
++		.reg = { "csid1" },
++		.interrupt = { "csid1" },
++		.csid = {
++			.is_lite = false,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_980,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID2 */
++	{
++		.clock = { "csid", "csid_csiphy_rx" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000, 480000000 } },
++		.reg = { "csid2" },
++		.interrupt = { "csid2" },
++		.csid = {
++			.is_lite = false,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_980,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID_LITE0 */
++	{
++		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000, 480000000 } },
++		.reg = { "csid_lite0" },
++		.interrupt = { "csid_lite0" },
++		.csid = {
++			.is_lite = true,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_980,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID_LITE1 */
++	{
++		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000, 480000000 } },
++		.reg = { "csid_lite1" },
++		.interrupt = { "csid_lite1" },
++		.csid = {
++			.is_lite = true,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_980,
++			.formats = &csid_formats_gen2
++		}
++	}
++};
++
++static const struct camss_subdev_resources vfe_res_8750[] = {
++	/* VFE0 - TFE Full */
++	{
++		.clock = { "gcc_axi_hf", "vfe0_fast_ahb", "vfe0",
++			   "cpas_vfe0", "cpas_vfe1", "cpas_vfe2",
++			   "camnoc_rt_axi", "camnoc_nrt_axi", "qdss_debug_xo" },
++		.clock_rate = { { 0 },
++				{ 0 },
++				{ 360280000, 480000000, 630000000, 716000000,
++				  833000000 },
++				{ 0 },
++				{ 0 },
++				{ 0 },
++				{ 200000000, 300000000, 400000000, 480000000 },
++				{ 0 },
++				{ 0 } },
++		.reg = { "vfe0" },
++		.interrupt = { "vfe0" },
++		.vfe = {
++			.line_num = 3,
++			.is_lite = false,
++			.reg_update_after_csid_config = true,
++			.has_pd = true,
++			.pd_name = "ife0",
++			.hw_ops = &vfe_ops_gen4,
++			.formats_rdi = &vfe_formats_rdi_845,
++			.formats_pix = &vfe_formats_pix_845
++		}
++	},
++	/* VFE1 - TFE Full */
++	{
++		.clock = { "gcc_axi_hf", "vfe1_fast_ahb", "vfe1",
++			   "cpas_vfe0", "cpas_vfe1", "cpas_vfe2",
++			   "camnoc_rt_axi", "camnoc_nrt_axi", "qdss_debug_xo" },
++		.clock_rate = { { 0 },
++				{ 0 },
++				{ 360280000, 480000000, 630000000, 716000000,
++				  833000000 },
++				{ 0 },
++				{ 0 },
++				{ 0 },
++				{ 200000000, 300000000, 400000000, 480000000 },
++				{ 0 },
++				{ 0 } },
++		.reg = { "vfe1" },
++		.interrupt = { "vfe1" },
++		.vfe = {
++			.line_num = 3,
++			.is_lite = false,
++			.reg_update_after_csid_config = true,
++			.has_pd = true,
++			.pd_name = "ife1",
++			.hw_ops = &vfe_ops_gen4,
++			.formats_rdi = &vfe_formats_rdi_845,
++			.formats_pix = &vfe_formats_pix_845
++		}
++	},
++	/* VFE2 - TFE Full */
++	{
++		.clock = { "gcc_axi_hf", "vfe2_fast_ahb", "vfe2",
++			   "cpas_vfe0", "cpas_vfe1", "cpas_vfe2",
++			   "camnoc_rt_axi", "camnoc_nrt_axi", "qdss_debug_xo" },
++		.clock_rate = { { 0 },
++				{ 0 },
++				{ 360280000, 480000000, 630000000, 716000000,
++				  833000000 },
++				{ 0 },
++				{ 0 },
++				{ 0 },
++				{ 200000000, 300000000, 400000000, 480000000 },
++				{ 0 },
++				{ 0 } },
++		.reg = { "vfe2" },
++		.interrupt = { "vfe2" },
++		.vfe = {
++			.line_num = 3,
++			.is_lite = false,
++			.reg_update_after_csid_config = true,
++			.has_pd = true,
++			.pd_name = "ife2",
++			.hw_ops = &vfe_ops_gen4,
++			.formats_rdi = &vfe_formats_rdi_845,
++			.formats_pix = &vfe_formats_pix_845
++		}
++	},
++	/* VFE_LITE0 */
++	{
++		.clock = { "gcc_axi_hf", "vfe_lite_ahb", "vfe_lite",
++			   "cpas_vfe_lite", "camnoc_rt_axi",
++			   "camnoc_nrt_axi", "qdss_debug_xo" },
++		.clock_rate = { { 0 },
++				{ 0 },
++				{ 266666667, 400000000, 480000000 },
++				{ 0 },
++				{ 200000000, 300000000, 400000000, 480000000 },
++				{ 0 },
++				{ 0 } },
++		.reg = { "vfe_lite0" },
++		.interrupt = { "vfe_lite0" },
++		.vfe = {
++			.line_num = 4,
++			.is_lite = true,
++			.reg_update_after_csid_config = true,
++			.hw_ops = &vfe_ops_gen4,
++			.formats_rdi = &vfe_formats_rdi_845,
++			.formats_pix = &vfe_formats_pix_845
++		}
++	},
++	/* VFE_LITE1 */
++	{
++		.clock = { "gcc_axi_hf", "vfe_lite_ahb", "vfe_lite",
++			   "cpas_vfe_lite", "camnoc_rt_axi",
++			   "camnoc_nrt_axi", "qdss_debug_xo" },
++		.clock_rate = { { 0 },
++				{ 0 },
++				{ 266666667, 400000000, 480000000 },
++				{ 0 },
++				{ 200000000, 300000000, 400000000, 480000000 },
++				{ 0 },
++				{ 0 } },
++		.reg = { "vfe_lite1" },
++		.interrupt = { "vfe_lite1" },
++		.vfe = {
++			.line_num = 4,
++			.is_lite = true,
++			.reg_update_after_csid_config = true,
++			.hw_ops = &vfe_ops_gen4,
++			.formats_rdi = &vfe_formats_rdi_845,
++			.formats_pix = &vfe_formats_pix_845
++		}
++	}
++};
++
++static const struct resources_icc icc_res_sm8750[] = {
++	{
++		.name = "ahb",
++		.icc_bw_tbl.avg = 150000,
++		.icc_bw_tbl.peak = 300000,
++	},
++	/* Based on 4096 x 3072 30 FPS 2496 Mbps mode */
++	{
++		.name = "hf_mnoc",
++		.icc_bw_tbl.avg = 471860,
++		.icc_bw_tbl.peak = 925857,
++	},
++};
++
+ static const struct camss_subdev_resources csiphy_res_x1e80100[] = {
+ 	/* CSIPHY0 */
+ 	{
+@@ -5023,6 +5366,10 @@ static int camss_link_entities(struct camss *camss)
+ 					struct v4l2_subdev *csid = &camss->csid[i].subdev;
+ 					struct v4l2_subdev *vfe = &camss->vfe[k].line[j].subdev;
+ 
++					/* CSID980 updates and completions target the paired VFE. */
++					if (camss->res->version == CAMSS_8750 && i != k)
++						continue;
++
+ 					ret = media_create_pad_link(&csid->entity,
+ 								    MSM_CSID_PAD_FIRST_SRC + j,
+ 								    &vfe->entity,
+@@ -5062,6 +5409,18 @@ void camss_buf_done(struct camss *camss, int hw_id, int port_id)
+ 	}
+ }
+ 
++void camss_frame_start(struct camss *camss, int hw_id, int port_id)
++{
++	struct vfe_device *vfe;
++
++	if (hw_id < 0 || hw_id >= camss->res->vfe_num || port_id < 0)
++		return;
++
++	vfe = &camss->vfe[hw_id];
++	if (port_id < vfe->res->line_num && vfe->res->hw_ops->frame_start)
++		vfe->res->hw_ops->frame_start(vfe, port_id);
++}
++
+ /*
+  * camss_register_entities - Register subdev nodes and create links
+  * @camss: CAMSS device
+@@ -5233,6 +5592,10 @@ static int camss_subdev_notifier_complete(struct v4l2_async_notifier *async)
+ 			return -EINVAL;
+ 		}
+ 
++		if (media_entity_find_link(&sensor->pads[i],
++					   &input->pads[MSM_CSIPHY_PAD_SINK]))
++			continue;
++
+ 		ret = media_create_pad_link(sensor, i, input,
+ 					    MSM_CSIPHY_PAD_SINK,
+ 					    MEDIA_LNK_FL_IMMUTABLE | MEDIA_LNK_FL_ENABLED);
+@@ -5789,6 +6152,19 @@ static const struct camss_resources sm8650_resources = {
+ 	.vfe_num = ARRAY_SIZE(vfe_res_sm8650),
+ };
+ 
++static const struct camss_resources sm8750_resources = {
++	.version = CAMSS_8750,
++	.pd_name = "top",
++	.csiphy_res = csiphy_res_8750,
++	.csid_res = csid_res_8750,
++	.vfe_res = vfe_res_8750,
++	.icc_res = icc_res_sm8750,
++	.csiphy_num = ARRAY_SIZE(csiphy_res_8750),
++	.csid_num = ARRAY_SIZE(csid_res_8750),
++	.vfe_num = ARRAY_SIZE(vfe_res_8750),
++	.icc_path_num = ARRAY_SIZE(icc_res_sm8750),
++};
++
+ static const struct camss_resources x1e80100_resources = {
+ 	.version = CAMSS_X1E80100,
+ 	.pd_name = "top",
+@@ -5823,6 +6199,7 @@ static const struct of_device_id camss_dt_match[] = {
+ 	{ .compatible = "qcom,sm8250-camss", .data = &sm8250_resources },
+ 	{ .compatible = "qcom,sm8550-camss", .data = &sm8550_resources },
+ 	{ .compatible = "qcom,sm8650-camss", .data = &sm8650_resources },
++	{ .compatible = "qcom,sm8750-camss", .data = &sm8750_resources },
+ 	{ .compatible = "qcom,x1e80100-camss", .data = &x1e80100_resources },
+ 	{ .compatible = "qcom,glymur-camss", .data = &x1e80100_resources },
+ 	{ }
+diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/platform/qcom/camss/camss.h
+index 7dc2fd9f0..11f202f81 100644
+--- a/drivers/media/platform/qcom/camss/camss.h
++++ b/drivers/media/platform/qcom/camss/camss.h
+@@ -95,6 +95,7 @@ enum camss_version {
+ 	CAMSS_845,
+ 	CAMSS_8550,
+ 	CAMSS_8650,
++	CAMSS_8750,
+ 	CAMSS_8775P,
+ 	CAMSS_X1E80100,
+ };
+@@ -180,6 +181,7 @@ int camss_vfe_get(struct camss *camss, int id);
+ void camss_vfe_put(struct camss *camss, int id);
+ void camss_delete(struct camss *camss);
+ void camss_buf_done(struct camss *camss, int hw_id, int port_id);
++void camss_frame_start(struct camss *camss, int hw_id, int port_id);
+ void camss_reg_update(struct camss *camss, int hw_id,
+ 		      int port_id, bool is_clear);
+ 
