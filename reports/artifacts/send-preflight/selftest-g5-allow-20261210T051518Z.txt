@@ -1,0 +1,199 @@
+# send-preflight receipt
+series: selftest-g5-allow
+date_utc: 20261210T051518Z
+baseline_tag: v7.3.6
+tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+patches: 5
+  v5-0000-cover-letter.patch
+  v5-0001-regulator-dt-bindings-willsemi-wl2868c-add-the-WL.patch
+  v5-0002-regulator-willsemi-wl2868c-add-the-WL2868C-camera.patch
+  v5-0003-arm64-dts-qcom-sm8750-describe-two-of-the-three-C.patch
+  v5-0004-arm64-dts-qcom-sm8750-lenovo-elden-describe-the-W.patch
+allow_verbose: 历史已投件，不改
+
+--G1 mode: cumulative
+===== v5-0000-cover-letter.patch =====
+--G1 git apply --check
+[ok]   G1 跳过 cover letter（无 diff 体，不可 apply；不是缺陷）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0000-cover-letter.patch --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+== patch-claim-check: v5-0000-cover-letter.patch
+== pristine tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+[ok]   [auto-backtick] grep 'disabled' found in pristine:
+       /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6/fs/coredump.c:1024:	 * umh disabled with CONFIG_STATIC_USERMODEHELPER_PATH="" would
+       /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6/fs/coredump.c:1028:		coredump_report_failure("Core dump to |%s disabled", cn->corename);
+       /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6/fs/ntfs3/file.c:1183:		 * is disabled.
+       /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6/fs/ntfs3/inode.c:464:		 * Usually a hard links to directories are disabled.
+       /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6/fs/ntfs3/ntfs.h:514:				// disabled.
+       ... (42638 hits total)
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+[ok]   G3 跳过 cover letter（checkpatch 对无 diff 的邮件必报『not a unified-diff patch』）
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0000-cover-letter.patch
+== archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0000-cover-letter.patch
+   subject: regulator: add the Will Semiconductor WL2868C camera
+   长度: 正文 58 行(不含 1 行 trailer) / 最长行 92 列 / 12 段
+   WARN: cover 正文非空行 58 > 53（人类 cover p75；p86=78 才判红）
+   RED: 1 行超过 75 列（最长 92）
+   RED: 段落 12 > 3
+VERDICT: RED
+[warn] G5 msg-style 判红已人工豁免（--allow-verbose），理由: 历史已投件，不改
+       RED: 1 行超过 75 列（最长 92）
+       RED: 段落 12 > 3
+
+===== v5-0001-regulator-dt-bindings-willsemi-wl2868c-add-the-WL.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6 apply --check archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0001-regulator-dt-bindings-willsemi-wl2868c-add-the-WL.patch   # 累积（已应用 0 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 1 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0001-regulator-dt-bindings-willsemi-wl2868c-add-the-WL.patch --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+== patch-claim-check: v5-0001-regulator-dt-bindings-willsemi-wl2868c-add-the-WL.patch
+== pristine tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0001-regulator-dt-bindings-willsemi-wl2868c-add-the-WL.patch
+WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+#31: 
+new file mode 100644
+
+total: 0 errors, 1 warnings, 0 checks, 79 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v5 1/4] regulator: dt-bindings: willsemi,wl2868c: add the" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0001-regulator-dt-bindings-willsemi-wl2868c-add-the-WL.patch
+== archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0001-regulator-dt-bindings-willsemi-wl2868c-add-the-WL.patch
+   subject: regulator: dt-bindings: willsemi,wl2868c: add the
+   长度: 正文 16 行(不含 2 行 trailer) / 最长行 71 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v5-0002-regulator-willsemi-wl2868c-add-the-WL2868C-camera.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6 apply --check archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0002-regulator-willsemi-wl2868c-add-the-WL2868C-camera.patch   # 累积（已应用 1 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 2 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0002-regulator-willsemi-wl2868c-add-the-WL2868C-camera.patch --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+== patch-claim-check: v5-0002-regulator-willsemi-wl2868c-add-the-WL2868C-camera.patch
+== pristine tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0002-regulator-willsemi-wl2868c-add-the-WL2868C-camera.patch
+total: 0 errors, 0 warnings, 0 checks, 192 lines checked
+
+"[PATCH v5 2/4] regulator: willsemi,wl2868c: add the WL2868C camera" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0002-regulator-willsemi-wl2868c-add-the-WL2868C-camera.patch
+== archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0002-regulator-willsemi-wl2868c-add-the-WL2868C-camera.patch
+   subject: regulator: willsemi,wl2868c: add the WL2868C camera
+   长度: 正文 21 行(不含 2 行 trailer) / 最长行 70 列 / 4 段
+   RED: 正文非空行 21 > 20
+   RED: 段落 4 > 3
+   RED: 通用驱动出现产品/平台名 'Lenovo'
+   RED: 通用驱动出现产品/平台名 'TB322FC'
+   WARN: R1 diff 块注释连续 5 行 ≥ 阈值 5: drivers/regulator/wl2868c-regulator.c:98
+   WARN: R2 注释复述 message 0.73 > 0.60（注释词 30 个）: drivers/regulator/wl2868c-regulator.c:98
+VERDICT: RED
+[warn] G5 msg-style 判红已人工豁免（--allow-verbose），理由: 历史已投件，不改
+       RED: 正文非空行 21 > 20
+       RED: 段落 4 > 3
+       RED: 通用驱动出现产品/平台名 'Lenovo'
+       RED: 通用驱动出现产品/平台名 'TB322FC'
+
+===== v5-0003-arm64-dts-qcom-sm8750-describe-two-of-the-three-C.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6 apply --check archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0003-arm64-dts-qcom-sm8750-describe-two-of-the-three-C.patch   # 累积（已应用 2 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 3 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0003-arm64-dts-qcom-sm8750-describe-two-of-the-three-C.patch --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+== patch-claim-check: v5-0003-arm64-dts-qcom-sm8750-describe-two-of-the-three-C.patch
+== pristine tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0003-arm64-dts-qcom-sm8750-describe-two-of-the-three-C.patch
+total: 0 errors, 0 warnings, 0 checks, 168 lines checked
+
+"[PATCH v5 3/4] arm64: dts: qcom: sm8750: describe two of the three" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0003-arm64-dts-qcom-sm8750-describe-two-of-the-three-C.patch
+== archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0003-arm64-dts-qcom-sm8750-describe-two-of-the-three-C.patch
+   subject: arm64: dts: qcom: sm8750: describe two of the three
+   长度: 正文 13 行(不含 2 行 trailer) / 最长行 72 列 / 4 段
+   RED: 段落 4 > 3
+VERDICT: RED
+[warn] G5 msg-style 判红已人工豁免（--allow-verbose），理由: 历史已投件，不改
+       RED: 段落 4 > 3
+
+===== v5-0004-arm64-dts-qcom-sm8750-lenovo-elden-describe-the-W.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6 apply --check archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0004-arm64-dts-qcom-sm8750-lenovo-elden-describe-the-W.patch   # 累积（已应用 3 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 4 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0004-arm64-dts-qcom-sm8750-lenovo-elden-describe-the-W.patch --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+== patch-claim-check: v5-0004-arm64-dts-qcom-sm8750-lenovo-elden-describe-the-W.patch
+== pristine tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0004-arm64-dts-qcom-sm8750-lenovo-elden-describe-the-W.patch
+WARNING: DT binding docs and includes should be a separate patch. See: Documentation/devicetree/bindings/submitting-patches.rst
+
+WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+#69: 
+new file mode 100644
+
+total: 0 errors, 2 warnings, 0 checks, 189 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v5 4/4] arm64: dts: qcom: sm8750-lenovo-elden: describe the" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0004-arm64-dts-qcom-sm8750-lenovo-elden-describe-the-W.patch
+== archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0004-arm64-dts-qcom-sm8750-lenovo-elden-describe-the-W.patch
+   subject: arm64: dts: qcom: sm8750-lenovo-elden: describe the
+   长度: 正文 25 行(不含 2 行 trailer) / 最长行 71 列 / 6 段
+   RED: 正文非空行 25 > 20
+   RED: 段落 6 > 3
+VERDICT: RED
+[warn] G5 msg-style 判红已人工豁免（--allow-verbose），理由: 历史已投件，不改
+       RED: 正文非空行 25 > 20
+       RED: 段落 6 > 3
+
+[ok]   G1 累积回退完成（/home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6 已恢复 pristine）
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight archive/topics/patches-upstream/wl2868c-v5-20261102
+[ERR]  archive/topics/patches-upstream/wl2868c-v5-20261102 下没有 SEND.sh ⇒ 无法读收件人（先备 SEND.sh）
+[warn] G6 rc=2（无 SEND.sh/表缺失等，订阅状态未判定）——不计入 verdict，人工复核
+
+===== G8 send-rate（每域/列表/系列族 每天 ≤1；目标列表 7 天 ≤2；同族间隔 ≥2 天）=====
+$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+backfill: 新事件 3，跳过 6，台账 /home/xuqianhui/y700-elden/versions/send-log.tsv（dry-run，--write 才落盘）
+  + 2026-12-08T00:39:32Z  aw86927-v5-prep-20261207  keys=163.com,devicetree@vger.kernel.org,family:aw86927,gmail.com,kernel.org,linux-input@vger.kernel.org,linux-kernel@vger.kernel.org,oss.qualcomm.com  n_msg=7
+  + 2026-12-06T14:04:40Z  elden-dts-v10-delta-20261205  keys=devicetree@vger.kernel.org,family:elden-dts,kernel.org,linux-arm-msm@vger.kernel.org,linux-kernel@vger.kernel.org  n_msg=2
+$ python3 scripts/send-rate.py --check --from-send-sh 
+send-rate: 没有收件人可判（给 --to/--cc 或 --from-send-sh）
+[warn] G8 rc=2（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 46445486aefa0bbafbd98a5645574a8516bafa9ae831fd346c3743b065daadae
+PREFLIGHT_OK selftest-g5-allow /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/selftest-g5-allow-20261210T051518Z.txt 20261210T051518Z 46445486aefa0bbafbd98a5645574a8516bafa9ae831fd346c3743b065daadae
