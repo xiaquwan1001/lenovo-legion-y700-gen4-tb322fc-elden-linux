@@ -15,7 +15,15 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-09（21:2x CST，第七十一轮：ATL 服务面/PiliNara、Turnip 上游、审阅者矩阵、仓库遗留、自动旋转修复））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-10（11:2x CST，第七十二轮收口：真机 UX 抽检常驻、T114–T124、aw88461 评审判读、phosh .deb 重打包））
+> **★ 2026-12-10 11:2x CST（第七十二轮收口；过程 = `TASKS/sessions/2026-12-10-第七十二轮.md`，一页 = `reports/round-72-summary-20261210.md`）**：
+> ① **常驻真机 UX 抽检（D26）**：`TASKS/UX-FIELD.md`（情景矩阵 + 判据清单）+ `scripts/ux-probe.sh`（13 条机检、三态、`--selftest`）+ user 级 systemd timer `elden-ux-probe.timer`（6 h，active）；台账条目 = T114–T122。
+> ② **本机 UX 修复**：T114 = phoc tap 判定（`im_activate` 移到 touch-up，位移 ≤10 px 且 ≤400 ms，`/usr/bin/phoc` = `345d1e64…`；上游化草案 `patches/upstream/phoc-osk-activate-intent-20261210/`）；T116/T117 = stevia 中文候选空格 + word 补全门控（`733828df…`）；T119 = 删未受 dpkg 管理的 `bettbox.desktop`；T121 = 电源键/旋转（用户验收通过）；T123 = 会话重拉真因 `gnome-session-init-worker` 撞 `TransactionIsDestructive`（`PITFALLS #889`）。
+> ③ **T115（外接键盘 Alt+Tab）**：二阶缺陷已上机（`phosh_overview_focus_active_activity()` + `home.c` 改 `focus_app_switcher`），并重打成 **`phosh/phosh-common 0.59.0-1+b1+elden2`** 成对安装 ⇒ `dpkg -V` 六件空输出、会话未重启（`reports/phosh-repack-deb-r72-20261210.md`）；剩余 = MRU 循环键位（方案 `reports/phosh-alt-tab-r72-20261210.md` §5）。
+> ④ **aw88461（G-E1）**：Marco Giunta 三封评审 11 组逐条判词（两条真 bug 成立、binding 四条成立、可读性整批成立；DAPM-vs-work-item 需上机、地址白名单无出处直接删）⇒ **10 枚增量补丁 + 3 封回信草稿**在 `patches/upstream/aw88461-followup-20261210/`（checkpatch 10/10 0E/0W、`W=1` 编译 0 告警、`dt_binding_check` rc=0、`dt-validate` 4→0、msg-style 全 GREEN），**零外发**（`reports/aw88461-marco-triage-r72-20261210.md`）。
+> ⑤ **T124（GPU 挂死）**：事故内核 7.3.1（`a6xx_gmu_set_oob` 超时 → hangcheck → GPU reset，offending = phoc）；7.3.6 上 4 种压力 ~7 min 未复现，但 `DSI-1 atomic commit EBUSY` 90 s 内 7 次可复现（`reports/t124-gpu-hang-repro-r72-20261210.md`）。
+> ⑥ 读数：`check-doctor` **FAIL=0 / WARN=24**（逐条归类见 §「本轮收尾」）；人工门 = H33（T114 三分钟验收）、H34（T115 外接键盘 Alt+Tab）。
+
 > **★ 2026-12-09 21:2x CST（第七十一轮；派单 = `.pi/plans/2026-12-09-第七十一轮/PLAN.md`，gate `--lane a..e` 全绿 13/8/9/6/11）**：
 > ① **ATL（lane a）**：`FragmentTransaction.commit()` 同步派发 fragment 生命周期是 flower_finder `Restarter` 的真因 ⇒ 交还宿主 Activity 派发后 `5-window/ran_ok`（零回归）；
 > 安卓版 **PiliNara** 两档判词（arm64 APK 在 x86_64 宿主 = ABI 面墙；x86_64 变体卡 ATL api-impl 缺类，未到 Impeller）；

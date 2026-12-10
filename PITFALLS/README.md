@@ -703,3 +703,4 @@
 | 670 | **#888** 非交互会话里 `keyring.get_password()` 会无限阻塞 ⇒ 发信脚本静默空转（0 输出 / 0 字节 log / 邮件没发） | [888](sessions/888-非交互会话里-keyring-get_password-无限阻塞-发信静默空转.md) |
 | 671 | **#889** greetd 重拉会话时 `gnome-session-init-worker` 撞 systemd `TransactionIsDestructive` ⇒ SIGABRT ⇒ 无限重启循环 | [889](sessions/889-greetd重拉会话撞gnome-session-init-worker-TransactionIsDestructive-无限重启.md) |
 | 672 | **#890** 双引号串里的反引号会被当命令执行 —— 提示文案/DOC 例句写进脚本就炸（本轮 `round-close.sh` 自伤） | [890](sessions/890-双引号里的反引号在命令替换中被当命令执行-工具自伤.md) |
+| 673 | **#891** 两个会话同时写同一棵临时内核树：lane 的 rebase 会改写另一方刚建的提交，两边还会各导出一份补丁目录 | [891](sessions/891-两个会话同时写同一棵临时内核树-rebase改写他人提交与双份产物.md) |

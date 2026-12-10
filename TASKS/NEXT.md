@@ -55,6 +55,8 @@
 > （关键现查：上游 `phoc` main 无 tap/press→activate 钩子；`zwp_text_input_v3` v2 的 `show_input_panel` 已是官方意图通道，wayland-protocols 1.48 起）·
 > 会话重启取证 `reports/session-abort-forensics-r72-20261210.md`（真因 = `gnome-session-init-worker` 撞 `TransactionIsDestructive` ⇒ SIGABRT ⇒ 重拉循环，见 `PITFALLS #889`）·
 > T124 GPU 挂死的复现尝试（4 种压力 ~7 min 在当前 7.3.6 上 hangcheck 0 次，但 `DSI-1 atomic EBUSY` 90 s 内 7 次可复现；事故内核是 7.3.1）见 `reports/t124-gpu-hang-repro-r72-20261210.md`。
+> T115 剩余（Alt+Tab 在 MRU 窗口间循环的键位方案与改动点）见 `reports/phosh-alt-tab-r72-20261210.md`。
+> 本轮 lane 收口读数：phosh .deb 重打包与 `dpkg -V` 清零见 `reports/phosh-repack-deb-r72-20261210.md`；aw88461 v3 的 Marco 质疑逐条判词与增量补丁见 `reports/aw88461-marco-triage-r72-20261210.md`（产物目录 `patches/upstream/aw88461-followup-20261210/`，旧名 v4 作废）。
 
 
 > **★2026-12-05 第十五轮 → 第二十五轮（一天 11 轮）的逐轮叙事已逐字下沉**（原 `TASKS/NEXT.md` 20–84 行，零删改）→ `sessions/2026-12-05-§4-轮次叙事下沉.md`；抽段区间、sha 对与回滚见 `reports/doc-trim4-20261205.md`。本节只留开放项与指针。

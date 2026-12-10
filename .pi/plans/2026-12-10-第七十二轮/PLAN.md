@@ -15,3 +15,8 @@
 | **i** | T118(4b) stevia 候选栏常驻（构建中） | worker | `reports/stevia-candidate-only-r72-20261210.md` |
 | **j** | T124 GPU 挂死复现（取证中） | physical-exec | `reports/t124-gpu-hang-repro-r72-20261210.md` |
 | **k** | T115 二阶缺陷：Alt+Tab 不聚焦搜索框（实现中） | worker | `reports/phosh-alt-tab-r72-20261210.md` |
+
+## 5. no-gate：本 Plan 不单独挂 `gate.sh`
+理由：四个 lane 的验收各由自己的判据脚本承担（`scripts/ux-probe.sh --selftest`、`out/mail-20261209/gate.sh`、
+`patches/upstream/aw88461-followup-20261210/` 的 checkpatch/msg-style 两门、phosh 侧的 `dpkg -V`），
+收口门 = `scripts/check-doctor.sh`（FAIL=0）。重复写一份 gate.sh 只会是这些命令的转发壳。

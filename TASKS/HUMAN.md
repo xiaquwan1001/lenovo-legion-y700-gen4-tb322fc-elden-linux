@@ -3,7 +3,7 @@
 > **本文件唯一职责**：把「agent 做不了、只有人能做/只有人能放行」的项集中一处，方便你有空时一次处理完。
 > 纪律：**能由 agent 自主推进的一律不进本文件**（那些在 `TASKS/NEXT.md` §4.0a / `TASKS/UPSTREAM.md` §7）；
 > 每条 = 一句动作 + 判据 + 我已备好的件 + 指针；做完把该行移到文件末「已完成」并写日期，**不删**。
-> 最后核对：**2026-12-10**（第七十二轮：H24 B14 已于 `2026-12-10T01:14:13Z` **实发**，MID `<179686524918.952331.4912531992509984381@mail.ustc.edu.cn>`，lore 在档；`out/konrad-style-tuning-20261208/SENT.md`）。
+> 最后核对：**2026-12-10 11:2x**（第七十二轮收口：H30/H31/H32 已完成；新增 H33=T114、H34=T115 两条待验收；H24 B14 已于 `2026-12-10T01:14:13Z` **实发**，MID `<179686524918.952331.4912531992509984381@mail.ustc.edu.cn>`，lore 在档；`out/konrad-style-tuning-20261208/SENT.md`）。
 
 ## A. 放行类（差你一句"可以发/可以写"）
 
@@ -34,6 +34,8 @@
 | **H31** | **中文候选不再带空格 + word 补全门控生效**（2 分钟；验 T117/T116，`2026-12-10 09:31` 已部署新件 `733828df…`） | ~2 min | ① 中文输入连点两个候选 ⇒ 上屏两字之间**无空格**；② 布局菜单关掉 word 补全 ⇒ 打 `nihao` **无中文候选**，打开后恢复；③ 英文词补全选词仍自动补空格。任一不符立刻回报，回滚 = `cp -a /usr/bin/phosh-osk-stevia.dpkg-dist /usr/bin/phosh-osk-stevia`（旧件 sha `bc9f7ed0…`） | `TASKS/next/T116.md`、`T117.md`、`reports/stevia-t116-t117-r72-20261210.md` |
 | **H32** | **倾一次设备（10 秒；验 T121 自动旋转回归）** | ~10 s | 竖持 3 s → 横持 3 s → 放平；我这边读 `AccelerometerOrientation` 是否出现 `left-up/right-up/normal` 且 journal 出现 `orientation changed`。若**一直是 undefined** ⇒ 确认是重启后的回归，我按 r71 配方查方向计算链 | `TASKS/next/T121.md` |
 | **H33** | **T114 人肉验收（3 分钟）**：拖拽滚动不弹键盘 | ~3 min | ① Firefox 聚焦搜索框 → 键盘弹起 → 下滑收起；② **同一页面拖拽滚动 3 屏** ⇒ 键盘**保持收起**（`busctl --user get-property sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 Visible` 仍 `b false`）；③ 轻点输入框 ⇒ 正常弹起（`b true`）。不过就回滚：`install -m 0755 /root/bak-ux-r72/phoc-82c0c595-20261203 /usr/bin/phoc && systemctl restart greetd` | `TASKS/next/T114.md`、`reports/phoc-t114-tap-r72-20261210.md` §5 |
+
+| **H34** | **T115 人肉验收（外接键盘，3 分钟）**：Alt+Tab 不再弹 OSK、不聚焦搜索框 | ~3 min | ① 插**蓝牙键盘**、鼠标接**短边**口；② 开两个窗口（A 在前）⇒ 按 **Alt+Tab** ⇒ 概览展开但**不弹键盘**、焦点**不在**「搜索应用程序」框；③ 再按一次 ⇒ 回 A（不是 A→搜索框→A）。判据可机检：`busctl --user get-property sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 Visible` 全程 `b false`。不过就回滚：`dpkg -i out/phosh-abi21-r71/phosh_0.59.0-1+b1+elden1_arm64.deb out/phosh-abi21-r71/phosh-common_0.59.0-1+b1+elden1_all.deb` （先 phosh 后 common）| `TASKS/next/T115.md`、`reports/phosh-alt-tab-r72-20261210.md` §5、`reports/phosh-repack-deb-r72-20261210.md` |
 
 | # | 动作 | 用时 | 判据 | 指针 |
 |---|---|---|---|---|
@@ -72,3 +74,9 @@
 | H27 | 2026-12-09 | **✅ 已执行并回滚**：装 LiteGapps arm64 17.0（official v5.1，sha256 `dbf9553b…78e3`，111.3 MiB）→ 主机自建 `droidloom-gapps` build 出 add-on → cell.json 加 `gapps_dir` + 清 `data/{data,metadata}` → `gapps-verified.json` 哈希绑定通过、`Android is ready`、GMS/Play/GSF 三件套齐（gms 26.15.32 / Phonesky 50.7.34）；PI 请求已打进 Finsky IntegrityService（回包 −17，两条硬阻断：无 TEE 证明锚 + cell→Google 无通路）；Widevine 仍 ClearKey-only；**回滚成立**：release 61 / `Android is ready` / 包数 139=原值 / gms=0；备份 `out/droidloom-gapps-r69b/cell-u1001-pre-gapps-20261209.tar.zst`（1.78 GB，sha256 `fffb89dc…`） |
 | H31 | 2026-12-09 | **已完成（用户实测）**：屏幕无密码，直接解锁后**自动旋转生效**（物理横置画面跟随）。phosh `0.59.0-1+b1+elden1`（ABI21 + reclaim 补丁）在机、`ClaimAccelerometer` 20:50:25（启动后 1 s）、`systemctl --failed` 空。遗留仅属性面：`AccelerometerOrientation` 读 `undefined`（不影响功能，已按低优先登记） |
 | H30 | 2026-12-09 | **已完成**：`#343` 回 @agx 已发 —— note **`3843583`** @ `2026-12-09T13:18:47Z`（用户浏览器评论区，正文前加 `@agx`；API 因反垃圾 400 改人工）。回读核对：与 `paste.txt` 仅差 `@agx` 前缀、硬折行取消、`*if*`→`_if_`（Markdown 斜体同义），**正文零删改**。证据 = `out/gitlab-20261209-r71/{SENT.md,BLOCKED.md,paste.txt}` |
+
+| H30（本轮口径 = 按电源键） | 2026-12-10 | **已完成（用户验收）**：点亮态按一次 ⇒ 立刻熄灭（`dpms=Off`），再按 ⇒ 点亮；链路由 uinput 注入 `KEY_POWER` 先行验证。见 `TASKS/next/T121.md` |
+| H31（本轮口径 = T116/T117） | 2026-12-10 | **已完成（用户实测）**：中文候选两字连点上屏**无空格**；关掉 word 补全后打 `nihao` 无中文候选、打开恢复；英文补全仍自动补空格。设备件 `733828df…`，见 `reports/stevia-t116-t117-r72-20261210.md` |
+| H32（本轮口径 = 倾转设备） | 2026-12-10 | **已完成（用户实测）**：竖 3 s → 横 3 s → 放平后机检 `orientation changed ×2`、`right-up`；自动旋转回到 r71 行为（属性面 `AccelerometerOrientation` 仍 `undefined`，不影响功能） |
+
+> **编号复用提示**：上表 2026-12-09 的 `H31`（自动旋转）与 `H30`（#343 回 @agx）是**旧口径**；2026-12-10 起 H30=按电源键、H31=T116/T117、H32=倾转、H33=T114、H34=T115。查历史时按日期分辨。
