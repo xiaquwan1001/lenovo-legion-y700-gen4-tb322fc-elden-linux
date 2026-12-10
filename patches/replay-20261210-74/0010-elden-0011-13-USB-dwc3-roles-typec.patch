@@ -1,7 +1,7 @@
 From 94676ed5becd161c64e1b4a2b21b04a9cc0bca50 Mon Sep 17 00:00:00 2001
 From: elden-replay <elden@localhost>
 Date: Thu, 10 Dec 2026 22:18:36 +0800
-Subject: [PATCH 10/15] elden 0011/13: USB dwc3 / roles / typec
+Subject: [PATCH 10/16] elden 0011/13: USB dwc3 / roles / typec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

@@ -1,0 +1,42 @@
+From 7a20e3cc02d365244ff92f441c534c560804b980 Mon Sep 17 00:00:00 2001
+From: x <x@x>
+Date: Thu, 10 Dec 2026 23:18:16 +0800
+Subject: [PATCH 16/16] =?UTF-8?q?elden=200016:=20=E4=BC=A0=E6=84=9F?=
+ =?UTF-8?q?=E5=99=A8=20pad=20ops=20=E7=AD=BE=E5=90=8D=E8=B7=9F=E8=BF=9B?=
+ =?UTF-8?q?=EF=BC=88init=5Fstate=20=E8=B0=83=E7=94=A8=E7=82=B9=E8=A1=A5=20?=
+ =?UTF-8?q?NULL=20ci=EF=BC=89?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ drivers/media/i2c/gc08a8.c | 2 +-
+ drivers/media/i2c/s5kjns.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/i2c/gc08a8.c b/drivers/media/i2c/gc08a8.c
+index 63567e205..ab8e87325 100644
+--- a/drivers/media/i2c/gc08a8.c
++++ b/drivers/media/i2c/gc08a8.c
+@@ -639,7 +639,7 @@ static int gc08a8_init_state(struct v4l2_subdev *sd,
+ {
+ 	struct v4l2_subdev_format format = { .which = V4L2_SUBDEV_FORMAT_TRY };
+ 
+-	return gc08a8_set_fmt(sd, state, &format);
++	return gc08a8_set_fmt(sd, NULL, state, &format);
+ }
+ 
+ static int gc08a8_enum_code(struct v4l2_subdev *sd,
+diff --git a/drivers/media/i2c/s5kjns.c b/drivers/media/i2c/s5kjns.c
+index 5c740c16a..7485778f3 100644
+--- a/drivers/media/i2c/s5kjns.c
++++ b/drivers/media/i2c/s5kjns.c
+@@ -554,7 +554,7 @@ static int s5kjns_init_state(struct v4l2_subdev *sd,
+ {
+ 	struct v4l2_subdev_format format = { .which = V4L2_SUBDEV_FORMAT_TRY };
+ 
+-	return s5kjns_set_fmt(sd, state, &format);
++	return s5kjns_set_fmt(sd, NULL, state, &format);
+ }
+ 
+ static int s5kjns_enum_code(struct v4l2_subdev *sd,

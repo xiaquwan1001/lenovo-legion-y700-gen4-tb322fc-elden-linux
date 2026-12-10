@@ -9,7 +9,7 @@
 - 本地 tag **`v7.4-base` = `a2a317968`**（父 = `v7.3.6-base`，只为让 `git am -3` 有共同祖先）
 - 树：`~/elden-cache/wt/lts-74`（分支 `lts-74`，重放仓 `~/elden-cache/build/replay-20261129/pristine-7.3.6`）
 
-## 15 枚
+## 16 枚
 
 | # | 内容 | 与 7.3.6 版相比的差异 |
 |---|---|---|
@@ -28,6 +28,7 @@
 | 0013 | 7.4 适配：a830 chip id 降级 `0x44050000` + leds 用新 devm 助手 | 新增 |
 | 0014 | `sm8750.dtsi` 去重：删掉我们补的 `gpu/gmu/gpucc/gxclkctl/adreno_smmu` 副本、`gcc power-domains` 去重 | 新增 |
 | 0015 | camss 传感器跟上 7.4 `v4l2_subdev_pad_ops` 新签名（`set_fmt`/`get_selection` 加 `client_info`） | 新增；上游 7.4 的 ABI 变更，本地新驱动必须跟 |
+| 0016 | 同上，`init_state` 内部调用点补 `NULL` ci（上游同类驱动都是这个写法） | 新增 |
 
 **没有 0003（a830）这一桶**：上游 7.4 的 `drivers/gpu/drm/msm/adreno/a8xx_catalog.c` 已完整实现 a830
 （nonctxt/protect/pwrup/ifpc/dyn_pwrup 全表），我们 314 行 `a6xx_catalog.c` 副本整篇被取代，只留 chip id 两行降级。
