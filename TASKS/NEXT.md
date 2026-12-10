@@ -84,6 +84,8 @@
 > 报告 `reports/atl-gap-r74-20261210.md`、补丁 `patches-userland/atl-r74-20261210/`、重跑入口 `scripts/atl-api-impl-patch.sh`（`atl-sandbox.sh --atl-arg` 可透传）。
 > 零回归 = 5 枚对照 APK 与 r71 逐项相同。**下一个候选**：`PiliNara` 长尾（`android.graphics` 整面桩化，立项量级）、
 > OpenXR 两枚（缺宿主 runtime，非 ATL）、`sample_unity_app`（既定不自研 WSI）。
+> **同轮另两条 lane 的读数**：`reports/d10-monitor-r74-20261210.md`（48 h 收信分诊与 bot-review rc=1 逐条判读）·
+> `reports/aw88461-marco-reply-r74-20261210.md`（Marco AI 腔投诉的文风审计门与两枚驱动增量，零外发）。
 > **📚 第七十三轮（2026-12-10，6 lane + 1 补派，零外发）指针**：Mobian 7.3 基线定案与 quilt 化备料（`reports/round-73-summary-20261210.md`，含 11 枚 patch 树级等价判据）·
 > `Pipeline #1161145` 陈旧件判读与 `abi-compliance-checker` 不阻塞合并的实证、谁在等谁表见 `reports/phosh-pipeline-r73-20261210.md`（含 H25/H26 现态）。
 > **★2026-12-05 第十五轮 → 第二十五轮（一天 11 轮）的逐轮叙事已逐字下沉**（原 `TASKS/NEXT.md` 20–84 行，零删改）→ `sessions/2026-12-05-§4-轮次叙事下沉.md`；抽段区间、sha 对与回滚见 `reports/doc-trim4-20261205.md`。本节只留开放项与指针。
