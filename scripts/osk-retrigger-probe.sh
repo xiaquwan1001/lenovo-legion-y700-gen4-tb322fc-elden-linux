@@ -519,6 +519,16 @@ run_matrix() {
 	return $crc
 }
 
+prepare_only() { # 只部署/校验注入器（helper + 设备侧驱动），不跑任何场景 —— 给 osk-face-run.sh 一类外部驱动复用
+	OUT=$ROOT/out/osk-repro-r73/prepare; mkdir -p "$OUT"
+	deploy_helper || { echo "驱动脚本部署/编译失败" >&2; return 2; }
+	probe_geometry "$OUT/env-randr.txt" 2>/dev/null || true
+	U "wlr-randr" > "$OUT/env-randr.txt" 2>/dev/null
+	probe_geometry "$OUT/env-randr.txt"
+	start_helper "$((NAT_W-1))" "$((NAT_H-1))" | sed 's/^/  /'
+	echo "  DRVDST=$DRVDST  NAT=${NAT_W}x${NAT_H} ROTATED=${ROTATED:-0}"
+}
+
 cleanup_device() {
 	S --stdin 30 <<'EOS'
 pkill -x oskr73-virt 2>/dev/null
@@ -541,6 +551,7 @@ while [ $# -gt 0 ]; do
 		--scenario) SCENARIO=$2; shift 2 ;;
 		--check) shift; check_readings "${1:?--check 需要读数文件}"; exit $? ;;
 		--selftest) selftest; exit $? ;;
+		--prepare) prepare_only; exit $? ;;
 		--cleanup) cleanup_device; exit $? ;;
 		--help|-h) usage ;;
 		*) echo "未知参数: $1" >&2; usage ;;

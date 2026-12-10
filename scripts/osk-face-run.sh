@@ -108,6 +108,43 @@ SCEN_S1B() { # 阴性缺口：收起后再 tap 同一文本区，OSK 会不会�
   if [ "$v" = true ]; then ok "收起后 tap 能把 OSK 请回来（缺口不成立）"; else skip "收起后 tap 请不回 OSK（缺口成立，需另开窄 issue）"; fi
 }
 
+SCEN_S1C() { # 窄缺口（干净版）：用 OSK 自己的 SetVisible(false) 收面板（= phosh 锁屏/主页键盘按钮用的同一个调用），
+  # 客户端 text-input 保持 enabled 且焦点不变；再 tap 同一文本区，看面板会不会回来。
+  local v
+  gate_positive || return 1
+  rec s1c focus "" >/dev/null
+  U "busctl --user call sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 SetVisible b false" >/dev/null 2>&1
+  sleep 1.5
+  v=$(rec s1c im-hide "IM 自己隐藏（SetVisible false，不改焦点）")
+  [ "$v" = false ] || { bad "IM 自隐不成立（Visible=$v）⇒ 本次读数无效"; return 1; }
+  ok "IM 自隐成立（客户端 text-input 未被 disable）"
+  tap $POSITIVE_TAP; sleep 2
+  v=$(rec s1c retap "自隐后 tap 同一文本区")
+  if [ "$v" = true ]; then ok "自隐后 tap 能把面板请回来（窄缺口不成立）"
+  else skip "自隐后 tap 请不回来（窄缺口成立）"; fi
+}
+
+SCEN_S1D() { # 主场景的干净版：用 IM 自隐（SetVisible false）代替 overview 收起，再拖拽 3 段（无焦点变化）
+  local v n_true
+  gate_positive || return 1
+  rec s1d focus "" >/dev/null
+  U "busctl --user call sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 SetVisible b false" >/dev/null 2>&1
+  sleep 1.5
+  v=$(rec s1d im-hide "IM 自隐")
+  [ "$v" = false ] || { bad "IM 自隐不成立（Visible=$v）"; return 1; }
+  U ". $DRVDST; osk_poll_start $FACE-s1d" >/dev/null 2>&1
+  drag 1600 900 500 900 40 14; sleep 0.4
+  drag 1600 900 500 900 40 14; sleep 0.4
+  drag 1600 900 500 900 40 14; sleep 0.6
+  U ". $DRVDST; osk_poll_stop $FACE-s1d" >/dev/null 2>&1
+  v=$(rec s1d drag-end "IM 自隐后 3 段拖拽")
+  n_true=$(S "grep -c true $OSKDEV/vis-$FACE-s1d.log 2>/dev/null" 2>/dev/null)
+  printf 'dense\t%s\ts1d\tdrag-poll\t%s\ttrue_count=%s\n' "$(date -Is)" "$FACE" "${n_true:-?}" >> "$OUT/readings.tsv"
+  echo "    稠密采样 true 计数 = ${n_true:-?}"
+  if [ "$v" = true ] || [ "${n_true:-0}" -gt 0 ]; then bad "IM 自隐后拖拽使面板弹回（$FACE 复现）"; return 1; fi
+  ok "IM 自隐后拖拽仍隐藏（$FACE 不复现）"
+}
+
 CHECK_FILE() {
   local f=$1 red=0 seen=0
   [ -f "$f" ] || { echo "check: 无读数 $f" >&2; return 2; }
@@ -143,10 +180,11 @@ face_setup() {
     [ "$DRY" = 1 ] && return 0
     timeout 60 scp -q -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null "$src" "$TAB:/usr/bin/phoc.face-new" || return 2
     S "chmod 755 /usr/bin/phoc.face-new && mv /usr/bin/phoc.face-new /usr/bin/phoc" || return 2
+    # ★PITFALLS #889：先停 user session target，否则新 start 与旧 stop 同事务 ⇒ init-worker SIGABRT ⇒ 会话反复死
+    U "systemctl --user stop gnome-session@phosh.target" >/dev/null 2>&1; sleep 3
     S "systemctl restart greetd" 20
-    sleep 10
-    # ★greetd 重启后停在「向上滑动以解锁」页（phosh greeter），触摸滑动手势本机未标定成功，
-    #   但**键盘按键能过**（2026-12-10 18:10 实测：space/Return/Escape 后桌面回来）⇒ 用按键过闸
+    sleep 12
+    # ★greetd 重启后停在「向上滑动以解锁」页（phosh greeter）；触摸滑动手势未标定，键盘按键可过闸（#894）
     U "wtype -k space" >/dev/null 2>&1; sleep 1
     U "wtype -k Return" >/dev/null 2>&1; sleep 1
     U "wtype -k Escape" >/dev/null 2>&1; sleep 1
@@ -160,9 +198,12 @@ face_setup() {
 
 main() {
   OUT=$OUTROOT/$FACE; mkdir -p "$OUT/shots"
-  : > "$OUT/readings.tsv"
+  # ★追加而非清空（2026-12-10 19:1x：早先版本每次 run 都 `: >` ⇒ 前一次场景的读数被抹掉，事后对不上账）
+  mkdir -p "$OUT"
   echo "== face $FACE =="
   face_setup || return 2
+  # 头部写在 face_setup 之后，否则记的是换件前的 sha（2026-12-10 19:1x 踩过）
+  printf '# run %s phoc=%s scenario=%s\n' "$(date -Is)" "$(S 'sha256sum /usr/bin/phoc' | cut -c1-8)" "$SCEN" >> "$OUT/readings.tsv"
   # 换 phoc 会重启 greetd（会话重拉 ⇒ 所有客户端被杀）；先把客户端拉起来再做正向对照
   if ! S "pgrep -x gnome-text-editor >/dev/null && echo up" | grep -q up; then
     S 'test -f /tmp/oskr73-big.txt || { seq 1 4000 | sed "s/^/oskr73 scroll line /" > /tmp/oskr73-big.txt; chmod 644 /tmp/oskr73-big.txt; }'
@@ -183,6 +224,11 @@ EOS
   phocfd=$(S "for fd in /proc/\$(pgrep -x phoc)/fd/*; do readlink \$fd; done 2>/dev/null | grep -c 'event9'")
   echo "  当前 uinput 设备=$curn，phoc 打开的 event9 fd 数=$phocfd"
   OSKDEV=$(S "s=\$(sed -n 's|^OSK_STAMP=||p' /tmp/oskr73-drv.sh); echo /tmp/oskr73-\$s")
+  if [ -z "$OSKDEV" ] || ! S "test -f /tmp/oskr73-drv.sh && pgrep -x oskr73-virt >/dev/null && echo ok" | grep -q ok; then
+    echo "  注入器不在（驱动/helper 缺）⇒ 先跑 scripts/osk-retrigger-probe.sh --prepare"
+    ( cd "$ROOT" && bash "$ROOT/scripts/osk-retrigger-probe.sh" --prepare ) || { echo "prepare 失败" >&2; return 2; }
+    OSKDEV=$(S "s=\$(sed -n 's|^OSK_STAMP=||p' /tmp/oskr73-drv.sh); echo /tmp/oskr73-\$s")
+  fi
   [ -n "$OSKDEV" ] || { echo "缺 /tmp/oskr73-drv.sh（先跑 probe 部署一次）" >&2; return 2; }
   echo "  设备侧读数目录=$OSKDEV"
   U "loginctl show-session \$(loginctl list-sessions --no-legend | awk '\$3==\"$UNAME_\"{print \$1; exit}') -p LockedHint 2>/dev/null" 
@@ -190,7 +236,10 @@ EOS
   case "$SCEN" in
     s1)   SCEN_S1 ;;
     s1b)  SCEN_S1B ;;
+    s1c)  SCEN_S1C ;;
+    s1d)  SCEN_S1D ;;
     both) SCEN_S1 && SCEN_S1B ;;
+    all)  SCEN_S1; SCEN_S1B; SCEN_S1C; SCEN_S1D ;;
   esac
   echo "== $FACE 汇总：PASS=$PASS FAIL=$FAIL SKIP=$SKIP =="
   [ "$FAIL" -eq 0 ]
