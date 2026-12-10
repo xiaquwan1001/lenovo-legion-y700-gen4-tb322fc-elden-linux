@@ -708,3 +708,4 @@
 | 675 | **#893** 设备侧触摸注入「静默空转」两连坑：root 建的 fifo 会话用户写不进 + phoc 抱着已销毁的 event inode | [893](sessions/893-设备侧触摸注入静默空转-fifo权限与phoc死inode.md) |
 | 676 | **#894** OSK 实验的两个「看起来该成立、实际不成立」的前提：Escape 不隐藏 OSK；greetd 重启后停在 greeter 锁屏 | [894](sessions/894-OSK实验的两个假前提-Escape不隐藏OSK与greetd重启停在greeter锁屏.md) |
 | 677 | **#895** 触摸注入坐标漏了 Transform 270 的 x 轴镜像 ⇒「Firefox 不响应触摸」是假象 | [895](sessions/895-触摸注入坐标漏镜像-Firefox不响应触摸是假象.md) |
+| 678 | **#896** `LOCALVERSION=` 与 `.config` 里的 `CONFIG_LOCALVERSION` **叠加**，UTS 变成 `…-suspend-debug-vk189-suspend-g…`；而 `deploy-modules.sh` 用 `make kernelrelease` 推导 UTS（不含该 env）⇒ 模块装进另一个目录 | [896](sessions/896-LOCALVERSION与CONFIG_LOCALVERSION叠加-UTS双写且模块目录错位.md) |
