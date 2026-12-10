@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1381
+- 报告总数：1382
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -34,8 +34,8 @@
 | `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `comm` | 11 | `comm-lane-r67-20261209.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
+| `stevia` | 11 | `stevia-t116-t117-r72-20261210.md` |
 | `osk` | 10 | `osk-ui-path-and-candidates-20261203.md` |
-| `stevia` | 10 | `stevia-draft-r65-20261208.md` |
 | `t84` | 10 | `t84-guido-r59-fork-corrupt-20261208.md` |
 | `wcn7861` | 10 | `wcn7861-krzysztof-thread-r70-20261209.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
@@ -1066,6 +1066,20 @@
 - `sensors-692-backport-test-20261126.md` — 工单 S2 — fastrpc SENSORS_PD 回移试验核（传感器 #692 根因假设检验）· 2026-11-26
 - `sensors-hexagonrpcd-20261126.md` — 工单 S：`hexagonrpcd -s` 开机即硬崩的根因分析与落地路线（2026-11-26）
 
+## `stevia`（11）
+
+- `stevia-t116-t117-r72-20261210.md` — T117（中文候选上屏自带空格）+ T116（word 补全开关对 pipe 无效）· 第七十二轮 lane E · 2026-12-10
+- `stevia-draft-r65-20261208.md` — stevia 两件起草（第六十五轮 lane c）—— #57 评论稿 + layout/0006 投前自检
+- `stevia-059-rebase-build-20261203.md` — stevia 0.59 + 10 枚 rebase 补丁 交叉编（T93「编译」半，2026-12-03）
+- `stevia-059-rebase-device-20261203.md` — stevia 0.59 + rebase 补丁集 上机（T93 后半，2026-12-03）
+- `stevia-127-cleanup-mr-20261203.md` — stevia `#127` cleanup MR — 备料（2026-12-03，备料轮**未外发**）
+- `stevia-059-rebase-prep-20261202.md` — stevia 0.59 本机补丁集 rebase + 设备侧待测准备（2026-12-02，lane G）
+- `stevia-backspace-fix-20261202.md` — stevia OSK「退格键完全没反应」回归：定位、修法、落盘与上机（2026-12-02 16:2x CST）
+- `stevia-127-trace-20261201.md` — stevia#127 最小复现 + Wayland 消息取证（2026-12-01）
+- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
+- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
+- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
+
 ## `osk`（10）
 
 - `osk-ui-path-and-candidates-20261203.md` — 9 键键盘的 UI 路径 + 候选词塌缩修复（2026-12-03 08:3x–09:0x）
@@ -1078,19 +1092,6 @@
 - `osk-voice-vosk-bridge-20261130.md` — OSK 自带语音输入键接活（Stevia 0.59 → whisper.cpp 桥）—— lane 报告（2026-11-30）
 - `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
 - `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
-
-## `stevia`（10）
-
-- `stevia-draft-r65-20261208.md` — stevia 两件起草（第六十五轮 lane c）—— #57 评论稿 + layout/0006 投前自检
-- `stevia-059-rebase-build-20261203.md` — stevia 0.59 + 10 枚 rebase 补丁 交叉编（T93「编译」半，2026-12-03）
-- `stevia-059-rebase-device-20261203.md` — stevia 0.59 + rebase 补丁集 上机（T93 后半，2026-12-03）
-- `stevia-127-cleanup-mr-20261203.md` — stevia `#127` cleanup MR — 备料（2026-12-03，备料轮**未外发**）
-- `stevia-059-rebase-prep-20261202.md` — stevia 0.59 本机补丁集 rebase + 设备侧待测准备（2026-12-02，lane G）
-- `stevia-backspace-fix-20261202.md` — stevia OSK「退格键完全没反应」回归：定位、修法、落盘与上机（2026-12-02 16:2x CST）
-- `stevia-127-trace-20261201.md` — stevia#127 最小复现 + Wayland 消息取证（2026-12-01）
-- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
-- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
-- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
 
 ## `t84`（10）
 
