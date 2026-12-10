@@ -10,7 +10,9 @@
 registry 号、manifest 记录、内核仓 ref 状态四列对齐，输出 TSV。
 
 用法：  scripts/vk-identity.py > versions/vk-kernel-identity.tsv
-        scripts/vk-identity.py --check    # 与已提交 TSV 比对，不一致退出 1（新鲜度门）
+        scripts/vk-identity.py --check    # 与已提交 TSV 比对（行集合，顺序无关），不一致退出 1
+        scripts/vk-identity.py --update   # **推荐的更新入口**：增量合并进身份表，绝不删行
+                                          #（`> 身份表` 整表重写会丢掉云盘归档/退役件的行）
         scripts/vk-identity.py --gate     # check-doctor §5d 用：输出 OK/WARN/FAIL<TAB>消息
         scripts/vk-identity.py --all      # check-doctor 用：单次全量扫描同时产出
                                           # §5 版本账(L\t…)、§5d 门禁(G\t…)、新鲜度(C\t0|1|2)
@@ -726,8 +728,29 @@ def tsv_path():
     return TSV
 
 
+def fresh_compare(text, skip_names, tsv=TSV, degraded=False):
+    """text 与已提交 TSV 的**行集合**比对 → (ok, 表独有, 扫描独有)。
+
+    2026-12-10 改成顺序无关：原实现按**行序**比 `a == b`，于是「把新行追加到表尾」
+    （表的历史顺序）与「扫描按 basename 排序」必然不同 ⇒ 明明内容一致也报「过期」，
+    逼人去 `vk-identity.py > 身份表` 整表重生成 —— 而重生成会**丢掉已归档/退役镜像的行**
+    （它们不在扫描目录里），这就是一直挂着的「清空整表」隐患。行序不是事实，不该参与判定。
+    """
+    a, b = _fresh_pair(text, skip_names, tsv, degraded)
+    sa, sb = sorted(a), sorted(b)
+    if sa == sb:
+        return True, [], []
+    return False, sorted(set(a) - set(b)), sorted(set(b) - set(a))
+
+
 def fresh(text, skip_names, tsv=TSV, degraded=False):
-    """text 与已提交 vs TSV 的逐行比对（过滤在途与无版本号当前拷贝）。
+    """旧接口：只要布尔结论（顺序无关）。判据细节见 fresh_compare。"""
+    ok, _, _ = fresh_compare(text, skip_names, tsv=tsv, degraded=degraded)
+    return ok
+
+
+def _fresh_pair(text, skip_names, tsv=TSV, degraded=False):
+    """返回 (表侧行列表, 扫描侧行列表)，已做在途/无版本号/退役/聚合 flag/降级列过滤。
 
     退役感知（2026-11-29 lane H）：retired 表非空时，双侧剔除退役件所在行（退役件不在
     任何扫描目录，新扫描自然没有它的行），并双侧剥掉跨件耦合的聚合 flag
@@ -771,7 +794,7 @@ def fresh(text, skip_names, tsv=TSV, degraded=False):
     if degraded:
         a = [_offline_line(l) for l in a]
         b = [_offline_line(l) for l in b]
-    return a == b
+    return a, b
 
 
 def ledger_lines():
@@ -1004,10 +1027,95 @@ def _selftest():
     check('(d) 台账查不到该键 ⇒ 写「未登记」而非编造恢复位置',
           '未登记该键' in allout and 'pan:backup/other' not in allout)
 
+    # (e)(f) 2026-12-10 修的两处「逼人整表重写」：
+    #   原 `fresh()` 按**行序**比对 ⇒ 追加一行就报过期；而唯一的更新入口是 `> 身份表`
+    #   整表重写 ⇒ 扫描面外的行（云盘归档/退役）被静默抹掉。
+    for name in ('boot-elden-vk900a.img', 'boot-elden-vk900b.img', 'boot-elden-vk900c.img'):
+        open(os.path.join(root, 'out', name), 'wb').write(files[name])
+    open(os.path.join(root, 'out', 'boot-elden-vk900d.img'), 'wb').write(files['boot-elden-vk900c.img'])
+    open(retired, 'w').write('image\tdate\treason\tsha256\tdeleted_by\n')
+    rc, tbl, _ = run()
+    open(os.path.join(root, 'versions', 'vk-kernel-identity.tsv'), 'w').write(tbl)
+    rc, _, err = run('--check')
+    check('(e) 基线：四件齐全 ⇒ --check rc=0', rc == 0)
+
+    # (e) 只调行序（把最后一行的位置换到最前）⇒ 仍必须 rc=0（原实现按行序比 ⇒ 必红）
+    tsv_sb = os.path.join(root, 'versions', 'vk-kernel-identity.tsv')
+    lines = open(tsv_sb).read().splitlines()
+    reordered = [lines[0]] + [lines[-1]] + lines[1:-1]
+    open(tsv_sb, 'w').write('\n'.join(reordered) + '\n')
+    rc, _, _ = run('--check')
+    check('(e) 只改行序 ⇒ --check 仍 rc=0（判定与行序无关）', rc == 0)
+
+    # (f) 镜像从盘上消失但**不登记** ⇒ --update 必须保留它的行（不许静默删）
+    os.remove(os.path.join(root, 'out', 'boot-elden-vk900b.img'))
+    rc, out, err = run('--update')
+    kept_b = any(l.split('\t')[1] == 'boot-elden-vk900b.img'
+                 for l in open(tsv_sb).read().splitlines()[1:] if '\t' in l)
+    check('(f) --update 保留扫描面外的行（不静默清空）', rc == 0 and kept_b)
+    check('(f) --update 报「保留」计数', '保留' in out)
+    rc, _, err = run('--check')
+    check('(f) 未登记丢件仍被判过期（保留行 ⇒ §5d 仍能点名，不是假绿）',
+          rc == 1 and 'boot-elden-vk900b.img' in err)
+
+    # (f2) 复原 + --update ⇒ 回到一致（证明 --update 是可日常用的更新入口）
+    open(os.path.join(root, 'out', 'boot-elden-vk900b.img'), 'wb').write(files['boot-elden-vk900b.img'])
+    rc, out, err = run('--update')
+    rc2, _, _ = run('--check')
+    check('(f2) 复原后 --update ⇒ --check rc=0', rc == 0 and rc2 == 0)
+
+
     import shutil
     shutil.rmtree(root, ignore_errors=True)
     print('selftest OK（沙箱 %s 已清理）' % root)
     return 0
+
+
+def update_table(text, tsv=TSV):
+    """把本次扫描结果**增量合并**进身份表：同名镜像换新行，表里其它行原样保留（绝不删行）。
+
+    为什么需要（2026-12-10）：文档一直在教 `scripts/vk-identity.py > versions/vk-kernel-identity.tsv`，
+    而扫描面只覆盖 out/ + 本地归档目录。云盘归档（109 件）与已退役（11 件）的镜像**不在扫描面**，
+    整表重生成等于把它们从账上抹掉 —— 这正是「禁重跑 vk-identity.py」那条记忆事故的机制。
+    本模式把更新变成「合并」：删行在结构上不可能（下面还有一道断言兜底）。
+    返回 (新增, 更新, 保留) 计数。
+    """
+    fresh_rows = [l for l in text.split('\n')[1:] if l.strip()]
+    by_img = {}
+    for l in fresh_rows:
+        cols = l.split('\t')
+        by_img[cols[1]] = l
+
+    old_lines = open(tsv, errors='replace').read().splitlines() if os.path.exists(tsv) else []
+    header = old_lines[0] if old_lines and old_lines[0].startswith('build\t') else '\t'.join(COLS)
+    out, seen = [], set()
+    added = updated = 0
+    for l in old_lines[1:]:
+        cols = l.split('\t')
+        if len(cols) < 2 or not l.strip():
+            continue
+        img = cols[1]
+        if img in by_img:
+            new = by_img[img]
+            if new != l:
+                updated += 1
+            out.append(new)
+            seen.add(img)
+        else:
+            out.append(l)                      # 扫描面之外（云盘归档/退役）：原样保留
+    for img, l in by_img.items():
+        if img not in seen:
+            out.append(l)
+            added += 1
+    kept = len(out) - updated - added
+    # 结构保证：行只能增不能减（防将来改动把「合并」退化回「覆盖」）。
+    n_before = sum(1 for l in old_lines[1:] if l.strip())
+    if n_before and len(out) < n_before:
+        raise SystemExit('update_table: 行数会从 %d 掉到 %d，拒绝写（合并绝不删行）'
+                         % (n_before, len(out)))
+    with open(tsv, 'w') as fh:
+        fh.write(header + '\n' + '\n'.join(out) + ('\n' if out else ''))
+    return added, updated, kept
 
 
 def main():
@@ -1188,8 +1296,14 @@ def main():
             cst = 1
         print('C\t%d' % cst)
         return 0
+    if '--update' in args:
+        a, u, k = update_table(text)
+        print('vk-kernel-identity.tsv 已增量更新：新增 %d / 更新 %d / 保留（扫描面外，含云盘归档与退役）%d'
+              % (a, u, k))
+        return 0
     if check:
-        if fresh(text, skip_names):
+        ok, only_tsv, only_scan = fresh_compare(text, skip_names)
+        if ok:
             return 0
         if (not src_tree_present() or src_tree_partial()) and src_archive_complete(rows) \
                 and fresh(text, skip_names, degraded=True):
@@ -1198,7 +1312,15 @@ def main():
                   'versions/kernel-src-archive.tsv',
                   file=sys.stderr)
             return 0
-        print('vk-kernel-identity.tsv 过期：镜像/registry 变了但表未重生成', file=sys.stderr)
+        print('vk-kernel-identity.tsv 过期（行集合不一致）：表独有 %d 行 / 扫描独有 %d 行'
+              % (len(only_tsv), len(only_scan)), file=sys.stderr)
+        for l in only_scan[:3]:
+            print('  扫描有、表里没有: ' + l.split('\t')[0] + '\t' + l.split('\t')[1], file=sys.stderr)
+        for l in only_tsv[:3]:
+            print('  表里有、扫描面没有: ' + l.split('\t')[0] + '\t' + l.split('\t')[1], file=sys.stderr)
+        print('  处置：scripts/vk-identity.py --update（增量合并，保留扫描面外的行）；'
+              '**不要**用 `> versions/vk-kernel-identity.tsv` 整表重写 —— 那会丢掉云盘归档/退役件',
+              file=sys.stderr)
         return 1
     sys.stdout.write(text)
     return 0

@@ -166,3 +166,11 @@ vk201	boot-elden-vk201.img	b479fc4471fd
 #   vk201 = 分叉收敛第一批（q6apm dest-domain 回移 + rpmhpd 删死码），树 = `build/replay-20261129/pristine-7.3.6`
 #   分支 `daily-736-clean`（= 41f5cbb1b + 6 枚，见 patches/replay-20261211/README.md）；本仓没有 geekidos-linux
 #   这份下游仓，故 src_ref/src_tag 两列同样不可核。账 = reports/divergence-convergence-20261211.md
+#
+# ★2026-12-10（S1 抬基线）：`vk202` = 7.3.8 基座件（重放仓 worktree `~/elden-cache/wt/lts-738`，
+#   分支 `lts-738` = v7.3.6-base + kernel.org patch-7.3.6-7.xz + patch-7.3.7-8.xz + patches/replay-20261210/ 13 枚）。
+#   该树在**仓库外**（不是 geekidos-linux/，vk-identity 的源树发现面看不到）⇒ 本表登记为「暂不可核」。
+#   恢复命令：KERNEL_REPO 口径不适用；直接 `git -C ~/elden-cache/wt/lts-738 log --oneline -1` 可核 UTS 里的 sha，
+#   完整复现见 `patches/replay-20261210/README.md` + `reports/lts-738-s1-20261210.md` §1。
+#   注意：树若被删，`out/boot-elden-vk202.img`（unsiged sha 907599bb…）与 `backup/` 归档仍是唯一物证。
+vk202	boot-elden-vk202.img	ab2e0847dca6

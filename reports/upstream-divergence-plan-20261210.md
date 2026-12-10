@@ -127,7 +127,9 @@ ssh elden-root 'apt-mark showhold; dpkg-divert --list | grep -c elden; dpkg -V'
   `make defconfig` rc=0 + `qcom/sm8750-lenovo-elden.dtb` rc=0（153 136 B）；槽位 `slots run s0:dtb-gate` -j6/4096 MB 自动释放。
 - 回滚：纯新增目录，删掉即可。
 
-### S1 吃 7.3.8（stopgap，半日；**冲突裁决已有前车，可直接复用**）
+### S1 吃 7.3.8 —— **✅ 已完成（2026-12-10 22:5x CST，`vk202` 已落 boot_b 冷启复核全绿）**
+- 结果：新基座 tree = 7.3.6 基点 + 两个 stable 增量补丁（零 reject/fuzz）；13 枚重放全 rc=0（3-way 自动，零冲突）；**双向保留门 13 文件缺行 0**（`scripts/replay-stable-merge-gate.py`，selftest 4/4）。
+- 上机：`fastboot boot` 零写盘 + `flash-b --reboot` 冷启各一轮，四判据全绿（phoc/phosh=1、无 unsupported GPU、卡 `sm8750 - Lenovo-Y700-Gen4`、`pw-play` rc=0、`sync_state pending`=0、vermagic 错=0、failed units=0、divert=2）。读数与两处坑见 `reports/lts-738-s1-20261210.md`。
 - 前车：`reports/mobian-7.3-rebase-preflight-r73-20261210.md` 已在 Mobian 线把同一份 payload 重放到 `upstream/7.3.8`（`5c986616`），
   8 处冲突逐条裁决（gcc binding / `dpu_encoder_phys_vid` / `dsi_manager` 全 atomic 形态 / `msm_iommu` splash / `ath12k/qmi.h` union /
   `rpmhpd` 不恢复 `skip_retention_level` / `aw88461` Makefile union / panel 取 payload），并给出 quilt 拆分初判。

@@ -69,5 +69,5 @@ elif [ "$_cst" = "2" ]; then
 elif [ "$_img_n" -eq 0 ]; then
   warnf "内核身份表无法新鲜度比对：out/*.img 为 0（MIGRATION-LOST，见 reports/migration-rebuild-audit-20261017.md P4）——表按历史账保留、不重生成"
 else
-  bad "内核身份表已过期 → 跑 scripts/vk-identity.py > versions/vk-kernel-identity.tsv 并重提交"
+  bad "内核身份表已过期 → 跑 scripts/vk-identity.py --update（增量合并、绝不删行）并重提交；**不要**用 \`> 身份表\` 整表重写（会丢掉云盘归档/退役件的行）"
 fi

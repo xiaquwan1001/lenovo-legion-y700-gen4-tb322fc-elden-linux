@@ -102,10 +102,14 @@ if [ "$REBOOT" = 1 ]; then
 	# 实测在本机当前状态下【会挂起、根本不重启】——`/sbin/reboot` 是 elden-powerwrap，
 	# openrc 分支 `exec /bin/busybox reboot`；该路径与 `busybox reboot -f` 均实测挂起。
 	# `sysrq-b` 是当前唯一可靠通道（实测 uptime 归零 + boot_id 换新）。
+	#
+	# ★ 2026-12-10 修：**重启前**先把启动指纹拍下来。原实现先 `sysrq-b` 再让 wait_reboot 去拍，
+	# 那时设备已经在下电/重启，拍回来是空的 ⇒ 换代判据恒假 ⇒ 白等满 180 s（实测 vk202 写盘那轮
+	# 就是这样卡住的：reboot 已成功、命令还在 loop）。拍过之后 wait_reboot 就不会覆写它。
+	. "$(dirname "$0")/lib-wait.sh"
+	wait_boot_capture
 	timeout 30 ssh $SSH_OPTS "$TAB" 'sync; echo b > /proc/sysrq-trigger' || true
 	echo "[flash-b] waiting for Linux..."
-	# 2026-11-05：lib-wait 换代判据（旧实现只测 ping+ssh，重启前旧系统仍在答 ⇒ 会立刻"成功"）
-	. "$(dirname "$0")/lib-wait.sh"
 	wait_reboot wa_ssh_alive 180 && echo "[flash-b] up" || echo "[flash-b] 等待超时（继续做版本读取，失败即暴露）"
 	timeout 15 ssh $SSH_OPTS "$TAB" 'cat /proc/version' || true
 fi

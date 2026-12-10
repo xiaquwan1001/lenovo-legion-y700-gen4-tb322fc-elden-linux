@@ -164,8 +164,20 @@ wait_fresh_boot() {
 #   避免把「重启命令还没生效、旧系统仍在答」判成成功。
 wait_reboot() {
 	local probe=$1 tmo=${2:-180}
-	wait_boot_capture
+	# 只在调用方**没有预先拍指纹**时才拍。先重启后拍的（或设备已在下电）会拍回空值。
+	if [ -z "$DEV_BOOT_ID" ] && [ "${DEV_UPTIME:-0}" -eq 0 ]; then
+		wait_boot_capture
+	fi
 	sleep 0.5
+	if [ -z "$DEV_BOOT_ID" ] && [ "${DEV_UPTIME:-0}" -eq 0 ]; then
+		# ★ 2026-12-10：拍不到指纹时**不能**继续用 wa_boot_changed（两边都空 ⇒ 恒假，白烧满 tmo）。
+		# 正确降级 = 「新鲜启动」（uptime 足够小），它才真能区分「重启后的新系统」与「还没重启的旧系统」。
+		_wait_log "重启前没拍到指纹 ⇒ 降级为 uptime 新鲜度判据（tmo=${tmo}s）"
+		wait_fresh_boot "$tmo" "$tmo" && return 0
+		_wait_log "新鲜启动判据未满足 → 退化为可达性判定（仅供参考，勿据此判『新内核已跑』）"
+		wait_until "回连（降级）" "$tmo" "$probe"
+		return $?
+	fi
 	wait_until "换启动完成（boot_id 变化）" "$tmo" wa_boot_changed && return 0
 	# 换代判据不可用（如 RAM 变体不写 boot_id）时退化为单纯可达，但**明确告警**
 	_wait_log "换代判据未满足 → 退化为可达性判定（仅供参考，勿据此判『新内核已跑』）"

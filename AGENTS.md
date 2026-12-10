@@ -47,7 +47,7 @@
 ## 项目记忆（2026-11-13 收束：只留「违反即事故」的一行判据；细节在指针处）
 
 - **开工三件事**（2026-11-14 立，硬规则）：① 先核实**最近 2–3 轮会话进度 vs 文档描述**（`scripts/recent-sessions.sh 3` + `*/sessions/` 最新 2 篇），不一致**以会话里有实测证据的那条为准**并同轮改文档；② 先查 `PITFALLS` 既有结论；③ 确认在机内核/槽位与网络现态。全文 = `.pi/AGENT-OPS.md` §0；裁决规则 = `INDEX.md` §2「时间序裁决」。
-- 版本账：**禁重跑** `scripts/vk-identity.py`（镜像缺失会清空整表）；清镜像只走 `scripts/out-archive.py`（默认 dry-run）。
+- 版本账：更新身份表**只走** `scripts/vk-identity.py --update`（2026-12-10 起：增量合并、行序无关，结构上不可能删行）；裸 `> 身份表` 会丢掉云盘归档/退役件的行；清镜像只走 `scripts/out-archive.py`（默认 dry-run）。
 - 内核构建只走 `scripts/build-kernel.sh`（裸 `make` 按宿主 x86 重写 `.config`）；RAM 起新核前先部署整套 `/lib/modules/<UTS>`。
 - **设备现态判据 = `scripts/device-ctl who`**：平板恒在 Linux，只看 `ssh 192.168.7.1`；`adb` 非空 ≠ 在 Android（`MDX5T…` = P40pro 他人机，禁写）。
 - 设备侧脚本只写 **POSIX sh**、整文件 `scp` 到 /tmp 再 `sh`；设备侧查进程统一用 `ps -eo comm | grep -cx`（Alpine 期用 busybox applet 时 `pgrep -x` 恒假阴性；现根 `pgrep` 来自 procps-ng，但统一写法免分发行版）。
