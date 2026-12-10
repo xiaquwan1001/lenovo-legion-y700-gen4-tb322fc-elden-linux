@@ -1,0 +1,113 @@
+From bf32684f6dc424f5900a8f575da5d05fd51b1e3f Mon Sep 17 00:00:00 2001
+From: elden <elden@local>
+Date: Thu, 10 Dec 2026 21:25:04 +0800
+Subject: [PATCH 5/7] ASoC: qcom: q6apm: resolve the GPR dest domain from the
+ device
+
+Backport of the upstream mainline change (>= 7.4) that replaces the
+hardcoded GPR_DOMAIN_ID_ADSP destination with the domain the GPR device
+was probed on, so the same audio stack also works on DSP instances other
+than the ADSP and no longer diverges from upstream.
+
+The DT service ports (q6apm reg <3>, q6prm reg <7>) stay as they are:
+they are this board's firmware requirement, not part of the upstream fix.
+---
+ sound/soc/qcom/qdsp6/audioreach.c | 8 +++++++-
+ sound/soc/qcom/qdsp6/audioreach.h | 7 ++++++-
+ sound/soc/qcom/qdsp6/q6apm.c      | 4 +++-
+ sound/soc/qcom/qdsp6/q6apm.h      | 2 +-
+ 4 files changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
+index 4092d26b3..93b1dbc8c 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.c
++++ b/sound/soc/qcom/qdsp6/audioreach.c
+@@ -657,10 +657,12 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+ }
+ EXPORT_SYMBOL_GPL(audioreach_send_cmd_sync);
+ 
+-int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph, const struct gpr_pkt *pkt,
++int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph, struct gpr_pkt *pkt,
+ 				   uint32_t rsp_opcode)
+ {
+ 
++	pkt->hdr.dest_domain = audioreach_gpr_dest_domain(graph->apm->gdev);
++
+ 	return audioreach_send_cmd_sync(graph->dev, NULL,  &graph->result, &graph->lock,
+ 					graph->port, &graph->cmd_wait, pkt, rsp_opcode);
+ }
+@@ -1015,6 +1017,8 @@ int audioreach_compr_set_param(struct q6apm_graph *graph,
+ 	if (rc)
+ 		return rc;
+ 
++	pkt->hdr.dest_domain = audioreach_gpr_dest_domain(graph->apm->gdev);
++
+ 	return gpr_send_port_pkt(graph->port, pkt);
+ }
+ EXPORT_SYMBOL_GPL(audioreach_compr_set_param);
+@@ -1630,6 +1634,8 @@ int audioreach_shared_memory_send_eos(struct q6apm_graph *graph)
+ 
+ 	eos->policy = WR_SH_MEM_EP_EOS_POLICY_LAST;
+ 
++	pkt->hdr.dest_domain = audioreach_gpr_dest_domain(graph->apm->gdev);
++
+ 	return gpr_send_port_pkt(graph->port, pkt);
+ }
+ EXPORT_SYMBOL_GPL(audioreach_shared_memory_send_eos);
+diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
+index 3ba18c9d3..eaddf3a3a 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.h
++++ b/sound/soc/qcom/qdsp6/audioreach.h
+@@ -1001,6 +1001,11 @@ struct audioreach_module_config {
+ 	u8 channel_map[AR_PCM_MAX_NUM_CHANNEL];
+ };
+ 
++static inline u16 audioreach_gpr_dest_domain(gpr_device_t *gdev)
++{
++	return gdev && gdev->domain_id ? gdev->domain_id : GPR_DOMAIN_ID_ADSP;
++}
++
+ /* Packet Allocation routines */
+ void audioreach_set_apm_src_port(uint32_t port);
+ uint32_t audioreach_get_apm_src_port(void);
+@@ -1025,7 +1030,7 @@ void audioreach_graph_free_buf(struct q6apm_graph *graph);
+ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev, struct gpr_ibasic_rsp_result_t *result,
+ 			     struct mutex *cmd_lock, gpr_port_t *port, wait_queue_head_t *cmd_wait,
+ 			     const struct gpr_pkt *pkt, uint32_t rsp_opcode);
+-int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph, const struct gpr_pkt *pkt,
++int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph, struct gpr_pkt *pkt,
+ 				   uint32_t rsp_opcode);
+ int audioreach_set_media_format(struct q6apm_graph *graph,
+ 				const struct audioreach_module *module,
+diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
+index cb3dbb64f..23f70c39a 100644
+--- a/sound/soc/qcom/qdsp6/q6apm.c
++++ b/sound/soc/qcom/qdsp6/q6apm.c
+@@ -29,11 +29,13 @@ struct apm_graph_mgmt_cmd {
+ 
+ static struct q6apm *g_apm;
+ 
+-int q6apm_send_cmd_sync(struct q6apm *apm, const struct gpr_pkt *pkt,
++int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
+ 			uint32_t rsp_opcode)
+ {
+ 	gpr_device_t *gdev = apm->gdev;
+ 
++	pkt->hdr.dest_domain = audioreach_gpr_dest_domain(gdev);
++
+ 	return audioreach_send_cmd_sync(&gdev->dev, gdev, &apm->result, &apm->lock,
+ 					NULL, &apm->wait, pkt, rsp_opcode);
+ }
+diff --git a/sound/soc/qcom/qdsp6/q6apm.h b/sound/soc/qcom/qdsp6/q6apm.h
+index 511f2ddd3..aebcaeece 100644
+--- a/sound/soc/qcom/qdsp6/q6apm.h
++++ b/sound/soc/qcom/qdsp6/q6apm.h
+@@ -146,7 +146,7 @@ int q6apm_alloc_fragments(struct q6apm_graph *graph,
+ int q6apm_free_fragments(struct q6apm_graph *graph, unsigned int dir);
+ int q6apm_unmap_memory_fixed_region(struct device *dev, unsigned int graph_id);
+ /* Helpers */
+-int q6apm_send_cmd_sync(struct q6apm *apm, const struct gpr_pkt *pkt,
++int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
+ 			uint32_t rsp_opcode);
+ 
+ /* Callback for graph specific */

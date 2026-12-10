@@ -15,6 +15,9 @@
 - **内核基线**：`clean/base`（= vk64 内核源 `d02658e63`，tag `baseline/clean-base`）为唯一功能基线；分界与旧树处置见归档。
 - **boot_b 形态 / 上机纪律 / 归因分层**：只在 `DEVICE/README.md` §1.1、`PITFALLS` #3/#115 维护，本文件不复述。
 
+> **📚 非上游改动 → 上游替代清单（2026-12-11，只读盘点）**：逐条判「能换上游 / 在飞 / 必须留」，含三条可立即消掉的本地件（a830 chip id + Mesa divert、rpmhpd 死代码）与风险排序，见 `reports/upstream-replacement-inventory-20261211.md`。
+> **📚 分叉收敛第一批（2026-12-11，含两次设备侧事故的完整记录）**：q6apm GPR dest-domain 回移、rpmhpd 删死码、a830 回 5000 + Mesa 回发行版；设备已跑 vk201（`g029229cf2016`）并进 boot_b，见 `reports/divergence-convergence-20261211.md`。
+
 > **📚 第二十六轮（3 lane：limbus 通道收窄 / 文档下沉 / ATL 音频判据）指针见 `reports/doc-trim4-20261205.md` §2。**
 
 > **📚 第四十九轮（2026-12-08，4 lane 全主机侧）指针**（过程与读数 = `TASKS/sessions/2026-12-08-第四十九轮.md`）：

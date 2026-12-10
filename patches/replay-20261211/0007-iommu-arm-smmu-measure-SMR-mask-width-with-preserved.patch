@@ -1,0 +1,85 @@
+From b479fc4471fdd8f2eff1122c75f8e29efa798a33 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Fri, 4 Dec 2026 06:50:00 +0800
+Subject: [PATCH 7/7] iommu/arm-smmu: measure SMR mask width with preserved
+ maps
+
+qcom,preserve-boot-mappings skips arm_smmu_device_reset() and
+arm_smmu_test_smr_masks(), so smr_mask_mask only holds the mask bits that
+the firmware SMRs happen to use.  That is a lower bound, not the width the
+hardware implements: every master whose DT mask is wider is rejected with
+"SMR mask ... out of range" and loses its IOMMU attachment.
+
+Measure the width on a stream matching group that carries no boot mapping.
+Only bits 30:16 are written and read back, the group stays invalid, and the
+original SMR content is restored.  arm_smmu_test_smr_masks() cannot be
+reused here: its second write puts streamid_mask into ARM_SMMU_SMR_MASK,
+which spans bit 31, i.e. SMR.VALID, so on an enabled SMMU the group would
+match every stream and route it to whatever S2CR the firmware left behind.
+The result is OR'ed into smr_mask_mask, so mask bits the firmware already
+uses are never dropped.
+
+Fork-local change for the local preserve-boot-mappings ABI, not an upstream
+submission.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ drivers/iommu/arm/arm-smmu/arm-smmu.c | 38 +++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.c b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+index bcc4f902b..dacbe53c0 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+@@ -1025,6 +1025,42 @@ static void arm_smmu_test_smr_masks(struct arm_smmu_device *smmu)
+ 	smmu->smr_mask_mask = FIELD_GET(ARM_SMMU_SMR_MASK, smr);
+ }
+ 
++/*
++ * With boot mappings preserved, arm_smmu_device_reset() never runs, so neither
++ * does arm_smmu_test_smr_masks(), and smr_mask_mask only holds the mask bits
++ * that the firmware SMRs happen to use.  Measure the implemented width on a
++ * group that no boot mapping occupies, and leave the group invalid:
++ * SMR.VALID is bit 31, which ARM_SMMU_SMR_MASK covers, so writing that macro
++ * would make the group match every stream on an enabled SMMU.
++ */
++static void arm_smmu_measure_smr_mask_width(struct arm_smmu_device *smmu)
++{
++	u32 mask_bits = GENMASK(30, 16);
++	u32 smr, val;
++	int i;
++
++	if (!smmu->smrs)
++		return;
++	/* With external IDs the SMR fields are not used */
++	if (arm_smmu_gr0_read(smmu, ARM_SMMU_GR0_sCR0) & ARM_SMMU_sCR0_EXIDENABLE)
++		return;
++
++	for (i = 0; i < smmu->num_mapping_groups; i++)
++		if (!smmu->smrs[i].valid)
++			break;
++	if (i == smmu->num_mapping_groups)
++		return;
++
++	smr = arm_smmu_gr0_read(smmu, ARM_SMMU_GR0_SMR(i));
++	arm_smmu_gr0_write(smmu, ARM_SMMU_GR0_SMR(i), mask_bits);
++	val = arm_smmu_gr0_read(smmu, ARM_SMMU_GR0_SMR(i));
++	arm_smmu_gr0_write(smmu, ARM_SMMU_GR0_SMR(i), smr);
++
++	smmu->smr_mask_mask |= (val & mask_bits) >> 16;
++	dev_notice(smmu->dev, "\tpreserved SMR mask width 0x%x\n",
++		   smmu->smr_mask_mask);
++}
++
+ static int arm_smmu_find_sme(struct arm_smmu_device *smmu, u16 id, u16 mask)
+ {
+ 	struct arm_smmu_smr *smrs = smmu->smrs;
+@@ -2294,6 +2330,8 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
+ 	if (!smmu->preserve_boot_mappings) {
+ 		arm_smmu_device_reset(smmu);
+ 		arm_smmu_test_smr_masks(smmu);
++	} else {
++		arm_smmu_measure_smr_mask_width(smmu);
+ 	}
+ 
+ 	err = iommu_device_sysfs_add(&smmu->iommu, smmu->dev, NULL,

@@ -118,14 +118,12 @@ OSK_GREP = "grep -cE '^phosh-osk-stev'"   # 前缀匹配；精确匹配 -x 恒 0
 # V4：dpkg -V 必须无输出的六件
 DPKGV_PKGS = DESKTOP_PKGS + ['libgmobile0']
 
-# T89 的两件自编 mesa：divert 把包内件换成自编件，hold 防 apt 冲刷（PITFALLS #654）。
-MESA_PINS = [
-    ('mesa-libgallium', '/usr/lib/aarch64-linux-gnu/libgallium-26.2.7-1.so',
-     'd4638527379782988f88786f9036590e100fcf9caa69a6983baa06ceff2bb096'),
-    ('libegl-mesa0', '/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0',
-     '3cc76405e37e416098e11e2b57c1c2283a4b6e62d9d15fd48c4740b0559571fb'),
-]
-HOLD_REQUIRED = ['libegl-mesa0', 'mesa-libgallium']
+# T89（2026-12-02）的两件自编 mesa 已于 2026-12-11 撤销：内核 a830 chip id 跟回 7.3.6 基线的
+# `0x44050000`，发行版 Mesa（26.2.x 只认 …0000）直接可用 ⇒ 判据翻转：**mesa 必须是发行版原件**
+# （无就地改、无本地 divert、无 hold）。自编件回来 = FAIL，因为它会挡住发行版安全更新。
+# 账 = reports/divergence-convergence-20261211.md §3/§4。
+MESA_DISTRO_PKGS = ['mesa-libgallium', 'libegl-mesa0']
+MESA_DISTRO_PATHS = ['libgallium', 'libEGL_mesa']
 
 # 本地件台账（T92 待办 1）：每条本地 divert 的目标路径都要登记「路径 / divert 名 / 来源报告 / 到期复核日」。
 # 为什么需要：B6 原判据是「本地 divert 只有 mesa 两条」，而 phoc 上机必然再加一条 divert ⇒
@@ -213,7 +211,8 @@ echo '@@OSKUNIT'; setpriv --reuid=1001 --regid=1001 --init-groups env XDG_RUNTIM
 echo '@@DPKGV'; dpkg -V phosh phoc phosh-osk-stevia phosh-mobile-settings phosh-tour libgmobile0 2>&1
 echo '@@HOLDS'; apt-mark showhold 2>&1
 echo '@@DIVERT'; dpkg-divert --list 2>&1 | while IFS= read -r d; do case "$d" in 'local diversion '*) echo "RAW|$d" ;; *' by '*) n=${d##* by }; case "$(dpkg-query -W -f='${Status}' "$n" 2>/dev/null)" in *'ok installed'*) echo "PKG|$d" ;; *) echo "UNOWNED|$d" ;; esac ;; *) echo "RAW|$d" ;; esac; done
-echo '@@MESA'; sha256sum /usr/lib/aarch64-linux-gnu/libgallium-26.2.7-1.so /usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0 2>&1
+echo '@@MESAV'; dpkg -V mesa-libgallium libegl-mesa0 2>&1
+echo '@@MESAF'; ls -1 /usr/lib/aarch64-linux-gnu/libgallium-*.so 2>&1
 echo '@@LOCAL'; find /usr/local -xdev \( -path '*phoc*' -o -path '*phosh*' \) -print 2>/dev/null | sort
 echo '@@STATS'; find /usr/local -xdev \( -path '*phoc*' -o -path '*phosh*' \) -print 2>/dev/null | while read -r p; do stat -c '%s|%y|%n' "$p" 2>/dev/null || echo "MISSING||$p"; case "$p" in /usr/local/share/*) q="/usr/share/${p#/usr/local/share/}"; stat -c '%s|%y|%n' "$q" 2>/dev/null || echo "MISSING||$q" ;; *) echo "NOPATH||$p" ;; esac; done
 echo '@@SOFTRENDER'; if [ -e /etc/elden-soft-render ]; then echo present; else echo absent; fi
@@ -395,17 +394,14 @@ def check_static(rep):
     # A2 白名单结构 + 到期
     check_whitelist(rep)
 
-    # A3 mesa 钉值与 T89 记录一致（防一侧被手改）
+    # A3 mesa 判据的出处可读（2026-12-11 起不再有钉值，判据 = 「必须是发行版原件」）
     t89 = read_repo(T89)
     if t89 is None:
-        rep.bad('缺 %s（mesa 钉值的出处，钉值不能只写在门里）' % T89)
+        rep.bad('缺 %s（mesa 判据的由来，规则不能只写在门里）' % T89)
+    elif '撤销' not in t89:
+        rep.bad('%s 未记录 2026-12-11 的自编 mesa 撤销（一侧被手改，先对齐再判）' % T89)
     else:
-        lost = [p for _pkg, p, sha in MESA_PINS if sha not in t89]
-        if lost:
-            rep.bad('%s 里找不到本门钉死的 mesa sha256：%s（一侧被手改，先对齐再判）'
-                    % (T89, ' '.join(os.path.basename(p) for p in lost)))
-        else:
-            rep.ok('两件自编 mesa 的 sha256 钉值与 %s §3 记录一致' % T89)
+        rep.ok('mesa 判据（发行版原件）与 %s 的撤销记录一致' % T89)
 
     # A4 报告存在且被 RUNBOOK 指向（§33 的孤儿判据在角度层；reports/ 内部不算指针）
     rb = read_repo(RUNBOOK) or ''
@@ -555,28 +551,25 @@ def check_device(rep, sec):
     else:
         rep.ok('dpkg -V %s 无输出（包内文件未被就地改）' % ' '.join(DPKGV_PKGS))
 
-    sha = {}
-    for ln in sec.get('MESA', []):
-        p = ln.split()
-        if len(p) == 2 and re.match(r'^[0-9a-f]{64}$', p[0]):
-            sha[p[1]] = p[0]
-    for pkg, path, want in MESA_PINS:
-        got = sha.get(path)
-        if got is None:
-            rep.bad('取不到 %s 的 sha256（自编 mesa 件丢了？T89 会退化成无 GPU）' % path)
-        elif got != want:
-            rep.bad('%s sha256 = %s ≠ T89 钉值 %s（换了件就得同步改本门常量 + T89 记录 + 报告）'
-                    % (os.path.basename(path), got, want))
-    if all(sha.get(p) == w for _pkg, p, w in MESA_PINS):
-        rep.ok('两件自编 mesa 的 sha256 与 T89 逐字节一致（libgallium-26.2.7-1.so / libEGL_mesa.so.0.0.0）')
+    # mesa：必须是发行版原件（2026-12-11 起，T89 的自编件已撤销）
+    mout = [ln for ln in sec.get('MESAV', []) if ln.strip()]
+    if mout:
+        rep.bad('mesa 包内文件被就地改（dpkg -V 有输出，自编件回来了）：%s' % ' ⏎ '.join(mout[:3]))
+    else:
+        rep.ok('dpkg -V %s 无输出（发行版原件）' % ' '.join(MESA_DISTRO_PKGS))
+    mgal = [ln.strip() for ln in sec.get('MESAF', []) if ln.strip().startswith('/usr/lib')]
+    if mgal:
+        rep.ok('libgallium 在盘：%s' % os.path.basename(mgal[0]))
+    else:
+        rep.bad('取不到 libgallium-*.so（Mesa 被卸了？会话会退化成无 GPU）')
 
     holds = [ln.strip() for ln in sec.get('HOLDS', []) if ln.strip()]
-    nohold = [p for p in HOLD_REQUIRED if p not in holds]
-    if nohold:
-        rep.bad('apt-mark showhold 缺 %s（缺 hold ⇒ 下次 apt 升级把自编 mesa 冲刷掉，PITFALLS #654）'
-                % ' '.join(nohold))
+    bad_hold = [p for p in MESA_DISTRO_PKGS if p in holds]
+    if bad_hold:
+        rep.bad('apt-mark showhold 仍 hold 着 %s（T89 自编 mesa 已撤销；hold 会挡住发行版安全更新）'
+                % ' '.join(bad_hold))
     else:
-        rep.ok('apt-mark showhold 含 %s' % ' '.join(HOLD_REQUIRED))
+        rep.ok('mesa 两包未被 hold（吃发行版安全更新）')
 
     nohold_elden = [p for p in HOLD_REQUIRED_ELDEN if p not in holds]
     if nohold_elden:
@@ -590,11 +583,12 @@ def check_device(rep, sec):
     divert = sec.get('DIVERT', [])
     ours = parse_diverts(divert)
     divert_paths = [from_path for from_path, _to, _name, _raw in ours]
-    want_div = [p for _pkg, p, _w in MESA_PINS]
-    missing_div = [p for p in want_div if p not in divert_paths]
-    if missing_div:
-        rep.bad('缺 mesa 的本地 divert：%s（没有 divert 时自编件会被包内件立即顶掉）'
-                % ' '.join(os.path.basename(p) for p in missing_div))
+    bad_div = [p for p in divert_paths if any(k in p for k in MESA_DISTRO_PATHS)]
+    if bad_div:
+        rep.bad('仍有 mesa 本地 divert：%s（T89 自编件已撤销，divert 在位 = 自编件回来了）'
+                % ' '.join(os.path.basename(p) for p in bad_div))
+    else:
+        rep.ok('无 mesa 本地 divert（发行版原件）')
 
     # 本地 divert 登记制（T92 待办 1）：登记者 WARN + 到期日，未登记/过期/台账缺失 = FAIL
     ledger = load_local_bins(rep)
@@ -713,17 +707,14 @@ FIXTURE = {
     'OSKNAMES': ['2889    1507 phosh-osk-stevi'],
     'OSKUNIT': ['active'],
     'DPKGV': [],
-    'HOLDS': ['libegl-mesa0', 'mesa-libgallium', 'iio-sensor-proxy',
-              'libssc2', 'libssc-bin', 'phosh', 'phosh-common'],
+    # 2026-12-11：自编 mesa 已撤销 ⇒ 好件里不许再出现 mesa 包的 hold
+    'HOLDS': ['iio-sensor-proxy', 'libssc2', 'libssc-bin', 'phosh', 'phosh-common'],
     # 探针自 2026-12-03 起给每行打标：RAW|（`local diversion …`，即我方无 --package 的）、
     # UNOWNED|（具名但行尾包名不是已安装包 ⇒ 我方具名安装）、PKG|（发版包自己的 divert，不归我们管）。
-    # 好件 = 两条本地 mesa divert + 一条 base-files 发行版 divert。
-    'DIVERT': ['RAW|local diversion of /usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0 '
-               'to /usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0.dpkg-dist',
-               'RAW|local diversion of /usr/lib/aarch64-linux-gnu/libgallium-26.2.7-1.so '
-               'to /usr/lib/aarch64-linux-gnu/libgallium-26.2.7-1.so.dpkg-dist',
-               'PKG|diversion of /lib64 to /.lib64.usr-is-merged by base-files'],
-    'MESA': ['%s  %s' % (p[2], p[1]) for p in MESA_PINS],
+    # 好件 = 只有一条 base-files 发行版 divert（2026-12-11 起 mesa 不再有本地 divert）
+    'DIVERT': ['PKG|diversion of /lib64 to /.lib64.usr-is-merged by base-files'],
+    'MESAV': [],
+    'MESAF': ['/usr/lib/aarch64-linux-gnu/libgallium-26.2.8-2.so'],
     # 2026-12-02 22:0x 清理后的真机态：只剩 zh_CN 一个 .mo（包内无该语言 ⇒ 无遮蔽）
     'LOCAL': ['/usr/local/share/locale/zh_CN/LC_MESSAGES/phosh-osk-stevia.mo'],
     'STATS': ['1014|2026-11-29 14:29:53.000000000 +0800|'
@@ -787,16 +778,15 @@ def selftest():
     total = 0
     tmpdir = tempfile.mkdtemp(prefix='doctor43-selftest.')
     # 临时台账（不碰仓内 versions/local-bins.tsv）：source 列用 A4 已在用的真报告，证「来源报告必须存在」
-    mesa_rows = [(p, 'local', REPORT, '2027-03-31') for _pkg, p, _w in MESA_PINS]
     phoc_divert = ('UNOWNED|diversion of /usr/bin/phoc to /usr/bin/phoc.dpkg-dist '
                    'by elden-phoc-059-override')
-    good_ledger = selftest_ledger(tmpdir, 'good.tsv', mesa_rows)
+    good_ledger = selftest_ledger(tmpdir, 'good.tsv', [])
     phoc_ok_ledger = selftest_ledger(tmpdir, 'phoc-ok.tsv',
-                                     mesa_rows + [('/usr/bin/phoc', 'elden-phoc-059-override',
-                                                   REPORT, '2027-03-31')])
+                                     [('/usr/bin/phoc', 'elden-phoc-059-override',
+                                       REPORT, '2027-03-31')])
     phoc_expired_ledger = selftest_ledger(tmpdir, 'phoc-expired.tsv',
-                                          mesa_rows + [('/usr/bin/phoc', 'elden-phoc-059-override',
-                                                        REPORT, '2026-01-01')])
+                                          [('/usr/bin/phoc', 'elden-phoc-059-override',
+                                            REPORT, '2026-01-01')])
     saved_ledger = globals()['LOCAL_BINS_TSV']
     globals()['LOCAL_BINS_TSV'] = good_ledger
 
@@ -828,12 +818,18 @@ def selftest():
     case('alternatives Value 改 /usr/local',
          fixture(overrides={'ALT': ['Value: /usr/local/share/applications/sm.puri.OSK0.desktop']}),
          'Value =')
-    # ③ mesa sha 改一位
-    bad_sha = MESA_PINS[0][2][:-1] + ('0' if MESA_PINS[0][2][-1] != '0' else '1')
-    case('mesa sha256 改一位',
-         fixture(overrides={'MESA': ['%s  %s' % (bad_sha, MESA_PINS[0][1]),
-                                     '%s  %s' % (MESA_PINS[1][2], MESA_PINS[1][1])]}),
-         'sha256')
+    # ③ 自编 mesa 回来（三条路各来一发，2026-12-11 判据翻转后的阴性对照）
+    case('mesa 包内文件被就地改（dpkg -V 有输出）',
+         fixture(overrides={'MESAV': ['??5??????   /usr/lib/aarch64-linux-gnu/libgallium-26.2.8-2.so']}),
+         '自编件回来了')
+    case('mesa 被 hold（挡住发行版安全更新）',
+         fixture(overrides={'HOLDS': FIXTURE['HOLDS'] + ['mesa-libgallium']}),
+         '仍 hold 着')
+    case('mesa 本地 divert 回来',
+         fixture(overrides={'DIVERT': FIXTURE['DIVERT'] + [
+             'RAW|local diversion of /usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0 '
+             'to /usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0.dpkg-dist']}),
+         '仍有 mesa 本地 divert')
     # ④ 白名单不是无底洞：未登记的 stevia 件必须 FAIL
     case('未登记 /usr/local stevia 件',
          fixture(extra_local=['/usr/local/share/phosh-osk-stevia/ime.json']),

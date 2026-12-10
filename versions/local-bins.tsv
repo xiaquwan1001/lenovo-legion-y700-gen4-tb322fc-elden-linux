@@ -8,7 +8,5 @@ path	divert	source	reexpire
 # 判据（B6）：设备上每条「本地 divert」（`local diversion` 行，或 divert 名不是已安装 dpkg 包的行）
 #             都必须在 path 列登记。未登记 ⇒ FAIL；已登记且未过期 ⇒ WARN；已过期 ⇒ FAIL；本文件缺失 ⇒ FAIL。
 # 登记时只写**设备实测**的路径与 sha 对应件，不写计划中的件（上机后按实测值补行）。
-/usr/lib/aarch64-linux-gnu/libgallium-26.2.7-1.so	local	reports/forky-baseline-claim-audit-20261202.md	2027-03-31
-/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0	local	reports/forky-baseline-claim-audit-20261202.md	2027-03-31
 /usr/bin/phoc	elden-phoc-059-override	reports/phoc-059-rebase-device-20261203.md	2027-03-31
 /usr/bin/phosh-osk-stevia	elden-stevia-059-override	reports/stevia-059-rebase-device-20261203.md	2027-03-31

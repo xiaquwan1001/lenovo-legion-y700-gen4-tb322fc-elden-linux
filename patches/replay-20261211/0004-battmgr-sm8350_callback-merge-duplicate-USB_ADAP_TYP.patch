@@ -1,0 +1,34 @@
+From 563bea0f74a5a85f0b298df01eddd0d9227bcd4a Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sun, 29 Nov 2026 15:35:01 +0800
+Subject: [PATCH 4/7] battmgr sm8350_callback: merge duplicate USB_ADAP_TYPE
+ cases (elden vs upstream)
+
+7.3.6 upstream already decodes USB_ADAP_TYPE into usb_type; the payload
+v2 replay added a second identical case feeding adapter_type (used by the
+SDP/CDP/PD input-current-limit gate). One ADSP property, one value space
+(POWER_SUPPLY_USB_TYPE_*): keep a single case that sets both fields.
+---
+ drivers/power/supply/qcom_battmgr.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index bf7bf459b..2b37a893b 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -1624,14 +1624,12 @@ static void qcom_battmgr_sm8350_callback(struct qcom_battmgr *battmgr,
+ 		case USB_CURR_MAX:
+ 			battmgr->usb.current_max = le32_to_cpu(resp->intval.value);
+ 			break;
+-		case USB_ADAP_TYPE:
+-			battmgr->usb.adapter_type = le32_to_cpu(resp->intval.value);
+-			break;
+ 		case USB_INPUT_CURR_LIMIT:
+ 			battmgr->usb.current_limit = le32_to_cpu(resp->intval.value);
+ 			break;
+ 		case USB_ADAP_TYPE:
+ 			battmgr->usb.usb_type = le32_to_cpu(resp->intval.value);
++			battmgr->usb.adapter_type = battmgr->usb.usb_type;
+ 			break;
+ 		default:
+ 			dev_warn(battmgr->dev, "unknown property %#x\n", property);

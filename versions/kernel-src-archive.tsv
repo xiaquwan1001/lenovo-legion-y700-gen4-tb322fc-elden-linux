@@ -162,3 +162,7 @@ vk197	boot-elden-vk197.img	4da9a8b69fc8-dirty
 #   （未重编），源提交 a6726a2def8f；补丁只活在 lane I 的一次性 worktree `/tmp/t82pm-build`（已删），
 #   pristine 树本身未打补丁 ⇒ 与上排 T82 各件同口径登记「暂不可核」。账 = reports/vk200-preserve-mask-20261204.md。
 vk200	boot-elden-vk200.img	a6726a2def8f
+vk201	boot-elden-vk201.img	b479fc4471fd
+#   vk201 = 分叉收敛第一批（q6apm dest-domain 回移 + rpmhpd 删死码），树 = `build/replay-20261129/pristine-7.3.6`
+#   分支 `daily-736-clean`（= 41f5cbb1b + 6 枚，见 patches/replay-20261211/README.md）；本仓没有 geekidos-linux
+#   这份下游仓，故 src_ref/src_tag 两列同样不可核。账 = reports/divergence-convergence-20261211.md

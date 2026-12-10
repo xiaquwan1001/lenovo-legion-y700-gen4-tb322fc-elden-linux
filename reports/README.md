@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1412
+- 报告总数：1414
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `droidloom` | 69 | `droidloom-gapps-r69b-20261209.md` |
-| `upstream` | 55 | `upstream-batch-20261209-20261205.md` |
+| `upstream` | 56 | `upstream-replacement-inventory-20261211.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
 | `atl` | 29 | `atl-gap-r74-20261210.md` |
@@ -230,6 +230,7 @@
 | `determinism` | 1 | `determinism-gap-and-q28-plan-20261023.md` |
 | `dispcc` | 1 | `dispcc-battmgr-20261028.md` |
 | `distro` | 1 | `distro-upstream-feasibility-20261121.md` |
+| `divergence` | 1 | `divergence-convergence-20261211.md` |
 | `drivers` | 1 | `drivers-build-iris-20261127.md` |
 | `dt` | 1 | `dt-vk197-adsp-iris-20261127.md` |
 | `dual` | 1 | `dual-dm-gdm-greetd-20261204.md` |
@@ -536,8 +537,9 @@
 - `droidloom-build-device-plan-20261030.md` — droidloom 真实构建 + 上机计划（2026-10-31）
 - `droidloom-feasibility-plan-20261030.md` — droidloom 可行性规划（2026-10-30）
 
-## `upstream`（55）
+## `upstream`（56）
 
+- `upstream-replacement-inventory-20261211.md` — 非上游改动 → 上游替代清单（2026-12-11，只读盘点）
 - `upstream-batch-20261209-20261205.md` — 上游 12-09 批次备料（第十九轮 lane d，2026-12-05，只读）
 - `upstream-recheck-20261205.md` — 上游到期复核（第二十一轮 lane c，2026-12-05，只读）
 - `upstream-status-20261205.md` — 上游化当前一页（2026-12-05，第二十二轮 lane d）
@@ -2302,6 +2304,10 @@
 ## `distro`（1）
 
 - `distro-upstream-feasibility-20261121.md` — 发行版上游化可行性（Nura/pmaports · Mobian · Ubuntu Touch/UBports）— 2026-11-21
+
+## `divergence`（1）
+
+- `divergence-convergence-20261211.md` — 分叉收敛（第一批，2026-12-11）——q6apm 回移 / rpmhpd 删死码 / a830 归一 / iris 定性更正
 
 ## `drivers`（1）
 
