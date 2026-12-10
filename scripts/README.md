@@ -1,4 +1,4 @@
-<!-- 结构指纹 fp=e59063f2c3d97404（--check 只比这个；引用计数不进指纹、随生成刷新） -->
+<!-- 结构指纹 fp=0c0f12e5ed4cb44f（--check 只比这个；引用计数不进指纹、随生成刷新） -->
 <!-- 本文件由 scripts/gen-scripts-index.py 生成；不要手改。
      重新生成：python3 scripts/gen-scripts-index.py
      过期检查：python3 scripts/gen-scripts-index.py --check   (rc=1 = 需要重新生成) -->
@@ -7,9 +7,9 @@
 
 `scripts/` 是「命名即接口」的命令层：**没有统一 dispatch**，每个任务一个脚本。本索引给地图，不是规范。设计与统计口径见 `reports/scripts-index-20261120.md`（arch-audit P1#3）。
 
-- 入口总数：**551**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
-- 分组：门禁 173 / 设备操作 132 / 造件 89 / 取证 63 / 一次性 4 / 公共库 8 / 其它 82
-- 引用数为 0 的孤立件：**4**（判定口径见下）
+- 入口总数：**552**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
+- 分组：门禁 173 / 设备操作 132 / 造件 89 / 取证 63 / 一次性 4 / 公共库 8 / 其它 83
+- 引用数为 0 的孤立件：**5**（判定口径见下）
 
 ## 判据（怎么读这张表）
 
@@ -66,7 +66,7 @@
 | `scripts/doctor/40-style-calibration.sh` | §40 上游风格校准门（reviewer 批评 → 本地规则，2026-12-01 新要求之一）。 | 10 |
 | `scripts/doctor/41-session-archive.sh` | §41 旧会话归档索引一致门（ARCHIVE-INDEX.tsv ↔ 磁盘）。 | 12 |
 | `scripts/doctor/42-send-preflight.sh` | §42 投递前组合预检门（send-preflight.sh 的接线与拒发能力）。 | 14 |
-| `scripts/doctor/43-desktop-baseline.py` | check-doctor §43：forky 桌面栈基线不变量门（T88/T89 固化成机器判据）。 | 39 |
+| `scripts/doctor/43-desktop-baseline.py` | check-doctor §43：forky 桌面栈基线不变量门（T88/T89 固化成机器判据）。 | 40 |
 | `scripts/doctor/44-payload-kconfig.py` | check-doctor §44：payload 拷进树的 `.c` 必须有人编译它（T101 固化成机器判据）。 | 7 |
 | `scripts/doctor/45-user-display-leak.py` | check-doctor §45：本项目工具链的 GUI 客户端不得连在用户图形会话上。 | 29 |
 | `scripts/doctor/46-device-deployed.py` | check-doctor §46：设备部署门（设备上跑的必须是**进度最新且功能最全**的那一版）。 | 13 |
@@ -120,7 +120,7 @@
 | `scripts/d23-kdump-run.sh` | D23 崩溃取证通道：kdump 可行性实测的一条链（主机侧驱动，默认 --dry-run） | 26 |
 | `scripts/deploy-bt-suspend-guard.sh` | 把 BT suspend 保护钩子部署到设备并验证。 | 10 |
 | `scripts/deploy-haptic-sound.sh` | 部署/自检「aw86927 震动 + 按键音」两件本地补件。 | 11 |
-| `scripts/device-ctl` | 平板（TB322FC/elden）宿主机侧统一控制 CLI | 932 |
+| `scripts/device-ctl` | 平板（TB322FC/elden）宿主机侧统一控制 CLI | 936 |
 | `scripts/device-ctl-selftest.sh` | device-ctl 的离线自检入口（不碰设备；check-doctor / 提交前跑） | 11 |
 | `scripts/device-regression-selftest.sh` | scripts/device-regression.sh 的离线自检（绝不连设备） | 4 |
 | `scripts/device-regression.sh` | 把已落地的机器判据接成**一条命令**的设备回归入口 | 72 |
@@ -190,7 +190,7 @@
 | `scripts/test-init-preflight.sh` | `initramfs/init` 的 preflight 回归测试（免 root、离线） | 6 |
 | `scripts/test-lib-wait.sh` | scripts/lib-wait.sh + lib-ssh.sh 的自检（不需要设备） | 9 |
 | `scripts/to-bootloader.sh` | 主机侧「Linux → bootloader」驱动 + 判据（配套设备侧 elden-to-bootloader） | 41 |
-| `scripts/trial.sh` | 统一的「一次设备实验」闸门与记录（无 record 不得写 verdict）。 | 160 |
+| `scripts/trial.sh` | 统一的「一次设备实验」闸门与记录（无 record 不得写 verdict）。 | 161 |
 | `scripts/trim-20261205-rollback.sh` | 第十八轮仓库精简的回滚器（把 2026-12-05 移出仓的件搬回原位） | 2 |
 | `scripts/uefi-boot-trial.sh` | 一次「UEFI 异类载荷 fastboot boot」上机实验的全过程取证（G1-29 线） | 30 |
 | `scripts/uefi-fv-strings.py` | 在 UEFI FD 的**内层（LZMA 压缩的）FVMAIN** 里搜 ASCII 字串。 | 20 |
@@ -242,7 +242,7 @@
 | `scripts/deploy-zh-ime.sh` | 部署「触屏唤起的中文输入法」到设备（幂等） | 40 |
 | `scripts/dev-userdata-relabel.sh` | 设备侧（POSIX sh）：把 Android userdata（sda16）就地转成 Linux 数据分区 | 14 |
 | `scripts/device-job.sh` | 设备窗事务队列：把「一串必须串行的上机动作」变成可排队、可续跑、可回放的一笔事务 | 16 |
-| `scripts/device-lock.sh` | serialize exclusive access to the tablet across concurrent agents. | 207 |
+| `scripts/device-lock.sh` | serialize exclusive access to the tablet across concurrent agents. | 209 |
 | `scripts/device-window-collect.sh` | RETIRED 2026-11-27：2026-10-31 执行单配套的一次性窗口取证采集包，产物已在 reports/artifacts/device-window-20261031/；可复核：reports/script-audit-ssh-20261118.md | 22 |
 | `scripts/dpms-watch.sh` | Sample the panel / compositor state once a second into /root/dpms-watch.log. | 14 |
 | `scripts/driver-snapshot.sh` | 一次上机采集「尽可能多驱动」的状态快照，供两次启动（A/B）之间做 diff。 | 15 |
@@ -520,10 +520,10 @@
 | `scripts/lib-hosttools.sh` | 主机侧外部工具（fastboot / adb）落点解析（2026-11-21） | 20 |
 | `scripts/lib-serial-source.sh` | 串口日志的唯一采集实现（被 suspend/n5b 等采集脚本 source）。 | 12 |
 | `scripts/lib-soft-bootloader.sh` | Linux → bootloader 软路径（唯一实现；2026-11-24 按 PITFALLS #712 重写） | 50 |
-| `scripts/lib-ssh.sh` | 设备 SSH 调用的单一实现（选项统一 + 一次往返批量取状态） | 49 |
+| `scripts/lib-ssh.sh` | 设备 SSH 调用的单一实现（选项统一 + 一次往返批量取状态） | 52 |
 | `scripts/lib-wait.sh` | 「等设备到某个状态」的单一实现（check-first + 指数退避 + 换代判据） | 40 |
 
-## 其它（82）
+## 其它（83）
 
 | 入口 | 用途 | 引用 |
 |---|---|---|
@@ -576,6 +576,7 @@
 | `scripts/mailbox-cleanup-weekly.sh` | 每周邮箱整理（2026-11-02 用户批准）：只删「非我方线程 + 非直接发我 + 早于 7 天」的列表流水。 | 7 |
 | `scripts/odirect-sha.py` | 绕过页缓存（O_DIRECT）算 sha256 的硬门工具。 | 92 |
 | `scripts/openrc-enable.sh` | switch the TB322FC (elden) persistent root from the ad-hoc | 50 |
+| `scripts/osk-face-run.sh` | phoc issue #436 的 A/B/C 三面实测驱动（r73 接管版，2026-12-10） | 0 |
 | `scripts/partlun.py` | TB322FC 分区名 → UFS LUN 的**静态归属表** + 「同名歧义拒绝」。 | 17 |
 | `scripts/pitfalls-id.sh` | PITFALLS 条目号分配器 / 校验器（不写任何文件）。 | 0 |
 | `scripts/q28-reboot-until-good.sh` | Reboot the tablet until the panel actually inits (Q28 GOOD boot) — bounded. | 15 |
@@ -614,6 +615,7 @@
 
 没有脚本、也没有文档提到这些 basename。**不等于可删**：很多是人手跑的入口。处置建议 = 要么在 `TASKS/README.md` 或某报告里落一条指针（变活），要么标「一次性」并说明留档理由。
 
+- `scripts/osk-face-run.sh` — phoc issue #436 的 A/B/C 三面实测驱动（r73 接管版，2026-12-10）
 - `scripts/pitfalls-id.sh` — PITFALLS 条目号分配器 / 校验器（不写任何文件）。
 - `scripts/osk-retrigger-probe.sh` — 「T114 / phoc issue #436：拖拽滚动时 OSK 反复弹起」诚实复现探针
 - `scripts/t120-drag-device-probe.sh` — T120（phosh home 展开态可拖拽）真机三态探针

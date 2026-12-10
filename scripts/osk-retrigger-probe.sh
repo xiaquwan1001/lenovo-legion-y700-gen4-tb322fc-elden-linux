@@ -250,33 +250,52 @@ CEOF
 	S 'cc -O2 -o /tmp/oskr73-virt /tmp/oskr73-virt.c 2>&1' 60 || return 1
 }
 
-start_helper() { # 物理触摸范围；★先杀干净旧实例（多实例会争抢 fifo，把 d/m/u 流拆到多个设备上 —— 2026-12-10 实测踩坑）
-	S "pkill -x oskr73-virt 2>/dev/null; pkill -f 'exec 3>/tmp/oskr73-fifo' 2>/dev/null; sleep 0.5; \
-	   rm -f /tmp/oskr73-fifo; mkfifo /tmp/oskr73-fifo; \
-	   setsid sh -c 'exec 3>/tmp/oskr73-fifo; sleep infinity' >/dev/null 2>&1 & \
-	   setsid /tmp/oskr73-virt $1 $2 </tmp/oskr73-fifo >/tmp/oskr73-virt.log 2>&1 & sleep 1.5; \
-	   printf 'u\n' > /tmp/oskr73-fifo 2>/dev/null" >/dev/null
-	n=$(S "grep -l oskr73-touch /sys/class/input/input*/name 2>/dev/null | wc -l")
-	[ "$n" = 1 ] && echo "  helper 单实例在位（设备数=$n）" || echo "  WARN: oskr73-touch 设备数=$n（应为 1）"
+start_helper() { # 幂等：已有健康 helper 就不动（重启 helper 会让在跑 phoc 抱死 inode，必须跟着 restart greetd —— 总管 17:19Z 实测）。
+  # fifo 必须 666：S(root) mkfifo = 0644 ⇒ 会话用户 printf > fifo = EACCES，tap/drag 全空操作（17:11 前整场 thus 空转）。
+	S --stdin 30 <<EOS
+if pgrep -x oskr73-virt >/dev/null 2>&1 && [ -p /tmp/oskr73-fifo ]; then
+	chmod 666 /tmp/oskr73-fifo
+	echo HELPER=KEEP
+else
+	pkill -x oskr73-virt 2>/dev/null
+	pkill -f "exec 3>/tmp/oskr73-fifo" 2>/dev/null
+	sleep 0.5
+	rm -f /tmp/oskr73-fifo
+	mkfifo /tmp/oskr73-fifo
+	chmod 666 /tmp/oskr73-fifo
+	setsid sh -c "exec 3>/tmp/oskr73-fifo; sleep infinity" >/dev/null 2>&1 &
+	setsid /tmp/oskr73-virt $1 $2 </tmp/oskr73-fifo >/tmp/oskr73-virt.log 2>&1 &
+	sleep 1.5
+	printf "u\n" > /tmp/oskr73-fifo 2>/dev/null
+	echo HELPER=FRESH
+fi
+echo "DEVICES=\$(grep -l oskr73-touch /sys/class/input/input*/name 2>/dev/null | wc -l)"
+echo "PHOCFD=\$(readlink /proc/\$(pgrep -x phoc)/fd/* 2>/dev/null | grep -o 'input[0-9]*' | sort -u | tr '\n' ' ')"
+echo "CURN=\$(grep -l oskr73-touch /sys/class/input/input*/name 2>/dev/null | sed 's|.*/\(input[0-9]*\)/name|\1|')"
+EOS
 }
 
-# ---------- 屏幕几何（逻辑/物理/scale） ----------
+# ---------- 屏幕几何（native/缓冲/逻辑 + Transform 旋转的触摸映射） ----------
 probe_geometry() {
-	local rr=$1 out=${2:-$OUT/env-randr.txt}
+	local out=${1:-$OUT/env-randr.txt}
 	echo "  wlr-randr: $(head -3 "$out" 2>/dev/null | tr '\n' ' ' | cut -c1-120)"
-	read -r PHYS_W PHYS_H <<< "$(grep -oE '[0-9]+x[0-9]+ px' "$out" | head -1 | sed 's/ px//' | tr x ' ')"
+	read -r NAT_W NAT_H <<< "$(grep -oE '[0-9]+x[0-9]+ px' "$out" | head -1 | sed 's/ px//' | tr x ' ')"
 	SCALE=$(sed -n 's/^ *Scale: \([0-9.]*\)$/\1/p' "$out" | head -1)
-	if [ -z "${PHYS_W:-}" ] || [ -z "${PHYS_H:-}" ]; then
-		PHYS_W=1904; PHYS_H=3040; echo "  WARN: wlr-randr 解析失败，回退 1904x3040（写进报告）"
-	fi
+	[ -n "${NAT_W:-}" ] || { NAT_W=1904; NAT_H=3040; echo "  WARN: wlr-randr 解析失败，回退 1904x3040"; }
 	[ -n "${SCALE:-}" ] || SCALE=3
-	LOG_W=$(awk -v w="$PHYS_W" -v s="$SCALE" 'BEGIN{printf "%d", (w/s)+0.5}')
-	LOG_H=$(awk -v h="$PHYS_H" -v s="$SCALE" 'BEGIN{printf "%d", (h/s)+0.5}')
-	echo "  物理=${PHYS_W}x${PHYS_H} scale=$SCALE 逻辑=${LOG_W}x${LOG_H}"
+	# 实际渲染缓冲（已含 Transform 旋转）——grim 的宽高才是可见面
+	read -r BUF_W BUF_H <<< "$(U "rm -f /tmp/oskr73-buf.png; grim /tmp/oskr73-buf.png" >/dev/null 2>&1; S "identify -format '%w %h' /tmp/oskr73-buf.png" 2>/dev/null)"
+	[ -n "${BUF_W:-}" ] || { BUF_W=$NAT_W; BUF_H=$NAT_H; echo "  WARN: grim 缓冲探测失败，回退 native"; }
+	LOG_W=$(awk -v w="$BUF_W" -v s="$SCALE" 'BEGIN{printf "%d", (w/s)+0.5}')
+	LOG_H=$(awk -v h="$BUF_H" -v s="$SCALE" 'BEGIN{printf "%d", (h/s)+0.5}')
+	[ "$BUF_H" -gt "$BUF_W" ] && ROTATED=0 || ROTATED=1
+	echo "  native=${NAT_W}x${NAT_H} 缓冲=${BUF_W}x${BUF_H} scale=$SCALE 逻辑=${LOG_W}x${LOG_H} rotated=$ROTATED"
 }
-lg2ph() { # 逻辑坐标 → 物理
-	awk -v x="$1" -v y="$2" -v w="$LOG_W" -v h="$LOG_H" -v pw="$PHYS_W" -v ph="$PHYS_H" \
-		'BEGIN{printf "%d %d", (x/w)*pw, (y/h)*ph}'
+lg2ph() { # 逻辑坐标 → uinput native 坐标。Transform 270（横屏）下 native 轴与视觉轴互换：
+  # nat_x = ly·scale、nat_y = lx·scale（2026-12-10 标定：总管 native(100,60) 拉开左上抽屉、native(952,2950) 关抽屉，
+  # 两点都只有 a 映射自洽 ⇒ nat=(3·ly, 3·lx)；勿再改）
+	awk -v lx="$1" -v ly="$2" -v s="$SCALE" -v rot="${ROTATED:-0}" \
+		'BEGIN{ if (rot==1) printf "%d %d", (ly*s)+0.5, (lx*s)+0.5; else printf "%d %d", (lx*s)+0.5, (ly*s)+0.5 }'
 }
 
 # ---------- 场景 ----------
@@ -314,21 +333,24 @@ print("%.4f" % (sum(im.getdata()) / 1024 / 255))
 PYEOF
 }
 
-ensure_unlocked() { # t115 同款：Escape/Return/space 轮流 wtype，最多 6 次；亮度主机侧 PIL 判（锁屏 ≈0.25 / 桌面 ≳0.40）
-	local m i key img
-	for i in 1 2 3 4 5 6; do
-		m=$(shot_mean unlock "unlock-$i")
-		echo "  attempt $i mean=${m:-无}"
-		if [ -n "$m" ] && awk -v m="$m" 'BEGIN{exit !(m > 0.40)}'; then echo "  已解锁（亮度 $m）"; return 0; fi
-		case $((i % 3)) in 1) key=Escape;; 2) key=Return;; 0) key=space;; esac
-		U "wtype -k $key" >/dev/null 2>&1; sleep 2
-	done
-	echo "  6 次解锁尝试后仍 ≤0.40（最后 = ${m:-无}）；6 张图已落 $OUT/mean-unlock-*.png"
-	return 1
+gate_session() { # 会话就绪闸（★不用亮度阈值 —— 0.2281 是默认青绿壁纸不是锁屏；总管 17:16Z 实测 LockedHint=no）
+	local sid hint vis m
+	local rows
+	rows=$(S "loginctl list-sessions --no-legend 2>/dev/null")
+	sid=$(printf '%s\n' "$rows" | awk -v u="$UNAME_" '$3==u{print $1; exit}')
+	hint=$(S "loginctl show-session ${sid:-0} -p LockedHint 2>/dev/null")
+	vis=$(U "busctl --user get-property sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 Visible" 2>/dev/null)
+	m=$(shot_mean gate "gate")
+	echo "  session gate: sid=${sid:-无} ${hint:-LockedHint=?} Visible=${vis:-ERR} 截图均值=${m:-无}（仅记录不作闸）"
+	[ -n "$sid" ] && echo "$hint" | grep -q LockedHint && [ -n "$vis" ]
 }
 
 start_keepalive() { U "nohup sh -c 'while :; do wtype -k Shift_L 2>/dev/null; sleep 4; done' >/dev/null 2>&1 &" >/dev/null 2>&1; }
-stop_keepalive()  { S "pkill -f 'while :; do wtype' 2>/dev/null" >/dev/null 2>&1; }
+stop_keepalive()  { S --stdin 15 <<'EOS'
+pkill -f "while :; do wtype" 2>/dev/null
+true
+EOS
+}
 
 pick_client() { # GTK4 带可滚动文本元素的应用；echo <client>；写进 $OUT/env-client.txt
 	local c
@@ -356,11 +378,24 @@ launch_client() { # launch_client <client>：准备滚动内容并起窗口
 SCEN_S1() { # 主场景：聚焦 → OSK 弹 → Escape 收起 → 拖拽 3 屏
 	local scen=s1 tx ty px py
 	log_step "$scen" pre
-	# 1) 聚焦文本区（点窗口上半部）
-	read tx ty <<< "$(awk -v w="$LOG_W" -v h="$LOG_H" 'BEGIN{printf "%d %d", w*0.5, h*0.30}')"
+	U "wtype -k Escape" >/dev/null 2>&1; sleep 1  # 关掉可能开着的快捷面板/弹层
+	# 1) 聚焦文本区（点编辑器中部；★此 tap 同时是触摸映射与客户端的正向对照：OSK 必须弹起）
+	read tx ty <<< "$(awk -v w="$LOG_W" -v h="$LOG_H" 'BEGIN{printf "%d %d", w*0.5, h*0.45}')"
 	read px py <<< "$(lg2ph "$tx" "$ty")"
-	U ". $DRVDST; osk_tap $px $py"; sleep 1.5
+	U ". $DRVDST; osk_tap $px $py"; sleep 2
 	log_step "$scen" focus
+	# 正向对照未弹时换点重试一次（可能落在标题栏/弹层上）
+	if ! U ". $DRVDST; osk_vis" 2>/dev/null | grep -q true; then
+		read tx ty <<< "$(awk -v w="$LOG_W" -v h="$LOG_H" 'BEGIN{printf "%d %d", w*0.35, h*0.55}')"
+		read px py <<< "$(lg2ph "$tx" "$ty")"
+		U ". $DRVDST; osk_tap $px $py"; sleep 2
+		log_step "$scen" focus-retry
+	fi
+	# ★正向对照硬闸（2026-12-10 第七十三轮教训：对照不过时后面的 false 是「输入未达」，不是行为阴性）
+	if ! U ". $DRVDST; osk_vis" 2>/dev/null | grep -q true; then
+		bad "s1 正向对照未过（tap 未使 OSK 弹起）⇒ 本面读数无效，按 SKIP 记，不许当阴性引用"
+		return 1
+	fi
 	# 2) Escape 收起 OSK（收起方式 = 键盘 Escape，经 wtype 虚拟键盘；非手势）
 	U "wtype -k Escape"; sleep 1.5
 	log_step "$scen" collapse
@@ -383,7 +418,7 @@ SCEN_S1() { # 主场景：聚焦 → OSK 弹 → Escape 收起 → 拖拽 3 屏
 SCEN_S1B() { # 阴性缺口实测：聚焦 → 收起 → 再 tap 同一输入框，OSK 会不会回来
 	local scen=s1b tx ty px py
 	log_step "$scen" pre
-	read tx ty <<< "$(awk -v w="$LOG_W" -v h="$LOG_H" 'BEGIN{printf "%d %d", w*0.5, h*0.30}')"
+	read tx ty <<< "$(awk -v w="$LOG_W" -v h="$LOG_H" 'BEGIN{printf "%d %d", w*0.5, h*0.45}')"
 	read px py <<< "$(lg2ph "$tx" "$ty")"
 	U ". $DRVDST; osk_tap $px $py"; sleep 1.5
 	log_step "$scen" focus
@@ -414,7 +449,7 @@ SCEN_S3() { # 对照：收起后等 60 s 再拖
 	local scen=s3
 	log_step "$scen" pre
 	local tx ty px py
-	read tx ty <<< "$(awk -v w="$LOG_W" -v h="$LOG_H" 'BEGIN{printf "%d %d", w*0.5, h*0.30}')"
+	read tx ty <<< "$(awk -v w="$LOG_W" -v h="$LOG_H" 'BEGIN{printf "%d %d", w*0.5, h*0.45}')"
 	read px py <<< "$(lg2ph "$tx" "$ty")"
 	U ". $DRVDST; osk_tap $px $py"; sleep 1.5
 	log_step "$scen" focus
@@ -447,12 +482,22 @@ run_matrix() {
 	probe_geometry "" "$OUT/env-randr.txt"
 	echo "== helper =="
 	deploy_helper || { echo "驱动脚本部署失败"; return 2; }
-	start_helper "$((PHYS_W-1))" "$((PHYS_H-1))" >/dev/null
+	local hlp; hlp=$(start_helper "$((NAT_W-1))" "$((NAT_H-1))")
+	echo "  $hlp" | tr '\n' ' '; echo
+	echo "$hlp" >> "$OUT/env-udev.txt"
+	if echo "$hlp" | grep -q "HELPER=FRESH"; then
+		bad "helper 是新起的 ⇒ 运行中 phoc 必然抱死 inode，本面读数无效（须先起 helper 再 restart greetd）"
+		return 2
+	fi
 	local evdev; evdev=$(S "grep -l oskr73-touch /sys/class/input/input*/name 2>/dev/null | head -1")
-	[ -n "$evdev" ] && ok "uinput 触摸屏已枚举: $(basename "$evdev")" || { bad "uinput 设备未枚举"; cat /tmp/oskr73-virt.log 2>/dev/null; return 2; }
+	if [ -n "$evdev" ]; then
+		ok "uinput 触摸屏在位: $(basename "$evdev")（phoc fd 与当前 inputN 同 inode 才有输入通路，见上行 PHOCFD/CURN）"
+	else
+		bad "uinput 设备未枚举"; return 2
+	fi
 	U "udevadm info \"\$(grep -l oskr73-touch /sys/class/input/input*/name | head -1 | sed 's|/name||;s|.*input|/sys/class/input/input|')\" 2>/dev/null | grep -E 'ID_INPUT' " | sed 's/^/  /' | tee "$OUT/env-udev.txt"
 	S "rm -rf /tmp/oskr73-$STAMP" >/dev/null
-	ensure_unlocked || { echo "锁屏未解，中止"; return 2; }
+	gate_session || { echo "会话就绪闸未过（sid/LockedHint/Visible）"; return 2; }
 	start_keepalive
 	echo "== 场景（client=$client face=$FACE）=="
 	launch_client "$client"
@@ -475,11 +520,16 @@ run_matrix() {
 }
 
 cleanup_device() {
-	S "pkill -x oskr73-virt 2>/dev/null; pkill -f 'exec 3>/tmp/oskr73-fifo' 2>/dev/null; \
-	   rm -f /tmp/oskr73-fifo /tmp/oskr73-virt /tmp/oskr73-virt.c /tmp/oskr73-drv.sh; \
-	   rm -rf /tmp/oskr73-$STAMP /tmp/oskr73-big.txt; pkill -f 'while :; do wtype' 2>/dev/null" >/dev/null 2>&1
-	S "pgrep -x oskr73-virt; ls /tmp/oskr73-* 2>/dev/null; grep -l oskr73-touch /sys/class/input/input*/name 2>/dev/null" \
-		| sed 's/^/  残留: /'
+	S --stdin 30 <<'EOS'
+pkill -x oskr73-virt 2>/dev/null
+pkill -f "exec 3>/tmp/oskr73-fifo" 2>/dev/null
+rm -f /tmp/oskr73-fifo /tmp/oskr73-virt /tmp/oskr73-virt.c /tmp/oskr73-drv.sh /tmp/oskr73-last.png
+rm -rf /tmp/oskr73-2026* /tmp/oskr73-big.txt
+pkill -f "while :; do wtype" 2>/dev/null
+true
+EOS
+	S "pgrep -x oskr73-virt; grep -l oskr73-touch /sys/class/input/input*/name 2>/dev/null; ps -eo args | grep -c '[e]xec 3>/tmp/oskr73-fifo'" \
+		| sed 's/^/  残留检查: /'
 	ok "设备临时件清理完成"
 }
 

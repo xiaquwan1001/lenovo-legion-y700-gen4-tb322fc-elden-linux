@@ -28,3 +28,17 @@
 - **零外发**：T114 的上游 issue/MR、Mobian issue #61 追评、aw88461 回信/补丁 —— 全部只备料，等 `TASKS/HUMAN.md` 的 H25 / H35 与 §7 放行口径。
 - **零推仓**：`wip/mobian-sm8750-7.3` 只在本机工作树；salsa fork 未新增分支。
 - **T120 未部署**、**T118(4b)** 未部署、**T124** 未守候、**T122** 待用户裁定是否立项。
+
+## 3 第七十三轮续（10 日 17:00–18:30，OSK 事件收口 + 设备回退）
+
+| 事项 | 结论 | 读数出处 |
+|---|---|---|
+| **phoc issue #436 的 A/B/C 三面实测** | 发行版原件 `0f2b6bd8` **不复现**（拖拽期 Visible 恒 false，稠密采样 0）；T98 `82c0c595` **复现**（采样 8、drag-end true）；T114 `345d1e64` **不复现**（0）。A 面「收起后再点文本区」= **能请回**（true）⇒ 窄缺口也不成立 | `reports/osk-repro-stock-r73-20261210.md`（含设备重启时刻与每面 sha）；驱动 `scripts/osk-face-run.sh`；原始 `out/osk-r73-manual/{A,B,C}/` |
+| **前三封 aw88461 回信** | 已实发（07:38–07:39Z），lore `linux-sound` 三封均在档 | `patches/upstream/aw88461-followup-20261210/SENT.md` |
+| **12-11 发信窗口预演** | 用固定时钟跑 `send-rate`（`out/mail-r73/sim-now-sendrate.py`）：按 **12-11T00:05Z** 判 = **9 键全 clear、rc=0**；今天 12-10 判是 7 键 BLOCKED（当日已发 3 封 reply-marco）。定时器 `pi-auto-aw88461-send-1211` 在（12-11 08:05 CST） | 同左脚本 `--check --from-send-sh …/SEND.sh` |
+| **baseline 持久化** | `/tmp/r73-aw88461-base`（1.9 G，`f8943fa8851c`，dirty=0）→ **`~/elden-cache/src/sound-for-7.5`**（rsync 校验 rc=0） | `out/r73-persist-sound-for-7.5.log` |
+| **T120 决策 = 回滚 elden6** | T120 补丁判**死代码**（展开态走不到 HANDLE 分支）⇒ `dpkg -i` elden6 两枚 + `apt-mark hold` 四包；现态：phosh/phosh-common=`+b1+elden6`（`/usr/libexec/phosh`=`aadd2167`）、phoc=`345d1e64`（T114）、stevia `0.59.0-1`，`dpkg -V` 空，会话 phoc 200404/phosh 200556 | `TASKS/next/T120.md` 末节 |
+| **设备侧两连坑（新坑）** | ① root 建 fifo = 0644 ⇒ 会话用户写入 EACCES，tap/drag 全空操作；② uinput 重建复用 event9 ⇒ 旧 phoc 抱死 inode。变成 `PITFALLS #893` | `PITFALLS/sessions/893-…md`、`out/osk-repro-r73/session-restarts.log` |
+| **收尾门** | `check-doctor` **FAIL=0**（WARN 21，存量 C 类）；`reports-orphan-check` 100%（2 篇新报告已补指针）；`scripts/README.md`/`reports/README.md` 已重生成 | — |
+
+**未做/等用户一句**：`#436` 的撤回式回帖（稿 = `out/gitlab-r73-phoc/reply-guidog-draft-v3.md`，含 A/B/C 读数）—— 属撤回性质的外发，按任务书**发前问用户**；窄 issue 已判不立项（草稿 `narrow-issue-draft.md` 顶部已标作废）。

@@ -65,6 +65,9 @@
 
 > **📚 第七十三轮续（OSK 事件）指针**：phoc issue #436 的「拖拽滚动弹 OSK」经代码面证伪（上游 `v0.59.0`/`main` 全树 `im_activate` 零命中，现象来自我们本地 T98 补丁）⇒
 > 逐句判定与撤回稿见 `reports/osk-code-logic-r73-20261210.md`（`out/gitlab-r73-phoc/reply-guidog-draft.md`）；T120 上机读数（配件 ②折叠拖展开 PASS / ③鼠标点输入框弹 OSK PASS / ①展开态拖拽 SKIP 且几何被拒）见 `reports/t120-device-verify-r73-20261210.md`。
+> **A/B/C 三面真机实测（18:08–18:13）**：发行版原件 `0f2b6bd8` = 拖拽期 OSK **保持隐藏**（稠密采样 0）、T98 `82c0c595` = **弹起**（采样 8）、T114 `345d1e64` = 保持隐藏
+> ⇒ 现象只存在于我们自己的 T98 补丁；A 面「收起后再点文本区能请回 OSK」也成立 ⇒ 窄缺口不立项。读数与限制（拖拽在编辑器里是选区不是滚动）见
+> `reports/osk-repro-stock-r73-20261210.md`（驱动 `scripts/osk-face-run.sh`、原始件 `out/osk-r73-manual/{A,B,C}/`）；前半段 lane 的诚实复盘（含发行版件双源 sha 链）= `reports/osk-repro-stock-r73-20261210-lane.md`。
 > **⏭ 下一轮（第七十四轮）派发必须带 ATL 路线**（用户 2026-12-10 明确交办「下一轮派发的时候带上 atl 路线」）：
 > 入口 = `reports/atl-capability-coverage-r49-20261208.md`（ran_ok 12/16 覆盖面与分母）+ `reports/atl-gap-r69-20261209.md`（`setTransitionGroup` 收口后的新缺口）
 > + `TASKS/dim/D*.md` 里 ATL 维度行；必须给的是「下一个能力缺口 → 可实现/语义不可达判词 + 判据（同一前缀只差 jar 的 before/after verdict 对）」。

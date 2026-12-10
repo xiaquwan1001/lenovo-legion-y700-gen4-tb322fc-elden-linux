@@ -1,7 +1,13 @@
 # LANE-g1 — OSK 复现诚实复盘（干净基线 vs T98 vs T114）— 2026-12-10
 
-状态：进行中。派工 = L0（第五次 steering 后定三构建面）。授权 = 每面 `systemctl restart greetd`
-重拉一次会话（上限 4 次，L0 批复 2026-12-10）。
+状态：**面 A 矩阵未完成（SKIP），设备已交还总管接手**（17:41）。报告 =
+`.pi/sessions/subagent-artifacts/outputs/524e5a11-1e46-4cdd-b964-70bf04f41f5a/reports/osk-repro-stock-r73-20261210.md`（自包含）。
+硬事实已锁死：面 A 跑在发行版原件上（phoc `0f2b6bd8…`=deb 包内件，三源一致，无 T98/T114 任何一行）。
+未能出矩阵的原因链（都是设备侧环境坑，已逐个修但未跑完）：dash local 展开序、pkill -f 自杀、fifo 0644、
+helper 多实例、phoc 死 inode、旋转屏坐标（Transform 270，实际逻辑 1013×634）、「0.2281=锁屏」判据错
+（LockedHint=no，会话从未锁）、phosh.session 打包漂移。注入器 `scripts/osk-retrigger-probe.sh --selftest` PASS。
+派工 = L0（第五次 steering 后定三构建面）。授权 = 每面 `systemctl restart greetd`
+重拉一次会话（上限 4 次，L0 批复 2026-12-10；实际用掉 #1 #2 + 总管 #3）。
 
 ## 关键事实（决定实验设计）
 
