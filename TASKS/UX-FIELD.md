@@ -28,7 +28,7 @@
 | U3 | 干净英文模式 | 关 word 补全 → 打 `hello` | 候选全英文，无中文词 | T116 |
 | U4 | 中文候选上屏 | 点两个中文候选 | 上屏无空格 | T117 |
 | U5 | 外接键盘输入法 | 插键盘打字（英文/中文来回切） | 出候选栏但 OSK 不占屏；状态栏有语言指示 | T118 |
-| U6 | Alt+Tab 切换器 | 插键盘按 Alt+Tab（口径已由 `scripts/ux-keybindings.sh apply` 设好） | 与底部栏下拉的 switcher 是同一套 | T115 |
+| U6 | Alt+Tab 切换器 | 插键盘按 Alt+Tab（口径已由 `scripts/ux-keybindings.sh apply` 设好）；**无键盘时**用 `scripts/t115-alt-tab-probe.sh`（wtype + 截图判据） | 与底部栏下拉的 switcher 是同一套；连按能在窗口间步进（2026-12-10 探针 PASS=5/0，待真键盘复核） | T115 |
 | U7 | 鼠标手势 | 鼠标从顶栏下拉、拖底 bar | 都能展开/切换 | T120 |
 | U8 | 键盘快捷键 | Esc 关页面 / Alt+F4 关窗 | 都生效 | T120 |
 | U9 | 电源键熄屏 | 按电源键、再按一次 | 熄屏/点亮（不锁死、不重启） | T121 |
