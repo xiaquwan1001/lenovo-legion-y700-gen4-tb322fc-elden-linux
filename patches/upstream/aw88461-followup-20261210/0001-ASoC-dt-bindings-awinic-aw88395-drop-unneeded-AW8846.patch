@@ -1,0 +1,66 @@
+From 6a75153eeee31facf91271d14ac9d21cc031ecdd Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 10 Dec 2026 10:51:48 +0800
+Subject: [PATCH 01/10] ASoC: dt-bindings: awinic,aw88395: drop unneeded
+ AW88461 constraints
+
+The RSTN pin may be tied high on a board and the driver falls back to a
+default firmware name, so neither reset-gpios nor firmware-name is
+mandatory for the AW88461.  awinic,sync-flag is a driver capability, not
+a property of the hardware, so the binding must not reject it.
+
+The part does have a DVDD pin, so do not forbid dvdd-supply for it.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+
+ .../bindings/sound/awinic,aw88395.yaml        | 21 +++++++++----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml b/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
+index 20a74e9d1b76..a8484a835b67 100644
+--- a/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
++++ b/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
+@@ -61,16 +61,6 @@ required:
+ 
+ allOf:
+   - $ref: dai-common.yaml#
+-  - if:
+-      properties:
+-        compatible:
+-          const: awinic,aw88461
+-    then:
+-      required:
+-        - reset-gpios
+-        - firmware-name
+-      properties:
+-        awinic,sync-flag: false
+   - if:
+       properties:
+         compatible:
+@@ -90,7 +80,16 @@ allOf:
+     then:
+       required:
+         - dvdd-supply
+-    else:
++  # The AW88461 has a DVDD pin as well, so do not forbid the supply for it.
++  - if:
++      not:
++        properties:
++          compatible:
++            contains:
++              enum:
++                - awinic,aw88261
++                - awinic,aw88461
++    then:
+       properties:
+         dvdd-supply: false
+ 
+-- 
+2.53.0
+

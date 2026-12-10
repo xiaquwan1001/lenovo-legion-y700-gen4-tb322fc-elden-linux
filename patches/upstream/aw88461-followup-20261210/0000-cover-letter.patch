@@ -1,0 +1,48 @@
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Subject: [PATCH 0/10] ASoC: aw88461: fixes and cleanups on top of the applied series
+
+Marco reviewed the AW88461 series after Mark had applied it, so this is an
+incremental set rather than a v4.  It fixes the two bugs he pointed
+out (I2SEN is bit 6 of SYSCTRL, not bit 3 of I2SCTRL1 where 0b1000 is the
+48 kHz code of I2SSR; and hw_params()/recover() wrote GENMASK(9, 0) of
+I2SCTRL1, clobbering I2SMD), the binding problems (reset-gpios and
+firmware-name are not mandatory, awinic,sync-flag is not rejected and the
+DVDD supply is allowed), and the mixer ABI (a typed "PCM Playback Volume"
+without the profile offset).  The remaining patches are the readability
+items that came with the review: register/mask naming, named delays and
+poll intervals, a simpler profile loader, dev_err_probe() in probe and
+uniform error paths.
+
+Deliberately not in this series: profile get/set and a "Playback Switch"
+control (userspace ABI, better reviewed as one small set), and the
+functional gaps - full rate/format support, set_tdm_slot(), the 48fs
+I2SBCK mapping for 24-bit slots and CCO_MUX.  The target board runs 48 kHz
+stereo I2S only, so none of that is exercised here; it will come as one
+series that follows AW88261.  Moving the start/stop sequencing off the
+trigger work item needs a hardware check (whether the PLL locks before BCK
+starts when the amplifier is brought up from DAPM alone), which we have not
+done yet, so the code is unchanged.
+
+Qianhui Xu (10):
+  ASoC: dt-bindings: awinic,aw88395: drop unneeded AW88461 constraints
+  ASoC: codecs: aw88461: fix the I2S enable bit and the I2SCTRL1 writes
+  ASoC: codecs: aw88461: support boards without RSTN and a default image
+  ASoC: codecs: aw88461: drop the FW_LOADER select
+  ASoC: codecs: aw88461: give the volume control a TLV and the usual name
+  ASoC: codecs: aw88461: use named delays and poll timeouts
+  ASoC: codecs: aw88461: simplify the profile loader
+  ASoC: codecs: aw88461: use dev_err_probe() in the probe path
+  ASoC: codecs: aw88461: keep the stop error paths uniform
+  ASoC: codecs: aw88461: name registers and masks consistently
+
+ .../devicetree/bindings/sound/awinic,aw88395.yaml  |  21 +-
+ sound/soc/codecs/Kconfig                           |   1 -
+ sound/soc/codecs/aw88461.c                         | 342 ++++++++------
+ 3 files changed, 194 insertions(+), 170 deletions(-)
+
+---
+*** AI-assistance disclosure ***
+This series was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted below; the design decisions and any errors are the
+author's.

@@ -1,0 +1,12 @@
+36eebfdc96ad7acc661a14e5d66f4e2eac6a09a72bed7d1cc3dbef9b58fcf62a  0000-cover-letter.patch
+7b6b338d3c11b32c25b9d17476a1d1721c7dd1ccf4a4b0366673b173ca7a993e  0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8846.patch
+4124b55ff492ddb913260baeaea271dfcc195b547ba22cbeb81618b1175c4b81  0002-ASoC-codecs-aw88461-fix-the-I2S-enable-bit-and-the-I.patch
+7a64edfa996bb56e18285512c5315a9f789cbd42db9a9c24a2b23d26ca887dc1  0003-ASoC-codecs-aw88461-support-boards-without-RSTN-and-.patch
+e0a2570e18088f07193c1b008d0d91892f991b70e62e34179f1467b39bf4334e  0004-ASoC-codecs-aw88461-drop-the-FW_LOADER-select.patch
+3c96f3ac3bdc70967ab9bbdc6cf711900d871db08ab09d5e753a1f8e15e7eb13  0005-ASoC-codecs-aw88461-give-the-volume-control-a-TLV-an.patch
+725a53d8119e84796aaa58c2622642f5da2e7b6c2b2112b8089d32c516408eb1  0006-ASoC-codecs-aw88461-use-named-delays-and-poll-timeou.patch
+10874f6a309feae9abf8aaa22ae82bb43bed1f8d7e16bc578c79435df66b9725  0007-ASoC-codecs-aw88461-simplify-the-profile-loader.patch
+9fd2c8ca611ba4c5a38436ea4942009be2b073742a3de10827b55dbb0ae36b72  0008-ASoC-codecs-aw88461-use-dev_err_probe-in-the-probe-p.patch
+7cde06317e146a18db9fe892f3fdd0f5a8e79b4df85aa4d1bd58d6bcfd2b3f9e  0009-ASoC-codecs-aw88461-keep-the-stop-error-paths-unifor.patch
+4c4bb673db7e71bb556e2c69ae1eff8a0b693090ead66cb5ece298fc81e53766  0010-ASoC-codecs-aw88461-name-registers-and-masks-consist.patch
+1dbcfe7125b239dee73c070cf9e3d09bd3e08ded0c35842f7dffa213e7bff7b7  series.diff

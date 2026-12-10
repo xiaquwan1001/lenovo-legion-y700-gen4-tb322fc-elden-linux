@@ -1,0 +1,27 @@
+To: Marco Giunta <marco_giunta@outlook.it>
+Cc: alsa-devel@alsa-project.org, broonie@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org, krzk+dt@kernel.org, lgirdwood@gmail.com, linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, perex@perex.cz, robh@kernel.org, tiwai@suse.com, wangweidong.a@awinic.com
+Subject: Re: [PATCH v3 0/2] ASoC: aw88461: add the Awinic AW88461 speaker amplifier
+In-Reply-To: <SN6PR19MB23034C28CA28448103776330FC552@SN6PR19MB2303.namprd19.prod.outlook.com>
+References: <20261201060310.2982169-1-xiaqinghuan@mail.ustc.edu.cn> <SN6PR19MB23034C28CA28448103776330FC552@SN6PR19MB2303.namprd19.prod.outlook.com>
+
+Thanks for the review - no worries about the timing.  Mark applied the series
+already, so I am sending fixes as increments on top rather than a v4.
+
+Both bugs you pointed out are fixed first: I2SEN is bit 6 of SYSCTRL (bit 3
+of I2SCTRL1 is the top bit of I2SSR, and 0b1000 is the 48 kHz code, which is
+why it happened to work), and hw_params()/recover() no longer write
+GENMASK(9, 0) of I2SCTRL1.
+
+The rest is binding fixes, the mixer ABI, readability, and the two items that
+need hardware time rather than a mechanical change - details in the replies
+to the other two mails.  Full rates/formats/TDM, CCO_MUX and profile controls
+follow as one series on top, using AW88261 as the template.
+
+You are right about the cadence; I will leave time for humans, not just
+sashiko.
+
+---
+*** AI-assistance disclosure ***
+This reply was prepared with the help of an LLM coding assistant.  I reviewed
+every line, checked every claim against the tree, and the decisions and any
+errors are mine.

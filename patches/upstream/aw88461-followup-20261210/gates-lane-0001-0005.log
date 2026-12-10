@@ -1,0 +1,78 @@
+# aw88461 r72 门禁原始输出（2026-12-10）
+# 工作树 = /tmp/aw88461-r72/mine @ fc269bcf（= v7.4-rc3 aebb72744764 + v3 应用 + 0001..0005）
+# 注意：/tmp/aw88461-r72/tree 同时被另一个并发 agent 改动（多出 5 个提交），本日志一律以 mine 为准
+
+## G1 基线一致：v3 patch 重建的 aw88461.c vs for-7.5 上游
+$ diff -u <rebuilt>/sound/soc/codecs/aw88461.c <plain?h=for-7.5>  → rc=0, 657 行逐字节相同
+
+## G1b 0001..0005 反向回滚 = v3 基线（证正向可应用）
+$ for n in 0005 0004 0003 0002 0001; do git apply -R $n-*.patch; done ; git diff f8943fa8851c --stat
+(空输出) ⇒ 五枚补丁精确重建 v3 基线
+
+## G2 checkpatch --strict: 0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8846.patch
+total: 0 errors, 0 warnings, 0 checks, 33 lines checked
+
+/home/xuqianhui/y700-elden/patches/upstream/aw88461-v4-20261210/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8846.patch has no obvious style problems and is ready for submission.
+
+## G2 checkpatch --strict: 0002-ASoC-codecs-aw88461-fix-the-I2S-enable-bit-and-the-I.patch
+total: 0 errors, 0 warnings, 0 checks, 66 lines checked
+
+/home/xuqianhui/y700-elden/patches/upstream/aw88461-v4-20261210/0002-ASoC-codecs-aw88461-fix-the-I2S-enable-bit-and-the-I.patch has no obvious style problems and is ready for submission.
+
+## G2 checkpatch --strict: 0003-ASoC-codecs-aw88461-support-boards-without-RSTN-and-.patch
+total: 0 errors, 0 warnings, 0 checks, 43 lines checked
+
+/home/xuqianhui/y700-elden/patches/upstream/aw88461-v4-20261210/0003-ASoC-codecs-aw88461-support-boards-without-RSTN-and-.patch has no obvious style problems and is ready for submission.
+
+## G2 checkpatch --strict: 0004-ASoC-codecs-aw88461-drop-the-FW_LOADER-select.patch
+total: 0 errors, 0 warnings, 0 checks, 7 lines checked
+
+/home/xuqianhui/y700-elden/patches/upstream/aw88461-v4-20261210/0004-ASoC-codecs-aw88461-drop-the-FW_LOADER-select.patch has no obvious style problems and is ready for submission.
+
+## G2 checkpatch --strict: 0005-ASoC-codecs-aw88461-give-the-volume-control-a-TLV-an.patch
+total: 0 errors, 0 warnings, 0 checks, 103 lines checked
+
+/home/xuqianhui/y700-elden/patches/upstream/aw88461-v4-20261210/0005-ASoC-codecs-aw88461-give-the-volume-control-a-TLV-an.patch has no obvious style problems and is ready for submission.
+
+## G3 编译
+$ make -j8 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=/tmp/aw88461-r72/bmine W=1 M=sound/soc/codecs aw88461.o
+  CC  aw88461.o
+rc=0 （W=1，0 告警）
+
+## G4 dt_binding_check
+$ PATH=$HOME/.local/bin:$PATH make ... DT_SCHEMA_FILES=Documentation/devicetree/bindings/sound/awinic,aw88395.yaml dt_binding_check
+rc=0（无诊断；未加 PATH 时报 'dt-doc-validate' not found）
+
+## G5 dt-validate 探针（schema=bmine/.../processed-schema.json, -l sound/awinic,aw88395）
+ok-aw88461-dvdd.dtb: 诊断 0 行（aw88461 + dvdd-supply + awinic,sync-flag + 无 reset-gpios/firmware-name 全部通过）
+bad-aw88395-dvdd.dtb: 诊断 2 行 → 'False schema does not allow [[1]]'（其他 compatible 仍禁 dvdd）
+bad-aw88261-nodvdd.dtb: 诊断 2 行 → "'dvdd-supply' is a required property"（aw88261 仍必需）
+
+## G5b 对照（改前 = v3 schema，重建 processed-schema 后同一 DTB）
+dtprobe/ok-aw88461-dvdd.dtb: codec@34 (awinic,aw88461): False schema does not allow True
+dtprobe/ok-aw88461-dvdd.dtb: codec@34 (awinic,aw88461): 'reset-gpios' is a required property
+dtprobe/ok-aw88461-dvdd.dtb: codec@34 (awinic,aw88461): 'firmware-name' is a required property
+dtprobe/ok-aw88461-dvdd.dtb: codec@34 (awinic,aw88461): False schema does not allow [[1]]
+
+## G6 msg-style-check（提交信息）
+== patches/upstream/aw88461-v4-20261210/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8846.patch
+   subject: ASoC: dt-bindings: awinic,aw88395: drop unneeded AW88461
+   长度: 正文 6 行(不含 2 行 trailer) / 最长行 72 列 / 3 段
+   OK
+== patches/upstream/aw88461-v4-20261210/0002-ASoC-codecs-aw88461-fix-the-I2S-enable-bit-and-the-I.patch
+   subject: ASoC: codecs: aw88461: fix the I2S enable bit and the
+   长度: 正文 10 行(不含 2 行 trailer) / 最长行 73 列 / 3 段
+   OK
+== patches/upstream/aw88461-v4-20261210/0003-ASoC-codecs-aw88461-support-boards-without-RSTN-and-.patch
+   subject: ASoC: codecs: aw88461: support boards without RSTN and a
+   长度: 正文 6 行(不含 2 行 trailer) / 最长行 73 列 / 3 段
+   OK
+== patches/upstream/aw88461-v4-20261210/0004-ASoC-codecs-aw88461-drop-the-FW_LOADER-select.patch
+   subject: ASoC: codecs: aw88461: drop the FW_LOADER select
+   长度: 正文 2 行(不含 2 行 trailer) / 最长行 72 列 / 1 段
+   OK
+== patches/upstream/aw88461-v4-20261210/0005-ASoC-codecs-aw88461-give-the-volume-control-a-TLV-an.patch
+   subject: ASoC: codecs: aw88461: give the volume control a TLV and
+   长度: 正文 10 行(不含 2 行 trailer) / 最长行 74 列 / 3 段
+   OK
+VERDICT: GREEN

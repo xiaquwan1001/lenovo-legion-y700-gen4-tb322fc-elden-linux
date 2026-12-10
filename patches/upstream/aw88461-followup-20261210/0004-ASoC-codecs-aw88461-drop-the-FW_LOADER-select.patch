@@ -1,0 +1,34 @@
+From 706df0056535953e8762f047033f00832bfa94c7 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 10 Dec 2026 10:52:33 +0800
+Subject: [PATCH 04/10] ASoC: codecs: aw88461: drop the FW_LOADER select
+
+request_firmware() has stubs when the firmware loader is disabled and no
+other Awinic codec selects FW_LOADER, so the select is not needed.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+
+ sound/soc/codecs/Kconfig | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
+index 6ec05c0cd62f..e867de83f8e1 100644
+--- a/sound/soc/codecs/Kconfig
++++ b/sound/soc/codecs/Kconfig
+@@ -673,7 +673,6 @@ config SND_SOC_AW88461
+ 	depends on I2C
+ 	select REGMAP_I2C
+ 	select GPIOLIB
+-	select FW_LOADER
+ 	select SND_SOC_AW88395_LIB
+ 	help
+ 	  Enable playback through the Awinic AW88461 amplifier, using the
+-- 
+2.53.0
+
