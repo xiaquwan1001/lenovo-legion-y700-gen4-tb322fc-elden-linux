@@ -77,6 +77,8 @@
 > 决定性取证 = `WAYLAND_DEBUG=1 firefox` 收到了 `wl_touch.down/up` + 自建标定页计数/滚动/地址栏聚焦弹 OSK，报告 `reports/firefox-touch-injection-r74-20261210.md`、
 > 新坑 `PITFALLS #895`；工具改动 = `scripts/osk-retrigger-probe.sh`（`lg2ph`/`ph2lg` + transform 解析 + selftest 10/10）与标定页 `scripts/touch-probe.html`。
 > **⇒ 不要按「Firefox 触摸 bug」立项**；r73 三面结论不受影响（只把「上滑拖拽」口径改成实际为向下拖）。
+> **H36 已发（用户放行「h36 可以发」）**：phoc#436 撤回式回帖已贴（note **2962674**，`2026-12-10T12:39:21Z`，201 + 回读逐字相等），
+> 书记 `out/gitlab-r74/SENT.md`；**未自行关 issue**（关闭权交回维护者，他 ack 后才 `state_event=close`）。
 > **ATL 路线（r74 lane 交付，用户 12-10 交办）**：缺口 = `flower_finder` 出窗首帧自杀（`Resources$NotFoundException 0x7f07009a`）；
 > 判词 = **可实现、已实现**（根因 = ATL 拿 `minSdkVersion(21)` 当资源限定符 SDK ⇒ 所有 `-vNN(NN>21)` 永不命中；修 `RESOURCES_SDK_INT = max(minSdk,targetSdk)`，
 > 并补上被暴露的 API 30 签名 `WindowInsets.inset(IIII)`）；before/after verdict 对 = 同前缀只差 `api-impl.jar`：

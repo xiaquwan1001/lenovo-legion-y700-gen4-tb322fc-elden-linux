@@ -10,7 +10,7 @@
 > **ATL 上游（`gitlab.com/android_translation_layer/*` 的 issue/MR）不在此列**：2026-12-06 用户改为「默认允许、发完报备」常设授权
 > （`.pi/AGENT-OPS.md` §7；台账 `TASKS/next/T109.md`），发前只需核贡献要求 + 查重。
 
-| **H36** | **放行 phoc issue #436 的撤回式回帖（一句话即可）** —— 三面实测已出：发行版原件 `0f2b6bd8` **不复现**（拖拽期 Visible 恒 false、稠密采样 0）、T98 `82c0c595` **复现**（采样 8）、T114 `345d1e64` **不复现**（0）；A 面「收起后再点文本区」= 能请回 ⇒ 窄缺口也不成立。稿 = `out/gitlab-r73-phoc/reply-guidog-draft-v3.md`（含 AI 披露 + 三行读数，处置句 = 「！830 已关不重开；#436 我改写为撤回并关闭」；**r74 已补一段**答 guidog `08:26Z` 的两条猜测：phoc 确实支持 text-input-v3（`src/desktop.c:690` + `input-method-relay.c`）、客户端是 gnome-text-editor 不是 Electron）。你一句「发」⇒ 我贴到 #436 并回读报备；你也可以直接告诉我「你自己关」 | 读数 = `reports/osk-repro-stock-r73-20261210.md`；原始行 = `out/osk-r73-manual/{A,B,C}/readings.tsv` |
+| **H36** | ✅ **已发（2026-12-10T12:39:21Z，note 2962674）** — 用户「h36 可以发」后贴到 phoc#436，201 Created + 回读逐字相等（sha 2534ba9d222e17），书记 `out/gitlab-r74/SENT.md`；`send-rate --check --series phoc-436-retraction` rc=0。**未关 issue**（正文把关闭权交回维护者；他 ack 后下一步 = `PUT issues/436 state_event=close`）。原申请说明见本节历史（稿 = `out/gitlab-r73-phoc/reply-guidog-draft-v3.md`，r74 追加了一段答 guidog 08:26Z 的两条猜测） | 读数 = `out/gitlab-r74/SENT.md`、`out/gitlab-r74-post.json`、`out/gitlab-r74-readback.json` |
 
 | # | 动作 | 我准备的件 | 判据 | 指针 |
 |---|---|---|---|---|
