@@ -70,7 +70,7 @@
 | **T115** | 🟡 外接键盘 Alt+Tab 应复用抽屉 switcher（r72：零代码 gsettings 可验） | `TASKS/next/T115.md` |
 | **T116** | 🟡 已修并部署（r72：pipe 回落 `completion_enabled`，件 `733828df…`）⇒ 待人肉验收 H31 | `TASKS/next/T116.md` |
 | **T117** | 🟡 已修并部署（末字符 ASCII 才补空格）⇒ 待人肉验收 H31 | `TASKS/next/T117.md` |
-| **T118** | 🟡 外接键盘进不了 IMF + 候选栏常驻 + 状态栏语言 icon（r72：4a 上游缺能力/4b 需补丁/4c 接口现成） | `TASKS/next/T118.md` |
+| **T118** | 🟡 4a 上游缺能力（前置）/ 4b 已出件未部署（默认关）/ 4c 接口现成待实现 | `TASKS/next/T118.md` |
 | **T119** | ✅ 2026-12-10 已修（删未受 dpkg 管理的 `bettbox.desktop`，`ux-probe` P4 转 PASS） | `TASKS/next/T119.md` |
 | **T121** | ✅ 2026-12-10 收口（电源键用户验收；H32 倾转后机检 `S5` 转绿、`right-up`） | `TASKS/next/T121.md` |
 | **T123** | ✅ 2026-12-10 收口（取证 = init-worker `TransactionIsDestructive` 竞态，见 `PITFALLS #889`；用户复测不再重启） | `TASKS/next/T123.md` |

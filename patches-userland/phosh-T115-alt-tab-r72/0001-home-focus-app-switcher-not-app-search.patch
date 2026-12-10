@@ -1,0 +1,95 @@
+diff --git a/src/home.c b/src/home.c
+index 49ba159..43a6015 100644
+--- a/src/home.c
++++ b/src/home.c
+@@ -69,7 +69,7 @@ struct _PhoshHome {
+   GtkWidget             *evbox_home_bar;
+ 
+   guint debounce_handle;
+-  gboolean               focus_app_search;
++  gboolean               focus_app_switcher;
+ 
+   PhoshHomeState         state;
+ 
+@@ -528,9 +528,9 @@ toggle_application_view_action (GSimpleAction *action, GVariant *param, gpointer
+     PHOSH_HOME_STATE_FOLDED : PHOSH_HOME_STATE_UNFOLDED;
+   phosh_home_set_state (self, state);
+ 
+-  /* Focus app search once unfolded */
++  /* Focus the window switcher once unfolded */
+   if (state == PHOSH_HOME_STATE_UNFOLDED)
+-    self->focus_app_search = TRUE;
++    self->focus_app_switcher = TRUE;
+ }
+ 
+ 
+@@ -631,9 +631,13 @@ on_drag_state_changed (PhoshHome *self)
+   case PHOSH_DRAG_SURFACE_STATE_UNFOLDED:
+     state = PHOSH_HOME_STATE_UNFOLDED;
+     kbd_interactivity = TRUE;
+-    if (self->focus_app_search) {
+-      phosh_overview_focus_app_search (self->overview);
+-      self->focus_app_search = FALSE;
++    if (self->focus_app_switcher) {
++      /* Prefer the window switcher over the search entry: focusing the latter
++       * unfolds the OSK which defeats switching windows from the keyboard.
++       * Only fall back to it when there's nothing to switch to (type-to-search). */
++      if (!phosh_overview_focus_active_activity (self->overview))
++        phosh_overview_focus_app_search (self->overview);
++      self->focus_app_switcher = FALSE;
+     }
+     phosh_home_set_background_alpha (self, 1.0);
+     phosh_overview_reset (self->overview);
+diff --git a/src/overview.c b/src/overview.c
+index be76ec5..d49b0f7 100644
+--- a/src/overview.c
++++ b/src/overview.c
+@@ -875,6 +875,36 @@ phosh_overview_reset (PhoshOverview *self)
+ }
+ 
+ 
++/**
++ * phosh_overview_focus_active_activity:
++ * @self: The overview
++ *
++ * Focus the activity of the active toplevel, i.e. the carousel page the
++ * running window switcher shows. Focusing an activity also scrolls the
++ * carousel to it (see #PhoshActivity::notify::has-focus).
++ *
++ * Unlike phosh_overview_focus_app_search() this doesn't focus a text entry, so
++ * it doesn't unfold the OSK.
++ *
++ * Returns: %TRUE if an activity was focused, %FALSE when there's no active
++ * toplevel (no running windows).
++ */
++gboolean
++phosh_overview_focus_active_activity (PhoshOverview *self)
++{
++  PhoshOverviewPrivate *priv;
++
++  g_return_val_if_fail (PHOSH_IS_OVERVIEW (self), FALSE);
++  priv = phosh_overview_get_instance_private (self);
++
++  if (!priv->activity)
++    return FALSE;
++
++  gtk_widget_grab_focus (GTK_WIDGET (priv->activity));
++  return TRUE;
++}
++
++
+ void
+ phosh_overview_focus_app_search (PhoshOverview *self)
+ {
+diff --git a/src/overview.h b/src/overview.h
+index 814896d..563bd31 100644
+--- a/src/overview.h
++++ b/src/overview.h
+@@ -24,6 +24,7 @@ GtkWidget *phosh_overview_new (void);
+ void       phosh_overview_refresh (PhoshOverview *self);
+ void       phosh_overview_reset (PhoshOverview *self);
+ void       phosh_overview_focus_app_search (PhoshOverview *self);
++gboolean   phosh_overview_focus_active_activity (PhoshOverview *self);
+ gboolean   phosh_overview_has_running_activities (PhoshOverview *self);
+ gboolean   phosh_overview_handle_search (PhoshOverview *self, GdkEvent *event);
+ PhoshAppGrid *phosh_overview_get_app_grid (PhoshOverview *self);
