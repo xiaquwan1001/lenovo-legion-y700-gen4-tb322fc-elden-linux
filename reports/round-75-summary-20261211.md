@@ -47,3 +47,8 @@ git -C out/audioreach-topology-pr-20261211/repo status --short   # M CMakeLists.
 ## 7 未做 / 遗留
 - ~~lore 复核 Marco 回归信~~ ⇒ **已补（11:17–11:18Z）**：alsa-devel 8 948 B / linux-sound 6 296 B，`Message-ID` 逐字一致；发后 ~25 min 内的 403 是站点 Anubis 挡（对已知在档 MID 同样失败），不是投递问题。读数 = `out/mail-r75/SENT-marco-regression.md` §3。
 - `gate.sh` lane U 的「净增 1 行」用 `git diff` 判，改动一旦 commit 就判 FAIL（lane U 因此把树停在未提交态）⇒ 下轮若继续用该门，需改为「commit 或工作区二者取一」。
+
+## 8 续（同日 12:0x CST，用户「h37、h35可发」）
+- **H37 ⇒ PR #99**：`https://github.com/linux-msm/audioreach-topology/pull/99`（OPEN；`head=sm8750-lenovo-y700-gen4`、commit `9f4c0a4`，差 2 文件；正文 `gh pr view --json body` 回读与 `PR-BODY.md` 逐字相等 1359 B）。读数 = `reports/audioreach-tplg-pr99-20261211.md`。
+- **H35 ⇒ 11/11 实发**：`2026-12-11T03:58:26Z`、`Result: 250` 11/11、MID `<20261211035836.2233433-1..11…>`；投前 `send-approval --approve`（指纹一致）+ `send-preflight` OK（receipt `20261211T035727Z`）+ `send-rate --check` 8 键 clear；账 = `patches/upstream/aw88461-followup-20261210/SENT.md` §6–§9，台账 +1 行。
+- lore 回读：发后 ~10 min 仍未取到（站点 Anubis 间歇挡）⇒ 定时器重试后回填。

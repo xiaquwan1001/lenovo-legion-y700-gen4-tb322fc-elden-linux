@@ -406,3 +406,13 @@ wl2868c-v12-20261117	20261022140811.469417-1-xiaqinghuan@mail.ustc.edu.cn	b:subj
 aw86927-v5-prep-20261207	179679625835.4019180.14963105166187788552@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=arm64 dts qcom sm8750 lenovo elden describe）	2026-12-10
 aw86927-v5-prep-20261207	179686524918.952331.4912531992509984381@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=arm64 dts qcom sm8750 lenovo elden describe）	2026-12-10
 aw88461-followup-20261210	20261201060310.2982169-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 5 词；lore=asoc dt bindings awinic aw88395 add the aw88461 variant）	2026-12-10
+aw88461-20261201-v3	730ae763.93068.1a25fb7e213.Coremail.xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 6 词；lore=re asoc codecs aw88461 add the awinic）	2026-12-11
+aw88461-followup-20261210	20261211014832.560479-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-11
+aw88461-followup-20261210	20261211014832.560479-2-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-11
+board-dts-conformance-20261201	20261013102927.1141696-2-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-11
+board-dts-conformance-20261201	20261201120357.2465896-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-11
+board-dts-conformance-20261201	20261201120403.2467722-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-11
+m4-camss-series-20261029-v3	20261028093003.722745-3-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-11
+m4-camss-series-20261029-v3	20261028093003.722745-5-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-11
+m4-camss-series-20261029-v3	20261028093003.722745-6-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-11
+m4-camss-series-20261029-v3	20261028093003.722745-9-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-11

@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1426
+- 报告总数：1427
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -200,6 +200,7 @@
 | `arch` | 1 | `arch-audit-20261127.md` |
 | `assets` | 1 | `assets-inventory-20261023.md` |
 | `atspi` | 1 | `atspi-probe-20261130.md` |
+| `audioreach` | 1 | `audioreach-tplg-pr99-20261211.md` |
 | `autonomous` | 1 | `autonomous-test-cycle-20261125.md` |
 | `b1` | 1 | `b1-csiphy-recheck-20261113.md` |
 | `b2` | 1 | `b2-camss-0003-recheck-20261113.md` |
@@ -2196,6 +2197,10 @@
 ## `atspi`（1）
 
 - `atspi-probe-20261130.md` — AT-SPI 语义点选工具（`scripts/atspi-probe.*`）— 建置与实测
+
+## `audioreach`（1）
+
+- `audioreach-tplg-pr99-20261211.md` — audioreach-topology PR #99（第七十五轮续，2026-12-11）— 已提交并回读
 
 ## `autonomous`（1）
 

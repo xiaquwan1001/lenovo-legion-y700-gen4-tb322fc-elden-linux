@@ -61,3 +61,42 @@ Cc: alsa-devel@alsa-project.org, broonie@kernel.org, conor+dt@kernel.org,
 2. `TASKS/next` 与 M 行回填由 **L0** 做（本文件只作证据指针）。
 3. 等 Marco 对三封的答复；若他要求 profile/ABI 方案再另起讨论（回信已承诺先给「Playback Switch
    与 profile」的 ABI 系列）。
+
+---
+
+# 续：11 枚系列实发（2026-12-11T03:58Z，第七十五轮）
+
+> 授权：用户 2026-12-11 会话内「h37、h35可发」⇒ `send-approval.sh --approve --by user`
+> （指纹 `36fff6f6e0103bbbea7886df2af1b375c38c526b7cc2be4d76985236957d0d44`，与申请时一致）。
+> 投前门：`send-preflight.sh` 收据 `reports/artifacts/send-preflight/aw88461-followup-20261210-20261211T035727Z.txt`
+> = **VERDICT: OK**（`--tree ~/elden-cache/src/sound-for-7.5 --base f8943fa8851c`；树已从 /tmp 持久化）。
+
+## 6. 11 封实发读数
+
+| 项 | 读数 |
+|---|---|
+| 命令 | `bash patches/upstream/aw88461-followup-20261210/SEND.sh --yes` |
+| 结果 | **11/11 `Result: 250`**；日志 `logs/sent-20261211-115836.txt`（12 528 B） |
+| 时刻（首封） | `2026-12-11T03:58:26Z`（`send-rate --record --from-log` 取自日志） |
+| MID 族 | `<20261211035836.2233433-1..11-xiaqinghuan@mail.ustc.edu.cn>` |
+| 线程 | cover 无 `In-Reply-To`/`References`（新线程，SEND.sh 第 3 步实测） |
+| 收件面 | To `broonie@kernel.org`；Cc 9（linux-sound / devicetree / lkml + 6 人）；死地址仍为空 |
+| 台账 | `versions/send-log.tsv` += `2026-12-11T03:58:26Z aw88461-followup-20261210`（8 键） |
+
+## 7. 投前门（当日原始读数）
+
+- `send-rate.py --check --from-send-sh …/SEND.sh` → 8 键全 **clear**、rc=0（当日两封回信按 §7③ 不占额度；该语义本轮已修为 `reports/send-rate-reply-semantics-20261211.md`）
+- `send-approval.sh --approve` 自跑频率/节奏门 = clear（列表 7 天 ≤2、同族 ≥2 天）
+- `send-preflight.sh`（`--series` + `--send-sh` + `--tree` + `--base`）= **OK**
+
+## 8. lore 回读（发后 ~3 min 未命中，待回填）
+
+站点 Anubis 间歇 403/404（与 r75 早间同一个现象；对已知在档 MID 也会失败）。回填命令：
+```sh
+python3 scripts/mailctl.py lore linux-sound 20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn -o /tmp/r75-aw88461-lore
+python3 scripts/mailctl.py lore alsa-devel  20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn -o /tmp/r75-aw88461-lore-alsa
+```
+
+## 9. 后续
+- `0011`/`0012` 仍在 `deferred/`：同族两版间隔 **≥2 天** ⇒ 最早 **2026-12-13** 单独一版（需重新 `--request`）。
+

@@ -1,0 +1,383 @@
+0000-cover-letter.patch
+0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8846.patch
+0002-ASoC-codecs-aw88461-fix-the-I2S-enable-bit-and-the-I.patch
+0003-ASoC-codecs-aw88461-support-boards-without-RSTN-and-.patch
+0004-ASoC-codecs-aw88461-drop-the-FW_LOADER-select.patch
+0005-ASoC-codecs-aw88461-give-the-volume-control-a-TLV-an.patch
+0006-ASoC-codecs-aw88461-use-named-delays-and-poll-timeou.patch
+0007-ASoC-codecs-aw88461-simplify-the-profile-loader.patch
+0008-ASoC-codecs-aw88461-use-dev_err_probe-in-the-probe-p.patch
+0009-ASoC-codecs-aw88461-keep-the-stop-error-paths-unifor.patch
+0010-ASoC-codecs-aw88461-name-registers-and-masks-consist.patch
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<broonie@kernel.org>
+RCPT TO:<lgirdwood@gmail.com>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<perex@perex.cz>
+RCPT TO:<tiwai@suse.com>
+RCPT TO:<linux-sound@vger.kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/10] ASoC: aw88461: fixes and cleanups on top of the applied series
+Date: Fri, 11 Dec 2026 11:58:25 +0800
+Message-ID: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<broonie@kernel.org>
+RCPT TO:<lgirdwood@gmail.com>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<perex@perex.cz>
+RCPT TO:<tiwai@suse.com>
+RCPT TO:<linux-sound@vger.kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 01/10] ASoC: dt-bindings: awinic,aw88395: drop unneeded AW88461 constraints
+Date: Fri, 11 Dec 2026 11:58:26 +0800
+Message-ID: <20261211035836.2233396-2-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<broonie@kernel.org>
+RCPT TO:<lgirdwood@gmail.com>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<perex@perex.cz>
+RCPT TO:<tiwai@suse.com>
+RCPT TO:<linux-sound@vger.kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 02/10] ASoC: codecs: aw88461: fix the I2S enable bit and the I2SCTRL1 writes
+Date: Fri, 11 Dec 2026 11:58:27 +0800
+Message-ID: <20261211035836.2233396-3-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<broonie@kernel.org>
+RCPT TO:<lgirdwood@gmail.com>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<perex@perex.cz>
+RCPT TO:<tiwai@suse.com>
+RCPT TO:<linux-sound@vger.kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 03/10] ASoC: codecs: aw88461: support boards without RSTN and a default image
+Date: Fri, 11 Dec 2026 11:58:28 +0800
+Message-ID: <20261211035836.2233396-4-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<broonie@kernel.org>
+RCPT TO:<lgirdwood@gmail.com>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<perex@perex.cz>
+RCPT TO:<tiwai@suse.com>
+RCPT TO:<linux-sound@vger.kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 04/10] ASoC: codecs: aw88461: drop the FW_LOADER select
+Date: Fri, 11 Dec 2026 11:58:29 +0800
+Message-ID: <20261211035836.2233396-5-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<broonie@kernel.org>
+RCPT TO:<lgirdwood@gmail.com>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<perex@perex.cz>
+RCPT TO:<tiwai@suse.com>
+RCPT TO:<linux-sound@vger.kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 05/10] ASoC: codecs: aw88461: give the volume control a TLV and the usual name
+Date: Fri, 11 Dec 2026 11:58:30 +0800
+Message-ID: <20261211035836.2233396-6-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<broonie@kernel.org>
+RCPT TO:<lgirdwood@gmail.com>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<perex@perex.cz>
+RCPT TO:<tiwai@suse.com>
+RCPT TO:<linux-sound@vger.kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 06/10] ASoC: codecs: aw88461: use named delays and poll timeouts
+Date: Fri, 11 Dec 2026 11:58:31 +0800
+Message-ID: <20261211035836.2233396-7-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<broonie@kernel.org>
+RCPT TO:<lgirdwood@gmail.com>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<perex@perex.cz>
+RCPT TO:<tiwai@suse.com>
+RCPT TO:<linux-sound@vger.kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 07/10] ASoC: codecs: aw88461: simplify the profile loader
+Date: Fri, 11 Dec 2026 11:58:32 +0800
+Message-ID: <20261211035836.2233396-8-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<broonie@kernel.org>
+RCPT TO:<lgirdwood@gmail.com>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<perex@perex.cz>
+RCPT TO:<tiwai@suse.com>
+RCPT TO:<linux-sound@vger.kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 08/10] ASoC: codecs: aw88461: use dev_err_probe() in the probe path
+Date: Fri, 11 Dec 2026 11:58:33 +0800
+Message-ID: <20261211035836.2233396-9-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<broonie@kernel.org>
+RCPT TO:<lgirdwood@gmail.com>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<perex@perex.cz>
+RCPT TO:<tiwai@suse.com>
+RCPT TO:<linux-sound@vger.kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 09/10] ASoC: codecs: aw88461: keep the stop error paths uniform
+Date: Fri, 11 Dec 2026 11:58:34 +0800
+Message-ID: <20261211035836.2233396-10-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<broonie@kernel.org>
+RCPT TO:<lgirdwood@gmail.com>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<perex@perex.cz>
+RCPT TO:<tiwai@suse.com>
+RCPT TO:<linux-sound@vger.kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 10/10] ASoC: codecs: aw88461: name registers and masks consistently
+Date: Fri, 11 Dec 2026 11:58:35 +0800
+Message-ID: <20261211035836.2233396-11-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261211035836.2233396-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
