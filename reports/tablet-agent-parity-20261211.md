@@ -82,7 +82,30 @@
   均 `IdentityFile ~/.ssh/id_rsa` + `ServerAliveInterval 30`。
 - 判据：平板 `ssh pc` → 返回宿主 `hostname`/`whoami`（实测通过）。
 
-## 8. 宿主的已知不对称（不影响使用，记着别误判）
+## 8. 凭据面：平板自建 keyring（2026-12-11 22:3x）
+
+**结论：能，且已完成；而且它对 SSH/agent 会话直接可用。**
+
+| 项 | 读数 |
+|---|---|
+| 守护进程 | `gnome-keyring-daemon.service`（user systemd，`--components=pkcs11,secrets`）开机即在跑 |
+| 会话总线 | `/run/user/1001/bus` NPROTO 存在，SSH 会话里 `DBUS_SESSION_BUS_ADDRESS` 已指过去 |
+| 客户端 | `libsecret-tools` 原未装，已 `apt install`（`secret-tool` 就位） |
+| 默认密钥环 | `~/.local/share/keyrings/默认密钥环.keyring`（600）；**文件是 `[keyring]` 明文格式** ⇒ 无口令、`lock-on-idle=false`、`lock-after=false` ⇒ **重启后自动可用，不会卡在锁态** |
+| 实测 | SSH 会话里 `secret-tool store/lookup` 往返 rc=0；probe 条目已清 |
+
+**凭据已搬一件**（其余不需要）：`pi web-search` / `provider=brightdata` / `field=apiKey`
+—— 从宿主 keyring 读出经 base64 传送，两侧内容同 `sha256:45fb1660…`（36 字符；差的那个字节只是宿主 `secret-tool` 输出末尾的换行）。
+判据：平板跑 `web_providers list` ⇒ **7/7 ready**（firecrawl/brave/exa/tavily/**brightdata**/anysearch/browser），
+证明插件→keyring 链路在 SSH 会话下真的通。
+
+**不可搬/不需要的**：`github`/`gitee` 类 token（平板到不了那两个站）；USTC GitLab 走 **SSH 密钥**（已登记，不经 keyring）；
+`npm` 发布 token（发布不在平板上做）。平板侧的 `gh`/`glab` 与 `/usr/local/bin/git-credential-glab` 本来就已就位。
+
+**风险口径（写死）**：这个密钥环是**无口令明文** —— 安全性等同一把 600 权限文件，
+**不是加密存储**。不要把它的"在 keyring 里"当成加密；真正的保护靠 `~` 权限与不落仓库（全局规则 2/27）。
+
+## 9. 宿主的已知不对称（不影响使用，记着别误判）
 
 - 宿主有 blue/green 双色 + `litellm-watchdog` + `campus-route-pin`/`pin-egress`；平板是单实例 + `Restart=always`。
 - 宿主 `~/litellm/tools/seed-ledger.py` 每次启动会探上游校准账本；平板同样跑（读数是同一批 key，账一致）。
