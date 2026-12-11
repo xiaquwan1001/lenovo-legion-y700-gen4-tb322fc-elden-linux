@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 第七十七轮 gate（三态：0 全绿 / 1 有 FAIL / 2 用法）。诚实 SKIP：交付未到 = SKIP，不冒充 PASS。
 set -uo pipefail
-cd "$(dirname "$0")/../.." || exit 2
+cd "$(dirname "$0")/../../.." || exit 2
 PLAN_DIR=".pi/plans/2026-12-11-第七十七轮"
 pass=0 fail=0 skip=0
 ok()   { echo "  PASS  $*"; pass=$((pass+1)); }
