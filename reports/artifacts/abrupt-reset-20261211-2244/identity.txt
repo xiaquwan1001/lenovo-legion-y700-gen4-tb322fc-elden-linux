@@ -1,0 +1,21 @@
+7.4.0-rc6-debug-vk189-suspend-g06781135fc2d
+4585b543-ff93-4a49-9062-705b39ad4cd8
+btime 1797000331
+2026-12-11T22:53:01+08:00
+ -3 1a9b34565ba3423fbc97edfec265a95a Fri 2026-12-11 10:02:41 CST Fri 2026-12-11 10:06:22 CST
+ -2 ff6ec3b62ded4e05951bcad35b38a9dc Thu 2026-11-05 23:40:21 CST Fri 2026-12-11 10:08:32 CST
+ -1 d5e3eb7bd32446f88ec97115a61fca82 Thu 2026-11-05 23:40:21 CST Fri 2026-12-11 22:44:47 CST
+  0 4585b543ff934a499062705b39ad4cd8 Thu 2026-11-05 23:40:21 CST Fri 2026-12-11 22:53:01 CST
+console_size=2097152
+dump_oops=-1
+ecc=0
+ftrace_size=0
+max_reason=2
+mem_address=3254779904
+mem_name=(null)
+mem_size=4194304
+mem_type=0
+pmsg_size=2097152
+record_size=0
+[    0.233605] [     T41] watchdog: NMI not fully supported
+[    0.233609] [     T41] watchdog: Hard watchdog permanently disabled

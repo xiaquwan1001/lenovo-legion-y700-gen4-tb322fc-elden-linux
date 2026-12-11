@@ -267,3 +267,16 @@
 - TF 卡（G1-6/Q10）已收口出列；**Q28 补采样与 Q32 已于 2026-10-24 收口**，其余「需要 POR」项全部关闭 ⇒ 现无待取 POR 样本；判据备查 → 归档。
 
 > **📚 原 §4.9–§4.16（2026-11-29 → 12-04 的报告指针 / 通信两轮，共 109 行）已逐字下沉** → `sessions/2026-12-05-§4-轮次叙事下沉.md` §D；「每篇报告都有指针」仍成立：该下沉件在 `scripts/reports-orphan-check.py` 的 all 语料内（`TASKS/sessions/**`）。
+
+### 4.17 2026-12-11 夜批立项（整机硬挂取证后续 + 平板夜批部署）
+
+> 来源：2026-12-11 22:44:50 整机硬挂事件（`PITFALLS #909` / `reports/abrupt-reset-20261211-2244.md`）。用户当日硬截止 23:58（外部断电）。
+
+| 项 | 内容 | 状态 | 入口 |
+|---|---|---|---|
+| **A1** | **ramoops `record_size=0x100000`**：现 `record_size=0`，panic/Oops 连 dmesg 都不落盘（硬挂仍抓不到）。改板级 DTS + 零写盘 RAM boot 验证 | 立项·待做（需批上机） | `reports/abrupt-reset-20261211-2244.md` §6 |
+| **A2** | **vk205 vs vk202 soak 对照**：vk205 至今 **2/2 次运行都零标记硬挂**（99 s / 12 h 35 m），用回滚件做长时间静置对照判「内核回归 vs 随机硬件面」 | 立项·待做（占设备数小时） | 同上 §6.7 |
+| **A3** | **iio-sensor-proxy 限速 + phoc 设备表膨胀核查**：~50 Hz 刷 journald（3 G/12 h）；同一 boot 277 个虚拟 input（`ydotoold` 重建 262 次，root 侧重复服务已 mask） | 立项·待做 | 同上 §5 |
+| **A4** | **平板夜批自动化（已落地）**：`night-agents.timer`（`OnCalendar=2026-12-12 00:32 CST`，`Persistent=true`）⇒ `night-agents.service` ⇒ `~/bin/night-agents.sh`，顺序给 `~/projects/{Median,piliplus,pi-hub}` 各起一个 `pi -p`（模型 `custom.ustc-pool/ustc-dsf`，各 ≤3 h，日志 `~/night-agents/logs/`）；三仓已从 PC 同步（136/160/87 MB，git 完整） | **已部署·已武装** | 设备侧 `~/bin/night-agents.sh` |
+
+**夜批待办（未准备完的依赖）**：① Flutter `pub` 缓存（PC `~/.pub-cache` 3.8 G）与 Flutter SDK 未同步到平板 ⇒ 代理跑 `flutter pub get`/`dart analyze` 需网络；② 平板直连 github 不通（实测），出网只能走平板自己的 mihomo 或 PC 借道 ⇒ brief 里已限定「只允许 pub get 这一种联网动作」；③ 次日回收：`~/night-agents/logs/{summary,median,piliplus,pi-hub}.log`。

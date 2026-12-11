@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1460
+- 报告总数：1464
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -95,6 +95,7 @@
 | `research` | 4 | `research-next-20261102.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
 | `t101` | 4 | `t101-debug-img-20261204.md` |
+| `tablet` | 4 | `tablet-agent-parity-20261211.md` |
 | `tree` | 4 | `tree-lease-migration-20261209.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
@@ -133,7 +134,6 @@
 | `t86` | 3 | `t86-reset-optional-r61-20261208.md` |
 | `t9` | 3 | `t9-sampler-restored-20261121.md` |
 | `t98` | 3 | `t98-device-acceptance-20261203.md` |
-| `tablet` | 3 | `tablet-night-runner-dryrun-20261031.md` |
 | `todo` | 3 | `todo-next-20261118.md` |
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
 | `backlog` | 2 | `backlog-consistency-r65-20261208.md` |
@@ -152,6 +152,7 @@
 | `deploy` | 2 | `deploy-check-green-r48-20261207.md` |
 | `docs` | 2 | `docs-slim-20261114.md` |
 | `drm` | 2 | `drm-misc-next-tree-20261204.md` |
+| `dual` | 2 | `dual-push-audit-20261211.md` |
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
 | `firefox` | 2 | `firefox-touch-injection-r74-20261210.md` |
@@ -197,6 +198,7 @@
 | `a` | 1 | `a-slot-h5-three-way-20261121.md` |
 | `a11y` | 1 | `a11y-click-r44-20261207.md` |
 | `a830` | 1 | `a830-upstream-diff-20261129.md` |
+| `abrupt` | 1 | `abrupt-reset-20261211-2244.md` |
 | `acceptance` | 1 | `acceptance-automation-r28-20261206.md` |
 | `adsp` | 1 | `adsp-pd-leak-static-analysis-20261129.md` |
 | `alsa` | 1 | `alsa-devel-subscribe-20261201.md` |
@@ -238,7 +240,6 @@
 | `divergence` | 1 | `divergence-convergence-20261211.md` |
 | `drivers` | 1 | `drivers-build-iris-20261127.md` |
 | `dt` | 1 | `dt-vk197-adsp-iris-20261127.md` |
-| `dual` | 1 | `dual-dm-gdm-greetd-20261204.md` |
 | `dup` | 1 | `dup-check-20261125.md` |
 | `e3` | 1 | `e3-wcn-dyndbg-20261014.md` |
 | `eas` | 1 | `eas-capacity-ab-20261202.md` |
@@ -312,6 +313,7 @@
 | `preflight` | 1 | `preflight-tree-ref-accept-20261204.md` |
 | `preserve` | 1 | `preserve-abi-upstream-research-20261204.md` |
 | `py` | 1 | `py-static-scan-20261120.md` |
+| `q6apm` | 1 | `q6apm-send-prep-r81-20261211.md` |
 | `qca` | 1 | `qca-fw-download-suspend-20261021.md` |
 | `r70` | 1 | `r70-review.md` |
 | `r71` | 1 | `r71-review-20261209.md` |
@@ -1672,6 +1674,13 @@
 - `t101-dsc-device-20261203.md` — T101 DSC all-slices backport 上机：竖带消失（人眼 PASS）
 - `t101-payload-kconfig-gate-20261203.md` — T101：payload 拷进树的 `.c` 有没有人编译它 —— 检测器口径与 §44 门接线（2026-12-03）
 
+## `tablet`（4）
+
+- `tablet-agent-parity-20261211.md` — 平板成为第二台 agent 机（与 PC 对等）— 2026-12-11
+- `tablet-night-runner-dryrun-20261031.md` — 平板夜间通道干跑（2026-10-31）
+- `tablet-dev-env-20261030.md` — 平板开发环境落地（tablet-offload，2026-10-30）
+- `tablet-offload-plan-20261030.md` — 平板断电续作与分担方案（容量 / 同步 / 离线包 / 夜间运行）
+
 ## `tree`（4）
 
 - `tree-lease-migration-20261209.md` — §62 内核树地契门整改（/tmp 遗留树回收 + 在用树留存判据）· 2026-12-09
@@ -1902,12 +1911,6 @@
 - `t98-experiment-20261203.md` — T98 上机实验：foot 里收起 OSK 后再点输入区不回（机制定论）
 - `t98-ime-deactivate-20261203.md` — T98 修法：点输入区重新呼出 OSK（phoc+stevia 两件套）· 2026-12-03
 
-## `tablet`（3）
-
-- `tablet-night-runner-dryrun-20261031.md` — 平板夜间通道干跑（2026-10-31）
-- `tablet-dev-env-20261030.md` — 平板开发环境落地（tablet-offload，2026-10-30）
-- `tablet-offload-plan-20261030.md` — 平板断电续作与分担方案（容量 / 同步 / 离线包 / 夜间运行）
-
 ## `todo`（3）
 
 - `todo-next-20261118.md` — 下一步单一可执行清单（2026-11-18 版）
@@ -1998,6 +2001,11 @@
 
 - `drm-misc-next-tree-20261204.md` — drm-misc-next 基线树取用 + preflight 重跑（lane F，2026-12-04）
 - `drm-panel-core-prep-20261203.md` — drm/panel core 侧「prepare 失败」状态 · 备料报告（2026-12-03）
+
+## `dual`（2）
+
+- `dual-push-audit-20261211.md` — 双推审计与修补（2026-12-11 晚，平板侧改走 USTC GitLab 的前置）
+- `dual-dm-gdm-greetd-20261204.md` — 双 display manager 冲突（gdm3 + greetd）— 2026-12-04 取证
 
 ## `f2fs`（2）
 
@@ -2219,6 +2227,10 @@
 
 - `a830-upstream-diff-20261129.md` — Adreno 830 / sm8750 GPU：本地补丁 vs 上游 mainline 对表去重（lane J，只读分析）
 
+## `abrupt`（1）
+
+- `abrupt-reset-20261211-2244.md` — 平板整机卡死 ~25 s 后自动复位（2026-12-11 22:44:50，vk205，APSS 零痕迹）
+
 ## `acceptance`（1）
 
 - `acceptance-automation-r28-20261206.md` — 自动化验收（触屏 / 音频 / 输入法）建立与补完 — 第二十八轮 lane g（2026-12-06）
@@ -2382,10 +2394,6 @@
 ## `dt`（1）
 
 - `dt-vk197-adsp-iris-20261127.md` — vk197 —— DT 单变量（ADSP fastrpc non-secure + 板级 iris）：传感器解阻 + iris 绑定，解码未通（2026-11-27 晚，父代理上机）
-
-## `dual`（1）
-
-- `dual-dm-gdm-greetd-20261204.md` — 双 display manager 冲突（gdm3 + greetd）— 2026-12-04 取证
 
 ## `dup`（1）
 
@@ -2678,6 +2686,10 @@
 ## `py`（1）
 
 - `py-static-scan-20261120.md` — Python 静态扫描补盲区（pyflakes / vulture）— 2026-11-20
+
+## `q6apm`（1）
+
+- `q6apm-send-prep-r81-20261211.md` — q6apm 单枚的投递面备料（2026-12-11 21:2x CST，第八十轮 §3 第 1 项的落地）
 
 ## `qca`（1）
 
