@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1439
+- 报告总数：1440
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -16,8 +16,8 @@
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
 | `atl` | 29 | `atl-gap-r74-20261210.md` |
+| `phosh` | 27 | `phosh-elden8-r77-20261211.md` |
 | `mobian` | 26 | `mobian-7.3-quilt-pack-r73-20261210.md` |
-| `phosh` | 26 | `phosh-alt-tab-r72-20261210.md` |
 | `limbus` | 25 | `limbus-g2-integrity-r69-20261209.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `d10` | 22 | `d10-monitor-r72-20261210.md` |
@@ -706,6 +706,36 @@
 - `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
 - `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
 
+## `phosh`（27）
+
+- `phosh-elden8-r77-20261211.md` — phosh elden8（两枚补丁）+ 上机（2026-12-11 第七十七轮）
+- `phosh-alt-tab-r72-20261210.md` — phosh T115 二阶：Alt+Tab 展开概览不再聚焦搜索框（第七十二轮 lane K，2026-12-10）
+- `phosh-pipeline-r73-20261210.md` — phosh 平台面判读（第七十三轮 lane d，2026-12-10）
+- `phosh-repack-deb-r72-20261210.md` — phosh .deb 重打包（r72 收口）—— `dpkg -V` 清零
+- `phosh-t120-drag-r73-20261210.md` — phosh-t120-drag r73 — T120 外接鼠标拖不动抽屉：最小修 + 编译（2026-12-10）
+- `phosh-abi21-rebuild-r71-20261209.md` — phosh 0.59.0 重编到 forky ABI21（r71）— 一页结果（2026-12-09）
+- `phosh-phoc-follow-r69-20261209.md` — phosh/phoc 只读跟进（lane b，2026-12-09 第六十九轮）
+- `phosh-reclaim-reinstall-r71-20261209.md` — phosh reclaim 件装回 r71（2026-12-09）— P0/P1 完成，P2 阻塞上报
+- `phosh-1329-reply-draft-20261203.md` — phosh `#1329` 实质答复草稿（2026-12-03，**★已外发：note `2955276`**，`2026-12-03T05:01:19Z`）
+- `phosh-gesture-bar-issue-20261202.md` — Research: phosh 底部手势条（home bar）占用/遮挡 app 底部像素 — 上游 issue 备料
+- `phosh-pipeline-1156439-20261202.md` — phosh fork pipeline `1156439` 收口（2026-12-02）
+- `phosh-touch-ux-gap-vs-ios-android-harmony-20261201.md` — 深度调研：mobian+phosh 相对 iOS / Android / HarmonyOS 的触屏交互缺口（含旋转意图专章）
+- `phosh-appmenu-20261130.md` — phosh 应用网格长按菜单：「标记为适合移动应用」+「卸载」（2026-11-30）
+- `phosh-brightness-slider-color-20261130.md` — phosh 亮度条「丢色」结案报告（brightness slider has no fill）
+- `phosh-settings-interaction-20261130.md` — 用户态交互调查：gnome-control-center 48.4 侧栏「hover 残留 / 切页延迟 / 快点丢切换」（实为 gnome-control-center 48.4，非 phosh 快速设置）
+- `phosh-059-alignment-feasibility-20261129.md` — phosh 系 0.59 对齐可行性（lane K，实测，2026-11-29）
+- `phosh-059-build-20261129.md` — phosh 0.59 本体交叉编 — 一页结果（2026-11-29）
+- `phosh-gesture-visual-hostprep-20261129.md` — phosh 手势量化主机侧备料 + phoc 交叉编 + T28 P2 决策材料 — 2026-11-29
+- `phosh-main-cross-env-20261129.md` — phosh `main` 交叉编/回归环境跑通 + T53 补丁零回归（2026-11-29 无人值守轮）
+- `phosh-u1-u6-drafts-20261129.md` — U1–U6 上游件草案包（T29 上游化六件） — 2026-11-29
+- `phosh-upgrade-decision-20261129.md` — 决策：phosh 系组件包要不要全部更新到最新（2026-11-29，父代理综合 K/L/M/N 四条 lane）
+- `phosh-gestures-assessment-20261128.md` — T29 上游化评估（主机侧那半）· phosh/phoc 手势导航交互 + 视觉效果
+- `phosh-ime-popup-research-20261128.md` — phosh/phoc「输入法弹窗 / 键盘意图」上游化调研 — 2026-11-28
+- `phosh-reclaim-patch-20261128.md` — phosh 0.46：SensorProxy 重启后重新 claim 加速度计 —— 补丁 + 交叉编可装件
+- `phosh-replies-20261128.md` — phosh/gmobile 三封维护者回复处置 + 协议层讨论起头（2026-11-28）
+- `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
+- `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
+
 ## `mobian`（26）
 
 - `mobian-7.3-quilt-pack-r73-20261210.md` — Mobian 7.3 投递形态改造（quilt + fragment 脚手架）— r73 2026-12-10
@@ -734,35 +764,6 @@
 - `mobian-daily-pkgs-20261107.md` — Debian sid + Phosh 日用必备包清单调研（2026-11-07）
 - `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
 - `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
-
-## `phosh`（26）
-
-- `phosh-alt-tab-r72-20261210.md` — phosh T115 二阶：Alt+Tab 展开概览不再聚焦搜索框（第七十二轮 lane K，2026-12-10）
-- `phosh-pipeline-r73-20261210.md` — phosh 平台面判读（第七十三轮 lane d，2026-12-10）
-- `phosh-repack-deb-r72-20261210.md` — phosh .deb 重打包（r72 收口）—— `dpkg -V` 清零
-- `phosh-t120-drag-r73-20261210.md` — phosh-t120-drag r73 — T120 外接鼠标拖不动抽屉：最小修 + 编译（2026-12-10）
-- `phosh-abi21-rebuild-r71-20261209.md` — phosh 0.59.0 重编到 forky ABI21（r71）— 一页结果（2026-12-09）
-- `phosh-phoc-follow-r69-20261209.md` — phosh/phoc 只读跟进（lane b，2026-12-09 第六十九轮）
-- `phosh-reclaim-reinstall-r71-20261209.md` — phosh reclaim 件装回 r71（2026-12-09）— P0/P1 完成，P2 阻塞上报
-- `phosh-1329-reply-draft-20261203.md` — phosh `#1329` 实质答复草稿（2026-12-03，**★已外发：note `2955276`**，`2026-12-03T05:01:19Z`）
-- `phosh-gesture-bar-issue-20261202.md` — Research: phosh 底部手势条（home bar）占用/遮挡 app 底部像素 — 上游 issue 备料
-- `phosh-pipeline-1156439-20261202.md` — phosh fork pipeline `1156439` 收口（2026-12-02）
-- `phosh-touch-ux-gap-vs-ios-android-harmony-20261201.md` — 深度调研：mobian+phosh 相对 iOS / Android / HarmonyOS 的触屏交互缺口（含旋转意图专章）
-- `phosh-appmenu-20261130.md` — phosh 应用网格长按菜单：「标记为适合移动应用」+「卸载」（2026-11-30）
-- `phosh-brightness-slider-color-20261130.md` — phosh 亮度条「丢色」结案报告（brightness slider has no fill）
-- `phosh-settings-interaction-20261130.md` — 用户态交互调查：gnome-control-center 48.4 侧栏「hover 残留 / 切页延迟 / 快点丢切换」（实为 gnome-control-center 48.4，非 phosh 快速设置）
-- `phosh-059-alignment-feasibility-20261129.md` — phosh 系 0.59 对齐可行性（lane K，实测，2026-11-29）
-- `phosh-059-build-20261129.md` — phosh 0.59 本体交叉编 — 一页结果（2026-11-29）
-- `phosh-gesture-visual-hostprep-20261129.md` — phosh 手势量化主机侧备料 + phoc 交叉编 + T28 P2 决策材料 — 2026-11-29
-- `phosh-main-cross-env-20261129.md` — phosh `main` 交叉编/回归环境跑通 + T53 补丁零回归（2026-11-29 无人值守轮）
-- `phosh-u1-u6-drafts-20261129.md` — U1–U6 上游件草案包（T29 上游化六件） — 2026-11-29
-- `phosh-upgrade-decision-20261129.md` — 决策：phosh 系组件包要不要全部更新到最新（2026-11-29，父代理综合 K/L/M/N 四条 lane）
-- `phosh-gestures-assessment-20261128.md` — T29 上游化评估（主机侧那半）· phosh/phoc 手势导航交互 + 视觉效果
-- `phosh-ime-popup-research-20261128.md` — phosh/phoc「输入法弹窗 / 键盘意图」上游化调研 — 2026-11-28
-- `phosh-reclaim-patch-20261128.md` — phosh 0.46：SensorProxy 重启后重新 claim 加速度计 —— 补丁 + 交叉编可装件
-- `phosh-replies-20261128.md` — phosh/gmobile 三封维护者回复处置 + 协议层讨论起头（2026-11-28）
-- `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
-- `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
 
 ## `limbus`（25）
 

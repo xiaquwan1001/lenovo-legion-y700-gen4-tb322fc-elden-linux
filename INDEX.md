@@ -16,7 +16,15 @@
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
 ## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-11（13:1x CST，第七十六轮收口；上一条 = 第七十五轮收口：**两封来信的后续处置落地 + Gopikrishna 闭口 + send-rate 门禁修复**；**H37 ⇒ PR #99 已提 / H35 ⇒ 11 枚系列已发（11/11 250）**））
-> **★ 2026-12-11 14:3x CST（第七十七轮；一个会话从交接开工：T125 + 两个发送窗口备料）**：
+> **★ 2026-12-11 16:4x CST（第七十七轮续：UX 批 + elden8 上机）**：
+> ① **T125 已收口**（用户 H40「验收通过」）；鼠标拖抽屉能停中间态、短按仍开关、OSK 可拖收起、触屏零回归。
+> ② **T126 四件**：U 采样器 `scripts/ux-capture.sh`（`--selftest` 32 PASS）已交；A 卡片滑清定因（libhandy snap 点靠速度投影
+> ⇒ 鼠标 6/7 弹回）+ 补丁；B OSK 下滑两补丁（鼠标那枚 **已上机** stevia `55a7aba7…`）；C 外接键盘收敛出件完成但**被 phoc 检测补丁阻塞**。
+> ③ **elden8 已上机**：`phosh`/`phosh-common` = `0.59.0-1+b1+elden8`，`/usr/libexec/phosh` = `daba3194…`（包内同 sha）、`dpkg -V` 空、
+> 1×phoc+1×phosh+1×OSK；两枚补丁 = 卡片拖过 1/4 收尾 + docked 只在 dock 带键盘时撤屏幕键盘（对齐 `mode-manager.h:54` 的上游 TODO）。
+> ④ **事故与恢复**：phoc「uinput 不算物理键盘」补丁上机后 SIGABRT + greetd `start-limit-hit` 双锁（`PITFALLS #904`），
+> 90 秒回滚恢复；该补丁已改顺序但**仍未上机**（需 headless 隔离验证）。行为验收 = **H41**。
+> **★ 2026-12-11 14:3x CST（第七十七轮：T125 定因 + 两枚补丁上机；下条已覆盖其后续）**：
 > ① **T125 定因完成（源码级）**：鼠标能点不能拖 = phoc 的**相对**指针运动从来没喂进手势系统
 > （`src/cursor.c:1505` 缺 `handle_gestures_for_event_at()`，绝对路径 `:1534` 有）；`drag_mode`/`point_is_handle` 不是瓶颈。
 > ② **OSK 下滑收起（同轮第三条待查）** = stevia `pos-input-surface.c:2564` 的 `swipe_down` 写了 `"touch-only", TRUE`。
