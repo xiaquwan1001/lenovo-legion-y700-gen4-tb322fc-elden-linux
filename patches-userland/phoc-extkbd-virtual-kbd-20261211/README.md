@@ -60,3 +60,18 @@ FAILED: src/phoc   ← **链接失败与补丁无关**：sysroot 漂移
 1. 在能链通的 sysroot 上出件，记 sha/尺寸，`scripts/preinstall-soname-check.sh` 过一遍；
 2. 上机后 `wayland-info` 之外还要看 `zphoc_device_state_v1` 的 capabilities 事件值（报告 §3.2 的验证配方）；
 3. 回滚面 = 在役件 `acfd3d9e…`（divert `elden-phoc-059-override` + `apt-mark hold phoc` 已在位）。
+
+---
+
+## ⚠ 2026-12-11 上机事故与当前状态（必读，先看 `PITFALLS #904`）
+
+- 第一版（`is_uinput()` 放在 `is_keyboard()` **之前**）上机后 **phoc SIGABRT**：
+  `backend/libinput/keyboard.c:10: device_from_keyboard: Assertion 'kb->impl == &libinput_keyboard_impl' failed`
+  ⇒ 会话被系统重启，随后 greetd 撞 `start-limit-hit`，桌面彻底起不来（已回滚 `acfd3d9e…` 恢复）。
+- 机制（**推断，未取证**）：`self->keyboards` 里含 `zwp_virtual_keyboard`（OSK 自己的虚拟键盘），
+  它们没有 libinput handle；旧版第一次调用就 `libinput_device_get_udev_device(NULL)` 走 udev API。
+- 现在这枚补丁已改成 **先 `phoc_input_device_get_is_keyboard()` 再判 uinput**（非 libinput 直接 FALSE），
+  让 udev API 不可达。
+- **状态：已改、已重编**（件 `109518b4…` **未上机**）。上机前必须先在隔离环境跑通
+  （`WLR_BACKENDS=headless WLR_RENDERER=pixman` 起 `--socket /tmp/x-wl` 的 phoc + 接一个虚拟键盘客户端），
+  再走「备份 → 装 → 判据 → 回滚」。

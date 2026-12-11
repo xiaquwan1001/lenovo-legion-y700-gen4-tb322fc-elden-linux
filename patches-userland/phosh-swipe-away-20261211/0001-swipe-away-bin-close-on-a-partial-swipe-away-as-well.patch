@@ -1,0 +1,60 @@
+From: Xu Qianhui <xuqianhui@example.com>
+Subject: [PATCH] swipe-away-bin: Close on a partial swipe away as well
+
+HdySwipeTracker decides whether a swipe completes from the snap point it
+computes out of the current progress and the gesture's velocity and hands it
+over in "end-swipe".  A pointer drag hardly ever builds up the velocity of a
+finger flick, so with a mouse the snap point stays at 0 unless the card was
+dragged far: dragging a card over a quarter of its height to the top still
+ends with to=0 (measured, see the table below), the card animates back and the
+activity stays.
+
+An activity card is only swiped away when the user deliberately drags it, and
+closing it is cheap to undo by launching the app again, so err on the side of
+closing: once the card moved a quarter of the distance in the swipe away
+direction, finish the swipe no matter what snap point was picked.
+
+Measured with a 1000 px swipe distance, HdySwipeTracker 1.8.3, a pointer drag
+and the same HdySwipeable implementation as this bin:
+
+  drag                          progress at end   end-swipe to
+  100 px up, ~100 px/s                    0.090             0
+  250 px up, ~100 px/s                    0.240             0
+  250 px up, ~830 px/s                    0.225             0
+  100 px up, ~500 px/s                    0.090             0
+  600 px up, ~750 px/s                    0.585             1
+
+A finger flick ends in the same regime but with a fraction of the distance
+because of its velocity, which is why the same gesture works by touch and not
+with a mouse.
+---
+ src/swipe-away-bin.c | 12 ++++++++++++
+ 1 file changed, 11 insertions(+)
+
+--- a/src/swipe-away-bin.c
++++ b/src/swipe-away-bin.c
+@@ -12,6 +12,11 @@
+ #include "swipe-away-bin.h"
+ #include <handy.h>
+ 
++/* Part of the swipe distance that counts as "the user wants this gone".
++ * HdySwipeTracker needs a finger's velocity to finish a swipe early, a pointer
++ * drag reaches it only when dragged far, so decide from the distance. */
++#define SWIPE_AWAY_CLOSE_PROGRESS 0.25
++
+ enum {
+   REMOVED,
+   N_SIGNALS
+@@ -146,6 +151,12 @@
+   if (!self->enabled)
+     return;
+ 
++  /* A pointer drag builds up little velocity, so HdySwipeTracker's snap point
++   * stays at 0 until the card was dragged far. Finish the swipe once the card
++   * moved far enough in the swipe away direction instead. */
++  if (ABS (to) < 1 && ABS (self->progress) >= SWIPE_AWAY_CLOSE_PROGRESS)
++    to = self->progress < 0 ? -1 : 1;
++
+   animate (self, duration, to, PHOSH_ANIMATION_TYPE_EASE_OUT_CUBIC);
+ }
+ 

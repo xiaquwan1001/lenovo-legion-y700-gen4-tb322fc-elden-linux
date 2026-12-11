@@ -1,0 +1,85 @@
+# send-preflight receipt
+series: aw88461-followup-fix-20261213
+date_utc: 20261211T070326Z
+baseline_tag: 80f9c5b9285d9bd10d7e8aba32572182fca8b1c8
+tree: /tmp/aw88461-fu-1213
+baseline_source: 显式 --tree /tmp/aw88461-fu-1213 @ 80f9c5b9285d9bd10d7e8aba32572182fca8b1c8 (80f9c5b9285d9bd10d7e8aba32572182fca8b1c8)
+patches: 1
+  0001-ASoC-codecs-aw88461-fix-the-DVDD-lookup-and-the-RSTN.patch
+
+--G1 mode: single
+===== 0001-ASoC-codecs-aw88461-fix-the-DVDD-lookup-and-the-RSTN.patch =====
+--G1 git apply --check
+$ git -C /tmp/aw88461-fu-1213 apply --check patches/upstream/aw88461-followup-fix-20261213/0001-ASoC-codecs-aw88461-fix-the-DVDD-lookup-and-the-RSTN.patch
+[ok]   G1 applies clean on 80f9c5b9285d9bd10d7e8aba32572182fca8b1c8
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/aw88461-followup-fix-20261213/0001-ASoC-codecs-aw88461-fix-the-DVDD-lookup-and-the-RSTN.patch --tree /tmp/aw88461-fu-1213
+== patch-claim-check: 0001-ASoC-codecs-aw88461-fix-the-DVDD-lookup-and-the-RSTN.patch
+== pristine tree: /tmp/aw88461-fu-1213
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/aw88461-fu-1213/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/aw88461-followup-fix-20261213/0001-ASoC-codecs-aw88461-fix-the-DVDD-lookup-and-the-RSTN.patch
+total: 0 errors, 0 warnings, 0 checks, 62 lines checked
+
+"[PATCH] ASoC: codecs: aw88461: fix the DVDD lookup and the RSTN-less" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/aw88461-followup-fix-20261213/0001-ASoC-codecs-aw88461-fix-the-DVDD-lookup-and-the-RSTN.patch
+== patches/upstream/aw88461-followup-fix-20261213/0001-ASoC-codecs-aw88461-fix-the-DVDD-lookup-and-the-RSTN.patch
+   subject: ASoC: codecs: aw88461: fix the DVDD lookup and the RSTN-less
+   长度: 正文 13 行(不含 2 行 trailer) / 最长行 74 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== G4 mail-rcpt-check =====
+$ python3 scripts/mail-rcpt-check.py --from-send-sh patches/upstream/aw88461-followup-fix-20261213/SEND.sh
+UNKNOWN   broonie@kernel.org                            554  smtp1.kernel.org | 5.7.1 Service unavailable; Client host [36.59.241.49] blocked using zen.spamhaus.org; List
+OK        lgirdwood@gmail.com                           250  gmail-smtp-in.l.google.com | 2.1.5 OK d9443c01a7336-2f47d99a9d7si31211035ad.104 - gsmtp
+UNKNOWN   robh@kernel.org                               -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+UNKNOWN   krzk+dt@kernel.org                            -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+UNKNOWN   conor+dt@kernel.org                           -    smtp1.kernel.org | ConnectionRefusedError: [Errno 111] Connection refused
+UNKNOWN   perex@perex.cz                                554  mail1.perex.cz | 5.7.1 Client host 36.59.241.49 blocked using ZEN - see https://www.spamhaus.org/query/ip/3
+OK        tiwai@suse.com                                250  smtp.google.com | 2.1.5 OK 98e67ed59e1d1-3b8bf4b2777si2240995a91.4 - gsmtp
+UNKNOWN   linux-sound@vger.kernel.org                   554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [36.59.241.49] blocked using zen.spamhaus.org; List
+UNKNOWN   devicetree@vger.kernel.org                    554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [36.59.241.49] blocked using zen.spamhaus.org; List
+UNKNOWN   linux-kernel@vger.kernel.org                  554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [36.59.241.49] blocked using zen.spamhaus.org; List
+== 10 个收件人：OK=2 REJECTED=0 UNKNOWN=8（黑名单 1 条，其中命中 0）==
+   注意：UNKNOWN 不是判据（可能 greylist/网络/代理），别据此改名单。
+[ok]   G4 rcpt check 无 REJECTED
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/aw88461-followup-fix-20261213
+== 系列 aw88461-followup-fix-20261213：SEND.sh = patches/upstream/aw88461-followup-fix-20261213/SEND.sh
+== 列表收件人 3 个：linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+[ok]   linux-sound@vger.kernel.org                lore        confirmed  since 2026-11-30
+[ok]   devicetree@vger.kernel.org                 lore        confirmed  since 2026-11-17
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：3/3 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G8 send-rate（每域/列表/系列族 每天 ≤1；目标列表 7 天 ≤2；同族间隔 ≥2 天）=====
+$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+backfill: 新事件 4，跳过 6，台账 /home/xuqianhui/y700-elden/versions/send-log.tsv（dry-run，--write 才落盘）
+  + 2026-12-08T00:39:32Z  aw86927-v5-prep-20261207  keys=163.com,devicetree@vger.kernel.org,family:aw86927,gmail.com,kernel.org,linux-input@vger.kernel.org,linux-kernel@vger.kernel.org,oss.qualcomm.com  n_msg=7
+  + 2026-12-11T03:58:26Z  aw88461-followup-20261210  keys=devicetree@vger.kernel.org,family:aw88461-followup,gmail.com,kernel.org,linux-kernel@vger.kernel.org,linux-sound@vger.kernel.org,perex.cz,suse.com  n_msg=11
+$ python3 scripts/send-rate.py --check --from-send-sh patches/upstream/aw88461-followup-fix-20261213/SEND.sh
+❌ 拒发：7 个频率键在 2026-12-11 已用满（devicetree@vger.kernel.org, gmail.com, kernel.org, linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, perex.cz, suse.com）
+   维护者口径：“you were told multiple times you send too many versions the same day” ⇒ 同一天不给同一域/同一列表/同一系列族发第二个版本；等下一个 UTC 日。
+send-rate: 判定日 2026-12-11（UTC）· 类别 series · 上限 1 次/天 · 收件人 10 个 · 键 8 个
+           节奏层：7 天内同一目标列表 ≤2 次（广播列表不计）；同系列族两版间隔 ≥2 天
+  devicetree@vger.kernel.org                 BLOCKED        2026-12-11T03:58:26Z(aw88461-followup-20261210)
+  family:aw88461-followup-fix                clear          
+  gmail.com                                  BLOCKED        2026-12-11T03:58:26Z(aw88461-followup-20261210)
+  kernel.org                                 BLOCKED        2026-12-11T03:58:26Z(aw88461-followup-20261210)
+  linux-kernel@vger.kernel.org               BLOCKED        2026-12-11T03:58:26Z(aw88461-followup-20261210)
+  linux-sound@vger.kernel.org                BLOCKED        2026-12-11T03:58:26Z(aw88461-followup-20261210)
+  perex.cz                                   BLOCKED        2026-12-11T03:58:26Z(aw88461-followup-20261210)
+  suse.com                                   BLOCKED        2026-12-11T03:58:26Z(aw88461-followup-20261210)
+[FAIL] G8 频率/节奏门拦：同日同域/列表/系列族已发过、或目标列表 7 天内已 2 次、或同族两版间隔不足 2 天（Marco 口径）⇒ 拒发；确实要发（对方要求加快/真坏了）用 --override-reason 记审计
+
+===== verdict =====
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+script_sha256: 46445486aefa0bbafbd98a5645574a8516bafa9ae831fd346c3743b065daadae
+PREFLIGHT_FAIL aw88461-followup-fix-20261213 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/aw88461-followup-fix-20261213-20261211T070326Z.txt 20261211T070326Z 46445486aefa0bbafbd98a5645574a8516bafa9ae831fd346c3743b065daadae

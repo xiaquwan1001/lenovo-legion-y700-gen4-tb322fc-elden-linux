@@ -1,6 +1,8 @@
+diff --git a/src/input-device.c b/src/input-device.c
+index 9e5147c..bbe3297 100644
 --- a/src/input-device.c
 +++ b/src/input-device.c
-@@ -79,6 +79,26 @@
+@@ -79,6 +79,26 @@ phoc_input_device_has_udev_property (PhocInputDevice *self, const char *prop_nam
  }
  
  
@@ -27,7 +29,7 @@
  static void
  phoc_input_device_set_property (GObject      *object,
                                  guint         property_id,
-@@ -339,6 +359,28 @@
+@@ -339,6 +359,31 @@ phoc_input_device_get_is_keyboard (PhocInputDevice *self)
    return !!priv->is_keyboard;
  }
  
@@ -47,18 +49,23 @@
 +{
 +  g_assert (PHOC_IS_INPUT_DEVICE (self));
 +
-+  if (phoc_input_device_get_is_uinput (self))
++  /* Check this first: is_keyboard() rejects non-libinput devices such as the
++   * virtual keyboard the on screen keyboard creates. Those have no libinput
++   * handle, so asking udev about them would touch a NULL device. */
++  if (!phoc_input_device_get_is_keyboard (self))
 +    return FALSE;
 +
-+  return phoc_input_device_get_is_keyboard (self);
++  return !phoc_input_device_get_is_uinput (self);
 +}
 +
  /**
   * phoc_input_device_get_is_libinput:
   * @self: The %PhocInputDevice
+diff --git a/src/input-device.h b/src/input-device.h
+index e219111..9a4958e 100644
 --- a/src/input-device.h
 +++ b/src/input-device.h
-@@ -34,6 +34,7 @@
+@@ -34,6 +34,7 @@ PhocSeat                *phoc_input_device_get_seat                       (PhocI
  struct wlr_input_device *phoc_input_device_get_device                     (PhocInputDevice *self);
  gboolean                 phoc_input_device_get_is_touchpad                (PhocInputDevice *self);
  gboolean                 phoc_input_device_get_is_keyboard                (PhocInputDevice *self);
@@ -66,9 +73,11 @@
  gboolean                 phoc_input_device_get_is_libinput                (PhocInputDevice *self);
  struct libinput_device  *phoc_input_device_get_libinput_device_handle     (PhocInputDevice *self);
  const char              *phoc_input_device_get_name                       (PhocInputDevice *self);
+diff --git a/src/seat.c b/src/seat.c
+index c0e2ac1..a2a752c 100644
 --- a/src/seat.c
 +++ b/src/seat.c
-@@ -1890,7 +1890,7 @@
+@@ -1890,7 +1890,7 @@ phoc_seat_has_hw_keyboard (PhocSeat *self)
    for (GSList *l = self->keyboards; l; l = l->next) {
      PhocKeyboard *keyboard = PHOC_KEYBOARD (l->data);
  
