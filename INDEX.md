@@ -24,7 +24,7 @@
 > ⇒ `/usr/bin/phoc` = `acfd3d9e…`；`patches-userland/stevia-pointer-swipe-20261211/` ⇒ `/usr/bin/phosh-osk-stevia` = `781fa000…`；
 > divert+hold 在位、`dpkg -V` 空、会话 1×phoc/1×phosh；**行为 = H40 待用户 3 分钟验收**（读数 `reports/t125-pointer-drag-r77-20261211.md`）。
 > ④ **两个发送窗口备料齐**：12-12 ping-06（`out/mail-r76/runbook-20261212.md`，D4 已刷到 75 行，频门 rc=0）、
-> 12-13 aw88461 follow-up（`out/mail-r76/runbook-20261213.md`，H39 已批，族名必须 `aw88461-followup-v2-20261213`）。
+> 12-13 aw88461 follow-up（`out/mail-r77/runbook-20261213.md`，H39 已批，族名必须 `aw88461-followup-v2-20261213`）。
 > **★ 2026-12-11 13:1x CST（第七十六轮；派单 = `.pi/plans/2026-12-11-第七十六轮/{PLAN.md,gate.sh}`，`gate.sh --all` = PASS=26 / FAIL=0 / SKIP=1；一页 = `reports/round-76-summary-20261211.md`）**：
 > ① **r75 独立复核**：七项实质结论全 VERIFIED（PR #99 内容/正文、重建 sha 含阴性对照、11/11 `250` 且台账净 +1 无重发、approval 指纹、send-rate 阴性）；三处低危瑕疵已修（`reports/r75-review-20261211.md`）。
 > ② **T120 上机**：`elden7` 已装（`/usr/libexec/phosh=573e57e1…` ≠ elden6），`dpkg -V` 空、会话健康、未回滚；配套 = 设备 `apt-mark hold` + doctor 自编件注册 elden6→elden7；**H38 = 3 分钟手指验收**（`reports/t120-deploy-r76-20261211.md`）。
