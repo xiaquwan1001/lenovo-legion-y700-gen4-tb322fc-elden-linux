@@ -57,9 +57,10 @@
 
 ## 5. 遗留（需要你点头或由别的会话收）
 
-1. **github fork 落后**（上表 github 列 ≠ 本地）：gopeed(1)、hw-stability/mprime(5)、lobcorp-lcdevkit(13)、
-   P40pro(14)、y700-elden(22)、lobcorp-remake-rs(342)、Median、netease-cloud-music-api(缺分支)。
-   推 fork 会触发 CI，**未擅自推**；要推说一句我按「先 ustc 后 github」的顺序补。
+1. ~~**github fork 落后**~~ ⇒ **用户裁定（2026-12-11 23:xx）：只补 `gopeed` 与 `Median`，其余 fork 不推**（其余仓的上游侧 CI 无用）。
+   执行读数：`Median` fork 已等于本地 `83bce9a9`（无动作）；`gopeed` fork 原为 `55e21223`（比本地多 1 merge + 1 fix，
+   该 fix 的内容本地已通过 `6332a106`（upstream #1752）具备，patch-id 同 `61d35e7a1ae11fcc`）⇒ 留档 tag
+   `fork-diverged-20261208` 后 `--force-with-lease` 推到 `18da8201`，核对回读一致。
 2. **未提交改动**：y700-elden 10、limbus-auto 8、android-dev 4、hw-stability/mprime 2、
    lobcorp-remake-rs 2（且审计后又出现新提交 `ceab22cd`，说明另有会话在动这个仓）、gopeed 1、mpv-repro 1。
 3. `android-dev` 无远端；若还要留，建议单独建 `xqh/android-dev` 镜像（244K，可忽略）。
