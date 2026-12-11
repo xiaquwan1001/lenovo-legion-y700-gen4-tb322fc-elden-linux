@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1435
+- 报告总数：1439
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -53,6 +53,7 @@
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `send` | 8 | `send-rate-reply-semantics-20261211.md` |
 | `t83` | 8 | `t83-a-class-device-r60-20261208.md` |
+| `ux` | 8 | `ux-capture-harness-r77-20261211.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
@@ -95,7 +96,6 @@
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
 | `t101` | 4 | `t101-debug-img-20261204.md` |
 | `tree` | 4 | `tree-lease-migration-20261209.md` |
-| `ux` | 4 | `ux-device-forensics-r72-20261210.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
 | `apk` | 3 | `apk-roundtrip-device-20261203.md` |
@@ -1327,6 +1327,17 @@
 - `t83-fwgen-haptic-bdf-20261201.md` — T83 · A/G 类「真自造」两件：haptic 波形 + ath12k BDF 容器（2026-12-01，host 侧）
 - `t83-haptic-device-window-20261201.md` — T83 haptic 件的真实设备窗（2026-12-01）
 
+## `ux`（8）
+
+- `ux-capture-harness-r77-20261211.md` — 录屏式 UX 采样工具 `scripts/ux-capture.sh`（r77，2026-12-11）
+- `ux-extkbd-candidate-bar-r77-20261211.md` — 外接键盘 ⇒ 屏幕键盘收敛成只剩候选词一栏（第七十七轮 lane，2026-12-11）
+- `ux-osk-swipe-r77-20261211.md` — OSK 下滑收不起：docked 与鼠标两条链的定因（r78 lane，2026-12-11）
+- `ux-swipe-away-r77-20261211.md` — r77 / Bug A：概览里用鼠标上滑关闭卡片 ⇒ foot 卡在「半成品态」
+- `ux-device-forensics-r72-20261210.md` — UX 真机只读取证 · 第七十二轮 lane A（2026-12-10）
+- `ux-ime-line-r72-20261210.md` — 输入法/OSK 用户四条 —— 主机侧只读定因（第七十二轮 lane B，2026-12-10）
+- `ux-input-shell-r72-20261210.md` — 外接键鼠 / 壳层交互 — 主机侧只读定位（第七十二轮 lane C，2026-12-10）
+- `ux-shell-apps-r72-20261210.md` — r72 lane D — 壳层/应用层定因：bettbox 双图标 + 无文本选择手柄/浮动工具栏（2026-12-10）
+
 ## `wl2868c`（8）
 
 - `wl2868c-v10-landed-20261111.md` — wl2868c v10 落地 + 投递报告（2026-11-11）
@@ -1649,13 +1660,6 @@
 - `tree-lease-impl-20261208.md` — 内核树 lease/地契落地（lane J）——实现与验收
 - `tree-lease-path-and-62-cleanup-20261208.md` — tree-lease `--path` + §62 降数量（2026-12-08 第六十四轮）
 - `tree-lease-wiring-20261208.md` — 内核树 lease 接线（lane L）：6 处旧调用面接进 `scripts/tree-lease.sh`
-
-## `ux`（4）
-
-- `ux-device-forensics-r72-20261210.md` — UX 真机只读取证 · 第七十二轮 lane A（2026-12-10）
-- `ux-ime-line-r72-20261210.md` — 输入法/OSK 用户四条 —— 主机侧只读定因（第七十二轮 lane B，2026-12-10）
-- `ux-input-shell-r72-20261210.md` — 外接键鼠 / 壳层交互 — 主机侧只读定位（第七十二轮 lane C，2026-12-10）
-- `ux-shell-apps-r72-20261210.md` — r72 lane D — 壳层/应用层定因：bettbox 双图标 + 无文本选择手柄/浮动工具栏（2026-12-10）
 
 ## `主机侧`（4）
 
