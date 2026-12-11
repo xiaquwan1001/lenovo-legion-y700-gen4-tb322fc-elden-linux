@@ -93,6 +93,14 @@
 > `reports/aw88461-marco-reply-r74-20261210.md`（Marco AI 腔投诉的文风审计门与两枚驱动增量，零外发）。
 > **📚 第七十三轮（2026-12-10，6 lane + 1 补派，零外发）指针**：Mobian 7.3 基线定案与 quilt 化备料（`reports/round-73-summary-20261210.md`，含 11 枚 patch 树级等价判据）·
 > `Pipeline #1161145` 陈旧件判读与 `abi-compliance-checker` 不阻塞合并的实证、谁在等谁表见 `reports/phosh-pipeline-r73-20261210.md`（含 H25/H26 现态）。
+> **📚 第七十七轮（2026-12-11 15:0x–17:4x，4 lane + elden8 上机 + phoc 隔离门；一页 = `reports/round-77-summary-20261211.md`）**：
+> lane U 帧序列采样器 `scripts/ux-capture.sh`（`--selftest` 32 PASS）、A 卡片滑清定因（libhandy snap 点靠速度投影 ⇒ 鼠标 6/7 弹回）+ 补丁、
+> B OSK 下滑两条根因（`MIN_Y_VELOCITY 1000` 拦鼠标 / docked 无条件写 `screen-keyboard-enabled=false`）、C 外接键盘收敛出件（phoc `a9ea1617` + stevia `bbd507ef` + schema `d6cdc639`，上机 = H42）；
+> elden8 已上机（`daba3194…`，行为 = H41）；phoc 隔离门过（在役 `acfd3d9e` 不崩 / 旧件 `109518b4` 崩 / 候选不崩，`PITFALLS #904`）；
+> 验收机判化立项 = `TASKS/next/T127.md`（≈70% 动作面可下沉，缺件 `ds-probe`/`uhid-kbd`/`cursor-capture`）；`gate.sh --all` **PASS=22 / FAIL=0 / SKIP=0**，`check-doctor` FAIL=0 / WARN=18。
+> **📚 第七十八轮（2026-12-11 17:4x 派发）**：派单 = `.pi/plans/2026-12-11-第七十八轮/{PLAN.md,gate.sh}` ——
+> T127 D1 出件（`ds-probe`+`uhid-kbd`）/ E5 触屏标定修 `device-ctl`（`PITFALLS #895` 镜像支）/ aw88461 v2 替换件备料（台账 B23）/ D10 通信（12-12 ping-06 + bot 扫）/ 前摄取帧（gc08a8→csiphy4→csid1→vfe1_rdi0→`/dev/video3`）。
+
 > **★2026-12-05 第十五轮 → 第二十五轮（一天 11 轮）的逐轮叙事已逐字下沉**（原 `TASKS/NEXT.md` 20–84 行，零删改）→ `sessions/2026-12-05-§4-轮次叙事下沉.md`；抽段区间、sha 对与回滚见 `reports/doc-trim4-20261205.md`。本节只留开放项与指针。
 
 **12-05 收口后仍开放的项（短表；一行 = 现口径 + 指针；逐轮过程全文在上面那行指针里）**

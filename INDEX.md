@@ -15,7 +15,7 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-11（13:1x CST，第七十六轮收口；上一条 = 第七十五轮收口：**两封来信的后续处置落地 + Gopikrishna 闭口 + send-rate 门禁修复**；**H37 ⇒ PR #99 已提 / H35 ⇒ 11 枚系列已发（11/11 250）**））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-11（17:5x CST，第七十七轮收口 + 第七十八轮派发；上一条 = 第七十五轮收口：**两封来信的后续处置落地 + Gopikrishna 闭口 + send-rate 门禁修复**；**H37 ⇒ PR #99 已提 / H35 ⇒ 11 枚系列已发（11/11 250）**））
 > **★ 2026-12-11 17:0x CST（第七十七轮续二：phoc 隔离门过 / lane C 待上机 / 新增「输入模拟 ⇒ 机械可判」调研）**：
 > ① **phoc extkbd 补丁的隔离验证通过**：三件套实测 = 在役 `acfd3d9e` 不崩 / 旧件 `109518b4` 崩（16:00 建，
 > **实为未修复的旧逻辑**，件 mtime 比修复提交 `e685087a47` 早 9 分钟）/ 候选件 `a9ea1617…` 不崩；
@@ -26,7 +26,9 @@
 > `f1f874e8…`）、假物理键盘只剩 **uhid** 一条路（`uinput` 的 syspath 正是 lane C 补丁要排除的）、假鼠标走 `wlrctl pointer`
 > （不产 evdev）、光标/落点两个已知限制都有机判替代（`TouchPoints` D-Bus 画触点 / `ext_image_copy_capture` 的 `PAINT_CURSORS`）；
 > **约 70% 动作面可下沉**，缺件 = `ds-probe`/`uhid-kbd`/`cursor-capture`；报告 = `reports/input-sim-feasibility-r77-20261211.md`。
-> ④ 门禁：r77 `gate.sh` **PASS=16 / FAIL=0 / SKIP=0**（新增 lane C 隔离三条）；`check-doctor` FAIL=0 / WARN=16（C 类存量）。
+> ④ 门禁：r77 `gate.sh` **PASS=22 / FAIL=0 / SKIP=0**（lane D 加单后 16→22）；收口 `check-doctor` **FAIL=0 / WARN=18**（C 类存量；墙钟 22.8 s 超 20 s 预算，只 WARN）。
+> ⑤ **r77 收口**（一页 = `reports/round-77-summary-20261211.md`）+ **r78 已派发**（派单 = `.pi/plans/2026-12-11-第七十八轮/{PLAN.md,gate.sh}`：
+> T127 出件 `ds-probe`/`uhid-kbd`、E5 触屏标定修 `device-ctl`（`#895` 镜像支）、aw88461 v2 替换件备料（B23）、D10 通信、前摄取帧（gc08a8 链）。
 > **★ 2026-12-11 16:4x CST（第七十七轮续：UX 批 + elden8 上机）**：
 > ① **T125 已收口**（用户 H40「验收通过」）；鼠标拖抽屉能停中间态、短按仍开关、OSK 可拖收起、触屏零回归。
 > ② **T126 四件**：U 采样器 `scripts/ux-capture.sh`（`--selftest` 32 PASS）已交；A 卡片滑清定因（libhandy snap 点靠速度投影
