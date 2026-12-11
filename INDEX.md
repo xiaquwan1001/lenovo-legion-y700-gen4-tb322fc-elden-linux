@@ -15,7 +15,13 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-11（12:1x CST，第七十五轮收口：**两封来信的后续处置落地 + Gopikrishna 闭口 + send-rate 门禁修复**；**H37 ⇒ PR #99 已提 / H35 ⇒ 11 枚系列已发（11/11 250）**））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-11（13:1x CST，第七十六轮收口；上一条 = 第七十五轮收口：**两封来信的后续处置落地 + Gopikrishna 闭口 + send-rate 门禁修复**；**H37 ⇒ PR #99 已提 / H35 ⇒ 11 枚系列已发（11/11 250）**））
+> **★ 2026-12-11 13:1x CST（第七十六轮；派单 = `.pi/plans/2026-12-11-第七十六轮/{PLAN.md,gate.sh}`，`gate.sh --all` = PASS=26 / FAIL=0 / SKIP=1；一页 = `reports/round-76-summary-20261211.md`）**：
+> ① **r75 独立复核**：七项实质结论全 VERIFIED（PR #99 内容/正文、重建 sha 含阴性对照、11/11 `250` 且台账净 +1 无重发、approval 指纹、send-rate 阴性）；三处低危瑕疵已修（`reports/r75-review-20261211.md`）。
+> ② **T120 上机**：`elden7` 已装（`/usr/libexec/phosh=573e57e1…` ≠ elden6），`dpkg -V` 空、会话健康、未回滚；配套 = 设备 `apt-mark hold` + doctor 自编件注册 elden6→elden7；**H38 = 3 分钟手指验收**（`reports/t120-deploy-r76-20261211.md`）。
+> ③ **相机出图判据打通**：真帧 **15 679 488 B / nonzero 0.9392**（`s5kjns→csiphy3→csid0→vfe0_rdi0→/dev/video0`），门 `scripts/camera-frame-gate.sh`（`--selftest` 4/0、阴性对照必 Fake）。
+> ④ **0003 真 bug（sashiko High）**：`devm_regulator_get_enable_optional()` 把 `-ENODEV` 当致命 ⇒ 无 dvdd 板 probe 失败；已发 **self-NACK**（04:41:45Z）+ 台账 **B23**（v2 替换件，最早 12-13T04:00Z，需独占一天 + 批准）。
+> ⑤ **时序件**：12-12→12-21 逐日双读数（`--date` 不移动节奏层 ⇒ `PITFALLS #902`）；ping-06 信封已备（`#901`）；`gate.sh --refresh-guard` 已刷新。
 > **★ 2026-12-11 11:0x CST（第七十五轮；派单 = `.pi/plans/2026-12-11-第七十五轮/{PLAN.md,gate.sh}`，`gate.sh --all` = PASS=28 / FAIL=0 / SKIP=1；一页 = `reports/round-75-summary-20261211.md`）**：
 > ① **邮件面**：Dmitry/Marco 两封已在 r74 回掉（本轮不重复回）；窗口 762 封扫描 ⇒ **待回=0**；Gopikrishna 线程（`q6v5_pas` DTB firmware）发**一行闭口信**（02:45:27Z，撤回在档 + 他系列未合入）；Marco 的 trigger 线索**实测结果已回**（02:53:44Z，等价）。
 > ② **audioreach-topology PR 备料到只差点按钮**：`out/audioreach-topology-pr-20261211/`（分支 `sm8750-lenovo-y700-gen4`，m4 + TPLGS 净增 1 行），仓内 CMake 重建 **18236 B / sha256 `c6fffdbc…73eb42`** 与在跑件逐字节相等，阴性对照见 `BUILD-LOG.txt`（→ 同轮已 push 并开 **PR #99**，见 ⑤）。
