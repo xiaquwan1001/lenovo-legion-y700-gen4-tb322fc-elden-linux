@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1432
+- 报告总数：1433
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -48,12 +48,12 @@
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
+| `aw88461` | 8 | `aw88461-trigger-r75-20261211.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `send` | 8 | `send-rate-reply-semantics-20261211.md` |
 | `t83` | 8 | `t83-a-class-device-r60-20261208.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
-| `aw88461` | 7 | `aw88461-trigger-r75-20261211.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
@@ -1270,6 +1270,17 @@
 - `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
 - `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
 
+## `aw88461`（8）
+
+- `aw88461-trigger-r75-20261211.md` — aw88461 trigger 拆分对表 + 本板播放回归（第七十五轮 lane T，2026-12-11）
+- `aw88461-v2-prep-20261211.md` — aw88461 v2 备料（B23 lane）—— 2026-12-11
+- `aw88461-followup-review-r72-20261210.md` — aw88461 followup 系列 — 独立复核（r72，read-only）
+- `aw88461-marco-reply-r74-20261210.md` — aw88461 / Marco Giunta —— 回信文风审计 + 两枚驱动增量（r74，2026-12-10）
+- `aw88461-marco-triage-r72-20261210.md` — aw88461 —— Marco Giunta 三封评审的判读与增量补丁（r72，2026-12-10）
+- `aw88461-replies-sent-r73-20261210.md` — aw88461 三封回信已实发（r73，2026-12-10）
+- `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
+- `aw88461-upstream-prep-20261201.md` — aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
+
 ## `m4`（8）
 
 - `m4-camss-v2-20261031.md` — M4 camss v2（v2 0/2）— 撕 2/3、按 Loic 形状重构 3/3（存量修复，不含 SM8750 enable）
@@ -1324,16 +1335,6 @@
 - `wl2868c-v2-20261029.md` — wl2868c 驱动系列 v2 重生成（备料，不投递）— 2026-10-29
 - `wl2868c-20261028.md` — wl2868c binding（M4-1）重生成与 v2 投递 — 2026-10-28
 - `wl2868c-driver-20261028.md` — wl2868c 驱动本体：基线与上游可接受性 — 2026-10-28
-
-## `aw88461`（7）
-
-- `aw88461-trigger-r75-20261211.md` — aw88461 trigger 拆分对表 + 本板播放回归（第七十五轮 lane T，2026-12-11）
-- `aw88461-followup-review-r72-20261210.md` — aw88461 followup 系列 — 独立复核（r72，read-only）
-- `aw88461-marco-reply-r74-20261210.md` — aw88461 / Marco Giunta —— 回信文风审计 + 两枚驱动增量（r74，2026-12-10）
-- `aw88461-marco-triage-r72-20261210.md` — aw88461 —— Marco Giunta 三封评审的判读与增量补丁（r72，2026-12-10）
-- `aw88461-replies-sent-r73-20261210.md` — aw88461 三封回信已实发（r73，2026-12-10）
-- `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
-- `aw88461-upstream-prep-20261201.md` — aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
 
 ## `kernel`（7）
 

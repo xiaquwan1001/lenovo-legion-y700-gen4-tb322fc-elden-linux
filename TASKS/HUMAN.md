@@ -52,6 +52,8 @@
 | **H20** | ~~放行 phosh `#1165` 回帖~~ ⇒ **✅ 2026-12-08 已发（用户会话内「h20 可以发了」）**：note **`2959582`** @ `2026-12-07T13:00:07Z`，`https://gitlab.gnome.org/World/Phosh/phosh/-/issues/1165#note_2959582`；正文 2483 字符、回读逐字一致；内容 = 正面回答 orientation-lock 为何仍 claim（`!2018` 三条代码证据）+ **AOSP 旋转建议先例**（android-9/10 带 tag 源码）+ LLM 协作口径；出口走 CERNET IPv6（代理 IPv4 被 CDN 406，见 PITFALLS #866）⇒ 现等 `guidog` 回应 | — | 已发；后续 = 等回复或按 review 改件 | `out/gitlab-20261208-r52/SENT.md` · `TASKS/next/T84.md` |
 
 | **H23** | **ath12k VHT-only 降级的严格 A/B**（2026-12-09 已做一半：补丁能编能起、5 GHz **HE** AP 拿到 DHCP；**但降级分支没触发**（重起后仍 `mode 0x1a`）+ **P40 Pro profile PSK 错**（`WRONG_KEY`）⇒ 两件先修再测）。**★2026-12-09 用户给出热点口令**（8 位纯数字，明文只存主机 `~/.config/elden/p40-hotspot.psk`，600，不入仓库）；**但该手机正被别的项目占用 ⇒ 本轮不测，等用户报测试时间** | 修 PSK ~1 min + 复测 ~15 min | 三行判据同 `TESTPLAN.md`；先决条件 = ① P40 Pro profile 能拿到 IPv4（PSK 已给，`nmcli con mod "P40 Pro" wifi-sec.psk "$(cat ~/.config/elden/p40-hotspot.psk)"`）② 补丁内层判据修掉（见报告 §2.1，lane 67-a 出件）；③ **用户宣布测试窗口**（手机空闲） | `reports/ath12k-vht-ab-r66-20261209.md` · `patches/local/ath12k-vht-only-20261208/{0001-*.patch,TESTPLAN.md}` · `.pi/plans/2026-12-09-第六十七轮/PLAN.md` |
+| **H38** | **T120 手指验收（3 分钟）**：展开态/overview 下按住顶部 home bar 向下拖 | ~3 min | 插有线鼠标 → 解锁 → 确认无运行活动 → 向下拖 2 次，每次都应收起（修前 `drag_mode=NONE` 完全无响应）；折叠态从底栏上拖展开仍正常。**过 ⇒ 回「h38过」；不过 ⇒ 回「h38不过」**，我执行回滚：`ssh root@192.168.7.1 'dpkg -i --force-downgrade /tmp/phosh-elden6*.deb && systemctl restart greetd'`（件在 `out/phosh-abi21-r76/`） | `reports/t120-deploy-r76-20261211.md` |
+| **H39** | **放行 aw88461 follow-up 修复件**（1 枚，叠在已投 11 枚之后）—— 修 sashiko High（`-ENODEV`）+ 无 RSTN 路径 + shutdown 停功放；产物 = `patches/upstream/aw88461-followup-fix-20261213/`（门全绿后填读数） | 最早 **2026-12-13T04:00Z**（同族 48h）且**当天独占**（与任何已排件都撞 kernel.org/lkml）；频门 `--series aw88461-followup-v2-20261213` | 你一句「可以发」⇒ 当天重跑频门 + `send-approval --request/--approve` + preflight + `SEND.sh --yes` | `.pi/plans/2026-12-11-第七十六轮/PLAN.md`、`reports/aw88461-v2-prep-20261211.md`、`reports/aw88461-v2-followup-prep-20261211.md` |
 
 ## C. 需外部人回复（我催，不由你动手）
 
@@ -87,6 +89,5 @@
 
 | H35（11 枚系列实发） | 2026-12-11 | **已完成（用户「h35可发」）**：`SEND.sh --yes` 11/11 `Result: 250`，投前 preflight OK / send-rate 8 键 clear；0011/0012 留 `deferred/`（同族 ≥2 天，最早 12-13） |
 | H37（audioreach-topology PR） | 2026-12-11 | **已完成（用户「h37可发」）**：#99 OPEN，正文与 `PR-BODY.md` 逐字相等，重建 18236 B / `c6fffdbc…73eb42`；读数 `reports/audioreach-tplg-pr99-20261211.md` |
-| **H38** | 2026-12-11 | **待用户手指验收（3 分钟）**：T120 展开态拖拽修复已上机（phosh `0.59.0-1+b1+elden7`，`/usr/libexec/phosh` sha `573e57e1…`，会话健康机检见 `reports/t120-deploy-r76-20261211.md`）。**做法**：插有线鼠标（短边口）→ 解锁进桌面 → 确认无运行活动（展开态/overview）→ 按住顶部 home bar/把手**向下拖 2 次**，每次都应把抽屉/overview 收起（修前 `drag_mode=NONE` 完全无响应）；顺带确认折叠态从底栏上拖展开仍正常（无回归面）。**两条都过 ⇒ 回一句「h38过」；不过 ⇒ 回「h38不过」**，由代理执行回滚：`ssh root@192.168.7.1 'dpkg -i --force-downgrade /tmp/回滚件'`（elden6 两枚在主机 `out/phosh-abi21-r76/`，推 `/tmp` 后装）+ `systemctl restart greetd`，详见报告 §5 |
 
 > **编号复用提示**：上表 2026-12-09 的 `H31`（自动旋转）与 `H30`（#343 回 @agx）是**旧口径**；2026-12-10 起 H30=按电源键、H31=T116/T117、H32=倾转、H33=T114、H34=T115。查历史时按日期分辨。

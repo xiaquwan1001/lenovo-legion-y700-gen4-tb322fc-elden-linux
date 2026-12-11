@@ -55,6 +55,7 @@
 - r76 通信时序（12-12→12-21 逐日频门双读数、ping-06 信封预演、0011/0012 排期）= `reports/mail-calendar-r76-20261211.md`。
 - r76 相机出图判据门（真帧 15.6 MB / 链路 entity / 阴性对照）= `reports/camera-frame-r76-20261211.md`；T120 elden7 上机读数 = `reports/t120-deploy-r76-20261211.md`。
 - 第七十六轮一页读数（复核 / T120 / 相机 / 0003 self-NACK）= `reports/round-76-summary-20261211.md`。
+- aw88461 v2 备料（替换件形态、门读数、族名陷阱）= `reports/aw88461-v2-prep-20261211.md`。
 - 上游通信分诊（USTC 邮箱窗口逐封判定 + 回信草稿/已发读数）= `reports/mail-triage-20261211.md`；本轮实发两封回信的台账 = `out/mail-r74/SENT.md`。
 - S2 抬基线（7.4-rc6）的重放裁决与门读数 = `reports/lts-74-s2-20261210.md`；iris 0003 在 7.4 上的符号级等价判定 = `reports/iris-static-s274-20261211.md`。
 - S2 的视频硬解实证（硬解 vs 软解 90/90 全等）= `reports/iris-framemd5-s274-20261211.md`；相机只到 probe 级抽检（出图未验）= `reports/camera-s274-20261211.md`。

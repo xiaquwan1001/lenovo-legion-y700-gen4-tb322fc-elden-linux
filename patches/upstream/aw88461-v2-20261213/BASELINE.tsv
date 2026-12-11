@@ -1,0 +1,16 @@
+# aw88461-v2-20261213 的 pre-image 基线。
+# 本件 = 2026-12-11T03:58:26Z 已投出的 11 枚（cover + 0001–0010）里 03/10 的替换件，
+# 所以它在系列里的位置是「01/10、02/10 已应用」处 —— 既不是 mainline tag，也不是整个系列之后。
+#   tree_ref = broonie/sound for-7.5 + 2f1e8c7f7cd3 + e316e097ee60（= v3 合入）+ 01/10 + 02/10
+#   本地代理件 = ~/elden-cache/src/sound-for-7.5 的 commit f8943fa8851c（v3 已应用），
+#                再 git am aw88461-followup-20261210/0001-*.patch、0002-*.patch
+# 复现命令（2026-12-11 实跑，三枚 am 全 rc=0）：
+#   git worktree add --detach /tmp/x f8943fa8851c
+#   git -C /tmp/x am patches/upstream/aw88461-followup-20261210/0001-*.patch
+#   git -C /tmp/x am patches/upstream/aw88461-followup-20261210/0002-*.patch
+#   git -C /tmp/x am patches/upstream/aw88461-v2-20261213/0001-*.patch
+# 种子件 sha256（判「种子没被改」，2026-12-11 现算）：
+#   7b6b338d3c11b32c25b9d17476a1d1721c7dd1ccf4a4b0366673b173ca7a993e  followup-0001
+#   6510fa66932589d9f21a288b93d48ce206119a4489c7be29fc7195164f457101  followup-0002
+# 说明：v2 只改 sound/soc/codecs/aw88461.c 一个文件；binding 与 Kconfig 不在本件内。
+sound/soc/codecs/aw88461.c	broonie/sound@for-7.5+2f1e8c7f7cd3+e316e097ee60+0001+0002	45e0e6f83655b6faef32c6d400c62945e8cb1e8b

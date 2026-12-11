@@ -1,0 +1,145 @@
+From e45642797139a7973e79ff6c5d7a5139cc0c3b31 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Fri, 11 Dec 2026 12:55:42 +0800
+Subject: [PATCH v2] ASoC: codecs: aw88461: support boards without RSTN and a
+ default image
+
+RSTN may be tied high on a board and the ACF image has a well known name,
+so request both the GPIO and the firmware with a fallback like the other
+Awinic drivers do.  Fold the reset pulse into one helper that returns
+without the descriptor, and use it from the probe and from the fault
+recovery path: a fault cannot be recovered without the reset line because
+the fault bits of SYSST are sticky, so park the amplifier instead.
+Shutdown gets the same treatment: with no line to park the part, the stop
+sequence is the only way to silence it.
+
+DVDD is a pin on this part, so request the supply with
+devm_regulator_get_enable() as aw88261 does.  A board that leaves
+dvdd-supply out gets the dummy supply, and a described regulator that is
+not ready yet still defers the probe.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+v2, replacing [PATCH 03/10] <20261211035836.2233433-4-xiaqinghuan@mail.ustc.edu.cn>
+of the series posted on 2026-12-11:
+
+- The v1 text asked for the DVDD supply with
+  devm_regulator_get_enable_optional() and treated every error as fatal.
+  The optional lookup answers -ENODEV when the board has no dvdd-supply,
+  so the probe failed on the boards this patch is meant to support.
+- The reset pulse and the shutdown path are folded in here instead of
+  following as separate patches.
+
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+
+ sound/soc/codecs/aw88461.c | 40 ++++++++++++++++++++++++++++----------
+ 1 file changed, 30 insertions(+), 10 deletions(-)
+
+diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
+index 45e0e6f83655..d4245daf45e9 100644
+--- a/sound/soc/codecs/aw88461.c
++++ b/sound/soc/codecs/aw88461.c
+@@ -12,6 +12,7 @@
+ #include <linux/mutex.h>
+ #include <linux/property.h>
+ #include <linux/regmap.h>
++#include <linux/regulator/consumer.h>
+ #include <linux/string.h>
+ #include <linux/unaligned.h>
+ #include <linux/workqueue.h>
+@@ -28,6 +29,7 @@
+ #define AW88461_I2SCTRL1		0x06
+ #define AW88461_NGCTRL3		0x5e
+ #define AW88461_CHIP_ID		0x2308
++#define AW88461_ACF_FILE	"aw88461_acf.bin"
+ #define AW88461_SOFT_RESET	0x55aa
+ #define AW88461_PWDN		BIT(0)
+ #define AW88461_AMPPD		BIT(1)
+@@ -76,9 +78,22 @@ static void aw88461_reset(void *data)
+ {
+ 	struct aw88461 *amp = data;
+ 
++	if (!amp->reset)
++		return;
+ 	gpiod_set_value_cansleep(amp->reset, 1);
+ }
+ 
++/* RSTN may be tied high on a board, so there is no line to pulse. */
++static void aw88461_hw_reset(struct aw88461 *amp)
++{
++	if (!amp->reset)
++		return;
++	gpiod_set_value_cansleep(amp->reset, 1);
++	usleep_range(1000, 1200);
++	gpiod_set_value_cansleep(amp->reset, 0);
++	usleep_range(2000, 2500);
++}
++
+ static int aw88461_apply_seq(struct aw88461 *amp)
+ {
+ 	struct regmap *map = amp->aw_dev.regmap;
+@@ -157,10 +172,10 @@ static int aw88461_down(struct aw88461 *amp, int error)
+ static int aw88461_recover(struct aw88461 *amp, unsigned int status)
+ {
+ 	dev_err(amp->aw_dev.dev, "amplifier fault, status %#x\n", status);
+-	aw88461_reset(amp);
+-	usleep_range(1000, 1200);
+-	gpiod_set_value_cansleep(amp->reset, 0);
+-	usleep_range(2000, 2500);
++	/* The fault bits are sticky: without RSTN there is no way to clear them. */
++	if (!amp->reset)
++		return aw88461_down(amp, -EIO);
++	aw88461_hw_reset(amp);
+ 	amp->powered = false;
+ 	if (aw88461_apply_seq(amp))
+ 		return -EIO;
+@@ -350,7 +365,7 @@ static int aw88461_load_profile(struct aw88461 *amp)
+ 
+ 	ret = device_property_read_string(aw_dev->dev, "firmware-name", &name);
+ 	if (ret)
+-		return ret;
++		name = AW88461_ACF_FILE;
+ 	ret = request_firmware(&fw, name, aw_dev->dev);
+ 	if (ret)
+ 		return ret;
+@@ -619,15 +634,17 @@ static int aw88461_probe(struct i2c_client *client)
+ 	amp->aw_dev.regmap = devm_regmap_init_i2c(client, &aw88461_regmap_config);
+ 	if (IS_ERR(amp->aw_dev.regmap))
+ 		return PTR_ERR(amp->aw_dev.regmap);
+-	amp->reset = devm_gpiod_get(&client->dev, "reset", GPIOD_OUT_HIGH);
++	ret = devm_regulator_get_enable(&client->dev, "dvdd");
++	if (ret)
++		return dev_err_probe(&client->dev, ret, "failed to enable the DVDD supply\n");
++	/* RSTN can be tied high on a board, so the line is optional. */
++	amp->reset = devm_gpiod_get_optional(&client->dev, "reset", GPIOD_OUT_HIGH);
+ 	if (IS_ERR(amp->reset))
+ 		return dev_err_probe(&client->dev, PTR_ERR(amp->reset), "reset GPIO unavailable\n");
+ 	ret = devm_add_action_or_reset(&client->dev, aw88461_reset, amp);
+ 	if (ret)
+ 		return ret;
+-	usleep_range(1000, 1200);
+-	gpiod_set_value_cansleep(amp->reset, 0);
+-	usleep_range(2000, 2500);
++	aw88461_hw_reset(amp);
+ 	ret = regmap_read(amp->aw_dev.regmap, AW88461_ID, &id);
+ 	if (ret)
+ 		return ret;
+@@ -649,7 +666,10 @@ static void aw88461_shutdown(struct i2c_client *client)
+ 
+ 	aw88461_cancel_work(amp);
+ 	guard(mutex)(&amp->lock);
+-	aw88461_reset(amp);
++	if (amp->reset)
++		aw88461_reset(amp);
++	else
++		aw88461_stop(amp);
+ }
+ 
+ static const struct of_device_id aw88461_of_match[] = {
+-- 
+2.53.0
+
