@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1452
+- 报告总数：1454
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -30,9 +30,9 @@
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `bot` | 14 | `bot-review-class-c-r37-20261206.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
+| `m3` | 13 | `m3-dts-merged-check-r79-20261211.md` |
 | `osk` | 13 | `osk-code-logic-r73-20261210.md` |
 | `repo` | 13 | `repo-hygiene-r70-20261209.md` |
-| `m3` | 12 | `m3-v5-selfcontained-20261031.md` |
 | `stevia` | 12 | `stevia-candidate-only-r72-20261210.md` |
 | `comm` | 11 | `comm-lane-r67-20261209.md` |
 | `round` | 11 | `round-75-summary-20261211.md` |
@@ -118,6 +118,7 @@
 | `local` | 3 | `local-binding-audit-20261201.md` |
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
 | `m2` | 3 | `m2-a2-vendor-qbg-20261028.md` |
+| `m8` | 3 | `m8-reply-r79-20261211.md` |
 | `m8ab` | 3 | `m8ab-readback-bootb-20261031.md` |
 | `pending` | 3 | `pending-approvals-20261204.md` |
 | `pitfalls` | 3 | `pitfalls-condense-20261122.md` |
@@ -162,7 +163,6 @@
 | `lanes` | 2 | `lanes-consolidated-20261101.md` |
 | `lts` | 2 | `lts-738-s1-20261210.md` |
 | `m` | 2 | `m-series-silence-r59-20261208.md` |
-| `m8` | 2 | `m8-rsc-ownership-20261031.md` |
 | `mailctl` | 2 | `mailctl-search-fix-20261205.md` |
 | `mdss` | 2 | `mdss-v6-bot-triage-20261203.md` |
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
@@ -1042,6 +1042,22 @@
 - `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
 - `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
 
+## `m3`（13）
+
+- `m3-dts-merged-check-r79-20261211.md` — M3-DTS 内容级复核：已随 `qcom-arm64-for-7.5-2` 取件（r79，2026-12-11）
+- `m3-v5-selfcontained-20261031.md` — M3 v5 系列自足性门禁 + cover letter — 2026-10-31
+- `m3-v5-recovery-20261030.md` — M3-1 v5 静态恢复（2026-10-30，只读备料 / **不投递 / 未改任何代码**）
+- `m3-1-v5-20261029.md` — M3-1 v5（2026-10-29，lane H2，**不投递**）
+- `m3-v4-series-20261026.md` — M3-1 v4（2026-10-26，**正式投稿**，取代 v2/v3）
+- `m3-v3-binding-decision-20261019.md` — M3-1 v3 · C0 一次正反判断：binding 形状是否改用标准 mux 子系统
+- `m3-1-0001-verify-20261013.md` — M3-1 / 0001 补丁独立复核报告
+- `m3-2-board-basics-split-20261013.md` — M3-2 板基础片切分台账（2026-10-13）
+- `m3-3-audio-thermal-slice-20261013.md` — M3-3 音频 + 温控片 —— 就绪化（文档 + 补丁草案 + Q2 评估）
+- `m3-4-display-slice-20261013.md` — M3-4 显示片：nt36536 面板驱动 payload 改动 → 可上游补丁系列
+- `m3-6-wireless-slice-20261013.md` — M3-6 无线片：就绪化 + M4 无线立项建议（2026-10-13）
+- `m3-missing-support-matrix-20261013.md` — M3 缺口矩阵 — 板 DTS 依赖项的上游支持面（2026-10-13）
+- `m3-series-plan-20261013.md` — M3 板支持系列 — 拆分计划与验收口径（2026-10-13）
+
 ## `osk`（13）
 
 - `osk-code-logic-r73-20261210.md` — OSK「拖拽滚动反复弹起」代码逻辑对照 —— 回应 guidog 的质疑（r73 lane g2，2026-12-10）
@@ -1073,21 +1089,6 @@
 - `repo-slim-exec-20261129.md` — 仓库减重执行（lane F，2026-11-29 晚）
 - `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
 - `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
-
-## `m3`（12）
-
-- `m3-v5-selfcontained-20261031.md` — M3 v5 系列自足性门禁 + cover letter — 2026-10-31
-- `m3-v5-recovery-20261030.md` — M3-1 v5 静态恢复（2026-10-30，只读备料 / **不投递 / 未改任何代码**）
-- `m3-1-v5-20261029.md` — M3-1 v5（2026-10-29，lane H2，**不投递**）
-- `m3-v4-series-20261026.md` — M3-1 v4（2026-10-26，**正式投稿**，取代 v2/v3）
-- `m3-v3-binding-decision-20261019.md` — M3-1 v3 · C0 一次正反判断：binding 形状是否改用标准 mux 子系统
-- `m3-1-0001-verify-20261013.md` — M3-1 / 0001 补丁独立复核报告
-- `m3-2-board-basics-split-20261013.md` — M3-2 板基础片切分台账（2026-10-13）
-- `m3-3-audio-thermal-slice-20261013.md` — M3-3 音频 + 温控片 —— 就绪化（文档 + 补丁草案 + Q2 评估）
-- `m3-4-display-slice-20261013.md` — M3-4 显示片：nt36536 面板驱动 payload 改动 → 可上游补丁系列
-- `m3-6-wireless-slice-20261013.md` — M3-6 无线片：就绪化 + M4 无线立项建议（2026-10-13）
-- `m3-missing-support-matrix-20261013.md` — M3 缺口矩阵 — 板 DTS 依赖项的上游支持面（2026-10-13）
-- `m3-series-plan-20261013.md` — M3 板支持系列 — 拆分计划与验收口径（2026-10-13）
 
 ## `stevia`（12）
 
@@ -1806,6 +1807,12 @@
 - `m2-a2-linuxnext-compare-20261027.md` — M2 A2 与 linux-next 逐 hunk 比对 + 基线切换（2026-10-27）
 - `m2-a2-vendor-repo-check-20261026.md` — M2 A2 前置：Konrad 给的 vendor repo 只读核对（2026-10-26）
 
+## `m8`（3）
+
+- `m8-reply-r79-20261211.md` — m8-mdss v6 → Konrad Dybcio：两条评审合并回信（r79，2026-12-11）
+- `m8-rsc-ownership-20261031.md` — M8 RSC 归属静态取证：RSC/RSCC 是否属于 MDSS 可复位域（2026-10-31）
+- `m8-dispcc-v2-20261029.md` — M8 dispcc v2：复位落点迁到显示侧（msm_mdss_reset）— 2026-10-29
+
 ## `m8ab`（3）
 
 - `m8ab-readback-bootb-20261031.md` — M8 收尾：boot_b 完整读回备份（2026-10-31）
@@ -2041,11 +2048,6 @@
 
 - `m-series-silence-r59-20261208.md` — Research: M 系列静默天数现查 + 12-09 ping 稿数字核对（r59 lane D，2026-12-07）
 - `m-series-preserve-mask-prep-20261204.md` — M 系列 · arm-smmu preserve-mask 上游化备料（lane c，2026-12-04）
-
-## `m8`（2）
-
-- `m8-rsc-ownership-20261031.md` — M8 RSC 归属静态取证：RSC/RSCC 是否属于 MDSS 可复位域（2026-10-31）
-- `m8-dispcc-v2-20261029.md` — M8 dispcc v2：复位落点迁到显示侧（msm_mdss_reset）— 2026-10-29
 
 ## `mailctl`（2）
 
