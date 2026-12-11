@@ -381,22 +381,27 @@ display_geom() {
 		}'
 }
 
-# touch_native <逻辑X> <逻辑Y> → "面板X 面板Y mode_w mode_h"（0）/ 1=取不到几何 / 2=坐标越界
-# 换算依据（PITFALLS #849 / reports/g1-38 §8）：libinput 对 DIRECT 触摸设备按 output transform
-# 旋转归一化坐标；本机 transform 90、scale 3 时实测 px=mode_w-ly*scale、py=lx*scale。
+# touch_native <逻辑X> <逻辑Y> → "面板X 面板Y mode_w mode_h"（0）/ 1=取不到几何或不支持 / 2=坐标越界
+# 换算公式 = **r78 E5 三点实测标定**（reports/t127-e5-calibration-r78-20261211.md，PITFALLS #895 收口）：
+#   wlr-randr Transform 270 / Scale 3 实测三点，TouchPoints 色块 bbox 中心拟合残差 ≤ 6 物理像素；
+#   阴性对照（镜像符号写反，即旧 t==270 支）残差 ≥ 3721 物理像素，判别比 > 600×。
+#   标定式：inject_x = mode_w − ly·scale，inject_y = lx·scale（即 #895 实测公式，旧 t==90 支）。
+#   仅对实测过的 Transform 270 生效；其它 transform 不猜，直接报 1（要支持先重跑标定）。
 touch_native() {
 	local lx=$1 ly=$2 geom mw mh t s
 	geom=$(display_geom) || return 1
 	read -r mw mh t s <<<"$geom"
 	[ -n "$mw" ] && [ -n "$mh" ] && [ -n "$t" ] && [ -n "$s" ] || return 1
+	if [ "$t" != "270" ]; then
+		echo "device-ctl: touch_native 只标定了 Transform 270（当前 t=$t）；其它 transform 需重跑 scripts/touch-calib.sh --run" >&2
+		return 1
+	fi
 	awk -v lx="$lx" -v ly="$ly" -v mw="$mw" -v mh="$mh" -v t="$t" -v s="$s" '
 		BEGIN {
-			if (t == 90 || t == 270) { LW = mh / s; LH = mw / s } else { LW = mw / s; LH = mh / s }
+			LW = mh / s; LH = mw / s
 			if (lx + 0 < 0 || ly + 0 < 0 || lx + 0 > LW || ly + 0 > LH) exit 2
-			if (t == 90)       { px = mw - ly * s; py = lx * s }
-			else if (t == 270) { px = ly * s;      py = mh - lx * s }
-			else if (t == 180) { px = mw - lx * s; py = mh - ly * s }
-			else               { px = lx * s;      py = ly * s }
+			# r78 E5 标定式（唯一公式，不再分互斥两支）：
+			px = mw - ly * s; py = lx * s
 			printf "%d %d %d %d\n", px + 0.5, py + 0.5, mw, mh
 		}'
 }
@@ -1178,10 +1183,11 @@ selftest() {
 	check "dry-run-assert-window" 0 'grep -E' --dry-run assert-window '.*'
 	check "dry-run-unlock" 0 'ydotool key 57:1 57:0' --dry-run unlock
 	check "dry-run-assert-color" 0 'frame.png' --dry-run assert-color 10 20 1 2 3
-	# tap 逻辑坐标换算（PITFALLS #849）：DEVICE_CTL_GEOM 离线接缝 = mode_w mode_h transform scale。
-	# 本机 1904x3040 / transform 90 / scale 3 ⇒ 逻辑 (560,405) 应换算成面板 (689,1680)。
+	# tap 逻辑坐标换算（PITFALLS #849/#895；r78 E5 标定式）：DEVICE_CTL_GEOM 离线接缝 =
+	# mode_w mode_h transform scale。本机 1904x3040 / transform 270 / scale 3 ⇒ 逻辑 (560,405)
+	# 应换算成注入面板坐标 (689,1680)（与 E5 实测三点残差 ≤ 6 px 的公式一致）。
 	total=$((total + 1))
-	out=$(DEVICE_CTL_GEOM='1904 3040 90 3' bash "$SELF" --dry-run tap 560 405 2>&1); rc=$?
+	out=$(DEVICE_CTL_GEOM='1904 3040 270 3' bash "$SELF" --dry-run tap 560 405 2>&1); rc=$?
 	if [ "$rc" = 0 ] && printf '%s\n' "$out" | grep -q 'VS_W=1904 VS_H=3040 uinput-touch tap 689 1680'; then
 		pass=$((pass + 1)); echo "[selftest] dry-run-tap-convert PASS (rc=$rc)"
 	else
@@ -1190,7 +1196,7 @@ selftest() {
 	fi
 	# 阴性对照：越界逻辑坐标必须 rc=2，不得静默下发越界 tap
 	total=$((total + 1))
-	out=$(DEVICE_CTL_GEOM='1904 3040 90 3' bash "$SELF" --dry-run tap 2000 100 2>&1); rc=$?
+	out=$(DEVICE_CTL_GEOM='1904 3040 270 3' bash "$SELF" --dry-run tap 2000 100 2>&1); rc=$?
 	if [ "$rc" = 2 ] && printf '%s\n' "$out" | grep -q '越界'; then
 		pass=$((pass + 1)); echo "[selftest] dry-run-tap-oob PASS (rc=$rc)"
 	else

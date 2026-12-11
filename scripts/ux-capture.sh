@@ -18,9 +18,9 @@
 # 场景 DSL（文件或 `-` 读 stdin；`#` 注释、空行忽略）：
 #   sleep SECS                      秒（可小数）
 #   frame NAME                      截一帧；NAME 进文件名与 MANIFEST
-#   mouse abs X Y                   ydotool mousemove --absolute -x X -y Y（X,Y ∈ 0..65535）
-#   mouse rel DX DY                 ydotool mousemove -- DX DY（相对；可负）
-#   mouse down / mouse up           ydotool click 0x40 / 0x80（BTN_LEFT 按下/抬起）
+#   mouse abs X Y                   wlrctl pointer move X Y（X,Y = **逻辑坐标**，本机 0..1013 / 0..634）
+#   mouse rel DX DY                 wlrctl pointer move DX DY（相对位移；可负）
+#   mouse down / mouse up           wlrctl pointer click left（按下/抬起各一次 click；r78 起无独立 hold）
 #   touch tap X Y                   device-ctl tap（**逻辑坐标**，口径见下）
 #   touch swipe X1 Y1 X2 Y2 [ms]    device-ctl swipe（逻辑坐标；ms→steps=ms/20，默认 240 ms）
 #
@@ -28,8 +28,11 @@
 #   逻辑坐标  = `touch` 动词用，本机 Transform 270 / Scale 3 ⇒ 1013×635；换算唯一实现 =
 #               scripts/device-ctl 的 touch_native()（PITFALLS #849），本脚本**不重复实现**，
 #               直接调 `device-ctl tap|swipe`，将来口径修好这里自然跟着好。
-#   ydotool 口径 = `mouse abs` 用，0..65535。⚠本机实测（见报告 §已知限制）`--absolute` 走的仍是
-#               REL（虚拟设备 `B: REL=147`，无 `B: ABS=`）⇒ **等价相对移动**，不能用来「指到某个控件」。
+#   逻辑坐标（同 touch 口径）= `mouse abs` 也用（r78 起 wlrctl pointer 取代 ydotool：
+#               T127 D4；报告 input-sim-feasibility-r77 §2.2/§3.2）。
+#               ⚠ fallback 条件（注释留档，代码路径不保留）：仅当设备端 wlrctl 缺失或
+#               zwlr_virtual_pointer_manager_v1 不在时才考虑回退 ydotool，且必须重过 E6 阴性对照
+#               （同坐标 move 不 click ⇒ ratio≈0）。目前机上 wlrctl 已装、协议 v2 在。
 #   帧 PNG 像素 = grim 取回的图（本机 3040×1902，RGBA）；`diff` 的 bbox 就是这个空间。
 #
 # 产物（每次 run 一个目录）：out/ux-capture-<tag>-<ts>/
@@ -360,10 +363,12 @@ action_cmd() { # $1 = dry|real, $2 = DSL 原文
 	case "$1" in
 	mouse)
 		case "$2" in
-		abs) printf '%s ydotool mousemove --absolute -x %s -y %s\n' "$AS_USER" "$3" "$4" ;;
-		rel) printf '%s ydotool mousemove -- %s %s\n' "$AS_USER" "$3" "$4" ;;
-		down) printf '%s ydotool click 0x40\n' "$AS_USER" ;;
-		up) printf '%s ydotool click 0x80\n' "$AS_USER" ;;
+		# T127 D4（r78）：ydotool → wlrctl pointer（zwlr_virtual_pointer 直接进 wlr_cursor，
+		# 不产 evdev、不污染「物理设备」判定、不引假键盘；口径 = 逻辑坐标，见文件头注释）。
+		abs) printf '%s wlrctl pointer move %s %s\n' "$AS_USER" "$3" "$4" ;;
+		rel) printf '%s wlrctl pointer move %s %s\n' "$AS_USER" "$3" "$4" ;;
+		down) printf '%s wlrctl pointer click left\n' "$AS_USER" ;;
+		up) printf '%s wlrctl pointer click left\n' "$AS_USER" ;;
 		esac ;;
 	touch)
 		# 坐标换算的唯一实现 = device-ctl（PITFALLS #849）；这里只拼命令行，不复制映射
@@ -739,8 +744,8 @@ EOPY
 	[ -d "$ST/out" ] && { echo "FAIL  注入闸之前不该建产物目录"; fails=$((fails + 1)); } || echo "PASS  注入闸之前未建产物目录"
 	out=$(UXCAP_OUTROOT=$ST/out "$SELF" run "$ST/s-act.txt" --allow-input --dry-run 2>&1); rc=$?
 	chk "dry-run 带动作" 0 "$rc"
-	printf '%s\n' "$out" | grep -q 'ydotool mousemove' && echo "PASS  dry-run 打印了将下发的 ydotool 行" \
-		|| { echo "FAIL  dry-run 没打印 ydotool 行"; fails=$((fails + 1)); }
+	printf '%s\n' "$out" | grep -q 'wlrctl pointer move' && echo "PASS  dry-run 打印了将下发的 wlrctl pointer 行" \
+		|| { echo "FAIL  dry-run 没打印 wlrctl pointer 行"; fails=$((fails + 1)); }
 	[ -d "$ST/out" ] && { echo "FAIL  dry-run 不该建产物目录"; fails=$((fails + 1)); } || echo "PASS  dry-run 未落盘"
 
 	# --- 全链路（取帧桩）：MANIFEST / SUMMARY / 命名 ---
