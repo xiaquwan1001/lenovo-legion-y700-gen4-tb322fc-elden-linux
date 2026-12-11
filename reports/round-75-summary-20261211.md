@@ -45,5 +45,5 @@ git -C out/audioreach-topology-pr-20261211/repo status --short   # M CMakeLists.
 ```
 
 ## 7 未做 / 遗留
-- lore 复核 Marco 回归信被站点 Anubis 403 挡住（对已知在档 MID 同样失败）⇒ 已在 `out/mail-r75/SENT-marco-regression.md` §3 留命令，恢复后回填。
+- ~~lore 复核 Marco 回归信~~ ⇒ **已补（11:17–11:18Z）**：alsa-devel 8 948 B / linux-sound 6 296 B，`Message-ID` 逐字一致；发后 ~25 min 内的 403 是站点 Anubis 挡（对已知在档 MID 同样失败），不是投递问题。读数 = `out/mail-r75/SENT-marco-regression.md` §3。
 - `gate.sh` lane U 的「净增 1 行」用 `git diff` 判，改动一旦 commit 就判 FAIL（lane U 因此把树停在未提交态）⇒ 下轮若继续用该门，需改为「commit 或工作区二者取一」。
