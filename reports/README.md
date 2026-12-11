@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1465
+- 报告总数：1466
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -39,13 +39,13 @@
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `aw88461` | 10 | `aw88461-trigger-r75-20261211.md` |
 | `camera` | 10 | `camera-frame-r76-20261211.md` |
+| `m6` | 10 | `m6-merged-check-20261212.md` |
 | `t84` | 10 | `t84-guido-r59-fork-corrupt-20261208.md` |
 | `userland` | 10 | `userland-divert-r80-20261211.md` |
 | `wcn7861` | 10 | `wcn7861-krzysztof-thread-r70-20261209.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
-| `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
 | `nt36536` | 9 | `nt36536-patch7-hotplug-20261202.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `ux` | 9 | `ux-capture-harness-r77-20261211.md` |
@@ -1178,6 +1178,19 @@
 - `camera-ae-helper-20261017.md` — 相机 AE 上游正解落地：libcamera sensor helper（s5kjns / gc08a8）
 - `camera-vk127-20261017.md` — 相机在 vk127（M1-7.3 重放线）上跑通 + 容器侧 camera provider 缺口
 
+## `m6`（10）
+
+- `m6-merged-check-20261212.md` — M6（DSI-PHY v3）已取件复核 —— 内容级证据（2026-12-12 06:1x CST / 2026-12-11T22:1xZ）
+- `m6-dsi-phy-v3-20261126.md` — M6 dsi/phy `PLL_SYSTEM_MUXES` v3 备料报告（2026-11-26）
+- `m6-v2-recut-plan-20261107.md` — M6 B5 v2 重切（Q28 上游化）静态备料报告 — 2026-11-07
+- `m6-b5-v2-20261102.md` — M6 B5 系列 v2 —— 公开 base `6628e7d4c6` 重切报告
+- `m6-b5-v2-parent-review-20261102.md` — 父会话复核：M6 B5 v2（4 枚，base `6628e7d4c6`）—— **暂不发**
+- `m6-b5-series-repack-20261031.md` — M6/B5 —— 按「0002 表驱动 + 0005 只做命名」重出可投序列
+- `m6-cover-trailer-20261031.md` — M6/B5 序列「邮件就绪」收尾（2026-10-31）
+- `m6-dsi-errmask0-20261031.md` — M6 第 5 步：DSI ERR_INT_MASK0 字段布局交叉定名（2026-10-31）
+- `m6-debian-candidate-boot-nousb-20261026.md` — M6 首次上机：Debian 目标根候选镜像 `fastboot boot` 后设备**全程无 USB**（未收口）
+- `m6-switch-root-breakpoint-resolved-20261026.md` — M6 / T19 断点已解：不是 switch_root 内部，是 Debian 根缺 `switch_root` symlink
+
 ## `t84`（10）
 
 - `t84-guido-r59-fork-corrupt-20261208.md` — t84 / phosh !2018：guido 二次评审的处置起点 + fork 仓损坏恢复（r59 lane 中断）
@@ -1252,18 +1265,6 @@
 - `m3v5-onboard-plan-20261030.md` — M3-1 v5 上机实验组准备（pristine 候选）— 2026-10-30
 - `m3v5-prefetch-regression-20261030.md` — M3-1 v5 投递前独立构建 + 边界回归（pristine 基线）— 2026-10-30（重派轮）
 - `m3v5-pristine-replay-20261030.md` — M3-1 v5 pristine 重放（投递前必修项）—— 2026-10-30
-
-## `m6`（9）
-
-- `m6-dsi-phy-v3-20261126.md` — M6 dsi/phy `PLL_SYSTEM_MUXES` v3 备料报告（2026-11-26）
-- `m6-v2-recut-plan-20261107.md` — M6 B5 v2 重切（Q28 上游化）静态备料报告 — 2026-11-07
-- `m6-b5-v2-20261102.md` — M6 B5 系列 v2 —— 公开 base `6628e7d4c6` 重切报告
-- `m6-b5-v2-parent-review-20261102.md` — 父会话复核：M6 B5 v2（4 枚，base `6628e7d4c6`）—— **暂不发**
-- `m6-b5-series-repack-20261031.md` — M6/B5 —— 按「0002 表驱动 + 0005 只做命名」重出可投序列
-- `m6-cover-trailer-20261031.md` — M6/B5 序列「邮件就绪」收尾（2026-10-31）
-- `m6-dsi-errmask0-20261031.md` — M6 第 5 步：DSI ERR_INT_MASK0 字段布局交叉定名（2026-10-31）
-- `m6-debian-candidate-boot-nousb-20261026.md` — M6 首次上机：Debian 目标根候选镜像 `fastboot boot` 后设备**全程无 USB**（未收口）
-- `m6-switch-root-breakpoint-resolved-20261026.md` — M6 / T19 断点已解：不是 switch_root 内部，是 Debian 根缺 `switch_root` symlink
 
 ## `nt36536`（9）
 

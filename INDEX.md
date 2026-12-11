@@ -15,7 +15,10 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-11（19:5x CST，**第七十九轮：H43 关 / H41 复核作废 / 抬基线台账机检化**；上一条 = 第七十八轮收口））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-12（06:2x CST，**M6 已取件复核 ⇒ ping 撤销**；上一条 = 第七十九轮收口））
+> **★ 2026-12-12 06:2x CST（M6 DSI-PHY v3 已取件，内容级可证）**：`msm-next` `ad98aa1f1119e3`（Dmitry committed **2026-12-06T11:50:28Z**，author = 我们 v3 件）
+> diff 与 `patches/upstream/m6-dsi-phy-v3-20261126/0001-*.patch` 逐字相同（同 hunk `@@ -1096,6 +1096,7 @@`、同 `writel(0xc0, …PLL_SYSTEM_MUXES)`）⇒ 台账 M6 `在飞`→`合入✅`；
+> **ping-06（原排 2026-12-12）撤销**（CALENDAR 行 `CANCELLED`）→ H16 的 7 封 ping 降为 **6 封**；本批零外发、未上机。判据 = `reports/m6-merged-check-20261212.md`（三条 `curl` 原始读数）。
 > **★ 2026-12-12 00:0x CST（平板 dev 工作站；一页 = `reports/tablet-dev-workstation-20261212.md`）**：主机 24:00 侧断电，`Median`/`PiliPlus`/`pi-hub` 的自主面迁平板。
 > ① 已装（回读值）：Flutter **3.50.2**（dart-sdk 按 arm64 重下，`flutter doctor` Linux toolchain ✓）、JDK **21.0.13.1**、Node **24.22.0**、pi **1.9.1**、pi-hub **0.28.0**（systemd user + `linger=yes`，`0.0.0.0:6768`，health 401）。
 > ② 模型走 **公网 USTC 直连**（`api.llm.ustc.edu.cn/v1`，provider `ustc-direct`，4 模型可见），不依赖主机 litellm；硬约束 = key 预算 3h/$30 + 12h/$70（12h 档部署时已用满，`reset_at` 00:00）。
