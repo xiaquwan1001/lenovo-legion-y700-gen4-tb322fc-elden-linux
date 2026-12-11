@@ -30,4 +30,4 @@ rc=0                      # 修前：7 键 BLOCKED、rc=1
 
 ## 连带
 - `out/mail-r74/SENT.md` §5 记的那条「门禁语义不一致」**已修**，那句「需要时用 `--override-reason`」不再必要。
-- aw88461 11 枚系列（H35）现在 `send-rate --check` rc=0；真正能不能发仍取决于用户批准 + `send-approval` 指纹一致 + preflight。
+- aw88461 11 枚系列（H35）**投前** `send-rate --check` rc=0（2026-12-11T03:58Z 已实发 11/11；**投后**同日重发复跑 rc=1 = 设计内拦截，不是回归）；重投仍取决于用户批准 + `send-approval` 指纹一致 + preflight。

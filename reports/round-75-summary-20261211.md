@@ -30,7 +30,7 @@
 - **结论：等价**，不出增量补丁；结果已回给 Marco（见 §0）。
 
 ## 4 自己动手的一处（L0）
-- `scripts/send-rate.py:check()` 日限层未按 `event_kind` 过滤 ⇒ r74 两封回信把 aw88461 系列 7 个键全占满，与 `.pi/AGENT-OPS.md` §7 ③「答复不受 ①② 限」矛盾。修 = 一行过滤 + 3 条自测（1 正 2 负）；`--check` 从 7 键 BLOCKED → 8 键 clear（rc=0）。
+- `scripts/send-rate.py:check()` 日限层未按 `event_kind` 过滤 ⇒ r74 两封回信把 aw88461 系列 7 个键全占满，与 `.pi/AGENT-OPS.md` §7 ③「答复不受 ①② 限」矛盾。修 = 一行过滤 + 3 条自测（1 正 2 负）；`--check` 从 7 键 BLOCKED → 8 键 clear（**投前** rc=0；2026-12-11T03:58Z 实发后同日重发复跑 rc=1 = 设计内拦截，复核已造阴性对照确认未放宽）。
 
 ## 5 人工门（本轮新增 / 仍开）
 - **H37（新）**：放行 `audioreach-topology` PR 的 push + 开 PR（件齐，只差点按钮；Dmitry 已要求，我们回信已声明会提）。

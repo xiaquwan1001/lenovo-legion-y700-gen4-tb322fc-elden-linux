@@ -46,10 +46,10 @@ lane_u() {
 		local m4="$PRD/repo/sm8750/SM8750-Lenovo-Y700-Gen4.m4"
 		need_file "$m4"
 		need_grep "$PRD/repo/CMakeLists.txt" 'SM8750-Lenovo-Y700-Gen4' "CMakeLists 的 TPLGS 有条目"
-		if git -C "$PRD/repo" diff --quiet -- CMakeLists.txt; then bad "CMakeLists 无改动（应加一行且只有一行）"; else
-			local n; n=$(git -C "$PRD/repo" diff -U0 -- CMakeLists.txt | grep -Ec '^\+[^+]')
-			[ "$n" -eq 1 ] && ok "CMakeLists 净增 1 行" || bad "CMakeLists 净增 $n 行（期望 1）"
-		fi
+		# 相对分支基点 993a17d 判净增 1 行：工作区未提交或已 commit 成树尖都算（2026-12-11 复核修复：
+		# 原写法比对 HEAD，PR 分支 commit 后必假红）
+		local n; n=$(git -C "$PRD/repo" diff --numstat 993a17d -- CMakeLists.txt | awk '{print $1}')
+		[ "${n:-0}" -eq 1 ] && ok "CMakeLists 相对 993a17d 净增 1 行" || bad "CMakeLists 净增 ${n:-0} 行（期望 1）"
 	else bad "缺 $PRD/repo（clone 未落盘）"; fi
 	if command -v git >/dev/null && [ -d "$PRD/repo" ]; then
 		local head; head=$(git -C "$PRD/repo" rev-parse --short HEAD 2>/dev/null)
