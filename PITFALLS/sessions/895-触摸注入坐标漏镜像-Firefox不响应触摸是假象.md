@@ -37,3 +37,11 @@ tap 后 `pointerdown/touchstart/mousedown/click/touchend` 全部 +1、`ptype=tou
 - **先标定再跑场景**：触摸/指针注入的第一条命令永远是标定——注入 3 个不同 native 点，用探针页/客户端日志读出真实落点，写进脚本 selftest。
 - **「截图 sha 不变」不是「输入没送到」的证据**：它只能说明「没有视觉变化」；要证实投递面必须看**客户端侧**的协议日志（`WAYLAND_DEBUG=1`）或 `libinput debug-events`。
 - **Transform/Scale 三件事一起算**：轴互换 + 镜像 + 缩放；只验一个中点会同时漏掉镜像与方向。
+
+**收口（2026-12-11 r78 lane B，`scripts/touch-calib.sh` + `reports/t127-e5-calibration-r78-20261211.md`）**
+
+- 实测法：`mobi.phosh.Phoc.DebugControl.TouchPoints=true` 让 phoc 把触点画在屏上 → `uinput-touch long-press X Y 4000` → `grim` 连拍 → 解 60×60 色块 bbox 中心 = 真实物理落点（不需人眼）。
+- 三点读数（逻辑 → 物理 bbox 中心）：(150,150)→(147.5,1750.5) / (450,160)→(159.5,1450.5) / (160,400)→(399.5,1738.5)。
+- 判定：**`t==270` 支是镜像错支**；两条分支合并为一条 `inject_x = mode_w − scale·ly, inject_y = scale·lx`（即旧 `t==90` 式）。残差 = 阳性 6.0/4.0/6.0 px vs 阴性（镜像写反）4343/3721/3819 px ⇒ **判别比 620×**。
+- 影响面：`scripts/device-ctl` 的 `touch_native()` 不再「猜」——非 Transform 270 直接报错；历史用 `device-ctl tap` 得出的落点结论（含 `#755`）按新式打折重算。
+- 残余：`uinput-touch` 默认 `VS_H=3042` vs 实帧 3040（2 px，含在 4–6 px 残差内）；触点圆渲染偏置 ~1–3 px；改显示配置必须重跑 `touch-calib.sh --run`。
