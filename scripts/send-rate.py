@@ -404,15 +404,21 @@ def check_pace(rows, addrs, series, now, window_days, cap, family_gap_days):
 
 
 def check_replies(rows, addrs, date, cap):
-    """答复只按**具体地址**计：同一地址同一 UTC 日最多 `cap` 封。返回 (已用数, 是否拦)。"""
+    """答复只按**具体地址**计：同一地址同一 UTC 日最多 `cap` 封。
+
+    返回 (当日最大已用数, **达上限的地址集合**)。
+    2026-12-11 修：此前返回 bool，调用点算 `blocked_all` 时漏了它 ⇒ 答复 cap 成死代码
+    （`reply_blocked` 赋值后从未参与判定，答复超限仍 rc=0）。见 PITFALLS #907。
+    """
     want = {a.lower() for a in addrs}
-    n = 0
+    used = {}
     for r in rows:
         if r["utc"][:10] != date or event_kind(r["series"]) != "reply":
             continue
-        if want & {a.lower() for a in r["addresses"]}:
-            n += 1
-    return n, (cap > 0 and n >= cap)
+        for a in want & {x.lower() for x in r["addresses"]}:
+            used[a] = used.get(a, 0) + 1
+    blocked = {a for a, n in used.items() if cap > 0 and n >= cap}
+    return (max(used.values()) if used else 0), blocked
 
 
 def record_override(repo, date, series, blocked, reason, keys=()):
@@ -581,13 +587,30 @@ def selftest():
     # 答复：不占人域/列表/系列族额度，只按地址限 3 封/天
     rep = [srow("2026-12-10T02:00:00Z", "mail-20261210", ["marco.giunta@outlook.it"]),
            srow("2026-12-10T03:00:00Z", "mail-20261210", ["marco.giunta@outlook.it"])]
-    want(check_replies(rep, ["marco.giunta@outlook.it"], "2026-12-10", 3) == (2, False),
+    want(check_replies(rep, ["marco.giunta@outlook.it"], "2026-12-10", 3) == (2, set()),
          "答复 2 封/天 ⇒ 仍可发（Marco 三封信可以当天逐封回）")
     rep3 = rep + [srow("2026-12-10T04:00:00Z", "mail-20261210", ["marco.giunta@outlook.it"])]
-    want(check_replies(rep3, ["marco.giunta@outlook.it"], "2026-12-10", 3) == (3, True),
+    want(check_replies(rep3, ["marco.giunta@outlook.it"], "2026-12-10", 3)
+         == (3, {"marco.giunta@outlook.it"}),
          "NEG：答复第 4 封/天同址 ⇒ 拦（防刷屏）")
-    want(check_replies(rep3, ["other@example.com"], "2026-12-10", 3) == (0, False),
+    want(check_replies(rep3, ["other@example.com"], "2026-12-10", 3) == (0, set()),
          "NEG：别的地址不计入（按地址而非按域）")
+    # 接线门（2026-12-11 修）：check_replies 的拦截必须真的进 blocked_all —— 否则 cap 是死代码。
+    # 用真实 CLI 跑（不复制公式），否则「改了公式但没接线」这种 bug 测不出来。
+    import subprocess as _sp
+    import sys as _sys
+    led2 = repo / "reply-ledger.tsv"
+    led2.write_text(LEDGER_HEADER + "".join(fmt_row(r) + "\n" for r in rep3), encoding="utf-8")
+    _r = _sp.run([_sys.executable, str(Path(__file__).resolve()), "--check",
+                  "--ledger", str(led2), "--series", "reply-demo-20261210",
+                  "--date", "2026-12-10", "--to", "marco.giunta@outlook.it"],
+                 capture_output=True, text=True)
+    want(_r.returncode != 0, "接线：答复达上限 ⇒ CLI rc≠0（cap 不是死代码）")
+    _r2 = _sp.run([_sys.executable, str(Path(__file__).resolve()), "--check",
+                   "--ledger", str(led2), "--series", "reply-demo-20261210",
+                   "--date", "2026-12-11", "--to", "marco.giunta@outlook.it"],
+                  capture_output=True, text=True)
+    want(_r2.returncode == 0, "NEG：次日同址答复 ⇒ 放行（UTC 日界）")
 
     # 日限层：答复行不占系列/人域键的日限（同日先回信 ⇒ 当天仍可发系列）
     DAY = ["linux-sound@vger.kernel.org", "broonie@kernel.org"]
@@ -743,13 +766,13 @@ def main():
         reply_used, reply_blocked = check_replies(rows, addrs, a.date, a.reply_cap)
         hit, blocked = {}, {}
     else:
-        reply_blocked = False
+        reply_blocked = set()
         hit, blocked = check(rows, keys, a.date, a.cap)
         if not a.no_pace:
             pace, window = check_pace(rows, addrs, series, now, a.pace_window_days,
                                       a.pace_cap, a.family_gap_days)
     pace_blocked = {v["key"] for v in pace}
-    blocked_all = set(blocked) | pace_blocked
+    blocked_all = set(blocked) | pace_blocked | set(reply_blocked)
     warns = [] if kind == "reply" else cooldown_warns(rows, keys, now, a.warn_hours)
     if warns and not a.json:
         for k, u, s in warns:
@@ -809,6 +832,7 @@ def main():
         if kind == "reply":
             print("❌ 拒发：按地址计今日答复额度已满（已 %d 封，上限 %d）" % (reply_used, a.reply_cap),
                   file=sys.stderr)
+            return 1   # 2026-12-11：此前这里没有 return ⇒ 拒发消息打完仍 rc=0（PITFALLS #907）
         elif a.override_reason is not None:
             reason = " ".join(a.override_reason.split())
             if len(reason) < OVERRIDE_MIN_REASON:
