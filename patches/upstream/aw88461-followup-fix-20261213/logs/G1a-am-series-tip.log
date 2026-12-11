@@ -1,0 +1,10 @@
+应用：ASoC: dt-bindings: awinic,aw88395: drop unneeded AW88461 constraints
+应用：ASoC: codecs: aw88461: fix the I2S enable bit and the I2SCTRL1 writes
+应用：ASoC: codecs: aw88461: support boards without RSTN and a default image
+应用：ASoC: codecs: aw88461: drop the FW_LOADER select
+应用：ASoC: codecs: aw88461: give the volume control a TLV and the usual name
+应用：ASoC: codecs: aw88461: use named delays and poll timeouts
+应用：ASoC: codecs: aw88461: simplify the profile loader
+应用：ASoC: codecs: aw88461: use dev_err_probe() in the probe path
+应用：ASoC: codecs: aw88461: keep the stop error paths uniform
+应用：ASoC: codecs: aw88461: name registers and masks consistently

@@ -1,0 +1,3 @@
+应用：ASoC: dt-bindings: awinic,aw88395: drop unneeded AW88461 constraints
+应用：ASoC: codecs: aw88461: fix the I2S enable bit and the I2SCTRL1 writes
+应用：ASoC: codecs: aw88461: support boards without RSTN and a default image

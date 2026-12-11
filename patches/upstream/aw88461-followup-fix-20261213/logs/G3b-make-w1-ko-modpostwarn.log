@@ -1,0 +1,22 @@
+make[1]: 进入目录“/tmp/aw88461-fu-gate-b”
+  MODPOST modules-only.symvers
+WARNING: vmlinux.o is missing.
+         Modules may not have dependencies or modversions.
+         You may get many unresolved symbol errors.
+         You can set KBUILD_MODPOST_WARN=1 to turn errors into warning
+         if you want to proceed at your own risk.
+WARNING: modpost: sound/soc/codecs/aw88461.ko: symbol 'i2c_register_driver' undefined!
+WARNING: modpost: sound/soc/codecs/aw88461.ko: symbol 'disable_work_sync' undefined!
+WARNING: modpost: sound/soc/codecs/aw88461.ko: symbol 'gpiod_set_value_cansleep' undefined!
+WARNING: modpost: sound/soc/codecs/aw88461.ko: symbol 'usleep_range_state' undefined!
+WARNING: modpost: sound/soc/codecs/aw88461.ko: symbol 'regmap_update_bits_base' undefined!
+WARNING: modpost: sound/soc/codecs/aw88461.ko: symbol '_dev_err' undefined!
+WARNING: modpost: sound/soc/codecs/aw88461.ko: symbol 'mutex_lock' undefined!
+WARNING: modpost: sound/soc/codecs/aw88461.ko: symbol 'mutex_unlock' undefined!
+WARNING: modpost: sound/soc/codecs/aw88461.ko: symbol 'snd_pcm_format_width' undefined!
+WARNING: modpost: sound/soc/codecs/aw88461.ko: symbol 'snd_pcm_format_physical_width' undefined!
+WARNING: modpost: suppressed 26 unresolved symbol warnings because there were too many)
+  CC [M]  sound/soc/codecs/aw88461.mod.o
+  CC [M]  .module-common.o
+  LD [M]  sound/soc/codecs/aw88461.ko
+make[1]: 离开目录“/tmp/aw88461-fu-gate-b”

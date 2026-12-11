@@ -1,0 +1,27 @@
+# aw88461-followup-fix-20261213 的 pre-image 基线。
+# 本件 = follow-up：叠在 2026-12-11T03:58:26Z 已投出的 11 枚（cover + 0001–0010）**全部应用之后**的树尖。
+# 因此 pre-image 既不是 mainline tag，也不是「01/10+02/10 已应用」处（那是替换件的基线）。
+#   tree_ref = broonie/sound for-7.5 + 2f1e8c7f7cd3 + e316e097ee60（= v3 合入）+ 0001..0010
+#   本地代理件 = ~/elden-cache/src/sound-for-7.5 的 commit f8943fa8851c（v3 已应用），
+#                再 git am aw88461-followup-20261210/000{1..9}-*.patch 与 0010-*.patch
+#                得到 series tip = c474efcd2523（2026-12-11 实跑，am rc=0）
+# 复现命令（2026-12-11 实跑；正向 am 见 logs/G1b-am-forward-11.log）：
+#   git worktree add --detach /tmp/x f8943fa8851c
+#   git -C /tmp/x am patches/upstream/aw88461-followup-20261210/000[1-9]-*.patch \
+#                     patches/upstream/aw88461-followup-20261210/0010-*.patch
+#   git -C /tmp/x am patches/upstream/aw88461-followup-fix-20261213/0001-*.patch
+# 种子件 sha256（判「已投的 10 枚没被改」，2026-12-11 现算）：
+#   7b6b338d3c11b32c25b9d17476a1d1721c7dd1ccf4a4b0366673b173ca7a993e  followup-0001
+#   6510fa66932589d9f21a288b93d48ce206119a4489c7be29fc7195164f457101  followup-0002
+#   b6383fbfc123f32700fc1620345386420e0d530a07c16e9ec94e59ef04859eb7  followup-0003
+#   3b54edeae0d4de11dff99a2c07b315b91afd21f90a0169170c4c3cece6e7a5d0  followup-0004
+#   c12c75bfe1d332b61da40f4c0666edcc4a8147cece45c089dbca9bc89ca03dcd  followup-0005
+#   2df8ab396fc84af828de0cd75f9417303e22bf5db34ab7ca5556f96796c54c3b  followup-0006
+#   cc1c4493efae20a5dbf25ddb3ccfa3c57cefd85b8a64cc1cdfeb2f1db5ff3fee  followup-0007
+#   600d20b0e1bd53ff1de458539e6e83d23aba8fe0ed949b5e2503aec88ddfe977  followup-0008
+#   6472852a5f33008db75e60fb910132c5c3cf683f08b2ef29538b083c1a389c8a  followup-0009
+#   f45060486f01bd34b883d5fb68f161f8e25690b843a1d5b4aedf7aba74b955e0  followup-0010
+# 本件应用后的树与「替换路径」（01+02+v2+04..10 逐处解冲突）**逐字节相同**（整树 tree object 相等，
+# 读数见 README §4 与 logs/EQ-*.log）。
+# 说明：本件只改 sound/soc/codecs/aw88461.c 一个文件；binding 与 Kconfig 不在本件内。
+sound/soc/codecs/aw88461.c	broonie/sound@for-7.5+2f1e8c7f7cd3+e316e097ee60+0001..0010	989f43b26e5629eb57f136fd9e7606cc0df7edbf

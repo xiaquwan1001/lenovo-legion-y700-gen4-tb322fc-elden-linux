@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1433
+- 报告总数：1434
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -38,6 +38,7 @@
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `t84` | 10 | `t84-guido-r59-fork-corrupt-20261208.md` |
 | `wcn7861` | 10 | `wcn7861-krzysztof-thread-r70-20261209.md` |
+| `aw88461` | 9 | `aw88461-trigger-r75-20261211.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camera` | 9 | `camera-frame-r76-20261211.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
@@ -48,7 +49,6 @@
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
-| `aw88461` | 8 | `aw88461-trigger-r75-20261211.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `send` | 8 | `send-rate-reply-semantics-20261211.md` |
@@ -1150,6 +1150,18 @@
 - `wcn7861-v2-20261205.md` — WCN7861 Bluetooth v2 备料（第十七轮 lane b，2026-12-05）
 - `wcn7861-bt-binding-device-20261204.md` — wcn7861-bt binding：机械门 + 零写盘上机 + 邮件草稿（第十四轮 lane g）
 
+## `aw88461`（9）
+
+- `aw88461-trigger-r75-20261211.md` — aw88461 trigger 拆分对表 + 本板播放回归（第七十五轮 lane T，2026-12-11）
+- `aw88461-v2-followup-prep-20261211.md` — aw88461 v2 → follow-up 备料（B23 第二段）—— 2026-12-11
+- `aw88461-v2-prep-20261211.md` — aw88461 v2 备料（B23 lane）—— 2026-12-11
+- `aw88461-followup-review-r72-20261210.md` — aw88461 followup 系列 — 独立复核（r72，read-only）
+- `aw88461-marco-reply-r74-20261210.md` — aw88461 / Marco Giunta —— 回信文风审计 + 两枚驱动增量（r74，2026-12-10）
+- `aw88461-marco-triage-r72-20261210.md` — aw88461 —— Marco Giunta 三封评审的判读与增量补丁（r72，2026-12-10）
+- `aw88461-replies-sent-r73-20261210.md` — aw88461 三封回信已实发（r73，2026-12-10）
+- `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
+- `aw88461-upstream-prep-20261201.md` — aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
+
 ## `b5`（9）
 
 - `b5-apss-wdt-static-review-20261126.md` — B5 APSS Watchdog 备料静态复核（2026-11-26）
@@ -1269,17 +1281,6 @@
 - `voice-models-ondevice-20261130.md` — 语音模型按设备实测换件：终稿 small-q8_0（快 2.1×）、partial base-q8_0（单次 0.6 s）（2026-11-30）
 - `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
 - `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
-
-## `aw88461`（8）
-
-- `aw88461-trigger-r75-20261211.md` — aw88461 trigger 拆分对表 + 本板播放回归（第七十五轮 lane T，2026-12-11）
-- `aw88461-v2-prep-20261211.md` — aw88461 v2 备料（B23 lane）—— 2026-12-11
-- `aw88461-followup-review-r72-20261210.md` — aw88461 followup 系列 — 独立复核（r72，read-only）
-- `aw88461-marco-reply-r74-20261210.md` — aw88461 / Marco Giunta —— 回信文风审计 + 两枚驱动增量（r74，2026-12-10）
-- `aw88461-marco-triage-r72-20261210.md` — aw88461 —— Marco Giunta 三封评审的判读与增量补丁（r72，2026-12-10）
-- `aw88461-replies-sent-r73-20261210.md` — aw88461 三封回信已实发（r73，2026-12-10）
-- `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
-- `aw88461-upstream-prep-20261201.md` — aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
 
 ## `m4`（8）
 

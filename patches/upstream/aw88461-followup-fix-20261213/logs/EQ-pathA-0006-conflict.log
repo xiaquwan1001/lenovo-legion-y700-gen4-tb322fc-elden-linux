@@ -1,0 +1,13 @@
+应用：ASoC: codecs: aw88461: use named delays and poll timeouts
+使用索引来重建一个（三路合并的）基础目录树...
+M	sound/soc/codecs/aw88461.c
+回落到在基础版本上打补丁并进行三路合并...
+自动合并 sound/soc/codecs/aw88461.c
+冲突（内容）：合并冲突于 sound/soc/codecs/aw88461.c
+error: 无法合并变更。
+hint: 用 'git am --show-current-patch=diff' 命令查看失败的补丁
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: 若要复原至原始分支并停止补丁操作，执行 "git am --abort"。
+hint: Disable this message with "git config set advice.mergeConflict false"
+打补丁失败于 0001 ASoC: codecs: aw88461: use named delays and poll timeouts
