@@ -87,5 +87,6 @@
 
 | H35（11 枚系列实发） | 2026-12-11 | **已完成（用户「h35可发」）**：`SEND.sh --yes` 11/11 `Result: 250`，投前 preflight OK / send-rate 8 键 clear；0011/0012 留 `deferred/`（同族 ≥2 天，最早 12-13） |
 | H37（audioreach-topology PR） | 2026-12-11 | **已完成（用户「h37可发」）**：#99 OPEN，正文与 `PR-BODY.md` 逐字相等，重建 18236 B / `c6fffdbc…73eb42`；读数 `reports/audioreach-tplg-pr99-20261211.md` |
+| **H38** | 2026-12-11 | **待用户手指验收（3 分钟）**：T120 展开态拖拽修复已上机（phosh `0.59.0-1+b1+elden7`，`/usr/libexec/phosh` sha `573e57e1…`，会话健康机检见 `reports/t120-deploy-r76-20261211.md`）。**做法**：插有线鼠标（短边口）→ 解锁进桌面 → 确认无运行活动（展开态/overview）→ 按住顶部 home bar/把手**向下拖 2 次**，每次都应把抽屉/overview 收起（修前 `drag_mode=NONE` 完全无响应）；顺带确认折叠态从底栏上拖展开仍正常（无回归面）。**两条都过 ⇒ 回一句「h38过」；不过 ⇒ 回「h38不过」**，由代理执行回滚：`ssh root@192.168.7.1 'dpkg -i --force-downgrade /tmp/回滚件'`（elden6 两枚在主机 `out/phosh-abi21-r76/`，推 `/tmp` 后装）+ `systemctl restart greetd`，详见报告 §5 |
 
 > **编号复用提示**：上表 2026-12-09 的 `H31`（自动旋转）与 `H30`（#343 回 @agx）是**旧口径**；2026-12-10 起 H30=按电源键、H31=T116/T117、H32=倾转、H33=T114、H34=T115。查历史时按日期分辨。
