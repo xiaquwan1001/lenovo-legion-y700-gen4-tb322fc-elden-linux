@@ -89,13 +89,26 @@ Cc: alsa-devel@alsa-project.org, broonie@kernel.org, conor+dt@kernel.org,
 - `send-approval.sh --approve` 自跑频率/节奏门 = clear（列表 7 天 ≤2、同族 ≥2 天）
 - `send-preflight.sh`（`--series` + `--send-sh` + `--tree` + `--base`）= **OK**
 
-## 8. lore 回读（发后 ~3 min 未命中，待回填）
+## 8. lore 回读（2026-12-11T12:2xZ 已回填）
 
-站点 Anubis 间歇 403/404（与 r75 早间同一个现象；对已知在档 MID 也会失败）。回填命令：
+**11/11 在档**（`linux-sound`；本系列 Cc 不含 `alsa-devel`，那里查不到是预期）：
+
+| # | raw 字节 | # | raw 字节 |
+|---|---|---|---|
+| 0/10（cover，MID `-1`） | 7 556 B | 06/10（`-7`） | 11 169 B |
+| 01/10（`-2`） | 7 070 B | 07/10（`-8`） | 9 482 B |
+| 02/10（`-3`） | 9 401 B | 08/10（`-9`） | 7 403 B |
+| 03/10（`-4`） | 8 189 B | 09/10（`-10`） | 8 284 B |
+| 04/10（`-5`） | 6 142 B | 10/10（`-11`） | 17 864 B |
+| 05/10（`-6`） | 11 086 B | | |
+
+复核命令（逐枚，`-N` 为 MID 的 `…2233433-N-…`）：
 ```sh
-python3 scripts/mailctl.py lore linux-sound 20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn -o /tmp/r75-aw88461-lore
-python3 scripts/mailctl.py lore alsa-devel  20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn -o /tmp/r75-aw88461-lore-alsa
+for i in $(seq 1 11); do
+  python3 scripts/mailctl.py lore linux-sound 20261211035836.2233433-$i-xiaqinghuan@mail.ustc.edu.cn -o /tmp/r76all-$i
+done
 ```
+注：发后 ~10 min 内仍间歇 403/404（Anubis），12:2xZ 逐枚可取；`-10`/`-11` 首次 MISS、重查即命中。
 
 ## 9. 后续
 - `0011`/`0012` 仍在 `deferred/`：同族两版间隔 **≥2 天** ⇒ 最早 **2026-12-13** 单独一版（需重新 `--request`）。
