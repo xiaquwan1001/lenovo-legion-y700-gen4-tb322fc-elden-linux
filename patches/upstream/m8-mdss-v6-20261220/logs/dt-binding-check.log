@@ -1,0 +1,7 @@
+# dt_binding_check（2026-12-11 现跑，树 = ~/elden-cache/trees/active/m8-dtbc @ 24a19b953e2a3 + 三枚 am）
+# 目标 1：mdss-common.yaml（1/3 改 description）
+$ make -s dt_binding_check DT_SCHEMA_FILES=Documentation/devicetree/bindings/display/msm/mdss-common.yaml
+rc=0（无输出 = 通过）
+# 目标 2：qcom,sm8750-mdss.yaml（1/3 改 examples 的 resets 两项）
+$ make -s dt_binding_check DT_SCHEMA_FILES=Documentation/devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml
+rc=0（无输出 = 通过）

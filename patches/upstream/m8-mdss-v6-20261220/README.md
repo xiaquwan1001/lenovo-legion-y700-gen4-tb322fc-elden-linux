@@ -28,7 +28,7 @@
 | msg-style | 1/3 **GREEN**、2/3 **GREEN**、3/3 **RED**（`段落 4 > 3`，`logs/msg-style.log`） |
 | `git am` 重放 | 3/3 rc=0，tree `686de4bcbc10…` |
 | `SEND.sh`（dry-run） | **4 封**（cover + 3），Subject 前缀/SoB/cover 主题 + AI 披露/mailinfo 全过 |
-| `dt_binding_check` | **未跑**（SKIP，不冒充绿）：本版 yaml 只改 description 文本、schema 结构未动；12-20 发前补跑一次 |
+| `dt_binding_check` | **rc=0 ×2**（`mdss-common.yaml` 与 `qcom,sm8750-mdss.yaml` 各跑一次，树 = 24a19b953e2a3 + 三枚 am；`logs/dt-binding-check.log`） |
 
 **关于 3/3 的 msg-style RED**：它是 v5 已投件的原样重发（带三个 R-b），改 commit message 会让「已获
 Reviewed-by 的提交」变形，因此**不改**；SEND 时按 `send-preflight` 的 `--allow-verbose` 留痕，理由写这句。
@@ -44,5 +44,4 @@ Reviewed-by 的提交」变形，因此**不改**；SEND 时按 `send-preflight`
 ## 5 未做 / 边界
 
 - 未实发、未 `--request`（12-20 才做）。
-- 未跑 `dt_binding_check`（见 §3）。
 - 3/3 的 msg-style RED 属历史状态，已按口径记录不改。
