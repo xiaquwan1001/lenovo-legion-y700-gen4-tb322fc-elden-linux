@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1441
+- 报告总数：1442
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -264,6 +264,7 @@
 | `iio` | 1 | `iio-proxy-patches-20261128.md` |
 | `in` | 1 | `in-device-stale-commands-audit-20261129.md` |
 | `init` | 1 | `init-systemd-vs-openrc-20261011.md` |
+| `input` | 1 | `input-sim-feasibility-r77-20261211.md` |
 | `joonhoe` | 1 | `joonhoe-kim-contact-20261019.md` |
 | `kaanapali` | 1 | `kaanapali-tnoc-periphid-20261127.md` |
 | `kbd` | 1 | `kbd-grid-dedup-r45-20261207.md` |
@@ -2467,6 +2468,10 @@
 ## `init`（1）
 
 - `init-systemd-vs-openrc-20261011.md` — init/systemd vs OpenRC 调查 — 只读，2026-10-11
+
+## `input`（1）
+
+- `input-sim-feasibility-r77-20261211.md` — 把人工验收转成机械可判：输入源自造 + 取证面的成体系可行性（r77，2026-12-11）
 
 ## `joonhoe`（1）
 

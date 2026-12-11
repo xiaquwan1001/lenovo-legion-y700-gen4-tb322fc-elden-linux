@@ -231,3 +231,10 @@
 - 内核构建统一走 `kbuild()`（`scripts/env-build.sh`）：开编自动 `build-slot take`、结束（含失败）自动 `drop`，并行度用**授予值**。
 - 开关：`ELDEN_NO_SLOT=1` 关掉自动槽位（A/B 测量用）、`ELDEN_SLOT_STRICT=1` 改成「拿不到就不编」。
 - 非 kbuild 的构建才手动 `slots run`（预算口径 = 全局 `~/host-budget/BUDGETS.md`）；手动 `build-slot take/drop` 只留给非 kbuild 场景。
+
+### 8.7 `proj-audit` 通用检查基线的已知接受项（2026-12-11 收紧，附理由）
+
+- `shim-fat` = `scripts/ux-capture.sh` / `scripts/camera-frame-gate.sh`：两者都是**自带子命令的独立入口**（采样器 / 相机取帧门），
+  引用 `device-ctl` 是设计要求，不是该退化的薄封装。
+- `junk` = `patches*/droidloom-*/development.rs.orig`：**有意保留的证据件**（`RETIRED.md` 已写理由，勿删勿上机）。
+- 口径：新增项仍必红；理由变了就在 `--reset-check-baseline` 前改本节。

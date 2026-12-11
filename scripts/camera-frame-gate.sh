@@ -128,7 +128,7 @@ m --set-v4l2 '"$RDI":0[fmt:$SFMT]'
 m --set-v4l2 '"$RDI":1[fmt:$SFMT]'
 echo LINK_FMT_RC=0
 EOF
-	scp -q /tmp/cam-frame-setup.sh "$TAB:/tmp/cam-frame-setup.sh" \
+	timeout -k 5 30 scp -q /tmp/cam-frame-setup.sh "$TAB:/tmp/cam-frame-setup.sh" \
 		&& dev "bash /tmp/cam-frame-setup.sh" \
 		|| { echo "RESULT: FAIL (media-ctl 配链路失败)"; exit 1; }
 
@@ -166,7 +166,7 @@ sys.exit(1 if bad else 0)
 EOF
 	: > /tmp/cam-frame-check-judge.log
 	dev "sha256sum $FRAME_OUT" >>/tmp/cam-frame-check-judge.log 2>&1
-	scp -q /tmp/cam-frame-judge.py "$TAB:/tmp/cam-frame-judge.py" \
+	timeout -k 5 30 scp -q /tmp/cam-frame-judge.py "$TAB:/tmp/cam-frame-judge.py" \
 		&& dev "python3 /tmp/cam-frame-judge.py $FRAME_OUT $MIN_BYTES $MIN_NONZERO_RATIO $MIN_STDDEV" \
 			>>/tmp/cam-frame-check-judge.log 2>&1
 	cat /tmp/cam-frame-check-judge.log
