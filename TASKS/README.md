@@ -49,6 +49,9 @@
 - 拆分沿革与验收 = `.pi/plans/2026-11-26-TASKS拆分.md`；历史叙事继续下沉 `TASKS/sessions/`（本索引不承载过程）。
 
 ## 指针
+- 上游通信分诊（USTC 邮箱窗口逐封判定 + 回信草稿/已发读数）= `reports/mail-triage-20261211.md`；本轮实发两封回信的台账 = `out/mail-r74/SENT.md`。
+- S2 抬基线（7.4-rc6）的重放裁决与门读数 = `reports/lts-74-s2-20261210.md`；iris 0003 在 7.4 上的符号级等价判定 = `reports/iris-static-s274-20261211.md`。
+- S2 的视频硬解实证（硬解 vs 软解 90/90 全等）= `reports/iris-framemd5-s274-20261211.md`；相机只到 probe 级抽检（出图未验）= `reports/camera-s274-20261211.md`。
 - **只有人能做/能放行的事 = `TASKS/HUMAN.md`**（放行 / 真手指验收 / 等外部回复三类，做完的行移到底部「已完成」）。agent 可自主推进的项不进该文件。
 - （2026-12-02，会话进度核实）
 - 上一会话「会话里做了 vs 文档记载」三类偏差审计（含被杀子代理的产物是否落盘）：`reports/session-progress-audit-20261202.md`。

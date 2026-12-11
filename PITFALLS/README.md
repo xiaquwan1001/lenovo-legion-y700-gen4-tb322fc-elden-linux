@@ -711,3 +711,5 @@
 | 678 | **#896** `LOCALVERSION=` 与 `.config` 里的 `CONFIG_LOCALVERSION` **叠加**，UTS 变成 `…-suspend-debug-vk189-suspend-g…`；而 `deploy-modules.sh` 用 `make kernelrelease` 推导 UTS（不含该 env）⇒ 模块装进另一个目录 | [896](sessions/896-LOCALVERSION与CONFIG_LOCALVERSION叠加-UTS双写且模块目录错位.md) |
 | 679 | **#897** `build-boot.sh` 找不到 rootfs cpio 时**静默回退** 1 MB busybox initramfs（不含固件）⇒ 上机看到"无声卡/无传感器"，会误判成内核回归 | [897](sessions/897-build-boot回退slim-initramfs不含固件-上机看到无声卡是假阴性.md) |
 | 680 | **#898** `flash-b.sh --reboot` 先重启、后拍启动指纹 ⇒ `wait_reboot` 的换代判据恒假，白等满 180 s（现象 = 「reboot 已成功，命令还在跑」） | [898](sessions/898-flash-b先重启后拍指纹-换代判据恒假白等180s.md) |
+| 681 | **#899** 在外树 worktree 里裸跑 `make … qcom/<board>.dtb` ⇒ 触发 oldconfig 交互，`.config` 被写坏（`# CONFIG_ARCH_QCOM is not set`） | [899](sessions/899-裸make触发oldconfig写坏外树.config-ARCH_QCOM丢失.md) |
+| 682 | **#900** 上游 7.4 把 GPU 的 zap `firmware-name` 从 SoC dtsi 挪到**板级** ⇒ 板 DTS 没跟就 `gpu hw init failed: -2` + GMU OOB 死循环（看起来像 GMU 地址/基座问题） | [900](sessions/900-上游7.4把zap固件名挪到板级-没跟就GPU-hw-init-ENOENT加GMU-OOB超时.md) |

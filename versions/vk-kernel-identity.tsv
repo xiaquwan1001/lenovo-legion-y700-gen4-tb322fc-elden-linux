@@ -159,3 +159,6 @@ vk64	boot-elden-vk64.img	vk64	7.2.0-debug-vk64-gd02658e63cf6	1483a9c6c542	d02658
 (no-payload)	uefi-20261104R9-r1.img	-	(无内核载荷)						-	skip
 (no-payload)	uefi-ddrmarks-sysram-rd.img	-	(无内核载荷)						-	skip
 vk202	boot-elden-vk202.img	vk202	7.3.8-debug-vk189-suspend-gab2e0847dca6	a3ad8ff68ce0	ab2e0847dca6	missing		ab2e0847dca6	dirty	src_missing
+vk203	boot-elden-vk203.img	vk203	7.4.0-rc6-debug-vk189-suspend-g7a20e3cc02d3	11b85366fd70	7a20e3cc02d3	missing		7a20e3cc02d3	clean	src_missing
+vk204	boot-elden-vk204.img	vk204	7.4.0-rc6-debug-vk189-suspend-g9dbafbc01466	abbb16cdbeec	9dbafbc01466	missing		9dbafbc01466	clean	src_missing
+vk205	boot-elden-vk205.img	vk205	7.4.0-rc6-debug-vk189-suspend-g06781135fc2d	b4800190db16	06781135fc2d	missing		06781135fc2d	clean	src_missing

@@ -174,3 +174,12 @@ vk201	boot-elden-vk201.img	b479fc4471fd
 #   完整复现见 `patches/replay-20261210/README.md` + `reports/lts-738-s1-20261210.md` §1。
 #   注意：树若被删，`out/boot-elden-vk202.img`（unsiged sha 907599bb…）与 `backup/` 归档仍是唯一物证。
 vk202	boot-elden-vk202.img	ab2e0847dca6
+# ★2026-12-11（S2 抬基线到 7.4-rc6）：`vk203/vk204/vk205` 全部出自同一棵**仓库外** worktree
+#   `~/elden-cache/wt/lts-74`（分支 `lts-74` = tag `v7.4-base`(a2a317968) + `patches/replay-20261210-74/` 16 枚
+#   + 0017(GPU compatible)/0018(板级 zap firmware-name)）⇒ 与 vk202 同口径「暂不可核」。
+#   核 UTS 里的 sha 用 `git -C ~/elden-cache/wt/lts-74 log --oneline -1`；完整复现见
+#   `patches/replay-20261210-74/README.md` + `reports/lts-74-s2-20261210.md` §9。
+#   vk203（7.4 首件，GPU 未 probe）与 vk204（GPU hw init -2）是过渡件，物证仍留 `out/`；终态 = vk205。
+vk203	boot-elden-vk203.img	7a20e3cc02d3
+vk204	boot-elden-vk204.img	9dbafbc01466
+vk205	boot-elden-vk205.img	06781135fc2d

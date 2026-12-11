@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1417
+- 报告总数：1422
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -24,8 +24,8 @@
 | `device` | 21 | `device-net-dns-r63-20261208.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
+| `mail` | 20 | `mail-triage-20261211.md` |
 | `doc` | 19 | `doc-drift4-20261208.md` |
-| `mail` | 19 | `mail-style-audit-20261208.md` |
 | `phoc` | 18 | `phoc-p2-trixie-precheck-r72-20261210.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `bot` | 14 | `bot-review-class-c-r37-20261206.md` |
@@ -46,11 +46,11 @@
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
+| `camera` | 8 | `camera-s274-20261211.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `t83` | 8 | `t83-a-class-device-r60-20261208.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
-| `camera` | 7 | `camera-restore-20261121.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
 | `round` | 7 | `round-72-summary-20261210.md` |
 | `send` | 7 | `send-pace-gate-20261210.md` |
@@ -64,6 +64,7 @@
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
+| `iris` | 5 | `iris-framemd5-s274-20261211.md` |
 | `reorg` | 5 | `reorg-comm-monitor-20261208.md` |
 | `sensor` | 5 | `sensor-autorotate-r71-20261209.md` |
 | `session` | 5 | `session-abort-forensics-r72-20261210.md` |
@@ -112,7 +113,6 @@
 | `gmobile` | 3 | `gmobile-075-elden-deploy-20261129.md` |
 | `grub` | 3 | `grub-rehash-20261115.md` |
 | `hexagonrpcd` | 3 | `hexagonrpcd-heap-oob-20261127.md` |
-| `iris` | 3 | `iris-rc5-adaptation-20261130.md` |
 | `kexec` | 3 | `kexec-target-boots-20261024.md` |
 | `linux` | 3 | `linux-latest-alignment-route-20261129.md` |
 | `local` | 3 | `local-binding-audit-20261201.md` |
@@ -320,6 +320,7 @@
 | `rime` | 1 | `rime-completer-userdir-20261124.md` |
 | `round4` | 1 | `round4-verification-20261203.md` |
 | `round9` | 1 | `round9-verification-20261204.md` |
+| `s2` | 1 | `s2-74-device-20261211.md` |
 | `shellcheck` | 1 | `shellcheck-fix-20261120.md` |
 | `sm8250` | 1 | `sm8250-widgets-standalone-20261202.md` |
 | `sm8750` | 1 | `sm8750-eas-capacity-prep-20261202.md` |
@@ -911,6 +912,29 @@
 - `gunyah-vmm-first-attempt-20261024.md` — Gunyah VMM 第一步（2026-10-24 深夜）：用户态 harness 打通到 `VM_INIT`，RM 返回 **IRQ_INUSE(0x10)**
 - `gunyah-roadmap-20261021.md` — Gunyah 虚拟化线（拓展项）资产盘点 + 事实核查 + 分阶段规划
 
+## `mail`（20）
+
+- `mail-triage-20261211.md` — 邮件分诊 2026-12-11 — USTC 邮箱窗口 2026-12-10T00:00:00Z → 2026-12-11T01:50Z
+- `mail-style-audit-20261208.md` — 2026-12-01..12-08 已发出邮件风格回审
+- `mail-calendar-r38-20261206.md` — 发信日历 r38（2026-12-07 → 12-15）：机器可读真源 + 逐稿 rc + 冲突矩阵
+- `mail-comm-close-r29-20261206.md` — 通信收尾（第二十九轮 lane a，2026-12-06）—— 零外发
+- `mail-rate-rcpt-audit-20261206.md` — 邮件频率 + 收件人防重核查（第二十八轮 lane b）— 2026-12-06
+- `mail-round-20261206.md` — 上游发信轮（频率门上线后第一轮）—— 2026-12-06
+- `mail-round-20261206b.md` — 投递轮账 —— 2026-12-06 下午（第三十七轮 E lane）
+- `mail-target-review-20261206.md` — 邮件投递目标复核（2026-12-06，第二十八轮 lane c）—— 零外发、只读
+- `mail-bounce-audit-20261201.md` — 退信审计：aw88461 三版共 9 封退信，真因 = Cc 里的下游死地址（2026-12-01）
+- `mail-channel-hardening-20261201.md` — 邮件通道整改：alsa-devel 订阅状态核实 + 死地址黑名单机制化（2026-12-01）
+- `mail-sub-check-20261201.md` — 邮件列表订阅状态机判（#815 机制化）：列表台账 + `mail-sub-check.py` + 预检 G6（2026-12-01）
+- `mail-triage-20261201.md` — 邮件巡检报告 2026-12-01 — 重点找否定类回信
+- `mail-inbox-20261121.md` — 上游邮件收件核查（窗口 2026-11-15T00:00Z → 2026-11-21T02:00Z）
+- `mail-inbox-20261118.md` — 上游邮件收件核查（截止 2026-11-17 13:40 UTC / 11-17 21:40 CST）
+- `mail-draft-check-20261117.md` — 投递前静态核对工具 `scripts/mail-draft-check.py` + 一处真缺陷修复（2026-11-17 早）
+- `mail-send-20261114-mdss-v5.md` — M8 mdss v5 + 回 sashiko/Konrad（2026-11-14，**已发送**）
+- `mail-status-20261111.md` — 上游邮件投递状态查询（2026-11-11）
+- `mail-cleanup-20261102.md` — 邮件本地资产清理（2026-11-02）
+- `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
+- `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
+
 ## `doc`（19）
 
 - `doc-drift4-20261208.md` — 现态更正审计（批次 4 · lane C，2026-12-08，只读）
@@ -932,28 +956,6 @@
 - `doc-slim-20261102.md` — 文档精简 / 清理 / 修正审计（2026-11-02，只出报告，不改正文）
 - `doc-trim-20261102.md` — 文档精简执行报告（2026-11-02，搬家类 P2 + 剩余 P1 落地）
 - `doc-mail-audit-20261101.md` — 文档一致性审计 + 邮件分诊（2026-11-01，只读 lane）
-
-## `mail`（19）
-
-- `mail-style-audit-20261208.md` — 2026-12-01..12-08 已发出邮件风格回审
-- `mail-calendar-r38-20261206.md` — 发信日历 r38（2026-12-07 → 12-15）：机器可读真源 + 逐稿 rc + 冲突矩阵
-- `mail-comm-close-r29-20261206.md` — 通信收尾（第二十九轮 lane a，2026-12-06）—— 零外发
-- `mail-rate-rcpt-audit-20261206.md` — 邮件频率 + 收件人防重核查（第二十八轮 lane b）— 2026-12-06
-- `mail-round-20261206.md` — 上游发信轮（频率门上线后第一轮）—— 2026-12-06
-- `mail-round-20261206b.md` — 投递轮账 —— 2026-12-06 下午（第三十七轮 E lane）
-- `mail-target-review-20261206.md` — 邮件投递目标复核（2026-12-06，第二十八轮 lane c）—— 零外发、只读
-- `mail-bounce-audit-20261201.md` — 退信审计：aw88461 三版共 9 封退信，真因 = Cc 里的下游死地址（2026-12-01）
-- `mail-channel-hardening-20261201.md` — 邮件通道整改：alsa-devel 订阅状态核实 + 死地址黑名单机制化（2026-12-01）
-- `mail-sub-check-20261201.md` — 邮件列表订阅状态机判（#815 机制化）：列表台账 + `mail-sub-check.py` + 预检 G6（2026-12-01）
-- `mail-triage-20261201.md` — 邮件巡检报告 2026-12-01 — 重点找否定类回信
-- `mail-inbox-20261121.md` — 上游邮件收件核查（窗口 2026-11-15T00:00Z → 2026-11-21T02:00Z）
-- `mail-inbox-20261118.md` — 上游邮件收件核查（截止 2026-11-17 13:40 UTC / 11-17 21:40 CST）
-- `mail-draft-check-20261117.md` — 投递前静态核对工具 `scripts/mail-draft-check.py` + 一处真缺陷修复（2026-11-17 早）
-- `mail-send-20261114-mdss-v5.md` — M8 mdss v5 + 回 sashiko/Konrad（2026-11-14，**已发送**）
-- `mail-status-20261111.md` — 上游邮件投递状态查询（2026-11-11）
-- `mail-cleanup-20261102.md` — 邮件本地资产清理（2026-11-02）
-- `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
-- `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
 ## `phoc`（18）
 
@@ -1240,6 +1242,17 @@
 - `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
 - `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
 
+## `camera`（8）
+
+- `camera-s274-20261211.md` — 相机 probe 抽检（7.4 / vk205，2026-12-11）
+- `camera-restore-20261121.md` — 相机栈恢复（stock trixie 回退后，2026-11-21 22:0x–22:1x）
+- `camera-snapshot-window-focus-20261019.md` — 相机 App（GNOME Snapshot 50）一直转圈：真根因 = 窗口拿不到焦点（2026-10-19）
+- `camera-app-portal-rootcause-20261018.md` — 相机 App（GNOME Snapshot 50）不出画面：根因 = Camera portal 缺后端（2026-10-18）
+- `camera-linux-vk127-20261018-agc-rootcause.md` — Linux 侧相机成像「黑帧」真根因 = AGC exposureTarget 不可达（2026-10-18 晚）
+- `camera-linux-vk127-20261018.md` — Linux 侧相机在 7.3 vk127 上出流成功 + 冷起无桌面（greetd 崩）修复（2026-10-18）
+- `camera-ae-helper-20261017.md` — 相机 AE 上游正解落地：libcamera sensor helper（s5kjns / gc08a8）
+- `camera-vk127-20261017.md` — 相机在 vk127（M1-7.3 重放线）上跑通 + 容器侧 camera provider 缺口
+
 ## `m4`（8）
 
 - `m4-camss-v2-20261031.md` — M4 camss v2（v2 0/2）— 撕 2/3、按 Loic 形状重构 3/3（存量修复，不含 SM8750 enable）
@@ -1283,16 +1296,6 @@
 - `wl2868c-v2-20261029.md` — wl2868c 驱动系列 v2 重生成（备料，不投递）— 2026-10-29
 - `wl2868c-20261028.md` — wl2868c binding（M4-1）重生成与 v2 投递 — 2026-10-28
 - `wl2868c-driver-20261028.md` — wl2868c 驱动本体：基线与上游可接受性 — 2026-10-28
-
-## `camera`（7）
-
-- `camera-restore-20261121.md` — 相机栈恢复（stock trixie 回退后，2026-11-21 22:0x–22:1x）
-- `camera-snapshot-window-focus-20261019.md` — 相机 App（GNOME Snapshot 50）一直转圈：真根因 = 窗口拿不到焦点（2026-10-19）
-- `camera-app-portal-rootcause-20261018.md` — 相机 App（GNOME Snapshot 50）不出画面：根因 = Camera portal 缺后端（2026-10-18）
-- `camera-linux-vk127-20261018-agc-rootcause.md` — Linux 侧相机成像「黑帧」真根因 = AGC exposureTarget 不可达（2026-10-18 晚）
-- `camera-linux-vk127-20261018.md` — Linux 侧相机在 7.3 vk127 上出流成功 + 冷起无桌面（greetd 崩）修复（2026-10-18）
-- `camera-ae-helper-20261017.md` — 相机 AE 上游正解落地：libcamera sensor helper（s5kjns / gc08a8）
-- `camera-vk127-20261017.md` — 相机在 vk127（M1-7.3 重放线）上跑通 + 容器侧 camera provider 缺口
 
 ## `kernel`（7）
 
@@ -1410,6 +1413,14 @@
 - `gpu-truth-20261129.md` — GPU 真值取证：sm8750 elden 在机（7.3.1 vk189 / a830 catalog）B1/B3/B4/B5/B6/B7 读数
 - `gpu-truth-external-20261129.md` — Adreno 830 chip id / speedbin 真值：外部 + 本地双路取证（主机 lane N，零设备）
 - `gpu-minfreq-ab-20261125.md` — GPU `min_freq` 525 → 160 MHz 的 A/B：**无收益**（2026-11-25 21:05，设备窗）
+
+## `iris`（5）
+
+- `iris-framemd5-s274-20261211.md` — lane f — iris framemd5 90/90（7.4 载荷 vk205）+ 相机 probe 抽检
+- `iris-static-s274-20261211.md` — iris 语义静态核查（7.4 / 0003）+ framemd5 备料 —— 第七十四轮 lane-d
+- `iris-rc5-adaptation-20261130.md` — iris 本机件重放到 v7.4-rc5 —— 改/删/等绝对值（2026-11-30，主机侧，无设备）
+- `iris-backport-1222157-20261127.md` — Q36 硬件解码打通 —— backport 上游 iris 系列 1222157（2026-11-27 晚，上机）
+- `iris-decode-static-20261127.md` — iris 硬件解码失败 —— 静态代码判读（Q36 / T25，2026-11-27）
 
 ## `reorg`（5）
 
@@ -1736,12 +1747,6 @@
 - `hexagonrpcd-heap-oob-20261127.md` — 堆/全局越界定位并修好（ASan）：`apps_std` 方法表**按索引 dispatch**，新增方法必须占对下标
 - `hexagonrpcd-overlay-hexagonfs-20261127.md` — hexagonrpcd 可写 overlay：整理成上游 PR #31 并在 hexagonfs 层次上机复验
 - `hexagonrpcd-writable-overlay-20261127.md` — ★ 可写 overlay 落地：DSP 的 registry 写入**真落盘**（+ 传感器仍全绿）
-
-## `iris`（3）
-
-- `iris-rc5-adaptation-20261130.md` — iris 本机件重放到 v7.4-rc5 —— 改/删/等绝对值（2026-11-30，主机侧，无设备）
-- `iris-backport-1222157-20261127.md` — Q36 硬件解码打通 —— backport 上游 iris 系列 1222157（2026-11-27 晚，上机）
-- `iris-decode-static-20261127.md` — iris 硬件解码失败 —— 静态代码判读（Q36 / T25，2026-11-27）
 
 ## `kexec`（3）
 
@@ -2667,6 +2672,10 @@
 ## `round9`（1）
 
 - `round9-verification-20261204.md` — 第九轮独立复核 lane H（reviewer，非产出方）— A / B / E / F / G
+
+## `s2`（1）
+
+- `s2-74-device-20261211.md` — S2 上机读数（7.4-rc6 重贴）— vk203 → vk205
 
 ## `shellcheck`（1）
 

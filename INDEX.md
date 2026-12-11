@@ -15,7 +15,14 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-10（15:1x CST，第七十三轮收口：Mobian 7.3 + quilt 化备料、T114 上游成品包、通信闸门、T120 局部修））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-11（10:2x CST，第七十四轮收口：**内核基座 S2 抬到 7.4-rc6 并冷启进 boot_b（vk205）**、iris framemd5 90/90、两封上游回信实发、aw88461 系列申请单等批准））
+> **★ 2026-12-11 10:2x CST（第七十四轮；派单 = `.pi/plans/2026-12-11-第七十四轮/{PLAN.md,gate.sh}`，`gate.sh --all` = PASS=46 / FAIL=0）**：
+> ① **S2 抬基线完成**：内核 **7.4-rc6**（`v7.4-base` + 16 枚 + 0017/0018）**冷启写入 boot_b = vk205**，UTS `7.4.0-rc6-debug-vk189-suspend-g06781135fc2d`；四判据 + `renderD128`/`Adreno (TM) 830` + `device-regression --quick` 8P/0F/2S 全绿（账 = `reports/s2-74-device-20261211.md`）。
+> ② **两次上机各抓到一处「上游形状变更没跟」**：0017 = DT compatible 必须与 catalog 的 chip id 降级同号（否则 GPU 组件根本不建，`unsupported GPU` 判据假绿）；0018 = 7.4 把 zap `firmware-name` 挪到板级（否则 `gpu hw init failed: -2` + GMU OOB 死循环，看着像 GMU 地址问题——已用只换 dtb 的 A/B 证伪）。
+> ③ **iris**：framemd5 h264/hevc 各 **90/90** 与软解全等、capture 格式 4 项（ubwc 分支）；相机只到 probe（出图未验，缺一条可复跑取帧门）。
+> ④ **通信**：分诊 575 封窗口信 → 待回 3 封，**实发 2 封回信**（Marco 的 trigger 拆分答复、Dmitry 的 TPLG 撤回声明），均已在 lore 复核在档；**aw88461 系列 11 封只到申请单**（指纹 `36fff6f6…`，等用户一句批准），0011/0012 已移 `deferred/`。
+> ⑤ 新坑 = `PITFALLS #899`（外树裸 `make` 触发 oldconfig 写坏 `.config`）、`#900`（zap 固件名板级化）；顺手修 `scripts/reports-orphan-check.py` 语料重复计数的假孤儿 bug（selftest 15/15）。
+
 > **★ 2026-12-10 15:1x CST（第七十三轮；派单 = `.pi/plans/2026-12-10-第七十三轮/{PLAN.md,gate.sh}`，一页 = `reports/round-73-summary-20261210.md`；`gate.sh --all` = PASS=58 / FAIL=0 / SKIP=1）**：
 > ① **Mobian 上游动向定案**：per-device 分支已整体迁 **7.3**（4 个 SoC 到 7.3.8，12-06/07；7.2 线停 11-01/02），新设备 `milos` 走「新切 `mobian-<soc>-7.3` + `wip/<user>/7.3-<soc>` + draft MR `!65`」；**形态 = quilt + 4 层 fragment、`Source: linux-7.3-<soc>`、目标分支不含 `debian/`**；issue **#61 仍零回复 6 天**（`reports/mobian-upstream-survey-r73-20261210.md`）。
 > ② **两件备料做实**：树内 `wip/mobian-sm8750-7.3`（base `upstream/7.3.8` = `5c986616`，6 枚提交全重放 + 8 处冲突裁决，`183 files +40710 −655`）= `reports/mobian-7.3-rebase-preflight-r73-20261210.md`；`patches/distro/mobian-sm8750-7.3-20261210/`（`Source: linux-7.3-sm8750` + `config/sm8750.config` 660 行 + **11 枚 quilt patch**，硬判据 = 非 debian 路径 0 差异，L0 独立复跑）= `reports/mobian-7.3-quilt-pack-r73-20261210.md`。

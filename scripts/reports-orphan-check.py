@@ -93,6 +93,11 @@ def corpus_files(root, scale):
             continue
         if scale in ('top', 'all'):
             for name in sorted(os.listdir(d)):
+                # README.md 已在上面按「角度 README」收过一次；再收会把同一行算两遍，
+                # 而反作弊 4 的 purpose 去重是**按出现次数**计的 ⇒ 一条指针写 2 个报告名
+                # （2 名 × 2 次 = 4 > PURPOSE_DUP_MAX=3）会被整行作废，造出假孤儿。
+                if name == 'README.md':
+                    continue
                 p = os.path.join(d, name)
                 if os.path.isfile(p) and name.endswith('.md'):
                     out.append(p)
