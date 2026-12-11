@@ -74,7 +74,9 @@
    旧 `m8-mdss-v6-20261202/`（2 枚只改 message、未投）已 SUPERSEDED。
 3. **S3 清件**：判据已就绪（`scripts/baseline-cleanup-check.py`，见 §1.2），7.5 发布后跑
    `--upstream <7.5 树或 repo>@v7.5` ⇒ 期望 K1/K2 转「可删」；7.4 上三件都「须留」是正确读数（不是门坏）。
-4. 12-12 ping-06（M6 DSI-PHY）当日三步预演已备（`out/mail-r78/runbook-20261212.md`，必须 `--base v7.3.6`）。
+4. **12-12 ping-06 已预演**（`reports/ping06-preflight-r79-20261211.md`）：信封 sha `0d72963d…` 与 r78 预演一致；
+   `gate.sh` 因今天合法补记 M8 回信（send-log +1 行）D4 红 ⇒ 已 `--refresh-guard`（`346666a5…/75 → 919ff7ab…/76`），重跑 **rc=0**；
+   **runbook 步 3 已更正**：`--send-sh` 只接 SEND.sh 脚本，ping 类不跑 `send-preflight`（原命令 rc=2 usage）。
 
 ---
 

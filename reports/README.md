@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1454
+- 报告总数：1455
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -304,6 +304,7 @@
 | `phosh2005` | 1 | `phosh2005-review-reply-20261201.md` |
 | `piliplus` | 1 | `piliplus-5679-flutter350-regression-20261202.md` |
 | `ping` | 1 | `ping-candidates-r37-20261206.md` |
+| `ping06` | 1 | `ping06-preflight-r79-20261211.md` |
 | `pinyin` | 1 | `pinyin-lexicon-enrich-20261203.md` |
 | `pmic` | 1 | `pmic-pon-reset-reason-20261127.md` |
 | `pms` | 1 | `pms-0.59-build-20261130.md` |
@@ -2640,6 +2641,10 @@
 ## `ping`（1）
 
 - `ping-candidates-r37-20261206.md` — Research: 「我方最后发言且静默 ≥7 天」候选的 ping 三道核对（R3 只读，2026-12-06T14:35Z 基准）
+
+## `ping06`（1）
+
+- `ping06-preflight-r79-20261211.md` — 12-12 ping-06 预演（r79 追加，2026-12-11 20:1x CST）
 
 ## `pinyin`（1）
 

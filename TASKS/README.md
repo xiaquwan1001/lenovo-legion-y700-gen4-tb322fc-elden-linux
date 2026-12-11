@@ -65,3 +65,4 @@
 - **只有人能做/能放行的事 = `TASKS/HUMAN.md`**（放行 / 真手指验收 / 等外部回复三类，做完的行移到底部「已完成」）。agent 可自主推进的项不进该文件。
 - （2026-12-02，会话进度核实）
 - 上一会话「会话里做了 vs 文档记载」三类偏差审计（含被杀子代理的产物是否落盘）：`reports/session-progress-audit-20261202.md`。
+- 12-12 ping-06 的当日预演与 runbook 更正（`--send-sh` 只接 SEND.sh）、gate guard 刷新理由 = `reports/ping06-preflight-r79-20261211.md`。
