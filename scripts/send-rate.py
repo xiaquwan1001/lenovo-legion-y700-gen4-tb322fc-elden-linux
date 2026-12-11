@@ -340,9 +340,15 @@ def effective_keys(row):
 
 
 def check(rows, keys, date, cap):
+    """日限层：同一键（人域 / 列表 / 系列族）同一 UTC 日 ≤ `cap` 次。
+
+    只累计 `series` 类事件：`reply` 行按口径「答复不受日限」（见文件头注释与
+    `.pi/AGENT-OPS.md` §7 ③）——否则同日先回一封评审，当天就再也发不了系列
+    （2026-12-11 实测：两封回信把 aw88461 系列的 7 个键全占满）。
+    """
     hit = {}
     for r in rows:
-        if r["utc"][:10] != date:
+        if r["utc"][:10] != date or event_kind(r["series"]) != "series":
             continue
         for k in effective_keys(r):
             if k in keys:
@@ -582,6 +588,18 @@ def selftest():
          "NEG：答复第 4 封/天同址 ⇒ 拦（防刷屏）")
     want(check_replies(rep3, ["other@example.com"], "2026-12-10", 3) == (0, False),
          "NEG：别的地址不计入（按地址而非按域）")
+
+    # 日限层：答复行不占系列/人域键的日限（同日先回信 ⇒ 当天仍可发系列）
+    DAY = ["linux-sound@vger.kernel.org", "broonie@kernel.org"]
+    rep_row = srow("2026-12-11T02:11:45Z", "reply-aw88461-trigger-20261211", DAY)
+    daykeys = keys_for(DAY, "aw88461-followup-20261211")
+    _, blk_reply_only = check([rep_row], daykeys, "2026-12-11", 1)
+    want(not blk_reply_only, "日限层只算 series：仅有答复行 ⇒ 系列不被拦")
+    ser_row = srow("2026-12-11T03:00:00Z", "aw88461-followup-20261211", DAY)
+    _, blk_mixed = check([rep_row, ser_row], daykeys, "2026-12-11", 1)
+    want(bool(blk_mixed), "NEG：同日已有一个 series ⇒ 同键第二封仍拦（答复行不干扰拦截力）")
+    _, blk_ser_only = check([ser_row], daykeys, "2026-12-11", 1)
+    want(bool(blk_ser_only), "NEG：单有 series 行 ⇒ 拦（正样本不是靠 reply 跳过才绿的）")
     pace_rep, _ = check_pace(rep3, ["marco.giunta@outlook.it"], "mail-20261210", 
                              parse_utc("2026-12-10T05:00:00Z"), 1, 1, 2)
     want(not pace_rep, "答复不占节奏层额度（每天 1 次/窗口 1 次的极端参数下也不拦）")
