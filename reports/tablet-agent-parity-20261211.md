@@ -61,7 +61,28 @@
   「已到墙：k1, k4，1h56m 后重置」 ⇒ 此刻走通道 A 的大请求返回 502
   `upstream stream is None`（= 上游 422 budget_exceeded 后 fallback 链无 chunk）。**这不是配置缺陷，正是"冷却期"本身**。
 
-## 7. 宿主的已知不对称（不影响使用，记着别误判）
+## 7. MCP 与反向 SSH（2026-12-11 22:2x 补）
+
+### MCP（用户贴的截图告警：`spawn …node ENOENT`）
+
+- 根因 = `mcp.json` 从宿主整份 rsync 过来，里面是**宿主的绝对路径**：`/usr/bin/node`（平板无）、
+  `/home/xuqianhui/.local/share/pi-node/current/bin/node`（平板在 `xuqianhui1001` 下）、
+  `/home/xuqianhui/pi-plugins/*.mjs`、`PI_WECHAT_STATE`。
+- 修法：在平板把 mcp.json 里 `/home/xuqianhui/` → `/home/xuqianhui1001/`，两个 server 的 `command` 一律指
+  `<home>/.local/share/pi-node/v24.22.0/bin/node`（绝对路径，不靠 PATH，MCP 是 pi 自己 spawn 的）。
+- 另补 `~/.pi/agent/web-search.env`（宿主 526 B，后端 API key 的真源；`web-search.json` 两边都没有）。
+- 判据：`pi -p` 启动**无 MCP 警告**；模型自报 `wechat_send`=yes、`mcp__web_search__web_search`=yes、`auto_switch`=yes；
+  wechat 网关手测 JSON-RPC（initialize + tools/list）返回 3 个工具（`wechat_send`/`wechat_pull`/`wechat_status`）。
+- 仍缺一项：`brightdata` 后端的 key 在宿主 keyring（`secret-tool`）里，平板没有 → 该后端不可用，其余 6 个照常。
+
+### 反向 SSH（平板 → PC）
+
+- 实测本来就通（平板 `~/.ssh/id_rsa` 与宿主同一把、已登记；宿主 sshd 监听 `0.0.0.0:22`），只缺别名。
+- 已在平板 `~/.ssh/config` 追加：`Host pc` → `192.168.7.9`（USB-NCM），`Host pc-campus` → `114.214.195.61`（校园网），
+  均 `IdentityFile ~/.ssh/id_rsa` + `ServerAliveInterval 30`。
+- 判据：平板 `ssh pc` → 返回宿主 `hostname`/`whoami`（实测通过）。
+
+## 8. 宿主的已知不对称（不影响使用，记着别误判）
 
 - 宿主有 blue/green 双色 + `litellm-watchdog` + `campus-route-pin`/`pin-egress`；平板是单实例 + `Restart=always`。
 - 宿主 `~/litellm/tools/seed-ledger.py` 每次启动会探上游校准账本；平板同样跑（读数是同一批 key，账一致）。
