@@ -99,7 +99,7 @@
 > elden8 已上机（`daba3194…`，行为 = H41）；phoc 隔离门过（在役 `acfd3d9e` 不崩 / 旧件 `109518b4` 崩 / 候选不崩，`PITFALLS #904`）；
 > 验收机判化立项 = `TASKS/next/T127.md`（≈70% 动作面可下沉，缺件 `ds-probe`/`uhid-kbd`/`cursor-capture`）；`gate.sh --all` **PASS=22 / FAIL=0 / SKIP=0**，`check-doctor` FAIL=0 / WARN=18。
 > **📚 第七十八轮（2026-12-11 17:4x 派发）**：派单 = `.pi/plans/2026-12-11-第七十八轮/{PLAN.md,gate.sh}` ——
-> T127 D1 出件（`ds-probe`+`uhid-kbd`）/ E5 触屏标定修 `device-ctl`（`PITFALLS #895` 镜像支）/ aw88461 v2 替换件备料（台账 B23）/ D10 通信（12-12 ping-06 + bot 扫）/ 前摄取帧（gc08a8→csiphy4→csid1→vfe1_rdi0→`/dev/video3`）。
+> T127 D1 出件（`ds-probe`+`uhid-kbd`，读数 = `reports/t127-d1-tools-r78-20261211.md`）/ E5 触屏标定修 `device-ctl`（`PITFALLS #895` 镜像支）/ aw88461 v2 替换件备料（台账 B23）/ D10 通信（12-12 ping-06 + bot 扫）/ 前摄取帧（gc08a8→csiphy4→csid1→vfe1_rdi0→`/dev/video3`，读数 = `reports/camera-front-r78-20261211.md`）。
 
 > **★2026-12-05 第十五轮 → 第二十五轮（一天 11 轮）的逐轮叙事已逐字下沉**（原 `TASKS/NEXT.md` 20–84 行，零删改）→ `sessions/2026-12-05-§4-轮次叙事下沉.md`；抽段区间、sha 对与回滚见 `reports/doc-trim4-20261205.md`。本节只留开放项与指针。
 

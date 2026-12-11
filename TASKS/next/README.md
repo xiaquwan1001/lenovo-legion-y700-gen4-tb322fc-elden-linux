@@ -6,9 +6,10 @@
 
 | # | 一句话状态 | 文件 |
 |---|---|---|
-| **T127** | 🟡 2026-12-11 r77 立项（用户加单）：**验收机判化**——触屏/假键鼠自造 + 取证面；结论≈70% 动作面可下沉，缺件 = `ds-probe`/`uhid-kbd`/`cursor-capture`；5 条未解（含 `device-ctl` 两支互斥） | `TASKS/next/T127.md` |
+| **T127** | 🟡 2026-12-11 r78：**D2/D4 已收口**（E5 标定 620× 判据、`ux-capture` 换 `wlrctl pointer`）；**D1 已出件**（`ds-probe`/`uhid-kbd` 装设备，读数 `reports/t127-d1-tools-r78-20261211.md`）；余 = E3（停/起 `ydotoold` A/B，需授权）+ `cursor-capture` | `TASKS/next/T127.md` |
 | **T125** | ✅ 2026-12-11 r77 收口（用户 H40「验收通过」：鼠标拖抽屉可停中间态、短按仍开关、OSK 可拖收起、触屏零回归）；Esc 仍只出草案 | `TASKS/next/T125.md` |
-| **T126** | 🟡 2026-12-11 r77：指针/OSK 四件（U 采样器✅ / A 卡片滑清✅ / B OSK 下滑✅ / C 外接键盘收敛被 phoc 检测补丁阻塞）+ **elden8 已上机**（`daba3194…`）⇒ 待用户 **H41** 验收；phoc 隔离验证✅（候选 `a9ea1617…`，C 上机=H42） | `TASKS/next/T126.md` |
+| **T126** | ⛔ 2026-12-11 r78 **用户裁决停止下游改动**：A（鼠标上滑稳定关进程）**作废**（上游 hover ❌ 已覆盖）；B 保留在役不追改；C **不上机**（H42 取消）；余 = H41 三条验收；改判判据 = `reports/ux-upstream-vs-downstream-r78-20261211.md` | `TASKS/next/T126.md` |
+| **T128** | 🟡 2026-12-11 r78 新登记（**只分析不改**）：OSK 下滑收起后再点同一输入框/只摸视图又弹回 = 我们自己 T98+stevia activate 重显链（`src/pos-app.c:214`） | `TASKS/next/T128.md`（待建，判据在 `reports/ux-upstream-vs-downstream-r78-20261211.md` §1） |
 | **T55** | ✅ 2026-12-03 用户真机验收三条全过（Android ⌫/Enter、桌面 foot ⌫）；根因 = OSK 顺序码 174 → 已封账 2026-12-08 | `TASKS/next/T55.md` |
 | **T7** | ⏸ upstream-gated：v10 在飞（v11 仅 cover 备料）；12-10 仍静默且 `qcom.yaml` 未取件 ⇒ 发 ping | `TASKS/next/T7.md` |
 | **T44** | ✅ 2026-12-05 用户验收通过（真手指输入 / Android ⌫ / 应用切换正常） → 已封账 2026-12-08 | `TASKS/next/T44.md` |

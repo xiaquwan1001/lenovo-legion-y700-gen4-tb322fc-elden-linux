@@ -1,0 +1,40 @@
+To: Dmitry Baryshkov <lumag@kernel.org>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
+    Abhinav Kumar <abhinav.kumar@linux.dev>,
+    Jessica Zhang <jesszhan0024@gmail.com>,
+    Sean Paul <sean@poorly.run>,
+    Marijn Suijten <marijn.suijten@somainline.org>,
+    Jianfeng Liu <liujianfeng1994@gmail.com>,
+    dri-devel@lists.freedesktop.org,
+    freedreno@lists.freedesktop.org,
+    linux-arm-msm@vger.kernel.org,
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] drm/msm/dsi/phy: program PLL_SYSTEM_MUXES on the first PHY enable
+In-Reply-To: <20261126052049.1544229-1-xiaqinghuan@mail.ustc.edu.cn>
+
+Hi Dmitry,
+
+A ping on this one.  It carries your Reviewed-by and Cc: stable from
+Nov 27, but the code still is not in msm-next: dsi_phy_7nm.c there has
+two PLL_SYSTEM_MUXES mentions, so the driver still leaves the muxes alone
+on the first enable.
+
+The patch is a single hunk and, as far as I can tell, needs no rebase.
+
+Three questions:
+
+- Is anything still needed from me before this can be picked up?
+
+- Would it be better routed to msm-fixes rather than msm-next?  What it
+  avoids is visible during boot: until the second enable the PHY runs with
+  whatever mux setting it was left in.
+
+- If you think the mux programming belongs in set_mode() instead of the
+  first enable, say so and I will rework it.  I would rather move the code
+  than argue for where it sits now.
+
+(AI-assisted; I reviewed the patch, built it and exercised both PHY
+enable paths on the hardware.  The decision to post is mine.)
+
+Thanks,
+Qianhui

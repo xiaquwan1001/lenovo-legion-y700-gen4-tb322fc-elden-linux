@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1442
+- 报告总数：1449
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -20,7 +20,7 @@
 | `mobian` | 26 | `mobian-7.3-quilt-pack-r73-20261210.md` |
 | `limbus` | 25 | `limbus-g2-integrity-r69-20261209.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
-| `d10` | 22 | `d10-monitor-r72-20261210.md` |
+| `d10` | 23 | `d10-monitor-r78-20261211.md` |
 | `mail` | 22 | `mail-calendar-r76-20261211.md` |
 | `device` | 21 | `device-net-dns-r63-20261208.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
@@ -36,24 +36,24 @@
 | `stevia` | 12 | `stevia-candidate-only-r72-20261210.md` |
 | `comm` | 11 | `comm-lane-r67-20261209.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
+| `aw88461` | 10 | `aw88461-trigger-r75-20261211.md` |
+| `camera` | 10 | `camera-frame-r76-20261211.md` |
+| `round` | 10 | `round-75-summary-20261211.md` |
 | `t84` | 10 | `t84-guido-r59-fork-corrupt-20261208.md` |
 | `wcn7861` | 10 | `wcn7861-krzysztof-thread-r70-20261209.md` |
-| `aw88461` | 9 | `aw88461-trigger-r75-20261211.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
-| `camera` | 9 | `camera-frame-r76-20261211.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
 | `nt36536` | 9 | `nt36536-patch7-hotplug-20261202.md` |
-| `round` | 9 | `round-75-summary-20261211.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
+| `ux` | 9 | `ux-capture-harness-r77-20261211.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `send` | 8 | `send-rate-reply-semantics-20261211.md` |
 | `t83` | 8 | `t83-a-class-device-r60-20261208.md` |
-| `ux` | 8 | `ux-capture-harness-r77-20261211.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
@@ -178,6 +178,7 @@
 | `t105` | 2 | `t105-atl-p0-20261204.md` |
 | `t106` | 2 | `t106-mobian-ci-20261204.md` |
 | `t120` | 2 | `t120-deploy-r76-20261211.md` |
+| `t127` | 2 | `t127-d1-tools-r78-20261211.md` |
 | `t14` | 2 | `t14-s3s4s6-offline-verify-20261114.md` |
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
@@ -822,8 +823,9 @@
 - `q24-stageA-20261012.md` — Q24 阶段 A（安全采集）实测 + 设备挂死事件（2026-10-12）
 - `q24-repro-20261011.md` — Q24 复现 + RPMh 现场取证（2026-10-11）
 
-## `d10`（22）
+## `d10`（23）
 
+- `d10-monitor-r78-20261211.md` — D10 通信监视 r78（lane D，常设，只读 / 零外发）— 2026-12-11
 - `d10-monitor-r72-20261210.md` — D10 通信 lane r72（2026-12-10，UTC 12-09T22:35Z 采数）— 收信 / bot-review / 平台面三面读数
 - `d10-monitor-r73-20261210.md` — D10 通信闸门 lane e（第七十三轮，2026-12-10）— 收信分诊 / 12-11→12-21 逐日频门 / aw88461 齐备度
 - `d10-monitor-r74-20261210.md` — D10 通信闸门 lane（第七十四轮，2026-12-10）— 48 h 收信分诊 / Mobian·phosh 面 / 机器人评审复扫
@@ -1128,6 +1130,45 @@
 - `sensors-692-backport-test-20261126.md` — 工单 S2 — fastrpc SENSORS_PD 回移试验核（传感器 #692 根因假设检验）· 2026-11-26
 - `sensors-hexagonrpcd-20261126.md` — 工单 S：`hexagonrpcd -s` 开机即硬崩的根因分析与落地路线（2026-11-26）
 
+## `aw88461`（10）
+
+- `aw88461-trigger-r75-20261211.md` — aw88461 trigger 拆分对表 + 本板播放回归（第七十五轮 lane T，2026-12-11）
+- `aw88461-v2-0003-fix-r78-20261211.md` — aw88461 v2 替换件备料（r78 lane C，台账 B23）—— 2026-12-11
+- `aw88461-v2-followup-prep-20261211.md` — aw88461 v2 → follow-up 备料（B23 第二段）—— 2026-12-11
+- `aw88461-v2-prep-20261211.md` — aw88461 v2 备料（B23 lane）—— 2026-12-11
+- `aw88461-followup-review-r72-20261210.md` — aw88461 followup 系列 — 独立复核（r72，read-only）
+- `aw88461-marco-reply-r74-20261210.md` — aw88461 / Marco Giunta —— 回信文风审计 + 两枚驱动增量（r74，2026-12-10）
+- `aw88461-marco-triage-r72-20261210.md` — aw88461 —— Marco Giunta 三封评审的判读与增量补丁（r72，2026-12-10）
+- `aw88461-replies-sent-r73-20261210.md` — aw88461 三封回信已实发（r73，2026-12-10）
+- `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
+- `aw88461-upstream-prep-20261201.md` — aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
+
+## `camera`（10）
+
+- `camera-frame-r76-20261211.md` — 相机出图判据门（r76 lane C，2026-12-11）
+- `camera-front-r78-20261211.md` — 前摄取帧判据门（r78 lane E，2026-12-11）
+- `camera-s274-20261211.md` — 相机 probe 抽检（7.4 / vk205，2026-12-11）
+- `camera-restore-20261121.md` — 相机栈恢复（stock trixie 回退后，2026-11-21 22:0x–22:1x）
+- `camera-snapshot-window-focus-20261019.md` — 相机 App（GNOME Snapshot 50）一直转圈：真根因 = 窗口拿不到焦点（2026-10-19）
+- `camera-app-portal-rootcause-20261018.md` — 相机 App（GNOME Snapshot 50）不出画面：根因 = Camera portal 缺后端（2026-10-18）
+- `camera-linux-vk127-20261018-agc-rootcause.md` — Linux 侧相机成像「黑帧」真根因 = AGC exposureTarget 不可达（2026-10-18 晚）
+- `camera-linux-vk127-20261018.md` — Linux 侧相机在 7.3 vk127 上出流成功 + 冷起无桌面（greetd 崩）修复（2026-10-18）
+- `camera-ae-helper-20261017.md` — 相机 AE 上游正解落地：libcamera sensor helper（s5kjns / gc08a8）
+- `camera-vk127-20261017.md` — 相机在 vk127（M1-7.3 重放线）上跑通 + 容器侧 camera provider 缺口
+
+## `round`（10）
+
+- `round-75-summary-20261211.md` — 第七十五轮（2026-12-11）一页读数 — 两封来信的后续处置 + 一封新闭口 + 一条门禁缺陷
+- `round-76-summary-20261211.md` — 第七十六轮（2026-12-11 下午）一页读数 — 时序件 / T120 上机 / 相机取帧门 / 0003 self-NACK
+- `round-77-summary-20261211.md` — 第七十七轮（2026-12-11 15:0x–17:4x）一页读数 — UX 四件 / elden8 上机 / phoc 隔离门 / 验收机判化立项
+- `round-72-summary-20261210.md` — 第七十二轮一页读数（2026-12-10）
+- `round-73-summary-20261210.md` — 第七十三轮 一页读数（2026-12-10，6 lane + 1 补派，零外发）
+- `round-67-summary-20261209.md` — 第六十七轮一页（2026-12-09）—— P40 热点挂起 + 4 lane 收口
+- `round-68-summary-20261209.md` — 第六十八轮一页读数（2026-12-09）
+- `round-69-summary-20261209.md` — 第六十九轮一页读数（2026-12-09）
+- `round-70-summary-20261209.md` — 第七十轮一页读数（2026-12-09）
+- `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
+
 ## `t84`（10）
 
 - `t84-guido-r59-fork-corrupt-20261208.md` — t84 / phosh !2018：guido 二次评审的处置起点 + fork 仓损坏恢复（r59 lane 中断）
@@ -1154,18 +1195,6 @@
 - `wcn7861-v2-20261205.md` — WCN7861 Bluetooth v2 备料（第十七轮 lane b，2026-12-05）
 - `wcn7861-bt-binding-device-20261204.md` — wcn7861-bt binding：机械门 + 零写盘上机 + 邮件草稿（第十四轮 lane g）
 
-## `aw88461`（9）
-
-- `aw88461-trigger-r75-20261211.md` — aw88461 trigger 拆分对表 + 本板播放回归（第七十五轮 lane T，2026-12-11）
-- `aw88461-v2-followup-prep-20261211.md` — aw88461 v2 → follow-up 备料（B23 第二段）—— 2026-12-11
-- `aw88461-v2-prep-20261211.md` — aw88461 v2 备料（B23 lane）—— 2026-12-11
-- `aw88461-followup-review-r72-20261210.md` — aw88461 followup 系列 — 独立复核（r72，read-only）
-- `aw88461-marco-reply-r74-20261210.md` — aw88461 / Marco Giunta —— 回信文风审计 + 两枚驱动增量（r74，2026-12-10）
-- `aw88461-marco-triage-r72-20261210.md` — aw88461 —— Marco Giunta 三封评审的判读与增量补丁（r72，2026-12-10）
-- `aw88461-replies-sent-r73-20261210.md` — aw88461 三封回信已实发（r73，2026-12-10）
-- `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
-- `aw88461-upstream-prep-20261201.md` — aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
-
 ## `b5`（9）
 
 - `b5-apss-wdt-static-review-20261126.md` — B5 APSS Watchdog 备料静态复核（2026-11-26）
@@ -1177,18 +1206,6 @@
 - `b5-resoc-20261027.md` — B5 bonded-DSI 重构落地：第 1–3 步（行为中性，2026-10-27）
 - `b5-step4-master-from-cfg-20261027.md` — B5 第 4 步上机：master 改由 per-SoC cfg 决定（同值臂中性 + 判别臂否证「角色可自由换」）
 - `b5-dsi-resoc-20261013.md` — B5 — DSI 一族 per-SoC cfg 重构预研（与 Q28 合流）— 2026-10-13
-
-## `camera`（9）
-
-- `camera-frame-r76-20261211.md` — 相机出图判据门（r76 lane C，2026-12-11）
-- `camera-s274-20261211.md` — 相机 probe 抽检（7.4 / vk205，2026-12-11）
-- `camera-restore-20261121.md` — 相机栈恢复（stock trixie 回退后，2026-11-21 22:0x–22:1x）
-- `camera-snapshot-window-focus-20261019.md` — 相机 App（GNOME Snapshot 50）一直转圈：真根因 = 窗口拿不到焦点（2026-10-19）
-- `camera-app-portal-rootcause-20261018.md` — 相机 App（GNOME Snapshot 50）不出画面：根因 = Camera portal 缺后端（2026-10-18）
-- `camera-linux-vk127-20261018-agc-rootcause.md` — Linux 侧相机成像「黑帧」真根因 = AGC exposureTarget 不可达（2026-10-18 晚）
-- `camera-linux-vk127-20261018.md` — Linux 侧相机在 7.3 vk127 上出流成功 + 冷起无桌面（greetd 崩）修复（2026-10-18）
-- `camera-ae-helper-20261017.md` — 相机 AE 上游正解落地：libcamera sensor helper（s5kjns / gc08a8）
-- `camera-vk127-20261017.md` — 相机在 vk127（M1-7.3 重放线）上跑通 + 容器侧 camera provider 缺口
 
 ## `camss`（9）
 
@@ -1238,18 +1255,6 @@
 - `nt36536-ts-v4-bot-review-20261202.md` — nt36536-ts v3 发出后的机器人评审处置 → v4 备件（2026-12-02 13:0x CST）
 - `nt36536-vendor-dtb-20261202.md` — T86 lane B：vendor DTB/DTBO 里触屏节点的 reset / 供电取证（独立复核）
 
-## `round`（9）
-
-- `round-75-summary-20261211.md` — 第七十五轮（2026-12-11）一页读数 — 两封来信的后续处置 + 一封新闭口 + 一条门禁缺陷
-- `round-76-summary-20261211.md` — 第七十六轮（2026-12-11 下午）一页读数 — 时序件 / T120 上机 / 相机取帧门 / 0003 self-NACK
-- `round-72-summary-20261210.md` — 第七十二轮一页读数（2026-12-10）
-- `round-73-summary-20261210.md` — 第七十三轮 一页读数（2026-12-10，6 lane + 1 补派，零外发）
-- `round-67-summary-20261209.md` — 第六十七轮一页（2026-12-09）—— P40 热点挂起 + 4 lane 收口
-- `round-68-summary-20261209.md` — 第六十八轮一页读数（2026-12-09）
-- `round-69-summary-20261209.md` — 第六十九轮一页读数（2026-12-09）
-- `round-70-summary-20261209.md` — 第七十轮一页读数（2026-12-09）
-- `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
-
 ## `scripts`（9）
 
 - `scripts-ref-audit-20261127.md` — reports/scripts-ref-audit-20261127.md — `scripts/` 引用面收口（T14 / `arch-audit-20261127.md` A7）
@@ -1273,6 +1278,18 @@
 - `userland-auto-rotation-toggle-20261011.md` — 用户态新增：自动旋转开/关快速设置磁贴（2026-10-11）
 - `userland-dark-brightness-verify-20261011.md` — 桌面用户态收口：深色/主题（G1-26/27）与亮度滑块（G1-28）—— 上机复核（2026-10-11）
 - `userland-display-scale-refresh-20261011.md` — 用户态显示修正：刷新率固定 165 Hz + 非整数缩放显示 100%（2026-10-11）
+
+## `ux`（9）
+
+- `ux-capture-harness-r77-20261211.md` — 录屏式 UX 采样工具 `scripts/ux-capture.sh`（r77，2026-12-11）
+- `ux-extkbd-candidate-bar-r77-20261211.md` — 外接键盘 ⇒ 屏幕键盘收敛成只剩候选词一栏（第七十七轮 lane，2026-12-11）
+- `ux-osk-swipe-r77-20261211.md` — OSK 下滑收不起：docked 与鼠标两条链的定因（r78 lane，2026-12-11）
+- `ux-swipe-away-r77-20261211.md` — r77 / Bug A：概览里用鼠标上滑关闭卡片 ⇒ foot 卡在「半成品态」
+- `ux-upstream-vs-downstream-r78-20261211.md` — 鼠标关窗 / OSK 收回后再弹：上游已有 vs 我们下游引入（r78，2026-12-11，**只分析不改**）
+- `ux-device-forensics-r72-20261210.md` — UX 真机只读取证 · 第七十二轮 lane A（2026-12-10）
+- `ux-ime-line-r72-20261210.md` — 输入法/OSK 用户四条 —— 主机侧只读定因（第七十二轮 lane B，2026-12-10）
+- `ux-input-shell-r72-20261210.md` — 外接键鼠 / 壳层交互 — 主机侧只读定位（第七十二轮 lane C，2026-12-10）
+- `ux-shell-apps-r72-20261210.md` — r72 lane D — 壳层/应用层定因：bettbox 双图标 + 无文本选择手柄/浮动工具栏（2026-12-10）
 
 ## `voice`（9）
 
@@ -1329,17 +1346,6 @@
 - `t83-fwgen-acf-20261201.md` — T83-A #16：speaker ACF（awinic/y700-gen4-speakers.bin）解析 + 只留 REG 段自造件判定
 - `t83-fwgen-haptic-bdf-20261201.md` — T83 · A/G 类「真自造」两件：haptic 波形 + ath12k BDF 容器（2026-12-01，host 侧）
 - `t83-haptic-device-window-20261201.md` — T83 haptic 件的真实设备窗（2026-12-01）
-
-## `ux`（8）
-
-- `ux-capture-harness-r77-20261211.md` — 录屏式 UX 采样工具 `scripts/ux-capture.sh`（r77，2026-12-11）
-- `ux-extkbd-candidate-bar-r77-20261211.md` — 外接键盘 ⇒ 屏幕键盘收敛成只剩候选词一栏（第七十七轮 lane，2026-12-11）
-- `ux-osk-swipe-r77-20261211.md` — OSK 下滑收不起：docked 与鼠标两条链的定因（r78 lane，2026-12-11）
-- `ux-swipe-away-r77-20261211.md` — r77 / Bug A：概览里用鼠标上滑关闭卡片 ⇒ foot 卡在「半成品态」
-- `ux-device-forensics-r72-20261210.md` — UX 真机只读取证 · 第七十二轮 lane A（2026-12-10）
-- `ux-ime-line-r72-20261210.md` — 输入法/OSK 用户四条 —— 主机侧只读定因（第七十二轮 lane B，2026-12-10）
-- `ux-input-shell-r72-20261210.md` — 外接键鼠 / 壳层交互 — 主机侧只读定位（第七十二轮 lane C，2026-12-10）
-- `ux-shell-apps-r72-20261210.md` — r72 lane D — 壳层/应用层定因：bettbox 双图标 + 无文本选择手柄/浮动工具栏（2026-12-10）
 
 ## `wl2868c`（8）
 
@@ -2112,6 +2118,11 @@
 
 - `t120-deploy-r76-20261211.md` — t120-deploy r76 — T120 展开态拖拽修复（elden7）上机 + 机检（2026-12-11）
 - `t120-device-verify-r73-20261210.md` — T120 上机验收（r73）：phosh 0.59.0-1+b1+elden7 部署 + uinput 虚拟键鼠探针
+
+## `t127`（2）
+
+- `t127-d1-tools-r78-20261211.md` — T127 D1 出件：`ds-probe` + `uhid-kbd`（r78 lane A，L0 复核后补写）
+- `t127-e5-calibration-r78-20261211.md` — T127 D2 E5 触摸落点三点标定 + D4 指针源（r78 lane B，2026-12-11）
 
 ## `t14`（2）
 

@@ -419,3 +419,60 @@ m4-camss-series-20261029-v3	20261028093003.722745-9-xiaqinghuan@mail.ustc.edu.cn
 aw88461-v2-20261213	20261211035836.2233433-4-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:9	2026-12-11
 aw88461-v2-20261213	20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=asoc aw88461 fixes and cleanups on top of the applied series）	2026-12-11
 m4-camss-series-20261029-v3	20261028093003.722745-7-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-11
+aw88461-20261201-v3	179695510556.1881577.3724102046040951580@mail.ustc.edu.cn	a+b:contains:7	2026-12-11
+aw88461-20261201-v3	179695762304.3297925.17879816920864771428@mail.ustc.edu.cn	a+b:contains:7	2026-12-11
+aw88461-v2-20261213	179696410588.459718.3963701854686135588@mail.ustc.edu.cn	a+b:contains:7	2026-12-11
+linux-firmware-sm8750-tplg-20261208	179695511008.1882012.11441597054162834060@mail.ustc.edu.cn	a+b:contains:9	2026-12-11
+aw86927-v5-prep-20261207	20261130234745.1063224-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=asoc aw88461 add the awinic aw88461 speaker amplifier）	2026-12-11
+aw88461-20261201-v3	20261130234745.1063224-3-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-11
+aw88461-20261201-v3	20261130234745.1063224-2-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-11
+aw88461-20261201-v3	20261027132929.242158-5-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=input aw86927 handle the aw8693x play and boost register lay）	2026-12-11
+aw88461-20261201-v3	20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=asoc aw88461 fixes and cleanups on top of the applied series）	2026-12-11
+aw88461-followup-20261210	20261130152838.979263-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 3 词；lore=asoc codecs aw88461 add the awinic aw88461 speaker amplifier）	2026-12-11
+aw88461-followup-20261210	20261013102927.1141696-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=dt bindings usb snps dwc3 document usb psy name）	2026-12-11
+board-dts-conformance-20261201	20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=asoc aw88461 fixes and cleanups on top of the applied series）	2026-12-11
+board-dts-conformance-20261201	20261117052029.31900-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 6 词；lore=arm64 dts qcom sm8750 lenovo elden add lenovo legion y700 ge）	2026-12-11
+board-dts-single-20261113-sent-20261117	20261013102927.1141696-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=dt bindings usb snps dwc3 document usb psy name）	2026-12-11
+board-dts-single-20261113-sent-20261117	20261203150951.261099-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=drm panel skip enable after a failed prepare）	2026-12-11
+drm-panel-failed-state-20261203	20261117052029.31900-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=arm64 dts qcom sm8750 lenovo elden add lenovo legion y700 ge）	2026-12-11
+drm-panel-failed-state-20261203	20261204011210.2494057-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-11
+drm-panel-failed-state-v5-20261204	20261204040332.175830-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-11
+drm-panel-failed-state-v6-20261204	20261203150951.261099-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-11
+drm-panel-failed-state-v6-20261204	20261206140441.3420706-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=arm64 dts qcom sm8750 lenovo elden camera pmic inputs）	2026-12-11
+elden-dts-v10-delta-20261205	20261204011210.2494057-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=drm panel skip enable after a failed prepare）	2026-12-11
+elden-dts-v10-delta-20261205	20261204040332.175830-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=drm panel skip enable after a failed prepare）	2026-12-11
+elden-dts-v10-delta-20261205	20261117052112.32527-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=input aw86927 add aw86937 support and fix the aw8693x layout）	2026-12-11
+haptics-v3-20261118	20261027132929.242158-6-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-11
+haptics-v3-20261118	20261206140441.3420706-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=arm64 dts qcom sm8750 lenovo elden camera pmic inputs）	2026-12-11
+haptics-v3-20261118	20261013002124.332074-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=drm msm dpu add the missing gc block to the sm8750 dspp cata）	2026-12-11
+m2-2026-10-13	20261117052112.32527-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=input aw86927 add aw86937 support and fix the aw8693x layout）	2026-12-11
+m2-2026-10-13	20261106112811.963923-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 two type c connectors sharing one hs data bus）	2026-12-11
+m3-dwc3-v7-20261106	20261013002124.332074-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=drm msm dpu add the missing gc block to the sm8750 dspp cata）	2026-12-11
+m3-dwc3-v7-20261106	20261026123211.243224-1-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:9	2026-12-11
+m3-v4-20261026	20261106112811.963923-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 6 词；lore=usb dwc3 two type c connectors sharing one hs data bus）	2026-12-11
+m3-v4-20261026	20261028093003.722745-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss add sm8750 support）	2026-12-11
+m4-camss-series-20261029-v3	20261028034105.326535-2-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-11
+m6-dsi-phy-v3-20261126	179698392224.2395790.5366894991467762321@mail.ustc.edu.cn	c:取不到线程	2026-12-11
+m8-mdss-v5-20261114	20261028034105.326535-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss add sm8750 support）	2026-12-11
+m8-mdss-v5-20261114	20261202090933.3989092-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-11
+m8-mdss-v6-20261202	20261113155635.1677541-3-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-11
+m8-mdss-v6-20261202	20261113155635.1677541-4-xiaqinghuan@mail.ustc.edu.cn	a+b:contains:9	2026-12-11
+m8-mdss-v6-20261202	20261201103915.3503057-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=drm panel novatek nt36536 mode additions and lifecycle fixes）	2026-12-11
+novatek-nt36536-panel-v2-20261201	20261202090933.3989092-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=drm msm mdss reset all block resets described in dt）	2026-12-11
+novatek-nt36536-panel-v2-20261201	20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=input novatek nvt ts add transport ops abstraction）	2026-12-11
+nt36536-ts-20261201	20261201103915.3503057-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=drm panel novatek nt36536 mode additions and lifecycle fixes）	2026-12-11
+nt36536-ts-20261201	20261107032646.32363-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=arm64 dts qcom sm8750 mark the adsp fastrpc node as non secu）	2026-12-11
+phoc-im-keyboard-grab-2026-10-18	20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=input novatek nvt ts add transport ops abstraction）	2026-12-11
+sm8750-adsp-nonsecure-20261107	20261202061414.548247-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=input novatek nvt ts add transport ops abstraction）	2026-12-11
+sm8750-adsp-nonsecure-20261107	20261127113158.932414-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 4 词；lore=arm64 dts qcom sm8750 describe the tnoc amba periphid）	2026-12-11
+sm8750-tnoc-periphid-20261127	20261107032646.32363-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 4 词；lore=arm64 dts qcom sm8750 mark the adsp fastrpc node as non secu）	2026-12-11
+sm8750-tnoc-periphid-20261127	20261205015945.1695359-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=bluetooth qca add wcn7861 support）	2026-12-11
+wcn7861-bt-20261205	20261107032646.32363-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=arm64 dts qcom sm8750 mark the adsp fastrpc node as non secu）	2026-12-11
+wcn7861-bt-20261205	20261127113158.932414-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=arm64 dts qcom sm8750 describe the tnoc amba periphid）	2026-12-11
+wcn7861-bt-20261205	20261205050048.2994538-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-11
+wcn7861-bt-v2-20261205	20261205015945.1695359-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-11
+wcn7861-bt-v3-20261205	20261127113158.932414-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=arm64 dts qcom sm8750 describe the tnoc amba periphid）	2026-12-11
+wcn7861-bt-v3-20261205	20261205015945.1695359-1-xiaqinghuan@mail.ustc.edu.cn	a+b:equal	2026-12-11
+wcn7861-bt-v4-20261206	20261205050048.2994538-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=bluetooth qca add wcn7861 support）	2026-12-11
+wcn7861-bt-v4-20261206	20261028120442.99375-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=regulator dt bindings willsemi wl2868c add the wl2868c camer）	2026-12-11
+wl2868c-v12-20261117	20261207052222.211349-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 2 词；lore=bluetooth dt bindings qcom wcn7850 bt add wcn7861 fallback）	2026-12-11

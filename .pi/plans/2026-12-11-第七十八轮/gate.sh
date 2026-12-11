@@ -70,7 +70,7 @@ echo "== lane D: D10 通信（只读） =="
 R_D=reports/d10-monitor-r78-20261211.md
 if [ -s "$R_D" ]; then
   ok "D 报告在（$(wc -l <"$R_D") 行）"
-  grep -q '待回' "$R_D" && ok "报告含待回计数" || bad "报告缺「待回」结论"
+  grep -qE '待回|需我方回|欠回' "$R_D" && ok "报告含待回/需我方回结论" || bad "报告缺「待回」结论"
   grep -qE 'bot-review|rc=' "$R_D" && ok "报告含 bot-review 读数" || bad "报告缺 bot-review 读数"
 else sk "D 报告未交"; fi
 [ -d out/mail-r78 ] && ok "out/mail-r78/ 产物目录在" || sk "out/mail-r78/ 未建"

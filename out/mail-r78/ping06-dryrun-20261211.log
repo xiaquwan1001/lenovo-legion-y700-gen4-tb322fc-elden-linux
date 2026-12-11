@@ -1,0 +1,119 @@
+=== r78 lane D · 12-12 ping-06 预演（dry-run，零外发）2026-12-11T10:11Z 起现跑 ===
+环境：/home/xuqianhui/y700-elden，主机 UTC，IMAP/网络均通。
+注：投递开关字面一律写成 ⟨投递开关⟩（本 lane 全程只用 dry-run 形态）。
+
+--- [0] 台账指纹（只读；未执行 --refresh-guard：out/mail-20261209 不在本 lane 写权内）---
+$ sha256sum versions/send-log.tsv ; wc -l
+346666a529b089f186d7968e1294aee5735ca35d996fc3cba8c8c0ff069087d9  75 行
+$ cat out/mail-20261209/logs/ledger-guard.tsv
+346666a529b089f186d7968e1294aee5735ca35d996fc3cba8c8c0ff069087d9	75	2026-12-11T06:28Z（r67 显式 --refresh-guard）
+⇒ guard 与台账逐字相同 ⇒ 12-12 当天第 0 步「--refresh-guard」**可以跳过**（r77 06:28Z 已刷）。
+  只有当天又出现新记账（self-NACK 之后的新实发）才需要再刷。
+
+--- [1] 频门（判定日 2026-12-12，现跑）---
+$ python3 scripts/send-rate.py --check --date 2026-12-12 \
+    --to "lumag@kernel.org" \
+    --cc "Rob Clark <robin.clark@oss.qualcomm.com>,Abhinav Kumar <abhinav.kumar@linux.dev>,Jessica Zhang <jesszhan0024@gmail.com>,Sean Paul <sean@poorly.run>,Marijn Suijten <marijn.suijten@somainline.org>,Jianfeng Liu <liujianfeng1994@gmail.com>,dri-devel@lists.freedesktop.org,freedreno@lists.freedesktop.org,linux-arm-msm@vger.kernel.org,linux-kernel@vger.kernel.org" \
+    --series m6-dsi-phy-v3-20261126
+send-rate: 判定日 2026-12-12（UTC）· 类别 series · 上限 1 次/天 · 收件人 11 个 · 键 11 个
+  dri-devel@lists.freedesktop.org            clear
+  family:m6-dsi-phy                          clear
+  freedreno@lists.freedesktop.org            clear
+  gmail.com                                  clear
+  kernel.org                                 clear
+  linux-arm-msm@vger.kernel.org              clear
+  linux-kernel@vger.kernel.org               clear
+  linux.dev                                  clear
+  oss.qualcomm.com                           clear
+  poorly.run                                 clear
+  somainline.org                             clear
+rc=0
+
+as-of 复算（PITFALLS #902：--date 不移动节奏层）：
+$ python3 out/mail-r76/rate-matrix-r76.py
+out/mail-20261209/ping-06-m6-dsi-phy.txt	2026-12-12	series	cli_rc=0	asof_rc=0
+（其余行同表：0011+0012 12-13 双 1/1、wcn7861-bt-v5 12-15 cli=1/asof=0 时钟口径、elden-dts-v13 12-21 0/0）
+
+--- [2] 拆信封（草稿一个字节都不动；PITFALLS #901）---
+$ python3 out/mail-r76/build-envelope.py out/mail-20261209/ping-06-m6-dsi-phy.txt \
+    -o out/mail-r78/ping-06-envelope-20261212.txt
+envelope: out/mail-r78/ping-06-envelope-20261212.txt（40 行 / 1530 B）
+rc=0
+$ sha256sum out/mail-r78/ping-06-envelope-20261212.txt out/mail-r76/ping-06-envelope-20261212.txt
+0d72963d2a55365d65fe953c66faa867c84f37eccbbb624d13868ce0054dfa1e  out/mail-r78/…
+0d72963d2a55365d65fe953c66faa867c84f37eccbbb624d13868ce0054dfa1e  out/mail-r76/…
+⇒ 与 r76 产出的信封**逐字节相同** ⇒ 拆信件可复现、草稿未被改动。
+
+--- [3] 信封干跑（不带投递开关）---
+$ python3 ~/.local/bin/send-mail-ustc.py out/mail-r78/ping-06-envelope-20261212.txt
+From   : Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To     : Dmitry Baryshkov <lumag@kernel.org>
+Cc     : Rob Clark <…>, Abhinav Kumar <…>, Jessica Zhang <…>, Sean Paul <…>,
+         Marijn Suijten <…>, Jianfeng Liu <…>, dri-devel@…, freedreno@…,
+         linux-arm-msm@…, linux-kernel@…
+Subject: Re: [PATCH v3] drm/msm/dsi/phy: program PLL_SYSTEM_MUXES on the first PHY enable
+Message-ID: <179698392224.2395790.5366894991467762321@mail.ustc.edu.cn>   # 每次重生，只认真投那次
+In-Reply-To: <20261126052049.1544229-1-xiaqinghuan@mail.ustc.edu.cn>
+正文行数: 26 | 字节: 921
+非 ASCII 字符: 无（纯 ASCII ✅）
+收件人合计: 11 个
+[dry-run] 未发送。
+rc=0
+
+--- [4] send-preflight（dry-run：只跑门，不投递）---
+$ bash scripts/send-preflight.sh --series patches/upstream/m6-dsi-phy-v3-20261126 \
+    --send-sh patches/upstream/m6-dsi-phy-v3-20261126/SEND.sh \
+    --allow-verbose="ping 不带新 diff：v3 的补丁字节与 commit message 是 2026-11-26 已投出的冻结文本，G5 判的是那封旧文本"
+【首跑，不带 --base】baseline tree undeterminable: m6-dsi-phy-v3-20261126 无 BASELINE.tsv
+rc=2  ⇒ 红项 A：**该系列缺 BASELINE.tsv**，preflight 无法自解析基线 ⇒ 当日必须显式 `--base v7.3.6`
+        （或补 BASELINE.tsv；README §4 未记）。**这是本轮预演的新读数，r76 runbook 第 3 步没写这条。**
+
+【二跑，带 --base v7.3.6】
+G1 git apply --check（worktree trees/active/send-preflight-apply-v7.3.6）… [ok] applies clean on v7.3.6
+G2 patch-claim-check ……………………………………………………………… [ok] RESULT: PASS (rc 0)
+G3 checkpatch.pl --no-tree --strict …………………………………………… total: 0 errors, 4 warnings（4 条均为
+   `Unknown commit id`：基线树没有那 4 个 sha，不是补丁问题 ⇒ 只 ERROR 判红 ⇒ 绿）
+G4 mail-rcpt-check ……… 12 个收件人：OK=4 REJECTED=0 UNKNOWN=8
+   8 条 UNKNOWN 全为**探针侧**成因：本机出网 IP 36.59.241.49 被 zen.spamhaus.org 列（gabe.freedesktop.org /
+   smtp.subspace.kernel.org 回 554）+ 3 条 ConnectionRefused（smtp1.kernel.org、m.seeweb.it）+ ustc 503。
+   ⇒ 与 r76 G4「OK=5 REJECTED=0 UNKNOWN=7」同形，**不是收件人不可达**；判据看 REJECTED=0。
+G5 msg-style-check ………… VERDICT: RED（正文 30 行>20 / 最长 86 列 / 段落 7>3 / 产品名 Lenovo、Y700）
+   ⇒ 已按 --allow-verbose 降为 [warn]（理由：那是 2026-11-26 已投出的冻结文本，ping 不带新 diff）
+G6 mail-sub-check …………………………………………………………… [ok] 全 confirmed/not-needed
+G8 send-rate（**注意：preflight 内部不带 --date，判的是「今天」**）… [FAIL] 拒发：
+   3 个频率键在 2026-12-11 已用满（gmail.com / kernel.org / linux-kernel@vger.kernel.org，
+   全部来自 2026-12-11T03:58:26Z 的 aw88461-followup）
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+PREFLIGHT_FAIL … m6-dsi-phy-v3-20261126-20261211T101219Z
+rc=1
+
+⇒ **红项 B（判读）**：preflight 的 G8 用「当天」判定，12-12 的件在 12-11 跑必然红在 G8，属**日界口径**，
+   不是内容问题（同日 [1] 的 `--date 2026-12-12` 与 as-of 复算均 rc=0）。
+   当日正确姿势 = **过了 2026-12-12T00:00Z 再跑 preflight**（届时 12-11 的键不在「今天」窗内），
+   或接受 G8 红 + 以 [1]/as-of 作为 G8 的替代读数，并在 receipt 里写明口径。
+   ⚠ 这条与 PITFALLS #902 同源（`--date` 只动日限层），但 #902 说的是 send-rate CLI，
+     这里暴露的是 **preflight 根本没有 --date 透传** ⇒ 建议升格为 #905（本 lane 无 PITFALLS 写权，交 L0 裁）。
+
+★ 越界披露：preflight 把 receipt 硬写到 `reports/artifacts/send-preflight/<系列>-<UTC>.txt`
+   （路径硬编码，脚本无 override）。该文件与「out/mail-20261209 / versions/send-log.tsv / TASKS/ / INDEX.md」
+   都不冲突，但不在本 lane 白名单内 ⇒ **已立即移入** `out/mail-r78/send-preflight-m6-dsi-phy-v3-20261211T101219Z.txt`；
+   复核 `git status --porcelain reports/artifacts/send-preflight/` = 空（原路径零残留）。
+
+--- [5] 拆分门禁 out/mail-20261209/gate.sh（D1–D8，只读现跑）---
+$ bash out/mail-20261209/gate.sh
+-- D1 四份草稿齐全/非空/STATUS .............. ok
+-- D2 频率读数列 + 计划日互异 ................. ok（2026-12-09 12-11 12-12 12-14）
+-- D3 零外发证据 ............................... ok
+-- D4 台账只读不变性 ........................... ok（sha256 346666a529b0… / 75 行 = guard）
+      info: D4 的 stats 滑动窗口行已漂移（现近 7 天 34 键/24 事件 vs 快照 50 键/39 事件），D4 判据是
+      「台账 sha+行数」不看 stats ⇒ 不判红（2026-12-07 已修，见 PITFALLS 相关口径）
+-- D5 逐稿 --check 可复算 ...................... ok（4 份全 rc=0；4 条 WARN = 草稿 STATUS 日 ≠ CALENDAR 日）
+-- D6 冻结件不动 ............................... ok
+-- D7 负控 ..................................... ok（P3 面 @2026-12-09 → rc=1 拦；无关收件人 → rc=0 放）
+-- D8 MID 锚点有出处 ........................... ok（13 枚 MID 全部有出处）
+== gate rc=0 ==
+
+--- 结论 ---
+12-12 ping-06：内容面全绿（频门 0/0、信封 1530 B 逐字节可复现、干跑纯 ASCII 11 收件人、gate D1–D8 rc=0）；
+剩两条**当日要处理的程序性红项**：A 必须显式 `--base v7.3.6`（缺 BASELINE.tsv）；B preflight 的 G8 日界口径
+（过了 00:00Z 再跑，或按口径单列）。**本 lane 未投递、未记账、未改 out/mail-20261209。**
