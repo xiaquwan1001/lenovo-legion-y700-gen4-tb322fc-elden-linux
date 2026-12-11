@@ -14,3 +14,9 @@
 #   6510fa66932589d9f21a288b93d48ce206119a4489c7be29fc7195164f457101  followup-0002
 # 说明：v2 只改 sound/soc/codecs/aw88461.c 一个文件；binding 与 Kconfig 不在本件内。
 sound/soc/codecs/aw88461.c	broonie/sound@for-7.5+2f1e8c7f7cd3+e316e097ee60+0001+0002	45e0e6f83655b6faef32c6d400c62945e8cb1e8b
+# --- r78（2026-12-11）追加：目录改为两枚互斥可选（见 README §1），增量件 0002 的 pre-image 在下行。 ---
+# 0002（增量件）的 pre-image = base f8943fa8851c + 已投 0001..0010 十枚（git am 全 rc=0，series tip 9a5681531b0a）：
+#   git worktree add --detach /tmp/r78c-inc f8943fa8851c
+#   for i in 0001..0010: git -C /tmp/r78c-inc am patches/upstream/aw88461-followup-20261210/$i-*.patch
+#   git -C /tmp/r78c-inc apply --check patches/upstream/aw88461-v2-20261213/0002-*.patch   # rc=0
+sound/soc/codecs/aw88461.c	broonie/sound@for-7.5+2f1e8c7f7cd3+e316e097ee60+0001..0010	989f43b26e5629eb57f136fd9e7606cc0df7edbf

@@ -7,9 +7,9 @@ PASS=0; FAIL=0; SKIP=0
 ok()   { echo "  PASS  $*"; PASS=$((PASS+1)); }
 bad()  { echo "  FAIL  $*"; FAIL=$((FAIL+1)); }
 sk()   { echo "  SKIP  $*"; SKIP=$((SKIP+1)); }
-WANT=${1:---all}
+WANT=${1:---all}; LANE=${2:-}
 
-run_lane() { case "$WANT" in --all) return 0 ;; --lane) [ "${2:-}" = "$1" ] && return 0 || return 1 ;; esac; }
+run_lane() { case "$WANT" in --all) return 0 ;; --lane) [ "$LANE" = "$1" ] && return 0 || return 1 ;; *) return 0 ;; esac; }
 
 echo "=== r78 gate（$(date -Is)）==="
 
