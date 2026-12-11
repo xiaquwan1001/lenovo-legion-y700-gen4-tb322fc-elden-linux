@@ -66,8 +66,11 @@
 
 1. ~~M3-DTS 内容级复核~~ ✅ 已做（本轮）：三条提交都进了 `qcom-arm64-for-7.5-2`，台账已改 `合入✅`。
    **v13 结论 = 照投 12-21**（二次复核推翻「作废」：上游板文件无 `&iris`、blob 与 v13 pre-image 逐字节同）。
-2. **m8-mdss v7 件**：改 binding 里 `INT` 措辞（= 第二 MDSS core 域的 `DISP_CC_MDSS_CORE_INT2_BCR`，不是 interrupt controller）
-   + `devm_reset_control_array_get()` 合并成一行；排 **12-20**（当日唯一干净日，见分诊 §2）。
+2. ~~m8-mdss v7 件~~ ✅ 本轮已备料 = **`patches/upstream/m8-mdss-v6-20261220/`**（4 枚全集 = cover + 1/3..3/3）：
+   1/3 改 yaml 描述为 `second MDSS core reset (DISP_CC_MDSS_CORE_INT2_BCR)`；2/3 两行合一（84 列）+ 删安抚句；
+   3/3 与 v5 逐字节同（保留三个 R-b）。基线 v7.3-rc7、`git am` 3/3 rc=0（tree `686de4bcbc10…`）、
+   checkpatch 三枚 0E/0W/0C、msg-style 1/3+2/3 GREEN、`SEND.sh` dry-run **4 封**全过；**12-20 实发**。
+   旧 `m8-mdss-v6-20261202/`（2 枚只改 message、未投）已 SUPERSEDED。
 3. **S3 清件**：判据已就绪（`scripts/baseline-cleanup-check.py`，见 §1.2），7.5 发布后跑
    `--upstream <7.5 树或 repo>@v7.5` ⇒ 期望 K1/K2 转「可删」；7.4 上三件都「须留」是正确读数（不是门坏）。
 4. 12-12 ping-06（M6 DSI-PHY）当日三步预演已备（`out/mail-r78/runbook-20261212.md`，必须 `--base v7.3.6`）。
