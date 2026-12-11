@@ -14,7 +14,7 @@
 | **在役件减面** | phosh/phosh-common `0.59.0-1+b1+elden8` → **`+elden7`**；`/usr/libexec/phosh` = `573e57e1…`；`dpkg -V` 空；1×phoc+1×phosh；greetd active；hold 已补回 | 同上 §3 |
 | **邮件分诊** | 窗口 785 封；**新信 16**（>10:20Z）；人类新信 **2**（Konrad，`oss.qualcomm.com`）；**需回 1 线程 / 2 封**（m8-mdss v6 的 1/3、2/3）；bot 新 1（非我方） | `reports/mail-triage-20261211-d.md` |
 | **M8 回信已发** | `2026-12-11T11:32:27Z`（合并回两封；To = `konrad.dybcio@oss.qualcomm.com`，Cc 收窄到原线程三人 + arm-msm + dri-devel，理由 = 今日 devicetree/LKML 答复已达自定上限）；lore **dri-devel 5458 B / arm-msm 6209 B 两处命中**，正文 sha256 四处相同；`send-log.tsv` 已补记（否则明天频门少算 1 封） | `reports/m8-reply-r79-20261211.md`、`out/mail-r79/SENT.md` |
-| **上游事实更新（已升格）** | 内容级复核通过：板 DTS `ca0eb21c2777` + board binding `65f5541efa94` + ADSP non-secure `6b032524be16` **都在 Bjorn `qcom-arm64-for-7.5-2` 的历史里** ⇒ **M3-DTS = 合入✅（维护者树取件）**，**12-21 的 v13 整篇投作废**（只余 delta 待裁） | `reports/m3-dts-merged-check-r79-20261211.md` |
+| **上游事实更新（已升格）** | 内容级复核通过：板 DTS `ca0eb21c2777` + board binding `65f5541efa94` + ADSP non-secure `6b032524be16` **都在 Bjorn `qcom-arm64-for-7.5-2` 的历史里** ⇒ **M3-DTS = 合入✅（维护者树取件）**；**v13 仍照投 12-21**（初判「作废」当日复核推翻：上游板文件无 `&iris`，且 blob `73f4452…` = v13 pre-image 逐字节同 ⇒ 零 rebase） | `reports/m3-dts-merged-check-r79-20261211.md` §4、`PITFALLS #908` |
 | **频门修好** | `send-rate.py` 答复 3 封/天上限曾是**死代码**（拦截值没并进 `blocked_all` + 拒发分支缺 `return 1`）⇒ 已修，selftest **42 → 47 PASS / 0 FAIL**（新增走真实 CLI 的接线用例） | `PITFALLS #907` |
 | **抬基线（今日实做）** | `versions/kernel-local-ledger.tsv` 加 **§2b M 档桶 33 行**，覆盖 7.4 树上 **132 个 M 文件**（此前只登记 4 行、且**没有任何门调用该台账**）⇒ 新门 **doctor §63**，A/M 双覆盖 0 缺 | `scripts/doctor/63-local-ledger.sh`、`scripts/kernel-local-ledger.py` |
 | **门禁** | `check-doctor` **FAIL=0 / WARN=17**（收口前连跑 6 次全绿；§63 单跑 ≈0.14 s；`--staged-fast` FAIL=0） | 本节末命令 |
@@ -65,7 +65,7 @@
 ## 3 待办（下一会话从这里起）
 
 1. ~~M3-DTS 内容级复核~~ ✅ 已做（本轮）：三条提交都进了 `qcom-arm64-for-7.5-2`，台账已改 `合入✅`。
-   **余项 = 12-21 的 delta 裁定**：若 v13 与已合入内容无实质差异 ⇒ 取消该窗口（日历注释已标）。
+   **v13 结论 = 照投 12-21**（二次复核推翻「作废」：上游板文件无 `&iris`、blob 与 v13 pre-image 逐字节同）。
 2. **m8-mdss v7 件**：改 binding 里 `INT` 措辞（= 第二 MDSS core 域的 `DISP_CC_MDSS_CORE_INT2_BCR`，不是 interrupt controller）
    + `devm_reset_control_array_get()` 合并成一行；排 **12-20**（当日唯一干净日，见分诊 §2）。
 3. **S3 清件**：判据已就绪（`scripts/baseline-cleanup-check.py`，见 §1.2），7.5 发布后跑

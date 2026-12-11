@@ -9,8 +9,9 @@
 ## 0 结论
 
 **三条都已进 Bjorn 的 `qcom-arm64-for-7.5-2`（内容级可见）⇒ M3-DTS 阶段 = `合入✅`（维护者树取件）。**
-**连带影响：12-21 的 elden-dts v13 不能再按原计划整篇投** —— 板 DTS 与 binding 已在树里，整篇投就是重复投递；
-v13 若有价值，只能是「与已合入内容的 delta」，且需要重新裁定是否还有 delta。
+**连带影响（§4 已二次复核更正）：v13 照投 12-21** —— 我之前写的「整篇投作废」是错的：
+已合入的是**板文件骨架**（无 `&iris`），v13 正是 `&iris { status = "okay"; }` 这 4 行；且上游该文件 blob
+`73f4452f46120…` 与 v13 的 pre-image **逐字节相同** ⇒ 零 rebase 直接可投。
 
 ## 1 读数（可复跑）
 
@@ -43,3 +44,17 @@ git ls-remote --tags https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.
 - 未核 linux-next 是否已见（下一轮 `next-YYYYMMDD` 快照里 grep 三条 id 即可，属加强证据，不影响本次结论）。
 - 未核 arm-soc 是否已把该 pull 合入 `soc/arm64-qcom`（pull 已发，合入是 arm-soc 侧动作）。
   按 §7 口径，**维护者树取件即可记 `合入✅`**；要写「已进 mainline」还需等 next/主线。
+
+## 4 二次复核更正（同日，结论反转）
+
+初判「v13 整篇投作废」**错**。复核读数：
+
+| 项 | 读数 | 命令 |
+|---|---|---|
+| 上游 `sm8750-lenovo-elden.dts`（`h=qcom-arm64-for-7.5-2`） | 2749 B / 107 行；`grep -n 'iris\|gmu'` = **0 命中** | `curl …/plain/<path>?h=qcom-arm64-for-7.5-2` |
+| 该文件 blob | `73f4452f4612026b547cd3d4318510d15c5c397f` | `git hash-object /tmp/elden-upstream.dts` |
+| v13 的 pre-image（`BASELINE.tsv`） | `73f4452` | 同名文件 |
+| v13 内容 | `&iris { status = "okay"; };` +4 行 | `patches/upstream/elden-dts-v13-20261209/v13-0001-*.patch` |
+
+⇒ **pre-image 与上游现态逐字节一致 ⇒ v13 可直接投、无需 rebase；它不是重复投递**（上游树里 iris 仍 disabled）。
+成因与一般教训已成 `PITFALLS #908`：`合入✅` 只证明「这一代提交进树」，不证明「后续要加的东西也进了」。
