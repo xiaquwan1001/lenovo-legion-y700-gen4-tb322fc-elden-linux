@@ -21,7 +21,7 @@
 > （`src/cursor.c:1505` 缺 `handle_gestures_for_event_at()`，绝对路径 `:1534` 有）；`drag_mode`/`point_is_handle` 不是瓶颈。
 > ② **OSK 下滑收起（同轮第三条待查）** = stevia `pos-input-surface.c:2564` 的 `swipe_down` 写了 `"touch-only", TRUE`。
 > ③ **两枚补丁已上机**：`patches-userland/phoc-pointer-drag-20261211/`（相对运动喂手势 + 拖拽延后到移动 >4 px + 指针拖拽不发 touch cancel）
-> ⇒ `/usr/bin/phoc` = `acfd3d9e…`；`patches-userland/stevia-pointer-swipe-20261211/` ⇒ `/usr/bin/phosh-osk-stevia` = `781fa000…`；
+> ⇒ `/usr/bin/phoc` = `acfd3d9e…`；`patches-userland/stevia-pointer-swipe-20261211/` ⇒ `/usr/bin/phosh-osk-stevia` = `dd0e9ac3…`；
 > divert+hold 在位、`dpkg -V` 空、会话 1×phoc/1×phosh；**行为 = H40 待用户 3 分钟验收**（读数 `reports/t125-pointer-drag-r77-20261211.md`）。
 > ④ **两个发送窗口备料齐**：12-12 ping-06（`out/mail-r76/runbook-20261212.md`，D4 已刷到 75 行，频门 rc=0）、
 > 12-13 aw88461 follow-up（`out/mail-r77/runbook-20261213.md`，H39 已批，族名必须 `aw88461-followup-v2-20261213`）。

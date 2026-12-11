@@ -715,3 +715,4 @@
 | 682 | **#900** 上游 7.4 把 GPU 的 zap `firmware-name` 从 SoC dtsi 挪到**板级** ⇒ 板 DTS 没跟就 `gpu hw init failed: -2` + GMU OOB 死循环（看起来像 GMU 地址/基座问题） | [900](sessions/900-上游7.4把zap固件名挪到板级-没跟就GPU-hw-init-ENOENT加GMU-OOB超时.md) |
 | 683 | **#901** `out/mail-*/ping-*.txt` 草稿不能直接喂 `send-mail-ustc.py`（首个空行在元数据块里） | [901](sessions/901-ping草稿不能直接喂发信脚本-首空行在元数据块里.md) |
 | 684 | **#902** `send-rate.py --check --date D` 不移动节奏层（7 天窗 / 48h 间隔）⇒ 未来日判定会假绿或假红 | [902](sessions/902-send-rate-date不移动节奏层-未来日判定假绿假红.md) |
+| 685 | **#903** worktree 里躺着未部署的补丁时 `ninja` 增量重编会把它编进件（schema 缺键 ⇒ OSK 起不来） | [903](sessions/903-worktree带未部署补丁-ninja增量把特性编进件-schema缺键OSK起不来.md) |

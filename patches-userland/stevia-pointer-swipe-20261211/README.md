@@ -20,6 +20,6 @@ OSK 的「下滑收起」= `PosInputSurface` 的 `swipe_down`（`GtkGestureSwipe
 | 门 | 读数 |
 |---|---|
 | 编译 | `ninja -C _b-059-rebase` rc=0（既有 `pos_input_surface_purpose_wants_keypad` 未用告警与本补丁无关） |
-| 件 | `out/phoc-pointer-drag-r77/phosh-osk-stevia` = `781fa000…`，2 279 576 B |
+| 件 | `out/phoc-pointer-drag-r77/phosh-osk-stevia` = `dd0e9ac3…`，2 278 216 B |
 | 上机 | 已装 `/usr/bin/phosh-osk-stevia`（divert `elden-stevia-059-override` + hold 未破），旧件备份 `/root/bak-ux-r77/phosh-osk-stevia-733828df` |
 | 行为 | **待 H40 用户验收**（OSK 上按住鼠标向下划 ⇒ 收起） |
