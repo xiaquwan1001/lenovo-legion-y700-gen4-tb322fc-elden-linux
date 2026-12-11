@@ -1,0 +1,79 @@
+--- a/src/input-device.c
++++ b/src/input-device.c
+@@ -79,6 +79,26 @@
+ }
+ 
+ 
++static gboolean
++phoc_input_device_get_is_uinput (PhocInputDevice *self)
++{
++  struct libinput_device *dev_handle;
++  g_autoptr (udev_device) udev_dev = NULL;
++
++  dev_handle = phoc_input_device_get_libinput_device_handle (self);
++  udev_dev = libinput_device_get_udev_device (dev_handle);
++
++  if (!udev_dev)
++    return FALSE;
++
++  /* Devices created through uinput (e.g. by ydotool) sit directly below
++   * /sys/devices/virtual/input. Keyboards attached via bluetooth or USB hang
++   * off a HID device below /sys/devices/virtual/misc/uhid or the USB bus. */
++  return g_str_has_prefix (udev_device_get_syspath (udev_dev),
++                           "/sys/devices/virtual/input/");
++}
++
++
+ static void
+ phoc_input_device_set_property (GObject      *object,
+                                 guint         property_id,
+@@ -339,6 +359,28 @@
+   return !!priv->is_keyboard;
+ }
+ 
++
++/**
++ * phoc_input_device_get_is_hw_keyboard:
++ * @self: The %PhocInputDevice
++ *
++ * Returns: %TRUE if this is a physically attached keyboard
++ *
++ * Like phoc_input_device_get_is_keyboard() but devices created through uinput
++ * (e.g. by ydotool) don't count: they advertise a full key range and thus look
++ * like keyboards although no keyboard is attached.
++ */
++gboolean
++phoc_input_device_get_is_hw_keyboard (PhocInputDevice *self)
++{
++  g_assert (PHOC_IS_INPUT_DEVICE (self));
++
++  if (phoc_input_device_get_is_uinput (self))
++    return FALSE;
++
++  return phoc_input_device_get_is_keyboard (self);
++}
++
+ /**
+  * phoc_input_device_get_is_libinput:
+  * @self: The %PhocInputDevice
+--- a/src/input-device.h
++++ b/src/input-device.h
+@@ -34,6 +34,7 @@
+ struct wlr_input_device *phoc_input_device_get_device                     (PhocInputDevice *self);
+ gboolean                 phoc_input_device_get_is_touchpad                (PhocInputDevice *self);
+ gboolean                 phoc_input_device_get_is_keyboard                (PhocInputDevice *self);
++gboolean                 phoc_input_device_get_is_hw_keyboard             (PhocInputDevice *self);
+ gboolean                 phoc_input_device_get_is_libinput                (PhocInputDevice *self);
+ struct libinput_device  *phoc_input_device_get_libinput_device_handle     (PhocInputDevice *self);
+ const char              *phoc_input_device_get_name                       (PhocInputDevice *self);
+--- a/src/seat.c
++++ b/src/seat.c
+@@ -1890,7 +1890,7 @@
+   for (GSList *l = self->keyboards; l; l = l->next) {
+     PhocKeyboard *keyboard = PHOC_KEYBOARD (l->data);
+ 
+-    if (phoc_input_device_get_is_keyboard (PHOC_INPUT_DEVICE (keyboard)))
++    if (phoc_input_device_get_is_hw_keyboard (PHOC_INPUT_DEVICE (keyboard)))
+       return TRUE;
+   }
+ 

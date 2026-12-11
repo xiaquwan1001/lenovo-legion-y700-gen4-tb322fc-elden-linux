@@ -1,0 +1,244 @@
+--- a/src/pos-hw-tracker.h
++++ b/src/pos-hw-tracker.h
+@@ -18,5 +18,6 @@
+ 
+ PosHwTracker *pos_hw_tracker_new (struct zphoc_device_state_v1 *device_state);
+ gboolean      pos_hw_tracker_get_allow_active (PosHwTracker *self);
++gboolean      pos_hw_tracker_get_candidate_bar_only (PosHwTracker *self);
+ 
+ G_END_DECLS
+--- a/src/pos-hw-tracker.c
++++ b/src/pos-hw-tracker.c
+@@ -15,6 +15,7 @@
+ #include <gio/gio.h>
+ 
+ #define IGNORE_HW_KEYBOARDS_KEY "ignore-hw-keyboards"
++#define EXT_KBD_CANDIDATE_BAR_KEY "ext-kbd-candidate-bar"
+ 
+ /**
+  * PosHwTracker:
+@@ -25,6 +26,8 @@
+   PROP_0,
+   PROP_DEVICE_STATE,
+   PROP_ALLOW_ACTIVE,
++  PROP_HAS_HW_KB,
++  PROP_CANDIDATE_BAR_ONLY,
+   PROP_LAST_PROP
+ };
+ static GParamSpec *props[PROP_LAST_PROP];
+@@ -37,6 +40,7 @@
+ 
+   GSettings                    *settings;
+   gboolean                      ignore_hw_kb;
++  gboolean                      ext_kbd_candidate_bar;
+ };
+ G_DEFINE_TYPE (PosHwTracker, pos_hw_tracker, G_TYPE_OBJECT)
+ 
+@@ -57,6 +61,8 @@
+     return;
+ 
+   self->has_hw_kb = has_hw_kb;
++  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_HAS_HW_KB]);
++  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_CANDIDATE_BAR_ONLY]);
+   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ALLOW_ACTIVE]);
+ }
+ 
+@@ -91,6 +97,21 @@
+ 
+ 
+ static void
++on_ext_kbd_candidate_bar_changed (PosHwTracker *self)
++{
++  gboolean ext_kbd_candidate_bar;
++
++  ext_kbd_candidate_bar = g_settings_get_boolean (self->settings, EXT_KBD_CANDIDATE_BAR_KEY);
++  if (self->ext_kbd_candidate_bar == ext_kbd_candidate_bar)
++    return;
++
++  self->ext_kbd_candidate_bar = ext_kbd_candidate_bar;
++  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ALLOW_ACTIVE]);
++  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_CANDIDATE_BAR_ONLY]);
++}
++
++
++static void
+ pos_hw_tracker_set_property (GObject      *object,
+                              guint         property_id,
+                              const GValue *value,
+@@ -124,6 +145,12 @@
+   case PROP_ALLOW_ACTIVE:
+     g_value_set_boolean (value, pos_hw_tracker_get_allow_active (self));
+     break;
++  case PROP_HAS_HW_KB:
++    g_value_set_boolean (value, self->has_hw_kb);
++    break;
++  case PROP_CANDIDATE_BAR_ONLY:
++    g_value_set_boolean (value, pos_hw_tracker_get_candidate_bar_only (self));
++    break;
+   default:
+     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
+     break;
+@@ -160,6 +187,16 @@
+                           FALSE,
+                           G_PARAM_READABLE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
+ 
++  props[PROP_HAS_HW_KB] =
++    g_param_spec_boolean ("has-hw-kb", "", "",
++                          FALSE,
++                          G_PARAM_READABLE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
++
++  props[PROP_CANDIDATE_BAR_ONLY] =
++    g_param_spec_boolean ("candidate-bar-only", "", "",
++                          FALSE,
++                          G_PARAM_READABLE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
++
+   g_object_class_install_properties (object_class, PROP_LAST_PROP, props);
+ }
+ 
+@@ -173,6 +210,10 @@
+                             G_CALLBACK (on_ignore_hw_keyboard_changed),
+                             self);
+   on_ignore_hw_keyboard_changed (self);
++  g_signal_connect_swapped (self->settings, "changed::" EXT_KBD_CANDIDATE_BAR_KEY,
++                            G_CALLBACK (on_ext_kbd_candidate_bar_changed),
++                            self);
++  on_ext_kbd_candidate_bar_changed (self);
+ }
+ 
+ 
+@@ -193,5 +234,19 @@
+   if (self->ignore_hw_kb)
+     return TRUE;
+ 
++  /* We keep the OSK usable (just the completion bar) when a hardware keyboard
++   * is attached instead of hiding it completely */
++  if (self->ext_kbd_candidate_bar)
++    return TRUE;
++
+   return !self->has_hw_kb;
+ }
++
++
++gboolean
++pos_hw_tracker_get_candidate_bar_only (PosHwTracker *self)
++{
++  g_assert (POS_IS_HW_TRACKER (self));
++
++  return self->has_hw_kb && self->ext_kbd_candidate_bar;
++}
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -83,6 +83,7 @@
+   PROP_OSK_FEATURES,
+   PROP_MIN_HEIGHT,
+   PROP_DEAD_ZONE,
++  PROP_CANDIDATE_BAR_ONLY,
+   PROP_LAST_PROP
+ };
+ static GParamSpec *props[PROP_LAST_PROP];
+@@ -134,6 +135,7 @@
+   PosShortcutsBar            *shortcuts_bar;
+   PhoshOskFeatures            osk_features;
+   GdkModifierType             latched_modifiers;
++  gboolean                    candidate_bar_only;
+ 
+   /* TODO: this should be an interface for different keyboard drivers */
+   PosVkDriver                *keyboard_driver;
+@@ -1487,6 +1489,33 @@
+ }
+ 
+ 
++/*
++ * pos_input_surface_set_candidate_bar_only:
++ * @self: The input surface
++ * @candidate_bar_only: Whether to only show the completion bar
++ *
++ * Hide the keyboard below the completion bar. Used when a hardware keyboard
++ * is attached: completions stay available but the keyboard doesn't cover
++ * the content.
++ */
++static void
++pos_input_surface_set_candidate_bar_only (PosInputSurface *self, gboolean candidate_bar_only)
++{
++  g_return_if_fail (POS_IS_INPUT_SURFACE (self));
++
++  if (self->candidate_bar_only == candidate_bar_only)
++    return;
++
++  self->candidate_bar_only = candidate_bar_only;
++  g_debug ("Candidate bar only: %d", candidate_bar_only);
++
++  gtk_widget_set_visible (GTK_WIDGET (self->deck), !candidate_bar_only);
++  gtk_widget_queue_resize (GTK_WIDGET (self));
++
++  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_CANDIDATE_BAR_ONLY]);
++}
++
++
+ static void
+ pos_input_surface_set_property (GObject      *object,
+                                 guint         property_id,
+@@ -1526,6 +1555,9 @@
+   case PROP_DEAD_ZONE:
+     self->dead_zone = g_value_get_uint (value);
+     break;
++  case PROP_CANDIDATE_BAR_ONLY:
++    pos_input_surface_set_candidate_bar_only (self, g_value_get_boolean (value));
++    break;
+   default:
+     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
+     break;
+@@ -1572,6 +1604,9 @@
+   case PROP_DEAD_ZONE:
+     g_value_set_uint (value, self->dead_zone);
+     break;
++  case PROP_CANDIDATE_BAR_ONLY:
++    g_value_set_boolean (value, self->candidate_bar_only);
++    break;
+   default:
+     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
+     break;
+@@ -1974,7 +2009,10 @@
+   gtk_widget_get_preferred_size (GTK_WIDGET (self), &min, NULL);
+   g_object_get (self, "height", &height, NULL);
+ 
+-  min.height = MAX (min.height, self->min_height);
++  /* The keyboard's minimal height is only a floor as long as the keyboard is
++     shown; with just the completion bar the surface shrinks to the bar's height */
++  if (!self->candidate_bar_only)
++    min.height = MAX (min.height, self->min_height);
+ 
+   if (gtk_widget_get_mapped (GTK_WIDGET (self)) && min.height != height) {
+     phosh_layer_surface_set_size (PHOSH_LAYER_SURFACE (self), -1, min.height);
+@@ -2169,6 +2207,15 @@
+                        0, G_MAXUINT,
+                        0,
+                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
++  /**
++   * PosInputSurface:candidate-bar-only:
++   *
++   * Only show the completion bar and hide the keyboard below it
++   */
++  props[PROP_CANDIDATE_BAR_ONLY] =
++    g_param_spec_boolean ("candidate-bar-only", "", "",
++                          FALSE,
++                          G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
+ 
+   g_object_class_install_properties (object_class, PROP_LAST_PROP, props);
+ 
+--- a/src/pos-app.c
++++ b/src/pos-app.c
+@@ -344,6 +344,13 @@
+                           "dead-zone",
+                           G_BINDING_SYNC_CREATE);
+ 
++  /* Only the completion bar is shown while a hardware keyboard is attached */
++  g_object_bind_property (self->hw_tracker,
++                          "candidate-bar-only",
++                          self->input_surface,
++                          "candidate-bar-only",
++                          G_BINDING_SYNC_CREATE);
++
+   g_signal_connect_object (self->hw_tracker, "notify::allow-active",
+                            G_CALLBACK (on_hw_tracker_allow_active_changed),
+                            im,

@@ -1,0 +1,19 @@
+--- a/data/mobi.phosh.osk.gschema.xml
++++ b/data/mobi.phosh.osk.gschema.xml
+@@ -37,6 +37,16 @@
+       </description>
+     </key>
+ 
++    <key name="ext-kbd-candidate-bar" type='b'>
++      <default>false</default>
++      <summary>Only show the completion bar when a hardware keyboard is attached</summary>
++      <description>
++        The OSK only shows the completion bar instead of the whole keyboard when a
++        hardware keyboard is attached. The surface shrinks to the height of the
++        completion bar in that case so it doesn't cover other content.
++      </description>
++    </key>
++
+     <key name="scaling" flags='mobi.phosh.osk.PhoshOskScalingFlags'>
+       <default>['auto-portrait', 'auto-landscape']</default>
+       <summary>How to scale the on screen keyboard</summary>
