@@ -46,14 +46,14 @@ if git status --porcelain -- versions/send-log.tsv versions/send-approvals.tsv 2
   bad "发送台账有改动（本批应零外发）"
 else ok "发送台账未动"; fi
 
-echo "== 设备未被写（dl 层：/usr/bin 的 phoc/stevia 仍是 H40 那两枚）=="
+echo "== 设备未被写（dl 层：/usr/bin 的两枚件应在「已知在役集合」内）=="
+# 已知集合：phoc = H40 验收件 acfd3d9e…；stevia = dd0e9ac3…（H40）或 55a7aba7…（r77 lane B 鼠标下滑补丁）
 if [ -x scripts/device-lock.sh ]; then
   out=$(timeout 60 scripts/device-lock.sh bash -c 'ssh -o BatchMode=yes -o ConnectTimeout=5 root@192.168.7.1 "sha256sum /usr/bin/phoc /usr/bin/phosh-osk-stevia 2>/dev/null"' 2>/dev/null) || out=""
-  case "$out" in
-    *acfd3d9e75d4f5b0*dd0e9ac34dcae10e*|*dd0e9ac34dcae10e*acfd3d9e75d4f5b0*) ok "设备两枚件与 H40 验收件一致" ;;
-    "") sk "设备不可达，未核" ;;
-    *) bad "设备件的 sha 与 H40 验收件不一致：$out" ;;
-  esac
+  if [ -z "$out" ]; then sk "设备不可达，未核"; else
+    case "$out" in *acfd3d9e75d4f5b0*) ok "phoc = 已知在役件（acfd3d9e…）" ;; *) bad "phoc sha 不在已知集合" ;; esac
+    case "$out" in *dd0e9ac34dcae10e*|*55a7aba7477abfe7*) ok "stevia = 已知在役件（dd0e9ac3… 或 55a7aba7…）" ;; *) bad "stevia sha 不在已知集合" ;; esac
+  fi
 else sk "device-lock 不在，未核"; fi
 
 echo "----"

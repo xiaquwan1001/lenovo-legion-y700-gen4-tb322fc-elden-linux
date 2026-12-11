@@ -1,0 +1,91 @@
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -45,7 +45,12 @@
+ #define KEY_PRESS_EVENT "key-pressed"
+ #define BUTTON_PRESS_EVENT "button-pressed"
+ 
++/* A finger flick hides the keyboard, a pointer drag never gets that fast: a
++ * downward drag of this fraction of the surface height (but at least
++ * MIN_Y_DRAG_DISTANCE) hides it too, so the gesture does not depend on speed. */
+ #define MIN_Y_VELOCITY 1000
++#define MIN_Y_DRAG_FRACTION 0.12
++#define MIN_Y_DRAG_DISTANCE 40
+ 
+ #define BS_KEY_REPEAT_DELAY 700
+ #define BS_KEY_REPEAT_INTERVAL_CHAR 50
+@@ -164,6 +169,10 @@
+ 
+   /* Swipe gesture */
+   GtkGesture                 *swipe_down;
++  double                      swipe_start_x;
++  double                      swipe_start_y;
++  double                      swipe_dx;
++  double                      swipe_dy;
+ 
+   /* emission hook for clicks */
+   gulong                      clicked_id;
+@@ -367,15 +376,53 @@
+ 
+ 
+ static void
++on_swipe_begin (GtkGesture *gesture, GdkEventSequence *sequence, gpointer data)
++{
++  PosInputSurface *self = POS_INPUT_SURFACE (data);
++
++  self->swipe_dx = 0;
++  self->swipe_dy = 0;
++  self->swipe_start_x = 0;
++  self->swipe_start_y = 0;
++  gtk_gesture_get_point (gesture, sequence, &self->swipe_start_x, &self->swipe_start_y);
++}
++
++
++static void
++on_swipe_update (GtkGesture *gesture, GdkEventSequence *sequence, gpointer data)
++{
++  PosInputSurface *self = POS_INPUT_SURFACE (data);
++  double x, y;
++
++  if (!gtk_gesture_get_point (gesture, sequence, &x, &y))
++    return;
++
++  /* Keep the largest downward offset reached so far: a slow drag can end above
++   * its lowest point, the release point alone would then hide nothing. */
++  if (y - self->swipe_start_y > self->swipe_dy) {
++    self->swipe_dy = y - self->swipe_start_y;
++    self->swipe_dx = x - self->swipe_start_x;
++  }
++}
++
++
++static void
+ on_swipe (GtkGestureSwipe *swipe, double velocity_x, double velocity_y, gpointer data)
+ {
+   PosInputSurface *self = POS_INPUT_SURFACE (data);
++  double min_drag;
++  gboolean downwards;
+ 
+   g_return_if_fail (GTK_IS_GESTURE_SWIPE (swipe));
+ 
+-  g_debug ("swipe with v_x: %f, v_y: %f", velocity_x, velocity_y);
++  g_debug ("swipe with v_x: %f, v_y: %f, dx: %f, dy: %f",
++           velocity_x, velocity_y, self->swipe_dx, self->swipe_dy);
++
++  min_drag = MAX (MIN_Y_DRAG_DISTANCE,
++                  MIN_Y_DRAG_FRACTION * gtk_widget_get_allocated_height (GTK_WIDGET (self)));
++  downwards = self->swipe_dy > 2.0 * ABS (self->swipe_dx);
+ 
+-  if (velocity_y > MIN_Y_VELOCITY && velocity_y > 2.0 * ABS (velocity_x)) {
++  if (downwards && (velocity_y > MIN_Y_VELOCITY || self->swipe_dy >= min_drag)) {
+     g_debug ("Hiding the keyboard on swipe down");
+     pos_input_surface_set_visible (self, FALSE);
+   } else {
+@@ -2588,6 +2635,8 @@
+                                    "propagation-phase", GTK_PHASE_CAPTURE,
+                                    "touch-only", FALSE,
+                                    NULL);
++  g_signal_connect (self->swipe_down, "begin", G_CALLBACK (on_swipe_begin), self);
++  g_signal_connect (self->swipe_down, "update", G_CALLBACK (on_swipe_update), self);
+   g_signal_connect (self->swipe_down, "swipe", G_CALLBACK (on_swipe), self);
+ 
+   self->logind_session = pos_logind_session_new ();
