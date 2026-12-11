@@ -34,7 +34,7 @@ drivers/media/i2c/gt9764.c	在飞	M4-1 VCM 件（gt9764 binding 已投 2026-10-2
 Documentation/devicetree/bindings/media/i2c/giantec,gt9764.yaml	在飞	同上	同上	M4	VCM 件合入
 drivers/input/touchscreen/novatek-nvt36xxx-spi.c	在飞	T86 v5 已投（7 封 250）；驱动上游无	v6 备料未发（措辞噪声）；上机 evtest 后定	T86	v6 实投
 Documentation/devicetree/bindings/input/touchscreen/novatek,nt36536-ts.yaml	在飞	同上	同上	T86	同上
-sound/soc/codecs/aw88461.c	在飞	upstream 无；Marco Giunta 评审 12-10，10 枚增量备料（aw88461-followup-20261210）	合入后删本地驱动与 aw88395 binding 增量	M4/G-E1	维护者取件
+sound/soc/codecs/aw88461.c	等抬基线	已合入 broonie/sound for-7.5（2f1e8c7f7cd3 + e316e097ee60，2026-12-08 现查 accepted）；7.4-rc6 仍无	抬到 ≥7.5 时删本地驱动（含 aw88395 binding 增量），改指上游件	M4/G-E1	基线 ≥7.5
 arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts	在飞	M3-DTS v13 备料（投递排 2026-12-21）	合入后本地板 DTS 只作备份	M3-DTS	2026-12-21
 arch/arm64/configs/android-userdata.config	永久本地	上游无「碎片 config」形态（我们是 defconfig + 10 个 fragment）	改这些碎片必须同步 `scripts/check-modular-config.sh` 门禁	本地	形态不变即不复核
 arch/arm64/configs/containers.config	永久本地	同上	同上	本地	同上
@@ -80,7 +80,7 @@ drivers/media/i2c/*	在飞	三传感器/VCM 投递件的 Kconfig/Makefile 钩子
 drivers/media/mc/*	在飞	mc-entity 增量随 camss 系列
 drivers/net/wireless/ath/*	永久本地	ath12k 三条 workaround（MHI timeout 3000 / rescan 饥饿 / VHT 降级）；上游异步 probe 落地后复核
 sound/soc/qcom/qdsp6/*	在飞	audioreach/APM dest-domain 与端口声明；上游 ≥7.4 已有 dest_domain（已回移）
-sound/soc/codecs/*	在飞	aw88461 Kconfig/Makefile 钩子（G-E1 已合入）。抬基线后改指上游件
+sound/soc/codecs/*	等抬基线	aw88461 Kconfig/Makefile 钩子（G-E1 已合入 for-7.5，见 §1 同名行）。抬到 ≥7.5 改指上游件
 drivers/usb/dwc3/*	在飞	dwc3 v17 系列（ping 2026-12-16）
 drivers/usb/host/xhci*	永久本地	板级 xHCI 增量（USB host 面）
 drivers/usb/roles/*	永久本地	role switch 板级行为

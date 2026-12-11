@@ -41,7 +41,10 @@
 
 - 在机 = **7.4-rc6 重贴件**（`7.4.0-rc6-debug-vk189-suspend-g06781135fc2d` = 树 `~/elden-cache/wt/lts-74` HEAD），S2 已上机并进 `boot_b`（`reports/s2-74-device-20261211.md`）。
 - 下一步照方案：S3（7.5 发布后清 `wl2868c` / fastrpc non-secure / M6 若已取件）→ S4（永久本地台账 + 高危 hold 上游化）。
-  本轮把 S4 的「台账可机检」这半做完了；S3 的判据（`git grep -l wl2868c` 只剩上游路径 + `dtbs_check`）**未建脚本**（下一轮可做）。
+  本轮把 S4 的「台账可机检」与 S3 的「清件一条命令」都做完了：
+  `scripts/baseline-cleanup-check.py`（K1 wl2868c / K2 ADSP fastrpc / K3 M6 DSI-PHY，四态
+  可删/须留/无本地件/SKIP，B 侧参照可给工作树或 `repo@ref`——**不建 2 GB worktree**）。
+  实测：7.4-rc6 上三件全「须留」（= 与方案一致，7.4 白送不了）；构造一个只含 wl2868c 的假上游 ⇒ K1「可删」且 **rc=1**（该动手了）。
 
 ---
 
@@ -63,7 +66,8 @@
    不是「已合入」；核实后把 `TASKS/UPSTREAM.md` M3-DTS 行改 `合入✅`，并按「已落内容」重算 12-21 v13 的 delta。
 2. **m8-mdss v7 件**：改 binding 里 `INT` 措辞（= 第二 MDSS core 域的 `DISP_CC_MDSS_CORE_INT2_BCR`，不是 interrupt controller）
    + `devm_reset_control_array_get()` 合并成一行；排 **12-20**（当日唯一干净日，见分诊 §2）。
-3. **S3 清件判据脚本**（`wl2868c` / fastrpc / M6 三件的存在性 + 上游状态 → 一条命令给「可删/须留」）。
+3. **S3 清件**：判据已就绪（`scripts/baseline-cleanup-check.py`，见 §1.2），7.5 发布后跑
+   `--upstream <7.5 树或 repo>@v7.5` ⇒ 期望 K1/K2 转「可删」；7.4 上三件都「须留」是正确读数（不是门坏）。
 4. 12-12 ping-06（M6 DSI-PHY）当日三步预演已备（`out/mail-r78/runbook-20261212.md`，必须 `--base v7.3.6`）。
 
 ---
@@ -77,6 +81,9 @@ python3 scripts/msg-style-check.py out/gitlab-r79/reply-guidog-h43.md      # GRE
 python3 scripts/kernel-local-ledger.py --selftest                         # 5/5
 python3 scripts/kernel-local-ledger.py --check --tree ~/elden-cache/wt/lts-74 --base v7.4-base
 bash scripts/doctor/63-local-ledger.sh
+# 清件判据（S3）
+python3 scripts/baseline-cleanup-check.py --selftest                              # 7/7
+python3 scripts/baseline-cleanup-check.py --upstream ~/elden-cache/wt/lts-74@v7.4-base   # 三件须留，rc=0
 # 反作弊（应恰 5 个 FAIL）
 grep -v -E '^drivers/clk/' versions/kernel-local-ledger.tsv > /tmp/ledger-neg.tsv
 python3 scripts/kernel-local-ledger.py --check --tree ~/elden-cache/wt/lts-74 --base v7.4-base --tsv /tmp/ledger-neg.tsv

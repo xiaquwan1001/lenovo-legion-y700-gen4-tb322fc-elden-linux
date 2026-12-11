@@ -14,6 +14,8 @@
 #      `~/elden-cache/wt/lts-74` + tag `v7.4-base`（在机 vk205 = 该树 HEAD `06781135f`）。
 #   ③ 树不存在 ⇒ **SKIP（[warn]，不当 FAIL）**：主机上没这个 worktree 是合法状态（别的机器/已回收）。
 #   ④ `--check` 若打印 `WARN §2b glob ... 0 命中` ⇒ 提为 [warn]（glob 打错/过期，不判红）。
+#   ⑤ 抬基线清件判据自证：`scripts/baseline-cleanup-check.py --selftest` 7/7（K1 wl2868c / K2 ADSP fastrpc /
+#      K3 M6 DSI-PHY 三件「可删/须留/无本地件/SKIP」四态 + GitReader↔DirReader 同判）。
 # 分档：selftest 秒级 + 一次 `git diff --name-status`（158 行）⇒ 进 fast 档。
 . "$(dirname "$0")/_lib.sh"
 
@@ -21,6 +23,7 @@ TREE="${ELDEN_LEDGER_TREE:-$HOME/elden-cache/wt/lts-74}"
 BASE="${ELDEN_LEDGER_BASE:-v7.4-base}"
 TSV="${ELDEN_LEDGER_TSV:-$ROOT/versions/kernel-local-ledger.tsv}"
 LEDGER="$HELPERS/kernel-local-ledger.py"
+CLEANUP="$HELPERS/baseline-cleanup-check.py"
 
 FAILS=0
 
@@ -57,6 +60,28 @@ else
 		# ④ glob 判别力：0 命中的 glob 只 warn（打错/过期）
 		n_warn="$(printf '%s' "$out" | grep -c 'WARN §2b glob')"
 		[ "$n_warn" -gt 0 ] && warnf "§2b 有 $n_warn 个 glob 在本次 diff 里 0 命中（打错或已过期）"
+	fi
+fi
+
+# ---------------------------------------------------------------- ⑤ 清件判据自证（S3）
+if [ ! -f "$CLEANUP" ]; then
+	bad "缺少 scripts/baseline-cleanup-check.py（S3 清件判据）"
+else
+	out="$(timeout -k 5 180 python3 "$CLEANUP" --selftest 2>&1)"
+	if printf '%s' "$out" | grep -q '== selftest 7/7 PASS =='; then
+		ok "清件判据自证 7/7 PASS（可删/须留/无本地件/SKIP 四态 + 两条读取路径同判）"
+	else
+		bad "清件判据自证未过：$(printf '%s' "$out" | tail -2 | tr '\n' ' ')"
+	fi
+	# 在役树跑一次（只报「本地件在不在」，B 侧不给 ⇒ 诚实 SKIP）；可删 >0 时报 warn（该动手了）
+	if [ -e "$TREE/.git" ]; then
+		out="$(timeout -k 10 180 python3 "$CLEANUP" --tree "$TREE" 2>&1)"
+		line="$(printf '%s' "$out" | grep '^\[cleanup\]')"
+		if printf '%s' "$out" | grep -q '^== SKIP'; then
+			ok "清件面（只判存在性，B 侧未给 ⇒ 诚实 SKIP）：$line"
+		else
+			warnf "清件面有件判「可删」：$line"
+		fi
 	fi
 fi
 
