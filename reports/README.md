@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1467
+- 报告总数：1468
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -117,6 +117,7 @@
 | `kexec` | 3 | `kexec-target-boots-20261024.md` |
 | `linux` | 3 | `linux-latest-alignment-route-20261129.md` |
 | `local` | 3 | `local-binding-audit-20261201.md` |
+| `m` | 3 | `m-series-pickup-sweep-20261212.md` |
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
 | `m2` | 3 | `m2-a2-vendor-qbg-20261028.md` |
 | `m8` | 3 | `m8-reply-r79-20261211.md` |
@@ -163,7 +164,6 @@
 | `integrity` | 2 | `integrity-h2-20261111.md` |
 | `lanes` | 2 | `lanes-consolidated-20261101.md` |
 | `lts` | 2 | `lts-738-s1-20261210.md` |
-| `m` | 2 | `m-series-silence-r59-20261208.md` |
 | `mailctl` | 2 | `mailctl-search-fix-20261205.md` |
 | `mdss` | 2 | `mdss-v6-bot-triage-20261203.md` |
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
@@ -1812,6 +1812,12 @@
 - `local-cleanup-q24-q28-20261015.md` — 本地清理与 Q24/Q28「干净解」可行性分析（2026-10-15）
 - `local-cleanup-audit-20261010.md` — 本地条目清理审计 — y700-elden (2026-10-10)
 
+## `m`（3）
+
+- `m-series-pickup-sweep-20261212.md` — M 线取件复核清扫（2026-12-12 06:2x–07:0x CST / 2026-12-11T22:1x–23:1xZ）
+- `m-series-silence-r59-20261208.md` — Research: M 系列静默天数现查 + 12-09 ping 稿数字核对（r59 lane D，2026-12-07）
+- `m-series-preserve-mask-prep-20261204.md` — M 系列 · arm-smmu preserve-mask 上游化备料（lane c，2026-12-04）
+
 ## `m12`（3）
 
 - `m12-charger-upstream-20261125.md` — M12 充电控制链上游化调研（2026-11-25，只读）
@@ -2059,11 +2065,6 @@
 
 - `lts-738-s1-20261210.md` — S1：内核基座 7.3.6 → stable 7.3.8（重放 13 枚 + 双向保留门）
 - `lts-74-s2-20261210.md` — S2：内核基座 7.3.8 → 7.4-rc6（按上游新形状重贴）— 进行中读数
-
-## `m`（2）
-
-- `m-series-silence-r59-20261208.md` — Research: M 系列静默天数现查 + 12-09 ping 稿数字核对（r59 lane D，2026-12-07）
-- `m-series-preserve-mask-prep-20261204.md` — M 系列 · arm-smmu preserve-mask 上游化备料（lane c，2026-12-04）
 
 ## `mailctl`（2）
 
