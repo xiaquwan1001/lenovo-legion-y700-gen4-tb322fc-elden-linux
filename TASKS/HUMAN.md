@@ -3,7 +3,7 @@
 > **本文件唯一职责**：把「agent 做不了、只有人能做/只有人能放行」的项集中一处，方便你有空时一次处理完。
 > 纪律：**能由 agent 自主推进的一律不进本文件**（那些在 `TASKS/NEXT.md` §4.0a / `TASKS/UPSTREAM.md` §7）；
 > 每条 = 一句动作 + 判据 + 我已备好的件 + 指针；做完把该行移到文件末「已完成」并写日期，**不删**。
-> 最后核对：**2026-12-11 17:5x**（第七十七轮收口：**H40/H37/H35/H36/H33/H34/H30–H32 已完成**；待验收 = **H41**（elden8 3 分钟）→ 通过后才做 **H42**（lane C 插拔）；B23 备料 12-13 独占日发；r78 五 lane 已派发，agent 侧不动本文件）。上一条 = 2026-12-10 11:2x（H24 B14 已于 `2026-12-10T01:14:13Z` **实发**，MID `<179686524918.952331.4912531992509984381@mail.ustc.edu.cn>`；`out/konrad-style-tuning-20261208/SENT.md`）。
+> 最后核对：**2026-12-11 21:3x**（第八十轮 §3 项 1 落地：**新增 H44 = q6apm 单枚 12-22 发送当日一句「可以发」**；H41 已作废、H42 已取销，见各自行）。此前 2026-12-11 17:5x（第七十七轮收口：H40/H37/H35/H36/H33/H34/H30–H32 已完成；r78 五 lane 已派发）。上一条 = 2026-12-10 11:2x（H24 B14 已于 `2026-12-10T01:14:13Z` **实发**，MID `<179686524918.952331.4912531992509984381@mail.ustc.edu.cn>`；`out/konrad-style-tuning-20261208/SENT.md`）。
 
 ## A. 放行类（差你一句"可以发/可以写"）
 
@@ -55,6 +55,8 @@
 | **H20** | ~~放行 phosh `#1165` 回帖~~ ⇒ **✅ 2026-12-08 已发（用户会话内「h20 可以发了」）**：note **`2959582`** @ `2026-12-07T13:00:07Z`，`https://gitlab.gnome.org/World/Phosh/phosh/-/issues/1165#note_2959582`；正文 2483 字符、回读逐字一致；内容 = 正面回答 orientation-lock 为何仍 claim（`!2018` 三条代码证据）+ **AOSP 旋转建议先例**（android-9/10 带 tag 源码）+ LLM 协作口径；出口走 CERNET IPv6（代理 IPv4 被 CDN 406，见 PITFALLS #866）⇒ 现等 `guidog` 回应 | — | 已发；后续 = 等回复或按 review 改件 | `out/gitlab-20261208-r52/SENT.md` · `TASKS/next/T84.md` |
 
 | **H23** | **ath12k VHT-only 降级的严格 A/B**（2026-12-09 已做一半：补丁能编能起、5 GHz **HE** AP 拿到 DHCP；**但降级分支没触发**（重起后仍 `mode 0x1a`）+ **P40 Pro profile PSK 错**（`WRONG_KEY`）⇒ 两件先修再测）。**★2026-12-09 用户给出热点口令**（8 位纯数字，明文只存主机 `~/.config/elden/p40-hotspot.psk`，600，不入仓库）；**但该手机正被别的项目占用 ⇒ 本轮不测，等用户报测试时间** | 修 PSK ~1 min + 复测 ~15 min | 三行判据同 `TESTPLAN.md`；先决条件 = ① P40 Pro profile 能拿到 IPv4（PSK 已给，`nmcli con mod "P40 Pro" wifi-sec.psk "$(cat ~/.config/elden/p40-hotspot.psk)"`）② 补丁内层判据修掉（见报告 §2.1，lane 67-a 出件）；③ **用户宣布测试窗口**（手机空闲） | `reports/ath12k-vht-ab-r66-20261209.md` · `patches/local/ath12k-vht-only-20261208/{0001-*.patch,TESTPLAN.md}` · `.pi/plans/2026-12-09-第六十七轮/PLAN.md` |
+| **H44** | **2026-12-22（UTC）发送当日放行 q6apm 单枚**（第八十轮 §3 项 1 的落地）—— **你现在不用做任何事**：件已齐（预检 G1–G6 绿，G8 因 12-11 键满红 ⇒ 当日重跑）；到 12-22 我跑完频门 + preflight + `send-approval --request` 后把摘要（`out/mail-<日>/APPROVAL-REQUEST.md`）呈你，你回一句「可以发」我再 `SEND.sh --yes` 实发 | `patches/upstream/r80-q6apm-check-20261211/`（`0001-*.patch` 15+/4−、`BASELINE.tsv`、`SEND.sh`（三道硬门内建）、`README.md`、`GATES.md`） | 当日 `send-rate --check --from-send-sh <件>/SEND.sh` rc=0 + preflight 全绿（`--tree <v7.4-base worktree> --base v7.4-base`）+ 你一句「可以发」 | `reports/q6apm-send-prep-r81-20261211.md` §5（六步原文）· `TASKS/UPSTREAM.md` §7 ASoC q6apm 行 · `out/mail-20261209/CALENDAR.tsv` 12-22 行 |
+
 | **H39** | ✅ **用户已批（2026-12-11「h39可以发」）**；`send-approval --request` 当日频门未开（48h）⇒ 审批行在 **12-13 当天**办，提醒 timer = `pi-auto-aw88461-followup-1213`（2026-12-13 12:05 CST）。原口径：**放行 aw88461 follow-up 修复件**（1 枚，叠在已投 11 枚之后）—— 修 sashiko High（`-ENODEV`）+ 无 RSTN 路径 + shutdown 停功放；产物 = `patches/upstream/aw88461-followup-fix-20261213/`（1 枚 13+/4−? 见 README；checkpatch 0E/0W、msg-style GREEN、`git am` 在 01..10 之后 rc=0、`send-rate` 当日待跑） | 最早 **2026-12-13T04:00Z**（同族 48h）且**当天独占**（与任何已排件都撞 kernel.org/lkml）；频门 `--series aw88461-followup-v2-20261213` | 你一句「可以发」⇒ 当天重跑频门 + `send-approval --request/--approve` + preflight + `SEND.sh --yes` | `.pi/plans/2026-12-11-第七十六轮/PLAN.md`、`reports/aw88461-v2-prep-20261211.md`、`reports/aw88461-v2-followup-prep-20261211.md` |
 
 ## C. 需外部人回复（我催，不由你动手）

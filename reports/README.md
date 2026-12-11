@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1464
+- 报告总数：1465
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -69,6 +69,7 @@
 | `reorg` | 5 | `reorg-comm-monitor-20261208.md` |
 | `sensor` | 5 | `sensor-autorotate-r71-20261209.md` |
 | `session` | 5 | `session-abort-forensics-r72-20261210.md` |
+| `tablet` | 5 | `tablet-dev-workstation-20261212.md` |
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `tmp` | 5 | `tmp-cleanup-l-20261209.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
@@ -95,7 +96,6 @@
 | `research` | 4 | `research-next-20261102.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
 | `t101` | 4 | `t101-debug-img-20261204.md` |
-| `tablet` | 4 | `tablet-agent-parity-20261211.md` |
 | `tree` | 4 | `tree-lease-migration-20261209.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
@@ -1489,6 +1489,14 @@
 - `session-2026-10-13-evening.md` — 会话记录 — 2026-10-13 晚（M1 重基 + 上游化多片备料 + 新树首次上机）
 - `session-2026-10-13.md` — 2026-10-13 会话小结（设备 4 样本 · 上游 6 封 · 订阅 1 项）
 
+## `tablet`（5）
+
+- `tablet-dev-workstation-20261212.md` — 平板当 dev 工作站：部署读数（2026-12-12 00:0x CST）
+- `tablet-agent-parity-20261211.md` — 平板成为第二台 agent 机（与 PC 对等）— 2026-12-11
+- `tablet-night-runner-dryrun-20261031.md` — 平板夜间通道干跑（2026-10-31）
+- `tablet-dev-env-20261030.md` — 平板开发环境落地（tablet-offload，2026-10-30）
+- `tablet-offload-plan-20261030.md` — 平板断电续作与分担方案（容量 / 同步 / 离线包 / 夜间运行）
+
 ## `tasks`（5）
 
 - `tasks-5-7-sink-20261128.md` — §5/§7 D6 残留叙事下沉：搬 1 块（GAPS 0 块），三道台账门全绿
@@ -1673,13 +1681,6 @@
 - `t101-lts72-qmpphy-gap-20261204.md` — T101 lane A：`phy@88e8000`（QMP USB3/DP combo）在 7.2.15 树上「不 match」—— **否证**
 - `t101-dsc-device-20261203.md` — T101 DSC all-slices backport 上机：竖带消失（人眼 PASS）
 - `t101-payload-kconfig-gate-20261203.md` — T101：payload 拷进树的 `.c` 有没有人编译它 —— 检测器口径与 §44 门接线（2026-12-03）
-
-## `tablet`（4）
-
-- `tablet-agent-parity-20261211.md` — 平板成为第二台 agent 机（与 PC 对等）— 2026-12-11
-- `tablet-night-runner-dryrun-20261031.md` — 平板夜间通道干跑（2026-10-31）
-- `tablet-dev-env-20261030.md` — 平板开发环境落地（tablet-offload，2026-10-30）
-- `tablet-offload-plan-20261030.md` — 平板断电续作与分担方案（容量 / 同步 / 离线包 / 夜间运行）
 
 ## `tree`（4）
 

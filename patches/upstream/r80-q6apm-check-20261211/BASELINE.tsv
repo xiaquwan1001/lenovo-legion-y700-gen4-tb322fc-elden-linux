@@ -1,0 +1,9 @@
+# r80-q6apm-check-20261211 的 pre-image 基线（2026-12-11 现算，第八十轮 GATES G0）。
+# tree_ref = torvalds@v7.4-base（= pristine 导入的 torvalds v7.4-rc6 292ac9b69，commit a2a317968ecf）。
+# 注意：本件是单枚 mainline 件，preflight 里 torvalds 别名**不带 branch**（send-preflight.sh:234 只取
+# PRISTINE_SRC + BASE_TAGS 默认 v7.3.6-base），所以 G1 必须显式给 `--base v7.4-base`：
+#   bash scripts/send-preflight.sh --series patches/upstream/r80-q6apm-check-20261211 \
+#        --base v7.4-base --send-sh $PWD/SEND.sh
+# 复现 apply 树：
+#   git -C build/replay-20261129/pristine-7.3.6 worktree add /tmp/r80-q6apm v7.4-base --detach
+sound/soc/qcom/qdsp6/q6apm.c	torvalds@v7.4-base	4cb597d737b169134c3524465d8a7ded12b0f9d9

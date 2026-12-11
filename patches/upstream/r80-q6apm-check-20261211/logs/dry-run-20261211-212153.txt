@@ -1,0 +1,25 @@
+0001-ASoC-qcom-qdsp6-q6apm-check-the-return-value-of-comm.patch
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<srini@kernel.org>
+RCPT TO:<broonie@kernel.org>
+RCPT TO:<lgirdwood@gmail.com>
+RCPT TO:<linux-sound@vger.kernel.org>
+RCPT TO:<linux-arm-msm@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: srini@kernel.org,
+	broonie@kernel.org,
+	lgirdwood@gmail.com
+Cc: linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: qcom: qdsp6: q6apm: check the return value of commands
+Date: Fri, 11 Dec 2026 21:21:53 +0800
+Message-ID: <20261211132153.3518376-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
