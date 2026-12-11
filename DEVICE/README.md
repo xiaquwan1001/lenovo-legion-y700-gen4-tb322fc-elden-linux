@@ -35,6 +35,7 @@
 
 - **正文 = `DEVICE/dev-terminal.md`**：最小工具集（gh/glab/mosh/rg/fzf/gdb/python-venv…）、代理栈两选一（`mihomo.service` 无头默认 / bettbox GUI 互斥）、WiFi 实测矩阵与验收命令、四条已知坑。
 - **一句话判据**：只在平板做轻量工作（读码/改文/提 PR/抓页），**编内核仍然回主机**（平板过热会断电重启到 BL）。
+- **★2026-12-11 晚 → 12-12 升级为「能自己跑 pi agent 的工作站」**（主机 24:00 断电的替代面）：Flutter 3.50.2 / JDK 21 / Node 24.22 / pi 1.9.1 / pi-hub 0.28.0（systemd user + linger，`0.0.0.0:6768`），模型走**公网 USTC 直连**（不依赖主机 litellm，硬约束 = key 3h/$30 + 12h/$70 预算窗）；已装件版本、网络矩阵（github/dl.google 不通，USTC 源/pypi/npm/aliyun maven 通）、六个已知坑 = `reports/tablet-dev-workstation-20261212.md`；与宿主的对等面/不对称面（MCP 绝对路径修复、反向 ssh 别名、keyring 面缺 brightdata）= `reports/tablet-agent-parity-20261211.md`；平板只能拿 USTC GitLab 镜像 ⇒ 本地仓「双推 + 镜像最新」的逐仓 sha 审计 = `reports/dual-push-audit-20261211.md`。
 - **WiFi 现态**：vivo X200 Ultra 热点可用（priority 10）；**P40 Pro 热点的 5 GHz 模式不可用**（5745/80 MHz/11ac：assoc 后 6 s BEACON-LOSS、`beacon rx` 恒 1、每 10–15 s 拆链、200 s 无 IPv4，关 powersave 无效），**其 2.4 GHz 模式正常**（2026-12-08 实测 2457/20 MHz：秒连、`beacon rx` 9.8/s、秒拿 DHCP）；同机连 ustcnet 5 GHz（5805/20 MHz）与 vivo 5 GHz（5180）均正常 ⇒ 不是频段问题，是该 AP 的 5 GHz 模式组合问题（PITFALLS #129）；ustcnet 通但代理节点全黑洞。
 
 ### 1.1 内核与软件基线

@@ -16,6 +16,10 @@
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
 ## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-11（19:5x CST，**第七十九轮：H43 关 / H41 复核作废 / 抬基线台账机检化**；上一条 = 第七十八轮收口））
+> **★ 2026-12-12 00:0x CST（平板 dev 工作站；一页 = `reports/tablet-dev-workstation-20261212.md`）**：主机 24:00 侧断电，`Median`/`PiliPlus`/`pi-hub` 的自主面迁平板。
+> ① 已装（回读值）：Flutter **3.50.2**（dart-sdk 按 arm64 重下，`flutter doctor` Linux toolchain ✓）、JDK **21.0.13.1**、Node **24.22.0**、pi **1.9.1**、pi-hub **0.28.0**（systemd user + `linger=yes`，`0.0.0.0:6768`，health 401）。
+> ② 模型走 **公网 USTC 直连**（`api.llm.ustc.edu.cn/v1`，provider `ustc-direct`，4 模型可见），不依赖主机 litellm；硬约束 = key 预算 3h/$30 + 12h/$70（12h 档部署时已用满，`reset_at` 00:00）。
+> ③ 三仓已落 `/root/work/`；**Median 是 Kotlin/AGP 工程（不是 Flutter）**，Android SDK 组件安装中，`aapt2` 仅 x86_64 的架构风险待定论。
 > **★ 2026-12-11 19:5x CST（第七十九轮；一页 = `reports/round-79-summary-20261211.md`，doctor **FAIL=0/WARN=17**，**零新增下游功能补丁**）**：
 > ① **H43 已办**：phoc#436 回帖 note **2963638** + `state=closed`（`11:03:54Z`），回读逐字相等 ⇒ `out/gitlab-r79/SENT.md`。
 > ② **H41 作废（用户交办复核，结论同 H42）**：docked 那枚改的是上游**语义包**（`docked-manager.c:300-311` 与 `is-phone`/`auto-maximize` 同段），
