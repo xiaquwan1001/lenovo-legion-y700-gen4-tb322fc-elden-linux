@@ -5,6 +5,8 @@
   C1 表中 §1 的每个 path 在给定树里**存在**（否则台账过期/打字错）；
   C2 树的 `git diff --name-status <base>..<head>` 里所有 `A`（新增文件）**都在表里**（覆盖门）；
   C3 class 取值 ∈ {永久本地, 在飞, 等抬基线}；§1 每行 6 列、§2 每行 ≥3 列；
+  C5 `M`（上游已有文件上的改动）**每一个都被 §2 的精确 path 或 §2b 的 glob 覆盖**（2026-12-11 加，
+     起因 = 132 个 M 文件里只有 4 行登记 ⇒ 抬基线靠人记）；§2b 为空则 C5 打印 SKIP 不算红；
   C4 `--check` 只读；`--write` 不做（台账是手写唯一真源，不生成）。
 
 用法：
@@ -13,6 +15,7 @@
 退出码：0 = 过；1 = 有 FAIL；2 = 用法错。
 """
 import argparse
+import fnmatch
 import os
 import subprocess
 import sys
@@ -23,16 +26,22 @@ CLASSES = {"永久本地", "在飞", "等抬基线"}
 
 
 def parse(tsv):
-    """返回 (sec1: list[dict], sec2: list[dict])；注释行与空行跳过，`path\t...` 表头跳过。"""
-    sec1, sec2, cur = [], [], 1
+    """返回 (sec1, sec2, sec2b)：§1 新增文件 / §2 精确 path 的 M 档 / §2b glob 的 M 档桶。"""
+    sec1, sec2, sec2b, cur = [], [], [], 1
     for raw in open(tsv, encoding="utf-8"):
         line = raw.rstrip("\n")
         if not line.strip() or line.lstrip().startswith("#"):
-            if "---- §2" in line:
+            if "---- §2b" in line:
+                cur = 3
+            elif "---- §2" in line:
                 cur = 2
             continue
         cells = line.split("\t")
-        if cells[0] == "path":
+        if cells[0] == "path" or cells[0] == "path_glob":
+            continue
+        if cur == 3:
+            if len(cells) >= 2:
+                sec2b.append({"glob": cells[0], "class": cells[1]})
             continue
         if cur == 1:
             rec = {"path": cells[0], "class": cells[1] if len(cells) > 1 else ""}
@@ -43,12 +52,26 @@ def parse(tsv):
         else:
             # §2 列序 = path / symbol / class / note / owner / recheck
             sec2.append({"path": cells[0], "class": cells[2] if len(cells) > 2 else ""})
-    return sec1, sec2
+    return sec1, sec2, sec2b
+
+
+def m_coverage(mfiles, sec2, sec2b):
+    """C5 的纯逻辑：返回未被任何条目覆盖的 M 文件（供 --check 与 --selftest 共用）。"""
+    exact = {r["path"] for r in sec2} | {r.get("path") for r in sec2 if r.get("path")}
+    pats = list(exact) + [r["glob"] for r in sec2b]
+    missing = []
+    for p in mfiles:
+        if p in exact:
+            continue
+        if any(fnmatch.fnmatchcase(p, g) for g in pats):
+            continue
+        missing.append(p)
+    return missing
 
 
 def check(tree, base, head, tsv):
     fails = []
-    sec1, sec2 = parse(tsv)
+    sec1, sec2, sec2b = parse(tsv)
     if not sec1:
         fails.append("§1 为空（台账没解析出任何条目）")
     for r in sec1:
@@ -59,21 +82,38 @@ def check(tree, base, head, tsv):
     for r in sec2:
         if r["class"] not in CLASSES and r["class"] != "待上游化":
             fails.append(f"C3 §2 class 非法: {r['path']} -> {r['class']!r}")
+    for r in sec2b:
+        if r["class"] not in CLASSES:
+            fails.append(f"C3 §2b class 非法: {r['glob']} -> {r['class']!r}")
     listed = {r["path"] for r in sec1}
     out = subprocess.run(["git", "-C", tree, "diff", "--name-status", f"{base}..{head}"],
                          capture_output=True, text=True)
     if out.returncode != 0:
         fails.append(f"git diff 失败: {out.stderr.strip()[:200]}")
-        added = []
+        added, modified = [], []
     else:
-        added = [l.split("\t")[1] for l in out.stdout.split("\n") if l.startswith("A\t")]
+        rows = [l.split("\t") for l in out.stdout.split("\n") if "\t" in l]
+        added = [r[1] for r in rows if r[0].startswith("A")]
+        modified = [r[1] for r in rows if r[0].startswith("M")]
     missing = sorted(set(added) - listed)
     for p in missing:
         fails.append(f"C2 新增文件不在台账里: {p}")
     stale = sorted(listed - set(added))
     for p in stale:
         fails.append(f"C2 台账里的 §1 条目已不是新增文件（要么已删、要么该降级/上移）: {p}")
-    print(f"[ledger] §1={len(sec1)} §2={len(sec2)} 树内新增(A)={len(added)} 覆盖缺={len(missing)} 过期={len(stale)}")
+    if sec2b:
+        m_missing = m_coverage(modified, sec2, sec2b)
+        for p in m_missing:
+            fails.append(f"C5 M 档文件没被 §2 path 或 §2b glob 覆盖: {p}")
+        # 判别力自检：glob 在本次 diff 里 0 命中 ⇒ 打错或已过期（WARN，不当 FAIL）
+        for r in sec2b:
+            if not any(fnmatch.fnmatchcase(p, r["glob"]) for p in modified):
+                print(f"  WARN §2b glob 在本次 diff 里 0 命中（打错/过期？）: {r['glob']}")
+        m_state = f"覆盖缺={len(m_missing)}"
+    else:
+        m_state = "SKIP（§2b 未建立）"
+    print(f"[ledger] §1={len(sec1)} §2={len(sec2)} §2b={len(sec2b)} 树内新增(A)={len(added)} "
+          f"改动(M)={len(modified)} A覆盖缺={len(missing)} 过期={len(stale)} M:{m_state}")
     for f in fails:
         print("  FAIL " + f)
     return fails
@@ -91,6 +131,7 @@ def selftest():
     subprocess.run(["git", "-C", tree, "commit", "-qm", "base"], check=True)
     subprocess.run(["git", "-C", tree, "tag", "base"], check=True)
     open(os.path.join(tree, "new.c"), "w").write("y")
+    open(os.path.join(tree, "keep.txt"), "w").write("x2")  # ⇒ M 档样本
     subprocess.run(["git", "-C", tree, "add", "-A"], check=True)
     subprocess.run(["git", "-C", tree, "commit", "-qm", "ours"], check=True)
     tsv_ok = os.path.join(tmp, "ok.tsv")
@@ -102,7 +143,17 @@ def selftest():
     tsv_typo = os.path.join(tmp, "typo.tsv")
     with open(tsv_typo, "w") as fh:
         fh.write("# §1\npath\tclass\tnote\nnew.c\t永久本地\tn\ntypo.c\t永久本地\tn\n")
-    cases = [("ok", tsv_ok, 0), ("coverage-miss", tsv_miss, 1), ("typo", tsv_typo, 1)]
+    # C5（M 档覆盖）：§2b 建了就必达；glob 命中 ⇒ 绿，glob 漏 ⇒ 必红
+    tsv_mglob_ok = os.path.join(tmp, "mglob_ok.tsv")
+    with open(tsv_mglob_ok, "w") as fh:
+        fh.write("# §1\npath\tclass\tnote\nnew.c\t永久本地\tn\n"
+                 "# ---- §2b M 档桶\npath_glob\tclass\tnote\nkeep*\t永久本地\tn\n")
+    tsv_mglob_miss = os.path.join(tmp, "mglob_miss.tsv")
+    with open(tsv_mglob_miss, "w") as fh:
+        fh.write("# §1\npath\tclass\tnote\nnew.c\t永久本地\tn\n"
+                 "# ---- §2b M 档桶\npath_glob\tclass\tnote\ndrivers/*\t永久本地\tn\n")
+    cases = [("ok", tsv_ok, 0), ("coverage-miss", tsv_miss, 1), ("typo", tsv_typo, 1),
+             ("m-glob-ok", tsv_mglob_ok, 0), ("m-glob-miss", tsv_mglob_miss, 1)]
     bad = 0
     for name, tsv, expect in cases:
         fails = check(tree, "base", "HEAD", tsv)

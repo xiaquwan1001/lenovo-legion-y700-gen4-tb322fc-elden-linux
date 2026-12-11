@@ -69,3 +69,39 @@ sound/soc/qcom/qdsp6/audioreach.c	audioreach_gpr_dest_domain()	等抬基线	上�
 # ---- §1b 7.4 抬基线的两处「上游形状变更跟随」（2026-12-11，S2；6 列 = 与 §2 同口径）
 drivers/gpu/drm/msm/adreno/a8xx_catalog.c	a830 chip_ids 0x44050001→0x44050000	等抬基线	迁就发行版 Mesa 26.2.x（无 830v1）；切「Mesa ≥26.3.1 + DT/catalog 回 5001」时与 dts 那行一起删	M6/S2	Mesa ≥26.3.1
 arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts	&gpu compatible + &gpu_zap_shader firmware-name 板级覆盖	永久本地	0017（与 catalog 降级同号）、0018（7.4 把 zap 固件名板级化）；切 5001 时同步改第一项	T88/S2	切 5001 时
+# ---- §2b M 档桶（上游已有文件上的改动；2026-12-11 r79 建。判据 = C5 覆盖门：132 个 M 文件每一个必须被这里的 glob 或 §2 的 path 覆盖）
+# 拆分依据 = `git -C ~/elden-cache/wt/lts-74 diff --name-status v7.4-base..HEAD` 的分组（35 组）；class 取该域主导，域内个别件的 class 以 §1/§2 或报告为准。
+# path_glob	class	note	path_glob	note
+Documentation/devicetree/bindings/*	在飞	18 件，随 M3-DTS/T82/M4/T86/aw88461/M6/wl2868c 各投递件走；wl2868c 两件属等抬基线（≥7.5 删）
+drivers/gpu/drm/msm/*	在飞	24 件；iris 12 文件背未合系列 1222157（framemd5 90/90 已验），dpu/dsi 板级增量属永久本地（见 §2）
+drivers/gpu/drm/panel/*	在飞	nt36536 面板超前上游 124 行（§2 已登记），抬基线时以上游为基重贴
+drivers/media/platform/qcom/*	在飞	22 件 camss SM8750 v2 系列（18 文件）+ ISP 侧
+drivers/media/i2c/*	在飞	三传感器/VCM 投递件的 Kconfig/Makefile 钩子
+drivers/media/mc/*	在飞	mc-entity 增量随 camss 系列
+drivers/net/wireless/ath/*	永久本地	ath12k 三条 workaround（MHI timeout 3000 / rescan 饥饿 / VHT 降级）；上游异步 probe 落地后复核
+sound/soc/qcom/qdsp6/*	在飞	audioreach/APM dest-domain 与端口声明；上游 ≥7.4 已有 dest_domain（已回移）
+sound/soc/codecs/*	在飞	aw88461 Kconfig/Makefile 钩子（G-E1 已合入）。抬基线后改指上游件
+drivers/usb/dwc3/*	在飞	dwc3 v17 系列（ping 2026-12-16）
+drivers/usb/host/xhci*	永久本地	板级 xHCI 增量（USB host 面）
+drivers/usb/roles/*	永久本地	role switch 板级行为
+drivers/usb/typec/ucsi/*	永久本地	UCSI 板级增量
+drivers/iommu/arm/arm-smmu/*	永久本地	arm-smmu bootfb/测量宽改动（H2 已判 HOLD，不投）
+drivers/clk/*	永久本地	dispcc/gcc-sm8750/gdsc 板级增量（部分位于上游新形状：use_rpm→driver_data）
+drivers/clk/qcom/*	永久本地	同上（glob 与上一行互补）
+drivers/power/sequencing/*	永久本地	WCN7861 pwrseq（M3-6 已裁，见 §1 qcom_wcn.h）
+drivers/power/supply/*	在飞	battmgr SM8750（M2 A2 v3，ping 已到期）
+drivers/regulator/*	等抬基线	wl2868c Kconfig/Makefile 钩子；≥7.5 换成上游路径
+drivers/bluetooth/*	永久本地	WCN7861 inband-sleep guard / btqca TME-L 前提
+drivers/input/misc/*	在飞	aw86927 双马达（v5 已投、等测试者回信）
+drivers/input/touchscreen/*	在飞	nt36536 Kconfig/Makefile 钩子（T86 v5 已投）
+drivers/leds/flash/*	永久本地	LMH/电池限流改写（385 行，上游不会收）
+drivers/pci/*	永久本地	PCIe pwrctrl/phy 板级增量
+drivers/phy/*	永久本地	qmp-pcie / ptn3222 板级增量
+drivers/video/backlight/*	永久本地	aw99706 背光驱动增量
+arch/arm64/boot/dts/qcom/*	在飞	elden.dts + sm8750.dtsi（M3-DTS v13 排 2026-12-21）
+arch/arm64/Kconfig	永久本地	平台选择/本地 Kconfig 增量
+arch/arm64/configs/*	永久本地	defconfig 增量（碎片 config 见 §1）
+arch/arm64/kernel/*	永久本地	setup.c 板级增量
+drivers/firmware/psci/*	永久本地	PSCI 板级增量
+drivers/hwtracing/coresight/*	在飞	coresight v5（ping 2026-12-18）
+tools/testing/selftests/*	永久本地	ntsync selftest 增量
