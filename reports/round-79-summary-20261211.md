@@ -17,7 +17,8 @@
 | **上游事实更新（已升格）** | 内容级复核通过：板 DTS `ca0eb21c2777` + board binding `65f5541efa94` + ADSP non-secure `6b032524be16` **都在 Bjorn `qcom-arm64-for-7.5-2` 的历史里** ⇒ **M3-DTS = 合入✅（维护者树取件）**，**12-21 的 v13 整篇投作废**（只余 delta 待裁） | `reports/m3-dts-merged-check-r79-20261211.md` |
 | **频门修好** | `send-rate.py` 答复 3 封/天上限曾是**死代码**（拦截值没并进 `blocked_all` + 拒发分支缺 `return 1`）⇒ 已修，selftest **42 → 47 PASS / 0 FAIL**（新增走真实 CLI 的接线用例） | `PITFALLS #907` |
 | **抬基线（今日实做）** | `versions/kernel-local-ledger.tsv` 加 **§2b M 档桶 33 行**，覆盖 7.4 树上 **132 个 M 文件**（此前只登记 4 行、且**没有任何门调用该台账**）⇒ 新门 **doctor §63**，A/M 双覆盖 0 缺 | `scripts/doctor/63-local-ledger.sh`、`scripts/kernel-local-ledger.py` |
-| **门禁** | `check-doctor` **FAIL=0 / WARN=17**；§63 单跑 0.14 s；`--staged-fast` FAIL=0 | 本节末命令 |
+| **门禁** | `check-doctor` **FAIL=0 / WARN=17**（收口前连跑 6 次全绿；§63 单跑 ≈0.14 s；`--staged-fast` FAIL=0） | 本节末命令 |
+| **间歇红（待观察，非本轮引入）** | 收口中途出现过 1 次 `FAIL=2`（§42 的 `--help 缺 G3` + `X1 副本删 lib 引用后 A4 仍绿`），**单独跑 §42 = FAIL=0**、随后 6 次全量全绿 ⇒ 与 r78 记的「doctor 51 S1 负载下假红」同类（并发/临时目录面），记一笔不立新坑 | 本节 |
 
 ---
 
