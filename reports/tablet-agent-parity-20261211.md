@@ -1,0 +1,70 @@
+# 平板成为第二台 agent 机（与 PC 对等）— 2026-12-11
+
+> 目的：PC 夜间断电 / USTC 网关冷却期间，平板能独立跑 pi agent 推进轻量项目
+> （Median / PiliPlus / pi-hub / pi-plugins；y700 与 lobcorp 是重型编译、limbus 缺前置，不在其上做）。
+> 本文件只记「做了什么 + 判据读数 + 与宿主的不对称」，机制细节看各件路径。
+
+## 1. 账户与入口（先前的"SSH 前置问题"结论）
+
+- 平板上**没有 `elden` 账户**，账户是 `xuqianhui1001`（uid 1001）。`ssh elden@192.168.7.1` 里的 `elden@`
+  会覆盖 `~/.ssh/config` 里的 `User xuqianhui1001` ⇒ 走密码认证 ⇒ 必然 `Permission denied`。
+- 正确入口：`ssh elden`（别名）或 `ssh elden-root`；`sudo -n` NOPASSWD 全程可用（`/etc/sudoers.d/010-xuqianhui1001`）。
+- 顺带修正：`~/.local/bin` 原为 `root:root`（旧 root 安装遗留）⇒ 已 `chown` 给 1001。
+
+## 2. 运行时（与宿主同版本，未在平板上编译）
+
+| 件 | 版本 / 位置 | 判据 |
+|---|---|---|
+| Node | `v24.22.0`（npmmirror 二进制，`~/.local/share/pi-node/v24.22.0`） | `node -v` |
+| pi | `1.9.1`（宿主整树 rsync，含 `prebuilds/linux-arm64/linux-platform-x11.node`） | `pi --version`；入口 `~/.local/bin/pi → ~/.pi/agent/bin/pi` |
+| litellm | `1.109.1`（`uv tool install`，python 3.13；宿主是 3.12） | `127.0.0.1:4000` LISTEN、`/health/liveliness` 200 |
+
+## 3. 配置对等面（宿主 → 平板）
+
+- `settings.json`：仅两处改动 —— ① 绝对路径 `/home/xuqianhui/…` → `/home/xuqianhui1001/…`（`pi-subagents` 那个包）；
+  ② `deviceId` 重新生成（不让两台共用设备身份）。`packages` 11 条全部 `pi list` 命中（含 `npm:@pi-archimedes/sudo@2.16.0`）。
+- `models.json` / `models-store.json` / `auth.json`（9 个 provider，600 权限）逐字节一致。
+- 同步面：`AGENTS.md`、`SKILLS-INDEX.md`、`skills/`、`extensions/`、`agents/`、`memory/`、`npm/`、`pi-subagents/`、`projects-memory/`、`mcp.json`。
+- 不同步面：`sessions/`(3.6G)、`state/`、`reports/`、`_archive/`、`missions/`、`plans/`、`.git/`（都不影响行为）。
+- 退役的非对等件：平板旧的 `extensions/ustc-gateway.ts`（自建 USTC provider）已移到
+  `~/.pi/agent/_archive-extensions/`——模型面改由本地 litellm 承担，与宿主同构。
+
+## 4. 网关（平板本地实例）
+
+- `~/litellm`（5.1M，排除 logs/backups/reports/sessions-litellm）+ 用户级 systemd 单元
+  `~/.config/systemd/user/ustc-litellm.service`（`ExecStart=%h/litellm/start.sh`，`Restart=always`），
+  `loginctl enable-linger` 已开 ⇒ 不登录也常驻。单实例 `:4000`（宿主的 blue/green + watchdog 未搬，平板不需要）。
+- **必要偏差 1**：`Environment=LITELLM_LOCAL_MODEL_COST_MAP=True`。平板访问不到
+  `raw.githubusercontent.com`，否则启动时 3 次重试各等 30–60 s（实测起不来）。
+- **必要偏差 2（宿主补丁清单已补齐）**：`proxy/utils.py` 的 None 守卫（`upstream stream is None` → 502）、
+  `_logging.py` 的 `datefmt` 加日期、`prisma>=0.11,<1.0`。三件照 `~/litellm/README.md`「重打清单」原样补上，
+  备份 `*.bak-<时间戳>`。
+
+## 5. 网络现态（决定了"能做什么"）
+
+| 目标 | 平板可达性 |
+|---|---|
+| `api.llm.ustc.edu.cn` | ✅ 直连（`/v1/models` 10 个模型） |
+| `api.deepseek.com` | ✅（**同一账号**的另一把 key，已配） |
+| `registry.npmjs.org` / `pypi.org` / `npmmirror` / `mirrors.ustc` / `gitlab.freedesktop` | ✅ |
+| `github.com` / `codeload.github.com` / `gitee.com` | ❌ TCP 443 全挡 ⇒ **仓库必须由 PC 预置**，平板离线改、回推等 PC |
+
+预置仓（rsync 到 `~/repos/`）：`Median`(136M)、`PiliPlus`(161M)、`pi-hub-suite`(353M)、`pi-plugins`(960M)。
+设备侧作业素材：`~/elden-night/{scripts,TASKS,PITFALLS,reports}`。
+
+## 6. 端到端判据（实测）
+
+- 通道 A（本地网关 `custom.ustc-pool/ustc-dsf`）：小请求 200 OK；插件工具注册可查（模型自述 `auto_switch` / `session_handoff` 均在）。
+- 通道 B（`deepseek/deepseek-flash` 官方直连）：**真活通过** —— 在 `~/repos/Median` 跑 `git log`/读 CHANGELOG/写文件，
+  产出 `~/reports/tablet-parity-probe.md`（6 行摘要，版本 2.8.0 / versionCode 110 / 提交 `c61c22d`）。
+- **当前池子到墙**：12h 档 6 把 key 全在 99–100%（k1、k4 已 100%），`ustc-pool budget` 读数
+  「已到墙：k1, k4，1h56m 后重置」 ⇒ 此刻走通道 A 的大请求返回 502
+  `upstream stream is None`（= 上游 422 budget_exceeded 后 fallback 链无 chunk）。**这不是配置缺陷，正是"冷却期"本身**。
+
+## 7. 宿主的已知不对称（不影响使用，记着别误判）
+
+- 宿主有 blue/green 双色 + `litellm-watchdog` + `campus-route-pin`/`pin-egress`；平板是单实例 + `Restart=always`。
+- 宿主 `~/litellm/tools/seed-ledger.py` 每次启动会探上游校准账本；平板同样跑（读数是同一批 key，账一致）。
+- 平板 RTC 失效（`RTC time: 1970-01-25`，`fake-hwclock` 已 mask）⇒ **夜间定时器一律 `OnCalendar` + 非 `Persistent`**，
+  且 `After=network-online.target`，否则断电重启会按 1970 年乱跑。
+- 可回收：旧 pi release 1.6.0/1.8.0/1.9.0（502M）+ 旧 node 22.23.5（201M）。
