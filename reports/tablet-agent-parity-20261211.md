@@ -94,16 +94,26 @@
 | 默认密钥环 | `~/.local/share/keyrings/默认密钥环.keyring`（600）；**文件是 `[keyring]` 明文格式** ⇒ 无口令、`lock-on-idle=false`、`lock-after=false` ⇒ **重启后自动可用，不会卡在锁态** |
 | 实测 | SSH 会话里 `secret-tool store/lookup` 往返 rc=0；probe 条目已清 |
 
-**凭据已搬一件**（其余不需要）：`pi web-search` / `provider=brightdata` / `field=apiKey`
-—— 从宿主 keyring 读出经 base64 传送，两侧内容同 `sha256:45fb1660…`（36 字符；差的那个字节只是宿主 `secret-tool` 输出末尾的换行）。
-判据：平板跑 `web_providers list` ⇒ **7/7 ready**（firecrawl/brave/exa/tavily/**brightdata**/anysearch/browser），
-证明插件→keyring 链路在 SSH 会话下真的通。
+**凭据统一为一种格式、每机只有一份副本（2026-12-11 22:5x 用户裁定）**：
 
-**不可搬/不需要的**：`github`/`gitee` 类 token（平板到不了那两个站）；USTC GitLab 走 **SSH 密钥**（已登记，不经 keyring）；
+- 单一存储 = **系统 keyring**，属性固定为
+  `secret-tool store --label "pi web-search <provider> <field>" service "pi web-search" provider <id> field apiKey|zone`
+  （与插件 `keyringAttrs()` 逐字一致；`zone` 仅 brightdata 用）。
+- 两台机器各 7 条：`firecrawl/brave/exa/tavily/anysearch/brightdata(apiKey+zone)`；
+  **`~/.pi/agent/web-search.env` 已在两侧删除**（宿主原文件里其实也存了一份 `BRIGHTDATA_API_KEY`，
+  与 keyring 同值 `sha256:45fb1660…` ⇒ 本来就是个重复副本）。
+- 判据（两侧各跑一次）：`web_providers list` ⇒ **7/7 `[ready] key=keyring:secret-tool`**；
+  真搜各一次 —— 宿主 Brave 1 命中、平板 Exa 1 命中。
+- 以后加后端只走一个入口：`node ~/pi-plugins/web-search/bin/websearch.mjs key <provider> <value>`（默认写 keyring），
+  不要再回 env 文件，否则又变成两份。
+- 顺带发现：**firecrawl 额度已用尽**（HTTP 402，`2026-12-20T11:37Z` 重置）⇒ 该后端现在会走 fallback，不是配置问题。
+
+**不搬/不需要的**：`github`/`gitee` 类 token（平板到不了那两个站）；USTC GitLab 走 **SSH 密钥**（已登记，不经 keyring）；
 `npm` 发布 token（发布不在平板上做）。平板侧的 `gh`/`glab` 与 `/usr/local/bin/git-credential-glab` 本来就已就位。
 
-**风险口径（写死）**：这个密钥环是**无口令明文** —— 安全性等同一把 600 权限文件，
-**不是加密存储**。不要把它的"在 keyring 里"当成加密；真正的保护靠 `~` 权限与不落仓库（全局规则 2/27）。
+**风险口径（写死）**：平板这个密钥环是**无口令明文** —— 安全性等同一把 600 权限文件，**不是加密存储**；
+宿主的 login keyring 才是加密的，但它依赖已登录图形会话（无 bus 时查询快速失败；插件有 5 s 上限 + miss 缓存，不会挂死）。
+真正的保护靠 `~` 权限与不落仓库（全局规则 2/27）。
 
 ## 9. 宿主的已知不对称（不影响使用，记着别误判）
 
