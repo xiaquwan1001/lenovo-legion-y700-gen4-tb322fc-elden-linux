@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1455
+- 报告总数：1460
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -16,7 +16,7 @@
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
 | `atl` | 29 | `atl-gap-r74-20261210.md` |
-| `phosh` | 27 | `phosh-elden8-r77-20261211.md` |
+| `phosh` | 28 | `phosh-elden8-r77-20261211.md` |
 | `mobian` | 26 | `mobian-7.3-quilt-pack-r73-20261210.md` |
 | `limbus` | 25 | `limbus-g2-integrity-r69-20261209.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
@@ -33,13 +33,14 @@
 | `m3` | 13 | `m3-dts-merged-check-r79-20261211.md` |
 | `osk` | 13 | `osk-code-logic-r73-20261210.md` |
 | `repo` | 13 | `repo-hygiene-r70-20261209.md` |
+| `round` | 12 | `round-75-summary-20261211.md` |
 | `stevia` | 12 | `stevia-candidate-only-r72-20261210.md` |
 | `comm` | 11 | `comm-lane-r67-20261209.md` |
-| `round` | 11 | `round-75-summary-20261211.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `aw88461` | 10 | `aw88461-trigger-r75-20261211.md` |
 | `camera` | 10 | `camera-frame-r76-20261211.md` |
 | `t84` | 10 | `t84-guido-r59-fork-corrupt-20261208.md` |
+| `userland` | 10 | `userland-divert-r80-20261211.md` |
 | `wcn7861` | 10 | `wcn7861-krzysztof-thread-r70-20261209.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
@@ -47,15 +48,14 @@
 | `m6` | 9 | `m6-dsi-phy-v3-20261126.md` |
 | `nt36536` | 9 | `nt36536-patch7-hotplug-20261202.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
-| `userland` | 9 | `userland-mirror-adjudication-20261127.md` |
 | `ux` | 9 | `ux-capture-harness-r77-20261211.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
+| `kernel` | 8 | `kernel-priv-converge-r80-20261211.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `send` | 8 | `send-rate-reply-semantics-20261211.md` |
 | `t83` | 8 | `t83-a-class-device-r60-20261208.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
-| `kernel` | 7 | `kernel-736-boot-verify-20261129.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
 | `aw86927` | 6 | `aw86927-v5-bot-triage-r72-20261210.md` |
@@ -169,6 +169,7 @@
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
 | `msg` | 2 | `msg-style-r246-r61-20261208.md` |
 | `n2` | 2 | `n2-patchwork-r65-20261208.md` |
+| `project` | 2 | `project-track-r80-20261211.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
@@ -310,7 +311,6 @@
 | `pms` | 1 | `pms-0.59-build-20261130.md` |
 | `preflight` | 1 | `preflight-tree-ref-accept-20261204.md` |
 | `preserve` | 1 | `preserve-abi-upstream-research-20261204.md` |
-| `project` | 1 | `project-audit-20261111.md` |
 | `py` | 1 | `py-static-scan-20261120.md` |
 | `qca` | 1 | `qca-fw-download-suspend-20261021.md` |
 | `r70` | 1 | `r70-review.md` |
@@ -710,9 +710,10 @@
 - `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
 - `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
 
-## `phosh`（27）
+## `phosh`（28）
 
 - `phosh-elden8-r77-20261211.md` — phosh elden8（两枚补丁）+ 上机（2026-12-11 第七十七轮）
+- `phosh-extkbd-semantics-r80-20261211.md` — 外接键盘 ⇒ 输入法：语义层事实、上游现态、三条设计（r80 lane B，2026-12-11）
 - `phosh-alt-tab-r72-20261210.md` — phosh T115 二阶：Alt+Tab 展开概览不再聚焦搜索框（第七十二轮 lane K，2026-12-10）
 - `phosh-pipeline-r73-20261210.md` — phosh 平台面判读（第七十三轮 lane d，2026-12-10）
 - `phosh-repack-deb-r72-20261210.md` — phosh .deb 重打包（r72 收口）—— `dpkg -V` 清零
@@ -1091,6 +1092,21 @@
 - `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
 - `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
 
+## `round`（12）
+
+- `round-75-summary-20261211.md` — 第七十五轮（2026-12-11）一页读数 — 两封来信的后续处置 + 一封新闭口 + 一条门禁缺陷
+- `round-76-summary-20261211.md` — 第七十六轮（2026-12-11 下午）一页读数 — 时序件 / T120 上机 / 相机取帧门 / 0003 self-NACK
+- `round-77-summary-20261211.md` — 第七十七轮（2026-12-11 15:0x–17:4x）一页读数 — UX 四件 / elden8 上机 / phoc 隔离门 / 验收机判化立项
+- `round-79-summary-20261211.md` — 第七十九轮一页读数（2026-12-11 18:5x–19:5x CST）
+- `round-80-summary-20261211.md` — 第八十轮一页读数（2026-12-11 20:2x–21:0x CST；设备不可用，四条 lane 全主机侧）
+- `round-72-summary-20261210.md` — 第七十二轮一页读数（2026-12-10）
+- `round-73-summary-20261210.md` — 第七十三轮 一页读数（2026-12-10，6 lane + 1 补派，零外发）
+- `round-67-summary-20261209.md` — 第六十七轮一页（2026-12-09）—— P40 热点挂起 + 4 lane 收口
+- `round-68-summary-20261209.md` — 第六十八轮一页读数（2026-12-09）
+- `round-69-summary-20261209.md` — 第六十九轮一页读数（2026-12-09）
+- `round-70-summary-20261209.md` — 第七十轮一页读数（2026-12-09）
+- `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
+
 ## `stevia`（12）
 
 - `stevia-candidate-only-r72-20261210.md` — T118(4b)「隐藏 OSK 键盘区、只保留候选栏」· 第七十二轮 lane I（重派）· 2026-12-10
@@ -1119,20 +1135,6 @@
 - `comm-triage-r37-20261206.md` — R2 外部回复巡检（第三十七轮，2026-12-06T14:0xZ 现查，零外发 / 零投递 / 零回帖）
 - `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
 - `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
-
-## `round`（11）
-
-- `round-75-summary-20261211.md` — 第七十五轮（2026-12-11）一页读数 — 两封来信的后续处置 + 一封新闭口 + 一条门禁缺陷
-- `round-76-summary-20261211.md` — 第七十六轮（2026-12-11 下午）一页读数 — 时序件 / T120 上机 / 相机取帧门 / 0003 self-NACK
-- `round-77-summary-20261211.md` — 第七十七轮（2026-12-11 15:0x–17:4x）一页读数 — UX 四件 / elden8 上机 / phoc 隔离门 / 验收机判化立项
-- `round-79-summary-20261211.md` — 第七十九轮一页读数（2026-12-11 18:5x–19:5x CST）
-- `round-72-summary-20261210.md` — 第七十二轮一页读数（2026-12-10）
-- `round-73-summary-20261210.md` — 第七十三轮 一页读数（2026-12-10，6 lane + 1 补派，零外发）
-- `round-67-summary-20261209.md` — 第六十七轮一页（2026-12-09）—— P40 热点挂起 + 4 lane 收口
-- `round-68-summary-20261209.md` — 第六十八轮一页读数（2026-12-09）
-- `round-69-summary-20261209.md` — 第六十九轮一页读数（2026-12-09）
-- `round-70-summary-20261209.md` — 第七十轮一页读数（2026-12-09）
-- `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
 
 ## `sensors`（11）
 
@@ -1186,6 +1188,19 @@
 - `t84-rotate-button-ui-20261201.md` — T84 第二步：旋转建议按钮 UI（layer-shell 小圆钮）+ 位置几何机判
 - `t84-rotation-suggest-mvp-20261201.md` — T84 第一步：phosh 旋转意图状态机（suggested-transform）+ 机判脚本
 - `t84-t85-upstream-verdict-20261201.md` — T84/T85 上游判定：该不该发、发到哪（含查重）— 2026-12-01/03
+
+## `userland`（10）
+
+- `userland-divert-r80-20261211.md` — 用户态 divert/hold 逐件分流（r80 lane C，2026-12-11）
+- `userland-mirror-adjudication-20261127.md` — 用户态镜像 13 组同名不同内容 —— 逐组裁定（2026-11-27，父代理）
+- `userland-mirror-gate-20261127.md` — 用户态镜像一致性门（T9，A9/A10）— 2026-11-27
+- `userland-drift-audit-20261121.md` — 用户态部署漂移只读审计（2026-11-21）
+- `userland-dealpine-audit-20261026.md` — 用户态去 Alpine 化审计（T20 补欠账，2026-10-26）
+- `userland-service-consolidation-20261025.md` — 用户态入口收敛（`/init` ↔ `local.d` ↔ 服务管理器）2026-10-25
+- `userland-service-inventory-20261025.md` — 用户态驱动/服务独立固化 — 审计与落地（2026-10-25）
+- `userland-auto-rotation-toggle-20261011.md` — 用户态新增：自动旋转开/关快速设置磁贴（2026-10-11）
+- `userland-dark-brightness-verify-20261011.md` — 桌面用户态收口：深色/主题（G1-26/27）与亮度滑块（G1-28）—— 上机复核（2026-10-11）
+- `userland-display-scale-refresh-20261011.md` — 用户态显示修正：刷新率固定 165 Hz + 非整数缩放显示 100%（2026-10-11）
 
 ## `wcn7861`（10）
 
@@ -1272,18 +1287,6 @@
 - `scripts-index-20261120.md` — scripts/ 索引（arch-audit P1#3）— 生成器 + 地图
 - `scripts-index-gate-20261120.md` — scripts/README.md 索引新鲜度门（check-doctor §24）— 2026-11-20
 
-## `userland`（9）
-
-- `userland-mirror-adjudication-20261127.md` — 用户态镜像 13 组同名不同内容 —— 逐组裁定（2026-11-27，父代理）
-- `userland-mirror-gate-20261127.md` — 用户态镜像一致性门（T9，A9/A10）— 2026-11-27
-- `userland-drift-audit-20261121.md` — 用户态部署漂移只读审计（2026-11-21）
-- `userland-dealpine-audit-20261026.md` — 用户态去 Alpine 化审计（T20 补欠账，2026-10-26）
-- `userland-service-consolidation-20261025.md` — 用户态入口收敛（`/init` ↔ `local.d` ↔ 服务管理器）2026-10-25
-- `userland-service-inventory-20261025.md` — 用户态驱动/服务独立固化 — 审计与落地（2026-10-25）
-- `userland-auto-rotation-toggle-20261011.md` — 用户态新增：自动旋转开/关快速设置磁贴（2026-10-11）
-- `userland-dark-brightness-verify-20261011.md` — 桌面用户态收口：深色/主题（G1-26/27）与亮度滑块（G1-28）—— 上机复核（2026-10-11）
-- `userland-display-scale-refresh-20261011.md` — 用户态显示修正：刷新率固定 165 Hz + 非整数缩放显示 100%（2026-10-11）
-
 ## `ux`（9）
 
 - `ux-capture-harness-r77-20261211.md` — 录屏式 UX 采样工具 `scripts/ux-capture.sh`（r77，2026-12-11）
@@ -1307,6 +1310,17 @@
 - `voice-models-ondevice-20261130.md` — 语音模型按设备实测换件：终稿 small-q8_0（快 2.1×）、partial base-q8_0（单次 0.6 s）（2026-11-30）
 - `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
 - `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
+
+## `kernel`（8）
+
+- `kernel-priv-converge-r80-20261211.md` — 内核私有改动收束（r80 lane A，2026-12-11）
+- `kernel-736-boot-verify-20261129.md` — 7.3.6 日常基线 · 零写盘上机验证（T68 收尾，2026-11-29）
+- `kernel-736-dev-baseline-20261129.md` — kernel-736-dev-baseline-20261129 — 在机开发基线跟上 latest stable 7.3.6
+- `kernel-lts-replay-20261129.md` — 内核 LTS 基线重放（R1.2，7.2.15）— 2026-11-29
+- `kernel-replay-assets-20261129.md` — 内核可重放资产重建（R1.0，P1 lane）— 2026-11-29
+- `kernel-upstream-delta-20261129.md` — 最新上游内核源码增量调研（对齐我们的工作面）— 2026-11-29
+- `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
+- `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
 
 ## `m4`（8）
 
@@ -1362,16 +1376,6 @@
 - `wl2868c-v2-20261029.md` — wl2868c 驱动系列 v2 重生成（备料，不投递）— 2026-10-29
 - `wl2868c-20261028.md` — wl2868c binding（M4-1）重生成与 v2 投递 — 2026-10-28
 - `wl2868c-driver-20261028.md` — wl2868c 驱动本体：基线与上游可接受性 — 2026-10-28
-
-## `kernel`（7）
-
-- `kernel-736-boot-verify-20261129.md` — 7.3.6 日常基线 · 零写盘上机验证（T68 收尾，2026-11-29）
-- `kernel-736-dev-baseline-20261129.md` — kernel-736-dev-baseline-20261129 — 在机开发基线跟上 latest stable 7.3.6
-- `kernel-lts-replay-20261129.md` — 内核 LTS 基线重放（R1.2，7.2.15）— 2026-11-29
-- `kernel-replay-assets-20261129.md` — 内核可重放资产重建（R1.0，P1 lane）— 2026-11-29
-- `kernel-upstream-delta-20261129.md` — 最新上游内核源码增量调研（对齐我们的工作面）— 2026-11-29
-- `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
-- `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
 
 ## `waydroid`（7）
 
@@ -2080,6 +2084,11 @@
 - `n2-patchwork-r65-20261208.md` — N2 — nt36536 panel v3 在 patchwork.freedesktop.org 的网页复核 r65（2026-12-08）
 - `n2-panel-replay-20261201.md` — N2 重放：nt36536 panel 4 枚 → v7.4-rc5（2026-12-01）
 
+## `project`（2）
+
+- `project-track-r80-20261211.md` — 多项目进度跟踪 · r80 lane D（2026-12-11，零设备、零外发、只读 GET）
+- `project-audit-20261111.md` — 项目整理审计 2026-11-11
+
 ## `pstore`（2）
 
 - `pstore-ram-initrd-guard-20261116.md` — pstore/ram 拒绝与 initrd 重叠的 zone —— 落地与门禁（2026-11-16）
@@ -2665,10 +2674,6 @@
 ## `preserve`（1）
 
 - `preserve-abi-upstream-research-20261204.md` — preserve ABI 上游化前置调研（lane e，2026-12-04）
-
-## `project`（1）
-
-- `project-audit-20261111.md` — 项目整理审计 2026-11-11
 
 ## `py`（1）
 

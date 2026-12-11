@@ -66,6 +66,7 @@ drivers/gpu/drm/msm/msm_iommu.c	continuous-splash（msm_iommu_record_boot_frameb
 drivers/usb/dwc3/*	dwc3 v17 系列	在飞	M3 在飞（ping 2026-12-16）	M3	维护者取件
 sound/soc/qcom/qdsp6/audioreach.c	send_cmd_sync 返回值检查	待上游化	上游无此检查；可作独立小贴	（未排期）	立项
 sound/soc/qcom/qdsp6/audioreach.c	audioreach_gpr_dest_domain()	等抬基线	上游 ≥7.4 已含；抬 7.4 时删本地副本（已回移，差异为零）	抬基线	基线 ≥7.4
+drivers/usb/typec/mux.c	fwnode_typec_switch_get() sw_devs[] 零初始化	等抬基线	等价上游 03f220903fa4（usb: typec: mux: initialize orientation switch array，torvalds master 2026-11-20 现查，7.4 已带）；lts-74 树 v7.4-base..HEAD 对该文件零 diff（冲突裁决「仅 { } vs {}，取上游」，reports/lts-74-s2-20261210.md §3），抬 ≥7.4 即自然消失	抬基线	基线 ≥7.4
 # ---- §1b 7.4 抬基线的两处「上游形状变更跟随」（2026-12-11，S2；6 列 = 与 §2 同口径）
 drivers/gpu/drm/msm/adreno/a8xx_catalog.c	a830 chip_ids 0x44050001→0x44050000	等抬基线	迁就发行版 Mesa 26.2.x（无 830v1）；切「Mesa ≥26.3.1 + DT/catalog 回 5001」时与 dts 那行一起删	M6/S2	Mesa ≥26.3.1
 arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts	&gpu compatible + &gpu_zap_shader firmware-name 板级覆盖	永久本地	0017（与 catalog 降级同号）、0018（7.4 把 zap 固件名板级化）；切 5001 时同步改第一项	T88/S2	切 5001 时

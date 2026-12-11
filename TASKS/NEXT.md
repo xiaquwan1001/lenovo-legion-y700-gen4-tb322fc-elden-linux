@@ -100,6 +100,11 @@
 > 验收机判化立项 = `TASKS/next/T127.md`（≈70% 动作面可下沉，缺件 `ds-probe`/`uhid-kbd`/`cursor-capture`）；`gate.sh --all` **PASS=22 / FAIL=0 / SKIP=0**，`check-doctor` FAIL=0 / WARN=18。
 > **📚 第七十八轮（2026-12-11 17:4x 派发）**：派单 = `.pi/plans/2026-12-11-第七十八轮/{PLAN.md,gate.sh}` ——
 > T127 D1 出件（`ds-probe`+`uhid-kbd`，读数 = `reports/t127-d1-tools-r78-20261211.md`）/ E5 触屏标定修 `device-ctl`（`PITFALLS #895` 镜像支）/ aw88461 v2 替换件备料（台账 B23）/ D10 通信（12-12 ping-06 + bot 扫）/ 前摄取帧（gc08a8→csiphy4→csid1→vfe1_rdi0→`/dev/video3`，读数 = `reports/camera-front-r78-20261211.md`）。
+> **📚 第八十轮（2026-12-11 20:2x–21:0x，4 lane 全主机侧；设备不可用；一页 = `reports/round-80-summary-20261211.md`）**：
+> ① 内核私有改动收束：`kernel-local-ledger --check` **1→0**、候选表 21 行（可上游化 7 / 无上游路径 9 / 需上机 4）、备料 1 件 = `patches/upstream/r80-q6apm-check-20261211/`（门全绿，未发）；
+> ② phosh 外接键盘语义 = **不需要新协议语义**（`zphoc_device_state_v1 keyboard=4 since=2` 已在，缺 stevia 候选栏档 / grab / phoc uinput 判据），草案 `out/phosh-extkbd-r80/{ISSUE-stevia,ISSUE-phosh,ISSUE-phoc}.md`；
+> ③ 用户态 divert 15 行分流（等上游 10 / 上游可投 3 / 永久本地 2；phoc !830、stevia !344、phosh !2013 实已 closed）；
+> ④ 多项目跟踪 13 行（droidloom **v0.1.0-64** 触发已成立；§7 漂移 9 处已同步）；`gate.sh --all` **PASS=41 / FAIL=0 / SKIP=0**。
 
 > **★2026-12-05 第十五轮 → 第二十五轮（一天 11 轮）的逐轮叙事已逐字下沉**（原 `TASKS/NEXT.md` 20–84 行，零删改）→ `sessions/2026-12-05-§4-轮次叙事下沉.md`；抽段区间、sha 对与回滚见 `reports/doc-trim4-20261205.md`。本节只留开放项与指针。
 
