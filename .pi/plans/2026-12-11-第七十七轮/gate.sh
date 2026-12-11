@@ -56,6 +56,17 @@ if [ -s "$R_ISO" ]; then
   else sk "候选件或源文件不在，未核 mtime"; fi
 else sk "隔离验证报告未交（lane C 上机必须等它）"; fi
 
+echo "== lane D: 验收机判化可行性（用户加单）=="
+R_D=reports/input-sim-feasibility-r77-20261211.md
+if [ -s "$R_D" ]; then
+  ok "可行性报告在（$(wc -l <"$R_D") 行）"
+  grep -q 'uhid' "$R_D" && ok "报告给了假物理键盘的 uhid 路" || bad "报告缺 uhid 判据"
+  grep -q 'uinput-touch' "$R_D" && ok "报告复用了在役 uinput-touch" || bad "报告没核在役触摸件"
+  grep -qE 'E5|TouchPoints' "$R_D" && ok "报告给了落点标定（TouchPoints）" || bad "报告缺落点标定"
+  grep -q '不可机判' "$R_D" && ok "报告列了不可机判的残余" || bad "报告没列残余（会假装全可机判）"
+  [ -s TASKS/next/T127.md ] && ok "台账 T127 在" || bad "台账 T127 未立"
+else sk "可行性报告未交"; fi
+
 echo "== 零外发（本批不得发邮件/投上游）=="
 if git status --porcelain -- versions/send-log.tsv versions/send-approvals.tsv 2>/dev/null | grep -q .; then
   bad "发送台账有改动（本批应零外发）"

@@ -187,3 +187,47 @@
   ② 查重——同类 issue 与 MR（含 closed）都要查到，命中就回帖而不是新开；③ AI 辅助披露 + 每条论断的可复现证据（技能 `upstream-pr-etiquette`）。
   发完**同一轮**把链接、iid、发送时间、以及“已核贡献要求/已核查重”的读数写进 `TASKS/next/T109.md` 台账与 `reports/`。频率：同一仓每轮 ≤1 条（`PITFALLS #847` 同类理由）。
   注意：本条**不覆盖**内核补丁/上游信件（那些仍走上一条 `send-approval.sh` 闸），也不覆盖其他 GitLab/GNOME 项目。
+
+---
+
+## 8. 项目描述细则（2026-12-11 自 AGENTS.md 下沉）
+
+> 起因：全局 `docs-health` 有「项目 AGENTS.md ≤8 KB」门（常驻层只留禁/必须/命令入口/判据口径）。
+> 本节承接从 `AGENTS.md` 移出的操作细节；`AGENTS.md` 只留一到两行 + 指到这里的节号。
+
+### 8.1 chroot 构建免密入口（2026-12-07 用户授权）
+
+- 入口只有一条：`sudo -n /usr/local/sbin/elden-chroot-build <源树> --name <名> [--test <名>…] -- <meson 参数…>`。
+  该脚本 root 拥有，sudoers 只放行这一条命令；chroot 内构建降权 **uid 1000**；源树白名单 = `~/y700-elden`、`~/elden-cache`、`~/src`、`/tmp`。
+- 仓库侧封装 = `scripts/build-phosh-fork-tests.sh`（`--detach` 转后台）。
+- **不要再写 `sudo bash scripts/...`**——那条不在免密面内，会卡在密码提示（非交互会话直接死等）。
+- 适用范围：phosh/phoc/stevia 这类要 sid 依赖齐的 chroot 构建。内核（aarch64-linux-gnu 交叉）与 musl 用户态不走这条。
+
+### 8.2 上机之前先过 QEMU
+
+- 判据：凡是要烧设备 / 人肉看屏 / 进 `fastboot` 的验证，先补一条 QEMU 对照（`scripts/qemu-full-chain-smoke.sh`，单轮 ~35 s）并配负数对照；
+  QEMU 判不了的面（真外设、EFI-stub 差异、电源域）必须在报告里**显式写「需上机」**，不得用 QEMU 绿冒充上机绿。
+- 配方与边界：`reports/qemu-usage-survey-20261112.md`（`-M virt,acpi=off`；`ramfb` 能出字、`virtio-gpu` 不能）。
+
+### 8.3 能力缺口默认上游化（2026-11-25 用户定）
+
+- 触发面：上游缺能力 / 驱动 / 控制链 / 接口（范例 = 数据线 SDP 只 100 mA，mainline 无 charger 控制链）。
+- 默认动作三步：① 查上游是否已有人在做（issue / MR / 邮件列表）；② 按 `TASKS/README.md` §7 口径**尝试**提 PR/MR/issue；
+  ③ 把缺口写成台账待办行，与「本机规避」并列记录，**不得用规避替代立项**。
+- 闸不变：投递走 §7（`scripts/send-approval.sh --request`）；立项、备料、门禁、文本起草**不等放行**。
+
+### 8.4 G1 上游化分级（M 系列）
+
+- 分级与顺序**只认 `TASKS/README.md` §7**（M 系列），循环里引用必须带章节号；checkpatch / DTC / `dtbs_check` 绿是出件前置。
+
+### 8.5 G2 验收口径（推导链）
+
+- 路线裁决与推翻条件 = `reports/android-compat-route-decision-20261128.md`；路线表 = `TASKS/ANDROID-COMPAT.md` §6。
+- 验收一律按「取证判定」写：GMS 登录 / Play Integrity / SafetyNet / Widevine 各自做到哪一级，附可复现证据；
+  不预设「不可能」，也不承诺结果（`RESOURCES/README.md` §1.3）。
+
+### 8.6 构建槽位与 A/B 测量（AGENTS.md 只留一行的那条）
+
+- 内核构建统一走 `kbuild()`（`scripts/env-build.sh`）：开编自动 `build-slot take`、结束（含失败）自动 `drop`，并行度用**授予值**。
+- 开关：`ELDEN_NO_SLOT=1` 关掉自动槽位（A/B 测量用）、`ELDEN_SLOT_STRICT=1` 改成「拿不到就不编」。
+- 非 kbuild 的构建才手动 `slots run`（预算口径 = 全局 `~/host-budget/BUDGETS.md`）；手动 `build-slot take/drop` 只留给非 kbuild 场景。

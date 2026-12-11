@@ -22,8 +22,10 @@
 > instrumented 件取证 `wlr_virtual_keyboard_v1` 的 `is_libinput=0 / is_keyboard=0`（`PITFALLS #904` 补记，
 > 新坑 = 「README 说重编了但件比源旧」，判据 = 件 mtime > 源 mtime，已进 r77 gate）。
 > ② **lane C 上机前移到 H41 之后**（避免与 elden8 验收混变量），插拔判据 = `TASKS/HUMAN.md` **H42**。
-> ③ **新立项（用户加单）**：把人工验收转成机械可判——自编 debug 驱动 / uinput 设备 / Wayland 注入能否原生模拟
-> 触屏、外接键鼠；子代理 researcher 正在出体系报告（报告落盘后再补路径，未交前不引用）。
+> ③ **新立项（用户加单）= `TASKS/next/T127.md`**：把人工验收转成机械可判——触屏模拟已成熟（`uinput-touch` 在役
+> `f1f874e8…`）、假物理键盘只剩 **uhid** 一条路（`uinput` 的 syspath 正是 lane C 补丁要排除的）、假鼠标走 `wlrctl pointer`
+> （不产 evdev）、光标/落点两个已知限制都有机判替代（`TouchPoints` D-Bus 画触点 / `ext_image_copy_capture` 的 `PAINT_CURSORS`）；
+> **约 70% 动作面可下沉**，缺件 = `ds-probe`/`uhid-kbd`/`cursor-capture`；报告 = `reports/input-sim-feasibility-r77-20261211.md`。
 > ④ 门禁：r77 `gate.sh` **PASS=16 / FAIL=0 / SKIP=0**（新增 lane C 隔离三条）；`check-doctor` FAIL=0 / WARN=16（C 类存量）。
 > **★ 2026-12-11 16:4x CST（第七十七轮续：UX 批 + elden8 上机）**：
 > ① **T125 已收口**（用户 H40「验收通过」）；鼠标拖抽屉能停中间态、短按仍开关、OSK 可拖收起、触屏零回归。
