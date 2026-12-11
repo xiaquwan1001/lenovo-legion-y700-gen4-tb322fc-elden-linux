@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1466
+- 报告总数：1467
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -35,9 +35,9 @@
 | `repo` | 13 | `repo-hygiene-r70-20261209.md` |
 | `round` | 12 | `round-75-summary-20261211.md` |
 | `stevia` | 12 | `stevia-candidate-only-r72-20261210.md` |
+| `aw88461` | 11 | `aw88461-marco-review-r82-20261212.md` |
 | `comm` | 11 | `comm-lane-r67-20261209.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
-| `aw88461` | 10 | `aw88461-trigger-r75-20261211.md` |
 | `camera` | 10 | `camera-frame-r76-20261211.md` |
 | `m6` | 10 | `m6-merged-check-20261212.md` |
 | `t84` | 10 | `t84-guido-r59-fork-corrupt-20261208.md` |
@@ -1124,6 +1124,20 @@
 - `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
 - `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
 
+## `aw88461`（11）
+
+- `aw88461-marco-review-r82-20261212.md` — aw88461 10 枚系列的 Marco 评审与 sashiko 分诊（2026-12-12 06:1x–07:0x CST）
+- `aw88461-trigger-r75-20261211.md` — aw88461 trigger 拆分对表 + 本板播放回归（第七十五轮 lane T，2026-12-11）
+- `aw88461-v2-0003-fix-r78-20261211.md` — aw88461 v2 替换件备料（r78 lane C，台账 B23）—— 2026-12-11
+- `aw88461-v2-followup-prep-20261211.md` — aw88461 v2 → follow-up 备料（B23 第二段）—— 2026-12-11
+- `aw88461-v2-prep-20261211.md` — aw88461 v2 备料（B23 lane）—— 2026-12-11
+- `aw88461-followup-review-r72-20261210.md` — aw88461 followup 系列 — 独立复核（r72，read-only）
+- `aw88461-marco-reply-r74-20261210.md` — aw88461 / Marco Giunta —— 回信文风审计 + 两枚驱动增量（r74，2026-12-10）
+- `aw88461-marco-triage-r72-20261210.md` — aw88461 —— Marco Giunta 三封评审的判读与增量补丁（r72，2026-12-10）
+- `aw88461-replies-sent-r73-20261210.md` — aw88461 三封回信已实发（r73，2026-12-10）
+- `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
+- `aw88461-upstream-prep-20261201.md` — aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
+
 ## `comm`（11）
 
 - `comm-lane-r67-20261209.md` — comm-lane r67（2026-12-09）— lane b 通信与外发：**B19 未发（频率门 rc=1，按停手条件停）** + 收信分诊 + bot-review
@@ -1151,19 +1165,6 @@
 - `sensors-ssc-restored-20261127.md` — ★ 传感器回来了：主线 Linux 上 SSC 三属性全 true + `ssccli` 出真值（2026-11-27 收口）
 - `sensors-692-backport-test-20261126.md` — 工单 S2 — fastrpc SENSORS_PD 回移试验核（传感器 #692 根因假设检验）· 2026-11-26
 - `sensors-hexagonrpcd-20261126.md` — 工单 S：`hexagonrpcd -s` 开机即硬崩的根因分析与落地路线（2026-11-26）
-
-## `aw88461`（10）
-
-- `aw88461-trigger-r75-20261211.md` — aw88461 trigger 拆分对表 + 本板播放回归（第七十五轮 lane T，2026-12-11）
-- `aw88461-v2-0003-fix-r78-20261211.md` — aw88461 v2 替换件备料（r78 lane C，台账 B23）—— 2026-12-11
-- `aw88461-v2-followup-prep-20261211.md` — aw88461 v2 → follow-up 备料（B23 第二段）—— 2026-12-11
-- `aw88461-v2-prep-20261211.md` — aw88461 v2 备料（B23 lane）—— 2026-12-11
-- `aw88461-followup-review-r72-20261210.md` — aw88461 followup 系列 — 独立复核（r72，read-only）
-- `aw88461-marco-reply-r74-20261210.md` — aw88461 / Marco Giunta —— 回信文风审计 + 两枚驱动增量（r74，2026-12-10）
-- `aw88461-marco-triage-r72-20261210.md` — aw88461 —— Marco Giunta 三封评审的判读与增量补丁（r72，2026-12-10）
-- `aw88461-replies-sent-r73-20261210.md` — aw88461 三封回信已实发（r73，2026-12-10）
-- `aw88461-sashiko-review-20261201.md` — aw88461 sashiko-bot 自动评审（2026-12-01）—— 5 条意见的逐条核查与整改
-- `aw88461-upstream-prep-20261201.md` — aw88461 上游化备料（G-E1）——取证 / 拆件 / 门禁 / 对齐偏离（2026-12-01）
 
 ## `camera`（10）
 

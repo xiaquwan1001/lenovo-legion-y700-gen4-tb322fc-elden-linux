@@ -16,6 +16,11 @@
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
 ## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-12（06:2x CST，**M6 已取件复核 ⇒ ping 撤销**；上一条 = 第七十九轮收口））
+> **★ 2026-12-12 07:0x CST（aw88461：Marco 人评 + sashiko 分诊；回信草稿未发，待 H45）**：
+> ① **dvdd 指控成立（真 bug）**：`0003` 用 `devm_regulator_get_enable_optional()`（`devres.c:83-99` 把 `-ENODEV` 原样返回）而 `0001` 刚把 `dvdd-supply` 改成可选 ⇒ 没写轨的板 probe 失败；v2 改非 optional。
+> ② **I2SEN 指控本机不复现**：寄存器实测（新工具 `scripts/dev/aw88461-i2c.py`）—— 空闲 `SYSCTRL=0xd343`（profile 已置 I2SEN）、I2SEN=0 时 PLL 仍锁（`SYSST=0x0211`、NOCLKS bit5=0），置回 I2SEN 才出现 SWITCHING(bit8) ⇒ 按他建议 **v2 删全部 I2SEN 动作**。
+> ③ sashiko 10 封去重 4 类（dvdd 7 封 / shutdown 5 封 / FW_LOADER 1 封 / Fixes: 3 封）；回信草稿 44 行在 `out/mail-r82/`。**12-13 是否停排待裁**。
+> 判据 = `reports/aw88461-marco-review-r82-20261212.md`。
 > **★ 2026-12-12 06:2x CST（M6 DSI-PHY v3 已取件，内容级可证）**：`msm-next` `ad98aa1f1119e3`（Dmitry committed **2026-12-06T11:50:28Z**，author = 我们 v3 件）
 > diff 与 `patches/upstream/m6-dsi-phy-v3-20261126/0001-*.patch` 逐字相同（同 hunk `@@ -1096,6 +1096,7 @@`、同 `writel(0xc0, …PLL_SYSTEM_MUXES)`）⇒ 台账 M6 `在飞`→`合入✅`；
 > **ping-06（原排 2026-12-12）撤销**（CALENDAR 行 `CANCELLED`）→ H16 的 7 封 ping 降为 **6 封**；本批零外发、未上机。判据 = `reports/m6-merged-check-20261212.md`（三条 `curl` 原始读数）。

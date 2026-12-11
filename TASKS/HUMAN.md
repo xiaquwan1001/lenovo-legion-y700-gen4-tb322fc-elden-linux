@@ -10,6 +10,8 @@
 > **ATL 上游（`gitlab.com/android_translation_layer/*` 的 issue/MR）不在此列**：2026-12-06 用户改为「默认允许、发完报备」常设授权
 > （`.pi/AGENT-OPS.md` §7；台账 `TASKS/next/T109.md`），发前只需核贡献要求 + 查重。
 
+| **H45** | **审 aw88461 回 Marco 的草稿（并定 12-13 排期）**：2026-12-11T11:31Z Marco 回了长文（流程 4 条 + 技术 3 条：没 Cc 他 / dvdd `_optional` 与 binding 自相矛盾 / 再次 <24h 连投 / 注释与延迟宏与混装 / 缺 `Fixes:`）；**技术两条我已落定因**（dvdd = 真 bug，源码 `regulator/devres.c:83-99`；I2SEN = 本机寄存器实测 NOCLKS 不复现，但按他的建议“别动 I2SEN”改）⇒ 草稿 = `out/mail-r82/reply-marco-20261212.txt`（**未发**）。**要你两个决定**：① 这封回信发不发／改哪句；② **12-13 的 aw88461 两件是否改并入 12-18 的 v2**（我建议并入：他明确说“慢下来”，草稿也承诺 v2 不早于 12-18） | 先因：`reports/aw88461-marco-review-r82-20261212.md`（含 §3 的寄存器原始读数与 §4 的 v2 改动清单）；草稿 44 行、纯 ASCII、AI 披露在末尾；待发回信只需 `python3 ~/.local/bin/send-mail-ustc.py out/mail-r82/reply-marco-20261212.txt …`（reply 类不受 send-approval 闸，但按 §7 仍呈你核） | 你一句「发」/「改哪句」/「12-13 并入 v2」；发前重跑 `scripts/send-rate.py --check`（reply 类只按地址限 3 封/天） | `reports/aw88461-marco-review-r82-20261212.md` · `out/mail-r82/reply-marco-20261212.txt` · `patches/upstream/aw88461-followup-20261210/` · `TASKS/UPSTREAM.md` §7 aw88461 行 |
+
 | **H36** | ✅ **已发（2026-12-10T12:39:21Z，note 2962674）** — 用户「h36 可以发」后贴到 phoc#436，201 Created + 回读逐字相等（sha 2534ba9d222e17），书记 `out/gitlab-r74/SENT.md`；`send-rate --check --series phoc-436-retraction` rc=0。**未关 issue**（正文把关闭权交回维护者；他 ack 后下一步 = `PUT issues/436 state_event=close`）。原申请说明见本节历史（稿 = `out/gitlab-r73-phoc/reply-guidog-draft-v3.md`，r74 追加了一段答 guidog 08:26Z 的两条猜测） | 读数 = `out/gitlab-r74/SENT.md`、`out/gitlab-r74-post.json`、`out/gitlab-r74-readback.json` |
 
 | # | 动作 | 我准备的件 | 判据 | 指针 |
