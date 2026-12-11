@@ -1,0 +1,162 @@
+diff --git a/src/cursor.c b/src/cursor.c
+index ea7f613..3e06237 100644
+--- a/src/cursor.c
++++ b/src/cursor.c
+@@ -36,6 +36,11 @@
+ 
+ #define PHOC_ANIM_DURATION_SUGGEST_STATE_CHANGE 200
+ 
++/* A drag only starts once the pointer moved further than this: a plain click
++ * must stay a click. Well below the drag surface's accept threshold (16) so
++ * that the surface starts following the pointer right away. */
++#define PHOC_POINTER_DRAG_SLOP 4.0 /* logical pixels */
++
+ /* A touch only counts as a tap if it ends close to where it started and quickly.
+  * Only a tap asks the input method to show its surface again: dragging to scroll
+  * a page starts with the very same touch down, so activating on touch down would
+@@ -53,6 +58,13 @@ static GParamSpec *props[PROP_LAST_PROP];
+ typedef struct _PhocCursorPrivate {
+   /* Would be good to store on the surface itself */
+   PhocDraggableLayerSurface *drag_surface;
++  /* A pointer press can still turn out to be a click, so the drag is only
++   * started once the pointer moved, see on_drag_begin() */
++  struct {
++    gboolean                   pending;
++    double                     x;
++    double                     y;
++  } drag_pending;
+   GSList                    *gestures;
+ 
+   /* The compositor tracked touch points */
+@@ -1063,6 +1075,7 @@ on_drag_begin (PhocGesture *gesture, double lx, double ly, PhocCursor *self)
+   g_assert (PHOC_IS_CURSOR (self));
+ 
+   priv->drag_surface = NULL;
++  priv->drag_pending.pending = FALSE;
+   layer_surface = phoc_desktop_layer_surface_at (desktop, lx, ly, NULL, NULL);
+   if (!layer_surface)
+     return;
+@@ -1071,12 +1084,42 @@ on_drag_begin (PhocGesture *gesture, double lx, double ly, PhocCursor *self)
+   if (!drag_surface)
+     return;
+ 
+-  if (phoc_draggable_layer_surface_drag_start (drag_surface, lx, ly) ==
+-      PHOC_DRAGGABLE_SURFACE_STATE_REJECTED) {
+-    priv->drag_surface = NULL;
+-  } else {
+-    priv->drag_surface = drag_surface;
+-  }
++  /* Remember where the press happened and start the drag once the pointer
++   * moved: touch gestures are unambiguous, a pointer press is not. */
++  priv->drag_pending.pending = TRUE;
++  priv->drag_pending.x = lx;
++  priv->drag_pending.y = ly;
++}
++
++
++static void
++start_pending_drag (PhocCursor *self)
++{
++  PhocDesktop *desktop = phoc_server_get_desktop (phoc_server_get_default ());
++  PhocCursorPrivate *priv = phoc_cursor_get_instance_private (self);
++  PhocLayerSurface *layer_surface;
++  PhocDraggableLayerSurface *drag_surface;
++
++  priv->drag_pending.pending = FALSE;
++
++  layer_surface = phoc_desktop_layer_surface_at (desktop,
++                                                 priv->drag_pending.x,
++                                                 priv->drag_pending.y,
++                                                 NULL, NULL);
++  if (!layer_surface)
++    return;
++
++  drag_surface = phoc_desktop_get_draggable_layer_surface (desktop, layer_surface);
++  if (!drag_surface)
++    return;
++
++  if (phoc_draggable_layer_surface_drag_start (drag_surface,
++                                               priv->drag_pending.x,
++                                               priv->drag_pending.y) ==
++      PHOC_DRAGGABLE_SURFACE_STATE_REJECTED)
++    return;
++
++  priv->drag_surface = drag_surface;
+ }
+ 
+ 
+@@ -1090,8 +1133,17 @@ on_drag_update (PhocGesture *gesture, double off_x, double off_y, PhocCursor *se
+   g_assert (PHOC_IS_CURSOR (self));
+   priv = phoc_cursor_get_instance_private (self);
+ 
+-  if (!priv->drag_surface)
+-    return;
++  if (!priv->drag_surface) {
++    if (!priv->drag_pending.pending)
++      return;
++    if (ABS (off_x) < PHOC_POINTER_DRAG_SLOP && ABS (off_y) < PHOC_POINTER_DRAG_SLOP)
++      return;
++
++    /* The pointer moved far enough to tell a drag from a click */
++    start_pending_drag (self);
++    if (!priv->drag_surface)
++      return;
++  }
+ 
+   state = phoc_draggable_layer_surface_drag_update (priv->drag_surface, off_x, off_y);
+   switch (state) {
+@@ -1101,6 +1153,9 @@ on_drag_update (PhocGesture *gesture, double off_x, double off_y, PhocCursor *se
+         phoc_draggable_layer_surface_get_layer_surface (priv->drag_surface);
+       g_autoptr (GList) seqs = phoc_gesture_get_sequences (gesture);
+       g_assert (g_list_length (seqs) == 1);
++      /* Pointer drags have no touch sequence to cancel */
++      if (!seqs->data)
++        break;
+       int touch_id = GPOINTER_TO_INT (seqs->data);
+       struct wlr_touch_point *point = wlr_seat_touch_get_point (self->seat->seat, touch_id);
+       if (!point)
+@@ -1131,8 +1186,11 @@ on_drag_end (PhocGesture *gesture, double off_x, double off_y, PhocCursor *self)
+   g_assert (PHOC_IS_CURSOR (self));
+   priv = phoc_cursor_get_instance_private (self);
+ 
+-  if (!priv->drag_surface)
++  if (!priv->drag_surface) {
++    /* A click: no drag was ever started */
++    priv->drag_pending.pending = FALSE;
+     return;
++  }
+ 
+   phoc_draggable_layer_surface_drag_end (priv->drag_surface, off_x, off_y);
+ }
+@@ -1141,10 +1199,15 @@ on_drag_end (PhocGesture *gesture, double off_x, double off_y, PhocCursor *self)
+ static void
+ on_drag_cancel (PhocGesture *gesture, gpointer sequence, PhocCursor *self)
+ {
++  PhocCursorPrivate *priv = phoc_cursor_get_instance_private (self);
++
+   g_assert (PHOC_IS_GESTURE (gesture));
+   g_assert (PHOC_IS_CURSOR (self));
+ 
+-  /* Nothing to do here yet */
++  if (!priv->drag_surface)
++    priv->drag_pending.pending = FALSE;
++
++  /* Nothing else to do here yet */
+   g_debug ("%s", __func__);
+ }
+ 
+@@ -1509,6 +1572,14 @@ handle_pointer_motion_relative (struct wl_listener *listener, void *data)
+   double dx = event->delta_x;
+   double dy = event->delta_y;
+ 
++  /* Mice and touchpads report relative motion only, so unlike the absolute
++   * path this has to be fed to the gestures explicitly. */
++  handle_gestures_for_event_at (self,
++                                self->cursor->x + dx,
++                                self->cursor->y + dy,
++                                PHOC_EVENT_MOTION_NOTIFY,
++                                event, sizeof (*event));
++
+   phoc_cursor_pointer_motion (self,
+                               &event->pointer->base,
+                               dx,

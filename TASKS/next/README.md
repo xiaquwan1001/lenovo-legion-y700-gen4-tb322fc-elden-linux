@@ -6,7 +6,7 @@
 
 | # | 一句话状态 | 文件 |
 |---|---|---|
-| **T125** | 🆕 2026-12-11 立项：指针语义复用手指手势（左键 press-move=拖拽、长按=长按）；Esc 只出草案不立项 | `TASKS/next/T125.md` |
+| **T125** | 🟡 2026-12-11 r77：定因（phoc 相对指针运动没喂手势）+ 两枚补丁上机（phoc `acfd3d9e…`、stevia `781fa000…`）⇒ 待用户 **H40** 验收；Esc 仍只出草案 | `TASKS/next/T125.md` |
 | **T55** | ✅ 2026-12-03 用户真机验收三条全过（Android ⌫/Enter、桌面 foot ⌫）；根因 = OSK 顺序码 174 → 已封账 2026-12-08 | `TASKS/next/T55.md` |
 | **T7** | ⏸ upstream-gated：v10 在飞（v11 仅 cover 备料）；12-10 仍静默且 `qcom.yaml` 未取件 ⇒ 发 ping | `TASKS/next/T7.md` |
 | **T44** | ✅ 2026-12-05 用户验收通过（真手指输入 / Android ⌫ / 应用切换正常） → 已封账 2026-12-08 | `TASKS/next/T44.md` |

@@ -1,0 +1,16 @@
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -2622,10 +2622,12 @@
+   /* Disable swipe gestures to change layouts by default */
+   pos_input_surface_set_layout_swipe (self, FALSE);
+ 
++  /* Swiping the keyboard down hides it. Not restricted to touch so that a
++   * pointer can dismiss it the same way (see phoc's pointer drag support). */
+   self->swipe_down = g_object_new (GTK_TYPE_GESTURE_SWIPE,
+                                    "widget", self,
+                                    "propagation-phase", GTK_PHASE_CAPTURE,
+-                                   "touch-only", TRUE,
++                                   "touch-only", FALSE,
+                                    NULL);
+   g_signal_connect (self->swipe_down, "swipe", G_CALLBACK (on_swipe), self);
+ 

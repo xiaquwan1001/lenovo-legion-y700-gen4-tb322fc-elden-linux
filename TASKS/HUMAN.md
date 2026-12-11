@@ -44,6 +44,7 @@
 
 | # | 动作 | 用时 | 判据 | 指针 |
 |---|---|---|---|---|
+| **H40** | **T125 指针语义五项验收（3 分钟，插鼠标；件已在机：phoc `acfd3d9e…` + stevia `781fa000…`，2026-12-11 14:15 部署）** | ~3 min | ① 展开态：在顶栏 **handle 带**按住左键往下拖 ⇒ 抽屉**跟随光标停在中间态**（松手后在停在处/翻过去）；② 折叠态从底栏上拖同理；③ **短按仍开关**（不出现「松手后自己弹回/先开后合」）；④ OSK 弹起时在上面按住左键向下划 ⇒ 收起；⑤ **手指全路径零回归**（抽屉拖拽、OSK 长按切换、页面拖动滚动）。任一不符立刻回报；回滚 = `cp -a /usr/bin/phoc.dpkg-dist /usr/bin/phoc; cp -a /root/bak-ux-r77/phosh-osk-stevia-733828df /usr/bin/phosh-osk-stevia; systemctl restart greetd` | `TASKS/next/T125.md` §8、`reports/t125-pointer-drag-r77-20261211.md` |
 | **H5** | **nt36536 触屏 `evtest` 真手指验收**（T86 只剩这一条：`reset-gpios` 不在设备 DT ⇒ 走 B「驱动 optional」路线） | ~5 min | `evtest` 出 X/Y 坐标 + 触摸/抬起事件成对 | `TASKS/next/T86.md`  （源 = `TASKS/next/T86.md`，2026-12-08 迁移盘点） |
 | **H6** | ~~**OSK 四类真人样本**（Firefox / GTK3 / Qt 各一例「弹起·失焦收·Alt+Tab 漏收·无抖动」）~~ **作废（2026-12-08 L0 裁定）：无对象** —— G1-38 正文 2026-12-06 已把「未验四类样本」重写成一条可判链路段（断点在 phoc 的 input-method relay，客户端与 stevia 渲染均已取证），不再需要问「四类客户端各试一次」 | — | 无需动作；要追 G1-38 就按 `reports/g1-38-osk-autoshow-relay-20261206.md` 的断点判据 | `TASKS/G1.md` G1-38 行 · `reports/g1-38-osk-autoshow-relay-20261206.md` · `PITFALLS #653` |
 | **H7** | **撕屏取证 + 音色听感**（T80 两条归人的判据） | ~10 min | 撕屏：滑窗时截图留档；音色：主观描述「闷/尖/正常」 | `TASKS/next/T80.md`  （源 = `TASKS/next/T80.md`，2026-12-08 迁移盘点） |
