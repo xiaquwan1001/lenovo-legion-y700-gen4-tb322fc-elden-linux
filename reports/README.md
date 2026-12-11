@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1440
+- 报告总数：1441
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -26,7 +26,7 @@
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `doc` | 19 | `doc-drift4-20261208.md` |
-| `phoc` | 18 | `phoc-p2-trixie-precheck-r72-20261210.md` |
+| `phoc` | 19 | `phoc-extkbd-isolation-r77-20261211.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `bot` | 14 | `bot-review-class-c-r37-20261206.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
@@ -963,8 +963,9 @@
 - `doc-trim-20261102.md` — 文档精简执行报告（2026-11-02，搬家类 P2 + 剩余 P1 落地）
 - `doc-mail-audit-20261101.md` — 文档一致性审计 + 邮件分诊（2026-11-01，只读 lane）
 
-## `phoc`（18）
+## `phoc`（19）
 
+- `phoc-extkbd-isolation-r77-20261211.md` — phoc extkbd 补丁的隔离验证（第七十七轮 lane C 的前置门，2026-12-11）
 - `phoc-p2-trixie-precheck-r72-20261210.md` — phoc IM popup（P2）— trixie sysroot 重编预检（第七十二轮，2026-12-10）
 - `phoc-t114-publish-r73-20261210.md` — T114 phoc 上游投递（r73，2026-12-10）— issue #436 + MR !830 已发
 - `phoc-t114-tap-r72-20261210.md` — phoc T114 落地：输入法 activate 从「按键即发」改成「tap 才发」（第七十二轮 lane F，2026-12-10）

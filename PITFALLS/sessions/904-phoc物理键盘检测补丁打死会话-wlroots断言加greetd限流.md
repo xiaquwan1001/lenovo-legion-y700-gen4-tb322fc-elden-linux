@@ -40,3 +40,16 @@
   - 上机脚本必须自带回滚行（本轮靠它 90 秒内恢复）。
 - **关联**：`PITFALLS #903`（构建树里躺未部署补丁）、`reports/ux-extkbd-candidate-bar-r77-20261211.md` §3.2
   （该补丁要解决的 `ydotoold` 假键盘问题本身仍然成立）。
+
+## 2026-12-11 16:50 补记：隔离验证读数 + 「件比源旧」这条新坑
+
+- **事故栈已取证（不再是推断）**：instrumented 件打出 `wlr_virtual_keyboard_v1` 的
+  `is_libinput=0 / is_keyboard=0`；旧版补丁在这一步之后仍调 `is_uinput()`，于是
+  `is_hw_keyboard → is_uinput → wlr_libinput_get_device_handle → device_from_keyboard` 断言。
+- **隔离三件套**（`WLR_BACKENDS=headless WLR_RENDERER=pixman` + `wtype`）：
+  在役 `acfd3d9e` 不崩 / 旧件 `109518b4` 崩 / 当前源重编件 `a9ea1617` 不崩。
+  配方与读数 = `reports/phoc-extkbd-isolation-r77-20261211.md`。
+- **新坑（`#903` 的兄弟）**：README 写“已改、已重编”，但出件 mtime `16:00:55` 早于修复提交
+  `e685087a47`（`16:09:29`）⇒ 那枚 `109518b4` 里是**没有修复的旧逻辑**，隔离面必崩。
+  判据：`[ "$(stat -c %Y <件>)" -gt "$(stat -c %Y <源文件>)" ]`；出件必须同时记「件 mtime + 件 sha + 源 mtime」。
+- 上机门仍不变：先隔离通过 → 备份 → 装 → 判据 → 回滚面 `acfd3d9e…`；每次重启会话前先 `reset-failed greetd`。

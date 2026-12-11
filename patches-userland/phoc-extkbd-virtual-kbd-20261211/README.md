@@ -72,6 +72,9 @@ FAILED: src/phoc   ← **链接失败与补丁无关**：sysroot 漂移
   它们没有 libinput handle；旧版第一次调用就 `libinput_device_get_udev_device(NULL)` 走 udev API。
 - 现在这枚补丁已改成 **先 `phoc_input_device_get_is_keyboard()` 再判 uinput**（非 libinput 直接 FALSE），
   让 udev API 不可达。
-- **状态：已改、已重编**（件 `109518b4…` **未上机**）。上机前必须先在隔离环境跑通
-  （`WLR_BACKENDS=headless WLR_RENDERER=pixman` 起 `--socket /tmp/x-wl` 的 phoc + 接一个虚拟键盘客户端），
-  再走「备份 → 装 → 判据 → 回滚」。
+- **状态（2026-12-11 16:50 更新）：隔离验证已通过**，候选件 = `out/phoc-pointer-drag-r77/phoc-extkbd-v2`
+  = `a9ea1617fbbedef58811…`（839 824 B，当前工作树重编）；上机仍未做。
+  读数与配方 = `reports/phoc-extkbd-isolation-r77-20261211.md`（三件套：在役 `acfd3d9e` 不崩 / 旧件崩 / 候选件不崩）。
+- ⚠ **`109518b4…` 是废件**：它是 16:00 建的**旧逻辑**（件 mtime 比修复提交 `e685087a47` 早 9 分钟，改完没重编），
+  隔离面必崩。以后记「件 mtime + 件 sha + 源 mtime」三件，别只信 README 的“已重编”。#903 的兄弟坑。
+- 上机门：隔离通过 ⇒ 备份 → 装 → `zphoc_device_state_v1` KEYBOARD 位判据（ydotool 在 ⇒ 0；插 USB 键盘 ⇒ 1）→ 回滚面 `acfd3d9e…`。

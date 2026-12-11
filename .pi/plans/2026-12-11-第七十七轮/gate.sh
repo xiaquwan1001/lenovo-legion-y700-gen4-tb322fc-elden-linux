@@ -41,6 +41,21 @@ if [ -s "$R_C" ]; then
   grep -q '#903' "$R_C" && ok "C 报告引用 PITFALLS #903" || bad "C 报告未引 #903"
 else sk "C 报告未交"; fi
 
+echo "== lane C 前置：phoc extkbd 补丁的隔离验证 =="
+R_ISO=reports/phoc-extkbd-isolation-r77-20261211.md
+if [ -s "$R_ISO" ]; then
+  ok "隔离验证报告在（$(wc -l <"$R_ISO") 行）"
+  for k in acfd3d9e 109518b4 a9ea1617; do
+    grep -q "$k" "$R_ISO" && ok "报告含三件套读数 $k" || bad "报告缺读数 $k"
+  done
+  B=out/phoc-pointer-drag-r77/phoc-extkbd-v2
+  if [ -s "$B" ] && [ -s ~/elden-cache/wt/phoc-pointer-drag-r77/src/input-device.c ]; then
+    if [ "$(stat -c %Y "$B")" -gt "$(stat -c %Y ~/elden-cache/wt/phoc-pointer-drag-r77/src/input-device.c)" ]; then
+      ok "候选件晚于源文件（件 mtime > 源 mtime，PITFALLS #904 补记）"
+    else bad "候选件早于源文件 ⇒ 可能是未重编的旧逻辑"; fi
+  else sk "候选件或源文件不在，未核 mtime"; fi
+else sk "隔离验证报告未交（lane C 上机必须等它）"; fi
+
 echo "== 零外发（本批不得发邮件/投上游）=="
 if git status --porcelain -- versions/send-log.tsv versions/send-approvals.tsv 2>/dev/null | grep -q .; then
   bad "发送台账有改动（本批应零外发）"

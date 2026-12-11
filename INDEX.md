@@ -16,6 +16,15 @@
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
 ## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-11（13:1x CST，第七十六轮收口；上一条 = 第七十五轮收口：**两封来信的后续处置落地 + Gopikrishna 闭口 + send-rate 门禁修复**；**H37 ⇒ PR #99 已提 / H35 ⇒ 11 枚系列已发（11/11 250）**））
+> **★ 2026-12-11 17:0x CST（第七十七轮续二：phoc 隔离门过 / lane C 待上机 / 新增「输入模拟 ⇒ 机械可判」调研）**：
+> ① **phoc extkbd 补丁的隔离验证通过**：三件套实测 = 在役 `acfd3d9e` 不崩 / 旧件 `109518b4` 崩（16:00 建，
+> **实为未修复的旧逻辑**，件 mtime 比修复提交 `e685087a47` 早 9 分钟）/ 候选件 `a9ea1617…` 不崩；
+> instrumented 件取证 `wlr_virtual_keyboard_v1` 的 `is_libinput=0 / is_keyboard=0`（`PITFALLS #904` 补记，
+> 新坑 = 「README 说重编了但件比源旧」，判据 = 件 mtime > 源 mtime，已进 r77 gate）。
+> ② **lane C 上机前移到 H41 之后**（避免与 elden8 验收混变量），插拔判据 = `TASKS/HUMAN.md` **H42**。
+> ③ **新立项（用户加单）**：把人工验收转成机械可判——自编 debug 驱动 / uinput 设备 / Wayland 注入能否原生模拟
+> 触屏、外接键鼠；子代理 researcher 正在出体系报告（报告落盘后再补路径，未交前不引用）。
+> ④ 门禁：r77 `gate.sh` **PASS=16 / FAIL=0 / SKIP=0**（新增 lane C 隔离三条）；`check-doctor` FAIL=0 / WARN=16（C 类存量）。
 > **★ 2026-12-11 16:4x CST（第七十七轮续：UX 批 + elden8 上机）**：
 > ① **T125 已收口**（用户 H40「验收通过」）；鼠标拖抽屉能停中间态、短按仍开关、OSK 可拖收起、触屏零回归。
 > ② **T126 四件**：U 采样器 `scripts/ux-capture.sh`（`--selftest` 32 PASS）已交；A 卡片滑清定因（libhandy snap 点靠速度投影
