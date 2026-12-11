@@ -15,7 +15,18 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-11（18:5x CST，**第七十八轮收口：五 lane 全交 + 用户裁决停止下游改动**；上一条 = 第七十七轮收口））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-11（19:5x CST，**第七十九轮：H43 关 / H41 复核作废 / 抬基线台账机检化**；上一条 = 第七十八轮收口））
+> **★ 2026-12-11 19:5x CST（第七十九轮；一页 = `reports/round-79-summary-20261211.md`，doctor **FAIL=0/WARN=17**，**零新增下游功能补丁**）**：
+> ① **H43 已办**：phoc#436 回帖 note **2963638** + `state=closed`（`11:03:54Z`），回读逐字相等 ⇒ `out/gitlab-r79/SENT.md`。
+> ② **H41 作废（用户交办复核，结论同 H42）**：docked 那枚改的是上游**语义包**（`docked-manager.c:300-311` 与 `is-phone`/`auto-maximize` 同段），
+> swipe-away 那枚与已作废 T126-A 同族且 **`end-swipe` 不分输入类型 ⇒ 手指拖 25% 也关窗**（H41③ 结构性测不到）
+> ⇒ 在役 phosh 降回 `+elden7`（`573e57e1…`、`dpkg -V` 空、1×phoc+1×phosh、hold 补回）；两目录标 `WITHDRAWN.md`；新坑 `PITFALLS #906`。
+> ③ **邮件（子代理）**：新信 16 / 人类 2（Konrad @oss.qualcomm.com）/ **需回 1 线程 2 封**（m8-mdss v6 1/3+2/3）；
+> **Bjorn `[GIT PULL] qcom-arm64-for-7.5-2` 正文作者清单含我方 3 提交**（M3-DTS 升格前须做内容级复核）⇒ `reports/mail-triage-20261211-d.md`。
+> ④ **频门修好**：`send-rate.py` 答复 3 封/天上限原是**死代码**（拦截值没并进 `blocked_all` + 拒发分支缺 `return 1`）⇒ selftest 42→**47 PASS/0 FAIL**（新增走真实 CLI 的接线用例），`PITFALLS #907`。
+> ⑤ **抬基线实做**：`versions/kernel-local-ledger.tsv` 加 **§2b M 档桶 33 行**覆盖 7.4 树 **132 个 M 文件**（此前 4 行且**无门调用**）
+> ⇒ 新门 **doctor §63**（A/M 双覆盖 0 缺 + glob 0 命中 WARN），自证 5/5、负例恰 5 FAIL。
+>
 > **★ 2026-12-11 18:5x CST（第七十八轮收口；一页/会话 = `TASKS/sessions/2026-12-11-第七十八轮.md`，gate **PASS=32/FAIL=0/SKIP=0**，doctor FAIL=0/WARN=17）**：
 > ① **用户改令（最重要）**：外接鼠标实测后 —— 「只分析，不再做下游改动」。判据 = `reports/ux-upstream-vs-downstream-r78-20261211.md`：
 > **「鼠标关进程」上游已解决**（hover 进程卡片 ⇒ 右上角 ❌：`src/activity.c:507-527` + `src/ui/activity.ui:97-105`）⇒ **T126-A 作废**；

@@ -56,6 +56,7 @@
 - r76 相机出图判据门（真帧 15.6 MB / 链路 entity / 阴性对照）= `reports/camera-frame-r76-20261211.md`；T120 elden7 上机读数 = `reports/t120-deploy-r76-20261211.md`。
 - 第七十六轮一页读数（复核 / T120 / 相机 / 0003 self-NACK）= `reports/round-76-summary-20261211.md`。
 - 第七十七轮一页读数（UX 四件 / elden8 上机 / phoc 隔离门 / 验收机判化立项）= `reports/round-77-summary-20261211.md`；派单 = `.pi/plans/2026-12-11-第七十七轮/`。
+- 第七十九轮（2026-12-11 19:5x）一页 = `reports/round-79-summary-20261211.md`（H43 关 / H41 复核作废 + phosh 降回 elden7 / 抬基线台账 M 档机检化 + doctor §63 / send-rate 答复 cap 死代码修复）；会话 = `TASKS/sessions/2026-12-11-第七十九轮.md`；判词 = `reports/h41-review-r79-20261211.md`、`out/gitlab-r79/SENT.md`、`PITFALLS #906/#907`。
 - aw88461 v2 备料（替换件形态、门读数、族名陷阱）= `reports/aw88461-v2-prep-20261211.md`；follow-up 形态（叠 11 枚之后零冲突，门读数）= `reports/aw88461-v2-followup-prep-20261211.md`。
 - 上游通信分诊（USTC 邮箱窗口逐封判定 + 回信草稿/已发读数）= `reports/mail-triage-20261211.md`；本轮实发两封回信的台账 = `out/mail-r74/SENT.md`。
 - S2 抬基线（7.4-rc6）的重放裁决与门读数 = `reports/lts-74-s2-20261210.md`；iris 0003 在 7.4 上的符号级等价判定 = `reports/iris-static-s274-20261211.md`。

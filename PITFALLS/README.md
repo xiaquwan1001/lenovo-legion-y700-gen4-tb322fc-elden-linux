@@ -718,3 +718,5 @@
 | 685 | **#903** worktree 里躺着未部署的补丁时 `ninja` 增量重编会把它编进件（schema 缺键 ⇒ OSK 起不来） | [903](sessions/903-worktree带未部署补丁-ninja增量把特性编进件-schema缺键OSK起不来.md) |
 | 686 | **#904** phoc「物理键盘」检测补丁把会话打死：wlroots `device_from_keyboard` 断言 + greetd `start-limit-hit` 双重锁死 | [904](sessions/904-phoc物理键盘检测补丁打死会话-wlroots断言加greetd限流.md) |
 | 687 | **#905** `send-preflight.sh` 的 G8 频门不透传 `--date`：明天的件今天跑必红 | [905](sessions/905-preflight-G8不透传date-明天的件今天跑必红.md) |
+| 688 | **#906** 把上游 docked 的「整语义包」当 bug 修 + 把 TODO 的判据方向读反 + 手势补丁不分输入类型 | [906](sessions/906-上游docked语义包被当bug-TODO方向读反-手势补丁对触摸也生效.md) |
+| 689 | **#907** `send-rate.py` 的「答复 3 封/天」上限是死代码：拦截值算出来了却没并进判定，且拒发分支缺 return | [907](sessions/907-send-rate答复上限是死代码-拦截值没并进判定且拒发分支缺return.md) |
