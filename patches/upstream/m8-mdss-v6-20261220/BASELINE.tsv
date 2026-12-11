@@ -1,0 +1,17 @@
+# m8-mdss-v6-20261220 的基线取证
+#
+# base-commit = v7.3-rc7 24a19b953e2a3（与 v5 三枚同基线；上游此刻已到 7.4-rc6，但本系列
+#   在 7.3-rc7 上重放能给出与生成时逐字节相同的 tree ⇒ 发前若上游再动，需按当日 `--base` 复核）。
+# tree_ref 写明「生成时的重放树」：干净 worktree 上 `git am` 三枚 rc=0 后 `HEAD^{tree}`。
+#
+# 列：path  base            pre-image/post-image 说明
+arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts	v7.3-rc7	3/3 与 v5 逐字节相同（保留三个 Reviewed-by）
+arch/arm64/boot/dts/qcom/sm8750.dtsi	v7.3-rc7	3/3 只加第二个 reset 一项
+drivers/gpu/drm/msm/msm_mdss.c	v7.3-rc7	2/3：两行合成一行（84 列）
+Documentation/devicetree/bindings/display/msm/mdss-common.yaml	v7.3-rc7	1/3：第 2 条 reset 描述改措辞
+Documentation/devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml	v7.3-rc7	1/3：示例 resets 两项
+#
+# 重放读数（2026-12-11 现跑）：
+base_commit	24a19b953e2a3
+replay_head	686de4bcbc107ef86bb82063ee3b0cfdd5c90e9f
+replay_note	干净 worktree /tmp/m8v7-replay at 24a19b953e2a3，git am 三枚 rc=0

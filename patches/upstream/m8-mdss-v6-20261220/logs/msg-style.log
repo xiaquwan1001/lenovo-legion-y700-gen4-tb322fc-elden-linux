@@ -1,0 +1,18 @@
+== v6-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch
+== patches/upstream/m8-mdss-v6-20261220/v6-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch
+   subject: dt-bindings: display: msm: mdss-common: describe
+   长度: 正文 9 行(不含 2 行 trailer) / 最长行 72 列 / 3 段
+   OK
+VERDICT: GREEN
+== v6-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch
+== patches/upstream/m8-mdss-v6-20261220/v6-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch
+   subject: drm/msm/mdss: reset all block resets described in DT
+   长度: 正文 9 行(不含 2 行 trailer) / 最长行 72 列 / 2 段
+   OK
+VERDICT: GREEN
+== v6-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch
+== patches/upstream/m8-mdss-v6-20261220/v6-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch
+   subject: arm64: dts: qcom: sm8750: describe the second MDSS
+   长度: 正文 19 行(不含 5 行 trailer) / 最长行 72 列 / 4 段
+   RED: 段落 4 > 3
+VERDICT: RED
