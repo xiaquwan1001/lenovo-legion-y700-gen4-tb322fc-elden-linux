@@ -81,3 +81,4 @@
 | **T120** | 🟡 外接键鼠：鼠标拖 bar / Esc / Alt+F4（r72：handle 带 15 px；Esc 上游缺能力；Alt+F4 待插上复测） | `TASKS/next/T120.md` |
 | **T121** | 🟡 电源键不熄屏 + 传感器（r72：S4 orientation=undefined 真红；电源键被会话层吞；USB host 未现） | `TASKS/next/T121.md` |
 | **T122** | 🟡 系统级文本选择手柄/浮动工具栏（r72：GTK3/4 自带，门=事件源 TOUCHSCREEN；壳层无实现） | `TASKS/next/T122.md` |
+| **T129** | 🟡 §49 A3「串口日志 600 s 不新鲜」在设备空闲时恒红（通道实测是通的；两处置待裁：A 收尾跑 kmsg 探针 / B 门按上下文降 WARN） | `TASKS/next/T129.md` |
