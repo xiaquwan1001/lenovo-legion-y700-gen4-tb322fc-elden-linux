@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1428
+- 报告总数：1430
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -21,8 +21,8 @@
 | `limbus` | 25 | `limbus-g2-integrity-r69-20261209.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `d10` | 22 | `d10-monitor-r72-20261210.md` |
+| `mail` | 22 | `mail-calendar-r76-20261211.md` |
 | `device` | 21 | `device-net-dns-r63-20261208.md` |
-| `mail` | 21 | `mail-triage-20261211-b.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `doc` | 19 | `doc-drift4-20261208.md` |
@@ -177,6 +177,7 @@
 | `sysroot` | 2 | `sysroot-forky-refresh-20261203.md` |
 | `t105` | 2 | `t105-atl-p0-20261204.md` |
 | `t106` | 2 | `t106-mobian-ci-20261204.md` |
+| `t120` | 2 | `t120-deploy-r76-20261211.md` |
 | `t14` | 2 | `t14-s3s4s6-offline-verify-20261114.md` |
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
@@ -333,7 +334,6 @@
 | `t111` | 1 | `t111-close-r39-20261207.md` |
 | `t113` | 1 | `t113-egress-r70-20261209.md` |
 | `t115` | 1 | `t115-mru-r72-20261210.md` |
-| `t120` | 1 | `t120-device-verify-r73-20261210.md` |
 | `t124` | 1 | `t124-gpu-hang-repro-r72-20261210.md` |
 | `t28` | 1 | `t28-relay-r69-20261209.md` |
 | `t29` | 1 | `t29-u3u4-pending-accept-20261130.md` |
@@ -844,6 +844,31 @@
 - `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
 - `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
 
+## `mail`（22）
+
+- `mail-calendar-r76-20261211.md` — 邮件时序件 r76 — 逐日频门现跑 / 12-12 ping-06 预演 / 0011·0012 排期（2026-12-11）
+- `mail-triage-20261211-b.md` — 邮件分诊 2026-12-11-b — r75 lane M（窗口 2026-12-11T00:00:00Z → 2026-12-11T02:41Z）
+- `mail-triage-20261211.md` — 邮件分诊 2026-12-11 — USTC 邮箱窗口 2026-12-10T00:00:00Z → 2026-12-11T01:50Z
+- `mail-style-audit-20261208.md` — 2026-12-01..12-08 已发出邮件风格回审
+- `mail-calendar-r38-20261206.md` — 发信日历 r38（2026-12-07 → 12-15）：机器可读真源 + 逐稿 rc + 冲突矩阵
+- `mail-comm-close-r29-20261206.md` — 通信收尾（第二十九轮 lane a，2026-12-06）—— 零外发
+- `mail-rate-rcpt-audit-20261206.md` — 邮件频率 + 收件人防重核查（第二十八轮 lane b）— 2026-12-06
+- `mail-round-20261206.md` — 上游发信轮（频率门上线后第一轮）—— 2026-12-06
+- `mail-round-20261206b.md` — 投递轮账 —— 2026-12-06 下午（第三十七轮 E lane）
+- `mail-target-review-20261206.md` — 邮件投递目标复核（2026-12-06，第二十八轮 lane c）—— 零外发、只读
+- `mail-bounce-audit-20261201.md` — 退信审计：aw88461 三版共 9 封退信，真因 = Cc 里的下游死地址（2026-12-01）
+- `mail-channel-hardening-20261201.md` — 邮件通道整改：alsa-devel 订阅状态核实 + 死地址黑名单机制化（2026-12-01）
+- `mail-sub-check-20261201.md` — 邮件列表订阅状态机判（#815 机制化）：列表台账 + `mail-sub-check.py` + 预检 G6（2026-12-01）
+- `mail-triage-20261201.md` — 邮件巡检报告 2026-12-01 — 重点找否定类回信
+- `mail-inbox-20261121.md` — 上游邮件收件核查（窗口 2026-11-15T00:00Z → 2026-11-21T02:00Z）
+- `mail-inbox-20261118.md` — 上游邮件收件核查（截止 2026-11-17 13:40 UTC / 11-17 21:40 CST）
+- `mail-draft-check-20261117.md` — 投递前静态核对工具 `scripts/mail-draft-check.py` + 一处真缺陷修复（2026-11-17 早）
+- `mail-send-20261114-mdss-v5.md` — M8 mdss v5 + 回 sashiko/Konrad（2026-11-14，**已发送**）
+- `mail-status-20261111.md` — 上游邮件投递状态查询（2026-11-11）
+- `mail-cleanup-20261102.md` — 邮件本地资产清理（2026-11-02）
+- `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
+- `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
+
 ## `device`（21）
 
 - `device-net-dns-r63-20261208.md` — 设备网络（#3）：github 类域名被劫持到黑洞 IP —— 判据、证据、已落修法
@@ -867,30 +892,6 @@
 - `device-session-20261113-vk191.md` — 设备会话 — 2026-11-13 夜：vk191 ramdisk 零写盘验证 + s2idle 复测
 - `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
 - `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
-
-## `mail`（21）
-
-- `mail-triage-20261211-b.md` — 邮件分诊 2026-12-11-b — r75 lane M（窗口 2026-12-11T00:00:00Z → 2026-12-11T02:41Z）
-- `mail-triage-20261211.md` — 邮件分诊 2026-12-11 — USTC 邮箱窗口 2026-12-10T00:00:00Z → 2026-12-11T01:50Z
-- `mail-style-audit-20261208.md` — 2026-12-01..12-08 已发出邮件风格回审
-- `mail-calendar-r38-20261206.md` — 发信日历 r38（2026-12-07 → 12-15）：机器可读真源 + 逐稿 rc + 冲突矩阵
-- `mail-comm-close-r29-20261206.md` — 通信收尾（第二十九轮 lane a，2026-12-06）—— 零外发
-- `mail-rate-rcpt-audit-20261206.md` — 邮件频率 + 收件人防重核查（第二十八轮 lane b）— 2026-12-06
-- `mail-round-20261206.md` — 上游发信轮（频率门上线后第一轮）—— 2026-12-06
-- `mail-round-20261206b.md` — 投递轮账 —— 2026-12-06 下午（第三十七轮 E lane）
-- `mail-target-review-20261206.md` — 邮件投递目标复核（2026-12-06，第二十八轮 lane c）—— 零外发、只读
-- `mail-bounce-audit-20261201.md` — 退信审计：aw88461 三版共 9 封退信，真因 = Cc 里的下游死地址（2026-12-01）
-- `mail-channel-hardening-20261201.md` — 邮件通道整改：alsa-devel 订阅状态核实 + 死地址黑名单机制化（2026-12-01）
-- `mail-sub-check-20261201.md` — 邮件列表订阅状态机判（#815 机制化）：列表台账 + `mail-sub-check.py` + 预检 G6（2026-12-01）
-- `mail-triage-20261201.md` — 邮件巡检报告 2026-12-01 — 重点找否定类回信
-- `mail-inbox-20261121.md` — 上游邮件收件核查（窗口 2026-11-15T00:00Z → 2026-11-21T02:00Z）
-- `mail-inbox-20261118.md` — 上游邮件收件核查（截止 2026-11-17 13:40 UTC / 11-17 21:40 CST）
-- `mail-draft-check-20261117.md` — 投递前静态核对工具 `scripts/mail-draft-check.py` + 一处真缺陷修复（2026-11-17 早）
-- `mail-send-20261114-mdss-v5.md` — M8 mdss v5 + 回 sashiko/Konrad（2026-11-14，**已发送**）
-- `mail-status-20261111.md` — 上游邮件投递状态查询（2026-11-11）
-- `mail-cleanup-20261102.md` — 邮件本地资产清理（2026-11-02）
-- `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
-- `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
 ## `android`（20）
 
@@ -2095,6 +2096,11 @@
 - `t106-mobian-ci-20261204.md` — T106 — Mobian CI 定因（2026-12-04，lane a，只读取证）
 - `t106-mobian-ci-recheck-20261204.md` — T106 / D8 复验 — Mobian CI 第十四轮 lane a（只读，2026-12-04 13:2x UTC）
 
+## `t120`（2）
+
+- `t120-deploy-r76-20261211.md` — t120-deploy r76 — T120 展开态拖拽修复（elden7）上机 + 机检（2026-12-11）
+- `t120-device-verify-r73-20261210.md` — T120 上机验收（r73）：phosh 0.59.0-1+b1+elden7 部署 + uinput 虚拟键鼠探针
+
 ## `t14`（2）
 
 - `t14-s3s4s6-offline-verify-20261114.md` — T14/T17「S3 + S4 + S6」主机侧离线复核（2026-11-14）
@@ -2730,10 +2736,6 @@
 ## `t115`（1）
 
 - `t115-mru-r72-20261210.md` — T115 二阶：Alt+Tab 在运行窗口间步进（真机已验，2026-12-10）
-
-## `t120`（1）
-
-- `t120-device-verify-r73-20261210.md` — T120 上机验收（r73）：phosh 0.59.0-1+b1+elden7 部署 + uinput 虚拟键鼠探针
 
 ## `t124`（1）
 

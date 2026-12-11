@@ -713,3 +713,5 @@
 | 680 | **#898** `flash-b.sh --reboot` 先重启、后拍启动指纹 ⇒ `wait_reboot` 的换代判据恒假，白等满 180 s（现象 = 「reboot 已成功，命令还在跑」） | [898](sessions/898-flash-b先重启后拍指纹-换代判据恒假白等180s.md) |
 | 681 | **#899** 在外树 worktree 里裸跑 `make … qcom/<board>.dtb` ⇒ 触发 oldconfig 交互，`.config` 被写坏（`# CONFIG_ARCH_QCOM is not set`） | [899](sessions/899-裸make触发oldconfig写坏外树.config-ARCH_QCOM丢失.md) |
 | 682 | **#900** 上游 7.4 把 GPU 的 zap `firmware-name` 从 SoC dtsi 挪到**板级** ⇒ 板 DTS 没跟就 `gpu hw init failed: -2` + GMU OOB 死循环（看起来像 GMU 地址/基座问题） | [900](sessions/900-上游7.4把zap固件名挪到板级-没跟就GPU-hw-init-ENOENT加GMU-OOB超时.md) |
+| 683 | **#901** `out/mail-*/ping-*.txt` 草稿不能直接喂 `send-mail-ustc.py`（首个空行在元数据块里） | [901](sessions/901-ping草稿不能直接喂发信脚本-首空行在元数据块里.md) |
+| 684 | **#902** `send-rate.py --check --date D` 不移动节奏层（7 天窗 / 48h 间隔）⇒ 未来日判定会假绿或假红 | [902](sessions/902-send-rate-date不移动节奏层-未来日判定假绿假红.md) |

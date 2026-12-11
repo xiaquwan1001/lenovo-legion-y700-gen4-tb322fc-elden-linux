@@ -52,6 +52,7 @@
 - 第七十五轮（2026-12-11）两封上游来信的后续处置一页读数 = `reports/round-75-summary-20261211.md`；增量邮件分诊 = `reports/mail-triage-20261211-b.md`；send-rate 日限层答复语义修复 = `reports/send-rate-reply-semantics-20261211.md`。
 - TPLG 改投上游的 PR #99 提交与回读（含正文比对、重建 sha、动作序列）= `reports/audioreach-tplg-pr99-20261211.md`。
 - r75 收口独立复核（七项 verdict、重建二进制含阴性对照、台账/文档一致性、三处低危瑕疵与修复）= `reports/r75-review-20261211.md`。
+- r76 通信时序（12-12→12-21 逐日频门双读数、ping-06 信封预演、0011/0012 排期）= `reports/mail-calendar-r76-20261211.md`。
 - 上游通信分诊（USTC 邮箱窗口逐封判定 + 回信草稿/已发读数）= `reports/mail-triage-20261211.md`；本轮实发两封回信的台账 = `out/mail-r74/SENT.md`。
 - S2 抬基线（7.4-rc6）的重放裁决与门读数 = `reports/lts-74-s2-20261210.md`；iris 0003 在 7.4 上的符号级等价判定 = `reports/iris-static-s274-20261211.md`。
 - S2 的视频硬解实证（硬解 vs 软解 90/90 全等）= `reports/iris-framemd5-s274-20261211.md`；相机只到 probe 级抽检（出图未验）= `reports/camera-s274-20261211.md`。
