@@ -15,7 +15,13 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-11（10:2x CST，第七十四轮收口：**内核基座 S2 抬到 7.4-rc6 并冷启进 boot_b（vk205）**、iris framemd5 90/90、两封上游回信实发、aw88461 系列申请单等批准））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-11（11:0x CST，第七十五轮收口：**两封来信的后续处置落地 + Gopikrishna 闭口 + audioreach PR 备料 + send-rate 门禁修复**；仍等 H37 PR 放行 / H35 系列放行））
+> **★ 2026-12-11 11:0x CST（第七十五轮；派单 = `.pi/plans/2026-12-11-第七十五轮/{PLAN.md,gate.sh}`，`gate.sh --all` = PASS=28 / FAIL=0 / SKIP=1；一页 = `reports/round-75-summary-20261211.md`）**：
+> ① **邮件面**：Dmitry/Marco 两封已在 r74 回掉（本轮不重复回）；窗口 762 封扫描 ⇒ **待回=0**；Gopikrishna 线程（`q6v5_pas` DTB firmware）发**一行闭口信**（02:45:27Z，撤回在档 + 他系列未合入）；Marco 的 trigger 线索**实测结果已回**（02:53:44Z，等价）。
+> ② **audioreach-topology PR 备料到只差点按钮**：`out/audioreach-topology-pr-20261211/`（分支 `sm8750-lenovo-y700-gen4`，m4 + TPLGS 净增 1 行），仓内 CMake 重建 **18236 B / sha256 `c6fffdbc…73eb42`** 与在跑件逐字节相等，阴性对照见 `BUILD-LOG.txt`；**未 push/未开 PR = HUMAN H37**。
+> ③ **aw88461 DAPM-vs-trigger 结论 = 等价**：八项对表 + 本板冷/热播放回归（`PREPARED` 窗口内放大器 PWDN 保持；整 boot dmesg 0 条 `start failure`）⇒ 不出增量补丁（`reports/aw88461-trigger-r75-20261211.md`）。
+> ④ **门禁缺陷自修**：`send-rate.py` 日限层把 reply 行算进 series 额度（与 §7③ 矛盾）⇒ 一行过滤 + 3 条自测（**45/0**），aw88461 系列今日 `--check` 由 7 键 BLOCKED → **8 键 clear rc=0**。
+> ⑤ 仍开的人工门：**H37**（PR push/开 PR）、**H35**（aw88461 11 枚系列，件齐、频门已清）。
 > **★ 2026-12-11 10:2x CST（第七十四轮；派单 = `.pi/plans/2026-12-11-第七十四轮/{PLAN.md,gate.sh}`，`gate.sh --all` = PASS=46 / FAIL=0）**：
 > ① **S2 抬基线完成**：内核 **7.4-rc6**（`v7.4-base` + 16 枚 + 0017/0018）**冷启写入 boot_b = vk205**，UTS `7.4.0-rc6-debug-vk189-suspend-g06781135fc2d`；四判据 + `renderD128`/`Adreno (TM) 830` + `device-regression --quick` 8P/0F/2S 全绿（账 = `reports/s2-74-device-20261211.md`）。
 > ② **两次上机各抓到一处「上游形状变更没跟」**：0017 = DT compatible 必须与 catalog 的 chip id 降级同号（否则 GPU 组件根本不建，`unsupported GPU` 判据假绿）；0018 = 7.4 把 zap `firmware-name` 挪到板级（否则 `gpu hw init failed: -2` + GMU OOB 死循环，看着像 GMU 地址问题——已用只换 dtb 的 A/B 证伪）。
