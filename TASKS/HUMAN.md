@@ -61,7 +61,8 @@
 
 | **H48** | **是否执行 droidloom v0.1.0-64 上机升级**（r86 lane D+R 的结论落地）：64 已发布（`67eff7a`，2026-12-10），但 T110 #8 `held` / #9 `key_target` 在 64 树仍 0 命中 ⇒ 两件都 keep；`#112`（aarch64 base 停 `0.1.0-49`）**现态仍成立**，且 61 那次升级就是在 base 49 上卡 `waiting for Android's property service` 后回滚 ⇒ **我的推荐 = 暂不升（等 base ≥50）**；若你要的是「取证」而不是「升级」，可放行一次尝试：自动备份+失败回滚，产出 = 「64+base49 是否同样卡 property service」这条上游 #112 的直接证据。件已齐：`scripts/droidloom-64-upgrade.sh`（`sh -n` / `--check` / `--selftest` 13/13 三门 rc=0，**未上机**） | `reports/droidloom-64-prep-20261212.md`、`scripts/droidloom-64-upgrade.sh`、`reports/droidloom-61-device-20261205.md`（61 失败形态） | 你一句「升」或「取证跑一次」⇒ 我持设备锁 `--apply`（`READY_TIMEOUT_S` 默认 180，判据 rc=1 自动回滚到 55，回滚后核三件 sha + cell ready 回升级前读数） | `TASKS/next/T110.md`、`reports/round-80-summary-20261211.md` §3 项 4/§4 |
 
-> **H48 前置（r86 追查 + 用户裁定）**：现役 vk205（7.4-rc6）没有 binder 不是配置丢了，而是**上游 7.4 已删 C binder**（只剩 `ANDROID_BINDER_IPC_RUST`）⇒ 已立项 **T130 走 Rust binder**（用户 2026-12-12 裁定「不回搬 C binder」）；`make rustavailable` rc=0 与配置片段 3/3 已绿，编译/上机待跑 ⇒ **H48 排在 T130 R4 之后**，否则拿到的是 binder 缺失的下游症状。读数 = `reports/droidloom-cellnet-r86-20261212.md`。
+> **H48 前置已解（2026-12-12 r86 收口）**：vk206（Rust binder）已上机 —— `/dev/binderfs` = binder/binder-control/features/hwbinder/vndbinder、`binderfs unavailable`=0、droidloom cell ready（`reports/t130-rust-binder-r4-20261212.md`）⇒ **64 上机/取证不再被 binder 阻断**，等你一句「升」或「取证跑一次」。
+> 原口径（保留作沿革）> **H48 前置（r86 追查 + 用户裁定）**：现役 vk205（7.4-rc6）没有 binder 不是配置丢了，而是**上游 7.4 已删 C binder**（只剩 `ANDROID_BINDER_IPC_RUST`）⇒ 已立项 **T130 走 Rust binder**（用户 2026-12-12 裁定「不回搬 C binder」）；`make rustavailable` rc=0 与配置片段 3/3 已绿，编译/上机待跑 ⇒ **H48 排在 T130 R4 之后**，否则拿到的是 binder 缺失的下游症状。读数 = `reports/droidloom-cellnet-r86-20261212.md`。
 
 ## C. 需外部人回复（我催，不由你动手）
 
