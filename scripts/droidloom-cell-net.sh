@@ -31,6 +31,7 @@
 #   scripts/droidloom-cell-net.sh check      # ① 默认路由（main + table wlan0）② 出网探针 ③ adb device
 #   scripts/droidloom-cell-net.sh revert     # 删独立 nft 表（没建也幂等）；cell 侧无写入
 #   scripts/droidloom-cell-net.sh --selftest # 离线自检（假 adb/nft/探测夹具，不碰设备）
+#   DL_SELFTEST_FULL=1 …--selftest           # 额外跑「adb = sleep 200 + 预算 300s」的保真尺度负例（~5 min）
 #
 # check 的两个正确用法（cell 的 10.177.0.2:5555 只在平板自己的网络里可达）：
 #   ① 在平板上跑：ssh root@192.168.7.1 /usr/local/sbin/droidloom-cell-net.sh check
@@ -56,6 +57,7 @@
 #   DL_WAIT_EGRESS DL_EGRESS_POLL DL_CONNECT_TRIES DL_CONNECT_WAIT
 #   DL_DNS_REDIRECT DL_WAIT_RESOLVER DL_RESOLVER_POLL DL_TCP53_PROBE DL_DNS_ANSWER_PROBE
 #   DL_STATE_FILE DL_CELL_HOST_MARKER DL_HOST_UPLINK DL_IP_SHOW
+#   DL_ADB_TIMEOUT DL_NFT_TIMEOUT DL_CMD_TIMEOUT（每次外部调用的 timeout 上限，见下）
 #
 # 硬边界：本脚本对设备（cell / 宿主内核）只做三件事——有界等 cell adb + 出网探针、`cmd wifi
 #   connect-network` 重新启用**已存在**的 "Droidloom" 网络、以及（仅 DL_DNS_REDIRECT=1 时）
@@ -99,6 +101,16 @@ STATE_FILE=${DL_STATE_FILE:-/run/droidloom-cell-net.state}
 # 这就是「cell 出网红」的常见原因。夹具口子 DL_IP_SHOW（--selftest 用）。
 HOST_UPLINK=${DL_HOST_UPLINK:-wlan0}
 IP_SHOW=${DL_IP_SHOW:-ip}
+# 每个外部调用都套 `timeout -k 2 <N>`（2026-12-12 r87）：cell 不在时 `runuser -u … -- adb …` 会阻塞
+# 133 s ~ 32 min（reports/droidloom-cellnet-r86-20261212.md §0②），把名义「5 s 预算」放大 26.8×，
+# 脚本因此永远到不了自己的 EGRESS_WAIT 边界（systemd 480 s 强杀 ⇒ 恒 Result=timeout）。
+# 单次上限默认 15 s（adb，含 `cmd wifi connect-network`）/ 10 s（nft，带 `-k 2` 兜底）/ 5 s（只读探查）。
+ADB_TIMEOUT=${DL_ADB_TIMEOUT:-15}
+NFT_TIMEOUT=${DL_NFT_TIMEOUT:-10}
+CMD_TIMEOUT=${DL_CMD_TIMEOUT:-5}
+# 挂钟预算的「本轮」：START = 起手的 `date +%s`，BUDGET = 总秒数；BUDGET=0 ⇒ 无预算（check/revert 路径）。
+START=0
+BUDGET=0
 
 # cell 侧出网探针：前两条是裸 IP（不依赖 DNS），第三条要走 DNS（= captive 探针端点）
 PROBE_DNS_FREE_IP=202.38.64.18
@@ -128,11 +140,46 @@ on_cell_host() {
 
 # ---------------------------------------------------------------- 基本动作
 
+# 挂钟读数：本轮已耗秒数（BUDGET=0 时无意义，调用方先判 BUDGET）
+elapsed_now() { printf '%s' "$(( $(date +%s) - START ))"; }
+budget_left() {
+	local r=$(( BUDGET - $(elapsed_now) ))
+	[ "$r" -lt 0 ] && r=0
+	printf '%s' "$r"
+}
+# 单次外部调用给 timeout 的秒数：无预算 = 该类默认；有预算时还要 ≤ 剩余（剩余 0 ⇒ 0 = 不再发起调用）
+call_limit() {
+	local lim=$1 rem
+	if [ "$BUDGET" -gt 0 ] && [ "$START" -gt 0 ]; then
+		rem=$(budget_left)
+		[ "$rem" -lt "$lim" ] && lim=$rem
+	fi
+	printf '%s' "$lim"
+}
+# 预算内 sleep：睡到边界就停，不把「睡过头」算进下一轮
+budget_sleep() {
+	local s=$1 rem
+	if [ "$BUDGET" -gt 0 ] && [ "$START" -gt 0 ]; then
+		rem=$(budget_left)
+		[ "$rem" -lt "$s" ] && s=$rem
+	fi
+	[ "$s" -gt 0 ] && sleep "$s"
+	return 0
+}
+
+# adb 一律经 `timeout -k 2 <N>`：cell 半死态下 `runuser -u … -- adb …` 会阻塞到分钟级（r86 §0②）。
+# `timeout` 默认把子进程放进独立进程组并整组发信号 ⇒ runuser 后面的 adb 一起回收。
 adb_run() {
+	local lim
+	lim=$(call_limit "$ADB_TIMEOUT")
+	if [ "$lim" -le 0 ]; then
+		warn "挂钟预算已耗尽 ⇒ 跳过 adb $*（不再发起可能阻塞的调用）" >&2
+		return 124
+	fi
 	if [ "$(id -u)" = 0 ] && [ -n "$ADB_USER" ] && command -v runuser >/dev/null 2>&1; then
-		runuser -u "$ADB_USER" -- "$ADB" "$@" 2>&1
+		timeout -k 2 "$lim" runuser -u "$ADB_USER" -- "$ADB" "$@" 2>&1
 	else
-		"$ADB" "$@" 2>&1
+		timeout -k 2 "$lim" "$ADB" "$@" 2>&1
 	fi
 }
 
@@ -153,7 +200,7 @@ probe_tcp53() {
 # DNS Servers → /etc/resolv.conf。过滤掉 stub（127.*）、link-local、以及 cell 自己的 10.177.* 网段。
 resolver_candidates() {
 	local st
-	st=$("$RESOLVECTL" status 2>/dev/null)
+	st=$(timeout -k 2 "$CMD_TIMEOUT" "$RESOLVECTL" status 2>/dev/null)
 	{
 		printf '%s\n' "$st" | sed -n 's/.*Current DNS Server:[[:space:]]*//p'
 		printf '%s\n' "$st" | sed -n 's/.*DNS Servers:[[:space:]]*//p'
@@ -203,7 +250,8 @@ detect_resolver() {
 		warn "DL_RESOLVER=$DL_RESOLVER 未通过验证（TCP/53 连不上或拿不到 DNS 应答）" >&2
 		return 1
 	fi
-	local c waited=0
+	local c waited=0 started
+	started=$(date +%s)
 	while :; do
 		for c in $(resolver_candidates); do
 			if probe_tcp53 "$c" && dns_answer_ok "$c"; then
@@ -212,9 +260,9 @@ detect_resolver() {
 				return 0
 			fi
 		done
+		waited=$(( $(date +%s) - started ))
 		[ "$waited" -ge "$WAIT_RESOLVER" ] && break
 		sleep "$RESOLVER_POLL"
-		waited=$((waited + RESOLVER_POLL))
 	done
 	warn "没有任何已验证可达的 resolver（TCP/53 连上且拿到 DNS 应答的都没有，等了 ${WAIT_RESOLVER}s）" >&2
 	return 1
@@ -222,7 +270,7 @@ detect_resolver() {
 
 # ---------------------------------------------------------------- apply
 
-nft_table_dump() { "$NFT" list table ip "$TABLE" 2>/dev/null; }
+nft_table_dump() { timeout -k 2 "$NFT_TIMEOUT" "$NFT" list table ip "$TABLE" 2>/dev/null; }
 
 apply_nft_table() {
 	local resolver=$1 desired cur
@@ -247,8 +295,8 @@ apply_nft_table() {
 		return 0
 	fi
 	# 存在但内容不符 / 不存在 ⇒ 先删后建（重建是幂等的，不会叠加规则）
-	"$NFT" delete table ip "$TABLE" 2>/dev/null
-	if printf '%s\n' "$desired" | "$NFT" -f - 2>&1; then
+	timeout -k 2 "$NFT_TIMEOUT" "$NFT" delete table ip "$TABLE" 2>/dev/null
+	if printf '%s\n' "$desired" | timeout -k 2 "$NFT_TIMEOUT" "$NFT" -f - 2>&1; then
 		ok "nft 表 ip $TABLE 已建立：iifname \"$IFACE\" saddr $CELL_IP udp/tcp 53 → dnat $resolver"
 		return 0
 	fi
@@ -268,13 +316,19 @@ egress_ip_probe_count() {
 }
 
 # boot 期的**有界**等待：cell adb 就绪 + 裸 IP 探针 2/2（每 EGRESS_POLL 秒重探，上限 EGRESS_WAIT）。
+# 预算按**挂钟**（START = `date +%s`，每轮顶部用 `date +%s` 差分判边界）而不是迭代计数：
+# 单次 adb 调用最长 ADB_TIMEOUT，故一轮迭代再慢也不得把总时长拉出预算（r86 §0② 的 26.8× 放大）。
 # 等待窗口内顺手做 cell wifi 的 connect-network（已连则热过；最多 CONNECT_TRIES 次）。
 # 日志只在「状态变化」时打（每轮恰好一行进度），不再每 5 s 重复“就绪”。
 # 超时 ⇒ rc=1，由调用方转成 [skip] + rc=0（unit 保持 active）——不许把 unit 弄红。
 wait_cell_egress() {
-	local t=0 tries=0 adb_seen=0 pass
+	local tries=0 adb_seen=0 pass t
+	START=$(date +%s)
+	BUDGET=$EGRESS_WAIT
 	adb_run start-server >/dev/null 2>&1
 	while :; do
+		t=$(elapsed_now)
+		[ "$t" -ge "$EGRESS_WAIT" ] && break
 		adb_run connect "$SERIAL" >/dev/null 2>&1
 		if adb_run devices | awk -v s="$SERIAL" '$1==s && $2=="device"' | grep -q .; then
 			if [ "$adb_seen" = 0 ]; then
@@ -289,17 +343,18 @@ wait_cell_egress() {
 			pass=$(egress_ip_probe_count)
 			if [ "$pass" = 2 ]; then
 				ok "cell 出网：裸 IP 探针 2/2 绿（等了 ${t}s）⇒ 前置满足，继续建表/复位"
+				BUDGET=0 START=0
 				return 0
 			fi
 			dot "等出网 ${t}s/${EGRESS_WAIT}s：裸 IP 探针 ${pass}/2"
 		else
 			dot "等出网 ${t}s/${EGRESS_WAIT}s：cell adb 端点 $SERIAL 未就绪"
 		fi
-		[ "$t" -ge "$EGRESS_WAIT" ] && break
-		sleep "$EGRESS_POLL"
-		t=$((t + EGRESS_POLL))
+		budget_sleep "$EGRESS_POLL"
 	done
-	warn "等满 ${EGRESS_WAIT}s：cell adb 或裸 IP 探针仍未就绪"
+	t=$(elapsed_now)
+	BUDGET=0 START=0
+	warn "等满 ${EGRESS_WAIT}s（挂钟 ${t}s）：cell adb 或裸 IP 探针仍未就绪"
 	return 1
 }
 
@@ -350,7 +405,7 @@ write_check_state() { # detail
 # 删自己那张表（只在本脚本拥有它时叫：DL_DNS_REDIRECT=1 或 revert）；表不在 = 空操作
 drop_nft_table() {
 	nft_table_dump >/dev/null 2>&1 || return 0
-	if "$NFT" delete table ip "$TABLE" 2>/dev/null; then
+	if timeout -k 2 "$NFT_TIMEOUT" "$NFT" delete table ip "$TABLE" 2>/dev/null; then
 		info "已删除 nft 表 ip $TABLE（不把 cell 的 53 劫持到不可达目标）"
 	fi
 	return 0
@@ -437,7 +492,7 @@ cmd_apply() {
 # 宿主 uplink 诊断（只读、不作闸）。2026-12-03 18:1x 真机实测：boot 头 ~2 分钟 `nmcli device
 # status` 已显示 `wlan0:wifi:connected:ustcnet`，而 `ip -br a` 里 `wlan0 DOWN`——cell 的
 # NAT/转发都在（ip_forward=1 + droidloom_u1001_nat 有 masquerade），缺的是**宿主出口**。
-host_uplink_state() { "$IP_SHOW" -br a show "$HOST_UPLINK" 2>/dev/null | awk 'NR==1{print $1, $2, $3}'; }
+host_uplink_state() { timeout -k 2 "$CMD_TIMEOUT" "$IP_SHOW" -br a show "$HOST_UPLINK" 2>/dev/null | awk 'NR==1{print $1, $2, $3}'; }
 
 check_host_uplink() {
 	local st
@@ -553,8 +608,8 @@ cmd_check() {
 cmd_revert() {
 	step "删除独立 nft 表 ip $TABLE"
 	rm -f "$STATE_FILE" 2>/dev/null
-	if "$NFT" list table ip "$TABLE" >/dev/null 2>&1; then
-		if "$NFT" delete table ip "$TABLE"; then
+	if timeout -k 2 "$NFT_TIMEOUT" "$NFT" list table ip "$TABLE" >/dev/null 2>&1; then
+		if timeout -k 2 "$NFT_TIMEOUT" "$NFT" delete table ip "$TABLE"; then
 			ok "已删除 table ip $TABLE"
 		else
 			bad "删除 table ip $TABLE 失败（手跑：$NFT delete table ip $TABLE）"
@@ -673,7 +728,7 @@ FX
 }
 
 selftest() {
-	local rc out
+	local rc out t0 t1
 	ST_TMP=$(mktemp -d) || { echo "mktemp 失败" >&2; return 2; }
 	trap 'rm -rf "$ST_TMP"' EXIT
 	local tmp=$ST_TMP
@@ -1040,6 +1095,95 @@ FX
 	st_expect_grep "R8 提示在平板上跑" 'ssh root@192\.168\.7\.1 /usr/local/sbin/droidloom-cell-net\.sh check' "$tmp/o16"
 	st_expect_grep "R8 提示 DL_ADB 包装器" 'DL_ADB=/tmp/adb-elden DL_NFT=/tmp/nft-elden' "$tmp/o16"
 	st_expect_grep_rev "R8 不走「cell 没起」分支" 'systemctl --user start droidloom.service' "$tmp/o16"
+
+	# ---- 2026-12-12 r87：step 1 超时加固的回归组（T*）。改前形态 = adb 阻塞多久就卡多久。
+	# 负例替身 = `sleep 200`（任务书原文口径），正例 = 立即成功，边界 = 预算耗尽不得无限循环。
+	printf '#!/bin/bash\nsleep 200\n' >"$tmp/adb-sleep200"
+	printf '#!/bin/bash\nexec sleep 1000\n' >"$tmp/adb-hang"
+	chmod 755 "$tmp/adb-sleep200" "$tmp/adb-hang"
+
+	st_begin "T1 负例（缩放版）：adb = sleep 200，预算 10s ⇒ 挂钟有界退出 + [skip] + rc=0"
+	rm -f "$tmp/nftstate" "$tmp/state"
+	t0=$(date +%s)
+	DL_ADB="$tmp/adb-sleep200" DL_NFT="$tmp/nft" DL_ADB_USER='' \
+		DL_WAIT_EGRESS=10 DL_EGRESS_POLL=1 DL_CELL_HOST_MARKER="$tmp/cellhost" \
+		FAKE_ADB_SCENARIO=ok FAKE_NFT_STATE="$tmp/nftstate" \
+		timeout -k 2 120 "$0" apply >"$tmp/t1" 2>&1
+	rc=$?
+	t1=$(date +%s)
+	st_expect_rc "T1 apply（adb 阻塞替身 ⇒ rc=0）" 0 "$rc"
+	st_expect_grep "T1 打印 [skip]" '^\[skip\] ' "$tmp/t1"
+	st_expect_grep "T1 journal 记录挂钟读数" '等满 10s（挂钟 ' "$tmp/t1"
+	printf '    · T1 实测挂钟 = %ss（预算 10s；同口径改前 = 200s+）\n' "$((t1 - t0))"
+	[ $((t1 - t0)) -le 30 ] &&
+		{ st_pass=$((st_pass + 1)); printf '    ✓ T1 挂钟 %ss ≤ 30s（预算 + 单次 kill 宽限）\n' "$((t1 - t0))"; } ||
+		{ st_fail=$((st_fail + 1)); printf '    ✗ T1 挂钟 %ss 超出预算\n' "$((t1 - t0))"; }
+
+	st_begin "T2 正例：adb 立即返回成功 ⇒ 走正常分支（裸 IP 2/2 绿，不 [skip]）"
+	rm -f "$tmp/nftstate" "$tmp/state"
+	t0=$(date +%s)
+	DL_ADB="$tmp/adb" DL_NFT="$tmp/nft" DL_ADB_USER='' \
+		DL_WAIT_EGRESS=10 DL_EGRESS_POLL=1 DL_CELL_HOST_MARKER="$tmp/cellhost" \
+		FAKE_ADB_SCENARIO=ok FAKE_NFT_STATE="$tmp/nftstate" \
+		timeout -k 2 60 "$0" apply >"$tmp/t2" 2>&1
+	rc=$?
+	t1=$(date +%s)
+	st_expect_rc "T2 apply" 0 "$rc"
+	st_expect_grep "T2 走正常分支" '裸 IP 探针 2/2 绿' "$tmp/t2"
+	st_expect_grep "T2 步 1 报「就绪」" '^\[ ok \] cell adb 就绪' "$tmp/t2"
+	st_expect_grep_rev "T2 不打印 [skip]" '^\[skip\] ' "$tmp/t2"
+	printf '    · T2 实测挂钟 = %ss（立即成功 ⇒ 不耗预算）\n' "$((t1 - t0))"
+
+	st_begin "T3 边界：EGRESS_WAIT=0 与 adb 恒挂（ADB_TIMEOUT=1）都不得无限循环"
+	rm -f "$tmp/nftstate" "$tmp/state"
+	t0=$(date +%s)
+	DL_ADB="$tmp/adb" DL_NFT="$tmp/nft" DL_ADB_USER='' \
+		DL_WAIT_EGRESS=0 DL_EGRESS_POLL=1 DL_CELL_HOST_MARKER="$tmp/cellhost" \
+		FAKE_ADB_SCENARIO=ok FAKE_NFT_STATE="$tmp/nftstate" \
+		timeout -k 2 30 "$0" apply >"$tmp/t3a" 2>&1
+	rc=$?
+	t1=$(date +%s)
+	st_expect_rc "T3a apply（预算 0 ⇒ 立刻收手）" 0 "$rc"
+	st_expect_grep "T3a 打印 [skip]" '^\[skip\] ' "$tmp/t3a"
+	printf '    · T3a 实测挂钟 = %ss（预算 0）\n' "$((t1 - t0))"
+	[ $((t1 - t0)) -le 10 ] &&
+		{ st_pass=$((st_pass + 1)); printf '    ✓ T3a 预算 0 不进入循环\n'; } ||
+		{ st_fail=$((st_fail + 1)); printf '    ✗ T3a 预算 0 仍耗 %ss\n' "$((t1 - t0))"; }
+	rm -f "$tmp/nftstate" "$tmp/state"
+	t0=$(date +%s)
+	DL_ADB="$tmp/adb-hang" DL_ADB_TIMEOUT=1 DL_NFT="$tmp/nft" DL_ADB_USER='' \
+		DL_WAIT_EGRESS=5 DL_EGRESS_POLL=1 DL_CELL_HOST_MARKER="$tmp/cellhost" \
+		FAKE_ADB_SCENARIO=ok FAKE_NFT_STATE="$tmp/nftstate" \
+		timeout -k 2 60 "$0" apply >"$tmp/t3b" 2>&1
+	rc=$?
+	t1=$(date +%s)
+	st_expect_rc "T3b apply（adb 恒挂 ⇒ rc=0）" 0 "$rc"
+	st_expect_grep "T3b 打印 [skip]" '^\[skip\] ' "$tmp/t3b"
+	printf '    · T3b 实测挂钟 = %ss（预算 5s，单次 adb 上限 1s）\n' "$((t1 - t0))"
+	[ $((t1 - t0)) -le 20 ] &&
+		{ st_pass=$((st_pass + 1)); printf '    ✓ T3b 恒挂替身也在预算内收手\n'; } ||
+		{ st_fail=$((st_fail + 1)); printf '    ✗ T3b 耗了 %ss\n' "$((t1 - t0))"; }
+
+	if [ "${DL_SELFTEST_FULL:-0}" = 1 ]; then
+		st_begin "T1b 负例（保真尺度）：adb = sleep 200，预算 300s（生产默认；需 ~5 min）"
+		rm -f "$tmp/nftstate" "$tmp/state"
+		t0=$(date +%s)
+		DL_ADB="$tmp/adb-sleep200" DL_NFT="$tmp/nft" DL_ADB_USER='' \
+			DL_CELL_HOST_MARKER="$tmp/cellhost" \
+			FAKE_ADB_SCENARIO=ok FAKE_NFT_STATE="$tmp/nftstate" \
+			timeout -k 2 400 "$0" apply >"$tmp/t1b" 2>&1
+		rc=$?
+		t1=$(date +%s)
+		st_expect_rc "T1b apply（保真尺度 ⇒ rc=0）" 0 "$rc"
+		st_expect_grep "T1b 打印 [skip]" '^\[skip\] ' "$tmp/t1b"
+		st_expect_grep "T1b journal 记录挂钟读数" '等满 300s（挂钟 ' "$tmp/t1b"
+		printf '    · T1b 实测挂钟 = %ss（预算 300s；改前同口径 133 s/次 × 无穷 = systemd 480 s 强杀）\n' "$((t1 - t0))"
+		[ $((t1 - t0)) -le 315 ] &&
+			{ st_pass=$((st_pass + 1)); printf '    ✓ T1b 挂钟 %ss ≤ 315s\n' "$((t1 - t0))"; } ||
+			{ st_fail=$((st_fail + 1)); printf '    ✗ T1b 挂钟 %ss 超 315s\n' "$((t1 - t0))"; }
+	else
+		printf '    – T1b 跳过：设 DL_SELFTEST_FULL=1 跑保真尺度（预算 300s，约 5 min）\n'
+	fi
 
 	printf '\nselftest 结果：%d 通过 / %d 失败\n' "$st_pass" "$st_fail"
 	[ "$st_fail" = 0 ] && { say "SELFTEST PASS"; return 0; } || { say "SELFTEST FAIL"; return 1; }

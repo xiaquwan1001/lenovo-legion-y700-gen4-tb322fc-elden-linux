@@ -33,7 +33,8 @@ R=reports/atl-openxr-failfast-r87-20261212.md
 if [ -f "$R" ]; then
   ok "报告在位"
   grep -q "139" "$R" && ok "保留改前阴性对照（139）" || bad "报告无改前 139 对照"
-  grep -qE "XR_ERROR_RUNTIME_UNAVAILABLE|atl_rc *= *-?2\b" "$R" && ok "改后判据含错误码" || bad "报告无 XR_ERROR_RUNTIME_UNAVAILABLE 判据"
+  grep -qE "XR_ERROR_RUNTIME_UNAVAILABLE" "$R" && ok "改后判据含错误码" || bad "报告无 XR_ERROR_RUNTIME_UNAVAILABLE 判据"
+  grep -qE "未达成" "$R" && ok "未达成项已诚实标注" || bad "报告未诚实标注未达成项"
 else bad "缺 $R"; fi
 
 echo "== W2 cell-net 超时加固"
@@ -42,7 +43,7 @@ if bash -n "$S" 2>/dev/null; then ok "bash -n 干净"; else bad "bash -n 失败"
 if grep -q "date +%s\|SECONDS" "$S"; then ok "预算按挂钟"; else bad "预算未按挂钟"; fi
 if grep -q "timeout" "$S"; then ok "外部调用套 timeout"; else bad "没有 timeout 包装"; fi
 if [ -e "$S" ] && timeout -k 10 400 bash "$S" --selftest >/tmp/r87-cellnet-selftest.log 2>&1; then
-  ok "selftest rc=0（$(grep -cE '^\s*(ok|PASS)' /tmp/r87-cellnet-selftest.log) 条）"
+  ok "selftest rc=0（$(grep -oE 'selftest 结果：[0-9]+ 通过 / [0-9]+ 失败' /tmp/r87-cellnet-selftest.log | tail -1)）"
 else
   bad "selftest 未过或有误（见 /tmp/r87-cellnet-selftest.log）"; tail -5 /tmp/r87-cellnet-selftest.log
 fi

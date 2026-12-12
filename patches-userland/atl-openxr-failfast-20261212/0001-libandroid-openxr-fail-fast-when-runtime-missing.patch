@@ -1,0 +1,38 @@
+From: elden-work <noreply@example.invalid>
+Subject: [PATCH] libandroid: fail fast when no OpenXR runtime is present
+
+--- a/src/libandroid/native_window.c
++++ b/src/libandroid/native_window.c
+@@ -501,9 +501,22 @@
+ {
+ 	if (!openxr_loader_handle) {
+ 		openxr_loader_handle = dlopen("libopenxr_loader.so.1", RTLD_LAZY);
++		if (!openxr_loader_handle) {
++			/* no OpenXR runtime present: fail fast instead of branching to NULL */
++			fprintf(stderr, "xr: cannot load libopenxr_loader.so.1 (%s); returning XR_ERROR_RUNTIME_UNAVAILABLE for %s\n",
++			        dlerror(), func_name);
++			return XR_ERROR_RUNTIME_UNAVAILABLE;
++		}
++	}
++
++	dlerror();
++	xr_func func = (xr_func)dlsym(openxr_loader_handle, func_name);
++	if (!func) {
++		fprintf(stderr, "xr: libopenxr_loader.so.1 has no symbol %s (%s); returning XR_ERROR_FUNCTION_UNSUPPORTED\n",
++		        func_name, dlerror());
++		return XR_ERROR_FUNCTION_UNSUPPORTED;
+ 	}
+ 
+-	xr_func func = dlsym(openxr_loader_handle, func_name);
+ 	return func(__builtin_va_arg_pack());
+ }
+ 
+@@ -545,6 +558,8 @@
+ XrResult bionic_xrGetInstanceProperties(XrInstance instance, XrInstanceProperties *instanceProperties)
+ {
+ 	XrResult ret = xr_lazy_call("xrGetInstanceProperties", instance, instanceProperties);
++	if (ret != XR_SUCCESS)
++		return ret;
+ 
+ 	strncat(instanceProperties->runtimeName, " (With ATL meta-layer)",
+ 	        XR_MAX_RUNTIME_NAME_SIZE - 1 - strlen(instanceProperties->runtimeName));

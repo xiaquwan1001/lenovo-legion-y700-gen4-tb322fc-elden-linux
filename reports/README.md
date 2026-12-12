@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1494
+- 报告总数：1496
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -15,7 +15,7 @@
 | `upstream` | 57 | `upstream-replacement-inventory-20261211.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
-| `atl` | 30 | `atl-gap-r86-20261212.md` |
+| `atl` | 31 | `atl-gap-r86-20261212.md` |
 | `phosh` | 28 | `phosh-elden8-r77-20261211.md` |
 | `mobian` | 26 | `mobian-7.3-quilt-pack-r73-20261210.md` |
 | `limbus` | 25 | `limbus-g2-integrity-r69-20261209.md` |
@@ -226,6 +226,7 @@
 | `cam` | 1 | `cam-vk189-baseline-20261124.md` |
 | `capbatch` | 1 | `capbatch-vk194-20261127.md` |
 | `cell` | 1 | `cell-net-deploy-gate-20261203.md` |
+| `cellnet` | 1 | `cellnet-timeout-r87-20261212.md` |
 | `charge` | 1 | `charge-threshold-ineffective-20261202.md` |
 | `cleanup` | 1 | `cleanup-20261212.md` |
 | `closeout` | 1 | `closeout-q29-backlight-camera-20261023.md` |
@@ -688,9 +689,10 @@
 - `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
 - `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
 
-## `atl`（30）
+## `atl`（31）
 
 - `atl-gap-r86-20261212.md` — ATL 下一个能力缺口 · 第八十六轮 lane A（2026-12-12，主机侧 / headless / 零设备）
+- `atl-openxr-failfast-r87-20261212.md` — ATL OpenXR 桩 fail-fast · 第八十七轮（2026-12-12，主机侧 / headless / 零设备）
 - `atl-gap-r74-20261210.md` — ATL 第七十四轮（lane ATL）：下一个能力缺口 → 判词 + before/after verdict 对
 - `atl-gap-r69-20261209.md` — ATL 能力缺口收口（lane a，2026-12-09 第六十九轮）
 - `atl-pilinara-r71-20261209.md` — ATL 第七十一轮（lane a）：服务面补完 + 安卓版 PiliNara + limbus 能否用 ATL 替代 droidloom
@@ -2368,6 +2370,10 @@
 ## `cell`（1）
 
 - `cell-net-deploy-gate-20261203.md` — cell 出网修复件纳入部署门（D4/G2 · lane E，2026-12-03）
+
+## `cellnet`（1）
+
+- `cellnet-timeout-r87-20261212.md` — droidloom-cell-net step 1 超时加固 · 改前/改后对照（第八十七轮 lane，2026-12-12，宿主侧离线可验 · 零设备写）
 
 ## `charge`（1）
 

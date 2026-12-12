@@ -25,6 +25,8 @@
 
 > **📚 第八十七轮（2026-12-12，三 lane：G2 功能面回归 / ATL OpenXR 桩 fail-fast / cell-net 超时加固，零外发）指针**（派单 = `.pi/plans/2026-12-12-r87/`）：
 > G2 功能面回归（Rust binder 在役下 274 条 framework 服务、`am start -W` 143 ms + focus 命中、输入/图形/音频在位；**DRM 降级为「只有 ClearKey HAL、framework `media.drm` 缺席」、相机 0、传感器 0、GApps 未装 ⇒ PI 未验**）=`reports/g2-func-r87-20261212.md`。
+> ATL OpenXR 桩 fail-fast（桩层改成返回 `XR_ERROR_RUNTIME_UNAVAILABLE`(-51)，日志三条 + APK 确实收到错误码；**但 `atl_rc` 仍是 139** —— 这枚 APK 不查 `XrResult`，拿未初始化 `XrInstance` 继续跑，崩溃点已移出 ATL 到它自己的 `libopenxr_app.so` ⇒ r86「APK 会走错误分支退」预测**被证伪**；要让 rc≠139 只剩「真 runtime」或「伪造返回值」两条路）=`reports/atl-openxr-failfast-r87-20261212.md`。
+> droidloom cell-net step 1 超时加固（预算从迭代计数改成挂钟 + 全外部调用套 `timeout -k`；同口径 5 s 预算改前 45.00 s 被杀 → 改后 **5.02 s**，保真 300 s 用例仍能在 300 s 内 `[skip]` rc=0）=`reports/cellnet-timeout-r87-20261212.md`。
 
 > **📚 非上游改动 → 上游替代清单（2026-12-11，只读盘点）**：逐条判「能换上游 / 在飞 / 必须留」，含三条可立即消掉的本地件（a830 chip id + Mesa divert、rpmhpd 死代码）与风险排序，见 `reports/upstream-replacement-inventory-20261211.md`。
 > **📚 分叉收敛第一批（2026-12-11，含两次设备侧事故的完整记录）**：q6apm GPR dest-domain 回移、rpmhpd 删死码、a830 回 5000 + Mesa 回发行版；设备已跑 vk201（`g029229cf2016`）并进 boot_b，见 `reports/divergence-convergence-20261211.md`。
