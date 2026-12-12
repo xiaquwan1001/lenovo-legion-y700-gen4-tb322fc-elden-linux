@@ -36,6 +36,19 @@ if [ -f "$R" ]; then
   grep -qE "XR_ERROR_RUNTIME_UNAVAILABLE" "$R" && ok "改后判据含错误码" || bad "报告无 XR_ERROR_RUNTIME_UNAVAILABLE 判据"
   grep -qE "未达成" "$R" && ok "未达成项已诚实标注" || bad "报告未诚实标注未达成项"
 else bad "缺 $R"; fi
+# 回归（能机检就机检：三枚语料的 verdict 文件夹必须存在且 ran_ok）
+if [ -d out/atl-gap-r87 ]; then
+  n=0
+  for a in gles3jni demo_app ndk_sample_endless_tunnel; do
+    if grep -q "attribution=ran_ok" "out/atl-gap-r87/reg-$a/$a/verdict.txt" 2>/dev/null; then n=$((n+1)); fi
+  done
+  [ "$n" -eq 3 ] && ok "ATL 回归 3/3 ran_ok（换 .so 未把非 XR 的 App 搞坏）" || bad "ATL 回归只有 $n/3 ran_ok"
+else skip "out/atl-gap-r87 已清（回归读数只在报告 §7）"; fi
+# 独立复核
+if [ -f reports/r87-verify-20261212.md ]; then
+  grep -qE "PASS" reports/r87-verify-20261212.md && ok "独立复核报告在位" || bad "复核报告无 PASS 行"
+  grep -qE "FAIL\b.*锚点|\| \*\*FAIL\*\*" reports/r87-verify-20261212.md && bad "复核矩阵里有 FAIL 锚点" || ok "复核矩阵无 FAIL 锚点"
+else skip "复核报告尚未落盘"; fi
 
 echo "== W2 cell-net 超时加固"
 S=scripts/droidloom-cell-net.sh

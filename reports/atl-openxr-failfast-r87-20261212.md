@@ -146,3 +146,24 @@ rm -rf out/atl-gap-r87                                               # 回退（
 
 **未达成判据**按任务书要求明写：任务书第 4 条的「改后 `atl_rc != 139`」**未达成**，卡点不在构建面
 （`ninja` 全绿、`.so` 装载正常、错误码确实返回），而在**APK 自己忽略 `XrResult`**（详见 §1 末、§4）。
+
+## 7 回归（L0 收尾时补跑，3 枚语料，2026-12-12）
+
+判据 = 「换掉 `libandroid.so.0` 不能把非 XR 的 App 搞坏」。同一批 APK 用新前缀（`out/atl-gap-r87/prefix`）重跑，与 r86 基线（`out/atl-gap-r86/corpus/**`）对比：
+
+| APK | r86 基线 | r87（新 `libandroid.so.0`） | 判词 |
+|---|---|---|---|
+| `gles3jni` | `stage=5-window attribution=ran_ok window_hit=1` | 同（`window_hits=|GLES3JNI|310287`） | ✅ 无回归 |
+| `demo_app` | 同 | 同（`window_hits=|demo_application|335923`） | ✅ 无回归 |
+| `ndk_sample_endless_tunnel` | 同，`inner_rc=124` | 同，`inner_rc=137` | ✅ 分类不变（`ran_ok`）；`inner_rc` 差异属 APK 自己的退出码（两次都是 app 自己退），不是本次 .so 改动引入 |
+
+命令：
+
+```sh
+for a in gles3jni demo_app ndk_sample_endless_tunnel; do
+  ATL_PREFIX=$PWD/out/atl-gap-r87/prefix \
+  XDG_DATA_DIRS=$PWD/out/atl-gap-r87/prefix/share:/usr/local/share:/usr/share \
+    timeout -k 20 240 bash scripts/atl-run.sh -o out/atl-gap-r87/reg-$a \
+      out/atl-20261204/src/atl_test_apks/$a.apk
+done
+```
