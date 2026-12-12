@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1511
+- 报告总数：1512
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -31,10 +31,10 @@
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `aw88461` | 14 | `aw88461-h45-exec-r84-20261212.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
+| `stevia` | 14 | `stevia-split-kbd-20261213.md` |
 | `m3` | 13 | `m3-dts-merged-check-r79-20261211.md` |
 | `osk` | 13 | `osk-code-logic-r73-20261210.md` |
 | `repo` | 13 | `repo-hygiene-r70-20261209.md` |
-| `stevia` | 13 | `stevia-344-verdict-20261212.md` |
 | `round` | 12 | `round-75-summary-20261211.md` |
 | `comm` | 11 | `comm-lane-r67-20261209.md` |
 | `send` | 11 | `send-gate-audit-20261212.md` |
@@ -1088,6 +1088,23 @@
 - `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
 - `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
 
+## `stevia`（14）
+
+- `stevia-split-kbd-20261213.md` — 横屏分栏软键盘（split 几何）落地 + 上机验收 — 2026-12-13
+- `stevia-344-verdict-20261212.md` — stevia `!344` closed 理由取证 + data 7 件转 deb 的可否判定（lane G4-b）
+- `stevia-candidate-only-r72-20261210.md` — T118(4b)「隐藏 OSK 键盘区、只保留候选栏」· 第七十二轮 lane I（重派）· 2026-12-10
+- `stevia-t116-t117-r72-20261210.md` — T117（中文候选上屏自带空格）+ T116（word 补全开关对 pipe 无效）· 第七十二轮 lane E · 2026-12-10
+- `stevia-draft-r65-20261208.md` — stevia 两件起草（第六十五轮 lane c）—— #57 评论稿 + layout/0006 投前自检
+- `stevia-059-rebase-build-20261203.md` — stevia 0.59 + 10 枚 rebase 补丁 交叉编（T93「编译」半，2026-12-03）
+- `stevia-059-rebase-device-20261203.md` — stevia 0.59 + rebase 补丁集 上机（T93 后半，2026-12-03）
+- `stevia-127-cleanup-mr-20261203.md` — stevia `#127` cleanup MR — 备料（2026-12-03，备料轮**未外发**）
+- `stevia-059-rebase-prep-20261202.md` — stevia 0.59 本机补丁集 rebase + 设备侧待测准备（2026-12-02，lane G）
+- `stevia-backspace-fix-20261202.md` — stevia OSK「退格键完全没反应」回归：定位、修法、落盘与上机（2026-12-02 16:2x CST）
+- `stevia-127-trace-20261201.md` — stevia#127 最小复现 + Wayland 消息取证（2026-12-01）
+- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
+- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
+- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
+
 ## `m3`（13）
 
 - `m3-dts-merged-check-r79-20261211.md` — M3-DTS 内容级复核：已随 `qcom-arm64-for-7.5-2` 取件（r79，2026-12-11）
@@ -1135,22 +1152,6 @@
 - `repo-slim-exec-20261129.md` — 仓库减重执行（lane F，2026-11-29 晚）
 - `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
 - `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
-
-## `stevia`（13）
-
-- `stevia-344-verdict-20261212.md` — stevia `!344` closed 理由取证 + data 7 件转 deb 的可否判定（lane G4-b）
-- `stevia-candidate-only-r72-20261210.md` — T118(4b)「隐藏 OSK 键盘区、只保留候选栏」· 第七十二轮 lane I（重派）· 2026-12-10
-- `stevia-t116-t117-r72-20261210.md` — T117（中文候选上屏自带空格）+ T116（word 补全开关对 pipe 无效）· 第七十二轮 lane E · 2026-12-10
-- `stevia-draft-r65-20261208.md` — stevia 两件起草（第六十五轮 lane c）—— #57 评论稿 + layout/0006 投前自检
-- `stevia-059-rebase-build-20261203.md` — stevia 0.59 + 10 枚 rebase 补丁 交叉编（T93「编译」半，2026-12-03）
-- `stevia-059-rebase-device-20261203.md` — stevia 0.59 + rebase 补丁集 上机（T93 后半，2026-12-03）
-- `stevia-127-cleanup-mr-20261203.md` — stevia `#127` cleanup MR — 备料（2026-12-03，备料轮**未外发**）
-- `stevia-059-rebase-prep-20261202.md` — stevia 0.59 本机补丁集 rebase + 设备侧待测准备（2026-12-02，lane G）
-- `stevia-backspace-fix-20261202.md` — stevia OSK「退格键完全没反应」回归：定位、修法、落盘与上机（2026-12-02 16:2x CST）
-- `stevia-127-trace-20261201.md` — stevia#127 最小复现 + Wayland 消息取证（2026-12-01）
-- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
-- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
-- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
 
 ## `round`（12）
 

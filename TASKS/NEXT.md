@@ -43,6 +43,8 @@
 > 传感器面**已立项**（三级判据：`devInitCheck: 0` 空列 → accel 有数 → 阴性对照；前置阻断 = cell 镜像无 sensors HAL、需镜像 fork 或上游 PR；gyro 无数据源/compass 未验为诚实边界）=`TASKS/next/T131.md`、`reports/droidloom-sensors-project-r89-20261212.md`；上游 issue 草稿（未发）`patches-userland/droidloom-sensors-20261212/UPSTREAM-NOTE.md`。
 
 > **📚 2026-12-13（用户一次性指令）：横屏分栏软键盘草案已出（只出草案、未碰 src/）**：左右各 5 列×4 行，方格 54×54 px（10.1 mm）、栏内间隙 5 px、外边距 12、中央留白 409 px（76.4 mm，40.4%）；单键面积较现役全宽横屏（101.3×60.2）−52%，纵向算术 `5+4·54+3·5+5=241` 与现役 OSK 高逐 px 相等（不动 `pos-size-manager`）。含 A/B/C/D 四档参数表、split 实现落点（`pos-osk-widget.c:1547-1573`）、A1–A4 静态判据与 C0–C4 上机判据、三条待裁决。全文 = `.pi/plans/2026-12-13-横屏分栏键盘草案.md`；静态几何门 = `scripts/check-split-kbd-geometry.py --selftest`（6/6 负控制全红）。
+>
+> **✅ 同轮已落地并上机（默认档 A、手选入口）**：键盒实测 **53×53（9.9 mm）**、单栏 285、中央留白 **419（41.4%）**、空格 236 居中（surface 高被 `guint` 截成 240 ⇒ `u=floor((240−25)/4)=53`）；布局菜单新增 `English (US) (Split)`（同 `layout_id`，只换几何），竖屏自动退回满宽。C0–C4 逐条 ✅（`qweas`→`qweaQ` 逐键对账、backspace 门 1 PASS/0 FAIL、`ime-single-stack` FAIL=0）。补丁 = `patches-userland/stevia-split-kbd-20261213/`，报告 = `reports/stevia-split-kbd-20261213.md`，静态门扩到 A1–A7（`--layout/--src/--measured`，13 负控制全红）。**§9 三条产品裁决仍未裁决**（自动切 / 空格拆两枚 / 键位可编辑），实现取最保守默认。
 
 > **📚 非上游改动 → 上游替代清单（2026-12-11，只读盘点）**：逐条判「能换上游 / 在飞 / 必须留」，含三条可立即消掉的本地件（a830 chip id + Mesa divert、rpmhpd 死代码）与风险排序，见 `reports/upstream-replacement-inventory-20261211.md`。
 > **📚 分叉收敛第一批（2026-12-11，含两次设备侧事故的完整记录）**：q6apm GPR dest-domain 回移、rpmhpd 删死码、a830 回 5000 + Mesa 回发行版；设备已跑 vk201（`g029229cf2016`）并进 boot_b，见 `reports/divergence-convergence-20261211.md`。

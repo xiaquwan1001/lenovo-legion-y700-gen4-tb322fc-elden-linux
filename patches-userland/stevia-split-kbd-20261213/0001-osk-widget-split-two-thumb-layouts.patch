@@ -1,0 +1,1027 @@
+--- a/src/pos-osk-widget.c
++++ b/src/pos-osk-widget.c
+@@ -36,6 +36,14 @@
+ #define MINIMUM_WIDTH 360
+ 
+ #define EVENT_HISTORY_THRESHOLD_MS 150
++
++/* Geometry of the split (two thumb) layouts, see
++ * .pi/plans/2026-12-13-横屏分栏键盘草案.md. Both are in logical pixels; the key
++ * size is derived from the widget's height so the split layout keeps the
++ * surface height picked by #PosSizeManager. */
++#define SPLIT_KEY_GAP 5
++#define SPLIT_KEY_MARGIN 12
++#define SPLIT_TOUCH_SLOP 2
+ 
+ enum {
+   OSK_KEY_DOWN,
+@@ -117,6 +125,12 @@
+   guint                     n_cols;
+   guint                     n_rows;
+   double                    width;
++  /* Split (two thumb) geometry: keys are laid out in a left and a right
++   * cluster with an empty stripe in the middle (see the "split" member in
++   * the layout JSON). */
++  gboolean                  split;
++  double                    split_margin;
++  double                    split_gap;
+ } PosOskWidgetLayout;
+ 
+ /**
+@@ -435,6 +449,123 @@
+     row->width += pos_osk_key_get_width (key);
+     g_ptr_array_insert (row->keys, -1, key);
+   }
++}
++
++
++/*
++ * add_split_functional_row:
++ *
++ * Add the function key row of a split (two thumb) layout: layout menu, shift
++ * and the symbols layer toggles on the outer left, backspace and enter on the
++ * outer right. The space bar is centered by
++ * pos_osk_widget_size_allocate().
++ */
++static void
++add_split_functional_row (PosOskWidget              *self,
++                          PosOskWidgetLayer          ltype,
++                          PosOskWidgetKeyboardLayer *layer)
++{
++  PosOskWidgetRow *row;
++  PosOskKey *key;
++  const char *label = NULL, *icon = NULL;
++
++  g_return_if_fail (layer->n_rows < LAYOUT_MAX_ROWS);
++
++  row = pos_osk_widget_get_layer_row (self, ltype, layer->n_rows);
++  row->keys = g_ptr_array_new_full (6, g_object_unref);
++  row->width = 0.0;
++  row->offset_x = 0.0;
++
++  key = g_object_new (POS_TYPE_OSK_KEY,
++                      "use", POS_OSK_KEY_USE_MENU,
++                      "icon", "layout-menu-symbolic",
++                      "width", 1.0,
++                      "style", "sys",
++                      NULL);
++  row->width += pos_osk_key_get_width (key);
++  g_ptr_array_add (row->keys, key);
++
++  /* Shift on the letter layers, the other symbol layer on the symbol layers */
++  switch (ltype) {
++  case POS_OSK_WIDGET_LAYER_NORMAL:
++  case POS_OSK_WIDGET_LAYER_CAPS:
++    icon = "keyboard-shift-filled-symbolic";
++    break;
++  case POS_OSK_WIDGET_LAYER_SYMBOLS:
++    label = "={<";
++    break;
++  case POS_OSK_WIDGET_LAYER_SYMBOLS2:
++    label = "123";
++    break;
++  default:
++    g_assert_not_reached ();
++  }
++  key = g_object_new (POS_TYPE_OSK_KEY,
++                      "use", POS_OSK_KEY_USE_TOGGLE,
++                      "label", label,
++                      "icon", icon,
++                      "width", 1.0,
++                      "style", "toggle",
++                      "layer", POS_OSK_WIDGET_LAYER_CAPS,
++                      NULL);
++  row->width += pos_osk_key_get_width (key);
++  g_ptr_array_add (row->keys, key);
++
++  /* Way back to the letters from the symbol layers */
++  switch (ltype) {
++  case POS_OSK_WIDGET_LAYER_NORMAL:
++    label = "123";
++    break;
++  case POS_OSK_WIDGET_LAYER_CAPS:
++    label = "={<";
++    break;
++  case POS_OSK_WIDGET_LAYER_SYMBOLS:
++  case POS_OSK_WIDGET_LAYER_SYMBOLS2:
++    label = "ABC";
++    break;
++  default:
++    g_assert_not_reached ();
++  }
++  key = g_object_new (POS_TYPE_OSK_KEY,
++                      "use", POS_OSK_KEY_USE_TOGGLE,
++                      "label", label,
++                      "width", 1.0,
++                      "style", "toggle",
++                      "layer", POS_OSK_WIDGET_LAYER_SYMBOLS,
++                      NULL);
++  row->width += pos_osk_key_get_width (key);
++  g_ptr_array_add (row->keys, key);
++
++  key = g_object_new (POS_TYPE_OSK_KEY,
++                      "label", self->display_name,
++                      "symbol", " ",
++                      "width", 4.0,
++                      "expand", TRUE,
++                      "style", "space",
++                      NULL);
++  row->width += pos_osk_key_get_width (key);
++  g_ptr_array_add (row->keys, key);
++
++  key = g_object_new (POS_TYPE_OSK_KEY,
++                      "use", POS_OSK_KEY_USE_DELETE,
++                      "symbol", "KEY_BACKSPACE",
++                      "icon", "edit-clear-symbolic",
++                      "width", 1.0,
++                      "style", "sys",
++                      NULL);
++  row->width += pos_osk_key_get_width (key);
++  g_ptr_array_add (row->keys, key);
++
++  key = g_object_new (POS_TYPE_OSK_KEY,
++                      "symbol", "KEY_ENTER",
++                      "icon", "keyboard-enter-symbolic",
++                      "width", 1.0,
++                      "style", "return",
++                      NULL);
++  row->width += pos_osk_key_get_width (key);
++  g_ptr_array_add (row->keys, key);
++
++  layer->n_rows++;
+ }
+ 
+ 
+@@ -604,6 +735,12 @@
+     return;
+   }
+ 
++  if (self->layout.split) {
++    /* Split layouts carry the letters and symbols only, the function keys
++     * are generated below so they can be placed on absolute coordinates */
++    return;
++  }
++
+   add_common_keys_pre (self, row, l, r, max_rows);
+   add_common_keys_post (row, l, r, max_rows);
+ }
+@@ -778,7 +915,32 @@
+     g_critical ("Failed to parse layout, malformed levels");
+     return FALSE;
+   }
++
++  self->layout.split = FALSE;
++  self->layout.split_margin = SPLIT_KEY_MARGIN;
++  self->layout.split_gap = SPLIT_KEY_GAP;
++  if (json_object_has_member (keyboard, "split"))
++    self->layout.split = json_object_get_boolean_member (keyboard, "split");
++  if (json_object_has_member (keyboard, "split-margin"))
++    self->layout.split_margin = json_object_get_double_member (keyboard, "split-margin");
++  if (json_object_has_member (keyboard, "split-gap"))
++    self->layout.split_gap = json_object_get_double_member (keyboard, "split-gap");
++
+   parse_layers (self, levels);
++
++  if (self->layout.split) {
++    guint n_rows = 0;
++
++    for (int l = 0; l <= POS_OSK_WIDGET_LAST_LAYER; l++) {
++      PosOskWidgetKeyboardLayer *layer = pos_osk_widget_get_keyboard_layer (self, l);
++
++      if (layer->n_rows == 0)
++        continue;
++      add_split_functional_row (self, l, layer);
++      n_rows = MAX (n_rows, layer->n_rows);
++    }
++    self->layout.n_rows = n_rows;
++  }
+ 
+   g_ptr_array_add (self->symbols, NULL);
+ 
+@@ -937,6 +1099,41 @@
+ }
+ 
+ 
++/* In split layouts keys are not on a regular grid, so pick the key whose
++ * (slightly enlarged) box contains the point, preferring the closest one. */
++static PosOskKey *
++pos_osk_widget_locate_key_split (PosOskWidget *self, double x, double y)
++{
++  PosOskKey *best = NULL;
++  double best_dist = 0;
++  guint n_rows = pos_osk_widget_get_current_layer (self)->n_rows;
++
++  for (int r = 0; r < n_rows; r++) {
++    PosOskWidgetRow *row = pos_osk_widget_get_row (self, r);
++
++    for (int k = 0; k < pos_osk_widget_row_get_num_keys (row); k++) {
++      PosOskKey *key = pos_osk_widget_row_get_key (row, k);
++      const GdkRectangle *box = pos_osk_key_get_box (key);
++      double cx, cy, dist;
++
++      if (x < box->x - SPLIT_TOUCH_SLOP || x >= box->x + box->width + SPLIT_TOUCH_SLOP ||
++          y < box->y - SPLIT_TOUCH_SLOP || y >= box->y + box->height + SPLIT_TOUCH_SLOP)
++        continue;
++
++      cx = box->x + 0.5 * box->width;
++      cy = box->y + 0.5 * box->height;
++      dist = (x - cx) * (x - cx) + (y - cy) * (y - cy);
++      if (best == NULL || dist < best_dist) {
++        best = key;
++        best_dist = dist;
++      }
++    }
++  }
++
++  return best;
++}
++
++
+ static PosOskKey *
+ pos_osk_widget_locate_key (PosOskWidget *self, double x, double y)
+ {
+@@ -946,6 +1143,9 @@
+   double pos_x;
+   PosOskWidgetKeyboardLayer *layer = pos_osk_widget_get_current_layer (self);
+   guint off_y = self->height - (layer->n_rows * layer->key_height);
++
++  if (self->layout.split)
++    return pos_osk_widget_locate_key_split (self, x, y);
+ 
+   pos_x = x - layer->offset_x;
+ 
+@@ -1539,6 +1739,154 @@
+ }
+ 
+ 
++static gboolean
++find_space_key (PosOskWidgetRow *row, guint *idx)
++{
++  for (int k = 0; k < pos_osk_widget_row_get_num_keys (row); k++) {
++    PosOskKey *key = pos_osk_widget_row_get_key (row, k);
++    const char *symbol = pos_osk_key_get_symbol (key);
++
++    if (symbol && g_str_equal (symbol, " ")) {
++      *idx = k;
++      return TRUE;
++    }
++  }
++  return FALSE;
++}
++
++
++/*
++ * pos_osk_widget_size_allocate_split:
++ *
++ * Lay out a split (two thumb) layout: square keys of the same size in a left
++ * and a right cluster with an empty stripe in the middle. The key size is
++ * derived from the surface height so the height chosen by #PosSizeManager is
++ * kept. Keys left of the space bar go to the left cluster (anchored at the
++ * left margin), keys right of it to the right cluster (anchored at the right
++ * margin) and the space bar is centered.
++ *
++ * Returns: %TRUE if the layout could be allocated, %FALSE if the geometry
++ * does not fit (then the caller falls back to the plain layout).
++ */
++static gboolean
++pos_osk_widget_size_allocate_split (PosOskWidget *self)
++{
++  PosOskWidgetLayout *layout = &self->layout;
++  double g = layout->split_gap;
++  double m = layout->split_margin;
++  guint n_rows = layout->n_rows;
++  guint cols;
++  double u, top, space_w, half;
++
++  if (n_rows < 2 || self->height <= 0 || self->width <= 0)
++    return FALSE;
++
++  u = floor ((self->height - (n_rows + 1) * g) / n_rows);
++  if (u < 32) {
++    g_debug ("Split layout: no room for %u rows (height %d), falling back",
++             n_rows, self->height);
++    return FALSE;
++  }
++
++  /* Refuse to squeeze the two clusters together: the empty stripe in the
++   * middle has to stay large enough to matter (25% of the surface width). */
++  cols = MAX (1, self->layout.n_cols / 2);
++  half = cols * u + (cols - 1) * g;
++
++  if (self->width - 2 * m - 2 * half < 0.25 * self->width) {
++    g_debug ("Split layout: no room for the middle gap (width %d), falling back",
++             self->width);
++    return FALSE;
++  }
++
++  top = 0.5 * (self->height - (n_rows * u + (n_rows - 1) * g));
++  space_w = MIN (4 * u + 4 * g, self->width - 2 * m);
++
++  for (int l = 0; l <= POS_OSK_WIDGET_LAST_LAYER; l++) {
++    PosOskWidgetKeyboardLayer *layer = pos_osk_widget_get_keyboard_layer (self, l);
++    guint space_idx = 0;
++    gboolean has_space;
++
++    if (layer->n_rows == 0)
++      continue;
++
++    layer->key_width = u;
++    layer->key_height = u;
++    layer->offset_x = 0;
++
++    for (int r = 0; r < layer->n_rows; r++) {
++      PosOskWidgetRow *row = pos_osk_widget_get_layer_row (self, l, r);
++      double left_w = 0, right_w = 0, x_left, x_right;
++      guint n_left = 0, n_right = 0;
++
++      has_space = find_space_key (row, &space_idx);
++      if (!has_space) {
++        /* No space bar to split at: cut the row in half by key units */
++        double mid = 0.5 * row->width, cum = 0;
++
++        space_idx = pos_osk_widget_row_get_num_keys (row);
++        for (int k = 0; k < pos_osk_widget_row_get_num_keys (row); k++) {
++          cum += pos_osk_key_get_width (pos_osk_widget_row_get_key (row, k));
++          if (cum >= mid) {
++            space_idx = k + 1;
++            break;
++          }
++        }
++      }
++      for (int k = 0; k < pos_osk_widget_row_get_num_keys (row); k++) {
++        PosOskKey *key = pos_osk_widget_row_get_key (row, k);
++        double width = pos_osk_key_get_width (key) * u;
++
++        if (has_space && k == space_idx)
++          continue;
++
++        if (k < space_idx) {
++          left_w += width;
++          n_left++;
++        } else {
++          right_w += width;
++          n_right++;
++        }
++      }
++      if (n_left > 1)
++        left_w += (n_left - 1) * g;
++      if (n_right > 1)
++        right_w += (n_right - 1) * g;
++
++      x_left = m;
++      x_right = self->width - m - right_w;
++
++      if (2 * m + left_w + right_w + (has_space ? space_w : 0) > self->width)
++        g_debug ("Split layout: row %d is wider than the surface", r);
++
++      for (int k = 0; k < pos_osk_widget_row_get_num_keys (row); k++) {
++        PosOskKey *key = pos_osk_widget_row_get_key (row, k);
++        GdkRectangle box;
++
++        box.y = top + r * (u + g);
++        box.height = u;
++        if (has_space && k == space_idx) {
++          box.width = space_w;
++          box.x = 0.5 * (self->width - space_w);
++        } else {
++          box.width = pos_osk_key_get_width (key) * u;
++          if (k < space_idx) {
++            box.x = x_left;
++            x_left += box.width + g;
++          } else {
++            box.x = x_right;
++            x_right += box.width + g;
++          }
++        }
++        pos_osk_key_set_box (key, &box);
++      }
++    }
++  }
++
++  return TRUE;
++}
++
++
+ static void
+ pos_osk_widget_size_allocate (GtkWidget *widget, GdkRectangle *allocation)
+ {
+@@ -1546,6 +1894,12 @@
+ 
+   self->width = allocation->width;
+   self->height = allocation->height;
++
++  if (self->layout.split && pos_osk_widget_size_allocate_split (self)) {
++    update_key_scale (self);
++    GTK_WIDGET_CLASS (pos_osk_widget_parent_class)->size_allocate (widget, allocation);
++    return;
++  }
+ 
+   for (int l = 0; l <= POS_OSK_WIDGET_LAST_LAYER; l++) {
+     PosOskWidgetKeyboardLayer *layer = pos_osk_widget_get_keyboard_layer (self, l);
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -2314,10 +2314,17 @@
+ }
+ 
+ 
++static void insert_xkb_split_layout (PosInputSurface *self,
++                                    const char     *name,
++                                    const char     *layout_id,
++                                    const char     *display_name,
++                                    const char     *layout);
++
+ static PosOskWidget *
+ insert_xkb_layout (PosInputSurface *self, const char *type, const char *layout_id)
+ {
+   g_autofree char *name = NULL;
++  PosOskWidget *osk_widget;
+   const char *layout = NULL;
+   const char *variant = NULL;
+   const char *display_name = NULL;
+@@ -2341,7 +2348,51 @@
+     return NULL;
+   }
+ 
+-  return insert_osk (self, name, layout_id, display_name, layout, variant, NULL);
++  osk_widget = insert_osk (self, name, layout_id, display_name, layout, variant, NULL);
++  if (osk_widget)
++    insert_xkb_split_layout (self, name, layout_id, display_name, layout);
++
++  return osk_widget;
++}
++
++
++/*
++ * insert_xkb_split_layout:
++ *
++ * Add the split (two thumb) variant of a xkb layout if the layout ships one
++ * (e.g. `us-split.json`). It keeps the keymap (`layout_id`) of the plain
++ * layout so only the geometry differs.
++ */
++static void
++insert_xkb_split_layout (PosInputSurface *self,
++                         const char *name,
++                         const char *layout_id,
++                         const char *display_name,
++                         const char *layout)
++{
++  g_autofree char *split_path = NULL;
++  g_autofree char *split_name = NULL;
++  g_autofree char *split_display = NULL;
++  g_autofree char *split_layout = NULL;
++  g_autoptr (GBytes) data = NULL;
++  PosOskWidget *osk_widget;
++
++  split_layout = g_strdup_printf ("%s-split", layout);
++  split_path = g_strdup_printf ("/mobi/phosh/stevia/layouts/%s.json", split_layout);
++  data = g_resources_lookup_data (split_path, G_RESOURCE_LOOKUP_FLAGS_NONE, NULL);
++  if (data == NULL)
++    return;
++
++  split_name = g_strdup_printf ("%s:split", name);
++  /* Translators: %s is the name of a keyboard layout */
++  split_display = g_strdup_printf (_("%s (Split)"), display_name);
++
++  osk_widget = insert_osk (self, split_name, layout_id, split_display,
++                           split_layout, NULL, NULL);
++  if (osk_widget == NULL)
++    return;
++
++  g_debug ("Added split variant '%s' of layout '%s'", split_name, layout_id);
+ }
+ 
+ 
+@@ -2439,8 +2490,13 @@
+   }
+ 
+   /* If nothing is left add a default */
+-  if (self->osks->len == 0)
+-    insert_osk (self, "us", "us", "English (USA)", "us", NULL, NULL);
++  if (self->osks->len == 0) {
++    PosOskWidget *osk_widget;
++
++    osk_widget = insert_osk (self, "us", "us", "English (USA)", "us", NULL, NULL);
++    if (osk_widget)
++      insert_xkb_split_layout (self, "us", "us", "English (USA)", "us");
++  }
+ 
+   set_keymap (self);
+ }
+--- a/src/phosh-osk-stevia.gresources.xml
++++ b/src/phosh-osk-stevia.gresources.xml
+@@ -70,6 +70,7 @@
+     <file preprocess="json-stripblanks">layouts/us.json</file>
+     <file preprocess="json-stripblanks">layouts/us+colemak.json</file>
+     <file preprocess="json-stripblanks">layouts/us+dvorak.json</file>
++    <file preprocess="json-stripblanks">layouts/us-split.json</file>
+     <file preprocess="json-stripblanks">layouts/us+workman.json</file>
+     <file preprocess="json-stripblanks">layouts/vn.json</file>
+     <file preprocess="json-stripblanks">layouts/za.json</file>
+--- a/src/layouts/meson.build
++++ b/src/layouts/meson.build
+@@ -57,6 +57,7 @@
+   'us.json',
+   'us+colemak.json',
+   'us+dvorak.json',
++  'us-split.json',
+   'us+workman.json',
+   'vn.json',
+   'za.json',
+--- /dev/null
++++ b/src/layouts/us-split.json
+@@ -0,0 +1,495 @@
++{
++  "name": "English United States (Split)",
++  "locale": "en-US",
++  "split": true,
++  "levels": [
++    {
++      "level": "",
++      "rows": [
++        [
++          [
++            "q"
++          ],
++          [
++            "w"
++          ],
++          [
++            "e",
++            "è",
++            "é",
++            "ê",
++            "ë",
++            "ē"
++          ],
++          [
++            "r"
++          ],
++          [
++            "t"
++          ],
++          [
++            "y"
++          ],
++          [
++            "u",
++            "û",
++            "ü",
++            "ù",
++            "ú",
++            "ū"
++          ],
++          [
++            "i",
++            "î",
++            "ï",
++            "í",
++            "ī",
++            "ì"
++          ],
++          [
++            "o",
++            "ô",
++            "ö",
++            "ò",
++            "ó",
++            "œ",
++            "ø",
++            "ō",
++            "õ"
++          ],
++          [
++            "p"
++          ]
++        ],
++        [
++          [
++            "a",
++            "à",
++            "á",
++            "â",
++            "ä",
++            "æ",
++            "ã",
++            "å",
++            "ā"
++          ],
++          [
++            "s",
++            "ß"
++          ],
++          [
++            "d"
++          ],
++          [
++            "f"
++          ],
++          [
++            "g"
++          ],
++          [
++            "h"
++          ],
++          [
++            "j"
++          ],
++          [
++            "k"
++          ],
++          [
++            "l"
++          ],
++          [
++            ";"
++          ]
++        ],
++        [
++          [
++            "z"
++          ],
++          [
++            "x"
++          ],
++          [
++            "c",
++            "ç"
++          ],
++          [
++            "v"
++          ],
++          [
++            "b"
++          ],
++          [
++            "n",
++            "ñ"
++          ],
++          [
++            "m"
++          ],
++          [
++            ","
++          ],
++          [
++            ".",
++            "#",
++            "!",
++            ",",
++            "?",
++            "-",
++            ":",
++            "'",
++            "@"
++          ],
++          [
++            "'"
++          ]
++        ]
++      ]
++    },
++    {
++      "level": "shift",
++      "rows": [
++        [
++          [
++            "Q"
++          ],
++          [
++            "W"
++          ],
++          [
++            "E",
++            "è",
++            "é",
++            "ê",
++            "ë",
++            "ē"
++          ],
++          [
++            "R"
++          ],
++          [
++            "T"
++          ],
++          [
++            "Y"
++          ],
++          [
++            "U",
++            "û",
++            "ü",
++            "ù",
++            "ú",
++            "ū"
++          ],
++          [
++            "I",
++            "î",
++            "ï",
++            "í",
++            "ī",
++            "ì"
++          ],
++          [
++            "O",
++            "ô",
++            "ö",
++            "ò",
++            "ó",
++            "œ",
++            "ø",
++            "ō",
++            "õ"
++          ],
++          [
++            "P"
++          ]
++        ],
++        [
++          [
++            "A",
++            "à",
++            "á",
++            "â",
++            "ä",
++            "æ",
++            "ã",
++            "å",
++            "ā"
++          ],
++          [
++            "S",
++            "ß"
++          ],
++          [
++            "D"
++          ],
++          [
++            "F"
++          ],
++          [
++            "G"
++          ],
++          [
++            "H"
++          ],
++          [
++            "J"
++          ],
++          [
++            "K"
++          ],
++          [
++            "L"
++          ],
++          [
++            ";"
++          ]
++        ],
++        [
++          [
++            "Z"
++          ],
++          [
++            "X"
++          ],
++          [
++            "C",
++            "ç"
++          ],
++          [
++            "V"
++          ],
++          [
++            "B"
++          ],
++          [
++            "N",
++            "ñ"
++          ],
++          [
++            "M"
++          ],
++          [
++            ","
++          ],
++          [
++            ".",
++            "#",
++            "!",
++            ",",
++            "?",
++            "-",
++            ":",
++            "'",
++            "@"
++          ],
++          [
++            "'"
++          ]
++        ]
++      ]
++    },
++    {
++      "level": "opt",
++      "rows": [
++        [
++          [
++            "1"
++          ],
++          [
++            "2"
++          ],
++          [
++            "3"
++          ],
++          [
++            "4"
++          ],
++          [
++            "5"
++          ],
++          [
++            "6"
++          ],
++          [
++            "7"
++          ],
++          [
++            "8"
++          ],
++          [
++            "9"
++          ],
++          [
++            "0"
++          ]
++        ],
++        [
++          [
++            "@"
++          ],
++          [
++            "#"
++          ],
++          [
++            "$"
++          ],
++          [
++            "%"
++          ],
++          [
++            "&"
++          ],
++          [
++            "-"
++          ],
++          [
++            "+"
++          ],
++          [
++            "("
++          ],
++          [
++            ")"
++          ],
++          [
++            "*"
++          ]
++        ],
++        [
++          [
++            "\""
++          ],
++          [
++            "'"
++          ],
++          [
++            ":"
++          ],
++          [
++            ";"
++          ],
++          [
++            "!"
++          ],
++          [
++            "?"
++          ],
++          [
++            "_"
++          ],
++          [
++            "/"
++          ],
++          [
++            ","
++          ],
++          [
++            "."
++          ]
++        ]
++      ]
++    },
++    {
++      "level": "opt+shift",
++      "rows": [
++        [
++          [
++            "~"
++          ],
++          [
++            "`"
++          ],
++          [
++            "|"
++          ],
++          [
++            "•"
++          ],
++          [
++            "√"
++          ],
++          [
++            "Π"
++          ],
++          [
++            "÷"
++          ],
++          [
++            "×"
++          ],
++          [
++            "¶"
++          ],
++          [
++            "∆"
++          ]
++        ],
++        [
++          [
++            "£"
++          ],
++          [
++            "¢"
++          ],
++          [
++            "€"
++          ],
++          [
++            "¥"
++          ],
++          [
++            "^"
++          ],
++          [
++            "°"
++          ],
++          [
++            "="
++          ],
++          [
++            "{"
++          ],
++          [
++            "}"
++          ],
++          [
++            "\\"
++          ]
++        ],
++        [
++          [
++            "©"
++          ],
++          [
++            "®"
++          ],
++          [
++            "™"
++          ],
++          [
++            "℅"
++          ],
++          [
++            "["
++          ],
++          [
++            "]"
++          ],
++          [
++            "<"
++          ],
++          [
++            ">"
++          ],
++          [
++            ","
++          ],
++          [
++            "."
++          ]
++        ]
++      ]
++    }
++  ]
++}
