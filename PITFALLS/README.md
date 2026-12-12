@@ -723,3 +723,4 @@
 | 690 | **#908** 「台账阶段 = 合入✅」不等于「这个系列没有待投内容」：板文件已进树，但功能节点仍是 disabled | [908](sessions/908-台账合入不等于系列无待投内容-板文件进树但功能节点仍disabled.md) |
 | 691 | **#909** 整机硬挂 ≈26 s 后由 Linux 之外强制复位：APSS 侧**注定零痕迹**，别拿「串口没 panic」当结论 | [909](sessions/909-整机硬挂26s后由Linux之外强制复位-APSS零痕迹与两处观测缺口.md) |
 | 692 | **#910** 把 ping 在 CALENDAR 标 `CANCELLED` 之后，`gate.sh` 的 D5 反而假红 | [910](sessions/910-ping标CANCELLED后D5反而假红-真源缺失回落到草稿旧日期.md) |
+| 693 | **#911** `apply-kernel-fragment.sh` 在外树（`K=` 非默认）上返回 0，但 `.config` 已被改成 **x86**；它自己的「逐条核对」只查片段里的符号 ⇒ 假绿 | [911](sessions/911-apply-kernel-fragment在外树产出x86配置-自检只查片段符号.md) |

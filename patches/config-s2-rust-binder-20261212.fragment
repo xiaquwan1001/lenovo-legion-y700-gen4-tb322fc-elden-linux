@@ -1,0 +1,21 @@
+# 2026-12-12 r86 → T130：S2（7.4-rc6）线启用 Rust binder
+#
+# 背景：上游 7.4 已删除 C binder；`~/elden-cache/wt/lts-74/drivers/android/Kconfig` 只剩
+# `ANDROID_BINDER_IPC_RUST`（depends on MMU/NET/RUST），`Makefile` 只有
+# `obj-$(CONFIG_ANDROID_BINDER_IPC_RUST) += binder/`。现役 vk205 因此没有任何 binder
+# （设备 dmesg `[init] WARNING: binderfs unavailable`）⇒ droidloom/Waydroid 全线不可用。
+# 用户裁定（2026-12-12）：不回搬 C binder，走 Rust binder。立项 = TASKS/next/T130.md。
+#
+# 用法（S2 树）：**不要直接用 `apply-kernel-fragment.sh` 合并本片段** —— 2026-12-12 实测它在外树（`K=`）上返回 0
+#               但把 `.config` 改成了 x86（`PITFALLS #911`）。可靠做法（手工三步，带 arch 判据）：
+#   cp .config /tmp/x.config
+#   ./scripts/config --file /tmp/x.config -e RUST -e ANDROID_BINDER_IPC_RUST \
+#       --set-str ANDROID_BINDER_DEVICES "binder,hwbinder,vndbinder" \
+#       --set-str LOCALVERSION "-debug-vk189-suspend-rustbinder"
+#   ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- make KCONFIG_CONFIG=/tmp/x.config olddefconfig
+#   判据：head -3 /tmp/x.config | grep -q 'Linux/arm64' 且 CONFIG_{ARM64,ARCH_QCOM,DRM_MSM,RUST,ANDROID_BINDER_IPC_RUST}=y
+#   通过后 cp /tmp/x.config .config（先核对备份 patches/config-before-fragment-*.bak 可回退）
+# 前置（R1）：`make rustavailable` rc=0 —— 需 rustc≥1.85、bindgen、clang/llvm（本机 rustc 1.99.1、clang 21.1.8）。
+CONFIG_RUST=y
+CONFIG_ANDROID_BINDER_IPC_RUST=y
+CONFIG_ANDROID_BINDER_DEVICES="binder,hwbinder,vndbinder"

@@ -81,4 +81,5 @@
 | **T120** | 🟡 外接键鼠：鼠标拖 bar / Esc / Alt+F4（r72：handle 带 15 px；Esc 上游缺能力；Alt+F4 待插上复测） | `TASKS/next/T120.md` |
 | **T121** | 🟡 电源键不熄屏 + 传感器（r72：S4 orientation=undefined 真红；电源键被会话层吞；USB host 未现） | `TASKS/next/T121.md` |
 | **T122** | 🟡 系统级文本选择手柄/浮动工具栏（r72：GTK3/4 自带，门=事件源 TOUCHSCREEN；壳层无实现） | `TASKS/next/T122.md` |
-| **T129** | 🟡 §49 A3「串口日志 600 s 不新鲜」在设备空闲时恒红（通道实测是通的；两处置待裁：A 收尾跑 kmsg 探针 / B 门按上下文降 WARN） | `TASKS/next/T129.md` |
+| **T129** | ✅ 2026-12-12 r86 收口（**实施方案 B**：不新鲜 + 设备 SSH 可达 + A4 **非红** + fanout 进程在 ⇒ WARN；A4 红仍硬红，A5 三条负例仍红；`check-doctor` FAIL=0） | `TASKS/next/T129.md` |
+| **T130** | 🟡 2026-12-12 r86 立项（用户裁定：**不回搬 C binder，走 Rust binder**）：S2（7.4-rc6）已删 C binder ⇒ 现役 vk205 无 binder、droidloom/Waydroid 全线不可用；R1 工具链 / R2 配置真生效 / R3 编译 / R4 上机 | `TASKS/next/T130.md` |
