@@ -20,7 +20,7 @@
 > droidloom 64 评审（T110 #8/#9 双 keep、#112 仍成立、升级件 13/13）=`reports/droidloom-64-prep-20261212.md` ·
 > ATL 下一缺口（jsoncpp 缺项 25→3，墙移到 ATL 自身 OpenXR 桩 `bionic_xrCreateInstance` rip=0）=`reports/atl-gap-r86-20261212.md` ·
 > 上机只读（iio 实为 5 Hz 非 50、3.1 G 是 30 boot 累积）=`reports/device-r86-20261212.md` ·
-> **★ G2 阻断级新发现（已立项 T130，用户裁定走 Rust binder）：上游 7.4 已删 C binder**（`drivers/android/Kconfig` 只剩 `ANDROID_BINDER_IPC_RUST`）⇒ 在役 vk205 没有任何 binder（`~/elden-cache/wt/lts-74/.config` 里 `^CONFIG_ANDROID` 命中 0；设备 `binderfs unavailable`、droidloom cell 根本起不来）。R1 工具链（`make rustavailable` rc=0）与 R2 配置（`patches/config-s2-rust-binder-20261212.fragment` 3/3 + 负例）已绿，R3 编译/R4 上机待跑 =`reports/droidloom-cellnet-r86-20261212.md`、`TASKS/next/T130.md` ·
+> **★ G2 阻断级新发现（已立项 T130，用户裁定走 Rust binder）：上游 7.4 已删 C binder**（`drivers/android/Kconfig` 只剩 `ANDROID_BINDER_IPC_RUST`）⇒ 在役 vk205 没有任何 binder（`~/elden-cache/wt/lts-74/.config` 里 `^CONFIG_ANDROID` 命中 0；设备 `binderfs unavailable`、droidloom cell 根本起不来）。R1 工具链（`make rustavailable` rc=0）与 R2 配置（`patches/config-s2-rust-binder-20261212.fragment` 3/3 + 负例）已绿，**R1/R2/R3/R4 全绿（真机 `/dev/binderfs` 五节点 + droidloom cell ready）**=`reports/t130-rust-binder-r4-20261212.md`、`reports/droidloom-cellnet-r86-20261212.md`、`TASKS/next/T130.md` ·
 > bot-review 未处理 36→0（离线+在线同读数）=`reports/bot-review-triage-r85-20261212.md` 附录。
 
 > **📚 非上游改动 → 上游替代清单（2026-12-11，只读盘点）**：逐条判「能换上游 / 在飞 / 必须留」，含三条可立即消掉的本地件（a830 chip id + Mesa divert、rpmhpd 死代码）与风险排序，见 `reports/upstream-replacement-inventory-20261211.md`。

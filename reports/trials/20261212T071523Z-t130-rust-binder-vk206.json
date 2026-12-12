@@ -1,0 +1,18 @@
+{
+  "label": "t130-rust-binder-vk206",
+  "ts": "2026-12-12T07:15:23Z",
+  "vk": "vk206",
+  "image": "out/boot-elden-vk206.img",
+  "image_sha256": "6fd3d574fb21dbeeaa4826c743785a4a05c4908b2e21de6b664766d06f66ac6e",
+  "manifest": "out/boot-elden-vk206.manifest",
+  "kernel_uts": "Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g06781135fc2d",
+  "kernel_payload_sha256": "2ec2883c5a613b26f0e76073bf7b4bf6875ff48614b0003136a98ee9a893d657",
+  "config_sha256": "33fb23469ca3cef69050eb0fd17b4f38be1fd6808aa0aa3a01305c95d8d60034",
+  "dtb_packed_sha256": "bccb6541121a0dfb196b005789daaaa2d52356c78914a0d8e9193004c95770d1",
+  "reset_type": "cold",
+  "deploy": "none",
+  "probe": "none",
+  "verdict": "Rust binder 上线：/dev/binderfs 五节点、binderfs unavailable=0、droidloom cell ready（Android is ready 1 行 + adb 10.177.0.2:5555 connected）、systemctl failed=0、device-regression --quick 8P/0F/2S",
+  "log_dir": "out/t130-r4",
+  "note": "T130 R4；modules 1518/1518 已部署并重启；cell ready 判据由 journal + adb 读数给出（droidloomctl status 会阻塞 250s，不用它做门）"
+}
