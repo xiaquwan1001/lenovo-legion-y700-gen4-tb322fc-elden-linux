@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1507
+- 报告总数：1508
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -99,6 +99,7 @@
 | `t101` | 4 | `t101-debug-img-20261204.md` |
 | `todo` | 4 | `todo-sweep-20261212.md` |
 | `tree` | 4 | `tree-lease-migration-20261209.md` |
+| `warn` | 4 | `warn-cleanup-and-index-slim-20261212.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
 | `apk` | 3 | `apk-roundtrip-device-20261203.md` |
@@ -136,7 +137,6 @@
 | `t86` | 3 | `t86-reset-optional-r61-20261208.md` |
 | `t9` | 3 | `t9-sampler-restored-20261121.md` |
 | `t98` | 3 | `t98-device-acceptance-20261203.md` |
-| `warn` | 3 | `warn-triage-20261212.md` |
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
 | `backlog` | 2 | `backlog-consistency-r65-20261208.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
@@ -1737,6 +1737,13 @@
 - `tree-lease-path-and-62-cleanup-20261208.md` — tree-lease `--path` + §62 降数量（2026-12-08 第六十四轮）
 - `tree-lease-wiring-20261208.md` — 内核树 lease 接线（lane L）：6 处旧调用面接进 `scripts/tree-lease.sh`
 
+## `warn`（4）
+
+- `warn-cleanup-and-index-slim-20261212.md` — WARN 清账（20 → 16）+ 入口管理层精简（INDEX 66 KB → 30 KB）— 2026-12-12 主会话
+- `warn-triage-20261212.md` — check-doctor WARN 逐条归类 + §49 A3 三态（T129 方案 B）— 2026-12-12 第八十八轮 lane G1
+- `warn-triage-r90-20261212.md` — check-doctor WARN 逐条归类 — 2026-12-12（r90，主会话）
+- `warn-remediation-20261125.md` — 收尾 WARN 治理（2026-11-25 晚）—— 6 条 → 3 条，每条都给复现/取舍
+
 ## `主机侧`（4）
 
 - `主机侧-B13-20261117.md` — 主机侧 B13 — 脚本欠账清理（2026-11-17）
@@ -1959,12 +1966,6 @@
 - `t98-device-acceptance-20261203.md` — T98 上机验收（phoc+stevia 两件套）· 2026-12-03
 - `t98-experiment-20261203.md` — T98 上机实验：foot 里收起 OSK 后再点输入区不回（机制定论）
 - `t98-ime-deactivate-20261203.md` — T98 修法：点输入区重新呼出 OSK（phoc+stevia 两件套）· 2026-12-03
-
-## `warn`（3）
-
-- `warn-triage-20261212.md` — check-doctor WARN 逐条归类 + §49 A3 三态（T129 方案 B）— 2026-12-12 第八十八轮 lane G1
-- `warn-triage-r90-20261212.md` — check-doctor WARN 逐条归类 — 2026-12-12（r90，主会话）
-- `warn-remediation-20261125.md` — 收尾 WARN 治理（2026-11-25 晚）—— 6 条 → 3 条，每条都给复现/取舍
 
 ## `apt`（2）
 

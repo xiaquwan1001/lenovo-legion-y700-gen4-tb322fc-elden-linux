@@ -324,3 +324,4 @@
 - 下一轮 lane（补齐）：`reports/stevia-344-verdict-20261212.md`（stevia 取证与转 deb 清单）
 - 门面归类：`reports/warn-triage-20261212.md`（WARN 19 条逐条归类）
 - 机器人评审三态：`reports/bot-review-triage-r85-20261212.md`（36 条逐条判词与 record 清单）
+- WARN 清账与管理层精简：`reports/warn-cleanup-and-index-slim-20261212.md`（doctor 20→16 / INDEX 66 KB→30 KB 逐字下沉 / DEVICE 现态纠偏 vk206）

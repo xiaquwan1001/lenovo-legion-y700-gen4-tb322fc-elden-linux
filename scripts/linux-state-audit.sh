@@ -1,6 +1,6 @@
 #!/bin/sh
 # ★ STALE 头注（2026-11-23，D5 批 4 / reports/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。
-#   不归档的理由：它是「Linux 进度被改后怎么查」的**活入口**，INDEX.md:239,260,358 与
+#   不归档的理由：它是「Linux 进度被改后怎么查」的**活入口**，INDEX.md（§1 使命/§3 去哪读）与
 #   RUNBOOK-BRINGUP/{LINUX-STATE-REPRO,ZERO-TO-DESKTOP,GPT-MINIMAL-DESIGN}.md 都直接指它（归档会成批悬挂）。
 #   ✅ 设备等价（2026-11-24 修，原审计 §5 批 2 第 9 条）：A/H 段的 GPT 基线/独有分区 dump 改为
 #     **运行时发现**所有 `backup/<SN>-<容量档>/` 目录（形状必须含 '+'）并逐单元检查 ⇒ 换单元/U2 布局

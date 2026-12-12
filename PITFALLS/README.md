@@ -573,156 +573,154 @@
 | 540 | **#189** 路线 B（ESP-first）打通路上踩到的三个坑：`BootIntoFastboot` 写死、`extra_cmdline` 不生效、面板不是证据通道 | [189](sessions/189-ESPfirst打通的三个坑.md) |
 | 541 | **#194** `dtbo_a` 是「a 槽卡 logo」的真根因（flashed 形态三年全败的真正解释） | [194](sessions/194-dtbo_a是a槽卡logo的真根因.md) |
 | 542 | **#195** GRUB 起来了、内核也被 PE 装载了，但 EFI-stub 交接在本平台死掉（且一点日志都没有） | [195](sessions/195-GRUB起来了但EFI-stub交接死在本平台.md) |
-| 543 | **#286** PSCI 暖复位进 fastboot 后立刻 `fastboot boot` 不可靠（黑屏 + 崩坏/core dump） | [286](sessions/286-暖复位后立刻fastboot-boot不可靠.md) |
-| 544 | **#287** 待机资源采样器：`/sys/power/wakeup_count` 读会阻塞、`suspend_stats` 是目录 | [287](sessions/287-待机采样器两处内核接口坑.md) |
-| 545 | **#290** 本机 ABL 不支持 `fastboot fetch`（写死结论，别再抄 help） | [290](sessions/39-能力靠实测不靠help：fastboot无fetch与同类记错.md) |
-| 546 | **#291** 「客户端有子命令」≠「设备支持」：判断顺序要反过来 | [291](sessions/39-能力靠实测不靠help：fastboot无fetch与同类记错.md) |
-| 547 | **#292** 文档指向「已归档/已删除」的脚本：26 处悬空指针 | [292](sessions/39-能力靠实测不靠help：fastboot无fetch与同类记错.md) |
-| 548 | **#293** `lsmod` 为空 ⇒ DP 控制器永久 `-EPROBE_DEFER` ⇒ DPU 组件集不齐 ⇒ 无 `card0` | [293](sessions/40-RAM起新内核不部署模块树就没有DRM.md) |
-| 549 | **#294** `/sys/class/drm/card0-DSI-1/dpms` 是**只读**的（`-r--r--r--`），root 也写不进 | [294](sessions/41-设备侧熄屏自动化：dpms只读与坏发会话崩溃.md) |
-| 550 | **#295** Q28 坏发 boot 上的 `phoc` 会 crash-loop，约 3 分钟后才稳定 | [295](sessions/41-设备侧熄屏自动化：dpms只读与坏发会话崩溃.md) |
-| 551 | **#296** libcamera 软 ISP **没有 sensor helper** ⇒ 把 V4L2 增益码当真实增益（AE 直接废掉） | [296](sessions/42-相机AE三坑：helper缺失-黑电平-tuning.md) |
-| 552 | **#297** 软 ISP 的**黑电平**只来自 helper 或 tuning 文件，默认 0 ⇒ pedestal 被当环境光 | [297](sessions/42-相机AE三坑：helper缺失-黑电平-tuning.md) |
-| 553 | **#298** 设备（Alpine）有 `wlan0` IP 但**没有外网** ⇒ 就地装构建依赖这条路走不通 | [298](sessions/42-相机AE三坑：helper缺失-黑电平-tuning.md) |
-| 554 | **#299** 设备冷起时钟 = **1970** ⇒ 所有 HTTPS 立刻失败，容易被读成「没网/镜像坏」 | [299](sessions/43-相机AE正解交叉编译与设备时钟.md) |
-| 555 | **#300** 交叉编 libcamera IPA 的三个硬点 | [300](sessions/43-相机AE正解交叉编译与设备时钟.md) |
-| 556 | **#301** 「设备失联」先看 USB 里它是什么形态，别先怀疑网卡/Q28 | [301](sessions/43-相机AE正解交叉编译与设备时钟.md) |
-| 557 | **#302** 平板不做重编译（过热） | [302](sessions/43-相机AE正解交叉编译与设备时钟.md) |
-| 558 | **#303** 软 ISP 的 AE 收敛慢是设计（统计每 4 帧一次），别当故障 | [303](sessions/43-相机AE正解交叉编译与设备时钟.md) |
-| 559 | **#304** 相机 A/B 实验必须控「场景」和「起点」 | [304](sessions/43-相机AE正解交叉编译与设备时钟.md) |
-| 560 | **#305** libcamera-devel 是 **members-only**：不订阅直接投 = 被 hold | [305](sessions/43-相机AE正解交叉编译与设备时钟.md) |
-| 561 | **#306** vendor.img 是「100% 满」的：`debugfs write` 直接 `Could not allocate inode` | [306](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
-| 562 | **#307** 上游 external camera HAL 只有 32 位；Waydroid 通用镜像里没有任何 camera HAL | [307](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
-| 563 | **#308** Debian 的 `aidl` 不接受 `@VintfStability`；NDK 编译要用 AOSP prebuilt | [308](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
-| 564 | **#309** NDK libc++ ≠ 平台 libc++：provider 注册成功后**首笔 binder 事务**就 SIGSEGV | [309](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
-| 565 | **#310** `cannot find suitable cropping type` 是两个坑叠加：格式枚举回退 + 四cc 白名单 | [310](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
-| 566 | **#311** Waydroid 1.6.2（openrc）容器启动的两个死点 | [311](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
-| 567 | **#312** 设备侧长命令必须带 `timeout`；Q28 坏发要用「有界重启」而不是人手连按 | [312](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
-| 568 | **#313** 换机后 `avbtool.py` + `bootslot-b/avb.key` 丢失：重建 key ⇒ 公钥 sha1 变 ⇒ vbmeta_b 必须同步重签 | [313](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
-| 569 | **#314** VINTF manifest 的三个「ill-formed」陷阱（错一个 → 整份 vendor manifest 作废） | [314](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
-| 570 | **#315** A/B 结论会翻转：平台自产二进制也崩 ⇒ 先验证「环境」再怀疑自编件 | [315](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
-| 571 | **#316** 先写「最小客户端冒烟」再怀疑业务代码（3 行程序省掉一天） | [316](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
-| 572 | **#317** Waydroid 容器 vk127 上「64-bit HIDL 服务集体崩」的已知边界 | [317](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
-| 573 | **#318** 冷起无桌面：`greetd` 崩了，而面板/DRM 是好的（别去查 Q28） | [318](sessions/45-冷起无桌面与相机成像验收.md) |
-| 574 | **#319** 相机：`出流成功`（驱动级）≠ `成像正确`（画面级）——判据要分开写 | [319](sessions/45-冷起无桌面与相机成像验收.md) |
-| 575 | **#320** libcamera `simple` + `SoftwareIsp`：只有第 0 帧被写进输出缓冲 | [320](sessions/45-冷起无桌面与相机成像验收.md) |
-| 576 | **#321** 排查「ISP 只写第 0 帧」时，先用最小 EGL 程序排掉 Mesa/一致性 —— 三条假设的实测结论 | [321](sessions/45-冷起无桌面与相机成像验收.md) |
-| 577 | **#322** libcamera：**启用 libcrypto 的构建 ⇒ 软 ISP 后续帧全黑**；不带 libcrypto（IPA 隔离）⇒ 正常 | [322](sessions/45-冷起无桌面与相机成像验收.md) |
-| 578 | **#323** `exposureTarget` 有不可达下限 | [323](sessions/46-相机黑帧真根因AGC-target与主机交叉编译.md) |
-| 579 | **#324** 推翻 #322 的方法论教训 | [324](sessions/46-相机黑帧真根因AGC-target与主机交叉编译.md) |
-| 580 | **#325** 增益步长必须 ≥ 1 个增益码（"后摄永远黑"的第二因） | [325](sessions/46-相机黑帧真根因AGC-target与主机交叉编译.md) |
-| 581 | **#326** helper 增益语义必须与所用驱动一致 | [326](sessions/46-相机黑帧真根因AGC-target与主机交叉编译.md) |
-| 582 | **#327** （最贵的一条）装完必验 helper 真的编进去了 | [327](sessions/46-相机黑帧真根因AGC-target与主机交叉编译.md) |
-| 583 | **#328** `cam -cN` 与 `cam --list` 编号不一致 | [328](sessions/46-相机黑帧真根因AGC-target与主机交叉编译.md) |
-| 584 | **#329** 设备 `/tmp` 是 7.3 G tmpfs | [329](sessions/46-相机黑帧真根因AGC-target与主机交叉编译.md) |
-| 585 | **#330** 主机交叉编译 aarch64-musl（Alpine）三件套 | [330](sessions/46-相机黑帧真根因AGC-target与主机交叉编译.md) |
-| 586 | **#331** `fastboot boot` 在本机不生效 | [331](sessions/47-刷机取证与相机App-portal根因.md) |
-| 587 | **#332** UTS 必须与在机模块目录逐字一致 | [332](sessions/47-刷机取证与相机App-portal根因.md) |
-| 588 | **#333** `olddefconfig` 会偷偷加符号 | [333](sessions/47-刷机取证与相机App-portal根因.md) |
-| 589 | **#334** 改 `.config` 的两个致命操作 | [334](sessions/47-刷机取证与相机App-portal根因.md) |
-| 590 | **#335** 「相机 App 没画面」先查 portal，别查驱动 | [335](sessions/47-刷机取证与相机App-portal根因.md) |
-| 591 | **#336** `CONFIG_SUSPEND=y` 在这棵树上启动即死（未定点） | [336](sessions/47-刷机取证与相机App-portal根因.md) |
-| 592 | **#340** 0 字节的 `/etc` 配置文件 ⇒ 设备零信任锚（HTTPS 全废） | [340](sessions/49-设备网络HTTPS全废与PMTU黑洞.md) |
-| 593 | **#341** 手机热点 PMTU 黑洞 + TLS 后量子 ClientHello 超 MTU ⇒ git 随机失败 | [341](sessions/49-设备网络HTTPS全废与PMTU黑洞.md) |
-| 594 | **#342** 修完不等于修好——冷启动验证是必须的 | [342](sessions/49-设备网络HTTPS全废与PMTU黑洞.md) |
-| 595 | **#344** 「`BHwBinder::transact` 崩在 `pc=0xffffffffffffffe0`」= 容器 `IBinder` 比 AOSP 多一个虚函数 | [344](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
-| 596 | **#345** 我们导出的 libc++/libhidl 模板实例会**抢占**平台同名 WEAK 符号 ⇒ 数据结构错配 | [345](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
-| 597 | **#346** 不要自己生成 `android.hidl.manager.*` 的 Bn/Bp —— 平台已有，会盖掉 | [346](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
-| 598 | **#347** clang-14 在 `-O2` 下编某些 hidl-gen 生成文件会 ICE（exit 139） | [347](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
-| 599 | **#348** 容器里跑自编探针的三条限制（别浪费时间） | [348](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
-| 600 | **#349** Q24 口径更正：「相机模块在位 ⇒ 熄屏必掉电」不是绝对的 | [349](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
-| 601 | **#350** 64 位下 `kDevicePrefixLen = sizeof(kDevicePath) + kPrefixLen + 1` ⇒ 设备号恒为 0（★「0 devices」的最后一跳） | [350](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
-| 602 | **#351** 容器的 camera 相关排查手感（省时间） | [351](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
-| 603 | **#352** Linux 相机「couldn't play camera stream」= 容器 loopback 生产者独占了 CSI/CSID 链路 | [352](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
-| 604 | **#353** 容器「图形界面拉不起 / 进程起不来」= session 挂到了 headless 的空合成器上 | [353](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
-| 605 | **#354** 连通态「候选榜只剩已连接那一个」= NM 自己不复扫 + bgscan 86400 s | [354](sessions/52-WiFi候选榜塌成1项-连通态NM不复扫.md) |
-| 606 | **#355** 别去改连接的 `802-11-wireless.bgscan` —— 1.52 里它不被读取 | [355](sessions/52-WiFi候选榜塌成1项-连通态NM不复扫.md) |
-| 607 | **#356** 静置观察「有没有周期扫描」必须排除 UI/SSH 客户端干扰 | [356](sessions/52-WiFi候选榜塌成1项-连通态NM不复扫.md) |
-| 608 | **#357** OpenRC `supervise-daemon` 的 pidfile 记的是**它自己**，不是子进程 | [357](sessions/52-WiFi候选榜塌成1项-连通态NM不复扫.md) |
-| 609 | **#358** 给 phosh 新增「自动旋转」快捷磁贴 = 重复实现，核心早已内置 | [358](sessions/53-用户态先查内置能力-phosh旋转磁贴重复造轮子.md) |
-| 610 | **#373** 容器相机 0 devices = bind 没进持久配置；`cam-loopback.sh` 的互斥检查 100% 假阳性 | [373](sessions/67-背光4伪装黑屏与容器相机bind从未持久化.md) |
-| 611 | **#375** 两个小陷阱：DT 节点名两棵树不同；「无 simpledrm」被当成「无交接 FB」 | [375](sessions/68-pstore才是复位深度证据与splash节点名不统一.md) |
-| 612 | **#376** 采集脚本的「就绪门」必须**每发重过**，不能只在开头过一次 | [376](sessions/68-pstore才是复位深度证据与splash节点名不统一.md) |
-| 613 | **#377** ramoops 在 POR 后不清零 ⇒ 新旧文本按行交错把关键行「写坏」；判据要抗噪 + 防残留 | [377](sessions/68-pstore才是复位深度证据与splash节点名不统一.md) |
-| 614 | **#401** 「两股 tar 流 sha 相等」是**错判据**，`tar --compare` 才是 | [401](sessions/89-f2fs手术五个工具级坑.md) |
-| 615 | **#402** 内核拒绝 `-o ro` 挂一个"上次 rw 挂过/留痕"的 ext4（`would change RO state`），随后整盘 `dd` EBUSY | [402](sessions/89-f2fs手术五个工具级坑.md) |
-| 616 | **#403** busybox `dd` 不认 `oflag=direct`，ramdisk 里也没有 `/dev/stdin` | [403](sessions/89-f2fs手术五个工具级坑.md) |
-| 617 | **#404** 设备侧没有 `python3` ⇒ 用 `python3 -c` 算 dd 偏移会静默产出 **0 字节** dump | [404](sessions/89-f2fs手术五个工具级坑.md) |
-| 618 | **#405** USB NCM 重枚举后主机侧静态 IP 不会自己回来（每次 reboot 都要补） | [405](sessions/89-f2fs手术五个工具级坑.md) |
-| 619 | **#411** `dpkg-deb -c \| grep -q` 在 `set -o pipefail` 下会把「文件在」判成「缺失」 | [411](sessions/94-迁移门禁三坑-闭包status与SIGPIPE与空目录.md) |
-| 620 | **#412** `rsync --files-from` 不传空目录 → 「目录存在」的门禁假红，且布局会缺一层 | [412](sessions/94-迁移门禁三坑-闭包status与SIGPIPE与空目录.md) |
-| 621 | **#415** 串口 console 是「后起」的：gadget 起来之前的 printk 全丢 | [415](sessions/96-卡死取证三反直觉-pmsg不落地与console后起与proc搬走.md) |
-| 622 | **#416** `mount --move /proc` 之后，脚本自己就看不见 `/proc` 了（连带时间戳变空） | [416](sessions/96-卡死取证三反直觉-pmsg不落地与console后起与proc搬走.md) |
-| 623 | **#424** systemd 单元引用 `ExecStartPre=/usr/local/libexec/elden/<svc>.pre`，但**没人安装那个文件 | [424](sessions/102-Debian根到桌面的三个静默失败.md) |
-| 624 | **#425** 同一个服务在两个发行版里「名字不同」，写死就必挂 | [425](sessions/102-Debian根到桌面的三个静默失败.md) |
-| 625 | **#427** debootstrap 出来的根**没有任何发行版之外的用户** ⇒ greetd appliance 模式直接死循环 | [427](sessions/102-Debian根到桌面的三个静默失败.md) |
-| 626 | **#428** 在循环外只探测一次接口名 ⇒ ath12k 异步绑定必然探测失败 | [428](sessions/102-Debian根到桌面的三个静默失败.md) |
-| 627 | **#430** `udhcpd` 在 Debian 的 busybox 里**有 applet、没有符号链接 | [430](sessions/103-电量显示与usb0地址两条链.md) |
-| 628 | **#432** systemd `ExecStart` 里 `${VAR}` **不分词**（`$VAR` 才分） | [432](sessions/104-musl件在glibc根上-systemd变量不分词-waydroid网络.md) |
-| 629 | **#433** `ssccli` 在 `libssc-bin`，不在 `libssc2` | [433](sessions/104-musl件在glibc根上-systemd变量不分词-waydroid网络.md) |
-| 630 | **#434** Waydroid 起不来的三个"不是配置"的真相：`-P`、会话握手、网桥 | [434](sessions/104-musl件在glibc根上-systemd变量不分词-waydroid网络.md) |
-| 631 | **#435** `XDG_RUNTIME_DIR` 跨发行版不同：Alpine `/run/phosh` vs Debian `/run/user/<uid>` | [435](sessions/104-musl件在glibc根上-systemd变量不分词-waydroid网络.md) |
-| 632 | **#437** delay 也没用 ⇒ 启动脚本必须自己等 socket | [437](sessions/105-gnome-session跳过autostart条目-脚本必须等wayland-socket.md) |
-| 633 | **#439** 源格式必须 NV12；`exclusive_caps` 必须 1 | [439](sessions/106-容器相机外部HAL的JPEG与REQBUFS三道门.md) |
-| 634 | **#440** `VIDIOC_REQBUFS expected 4 buffers, got 3 instead` —— 只能在**写端**解决 | [440](sessions/106-容器相机外部HAL的JPEG与REQBUFS三道门.md) |
-| 635 | **#441** App 级停帧：框架侧一切正常，App 自己的分析器停了 | [441](sessions/106-容器相机外部HAL的JPEG与REQBUFS三道门.md) |
-| 636 | **#443** SSC 存在且可用；卡点在 iio-sensor-proxy 的**传感器发现 | [443](sessions/107-G1-34-SSC已注册但accel发现不到-缺qrtr-tools.md) |
-| 637 | **#538** `dpkg-query -f '${Status}'` 判「装没装」不能用 `*installed` 通配——`unknown ok not-installed` 也会命中 | [538](sessions/05-设备上装包环境.md) |
-| 638 | **#539** `debootstrap minbase` + `--no-install-recommends` 建出来的根「能起桌面，但没法当日常系统用」 | [539](sessions/05-设备上装包环境.md) |
-| 639 | **#540** Debian 的 fcitx5 没有用户级自启单元；`/etc/systemd/user` + `graphical-session.target.wants` 才是「构建侧和现场同一路径」 | [540](sessions/05-设备上装包环境.md) |
-| 640 | **#541** 合成按键（`wtype`）不触发 IM 组词 ≠ 触摸 OSK 的路径也坏 | [541](sessions/05-设备上装包环境.md) |
-| 641 | **#542** （2026-11-07 补）：卡死实锤 + 兜底看门狗落进 `eldroid-bootctl` | [542](sessions/173-reboot-bootloader卡死Linux与ABL写槽位retry.md) |
-| 642 | **#557** 「判据通道自己没验证」又一次：GRUB 真把内核起来了，只是串口没输出 | [557](sessions/186-GRUB造件三坑与判据通道自验.md) |
-| 643 | **#559** 实验件没有**面板可见**的自证标记时，一次上机的屏照可以同时兼容「成功路径没跑」和「跑了自己死」⇒ 整轮白烧 | [559](sessions/188-路线B首试判不出来与早退漏填Pname.md) |
-| 644 | **#629** ★ vermagic 末尾多一个 **`+`** ⇒ `depmod` 全绿、但**上机 `insmod` 必被拒 | [629](sessions/38-M1-7.3模块树补建：ARCH与vermagic双坑+相机栈跑通.md) |
-| 645 | **#630** 相机栈首次在 M1-7.3 上跑通；出流失败可**单变量定位到 VFE/RDI 实例 | [630](sessions/38-M1-7.3模块树补建：ARCH与vermagic双坑+相机栈跑通.md) |
-| 646 | **#631** ★ `cam-mode.sh off` 会在**卸载失败时反而把熄屏打开** ⇒ 亲手激活 Q24 掉电条件 | [631](sessions/38-M1-7.3模块树补建：ARCH与vermagic双坑+相机栈跑通.md) |
-| 647 | **#632** ★★ 「死前最后看到的日志」被当成死因：`mxc.lvl → 0` 其实是**常规关轨 | [632](sessions/38-M1-7.3模块树补建：ARCH与vermagic双坑+相机栈跑通.md) |
-| 648 | **#633** ★ `sync_state` 类门控是**一次性、只在开机窗口生效**的 —— 运行期 `modprobe` 测它会得到假否证 | [633](sessions/38-M1-7.3模块树补建：ARCH与vermagic双坑+相机栈跑通.md) |
-| 649 | **#634** ★★ `reboot` 在本机当前状态**会挂起** ⇒ `sleep-sweep.sh` 的 "ALIVE" 是**假阳性 | [634](sessions/38-M1-7.3模块树补建：ARCH与vermagic双坑+相机栈跑通.md) |
-| 650 | **#635** ★★ `PITFALLS #212`「配对 + 熄屏 = 最小触发」在本台架**12 发全存活**、不可复现 | [635](sessions/38-M1-7.3模块树补建：ARCH与vermagic双坑+相机栈跑通.md) |
-| 651 | **#636** 启动形态对比（ESP/路线 B vs `boot_b`）与「到底有没有在充电」的判据 | [636](sessions/192-启动形态对比与充电净电流判据.md) |
-| 652 | **#639** 日常线一直缺 ADSP `qcom,non-secure-domain`：`/dev/fastrpc-adsp` 不出现、传感器假死，而 vk185 那次是好的 | [639](sessions/284-fastboot切换ssh半开与ADSP回归与config快照漂移.md) |
-| 653 | **#640** 「config 快照」与镜像不同源 + ABI 门默认参考停在 10-18 旧件 ⇒ 门禁要么必红、要么自己比自己 | [640](sessions/284-fastboot切换ssh半开与ADSP回归与config快照漂移.md) |
-| 654 | **#641** `build/` 被 gitignore ⇒ 「在机内核的源侧状态」根本不在 git 里，树一丢就重做 | [641](sessions/284-fastboot切换ssh半开与ADSP回归与config快照漂移.md) |
-| 655 | **#642** `patches/current-tree` 指到了「验证树」而不是「在机内核那棵树」（静默编错树，2 个月无人发现） | [642](sessions/284-fastboot切换ssh半开与ADSP回归与config快照漂移.md) |
-| 656 | **#643** 「候选词又没了」的真凶是**我们自己的基线脚本**：`daily-baseline.sh` 把 `Items/0=keyboard-us` 写回去 | [643](sessions/284-fastboot切换ssh半开与ADSP回归与config快照漂移.md) |
-| 657 | **#644** 「点空白处键盘收不起来」不是时延参数问题：**Firefox 根本不给 blur 信号**，桥只能靠空闲超时收 | [644](sessions/284-fastboot切换ssh半开与ADSP回归与config快照漂移.md) |
-| 658 | **#645** 候选窗一直没有：`CurrentUI=kimpanel` 时**面板（focusd）就是唯一该画候选的人**，而它只桥 OSK | [645](sessions/284-fastboot切换ssh半开与ADSP回归与config快照漂移.md) |
-| 659 | **#646** 候选浮条 v1 上机失败：**layer-surface 一 map，焦点/输入上下文被打断**，页面被顶掉再回来、组字缓冲被直接提交 | [646](sessions/284-fastboot切换ssh半开与ADSP回归与config快照漂移.md) |
-| 660 | **#648** 上游有「正统系列」时，先逐条对账再决定收发；没有对照表不发提问 | [648](sessions/109-lore-Anubis挑战与投递复核.md) |
-| 661 | **#682** phosh 会话必需 `sm.puri.OSK0`（Debian 包 `phosh-osk-stub`） | [682](sessions/317-minbase根到桌面五个静默失败.md) |
-| 662 | **#683** trixie 自带 Mesa 25.0.7 的 freedreno 不认 Adreno 830 | [683](sessions/317-minbase根到桌面五个静默失败.md) |
-| 663 | **#684** RTC 只读 + 冷起给「镜像构建日」 | [684](sessions/317-minbase根到桌面五个静默失败.md) |
-| 664 | **#685** usb0 只有地址、没有默认网关（主机侧地址还会随 gadget 重建消失） | [685](sessions/317-minbase根到桌面五个静默失败.md) |
-| 665 | **#808** 退信根因不在列表侧，而在 Cc 里抄来的「下游 MAINTAINERS 死地址」：`wangweidong.a@awinic.com` 三版共 9 封退信 | [808](sessions/28-上游邮件通道.md) |
-| 666 | **#884** 门禁判据写成「子串出现即绿」必被自己的自检输出骗过；`-f` 也骗得过 0 字节产物 | [884](sessions/884-门禁判据子串可满足-假绿.md) |
-| 667 | **#885** 自检脚本（selftest）对环境变量敏感：继承 `GIT_DIR` 会把临时夹具仓指回外层仓，pre-commit 上必假红 | [885](sessions/885-selftest对环境变量敏感-GIT_DIR污染临时仓.md) |
-| 668 | **#886** 门禁的「阳性对照」拿真实收件域当夹具 ⇒ 真台账一用满，对照被误拦成假红（判据自毁） | [886](sessions/886-门禁阳性对照用真实域当夹具-被判据自毁成假红.md) |
-| 669 | **#887** UX 抽检判据三坑：`/sys/bus/iio/devices` 不是本机传感器面；`kbd` handler ≠ 外接键鼠；logind 的 `HandlePowerKey` 被会话抑制锁覆盖 | [887](sessions/887-UX抽检判据三坑-IIO-sysfs不是传感器面-kbd handler不等于外接键鼠-logind值被抑制锁覆盖.md) |
-| 670 | **#888** 非交互会话里 `keyring.get_password()` 会无限阻塞 ⇒ 发信脚本静默空转（0 输出 / 0 字节 log / 邮件没发） | [888](sessions/888-非交互会话里-keyring-get_password-无限阻塞-发信静默空转.md) |
-| 671 | **#889** greetd 重拉会话时 `gnome-session-init-worker` 撞 systemd `TransactionIsDestructive` ⇒ SIGABRT ⇒ 无限重启循环 | [889](sessions/889-greetd重拉会话撞gnome-session-init-worker-TransactionIsDestructive-无限重启.md) |
-| 672 | **#890** 双引号串里的反引号会被当命令执行 —— 提示文案/DOC 例句写进脚本就炸（本轮 `round-close.sh` 自伤） | [890](sessions/890-双引号里的反引号在命令替换中被当命令执行-工具自伤.md) |
-| 673 | **#891** 两个会话同时写同一棵临时内核树：lane 的 rebase 会改写另一方刚建的提交，两边还会各导出一份补丁目录 | [891](sessions/891-两个会话同时写同一棵临时内核树-rebase改写他人提交与双份产物.md) |
-| 674 | **#892** phosh 的 Screenshot D-Bus 方法**拒绝覆盖已存在文件**：只看返回假的 `false` 不看文件，读数全是上一轮的旧图 | [892](sessions/892-phosh-Screenshot-DBuss拒绝覆盖已存在文件-读数全是旧图.md) |
-| 675 | **#893** 设备侧触摸注入「静默空转」两连坑：root 建的 fifo 会话用户写不进 + phoc 抱着已销毁的 event inode | [893](sessions/893-设备侧触摸注入静默空转-fifo权限与phoc死inode.md) |
-| 676 | **#894** OSK 实验的两个「看起来该成立、实际不成立」的前提：Escape 不隐藏 OSK；greetd 重启后停在 greeter 锁屏 | [894](sessions/894-OSK实验的两个假前提-Escape不隐藏OSK与greetd重启停在greeter锁屏.md) |
-| 677 | **#895** 触摸注入坐标漏了 Transform 270 的 x 轴镜像 ⇒「Firefox 不响应触摸」是假象 | [895](sessions/895-触摸注入坐标漏镜像-Firefox不响应触摸是假象.md) |
-| 678 | **#896** `LOCALVERSION=` 与 `.config` 里的 `CONFIG_LOCALVERSION` **叠加**，UTS 变成 `…-suspend-debug-vk189-suspend-g…`；而 `deploy-modules.sh` 用 `make kernelrelease` 推导 UTS（不含该 env）⇒ 模块装进另一个目录 | [896](sessions/896-LOCALVERSION与CONFIG_LOCALVERSION叠加-UTS双写且模块目录错位.md) |
-| 679 | **#897** `build-boot.sh` 找不到 rootfs cpio 时**静默回退** 1 MB busybox initramfs（不含固件）⇒ 上机看到"无声卡/无传感器"，会误判成内核回归 | [897](sessions/897-build-boot回退slim-initramfs不含固件-上机看到无声卡是假阴性.md) |
-| 680 | **#898** `flash-b.sh --reboot` 先重启、后拍启动指纹 ⇒ `wait_reboot` 的换代判据恒假，白等满 180 s（现象 = 「reboot 已成功，命令还在跑」） | [898](sessions/898-flash-b先重启后拍指纹-换代判据恒假白等180s.md) |
-| 681 | **#899** 在外树 worktree 里裸跑 `make … qcom/<board>.dtb` ⇒ 触发 oldconfig 交互，`.config` 被写坏（`# CONFIG_ARCH_QCOM is not set`） | [899](sessions/899-裸make触发oldconfig写坏外树.config-ARCH_QCOM丢失.md) |
-| 682 | **#900** 上游 7.4 把 GPU 的 zap `firmware-name` 从 SoC dtsi 挪到**板级** ⇒ 板 DTS 没跟就 `gpu hw init failed: -2` + GMU OOB 死循环（看起来像 GMU 地址/基座问题） | [900](sessions/900-上游7.4把zap固件名挪到板级-没跟就GPU-hw-init-ENOENT加GMU-OOB超时.md) |
-| 683 | **#901** `out/mail-*/ping-*.txt` 草稿不能直接喂 `send-mail-ustc.py`（首个空行在元数据块里） | [901](sessions/901-ping草稿不能直接喂发信脚本-首空行在元数据块里.md) |
-| 684 | **#902** `send-rate.py --check --date D` 不移动节奏层（7 天窗 / 48h 间隔）⇒ 未来日判定会假绿或假红 | [902](sessions/902-send-rate-date不移动节奏层-未来日判定假绿假红.md) |
-| 685 | **#903** worktree 里躺着未部署的补丁时 `ninja` 增量重编会把它编进件（schema 缺键 ⇒ OSK 起不来） | [903](sessions/903-worktree带未部署补丁-ninja增量把特性编进件-schema缺键OSK起不来.md) |
-| 686 | **#904** phoc「物理键盘」检测补丁把会话打死：wlroots `device_from_keyboard` 断言 + greetd `start-limit-hit` 双重锁死 | [904](sessions/904-phoc物理键盘检测补丁打死会话-wlroots断言加greetd限流.md) |
-| 687 | **#905** `send-preflight.sh` 的 G8 频门不透传 `--date`：明天的件今天跑必红 | [905](sessions/905-preflight-G8不透传date-明天的件今天跑必红.md) |
-| 688 | **#906** 把上游 docked 的「整语义包」当 bug 修 + 把 TODO 的判据方向读反 + 手势补丁不分输入类型 | [906](sessions/906-上游docked语义包被当bug-TODO方向读反-手势补丁对触摸也生效.md) |
-| 689 | **#907** `send-rate.py` 的「答复 3 封/天」上限是死代码：拦截值算出来了却没并进判定，且拒发分支缺 return | [907](sessions/907-send-rate答复上限是死代码-拦截值没并进判定且拒发分支缺return.md) |
-| 690 | **#908** 「台账阶段 = 合入✅」不等于「这个系列没有待投内容」：板文件已进树，但功能节点仍是 disabled | [908](sessions/908-台账合入不等于系列无待投内容-板文件进树但功能节点仍disabled.md) |
-| 691 | **#909** 整机硬挂 ≈26 s 后由 Linux 之外强制复位：APSS 侧**注定零痕迹**，别拿「串口没 panic」当结论 | [909](sessions/909-整机硬挂26s后由Linux之外强制复位-APSS零痕迹与两处观测缺口.md) |
-| 692 | **#910** 把 ping 在 CALENDAR 标 `CANCELLED` 之后，`gate.sh` 的 D5 反而假红 | [910](sessions/910-ping标CANCELLED后D5反而假红-真源缺失回落到草稿旧日期.md) |
-| 693 | **#911** `apply-kernel-fragment.sh` 在外树（`K=` 非默认）上返回 0，但 `.config` 已被改成 **x86**；它自己的「逐条核对」只查片段里的符号 ⇒ 假绿 | [911](sessions/911-apply-kernel-fragment在外树产出x86配置-自检只查片段符号.md) |
-| 694 | **#912** 同一个镜像名出现在两个归档目录 ⇒ `vk-identity.py` 扫描出重复行，身份表恒「过期」且报「表独有 0 / 扫描独有 0」 | [912](sessions/912-vk-identity扫描重复行导致身份表恒过期-差异计数全0.md) |
-| 695 | **#913** droidloom 升级在 `apply:install` 中途设备复位 ⇒ 7 个 `/usr/bin/droidloom*` 留成 0 字节；旧回滚只备 3 件 ⇒ 「回滚成功」但 cell 仍起不来 | [913](sessions/913-droidloom升级install中途复位留下0字节件-旧回滚只备3件.md) |
+| 543 | **#290** 本机 ABL 不支持 `fastboot fetch`（写死结论，别再抄 help） | [290](sessions/39-能力靠实测不靠help：fastboot无fetch与同类记错.md) |
+| 544 | **#291** 「客户端有子命令」≠「设备支持」：判断顺序要反过来 | [291](sessions/39-能力靠实测不靠help：fastboot无fetch与同类记错.md) |
+| 545 | **#292** 文档指向「已归档/已删除」的脚本：26 处悬空指针 | [292](sessions/39-能力靠实测不靠help：fastboot无fetch与同类记错.md) |
+| 546 | **#293** `lsmod` 为空 ⇒ DP 控制器永久 `-EPROBE_DEFER` ⇒ DPU 组件集不齐 ⇒ 无 `card0` | [293](sessions/40-RAM起新内核不部署模块树就没有DRM.md) |
+| 547 | **#294** `/sys/class/drm/card0-DSI-1/dpms` 是**只读**的（`-r--r--r--`），root 也写不进 | [294](sessions/41-设备侧熄屏自动化：dpms只读与坏发会话崩溃.md) |
+| 548 | **#295** Q28 坏发 boot 上的 `phoc` 会 crash-loop，约 3 分钟后才稳定 | [295](sessions/41-设备侧熄屏自动化：dpms只读与坏发会话崩溃.md) |
+| 549 | **#296** libcamera 软 ISP **没有 sensor helper** ⇒ 把 V4L2 增益码当真实增益（AE 直接废掉） | [296](sessions/42-相机AE三坑：helper缺失-黑电平-tuning.md) |
+| 550 | **#297** 软 ISP 的**黑电平**只来自 helper 或 tuning 文件，默认 0 ⇒ pedestal 被当环境光 | [297](sessions/42-相机AE三坑：helper缺失-黑电平-tuning.md) |
+| 551 | **#298** 设备（Alpine）有 `wlan0` IP 但**没有外网** ⇒ 就地装构建依赖这条路走不通 | [298](sessions/42-相机AE三坑：helper缺失-黑电平-tuning.md) |
+| 552 | **#299** 设备冷起时钟 = **1970** ⇒ 所有 HTTPS 立刻失败，容易被读成「没网/镜像坏」 | [299](sessions/43-相机AE正解交叉编译与设备时钟.md) |
+| 553 | **#300** 交叉编 libcamera IPA 的三个硬点 | [300](sessions/43-相机AE正解交叉编译与设备时钟.md) |
+| 554 | **#301** 「设备失联」先看 USB 里它是什么形态，别先怀疑网卡/Q28 | [301](sessions/43-相机AE正解交叉编译与设备时钟.md) |
+| 555 | **#302** 平板不做重编译（过热） | [302](sessions/43-相机AE正解交叉编译与设备时钟.md) |
+| 556 | **#303** 软 ISP 的 AE 收敛慢是设计（统计每 4 帧一次），别当故障 | [303](sessions/43-相机AE正解交叉编译与设备时钟.md) |
+| 557 | **#304** 相机 A/B 实验必须控「场景」和「起点」 | [304](sessions/43-相机AE正解交叉编译与设备时钟.md) |
+| 558 | **#305** libcamera-devel 是 **members-only**：不订阅直接投 = 被 hold | [305](sessions/43-相机AE正解交叉编译与设备时钟.md) |
+| 559 | **#306** vendor.img 是「100% 满」的：`debugfs write` 直接 `Could not allocate inode` | [306](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
+| 560 | **#307** 上游 external camera HAL 只有 32 位；Waydroid 通用镜像里没有任何 camera HAL | [307](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
+| 561 | **#308** Debian 的 `aidl` 不接受 `@VintfStability`；NDK 编译要用 AOSP prebuilt | [308](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
+| 562 | **#309** NDK libc++ ≠ 平台 libc++：provider 注册成功后**首笔 binder 事务**就 SIGSEGV | [309](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
+| 563 | **#310** `cannot find suitable cropping type` 是两个坑叠加：格式枚举回退 + 四cc 白名单 | [310](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
+| 564 | **#311** Waydroid 1.6.2（openrc）容器启动的两个死点 | [311](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
+| 565 | **#312** 设备侧长命令必须带 `timeout`；Q28 坏发要用「有界重启」而不是人手连按 | [312](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
+| 566 | **#313** 换机后 `avbtool.py` + `bootslot-b/avb.key` 丢失：重建 key ⇒ 公钥 sha1 变 ⇒ vbmeta_b 必须同步重签 | [313](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
+| 567 | **#314** VINTF manifest 的三个「ill-formed」陷阱（错一个 → 整份 vendor manifest 作废） | [314](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
+| 568 | **#315** A/B 结论会翻转：平台自产二进制也崩 ⇒ 先验证「环境」再怀疑自编件 | [315](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
+| 569 | **#316** 先写「最小客户端冒烟」再怀疑业务代码（3 行程序省掉一天） | [316](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
+| 570 | **#317** Waydroid 容器 vk127 上「64-bit HIDL 服务集体崩」的已知边界 | [317](sessions/44-容器侧camera-provider：64位自编-ABI崩溃-YUYV协商.md) |
+| 571 | **#318** 冷起无桌面：`greetd` 崩了，而面板/DRM 是好的（别去查 Q28） | [318](sessions/45-冷起无桌面与相机成像验收.md) |
+| 572 | **#319** 相机：`出流成功`（驱动级）≠ `成像正确`（画面级）——判据要分开写 | [319](sessions/45-冷起无桌面与相机成像验收.md) |
+| 573 | **#320** libcamera `simple` + `SoftwareIsp`：只有第 0 帧被写进输出缓冲 | [320](sessions/45-冷起无桌面与相机成像验收.md) |
+| 574 | **#321** 排查「ISP 只写第 0 帧」时，先用最小 EGL 程序排掉 Mesa/一致性 —— 三条假设的实测结论 | [321](sessions/45-冷起无桌面与相机成像验收.md) |
+| 575 | **#322** libcamera：**启用 libcrypto 的构建 ⇒ 软 ISP 后续帧全黑**；不带 libcrypto（IPA 隔离）⇒ 正常 | [322](sessions/45-冷起无桌面与相机成像验收.md) |
+| 576 | **#323** `exposureTarget` 有不可达下限 | [323](sessions/46-相机黑帧真根因AGC-target与主机交叉编译.md) |
+| 577 | **#324** 推翻 #322 的方法论教训 | [324](sessions/46-相机黑帧真根因AGC-target与主机交叉编译.md) |
+| 578 | **#325** 增益步长必须 ≥ 1 个增益码（"后摄永远黑"的第二因） | [325](sessions/46-相机黑帧真根因AGC-target与主机交叉编译.md) |
+| 579 | **#326** helper 增益语义必须与所用驱动一致 | [326](sessions/46-相机黑帧真根因AGC-target与主机交叉编译.md) |
+| 580 | **#327** （最贵的一条）装完必验 helper 真的编进去了 | [327](sessions/46-相机黑帧真根因AGC-target与主机交叉编译.md) |
+| 581 | **#328** `cam -cN` 与 `cam --list` 编号不一致 | [328](sessions/46-相机黑帧真根因AGC-target与主机交叉编译.md) |
+| 582 | **#329** 设备 `/tmp` 是 7.3 G tmpfs | [329](sessions/46-相机黑帧真根因AGC-target与主机交叉编译.md) |
+| 583 | **#330** 主机交叉编译 aarch64-musl（Alpine）三件套 | [330](sessions/46-相机黑帧真根因AGC-target与主机交叉编译.md) |
+| 584 | **#331** `fastboot boot` 在本机不生效 | [331](sessions/47-刷机取证与相机App-portal根因.md) |
+| 585 | **#332** UTS 必须与在机模块目录逐字一致 | [332](sessions/47-刷机取证与相机App-portal根因.md) |
+| 586 | **#333** `olddefconfig` 会偷偷加符号 | [333](sessions/47-刷机取证与相机App-portal根因.md) |
+| 587 | **#334** 改 `.config` 的两个致命操作 | [334](sessions/47-刷机取证与相机App-portal根因.md) |
+| 588 | **#335** 「相机 App 没画面」先查 portal，别查驱动 | [335](sessions/47-刷机取证与相机App-portal根因.md) |
+| 589 | **#336** `CONFIG_SUSPEND=y` 在这棵树上启动即死（未定点） | [336](sessions/47-刷机取证与相机App-portal根因.md) |
+| 590 | **#340** 0 字节的 `/etc` 配置文件 ⇒ 设备零信任锚（HTTPS 全废） | [340](sessions/49-设备网络HTTPS全废与PMTU黑洞.md) |
+| 591 | **#341** 手机热点 PMTU 黑洞 + TLS 后量子 ClientHello 超 MTU ⇒ git 随机失败 | [341](sessions/49-设备网络HTTPS全废与PMTU黑洞.md) |
+| 592 | **#342** 修完不等于修好——冷启动验证是必须的 | [342](sessions/49-设备网络HTTPS全废与PMTU黑洞.md) |
+| 593 | **#344** 「`BHwBinder::transact` 崩在 `pc=0xffffffffffffffe0`」= 容器 `IBinder` 比 AOSP 多一个虚函数 | [344](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
+| 594 | **#345** 我们导出的 libc++/libhidl 模板实例会**抢占**平台同名 WEAK 符号 ⇒ 数据结构错配 | [345](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
+| 595 | **#346** 不要自己生成 `android.hidl.manager.*` 的 Bn/Bp —— 平台已有，会盖掉 | [346](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
+| 596 | **#347** clang-14 在 `-O2` 下编某些 hidl-gen 生成文件会 ICE（exit 139） | [347](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
+| 597 | **#348** 容器里跑自编探针的三条限制（别浪费时间） | [348](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
+| 598 | **#349** Q24 口径更正：「相机模块在位 ⇒ 熄屏必掉电」不是绝对的 | [349](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
+| 599 | **#350** 64 位下 `kDevicePrefixLen = sizeof(kDevicePath) + kPrefixLen + 1` ⇒ 设备号恒为 0（★「0 devices」的最后一跳） | [350](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
+| 600 | **#351** 容器的 camera 相关排查手感（省时间） | [351](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
+| 601 | **#352** Linux 相机「couldn't play camera stream」= 容器 loopback 生产者独占了 CSI/CSID 链路 | [352](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
+| 602 | **#353** 容器「图形界面拉不起 / 进程起不来」= session 挂到了 headless 的空合成器上 | [353](sessions/51-容器camera-provider真根因-vtable错位与符号抢占.md) |
+| 603 | **#354** 连通态「候选榜只剩已连接那一个」= NM 自己不复扫 + bgscan 86400 s | [354](sessions/52-WiFi候选榜塌成1项-连通态NM不复扫.md) |
+| 604 | **#355** 别去改连接的 `802-11-wireless.bgscan` —— 1.52 里它不被读取 | [355](sessions/52-WiFi候选榜塌成1项-连通态NM不复扫.md) |
+| 605 | **#356** 静置观察「有没有周期扫描」必须排除 UI/SSH 客户端干扰 | [356](sessions/52-WiFi候选榜塌成1项-连通态NM不复扫.md) |
+| 606 | **#357** OpenRC `supervise-daemon` 的 pidfile 记的是**它自己**，不是子进程 | [357](sessions/52-WiFi候选榜塌成1项-连通态NM不复扫.md) |
+| 607 | **#358** 给 phosh 新增「自动旋转」快捷磁贴 = 重复实现，核心早已内置 | [358](sessions/53-用户态先查内置能力-phosh旋转磁贴重复造轮子.md) |
+| 608 | **#373** 容器相机 0 devices = bind 没进持久配置；`cam-loopback.sh` 的互斥检查 100% 假阳性 | [373](sessions/67-背光4伪装黑屏与容器相机bind从未持久化.md) |
+| 609 | **#375** 两个小陷阱：DT 节点名两棵树不同；「无 simpledrm」被当成「无交接 FB」 | [375](sessions/68-pstore才是复位深度证据与splash节点名不统一.md) |
+| 610 | **#376** 采集脚本的「就绪门」必须**每发重过**，不能只在开头过一次 | [376](sessions/68-pstore才是复位深度证据与splash节点名不统一.md) |
+| 611 | **#377** ramoops 在 POR 后不清零 ⇒ 新旧文本按行交错把关键行「写坏」；判据要抗噪 + 防残留 | [377](sessions/68-pstore才是复位深度证据与splash节点名不统一.md) |
+| 612 | **#401** 「两股 tar 流 sha 相等」是**错判据**，`tar --compare` 才是 | [401](sessions/89-f2fs手术五个工具级坑.md) |
+| 613 | **#402** 内核拒绝 `-o ro` 挂一个"上次 rw 挂过/留痕"的 ext4（`would change RO state`），随后整盘 `dd` EBUSY | [402](sessions/89-f2fs手术五个工具级坑.md) |
+| 614 | **#403** busybox `dd` 不认 `oflag=direct`，ramdisk 里也没有 `/dev/stdin` | [403](sessions/89-f2fs手术五个工具级坑.md) |
+| 615 | **#404** 设备侧没有 `python3` ⇒ 用 `python3 -c` 算 dd 偏移会静默产出 **0 字节** dump | [404](sessions/89-f2fs手术五个工具级坑.md) |
+| 616 | **#405** USB NCM 重枚举后主机侧静态 IP 不会自己回来（每次 reboot 都要补） | [405](sessions/89-f2fs手术五个工具级坑.md) |
+| 617 | **#411** `dpkg-deb -c \| grep -q` 在 `set -o pipefail` 下会把「文件在」判成「缺失」 | [411](sessions/94-迁移门禁三坑-闭包status与SIGPIPE与空目录.md) |
+| 618 | **#412** `rsync --files-from` 不传空目录 → 「目录存在」的门禁假红，且布局会缺一层 | [412](sessions/94-迁移门禁三坑-闭包status与SIGPIPE与空目录.md) |
+| 619 | **#415** 串口 console 是「后起」的：gadget 起来之前的 printk 全丢 | [415](sessions/96-卡死取证三反直觉-pmsg不落地与console后起与proc搬走.md) |
+| 620 | **#416** `mount --move /proc` 之后，脚本自己就看不见 `/proc` 了（连带时间戳变空） | [416](sessions/96-卡死取证三反直觉-pmsg不落地与console后起与proc搬走.md) |
+| 621 | **#424** systemd 单元引用 `ExecStartPre=/usr/local/libexec/elden/<svc>.pre`，但**没人安装那个文件 | [424](sessions/102-Debian根到桌面的三个静默失败.md) |
+| 622 | **#425** 同一个服务在两个发行版里「名字不同」，写死就必挂 | [425](sessions/102-Debian根到桌面的三个静默失败.md) |
+| 623 | **#427** debootstrap 出来的根**没有任何发行版之外的用户** ⇒ greetd appliance 模式直接死循环 | [427](sessions/102-Debian根到桌面的三个静默失败.md) |
+| 624 | **#428** 在循环外只探测一次接口名 ⇒ ath12k 异步绑定必然探测失败 | [428](sessions/102-Debian根到桌面的三个静默失败.md) |
+| 625 | **#430** `udhcpd` 在 Debian 的 busybox 里**有 applet、没有符号链接 | [430](sessions/103-电量显示与usb0地址两条链.md) |
+| 626 | **#432** systemd `ExecStart` 里 `${VAR}` **不分词**（`$VAR` 才分） | [432](sessions/104-musl件在glibc根上-systemd变量不分词-waydroid网络.md) |
+| 627 | **#433** `ssccli` 在 `libssc-bin`，不在 `libssc2` | [433](sessions/104-musl件在glibc根上-systemd变量不分词-waydroid网络.md) |
+| 628 | **#434** Waydroid 起不来的三个"不是配置"的真相：`-P`、会话握手、网桥 | [434](sessions/104-musl件在glibc根上-systemd变量不分词-waydroid网络.md) |
+| 629 | **#435** `XDG_RUNTIME_DIR` 跨发行版不同：Alpine `/run/phosh` vs Debian `/run/user/<uid>` | [435](sessions/104-musl件在glibc根上-systemd变量不分词-waydroid网络.md) |
+| 630 | **#437** delay 也没用 ⇒ 启动脚本必须自己等 socket | [437](sessions/105-gnome-session跳过autostart条目-脚本必须等wayland-socket.md) |
+| 631 | **#439** 源格式必须 NV12；`exclusive_caps` 必须 1 | [439](sessions/106-容器相机外部HAL的JPEG与REQBUFS三道门.md) |
+| 632 | **#440** `VIDIOC_REQBUFS expected 4 buffers, got 3 instead` —— 只能在**写端**解决 | [440](sessions/106-容器相机外部HAL的JPEG与REQBUFS三道门.md) |
+| 633 | **#441** App 级停帧：框架侧一切正常，App 自己的分析器停了 | [441](sessions/106-容器相机外部HAL的JPEG与REQBUFS三道门.md) |
+| 634 | **#443** SSC 存在且可用；卡点在 iio-sensor-proxy 的**传感器发现 | [443](sessions/107-G1-34-SSC已注册但accel发现不到-缺qrtr-tools.md) |
+| 635 | **#538** `dpkg-query -f '${Status}'` 判「装没装」不能用 `*installed` 通配——`unknown ok not-installed` 也会命中 | [538](sessions/05-设备上装包环境.md) |
+| 636 | **#539** `debootstrap minbase` + `--no-install-recommends` 建出来的根「能起桌面，但没法当日常系统用」 | [539](sessions/05-设备上装包环境.md) |
+| 637 | **#540** Debian 的 fcitx5 没有用户级自启单元；`/etc/systemd/user` + `graphical-session.target.wants` 才是「构建侧和现场同一路径」 | [540](sessions/05-设备上装包环境.md) |
+| 638 | **#541** 合成按键（`wtype`）不触发 IM 组词 ≠ 触摸 OSK 的路径也坏 | [541](sessions/05-设备上装包环境.md) |
+| 639 | **#542** （2026-11-07 补）：卡死实锤 + 兜底看门狗落进 `eldroid-bootctl` | [542](sessions/173-reboot-bootloader卡死Linux与ABL写槽位retry.md) |
+| 640 | **#557** 「判据通道自己没验证」又一次：GRUB 真把内核起来了，只是串口没输出 | [557](sessions/186-GRUB造件三坑与判据通道自验.md) |
+| 641 | **#559** 实验件没有**面板可见**的自证标记时，一次上机的屏照可以同时兼容「成功路径没跑」和「跑了自己死」⇒ 整轮白烧 | [559](sessions/188-路线B首试判不出来与早退漏填Pname.md) |
+| 642 | **#629** ★ vermagic 末尾多一个 **`+`** ⇒ `depmod` 全绿、但**上机 `insmod` 必被拒 | [629](sessions/38-M1-7.3模块树补建：ARCH与vermagic双坑+相机栈跑通.md) |
+| 643 | **#630** 相机栈首次在 M1-7.3 上跑通；出流失败可**单变量定位到 VFE/RDI 实例 | [630](sessions/38-M1-7.3模块树补建：ARCH与vermagic双坑+相机栈跑通.md) |
+| 644 | **#631** ★ `cam-mode.sh off` 会在**卸载失败时反而把熄屏打开** ⇒ 亲手激活 Q24 掉电条件 | [631](sessions/38-M1-7.3模块树补建：ARCH与vermagic双坑+相机栈跑通.md) |
+| 645 | **#632** ★★ 「死前最后看到的日志」被当成死因：`mxc.lvl → 0` 其实是**常规关轨 | [632](sessions/38-M1-7.3模块树补建：ARCH与vermagic双坑+相机栈跑通.md) |
+| 646 | **#633** ★ `sync_state` 类门控是**一次性、只在开机窗口生效**的 —— 运行期 `modprobe` 测它会得到假否证 | [633](sessions/38-M1-7.3模块树补建：ARCH与vermagic双坑+相机栈跑通.md) |
+| 647 | **#634** ★★ `reboot` 在本机当前状态**会挂起** ⇒ `sleep-sweep.sh` 的 "ALIVE" 是**假阳性 | [634](sessions/38-M1-7.3模块树补建：ARCH与vermagic双坑+相机栈跑通.md) |
+| 648 | **#635** ★★ `PITFALLS #212`「配对 + 熄屏 = 最小触发」在本台架**12 发全存活**、不可复现 | [635](sessions/38-M1-7.3模块树补建：ARCH与vermagic双坑+相机栈跑通.md) |
+| 649 | **#636** 启动形态对比（ESP/路线 B vs `boot_b`）与「到底有没有在充电」的判据 | [636](sessions/192-启动形态对比与充电净电流判据.md) |
+| 650 | **#639** 日常线一直缺 ADSP `qcom,non-secure-domain`：`/dev/fastrpc-adsp` 不出现、传感器假死，而 vk185 那次是好的 | [639](sessions/284-fastboot切换ssh半开与ADSP回归与config快照漂移.md) |
+| 651 | **#640** 「config 快照」与镜像不同源 + ABI 门默认参考停在 10-18 旧件 ⇒ 门禁要么必红、要么自己比自己 | [640](sessions/284-fastboot切换ssh半开与ADSP回归与config快照漂移.md) |
+| 652 | **#641** `build/` 被 gitignore ⇒ 「在机内核的源侧状态」根本不在 git 里，树一丢就重做 | [641](sessions/284-fastboot切换ssh半开与ADSP回归与config快照漂移.md) |
+| 653 | **#642** `patches/current-tree` 指到了「验证树」而不是「在机内核那棵树」（静默编错树，2 个月无人发现） | [642](sessions/284-fastboot切换ssh半开与ADSP回归与config快照漂移.md) |
+| 654 | **#643** 「候选词又没了」的真凶是**我们自己的基线脚本**：`daily-baseline.sh` 把 `Items/0=keyboard-us` 写回去 | [643](sessions/284-fastboot切换ssh半开与ADSP回归与config快照漂移.md) |
+| 655 | **#644** 「点空白处键盘收不起来」不是时延参数问题：**Firefox 根本不给 blur 信号**，桥只能靠空闲超时收 | [644](sessions/284-fastboot切换ssh半开与ADSP回归与config快照漂移.md) |
+| 656 | **#645** 候选窗一直没有：`CurrentUI=kimpanel` 时**面板（focusd）就是唯一该画候选的人**，而它只桥 OSK | [645](sessions/284-fastboot切换ssh半开与ADSP回归与config快照漂移.md) |
+| 657 | **#646** 候选浮条 v1 上机失败：**layer-surface 一 map，焦点/输入上下文被打断**，页面被顶掉再回来、组字缓冲被直接提交 | [646](sessions/284-fastboot切换ssh半开与ADSP回归与config快照漂移.md) |
+| 658 | **#648** 上游有「正统系列」时，先逐条对账再决定收发；没有对照表不发提问 | [648](sessions/109-lore-Anubis挑战与投递复核.md) |
+| 659 | **#682** phosh 会话必需 `sm.puri.OSK0`（Debian 包 `phosh-osk-stub`） | [682](sessions/317-minbase根到桌面五个静默失败.md) |
+| 660 | **#683** trixie 自带 Mesa 25.0.7 的 freedreno 不认 Adreno 830 | [683](sessions/317-minbase根到桌面五个静默失败.md) |
+| 661 | **#684** RTC 只读 + 冷起给「镜像构建日」 | [684](sessions/317-minbase根到桌面五个静默失败.md) |
+| 662 | **#685** usb0 只有地址、没有默认网关（主机侧地址还会随 gadget 重建消失） | [685](sessions/317-minbase根到桌面五个静默失败.md) |
+| 663 | **#808** 退信根因不在列表侧，而在 Cc 里抄来的「下游 MAINTAINERS 死地址」：`wangweidong.a@awinic.com` 三版共 9 封退信 | [808](sessions/28-上游邮件通道.md) |
+| 664 | **#884** 门禁判据写成「子串出现即绿」必被自己的自检输出骗过；`-f` 也骗得过 0 字节产物 | [884](sessions/884-门禁判据子串可满足-假绿.md) |
+| 665 | **#885** 自检脚本（selftest）对环境变量敏感：继承 `GIT_DIR` 会把临时夹具仓指回外层仓，pre-commit 上必假红 | [885](sessions/885-selftest对环境变量敏感-GIT_DIR污染临时仓.md) |
+| 666 | **#886** 门禁的「阳性对照」拿真实收件域当夹具 ⇒ 真台账一用满，对照被误拦成假红（判据自毁） | [886](sessions/886-门禁阳性对照用真实域当夹具-被判据自毁成假红.md) |
+| 667 | **#887** UX 抽检判据三坑：`/sys/bus/iio/devices` 不是本机传感器面；`kbd` handler ≠ 外接键鼠；logind 的 `HandlePowerKey` 被会话抑制锁覆盖 | [887](sessions/887-UX抽检判据三坑-IIO-sysfs不是传感器面-kbd handler不等于外接键鼠-logind值被抑制锁覆盖.md) |
+| 668 | **#888** 非交互会话里 `keyring.get_password()` 会无限阻塞 ⇒ 发信脚本静默空转（0 输出 / 0 字节 log / 邮件没发） | [888](sessions/888-非交互会话里-keyring-get_password-无限阻塞-发信静默空转.md) |
+| 669 | **#889** greetd 重拉会话时 `gnome-session-init-worker` 撞 systemd `TransactionIsDestructive` ⇒ SIGABRT ⇒ 无限重启循环 | [889](sessions/889-greetd重拉会话撞gnome-session-init-worker-TransactionIsDestructive-无限重启.md) |
+| 670 | **#890** 双引号串里的反引号会被当命令执行 —— 提示文案/DOC 例句写进脚本就炸（本轮 `round-close.sh` 自伤） | [890](sessions/890-双引号里的反引号在命令替换中被当命令执行-工具自伤.md) |
+| 671 | **#891** 两个会话同时写同一棵临时内核树：lane 的 rebase 会改写另一方刚建的提交，两边还会各导出一份补丁目录 | [891](sessions/891-两个会话同时写同一棵临时内核树-rebase改写他人提交与双份产物.md) |
+| 672 | **#892** phosh 的 Screenshot D-Bus 方法**拒绝覆盖已存在文件**：只看返回假的 `false` 不看文件，读数全是上一轮的旧图 | [892](sessions/892-phosh-Screenshot-DBuss拒绝覆盖已存在文件-读数全是旧图.md) |
+| 673 | **#893** 设备侧触摸注入「静默空转」两连坑：root 建的 fifo 会话用户写不进 + phoc 抱着已销毁的 event inode | [893](sessions/893-设备侧触摸注入静默空转-fifo权限与phoc死inode.md) |
+| 674 | **#894** OSK 实验的两个「看起来该成立、实际不成立」的前提：Escape 不隐藏 OSK；greetd 重启后停在 greeter 锁屏 | [894](sessions/894-OSK实验的两个假前提-Escape不隐藏OSK与greetd重启停在greeter锁屏.md) |
+| 675 | **#895** 触摸注入坐标漏了 Transform 270 的 x 轴镜像 ⇒「Firefox 不响应触摸」是假象 | [895](sessions/895-触摸注入坐标漏镜像-Firefox不响应触摸是假象.md) |
+| 676 | **#896** `LOCALVERSION=` 与 `.config` 里的 `CONFIG_LOCALVERSION` **叠加**，UTS 变成 `…-suspend-debug-vk189-suspend-g…`；而 `deploy-modules.sh` 用 `make kernelrelease` 推导 UTS（不含该 env）⇒ 模块装进另一个目录 | [896](sessions/896-LOCALVERSION与CONFIG_LOCALVERSION叠加-UTS双写且模块目录错位.md) |
+| 677 | **#897** `build-boot.sh` 找不到 rootfs cpio 时**静默回退** 1 MB busybox initramfs（不含固件）⇒ 上机看到"无声卡/无传感器"，会误判成内核回归 | [897](sessions/897-build-boot回退slim-initramfs不含固件-上机看到无声卡是假阴性.md) |
+| 678 | **#898** `flash-b.sh --reboot` 先重启、后拍启动指纹 ⇒ `wait_reboot` 的换代判据恒假，白等满 180 s（现象 = 「reboot 已成功，命令还在跑」） | [898](sessions/898-flash-b先重启后拍指纹-换代判据恒假白等180s.md) |
+| 679 | **#899** 在外树 worktree 里裸跑 `make … qcom/<board>.dtb` ⇒ 触发 oldconfig 交互，`.config` 被写坏（`# CONFIG_ARCH_QCOM is not set`） | [899](sessions/899-裸make触发oldconfig写坏外树.config-ARCH_QCOM丢失.md) |
+| 680 | **#900** 上游 7.4 把 GPU 的 zap `firmware-name` 从 SoC dtsi 挪到**板级** ⇒ 板 DTS 没跟就 `gpu hw init failed: -2` + GMU OOB 死循环（看起来像 GMU 地址/基座问题） | [900](sessions/900-上游7.4把zap固件名挪到板级-没跟就GPU-hw-init-ENOENT加GMU-OOB超时.md) |
+| 681 | **#901** `out/mail-*/ping-*.txt` 草稿不能直接喂 `send-mail-ustc.py`（首个空行在元数据块里） | [901](sessions/901-ping草稿不能直接喂发信脚本-首空行在元数据块里.md) |
+| 682 | **#902** `send-rate.py --check --date D` 不移动节奏层（7 天窗 / 48h 间隔）⇒ 未来日判定会假绿或假红 | [902](sessions/902-send-rate-date不移动节奏层-未来日判定假绿假红.md) |
+| 683 | **#903** worktree 里躺着未部署的补丁时 `ninja` 增量重编会把它编进件（schema 缺键 ⇒ OSK 起不来） | [903](sessions/903-worktree带未部署补丁-ninja增量把特性编进件-schema缺键OSK起不来.md) |
+| 684 | **#904** phoc「物理键盘」检测补丁把会话打死：wlroots `device_from_keyboard` 断言 + greetd `start-limit-hit` 双重锁死 | [904](sessions/904-phoc物理键盘检测补丁打死会话-wlroots断言加greetd限流.md) |
+| 685 | **#905** `send-preflight.sh` 的 G8 频门不透传 `--date`：明天的件今天跑必红 | [905](sessions/905-preflight-G8不透传date-明天的件今天跑必红.md) |
+| 686 | **#906** 把上游 docked 的「整语义包」当 bug 修 + 把 TODO 的判据方向读反 + 手势补丁不分输入类型 | [906](sessions/906-上游docked语义包被当bug-TODO方向读反-手势补丁对触摸也生效.md) |
+| 687 | **#907** `send-rate.py` 的「答复 3 封/天」上限是死代码：拦截值算出来了却没并进判定，且拒发分支缺 return | [907](sessions/907-send-rate答复上限是死代码-拦截值没并进判定且拒发分支缺return.md) |
+| 688 | **#908** 「台账阶段 = 合入✅」不等于「这个系列没有待投内容」：板文件已进树，但功能节点仍是 disabled | [908](sessions/908-台账合入不等于系列无待投内容-板文件进树但功能节点仍disabled.md) |
+| 689 | **#909** 整机硬挂 ≈26 s 后由 Linux 之外强制复位：APSS 侧**注定零痕迹**，别拿「串口没 panic」当结论 | [909](sessions/909-整机硬挂26s后由Linux之外强制复位-APSS零痕迹与两处观测缺口.md) |
+| 690 | **#910** 把 ping 在 CALENDAR 标 `CANCELLED` 之后，`gate.sh` 的 D5 反而假红 | [910](sessions/910-ping标CANCELLED后D5反而假红-真源缺失回落到草稿旧日期.md) |
+| 691 | **#911** `apply-kernel-fragment.sh` 在外树（`K=` 非默认）上返回 0，但 `.config` 已被改成 **x86**；它自己的「逐条核对」只查片段里的符号 ⇒ 假绿 | [911](sessions/911-apply-kernel-fragment在外树产出x86配置-自检只查片段符号.md) |
+| 692 | **#912** 同一个镜像名出现在两个归档目录 ⇒ `vk-identity.py` 扫描出重复行，身份表恒「过期」且报「表独有 0 / 扫描独有 0」 | [912](sessions/912-vk-identity扫描重复行导致身份表恒过期-差异计数全0.md) |
+| 693 | **#913** droidloom 升级在 `apply:install` 中途设备复位 ⇒ 7 个 `/usr/bin/droidloom*` 留成 0 字节；旧回滚只备 3 件 ⇒ 「回滚成功」但 cell 仍起不来 | [913](sessions/913-droidloom升级install中途复位留下0字节件-旧回滚只备3件.md) |

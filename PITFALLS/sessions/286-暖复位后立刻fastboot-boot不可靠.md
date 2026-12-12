@@ -1,4 +1,6 @@
-# 286 — PSCI 暖复位进 fastboot 后立刻 `fastboot boot` 不可靠（黑屏 + 崩坏/core dump）
+# 650 — PSCI 暖复位进 fastboot 后立刻 `fastboot boot` 不可靠（黑屏 + 崩坏/core dump）
+
+> 文件名前缀 `286-` 是旧序号（索引里 `#286` 那两行是同一条的老号残留）；本条目定义号 = **#650**。
 
 ## #650 用 `eldroid-bootctl reboot bootloader`（PSCI SYSTEM_RESET2 暖复位）进 fastboot 后马上 `fastboot boot`，实测 1 次黑屏 + 屏幕崩坏/core dump 告警；改 `ssh elden-root 'reboot bootloader'`（systemd 正常关机路径）后同镜像一次通过
 

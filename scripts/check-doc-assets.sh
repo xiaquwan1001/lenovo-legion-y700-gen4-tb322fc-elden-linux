@@ -49,6 +49,8 @@ default_files() {
 	# 2026-12-08 仓库重整批次 4 lane A：`INDEX.md` 头部 21 段轮次日志 + `TASKS/NEXT.md` §4.0a 一行的
 	# 行内叙事下沉件（正文离开 INDEX/NEXT 后，其资产路径不能因此失去校验面）。
 	[ -f TASKS/sessions/2026-12-08-INDEX轮次日志下沉.md ] && printf '%s\n' TASKS/sessions/2026-12-08-INDEX轮次日志下沉.md
+	# 2026-12-12「精简管理层」：`INDEX.md` §0 的 2026-12-09–12-11 轮次段下沉件（同上口径：正文离开 INDEX 后资产路径不失校验面）。
+	[ -f TASKS/sessions/2026-12-12-INDEX-s0轮次下沉.md ] && printf '%s\n' TASKS/sessions/2026-12-12-INDEX-s0轮次下沉.md
 }
 
 if [ "${1:-}" = "--list" ]; then
