@@ -4,14 +4,14 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1501
+- 报告总数：1503
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
-| `droidloom` | 72 | `droidloom-64-prep-20261212.md` |
+| `droidloom` | 74 | `droidloom-119-comment-r89-20261212.md` |
 | `upstream` | 57 | `upstream-replacement-inventory-20261211.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
@@ -487,11 +487,13 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
-## `droidloom`（72）
+## `droidloom`（74）
 
+- `droidloom-119-comment-r89-20261212.md` — droidloom #119 评论投递（r89, 2026-12-12）
 - `droidloom-64-prep-20261212.md` — droidloom v0.1.0-64 评审与升级件备料 · 第八十六轮 lane D（2026-12-12，主机侧 / 零设备写 / 零外发）
 - `droidloom-cam-sensor-feasibility-r87-20261212.md` — droidloom cell 里「相机 / 传感器」可行性判词（r87 附属 lane，2026-12-12，**零设备写**）
 - `droidloom-cellnet-r86-20261212.md` — droidloom cell 出网单元失败 · 定因（第八十六轮 lane P2，2026-12-12，设备只读）
+- `droidloom-sensors-project-r89-20261212.md` — droidloom 传感器面立项件（r89，2026-12-12，**零设备写**）
 - `droidloom-gapps-r69b-20261209.md` — droidloom cell（release 61）GApps add-on 安装实验（第六十九轮 lane g，2026-12-09）
 - `droidloom-rotation-criteria-r69-20261209.md` — droidloom 旋转判据脚本化（T73）· 第六十九轮（2026-12-09）
 - `droidloom-rotation-r69-20261209.md` — droidloom T73 旋转复测（cell release 61）+ 完整性只读读数（lane e，2026-12-09 12:5x–13:1x CST）

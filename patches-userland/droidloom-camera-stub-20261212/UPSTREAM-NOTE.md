@@ -1,8 +1,10 @@
 # 待投草稿 —— droidloom issue #119 评论（Host Camera Forwarding on Desktop Linux）
 
-> 状态：**DRAFT，未发**。发前只需核：① 是否仍只有 0 评论（无重复）；② 链接不含本机私有路径；③ AI 披露行在位。
+> 状态：**已投递（2026-12-12 09:35 UTC，issue #119 comment 7649240748）**，台账 `SENT.md`、报告 `reports/droidloom-119-comment-r89-20261212.md`；正文不再改动。
+>
 > 口径：`.pi/AGENT-OPS.md` §7（外发默认允许、发完立刻报备）+ 技能 `upstream-pr-etiquette`（短、只写直接相关、不泄漏机型/产品名）。
 > 起点读数 = `reports/h49-h50-land-r88-20261212.md`、`reports/droidloom-cam-sensor-feasibility-r87-20261212.md` §2.1。
+> 投递前核对口径（保留备查）：① 是否仍只有 0 评论（无重复）；② 链接不含本机私有路径；③ AI 披露行在位。
 
 ---
 
