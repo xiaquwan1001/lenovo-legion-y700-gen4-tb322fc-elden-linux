@@ -42,6 +42,8 @@
 > droidloom 61→**64 已上机成功**（第二次尝试 `APPLY_RC=0`、八判据 8/8、`release=64`、cell ready、相机仍 1 台、宿主件 sha 与 `out/droidloom-64/runtime-bins/` 逐字节相等 ⇒ 0002/0003 生效）；**第一次尝试**因设备在 `apply:install` 中途复位而失败并回滚（回滚缺口已修 + `PITFALLS #913`）：设备在 `apply:install` 中途复位 ⇒ 7 个 `/usr/bin/droidloom*` 留 0 字节（`droidloomctl: Exec format error`），回滚只备 3 件故补不齐 —— 已修脚本（备份/回滚改「按写入面全量」+ 装后非空不变量）与 `PITFALLS #913`；设备已恢复到 61 且五项基线与升级前一致 =`reports/droidloom-64-land-r89-20261212.md`；宿主件备料可用（`out/droidloom-64/runtime-bins/`，0002/0003 已移植，`cargo test` 120 passed）
 > 传感器面**已立项**（三级判据：`devInitCheck: 0` 空列 → accel 有数 → 阴性对照；前置阻断 = cell 镜像无 sensors HAL、需镜像 fork 或上游 PR；gyro 无数据源/compass 未验为诚实边界）=`TASKS/next/T131.md`、`reports/droidloom-sensors-project-r89-20261212.md`；上游 issue 草稿（未发）`patches-userland/droidloom-sensors-20261212/UPSTREAM-NOTE.md`。
 
+> **📚 2026-12-13（用户一次性指令）：横屏分栏软键盘草案已出（只出草案、未碰 src/）**：左右各 5 列×4 行，方格 54×54 px（10.1 mm）、栏内间隙 5 px、外边距 12、中央留白 409 px（76.4 mm，40.4%）；单键面积较现役全宽横屏（101.3×60.2）−52%，纵向算术 `5+4·54+3·5+5=241` 与现役 OSK 高逐 px 相等（不动 `pos-size-manager`）。含 A/B/C/D 四档参数表、split 实现落点（`pos-osk-widget.c:1547-1573`）、A1–A4 静态判据与 C0–C4 上机判据、三条待裁决。全文 = `.pi/plans/2026-12-13-横屏分栏键盘草案.md`；静态几何门 = `scripts/check-split-kbd-geometry.py --selftest`（6/6 负控制全红）。
+
 > **📚 非上游改动 → 上游替代清单（2026-12-11，只读盘点）**：逐条判「能换上游 / 在飞 / 必须留」，含三条可立即消掉的本地件（a830 chip id + Mesa divert、rpmhpd 死代码）与风险排序，见 `reports/upstream-replacement-inventory-20261211.md`。
 > **📚 分叉收敛第一批（2026-12-11，含两次设备侧事故的完整记录）**：q6apm GPR dest-domain 回移、rpmhpd 删死码、a830 回 5000 + Mesa 回发行版；设备已跑 vk201（`g029229cf2016`）并进 boot_b，见 `reports/divergence-convergence-20261211.md`。
 
