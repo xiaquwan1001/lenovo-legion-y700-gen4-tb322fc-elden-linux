@@ -15,7 +15,14 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-12（09:0x CST，**H45/H16 已放行：回 Marco 信已发 + 12-13 并入 v2 + 5 封 ping 放行**；上一条 = 第七十九轮收口））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-13（07:0x CST，**横屏分栏键盘 split 几何落地并上机**；上一条 = 2026-12-12 09:0x））
+> **★ 2026-12-13 07:0x CST（横屏分栏键盘 = 用户 2026-12-13 需求，草案→落地→上机；一页 = `reports/stevia-split-kbd-20261213.md`）**：
+> ① **实现**：stevia 加 split 几何（`pos-osk-widget.c` 的 `layout.split`：固定方格 + 左右两簇 + 居中空格 + 第 4 行由代码生成），
+>   布局菜单新增 `English (US) (Split)`（同 `layout_id`、只换几何）；补丁 = `patches-userland/stevia-split-kbd-20261213/`。
+> ② **上机读数**：键盒 **53×53 px（9.9 mm）**、单栏 285、中央留白 **419（41.4%）**、空格 236 居中、pitch 59；竖屏自动退回满宽。
+>   语义 = `qweas`→`qweaQ` 逐键对账、`osk-flows --go backspace` 1 PASS/0 FAIL、`ime-single-stack --check` FAIL=0。
+> ③ **静态门**：`scripts/check-split-kbd-geometry.py` 扩到 A1–A7（`--layout/--src/--measured`），13 个负控制全红。
+> ④ **待你 = H52**（草案 §9 三条产品裁决：自动切/手选、空格居中/拆两枚、键位可编辑）——实现取最保守默认，裁决后只改参数/接线。
 > **★ 2026-12-12 09:0x CST（H45/H16 放行执行；一页 = `reports/aw88461-h45-exec-r84-20261212.md`，doctor **FAIL=0/WARN=16 存量**）**：
 > ① **回 Marco 的信已发**：`2026-12-12T00:37:30Z`，MID `<179703583346.2569142.3381923611816641105@mail.ustc.edu.cn>`，lore 命中（`00:37:17Z`）；发前 `send-rate --check --series reply-marco-20261212` rc=0。
 > ② **12-13 日位撤销、并入 v2**：单枚 follow-up 不发了（与信里「v2 不早于 12-18」自相矛盾）⇒ 折进 `patches/upstream/aw88461-v2-20261220/`（`PLAN.md` §3 八条 + `parts/` 副本）；v2 目标日 **2026-12-20**（12-18/12-19 被 ping-07/ping-01 占 lkml）。
