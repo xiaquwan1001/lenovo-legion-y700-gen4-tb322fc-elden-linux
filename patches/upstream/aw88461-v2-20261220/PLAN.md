@@ -47,12 +47,13 @@
 
 ## 5 进度（2026-12-12 09:xx CST）
 
-- [x] 出件：cover + 11 枚（`series/`），fixes 先行 / cleanups 之后；`git am` 正向落地 rc=0、落地树 = `8cd1fa21c2b6…`
+- [x] 出件：cover + 11 枚（`series/`），fixes 先行 / cleanups 之后；`git am` 正向落地 rc=0、落地树 = `d7d447e56942…`（12:1x 改 0007 后重跑）
 - [x] 门：checkpatch `--strict` 0E/0W、`dt_binding_check` rc=0、`msg-style-check.py` 12/12 GREEN、`W=1` 编译 rc=0、SEND.sh 静态面全过（读数 `README.md` §2）
 - [x] **上机**（2026-12-12，`BOARD-TEST.md`）：同源树同 config 建核 + `fastboot boot` 零写盘；两颗功放 probe 成功、
       `dvdd` 走 dummy regulator（0005 的目标行为）、`hw:0,0` 连播两次 rc=0、寄存器 `0x0311/0x7240` → `0x0100/0xd343`、
       dmesg 无 start/PLL-lock/fault
 - [x] 清 cover 的 `TODO(board)`（换成真读数；`SEND.sh` 现在 rc=0）
+- [x] **0007 改回纯命名**（10 ms / 100 ms 不变，5 ms 与 100→20 ms 两处数值改动都撤）+ cover 重写 267 词（2026-12-12 12:1x，用户意见）
 - [ ] `send-approval.sh --request` → 用户批 → 当日三闸（`send-rate` 现算日期 + preflight + 收件/订阅复核）→ 实发
 - [ ] 发完：`out/mail-*/SENT.md`、patchwork/lore 回读、`send-rate --record`
 

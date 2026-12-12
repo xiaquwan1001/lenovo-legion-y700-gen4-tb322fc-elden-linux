@@ -1,4 +1,4 @@
-From d57d8b46de27d532b94e90626effe03cca55ed08 Mon Sep 17 00:00:00 2001
+From 74fb9205955ee4e3f43a7b4d6d55842bb5eda4e2 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 11:01:08 +0800
 Subject: [PATCH v2 10/11] ASoC: codecs: aw88461: keep the stop error paths
@@ -21,10 +21,10 @@ any errors are the author's.
  1 file changed, 16 insertions(+), 11 deletions(-)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index ead241e96ea6..0ab82d29020e 100644
+index 30356a0165f5..e7776f361436 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
-@@ -193,20 +193,21 @@ static int aw88461_set_volume(struct aw88461 *amp, unsigned int attenuation)
+@@ -194,20 +194,21 @@ static int aw88461_set_volume(struct aw88461 *amp, unsigned int attenuation)
  				  min(attenuation, (unsigned int)AW88461_MUTE_VOL));
  }
  
@@ -52,7 +52,7 @@ index ead241e96ea6..0ab82d29020e 100644
  }
  
  static int aw88461_stop(struct aw88461 *amp)
-@@ -220,23 +221,27 @@ static int aw88461_stop(struct aw88461 *amp)
+@@ -221,23 +222,27 @@ static int aw88461_stop(struct aw88461 *amp)
  	ret = regmap_update_bits(map, AW88461_SYSCTRL,
  				 AW88461_ULS_HMUTE, AW88461_ULS_HMUTE);
  	if (ret)
@@ -67,7 +67,7 @@ index ead241e96ea6..0ab82d29020e 100644
  	if (ret)
 -		return aw88461_down(amp, ret);
 +		goto down;
- 	usleep_range(AW88461_5000_US, AW88461_5000_US + 500);
+ 	usleep_range(AW88461_10000_US, AW88461_10000_US + 500);
  	ret = regmap_update_bits(map, AW88461_SYSCTRL, AW88461_TXEN, 0);
  	if (ret)
 -		return aw88461_down(amp, ret);

@@ -1,0 +1,71 @@
+# send-gate receipt — scripts/send/gate.sh check（唯一入口；契约 .pi/plans/2026-12-12-send-gate-unify/PLAN.md §1）
+# 判据 = 末尾 `PREFLIGHT_OK <SERIES_NAME> <receipt> <UTC>` + 全文无 VERDICT: FAIL + date_utc < 24 h
+series: r80-q6apm-check-20261211
+series_name: r80-q6apm-check-20261211
+series_dir: patches/upstream/r80-q6apm-check-20261211
+date_utc: 20261212T061145Z
+fingerprint: a76062be8d816e02ea7a55f99ba87c2b91ba476614d382f19c31831f80a2135e
+patch_count: 1
+  0001-ASoC-qcom-qdsp6-q6apm-check-the-return-value-of-comm.patch
+send_conf: patches/upstream/r80-q6apm-check-20261211/SEND.conf
+preflight_cmd: bash /home/xuqianhui/y700-elden/scripts/send/preflight.sh --series /home/xuqianhui/y700-elden/patches/upstream/r80-q6apm-check-20261211 --no-rcpt --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.4-base --base v7.4-base
+preflight_rc: 0
+rate_cmd: python3 /home/xuqianhui/y700-elden/scripts/send/rate.py --check --to <SEND.conf TO> --cc <SEND.conf CC> --series r80-q6apm-check-20261211 --date 2026-12-22
+rate_rc: 0
+
+---- preflight 输出（PREFLIGHT_* 行已剔除：本文件只认末尾那一行 verdict）----
+# send-preflight receipt
+series: r80-q6apm-check-20261211
+date_utc: 20261212T061150Z
+baseline_tag: v7.4-base
+tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.4-base
+baseline_source: 显式 --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.4-base @ v7.4-base (a2a317968ecf16cacc9f97d24b3cf8a39de8ef85)
+patches: 1
+  0001-ASoC-qcom-qdsp6-q6apm-check-the-return-value-of-comm.patch
+
+--G1 mode: single
+===== 0001-ASoC-qcom-qdsp6-q6apm-check-the-return-value-of-comm.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.4-base apply --check /home/xuqianhui/y700-elden/patches/upstream/r80-q6apm-check-20261211/0001-ASoC-qcom-qdsp6-q6apm-check-the-return-value-of-comm.patch
+[ok]   G1 applies clean on v7.4-base
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/patches/upstream/r80-q6apm-check-20261211/0001-ASoC-qcom-qdsp6-q6apm-check-the-return-value-of-comm.patch --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.4-base
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.4-base/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/patches/upstream/r80-q6apm-check-20261211/0001-ASoC-qcom-qdsp6-q6apm-check-the-return-value-of-comm.patch
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/patches/upstream/r80-q6apm-check-20261211/0001-ASoC-qcom-qdsp6-q6apm-check-the-return-value-of-comm.patch
+[ok]   G5 msg-style 绿
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight /home/xuqianhui/y700-elden/patches/upstream/r80-q6apm-check-20261211
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G8 send-rate（每域/列表/系列族 每天 ≤1；目标列表 7 天 ≤2；同族间隔 ≥2 天）=====
+$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+       backfill: 新事件 4，跳过 6，台账 /home/xuqianhui/y700-elden/versions/send-log.tsv（dry-run，--write 才落盘）
+         + 2026-12-08T00:39:32Z  aw86927-v5-prep-20261207  keys=163.com,devicetree@vger.kernel.org,family:aw86927,gmail.com,kernel.org,linux-input@vger.kernel.org,linux-kernel@vger.kernel.org,oss.qualcomm.com  n_msg=7
+         + 2026-12-11T03:58:26Z  aw88461-followup-20261210  keys=devicetree@vger.kernel.org,family:aw88461-followup,gmail.com,kernel.org,linux-kernel@vger.kernel.org,linux-sound@vger.kernel.org,perex.cz,suse.com  n_msg=11
+$ python3 scripts/send-rate.py --check --from-send-sh 
+       send-rate: 没有收件人可判（给 --to/--cc 或 --from-send-sh）
+[warn] G8 rc=2（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 6f5786d3cc0593ac998d8cd14df311d875e409b3181f5b7aa192031ad12e7955
+receipt: /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/r80-q6apm-check-20261211-20261212T061150Z.txt
+
+---- send-rate ----
+send-rate: 判定日 2026-12-22（UTC）· 类别 series · 上限 1 次/天 · 收件人 6 个 · 键 6 个
+           节奏层：7 天内同一目标列表 ≤2 次（广播列表不计）；同系列族两版间隔 ≥2 天
+  family:r80-q6apm-check                     clear          
+  gmail.com                                  clear          
+  kernel.org                                 clear          
+  linux-arm-msm@vger.kernel.org              clear          
+  linux-kernel@vger.kernel.org               clear          
+  linux-sound@vger.kernel.org                窗口 1/2         2026-12-11T03:58:26Z(aw88461-followup-20261210)
+
+---- verdict ----
+VERDICT: OK（preflight + 频率门全绿 ⇒ 可进入 request/approve → send）
+PREFLIGHT_OK r80-q6apm-check-20261211 /home/xuqianhui/y700-elden/reports/artifacts/send-gate/r80-q6apm-check-20261211-20261212T061145Z.txt 20261212T061145Z

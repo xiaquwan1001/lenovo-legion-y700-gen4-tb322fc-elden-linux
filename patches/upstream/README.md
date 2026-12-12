@@ -45,8 +45,8 @@ make -j8 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- <改动子系统目录>/
 git -C <pristine-worktree> am --3way $SER/*.patch                 # rc=0
 # 6) 收件人（必须在**树根**跑）
 scripts/get_maintainer.pl --no-git-fallback --no-rolestats $SER/*.patch
-# 7) 投递 dry-run（git 2.53 无 --no-confirm，用 --confirm=never）
-git send-email --dry-run --confirm=never --to=... $SER/*.patch
+# 7) 投递预演（唯一入口；不要手拼 git send-email）
+bash scripts/send-gate.sh send --series $SER --dry-run
 ```
 
 ## 2. Q3 违例扫描（发送前 grep，命中即拦）
@@ -55,6 +55,13 @@ git send-email --dry-run --confirm=never --to=... $SER/*.patch
 
 ## 3. 发送与归档纪律
 
+> **发件唯一入口（2026-12-12 起）= `scripts/send-gate.sh`**：`--series $SER`（规格 `$SER/SEND.conf`），序 = `check`
+> （全门 + receipt < 24 h；基线开关 `--base <tag|sha>` / `--tree <pristine>` / `--allow-verbose=<理由>` / `--date YYYY-MM-DD`
+> 由 gate 透传给 preflight，未知开关 = rc=2，基线缺省按 `$SER/BASELINE.tsv` 的 tree_ref 解析）
+> → `request` → `approve`（用户批，指纹含 `SEND.conf`）→ `status` → `send`（**无 `--yes` = dry-run**，
+> **`--yes` = 真发**；dry-run 不写台账）→ 真发 `send --yes`；
+> 三道具逐次门（receipt / 批准 / 当日频率）写死在 `send` 里，**无 force 开关**。旧入口 `scripts/send-preflight.sh` /
+> `scripts/send-approval.sh` / `SEND-TEMPLATE.sh` **已由 send-gate.sh 取代**（仅留 wrapper 兼容）；系列目录 `SEND.sh` 已降为 shim。
 > **⏸ 投递冻结（用户 2026-10-13 决定）**：**不再发上游邮件**——所有系列只做备料（补丁 + README + 验收证据），**等项目收盘统一投递**。唯一已发出的例外 = **M3-1**（用户当时批准）。后续任何投递需用户明确批准。
 > **★2026-12-06 口径更正（本条旧文已被取代）**：现行规则 = `TASKS/UPSTREAM.md` **§发信频率政策**（2026-12-02 用户裁决：暂停到「本地测试方案」落地且 ≥1 系列跑通编译+上机+判据；逐件放行）+ **`scripts/send-rate.py` 频率硬门**（PITFALLS #847，1 次/人·列表·系列族·UTC 日）。本节旧文只作沿革。
 

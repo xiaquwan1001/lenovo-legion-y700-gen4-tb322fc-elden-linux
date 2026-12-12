@@ -51,6 +51,12 @@ fastboot -s HA2EXB0E boot out/boot-elden-vk-aw88461v2.img                    # H
 `dvdd` 那句是本轮关键：`devm_regulator_get_enable()`（非 optional）在 DT 没写轨时拿 dummy regulator 继续 probe，
 旧 `_optional` 写法此处会 `-ENODEV` 失败 —— 与 cover 里写的一致。
 
+## 3.1 与提交件的差异（2026-12-12 12:1x 补）
+
+本次上机用的 `aw88461.c` 是 v2 原件（`stop()` 静音等待 **5 ms**、PLL 等锁上限 **20 ms**）。
+用户复核后 0007 改回“只命名”：提交件是 **10 ms / 100 ms**。差异只有一处更长的静音等待与一个更宽的轮询上限，
+控制流不变；**未为此重跑上机**（上表读数属于 5 ms 构建，提交件并未声称是同一二进制）。
+
 ## 4 未做 / 观察
 
 - **无 RSTN 的板本机没有** ⇒ cover 只写「跑过的」，未声称验证无 RSTN 硬件。

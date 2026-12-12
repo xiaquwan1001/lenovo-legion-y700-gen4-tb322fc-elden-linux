@@ -1,0 +1,376 @@
+# send-preflight receipt
+series: aw88461-v2-20261220
+date_utc: 20261212T061103Z
+baseline_tag: for-7.5+f8943fa8851c793f779621800713ea425a7e729c
+tree: /home/xuqianhui/elden-cache/src/sound-for-7.5
+baseline_source: BASELINE.tsv tree_ref=broonie/sound@for-7.5+2f1e8c7f7cd3+e316e097ee60（本地树 /home/xuqianhui/elden-cache/src/sound-for-7.5，基线 = HEAD f8943fa8851c793f779621800713ea425a7e729c）
+patches: 12
+  0000-cover-letter.patch
+  0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch
+  0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch
+  0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch
+  0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch
+  0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch
+  0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch
+  0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch
+  0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch
+  0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch
+  0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch
+  0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch
+
+--G1 mode: cumulative
+===== 0000-cover-letter.patch =====
+--G1 git apply --check
+[ok]   G1 跳过 cover letter（无 diff 体，不可 apply；不是缺陷）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0000-cover-letter.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5
+== patch-claim-check: 0000-cover-letter.patch
+== pristine tree: /home/xuqianhui/elden-cache/src/sound-for-7.5
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+[ok]   G3 跳过 cover letter（checkpatch 对无 diff 的邮件必报『not a unified-diff patch』）
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0000-cover-letter.patch
+== /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0000-cover-letter.patch
+   subject: ASoC: aw88461: fixes and cleanups on top of the applied series
+   长度: 正文 25 行(不含 1 行 trailer) / 最长行 73 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5 apply --check /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch   # 累积（已应用 0 枚）
+[ok]   G1 applies clean on for-7.5+f8943fa8851c793f779621800713ea425a7e729c（累积第 1 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5
+== patch-claim-check: 0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch
+== pristine tree: /home/xuqianhui/elden-cache/src/sound-for-7.5
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch
+WARNING: Unknown commit id '2f1e8c7f7cd3', maybe rebased or not pulled?
+#14: 
+Fixes: 2f1e8c7f7cd3 ("ASoC: dt-bindings: awinic,aw88395: add the AW88461 variant")
+
+total: 0 errors, 1 warnings, 0 checks, 32 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v2 01/11] ASoC: dt-bindings: awinic,aw88395: drop unneeded" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch
+== /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch
+   subject: ASoC: dt-bindings: awinic,aw88395: drop unneeded
+   长度: 正文 6 行(不含 3 行 trailer) / 最长行 82 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5 apply --check /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch   # 累积（已应用 1 枚）
+[ok]   G1 applies clean on for-7.5+f8943fa8851c793f779621800713ea425a7e729c（累积第 2 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5
+== patch-claim-check: 0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch
+== pristine tree: /home/xuqianhui/elden-cache/src/sound-for-7.5
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch
+WARNING: Unknown commit id 'e316e097ee60', maybe rebased or not pulled?
+#18: 
+Fixes: e316e097ee60 ("ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver")
+
+total: 0 errors, 1 warnings, 0 checks, 37 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v2 02/11] ASoC: codecs: aw88461: fix the I2SCTRL1 field writes" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch
+== /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch
+   subject: ASoC: codecs: aw88461: fix the I2SCTRL1 field writes
+   长度: 正文 9 行(不含 3 行 trailer) / 最长行 94 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5 apply --check /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch   # 累积（已应用 2 枚）
+[ok]   G1 applies clean on for-7.5+f8943fa8851c793f779621800713ea425a7e729c（累积第 3 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5
+== patch-claim-check: 0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch
+== pristine tree: /home/xuqianhui/elden-cache/src/sound-for-7.5
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch
+WARNING: Unknown commit id 'e316e097ee60', maybe rebased or not pulled?
+#18: 
+Fixes: e316e097ee60 ("ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver")
+
+total: 0 errors, 1 warnings, 0 checks, 39 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v2 03/11] ASoC: codecs: aw88461: support boards without an" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch
+== /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch
+   subject: ASoC: codecs: aw88461: support boards without an
+   长度: 正文 10 行(不含 3 行 trailer) / 最长行 94 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5 apply --check /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch   # 累积（已应用 3 枚）
+[ok]   G1 applies clean on for-7.5+f8943fa8851c793f779621800713ea425a7e729c（累积第 4 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5
+== patch-claim-check: 0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch
+== pristine tree: /home/xuqianhui/elden-cache/src/sound-for-7.5
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch
+WARNING: Unknown commit id 'e316e097ee60', maybe rebased or not pulled?
+#11: 
+Fixes: e316e097ee60 ("ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver")
+
+total: 0 errors, 1 warnings, 0 checks, 15 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v2 04/11] ASoC: codecs: aw88461: fall back to a default ACF" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch
+== /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch
+   subject: ASoC: codecs: aw88461: fall back to a default ACF
+   长度: 正文 4 行(不含 3 行 trailer) / 最长行 94 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5 apply --check /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch   # 累积（已应用 4 枚）
+[ok]   G1 applies clean on for-7.5+f8943fa8851c793f779621800713ea425a7e729c（累积第 5 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5
+== patch-claim-check: 0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch
+== pristine tree: /home/xuqianhui/elden-cache/src/sound-for-7.5
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch
+total: 0 errors, 0 warnings, 0 checks, 16 lines checked
+
+"[PATCH v2 05/11] ASoC: codecs: aw88461: enable the DVDD supply" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch
+== /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch
+   subject: ASoC: codecs: aw88461: enable the DVDD supply
+   长度: 正文 5 行(不含 2 行 trailer) / 最长行 71 列 / 1 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5 apply --check /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch   # 累积（已应用 5 枚）
+[ok]   G1 applies clean on for-7.5+f8943fa8851c793f779621800713ea425a7e729c（累积第 6 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5
+== patch-claim-check: 0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch
+== pristine tree: /home/xuqianhui/elden-cache/src/sound-for-7.5
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch
+total: 0 errors, 0 warnings, 0 checks, 99 lines checked
+
+"[PATCH v2 06/11] ASoC: codecs: aw88461: give the volume control a TLV" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch
+== /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch
+   subject: ASoC: codecs: aw88461: give the volume control a TLV
+   长度: 正文 10 行(不含 2 行 trailer) / 最长行 74 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5 apply --check /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch   # 累积（已应用 6 枚）
+[ok]   G1 applies clean on for-7.5+f8943fa8851c793f779621800713ea425a7e729c（累积第 7 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5
+== patch-claim-check: 0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch
+== pristine tree: /home/xuqianhui/elden-cache/src/sound-for-7.5
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch
+total: 0 errors, 0 warnings, 0 checks, 119 lines checked
+
+"[PATCH v2 07/11] ASoC: codecs: aw88461: use named delays and poll" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch
+== /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch
+   subject: ASoC: codecs: aw88461: use named delays and poll
+   长度: 正文 6 行(不含 2 行 trailer) / 最长行 71 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5 apply --check /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch   # 累积（已应用 7 枚）
+[ok]   G1 applies clean on for-7.5+f8943fa8851c793f779621800713ea425a7e729c（累积第 8 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5
+== patch-claim-check: 0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch
+== pristine tree: /home/xuqianhui/elden-cache/src/sound-for-7.5
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch
+total: 0 errors, 0 warnings, 0 checks, 100 lines checked
+
+"[PATCH v2 08/11] ASoC: codecs: aw88461: simplify the profile loader" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch
+== /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch
+   subject: ASoC: codecs: aw88461: simplify the profile loader
+   长度: 正文 7 行(不含 2 行 trailer) / 最长行 74 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5 apply --check /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch   # 累积（已应用 8 枚）
+[ok]   G1 applies clean on for-7.5+f8943fa8851c793f779621800713ea425a7e729c（累积第 9 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5
+== patch-claim-check: 0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch
+== pristine tree: /home/xuqianhui/elden-cache/src/sound-for-7.5
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch
+total: 0 errors, 0 warnings, 0 checks, 30 lines checked
+
+"[PATCH v2 09/11] ASoC: codecs: aw88461: use dev_err_probe() in the" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch
+== /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch
+   subject: ASoC: codecs: aw88461: use dev_err_probe() in the
+   长度: 正文 4 行(不含 2 行 trailer) / 最长行 73 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5 apply --check /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch   # 累积（已应用 9 枚）
+[ok]   G1 applies clean on for-7.5+f8943fa8851c793f779621800713ea425a7e729c（累积第 10 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5
+== patch-claim-check: 0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch
+== pristine tree: /home/xuqianhui/elden-cache/src/sound-for-7.5
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch
+total: 0 errors, 0 warnings, 0 checks, 59 lines checked
+
+"[PATCH v2 10/11] ASoC: codecs: aw88461: keep the stop error paths" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch
+== /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch
+   subject: ASoC: codecs: aw88461: keep the stop error paths
+   长度: 正文 5 行(不含 2 行 trailer) / 最长行 75 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5 apply --check /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch   # 累积（已应用 10 枚）
+[ok]   G1 applies clean on for-7.5+f8943fa8851c793f779621800713ea425a7e729c（累积第 11 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5
+== patch-claim-check: 0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch
+== pristine tree: /home/xuqianhui/elden-cache/src/sound-for-7.5
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch
+total: 0 errors, 0 warnings, 0 checks, 264 lines checked
+
+"[PATCH v2 11/11] ASoC: codecs: aw88461: name registers and masks" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch
+== /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch
+   subject: ASoC: codecs: aw88461: name registers and masks
+   长度: 正文 4 行(不含 2 行 trailer) / 最长行 73 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+[ok]   G1 累积回退完成（/home/xuqianhui/elden-cache/src/sound-for-7.5 已恢复 pristine）
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight /home/xuqianhui/y700-elden/patches/upstream/aw88461-v2-20261220
+== 系列 aw88461-v2-20261220：SEND.sh = patches/upstream/aw88461-v2-20261220/SEND.sh
+== 0 个列表收件人（只发给个人维护者）⇒ 无订阅要求
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G8 send-rate（每域/列表/系列族 每天 ≤1；目标列表 7 天 ≤2；同族间隔 ≥2 天）=====
+$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+backfill: 新事件 4，跳过 6，台账 /home/xuqianhui/y700-elden/versions/send-log.tsv（dry-run，--write 才落盘）
+  + 2026-12-08T00:39:32Z  aw86927-v5-prep-20261207  keys=163.com,devicetree@vger.kernel.org,family:aw86927,gmail.com,kernel.org,linux-input@vger.kernel.org,linux-kernel@vger.kernel.org,oss.qualcomm.com  n_msg=7
+  + 2026-12-11T03:58:26Z  aw88461-followup-20261210  keys=devicetree@vger.kernel.org,family:aw88461-followup,gmail.com,kernel.org,linux-kernel@vger.kernel.org,linux-sound@vger.kernel.org,perex.cz,suse.com  n_msg=11
+$ python3 scripts/send-rate.py --check --from-send-sh 
+send-rate: 没有收件人可判（给 --to/--cc 或 --from-send-sh）
+[warn] G8 rc=2（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 6f5786d3cc0593ac998d8cd14df311d875e409b3181f5b7aa192031ad12e7955
+PREFLIGHT_OK aw88461-v2-20261220 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/aw88461-v2-20261220-20261212T061103Z.txt 20261212T061103Z 6f5786d3cc0593ac998d8cd14df311d875e409b3181f5b7aa192031ad12e7955

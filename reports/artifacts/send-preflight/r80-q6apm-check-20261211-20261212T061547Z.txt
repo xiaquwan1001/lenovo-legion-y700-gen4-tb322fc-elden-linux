@@ -1,0 +1,61 @@
+# send-preflight receipt
+series: r80-q6apm-check-20261211
+date_utc: 20261212T061547Z
+baseline_tag: v7.4-base
+tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.4-base
+baseline_source: 显式 --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.4-base @ v7.4-base (a2a317968ecf16cacc9f97d24b3cf8a39de8ef85)
+patches: 1
+  0001-ASoC-qcom-qdsp6-q6apm-check-the-return-value-of-comm.patch
+
+--G1 mode: single
+===== 0001-ASoC-qcom-qdsp6-q6apm-check-the-return-value-of-comm.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.4-base apply --check /home/xuqianhui/y700-elden/patches/upstream/r80-q6apm-check-20261211/0001-ASoC-qcom-qdsp6-q6apm-check-the-return-value-of-comm.patch
+[ok]   G1 applies clean on v7.4-base
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/patches/upstream/r80-q6apm-check-20261211/0001-ASoC-qcom-qdsp6-q6apm-check-the-return-value-of-comm.patch --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.4-base
+== patch-claim-check: 0001-ASoC-qcom-qdsp6-q6apm-check-the-return-value-of-comm.patch
+== pristine tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.4-base
+[ok]   [auto-backtick] grep 'ready' found in pristine:
+       /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.4-base/fs/namespace.c:161: * already shut down before acquiring @namespace_sem, {list,stat}mount() will
+       /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.4-base/fs/namespace.c:446:	 * assuring that if we see s_readonly_remount already cleared, we will
+       /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.4-base/fs/namespace.c:543: * This is like mnt_get_write_access, but if @file is already open for write it
+       /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.4-base/fs/namespace.c:544: * skips incrementing mnt_writers (since the open file already has a reference)
+       /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.4-base/fs/namespace.c:566: * This is like mnt_want_write, but if the file is already open for writing it
+       ... (41463 hits total)
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.4-base/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/patches/upstream/r80-q6apm-check-20261211/0001-ASoC-qcom-qdsp6-q6apm-check-the-return-value-of-comm.patch
+total: 0 errors, 0 warnings, 0 checks, 48 lines checked
+
+"[PATCH] ASoC: qcom: qdsp6: q6apm: check the return value of commands" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/patches/upstream/r80-q6apm-check-20261211/0001-ASoC-qcom-qdsp6-q6apm-check-the-return-value-of-comm.patch
+== /home/xuqianhui/y700-elden/patches/upstream/r80-q6apm-check-20261211/0001-ASoC-qcom-qdsp6-q6apm-check-the-return-value-of-comm.patch
+   subject: ASoC: qcom: qdsp6: q6apm: check the return value of commands
+   长度: 正文 5 行(不含 2 行 trailer) / 最长行 69 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight /home/xuqianhui/y700-elden/patches/upstream/r80-q6apm-check-20261211
+== 系列 r80-q6apm-check-20261211：SEND.sh = patches/upstream/r80-q6apm-check-20261211/SEND.sh
+== 0 个列表收件人（只发给个人维护者）⇒ 无订阅要求
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G8 send-rate（每域/列表/系列族 每天 ≤1；目标列表 7 天 ≤2；同族间隔 ≥2 天）=====
+$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+backfill: 新事件 4，跳过 6，台账 /home/xuqianhui/y700-elden/versions/send-log.tsv（dry-run，--write 才落盘）
+  + 2026-12-08T00:39:32Z  aw86927-v5-prep-20261207  keys=163.com,devicetree@vger.kernel.org,family:aw86927,gmail.com,kernel.org,linux-input@vger.kernel.org,linux-kernel@vger.kernel.org,oss.qualcomm.com  n_msg=7
+  + 2026-12-11T03:58:26Z  aw88461-followup-20261210  keys=devicetree@vger.kernel.org,family:aw88461-followup,gmail.com,kernel.org,linux-kernel@vger.kernel.org,linux-sound@vger.kernel.org,perex.cz,suse.com  n_msg=11
+$ python3 scripts/send-rate.py --check --from-send-sh 
+send-rate: 没有收件人可判（给 --to/--cc 或 --from-send-sh）
+[warn] G8 rc=2（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 6f5786d3cc0593ac998d8cd14df311d875e409b3181f5b7aa192031ad12e7955
+PREFLIGHT_OK r80-q6apm-check-20261211 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/r80-q6apm-check-20261211-20261212T061547Z.txt 20261212T061547Z 6f5786d3cc0593ac998d8cd14df311d875e409b3181f5b7aa192031ad12e7955

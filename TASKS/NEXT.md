@@ -15,6 +15,14 @@
 - **内核基线**：`clean/base`（= vk64 内核源 `d02658e63`，tag `baseline/clean-base`）为唯一功能基线；分界与旧树处置见归档。
 - **boot_b 形态 / 上机纪律 / 归因分层**：只在 `DEVICE/README.md` §1.1、`PITFALLS` #3/#115 维护，本文件不复述。
 
+> **📚 第八十六轮（2026-12-12，四 lane + 一个追加单，全零外发）指针**（派单 = `.pi/plans/2026-12-12-r86/`）：
+> 投递统一入口收口（5 FAIL → 4 PASS + 1 不可核；真缺陷 4 条，含 G1 双前缀假红与 receipt 头注释自伤）=`reports/send-gate-fix-20261212.md`（`scripts/send/selftest.sh` 20/0）·
+> droidloom 64 评审（T110 #8/#9 双 keep、#112 仍成立、升级件 13/13）=`reports/droidloom-64-prep-20261212.md` ·
+> ATL 下一缺口（jsoncpp 缺项 25→3，墙移到 ATL 自身 OpenXR 桩 `bionic_xrCreateInstance` rip=0）=`reports/atl-gap-r86-20261212.md` ·
+> 上机只读（iio 实为 5 Hz 非 50、3.1 G 是 30 boot 累积）=`reports/device-r86-20261212.md` ·
+> **★ G2 阻断级新发现：在役 vk205（7.4-rc6）构建配置丢了 binder**（`~/elden-cache/wt/lts-74/.config` 里 `^CONFIG_ANDROID` 命中 0，而 `patches/config-daily-c1` 三行 =y ⇒ 设备 `binderfs unavailable`、droidloom cell 根本起不来）=`reports/droidloom-cellnet-r86-20261212.md` ·
+> bot-review 未处理 36→0（离线+在线同读数）=`reports/bot-review-triage-r85-20261212.md` 附录。
+
 > **📚 非上游改动 → 上游替代清单（2026-12-11，只读盘点）**：逐条判「能换上游 / 在飞 / 必须留」，含三条可立即消掉的本地件（a830 chip id + Mesa divert、rpmhpd 死代码）与风险排序，见 `reports/upstream-replacement-inventory-20261211.md`。
 > **📚 分叉收敛第一批（2026-12-11，含两次设备侧事故的完整记录）**：q6apm GPR dest-domain 回移、rpmhpd 删死码、a830 回 5000 + Mesa 回发行版；设备已跑 vk201（`g029229cf2016`）并进 boot_b，见 `reports/divergence-convergence-20261211.md`。
 
@@ -282,3 +290,18 @@
 | **A4** | **平板夜批自动化（已落地）**：`night-agents.timer`（`OnCalendar=2026-12-12 00:32 CST`，`Persistent=true`）⇒ `night-agents.service` ⇒ `~/bin/night-agents.sh`，顺序给 `~/projects/{Median,piliplus,pi-hub}` 各起一个 `pi -p`（模型 `custom.ustc-pool/ustc-dsf`，各 ≤3 h，日志 `~/night-agents/logs/`）；三仓已从 PC 同步（136/160/87 MB，git 完整） | **已部署·已武装** | 设备侧 `~/bin/night-agents.sh` |
 
 **夜批待办（未准备完的依赖）**：① Flutter `pub` 缓存（PC `~/.pub-cache` 3.8 G）与 Flutter SDK 未同步到平板 ⇒ 代理跑 `flutter pub get`/`dart analyze` 需网络；② 平板直连 github 不通（实测），出网只能走平板自己的 mihomo 或 PC 借道 ⇒ brief 里已限定「只允许 pub get 这一种联网动作」；③ 次日回收：`~/night-agents/logs/{summary,median,piliplus,pi-hub}.log`。
+
+**2026-12-12 本轮报告指针**（每行 ≤2 篇；供孤儿门）：
+- 事故与发送门（1/2）：`reports/incident-accidental-m8-send-20261212.md`（M8 v7 误发事实与防线）
+- 事故与发送门（2/2）：`reports/send-gate-audit-20261212.md`（发送门审计与阴性控制）
+- 发送门复核（1/2）：`reports/send-gate-unify-verify-20261212.md`（统一入口独立复核矩阵）
+- 发送门复核（2/2）：`reports/aw88461-v2-review-verify-20261212.md`（aw88461 v2 改稿复核）
+- 探索与清点（1/3）：`reports/dpu-stability-explore-20261212.md`（DPU 取证现状与下一步）
+- 探索与清点（2/3）：`reports/g2-open-items-20261212.md`（G2 剩余项与 binder 缺口）
+- 探索与清点（3/3）：`reports/m-series-open-items-20261212.md`（M 系列到期项与冲突）
+- 派工候选：`reports/todo-sweep-20261212.md`（下一批 lane 候选与 gate）
+- 下一轮 lane（1/2）：`reports/iio-rate-and-phoc-inputbloat-20261212.md`（设备只读取证读数）
+- 下一轮 lane（2/2）：`reports/cursor-capture-g4a-20261212.md`（光标截屏出件）
+- 下一轮 lane（补齐）：`reports/stevia-344-verdict-20261212.md`（stevia 取证与转 deb 清单）
+- 门面归类：`reports/warn-triage-20261212.md`（WARN 19 条逐条归类）
+- 机器人评审三态：`reports/bot-review-triage-r85-20261212.md`（36 条逐条判词与 record 清单）

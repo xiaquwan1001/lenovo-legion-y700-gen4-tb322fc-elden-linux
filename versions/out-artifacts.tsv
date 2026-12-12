@@ -47,3 +47,4 @@ out/droidloom-gapps-r69b	verified	第六十九轮 lane g GApps 实验造件 4.1G
 out/atl-r71	active	第七十一轮 lane a ATL 实验造件（APK 语料 + 前缀副本 + vscreen 出窗证据；PiliNara 安卓版 APK 与 atl.log/截图）	reports/atl-pilinara-r71-20261209.md	2026-12-09
 out/phoc-p2-trixie-r72	verified	phoc P2 补丁的 trixie sysroot 重编预检（三变体 + bundle + 日志）	reports/phoc-p2-trixie-precheck-r72-20261210.md	2026-12-10
 out/atl-r74	active	第七十四轮 ATL lane 造件 1.5G（补丁 api-impl.jar 构建中间件 + before/after verdict 与窗口截图）；现役前缀 = ~/.local/atl-r74，回退 = rm -rf ~/.local/atl-r74-chain	reports/atl-gap-r74-20261210.md	2026-12-10
+out/atl-gap-r86	active	第八十六轮 ATL lane 造件 1.5G（12 枚 APK before/after verdict + wrap-repro 缺项前后 + multitouch 单变量对照）；新前缀 = ~/.local/atl-gap-r86（构造器 `patches-userland/atl-gap-r86-20261212/install.sh`），回退 = rm -rf ~/.local/atl-gap-r86	reports/atl-gap-r86-20261212.md	2026-12-12

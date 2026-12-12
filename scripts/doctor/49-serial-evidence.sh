@@ -14,10 +14,16 @@
 # 判据（只读、零设备写入；设备不在线 = 诚实 SKIP）：
 #   A1 `scripts/check-doctor.sh` 的 ALL 含本门
 #   A2 unit 存在且 active（`systemctl is-active elden-serial-logger`）
-#   A3 日志存在、属主可读、mtime 新鲜（≤ LOG_FRESH_S，默认 600 s）
+#   A3 日志存在、属主可读、mtime 新鲜（≤ LOG_FRESH_S，默认 600 s）；**三态（T129 方案 B，2026-12-12）**：
+#      不新鲜 + 设备 SSH 可达 + A4 **非红** + fanout 进程在 ⇒ `warn`（设备空闲无 printk，通道证据齐全 ≠ 断）；
+#      ★2026-12-12 r86 改写口径：原写「A4 绿」，但 A4 绿结构性要求「开流后真重启过并采到启动头」⇒
+#      最常见的「设备已起、串口空闲、这轮没重启」恒不满足 ⇒ 静置 10 min 必然判红（实测 14:31 日志在 14:45 被判红）。
+#      现口径 = A4 `ok`/`skip` 都算「非红」（skip = 本轮无从判断，不当作断流的证据），A4 `red` 仍必须判红。
+#      不新鲜 + 上面任一不成立 ⇒ 仍 `FAIL`（「没消息」与「真断」同签名，缺证就不许降级）。
 #   A4 三态（2026-12-07 收窄）：开流后 uptime 回绕（= 真重启）⇒ 必须出现内核启动头（缺失即红）；
 #      开流后 uptime 没回绕（设备没重启过）⇒ 无从判断 ⇒ 诚实 SKIP（旧形状会因此常态假红，见 PITFALLS #863 相邻轮记录）
-#   A5 反作弊：A3/A4 的判定函数对「陈旧日志」「无启动头日志」必须判红（判别力标定）
+#   A5 反作弊：A3/A4 的判定函数对「陈旧日志」「无启动头日志」必须判红（判别力标定）；
+#      T129 后补两条：A3 降级只有「三证齐全 + 不新鲜」这一个入口，缺任一证必须仍判红
 # 设备端口不在（`/dev/ttyACM0` 不存在）= warn SKIP（rc 仍 0）：不是门坏了，是设备没插。
 set -u
 . "$(dirname "$0")/_lib.sh"
@@ -30,6 +36,12 @@ PORT=${SERIAL_PORT:-/dev/ttyACM0}
 UNIT=${SERIAL_UNIT:-elden-serial-logger.service}
 FRESH=${LOG_FRESH_S:-600}
 FANOUT="$HELPERS/serial-fanout.sh"
+# T129：A3 降级的三个外部证据（SSH 可达 / A4 绿 / fanout 进程在）。两个可覆盖项只为负例取证用，
+# 生产跑不设环境变量 ⇒ 走真实默认值（覆盖 = 拿来伪造「进程不在 / 设备不可达」，不是放宽门）。
+DEV_HOST=${SERIAL_DEVICE_HOST:-root@192.168.7.1}
+FANOUT_MATCH=${SERIAL_FANOUT_MATCH:-'[s]erial-fanout[.]sh'}   # 字符组写法防 ps|grep 自匹配（PITFALLS：pkill-self-match）
+# 收尾探针命令（TASKS/next/T129.md §1 方案 A 原文；WARN 文案里直接给出来，省一次来回诊断）
+PROBE="scripts/device-lock.sh bash -c 'ssh root@192.168.7.1 \"echo elden-serial-probe \$(date +%s) > /dev/kmsg\"'"
 
 # ---- A1 接线 ----
 if grep -q 'ALL=.*49-serial-evidence' "$CDR" 2>/dev/null; then
@@ -57,6 +69,25 @@ boot_marker_ok() {  # $1 = 日志文件；最近一次 `serial open` 之后有�
   ' "$1"
 }
 
+device_reachable() {  # 设备 SSH 可达（只读 true；不可达 = 降级条件缺一证）
+  timeout -k 2 12 ssh -o BatchMode=yes -o ConnectTimeout=8 "$DEV_HOST" true >/dev/null 2>&1
+}
+fanout_alive() {  # 写日志的 serial-fanout.sh 进程在（不是看 unit 状态：unit active 但进程死了同样读不到）
+  ps -eo args= 2>/dev/null | awk -v pat="$FANOUT_MATCH" '$0 ~ pat { n++ } END { exit(n ? 0 : 1) }'
+}
+a3_verdict() {  # $1=fresh $2=reachable $3=a4_ok $4=fanout（各 0/1）⇒ 打印 ok|warn|fail
+  # 三态唯一入口：降级只能从「不新鲜 + 三证齐全」这一支走，判别力由 A5 标定（缺证 ⇒ fail）
+  if [ "$1" = 1 ]; then printf 'ok\n'; return; fi
+  if [ "$2" = 1 ] && [ "$3" = 1 ] && [ "$4" = 1 ]; then printf 'warn\n'; return; fi
+  printf 'fail\n'
+}
+a3_missing() {  # $1=reachable $2=a4_ok $3=fanout ⇒ 降级缺哪几证（写进 FAIL 文案，一次诊断到位）
+  m=''
+  [ "$1" = 1 ] || m="$m 设备SSH不可达"
+  [ "$2" = 1 ] || m="$m A4红（重启过却无启动头）"
+  [ "$3" = 1 ] || m="$m fanout进程不在"
+  printf '%s\n' "${m# }"
+}
 uptime_wrap_ok() {  # $1 = 日志文件；最近一次 `serial open` 之后内核 uptime 回绕过（= 设备真重启过）
   # 为什么需要它（2026-12-07 第三十九轮）：A4 原来的形状是「自开流以来必须有启动头」，
   # 而开流可能发生在**设备没重启**的普通重连之后（实测 2026-12-06T19:28:11 那次）⇒ 门只能一直红，
@@ -99,20 +130,32 @@ if [ ! -e "$PORT" ]; then
 else
   if [ -f "$LOG" ] && [ -r "$LOG" ]; then
     sz=$(stat -c %s "$LOG" 2>/dev/null || echo 0)
-    if fresh_ok "$LOG"; then
-      ok "A3 日志新鲜（$LOG，${sz} B，mtime $(stat -c %y "$LOG" | cut -d. -f1)）"
-    else
-      bad "A3 日志不新鲜（$LOG，最后写入 $(stat -c %y "$LOG" 2>/dev/null | cut -d. -f1)；阈值 ${FRESH}s）"
+    # A4 三态先算：A3 的降级判据要用 A4 结果（boot_marker_ok/uptime_wrap_ok 都是纯函数，避免重复 awk）
+    if boot_marker_ok "$LOG"; then a4=ok
+    elif uptime_wrap_ok "$LOG"; then a4=red
+    else a4=skip; fi
+    fresh=0; fresh_ok "$LOG" && fresh=1
+    # 只在「不新鲜」（需要判是否降级）时才付 SSH / 进程探测的代价：新鲜 = 三态已定
+    reach=0; fan=0
+    if [ "$fresh" = 0 ]; then
+      device_reachable && reach=1
+      fanout_alive    && fan=1
     fi
-    if boot_marker_ok "$LOG"; then
-      ok "A4 最近一次开流之后采到过内核启动头（A4 口径：$LOG）"
-    elif uptime_wrap_ok "$LOG"; then
-      bad "A4 开流之后内核 uptime 回过绕（= 真重启过）却没有启动头 ⇒ 重连逻辑可能只在空转，重启证据会丢"
-    else
-      open_at=$(grep -a -oE '^===== serial open .*[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]+' "$LOG" | tail -1 |
-                grep -aoE '[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]+')
-      warnf "A4 自最近一次开流（${open_at:-未知}）以来 uptime 未回绕 = 设备这段时间没重启过 ⇒ 本条无从判断（诚实 SKIP，等下次重启）"
-    fi
+    # ★2026-12-12 r86：降级判据从「A4 绿」改为「A4 非红」——A4 绿结构性要求一次重启，
+    # 会让「设备已起、串口空闲、本轮未重启」的常态恒红；A4 red（回绕过却无启动头）仍是硬红。
+    a4ok=0;  [ "$a4" != red ] && a4ok=1
+    case $(a3_verdict "$fresh" "$reach" "$a4ok" "$fan") in
+      ok)   ok "A3 日志新鲜（$LOG，${sz} B，mtime $(stat -c %y "$LOG" | cut -d. -f1)）" ;;
+      warn) warnf "A3 日志 ${FRESH}s 内无写入，但通道证据齐全（设备 SSH 可达 + A4 非红（$a4）+ fanout 进程在）⇒ 设备空闲无 printk 与「真断」可区分，判 WARN；收尾前发一条探针即可刷新：$PROBE（T129）" ;;
+      *)    bad "A3 日志不新鲜（$LOG，最后写入 $(stat -c %y "$LOG" 2>/dev/null | cut -d. -f1)；阈值 ${FRESH}s）且降级条件不成立（缺：$(a3_missing "$reach" "$a4ok" "$fan")）⇒ 判红" ;;
+    esac
+    case "$a4" in
+      ok)  ok "A4 最近一次开流之后采到过内核启动头（A4 口径：$LOG）" ;;
+      red) bad "A4 开流之后内核 uptime 回过绕（= 真重启过）却没有启动头 ⇒ 重连逻辑可能只在空转，重启证据会丢" ;;
+      *)   open_at=$(grep -a -oE '^===== serial open .*[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]+' "$LOG" | tail -1 |
+                   grep -aoE '[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]+')
+           warnf "A4 自最近一次开流（${open_at:-未知}）以来 uptime 未回绕 = 设备这段时间没重启过 ⇒ 本条无从判断（诚实 SKIP，等下次重启）" ;;
+    esac
   else
     bad "A3/A4 日志缺失或不可读：$LOG（由 $FANOUT 写入，0644 给非 dialout 读，PITFALLS #359）"
   fi
@@ -175,3 +218,20 @@ if fresh_ok "$tmpd/good.log"; then
 else
   ok "A5 新鲜度判别力通过（2 h 前 = 不新鲜）"
 fi
+# T129：A3 可以降 warn 之后，必须证明「降级只有一个入口」。正例 = 三证齐全 + 不新鲜 ⇒ warn；
+# 负例 = 三证各缺一 ⇒ 仍 fail（否则「杀 fanout / 拔网线」会悄悄从红变黄，真断不再被报）。
+if [ "$(a3_verdict 1 0 0 0)" = ok ] && [ "$(a3_verdict 0 1 1 1)" = warn ]; then
+  ok "A5 A3 三态正例通过（新鲜 ⇒ ok；不新鲜 + 三证齐全 ⇒ warn）"
+else
+  bad "A5 A3 三态失败：正例判定漂了（新鲜/三证齐全没按口径出 ok/warn）"
+fi
+for c in "0 0 1 1:设备SSH不可达" "0 1 0 1:A4红（重启过却无启动头）" "0 1 1 0:fanout进程不在"; do
+  facts=${c%%:*}; label=${c#*:}
+  set -- $facts
+  got=$(a3_verdict "$1" "$2" "$3" "$4")
+  if [ "$got" = fail ]; then
+    ok "A5 A3 降级负例通过（$label ⇒ 仍 FAIL，不降 warn）"
+  else
+    bad "A5 A3 降级负例失败（$label 判成 $got）⇒ 真断会被当成设备空闲"
+  fi
+done

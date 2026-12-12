@@ -1,6 +1,6 @@
 # wcn7861-bt-v5-20261208 —— WCN7861 走 WCN7850 fallback（v4 + 两条机械修）
 
-状态：**备料完成，零外发**（`git send-email` 未跑；`send-approval.sh --request` 本目录也未调用）。
+状态：**备料完成，零外发**（`git send-email` 未跑；`scripts/send-gate.sh request` 本目录也未调用）。
 基线 = `../wcn7861-bt-v4-20261206/`（2026-12-07T05:22:22Z 已投，patchwork `15060414`）。
 单补丁、只改 `qcom,wcn7850-bt.yaml`，收件人与门禁形态同 v4。
 
@@ -34,7 +34,7 @@ commit message 同步改写（裸文件名 + 两条目理由；不点 `drivers/`
 
 - `./gate.sh <pristine 树>`：apply → `dt_binding_check`（按**诊断文本**判，#470/#471）→ reverse。
 - 判别力自检：`--selftest`（例子整行去掉 ⇒ required 红）、`--selftest-minitems`（例子只写 1 条 ⇒ minItems 红）。
-- `./SEND.sh --dry-run` 期望 **1 封 / 13 RCPT**。
+- `bash scripts/send-gate.sh send --series patches/upstream/wcn7861-bt-v5-20261208 --dry-run`（无参 `./SEND.sh` 同义）期望 **1 封 / 13 RCPT**。
 - 读数与原始输出见本目录 `GATES.md` 与 `reports/wcn7861-bt-v5-prep-20261208.md` §2。
 
 ## 已定（2026-12-09）
@@ -48,6 +48,8 @@ commit message 同步改写（裸文件名 + 两条目理由；不点 `drivers/`
 ## 未决 / 留给下发前
 
 1. **发送日未定**（人拍）：12-09..12-17 每天都有已排件撞键，详见报告 §5（建议 12-15 让位或 12-18）。
-2. 门 1 `send-approval`（人二次核对）+ 真发当日重跑 preflight（G8 按 UTC 日判，跨日必红）。
+2. 发前门链（唯一入口 `scripts/send-gate.sh --series patches/upstream/wcn7861-bt-v5-20261208`）：`check`
+   （含 G8 频门，按 UTC 日判，跨日必红）→ `request` → 用户二次核对 `approve` → `send --dry-run` → `send`。
+   旧入口 `send-approval` / `send-preflight` 已由 `send-gate.sh` 取代。
 3. `BASELINE.tsv` 的 tree_ref 留空 ⇒ preflight 需显式 `--base t86-7.4-rc5`（本地无 bluetooth-next 克隆）。
 4. 回信 `reply-luiz.txt` **与补丁分开按线程回**（`In-Reply-To` = Luiz 那封的 MID），不并入本 dry-run。

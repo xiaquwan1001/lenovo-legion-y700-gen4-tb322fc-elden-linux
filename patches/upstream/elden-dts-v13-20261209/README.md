@@ -12,7 +12,7 @@
 
 - **Subject 版本号**：`[PATCH 1/1]`（2026-12-09 用户裁定）。内容首次公开，`v13` 只作本地代次/目录名；SEND.sh 从 patch 头动态取 Subject。
 | `BASELINE.tsv` | pre-image 基线取证（`qcom@for-next`，pre-image blob `73f4452`） |
-| `SEND.sh` | 投递脚本（照 `../SEND-TEMPLATE.sh`，`send <patch>` 形态；不带参数或 `--dry-run` = 不发） |
+| `SEND.sh` | shim：`exec scripts/send-gate.sh send --series <本目录> "$@"`（无参 = dry-run，`--yes` = 真发；旧「照 `../SEND-TEMPLATE.sh` 的 `send <patch>` 形态」已由 send-gate.sh 取代） |
 | `SENT.md` | 发信后回填（MID 留空） |
 
 ## 2. 基线
@@ -58,13 +58,16 @@ Cc: robh@kernel.org,krzk+dt@kernel.org,conor+dt@kernel.org,devicetree@vger.kerne
 
 ## 5. 投递日（2026-12-21）五步 —— 本轮不执行
 
-1. `python3 scripts/send-rate.py --check --date 2026-12-21 --to "$TO" --cc "$Cc" --series elden-dts-v13-20261209` ⇒ rc=0；
-   再 `bash scripts/send-preflight.sh --series patches/upstream/elden-dts-v13-20261209 --base ca0eb21c2777 --send-sh $PWD/SEND.sh`
-   （receipt 必须 < 24 h ⇒ **发信当天重跑**，r68 的 receipt 到 12-21 必然过期）。
-2. `bash scripts/send-approval.sh --request --series patches/upstream/elden-dts-v13-20261209 --send-sh $PWD/SEND.sh`
-   ⇒ 申请单呈用户 ⇒ 用户 `--approve --by xuqianhui` ⇒ `--status` 必须 `approved` 且指纹一致。
-3. `bash SEND.sh --yes` ⇒ `Result: 250` × 1；**真 MID 只认 `--send` 的 stdout/`logs/sent-*.txt`**，不猜。
-4. `python3 scripts/send-rate.py --record --from-log logs/sent-<UTC>.txt --series elden-dts-v13-20261209`
-   （`SEND.sh` 已自动调；失败时下次 preflight G8 会回填）。
+1. **门链（唯一入口）**：`bash scripts/send-gate.sh check --series patches/upstream/elden-dts-v13-20261209 --base ca0eb21c2777`
+   ⇒ rc=0，receipt 落 `reports/artifacts/send-gate/<dir>-<ts>.txt`（**必须 < 24 h ⇒ 发信当天重跑**，r68 的 receipt 到 12-21 必然过期）；
+   当日频门已内建（`check`/`send` 自带；要把频门按投递日算可加 `--date 2026-12-21`，间隔层仍用真实 now）。
+2. `bash scripts/send-gate.sh request --series patches/upstream/elden-dts-v13-20261209` ⇒ 申请单呈用户
+   ⇒ 用户 `bash scripts/send-gate.sh approve --series patches/upstream/elden-dts-v13-20261209 --by xuqianhui`
+   ⇒ `bash scripts/send-gate.sh status --series …` 必须 `approved` 且指纹一致。
+3. `bash scripts/send-gate.sh send --series patches/upstream/elden-dts-v13-20261209` 预演（**无 `--yes` = dry-run**）⇒ 再加 `--yes` 真发
+   ⇒ `Result: 250` × 1；**真 MID 只认 `send` 的 stdout/`logs/sent-*.txt`**，不猜。
+4. 频门台账：`send` 已自动 `record`；失败时 `bash scripts/send-gate.sh record --series patches/upstream/elden-dts-v13-20261209`
+   （下次 `check` 的 G8 会回填）。旧入口 `send-preflight.sh` / `send-approval.sh` / `send-rate.py --check/--record`
+   已由 `send-gate.sh` 取代，仅留 wrapper。
 5. `python3 scripts/mailctl.py lore-search "<Subject 片段>"` 复核归档 ⇒ 回填本目录 `SENT.md`（MID/Result/
    patchwork/机器人回复）⇒ 报备 L0（`TASKS/UPSTREAM.md` §7 M3-DTS 行、`TASKS/NEXT.md` 指针）。

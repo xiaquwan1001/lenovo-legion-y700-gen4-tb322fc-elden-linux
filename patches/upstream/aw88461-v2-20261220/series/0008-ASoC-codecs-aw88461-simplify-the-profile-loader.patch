@@ -1,4 +1,4 @@
-From 7a622eb8ba2da0ab846c0bf8a346c59347bba4d3 Mon Sep 17 00:00:00 2001
+From 06822204ca33fd4c94ef5af0828b10eb5cb00190 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 11:00:34 +0800
 Subject: [PATCH v2 08/11] ASoC: codecs: aw88461: simplify the profile loader
@@ -24,10 +24,10 @@ any errors are the author's.
  1 file changed, 19 insertions(+), 50 deletions(-)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 7f2b96a08510..8a66fec02a1d 100644
+index 4d07bbb15cbf..8046dec1f470 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
-@@ -107,7 +107,7 @@ static int aw88461_apply_seq(struct aw88461 *amp)
+@@ -108,7 +108,7 @@ static int aw88461_apply_seq(struct aw88461 *amp)
  		address = get_unaligned_le16(amp->seq + i);
  		value = get_unaligned_le16(amp->seq + i + 2);
  		/* PID 2308 has no software VCALB register; ff is its sentinel. */
@@ -36,7 +36,7 @@ index 7f2b96a08510..8a66fec02a1d 100644
  			continue;
  		if (address == AW88461_SYSINTM)
  			value = 0xffff;
-@@ -350,12 +350,11 @@ static int aw88461_music_profile(struct aw_device *aw_dev, u32 hdr_version)
+@@ -351,12 +351,11 @@ static int aw88461_music_profile(struct aw_device *aw_dev, u32 hdr_version)
  static int aw88461_load_profile(struct aw88461 *amp)
  {
  	struct aw_device *aw_dev = &amp->aw_dev;
@@ -51,7 +51,7 @@ index 7f2b96a08510..8a66fec02a1d 100644
  	int idx, ret;
  
  	ret = device_property_read_string(aw_dev->dev, "firmware-name", &name);
-@@ -364,62 +363,32 @@ static int aw88461_load_profile(struct aw88461 *amp)
+@@ -365,62 +364,32 @@ static int aw88461_load_profile(struct aw88461 *amp)
  	ret = request_firmware(&fw, name, aw_dev->dev);
  	if (ret)
  		return ret;

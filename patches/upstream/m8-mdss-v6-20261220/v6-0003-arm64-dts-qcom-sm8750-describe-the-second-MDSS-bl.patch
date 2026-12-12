@@ -1,7 +1,7 @@
 From de4c78725cd224e2b91c9d1cdc88083a7618497e Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Mon, 2 Nov 2026 13:29:12 +0800
-Subject: [PATCH v6 3/3] arm64: dts: qcom: sm8750: describe the second MDSS
+Subject: [PATCH v7 3/3] arm64: dts: qcom: sm8750: describe the second MDSS
  block reset
 
 The SM8750 display clock controller provides two block resets for the

@@ -1,4 +1,4 @@
-From 225d68ea1e0b5780b27ca1bef4a44cff4be23126 Mon Sep 17 00:00:00 2001
+From 6f26bebfdabc0eff095042a32ff0cba09853c0be Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 11:00:47 +0800
 Subject: [PATCH v2 09/11] ASoC: codecs: aw88461: use dev_err_probe() in the
@@ -20,10 +20,10 @@ any errors are the author's.
  1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 8a66fec02a1d..ead241e96ea6 100644
+index 8046dec1f470..30356a0165f5 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
-@@ -584,24 +584,24 @@ static int aw88461_probe(struct i2c_client *client)
+@@ -585,24 +585,24 @@ static int aw88461_probe(struct i2c_client *client)
  	unsigned int id;
  	int ret;
  

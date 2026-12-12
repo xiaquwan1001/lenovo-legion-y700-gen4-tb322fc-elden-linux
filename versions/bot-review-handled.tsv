@@ -192,3 +192,39 @@ b53bf164e9b658b6	-	-	true-open（r72 triage）：i2c_device_shutdown() 仅在 dr
 ed3a8174ebb42c12	-	-	design-note（r72 triage）：bot 自述非 bug；aw86927_stop（v5:328-365）内已有早返回，末行直返风格自洽，checkpatch --strict 0 warning ⇒ 不改代码，v6 cover 一句说明	2026-12-10
 80e8485beb75fe75	-	-	true-open（r72 triage）：v5 新增 3 处多行注释把正文放 /* 行（v5:458-461、829-832、866-869），本文件既有做法是 /* 独占一行（base:2、base:206）⇒ 文件内不一致。v6 改：3 处改 /* 换行 + * 	2026-12-10
 aad130ca8f6309e8	-	-	fixed in v3: faulted flag removed; aw88461_recover() resets and replays ACF/I2S (r74 D10 judged, grep faulted=0 in v3+followup)	2026-12-10
+726fd928616e9709	-	-	true-open（r85 triage）：v2 0001-0011 无 hunk 触及 aw88461_music_profile() V1 分支（树 f8943fa8851:302-324）⇒ v2 需补判（改或证伪）	2026-12-12
+c7885314b068a667	-	-	fixed-in-v2（r85 triage）：0006:138 amp->volume = AW88461_MUTE_VOL - amp->profile_volume	2026-12-12
+3558d202f15bafd3	-	-	true-open（r85 triage）：v2 series/ 无 running hunk；start() 两个 poll_timeout 仍以 lockless aw88461_active() 退出	2026-12-12
+94a7a9fd54d5875a	-	-	true-open（r85 triage）：v2 只改 yaml+aw88461.c（cover 统计行），无 Kconfig hunk ⇒ imply 未加	2026-12-12
+4e018ca8d4f762a5	-	-	fixed-in-v2（r85 triage）：0005:39 devm_regulator_get_enable(dvdd)，缺 supply 给 dummy 不报 -ENODEV	2026-12-12
+36175f14e024e250	-	-	fixed-in-v2（r85 triage）：0005:39 devm_regulator_get_enable(dvdd)	2026-12-12
+c407dc294e82f466	-	-	fixed-in-v2（r85 triage）：0005:39 devm_regulator_get_enable(dvdd)	2026-12-12
+761ee96eaefbd524	-	-	fixed-in-v2（r85 triage）：0005:39 devm_regulator_get_enable(dvdd)	2026-12-12
+10a959f73f046d9c	-	-	fixed-in-v2（r85 triage）：0005:39 devm_regulator_get_enable(dvdd)	2026-12-12
+093ddc8f8923f7dc	-	-	fixed-in-v2（r85 triage）：0005:39 devm_regulator_get_enable(dvdd)	2026-12-12
+10e24240f3e51195	-	-	fixed-in-v2（r85 triage）：0005:39 devm_regulator_get_enable(dvdd)	2026-12-12
+00835cc4d3182d6c	-	-	fixed-in-v2（r85 triage）：0002 删全部 I2SEN 动作（cover: the driver no longer writes it）	2026-12-12
+04edf63c2c011e50	-	-	fixed-in-v2（r85 triage）：0003:72 shutdown 无 RSTN 走 stop() 全序列	2026-12-12
+5beba0212bc04c4e	-	-	fixed-in-v2（r85 triage）：0003:72 shutdown 无 RSTN 走 stop()	2026-12-12
+71870599961db34b	-	-	fixed-in-v2（r85 triage）：0003:72 shutdown 无 RSTN 走 stop() 不断功放	2026-12-12
+8fa43e8840870825	-	-	fixed-in-v2（r85 triage）：0003:72 stop() 经 aw88461_down() 落 powered=false，不再 stale	2026-12-12
+a84471dde07123d9	-	-	fixed-in-v2（r85 triage）：0002:38/63 删 AW88461_I2SEN 定义与唯一写入点	2026-12-12
+ae0d31cce0e1438e	-	-	fixed-in-v2（r85 triage）：0003:60/72 devm_gpiod_get_optional + 无 RSTN 走 stop()	2026-12-12
+ecc029b1db574b2f	-	-	fixed-in-v2（r85 triage）：0003:60/72 无 RSTN 走 aw88461_stop()	2026-12-12
+845b7bfa5ee40103	-	-	fixed-in-v2（r85 triage）：v2 不动 Kconfig（cover: The FW_LOADER change is gone）⇒ select FW_LOADER 保留	2026-12-12
+28d3d09862ec5252	-	-	fixed-in-v2（r85 triage）：0002:38/63 删 AW88461_I2SEN 定义与唯一写入点	2026-12-12
+8594e999b7458c24	-	-	fixed-in-v2（r85 triage）：0001:14 Fixes: 2f1e8c7f7cd3（binding）	2026-12-12
+a1c17cc6cc4cd474	-	-	true-open（r85 triage）：0006 无 ^Fixes:（grep=0）而它改已入树音量控件 ⇒ 按 PLAN.md §3-4 仍需判后补	2026-12-12
+c96a9cbf9fc2aa26	-	-	fixed-in-v2（r85 triage）：0002/0003/0004 各带 Fixes: e316e097ee60	2026-12-12
+cbc04d1ed34820a1	-	-	fixed-in-v2（r85 triage）：落点随 followup 撤回，0007 enum aw88461_delay_us 取代；树内无 TXEN 延迟宏	2026-12-12
+2262f90e1d30ec2e	-	-	fixed-in-v2（r85 triage）：v12-0002:384-385 按 SYS_EN 播种 chip->enabled；同 hunk 已有台账行 e96bd28045553020	2026-12-12
+c8452071bb9be615	-	-	fixed-in-v2（r85 triage）：v12-0002:291 devm_regulator_get_enable_optional(dev,vsys)，reset 释放前调 control supply	2026-12-12
+8bf1414f6c0cff8f	-	-	fixed-in-v2（r85 triage）：v12-0002:198-208 先 regmap_write 成功再提交 chip->enabled	2026-12-12
+571f968ae7353f00	-	-	fixed-in-v2（r85 triage）：v12-0002:160-176 enable() 整写 0x0e 且只带消费者位	2026-12-12
+e07a23f8164e13bd	-	-	fixed-in-v2（r85 triage）：v11/v12 只含 binding+driver，骨架板 DTS 已拆进 elden-dts（台账 17fc56f3/f54b16f 已记）；elden-dts 面未复验	2026-12-12
+b054414e0b6b4846	-	-	dup-of 85e4f65ca7c766d0（r85 triage）：同系列 191792 线程已登记，解 QP 后全文逐字相同（ratio 1.0），仅 bot_mid 不同	2026-12-12
+78bd02d0207d48d3	-	-	dup-of ca1f8a81a279f37f（r85 triage）：191792 线程已登记，解 QP 后全文逐字相同（ratio 1.0）	2026-12-12
+90156b3e61d89bcf	-	-	dup-of 17fc56f36366ec51（r85 triage）：同结论已登记（12-06 系列已拆开），措辞不同（ratio 0.74）	2026-12-12
+c320e94c7df98ce3	-	-	true-open（r85 triage）：落点已迁 elden-dts，但现树板 DTS wl2868c 无 vsys/vin7-supply（grep=0）⇒ 未消	2026-12-12
+01c9f609f93e283e	-	-	true-open（r85 triage）：现树 sm8750.dtsi 仅 cci1（:3396）无 cci2 ⇒ omission 未消，落点在 SoC dtsi/elden-dts 面	2026-12-12
+68d8fceb756c2219	-	-	true-open（r85 triage）：落点已迁出本系列，CCI sleep pinctrl 是否仍 mux 到 gpio 未复验（bot 无详情段）	2026-12-12

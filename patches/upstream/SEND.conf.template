@@ -1,0 +1,24 @@
+# SEND.conf 模板 —— 新系列投递规格（2026-12-12 起唯一入口 = scripts/send-gate.sh）
+#
+# 用法：cp patches/upstream/SEND.conf.template patches/upstream/<系列>/SEND.conf
+#      再按本系列填 @@…@@ 占位符（漏填会在 check 一关红，不会静默真发）。
+# 本文件只写 KEY=value（可带 # 注释），不写可执行逻辑：gate 直接 source 它。
+#
+# 必需键：SERIES_NAME / TO / CC
+# 可选键：FROM（真实 From 头；不写 = git send-email 的默认身份）
+#         PATCH_GLOB（相对系列目录的 glob；不写 = 先根目录 *.patch，为空才回退 series/*.patch）
+#
+# SERIES_NAME = 频率门族名（versions/send-log.tsv 里 family: 键的来源）。口径：
+#   · 一般 = 系列目录 basename（send-rate 会剥尾日期与 -vN 再归族）
+#   · 若本系列必须落在**已有**的别的族上（重投取代某批、续版接旧线程…），写那条族的系列名并在本文件注明理由。
+#     反例：aw88461 v2 的目录名会归到 family:aw88461（11-30/12-01 两版），必须写成
+#     aw88461-followup-v2-<日期> 才落到 family:aw88461-followup。
+SERIES_NAME=@@SERIES_NAME@@
+# 收件面：逐字抄自 dry-run 通过的旧 SEND.sh 或实际发送记录（不要自行另猜 maintainer）。
+# 改这里 ⇒ 审批指纹 stale ⇒ 必须重跑 check + request/approve，旧批准作废。
+TO="@@TO@@"
+CC="@@CC@@"
+# FROM 可选：
+#FROM="@@FROM@@"
+# PATCH_GLOB 可选（示例：根目录 `v7-000[0-9]-*.patch`；件在子目录时 `series/0*.patch`）：
+#PATCH_GLOB="@@PATCH_GLOB@@"

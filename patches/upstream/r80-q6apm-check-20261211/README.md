@@ -2,7 +2,7 @@
 
 > 2026-12-11 第八十轮 lane A 的备料件（子代理两次断线，**本 directory 由 L0 亲自补做**；判定与查重沿用 lane A 的
 > `out/kernel-converge-r80/upstream-candidates.tsv` 与 `reports/kernel-priv-converge-r80-20261211.md` §2.1）。
-> **未外发**：无 SENT.md；实发前必须 `send-approval --request/--approve` + `send-preflight` 全绿。
+> **未外发**：无 SENT.md；实发前必须过唯一入口 `scripts/send-gate.sh`（`--series patches/upstream/r80-q6apm-check-20261211`：`check` → `request` → `approve` → `send --dry-run` → `send`，含 G1–G8 与频门/风格门）。
 
 ## 0 一件一句话
 
@@ -66,7 +66,7 @@ trailer 检查（`awk '/^---$/{exit}{print}' 0001-*.patch | grep -c '^Signed-off
 1. **未上机**：设备本轮不可用（禁 ssh/adb/fastboot）。行为面影响 = 失败路径多一次回滚 + `is_adsp_ready` 更严；
    `lts-74` 上的等价代码已在 vk205 冷启验证（音频卡注册 + `pw-play` rc=0，`reports/s2-74-device-20261211.md`），
    但**不是这一枚补丁**的独立上机证据。
-2. **未发**：无 SENT.md；投递要过 `send-approval` + `send-preflight`（G1–G8，含频门与风格门）且当日独占。
+2. **未发**：无 SENT.md；投递要过唯一入口 `scripts/send-gate.sh`（`--series patches/upstream/r80-q6apm-check-20261211`：`check` → `request` → `approve` → `status` → `send --dry-run` → `send`；G1–G8，含频门与风格门）且当日独占。旧入口 `send-preflight.sh` / `send-approval.sh` 已由 `send-gate.sh` 取代。
 3. **未拆系列**：单枚独立成件；若维护者要求与 `q6apm-dai` 面合并再议（不预设）。
 
 ## 6 退役条件

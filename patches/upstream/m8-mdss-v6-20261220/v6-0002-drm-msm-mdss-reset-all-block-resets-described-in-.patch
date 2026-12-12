@@ -1,7 +1,7 @@
 From df8ad664490bc07ba15429a83c1fa306b3e74e82 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Mon, 2 Nov 2026 13:29:11 +0800
-Subject: [PATCH v6 2/3] drm/msm/mdss: reset all block resets described in DT
+Subject: [PATCH v7 2/3] drm/msm/mdss: reset all block resets described in DT
 
 msm_mdss_reset() acquires only the first reset listed in the MDSS
 device node.  Platforms can describe more than one MDSS block reset: on

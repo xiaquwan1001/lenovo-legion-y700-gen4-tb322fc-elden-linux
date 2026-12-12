@@ -1,0 +1,73 @@
+# send-gate receipt — scripts/send/gate.sh check（唯一入口；契约 .pi/plans/2026-12-12-send-gate-unify/PLAN.md §1）
+# 判据 = 末尾 `PREFLIGHT_OK <SERIES_NAME> <receipt> <UTC>` + 全文无 VERDICT: FAIL + date_utc < 24 h
+series: wcn7861-bt-v5-20261208
+series_name: wcn7861-bt-v5-20261208
+series_dir: patches/upstream/wcn7861-bt-v5-20261208
+date_utc: 20261212T061235Z
+fingerprint: 209a5e4bdf77509309d2c29f4a02365d56eca3bce39f870a881f3344854f84bd
+patch_count: 1
+  0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+send_conf: patches/upstream/wcn7861-bt-v5-20261208/SEND.conf
+preflight_cmd: bash /home/xuqianhui/y700-elden/scripts/send/preflight.sh --series /home/xuqianhui/y700-elden/patches/upstream/wcn7861-bt-v5-20261208 --no-rcpt --base t86-7.4-rc5
+preflight_rc: 0
+rate_cmd: python3 /home/xuqianhui/y700-elden/scripts/send/rate.py --check --to <SEND.conf TO> --cc <SEND.conf CC> --series wcn7861-bt-v5-20261208 --date 2026-12-15
+rate_rc: 0
+
+---- preflight 输出（PREFLIGHT_* 行已剔除：本文件只认末尾那一行 verdict）----
+# send-preflight receipt
+series: wcn7861-bt-v5-20261208
+date_utc: 20261212T061242Z
+baseline_tag: t86-7.4-rc5
+tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-t86-7.4-rc5
+patches: 1
+  0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+
+--G1 mode: single
+===== 0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-t86-7.4-rc5 apply --check /home/xuqianhui/y700-elden/patches/upstream/wcn7861-bt-v5-20261208/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+[ok]   G1 applies clean on t86-7.4-rc5
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/patches/upstream/wcn7861-bt-v5-20261208/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-t86-7.4-rc5
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-t86-7.4-rc5/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/patches/upstream/wcn7861-bt-v5-20261208/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/patches/upstream/wcn7861-bt-v5-20261208/0001-dt-bindings-bluetooth-qcom-wcn7850-bt-add-WCN7861-fallback.patch
+[ok]   G5 msg-style 绿
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight /home/xuqianhui/y700-elden/patches/upstream/wcn7861-bt-v5-20261208
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G8 send-rate（每域/列表/系列族 每天 ≤1；目标列表 7 天 ≤2；同族间隔 ≥2 天）=====
+$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+       backfill: 新事件 4，跳过 6，台账 /home/xuqianhui/y700-elden/versions/send-log.tsv（dry-run，--write 才落盘）
+         + 2026-12-08T00:39:32Z  aw86927-v5-prep-20261207  keys=163.com,devicetree@vger.kernel.org,family:aw86927,gmail.com,kernel.org,linux-input@vger.kernel.org,linux-kernel@vger.kernel.org,oss.qualcomm.com  n_msg=7
+         + 2026-12-11T03:58:26Z  aw88461-followup-20261210  keys=devicetree@vger.kernel.org,family:aw88461-followup,gmail.com,kernel.org,linux-kernel@vger.kernel.org,linux-sound@vger.kernel.org,perex.cz,suse.com  n_msg=11
+$ python3 scripts/send-rate.py --check --from-send-sh 
+       send-rate: 没有收件人可判（给 --to/--cc 或 --from-send-sh）
+[warn] G8 rc=2（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 6f5786d3cc0593ac998d8cd14df311d875e409b3181f5b7aa192031ad12e7955
+receipt: /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/wcn7861-bt-v5-20261208-20261212T061242Z.txt
+
+---- send-rate ----
+send-rate: 判定日 2026-12-15（UTC）· 类别 series · 上限 1 次/天 · 收件人 12 个 · 键 9 个
+           节奏层：7 天内同一目标列表 ≤2 次（广播列表不计）；同系列族两版间隔 ≥2 天
+  devicetree@vger.kernel.org                 clear          
+  family:wcn7861-bt                          clear          
+  gmail.com                                  clear          
+  holtmann.org                               clear          
+  kernel.org                                 clear          
+  linux-arm-msm@vger.kernel.org              clear          
+  linux-bluetooth@vger.kernel.org            窗口 1/2         2026-12-07T05:22:22Z(wcn7861-bt-v4-20261206)
+  linux-kernel@vger.kernel.org               clear          
+  quicinc.com                                clear          
+
+---- verdict ----
+VERDICT: OK（preflight + 频率门全绿 ⇒ 可进入 request/approve → send）
+PREFLIGHT_OK wcn7861-bt-v5-20261208 /home/xuqianhui/y700-elden/reports/artifacts/send-gate/wcn7861-bt-v5-20261208-20261212T061235Z.txt 20261212T061235Z

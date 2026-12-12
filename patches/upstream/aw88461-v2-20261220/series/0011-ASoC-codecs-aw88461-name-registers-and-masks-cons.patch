@@ -1,4 +1,4 @@
-From 92c3bd9683aa85ac52afbbed562cf4d25cf18f75 Mon Sep 17 00:00:00 2001
+From 58c06e33428e61e5c6ea3901bafe2bbcbc2b4f72 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 11:44:25 +0800
 Subject: [PATCH v2 11/11] ASoC: codecs: aw88461: name registers and masks
@@ -20,7 +20,7 @@ any errors are the author's.
  1 file changed, 75 insertions(+), 73 deletions(-)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 0ab82d29020e..ec271dbdb5e6 100644
+index e7776f361436..3beb96e344b7 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
 @@ -22,35 +22,36 @@
@@ -83,7 +83,7 @@ index 0ab82d29020e..ec271dbdb5e6 100644
  
  enum aw88461_delay_us {
  	AW88461_100_US		= 100,
-@@ -99,7 +100,7 @@ static int aw88461_apply_seq(struct aw88461 *amp)
+@@ -100,7 +101,7 @@ static int aw88461_apply_seq(struct aw88461 *amp)
  	unsigned int i, address, value;
  	int ret;
  
@@ -92,7 +92,7 @@ index 0ab82d29020e..ec271dbdb5e6 100644
  	if (ret)
  		return ret;
  	usleep_range(AW88461_1000_US, AW88461_1000_US + 200);
-@@ -109,17 +110,17 @@ static int aw88461_apply_seq(struct aw88461 *amp)
+@@ -110,17 +111,17 @@ static int aw88461_apply_seq(struct aw88461 *amp)
  		/* PID 2308 has no software VCALB register; ff is its sentinel. */
  		if (address == 0xff && !value)
  			continue;
@@ -119,7 +119,7 @@ index 0ab82d29020e..ec271dbdb5e6 100644
  		}
  		ret = regmap_write(map, address, value);
  		if (ret)
-@@ -145,19 +146,19 @@ static int aw88461_down(struct aw88461 *amp, int error)
+@@ -146,19 +147,19 @@ static int aw88461_down(struct aw88461 *amp, int error)
  	struct regmap *map = amp->aw_dev.regmap;
  
  	amp->powered = false;
@@ -147,7 +147,7 @@ index 0ab82d29020e..ec271dbdb5e6 100644
  		dev_err(amp->aw_dev.dev, "failed to power down the amplifier\n");
  	return error;
  }
-@@ -181,15 +182,15 @@ static int aw88461_recover(struct aw88461 *amp, unsigned int status)
+@@ -182,15 +183,15 @@ static int aw88461_recover(struct aw88461 *amp, unsigned int status)
  	if (aw88461_apply_seq(amp))
  		return -EIO;
  	if (amp->i2sctrl1)
@@ -166,7 +166,7 @@ index 0ab82d29020e..ec271dbdb5e6 100644
  				  min(attenuation, (unsigned int)AW88461_MUTE_VOL));
  }
  
-@@ -218,25 +219,26 @@ static int aw88461_stop(struct aw88461 *amp)
+@@ -219,25 +220,26 @@ static int aw88461_stop(struct aw88461 *amp)
  	if (!amp->powered)
  		return 0;
  	amp->powered = false;
@@ -185,7 +185,7 @@ index 0ab82d29020e..ec271dbdb5e6 100644
 +				 AW88461_HMUTE_MASK, AW88461_HMUTE_MASK);
  	if (ret)
  		goto down;
- 	usleep_range(AW88461_5000_US, AW88461_5000_US + 500);
+ 	usleep_range(AW88461_10000_US, AW88461_10000_US + 500);
 -	ret = regmap_update_bits(map, AW88461_SYSCTRL, AW88461_TXEN, 0);
 +	ret = regmap_update_bits(map, AW88461_SYSCTRL_REG, AW88461_TXEN_MASK, 0);
  	if (ret)
@@ -200,7 +200,7 @@ index 0ab82d29020e..ec271dbdb5e6 100644
  	if (ret)
  		goto down;
  	return 0;
-@@ -257,14 +259,14 @@ static int aw88461_start(struct aw88461 *amp)
+@@ -258,14 +260,14 @@ static int aw88461_start(struct aw88461 *amp)
  
  	if (amp->powered || !aw88461_active(amp))
  		return 0;
@@ -217,9 +217,9 @@ index 0ab82d29020e..ec271dbdb5e6 100644
 +				       (status & AW88461_PLL_LOCK_MASK) == AW88461_PLL_LOCK_MASK ||
 +				       (status & AW88461_FAULTS_MASK) ||
  				       !aw88461_active(amp),
- 				       AW88461_2000_US, AW88461_20000_US);
+ 				       AW88461_2000_US, AW88461_100000_US);
  	if (ret) {
-@@ -277,23 +279,23 @@ static int aw88461_start(struct aw88461 *amp)
+@@ -278,23 +280,23 @@ static int aw88461_start(struct aw88461 *amp)
  	 */
  	if (!aw88461_active(amp))
  		return aw88461_stop(amp);
@@ -252,7 +252,7 @@ index 0ab82d29020e..ec271dbdb5e6 100644
  				       !aw88461_active(amp),
  				       AW88461_2000_US, AW88461_20000_US);
  	if (ret) {
-@@ -302,16 +304,16 @@ static int aw88461_start(struct aw88461 *amp)
+@@ -303,16 +305,16 @@ static int aw88461_start(struct aw88461 *amp)
  	}
  	if (!aw88461_active(amp))
  		return aw88461_stop(amp);
@@ -273,7 +273,7 @@ index 0ab82d29020e..ec271dbdb5e6 100644
  	if (ret)
  		goto down;
  	ret = aw88461_fade(amp, AW88461_MUTE_VOL,
-@@ -419,11 +421,11 @@ static int aw88461_hw_params(struct snd_pcm_substream *substream,
+@@ -420,11 +422,11 @@ static int aw88461_hw_params(struct snd_pcm_substream *substream,
  		return -EINVAL;
  	}
  	frame = params_physical_width(params) == 16 ? 0 : 2;
@@ -289,7 +289,7 @@ index 0ab82d29020e..ec271dbdb5e6 100644
  				 AW88461_I2SCTRL1_MASK, val);
  	if (ret)
  		return aw88461_down(amp, ret);
-@@ -620,7 +622,7 @@ static int aw88461_probe(struct i2c_client *client)
+@@ -621,7 +623,7 @@ static int aw88461_probe(struct i2c_client *client)
  	usleep_range(AW88461_1000_US, AW88461_1000_US + 200);
  	gpiod_set_value_cansleep(amp->reset, 0);
  	usleep_range(AW88461_2000_US, AW88461_2000_US + 500);

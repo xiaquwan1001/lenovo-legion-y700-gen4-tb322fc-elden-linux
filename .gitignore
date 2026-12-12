@@ -31,6 +31,7 @@
 !/tools/apk-install/
 !/tools/ime-text-input-capture.sh
 !/tools/ime-bind-version-probe.py
+!/tools/cursor-capture.c
 /tools/gunyah-modules/*/*.dtb
 /tools/gunyah-modules/*/*.bin
 /tools/gunyah-modules/*/vmmtest
