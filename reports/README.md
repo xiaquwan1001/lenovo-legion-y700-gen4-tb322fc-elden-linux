@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1471
+- 报告总数：1472
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -223,6 +223,7 @@
 | `capbatch` | 1 | `capbatch-vk194-20261127.md` |
 | `cell` | 1 | `cell-net-deploy-gate-20261203.md` |
 | `charge` | 1 | `charge-threshold-ineffective-20261202.md` |
+| `cleanup` | 1 | `cleanup-20261212.md` |
 | `closeout` | 1 | `closeout-q29-backlight-camera-20261023.md` |
 | `comms` | 1 | `comms-track-20261129.md` |
 | `consolidation` | 1 | `consolidation-20261014.md` |
@@ -2333,6 +2334,10 @@
 ## `charge`（1）
 
 - `charge-threshold-ineffective-20261202.md` — Research: `charge_control_end_threshold=80` 不生效（设备仍到 100% / Full / ~1 A）
+
+## `cleanup`（1）
+
+- `cleanup-20261212.md` — 体积清理 —— `/tmp` 第一遍（2026-12-12 09:5x CST）
 
 ## `closeout`（1）
 

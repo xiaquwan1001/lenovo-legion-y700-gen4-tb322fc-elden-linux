@@ -35,6 +35,7 @@
 > **📚 第六十七轮（2026-12-09，4 lane）指针**（过程 = `TASKS/sessions/2026-12-09-第六十七轮.md`，一页读数 = `reports/round-67-summary-20261209.md`）：
 > ath12k 降级判据修复与零写盘上机读数看 `reports/ath12k-vht-ab-r67-20261209.md`；B19 频门未发与改期依据看 `reports/comm-lane-r67-20261209.md`、收信分诊与 bot-review 读数看 `reports/d10-monitor-r67-20261209.md`。
 > `/tmp` 第三轮回收的删留判据看 `reports/tmp-cleanup-l-20261209.md`；本轮机检漂移清单（D1–D17）与 docs-health 读数看 `reports/hygiene-r67-20261209.md`。
+> `/tmp` 第四轮回收（12-12，释放 27.05 GiB）的删除规则、保留清单与「需重建的默认缓存」看 `reports/cleanup-20261212.md`。
 > **📚 第六十八轮（2026-12-09，3 lane，零实发）指针**（过程 = `TASKS/sessions/2026-12-09-第六十八轮.md`，一页读数 = `reports/round-68-summary-20261209.md`）：
 > 外发就绪（B14 五门 + 申请单 pending）看 `reports/outbound-r68-lanea-20261209.md`、收信分诊看 `reports/d10-monitor-r68-20261209.md`；
 > ath12k-rescan 饥饿修复（+248.97 s → +9.3 s）看 `reports/ath12k-rescan-r68-20261209.md`（新 `PITFALLS #878`）；B21 v13 投递件与五门看 `reports/elden-dts-v13-send-r68-20261209.md`（`Subject` 版本号待裁）。
