@@ -23,6 +23,9 @@
 > **★ G2 阻断级新发现（已立项 T130，用户裁定走 Rust binder）：上游 7.4 已删 C binder**（`drivers/android/Kconfig` 只剩 `ANDROID_BINDER_IPC_RUST`）⇒ 在役 vk205 没有任何 binder（`~/elden-cache/wt/lts-74/.config` 里 `^CONFIG_ANDROID` 命中 0；设备 `binderfs unavailable`、droidloom cell 根本起不来）。R1 工具链（`make rustavailable` rc=0）与 R2 配置（`patches/config-s2-rust-binder-20261212.fragment` 3/3 + 负例）已绿，**R1/R2/R3/R4 全绿（真机 `/dev/binderfs` 五节点 + droidloom cell ready）**=`reports/t130-rust-binder-r4-20261212.md`、`reports/droidloom-cellnet-r86-20261212.md`、`TASKS/next/T130.md` ·
 > bot-review 未处理 36→0（离线+在线同读数）=`reports/bot-review-triage-r85-20261212.md` 附录。
 
+> **📚 第八十七轮（2026-12-12，三 lane：G2 功能面回归 / ATL OpenXR 桩 fail-fast / cell-net 超时加固，零外发）指针**（派单 = `.pi/plans/2026-12-12-r87/`）：
+> G2 功能面回归（Rust binder 在役下 274 条 framework 服务、`am start -W` 143 ms + focus 命中、输入/图形/音频在位；**DRM 降级为「只有 ClearKey HAL、framework `media.drm` 缺席」、相机 0、传感器 0、GApps 未装 ⇒ PI 未验**）=`reports/g2-func-r87-20261212.md`。
+
 > **📚 非上游改动 → 上游替代清单（2026-12-11，只读盘点）**：逐条判「能换上游 / 在飞 / 必须留」，含三条可立即消掉的本地件（a830 chip id + Mesa divert、rpmhpd 死代码）与风险排序，见 `reports/upstream-replacement-inventory-20261211.md`。
 > **📚 分叉收敛第一批（2026-12-11，含两次设备侧事故的完整记录）**：q6apm GPR dest-domain 回移、rpmhpd 删死码、a830 回 5000 + Mesa 回发行版；设备已跑 vk201（`g029229cf2016`）并进 boot_b，见 `reports/divergence-convergence-20261211.md`。
 

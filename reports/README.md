@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1493
+- 报告总数：1494
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -158,6 +158,7 @@
 | `f2fs` | 2 | `f2fs-host-bench-20261025.md` |
 | `fastrpc` | 2 | `fastrpc-nonsecure-evidence-20261113.md` |
 | `firefox` | 2 | `firefox-touch-injection-r74-20261210.md` |
+| `g2` | 2 | `g2-func-r87-20261212.md` |
 | `gtk4` | 2 | `gtk4-row-activation-automation-20261130.md` |
 | `h20` | 2 | `h20-phosh-1165-draft-r52-20261208.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
@@ -260,7 +261,6 @@
 | `g` | 1 | `g-e3a-gtk3-text-input-upstream-20261208.md` |
 | `g0` | 1 | `g0-fstype-zero-write-20261025.md` |
 | `g138` | 1 | `g138-breakpoint-attribution-20261208.md` |
-| `g2` | 1 | `g2-open-items-20261212.md` |
 | `greetd` | 1 | `greetd-stop-verify-20261031.md` |
 | `h14` | 1 | `h14-reboot-persist-r59-20261208.md` |
 | `h15` | 1 | `h15-phosh-rotation-mr-scope-20261207.md` |
@@ -2058,6 +2058,11 @@
 - `firefox-touch-injection-r74-20261210.md` — Firefox「触摸完全无响应」查清：是本脚本坐标映射漏了镜像，不是 Firefox 的问题（r74，2026-12-10）
 - `firefox-crash-20261125.md` — 「Firefox 刚刚崩溃」取证：**不是 Firefox 的 bug，是合成器/会话先死了**（2026-11-25）
 
+## `g2`（2）
+
+- `g2-func-r87-20261212.md` — G2 功能面回归 · Rust binder 在役（第八十七轮 lane G，2026-12-12，设备只读）
+- `g2-open-items-20261212.md` — G2（Android 容器，主路线 droidloom）未结项盘点 · 2026-12-12
+
 ## `gtk4`（2）
 
 - `gtk4-row-activation-automation-20261130.md` — GTK4 列表行激活自动化：指针点击与键盘导航都能过，`uinput-touch` 与 `ydotool click` 不能
@@ -2503,10 +2508,6 @@
 ## `g138`（1）
 
 - `g138-breakpoint-attribution-20261208.md` — G1-38 断点归属判定（2026-12-08，范式迁移 §5-B-2 裁决执行）
-
-## `g2`（1）
-
-- `g2-open-items-20261212.md` — G2（Android 容器，主路线 droidloom）未结项盘点 · 2026-12-12
 
 ## `greetd`（1）
 
