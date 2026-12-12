@@ -1,6 +1,7 @@
-# aw88461 v2 —— 可发件（cover + 11 枚；**未投递**，等上机一段）
+# aw88461 v2 —— 可发件（cover + 11 枚；**未投递**，等 2026-12-20 的当日三闸）
 
-> 状态（2026-12-12 09:xx CST）：**系列已成件、11 门里 10 门已跑绿，剩 1 门 = 上机播放回归**（`SEND.sh` 见 `TODO(` 会拒发）。
+> 状态（2026-12-12 09:20 CST）：**系列已成件，12 门全绿（含上机播放回归），`SEND.sh` dry-run rc=0**；
+> 剩余 = 发当日三道外门 + 日期（≥2026-12-20）。
 > 来源：2026-12-11T03:58Z 那批 follow-up（cover + 10）被 Marco 评审要求整改 ⇒ 用户 2026-12-12 裁「允许并入」
 > ⇒ 单枚 follow-up 作废，v2 一次性重投。判据见 `reports/aw88461-marco-review-r82-20261212.md` 与 `PLAN.md`。
 
@@ -40,8 +41,8 @@
 | G7 AI 披露 | 披露行号 > 首个 `---` | 12/12 ✓ |
 | G8 ASCII | `LC_ALL=C grep -P '[^\x00-\x7F]'` | 12/12 纯 ASCII |
 | G9 mailinfo | `git mailinfo` 逐封 | 12/12 OK |
-| G10 SEND.sh dry-run | `bash SEND.sh`（无 `--yes`） | 静态面全过、**在 `TODO(` 门 exit 1**（正确：上机段未写） |
-| G11 上机播放回归 | 见 §4 | **未做** ← 唯一阻塞 |
+| G10 SEND.sh dry-run | `bash SEND.sh`（无 `--yes`） | **rc=0**（12 封编号/SoB/披露/ASCII/mailinfo/收件面/无线程头全过 + `git send-email --dry-run` 通过，日志 `logs/dry-run-20261212-091801.txt`） |
+| G11 上机播放回归 | 见 `BOARD-TEST.md`（同源树 + 同 `.config`，`fastboot boot` 零写盘） | **PASS（2026-12-12）**：两颗功放 probe 成功，`supply dvdd not found, using dummy regulator`（= 0005 要的行为）；`hw:0,0` 连播两次 rc=0；播放中 `9-0034` 读到 `SYSST=0x0311` / `SYSCTRL=0x7240`，结束后回 `0x0100` / `0xd343`；dmesg 无 start/PLL-lock/fault |
 | G0 只备料 | `--request` / `SEND.sh --yes` / push | **均未跑** ✓ |
 
 G1 附注：`Fixes:` 的两个 SHA 已在**非 shallow 上游**核过（S3）：
@@ -66,7 +67,6 @@ G5 附注：本轮把 `scripts/msg-style-check.py` 的「行长 ≤75」判据�
 1. **上机**：本机跑一遍 v2（内核里换上这 11 枚）→ 播放冷/热路径各一次 → 记 `rc`、dmesg 有无
    `start failure`/`PLL lock failed`、以及 §cover 承诺的「在哪台硬件上测了什么」一段。
    有 RSTN 的板本机有；**无 RSTN 的板本机没有 ⇒ cover 里显式写「需上机」**，不得声称已验证。
-2. 把 cover 的 `TODO(board)` 换成真读数（`SEND.sh` 见到 `TODO(` 会拒发，这是有意的）。
 3. 三道外门：`send-rate` 当日 → `send-approval.sh --request`（用户批）→ `send-preflight.sh`
    （`--tree` = `f8943fa8851c` 的干净 worktree、`--base f8943fa8851c`、`--send-sh ./SEND.sh`）。
 4. 发完：`SENT.md` + lore/patchwork 回读 + `send-rate.py --record`。

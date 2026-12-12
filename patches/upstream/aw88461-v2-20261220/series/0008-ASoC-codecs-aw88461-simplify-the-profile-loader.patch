@@ -1,4 +1,4 @@
-From 129dd2a7d11704f6476afe2c726cf44302665e4c Mon Sep 17 00:00:00 2001
+From 7a622eb8ba2da0ab846c0bf8a346c59347bba4d3 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 11:00:34 +0800
 Subject: [PATCH v2 08/11] ASoC: codecs: aw88461: simplify the profile loader
@@ -13,6 +13,12 @@ still must encode unused registers as 0xff with a zero value; a non-zero
 sentinel is no longer dropped silently but fails the register write.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
 ---
  sound/soc/codecs/aw88461.c | 69 +++++++++++---------------------------
  1 file changed, 19 insertions(+), 50 deletions(-)

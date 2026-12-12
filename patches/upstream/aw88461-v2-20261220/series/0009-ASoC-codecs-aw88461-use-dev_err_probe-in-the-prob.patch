@@ -1,4 +1,4 @@
-From 8eb0bbe349c2f12444154a5b30d0876ab1f43c48 Mon Sep 17 00:00:00 2001
+From 225d68ea1e0b5780b27ca1bef4a44cff4be23126 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 11:00:47 +0800
 Subject: [PATCH v2 09/11] ASoC: codecs: aw88461: use dev_err_probe() in the
@@ -9,6 +9,12 @@ property is a probe error rather than something to tolerate silently, and
 the regmap and channel failures now say what went wrong.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
 ---
  sound/soc/codecs/aw88461.c | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)

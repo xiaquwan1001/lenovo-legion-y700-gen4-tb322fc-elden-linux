@@ -1,4 +1,4 @@
-From 193c8151fb341d716d0bc9f83b1e5df147d65629 Mon Sep 17 00:00:00 2001
+From 92c3bd9683aa85ac52afbbed562cf4d25cf18f75 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 11:44:25 +0800
 Subject: [PATCH v2 11/11] ASoC: codecs: aw88461: name registers and masks
@@ -9,6 +9,12 @@ reset value in _VALUE, so the macros say how they are used.  Purely
 mechanical.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
 ---
  sound/soc/codecs/aw88461.c | 148 +++++++++++++++++++------------------
  1 file changed, 75 insertions(+), 73 deletions(-)

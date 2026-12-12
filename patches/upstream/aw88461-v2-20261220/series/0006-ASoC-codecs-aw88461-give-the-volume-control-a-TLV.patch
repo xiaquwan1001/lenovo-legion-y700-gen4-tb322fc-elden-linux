@@ -1,4 +1,4 @@
-From 6a1311ca19f901a38a77b13ca570637fe304896c Mon Sep 17 00:00:00 2001
+From 668a12bee8cbb2dd378d271e7c244a2208f043b1 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 10:54:53 +0800
 Subject: [PATCH v2 06/11] ASoC: codecs: aw88461: give the volume control a TLV
@@ -16,6 +16,12 @@ and drop the profile offset from the written value.  The control starts at
 the profile level so that the initial level does not change.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
 ---
  sound/soc/codecs/aw88461.c | 33 ++++++++++++++++++++++-----------
  1 file changed, 22 insertions(+), 11 deletions(-)

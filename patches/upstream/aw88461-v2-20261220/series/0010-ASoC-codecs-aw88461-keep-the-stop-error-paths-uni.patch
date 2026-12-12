@@ -1,4 +1,4 @@
-From 201c9bd8c324a49790e2188cb12412447318588a Mon Sep 17 00:00:00 2001
+From d57d8b46de27d532b94e90626effe03cca55ed08 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 11:01:08 +0800
 Subject: [PATCH v2 10/11] ASoC: codecs: aw88461: keep the stop error paths
@@ -10,6 +10,12 @@ sequences and ended with a ternary that only saved two lines.  Use the same
 they are.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
 ---
  sound/soc/codecs/aw88461.c | 27 ++++++++++++++++-----------
  1 file changed, 16 insertions(+), 11 deletions(-)
