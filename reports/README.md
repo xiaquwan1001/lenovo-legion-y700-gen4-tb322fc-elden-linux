@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1506
+- 报告总数：1507
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -27,7 +27,7 @@
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `doc` | 19 | `doc-drift4-20261208.md` |
 | `phoc` | 19 | `phoc-extkbd-isolation-r77-20261211.md` |
-| `bot` | 15 | `bot-review-triage-r85-20261212.md` |
+| `bot` | 16 | `bot-review-triage-r85-20261212.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `aw88461` | 14 | `aw88461-h45-exec-r84-20261212.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
@@ -1015,9 +1015,10 @@
 - `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
 - `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
-## `bot`（15）
+## `bot`（16）
 
 - `bot-review-triage-r85-20261212.md` — bot-review「未处理 36 条」三态判定（r85 lane G3，只读）
+- `bot-review-triage-r90-20261212.md` — bot 评审台账 r90 分诊：6 个「未核」定性 + 39 条 High 抽查（2026-12-12）
 - `bot-review-class-c-r37-20261206.md` — 类 C 8 条「到底投没投」逐条判读 + m-gic MID 查证（R1 lane，第 37 轮）
 - `bot-review-mid-coverage-r36-20261206.md` — 机器人评审机检的 MID 覆盖缺口 —— 第 4 来源（`out/` 真发记录反查）修完后的实测
 - `bot-review-triage-r36-20261206.md` — 第三十六轮机器人评审 triage（r36，2026-12-06）— [High] 11 条判读

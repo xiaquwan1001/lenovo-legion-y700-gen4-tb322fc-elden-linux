@@ -57,7 +57,7 @@
 | HUMAN.md ↔ `ledger.jsonl` B 编号对应 | ❌ 无 | 两套编号各自演化 |
 | 唯一在跑的门做了什么 | `no-send-claim-check.py` 只查「文中自述已发 vs SENT/台账 MID 缺失」（`LEDGER_DOCS = HUMAN.md / TASKS-README / NEXT / UPSTREAM`） | `scripts/no-send-claim-check.py:49-53` |
 
-**建议（不在本轮动手，留给下一批）**：新增 `scripts/doctor/6x-human-ledger.py`，三条判据全部可用现有文本机检：
+**✅ 已于同轮落地**（2026-12-12 r90）：`scripts/human-ledger-check.py`（判据本体，`--check` / `--selftest`）+ `scripts/doctor/64-human-ledger.sh`（外壳，进 `ALL` 与 `FAST` 两档，实测 0.2 s）。自证 **5/5**：绿样本（含「✅ 部分裁定」反例不误红）/ 格式漂移必红 / 已办未归档必红 / 跨入口过期必 WARN / 缺 HUMAN.md 必 rc=2 不当绿；门级阴性对照（`ROOT=/tmp/fix64` 两枚坏样本）实测 2 FAIL 同时亮。现查读数 = 在办 15 条、A/B 0 违例、C 跨入口 **5 处**过期引用（聚合成 1 条 WARN）。三条判据原文如下：
 1. **A 类（格式）**：§A/§B/§C 段内每个 `H` 行必须匹配 `^\| \*\*H\d+\*\* \|`，否则 FAIL；
 2. **B 类（归档律）**：§A/§B/§C 段内行内出现 `✅`/`⛔` ⇒ FAIL（「已办必须搬进 §D/已完成」），并给出该行首 60 字；
 3. **C 类（跨入口）**：`INDEX.md` / `TASKS/NEXT.md` / `TASKS/UPSTREAM.md` 里出现「待你」「上机 =」「放行 =」「等 Hxx」等**现在时措辞**的 H 引用，若该编号不在 HUMAN 现行待办集合 ⇒ WARN（带行号）。

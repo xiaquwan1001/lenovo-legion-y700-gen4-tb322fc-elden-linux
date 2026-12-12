@@ -71,6 +71,13 @@
 | 「已登记豁免」不是万能挡箭牌 | 只有台账里**真有该行**的才算豁免（#1 `kernel-src-archive.tsv`、#2 `vk-ledger-known-issues.tsv`、#12–14 `local-bins.tsv`、#4 `offsite-archives.tsv`）；无台账的落「诚实未核」或「状态性」 | 通过 |
 | FAIL 与 WARN 不混 | 全量 `rc=0` + 真 FAIL 行 0 条（`grep '\[FAIL\]' | grep -v '抓到了|反作弊|本该'`） | 0 条 |
 
+## 3b 新增门（同轮）带来的 +1 WARN
+
+`§64 人工待办多入口一致性`（`scripts/doctor/64-human-ledger.sh`，判据本体 `scripts/human-ledger-check.py`，
+自证 5/5 + 门级阴性对照 2 FAIL）落地后，**WARN 19 → 20**：多出的 1 条是它把「C 跨入口 5 处过期现在时引用」
+**聚合成一行**（INDEX.md L54/L83/L110、TASKS/NEXT.md L125/L126，全是历史轮段快照）——按「历史轮段不改写」
+原则不清零，只保持可见；要清零就读本条明细改指针或加口径行。
+
 ## 4 备忘：本轮观测到的两次「门禁假红」（未改工具）
 
 | 现象 | 次数 | 判读 |

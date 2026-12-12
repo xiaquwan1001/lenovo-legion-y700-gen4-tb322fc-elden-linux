@@ -77,6 +77,7 @@
 #   61-firmware-swap.sh   A 类固件换装/回滚门（回滚选择器 --last/--since/--only + 无选择器拒跑，PITFALLS #869）[全量]
 #   62-tree-lease.sh      内核树地契（/tmp 新树 / 过期 lease / 未登记 worktree 三判据，首版只 WARN）  [全量+fast]
 #   63-local-ledger.sh   内核本地件台账（versions/kernel-local-ledger.tsv 的 A/M 档覆盖 + 自证）  [全量+fast]
+#   64-human-ledger.sh   人工待办多入口一致性（TASKS/HUMAN.md 格式/归档律/跨入口）  [全量+fast]
 #
 # 2026-12-08 加 62（reports/tmp-tree-policy-20261208.md §4/§6）：一次性内核树从 `/tmp` 收编到
 #   `~/elden-cache/trees/active/`（owner/到期真源 = scripts/tree-lease.sh），本门负责「不许绕过树根」。
@@ -97,7 +98,12 @@ SEC_TIMEOUT="${ELF_SEC_TIMEOUT:-600}"
 export ROOT HELPERS
 
 # 子门清单：按输出顺序排列（数字 = 与旧版 §N 对齐）。
-ALL="04-retired.sh 05-vk.sh 05e-manifest.sh 05f-abi.sh 06-hygiene.sh s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 12-modular.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 20-rootfs-image.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 24-scripts-index.sh 25-out-status.sh 26-vbmeta-b-chain.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 29-out-candidate-sha.sh 30-tasks-routing.py 31-reports-index.sh 32-userland-mirror.sh 33-reports-orphan.sh 34-apk-install.sh 35-sysroot-lock.sh 36-firmware-manifest.sh 37-board-dts-pure-upstream.sh 38-repo-boundaries.sh 39-mail-subscriptions.sh 40-style-calibration.sh 41-session-archive.sh s38-upstream-ledger.py 42-send-preflight.sh 43-desktop-baseline.py 44-payload-kconfig.py 45-user-display-leak.py 46-device-deployed.py 47-single-dm.py 48-cell-overrides.sh 49-serial-evidence.sh 50-pending-ledger.sh 51-close-txn.sh 52-host-queue.sh 53-device-job.sh 54-build-slot.sh 55-lane-scope.sh 56-plans-hygiene.sh 57-comm-monitor.sh 58-doc-sink.sh 59-mail-ledger.sh 60-no-send-claim.sh 61-firmware-swap.sh 62-tree-lease.sh 63-local-ledger.sh"
+# 2026-12-12 加 64（r90 多入口盘点 reports/human-entries-audit-20261212.md）：`TASKS/HUMAN.md` 声称是人工项唯一真源，
+#   但实测写入面 = 8 个物理文件 + 1 个 ledger（H/B/T 三套编号、3 种行格式、1 处编号复用），此前 **0 道一致性门**；
+#   实测后果 = 已办 21 行长期留在 §A/§B 当在办、INDEX §0 各轮段「待你 = Hxx」被当现状读（本轮才归档）。
+#   判据本体 = scripts/human-ledger-check.py（A 格式 / B 归档律 / C 跨入口 WARN；自证 5/5：格式漂移与已办未归档必红、
+#   「✅ 部分裁定」不误红、缺件 rc=2 不当绿、跨入口过期必 WARN）。纯文本扫描 ⇒ 进 fast 档。
+ALL="04-retired.sh 05-vk.sh 05e-manifest.sh 05f-abi.sh 06-hygiene.sh s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 12-modular.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 20-rootfs-image.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 24-scripts-index.sh 25-out-status.sh 26-vbmeta-b-chain.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 29-out-candidate-sha.sh 30-tasks-routing.py 31-reports-index.sh 32-userland-mirror.sh 33-reports-orphan.sh 34-apk-install.sh 35-sysroot-lock.sh 36-firmware-manifest.sh 37-board-dts-pure-upstream.sh 38-repo-boundaries.sh 39-mail-subscriptions.sh 40-style-calibration.sh 41-session-archive.sh s38-upstream-ledger.py 42-send-preflight.sh 43-desktop-baseline.py 44-payload-kconfig.py 45-user-display-leak.py 46-device-deployed.py 47-single-dm.py 48-cell-overrides.sh 49-serial-evidence.sh 50-pending-ledger.sh 51-close-txn.sh 52-host-queue.sh 53-device-job.sh 54-build-slot.sh 55-lane-scope.sh 56-plans-hygiene.sh 57-comm-monitor.sh 58-doc-sink.sh 59-mail-ledger.sh 60-no-send-claim.sh 61-firmware-swap.sh 62-tree-lease.sh 63-local-ledger.sh 64-human-ledger.sh"
 # 2026-11-29 加 36（P3 固件清单化）：设备 /lib/firmware 手工注入件台账双向门（versions/firmware-manifest.tsv ↔
 #   设备只读 sha 对账，判定器 = scripts/firmware-audit.sh --check/--selftest；设备不可达 rc=77 诚实 SKIP 为 warn。
 #   --check 需 ssh elden-root（~2 s，设备侧只读），只进全量档（fast 档保持纯 host）。详见子门头注释。
@@ -145,7 +151,7 @@ ALL="04-retired.sh 05-vk.sh 05e-manifest.sh 05f-abi.sh 06-hygiene.sh s07-08-docs
 #   口径同 §36）。静态面带反作弊 8 连（含白名单过期自毁）；设计/实测/边界 = reports/desktop-baseline-gate-20261202.md。
 # 2026-11-29 加 35（T47 / 工具门禁债）：sysroot lock 一致门（pkgs↔lock↔debs；无 sysroot 时闭包核验与
 #   .pc 抽检诚实 SKIP 为 warn，不判 FAIL；纯文本 + 夹具自检 ~0.1 s，纳入 fast）。详见子门头注释。
-FAST="s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 30-tasks-routing.py 34-apk-install.sh 35-sysroot-lock.sh 38-repo-boundaries.sh s38-upstream-ledger.py 39-mail-subscriptions.sh 40-style-calibration.sh 41-session-archive.sh 45-user-display-leak.py 50-pending-ledger.sh 51-close-txn.sh 52-host-queue.sh 53-device-job.sh 54-build-slot.sh 56-plans-hygiene.sh 58-doc-sink.sh 59-mail-ledger.sh 60-no-send-claim.sh 62-tree-lease.sh 63-local-ledger.sh"
+FAST="s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 30-tasks-routing.py 34-apk-install.sh 35-sysroot-lock.sh 38-repo-boundaries.sh s38-upstream-ledger.py 39-mail-subscriptions.sh 40-style-calibration.sh 41-session-archive.sh 45-user-display-leak.py 50-pending-ledger.sh 51-close-txn.sh 52-host-queue.sh 53-device-job.sh 54-build-slot.sh 56-plans-hygiene.sh 58-doc-sink.sh 59-mail-ledger.sh 60-no-send-claim.sh 62-tree-lease.sh 63-local-ledger.sh 64-human-ledger.sh"
 
 PROFILE=full
 ONLY=""
