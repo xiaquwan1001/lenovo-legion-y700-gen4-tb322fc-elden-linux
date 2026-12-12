@@ -1,4 +1,4 @@
-From a9d1803390ac4abbd03ccd4f63351b72fb98d834 Mon Sep 17 00:00:00 2001
+From b11f36f8a915be2689e7b427b859c456cfa54650 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 11:00:24 +0800
 Subject: [PATCH v2 07/11] ASoC: codecs: aw88461: use named delays and poll
@@ -17,7 +17,7 @@ Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
  1 file changed, 24 insertions(+), 14 deletions(-)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index fd67edb2697d..04b0013ecaf0 100644
+index 2391e54d6bbe..7f2b96a08510 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
 @@ -45,12 +45,22 @@

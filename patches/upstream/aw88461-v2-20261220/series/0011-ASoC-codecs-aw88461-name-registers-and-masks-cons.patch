@@ -1,4 +1,4 @@
-From 3086990d3037b8ad9342240d01d9417e36198f36 Mon Sep 17 00:00:00 2001
+From 193c8151fb341d716d0bc9f83b1e5df147d65629 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 11:44:25 +0800
 Subject: [PATCH v2 11/11] ASoC: codecs: aw88461: name registers and masks
@@ -14,7 +14,7 @@ Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
  1 file changed, 75 insertions(+), 73 deletions(-)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index bee540c4e1c9..37076ba862a7 100644
+index 0ab82d29020e..ec271dbdb5e6 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
 @@ -22,35 +22,36 @@

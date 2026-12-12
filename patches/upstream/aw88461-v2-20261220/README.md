@@ -20,6 +20,9 @@
 | 0010 | codecs: keep the stop error paths uniform | cleanup |
 | 0011 | codecs: name registers and masks consistently | cleanup |
 
+排序约束（分诊报告 S2）：`aw88461_shutdown()` 无 RSTN 时走 `aw88461_stop()` 这一半**与「reset-gpios 可选」同在一枚 0003**——
+基线 binding 强制 `reset-gpios`，没有 optional-RSTN 就不存在「无 RSTN 的板」，顺序颠倒会被问「这板怎么 probe 成功的」。
+
 相对上一批的实质变化：**I2SEN 全部动作删除**（不只移位置，连 `BIT(6)` 的定义也不再引入）；旧的 0003 拆成
 0003/0004/0005 三枚；旧 0004（撤 `select FW_LOADER`）**整枚撤掉**；0001/0002/0003 补 `Fixes:`（值见各件）。
 旧 0002 里「`AW88461_I2SEN` 是 SYSCTRL bit 6」这一段被删——Marco 的结论是驱动根本不该动这位，我们照办。
@@ -28,7 +31,7 @@
 
 | 门 | 命令 | 读数 |
 |---|---|---|
-| G1 正向落地 | `git am series/0001..0011`（fresh worktree @ `f8943fa8851c`） | **rc=0**，11 个 commit；落地后 tree = `8cd1fa21c2b6…` 与备料树逐字节相同 |
+| G1 正向落地 | `git am series/0001..0011`（fresh worktree @ `f8943fa8851c`） | **rc=0**，11 个 commit；落地后 tree = `57c90186e5d7…` 与备料树逐字节相同 |
 | G2 checkpatch | `perl <tree>/scripts/checkpatch.pl --strict --no-tree <每封>` | **0 errors / 0 warnings / 0 checks**（唯一提示是 4 封的 `Unknown commit id` —— Fixes 目标在 broonie/sound，本地树没有，属预期） |
 | G3 编译 W=1 | `make O=<o> ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- W=1 sound/soc/codecs/aw88461.o` | **rc=0**，`CC [M] sound/soc/codecs/aw88461.o`，无 C 告警 |
 | G4 dt_binding_check | `make … dt_binding_check DT_SCHEMA_FILES=…/awinic,aw88395.yaml`（PATH 需含 `~/.local/bin`，否则 `dt-doc-validate not found`） | **rc=0**（CHKDT/LINT/STYLE/DTEX/DTC 全过） |
@@ -40,6 +43,11 @@
 | G10 SEND.sh dry-run | `bash SEND.sh`（无 `--yes`） | 静态面全过、**在 `TODO(` 门 exit 1**（正确：上机段未写） |
 | G11 上机播放回归 | 见 §4 | **未做** ← 唯一阻塞 |
 | G0 只备料 | `--request` / `SEND.sh --yes` / push | **均未跑** ✓ |
+
+G1 附注：`Fixes:` 的两个 SHA 已在**非 shallow 上游**核过（S3）：
+`git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git/patch/?id=e316e097ee60` →
+`ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver`；
+`…?id=2f1e8c7f7cd3` → `ASoC: dt-bindings: awinic,aw88395: add the AW88461 variant`（两者与件里 `Fixes:` 行逐字一致）。
 
 G5 附注：本轮把 `scripts/msg-style-check.py` 的「行长 ≤75」判据从 `body` 收窄到 `core`（trailer 不计）——
 `Fixes: <12hex> ("<上游 subject>")` 在上游惯例里就是单行且常超 75 列，checkpatch 也不报；

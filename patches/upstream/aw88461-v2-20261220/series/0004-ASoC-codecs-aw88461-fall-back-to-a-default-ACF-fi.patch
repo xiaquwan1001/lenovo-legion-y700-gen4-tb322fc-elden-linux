@@ -1,4 +1,4 @@
-From 76e97410504c0111eae2d8122fdc16833c1305b4 Mon Sep 17 00:00:00 2001
+From 4c54bea217de4ca9b81ff787e12a2f6e4265139b Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Sat, 12 Dec 2026 08:43:50 +0800
 Subject: [PATCH v2 04/11] ASoC: codecs: aw88461: fall back to a default ACF
@@ -21,7 +21,7 @@ any errors are the author's.
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 8e22c0e1e313..1fac57d42b0f 100644
+index be685616ece3..381cf5d9b5cc 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
 @@ -28,6 +28,7 @@

@@ -1,4 +1,4 @@
-From cb0b156909076d6e66bf6ab9896632deae0638c5 Mon Sep 17 00:00:00 2001
+From 6a1311ca19f901a38a77b13ca570637fe304896c Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 10:54:53 +0800
 Subject: [PATCH v2 06/11] ASoC: codecs: aw88461: give the volume control a TLV
@@ -21,7 +21,7 @@ Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
  1 file changed, 22 insertions(+), 11 deletions(-)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index a8084cf465bf..fd67edb2697d 100644
+index 15ee684d1d1a..2391e54d6bbe 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
 @@ -17,6 +17,7 @@

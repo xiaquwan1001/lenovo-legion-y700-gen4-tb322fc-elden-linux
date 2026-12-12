@@ -1,43 +1,40 @@
-From 3086990d3037b8ad9342240d01d9417e36198f36 Mon Sep 17 00:00:00 2001
+From 193c8151fb341d716d0bc9f83b1e5df147d65629 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Date: Sat, 12 Dec 2026 08:48:37 +0800
+Date: Sat, 12 Dec 2026 08:55:23 +0800
 Subject: [PATCH v2 00/11] ASoC: aw88461: fixes and cleanups on top of the applied series
 
 This is the follow-up series from 2026-12-11, reworked after Marco's
-review.  It replaces that series, of which nothing is applied anywhere yet.
-
-The split is the one he asked for: the fixes first, the cleanups after.
-The old patch 3 is now three patches (optional RSTN, the default ACF name,
+review; it replaces that series, of which nothing is applied anywhere yet.
+The split is the one he asked for: the fixes first, the cleanups after, and
+the old patch 3 is now three patches (optional RSTN, the default ACF name,
 DVDD).  The FW_LOADER change is gone, the redundant comments are removed,
 the delays are one enum as in aw88261, and the patches that fix code
 already in the tree carry Fixes: tags.
 
 The I2SEN writes are gone completely rather than moved: the profile
-already sets the bit, and on the board the PLL locks with the bit cleared
-(SYSST reads 0x0211, NOCLKS stays clear) and the class-D stage only starts
-when it is set again, so the driver has no reason to touch it.  What the
-old patch 2 did right stays: the I2SCTRL1 writes are limited to the fields
-the driver computes, because GENMASK(9, 0) clobbered I2SMD and I2SSR.
-
-DVDD is enabled with the non-optional devm_regulator_get_enable(), as
-aw88261 does.  The optional variant used in the previous version returns
--ENODEV when the DT has no supply, so a board without a dvdd-supply node
-failed to probe; the non-optional call hands out a dummy regulator in that
-case.
+already sets the bit, and on the board the PLL locks with it cleared
+(SYSST reads 0x0211 with bit 5 clear) and the class-D stage only starts
+when it is set again, so the driver has no reason to touch it.  Bit names
+in this paragraph are the ones the review quoted from the datasheet, the
+register values are from the board.  What the old patch 2 did right stays:
+the I2SCTRL1 writes are limited to the fields the driver computes, because
+GENMASK(9, 0) clobbered I2SMD and I2SSR.  DVDD is enabled with the
+non-optional devm_regulator_get_enable(), as aw88261 does: the optional
+variant the previous version used returns -ENODEV when the DT has no
+supply, so a board without a dvdd-supply node failed to probe, while the
+non-optional call hands out a dummy regulator in that case.
 
 Board test: the register readings above are from 2026-12-12, taken on the
 board through /dev/i2c-9 with the driver from the tree (no follow-up
 patches applied), reading and writing the codec registers directly.
-
 TODO(board): play audio through this series on the board and record the
-result here before posting.
-
-Not in this series, unchanged from the previous post: profile get/set and
-a "Playback Switch" control (userspace ABI, better reviewed as one small
-set of its own), full rate/format support, set_tdm_slot(), the 48fs I2SBCK
-mapping for 24-bit slots and CCO_MUX.  Moving the start/stop sequencing
-off the trigger work item still needs a hardware check on whether the PLL
-locks before BCK starts when the amplifier is brought up from DAPM alone.
+result here before posting.  Not in this series, unchanged from the
+previous post: profile get/set and a "Playback Switch" control (userspace
+ABI, better reviewed as one small set of its own), full rate/format
+support, set_tdm_slot(), the 48fs I2SBCK mapping for 24-bit slots and
+CCO_MUX.  Moving the start/stop sequencing off the trigger work item still
+needs a hardware check on whether the PLL locks before BCK starts when the
+amplifier is brought up from DAPM alone.
 
 Qianhui Xu (11):
   ASoC: dt-bindings: awinic,aw88395: drop unneeded AW88461 constraints
@@ -54,8 +51,8 @@ Qianhui Xu (11):
   ASoC: codecs: aw88461: name registers and masks consistently
 
  .../bindings/sound/awinic,aw88395.yaml        |  20 +-
- sound/soc/codecs/aw88461.c                    | 335 +++++++++---------
- 2 files changed, 182 insertions(+), 173 deletions(-)
+ sound/soc/codecs/aw88461.c                    | 340 +++++++++---------
+ 2 files changed, 186 insertions(+), 174 deletions(-)
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---

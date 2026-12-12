@@ -1,4 +1,4 @@
-From 2a2f77af2e88f4311f7b81b146d46dc499393045 Mon Sep 17 00:00:00 2001
+From 201c9bd8c324a49790e2188cb12412447318588a Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 11:01:08 +0800
 Subject: [PATCH v2 10/11] ASoC: codecs: aw88461: keep the stop error paths
@@ -15,7 +15,7 @@ Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
  1 file changed, 16 insertions(+), 11 deletions(-)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 2cb245735800..bee540c4e1c9 100644
+index ead241e96ea6..0ab82d29020e 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
 @@ -193,20 +193,21 @@ static int aw88461_set_volume(struct aw88461 *amp, unsigned int attenuation)

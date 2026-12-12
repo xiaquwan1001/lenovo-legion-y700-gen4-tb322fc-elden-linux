@@ -1,16 +1,19 @@
-From c13016683937353ffb0c365cec6f4005e21a1079 Mon Sep 17 00:00:00 2001
+From 89229e6b70fcc5fda789495d61c7ede08908d938 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Sat, 12 Dec 2026 08:43:42 +0800
 Subject: [PATCH v2 03/11] ASoC: codecs: aw88461: support boards without an
  RSTN line
 
 RSTN can be tied high on a board, in which case there is no reset GPIO to
-request.
+request.  The fault bits of SYSST are sticky and only a reset clears them,
+so a fault cannot be recovered from when the line is absent: take the GPIO
+as optional, and park the amplifier in that case instead of replaying a
+reset that cannot happen.
 
-The fault bits of SYSST are sticky and only a reset clears them, so a
-fault cannot be recovered from when the line is absent: take the GPIO as
-optional, and park the amplifier in that case instead of replaying a reset
-that cannot happen.
+The same applies at shutdown: with a reset line the amplifier is held in
+reset, but without one that call is a no-op and the transmitter and the
+class-D stage would be left running across a reboot.  Run the stop
+sequence instead, which is the only path that disables them in order.
 
 Fixes: e316e097ee60 ("ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver")
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
@@ -21,11 +24,11 @@ author reviewed every line, checked every quoted claim against the tree,
 and ran the gates quoted in the cover letter; the design decisions and
 any errors are the author's.
 ---
- sound/soc/codecs/aw88461.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ sound/soc/codecs/aw88461.c | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index c1a8cf14157e..8e22c0e1e313 100644
+index c1a8cf14157e..be685616ece3 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
 @@ -147,13 +147,16 @@ static int aw88461_down(struct aw88461 *amp, int error)
@@ -58,6 +61,18 @@ index c1a8cf14157e..8e22c0e1e313 100644
  	if (IS_ERR(amp->reset))
  		return dev_err_probe(&client->dev, PTR_ERR(amp->reset), "reset GPIO unavailable\n");
  	ret = devm_add_action_or_reset(&client->dev, aw88461_reset, amp);
+@@ -639,7 +643,10 @@ static void aw88461_shutdown(struct i2c_client *client)
+ 
+ 	aw88461_cancel_work(amp);
+ 	guard(mutex)(&amp->lock);
+-	aw88461_reset(amp);
++	if (amp->reset)
++		aw88461_reset(amp);
++	else
++		aw88461_stop(amp);
+ }
+ 
+ static const struct of_device_id aw88461_of_match[] = {
 -- 
 2.53.0
 

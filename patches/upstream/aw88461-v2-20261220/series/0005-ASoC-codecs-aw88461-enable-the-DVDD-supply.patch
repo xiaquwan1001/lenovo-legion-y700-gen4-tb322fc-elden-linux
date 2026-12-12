@@ -1,4 +1,4 @@
-From 86a1dbcb65ed73b01815a0e720c1fba8009a002f Mon Sep 17 00:00:00 2001
+From 864a414ea02520e0b142786afb12244a4f478584 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Sat, 12 Dec 2026 08:43:50 +0800
 Subject: [PATCH v2 05/11] ASoC: codecs: aw88461: enable the DVDD supply
@@ -21,7 +21,7 @@ any errors are the author's.
  1 file changed, 4 insertions(+)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 1fac57d42b0f..a8084cf465bf 100644
+index 381cf5d9b5cc..15ee684d1d1a 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
 @@ -12,6 +12,7 @@

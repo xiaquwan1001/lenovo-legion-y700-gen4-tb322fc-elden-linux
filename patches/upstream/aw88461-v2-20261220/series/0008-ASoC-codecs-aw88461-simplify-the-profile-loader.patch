@@ -1,4 +1,4 @@
-From 9d385f53365e447aa49e012b561b08d3ee41a972 Mon Sep 17 00:00:00 2001
+From 129dd2a7d11704f6476afe2c726cf44302665e4c Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Thu, 10 Dec 2026 11:00:34 +0800
 Subject: [PATCH v2 08/11] ASoC: codecs: aw88461: simplify the profile loader
@@ -18,7 +18,7 @@ Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
  1 file changed, 19 insertions(+), 50 deletions(-)
 
 diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 04b0013ecaf0..bede01ab6a11 100644
+index 7f2b96a08510..8a66fec02a1d 100644
 --- a/sound/soc/codecs/aw88461.c
 +++ b/sound/soc/codecs/aw88461.c
 @@ -107,7 +107,7 @@ static int aw88461_apply_seq(struct aw88461 *amp)
