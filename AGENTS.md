@@ -50,7 +50,7 @@
 - **自编件替发行版同名包的二进制，只 `install` 会被 apt 静默冲刷**（实测 phoc 被换回原件）⇒ 必须 `dpkg-divert --divert <bin>.dpkg-dist` + `apt-mark hold`；脚本 `scripts/phoc-install.sh`，细则 `PITFALLS #654`。
 - 「收尾」= 产物落盘 + SSOT 同步 + 设备安全态 + `check-doctor` **FAIL=0**（WARN 逐条归类：本轮修 / 已登记豁免；C 类存量不阻塞）+ 工作区 clean。→ `.pi/AGENT-OPS.md` §5
 - 子代理派发口径 = 全局 `AGENTS.md` 硬性规则 8/24 + 技能 `subagent-dispatch`（别名/provider 现查 `~/.pi/agent/models.json`）；本项目编排形状见 `.pi/ORCHESTRATION.md` §4。
-- **本仓对规则 24「只有三个标签」的例外（2026-12-12 用户窗内裁定：改写文档、不退役）**：`.pi/agents/*.md` 的 14 个一级/二级角色卡是**活跃派工面**（台账引用：`upstream-m` 51、`doc-audit` 48、`mail-io` 38、`physical-exec` 33 份），语义 = `researcher`/`reviewer`/`worker` + 本仓角色正文；工具面仍一律 `tools: inherit`、模型仍 `custom.ustc-pool/ustc-dsf`（14/14，`el2-virt` 不写 `model:` 继承全局）。退役须同时改完这些台账，不能只删卡。
+- **本仓对规则 24「只有三个标签」的例外（2026-12-12 用户窗内裁定：改写文档、不退役）**：`.pi/agents/*.md` 的角色卡是**活跃派工面**（2026-12-12 现查 15 张活跃 + `_parked/` 9 张）（台账引用：`upstream-m` 51、`doc-audit` 48、`mail-io` 38、`physical-exec` 33 份），语义 = `researcher`/`reviewer`/`worker` + 本仓角色正文；工具面仍一律 `tools: inherit`、模型仍 `custom.ustc-pool/ustc-dsf`（15/15，`el2-virt` 不写 `model:` 继承全局）。退役须同时改完这些台账，不能只删卡。
 - **其余判据不在本文件**（b 槽签名、双层压缩、kexec 取证、`build/*` 删除前 bundle、geekidos-linux 浅克隆、顶层布局、EDL 工具链、Q28 协变量、`.pi/trash`）：见 `.pi/memory/`（`MEMORY.md` / `failures-kernel*.md` / `failures-device.md` / `notes-display.md` / `notes-q28-vk127-20261017-18.md`）与 `PITFALLS/`；检索 `mem <关键词>`。
 
 ## 细节（指针）
