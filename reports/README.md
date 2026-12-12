@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1508
+- 报告总数：1509
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -74,6 +74,7 @@
 | `tasks` | 5 | `tasks-5-7-sink-20261128.md` |
 | `tmp` | 5 | `tmp-cleanup-l-20261209.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
+| `warn` | 5 | `warn-cleanup-and-index-slim-20261212.md` |
 | `ath12k` | 4 | `ath12k-rescan-r68-20261209.md` |
 | `audio` | 4 | `audio-boot-race-20261204.md` |
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
@@ -99,7 +100,6 @@
 | `t101` | 4 | `t101-debug-img-20261204.md` |
 | `todo` | 4 | `todo-sweep-20261212.md` |
 | `tree` | 4 | `tree-lease-migration-20261209.md` |
-| `warn` | 4 | `warn-cleanup-and-index-slim-20261212.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
 | `align` | 3 | `align-firmware-inventory-20261129.md` |
 | `apk` | 3 | `apk-roundtrip-device-20261203.md` |
@@ -1562,6 +1562,14 @@
 - `usb-dual-port-attribution-20261029.md` — USB 双口优先级归因（lane F，2026-10-29）— 中途收口说明
 - `usb-dual-port-test-protocol-20261029.md` — 双口（长边 USB3 / 短边 USB2）归因：一次接线就能判定的测试协议
 
+## `warn`（5）
+
+- `warn-cleanup-and-index-slim-20261212.md` — WARN 清账（20 → 16）+ 入口管理层精简（INDEX 66 KB → 30 KB）— 2026-12-12 主会话
+- `warn-register-decoupling-20261212.md` — 拆门禁耦合（一）：WARN 登记台账 —— 20 条 WARN → 0（2026-12-12 主会话）
+- `warn-triage-20261212.md` — check-doctor WARN 逐条归类 + §49 A3 三态（T129 方案 B）— 2026-12-12 第八十八轮 lane G1
+- `warn-triage-r90-20261212.md` — check-doctor WARN 逐条归类 — 2026-12-12（r90，主会话）
+- `warn-remediation-20261125.md` — 收尾 WARN 治理（2026-11-25 晚）—— 6 条 → 3 条，每条都给复现/取舍
+
 ## `ath12k`（4）
 
 - `ath12k-rescan-r68-20261209.md` — ath12k-rescan 饥饿修复：drop-in 最小改 + 对照/修法两轮上机（第六十八轮 lane b，2026-12-09）
@@ -1736,13 +1744,6 @@
 - `tree-lease-impl-20261208.md` — 内核树 lease/地契落地（lane J）——实现与验收
 - `tree-lease-path-and-62-cleanup-20261208.md` — tree-lease `--path` + §62 降数量（2026-12-08 第六十四轮）
 - `tree-lease-wiring-20261208.md` — 内核树 lease 接线（lane L）：6 处旧调用面接进 `scripts/tree-lease.sh`
-
-## `warn`（4）
-
-- `warn-cleanup-and-index-slim-20261212.md` — WARN 清账（20 → 16）+ 入口管理层精简（INDEX 66 KB → 30 KB）— 2026-12-12 主会话
-- `warn-triage-20261212.md` — check-doctor WARN 逐条归类 + §49 A3 三态（T129 方案 B）— 2026-12-12 第八十八轮 lane G1
-- `warn-triage-r90-20261212.md` — check-doctor WARN 逐条归类 — 2026-12-12（r90，主会话）
-- `warn-remediation-20261125.md` — 收尾 WARN 治理（2026-11-25 晚）—— 6 条 → 3 条，每条都给复现/取舍
 
 ## `主机侧`（4）
 

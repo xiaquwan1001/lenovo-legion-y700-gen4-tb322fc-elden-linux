@@ -97,6 +97,12 @@ HELPERS="${ELF_HELPERS:-$SELFDIR}"
 SEC_TIMEOUT="${ELF_SEC_TIMEOUT:-600}"
 export ROOT HELPERS
 
+# WARN 登记台账（2026-12-12，用户指令「拆门禁耦合、扁平化管理」）：唯一登记面 =
+# versions/doctor-warn-register.tsv，唯一匹配实现 = scripts/doctor-warn-register.py。
+# 命中且未过期的 `[warn]` 行降为 `[ok] 已登记豁免（…）` 计数行；过期自动退回 warn；台账格式坏 ⇒ FAIL。
+WARNREG="$ROOT/versions/doctor-warn-register.tsv"
+WARNREG_HELPER="$SELFDIR/doctor-warn-register.py"
+
 # 子门清单：按输出顺序排列（数字 = 与旧版 §N 对齐）。
 # 2026-12-12 加 64（r90 多入口盘点 reports/human-entries-audit-20261212.md）：`TASKS/HUMAN.md` 声称是人工项唯一真源，
 #   但实测写入面 = 8 个物理文件 + 1 个 ledger（H/B/T 三套编号、3 种行格式、1 处编号复用），此前 **0 道一致性门**；
@@ -266,6 +272,20 @@ THR_S=$((THR_MS / 1000)); TOT_S=$((TOT_MS / 1000))
 # ---- 按固定顺序输出 + 统计 ----
 fail=0
 warn=0
+
+# ---- WARN 台账自校验（先于段输出：台账坏了就是判据失效，必须大声红）----
+WARNREG_ACTIVE=0
+WARNREG_OUT="$TMP/warnreg.out"
+WARNREG_HITS="$TMP/warnreg.hits"
+: > "$WARNREG_OUT"
+: > "$WARNREG_HITS"
+export WARNREG_HITS
+if [ -f "$WARNREG_HELPER" ] && [ -f "$WARNREG" ] && command -v python3 >/dev/null 2>&1; then
+  WARNREG_ACTIVE=1
+  if ! ( cd "$ROOT" && timeout 60 python3 "$WARNREG_HELPER" --validate --register "$WARNREG" --known "$ALL" ) >> "$WARNREG_OUT" 2>&1; then
+    printf '  [FAIL] WARN 台账自校验非零（见上一行；修 scripts/doctor-warn-register.py 或 versions/doctor-warn-register.tsv 再跑）\n' >> "$WARNREG_OUT"
+  fi
+fi
 for s in $LIST; do
   out="$TMP/$s.out"
   if [ ! -s "$out" ]; then
@@ -282,10 +302,37 @@ for s in $LIST; do
     # 段头行尾追加秒数（兼容 `== … ==` 与 `== …==` 两种标题尾；判据行不动）
     sed -i "0,/^== /s/^== \(.*[^ ]\) *==$/== \1 ==（${secs}s）/" "$out"
   fi
+  # ---- WARN 台账降级（放在墙钟追加之后：墙钟 warn 也要能被 `*` 段登记）----
+  if [ "$WARNREG_ACTIVE" = 1 ]; then
+    if ( cd "$ROOT" && timeout 60 python3 "$WARNREG_HELPER" --section "$s" --register "$WARNREG" --stdin-file "$out" ) > "$out.reg" 2>/dev/null; then
+      mv -f "$out.reg" "$out"
+    else
+      rm -f "$out.reg"
+      printf '  [warn] WARN 台账处理器失败（%s 未被降级；单独跑一次看）\n' "$s" >> "$out"
+    fi
+  fi
   cat "$out"
   fail=$((fail + $(grep -c '^  \[FAIL\]' "$out")))
   warn=$((warn + $(grep -c '^  \[warn\]' "$out")))
 done
+
+# ---- WARN 台账段（固定放在所有子门之后）----
+if [ "$WARNREG_ACTIVE" = 1 ]; then
+  # 反假绿：登记行必须真的命中本轮 warn 行（否则是僵尸台账，不是豁免）
+  ( cd "$ROOT" && timeout 60 python3 "$WARNREG_HELPER" --summary --register "$WARNREG" --hits "$WARNREG_HITS" ) >> "$WARNREG_OUT" 2>&1 || true
+  # 反作弊：台账处理器自身三态（未登记仍 warn / 已登记未过期降 ok / 已过期退回 warn / 坏台账四连）
+  if _st=$( cd "$ROOT" && timeout 60 python3 "$WARNREG_HELPER" --selftest 2>&1 ); then
+    printf '  [ok]   反作弊自检：%s\n' "$_st" >> "$WARNREG_OUT"
+  else
+    printf '  [FAIL] 台账处理器反作弊自检失败（%s ⇒ warn 降级不可信，台账在静默吞 warn）\n' "$(printf '%s' "$_st" | head -2 | tr '\n' ' ')" >> "$WARNREG_OUT"
+  fi
+fi
+if [ -s "$WARNREG_OUT" ]; then
+  printf '\n== WARN 台账（versions/doctor-warn-register.tsv）==\n'
+  cat "$WARNREG_OUT"
+  fail=$((fail + $(grep -c '^  \[FAIL\]' "$WARNREG_OUT")))
+  warn=$((warn + $(grep -c '^  \[warn\]' "$WARNREG_OUT")))
+fi
 
 if [ "$JSON" = 1 ]; then
   secs=""

@@ -1,0 +1,37 @@
+# doctor-warn-register.tsv — check-doctor 的 WARN 登记台账（唯一登记面；处理器 = scripts/doctor-warn-register.py）
+#
+# 为什么有这张表（2026-12-12，用户指令「拆门禁耦合，扁平化管理；几个 warn 也要拆」）
+#   此前 20 条 WARN 的豁免逻辑散在 10+ 个门里（§62 写死白名单、§42 靠注释、§43 靠台账、§29 靠文件头注），
+#   结果是：改一条口径要读 N 个文件（耦合）、人肉豁免没有到期机制（腐烂）、新真 WARN 与旧豁免同形（判别力↓）。
+#   现在 = 一处台账 + 一处匹配实现：命中且**未过期**的 warn 行降为 `[ok] 已登记豁免（…）` 计数行；
+#   过期自动退回 `[warn]` 并点名到期日；台账格式坏 / section 不在子门清单 ⇒ `[FAIL]`（不静默）。
+#
+#   列（TAB 分隔，6 列）：section · pattern · class · reexpire · owner · reason
+#   section  = 子门文件名（check-doctor 的 ALL 里的名字）；`*` 只用于跨段的墙钟类
+#   pattern  = warn 行里的**稳定**匹配子串（不要写易变的数字/路径/时间）
+#   class    = exempt | pending | skip | state | perf
+#   reexpire = 到期日 YYYY-MM-DD（**必填**；到期即退回 warn，复核后改日期或让该 warn 真的消失）
+#   owner    = 复核责任面
+#   reason   = 人读理由 + 复核查法（不得为空）
+#
+# 纪律：**能修的修绿，不能修的才登记**；登记不是「静音」——到期会在全量跑里自己跳回来。
+# 复核：`python3 scripts/doctor-warn-register.py --selftest`（三态反作弊）+ 全量 `check-doctor`。
+#
+# 2026-12-12 首批 16 行 = r90/r91 的 WARN 逐条归类（reports/warn-triage-r90-20261212.md、reports/warn-cleanup-and-index-slim-20261212.md）。
+#section	pattern	class	reexpire	owner	reason
+05-vk.sh	源树不可核（geekidos-linux/ 不在盘	exempt	2027-03-31	父会话	身份核验需要源树本体；29 行已逐行登记 versions/kernel-src-archive.tsv（表头写明「暂不可核 ≠ 核过没问题」）。复核查法 = 源树恢复后该 warn 应自动消失；仍未消失则看该 tsv 三列是否与现扫描逐字一致。
+05-vk.sh	账本已登记的例外	exempt	2027-03-31	父会话	versions/vk-ledger-known-issues.tsv 的 uts_dup 历史项，逐行有理由。复核 = 这些 vk 被重打包或台账重算时重看该 tsv。
+05-vk.sh	云盘归档	exempt	2027-01-31	父会话	109 件本地已删、实物在云盘，逐件 sha 账在 versions/offsite-archives.tsv；属存储策略不是故障。复核 = 云盘可回灌抽查 1 件。
+05f-abi.sh	无 .BTF 段	pending	2026-12-31	父会话	build/daily/vmlinux 未开 CONFIG_DEBUG_INFO_BTF ⇒ struct device.of_node 偏移「未核」。复核 = 下次构建换开 BTF 的树（或 nm/objdump 走 dwarf），该行应消失。
+20-rootfs-image.sh	夹具 /init 与真源已漂移	exempt	2027-03-31	父会话	夹具是历史快照（门自己写「属预期」），件头有采样出处。复核 = 要重新采样时重建 fixture 并替换 init.inject。
+39-mail-subscriptions.sh	个列表 unknown	skip	2027-01-31	父会话	linux-firmware@kernel.org 无 per-list 判据可查（lore 归档面无该列表）⇒「判据未核」不是绿也不是故障。复核 = 该列表出现退信/nonmember hold 时补判据。
+42-send-preflight.sh	SKIP 全量 --self-test	skip	2026-12-31	父会话	13.9 s 占全量档预算一半以上，设计上默认跳过；现态 4/4 绿。复核 = 每次改 send 链后必须 FORCE=1 scripts/doctor/42-send-preflight.sh。
+43-desktop-baseline.py	本地 divert 已登记且未过期	exempt	2027-03-31	父会话	versions/local-bins.tsv 自带到期日（2027-03-31），未过期即正常态不是缺陷。复核 = 到期前重看 divert 是否还需要（PITFALLS #654）。
+43-desktop-baseline.py	白名单遗留件	exempt	2027-03-31	父会话	phosh-osk-stevia.mo：包内无 zh_CN 翻译 ⇒ 是包缺数据、不构成遮蔽，门已判。复核 = 上游/Debian 有了 zh_CN 就删本地件。
+44-payload-kconfig.py	SKIP 树不在机	skip	2027-03-31	父会话	build/replay-20261129/pristine-7.2.15 是 gitignored 可再生树，本机没有 ⇒ 本判据未核。复核 = 在有树的机器跑全量 doctor。
+44-payload-kconfig.py	SKIP 钉点未核	skip	2027-03-31	父会话	同上一条的同源第二面（A4 钉点），不重复处理。
+46-device-deployed.py	在机 UTS 命中多个 vk 行	state	2027-03-31	父会话	vk205/vk206 共用同一提交 ⇒ 内核面只判到最高匹配 vk206；两者差异由功能矩阵（smr-out-of-range）区分。复核 = 两者之一重新打包后该行自然消失。
+46-device-deployed.py	hci0 存在但 Powered	state	2026-12-31	父会话	蓝牙栈未上电 = G1 待办功能面（WCN7861 BT 起来才转绿）；门的口径就是不判 FAIL。复核 = BT 上电轮该行应消失。
+62-tree-lease.sh	/tmp 下上线后新建的 git 树	exempt	2026-12-20	父会话	/tmp 一次性实验树（aw88461 v2 在飞，发完即删）；处置 = tree-lease take 或发完即删。复核 = 2026-12-20 后必须清空或转 lease，否则该行到期自动退回 warn。
+62-tree-lease.sh	未登记 worktree	exempt	2026-12-20	父会话	22 条含 ~/elden-cache/wt/{lts-738,lts-74,s0-split,s0-verify} 长期单例 + /tmp 在飞树；处置同上一行。复核 = 同上。
+*	墙钟	perf	2027-03-31	父会话	单门 >16 s / 总 >20 s 的软预算提醒（机器忙时出现，门自述「只提醒不拦截」）；同理含 `子门无输出` 的超时形态。复核 = 若常态超预算再调 THR_MS/TOT_MS 或拆档。
