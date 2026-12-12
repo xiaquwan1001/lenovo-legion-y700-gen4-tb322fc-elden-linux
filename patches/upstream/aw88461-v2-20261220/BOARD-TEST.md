@@ -8,7 +8,7 @@
 
 | 件 | 做法 | 读数 |
 |---|---|---|
-| 测试树 | `~/elden-cache/trees/active/aw88461-v2-lts74`（= 在机内核同源 `lts-74` @ `06781135f`，7.4.0-rc6，分支 `aw88461-v2-20261220`） | 见该树 `git log -1` |
+| 测试树 | `~/elden-cache/trees/active/aw88461-v2-lts74`（= 在机内核同源 `lts-74` @ `06781135f`，7.4.0-rc6；测试提交 = `6200ea2b7b49`）。**测完已删工作树（释放 3.2 GB）**，提交保留在 `~/elden-cache/wt/lts-74` 的 ref **`test/aw88461-v2-board-20261212`** | `git -C ~/elden-cache/wt/lts-74 log -1 test/aw88461-v2-board-20261212` |
 | 代码替换 | 用 v2 的 `sound/soc/codecs/aw88461.c` **整文件替换**（在机树里该文件是 `elden 0008/13` 的变体，blob `73f37c25` ≠ 上游 v3 的 `13144a6b` ⇒ 不能 `git am`），binding 走 `git apply 0001`（rc=0） | `git apply --check` rc=0 |
 | 编译 | 先 `W=1` 对象（rc=0，无告警），再 `KDIR=<测试树> bash -c '. scripts/env-build.sh && kbuild Image.gz dtbs'`（自动 build-slot） | rc=0 |
 | UTS | **不设 `LOCALVERSION`**；因 `CONFIG_LOCALVERSION_AUTO=y`，UTS 尾部是测试提交 `-g6200ea2b7b49`（与在机核 UTS 不同 ⇒ `=m` 模块不加载；音频栈全是 builtin，不影响本项） | — |
