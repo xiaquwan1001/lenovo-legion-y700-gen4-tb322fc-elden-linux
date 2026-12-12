@@ -28,6 +28,8 @@
 > ATL OpenXR 桩 fail-fast（桩层改成返回 `XR_ERROR_RUNTIME_UNAVAILABLE`(-51)，日志三条 + APK 确实收到错误码；**但 `atl_rc` 仍是 139** —— 这枚 APK 不查 `XrResult`，拿未初始化 `XrInstance` 继续跑，崩溃点已移出 ATL 到它自己的 `libopenxr_app.so` ⇒ r86「APK 会走错误分支退」预测**被证伪**；要让 rc≠139 只剩「真 runtime」或「伪造返回值」两条路）=`reports/atl-openxr-failfast-r87-20261212.md`。
 > droidloom cell-net step 1 超时加固（预算从迭代计数改成挂钟 + 全外部调用套 `timeout -k`；同口径 5 s 预算改前 45.00 s 被杀 → 改后 **5.02 s**，保真 300 s 用例仍能在 300 s 内 `[skip]` rc=0）=`reports/cellnet-timeout-r87-20261212.md`。
 > 七锚点独立复核（W2 selftest/负例判别力/语义未变 + W1 patch 可打/原始行对上/诚实标注，全 PASS，无 P0/P1）=`reports/r87-verify-20261212.md`。
+> **G2 空档的可行性判词**（相机 = 「可做」：cell 侧 HAL/VINTF/init/broker/socket 全在跑，只缺宿主 `org.braun.Camera1`，~50–100 行 D-Bus 桩即可 0→1；传感器 = 「立项级」：缺 HAL+broker 端点+supervisor 白名单，且 gyro/compass 宿主**无数据源**；Waydroid 那套件三处接口面不同、**不可原地复用**）=`reports/droidloom-cam-sensor-feasibility-r87-20261212.md`。
+> **coresight CTCU/TPDA 已合入上游**（Greg KH 四封 applied 通知：v2 两枚patch × `char-misc-testing`/`char-misc-next`，`27ac8d26ec3d` ctcu / `c6ce787f576b` tpda，Suzuki committer `2026-12-11T17:37:56Z`，随 `coresight-next-v7.5` pull；未进 mainline/linux-next（404）；patchwork 仍 new 不可信）=`reports/gregkh-coresight-applied-r87-20261212.md`；连带 `CALENDAR.tsv` 的 12-18 ping-07 改 CANCELLED（撤稿四）。
 
 > **📚 非上游改动 → 上游替代清单（2026-12-11，只读盘点）**：逐条判「能换上游 / 在飞 / 必须留」，含三条可立即消掉的本地件（a830 chip id + Mesa divert、rpmhpd 死代码）与风险排序，见 `reports/upstream-replacement-inventory-20261211.md`。
 > **📚 分叉收敛第一批（2026-12-11，含两次设备侧事故的完整记录）**：q6apm GPR dest-domain 回移、rpmhpd 删死码、a830 回 5000 + Mesa 回发行版；设备已跑 vk201（`g029229cf2016`）并进 boot_b，见 `reports/divergence-convergence-20261211.md`。

@@ -90,3 +90,39 @@ $ curl -sS -o /dev/null -w '%{http_code}\n' https://lore.kernel.org/all/20260101
 **列表投递**：v2 三封仍收到 `coresight-bounces … awaits moderator approval` —— 订阅尚未确认完成
 （确认邮件 `<9e940513…>` 走 `-confirm+<token>@` 回复 + `-request@` 的 `confirm <token>` 两条路都没被受理；
 MM3 的网页确认要登录态）。**影响**：列表侧可见性仍靠 Cc 进 lore，不阻塞评审（James 就是从 lore/Cc 读到的）。
+
+## applied —— Greg KH 四封「patch added」自动通知（2026-12-12 07:42 +0100 发信 / 15:0x CST 到件）
+
+**判词：被合入的是 v2，不是 v1。** 判据 = 通知正文里的 `Link:` 指向 **v2 系列 MID**
+`20261127133017.1606830-*`（v1 的 MID 是 `20261127113137.931578-*`），且合入的 commit message
+带着 `Fixes:` + `Reviewed-by: James Clark` —— 这两个标签**只存在于 v2 件**（v1 件没有，见上表 v2 一节）。
+覆盖前提更正：任务书里「Link 指向 v1 系列」与实测不符，实测是 v2。
+
+| # | MID | 树（分支） | patch | 通知 Date |
+|---|---|---|---|---|
+| 13309 | `<2026121225-batch-uncoated-5cb6@gregkh>` | `gregkh/char-misc.git` **char-misc-testing** | coresight: ctcu: add missing MODULE_DEVICE_TABLE() | Sat, 12 Dec 2026 07:42:25 +0100 |
+| 13310 | `<2026121226-litigate-slit-bb30@gregkh>` | char-misc-testing | coresight: tpda: add missing MODULE_DEVICE_TABLE() | 07:42:26 +0100 |
+| 13311 | `<2026121254-dipped-arrival-1b99@gregkh>` | **char-misc-next** | coresight: tpda: add missing MODULE_DEVICE_TABLE() | 07:42:54 +0100 |
+| 13312 | `<2026121254-animal-conflict-65e4@gregkh>` | char-misc-next | coresight: ctcu: add missing MODULE_DEVICE_TABLE() | 07:42:54 +0100 |
+
+⇒ **两棵树 × 两枚 = 4 封**，两个分支都收下了两枚（不是「各收一枚」）。
+
+**合入提交（独立取证，cgit，2026-12-12 现查）**：
+
+| patch | commit | committer | committer date |
+|---|---|---|---|
+| ctcu | `27ac8d26ec3d637bc72da0127d4823e5ea13ba95` | Suzuki K Poulose | 2026-12-11 17:37:56 +0000 |
+| tpda | `c6ce787f576b493595a65dfd80e74955fbb0d118` | Suzuki K Poulose | 2026-12-11 17:37:56 +0000 |
+
+- 两条 commit 同时出现在 `char-misc.git` 的 `char-misc-testing` 与 `char-misc-next` 的 `/log/` 首页；
+  `char-misc-linus` 分支的 `/log/` 首页（200 条，最新一条 = **2026-12-02**）**不含**这两个 sha ⇒ 未进 linus 分支；
+  `torvalds/linux` 与 `next/linux-next`（独立仓库）的 `/commit/?id=<sha>` 均 **404**（对象不在该仓）⇒ 尚未进 mainline/linux-next。
+- 上游链路 = Suzuki 的 `[GIT PULL] coresight: updates for Linux v7.5`（`<20261211174545.932808-1-suzuki.poulose@arm.com>`，
+  2026-12-11T17:46Z；RESEND `<20261211174814.932880-1-…>`）：pull 正文 `Qianhui Xu (2):` 列出两枚，
+  `fetch changes up to c6ce787f576b…`（= 我方 tpda 提交），tag `coresight-next-v7.5`。
+- 内容级比对：cgit `/patch/?id=<sha>` 与仓内 `v2-000{1,2}-*.patch` 逐段相同（Hunk 只差 base 树偏移/index 行，
+  因为 pull 里另有他人改同文件）；维护者只加了 `Signed-off-by: Suzuki K Poulose` + `Link:` 两行。
+- patchwork **不可信**（旧口径再次应验）：`15029441`/`15029442` 到 2026-12-12 仍是 `state=new`、`commit_ref=None`，
+  而两条 commit 已进维护者树。
+
+完整逐封解析、命令与原始输出 = `reports/gregkh-coresight-applied-r87-20261212.md`。
