@@ -2,11 +2,10 @@
 # gate: 第八十七轮三 lane 验收（G 设备只读 / W1 ATL fail-fast / W2 cell-net 超时）
 # 用法: bash .pi/plans/2026-12-12-r87/gate.sh [-s 跳过设备段]
 set -uo pipefail
+ONLY=${1:-}
+. "${GATEKIT:-$HOME/.pi/agent/bin/gatekit.sh}"
+gk_init '2026-12-12-r87 gate'
 cd "$(dirname "$0")/../../.." || exit 1
-FAIL=0; SKIP=0
-ok(){ echo "  [ok] $*"; }
-bad(){ echo "  [FAIL] $*"; FAIL=$((FAIL+1)); }
-skip(){ echo "  [skip] $*"; SKIP=$((SKIP+1)); }
 
 echo "== G 报告与判据键"
 R=reports/g2-func-r87-20261212.md
@@ -69,7 +68,8 @@ if [ -n "$found" ]; then
   case "$found" in *FAIL=0*) ok "doctor FAIL=0" ;; *) bad "doctor 有 FAIL（rc=$drc）" ;; esac
 else bad "doctor 无汇总行"; fi
 
-echo "== gate 汇总: FAIL=$FAIL SKIP=$SKIP"
-[ "$FAIL" -eq 0 ] || exit 1
+gk_summary
+rc=$?
+[ "$rc" -ne 0 ] && exit "$rc"
 [ "$SKIP" -eq 0 ] || exit 3
 exit 0

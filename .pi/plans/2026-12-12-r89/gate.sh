@@ -2,11 +2,10 @@
 # gate: 第八十九轮（droidloom 64 升级 / #119 评论 / 传感器立项）
 # 用法: bash .pi/plans/2026-12-12-r89/gate.sh [-s 跳过设备段]
 set -uo pipefail
+ONLY=${1:-}
+. "${GATEKIT:-$HOME/.pi/agent/bin/gatekit.sh}"
+gk_init '2026-12-12-r89 gate'
 cd "$(dirname "$0")/../../.." || exit 1
-FAIL=0; SKIP=0
-ok(){ echo "  [ok] $*"; }
-bad(){ echo "  [FAIL] $*"; FAIL=$((FAIL+1)); }
-skip(){ echo "  [skip] $*"; SKIP=$((SKIP+1)); }
 
 echo "== 报告在位"
 for R in reports/droidloom-64-land-r89-20261212.md reports/droidloom-119-comment-r89-20261212.md \
@@ -58,7 +57,8 @@ found=$(echo "$dout" | grep -E "^== 汇总")
 if [ -n "$found" ]; then echo "  $found"; case "$found" in *FAIL=0*) ok "doctor FAIL=0" ;; *) bad "doctor 有 FAIL" ;; esac
 else bad "doctor 无汇总行"; fi
 
-echo "== gate 汇总: FAIL=$FAIL SKIP=$SKIP"
-[ "$FAIL" -eq 0 ] || exit 1
+gk_summary
+rc=$?
+[ "$rc" -ne 0 ] && exit "$rc"
 [ "$SKIP" -eq 0 ] || exit 3
 exit 0

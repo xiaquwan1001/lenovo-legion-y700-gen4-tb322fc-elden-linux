@@ -2,11 +2,10 @@
 # gate: 第八十八轮（H49 cell-net 落位 / H50 相机枚举桩 / H48 口径更新）
 # 用法: bash .pi/plans/2026-12-12-r88/gate.sh [-s 跳过设备段]
 set -uo pipefail
+ONLY=${1:-}
+. "${GATEKIT:-$HOME/.pi/agent/bin/gatekit.sh}"
+gk_init '2026-12-12-r88 gate'
 cd "$(dirname "$0")/../../.." || exit 1
-FAIL=0; SKIP=0
-ok(){ echo "  [ok] $*"; }
-bad(){ echo "  [FAIL] $*"; FAIL=$((FAIL+1)); }
-skip(){ echo "  [skip] $*"; SKIP=$((SKIP+1)); }
 
 echo "== 报告在位"
 for R in reports/h49-h50-land-r88-20261212.md reports/h48-upstream-refresh-r88-20261212.md; do
@@ -46,7 +45,8 @@ if [ -n "$found" ]; then
   case "$found" in *FAIL=0*) ok "doctor FAIL=0" ;; *) bad "doctor 有 FAIL" ;; esac
 else bad "doctor 无汇总行"; fi
 
-echo "== gate 汇总: FAIL=$FAIL SKIP=$SKIP"
-[ "$FAIL" -eq 0 ] || exit 1
+gk_summary
+rc=$?
+[ "$rc" -ne 0 ] && exit "$rc"
 [ "$SKIP" -eq 0 ] || exit 3
 exit 0
