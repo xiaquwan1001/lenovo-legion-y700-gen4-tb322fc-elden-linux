@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1509
+- 报告总数：1510
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -319,6 +319,7 @@
 | `ping` | 1 | `ping-candidates-r37-20261206.md` |
 | `ping06` | 1 | `ping06-preflight-r79-20261211.md` |
 | `pinyin` | 1 | `pinyin-lexicon-enrich-20261203.md` |
+| `plans` | 1 | `plans-flatten-decoupling-20261212.md` |
 | `pmic` | 1 | `pmic-pon-reset-reason-20261127.md` |
 | `pms` | 1 | `pms-0.59-build-20261130.md` |
 | `preflight` | 1 | `preflight-tree-ref-accept-20261204.md` |
@@ -2755,6 +2756,10 @@
 ## `pinyin`（1）
 
 - `pinyin-lexicon-enrich-20261203.md` — T99 词库富化：给 CC-CEDICT 补成语/固定短语（2026-12-03）
+
+## `plans`（1）
+
+- `plans-flatten-decoupling-20261212.md` — 拆门禁耦合（二）：`.pi/plans` 扁平化 + §56 解耦（92 目录 → 34）（2026-12-12 主会话）
 
 ## `pmic`（1）
 

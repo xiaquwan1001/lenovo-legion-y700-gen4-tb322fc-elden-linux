@@ -10,6 +10,10 @@
 #   A3 目录不得同时存在于 `.pi/plans/` 与 `archive/2026-12-plans-rounds/MANIFEST.tsv`（隔离后不得回流）
 #   W1 没有 `gate.sh` 的目录：PLAN.md 里必须显式写 `no-gate` 或 `无需门`（一句理由），否则只 WARN ——
 #      活跃 lane 常靠外部门（TASKS/UPSTREAM 台账 / doctor 子门），不强制；但必须能解释。
+#   A4 **扁平化（2026-12-12 用户指令）**：日期前缀目录（`YYYY-MM-DD-*`）若 mtime ≥ 本判据上线日
+#      （默认 2026-12-13，`PLANS_FLAT_SINCE` 可覆盖），必须改为**单层文件** `.pi/plans/<同名>.md`
+#      （派单正文写 md，不再造目录 + per-plan gate.sh）。判据只拦「新造」，历史目录不动；
+#      `lane-*`/`s2-*` 等常设工作面仍是目录（长期单例，不是轮次）。
 #
 # 分档：纯目录/权限检查，零网络零设备，实测 <0.1 s ⇒ 进 fast。
 # 反作弊（`--selftest`）：在 `mktemp -d` 里造一棵假树（ROOT 覆盖），
@@ -21,6 +25,8 @@ section '56. 计划目录结构与门禁在位（.pi/plans）'
 
 PLANS="$ROOT/.pi/plans"
 MANIFEST="$ROOT/archive/2026-12-plans-rounds/MANIFEST.tsv"
+# A4 扁平化生效时刻：此后**新造**的日期前缀目录一律判红（历史目录不受影响）。
+FLAT_SINCE="${PLANS_FLAT_SINCE:-$(date -d '2026-12-13' +%s 2>/dev/null || echo 1797120000)}"
 
 check_tree() {
 	local root=$1 tag=$2
@@ -37,6 +43,16 @@ check_tree() {
 		if [ -f "$d/gate.sh" ] && [ ! -x "$d/gate.sh" ]; then
 			printf '  [FAIL] %sA2 gate.sh 不可执行：.pi/plans/%s/gate.sh（chmod +x；不可执行等于没人跑）\n' "$tag" "$name"; fail=$((fail + 1))
 		fi
+		# A4 扁平化：新造的日期前缀目录 ⇒ 必须写成单层 md
+		case "$name" in
+		[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*)
+			_mt=$(date -r "$d" +%s 2>/dev/null || echo 0)
+			if [ "$_mt" -ge "$FLAT_SINCE" ]; then
+				printf '  [FAIL] %sA4 新轮次应写单层文件、不要造目录：.pi/plans/%s/ ⇒ 改为 .pi/plans/%s.md（扁平化：不带 per-plan gate.sh；判据上线 %s）\n' \
+					"$tag" "$name" "$name" "$(date -d "@$FLAT_SINCE" +%F 2>/dev/null)"; fail=$((fail + 1))
+			fi
+			;;
+		esac
 		if [ -f "$manifest" ] && awk -F'\t' -v n="$name" '$1==n{f=1} END{exit !f}' "$manifest"; then
 			printf '  [FAIL] %sA3 归档目录复辟：.pi/plans/%s/ 同时出现在 %s\n' "$tag" "$name" "${manifest#$root/}"; fail=$((fail + 1))
 		fi
@@ -53,7 +69,8 @@ check_tree() {
 			"$tag" "$_n" "$(printf '%s' "$w1" | tr ' ' '\n' | head -5 | tr '\n' ' ')" \
 			"$([ "$_n" -gt 5 ] && echo "…（另有 $((_n - 5)) 个）")"
 	fi
-	[ "$fail" -eq 0 ] && printf '  [ok] %s计划目录结构合规（%d 个目录：PLAN.md 齐、gate.sh 可执行、无归档复辟）\n' "$tag" "$(find "$plans" -maxdepth 1 -mindepth 1 -type d | wc -l)"
+	[ "$fail" -eq 0 ] && printf '  [ok] %s计划结构合规（%d 个目录：PLAN.md 齐、gate.sh 可执行、无归档复辟、无新造日期目录）+ %d 个单层 md\n' "$tag" \
+		"$(find "$plans" -maxdepth 1 -mindepth 1 -type d | wc -l)" "$(find "$plans" -maxdepth 1 -mindepth 1 -type f -name '*.md' | wc -l)"
 	return 0
 }
 
@@ -90,12 +107,25 @@ if [ "${1:-}" = "--selftest" ]; then
 	# ④ 正样本：只留健康目录 ⇒ 全绿（证明 ①②③ 不是恒红）
 	rm -rf "$t/.pi/plans/no-plan" "$t/.pi/plans/bad-gate" "$t/.pi/plans/resurrected" "$t/archive/2026-12-plans-rounds/MANIFEST.tsv"
 	out2=$(check_tree "$t" '' 2>&1)
-	if printf '%s' "$out2" | grep -q '\[ok\] 计划目录结构合规（1 个目录'; then
+	if printf '%s' "$out2" | grep -q '\[ok\] 计划结构合规（1 个目录'; then
 		printf '  [ok]   X4 正样本（仅健康目录）⇒ 全绿（①②③ 有判别力，不是恒红）\n'
 	else
 		printf '  [FAIL] X4 正样本仍判红（判据过宽）：%s\n' "$out2"
 	fi
-	printf '  SELFTEST OK（4 条断言，全部在假树内）\n'
+	# ⑤ A4 扁平化：新造的日期前缀目录 ⇒ 必红；老 mtime 的同名目录 ⇒ 不红（仅 A4 断言，不干扰 ①②③④）
+	mkdir -p "$t/.pi/plans/2026-12-20-新轮次" "$t/.pi/plans/2026-01-01-老轮次"
+	printf 'no-gate\n' > "$t/.pi/plans/2026-12-20-新轮次/PLAN.md"
+	printf 'no-gate\n' > "$t/.pi/plans/2026-01-01-老轮次/PLAN.md"
+	touch -d '2026-12-20' "$t/.pi/plans/2026-12-20-新轮次"     # 模拟「判据上线后新造」
+	touch -d '2026-01-01' "$t/.pi/plans/2026-01-01-老轮次"
+	out3=$(check_tree "$t" '' 2>&1)
+	if printf '%s' "$out3" | grep -q 'A4 新轮次应写单层文件、不要造目录：.pi/plans/2026-12-20-新轮次/' \
+	   && ! printf '%s' "$out3" | grep -q 'A4 .*2026-01-01-老轮次'; then
+		printf '  [ok]   X5 新造日期目录 ⇒ A4 判红；老 mtime 目录不误红\n'
+	else
+		printf '  [FAIL] X5 A4 扁平化判据判别力不足：%s\n' "$out3"
+	fi
+	printf '  SELFTEST OK（5 条断言，全部在假树内）\n'
 	exit 0
 fi
 

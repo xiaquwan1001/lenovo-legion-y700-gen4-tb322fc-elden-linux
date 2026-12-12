@@ -20,7 +20,7 @@
 | `lanes/` | lane 运行时元数据（旧 `lane.sh new` 时代产物；`worktree:true` 走 pi-subagents 自己的目录） | ❌ ignore | 现无写入者（2026-12-08 实测 0 个 `.tsv`）；保留仅为历史 |
 | `memory/` | **项目记忆本体（唯一可写面）**：`MEMORY.md` + 记忆类技能 `skills/*/SKILL.md` | ✅ track | 2026-11-02 从仓库外收回；`~/.pi/agent/projects-memory/y700-elden` 是指向本目录的**软链**（`mem -t project` 仍可用）。自检 = `scripts/check-project-memory.sh`；`.recovery-*`/`.retired-*` 派生历史不入库 |
 | `skills/` | **项目技能**（`SKILL.md` + `references/`）。与全局 `~/.pi/agent/skills/` 叠加 | ✅ track | `qualcomm-android-flashing` / `qualcomm-edl-flashing` / `gsi-device-adaptation` / `upstream-mail-ustc` / `vk-ledger-audit` / `waydroid-*` / `wifi-link-flap-triage` / `y700-adsp-ssc-sensors-bringup`。references 正文不入上下文，**用时 grep** |
-| `plans/` | `plan` 技能产出的方案草稿（非权威，落地后结论进领域层） | ✅ track | 临时规划产物 |
+| `plans/` | `plan` 技能产出的方案草稿（非权威，落地后结论进领域层）。**2026-12-12 起扁平**：新轮次 = 单层 `.pi/plans/YYYY-MM-DD-<slug>.md`，不造目录、不带 per-plan `gate.sh`；`lane-*/` 常设工作面仍是目录。口径见 `plans/README.md`，§56 A4 机检 | ✅ track | 临时规划产物 |
 | ~~`missions/`~~ | ✅ **已退役（2026-12-08，仓库重整 B3）**：7 篇任务卡 → `archive/2026-12-08-retired-missions/`。派工背景走 `task` 正文 + `.pi/plans/<slug>/PLAN.md`；durable 记录走 pi-subagents 原生 `mission.*`（`~/.pi/agent/missions/`） | — | 旧目录名与原生 missions 混淆，且 54 天零更新 |
 | `agents/` | **子代理角色卡（提示词源）**：一级 Lead（`physical-exec`/`doc-audit-lead`/`mail-io`/`code-boundary`）+ 二级叶级（`impl-worker`/`verify-worker`）+ 专题卡（现役 15 张；`subagents.agentExcludeDirs` 排除的 9 张在 `_parked/`） | ✅ track | 原生发现面 = `.pi/agents/**/*.md`（pi-subagents 文档 agents.md）；`tools` 一律不写（继承），模型由网关走别名 |
 | ~~`workflows/`~~ | ✅ **已清空移除（2026-10-12）**：pi-subagents workflow 脚本（5 个）+ `plans/*-workflow.js`（5 个）已移入 `archive/2026-10-12-retired-pi-subagents-workflows/` | — | 旧方言已废弃、仅供追溯；复用须按 fabric 重写（`agents.run`/`Promise.allSettled`），**不要原地改语法** |

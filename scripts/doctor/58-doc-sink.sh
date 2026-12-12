@@ -61,7 +61,9 @@ write_fixture() { # $1=目录
 write_fixture "$TMPD/fx"
 
 # A7 与 X2 共用的真下沉对（第四十三轮 baseline → 现 D10 ∪ 归档件-b）
-CAN_BASE='.pi/plans/2026-12-07-第四十三轮/baseline/D10.md'
+# 2026-12-12 扁平化：canary 基线随轮次目录归档到 archive/ ⇒ 路径同步（判据本体不变）；
+# 归档不该让判据失效（旧写法只扫 .pi/plans/*/，归档后恒 SKIP ⇒ 判据实际死了）。
+CAN_BASE='archive/2026-12-plans-rounds/2026-12-07-第四十三轮/baseline/D10.md'
 CAN_CUR='TASKS/dim/D10.md'
 CAN_SINK='TASKS/sessions/2026-12-07-D10轮次读数下沉-b.md'
 
@@ -140,7 +142,7 @@ if [ "$SELFTEST_ONLY" = 0 ]; then
 	# A6 一次性搬运器退役
 	_n=0
 	_stale=""
-	for f in .pi/plans/*/checks/sink_d10.py; do
+	for f in .pi/plans/*/checks/sink_d10.py archive/2026-12-plans-rounds/*/checks/sink_d10.py; do
 		[ -f "$f" ] || continue
 		_n=$((_n + 1))
 		grep -q '已退役' "$f" || _stale="$_stale $f(未标退役)"
