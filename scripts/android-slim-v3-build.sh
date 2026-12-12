@@ -239,7 +239,7 @@ stable_sha() { # $1 = 文件；两次哈希一致才返回，否则返回 1
 	printf '%s  %s\n' "$a" "$(basename "$1")"
 }
 ( cd "$NEW" && { stable_sha system_a.img && stable_sha super_min_v3.img ; } > SHA256SUMS.tmp && mv SHA256SUMS.tmp SHA256SUMS ) \
-	|| die "sha256 不稳定（疑似本机读路径/内存问题）——停在这里，先按 ~/hw-stability/AGENTS.md 取证"
+	|| die "sha256 不稳定（疑似本机读路径/内存问题）——停在这里，先查读回路径（原 hw-stability 取证仓 2026-12-12 已退役归档）"
 {
 	printf '# MANIFEST — 安卓精简 v3（TB322FC / elden，无 root，可共存）\n\n'
 	printf '- 生成：%s；脚本 `scripts/android-slim-v3-build.sh`\n' "$(date -Is)"
