@@ -40,8 +40,10 @@ case "${C:-}" in
 esac
 if [ -f reports/droidloom-119-comment-r89-20261212.md ]; then
   grep -qE "comment|评论" reports/droidloom-119-comment-r89-20261212.md && ok "报告含评论指针" || bad "报告无 comment/评论 字段"
-  grep -q "/home/xuqianhui\|TB322FC" reports/droidloom-119-comment-r89-20261212.md 2>/dev/null \
-    && skip "报告里出现本机路径/机型（检查是否只是禁止清单引用）" || ok "报告无本机路径/机型泄漏"
+  if [ -f out/droidloom-119/comment-body.txt ]; then
+  if grep -qE "/home/xuqianhui|TB322FC|Lenovo Legion" out/droidloom-119/comment-body.txt; then bad "投出去的评论正文含本机路径/机型"
+  else ok "评论正文无本机路径/机型泄漏（$(wc -c < out/droidloom-119/comment-body.txt) B）"; fi
+else skip "out/droidloom-119/comment-body.txt 不在（正文本地副本未落盘）"; fi
 fi
 
 echo "== S 传感器立项件"

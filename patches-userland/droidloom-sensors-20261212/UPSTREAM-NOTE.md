@@ -1,6 +1,6 @@
 # 待投草稿 —— droidloom 新 issue：cell 内没有传感器通道（sensors HAL / broker 端点 / supervisor 白名单）
 
-> 状态：**DRAFT，未发**。发前只需核：① `gh search issues -R denialwm/droidloom 'sensor'` 仍为 0 结果（本轮实测 0）；
+> 状态：**已投（2026-12-12T10:40:32Z）→ droidloom issue #121** https://github.com/denialwm/droidloom/issues/121 （台账 `SENT.md`，回读仅差尾部空行）。以下正文即所投版本。发前只需核：① `gh search issues -R denialwm/droidloom 'sensor'` 仍为 0 结果（本轮实测 0）；
 > ② 正文不含机型名 / 不含本机私有路径；③ AI 披露行在位。
 > 口径：`.pi/AGENT-OPS.md` §7（外发默认允许、发完立刻报备）+ 技能 `upstream-kernel-style` 的通用部分（短、只写直接相关）。
 > 起点读数 = `reports/droidloom-cam-sensor-feasibility-r87-20261212.md` §1.2/§1.3/§2.2、

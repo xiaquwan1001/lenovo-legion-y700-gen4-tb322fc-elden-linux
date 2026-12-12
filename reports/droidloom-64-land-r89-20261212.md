@@ -89,7 +89,45 @@ Process: 34380 ExecStartPost=/usr/bin/droidloomctl start --cell (code=exited, st
 - 未做 cell 内「64 代次行为」任何判据（release 从未到达可用的 64 态）；
 - 未跑 `device-regression.sh` 全量（只做了上表五项 + failed units）。可用时补跑。
 
-## 6 复现命令
+## 6 重试结果：✅ 升级成功（同轮第二次尝试，2026-12-12T18:04–18:23 CST）
+
+> 用 §3 修好的脚本（备份/回滚按写入面全量 + 装后非空不变量）重跑同一条宿主侧驱动。后台命令 `bg-mxk9miu1-e42c`，日志 `out/droidloom-64-r89/retry-1.log`。
+
+| 项 | 读数 |
+|---|---|
+| `APPLY_RC` | **0**（无需回滚） |
+| 八判据 | **8/8 PASS**：① 主信号绿 + `droidloomctl status` ready（双绿）② `adb 10.177.0.2 device` ③ journal 干净 ④ 无 failed unit ⑤ `release=64` ⑥ `droidloom-wayland` 进程在 ⑦ `wlr-randr` 显示拓扑 ⑧ helper 含 `runuser` 修 |
+| 备份 | `/root/droidloom-backup-64-20261212-182203`（本代完整：`/usr/bin/droidloom*` 全量 + runtime/images/package.json/cell.json） |
+| 设备现态 | `release=64`、`systemctl --failed`=0、`adb` device、cell ready |
+| **宿主件真生效** | `/usr/bin/{droidloomd,droidloom-wayland,droidloom-supervisor}` 与 `out/droidloom-64/runtime-bins/` 三件 **sha256 逐字节相等**（`a29c4601…` / `740b5cd4…` / `f7df884b…`）⇒ 0002（held 语义）+ 0003（键路由）在设备上生效 |
+
+### 6.1 64 vs 61 功能面对照（同口径现取）
+
+| 项 | 61（升级前 / r89 恢复后） | **64（升级后）** | 判读 |
+|---|---|---|---|
+| framework 服务数 | 275 | **275** | 不变 |
+| `am start -W com.android.settings` | `Status: ok` / 153 ms | `Status: ok` / **134 ms** | 略快（单次样本，不作性能结论） |
+| 相机设备数 | 1 | **1** | ✅ H50 桩在 `Before=droidloomd.service` 下跨代仍成立 |
+| DRM（features `drm\|widevine`） | 0/50 | **0** | 不变（本来无 Widevine） |
+| 传感器 | `No Sensors on the device` / `-19` | 同 | 不变（T131 立项面） |
+| 包数 | 139 | **139** | 不变 |
+| `droidloom-braun-camera-stub.service` | active | **active** | ✅ |
+
+### 6.2 本段复跑
+
+```sh
+timeout -k 20 1800 scripts/device-lock.sh -w 900 bash out/droidloom-64-r89/stage-and-apply.sh
+ssh root@192.168.7.1 'grep -o "\"release\": [0-9]*" /usr/share/droidloom/package.json; systemctl --failed --no-legend | wc -l'
+sha256sum /usr/bin/droidloom-wayland   # 应与 out/droidloom-64/runtime-bins/ 同名件相同
+```
+
+### 6.3 未做 / 待验
+
+- **输入行为的人工验收**：0002（Android 输入框里退格/held）与 0003（键路由到持有文本焦点的任务）只有产物级判据（sha 相等 + `cargo test` 120 passed），**没有真人敲键** ⇒ 需一次人工试：在 cell 应用输入框长按/连续退格，与 61 对比行为一致。
+- `device-regression.sh` 全量（`--ui` 会开 cc）未跑。
+- 64 的 `#112`（aarch64 base 仍 49）与 base 面未动。
+
+## 7 复现命令
 
 ```sh
 # 升级（宿主侧驱动；物料重下发 + dry-run + apply）
