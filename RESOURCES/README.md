@@ -267,6 +267,8 @@ L2 原厂 system 修剪（super 拆包 → debugfs 删包 → e2fsck → splice 
       分层：**T1** 不可再生（设备独有分区/GPT/解锁前取证/内核 bundle/AVF/rootfs 归档）· **T2** 可重下但代价高（原厂厂商资产/EDL 全量包/厂商工具）·
       **T3-sessions** = `.pi/sessions/`（体积/会话数**以备份当时的 MANIFEST 为准**；**真实拷贝**冻结快照，非硬链接）。
     - **③ 会话轨迹 → 云盘**：见上 T3-sessions（2026-10-16 用户指示纳入）。
+    - **④ 上传形态硬规则（2026-12-12 实测）：云盘不传小文件，先打归档再传**。同一链路实测：8 个大件 28.7 GiB ≈19 min（≈25 MB/s）；5962 个小文件 3.73 GiB 39m47s（≈1.6 MB/s）——**按字节慢约 16×**（WebDAV 每文件一个对象、一次往返）。
+      ⇒ `pack-cloud-backup.sh` 产出的目录只是**打包面**（硬链接、0 占盘）；上传前必须 `tar -cf - <目录> \| zstd -3 -T6 > <名>.tar.zst`（或按 T1/T2/T3 各自一件），`zstd -t` 自检后再 `rclone copy --size-only`。细则与命令 = 技能 `ustc-cloud-drive`。
   - **仍未站外备份**：**内核现役线**——只有本地 bundle（本机无 `reccli-ts`/rclone ⇒ **云盘路未落，bundle 已在 T1 包内待上传**）。
   - **Waydroid 树（`/mnt/Samsung/waydroid-build`）的本地提交 → 两个 USTC 仓**（2026-10-16 核，服务端 `ls-remote` 与 HEAD 一致）：
     `device/waydroid/waydroid` → `xqh/y700-elden-waydroid-device`（`elden/lineage-20` = `79de788`）；

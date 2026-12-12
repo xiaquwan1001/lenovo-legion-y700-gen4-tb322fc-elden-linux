@@ -154,8 +154,16 @@ env -u http_proxy -u https_proxy -u all_proxy NO_PROXY='*' rclone lsl "pan:y700�
 - 上传：`rclone copy . pan:backup/archive-20261212/ --size-only --transfers 8`（绕代理；WebDAV 不提供哈希，`rclone hashsum` = hash type not supported）；日志 `~/cloud-upload-20261212/upload.log`。
 - 核验口径 = 对象数 + 字节数（`rclone check --one-way --size-only`）+ 抽样回取 sha256 比对；读数见 §5.3。
 
-### 5.3 上传核验读数（完成后回填）
+### 5.3 上传核验读数（2026-12-12 10:54 CST，全部实测）
 
-（待补）
+| 项 | 读数 | 判据 |
+|---|---|---|
+| 上传完成 | **rc=0**，`Transferred 3.730 GiB / 3.730 GiB, 5962 / 5962, Elapsed 39m46.6s` | `~/cloud-upload-20261212/upload.log` 尾 |
+| 对象面 | `rclone check --one-way --size-only` ⇒ **5962 matching files, 0 differences** | 云端 `pan:backup/archive-20261212/` |
+| 抽样回取 | 3 件（T1 `gpt_main0.bin` / T2 `bdwlan.e40` / T3 `session.jsonl`）回取后 sha256 与本地 `MANIFEST.sha256` **逐件相同** | `/tmp/cloud-spot/` |
+| 云端总量 | `rclone size pan:backup` = **5,962 objects + 既有 18** ⇒ 见下条实测 | `rclone size` |
+| **效率（经验值，已写进技能）** | 本批 **1.57 MB/s**（3.73 GiB / 39m47s）；12-03 那批 8 个大件 **≈25 MB/s**（28.7 GiB / ≈19 min）⇒ **小文件按字节慢约 16×** | 两批实测 |
+
+> 结论：**云盘不要传小文件**。本批是「按目录树直传」的最后一例；后续按 `tar\|zstd` 一件一批（技能 `ustc-cloud-drive` 已加此节，`RESOURCES/README.md` 列入硬规则）。
 
 > `versions/offsite-archives.tsv` 的语义 = 「本地已删、实物在云盘」；本批**本地未删**，故不登记该表，只在本报告留账。
