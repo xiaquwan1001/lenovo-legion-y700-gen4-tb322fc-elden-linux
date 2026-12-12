@@ -55,9 +55,8 @@
    开了也到不了第 4 层。
 3. **工具面一律继承（`tools: inherit`）**：角色卡 front-matter **不写 `tools:`/`excludeTools`**——写了就是严格 allowlist，
    中途缺工具会直接失败（全局规则 24）。要收窄工具面用全局 `agentOverrides`，不在角色卡里写。
-4. **本项目模型一律用 ustc 池**（`custom.ustc-pool/*`，经本机 litellm 网关 `ustc-pool` 轮转 key）：
-   默认 `ustc`、执行/实现 `ustc-glm`、研究 `ustc-dsf`、审计/边界检查 `ustc-qwen`。
-   派工时写显式 `provider/model`（别名在会话内可能不解析）；池内 key 轮转/限流由 litellm 负责，不手动绑 key。
+4. **本项目模型一律用 ustc 池**（`custom.ustc-pool/*`，经本机 litellm 网关 `ustc-pool` 轮转 key）：**dsf 默认、dsf2 候补、glm 不主动、qwen 不用**（glm 单价 2× 且易打爆 USTC 限额；qwen 窗口仅 256k）。nex 与 deepseek 官网一律不派。
+   正常派工**不写 `model:`**，让全局 `subagents.defaultModel`（dsf）生效；只有 dsf2 压测/用户点名才写显式 `provider/model`（别名在会话内可能不解析）。池内 key 轮转/限流由 litellm 负责，不手动绑 key。
 5. 递归子代理还会继承 `agent` 风险授权；**不继承**网络/写盘授权——需要时在派工单里写清。
 6. **L1 派 L2 默认同步 await**（`async: false`）等回执；确需后台才用 `async: true`，且必须 `bg_wait` 收口，不得起完就走。
    实测（2026-10-30 重派轮，旧 fabric 语义）：L2 扇出挂成后台 ⇒ 15 分钟零产物、无子进程，同步 waited 版本两轮均正常。
@@ -71,7 +70,7 @@ const r = await subagent({
   task: dispatchText,                     // 目标/边界/验收/回执字段
   allowNestedSubagents: true,             // ★ L1 必开；L2 角色不开
   cwd: "/home/xuqianhui/y700-elden",
-  model: "custom.ustc-pool/ustc-glm",   // 例：物理执行走 worker 别名
+  // model: 默认不写（全局 subagents.defaultModel = ustc-dsf）；只有 dsf2 压测/用户点名才显式写
 });
 ```
 
