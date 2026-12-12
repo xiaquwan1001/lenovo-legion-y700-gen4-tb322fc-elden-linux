@@ -15,7 +15,12 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-12（07:0x CST，**M 线取件清扫 ⇒ 2 封 ping 撤销 / aw88461 回信待 H45**；上一条 = 第七十九轮收口））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-12（09:0x CST，**H45/H16 已放行：回 Marco 信已发 + 12-13 并入 v2 + 5 封 ping 放行**；上一条 = 第七十九轮收口））
+> **★ 2026-12-12 09:0x CST（H45/H16 放行执行；一页 = `reports/aw88461-h45-exec-r84-20261212.md`，doctor **FAIL=0/WARN=16 存量**）**：
+> ① **回 Marco 的信已发**：`2026-12-12T00:37:30Z`，MID `<179703583346.2569142.3381923611816641105@mail.ustc.edu.cn>`，lore 命中（`00:37:17Z`）；发前 `send-rate --check --series reply-marco-20261212` rc=0。
+> ② **12-13 日位撤销、并入 v2**：单枚 follow-up 不发了（与信里「v2 不早于 12-18」自相矛盾）⇒ 折进 `patches/upstream/aw88461-v2-20261218/`（`PLAN.md` §3 八条 + `parts/` 副本）；v2 目标日 **2026-12-20**（12-18/12-19 被 ping-07/ping-01 占 lkml）。
+> ③ **H16 五封 ping 一次性放行**：12-14 ping-03 / 12-16 ping-04 / 12-17 ping-08 / 12-18 ping-07 / 12-19 ping-01，每封当天三闸现跑；台账 ledger **B25**。
+> ④ 判据坑已记录：`send-rate` 间隔层用真实 now 算 ⇒ 未来日预检假红（口径写进 `PLAN.md` §2，未改工具）。
 > **★ 2026-12-12 07:0x CST（aw88461：Marco 人评 + sashiko 分诊；回信草稿未发，待 H45）**：
 > ① **dvdd 指控成立（真 bug）**：`0003` 用 `devm_regulator_get_enable_optional()`（`devres.c:83-99` 把 `-ENODEV` 原样返回）而 `0001` 刚把 `dvdd-supply` 改成可选 ⇒ 没写轨的板 probe 失败；v2 改非 optional。
 > ② **I2SEN 指控本机不复现**：寄存器实测（新工具 `scripts/dev/aw88461-i2c.py`）—— 空闲 `SYSCTRL=0xd343`（profile 已置 I2SEN）、I2SEN=0 时 PLL 仍锁（`SYSST=0x0211`、NOCLKS bit5=0），置回 I2SEN 才出现 SWITCHING(bit8) ⇒ 按他建议 **v2 删全部 I2SEN 动作**。
