@@ -280,7 +280,7 @@
 > **📚 「手势三件账（2026-11-28 归拢）」已逐字下沉** → `sessions/2026-12-05-§4-轮次叙事下沉.md` §F。
 
 ### 4.1 常设项（每轮/每收尾都做，不占维度）
-- **H1 资产清理** —— 正文 = `RESOURCES/README.md` §3；**2026-11-25 用户授权轮已实删 79 G**（`/tmp` 本项目 8 件 + `build/` 链接产物，`/` 82%→73%），执行记录与「明确不删」清单 = `reports/disk-cleanup-20261125.md`，取证 = `reports/tmp-forensics-20261125.md` / `reports/build-residue-verify-20261125.md`；`out-archive.py` KEEP 表同日修正（vk189/vk192 免误归档）。
+- **H1 资产清理**（⚠️ 本节 H1/H2 是**本 §4 内部编号**，与 `TASKS/HUMAN.md` 的 H1（WCN7861 v4 放行）/ H2（arm-smmu）**无关**；同理 `PROGRESS.md`/`TASKS/GAPS.md` 的「q24 h1」是 Q24 DT 臂试验号）—— 正文 = `RESOURCES/README.md` §3；**2026-11-25 用户授权轮已实删 79 G**（`/tmp` 本项目 8 件 + `build/` 链接产物，`/` 82%→73%），执行记录与「明确不删」清单 = `reports/disk-cleanup-20261125.md`，取证 = `reports/tmp-forensics-20261125.md` / `reports/build-residue-verify-20261125.md`；`out-archive.py` KEEP 表同日修正（vk189/vk192 免误归档）。
 - **phosh 系升级决策（2026-11-29，综合 4 lane）**：**不全量更新**。A 全对齐被 N 实测阻断（trixie 增量 `apt -s` = exit 100 / 12 条 Breaks，aptitude 首解 3 升/35 新/**66 删**；硬约束 = `Breaks: gsd<<49` + `Breaks: phosh-osk-stub`，glibc 不是门槛 max 2.39）；
   B 分层技术上可行（K：phoc 0.59 静态嵌 wlroots 0.20.2 / stevia 0.59 / gmobile 0.7.5 三件交叉编全绿）；**推荐 = phosh 留 0.46 + 按件选升（gmobile 0.7.5 最低成本、stevia 0.59 收益最大、phoc 0.59 只作设备窗实验）+ 上游化走补丁投 main**。N 的 podman 依赖真值见 `reports/phosh059-podman-feasibility-20261129.md`（18 deb 已落 `out/phosh059-sid-debs/`）；全账 `reports/phosh-upgrade-decision-20261129.md`。
 - **Limbus 线（2026-11-29 定因更正 + 两轮实验）**：真判据 = AppSealing `Root_Detection=1`（ErrCode 20059）而非模拟器检测，时间线与 SIGALRM 看门狗、6 个假说裁决见 `reports/limbus-logo-exit-20261129.md`；

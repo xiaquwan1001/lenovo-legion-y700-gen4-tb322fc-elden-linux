@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1504
+- 报告总数：1506
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -136,6 +136,7 @@
 | `t86` | 3 | `t86-reset-optional-r61-20261208.md` |
 | `t9` | 3 | `t9-sampler-restored-20261121.md` |
 | `t98` | 3 | `t98-device-acceptance-20261203.md` |
+| `warn` | 3 | `warn-triage-20261212.md` |
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
 | `backlog` | 2 | `backlog-consistency-r65-20261208.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
@@ -195,7 +196,6 @@
 | `v4l2loopback` | 2 | `v4l2loopback-73-upgrade-20261112.md` |
 | `vk127` | 2 | `vk127-sampling-20261017.md` |
 | `vk163` | 2 | `vk163-modular-20261026.md` |
-| `warn` | 2 | `warn-triage-20261212.md` |
 | `wd` | 2 | `wd-net-baseline-20261011.md` |
 | `BOUNDARY` | 1 | `BOUNDARY-2026-10-10-clean-base.md` |
 | `Q24` | 1 | `Q24-Q28-INDEX.md` |
@@ -274,6 +274,7 @@
 | `haptic` | 1 | `haptic-sound-fix-20261130.md` |
 | `hexagonrpc` | 1 | `hexagonrpc-upstream-registry-write-20261127.md` |
 | `hide` | 1 | `hide-android-partitions-20261119.md` |
+| `human` | 1 | `human-entries-audit-20261212.md` |
 | `hwdec` | 1 | `hwdec-iris-sm8750-feasibility-20261127.md` |
 | `in` | 1 | `in-device-stale-commands-audit-20261129.md` |
 | `incident` | 1 | `incident-accidental-m8-send-20261212.md` |
@@ -1958,6 +1959,12 @@
 - `t98-experiment-20261203.md` — T98 上机实验：foot 里收起 OSK 后再点输入区不回（机制定论）
 - `t98-ime-deactivate-20261203.md` — T98 修法：点输入区重新呼出 OSK（phoc+stevia 两件套）· 2026-12-03
 
+## `warn`（3）
+
+- `warn-triage-20261212.md` — check-doctor WARN 逐条归类 + §49 A3 三态（T129 方案 B）— 2026-12-12 第八十八轮 lane G1
+- `warn-triage-r90-20261212.md` — check-doctor WARN 逐条归类 — 2026-12-12（r90，主会话）
+- `warn-remediation-20261125.md` — 收尾 WARN 治理（2026-11-25 晚）—— 6 条 → 3 条，每条都给复现/取舍
+
 ## `apt`（2）
 
 - `apt-upgrade-applied-20261129.md` — 设备 apt 升级已执行（A 档「安全优先」推荐方案，2026-11-29 晚，父代理）
@@ -2252,11 +2259,6 @@
 
 - `vk163-modular-20261026.md` — vk163 — 驱动模块化在 7.3 日常线落地（上机验证通过）
 - `vk163-por-boot-latency-20261026.md` — vk163 真 POR 冷起：启动时延拆解与两处修复（2026-10-26）
-
-## `warn`（2）
-
-- `warn-triage-20261212.md` — check-doctor WARN 逐条归类 + §49 A3 三态（T129 方案 B）— 2026-12-12 第八十八轮 lane G1
-- `warn-remediation-20261125.md` — 收尾 WARN 治理（2026-11-25 晚）—— 6 条 → 3 条，每条都给复现/取舍
 
 ## `wd`（2）
 
@@ -2570,6 +2572,10 @@
 ## `hide`（1）
 
 - `hide-android-partitions-20261119.md` — 在文件管理器侧栏隐藏只读 Android / 持久化分区 — 机制调研 + 脚本 + 上机判据
+
+## `human`（1）
+
+- `human-entries-audit-20261212.md` — 「人工待办」多入口盘点 + 陈旧项归档 — 2026-12-12（r90）
 
 ## `hwdec`（1）
 
