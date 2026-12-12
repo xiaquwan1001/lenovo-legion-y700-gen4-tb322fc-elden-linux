@@ -328,6 +328,15 @@ backup_all() {
   for f in $HOST_BINS droidloom-package-helper droidloom-applications droidloom-doctor; do
     [ -f "$BIN/$f" ] && cp -a "$BIN/$f" "$BACKUP/$f"
   done
+  # 2026-12-12 修（PITFALLS #913）：install_new 会用 64 runtime 的 /usr/bin/* **全量**覆盖，
+  # 而上面这份名单只列 7 件 ⇒ 中途复位时 droidloom-{audio,ctl,devices,gpu-server} 无备份可恢复
+  # （2026-12-12 实测：设备在 apply:install 中途复位，4 件留成 0 字节，回滚后 cell 仍起不来）。
+  # 这里改为把 $BIN/droidloom* 全量收进备份（不改名单里的老件，只多备）。
+  for f in "$BIN"/droidloom*; do
+    [ -f "$f" ] || continue
+    b=$(basename "$f")
+    [ -f "$BACKUP/$b" ] || cp -a "$f" "$BACKUP/$b"
+  done
   sha256sum "$BACKUP"/* > "$BACKUP/SHA256SUMS" 2>/dev/null || true
 }
 
@@ -429,6 +438,13 @@ install_new() {
     [ -f "$PKG_DIR/host-bins/$f" ] || die "缺 $PKG_DIR/host-bins/$f"
     install -m755 "$PKG_DIR/host-bins/$f" "$BIN/$f"
   done
+  # PITFALLS #913：装完立刻核「runtime 包的 /usr/bin 件在 $BIN 里非空」。中文说明：install 若被
+  # 中途打断（设备复位/ENOSPC），会留下 0 字节目标件，此后 cell 起来也是假的（droidloomctl Exec format error）。
+  for f in "$PKG_DIR"/runtime/usr/bin/*; do
+    [ -f "$f" ] || continue
+    b=$(basename "$f")
+    [ -s "$BIN/$b" ] || die "安装后 $BIN/$b 为空（install 被中断？先看 phase log 与 dmesg）"
+  done
   # package-helper：64 官方件（上游 runuser 查找形态 B，check_helper_004 双形态兼容），双路径一致写入
   # （真实调用路径 = /usr/lib/droidloom/droidloom-package-helper，droidloomctl.rs:533,552）。
   [ -f "$PKG_DIR/runtime/usr/lib/droidloom/droidloom-package-helper" ] ||
@@ -453,6 +469,13 @@ rollback() {
     cp -a "$BACKUP/package.json" "$SHARE/package.json"
   for f in $HOST_BINS droidloom-package-helper droidloom-applications droidloom-doctor; do
     [ -f "$BACKUP/$f" ] && cp -a "$BACKUP/$f" "$BIN/$f"
+  done
+  # PITFALLS #913：备份里若有全量 droidloom* 件（新版 backup_all 会收），一律恢复
+  for f in "$BACKUP"/droidloom*; do
+    [ -f "$f" ] || continue
+    b=$(basename "$f")
+    case "$b" in SHA256SUMS) continue ;; esac
+    cp -a "$f" "$BIN/$b"
   done
   if [ -f "$BACKUP/cell.json" ]; then
     cp -a "$BACKUP/cell.json" "$CELL_JSON"

@@ -725,3 +725,4 @@
 | 692 | **#910** 把 ping 在 CALENDAR 标 `CANCELLED` 之后，`gate.sh` 的 D5 反而假红 | [910](sessions/910-ping标CANCELLED后D5反而假红-真源缺失回落到草稿旧日期.md) |
 | 693 | **#911** `apply-kernel-fragment.sh` 在外树（`K=` 非默认）上返回 0，但 `.config` 已被改成 **x86**；它自己的「逐条核对」只查片段里的符号 ⇒ 假绿 | [911](sessions/911-apply-kernel-fragment在外树产出x86配置-自检只查片段符号.md) |
 | 694 | **#912** 同一个镜像名出现在两个归档目录 ⇒ `vk-identity.py` 扫描出重复行，身份表恒「过期」且报「表独有 0 / 扫描独有 0」 | [912](sessions/912-vk-identity扫描重复行导致身份表恒过期-差异计数全0.md) |
+| 695 | **#913** droidloom 升级在 `apply:install` 中途设备复位 ⇒ 7 个 `/usr/bin/droidloom*` 留成 0 字节；旧回滚只备 3 件 ⇒ 「回滚成功」但 cell 仍起不来 | [913](sessions/913-droidloom升级install中途复位留下0字节件-旧回滚只备3件.md) |

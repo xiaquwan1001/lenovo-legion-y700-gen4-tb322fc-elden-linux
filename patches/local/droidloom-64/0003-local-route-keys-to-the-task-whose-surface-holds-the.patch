@@ -1,0 +1,69 @@
+From 493b8f5a53512d873380eab81d4ea2655bfad14d Mon Sep 17 00:00:00 2001
+From: elden lane <xuqianhui1001@users.noreply.github.com>
+Date: Fri, 12 Dec 2026 17:50:00 +0800
+Subject: [PATCH] local: route keys to the task whose surface holds the
+ text input (rebased onto v0.1.0-64)
+
+Verbatim replay of patches/local/droidloom-58/0003 onto v0.1.0-64
+(67eff7a): `git apply` lands all 4 hunks with offsets, no manual edit.
+Upstream moved only by insertion, so the three keyboard call sites kept
+their shape (`main.rs`: key_target definition 58@3649 -> 64@2827-2834,
+press_key 58@3705 -> 64@3758, repeat_key 58@3677 -> 64@3730,
+release_key 58@3705 -> 64@3702/3758 block; offsets 37/53 lines).
+
+A touch moves Android's focus but not the compositor's, so keys went to
+the previously entered task and Android dropped them; an on-screen
+keyboard's BackSpace went nowhere (upstream #74, closed "we're not taking
+the patch").
+
+Local change (T43c/T55).
+---
+ graphics/droidloom-wayland/src/main.rs | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/graphics/droidloom-wayland/src/main.rs b/graphics/droidloom-wayland/src/main.rs
+index b1a7d35..ebde7c9 100644
+--- a/graphics/droidloom-wayland/src/main.rs
++++ b/graphics/droidloom-wayland/src/main.rs
+@@ -2827,6 +2827,14 @@ impl App {
+         Ok(())
+     }
+ 
++    /// Route key events to the task the host keyboard entered; a touch moves
++    /// Android's focus without moving the compositor's, so the surface that
++    /// enabled text input is the fallback that keeps on-screen keyboard keys on
++    /// the editor the user touched.
++    fn key_target(&self) -> Option<TaskObjectId> {
++        self.focused.or(self.text_input.entered)
++    }
++
+     fn set_focus(&mut self, object: Option<TaskObjectId>) -> Result<(), PresenterError> {
+         if self.focused == object {
+             return Ok(());
+@@ -3702,7 +3710,7 @@ impl KeyboardHandler for App {
+         {
+             self.activation.input(serial, data.seat(), surface);
+         }
+-        if let Some(object) = self.focused
++        if let Some(object) = self.key_target()
+             && let Err(error) = self
+                 .input_time(input_time::Device::Keyboard, event.time)
+                 .and_then(|time| {
+@@ -3730,7 +3738,7 @@ impl KeyboardHandler for App {
+         event: KeyEvent,
+     ) {
+         self.clipboard.serial(serial);
+-        if let Some(object) = self.focused
++        if let Some(object) = self.key_target()
+             && let Err(error) = self
+                 .input_time(input_time::Device::Keyboard, event.time)
+                 .and_then(|time| {
+@@ -3758,7 +3766,7 @@ impl KeyboardHandler for App {
+         event: KeyEvent,
+     ) {
+         self.clipboard.serial(serial);
+-        if let Some(object) = self.focused
++        if let Some(object) = self.key_target()
+             && let Err(error) = self
+                 .input_time(input_time::Device::Keyboard, event.time)
+                 .and_then(|time| {

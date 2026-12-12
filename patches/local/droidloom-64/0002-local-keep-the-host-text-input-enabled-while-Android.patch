@@ -1,0 +1,161 @@
+From 90f38778abd91d30a44bf6a50ed494dc7ee626b9 Mon Sep 17 00:00:00 2001
+From: elden lane <xuqianhui1001@users.noreply.github.com>
+Date: Fri, 12 Dec 2026 17:50:00 +0800
+Subject: [PATCH] local: keep the host text input enabled while Android
+ restarts its IME (rebased onto v0.1.0-64)
+
+Semantic port of patches/local/droidloom-58/0002 (same two breaks of the
+same causal chain, no new behaviour) onto v0.1.0-64 (67eff7a), where
+graphics/droidloom-wayland/src/text_input.rs grew from 582 to 717 lines
+(capitalization hints / surrounding text / multi-line editor records and
+the new text_input/panel.rs). Upstream 64 still has no `held`:
+`git grep -n held -- graphics/droidloom-wayland/src/text_input.rs` = rc=1.
+
+Hunk mapping (58 line -> 64 line):
+  @69  struct field `held`            -> @84
+  @117 `held: false` in new()         -> @134
+  @228 `held = false` in disconnect() -> @261
+  @240 `focused_task.is_none_or(...)` -> @273 (same predicate, 64 keeps
+       `.cloned()` and the surrounding-text block untouched)
+  @240 withheld-disable block         -> @273 after `desired` (before the
+       `desired == self.enabled` early return; equivalent position, the
+       conditions are mutually exclusive)
+  @251 `held = false` (no resource)   -> @290
+  @258 forced-enable (`held`)         -> @297 (`previous.as_ref()` because
+       64 takes `previous: Option<Editor>` the same way)
+  @261 `held = false` (disable path)  -> @310
+  @498 unit test                      -> @600 (uses 64's `editor_with()`
+       helper and the new Editor fields via `..editor.clone()`)
+
+Local change (T38/T43b).
+---
+ graphics/droidloom-wayland/src/text_input.rs | 65 +++++++++++++++++++++++++++-
+ 1 file changed, 63 insertions(+), 2 deletions(-)
+
+diff --git a/graphics/droidloom-wayland/src/text_input.rs b/graphics/droidloom-wayland/src/text_input.rs
+index 05a9d4c..e4a621a 100644
+--- a/graphics/droidloom-wayland/src/text_input.rs
++++ b/graphics/droidloom-wayland/src/text_input.rs
+@@ -84,6 +84,9 @@ pub(super) struct TextInput {
+     panel_manager: Option<panel::DenialTextInputPanelManagerV1>,
+     panel: Option<panel::DenialTextInputPanelV1>,
+     dismissed: Option<Editor>,
++    /// T38 (#65): set while a host `disable()` was withheld because the
++    /// text-input surface is still entered; see `update()`.
++    held: bool,
+     /// The host keyboard's layout, given to the input method on each
+     /// connection and whenever it changes.
+     keyboard_layout: Option<Hint>,
+@@ -134,6 +137,7 @@ impl TextInput {
+             panel_manager: None,
+             panel: None,
+             dismissed: None,
++            held: false,
+             keyboard_layout: None,
+         })
+     }
+@@ -261,6 +265,7 @@ impl TextInput {
+ 
+     pub fn disconnect(&mut self) {
+         self.dismissed = None;
++        self.held = false;
+         self.client = None;
+         self.editor = None;
+         self.incoming.clear();
+@@ -273,9 +278,28 @@ impl TextInput {
+         let desired = self.editor.as_ref().filter(|editor| {
+             editor.active
+                 && editor.task != 0
+-                && Some(editor.task) == focused_task
++                // T43b (local): the host OSK is a layer surface that holds the
++                // compositor keyboard focus while mapped, so the Android client
++                // waiting for text input is not the focused task. Requiring the
++                // task to be focused deadlocks as soon as the OSK has ever been
++                // shown (no enable => no OSK => never focused again). `entered`
++                // already ties the request to this client's own text-input
++                // surface, so accept "no focused Android task" as well.
++                && focused_task.is_none_or(|task| task == editor.task)
+                 && self.entered.is_some()
+         }).cloned();
++        // T38 (#65), break ① of the causal chain: Android's `showSoftInput`
++        // always fails for the headless IME, so IMMS retracts the IME on every
++        // app-driven input restart (`start input restarting=true`). Faithfully
++        // forwarding that as `zwp_text_input_v3.disable()` folds the host OSK
++        // away, and because `Editor.needs_enable()` only keys on task/session,
++        // the keyboard can never be raised again. While the host surface is
++        // still entered, withhold the disable (and the `enabled` transition);
++        // a real Leave clears `entered` and disables as before.
++        if desired.is_none() && self.enabled.is_some() && self.entered.is_some() {
++            self.held = true;
++            return;
++        }
+         if desired == self.enabled {
+             return;
+         }
+@@ -290,6 +314,7 @@ impl TextInput {
+         self.enabled = desired.clone();
+         let Some(resource) = &self.resource else {
+             self.enabled = None;
++            self.held = false;
+             return;
+         };
+         if let Some(editor) = desired.as_ref() {
+@@ -297,7 +322,17 @@ impl TextInput {
+             // Re-enabling consumes the compositor's touch authorization twice
+             // and dismisses the panel immediately. A show request refreshes
+             // the existing editor, without resetting its Wayland lifecycle.
+-            if editor.needs_enable(previous.as_ref()) {
++            // T38 (#65), break ②: while a disable was withheld above (`held`),
++            // Android's IME has been retracted behind droidloom's back; a newer
++            // `show_request` means the user tapped the editor again, so force a
++            // fresh `enable()` even though task/session are unchanged and
++            // `needs_enable()` would suppress it.
++            let forced = self.held
++                && previous
++                    .as_ref()
++                    .is_some_and(|old| old.show_request < editor.show_request);
++            self.held = false;
++            if editor.needs_enable(previous.as_ref()) || forced {
+                 resource.enable();
+             }
+             let (hint, purpose) = content_type(editor.input_type);
+@@ -310,6 +345,7 @@ impl TextInput {
+             }
+         } else {
+             resource.disable();
++            self.held = false;
+         }
+         resource.commit();
+         self.serial = self.serial.wrapping_add(1);
+@@ -600,6 +636,31 @@ mod tests {
+         .unwrap()
+     }
+ 
++    #[test]
++    fn t38_withholds_disable_while_entered_and_holds_state() {
++        let mut input = fixture();
++        let editor = editor_with(8, 1, 143, 1);
++        input.editor = Some(editor.clone());
++        input.enabled = Some(editor.clone());
++        input.entered = Some(TaskObjectId(7));
++        // Android retracts the IME (active=false) but the host surface is still
++        // entered: the disable must be withheld and `enabled` kept, so a later
++        // identical editor record short-circuits without churning the host.
++        input.editor = Some(Editor {
++            active: false,
++            ..editor.clone()
++        });
++        input.update(Some(143));
++        assert!(input.outgoing.is_empty());
++        assert!(input.held);
++        assert_eq!(input.enabled, Some(editor));
++        // A real Leave (entered=None) still disables.
++        input.entered = None;
++        input.update(None);
++        assert!(!input.held);
++        assert_eq!(input.enabled, None);
++    }
++
+     #[test]
+     fn edits_are_committed_as_one_session_bound_transaction() {
+         let mut input = fixture();

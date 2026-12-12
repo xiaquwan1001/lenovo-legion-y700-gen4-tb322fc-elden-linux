@@ -37,6 +37,7 @@
 
 > **📚 第八十九轮（2026-12-12，三句放行后：droidloom 64 升级 / #119 评论 / 传感器立项）指针**（派单 = `.pi/plans/2026-12-12-r89/`）：
 > droidloom #119 评论**已投**（comment `7649240748`，`2026-12-12T09:35:14Z`；回读 strip 后 byte-identical）=`reports/droidloom-119-comment-r89-20261212.md`、台账 `patches-userland/droidloom-camera-stub-20261212/SENT.md`。
+> droidloom 61→64 升级**第一次失败并已回滚**：设备在 `apply:install` 中途复位 ⇒ 7 个 `/usr/bin/droidloom*` 留 0 字节（`droidloomctl: Exec format error`），回滚只备 3 件故补不齐 —— 已修脚本（备份/回滚改「按写入面全量」+ 装后非空不变量）与 `PITFALLS #913`；设备已恢复到 61 且五项基线与升级前一致 =`reports/droidloom-64-land-r89-20261212.md`；宿主件备料可用（`out/droidloom-64/runtime-bins/`，0002/0003 已移植，`cargo test` 120 passed）
 > 传感器面**已立项**（三级判据：`devInitCheck: 0` 空列 → accel 有数 → 阴性对照；前置阻断 = cell 镜像无 sensors HAL、需镜像 fork 或上游 PR；gyro 无数据源/compass 未验为诚实边界）=`TASKS/next/T131.md`、`reports/droidloom-sensors-project-r89-20261212.md`；上游 issue 草稿（未发）`patches-userland/droidloom-sensors-20261212/UPSTREAM-NOTE.md`。
 
 > **📚 非上游改动 → 上游替代清单（2026-12-11，只读盘点）**：逐条判「能换上游 / 在飞 / 必须留」，含三条可立即消掉的本地件（a830 chip id + Mesa divert、rpmhpd 死代码）与风险排序，见 `reports/upstream-replacement-inventory-20261211.md`。
