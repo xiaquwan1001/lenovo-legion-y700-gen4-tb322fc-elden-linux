@@ -1,0 +1,32 @@
+[Unit]
+# droidloom 的 host broker（droidloom-devices）把 cell 相机 provider 的 CameraList 请求
+# 翻成 Properties.Get("org.braun.Camera1","Cameras")；Phonewave 上这由 braun 提供，
+# 桌面 Linux 没有（上游 issue #119）。本 unit 提供一个只做枚举的桩。
+Description=braun camera enumeration stub (org.braun.Camera1 on the system bus)
+# 时序是硬约束：cell 的相机 provider 只在启动时枚举（重试 30×2 s，
+# android/camera/droidloom-camera-service/src/main.rs:84-85），而 cell 由 droidloomd 拉起
+# （user droidloom.service 的 ExecStartPre=`systemctl start droidloomd.service`）⇒ 桩必须在
+# droidloomd 之前占住 org.braun，否则那一轮读数仍是 0 台。
+After=dbus.service
+Before=droidloomd.service
+Wants=dbus.service
+
+[Service]
+# Type=dbus：unit 的「启动完成」= 名字已在 system bus 上，正是本桩唯一要保证的事
+Type=dbus
+BusName=org.braun
+User=@STUB_USER@
+Group=@STUB_USER@
+ExecStart=/usr/local/libexec/droidloom-braun-camera-stub
+Restart=on-failure
+RestartSec=1
+# 桩只说话：不写文件、不碰设备、只开 AF_UNIX
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

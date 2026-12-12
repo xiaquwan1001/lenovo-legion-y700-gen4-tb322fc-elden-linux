@@ -31,6 +31,10 @@
 > **G2 空档的可行性判词**（相机 = 「可做」：cell 侧 HAL/VINTF/init/broker/socket 全在跑，只缺宿主 `org.braun.Camera1`，~50–100 行 D-Bus 桩即可 0→1；传感器 = 「立项级」：缺 HAL+broker 端点+supervisor 白名单，且 gyro/compass 宿主**无数据源**；Waydroid 那套件三处接口面不同、**不可原地复用**）=`reports/droidloom-cam-sensor-feasibility-r87-20261212.md`。
 > **coresight CTCU/TPDA 已合入上游**（Greg KH 四封 applied 通知：v2 两枚patch × `char-misc-testing`/`char-misc-next`，`27ac8d26ec3d` ctcu / `c6ce787f576b` tpda，Suzuki committer `2026-12-11T17:37:56Z`，随 `coresight-next-v7.5` pull；未进 mainline/linux-next（404）；patchwork 仍 new 不可信）=`reports/gregkh-coresight-applied-r87-20261212.md`；连带 `CALENDAR.tsv` 的 12-18 ping-07 改 CANCELLED（撤稿四）。
 
+> **📚 第八十八轮（2026-12-12，放行落位批，用户已放行 H49/H50；PI 暂不做）指针**（派单 = `.pi/plans/2026-12-12-r88/`）：
+> H49 + H50 落位（cell-net 脚本设备件 sha = 主机件 `e97a7bcc…`、设备上 `--selftest` 107/0；**相机枚举 0→1**：宿主 `org.braun.Camera1` 桩 = Python3+PyGObject/GDBus，`Number of camera devices: 1`，停桩+重启 cell 回 0/起桩回 1 三态齐）=`reports/h49-h50-land-r88-20261212.md`（源件 `patches-userland/droidloom-camera-stub-20261212/`）。
+> H48 口径更新（用户「跟上游最新即可」，原话「7.0」为打字错）：四路现查**最新 = droidloom `v0.1.0-64`**（releases/tags/packages 三路一致，base 仍 49、`#112` 成立；内核面 vk206 = 7.4-rc6 已在上游最新之上）=`reports/h48-upstream-refresh-r88-20261212.md`。
+
 > **📚 非上游改动 → 上游替代清单（2026-12-11，只读盘点）**：逐条判「能换上游 / 在飞 / 必须留」，含三条可立即消掉的本地件（a830 chip id + Mesa divert、rpmhpd 死代码）与风险排序，见 `reports/upstream-replacement-inventory-20261211.md`。
 > **📚 分叉收敛第一批（2026-12-11，含两次设备侧事故的完整记录）**：q6apm GPR dest-domain 回移、rpmhpd 删死码、a830 回 5000 + Mesa 回发行版；设备已跑 vk201（`g029229cf2016`）并进 boot_b，见 `reports/divergence-convergence-20261211.md`。
 

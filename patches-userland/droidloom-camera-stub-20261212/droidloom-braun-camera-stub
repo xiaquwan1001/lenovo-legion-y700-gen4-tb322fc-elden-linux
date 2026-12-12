@@ -1,0 +1,138 @@
+#!/usr/bin/python3
+# droidloom-braun-camera-stub — 宿主 system bus 上的 braun 相机枚举桩（只有枚举，没有帧）。
+#
+# 为什么存在：
+#   droidloom 的 host broker（runtime/droidloom-devices/src/main.rs）把 cell 相机 provider 的
+#   `Message::CameraList` 翻成一次 D-Bus 调用 —— `Properties.Get("org.braun.Camera1", "Cameras")`
+#   （`cameras()`，main.rs:261-283），拿到的 aa{sv} 每条再经 `camera_from()`（main.rs:229-259）
+#   逐字段读 id/name/facing/width/height/zoom/lens。这个接口在 Phonewave 上由 braun 提供，
+#   Debian 没有等价物（上游 issue #119）⇒ 没桩时 broker 打
+#   `droidloom-devices: no cameras from braun: …` 并回空表，cell 内 cameraserver 就是
+#   `Number of camera devices: 0`。本桩补的就是这一个属性。
+#
+# 边界（有意如此）：
+#   `Connect()` 一律回 org.freedesktop.DBus.Error.NotSupported —— braun 的会话协议是
+#   SOCK_SEQPACKET + 私有消息 + BGRA 共享槽（android/camera/droidloom-camera/src/braun.rs），
+#   本桩不实现。于是 Android 侧只“看见”一台相机；任何真开流的应用会拿到
+#   CameraUnavailable，而不是假帧。
+#
+# 时序（provider 只重试 30 × 2 s，见 camera-service/src/main.rs:84-85）：
+#   桩必须在 cell 相机 provider 启动之前就已经占住 org.braun，否则本轮枚举仍是 0。
+
+import sys
+import warnings
+
+from gi.repository import Gio, GLib
+
+# 本桩只用一次导出：PyGObject 把 Gio.DBusConnection.register_object 标了 DeprecationWarning
+# （推荐 closures 变体，但该变体在不同 PyGObject 版本上名字/签名不一致），这里保留稳定形态并把
+# 那一条警告从 journal 里滤掉，免得和真错误混在一起。
+warnings.filterwarnings("ignore", message=".*register_object is deprecated.*")
+
+BUS_NAME = "org.braun"
+OBJECT_PATH = "/org/braun"
+CAMERA_INTERFACE = "org.braun.Camera1"
+PROPERTIES_INTERFACE = "org.freedesktop.DBus.Properties"
+
+# braun 的 Cameras 属性：一条记录。width/height 是应用配置流时用的登记尺寸，
+# 本桩不出帧（Connect 失败），所以取值只是“一个说得过去的竖幅全帧”。
+CAMERA = {
+    "id": GLib.Variant("s", "0"),
+    "name": GLib.Variant("s", "elden camera (enumeration stub)"),
+    "facing": GLib.Variant("s", "back"),
+    "width": GLib.Variant("u", 1920),
+    "height": GLib.Variant("u", 1080),
+    "zoom": GLib.Variant("d", 1.0),
+    "lens": GLib.Variant("b", False),
+}
+CAMERAS = GLib.Variant("aa{sv}", [CAMERA])
+
+INTROSPECTION_XML = """
+<node>
+  <interface name="org.freedesktop.DBus.Properties">
+    <method name="Get">
+      <arg type="s" name="interface_name" direction="in"/>
+      <arg type="s" name="property_name" direction="in"/>
+      <arg type="v" name="value" direction="out"/>
+    </method>
+    <method name="GetAll">
+      <arg type="s" name="interface_name" direction="in"/>
+      <arg type="a{sv}" name="properties" direction="out"/>
+    </method>
+  </interface>
+  <interface name="org.braun.Camera1">
+    <method name="Connect">
+      <arg type="h" name="session" direction="out"/>
+    </method>
+  </interface>
+</node>
+"""
+
+
+def log(message):
+    print(f"droidloom-braun-camera-stub: {message}", file=sys.stderr, flush=True)
+
+
+def on_method_call(connection, sender, path, interface, method, parameters, invocation):
+    if interface == PROPERTIES_INTERFACE:
+        if method == "Get":
+            interface_name, property_name = parameters.unpack()
+            if (interface_name, property_name) == (CAMERA_INTERFACE, "Cameras"):
+                invocation.return_value(GLib.Variant("(v)", (CAMERAS,)))
+                return
+            invocation.return_dbus_error(
+                "org.freedesktop.DBus.Error.UnknownProperty",
+                f"{interface_name} has no property {property_name}",
+            )
+            return
+        if method == "GetAll":
+            (interface_name,) = parameters.unpack()
+            if interface_name in (CAMERA_INTERFACE, ""):
+                invocation.return_value(GLib.Variant("(a{sv})", ({"Cameras": CAMERAS},)))
+                return
+            invocation.return_value(GLib.Variant("(a{sv})", ({},)))
+            return
+    if interface == CAMERA_INTERFACE and method == "Connect":
+        invocation.return_dbus_error(
+            "org.freedesktop.DBus.Error.NotSupported",
+            "this host only enumerates cameras through org.braun; no braun session is available",
+        )
+        return
+    invocation.return_dbus_error(
+        "org.freedesktop.DBus.Error.UnknownMethod",
+        f"{interface}.{method} is not implemented by this stub",
+    )
+
+
+def main():
+    node = Gio.DBusNodeInfo.new_for_xml(INTROSPECTION_XML)
+    loop = GLib.MainLoop()
+    def on_bus_acquired(connection, name):
+        for info in node.interfaces:
+            connection.register_object(OBJECT_PATH, info, on_method_call, None, None)
+        log(f"exported {OBJECT_PATH} on {name}")
+
+    def on_name_acquired(connection, name):
+        log(f"owning {name} on the system bus")
+
+    def on_name_lost(connection, name):
+        if connection is None:
+            log(f"cannot reach the system bus to own {name}")
+        else:
+            log(f"lost {name}")
+        loop.quit()
+
+    Gio.bus_own_name(
+        Gio.BusType.SYSTEM,
+        BUS_NAME,
+        Gio.BusNameOwnerFlags.NONE,
+        on_bus_acquired,
+        on_name_acquired,
+        on_name_lost,
+    )
+    loop.run()
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
