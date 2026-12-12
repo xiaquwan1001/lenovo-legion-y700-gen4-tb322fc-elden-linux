@@ -14,7 +14,8 @@
 | `scripts/` 子目录 | 15 个（**不拍平**，改为按域检查） | 15 个（★ 保持） |
 | 检查入口 | 全量 63 门（10.6 s）/ `--only` 单门 | 全量 **64 门**（10.9 s）/ `--only` 单门 / **`--domain <域>` 局部** |
 | 域 | — | **6 域**（kernel 13 / device 14 / docs 17 / mail 6 / ledger 8 / host 6），每门恰好一域，每次自校验 |
-| `.pi/sessions/` | **1.2 G**（294 jsonl + 128 会话目录） | **448 M**（78 jsonl + 48 目录）；762.2 MiB → **179.3 MiB** tar.zst |
+| `.pi/sessions/` | **1.2 G**（294 jsonl + 128 会话目录 + subagent-artifacts 206 M） | **448 M**（78 jsonl + 48 目录 + subagent-artifacts 206 M）；762.2 MiB → **179.3 MiB** tar.zst |
+| `subagent-artifacts/` | 206 M / 1297 件，最老 mtime 2026-12-05 13:59 | **同 7 天窗口，但按 mtime 判**（无日期前缀）；现查 **0 件超窗** |
 | `check-doctor` | FAIL=0 / WARN=0 | **FAIL=0 / WARN=0**（全量 10.9 s；fast 3.7 s） |
 | `check-doc-assets` | PASS | **PASS**（2559 条 / missing 0） |
 
@@ -79,8 +80,9 @@ bash scripts/check-doctor.sh --domain kernel        # 只跑内核面（4.8 s）
 | ② | `tar -tf` 清单条数 ≥ 顶层件数 |
 | ③ | 逐件清单 `MANIFEST-<stamp>.tsv`（size / type / path）+ `ARCHIVES.tsv`（总字节 / zst 大小 / sha256 / 件数）落盘 |
 
-边界口径 = **文件名里的日期**（`YYYY-MM-DDT…jsonl` / `YYYY-MM-DDT…<uuid>/`），不看 mtime（checkout 会重置）；
-`subagent-artifacts/` 与 `*.sh` 不计。反作弊 `--selftest` = 5 条（假目录）：边界筛选 / apply 后旧删新留 / zstd -t / MANIFEST / 无 zstd 时 rc≠0 且**不裸删**（K5 用 `ZSTD_BIN` 测试钩子，不改判据）。
+边界口径分两类（脚本与 §65 门必须一致）：**A 类** = 会话轨迹（`*.jsonl` / `<ts>_<uuid>/`）按**文件名前缀日期**（checkout 会重置 mtime）；
+**B 类** = `subagent-artifacts/` 一级条目按 **mtime**（文件名是 uuid、没有日期；构件 mtime 由产出时刻决定）。`*.sh` 与 `.last-cleanup` 不计。
+`--no-subagent` 可关闭 B 类。反作弊 `--selftest` = **6 条**（假目录）：边界筛选 / apply 后旧删新留 / zstd -t / MANIFEST / 无 zstd 时 rc≠0 且**不裸删**（K5 用 `ZSTD_BIN` 测试钩子，不改判据）/ **K6 subagent-artifacts 按 mtime：老件入选、新件不入选**。
 
 ### 2.2 实跑读数
 
@@ -100,8 +102,13 @@ bash scripts/check-doctor.sh --domain kernel        # 只跑内核面（4.8 s）
 ### 2.3 新增 §65 门（防「归档一次性、之后又涨回 1.2 G」）
 
 `scripts/doctor/65-sessions-window.sh`：`.pi/sessions` 有早于 7 天未归档件 ⇒ `[warn]` 并点名件数 + 最老日期 + 一条可直接跑的归档命令；无超窗件 ⇒ `[ok]`；目录不存在 ⇒ `[ok]`（诚实「不适用」，不当未核）。
-反作弊 4 条（超窗必 warn / 窗口内不误报 / 无目录不判未核 / `SESSIONS_KEEP_DAYS` 生效）。已接入 `ALL` + `FAST` + `docs` 域。
-现查：`[ok] 无超过 7 的未归档件（边界 2026-12-05；现存 130 件）`。
+反作弊 **5 条**（超窗必 warn 且点名 A/B 两类件数 / 窗口内不误报 / 无目录不判未核 / `SESSIONS_KEEP_DAYS` 生效 / subagent-artifacts 新件不误报）。已接入 `ALL` + `FAST` + `docs` 域。
+现查：`[ok] 无超过 7 天的未归档件（边界 2026-12-05；现存 130 个一级条目）`。
+
+> **与 pi 自带清理的关系**：`subagent-artifacts/.last-cleanup`（epoch 1797055126 = 2026-12-12 13:58）说明 pi 自己也做 cleanup，
+> 现查最老件 mtime = 2026-12-05 13:59（已在 7 天窗口内，所以本轮 **0 件可归档**）。
+> 本节的定位 = **统一口径 + 可审计**：窗口以 `SESSIONS_KEEP_DAYS`（默认 7）为准，脚本给可复跑入口、门给触发点，
+> 两者判据同源（A 类文件名日期 / B 类 mtime），不会因为 pi 侧窗口变化而静默漂移。
 
 ---
 
@@ -118,6 +125,6 @@ timeout -k 10 600 bash scripts/check-doctor.sh           # FAIL=0 / WARN=0
 
 ## 4 遗留
 
-- `subagent-artifacts/`（206 MiB，无日期前缀、按 mtime 判断）**未纳入**本次归档（它有独立生命周期，且属于 pi-subagents
-  的中间产物目录）。要清就单独做：`find .pi/sessions/subagent-artifacts -mtime +7` 人工过一遍再压。
-- 下次归档建议每周一次（`--apply`），或由 §65 变 warn 时触发。
+- `subagent-artifacts/` **已纳入同一 7 天窗口**（用户 2026-12-12 追加：「一样的保留 7 天」）；本轮实跑 0 件可归档
+  （最老 mtime 2026-12-05 13:59，仍在窗口内）。以后由 §65 门在超窗时点名，或每周手动 `--apply`。
+- 下一步可选项：把 `--apply` 挂到一个 systemd `--user` timer（每周一次），门作为兜底审计；目前未挂（避免无人值守删数据）。

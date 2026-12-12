@@ -10,7 +10,8 @@
 #   scripts/sessions-archive-old.sh                 # dry-run（默认 7 天）：只打印将被归档的件数/大小
 #   scripts/sessions-archive-old.sh --days 7
 #   scripts/sessions-archive-old.sh --apply         # 真归档：tar→zstd→zstd -t→清单→三关全过才删原件
-#   scripts/sessions-archive-old.sh --selftest      # 5 条阴控（假目录，绝不碰真 .pi/sessions）
+#   scripts/sessions-archive-old.sh --selftest      # 6 条阴控（假目录，绝不碰真 .pi/sessions）
+#   scripts/sessions-archive-old.sh --no-subagent   # 不纳入 subagent-artifacts/（默认纳入，按 mtime 判）
 #
 # 判据（三关全过才删原件；任一不过 ⇒ 保留原件并 rc=1）
 #   ① 压缩件 `zstd -t` 通过；② tar 清单条数 ≥ 顶层件数；③ 清单 + MANIFEST.tsv 落盘（含 sha256/大小/恢复命令）。
@@ -22,6 +23,7 @@ ROOT_SELF="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
 SESS_DEFAULT="$PWD/.pi/sessions"
 DEST_DEFAULT="$PWD/archive/pi-sessions"
 DAYS=7
+INCLUDE_SUBAGENT=1   # subagent-artifacts/ 没有日期前缀 ⇒ 按 mtime 判（用户 2026-12-12：一样保留 7 天）
 ZSTD_BIN="${ZSTD_BIN:-zstd}"   # 测试钩子：selftest K5 用它模拟「机器上没有 zstd」
 APPLY=0
 SELFTEST=0
@@ -32,6 +34,7 @@ while [ $# -gt 0 ]; do
 	--selftest) SELFTEST=1 ;;
 	--apply) APPLY=1 ;;
 	--dryrun-list) DRYRUN_LIST=1 ;;
+	--no-subagent) INCLUDE_SUBAGENT=0 ;;
 	--days) DAYS="${2:?--days 需要数字}"; shift ;;
 	--days=*) DAYS="${1#--days=}" ;;
 	*) echo "sessions-archive-old: 未知参数 $1（--apply / --days N / --selftest）" >&2; exit 2 ;;
@@ -42,8 +45,9 @@ done
 SESS="${SESS_DIR:-$SESS_DEFAULT}"
 DEST="${DEST_DIR:-$DEST_DEFAULT}"
 BOUNDARY="${BOUNDARY:-$(date -d "$DAYS days ago" +%F 2>/dev/null)}"
+BOUNDARY_EPOCH=$(date -d "$BOUNDARY" +%s 2>/dev/null || echo 0)
 
-# ---- 选件：文件名前缀日期 < BOUNDARY ----
+# ---- 选件：会话件按文件名前缀日期 < BOUNDARY；subagent-artifacts/ 按 mtime < 边界日 00:00 ----
 _old_list() {
 	local e b d
 	[ -d "$SESS" ] || return 0
@@ -55,6 +59,17 @@ _old_list() {
 		case "$d" in [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;; *) continue ;; esac
 		[ "$d" \< "$BOUNDARY" ] && printf '%s\n' "$b"
 	done
+	# subagent-artifacts/：文件名是 uuid、无日期 ⇒ 按 mtime（构件 mtime 由产出时刻决定，不被 checkout 重置）
+	if [ "$INCLUDE_SUBAGENT" = 1 ] && [ -d "$SESS/subagent-artifacts" ]; then
+		local e2 b2 m2
+		for e2 in "$SESS/subagent-artifacts"/*; do
+			[ -e "$e2" ] || continue
+			b2=$(basename "$e2")
+			case "$b2" in .last-cleanup) continue ;; esac
+			m2=$(stat -c %Y "$e2" 2>/dev/null || echo 0)
+			[ "$m2" -lt "$BOUNDARY_EPOCH" ] && printf 'subagent-artifacts/%s\n' "$b2"
+		done
+	fi
 }
 
 if [ "$SELFTEST" = 1 ]; then
@@ -66,6 +81,10 @@ if [ "$SELFTEST" = 1 ]; then
 	printf '{"old":2}\n' > "$T/.pi/sessions/2026-01-01T00-00-00-001Z_o.jsonl"
 	printf '{"new":1}\n' > "$T/.pi/sessions/2099-01-01T00-00-00-002Z_n.jsonl"
 	printf '{"new":2}\n' > "$T/.pi/sessions/2099-01-01T00-00-00-000Z_b/y.jsonl"
+	mkdir -p "$T/.pi/sessions/subagent-artifacts"
+	printf 'old\n' > "$T/.pi/sessions/subagent-artifacts/old_worker_output.md"
+	printf 'new\n' > "$T/.pi/sessions/subagent-artifacts/new_worker_output.md"
+	touch -d '2026-01-01' "$T/.pi/sessions/subagent-artifacts/old_worker_output.md"
 	_env() { SESS_DIR="$T/.pi/sessions" DEST_DIR="$T/archive/pi-sessions" BOUNDARY=2026-12-05 "$ROOT_SELF" "$@"; }
 	_rc=0
 	_list=$(_env --dryrun-list 2>/dev/null)
@@ -106,7 +125,14 @@ if [ "$SELFTEST" = 1 ]; then
 	else
 		printf '  [FAIL] K5 无 zstd 却删了原件\n'; _rc=1
 	fi
-	[ "$_rc" -eq 0 ] && printf '  SELFTEST OK（5 条断言，全部在假目录内）\n'
+	# K6 subagent-artifacts 按 mtime：老件入选、新件不入选
+	_sl=$(_env --dryrun-list 2>/dev/null | grep '^subagent-artifacts/' || true)
+	if printf '%s' "$_sl" | grep -q 'old_worker_output.md' && ! printf '%s' "$_sl" | grep -q 'new_worker_output.md'; then
+		printf '  [ok]   K6 subagent-artifacts 按 mtime：老件入选、新件不入选\n'
+	else
+		printf '  [FAIL] K6 subagent-artifacts mtime 判据不对：%s\n' "$_sl"; _rc=1
+	fi
+	[ "$_rc" -eq 0 ] && printf '  SELFTEST OK（6 条断言，全部在假目录内）\n'
 	exit "$_rc"
 fi
 
