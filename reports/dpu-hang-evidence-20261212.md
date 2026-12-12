@@ -1,7 +1,7 @@
 # DPU 卡死/重启 证据报告 — 20261212
 
 > 设备：TB322FC / elden（HA2EXB0E），内核 `7.4.0-rc6-debug-vk189-suspend-g06781135fc2d`（Dec 11 10:05:35 build）
-> 采集：2026-12-12 11:11–11:25 CST，**纯只读 ssh**（`root@192.168.7.1`），设备侧零写盘；证据包 `~/hw-stability/evidence/inbox/20261212-y700-elden-dpu-hang/`
+> 采集：2026-12-12 11:11–11:25 CST，**纯只读 ssh**（`root@192.168.7.1`），设备侧零写盘；证据包 `out/dpu-hang-20261212/`（17 文件 / 334,985 B；原写 `~/hw-stability/evidence/inbox/…`，该仓 2026-12-12 11:4x 被退役归档，证据已从 `~/archive/2026-12-12-hw-stability-retirement/hw-stability-tree.tar.zst` 原样取回仓内）
 > 用户报告：「平板的 DPU 好像有问题会让整机卡住重启」
 
 ## 1. 数字结论
@@ -75,6 +75,9 @@ ssh root@192.168.7.1 'for n in -5 -4 -3 -2 -1 0; do echo -n "$n "; journalctl -b
 ```
 
 ## 5 父会话复核追加（2026-12-12 11:3x CST，只读）
+
+> **证据归属变动（11:5x 复核时发现）**：`~/hw-stability` 仓于 2026-12-12 11:38–11:47 被**整体退役归档**（`~/archive/2026-12-12-hw-stability-retirement/`，含全树 `tar.zst` + bundle；全局硬规则 12 已改写为“退役”、`hw-stability-tools` 技能已删），本报告原先的 inbox 路径已不存在。已从归档 tarball 中原样取回本包到 **`out/dpu-hang-20261212/`**（17 文件 / 334,985 B，字节数与退役前一致）。
+> **范围口径（用户 2026-12-12 裁定）**：平板稳定性属于本项目职责 —— 全局规则 12 只管 x86 宿主机，本线按**项目任务**追到底，不再走“只上交证据”那套协议。
 
 **L0 核过的四个便宜锚点**：需要 17 文件 / 334,985 B 全对上了；`summary.tsv` 8 行 boot 全对上；`git status` 只多本报告；独立重跑 `journalctl -k -b -5 | grep -c 'vblank timeout'` = **6**（与表内 -5 行一致）、`/sys/fs/pstore/` 条目 = **0**。
 

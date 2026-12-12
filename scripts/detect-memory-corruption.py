@@ -1,1 +1,1 @@
-/home/xuqianhui/hw-stability/scripts/forensics/detect-memory-corruption.py
+forensics/detect-memory-corruption.py

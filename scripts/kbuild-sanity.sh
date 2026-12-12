@@ -1,1 +1,1 @@
-/home/xuqianhui/hw-stability/scripts/guard/build-sanity.sh
+guard/build-sanity.sh

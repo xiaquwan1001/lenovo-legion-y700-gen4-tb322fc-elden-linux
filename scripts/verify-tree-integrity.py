@@ -1,1 +1,1 @@
-/home/xuqianhui/hw-stability/scripts/forensics/verify-tree-integrity.py
+forensics/verify-tree-integrity.py

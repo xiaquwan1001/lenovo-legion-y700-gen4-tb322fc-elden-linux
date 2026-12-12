@@ -1,1 +1,1 @@
-/home/xuqianhui/hw-stability/scripts/stress/host-mem-build-stress.sh
+stress/host-mem-build-stress.sh
