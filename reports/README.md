@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1470
+- 报告总数：1471
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -63,6 +63,7 @@
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
+| `gate` | 5 | `gate-d3-sent-leg-r84-20261212.md` |
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
 | `iris` | 5 | `iris-framemd5-s274-20261211.md` |
@@ -81,7 +82,6 @@
 | `elden` | 4 | `elden-dts-v13-prep-r67-20261209.md` |
 | `g1` | 4 | `g1-38-osk-autoshow-relay-20261206.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
-| `gate` | 4 | `gate-health-r63-20261208.md` |
 | `gesture` | 4 | `gesture-apk-flows-20261201.md` |
 | `gitlab` | 4 | `gitlab-d-round-final-20261203.md` |
 | `host` | 4 | `host-stability-20261023.md` |
@@ -1445,6 +1445,14 @@
 - `driver-upstream-audit-20261127.md` — 驱动上游化审计 — SM8750 / vk189（2026-11-27）
 - `driver-ab-charging-20261108.md` — 「ESP 启动不充电」A/B 取证：**与启动路径无关，也不是驱动没加载**（2026-11-08）
 
+## `gate`（5）
+
+- `gate-d3-sent-leg-r84-20261212.md` — gate.sh D3/D5「已发」腿 + D4 guard 刷新（r84，2026-12-12）
+- `gate-health-r63-20261208.md` — 第六十三轮 · 门禁体检（只读，2026-12-08）
+- `gate-user-display-leak-20261204.md` — 门 `scripts/doctor/45-user-display-leak.py` — 「测试窗口弹到用户 `:0` 桌面」的机检门（2026-12-04）
+- `gate-matrix-refresh-20261202.md` — 报告：门禁分级固化（2026-12-02 lane A）
+- `gate-acceptance-matrix-20261201.md` — 门禁分级验收矩阵 + 待办台账漂移复验（2026-12-01）
+
 ## `git`（5）
 
 - `git-slim-exec-20261113.md` — git 树整理执行账 — 2026-11-13（第二轮）
@@ -1580,13 +1588,6 @@
 - `g7-routeA-dtfix-20261123.md` — G7 路线 A · DTS devlink 环修复（g7a2 · rev2）—— 2026-11-23
 - `g7-routeA-20261121.md` — G7 上机件 · 路线 A（`7.4-rc3` + dwc3 v11 pristine + daily 使能面，只动 DTS）— 2026-11-21（主机侧）
 - `g7-routeA-ondevice-20261121.md` — G7 上机实测 #1 —— 路线 A 件（`boot-elden-g7a.img`）· 2026-11-21 23:13–23:35 CST
-
-## `gate`（4）
-
-- `gate-health-r63-20261208.md` — 第六十三轮 · 门禁体检（只读，2026-12-08）
-- `gate-user-display-leak-20261204.md` — 门 `scripts/doctor/45-user-display-leak.py` — 「测试窗口弹到用户 `:0` 桌面」的机检门（2026-12-04）
-- `gate-matrix-refresh-20261202.md` — 报告：门禁分级固化（2026-12-02 lane A）
-- `gate-acceptance-matrix-20261201.md` — 门禁分级验收矩阵 + 待办台账漂移复验（2026-12-01）
 
 ## `gesture`（4）
 

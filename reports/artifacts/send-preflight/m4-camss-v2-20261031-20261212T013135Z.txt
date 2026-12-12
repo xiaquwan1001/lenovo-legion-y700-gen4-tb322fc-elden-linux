@@ -1,0 +1,125 @@
+# send-preflight receipt
+series: m4-camss-v2-20261031
+date_utc: 20261212T013135Z
+baseline_tag: v7.3.6
+tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+baseline_source: BASELINE.tsv tree_ref=torvalds@v7.3-rc7（mainline ⇒ PRISTINE_SRC + BASE_TAGS）
+patches: 3
+  v2-0000-cover-letter.patch
+  v2-0001-media-camss-csid-unwind-the-power-on-path-through.patch
+  v2-0002-media-camss-video-factor-pipeline-stream-on-off-i.patch
+allow_verbose: ping 无新 diff：系列补丁文本是已投出的冻结文本（2026-10-31），G5 判的是那封历史文本
+
+--G1 mode: cumulative
+===== v2-0000-cover-letter.patch =====
+--G1 git apply --check
+[ok]   G1 跳过 cover letter（无 diff 体，不可 apply；不是缺陷）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/m4-camss-v2-20261031/v2-0000-cover-letter.patch --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+== patch-claim-check: v2-0000-cover-letter.patch
+== pristine tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+[ok]   G3 跳过 cover letter（checkpatch 对无 diff 的邮件必报『not a unified-diff patch』）
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/m4-camss-v2-20261031/v2-0000-cover-letter.patch
+== patches/upstream/m4-camss-v2-20261031/v2-0000-cover-letter.patch
+   subject: media: camss: CSID power-on unwind and VFE stream handling
+   长度: 正文 26 行(不含 2 行 trailer) / 最长行 73 列 / 5 段
+   RED: 段落 5 > 3
+VERDICT: RED
+[warn] G5 msg-style 判红已人工豁免（--allow-verbose），理由: ping 无新 diff：系列补丁文本是已投出的冻结文本（2026-10-31），G5 判的是那封历史文本
+       RED: 段落 5 > 3
+
+===== v2-0001-media-camss-csid-unwind-the-power-on-path-through.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6 apply --check patches/upstream/m4-camss-v2-20261031/v2-0001-media-camss-csid-unwind-the-power-on-path-through.patch   # 累积（已应用 0 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 1 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/m4-camss-v2-20261031/v2-0001-media-camss-csid-unwind-the-power-on-path-through.patch --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+== patch-claim-check: v2-0001-media-camss-csid-unwind-the-power-on-path-through.patch
+== pristine tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/m4-camss-v2-20261031/v2-0001-media-camss-csid-unwind-the-power-on-path-through.patch
+total: 0 errors, 0 warnings, 0 checks, 70 lines checked
+
+"[PATCH v2 1/2] media: camss: csid: unwind the power-on path through a" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/m4-camss-v2-20261031/v2-0001-media-camss-csid-unwind-the-power-on-path-through.patch
+== patches/upstream/m4-camss-v2-20261031/v2-0001-media-camss-csid-unwind-the-power-on-path-through.patch
+   subject: media: camss: csid: unwind the power-on path through a
+   长度: 正文 9 行(不含 2 行 trailer) / 最长行 72 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== v2-0002-media-camss-video-factor-pipeline-stream-on-off-i.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6 apply --check patches/upstream/m4-camss-v2-20261031/v2-0002-media-camss-video-factor-pipeline-stream-on-off-i.patch   # 累积（已应用 1 枚）
+[ok]   G1 applies clean on v7.3.6（累积第 2 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/m4-camss-v2-20261031/v2-0002-media-camss-video-factor-pipeline-stream-on-off-i.patch --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+== patch-claim-check: v2-0002-media-camss-video-factor-pipeline-stream-on-off-i.patch
+== pristine tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/m4-camss-v2-20261031/v2-0002-media-camss-video-factor-pipeline-stream-on-off-i.patch
+total: 0 errors, 0 warnings, 0 checks, 134 lines checked
+
+"[PATCH v2 2/2] media: camss: video: factor pipeline stream on/off" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/m4-camss-v2-20261031/v2-0002-media-camss-video-factor-pipeline-stream-on-off-i.patch
+== patches/upstream/m4-camss-v2-20261031/v2-0002-media-camss-video-factor-pipeline-stream-on-off-i.patch
+   subject: media: camss: video: factor pipeline stream on/off
+   长度: 正文 15 行(不含 3 行 trailer) / 最长行 75 列 / 4 段
+   RED: 段落 4 > 3
+   WARN: R1 diff 块注释连续 21 行 ≥ 阈值 5 HIGH（≥7 行，Konrad r55 #1 量级）: drivers/media/platform/qcom/camss/camss-video.c:38
+VERDICT: RED
+[warn] G5 msg-style 判红已人工豁免（--allow-verbose），理由: ping 无新 diff：系列补丁文本是已投出的冻结文本（2026-10-31），G5 判的是那封历史文本
+       RED: 段落 4 > 3
+
+[ok]   G1 累积回退完成（/home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6 已恢复 pristine）
+===== G4 mail-rcpt-check =====
+$ python3 scripts/mail-rcpt-check.py --from-send-sh out/mail-20261209/ping-day/ping-03-camss-loic/SEND.sh
+OK        bryan.odonoghue@linaro.org                    250  aspmx.l.google.com | 2.1.5 OK d9443c01a7336-2f47d9a17dasi83487215ad.139 - gsmtp
+UNKNOWN   linux-media@vger.kernel.org                   554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [114.102.247.72] blocked using zen.spamhaus.org; Li
+UNKNOWN   mchehab@kernel.org                            554  smtp1.kernel.org | 5.7.1 Service unavailable; Client host [114.102.247.72] blocked using zen.spamhaus.org; Li
+OK        loic.poulain@oss.qualcomm.com                 250  mxa-0031df01.gslb.pphosted.com | 2.1.5 Recipient ok
+OK        vladimir.zapolskiy@linaro.org                 250  aspmx.l.google.com | 2.1.5 OK 41be03b00d2f7-ce195c07e44si6323785a12.22 - gsmtp
+UNKNOWN   linux-arm-msm@vger.kernel.org                 554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [114.102.247.72] blocked using zen.spamhaus.org; Li
+UNKNOWN   linux-kernel@vger.kernel.org                  554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [114.102.247.72] blocked using zen.spamhaus.org; Li
+== 7 个收件人：OK=3 REJECTED=0 UNKNOWN=4（黑名单 1 条，其中命中 0）==
+   注意：UNKNOWN 不是判据（可能 greylist/网络/代理），别据此改名单。
+[ok]   G4 rcpt check 无 REJECTED
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/m4-camss-v2-20261031
+[ERR]  patches/upstream/m4-camss-v2-20261031 下没有 SEND.sh ⇒ 无法读收件人（先备 SEND.sh）
+[warn] G6 rc=2（无 SEND.sh/表缺失等，订阅状态未判定）——不计入 verdict，人工复核
+
+===== G8 send-rate（每域/列表/系列族 每天 ≤1；目标列表 7 天 ≤2；同族间隔 ≥2 天）=====
+$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+backfill: 新事件 4，跳过 6，台账 /home/xuqianhui/y700-elden/versions/send-log.tsv（dry-run，--write 才落盘）
+  + 2026-12-08T00:39:32Z  aw86927-v5-prep-20261207  keys=163.com,devicetree@vger.kernel.org,family:aw86927,gmail.com,kernel.org,linux-input@vger.kernel.org,linux-kernel@vger.kernel.org,oss.qualcomm.com  n_msg=7
+  + 2026-12-11T03:58:26Z  aw88461-followup-20261210  keys=devicetree@vger.kernel.org,family:aw88461-followup,gmail.com,kernel.org,linux-kernel@vger.kernel.org,linux-sound@vger.kernel.org,perex.cz,suse.com  n_msg=11
+$ python3 scripts/send-rate.py --check --from-send-sh out/mail-20261209/ping-day/ping-03-camss-loic/SEND.sh
+  REPLY 类别=答复（不占人域/列表/系列族额度）：同一地址今日已 1 封，上限 3
+send-rate: 判定日 2026-12-12（UTC）· 类别 reply · 上限 1 次/天 · 收件人 7 个 · 键 6 个
+  kernel.org                                 clear          
+  linaro.org                                 clear          
+  linux-arm-msm@vger.kernel.org              clear          
+  linux-kernel@vger.kernel.org               clear          
+  linux-media@vger.kernel.org                clear          
+  oss.qualcomm.com                           clear          
+[ok]   G8 频率键今日均未用满（可发）
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 46445486aefa0bbafbd98a5645574a8516bafa9ae831fd346c3743b065daadae
+PREFLIGHT_OK m4-camss-v2-20261031 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/m4-camss-v2-20261031-20261212T013135Z.txt 20261212T013135Z 46445486aefa0bbafbd98a5645574a8516bafa9ae831fd346c3743b065daadae
