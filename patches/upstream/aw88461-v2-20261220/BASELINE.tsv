@@ -1,0 +1,11 @@
+# aw88461 v2 的 pre-image 基线（2026-12-12 生成）
+#
+# v2 = cover + 11 枚完整重投（目录 series/），**取代** 2026-12-11T03:58:26Z
+# 实发的那批 follow-up（cover + 10）。上游不存在「先把 10 枚收下」的前提，所以 base 就是 v3 合入后的树。
+#   tree_ref = broonie/sound for-7.5 + 2f1e8c7f7cd3 (binding) + e316e097ee60 (codec)
+#   本地代理件 = ~/elden-cache/src/sound-for-7.5 的提交 f8943fa8851c（commit message 逐字记了上游那两个 sha）
+# 复现：git -C <tree> rev-parse f8943fa8851c:<path> 与下表第三列逐字相等。
+# 说明：v2 **不动** sound/soc/codecs/Kconfig（FW_LOADER 那枚已撤），该行只作「确认未改」的对照。
+Documentation/devicetree/bindings/sound/awinic,aw88395.yaml	broonie/sound@for-7.5+2f1e8c7f7cd3+e316e097ee60	20a74e9d1b769af4edd6355e36224a8d264d2634
+sound/soc/codecs/aw88461.c	broonie/sound@for-7.5+2f1e8c7f7cd3+e316e097ee60	13144a6b2d6f5a9e37192e87817fcf54b7578944
+sound/soc/codecs/Kconfig	broonie/sound@for-7.5+2f1e8c7f7cd3+e316e097ee60	6ec05c0cd62fc31baafaa72d954e6ab23dd8c524

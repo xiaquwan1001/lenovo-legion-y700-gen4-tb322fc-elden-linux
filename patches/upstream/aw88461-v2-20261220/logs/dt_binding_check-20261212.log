@@ -1,0 +1,8 @@
+make[1]: 进入目录“/home/xuqianhui/elden-cache/build/aw88461-v2b”
+  SCHEMA  Documentation/devicetree/bindings/processed-schema.json
+  CHKDT   /home/xuqianhui/elden-cache/trees/active/aw88461-v2/Documentation/devicetree/bindings
+  LINT    /home/xuqianhui/elden-cache/trees/active/aw88461-v2/Documentation/devicetree/bindings
+  STYLE   /home/xuqianhui/elden-cache/trees/active/aw88461-v2/Documentation/devicetree/bindings
+  DTEX    Documentation/devicetree/bindings/sound/awinic,aw88395.example.dts
+  DTC [C] Documentation/devicetree/bindings/sound/awinic,aw88395.example.dtb
+make[1]: 离开目录“/home/xuqianhui/elden-cache/build/aw88461-v2b”

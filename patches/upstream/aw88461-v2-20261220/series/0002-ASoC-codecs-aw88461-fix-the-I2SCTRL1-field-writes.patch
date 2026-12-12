@@ -1,0 +1,76 @@
+From 3eb1807a5f6a1e5bd61b80dae7d1a82167c3d265 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 10 Dec 2026 10:52:15 +0800
+Subject: [PATCH v2 02/11] ASoC: codecs: aw88461: fix the I2SCTRL1 field writes
+
+hw_params() and recover() wrote GENMASK(9, 0) of I2SCTRL1, which clobbers
+I2SMD and overwrites I2SSR, the field that carries the sample rate, with
+whatever the driver computed for the other fields.
+
+AW88461_I2SEN was worse: it pointed at BIT(3), which is the top bit of
+I2SSR (0b1000 is the 48 kHz code), so a write of that bit selected a
+sample rate and enabled nothing.  The module is enabled by the profile,
+and the other Awinic drivers leave that bit alone, so drop the define.
+
+Restrict the writes to the fields the driver computes and give each field
+a name instead of a magic mask.
+
+Fixes: e316e097ee60 ("ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver")
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+---
+ sound/soc/codecs/aw88461.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
+index 13144a6b2d6f..c1a8cf14157e 100644
+--- a/sound/soc/codecs/aw88461.c
++++ b/sound/soc/codecs/aw88461.c
+@@ -33,9 +33,13 @@
+ #define AW88461_AMPPD		BIT(1)
+ #define AW88461_HMUTE		BIT(8)
+ #define AW88461_TXEN		BIT(13)
+-#define AW88461_I2SEN		BIT(3)
+ #define AW88461_ULS_HMUTE	BIT(15)
+ #define AW88461_VOLUME		GENMASK(9, 0)
++#define AW88461_I2SSR		GENMASK(3, 0)
++#define AW88461_I2SBCK		GENMASK(5, 4)
++#define AW88461_I2SFS		GENMASK(7, 6)
++#define AW88461_I2SCTRL1_MASK	(AW88461_I2SSR | AW88461_I2SBCK | AW88461_I2SFS)
++#define AW88461_I2SSR_48KHZ	8
+ #define AW88461_NOISE_GATE	BIT(0)
+ #define AW88461_PLL_LOCK		(BIT(4) | BIT(0))
+ #define AW88461_BOOST_READY	BIT(9)
+@@ -159,7 +163,7 @@ static int aw88461_recover(struct aw88461 *amp, unsigned int status)
+ 		return -EIO;
+ 	if (amp->i2sctrl1)
+ 		regmap_update_bits(amp->aw_dev.regmap, AW88461_I2SCTRL1,
+-				   GENMASK(9, 0), amp->i2sctrl1);
++				   AW88461_I2SCTRL1_MASK, amp->i2sctrl1);
+ 	return aw88461_down(amp, -EIO);
+ }
+ 
+@@ -421,11 +425,12 @@ static int aw88461_hw_params(struct snd_pcm_substream *substream,
+ 		return -EINVAL;
+ 	}
+ 	frame = params_physical_width(params) == 16 ? 0 : 2;
+-	val = FIELD_PREP(GENMASK(7, 6), width) |
+-	      FIELD_PREP(GENMASK(5, 4), frame) | AW88461_I2SEN;
++	val = FIELD_PREP(AW88461_I2SFS, width) |
++	      FIELD_PREP(AW88461_I2SBCK, frame) |
++	      FIELD_PREP(AW88461_I2SSR, AW88461_I2SSR_48KHZ);
+ 	guard(mutex)(&amp->lock);
+ 	ret = regmap_update_bits(amp->aw_dev.regmap, AW88461_I2SCTRL1,
+-				 GENMASK(9, 0), val);
++				 AW88461_I2SCTRL1_MASK, val);
+ 	if (ret)
+ 		return aw88461_down(amp, ret);
+ 	amp->i2sctrl1 = val;
+-- 
+2.53.0
+

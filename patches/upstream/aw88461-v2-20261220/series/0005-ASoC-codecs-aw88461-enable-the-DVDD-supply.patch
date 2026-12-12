@@ -1,0 +1,47 @@
+From 86a1dbcb65ed73b01815a0e720c1fba8009a002f Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 12 Dec 2026 08:43:50 +0800
+Subject: [PATCH v2 05/11] ASoC: codecs: aw88461: enable the DVDD supply
+
+The part has a DVDD pin.  Turn the supply on in probe() so that a board
+which describes the regulator gets it enabled, using the same call as
+aw88261: the non-optional form hands out a dummy regulator when the DT
+does not describe the rail, so boards written before this property
+existed keep probing.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+---
+ sound/soc/codecs/aw88461.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
+index 1fac57d42b0f..a8084cf465bf 100644
+--- a/sound/soc/codecs/aw88461.c
++++ b/sound/soc/codecs/aw88461.c
+@@ -12,6 +12,7 @@
+ #include <linux/mutex.h>
+ #include <linux/property.h>
+ #include <linux/regmap.h>
++#include <linux/regulator/consumer.h>
+ #include <linux/string.h>
+ #include <linux/unaligned.h>
+ #include <linux/workqueue.h>
+@@ -613,6 +614,9 @@ static int aw88461_probe(struct i2c_client *client)
+ 	amp->aw_dev.regmap = devm_regmap_init_i2c(client, &aw88461_regmap_config);
+ 	if (IS_ERR(amp->aw_dev.regmap))
+ 		return PTR_ERR(amp->aw_dev.regmap);
++	ret = devm_regulator_get_enable(&client->dev, "dvdd");
++	if (ret)
++		return dev_err_probe(&client->dev, ret, "failed to enable the DVDD supply\n");
+ 	/* RSTN can be tied high on a board, so the line is optional. */
+ 	amp->reset = devm_gpiod_get_optional(&client->dev, "reset", GPIOD_OUT_HIGH);
+ 	if (IS_ERR(amp->reset))
+-- 
+2.53.0
+

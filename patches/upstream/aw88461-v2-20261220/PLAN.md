@@ -16,7 +16,7 @@
 | 已发 | 2026-12-11T03:58:26Z 11 枚（族 `aw88461-followup`） |
 | 回信 | 2026-12-12T00:37:30Z（`reply` 类，不占族额度） |
 | **v2 最早** | **2026-12-20**（信里承诺「不早于 12-18」；12-18 已排 `ping-07-coresight`、12-19 已排 `ping-01-a2-battmgr`，两者 Cc 都含 `linux-kernel@`/`kernel.org` ⇒ 12-20 = 原留给 aw88461 0011/0012 的日位） |
-| 族名 | 频门命令必须写 `--series aw88461-followup-v2-20261218`（目录名剥日期会落到 `aw88461-followup`，仍是同族；不许写本目录名 `aw88461-v2-20261218`，剥完是 `aw88461-v2` = 新族，族间隔层静默放过） |
+| 族名 | 频门命令必须写 `--series aw88461-followup-v2-20261220`（目录名剥日期会落到 `aw88461-followup`，仍是同族；不许写本目录名 `aw88461-v2-20261220`，剥完是 `aw88461-v2` = 新族，族间隔层静默放过） |
 | 独占日 | 当天不得再排别的 series（每封都 Cc `linux-kernel@` / `kernel.org`）；发日以当日 `send-rate --check` 现算为准（若当日仍有冲突则顺延到下一个空日） |
 
 **频门已知脾气（不是本件的 blocker，别误判）**：`send-rate.py` 的**间隔层**（`family:`，≥2 天）用**真实 now** 算、不看 `--date`
@@ -44,13 +44,17 @@
 
 对照基线（**不采**的替换语义，只作参考）：`patches/upstream/aw88461-v2-20261213/`。
 
-## 5 还差什么（开工清单）
+## 5 进度（2026-12-12 09:xx CST）
 
-- [ ] 按 §3 逐条改出 v2 系列（预计 8–10 枚；改完 `git am` 正向落地 rc=0）
-- [ ] 门：`checkpatch --strict` 0E/0W、`dt_binding_check`/`dtbs_check`、`msg-style-check.py` 全 GREEN、`W=1` 编译 0 告警
-- [ ] **上机**：本机 Y700 播放回归 + 寄存器读数（cover 里只写真跑过的）；无 RSTN 的板本机没有 ⇒ 显式写「需上机」
+- [x] 出件：cover + 11 枚（`series/`），fixes 先行 / cleanups 之后；`git am` 正向落地 rc=0、落地树 = `8cd1fa21c2b6…`
+- [x] 门：checkpatch `--strict` 0E/0W、`dt_binding_check` rc=0、`msg-style-check.py` 12/12 GREEN、`W=1` 编译 rc=0、SEND.sh 静态面全过（读数 `README.md` §2）
+- [ ] **上机**（唯一阻塞）：本机跑 v2 → 播放冷/热路径 → 记 rc/dmesg；无 RSTN 的板本机没有 ⇒ cover 显式写「需上机」
+- [ ] 清 cover 的 `TODO(board)`（`SEND.sh` 见到即拒发）
 - [ ] `send-approval.sh --request` → 用户批 → 当日三闸（`send-rate` 现算日期 + preflight + 收件/订阅复核）→ 实发
 - [ ] 发完：`out/mail-*/SENT.md`、patchwork/lore 回读、`send-rate --record`
+
+工作树（备料用，未提交回主仓）：`~/elden-cache/trees/active/aw88461-v2`，分支 `aw88461-v2-20261220`，
+base `f8943fa8851c` + 11 个 commit（`git log --oneline f8943fa8851c..HEAD`）。
 
 ## 6 12-13 日位已清（本目录存在的目的之一）
 

@@ -405,7 +405,9 @@ def check_message(name, subject, body, generic_driver, body_start=1):
     elif is_cover and len(content) > COVER_WARN_LINES:
         warn("cover 正文非空行 %d > %d（人类 cover p75；p86=%d 才判红）"
              % (len(content), COVER_WARN_LINES, COVER_MAX_LINES))
-    long_lines = [ln for ln in body if len(ln) > LINE_MAX]
+    # 只量正文：trailer（含 Fixes: <12hex> ("<上游 subject>")）在上游惯例里就是单行、
+    # 常常 >75 列，checkpatch --strict 也不报；量它们等于把合规写法判红。
+    long_lines = [ln for ln in core if len(ln) > LINE_MAX]
     if long_lines:
         red("%d 行超过 %d 列（最长 %d）" % (len(long_lines), LINE_MAX,
                                        max(len(l) for l in long_lines)))

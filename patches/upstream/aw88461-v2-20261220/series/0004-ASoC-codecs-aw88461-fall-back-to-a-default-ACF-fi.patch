@@ -1,0 +1,46 @@
+From 76e97410504c0111eae2d8122fdc16833c1305b4 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 12 Dec 2026 08:43:50 +0800
+Subject: [PATCH v2 04/11] ASoC: codecs: aw88461: fall back to a default ACF
+ file name
+
+The ACF image the device needs has a well known name, so a board does not
+have to spell it out.  Use it when firmware-name is absent, as aw88261
+does.
+
+Fixes: e316e097ee60 ("ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver")
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+---
+ sound/soc/codecs/aw88461.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
+index 8e22c0e1e313..1fac57d42b0f 100644
+--- a/sound/soc/codecs/aw88461.c
++++ b/sound/soc/codecs/aw88461.c
+@@ -28,6 +28,7 @@
+ #define AW88461_I2SCTRL1		0x06
+ #define AW88461_NGCTRL3		0x5e
+ #define AW88461_CHIP_ID		0x2308
++#define AW88461_ACF_FILE	"aw88461_acf.bin"
+ #define AW88461_SOFT_RESET	0x55aa
+ #define AW88461_PWDN		BIT(0)
+ #define AW88461_AMPPD		BIT(1)
+@@ -343,7 +344,7 @@ static int aw88461_load_profile(struct aw88461 *amp)
+ 
+ 	ret = device_property_read_string(aw_dev->dev, "firmware-name", &name);
+ 	if (ret)
+-		return ret;
++		name = AW88461_ACF_FILE;
+ 	ret = request_firmware(&fw, name, aw_dev->dev);
+ 	if (ret)
+ 		return ret;
+-- 
+2.53.0
+
