@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1473
+- 报告总数：1474
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -239,6 +239,7 @@
 | `dispcc` | 1 | `dispcc-battmgr-20261028.md` |
 | `distro` | 1 | `distro-upstream-feasibility-20261121.md` |
 | `divergence` | 1 | `divergence-convergence-20261211.md` |
+| `dpu` | 1 | `dpu-hang-evidence-20261212.md` |
 | `drivers` | 1 | `drivers-build-iris-20261127.md` |
 | `dt` | 1 | `dt-vk197-adsp-iris-20261127.md` |
 | `dup` | 1 | `dup-check-20261125.md` |
@@ -2399,6 +2400,10 @@
 ## `divergence`（1）
 
 - `divergence-convergence-20261211.md` — 分叉收敛（第一批，2026-12-11）——q6apm 回移 / rpmhpd 删死码 / a830 归一 / iris 定性更正
+
+## `dpu`（1）
+
+- `dpu-hang-evidence-20261212.md` — DPU 卡死/重启 证据报告 — 20261212
 
 ## `drivers`（1）
 

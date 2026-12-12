@@ -59,6 +59,7 @@
 > （关键现查：上游 `phoc` main 无 tap/press→activate 钩子；`zwp_text_input_v3` v2 的 `show_input_panel` 已是官方意图通道，wayland-protocols 1.48 起）·
 > 会话重启取证 `reports/session-abort-forensics-r72-20261210.md`（真因 = `gnome-session-init-worker` 撞 `TransactionIsDestructive` ⇒ SIGABRT ⇒ 重拉循环，见 `PITFALLS #889`）·
 > T124 GPU 挂死的复现尝试（4 种压力 ~7 min 在当前 7.3.6 上 hangcheck 0 次，但 `DSI-1 atomic EBUSY` 90 s 内 7 次可复现；事故内核是 7.3.1）见 `reports/t124-gpu-hang-repro-r72-20261210.md`。
+> DPU 卡死/重启取证（2026-12-12：8 次 boot 里 5 次无 PID-1 关机行即截断，但 panic/Oops/lockup 全 0 + pstore 空 ⇒ 复位发生在内核之外；单发 vblank timeout 不致命）见 `reports/dpu-hang-evidence-20261212.md`（证据包 `~/hw-stability/evidence/inbox/20261212-y700-elden-dpu-hang/`）。
 > T115 剩余（Alt+Tab 在 MRU 窗口间循环的键位方案与改动点）见 `reports/phosh-alt-tab-r72-20261210.md`。
 > **T115 二阶已落地（2026-12-10 续）：** `phosh 0.59.0-1+b1+elden6` 上机（`dpkg -V` 空），Alt+Tab 首次展开抽屉、再按在窗口间步进、`Shift+Alt+Tab` 反向；
 > 无外接键盘的验证用 `scripts/t115-alt-tab-probe.sh`（wtype 虚拟键盘 + 截图判据）**PASS=5 FAIL=0**，读数与截屏见 `reports/t115-mru-r72-20261210.md`；

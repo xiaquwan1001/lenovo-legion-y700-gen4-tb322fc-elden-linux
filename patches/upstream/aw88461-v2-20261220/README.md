@@ -41,7 +41,7 @@
 | G7 AI 披露 | 披露行号 > 首个 `---` | 12/12 ✓ |
 | G8 ASCII | `LC_ALL=C grep -P '[^\x00-\x7F]'` | 12/12 纯 ASCII |
 | G9 mailinfo | `git mailinfo` 逐封 | 12/12 OK |
-| G10 SEND.sh dry-run | `bash SEND.sh`（无 `--yes`） | **rc=0**（12 封编号/SoB/披露/ASCII/mailinfo/收件面/无线程头全过 + `git send-email --dry-run` 通过，日志 `logs/dry-run-20261212-091801.txt`） |
+| G10 SEND.sh dry-run | `bash SEND.sh`（无 `--yes`） | **rc=0**（12 封编号/SoB/披露/ASCII/mailinfo/收件面/无线程头全过 + `git send-email --dry-run` 通过 = **132 RCPT**（12×11 收件人），日志 `logs/dry-run-20261212-110831.txt`） |
 | G11 上机播放回归 | 见 `BOARD-TEST.md`（同源树 + 同 `.config`，`fastboot boot` 零写盘） | **PASS（2026-12-12）**：两颗功放 probe 成功，`supply dvdd not found, using dummy regulator`（= 0005 要的行为）；`hw:0,0` 连播两次 rc=0；播放中 `9-0034` 读到 `SYSST=0x0311` / `SYSCTRL=0x7240`，结束后回 `0x0100` / `0xd343`；dmesg 无 start/PLL-lock/fault |
 | G0 只备料 | `--request` / `SEND.sh --yes` / push | **均未跑** ✓ |
 
@@ -55,6 +55,12 @@ G5 附注：本轮把 `scripts/msg-style-check.py` 的「行长 ≤75」判据�
 阴性控制已验：把一行正文拉长到 133 列仍判 RED（`/tmp/msgneg` 复现）。
 
 ## 3 频门与日期（真源 `out/mail-20261209/CALENDAR.tsv`）
+
+### 3.0 收件面更正（2026-12-12 补）
+
+`SEND.sh` 原先 **CC 里没有 Marco Giunta**（交接单写「已加」是错的），而 r82 §5 把「上一版没 Cc 评审人」认成流程错。
+已补 `marco_giunta@outlook.it` 到 CC 首位 + 进门 3 硬卡（`CC 含 Marco Giunta（评审人）✓`），dry-run RCPT 120 → **132**。
+频门里因此多一个键 `outlook.it`（个人域，非列表）：`--no-pace` 现跑 12-20 / 12-23 均 clear。
 
 - 族名：发当日必须写 `--series aw88461-followup-v2-20261220`（写目录名 `aw88461-v2-20261220` 会得到
   `family:aw88461-v2` = 新族 ⇒ 族间隔层静默放过）。

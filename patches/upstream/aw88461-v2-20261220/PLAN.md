@@ -18,6 +18,7 @@
 | **v2 最早** | **2026-12-20**（信里承诺「不早于 12-18」；12-18 已排 `ping-07-coresight`、12-19 已排 `ping-01-a2-battmgr`，两者 Cc 都含 `linux-kernel@`/`kernel.org` ⇒ 12-20 = 原留给 aw88461 0011/0012 的日位） |
 | 族名 | 频门命令必须写 `--series aw88461-followup-v2-20261220`（目录名剥日期会落到 `aw88461-followup`，仍是同族；不许写本目录名 `aw88461-v2-20261220`，剥完是 `aw88461-v2` = 新族，族间隔层静默放过） |
 | 独占日 | 当天不得再排别的 series（每封都 Cc `linux-kernel@` / `kernel.org`）；发日以当日 `send-rate --check` 现算为准（若当日仍有冲突则顺延到下一个空日） |
+| **12-20 双占（待裁）** | `TASKS/UPSTREAM.md` **M8 mdss v6** 也写 2026-12-20（ledger 无行，只在 §7 表内）；两者都命中 `devicetree@` + `linux-kernel@` ⇒ 同日两件里必有一件被日层拒。12-23 日层现跑对两件都 clear（`--no-pace`），故裁定只能是「M8 → 12-23」或「v2 → 12-23」 |
 
 **频门已知脾气（不是本件的 blocker，别误判）**：`send-rate.py` 的**间隔层**（`family:`，≥2 天）用**真实 now** 算、不看 `--date`
 ⇒ 今天（12-12）预跑 `--date 2026-12-20 --series aw88461-followup-v2-20261220` 会报 `family:aw88461-followup PACE-BLOCKED`

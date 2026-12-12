@@ -17,7 +17,8 @@ for arg in "$@"; do
 	esac
 done
 TO="broonie@kernel.org"
-CC="lgirdwood@gmail.com,robh@kernel.org,krzk+dt@kernel.org,conor+dt@kernel.org,perex@perex.cz,tiwai@suse.com,linux-sound@vger.kernel.org,devicetree@vger.kernel.org,linux-kernel@vger.kernel.org"
+CC="marco_giunta@outlook.it,lgirdwood@gmail.com,robh@kernel.org,krzk+dt@kernel.org,conor+dt@kernel.org,perex@perex.cz,tiwai@suse.com,linux-sound@vger.kernel.org,devicetree@vger.kernel.org,linux-kernel@vger.kernel.org"
+# Marco Giunta 是这批整改的来源评审人，v1 那次没 Cc 他（r82 §5 认过的流程错）⇒ 门里硬卡。
 mapfile -t PATCHES < <(ls -1 series/0*.patch | sort)
 
 echo "== 1) 件数（cover + 11 = 12）"
@@ -43,6 +44,7 @@ echo "  无 TODO( ✓"
 
 echo "== 3) 收件面 + 退信源"
 case "$CC" in *linux-sound@vger.kernel.org*) echo "  CC 含 linux-sound ✓" ;; *) echo "❌ CC 缺 linux-sound"; exit 1 ;; esac
+case "$CC" in *marco_giunta@outlook.it*) echo "  CC 含 Marco Giunta（评审人）✓" ;; *) echo "❌ CC 缺 marco_giunta@outlook.it"; exit 1 ;; esac
 [ "$TO" = "broonie@kernel.org" ] || { echo "❌ TO 不是 broonie"; exit 1; }
 grep -qi 'awinic.com' "${PATCHES[@]}" && { echo "❌ 补丁里出现 awinic.com 地址（PITFALLS #808 退信源）"; exit 1; }
 echo "  收件面 ✓"
