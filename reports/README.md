@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1472
+- 报告总数：1473
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -45,12 +45,12 @@
 | `wcn7861` | 10 | `wcn7861-krzysztof-thread-r70-20261209.md` |
 | `b5` | 9 | `b5-apss-wdt-static-review-20261126.md` |
 | `camss` | 9 | `camss-v25-rebase-20261117.md` |
+| `kernel` | 9 | `kernel-72-and-cloud-check-20261212.md` |
 | `m3v5` | 9 | `m3v5-repack-20261031.md` |
 | `nt36536` | 9 | `nt36536-patch7-hotplug-20261202.md` |
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `ux` | 9 | `ux-capture-harness-r77-20261211.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
-| `kernel` | 8 | `kernel-priv-converge-r80-20261211.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `send` | 8 | `send-rate-reply-semantics-20261211.md` |
@@ -1258,6 +1258,18 @@
 - `camss-v3-vs-upstream-v6-20261029.md` — camss v3 候选 × 上游高通 v6 逐枚对照 — 2026-10-29
 - `camss-upstream-response-20261028.md` — camss（M4）上游回信与元数据整改 — 2026-10-28
 
+## `kernel`（9）
+
+- `kernel-72-and-cloud-check-20261212.md` — 两件核查 —— 7.2 旧树的私有改动 vs 7.4；backup/ 与云盘对账（2026-12-12 10:0x–10:3x CST）
+- `kernel-priv-converge-r80-20261211.md` — 内核私有改动收束（r80 lane A，2026-12-11）
+- `kernel-736-boot-verify-20261129.md` — 7.3.6 日常基线 · 零写盘上机验证（T68 收尾，2026-11-29）
+- `kernel-736-dev-baseline-20261129.md` — kernel-736-dev-baseline-20261129 — 在机开发基线跟上 latest stable 7.3.6
+- `kernel-lts-replay-20261129.md` — 内核 LTS 基线重放（R1.2，7.2.15）— 2026-11-29
+- `kernel-replay-assets-20261129.md` — 内核可重放资产重建（R1.0，P1 lane）— 2026-11-29
+- `kernel-upstream-delta-20261129.md` — 最新上游内核源码增量调研（对齐我们的工作面）— 2026-11-29
+- `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
+- `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
+
 ## `m3v5`（9）
 
 - `m3v5-repack-20261031.md` — M3v5 补齐投递形态（cover + base-commit）—— 2026-10-31
@@ -1317,17 +1329,6 @@
 - `voice-models-ondevice-20261130.md` — 语音模型按设备实测换件：终稿 small-q8_0（快 2.1×）、partial base-q8_0（单次 0.6 s）（2026-11-30）
 - `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
 - `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
-
-## `kernel`（8）
-
-- `kernel-priv-converge-r80-20261211.md` — 内核私有改动收束（r80 lane A，2026-12-11）
-- `kernel-736-boot-verify-20261129.md` — 7.3.6 日常基线 · 零写盘上机验证（T68 收尾，2026-11-29）
-- `kernel-736-dev-baseline-20261129.md` — kernel-736-dev-baseline-20261129 — 在机开发基线跟上 latest stable 7.3.6
-- `kernel-lts-replay-20261129.md` — 内核 LTS 基线重放（R1.2，7.2.15）— 2026-11-29
-- `kernel-replay-assets-20261129.md` — 内核可重放资产重建（R1.0，P1 lane）— 2026-11-29
-- `kernel-upstream-delta-20261129.md` — 最新上游内核源码增量调研（对齐我们的工作面）— 2026-11-29
-- `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
-- `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
 
 ## `m4`（8）
 

@@ -262,7 +262,8 @@ L2 原厂 system 修剪（super 拆包 → debugfs 删包 → e2fsck → splice 
       **2026-11-02 前**的做法（仓库外活文件 + `sync-hermes-memory.sh` 单向快照进 `.pi/hermes-memory-mirror/`）已废弃：
       镜像目录删除，旧脚本留档 `archive/2026-11-02-hermes-mirror-retired/`。
     - **② 不可重下的大二进制 → 云盘**：`scripts/pack-cloud-backup.sh [DEST]` 按 **T1/T2** 硬链接整理（link count=2，**0 额外占盘**）+ `MANIFEST.sha256`；
-      清单/理由 = `../reports/cloud-backup-manifest-20261016.md`。已生成 `~/cloud-backup-y700-elden-20261016/`（**6.9 G / 3594 文件，sha256 全验 OK**）⇒ **待用户上传云盘**。
+      清单/理由 = `../reports/cloud-backup-manifest-20261016.md`。已生成 `~/cloud-backup-y700-elden-20261016/`（**6.9 G / 3594 文件，sha256 全验 OK**）⇒ **已上传**（2026-12-12 云侧现查：`pan:y700平板zuxos/cloud-backup-y700-elden-20261016.tar.zst`，5,072,311,446 B）。
+      **但 10-16 之后的增量（`HA2EXB0E` 的 dev-dump/edl 两批、`fw` 191M→782M）与 `backup/` 其余约 18.77 GiB 仍未上云**，逐项对账见 `../reports/kernel-72-and-cloud-check-20261212.md`。
       分层：**T1** 不可再生（设备独有分区/GPT/解锁前取证/内核 bundle/AVF/rootfs 归档）· **T2** 可重下但代价高（原厂厂商资产/EDL 全量包/厂商工具）·
       **T3-sessions** = `.pi/sessions/`（体积/会话数**以备份当时的 MANIFEST 为准**；**真实拷贝**冻结快照，非硬链接）。
     - **③ 会话轨迹 → 云盘**：见上 T3-sessions（2026-10-16 用户指示纳入）。
