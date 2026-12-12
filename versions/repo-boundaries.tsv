@@ -25,7 +25,6 @@ build/droidloom-51-src	snapshot	(none)	(none)	(none)	no	ls build/droidloom-51-sr
 build/droidloom-52-src	snapshot	(none)	(none)	(none)	no	ls build/droidloom-52-src	非 git 快照，可重建
 build/droidloom-54-pkgs	artifact	(none)	(none)	(none)	no	ls build/droidloom-54-pkgs	打包产物
 external/qcom-linux-sdm670-7.3	reference-clone	https://salsa.debian.org/Mobian-team/devices/kernels/qcom-linux.git	(detached)	3c1fc08f46445ff63dbac5ad0fbaa960c8ffaeb8	no	git -C external/qcom-linux-sdm670-7.3 remote -v	Mobian 参考树，只读
-build/mobian-mr-20261129/qcom-linux	fork-clone-broken	git@salsa.debian.org:xuqianhui/qcom-linux.git	(none)	(none)	no	git -C build/mobian-mr-20261129/qcom-linux rev-parse HEAD 报错	我方 fork，无 checkout，待复验
 external/phoc-work/phoc	non-git	(none)	(none)	(none)	no	git -C external/phoc-work/phoc rev-parse 报「不是 Git 仓库」	旧工作残留，可弃
 external/ext-repos/LTBox	reference-clone	https://github.com/miner7222/LTBox.git	main	8f6d141c467e6039d2d605b2b1324cbada56b8f1	no	git -C external/ext-repos/LTBox remote -v	参考仓，只读
 external/ext-repos/sunuefi	reference-clone	https://github.com/slwyts/Project-SunUEFI	main	afe922bc0d9f230dd05dc0dc9435ae6d6322a31b	no	git -C external/ext-repos/sunuefi remote -v	参考仓，只读

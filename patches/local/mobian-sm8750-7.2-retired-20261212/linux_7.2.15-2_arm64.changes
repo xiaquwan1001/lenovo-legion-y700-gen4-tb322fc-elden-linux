@@ -1,0 +1,37 @@
+Format: 1.8
+Date: Thu, 03 Dec 2026 13:40:00 +0800
+Source: linux
+Binary: linux-headers-7.2-sm8750 linux-image-7.2-sm8750
+Built-For-Profiles: derivative.ubuntu noudeb cross nocheck
+Architecture: arm64
+Version: 7.2.15-2
+Distribution: unstable
+Urgency: medium
+Maintainer: Arnaud Ferraris <aferraris@debian.org>
+Changed-By: y700-elden build agent <root@localhost>
+Description:
+ linux-headers-7.2-sm8750 - Linux kernel headers for sm8750 devices
+ linux-image-7.2-sm8750 - Linux 7.2 for sm8750 devices
+Changes:
+ linux (7.2.15-2) unstable; urgency=medium
+ .
+   * panel: register DRM_PANEL_NOVATEK_NT36536 in Kconfig/Makefile and
+     enable it in the arm64/config.elden fragment. The driver source was
+     carried in the tree but never wired into the build, so the panel
+     bridge never probed and the DPU master never got its DSI component.
+   * panel-novatek-nt36536: drop MIPI_DSI_MODE_DSC_ALL_SLICES_IN_PKT from
+     the advertised mode flags; that flag does not exist in 7.2.15.
+   * d/config: keep the Rust abstraction options off in the Debian
+     fragment; 7.2.15 has no Rust support, so the symbol is not selectable.
+Checksums-Sha1:
+ 373d31b82e55882ec49317a1afaefda22d143011 9392538 linux-headers-7.2-sm8750_7.2.15-2_arm64.deb
+ 7f2a7307d6c0ecac7e5b494388f61e8d5a613171 23730 linux-image-7.2-sm8750_7.2.15-2_arm64.deb
+ b65e19cfe639360c10283898c95b1433b6320283 5494 linux_7.2.15-2_arm64.buildinfo
+Checksums-Sha256:
+ a40c56bd4f80947085050c1812759f468f610659c19bd46c70d7c3f8bb7cd92a 9392538 linux-headers-7.2-sm8750_7.2.15-2_arm64.deb
+ 2a2431e0365772fb0d1db82939d3e43191402f1b237dc421d5ad311d388e81b9 23730 linux-image-7.2-sm8750_7.2.15-2_arm64.deb
+ 61bb47a0f50136cb8932b3584da7bf4d4ebae5bf3357d8b8ed8cbb8512c6dcce 5494 linux_7.2.15-2_arm64.buildinfo
+Files:
+ 7c89251d40e7fbb9f4062cef87668be3 9392538 kernel optional linux-headers-7.2-sm8750_7.2.15-2_arm64.deb
+ 2b168a5c6f7546d3a6d32335627f3d7a 23730 kernel optional linux-image-7.2-sm8750_7.2.15-2_arm64.deb
+ 9d9a194bdcee78fef69e396869a2ce52 5494 kernel optional linux_7.2.15-2_arm64.buildinfo

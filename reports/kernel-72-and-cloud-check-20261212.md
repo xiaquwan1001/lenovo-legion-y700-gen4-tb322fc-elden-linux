@@ -127,3 +127,35 @@ env -u http_proxy -u https_proxy -u all_proxy NO_PROXY='*' rclone lsl  pan:backu
 env -u http_proxy -u https_proxy -u all_proxy NO_PROXY='*' rclone size pan:backup
 env -u http_proxy -u https_proxy -u all_proxy NO_PROXY='*' rclone lsl "pan:y700平板zuxos" --max-depth 1
 ```
+
+## 5. 执行记录（2026-12-12 10:1x–10:3x CST，用户放行后）
+
+### 5.1 7.2 树：三份全删（用户「可以删 7.2 相关的全部」）
+
+| 路径 | 删除前字节 |
+|---|---|
+| `~/elden-cache/build/replay-20261129/pristine-7.2.15` | 12,159,758,336 |
+| `~/elden-cache/build/mobian-mr-20261129` | 5,182,119,936 |
+| `~/elden-cache/build/mobian-lts-deb2-20261203` | 4,072,525,824 |
+| **合计** | **21,414,404,096 B = 19.94 GiB**（`df -h /`：168 G → **188 G 可用**） |
+
+删除前先把**文本面**落到仓内 `patches/local/mobian-sm8750-7.2-retired-20261212/`（1.3 MB）：
+`git format-patch --no-signature 497791a0a96b..mobian-sm8750-7.2` 的 5 枚逐字 patch + 打包脚本/构建记录
+（`build-deb.sh`、`linux_7.2.15-2_arm64.{changes,buildinfo}`、`notes.md`、`pack-serial.sh`）+ README。
+
+**勘误（本轮实测纠正 §2 的一句话）**：§2 写「后两份都含全部 5 个提交」**只对「对象是否存在」成立**：
+`mobian-mr-20261129/qcom-linux` 的历史被重建过，5 个提交在该仓里是 **dangling 对象、不在任何分支上**
+（`git branch -a --contains` 全空）；`mobian-lts-deb2-20261203/pristine-7.2.15` 里对象在、可达性未逐条验。
+**唯一「真分支」= replay 树的 `mobian-sm8750-7.2` @ `ea73ed5609cf`**，因此 5 枚 patch 必须先落盘再删——已落。
+
+### 5.2 云盘：新批 `pan:backup/archive-20261212/`
+
+- 本机包 = `~/cloud-backup-y700-elden-20261212/`（`scripts/pack-cloud-backup.sh` 现跑）：T1 1.03 GiB + T2 1.33 GiB + T3 1.17 GiB = **3.53 GiB / 5959 文件**；`sha256sum -c MANIFEST.sha256` = **0 失败（5960/5960 OK）**。
+- 上传：`rclone copy . pan:backup/archive-20261212/ --size-only --transfers 8`（绕代理；WebDAV 不提供哈希，`rclone hashsum` = hash type not supported）；日志 `~/cloud-upload-20261212/upload.log`。
+- 核验口径 = 对象数 + 字节数（`rclone check --one-way --size-only`）+ 抽样回取 sha256 比对；读数见 §5.3。
+
+### 5.3 上传核验读数（完成后回填）
+
+（待补）
+
+> `versions/offsite-archives.tsv` 的语义 = 「本地已删、实物在云盘」；本批**本地未删**，故不登记该表，只在本报告留账。

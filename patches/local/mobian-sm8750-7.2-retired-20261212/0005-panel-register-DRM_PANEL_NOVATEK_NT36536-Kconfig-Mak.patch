@@ -1,0 +1,81 @@
+From ea73ed5609cf0a3b37ca491d8ec5e0be800d7dd1 Mon Sep 17 00:00:00 2001
+From: xuqianhui <local@local>
+Date: Thu, 3 Dec 2026 13:31:13 +0800
+Subject: [PATCH 5/5] panel: register DRM_PANEL_NOVATEK_NT36536
+ (Kconfig/Makefile/config) + drop 7.3-only DSC flag
+
+The payload shipped drivers/gpu/drm/panel/panel-novatek-nt36536.c but never
+registered it in Kconfig/Makefile, and the elden config fragment did not
+enable it either, so the panel bridge never probed and dsi_dev_probe()
+returned 0 without component_add (its documented -ENODEV path).
+
+MIPI_DSI_MODE_DSC_ALL_SLICES_IN_PKT is a 7.3 DSI feature that 7.2.15 does
+not implement, so the panel advertises only the 7.2 flag set here.
+---
+ debian/config/arm64/config.elden              |  1 +
+ drivers/gpu/drm/panel/Kconfig                 | 13 +++++++++++++
+ drivers/gpu/drm/panel/Makefile                |  1 +
+ drivers/gpu/drm/panel/panel-novatek-nt36536.c |  2 +-
+ 4 files changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/debian/config/arm64/config.elden b/debian/config/arm64/config.elden
+index 35ccc6c62837..3bab62bbbbd7 100644
+--- a/debian/config/arm64/config.elden
++++ b/debian/config/arm64/config.elden
+@@ -6262,6 +6262,7 @@ CONFIG_DRM_PANEL_MANTIX_MLAF057WE51=m
+ # CONFIG_DRM_PANEL_NOVATEK_NT35560 is not set
+ # CONFIG_DRM_PANEL_NOVATEK_NT35950 is not set
+ # CONFIG_DRM_PANEL_NOVATEK_NT36523 is not set
++CONFIG_DRM_PANEL_NOVATEK_NT36536=y
+ CONFIG_DRM_PANEL_NOVATEK_NT36672A=m
+ CONFIG_DRM_PANEL_NOVATEK_NT36672E=m
+ # CONFIG_DRM_PANEL_NOVATEK_NT37700F is not set
+diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
+index 3eac4d0f88bc..e4ac11eed73c 100644
+--- a/drivers/gpu/drm/panel/Kconfig
++++ b/drivers/gpu/drm/panel/Kconfig
+@@ -622,6 +622,19 @@ config DRM_PANEL_NOVATEK_NT36523
+ 	  around the Novatek NT36523 display controller, such as some
+ 	  Boe panels used in Xiaomi Mi Pad 5 and 5 Pro tablets.
+ 
++config DRM_PANEL_NOVATEK_NT36536
++	tristate "Novatek NT36536 panel driver"
++	depends on OF
++	depends on DRM_MIPI_DSI
++	depends on BACKLIGHT_CLASS_DEVICE
++	select DRM_DISPLAY_DSC_HELPER
++	select DRM_DISPLAY_HELPER
++	select DRM_KMS_HELPER
++	help
++	  Say Y here if you want to enable support for Novatek NT36536-based
++	  display panels, such as the one found in the LENOVO Legion Y700
++	  Gen4.
++
+ config DRM_PANEL_NOVATEK_NT36672A
+ 	tristate "Novatek NT36672A DSI panel"
+ 	depends on GPIOLIB
+diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
+index c2c5cf817116..21a5bdca988a 100644
+--- a/drivers/gpu/drm/panel/Makefile
++++ b/drivers/gpu/drm/panel/Makefile
+@@ -60,6 +60,7 @@ obj-$(CONFIG_DRM_PANEL_NOVATEK_NT35532) += panel-novatek-nt35532.o
+ obj-$(CONFIG_DRM_PANEL_NOVATEK_NT35560) += panel-novatek-nt35560.o
+ obj-$(CONFIG_DRM_PANEL_NOVATEK_NT35950) += panel-novatek-nt35950.o
+ obj-$(CONFIG_DRM_PANEL_NOVATEK_NT36523) += panel-novatek-nt36523.o
++obj-$(CONFIG_DRM_PANEL_NOVATEK_NT36536) += panel-novatek-nt36536.o
+ obj-$(CONFIG_DRM_PANEL_NOVATEK_NT36672A) += panel-novatek-nt36672a.o
+ obj-$(CONFIG_DRM_PANEL_NOVATEK_NT36672E) += panel-novatek-nt36672e.o
+ obj-$(CONFIG_DRM_PANEL_NOVATEK_NT37700F) += panel-novatek-nt37700f.o
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36536.c b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+index 745605df13cd..d7455bf9609a 100644
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36536.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+@@ -529,7 +529,7 @@ static const struct panel_desc csot_pp8807hb1_1_desc = {
+ 	.format = MIPI_DSI_FMT_RGB101010,
+ 	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_CLOCK_NON_CONTINUOUS |
+ 		      MIPI_DSI_MODE_NO_EOT_PACKET | MIPI_DSI_MODE_VIDEO_BURST |
+-		      MIPI_DSI_MODE_LPM | MIPI_DSI_MODE_DSC_ALL_SLICES_IN_PKT,
++		      MIPI_DSI_MODE_LPM, /* 7.2.15: MIPI_DSI_MODE_DSC_ALL_SLICES_IN_PKT is a 7.3 DSI feature, not backported */
+ 	.dsc_cfg = &csot_pp8807hb1_1_dsc_cfg,
+ 	.modes = csot_pp8807hb1_1_modes,
+ 	.num_modes = ARRAY_SIZE(csot_pp8807hb1_1_modes),
