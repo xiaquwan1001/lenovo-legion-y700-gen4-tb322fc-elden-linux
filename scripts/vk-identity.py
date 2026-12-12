@@ -1273,6 +1273,19 @@ def main():
         rows.append(['(slot-dump)', base, '-', uts, kbin, src + ('-dirty' if s and s.group(2) else ''),
                      ref, tg, '', '-', '|'.join(flags)])
 
+    # 2026-12-12 r86（T130）：同一个镜像 basename 可能同时出现在多个归档目录里（如 dtbo-dummy.img），
+    # 扫描会产出**重复行**；行的身份是镜像名 ⇒ 重复行不是新事实，但 fresh_compare 的集合差看不见它，
+    # 只会让 sorted(a) != sorted(b) 永远成立 ⇒ 身份表恒「过期」且「表独有 0 / 扫描独有 0」（假红）。
+    # 口径：按 image（第 2 列）去重，保留首次出现。
+    _seen_img, _uniq = set(), []
+    for r in rows:
+        img = str(r[1])
+        if img in _seen_img:
+            continue
+        _seen_img.add(img)
+        _uniq.append(r)
+    rows = _uniq
+
     body = '\n'.join('\t'.join(str(c) for c in r) for r in rows)
     text = '\t'.join(COLS) + '\n' + body + '\n'
     if '--gate' in args:

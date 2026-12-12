@@ -100,7 +100,7 @@ vk199	boot-elden-vk199.img	vk199	7.3.6-debug-vk189-suspend-ga6726a2def8f	1604b21
 vk200	boot-elden-vk200.img	vk200	7.3.6-debug-vk189-suspend-ga6726a2def8f	b0af85aa7943	a6726a2def8f	missing		a6726a2def8f	clean	src_missing|kbin_shared2|uts_dup4
 vk201	boot-elden-vk201.img	vk201	7.3.6-debug-vk189-suspend-gb479fc4471fd	bc99122176e8	b479fc4471fd	missing		b479fc4471fd	clean	src_missing
 vk64	boot-elden-vk64.img	vk64	7.2.0-debug-vk64-gd02658e63cf6	1483a9c6c542	d02658e63cf6	unreachable		d02658e63cf6	clean	src_unreachable|uts_dup7
-(unversioned)	boot-elden.img	-	7.3.6-debug-vk189-suspend-ga6726a2def8f	1604b219b22e	a6726a2def8f	missing			-	unversioned|no_manifest|src_missing|kbin_shared2|uts_dup2
+(unversioned)	boot-elden.img	-	7.4.0-rc6-debug-vk189-suspend-rustbinder-g06781135fc2d	2ec2883c5a61	06781135fc2d	missing			-	unversioned|no_manifest|src_missing|kbin_shared2
 (no-payload)	dtbo-dummy.img	-	(无内核载荷)						-	skip
 (slot-dump)	linuxstop1.img	-	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	5543b181e162	24223e44ad80-dirty	unreachable			-	slot_dump
 (slot-dump)	linuxstop2.img	-	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	5543b181e162	24223e44ad80-dirty	unreachable			-	slot_dump
@@ -162,3 +162,4 @@ vk202	boot-elden-vk202.img	vk202	7.3.8-debug-vk189-suspend-gab2e0847dca6	a3ad8ff
 vk203	boot-elden-vk203.img	vk203	7.4.0-rc6-debug-vk189-suspend-g7a20e3cc02d3	11b85366fd70	7a20e3cc02d3	missing		7a20e3cc02d3	clean	src_missing
 vk204	boot-elden-vk204.img	vk204	7.4.0-rc6-debug-vk189-suspend-g9dbafbc01466	abbb16cdbeec	9dbafbc01466	missing		9dbafbc01466	clean	src_missing
 vk205	boot-elden-vk205.img	vk205	7.4.0-rc6-debug-vk189-suspend-g06781135fc2d	b4800190db16	06781135fc2d	missing		06781135fc2d	clean	src_missing
+vk206	boot-elden-vk206.img	vk206	7.4.0-rc6-debug-vk189-suspend-rustbinder-g06781135fc2d	2ec2883c5a61	06781135fc2d	missing		06781135fc2d	clean	src_missing|kbin_shared2

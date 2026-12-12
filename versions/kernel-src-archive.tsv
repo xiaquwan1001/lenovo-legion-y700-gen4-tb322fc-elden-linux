@@ -183,3 +183,7 @@ vk202	boot-elden-vk202.img	ab2e0847dca6
 vk203	boot-elden-vk203.img	7a20e3cc02d3
 vk204	boot-elden-vk204.img	9dbafbc01466
 vk205	boot-elden-vk205.img	06781135fc2d
+# ★2026-12-12（r86 → T130）：vk206 = 同一树 `~/elden-cache/wt/lts-74` @ `06781135f` 的 **Rust binder 构建**
+#   （差异只在 `.config`：`patches/config-s2-rust-binder-20261212-snapshot`，源码一字未动 ⇒ 源提交仍 `06781135fc2d`）。
+#   树在 `~/elden-cache/wt` 下、不在 vk-identity 的扫描面 ⇒ 与 vk203/204/205 同口径登记「暂不可核」。
+vk206	boot-elden-vk206.img	06781135fc2d
