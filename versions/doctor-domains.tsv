@@ -1,0 +1,23 @@
+#doctor-domains.tsv — check-doctor 的「按域局部检查」映射表（2026-12-12 立）
+#
+# 用户指令：**不做强行扁平化**（`scripts/` 的子目录是语义分组、引用面绑死），改为**按域局部检查** ——
+# 每条改动只跑自己那一域的门，不必等 63 门全量（全量 ~11 s，单域 0.1–6 s）。
+#
+# 用法
+#   bash scripts/check-doctor.sh --domain kernel      # 只跑内核面
+#   bash scripts/check-doctor.sh --domain mail --fast # 域 ∩ 廉价档（pre-commit 场景）
+#   bash scripts/check-doctor.sh --domains            # 列出域与门
+#
+# 判据（每次全量跑都自校验，坏表 ⇒ [FAIL]）
+#   ① 表里出现的 section 必须都在 check-doctor 的 ALL 里（防错字/已删门）
+#   ② ALL 的每一门必须**恰好**属于一个域（防漏门：漏了就等于该门没有局部入口）
+#   ③ 域内 section 顺序按 ALL 顺序重排（报告段序稳定）
+#
+# 列（TAB 分隔，3 列）：domain · sections（空格分隔）· purpose
+#domain	sections	purpose
+kernel	05-vk.sh 05e-manifest.sh 05f-abi.sh 12-modular.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 26-vbmeta-b-chain.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 37-board-dts-pure-upstream.sh 44-payload-kconfig.py 54-build-slot.sh 61-firmware-swap.sh	内核/镜像面：vk 账本、manifest、ABI、模块化、b 槽签名、boot.img 几何、payload Kconfig、构建槽、固件切换（改内核/镜像/DTS 时跑）
+device	20-rootfs-image.sh 21-write-precheck.sh 22-desktop-chain.py 32-userland-mirror.sh 34-apk-install.sh 35-sysroot-lock.sh 36-firmware-manifest.sh 43-desktop-baseline.py 45-user-display-leak.py 46-device-deployed.py 47-single-dm.py 48-cell-overrides.sh 49-serial-evidence.sh 53-device-job.sh	设备/桌面面：根镜像、写前预检、零到桌面链、用户态镜像、APK、sysroot、固件台账、桌面基线、弹窗泄漏、部署一致、单 DM、cell 覆盖、串口证据、设备作业（上机前后跑）
+docs	09-sessions.sh 10-history.sh 11-hooks.sh 13-assets.sh 14-layout.sh 15-timeline.sh s07-08-docs.py s16-tasks-counts.py 24-scripts-index.sh 30-tasks-routing.py 31-reports-index.sh 33-reports-orphan.sh 41-session-archive.sh 56-plans-hygiene.sh 58-doc-sink.sh 64-human-ledger.sh 65-sessions-window.sh	文档/管理层：SESSIONS 快照、HISTORY、钩子、资产路径、布局、时间序、入口文档与索引对账、TASKS 计数/路由、报告索引/孤儿、会话归档、计划结构、下沉回找、人工待办、会话轨迹保留窗口（改文档/台账/计划时跑）
+mail	39-mail-subscriptions.sh 40-style-calibration.sh s38-upstream-ledger.py 42-send-preflight.sh 59-mail-ledger.sh 60-no-send-claim.sh	外发面：订阅台账、风格门、上游化台账、发信预检、台账阈值、零外发声明（改外发链/发信前后跑）
+ledger	04-retired.sh 23-out-manifest.sh 25-out-status.sh 29-out-candidate-sha.sh 38-repo-boundaries.sh 50-pending-ledger.sh 51-close-txn.sh 63-local-ledger.sh	资产/台账面：退役入口、out 大件、out 生命周期、候选件 sha、仓边界、待办队列、收尾事务、本机件台账（搬/删/收口时跑）
+host	06-hygiene.sh 17-shell-hygiene.sh 52-host-queue.sh 55-lane-scope.sh 57-comm-monitor.sh 62-tree-lease.sh	宿主/并发面：静态卫生、设备命令卫生、宿主队列、lane 写者边界、通信巡检、内核树地契（多 lane 并发/改共享面时跑）

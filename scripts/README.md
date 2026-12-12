@@ -1,4 +1,4 @@
-<!-- 结构指纹 fp=e97d0f0fd6f0bca3（--check 只比这个；引用计数不进指纹、随生成刷新） -->
+<!-- 结构指纹 fp=b33df3a9480f6985（--check 只比这个；引用计数不进指纹、随生成刷新） -->
 <!-- 本文件由 scripts/gen-scripts-index.py 生成；不要手改。
      重新生成：python3 scripts/gen-scripts-index.py
      过期检查：python3 scripts/gen-scripts-index.py --check   (rc=1 = 需要重新生成) -->
@@ -7,9 +7,9 @@
 
 `scripts/` 是「命名即接口」的命令层：**没有统一 dispatch**，每个任务一个脚本。本索引给地图，不是规范。设计与统计口径见 `reports/scripts-index-20261120.md`（arch-audit P1#3）。
 
-- 入口总数：**581**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
-- 分组：门禁 190 / 设备操作 132 / 造件 93 / 取证 67 / 一次性 4 / 公共库 8 / 其它 87
-- 引用数为 0 的孤立件：**5**（判定口径见下）
+- 入口总数：**583**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
+- 分组：门禁 191 / 设备操作 132 / 造件 93 / 取证 67 / 一次性 4 / 公共库 8 / 其它 88
+- 引用数为 0 的孤立件：**6**（判定口径见下）
 
 ## 判据（怎么读这张表）
 
@@ -27,14 +27,14 @@
 
 > 本文件由生成器重写，**手改会被下一次生成覆盖**；要改内容就改被索引脚本的头注释，要改分组就改 `gen-scripts-index.py` 的 `GROUPS`。
 
-## 门禁（190）
+## 门禁（191）
 
 | 入口 | 用途 | 引用 |
 |---|---|---|
 | `scripts/doctor/04-retired.sh` | §4 已退场入口不得复辟（2026-10-04 清理）。 | 12 |
-| `scripts/doctor/05-vk.sh` | §5 vk 版本账 + §5d 内核身份表（同一次全量扫描产出两节）。 | 25 |
+| `scripts/doctor/05-vk.sh` | §5 vk 版本账 + §5d 内核身份表（同一次全量扫描产出两节）。 | 28 |
 | `scripts/doctor/05e-manifest.sh` | §5e manifest 完整性（构建产物身份可对账）。 | 8 |
-| `scripts/doctor/05f-abi.sh` | §5f ABI 敏感项一致性（内核 ↔ 模块树）。 | 11 |
+| `scripts/doctor/05f-abi.sh` | §5f ABI 敏感项一致性（内核 ↔ 模块树）。 | 12 |
 | `scripts/doctor/06-hygiene.sh` | §6 静态卫生（防造轮回退）：设备锁单一真源 + bashism + 死脚本。 | 17 |
 | `scripts/doctor/09-sessions.sh` | §9 SESSIONS/ 快照一致性（委托 scripts/check-sessions.sh）。 | 11 |
 | `scripts/doctor/10-history.sh` | §10 HISTORY 对账（<0.1 s）。 | 12 |
@@ -46,7 +46,7 @@
 | `scripts/doctor/17-shell-hygiene.sh` | §17 设备命令静态卫生（委托 scripts/check-shell-hygiene.py）。 | 13 |
 | `scripts/doctor/18-flashpkg-geometry.sh` | §18 线刷包几何自检（委托 scripts/rawprogram-preflight.py） | 8 |
 | `scripts/doctor/19-slotattr-selftest.sh` | §19 槽位属性工具自检（委托 slot-attr.py --selftest） | 8 |
-| `scripts/doctor/20-rootfs-image.sh` | §20 磁盘根镜像「起得来 / 登得入」写前门（委托 scripts/rootfs-image-check.py） | 8 |
+| `scripts/doctor/20-rootfs-image.sh` | §20 磁盘根镜像「起得来 / 登得入」写前门（委托 scripts/rootfs-image-check.py） | 9 |
 | `scripts/doctor/21-write-precheck.sh` | §21 写前预检两道门（委托 scripts/gpt-preflight.py / dump-verdict.py） | 11 |
 | `scripts/doctor/22-desktop-chain.py` | check-doctor §22：「零到桌面」链路的静态一致性门。 | 28 |
 | `scripts/doctor/23-out-manifest.sh` | §23 out/ 造件「报告↔镜像」账本门（委托 scripts/out-manifest-check.py）。 | 11 |
@@ -65,14 +65,14 @@
 | `scripts/doctor/36-firmware-manifest.sh` | §36 设备固件台账双向门（P3 固件清单化 lane，2026-11-29）。 | 8 |
 | `scripts/doctor/37-board-dts-pure-upstream.sh` | §37 纯上游 schema 下的板级 DTS 诊断数门（T82 第一件）。 | 16 |
 | `scripts/doctor/38-repo-boundaries.sh` | §38 repo 边界账门（versions/repo-boundaries.tsv ↔ 磁盘）。 | 10 |
-| `scripts/doctor/39-mail-subscriptions.sh` | §39 邮件列表订阅台账门（PITFALLS #815 的机制化）。 | 10 |
+| `scripts/doctor/39-mail-subscriptions.sh` | §39 邮件列表订阅台账门（PITFALLS #815 的机制化）。 | 11 |
 | `scripts/doctor/40-style-calibration.sh` | §40 上游风格校准门（reviewer 批评 → 本地规则，2026-12-01 新要求之一）。 | 10 |
 | `scripts/doctor/41-session-archive.sh` | §41 旧会话归档索引一致门（ARCHIVE-INDEX.tsv ↔ 磁盘）。 | 12 |
-| `scripts/doctor/42-send-preflight.sh` | §42 投递前组合预检门（send-preflight.sh 的接线与拒发能力）。 | 17 |
-| `scripts/doctor/43-desktop-baseline.py` | check-doctor §43：forky 桌面栈基线不变量门（T88/T89 固化成机器判据）。 | 45 |
-| `scripts/doctor/44-payload-kconfig.py` | check-doctor §44：payload 拷进树的 `.c` 必须有人编译它（T101 固化成机器判据）。 | 7 |
+| `scripts/doctor/42-send-preflight.sh` | §42 投递前组合预检门（send-preflight.sh 的接线与拒发能力）。 | 18 |
+| `scripts/doctor/43-desktop-baseline.py` | check-doctor §43：forky 桌面栈基线不变量门（T88/T89 固化成机器判据）。 | 47 |
+| `scripts/doctor/44-payload-kconfig.py` | check-doctor §44：payload 拷进树的 `.c` 必须有人编译它（T101 固化成机器判据）。 | 9 |
 | `scripts/doctor/45-user-display-leak.py` | check-doctor §45：本项目工具链的 GUI 客户端不得连在用户图形会话上。 | 29 |
-| `scripts/doctor/46-device-deployed.py` | check-doctor §46：设备部署门（设备上跑的必须是**进度最新且功能最全**的那一版）。 | 13 |
+| `scripts/doctor/46-device-deployed.py` | check-doctor §46：设备部署门（设备上跑的必须是**进度最新且功能最全**的那一版）。 | 15 |
 | `scripts/doctor/47-single-dm.py` | check-doctor §47：只能有一个 display manager，且必须是 greetd。 | 4 |
 | `scripts/doctor/48-cell-overrides.sh` | check-doctor §48：droidloom 升级路径必须合并 `cell.json` 的覆盖项。 | 4 |
 | `scripts/doctor/49-serial-evidence.sh` | check-doctor §49：设备串口取证通道必须「活着 + 新鲜 + 真跨过一次启动」。 | 10 |
@@ -82,15 +82,16 @@
 | `scripts/doctor/53-device-job.sh` | §53 设备窗事务门（`.pi/AGENT-OPS.md` §2「设备窗 = 一笔事务」的机器面）。 | 6 |
 | `scripts/doctor/54-build-slot.sh` | §54 构建资源槽自取自放门（`AGENTS.md`「构建抢槽位」是硬规则，泄漏连累所有 lane）。 | 6 |
 | `scripts/doctor/55-lane-scope.sh` | §55 lane 写者边界门（versions/lane-scope.tsv ↔ 工作区真实改动）。 | 9 |
-| `scripts/doctor/56-plans-hygiene.sh` | §56 计划目录结构与门禁在位（`.pi/plans/<slug>/`）。 | 4 |
+| `scripts/doctor/56-plans-hygiene.sh` | §56 计划目录结构与门禁在位（`.pi/plans/<slug>/`）。 | 10 |
 | `scripts/doctor/57-comm-monitor.sh` | §57 通信巡检工具自身不腐（`scripts/comm-monitor.py` + `versions/lore-watch.tsv`）。 | 2 |
-| `scripts/doctor/58-doc-sink.sh` | §58 文档下沉「多重集回找」门（真值件 `scripts/doc-sink-verify.py`）。 | 4 |
+| `scripts/doctor/58-doc-sink.sh` | §58 文档下沉「多重集回找」门（真值件 `scripts/doc-sink-verify.py`）。 | 5 |
 | `scripts/doctor/59-mail-ledger.sh` | §59 台账阈值表门（versions/mail-ledger-thresholds.tsv ↔ scripts/mail-ledger-check.py）。 | 8 |
 | `scripts/doctor/60-no-send-claim.sh` | §60 「自称零外发 ⇒ 正文不得有实发痕迹」门（judge = scripts/no-send-claim-check.py）。 | 8 |
 | `scripts/doctor/61-firmware-swap.sh` | §61 A 类固件换装/回滚门（scripts/firmware-swap-a-class.sh）。 | 4 |
-| `scripts/doctor/62-tree-lease.sh` | §62 内核树地契门（`/tmp` 新树 / 过期 lease / 未登记 worktree，三判据只 WARN）。 | 23 |
+| `scripts/doctor/62-tree-lease.sh` | §62 内核树地契门（`/tmp` 新树 / 过期 lease / 未登记 worktree，三判据只 WARN）。 | 28 |
 | `scripts/doctor/63-local-ledger.sh` | §63 内核本地件台账门（A 档新增文件覆盖 / M 档改动覆盖 / 台账自检）。 | 7 |
 | `scripts/doctor/64-human-ledger.sh` | §64 「人工待办」多入口一致性门（A 格式 / B 归档律 / C 跨入口）。 | 5 |
+| `scripts/doctor/65-sessions-window.sh` | §65 会话轨迹保留窗口（`.pi/sessions/` 不得有超过 N 天未归档的件）。 | 2 |
 | `scripts/doctor/_lib.sh` | shellcheck shell=bash | 66 |
 | `scripts/doctor/ab-bench.sh` | bench.sh — check-doctor 新旧 A/B（2026-11-05 脚本审计的验收装置） | 10 |
 | `scripts/acceptance-automation.sh` | 触屏 / 音频 / 输入法 三条设备验收链的自动化入口（2026-12-06 第二十八轮 lane g） | 3 |
@@ -111,8 +112,8 @@
 | `scripts/capability-audit.sh` | 设备能力集合的**只读**现查（DEVICE/CAPABILITIES.md 的复现入口） | 10 |
 | `scripts/check-abi-config.sh` | 内核 .config 的 ABI 敏感项门禁（build/pack-time gate）。 | 36 |
 | `scripts/check-device-deployed.py` | 「设备部署 = 进度最新且功能最全」自动检测门（纯主机侧 + 一次只读 ssh）。 | 8 |
-| `scripts/check-doc-assets.sh` | 文档里用反引号写出的资产路径必须真实存在。 | 92 |
-| `scripts/check-doctor.sh` | elden 项目医生 — 机器账自检（只读，不改任何文件） | 575 |
+| `scripts/check-doc-assets.sh` | 文档里用反引号写出的资产路径必须真实存在。 | 95 |
+| `scripts/check-doctor.sh` | elden 项目医生 — 机器账自检（只读，不改任何文件） | 582 |
 | `scripts/check-ime-candidates.sh` | 中文候选条自检（OSK pipe completer 离线基测，只读设备） | 4 |
 | `scripts/check-init.sh` | init 单一真源 / 可运行性自检（主机侧，只读） | 14 |
 | `scripts/check-layout.sh` | 顶层布局注册表门（versions/layout.tsv ↔ 磁盘 ↔ INDEX.md） | 42 |
@@ -134,7 +135,7 @@
 | `scripts/device-regression-selftest.sh` | scripts/device-regression.sh 的离线自检（绝不连设备） | 4 |
 | `scripts/device-regression.sh` | 把已落地的机器判据接成**一条命令**的设备回归入口 | 89 |
 | `scripts/doc-sink-verify.py` | 文档下沉「多重集回找」的唯一真值件。 | 17 |
-| `scripts/doctor-warn-register.py` | check-doctor 的 **WARN 登记台账**处理器（2026-12-12 立）。 | 3 |
+| `scripts/doctor-warn-register.py` | check-doctor 的 **WARN 登记台账**处理器（2026-12-12 立）。 | 8 |
 | `scripts/driver-snapshot-diff.sh` | 比对两次 driver-snapshot.sh 的输出，按「变了什么」排序输出。 | 10 |
 | `scripts/droidloom-57-upgrade.sh` | droidloom 55→57 整包升级（宿主件 + runtime + images + package.json） | 3 |
 | `scripts/droidloom-58-upgrade.sh` | droidloom 55→58 整包升级（宿主件 + runtime + images + package.json） | 28 |
@@ -151,7 +152,7 @@
 | `scripts/gate-board-dts-pure-upstream.sh` | 纯上游 schema 下的板级 DTS 诊断数门（T82 第一件，2026-12-01） | 66 |
 | `scripts/gate-matrix.py` | 仓库门禁分级验收矩阵（2026-12-01 工单 B）。 | 17 |
 | `scripts/gate-upstream-dtbs.sh` | 上游补丁系列的 DTS 机械门（缺口 N6，2026-12-01） | 58 |
-| `scripts/send/gate.sh` | scripts/send/gate.sh — 邮件投递唯一入口（TASKS/UPSTREAM.md §7；契约 = .pi/plans/2026-12-12-send-gate-unify/PLAN.md §1）。 | 543 |
+| `scripts/send/gate.sh` | scripts/send/gate.sh — 邮件投递唯一入口（TASKS/UPSTREAM.md §7；契约 = .pi/plans/2026-12-12-send-gate-unify/PLAN.md §1）。 | 559 |
 | `scripts/gen-scripts-index.py` | 生成 scripts/ 索引（scripts/README.md + 机读 TSV），可重跑、可挂门。 | 104 |
 | `scripts/gesture-apk-flows-fs-cases.sh` | fullscreen_state 的判定夹具（唯一一份真值表） | 7 |
 | `scripts/gesture-apk-flows-selftest.sh` | scripts/gesture-apk-flows.sh 的离线自检（绝不连设备） | 7 |
@@ -551,7 +552,7 @@
 | `scripts/lib-ssh.sh` | 设备 SSH 调用的单一实现（选项统一 + 一次往返批量取状态） | 54 |
 | `scripts/lib-wait.sh` | 「等设备到某个状态」的单一实现（check-first + 指数退避 + 换代判据） | 41 |
 
-## 其它（87）
+## 其它（88）
 
 | 入口 | 用途 | 引用 |
 |---|---|---|
@@ -623,6 +624,7 @@
 | `scripts/send-upstream-report.py` | RETIRED 2026-11-27：cambistmclkcc 上游报告+patch 的一次性发送件（已发出），存档在 mail.ustc 与 reports/；可复核：reports/audit-20261119/A3-scripts-audit.tsv | 7 |
 | `scripts/sess.sh` | 本项目（y700-elden）的会话检索入口。 | 32 |
 | `scripts/session-archive.py` | 旧会话「抽标签 + 归档」机制（dry-run 默认，**绝不 rm**）。 | 13 |
+| `scripts/sessions-archive-old.sh` | 把 `.pi/sessions/` 里 **N 天以前**的会话轨迹归档成一件 tar.zst（2026-12-12 立）。 | 0 |
 | `scripts/send/smtp-sink.py` | 本地 SMTP sink（scripts/send/selftest.sh 用；零外发）。 | 4 |
 | `scripts/style-calibration.py` | 定期抽检 reviewer 对补丁的批评反馈 → 本地风格校准（2026-12-01）。 | 18 |
 | `scripts/subscribe-list.py` | 给 Mailman3 列表发 join 订阅请求（一次性运维件，2026-12-01）。 | 1 |
@@ -648,6 +650,7 @@
 没有脚本、也没有文档提到这些 basename。**不等于可删**：很多是人手跑的入口。处置建议 = 要么在 `TASKS/README.md` 或某报告里落一条指针（变活），要么标「一次性」并说明留档理由。
 
 - `scripts/pitfalls-id.sh` — PITFALLS 条目号分配器 / 校验器（不写任何文件）。
+- `scripts/sessions-archive-old.sh` — 把 `.pi/sessions/` 里 **N 天以前**的会话轨迹归档成一件 tar.zst（2026-12-12 立）。
 - `scripts/dev/q6apm-probe-mech.sh` — 机制自证：kretprobe 在本内核上真的能命中（正对照）+ 目标符号是否可探测
 - `scripts/dev/q6apm-state-probe.sh` — q6apm 上机取证 v2（只观测，不改任何返回值）—— 2026-12-11 第八十轮 §3 项 1
 - `scripts/t120-drag-device-probe.sh` — T120（phosh home 展开态可拖拽）真机三态探针

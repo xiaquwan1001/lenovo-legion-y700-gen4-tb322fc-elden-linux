@@ -327,3 +327,4 @@
 - WARN 清账与管理层精简：`reports/warn-cleanup-and-index-slim-20261212.md`（doctor 20→16 / INDEX 66 KB→30 KB 逐字下沉 / DEVICE 现态纠偏 vk206）
 - 拆门禁耦合（一）：`reports/warn-register-decoupling-20261212.md`（WARN 16→0：统一台账 `versions/doctor-warn-register.tsv` + 处理器自证；到期自动退回 warn）
 - 拆门禁耦合（二）：`reports/plans-flatten-decoupling-20261212.md`（`.pi/plans` 92→34 目录、§56 A4 只拦新造、§58 canary 判据从恒 SKIP 救活）
+- 按域局部检查 + 会话归档：`reports/domain-check-and-sessions-archive-20261212.md`（`check-doctor --domain` 6 域 64 门 / `.pi/sessions` 1.2 G→448 M，7 天窗口 + §65 门）

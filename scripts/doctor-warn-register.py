@@ -161,6 +161,7 @@ def main():
     ap.add_argument('--stdin-file')
     ap.add_argument('--summary', action='store_true')
     ap.add_argument('--hits')
+    ap.add_argument('--require-full', action='store_true')
     a = ap.parse_args()
 
     if a.selftest:
@@ -213,6 +214,10 @@ def main():
         miss = [i for i in reg_lines if i not in hits]
         if not reg_lines:
             print('  [ok]   WARN 台账本轮无登记行（warn 应全绿）')
+        elif not a.require_full:
+            # 局部运行（--domain/--only/--fast）：没跑到的门当然不会命中 ⇒ 不作腐化判据
+            print('  [ok]   WARN 台账本轮命中 %d 行（局部运行，未触发行不作腐化判据）'
+                  % len(hits & set(reg_lines)))
         elif len(miss) > len(reg_lines) / 2:
             print('  [warn] WARN 台账腐化：%d/%d 行本轮未触发（第 %s 行）—— 状态可能早已消失，复核后删行'
                   % (len(miss), len(reg_lines), ','.join(map(str, miss))))

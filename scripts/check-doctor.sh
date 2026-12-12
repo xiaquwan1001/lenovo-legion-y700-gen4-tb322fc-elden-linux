@@ -5,6 +5,8 @@
 #        scripts/check-doctor.sh --staged-fast  入库前档（pre-commit 用）：只跑纯文本/廉价段
 #        scripts/check-doctor.sh --only 6       只跑某一节（调试判据时用，见 --list）
 #        scripts/check-doctor.sh --list         列出全部子门（含所属档位）
+#        scripts/check-doctor.sh --domain mail  只跑某一域（kernel/device/docs/mail/ledger/host；见 --domains）
+#        scripts/check-doctor.sh --domains      列出域 ↔ 子门映射（表 = versions/doctor-domains.tsv）
 #        scripts/check-doctor.sh --json         机器可读汇总（fail/warn/sections）
 #
 # ★ 2026-11-05 重构（脚本审计轮）：649 行单体 → **调度器 + 独立子门**。
@@ -78,6 +80,7 @@
 #   62-tree-lease.sh      内核树地契（/tmp 新树 / 过期 lease / 未登记 worktree 三判据，首版只 WARN）  [全量+fast]
 #   63-local-ledger.sh   内核本地件台账（versions/kernel-local-ledger.tsv 的 A/M 档覆盖 + 自证）  [全量+fast]
 #   64-human-ledger.sh   人工待办多入口一致性（TASKS/HUMAN.md 格式/归档律/跨入口）  [全量+fast]
+#   65-sessions-window.sh 会话轨迹保留窗口（.pi/sessions 不得有 >7 天未归档件；归档脚本 sessions-archive-old.sh）[全量+fast]
 #
 # 2026-12-08 加 62（reports/tmp-tree-policy-20261208.md §4/§6）：一次性内核树从 `/tmp` 收编到
 #   `~/elden-cache/trees/active/`（owner/到期真源 = scripts/tree-lease.sh），本门负责「不许绕过树根」。
@@ -100,6 +103,7 @@ export ROOT HELPERS
 # WARN 登记台账（2026-12-12，用户指令「拆门禁耦合、扁平化管理」）：唯一登记面 =
 # versions/doctor-warn-register.tsv，唯一匹配实现 = scripts/doctor-warn-register.py。
 # 命中且未过期的 `[warn]` 行降为 `[ok] 已登记豁免（…）` 计数行；过期自动退回 warn；台账格式坏 ⇒ FAIL。
+DOMAINS_FILE="${DOCTOR_DOMAINS:-$ROOT/versions/doctor-domains.tsv}"
 WARNREG="$ROOT/versions/doctor-warn-register.tsv"
 WARNREG_HELPER="$SELFDIR/doctor-warn-register.py"
 
@@ -109,7 +113,7 @@ WARNREG_HELPER="$SELFDIR/doctor-warn-register.py"
 #   实测后果 = 已办 21 行长期留在 §A/§B 当在办、INDEX §0 各轮段「待你 = Hxx」被当现状读（本轮才归档）。
 #   判据本体 = scripts/human-ledger-check.py（A 格式 / B 归档律 / C 跨入口 WARN；自证 5/5：格式漂移与已办未归档必红、
 #   「✅ 部分裁定」不误红、缺件 rc=2 不当绿、跨入口过期必 WARN）。纯文本扫描 ⇒ 进 fast 档。
-ALL="04-retired.sh 05-vk.sh 05e-manifest.sh 05f-abi.sh 06-hygiene.sh s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 12-modular.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 20-rootfs-image.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 24-scripts-index.sh 25-out-status.sh 26-vbmeta-b-chain.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 29-out-candidate-sha.sh 30-tasks-routing.py 31-reports-index.sh 32-userland-mirror.sh 33-reports-orphan.sh 34-apk-install.sh 35-sysroot-lock.sh 36-firmware-manifest.sh 37-board-dts-pure-upstream.sh 38-repo-boundaries.sh 39-mail-subscriptions.sh 40-style-calibration.sh 41-session-archive.sh s38-upstream-ledger.py 42-send-preflight.sh 43-desktop-baseline.py 44-payload-kconfig.py 45-user-display-leak.py 46-device-deployed.py 47-single-dm.py 48-cell-overrides.sh 49-serial-evidence.sh 50-pending-ledger.sh 51-close-txn.sh 52-host-queue.sh 53-device-job.sh 54-build-slot.sh 55-lane-scope.sh 56-plans-hygiene.sh 57-comm-monitor.sh 58-doc-sink.sh 59-mail-ledger.sh 60-no-send-claim.sh 61-firmware-swap.sh 62-tree-lease.sh 63-local-ledger.sh 64-human-ledger.sh"
+ALL="04-retired.sh 05-vk.sh 05e-manifest.sh 05f-abi.sh 06-hygiene.sh s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 12-modular.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 20-rootfs-image.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 24-scripts-index.sh 25-out-status.sh 26-vbmeta-b-chain.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 29-out-candidate-sha.sh 30-tasks-routing.py 31-reports-index.sh 32-userland-mirror.sh 33-reports-orphan.sh 34-apk-install.sh 35-sysroot-lock.sh 36-firmware-manifest.sh 37-board-dts-pure-upstream.sh 38-repo-boundaries.sh 39-mail-subscriptions.sh 40-style-calibration.sh 41-session-archive.sh s38-upstream-ledger.py 42-send-preflight.sh 43-desktop-baseline.py 44-payload-kconfig.py 45-user-display-leak.py 46-device-deployed.py 47-single-dm.py 48-cell-overrides.sh 49-serial-evidence.sh 50-pending-ledger.sh 51-close-txn.sh 52-host-queue.sh 53-device-job.sh 54-build-slot.sh 55-lane-scope.sh 56-plans-hygiene.sh 57-comm-monitor.sh 58-doc-sink.sh 59-mail-ledger.sh 60-no-send-claim.sh 61-firmware-swap.sh 62-tree-lease.sh 63-local-ledger.sh 64-human-ledger.sh 65-sessions-window.sh"
 # 2026-11-29 加 36（P3 固件清单化）：设备 /lib/firmware 手工注入件台账双向门（versions/firmware-manifest.tsv ↔
 #   设备只读 sha 对账，判定器 = scripts/firmware-audit.sh --check/--selftest；设备不可达 rc=77 诚实 SKIP 为 warn。
 #   --check 需 ssh elden-root（~2 s，设备侧只读），只进全量档（fast 档保持纯 host）。详见子门头注释。
@@ -157,10 +161,12 @@ ALL="04-retired.sh 05-vk.sh 05e-manifest.sh 05f-abi.sh 06-hygiene.sh s07-08-docs
 #   口径同 §36）。静态面带反作弊 8 连（含白名单过期自毁）；设计/实测/边界 = reports/desktop-baseline-gate-20261202.md。
 # 2026-11-29 加 35（T47 / 工具门禁债）：sysroot lock 一致门（pkgs↔lock↔debs；无 sysroot 时闭包核验与
 #   .pc 抽检诚实 SKIP 为 warn，不判 FAIL；纯文本 + 夹具自检 ~0.1 s，纳入 fast）。详见子门头注释。
-FAST="s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 30-tasks-routing.py 34-apk-install.sh 35-sysroot-lock.sh 38-repo-boundaries.sh s38-upstream-ledger.py 39-mail-subscriptions.sh 40-style-calibration.sh 41-session-archive.sh 45-user-display-leak.py 50-pending-ledger.sh 51-close-txn.sh 52-host-queue.sh 53-device-job.sh 54-build-slot.sh 56-plans-hygiene.sh 58-doc-sink.sh 59-mail-ledger.sh 60-no-send-claim.sh 62-tree-lease.sh 63-local-ledger.sh 64-human-ledger.sh"
+FAST="s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 30-tasks-routing.py 34-apk-install.sh 35-sysroot-lock.sh 38-repo-boundaries.sh s38-upstream-ledger.py 39-mail-subscriptions.sh 40-style-calibration.sh 41-session-archive.sh 45-user-display-leak.py 50-pending-ledger.sh 51-close-txn.sh 52-host-queue.sh 53-device-job.sh 54-build-slot.sh 56-plans-hygiene.sh 58-doc-sink.sh 59-mail-ledger.sh 60-no-send-claim.sh 62-tree-lease.sh 63-local-ledger.sh 64-human-ledger.sh 65-sessions-window.sh"
 
 PROFILE=full
 ONLY=""
+DOMAIN=""
+_dom_list=0
 JSON=0
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -168,6 +174,9 @@ while [ $# -gt 0 ]; do
     --full) PROFILE=full ;;
     --only) ONLY="${2:?--only 需要节号/文件名}"; shift ;;
     --only=*) ONLY="${1#--only=}" ;;
+    --domain) DOMAIN="${2:?--domain 需要域名（见 --domains）}"; shift ;;
+    --domain=*) DOMAIN="${1#--domain=}" ;;
+    --domains) _dom_list=1 ;;
     --json) JSON=1 ;;
     --list)
       for s in $ALL; do
@@ -182,7 +191,47 @@ while [ $# -gt 0 ]; do
 done
 
 # --only：接受 `6` / `06` / `06-hygiene.sh` / `s07-08-docs.py` / 唯一子串
-if [ -n "$ONLY" ]; then
+# ---- 按域局部检查（2026-12-12 用户指令：不强行扁平化，改成按域局部检查）----
+# 域表 = versions/doctor-domains.tsv（domain<TAB>sections<TAB>purpose）；覆盖性与唯一性每次自校验。
+_domain_names() { awk -F'\t' '!/^#/ && NF>=2 && $1!="" {printf "%s ", $1}' "$DOMAINS_FILE"; }
+_domain_sections_raw() { awk -F'\t' -v d="$1" '!/^#/ && $1==d {print $2; exit}' "$DOMAINS_FILE"; }
+_list_from() { # $1 = 候选门（空格分隔）⇒ 按 ALL 顺序输出交集
+  local want="$1" out="" s
+  for s in $ALL; do case " $want " in *" $s "*) out="$out $s" ;; esac; done
+  printf '%s' "$out"
+}
+_list_intersect() { # $1 ∩ $2（都按词比较）
+  local a="$1" b="$2" out="" s
+  for s in $a; do case " $b " in *" $s "*) out="$out $s" ;; esac; done
+  printf '%s' "$out"
+}
+_domain_validate() { # → "OK" 或 "BAD:<明细>"（① 门不在 ALL ② 门重复分域 ③ ALL 有门未分域）
+  local out="" s d
+  declare -A _seen=()
+  while IFS=$'\t' read -r d secs; do
+    [ -n "$d" ] || continue
+    for s in $secs; do
+      case " $ALL " in *" $s "*) ;; *) out="$out $d:$s(不在 ALL)" ; continue ;; esac
+      if [ -n "${_seen[$s]:-}" ]; then out="$out $s(重复:${_seen[$s]}+$d)"; else _seen[$s]="$d"; fi
+    done
+  done < <(awk -F'\t' '!/^#/ && NF>=2 && $1!="" {print $1"\t"$2}' "$DOMAINS_FILE")
+  for s in $ALL; do [ -n "${_seen[$s]:-}" ] || out="$out $s(未分域)"; done
+  if [ -z "$out" ]; then echo OK; else echo "BAD:$out"; fi
+}
+
+if [ "$_dom_list" = 1 ]; then
+  echo "== 域 ↔ 子门（versions/doctor-domains.tsv）=="
+  while IFS=$'\t' read -r d secs purpose; do
+    case "$d" in ''|'#'*) continue ;; esac
+    n=$(printf '%s' "$secs" | wc -w)
+    printf '  %-7s %2d 门  %s\n           %s\n' "$d" "$n" "$(printf '%s' "$secs" | cut -c1-110)" "$purpose"
+  done < <(awk -F'\t' '!/^#/ && NF>=2 && $1!="" {print $1"\t"$2"\t"$3}' "$DOMAINS_FILE")
+  exit 0
+fi
+
+if [ -n "$ONLY" ] && [ -n "$DOMAIN" ]; then
+  echo "check-doctor: --only 与 --domain 互斥（局部检查用 --domain，单门调试用 --only）" >&2; exit 2
+elif [ -n "$ONLY" ]; then
   SEL=""
   for s in $ALL; do
     case "$s" in
@@ -191,6 +240,13 @@ if [ -n "$ONLY" ]; then
   done
   [ -n "$SEL" ] || { echo "check-doctor: 没有匹配 '$ONLY' 的子门（用 --list）" >&2; exit 2; }
   LIST="$SEL"
+elif [ -n "$DOMAIN" ]; then
+  _secs=$(_domain_sections_raw "$DOMAIN")
+  [ -n "$_secs" ] || { echo "check-doctor: 未知域 '$DOMAIN'（可用：$(_domain_names)；表 = versions/doctor-domains.tsv）" >&2; exit 2; }
+  _want="$_secs"
+  [ "$PROFILE" = fast ] && _want=$(_list_intersect "$_secs" "$FAST")
+  LIST=$(_list_from "$_want")
+  [ -n "$LIST" ] || { echo "check-doctor: 域 '$DOMAIN' 在 --fast 档没有门（去掉 --fast 或换域）" >&2; exit 2; }
 elif [ "$PROFILE" = fast ]; then
   LIST="$FAST"
 else
@@ -316,10 +372,24 @@ for s in $LIST; do
   warn=$((warn + $(grep -c '^  \[warn\]' "$out")))
 done
 
+# ---- 域表自校验（按域局部检查的判据完整性；坏表 ⇒ FAIL）----
+if [ -f "$DOMAINS_FILE" ] && [ -f "$DOMAINS_FILE" ]; then
+  _dv=$(_domain_validate)
+  case "$_dv" in
+    OK) printf '\n== 域表（versions/doctor-domains.tsv）==\n  [ok]   域表覆盖全部 %d 门且每门恰好一域（--domain 可用）\n' "$(printf '%s' "$ALL" | wc -w)" ;;
+    *)  printf '\n== 域表（versions/doctor-domains.tsv）==\n  [FAIL] 域表不合法：%s\n' "${_dv#BAD:}"; fail=$((fail + 1)) ;;
+  esac
+else
+  printf '\n== 域表（versions/doctor-domains.tsv）==\n  [warn] 缺域表 ⇒ --domain 不可用（局部检查退化）\n'
+  warn=$((warn + 1))
+fi
+
 # ---- WARN 台账段（固定放在所有子门之后）----
 if [ "$WARNREG_ACTIVE" = 1 ]; then
   # 反假绿：登记行必须真的命中本轮 warn 行（否则是僵尸台账，不是豁免）
-  ( cd "$ROOT" && timeout 60 python3 "$WARNREG_HELPER" --summary --register "$WARNREG" --hits "$WARNREG_HITS" ) >> "$WARNREG_OUT" 2>&1 || true
+  _full_flag=""
+  [ "$LIST" = "$ALL" ] && _full_flag="--require-full"
+  ( cd "$ROOT" && timeout 60 python3 "$WARNREG_HELPER" --summary --register "$WARNREG" --hits "$WARNREG_HITS" $_full_flag ) >> "$WARNREG_OUT" 2>&1 || true
   # 反作弊：台账处理器自身三态（未登记仍 warn / 已登记未过期降 ok / 已过期退回 warn / 坏台账四连）
   if _st=$( cd "$ROOT" && timeout 60 python3 "$WARNREG_HELPER" --selftest 2>&1 ); then
     printf '  [ok]   反作弊自检：%s\n' "$_st" >> "$WARNREG_OUT"

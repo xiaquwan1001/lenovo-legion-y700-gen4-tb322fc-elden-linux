@@ -303,3 +303,6 @@ reports/artifacts/**/cache/
 /SESSIONS/archive/
 # 2026-12-08 仓库重整批次 4：logs 批次归档件（119 MB tar.zst，账目在 MANIFEST.tsv）
 /archive/logs-20261208/*.tar.zst
+# 2026-12-12 会话轨迹 7 天前归档（scripts/sessions-archive-old.sh；179 MB tar.zst 不入库，
+# 逐件账 mess MANIFEST-*.tsv 与 ARCHIVES.tsv 入库可查）
+/archive/pi-sessions/*.tar.zst
