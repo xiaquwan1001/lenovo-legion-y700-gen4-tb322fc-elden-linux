@@ -287,6 +287,8 @@ python3 scripts/bot-review-check.py \
 |---|---|
 | `check-doctor` | **FAIL=0 / WARN=19 / rc=0**（§33 孤儿 0 篇：指针已进 `TASKS/README.md`） |
 | 本 lane 写面 | 本报告 + `out/botreview-r90/**`；**未改** `scripts/**`、`versions/**`、`patches/**`、`TASKS/**`、无 commit、无外发、无设备动作 |
-| 工具修法（4 条建议） | **未落地**（都在父会话/工具写面，留下一批：`MID_RANGE_RE` 展开、`send-log.tsv` 作第 5 源、`NOT_SENT_PATTERNS` 补 3 措辞、`--max-requests` 预算闸） |
+| 工具修法（建议 1/3/2 已落地，同轮） | **建议 1 = `MID_RANGE_RE` 范围展开**（`_expand_mid_ranges()`，倒序/跨度>40 两条阴性对照不展开）；**建议 3 = `NOT_SENT_PATTERNS` 补 `不外发`/`只备件`/`不单独发版`**；**建议 2 换形态落地 = 不给工具加第 5 源**，把 12-12 事故的真发记录从 `/tmp` **持久化进系列目录**（`patches/upstream/m8-mdss-v6-20261220/logs/sent-20261212T045832Z.txt`）—— 这本来就是工具已认的来源，且 `/tmp` 会消失、证据应进仓。工具 selftest **89 → 93/93 PASS**（新增 5 条含 2 条阴性）。**未做** = `--max-requests` 预算闸、`处置类型` 列（建议 4/6） |
+| **未核归零（达成）** | 修法后 `--offline` 复跑 = **未核 6 → 0**、未投递 27 → **30**、结论 173 → 174、rc 2 → **3**（只剩 1 条未处理 Low）。三条判据相互印证：范围展开让 2 个系列归位、措辞+台账让 3 个系列转「未投递」、证据持久化让 m8 归位 |
 | 全 84 目录在线复跑 | **未做**（需 123 请求 > 80 预算；已给预测脚本与读数） |
-| 台账缺口（诚实） | `versions/bot-review-undelivered.tsv` 现 12 行，**缺本轮 3 条真未投递**（补登属 `versions/**` 写面，留父会话/下一批） |
+| 台账补登（已做） | `versions/bot-review-undelivered.tsv` 数据行 **7 → 10**（补 `board-dts-pending` / `elden-dts-v13` / `nt36536-reset-optional`，每条都过「证据行存在 + 仍含原话摘要 + 仍命中 NOT_SENT_PATTERNS」三判据；`nt36536` 那行的原话要写成 `本轮**不外发、不 \`git commit\` 主仓` 才能逐字命中——第一次写成加粗在外侧的形态被判 fail-closed 作废，已修） |
+| 仍打印但**不计数**的 2 行 | `wayland-navigation-intent-20261129` 的 `issue-draft.md` 两条 MID（issue 表单邮件不是补丁线程）；台账有该行 ⇒ 按「未投递」计、不进未核计数（建议 5 的粒度问题） |

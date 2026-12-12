@@ -206,6 +206,14 @@ NOT_SENT_PATTERNS = [
     (re.compile(r"只备料|仅备料"), "只备料"),
     (re.compile(r"exit\s+99"), "SEND.sh 硬拒（exit 99）"),
     (re.compile(r"未真发"), "未真发"),
+    # 2026-12-12 r90：仓库里实际在用、但旧清单没有的三种措辞（各自把 1 个系列从「未核」
+    # 迁到正确的「未投递」桶；证据行 = versions/bot-review-undelivered.tsv 对应行）：
+    #   `nt36536-reset-optional-20261208/README.md:50`「本轮**不外发**」
+    #   `elden-dts-v13-20261209/SENT.md:3`「只备件、不实发」
+    #   `board-dts-pending-20261202/README.md:1`「不单独发版」
+    (re.compile(r"不外发"), "不外发"),
+    (re.compile(r"只备件"), "只备件"),
+    (re.compile(r"不单独发版"), "不单独发版"),
     # 补丁头自己标 DRAFT（`Subject: [PATCH/DRAFT 1/1]`）：只在台账证据行上生效，
     # 目录扫描的文件清单里没有 `.patch`，因此不会把「投过的 .patch」误伤。
     (re.compile(r"\[[^\]]*DRAFT[^\]]*\]"), "PATCH 头 DRAFT"),
@@ -359,6 +367,9 @@ def patch_mids(series_dir, sent_records=None):
     for _label, _fp in _cand:
         with open(_fp, encoding="utf-8", errors="replace") as f:
             _txt = f.read()
+        _txt, _rng = _expand_mid_ranges(_txt)      # r90：范围简写先展开
+        for _mid in _rng:
+            add(_label, _mid)
         for m in MID_RE.finditer(_txt):
             add(_label, m.group(1))
         # 同一份记录里也可能只写裸串（无 `Message-ID:` 前缀）
@@ -372,8 +383,12 @@ def patch_mids(series_dir, sent_records=None):
             continue
         _seen_files.add(fn)
         with open(os.path.join(series_dir, fn), encoding="utf-8", errors="replace") as f:
-            for m in SENT_MID_RE.finditer(f.read()):
-                add(fn, m.group(1) or m.group(2))
+            _md = f.read()
+        _md, _rng = _expand_mid_ranges(_md)        # r90：`SENT.md` 的 `-1..7` 范围简写
+        for _mid in _rng:
+            add(fn, _mid)
+        for m in SENT_MID_RE.finditer(_md):
+            add(fn, m.group(1) or m.group(2))
     for fn in sorted(os.listdir(series_dir)):
         if not fn.endswith(".patch"):
             continue
@@ -386,12 +401,39 @@ def patch_mids(series_dir, sent_records=None):
     return mids
 
 
+def _expand_mid_ranges(txt):
+    """把 `SENT.md` 里的**范围简写**展开成具体 MID（2026-12-12 r90）。
+
+    病灶（r90 实测，2 个系列每轮恒「未核」并让 rc 恒 2）：`SENT.md` 的 MIDs 栏常写成
+    `<20261208003938.641444-1..7-xiaqinghuan@mail.ustc.edu.cn>`（7 封 / 11 封系列），
+    `SENT_MID_RE` 把它当成**一条字面 MID** ⇒ 去 lore 取回 `curl rc=0, http=404`。
+    归位靠这个函数：范围先展开成 N 条真 MID，范围写法本身从文本里删掉（否则又被当字面 MID）。
+
+    边界（fail-closed）：`N..M` 的 M < N、或跨度过大（> 40 封，不像单个系列）、或数字缺失 ⇒
+    **不展开**、原样留着，交给上层记「未核」—— 不猜。
+    返回 (清理后的文本, 展开出的 MID 列表)。
+    """
+    extra = []
+
+    def rep(m):
+        base, a, b = m.group(1), int(m.group(2)), int(m.group(3))
+        if b < a or b - a > 40:
+            return m.group(0)
+        for i in range(a, b + 1):
+            extra.append("%s-%d-xiaqinghuan@mail.ustc.edu.cn" % (base, i))
+        return " "
+
+    return MID_RANGE_RE.sub(rep, txt), extra
+
+
 SENT_REC_SRC = "sent-record"
 # 真发记录里的 Message-ID 两种实际形态：`<…@mail.ustc.edu.cn>`（SENT.md 表格里）与裸串（logs 里）。
 # 尖括号形态要求 local part 里**带数字**：`<xiaqinghuan@mail.ustc.edu.cn>` 是收件人地址、
 # 不是 Message-ID（2026-12-06 实测混进来 40 余条，全会变成 404 请求）。
 SENT_MID_RE = re.compile(r"<((?=[^<>\s@]*[0-9])[^<>\s@]+@mail\.ustc\.edu\.cn)>"
                          r"|\b([0-9]{8,14}\.[0-9]+-[0-9]+-xiaqinghuan@mail\.ustc\.edu\.cn)\b")
+# 范围简写（`<20261208003938.641444-1..7-…>`）：先展开再让 SENT_MID_RE 吃具体 MID（r90）
+MID_RANGE_RE = re.compile(r"([0-9]{8,14}\.[0-9]+)-(\d{1,3})\.\.(\d{1,3})-xiaqinghuan@mail\.ustc\.edu\.cn")
 SUBJECT_NGRAM = 3          # 判据 a/b 都要求「≥3 个连续词」
 SENT_MIDS_HEADER = "# 列（TAB）：系列目录<TAB>Message-ID<TAB>归属依据<TAB>核查日期"
 SENT_MID_NEG_TTL_DAYS = 7  # 负缓存（依据 c:…）的重试窗口，过期后重新反查
@@ -2024,6 +2066,22 @@ Message-ID: <sashiko-outbox-%s>
                     and ("dry-run" in r.stdout)
                     and ("\t%s\t" % dry_new_key) in r.stdout for r in (ra, rb, rc_)),
             (ra.stdout[:90], rb.returncode, rc_.returncode, open(led, "rb").read() == h0))
+
+    # ---- 2026-12-12 r90：MID 范围简写展开 + 自述措辞（各带阴性对照）----
+    _t, _mids = _expand_mid_ranges(
+        "| MIDs | `<20261208003938.641444-1..7-xiaqinghuan@mail.ustc.edu.cn>` |")
+    chk("范围简写 -1..7 展开成 7 条且不留字面范围串",
+        len(_mids) == 7 and not MID_RANGE_RE.search(_t)
+        and _mids[0].endswith("-1-xiaqinghuan@mail.ustc.edu.cn")
+        and _mids[-1].endswith("-7-xiaqinghuan@mail.ustc.edu.cn"), (_mids[:1], _mids[-1:]))
+    _t2, _m2 = _expand_mid_ranges("20261208003938.641444-9..3-xiaqinghuan@mail.ustc.edu.cn")
+    chk("阴性：倒序范围 -9..3 不展开（fail-closed）", _m2 == [] and bool(MID_RANGE_RE.search(_t2)))
+    _t3, _m3 = _expand_mid_ranges("20261208003938.641444-1..99-xiaqinghuan@mail.ustc.edu.cn")
+    chk("阴性：跨度 > 40 不展开（不像单系列，不猜）", _m3 == [] and bool(MID_RANGE_RE.search(_t3)))
+    _hit = set(n for p, n in NOT_SENT_PATTERNS if p.search("本轮不外发、只备件、不单独发版"))
+    _fp = [n for p, n in NOT_SENT_PATTERNS if p.search("本轮已外发完毕，附件已归档")]
+    chk("自述措辞 不外发/只备件/不单独发版 均命中", _hit == {"不外发", "只备件", "不单独发版"}, _hit)
+    chk("阴性：/已外发/ 不命中未投递", _fp == [], _fp)
 
     print("[selftest] %d/%d PASS" % (ok, total))
     return 0 if ok == total else 1
