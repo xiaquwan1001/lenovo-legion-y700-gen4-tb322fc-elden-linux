@@ -1,3 +1,41 @@
+From 53eff944c28ba3e724e18aac7fba6112e6156046 Mon Sep 17 00:00:00 2001
+From: xq <xq@local>
+Date: Sun, 13 Dec 2026 14:20:35 +0800
+Subject: [PATCH] applications-panel: allow to mark applications as adaptive
+ (#26)
+
+Add a new "Applications" panel listing the installed applications. Tapping
+a row opens a per application page with an "Treat as Adaptive" switch and
+a "Reset to Default" row, as discussed in #26. This makes the existing
+mobi.phosh.shell force-adaptive list configurable from the UI; no new schema
+key, no polkit rule and no shell restart is needed.
+
+Applications whose desktop file already announces a mobile form factor show
+the switch insensitive since marking them would be a no-op.
+---
+ src/meson.build                   |   4 +
+ src/mobile-settings.gresource.xml |   2 +
+ src/ms-application-dialog.c       | 275 ++++++++++++++++++++++++++++++
+ src/ms-application-dialog.h       |  19 +++
+ src/ms-applications-panel.c       | 229 +++++++++++++++++++++++++
+ src/ms-applications-panel.h       |  19 +++
+ src/ms-main.c                     |   2 +
+ src/ms-util.c                     |  79 +++++++++
+ src/ms-util.h                     |   4 +
+ src/ui/ms-application-dialog.ui   |  59 +++++++
+ src/ui/ms-applications-panel.ui   |  29 ++++
+ src/ui/ms-window.ui               |  21 +++
+ tests/meson.build                 |   1 +
+ tests/test-force-adaptive.c       | 152 +++++++++++++++++
+ 14 files changed, 895 insertions(+)
+ create mode 100644 src/ms-application-dialog.c
+ create mode 100644 src/ms-application-dialog.h
+ create mode 100644 src/ms-applications-panel.c
+ create mode 100644 src/ms-applications-panel.h
+ create mode 100644 src/ui/ms-application-dialog.ui
+ create mode 100644 src/ui/ms-applications-panel.ui
+ create mode 100644 tests/test-force-adaptive.c
+
 diff --git a/src/meson.build b/src/meson.build
 index 4576a16..1230c1f 100644
 --- a/src/meson.build
@@ -334,7 +372,7 @@ index 0000000..98023b5
 +G_END_DECLS
 diff --git a/src/ms-applications-panel.c b/src/ms-applications-panel.c
 new file mode 100644
-index 0000000..7829b84
+index 0000000..6aee700
 --- /dev/null
 +++ b/src/ms-applications-panel.c
 @@ -0,0 +1,229 @@
@@ -391,7 +429,7 @@ index 0000000..7829b84
 +
 +
 +static void
-+on_row_activated (MsApplicationsPanel *self, GtkListBox *box, GtkListBoxRow *row)
++on_row_activated (MsApplicationsPanel *self, GtkListBoxRow *row)
 +{
 +  GAppInfo *app_info;
 +  MsApplicationDialog *dialog;
@@ -1019,3 +1057,6 @@ index 0000000..be55e2f
 +
 +  return g_test_run ();
 +}
+-- 
+2.53.0
+

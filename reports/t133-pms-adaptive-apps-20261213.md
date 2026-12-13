@@ -127,3 +127,30 @@ apt-get install --reinstall -y phosh-mobile-settings`。
 - 产物/脚本：`out/t133-pms/`（`phosh-mobile-settings`、`t133-install.sh`、`t133-cage.sh`、`t133-keys.sh`、`t133-shot.sh`、`SHA256SUMS`）
 - 上游讨论：#26 notes（`projects/21486/issues/26/notes`），旧草案 `!78`（2023，只加了空列表，已 closed）
 - 关联：`TASKS/next/T133.md`（§5 第 7 步「先评论再开 MR」）、`PITFALLS #654`（divert/hold/登记）
+
+## 9 用户实测崩溃 → 根因与修复（2026-12-13 15:0x）
+
+**症状**：真机点 Applications 任一行，「直接退出到桌面」。
+
+**根因（journal 实证，不是猜测）**：
+
+```
+mobi.phosh.MobileSettings[226543]: ms-applications-panel:ERROR:../src/src/ms-applications-panel.c:60:
+  on_row_activated: assertion failed: (GTK_IS_LIST_BOX_ROW (row))
+Bail out!
+```
+
+GTK 4 的 `GtkListBox::row-activated` 回调**只带一个参数**（`GtkListBoxRow *row`），
+不是 GTK3 的 `(box, row)`；本实现按 3 参数写 ⇒ 第三个形参拿到垃圾值 ⇒ `g_assert` 自杀。
+（这也解释了此前「headless cage 里点行没反应」：cage 里根本没点到行，handler 从未跑过。）
+
+**修复**：handler 改回 `on_row_activated (MsApplicationsPanel *self, GtkListBoxRow *row)`（一行）。
+验证（`/tmp/pms-emit`，同一份源码 + 一个只发射信号的诊断钩子）：`g_signal_emit_by_name (listbox, "row-activated", row)`
+→ 日志 `Opening per application page for 'apk-manager.desktop'`、子页面正常弹出、无断言；
+设备已装修复版 `/usr/bin/phosh-mobile-settings` = `77b869fcabbbd601aa6dd4445653dfb774f631f5f307d373052b8d141e6dcf5d`。
+
+**C3/C5 诊断钩子的读数（未完成）**：把开关与 Reset 用 `gtk_switch_set_active()` / `gtk_widget_activate()` 打，
+`force-adaptive` 三次读数都不变（`[firefox-esr.desktop,org.gnome.Todo.desktop]`）——说明钩子从窗口树里抓到的
+`GtkSwitch` / `GtkButton` 不是子页里那两个（AdwDialog 在 AdwDialogHost 里，遍历顺序/层级还没对上），
+或者 `update_widgets()` 的 `updating` 保护挡住了。**这不是产品代码的结论**，下次要么让钩子精确定位子页、
+要么直接真手指点（设备已装修复版，一步就能验）。
