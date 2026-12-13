@@ -26,3 +26,14 @@
 timeout -k 20 120 gh issue view 121 -R denialwm/droidloom --json number,state,title,createdAt,comments
 timeout -k 20 120 gh api repos/denialwm/droidloom/issues/121 --jq .body | diff - /tmp/dl-sensors-issue-body.txt
 ```
+
+## 追加（2026-12-13T13:58:54Z）：#121 跟进评论（原型已通）
+
+| 项 | 值 |
+|---|---|
+| 形态 | 评论（非新 issue）：`issuecomment-7673623129` https://github.com/denialwm/droidloom/issues/121#issuecomment-7673623129 |
+| 正文原件 | `patches-userland/droidloom-sensors-20261212/followup-121.md`（13 行 / 1868 B） |
+| 回读 | `gh api …/issues/comments/7673623129` 与原件仅差一个尾部空行（服务端去掉 1 空行），无实质差异 |
+| 硬线自查 | 不含主机路径 / 机型串（`/home/xuqianhui`、`TB322FC`、`Lenovo`、`Legion`、`elden`）= 0 命中；AI 披露末行在位 |
+| 内容 | 图像注入 5 件（0 改 0 删）、**无需 broker 端点**也能通（`android_runtime_directories` 投影 + `iio-sensor-proxy`/libssc 宿主进程）、3 台传感器 + ~5 Hz、停宿主进程 ⇒ 列表空/0 样本且 `devInitCheck` 保持 0（`-19` 只对应服务缺席且会挂起开机）、声明面收窄到 3 条；仍表示端点优先、两种顺序都可 |
+| 依据 | `reports/sensors-r94-20261213.md` §2/§5/§7、`TASKS/next/T131.md` |
