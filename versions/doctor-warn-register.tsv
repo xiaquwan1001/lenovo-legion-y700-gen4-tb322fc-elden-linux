@@ -35,3 +35,5 @@
 62-tree-lease.sh	/tmp 下上线后新建的 git 树	exempt	2026-12-20	父会话	/tmp 一次性实验树（aw88461 v2 在飞，发完即删）；处置 = tree-lease take 或发完即删。复核 = 2026-12-20 后必须清空或转 lease，否则该行到期自动退回 warn。
 62-tree-lease.sh	未登记 worktree	exempt	2026-12-20	父会话	22 条含 ~/elden-cache/wt/{lts-738,lts-74,s0-split,s0-verify} 长期单例 + /tmp 在飞树；处置同上一行。复核 = 同上。
 *	墙钟	perf	2027-03-31	父会话	单门 >16 s / 总 >20 s 的软预算提醒（机器忙时出现，门自述「只提醒不拦截」）；同理含 `子门无输出` 的超时形态。复核 = 若常态超预算再调 THR_MS/TOT_MS 或拆档。
+49-serial-evidence.sh	uptime 未回绕	state	2026-12-31	父会话	A4（跨重启取证）需「自开流以来设备重启过」；本条只在重启后才有判据可读，重启前是诚实 SKIP（门自己写「无从判断」）。复核 = 下一次整机重启后该行应消失（随之 H14/T131 跨重启项一起核）。
+65-sessions-window.sh	未归档（最老	skip	2027-01-31	父会话	138 件早于窗口期未归档，其中 111 件是 .pi/sessions/subagent-artifacts（按 mtime 落在窗口外，不是真历史会话）；归档器 sessions-archive-old.sh 会连带压缩子代理产物，等回溯价值过期后一次跑。复核 = 跑 `scripts/sessions-archive-old.sh --apply` 后该行应消失。
