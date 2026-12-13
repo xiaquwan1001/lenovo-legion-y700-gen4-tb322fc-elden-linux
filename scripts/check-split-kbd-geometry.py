@@ -47,36 +47,86 @@ def check(u=54, g=5, rows=4, cols=5, margin=12, width=W, osk=OSK):
                        key_mm=u * PX_MM, gap_mm=g * PX_MM, gap_ratio=gap / width)
 
 
+MARKERS = {"@menu@", "@symbols@", "@shift@", "@backspace@", "@enter@",
+           "@space@", "@space2@"}
+
+
+def _key_name(key):
+    if isinstance(key, list):
+        return key[0]
+    if isinstance(key, dict):
+        return key.get("symbol") or key.get("label") or key.get("use")
+    return key
+
+
 def check_layout(doc, cols=5, rows=4):
-    """A5：布局 JSON 与判据表的形状一致（每层 3 行 × 10 键，功能行走代码生成）。"""
+    """A5/A8：布局 JSON 的形状、错落与「中间键两边各一份」。
+
+    分栏布局在 JSON 里写全 4 行：`null` 标出左簇/右簇的分界，
+    `@...@` 是需要 enum 属性的功能键（代码造），重复键故意跨在分界线上。"""
     fails = []
-    if doc.get("split") is not True:
-        fails.append("A5 layout has no \"split\": true")
+    spec = doc.get("split")
+    if spec is None or spec is False:
+        fails.append("A5 layout has no \"split\" spec")
+        spec = {}
+    elif spec is True:
+        spec = {}
+    stagger = spec.get("stagger") if isinstance(spec, dict) else None
     levels = doc.get("levels")
     if not isinstance(levels, list):
         return fails + ["A5 layout has no levels"]
     if len(levels) != 4:
         fails.append(f"A5 expected 4 levels, got {len(levels)}")
+
+    # A8-1 逐行错落：不能所有行都齐边（用户 2026-12-13 的硬要求）
+    if not stagger:
+        fails.append("A8 no per-row \"stagger\" in the split spec")
+        stagger = [0] * rows
+    if all(abs(v) < 1e-9 for v in stagger):
+        fails.append("A8 stagger is all zero (rows would be flush = 手感记忆被破坏)")
+    if len(stagger) < rows:
+        fails.append(f"A8 stagger has {len(stagger)} entries, expected {rows}")
+    for i, v in enumerate(stagger):
+        if abs(v) > 1.0:
+            fails.append(f"A8 stagger[{i}] = {v} > 1 key (错落过大会吃掉中间留白)")
+
+    dup_rows = 0
     for lv in levels:
         lrows = lv.get("rows")
+        name = lv.get("level")
         if not isinstance(lrows, list):
-            fails.append(f"A5 level {lv.get('level')!r} has no rows")
+            fails.append(f"A5 level {name!r} has no rows")
             continue
-        if len(lrows) != rows - 1:
-            fails.append(f"A5 level {lv.get('level')!r} has {len(lrows)} rows, "
-                         f"expected {rows - 1} (4th row is generated)")
+        if len(lrows) != rows:
+            fails.append(f"A5 level {name!r} has {len(lrows)} rows, expected {rows}")
         for i, row in enumerate(lrows):
-            if len(row) != 2 * cols:
-                fails.append(f"A5 level {lv.get('level')!r} row {i} has {len(row)} keys, "
-                             f"expected {2 * cols}")
+            if None not in row:
+                fails.append(f"A5 level {name!r} row {i} has no null split marker")
                 continue
-            for j, key in enumerate(row):
-                unit = 1.0
-                if isinstance(key, dict) and "width" in key:
-                    unit = float(key["width"])
-                if unit != 1.0:
-                    fails.append(f"A5 level {lv.get('level')!r} row {i} key {j} "
-                                 f"width {unit} != 1 unit")
+            if row.count(None) > 1:
+                fails.append(f"A5 level {name!r} row {i} has multiple split markers")
+                continue
+            left = row[:row.index(None)]
+            right = row[row.index(None) + 1:]
+            if len(left) < 3 or len(right) < 3:
+                fails.append(f"A5 level {name!r} row {i} clusters too short "
+                             f"({len(left)}|{len(right)})")
+            for key in row:
+                if isinstance(key, str) and key.startswith("@") and key not in MARKERS:
+                    fails.append(f"A5 level {name!r} row {i} unknown marker {key}")
+            # 簇宽度（单位）：允许 5 列 + 1 列给 shift/⌫
+            for side, keys in (("left", left), ("right", right)):
+                units = sum(float(k.get("width", 1.0)) if isinstance(k, dict) else 1.0
+                            for k in keys)
+                if units > cols + 1:
+                    fails.append(f"A5 level {name!r} row {i} {side} cluster "
+                                 f"{units:g} units > {cols + 1}")
+            # A8-2 「中间键两边各一份」
+            if left and right and _key_name(left[-1]) == _key_name(right[0]):
+                dup_rows += 1
+    if dup_rows < 2:
+        fails.append(f"A8 only {dup_rows} rows duplicate the middle key "
+                     f"(expected >= 2: e.g. g/v 两侧各一份)")
     return fails
 
 
@@ -182,12 +232,22 @@ def main():
             doc = json.load(open(argv[argv.index("--layout") + 1], encoding="utf-8"))
             base = json.loads(json.dumps(doc))
             base["split"] = False
-            mut = json.loads(json.dumps(doc))
-            mut["levels"][0]["rows"][0] = mut["levels"][0]["rows"][0][:9]
-            mut2 = json.loads(json.dumps(doc))
-            mut2["levels"][0]["rows"][0][0] = {"symbol": "q", "width": 1.5}
-            for name, d in [("no-split-flag", base), ("9-key-row", mut),
-                            ("1.5u-key", mut2)]:
+            flat = json.loads(json.dumps(doc))
+            flat["split"]["stagger"] = [0, 0, 0, 0]
+            nomark = json.loads(json.dumps(doc))
+            nomark["levels"][0]["rows"][0] = [k for k in nomark["levels"][0]["rows"][0]
+                                              if k is not None]
+            nodup = json.loads(json.dumps(doc))
+            for lv in nodup["levels"]:
+                for row in lv["rows"]:
+                    idx = row.index(None)
+                    if idx > 0 and idx + 1 < len(row) and row[idx - 1] == row[idx + 1]:
+                        row[idx + 1] = ["#"]
+            badmark = json.loads(json.dumps(doc))
+            badmark["levels"][0]["rows"][0][0] = "@nope@"
+            for name, d in [("no-split-spec", base), ("stagger-all-zero", flat),
+                            ("no-split-marker", nomark), ("no-duplicate-key", nodup),
+                            ("unknown-marker", badmark)]:
                 got = check_layout(d)
                 if not got:
                     bad.append(("A5", name))
