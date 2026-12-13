@@ -15,7 +15,14 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-13（12:3x CST，**r92 + T132 设备落位 + #26 交办**；上一条 = 2026-12-13 11:0x CST 分栏键盘 v2））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-14（06:0x CST，**r96 五 lane**；上一条 = 2026-12-13 12:3x CST r92 + T132 落位 + #26 交办））
+> **★ 2026-12-13 22:0x–23:3x CST（第九十六轮 r96：phosh / 内核 / droidloom / ATL / Limbus 五 lane；一页 = `reports/round-96-summary-20261213.md`）**：
+> ① **droidloom 设备在役 64 → `v0.1.0-66`**（八判据 8/8、`systemctl --failed=0`、相机 1 台、10 件可执行全非空、`boot_id` 未变即无复位、未触发回滚）= `reports/droidloom-66-land-r96-20261213.md`。
+> ② **pms #26**：guido 四条评审全部落地并回帖（note `2965025` @ 15:10:41Z），**未开 MR**（等一句认可）= `reports/pms-26-review-r96-20261213.md`、`TASKS/next/T133.md` §12。
+> ③ **内核**：上游最新发布仍 `7.4-rc6` 且与本地 `v7.4-base` 逐字节同树 ⇒ **本轮无基可抬**；出件 `out/kernel-r96/boot-elden-vk206.img`（**未上机**）；7.5 清件表 = 等 153 / 换 5 / 删 0，快门 = v7.5 tag = `reports/kernel-{delta,local-cleanup}-r96-20261213.md`。
+> ④ **Limbus 反作弊情报**（23 行，零设备写）：6 面仍「已排除」、3 面结构不可达、新增 5 个未测面（U1–U5，单变量设计已给）= `reports/limbus-intel-r96-20261213.md`、`TASKS/next/T57.md` 末节。
+> ⑤ **ATL**：伪造 OpenXR 返回值的实验件出了（`patches-userland/atl-openxr-forge-20261213/`）—— APK 从 `atl_rc=139` 崩溃推进到 `stage 5-window` 出窗；读数与 T109 三判 = `reports/atl-forge-r96-20261213.md`。
+> ⑥ **仍待人的** = `TASKS/HUMAN.md`：**H53**（三指手势 C7/C8 真手指）+ **H54**（pms #26 等 guido 一句才开 MR，我催）。
 > **★ 2026-12-13 12:3x CST（r92 后半：用户三项 —— 设备写授权默认开 / 12-15 wcn7861 v5 放行 / 下一轮交办 #26）**：
 > ① **T132 设备侧落位**：截图磁贴已配置（`quick-settings` `@as []` → `['screenshot-quick-setting']`；**但插件目录有存量构建缺陷**：二进制查 `/usr/local/lib/aarch64-linux-gnu/phosh/plugins`、包装 `/usr/lib/phosh/plugins` ⇒ 已建 symlink，**需重启会话才出现**，`PITFALLS #914`）；`slurp 1.6.0really1.5.0-1` + `wf-recorder 0.6.0-1.1` 已装（forky，0 升级）；新件 `elden-screencast`（start/stop/toggle/status + `--selftest`，默认 `-D -r 30`）已上机，实测 **3.9 s / 118 帧 / h264 1902×3038 可读 mp4**；判据 **C3/C5/C10 PASS**、C4 SKIP、C1/C2/C6 待真手指 = `reports/t132-device-land-r92-20261213.md`。
 > ② **12-15 wcn7861-bt-v5 已放行**（H19 + ledger B17）⇒ 当日三闸后直接 request→approve→send。

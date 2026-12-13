@@ -21,8 +21,8 @@
 
 # ---- §1 新增文件（A 档，26 条；机检覆盖） ----
 path	class	upstream	note	owner	recheck
-Documentation/devicetree/bindings/regulator/willsemi,wl2868c.yaml	等抬基线	regulator.git for-7.5：84e67d2ee13f（binding）+ 602f57223457（driver）	抬到 ≥7.5 时删本地 binding+driver+dtsi 片段	T88/抬基线	基线 ≥7.5
-drivers/regulator/wl2868c-regulator.c	等抬基线	同上（7.4-rc6 仍无）	同上；删前确认 dtsi 里的 regulator 节点改指上游 compatible	T88/抬基线	基线 ≥7.5
+Documentation/devicetree/bindings/regulator/willsemi,wl2868c.yaml	等抬基线	regulator.git for-7.5：84e67d2ee13f（binding）+ 602f57223457（driver）；**linux-next next-20261211 已含同路径件**	抬到 ≥7.5 时删本地 binding+driver+dtsi 片段	T88/抬基线	基线 ≥7.5（v7.5 tag）
+drivers/regulator/wl2868c-regulator.c	等抬基线	同上（7.4-rc6 仍无；**linux-next next-20261211 已含**）	同上；删前确认 dtsi 里的 regulator 节点改指上游 compatible	T88/抬基线	基线 ≥7.5（v7.5 tag；快门条件见 reports/kernel-local-cleanup-r96-20261213.md §1）
 Documentation/devicetree/bindings/media/qcom,sm8750-camss.yaml	在飞	camss v2 系列（patches/upstream/m4-camss-v2-20261031/）	合入后按上游 binding 覆盖	M4	camss 系列合入
 drivers/media/platform/qcom/camss/camss-csid-980.c	在飞	同上；上游 camss-csid-980.c 不存在	camss 系列合入后以上游为基重贴	M4	camss 系列合入
 drivers/media/platform/qcom/camss/camss-vfe-gen4.c	在飞	同上	同上	M4	camss 系列合入
@@ -64,9 +64,10 @@ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c	行宽由 dce_bytes_per_lin
 drivers/gpu/drm/msm/dsi/dsi_manager.c	bonded-DMA 全 atomic 形态	在飞	7.3.8 已按全 atomic 接；等 M3 系列评审结论	M3	M3 合入
 drivers/gpu/drm/msm/msm_iommu.c	continuous-splash（msm_iommu_record_boot_framebuffer / disp_get_splash）	永久本地	H2 已判 HOLD（无 reproducer）；改动前先立 reproducer	TASKS/HUMAN H2 解冻
 drivers/usb/dwc3/*	dwc3 v17 系列	在飞	M3 在飞（ping 2026-12-16）	M3	维护者取件
-sound/soc/qcom/qdsp6/audioreach.c	send_cmd_sync 返回值检查	待上游化	上游无此检查；可作独立小贴	（未排期）	立项
-sound/soc/qcom/qdsp6/audioreach.c	audioreach_gpr_dest_domain()	等抬基线	上游 ≥7.4 已含；抬 7.4 时删本地副本（已回移，差异为零）	抬基线	基线 ≥7.4
-drivers/usb/typec/mux.c	fwnode_typec_switch_get() sw_devs[] 零初始化	等抬基线	等价上游 03f220903fa4（usb: typec: mux: initialize orientation switch array，torvalds master 2026-11-20 现查，7.4 已带）；lts-74 树 v7.4-base..HEAD 对该文件零 diff（冲突裁决「仅 { } vs {}，取上游」，reports/lts-74-s2-20261210.md §3），抬 ≥7.4 即自然消失	抬基线	基线 ≥7.4
+drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c	dsi_7nm_phy_enable() 里 PLL_SYSTEM_MUXES 首启补写（M6）	等抬基线	msm-next ad98aa1f1119（linux-next next-20261211 已含第三处写；rc6 只有两处）	≥7.5 删本地 9 行补写（保留上游那一行），删后需一次上机面板判据（K3）	M6	基线 ≥7.5
+sound/soc/qcom/qdsp6/audioreach.c	payload_size / channel_mapping struct_size 形态	等抬基线	上游 394e1d6c5ede（同修不同形，3-way 有 1 处冲突）	抬基线时取上游语句顺序、只留 apm src-port 增量	抬基线	基线 ≥7.5
+sound/soc/qcom/qdsp6/*	apm src-port（audioreach_set/get_apm_src_port）	永久本地	上游无此概念：SM8750 ADSP 只应答下游静态 client port	无替代；上游若引入 per-graph src port 再说	APM	上游引入 per-graph src port
+drivers/usb/typec/mux.c	fwnode_typec_switch_get() sw_devs[] 零初始化	等抬基线	等价上游 03f220903fa4（7.4 已带）；lts-74 树 v7.4-base..HEAD 对该文件**零 diff**（reports/lts-74-s2-20261210.md §3）	本行仅为 M 档覆盖占锚，不再需要落地动作	抬基线	基线 ≥7.4
 # ---- §1b 7.4 抬基线的两处「上游形状变更跟随」（2026-12-11，S2；6 列 = 与 §2 同口径）
 drivers/gpu/drm/msm/adreno/a8xx_catalog.c	a830 chip_ids 0x44050001→0x44050000	等抬基线	迁就发行版 Mesa 26.2.x（无 830v1）；切「Mesa ≥26.3.1 + DT/catalog 回 5001」时与 dts 那行一起删	M6/S2	Mesa ≥26.3.1
 arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts	&gpu compatible + &gpu_zap_shader firmware-name 板级覆盖	永久本地	0017（与 catalog 降级同号）、0018（7.4 把 zap 固件名板级化）；切 5001 时同步改第一项	T88/S2	切 5001 时

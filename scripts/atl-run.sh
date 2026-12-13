@@ -36,6 +36,11 @@
 #       --dry-run              只做环境自检 + 打印将执行的命令，不跑 APK
 #       --keep-data            复用 app 数据目录（默认每次清空，保证可复现）
 #       --env-out <文件>       把本次运行用的环境变量写进该文件（调试用）
+#       --self-test            脚本自身契约的对照自检（沙箱 hermetic、零窗口、零设备写）：
+#                              4 条阴性对照（APK 不存在⇒rc=2 / WAYLAND_DISPLAY 非空⇒REFUSE rc=2 /
+#                              DISPLAY=宿主桌面⇒REFUSE rc=2 / 未知选项⇒rc≠0）+ 1 条阳性
+#                              （好参数 --dry-run⇒rc=0，证明不是恒红）；末行一行 PASS/FAIL 汇总。
+#                              rc 三态：0=全部对照符合契约 / 1=有对照不符 / 2=自检自己起不来
 #   --__inner                 （内部用）vscreen exec 里重新进入本脚本、真正跑 ATL 的那一层
 #
 # 六类归因（stages.tsv 的 attribution 列）：
@@ -74,6 +79,7 @@ DO_LIST=0
 DO_INNER=0
 INNER_PASSTHRU=""
 DO_SWAY_WATCH=0
+DO_SELF_TEST=0
 WATCH_OUT=""
 WINDOW_HITS_FILE=""
 ENV_OUT=""
@@ -90,7 +96,7 @@ vs_display() {
   [ -n "$d" ] || d="$(vscreen status "$1" 2>/dev/null | sed -n 's/.*DISPLAY=\(:[0-9]*\).*/\1/p' | head -1)"
   printf '%s' "$d"
 }
-usage() { sed -n '2,58p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { awk 'NR>1 { if (/^#/) { sub(/^# ?/, ""); print; next } exit }' "$0"; }
 
 # ATL 的库路径（三段缺一不可：art 自己的 lib64 缺 ⇒ libnativehelper.so 找不到，
 # 见 reports/t105-atl-p0-20261204.md §6.1）；dex2oat 必须在 PATH，否则 ATL 只 WARN 后退回解释器。
@@ -192,6 +198,78 @@ print(json.dumps({"win": win}, ensure_ascii=False))
   echo WATCH_DONE >> "$out"
 }
 
+# ---------- --self-test：脚本自身行为契约的对照（r96，2026-12-13）----------
+# 立此原因：收工门有一条腿 = `bash scripts/atl-run.sh --self-test`，而脚本原先没有这个选项
+# （`[usage] 未知选项` ⇒ rc=2 ⇒ 门永远红）。这里把四条行为契约 + 一条「好参数能过」钉成对照：
+#   ① APK 不存在 ⇒ rc=2（环境不可用，不得产出归因结论）
+#   ② 内层继承 WAYLAND_DISPLAY ⇒ REFUSE rc=2（不碰用户真实 wayland 会话）
+#   ③ 内层 DISPLAY = 宿主桌面 ⇒ REFUSE rc=2（不在 :0 上建可见窗）
+#   ④ 未知选项 ⇒ rc≠0（打 usage，不静默吞）
+#   ⑤ 阳性：好参数 --dry-run ⇒ rc=0（证明自检不是恒红；dry-run 不跑 APK、不建窗）
+# 沙箱 hermetic：临时目录里造 stub `vscreen`（只 echo）与最小 ATL 前缀/art 骨架，
+# 所以对照不依赖真实无头屏是否在跑，且**不会有任何窗口被建出来**（内层断言在启动 ATL 之前就 exit 2）。
+# 退出码三态：0 = 全部符合契约；1 = 有对照不符（脚本行为漂了）；2 = 自检自身不可用（沙箱/ bash 不在）。
+self_test() {
+  local sb rc n_pass=0 n_fail=0 fails=""
+  sb="$(mktemp -d "${TMPDIR:-/tmp}/atl-selftest.XXXXXX" 2>/dev/null)" || { echo "SELF-TEST FAIL: 建不了临时沙箱（自检不可用，rc=2）"; return 2; }
+  [ -d "$sb" ] || { echo "SELF-TEST FAIL: 沙箱路径异常（rc=2）"; return 2; }
+  local self_path bash_bin
+  self_path="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
+  bash_bin="${BASH:-}"; [ -x "${bash_bin:-}" ] || bash_bin="$(command -v bash 2>/dev/null)"
+  [ -n "$bash_bin" ] || { rm -rf "$sb"; echo "SELF-TEST FAIL: 找不到 bash（rc=2）"; return 2; }
+  if ! mkdir -p "$sb/bin" "$sb/prefix/bin" "$sb/prefix/lib/x86_64-linux-gnu" "$sb/art/lib64" "$sb/art/bin" "$sb/out" 2>/dev/null; then
+    rm -rf "$sb"; echo "SELF-TEST FAIL: 沙箱骨架建不起（rc=2）"; return 2
+  fi
+  printf '#!/bin/sh\necho "[stub-vscreen] $*"\n' > "$sb/bin/vscreen"; chmod +x "$sb/bin/vscreen"
+  printf '#!/bin/sh\nexit 0\n' > "$sb/prefix/bin/android-translation-layer"; chmod +x "$sb/prefix/bin/android-translation-layer"
+  printf '#!/bin/sh\nexit 0\n' > "$sb/art/bin/dex2oat"; chmod +x "$sb/art/bin/dex2oat"
+  : > "$sb/good.apk"   # --dry-run 只要求「文件在」，不解析内容
+
+  local -a baseenv=(env PATH="$sb/bin:$PATH" ATL_PREFIX="$sb/prefix" ATL_ART_OUT="$sb/art")
+  # 内层对照要的六个环境变量（内层只做断言：断言不过就直接 exit 2，不碰 ATL、不建窗）
+  local -a innerenv=(env -i PATH="$PATH" HOME="${HOME:-/tmp}" ATL_BIN="$sb/prefix/bin/android-translation-layer"
+    ATL_LD="$sb/prefix/lib/x86_64-linux-gnu" ATL_ART_OUT="$sb/art"
+    RAW="$sb/raw" APK_DATA_ROOT="$sb/appdata" ART_CACHE_DIR="$sb/artcache" VSCREEN_PROFILE=lob-remake)
+
+  chk_case() { # <名字> <期望> <1=符/0=不符> <实际细节>
+    if [ "$3" = 1 ]; then n_pass=$((n_pass+1)); printf '  PASS  %-20s %s\n' "$1" "$2"
+    else n_fail=$((n_fail+1)); fails="$fails $1"; printf '  FAIL  %-20s 期望 %s；实际 %s\n' "$1" "$2" "$4"; fi
+  }
+
+  # ① APK 不存在 ⇒ rc=2
+  "${baseenv[@]}" "$bash_bin" "$self_path" "$sb/nope-such-app.apk" > "$sb/c1.log" 2>&1; rc=$?
+  chk_case apk-missing 'rc=2' "$([ "$rc" = 2 ] && echo 1 || echo 0)" "rc=$rc | $(head -1 "$sb/c1.log")"
+
+  # ② 未知选项 ⇒ rc≠0（契约 = rc=2 + usage；这里只硬要求 rc≠0）
+  "${baseenv[@]}" "$bash_bin" "$self_path" --definitely-not-an-option > "$sb/c2.log" 2>&1; rc=$?
+  chk_case unknown-option 'rc≠0' "$([ "$rc" != 0 ] && echo 1 || echo 0)" "rc=$rc | $(head -1 "$sb/c2.log")"
+
+  # ③ 内层继承 WAYLAND_DISPLAY ⇒ REFUSE rc=2
+  "${innerenv[@]}" WAYLAND_DISPLAY=wayland-selftest DISPLAY=:0 ATL_HOST_DISPLAY=:0 \
+    "$bash_bin" "$self_path" --__inner -l com/example/SelfTestActivity > "$sb/c3.log" 2>&1; rc=$?
+  chk_case wayland-refuse 'rc=2 且 REFUSE:WAYLAND_DISPLAY' \
+    "$([ "$rc" = 2 ] && grep -q '^REFUSE.*WAYLAND_DISPLAY' "$sb/c3.log" && echo 1 || echo 0)" "rc=$rc | $(head -1 "$sb/c3.log")"
+
+  # ④ 内层 DISPLAY = 宿主桌面 ⇒ REFUSE rc=2
+  "${innerenv[@]}" DISPLAY=:0 ATL_HOST_DISPLAY=:0 \
+    "$bash_bin" "$self_path" --__inner -l com/example/SelfTestActivity > "$sb/c4.log" 2>&1; rc=$?
+  chk_case host-display-refuse 'rc=2 且 REFUSE:宿主桌面' \
+    "$([ "$rc" = 2 ] && grep -q '^REFUSE.*宿主桌面' "$sb/c4.log" && echo 1 || echo 0)" "rc=$rc | $(head -1 "$sb/c4.log")"
+
+  # ⑤ 阳性：好参数 --dry-run ⇒ rc=0（不是恒红）
+  "${baseenv[@]}" "$bash_bin" "$self_path" --dry-run -o "$sb/out" "$sb/good.apk" > "$sb/c5.log" 2>&1; rc=$?
+  chk_case dry-run-ok 'rc=0' "$([ "$rc" = 0 ] && echo 1 || echo 0)" "rc=$rc | $(head -1 "$sb/c5.log")"
+
+  rm -rf "$sb"
+  local total=$((n_pass + n_fail))
+  if [ "$n_fail" -eq 0 ]; then
+    echo "SELF-TEST PASS: $n_pass/$total 对照符合契约（阴性 4 + 阳性 1；rc 三态 0=全符/1=不符/2=自检不可用）"
+    return 0
+  fi
+  echo "SELF-TEST FAIL: $n_pass/$total 通过；不符:$fails（rc=1）"
+  return 1
+}
+
 # ---------- 内层（vscreen exec 里执行；真正碰 ATL 的唯一地方）----------
 inner_main() {
   # 显示隔离断言：见文件头。vscreen exec 会先剥掉宿主两个变量，再 export 自己屏的 DISPLAY。
@@ -237,6 +315,7 @@ while [ $# -gt 0 ]; do
     --__swaywatch) DO_SWAY_WATCH=1; shift ;;
     --__swaywatch-out) WATCH_OUT="${2:?--__swaywatch-out 需要值}"; shift 2 ;;
     --__inner) DO_INNER=1; shift ;;
+    --self-test) DO_SELF_TEST=1; shift ;;
     # 内层专用：外层拼好的 ATL 本体参数，原样透传，不在这里解析
     -l) INNER_PASSTHRU="$INNER_PASSTHRU $(printf '%q' "$1") $(printf '%q' "${2:-}")"; shift 2 ;;
     -*) echo "[usage] 未知选项: $1（--help 看用法）" >&2; exit 2 ;;
@@ -248,6 +327,12 @@ while [ $# -gt 0 ]; do
        fi ;;
   esac
 done
+
+# --self-test：在解析完参数、碰到任何物料/显示之前就分流（自检零窗口、零设备、零出件）
+if [ "$DO_SELF_TEST" = 1 ]; then
+  self_test
+  exit $?
+fi
 
 if [ "$DO_SWAY_WATCH" = 1 ]; then
   [ -n "${SWAYSOCK:-}" ] || die_env "采样器需要 SWAYSOCK"

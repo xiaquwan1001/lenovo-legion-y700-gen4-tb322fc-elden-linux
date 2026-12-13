@@ -1,0 +1,76 @@
+--- a/src/libandroid/native_window.c
++++ b/src/libandroid/native_window.c
+@@ -520,6 +520,42 @@
+ 	return func(__builtin_va_arg_pack());
+ }
+ 
++/* r96 probe (fork-local, not for upstream): there is no OpenXR runtime on this host at
++ * all, yet the test app ignores every XrResult and keeps walking its own happy path
++ * with uninitialized handles. When the loader is absent we therefore *forge* the
++ * results and handles the app expects, so we can measure how far its own code goes.
++ * Nothing is rendered and no XR state is real. */
++static char xr_fake_instance_storage;
++
++static int xr_runtime_missing(void)
++{
++	if (!openxr_loader_handle)
++		openxr_loader_handle = dlopen("libopenxr_loader.so.1", RTLD_LAZY);
++	return openxr_loader_handle == NULL;
++}
++
++/* XrGraphicsRequirementsOpenGLESKHR lives behind XR_USE_GRAPHICS_API_OPENGL_ES in the
++ * platform header; the layout is fixed by the spec, so spell it out here instead of
++ * pulling that macro into this translation unit. */
++struct xr_fake_gles_reqs {
++	XrStructureType type;
++	void *next;
++	XrVersion minApiVersionSupported;
++	XrVersion maxApiVersionSupported;
++};
++
++static XrResult xr_fake_GetOpenGLESGraphicsRequirementsKHR(XrInstance instance, XrSystemId systemId,
++                                                           struct xr_fake_gles_reqs *gfxRequirements)
++{
++	memset(gfxRequirements, 0, sizeof(*gfxRequirements));
++	gfxRequirements->type = XR_TYPE_GRAPHICS_REQUIREMENTS_OPENGL_ES_KHR;
++	gfxRequirements->next = NULL;
++	gfxRequirements->minApiVersionSupported = XR_MAKE_VERSION(1, 0, 0);
++	gfxRequirements->maxApiVersionSupported = XR_MAKE_VERSION(1, 1, 0);
++	fprintf(stderr, "xr: FORGED xrGetOpenGLESGraphicsRequirementsKHR -> XR_SUCCESS\n");
++	return XR_SUCCESS;
++}
++
+ static XrResult bionic_xrInitializeLoaderKHR(void *loaderInitInfo)
+ {
+ 	fprintf(stderr, "STUB: xrInitializeLoaderKHR noop called\n");
+@@ -603,6 +639,12 @@
+ 	for (int i = 0; i < createInfo->enabledExtensionCount; ++i)
+ 		fprintf(stderr, "## ---- %s\n", createInfo->enabledExtensionNames[i]);
+ 
++	if (xr_runtime_missing()) {
++		*instance = (XrInstance)&xr_fake_instance_storage;
++		fprintf(stderr, "xr: FORGED xrCreateInstance -> XR_SUCCESS (fake instance %p)\n", (void *)*instance);
++		return XR_SUCCESS;
++	}
++
+ 	return xr_lazy_call("xrCreateInstance", createInfo, instance);
+ }
+ 
+@@ -664,6 +706,17 @@
+ 		return XR_SUCCESS;
+ 	}
+ 
++	if (xr_runtime_missing()) {
++		if (!strcmp(name, "xrGetOpenGLESGraphicsRequirementsKHR")) {
++			*func = (PFN_xrVoidFunction)xr_fake_GetOpenGLESGraphicsRequirementsKHR;
++			fprintf(stderr, "xr: FORGED xrGetInstanceProcAddr(%s) -> our stub\n", name);
++			return XR_SUCCESS;
++		}
++		*func = NULL;
++		fprintf(stderr, "xr: FORGED xrGetInstanceProcAddr(%s) -> NULL (no fake yet)\n", name);
++		return XR_ERROR_FUNCTION_UNSUPPORTED;
++	}
++
+ 	return xr_lazy_call("xrGetInstanceProcAddr", instance, name, func);
+ }
+ 

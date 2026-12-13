@@ -1,0 +1,63 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: elden lane <xuqianhui1001@users.noreply.github.com>
+Date: Sat, 13 Dec 2026 22:50:00 +0800
+Subject: [PATCH] local: route keys to the task whose surface holds the text
+ input (replayed onto v0.1.0-66)
+
+Byte-identical replay of patches/local/droidloom-64/0003 onto v0.1.0-66
+(fbf986d): `git apply --check` rc=0 in the 66 tree before applying (only the
+hunk offsets moved, because main.rs grew +113 lines between 64 and 66).
+Upstream 66 still has no `key_target`: `git grep -n key_target` = rc=1, and
+issue #74 remains closed with "we're not taking the patch".
+---
+ graphics/droidloom-wayland/src/main.rs | 14 ++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/graphics/droidloom-wayland/src/main.rs b/graphics/droidloom-wayland/src/main.rs
+index 7c3f913..5c1c5b2 100644
+--- a/graphics/droidloom-wayland/src/main.rs
++++ b/graphics/droidloom-wayland/src/main.rs
+@@ -2898,6 +2898,14 @@ impl App {
+         Ok(())
+     }
+ 
++    /// Route key events to the task the host keyboard entered; a touch moves
++    /// Android's focus without moving the compositor's, so the surface that
++    /// enabled text input is the fallback that keeps on-screen keyboard keys on
++    /// the editor the user touched.
++    fn key_target(&self) -> Option<TaskObjectId> {
++        self.focused.or(self.text_input.entered)
++    }
++
+     fn set_focus(&mut self, object: Option<TaskObjectId>) -> Result<(), PresenterError> {
+         if self.focused == object {
+             return Ok(());
+@@ -3790,7 +3798,7 @@ impl KeyboardHandler for App {
+         {
+             self.activation.input(serial, data.seat(), surface);
+         }
+-        if let Some(object) = self.focused
++        if let Some(object) = self.key_target()
+             && let Err(error) = self
+                 .input_time(input_time::Device::Keyboard, event.time)
+                 .and_then(|time| {
+@@ -3818,7 +3826,7 @@ impl KeyboardHandler for App {
+         event: KeyEvent,
+     ) {
+         self.clipboard.serial(serial);
+-        if let Some(object) = self.focused
++        if let Some(object) = self.key_target()
+             && let Err(error) = self
+                 .input_time(input_time::Device::Keyboard, event.time)
+                 .and_then(|time| {
+@@ -3846,7 +3854,7 @@ impl KeyboardHandler for App {
+         event: KeyEvent,
+     ) {
+         self.clipboard.serial(serial);
+-        if let Some(object) = self.focused
++        if let Some(object) = self.key_target()
+             && let Err(error) = self
+                 .input_time(input_time::Device::Keyboard, event.time)
+                 .and_then(|time| {
+-- 
+2.43.0

@@ -11,6 +11,14 @@
 
 > **当前口径（2026-10-06 立，2026-11-03 复核）**
 
+> **📚 2026-12-13 22:0x–12-14 06:1x CST r96（五 lane：droidloom / pms#26 / 内核 / ATL / Limbus 情报；一页 = `reports/round-96-summary-20261213.md`）**：
+> ① **droidloom 设备在役 64 → `v0.1.0-66`**（八判据 8/8、`release=66`、`systemctl --failed=0`、相机 1、10 件可执行全非空、宿主件 sha 逐字节相等、无复位、未回滚）—— = `reports/droidloom-66-land-r96-20261213.md`；local 0002/0003 已重打为 `patches/local/droidloom-66/`。
+> ② **pms #26** guido 四条评审全部落地（面板泛化 / reset 改整表 / 行尾 `>` / `MsApplicationSettingsSection` 结构位）并回帖（note `2965025`），构建 PASS、单测 13 条；**未开 MR** = `reports/pms-26-review-r96-20261213.md`、`TASKS/next/T133.md` §12；分栏键盘三条裁决的翻案代价表 = `reports/stevia-split-kbd-decisions-r96-20261213.md`（新开口 D5/D6）。
+> ③ **内核**：上游最新发布仍 `7.4-rc6` 且与本地 `v7.4-base` 逐字节同树 ⇒ **本轮无基可抬**；7.5 清件 = 等 153 / 换 5 / 删 0，快门条件 = v7.5 tag；出件 `boot-elden-vk206.img` **未上机**（同一 commit + 同一 config，无功能差异）= `reports/kernel-delta-r96-20261213.md` + 清件表 `reports/kernel-local-cleanup-r96-20261213.md`（清件行于 7.5 tag）。
+> ④ **ATL 真墙已定位**：伪造 OpenXR 返回值把 `atl_rc` 从 139 推到 124、`stage` 4→5，但 60 s 刷 837 MB `xrPollEvent` 自旋 ⇒ **假绿，此路不通**；下一步只有真 runtime（monado）= `reports/atl-forge-r96-20261213.md`。
+> ⑤ **Limbus 情报**（酷安 MCP 23 行，零设备写）：6 面仍已排除 / 3 面结构不可达 / 新增 5 个未测面 U1–U5（单变量设计已给）= `reports/limbus-intel-r96-20261213.md`、`TASKS/next/T57.md` 末节。
+> ⑥ **仍待人** = `TASKS/HUMAN.md` **H53**（三指手势 C7/C8 真手指）+ 新 **H54**（等 guido 一句才开 MR，我催）；**待裁的自主项**（进城下一轮：ATL 真 runtime / Limbus U1–U4 / 分栏 D5–D6 / 12-14 ping-03）见一页报告 §3。
+
 > **📚 2026-12-13 r95（真手指放行 + phoc 手势 rebase，零设备写）**：
 > ① **H33/H34 真手指通过**（用户「h33 h34 通过」）、**T132 的 C1 通过**（「截屏的插件磁贴也通过」⇒ 全屏 PNG 1904×3042 @ 20:31:43 +
 > 区域尺寸 1219×1516 @ 20:32:14；**落盘目录真源 = `~/.config/user-dirs.dirs` 的 `XDG_PICTURES_DIR="$HOME/图片"`**，不是 `~/Pictures/Screenshots/`）= `TASKS/HUMAN.md` §D、`TASKS/next/T132.md` §0b。
