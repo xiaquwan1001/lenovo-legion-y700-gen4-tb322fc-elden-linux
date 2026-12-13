@@ -732,3 +732,4 @@
 | 699 | **#919** phosh 的 `org.gnome.Shell.Screenshot` 会在同一会话内**静默失效**（`(false,'')`、无日志），`grim` 正常 | [919](sessions/919-phosh截图D-Bus本会话内静默失效-frames卡死.md) |
 | 700 | **#920** `droidloomctl restart` 在 root / `su` 下是**假重启**（旧实例继续跑）；`cell.json` 曾被清成 0 字节 | [920](sessions/920-droidloomctl-restart在root下是假重启-cell.json曾被清0.md) |
 | 701 | **#921** AIDL HAL 不注册会卡住 system_server 开机；`devInitCheck :-19` 只对应服务缺席 | [921](sessions/921-AIDL-HAL不注册卡住system_server开机-devInitCheck-19只对应服务缺席.md) |
+| 702 | **#922** greetd 反复失败重启后音频 codec 的 pm_runtime 会坏（`-110/-61`），ADSP 侧不能停（#576）⇒ 只能整机重启 | [922](sessions/922-greetd反复失败重启后音频codec的pm_runtime坏掉-ADSP不能停只能整机重启.md) |

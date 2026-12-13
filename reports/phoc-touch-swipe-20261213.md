@@ -242,3 +242,17 @@ $ diff -u ... | grep -E '^@@'
 - 构建日志与产物：`out/phoc-touch-swipe/{x86_64.log,aarch64.log,build-x86_64/}`
 - 规格：`reports/touch-feature-proposal-r91-20261213.md` §3.2；条目：`TASKS/next/T132.md` §P2
 - 前人坑：`PITFALLS #654`（divert+hold）、`#906`（手势必须分输入类型）、`#760`/`#755`（注入验不了手势）
+
+
+## §4 r94 上机（2026-12-13 20:0x–20:1x 设备窗）：**部署成功但会话起不来，已回滚**
+
+- 部署：`scp` aarch64 件（sha `7f0bc336…c66603`）→ `sh scripts/phoc-install.sh --install`（divert 在位 + hold + 三个补丁标记齐）。
+- 失败：`restart greetd` 后两次尝试都 `greeter exited without creating a session` / `start-limit-hit`；phoc 走到 `Enabling shell mode` 后**静默退出**，
+  phosh 侧 `Error 32 (断开的管道) dispatching to Wayland display`。
+- **根因（dmesg 实读）**：`msm_dpu ae01000.display-controller: [drm:recover_worker] *ERROR* 44050000: offending task: phoc (/usr/bin/phoc …)`
+  ⇒ 新的 phoc 触发 **DPU 恢复（Q28 同族）**。基座差异：本次件建在 `phoc-059-rebase`（HEAD `0edc953`），
+  而在役可用件（sha `acfd3d9e…`，839656 B）来自 `phoc-pointer-drag-r77`（HEAD `28370f6`）。
+- **回滚**：`install -m0755 /root/phoc-current-r94 /usr/bin/phoc`（= `acfd3d9e…`）+ `systemctl restart greetd` ⇒ 会话恢复（实测）。
+  崩溃现场与旧/新件都在盘：`/root/phoc-current-r94`（在役）、`/root/phoc-dist-orig-r94`（发行版原件，sha `0f2b6bd8…`）、`/tmp/phoc`（新手势件）。
+- **下一动作**：把 4 文件补丁 rebase 到 **`phoc-pointer-drag-r77`（28370f6）** 再编再上机；若仍复现 DPU 恢复 ⇒ 判为补丁触发，
+  改走 lisgd 3 指过渡或先查 DPU 恢复的触发条件。

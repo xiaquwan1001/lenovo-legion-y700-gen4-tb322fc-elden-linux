@@ -40,7 +40,9 @@ check() {
     if [ -e "$DIST" ]; then
         say "    $DIST = $(sha256sum "$DIST" | cut -d' ' -f1 | cut -c1-16)  ($(stat -c%s "$DIST") B)"
     fi
-    if dpkg-divert --list 2>/dev/null | grep -q "$DIVERT_PKG"; then
+    # 2026-12-13 r94：设备上在位的 divert 用的是旧包名 `elden-phoc-059-override`；
+    # 判据只看「有没有从 $BIN 到 $DIST 的 divert」，不绑包名（新建时仍用 $DIVERT_PKG）。
+    if dpkg-divert --list 2>/dev/null | grep -q "$BIN "; then
         say "    divert: 已在位"
     else
         say "    divert: *** 缺失 *** ⇒ apt reinstall 会覆盖我们的件"
@@ -54,8 +56,9 @@ check() {
     # 不同补丁线留下的标记不同，故按「命中任一即算我们的件」判，并逐条列出：
     #   linux_drm_syncobj          = 0.59~rc1 那批本地补丁（syncobj 广告）
     #   phoc-gesture-edge-swipe    = 0.46 edge-swipe back 手势（T35/#125）
+    #   PhocGestureTouchSwipe      = 0.59 三指下滑截图手势（T132 P2，2026-12-13 r93/r94）
     hit=0
-    for m in linux_drm_syncobj phoc-gesture-edge-swipe; do
+    for m in linux_drm_syncobj phoc-gesture-edge-swipe PhocGestureTouchSwipe; do
         if grep -qa -- "$m" "$BIN" 2>/dev/null; then
             say "    补丁:   $m 存在"
             hit=$((hit+1))
@@ -72,7 +75,7 @@ install_one() {
     src=$1
     [ -f "$src" ] || die "找不到 $src"
     # 1) 先建 divert（--rename 会把现有 $BIN 挪到 $DIST）
-    if ! dpkg-divert --list 2>/dev/null | grep -q "$DIVERT_PKG"; then
+    if ! dpkg-divert --list 2>/dev/null | grep -q "$BIN "; then
         say "== 建立 divert"
         dpkg-divert --package "$DIVERT_PKG" --divert "$DIST" --rename "$BIN" || true
     fi
