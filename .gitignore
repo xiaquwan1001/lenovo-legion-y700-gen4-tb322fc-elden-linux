@@ -22,6 +22,7 @@
 !/tools/l2-extract/
 !/tools/gunyah-modules/
 !/tools/uinput-back.c
+!/tools/uimdrag.c
 !/tools/uinput-back-build.sh
 !/tools/uinput-touch.c
 !/tools/elden-unblank

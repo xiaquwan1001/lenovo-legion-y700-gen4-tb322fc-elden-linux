@@ -166,8 +166,15 @@ def scan(root, scale, names=None):
                 if ok:
                     hits[n].append((rel, i, line.strip()[:160]))
     # 反作弊 4：跨语料统计用途句，超过 PURPOSE_DUP_MAX 次的整行作废（保留原因可查）
+    # 计数单位 = **行**（rel,lineno），不是「(报告名,行) 命中」——否则一条合规的多指针行
+    # （同一行点 4 篇报告）会被自己数成 4 次而同归于尽（2026-12-13 r93 实测：
+    #  - 第九十三轮…四方向…= 4 篇被整行作废，孤儿清单里三篇报告恒挂着）。
     from collections import Counter
-    dup = Counter(line_purpose(h[2]) for v in hits.values() for h in v)
+    seen_lines = {}
+    for _n, v in hits.items():
+        for h in v:
+            seen_lines[(h[0], h[1])] = h[2]
+    dup = Counter(line_purpose(t) for t in seen_lines.values())
     over = {p for p, c in dup.items() if c > PURPOSE_DUP_MAX}
     if over:
         for n, v in hits.items():
