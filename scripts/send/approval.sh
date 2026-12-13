@@ -75,7 +75,7 @@ done
 die() { echo "❌ $*" >&2; exit 2; }
 
 # ---------- 频率门（2026-12-05 事故后加；2026-12-10 加节奏层）----------
-# 判据 = scripts/send-rate.py：① 每人域 / 每邮件列表 / 每系列族 每天 ≤1 次投递；
+# 判据 = scripts/send/rate.py（旧名 scripts/send-rate.py = deprecated wrapper）：① 每人域 / 每邮件列表 / 每系列族 每天 ≤1 次投递；
 # ② 节奏层（Marco 口径）：同一目标子系统列表 7 天 ≤2 次、同系列族两版间隔 ≥2 天（广播列表不计）；
 # ③ 答复（mail-*/reply-*）不占上述额度。
 # 为什么加在这里：--request / --approve 是“人能绕过”的两个口子（preflight 只是三次确认之一），
@@ -358,7 +358,7 @@ do_request() {
 		SEND_SH="$SERIES_DIR/SEND.sh"; send_sh_auto=1
 	fi
 	# 门 0（新增 2026-12-05）：频率。同日给同一域/列表/系列族发过 ⇒ 连申请单都不生成。
-	rate_gate || die "频率门拒：${RATE_WHY:-当日该收件人域/列表/系列族已发过}（等窗口滑过或间隔够了；见 scripts/send-rate.py --stats 与 reports/send-pace-gate-20261210.md）"
+	rate_gate || die "频率门拒：${RATE_WHY:-当日该收件人域/列表/系列族已发过}（等窗口滑过或间隔够了；见 scripts/send/rate.py --stats 与 reports/send-pace-gate-20261210.md）"
 	local -a artifacts=()
 	while IFS= read -r f; do artifacts+=("$f"); done < <(collect_artifacts "$SEND_SH")
 	[ ${#artifacts[@]} -gt 0 ] || die "没有可投出件：$SERIES_DIR（既无 *.patch 也解析不出 send 行）"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 已迁移：实件 = scripts/send/rate.py（投递唯一入口是 scripts/send-gate.sh）。
+# DEPRECATED：实件 = scripts/send/rate.py（投递唯一入口是 scripts/send-gate.sh）。
 # 本文件只是兼容 wrapper：打印 deprecation 到 stderr，然后原样转发参数 + 退出码。
 import os
 import sys

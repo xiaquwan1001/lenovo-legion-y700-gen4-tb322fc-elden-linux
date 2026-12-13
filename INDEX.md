@@ -15,7 +15,12 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-13（11:0x CST，**横屏分栏键盘 v2（错落 + 中间键两侧各一份）上机**；上一条 = 2026-12-12 09:0x））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-13（12:0x CST，**r92 文书订正 + M8 v8 定案**；上一条 = 2026-12-13 11:0x CST 分栏键盘 v2））
+> **★ 2026-12-13 12:0x CST（r92：两行日历数据 + H16 计数订正 + M8 v8 定案 + send-rate 入口名统一；零外发、零上机）**：
+> ① `out/mail-20261209/CALENDAR.tsv` 补 **12-20 aw88461 v2** / **12-21 elden-dts v13** 两行数据 + 逐行 rc（`scripts/send/rate.py --check` 全层 **rc=0**；`send-gate check` 两行也 **rc=0**，receipt `aw88461-v2-20261220-20261213T040718Z` / `elden-dts-v13-20261209-20261213T040721Z`；原始读数 `out/upstream-r92/calendar-rc-20261213.txt`，当日仍须重跑）。
+> ② H16 计数订正 **5→4 封**（`ping-07-coresight` 已 CANCELLED）：`TASKS/HUMAN.md` H16 行 + CALENDAR 两处注 + ledger B25（日期行一律不动）。
+> ③ M8 v7 1/3 sashiko `<sashiko-outbox-265059@kernel.org>` 两条 [Low] 判读 = 均成立非阻塞；v8 方案定 = `resets` 放宽**下移**到 `qcom,sm8750-mdss.yaml`（`minItems/maxItems: 2`）、`mdss-common.yaml` 回上游零 diff（两条同一改动解掉），决定与精确 diff = `reports/m8-v8-decision-r92-20261213.md`；**本轮不出件不投**。
+> ④ 入口名统一：实件 = `scripts/send/rate.py`（`scripts/send-rate.py` 降为 deprecated wrapper，历史件/存档不改）。门：`out/mail-20261209/gate.sh` **rc=0**（D4 guard 77→78 显式 `--refresh-guard`，理由 = 12-12T04:58Z M8 事故件记账）、`check-doctor` **FAIL=0 / WARN=1**（存量 session 归档欠账）、`reports-orphan-check --check` rc=0。
 > **★ 2026-12-13 11:2x CST（分栏键盘 v3：空格文字标签 + 可读性 + 竖屏分栏错落；一页 = `reports/stevia-split-kbd-v3-20261213.md`）**：
 > ① 用户反馈「横屏两边空格没有空格文字 icon、按钮可读性差、竖屏左右分开仍是对齐方块」；② v3 = 两枚空格都显示「空格」（`po/zh_CN.po` + 设备装 `.mo`）、q 行加 1–0 数字 hint、分栏字号 +12%、`render_hint` 改亮色；
 > ③ 竖屏 split 不再退回满宽：判方向改用 `gdk_monitor_get_geometry()`（v2 用 OSK 表面宽高比，恒假），实测 `u=48`（9.0 mm）、`g=4/m=8`、a 行错落 12 px、中央最窄 78 px（直行 102）；横屏 `u=53`（直行留白 414 / a 行 361）。

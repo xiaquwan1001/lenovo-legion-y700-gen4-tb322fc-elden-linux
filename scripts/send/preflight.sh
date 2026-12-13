@@ -39,7 +39,7 @@
 #                             `--blob-drift-strict` 则判红（「整轮没判到」不许当绿）。
 #                             默认不跑：离线/断网时 preflight 行为不变。
 #   G8 send-rate           —— 收件人频率闸（**默认硬门**，2026-12-05 事故 + 2026-12-10 节奏层）：
-#                             判据脚本 scripts/send-rate.py，口径 = ① 每人域 / 每邮件列表 / 每**系列族**
+#                             判据脚本 scripts/send/rate.py（旧名 scripts/send-rate.py = deprecated wrapper），口径 = ① 每人域 / 每邮件列表 / 每**系列族**
 #                             每天最多 1 次投递（UTC 日界）；② 同一**目标子系统列表** 7 天内 ≤2 次、
 #                             同系列族两版间隔 ≥2 天（广播列表 lkml/devicetree/arm-msm/dri-devel/
 #                             arm-kernel 不计）；③ 答复（mail-*/reply-*）不占上述额度，只按地址 ≤3 封/天。
@@ -580,7 +580,7 @@ if [ "$BLOB_DRIFT" = 1 ]; then
 fi
 
 # G8 发信频率（2026-12-05 事故：同一 UTC 日给同一域发 v1/v2 两版，Marcel Holtmann 当面点名；
-# 2026-12-10 追加节奏层：Marco Giunta 点名「两天三系列」）：判据脚本 scripts/send-rate.py ——
+# 2026-12-10 追加节奏层：Marco Giunta 点名「两天三系列」）：判据脚本 scripts/send/rate.py ——
 # ① 每人域 / 每列表 / 每系列族 每天 ≤1 次；② 同一目标子系统列表 7 天内 ≤2 次、同系列族两版间隔 ≥2 天
 # （广播列表不计）；③ 答复不占上述额度。
 # 台账 = versions/send-log.tsv（从 logs/sent-*.txt 回填，不靠人记）；本门每次先跑一次
@@ -588,10 +588,10 @@ fi
 # 台账缺失）= 未判定，只 warn 不计入 verdict（与 G6 同口径；有 SEND.sh 时不会走到这里）。
 if [ -n "$SERIES" ] && [ -f "$RATE_CHECK" ]; then
   say "===== G8 send-rate（每域/列表/系列族 每天 ≤1；目标列表 7 天 ≤2；同族间隔 ≥2 天）====="
-  say "\$ python3 scripts/send-rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数"
+  say "\$ python3 scripts/send/rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数"
   bf=$(python3 "$RATE_CHECK" --backfill 2>&1 | head -3); printf '%s\n' "$bf" >> "$RECEIPT"
   printf '%s\n' "$bf" | sed 's/^/       /'
-  say "\$ python3 scripts/send-rate.py --check --from-send-sh $SEND_SH"
+  say "\$ python3 scripts/send/rate.py --check --from-send-sh $SEND_SH"
   out=$(python3 "$RATE_CHECK" --check --from-send-sh "$SEND_SH" 2>&1); rc=$?
   printf '%s\n' "$out" | tail -20 >> "$RECEIPT"
   printf '%s\n' "$out" | tail -20 | sed 's/^/       /'

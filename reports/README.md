@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1519
+- 报告总数：1520
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -89,6 +89,7 @@
 | `host` | 4 | `host-stability-20261023.md` |
 | `konrad` | 4 | `konrad-lkml-style-r61-20261208.md` |
 | `m` | 4 | `m-series-open-items-20261212.md` |
+| `m8` | 4 | `m8-v8-decision-r92-20261213.md` |
 | `out` | 4 | `out-android-purge-20261126.md` |
 | `outbound` | 4 | `outbound-r68-lanea-20261209.md` |
 | `panel` | 4 | `panel-core-v4-sashiko-20261204.md` |
@@ -122,7 +123,6 @@
 | `local` | 3 | `local-binding-audit-20261201.md` |
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
 | `m2` | 3 | `m2-a2-vendor-qbg-20261028.md` |
-| `m8` | 3 | `m8-reply-r79-20261211.md` |
 | `m8ab` | 3 | `m8ab-readback-bootb-20261031.md` |
 | `pending` | 3 | `pending-approvals-20261204.md` |
 | `pitfalls` | 3 | `pitfalls-condense-20261122.md` |
@@ -1676,6 +1676,13 @@
 - `m-series-silence-r59-20261208.md` — Research: M 系列静默天数现查 + 12-09 ping 稿数字核对（r59 lane D，2026-12-07）
 - `m-series-preserve-mask-prep-20261204.md` — M 系列 · arm-smmu preserve-mask 上游化备料（lane c，2026-12-04）
 
+## `m8`（4）
+
+- `m8-v8-decision-r92-20261213.md` — M8 mdss —— sashiko 对 v7 1/3 的 [Low] 判读与 v8 方案（r92，2026-12-13）
+- `m8-reply-r79-20261211.md` — m8-mdss v6 → Konrad Dybcio：两条评审合并回信（r79，2026-12-11）
+- `m8-rsc-ownership-20261031.md` — M8 RSC 归属静态取证：RSC/RSCC 是否属于 MDSS 可复位域（2026-10-31）
+- `m8-dispcc-v2-20261029.md` — M8 dispcc v2：复位落点迁到显示侧（msm_mdss_reset）— 2026-10-29
+
 ## `out`（4）
 
 - `out-android-purge-20261126.md` — out/ Android 镜像构建工作区删除账（2026-11-26，用户授权）
@@ -1886,12 +1893,6 @@
 - `m2-a2-vendor-qbg-20261028.md` — M2-A2 供电/电量栈重新评估（厂商真源码，纯主机）
 - `m2-a2-linuxnext-compare-20261027.md` — M2 A2 与 linux-next 逐 hunk 比对 + 基线切换（2026-10-27）
 - `m2-a2-vendor-repo-check-20261026.md` — M2 A2 前置：Konrad 给的 vendor repo 只读核对（2026-10-26）
-
-## `m8`（3）
-
-- `m8-reply-r79-20261211.md` — m8-mdss v6 → Konrad Dybcio：两条评审合并回信（r79，2026-12-11）
-- `m8-rsc-ownership-20261031.md` — M8 RSC 归属静态取证：RSC/RSCC 是否属于 MDSS 可复位域（2026-10-31）
-- `m8-dispcc-v2-20261029.md` — M8 dispcc v2：复位落点迁到显示侧（msm_mdss_reset）— 2026-10-29
 
 ## `m8ab`（3）
 
