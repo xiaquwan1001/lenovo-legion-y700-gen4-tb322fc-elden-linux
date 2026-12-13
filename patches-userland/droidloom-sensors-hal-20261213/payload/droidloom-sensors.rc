@@ -1,0 +1,10 @@
+# sensors HAL 探针（r94 / T131 路 B 最小注入）
+# 首个迭代：数据源 = AOSP android17-release 参考实现的合成样本（非宿主真数据），
+# 目的是先拿到 devInitCheck 0→1 与 HAL 注册/事件通路；宿主桩接续见 reports/sensors-r94-*.md。
+service vendor.sensors-droidloom /vendor/bin/hw/android.hardware.sensors-service
+    class hal
+    user system
+    group system
+    rlimit rtprio 10 10
+    interface aidl android.hardware.sensors.ISensors/default
+    stdio_to_kmsg

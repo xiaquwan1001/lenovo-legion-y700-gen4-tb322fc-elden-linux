@@ -1,0 +1,6 @@
+// 手写：对齐 AOSP 平台 libc++ (API 37) 的 ABI 设置。
+#ifndef _LIBCPP_CONFIG_SITE
+#define _LIBCPP_CONFIG_SITE
+#define _LIBCPP_ABI_VERSION 1
+#define _LIBCPP_ABI_NAMESPACE __1
+#endif

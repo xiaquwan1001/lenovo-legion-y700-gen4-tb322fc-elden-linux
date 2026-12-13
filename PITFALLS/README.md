@@ -730,3 +730,4 @@
 | 697 | **#917** `pkill -x ydotoold` 停不掉它（user unit `ydotool.service` 有 Restart=always） | [917](sessions/917-pkill-x-ydotoold被user unit拉起-E3的A-B假阴性.md) |
 | 698 | **#918** root over ssh 读 `gsettings` 拿到的是 root 自己的空 dconf（不是用户的真值） | [918](sessions/918-ssh根用户读gsettings得到root自己的空dconf.md) |
 | 699 | **#919** phosh 的 `org.gnome.Shell.Screenshot` 会在同一会话内**静默失效**（`(false,'')`、无日志），`grim` 正常 | [919](sessions/919-phosh截图D-Bus本会话内静默失效-frames卡死.md) |
+| 700 | **#920** `droidloomctl restart` 在 root / `su` 下是**假重启**（旧实例继续跑）；`cell.json` 曾被清成 0 字节 | [920](sessions/920-droidloomctl-restart在root下是假重启-cell.json曾被清0.md) |

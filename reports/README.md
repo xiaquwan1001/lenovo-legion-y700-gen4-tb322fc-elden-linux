@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1528
+- 报告总数：1529
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -36,7 +36,7 @@
 | `m3` | 13 | `m3-dts-merged-check-r79-20261211.md` |
 | `osk` | 13 | `osk-code-logic-r73-20261210.md` |
 | `repo` | 13 | `repo-hygiene-r70-20261209.md` |
-| `sensors` | 12 | `sensors-path-r93-20261213.md` |
+| `sensors` | 13 | `sensors-path-r93-20261213.md` |
 | `comm` | 11 | `comm-lane-r67-20261209.md` |
 | `send` | 11 | `send-gate-audit-20261212.md` |
 | `camera` | 10 | `camera-frame-r76-20261211.md` |
@@ -1178,9 +1178,10 @@
 - `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
 - `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
 
-## `sensors`（12）
+## `sensors`（13）
 
 - `sensors-path-r93-20261213.md` — droidloom（G2）传感器「0 → 1」最小可行路径判定（r93 / L3，2026-12-13）
+- `sensors-r94-20261213.md` — G2 传感器 0→1：cell 内 AIDL Sensors HAL 探针落位（r94 / T131 路 B，2026-12-13）
 - `sensors-attach-flap-pdleak-20261129.md` — 传感器链 33 小时静默死亡：`elden-sensorspd` 每 190 s 杀一次 → DSP PD 泄漏 → ENOSPC（2026-11-29 父代理现场）
 - `sensors-orientation-als-20261128.md` — 传感器姿态（ACCEL_MOUNT_MATRIX）/ ALS 迟滞 / 代理 claim 竞态 — 2026-11-28（lane S2，接续中断的上轮）
 - `sensors-t52-deploy-20261128.md` — T52 上机部署记录：iio-sensor-proxy 补丁 + ACCEL_MOUNT_MATRIX 改值（2026-11-28）

@@ -49,6 +49,7 @@
 - 拆分沿革与验收 = `.pi/plans/2026-11-26-TASKS拆分.md`；历史叙事继续下沉 `TASKS/sessions/`（本索引不承载过程）。
 
 ## 指针
+- 第九十四轮（2026-12-13）G2 传感器 0→1（T131 路 B）：cell 内 AIDL `ISensors` HAL 探针上机 —— `devInitCheck : -19 → 0`、10 台 h/w 传感器、事件 ~15 Hz；镜像 +5 件 / 0 改、e2fsck clean、A/B/C 三段 + 回归；同时定位 `droidloomctl restart` 假重启与 `cell.json` 被清 0 的护栏 = `reports/sensors-r94-20261213.md` + `PITFALLS #920`；产物 = `patches-userland/droidloom-sensors-hal-20261213/`。
 - 第九十三轮（2026-12-13）四方向：机判化（E3 A/B + 录屏/区域选框机驱，`tools/uimdrag.c`；顺手查出 phosh 截图 D-Bus 本会话静默失效 = `PITFALLS #919`）= `reports/t127-e3-r93-20261213.md`；phoc 三指下滑出件（双架构编译，未上机）= `reports/phoc-touch-swipe-20261213.md`；M8 v8 核实（形态结构性不可行 + 修正路线 + 四封日历预跑）= `reports/upstream-r93-20261213.md`；G2 传感器 0→1 路径判定 = `reports/sensors-path-r93-20261213.md`。
 - 第九十三轮独立复核（14 PASS / 1 FAIL 已订正 / 4 未证实 + 三条判据自证）= `reports/review-r93-20261213.md`；同轮一页读数 = `reports/round-93-summary-20261213.md`。
 - 第九十一轮（2026-12-13）一页读数（六 lane 数字结论 + 未完项）= `reports/round-91-summary-20261213.md`。

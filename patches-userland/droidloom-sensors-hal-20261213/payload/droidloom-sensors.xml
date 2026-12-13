@@ -1,0 +1,12 @@
+<!--
+    sensors AIDL HAL 的 VINTF 片段（r94 / T131 路 B 最小注入）
+    形状对齐 /vendor/etc/vintf/manifest/droidloom-camera.xml；
+    接口版本 3 = 在役 cell /system/lib64/android.hardware.sensors-V3-ndk.so 的 ABI。
+-->
+<manifest version="9.0" type="device">
+    <hal format="aidl">
+        <name>android.hardware.sensors</name>
+        <version>3</version>
+        <fqname>ISensors/default</fqname>
+    </hal>
+</manifest>
