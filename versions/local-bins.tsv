@@ -10,3 +10,4 @@ path	divert	source	reexpire
 # 登记时只写**设备实测**的路径与 sha 对应件，不写计划中的件（上机后按实测值补行）。
 /usr/bin/phoc	elden-phoc-059-override	reports/phoc-059-rebase-device-20261203.md	2027-03-31
 /usr/bin/phosh-osk-stevia	elden-stevia-059-override	reports/stevia-059-rebase-device-20261203.md	2027-03-31
+/usr/bin/phosh-mobile-settings	local	reports/t133-pms-adaptive-apps-20261213.md	2027-03-31
