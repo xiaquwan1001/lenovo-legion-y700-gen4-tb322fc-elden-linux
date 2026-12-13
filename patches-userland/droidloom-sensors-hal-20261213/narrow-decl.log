@@ -1,0 +1,28 @@
+== 入镜像 ==
+a52fef53ebec86811ec3de70777eff473df3f8a66f68147c760f681f7608eb7e  out/sensors-r94/vendor-r94-hoststub.img
+before_sha=86a44c5a6ded76565531e7fbf01b419eae63a4fbb19ca8b0e7f16b506f2cee5d  payload_sha=d029bbfcd480122c2ab318924d88fc856613178da3bc3464da259ff938da73f7
+== 替换 /etc/permissions/android.hardware.droidloom_app_compatibility.xml ==
+debugfs 1.47.2 (1-Jan-2025)
+
+debugfs 1.47.2 (1-Jan-2025)
+Allocated inode: 57
+debugfs 1.47.2 (1-Jan-2025)
+debugfs 1.47.2 (1-Jan-2025)
+debugfs 1.47.2 (1-Jan-2025)
+after_sha=d029bbfcd480122c2ab318924d88fc856613178da3bc3464da259ff938da73f7
+after_sensor_feature_lines=3
+== e2fsck -fn ==
+e2fsck 1.47.2 (1-Jan-2025)
+第 1 遍：检查 inode、块，和大小
+第 2 遍：检查目录结构
+第 3 遍：检查目录连接性
+第 4 遍：检查引用计数
+第 5 遍：检查组概要信息
+vendor: 245/65536 文件（1.2% 不连续），21282/262144 块
+== 全树对账（元数据）==
+added=1 removed=1
+-F	100644	0	0	3030	/etc/permissions/android.hardware.droidloom_app_compatibility.xml
++F	100644	0	0	2997	/etc/permissions/android.hardware.droidloom_app_compatibility.xml
+== 结果 ==
+30e25dda213233e9f44181f0d9d897c247e58f5c85f021291527c0c0b5465ef4  out/sensors-r95/vendor-r95-sensors-narrow.img
+OK

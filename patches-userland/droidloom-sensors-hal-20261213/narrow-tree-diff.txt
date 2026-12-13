@@ -1,0 +1,11 @@
+--- /home/xuqianhui/y700-elden/patches-userland/droidloom-sensors-hal-20261213/narrow-tree-in.tsv	2026-12-13 20:54:41.728163207 +0800
++++ /home/xuqianhui/y700-elden/patches-userland/droidloom-sensors-hal-20261213/narrow-tree-out.tsv	2026-12-13 20:54:41.776155312 +0800
+@@ -45,7 +45,7 @@
+ F	100644	0	0	609	/etc/init/droidloom-wifi.rc
+ F	100644	0	0	0	/etc/linker.config.pb
+ D	40755	0	2000	4096	/etc/permissions
+-F	100644	0	0	3030	/etc/permissions/android.hardware.droidloom_app_compatibility.xml
++F	100644	0	0	2997	/etc/permissions/android.hardware.droidloom_app_compatibility.xml
+ F	100644	0	0	950	/etc/permissions/android.hardware.droidloom_input.xml
+ F	100644	0	0	829	/etc/permissions/android.hardware.wifi.prebuilt.xml
+ F	100644	0	0	777	/etc/permissions/android.software.activities_on_secondary_displays.xml

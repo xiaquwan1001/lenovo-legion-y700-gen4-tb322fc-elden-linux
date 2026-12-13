@@ -84,10 +84,23 @@ BASE=$HOME/elden-cache/…/vendor.raw.img ./repack.sh   # ⇒ vendor-r94-sensors
 | L3-c | Recent Sensor events（6 s 两采样） | 0 | **事件按 ~15 Hz 增长**（`ts` 步长 66.7 ms，`0.00,0.00,9.80`） |
 | 回归 | 相机台数 / 主机 failed units | — | **1 / 0** |
 
+## 4b. r95 收尾进度（离线，零设备写）
+
+| 项 | 状态 | 读数 |
+|---|---|---|
+| 声明面收窄（T131 §5 第 2 条） | **已出件**，未上机 | `payload/app-compatibility.xml` + `narrow-decl.sh` ⇒ `out/sensors-r95/vendor-r95-sensors-narrow.img`（sha `30e25dda…`）；树 diff 恰好 1 改（`/etc/permissions/android.hardware.droidloom_app_compatibility.xml` 3030→2997 B） |
+| 桩持久化（T131 §5 第 1 条） | **未做** | 现口径 = 手工目录 `/var/lib/droidloom-sensors/` 投影；持久化 = 接进 droidloom `devices` 端点或稳定投影目录（要改 `~/src/droidloom` Rust 侧 + 重编） |
+| 上机验收（`pm list features \| grep sensor` 3 条 + 传感器列表 3 台） | **未做** | 需 cell 窗口（换 `cell.json` 的 `vendor_image` + `systemctl --user restart droidloom.service`，`PITFALLS #920`），回滚 = 改回 `vendor.raw.img` + 同一重启 |
+| 设备清理 | 未做 | `/var/lib/droidloom-sensors/`（hello.txt + 残留 `sensors.sock`） |
+
 ## 5. 下一步（未做，诚实边界）
 
 1. **宿主真数据**：把 `Sensors.cpp` 的合成样本换成宿主桩（`net.hadess.SensorProxy` 的 orientation/tilt/light/near + 5 Hz 合成），
    并让 HAL **先拿到桩的列表才 addService** ⇒ T131 的 N1/N2 阴性对照才成立（现在 N1 只能证明「撤掉镜像 ⇒ 回 -19」）。
    通道走 r93 §1.5 的目录投影（`android_runtime_directories` → `/droidloom/sensors/sensors.sock`），零 droidloom 代码改动。
 2. **声明面收窄**：`app_compatibility.xml` 的 5 条 sensor feature → 3 条（去 gyro/compass，见 r87 B1/B2）。
+   **r95 已出件（离线）**：`payload/app-compatibility.xml` = 收窄后的全文（去 `sensor.compass`/`sensor.gyroscope`、注释同步改），
+   `narrow-decl.sh <入镜像> <出镜像>` 用 debugfs 原地替换并断言「恰好 1 删 1 增（同路径）+ 内容 sha 等于 payload + e2fsck clean」；
+   已对 `out/sensors-r94/vendor-r94-hoststub.img` 跑过 ⇒ `out/sensors-r95/vendor-r95-sensors-narrow.img`（1 073 741 824 B、
+   sha256 `30e25dda…5ef4`、声明文件 3030 → 2997 B、`grep -c 'android.hardware.sensor\.'` = **3**）。**上机/`pm list features` 验证未做**。
 3. **上游化**：本件形状 = 「镜像 5 件 + 自编 HAL」，可作为 droidloom 上游 PR 的实物依据（`Android.bp` 需要加 `rust_binary`/`cc_binary`）。
