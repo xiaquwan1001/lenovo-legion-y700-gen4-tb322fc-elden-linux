@@ -727,3 +727,6 @@
 | 694 | **#914** 交叉编出来的 phosh 插件目录 = `/usr/local/lib/aarch64-linux-gnu/phosh/plugins`，而包把插件装到 `/usr/lib/phosh/plugins` ⇒ 所有插件型快捷设置/状态图标静默不生效 | [914](sessions/914-phosh插件目录prefix不一致-插件型快捷设置静默不生效.md) |
 | 695 | **#915** 锁屏的真机会话无法 screencopy ⇒ 用 headless cage 给 GTK4 app 取证；新面板在模板里的三个必踩点 | [915](sessions/915-锁屏会话无法screencopy用headless-cage取证-新面板模板三坑.md) |
 | 696 | **#916** 常驻的 `ydotoold` 虚拟鼠标让平板被判成 docked ⇒ `app-filter-mode=adaptive` 完全不生效 | [916](sessions/916-ydotoold虚拟鼠标把平板判成docked-adaptive过滤完全不生效.md) |
+| 697 | **#917** `pkill -x ydotoold` 停不掉它（user unit `ydotool.service` 有 Restart=always） | [917](sessions/917-pkill-x-ydotoold被user unit拉起-E3的A-B假阴性.md) |
+| 698 | **#918** root over ssh 读 `gsettings` 拿到的是 root 自己的空 dconf（不是用户的真值） | [918](sessions/918-ssh根用户读gsettings得到root自己的空dconf.md) |
+| 699 | **#919** phosh 的 `org.gnome.Shell.Screenshot` 会在同一会话内**静默失效**（`(false,'')`、无日志），`grim` 正常 | [919](sessions/919-phosh截图D-Bus本会话内静默失效-frames卡死.md) |

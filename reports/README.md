@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1522
+- 报告总数：1528
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `droidloom` | 76 | `droidloom-vendor-repack-r91-20261213.md` |
-| `upstream` | 58 | `upstream-r91-20261213.md` |
+| `upstream` | 59 | `upstream-r91-20261213.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
 | `atl` | 31 | `atl-gap-r86-20261212.md` |
@@ -25,20 +25,20 @@
 | `device` | 22 | `device-r86-20261212.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
+| `phoc` | 20 | `phoc-touch-swipe-20261213.md` |
 | `doc` | 19 | `doc-drift4-20261208.md` |
-| `phoc` | 19 | `phoc-extkbd-isolation-r77-20261211.md` |
 | `bot` | 16 | `bot-review-triage-r85-20261212.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `stevia` | 15 | `stevia-split-kbd-20261213.md` |
 | `aw88461` | 14 | `aw88461-h45-exec-r84-20261212.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
+| `round` | 14 | `round-91-summary-20261213.md` |
 | `m3` | 13 | `m3-dts-merged-check-r79-20261211.md` |
 | `osk` | 13 | `osk-code-logic-r73-20261210.md` |
 | `repo` | 13 | `repo-hygiene-r70-20261209.md` |
-| `round` | 13 | `round-91-summary-20261213.md` |
+| `sensors` | 12 | `sensors-path-r93-20261213.md` |
 | `comm` | 11 | `comm-lane-r67-20261209.md` |
 | `send` | 11 | `send-gate-audit-20261212.md` |
-| `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
 | `camera` | 10 | `camera-frame-r76-20261211.md` |
 | `m6` | 10 | `m6-merged-check-20261212.md` |
 | `t84` | 10 | `t84-guido-r59-fork-corrupt-20261208.md` |
@@ -130,6 +130,7 @@
 | `r35` | 3 | `r35-reset-audit-laneA-timeline-20261206.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
 | `stale` | 3 | `stale-alpine-audit-docs-20261119.md` |
+| `t127` | 3 | `t127-e3-r93-20261213.md` |
 | `t36` | 3 | `t36-e2e-20261202-b.md` |
 | `t55` | 3 | `t55-backspace-regression-20261203.md` |
 | `t57` | 3 | `t57-mounts-next-experiment-20261130.md` |
@@ -177,6 +178,7 @@
 | `project` | 2 | `project-track-r80-20261211.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
+| `review` | 2 | `review-r91-20261213.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
 | `shutdown` | 2 | `shutdown-console-spam-20261125.md` |
 | `style` | 2 | `style-remediation-20261202.md` |
@@ -184,7 +186,6 @@
 | `t105` | 2 | `t105-atl-p0-20261204.md` |
 | `t106` | 2 | `t106-mobian-ci-20261204.md` |
 | `t120` | 2 | `t120-deploy-r76-20261211.md` |
-| `t127` | 2 | `t127-d1-tools-r78-20261211.md` |
 | `t14` | 2 | `t14-s3s4s6-offline-verify-20261114.md` |
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
@@ -340,7 +341,6 @@
 | `replay` | 1 | `replay-2026-10-17-m1-73-vk127.md` |
 | `reports` | 1 | `reports-index-backfill-20261127.md` |
 | `resource` | 1 | `resource-revue-20261119.md` |
-| `review` | 1 | `review-r91-20261213.md` |
 | `reviewer` | 1 | `reviewer-style-matrix-r71-20261209.md` |
 | `rime` | 1 | `rime-completer-userdir-20261124.md` |
 | `round4` | 1 | `round4-verification-20261203.md` |
@@ -572,9 +572,10 @@
 - `droidloom-build-device-plan-20261030.md` — droidloom 真实构建 + 上机计划（2026-10-31）
 - `droidloom-feasibility-plan-20261030.md` — droidloom 可行性规划（2026-10-30）
 
-## `upstream`（58）
+## `upstream`（59）
 
 - `upstream-r91-20261213.md` — 上游 M 线 2026-12-13 当日备料与日历对账（r91）
+- `upstream-r93-20261213.md` — 上游 M 线 —— r93 状态与 M8 v8 核实报告（2026-12-13）
 - `upstream-replacement-inventory-20261211.md` — 非上游改动 → 上游替代清单（2026-12-11，只读盘点）
 - `upstream-divergence-plan-20261210.md` — 分叉度量与基线对齐方案（内核 7.3.6 → 上游）
 - `upstream-batch-20261209-20261205.md` — 上游 12-09 批次备料（第十九轮 lane d，2026-12-05，只读）
@@ -978,6 +979,29 @@
 - `gunyah-vmm-first-attempt-20261024.md` — Gunyah VMM 第一步（2026-10-24 深夜）：用户态 harness 打通到 `VM_INIT`，RM 返回 **IRQ_INUSE(0x10)**
 - `gunyah-roadmap-20261021.md` — Gunyah 虚拟化线（拓展项）资产盘点 + 事实核查 + 分阶段规划
 
+## `phoc`（20）
+
+- `phoc-touch-swipe-20261213.md` — phoc 三指下滑截图手势 —— r93 L2 出件 + 双架构编译
+- `phoc-extkbd-isolation-r77-20261211.md` — phoc extkbd 补丁的隔离验证（第七十七轮 lane C 的前置门，2026-12-11）
+- `phoc-p2-trixie-precheck-r72-20261210.md` — phoc IM popup（P2）— trixie sysroot 重编预检（第七十二轮，2026-12-10）
+- `phoc-t114-publish-r73-20261210.md` — T114 phoc 上游投递（r73，2026-12-10）— issue #436 + MR !830 已发
+- `phoc-t114-tap-r72-20261210.md` — phoc T114 落地：输入法 activate 从「按键即发」改成「tap 才发」（第七十二轮 lane F，2026-12-10）
+- `phoc-t114-upstream-r73-20261210.md` — T114 上游化成品包（第七十三轮 lane c，2026-12-10）
+- `phoc-stack-r65-20261208.md` — phoc r65 补丁栈主机侧出件（lane b，第六十五轮）
+- `phoc-059-rebase-device-20261203.md` — phoc 0.59.0-rebase 件上机（T92，2026-12-03）
+- `phoc-059-rebase-build-20261202.md` — T88-P4 · phoc 0.59.0 补丁 rebase + sid sysroot 交叉编（lane F，2026-12-02）
+- `phoc-input-popup-mr-prep-20261202.md` — phoc `zwp_input_popup_surface_v2` —— MR 备料（rebase + 门禁 + 描述，未投递）
+- `phoc-text-input-relay-source-audit-20261202.md` — Research: phoc text-input → OSK 链路源码审计（set_cursor_rectangle / enable-disable）
+- `phoc-xwayland-path-fix-20261130.md` — phoc 0.59 Xwayland 路径修正（T72 / PITFALLS #787）— 2026-11-30
+- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
+- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
+- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
+- `phoc-ime-popup-mr-20261129.md` — phoc IME popup MR 底稿（T28 P2）— 2026-11-29
+- `phoc-ime-popup-probe-20261129.md` — phoc IME popup 探针 lane 报告 — 2026-11-29 晚
+- `phoc-ime-popup-visible-20261129.md` — phoc IME popup「协议层过、可视层不出现」+ T3 定因与修复验证（lane G）
+- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
+- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
+
 ## `doc`（19）
 
 - `doc-drift4-20261208.md` — 现态更正审计（批次 4 · lane C，2026-12-08，只读）
@@ -999,28 +1023,6 @@
 - `doc-slim-20261102.md` — 文档精简 / 清理 / 修正审计（2026-11-02，只出报告，不改正文）
 - `doc-trim-20261102.md` — 文档精简执行报告（2026-11-02，搬家类 P2 + 剩余 P1 落地）
 - `doc-mail-audit-20261101.md` — 文档一致性审计 + 邮件分诊（2026-11-01，只读 lane）
-
-## `phoc`（19）
-
-- `phoc-extkbd-isolation-r77-20261211.md` — phoc extkbd 补丁的隔离验证（第七十七轮 lane C 的前置门，2026-12-11）
-- `phoc-p2-trixie-precheck-r72-20261210.md` — phoc IM popup（P2）— trixie sysroot 重编预检（第七十二轮，2026-12-10）
-- `phoc-t114-publish-r73-20261210.md` — T114 phoc 上游投递（r73，2026-12-10）— issue #436 + MR !830 已发
-- `phoc-t114-tap-r72-20261210.md` — phoc T114 落地：输入法 activate 从「按键即发」改成「tap 才发」（第七十二轮 lane F，2026-12-10）
-- `phoc-t114-upstream-r73-20261210.md` — T114 上游化成品包（第七十三轮 lane c，2026-12-10）
-- `phoc-stack-r65-20261208.md` — phoc r65 补丁栈主机侧出件（lane b，第六十五轮）
-- `phoc-059-rebase-device-20261203.md` — phoc 0.59.0-rebase 件上机（T92，2026-12-03）
-- `phoc-059-rebase-build-20261202.md` — T88-P4 · phoc 0.59.0 补丁 rebase + sid sysroot 交叉编（lane F，2026-12-02）
-- `phoc-input-popup-mr-prep-20261202.md` — phoc `zwp_input_popup_surface_v2` —— MR 备料（rebase + 门禁 + 描述，未投递）
-- `phoc-text-input-relay-source-audit-20261202.md` — Research: phoc text-input → OSK 链路源码审计（set_cursor_rectangle / enable-disable）
-- `phoc-xwayland-path-fix-20261130.md` — phoc 0.59 Xwayland 路径修正（T72 / PITFALLS #787）— 2026-11-30
-- `phoc-059-device-bundle-20261129.md` — phoc 0.59 上机包准备（bundle + 部署/回滚脚本，2026-11-29 lane）
-- `phoc-059-device-window-20261129.md` — phoc 0.59 上机窗口（2026-11-29 15:0x）— **单件替换不成立，已回滚；结论 = 必须与 phosh 0.59 同批**
-- `phoc-059-patched-rebuild-20261129.md` — phoc 0.59 带补丁重编（补丁 lane，2026-11-29）
-- `phoc-ime-popup-mr-20261129.md` — phoc IME popup MR 底稿（T28 P2）— 2026-11-29
-- `phoc-ime-popup-probe-20261129.md` — phoc IME popup 探针 lane 报告 — 2026-11-29 晚
-- `phoc-ime-popup-visible-20261129.md` — phoc IME popup「协议层过、可视层不出现」+ T3 定因与修复验证（lane G）
-- `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
-- `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
 ## `bot`（16）
 
@@ -1111,6 +1113,23 @@
 - `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
 - `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
 
+## `round`（14）
+
+- `round-91-summary-20261213.md` — 第九十一轮一页读数（2026-12-13，分栏键盘 v3 + 四方向推进 + 独立复核）
+- `round-93-summary-20261213.md` — 第九十三轮一页读数（2026-12-13 16:00–18:0x：机判化 / phoc 三指下滑出件 / M8 v8 核实与修正 / G2 传感器路径）
+- `round-75-summary-20261211.md` — 第七十五轮（2026-12-11）一页读数 — 两封来信的后续处置 + 一封新闭口 + 一条门禁缺陷
+- `round-76-summary-20261211.md` — 第七十六轮（2026-12-11 下午）一页读数 — 时序件 / T120 上机 / 相机取帧门 / 0003 self-NACK
+- `round-77-summary-20261211.md` — 第七十七轮（2026-12-11 15:0x–17:4x）一页读数 — UX 四件 / elden8 上机 / phoc 隔离门 / 验收机判化立项
+- `round-79-summary-20261211.md` — 第七十九轮一页读数（2026-12-11 18:5x–19:5x CST）
+- `round-80-summary-20261211.md` — 第八十轮一页读数（2026-12-11 20:2x–21:0x CST；设备不可用，四条 lane 全主机侧）
+- `round-72-summary-20261210.md` — 第七十二轮一页读数（2026-12-10）
+- `round-73-summary-20261210.md` — 第七十三轮 一页读数（2026-12-10，6 lane + 1 补派，零外发）
+- `round-67-summary-20261209.md` — 第六十七轮一页（2026-12-09）—— P40 热点挂起 + 4 lane 收口
+- `round-68-summary-20261209.md` — 第六十八轮一页读数（2026-12-09）
+- `round-69-summary-20261209.md` — 第六十九轮一页读数（2026-12-09）
+- `round-70-summary-20261209.md` — 第七十轮一页读数（2026-12-09）
+- `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
+
 ## `m3`（13）
 
 - `m3-dts-merged-check-r79-20261211.md` — M3-DTS 内容级复核：已随 `qcom-arm64-for-7.5-2` 取件（r79，2026-12-11）
@@ -1159,21 +1178,20 @@
 - `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
 - `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
 
-## `round`（13）
+## `sensors`（12）
 
-- `round-91-summary-20261213.md` — 第九十一轮一页读数（2026-12-13，分栏键盘 v3 + 四方向推进 + 独立复核）
-- `round-75-summary-20261211.md` — 第七十五轮（2026-12-11）一页读数 — 两封来信的后续处置 + 一封新闭口 + 一条门禁缺陷
-- `round-76-summary-20261211.md` — 第七十六轮（2026-12-11 下午）一页读数 — 时序件 / T120 上机 / 相机取帧门 / 0003 self-NACK
-- `round-77-summary-20261211.md` — 第七十七轮（2026-12-11 15:0x–17:4x）一页读数 — UX 四件 / elden8 上机 / phoc 隔离门 / 验收机判化立项
-- `round-79-summary-20261211.md` — 第七十九轮一页读数（2026-12-11 18:5x–19:5x CST）
-- `round-80-summary-20261211.md` — 第八十轮一页读数（2026-12-11 20:2x–21:0x CST；设备不可用，四条 lane 全主机侧）
-- `round-72-summary-20261210.md` — 第七十二轮一页读数（2026-12-10）
-- `round-73-summary-20261210.md` — 第七十三轮 一页读数（2026-12-10，6 lane + 1 补派，零外发）
-- `round-67-summary-20261209.md` — 第六十七轮一页（2026-12-09）—— P40 热点挂起 + 4 lane 收口
-- `round-68-summary-20261209.md` — 第六十八轮一页读数（2026-12-09）
-- `round-69-summary-20261209.md` — 第六十九轮一页读数（2026-12-09）
-- `round-70-summary-20261209.md` — 第七十轮一页读数（2026-12-09）
-- `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
+- `sensors-path-r93-20261213.md` — droidloom（G2）传感器「0 → 1」最小可行路径判定（r93 / L3，2026-12-13）
+- `sensors-attach-flap-pdleak-20261129.md` — 传感器链 33 小时静默死亡：`elden-sensorspd` 每 190 s 杀一次 → DSP PD 泄漏 → ENOSPC（2026-11-29 父代理现场）
+- `sensors-orientation-als-20261128.md` — 传感器姿态（ACCEL_MOUNT_MATRIX）/ ALS 迟滞 / 代理 claim 竞态 — 2026-11-28（lane S2，接续中断的上轮）
+- `sensors-t52-deploy-20261128.md` — T52 上机部署记录：iio-sensor-proxy 补丁 + ACCEL_MOUNT_MATRIX 改值（2026-11-28）
+- `sensors-692-attach-crash-serial-20261127.md` — `#692` 上机两发（2026-11-27）+ **串口第一次抓到崩溃现场**：Linux 看到了 ADSP fatal error 并进入 SSR recovery，随后 ms 级整机复位
+- `sensors-692-file-root-20261127.md` — `#692` 又推进两层：`-R` 文件树布局对上了，但**给 DSP 的 sensor config/registry 全是 0 字节占位**（+ 一条会毁掉二进制的采集坑）
+- `sensors-692-real-configs-20261127.md` — `#692` 突破：换上**真 vendor sensor 配置**后，`-s` 不再复位整机（ADSP 存活）
+- `sensors-adsp-pd-pdr-20261127.md` — 传感器 #692 后续① 收口：「补齐 ADSP 的 PD 依赖」不是主线缺口（lane 报告 + 父代理上机复核）
+- `sensors-ssc-persistent-20261127.md` — 传感器"开机自动恢复"落地 + 一个已知堆损坏（`free(): invalid next size`）
+- `sensors-ssc-restored-20261127.md` — ★ 传感器回来了：主线 Linux 上 SSC 三属性全 true + `ssccli` 出真值（2026-11-27 收口）
+- `sensors-692-backport-test-20261126.md` — 工单 S2 — fastrpc SENSORS_PD 回移试验核（传感器 #692 根因假设检验）· 2026-11-26
+- `sensors-hexagonrpcd-20261126.md` — 工单 S：`hexagonrpcd -s` 开机即硬崩的根因分析与落地路线（2026-11-26）
 
 ## `comm`（11）
 
@@ -1202,20 +1220,6 @@
 - `send-prep-three-series-20261202.md` — 三个待投上游系列的投递备料（SEND.sh + preflight + 待批准摘要）
 - `send-approval-gate-20261201.md` — 发信前二次核对闸门（send-approval）上线报告（2026-12-01）
 - `send-preflight-g5-20261201.md` — send-preflight 接入 G5 msg-style 风格门（2026-12-01）
-
-## `sensors`（11）
-
-- `sensors-attach-flap-pdleak-20261129.md` — 传感器链 33 小时静默死亡：`elden-sensorspd` 每 190 s 杀一次 → DSP PD 泄漏 → ENOSPC（2026-11-29 父代理现场）
-- `sensors-orientation-als-20261128.md` — 传感器姿态（ACCEL_MOUNT_MATRIX）/ ALS 迟滞 / 代理 claim 竞态 — 2026-11-28（lane S2，接续中断的上轮）
-- `sensors-t52-deploy-20261128.md` — T52 上机部署记录：iio-sensor-proxy 补丁 + ACCEL_MOUNT_MATRIX 改值（2026-11-28）
-- `sensors-692-attach-crash-serial-20261127.md` — `#692` 上机两发（2026-11-27）+ **串口第一次抓到崩溃现场**：Linux 看到了 ADSP fatal error 并进入 SSR recovery，随后 ms 级整机复位
-- `sensors-692-file-root-20261127.md` — `#692` 又推进两层：`-R` 文件树布局对上了，但**给 DSP 的 sensor config/registry 全是 0 字节占位**（+ 一条会毁掉二进制的采集坑）
-- `sensors-692-real-configs-20261127.md` — `#692` 突破：换上**真 vendor sensor 配置**后，`-s` 不再复位整机（ADSP 存活）
-- `sensors-adsp-pd-pdr-20261127.md` — 传感器 #692 后续① 收口：「补齐 ADSP 的 PD 依赖」不是主线缺口（lane 报告 + 父代理上机复核）
-- `sensors-ssc-persistent-20261127.md` — 传感器"开机自动恢复"落地 + 一个已知堆损坏（`free(): invalid next size`）
-- `sensors-ssc-restored-20261127.md` — ★ 传感器回来了：主线 Linux 上 SSC 三属性全 true + `ssccli` 出真值（2026-11-27 收口）
-- `sensors-692-backport-test-20261126.md` — 工单 S2 — fastrpc SENSORS_PD 回移试验核（传感器 #692 根因假设检验）· 2026-11-26
-- `sensors-hexagonrpcd-20261126.md` — 工单 S：`hexagonrpcd -s` 开机即硬崩的根因分析与落地路线（2026-11-26）
 
 ## `camera`（10）
 
@@ -1938,6 +1942,12 @@
 - `stale-alpine-audit-scripts-20261119.md` — 过时 Alpine 条目审计 — 脚本/可执行层（2026-11-19，只读）
 - `stale-cleanup-b-docs-20261119.md` — 文档层「过时 Alpine 件」清理（B/C 类落地，2026-11-19）
 
+## `t127`（3）
+
+- `t127-e3-r93-20261213.md` — r93 L0 — 机判化两件：ydotoold A/B（E3）+ 录屏/区域选框机驱（T132 C5/C6）
+- `t127-d1-tools-r78-20261211.md` — T127 D1 出件：`ds-probe` + `uhid-kbd`（r78 lane A，L0 复核后补写）
+- `t127-e5-calibration-r78-20261211.md` — T127 D2 E5 触摸落点三点标定 + D4 指针源（r78 lane B，2026-12-11）
+
 ## `t36`（3）
 
 - `t36-e2e-20261202-b.md` — T36 第二条路线（route ①）落地并上机复跑：两条手势流程 **真的关掉了窗口**（2026-12-02）
@@ -2180,6 +2190,11 @@
 - `qemu-full-chain-20261113.md` — B16：QEMU 复刻 GRUB → vk188 → 串口 dmesg 全链（2026-11-13，主机侧）
 - `qemu-usage-survey-20261112.md` — QEMU 可用于哪些排错面 —— 技术评估（2026-11-12）
 
+## `review`（2）
+
+- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
+- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
+
 ## `route`（2）
 
 - `route-b-impl-20261108.md` — 路线 B 实现回执 — D1 补丁 + D2 构建（2026-11-08）
@@ -2214,11 +2229,6 @@
 
 - `t120-deploy-r76-20261211.md` — t120-deploy r76 — T120 展开态拖拽修复（elden7）上机 + 机检（2026-12-11）
 - `t120-device-verify-r73-20261210.md` — T120 上机验收（r73）：phosh 0.59.0-1+b1+elden7 部署 + uinput 虚拟键鼠探针
-
-## `t127`（2）
-
-- `t127-d1-tools-r78-20261211.md` — T127 D1 出件：`ds-probe` + `uhid-kbd`（r78 lane A，L0 复核后补写）
-- `t127-e5-calibration-r78-20261211.md` — T127 D2 E5 触摸落点三点标定 + D4 指针源（r78 lane B，2026-12-11）
 
 ## `t14`（2）
 
@@ -2852,10 +2862,6 @@
 ## `resource`（1）
 
 - `resource-revue-20261119.md` — 资源重审 — 按新口径「快速从原厂 Android → 能力完整 Linux」（2026-11-19）
-
-## `review`（1）
-
-- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
 
 ## `reviewer`（1）
 

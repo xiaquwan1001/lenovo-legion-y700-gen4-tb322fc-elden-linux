@@ -1,0 +1,39 @@
+# m8-mdss-v8-20261213 的基线取证
+#
+# 本版（v8b，2026-12-13 r93 L1b）与 v7 的差别只有 1/3（判据 = reports/upstream-r93-20261213.md §6 与
+# L0 对 R1 的裁定：回 v7 形态）；2/3、3/3 与 v7 逐字节相同（只有 Subject 版本号 v7→v8）。
+# v8 首版（平台侧 minItems/maxItems:2）已作废并从本目录删除，见 README §1「作废件」。
+#
+# base-commit = v7.4-base a2a317968（= torvalds v7.4-rc6，tree 5f43bb84d）：
+#   v7 的 base 是 24a19b953e2a3（v7.3-rc7），本版改用 v7.4-base 是因为 R93 指定的
+#   落地树 ~/elden-cache/wt/lts-74 就在该 tag 之上；三枚对两棵树**都** apply --check rc=0
+#   （drivers/gpu/drm/msm/msm_mdss.c 的 blob 在两 tag 间变过：9087c4b290dba → 259d362475c8，
+#   但 msm_mdss_reset() 段落的上下文未变 ⇒ 0002 的 index 行仍是 v7 的 9087c4b…，apply 不看它）。
+#   tree_ref 不写（本地无 v7.4-base 的映射 tag）⇒ 发前 preflight 必须显式 --base / --tree。
+#
+# 列：path  base            pre-image/post-image 说明
+Documentation/devicetree/bindings/display/msm/mdss-common.yaml	v7.4-base	1/3 落点①：resets 加 minItems: 1 + items 两条 description（第二条通用措辞，不写宏名）；numstat 3/1
+Documentation/devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml	v7.4-base	1/3 落点②：**properties 不再定义 resets**，只把 example 的两枚 reset 写出来；numstat 2/1
+drivers/gpu/drm/msm/msm_mdss.c	v7.4-base	2/3 与 v7 逐字节相同（devm_reset_control_array_get 一行 84 列）；numstat 1/3
+arch/arm64/boot/dts/qcom/sm8750.dtsi	v7.4-base	3/3 与 v7 逐字节相同（保留三个 Reviewed-by）；numstat 2/1
+#
+# 重放读数（2026-12-13 r93 L1b 现跑）：
+base_commit	v7.4-base = a2a317968ecf16cacc9f97d24b3cf8a39de8ef85
+base_tree	5f43bb84d59eb5f898bce1b91796831b3a30c1c0
+replay_tree	ac695f58058af6d0eadfa0878c2036eebd7cf1d6
+replay_note	/tmp/m8v8b-dtbc（v7.4-base 的 detached worktree，2026-12-13 新建）；三枚 commit = 8f83931d5(1/3) / 469491423(2/3) / 862aeff71(3/3)，逐枚 git apply --check rc=0
+apply_check_lts-74	HEAD 06781135f（tag v7.4-base + elden 下游叠层），三枚逐枚 rc=0，跑前跑后 git status 均 0 项
+diffstat	4 files changed, 8 insertions(+), 6 deletions(-)（= numstat 3+2+2+1 / 1+1+1+3；cover 逐字一致）
+mdss_common_diff	本系列**触及** mdss-common.yaml（3 增 1 删）；v8 首版的「零 diff」口径已作废
+#
+# 门读数（2026-12-13 17:2x–17:35；全文 out/upstream-r93/v8b/dt-gate-v8b.log 与 receipt）：
+gate_g1_g2	0001/0002/0003 apply rc=0；claim check 4 枚全 0
+gate_g3_checkpatch	0001 0E/0W/0C(20 行) / 0002 0E/0W/0C(16 行) / 0003 0E/0W/0C(9 行)
+gate_g5_msgstyle	cover GREEN / 0001 GREEN / 0002 GREEN / 0003 GREEN（r93 收口把两段并一段后被过 3 段门，diff 未动；旧记 RED 作废）
+gate_dt_meta	dt-doc-validate：mdss-common rc=0（0 B）· qcom,sm8750-mdss rc=0（0 B）
+gate_dt_full	make dt_binding_check（完整 schema 集）rc=0；meta error 0 条；唯一 example 诊断在 display/imx/**（既有噪声）
+gate_dt_data	sm8750 example（两枚 reset）0 字节；对照 sm8650/sm8550（各 1 枚）0 字节；3 枚 reset 的临时 example 被抓（is too long）
+gate_g8_pace	2026-12-13 预读 PACE-BLOCKED（非发送日的假红）；2026-12-18 日层 8 键全 clear（--no-pace rc=0）
+gate_total	send-gate check：r93 收口后无需 --allow-verbose；唯一非绿 = G8 节奏层（非发送日假红，当日重跑）
+#
+# 状态：门全绿（除 G8 当日假红）⇒ 可进入 request/approve/send；最早发信日 = 2026-12-18（UTC）。
