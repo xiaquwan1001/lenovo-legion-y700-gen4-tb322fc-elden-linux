@@ -34,6 +34,29 @@ r94 新证（改写 r93 的两条前提）：
 | `deploy.sh` | 上传镜像 → 改 `cell.json.vendor_image` → **`systemctl --user restart droidloom.service`** → 三级判据；`rollback` 恢复基线 |
 | `edit-cell-json.py` | 只改 `vendor_image` 一项 |
 
+## 2b. 第二迭代（宿主桩 + 真数据，同日已上机）
+
+| 件 | 作用 |
+|---|---|
+| `host-stub/droidloom-sensors-stub.py` + `host-stub/droidloom-sensors-stub.service` | 宿主 user unit：accel ← `ssccli --sensor accelerometer`（libssc 原始三轴 ~5 Hz），light/prox ← `net.hadess.SensorProxy`；在 `/var/lib/droidloom-sensors/sensors.sock`（0666）上行文本协议 |
+| `src/hoststub_main.cpp` + `build-hoststub.sh` | 桩版 HAL（列表/事件都来自桩） |
+| 目录投影 | `cell.json.android_runtime_directories += {"source":"/var/lib/droidloom-sensors","target":"/droidloom/sensors"}`（零 droidloom 代码改动） |
+
+上机读数：3 台传感器（`Droidloom Accelerometer/Light/Proximity`）、事件 5 Hz、cell 值与宿主桩同刻一致、宿主计数 19→24/10 s。
+**N1 判据已按框架源码改写**：`devInitCheck :-19` 只能由「服务缺席」得到，而声明了却不注册会因 `AServiceManager_waitForService`（无超时）卡住开机 ⇒
+N1 新口径 = 停桩后 `No Sensors on the device` + 0 事件 + 宿主计数不增（PITFALLS #921、`reports/sensors-r94-20261213.md` §5）。
+
+```sh
+# 桩（设备 host）
+install -m0755 host-stub/droidloom-sensors-stub.py /usr/local/bin/
+install -m0644 host-stub/droidloom-sensors-stub.service /etc/systemd/user/
+su xuqianhui1001 -c 'export XDG_RUNTIME_DIR=/run/user/1001; systemctl --user daemon-reload; systemctl --user enable --now droidloom-sensors-stub'
+# HAL + 镜像
+./build-hoststub.sh   # ⇒ out-hoststub/android.hardware.sensors-service（sha 922979a0…2de00）
+PAYLOAD=$PWD/payload-hoststub ./repack.sh <64代 vendor.raw.img> <out.img>
+IMG=<out.img> REMOTE_IMG=/usr/lib/droidloom/images/images/vendor-r94-hoststub.img ./deploy.sh deploy
+```
+
 ## 3. 复跑（主机侧）
 
 ```sh

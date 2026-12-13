@@ -9,11 +9,11 @@
 #   out/sensors-r94/deploy.sh check      # 只跑判据（不重启）
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-IMG="$HERE/vendor-r94-sensors.img"
+IMG="${IMG:-$HERE/vendor-r94-sensors.img}"
 EDITOR="$HERE/edit-cell-json.py"
 HOST=root@192.168.7.1
 SER=10.177.0.2:5555
-REMOTE_IMG=/usr/lib/droidloom/images/images/vendor-r94-sensors.img
+REMOTE_IMG="${REMOTE_IMG:-/usr/lib/droidloom/images/images/vendor-r94-sensors.img}"
 CELL_JSON=/etc/droidloom/cell.json
 LOCK="$HERE/.deploy.lock"
 

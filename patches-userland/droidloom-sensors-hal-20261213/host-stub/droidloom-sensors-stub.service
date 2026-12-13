@@ -1,0 +1,11 @@
+[Unit]
+Description=Droidloom sensors stub (host iio-sensor-proxy + ssccli -> /var/lib/droidloom-sensors/sensors.sock)
+Documentation=file:///usr/local/share/doc/droidloom-sensors-stub/README.md
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/droidloom-sensors-stub.py
+Restart=no
+# 探针期：停掉即等于 T131 的 N1 阴性对照（cell 重启后 HAL 拿不到列表 ⇒ 不注册）
+[Install]
+WantedBy=default.target

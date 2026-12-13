@@ -731,3 +731,4 @@
 | 698 | **#918** root over ssh 读 `gsettings` 拿到的是 root 自己的空 dconf（不是用户的真值） | [918](sessions/918-ssh根用户读gsettings得到root自己的空dconf.md) |
 | 699 | **#919** phosh 的 `org.gnome.Shell.Screenshot` 会在同一会话内**静默失效**（`(false,'')`、无日志），`grim` 正常 | [919](sessions/919-phosh截图D-Bus本会话内静默失效-frames卡死.md) |
 | 700 | **#920** `droidloomctl restart` 在 root / `su` 下是**假重启**（旧实例继续跑）；`cell.json` 曾被清成 0 字节 | [920](sessions/920-droidloomctl-restart在root下是假重启-cell.json曾被清0.md) |
+| 701 | **#921** AIDL HAL 不注册会卡住 system_server 开机；`devInitCheck :-19` 只对应服务缺席 | [921](sessions/921-AIDL-HAL不注册卡住system_server开机-devInitCheck-19只对应服务缺席.md) |
