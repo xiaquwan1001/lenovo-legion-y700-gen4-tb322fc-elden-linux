@@ -37,6 +37,11 @@
 > H49 + H50 落位（cell-net 脚本设备件 sha = 主机件 `e97a7bcc…`、设备上 `--selftest` 107/0；**相机枚举 0→1**：宿主 `org.braun.Camera1` 桩 = Python3+PyGObject/GDBus，`Number of camera devices: 1`，停桩+重启 cell 回 0/起桩回 1 三态齐）=`reports/h49-h50-land-r88-20261212.md`（源件 `patches-userland/droidloom-camera-stub-20261212/`）。
 > H48 口径更新（用户「跟上游最新即可」，原话「7.0」为打字错）：四路现查**最新 = droidloom `v0.1.0-64`**（releases/tags/packages 三路一致，base 仍 49、`#112` 成立；内核面 vk206 = 7.4-rc6 已在上游最新之上）=`reports/h48-upstream-refresh-r88-20261212.md`。
 
+> **📚 2026-12-13 r92（用户三项：设备写授权默认开 / wcn7861 v5 放行 / 下一轮交办 #26）**：
+> ① **T132 设备侧已落位**：截图磁贴已开（`quick-settings` `@as []` → `['screenshot-quick-setting']`）、`slurp 1.6.0really1.5.0-1` + `wf-recorder 0.6.0-1.1` 已装、新件 `elden-screencast`（`packaging/elden-userland/files/usr/local/bin/`）已上机并 `--selftest` OK（实测 h264 3.9 s/118 帧可读 mp4；C3/C5/C10 PASS、C4 SKIP；C1/C2/C6 待真手指）= `reports/t132-device-land-r92-20261213.md`、`TASKS/next/T132.md`。
+> ② **12-15 wcn7861-bt-v5 已放行**（H19 行已记，ledger B17 note 已追加）⇒ 当日只跑三闸 + request/approve。
+> ③ **下一轮主线交办** = phosh-mobile-settings issue **#26**「Allow to mark applications as adaptive」（guido 线）：机制已在（`mobi.phosh.shell.force-adaptive`），缺 UI；立项与判据 = `TASKS/next/T133.md`。
+
 > **📚 第八十九轮（2026-12-12，三句放行后：droidloom 64 升级 / #119 评论 / 传感器立项）指针**（派单 = `.pi/plans/2026-12-12-r89/`）：
 > droidloom #119 评论**已投**（comment `7649240748`，`2026-12-12T09:35:14Z`；回读 strip 后 byte-identical）=`reports/droidloom-119-comment-r89-20261212.md`、台账 `patches-userland/droidloom-camera-stub-20261212/SENT.md`。
 > droidloom 61→**64 已上机成功**（第二次尝试 `APPLY_RC=0`、八判据 8/8、`release=64`、cell ready、相机仍 1 台、宿主件 sha 与 `out/droidloom-64/runtime-bins/` 逐字节相等 ⇒ 0002/0003 生效）；**第一次尝试**因设备在 `apply:install` 中途复位而失败并回滚（回滚缺口已修 + `PITFALLS #913`）：设备在 `apply:install` 中途复位 ⇒ 7 个 `/usr/bin/droidloom*` 留 0 字节（`droidloomctl: Exec format error`），回滚只备 3 件故补不齐 —— 已修脚本（备份/回滚改「按写入面全量」+ 装后非空不变量）与 `PITFALLS #913`；设备已恢复到 61 且五项基线与升级前一致 =`reports/droidloom-64-land-r89-20261212.md`；宿主件备料可用（`out/droidloom-64/runtime-bins/`，0002/0003 已移植，`cargo test` 120 passed）

@@ -35,6 +35,7 @@ dst	kind	sha256	size	mode	repo_src
 /usr/local/bin/elden-ime-toggle	script	900b27b1564b4e7880e72961f2c00e96fe365e06a2391dc4e8f6b3d701909d12	1737	755	files/usr/local/bin/elden-ime-toggle
 /usr/local/bin/elden-keyboard-settings	script	7d14d18ff7624e7a15545c148ff8c4da38eb34f1463b4c15884e0e7efb79961c	12333	755	files/usr/local/bin/elden-keyboard-settings
 /usr/local/bin/elden-pinyin-completer	script	2ea8c2e567e8572a52e64f6cf119d304777758c0bd8f97218abe28b73ff516fe	17272	755	files/usr/local/bin/elden-pinyin-completer
+/usr/local/bin/elden-screencast	script	5ebf65d5a83694d5c68d1acbcc654a8c7e53c2ead8b3a9e477c073efdcae532f	7094	755	files/usr/local/bin/elden-screencast
 /usr/local/bin/elden-swipe-back	script	4702d9691e2faa7f5396829609590e2e7c00068d5f6b700d55c8338c030c9524	1885	755	files/usr/local/bin/elden-swipe-back
 /usr/local/bin/elden-swipe-back-left	script	7729fb070e13d3f3c5da0303511983d52c2eceab21dad20a166d89d5a50b7819	327	755	files/usr/local/bin/elden-swipe-back-left
 /usr/local/bin/elden-swipe-back-right	script	64c9fbbf28e69f3c04e2cee2dc35607951e88dfda0c83a2ab1746ff6091cca18	328	755	files/usr/local/bin/elden-swipe-back-right
@@ -98,6 +99,7 @@ dst	kind	sha256	size	mode	repo_src
 /usr/share/applications/apk-install.desktop	script	9729709db2791adf0f75f7ec2c35402f48fb3a80ba2be98bd1ed0de9d775eadf	405	644	files/usr/share/applications/apk-install.desktop
 /usr/share/applications/apk-manager.desktop	script	15269ea60aa8e4fa1c3f29684d0db5629946b18e4407069cbfa5f847849d1833	348	644	files/usr/share/applications/apk-manager.desktop
 /usr/share/applications/elden-keyboard-settings.desktop	data	db82cfd7b419e166586e929aa97aa4366230f78596e2da0b24d7415d895c4d2c	658	644	files/usr/share/applications/elden-keyboard-settings.desktop
+/usr/share/applications/elden-screencast.desktop	data	641061d2d2fc6e848b97eb8874a64217d1743a61b75a2db153b5e190df3d6298	360	644	files/usr/share/applications/elden-screencast.desktop
 /usr/share/elden-pinyin/META.json	data	0a335765af01671246672ff1809de19f7ea4d4aee42fd5e7d7a3f1b4895569c7	139	644	files/usr/share/elden-pinyin/META.json
 /usr/share/elden-pinyin/aux/a.json	data	958c2ded73bf0e71fd17f5cf84f693c4aa93570359e8b2cdbc81cf4861a6adef	48035	644	files/usr/share/elden-pinyin/aux/a.json
 /usr/share/elden-pinyin/aux/b.json	data	d5b6a6cb86196088862eee947c87c5d7fbf1069342223bb480bcdef020f1959e	208426	644	files/usr/share/elden-pinyin/aux/b.json

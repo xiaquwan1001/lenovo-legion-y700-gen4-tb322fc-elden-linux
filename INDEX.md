@@ -15,7 +15,12 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-13（12:0x CST，**r92 文书订正 + M8 v8 定案**；上一条 = 2026-12-13 11:0x CST 分栏键盘 v2））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-13（12:3x CST，**r92 + T132 设备落位 + #26 交办**；上一条 = 2026-12-13 11:0x CST 分栏键盘 v2））
+> **★ 2026-12-13 12:3x CST（r92 后半：用户三项 —— 设备写授权默认开 / 12-15 wcn7861 v5 放行 / 下一轮交办 #26）**：
+> ① **T132 设备侧落位**：截图磁贴已开（`quick-settings` `@as []` → `['screenshot-quick-setting']`）；`slurp 1.6.0really1.5.0-1` + `wf-recorder 0.6.0-1.1` 已装（forky，0 升级）；新件 `elden-screencast`（start/stop/toggle/status + `--selftest`，默认 `-D -r 30`）已上机，实测 **3.9 s / 118 帧 / h264 1902×3038 可读 mp4**；判据 **C3/C5/C10 PASS**、C4 SKIP、C1/C2/C6 待真手指 = `reports/t132-device-land-r92-20261213.md`。
+> ② **12-15 wcn7861-bt-v5 已放行**（H19 + ledger B17）⇒ 当日三闸后直接 request→approve→send。
+> ③ **下一轮主线** = phosh-mobile-settings **#26**「Allow to mark applications as adaptive」（guido）：机制已在（`mobi.phosh.shell.force-adaptive`，现値 `['firefox-esr.desktop','org.gnome.Todo.desktop']`），缺 UI ⇒ `TASKS/next/T133.md`。
+> 回退：`apt-get remove slurp wf-recorder`；`rm /usr/local/bin/elden-screencast /usr/share/applications/elden-screencast.desktop`；磁贴 = `gsettings reset mobi.phosh.shell.plugins quick-settings`。
 > **★ 2026-12-13 12:0x CST（r92：两行日历数据 + H16 计数订正 + M8 v8 定案 + send-rate 入口名统一；零外发、零上机）**：
 > ① `out/mail-20261209/CALENDAR.tsv` 补 **12-20 aw88461 v2** / **12-21 elden-dts v13** 两行数据 + 逐行 rc（`scripts/send/rate.py --check` 全层 **rc=0**；`send-gate check` 两行也 **rc=0**，receipt `aw88461-v2-20261220-20261213T040718Z` / `elden-dts-v13-20261209-20261213T040721Z`；原始读数 `out/upstream-r92/calendar-rc-20261213.txt`，当日仍须重跑）。
 > ② H16 计数订正 **5→4 封**（`ping-07-coresight` 已 CANCELLED）：`TASKS/HUMAN.md` H16 行 + CALENDAR 两处注 + ledger B25（日期行一律不动）。

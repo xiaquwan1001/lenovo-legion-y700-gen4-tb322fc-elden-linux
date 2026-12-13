@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Screen recording
+Name[zh_CN]=屏幕录制
+Comment=Start / stop a full-screen recording (saved to ~/Videos/Screencasts)
+Comment[zh_CN]=开始/停止全屏录屏（存到 ~/Videos/Screencasts）
+Exec=/usr/local/bin/elden-screencast toggle
+Icon=media-record
+Terminal=false
+Categories=AudioVideo;Recorder;
+StartupNotify=false

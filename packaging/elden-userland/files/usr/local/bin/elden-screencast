@@ -1,0 +1,159 @@
+#!/bin/sh
+# elden-screencast —— 用户态录屏入口（T132 P1；wf-recorder 前端）
+#
+# 为什么是薄前端：录屏能力上游没有现成件（`reports/touch-feature-proposal-r91-20261213.md` §1.4），
+# 本机先用 `wf-recorder` + wlr-screencopy（phoc 已支持，`grim` 同协议）。等上游有
+# `screencast-quick-setting` 形状（phosh `!1966` 同类）再换成插件，本脚本即可退役。
+#
+# 用法：
+#   elden-screencast start [full|area]   # 默认 full
+#   elden-screencast stop
+#   elden-screencast toggle [full|area]  # 在录 ⇒ stop，否则 start
+#   elden-screencast status              # 打印 running/stopped + 当前文件 + pid
+#   elden-screencast --selftest          # 只读自检（依赖件/目录/会话总线），rc=0 才算可跑
+#   elden-screencast --help
+#
+# 约定（按全仓口径）：
+#   · POSIX sh；失败必须 exit≠0 且往 stderr 打原因（不学 PITFALLS #892 那种假绿）
+#   · 状态文件 = ${XDG_RUNTIME_DIR}/elden-screencast.pid / .state（记录输出文件）
+#   · 输出目录 = ~/Videos/Screencasts（可被 ELDEN_SCREENCAST_DIR 覆盖）
+#   · 区域模式 = slurp 选框（不在场就明确报错，不静默回落到全屏）
+#   · 默认帧参数 = `-D -r 30`（理由：wf-recorder 默认按 damage 只收「有变化」的帧 ⇒ 静止画面录 3 s
+#     出来只有 1.18 s / 2 帧，回放看上去像坏文件；实测 2026-12-13 本机 `-D -r 30` 录 5.9 s = 177 帧 /
+#     354 KB / 476 kb/s，时长与挂钟一致。可用 ELDEN_SCREENCAST_FPS / ELDEN_SCREENCAST_ARGS 覆盖）
+#   · 通知走 org.freedesktop.Notifications（phosh 提供）；通知失败不影响录制（只 warn）
+#     expire_timeout 用 5000 而不是 -1：gdbus 会把 "-1" 当选项解析（实测 rc=1、打用法屏）。
+set -u
+
+PROG=$(basename "$0")
+RUNTIME=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+PIDFILE="$RUNTIME/elden-screencast.pid"
+STATEFILE="$RUNTIME/elden-screencast.state"
+OUTDIR=${ELDEN_SCREENCAST_DIR:-$HOME/Videos/Screencasts}
+LOG=${ELDEN_SCREENCAST_LOG:-$RUNTIME/elden-screencast.log}
+
+die() { printf '%s: %s\n' "$PROG" "$*" >&2; exit 1; }
+warn() { printf '%s: warn: %s\n' "$PROG" "$*" >&2; }
+
+notify() { # $1=summary $2=body
+	command -v gdbus >/dev/null 2>&1 || return 0
+	timeout -k 2 5 gdbus call --session \
+		--dest org.freedesktop.Notifications \
+		--object-path /org/freedesktop/Notifications \
+		--method org.freedesktop.Notifications.Notify \
+		"elden-screencast" 0 "" "$1" "$2" '[]' '{}' 5000 >/dev/null 2>&1 \
+		|| warn "通知发送失败（不影响录制）"
+}
+
+running_pid() {
+	[ -f "$PIDFILE" ] || return 1
+	pid=$(sed -n '1p' "$PIDFILE" 2>/dev/null)
+	[ -n "${pid:-}" ] || return 1
+	kill -0 "$pid" 2>/dev/null || return 1
+	# 防 pid 复用：名字必须是 wf-recorder（设备侧口径 = ps -eo comm，不用 pgrep）
+	comm=$(ps -o comm= -p "$pid" 2>/dev/null)
+	[ "$comm" = "wf-recorder" ] || return 1
+	printf '%s\n' "$pid"
+}
+
+new_out() {
+	mkdir -p "$OUTDIR" || die "建不出输出目录：$OUTDIR"
+	printf '%s/elden-%s.mp4\n' "$OUTDIR" "$(date +%Y%m%d-%H%M%S)"
+}
+
+do_start() {
+	mode=${1:-full}
+	case "$mode" in full|area) ;; *) die "start 的形态只能是 full|area（收到 '$mode'）";; esac
+	if pid=$(running_pid); then die "已在录（pid=$pid，文件=$(sed -n '1p' "$STATEFILE" 2>/dev/null)）；先 stop"; fi
+	command -v wf-recorder >/dev/null 2>&1 || die "缺 wf-recorder（apt-get install -y --no-install-recommends wf-recorder）"
+	[ -n "${WAYLAND_DISPLAY:-}" ] || die "没有 WAYLAND_DISPLAY（必须在 phosh 会话里跑）"
+
+	out=$(new_out)
+	# 默认恒定帧率录（见头注：damage 模式会把静屏录成秒级短片，回放像坏文件）
+	fps=${ELDEN_SCREENCAST_FPS:-30}
+	set -- -D -r "$fps"
+	[ -n "${ELDEN_SCREENCAST_ARGS:-}" ] && set -- $ELDEN_SCREENCAST_ARGS
+	if [ "$mode" = area ]; then
+		command -v slurp >/dev/null 2>&1 || die "区域模式需要 slurp（apt-get install -y --no-install-recommends slurp）"
+		geo=$(timeout -k 2 60 slurp 2>>"$LOG") || die "slurp 选框取消/失败（rc=$?）——不回落全屏"
+		[ -n "$geo" ] || die "slurp 返回空选框 ——不回落全屏"
+		set -- "$@" -g "$geo" -f "$out"
+	else
+		set -- "$@" -f "$out"
+	fi
+
+	wf-recorder "$@" >>"$LOG" 2>&1 &
+	pid=$!
+	sleep 1
+	if ! kill -0 "$pid" 2>/dev/null; then
+		die "wf-recorder 起不来（日志尾：$(tail -n 3 "$LOG" 2>/dev/null | tr '\n' ' '))"
+	fi
+	printf '%s\n' "$pid" >"$PIDFILE"
+	printf '%s\n' "$out" >"$STATEFILE"
+	printf 'started %s pid=%s file=%s\n' "$mode" "$pid" "$out"
+	notify "开始录屏（$mode）" "$out"
+}
+
+do_stop() {
+	if ! pid=$(running_pid); then
+		rm -f "$PIDFILE"
+		die "没在录（无存活 pid）"
+	fi
+	out=$(sed -n '1p' "$STATEFILE" 2>/dev/null)
+	kill -INT "$pid" 2>/dev/null || die "发 SIGINT 失败（pid=$pid）"
+	# 停等判据用 `ps -o stat=`（Z=僵尸也算已退），不能只看 kill -0：
+	# 本脚本是后台子进程的父体，它退出后会先变僵尸而 kill -0 仍为真（2026-12-13 实测白等 5 s）。
+	i=0
+	while :; do
+		st=$(ps -o stat= -p "$pid" 2>/dev/null) || break
+		case "$st" in ''|Z*) break ;; esac
+		i=$((i + 1))
+		if [ "$i" -ge 50 ]; then
+			warn "wf-recorder 5 s 内没退，改发 TERM"
+			kill -TERM "$pid" 2>/dev/null
+			sleep 1
+			break
+		fi
+		sleep 0.1 2>/dev/null || sleep 1
+	done
+	wait "$pid" 2>/dev/null || true
+	rm -f "$PIDFILE"
+	[ -n "${out:-}" ] && [ -s "$out" ] || die "录出来的文件不存在或为空：${out:-（无记录）}（日志：$LOG）"
+	printf 'stopped file=%s size=%s\n' "$out" "$(wc -c <"$out" | tr -d ' ')"
+	notify "录屏已保存" "$out"
+}
+
+do_status() {
+	if pid=$(running_pid); then
+		printf 'running pid=%s file=%s\n' "$pid" "$(sed -n '1p' "$STATEFILE" 2>/dev/null)"
+	else
+		printf 'stopped\n'
+		return 1
+	fi
+}
+
+selftest() {
+	bad=0
+	for c in wf-recorder slurp gdbus ffprobe; do
+		if command -v "$c" >/dev/null 2>&1; then printf 'ok   %s = %s\n' "$c" "$(command -v "$c")"
+		else printf 'FAIL 缺 %s\n' "$c"; bad=1; fi
+	done
+	if [ -n "${WAYLAND_DISPLAY:-}${XDG_RUNTIME_DIR:-}" ]; then printf 'ok   会话环境 WAYLAND_DISPLAY=%s\n' "${WAYLAND_DISPLAY:-（未设，交互时必需）}"
+	else printf 'FAIL 既无 WAYLAND_DISPLAY 也无 XDG_RUNTIME_DIR\n'; bad=1; fi
+	mkdir -p "$OUTDIR" 2>/dev/null && printf 'ok   输出目录可建 %s\n' "$OUTDIR" || { printf 'FAIL 建不出 %s\n' "$OUTDIR"; bad=1; }
+	# 判据非空性：状态文件残留但进程不在 ⇒ 必须报成 stopped（防"假 running"）
+	if pid=$(running_pid); then printf 'info 当前在录 pid=%s\n' "$pid"
+	elif [ -f "$PIDFILE" ]; then printf 'ok   残留 pid 文件被正确判为 stopped\n'; fi
+	[ "$bad" -eq 0 ] && printf 'SELFTEST OK\n' || printf 'SELFTEST FAIL\n'
+	return "$bad"
+}
+
+case "${1:-}" in
+	start) shift; do_start "${1:-full}" ;;
+	stop) do_stop ;;
+	toggle) shift; if running_pid >/dev/null; then do_stop; else do_start "${1:-full}"; fi ;;
+	status) do_status ;;
+	--selftest) selftest ;;
+	--help|-h) sed -n '2,30p' "$0" | sed 's/^# \{0,1\}//' ;;
+	*) printf '用法：%s {start [full|area]|stop|toggle [full|area]|status|--selftest|--help}\n' "$PROG" >&2; exit 2 ;;
+esac
