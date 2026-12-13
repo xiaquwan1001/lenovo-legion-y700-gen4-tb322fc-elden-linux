@@ -43,7 +43,8 @@ l2() {
 l3() {
   say "L3-a 传感器列表"
   cell 'dumpsys sensorservice | grep -A12 "Sensor List:"' 2>&1 | head -16
-  say "L3-c 事件计数（两次取样，间隔 6 s）"
+  # 无客户端时 framework 会关闭数据流（实测 21:31 `activate 1=0`）⇒ 无客户端时"事件不涨"不是红；F2 需先 activate
+  say "L3-c 事件计数（两次取样，间隔 6 s；无 active client 时不涨属正常）"
   n1=$(cell 'dumpsys sensorservice | grep -c "Recent Sensor events"' 2>/dev/null | tr -dc '0-9')
   sleep 6
   n2=$(cell 'dumpsys sensorservice | grep -c "Recent Sensor events"' 2>/dev/null | tr -dc '0-9')
@@ -52,9 +53,27 @@ l3() {
   cell 'dumpsys sensorservice | grep -A4 "Recent Sensor events" | tail -10' 2>&1 | tail -12
 }
 kmsg() { say "HAL/kmsg 相关尾部"; dev "timeout -k 5 60 adb -s $SER shell 'dmesg | tail -120 | grep -i -E \"sensor|avc\"'" 2>&1 | tail -25; }
+# L0 一致性（r95）：声明面条数 == HAL 列表台数 —— 参考实现版（10 台 vs 3 条）就是本条的反例
+l0() {
+  say "L0 一致性：声明面条数 == HAL 列表台数"
+  nf=$(cell 'pm list features | grep -c "android.hardware.sensor"' 2>/dev/null | tr -dc '0-9')
+  ns=$(cell 'dumpsys sensorservice | grep -o "Total [0-9]* h/w sensors"' 2>/dev/null | tr -dc '0-9' | head -1)
+  echo "features=$nf  hw_sensors=${ns:-0}"
+  if [ -z "$nf" ] || [ "$nf" != "${ns:-0}" ]; then
+    echo "L0 FAIL：声明面与 HAL 列表不一致（HAL 多暴露的类型会被 app 当已支持）"; L0_RC=1
+  else
+    echo "L0 PASS: $nf == ${ns:-0}"; L0_RC=0
+  fi
+}
+# 投影在位性（r95）：缺了 HAL 列表为空（第一次部署的真因）
+proj_check() {
+  say "投影在位性（/var/lib/droidloom-sensors -> /droidloom/sensors）"
+  timeout -k 5 60 scp -q "$HERE/enable-sensors-projection.py" "$HOST:/tmp/" 2>/dev/null
+  dev "python3 /tmp/enable-sensors-projection.py $CELL_JSON --check" 2>&1 | tail -2
+}
 
 case "${1:-deploy}" in
-check) lock; l1; l2; l3 ;;
+check) lock; proj_check; l0; l1; l2; l3 ;;
 deploy)
   lock
   say "0 前置：镜像与设备现态"
@@ -76,6 +95,9 @@ deploy)
   timeout -k 5 60 scp -q "$EDITOR" "$HOST:/tmp/edit-cell-json.py"
   dev "cp -a $CELL_JSON $CELL_JSON.r94-bak.\$(date +%Y%m%dT%H%M%S) && ls -1t $CELL_JSON.r94-bak.* | head -1"
   dev "python3 /tmp/edit-cell-json.py $CELL_JSON $REMOTE_IMG"
+  say "2b 目录投影（幂等；r95 坑：缺投影 ⇒ 列表为空）"
+  timeout -k 5 60 scp -q "$HERE/enable-sensors-projection.py" "$HOST:/tmp/" || { echo "FATAL: scp 投影脚本失败" >&2; exit 2; }
+  dev "python3 /tmp/enable-sensors-projection.py $CELL_JSON" 2>&1 | tail -2
   say "3 重启 cell（systemctl --user restart droidloom.service）"
   restart_cell
   CELL_SHA_AFTER=$(dev "sha256sum $CELL_JSON | cut -d' ' -f1" 2>/dev/null | tr -d '\r')
@@ -86,7 +108,7 @@ deploy)
   sleep 5
   say "5 adb 侧身份"
   dev "timeout -k 5 120 adb -s $SER shell id" 2>&1 | tail -2
-  l1; l2; l3; kmsg
+  l0; l1; l2; l3; kmsg
   ;;
 rollback)
   lock
