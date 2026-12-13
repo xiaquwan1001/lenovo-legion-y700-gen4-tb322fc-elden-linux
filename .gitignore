@@ -307,3 +307,5 @@ reports/artifacts/**/cache/
 # 2026-12-12 会话轨迹 7 天前归档（scripts/sessions-archive-old.sh；179 MB tar.zst 不入库，
 # 逐件账 mess MANIFEST-*.tsv 与 ARCHIVES.tsv 入库可查）
 /archive/pi-sessions/*.tar.zst
+# r95：deploy.sh 的设备锁（运行时产物，不入库）
+patches-userland/*/.deploy.lock

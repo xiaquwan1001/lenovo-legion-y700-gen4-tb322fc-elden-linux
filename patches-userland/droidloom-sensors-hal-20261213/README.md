@@ -90,8 +90,9 @@ BASE=$HOME/elden-cache/…/vendor.raw.img ./repack.sh   # ⇒ vendor-r94-sensors
 |---|---|---|
 | 声明面收窄（T131 §5 第 2 条） | **已出件**，未上机 | `payload/app-compatibility.xml` + `narrow-decl.sh` ⇒ `out/sensors-r95/vendor-r95-sensors-narrow.img`（sha `30e25dda…`）；树 diff 恰好 1 改（`/etc/permissions/android.hardware.droidloom_app_compatibility.xml` 3030→2997 B） |
 | 桩持久化（T131 §5 第 1 条） | **未做** | 现口径 = 手工目录 `/var/lib/droidloom-sensors/` 投影；持久化 = 接进 droidloom `devices` 端点或稳定投影目录（要改 `~/src/droidloom` Rust 侧 + 重编） |
-| 上机验收（`pm list features \| grep sensor` 3 条 + 传感器列表 3 台） | **未做** | 需 cell 窗口（换 `cell.json` 的 `vendor_image` + `systemctl --user restart droidloom.service`，`PITFALLS #920`），回滚 = 改回 `vendor.raw.img` + 同一重启 |
-| 设备清理 | 未做 | `/var/lib/droidloom-sensors/`（hello.txt + 残留 `sensors.sock`） |
+| 上机验收（`pm list features \| grep sensor` 3 条 + 传感器列表 3 台） | **已做（r95，21:04–21:13）** | 部署 = 本目录 `deploy.sh deploy`（`IMG`/`REMOTE_IMG` 指到 `vendor-r95-sensors-narrow.img`）+ `enable-sensors-projection.py`；终态 = `pm list features \| grep sensor` = **3**、`Total 3 h/w sensors, 3 running`。回滚 = `deploy.sh rollback`（恢复 `cell.json.r94-baseline` + 真重启，`PITFALLS #920`） |
+| 桩持久化 | **已做（r95）** | `host-stub/droidloom-sensors-stub.service` 改成 system unit（`StateDirectory=droidloom-sensors`、`StateDirectoryMode=0775`、`Restart=on-failure`、`enabled`）；旧 user 版留 `.service.user-unit`。**坑 = `PITFALLS #924`**（0770 会让 cell 内 `system` 进不去目录） |
+| 设备清理 | 未做 | `/var/lib/droidloom-sensors/hello.txt`（r94 残留；`sensors.sock` 是桩的，保留） |
 
 ## 5. 下一步（未做，诚实边界）
 

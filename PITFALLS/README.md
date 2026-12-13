@@ -734,3 +734,4 @@
 | 701 | **#921** AIDL HAL 不注册会卡住 system_server 开机；`devInitCheck :-19` 只对应服务缺席 | [921](sessions/921-AIDL-HAL不注册卡住system_server开机-devInitCheck-19只对应服务缺席.md) |
 | 702 | **#922** greetd 反复失败重启后音频 codec 的 pm_runtime 会坏（`-110/-61`），ADSP 侧不能停（#576）⇒ 只能整机重启 | [922](sessions/922-greetd反复失败重启后音频codec的pm_runtime坏掉-ADSP不能停只能整机重启.md) |
 | 703 | **#923** 自编 phoc 上机前必须 `patchelf --set-rpath '$ORIGIN:/opt/elden-phoc-059'`；漏掉会静默加载**发行版** libwlroots（`RUNPATH` 是构建树相对路径，装到 `/usr/bin` 后失效） | [923](sessions/923-自编phoc必须patchelf-rpath-否则装到usr-bin后加载发行版wlroots.md) |
+| 704 | **#924** droidloom 的目录投影：宿主 uid 1001 在 cell 里映射成 `radio`（1001）⇒ 目录 0770 时 cell 内 HAL（`system`=1000）`Permission denied` | [924](sessions/924-目录投影宿主uid1001在cell里是radio-0770让system进不去.md) |

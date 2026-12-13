@@ -1,11 +1,24 @@
 [Unit]
 Description=Droidloom sensors stub (host iio-sensor-proxy + ssccli -> /var/lib/droidloom-sensors/sensors.sock)
 Documentation=file:///usr/local/share/doc/droidloom-sensors-stub/README.md
+# iio-sensor-proxy 提供 LightLevel / ProximityNear（系统总线属性）；它由 D-Bus 激活，故用 Wants 不用 Requires
+Wants=iio-sensor-proxy.service
+After=iio-sensor-proxy.service
 
 [Service]
 Type=simple
+# 2026-12-13 r95：从 user unit 改成 **system unit**，理由是持久化
+#   ① StateDirectory 由 systemd 建 /var/lib/droidloom-sensors（不再手工 mkdir + chmod 777）；
+#      模式必须 0775：cell 内 HAL 以 `system`(=uid 1000) 跑，0770 会让它 Permission denied
+#      （host uid 1001 在 cell 里映射成 radio=1001，system 既非属主也不在组里）
+#   ② 开机即起，不依赖「用户登录 + XDG_RUNTIME_DIR」（桩只用系统总线，不需要会话总线）
+#   ③ Restart=on-failure：桩崩了会被拉回来，不用人记着手动 start
+User=xuqianhui1001
+StateDirectory=droidloom-sensors
+StateDirectoryMode=0775
 ExecStart=/usr/local/bin/droidloom-sensors-stub.py
-Restart=no
-# 探针期：停掉即等于 T131 的 N1 阴性对照（cell 重启后 HAL 拿不到列表 ⇒ 不注册）
+Restart=on-failure
+RestartSec=3
+
 [Install]
-WantedBy=default.target
+WantedBy=graphical.target
