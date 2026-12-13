@@ -160,6 +160,16 @@ RESIDUE_WHITELIST = [
     {'kind': 'exact', 'pattern': '/usr/local/share/locale/zh_CN/LC_MESSAGES/phosh-osk-stevia.mo',
      'reason': '包内无 zh_CN 翻译（phosh-osk-stevia-common 只有 22 个语言）；删前必须先有上游/Debian 的 zh_CN',
      'expires': '2027-03-31'},
+    # 2026-12-13 r92（PITFALLS #914）：交叉编出来的 phosh 二进制把插件目录定为
+    # /usr/local/lib/aarch64-linux-gnu/phosh/plugins，而 deb 把插件装到 /usr/lib/phosh/plugins
+    # ⇒ 插件型快捷设置（截图/深色/热点…）全静默不生效。这里是一个 **指向包内真件的 symlink**，
+    # 不是自编覆盖层；正解 = 重编 phosh 让 prefix 与安装目录一致（T132 后续），之后删这两条。
+    {'kind': 'exact', 'pattern': '/usr/local/lib/aarch64-linux-gnu/phosh',
+     'reason': '仅为容纳 PITFALLS #914 的两级目录（内层是包内 plugins 的 symlink，无自编件）',
+     'expires': '2027-03-31'},
+    {'kind': 'exact', 'pattern': '/usr/local/lib/aarch64-linux-gnu/phosh/plugins',
+     'reason': '指向 /usr/lib/phosh/plugins 的 symlink：修 phosh 构建 prefix 不一致（PITFALLS #914）；不是自编件',
+     'expires': '2027-03-31'},
 ]
 WL_MIN_SEGMENTS = 4        # 路径段数下限 = 「具体路径」的机器化判据
 
