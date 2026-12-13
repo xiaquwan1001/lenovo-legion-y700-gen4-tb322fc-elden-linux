@@ -15,7 +15,8 @@
 > ① **H33/H34 真手指通过**（用户「h33 h34 通过」）、**T132 的 C1 通过**（「截屏的插件磁贴也通过」⇒ 全屏 PNG 1904×3042 @ 20:31:43 +
 > 区域尺寸 1219×1516 @ 20:32:14；**落盘目录真源 = `~/.config/user-dirs.dirs` 的 `XDG_PICTURES_DIR="$HOME/图片"`**，不是 `~/Pictures/Screenshots/`）= `TASKS/HUMAN.md` §D、`TASKS/next/T132.md` §0b。
 > ② **phoc 三指手势已 rebase 到在役基座**（`28370f6` + t125，`cursor.c` 与在役件逐字节相等）并出 aarch64 release 件
-> `out/phoc-touch-swipe/r95/phoc-r95b-gesture`（842 664 B、sha `591b8d1b…`、RUNPATH `$ORIGIN:/opt/elden-phoc-059`）＝ 待设备窗安装。
+> `out/phoc-touch-swipe/r95/phoc-r95b-gesture`（842 664 B、sha `591b8d1b…`、RUNPATH `$ORIGIN:/opt/elden-phoc-059`）⇒ **20:48–20:49 已上机**：
+> 一次 `stop/start greetd` 后会话起来（1×phoc + 1×phosh、`Enabling shell mode`、dmesg 零 `recover_worker`、音频两条门仍绿）⇒ 只剩真手指 **H53（C7/C8）**。
 > ③ **★新坑 PITFALLS #923**：r94 上机件的 RUNPATH 是构建树路径 ⇒ 实际加载的是**发行版** libwlroots（不是 `/opt/elden-phoc-059` 那份）
 > ⇒ r94 「补丁触发 DPU 恢复」降级为**未证实**；本轮件已 patchelf 对齐变量。
 > ④ **音频仍红**：`scripts/check-doctor.sh` `FAIL=2`（audio-speaker/audio-mic），根因 = `PITFALLS #922`（greetd 反复失败重启把 codec pm_runtime 弄坏）

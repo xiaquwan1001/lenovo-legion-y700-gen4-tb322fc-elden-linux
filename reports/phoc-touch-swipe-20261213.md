@@ -316,3 +316,17 @@ diff -q src/cursor.c ~/elden-cache/wt/phoc-pointer-drag-r77/src/cursor.c   # 空
 | 回滚基座 | `/root/phoc-current-r94`（= 在役 `acfd3d9e…`）、`/root/phoc-dist-orig-r94`（发行版 `0f2b6bd8…`） |
 | 上机窗口（**未执行**） | ① 先整机重启修音频（`PITFALLS #922`；当前 `check-doctor` `FAIL=2` = audio-speaker/audio-mic）② `scp` 件 + `scp scripts/phoc-install.sh`（设备上的 `/root/phoc-install.sh` 是旧拷贝，divert 判据会误报缺失）③ `--install` ④ `systemctl stop greetd` → 等 8–10 s（`loginctl list-sessions` 无 1001 会话）→ `start`（**一次**，别让 systemd restart 循环撞 DPU/音频）⑤ 验会话 + `--check` 的 `rpath:` 与 `PhocGestureTouchSwipe` 两行 |
 | 判据（需真手指） | C7 三指下滑出图且页面不滚动；C8 单/双指下滑零变化、单指侧滑仍只关窗（D13 零回归） |
+
+### 5.7 上机结果（2026-12-13 20:48–20:49 设备窗）：**会话起来了，零 DPU 恢复**
+
+- 前置：用户 20:35 已整机重启 ⇒ 音频两条门转绿（`wpctl` Sinks = `内置音频 Speaker playback`、Sources = `Internal analog microphone (WCD939x AMIC1)`；`check-doctor` rc=0）。
+- 部署：`scp` 件 + **`scp scripts/phoc-install.sh`**（设备上旧的 `/root/phoc-install.sh` 会把 divert 误报缺失）⇒ `--install` ⇒ `/usr/bin/phoc` = **`591b8d1b…`**（842 664 B），
+  `ldd` = `libwlroots-0.20.so => /opt/elden-phoc-059/libwlroots-0.20.so`（**RUNPATH 生效**），`grep -ac PhocGestureTouchSwipe` = 2，`dpkg -V phoc` 空。
+- 会话窗（**一次**）：`systemctl stop greetd` → 等 20 s（`1001 seat0` 会话消失；`1001 manager` 会话是 user manager、不算）→ `start`。
+- 读数：`greetd` active；**`pgrep -c -x phoc` = 1、`pgrep -c -x phosh` = 1**；`journalctl` 有 `phoc[26595]: Enabling shell mode`（20:49:16）；
+  **dmesg 零 `recover_worker`/`offending task: phoc`**；音频仍绿（重启 greetd 没再弄坏 codec）。
+- `[backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy` 确实刷了一批（341 条），但**旧在役件会话里也有 299 条**（20:34–20:44）
+  ⇒ 存量启动瞬态，不是本件引入；最后一条止于 20:49:19（会话起完后不再刷）。
+- ⇒ **r94 的 DPU 崩溃无法再归因给手势补丁**；剩下的变量 = wlroots 来源（#923）+ 基座（28370f6 vs 0edc953）。
+- **仍待真手指**：C7（三指从顶部下滑出图且页面不滚动）、C8（单/双指下滑零变化、单指侧滑仍只关窗）。
+  回滚命令：`install -m0755 /root/phoc-current-r94 /usr/bin/phoc` + `systemctl stop greetd` → 等 → `start greetd`。
