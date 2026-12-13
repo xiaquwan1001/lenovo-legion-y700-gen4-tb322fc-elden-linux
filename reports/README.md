@@ -4,15 +4,15 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1512
+- 报告总数：1519
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
-| `droidloom` | 75 | `droidloom-119-comment-r89-20261212.md` |
-| `upstream` | 57 | `upstream-replacement-inventory-20261211.md` |
+| `droidloom` | 76 | `droidloom-vendor-repack-r91-20261213.md` |
+| `upstream` | 58 | `upstream-r91-20261213.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
 | `atl` | 31 | `atl-gap-r86-20261212.md` |
@@ -29,13 +29,13 @@
 | `phoc` | 19 | `phoc-extkbd-isolation-r77-20261211.md` |
 | `bot` | 16 | `bot-review-triage-r85-20261212.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
+| `stevia` | 15 | `stevia-split-kbd-20261213.md` |
 | `aw88461` | 14 | `aw88461-h45-exec-r84-20261212.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
-| `stevia` | 14 | `stevia-split-kbd-20261213.md` |
 | `m3` | 13 | `m3-dts-merged-check-r79-20261211.md` |
 | `osk` | 13 | `osk-code-logic-r73-20261210.md` |
 | `repo` | 13 | `repo-hygiene-r70-20261209.md` |
-| `round` | 12 | `round-75-summary-20261211.md` |
+| `round` | 13 | `round-91-summary-20261213.md` |
 | `comm` | 11 | `comm-lane-r67-20261209.md` |
 | `send` | 11 | `send-gate-audit-20261212.md` |
 | `sensors` | 11 | `sensors-attach-flap-pdleak-20261129.md` |
@@ -82,6 +82,7 @@
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
 | `elden` | 4 | `elden-dts-v13-prep-r67-20261209.md` |
 | `g1` | 4 | `g1-38-osk-autoshow-relay-20261206.md` |
+| `g3` | 4 | `g3-x86-rebuild-r91-20261213.md` |
 | `g7` | 4 | `g7-flip-ondevice-20261123.md` |
 | `gesture` | 4 | `gesture-apk-flows-20261201.md` |
 | `gitlab` | 4 | `gitlab-d-round-final-20261203.md` |
@@ -113,7 +114,6 @@
 | `external` | 3 | `external-scan-20261112.md` |
 | `firmware` | 3 | `firmware-blob-reimplementation-feasibility-20261201.md` |
 | `forky` | 3 | `forky-abi20-abi21-rebuild-20261203.md` |
-| `g3` | 3 | `g3-claim-audit-20261129.md` |
 | `gmobile` | 3 | `gmobile-075-elden-deploy-20261129.md` |
 | `grub` | 3 | `grub-rehash-20261115.md` |
 | `hexagonrpcd` | 3 | `hexagonrpcd-heap-oob-20261127.md` |
@@ -192,6 +192,7 @@
 | `t69` | 2 | `t69-a830-drafts-20261208.md` |
 | `t81` | 2 | `t81-deploy-put-20261130.md` |
 | `t85` | 2 | `t85-xdg-nav-prototype-20261201.md` |
+| `touch` | 2 | `touch-feature-proposal-r91-20261213.md` |
 | `v4l2` | 2 | `v4l2-compliance-overlap-20261128.md` |
 | `v4l2loopback` | 2 | `v4l2loopback-73-upgrade-20261112.md` |
 | `vk127` | 2 | `vk127-sampling-20261017.md` |
@@ -339,6 +340,7 @@
 | `replay` | 1 | `replay-2026-10-17-m1-73-vk127.md` |
 | `reports` | 1 | `reports-index-backfill-20261127.md` |
 | `resource` | 1 | `resource-revue-20261119.md` |
+| `review` | 1 | `review-r91-20261213.md` |
 | `reviewer` | 1 | `reviewer-style-matrix-r71-20261209.md` |
 | `rime` | 1 | `rime-completer-userdir-20261124.md` |
 | `round4` | 1 | `round4-verification-20261203.md` |
@@ -377,7 +379,6 @@
 | `thermal` | 1 | `thermal-baseline-20261125.md` |
 | `tidy` | 1 | `tidy-audit-20261110.md` |
 | `tooling` | 1 | `tooling-hang-investigation-20261109.md` |
-| `touch` | 1 | `touch-input-infrastructure-survey-20261201.md` |
 | `triage` | 1 | `triage-20261202.md` |
 | `trim` | 1 | `trim-20261205.md` |
 | `trim2` | 1 | `trim2-20261205.md` |
@@ -490,8 +491,9 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
-## `droidloom`（75）
+## `droidloom`（76）
 
+- `droidloom-vendor-repack-r91-20261213.md` — droidloom `vendor.raw.img` 离线重打包演练（r91，2026-12-13，**零设备写**）
 - `droidloom-119-comment-r89-20261212.md` — droidloom #119 评论投递（r89, 2026-12-12）
 - `droidloom-64-land-r89-20261212.md` — droidloom 61→64 升级第一次尝试 —— 设备在 `apply:install` 中途复位，已回滚到 61 并修掉回滚缺口（r89 lane D，2026-12-12）
 - `droidloom-64-prep-20261212.md` — droidloom v0.1.0-64 评审与升级件备料 · 第八十六轮 lane D（2026-12-12，主机侧 / 零设备写 / 零外发）
@@ -568,8 +570,9 @@
 - `droidloom-build-device-plan-20261030.md` — droidloom 真实构建 + 上机计划（2026-10-31）
 - `droidloom-feasibility-plan-20261030.md` — droidloom 可行性规划（2026-10-30）
 
-## `upstream`（57）
+## `upstream`（58）
 
+- `upstream-r91-20261213.md` — 上游 M 线 2026-12-13 当日备料与日历对账（r91）
 - `upstream-replacement-inventory-20261211.md` — 非上游改动 → 上游替代清单（2026-12-11，只读盘点）
 - `upstream-divergence-plan-20261210.md` — 分叉度量与基线对齐方案（内核 7.3.6 → 上游）
 - `upstream-batch-20261209-20261205.md` — 上游 12-09 批次备料（第十九轮 lane d，2026-12-05，只读）
@@ -1054,6 +1057,24 @@
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
 
+## `stevia`（15）
+
+- `stevia-split-kbd-20261213.md` — 横屏分栏软键盘（split 几何）落地 + 上机验收 — 2026-12-13
+- `stevia-split-kbd-v3-20261213.md` — 分栏键盘 v3：空格文字标签 + 按键可读性 + 竖屏分栏错落（2026-12-13，上机）
+- `stevia-344-verdict-20261212.md` — stevia `!344` closed 理由取证 + data 7 件转 deb 的可否判定（lane G4-b）
+- `stevia-candidate-only-r72-20261210.md` — T118(4b)「隐藏 OSK 键盘区、只保留候选栏」· 第七十二轮 lane I（重派）· 2026-12-10
+- `stevia-t116-t117-r72-20261210.md` — T117（中文候选上屏自带空格）+ T116（word 补全开关对 pipe 无效）· 第七十二轮 lane E · 2026-12-10
+- `stevia-draft-r65-20261208.md` — stevia 两件起草（第六十五轮 lane c）—— #57 评论稿 + layout/0006 投前自检
+- `stevia-059-rebase-build-20261203.md` — stevia 0.59 + 10 枚 rebase 补丁 交叉编（T93「编译」半，2026-12-03）
+- `stevia-059-rebase-device-20261203.md` — stevia 0.59 + rebase 补丁集 上机（T93 后半，2026-12-03）
+- `stevia-127-cleanup-mr-20261203.md` — stevia `#127` cleanup MR — 备料（2026-12-03，备料轮**未外发**）
+- `stevia-059-rebase-prep-20261202.md` — stevia 0.59 本机补丁集 rebase + 设备侧待测准备（2026-12-02，lane G）
+- `stevia-backspace-fix-20261202.md` — stevia OSK「退格键完全没反应」回归：定位、修法、落盘与上机（2026-12-02 16:2x CST）
+- `stevia-127-trace-20261201.md` — stevia#127 最小复现 + Wayland 消息取证（2026-12-01）
+- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
+- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
+- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
+
 ## `aw88461`（14）
 
 - `aw88461-h45-exec-r84-20261212.md` — aw88461 H45 执行 —— 回信已发 + 12-13 日位撤销并入 v2（2026-12-12 08:1x–09:0x CST）
@@ -1087,23 +1108,6 @@
 - `ime-phosh-fcitx5-invest-20261110.md` — 主机侧调研：Phosh(phoc) × fcitx5 × OSK 共存可行性（2026-11-10）
 - `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
 - `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
-
-## `stevia`（14）
-
-- `stevia-split-kbd-20261213.md` — 横屏分栏软键盘（split 几何）落地 + 上机验收 — 2026-12-13
-- `stevia-344-verdict-20261212.md` — stevia `!344` closed 理由取证 + data 7 件转 deb 的可否判定（lane G4-b）
-- `stevia-candidate-only-r72-20261210.md` — T118(4b)「隐藏 OSK 键盘区、只保留候选栏」· 第七十二轮 lane I（重派）· 2026-12-10
-- `stevia-t116-t117-r72-20261210.md` — T117（中文候选上屏自带空格）+ T116（word 补全开关对 pipe 无效）· 第七十二轮 lane E · 2026-12-10
-- `stevia-draft-r65-20261208.md` — stevia 两件起草（第六十五轮 lane c）—— #57 评论稿 + layout/0006 投前自检
-- `stevia-059-rebase-build-20261203.md` — stevia 0.59 + 10 枚 rebase 补丁 交叉编（T93「编译」半，2026-12-03）
-- `stevia-059-rebase-device-20261203.md` — stevia 0.59 + rebase 补丁集 上机（T93 后半，2026-12-03）
-- `stevia-127-cleanup-mr-20261203.md` — stevia `#127` cleanup MR — 备料（2026-12-03，备料轮**未外发**）
-- `stevia-059-rebase-prep-20261202.md` — stevia 0.59 本机补丁集 rebase + 设备侧待测准备（2026-12-02，lane G）
-- `stevia-backspace-fix-20261202.md` — stevia OSK「退格键完全没反应」回归：定位、修法、落盘与上机（2026-12-02 16:2x CST）
-- `stevia-127-trace-20261201.md` — stevia#127 最小复现 + Wayland 消息取证（2026-12-01）
-- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
-- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
-- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
 
 ## `m3`（13）
 
@@ -1153,8 +1157,9 @@
 - `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
 - `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
 
-## `round`（12）
+## `round`（13）
 
+- `round-91-summary-20261213.md` — 第九十一轮一页读数（2026-12-13，分栏键盘 v3 + 四方向推进 + 独立复核）
 - `round-75-summary-20261211.md` — 第七十五轮（2026-12-11）一页读数 — 两封来信的后续处置 + 一封新闭口 + 一条门禁缺陷
 - `round-76-summary-20261211.md` — 第七十六轮（2026-12-11 下午）一页读数 — 时序件 / T120 上机 / 相机取帧门 / 0003 self-NACK
 - `round-77-summary-20261211.md` — 第七十七轮（2026-12-11 15:0x–17:4x）一页读数 — UX 四件 / elden8 上机 / phoc 隔离门 / 验收机判化立项
@@ -1622,6 +1627,13 @@
 - `g1-39-tcp-mtu-probing-20261206.md` — G1-39 根治面：`tcp_mtu_probing=1` 能在确定性 PMTU 黑洞下自愈（2026-12-06）
 - `g1-23-windows-20261026.md` — G1-23 残留复核：三个长时窗（2026-10-26，日常线 vk163）
 
+## `g3`（4）
+
+- `g3-x86-rebuild-r91-20261213.md` — G3 x86 / Steam 环境重建方案 r91 — 2026-12-13（规划轮，零设备 / 零外发）
+- `g3-claim-audit-20261129.md` — G3 说法核实（Alpine 期残留判定）— 2026-11-29 · lane D（只读）
+- `g3-steam-screenshot-paths-20261029.md` — G3 Steam 判据②「截图」路径清单 + captive-portal 绕过草案（2026-10-29，纯主机）
+- `g3-steam-20261028.md` — G3 第一批：Steam 客户端起到登录界面（2026-10-28，持设备）
+
 ## `g7`（4）
 
 - `g7-flip-ondevice-20261123.md` — G7 换口实测（rev2，RAM 启动，2026-11-23 21:10–21:14）
@@ -1826,12 +1838,6 @@
 - `forky-abi20-abi21-rebuild-20261203.md` — forky ABI 对齐：sysroot gnome-desktop 44.3(.so.20) → 51.0-1(.so.21)，phoc / stevia 重编（2026-12-03）
 - `forky-baseline-claim-audit-20261202.md` — T88 / T89 结项声明的独立复核审计（2026-12-02 21:3x CST，设备只读）
 - `forky-vs-minimal-install-diff-20261202.md` — 「Debian forky 现态」vs「自建最小化逐步安装的系统」— 差异账（2026-12-02，全程只读）
-
-## `g3`（3）
-
-- `g3-claim-audit-20261129.md` — G3 说法核实（Alpine 期残留判定）— 2026-11-29 · lane D（只读）
-- `g3-steam-screenshot-paths-20261029.md` — G3 Steam 判据②「截图」路径清单 + captive-portal 绕过草案（2026-10-29，纯主机）
-- `g3-steam-20261028.md` — G3 第一批：Steam 客户端起到登录界面（2026-10-28，持设备）
 
 ## `gmobile`（3）
 
@@ -2245,6 +2251,11 @@
 
 - `t85-xdg-nav-prototype-20261201.md` — T85 第三步：xdg_nav_v1 服务端原型 + 最小客户端 demo（2026-12-01）
 - `t85-xdg-nav-rfc-20261201.md` — T85：xdg-nav 协议 interface XML RFC 草案 + 投前查重（2026-12-01）
+
+## `touch`（2）
+
+- `touch-feature-proposal-r91-20261213.md` — 触屏友好功能建议草案：三指下滑截屏 + 四种截图/录屏快捷入口（r91，2026-12-13）
+- `touch-input-infrastructure-survey-20261201.md` — 深度调研：为触屏而生的协议 / 框架 / 意图基础设施全景（Linux 移动端缺的基础设施层）
 
 ## `v4l2`（2）
 
@@ -2839,6 +2850,10 @@
 
 - `resource-revue-20261119.md` — 资源重审 — 按新口径「快速从原厂 Android → 能力完整 Linux」（2026-11-19）
 
+## `review`（1）
+
+- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
+
 ## `reviewer`（1）
 
 - `reviewer-style-matrix-r71-20261209.md` — r71 / lane c — 真人审阅者「AI 辅助回复」风格矩阵 + 本轮回信草稿
@@ -2990,10 +3005,6 @@
 ## `tooling`（1）
 
 - `tooling-hang-investigation-20261109.md` — 工具挂死调查：ssh+fastboot 复合命令整条挂住、timeout 失效（2026-11-09）
-
-## `touch`（1）
-
-- `touch-input-infrastructure-survey-20261201.md` — 深度调研：为触屏而生的协议 / 框架 / 意图基础设施全景（Linux 移动端缺的基础设施层）
 
 ## `triage`（1）
 

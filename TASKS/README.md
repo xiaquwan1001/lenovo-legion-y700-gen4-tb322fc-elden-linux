@@ -49,6 +49,11 @@
 - 拆分沿革与验收 = `.pi/plans/2026-11-26-TASKS拆分.md`；历史叙事继续下沉 `TASKS/sessions/`（本索引不承载过程）。
 
 ## 指针
+- 第九十一轮（2026-12-13）一页读数（六 lane 数字结论 + 未完项）= `reports/round-91-summary-20261213.md`。
+- 分栏键盘 v3 上机读数（空格文字、可读性、竖屏错落、回滚） = `reports/stevia-split-kbd-v3-20261213.md`。
+- 上游 M 线 2026-12-13 当日备料与日历对账 = `reports/upstream-r91-20261213.md`。
+- r91 触屏友好功能草案（三指截屏、区域/全屏录制入口） = `reports/touch-feature-proposal-r91-20261213.md`；G2 vendor 镜像离线演练 = `reports/droidloom-vendor-repack-r91-20261213.md`；G3 环境重建方案 = `reports/g3-x86-rebuild-r91-20261213.md`。
+- r91 六 lane 独立复核（首轮矩阵 + 复跑订正） = `reports/review-r91-20261213.md`。
 - 第七十五轮（2026-12-11）两封上游来信的后续处置一页读数 = `reports/round-75-summary-20261211.md`；增量邮件分诊 = `reports/mail-triage-20261211-b.md`；send-rate 日限层答复语义修复 = `reports/send-rate-reply-semantics-20261211.md`。
 - TPLG 改投上游的 PR #99 提交与回读（含正文比对、重建 sha、动作序列）= `reports/audioreach-tplg-pr99-20261211.md`。
 - r75 收口独立复核（七项 verdict、重建二进制含阴性对照、台账/文档一致性、三处低危瑕疵与修复）= `reports/r75-review-20261211.md`。

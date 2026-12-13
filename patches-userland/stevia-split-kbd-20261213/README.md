@@ -1,12 +1,14 @@
 # stevia 分栏（split）几何 — 补丁目录 2026-12-13
 
-**报告 = `reports/stevia-split-kbd-20261213.md`**（实现、构建、部署、上机读数都在那一份；本 README 只放操作面）。
+**v2 报告 = `reports/stevia-split-kbd-20261213.md`**（几何/实现/构建/部署/上机读数）。
+**v3 报告 = `reports/stevia-split-kbd-v3-20261213.md`**（空格文字 + 可读性 + 竖屏分栏错落；本 README 只放操作面）。
 
 ## 文件
 
 | 文件 | 说明 |
 |---|---|
-| `0001-osk-widget-split-two-thumb-layouts.patch` | 5 文件：`pos-osk-widget.c`（split 几何 + 逐行错落 + `null` 分界 / `@marker@` 功能键 + 命中）/ `pos-input-surface.c`（每布局追加 split 变体）/ `layouts/us-split.json`（新：4 层 × 4 行、中间键两侧各一份）/ `gresources.xml` + `layouts/meson.build`（登记） |
+| `0001-osk-widget-split-two-thumb-layouts.patch` | v2（5 文件）：`pos-osk-widget.c`（split 几何 + 逐行错落 + `null` 分界 / `@marker@` 功能键 + 命中）/ `pos-input-surface.c`（每布局追加 split 变体）/ `layouts/us-split.json`（新：4 层 × 4 行、中间键两侧各一份）/ `gresources.xml` + `layouts/meson.build`（登记） |
+| `0002-osk-split-v3-space-label-portrait-stagger.patch` | v3 增量（3 文件，叠在 0001 上）：两枚空格都 `label=_("space")`；`render_hint` 亮色 65%；split 字号 +12%；竖屏改由 `GdkMonitor` 几何判定（`g=4/m=8`、`stagger×0.5`、中线下限 `max(64,12%W)`、键边长上下限双约束）；q 行加 1–0 数字 hint；`po/zh_CN.po` 补 `space → 空格` |
 
 ## 基线与门禁
 
@@ -25,6 +27,8 @@ $ sha256sum _b-059-rebase/src/phosh-osk-stevia
 
 **v2 几何（用户 2026-12-13 裁决后）**：`stagger=[0,0.5,0,0]`（a 行内缩 0.5 键，左右镜像）、`g`/`v`/`&`/`;` 分界线两侧各一枚、
 空格两枚 2u 贴簇内缘；布局文件写全 4 行（`null` = 簇分界，`@menu@/@symbols@/@shift@/@backspace@/@enter@/@space@/@space2@` = 功能键标记）。
+**v3（同日下午，用户反馈「空格没文字 icon / 可读性差 / 竖屏没错落」）**：两枚空格都显示「空格」（装 `.mo` 后；未装翻译时 `space`）、q 行 1–0 数字 hint、字号 +12%；竖屏 split 不再退回满宽——
+`u=48`（9.0 mm）、`g=4`、`m=8`、a 行错落 12 px、中央留白 78 px（14.6 mm）；判方向改用 `gdk_monitor_get_geometry()`（OSK 表面自身宽高比恒为宽条，不能判屏幕方向）。
 **开关 = 布局菜单两项**（`English (US)` / `English (US) (Split)`），不自动切。
 
 ## 部署 / 回滚（设备）

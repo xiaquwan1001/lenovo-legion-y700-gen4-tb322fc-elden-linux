@@ -1,0 +1,236 @@
+--- a/src/pos-osk-widget.c
++++ b/src/pos-osk-widget.c
+@@ -25,6 +25,7 @@
+ #include <json-glib/json-glib.h>
+ #include <pango/pangocairo.h>
+ 
++#include <glib/gi18n-lib.h>
+ 
+ #include <math.h>
+ 
+@@ -502,10 +503,10 @@
+   }
+ 
+   if (g_str_equal (marker, "@space@") || g_str_equal (marker, "@space2@")) {
+-    /* The space bar sits on both halves of a split layout; only the left one
+-     * carries the layout name so it does not read twice. */
++    /* Both halves carry a space bar; label both so the empty key never looks
++     * like a dead zone (the layout name is shown in the layout menu). */
+     return g_object_new (POS_TYPE_OSK_KEY,
+-                         "label", g_str_equal (marker, "@space@") ? self->display_name : NULL,
++                         "label", _("space"),
+                          "symbol", " ",
+                          "width", 2.0,
+                          "style", "space",
+@@ -1595,7 +1596,7 @@
+   g_autoptr (PangoFontDescription) font = NULL;
+   PangoRectangle extents = { 0, };
+   GdkRGBA color = {0};
+-  GtkStateFlags state = GTK_STATE_FLAG_INSENSITIVE;
++  GtkStateFlags state = GTK_STATE_FLAG_NORMAL;
+   int x, y, size;
+   GtkBorder margin, border;
+   /* TODO: this should come from css */
+@@ -1625,6 +1626,9 @@
+   y = margin.top + border.top + hint_margin;
+ 
+   gtk_style_context_get_color (context, state, &color);
++  /* Keep the hint readable on small split keys: dim the normal key colour
++   * instead of using the theme's insensitive colour. */
++  color.alpha *= 0.65;
+ 
+   cairo_move_to (cr, x, y);
+   cairo_set_source_rgba (cr,
+@@ -1743,6 +1747,11 @@
+   scale_w = 100 * MAX (1.0, (double)self->width / MINIMUM_WIDTH); /* in % */
+   scale = MIN (scale_w, scale_h);
+ 
++  /* A split layout uses smaller squares than the full-width layout; a small
++   * bump keeps the glyphs (and the space label) readable. */
++  if (self->layout.split)
++    scale = scale * 112 / 100;
++
+   /* Avoid pointless style updates */
+   if (self->key_scale == scale)
+     return;
+@@ -1787,11 +1796,32 @@
+   double g = layout->split_gap;
+   double m = layout->split_margin;
+   guint n_rows = layout->n_rows;
+-  double u, top, widest;
++  double u, top, widest, min_gap, stagger_scale;
++  gboolean portrait;
++  GdkWindow *window;
++  GdkMonitor *monitor;
++  GdkRectangle monitor_geom = { 0, };
+ 
+   if (n_rows < 2 || self->height <= 0 || self->width <= 0)
+     return FALSE;
+ 
++  /* The OSK surface itself is always a wide, short strip, so its own aspect
++   * ratio cannot tell the screen orientation. Use the monitor instead. */
++  window = gtk_widget_get_window (GTK_WIDGET (self));
++  monitor = window ? gdk_display_get_monitor_at_window (gtk_widget_get_display (GTK_WIDGET (self)), window) : NULL;
++  if (monitor)
++    gdk_monitor_get_geometry (monitor, &monitor_geom);
++  portrait = monitor_geom.height > monitor_geom.width;
++  /* The same split works in portrait: use slightly tighter margins/gaps and
++   * a smaller centre stripe, and halve the stagger so the two halves keep
++   * room between them. */
++  stagger_scale = portrait ? 0.5 : 1.0;
++  min_gap = portrait ? MAX (64.0, 0.12 * self->width) : 0.25 * self->width;
++  if (portrait) {
++    g = MIN (g, 4.0);
++    m = MIN (m, 8.0);
++  }
++
+   u = floor ((self->height - (n_rows + 1) * g) / n_rows);
+   if (u < 32) {
+     g_debug ("Split layout: no room for %u rows (height %d), falling back",
+@@ -1799,24 +1829,50 @@
+     return FALSE;
+   }
+ 
++  /* Cap the square size by the surface width as well, so the widest cluster
++   * (and the stagger of its row) still leaves the middle stripe. */
++  for (int r = 0; r < n_rows; r++) {
++    PosOskWidgetRow *row = pos_osk_widget_get_row (self, r);
++    guint n_keys = pos_osk_widget_row_get_num_keys (row);
++    double units = 0.0, denom, row_u;
++
++    for (int k = 0; k < n_keys; k++)
++      units += pos_osk_key_get_width (pos_osk_widget_row_get_key (row, k));
++    denom = units + 2 * layout->split_stagger[r] * stagger_scale;
++    if (denom <= 0)
++      continue;
++    row_u = floor ((self->width - 2 * m - min_gap
++                    - MAX (0, (gint) n_keys - 1) * g) / denom);
++    if (row_u < u)
++      u = row_u;
++  }
++  if (u < 32) {
++    g_debug ("Split layout: keys too small (width %d, height %d), falling back",
++             self->width, self->height);
++    return FALSE;
++  }
++
+   /* Refuse to squeeze the two clusters together: the empty stripe in the
+-   * middle has to stay large enough to matter (25% of the surface width). */
++   * middle has to stay large enough to matter. */
+   widest = 0.0;
+   for (int r = 0; r < n_rows; r++) {
+     PosOskWidgetRow *row = pos_osk_widget_get_row (self, r);
+     double row_w = 0.0;
+-    double stagger = layout->split_stagger[r] * u;
++    double stagger = layout->split_stagger[r] * u * stagger_scale;
+ 
+     for (int k = 0; k < pos_osk_widget_row_get_num_keys (row); k++)
+       row_w += pos_osk_key_get_width (pos_osk_widget_row_get_key (row, k)) * u;
+     row_w += MAX (0, (gint) pos_osk_widget_row_get_num_keys (row) - 1) * g;
+     widest = MAX (widest, row_w + 2 * stagger);
+   }
+-  if (self->width - 2 * m - widest < 0.25 * self->width) {
++  if (self->width - 2 * m - widest < min_gap) {
+     g_debug ("Split layout: no room for the middle gap (width %d, keys %d), falling back",
+              self->width, (int) widest);
+     return FALSE;
+   }
++  g_debug ("Split layout: surface %dx%d, u=%d g=%.0f m=%.0f portrait=%d widest=%.0f gap=%.0f",
++           self->width, self->height, (int) u, g, m, portrait, widest,
++           self->width - 2 * m - widest);
+ 
+   top = 0.5 * (self->height - (n_rows * u + (n_rows - 1) * g));
+ 
+@@ -1833,7 +1889,7 @@
+     for (int r = 0; r < layer->n_rows; r++) {
+       PosOskWidgetRow *row = pos_osk_widget_get_layer_row (self, l, r);
+       double left_w = 0, right_w = 0, x_left, x_right;
+-      double stagger = layout->split_stagger[r] * u;
++      double stagger = layout->split_stagger[r] * u * stagger_scale;
+       guint n_keys = pos_osk_widget_row_get_num_keys (row);
+       /* Where the row goes from the left to the right cluster: the layout file
+        * marks it explicitly (`null`) so duplicated keys can straddle it. */
+--- a/src/layouts/us-split.json
++++ b/src/layouts/us-split.json
+@@ -17,13 +17,16 @@
+       "rows": [
+         [
+           [
+-            "q"
++            "q",
++            "1"
+           ],
+           [
+-            "w"
++            "w",
++            "2"
+           ],
+           [
+             "e",
++            "3",
+             "è",
+             "é",
+             "ê",
+@@ -31,17 +34,21 @@
+             "ē"
+           ],
+           [
+-            "r"
++            "r",
++            "4"
+           ],
+           [
+-            "t"
++            "t",
++            "5"
+           ],
+           null,
+           [
+-            "y"
++            "y",
++            "6"
+           ],
+           [
+             "u",
++            "7",
+             "û",
+             "ü",
+             "ù",
+@@ -50,6 +57,7 @@
+           ],
+           [
+             "i",
++            "8",
+             "î",
+             "ï",
+             "í",
+@@ -58,6 +66,7 @@
+           ],
+           [
+             "o",
++            "9",
+             "ô",
+             "ö",
+             "ò",
+@@ -68,7 +77,8 @@
+             "õ"
+           ],
+           [
+-            "p"
++            "p",
++            "0"
+           ]
+         ],
+         [
+--- a/po/zh_CN.po
++++ b/po/zh_CN.po
+@@ -24,6 +24,9 @@
+ msgid "Keypad"
+ msgstr "小键盘"
+ 
++#: src/pos-osk-widget.c:504
++msgid "space"
++msgstr "空格"
+ 
+ #: src/pos-input-surface.c:2024
+ msgid "Terminal"
