@@ -9,6 +9,18 @@
 
 > **★2026-11-21（全天增量）①–⑨ 过程叙事已逐字下沉** → `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` §E（2026-11-29 拆分，零改写）。
 
+> **当前口径（2026-10-06 立，2026-11-03 复核）**
+
+> **📚 2026-12-13 r95（真手指放行 + phoc 手势 rebase，零设备写）**：
+> ① **H33/H34 真手指通过**（用户「h33 h34 通过」）、**T132 的 C1 通过**（「截屏的插件磁贴也通过」⇒ 全屏 PNG 1904×3042 @ 20:31:43 +
+> 区域尺寸 1219×1516 @ 20:32:14；**落盘目录真源 = `~/.config/user-dirs.dirs` 的 `XDG_PICTURES_DIR="$HOME/图片"`**，不是 `~/Pictures/Screenshots/`）= `TASKS/HUMAN.md` §D、`TASKS/next/T132.md` §0b。
+> ② **phoc 三指手势已 rebase 到在役基座**（`28370f6` + t125，`cursor.c` 与在役件逐字节相等）并出 aarch64 release 件
+> `out/phoc-touch-swipe/r95/phoc-r95b-gesture`（842 664 B、sha `591b8d1b…`、RUNPATH `$ORIGIN:/opt/elden-phoc-059`）＝ 待设备窗安装。
+> ③ **★新坑 PITFALLS #923**：r94 上机件的 RUNPATH 是构建树路径 ⇒ 实际加载的是**发行版** libwlroots（不是 `/opt/elden-phoc-059` 那份）
+> ⇒ r94 「补丁触发 DPU 恢复」降级为**未证实**；本轮件已 patchelf 对齐变量。
+> ④ **音频仍红**：`scripts/check-doctor.sh` `FAIL=2`（audio-speaker/audio-mic），根因 = `PITFALLS #922`（greetd 反复失败重启把 codec pm_runtime 弄坏）
+> ⇒ **唯一修法 = 整机重启**（等用户授权/按电源键），重启后再复核 audio 两条门 + cell + phoc sha。
+
 **当前口径（2026-10-06 立，2026-11-03 复核）**
 
 - **本轮主线** = 尽可能覆盖硬件驱动；判据 =「命令 + 原始输出」可复现。
@@ -38,7 +50,7 @@
 > H48 口径更新（用户「跟上游最新即可」，原话「7.0」为打字错）：四路现查**最新 = droidloom `v0.1.0-64`**（releases/tags/packages 三路一致，base 仍 49、`#112` 成立；内核面 vk206 = 7.4-rc6 已在上游最新之上）=`reports/h48-upstream-refresh-r88-20261212.md`。
 
 > **📚 2026-12-13 r92（用户三项：设备写授权默认开 / wcn7861 v5 放行 / 下一轮交办 #26）**：
-> ① **T132 设备侧已落位**：截图磁贴已开（`quick-settings` `@as []` → `['screenshot-quick-setting']`）、`slurp 1.6.0really1.5.0-1` + `wf-recorder 0.6.0-1.1` 已装、新件 `elden-screencast`（`packaging/elden-userland/files/usr/local/bin/`）已上机并 `--selftest` OK（实测 h264 3.9 s/118 帧可读 mp4；C3/C5/C10 PASS、C4 SKIP；C1/C2/C6 待真手指）= `reports/t132-device-land-r92-20261213.md`、`TASKS/next/T132.md`。
+> ① **T132 设备侧已落位**：截图磁贴已开（`quick-settings` `@as []` → `['screenshot-quick-setting']`）、`slurp 1.6.0really1.5.0-1` + `wf-recorder 0.6.0-1.1` 已装、新件 `elden-screencast`（`packaging/elden-userland/files/usr/local/bin/`）已上机并 `--selftest` OK（实测 h264 3.9 s/118 帧可读 mp4；C3/C5/C10 PASS、C4 SKIP；C1/C2/C6 待真手指；**r95：C1 已 PASS**（用户「截屏的插件磁贴也通过」⇒ 全屏 PNG 1904×3042 @ 20:31:43 + 区域尺寸 1219×1516 @ 20:32:14，落盘目录真源 = `~/.config/user-dirs.dirs` 的 `XDG_PICTURES_DIR="$HOME/图片"`；C2 等一句确认）= `reports/t132-device-land-r92-20261213.md` §5b、`TASKS/next/T132.md` §0b。
 > ② **12-15 wcn7861-bt-v5 已放行**（H19 行已记，ledger B17 note 已追加）⇒ 当日只跑三闸 + request/approve。
 > ③ **下一轮主线交办** = phosh-mobile-settings issue **#26**「Allow to mark applications as adaptive」（guido 线）：机制已在（`mobi.phosh.shell.force-adaptive`），缺 UI；立项与判据 = `TASKS/next/T133.md`。
 

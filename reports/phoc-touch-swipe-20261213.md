@@ -256,3 +256,63 @@ $ diff -u ... | grep -E '^@@'
   崩溃现场与旧/新件都在盘：`/root/phoc-current-r94`（在役）、`/root/phoc-dist-orig-r94`（发行版原件，sha `0f2b6bd8…`）、`/tmp/phoc`（新手势件）。
 - **下一动作**：把 4 文件补丁 rebase 到 **`phoc-pointer-drag-r77`（28370f6）** 再编再上机；若仍复现 DPU 恢复 ⇒ 判为补丁触发，
   改走 lisgd 3 指过渡或先查 DPU 恢复的触发条件。
+
+---
+
+## §5 r95：rebase 到**在役基座** + 抓到一件「件环境未对齐」（2026-12-13 20:3x–20:5x，零设备写）
+
+### 5.1 为什么要 rebase
+
+r94 的件建在 `phoc-059-rebase`（`0edc953`），在役可用件来自 `phoc-pointer-drag-r77`（`28370f6` + t125）⇒ 基座差 2 个提交 + 1 个补丁。
+
+### 5.2 基座可复现（先证在役件的源状态）
+
+```
+git -C ~/elden-cache/wt/phoc-pointer-drag-r77 worktree add --detach /tmp/phoc-r95-base 28370f6
+cd /tmp/phoc-r95-base && git apply patches-userland/phoc-pointer-drag-20261211/0001-cursor-feed-relative-pointer-motion-to-gestures.patch
+sha256sum src/cursor.c
+34b6a076b459b011cdc318cf3251259a8f3e0e8fc2c19e8429438f4f3f72e5a0  src/cursor.c
+diff -q src/cursor.c ~/elden-cache/wt/phoc-pointer-drag-r77/src/cursor.c   # 空 ⇒ 逐字节相等
+```
+
+⇒ 在役 `acfd3d9e…`（839 656 B）的源码状态 = `28370f6` + t125，可重建。
+
+### 5.3 补丁 rebase
+
+`git apply` 直接 rc=0（无冲突；`cursor.c` 两处上下文偏移 +53 行）。产物补丁 = `patches-userland/phoc-touch-swipe-20261213/0001-on-inservice-base-28370f6-t125.patch`
+（4 文件 **640+/10−**，sha256 `0abc0207…31c8`）；`gesture-touch-swipe.{c,h}` 与 `src/meson.build` 与 r93 补丁逐字节相同。两代补丁并存，别删旧的。
+
+### 5.4 构建（aarch64 sid chroot，配方同 §2.2）
+
+| 轮次 | 日志 | 产物 | 读数 |
+|---|---|---|---|
+| r95a（默认 `buildtype=debug`） | `out/phoc-touch-swipe/aarch64-r95.log` | `/opt/elden/arm64-sid/build-r95-touch-swipe/build/src/phoc`（3 459 056 B） | `RESULT: PASS` / `CHROOT_RC=0`（`[715/715]`） |
+| **r95b（`-Dbuildtype=release`，对齐在役件形态）** | `out/phoc-touch-swipe/aarch64-r95b-release.log` | `/opt/elden/arm64-sid/build-r95b-touch-swipe-release/build/src/phoc`（842 664 B，在役件 839 656 B） | `RESULT: PASS` / `CHROOT_RC=0` |
+
+**符号级硬判据**（不看日志自报；r95b）：`nm | grep -c phoc_gesture_touch_swipe_new` = 1、`grep -ac PhocGestureTouchSwipe` = 2
+（debug 构建 3 = 多出的 `glib_autoptr_*` 串，release 只留 GType 名 + `_private_offset` ⇒ 判据取 **≥2**，`phoc-install.sh` 只测存在性）、
+`grep -ac 'org/gnome/Shell/Screenshot'` = 1、`file` = `ELF 64-bit LSB pie executable, ARM aarch64`、无 `.debug_info`。
+
+### 5.5 ★抓到：r94 上机件的 `RUNPATH` 是**构建树路径**（PITFALLS #923）
+
+| 件 | RUNPATH | 运行时实际加载的 libwlroots |
+|---|---|---|
+| 在役 `acfd3d9e…` | `$ORIGIN:/opt/elden-phoc-059` | `/opt/elden-phoc-059/libwlroots-0.20.so`（1 737 056 B、sha `49eaa821…`、未 strip、含 vulkan 符号） |
+| **r94 上机件 `7f0bc336…`** | `$ORIGIN/../subprojects/wlroots-0.20.x` | 构建树路径在 `/usr/bin` 下不存在 ⇒ 回落 `/usr/lib/aarch64-linux-gnu/libwlroots-0.20.so`（1 448 136 B、sha `0dd5d741…`、发行版 strip 件） |
+| r95a/r95b 出件（已 patchelf） | `$ORIGIN:/opt/elden-phoc-059` | 与在役件同一条解析路径 |
+
+- 两份 wlroots 的导出符号：`nm -D --defined-only` 843 行，`diff` 只有 7 行（全是 `wlr_*_vk*` vulkan 符号，`/opt` 多）⇒ 不是 ABI 破坏；
+  但 **wlroots 就是 DRM/modeset 层**，换实现足以构成 `msm_dpu recover_worker` 的另一嫌疑。
+- ⇒ **r94 那句「补丁触发 DPU 恢复」降级为未证实**；r95 件已把这条变量对齐。
+- 设备上没有 `patchelf`（只有 `objdump`/`readelf`）⇒ 必须在**主机侧**打完再 scp；`scripts/phoc-install.sh --check`
+  自 r95 起打印 `rpath:` 行，缺 `/opt/elden-phoc-059` 时报 `*** 不含 … ***`。
+
+### 5.6 r95 出件与下一步
+
+| 项 | 值 |
+|---|---|
+| **待上机件** | `out/phoc-touch-swipe/r95/phoc-r95b-gesture`：**842 664 B、sha256 `591b8d1b78747d7a115251980939ebdf885262b9d6e750ee1868a7051e7c34a1`**、RUNPATH `$ORIGIN:/opt/elden-phoc-059` |
+| 对照件 | `out/phoc-touch-swipe/r95/phoc-inservice-acfd3d9e`（在役副本）、`phoc-r95-gesture`（r95a debug 件，sha `02048181…`，不上机）、`libwlroots-opt.so`（`/opt` 那份，供对账） |
+| 回滚基座 | `/root/phoc-current-r94`（= 在役 `acfd3d9e…`）、`/root/phoc-dist-orig-r94`（发行版 `0f2b6bd8…`） |
+| 上机窗口（**未执行**） | ① 先整机重启修音频（`PITFALLS #922`；当前 `check-doctor` `FAIL=2` = audio-speaker/audio-mic）② `scp` 件 + `scp scripts/phoc-install.sh`（设备上的 `/root/phoc-install.sh` 是旧拷贝，divert 判据会误报缺失）③ `--install` ④ `systemctl stop greetd` → 等 8–10 s（`loginctl list-sessions` 无 1001 会话）→ `start`（**一次**，别让 systemd restart 循环撞 DPU/音频）⑤ 验会话 + `--check` 的 `rpath:` 与 `PhocGestureTouchSwipe` 两行 |
+| 判据（需真手指） | C7 三指下滑出图且页面不滚动；C8 单/双指下滑零变化、单指侧滑仍只关窗（D13 零回归） |

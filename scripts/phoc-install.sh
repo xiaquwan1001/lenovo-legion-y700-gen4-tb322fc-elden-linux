@@ -40,6 +40,16 @@ check() {
     if [ -e "$DIST" ]; then
         say "    $DIST = $(sha256sum "$DIST" | cut -d' ' -f1 | cut -c1-16)  ($(stat -c%s "$DIST") B)"
     fi
+    # 2026-12-13 r95（PITFALLS #923）：自编件的 RUNPATH 必须是 `$ORIGIN:/opt/elden-phoc-059`。
+    # chroot 构建树的 RUNPATH 是 `$ORIGIN/../subprojects/wlroots-0.20.x`，装到 /usr/bin 后失效 ⇒
+    # ld.so 回落到发行版 /usr/lib/aarch64-linux-gnu/libwlroots-0.20.so，而不是 /opt 那份本地构建。
+    if [ -e "$BIN" ] && command -v objdump >/dev/null 2>&1; then
+        rp=$(objdump -p "$BIN" 2>/dev/null | sed -n 's/^ *RUNPATH *//p' | head -1)
+        case "$rp" in
+            *"/opt/elden-phoc-059"*) say "    rpath:  $rp（含 /opt/elden-phoc-059）" ;;
+            *) say "    rpath:  ${rp:-<无>} *** 不含 /opt/elden-phoc-059 ⇒ 会静默加载发行版 libwlroots（#923）***" ;;
+        esac
+    fi
     # 2026-12-13 r94：设备上在位的 divert 用的是旧包名 `elden-phoc-059-override`；
     # 判据只看「有没有从 $BIN 到 $DIST 的 divert」，不绑包名（新建时仍用 $DIVERT_PKG）。
     if dpkg-divert --list 2>/dev/null | grep -q "$BIN "; then

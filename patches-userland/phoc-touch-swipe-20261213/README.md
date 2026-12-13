@@ -175,6 +175,26 @@ dpkg -V phoc        # 无输出
 
 ## 5. 与 `scripts/phoc-install.sh` 的衔接缺口（留给主会话/下一轮）
 
-`scripts/phoc-install.sh` 的行为判据标记表目前只有 `linux_drm_syncobj` 与 `phoc-gesture-edge-swipe`
-两枚；**本补丁的标记未登记**。部署后 `--check` 不会因缺本补丁而报「不是我们的件」。
-本轮白名单不覆盖 `scripts/`，未改该脚本；部署时按 §3.2 c) 手工补一次 `grep -ac 'PhocGestureTouchSwipe'`。
+~~`scripts/phoc-install.sh` 的标记表只有两枚、本补丁未登记~~ ⇒ **2026-12-13 r94 已补登记**：
+`sh scripts/phoc-install.sh --check` 现在会打出 `补丁: PhocGestureTouchSwipe 缺失|存在`（本仓 HEAD 版；设备上 `/root/phoc-install.sh` 是旧拷贝，部署时先 `scp scripts/phoc-install.sh`）。
+
+## 6. r95 rebase：改到**在役基座**（2026-12-13 20:4x，零设备动作）
+
+r94 的件（`7f0bc336…`）建在 `phoc-059-rebase`（`0edc953`）⇒ 上机触发 `msm_dpu … recover_worker offending task: phoc`。
+本轮把补丁改到**在役件 `acfd3d9e…` 的同一源状态**：
+
+| 项 | 读数 |
+|---|---|
+| 在役基座 | worktree `~/elden-cache/wt/phoc-pointer-drag-r77` HEAD **`28370f6`** + `patches-userland/phoc-pointer-drag-20261211/0001-*.patch`（t125 指针拖拽） |
+| 基座可复现 | `git worktree add --detach /tmp/phoc-r95-base 28370f6` → `git apply t125` ⇒ `src/cursor.c` sha256 **`34b6a076…e5a0`**，与在役 worktree 的 `cursor.c` **逐字节相等**（`diff -q` 空） |
+| 本补丁 | `0001-on-inservice-base-28370f6-t125.patch`（4 文件 **640+/10−**；在本轮基座上 `git apply` 直接 rc=0，无冲突，cursor.c 两处上下文偏移 +53 行） |
+| 与 r93 补丁的差 | 只有 `src/cursor.c` 的上下文（基座多了 t125 + tap 两处改动）；`gesture-touch-swipe.{c,h}` 与 `meson.build` 逐字节相同 |
+| 构建 | aarch64 sid chroot：`out/phoc-touch-swipe/aarch64-r95.log`（debug 件，不上机）与 `out/phoc-touch-swipe/aarch64-r95b-release.log`（`-Dbuildtype=release`，对齐在役件形态）；配方同 §2.2（`--name r95b-touch-swipe-release`、`--subprojects-from /opt/elden/arm64-sid/build-phoc-src0580/phoc`） |
+| **待上机件** | `out/phoc-touch-swipe/r95/phoc-r95b-gesture`：842 664 B（在役件 839 656 B）、sha256 **`591b8d1b78747d7a115251980939ebdf885262b9d6e750ee1868a7051e7c34a1`**、无 `.debug_info` |
+| ★**RUNPATH**（PITFALLS #923） | 主机侧必须 `patchelf --set-rpath '$ORIGIN:/opt/elden-phoc-059'`：chroot 产物默认是 `$ORIGIN/../subprojects/wlroots-0.20.x`，装到 `/usr/bin` 后失效 ⇒ 加载发行版 `/usr/lib/.../libwlroots-0.20.so` 而不是 `/opt/elden-phoc-059/libwlroots-0.20.so`（r94 上机件 `7f0bc336…` 就是这么跑的 ⇒ **DPU 崩溃不能直接归因给补丁**） |
+| 符号判据 | `nm | grep -c phoc_gesture_touch_swipe_new` = 1；`grep -ac PhocGestureTouchSwipe` release = **2**（debug = 3）；`grep -ac 'org/gnome/Shell/Screenshot'` = 1 |
+
+> 上机仍未做：先整机重启修音频（`check-doctor` 两条音频门红 = `PITFALLS #922`），再一次性设备窗
+> `scp scripts/phoc-install.sh`（设备上的 `/root/phoc-install.sh` 是旧拷贝，divert 判据会误报缺失）→ `phoc-install.sh --install` →
+> `systemctl stop greetd` → 等 8–10 s（`loginctl list-sessions` 里 1001 会话已消失）→ `start` → `--check` 验 `rpath:` 与 `PhocGestureTouchSwipe`。
+> 回滚 = `install -m0755 /root/phoc-current-r94 /usr/bin/phoc` + 一次 greetd stop/start。

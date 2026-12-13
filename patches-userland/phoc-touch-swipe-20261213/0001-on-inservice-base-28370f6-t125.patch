@@ -1,0 +1,778 @@
+diff --git a/src/cursor.c b/src/cursor.c
+index ea7f613..b29c10f 100644
+--- a/src/cursor.c
++++ b/src/cursor.c
+@@ -14,6 +14,7 @@
+ #include "gesture-drag.h"
+ #include "gesture-edge-swipe.h"
+ #include "gesture-swipe.h"
++#include "gesture-touch-swipe.h"
+ #include "gesture.h"
+ #include "input-method-relay.h"
+ #include "layer-shell-effects.h"
+@@ -25,6 +26,7 @@
+ #include "view.h"
+ 
+ #include <assert.h>
++#include <gio/gio.h>
+ #include <math.h>
+ #include <wlr/types/wlr_subcompositor.h>
+ #include <wlr/types/wlr_xcursor_manager.h>
+@@ -36,6 +38,11 @@
+ 
+ #define PHOC_ANIM_DURATION_SUGGEST_STATE_CHANGE 200
+ 
++/* A drag only starts once the pointer moved further than this: a plain click
++ * must stay a click. Well below the drag surface's accept threshold (16) so
++ * that the surface starts following the pointer right away. */
++#define PHOC_POINTER_DRAG_SLOP 4.0 /* logical pixels */
++
+ /* A touch only counts as a tap if it ends close to where it started and quickly.
+  * Only a tap asks the input method to show its surface again: dragging to scroll
+  * a page starts with the very same touch down, so activating on touch down would
+@@ -53,6 +60,13 @@ static GParamSpec *props[PROP_LAST_PROP];
+ typedef struct _PhocCursorPrivate {
+   /* Would be good to store on the surface itself */
+   PhocDraggableLayerSurface *drag_surface;
++  /* A pointer press can still turn out to be a click, so the drag is only
++   * started once the pointer moved, see on_drag_begin() */
++  struct {
++    gboolean                   pending;
++    double                     x;
++    double                     y;
++  } drag_pending;
+   GSList                    *gestures;
+ 
+   /* The compositor tracked touch points */
+@@ -1063,6 +1077,7 @@ on_drag_begin (PhocGesture *gesture, double lx, double ly, PhocCursor *self)
+   g_assert (PHOC_IS_CURSOR (self));
+ 
+   priv->drag_surface = NULL;
++  priv->drag_pending.pending = FALSE;
+   layer_surface = phoc_desktop_layer_surface_at (desktop, lx, ly, NULL, NULL);
+   if (!layer_surface)
+     return;
+@@ -1071,12 +1086,42 @@ on_drag_begin (PhocGesture *gesture, double lx, double ly, PhocCursor *self)
+   if (!drag_surface)
+     return;
+ 
+-  if (phoc_draggable_layer_surface_drag_start (drag_surface, lx, ly) ==
+-      PHOC_DRAGGABLE_SURFACE_STATE_REJECTED) {
+-    priv->drag_surface = NULL;
+-  } else {
+-    priv->drag_surface = drag_surface;
+-  }
++  /* Remember where the press happened and start the drag once the pointer
++   * moved: touch gestures are unambiguous, a pointer press is not. */
++  priv->drag_pending.pending = TRUE;
++  priv->drag_pending.x = lx;
++  priv->drag_pending.y = ly;
++}
++
++
++static void
++start_pending_drag (PhocCursor *self)
++{
++  PhocDesktop *desktop = phoc_server_get_desktop (phoc_server_get_default ());
++  PhocCursorPrivate *priv = phoc_cursor_get_instance_private (self);
++  PhocLayerSurface *layer_surface;
++  PhocDraggableLayerSurface *drag_surface;
++
++  priv->drag_pending.pending = FALSE;
++
++  layer_surface = phoc_desktop_layer_surface_at (desktop,
++                                                 priv->drag_pending.x,
++                                                 priv->drag_pending.y,
++                                                 NULL, NULL);
++  if (!layer_surface)
++    return;
++
++  drag_surface = phoc_desktop_get_draggable_layer_surface (desktop, layer_surface);
++  if (!drag_surface)
++    return;
++
++  if (phoc_draggable_layer_surface_drag_start (drag_surface,
++                                               priv->drag_pending.x,
++                                               priv->drag_pending.y) ==
++      PHOC_DRAGGABLE_SURFACE_STATE_REJECTED)
++    return;
++
++  priv->drag_surface = drag_surface;
+ }
+ 
+ 
+@@ -1090,8 +1135,17 @@ on_drag_update (PhocGesture *gesture, double off_x, double off_y, PhocCursor *se
+   g_assert (PHOC_IS_CURSOR (self));
+   priv = phoc_cursor_get_instance_private (self);
+ 
+-  if (!priv->drag_surface)
+-    return;
++  if (!priv->drag_surface) {
++    if (!priv->drag_pending.pending)
++      return;
++    if (ABS (off_x) < PHOC_POINTER_DRAG_SLOP && ABS (off_y) < PHOC_POINTER_DRAG_SLOP)
++      return;
++
++    /* The pointer moved far enough to tell a drag from a click */
++    start_pending_drag (self);
++    if (!priv->drag_surface)
++      return;
++  }
+ 
+   state = phoc_draggable_layer_surface_drag_update (priv->drag_surface, off_x, off_y);
+   switch (state) {
+@@ -1101,6 +1155,9 @@ on_drag_update (PhocGesture *gesture, double off_x, double off_y, PhocCursor *se
+         phoc_draggable_layer_surface_get_layer_surface (priv->drag_surface);
+       g_autoptr (GList) seqs = phoc_gesture_get_sequences (gesture);
+       g_assert (g_list_length (seqs) == 1);
++      /* Pointer drags have no touch sequence to cancel */
++      if (!seqs->data)
++        break;
+       int touch_id = GPOINTER_TO_INT (seqs->data);
+       struct wlr_touch_point *point = wlr_seat_touch_get_point (self->seat->seat, touch_id);
+       if (!point)
+@@ -1131,8 +1188,11 @@ on_drag_end (PhocGesture *gesture, double off_x, double off_y, PhocCursor *self)
+   g_assert (PHOC_IS_CURSOR (self));
+   priv = phoc_cursor_get_instance_private (self);
+ 
+-  if (!priv->drag_surface)
++  if (!priv->drag_surface) {
++    /* A click: no drag was ever started */
++    priv->drag_pending.pending = FALSE;
+     return;
++  }
+ 
+   phoc_draggable_layer_surface_drag_end (priv->drag_surface, off_x, off_y);
+ }
+@@ -1141,10 +1201,15 @@ on_drag_end (PhocGesture *gesture, double off_x, double off_y, PhocCursor *self)
+ static void
+ on_drag_cancel (PhocGesture *gesture, gpointer sequence, PhocCursor *self)
+ {
++  PhocCursorPrivate *priv = phoc_cursor_get_instance_private (self);
++
+   g_assert (PHOC_IS_GESTURE (gesture));
+   g_assert (PHOC_IS_CURSOR (self));
+ 
+-  /* Nothing to do here yet */
++  if (!priv->drag_surface)
++    priv->drag_pending.pending = FALSE;
++
++  /* Nothing else to do here yet */
+   g_debug ("%s", __func__);
+ }
+ 
+@@ -1209,12 +1274,110 @@ on_edge_swipe_back (PhocGestureEdgeSwipe    *gesture,
+     phoc_view_close (view);
+ }
+ 
++/*
++ * Screenshot action for the three finger swipe down gesture.
++ *
++ * The compositor doesn't take the screenshot itself: we ask phosh via
++ * org.gnome.Shell.Screenshot which also handles saving the file, the
++ * clipboard, the notification and the thumbnail (see
++ * src/dbus/org.gnome.Shell.Screenshot.xml in phosh).  The call is async
++ * so the compositor main loop is never blocked by a slow screenshot.
++ */
++#define PHOC_SCREENSHOT_BUS_NAME "org.gnome.Shell.Screenshot"
++#define PHOC_SCREENSHOT_OBJECT_PATH "/org/gnome/Shell/Screenshot"
++#define PHOC_SCREENSHOT_INTERFACE "org.gnome.Shell.Screenshot"
++#define PHOC_SCREENSHOT_TIMEOUT_MS 5000
++
++static void
++on_screenshot_call_done (GObject      *source_object,
++                         GAsyncResult *res,
++                         gpointer      user_data)
++{
++  g_autoptr (GVariant) reply = NULL;
++  g_autoptr (GError) error = NULL;
++  gboolean success = FALSE;
++  const char *filename_used = NULL;
++
++  reply = g_dbus_connection_call_finish (G_DBUS_CONNECTION (source_object), res, &error);
++  if (!reply) {
++    g_warning ("Screenshot request failed: %s", error->message);
++    return;
++  }
++
++  g_variant_get (reply, "(b&s)", &success, &filename_used);
++  if (!success)
++    g_warning ("Screenshot request was refused by phosh");
++  else
++    g_debug ("Screenshot written to %s", filename_used);
++}
++
++static void
++on_screenshot_bus_ready (GObject      *source_object,
++                         GAsyncResult *res,
++                         gpointer      user_data)
++{
++  g_autoptr (GError) error = NULL;
++  GDBusConnection *connection;
++
++  connection = g_bus_get_finish (res, &error);
++  if (!connection) {
++    g_warning ("Failed to get session bus: %s", error->message);
++    return;
++  }
++
++  g_dbus_connection_call (connection,
++                          PHOC_SCREENSHOT_BUS_NAME,
++                          PHOC_SCREENSHOT_OBJECT_PATH,
++                          PHOC_SCREENSHOT_INTERFACE,
++                          "Screenshot",
++                          /* include_cursor, flash, filename (empty = auto) */
++                          g_variant_new ("(bbs)", FALSE, FALSE, ""),
++                          NULL,
++                          G_DBUS_CALL_FLAGS_NONE,
++                          PHOC_SCREENSHOT_TIMEOUT_MS,
++                          NULL,
++                          on_screenshot_call_done,
++                          NULL);
++  g_object_unref (connection);
++}
++
++static void
++phoc_cursor_take_screenshot (void)
++{
++  g_bus_get (G_BUS_TYPE_SESSION, NULL, on_screenshot_bus_ready, NULL);
++}
++
++
++static void
++on_touch_swipe_screenshot (PhocGestureTouchSwipe *gesture, PhocCursor *self)
++{
++  GList *sequences;
++
++  g_assert (PHOC_IS_GESTURE_TOUCH_SWIPE (gesture));
++  g_assert (PHOC_IS_CURSOR (self));
++
++  /* Swallow the touch sequences so the events don't reach the client
++   * under the fingers (same rationale as on_edge_swipe_back()) */
++  sequences = phoc_gesture_get_sequences (PHOC_GESTURE (gesture));
++  for (GList *l = sequences; l; l = l->next) {
++    struct wlr_touch_point *point;
++
++    point = wlr_seat_touch_get_point (self->seat->seat, GPOINTER_TO_INT (l->data));
++    if (point)
++      send_touch_cancel (self->seat, point->surface);
++  }
++  g_list_free (sequences);
++
++  phoc_cursor_take_screenshot ();
++}
++
+ static void
+ phoc_cursor_init (PhocCursor *self)
+ {
+   g_autoptr (PhocGestureDrag) drag_gesture = NULL;
+   g_autoptr (PhocGestureSwipe) swipe_gesture = NULL;
+   g_autoptr (PhocGestureEdgeSwipe) edge_swipe_gesture = NULL;
++  g_autoptr (PhocGestureTouchSwipe) touch_swipe_gesture = NULL;
+   PhocCursorPrivate *priv = phoc_cursor_get_instance_private (self);
+ 
+   self->cursor = wlr_cursor_create ();
+@@ -1247,6 +1410,15 @@ phoc_cursor_init (PhocCursor *self)
+   edge_swipe_gesture = phoc_gesture_edge_swipe_new ();
+   g_signal_connect (edge_swipe_gesture, "back", G_CALLBACK (on_edge_swipe_back), self);
+   phoc_cursor_add_gesture (self, PHOC_GESTURE (edge_swipe_gesture));
++
++  /*
++   * Three finger swipe down on the touchscreen to take a screenshot.
++   * Purely touch driven, no pointer/touchpad events are looked at.
++   */
++  touch_swipe_gesture = phoc_gesture_touch_swipe_new ();
++  g_signal_connect (touch_swipe_gesture, "screenshot",
++                    G_CALLBACK (on_touch_swipe_screenshot), self);
++  phoc_cursor_add_gesture (self, PHOC_GESTURE (touch_swipe_gesture));
+ }
+ 
+ 
+@@ -1509,6 +1681,14 @@ handle_pointer_motion_relative (struct wl_listener *listener, void *data)
+   double dx = event->delta_x;
+   double dy = event->delta_y;
+ 
++  /* Mice and touchpads report relative motion only, so unlike the absolute
++   * path this has to be fed to the gestures explicitly. */
++  handle_gestures_for_event_at (self,
++                                self->cursor->x + dx,
++                                self->cursor->y + dy,
++                                PHOC_EVENT_MOTION_NOTIFY,
++                                event, sizeof (*event));
++
+   phoc_cursor_pointer_motion (self,
+                               &event->pointer->base,
+                               dx,
+diff --git a/src/gesture-touch-swipe.c b/src/gesture-touch-swipe.c
+new file mode 100644
+index 0000000..df412cf
+--- /dev/null
++++ b/src/gesture-touch-swipe.c
+@@ -0,0 +1,393 @@
++/*
++ * Copyright (C) 2026 Phoc Contributors
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ *
++ * Based on gesture-edge-swipe.c which is
++ * Copyright (C) 2026 Phoc Contributors
++ * Based on gesture-swipe.c which is
++ * Copyright (C) 2021 Purism SPC
++ * Author: Guido Günther <agx@sigxcpu.org>
++ */
++
++#define G_LOG_DOMAIN "phoc-gesture-touch-swipe"
++
++#include "phoc-config.h"
++
++#include <math.h>
++
++#include "desktop.h"
++#include "gesture-touch-swipe.h"
++#include "output.h"
++#include "server.h"
++
++/* Number of fingers the gesture requires.  Three fingers is what
++ * Android uses for "swipe down with three fingers to take a
++ * screenshot"; see reports/touch-feature-proposal-r91-20261213.md §3.2.
++ * Must match the `n-points` property set in phoc_gesture_touch_swipe_new()
++ * (the base class denies and drops every extra point). */
++#define N_FINGERS 3
++
++/* All fingers have to be put down within this window, otherwise the
++ * touch sequences are treated as unrelated (a late finger restarts the
++ * gesture).  Android requires the fingers to land together; a "second
++ * gesture" with one finger already resting must not fire. */
++#define MAX_START_SPREAD_MS 200
++
++/* Minimum vertical distance (in layout pixels) before a swipe is
++ * recognized, same floor as gesture-edge-swipe.c:MIN_THRESHOLD_PX. */
++#define MIN_THRESHOLD_PX 32.0
++
++/* Fraction of the output height the fingers have to travel downwards.
++ * Source: reports/touch-feature-proposal-r91-20261213.md §3.2
++ * ("纵向位移 ≥ 屏高 8–10%"), we take the upper end. */
++#define THRESHOLD_FRACTION 0.10
++
++/* Maximum horizontal deviation from a straight downward swipe, in
++ * degrees.  Same spirit as the "more horizontal than vertical" rule in
++ * gesture-edge-swipe.c: maybe_emit_back(): fingers of a hand never move
++ * perfectly vertical. */
++#define MAX_DEVIATION_DEG 30.0
++
++/* The three fingers have to start in the top band of the output (fraction
++ * of the output height).  Task r93-L2: "三指从顶部下滑"; the R91 proposal
++ * §3.2 suggested "start anywhere" (Android habit), so this is the knob to
++ * revisit on the device window - the constant is deliberately the single
++ * place to change it. */
++#define START_BAND_FRACTION 0.25
++
++typedef struct _TouchStart {
++  guint32 time_msec;
++  double  lx;
++  double  ly;
++} TouchStart;
++
++enum {
++  SCREENSHOT,
++  N_SIGNALS
++};
++static guint signals[N_SIGNALS];
++
++typedef struct _PhocGestureTouchSwipePrivate {
++  /* PhocEventSequence (touch id) -> TouchStart of every finger we track */
++  GHashTable *starts;
++
++  /* Reference point (centroid of the three fingers when they were all
++   * down) used for the distance/direction check */
++  gboolean have_start;
++  gboolean start_in_band;
++  double   start_cx;
++  double   start_cy;
++
++  guint emitted : 1;
++} PhocGestureTouchSwipePrivate;
++
++G_DEFINE_TYPE_WITH_PRIVATE (PhocGestureTouchSwipe, phoc_gesture_touch_swipe, PHOC_TYPE_GESTURE)
++
++static void
++touch_start_free (TouchStart *start)
++{
++  g_free (start);
++}
++
++
++static gboolean
++phoc_gesture_touch_swipe_filter_event (PhocGesture     *gesture,
++                                       const PhocEvent *event)
++{
++  switch (event->type) {
++  case PHOC_EVENT_TOUCH_BEGIN:
++  case PHOC_EVENT_TOUCH_UPDATE:
++  case PHOC_EVENT_TOUCH_END:
++  case PHOC_EVENT_TOUCH_CANCEL:
++    return FALSE;
++  default:
++    /* Touchpad gestures, mouse buttons and motion are not for us:
++     * a touchscreen gesture must never be driven by a pointer or a
++     * touchpad (PITFALLS #906). */
++    return TRUE;
++  }
++}
++
++
++static gboolean
++phoc_gesture_touch_swipe_get_output_box (double      lx,
++                                         double      ly,
++                                         struct wlr_box *box)
++{
++  PhocDesktop *desktop;
++  PhocOutput *output;
++
++  desktop = phoc_server_get_desktop (phoc_server_get_default ());
++  output = phoc_desktop_layout_get_output (desktop, lx, ly);
++  if (!output)
++    return FALSE;
++
++  wlr_output_layout_get_box (desktop->layout, output->wlr_output, box);
++
++  return TRUE;
++}
++
++
++static void
++phoc_gesture_touch_swipe_reset_state (PhocGestureTouchSwipe *self)
++{
++  PhocGestureTouchSwipePrivate *priv;
++
++  priv = phoc_gesture_touch_swipe_get_instance_private (self);
++
++  g_hash_table_remove_all (priv->starts);
++  priv->have_start = FALSE;
++  priv->start_in_band = FALSE;
++  priv->emitted = FALSE;
++}
++
++
++static void
++phoc_gesture_touch_swipe_maybe_set_start (PhocGestureTouchSwipe *self)
++{
++  PhocGestureTouchSwipePrivate *priv;
++  GHashTableIter iter;
++  TouchStart *start;
++  struct wlr_box box = { 0 };
++  double cx = 0, cy = 0;
++  guint n = 0;
++
++  priv = phoc_gesture_touch_swipe_get_instance_private (self);
++
++  /* Only once per touch sequence */
++  if (priv->have_start || priv->emitted)
++    return;
++
++  if (g_hash_table_size (priv->starts) != N_FINGERS)
++    return;
++
++  /* All three fingers must have been recognized by the framework first
++   * (this also drops the gesture as soon as a fourth finger lands) */
++  if (!phoc_gesture_is_recognized (PHOC_GESTURE (self)))
++    return;
++
++  g_hash_table_iter_init (&iter, priv->starts);
++  while (g_hash_table_iter_next (&iter, NULL, (gpointer *) &start)) {
++    cx += start->lx;
++    cy += start->ly;
++    n++;
++  }
++
++  if (n != N_FINGERS)
++    return;
++
++  priv->start_cx = cx / n;
++  priv->start_cy = cy / n;
++  priv->have_start = TRUE;
++
++  if (!phoc_gesture_touch_swipe_get_output_box (priv->start_cx, priv->start_cy, &box)) {
++    priv->start_in_band = FALSE;
++    return;
++  }
++
++  /* The swipe has to start in the top band of the output */
++  priv->start_in_band = priv->start_cy <= box.y + box.height * START_BAND_FRACTION;
++}
++
++
++static void
++phoc_gesture_touch_swipe_maybe_emit_screenshot (PhocGestureTouchSwipe *self,
++                                                double                 lx,
++                                                double                 ly)
++{
++  PhocGestureTouchSwipePrivate *priv;
++  struct wlr_box box = { 0 };
++  double dx, dy, threshold, max_dx;
++
++  priv = phoc_gesture_touch_swipe_get_instance_private (self);
++
++  if (priv->emitted || !priv->have_start || !priv->start_in_band)
++    return;
++
++  if (!phoc_gesture_is_recognized (PHOC_GESTURE (self)))
++    return;
++
++  if (!phoc_gesture_touch_swipe_get_output_box (priv->start_cx, priv->start_cy, &box))
++    return;
++
++  dx = lx - priv->start_cx;
++  dy = ly - priv->start_cy;
++
++  /* We only care about swipes towards the bottom of the screen */
++  if (dy <= 0)
++    return;
++
++  /* Allow for arched finger movement, but not for diagonal swipes */
++  max_dx = dy * tan (MAX_DEVIATION_DEG * M_PI / 180.0);
++  if (fabs (dx) > max_dx)
++    return;
++
++  threshold = MAX (MIN_THRESHOLD_PX, box.height * THRESHOLD_FRACTION);
++  if (dy < threshold)
++    return;
++
++  priv->emitted = TRUE;
++  g_signal_emit (self, signals[SCREENSHOT], 0);
++}
++
++
++static void
++phoc_gesture_touch_swipe_reset (PhocGesture *gesture)
++{
++  PhocGestureTouchSwipe *self = PHOC_GESTURE_TOUCH_SWIPE (gesture);
++
++  phoc_gesture_touch_swipe_reset_state (self);
++
++  PHOC_GESTURE_CLASS (phoc_gesture_touch_swipe_parent_class)->reset (gesture);
++}
++
++
++static gboolean
++phoc_gesture_touch_swipe_handle_event (PhocGesture     *gesture,
++                                       const PhocEvent *event,
++                                       double           lx,
++                                       double           ly)
++{
++  PhocGestureTouchSwipe *self = PHOC_GESTURE_TOUCH_SWIPE (gesture);
++  PhocGestureTouchSwipePrivate *priv;
++  PhocEventSequence *sequence;
++  gboolean retval;
++
++  priv = phoc_gesture_touch_swipe_get_instance_private (self);
++
++  switch (event->type) {
++  case PHOC_EVENT_TOUCH_BEGIN:
++  case PHOC_EVENT_TOUCH_UPDATE:
++  case PHOC_EVENT_TOUCH_END:
++  case PHOC_EVENT_TOUCH_CANCEL:
++    break;
++  default:
++    /* Everything but touch events is none of our business (PITFALLS #906) */
++    return FALSE;
++  }
++
++  sequence = phoc_event_get_event_sequence (event);
++
++  if (event->type == PHOC_EVENT_TOUCH_BEGIN) {
++    TouchStart *oldest, *start;
++    GHashTableIter iter;
++
++    if (g_hash_table_size (priv->starts) >= N_FINGERS) {
++      /* A fourth finger: the base class denies that sequence; stop
++       * tracking the gesture (recognition is dropped as well). */
++      g_hash_table_remove_all (priv->starts);
++      priv->have_start = FALSE;
++      priv->emitted = FALSE;
++    } else if (!g_hash_table_contains (priv->starts, sequence)) {
++      /* Drop a stale first finger that was put down too long ago */
++      oldest = NULL;
++      g_hash_table_iter_init (&iter, priv->starts);
++      while (g_hash_table_iter_next (&iter, NULL, (gpointer *) &start)) {
++        if (!oldest || start->time_msec < oldest->time_msec)
++          oldest = start;
++      }
++      if (oldest &&
++          phoc_event_get_time (event) > oldest->time_msec + MAX_START_SPREAD_MS) {
++        g_hash_table_remove_all (priv->starts);
++        priv->have_start = FALSE;
++        priv->emitted = FALSE;
++      }
++
++      start = g_new0 (TouchStart, 1);
++      start->time_msec = phoc_event_get_time (event);
++      start->lx = lx;
++      start->ly = ly;
++      g_hash_table_insert (priv->starts, sequence, start);
++    }
++  }
++
++  retval = PHOC_GESTURE_CLASS (phoc_gesture_touch_swipe_parent_class)->handle_event (gesture,
++                                                                                     event, lx, ly);
++
++  switch (event->type) {
++  case PHOC_EVENT_TOUCH_BEGIN:
++    phoc_gesture_touch_swipe_maybe_set_start (self);
++    break;
++  case PHOC_EVENT_TOUCH_UPDATE:
++    phoc_gesture_touch_swipe_maybe_emit_screenshot (self, lx, ly);
++    break;
++  case PHOC_EVENT_TOUCH_END:
++  case PHOC_EVENT_TOUCH_CANCEL:
++    g_hash_table_remove (priv->starts, sequence);
++    if (g_hash_table_size (priv->starts) == 0) {
++      /* Nothing left on the screen: next touch is a new gesture */
++      priv->have_start = FALSE;
++      priv->start_in_band = FALSE;
++      priv->emitted = FALSE;
++    }
++    break;
++  default:
++    break;
++  }
++
++  return retval;
++}
++
++
++static void
++phoc_gesture_touch_swipe_finalize (GObject *object)
++{
++  PhocGestureTouchSwipe *self = PHOC_GESTURE_TOUCH_SWIPE (object);
++  PhocGestureTouchSwipePrivate *priv;
++
++  priv = phoc_gesture_touch_swipe_get_instance_private (self);
++
++  g_clear_pointer (&priv->starts, g_hash_table_destroy);
++
++  G_OBJECT_CLASS (phoc_gesture_touch_swipe_parent_class)->finalize (object);
++}
++
++
++static void
++phoc_gesture_touch_swipe_class_init (PhocGestureTouchSwipeClass *klass)
++{
++  GObjectClass *object_class = G_OBJECT_CLASS (klass);
++  PhocGestureClass *gesture_class = PHOC_GESTURE_CLASS (klass);
++
++  object_class->finalize = phoc_gesture_touch_swipe_finalize;
++
++  gesture_class->filter_event = phoc_gesture_touch_swipe_filter_event;
++  gesture_class->handle_event = phoc_gesture_touch_swipe_handle_event;
++  gesture_class->reset = phoc_gesture_touch_swipe_reset;
++
++  /**
++   * PhocGestureTouchSwipe::screenshot:
++   * @self: The gesture
++   *
++   * Emitted when a three finger swipe downwards (starting in the top
++   * band of an output) passed the recognition threshold.
++   */
++  signals[SCREENSHOT] =
++    g_signal_new ("screenshot",
++                  G_TYPE_FROM_CLASS (klass),
++                  G_SIGNAL_RUN_LAST,
++                  0, NULL, NULL, NULL,
++                  G_TYPE_NONE, 0);
++}
++
++
++static void
++phoc_gesture_touch_swipe_init (PhocGestureTouchSwipe *self)
++{
++  PhocGestureTouchSwipePrivate *priv;
++
++  priv = phoc_gesture_touch_swipe_get_instance_private (self);
++
++  priv->starts = g_hash_table_new_full (g_direct_hash, g_direct_equal, NULL,
++                                        (GDestroyNotify) touch_start_free);
++}
++
++
++PhocGestureTouchSwipe *
++phoc_gesture_touch_swipe_new (void)
++{
++  return g_object_new (PHOC_TYPE_GESTURE_TOUCH_SWIPE,
++                       "n-points", N_FINGERS,
++                       NULL);
++}
+diff --git a/src/gesture-touch-swipe.h b/src/gesture-touch-swipe.h
+new file mode 100644
+index 0000000..ea94d9a
+--- /dev/null
++++ b/src/gesture-touch-swipe.h
+@@ -0,0 +1,55 @@
++/*
++ * Copyright (C) 2026 Phoc Contributors
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ *
++ * Based on gesture-edge-swipe.h which is
++ * Copyright (C) 2026 Phoc Contributors
++ * Based on gesture-swipe.h which is
++ * Copyright (C) 2021 Purism SPC
++ * Author: Guido Günther <agx@sigxcpu.org>
++ */
++#pragma once
++
++#include "gesture.h"
++
++G_BEGIN_DECLS
++
++#define PHOC_TYPE_GESTURE_TOUCH_SWIPE (phoc_gesture_touch_swipe_get_type ())
++
++G_DECLARE_DERIVABLE_TYPE (PhocGestureTouchSwipe,
++                          phoc_gesture_touch_swipe,
++                          PHOC, GESTURE_TOUCH_SWIPE,
++                          PhocGesture)
++
++struct _PhocGestureTouchSwipeClass
++{
++  PhocGestureClass parent_class;
++};
++
++/**
++ * PhocGestureTouchSwipe:
++ *
++ * `PhocGestureTouchSwipe` is a `PhocGesture` for a multi finger swipe
++ * on a touchscreen that starts in the top band of an output and moves
++ * downwards.
++ *
++ * Unlike [type@GestureSwipe] it is *not* based on
++ * [type@GestureSingle]: wlroots reports no touchpad style swipe events
++ * for touchscreens, so the number of fingers is tracked by the gesture
++ * framework itself (via the `n-points` property).
++ *
++ * The gesture only ever looks at `PHOC_EVENT_TOUCH_*` events; every
++ * other event type is filtered out so a pointer or touchpad driven
++ * gesture can never be triggered by it.
++ *
++ * When the downward threshold is passed the
++ * [signal@Phoc.GestureTouchSwipe::screenshot] signal is emitted.  The
++ * gesture does not claim the touch sequences itself; the user of the
++ * gesture is responsible for cancelling the touch sequences (see
++ * `send_touch_cancel()`) so the events don't reach the client under
++ * the fingers.
++ */
++PhocGestureTouchSwipe *phoc_gesture_touch_swipe_new (void);
++
++G_END_DECLS
+diff --git a/src/meson.build b/src/meson.build
+index 6bcf4a6..60022b1 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -55,6 +55,8 @@ sources = files(
+   'gesture-single.h',
+   'gesture-swipe.c',
+   'gesture-swipe.h',
++  'gesture-touch-swipe.c',
++  'gesture-touch-swipe.h',
+   'gesture-zoom.c',
+   'gesture-zoom.h',
+   'gesture.c',
