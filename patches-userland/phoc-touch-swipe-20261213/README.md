@@ -187,14 +187,28 @@ r94 的件（`7f0bc336…`）建在 `phoc-059-rebase`（`0edc953`）⇒ 上机�
 |---|---|
 | 在役基座 | worktree `~/elden-cache/wt/phoc-pointer-drag-r77` HEAD **`28370f6`** + `patches-userland/phoc-pointer-drag-20261211/0001-*.patch`（t125 指针拖拽） |
 | 基座可复现 | `git worktree add --detach /tmp/phoc-r95-base 28370f6` → `git apply t125` ⇒ `src/cursor.c` sha256 **`34b6a076…e5a0`**，与在役 worktree 的 `cursor.c` **逐字节相等**（`diff -q` 空） |
-| 本补丁 | `0001-on-inservice-base-28370f6-t125.patch`（4 文件 **640+/10−**；在本轮基座上 `git apply` 直接 rc=0，无冲突，cursor.c 两处上下文偏移 +53 行） |
+| 本补丁 | `0001-on-inservice-base-28370f6-t125.patch`（4 文件 **679+/10−**；在本轮基座上 `git apply` 直接 rc=0，无冲突，cursor.c 两处上下文偏移 +53 行；含 r95c 的「真文件名 + 在途闸 + NULL 守卫」，见 §7） |
 | 与 r93 补丁的差 | 只有 `src/cursor.c` 的上下文（基座多了 t125 + tap 两处改动）；`gesture-touch-swipe.{c,h}` 与 `meson.build` 逐字节相同 |
 | 构建 | aarch64 sid chroot：`out/phoc-touch-swipe/aarch64-r95.log`（debug 件，不上机）与 `out/phoc-touch-swipe/aarch64-r95b-release.log`（`-Dbuildtype=release`，对齐在役件形态）；配方同 §2.2（`--name r95b-touch-swipe-release`、`--subprojects-from /opt/elden/arm64-sid/build-phoc-src0580/phoc`） |
-| **待上机件** | `out/phoc-touch-swipe/r95/phoc-r95b-gesture`：842 664 B（在役件 839 656 B）、sha256 **`591b8d1b78747d7a115251980939ebdf885262b9d6e750ee1868a7051e7c34a1`**、无 `.debug_info` |
+| 出件（r95b，首测缺陷见 §7） | `out/phoc-touch-swipe/r95/phoc-r95b-gesture`：842 664 B、sha256 `591b8d1b78747d7a115251980939ebdf885262b9d6e750ee1868a7051e7c34a1` |
+| **当前在役件（r95c）** | `out/phoc-touch-swipe/r95/phoc-r95c-gesture`：843 056 B、sha256 **`72bd283c6c87e07f939ae463606f9f613dcc7dafea42a49b71e7d5c4f993b756`**、无 `.debug_info` |
 | ★**RUNPATH**（PITFALLS #923） | 主机侧必须 `patchelf --set-rpath '$ORIGIN:/opt/elden-phoc-059'`：chroot 产物默认是 `$ORIGIN/../subprojects/wlroots-0.20.x`，装到 `/usr/bin` 后失效 ⇒ 加载发行版 `/usr/lib/.../libwlroots-0.20.so` 而不是 `/opt/elden-phoc-059/libwlroots-0.20.so`（r94 上机件 `7f0bc336…` 就是这么跑的 ⇒ **DPU 崩溃不能直接归因给补丁**） |
 | 符号判据 | `nm | grep -c phoc_gesture_touch_swipe_new` = 1；`grep -ac PhocGestureTouchSwipe` release = **2**（debug = 3）；`grep -ac 'org/gnome/Shell/Screenshot'` = 1 |
 
-> 上机仍未做：先整机重启修音频（`check-doctor` 两条音频门红 = `PITFALLS #922`），再一次性设备窗
-> `scp scripts/phoc-install.sh`（设备上的 `/root/phoc-install.sh` 是旧拷贝，divert 判据会误报缺失）→ `phoc-install.sh --install` →
-> `systemctl stop greetd` → 等 8–10 s（`loginctl list-sessions` 里 1001 会话已消失）→ `start` → `--check` 验 `rpath:` 与 `PhocGestureTouchSwipe`。
+> 上机流程（r95 已跑通两次）：`scp scripts/phoc-install.sh`（设备上的 `/root/phoc-install.sh` 是旧拷贝，divert 判据会误报缺失）→
+> `phoc-install.sh --install` → `systemctl stop greetd` → 等 8–10 s（`loginctl list-sessions` 里 1001 greeter 会话消失）→ `start` → `--check` 验 `rpath:` 与 `PhocGestureTouchSwipe`。
 > 回滚 = `install -m0755 /root/phoc-current-r94 /usr/bin/phoc` + 一次 greetd stop/start。
+
+## 7. r95c：真手指首测暴露的两个缺陷 + 修正（2026-12-13 21:2x–21:3x）
+
+用户首测原话：「三指下滑没反应，划多了反而 phosh 重启」。journal 显示 **手势每次都触发了**（`Screenshot request was refused by phosh` ×7），
+缺陷在「怎么调用 phosh」这一层：
+
+| # | 缺陷 | 证据（源码 / 实测） | 修正 |
+|---|---|---|---|
+| 1 | `filename=""` 不是「自动文件名」，是**剪贴板模式** | phosh `src/screenshot-manager.c`：`self->frames->filename = build_dbus_filename (arg_filename);`、`copy_to_clipboard = !self->frames->filename`。设备实测 `Screenshot false false ""` ⇒ `(true,'')` 且无文件；传路径 ⇒ `(true,'/tmp/x.png')` 且落盘 | 自己拼唯一文件名 `…/Screenshot from %Y-%m-%d %H:%M:%S.png`（冲突加 `(n)`，目录 = `XDG_PICTURES_DIR`） |
+| 2 | 连划被 phosh 硬拒 | `phosh_screenshot_manager_do_screenshot()`：`if (self->frames) { g_debug("Screenshot already in progress"); return FALSE; }` | 加 `s_screenshot_in_flight`：一次只允许一个请求在途（成功/失败都清） |
+| 3（加固） | `send_touch_cancel()` 不查 surface | — | `point->surface` NULL 守卫 |
+
+> 会话在 21:21:20 死过一次（phoc 先退、phosh 后见 `连接被对方重置`），无 dmesg 痕迹且当时没开 core dump
+> ⇒ 根因未定；已开 `/var/lib/coredump` + greetd `LimitCORE=infinity`，再复现就有 backtrace。

@@ -1,5 +1,5 @@
 diff --git a/src/cursor.c b/src/cursor.c
-index ea7f613..b29c10f 100644
+index ea7f613..b389f9e 100644
 --- a/src/cursor.c
 +++ b/src/cursor.c
 @@ -14,6 +14,7 @@
@@ -161,7 +161,7 @@ index ea7f613..b29c10f 100644
    g_debug ("%s", __func__);
  }
  
-@@ -1209,12 +1274,110 @@ on_edge_swipe_back (PhocGestureEdgeSwipe    *gesture,
+@@ -1209,12 +1274,149 @@ on_edge_swipe_back (PhocGestureEdgeSwipe    *gesture,
      phoc_view_close (view);
  }
  
@@ -178,6 +178,10 @@ index ea7f613..b29c10f 100644
 +#define PHOC_SCREENSHOT_OBJECT_PATH "/org/gnome/Shell/Screenshot"
 +#define PHOC_SCREENSHOT_INTERFACE "org.gnome.Shell.Screenshot"
 +#define PHOC_SCREENSHOT_TIMEOUT_MS 5000
++
++/* phosh refuses a Screenshot() while one is still in progress, so a burst of
++ * gestures must not queue up: only one request is in flight at a time. */
++static gboolean s_screenshot_in_flight = FALSE;
 +
 +static void
 +on_screenshot_call_done (GObject      *source_object,
@@ -196,10 +200,38 @@ index ea7f613..b29c10f 100644
 +  }
 +
 +  g_variant_get (reply, "(b&s)", &success, &filename_used);
++  s_screenshot_in_flight = FALSE;
 +  if (!success)
-+    g_warning ("Screenshot request was refused by phosh");
++    g_warning ("Screenshot request was refused by phosh (target '%s')", filename_used);
 +  else
-+    g_debug ("Screenshot written to %s", filename_used);
++    g_debug ("Screenshot request accepted (target '%s')", filename_used);
++}
++
++/* phosh's Screenshot() treats an empty filename as "put it on the clipboard"
++ * and then returns success without writing anything: pass a real path in the
++ * user's pictures directory instead.  The name mirrors what phosh itself
++ * generates for its own screenshots. */
++static char *
++phoc_cursor_screenshot_filename (void)
++{
++  g_autoptr (GDateTime) now = g_date_time_new_now_local ();
++  g_autofree char *stamp = g_date_time_format (now, "%Y-%m-%d %H:%M:%S");
++  const char *dir = g_get_user_special_dir (G_USER_DIRECTORY_PICTURES);
++
++  if (!dir)
++    dir = g_get_home_dir ();
++
++  for (int i = 0; i < 100; i++) {
++    g_autofree char *path = i == 0
++      ? g_strdup_printf ("%s/Screenshot from %s.png", dir, stamp)
++      : g_strdup_printf ("%s/Screenshot from %s (%d).png", dir, stamp, i);
++
++    if (!g_file_test (path, G_FILE_TEST_EXISTS))
++      return g_strdup (path);
++  }
++
++  return g_strdup_printf ("%s/Screenshot from %s (%" G_GINT64_FORMAT ").png",
++                          dir, stamp, g_get_real_time ());
 +}
 +
 +static void
@@ -213,16 +245,19 @@ index ea7f613..b29c10f 100644
 +  connection = g_bus_get_finish (res, &error);
 +  if (!connection) {
 +    g_warning ("Failed to get session bus: %s", error->message);
++    s_screenshot_in_flight = FALSE;
 +    return;
 +  }
++
++  g_autofree char *filename = phoc_cursor_screenshot_filename ();
 +
 +  g_dbus_connection_call (connection,
 +                          PHOC_SCREENSHOT_BUS_NAME,
 +                          PHOC_SCREENSHOT_OBJECT_PATH,
 +                          PHOC_SCREENSHOT_INTERFACE,
 +                          "Screenshot",
-+                          /* include_cursor, flash, filename (empty = auto) */
-+                          g_variant_new ("(bbs)", FALSE, FALSE, ""),
++                          /* include_cursor, flash, filename */
++                          g_variant_new ("(bbs)", FALSE, FALSE, filename),
 +                          NULL,
 +                          G_DBUS_CALL_FLAGS_NONE,
 +                          PHOC_SCREENSHOT_TIMEOUT_MS,
@@ -235,6 +270,10 @@ index ea7f613..b29c10f 100644
 +static void
 +phoc_cursor_take_screenshot (void)
 +{
++  if (s_screenshot_in_flight)
++    return;
++
++  s_screenshot_in_flight = TRUE;
 +  g_bus_get (G_BUS_TYPE_SESSION, NULL, on_screenshot_bus_ready, NULL);
 +}
 +
@@ -254,7 +293,7 @@ index ea7f613..b29c10f 100644
 +    struct wlr_touch_point *point;
 +
 +    point = wlr_seat_touch_get_point (self->seat->seat, GPOINTER_TO_INT (l->data));
-+    if (point)
++    if (point && point->surface)
 +      send_touch_cancel (self->seat, point->surface);
 +  }
 +  g_list_free (sequences);
@@ -272,7 +311,7 @@ index ea7f613..b29c10f 100644
    PhocCursorPrivate *priv = phoc_cursor_get_instance_private (self);
  
    self->cursor = wlr_cursor_create ();
-@@ -1247,6 +1410,15 @@ phoc_cursor_init (PhocCursor *self)
+@@ -1247,6 +1449,15 @@ phoc_cursor_init (PhocCursor *self)
    edge_swipe_gesture = phoc_gesture_edge_swipe_new ();
    g_signal_connect (edge_swipe_gesture, "back", G_CALLBACK (on_edge_swipe_back), self);
    phoc_cursor_add_gesture (self, PHOC_GESTURE (edge_swipe_gesture));
@@ -288,7 +327,7 @@ index ea7f613..b29c10f 100644
  }
  
  
-@@ -1509,6 +1681,14 @@ handle_pointer_motion_relative (struct wl_listener *listener, void *data)
+@@ -1509,6 +1720,14 @@ handle_pointer_motion_relative (struct wl_listener *listener, void *data)
    double dx = event->delta_x;
    double dy = event->delta_y;
  

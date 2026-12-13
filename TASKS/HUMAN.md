@@ -29,7 +29,7 @@
 ## B. 真手指 / 现场目视类（设备在机时一次做完，顺序我排）
 | # | 动作 | 用时 | 判据 | 指针 |
 |---|---|---|---|---|
-| **H53** | **T132 P2 三指下滑截图真手指验收（2 分钟）**：r95 件已上机（`591b8d1b…`，20:49 会话已起来）⇒ **C7**：顶栏 25% 带内**三指下滑** ⇒ `~/图片/Screenshots/` 新增 PNG（`ls -t "$(xdg-user-dir PICTURES)/Screenshots/" \| head -1`）+ 页面/列表**不滚动**；**C8 阴性对照**：单指/双指下滑**零变化**、单指侧滑仍只关窗（D13 零回归）。不过就回滚：`install -m0755 /root/phoc-current-r94 /usr/bin/phoc && systemctl stop greetd && sleep 10 && systemctl start greetd` | ~2 min | 同上（真手指，注入验不了手势 = `PITFALLS #760`） | `TASKS/next/T132.md` §0b、`reports/phoc-touch-swipe-20261213.md` §5.7 |
+| **H53** | **T132 P2 三指下滑截图真手指验收（2 分钟）**：**当前在役件 = `72bd283c…`（r95c）**；前两代（`591b8d1b…`）首测只触发手势不出图（空 filename = 剪贴板模式）且连划会被拒 ⇒ 已修⇒ **C7**：顶栏 25% 带内**三指下滑** ⇒ `~/图片/Screenshots/` 新增 PNG（`ls -t "$(xdg-user-dir PICTURES)/Screenshots/" \| head -1`）+ 页面/列表**不滚动**；**C8 阴性对照**：单指/双指下滑**零变化**、单指侧滑仍只关窗（D13 零回归）。不过就回滚：`install -m0755 /root/phoc-current-r94 /usr/bin/phoc && systemctl stop greetd && sleep 10 && systemctl start greetd` | ~2 min | 同上（真手指，注入验不了手势 = `PITFALLS #760`） | `TASKS/next/T132.md` §0b、`reports/phoc-touch-swipe-20261213.md` §5.7 |
 | **H5** | **nt36536 触屏 `evtest` 真手指验收**（T86 只剩这一条：`reset-gpios` 不在设备 DT ⇒ 走 B「驱动 optional」路线） | ~5 min | `evtest` 出 X/Y 坐标 + 触摸/抬起事件成对 | `TASKS/next/T86.md`  （源 = `TASKS/next/T86.md`，2026-12-08 迁移盘点） |
 | **H7** | **撕屏取证 + 音色听感**（T80 两条归人的判据） | ~10 min | 撕屏：滑窗时截图留档；音色：主观描述「闷/尖/正常」 | `TASKS/next/T80.md`  （源 = `TASKS/next/T80.md`，2026-12-08 迁移盘点） |
 | **H8** | **物理重启许可**（每次需要时） | — | 动作 = 每次物理重启前向用户口头要一次许可（历史结论见文末「已完成」H8） | 本文件末「已完成」H8 |

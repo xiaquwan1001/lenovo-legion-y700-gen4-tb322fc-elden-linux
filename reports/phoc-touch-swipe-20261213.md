@@ -330,3 +330,35 @@ diff -q src/cursor.c ~/elden-cache/wt/phoc-pointer-drag-r77/src/cursor.c   # 空
 - ⇒ **r94 的 DPU 崩溃无法再归因给手势补丁**；剩下的变量 = wlroots 来源（#923）+ 基座（28370f6 vs 0edc953）。
 - **仍待真手指**：C7（三指从顶部下滑出图且页面不滚动）、C8（单/双指下滑零变化、单指侧滑仍只关窗）。
   回滚命令：`install -m0755 /root/phoc-current-r94 /usr/bin/phoc` + `systemctl stop greetd` → 等 → `start greetd`。
+
+### 5.8 真手指首测（2026-12-13 21:21）：**手势识别成功，但（a）不出图（b）连划后会话重启**
+
+用户原话：「三指下滑没反应，划多了反而 phosh 重启」。journal 读数（`phoc[26595]`）：
+
+```
+21:21:01 / :07 / :11 / :18 / :19 / :19 / :20  Screenshot request was refused by phosh   (×7)
+21:21:20  phosh[26711]: Error reading events from display: 连接被对方重置
+21:21:20  seatd: Client disconnected → greetd: session closed（phoc 先死，phosh 后感知）
+```
+
+⇒ **① 手势路径本身是通的**（每次都触发了截图请求）；两个问题：
+
+1. **`filename=""` 在 phosh 里 = 剪贴板模式，不是「自动文件名」**（phosh `src/screenshot-manager.c:1101,1129`：
+   `self->frames->filename = build_dbus_filename (arg_filename)`，
+   `self->frames->copy_to_clipboard = !self->frames->filename`）⇒ 即使成功也**一个文件都不写**。
+   实测（设备上 `gdbus call … Screenshot false false ""`）= `(true, '')` 且 `~/图片/Screenshots/` 无新文件；
+   而传具体路径 = `(true, '/tmp/…png')` 且文件落地。
+2. **连划会被拒**：`phosh_screenshot_manager_do_screenshot()` 在 `self->frames != NULL`（已有一次在途）时直接 `return FALSE`
+   ⇒ 连划就是「拒绝 + 浪费一次手势」，而不是排队。我们原先每次手势都无节流地发请求。
+3. **会话死亡**：phoc 在 21:21:20 先退出（无 dmesg `segfault`/`OOPS`、`core_pattern=core` 且当时未开 core dump）
+   ⇒ **根因未定**；重启后单次 swipe 不再致死。本轮已把 core dump 打开（`core_pattern=/var/lib/coredump/core.%e.%p.%t`
+   + greetd `LimitCORE=infinity` drop-in），下次复现可直接拿 backtrace。
+
+### 5.9 r95c 修正件（离线出件中）
+
+| 改什么 | 为什么 |
+|---|---|
+| 传**真文件名** `…/Screenshot from %Y-%m-%d %H:%M:%S.png`（冲突自动加 `(n)`，目录取 `XDG_PICTURES_DIR`） | 空串在 phosh 里是剪贴板模式，不落盘 |
+| **一次只允许一个截图请求在途**（`s_screenshot_in_flight`，完成/失败都清） | phosh 在途时直接拒，连划只会刷 `refused` |
+| `point->surface` **NULL 守卫** | `send_touch_cancel()` 不检查 surface，避免拿 NULL 进去 |
+| 日志打全回复 `(success, target)` | 才能区分「拒绝」与「真写了文件」 |
