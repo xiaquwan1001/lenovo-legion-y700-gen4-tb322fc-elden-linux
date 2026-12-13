@@ -1,10 +1,11 @@
 # T133 — phosh-mobile-settings：把「标记为自适应」做进 UI（issue #26）
 
-> **状态（2026-12-13）**：代码写完、chroot 构建 PASS（含新单测 8 条全过）、自编件已 divert+hold 上机，
-> **C1/C2 在真机与 headless cage 两处都有截图**；**C3/C5 的列表改写逻辑由 8 条单测覆盖，但「在 UI 里点开关」这一步本轮
-> 没能取证**（指针注入三次尝试都不落点，见 §6），**C4 待改前/改后两次 app grid 对账**。
+> **状态（2026-12-13 收口）**：代码写完、chroot 构建 PASS（含新单测 8 条全过）、自编件已 divert+hold 上机，
+> **C1–C6 全部 PASS**：C3（UI 开关写 gsettings）有真手指与诊断钩子两路读数，C4（adaptive 过滤的 app grid 出现/消失）
+> 有改前/改后截图对账，C5（关开关 / Reset 撤回）读数与改前**逐字相等**——全部实测见 §10 与
+> `out/t133-pms/c3-c5-c4-readings.txt`。下一步只剩上游 #26 的评论（先报形态、等一句认可再开 MR）。
 > 上游 #26 的形态要求已从讨论里取到（guido 2026-11-30：**新面板 + 每 app 一个子页 + reset**），本实现照此做。
-> 源码树：`~/src/pms-133-adaptive`（分支 `applications-panel-26`，提交 `bb6525b`，基于 `main` @ `193e5e1`）；
+> 源码树：`~/src/pms-133-adaptive`（分支 `applications-panel-26`，提交 `53eff94`，基于 `main` @ `193e5e1`）；
 > 补丁：`patches-userland/pms-applications-panel-26/`；产物/截图：`out/t133-pms/`（`SHA256SUMS` 为真源）。
 
 ## 1 上游形态（来自 #26 讨论，判据 = GitLab API notes）
@@ -85,9 +86,9 @@ apt-get install --reinstall -y phosh-mobile-settings`。
 |---|---|---|---|
 | C1 | 自编件能起且版本可辨、无崩溃 | **PASS** | 进程存活 + `~/Pictures` 外截图（`out/t133-pms/shot-t133-cage-apps.png`）；journal 无 abort（早前一次 abort 是自造的三条 bug，见 §7） |
 | C2 | 新页列出 app grid 应用（含未标记自适应的具体样本） | **PASS** | 截图：面板「Applications」列出 `apk-manager.desktop` / `nm-connection-editor.desktop` / `elden-screencast.desktop` 等（均为桌面文件未声明 mobile 的样本） |
-| C3 | 开开关后 `force-adaptive` 真被写入 | **逻辑 PASS / UI 点击未取证** | `tests/test-force-adaptive.c` 8 条 PASS（`meson test force-adaptive`）；UI 侧一条链 `notify::active → set_forced_adaptive() → ms_force_adaptive_strv() → g_settings_set_strv()`；本轮点击注入没落到行上（§6） |
-| C4 | 行为级：重开会话后该 app 在 mobile app grid 出现 | **未取证** | 需先把 `app-filter-mode` 切到 adaptive（当前设备 = `none`，app grid 底部显示 "Show Only Mobile Friendly Apps"），再改前/改后两次截图对账 |
-| C5 | 关开关能撤回（幂等、不重复追加、不留空串） | **逻辑 PASS / UI 点击未取证** | 单测覆盖 add-is-idempotent / remove / remove-missing / drops-duplicates |
+| C3 | 开开关后 `force-adaptive` 真被写入 | **PASS**（真手指 + 钩子两路） | 用户真机点 apk-manager / MiniNCM → 应用日志 `Marking application '…' as adaptive` + gsettings 追加该 id；钩子版逐行读数见 §10 与 `out/t133-pms/c3-c5-c4-readings.txt`；截图 `shot-real-subpage-minincom-on.png` |
+| C4 | 行为级：重开会话后该 app 在 mobile app grid 出现 | **PASS**（live 生效，无需重启） | `app-filter-mode=['adaptive']`；`nm-connection-editor.desktop` 未标记 → 过滤后 9 个 app 无「高级网络配置」；加入后 2 s 内变 10 个且出现（`shot-c4-grid-before.png` / `shot-c4-grid-after.png`）。**前提坑见 §10**（ydotoold 的 pointer 会把 tablet 判成 docked ⇒ 过滤不生效） |
+| C5 | 关开关能撤回（幂等、不重复追加、不留空串） | **PASS** | 钩子读数：after-switch-off 与 before **逐字相等**；Reset 按钮同样回到 before 且开关 `active=0`（§10）；单测另覆盖 add-is-idempotent / remove / remove-missing / drops-duplicates |
 | C6 | 在役 phosh/phoc/stevia 件未被本条目改动 | **PASS** | `dpkg -V phosh phoc phosh-osk-stevia` 无输出；本条目只新增一条已登记 divert（`versions/local-bins.tsv`） |
 
 ## 6 卡点：真机会话在锁屏，screencopy 拍不到（这不是本补丁的问题）
@@ -149,8 +150,36 @@ GTK 4 的 `GtkListBox::row-activated` 回调**只带一个参数**（`GtkListBox
 → 日志 `Opening per application page for 'apk-manager.desktop'`、子页面正常弹出、无断言；
 设备已装修复版 `/usr/bin/phosh-mobile-settings` = `77b869fcabbbd601aa6dd4445653dfb774f631f5f307d373052b8d141e6dcf5d`。
 
-**C3/C5 诊断钩子的读数（未完成）**：把开关与 Reset 用 `gtk_switch_set_active()` / `gtk_widget_activate()` 打，
-`force-adaptive` 三次读数都不变（`[firefox-esr.desktop,org.gnome.Todo.desktop]`）——说明钩子从窗口树里抓到的
-`GtkSwitch` / `GtkButton` 不是子页里那两个（AdwDialog 在 AdwDialogHost 里，遍历顺序/层级还没对上），
-或者 `update_widgets()` 的 `updating` 保护挡住了。**这不是产品代码的结论**，下次要么让钩子精确定位子页、
-要么直接真手指点（设备已装修复版，一步就能验）。
+**C3/C5 诊断钩子的读数（已补齐，见 §10）**：上一版钩子读不到，原因是它从窗口树里直接抓第一个 `GtkSwitch`/
+`GtkButton`，抓到的不是子页里那两个（AdwDialog 挂在 AdwDialogHost 下）。改正 = 先遍历到 `MS_TYPE_APPLICATION_DIALOG`
+节点再在其中取 `GTK_TYPE_SWITCH` / `GTK_TYPE_BUTTON`；读数与真手指两路一致，**不是产品代码的问题**。
+
+## 10 C3/C4/C5 上机读数（2026-12-13 15:16–15:40）
+
+**真源**：`out/t133-pms/c3-c5-c4-readings.txt`（逐行读数 + 命令）、截图 `shot-real-subpage-*.png` / `shot-c4-grid-*.png`。
+
+- **C3**：两路互相印证。① 用户真手指：点 `apk-manager.desktop` / `io.github.xiaquwan1001.MiniNCM.desktop` 的子页开关，
+  应用日志 `Marking application '<id>' as adaptive`，`gsettings get mobi.phosh.shell force-adaptive` 随即追加该 id；
+  ② 诊断钩子（env 开关、临时、源码 diff 存 `out/t133-pms/diag-toggle-hook.patch`、**不在补丁里**）：
+  遍历到 `MS_TYPE_APPLICATION_DIALOG` 再取其中的 `GTK_TYPE_SWITCH` 后 `gtk_switch_set_active()`，
+  读数 `before → +nm-connection-editor.desktop`。
+- **C5**：同一钩子三次读数 `after-switch-off` / `after-reset-button` 都与 `before` **逐字相等**，
+  且 Reset 后开关 `active=0`；Reset 按钮 `label='Reset'` 是从子页里取到的那个（不是别处的按钮）。
+- **C4（有一个必须先满足的坑）**：phosh 的 `app-grid` `filter-adaptive` 绑在 `docked_manager.enabled` 的**反**值上，
+  而 docked 判定看 seat 有没有 POINTER。本机 `ydotoold virtual device`（`mouse1`）一直在 ⇒ wl_caps 有 POINTER
+  ⇒ tablet 被判成 desktop mimicry ⇒ **docked ⇒ 过滤不生效**（这解释了此前 app grid 里什么 app 都在）。
+  `systemctl --user stop ydotool.service` 后设备消失、mimicry 回到 tablet、过滤生效：
+  `app-filter-mode=['adaptive']` 下 grid 只剩 9 个自适应 app（无「高级网络配置」）；把 `nm-connection-editor.desktop`
+  加进 `force-adaptive` 后 **2 s 内**（live，`changed::force-adaptive`）变 10 个并出现。取证完已复位
+  （force-adaptive 回到用户那 4 项、`ydotool.service` 重新 active）。
+- **C6 复检**：`dpkg -V phosh phoc phosh-osk-stevia` 仍无输出；divert/hold 仍在位，`/usr/bin/phosh-mobile-settings`
+  sha256 = `77b869f…`，`.dpkg-dist` = `765a0acf…`。
+
+## 11 上游 #26：形态评论已发（2026-12-13 15:41）
+
+- `POST /projects/21486/issues/26/notes` → HTTP 201，note id **2964821**
+  <https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/issues/26#note_2964821>；
+  正文 `out/t133-pms/issue26-comment-draft.md`，外发登记 `out/t133-pms/SENT.md`。
+- 内容 = 形态说明 + C3/C4/C5 实测读数（含 before/after 两张 app grid 与子页截图）+ 一条「dock 判定吃掉过滤」的旁证 +
+  「准备按 main 发 MR（只加 UI）」的意向；AI 辅助披露在末段。
+- **MR 未开**（按 T133 §5 第 7 步等 guido 一句认可）；条目状态 = 阶段性达标（C1–C6 全 PASS，MR 待开）。

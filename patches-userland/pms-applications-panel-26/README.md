@@ -6,7 +6,7 @@
 ## 意见与读数
 
 - 报告：`reports/t133-pms-adaptive-apps-20261213.md`（构建配方、判据读数、三个自造 bug、回退命令）
-- 本地源码树：`~/src/pms-133-adaptive`（分支 `applications-panel-26`，提交 `bb6525b`，基于上游 `main@193e5e1`）
+- 本地源码树：`~/src/pms-133-adaptive`（分支 `applications-panel-26`，提交 `53eff94`，基于上游 `main@193e5e1`）
 - 补丁：`0001-pms-applications-panel-adaptive.patch`（1021 行，含两个新面板文件 + 两个模板 + 一个单测）
 
 ## 改动清单
@@ -26,8 +26,11 @@
 - 安装口径：`dpkg-divert` + `apt-mark hold` + `versions/local-bins.tsv` 登记（PITFALLS #654）
 - 回退：`apt-mark unhold phosh-mobile-settings && dpkg-divert --rename --remove /usr/bin/phosh-mobile-settings && apt-get install --reinstall -y phosh-mobile-settings`
 
-## 未完成（人做一次即可）
+## 验收（C1–C6 全 PASS，2026-12-13）
 
-C3/C5（在 UI 里点开关）、C4（改前/改后 app grid 行为）需要**真手指点一次**：
-本轮的指针注入（ydotool 无 EV_ABS、自建 ABS 设备、headless cage 无 seat）都没能把点击稳定落到行上，
-`row-activated` 没有触发（应用日志里 `Opening per application page` 不出现）。
+- C1/C2/C3/C5：真机（TB322FC）真手指 + 诊断钩子两路读数；C4：adaptive 过滤的 app grid 改前/改后截图对账。
+  逐行读数与命令：`out/t133-pms/c3-c5-c4-readings.txt`；截图 `out/t133-pms/shot-real-subpage-*.png`、
+  `out/t133-pms/shot-c4-grid-*.png`。
+- 陷阱（读 C4 前必看）：`filter-adaptive` 绑在 `docked-manager:enabled` 的反值上，docked 又看 seat 有无 POINTER；
+  本机常驻的 `ydotoold` 虚拟鼠标会把 tablet 判成 docked ⇒ 过滤不生效（停掉 `ydotool.service` 才取证）。
+- 上游：形态评论已发 `#26`（note 2964821，登记 `out/t133-pms/SENT.md`）；MR 等 guido 一句认可再开。
