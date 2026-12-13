@@ -9,8 +9,10 @@
   1. 模板里 `<object class="XxxPanel">` 的 GType 必须在 `ms_init_types()` 里 `g_type_ensure ()`；
      漏了 ⇒ `gtk_widget_init_template` 静默失败、窗口子件全 NULL，`ms_panel_switcher_set_active_panel_name` 断言 abort
      （看起来像「gresource 没注册」，实际是 GType 没注册）。
-  2. 模板回调 `swapped="yes"` 时 GTK 先传 user_data、再传**全部**信号参数：`GtkListBox::row-activated` 必须写
-     `(Panel *self, GtkListBox *box, GtkListBoxRow *row)`；少一个参数则点行时把 `GtkListBox*` 当 row 用。
+  2. 模板回调 `swapped="yes"` 时 GTK 先传 user_data、再传**全部**信号参数 —— 所以**参数个数由信号本身决定，不要照抄 GTK3 记忆**。
+     **GTK4 的 `GtkListBox::row-activated` 只有 1 个参数**（`GtkListBoxRow *row`），handler 必须写
+     `(Panel *self, GtkListBoxRow *row)`；按 GTK3 写成 `(self, box, row)` 会把垃圾当 row ⇒ `g_assert (GTK_IS_LIST_BOX_ROW (row))`
+     自杀（症状 = 点行整个 app `Bail out!`，journal 里是该断言）。**2026-12-13 实测纠正本条旧说法**（T133 崩溃根因）。
   3. `g_autoptr (GList)` 的清理器只 `g_list_free`（放节点）⇒ 再手工 `g_list_free_full (…, g_object_unref)` 就是
      `double free or corruption (!prev)`；要么全手工，要么 `g_autolist` 只放节点、元素自己 unref。
 

@@ -165,7 +165,7 @@ GTK 4 的 `GtkListBox::row-activated` 回调**只带一个参数**（`GtkListBox
   读数 `before → +nm-connection-editor.desktop`。
 - **C5**：同一钩子三次读数 `after-switch-off` / `after-reset-button` 都与 `before` **逐字相等**，
   且 Reset 后开关 `active=0`；Reset 按钮 `label='Reset'` 是从子页里取到的那个（不是别处的按钮）。
-- **C4（有一个必须先满足的坑）**：phosh 的 `app-grid` `filter-adaptive` 绑在 `docked_manager.enabled` 的**反**值上，
+- **C4（有一个必须先满足的坑，已立 `PITFALLS #916`）**：phosh 的 `app-grid` `filter-adaptive` 绑在 `docked_manager.enabled` 的**反**值上，
   而 docked 判定看 seat 有没有 POINTER。本机 `ydotoold virtual device`（`mouse1`）一直在 ⇒ wl_caps 有 POINTER
   ⇒ tablet 被判成 desktop mimicry ⇒ **docked ⇒ 过滤不生效**（这解释了此前 app grid 里什么 app 都在）。
   `systemctl --user stop ydotool.service` 后设备消失、mimicry 回到 tablet、过滤生效：

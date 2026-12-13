@@ -726,3 +726,4 @@
 | 693 | **#913** droidloom 升级在 `apply:install` 中途设备复位 ⇒ 7 个 `/usr/bin/droidloom*` 留成 0 字节；旧回滚只备 3 件 ⇒ 「回滚成功」但 cell 仍起不来 | [913](sessions/913-droidloom升级install中途复位留下0字节件-旧回滚只备3件.md) |
 | 694 | **#914** 交叉编出来的 phosh 插件目录 = `/usr/local/lib/aarch64-linux-gnu/phosh/plugins`，而包把插件装到 `/usr/lib/phosh/plugins` ⇒ 所有插件型快捷设置/状态图标静默不生效 | [914](sessions/914-phosh插件目录prefix不一致-插件型快捷设置静默不生效.md) |
 | 695 | **#915** 锁屏的真机会话无法 screencopy ⇒ 用 headless cage 给 GTK4 app 取证；新面板在模板里的三个必踩点 | [915](sessions/915-锁屏会话无法screencopy用headless-cage取证-新面板模板三坑.md) |
+| 696 | **#916** 常驻的 `ydotoold` 虚拟鼠标让平板被判成 docked ⇒ `app-filter-mode=adaptive` 完全不生效 | [916](sessions/916-ydotoold虚拟鼠标把平板判成docked-adaptive过滤完全不生效.md) |
