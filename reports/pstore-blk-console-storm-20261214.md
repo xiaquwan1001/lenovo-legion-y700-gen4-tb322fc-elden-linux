@@ -1,6 +1,10 @@
 # pstore/blk 上机后 printk 自激风暴（启动死循环）取证 — 2026-12-14
 
 > 取证方 = 交接会话（旁观，不持有设备面）；设备面/出件方 = 同目录另一会话（T134 ② 的落地 lane）。
+> **2026-12-14 14:4x 经设备面会话订正一处**：console 前端不是「只剩风险面」——IRQs-off 时被拒的 console 写
+> 会被 `fs/pstore/zone.c` 标 dirty、由 500 ms 后的 workqueue 补写，实测每轮产出
+> `console-pstore_blk-0` = 218 732 / 223 832 B（内容 = 上一 boot 的 console，含 droidloom 行），`/var/log/pstore/` 已归档多份。
+> 故 `CONFIG_PSTORE_BLK_CONSOLE_SIZE=2048` **保留**；§4-2 的「建议 =0」据此撤回。panic 时 workqueue 跑不起来 ⇒ panic 记录仍红，与 console 通道可用是两件事。
 > 本文件只记录**现场读数**与因果链，不改对方的判定与方案。原始日志在宿主侧
 > `/var/log/elden-serial/ttyACM0.log`（`elden-serial-logger.service` 抓 `/dev/ttyACM0`）。
 
@@ -35,7 +39,10 @@
 - 触发条件 = 上面那行 `pr_err()`（`b75308db5` 新增，源码见 §5）出现在
   `psblk_generic_blk_write()` 的 `in_interrupt() || irqs_disabled()` 早退分支里。
 - 放大器 = `pstore_blk` 的 **console 前端就位**：任何 console 输出都会进 `psblk_generic_blk_write()`；
-  而 console 写上下文实测就是 `irqs_disabled=1` ⇒ **每一次 console 写都被拒**（不是偶发）。
+  而 console 写上下文实测就是 `irqs_disabled=1` ⇒ **每一次 console 写都被同步拒绝**（不是偶发）。
+  注意「被拒」≠「丢」：`fs/pstore/zone.c` 会把该 zone 标 dirty，由 500 ms 后的 workqueue 重试写入
+  （实测 `console-pstore_blk-0` 每轮 218 732 / 223 832 B）⇒ 被拒只是把落盘从同步挪到异步。
+  panic 时 workqueue 已停 ⇒ 同步被拒 = 真丢，这才是 panic 记录为红的根因（与 console 通道可用无关）。
 - 负反馈闭环 = `pr_err()` 是 console 输出 ⇒ 再进同一条被拒路径。诊断打印因此把"被拒"变成了风暴。
 - **订正**（相对初判）：console 前端单独存在时只表现为「一堆被静默拒绝的写」，不会自激；
   自激的充分条件是「该路径里有 printk」。
@@ -63,12 +70,14 @@
 1. `pr_err` 类诊断**不得**出现在 `pstore` 写路径的拒绝分支里；要留证据就落到一个 ring buffer / 计数器
    （`/sys/kernel/debug` 或 atomic 变量），由用户态读，**绝不 printk**。可加的机检：对
    `fs/pstore/*.c` 的 `EBUSY` 早退分支做 grep 断言（出现 `pr_*` 即红）。
-2. `CONFIG_PSTORE_BLK_CONSOLE_SIZE=0` 重新评估：实测 console 前端在本机**每次写都被拒**（`irqs_disabled=1`），
-   即 2 MiB 常驻 RAM 换 0 条记录；留着的唯一后果是把"任何新 printk 进写路径"升级成风暴。
-   T134 ③ 已确认装置端 console 心跳不可用、只靠宿主在线窗口，故 console 前端不再有正向价值。
+2. ~~`CONFIG_PSTORE_BLK_CONSOLE_SIZE=0`~~ **已撤回（2026-12-14 14:4x，设备面会话订正）**：console 前端确实有产出
+   ——IRQs-off 的写被标 dirty、由 workqueue 补写，`console-pstore_blk-0` 每轮 218 732 / 223 832 B，是
+   「宿主不在线也能拿到上一 boot console」（T134 ③ 缺口）的唯一来源。保留 2048；要防的是**写路径里的新 printk**，
+   不是 console 前端本身。
 3. `elden-serial-logger` 加体量上限（风暴时会以 4.4 万行/s 写盘，4.2 GB 只用了约 15 分钟窗口）。
-4. 待裁定条目建议进 `PITFALLS`（由设备面会话定号）：标题「pstore 写路径的拒绝分支禁止 printk —
-   诊断打印会经 console 前端自激成启动死循环」。
+4. `PITFALLS` 条目已由设备面会话定为 **#928**（本文件不重复登记）：拒绝分支禁止 printk —— 诊断打印会经
+   console 前端自激成启动死循环。机检落点由对方实现为 r99 门的 `G6 = 0`（禁止本地补丁在 pstore 路径里引入打印），
+   比全仓 grep 更便宜也更准。
 
 ## 5 复现命令（只读取数）
 
