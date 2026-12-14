@@ -25,12 +25,20 @@
 # APK 配套：`--run` 不重建 APK，所以 `run_one()` 必须比对 `probe-apks.sha256`（`--build` 的产出清单）；
 #   实际 sha 与清单不一致 ⇒ rc=2 并点名（陈旧 APK 不许静默出判据），实际 sha 同时落进 verdict.txt/summary.tsv。
 #
+# 臂（`--arms "<列表>"`，默认 `decode no-decode`；每个臂一枚同名 APK + 一个 run-<臂>/ 目录）：
+#   decode    = ProbeData.DECODE=true, FLIP=true  ⇒ 必须绿（单帧链路通）
+#   no-decode = ProbeData.DECODE=false            ⇒ 必须无帧 + 窗口空白（阴性对照）
+#   aosp      = ProbeData.DECODE=true, FLIP=false ⇒ **不 flip 的 AOSP 惯用写法**；
+#               ATL 的 `queueInputBuffer` 忽略 (offset,size) 时它必须红（libav 收到零填充 ⇒
+#               `No start code is found` / AVERROR_INVALIDDATA），打了 offsetsize 补丁后必须绿。
+#               它测的是 ATL 忽略 (offset,size) 那条上游 bug，不改变 decode/no-decode 两臂的判据。
+#
 # 用法：
 #   scripts/atl-func-mediacodec.sh --build                 # 编两枚探针 APK（decode / no-decode）到 out/
 #   scripts/atl-func-mediacodec.sh --run                   # 跑判据（先 --build 过；产物落 out/atl-func-<date>/）
 #   scripts/atl-func-mediacodec.sh --all                   # build + run
 #   scripts/atl-func-mediacodec.sh --self-test             # 判据自检（全离线：合成日志进 verdict_of，含阴性控制）
-#   选项：-o/--out <目录>  --profile <vscreen profile>  -t/--timeout <秒>
+#   选项：-o/--out <目录>  --profile <vscreen profile>  -t/--timeout <秒>  --arms "<臂列表>"
 #         --first-frame-max-ms <N>  --min-colors <N>  --atl-prefix <前缀>  --keep
 #   退出码：0 = 判据 PASS / 1 = 判据 FAIL（读数照落盘）/ 2 = 环境不可用（缺件，或 APK 与
 #           probe-apks.sha256 不配套；此时未产出判据）
@@ -63,6 +71,7 @@ PROFILE=lob-remake
 TIMEOUT=60
 FIRST_FRAME_MAX_MS=5000
 MIN_COLORS=500
+ARMS="decode no-decode"
 DO_BUILD=0
 DO_RUN=0
 DO_SELF_TEST=0
@@ -201,16 +210,23 @@ PY
   log "裸流 $b/stream.h264（$(stat -c%s "$b/stream.h264") B，NAL types: $nals）"
 }
 
-gen_probe_data() { # $1 = decode|no-decode   $2 = 输出目录
+gen_probe_data() { # $1 = decode|no-decode|aosp   $2 = 输出目录
   local variant="$1" dir="$2"
-  local flag=false
-  [ "$variant" = decode ] && flag=true
+  local flag=false flip=true
+  case "$variant" in
+    decode|aosp) flag=true ;;
+    no-decode) flag=false ;;
+    *) die_env "未知变体 $variant（只认 decode | no-decode | aosp）" ;;
+  esac
+  [ "$variant" = aosp ] && flip=false
   mkdir -p "$dir" || die_env "建不了 $dir"
   {
     echo "package com.example.atlmediacodecprobe;"
     echo ""
     echo "final class ProbeData {"
     echo "	static final boolean DECODE = $flag;"
+    # FLIP=true = 探针自己 flip（decode 臂）；false = AOSP 惯用写法、不 flip（aosp 臂）
+    echo "	static final boolean FLIP = $flip;"
     echo "	static final String CODEC_NAME = \"h264\";"
     printf '	static final String STREAM_B64 = ""'
     # 常量池字面量上限 65535 B，按 8000 B 切块拼接（javac 会把相邻常量折叠，不用管）
@@ -229,7 +245,7 @@ gen_probe_data() { # $1 = decode|no-decode   $2 = 输出目录
   rm -f "$OUT"/build/chunk.*
 }
 
-build_variant() { # $1 = decode|no-decode；stdout = apk 路径
+build_variant() { # $1 = decode|no-decode|aosp；stdout = apk 路径
   local variant="$1"
   local work="$OUT/build/$variant"
   mkdir -p "$work/classes" || die_env "建不了 $work/classes"
@@ -265,17 +281,19 @@ build_variant() { # $1 = decode|no-decode；stdout = apk 路径
 do_build() {
   mkdir -p "$OUT" || die_env "建不了 $OUT"
   gen_stream
-  local apk_arm apk_neg
-  apk_arm="$(build_variant decode)" || exit 2
-  apk_neg="$(build_variant no-decode)" || exit 2
+  local arm apks="" a
+  for arm in $ARMS; do
+    apks="$apks $(build_variant "$arm")" || exit 2
+  done
   {
     printf '# 探针 APK（%s 构建，sha256）\n' "$UTC_DATE"
-    printf '%s  %s\n' "$(sha256sum "$apk_arm" | cut -d' ' -f1)" "$(basename "$apk_arm")"
-    printf '%s  %s\n' "$(sha256sum "$apk_neg" | cut -d' ' -f1)" "$(basename "$apk_neg")"
+    for a in $apks; do
+      printf '%s  %s\n' "$(sha256sum "$a" | cut -d' ' -f1)" "$(basename "$a")"
+    done
   } > "$OUT/probe-apks.sha256"
-  log "APK: $(basename "$apk_arm") / $(basename "$apk_neg")（sha256 见 $OUT/probe-apks.sha256）"
+  log "APK: $(for a in $apks; do basename "$a"; done | tr '\n' ' ')（sha256 见 $OUT/probe-apks.sha256）"
   cp -f "$OUT/build/stream.h264" "$OUT/stream.h264" 2>/dev/null || true
-  printf '%s\n' "$apk_arm" "$apk_neg"
+  printf '%s\n' $apks
 }
 
 # ---------- 运行：atl-run 跑探针 + 并发抓窗口像素 → verdict_of ----------
@@ -333,7 +351,7 @@ archive_prev_fail() { # $1 = arm；上一轮同一 rundir 判 FAIL ⇒ 重写前
   log "上一轮 $arm 判 FAIL：失败证据已另存 $dest（不再被本轮覆盖）"
 }
 
-run_one() { # $1 = arm 标签（decode|no-decode）
+run_one() { # $1 = arm 标签（decode|no-decode|aosp）
   local arm="$1"
   local apk="$OUT/atl-mediacodec-probe-$arm.apk"
   local rundir="$OUT/run-$arm"
@@ -369,6 +387,7 @@ run_one() { # $1 = arm 标签（decode|no-decode）
     printf 'first_frame_ms=%s\n' "$(LC_ALL=C grep -aoE '^PROBE first_frame_ms=[0-9]+' "$logf" 2>/dev/null | tail -1 | cut -d= -f2)"
     printf 'first_frame_ms_semantics=单帧解码/出队耗时上界（t0 在 codec.start() 之后取；不含 App 启动/Surface attach），非首帧时延\n'
     printf 'apk_sha256=%s\n' "$APK_SHA"
+    printf 'atl_prefix=%s\n' "${ATL_PREFIX:-<unset>}"
     printf 'atl_run_rc=%s\n' "$run_rc"
     printf 'atl_run_log=%s\n' "$logf"
     [ -n "$runner" ] && sed 's/^/atl-run-verdict: /' "$runner"
@@ -379,30 +398,40 @@ run_one() { # $1 = arm 标签（decode|no-decode）
 
 do_run() {
   mkdir -p "$OUT" || die_env "建不了 $OUT"
-  local rc_arm rc_neg
-  run_one decode; rc_arm=$?
-  run_one no-decode; rc_neg=$?
+  local arm rc_arm envfail=0 anyfail=0
+  for arm in $ARMS; do
+    run_one "$arm"; rc_arm=$?
+    [ "$rc_arm" -ge 2 ] && envfail=1
+    [ "$rc_arm" = 1 ] && anyfail=1
+  done
   {
     printf 'criterion\tmedia-codec-decode-visibility\n'
     printf 'first_frame_max_ms\t%s\n' "$FIRST_FRAME_MAX_MS"
     # 这一行卡的阈值读的是探针 first_frame_ms = 单帧解码/出队耗时上限，不是首帧时延（见 verdict.txt 同名字段）
     printf 'first_frame_max_ms_semantics\t单帧解码/出队耗时上界（t0=codec.start() 之后；不含 App 启动/Surface attach），非首帧时延\n'
     printf 'min_colors\t%s\n' "$MIN_COLORS"
+    printf 'arms\t%s\n' "$ARMS"
+    # 默认两臂的旧键名保持不变（已落盘读数与报告靠它）；每个跑的臂另有一行 arm_<名>
     printf 'decode\t%s\n' "$(sed -n 's/^verdict=//p' "$OUT/run-decode/verdict.txt" 2>/dev/null)"
     printf 'decode_apk_sha256\t%s\n' "$(sed -n 's/^apk_sha256=//p' "$OUT/run-decode/verdict.txt" 2>/dev/null)"
     printf 'negative_control\t%s\n' "$(sed -n 's/^verdict=//p' "$OUT/run-no-decode/verdict.txt" 2>/dev/null)"
     printf 'negative_control_apk_sha256\t%s\n' "$(sed -n 's/^apk_sha256=//p' "$OUT/run-no-decode/verdict.txt" 2>/dev/null)"
+    for arm in $ARMS; do
+      printf 'arm_%s\t%s\n' "$arm" "$(sed -n 's/^verdict=//p' "$OUT/run-$arm/verdict.txt" 2>/dev/null)"
+      printf 'arm_%s_atl_prefix\t%s\n' "$arm" "$(sed -n 's/^atl_prefix=//p' "$OUT/run-$arm/verdict.txt" 2>/dev/null)"
+      printf 'arm_%s_apk_sha256\t%s\n' "$arm" "$(sed -n 's/^apk_sha256=//p' "$OUT/run-$arm/verdict.txt" 2>/dev/null)"
+    done
   } > "$OUT/summary.tsv"
   cat "$OUT/summary.tsv"
-  if [ "$rc_arm" -ge 2 ] || [ "$rc_neg" -ge 2 ]; then
-    log "环境不可用（decode rc=$rc_arm / no-decode rc=$rc_neg；APK 陈旧或缺件，未产出判据）"
+  if [ "$envfail" = 1 ]; then
+    log "环境不可用（臂 $ARMS；APK 陈旧或缺件，未产出判据）"
     return 2
   fi
-  if [ "$rc_arm" = 0 ] && [ "$rc_neg" = 0 ]; then
-    log "判据 PASS（探针臂 + 阴性对照臂都符合契约）"
+  if [ "$anyfail" = 0 ]; then
+    log "判据 PASS（跑的臂 $ARMS 都符合契约）"
     return 0
   fi
-  log "判据 FAIL（探针臂 rc=$rc_arm / 阴性对照臂 rc=$rc_neg；读数见 $OUT）"
+  log "判据 FAIL（跑的臂 $ARMS 里有不符合契约的；读数见 $OUT）"
   return 1
 }
 
@@ -470,6 +499,7 @@ while [ $# -gt 0 ]; do
     --first-frame-max-ms) FIRST_FRAME_MAX_MS="${2:?--first-frame-max-ms 需要值}"; shift 2 ;;
     --min-colors) MIN_COLORS="${2:?--min-colors 需要值}"; shift 2 ;;
     --atl-prefix) ATL_PREFIX="${2:?--atl-prefix 需要值}"; shift 2 ;;
+    --arms) ARMS="${2:?--arms 需要值}"; shift 2 ;;
     --build) DO_BUILD=1; shift ;;
     --run) DO_RUN=1; shift ;;
     --all) DO_BUILD=1; DO_RUN=1; shift ;;

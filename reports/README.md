@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1548
+- 报告总数：1549
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -13,7 +13,7 @@
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `droidloom` | 77 | `droidloom-66-land-r96-20261213.md` |
 | `upstream` | 59 | `upstream-r91-20261213.md` |
-| `atl` | 33 | `atl-func-20261214.md` |
+| `atl` | 34 | `atl-func-20261214.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
 | `phosh` | 28 | `phosh-elden8-r77-20261211.md` |
@@ -642,9 +642,10 @@
 - `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
 - `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
 
-## `atl`（33）
+## `atl`（34）
 
 - `atl-func-20261214.md` — ATL 功能面：MediaCodec 解码可见性（2026-12-14）
+- `atl-upstream-queueinput-offset-size-20261214.md` — ATL 上游化：`queueInputBuffer` 忽略 `(offset, size)`（2026-12-14）
 - `atl-forge-r96-20261213.md` — atl-forge-r96 — OpenXR「伪造返回值」读数补齐 + T109 回流三判 + `atl-run --self-test`
 - `atl-gap-r86-20261212.md` — ATL 下一个能力缺口 · 第八十六轮 lane A（2026-12-12，主机侧 / headless / 零设备）
 - `atl-openxr-failfast-r87-20261212.md` — ATL OpenXR 桩 fail-fast · 第八十七轮（2026-12-12，主机侧 / headless / 零设备）

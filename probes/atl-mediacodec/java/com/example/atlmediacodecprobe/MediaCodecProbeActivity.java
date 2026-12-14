@@ -16,10 +16,12 @@ import java.nio.ByteBuffer;
  * = libav 软解），量「从 start() 到第一帧出 buffer」的毫秒数，并把该帧 releaseOutputBuffer(render=true)
  * 贴到 SurfaceView 上 —— 贴没贴上由外部抓窗口像素判（本类只打标记，不自己给自己发结论）。
  *
- * 两种编出来的变体共用本源码，差别只有 ProbeData.DECODE：
- *   DECODE=true  = 真解码（探针臂）
- *   DECODE=false = 只建 SurfaceView、不碰 MediaCodec（阴性对照臂；它必须「没有首帧 + 窗口空白」，
- *                  否则判据没有牙）
+ * 同一份源码编出三种变体，差别只有 ProbeData 的两个常量：
+ *   DECODE=true,  FLIP=true  = 真解码 + flip（decode 臂，探针绕开 ATL 忽略 offset/size 的那条路径）
+ *   DECODE=false             = 只建 SurfaceView、不碰 MediaCodec（阴性对照臂；它必须「没有首帧 +
+ *                              窗口空白」，否则判据没有牙）
+ *   DECODE=true,  FLIP=false = AOSP 惯用写法（put 后不 flip、queueInputBuffer(idx,0,len,…)）；
+ *                              ATL 未修 queueInputBuffer 时它必须解不出帧（aosp 臂 = 上游 bug 的阴性对照）
  *
  * 标记（外部夹具按行解析，前缀固定 "PROBE "）：
  *   PROBE onCreate decode=...
@@ -121,7 +123,9 @@ public class MediaCodecProbeActivity extends Activity implements SurfaceHolder.C
 			// 「从 position 起、剩余 limit-position 字节」当码流（util.c: get_nio_buffer/get_nio_buffer_size）。
 			// 不 flip ⇒ libav 收到的是数据之后的零填充（实测：`No start code is found` + send_packet
 			// 返回 AVERROR_INVALIDDATA）；flip 后与 AOSP 语义（从 offset=0 读 size 字节）等价。
-			input.flip();
+			// FLIP=false 变体（aosp 臂）故意保留不 flip 的 AOSP 惯用写法，用来判 ATL 的这条 bug。
+			if (ProbeData.FLIP)
+				input.flip();
 			codec.queueInputBuffer(inIndex, 0, stream.length, 0, 0);
 			p("queued bytes=" + stream.length);
 
