@@ -13,7 +13,7 @@
 | **PH** pms #26 | guido 四条评审全部落地；chroot 构建 `RESULT: PASS`；新单测 5 条（`meson test force-adaptive application-sections` = 2/2 suite、13 条）；回帖 note **2965025** @ `2026-12-13T15:10:41.878Z`；**未开 MR** | ✅ | `reports/pms-26-review-r96-20261213.md` |
 | **K** 内核抬基线 + 7.5 清件 | 上游最新发布 = **7.4-rc6**，与本地 `v7.4-base` **逐字节同树**（tree `5f43bb84d5`）⇒ **本轮无基可抬**（`v7.4-rc7`/`v7.4`/`v7.5-rc1` 三个 tag 都不存在）；本地增量 18 提交 / 158 文件 / +15271 −656；逐件判 **等 153 / 换 5 / 删 0**；出件 `boot-elden-vk206.img`（86 003 712 B、sha `3d690ffa…`）**未上机** | ✅（不是「抬完了」，是「今天没有可抬的对象」） | `reports/kernel-delta-r96-20261213.md`、`reports/kernel-local-cleanup-r96-20261213.md` |
 | **ATL** OpenXR 真墙 | 伪造返回值实验：`atl_rc` **139 → 124**、`stage` **4-framework/unclear → 5-window/ran_ok**、崩溃点消失；**但 60 s 内刷 837 MB / 15 867 875 行 `xrPollEvent` 自旋 ⇒ `ran_ok` 是假绿**；覆盖率名字 14/16、严格 12/16；T109 三判 9 行（可提 5 / 已含 2 / 自留 2）；`atl-run --self-test` 5/5 可判红 | ⚠️ **此路不通**（墙已定位在「没有真 OpenXR runtime」） | `reports/atl-forge-r96-20261213.md` |
-| **LB** Limbus 反作弊情报 | 酷安 MCP 22 次搜索 + 15 条 feed + 30 页评论 + 1 份 APK manifest；台账 **23 行**；对账 = 6 面仍「已排除」/ 3 面结构不可达 / **5 个未测面（U1–U5）**，每条给单变量设计；**零设备写、零外发** | ✅（情报 ≠ 判据） | `reports/limbus-intel-r96-20261213.md` |
+| **LB** Limbus 反作弊情报 | 酷安 MCP 22 次搜索 + 15 条 feed + 30 页评论 + 1 份 APK manifest；台账 **23 行**；对账 = 6 面仍「已排除」/ 3 面结构不可达 / **5 个未测面（U1–U5）**，每条给单变量设计；**零设备写、未发帖/回帖/开 issue** | ✅（情报 ≠ 判据） | `reports/limbus-intel-r96-20261213.md` |
 
 ## 1 各 lane 的关键数（都指回一条命令/文件）
 
@@ -65,7 +65,7 @@
 | Limbus U1/U2/U4 | 单变量设计已给、**未测** | 下一次 device-lock 窗做只读三件（~20 min，不 launch） |
 | 分栏键盘 D5/D6 | D5 = q 行 hint 兼任长按候选；D6 = 竖屏 `tap` 无 Transform 0 标定 | 二者都可单变量：D5 改布局字段 + 静态门；D6 ~30 min 标定 + 逐键回放 |
 | 内核 vk206 | 出件未上机；无功能差异（同一 commit + 同一 config） | 不必为上机而上机；等 v7.5 tag 一起抬 |
-| 12-14 UTC ping-03 | H16 已一次性放行 | 当日三闸现跑 ⇒ `SEND.sh --yes` ⇒ SENT/回读 |
+| 12-14 UTC ping-03 | **✅ 已实发** `2026-12-14T00:44:42Z`（MID `<179720908085.67379.6290945544189264945@mail.ustc.edu.cn>`，7 收件人，`Result: 250`；三闸当场 rc=0；存档 `out/mail-20261209/sent/2026-12-14-ping-03-camss-loic.md`） | 余下三封按 CALENDAR：12-16 ping-04 / 12-17 ping-08 / 12-19 ping-01 |
 
 ## 4 人类项
 
