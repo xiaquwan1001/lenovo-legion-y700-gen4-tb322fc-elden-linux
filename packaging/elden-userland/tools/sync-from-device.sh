@@ -31,12 +31,18 @@
 #     要真删得显式 `--drop-absent`（那时收缩闸才生效）。
 #   * **`--list-uncovered`**：只读巡检 —— 设备上「我们的」systemd 单元里，哪些既不在 MANIFEST、也不是 render 产物、
 #     也不在 `extra/`（= 没有仓库源）。分类靠数据，不靠人记。
+#
+# 2026-12-14（T135 余项 ②）：`--list-uncovered --check` 接成**门** —— 判据 = 输出为空，或每条都有
+#   登记理由（`tools/uncovered-allow.tsv`，一行一条 path<TAB>理由）；有任一条未登记 ⇒ rc=1。
+#   `--selftest` 用合成夹具自证判据非空性（登记/未登记/空输入/注释四态），不需要设备。
 set -uo pipefail
 
 HERE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 ALLOW_SHRINK=0
 DROP_ABSENT=0
 LIST_UNCOVERED=0
+CHECK_UNCOVERED=0
+SELFTEST=0
 UPDATE_ELF=0
 FORCE_OLD_DEVICE=0
 args=()
@@ -45,6 +51,8 @@ for a in "$@"; do
 		--allow-shrink) ALLOW_SHRINK=1 ;;
 		--drop-absent) DROP_ABSENT=1 ;;
 		--list-uncovered) LIST_UNCOVERED=1 ;;
+		--check) LIST_UNCOVERED=1; CHECK_UNCOVERED=1 ;;
+		--selftest) SELFTEST=1 ;;
 		--update-elf-sha) UPDATE_ELF=1 ;;
 		--force-old-device) FORCE_OLD_DEVICE=1 ;;
 		*) args+=("$a") ;;
@@ -54,6 +62,7 @@ set -- "${args[@]:-}"
 SSH_TARGET=${1:-${SSH_TARGET:-root@192.168.7.1}}
 OUT_FILES="$HERE/files"
 MANIFEST="$HERE/MANIFEST.tsv"
+UNCOVERED_ALLOW=${UNCOVERED_ALLOW:-"$HERE/tools/uncovered-allow.tsv"}   # env 可覆写（阴性对照用）
 
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=8 $SSH_TARGET"
 
@@ -125,8 +134,60 @@ probe_profile() {   # → systemd | openrc（与 verify.sh 同口径）
 
 OWN_UNIT_PREFIXES='elden-|droidloom|pstore-catch|iio-sensor-proxy|qbootctl|kdump-load'
 
+# classify_uncovered — stdin: 绝对路径（每行一个）；$1 = 登记表
+#   stdout: "登记<TAB>path<TAB>理由" / "未登记<TAB>path"；有未登记 ⇒ rc=1
+#   登记表格式：path<TAB>理由，`#` 开头与空行忽略（理由里的 TAB 不允许，理由可含空格）
+classify_uncovered() {
+	local allow=$1 p why rc=0
+	while IFS= read -r p; do
+		[ -n "$p" ] || continue
+		why=""
+		if [ -f "$allow" ]; then
+			why=$(awk -F'\t' -v p="$p" 'BEGIN{FS="\t"} /^#/ || NF<2 {next} $1==p {print $2; exit}' "$allow")
+		fi
+		if [ -n "$why" ]; then
+			printf '登记\t%s\t%s\n' "$p" "$why"
+		else
+			printf '未登记\t%s\n' "$p"; rc=1
+		fi
+	done
+	return "$rc"
+}
+
+selftest_uncovered() {  # 自证：判据遇坏必红、空输入不得算绿，且只读
+	local t rc n_pass=0 n_all=0
+	t=$(mktemp -d) || { echo 'selftest: FATAL mktemp' >&2; exit 1; }
+	printf '#!/bin/false\n' >"$t/not-used"
+	printf '/etc/systemd/system/registered.service\tsome reason\n# /etc/systemd/system/commented.service\t注释行不算登记\n' >"$t/allow.tsv"
+	: >"$t/empty.tsv"
+	chk() { # $1=名字 $2=期望 rc $3=got rc
+		n_all=$((n_all + 1))
+		if [ "$2" = "$3" ]; then n_pass=$((n_pass + 1)); printf '  ok    %s（rc=%s）\n' "$1" "$3"
+		else printf '  FAIL  %s：期望 rc=%s，实得 rc=%s\n' "$1" "$2" "$3"; fi
+	}
+	printf '/etc/systemd/system/registered.service\n' | classify_uncovered "$t/allow.tsv" >"$t/o1" 2>&1
+	chk '已登记单元 → 通过' 0 $?
+	printf '/etc/systemd/system/rogue.service\n' | classify_uncovered "$t/allow.tsv" >"$t/o2" 2>&1
+	chk '未登记单元 → 拒（判据非空性）' 1 $?
+	printf '' | classify_uncovered "$t/allow.tsv" >"$t/o3" 2>&1
+	chk '空输入 → 通过（空夹具不是红）' 0 $?
+	printf '/etc/systemd/system/commented.service\n' | classify_uncovered "$t/allow.tsv" >"$t/o4" 2>&1
+	chk '只在注释里出现 ≠ 登记' 1 $?
+	printf '/etc/systemd/system/rogue.service\n' | classify_uncovered "$t/empty.tsv" >"$t/o5" 2>&1
+	chk '登记表为空 → 未登记即拒' 1 $?
+	grep -q '^未登记' "$t/o2" && { n_all=$((n_all + 1)); n_pass=$((n_pass + 1)); printf '  ok    未登记行有可读输出\n'; } \
+		|| { n_all=$((n_all + 1)); printf '  FAIL  未登记行没有输出\n'; }
+	grep -q 'some reason' "$t/o1" && { n_all=$((n_all + 1)); n_pass=$((n_pass + 1)); printf '  ok    登记行回显理由\n'; } \
+		|| { n_all=$((n_all + 1)); printf '  FAIL  登记行没回显理由\n'; }
+	[ -f "$t/not-used" ] && { n_all=$((n_all + 1)); n_pass=$((n_pass + 1)); printf '  ok    只读（未删/未写夹具外文件）\n'; }
+	rm -rf "$t"
+	printf 'selftest: %s/%s ok\n' "$n_pass" "$n_all"
+	[ "$n_pass" = "$n_all" ]
+}
+
 list_uncovered() {  # 只读：设备上「我们的」单元 − MANIFEST − render 产物 − extra/
-	local d
+	#   CHECK_UNCOVERED=1 时再过 classify_uncovered（登记表），有未登记 ⇒ 函数 rc=1
+	local d n f out rc=0
 	local -A known=()
 	while IFS=$'\t' read -r dst _; do [ "$dst" = dst ] && continue; known["$dst"]=1; done <"$MANIFEST"
 	for f in "$HERE"/out/units/systemd/*.service; do
@@ -138,16 +199,36 @@ list_uncovered() {  # 只读：设备上「我们的」单元 − MANIFEST − r
 		d=${f#"$HERE"/extra}
 		known["$d"]=1
 	done
+	out=$(mktemp) || die 'mktemp（uncovered）'
 	printf '== 设备上我们的单元（MANIFEST/render/extra 都不覆盖）==\n'
 	for dir in /etc/systemd/system /usr/lib/systemd/system; do
 		$SSH "ls -1 $dir 2>/dev/null | grep -E '$OWN_UNIT_PREFIXES' || true" | while read -r n; do
+			[ -n "$n" ] || continue
 			d="$dir/$n"
 			[ -n "${known[$d]:-}" ] && continue
 			printf '  %-60s %s\n' "$d" "$($SSH "sha256sum $d 2>/dev/null | cut -c1-16")"
-		done
+			printf '%s\n' "$d"
+		done >>"$out"
 	done
-	printf '== 结束（只读巡检，未写任何文件）==\n'
+	# 上一步把「人读行」和「纯路径行」写进同一文件；后者才是判据输入。
+	sed -n '/^\//p' "$out" | LC_ALL=C sort -u >"$out.paths"
+	sed -n '/^  /p' "$out"
+	if [ "$CHECK_UNCOVERED" = 1 ]; then
+		printf '\n== 登记判据（tools/uncovered-allow.tsv）==\n'
+		classify_uncovered "$UNCOVERED_ALLOW" <"$out.paths" || rc=$?
+		if [ "$rc" = 0 ]; then
+			printf '== 判据：通过（%s 条，全部有源或有登记理由）==\n' "$(wc -l <"$out.paths" | tr -d ' ')"
+		else
+			printf '== 判据：拒 —— 有未登记单元；给 tools/uncovered-allow.tsv 加一行 path<TAB>理由，或补仓库源 ==\n'
+		fi
+	else
+		printf '== 结束（只读巡检，未写任何文件；加 --check 走门）==\n'
+	fi
+	rm -f "$out" "$out.paths"
+	return "$rc"
 }
+
+[ "$SELFTEST" = 1 ] && { selftest_uncovered; exit $?; }
 
 $SSH true 2>/dev/null || die "设备不可达：$SSH_TARGET（本脚本只读设备，不需要 fastboot）"
 
@@ -155,7 +236,7 @@ tmp=$(mktemp -d) || die "mktemp"
 trap 'rm -rf "$tmp"' EXIT
 
 # --- 1. 文本文件：设备侧 tar 流（保 mtime/mode），主机侧解到 files/ -----------
-[ "$LIST_UNCOVERED" = 1 ] && { list_uncovered; exit 0; }
+[ "$LIST_UNCOVERED" = 1 ] && { list_uncovered; exit $?; }
 
 PROFILE=$(probe_profile); [ -n "$PROFILE" ] || PROFILE=openrc
 printf 'sync: 设备根画像 = %s（openrc 专属路径在 systemd 根上属预期不存在）\n' "$PROFILE"

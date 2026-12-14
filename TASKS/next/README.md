@@ -6,7 +6,7 @@
 
 | # | 一句话状态 | 文件 |
 |---|---|---|
-| **T135** | 🟡 2026-12-14 r98 **主项已落地**：`sync-from-device.sh` 四条硬化（profile 感知 / 合并语义 / 不回归 / `--list-uncovered`）都有正反例；真跑 **153→154 行、`files/` 151 件零变化、`verify.sh` FAIL=48 不变**；余 = 两条无源单元归类 + `--list-uncovered` 接门 + 双源静态检查 | `TASKS/next/T135.md` |
+| **T135** | ✅ 2026-12-14 r99 收口：主项四条硬化 + 余项三条全落地（两条无源单元登记进 `tools/uncovered-allow.tsv`；`--list-uncovered --check` 接进 `verify.sh` I 段，`--selftest` 8/8、阴性对照 FAIL 48→49；`files/` vs `extra/` 单源 A2 段 + 删 5 件双源副本）。读数 = `verify.sh` FAIL=48 WARN=0、mirror 0 FAIL/1 WARN | `TASKS/next/T135.md` |
 | **T127** | 🟡 2026-12-11 r78：**D2/D4 已收口**（E5 标定 620× 判据、`ux-capture` 换 `wlrctl pointer`）；**D1 已出件**（`ds-probe`/`uhid-kbd` 装设备，读数 `reports/t127-d1-tools-r78-20261211.md`）；余 = E3（停/起 `ydotoold` A/B，需授权）+ `cursor-capture` | `TASKS/next/T127.md` |
 | **T125** | ✅ 2026-12-11 r77 收口（用户 H40「验收通过」：鼠标拖抽屉可停中间态、短按仍开关、OSK 可拖收起、触屏零回归）；Esc 仍只出草案 | `TASKS/next/T125.md` |
 | **T126** | ⛔ 2026-12-11 r78 **用户裁决停止下游改动**：A（鼠标上滑稳定关进程）**作废**（上游 hover ❌ 已覆盖）；B 保留在役不追改；C **不上机**（H42 取消）；余 = H41 三条验收；改判判据 = `reports/ux-upstream-vs-downstream-r78-20261211.md` | `TASKS/next/T126.md` |

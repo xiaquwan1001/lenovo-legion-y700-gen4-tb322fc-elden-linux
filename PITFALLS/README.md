@@ -744,3 +744,4 @@
 | 711 | **#931** `/var/crash` 轮转的三条判据陷阱：`du` 不认 sparse、mtime 同秒不能排序、systemd timer 的 `Persistent=` 只管 `OnCalendar` | [931](sessions/931-crash轮转三条判据-du不认sparse-mtime同秒不能排序-Persistent只管OnCalendar.md) |
 | 712 | **#932** 宿主 uinput 虚拟触屏**到不了** droidloom 的 Android（宿主 UI 照旧有反应 ⇒ 自动机会假绿） | [932](sessions/932-宿主uinput虚拟触屏到不了droidloom的Android-宿主UI照旧有反应是假绿.md) |
 | 713 | **#933** atouch（uinput 虚拟触屏）在 droidloom cell 内**不可用**：cell 既无 `/dev/uinput` 也无 `/dev/input` | [933](sessions/933-atouch在droidloom-cell内不可用-无uinput无input节点-mknod-EPERM.md) |
+| 714 | **#934** `files/` 与 `extra/` 同 dst 各存一份：单源靠人记 ⇒ 改一处另一处不动（静默漂移） | [934](sessions/934-files与extra同dst两存导致静默漂移-单源断言与去重方向.md) |

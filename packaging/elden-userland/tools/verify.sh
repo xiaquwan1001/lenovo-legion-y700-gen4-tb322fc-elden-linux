@@ -3,6 +3,7 @@
 #
 # 判据（任一 FAIL 即门不过）：
 #   A. MANIFEST.tsv 的每一行 files/ 副本存在且 sha256 与清单一致（清单自洽）
+#   A2. 单源：同一 dst 不得既在 MANIFEST（→ files/）又在 extra/（静态，T135 余项 ③）
 #   B. 每个 ELF 都有 sources.tsv 行；有 build+source 的必须**源文件存在**（可重建）
 #   C. services.tsv 每个 ours/override 行的 exec 必须落在 MANIFEST 或 extra/ 里（不留幽灵服务）
 #   D. 渲染门：render.py --check 通过；两套 unit 都在；unit 结构合法；无跨 init 污染
@@ -17,6 +18,8 @@
 #   H3. 覆盖件（--rebuildable 内）：overrides.tsv 每行 = 我们用自编件盖住发行版包的文件。
 #      判据 = dst/recipe/patch_dirs 都在 + 配方可 `--dry-run` + （在线时）设备上 divert 与 hold 在位。
 #      背景 PITFALLS #654：只 install 会被 apt 静默冲回上游件。
+#   I. 未登记单元：设备上「我们的」systemd 单元里没有仓库源的，必须在 tools/uncovered-allow.tsv 有理由
+#      （判据实例 = tools/sync-from-device.sh --list-uncovered --check；缺设备/--offline 时诚实 SKIP）。
 #
 # 用法：bash tools/verify.sh [--offline] [user@host]
 #       bash tools/verify.sh --rebuildable   只跑 H 段（重建性数字，零写盘）
@@ -47,6 +50,7 @@ warns=0
 ok()   { printf '  ok    %s\n' "$*"; }
 fail() { printf '  FAIL  %s\n' "$*"; fails=$((fails + 1)); }
 warn() { printf '  WARN  %s\n' "$*"; warns=$((warns + 1)); }
+skip() { printf '  SKIP  %s\n' "$*"; }   # 诚实的 SKIP：不算 PASS 也不算 FAIL/WARN（缺设备/缺夹具时用）
 sec()  { printf '\n[%s]\n' "$*"; }
 
 [ -f "$HERE/MANIFEST.tsv" ] || { echo "verify: 先跑 tools/sync-from-device.sh"; exit 1; }
@@ -212,6 +216,29 @@ while IFS=$'\t' read -r dst kind sha size mode repo_src; do
 done <"$HERE/MANIFEST.tsv"
 ok "$n_a 行已核对"
 
+# ---------------------------------------------------------------- A2. 单源（静态）
+sec "A2. files/ vs extra/ 单源（同一 dst 只能有一个源）"
+# 为什么要这条：extra/ 的语义是「设备上没有、或只以内联形式存在的件」，files/ 是「设备逐字快照」；
+# 同一个 dst 两处各一份 ⇒ 改一处另一处不动，谁是真源靠人记（2026-12-14 实测：5 件同时存在，内容当时恰好相同）。
+# 判据：extra/ 下每个文件的 dst 不得出现在 MANIFEST；MANIFEST 的 repo_src 也不得指向 extra/。
+n_extra=0; n_dup=0
+while IFS= read -r f; do
+  [ -n "$f" ] || continue
+  n_extra=$((n_extra + 1))
+  dst=${f#"$HERE"/extra}
+  if grep -qP "^\Q$dst\E\t" "$HERE/MANIFEST.tsv"; then
+    fail "双源：$dst 既在 MANIFEST（→ files/）又在 extra/"
+    n_dup=$((n_dup + 1))
+  fi
+done < <(find "$HERE/extra" -type f | LC_ALL=C sort)
+while IFS=$'\t' read -r dst kind sha size mode repo_src; do
+  [ "$dst" = "dst" ] && continue
+  case "$repo_src" in
+    extra/*) fail "$dst: MANIFEST 的 repo_src 指向 extra/（真源必须二选一）"; n_dup=$((n_dup + 1)) ;;
+  esac
+done <"$HERE/MANIFEST.tsv"
+ok "extra/ $n_extra 件 / MANIFEST $(($(wc -l <"$HERE/MANIFEST.tsv") - 1)) 行，双源 $n_dup 件"
+
 # ---------------------------------------------------------------- B. 可重建
 sec "B. ELF 可重建性（sources.tsv）"
 if [ -f "$HERE/sources.tsv" ]; then
@@ -322,7 +349,7 @@ if [ -f "$ru" ] && grep -q 'KERNEL=="fastrpc-adsp\*"' "$ru" \
 else
   fail "缺 81-libssc-elden.rules 或其 ssc-accel/ACCEL_MOUNT_MATRIX（HasAccelerometer 会恒 false）"
 fi
-[ -x "$HERE/extra/usr/local/sbin/elden-powerlog-mark.sh" ] \
+[ -x "$HERE/files/usr/local/sbin/elden-powerlog-mark.sh" ] \
   && ok "shutdown 标记已剥离成独立脚本" || warn "elden-powerlog-mark.sh 未置可执行位"
 
 # ---------------------------------------------------------------- F. 设备漂移
@@ -486,6 +513,24 @@ else
       || { warn "白名单项 $f 不在 MANIFEST"; miss=$((miss + 1)); }
   done
   [ "$miss" = 0 ] && ok "白名单 $(echo "$list" | wc -w) 项全部在 MANIFEST 中"
+fi
+
+# ---------------------------------------------------------------- I. 未登记单元
+sec "I. 未登记单元（sync-from-device --list-uncovered --check）"
+# 判据 = 设备上「我们的」systemd 单元里没有仓库源的，必须在 tools/uncovered-allow.tsv 有一行理由（T135 余项 ②）。
+# 实现只在 sync-from-device.sh 一处（本段不手抄分类逻辑，只读 rc + 输出）。
+if [ "$OFFLINE" = "1" ]; then
+  skip "--offline：需要设备，跳过（不是 PASS）"
+elif [ -n "$LOCAL_ROOT" ]; then
+  skip "LOCAL_ROOT=$LOCAL_ROOT：本段需真实设备，跳过（不是 PASS）"
+elif ! ssh -o BatchMode=yes -o ConnectTimeout=6 "$SSH_TARGET" true 2>/dev/null; then
+  skip "设备不可达（$SSH_TARGET）：跳过（不是 PASS）"
+else
+  if out_i=$(bash "$HERE/tools/sync-from-device.sh" --list-uncovered --check "$SSH_TARGET" 2>&1); then
+    ok "设备上我们的单元全部有源或已登记理由（登记 $(printf '%s\n' "$out_i" | grep -c '^登记') 条）"
+  else
+    fail "未登记单元：$(printf '%s\n' "$out_i" | awk -F'\t' '$1=="未登记"{print $2}' | tr '\n' ' ')"
+  fi
 fi
 
 printf '\n==== verify: FAIL=%d WARN=%d ====\n' "$fails" "$warns"

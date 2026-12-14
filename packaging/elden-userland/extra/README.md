@@ -4,14 +4,17 @@
 里**剥离**出来的独立脚本，以及为「换 init」新增的包装。`verify.sh` 对 extra 只做
 「路径与 exec 对应、语法可解析」检查，不与设备比对。
 
+**单源硬线（2026-12-14 T135 余项 ③）**：同一个 `dst` 只允许有一个源 —— 要么在 `files/`（MANIFEST 行），
+要么在 `extra/`；两处都有即 `verify.sh` A2 段 FAIL。那 5 件从内联件剥离的脚本（`elden-powerlog-mark.sh`、
+`pstore-catch.sh`、`elden-bt-alias.sh`、`elden-bootlog.sh`、`gunyah-modprobe.sh`）已在 MANIFEST 里作为
+期望路径登记，`files/` 有逐字副本且与这里当时的旧副本**逐字相同** ⇒ 本目录里的副本已删，单源 = `files/`
+（部署也从那里取）。详见 `TASKS/next/T135.md` §「还没做的」③。
+
 | 文件 | 来源 | 为什么剥离 |
 |---|---|---|
-| `usr/local/sbin/elden-powerlog-mark.sh` | `/etc/init.d/elden-powerlog` 的内联 `start()` | systemd 侧要 `ExecStart=`，内联 shell 无法复用 |
-| `usr/local/sbin/pstore-catch.sh` | `/etc/init.d/pstore-catch` 的内联 `start()` | 同上（原脚本 33 行里 20 行是逻辑） |
-| `usr/local/sbin/elden-bt-alias.sh` | `/etc/local.d/elden-bringup.start` 的内联子 shell | 让「蓝牙别名」成为独立可失败单元，而不是一个大 oneshot 里的一行 |
-| `usr/local/sbin/elden-bootlog.sh` | `/etc/local.d/elden-bootlog.start` | 整文件搬（原本就是独立脚本，只是没进仓库） |
 | `usr/local/bin/elden-app-uninstall` | 2026-11-30 新增（设备上无） | phosh 应用网格长按菜单的「卸载」在没有 gnome-software 的镜像上无法工作：本脚本把 desktop id → dpkg 包名（保护名单 + 移除条数阈值 + zenity 确认 + `sudo -n apt-get remove`），由 `patches-userland/phosh-appmenu-20261130/` 的 phosh 补丁调用 |
 | `etc/tmpfiles.d/hexagonrpc.conf` | 2026-11-27 新增（设备上无） | `hexagonrpcd -O` 的 overlay 目录必须在服务启动前存在且对 `fastrpc` 可写，否则写侧**静默关闭**（`reports/hexagonrpcd-overlay-hexagonfs-20261127.md` §3） |
+| `usr/local/sbin/elden-crash-rotate.sh` · `elden-abl-dump.sh` · `usr/local/bin/{elden-voice-input,elden-kbd-settings,elden-vosk-bridge}` · `usr/lib/systemd/{system/elden-crash-rotate.timer,user/elden-vosk-bridge.service}` · `usr/share/applications/*.desktop` | 2026-11~12 新增（设备上无） | 部署入口在 `scripts/deploy-desktop-shell.sh`（本目录是它们的唯一源；设备上落位后若被 sync 采回 `files/`，按上一条单源规则二选一，不得两存） |
 
 ## 已知缺口（本目录暂不能补的）
 

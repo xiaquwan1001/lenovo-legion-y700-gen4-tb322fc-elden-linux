@@ -1,0 +1,19 @@
+# uncovered-allow.tsv — `sync-from-device.sh --list-uncovered --check` 的登记表
+#
+# 判据：设备上「我们的」systemd 单元里，凡是**没有仓库源**（不在 MANIFEST、不是 render 产物、也不在 extra/）
+# 的，必须在这里有一行 `path<TAB>理由`；否则门拒（verify.sh 的 I 段）。
+# 格式：第一列 = 设备上的绝对路径（精确匹配），第二列 = 理由（可含空格，不含 TAB）；`#` 开头与空行忽略。
+# 纪律：登记是「已裁定过」的记录，不是免检白名单 —— 每次新增都要能指回一条证据（报告/补丁目录/上游包出处）。
+#
+# 2026-12-14（T135 余项 ①）两条读数的归类：都**不进** files/（files/ = 设备逐字快照 + 禁止手改，
+# 而这两件的真源分别是补丁目录的模板与上游发布包，硬抄进 files/ 会把「谁生成它」这条信息丢掉）。
+
+# 由 patches-userland/droidloom-camera-stub-20261212/install.sh 渲染安装：
+# 模板 droidloom-braun-camera-stub.service.in 的 @STUB_USER@ 在安装时替换成实际用户 ⇒ 设备上的文件与模板不可能逐字相同。
+# 证据：reports/h49-h50-land-r88-20261212.md §12（install.sh 三件落位 + 回滚脚本）。
+/etc/systemd/system/droidloom-braun-camera-stub.service	源自 patches-userland/droidloom-camera-stub-20261212/（.in 模板按用户渲染安装，非设备手改件）
+
+# droidloom 上游发布包自带的系统单元：scripts/droidloom-*-upgrade.sh 只 stop/start 它（SYS_SVC），从不写它；
+# 位置 /usr/lib/systemd/system = 包安装路径（dpkg -S 无属主 ⇒ 来自 droidloom 的发布包而非 apt）。
+# 证据：reports/droidloom-64-land-r89-20261212.md §3 服务表；scripts/droidloom-66-upgrade.sh:119。
+/usr/lib/systemd/system/droidloomd.service	droidloom 上游发布包自带的系统单元（升级脚本只启停不安装），非本仓源
