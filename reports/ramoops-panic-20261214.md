@@ -124,7 +124,7 @@ pstore_pat: check len=131072 badbytes=44723 badbits=57506 first_bad_off=1
 **34.1 % 字节错、57 506 bit 错、首个坏字节在偏移 1** ⇒ 该物理区跨复位不保内容。
 对照 ABL logfs（`/var/log/elden-abl/1797221065-7de40315.img`）：`PM: Reset by PSHOLD` / `Reset Type: Hard Reset` /
 `sbl1_ddr_init, Start` / `DDR_INIT with shrm.elf` / **`ddr_init = 1 cold boot`** ——每次复位都走 DDR 初始化，
-与「内容被 DDR 训练改写」一致。（kexec 那次实验不可用作反证：kexec 载荷落点与 `0xc2000000` 的关系没锁死，且那一轮 pstore 也没导出。）
+panic 那一轮的 ABL 证据同样在设备上：`/var/log/elden-abl/1797221065-e781cccc.img` = `PM: Reset by PSHOLD` / `Reset Type: Hard Reset` / `sbl1_ddr_init, Start` / `ddr_init = 1 cold boot` / `VBAT: 4436mV`。（kexec 那次实验不可用作反证：kexec 载荷落点与 `0xc2000000` 的关系没锁死，且那一轮 pstore 也没导出。）
 
 ### 4.4 与 T134 判据的关系
 
