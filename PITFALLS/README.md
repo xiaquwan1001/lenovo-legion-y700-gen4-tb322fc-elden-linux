@@ -742,3 +742,5 @@
 | 709 | **#929** kdump/kexec-on-panic 在本机落地的四个硬约束（`kexec_file_load` only、未压缩 Image、`crashkernel=` 在 boot.img cmdline、崩溃内核别跑 systemd） | [929](sessions/929-kdump在本机的四个硬约束-kexec_file_load-未压缩Image-cmdline预留-崩溃内核别跑systemd.md) |
 | 710 | **#930** 取证脚本自身的三类自伤：`X=$(func)` 把日志吞进值、变量撞名把证据文件截断、最小 initramfs 里 `busybox --install` 不生效 | [930](sessions/930-取证脚本自身的三类自伤-命令替换吞日志-变量撞名截断证据-最小initramfs里applet软链不生效.md) |
 | 711 | **#931** `/var/crash` 轮转的三条判据陷阱：`du` 不认 sparse、mtime 同秒不能排序、systemd timer 的 `Persistent=` 只管 `OnCalendar` | [931](sessions/931-crash轮转三条判据-du不认sparse-mtime同秒不能排序-Persistent只管OnCalendar.md) |
+| 712 | **#932** 宿主 uinput 虚拟触屏**到不了** droidloom 的 Android（宿主 UI 照旧有反应 ⇒ 自动机会假绿） | [932](sessions/932-宿主uinput虚拟触屏到不了droidloom的Android-宿主UI照旧有反应是假绿.md) |
+| 713 | **#933** atouch（uinput 虚拟触屏）在 droidloom cell 内**不可用**：cell 既无 `/dev/uinput` 也无 `/dev/input` | [933](sessions/933-atouch在droidloom-cell内不可用-无uinput无input节点-mknod-EPERM.md) |

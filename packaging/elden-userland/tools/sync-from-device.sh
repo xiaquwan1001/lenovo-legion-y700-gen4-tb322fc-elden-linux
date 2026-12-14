@@ -16,10 +16,25 @@
 #   跑之前先 `bash scripts/check-userland-mirror.sh --check`：若那几件是 WARN「设备待部署」，
 #   要么先部署再拉，要么按报告 §5 U1 跳过它们。
 #
-# 用法：bash tools/sync-from-device.sh [user@host]
+# ⚠️ 2026-12-14（T134 收尾时实测）：**当前设备已从 OpenRC/Alpine 换到 Debian+systemd**，本件那份显式
+#   采集清单（`etc/init.d/*`、`etc/local.d/*`）在设备上大面积已不存在 ⇒ 全量重拉会把 MANIFEST
+#   152 行砍到 49 行（丢 103 行），还会把仓库里的**打过补丁的** `files/etc/init.d/greetd`（2026-10-18 修）
+#   回退成设备 2026-08-17 的原版。⇒ 内建**收缩闸**：新 MANIFEST 行数 < 现有就拒绝（要真收缩得显式
+#   `--allow-shrink`），并对「设备副本比仓库旧」逐件打 ⚠。修正清单本身是另一件事（见 TASKS 台账）。
+#
+# 用法：bash tools/sync-from-device.sh [--allow-shrink] [user@host]
 set -uo pipefail
 
 HERE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+ALLOW_SHRINK=0
+args=()
+for a in "$@"; do
+	case "$a" in
+		--allow-shrink) ALLOW_SHRINK=1 ;;
+		*) args+=("$a") ;;
+	esac
+done
+set -- "${args[@]:-}"
 SSH_TARGET=${1:-${SSH_TARGET:-root@192.168.7.1}}
 OUT_FILES="$HERE/files"
 MANIFEST="$HERE/MANIFEST.tsv"
@@ -96,6 +111,29 @@ for p in "${TEXT_PATHS[@]}"; do
   $SSH "[ -f /$p ]" && present+=("$p") || printf 'sync: skip (absent) /%s\n' "$p"
 done
 [ "${#present[@]}" -gt 0 ] || die "设备上没有任何可采文本文件"
+
+# --- 1.5 收缩闸（在删 files/ 之前判；破坏性动作前必须挡住）-------------------
+# 现有 MANIFEST 行数 vs 本次将会写出的行数（present 文本 + 设备上存在的 ELF）
+existing=0
+[ -f "$MANIFEST" ] && existing=$(( $(wc -l <"$MANIFEST") - 1 ))
+elf_present=0
+for p in "${ELF_PATHS[@]}"; do $SSH "[ -f /$p ]" && elf_present=$((elf_present + 1)); done
+would=$(( ${#present[@]} + elf_present ))
+printf 'sync: 现有 MANIFEST %s 行，本次将会写出 %s 行（text=%s elf=%s）\n' \
+  "$existing" "$would" "${#present[@]}" "$elf_present"
+if [ "$would" -lt "$existing" ] && [ "$ALLOW_SHRINK" != 1 ]; then
+	die "拒绝：本次会丢 $((existing - would)) 行 MANIFEST（设备状态变了，采集清单已过期？）
+  先看会覆盖什么（把本脚本复制到 /tmp 的副本里跑，别在原地跑）；确认要收缩再显式加 --allow-shrink。"
+fi
+
+# 逐件比对：设备副本比仓库副本旧 ⇒ 重拉会静默回退（只警告，不阻断）
+for p in "${present[@]}"; do
+	loc="$OUT_FILES/$p"
+	[ -f "$loc" ] || continue
+	d=$(stat -c %Y "$loc" 2>/dev/null || echo 0)
+	r=$($SSH "stat -c %Y /$p" 2>/dev/null || echo 0)
+	[ "${d:-0}" -gt "${r:-0}" ] && printf 'sync: ⚠ 设备副本比仓库旧 %s（设备 %s < 仓库 %s）⇒ 重拉会回退\n' "$p" "$r" "$d"
+done
 
 rm -rf "$OUT_FILES"
 mkdir -p "$OUT_FILES"

@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1547
+- 报告总数：1548
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -13,9 +13,9 @@
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `droidloom` | 77 | `droidloom-66-land-r96-20261213.md` |
 | `upstream` | 59 | `upstream-r91-20261213.md` |
+| `atl` | 33 | `atl-func-20261214.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
-| `atl` | 32 | `atl-forge-r96-20261213.md` |
 | `phosh` | 28 | `phosh-elden8-r77-20261211.md` |
 | `limbus` | 26 | `limbus-intel-r96-20261213.md` |
 | `mobian` | 26 | `mobian-7.3-quilt-pack-r73-20261210.md` |
@@ -642,6 +642,42 @@
 - `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
 - `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
 
+## `atl`（33）
+
+- `atl-func-20261214.md` — ATL 功能面：MediaCodec 解码可见性（2026-12-14）
+- `atl-forge-r96-20261213.md` — atl-forge-r96 — OpenXR「伪造返回值」读数补齐 + T109 回流三判 + `atl-run --self-test`
+- `atl-gap-r86-20261212.md` — ATL 下一个能力缺口 · 第八十六轮 lane A（2026-12-12，主机侧 / headless / 零设备）
+- `atl-openxr-failfast-r87-20261212.md` — ATL OpenXR 桩 fail-fast · 第八十七轮（2026-12-12，主机侧 / headless / 零设备）
+- `atl-gap-r74-20261210.md` — ATL 第七十四轮（lane ATL）：下一个能力缺口 → 判词 + before/after verdict 对
+- `atl-gap-r69-20261209.md` — ATL 能力缺口收口（lane a，2026-12-09 第六十九轮）
+- `atl-pilinara-r71-20261209.md` — ATL 第七十一轮（lane a）：服务面补完 + 安卓版 PiliNara + limbus 能否用 ATL 替代 droidloom
+- `atl-368-review-r59-20261208.md` — ATL MR !368 评审回复（r59）：`LINKER_DIE_AT_RUNTIME` 取证 + B 路线维持 + 已回帖
+- `atl-capability-coverage-r49-20261208.md` — ATL 层能力覆盖面（2026-12-08，第四十九轮 lane B）——从 11 行能力表升级为带分母的覆盖面读数
+- `atl-coverage-rebaseline-r51-20261208.md` — ATL 覆盖面重基线（2026-12-08，第五十一轮 lane A）——修后夹具全语料 16 枚重跑
+- `atl-gl-noise-r50-20261208.md` — ATL GL 判据噪声单点修（2026-12-08，第五十轮 lane A）
+- `atl-jsoncpp-r50-20261208.md` — ATL jsoncpp 缺口可行性（2026-12-08，第五十轮 lane B）
+- `atl-p0-e2e-r47-20261207.md` — P0 链补丁面端到端（`ndk_sample_endless_tunnel` → `5-window`）— 第四十七轮 lane a（2026-12-07）
+- `atl-p0-step5-r45-20261207.md` — ATL P0 自编链补 `--step 5`（上游 libopensles-standalone → P0 前缀）（2026-12-07，第四十五轮 lane b）
+- `atl-gles-r28-20261206.md` — ATL 真墙②（GLES / SurfaceView）第二十八轮 lane d：可判 + 已跨（当前基线 4/4 `5-window ran_ok`）
+- `atl-opensles-r36-20261206.md` — ATL 真墙①余项（OpenSLES 面 7 枚符号）第三十六轮 lane ATL：定因收口 = **整库缺失，装库即解**（2026-12-06）
+- `atl-opensles-real-r27-20261206.md` — T107 续做：真库 `libOpenSLES.so.1` 在沙箱档也 `5-window ran_ok` + **audible**（2026-12-06 第二十七轮 lane d）
+- `atl-upstream-r36-20261206.md` — ATL 上游化 lane 第一轮（r36）：台账补全 + 查重 + 备料（**零外发**，2026-12-06）
+- `atl-upstream-send-r36-20261206.md` — ATL 上游化第 1 单实发：MR !368（`libandroid` 两枚输入访问器）— 2026-12-06 第三十六轮
+- `atl-audio-matrix-r26-20261205.md` — ATL 音频判据常态化 + MediaCodec 缺口取证（2026-12-05 第二十六轮 lane c）—— T105 能力面 #5/#8
+- `atl-audio-r23-20261205.md` — ATL 音频「出声」机判（2026-12-05，第二十三轮 lane c）——T105 能力面 #5
+- `atl-audio-r24-20261205.md` — ATL 音频「真出声」第二轮：OpenSLES shim 升级为真实现 + probe 阻塞点定因（2026-12-05，第二十四轮 lane b）——T105 能力面 #5 / T107 余项
+- `atl-capability-r22-20261205.md` — ATL 能力面（2026-12-05，第二十二轮 lane b）——矩阵 + 一处真实缺口落地：shim 边界守卫
+- `atl-default-arch-20261205.md` — ATL 默认档：`native_window.c` 两 hunk 校验落地 + 5 枚默认档全部 `5-window`（2026-12-05，第二十轮 lane b）
+- `atl-gles-surface-20261205.md` — ATL 真墙②（GLES/SurfaceView）：判据假阳性已修，gles3jni 前进到 5-window/ran_ok —— 2026-12-05 第十八轮 lane c
+- `atl-input-r25-20261205.md` — ATL 输入事件：T108「ABI 失配」前提被推翻 + 音频 probe 达到 audible（2026-12-05，第二十五轮 lane a）
+- `atl-mediacodec-gap-r26-20261205.md` — ATL MediaCodec 面缺口取证（只读，2026-12-05 第二十六轮 lane c）—— T105 能力面 #8 首次盘点
+- `atl-native-wrap-20261205.md` — ATL 真墙①：原生库 wrap/导出表（T105 §3 P2 前置，2026-12-05 第十六轮 lane d）
+- `atl-opensles-20261205.md` — ATL T107：OpenSLES 面（thin shim + 沙箱挂载 + 矩阵 + `--net` 语义），2026-12-05 第十七轮 lane a
+- `atl-opensles-standalone-20261205.md` — ATL OpenSLES：上游 `libopensles-standalone` 自编 + 与 shim 对照（2026-12-05，父代理续做）
+- `atl-p2-sandbox-20261205.md` — ATL P2：bwrap 沙箱 + `.desktop` 桌面集成（2026-12-05，第十六轮 lane c）
+- `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
+- `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
+
 ## `q28`（33）
 
 - `q28-ab-rig-20261116.md` — Q28 A/B 台架（a 槽 UEFI/GRUB）：搭台过程与 2026-11-16 18:19 卡死事件排查
@@ -713,41 +749,6 @@
 - `t82-pcie-vdda-fix-20261201.md` — T82 · pcie vdda drop 项落地包（2026-12-01）
 - `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
 - `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
-
-## `atl`（32）
-
-- `atl-forge-r96-20261213.md` — atl-forge-r96 — OpenXR「伪造返回值」读数补齐 + T109 回流三判 + `atl-run --self-test`
-- `atl-gap-r86-20261212.md` — ATL 下一个能力缺口 · 第八十六轮 lane A（2026-12-12，主机侧 / headless / 零设备）
-- `atl-openxr-failfast-r87-20261212.md` — ATL OpenXR 桩 fail-fast · 第八十七轮（2026-12-12，主机侧 / headless / 零设备）
-- `atl-gap-r74-20261210.md` — ATL 第七十四轮（lane ATL）：下一个能力缺口 → 判词 + before/after verdict 对
-- `atl-gap-r69-20261209.md` — ATL 能力缺口收口（lane a，2026-12-09 第六十九轮）
-- `atl-pilinara-r71-20261209.md` — ATL 第七十一轮（lane a）：服务面补完 + 安卓版 PiliNara + limbus 能否用 ATL 替代 droidloom
-- `atl-368-review-r59-20261208.md` — ATL MR !368 评审回复（r59）：`LINKER_DIE_AT_RUNTIME` 取证 + B 路线维持 + 已回帖
-- `atl-capability-coverage-r49-20261208.md` — ATL 层能力覆盖面（2026-12-08，第四十九轮 lane B）——从 11 行能力表升级为带分母的覆盖面读数
-- `atl-coverage-rebaseline-r51-20261208.md` — ATL 覆盖面重基线（2026-12-08，第五十一轮 lane A）——修后夹具全语料 16 枚重跑
-- `atl-gl-noise-r50-20261208.md` — ATL GL 判据噪声单点修（2026-12-08，第五十轮 lane A）
-- `atl-jsoncpp-r50-20261208.md` — ATL jsoncpp 缺口可行性（2026-12-08，第五十轮 lane B）
-- `atl-p0-e2e-r47-20261207.md` — P0 链补丁面端到端（`ndk_sample_endless_tunnel` → `5-window`）— 第四十七轮 lane a（2026-12-07）
-- `atl-p0-step5-r45-20261207.md` — ATL P0 自编链补 `--step 5`（上游 libopensles-standalone → P0 前缀）（2026-12-07，第四十五轮 lane b）
-- `atl-gles-r28-20261206.md` — ATL 真墙②（GLES / SurfaceView）第二十八轮 lane d：可判 + 已跨（当前基线 4/4 `5-window ran_ok`）
-- `atl-opensles-r36-20261206.md` — ATL 真墙①余项（OpenSLES 面 7 枚符号）第三十六轮 lane ATL：定因收口 = **整库缺失，装库即解**（2026-12-06）
-- `atl-opensles-real-r27-20261206.md` — T107 续做：真库 `libOpenSLES.so.1` 在沙箱档也 `5-window ran_ok` + **audible**（2026-12-06 第二十七轮 lane d）
-- `atl-upstream-r36-20261206.md` — ATL 上游化 lane 第一轮（r36）：台账补全 + 查重 + 备料（**零外发**，2026-12-06）
-- `atl-upstream-send-r36-20261206.md` — ATL 上游化第 1 单实发：MR !368（`libandroid` 两枚输入访问器）— 2026-12-06 第三十六轮
-- `atl-audio-matrix-r26-20261205.md` — ATL 音频判据常态化 + MediaCodec 缺口取证（2026-12-05 第二十六轮 lane c）—— T105 能力面 #5/#8
-- `atl-audio-r23-20261205.md` — ATL 音频「出声」机判（2026-12-05，第二十三轮 lane c）——T105 能力面 #5
-- `atl-audio-r24-20261205.md` — ATL 音频「真出声」第二轮：OpenSLES shim 升级为真实现 + probe 阻塞点定因（2026-12-05，第二十四轮 lane b）——T105 能力面 #5 / T107 余项
-- `atl-capability-r22-20261205.md` — ATL 能力面（2026-12-05，第二十二轮 lane b）——矩阵 + 一处真实缺口落地：shim 边界守卫
-- `atl-default-arch-20261205.md` — ATL 默认档：`native_window.c` 两 hunk 校验落地 + 5 枚默认档全部 `5-window`（2026-12-05，第二十轮 lane b）
-- `atl-gles-surface-20261205.md` — ATL 真墙②（GLES/SurfaceView）：判据假阳性已修，gles3jni 前进到 5-window/ran_ok —— 2026-12-05 第十八轮 lane c
-- `atl-input-r25-20261205.md` — ATL 输入事件：T108「ABI 失配」前提被推翻 + 音频 probe 达到 audible（2026-12-05，第二十五轮 lane a）
-- `atl-mediacodec-gap-r26-20261205.md` — ATL MediaCodec 面缺口取证（只读，2026-12-05 第二十六轮 lane c）—— T105 能力面 #8 首次盘点
-- `atl-native-wrap-20261205.md` — ATL 真墙①：原生库 wrap/导出表（T105 §3 P2 前置，2026-12-05 第十六轮 lane d）
-- `atl-opensles-20261205.md` — ATL T107：OpenSLES 面（thin shim + 沙箱挂载 + 矩阵 + `--net` 语义），2026-12-05 第十七轮 lane a
-- `atl-opensles-standalone-20261205.md` — ATL OpenSLES：上游 `libopensles-standalone` 自编 + 与 shim 对照（2026-12-05，父代理续做）
-- `atl-p2-sandbox-20261205.md` — ATL P2：bwrap 沙箱 + `.desktop` 桌面集成（2026-12-05，第十六轮 lane c）
-- `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
-- `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
 
 ## `phosh`（28）
 

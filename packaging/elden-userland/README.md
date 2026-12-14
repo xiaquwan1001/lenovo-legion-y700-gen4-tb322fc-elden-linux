@@ -43,6 +43,8 @@ packaging/elden-userland/
 
 ```bash
 # 采设备（只读；设备需 SSH 可达，默认 root@192.168.7.1）
+# ⚠ 2026-12-14 起内建收缩闸：新 MANIFEST 行数 < 现有就拒绝（要真收缩得显式 --allow-shrink），
+#   并对「设备副本比仓库旧」逐件打 ⚠ —— 详见下方「设备状态 vs 采集清单」。
 bash packaging/elden-userland/tools/sync-from-device.sh
 # 渲染两种 init
 python3 packaging/elden-userland/tools/render.py
@@ -58,6 +60,22 @@ ROOT_PROFILE=openrc bash packaging/elden-userland/tools/verify.sh
 ```
 
 ## 门禁 F 段的「真值」优先级（2026-10-28 定）
+
+## 设备状态 vs 采集清单（2026-12-14 实测裁定：**暂不重拉**）
+
+`tools/sync-from-device.sh` 的显式采集清单是 **OpenRC/Alpine 期**的（`etc/init.d/*`、`etc/local.d/*`）；
+当前设备已是 **Debian + systemd**，这些路径大面积不存在。2026-12-14 在 `/tmp` 副本里实跑一次（不动仓库）的读数：
+
+| 项 | 读数 |
+|---|---|
+| MANIFEST 行数 | 现有 **152** → 重拉后 **49**（丢 103 行） |
+| 内容回退 | `files/etc/init.d/greetd` 会被设备 2026-08-17 原版**覆盖**掉仓库里 2026-10-18 的补丁版；`etc/conf.d/greetd` 等 7 件设备副本比仓库旧 |
+| `verify.sh`（在线） | `FAIL=48 WARN=0` —— 那 48 条是改动前就存在的设备/仓库漂移（`files/` 本就不是全量设备快照），不是本件引入的 |
+
+⇒ **裁定：不原地跑**（会丢清单 + 回退补丁）；脚本已加收缩闸（拒绝丢行）+ 旧副本 ⚠。
+把清单改成 systemd 期（判 `/run/systemd/system` 后走另一份枚举）是独立任务，未做。
+`files/` 仍是**装机源**（`MANIFEST.tsv` 的 `repo_src` 全指向它），因此“设备已装但仓库无副本”的件（如
+`extra/` 里的 `elden-crash-rotate.sh`）**不进 `files/`**（否则双源）——由 `verify.sh` 的在线段核「设备上是否存在/是否一致」。
 
 换根（Alpine→Debian）后旧判据在 Debian 根上 **FAIL=3 全是假阳性**（`PITFALLS #455`）。现在的判据：
 

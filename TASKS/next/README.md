@@ -6,6 +6,7 @@
 
 | # | 一句话状态 | 文件 |
 |---|---|---|
+| **T135** | 🟡 2026-12-14 r98 新登记：用户态打包件**采集清单还是 OpenRC 期** —— `sync-from-device.sh` 原样重拉会 MANIFEST 152→49 行并回退 `files/etc/init.d/greetd`（已加**收缩闸**挡住，裁定 = 暂不重拉）；待办 = 按 `ROOT_PROFILE` 分两份枚举 + 行数不得减少 + `verify.sh` FAIL 48 不增加 | `TASKS/next/T135.md` |
 | **T127** | 🟡 2026-12-11 r78：**D2/D4 已收口**（E5 标定 620× 判据、`ux-capture` 换 `wlrctl pointer`）；**D1 已出件**（`ds-probe`/`uhid-kbd` 装设备，读数 `reports/t127-d1-tools-r78-20261211.md`）；余 = E3（停/起 `ydotoold` A/B，需授权）+ `cursor-capture` | `TASKS/next/T127.md` |
 | **T125** | ✅ 2026-12-11 r77 收口（用户 H40「验收通过」：鼠标拖抽屉可停中间态、短按仍开关、OSK 可拖收起、触屏零回归）；Esc 仍只出草案 | `TASKS/next/T125.md` |
 | **T126** | ⛔ 2026-12-11 r78 **用户裁决停止下游改动**：A（鼠标上滑稳定关进程）**作废**（上游 hover ❌ 已覆盖）；B 保留在役不追改；C **不上机**（H42 取消）；余 = H41 三条验收；改判判据 = `reports/ux-upstream-vs-downstream-r78-20261211.md` | `TASKS/next/T126.md` |

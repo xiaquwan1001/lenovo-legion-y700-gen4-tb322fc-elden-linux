@@ -9,8 +9,11 @@
 # 零痕迹熄火」，dmesg 里没有 panic/oops（PITFALLS #926）。**boot_id 换新 + uptime 回退**是唯一不依赖
 # 内核留下遗言的正判据；阴性对照 = 同一窗口内 boot_id 不变。
 #
-# 三种模式（都写 TSV + 事件日志到 --outdir）：
+# 四种模式（都写 TSV + 事件日志到 --outdir）：
 #   cell    [--cycles 10]   逐循环 stop→start，每循环头尾各取一次 boot_id；**自锁 device-lock**
+#   touch   [--cycles 10]   逐循环在 **cell 内**打一串触摸手势（`adb shell input`），头尾各取 boot_id；
+#                           非空性 = 每轮一次定向点按必须把 focus 从 Settings 主页换到下一级（否则记 NOEFFECT，
+#                           不进分母）。**自锁 device-lock**。为什么不用宿主虚拟触屏/atouch：见 PITFALLS #760/#933
 #   idle    --hours 2       静置对照：每 --poll 秒取一次 boot_id/uptime，换新即记一次复位并抓现场
 #   report                  读 outdir 的 TSV 出计数与判据结论（不碰设备）
 #
@@ -19,8 +22,9 @@
 #   .meta/镜像路径、以及 elden-probe 心跳最后一行（10 s 一行 ⇒ 可把「死前最后一刻」定位到 10 s）。
 #
 # 用法（宿主）：
-#   scripts/t134-reset-repro.sh cell --cycles 10 --outdir out/t134-reset-repro-20261214
-#   scripts/t134-reset-repro.sh idle --hours 2    --outdir out/t134-reset-repro-20261214
+#   scripts/t134-reset-repro.sh cell  --cycles 10 --outdir out/t134-reset-repro-20261214
+#   scripts/t134-reset-repro.sh touch --cycles 10 --outdir out/t134-reset-repro-20261214-touch
+#   scripts/t134-reset-repro.sh idle  --hours 2   --outdir out/t134-reset-repro-20261214
 #   scripts/t134-reset-repro.sh report            --outdir out/t134-reset-repro-20261214
 #   scripts/t134-reset-repro.sh --selftest        # 离线自检（假 ssh 夹具，三情形 + 判据正反例）
 #
@@ -40,12 +44,14 @@ if [ -n "${T134_SSH:-}" ]; then read -r -a SSH_CMD <<<"$T134_SSH"; else read -r 
 
 MODE=${1:-}
 case "$MODE" in
-	cell|idle|report|--selftest) shift || true ;;
-	""|-h|--help) sed -n '2,40p' "$0"; exit 2 ;;
-	*) echo "usage: $0 cell|idle|report|--selftest [...]" >&2; exit 2 ;;
+	cell|touch|idle|report|--selftest) shift || true ;;
+	""|-h|--help) sed -n '2,46p' "$0"; exit 2 ;;
+	*) echo "usage: $0 cell|touch|idle|report|--selftest [...]" >&2; exit 2 ;;
 esac
 
 CYCLES=10 HOURS=2 OUTDIR= POLL=${T134_POLL:-60}
+# 循环间隔（贴近人操作节奏，不是判据的一部分）；自检里 T134_FAST 时不等
+SETTLE=${T134_SETTLE:-$([ -n "${T134_FAST:-}" ] && echo 0 || echo 15)}
 while [ $# -gt 0 ]; do
 	case "$1" in
 		--cycles) CYCLES=$2; shift 2 ;;
@@ -57,6 +63,9 @@ while [ $# -gt 0 ]; do
 done
 
 log() { printf '[%s] %s\n' "$(date '+%F %T')" "$*" >&2; }
+nap() { # nap <秒>：自检时统一 0.2 s（T134_FAST 非空），否则真等
+	if [ -n "${T134_FAST:-}" ]; then sleep 0.2; else sleep "${1:-1}"; fi
+}
 die() { log "FATAL: $*"; exit 2; }
 
 # ── 远程探测：一次 ssh 取 (boot_id, uptime, uname, cell_pid, sv 数, system_server etimes) ────────
@@ -86,6 +95,15 @@ rsh() { # rsh <timeout_s> <remote cmd>
 	timeout -k 5 "$t" "${SSH_CMD[@]}" "$*" 2>/dev/null
 }
 
+# ── cell 内 adb（touch 模式用；cell 的 adbd 只在本机可达，所以必须经 ssh 到平板再 adb）────────────
+CELL_SERIAL=${T134_CELL_SERIAL:-10.177.0.2:5555}
+CELL_ADB=${T134_CELL_ADB:-"adb -s $CELL_SERIAL"}
+cell_sh() { rsh 60 "$CELL_ADB shell '$*'"; }
+# Android 前台焦点（非空性判据用；失败返回空）
+cell_focus() {
+	cell_sh 'dumpsys window 2>/dev/null' | sed -n 's/.*mCurrentFocus=\(.*\)/\1/p' | head -1
+}
+
 # probe → 全局 P_BOOT P_UP P_KERN P_PID P_SV P_SS；rc!=0 = 不可达
 probe() {
 	local out
@@ -106,7 +124,7 @@ wait_reachable() { # wait_reachable <超时秒>
 	while :; do
 		if probe; then printf '%s' "$P_BOOT"; return 0; fi
 		[ $((SECONDS - t0)) -ge "$tmo" ] && return 1
-		sleep "${T134_FAST:+1}${T134_FAST:-10}"
+		nap 10
 	done
 }
 
@@ -117,7 +135,7 @@ wait_state() { # wait_state <期望 state> <超时秒> → 0 = 到达
 		st=$(rsh 40 "$STATUS_CMD" | tr -d ' \n' | sed -n 's/.*"state":"\([a-z]*\)".*/\1/p')
 		[ "$st" = "$want" ] && return 0
 		[ $((SECONDS - t0)) -ge "$tmo" ] && { log "wait_state($want) 超时，最后 state=${st:-<空>}"; return 1; }
-		sleep "${T134_FAST:+1}${T134_FAST:-3}"
+		nap 3
 	done
 }
 
@@ -131,7 +149,7 @@ wait_cell_stopped() { # wait_cell_stopped <超时秒>
 			*stopped*) if probe && [ "$P_SS" -eq 0 ]; then return 0; fi ;;
 		esac
 		[ $((SECONDS - t0)) -ge "$tmo" ] && { log "wait_cell_stopped 超时（status=${j:-<空>}）"; return 1; }
-		sleep "${T134_FAST:+1}${T134_FAST:-3}"
+		nap 3
 	done
 }
 
@@ -145,7 +163,7 @@ wait_ready() { # wait_ready <超时秒>
 		if printf '%s' "$j" | grep -q 'Android is ready'; then READY_S=$((SECONDS - t0)); return 0; fi
 		st=$(printf '%s' "$j" | tr -d ' \n' | sed -n 's/.*"state":"\([a-z]*\)".*/\1/p')
 		[ $((SECONDS - t0)) -ge "$tmo" ] && { log "wait_ready 超时（state=${st:-?}）"; return 1; }
-		sleep "${T134_FAST:+1}${T134_FAST:-5}"
+		nap 5
 	done
 }
 
@@ -227,10 +245,79 @@ run_cell() {
 			RESET*) fetch_evidence "$OUTDIR/resets/$(date -d @"$t0" +%Y%m%d-%H%M%S)" "cell 循环 $i: $verdict" ;;
 		esac
 		# 循环间隔：让 cell 跨过启动后最陡的那十几秒再停（不是判据的一部分，只为贴近人操作节奏）
-		[ "$i" -lt "$CYCLES" ] && sleep "${T134_SETTLE:-15}"
+		[ "$i" -lt "$CYCLES" ] && [ "$SETTLE" -gt 0 ] && sleep "$SETTLE"
 		pipo=0; svpo=0
 	done
 	report_one "$OUTDIR" cell
+}
+
+# ── touch 模式 ───────────────────────────────────────────────────────────────────
+# 变量 = 「触摸手势」这一路输入流量。注入点选 cell 内 `input`（InputManager/InputDispatcher 注入）：
+#   * 宿主虚拟触屏（uinput）在这台机器上**到不了 Android**：5 s 按住期间 cell 侧 `dumpsys input` 仍是
+#     `TouchStatesByDisplay: <no displays touched>`，点按也换不动 `mCurrentFocus` ⇒ 拿它当变量 = 空转
+#     （宿主合成器自己的 UI 照旧有反应，所以只看宿主截图会假绿）——PITFALLS #933，与 #760 同族。
+#   * atouch（uinput 虚拟触屏）在 cell 内不可用：cell 既无 /dev/uinput 也无 /dev/input，`mknod` = EPERM。
+# 非空性判据（每轮）：先 `am start` 回 Settings 主页，再**定向点按 Storage 行**；focus 必须变成下一级
+#   （`SubSettings`）——这一步证明触摸真的进了 Android 输入派发；变不动 ⇒ 该轮记 NOEFFECT、不进分母。
+# 手势本身 = 上下滑动 / 快滑（短时滑） / 横滑 / 长按 / 点按 各一小段，末尾 BACK 复位。
+TOUCH_TAP_X=${T134_TOUCH_TAP_X:-456}
+TOUCH_TAP_Y=${T134_TOUCH_TAP_Y:-1444}
+run_touch() {
+	[ -n "$OUTDIR" ] || die "touch 需要 --outdir"
+	mkdir -p "$OUTDIR"
+	local tsv=$OUTDIR/touch.tsv
+	[ -f "$tsv" ] || printf 'cycle\tstart\tend\tdur_s\tboot_pre\tboot_post\tfocus_main\tfocus_after_tap\ttap_ok\tverdict\n' > "$tsv"
+	local i verdict boot_pre boot_post f0 f1 tap_ok t0 t1 dur
+	probe || die "设备不可达（先 sudo scripts/ncm-host-up.sh / 看 scripts/device-ctl who）"
+	local k0=$P_KERN
+	log "基线：boot_id=$P_BOOT uptime=${P_UP}s kernel=$k0 cell_focus=$(cell_focus)"
+	case "$(cell_focus)" in
+		"") log "⚠ cell focus 读不到（adbd/cell 没起？）——touch 模式要求 Android 就绪" ;;
+	esac
+	for i in $(seq 1 "$CYCLES"); do
+		t0=$(date +%s)
+		probe && boot_pre=$P_BOOT || boot_pre=?
+		log "── 循环 $i/$CYCLES 起（boot=$boot_pre）"
+		# ① 回到确定起点（幂等；Settings 主页，列表顶部）
+		cell_sh 'am start -n com.android.settings/.Settings' >"$OUTDIR/touch-$i-amstart.log" 2>&1
+		nap 2
+		f0=$(cell_focus)
+		# ② 非空性：定向点按必须换 focus（证明触摸进了 Android 派发）
+		cell_sh "input tap $TOUCH_TAP_X $TOUCH_TAP_Y" >/dev/null 2>&1
+		nap 1.5
+		f1=$(cell_focus)
+		tap_ok=0
+		[ -n "$f1" ] && [ "$f1" != "$f0" ] && tap_ok=1
+		# ③ 手势本体（滑动 / 快滑 / 横滑 / 长按 / 点按）
+		{
+			cell_sh 'input swipe 952 2400 952 1100 250'
+			cell_sh 'input swipe 952 1100 952 2400 250'
+			cell_sh 'input swipe 800 2600 800 600 60'      # 快滑（出手速度高）
+			cell_sh 'input swipe 300 1500 1600 1500 200'   # 横滑
+			cell_sh 'input swipe 952 1500 952 1500 900'    # 长按（同点 900 ms）
+			cell_sh 'input tap 700 1500'
+		} >"$OUTDIR/touch-$i-gestures.log" 2>&1
+		cell_sh 'input keyevent 4' >/dev/null 2>&1   # BACK 回主页
+		nap 1
+		t1=$(date +%s); dur=$((t1 - t0))
+		if probe; then
+			boot_post=$P_BOOT
+			if [ "$boot_post" != "$boot_pre" ]; then verdict=RESET
+			elif [ "$tap_ok" = 0 ]; then verdict=NOEFFECT
+			else verdict=unchanged; fi
+		else
+			if boot_post=$(wait_reachable 900); then verdict=RESET_RECOVERED; else verdict=UNREACHABLE; fi
+		fi
+		printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+			"$i" "$(date -d @"$t0" '+%F %T')" "$(date -d @"$t1" '+%F %T')" "$dur" \
+			"$boot_pre" "$boot_post" "${f0:-?}" "${f1:-?}" "$tap_ok" "$verdict" >> "$tsv"
+		log "── 循环 $i 完：$verdict（${dur}s，boot $boot_pre → $boot_post，tap_ok=$tap_ok，focus ${f0:-?} → ${f1:-?}）"
+		case "$verdict" in
+			RESET*) fetch_evidence "$OUTDIR/resets/$(date -d @"$t0" +%Y%m%d-%H%M%S)" "touch 循环 $i: $verdict" ;;
+		esac
+		[ "$i" -lt "$CYCLES" ] && [ "$SETTLE" -gt 0 ] && sleep "$SETTLE"
+	done
+	report_one "$OUTDIR" touch
 }
 
 # ── idle 模式 ────────────────────────────────────────────────────────────────────
@@ -270,7 +357,7 @@ run_idle() {
 				printf '%s\t-\t-\tUNREACHABLE\n' "$ts" >> "$tsv"
 			fi
 		fi
-		sleep "${T134_FAST:+1}${T134_FAST:-$POLL}"
+		nap "$POLL"
 	done
 	report_one "$OUTDIR" idle
 }
@@ -290,6 +377,16 @@ report_one() { # report_one <outdir> [cell|idle]
 		}' "$ctsv"
 		awk -F'\t' 'NR>1 && $10 !~ /^RESET/{next} NR>1{printf "  循环 %s: %s (boot %s → %s)\n",$1,$10,$5,$6}' "$ctsv"
 		;;
+	touch)
+		local ttsv=$d/touch.tsv
+		[ -f "$ttsv" ] || { echo "no $ttsv"; return 2; }
+		awk -F'\t' 'NR>1{n++; if ($10 ~ /^RESET/) r++; if ($10=="NOEFFECT") v++} END{
+			m=n-v; printf "touch 循环：%d 个（有效 %d，NOEFFECT %d），整机复位 %d 个（率 %.0f%%）\n", n, m+0, v+0, r+0, m?100*(r+0)/m:0;
+			printf "判据（有效轮里 ≥2/10 才算阳性）：%s\n", (m>0 && r*10>=2*m) ? "阳性 —— 复位率 ≥2/10" : "阴性 —— 复位率 <2/10";
+			if (v+0>0) printf "⚠ 有 %d 轮触摸没进 Android 派发（focus 未变）⇒ 该轮不计入分母\n", v+0;
+		}' "$ttsv"
+		awk -F'\t' 'NR>1 && $10 !~ /^RESET/{next} NR>1{printf "  循环 %s: %s (boot %s → %s)\n",$1,$10,$5,$6}' "$ttsv"
+		;;
 	idle)
 		[ -f "$itsv" ] || { echo "no $itsv"; return 2; }
 		awk -F'\t' 'NR>1{n++; if ($4 ~ /RESET/) r++; if ($4=="UNREACHABLE") u++} END{
@@ -301,7 +398,7 @@ report_one() { # report_one <outdir> [cell|idle]
 }
 
 # ── 自锁 device-lock（cell/idle 独占设备）─────────────────────────────────────────
-if [ "$MODE" = cell ] || [ "$MODE" = idle ]; then
+if [ "$MODE" = cell ] || [ "$MODE" = touch ] || [ "$MODE" = idle ]; then
 	if [ "${T134_NOLOCK:-0}" != 1 ] && [ "${T134_LOCK_HELD:-0}" != 1 ]; then
 		export T134_LOCK_HELD=1
 		exec "$REPO/scripts/device-lock.sh" -w "${LOCK_WAIT:-120}" "$0" "$MODE" --cycles "$CYCLES" --hours "$HOURS" --outdir "$OUTDIR" --poll "$POLL"
@@ -338,6 +435,14 @@ case "$cmd" in
 	n=$(( $(cat "$T/starts" 2>/dev/null || echo 0) + 1 )); echo "$n" > "$T/starts"
 	if [ "$(cat "$T/mode")" = reset_at_start ] && n_at "$n"; then bump; fi
 	echo running > "$T/state"; exit 0 ;;
+*"am start -n com.android.settings/.Settings"*) echo "com.android.settings/com.android.settings.Settings" > "$T/focus"; echo "Starting: Intent"; exit 0 ;;
+*"dumpsys window"*) f=$(cat "$T/focus" 2>/dev/null); [ -n "$f" ] && echo "  mCurrentFocus=Window{1 u0 $f}"; exit 0 ;;
+*"input tap"*)
+	n=$(( $(cat "$T/taps" 2>/dev/null || echo 0) + 1 )); echo "$n" > "$T/taps"
+	[ "$(cat "$T/nmode" 2>/dev/null)" = touch_bite ] || echo "com.android.settings/com.android.settings.SubSettings" > "$T/focus"
+	if [ "$(cat "$T/mode")" = reset_at_touch ] && n_at "$n"; then bump; fi
+	exit 0 ;;
+*"input swipe"*|*"input keyevent"*) exit 0 ;;
 *) echo "fake-ok"; exit 0 ;;
 esac
 EOS
@@ -348,13 +453,13 @@ EOS
 T="$T"
 if printf '%s' "\${1-}" | grep -q 'random/boot_id'; then
 	k=\$(( \$(cat "\$T/probes" 2>/dev/null || echo 0) + 1 )); echo \$k > "\$T/probes"
-	[ \$k -ge ${T134_FLAP_AT:-3} ] && printf 'boot-flap-%s\n' "\$k" > "\$T/boot"
+	[ \$k -eq ${T134_FLAP_AT:-3} ] && printf 'boot-flap-%s\n' "\$k" > "\$T/boot"
 fi
 exec "$T/fakessh" "\${1-}"
 EOS
 	chmod +x "$T/fakessh-flap"
 
-	reset_state() { rm -f "$T/state" "$T/stops" "$T/starts" "$T/probes"; echo boot-A > "$T/boot"; }
+	reset_state() { rm -f "$T/state" "$T/stops" "$T/starts" "$T/probes" "$T/focus" "$T/taps" "$T/nmode"; echo boot-A > "$T/boot"; }
 	expect() { if [ "$2" = "$3" ]; then echo "  ok:   $1 = $2"; else echo "  FAIL: $1 = $2（期望 $3）"; RC=1; fi; }
 	cell_case() { # <标号> <mode> <at 列表> <期望复位> <期望判据词>
 		local tag=$1 m=$2 at=$3 want=$4 word=$5 d="$T/out/$1"
@@ -402,6 +507,21 @@ EOS
 		>"$dneg/stdout.txt" 2>"$dneg/stderr.txt"
 	expect "cell/无注入负例" "$(awk -F'\t' 'NR>1 && $10 ~ /^RESET/{n++} END{print n+0}' "$dneg/cycles.tsv")" 0
 
+	echo "[selftest] touch：无复位 / 第 2、10 轮复位（阈值边界）/ 触摸没进派发时必须判 NOEFFECT"
+	touch_case() { # <标号> <mode> <at> <nmode> <期望复位> <期望NOEFFECT> <期望判据词>
+		local tag=$1 m=$2 at=$3 nm=$4 wres=$5 wne=$6 word=$7 d="$T/out/$1"
+		reset_state; echo "$m" > "$T/mode"; printf '%s\n' $at > "$T/at"; [ -n "$nm" ] && echo "$nm" > "$T/nmode"; mkdir -p "$d"
+		T134_SSH=$T/fakessh T134_NOLOCK=1 T134_FAST=1 T134_SETTLE=0 \
+			timeout -k 5 240 "$REPO/scripts/t134-reset-repro.sh" touch --cycles 10 --outdir "$d" \
+			>"$d/stdout.txt" 2>"$d/stderr.txt"
+		expect "touch/$tag 复位计数" "$(awk -F'\t' 'NR>1 && $10 ~ /^RESET/{n++} END{print n+0}' "$d/touch.tsv")" "$wres"
+		expect "touch/$tag NOEFFECT 计数" "$(awk -F'\t' 'NR>1 && $10=="NOEFFECT"{n++} END{print n+0}' "$d/touch.tsv")" "$wne"
+		if grep -q "$word" "$d/stdout.txt" 2>/dev/null; then echo "  ok:   touch/$tag 判据「$word」"; else echo "  FAIL: touch/$tag 判据「$word」未出现"; RC=1; fi
+	}
+	touch_case none   none          0     ""           0 0 阴性
+	touch_case two    reset_at_touch "2 10" ""          2 0 阳性
+	touch_case bite   none          0     touch_bite   0 10 阴性
+
 	echo "[selftest] rc=$RC（夹具目录 $T）"
 	[ "$RC" = 0 ] && rm -rf "$T"
 	return $RC
@@ -411,9 +531,10 @@ if [ "$MODE" = --selftest ]; then selftest; exit $?; fi
 
 case "$MODE" in
 	cell) run_cell ;;
+	touch) run_touch ;;
 	idle) run_idle ;;
 	report)
 		[ -n "$OUTDIR" ] || die "report 需要 --outdir"
-		report_one "$OUTDIR" cell; echo; report_one "$OUTDIR" idle
+		report_one "$OUTDIR" cell; echo; report_one "$OUTDIR" touch; echo; report_one "$OUTDIR" idle
 		;;
 esac
