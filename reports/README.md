@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1544
+- 报告总数：1547
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -239,6 +239,8 @@
 | `consolidation` | 1 | `consolidation-20261014.md` |
 | `container` | 1 | `container-audio-20261011.md` |
 | `counts` | 1 | `counts-gate-20261107.md` |
+| `crash` | 1 | `crash-rotation-20261214.md` |
+| `crashkernel` | 1 | `crashkernel-640m-r101-20261214.md` |
 | `cursor` | 1 | `cursor-capture-g4a-20261212.md` |
 | `d` | 1 | `d-round-reply-drafts-20261202.md` |
 | `d1` | 1 | `d1-host-side-20261123.md` |
@@ -365,6 +367,7 @@
 | `t130` | 1 | `t130-rust-binder-r4-20261212.md` |
 | `t132` | 1 | `t132-device-land-r92-20261213.md` |
 | `t133` | 1 | `t133-pms-adaptive-apps-20261213.md` |
+| `t134` | 1 | `t134-reset-repro-20261214.md` |
 | `t28` | 1 | `t28-relay-r69-20261209.md` |
 | `t29` | 1 | `t29-u3u4-pending-accept-20261130.md` |
 | `t36b` | 1 | `t36b-fullscreen-source-20261203.md` |
@@ -2471,6 +2474,14 @@
 
 - `counts-gate-20261107.md` — counts-gate-20261107 — 门禁新增「TASKS §0 手写数字 ↔ 计数脚本」子门（s16）
 
+## `crash`（1）
+
+- `crash-rotation-20261214.md` — crash rotation — `/var/crash` 自动轮转离线件（T134 ② kdump 欠账①）
+
+## `crashkernel`（1）
+
+- `crashkernel-640m-r101-20261214.md` — crashkernel 1024M → 640M 试降（T134 ② 欠账②）：QEMU 预检 + 上机实测绿（省 384 MiB）
+
 ## `cursor`（1）
 
 - `cursor-capture-g4a-20261212.md` — G4-a 出件：`cursor-capture`（带光标截屏，替代 grim）
@@ -2974,6 +2985,10 @@
 ## `t133`（1）
 
 - `t133-pms-adaptive-apps-20261213.md` — T133 — phosh-mobile-settings：把「标记为自适应」做进 UI（issue #26）
+
+## `t134`（1）
+
+- `t134-reset-repro-20261214.md` — T134 ⑤ 单变量复位复现：`cell` 启停 ×10 + 静置 2 h 对照（2026-12-14）
 
 ## `t28`（1）
 

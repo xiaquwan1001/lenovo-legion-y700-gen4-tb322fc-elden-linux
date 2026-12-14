@@ -15,7 +15,12 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-14（06:0x CST，**r96 五 lane**；上一条 = 2026-12-13 12:3x CST r92 + T132 落位 + #26 交办））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-14 18:5x CST（**r97：T134 三件收口**；上一条 = 同日 06:0x CST r96 五 lane））
+> **★ 2026-12-14 16:2x–18:5x CST（第九十七轮 r97：T134 ⑤ + ② 两条欠账；零外发）**：
+> ① **T134 ⑤ `cell` 启停复现 = 阴性**：10 轮 **0 复位 / 0 空转**（非空性判据 = 每轮 `system_server` etimes 17–18 s→2 s、`host_pid` 换新；单轮 5–6 s），静置对照 **65 点 / 64 min / 0 复位**；执行件 `scripts/t134-reset-repro.sh`（`cell`/`idle`/`report`/`--selftest` 12 断言）= `reports/t134-reset-repro-20261214.md`。口径纠错：`droidloomctl stop` 在 root 下**假成功**、`systemctl stop/start droidloomd` **不是 cell 启停** ⇒ 真入口 = user unit（`PITFALLS #920` 补记）。
+> ② **T134 ② 欠账① `/var/crash` 无轮转 → 已自动化并上机**：`extra/…/elden-crash-rotate.sh`（保留最新 5 组 + 表观 2048 MB 上限，默认 dry-run）+ timer（每日 / 开机 5 min）；dry-run 读到 2 组真实 dump 均 keep、首次 oneshot rc=0、`failed=0` = `reports/crash-rotation-20261214.md`、坑 `PITFALLS #931`。
+> ③ **T134 ② 欠账② `crashkernel` 1024M → 640M 上机绿（vk211）**：QEMU 预检先绿 → `gate.sh` PASS=9/FAIL=0（含阴性对照）→ 写 boot_b 冷启；`crash_size` 805 306 368、`MemTotal` 14 048 192 → **14 441 408 kB（+384 MiB）**、sysrq-c 注入仍产 `dmesg-kdump` 2 232 行 + vmcore 161 141 509 B、`makedumpfile` 两层 rc=0、`failed=0` = `reports/crashkernel-640m-r101-20261214.md`。回滚件 = vk210。
+> ④ **仍待人的** = `TASKS/HUMAN.md`：H55（长按电源键样本）、H53/H54/H19 等未动；T134 ⑤ 剩充电插拔 / USB-C 角色切换（物理动作）+ 触控手势（可脚本，未排）。
 > **★ 2026-12-13 22:0x–23:3x CST（第九十六轮 r96：phosh / 内核 / droidloom / ATL / Limbus 五 lane；一页 = `reports/round-96-summary-20261213.md`）**：
 > ① **droidloom 设备在役 64 → `v0.1.0-66`**（八判据 8/8、`systemctl --failed=0`、相机 1 台、10 件可执行全非空、`boot_id` 未变即无复位、未触发回滚）= `reports/droidloom-66-land-r96-20261213.md`。
 > ② **pms #26**：guido 四条评审全部落地并回帖（note `2965025` @ 15:10:41Z），**未开 MR**（等一句认可）= `reports/pms-26-review-r96-20261213.md`、`TASKS/next/T133.md` §12。
