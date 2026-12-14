@@ -1,0 +1,18 @@
+[Unit]
+# 手写件：render.py **不渲染 timer**，且它每次运行会清空 out/units/systemd/，
+# 所以本 timer 落在 extra/（render 不碰 extra/）。
+# 真源 = packaging/elden-userland/extra/usr/lib/systemd/system/elden-crash-rotate.timer
+# 对应的 service 由 render.py 从 services.tsv 的 elden-crash-rotate 行生成（勿手改 out/units/）。
+# 详见 reports/crash-rotation-20261214.md。
+Description=每日 + 开机 5 min 后轮转 /var/crash 的 kdump dump（T134 ② 欠账①）
+
+[Timer]
+# 每天一次（墙钟）。Persistent= 只对 OnCalendar 的「关机期间错过就补跑」生效，
+# 对 OnBootSec 无作用（PITFALLS #931）。
+OnCalendar=daily
+# 开机 5 min 后再跑一次（service 本身也随 multi-user.target 开机即跑一次，二次 pass 幂等）。
+OnBootSec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
