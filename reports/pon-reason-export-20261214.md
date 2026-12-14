@@ -294,3 +294,21 @@ ABL log 里有 `boot_smem_store_pon_status`（= XBL 自己读了 PON 状态并�
 3. 把 §4.1 的 rustc 探测固化进 `scripts/env-build.sh`（本 lane 无写权限）：`RUSTC` 期望 `1.99.1 (58cf8f9c3)` + `rust-src`，
    否则应**拒绝构建**而不是让 `olddefconfig` 静默删 Rust 面。
 4. 若首次读数全 0：按 §4.3 转 SMEM 路（需要 `PON status` item 常量），不要重读寄存器。
+
+## §6 上机读数（父会话，2026-12-14 11:2x–11:3x CST，vk207）
+
+上机流程（全部实测，非计划）：备份 boot_b（`rollback/boot_b-pre-pon-20261214.img`，96 MiB，sha `f7eb919e…`）→ 流写 `boot_b` + 读回前缀 sha 相等 → `systemctl reboot` → **新核起来**（35 s 回来）→ 发现 `/lib/modules/<UTS>` 未部署（doctor 3 条 FAIL）⇒  `kbuild modules` + `deploy-modules.sh --bundle`（1518 枚 .ko，verify local=device=1518）→ 再重启一次 → 全绿。
+
+| 项 | 读数（现取） | 判 |
+|---|---|---|
+| UTS | `7.4.0-rc6-debug-vk189-suspend-rustbinder-g2608d44d7b81` | ✅ 新核 |
+| PON 打印（dmesg） | `elden: pon reason1=0x0 reason2=0x0 reason3=0x0 warm_reset=0x0 fault1=0x0 fault2=0x0 pmic=poff:unknown` + `base=0x1300 subtype=0x9 layout=gen23 s3_reset=0x0 rt_sts=0x10 err=0` | ✅ 一次打印、在 0.21 s（probe） |
+| debugfs | `cat /sys/kernel/debug/qcom_pon/reason` ⇒ 与 dmesg 同值，末尾 `cached=1` / `read_to_clear=cached-in-probe` | ✅ 只吐缓存 |
+| 样本性质 | 本次 = **计划内干净重启**（`systemctl reboot`，powerlog 有 shutdown 序列） | 与 worker §3 判据表「用户态干净重启 ⇒ 无复位位」**一致**（4 类表的第一枚已知答案样本） |
+| 残余未知 | 全 0 同时可能是「XBL 已把 read-to-clear 的 reason 读走」（§4.3） | 待一次**真实硬复位**对照；SMEM 路仍是候选退路 |
+| 设备健康 | `systemctl --failed=0`、droidloom `Android is ready`、`Number of camera devices: 1`、sensorservice 有 accel 采样、`check-doctor` **FAIL=0/WARN=0** | ✅ 无回归 |
+| 模块面 | `/lib/modules/<UTS>` **1518** 枚 .ko，vermagic 匹配；`modprobe fastrpc` ⇒ `/dev/fastrpc-adsp` 在位 | ✅ |
+| 槽位 | `boot_b active=1 succ=1 retry=7 unbootable=0`；`ab-mark-successful.service` 每次启动自跑（`status=0/SUCCESS`） | ✅ |
+| 回滚件 | `out/kernel-r97/rollback/boot_b-pre-pon-20261214.img`（96 MiB、sha `f7eb919e…`） | 待用 |
+
+**副作用修正（已同步 `PITFALLS #926` 与调查报告 §0）**：本次对照证明 ABL 的 `PM: Reset by PSHOLD` + `Reset Type: Hard Reset` + `cold boot` **在计划内 `systemctl reboot` 也一模一样出现** ⇒ 这三行**不是**「意外复位」的证据；「E3 不是用户态重启」这句已撤销。

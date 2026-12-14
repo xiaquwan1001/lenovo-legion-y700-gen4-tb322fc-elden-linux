@@ -58,3 +58,10 @@ ssh root@192.168.7.1 'grep -c "$(cut -c1-8 /proc/sys/kernel/random/boot_id)" /ro
 - 件：`packaging/elden-userland/extra/usr/local/sbin/elden-abl-dump.sh`、`packaging/elden-userland/services.tsv`（`abl-dump` 行）、`packaging/elden-userland/out/units/systemd/abl-dump.service`、`scripts/abl-log.sh`（`-i`）
 - 设备：`/usr/local/sbin/elden-abl-dump.sh`、`/etc/systemd/system/abl-dump.service`、`/var/log/elden-abl/`
 - 关联：`TASKS/next/T134.md`（④ 已落地，① PON 导出与本项并行派发）、`reports/reboot-investigation-20261214.md`、`PITFALLS #926`
+
+## §4 开机时真正的坑（2026-12-14 11:27 实测，已修）
+
+- **现象**：装完后的第一次重启，`abl-dump.service` **failed**：`没有块设备（PARTLABEL=logfs 未解析到，且 /dev/disk/by-partlabel/logfs 不存在）`。即 multi-user.target 到时（开机 ~35 s），udev 还没建那个 by-partlabel 链接 ⇒ 那一份 ABL 日志**没落盘**。
+- **修法（v2）**：脚本里先 `udevadm settle --timeout=30` 催一次，再最多等 `WAIT=60` s（每秒重试解析 by-partlabel）；unit 不改。
+- **复测**：下一次重启（11:29:30）`Starting abl-dump` → 11:29:31 `wrote …/1797218960-4e3e54c5.img`（**1 s 完成**）；连续三个 boot 各自一份 `.img`+`.meta`，无重复无漏。
+- 教训（已进 `PITFALLS #926` 同类口径）：**开机早期读块设备的服务必须自带「等设备」**，不能假设 `by-partlabel` 在 `multi-user.target` 之前就绪。

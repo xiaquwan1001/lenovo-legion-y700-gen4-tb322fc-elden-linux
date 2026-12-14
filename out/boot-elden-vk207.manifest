@@ -1,0 +1,18 @@
+# r97 T134 PON reason export -- packing record (out/kernel-r97/make-boot-img.sh)
+generated=2026-12-14T02:06:20Z
+image=/home/xuqianhui/y700-elden/out/kernel-r97/boot-elden-pon.img
+image_size=86257664
+image_sha256=3864137d3c585d8c4657e34681e4b28ad0185dff6a6521528527d3c907be6adf
+kernel=/home/xuqianhui/y700-elden/out/kernel-r97/obj/arch/arm64/boot/Image.gz
+kernel_sha256=43a1525169b7420eaacf5cbeb9a65a59597f8f81e85096279aaca8c50b7ba77b
+dtb=/home/xuqianhui/y700-elden/out/kernel-r97/obj/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+dtb_sha256=bccb6541121a0dfb196b005789daaaa2d52356c78914a0d8e9193004c95770d1
+ramdisk=/home/xuqianhui/y700-elden/out/ramdisk-vk181-working.cpio.gz
+ramdisk_sha256=3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e
+kernel_source_commit=2608d44d7b8171ca376eccbb1988109cff0a7d41
+kernel_uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g2608d44d7b81
+in_service_uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g06781135fc2d
+config_sha256=33fb23469ca3cef69050eb0fd17b4f38be1fd6808aa0aa3a01305c95d8d60034
+cmdline=console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b
+mkbootimg_args=--header_version 2 --os_version 15.0.0 --os_patch_level 2025-08 --kernel /home/xuqianhui/y700-elden/out/kernel-r97/obj/arch/arm64/boot/Image.gz --ramdisk /home/xuqianhui/y700-elden/out/ramdisk-vk181-working.cpio.gz --dtb /home/xuqianhui/y700-elden/out/kernel-r97/obj/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb --cmdline console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b --base 0x00000000 --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --second_offset 0x00f00000 --tags_offset 0x00000100 --dtb_offset 0x01f00000 --pagesize 4096 -o /home/xuqianhui/y700-elden/out/kernel-r97/boot-elden-pon.img
+verification=NOT_TESTED_ON_DEVICE

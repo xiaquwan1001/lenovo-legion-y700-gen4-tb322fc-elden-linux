@@ -34,8 +34,26 @@ if [ -z "$PART" ]; then
 	PART=$(readlink -f /dev/disk/by-partlabel/logfs 2>/dev/null || true)
 fi
 [ -n "$PART" ] || PART=/dev/sde68
+# 启动早期 udev 可能还没建 by-partlabel 链接 / 设备节点（2026-12-14 11:27 实测：multi-user 到时链接仍不存在
+# ⇒ 服务当场 failed、那一份日志就没存）。先 `udevadm settle` 催一次，再等最多 WAIT 秒，而不是直接失败。
+WAIT=${WAIT:-60}
+if [ ! -b "$PART" ] && command -v udevadm >/dev/null 2>&1; then
+	udevadm settle --timeout=30 >/dev/null 2>&1 || true
+	PART2=$(readlink -f /dev/disk/by-partlabel/logfs 2>/dev/null || true)
+	[ -n "$PART2" ] && PART=$PART2
+fi
+_w=0
+while [ ! -b "$PART" ] && [ "$_w" -lt "$WAIT" ]; do
+	[ "$_w" = 0 ] && echo "elden-abl-dump: 等 $PART 出现（最多 ${WAIT}s）"
+	sleep 1
+	_w=$((_w + 1))
+	if [ ! -b "$PART" ]; then
+		PART2=$(readlink -f /dev/disk/by-partlabel/logfs 2>/dev/null || true)
+		[ -n "$PART2" ] && PART=$PART2
+	fi
+done
 if [ ! -b "$PART" ]; then
-	echo "elden-abl-dump: 没有块设备（PARTLABEL=logfs 未解析到，且 $PART 不存在）" >&2
+	echo "elden-abl-dump: 等了 ${WAIT}s 仍没有块设备（PARTLABEL=logfs 未解析到，且 $PART 不存在）" >&2
 	exit 1
 fi
 

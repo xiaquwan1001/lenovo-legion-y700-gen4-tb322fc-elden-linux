@@ -187,3 +187,7 @@ vk205	boot-elden-vk205.img	06781135fc2d
 #   （差异只在 `.config`：`patches/config-s2-rust-binder-20261212-snapshot`，源码一字未动 ⇒ 源提交仍 `06781135fc2d`）。
 #   树在 `~/elden-cache/wt` 下、不在 vk-identity 的扫描面 ⇒ 与 vk203/204/205 同口径登记「暂不可核」。
 vk206	boot-elden-vk206.img	06781135fc2d
+# vk207：源提交 `2608d44d7b81` 只在 `out/kernel-r97/wt-pon` 这棵 worktree 里（它**不是** `~/elden-cache/wt/lts-74`，
+#   `git -C ~/elden-cache/wt/lts-74 cat-file -e 2608d44d7b81` 实测可达但不在 vk-identity 的扫描面）；
+#   可重现的真源 = `v7.4-base` + 18 枚 + `patches/local/pon-reason-export-20261214/0001-*.patch`。
+vk207	boot-elden-vk207.img	2608d44d7b81
