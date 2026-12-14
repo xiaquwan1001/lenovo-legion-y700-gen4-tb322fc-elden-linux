@@ -45,10 +45,12 @@
 ## 3 代价（可回收的东西要写清）
 
 - **常驻吃掉 ~822 MiB RAM**（MemTotal 14 870 → 14 048 MiB）：预留 = 1024 MB high + 128 MB low。
-  `kdump-tools` 的自估是 569 M ⇒ 稳定后可试 640M（改 `crashkernel=` + 重打 `out/kernel-r100/`，纯 cmdline 变更，成本 ≈ 一次刷写）。
+  **✅ 2026-12-14 已收（vk211）**：`crashkernel` 1024M → **640M**，`MemTotal` 14 048 192 → **14 441 408 kB（+384 MiB）**，
+  panic 现场仍能落盘且 `makedumpfile` 两层 rc=0 ⇒ 见 `reports/crashkernel-640m-r101-20261214.md`（QEMU 预检 + gate PASS=9 + 上机读数）。
 - 设备侧新增 **66.7 MB**（`/var/lib/kdump/Image-<UTS>` 65 364 480 B + initrd 1 052 305 B）。
-- `/var/crash` 里每次 panic 会新增 ~190 MB（vmcore）+ ~0.23 MB（dmesg）；`KDUMP_NUM_DUMPS` 之类的轮转我们没用，
-  目前靠人工清理（**未做自动清理 = 已知欠账**，见 §6）。
+- `/var/crash` 里每次 panic 会新增 ~190 MB（vmcore）+ ~0.23 MB（dmesg）；**✅ 2026-12-14 已自动化**：
+  `packaging/elden-userland/extra/usr/local/sbin/elden-crash-rotate.sh` + `elden-crash-rotate.{service,timer}`（`KEEP=5`、`CAP_MB=2048`，
+  默认 dry-run / 服务 `--apply`），上机 dry-run 读到 2 组真实 dump（161 369 135 + 189 890 258 B，均 keep），账 = `reports/crash-rotation-20261214.md`、坑 = `PITFALLS #931`。
 
 ## 4 本轮踩到的坑（都进 PITFALLS）
 
@@ -74,7 +76,7 @@ bash packaging/elden-userland/tools/verify.sh --offline   # FAIL=0 WARN=0
 
 ## 6 剩余 / 下一批
 
-- **vmcore 轮转**：`/var/crash` 无自动清理（190 MB/次）。建议下一步在 `elden-kdump-load.sh` 或独立 unit 里按份数/总量裁剪（或只用 dmesg 层）。
-- **640M 预留**试一版（省 ~400 MiB RAM），判据 = 崩溃内核仍能起 systemd-free init + makedumpfile 两层都 rc=0。
-- **T134 ⑤ 单变量复现**（`cell` 启停 ×10 + 静置 2 h 对照）仍在 `TASKS/next/T134.md`，未做。
+- **vmcore 轮转**：**✅ 已收（2026-12-14）**——`packaging/elden-userland/extra/usr/local/sbin/elden-crash-rotate.sh`（双判据：保留最新 `KEEP=5` 组 + 表观总量 `CAP_MB=2048`）+ `elden-crash-rotate.timer`（每日 + 开机 5 min）；已上机 enable，dry-run 读到 2 组真实 dump 均 keep，`systemctl --failed=0`。账 = `reports/crash-rotation-20261214.md`、坑 = `PITFALLS #931`。
+- **640M 预留**：**✅ 已收（vk211）**——`crash_size` 805 306 368、`MemTotal` +384 MiB、panic 现场落盘、`makedumpfile` 两层 rc=0、`systemctl --failed=0`；QEMU 预检先绿。账 = `reports/crashkernel-640m-r101-20261214.md`。
+- **T134 ⑤ 单变量复现**：**`cell` 启停已做（10 轮 0 复位 / 0 空转）+ 静置 65 点 0 复位**；剩充电插拔 / USB-C 角色切换 / 触控手势（前两项物理动作归人）。账 = `reports/t134-reset-repro-20261214.md`。
 - **人工门**：`TASKS/HUMAN.md` H55（长按电源键样本）等，未重试。

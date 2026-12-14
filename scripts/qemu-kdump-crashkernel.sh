@@ -32,7 +32,9 @@ QEMU=${QEMU:-qemu-system-aarch64}
 MEM_MB=${MEM_MB:-4096}
 TIMEOUT=${TIMEOUT:-300}
 BASE_CMDLINE=${BASE_CMDLINE:-acpi=off console=ttyAMA0,115200 earlycon=pl011,0x09000000 panic=-1}
-CRASH_SIZE_BYTES=1073741824 # 1024M
+# 可覆盖：CRASH_SIZE_BYTES / CRASH_ARG（默认 1024M；2026-12-14 起用于 T134 欠账②「降 640M」的预检）
+CRASH_SIZE_BYTES=${CRASH_SIZE_BYTES:-1073741824} # 1024M
+CRASH_ARG=${CRASH_ARG:-crashkernel=1024M}
 
 for f in "$IMAGE" "$SRC_INITRD"; do
 	[ -f "$f" ] || { echo "缺 $f" >&2; exit 2; }
@@ -109,11 +111,15 @@ run_case() { # run_case <name> <extra-cmdline> <expect-bytes> <logfile>
 }
 
 OUT_CRASH=$(printf '%s' "$CRASH_SIZE_BYTES")
+
+EXPLICIT_CRASH=0
+for a in $BASE_CMDLINE; do case "$a" in crashkernel=*) EXPLICIT_CRASH=1 ;; esac; done
+[ "$EXPLICIT_CRASH" = 1 ] && { echo "BASE_CMDLINE 里已自带 crashkernel=，与 CRASH_ARG 会打架" >&2; exit 2; }
 LOG_WITH="$OUT/serial-with-crashkernel.log"
 LOG_WITHOUT="$OUT/serial-without-crashkernel.log"
 
-echo "== 正例：crashkernel=1024M"
-run_case with-crashkernel "crashkernel=1024M" "$OUT_CRASH" "$LOG_WITH"
+echo "== 正例：$CRASH_ARG"
+run_case with-crashkernel "$CRASH_ARG" "$OUT_CRASH" "$LOG_WITH"
 echo "== 阴性对照：无 crashkernel="
 run_case without-crashkernel "" 0 "$LOG_WITHOUT"
 

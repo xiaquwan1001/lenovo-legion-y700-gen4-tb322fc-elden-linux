@@ -201,3 +201,6 @@ vk209	boot-elden-vk209.img	ecf6cff7cb06
 # vk210：内核源与 vk209 **完全相同**（`ecf6cff7cb06`，`out/kernel-r100/{obj,wt}` 是指向 r99 的符号链接）；
 #   本版只改 boot.img cmdline（+`crashkernel=1024M`），内核对象 sha 与 vk209 一致 ⇒ 不另记源树。
 vk210	boot-elden-vk210.img	ecf6cff7cb06
+# vk211：内核源与 vk209/vk210 **完全相同**（`ecf6cff7cb06`，`out/kernel-r101` 复用 `out/kernel-r100/{obj,wt}`）；
+#   本版只改 boot.img cmdline（`crashkernel=1024M` → `640M`）⇒ 不另记源树。
+vk211	boot-elden-vk211.img	ecf6cff7cb06
