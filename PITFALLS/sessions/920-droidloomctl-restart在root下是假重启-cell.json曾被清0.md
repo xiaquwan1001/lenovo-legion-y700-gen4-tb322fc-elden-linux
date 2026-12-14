@@ -28,3 +28,33 @@
 
 **指针**：`patches-userland/droidloom-sensors-hal-20261213/deploy.sh`（`restart_cell()` 与 sha 护栏）·
 `reports/sensors-r94-20261213.md` §4 · 同日事故同族 `#913`（droidloom 升级中途复位留 0 字节件）
+
+---
+
+## #920 补记（2026-12-14，T134 ⑤ 复现时现查）：`droidloomctl stop` 同样是**假成功**，`systemctl stop droidloomd` 只停守护进程不是「cell 启停」
+
+**现象（同一台机器，root 经 ssh，三条读数）**
+
+- **`droidloomctl stop`** ⇒ **1 s** 返回 rc=0 + `Droidloom is stopped`（`--json` 同：`{"ok":true,"state":"stopped"}`）；
+   紧接着 `droidloomctl status --json` 仍 `state=running`、`host_pid` 未变（2373），
+   `ps -o etime -p 2373` 从 39:35 走到 40:05 —— **cell 一动没动**。
+   机制：#920 本体同一个坑的延伸 —— root 的 `XDG_RUNTIME_DIR=/run/user/0` 下没有 `droidloom.service`（那是
+   桌面属主的 **user** unit），`session_lifecycle("stop")` 走的 `systemctl --user stop droidloom.service` 在 root 下
+   空过，ctl 照样打印 stopped。⇒ **`droidloomctl {stop,start,restart}` 在 root/`su -c` 下的成功字样一律不算数。**
+- **单元级 `systemctl stop droidloomd.service`**（system unit，cgroup 即 cell 根）确实杀掉了 cell，
+   但 **`systemctl start droidloomd.service` 不会把 Android 带回来**（droidloomd 起来后日志只到
+   `delegated cgroup controllers +memory +pids`，`droidloomctl status` = `{"state":"stopped","message":"cell is stopped"}`）。
+   连跑 4 轮后第 5 轮卡死在这里（`wait_ready` 900 s 超时）。⇒ 它只能当「杀 cell」用，**不是启停**。
+- **真启停 = #920 本体那条**：`su xuqianhui1001 -c 'XDG_RUNTIME_DIR=/run/user/1001 systemctl --user {stop,start} droidloom.service'`
+   （`Type=notify`，`ExecStartPost=droidloomctl start --cell` / `ExecStopPost=… stop --cell`）。实测一轮
+   stop→start **5–6 s**，`system_server` 的 etimes 从 17–18 s 回到 2 s、`host_pid` 每轮换新 ⇒ Android 真重开。
+
+**判据（怎么在一行里证明「真启停」）**
+
+- 别拿命令 rc 或 `droidloomctl` 字样当判据；取 **`ps -eo etimes,comm | awk '$2=="system_server"'`** 前后值：
+  变小才算重开（`0` = Android 没起）。辅以 `droidloomctl status --json` 的 `host_pid` 变化。
+- 设备侧进程计数按本仓口径 `ps -eo comm | grep -c '^droidloom-super'`（`comm` 截断到 15 字符，写全名恒 0）。
+
+**本轮用途**：`scripts/t134-reset-repro.sh` 的 `cell` 模式按第 3 条实现，并把第 1/2 条做成 `VACUOUS` 判据
+（system_server 没变小 ⇒ 该轮不计入复位率分母且报告里红字），所以「假成功」不会再静默变成「无复位」。
+账 = `reports/t134-reset-repro-20261214.md`。
