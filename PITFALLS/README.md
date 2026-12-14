@@ -737,3 +737,4 @@
 | 704 | **#924** droidloom 的目录投影：宿主 uid 1001 在 cell 里映射成 `radio`（1001）⇒ 目录 0770 时 cell 内 HAL（`system`=1000）`Permission denied` | [924](sessions/924-目录投影宿主uid1001在cell里是radio-0770让system进不去.md) |
 | 705 | **#925** `vscreen start` 的无头 Xwayland 会抢 `:0`，撞上 `atl-run.sh` 的 `ATL_HOST_DISPLAY` 兜底 ⇒ 首次运行被自家闸 `REFUSE` 拦下 | [925](sessions/925-vscreen无头Xwayland分到X0-与atl-run的ATL_HOST_DISPLAY兜底撞车.md) |
 | 706 | **#926** 整机硬复位的取证顺序：powerlog 二值（`CLEAN-STOP`）+ `btime` 钉时刻 + PON reason 导出；ABL 的 `PM: Reset by PSHOLD` 对「正常重启 vs 意外复位」**没有区分力**；APSS 零痕迹 ≠ 没原因 | [926](sessions/926-整机硬复位取证顺序-先读ABL-logfs的PM-Reset-by再用powerlog二值与btime钉时刻.md) |
+| 707 | **#927** ramoops 在本机跨复位不保内容（实测 131 072 B 里 34 % 字节被改坏）⇒「pstore 空」不能推「没 panic」；且 `dump_mem_sz = 0` 时 dmesg 区根本不建 | [927](sessions/927-ramoops跨复位不保内容-dump区为0时dmesg区根本不建.md) |
