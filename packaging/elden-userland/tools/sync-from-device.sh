@@ -22,15 +22,31 @@
 #   回退成设备 2026-08-17 的原版。⇒ 内建**收缩闸**：新 MANIFEST 行数 < 现有就拒绝（要真收缩得显式
 #   `--allow-shrink`），并对「设备副本比仓库旧」逐件打 ⚠。修正清单本身是另一件事（见 TASKS 台账）。
 #
-# 用法：bash tools/sync-from-device.sh [--allow-shrink] [user@host]
+# 用法：bash tools/sync-from-device.sh [--drop-absent] [--allow-shrink] [--list-uncovered] [user@host]
+#
+# 2026-12-14（T135）三条硬化，解决「设备换到 Debian/systemd 后重拉会丢行」：
+#   * **profile 感知**：探测设备 init 画像（`/etc/elden-init-mode` → `/run/systemd/system`，与 verify.sh 同口径）；
+#     systemd 根上 `etc/init.d/*`、`etc/local.d/*` 属**预期不存在**，只打 `skip (profile)`，**不再**当「设备上没有」。
+#   * **合并语义（默认）**：设备上不存在的件，其 MANIFEST 行与 `files/` 副本**保留**（它们仍是 openrc 画像的装机源）；
+#     要真删得显式 `--drop-absent`（那时收缩闸才生效）。
+#   * **`--list-uncovered`**：只读巡检 —— 设备上「我们的」systemd 单元里，哪些既不在 MANIFEST、也不是 render 产物、
+#     也不在 `extra/`（= 没有仓库源）。分类靠数据，不靠人记。
 set -uo pipefail
 
 HERE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 ALLOW_SHRINK=0
+DROP_ABSENT=0
+LIST_UNCOVERED=0
+UPDATE_ELF=0
+FORCE_OLD_DEVICE=0
 args=()
 for a in "$@"; do
 	case "$a" in
 		--allow-shrink) ALLOW_SHRINK=1 ;;
+		--drop-absent) DROP_ABSENT=1 ;;
+		--list-uncovered) LIST_UNCOVERED=1 ;;
+		--update-elf-sha) UPDATE_ELF=1 ;;
+		--force-old-device) FORCE_OLD_DEVICE=1 ;;
 		*) args+=("$a") ;;
 	esac
 done
@@ -100,20 +116,61 @@ ELF_PATHS=(
 
 die() { printf 'sync: FATAL: %s\n' "$*" >&2; exit 1; }
 
+is_openrc_only() { case "$1" in etc/init.d/*|etc/local.d/*) return 0 ;; *) return 1 ;; esac; }
+
+probe_profile() {   # → systemd | openrc（与 verify.sh 同口径）
+	case "${ROOT_PROFILE:-}" in systemd|openrc) echo "$ROOT_PROFILE"; return 0 ;; esac
+	$SSH 'cat /etc/elden-init-mode 2>/dev/null || { [ -d /run/systemd/system ] && echo systemd || echo openrc; }' 2>/dev/null
+}
+
+OWN_UNIT_PREFIXES='elden-|droidloom|pstore-catch|iio-sensor-proxy|qbootctl|kdump-load'
+
+list_uncovered() {  # 只读：设备上「我们的」单元 − MANIFEST − render 产物 − extra/
+	local d
+	local -A known=()
+	while IFS=$'\t' read -r dst _; do [ "$dst" = dst ] && continue; known["$dst"]=1; done <"$MANIFEST"
+	for f in "$HERE"/out/units/systemd/*.service; do
+		[ -f "$f" ] || continue
+		known["/etc/systemd/system/$(basename "$f")"]=1
+	done
+	for f in "$HERE"/extra/etc/systemd/system/* "$HERE"/extra/usr/lib/systemd/system/*; do
+		[ -e "$f" ] || continue
+		d=${f#"$HERE"/extra}
+		known["$d"]=1
+	done
+	printf '== 设备上我们的单元（MANIFEST/render/extra 都不覆盖）==\n'
+	for dir in /etc/systemd/system /usr/lib/systemd/system; do
+		$SSH "ls -1 $dir 2>/dev/null | grep -E '$OWN_UNIT_PREFIXES' || true" | while read -r n; do
+			d="$dir/$n"
+			[ -n "${known[$d]:-}" ] && continue
+			printf '  %-60s %s\n' "$d" "$($SSH "sha256sum $d 2>/dev/null | cut -c1-16")"
+		done
+	done
+	printf '== 结束（只读巡检，未写任何文件）==\n'
+}
+
 $SSH true 2>/dev/null || die "设备不可达：$SSH_TARGET（本脚本只读设备，不需要 fastboot）"
 
 tmp=$(mktemp -d) || die "mktemp"
 trap 'rm -rf "$tmp"' EXIT
 
 # --- 1. 文本文件：设备侧 tar 流（保 mtime/mode），主机侧解到 files/ -----------
+[ "$LIST_UNCOVERED" = 1 ] && { list_uncovered; exit 0; }
+
+PROFILE=$(probe_profile); [ -n "$PROFILE" ] || PROFILE=openrc
+printf 'sync: 设备根画像 = %s（openrc 专属路径在 systemd 根上属预期不存在）\n' "$PROFILE"
+
 present=()
 for p in "${TEXT_PATHS[@]}"; do
+  if [ "$PROFILE" = systemd ] && is_openrc_only "$p"; then
+    printf 'sync: skip (profile=systemd) /%s\n' "$p"; continue
+  fi
   $SSH "[ -f /$p ]" && present+=("$p") || printf 'sync: skip (absent) /%s\n' "$p"
 done
 [ "${#present[@]}" -gt 0 ] || die "设备上没有任何可采文本文件"
 
-# --- 1.5 收缩闸（在删 files/ 之前判；破坏性动作前必须挡住）-------------------
-# 现有 MANIFEST 行数 vs 本次将会写出的行数（present 文本 + 设备上存在的 ELF）
+# --- 1.5 行数台账 + 收缩闸（只在 --drop-absent 快照档生效；默认合并档不会丢行）----
+# 现有 MANIFEST 行数 vs 本次设备上真有的行数（present 文本 + 设备上存在的 ELF）
 existing=0
 [ -f "$MANIFEST" ] && existing=$(( $(wc -l <"$MANIFEST") - 1 ))
 elf_present=0
@@ -121,21 +178,33 @@ for p in "${ELF_PATHS[@]}"; do $SSH "[ -f /$p ]" && elf_present=$((elf_present +
 would=$(( ${#present[@]} + elf_present ))
 printf 'sync: 现有 MANIFEST %s 行，本次将会写出 %s 行（text=%s elf=%s）\n' \
   "$existing" "$would" "${#present[@]}" "$elf_present"
-if [ "$would" -lt "$existing" ] && [ "$ALLOW_SHRINK" != 1 ]; then
+if [ "$DROP_ABSENT" = 1 ] && [ "$would" -lt "$existing" ] && [ "$ALLOW_SHRINK" != 1 ]; then
 	die "拒绝：本次会丢 $((existing - would)) 行 MANIFEST（设备状态变了，采集清单已过期？）
   先看会覆盖什么（把本脚本复制到 /tmp 的副本里跑，别在原地跑）；确认要收缩再显式加 --allow-shrink。"
 fi
 
-# 逐件比对：设备副本比仓库副本旧 ⇒ 重拉会静默回退（只警告，不阻断）
+# 逐件比对：设备副本比仓库副本旧 ⇒ **默认不覆盖**（保留仓库副本，等部署），显式 --force-old-device 才回退
+fresh=(); stale=()
 for p in "${present[@]}"; do
 	loc="$OUT_FILES/$p"
-	[ -f "$loc" ] || continue
-	d=$(stat -c %Y "$loc" 2>/dev/null || echo 0)
-	r=$($SSH "stat -c %Y /$p" 2>/dev/null || echo 0)
-	[ "${d:-0}" -gt "${r:-0}" ] && printf 'sync: ⚠ 设备副本比仓库旧 %s（设备 %s < 仓库 %s）⇒ 重拉会回退\n' "$p" "$r" "$d"
+	if [ -f "$loc" ] && [ "${FORCE_OLD_DEVICE:-0}" != 1 ]; then
+		d=$(stat -c %Y "$loc" 2>/dev/null || echo 0)
+		r=$($SSH "stat -c %Y /$p" 2>/dev/null || echo 0)
+		if [ "${d:-0}" -gt "${r:-0}" ]; then
+			printf 'sync: ⚠ 设备副本比仓库旧 %s（设备 %s < 仓库 %s）⇒ 保留仓库副本（设备待部署；--force-old-device 才回退）\n' "$p" "$r" "$d"
+			stale+=("$p"); continue
+		fi
+	fi
+	fresh+=("$p")
 done
+present=("${fresh[@]}")
+if [ "${#stale[@]}" -gt 0 ]; then
+	printf 'sync: 跳过 %s 件「设备比仓库旧」的文件（它们的 MANIFEST 行走合并语义保留）\n' "${#stale[@]}"
+fi
+[ "${#present[@]}" -gt 0 ] || die "设备上没有任何可采文本文件（全部被 profile/日期规则挡掉？）"
 
-rm -rf "$OUT_FILES"
+# 注意：**不** `rm -rf files/` —— 合并语义下，设备上不存在的件仍要留在 files/（它们是装机源）。
+# 只叠加解包本次采到的件；要真删走 --drop-absent 的末尾剪枝。
 mkdir -p "$OUT_FILES"
 $SSH "tar -cf - -C / ${present[*]}" | tar -xf - -C "$OUT_FILES" \
   || die "tar 流失败（busybox tar / 权限？）"
@@ -160,17 +229,51 @@ done
 for p in "${ELF_PATHS[@]}"; do
   if $SSH "[ -f /$p ]"; then
     read -r h sz mode < <($SSH "sha256sum /$p | cut -d' ' -f1; stat -c '%s %a' /$p" | tr '\n' ' ')
+    prev_h=$(awk -F'\t' -v d="/$p" 'NR>1 && $1==d {print $3}' "$MANIFEST" 2>/dev/null | head -1)
+    if [ -n "${prev_h:-}" ] && [ "$prev_h" != "$h" ] && [ "$UPDATE_ELF" != 1 ]; then
+      printf 'sync: ⚠ ELF 设备 sha 与清单不一致 %s（设备 %s ≠ 清单 %s）⇒ 保留清单行（设备可能重编；--update-elf-sha 才改）\n' \
+        "/$p" "${h:0:16}" "${prev_h:0:16}"
+      continue
+    fi
     printf '%s\t%s\t%s\t%s\t%s\t-\n' "/$p" elf "$h" "$sz" "$mode" >>"$meta"
   else
     printf 'sync: skip (absent) /%s\n' "$p"
   fi
 done
 
-# --- 3. MANIFEST.tsv（排序、带表头） ---------------------------------------
-{
-  printf 'dst\tkind\tsha256\tsize\tmode\trepo_src\n'
-  sort -k1,1 "$meta"
-} >"$MANIFEST"
+# --- 3. MANIFEST.tsv（合并语义：设备上不存在的旧行默认保留）---------------------
+# 为什么合并而不是重写：`files/` 同时是**装机源**（repo_src 全指向它），一台设备上不存在的件
+# （例 openrc 画像的 /etc/init.d/*、暂时没部署的件）仍是另一画像的装机源 ⇒ 重写会把它们从装机源里删掉。
+# 要真删必须显式 --drop-absent（那才回到「快照」语义，收缩闸也只在那一档生效）。
+if [ "$DROP_ABSENT" = 1 ]; then
+  printf 'sync: --drop-absent：设备上不存在的旧行会被删除（快照语义）\n'
+  printf 'dst\tkind\tsha256\tsize\tmode\trepo_src\n' >"$MANIFEST.tmp"
+  LC_ALL=C sort -k1,1 "$meta" >>"$MANIFEST.tmp"
+  mv "$MANIFEST.tmp" "$MANIFEST"
+  # 快照语义：把 files/ 里不在新 MANIFEST 的副本也剪掉（否则留下无清单的孤儿件）
+  : >"$tmp/keep.txt"
+  awk -F'\t' 'NR>1 && $6!="-" {sub(/^files\//,"",$6); print $6}' "$MANIFEST" | LC_ALL=C sort -u >"$tmp/keep.txt"
+  ( cd "$OUT_FILES" && find . -type f | sed 's|^\./||' | LC_ALL=C sort -u ) >"$tmp/have.txt"
+  LC_ALL=C comm -13 "$tmp/keep.txt" "$tmp/have.txt" | while read -r f; do
+    printf 'sync: --drop-absent 剪掉孤儿副本 files/%s\n' "$f"; rm -f "$OUT_FILES/$f"
+  done
+  find "$OUT_FILES" -type d -empty -delete 2>/dev/null || true
+else
+  old="$tmp/manifest-old.tsv"; : >"$old"
+  if [ -f "$MANIFEST" ]; then
+    cut -f1 "$meta" | LC_ALL=C sort -u >"$tmp/pulled.txt"
+    awk -F'\t' 'NR==1{next} {print $1}' "$MANIFEST" | LC_ALL=C sort -u >"$tmp/prev-dst.txt"
+    LC_ALL=C comm -13 "$tmp/pulled.txt" "$tmp/prev-dst.txt" >"$tmp/keep-dst.txt"
+    awk -F'\t' 'NR==1{next} {print}' "$MANIFEST" | while IFS=$'\t' read -r dst kind sha size mode repo_src; do
+      grep -qxF "$dst" "$tmp/keep-dst.txt" && printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$dst" "$kind" "$sha" "$size" "$mode" "$repo_src"
+    done >"$old"
+    printf 'sync: 合并语义：保留设备上不存在的旧行 %s 条（用 --drop-absent 改成快照语义）\n' "$(wc -l <"$old")"
+  fi
+  {
+    printf 'dst\tkind\tsha256\tsize\tmode\trepo_src\n'
+    LC_ALL=C sort -k1,1 "$meta" "$old"
+  } >"$MANIFEST"
+fi
 
 printf '\nsync: %s 条已采（text=%s elf=%s）→ %s\n' \
   "$(($(wc -l <"$MANIFEST") - 1))" "${#present[@]}" "${#ELF_PATHS[@]}" "${MANIFEST#$HERE/}"

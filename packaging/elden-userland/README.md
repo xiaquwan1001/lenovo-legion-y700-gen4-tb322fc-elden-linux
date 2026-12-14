@@ -43,9 +43,15 @@ packaging/elden-userland/
 
 ```bash
 # 采设备（只读；设备需 SSH 可达，默认 root@192.168.7.1）
-# ⚠ 2026-12-14 起内建收缩闸：新 MANIFEST 行数 < 现有就拒绝（要真收缩得显式 --allow-shrink），
-#   并对「设备副本比仓库旧」逐件打 ⚠ —— 详见下方「设备状态 vs 采集清单」。
-bash packaging/elden-userland/tools/sync-from-device.sh
+# 2026-12-14（T135）起的默认语义：**profile 感知 + 合并语义**——systemd 根上 `etc/init.d/*`、`etc/local.d/*`
+#   属预期不存在（不当漂移）；设备上不存在的件，其 MANIFEST 行与 files/ 副本**保留**（仍是 openrc 画像的装机源）；
+#   「设备副本比仓库旧」与「ELF 设备 sha 与清单不一致」**默认不覆盖**、只打 ⚠。
+#   真删/真改需显式开关（下表），详见下方「设备状态 vs 采集清单」。
+bash packaging/elden-userland/tools/sync-from-device.sh                            # 默认：合并 + 不回归
+bash packaging/elden-userland/tools/sync-from-device.sh --list-uncovered           # 只读巡检：设备上我们的单元里谁没有仓库源
+bash packaging/elden-userland/tools/sync-from-device.sh --drop-absent --allow-shrink  # 快照语义（真删，慎用）
+bash packaging/elden-userland/tools/sync-from-device.sh --update-elf-sha           # ELF 设备 sha 变了也改清单（默认保留清单行）
+bash packaging/elden-userland/tools/sync-from-device.sh --force-old-device         # 设备旧于仓库也拉回（会让权威源回退）
 # 渲染两种 init
 python3 packaging/elden-userland/tools/render.py
 # 门禁（A–G；设备在线时 F 段额外比对「根画像」下的期望表）
