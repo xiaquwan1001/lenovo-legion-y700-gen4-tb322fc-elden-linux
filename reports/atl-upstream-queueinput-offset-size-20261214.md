@@ -58,12 +58,12 @@ bash scripts/atl-func-mediacodec.sh --self-test   # 13/13 PASS（加了 --arms �
 构建：`slots run y700-elden:T109-queueinput-offset --jobs 6 -- ninja -C <atl 树>/build`（114/114），
 安装走 `DESTDIR=/tmp/atl-offset-install ninja -C build install` 后只取 `api-impl.jar`（见下「未做」第 2 条）。
 
-## 5. 未做 / 未投（各 1 行）
+## 5. 未做 / 已投
 
 - **未做**：`ninja install` 的 `patchelf` 步在本机构建树上报 `New rpath must not be longer than the old one`（既有问题，
   与本补丁无关；Java 改动不需要重装 native 库，故只从 DESTDIR 取 `api-impl.jar` 并核 sha）。
 - **已投**：MR **!373**（2026-12-14，`https://gitlab.com/android_translation_layer/android_translation_layer/-/merge_requests/373`）—— 分支 `fix/queueinput-offset-size`（commit `53bfa02c`，**已 rebase 到上游当前 master `2db81583`**）、CI pipeline `3196584350` = success、`has_conflicts=false`、`changes_count=1`；`SEND-STATUS: SENT`、凭证 = 描述见 `MR-DESCRIPTION.md`，
-  投递与频率闸由父会话/用户决定（`.pi/AGENT-OPS.md` §7）。
+  投递口径 = `.pi/AGENT-OPS.md` §7（默认允许、发完报备）；记录 = 同目录 `SENT.md`。
 
 ## 6. 顺带改动（父会话整合时注意）
 
