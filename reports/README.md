@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1543
+- 报告总数：1544
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -290,6 +290,7 @@
 | `kaanapali` | 1 | `kaanapali-tnoc-periphid-20261127.md` |
 | `kbd` | 1 | `kbd-grid-dedup-r45-20261207.md` |
 | `kbuild` | 1 | `kbuild-dtbinst-race-20261129.md` |
+| `kdump` | 1 | `kdump-panic-capture-20261214.md` |
 | `lane` | 1 | `lane-reboot2-audit-20261014.md` |
 | `libc` | 1 | `libc-musl-vs-glibc-20261011.md` |
 | `lockscreen` | 1 | `lockscreen-swipe-diag-20261129.md` |
@@ -2673,6 +2674,10 @@
 ## `kbuild`（1）
 
 - `kbuild-dtbinst-race-20261129.md` — `Makefile.dtbinst` 高并行 mkdir 竞态 — 根因、复现与上游 patch 候选（2026-11-29）
+
+## `kdump`（1）
+
+- `kdump-panic-capture-20261214.md` — T134 ② 最后一公里：kdump / kexec-on-panic —— panic 现场第一次真正落盘（vk210，2026-12-14）
 
 ## `lane`（1）
 

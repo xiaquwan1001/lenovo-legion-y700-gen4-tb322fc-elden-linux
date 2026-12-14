@@ -1,0 +1,8 @@
+# /etc/default/kdump-tools — elden：kdump-tools **不使用**（本机走 elden-kdump-load.service）
+#
+# 原因（2026-12-14 实测）：kdump-tools 的 dump 侧依赖「自带 initrd + 起 systemd」，一旦 dump
+# 环境起不来，机器就停在「没有 ssh 的崩溃内核」里，只能用户长按电源键。本站改用
+# scripts/make-kdump-initrd.sh 生成的独立 capture initrd（**无论成败都自己重启**），装载由
+# /usr/local/sbin/elden-kdump-load.sh（每次开机一次）负责。
+# 真源 = packaging/elden-userland/files/etc/default/kdump-tools（设备上勿手改）。
+USE_KDUMP=0

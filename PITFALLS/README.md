@@ -739,3 +739,5 @@
 | 706 | **#926** 整机硬复位的取证顺序：powerlog 二值（`CLEAN-STOP`）+ `btime` 钉时刻 + PON reason 导出；ABL 的 `PM: Reset by PSHOLD` 对「正常重启 vs 意外复位」**没有区分力**；APSS 零痕迹 ≠ 没原因 | [926](sessions/926-整机硬复位取证顺序-先读ABL-logfs的PM-Reset-by再用powerlog二值与btime钉时刻.md) |
 | 707 | **#927** ramoops 在本机跨复位不保内容（实测 131 072 B 里 34 % 字节被改坏）⇒「pstore 空」不能推「没 panic」；且 `dump_mem_sz = 0` 时 dmesg 区根本不建 | [927](sessions/927-ramoops跨复位不保内容-dump区为0时dmesg区根本不建.md) |
 | 708 | **#928** 不要在 pstore console 前端（printk 路径）里打印：一行 pr_err 自激成 boot 循环；同类根因还有「best-effort 块设备在 IRQs-off 时不写盘 ⇒ panic 记录留不住」 | [928](sessions/928-pstore前端里打印会自激成boot循环-best-effort块设备留不住panic.md) |
+| 709 | **#929** kdump/kexec-on-panic 在本机落地的四个硬约束（`kexec_file_load` only、未压缩 Image、`crashkernel=` 在 boot.img cmdline、崩溃内核别跑 systemd） | [929](sessions/929-kdump在本机的四个硬约束-kexec_file_load-未压缩Image-cmdline预留-崩溃内核别跑systemd.md) |
+| 710 | **#930** 取证脚本自身的三类自伤：`X=$(func)` 把日志吞进值、变量撞名把证据文件截断、最小 initramfs 里 `busybox --install` 不生效 | [930](sessions/930-取证脚本自身的三类自伤-命令替换吞日志-变量撞名截断证据-最小initramfs里applet软链不生效.md) |

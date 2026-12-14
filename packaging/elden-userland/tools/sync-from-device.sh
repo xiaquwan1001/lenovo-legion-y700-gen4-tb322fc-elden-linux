@@ -47,6 +47,8 @@ TEXT_PATHS=(
   usr/local/sbin/waydroid-ipv6          usr/local/sbin/waydroid-session.sh
   usr/local/sbin/waydroid-ui.sh         usr/local/sbin/wd-ctl.sh usr/local/sbin/wd-restart.sh
   usr/local/sbin/elden-powerlog.initd   usr/local/sbin/99-unmanaged.conf
+  usr/local/sbin/elden-kdump-load.sh     # T134 ② kdump 装载（每次开机一次）
+  etc/default/kdump-tools               # kdump-tools 已停用，仅留 USE_KDUMP=0 的说明
   # 自研 /usr/local/bin 脚本
   usr/local/bin/elden-ime-mode         usr/local/bin/elden-ime-toggle
   usr/local/bin/eldroid-bootctl        usr/local/bin/ssc-udp-relay.py
