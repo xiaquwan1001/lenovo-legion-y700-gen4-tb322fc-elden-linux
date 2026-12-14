@@ -11,6 +11,14 @@
 
 > **当前口径（2026-10-06 立，2026-11-03 复核）**
 
+> **📚 2026-12-14 00:5x–09:2x CST（用户交办「查清昨晚整机重启」；一页 = `reports/reboot-investigation-20261214.md`）**：
+> **结论**：12-13 夜 20:34 之后**连挂 3 次，全部硬复位**（E1 23:35:36 / E2 23:57:31 / E3 00:45:03 CST，`±3–5 s` 窗口），
+> 共同形态 = 用户态日志写到死前 4–10 s、零 panic/oops、pstore 空；阴性对照 = 20:34:23 那次**干净重启**（powerlog `CLEAN-STOP` + `reboot.target`）。
+> **E3 已取到启动器证据**（ABL logfs）：`PM: Reset by PSHOLD` + `Reset Type: Hard Reset` + `ddr_init = 1 cold boot` + `VBAT: 4040mV` ⇒ **不是按键、不是掉电、不是用户态重启**，是固件/安全侧拉低 PS_HOLD；E1/E2 的 ABL 块已被后续启动覆盖（logfs 每次重写）。
+> **三处观测缺口已立项 = `TASKS/next/T134.md`**（PON reason 导出 / ramoops `console-size` 8 KiB→64 KiB / console relay 断流）；
+> 新坑 **`PITFALLS #926`**（取证顺序：ABL logfs → powerlog 二值 → `btime`；APSS 零痕迹 ≠ 无原因；宿主 relay 整夜 0 行是盲区）；
+> 需人项 **`H55`** = PON 判据的长按样本（等导出件上机后，现在不用做）。原始件 = `out/reboot-inv-20261214/`（160 KB，已登记）。
+
 > **📚 2026-12-13 22:0x–12-14 06:1x CST r96（五 lane：droidloom / pms#26 / 内核 / ATL / Limbus 情报；一页 = `reports/round-96-summary-20261213.md`）**：
 > ① **droidloom 设备在役 64 → `v0.1.0-66`**（八判据 8/8、`release=66`、`systemctl --failed=0`、相机 1、10 件可执行全非空、宿主件 sha 逐字节相等、无复位、未回滚）—— = `reports/droidloom-66-land-r96-20261213.md`；local 0002/0003 已重打为 `patches/local/droidloom-66/`。
 > ② **pms #26** guido 四条评审全部落地（面板泛化 / reset 改整表 / 行尾 `>` / `MsApplicationSettingsSection` 结构位）并回帖（note `2965025`），构建 PASS、单测 13 条；**未开 MR** = `reports/pms-26-review-r96-20261213.md`、`TASKS/next/T133.md` §12；分栏键盘三条裁决的翻案代价表 = `reports/stevia-split-kbd-decisions-r96-20261213.md`（新开口 D5/D6）。

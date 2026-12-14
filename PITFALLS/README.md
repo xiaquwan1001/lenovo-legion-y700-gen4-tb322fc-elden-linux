@@ -736,3 +736,4 @@
 | 703 | **#923** 自编 phoc 上机前必须 `patchelf --set-rpath '$ORIGIN:/opt/elden-phoc-059'`；漏掉会静默加载**发行版** libwlroots（`RUNPATH` 是构建树相对路径，装到 `/usr/bin` 后失效） | [923](sessions/923-自编phoc必须patchelf-rpath-否则装到usr-bin后加载发行版wlroots.md) |
 | 704 | **#924** droidloom 的目录投影：宿主 uid 1001 在 cell 里映射成 `radio`（1001）⇒ 目录 0770 时 cell 内 HAL（`system`=1000）`Permission denied` | [924](sessions/924-目录投影宿主uid1001在cell里是radio-0770让system进不去.md) |
 | 705 | **#925** `vscreen start` 的无头 Xwayland 会抢 `:0`，撞上 `atl-run.sh` 的 `ATL_HOST_DISPLAY` 兜底 ⇒ 首次运行被自家闸 `REFUSE` 拦下 | [925](sessions/925-vscreen无头Xwayland分到X0-与atl-run的ATL_HOST_DISPLAY兜底撞车.md) |
+| 706 | **#926** 整机硬复位的取证顺序：先读 ABL logfs（`PM: Reset by …`），再用 powerlog 二值 + `btime` 钉时刻；APSS 零痕迹 ≠ 没原因 | [926](sessions/926-整机硬复位取证顺序-先读ABL-logfs的PM-Reset-by再用powerlog二值与btime钉时刻.md) |

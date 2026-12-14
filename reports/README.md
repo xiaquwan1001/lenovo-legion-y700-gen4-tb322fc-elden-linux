@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1537
+- 报告总数：1538
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -179,6 +179,7 @@
 | `project` | 2 | `project-track-r80-20261211.md` |
 | `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
+| `reboot` | 2 | `reboot-investigation-20261214.md` |
 | `review` | 2 | `review-r91-20261213.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
 | `shutdown` | 2 | `shutdown-console-spam-20261125.md` |
@@ -335,7 +336,6 @@
 | `r72` | 1 | `r72-close-audit-20261210.md` |
 | `r75` | 1 | `r75-review-20261211.md` |
 | `r87` | 1 | `r87-verify-20261212.md` |
-| `reboot` | 1 | `reboot-bootloader-by-kernel-20261125.md` |
 | `rebuild` | 1 | `rebuild-corrupt-img-20261102.md` |
 | `reject` | 1 | `reject-handling-20261201.md` |
 | `replay` | 1 | `replay-2026-10-17-m1-73-vk127.md` |
@@ -2203,6 +2203,11 @@
 - `qemu-full-chain-20261113.md` — B16：QEMU 复刻 GRUB → vk188 → 串口 dmesg 全链（2026-11-13，主机侧）
 - `qemu-usage-survey-20261112.md` — QEMU 可用于哪些排错面 —— 技术评估（2026-11-12）
 
+## `reboot`（2）
+
+- `reboot-investigation-20261214.md` — 平板整机重启调查 — 2026-12-13 20:00 → 2026-12-14 01:00 CST
+- `reboot-bootloader-by-kernel-20261125.md` — vk189/vk192 能不能 `reboot bootloader`：**与内核版本无关**，卡在「systemd → `reboot(2)`」这半段
+
 ## `review`（2）
 
 - `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
@@ -2847,10 +2852,6 @@
 ## `r87`（1）
 
 - `r87-verify-20261212.md` — 第八十七轮两条 lane 验收锚点 · 独立复核（2026-12-12，宿主侧 / 零设备）
-
-## `reboot`（1）
-
-- `reboot-bootloader-by-kernel-20261125.md` — vk189/vk192 能不能 `reboot bootloader`：**与内核版本无关**，卡在「systemd → `reboot(2)`」这半段
 
 ## `rebuild`（1）
 
