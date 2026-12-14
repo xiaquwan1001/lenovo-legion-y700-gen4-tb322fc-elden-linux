@@ -1,0 +1,18 @@
+# r99 T134 pstore/blk on pstoreblk partition -- packing record (out/kernel-r99/make-boot-img.sh)
+generated=2026-12-14T06:04:07Z
+image=/home/xuqianhui/y700-elden/out/boot-elden-vk209.img
+image_size=86257664
+image_sha256=2c279fd1db607c3a8a46508eb438c4ee72f67a817f91427eeffaab374c840eb2
+kernel=/home/xuqianhui/y700-elden/out/kernel-r99/obj/arch/arm64/boot/Image.gz
+kernel_sha256=4001ae5c2795a72ffc31fc89b77d3e1cc205d1acdeb9baf0fa0ddc925cd06923
+dtb=/home/xuqianhui/y700-elden/out/kernel-r99/obj/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+dtb_sha256=c9011d52e8dc91ce7195b6b0c6749a6af782c399103823d4801d3e94cedfd8c1
+ramdisk=/home/xuqianhui/y700-elden/out/ramdisk-vk181-working.cpio.gz
+ramdisk_sha256=3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e
+kernel_source_commit=ecf6cff7cb06861769e07a77a5db65fd2f1bf29b
+kernel_uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-gecf6cff7cb06
+in_service_uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g439f5f334b2b
+config_sha256=0bb07a1d2ddfa0d1f27ac74e4b62de63b6675b12d193cd82a68daf376516aed6
+cmdline=console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b
+mkbootimg_args=--header_version 2 --os_version 15.0.0 --os_patch_level 2025-08 --kernel /home/xuqianhui/y700-elden/out/kernel-r99/obj/arch/arm64/boot/Image.gz --ramdisk /home/xuqianhui/y700-elden/out/ramdisk-vk181-working.cpio.gz --dtb /home/xuqianhui/y700-elden/out/kernel-r99/obj/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb --cmdline console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b --base 0x00000000 --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --second_offset 0x00f00000 --tags_offset 0x00000100 --dtb_offset 0x01f00000 --pagesize 4096 -o /home/xuqianhui/y700-elden/out/kernel-r99/boot-elden-pstoreblk.img
+verification=NOT_TESTED_ON_DEVICE

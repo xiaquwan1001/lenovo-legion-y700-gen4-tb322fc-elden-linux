@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1541
+- 报告总数：1543
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -96,6 +96,7 @@
 | `patch` | 4 | `patch-claim-override-20261202.md` |
 | `phosh059` | 4 | `phosh059-deps-completion-20261129.md` |
 | `progress` | 4 | `progress-audit-20261118.md` |
+| `pstore` | 4 | `pstore-blk-console-storm-20261214.md` |
 | `q32` | 4 | `q32-matrix-20261024.md` |
 | `research` | 4 | `research-next-20261102.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
@@ -177,7 +178,6 @@
 | `n2` | 2 | `n2-patchwork-r65-20261208.md` |
 | `pms` | 2 | `pms-26-review-r96-20261213.md` |
 | `project` | 2 | `project-track-r80-20261211.md` |
-| `pstore` | 2 | `pstore-ram-initrd-guard-20261116.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `reboot` | 2 | `reboot-investigation-20261214.md` |
 | `review` | 2 | `review-r91-20261213.md` |
@@ -1742,6 +1742,13 @@
 - `progress-review-20261106.md` — 项目进度整理 — 2026-11-06（第五轮）
 - `progress-refresh-20261102.md` — 进度整理：11-01/11-02 最新事实下的「数字与时间线」对齐（只产编辑清单）
 
+## `pstore`（4）
+
+- `pstore-blk-console-storm-20261214.md` — pstore/blk 上机后 printk 自激风暴（启动死循环）取证 — 2026-12-14
+- `pstore-blk-partition-20261214.md` — pstore/blk 专用分区（T134 ② 的新路线）— 分区 / 出件 / 上机报告 2026-12-14
+- `pstore-ram-initrd-guard-20261116.md` — pstore/ram 拒绝与 initrd 重叠的 zone —— 落地与门禁（2026-11-16）
+- `pstore-ram-initrd-review-20261116.md` — pstore/ram initrd 重叠跳过补丁 — 独立评审（2026-11-16）
+
 ## `q32`（4）
 
 - `q32-matrix-20261024.md` — Q32 判据表（5 发全量）：复位深度 × 显示结果 × 固件活显示
@@ -2195,11 +2202,6 @@
 
 - `project-track-r80-20261211.md` — 多项目进度跟踪 · r80 lane D（2026-12-11，零设备、零外发、只读 GET）
 - `project-audit-20261111.md` — 项目整理审计 2026-11-11
-
-## `pstore`（2）
-
-- `pstore-ram-initrd-guard-20261116.md` — pstore/ram 拒绝与 initrd 重叠的 zone —— 落地与门禁（2026-11-16）
-- `pstore-ram-initrd-review-20261116.md` — pstore/ram initrd 重叠跳过补丁 — 独立评审（2026-11-16）
 
 ## `qemu`（2）
 

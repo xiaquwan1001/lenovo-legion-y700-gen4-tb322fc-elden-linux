@@ -1,0 +1,23 @@
+# config-pstore-blk-20261214 — T134 ② 的 config 增量（pstore/blk on `pstoreblk` 分区）
+#
+# 用法：完整快照 = `patches/config-pstore-blk-20261214`（12265 行，= 在役 config + 下面 6 行）。
+#   cp patches/config-pstore-blk-20261214 <objdir>/.config && make O=<objdir> olddefconfig
+# 依据：reports/ramoops-panic-20261214.md（ramoops 跨复位不可用）、.pi/plans/2026-12-14-pstore-blk/PLAN.md §2.2
+#
+# 为什么 =m 而不是 =y：pstore_blk 的内建入口是 late_initcall，那一刻 UFS/SCSI 异步扫描
+#   可能还没把 /dev/sda 扫出来 ⇒ -ENODEV 且不重试。先 =m 由 userspace（udev 之后）加载；
+#   S5（pmsg 跨复位）+ S6（panic）通过后再评估用 initramfs 提前挂载。
+# 为什么 BLKDEV 用 /dev/disk/by-partlabel：`=m` 时代码走 filp_open(blkdev)，
+#   **只有内建（=y）才会经由 early_lookup_bdev 解析 PARTUUID**；实测 =m + PARTUUID ⇒
+#   `pstore_blk: failed to open 'PARTUUID=…': -2!`（out/kernel-r99/device-test.log）。
+#   于是 `=m` 用 by-partlabel + systemd 单元（After=…-pstoreblk.device）+ modprobe.d 里
+#   `best_effort=Y`（普通块设备只有 best-effort 写入路径，见 blk.c `__best_effort_init`）。
+#   分区 PARTUUID 仍登记在此，供将来改 =y 时使用：PARTUUID=8c39a36f-f560-4315-90d2-9fdd3c87dfff
+# 为什么 KMSG_SIZE=256：pstore_zone 给每个 chunk kmalloc(record_size)，
+#   kmsg 区 = total - console - pmsg = 8-2-1 = 5 MiB ⇒ 20 个 chunk（20 份 panic 记录）。
+CONFIG_PSTORE_BLK=m
+CONFIG_PSTORE_BLK_BLKDEV="/dev/disk/by-partlabel/pstoreblk"
+CONFIG_PSTORE_BLK_KMSG_SIZE=256
+CONFIG_PSTORE_BLK_MAX_REASON=2
+CONFIG_PSTORE_BLK_PMSG_SIZE=1024
+CONFIG_PSTORE_BLK_CONSOLE_SIZE=2048

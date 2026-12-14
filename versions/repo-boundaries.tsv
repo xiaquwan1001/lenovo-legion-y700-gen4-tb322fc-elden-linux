@@ -6,7 +6,6 @@ wt/t84-rotation-suggest	snapshot	(none)	(none)	(none)	yes	ls wt/t84-rotation-sug
 build/elden-tree	pristine-clone	https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git	(detached)	aebb7274476403040d582c61478df8f4a7bf9cd3	no	git -C build/elden-tree remote -v	pristine 基线，只读
 build/g7-tree	worktree	https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git	(detached)	aebb7274476403040d582c61478df8f4a7bf9cd3	no	git -C build/g7-tree rev-parse --git-dir	elden-tree 的 worktree
 build/g7a-tree	worktree	https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git	(detached)	aebb7274476403040d582c61478df8f4a7bf9cd3	no	git -C build/g7a-tree rev-parse --git-dir	elden-tree 的 worktree
-build/g7b-vk185	worktree	ssh://git@ssh.github.com:443/GEEKiDoS/linux	(detached)	ec74c4795a43db620071628f43d138ff5b749b4b	yes	git -C build/g7b-vk185 rev-parse --git-dir	geekidos worktree
 build/daily	worktree	ssh://git@ssh.github.com:443/GEEKiDoS/linux	(detached)	4da9a8b69fc85fb1dd100c63f5a1b02eb730571a	yes	git -C build/daily rev-parse --git-dir	geekidos worktree，日常构建
 patches/upstream	patch-series	(none)	(none)	(none)	yes	ls patches/upstream | wc -l = 118	118 个系列目录 + SENT.md 台账
 patches-userland	patch-series	(none)	(none)	(none)	yes	ls patches-userland	用户态补丁
@@ -20,10 +19,6 @@ build/sync-stevia-20261129	upstream-clone	https://gitlab.gnome.org/World/Phosh/s
 build/sync-gmobile-20261129	upstream-clone	https://gitlab.gnome.org/World/Phosh/gmobile.git	(detached)	ee063f756afe51498801863412762a525fa552e0	yes	git -C build/sync-gmobile-20261129 remote -v	gmobile 上游面
 build/sync-osk-stub-20261129	upstream-clone	https://gitlab.gnome.org/guidog/phosh-osk-stub.git	(detached)	810aba74e86109f08f34af6d32632ac4d6eaaeda	yes	git -C build/sync-osk-stub-20261129 remote -v	osk-stub
 build/sync-droidloom-20261129	upstream-clone	https://github.com/denialwm/droidloom	main	bb527c6f4d8d615cca2eab7321d3ab73a2db5bc1	yes	git -C build/sync-droidloom-20261129 remote -v	droidloom G2 主路线
-build/droidloom-54-src	upstream-clone	https://github.com/denialwm/droidloom	main	bb527c6f4d8d615cca2eab7321d3ab73a2db5bc1	yes	git -C build/droidloom-54-src remote -v	与 sync-droidloom 同 HEAD
-build/droidloom-51-src	snapshot	(none)	(none)	(none)	no	ls build/droidloom-51-src	非 git 快照，可重建
-build/droidloom-52-src	snapshot	(none)	(none)	(none)	no	ls build/droidloom-52-src	非 git 快照，可重建
-build/droidloom-54-pkgs	artifact	(none)	(none)	(none)	no	ls build/droidloom-54-pkgs	打包产物
 external/qcom-linux-sdm670-7.3	reference-clone	https://salsa.debian.org/Mobian-team/devices/kernels/qcom-linux.git	(detached)	3c1fc08f46445ff63dbac5ad0fbaa960c8ffaeb8	no	git -C external/qcom-linux-sdm670-7.3 remote -v	Mobian 参考树，只读
 external/phoc-work/phoc	non-git	(none)	(none)	(none)	no	git -C external/phoc-work/phoc rev-parse 报「不是 Git 仓库」	旧工作残留，可弃
 external/ext-repos/LTBox	reference-clone	https://github.com/miner7222/LTBox.git	main	8f6d141c467e6039d2d605b2b1324cbada56b8f1	no	git -C external/ext-repos/LTBox remote -v	参考仓，只读
@@ -33,9 +28,7 @@ external/alpine-sysroot	artifact	(none)	(none)	(none)	no	ls external/alpine-sysr
 external/lc-cross	artifact	(none)	(none)	(none)	no	ls external/lc-cross	交叉工具链，勿删
 external/mesa-out	artifact	(none)	(none)	(none)	no	ls external/mesa-out	构建产物
 external/aosp-vndk33	artifact	(none)	(none)	(none)	no	ls external/aosp-vndk33	vndk 参考
-build/mesa-a830-26.1.6	artifact	(none)	(none)	(none)	no	ls build/mesa-a830-26.1.6	mesa 交叉构建产物
 build/grub-arm64	artifact	(none)	(none)	(none)	no	ls build/grub-arm64	构建产物
-build/uefi-woa-prep	artifact	(none)	(none)	(none)	no	ls build/uefi-woa-prep	构建产物
 build/voice-20261129	artifact	(none)	(none)	(none)	no	ls build/voice-20261129	语音构建产物
 build/replay-20261129	artifact	(none)	(none)	(none)	no	ls build/replay-20261129	deb/复现产物
 build/phoc-src-0.58.0	snapshot	(none)	(none)	(none)	no	ls build/phoc-src-0.58.0	debian 打包快照

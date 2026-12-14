@@ -194,3 +194,7 @@ vk207	boot-elden-vk207.img	2608d44d7b81
 # vk208：源提交 `439f5f334b2b` 在 `out/kernel-r98/wt`（detach 自 `2608d44d7b81`）；可重现的真源 =
 #   `v7.4-base` + 18 枚 + `patches/local/pon-reason-export-20261214/0001-*.patch` + 本轮 DTS 一处（ramoops 分区，见报告 §1）。
 vk208	boot-elden-vk208.img	439f5f334b2b
+# vk209：源提交 `ecf6cff7cb06` 在 `out/kernel-r99/wt`（detach 自 `439f5f334b2b`）；可重现的真源 =
+#   `v7.4-base` + 18 枚 + `patches/local/pon-reason-export-20261214/0001` + r98 的 ramoops 分区 DTS 一处
+#   + r99 的 ramoops `status=disabled` + `patches/local/pstore-blk-panic-write-20261214/0001`。
+vk209	boot-elden-vk209.img	ecf6cff7cb06
