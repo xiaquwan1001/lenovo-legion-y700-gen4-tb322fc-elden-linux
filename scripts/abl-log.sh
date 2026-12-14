@@ -10,6 +10,8 @@
 #   scripts/abl-log.sh                 # 输出最近一次启动的 ABL 日志（默认 stdout）
 #   scripts/abl-log.sh -o /tmp/abl.txt # 落盘
 #   scripts/abl-log.sh -g FF300000     # 只看匹配行（grep -a）
+#   scripts/abl-log.sh -i /var/log/elden-abl/1797180333-0ce0f586.img   # 解析**已落盘的本地镜像**
+#                                      # （设备侧 abl-dump 每次启动自己 dump；见 T134/PITFALLS #926）
 #   RDEV=root@192.168.7.1 scripts/abl-log.sh
 #
 # 判据类用法（UEFI 线）：`fastboot boot` 交棒失败后**设备会回落 stock Android**，
@@ -21,22 +23,32 @@ RDEV=${RDEV:-root@192.168.7.1}
 PART=${PART:-/dev/sde68}     # logfs，随机型/容量档可能变；用 lsblk -o NAME,PARTLABEL | grep logfs 核对
 OUT=""
 PAT=""
+IMG=""
 
-while getopts "o:g:p:r:" o; do
+while getopts "o:g:p:r:i:" o; do
   case $o in
     o) OUT=$OPTARG ;;
     g) PAT=$OPTARG ;;
     p) PART=$OPTARG ;;
     r) RDEV=$OPTARG ;;
-    *) echo "usage: $0 [-o out] [-g pattern] [-p /dev/sdX] [-r user@host]" >&2; exit 2 ;;
+    i) IMG=$OPTARG ;;
+    *) echo "usage: $0 [-o out] [-g pattern] [-p /dev/sdX] [-r user@host] [-i image]" >&2; exit 2 ;;
   esac
 done
 
-TMP=$(mktemp /tmp/logfs.XXXXXX.img)
-trap 'rm -f "$TMP"' EXIT
+# -i：解析一份**本地已落盘**的 logfs 镜像（设备侧 elden-abl-dump.service 每次启动自己 dump，见 T134 ④）
+if [ -n "$IMG" ]; then
+  [ -s "$IMG" ] || { echo "no such image: $IMG" >&2; exit 1; }
+  TMP=$(mktemp /tmp/logfs.XXXXXX.img)
+  trap 'rm -f "$TMP"' EXIT
+  cp "$IMG" "$TMP"
+else
+  TMP=$(mktemp /tmp/logfs.XXXXXX.img)
+  trap 'rm -f "$TMP"' EXIT
 
-timeout -k 3 60 ssh -o BatchMode=yes -o ConnectTimeout=8 "$RDEV" "dd if=$PART bs=1M count=8 2>/dev/null" > "$TMP"
-[ -s "$TMP" ] || { echo "empty read from $RDEV:$PART" >&2; exit 1; }
+  timeout -k 3 60 ssh -o BatchMode=yes -o ConnectTimeout=8 "$RDEV" "dd if=$PART bs=1M count=8 2>/dev/null" > "$TMP"
+  [ -s "$TMP" ] || { echo "empty read from $RDEV:$PART" >&2; exit 1; }
+fi
 
 TXT=$(mktemp /tmp/abl.XXXXXX.txt)
 trap 'rm -f "$TMP" "$TXT"' EXIT

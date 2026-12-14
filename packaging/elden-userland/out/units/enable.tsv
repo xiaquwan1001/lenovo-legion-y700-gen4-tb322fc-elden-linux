@@ -10,6 +10,7 @@ greetd	default	multi-user.target
 iio-sensor-proxy	default	graphical.target
 net-selfheal	default	multi-user.target
 pstore-catch	boot	multi-user.target
+abl-dump	default	multi-user.target
 q28-boot-watchdog	default	multi-user.target
 qbootctl	default	multi-user.target
 ssc-udp-relay	default	multi-user.target

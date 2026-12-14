@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1538
+- 报告总数：1539
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -206,6 +206,7 @@
 | `a` | 1 | `a-slot-h5-three-way-20261121.md` |
 | `a11y` | 1 | `a11y-click-r44-20261207.md` |
 | `a830` | 1 | `a830-upstream-diff-20261129.md` |
+| `abl` | 1 | `abl-dump-auto-20261214.md` |
 | `abrupt` | 1 | `abrupt-reset-20261211-2244.md` |
 | `acceptance` | 1 | `acceptance-automation-r28-20261206.md` |
 | `adsp` | 1 | `adsp-pd-leak-static-analysis-20261129.md` |
@@ -2332,6 +2333,10 @@
 ## `a830`（1）
 
 - `a830-upstream-diff-20261129.md` — Adreno 830 / sm8750 GPU：本地补丁 vs 上游 mainline 对表去重（lane J，只读分析）
+
+## `abl`（1）
+
+- `abl-dump-auto-20261214.md` — ABL logfs 自动落盘（T134 ④）—— 设备侧 oneshot，每次启动 dump 一份
 
 ## `abrupt`（1）
 
