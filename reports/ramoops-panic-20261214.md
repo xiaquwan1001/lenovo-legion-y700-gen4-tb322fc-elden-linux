@@ -172,3 +172,26 @@ make -C scripts/ramoops-forensics ARCH=arm64 CROSS_COMPILE="ccache aarch64-linux
 
 原始件：`out/kernel-r98/device-test.log`、`out/kernel-r98/g2-diff.txt`、`out/kernel-r98/ramoops-region-postpanic.bin`、
 `out/kernel-r98/boot-elden-ramoops.manifest`。
+
+---
+
+## 补记（2026-12-14 晚）：同法测另外两个 reserved-memory 区 —— **DDR 侧取证通道全灭**
+
+`TASKS/next/T134.md` 的「可选、只读取证件」：`xbl-dtlog@81a00000`（256 KiB）与 `xbl-ramdump@b8000000`（1.75 MiB）
+是不是能跨复位保内容。做法 = 把 `scripts/ramoops-forensics/pstore_pat.c` 的基址/长度改成模块参数
+（`base=`/`total=`/`off=`/`len=`，`base` 改动时自动关掉 ramoops 的 pmsg 偏移），**同一件复用**，判据不变。
+
+| 步骤 | 读数 |
+|---|---|
+| 写图案（各写尾部 32 KiB：`0x81a38000` / `0xb81b8000`） | `wrote 32768 bytes pattern` |
+| **同 boot 立即读回（阳性对照，证明量法本身没问题）** | `badbytes=0 badbits=0`（两区都是） |
+| `systemctl reboot` → 冷启动（ABL 日志：`ddr_init = 1 cold boot`、`PM: Reset by PSHOLD`、`PM: Reset Type: Hard Reset`、`VBAT: 4410mV`） | — |
+| 复位后读回 | `xbl-dtlog`：`badbytes=32650/32768`（**99.6 %**）、`badbits=131080`、`first_bad_off=0`；`xbl-ramdump`：`badbytes=10360/32768`（**31.6 %**）、`badbits=13531`、`first_bad_off=1` |
+
+**结论**：判据「跨冷启动 `badbytes≈0`」两区都**不成立** ⇒ 除了 `ramoops`（34 % 坏，`#927`），
+`xbl-dtlog`/`xbl-ramdump` 也**保不住内容**。DDR 里没有任何可用的跨复位取证区，
+复位取证的可用面就是三条：**ABL logfs（每次启动自动 dump，`elden-abl-dump`）+ PON reason 导出（vk207）+
+panic 类走 kdump 落 UFS（vk210，`reports/kdump-panic-capture-20261214.md`）**。
+锁死/掉轨类复位（无 panic）仍是「只有 ABL + PON 两条」。
+
+复跑：`ls scripts/ramoops-forensics/`（`pstore_pat.ko`，参数见文件头注）；原始读数 = 本表（真机 `dmesg | grep pstore_pat`）。
