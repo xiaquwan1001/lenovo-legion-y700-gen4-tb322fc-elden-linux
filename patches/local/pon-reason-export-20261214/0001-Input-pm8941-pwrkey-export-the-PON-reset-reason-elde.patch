@@ -1,0 +1,409 @@
+From 2608d44d7b8171ca376eccbb1988109cff0a7d41 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Mon, 14 Dec 2026 09:41:19 +0800
+Subject: [PATCH] Input: pm8941-pwrkey: export the PON reset reason (elden,
+ T134)
+
+Three hard resets on 2026-12-13 (E1/E2/E3) left no AP-side trace: no panic,
+no oops, tainted=0, empty pstore.  The only surviving evidence was ABL's
+"PM: Reset by PSHOLD" + "Reset Type: Hard Reset", which rules out a key press
+and a PMIC fault but cannot tell "long power key", "AP hung / something pulled
+PS_HOLD", "PMIC watchdog" and "PMIC rail drop" apart.
+
+Those four cases are separated by the PMIC PON reason registers, and mainline
+exports none of them: qcom-pon only writes PON_SOFT_RB_SPARE for reboot-mode
+and never reads the reason registers, and CONFIG_REGMAP_ALLOW_WRITE_DEBUGFS is
+off, so user space cannot read them either (the regmap debugfs "registers"
+file only ever shows the cache).
+
+Read the whole family once in probe -- PON_REASON1 / POFF_REASON1 /
+PON_OFF_REASON / WARM_RESET_REASON1 / FAULT_REASON1+2 / S3_RESET_REASON plus
+PON_RT_STS -- collapse it into a one-token-per-set-bit verdict, and print one
+machine-parsable line:
+
+  elden: pon reason1=.. reason2=.. reason3=.. warm_reset=.. fault1=.. \
+         fault2=.. pmic=<seq>:<bits>
+
+reason1/2/3 are PON_REASON1 / POFF_REASON1 / PON_OFF_REASON (downstream names:
+power-on source / power-off reason / sequence selector); the raw registers are
+also printed on a second line, and the same snapshot is exposed read-only as
+/sys/kernel/debug/qcom_pon/reason (key=value lines).
+
+Register offsets and bit meanings are NOT from mainline -- they are the
+downstream qpnp-power-on.c ones (GEN1 0x08/0x0a/0x0c, GEN2/GEN3
+0xc0/0xc2/0xc5, 0xc7/0xc8/0xc9/0xca) cross-checked against the "PON reset
+status" table in reports/pmic-pon-reset-reason-20261127.md.  The PON block on
+this board is qcom,pmk8350-pon, subtype PON_GEN3_HLOS, so the GEN2/GEN3
+offsets are the ones that matter here.
+
+READ-TO-CLEAR HAZARD: the reason registers are clear-on-read in the PMIC, so
+the first read consumes the evidence.  The snapshot is therefore taken exactly
+once (guarded by a mutex + a "cached" flag, because the pwrkey and the resin
+child both probe) and nothing -- in particular not the debugfs read callback --
+may ever touch those registers again, or the next post-mortem would see zeros.
+
+No ABI, no new Kconfig symbol, no DT change.  If the bootloader already
+consumed the registers (it stores PON status in SMEM via
+boot_smem_store_pon_status), every field reads 0 and the verdict says
+"unknown"; that is a finding, not a bug.
+---
+ drivers/input/misc/pm8941-pwrkey.c | 299 +++++++++++++++++++++++++++++
+ 1 file changed, 299 insertions(+)
+
+diff --git a/drivers/input/misc/pm8941-pwrkey.c b/drivers/input/misc/pm8941-pwrkey.c
+index 34b4afbb1..a20e08095 100644
+--- a/drivers/input/misc/pm8941-pwrkey.c
++++ b/drivers/input/misc/pm8941-pwrkey.c
+@@ -4,6 +4,7 @@
+  * Copyright (c) 2014, Sony Mobile Communications Inc.
+  */
+ 
++#include <linux/debugfs.h>
+ #include <linux/delay.h>
+ #include <linux/errno.h>
+ #include <linux/input.h>
+@@ -12,11 +13,13 @@
+ #include <linux/ktime.h>
+ #include <linux/log2.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/of.h>
+ #include <linux/of_address.h>
+ #include <linux/platform_device.h>
+ #include <linux/reboot.h>
+ #include <linux/regmap.h>
++#include <linux/seq_file.h>
+ 
+ #define PON_REV2			0x01
+ 
+@@ -54,6 +57,67 @@
+ #define  PON_DBC_SHIFT_GEN1		6
+ #define  PON_DBC_SHIFT_GEN2		14
+ 
++/*
++ * PON reason registers -- elden local addition, NOT in mainline.
++ *
++ * Mainline has no PON reason ABI at all: qcom-pon only *writes*
++ * PON_SOFT_RB_SPARE for reboot-mode and never reads the latched reason
++ * registers, and user space cannot read them either because
++ * CONFIG_REGMAP_ALLOW_WRITE_DEBUGFS is off (the regmap debugfs "registers"
++ * file only shows the cache).  See reports/pmic-pon-reset-reason-20261127.md
++ * in the elden repo (mainline side) and the T134 task.
++ *
++ * Offsets and bit meanings are taken from the downstream Qualcomm
++ * qpnp-power-on.c (its PON_OFFSET() macro: GEN1 0x08/0x0a/0x0c, GEN2 and GEN3
++ * 0xc0/0xc2/0xc5, plus 0xc7/0xc8/0xc9/0xca) which follows the PMIC "PON reset
++ * status" register map.  They were cross-checked against the table in
++ * reports/pmic-pon-reset-reason-20261127.md section 2.  Do not "fix" these numbers
++ * from memory: the file you are looking at is the only in-tree copy.
++ *
++ * All of these registers are clear-on-read in the PMIC: the first read
++ * consumes the latched reason.  pm8941_pon_reason_cache() therefore reads them
++ * exactly ONCE, keeps the values and never touches the hardware again.
++ */
++#define PON_GEN1_REASON1		0x08
++#define PON_GEN1_WARM_RESET1		0x0a
++#define PON_GEN1_POFF_REASON1		0x0c
++#define PON_GEN23_REASON1		0xc0
++#define PON_GEN23_WARM_RESET1		0xc2
++#define PON_GEN23_POFF_REASON1		0xc5
++#define PON_GEN23_OFF_REASON		0xc7
++#define PON_GEN23_FAULT1		0xc8
++#define PON_GEN23_FAULT2		0xc9
++#define PON_GEN23_S3_RESET		0xca
++
++/* PON_OFF_REASON: which reason family this boot has to be decoded against */
++#define  PON_OFF_REASON_POFF_SEQ	BIT(0)
++#define  PON_OFF_REASON_S3_SEQ		BIT(5)
++#define  PON_OFF_REASON_FAULT_SEQ	BIT(6)
++
++/*
++ * POFF_REASON1 bit meanings.  The same bit table is what ABL prints as
++ * "PM: Reset by PSHOLD" / "PON by PWR key DEB" on this board, which is why
++ * these names are the ones that decide the attribution.
++ */
++#define  PON_RSN_SOFT			BIT(0)
++#define  PON_RSN_PS_HOLD		BIT(1)
++#define  PON_RSN_PMIC_WD		BIT(2)
++#define  PON_RSN_GP1			BIT(3)
++#define  PON_RSN_GP2			BIT(4)
++#define  PON_RSN_KPDPWR_RESIN		BIT(5)
++#define  PON_RSN_RESIN			BIT(6)
++#define  PON_RSN_KPDPWR			BIT(7)
++
++/* PON_REASON1 bit meanings (cold power-on source, not the reset reason) */
++#define  PON_ON_HARD_RESET		BIT(0)
++#define  PON_ON_SMPL			BIT(1)
++#define  PON_ON_RTC			BIT(2)
++#define  PON_ON_DC			BIT(3)
++#define  PON_ON_USB			BIT(4)
++#define  PON_ON_PON1			BIT(5)
++#define  PON_ON_CBL			BIT(6)
++#define  PON_ON_KPDPWR			BIT(7)
++
+ struct pm8941_data {
+ 	unsigned int	pull_up_bit;
+ 	unsigned int	status_bit;
+@@ -84,6 +148,23 @@ struct pm8941_pwrkey {
+ 	const struct pm8941_data *data;
+ };
+ 
++/* PON reason snapshot, filled once in probe() and then read-only (see above). */
++struct pm8941_pon_reason {
++	bool		cached;
++	bool		valid;		/* read attempt succeeded */
++	bool		gen23;		/* GEN2/GEN3 register layout (this board) */
++	u32		base;
++	unsigned int	reason1;	/* PON_REASON1: cold power-on source */
++	unsigned int	poff_reason1;	/* POFF_REASON1: power-off reason bits */
++	unsigned int	off_reason;	/* PON_OFF_REASON: sequence selector */
++	unsigned int	warm_reset1;	/* WARM_RESET_REASON1 */
++	unsigned int	fault1;		/* FAULT_REASON1 */
++	unsigned int	fault2;		/* FAULT_REASON2 (fault vector high byte) */
++	unsigned int	s3_reset;	/* S3_RESET_REASON */
++	unsigned int	rt_sts;		/* PON_RT_STS: key state *now* */
++	char		verdict[64];	/* one-token-per-set-bit attribution */
++};
++
+ static int pm8941_reboot_notify(struct notifier_block *nb,
+ 				unsigned long code, void *unused)
+ {
+@@ -243,6 +324,211 @@ static int pm8941_pwrkey_resume(struct device *dev)
+ static DEFINE_SIMPLE_DEV_PM_OPS(pm8941_pwr_key_pm_ops,
+ 				pm8941_pwrkey_suspend, pm8941_pwrkey_resume);
+ 
++/*
++ * One snapshot per boot, shared by every PON child (the pwrkey and the resin
++ * child both probe): the registers are clear-on-read, so the second prober must
++ * reuse the cache instead of wiping the evidence.
++ */
++static struct pm8941_pon_reason pon_reason;
++static DEFINE_MUTEX(pon_reason_lock);
++
++static const char * const pm8941_pon_reason_names[] = {
++	"hard-reset", "smpl", "rtc", "dc", "usb", "pon1", "cbl", "kpd",
++};
++
++static const char * const pm8941_poff_reason_names[] = {
++	"soft", "ps-hold", "pmic-wd", "gp1", "gp2", "kpd-and-resin", "resin",
++	"kpd-long",
++};
++
++/* FAULT_REASON1/2 is a 16-bit vector; downstream indexes it from 16 */
++static const char * const pm8941_fault_reason_names[] = {
++	"gp-fault0", "gp-fault1", "gp-fault2", "gp-fault3", "mbg-fault", "ovlo",
++	"uvlo", "avdd-rb", NULL, NULL, NULL, "fault-n", "pbs-wd", "pbs-nack",
++	"restart-pon", "otst3",
++};
++
++static const char * const pm8941_s3_reset_names[] = {
++	NULL, NULL, NULL, NULL, "s3-fault-n", "s3-pbs-wd", "s3-pbs-nack",
++	"s3-kpd-or-resin",
++};
++
++static void pm8941_pon_verdict_add(char *buf, size_t size, size_t *len,
++				   const char *name)
++{
++	if (*len >= size - 1)
++		return;
++	*len += scnprintf(buf + *len, size - *len, "%s%s", *len ? "+" : "",
++			   name);
++}
++
++static void pm8941_pon_verdict_bits(char *buf, size_t size, size_t *len,
++				    unsigned int val,
++				    const char * const *names,
++				    unsigned int nbits)
++{
++	unsigned int i;
++
++	for (i = 0; i < nbits; i++) {
++		if ((val & BIT(i)) && names[i])
++			pm8941_pon_verdict_add(buf, size, len, names[i]);
++	}
++}
++
++/* Turn the raw bits into one stable, machine-parsable token list. */
++static void pm8941_pon_build_verdict(struct pm8941_pon_reason *pr)
++{
++	char bits[48] = "";
++	size_t len = 0;
++	const char *seq = "poff";
++
++	if (!pr->valid) {
++		scnprintf(pr->verdict, sizeof(pr->verdict), "unreadable");
++		return;
++	}
++
++	if (pr->gen23 && (pr->off_reason & PON_OFF_REASON_FAULT_SEQ)) {
++		seq = "fault";
++		pm8941_pon_verdict_bits(bits, sizeof(bits), &len,
++					pr->fault1 | (pr->fault2 << 8),
++					pm8941_fault_reason_names, 16);
++	} else if (pr->gen23 && (pr->off_reason & PON_OFF_REASON_S3_SEQ)) {
++		seq = "s3";
++		pm8941_pon_verdict_bits(bits, sizeof(bits), &len, pr->s3_reset,
++					pm8941_s3_reset_names, 8);
++	} else {
++		/* POFF_SEQ, or GEN1 where there is no sequence selector */
++		pm8941_pon_verdict_bits(bits, sizeof(bits), &len, pr->poff_reason1,
++					pm8941_poff_reason_names, 8);
++	}
++
++	scnprintf(pr->verdict, sizeof(pr->verdict), "%s:%s", seq,
++		  len ? bits : "unknown");
++}
++
++/*
++ * Read the whole PON reason family exactly once and cache it.
++ *
++ * The reason registers are clear-on-read: reading them here consumes the
++ * evidence, which is why nothing else in this driver (and in particular not the
++ * debugfs callback below) is allowed to read them again.
++ */
++static void pm8941_pon_reason_cache(struct device *dev,
++				    struct pm8941_pwrkey *pwrkey)
++{
++	struct pm8941_pon_reason *pr = &pon_reason;
++	unsigned int r1, w1, p1;
++	bool gen23;
++	int err = 0;
++
++	mutex_lock(&pon_reason_lock);
++	if (pr->cached)
++		goto out;
++
++	gen23 = pwrkey->subtype >= PON_SUBTYPE_GEN2_PRIMARY;
++	r1 = gen23 ? PON_GEN23_REASON1 : PON_GEN1_REASON1;
++	w1 = gen23 ? PON_GEN23_WARM_RESET1 : PON_GEN1_WARM_RESET1;
++	p1 = gen23 ? PON_GEN23_POFF_REASON1 : PON_GEN1_POFF_REASON1;
++
++#define PON_READ(off, dst)					\
++	do {							\
++		int __e = regmap_read(pwrkey->regmap,		\
++				      pwrkey->baseaddr + (off), &(dst));\
++		if (__e && !err)				\
++			err = __e;				\
++	} while (0)
++
++	PON_READ(r1, pr->reason1);
++	PON_READ(w1, pr->warm_reset1);
++	PON_READ(p1, pr->poff_reason1);
++	if (gen23) {
++		PON_READ(PON_GEN23_OFF_REASON, pr->off_reason);
++		PON_READ(PON_GEN23_FAULT1, pr->fault1);
++		PON_READ(PON_GEN23_FAULT2, pr->fault2);
++		PON_READ(PON_GEN23_S3_RESET, pr->s3_reset);
++	}
++	PON_READ(PON_RT_STS, pr->rt_sts);
++#undef PON_READ
++
++	pr->gen23 = gen23;
++	pr->base = pwrkey->baseaddr;
++	pr->valid = !err;
++	pm8941_pon_build_verdict(pr);
++	pr->cached = true;
++
++	/* reason1/2/3 = PON_REASON1 / POFF_REASON1 / PON_OFF_REASON (downstream
++	 * names), i.e. power-on source / power-off reason / sequence selector.
++	 */
++	dev_info(dev,
++		 "elden: pon reason1=%#x reason2=%#x reason3=%#x warm_reset=%#x fault1=%#x fault2=%#x pmic=%s\n",
++		 pr->reason1, pr->poff_reason1, pr->off_reason,
++		 pr->warm_reset1, pr->fault1, pr->fault2, pr->verdict);
++	dev_info(dev,
++		 "elden: pon regs base=%#x subtype=%#x layout=%s s3_reset=%#x rt_sts=%#x err=%d\n",
++		 pr->base, pwrkey->subtype, gen23 ? "gen23" : "gen1",
++		 pr->s3_reset, pr->rt_sts, err);
++out:
++	mutex_unlock(&pon_reason_lock);
++}
++
++#ifdef CONFIG_DEBUG_FS
++static struct dentry *pm8941_pon_dir;
++static struct device *pm8941_pon_owner;
++
++/* Cached values only: reading this file must never touch the PMIC again. */
++static int pm8941_pon_reason_show(struct seq_file *s, void *unused)
++{
++	struct pm8941_pon_reason *pr = &pon_reason;
++
++	seq_printf(s, "reason1=%#x\n", pr->reason1);
++	seq_printf(s, "reason2=%#x\n", pr->poff_reason1);
++	seq_printf(s, "reason3=%#x\n", pr->off_reason);
++	seq_printf(s, "warm_reset=%#x\n", pr->warm_reset1);
++	seq_printf(s, "fault1=%#x\n", pr->fault1);
++	seq_printf(s, "fault2=%#x\n", pr->fault2);
++	seq_printf(s, "s3_reset=%#x\n", pr->s3_reset);
++	seq_printf(s, "rt_sts=%#x\n", pr->rt_sts);
++	seq_printf(s, "pmic=%s\n", pr->verdict);
++	seq_printf(s, "cached=%u\n", pr->cached);
++	seq_printf(s, "read_to_clear=cached-in-probe\n");
++
++	return 0;
++}
++DEFINE_SHOW_ATTRIBUTE(pm8941_pon_reason);
++
++static void pm8941_pon_reason_debugfs(struct device *dev)
++{
++	mutex_lock(&pon_reason_lock);
++	if (!pm8941_pon_dir)
++		pm8941_pon_dir = debugfs_create_dir("qcom_pon", NULL);
++	if (IS_ERR_OR_NULL(pm8941_pon_dir)) {
++		pm8941_pon_dir = NULL;
++		goto out;
++	}
++	if (!pm8941_pon_owner) {
++		debugfs_create_file("reason", 0444, pm8941_pon_dir, NULL,
++				    &pm8941_pon_reason_fops);
++		pm8941_pon_owner = dev;
++	}
++out:
++	mutex_unlock(&pon_reason_lock);
++}
++
++static void pm8941_pon_reason_debugfs_remove(struct device *dev)
++{
++	mutex_lock(&pon_reason_lock);
++	if (pm8941_pon_owner == dev) {
++		debugfs_remove_recursive(pm8941_pon_dir);
++		pm8941_pon_dir = NULL;
++		pm8941_pon_owner = NULL;
++	}
++	mutex_unlock(&pon_reason_lock);
++}
++#else
++static void pm8941_pon_reason_debugfs(struct device *dev) { }
++static void pm8941_pon_reason_debugfs_remove(struct device *dev) { }
++#endif /* CONFIG_DEBUG_FS */
++
+ static int pm8941_pwrkey_probe(struct platform_device *pdev)
+ {
+ 	struct pm8941_pwrkey *pwrkey;
+@@ -319,6 +605,13 @@ static int pm8941_pwrkey_probe(struct platform_device *pdev)
+ 		return error;
+ 	}
+ 
++	/*
++	 * First and only read of the (clear-on-read) PON reason registers for this
++	 * boot; later probers and the debugfs file reuse the cache.
++	 */
++	pm8941_pon_reason_cache(&pdev->dev, pwrkey);
++	pm8941_pon_reason_debugfs(&pdev->dev);
++
+ 	error = of_property_read_u32(pdev->dev.of_node, "linux,code",
+ 				     &pwrkey->code);
+ 	if (error) {
+@@ -418,6 +711,12 @@ static void pm8941_pwrkey_remove(struct platform_device *pdev)
+ 
+ 	if (pwrkey->data->supports_ps_hold_poff_config)
+ 		unregister_reboot_notifier(&pwrkey->reboot_notifier);
++
++	/*
++	 * Drop the debugfs entry if this instance owns it.  The cached values are
++	 * deliberately kept: the reason registers were consumed by the probe read.
++	 */
++	pm8941_pon_reason_debugfs_remove(&pdev->dev);
+ }
+ 
+ static const struct pm8941_data pwrkey_data = {

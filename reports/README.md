@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1539
+- 报告总数：1540
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -327,6 +327,7 @@
 | `pinyin` | 1 | `pinyin-lexicon-enrich-20261203.md` |
 | `plans` | 1 | `plans-flatten-decoupling-20261212.md` |
 | `pmic` | 1 | `pmic-pon-reset-reason-20261127.md` |
+| `pon` | 1 | `pon-reason-export-20261214.md` |
 | `preflight` | 1 | `preflight-tree-ref-accept-20261204.md` |
 | `preserve` | 1 | `preserve-abi-upstream-research-20261204.md` |
 | `py` | 1 | `py-static-scan-20261120.md` |
@@ -2817,6 +2818,10 @@
 ## `pmic`（1）
 
 - `pmic-pon-reset-reason-20261127.md` — V2 取证（`#692`/`#737` 复位源）：PMIC PON reason 通道在本机**不存在**，且它判不了根因
+
+## `pon`（1）
+
+- `pon-reason-export-20261214.md` — PON 复位原因导出（T134 第①件）— 出件报告 2026-12-14
 
 ## `preflight`（1）
 
