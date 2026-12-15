@@ -14,6 +14,9 @@
 #   touch   [--cycles 10]   逐循环在 **cell 内**打一串触摸手势（`adb shell input`），头尾各取 boot_id；
 #                           非空性 = 每轮一次定向点按必须把 focus 从 Settings 主页换到下一级（否则记 NOEFFECT，
 #                           不进分母）。**自锁 device-lock**。为什么不用宿主虚拟触屏/atouch：见 PITFALLS #760/#933
+#   fstrim  [--cycles 10]   逐循环 `timeout 300 fstrim -v /`（模拟 fstrim.service 的 discard 流量），随后在
+#                           T134_FSTRIM_WINDOW（默认 60 s）内每 5 s 取 boot_id；非空性 = fstrim rc=0 且输出含
+#                           `bytes trimmed`（exit 32 = 不支持 discard ⇒ 记 VACUOUS 不进分母）。**自锁 device-lock**
 #   idle    --hours 2       静置对照：每 --poll 秒取一次 boot_id/uptime，换新即记一次复位并抓现场
 #   report                  读 outdir 的 TSV 出计数与判据结论（不碰设备）
 #
@@ -24,6 +27,7 @@
 # 用法（宿主）：
 #   scripts/t134-reset-repro.sh cell  --cycles 10 --outdir out/t134-reset-repro-20261214
 #   scripts/t134-reset-repro.sh touch --cycles 10 --outdir out/t134-reset-repro-20261214-touch
+#   scripts/t134-reset-repro.sh fstrim --cycles 10 --outdir out/t134-reset-repro-20261216-fstrim
 #   scripts/t134-reset-repro.sh idle  --hours 2   --outdir out/t134-reset-repro-20261214
 #   scripts/t134-reset-repro.sh report            --outdir out/t134-reset-repro-20261214
 #   scripts/t134-reset-repro.sh --selftest        # 离线自检（假 ssh 夹具，三情形 + 判据正反例）
@@ -44,9 +48,9 @@ if [ -n "${T134_SSH:-}" ]; then read -r -a SSH_CMD <<<"$T134_SSH"; else read -r 
 
 MODE=${1:-}
 case "$MODE" in
-	cell|touch|idle|report|--selftest) shift || true ;;
-	""|-h|--help) sed -n '2,46p' "$0"; exit 2 ;;
-	*) echo "usage: $0 cell|touch|idle|report|--selftest [...]" >&2; exit 2 ;;
+	cell|touch|fstrim|idle|report|--selftest) shift || true ;;
+	""|-h|--help) sed -n '2,50p' "$0"; exit 2 ;;
+	*) echo "usage: $0 cell|touch|fstrim|idle|report|--selftest [...]" >&2; exit 2 ;;
 esac
 
 CYCLES=10 HOURS=2 OUTDIR= POLL=${T134_POLL:-60}
@@ -320,6 +324,63 @@ run_touch() {
 	report_one "$OUTDIR" touch
 }
 
+# ── fstrim 模式 ──────────────────────────────────────────────────────────────────
+# 变量 = 「fstrim/discard 流量」这一路块层动作。来源 = reports/reboot-r108-correlation-20261215.md §H10/
+# §4：E3 前 22 s 唯一的定时任务 = fstrim.timer（weekly；fs = /dev/sda17 ext4 rw,noatime，无 discard）。
+# 回归臂每轮 = timeout 300 fstrim -v /（模拟 systemd 这次触发；默认 --cycles 10、轮间 T134_SETTLE=30 s）；
+# 非空性 = fstrim rc=0 且输出含 "bytes trimmed"（不支持 discard 的 fs 会 rc=32 ⇒ 记 VACUOUS、不进分母）；
+# 判据 = 有效轮里 boot_id 换新 ≥2/10 才算阳性。对照臂用 idle 模式跑与回归臂**相同墙钟时长**。
+FSTRIM_WINDOW=${T134_FSTRIM_WINDOW:-60}
+run_fstrim() {
+	[ -n "$OUTDIR" ] || die "fstrim 需要 --outdir"
+	mkdir -p "$OUTDIR"
+	local tsv=$OUTDIR/fstrim.tsv
+	[ -f "$tsv" ] || printf 'cycle\tstart\tend\tdur_s\tboot_pre\tboot_post\tfstrim_rc\tfstrim_ms\ttrimmed_s\tverdict\n' > "$tsv"
+	local i verdict boot_pre boot_post rc out t0 t1 dur t0ms t1ms ms trimmed
+	probe || die "设备不可达（先 sudo scripts/ncm-host-up.sh / 看 scripts/device-ctl who）"
+	log "基线：boot_id=$P_BOOT uptime=${P_UP}s kernel=$P_KERN（fstrim ×$CYCLES，观察窗 ${FSTRIM_WINDOW}s，轮间 ${SETTLE}s）"
+	for i in $(seq 1 "$CYCLES"); do
+		t0=$(date +%s); t0ms=$(date +%s%3N)
+		probe && boot_pre=$P_BOOT || boot_pre=?
+		log "── 循环 $i/$CYCLES 起（boot=$boot_pre）"
+		out=$(rsh 320 "timeout 300 fstrim -v /" 2>&1); rc=$?
+		t1ms=$(date +%s%3N); ms=$((t1ms - t0ms))
+		command -v fstrim >/dev/null 2>&1 || true
+		printf '%s\n' "$out" > "$OUTDIR/fstrim-$i.log"
+		trimmed=$(printf '%s\n' "$out" | sed -n 's/.*(\([0-9][0-9]*\) bytes) trimmed.*/\1/p' | head -1)
+		[ -n "$trimmed" ] || trimmed=$(printf '%s\n' "$out" | sed -n 's/.*: *\([0-9][0-9]*\) *bytes trimmed.*/\1/p' | head -1)
+		[ -n "$trimmed" ] || trimmed=0
+		# 观察窗：每 5 s probe 一次，检测复位（E3 是 fstrim 触发后 22 s 才死）
+		verdict=unchanged; boot_post=$boot_pre
+		local wleft=$FSTRIM_WINDOW tnow
+		while [ "$wleft" -gt 0 ]; do
+			nap 5; wleft=$((wleft - 5))
+			if ! probe; then
+				if boot_post=$(wait_reachable 900); then verdict=RESET_RECOVERED; else verdict=UNREACHABLE; fi
+				break
+			fi
+			if [ "$P_BOOT" != "$boot_pre" ]; then boot_post=$P_BOOT; verdict=RESET; break; fi
+		done
+		# 非空性：命令没真跑（rc!=0 或不支持 discard）⇒ VACUOUS，不进分母（复位仍照记）
+		case "$verdict" in
+			unchanged|RESET|RESET_RECOVERED)
+				if [ "$rc" -ne 0 ] || ! printf '%s' "$out" | grep -Eq 'bytes\)? trimmed'; then
+					verdict=VACUOUS
+				fi ;;
+		esac
+		t1=$(date +%s); dur=$((t1 - t0))
+		printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+			"$i" "$(date -d @"$t0" '+%F %T')" "$(date -d @"$t1" '+%F %T')" "$dur" \
+			"$boot_pre" "$boot_post" "$rc" "$ms" "$trimmed" "$verdict" >> "$tsv"
+		log "── 循环 $i 完：$verdict（${dur}s，fstrim rc=$rc ${ms}ms trimmed=${trimmed}B，boot $boot_pre → $boot_post）"
+		case "$verdict" in
+			RESET*) fetch_evidence "$OUTDIR/resets/$(date -d @"$t0" +%Y%m%d-%H%M%S)" "fstrim 循环 $i: $verdict" ;;
+		esac
+		[ "$i" -lt "$CYCLES" ] && [ "$SETTLE" -gt 0 ] && sleep "$SETTLE"
+	done
+	report_one "$OUTDIR" fstrim
+}
+
 # ── idle 模式 ────────────────────────────────────────────────────────────────────
 run_idle() {
 	[ -n "$OUTDIR" ] || die "idle 需要 --outdir"
@@ -377,6 +438,16 @@ report_one() { # report_one <outdir> [cell|idle]
 		}' "$ctsv"
 		awk -F'\t' 'NR>1 && $10 !~ /^RESET/{next} NR>1{printf "  循环 %s: %s (boot %s → %s)\n",$1,$10,$5,$6}' "$ctsv"
 		;;
+	fstrim)
+		local ftsv=$d/fstrim.tsv
+		[ -f "$ftsv" ] || { echo "no $ftsv"; return 2; }
+		awk -F'\t' 'NR>1{n++; if ($10 ~ /^RESET/) r++; if ($10=="VACUOUS") v++} END{
+			m=n-v; printf "fstrim 循环：%d 个（有效 %d，VACUOUS %d），整机复位 %d 个（率 %.0f%%）\n", n, m+0, v+0, r+0, m?100*(r+0)/m:0;
+			printf "判据（有效轮里 ≥2/10 才算阳性）：%s\n", (m>0 && r*10>=2*m) ? "阳性 —— 复位率 ≥2/10" : "阴性 —— 复位率 <2/10";
+			if (v+0>0) printf "⚠ 有 %d 轮 fstrim 没真跑（rc!=0 或不支持 discard）⇒ 该轮不计入分母\n", v+0;
+		}' "$ftsv"
+		awk -F'\t' 'NR>1 && $10 !~ /^RESET/{next} NR>1{printf "  循环 %s: %s (boot %s → %s)\n",$1,$10,$5,$6}' "$ftsv"
+		;;
 	touch)
 		local ttsv=$d/touch.tsv
 		[ -f "$ttsv" ] || { echo "no $ttsv"; return 2; }
@@ -397,8 +468,8 @@ report_one() { # report_one <outdir> [cell|idle]
 	esac
 }
 
-# ── 自锁 device-lock（cell/idle 独占设备）─────────────────────────────────────────
-if [ "$MODE" = cell ] || [ "$MODE" = touch ] || [ "$MODE" = idle ]; then
+# ── 自锁 device-lock（cell/touch/fstrim/idle 独占设备）─────────────────────────────────────────
+if [ "$MODE" = cell ] || [ "$MODE" = touch ] || [ "$MODE" = fstrim ] || [ "$MODE" = idle ]; then
 	if [ "${T134_NOLOCK:-0}" != 1 ] && [ "${T134_LOCK_HELD:-0}" != 1 ]; then
 		export T134_LOCK_HELD=1
 		exec "$REPO/scripts/device-lock.sh" -w "${LOCK_WAIT:-120}" "$0" "$MODE" --cycles "$CYCLES" --hours "$HOURS" --outdir "$OUTDIR" --poll "$POLL"
@@ -443,6 +514,12 @@ case "$cmd" in
 	if [ "$(cat "$T/mode")" = reset_at_touch ] && n_at "$n"; then bump; fi
 	exit 0 ;;
 *"input swipe"*|*"input keyevent"*) exit 0 ;;
+*"fstrim -v /"*)
+	n=$(( $(cat "$T/fstrims" 2>/dev/null || echo 0) + 1 )); echo "$n" > "$T/fstrims"
+	if [ -f "$T/vacuous" ]; then echo "fstrim: /: FITRIM ioctl failed: Operation not supported" >&2; exit 32; fi
+	echo "/: 33 GiB (35406577664 bytes) trimmed"
+	if [ "$(cat "$T/mode")" = reset_at_fstrim ] && n_at "$n"; then bump; fi
+	exit 0 ;;
 *) echo "fake-ok"; exit 0 ;;
 esac
 EOS
@@ -459,7 +536,7 @@ exec "$T/fakessh" "\${1-}"
 EOS
 	chmod +x "$T/fakessh-flap"
 
-	reset_state() { rm -f "$T/state" "$T/stops" "$T/starts" "$T/probes" "$T/focus" "$T/taps" "$T/nmode"; echo boot-A > "$T/boot"; }
+	reset_state() { rm -f "$T/state" "$T/stops" "$T/starts" "$T/probes" "$T/focus" "$T/taps" "$T/nmode" "$T/fstrims" "$T/vacuous"; echo boot-A > "$T/boot"; }
 	expect() { if [ "$2" = "$3" ]; then echo "  ok:   $1 = $2"; else echo "  FAIL: $1 = $2（期望 $3）"; RC=1; fi; }
 	cell_case() { # <标号> <mode> <at 列表> <期望复位> <期望判据词>
 		local tag=$1 m=$2 at=$3 want=$4 word=$5 d="$T/out/$1"
@@ -522,6 +599,23 @@ EOS
 	touch_case two    reset_at_touch "2 10" ""          2 0 阳性
 	touch_case bite   none          0     touch_bite   0 10 阴性
 
+	echo "[selftest] fstrim：无复位 / 2、10 轮复位（阈值边界）/ 1 轮复位（阴性）/ 不支持 discard 判 VACUOUS"
+	fstrim_case() { # <标号> <mode> <at> <vacuous|""> <期望复位> <期望VACUOUS> <期望判据词>
+		local tag=$1 m=$2 at=$3 vac=$4 wres=$5 wvac=$6 word=$7 d="$T/out/$1"
+		reset_state; echo "$m" > "$T/mode"; printf '%s\n' $at > "$T/at"; [ -n "$vac" ] && : > "$T/vacuous"; mkdir -p "$d"
+		T134_SSH=$T/fakessh T134_NOLOCK=1 T134_FAST=1 T134_SETTLE=0 T134_FSTRIM_WINDOW=1 \
+			timeout -k 5 240 "$REPO/scripts/t134-reset-repro.sh" fstrim --cycles 10 --outdir "$d" \
+			>"$d/stdout.txt" 2>"$d/stderr.txt"
+		expect "fstrim/$tag 复位计数" "$(awk -F'\t' 'NR>1 && $10 ~ /^RESET/{n++} END{print n+0}' "$d/fstrim.tsv")" "$wres"
+		expect "fstrim/$tag VACUOUS 计数" "$(awk -F'\t' 'NR>1 && $10=="VACUOUS"{n++} END{print n+0}' "$d/fstrim.tsv")" "$wvac"
+		if [ -z "$vac" ]; then expect "fstrim/$tag trimmed 解析" "$(awk -F'\t' 'NR==2{print $9}' "$d/fstrim.tsv")" "35406577664"; fi
+		if grep -q "$word" "$d/stdout.txt" 2>/dev/null; then echo "  ok:   fstrim/$tag 判据「$word」"; else echo "  FAIL: fstrim/$tag 判据「$word」未出现"; RC=1; fi
+	}
+	fstrim_case none  none           0  "" 0 0 阴性
+	fstrim_case two   reset_at_fstrim "2 10" "" 2 0 阳性
+	fstrim_case one   reset_at_fstrim 1  "" 1 0 阴性
+	fstrim_case vacu  none           0  vacuous 0 10 阴性
+
 	echo "[selftest] rc=$RC（夹具目录 $T）"
 	[ "$RC" = 0 ] && rm -rf "$T"
 	return $RC
@@ -532,9 +626,10 @@ if [ "$MODE" = --selftest ]; then selftest; exit $?; fi
 case "$MODE" in
 	cell) run_cell ;;
 	touch) run_touch ;;
+	fstrim) run_fstrim ;;
 	idle) run_idle ;;
 	report)
 		[ -n "$OUTDIR" ] || die "report 需要 --outdir"
-		report_one "$OUTDIR" cell; echo; report_one "$OUTDIR" touch; echo; report_one "$OUTDIR" idle
+		report_one "$OUTDIR" cell; echo; report_one "$OUTDIR" touch; echo; report_one "$OUTDIR" fstrim; echo; report_one "$OUTDIR" idle
 		;;
 esac
