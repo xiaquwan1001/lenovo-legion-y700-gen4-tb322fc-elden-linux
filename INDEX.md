@@ -15,7 +15,12 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-14 18:5x CST（**r97：T134 三件收口**；上一条 = 同日 06:0x CST r96 五 lane））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-15 08:5x CST（**r103 接批**；上一条 = 2026-12-14 18:5x CST r97））
+> **★ 2026-12-15 08:5x CST（r103 接批复核；零外发）**：
+> ① **今晚 1 次未计划硬复位**（2026-12-15 00:10:49 CST）调查已收口 = `reports/reboot-investigation-20261215.md`（非 panic/非掉电/非用户态，ABL `PSHOLD`+`Hard Reset`+`cold boot`，与 12-13 E1–E3 同族，APSS 答不了）。
+> ② **ABL 自动落盘修复已上机复核**：设备脚本 sha `f89932a7…b1b6`；`KEEP=20` 夹具（20 旧 + 新生 8 MiB）实测删最旧 `1797000000`、保留新件 + 19 旧、计数 20（rc=0）。00:00 那次启动的新件是旧脚本（修复上机前）删掉的 ⇒ 真实留存待下次重启复核；旧 20 份现为 12-14 09:29–13:24。
+> ③ **12-15 无到期外发**；WCN7861 BT v5 已于 `2026-12-15T00:43:21Z` 实发（1 封 250，见 `patches/upstream/wcn7861-bt-v5-20261208/SENT.md`）。**已备好 12-16 两件**：ping-04（B25 2/4）信封 `out/mail-20261209/ping-day/ping-04-dwc3-v17/` + reply-luiz（B26）`out/mail-20261216/reply-luiz/`（干跑 2 收件人/12 行/纯 ASCII，`In-Reply-To` 在）；`gate.sh` D4 guard 已按 v5 实发刷新 79→80（rc=0）。
+> ④ 设备 `device-regression.sh --quick` = **8 PASS / 0 FAIL / 2 SKIP**；`check-doctor` FAIL=0（本条新增后 WARN=1 存量 `out/kernel-r100`）。
 > **★ 2026-12-14 16:2x–18:5x CST（第九十七轮 r97：T134 ⑤ + ② 两条欠账；零外发）**：
 > ① **T134 ⑤ `cell` 启停复现 = 阴性**：10 轮 **0 复位 / 0 空转**（非空性判据 = 每轮 `system_server` etimes 17–18 s→2 s、`host_pid` 换新；单轮 5–6 s），静置对照 **65 点 / 64 min / 0 复位**；执行件 `scripts/t134-reset-repro.sh`（`cell`/`idle`/`report`/`--selftest` 12 断言）= `reports/t134-reset-repro-20261214.md`。口径纠错：`droidloomctl stop` 在 root 下**假成功**、`systemctl stop/start droidloomd` **不是 cell 启停** ⇒ 真入口 = user unit（`PITFALLS #920` 补记）。
 > ② **T134 ② 欠账① `/var/crash` 无轮转 → 已自动化并上机**：`extra/…/elden-crash-rotate.sh`（保留最新 5 组 + 表观 2048 MB 上限，默认 dry-run）+ timer（每日 / 开机 5 min）；dry-run 读到 2 组真实 dump 均 keep、首次 oneshot rc=0、`failed=0` = `reports/crash-rotation-20261214.md`、坑 `PITFALLS #931`。
