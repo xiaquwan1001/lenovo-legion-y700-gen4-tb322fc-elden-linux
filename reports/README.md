@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1585
+- 报告总数：1591
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -22,12 +22,12 @@
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `d10` | 23 | `d10-monitor-r78-20261211.md` |
 | `mail` | 23 | `mail-calendar-r76-20261211.md` |
+| `android` | 22 | `android-a-slot-r110-20261215.md` |
 | `device` | 22 | `device-r86-20261212.md` |
-| `android` | 21 | `android-a-slot-r110-20261215.md` |
 | `doc` | 20 | `doc-slim-r104-20261215.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `phoc` | 20 | `phoc-touch-swipe-20261213.md` |
-| `stevia` | 18 | `stevia-ci-r107-20261215.md` |
+| `stevia` | 19 | `stevia-ci-r107-20261215.md` |
 | `bot` | 16 | `bot-review-triage-r85-20261212.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `round` | 15 | `round-91-summary-20261213.md` |
@@ -37,11 +37,12 @@
 | `m3` | 13 | `m3-dts-merged-check-r79-20261211.md` |
 | `osk` | 13 | `osk-code-logic-r73-20261210.md` |
 | `sensors` | 13 | `sensors-path-r93-20261213.md` |
+| `camss` | 11 | `camss-gjorgji-20261215.md` |
 | `comm` | 11 | `comm-lane-r67-20261209.md` |
 | `kernel` | 11 | `kernel-delta-r96-20261213.md` |
+| `review` | 11 | `review-r104-20261215.md` |
 | `send` | 11 | `send-gate-audit-20261212.md` |
 | `camera` | 10 | `camera-frame-r76-20261211.md` |
-| `camss` | 10 | `camss-human-20261215.md` |
 | `m6` | 10 | `m6-merged-check-20261212.md` |
 | `t84` | 10 | `t84-guido-r59-fork-corrupt-20261208.md` |
 | `userland` | 10 | `userland-divert-r80-20261211.md` |
@@ -53,7 +54,6 @@
 | `ux` | 9 | `ux-capture-harness-r77-20261211.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
-| `review` | 8 | `review-r104-20261215.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `t83` | 8 | `t83-a-class-device-r60-20261208.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
@@ -935,6 +935,31 @@
 - `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
 - `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
+## `android`（22）
+
+- `android-a-slot-r110-20261215.md` — 安卓 a 槽启动尝试（r110 lane A · H56-ANDROID-BOOT，2026-12-15）
+- `android-gpt-audit-r111-20261215.md` — Android 启动问题：历史时间线 + GPT 分区大小/label 对账（r111 lane A，2026-12-15）
+- `android-native-runtime-selection-20261204.md` — 选型研究：不依赖 AOSP 镜像、APK「原生进程」运行 —— 自研补充下的长期选择（2026-12-04）
+- `android-no-aosp-executable-route-20261203.md` — Research: 不编译 AOSP / 不用 AOSP 镜像 · 一条可执行路线（2026-12-03）
+- `android-compat-no-aosp-research-20261202.md` — Research: 主线 Linux（非 Android 宿主）跑 Android 应用的真实可行路径
+- `android-without-aosp-20261202.md` — Research: 不编译 AOSP，在本机（SM8750P / mainline Linux + Phosh）跑安卓软件
+- `android-compat-route-decision-20261128.md` — droidloom vs Waydroid 路线裁决材料（Y700 四代 TB322FC，主线 Linux + Phosh）
+- `android-boot-audit-20261122.md` — 安卓「系统起不来」证据链审计（2026-11-22，主机侧只读）
+- `android-a-slot-laneC-20261121.md` — 安卓 a 槽 lane C：机制重判 · 材料核实 · 设备只读取证 · 执行单 · 脚本复核（2026-11-21）
+- `android-a-slot-materials-20261121.md` — a 槽 S2/S3 材料盘点 + 设备只读取证（2026-11-21）
+- `android-a-slot-mech-rejudge-20261121.md` — 安卓 a 槽「落 recovery」机制重判（2026-11-21，只读 lane）
+- `android-a-slot-s2s3-execplan-20261121.md` — a 槽 S2/S3 一页执行单（2026-11-21，self-contained）
+- `android-a-slot-attempt-20261120.md` — Android a 槽首启实测（2026-11-20 11:35–11:50，U2 HA2EXB0E）—— S1 的实测结论
+- `android-v3-bringup-packet-20261120.md` — 安卓精简 v3 首启验证 —— 「上机执行包」（S1–S5，主机侧准备完成，设备零写操作）
+- `android-assets-20261119.md` — 安卓原厂资产 → Linux 可用包（纯主机侧）
+- `android-ksu-avb-20261119.md` — KSU(init_boot) + AVB 自洽 —— 主机侧造件与对账（TB322FC / elden / ZUXOS 1.5.10.259）
+- `android-slim-v2-20261119.md` — 安卓「干净瘦身 v2」+ 卡 ZUXOS 动画静态定因
+- `android-slim-v3-20261119.md` — 安卓「彻底精简 v3」+ 安卓/Linux 双轨共存契约（2026-11-19）
+- `android-min-avb-facts-20261118.md` — 精简安卓全量包的 AVB / 虚拟 A/B / 去预装 事实与风险（S2）
+- `android-super-format-20261118.md` — super 封装格式、工具链与精简额度（S1）
+- `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
+- `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
+
 ## `device`（22）
 
 - `device-r86-20261212.md` — lane P（r86 上机只读取证，零设备写）— 20261212
@@ -959,30 +984,6 @@
 - `device-session-20261113-vk191.md` — 设备会话 — 2026-11-13 夜：vk191 ramdisk 零写盘验证 + s2idle 复测
 - `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
 - `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
-
-## `android`（21）
-
-- `android-a-slot-r110-20261215.md` — 安卓 a 槽启动尝试（r110 lane A · H56-ANDROID-BOOT，2026-12-15）
-- `android-native-runtime-selection-20261204.md` — 选型研究：不依赖 AOSP 镜像、APK「原生进程」运行 —— 自研补充下的长期选择（2026-12-04）
-- `android-no-aosp-executable-route-20261203.md` — Research: 不编译 AOSP / 不用 AOSP 镜像 · 一条可执行路线（2026-12-03）
-- `android-compat-no-aosp-research-20261202.md` — Research: 主线 Linux（非 Android 宿主）跑 Android 应用的真实可行路径
-- `android-without-aosp-20261202.md` — Research: 不编译 AOSP，在本机（SM8750P / mainline Linux + Phosh）跑安卓软件
-- `android-compat-route-decision-20261128.md` — droidloom vs Waydroid 路线裁决材料（Y700 四代 TB322FC，主线 Linux + Phosh）
-- `android-boot-audit-20261122.md` — 安卓「系统起不来」证据链审计（2026-11-22，主机侧只读）
-- `android-a-slot-laneC-20261121.md` — 安卓 a 槽 lane C：机制重判 · 材料核实 · 设备只读取证 · 执行单 · 脚本复核（2026-11-21）
-- `android-a-slot-materials-20261121.md` — a 槽 S2/S3 材料盘点 + 设备只读取证（2026-11-21）
-- `android-a-slot-mech-rejudge-20261121.md` — 安卓 a 槽「落 recovery」机制重判（2026-11-21，只读 lane）
-- `android-a-slot-s2s3-execplan-20261121.md` — a 槽 S2/S3 一页执行单（2026-11-21，self-contained）
-- `android-a-slot-attempt-20261120.md` — Android a 槽首启实测（2026-11-20 11:35–11:50，U2 HA2EXB0E）—— S1 的实测结论
-- `android-v3-bringup-packet-20261120.md` — 安卓精简 v3 首启验证 —— 「上机执行包」（S1–S5，主机侧准备完成，设备零写操作）
-- `android-assets-20261119.md` — 安卓原厂资产 → Linux 可用包（纯主机侧）
-- `android-ksu-avb-20261119.md` — KSU(init_boot) + AVB 自洽 —— 主机侧造件与对账（TB322FC / elden / ZUXOS 1.5.10.259）
-- `android-slim-v2-20261119.md` — 安卓「干净瘦身 v2」+ 卡 ZUXOS 动画静态定因
-- `android-slim-v3-20261119.md` — 安卓「彻底精简 v3」+ 安卓/Linux 双轨共存契约（2026-11-19）
-- `android-min-avb-facts-20261118.md` — 精简安卓全量包的 AVB / 虚拟 A/B / 去预装 事实与风险（S2）
-- `android-super-format-20261118.md` — super 封装格式、工具链与精简额度（S1）
-- `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
-- `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
 
 ## `doc`（20）
 
@@ -1053,9 +1054,10 @@
 - `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
 - `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
-## `stevia`（18）
+## `stevia`（19）
 
 - `stevia-ci-r107-20261215.md` — stevia MR !350 pipeline 失败处理 — 2026-12-15（r107 lane B · STEVIA-CI）
+- `stevia-mr350-r111-20261215.md` — stevia MR !350 guido 评审处理 — 2026-12-15（r111 lane B）
 - `stevia-upstream-prep-20261215.md` — stevia 分栏（split）上游客稿 — 2026-12-15（r106 lane C）
 - `stevia-split-kbd-20261213.md` — 横屏分栏软键盘（split 几何）落地 + 上机验收 — 2026-12-13
 - `stevia-split-kbd-decisions-r96-20261213.md` — 分栏键盘「三条裁决」对照表（r96，2026-12-13）
@@ -1228,6 +1230,20 @@
 - `sensors-692-backport-test-20261126.md` — 工单 S2 — fastrpc SENSORS_PD 回移试验核（传感器 #692 根因假设检验）· 2026-11-26
 - `sensors-hexagonrpcd-20261126.md` — 工单 S：`hexagonrpcd -s` 开机即硬崩的根因分析与落地路线（2026-11-26）
 
+## `camss`（11）
+
+- `camss-gjorgji-20261215.md` — CAMSS-GJORGJI（r111 MAIL-GJORGJI lane）：Gjorgji Rosikopulos 的 streams API 回复 — 2026-12-15
+- `camss-human-20261215.md` — CAMSS-HUMAN（r107 lane A）：Vijay Kumar Tumati 对 camss v2 2/2 的疑问 — 2026-12-15
+- `camss-v25-rebase-20261117.md` — camss CSIPHY 2.4.0 delta：按 Bryan 要求重基到 on-list kaanapali v25（主机侧，2026-11-17 下午）
+- `camss-csiphy-24-delta-20261115.md` — camss CSIPHY SM8750 2.4.0 delta → 可投递补丁（本轮备料）
+- `camss-csiphy-v6-vs-240-20261113.md` — camss CSIPHY 对账：上游 kaanapali 表 vs vendor 2.4.0（B1）+ 0007 独立评估（B2）
+- `camss-v6-rebase-plan-20261113.md` — camss 路线改接 Qualcomm v6（2026-11-13）
+- `camss-delta-20261102.md` — M4 camss：我方 v2(9 发) 与上游在审系列的覆盖差集 + 裁决（2026-11-02）
+- `camss-icc-table-fix-20261031.md` — D6：camss interconnect 表不一致 —— 给 Hangxiang 的 fix 素材（2026-10-31）
+- `camss-v3-reply-draft-20261029.md` — camss 线程回信（2026-10-29，**已发送**）
+- `camss-v3-vs-upstream-v6-20261029.md` — camss v3 候选 × 上游高通 v6 逐枚对照 — 2026-10-29
+- `camss-upstream-response-20261028.md` — camss（M4）上游回信与元数据整改 — 2026-10-28
+
 ## `comm`（11）
 
 - `comm-lane-r67-20261209.md` — comm-lane r67（2026-12-09）— lane b 通信与外发：**B19 未发（频率门 rc=1，按停手条件停）** + 收信分诊 + bot-review
@@ -1256,6 +1272,20 @@
 - `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
 - `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
 
+## `review`（11）
+
+- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
+- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
+- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
+- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
+- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
+- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
+- `review-r111-android-20261215.md` — Review — r111 lane A · ANDROID-GPT-AUDIT（独立复核，2026-12-15）
+- `review-r111-mail-20261215.md` — 独立复核 — r111 lane MAIL-GJORGJI（来信 USTC seq 14094）
+- `review-r111-stevia-20261215.md` — 独立复核 — r111 lane B · STEVIA-MR350-REPLY（2026-12-15 19:0x +08:00）
+- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
+- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
+
 ## `send`（11）
 
 - `send-gate-audit-20261212.md` — aw88461 v2 发送门审计（只读复核）
@@ -1282,19 +1312,6 @@
 - `camera-linux-vk127-20261018.md` — Linux 侧相机在 7.3 vk127 上出流成功 + 冷起无桌面（greetd 崩）修复（2026-10-18）
 - `camera-ae-helper-20261017.md` — 相机 AE 上游正解落地：libcamera sensor helper（s5kjns / gc08a8）
 - `camera-vk127-20261017.md` — 相机在 vk127（M1-7.3 重放线）上跑通 + 容器侧 camera provider 缺口
-
-## `camss`（10）
-
-- `camss-human-20261215.md` — CAMSS-HUMAN（r107 lane A）：Vijay Kumar Tumati 对 camss v2 2/2 的疑问 — 2026-12-15
-- `camss-v25-rebase-20261117.md` — camss CSIPHY 2.4.0 delta：按 Bryan 要求重基到 on-list kaanapali v25（主机侧，2026-11-17 下午）
-- `camss-csiphy-24-delta-20261115.md` — camss CSIPHY SM8750 2.4.0 delta → 可投递补丁（本轮备料）
-- `camss-csiphy-v6-vs-240-20261113.md` — camss CSIPHY 对账：上游 kaanapali 表 vs vendor 2.4.0（B1）+ 0007 独立评估（B2）
-- `camss-v6-rebase-plan-20261113.md` — camss 路线改接 Qualcomm v6（2026-11-13）
-- `camss-delta-20261102.md` — M4 camss：我方 v2(9 发) 与上游在审系列的覆盖差集 + 裁决（2026-11-02）
-- `camss-icc-table-fix-20261031.md` — D6：camss interconnect 表不一致 —— 给 Hangxiang 的 fix 素材（2026-10-31）
-- `camss-v3-reply-draft-20261029.md` — camss 线程回信（2026-10-29，**已发送**）
-- `camss-v3-vs-upstream-v6-20261029.md` — camss v3 候选 × 上游高通 v6 逐枚对照 — 2026-10-29
-- `camss-upstream-response-20261028.md` — camss（M4）上游回信与元数据整改 — 2026-10-28
 
 ## `m6`（10）
 
@@ -1430,17 +1447,6 @@
 - `m4-csiphy-vendor-provenance-20261027.md` — M4 取证：从厂商 `camera.ko` 里取出 CSIPHY 2.4.0 的寄存器图（R1/R2）
 - `m4-skewcal-ab-20261027.md` — M4 R1 · SKEW_CAL A/B（设备侧热换模块，csiphy 3ph sm8750 lane 表）
 - `m4-camss-project-20261013.md` — M4 立项 — camss（B8）拆解方案 + 板级 DTS/binding 面包（2026-10-13）
-
-## `review`（8）
-
-- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
-- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
-- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
-- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
-- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
-- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
-- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
-- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
 
 ## `script`（8）
 

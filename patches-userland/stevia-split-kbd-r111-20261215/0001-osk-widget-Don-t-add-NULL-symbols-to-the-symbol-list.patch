@@ -1,0 +1,85 @@
+From 887cee21be9ec33cbe678be1c20aa2bf92f9da14 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Tue, 15 Dec 2026 17:45:23 +0800
+Subject: [PATCH] osk-widget: Don't add NULL symbols to the symbol list
+
+Keys without a symbol (like icon-only keys) used to add a NULL entry to the
+widget's symbol list. Since the list is NULL terminated this cut off all
+symbols after such a key. Skip keys without a symbol instead.
+
+Assisted-by: pi coding agent (LLM)
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ src/pos-osk-widget.c    |  3 ++-
+ tests/test-osk-widget.c | 34 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 36 insertions(+), 1 deletion(-)
+
+diff --git a/src/pos-osk-widget.c b/src/pos-osk-widget.c
+index 563d1d6..656585b 100644
+--- a/src/pos-osk-widget.c
++++ b/src/pos-osk-widget.c
+@@ -595,7 +595,8 @@ parse_row (PosOskWidget     *self,
+     }
+ 
+     row->width += pos_osk_key_get_width (key);
+-    g_ptr_array_add (self->symbols, (gpointer)pos_osk_key_get_symbol (key));
++    if (pos_osk_key_get_symbol (key))
++      g_ptr_array_add (self->symbols, (gpointer)pos_osk_key_get_symbol (key));
+     g_ptr_array_add (row->keys, g_steal_pointer (&key));
+   }
+ 
+diff --git a/tests/test-osk-widget.c b/tests/test-osk-widget.c
+index a585985..d7e9844 100644
+--- a/tests/test-osk-widget.c
++++ b/tests/test-osk-widget.c
+@@ -148,6 +148,39 @@ test_switch_layer (void)
+ }
+ 
+ 
++static void
++test_symbols_without_symbol (void)
++{
++  g_autoptr (JsonParser) parser = json_parser_new ();
++  g_autoptr (GError) err = NULL;
++  g_autoptr (PosOskWidget) osk_widget = NULL;
++  JsonArray *row_array;
++  PosOskWidgetRow row = { 0 };
++  const char * const *symbols;
++
++  pos_init ();
++
++  g_assert_true (json_parser_load_from_data (parser, "[[\"a\"], {\"label\": \"b\"}, [\"c\"]]", -1,
++                                             &err));
++  g_assert_no_error (err);
++  row_array = json_node_get_array (json_parser_get_root (parser));
++
++  osk_widget = g_object_ref_sink (pos_osk_widget_new (PHOSH_OSK_FEATURE_DEFAULT));
++  parse_row (osk_widget, &row, row_array, POS_OSK_WIDGET_LAYER_NORMAL, 0, 4);
++
++  /* get_symbols() returns a NULL terminated array (parse_layout() appends the terminator) */
++  g_ptr_array_add (osk_widget->symbols, NULL);
++
++  /* Keys without a symbol (e.g. icon only keys) must not terminate the symbol list early */
++  symbols = pos_osk_widget_get_symbols (osk_widget);
++  g_assert_cmpstr (symbols[0], ==, "a");
++  g_assert_cmpstr (symbols[1], ==, "c");
++  g_assert_null (symbols[2]);
++
++  g_ptr_array_free (row.keys, TRUE);
++}
++
++
+ int
+ main (int argc, char *argv[])
+ {
+@@ -158,6 +191,7 @@ main (int argc, char *argv[])
+   pos_init ();
+ 
+   g_test_add_func ("/pos/osk-widget/switch_layer", test_switch_layer);
++  g_test_add_func ("/pos/osk-widget/symbols_without_symbol", test_symbols_without_symbol);
+ 
+   ret = g_test_run ();
+ 
+-- 
+2.53.0
+

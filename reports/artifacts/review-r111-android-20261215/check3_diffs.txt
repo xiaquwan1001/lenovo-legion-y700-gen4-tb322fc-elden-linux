@@ -1,0 +1,93 @@
+# Independent reviewer diff logs (parser: review_gpt.py, written from scratch; NOT worker code)
+# cwd: /home/xuqianhui/y700-elden
+
+### my-parser diff stock vs current LUN4
+~ abl_a: type bd6928a1 -> 77036cd4 | attrs 0x107f000000000000(b6=0x7f) -> 0x100b000000000000(b6=0x0b)
+~ abl_b: type 77036cd4 -> bd6928a1 | attrs 0x10fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ aop_a: type d69e90a5 -> 77036cd4 | attrs 0x107f000000000000(b6=0x7f) -> 0x100b000000000000(b6=0x0b)
+~ aop_b: type 77036cd4 -> d69e90a5 | attrs 0x00fb000000000000(b6=0xfb) -> 0x007f000000000000(b6=0x7f)
+~ aop_config_a: attrs 0x107f000000000000(b6=0x7f) -> 0x1078000000000000(b6=0x78)
+~ aop_config_b: attrs 0x00fb000000000000(b6=0xfb) -> 0x007f000000000000(b6=0x7f)
+~ bluetooth_a: attrs 0x107f000000000000(b6=0x7f) -> 0x1078000000000000(b6=0x78)
+~ bluetooth_b: attrs 0x10fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ boot_a: type 20117f86 -> 77036cd4 | attrs 0x0077000000000000(b6=0x77) -> 0x0020000000000000(b6=0x20)
+~ boot_b: type 77036cd4 -> 20117f86 | attrs 0x00f3000000000000(b6=0xf3) -> 0x007f000000000000(b6=0x7f)
+~ cpucp_a: attrs 0x107f000000000000(b6=0x7f) -> 0x1078000000000000(b6=0x78)
+~ cpucp_b: attrs 0x10fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ cpucp_dtb_a: attrs 0x107f000000000000(b6=0x7f) -> 0x1078000000000000(b6=0x78)
+~ cpucp_dtb_b: attrs 0x10fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ devcfg_a: type f65d4b16 -> 77036cd4 | attrs 0x007f000000000000(b6=0x7f) -> 0x000b000000000000(b6=0x0b)
+~ devcfg_b: type 77036cd4 -> f65d4b16 | attrs 0x00fb000000000000(b6=0xfb) -> 0x007f000000000000(b6=0x7f)
+~ dsp_a: attrs 0x107f000000000000(b6=0x7f) -> 0x1078000000000000(b6=0x78)
+~ dsp_b: attrs 0x10fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ dtbo_a: type 24d0d418 -> 77036cd4 | attrs 0x007f000000000000(b6=0x7f) -> 0x000b000000000000(b6=0x0b)
+~ dtbo_b: type 77036cd4 -> 24d0d418 | attrs 0x00fb000000000000(b6=0xfb) -> 0x007f000000000000(b6=0x7f)
+~ featenabler_a: attrs 0x007f000000000000(b6=0x7f) -> 0x0078000000000000(b6=0x78)
+~ featenabler_b: attrs 0x00fb000000000000(b6=0xfb) -> 0x007f000000000000(b6=0x7f)
+~ hyp_a: type e1a6a689 -> 77036cd4 | attrs 0x007f000000000000(b6=0x7f) -> 0x000b000000000000(b6=0x0b)
+~ hyp_b: type 77036cd4 -> e1a6a689 | attrs 0x00fb000000000000(b6=0xfb) -> 0x007f000000000000(b6=0x7f)
+~ imagefv_a: attrs 0x007f000000000001(b6=0x7f) -> 0x0078000000000001(b6=0x78)
+~ imagefv_b: attrs 0x00fb000000000001(b6=0xfb) -> 0x007f000000000001(b6=0x7f)
+~ init_boot_a: attrs 0x007f000000000000(b6=0x7f) -> 0x0078000000000000(b6=0x78)
+~ init_boot_b: attrs 0x00fb000000000000(b6=0xfb) -> 0x007f000000000000(b6=0x7f)
+~ keymaster_a: type a11d2a7c -> 77036cd4 | attrs 0x107f000000000000(b6=0x7f) -> 0x100b000000000000(b6=0x0b)
+~ keymaster_b: type 77036cd4 -> a11d2a7c | attrs 0x10fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ modem_a: type ebd0a0a2 -> 77036cd4 | attrs 0x107f000000000000(b6=0x7f) -> 0x100b000000000000(b6=0x0b)
+~ modem_b: type 77036cd4 -> ebd0a0a2 | attrs 0x10fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ pdp_a: attrs 0x107f000000000000(b6=0x7f) -> 0x1078000000000000(b6=0x78)
+~ pdp_b: attrs 0x10fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ pdp_cdb_a: attrs 0x107f000000000000(b6=0x7f) -> 0x1078000000000000(b6=0x78)
+~ pdp_cdb_b: attrs 0x10fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ pvmfw_a: attrs 0x107f000000000000(b6=0x7f) -> 0x1078000000000000(b6=0x78)
+~ pvmfw_b: attrs 0x10fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ qupfw_a: type 21d1219f -> 77036cd4 | attrs 0x007f000000000000(b6=0x7f) -> 0x000b000000000000(b6=0x0b)
+~ qupfw_b: type 77036cd4 -> 21d1219f | attrs 0x00fb000000000000(b6=0xfb) -> 0x007f000000000000(b6=0x7f)
+~ qweslicstore_a: attrs 0x107f000000000000(b6=0x7f) -> 0x1078000000000000(b6=0x78)
+~ qweslicstore_b: attrs 0x10fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ recovery_a: attrs 0x007f000000000000(b6=0x7f) -> 0x0078000000000000(b6=0x78)
+~ recovery_b: attrs 0x00fb000000000000(b6=0xfb) -> 0x007f000000000000(b6=0x7f)
+~ shrm_a: attrs 0x107f000000000000(b6=0x7f) -> 0x1078000000000000(b6=0x78)
+~ shrm_b: attrs 0x10fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ soccp_dcd_a: attrs 0x107f000000000000(b6=0x7f) -> 0x1078000000000000(b6=0x78)
+~ soccp_dcd_b: attrs 0x10fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ soccp_debug_a: attrs 0x107f000000000000(b6=0x7f) -> 0x1078000000000000(b6=0x78)
+~ soccp_debug_b: attrs 0x10fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ spuservice_a: attrs 0x107f000000000000(b6=0x7f) -> 0x1078000000000000(b6=0x78)
+~ spuservice_b: attrs 0x10fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ tz_a: type a053aa7f -> 77036cd4 | attrs 0x107f000000000000(b6=0x7f) -> 0x100b000000000000(b6=0x0b)
+~ tz_b: type 77036cd4 -> a053aa7f | attrs 0x10fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ uefi_a: attrs 0x107f000000000000(b6=0x7f) -> 0x1078000000000000(b6=0x78)
+~ uefi_b: attrs 0x10fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ uefisecapp_a: attrs 0x007f000000000000(b6=0x7f) -> 0x0078000000000000(b6=0x78)
+~ uefisecapp_b: attrs 0x00fb000000000000(b6=0xfb) -> 0x007f000000000000(b6=0x7f)
+~ vbmeta_a: type 4b7a15d6 -> 77036cd4 | attrs 0x107f000000000000(b6=0x7f) -> 0x100b000000000000(b6=0x0b)
+~ vbmeta_b: type 77036cd4 -> 4b7a15d6 | attrs 0x10fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ vendor_boot_a: attrs 0x007f000000000000(b6=0x7f) -> 0x0078000000000000(b6=0x78)
+~ vendor_boot_b: attrs 0x00fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+~ xbl_ramdump_a: attrs 0x007f000000000000(b6=0x7f) -> 0x0078000000000000(b6=0x78)
+~ xbl_ramdump_b: attrs 0x00fb000000000000(b6=0xfb) -> 0x107f000000000000(b6=0x7f)
+# total differing entries: 64
+# (type GUID diffs = 22 entries = 11 pure _a/_b exchange pairs:
+#  abl, aop, boot, devcfg, dtbo, hyp, keymaster, modem, qupfw, tz, vbmeta)
+
+### same-file diff (anti-false-green)
+# total differing entries: 0
+
+### LUN0 11-18 success vs stock-512G
+# total differing entries: 0
+
+### LUN4 11-18 success vs stock
+~ boot_b: attrs 0x00f3000000000000(b6=0xf3) -> 0x00f2000000000000(b6=0xf2)
+# total differing entries: 1
+
+### LUN0 11-18 success vs 11-18-20:09 post-surgery readback
++onlyB linux17 73277435..123871226 type=0fc63daf
+~ userdata: geom 5972392..123871226 -> 5972392..73277434
+~ vbmeta_system_a: type 1344859d -> fe3ab853 | attrs 0x1004000000000000(b6=0x04) -> 0x1000000000000000(b6=0x00)
+~ vbmeta_system_b: type fe3ab853 -> 1344859d | attrs 0x1000000000000000(b6=0x00) -> 0x1004000000000000(b6=0x04)
+# total differing entries: 4
+
+### worker gptcmp.py recheck (independent call)
+same-file: 0 diff lines
+stock-vs-current LUN4: 64 diff lines (matches my parser 64)
+diffall.py rerun == reports/artifacts/android-gpt-audit-r111-20261215/gpt-diff-matrix.txt (byte-identical)

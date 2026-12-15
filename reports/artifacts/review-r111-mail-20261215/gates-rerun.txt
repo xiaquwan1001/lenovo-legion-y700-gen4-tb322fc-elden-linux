@@ -1,0 +1,53 @@
+# reviewer r111 MAIL-GJORGJI — gates 独立重跑（2026-12-15 ~09:55Z）
+# 全部命令在 cwd=/home/xuqianhui/y700-elden 执行；未改 worker 任何文件。
+
+## 1. 文风门（真件）
+$ python3 scripts/msg-style-check.py --reply out/mail-r111-gjorgji-20261215/reply-gjorgji.txt
+== out/mail-r111-gjorgji-20261215/reply-gjorgji.txt
+   自有正文 12 行 / 引用 6 行
+   OK
+VERDICT: GREEN
+rc=0
+
+## 2. 回信审计门（真件，--thread = 来信 eml）
+$ python3 scripts/mail-style-audit.py --thread out/mail-r111-gjorgji-20261215/incoming-14094.eml out/mail-r111-gjorgji-20261215/reply-gjorgji.txt
+== out/mail-r111-gjorgji-20261215/reply-gjorgji.txt
+   自有正文 12 行 / 锚点 强14 弱0 / 附和辞 0 / 感谢 0 / 过程表态 0
+   OK
+VERDICT: GREEN
+rc=0
+
+## 3. 负对照（反假绿）：本 reviewer 写的坏样本（同目录 bad-reply-sample.txt / bad-reply-red-sample.txt）
+$ python3 scripts/msg-style-check.py --reply reports/artifacts/review-r111-mail-20261215/bad-reply-sample.txt
+== reports/artifacts/review-r111-mail-20261215/bad-reply-sample.txt
+   自有正文 12 行 / 引用 2 行
+   WARN: R9 meta/客套套话 2 处（人类回复 4.6%）：Sorry for the late reply, please let me know
+   WARN: R10 顶部回复（全文在引用之前；人类回复仅 1.7% 这样写，应逐段交错引用）
+VERDICT: WARN
+rc=2      # 非 0 ⇒ 遇坏不绿
+
+$ python3 scripts/mail-style-audit.py --thread out/mail-r111-gjorgji-20261215/incoming-14094.eml reports/artifacts/review-r111-mail-20261215/bad-reply-sample.txt
+== reports/artifacts/review-r111-mail-20261215/bad-reply-sample.txt
+   自有正文 12 行 / 锚点 强0 弱0 / 附和辞 0 / 感谢 4 / 过程表态 0
+   RED M3: 感谢/客套 4 处（Thanks, Sorry, Thanks, much appreciated）——一封里说一次足够
+VERDICT: RED (M3)
+rc=1
+
+$ python3 scripts/msg-style-check.py --reply reports/artifacts/review-r111-mail-20261215/bad-reply-red-sample.txt
+== .../bad-reply-red-sample.txt
+   自有正文 3 行 / 引用 1 行
+   WARN: R10 顶部回复（...）
+VERDICT: WARN
+rc=2
+# 注：--reply 模式只出 GREEN/WARN（rc 0/2），判红规则只在 patch/commit-msg 模式；这是脚本设计，非缺陷。
+
+## 4. 两脚本 selftest
+$ python3 scripts/msg-style-check.py --selftest   ⇒ selftest: PASS
+$ python3 scripts/mail-style-audit.py --selftest  ⇒ 变异对照 M3/M4/M5/M7 全 [ok]；selftest: PASS
+
+## 5. 频率闸现态（只读 --check，记录之后再查）
+$ python3 scripts/send/rate.py --check --date 2026-12-15 --to "<reply 面 4 地址>" --cc "<reply 面 4 地址>" --series reply-gjorgji-camss-20261215
+  REPLY 类别=答复（不占人域/列表/系列族额度）：同一地址今日已 3 封，上限 3
+❌ 拒发：按地址计今日答复额度已满（已 3 封，上限 3）
+  oss.qualcomm.com  clear（键视角）   rc=1
+# 判读：gates.txt 记账时是 2/3（发前），本次查是 3/3 ⇒ 台账新增的 1 行确实被 rate.py 计入，算术自洽。

@@ -1,0 +1,64 @@
+# reviewer r111 MAIL-GJORGJI — 技术判词证据独立抽查（2026-12-15 ~09:57Z）
+# 全部只读；pristine 树 = ~/elden-cache/trees/active/{send-preflight-apply-v7.4-base,send-preflight-apply-24a19b953e2a3,send-preflight-apply-v7.3.6}
+
+## 1. 代码点（v7.4-rc6 树，Makefile EXTRAVERSION=-rc6，HEAD a2a317968ecf）
+$ grep -n 'v4l2_subdev_enable_streams_api' drivers/media/v4l2-core/v4l2-subdev.c
+56: * 'v4l2_subdev_enable_streams_api' to 1 below.
+59:static bool v4l2_subdev_enable_streams_api;
+717:	if (!v4l2_subdev_enable_streams_api)
+1073:		if (!v4l2_subdev_enable_streams_api)
+1097:		if (!v4l2_subdev_enable_streams_api)
+1190:		if (!v4l2_subdev_enable_streams_api)
+$ grep -n 'streams_subdev = false' .../v4l2-subdev.c ⇒ 718
+⇒ 报告 §2「:59 static bool false；:717 剥 STREAMS cap；:1073/:1097 G/S_ROUTING -ENOIOCTLCMD；:1190 S_CLIENT_CAP」逐条属实。
+
+$ grep -n -E 'parent_dev_ops->get|pm_runtime_resume_and_get|pm_runtime_put' .../camss/camss-csid.c
+693:		ret = csid->res->parent_dev_ops->get(camss, csid->id);
+697:		ret = pm_runtime_resume_and_get(dev);
+698:		if (ret < 0)
+699:			return ret;                 <-- 漏 parent_dev_ops->put()
+704/712/720/734/744: pm_runtime_put_sync(dev)
+⇒ 泄漏属实：:697 调用失败后 :699 直接 return 不 put 父设备。报告 §2 写「:697 pm_runtime_resume_and_get() 失败 return ret 不 put」= 指向调用点（精确的 698-699 在 thread-evidence 里已写）；措辞略松，非事实错。
+
+## 2. blob / pre-image 对账
+$ git -C <v7.4-rc6> hash-object .../camss-video.c .../camss-csid.c
+0852eb6f13154cfae7147ce39d22de64d14a5cba   (camss-video.c)
+51f20907ffde6ad2a40b787fdee6d6525e7603a2   (camss-csid.c)
+$ git -C <v7.3-rc7(24a19b953e2a3)> hash-object ...  ⇒ 0852eb6f1315... / 48459b46a981...
+$ git -C <v7.3.6> hash-object ...                  ⇒ 0852eb6f1315... / 48459b46a981...
+$ head patches/upstream/camss-20261209/*.patch:
+  v3-0001: index 48459b4..592c1df  (camss-csid.c)
+  v3-0002: index 0852eb6..4da5195  (camss-video.c)
+$ grep '^index' out/.../lore-gjorgji-series/gjorgji-v2-09-camss-video.raw
+  index 0852eb6f1315..7f7212996c4a
+  hunks: @@ -249,26 ... video_prepare_streaming / @@ -283,6 ... video_start_streaming / @@ -320,13 ... video_stop_streaming
+  v3-0002 hunks: video_prepare_streaming / video_start_streaming / flush_buffers
+⇒ pre-image 同一 blob（0852eb6f1315），且都改 video_start_streaming/video_stop_streaming ⇒ 报告「直接冲突」属实。
+
+$ git -C <v7.4-rc6> apply --check <v3-0001> ⇒ OK；<v3-0002> ⇒ OK
+$ git -C <v7.3-rc7> apply --check <v3-0001> ⇒ OK；<v3-0002> ⇒ OK
+⇒ 报告/thread-evidence「v3-0001 在 v7.3-rc7 与 v7.4-rc6 均 apply --check OK」属实。
+
+## 3. Gjorgji 系列原件抽查（out/.../lore-gjorgji-series/）
+- lore-20261125-series-cover.raw:114  Subject: [PATCH RESEND v2 00/12] ... ; Date: Wed, 25 Nov 2026 20:23:14 +0200
+  ⇒ 来信链接确是 RESEND v2，不是 v3。
+- 06 raw: enabled_sink_streams / propagate_mask = sink_streams & ~csid->enabled_sink_streams (345) /
+  csid_sink_streams_in_use() (376) / csid_pad_disable_streams() (415,430) / configure_stream(..., NULL, 0) (433)
+  ⇒ 回信「RDI0 在流时 RDI1 不向上传播；停一条只在无其它 source pad 用该 sink stream 时到 CSIPHY」属实。
+- 04 raw: csiphy_pad_enable_streams 首次才 csiphy_streams_set_stream(sd,1) (240-241)、sensor 失败时回滚 (255-256)；
+  disable 只在 enabled_streams==0 才 teardown (299-300) ⇒ 回信「04/12 undo on next-hop failure」属实。
+- 08 raw: vfe_pad_enable_streams 远端失败 vfe_disable(line) (213-216) ⇒ 回信「08/12 undo」属实。
+- 09 raw: legacy fallback 仍在；video_start_streaming_legacy 失败直接 return ret（不反解已开 subdev）；
+  video_stop_streaming_legacy 首个失败 return ret (303-305) ⇒ 报告 §3「v2 的 legacy fallback 未修 unwind」属实。
+- 20261126-hitesh-test-testby.raw:169-201 ⇒ SC7280/RB3/MAX9296A、12 枚 git apply、Tested-by、
+  明写「One stream per output, so nothing here covers two VCs sharing an output」⇒ 报告 §1 引述属实。
+
+## 4. 他的 v3 是否已投（现任复核）
+$ mailctl.py lore-search "f:gjorgji.rosikopulos@oss.qualcomm.com s:streams" --list linux-media
+  最新 = 12-15 本信；其后 12-03「Re: [PATCH RESEND v2 03/12]」、11-25 RESEND v2 12 枚、更早 v2/v5/v6 …
+  ⇒ 无该 12 枚系列的 v3。
+$ mailctl.py lore-search "f:gjorgji.rosikopulos@oss.qualcomm.com d:20261201-" --list linux-media
+  只回 1 条（12-15 本信）——与 worker 的 lore-query 结果一致；但**去掉 d: 过滤后** Gjorgji 12-01..12-11
+  有多条帖子（camss vfe-340/vfe-680/vfe-gen3、cam-icc 等），见
+  $ mailctl.py lore-search "f:gjorgji.rosikopulos@oss.qualcomm.com" --list linux-media
+  ⇒ 报告的「自 12-01 起只有本封来信」是 d: 过滤器的假象（见 review P2-1）；「无 v3」结论本身成立。

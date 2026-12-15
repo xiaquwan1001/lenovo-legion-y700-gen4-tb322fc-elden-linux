@@ -1,0 +1,23 @@
+To: someone@example.com
+Subject: Re: something
+
+Thanks a lot for your valuable feedback and for taking the time to review
+this.  This is a great point and I really appreciate it.  Sorry for the
+late reply.
+
+I have made the changes you asked for and I think the result is much
+better now.  Here are some more details about what I changed:
+first I updated the first thing and the second thing, then I also
+updated the third thing and the fourth thing, and finally I updated
+the fifth thing and the sixth thing.  I hope this makes sense and
+please let me know if you have any questions or concerns at all.
+
+Overall I believe this is the right approach and I look forward to
+your further comments and suggestions on this series.  Thanks again
+for your help and support, it is very much appreciated.
+
+Best regards,
+Someone
+
+> quoted text
+> quoted text

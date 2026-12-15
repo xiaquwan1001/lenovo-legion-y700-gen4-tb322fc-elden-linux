@@ -1,0 +1,679 @@
+From 0690e08005f0308514bd6e5d8fe35e043da9ce7d Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Tue, 15 Dec 2026 18:26:34 +0800
+Subject: [PATCH] osk-widget: Make PosOskWidget derivable
+
+Move the layout parsing, key allocation, key lookup and key scale logic
+behind virtual methods and expose the helpers subclasses need in
+pos-osk-widget-priv.h. The instance struct moves to the private header
+so subclasses can build on it.
+
+No functional change.
+
+Assisted-by: pi coding agent (LLM)
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ src/pos-osk-widget-priv.h | 150 +++++++++++++++++++++++++
+ src/pos-osk-widget.c      | 227 ++++++++++++++------------------------
+ src/pos-osk-widget.h      |  47 +++++++-
+ tests/test-osk-widget.c   |   2 +-
+ 4 files changed, 282 insertions(+), 144 deletions(-)
+ create mode 100644 src/pos-osk-widget-priv.h
+
+diff --git a/src/pos-osk-widget-priv.h b/src/pos-osk-widget-priv.h
+new file mode 100644
+index 0000000..0e64322
+--- /dev/null
++++ b/src/pos-osk-widget-priv.h
+@@ -0,0 +1,150 @@
++/*
++ * Copyright (C) 2022-2024 The Phosh Developers
++ *               2025 Phosh.mobi e.V.
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#pragma once
++
++#include "pos-indicator-popup.h"
++#include "pos-osk-key.h"
++#include "pos-osk-widget.h"
++
++#include <json-glib/json-glib.h>
++
++G_BEGIN_DECLS
++
++#define LAYOUT_MAX_ROWS 5
++
++typedef enum {
++  CURSOR_DRAG_STARTING,
++  CURSOR_DRAG_HORIZ,
++  CURSOR_DRAG_VERT,
++} cursor_drag_t;
++
++/**
++ * PosOskWidgetRow:
++ * @width: number in key units
++ * @offset_x: offset from the right in key units
++ *
++ * A key row on a #PosOskWidgetKeyboardLayer of the #PosOskWidget.
++ */
++typedef struct {
++  GPtrArray *keys;
++  double     width;
++  double     offset_x;
++} PosOskWidgetRow;
++
++/**
++ * PosOskWidgetKeyboardLayer:
++ * @width: The maximum width in key units
++ * @offset_x: Offset of this layer from the left side in pixels
++ * @key_width: Key width in pixels of a 1 unit wide key
++ * @key_height: key height in pixels of a 1 unit high key
++ *
++ * Describes the character layout of one layer of keys.
++ */
++typedef struct {
++  PosOskWidgetRow rows[LAYOUT_MAX_ROWS];
++  double          width;
++
++  int offset_x;
++  double          key_width;
++  double          key_height;
++  guint n_rows;
++} PosOskWidgetKeyboardLayer;
++
++/**
++ * PosOskWidgetLayout:
++ * @name: The display name of the layout
++ * @locale: The layout's `locale` field as parsed from the data
++ *
++ * Information about a keyboard layout as parsed from the layout file.
++ */
++typedef struct {
++  char  *name;
++  char  *locale;
++  PosOskWidgetKeyboardLayer layers[POS_OSK_WIDGET_LAST_LAYER + 1];
++  guint  n_layers;
++  guint  n_cols;
++  guint  n_rows;
++  double width;
++} PosOskWidgetLayout;
++
++/**
++ * PosOskWidget:
++ * @name: The name of the layout, e.g. `de`, `us`, `de+ch`
++ * @display_name: The display name of the layout
++ * @language: The language of the layout e.g. `de`, `en`
++ * @region: The region the layout is for
++ *
++ * Renders the keyboard and reacts to keypresses by signal emissions.
++ */
++struct _PosOskWidget {
++  GtkDrawingArea     parent;
++
++  PhoshOskFeatures   features;
++  int width, height;
++  PosOskWidgetLayout layout;
++  guint key_height;
++
++  GtkStyleContext   *key_context;
++  PosOskWidgetLayer  layer;
++  PosOskWidgetMode   mode;
++  /* Contains pointers to key symbols (keys have ownership) */
++  GPtrArray         *symbols;
++  gboolean             caps_lock;
++
++  char                *name;
++  char                *display_name;
++  char                *lang;
++  char                *region;
++  char                *layout_id;
++
++  PosOskKey           *current;
++  PosOskKey           *space;
++  GtkGestureLongPress *long_press;
++  GdkEventSequence    *sequence;
++  GtkWidget           *char_popup;
++  guint                repeat_id;
++
++  PosIndicatorPopup   *indicator_popup;
++
++  /* Cursor movement */
++  GtkGesture          *cursor_drag;
++  double               last_x, last_y;
++  GArray              *event_history;
++  cursor_drag_t        drag_type;
++
++  /* Key scaling */
++  GtkCssProvider      *css_provider;
++  int key_scale;
++};
++
++PosOskWidgetKeyboardLayer *pos_osk_widget_get_keyboard_layer (PosOskWidget     *self,
++                                                              PosOskWidgetLayer layer);
++PosOskWidgetKeyboardLayer *pos_osk_widget_get_current_layer (PosOskWidget *self);
++PosOskWidgetRow *          pos_osk_widget_get_layer_row (PosOskWidget *self,
++                                                         PosOskWidgetLayer layer, guint row);
++PosOskWidgetRow *          pos_osk_widget_get_row (PosOskWidget *self, guint row);
++guint                      pos_osk_widget_row_get_num_keys (PosOskWidgetRow *row);
++PosOskKey *                pos_osk_widget_row_get_key (PosOskWidgetRow *row, guint n);
++void                       pos_osk_widget_row_add_key (PosOskWidget *self, PosOskWidgetRow *row,
++                                                       PosOskKey *key);
++
++PosOskKey *                pos_osk_widget_get_key (PosOskWidget *self,
++                                                   const char   *symbol,
++                                                   GStrv         symbols,
++                                                   const char   *label,
++                                                   const char   *style,
++                                                   guint         num_keys);
++GStrv                      pos_osk_widget_parse_symbols (JsonArray *array);
++void                       pos_osk_widget_parse_row (PosOskWidget     *self,
++                                                     gpointer          row,
++                                                     gpointer          arow,
++                                                     PosOskWidgetLayer layer,
++                                                     guint             rownum,
++                                                     guint             max_rows);
++
++G_END_DECLS
+diff --git a/src/pos-osk-widget.c b/src/pos-osk-widget.c
+index 656585b..153e736 100644
+--- a/src/pos-osk-widget.c
++++ b/src/pos-osk-widget.c
+@@ -19,6 +19,7 @@
+ #include "pos-indicator-popup.h"
+ #include "pos-osk-key.h"
+ #include "pos-osk-widget.h"
++#include "pos-osk-widget-priv.h"
+ 
+ #include "gmobile.h"
+ 
+@@ -31,7 +32,6 @@
+ 
+ /* Default us layout */
+ #define LAYOUT_COLS 10
+-#define LAYOUT_MAX_ROWS 5
+ 
+ #define MINIMUM_WIDTH 360
+ 
+@@ -59,115 +59,11 @@ enum {
+ };
+ static GParamSpec *props[PROP_LAST_PROP];
+ 
+-typedef enum {
+-  CURSOR_DRAG_STARTING,
+-  CURSOR_DRAG_HORIZ,
+-  CURSOR_DRAG_VERT,
+-} cursor_drag_t;
+-
+-/**
+- * PosOskWidgetRow:
+- * @width: number in key units
+- * @offset_x: offset from the right in key units
+- *
+- * A key row on a #PosOskWidgetKeyboardLayer of the #PosOskWidget.
+- * Renders the keys and reacts to touch and pointer events. Much
+- * of the logic can go if we use GtkWidgets for the keys itself.
+- */
+-typedef struct {
+-  GPtrArray *keys;
+-  double     width;
+-  double     offset_x;
+-} PosOskWidgetRow;
+-
+-/**
+- * PosOskWidgetKeyboardLayer:
+- * @width: The maximum width in key units
+- * @offset_x: Offset of this layer from the left side in pixels
+- * @key_width: Key width in pixels of a 1 unit wide key
+- * @key_height: key height in pixels of a 1 unit high key
+- *
+- * Describes the character layout of one layer of keys.
+- */
+-typedef struct {
+-  PosOskWidgetRow rows[LAYOUT_MAX_ROWS];
+-  double          width;
+-
+-  int             offset_x;
+-  double          key_width;
+-  double          key_height;
+-  guint           n_rows;
+-} PosOskWidgetKeyboardLayer;
+-
+-/**
+- * PosOskWidgetLayout:
+- * @name: The display name of the layout, e.g. `English Great Britain`, `English Great (US)`
+- * @locale: The layout's `locale` field as parsed from the data, e.g. `en-GB`, `en`
+- *  For internal use only.
+- *
+- * Information about a keyboard layout as parsed from the layout
+- * file. The keys are grouped in different layers that are displayed
+- * depending on modifier state.
+- */
+-typedef struct {
+-  char                     *name;
+-  char                     *locale;
+-  PosOskWidgetKeyboardLayer layers[POS_OSK_WIDGET_LAST_LAYER + 1];
+-  guint                     n_layers;
+-  guint                     n_cols;
+-  guint                     n_rows;
+-  double                    width;
+-} PosOskWidgetLayout;
+-
+ /**
+  * PosOskWidget:
+- * @name: The name of the layout, e.g. `de`, `us`, `de+ch`
+- * @display_name: The display name of the layout, e.g. `German`, `English (US)`
+- * @language: The language of the layout e.g. `de`, `en`
+- * @region: The region the layout is for e.g. `at` for language `de` or `us` for language `en`.
+  *
+  * Renders the keyboard and reacts to keypresses by signal emissions.
+  */
+-struct _PosOskWidget {
+-  GtkDrawingArea     parent;
+-
+-  PhoshOskFeatures   features;
+-  int width, height;
+-  PosOskWidgetLayout layout;
+-  guint key_height;
+-
+-  GtkStyleContext   *key_context;
+-  PosOskWidgetLayer  layer;
+-  PosOskWidgetMode   mode;
+-  /* Contains pointers to key symbols (keys have ownership) */
+-  GPtrArray         *symbols;
+-  gboolean             caps_lock;
+-
+-  char                *name;
+-  char                *display_name;
+-  char                *lang;
+-  char                *region;
+-  char                *layout_id;
+-
+-  PosOskKey           *current;
+-  PosOskKey           *space;
+-  GtkGestureLongPress *long_press;
+-  GdkEventSequence    *sequence;
+-  GtkWidget           *char_popup;
+-  guint                repeat_id;
+-
+-  PosIndicatorPopup   *indicator_popup;
+-
+-  /* Cursor movement */
+-  GtkGesture          *cursor_drag;
+-  double               last_x, last_y;
+-  GArray              *event_history;
+-  cursor_drag_t        drag_type;
+-
+-  /* Key scaling */
+-  GtkCssProvider      *css_provider;
+-  int key_scale;
+-};
+ G_DEFINE_TYPE (PosOskWidget, pos_osk_widget, GTK_TYPE_DRAWING_AREA)
+ 
+ typedef struct {
+@@ -335,7 +231,7 @@ on_drag_cancel (PosOskWidget *self)
+ }
+ 
+ 
+-static PosOskWidgetKeyboardLayer *
++PosOskWidgetKeyboardLayer *
+ pos_osk_widget_get_keyboard_layer (PosOskWidget *self, PosOskWidgetLayer layer)
+ {
+   g_return_val_if_fail (layer <= POS_OSK_WIDGET_LAST_LAYER,
+@@ -345,14 +241,14 @@ pos_osk_widget_get_keyboard_layer (PosOskWidget *self, PosOskWidgetLayer layer)
+ }
+ 
+ 
+-static PosOskWidgetKeyboardLayer *
++PosOskWidgetKeyboardLayer *
+ pos_osk_widget_get_current_layer (PosOskWidget *self)
+ {
+   return &self->layout.layers[self->layer];
+ }
+ 
+ 
+-static PosOskWidgetRow *
++PosOskWidgetRow *
+ pos_osk_widget_get_layer_row (PosOskWidget *self, PosOskWidgetLayer layer, guint row)
+ {
+   PosOskWidgetKeyboardLayer *l;
+@@ -364,7 +260,7 @@ pos_osk_widget_get_layer_row (PosOskWidget *self, PosOskWidgetLayer layer, guint
+ }
+ 
+ 
+-static PosOskWidgetRow *
++PosOskWidgetRow *
+ pos_osk_widget_get_row (PosOskWidget *self, guint row)
+ {
+   PosOskWidgetKeyboardLayer *l;
+@@ -374,7 +270,7 @@ pos_osk_widget_get_row (PosOskWidget *self, guint row)
+ }
+ 
+ 
+-static guint
++guint
+ pos_osk_widget_row_get_num_keys (PosOskWidgetRow *row)
+ {
+   if (row->keys == NULL)
+@@ -384,7 +280,7 @@ pos_osk_widget_row_get_num_keys (PosOskWidgetRow *row)
+ }
+ 
+ 
+-static PosOskKey *
++PosOskKey *
+ pos_osk_widget_row_get_key (PosOskWidgetRow *row, guint n)
+ {
+   g_return_val_if_fail (n < pos_osk_widget_row_get_num_keys (row), NULL);
+@@ -393,6 +289,16 @@ pos_osk_widget_row_get_key (PosOskWidgetRow *row, guint n)
+ }
+ 
+ 
++void
++pos_osk_widget_row_add_key (PosOskWidget *self, PosOskWidgetRow *row, PosOskKey *key)
++{
++  row->width += pos_osk_key_get_width (key);
++  if (pos_osk_key_get_symbol (key))
++    g_ptr_array_add (self->symbols, (gpointer)pos_osk_key_get_symbol (key));
++  g_ptr_array_add (row->keys, key);
++}
++
++
+ static void
+ pos_osk_widget_layout_free (PosOskWidgetLayout *layout)
+ {
+@@ -519,9 +425,9 @@ add_common_keys_pre (PosOskWidget      *self,
+ }
+ 
+ 
+-static PosOskKey *
+-get_key (PosOskWidget *self, const char *symbol, GStrv symbols, const char *label,
+-         const char *style, guint num_keys)
++PosOskKey *
++pos_osk_widget_get_key (PosOskWidget *self, const char *symbol, GStrv symbols, const char *label,
++                        const char *style, guint num_keys)
+ {
+   if (g_strcmp0 (symbol, " ") == 0) {
+     return g_object_new (POS_TYPE_OSK_KEY,
+@@ -542,8 +448,8 @@ get_key (PosOskWidget *self, const char *symbol, GStrv symbols, const char *labe
+ }
+ 
+ 
+-static GStrv
+-parse_symbols (JsonArray *array)
++GStrv
++pos_osk_widget_parse_symbols (JsonArray *array)
+ {
+   g_autoptr (GPtrArray) syms_array = g_ptr_array_new_with_free_func (g_free);
+ 
+@@ -562,13 +468,21 @@ parse_symbols (JsonArray *array)
+ 
+ 
+ static void
+-parse_row (PosOskWidget     *self,
+-           PosOskWidgetRow  *row,
+-           JsonArray        *arow,
+-           PosOskWidgetLayer l,
+-           guint             r,
+-           guint             max_rows)
++pos_osk_widget_parse_layout_extras_default (PosOskWidget *self, gpointer keyboard)
+ {
++}
++
++
++void
++pos_osk_widget_parse_row (PosOskWidget     *self,
++                          gpointer          row_ptr,
++                          gpointer          arow_ptr,
++                          PosOskWidgetLayer l,
++                          guint             r,
++                          guint             max_rows)
++{
++  PosOskWidgetRow *row = row_ptr;
++  JsonArray *arow = arow_ptr;
+   gsize num_keys;
+ 
+   num_keys = json_array_get_length (arow);
+@@ -585,8 +499,8 @@ parse_row (PosOskWidget     *self,
+       JsonArray *all_symbols = json_array_get_array_element (arow, i);
+       const char *symbol = json_array_get_string_element (all_symbols, 0);
+ 
+-      symbols = parse_symbols (all_symbols);
+-      key = get_key (self, symbol, symbols, NULL, NULL, num_keys);
++      symbols = pos_osk_widget_parse_symbols (all_symbols);
++      key = pos_osk_widget_get_key (self, symbol, symbols, NULL, NULL, num_keys);
+     } else if (JSON_NODE_HOLDS (key_node, JSON_NODE_OBJECT)) {
+       key = POS_OSK_KEY (json_gobject_deserialize (POS_TYPE_OSK_KEY, key_node));
+     } else {
+@@ -594,10 +508,7 @@ parse_row (PosOskWidget     *self,
+       continue;
+     }
+ 
+-    row->width += pos_osk_key_get_width (key);
+-    if (pos_osk_key_get_symbol (key))
+-      g_ptr_array_add (self->symbols, (gpointer)pos_osk_key_get_symbol (key));
+-    g_ptr_array_add (row->keys, g_steal_pointer (&key));
++    pos_osk_widget_row_add_key (self, row, g_steal_pointer (&key));
+   }
+ 
+   if (row->keys->len == 0) {
+@@ -611,7 +522,8 @@ parse_row (PosOskWidget     *self,
+ 
+ 
+ static gboolean
+-parse_rows (PosOskWidget *self, PosOskWidgetKeyboardLayer *layer, JsonArray *rows, PosOskWidgetLayer l)
++parse_rows (PosOskWidget *self, PosOskWidgetKeyboardLayer *layer, JsonArray *rows,
++            PosOskWidgetLayer l)
+ {
+   gsize num_rows;
+   gboolean ret = FALSE;
+@@ -631,7 +543,7 @@ parse_rows (PosOskWidget *self, PosOskWidgetKeyboardLayer *layer, JsonArray *row
+       ret = FALSE;
+       continue;
+     }
+-    parse_row (self, row, arow, l, r, layer->n_rows);
++    POS_OSK_WIDGET_GET_CLASS (self)->parse_row (self, row, arow, l, r, layer->n_rows);
+ 
+     max_width = MAX (row->width, max_width);
+   }
+@@ -779,6 +691,7 @@ parse_layout (PosOskWidget *self, const char *json, gsize size)
+     g_critical ("Failed to parse layout, malformed levels");
+     return FALSE;
+   }
++  POS_OSK_WIDGET_GET_CLASS (self)->parse_layout_extras (self, keyboard);
+   parse_layers (self, levels);
+ 
+   g_ptr_array_add (self->symbols, NULL);
+@@ -939,7 +852,7 @@ set_caps_lock (PosOskWidget *self, gboolean caps_lock)
+ 
+ 
+ static PosOskKey *
+-pos_osk_widget_locate_key (PosOskWidget *self, double x, double y)
++pos_osk_widget_locate_key_default (PosOskWidget *self, double x, double y)
+ {
+   int row_num;
+   PosOskWidgetRow *row;
+@@ -969,6 +882,13 @@ pos_osk_widget_locate_key (PosOskWidget *self, double x, double y)
+ }
+ 
+ 
++static PosOskKey *
++pos_osk_widget_locate_key (PosOskWidget *self, double x, double y)
++{
++  return POS_OSK_WIDGET_GET_CLASS (self)->locate_key (self, x, y);
++}
++
++
+ static void
+ key_repeat_cancel (PosOskWidget *self)
+ {
+@@ -1508,24 +1428,34 @@ draw_key (PosOskWidget *self, PosOskKey *key, cairo_t *cr)
+ }
+ 
+ 
++static gint
++pos_osk_widget_get_key_scale_default (PosOskWidget *self)
++{
++  int scale_h, scale_w;
++
++  scale_h = 100 * MAX (1.0, (double)self->height / POS_INPUT_SURFACE_DEFAULT_HEIGHT); /* in % */
++  scale_w = 100 * MAX (1.0, (double)self->width / MINIMUM_WIDTH); /* in % */
++
++  return MIN (scale_w, scale_h);
++}
++
++
+ static void
+ update_key_scale (PosOskWidget *self)
+ {
+   g_autofree char *css  = NULL;
+   g_autoptr (GtkCssProvider) provider = gtk_css_provider_new ();
+   GdkScreen *screen;
+-  int scale, scale_w, scale_h;
++  int scale;
+ 
+-  scale_h = 100 * MAX (1.0, (double)self->height / POS_INPUT_SURFACE_DEFAULT_HEIGHT); /* in % */
+-  scale_w = 100 * MAX (1.0, (double)self->width / MINIMUM_WIDTH); /* in % */
+-  scale = MIN (scale_w, scale_h);
++  scale = POS_OSK_WIDGET_GET_CLASS (self)->get_key_scale (self);
+ 
+   /* Avoid pointless style updates */
+   if (self->key_scale == scale)
+     return;
+   self->key_scale = scale;
+ 
+-  g_debug ("Scaling font scale to %d%% (w: %d, h: %d)", scale, scale_w, scale_h);
++  g_debug ("Scaling font scale to %d%% (w: %d, h: %d)", scale, self->width, self->height);
+ 
+   screen = gdk_screen_get_default ();
+   if (self->css_provider)
+@@ -1545,13 +1475,8 @@ update_key_scale (PosOskWidget *self)
+ 
+ 
+ static void
+-pos_osk_widget_size_allocate (GtkWidget *widget, GdkRectangle *allocation)
++pos_osk_widget_allocate_keys_default (PosOskWidget *self)
+ {
+-  PosOskWidget *self = POS_OSK_WIDGET (widget);
+-
+-  self->width = allocation->width;
+-  self->height = allocation->height;
+-
+   for (int l = 0; l <= POS_OSK_WIDGET_LAST_LAYER; l++) {
+     PosOskWidgetKeyboardLayer *layer = pos_osk_widget_get_keyboard_layer (self, l);
+     guint off_y;
+@@ -1580,6 +1505,18 @@ pos_osk_widget_size_allocate (GtkWidget *widget, GdkRectangle *allocation)
+       }
+     }
+   }
++}
++
++
++static void
++pos_osk_widget_size_allocate (GtkWidget *widget, GdkRectangle *allocation)
++{
++  PosOskWidget *self = POS_OSK_WIDGET (widget);
++
++  self->width = allocation->width;
++  self->height = allocation->height;
++
++  POS_OSK_WIDGET_GET_CLASS (self)->allocate_keys (self);
+ 
+   /* On key size changes we adjust the font and icon size */
+   update_key_scale (self);
+@@ -1674,6 +1611,12 @@ pos_osk_widget_class_init (PosOskWidgetClass *klass)
+   object_class->set_property = pos_osk_widget_set_property;
+   object_class->finalize = pos_osk_widget_finalize;
+ 
++  klass->parse_layout_extras = pos_osk_widget_parse_layout_extras_default;
++  klass->parse_row = pos_osk_widget_parse_row;
++  klass->allocate_keys = pos_osk_widget_allocate_keys_default;
++  klass->locate_key = pos_osk_widget_locate_key_default;
++  klass->get_key_scale = pos_osk_widget_get_key_scale_default;
++
+   widget_class->draw = pos_osk_widget_draw;
+   widget_class->size_allocate = pos_osk_widget_size_allocate;
+   widget_class->button_press_event = pos_osk_widget_button_press_event;
+diff --git a/src/pos-osk-widget.h b/src/pos-osk-widget.h
+index b006eb6..f53532c 100644
+--- a/src/pos-osk-widget.h
++++ b/src/pos-osk-widget.h
+@@ -6,6 +6,7 @@
+ 
+ #pragma once
+ 
++#include "pos-osk-key.h"
+ #include "phosh-osk-enums.h"
+ #include "pos-enums.h"
+ #include "pos-enum-types.h"
+@@ -16,9 +17,53 @@ G_BEGIN_DECLS
+ #define POS_OSK_WIDGET_KEY_HEIGHT_DEFAULT 50
+ #define POS_OSK_WIDGET_KEY_HEIGHT_MAX 100
+ 
++/* The instance structure is private to the osk widget implementation, see
++ * pos-osk-widget-priv.h. */
++typedef struct _PosOskWidget PosOskWidget;
++typedef struct _PosOskWidgetClass PosOskWidgetClass;
++
+ #define POS_TYPE_OSK_WIDGET (pos_osk_widget_get_type ())
++#define POS_OSK_WIDGET(obj) (G_TYPE_CHECK_INSTANCE_CAST ((obj), POS_TYPE_OSK_WIDGET, PosOskWidget))
++#define POS_OSK_WIDGET_CLASS(klass) (G_TYPE_CHECK_CLASS_CAST ((klass), POS_TYPE_OSK_WIDGET, \
++                                                              PosOskWidgetClass))
++#define POS_IS_OSK_WIDGET(obj) (G_TYPE_CHECK_INSTANCE_TYPE ((obj), POS_TYPE_OSK_WIDGET))
++#define POS_IS_OSK_WIDGET_CLASS(klass) (G_TYPE_CHECK_CLASS_TYPE ((klass), POS_TYPE_OSK_WIDGET))
++#define POS_OSK_WIDGET_GET_CLASS(obj) (G_TYPE_INSTANCE_GET_CLASS ((obj), POS_TYPE_OSK_WIDGET, \
++                                                                  PosOskWidgetClass))
++
++GType pos_osk_widget_get_type (void) G_GNUC_CONST;
++
++/**
++ * PosOskWidgetClass:
++ * @parent_class: The parent class
++ *
++ * The class structure of #PosOskWidget. Subclasses can override how a layout
++ * is parsed and how keys are laid out and located.
++ */
++struct _PosOskWidgetClass {
++  GtkDrawingAreaClass parent_class;
++
++  /* Parse layout specific data from the layout JSON's top level object. @keyboard is a JsonObject. */
++  void (*parse_layout_extras) (PosOskWidget *self, gpointer keyboard);
++  /* Parse one row. @row is a #PosOskWidgetRow and @arow a JsonArray. */
++  void (*parse_row)           (PosOskWidget     *self,
++                               gpointer          row,
++                               gpointer          arow,
++                               PosOskWidgetLayer layer,
++                               guint             rownum,
++                               guint             max_rows);
++  /* Set the key boxes for the current allocation. */
++  void       (*allocate_keys)       (PosOskWidget *self);
++  /* Locate the key at @x, @y. */
++  PosOskKey *(*locate_key)          (PosOskWidget *self, double x, double y);
++  /* Get the key font scale in percent. */
++  gint       (*get_key_scale)       (PosOskWidget *self);
++
++  /* Padding to allow for future virtual methods */
++  gpointer   padding[4];
++};
+ 
+-G_DECLARE_FINAL_TYPE (PosOskWidget, pos_osk_widget, POS, OSK_WIDGET, GtkDrawingArea)
++G_DEFINE_AUTOPTR_CLEANUP_FUNC (PosOskWidget, g_object_unref)
+ 
+ PosOskWidget     *pos_osk_widget_new        (PhoshOskFeatures features);
+ const char       *pos_osk_widget_get_name   (PosOskWidget *self);
+diff --git a/tests/test-osk-widget.c b/tests/test-osk-widget.c
+index d7e9844..a572a20 100644
+--- a/tests/test-osk-widget.c
++++ b/tests/test-osk-widget.c
+@@ -166,7 +166,7 @@ test_symbols_without_symbol (void)
+   row_array = json_node_get_array (json_parser_get_root (parser));
+ 
+   osk_widget = g_object_ref_sink (pos_osk_widget_new (PHOSH_OSK_FEATURE_DEFAULT));
+-  parse_row (osk_widget, &row, row_array, POS_OSK_WIDGET_LAYER_NORMAL, 0, 4);
++  pos_osk_widget_parse_row (osk_widget, &row, row_array, POS_OSK_WIDGET_LAYER_NORMAL, 0, 4);
+ 
+   /* get_symbols() returns a NULL terminated array (parse_layout() appends the terminator) */
+   g_ptr_array_add (osk_widget->symbols, NULL);
+-- 
+2.53.0
+

@@ -1,0 +1,69 @@
+# reviewer r111 MAIL-GJORGJI — 台账/零越界审计（2026-12-15 ~09:58Z）
+
+## 1. versions/send-log.tsv
+$ git diff --numstat versions/send-log.tsv
+1	0	versions/send-log.tsv
+$ git diff versions/send-log.tsv | tail -2
++2026-12-15T09:49:49Z	reply-gjorgji-camss-20261215	linaro.org,linux-arm-msm@vger.kernel.org,linux-kernel@vger.kernel.org,linux-media@vger.kernel.org,oss.qualcomm.com	bryan.odonoghue@linaro.org,gjorgji.rosikopulos@oss.qualcomm.com,linux-arm-msm@vger.kernel.org,linux-kernel@vger.kernel.org,linux-media@vger.kernel.org,loic.poulain@oss.qualcomm.com,vijay.tumati@oss.qualcomm.com,vladimir.zapolskiy@linaro.org	1	-	manual
+$ wc -l versions/send-log.tsv ⇒ 83；$ grep -c gjorgji versions/send-log.tsv ⇒ 1
+判读：
+- 恰 +1 行、无删改；时间 2026-12-15T09:49:49Z = 实发时间；series 名与 gates.txt §8 record 行一致；
+- 键（5）与地址（8）按 rate.py --record 的 sorted() 序，与脚本 write 逻辑逐字吻合（见 scripts/send/rate.py:690-740：
+  utc/series/keys/addresses/n_msg="1"/msgid_first="-"/source="manual"）；无 MID 列（reply 行惯例，同 04:26 vijay 行）；
+- 无 token/密码类字段。
+
+## 2. git status / diff（全仓）
+$ git status --porcelain
+ M reports/android-a-slot-r110-20261215.md        <- lane A / 父会话（17:50，r111 安卓对账订正）
+ M versions/send-log.tsv                          <- MAIL-GJORGJI（+1 行，见上）
+?? .pi/plans/2026-12-15-r111.md                   <- 父会话
+?? reports/android-gpt-audit-r111-20261215.md     <- lane A
+?? reports/artifacts/r111/                        <- 三条 lane 回执 + reviewer 目录
+?? reports/artifacts/review-r111-android-20261215/<- 兄弟 reviewer
+?? reports/artifacts/review-r111-mail-20261215/   <- 本 reviewer
+?? reports/camss-gjorgji-20261215.md              <- MAIL-GJORGJI 报告
+?? reports/review-r111-android-20261215.md        <- 兄弟 reviewer
+$ git diff --stat
+ TASKS/next/T57.md | 8 ++++  (lane A 内容, mtime 18:05, 非邮件 lane)
+ reports/android-a-slot-r110-20261215.md | 2 +-
+ versions/send-log.tsv | 1 + (mail lane)
+⇒ 邮件 lane 写面 = reports/camss-gjorgji-20261215.md / out/mail-r111-gjorgji-20261215/** /
+  reports/artifacts/r111/MAIL-GJORGJI/receipt.md / versions/send-log.tsv(+1 行) —— 全在白名单内；
+  未 commit、未碰设备。
+
+## 3. patches/upstream/camss-20261209/ 未改
+$ ls -la patches/upstream/camss-20261209/
+  -rw BASELINE.tsv  590 B  Dec 15 12:38
+  -rw SEND.conf     874 B  Dec 15 12:37
+  -rw v3-0000-cover-letter.patch  1048 B Dec 15 12:38
+  -rw v3-0001-*.patch  2854 B Dec 15 12:38
+  -rw v3-0002-*.patch  5788 B Dec 15 12:38
+$ git status --porcelain patches/upstream/ versions/ TASKS/ INDEX.md
+ M TASKS/next/T57.md   (lane A)
+ M versions/send-log.tsv
+⇒ 补丁备料 mtime 早于邮件 lane 窗口（17:33–17:56）；git 无 diff ⇒ 未改、未发。
+
+## 4. 敏感字段扫描（邮件 lane 全部落盘）
+$ grep -rniE 'password|passwd|runners_token|glpat-|api[_-]?key|secret|authorization: bearer|token=' \
+    out/mail-r111-gjorgji-20261215 reports/camss-gjorgji-20261215.md reports/artifacts/r111/MAIL-GJORGJI
+⇒ 0 命中。
+
+## 5. 邮件 lane 窗口（17:25–18:00 local）内的写面归属
+$ find reports -maxdepth 1 -name '*.md' -newermt '2026-12-15 17:00'
+  17:50 reports/android-a-slot-r110-20261215.md   (lane A)
+  17:56 reports/camss-gjorgji-20261215.md         (mail)
+  18:00 reports/review-r111-android-20261215.md   (兄弟 reviewer)
+  18:02 reports/android-gpt-audit-r111-20261215.md(lane A)
+$ find out -maxdepth 1 -newermt '2026-12-15 17:25' ! -newermt '2026-12-15 18:00'
+  out/android-gpt-audit-r111-20261215 (17:38)  <- lane A
+  out/mail-r111-gjorgji-20261215 (17:54)       <- mail
+⇒ 无跨 lane 越界。
+
+## 6. 产物清单（按任务指名逐项）
+✔ reports/camss-gjorgji-20261215.md (11973 B, 17:56)
+✔ reports/artifacts/r111/MAIL-GJORGJI/receipt.md (2341 B, 17:56, 四段：结论/产物路径/关键数字/复现命令)
+✔ out/mail-r111-gjorgji-20261215/{incoming-14094.eml(10595B),incoming-14094.txt(1713B),reply-gjorgji.txt,
+    gates.txt,thread-evidence.md,SENT.md,v3-rework-plan.md,logs/{sent-reply-gjorgji.txt,sent-items-readback.txt},
+    lore-gjorgji-series/(9 文件),lore-archive/reply-gjorgji-archived.raw,lore-20261125-series-cover.raw}
+✔ versions/send-log.tsv +1 行
+✔ patches/upstream/camss-20261209/ 未改

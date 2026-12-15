@@ -1,0 +1,49 @@
+# reviewer r111 MAIL-GJORGJI — 实发证据链独立核验（2026-12-15 ~09:56Z）
+# 只读：IMAP search/show（BODY.PEEK 不置 \Seen）+ lore 重取。未发任何邮件。
+
+## 1. 来信重取（INBOX seq 14094）与 worker 落盘比对
+$ python3 scripts/mailctl.py fetch 14094 -o /tmp/review-r111-mail-recheck/incoming-14094.eml
+written: /tmp/review-r111-mail-recheck/incoming-14094.eml (10595 B)
+$ sha256sum /tmp/review-r111-mail-recheck/incoming-14094.eml out/mail-r111-gjorgji-20261215/incoming-14094.eml
+36e21a270e4033bb7753ce1de891ce0853e9d1dcee5463ff31a484e7c84d682a  /tmp/review-r111-mail-recheck/incoming-14094.eml
+36e21a270e4033bb7753ce1de891ce0853e9d1dcee5463ff31a484e7c84d682a  out/mail-r111-gjorgji-20261215/incoming-14094.eml
+⇒ 逐字节一致；同一封信，非找错信。
+
+头（从 eml 现读，grep -n）：
+  68: Message-ID: <16b8daf4-577d-48bc-97fc-80d46a31422a@oss.qualcomm.com>
+  69: Date: Tue, 15 Dec 2026 10:37:39 +0200
+  72: Subject: [SPAM] Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream on/off into a helper
+  74: To: Qianhui Xu, Vijay Kumar Tumati, Bryan O'Donoghue, linux-media@vger.kernel.org
+  78: Cc: Loic Poulain, Vladimir Zapolskiy, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+  87: From: "Gjorgji Rosikopulos (Consultant)" <gjorgji.rosikopulos@oss.qualcomm.com>
+  89: In-Reply-To: <179730876205.3750818.10757791282486815026@mail.ustc.edu.cn>
+⇒ 与报告 §1 / SENT.md 的 From/Date/Message-ID/In-Reply-To/Subject 全一致。
+  （[SPAM] 前缀是收件方服务器加的，报告未提，无影响。）
+
+## 2. 回信是否真发：Sent Items 现查（独立于 worker 的 logs/sent-items-readback.txt）
+$ python3 scripts/mailctl.py --account ustc --json search "factor pipeline" --days 1
+{
+  "mailbox": "Sent Items", "id": "564",
+  "date": "Tue, 15 Dec 2026 17:49:49 +0800",
+  "frm": "Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>",
+  "subject": "Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream on/off into a helper",
+  "message-id": "<179732818987.2283109.9290228283533765433@mail.ustc.edu.cn>"
+}
+（同批返回 561 wcn7861 / 562 r107-vijay / 563 krzk —— 17:49 只有本封 1 件新发）
+⇒ Sent Items seq 564 + MID 逐字一致 + 时间 17:49:49 +0800 = 2026-12-15T09:49:49Z。
+  logs/sent-reply-gjorgji.txt（send-mail-ustc --send 输出，末行「已发送 OK」）与 SENT.md 与此一致。
+
+## 3. lore 归档独立重取
+$ python3 scripts/mailctl.py lore linux-media 179732818987.2283109.9290228283533765433@mail.ustc.edu.cn -o /tmp/review-r111-mail-recheck
+  1     6969 B  Subject: Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream on/off  -> /tmp/review-r111-mail-recheck/1.raw
+$ sha256sum /tmp/review-r111-mail-recheck/1.raw out/mail-r111-gjorgji-20261215/lore-archive/reply-gjorgji-archived.raw
+bccf1729810231e6e27ec0f83a2214d285f837b8cbd73efe1ef94f687e7b5fb0  /tmp/.../1.raw
+bccf1729810231e6e27ec0f83a2214d285f837b8cbd73efe1ef94f687e7b5fb0  out/mail-r111-gjorgji-20261215/lore-archive/reply-gjorgji-archived.raw
+⇒ rc=0，sha256 与大小（6969 B / 121 行）与报告一致；归档 raw 头：
+  From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+  Subject: Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream on/off into a helper
+  Date: Tue, 15 Dec 2026 17:49:49 +0800
+  Message-ID: <179732818987.2283109.9290228283533765433@mail.ustc.edu.cn>
+  In-Reply-To: <16b8daf4-577d-48bc-97fc-80d46a31422a@oss.qualcomm.com>
+  To/Cc = 8 个（与来信同面：To 4 / Cc 4）
+  正文含披露行「Prepared with AI assistance (pi coding agent); reviewed and edited by me.」
