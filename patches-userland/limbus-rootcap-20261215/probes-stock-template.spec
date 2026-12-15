@@ -1,4 +1,4 @@
-# limbus-rootcap device probe spec — STOCK U1 (TB322FC, stock 259, 6.6.118 GKI + SUSFS) TEMPLATE
+# limbus-rootcap device probe spec — STOCK TB322FC (stock 259, 6.6.118 GKI + SUSFS) TEMPLATE (device-equivalent)
 # Format:
 #   k:<name> <symbol> <fields...>              -> p:<name> ... appended to kprobe_events (arm64: $argN)
 #   r:<name> <symbol> <fields...>              -> r:<name> ... appended to kprobe_events
@@ -9,7 +9,7 @@
 #   grep -wE 'do_sys_openat2|vfs_statx|do_faccessat' /sys/kernel/tracing/available_filter_functions
 #   readelf -sW /apex/com.android.runtime/lib64/bionic/libc.so | \
 #     grep -E '__system_property_(find|get|read_callback)'
-#   (host: adb -s HA2ABH62 pull /apex/.../libc.so  or  su -c cat ...)
+#   (host: adb -s $SERIAL pull /apex/.../libc.so  or  su -c cat ...)
 # Do NOT reuse T57 droidloom libc offsets blindly (0x9e230/0x9e290 etc. belong to another build).
 # Uncomment + fill uprobe lines ONLY after recomputing offsets on the target build.
 

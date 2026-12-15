@@ -174,7 +174,7 @@ ssh elden "ADB_GUARD_TIMEOUT=80 adb -s 10.177.0.2:5555 shell 'pm list packages'"
 |---|---|---|---|
 | 1 | **r96 L4：`/proc/self/environ` 取样**（抓 app pid 在判定前读 environ；若有 `DROIDLOOM_*` 做单变量清一个） | r96 U3 未测；r49 静态 `.so` 无 environ 字面但 r24 未单列；本轮 U4 发现 cell 对 `/proc` 有遮蔽层（地址归零）⇒ environ 也可能被改过 | 只读取样 ~10 min（launch 需父代理裁决） |
 | 2 | **r96 L5：`mountstats` 内容单变量**（只改一处 mount 的 source 字段，`mounts` 文本不动） | 我们已见 app 读 mountstats ×4；R1 只否证了 mounts 文本；r96 把它列为唯一未测一刀 | 改 cell mount 参数 + 重启 cell，需父代理批准 |
-| 3 | **Lane C：root Android 阳性对照**（干净 stock 基线 → 单变量注入 droidloom 痕迹/props/mounts/包名/模块，看 `.hkr` 是否翻 1；干净 stock 上 limbus 是否 `Root_Detection=0` 也要先证） | 用户新线索；本轮 U2/U4 给阴性基线，U1 给报告面结构 | 主机方案由 Lane C 出；需人接 U1 的 USB |
+| 3 | **Lane C：root Android 阳性对照**（干净 stock 基线 → 单变量注入 droidloom 痕迹/props/mounts/包名/模块，看 `.hkr` 是否翻 1；干净 stock 上 limbus 是否 `Root_Detection=0` 也要先证） | 用户新线索；本轮 U2/U4 给阴性基线，U1 给报告面结构 | 主机方案由 Lane C 出；root 安卓目标只能来自本机 a 槽（切槽 + 刷 `out/android-root-20261119` KSU 套件；旧记 U1 线缆人项（已按用户 H56 裁定作废），设备等价不按 SN 区分） |
 | 4 | **（可选）`app_payload_lib` 深挖**：`sealeh.bdc`（8 B）与 AppSealing 写盘时序 | 本轮首见（r106 未列）；只在 11:13:00 落盘 | 需读 `.dex` 语义/反编译；本轮不做 |
 | — | ~~属性面 / mounts 文本 / SELinux / hosts / maps 内容（按名）/ `/data/adb` / USB 调试~~ | T57 已排除（§6 表 `closed_by` 列） | **不再投** |
 

@@ -10,7 +10,7 @@
 ## 关键数字
 - A：clipboard selftest 31/31；sandbox 17/0；三臂 contract 全 ok；前缀 diff 恰 2 文件。
 - B：`git apply --check` 2/2 rc=0；PASTE 15 行/1192 字符、13 行/1190 字符；零外发。
-- C：limbus `run-selftests.sh` 6/6 脚本 OVERALL PASS；设备侧包 sha 20/20 OK；`host-r1-readonly.sh` 实跑 rc=3 `BLOCKED_H56`。
+- C：limbus `run-selftests.sh` 6/6 脚本 OVERALL PASS；设备侧包 sha 20/20 OK；`host-r1-readonly.sh` 原版实跑 rc=3 旧阻塞码（**2026-12-15 用户 H56 裁定后已改通用守卫，无 SN 白名单/H56 钩子，无本机在线输出 `BLOCKED`**）。
 - D：cleanup 账 sha 20/20 OK；`ROLLBACK.sh --check` rc=0；`out-status --check` rc=0；`repo-slim --check` rc=0；账本 diff 9 增/6 删，vk- 0。
 
 ## 复现命令

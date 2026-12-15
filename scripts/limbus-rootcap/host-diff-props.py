@@ -3,7 +3,7 @@
 
 Input format: one key per line, optionally `key=value` (value ignored) or `# comment`.
 Used for: T57 droidloom property read set (r108 plan §2 M2: 6 ro + 7 non-ro baseline)
-          vs a U1 stock capture (uprobe `key="..."` list).
+          vs a rooted-Android stock capture (uprobe `key="..."` list).
 
 Output: counts + TSV (side, key) with side in common|only_baseline|only_captured.
 Exit codes: 0 = both sets non-empty and well-formed; 2 = RED (empty set / malformed key / unreadable).

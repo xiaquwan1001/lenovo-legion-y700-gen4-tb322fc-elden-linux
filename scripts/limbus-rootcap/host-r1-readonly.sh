@@ -1,53 +1,95 @@
 #!/bin/sh
-# host-r1-readonly.sh — R1 read-only baseline for U1 (HA2ABH62) ONLY.
+# host-r1-readonly.sh — R1 read-only baseline for the rooted Android target (device-equivalent; no per-unit SN whitelist).
 #
 # 硬闸：
-#   - 唯一允许的 serial = HA2ABH62（U1 TB322FC）。任何其他 serial 一律拒绝。
+#   - **不按物理机/SN 区分**（设备等价原则：同型号单元物理等价，任务按单元当前状态分派）：
+#     目标 serial 来自显式 `--serial SERIAL`，或从 `adb devices -l` 自动认领唯一一台
+#     非禁用、型号 TB322FC 的本机单元；无本机在线 => 打印 BLOCKED，退出 3（不叫 H56，无 USB 接线人项）。
 #   - 禁用 serial：10AF5J0FHQ0039G（vivo V2454A）、MDX5T20730009849（P40 Pro 他人机）——
-#     本脚本从不把这两个 serial 传给 adb。
+#     本脚本从不把这两个 serial 传给 adb（安全线）。
 #   - 只读命令：getprop / uname / su -c id / 只读 ls+cat / pm list / pm path / getenforce。
 #     不 install、不 launch、不清数据、不写设备、不重启、不 fastboot、不 qdl。
-#   - U1 不在 adb 列表 / 未授权 => 打印 BLOCKED（卡 H56），退出 3，不执行任何设备命令。
-#   - 运行前如需上机，按项目规则先 `scripts/device-lock.sh -w 600`。
+#   - 本机不在 adb 列表 => BLOCKED 退出 3；在列表但未授权/离线 => 退出 4；均不执行任何设备命令。
+#   - 运行前如需上机，按项目规则先 `scripts/device-lock.sh -w 600`；
+#     `scripts/device-ctl who` 是「设备在 Linux 还是 Android」的现态口径，可先看它。
 #
 # 用法：
 #   host-r1-readonly.sh --self-test
-#   host-r1-readonly.sh [--log FILE] [--dry-run]
+#   host-r1-readonly.sh [--serial SERIAL] [--log FILE] [--dry-run]
 set -u
 
-ALLOWED_SERIAL=HA2ABH62
 FORBIDDEN_1=10AF5J0FHQ0039G
 FORBIDDEN_2=MDX5T20730009849
+PROJECT_MODEL=TB322FC
 SELF_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 FIX="$SELF_DIR/fixtures"
 
 serial_guard() {
   s=${1:-}
-  if [ "$s" = "$ALLOWED_SERIAL" ]; then
-    return 0
-  fi
   case "$s" in
     "$FORBIDDEN_1") printf 'RED serial %s is FORBIDDEN (vivo V2454A; never touch)\n' "$s"; return 2;;
     "$FORBIDDEN_2") printf 'RED serial %s is FORBIDDEN (P40 Pro other owner; never touch)\n' "$s"; return 2;;
     '') printf 'RED serial empty\n'; return 2;;
-    *) printf 'RED serial %s not in allowlist (%s)\n' "$s" "$ALLOWED_SERIAL"; return 2;;
+    *) return 0;;
   esac
 }
 
-# u1_state <adb devices -l output file> : 0 device online, 3 absent (H56), 4 unauthorized/offline
-u1_state() {
-  f=$1
-  [ -r "$f" ] || { printf 'RED adb devices output unreadable: %s\n' "$f"; return 3; }
-  if grep -Eq "^${ALLOWED_SERIAL}[[:space:]]+device([[:space:]]|$)" "$f"; then
-    printf 'U1_ONLINE serial=%s\n' "$ALLOWED_SERIAL"
+# discover_serial <adb devices -l output file> <serial-out-file>
+#   0 = exactly one non-forbidden project unit (TB322FC) is online (serial written to out file)
+#   3 = no project unit online (BLOCKED)  4 = present but not ready  2 = ambiguous/unreadable
+discover_serial() {
+  f=$1; outf=$2
+  [ -r "$f" ] || { printf 'RED adb devices output unreadable: %s\n' "$f"; return 2; }
+  cand=$(awk -v f1="$FORBIDDEN_1" -v f2="$FORBIDDEN_2" -v model="$PROJECT_MODEL" '
+    $1=="List" || $1=="*" || NF<2 { next }
+    $1==f1 || $1==f2 { next }
+    index($0, "product:" model) || index($0, "model:" model) || index($0, "device:" model) {
+      printf "%s\t%s\n", $1, $2
+    }' "$f")
+  if [ -z "$cand" ]; then
+    printf 'BLOCKED: no project device (%s) online in adb list (device equivalence; not a per-unit USB item)\n' "$PROJECT_MODEL"
+    return 3
+  fi
+  n=$(printf '%s\n' "$cand" | wc -l | tr -d ' ')
+  if [ "$n" -ne 1 ]; then
+    printf 'RED ambiguous: %s project devices (%s) online\n' "$n" "$PROJECT_MODEL"
+    return 2
+  fi
+  s=$(printf '%s\n' "$cand" | awk -F '\t' '{print $1}')
+  st=$(printf '%s\n' "$cand" | awk -F '\t' '{print $2}')
+  printf '%s\n' "$s" > "$outf"
+  if [ "$st" = device ]; then
     return 0
   fi
-  if grep -Eq "^${ALLOWED_SERIAL}[[:space:]]" "$f"; then
-    printf 'U1_PRESENT_NOT_READY serial=%s state=%s\n' "$ALLOWED_SERIAL" "$(grep -E "^${ALLOWED_SERIAL}[[:space:]]" "$f" | awk '{print $2}')"
-    return 4
+  printf 'PRESENT_NOT_READY serial=%s state=%s\n' "$s" "$st"
+  return 4
+}
+
+# device_state <adb devices -l output file> [explicit serial] : 0 online, 3 BLOCKED, 4 not ready, 2 RED
+device_state() {
+  f=$1; want=${2:-}
+  [ -r "$f" ] || { printf 'RED adb devices output unreadable: %s\n' "$f"; return 2; }
+  if [ -n "$want" ]; then
+    serial_guard "$want" >/dev/null 2>&1 || { printf 'RED serial %s not allowed (FORBIDDEN/invalid)\n' "$want"; return 2; }
+    if grep -Eq "^${want}[[:space:]]+device([[:space:]]|$)" "$f"; then
+      printf 'ONLINE serial=%s\n' "$want"
+      return 0
+    fi
+    if grep -Eq "^${want}[[:space:]]" "$f"; then
+      printf 'PRESENT_NOT_READY serial=%s state=%s\n' "$want" "$(grep -E "^${want}[[:space:]]" "$f" | awk '{print $2}')"
+      return 4
+    fi
+    printf 'BLOCKED: serial %s absent from adb list (no project device online)\n' "$want"
+    return 3
   fi
-  printf 'BLOCKED: U1 %s absent from adb list -> 卡 H56 (USB not connected / not enumerated)\n' "$ALLOWED_SERIAL"
-  return 3
+  sf="${TMPDIR:-/tmp}/rcap-r1-disc.$$"
+  out=$(discover_serial "$f" "$sf"); rc=$?
+  s=$(cat "$sf" 2>/dev/null); rm -f "$sf"
+  [ -n "$out" ] && printf '%s\n' "$out"
+  if [ "$rc" -eq 0 ]; then
+    printf 'ONLINE serial=%s\n' "$s"
+  fi
+  return "$rc"
 }
 
 # read-only command list; echoes one command per line (no shell metacharacters that write)
@@ -100,34 +142,51 @@ cmd_selftest() {
   td="${TMPDIR:-/tmp}/rcap-r1-selftest.$$"
   rm -rf "$td"; mkdir -p "$td"
 
-  # --- serial 白名单闸：正例 + 两个禁用 serial 必红 ---
-  expect_ok "serial HA2ABH62 allowed" serial_guard "$ALLOWED_SERIAL"
+  # --- serial 闸：设备等价（不按物理机区分）+ 禁用 serial 必红 ---
+  expect_ok "serial HA2EXB0E (current unit) allowed" serial_guard "HA2EXB0E"
+  expect_ok "serial SN-SYNTHETIC-01 allowed (no per-unit whitelist)" serial_guard "SN-SYNTHETIC-01"
   expect_red "serial 10AF5J0FHQ0039G (vivo) must be RED" serial_guard "$FORBIDDEN_1"
   expect_red "serial MDX5T20730009849 (P40) must be RED" serial_guard "$FORBIDDEN_2"
   expect_red "serial empty must be RED" serial_guard ""
-  expect_red "serial arbitrary must be RED" serial_guard "XXXXYYYY"
 
   # --- adb devices 合成夹具 ---
-  cat > "$td/devices-u1.txt" <<'EOF'
+  cat > "$td/devices-local.txt" <<'EOF'
 List of devices attached
-HA2ABH62               device usb:1-2 product:TB322FC model:TB322FC device:TB322FC transport_id:9
+HA2EXB0E               device usb:1-2 product:TB322FC model:TB322FC device:TB322FC transport_id:9
 EOF
-  expect_ok "U1 online fixture accepted" u1_state "$td/devices-u1.txt"
+  expect_ok "local project device online fixture accepted" device_state "$td/devices-local.txt"
+  expect_ok "explicit --serial on online local fixture accepted" device_state "$td/devices-local.txt" "HA2EXB0E"
+
+  cat > "$td/devices-other-model.txt" <<'EOF'
+List of devices attached
+ABCD1234               device usb:1-3 product:OTHER model:OTHER device:OTHER transport_id:5
+EOF
+  expect_rc "non-project model device is not auto-claimed -> BLOCKED rc=3" 3 device_state "$td/devices-other-model.txt"
 
   cat > "$td/devices-only-forbidden.txt" <<'EOF'
 List of devices attached
-MDX5T20730009849       device usb:1-8 product:ELS-AN00 model:ELS_AN00 device:HWELS transport_id:4
+MDX5T20730009849       device usb:1-8 product:ELS-AN00 model:ELS-AN00 device:HWELS transport_id:4
 EOF
-  expect_rc "only P40 present -> BLOCKED (rc=3, H56)" 3 u1_state "$td/devices-only-forbidden.txt"
+  expect_rc "only P40 present -> BLOCKED rc=3" 3 device_state "$td/devices-only-forbidden.txt"
 
   cat > "$td/devices-unauth.txt" <<'EOF'
 List of devices attached
-HA2ABH62               unauthorized usb:1-2 transport_id:9
+HA2EXB0E               unauthorized usb:1-2 product:TB322FC model:TB322FC device:TB322FC transport_id:9
 EOF
-  expect_rc "U1 unauthorized -> rc=4 (needs human adb auth)" 4 u1_state "$td/devices-unauth.txt"
+  expect_rc "local project device unauthorized -> rc=4 (needs human adb auth)" 4 device_state "$td/devices-unauth.txt"
 
   : > "$td/devices-empty.txt"
-  expect_rc "empty adb list -> BLOCKED rc=3" 3 u1_state "$td/devices-empty.txt"
+  expect_rc "empty adb list -> BLOCKED rc=3" 3 device_state "$td/devices-empty.txt"
+
+  expect_rc "explicit absent serial -> BLOCKED rc=3" 3 device_state "$td/devices-local.txt" "SN-NOT-PRESENT"
+  expect_rc "explicit forbidden serial -> RED rc=2" 2 device_state "$td/devices-local.txt" "$FORBIDDEN_2"
+
+  cat > "$td/devices-two-project.txt" <<'EOF'
+List of devices attached
+HA2EXB0E               device usb:1-2 product:TB322FC model:TB322FC device:TB322FC transport_id:9
+SN-SYNTHETIC-01        device usb:1-3 product:TB322FC model:TB322FC device:TB322FC transport_id:10
+EOF
+  expect_rc "two project units online -> RED ambiguous rc=2 (require --serial)" 2 device_state "$td/devices-two-project.txt"
 
   # --- 只读命令清单：不得含写/刷/launch 动作，不得含禁用 serial ---
   cmdlist=$(readonly_cmds)
@@ -142,12 +201,19 @@ EOF
     st_pass=$((st_pass + 1)); printf 'PASS readonly cmd list never mentions forbidden serials\n'
   fi
 
-  # --- live 主循环必须只用 $ALLOWED_SERIAL ---
+  # --- live 主循环必须只用 $SERIAL ---
   body=$(awk '/^cmd_live\(\)/{f=1} f{print} f&&/^}/{exit}' "$0")
-  if [ -n "$body" ] && printf '%s\n' "$body" | grep -q 'adb -s "\$ALLOWED_SERIAL"' && ! printf '%s\n' "$body" | grep -Eq "$FORBIDDEN_1|$FORBIDDEN_2"; then
-    st_pass=$((st_pass + 1)); printf 'PASS cmd_live body only uses $ALLOWED_SERIAL and no forbidden serial\n'
+  if [ -n "$body" ] && printf '%s\n' "$body" | grep -q 'adb -s "\$SERIAL"' && ! printf '%s\n' "$body" | grep -Eq "$FORBIDDEN_1|$FORBIDDEN_2"; then
+    st_pass=$((st_pass + 1)); printf 'PASS cmd_live body only uses $SERIAL and no forbidden serial\n'
   else
     st_fail=$((st_fail + 1)); printf 'FAIL cmd_live body serial guard check failed\n'
+  fi
+
+  # --- 反回归：不得再出现按物理机 SN 的白名单或 H56 阻塞钩子 ---
+  if grep -Eq "ALLOWED_""SERIAL|BLOCKED_""H56|HA2ABH""62" "$0"; then
+    st_fail=$((st_fail + 1)); printf 'FAIL script contains per-unit whitelist / H56 hook\n'
+  else
+    st_pass=$((st_pass + 1)); printf 'PASS script has no per-unit whitelist / H56 hook\n'
   fi
 
   rm -rf "$td"
@@ -157,7 +223,7 @@ EOF
 }
 
 cmd_live() {
-  log=$1; dry=${2:-0}
+  log=$1; dry=${2:-0}; want=${3:-}
   mkdir -p "$(dirname -- "$log")"
   {
     printf '=== host-r1-readonly %s ===\n' "$(date -u '+%F %T UTC')"
@@ -166,21 +232,44 @@ cmd_live() {
     printf 'adb_devices_rc=%s\n' "$?"
   } > "$log" 2>&1
   cat "$log"
-  u1_state "$log" > "$log.u1_state" 2>&1
-  st=$?
-  cat "$log.u1_state"
-  if [ "$st" -ne 0 ]; then
-    printf 'R1_RESULT=BLOCKED_H56 rc=%s (no device command executed)\n' "$st" >> "$log"
-    return "$st"
+  SERIAL=""
+  if [ -n "$want" ]; then
+    if ! serial_guard "$want" >/dev/null 2>&1; then
+      printf 'RED serial %s not allowed (FORBIDDEN/invalid)\n' "$want" | tee -a "$log"
+      printf 'R1_RESULT=RED rc=2 (no device command executed)\n' >> "$log"
+      return 2
+    fi
+    SERIAL=$want
+    if ! grep -Eq "^${SERIAL}[[:space:]]+device([[:space:]]|$)" "$log"; then
+      if grep -Eq "^${SERIAL}[[:space:]]" "$log"; then
+        st=$(grep -E "^${SERIAL}[[:space:]]" "$log" | awk '{print $2}')
+        printf 'PRESENT_NOT_READY serial=%s state=%s\n' "$SERIAL" "$st" | tee -a "$log"
+        printf 'R1_RESULT=NOT_READY rc=4 (no device command executed)\n' >> "$log"
+        return 4
+      fi
+      printf 'BLOCKED: serial %s absent from adb list (no project device online)\n' "$SERIAL" | tee -a "$log"
+      printf 'R1_RESULT=BLOCKED rc=3 (no device command executed)\n' >> "$log"
+      return 3
+    fi
+  else
+    sf="$(dirname -- "$log")/.rcap-r1-serial.$$"
+    out=$(discover_serial "$log" "$sf"); rc=$?
+    SERIAL=$(cat "$sf" 2>/dev/null); rm -f "$sf"
+    [ -n "$out" ] && printf '%s\n' "$out" | tee -a "$log"
+    if [ "$rc" -ne 0 ]; then
+      printf 'R1_RESULT=BLOCKED rc=%s (no device command executed)\n' "$rc" >> "$log"
+      return "$rc"
+    fi
+    printf 'ONLINE serial=%s\n' "$SERIAL" | tee -a "$log"
   fi
-  printf '=== read-only baseline cmds (serial=%s) ===\n' "$ALLOWED_SERIAL" >> "$log"
+  printf '=== read-only baseline cmds (serial=%s) ===\n' "$SERIAL" >> "$log"
   while IFS= read -r c; do
     [ -n "$c" ] || continue
-    printf '$ adb -s %s shell %s\n' "$ALLOWED_SERIAL" "$c" >> "$log"
+    printf '$ adb -s %s shell %s\n' "$SERIAL" "$c" >> "$log"
     if [ "$dry" = "1" ]; then
       printf '  (dry-run: not executed)\n' >> "$log"
     else
-      timeout -k 5 60 adb -s "$ALLOWED_SERIAL" shell "$c" 2>&1 | tr -d '\r' >> "$log"
+      timeout -k 5 60 adb -s "$SERIAL" shell "$c" 2>&1 | tr -d '\r' >> "$log"
       printf 'cmd_rc=%s\n' "$?" >> "$log"
     fi
   done <<EOF
@@ -190,21 +279,35 @@ EOF
   return 0
 }
 
-case "${1:-}" in
-  --self-test|--selftest) cmd_selftest ;;
-  --dry-run)
-    shift
-    cmd_live "${1:-out/limbus-rootcap-r109-20261215/logs/r1-readonly.log}" 1
-    ;;
-  --log)
-    shift
-    cmd_live "${1:-out/limbus-rootcap-r109-20261215/logs/r1-readonly.log}" 0
-    ;;
-  '')
-    cmd_live "out/limbus-rootcap-r109-20261215/logs/r1-readonly.log" 0
-    ;;
-  *)
-    printf 'usage: %s --self-test | --dry-run [LOG] | --log LOG\n' "$0" >&2
-    exit 2
-    ;;
-esac
+usage() {
+  printf 'usage: %s --self-test | [--serial SERIAL] --dry-run [LOG] | [--serial SERIAL] --log LOG\n' "$0"
+}
+
+MODE=live
+DRY=0
+LOG="out/limbus-rootcap-r109-20261215/logs/r1-readonly.log"
+SERIAL_OPT=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --self-test|--selftest) MODE=self ;;
+    --dry-run) DRY=1 ;;
+    --log)
+      if [ $# -lt 2 ]; then usage >&2; exit 2; fi
+      shift; LOG=${1:-}
+      ;;
+    --serial)
+      if [ $# -lt 2 ]; then usage >&2; exit 2; fi
+      shift; SERIAL_OPT=${1:-}
+      ;;
+    -h|--help) usage; exit 0 ;;
+    -*) usage >&2; exit 2 ;;
+    *) LOG=$1 ;;
+  esac
+  shift
+done
+
+if [ "$MODE" = self ]; then
+  cmd_selftest
+  exit $?
+fi
+cmd_live "$LOG" "$DRY" "$SERIAL_OPT"

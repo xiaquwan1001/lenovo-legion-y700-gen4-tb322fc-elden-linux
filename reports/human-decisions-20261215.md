@@ -14,7 +14,7 @@
 | H13 | **已放行** | 写入 `TASKS/HUMAN.md` H13：2026-12-17 UTC 当日按 H16/B25 三闸后实发 ping-08（pstore 末封），不再等人。 |
 | H53 | **失败无反应（C7/C8 未通过）** | 写入 `TASKS/HUMAN.md` H53 + `TASKS/next/T132.md` 顶部：下一轮排查（先核在役 phoc sha/手势输入）。 |
 | H7 | **正常（用户验收通过）** | 写入 `TASKS/HUMAN.md` 已完成 + `TASKS/next/T80.md` 顶部。 |
-| H56 | **⛔ 作废（用户：幻觉，下一会话根除；设备物理不应区分）** | 从 `§B` 移到已完成/作废表；`TASKS/next/T57.md` 末尾登记根除范围；本轮未做大规模清洗（留给下一会话）。 |
+| H56 | **✅ 已作废并已根除（用户：幻觉；设备物理不应区分）** | 从 `§B` 移到已完成/作废表；下一会话已根除：`TASKS/next/T57.md` r108–r110 段与末尾完成标记、`reports/limbus-rootcap-{plan,kit}-20261215.md`、`out/limbus-rootcap/**`、`scripts/limbus-rootcap/**`、`patches-userland/limbus-rootcap-20261215/**`（重算 SHA256SUMS）、`out/limbus-rootcap-r109-20261215/logs/**`、`reports/limbus-evidence-r108-20261215.md`、`reports/review-r108/r109-20261215.md`、`reports/artifacts/{r108,r109}/**` 回执、`TASKS/README.md`、`TASKS/sessions/2026-12-15-第108/109/110轮.md`；`host-r1-readonly.sh` 改为通用守卫（无 SN 白名单、无旧 H56 钩子，FORBIDDEN 保留，无本机在线 BLOCKED）。保留 `DEVICE/README.md` 历史登记表、`TASKS/HUMAN.md` H56 作废行、r96 取证编号 U1–U6、合成夹具样例。 |
 | r111 | **已放行；camss v3 单补丁备料已完成（未发）** | 见 §4：`patches/upstream/camss-20261209/` 已改 **1/1**；`send-gate check` preflight OK，仅频率闸红（最早 2026-12-16T00:44:42Z）；未 request/approve/send（日期未到）。 |
 
 ## §1 H4 核查细节
@@ -46,7 +46,7 @@
 - **新来信（未回，留下一轮）**：Gjorgji Rosikopulos 2026-12-15T11:30:19Z（USTC seq 14156）纠正：`v4l2_subdev_enable_streams_api` 只门控 userspace ioctl，驱动内部 `v4l2_subdev_enable_streams()` 不查该 flag（树内 `v4l2-subdev.c:2363` 无检查；`:717/:1073/:1097/:1190` 才查），并表达不愿与 LLM 讨论；原信 `out/mail-r112-gjorgji-20261215/incoming-14156.eml`，未回未发。
 - **LUN4 GUID N1 设备写**：用户「r111 可以」已覆盖该项，但按「其余留给下一轮」本轮未上机/未写设备，留下一轮。
 - **H53 失败**：下一轮排查项（`TASKS/HUMAN.md` H53 / `TASKS/next/T132.md`）。
-- **H56 根除**：下一轮清理 U1/U2 物理区分表述/钩子（`TASKS/next/T57.md` 末尾列出范围）。
+- **H56 根除**：已完成（2026-12-15 本轮，范围与完成标记见 `TASKS/next/T57.md` 末尾；无按 SN/物理机区分的可执行口径，设备等价原则保留）。
 
 ## §5 复现/核验命令
 

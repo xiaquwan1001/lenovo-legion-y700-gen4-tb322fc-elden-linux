@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1593
+- 报告总数：1596
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -272,6 +272,7 @@
 | `g` | 1 | `g-e3a-gtk3-text-input-upstream-20261208.md` |
 | `g0` | 1 | `g0-fstype-zero-write-20261025.md` |
 | `g138` | 1 | `g138-breakpoint-attribution-20261208.md` |
+| `gjorgji` | 1 | `gjorgji-14156-reply-prep-20261215.md` |
 | `greetd` | 1 | `greetd-stop-verify-20261031.md` |
 | `gregkh` | 1 | `gregkh-coresight-applied-r87-20261212.md` |
 | `h14` | 1 | `h14-reboot-persist-r59-20261208.md` |
@@ -279,6 +280,7 @@
 | `h41` | 1 | `h41-review-r79-20261211.md` |
 | `h48` | 1 | `h48-upstream-refresh-r88-20261212.md` |
 | `h49` | 1 | `h49-h50-land-r88-20261212.md` |
+| `h53` | 1 | `h53-t132-swipe-diagnosis-20261215.md` |
 | `h9` | 1 | `h9-qcom-61-freshness-r54-20261208.md` |
 | `handoff` | 1 | `handoff-20261203-round4.md` |
 | `haptic` | 1 | `haptic-sound-fix-20261130.md` |
@@ -298,6 +300,7 @@
 | `libc` | 1 | `libc-musl-vs-glibc-20261011.md` |
 | `lockscreen` | 1 | `lockscreen-swipe-diag-20261129.md` |
 | `ltbox` | 1 | `ltbox-evaluation-20261118.md` |
+| `lun4` | 1 | `lun4-guid-n1-20261215.md` |
 | `m11` | 1 | `m11-pstore-state-probe-20261201.md` |
 | `m4c` | 1 | `m4c-loic-reply-draft-20261201.md` |
 | `m5` | 1 | `m5-dm-default-key-20261013.md` |
@@ -2652,6 +2655,10 @@
 
 - `g138-breakpoint-attribution-20261208.md` — G1-38 断点归属判定（2026-12-08，范式迁移 §5-B-2 裁决执行）
 
+## `gjorgji`（1）
+
+- `gjorgji-14156-reply-prep-20261215.md` — Gjorgji seq 14156 回信备料 + r112 发信排期（2026-12-15）
+
 ## `greetd`（1）
 
 - `greetd-stop-verify-20261031.md` — greetd 关机卡死修复现状核对（2026-10-31）
@@ -2679,6 +2686,10 @@
 ## `h49`（1）
 
 - `h49-h50-land-r88-20261212.md` — H49 + H50 落位报告（r88 lane D，2026-12-12）
+
+## `h53`（1）
+
+- `h53-t132-swipe-diagnosis-20261215.md` — H53 / T132 三指下滑“失败无反应”定因 + r96 修正件（2026-12-15 r112）
 
 ## `h9`（1）
 
@@ -2755,6 +2766,10 @@
 ## `ltbox`（1）
 
 - `ltbox-evaluation-20261118.md` — LTBox 评估：校验逻辑能否抽成 CLI / 接 MCP（R5）
+
+## `lun4`（1）
+
+- `lun4-guid-n1-20261215.md` — LUN4 GUID 侧对照 N1（r111 批待办落实，2026-12-15 r112）
 
 ## `m11`（1）
 

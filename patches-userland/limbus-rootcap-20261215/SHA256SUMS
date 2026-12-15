@@ -1,4 +1,4 @@
-baf10298a5ec843fbd5ceb8cac12af45704d9b419dacdfc7829f3e3cf4d39d2e  ./device-ftrace-rootcap.sh
+507f13e2e9f50f5b2208fca954dd1af55aa4dfd2396e9217c6d6c719f73adc10  ./device-ftrace-rootcap.sh
 7cea1c939bbc8b96da17d8980b0396a3ec83142bffba092646d68163c7a72969  ./device-mem-dump.sh
 bc502d1f640e3c7e96b55579f9285061e6554b5623f9e1fb381aae50d6fc2b15  ./fixtures/maps-bad-malformed.txt
 fc83e752d5cb8eefd0a916a1dfa656ee82c90c8ea7ef6b54df5e874344da8607  ./fixtures/maps-bad-oversize.txt
@@ -8,7 +8,7 @@ c9a2946696a0f3f90a6886ed865d64a3470bf7ccaf1e8a6ca63ee0668e3f920b  ./fixtures/mem
 2bd743ca2732d90ee2dbc0d2614292f52b4f380e321d4b241fefb3c42b497f1a  ./fixtures/probes-good.spec
 bc571ea79635dcb6b31b5d20df1132ef781401cd4e278ad497a15eb210a7bd4f  ./fixtures/props-bad-malformed.txt
 172c6a79ea17cecad8642648c17679ed9fbdff01cd073f406bb124ea1bafd799  ./fixtures/props-baseline-droidloom.txt
-6d09f9ed48bcced04207d550e5081ec2fcedb0fa4b2d849ca98a5788bca9ed7b  ./fixtures/props-captured-good.txt
+fa4afb4ff024222a770eca61d4aeb5b7a4b6018a34f53ab1f7e5fb4c588da114  ./fixtures/props-captured-good.txt
 7d302ca5163172286dc70feea6b6464782c5b5eff2849229cdeee41ddc4bdfbd  ./fixtures/sealing-reports-fixture/y.ro
 b1186feca08ab0b791e2305367bae00024d0836e46d653bb0e7a1084ef03c5b4  ./fixtures/sealing-reports-fixture/z.hkr
 b1c978e0355b369739bd7a413c3c8bd06ee5cd04ab1a757d1d44777734d0166f  ./fixtures/status-tracer0.txt
@@ -16,5 +16,5 @@ b7b9f890bc254356c8bb3fea9dedb7e55a7002f93fba8e1d030f3918d03d0f69  ./fixtures/sta
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./fixtures/trace-empty.txt
 c63f3e02799f72459a590b2bede30414092dc5b0fe3f747b4ced26d25b51bfb3  ./fixtures/trace-good.txt
 0a8dcb906c299f664f433ec492041b7755e361efc47f47e10c4131eb3cc35f79  ./fixtures/trace-no-app.txt
-1d95bc39e0dd158fc93de52a457733ec0377b73f7c98636d017398d6a12fc376  ./probes-stock-template.spec
-b5dbb08ad019d3dfab1da8a672e41ac5e2ccc10d88c4b57e6a39358daa038c5a  ./README.md
+37678b57ada4c6125dbf9bcf34bd20f72162eeef42a3c34ee3b99cc49b11ef69  ./probes-stock-template.spec
+64533b4f1cabaf9ee8c697056fdc4c737ebc2ec094b0db07d1d2066582941a8e  ./README.md

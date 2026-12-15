@@ -1,0 +1,88 @@
+Subject: [PATCH] cursor: save swipe screenshots under Screenshots/ and notify on success
+
+r95c wrote screenshots to XDG_PICTURES_DIR itself instead of its Screenshots/
+subdirectory, and sent no notification: a working gesture looked like a no-op.
+Also clear s_screenshot_in_flight on the D-Bus error path.
+
+---
+--- a/src/cursor.c	2026-12-13 21:27:32.146851747 +0800
++++ b/src/cursor.c	2026-12-15 20:32:21.344106203 +0800
+@@ -1278,10 +1278,10 @@
+  * Screenshot action for the three finger swipe down gesture.
+  *
+  * The compositor doesn't take the screenshot itself: we ask phosh via
+- * org.gnome.Shell.Screenshot which also handles saving the file, the
+- * clipboard, the notification and the thumbnail (see
+- * src/dbus/org.gnome.Shell.Screenshot.xml in phosh).  The call is async
+- * so the compositor main loop is never blocked by a slow screenshot.
++ * org.gnome.Shell.Screenshot which saves the file (see
++ * src/dbus/org.gnome.Shell.Screenshot.xml in phosh).  Notifications are
++ * not sent for this path, so phoc sends one itself after success.  The call
++ * is async so the compositor main loop is never blocked by a slow screenshot.
+  */
+ #define PHOC_SCREENSHOT_BUS_NAME "org.gnome.Shell.Screenshot"
+ #define PHOC_SCREENSHOT_OBJECT_PATH "/org/gnome/Shell/Screenshot"
+@@ -1303,32 +1303,54 @@
+   const char *filename_used = NULL;
+ 
+   reply = g_dbus_connection_call_finish (G_DBUS_CONNECTION (source_object), res, &error);
++  s_screenshot_in_flight = FALSE;
+   if (!reply) {
+     g_warning ("Screenshot request failed: %s", error->message);
+     return;
+   }
+ 
+   g_variant_get (reply, "(b&s)", &success, &filename_used);
+-  s_screenshot_in_flight = FALSE;
+-  if (!success)
++  if (!success) {
+     g_warning ("Screenshot request was refused by phosh (target '%s')", filename_used);
+-  else
+-    g_debug ("Screenshot request accepted (target '%s')", filename_used);
++    return;
++  }
++
++  g_debug ("Screenshot request accepted (target '%s')", filename_used);
++  g_autoptr (GVariant) actions = g_variant_new_strv (NULL, 0);
++  GVariantBuilder hints;
++  g_variant_builder_init (&hints, G_VARIANT_TYPE ("a{sv}"));
++  g_dbus_connection_call (G_DBUS_CONNECTION (source_object),
++                          "org.freedesktop.Notifications",
++                          "/org/freedesktop/Notifications",
++                          "org.freedesktop.Notifications",
++                          "Notify",
++                          g_variant_new ("(susss@asa{sv}i)",
++                                         "Screenshot", (guint32) 0,
++                                         "screenshot-symbolic",
++                                         "Screenshot saved",
++                                         filename_used,
++                                         actions, &hints, 5000),
++                          G_VARIANT_TYPE ("(u)"),
++                          G_DBUS_CALL_FLAGS_NONE,
++                          2000,
++                          NULL, NULL, NULL);
+ }
+ 
+ /* phosh's Screenshot() treats an empty filename as "put it on the clipboard"
+  * and then returns success without writing anything: pass a real path in the
+- * user's pictures directory instead.  The name mirrors what phosh itself
+- * generates for its own screenshots. */
++ * user's Screenshots directory instead, which is also where phosh stores its
++ * own screenshots.  The name mirrors what phosh generates for them. */
+ static char *
+ phoc_cursor_screenshot_filename (void)
+ {
+   g_autoptr (GDateTime) now = g_date_time_new_now_local ();
+   g_autofree char *stamp = g_date_time_format (now, "%Y-%m-%d %H:%M:%S");
+-  const char *dir = g_get_user_special_dir (G_USER_DIRECTORY_PICTURES);
++  const char *pictures = g_get_user_special_dir (G_USER_DIRECTORY_PICTURES);
++  g_autofree char *dir = pictures
++    ? g_build_filename (pictures, "Screenshots", NULL)
++    : g_build_filename (g_get_home_dir (), "Pictures", "Screenshots", NULL);
+ 
+-  if (!dir)
+-    dir = g_get_home_dir ();
++  g_mkdir_with_parents (dir, 0755);
+ 
+   for (int i = 0; i < 100; i++) {
+     g_autofree char *path = i == 0
