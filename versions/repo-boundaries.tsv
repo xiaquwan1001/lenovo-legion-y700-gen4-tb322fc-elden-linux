@@ -4,8 +4,6 @@ geekidos-linux	symlink-fork	ssh://git@ssh.github.com:443/GEEKiDoS/linux	elden-ar
 Y700-elden-linux	symlink-fork	https://github.com/xiaobai-Lethe/Y700-elden-linux.git	master	fcfdfba5868a4e621310ecd01cfd81b5cf510400	no	git -C Y700-elden-linux remote -v	历史 fork，28M 只读留档
 wt/t84-rotation-suggest	snapshot	(none)	(none)	(none)	yes	ls wt/t84-rotation-suggest | head	源码快照（phosh-0.58.0 拷贝 + tests/，无 .git）；整树归档件 backup/wt-archive-20261208/t84-rotation-suggest/tree.tar.zst；scripts/rotate-suggest-test.sh 依赖本路径
 build/elden-tree	pristine-clone	https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git	(detached)	aebb7274476403040d582c61478df8f4a7bf9cd3	no	git -C build/elden-tree remote -v	pristine 基线，只读
-build/g7-tree	worktree	https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git	(detached)	aebb7274476403040d582c61478df8f4a7bf9cd3	no	git -C build/g7-tree rev-parse --git-dir	elden-tree 的 worktree
-build/g7a-tree	worktree	https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git	(detached)	aebb7274476403040d582c61478df8f4a7bf9cd3	no	git -C build/g7a-tree rev-parse --git-dir	elden-tree 的 worktree
 build/daily	worktree	ssh://git@ssh.github.com:443/GEEKiDoS/linux	(detached)	4da9a8b69fc85fb1dd100c63f5a1b02eb730571a	yes	git -C build/daily rev-parse --git-dir	geekidos worktree，日常构建
 patches/upstream	patch-series	(none)	(none)	(none)	yes	ls patches/upstream | wc -l = 118	118 个系列目录 + SENT.md 台账
 patches-userland	patch-series	(none)	(none)	(none)	yes	ls patches-userland	用户态补丁

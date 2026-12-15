@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1557
+- 报告总数：1560
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -100,6 +100,7 @@
 | `q32` | 4 | `q32-matrix-20261024.md` |
 | `reboot` | 4 | `reboot-investigation-20261215-b.md` |
 | `research` | 4 | `research-next-20261102.md` |
+| `review` | 4 | `review-r104-20261215.md` |
 | `stale` | 4 | `stale-cmd-r104-20261215.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
 | `t101` | 4 | `t101-debug-img-20261204.md` |
@@ -132,7 +133,6 @@
 | `power` | 3 | `power-key-wake-triage-20261202.md` |
 | `r35` | 3 | `r35-reset-audit-laneA-timeline-20261206.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
-| `review` | 3 | `review-r104-20261215.md` |
 | `t127` | 3 | `t127-e3-r93-20261213.md` |
 | `t36` | 3 | `t36-e2e-20261202-b.md` |
 | `t55` | 3 | `t55-backspace-regression-20261203.md` |
@@ -144,6 +144,7 @@
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
 | `backlog` | 2 | `backlog-consistency-r65-20261208.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
+| `cleanup` | 2 | `cleanup-r105-20261215.md` |
 | `cloud` | 2 | `cloud-archive-20261203.md` |
 | `code` | 2 | `code-boundary-preinject-20261031.md` |
 | `coolapk` | 2 | `coolapk-publish-20261129.md` |
@@ -228,12 +229,12 @@
 | `c0` | 1 | `c0-android-baseline-20261011.md` |
 | `c4` | 1 | `c4-route-c-20261011.md` |
 | `c9` | 1 | `c9-cases-20261013.md` |
+| `cache` | 1 | `cache-cleanup-r105-20261215.md` |
 | `cam` | 1 | `cam-vk189-baseline-20261124.md` |
 | `capbatch` | 1 | `capbatch-vk194-20261127.md` |
 | `cell` | 1 | `cell-net-deploy-gate-20261203.md` |
 | `cellnet` | 1 | `cellnet-timeout-r87-20261212.md` |
 | `charge` | 1 | `charge-threshold-ineffective-20261202.md` |
-| `cleanup` | 1 | `cleanup-20261212.md` |
 | `closeout` | 1 | `closeout-q29-backlight-camera-20261023.md` |
 | `comms` | 1 | `comms-track-20261129.md` |
 | `consolidation` | 1 | `consolidation-20261014.md` |
@@ -1780,6 +1781,13 @@
 - `research-vertical-y700-lineage-20261101.md` — 纵向同产品线调研：Lenovo Legion Y700 五代（TB-9707F → TB323FU）与 Legion Tab 命名 —— 2026-11-01
 - `research-waydroid-sensors-hal-20261011.md` — 调研：Waydroid 传感器 HAL 的社区/上游经验（2026-10-11）
 
+## `review`（4）
+
+- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
+- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
+- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
+- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
+
 ## `stale`（4）
 
 - `stale-cmd-r104-20261215.md` — r104 lane D — 过时命令与主机侧过时脚本清理报告（2026-12-15）
@@ -1978,12 +1986,6 @@
 - `rayburst-redirect-ab-20261127.md` — rayburst / aria2-next「GitHub release 302→Azure SAS 空等 0 字节」三档 A/B（D20，2026-11-27）
 - `rayburst-redirect-hang-20261126.md` — rayburst 下载 GitHub release hang 取证（2026-11-26，只读取证）
 
-## `review`（3）
-
-- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
-- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
-- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
-
 ## `t127`（3）
 
 - `t127-e3-r93-20261213.md` — r93 L0 — 机判化两件：ydotoold A/B（E3）+ 录屏/区域选框机驱（T132 C5/C6）
@@ -2046,6 +2048,11 @@
 
 - `c1-noworkaround-20261013.md` — C1 端到端验收：去 workaround 后容器原生出网（vk126-c1）— 2026-10-13
 - `c1-iprule-vk95-20261011.md` — C1 内核侧根修：开启策略路由（`IP_ADVANCED_ROUTER` / `IP_MULTIPLE_TABLES`）— vk95（2026-10-11）
+
+## `cleanup`（2）
+
+- `cleanup-r105-20261215.md` — OUT 账本 + 内核构建树清理 · 第105轮 lane E（2026-12-15）
+- `cleanup-20261212.md` — 体积清理 —— `/tmp` 第一遍（2026-12-12 09:5x CST）
 
 ## `cloud`（2）
 
@@ -2440,6 +2447,10 @@
 
 - `c9-cases-20261013.md` — C9 验收用例整理（U1–U10）— 2026-10-13
 
+## `cache`（1）
+
+- `cache-cleanup-r105-20261215.md` — 第105轮 lane F · `~/elden-cache` 构建树清理（bundle 先行）· 2026-12-15
+
 ## `cam`（1）
 
 - `cam-vk189-baseline-20261124.md` — G1-5 相机基线复测（vk189 日常核，2026-11-24 设备窗轮）
@@ -2459,10 +2470,6 @@
 ## `charge`（1）
 
 - `charge-threshold-ineffective-20261202.md` — Research: `charge_control_end_threshold=80` 不生效（设备仍到 100% / Full / ~1 A）
-
-## `cleanup`（1）
-
-- `cleanup-20261212.md` — 体积清理 —— `/tmp` 第一遍（2026-12-12 09:5x CST）
 
 ## `closeout`（1）
 

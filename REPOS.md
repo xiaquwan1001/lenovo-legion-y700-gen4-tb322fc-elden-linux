@@ -10,7 +10,7 @@
 - **pristine 基线**：`build/elden-tree`（→ `~/elden-cache/build/elden-tree`，remote
   `https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git`，detached
   `aebb7274476403040d582c61478df8f4a7bf9cd3`）。**只读**，供 diff 基线；其 worktree：
-  `build/g7-tree`、`build/g7a-tree`（同一 HEAD）。
+  `build/g7-tree`、`build/g7a-tree`（同一 HEAD；**2026-12-15 r105 已归档删除**，bundle/脏树在 `backup/cache-r105-20261215/`，账 = `reports/cache-cleanup-r105-20261215.md`）。
 - **下游 payload（我方开发树）**：`geekidos-linux/`（= `linux/` symlink，勿再用 `linux/` 引用）。
   remote `gh443 ssh://git@ssh.github.com:443/GEEKiDoS/linux`（另有 mainline/stable/torvalds
   备用 remote），分支 `elden-archive/v7.2-elden`，HEAD `44137cb4e92976dcb9d914c0a581159f616f3c81`。
@@ -23,9 +23,9 @@
   回收动作 = `git -C ~/elden-cache/src/geekidos-linux worktree remove --force` 或 `rm -rf`（无 `.git` 的快照）。
   - `wt/nt36536-20261201`（`13713f7651075`，clean）· `wt/fastrpc-sensorspd-test`（`4da9a8b69fc85`，dirty 2 件已存档）
   - `wt/linux-7.4-rc3`（599M 裸残留）· `wt/linux-gs-7.4-rc3`（17M 裸残留）· `wt/dts-delta-g4-20261206`
-  - 仍在用：`build/daily`（`4da9a8b`）、`build/g7b-vk185`（`ec74c479`）—— gitdir 指向同一主仓，构建面不回收。
+  - 仍在用：`build/daily`（`4da9a8b`）—— gitdir 指向同一主仓，构建面不回收；`build/g7b-vk185` 的 prunable 登记已 2026-12-15 prune。
   - 判据（现查）：`git -C ~/elden-cache/src/geekidos-linux worktree list` 不再列出 `wt/` 项；
-    边界账 `versions/repo-boundaries.tsv` 已同步（47 行 / 0 failures）。
+    边界账 `versions/repo-boundaries.tsv` 已同步（2026-12-15：37 行 / 0 failures）。
 - **参考下游树（只读）**：`external/qcom-linux-sdm670-7.3`（Mobian
   `salsa.debian.org/Mobian-team/devices/kernels/qcom-linux.git`，detached `3c1fc08f…`）；
   `build/mobian-mr-20261129/qcom-linux`（指向 `git@salsa.debian.org:xuqianhui/qcom-linux.git`
