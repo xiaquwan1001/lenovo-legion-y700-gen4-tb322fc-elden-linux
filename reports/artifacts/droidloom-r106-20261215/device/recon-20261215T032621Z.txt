@@ -1,0 +1,221 @@
+=== recon 20261215T032621Z (UTC) ===
+--- host: droidloom identity
+7.4.0-rc6-debug-vk189-suspend-rustbinder-gecf6cff7cb06
+"release": 66
+0
+-- user sockets
+-- socket files
+总计 4
+srw-rw-rw- 1 xuqianhui1001 xuqianhui1001  0 12月15日 09:39 audio.sock
+srw-rw-rw- 1 xuqianhui1001 xuqianhui1001  0 12月15日 09:39 brightness.sock
+srw-rw-rw- 1 xuqianhui1001 xuqianhui1001  0 12月15日 09:39 camera.sock
+drwxrwxr-x 2 xuqianhui1001 xuqianhui1001 40 12月15日 09:39 clipboard-kEjXWe
+srw-rw-rw- 1 xuqianhui1001 xuqianhui1001  0 12月15日 09:39 clipboard.sock
+srw-rw-rw- 1 xuqianhui1001 xuqianhui1001  0 12月15日 09:39 credential.sock
+srw-rw-rw- 1 xuqianhui1001 xuqianhui1001  0 12月15日 09:39 fingerprint.sock
+srw-rw-rw- 1 xuqianhui1001 xuqianhui1001  0 12月15日 09:39 gpu.sock
+srw-rw-rw- 1 xuqianhui1001 xuqianhui1001  0 12月15日 09:39 haptics.sock
+srw-rw-rw- 1 xuqianhui1001 xuqianhui1001  0 12月15日 09:39 links.sock
+srw-rw-rw- 1 xuqianhui1001 xuqianhui1001  0 12月15日 09:39 location.sock
+drwx------ 2 xuqianhui1001 xuqianhui1001 40 12月15日 09:39 media
+srw-rw-rw- 1 xuqianhui1001 xuqianhui1001  0 12月15日 09:39 media.sock
+srw-rw-rw- 1 xuqianhui1001 xuqianhui1001  0 12月15日 09:39 native-bridge.sock
+srw-rw-rw- 1 xuqianhui1001 xuqianhui1001  0 12月15日 09:39 notifications.sock
+-rw------- 1 xuqianhui1001 xuqianhui1001 74 12月15日 09:39 notifications.state
+srw-rw-rw- 1 xuqianhui1001 xuqianhui1001  0 12月15日 09:39 text-input.sock
+srw-rw-rw- 1 xuqianhui1001 xuqianhui1001  0 12月15日 09:39 volume.sock
+-- processes
+xuqianh+    1283 droidloom-braun /usr/bin/python3 /usr/local/libexec/droidloom-braun-camera-stub
+xuqianh+    1312 python3         python3 /usr/local/bin/droidloom-sensors-stub.py
+root        1360 droidloomd      /usr/bin/droidloomd
+xuqianh+    2103 droidloom-wayla /usr/bin/droidloom-wayland
+root        2177 unshare         unshare --mount --pid --mount-proc --ipc --uts --fork --kill-child=KILL --propagation=private /usr/bin/droidloom-supervisor development-enter --spec /etc/droidloom/cell.json
+xuqianh+    2193 droidloom-appli /usr/bin/droidloom-applications
+xuqianh+    2230 droidloomctl    /usr/bin/droidloomctl supervise --cell
+1069        2700 droidloom-lmkd- /vendor/bin/droidloom-lmkd-compat
+root        3887 droidloom-authe /vendor/bin/hw/droidloom-authentication-service
+1047        3888 android.hardwar /vendor/bin/hw/android.hardware.camera.provider-service.droidloom
+1000        3890 android.hardwar /vendor/bin/hw/android.hardware.graphics.composer3-service.droidloom
+1000        3892 android.hardwar /vendor/bin/hw/android.hardware.vibrator-service.droidloom
+1021        3895 android.hardwar /vendor/bin/hw/android.hardware.gnss-service.droidloom
+1000        3896 android.hardwar /vendor/bin/hw/android.hardware.power-service.droidloom
+1041        3900 android.hardwar /apex/com.android.hardware.audio.droidloom/bin/hw/android.hardware.audio.service-aidl.droidloom
+1041        3901 android.hardwar /apex/com.android.hardware.audio.droidloom/bin/hw/android.hardware.audio.effect.service-aidl.example
+xuqianh+    3952 droidloom-devic /usr/bin/droidloom-devices
+1010        3958 wificond        /droidloom/wifi/wificond
+1010        5818 android.hardwar /vendor/bin/hw/android.hardware.wifi.supplicant-service.droidloom
+10103       6070 .droidloom.home com.android.droidloom.home
+xuqianh+    6217 droidloom-audio /usr/bin/droidloom-audio --socket /run/user/1001/droidloom/audio.sock
+10102       6427 d.droidloom.ime com.android.droidloom.ime
+-- audio units
+○ droidloom-audio.socket - Droidloom private Android audio and media volume endpoints
+     Loaded: loaded (/usr/lib/systemd/user/droidloom-audio.socket; static)
+     Active: inactive (dead)
+   Triggers: ● droidloom-audio.service
+     Listen: /run/user/0/droidloom/audio.sock (SequentialPacket)
+             /run/user/0/droidloom/volume.sock (SequentialPacket)
+-- wpctl
+Could not connect to PipeWire
+-- device-owners
+0
+--- host: user=1001 audio/wpctl
+● droidloom-audio.socket - Droidloom private Android audio and media volume endpoints
+     Loaded: loaded (/usr/lib/systemd/user/droidloom-audio.socket; static)
+     Active: active (running) since Tue 2026-12-15 09:39:14 CST; 1h 47min ago
+ Invocation: 1b960d035e3049878d00de2ba434b786
+   Triggers: ● droidloom-audio.service
+     Listen: /run/user/1001/droidloom/audio.sock (SequentialPacket)
+             /run/user/1001/droidloom/volume.sock (SequentialPacket)
+  droidloom-adb-server.service   loaded active   running   [systemd-run] /usr/bin/env -i PATH=/usr/bin:/bin:/run/current-system/sw/bin "HOME=\${HOME}" "USER=\${USER}" "LOGNAME=\${LOGNAME}" adb start-server
+  droidloom-applications.service loaded active   running   Droidloom native application catalog and theme
+  droidloom-audio.service        loaded active   running   Droidloom host audio broker
+  droidloom-devices.service      loaded active   running   Droidloom host haptics, camera, fingerprint, location and brightness broker
+  droidloom-gpu.service          loaded inactive dead      Droidloom GPU server: Android Vulkan on the host driver
+  droidloom-recovery.service     loaded active   running   Droidloom Android cell crash recovery
+  droidloom.service              loaded active   running   Droidloom Android application runtime
+  droidloom-audio.socket         loaded active   running   Droidloom private Android audio and media volume endpoints
+  droidloom-devices.socket       loaded active   running   Droidloom private Android haptics, camera, fingerprint, credential, location and brightness endpoints
+  droidloom-gpu.socket           loaded active   listening Droidloom GPU forwarding endpoint
+PipeWire 'pipewire-0' [1.6.11, xuqianhui1001@elden, cookie:3166563895]
+ └─ Clients:
+        33. WirePlumber                         [1.6.11, xuqianhui1001@elden, pid:1948]
+        34. pipewire                            [1.6.11, xuqianhui1001@elden, pid:1954]
+        48. WirePlumber [client]                [1.6.11, xuqianhui1001@elden, pid:1948]
+        75. Phone Shell Volume Control          [1.6.11, xuqianhui1001@elden, pid:2117]
+        76. phosh                               [1.6.11, xuqianhui1001@elden, pid:2117]
+        77. GNOME Volume Control Media Keys     [1.6.11, xuqianhui1001@elden, pid:3066]
+        78. xdg-desktop-portal                  [1.6.11, xuqianhui1001@elden, pid:3396]
+        79. pw-cat                              [1.6.11, xuqianhui1001@elden, pid:5608]
+        85. Droidloom volume                    [1.6.11, xuqianhui1001@elden, pid:6217]
+        86. wpctl                               [1.6.11, root@elden, pid:129909]
+
+Audio
+ ├─ Devices:
+ │      51. 内置音频                        [alsa]
+ │  
+ ├─ Sinks:
+ │  *   52. 内置音频 Speaker playback       [vol: 0.30]
+ │  
+ ├─ Sources:
+ │  *   53. 内置音频 Internal analog microphone (WCD939x AMIC1) [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        80. pw-cat                                                      
+             81. output_FL       > Speaker playback:playback_FL	[active]
+             82. output_FR       > Speaker playback:playback_FR	[active]
+
+Video
+ ├─ Devices:
+ │      44. Qualcomm Camera Subsystem           [v4l2]
+ │      45. Qualcomm Camera Subsystem           [v4l2]
+ │      46. Iris Encoder                        [v4l2]
+ │      47. Iris Decoder                        [v4l2]
+ │      54. Qualcomm Camera Subsystem           [v4l2]
+ │      55. Qualcomm Camera Subsystem           [v4l2]
+ │      56. Qualcomm Camera Subsystem           [v4l2]
+ │      57. Qualcomm Camera Subsystem           [v4l2]
+ │      58. Qualcomm Camera Subsystem           [v4l2]
+ │      59. Qualcomm Camera Subsystem           [v4l2]
+ │      60. Qualcomm Camera Subsystem           [v4l2]
+ │      61. Qualcomm Camera Subsystem           [v4l2]
+ │      62. Qualcomm Camera Subsystem           [v4l2]
+ │      63. Qualcomm Camera Subsystem           [v4l2]
+ │      64. Qualcomm Camera Subsystem           [v4l2]
+ │      65. Qualcomm Camera Subsystem           [v4l2]
+ │      66. Qualcomm Camera Subsystem           [v4l2]
+ │      67. Qualcomm Camera Subsystem           [v4l2]
+ │      68. Qualcomm Camera Subsystem           [v4l2]
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+ └─ Default Configured Devices:
+         0. Audio/Sink    bluez_output.4C_99_92_32_D6_65.1
+         1. Audio/Source  alsa_input.platform-sound.HiFi__Mic__source
+--- cell: adb (10.177.0.2:5555 only)
+--release
+37
+--audio-features
+feature:android.hardware.audio.output
+--audio-policy
+ TTS output not available
+ Available output devices (1):
+ Available input devices (1):
+       Group: 5 stream: AUDIO_STREAM_TTS
+       Group: 5 stream: AUDIO_STREAM_TTS
+       Group: 5 stream: AUDIO_STREAM_TTS
+       Group: 5 stream: AUDIO_STREAM_TTS
+       Group: 5 stream: AUDIO_STREAM_TTS
+    -AUDIO_STREAM_TTS (id: 5)
+       Streams: AUDIO_STREAM_TTS(9)  
+--audio-services
+19	android.hardware.audio.core.IConfig/default: [android.hardware.audio.core.IConfig]
+20	android.hardware.audio.core.IModule/default: [android.hardware.audio.core.IModule]
+21	android.hardware.audio.effect.IFactory/default: [android.hardware.audio.effect.IFactory]
+40	android.media.audio.IHalAdapterVendorExtension/default: [android.media.audio.IHalAdapterVendorExtension]
+63	audio: [android.media.IAudioService]
+146	media.audio_flinger: [android.media.IAudioFlingerService]
+147	media.audio_policy: [android.media.IAudioPolicyService]
+--drm
+24	android.hardware.drm.IDrmFactory/clearkey: [android.hardware.drm.IDrmFactory]
+0
+Can't find service: media.drm
+--audio-hal
+--cmd-list
+android.hardware.audio.core.IConfig/default
+android.hardware.audio.core.IModule/default
+android.hardware.audio.effect.IFactory/default
+android.hardware.media.c2.IComponentStore/software
+android.media.audio.IHalAdapterVendorExtension/default
+audio
+media.audio_flinger
+media.audio_policy
+media.camera
+media.camera.proxy
+media.extractor
+media.metrics
+media.player
+media.resource_manager
+media.resource_observer
+media_communication
+media_metrics
+media_projection
+media_router
+media_session
+--bin-probe
+am
+app_process
+cmd
+tinycap
+tinyplay
+--packages
+package:com.android.providers.media.module
+package:com.android.music
+package:com.android.settings
+package:org.droidloom.settings.overlay
+package:com.android.musicfx
+package:com.android.providers.settings
+package:com.android.settings.intelligence
+package:com.android.soundpicker
+--input
+  Devices:
+    EventHub Devices: [ -1 ] 
+    EventHub Devices: [ 1 ] 
+    mCanceledDevices: {}
+--windows
+  Window #0 Window{69bff8c u0 PointerLocation - display 0}:
+  Window #1 Window{f6eaf22 u0 InputMethod}:
+  Window #2 Window{34fbb11 u0 com.android.droidloom.home/com.android.droidloom.home.HomeActivity}:
+--- host: wl / windows / input tooling
+/usr/bin/wtype
+/usr/bin/ydotool
+/usr/bin/wlrctl
+/usr/bin/wl-copy

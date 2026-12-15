@@ -1,0 +1,4 @@
+arm	verdict	reason	contract	red_frac	page_finished	apk	apk_sha256
+webview-on	PASS	page-rendered	ok	0.8854	1	atl-webview-probe-page.apk	4714e402f5f4b7a1dbaa90e59eefd8977979d573a8d7019436b09c8eb258c01a
+webview-off	FAIL	webview-unavailable	ok	0	0	atl-webview-probe-page.apk	4714e402f5f4b7a1dbaa90e59eefd8977979d573a8d7019436b09c8eb258c01a
+webview-blank	FAIL	negative-control-blank	ok	0	0	atl-webview-probe-blank.apk	1dd28a74678264ced8f6c2f69b05b1d4688354179a6ffdec29c307eb90c1a98a

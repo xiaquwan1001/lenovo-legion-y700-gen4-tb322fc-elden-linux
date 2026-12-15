@@ -1,0 +1,14 @@
+arm=webview-on
+verdict=PASS
+reason=page-rendered
+detail=page_finished=1 red_frac=0.8854 >= 0.15
+contract=ok
+red_frac_max=0.8854
+red_min=0.15
+page_finished_lines=1
+apk=atl-webview-probe-page.apk
+apk_sha256=4714e402f5f4b7a1dbaa90e59eefd8977979d573a8d7019436b09c8eb258c01a
+env_spec=WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1
+atl_prefix=/home/xuqianhui/y700-elden/out/atl-offset-size-20261214/prefix
+sandbox_rc=0
+atl_log=/home/xuqianhui/y700-elden/out/atl-webview-20261215/run-webview-on/atl-webview-probe-page/raw/atl.log

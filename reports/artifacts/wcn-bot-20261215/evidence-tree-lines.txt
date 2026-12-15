@@ -1,0 +1,79 @@
+# 树证据读数（基线 v7.4-rc5 = fe6ff8d5d675c，树 = ~/elden-cache/trees/active/wcn-bot-v6-20261215，干净）
+# 采于 2026-12-15（r106 lane A）。下列 file:line 均在该 commit 上现查。
+
+== Documentation/devicetree/bindings/writing-bindings.rst
+55:   - DO use fallback compatibles when devices are the same as or a superset of
+60:   - DON'T add fake fallback compatibles when software cannot use such to match
+68:   - DO add new compatibles in case there are new features or bugs.
+70:   - DO use a SoC-specific compatible for all SoC devices, followed by a
+85:- DON'T add properties to avoid a specific compatible. DON'T add properties if
+
+== drivers/bluetooth/btqca.c（当前主线，已含 30209aeff75f）
+750: int qca_uart_setup(struct hci_dev *hdev, uint8_t baudrate,
+751:                    enum qca_btsoc_type soc_type, struct qca_btsoc_version ver,
+752:                    const char *firmware_name, const char *rampatch_name)
+784:     if (rampatch_name) {
+785:             snprintf(config.fwname, sizeof(config.fwname), "qca/%s", rampatch_name);
+826:         case QCA_WCN7850:
+827:             snprintf(config.fwname, sizeof(config.fwname),
+828:                      "qca/hmtbtfw%02x.tlv", rom_ver);
+868:     if (firmware_name) {
+870:             if (qca_filename_has_extension(firmware_name)) {
+871:                 snprintf(config.fwname, sizeof(config.fwname), "qca/%s", firmware_name);
+873:                 qca_read_fw_board_id(hdev, &boardid);
+874:                 qca_get_nvm_name_by_board(config.fwname, ..., firmware_name, soc_type, ver, 0, boardid);
+920:         case QCA_WCN7850:
+921:             qca_get_nvm_name_by_board(config.fwname, sizeof(config.fwname),
+922:                     "hmtnv", soc_type, ver, rom_ver, boardid);
+
+== drivers/bluetooth/hci_qca.c
+222: struct qca_serdev { ... const char *firmware_name[2]; ... }
+233:     const char *firmware_name[2];
+257: static const char *qca_get_firmware_name(struct hci_uart *hu)   -> firmware_name[0]
+268: static const char *qca_get_rampatch_name(struct hci_uart *hu)   -> firmware_name[1]
+2448: device_property_read_string_array(&serdev->dev, "firmware-name",
+2449:                                  qcadev->firmware_name, ARRAY_SIZE(qcadev->firmware_name));
+2826-2833: qca_bluetooth_of_match[]（无 qcom,wcn7861-bt；2832 = wcn7850-bt -> qca_soc_data_wcn7850）
+2241: static const struct qca_device_data qca_soc_data_wcn7850
+
+== drivers/bluetooth/btqca.h
+147-161: enum qca_btsoc_type { ... QCA_WCN6855, QCA_WCN7850 };   （无 QCA_WCN7861）
+
+== Documentation/devicetree/bindings/net/bluetooth/qcom,bluetooth-common.yaml
+14:   firmware-name:
+15-    minItems: 1
+16-    items:
+17-      - description: specify the name of nvm firmware to load
+18-      - description: specify the name of rampatch firmware to load
+
+== Documentation/devicetree/bindings/net/bluetooth/qcom,wcn6750-bt.yaml
+15-23:
+  compatible:
+    oneOf:
+      - items:
+          - enum:
+              - qcom,wcn6755-bt
+          - const: qcom,wcn6750-bt
+      - enum:
+          - qcom,wcn6750-bt
+
+== 树内 QCA6698 板级先例（同 IP 不同固件 ⇒ 既有 compatible + 两枚 firmware-name，无专属 compatible）
+arch/arm64/boot/dts/qcom/lemans-ride-common.dtsi:1063: compatible = "qcom,wcn6855-bt";
+arch/arm64/boot/dts/qcom/lemans-ride-common.dtsi:1064: firmware-name = "QCA6698/hpnv21", "QCA6698/hpbtfw21.tlv";
+arch/arm64/boot/dts/qcom/qcs615-ride.dts:614-615        （同两行）
+arch/arm64/boot/dts/qcom/qcs8300-ride.dts:831-832        （同两行）
+arch/arm64/boot/dts/qcom/talos-evk-som.dtsi:531-532      （同两行）
+
+== 上游 commit
+86029c6025292  dt-bindings: net: bluetooth: qca: Expand firmware-name property
+     Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@linaro.org>
+     "shares the same IP core as the WCN6855 but has different RF components and RAM
+      sizes, requiring new firmware files"; 配置 = "...hpnv21.bin", "...hpbtfw21.tlv"
+a4c5a468c6329  Bluetooth: qca: Update firmware-name to support board specific nvm
+30209aeff75f  Bluetooth: qca: Expand firmware-name to load specific rampatch
+     （加 rampatch_name 参数；hci_qca.c 改 firmware_name[2] + string_array 读取）
+     其父提交（30209aeff75f^）行为：hci_qca.c:231 const char *firmware_name（标量，:2312
+     device_property_read_string）；btqca.c 无 rampatch_name 分支（:785 签名仅 firmware_name）
+
+== gcc/build 侧：dt_binding_check 通过 make dt_binding_check DT_SCHEMA_FILES=...
+（日志 reports/artifacts/wcn-bot-20261215/dtbc-v6-positive.log）

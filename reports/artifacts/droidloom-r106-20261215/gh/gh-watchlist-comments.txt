@@ -1,0 +1,10 @@
+---- #119 comments
+  id=7649240748	xiaquwan1001	2026-12-12T09:35:14Z	I hit this on a desktop-Linux host and did the smallest experiment that isolates where the gap is. Result: on a host with no `braun`, the ce
+---- #121 comments
+  id=7673623129	xiaquwan1001	2026-12-13T13:58:54Z	Update after building a prototype, in case it changes the trade-off.  Image side: five files added to `vendor.raw.img` (sensors HAL, its ini
+---- #106 comments
+  id=7457230175	xiaquwan1001	2026-12-06T12:15:50Z	The Ubuntu/Debian packages in `dist/distros` are converted from the x86_64 pacman packages, so there is no aarch64 path through them. A nati
+---- #111 comments
+  id=7654319777	synthia-si[bot]	2026-12-12T15:28:01Z	Fixed in release 65. `droidloomctl start` (and restart) now clears the failed and start-limit state of Droidloom's user units first, so a st
+---- #112 comments
+  id=7654329036	synthia-si[bot]	2026-12-12T15:28:24Z	This is by design. Each build compares the base images' SHA-256 with the published `aarch64/base.json`, and the aarch64 base has not changed

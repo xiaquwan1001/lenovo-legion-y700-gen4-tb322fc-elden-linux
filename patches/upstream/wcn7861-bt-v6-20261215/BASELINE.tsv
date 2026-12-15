@@ -1,0 +1,10 @@
+# wcn7861-bt-v6-20261215 的 pre-image 基线（与 v5 同：mainline v7.4-rc5 = fe6ff8d5d675c）。
+# 单补丁只改既有 qcom,wcn7850-bt.yaml ⇒ 只登记被改 blob（apply 前 / 后）。
+Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml	pre	8108ef83e99b9ea5a09d088c9fc92aac2e9b879d
+Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml	post	ad811ed28c4f42510c9da09eb700031e7cb81f8d
+# 输入 sha：
+#   v6 补丁（本目录 0001，2026-12-15 出件）sha256 = de060aa31c110df0abf2176216334a4f14d843e20cb9b14b4b1c3af350de792a（90 行）
+#   v5 补丁（上一版，已实发 2026-12-15T00:43:21Z）sha256 = 389cb8f9da75a4d3a81f96a8041c553d46431f9780099b30a18fd4ed2cd31080
+#   v6 相对 v5：YAML diff 逐字节相同；只改 commit message（写入 86029c6025292/QCA6698 先例 + 为何必填），
+#   补丁头/日期/From 随新 commit 重生成。
+# 造补丁的临时树 = ~/elden-cache/trees/active/wcn-bot-v6-20261215（tree-lease owner y700-elden:r106-wcn-bot）。

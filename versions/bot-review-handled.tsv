@@ -228,3 +228,4 @@ b054414e0b6b4846	-	-	dup-of 85e4f65ca7c766d0（r85 triage）：同系列 191792 
 c320e94c7df98ce3	-	-	true-open（r85 triage）：落点已迁 elden-dts，但现树板 DTS wl2868c 无 vsys/vin7-supply（grep=0）⇒ 未消	2026-12-12
 01c9f609f93e283e	-	-	true-open（r85 triage）：现树 sm8750.dtsi 仅 cci1（:3396）无 cci2 ⇒ omission 未消，落点在 SoC dtsi/elden-dts 面	2026-12-12
 68d8fceb756c2219	-	-	true-open（r85 triage）：落点已迁出本系列，CCI sleep pinctrl 是否仍 mux 到 gpio 未复验（bot 无详情段）	2026-12-12
+bfdb5d3ab216a830	wcn7861-bt-v5-20261208	[Medium] dt-bindings: qcom,wcn7850-bt: fake fallback with mandatory firmware-name	partial-accept（r106 lane A）：核心诉求（standalone+可选 firmware-name）有据反驳（主线已接受 fallback+两枚 firmware-name，commit 86029c6025292 Acked-by Krzysztof，QCA6698 板级先例 4 处）；接受可读性批评 ⇒ v6 只重写 commit message（YAML diff 与 v5 逐字节相同），三门+NEG 全绿；未外发/待审批（分诊见 reports/wcn-bot-v5-triage-20261215.md）	2026-12-15

@@ -1,0 +1,39 @@
+=== q=muted
+=== q=opControlAudio
+=== q=OP_CONTROL_AUDIO
+=== q=audio muted
+=== q=audio silent
+=== q=sensor
+#121	open	comments=1	2026-12-13T13:58:54Z	Sensors never reach the cell: no sensors HAL in the image, and no `sensors` endpoint in th
+=== q=camera
+#119	open	comments=1	2026-12-12T09:35:14Z	[Feature Request] Support Host Camera Forwarding on Desktop Linux
+#121	open	comments=1	2026-12-13T13:58:54Z	Sensors never reach the cell: no sensors HAL in the image, and no `sensors` endpoint in th
+#46	closed	comments=1	2026-11-28T22:44:43Z	Camera: JPEG BLOB photo capture silently fails due to 16,384-pixel width bound in BufferMe
+#37	open	comments=2	2026-12-13T02:41:21Z	Feature request - Add keyboard and mouse mappers
+#110	closed	comments=1	2026-12-12T15:28:18Z	Invisible ANR dialog steals input focus when its app has no host window
+=== q=debian
+#106	open	comments=1	2026-12-06T12:15:50Z	[Feature] ARM64 builds for Debian
+#119	open	comments=1	2026-12-12T09:35:14Z	[Feature Request] Support Host Camera Forwarding on Desktop Linux
+#112	closed	comments=1	2026-12-12T15:28:25Z	aarch64 droidloom-base is still 0.1.0-49 while x86_64 has 0.1.0-62
+#18	closed	comments=1	2026-12-03T09:36:26Z	Feature Request - Packages for other distros
+#117	closed	comments=1	2026-12-12T15:28:04Z	[nixos] gapps option takes no effect after rebuild: before-start skips setup on NixOS
+#65	closed	comments=4	2026-11-28T22:25:57Z	Placeholder IME: showSoftInput always fails (onFailed at PHASE_IME_ON_SHOW_SOFT_INPUT_TRUE
+#14	closed	comments=4	2026-12-04T09:32:34Z	add universal package format
+#48	closed	comments=2	2026-12-03T09:31:57Z	[Bug] Virtual Wi-Fi "Droidloom" gets permanently disabled on captive-portal validation fai
+#111	closed	comments=1	2026-12-12T15:28:02Z	A failed cell start wedges droidloom.service in start-limit-hit
+#75	closed	comments=1	2026-12-03T09:31:54Z	Key injection forwards raw evdev codes, so virtual keyboards (host OSK) type the wrong key
+#69	closed	comments=1	2026-12-04T12:23:46Z	Graphical Android IMEs are never presented on the host (Trime/Fossify), so selecting one y
+#25	closed	comments=6	2026-12-04T09:28:34Z	Support for Fedora and Ubuntu
+=== q=start-limit
+#111	closed	comments=1	2026-12-12T15:28:02Z	A failed cell start wedges droidloom.service in start-limit-hit
+#113	closed	comments=1	2026-12-12T15:27:58Z	droidloom-gpu.service cannot create /dev/nvidia*: NoNewPrivileges blocks nvidia-modprobe, 
+#37	open	comments=2	2026-12-13T02:41:21Z	Feature request - Add keyboard and mouse mappers
+#109	closed	comments=2	2026-12-12T15:28:14Z	Hangs apps on clipboard copy and paste when item is an image
+#56	closed	comments=2	2026-11-28T23:56:13Z	[Bug] ip failed (exit status: 1)
+#116	closed	comments=1	2026-12-12T15:28:00Z	[nixos] package user units start in the GDM greeter session; polkit prompt loops on the lo
+#114	closed	comments=1	2026-12-12T15:28:12Z	Cell keeps the GPU socket inode: restarting droidloom-gpu.socket silently disconnects ever
+#17	closed	comments=10	2026-11-16T10:33:13Z	KWin/Plasma unsupported: hard bind of wlroots-only `zwlr_output_power_manager_v1`, then no
+#10	closed	comments=3	2026-11-16T10:24:20Z	niri: presenter exits with "Wayland global bind failure" (missing wp_linux_drm_syncobj_man
+#55	closed	comments=1	2026-12-04T10:05:03Z	[Bug] 100% direct-layer import cache thrashing on 144 Hz high-res displays (5-buffer BLAST
+=== q=aarch64 base
+#112	closed	comments=1	2026-12-12T15:28:25Z	aarch64 droidloom-base is still 0.1.0-49 while x86_64 has 0.1.0-62

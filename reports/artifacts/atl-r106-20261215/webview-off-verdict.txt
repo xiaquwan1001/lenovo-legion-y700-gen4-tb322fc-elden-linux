@@ -1,0 +1,14 @@
+arm=webview-off
+verdict=FAIL
+reason=webview-unavailable
+detail=env-unset: page_finished=0 red_frac=0 < 0.15（默认 stub，决策⑤ 记归因）
+contract=ok
+red_frac_max=0
+red_min=0.15
+page_finished_lines=0
+apk=atl-webview-probe-page.apk
+apk_sha256=4714e402f5f4b7a1dbaa90e59eefd8977979d573a8d7019436b09c8eb258c01a
+env_spec=-u ATL_UGLY_ENABLE_WEBVIEW WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1
+atl_prefix=/home/xuqianhui/y700-elden/out/atl-offset-size-20261214/prefix
+sandbox_rc=0
+atl_log=/home/xuqianhui/y700-elden/out/atl-webview-20261215/run-webview-off/atl-webview-probe-page/raw/atl.log

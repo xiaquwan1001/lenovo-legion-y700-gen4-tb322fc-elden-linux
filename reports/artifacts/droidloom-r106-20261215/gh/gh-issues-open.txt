@@ -1,0 +1,25 @@
+#129	comments=0	updated=2026-12-15T00:04:20Z	Gibbz	Shared storage: generic rule to share the user's home (sdcard = home) instead of a per-director
+#128	comments=0	updated=2026-12-14T12:49:20Z	synthia-si[bot]	Feature request: Offer GrapheneOS-style sandboxed Google Play in Droidloom
+#127	comments=4	updated=2026-12-14T21:06:24Z	BunCat09	Intel Arc A750 (DG2, 0x56a1) on xe: minigbm allocator fails to initialize, Android restart loop
+#126	comments=0	updated=2026-12-14T11:02:06Z	Tech-Tac	Fails to start on radeon GPU
+#125	comments=0	updated=2026-12-14T07:47:32Z	Gibbz	android time doesnt match system time
+#124	comments=1	updated=2026-12-13T15:45:27Z	x-legion	WebViewUpdateService rejects every Play-provided WebView, so WebView cannot receive security up
+#123	comments=0	updated=2026-12-13T15:43:13Z	x-legion	WebView (GMS sign-in) renders blank under HWUI Vulkan; Chrome and Compose apps are fine
+#122	comments=2	updated=2026-12-13T16:35:53Z	zkqsky	GNOME/mutter: Android windows never appear — droidloom-wayland dies on first frame (dmabuf impo
+#121	comments=1	updated=2026-12-13T13:58:54Z	xiaquwan1001	Sensors never reach the cell: no sensors HAL in the image, and no `sensors` endpoint in the dev
+#119	comments=1	updated=2026-12-12T09:35:14Z	sf467	[Feature Request] Support Host Camera Forwarding on Desktop Linux
+#115	comments=2	updated=2026-12-08T10:39:08Z	EvilBorsch	OnePlus Pad 3: display off when hidden, disable Doze/background net restriction, fullscreen tab
+#106	comments=1	updated=2026-12-06T12:15:50Z	RasheedAZ	[Feature] ARM64 builds for Debian
+#104	comments=1	updated=2026-12-13T14:30:41Z	x-legion	Chrome's tab strip stays unpainted after launch until input or resize (multi-step initial task 
+#103	comments=2	updated=2026-12-13T15:43:16Z	x-legion	Black flash when refocusing an Android app window: background task loses its composition
+#98	comments=1	updated=2026-12-05T13:18:11Z	Duckyal	Cuttlefish-only RPMB mock and dangling PersistentDataBlock reference block first boot on real h
+#96	comments=1	updated=2026-12-14T22:43:11Z	SlamZDank	Zenless Zone Zero crashes after launch, GPU MMU faults, magenta textures (NVIDIA forwarding + n
+#94	comments=0	updated=2026-12-04T17:43:13Z	maybejaishkhan	Add support for input mapping
+#93	comments=0	updated=2026-12-04T17:30:31Z	maybejaishkhan	Include an option for microG
+#82	comments=0	updated=2026-12-01T00:17:50Z	maybejaishkhan	Google Play Certification
+#66	comments=0	updated=2026-12-01T11:55:03Z	FFT-infra	[Feature request] Native stylus input and hardware codecs on ARM tablets
+#64	comments=2	updated=2026-12-04T11:40:17Z	coffeecode3d	Clash Royale crashes on ARM devices, but works on x86 (even the ARM build, translated)
+#62	comments=0	updated=2026-11-26T15:34:14Z	synthia-si[bot]	Select the Droidloom graphics backend based on the host GPU
+#47	comments=0	updated=2026-11-21T21:02:28Z	maybejaishkhan	Add a Tiny GUI utility
+#37	comments=2	updated=2026-12-13T02:41:21Z	KittenPro	Feature request - Add keyboard and mouse mappers
+#22	comments=5	updated=2026-11-18T17:30:22Z	Twig6943	[tracker] [feat] [feature] Support for CPUs without MOVBE

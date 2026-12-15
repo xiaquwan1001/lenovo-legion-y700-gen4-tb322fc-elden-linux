@@ -1,0 +1,14 @@
+arm=webview-blank
+verdict=FAIL
+reason=negative-control-blank
+detail=no page load called: page_finished=0 red_frac=0 < 0.15
+contract=ok
+red_frac_max=0
+red_min=0.15
+page_finished_lines=0
+apk=atl-webview-probe-blank.apk
+apk_sha256=1dd28a74678264ced8f6c2f69b05b1d4688354179a6ffdec29c307eb90c1a98a
+env_spec=WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1
+atl_prefix=/home/xuqianhui/y700-elden/out/atl-offset-size-20261214/prefix
+sandbox_rc=0
+atl_log=/home/xuqianhui/y700-elden/out/atl-webview-20261215/run-webview-blank/atl-webview-probe-blank/raw/atl.log

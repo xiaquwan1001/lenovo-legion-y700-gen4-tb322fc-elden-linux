@@ -1,0 +1,61 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+=== 2026-12-15T03:48:22Z ===
+-- release
+"release": 66
+-- failed_units
+0
+-- cell
+Waiting for Droidloom to respond; another request may be in progress (up to 250 seconds).
+cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+-- adb
+device
+-- audio_broker
+active
+active
+-- droidloomctl_reset_failed_strings
+1
+-- appops_music_control_audio
+CONTROL_AUDIO: foreground; time=+1m52s699ms ago; duration=+985ms
+TAKE_AUDIO_FOCUS: foreground; time=+8m20s970ms ago; rejectTime=+1m52s709ms ago
+-- cell_tmp_leftovers
+dalvik-cache
+droidloom-home.sha256
+droidloom-ime.sha256
+imecap.txt
+imecap2.txt
+lc.txt
+ui2.xml
+ui3.xml
+ui4.xml
+ui5.xml
+-- music_proc
+0
+-- host_toplevels
+com.android.settings: Settings
+-- host_tmp_files
+-rw-r--r-- 1 root root 2527 12月15日 11:38 /tmp/audio-ab.sh
+-rw-r--r-- 1 root root 2588 12月15日 11:46 /tmp/audio-final-verify.sh
+-rw-r--r-- 1 root root 2132 12月15日 11:39 /tmp/audio-probe2.sh
+-rw-r--r-- 1 root root 2108 12月15日 11:41 /tmp/audio-probe3.sh
+-rw-r--r-- 1 root root 1233 12月15日 11:42 /tmp/audio-probe4.sh
+-rw-r--r-- 1 root root  973 12月15日 11:44 /tmp/audio-probe5.sh
+-rw-r--r-- 1 root root  888 12月15日 11:44 /tmp/audio-probe6.sh
+-rwxr-xr-x 1 root root 1508 12月15日 11:34 /tmp/audio-trial.sh
+-rw-r--r-- 1 root root  737 12月15日 11:34 /tmp/host-rms.py
+
+/tmp/r106-audio:
+总计 14036
+-rw-r--r-- 1 root root 2109440 12月15日 11:41 A2.raw
+-rw-r--r-- 1 root root 1912832 12月15日 11:42 A3.raw
+-rw-r--r-- 1 root root 1912832 12月15日 11:44 A5.raw
+-rw-r--r-- 1 root root 2109440 12月15日 11:44 A6.raw
+-rw-r--r-- 1 root root 2105344 12月15日 11:41 A.raw
+-rw-r--r-- 1 root root 2107392 12月15日 11:41 B.raw
+-rw-r--r-- 1 root root 2113536 12月15日 11:41 N1.raw
+-- broker_log_tail
+12月 15 11:34:30 elden droidloom-audio[6217]: droidloom-audio: Playback 48000/2 PCM16, four shared buffers, generation 7ec4d0a018b009c0, burst_position=true
+12月 15 11:38:23 elden droidloom-audio[143717]: droidloom-audio: Playback 48000/2 PCM16, four shared buffers, generation f424ebaec99190f1, burst_position=true
+12月 15 11:40:01 elden droidloom-audio[144813]: droidloom-audio: Playback 48000/2 PCM16, four shared buffers, generation b0a481f00cf744b2, burst_position=true
+12月 15 11:41:11 elden droidloom-audio[146675]: droidloom-audio: Playback 48000/2 PCM16, four shared buffers, generation 8908fd8240633bbf, burst_position=true
+12月 15 11:42:26 elden droidloom-audio[148075]: droidloom-audio: Playback 48000/2 PCM16, four shared buffers, generation 10ca2a0bbaf98c84, burst_position=true
+12月 15 11:46:29 elden droidloom-audio[153859]: droidloom-audio: Playback 48000/2 PCM16, four shared buffers, generation 30af48312ee1cd3b, burst_position=true

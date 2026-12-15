@@ -1,0 +1,5 @@
+#119	open	comments=1	created=2026-12-11T09:47:49Z	updated=2026-12-12T09:35:14Z	closed=-	user=sf467	title=[Feature Request] Support Host Camera Forwarding on Desktop Linux
+#121	open	comments=1	created=2026-12-12T10:40:32Z	updated=2026-12-13T13:58:54Z	closed=-	user=xiaquwan1001	title=Sensors never reach the cell: no sensors HAL in the image, and no `sensors` endpoint in the device broker
+#106	open	comments=1	created=2026-12-06T04:22:36Z	updated=2026-12-06T12:15:50Z	closed=-	user=RasheedAZ	title=[Feature] ARM64 builds for Debian
+#111	closed	comments=1	created=2026-12-08T00:38:49Z	updated=2026-12-12T15:28:02Z	closed=2026-12-12T15:28:02Z	user=xiaquwan1001	title=A failed cell start wedges droidloom.service in start-limit-hit
+#112	closed	comments=1	created=2026-12-08T00:38:52Z	updated=2026-12-12T15:28:25Z	closed=2026-12-12T15:28:25Z	user=xiaquwan1001	title=aarch64 droidloom-base is still 0.1.0-49 while x86_64 has 0.1.0-62
