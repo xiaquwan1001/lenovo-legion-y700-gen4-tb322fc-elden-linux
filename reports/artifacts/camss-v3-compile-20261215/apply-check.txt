@@ -1,0 +1,12 @@
+== tree: /home/xuqianhui/elden-cache/trees/active/camss-v3-20261215
+24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
+v7.3-rc7
+== pre-image blobs (single patch = 1) 48459b46a981bc7504cdde7d6f39fcc4a1e273de / 0852eb6f13154cfae7147ce39d22de64d14a5cba
+== git apply --check v3-0001
+正在检查补丁 drivers/media/platform/qcom/camss/camss-csid.c...
+rc=0
+== git apply --check v3-0002
+正在检查补丁 drivers/media/platform/qcom/camss/camss-video.c...
+rc=0
+== git apply --check both (sequential as series)
+rc=0

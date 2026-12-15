@@ -1,0 +1,23 @@
+make[1]: 进入目录“/home/xuqianhui/elden-cache/trees/active/camss-v3-20261215/drivers/media/platform/qcom/camss”
+  MODPOST Module.symvers
+WARNING: /home/xuqianhui/elden-cache/trees/active/camss-v3-20261215/Module.symvers is missing.
+         Modules may not have dependencies or modversions.
+         You may get many unresolved symbol errors.
+         You can set KBUILD_MODPOST_WARN=1 to turn errors into warning
+         if you want to proceed at your own risk.
+WARNING: modpost: qcom-camss.ko: symbol 'vb2_queue_init' undefined!
+WARNING: modpost: qcom-camss.ko: symbol 'dev_pm_domain_attach_by_id' undefined!
+WARNING: modpost: qcom-camss.ko: symbol 'vb2_dma_sg_memops' undefined!
+WARNING: modpost: qcom-camss.ko: symbol 'video_device_pipeline_alloc_start' undefined!
+WARNING: modpost: qcom-camss.ko: symbol '__udelay' undefined!
+WARNING: modpost: qcom-camss.ko: symbol 'video_ioctl2' undefined!
+WARNING: modpost: qcom-camss.ko: symbol 'media_device_unregister' undefined!
+WARNING: modpost: qcom-camss.ko: symbol '__list_add_valid_or_report' undefined!
+WARNING: modpost: qcom-camss.ko: symbol 'devm_request_threaded_irq' undefined!
+WARNING: modpost: qcom-camss.ko: symbol 'wait_for_completion_timeout' undefined!
+WARNING: modpost: suppressed 118 unresolved symbol warnings because there were too many)
+  CC [M]  qcom-camss.mod.o
+  CC [M]  .module-common.o
+  LD [M]  qcom-camss.ko
+make[1]: 离开目录“/home/xuqianhui/elden-cache/trees/active/camss-v3-20261215/drivers/media/platform/qcom/camss”
+baseline_postwarn_rc=0

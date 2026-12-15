@@ -1,0 +1,78 @@
+# r107 lane A · CAMSS-HUMAN · 代码证据（2026-12-15 现查，只读）
+#
+# 树 A = 基线树 v7.3-rc7：~/elden-cache/trees/active/send-preflight-apply-24a19b953e2a3
+#        （HEAD 24a19b953e2a3 "Linux 7.3-rc7"；camss-video.c blob 0852eb6f13、
+#         camss-csid.c blob 48459b46a9 = v2/v3 BASELINE.tsv 的 pre-image 逐字相同）
+# 树 B = 当前主线 v7.4-rc6：~/elden-cache/trees/active/send-preflight-apply-v7.4-base
+#        （HEAD a2a317968 "pristine linux 7.4-rc6 (torvalds v7.4-rc6 = 292ac9b69)"）
+#
+# 用法：复跑下面每行的 grep 即可（路径前缀补全）。
+
+## 1) VFE 每条 line 是独立 v4l2_subdev（各带自己的 sink/src pad 与 video node）
+# A: drivers/media/platform/qcom/camss/camss-vfe.c:2056 msm_vfe_register_entities()
+# A: camss-vfe.c:2066  for (i = 0; i < vfe->res->line_num; i++) {
+# A: camss-vfe.c:2073  v4l2_subdev_init(sd, &vfe_v4l2_ops);   /* sd = &vfe->line[i].subdev */
+# A: camss-vfe.c:2092  pads[MSM_VFE_PAD_SRC].flags = MEDIA_PAD_FL_SOURCE;
+# A: camss-vfe.c:2130  media_create_pad_link(&sd->entity, MSM_VFE_PAD_SRC,
+#                        &video_out->vdev.entity, 0, IMMUTABLE | ENABLED)
+# B: camss-vfe.c:2053 msm_vfe_register_entities()（同形；行号偏移 -3）
+
+## 2) CSID 每个 VFE line 一个 source pad（sink=0, FIRST_SRC=1, PADS_NUM=5）
+# A: drivers/media/platform/qcom/camss/camss-csid.h:21-23
+#      #define MSM_CSID_PAD_SINK 0
+#      #define MSM_CSID_PAD_FIRST_SRC 1
+#      #define MSM_CSID_PADS_NUM 5
+# A: camss.c:5008-5012  media_create_pad_link(&csid->entity, MSM_CSID_PAD_FIRST_SRC + j,
+#                          &vfe->entity, MSM_VFE_PAD_SINK, 0)
+# B: camss.c:5027（同）
+
+## 3) CSIPHY 只有 1 个 source pad（sink=0, SRC=1, PADS_NUM=2）；sensor 同理 1 个 source pad
+# A: drivers/media/platform/qcom/camss/camss-csiphy.h:20-22
+#      #define MSM_CSIPHY_PAD_SINK 0
+#      #define MSM_CSIPHY_PAD_SRC 1
+#      #define MSM_CSIPHY_PADS_NUM 2
+# A: camss-csiphy.c:411 csiphy_set_stream() -> csiphy_stream_on()/csiphy_stream_off() (309)
+# A: camss-csiphy.c:883/887 s_stream = csiphy_set_stream_legacy / csiphy_set_stream
+
+## 4) v4l2 核心的使能状态按 **pad** 记（sd->enabled_pads），不是按使用者；.s_stream() fallback：
+# A: drivers/media/v4l2-core/v4l2-subdev.c:2307 v4l2_subdev_enable_streams()
+#    - :2361  if (enabled_streams) { ret = -EALREADY; goto done; }   /* 本 pad 已使能 */
+#    - :2368  already_streaming = v4l2_subdev_is_streaming(sd);
+#    - :2375  if (!already_streaming) ret = v4l2_subdev_call(sd, video, s_stream, 1);
+#              else ret = 0;                                          /* 只置 pad 位，不再调 s_stream */
+#    - :2389  v4l2_subdev_set_streams_enabled(... true);  /* enabled_pads |= BIT(pad) */
+# A: v4l2-subdev.c:2409 v4l2_subdev_disable_streams()
+#    - :2462  if (enabled_streams != streams_mask) { ret = -EALREADY; goto done; }
+#    - :2474-2476  /* Stop streaming when the last streams are disabled. */
+#              if (!(sd->enabled_pads & ~BIT_ULL(pad)))
+#                      ret = v4l2_subdev_call(sd, video, s_stream, 0);
+#              else ret = 0;
+# A: v4l2-subdev.c:2707-2712 v4l2_subdev_is_streaming()：无 enable_streams 的 subdev 回 sd->s_stream_enabled
+# A: v4l2-subdev.c:475-504 call_s_stream()：记录 s_stream_enabled，重复调用 WARN_ON 后返回 0
+# B: v4l2-subdev.c:2532 同 if (!(sd->enabled_pads & ~BIT_ULL(pad)))；:2763 v4l2_subdev_is_streaming()
+
+## 5) 推演：RDI0 已 streaming 时启动 RDI1 失败（camss_video_subdevs_set_stream(video_rdi1, true)
+##    在 vfe_rdi1 处失败；v2 后像 camss-video.c:326 无条件 camss_video_subdevs_set_stream(video,false)）
+#   unwinding walk（video_rdi1 → 上游）：
+#   1. vfe_rdi1 line subdev: 自己 pad 未使能 ⇒ disable_streams 回 -EALREADY ⇒ 被跳过
+#   2. csid: RDI0 使能的是 pad 1(FIRST_SRC+0)，RDI1 是 pad 2 ⇒ enabled_pads 里对应 pad 位未置
+#            ⇒ -EALREADY ⇒ 跳过
+#   3. csiphy: 唯一 source pad 的 enabled_pads 位已被 RDI0 的 enable 置上
+#            ⇒ enabled_streams == mask ⇒ 走进 fallback；enabled_pads & ~BIT(pad) == 0
+#            ⇒ 调 csiphy .s_stream(0) = csiphy_stream_off()
+#   4. sensor: 同理唯一 source pad 位被 RDI0 置上 ⇒ 调 sensor .s_stream(0)
+#   ⇒ RDI0 的 VFE line / CSID pad 仍 enabled，而共享 PHY 与 sensor 被停（Vijay 所述成立）。
+#
+# 6) 另注（未写进邮件，报告记录）：RDI1 的 start 能否走到上面的 subdev walk 取决于 link 使能时机：
+#    - 若 RDI0 启动时 CSID→VFE rdi1 link 已使能：media_pipeline_start 的 populate 会把
+#      vfe_rdi1 pads 与 video_rdi1 pad 收进同一条 pipe（media_entity_has_pad_interdep 默认 true，
+#      mc-entity.c:266-281），RDI1 的 media_pipeline_alloc_start() 复用该 pipe（mc-entity.c:978-995）
+#      ⇒ 走到 subdev walk，命中上述 unwind 破坏。
+#    - 若 link 在 RDI0 启动后才使能：RDI1 的 populate 命中原 pipe 的 pad ⇒ __media_pipeline_start
+#      在 mc-entity.c:824-829 回 -EBUSY（早于 walk，不动 subdev）。
+#
+# 7) v3 修法（patches/upstream/camss-20261209/v3-0002）：
+#    enable 的每一步 ret==0 才记入 enabled[]（最多 CAMSS_VIDEO_MAX_SUBDEVS=8，实际链最长 5：
+#    vfe line / ispif line / csid / csiphy / sensor|tpg）；失败时只对这几个调
+#    v4l2_subdev_disable_streams()。RDI0 在跑时 RDI1 的 csiphy/sensor enable 回 -EALREADY ⇒ 不记录
+#    ⇒ unwind 不碰它们。单流场景（原有的部分启动反解需求）行为不变。

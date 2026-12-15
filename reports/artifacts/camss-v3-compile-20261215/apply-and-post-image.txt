@@ -1,0 +1,17 @@
+== git apply v3-0001 v3-0002 (series order) ==
+正在检查补丁 drivers/media/platform/qcom/camss/camss-csid.c...
+成功应用补丁 drivers/media/platform/qcom/camss/camss-csid.c。
+apply1_rc=0
+正在检查补丁 drivers/media/platform/qcom/camss/camss-video.c...
+成功应用补丁 drivers/media/platform/qcom/camss/camss-video.c。
+apply2_rc=0
+== post-image blobs
+csid:  592c1dfc977757e4f2327608ec192fcbec576e57
+video: 4da51955713fca8afc006e84aa2e7ba90bc11d69
+== git diff --stat
+ drivers/media/platform/qcom/camss/camss-csid.c  |  45 ++++-----
+ drivers/media/platform/qcom/camss/camss-video.c | 129 ++++++++++++++++--------
+ 2 files changed, 105 insertions(+), 69 deletions(-)
+== git status --porcelain (patched files)
+ M drivers/media/platform/qcom/camss/camss-csid.c
+ M drivers/media/platform/qcom/camss/camss-video.c

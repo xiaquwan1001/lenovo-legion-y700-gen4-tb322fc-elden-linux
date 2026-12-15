@@ -1,7 +1,8 @@
 # wcn7861-bt-v6-20261215 —— WCN7861 走 WCN7850 fallback（v5 + 判词入 commit message）
 
-状态：**备料完成，零外发 / 待审批**（未跑 `git send-email`、未调 `scripts/send-gate.sh request/send`、
-未写 `versions/send-log.tsv`）。v5 已于 2026-12-15T00:43:21Z 实发
+状态：**备料完成，零外发 / 待频率窗**（用户 2026-12-15「可以备料，准备完成再发」；未跑 `git send-email`、未调 `request/send`、未写 `versions/send-log.tsv`）。`send-gate check` 预检：G1/G2/G3/G5/G6 全绿，**唯一阻塞 = 频率闸**（同族 `family:wcn7861-bt` 48h 间隔，v5 已占 2026-12-15T00:43:21Z）⇒ 最早 **2026-12-17T00:43:21Z**（CST 08:43）后重跑 check/request/send；12-17 当天要先复核与 ping-08 的撞键。
+
+v5 已于 2026-12-15T00:43:21Z 实发
 （MID `<20261215004321.1557673-1-xiaqinghuan@mail.ustc.edu.cn>`）；本条是 sashiko 对 v5 的
 `[Medium]` 复评（`sashiko-outbox-269725@kernel.org`，2026-12-15T00:53:05Z）的应对件，**尚未投递**。
 
@@ -43,16 +44,18 @@
 ## 封面 / 投递形态
 
 单补丁，**不加 `0000-cover-letter.patch`**（加了会把投递单元变成 2 封）；论证全在 commit message 与
-逐条回信里。投递入口与收件面同 v5（本目录暂未放 `SEND.sh`/`SEND.conf`，批准后再按 v5 形态补）。
+逐条回信里。**已补 `SEND.conf` + `SEND.sh`**（收件面同 v5，`SERIES_NAME=wcn7861-bt-v6-20261215`，`PATCH_VERSION=6`）。
+
+预检命令：`bash scripts/send-gate.sh check --series patches/upstream/wcn7861-bt-v6-20261215 --tree ~/elden-cache/trees/active/send-preflight-apply-t86-7.4-rc5 --base fe6ff8d5d675c`（receipt `reports/artifacts/send-gate/wcn7861-bt-v6-20261215-20261215T044852Z.txt`；PREFLIGHT 门绿、rate 门拒至 12-17）。
 
 ## 门禁与原始读数
 
 见 `GATES.md`（apply-check rc=0；dt_binding_check 正跑 GATE PASS + 3 NEG；checkpatch 0/0/0 + NEG；
 msg-style GREEN + NEG）。原始日志 `reports/artifacts/wcn-bot-20261215/`。
 
-## 仍待人工
+## 投递状态 / 下一步
 
-1. **投不投 v6 / 什么时候投**（外发需按批放行；sashiko 复评是否只回信不发新版也需人拍）。
+1. **已备料，等频率窗**：用户 2026-12-15 口径「可以备料，准备完成再发」；最早 2026-12-17T00:43:21Z 后跑 `check → request → approve --by user --note "用户 2026-12-15：可以备料，准备完成再发" → send --dry-run → send --yes`（台账 `.pi/pending/ledger.jsonl` B27）。
 2. 若维护者仍坚持 standalone：需要一枚**驱动**补丁（`btqca.h` 加 `QCA_WCN7861`、`hci_qca.c` 加
    match 项、`btqca.c` 加默认 `brh*` 名）—— 超出本 binding 系列范围，且下游 WCN7861 驱动同样
    依赖 DT `firmware-name`，不应在未取证前提下臆造默认名。

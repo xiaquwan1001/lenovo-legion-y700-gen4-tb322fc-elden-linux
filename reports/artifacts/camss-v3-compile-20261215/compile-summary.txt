@@ -1,0 +1,50 @@
+r108 lane — camss v3 编译门读数（2026-12-15）
+====================================================
+树：~/elden-cache/trees/active/camss-v3-20261215（tree-lease take y700-elden:r108-camss-v3，
+    --base ~/elden-cache/src/geekidos-linux --sha 24a19b953e2a3）
+    HEAD        = 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907（git describe = v7.3-rc7）
+    lease-take.txt 记录建树输出。
+
+0) 应用门（apply-check.txt）
+   pre-image blob: camss-csid.c 48459b46a981bc7504cdde7d6f39fcc4a1e273de
+                   camss-video.c 0852eb6f13154cfae7147ce39d22de64d14a5cba
+                   （与 BASELINE.tsv 逐字相同）
+   git apply --check v3-0001: rc=0
+   git apply --check v3-0002: rc=0
+   git apply --check both（累积）: rc=0
+   git apply v3-0001 + v3-0002 依次真应用: rc=0/0（apply-and-post-image.txt）
+   post-image blob: camss-csid.c 592c1dfc977757e4f2327608ec192fcbec576e57
+                    camss-video.c 4da51955713fca8afc006e84aa2e7ba90bc11d69
+                    （与 BASELINE.tsv post-image 前缀 592c1dfc97 / 4da5195571 一致）
+   diff --stat: camss-csid.c | 45 +++-----，camss-video.c | 129 ++++++++++++---------
+                2 files changed, 105 insertions(+), 69 deletions(-)（与 cover 106/69 差 1 行 = 上下文行统计口径，不影响）
+
+1) 配置来源（树里原本没有 .config）
+   复制 ~/elden-cache/build/daily/.config（7.3.1 日常线 config，CONFIG_VIDEO_QCOM_CAMSS=m）
+   到本树；`make ARCH=arm64 CROSS_COMPILE='ccache aarch64-linux-gnu-' olddefconfig`
+   rc=0（olddefconfig.txt）；`make ... modules_prepare` rc=0（modules-prepare.txt）。
+   olddefconfig 后 CONFIG_VIDEO_QCOM_CAMSS=m 保持。
+   工具链：aarch64-linux-gnu-gcc 15.2.0-16ubuntu1（ccache 前缀）；
+   资源槽：slots run y700-elden:r108-camss-v3 --jobs 12 --mb 6000（MAKEFLAGS 注入 -j12，未手写 -j）。
+
+2) 基线（未打补丁树，正/负对照）baseline-camss-modules.txt
+   `make ... M=drivers/media/platform/qcom/camss modules`
+   27 个 CC [M] 全部成功（含 camss-csid.o / camss-video.o）+ LD [M] qcom-camss.o；
+   零编译 warning。
+   modpost 阶段失败 rc=2：树没有全量 Module.symvers ⇒ "ERROR: modpost: qcom-camss.ko:
+   symbol '...' undefined!"（118 个未解析符号被折叠）；这是局部 M= 编译缺 Module.symvers
+   的已知行为，与补丁无关。
+   → 加 KBUILD_MODPOST_WARN=1 重跑（baseline-camss-modules-postwarn.txt）：rc=0，生成 qcom-camss.ko。
+
+3) v3 补丁应用后编译（v3-camss-modules.txt）
+   `make ... KBUILD_MODPOST_WARN=1 M=drivers/media/platform/qcom/camss modules`
+   重编 camss-csid.o + camss-video.o，LD qcom-camss.o，LD qcom-camss.ko（787616 B），
+   零编译 warning，**rc=0**（v3_compile_rc=0）。
+   （modpost WARNING 行只来自 Module.symvers 缺失，同基线。）
+
+4) W=1 复核（v3-camss-modules-W1.txt）
+   touch 两文件后 `make ... KBUILD_MODPOST_WARN=1 W=1 M=drivers/media/platform/qcom/camss modules`
+   27 个 CC [M] 全在 W=1 下重编，**零额外 warning**，rc=0（v3_w1_rc=0），LD qcom-camss.ko 成功。
+
+结论：v3 两枚补丁的编译门 PASS（两文件 + 整个 camss 模块在 v7.3-rc7 树上编过，W=0/W=1 均无 warning；
+基线对照同为 PASS）。未做整树链接/上机（不在本 lane 范围）。

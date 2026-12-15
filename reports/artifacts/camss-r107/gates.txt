@@ -1,0 +1,107 @@
+# r107 lane A · CAMSS-HUMAN · 门禁/发送读数（2026-12-15 UTC 04:2x，命令逐条现跑）
+
+## 0. 取信
+$ timeout -k 15 90 python3 scripts/mailctl.py --account ustc fetch 14038 -o out/mail-r107-camss/vijay-20261214-raw.eml
+written: out/mail-r107-camss/vijay-20261214-raw.eml (15657 B)   rc=0
+（发件人 Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>；Date Mon, 14 Dec 2026 19:11:15 -0800；
+ Message-ID <2390bf61-4e0a-4316-b147-18beac2b87b3@oss.qualcomm.com>；In-Reply-To v2 2/2
+ <20261031041154.308030-3-xiaqinghuan@mail.ustc.edu.cn>）
+
+## 1. 回复文风门（R7-R10）
+$ timeout -k 10 60 python3 scripts/msg-style-check.py --reply out/mail-r107-camss/reply-vijay.txt
+== out/mail-r107-camss/reply-vijay.txt
+   自有正文 10 行 / 引用 7 行
+   OK
+VERDICT: GREEN
+rc=0
+
+## 2. 回信审计门（M1-M7 + 基座 R7-R10；--thread = Vijay 原始件）
+$ timeout -k 10 60 python3 scripts/mail-style-audit.py --thread out/mail-r107-camss/vijay-20261214-raw.eml out/mail-r107-camss/reply-vijay.txt
+== out/mail-r107-camss/reply-vijay.txt
+   自有正文 10 行 / 锚点 强5 弱0 / 附和辞 0 / 感谢 0 / 过程表态 0
+   OK
+VERDICT: GREEN
+rc=0
+
+## 3. 频率闸（reply 类别：只按地址 ≤3 封/天）
+$ timeout -k 5 30 python3 scripts/send/rate.py --check --date 2026-12-15 \
+    --to "vijay.tumati@oss.qualcomm.com,bryan.odonoghue@linaro.org,linux-media@vger.kernel.org" \
+    --cc "loic.poulain@oss.qualcomm.com,vladimir.zapolskiy@linaro.org,linux-arm-msm@vger.kernel.org,linux-kernel@vger.kernel.org" \
+    --series reply-vijay-camss-20261215
+  REPLY 类别=答复（不占人域/列表/系列族额度）：同一地址今日已 0 封，上限 3
+send-rate: 判定日 2026-12-15（UTC）· 类别 reply · 上限 1 次/天 · 收件人 7 个 · 键 5 个
+  linaro.org                                 clear
+  linux-arm-msm@vger.kernel.org              clear
+  linux-kernel@vger.kernel.org               clear
+  linux-media@vger.kernel.org                clear
+  oss.qualcomm.com                           clear
+rc=0
+
+## 4. dry-run（发前核对头/行数/ASCII）
+$ timeout -k 10 30 python3 ~/.local/bin/send-mail-ustc.py out/mail-r107-camss/reply-vijay.txt
+From   : Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To     : Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, linux-media@vger.kernel.org
+Cc     : Loic Poulain <loic.poulain@oss.qualcomm.com>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream on/off into a helper
+Message-ID: <...dry-run 会换号，不作数...>
+正文字数: 22 行 | 1202 B | 非 ASCII: 无 | 收件人 7 个
+[dry-run] 未发送。加 --send 才真发。
+rc=0
+
+## 5. 实发（--send）
+$ timeout -k 15 90 python3 ~/.local/bin/send-mail-ustc.py out/mail-r107-camss/reply-vijay.txt --send \
+    > /tmp/sent-reply-vijay.txt 2>&1
+rc=0；末行「已发送 OK」；全文 = out/mail-r107-camss/logs/sent-reply-vijay-20261215T042602Z.txt
+真 Message-ID（回读 Sent Items seq 562 逐字相同）：
+  <179730876205.3750818.10757791282486815026@mail.ustc.edu.cn>
+Date: Tue, 15 Dec 2026 12:26:02 +0800
+
+## 6. Sent Items 回读
+$ timeout -k 15 60 python3 scripts/mailctl.py --account ustc --json search "factor pipeline" --days 1
+Sent Items 562 | Tue, 15 Dec 2026 12:26:02 +0800 | <179730876205.3750818.10757791282486815026@mail.ustc.edu.cn> | Re: [PATCH v2 2/2] media: camss: video: factor pipeline stre
+
+## 7. lore 归档（按 Message-ID 取 raw，不依赖搜索索引）
+$ timeout -k 20 120 python3 scripts/mailctl.py lore linux-media 179730876205.3750818.10757791282486815026@mail.ustc.edu.cn -o reports/artifacts/camss-r107
+[anubis] 第1轮已解挑战 difficulty=4 nonce=14410 5ms
+  1     6619 B  Subject: Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream on/off  -> reports/artifacts/camss-r107/1.raw
+rc=0；sha256(1.raw)=dbf6cf8302fa25e3650dbdde957dcd1fd95bd018de2b75e63fb9b8172cc45e5f；114 行
+页面（web_fetch 渲染）：https://lore.kernel.org/linux-media/179730876205.3750818.10757791282486815026@mail.ustc.edu.cn/
+  Title = "Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream on/off into a helper - Qianhui Xu"
+  Message-ID 逐字相同；In-Reply-To = <2390bf61-4e0a-4316-b147-18beac2b87b3@oss.qualcomm.com>（Vijay 来信）
+  上一代（Vijay）页：https://lore.kernel.org/linux-media/2390bf61-4e0a-4316-b147-18beac2b87b3@oss.qualcomm.com/
+$ timeout -k 20 90 python3 scripts/mailctl.py lore-search "Re: [PATCH v2 2/2] media: camss: video: factor pipeline"
+  rc=0（返回线程内旧件如 Loic 2026-11-02；搜索索引尚未收本封，raw 按 MID 已在档 ⇒ 归档判据 = raw）
+
+## 8. 频门台账记账（send 工具口径 — 手工行）
+$ timeout -k 5 30 python3 scripts/send/rate.py --record --series reply-vijay-camss-20261215 \
+    --to "..." --cc "..." --when 2026-12-15T04:26:02Z
+record: 2026-12-15T04:26:02Z  reply-vijay-camss-20261215  keys=linaro.org,linux-arm-msm@...,linux-kernel@...,linux-media@...,oss.qualcomm.com
+rc=0（追加一行到 versions/send-log.tsv）
+
+## 9. v3 备料门（patches/upstream/camss-20261209/）
+$ timeout -k 10 60 python3 scripts/msg-style-check.py patches/upstream/camss-20261209/
+== v3-0000-cover-letter.patch  正文 8 行 / 最长 74 列 / 3 段  OK
+== v3-0001-...patch            正文 9 行 / 最长 72 列 / 3 段  OK
+== v3-0002-...patch            正文 15 行 / 最长 74 列 / 3 段  OK
+VERDICT: GREEN  rc=0
+$ perl <v7.3-rc7>/scripts/checkpatch.pl --no-tree --strict - < v3-0001-...patch
+  total: 0 errors, 0 warnings, 0 checks, 70 lines checked
+$ perl <v7.3-rc7>/scripts/checkpatch.pl --no-tree --strict - < v3-0002-...patch
+  total: 0 errors, 0 warnings, 0 checks, 154 lines checked
+$ git apply --check v3-0001（在 /tmp/v3apply = v7.3-rc7 pre-image 复制件）⇒ ok；再 apply + 0002 check ⇒ ok
+  post-image blobs：camss-csid.c 592c1dfc977757e4f2327608ec192fcbec576e57；
+                    camss-video.c 4da51955713fca8afc006e84aa2e7ba90bc11d69
+  （未编译：备料阶段只跑文字/应用门；见报告 residual risk）
+
+## 10. v3 待批申请（--request）⇒ 被频率闸拒（rc=2，未生成 pending 行）
+$ timeout -k 10 120 bash scripts/send-approval.sh --request --series patches/upstream/camss-20261209
+  PACE  family:m4-camss：同系列族 m4-camss-v2-20261031 已发过（2026-12-14T00:44:42Z）⇒ 两版间隔 ≥2 天
+  ❌ 拒发：4 个频率键在 2026-12-15 已用满（family:m4-camss, kernel.org,
+     linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org）
+  rate: family:m4-camss PACE-BLOCKED | kernel.org BLOCKED 2026-12-15T00:43:21Z(wcn7861-bt-v5-20261208)
+        linux-arm-msm@vger.kernel.org BLOCKED 同上 | linux-kernel@vger.kernel.org BLOCKED 同上
+        linux-media@vger.kernel.org 窗口 1/2 | linaro.org clear | oss.qualcomm.com clear
+  ❌ 频率门拒 … rc=2
+  ⇒ 无写副作用（versions/send-approvals.tsv 无 camss 行；out/mail-20261215/APPROVAL-REQUEST.md 08:43 那份属别件）
+  建议：等 2026-12-16T00:44Z 之后（family:m4-camss 48h 间隔满 + 当日 key 未用）重跑 request→approve；
+        勿用 --override-reason（无「对方要求加快/急修」理由；Vijay 11 天前的来信不算急修）

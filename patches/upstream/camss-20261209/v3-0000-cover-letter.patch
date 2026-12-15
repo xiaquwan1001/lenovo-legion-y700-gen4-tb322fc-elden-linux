@@ -1,0 +1,27 @@
+From e655bb2cc93385ee5b2cf262ec10a0efbac23e1a Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Tue, 15 Dec 2026 12:38:39 +0800
+Subject: [PATCH v3 0/2] media: qcom: camss: CSID power-on unwind and VFE stream handling
+
+Version 3 of the two camss fixes, on the same v7.3-rc7 baseline.
+
+Patch 1 unwinds the CSID power-on path through one label chain.  Patch 2
+factors the video pipeline stream walk and unwinds a failed start.
+
+Changes since v2:
+ - use the "media: qcom: camss:" prefix
+ - a failed start disables only the subdevices it enabled, so a CSIPHY and
+   sensor already streaming for another RDI are left alone (reported by
+   Vijay Kumar Tumati)
+
+Qianhui Xu (2):
+  media: qcom: camss: csid: unwind the power-on path with one error
+    label
+  media: qcom: camss: video: factor pipeline stream on/off into a helper
+
+ .../media/platform/qcom/camss/camss-csid.c    |  45 +++---
+ .../media/platform/qcom/camss/camss-video.c   | 130 ++++++++++++------
+ 2 files changed, 106 insertions(+), 69 deletions(-)
+
+-- 
+2.53.0

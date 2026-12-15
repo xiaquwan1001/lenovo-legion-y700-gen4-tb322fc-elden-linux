@@ -1,0 +1,39 @@
+r108 lane — camss v3 投递门预检读数（2026-12-15T04:53:34Z，只 check）
+========================================================================
+命令（母仓，timeout -k 20 300）：
+  bash scripts/send-gate.sh check --series patches/upstream/camss-20261209 \
+       --tree ~/elden-cache/trees/active/send-preflight-apply-24a19b953e2a3 --base v7.3-rc7
+原文：gate-check.txt（rc=1）
+
+结果：**PREFLIGHT_FAIL**（gate_check_rc=1）
+  · preflight 段 = VERDICT: OK（G1 apply 累积两枚 clean；G2 patch-claim ok；G3 checkpatch 无 ERROR；
+    G5 msg-style 绿；G1 外部 tree 已回退 pristine 2 路径）
+  · 卡点只在 G8 send-rate（频率闸）：
+      PACE  family:m4-camss：同系列族 m4-camss-v2-20261031 已发过（2026-12-14T00:44:42Z）⇒ 两版间隔 ≥2 天
+      ❌ 拒发：4 个频率键在 2026-12-15 已用满
+          family:m4-camss / kernel.org / linux-arm-msm@vger.kernel.org / linux-kernel@vger.kernel.org
+    send-rate 键表（判定日 2026-12-15 UTC，类别 series，上限 1 次/天，7 键，8 收件人）：
+      family:m4-camss                    PACE-BLOCKED
+      kernel.org                         BLOCKED    2026-12-15T00:43:21Z(wcn7861-bt-v5-20261208)
+      linux-arm-msm@vger.kernel.org      BLOCKED    2026-12-15T00:43:21Z(wcn7861-bt-v5-20261208)
+      linux-kernel@vger.kernel.org       BLOCKED    2026-12-15T00:43:21Z(wcn7861-bt-v5-20261208)
+      linux-media@vger.kernel.org        窗口 1/2   2026-12-14T00:44:42Z(m4-camss-v2-20261031)
+      linaro.org                         clear
+      oss.qualcomm.com                   clear
+
+receipt 落盘（脚本副作用，非本 lane 手写）：
+  reports/artifacts/send-gate/camss-20261209-20261215T045334Z.txt
+  reports/artifacts/send-preflight/camss-20261209-20261215T045334Z.txt
+外部 --tree 在 preflight 后仍 clean（status --porcelain = 0 行）。
+
+最早可发窗口（按 rate.py 规则 + 台账实数推导：scripts/send/rate.py check_pace 用
+timedelta(days=2) 对 now - when 判定；日限按 UTC 日切片）：
+  · family:m4-camss 48h 间隔：last=2026-12-14T00:44:42Z ⇒ 最早 2026-12-16T00:44:42Z
+  · kernel.org / arm-msm / lkml 日限（≤1/UTC 日）：last=2026-12-15T00:43:21Z ⇒ 2026-12-16T00:00:00Z 起新一天 clear
+  · linux-media 7 天窗口 ≤2：当前 1/2（12-14），不构成阻塞
+  ⇒ 瓶颈 = family 48h ⇒ **最早 2026-12-16T00:44:42Z = 2026-12-16 08:44:42 CST（UTC+8）**
+  重试前仍须用 gate check 复跑确认（间隔层用真实 now，非 --date）。
+
+备注（实现观察，非阻塞）：preflight 内部 G8 以 `rate.py --check --from-send-sh` 调用，SEND.sh 已退役
+成 shim ⇒ 打印 "没有收件人可判" rc=2 并按 warn 不计入 verdict；真正拦下的是 gate.sh 自己的
+SEND.conf 频率门（用 SEND.conf TO/CC 判）。故看 preflight receipt 的 G8 行不能判频率。

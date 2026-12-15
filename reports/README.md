@@ -1277,7 +1277,7 @@
 
 ## `camss`（10）
 
-- `camss-human-20261215.md` — CAMSS v2 2/2 人类来信答复（r107 lane A，2026-12-15）
+- `camss-human-20261215.md` — CAMSS-HUMAN（r107 lane A）：Vijay Kumar Tumati 对 camss v2 2/2 的疑问 — 2026-12-15
 - `camss-v25-rebase-20261117.md` — camss CSIPHY 2.4.0 delta：按 Bryan 要求重基到 on-list kaanapali v25（主机侧，2026-11-17 下午）
 - `camss-csiphy-24-delta-20261115.md` — camss CSIPHY SM8750 2.4.0 delta → 可投递补丁（本轮备料）
 - `camss-csiphy-v6-vs-240-20261113.md` — camss CSIPHY 对账：上游 kaanapali 表 vs vendor 2.4.0（B1）+ 0007 独立评估（B2）

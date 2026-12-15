@@ -1,0 +1,52 @@
+make[1]: 进入目录“/home/xuqianhui/elden-cache/trees/active/camss-v3-20261215/drivers/media/platform/qcom/camss”
+  CC [M]  camss.o
+  CC [M]  camss-csid.o
+  CC [M]  camss-csid-4-1.o
+  CC [M]  camss-csid-4-7.o
+  CC [M]  camss-csid-340.o
+  CC [M]  camss-csid-680.o
+  CC [M]  camss-csid-gen2.o
+  CC [M]  camss-csid-gen3.o
+  CC [M]  camss-csiphy.o
+  CC [M]  camss-csiphy-2ph-1-0.o
+  CC [M]  camss-csiphy-3ph-1-0.o
+  CC [M]  camss-format.o
+  CC [M]  camss-ispif.o
+  CC [M]  camss-tpg.o
+  CC [M]  camss-tpg-gen1.o
+  CC [M]  camss-vfe.o
+  CC [M]  camss-vfe-4-1.o
+  CC [M]  camss-vfe-4-7.o
+  CC [M]  camss-vfe-4-8.o
+  CC [M]  camss-vfe-17x.o
+  CC [M]  camss-vfe-340.o
+  CC [M]  camss-vfe-480.o
+  CC [M]  camss-vfe-680.o
+  CC [M]  camss-vfe-gen1.o
+  CC [M]  camss-vfe-gen3.o
+  CC [M]  camss-vfe-vbif.o
+  CC [M]  camss-video.o
+  LD [M]  qcom-camss.o
+  MODPOST Module.symvers
+WARNING: /home/xuqianhui/elden-cache/trees/active/camss-v3-20261215/Module.symvers is missing.
+         Modules may not have dependencies or modversions.
+         You may get many unresolved symbol errors.
+         You can set KBUILD_MODPOST_WARN=1 to turn errors into warning
+         if you want to proceed at your own risk.
+ERROR: modpost: qcom-camss.ko: symbol 'vb2_queue_init' undefined!
+ERROR: modpost: qcom-camss.ko: symbol 'dev_pm_domain_attach_by_id' undefined!
+ERROR: modpost: qcom-camss.ko: symbol 'vb2_dma_sg_memops' undefined!
+ERROR: modpost: qcom-camss.ko: symbol 'video_device_pipeline_alloc_start' undefined!
+ERROR: modpost: qcom-camss.ko: symbol '__udelay' undefined!
+ERROR: modpost: qcom-camss.ko: symbol 'video_ioctl2' undefined!
+ERROR: modpost: qcom-camss.ko: symbol 'media_device_unregister' undefined!
+ERROR: modpost: qcom-camss.ko: symbol '__list_add_valid_or_report' undefined!
+ERROR: modpost: qcom-camss.ko: symbol 'devm_request_threaded_irq' undefined!
+ERROR: modpost: qcom-camss.ko: symbol 'wait_for_completion_timeout' undefined!
+WARNING: modpost: suppressed 118 unresolved symbol warnings because there were too many)
+make[3]: *** [/home/xuqianhui/elden-cache/trees/active/camss-v3-20261215/scripts/Makefile.modpost:147：Module.symvers] 错误 1
+make[2]: *** [/home/xuqianhui/elden-cache/trees/active/camss-v3-20261215/Makefile:2179：modpost] 错误 2
+make[1]: *** [/home/xuqianhui/elden-cache/trees/active/camss-v3-20261215/Makefile:248：__sub-make] 错误 2
+make[1]: 离开目录“/home/xuqianhui/elden-cache/trees/active/camss-v3-20261215/drivers/media/platform/qcom/camss”
+make: *** [Makefile:248：__sub-make] 错误 2
+baseline_rc=2

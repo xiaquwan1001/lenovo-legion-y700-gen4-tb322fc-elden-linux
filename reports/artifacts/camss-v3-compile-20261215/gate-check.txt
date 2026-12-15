@@ -1,0 +1,60 @@
+== check：patches/upstream/camss-20261209（SERIES_NAME=m4-camss-v3-20261215，3 件）
+   preflight：--series /home/xuqianhui/y700-elden/patches/upstream/camss-20261209 --no-rcpt --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-24a19b953e2a3 --base v7.3-rc7（G4 收件人探针 = off（--rcpt 打开））
+  [ok]   G2 claim check rc=0
+  --G3 checkpatch.pl --no-tree --strict
+  $ /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-24a19b953e2a3/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/patches/upstream/camss-20261209/v3-0001-media-qcom-camss-csid-unwind-the-power-on-path-wi.patch
+  [ok]   G3 checkpatch 无 ERROR
+  --G5 msg-style-check
+  $ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/patches/upstream/camss-20261209/v3-0001-media-qcom-camss-csid-unwind-the-power-on-path-wi.patch
+  [ok]   G5 msg-style 绿
+  
+  ===== v3-0002-media-qcom-camss-video-factor-pipeline-stream-on-.patch =====
+  --G1 git apply --check
+  $ git -C /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-24a19b953e2a3 apply --check /home/xuqianhui/y700-elden/patches/upstream/camss-20261209/v3-0002-media-qcom-camss-video-factor-pipeline-stream-on-.patch   # 累积（已应用 1 枚）
+  [ok]   G1 applies clean on v7.3-rc7（累积第 2 枚）
+  --G2 patch-claim-check
+  $ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/patches/upstream/camss-20261209/v3-0002-media-qcom-camss-video-factor-pipeline-stream-on-.patch --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-24a19b953e2a3
+  [ok]   G2 claim check rc=0
+  --G3 checkpatch.pl --no-tree --strict
+  $ /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-24a19b953e2a3/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/patches/upstream/camss-20261209/v3-0002-media-qcom-camss-video-factor-pipeline-stream-on-.patch
+  [ok]   G3 checkpatch 无 ERROR
+  --G5 msg-style-check
+  $ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/patches/upstream/camss-20261209/v3-0002-media-qcom-camss-video-factor-pipeline-stream-on-.patch
+  [ok]   G5 msg-style 绿
+  
+  [ok]   G1 外部 tree 回退完成（2 个路径已 checkout 回 pristine）
+  ===== G6 mail-sub-check（列表订阅状态，#815）=====
+  $ python3 scripts/mail-sub-check.py --preflight /home/xuqianhui/y700-elden/patches/upstream/camss-20261209
+  [warn] G6 rc=2（无 SEND.sh/表缺失等，订阅状态未判定）——不计入 verdict，人工复核
+  
+  ===== G8 send-rate（每域/列表/系列族 每天 ≤1；目标列表 7 天 ≤2；同族间隔 ≥2 天）=====
+  $ python3 scripts/send/rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+         backfill: 新事件 5，跳过 8，台账 /home/xuqianhui/y700-elden/versions/send-log.tsv（dry-run，--write 才落盘）
+           + 2026-12-08T00:39:32Z  aw86927-v5-prep-20261207  keys=163.com,devicetree@vger.kernel.org,family:aw86927,gmail.com,kernel.org,linux-input@vger.kernel.org,linux-kernel@vger.kernel.org,oss.qualcomm.com  n_msg=7
+           + 2026-12-11T03:58:26Z  aw88461-followup-20261210  keys=devicetree@vger.kernel.org,family:aw88461-followup,gmail.com,kernel.org,linux-kernel@vger.kernel.org,linux-sound@vger.kernel.org,perex.cz,suse.com  n_msg=11
+  $ python3 scripts/send/rate.py --check --from-send-sh 
+         send-rate: 没有收件人可判（给 --to/--cc 或 --from-send-sh）
+  [warn] G8 rc=2（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核
+  
+  ===== verdict =====
+  VERDICT: OK（全部门绿，可进入 SEND 流程）
+  script_sha256: a9b560dbd3d5b10173148b5967241952da2505c70a2cd500532ea99f50df8e19
+  receipt: /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/camss-20261209-20261215T045334Z.txt
+    PACE  family:m4-camss：同系列族 m4-camss-v2-20261031 已发过（2026-12-14T00:44:42Z）⇒ 两版间隔 ≥2 天（Marco 口径：给人类时间）
+    PACE  广播列表不计频率（devicetree/dri-devel/linux-arm-kernel/linux-arm-msm/linux-kernel）：5 张。
+  ❌ 拒发：4 个频率键在 2026-12-15 已用满（family:m4-camss, kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org）
+     节奏层（Marco 口径，INBOX 12052）：同一目标列表 7 天内 ≤2 次、同系列族间隔 ≥2 天。
+     要么等窗口滑过/间隔够了，要么 --override-reason 写明对方要求加快或急修。
+     维护者口径：“you were told multiple times you send too many versions the same day” ⇒ 同一天不给同一域/同一列表/同一系列族发第二个版本；等下一个 UTC 日。
+  send-rate: 判定日 2026-12-15（UTC）· 类别 series · 上限 1 次/天 · 收件人 8 个 · 键 7 个
+             节奏层：7 天内同一目标列表 ≤2 次（广播列表不计）；同系列族两版间隔 ≥2 天
+    family:m4-camss                            PACE-BLOCKED   
+    kernel.org                                 BLOCKED        2026-12-15T00:43:21Z(wcn7861-bt-v5-20261208)
+    linaro.org                                 clear          
+    linux-arm-msm@vger.kernel.org              BLOCKED        2026-12-15T00:43:21Z(wcn7861-bt-v5-20261208)
+    linux-kernel@vger.kernel.org               BLOCKED        2026-12-15T00:43:21Z(wcn7861-bt-v5-20261208)
+    linux-media@vger.kernel.org                窗口 1/2         2026-12-14T00:44:42Z(m4-camss-v2-20261031)
+    oss.qualcomm.com                           clear          
+receipt: /home/xuqianhui/y700-elden/reports/artifacts/send-gate/camss-20261209-20261215T045334Z.txt
+PREFLIGHT_FAIL m4-camss-v3-20261215 /home/xuqianhui/y700-elden/reports/artifacts/send-gate/camss-20261209-20261215T045334Z.txt 20261215T045334Z
+gate_check_rc=1
