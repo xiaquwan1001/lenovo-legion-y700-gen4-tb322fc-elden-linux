@@ -1,0 +1,64 @@
+From 610c527a9934bcaad0a6b37e923598a2345f90e6 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Tue, 15 Dec 2026 15:01:40 +0800
+Subject: [PATCH] libandroid: fail cleanly when no OpenXR runtime is present
+
+AI assistance: drafted with an AI assistant; reviewed, measured and
+decided by the author.
+
+xr_lazy_call() ignores both dlopen() and dlsym() failures and calls the
+resulting pointer anyway, so any app that touches OpenXR on a host
+without libopenxr_loader.so.1 dies with a jump to address 0
+(bionic_xrCreateInstance+581 in the backtrace). Return the error the
+spec defines instead: XR_ERROR_RUNTIME_UNAVAILABLE when the loader
+cannot be loaded, XR_ERROR_FUNCTION_UNSUPPORTED when the symbol is
+missing.
+
+bionic_xrGetInstanceProperties() then strncat()s into
+instanceProperties->runtimeName regardless of the result, reading a
+struct the failed call never filled; skip the meta-layer suffix when
+the underlying call did not succeed.
+
+Closes #129.
+---
+ src/libandroid/native_window.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/src/libandroid/native_window.c b/src/libandroid/native_window.c
+index 6866497..340dfe8 100644
+--- a/src/libandroid/native_window.c
++++ b/src/libandroid/native_window.c
+@@ -501,9 +501,21 @@ static inline __attribute__((__always_inline__)) XrResult xr_lazy_call(char *fun
+ {
+ 	if (!openxr_loader_handle) {
+ 		openxr_loader_handle = dlopen("libopenxr_loader.so.1", RTLD_LAZY);
++		if (!openxr_loader_handle) {
++			fprintf(stderr, "xr: cannot load libopenxr_loader.so.1 (%s); returning XR_ERROR_RUNTIME_UNAVAILABLE for %s\n",
++			        dlerror(), func_name);
++			return XR_ERROR_RUNTIME_UNAVAILABLE;
++		}
+ 	}
+ 
++	dlerror();
+ 	xr_func func = dlsym(openxr_loader_handle, func_name);
++	if (!func) {
++		fprintf(stderr, "xr: libopenxr_loader.so.1 has no symbol %s (%s); returning XR_ERROR_FUNCTION_UNSUPPORTED\n",
++		        func_name, dlerror());
++		return XR_ERROR_FUNCTION_UNSUPPORTED;
++	}
++
+ 	return func(__builtin_va_arg_pack());
+ }
+ 
+@@ -545,6 +557,8 @@ XrResult bionic_xrCreateSession(XrInstance instance, XrSessionCreateInfo *create
+ XrResult bionic_xrGetInstanceProperties(XrInstance instance, XrInstanceProperties *instanceProperties)
+ {
+ 	XrResult ret = xr_lazy_call("xrGetInstanceProperties", instance, instanceProperties);
++	if (ret != XR_SUCCESS)
++		return ret;
+ 
+ 	strncat(instanceProperties->runtimeName, " (With ATL meta-layer)",
+ 	        XR_MAX_RUNTIME_NAME_SIZE - 1 - strlen(instanceProperties->runtimeName));
+-- 
+2.53.0
+

@@ -1,0 +1,4 @@
+arm	verdict	reason	contract	apk	apk_sha256	host_clipboard_first
+clip-baseline	FAIL	clip-read-stub	ok	atl-clip-probe.apk	29ea6bd1466b2da1ac8270a1ed4c3793d94817d6a78dfa332e0a64186af3ccc0	ATL-R109-CLIP-PRIMARY
+clip-fixed	PASS	clip-roundtrip-ok	ok	atl-clip-probe.apk	29ea6bd1466b2da1ac8270a1ed4c3793d94817d6a78dfa332e0a64186af3ccc0	ATL-R109-CLIP-DEPRECATED
+clip-blank	FAIL	negative-control-blank	ok	atl-clip-blank.apk	898f3eb0317a78b86556833f0815b5ec20fe60fc256a89a7e6c6cb10db58997f	

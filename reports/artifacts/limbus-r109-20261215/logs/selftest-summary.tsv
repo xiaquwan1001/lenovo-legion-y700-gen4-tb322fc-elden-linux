@@ -1,0 +1,8 @@
+script	result	rc	log
+ftrace-rootcap	PASS	0	/home/xuqianhui/y700-elden/out/limbus-rootcap-r109-20261215/logs/ftrace-rootcap.selftest.log
+mem-dump	PASS	0	/home/xuqianhui/y700-elden/out/limbus-rootcap-r109-20261215/logs/mem-dump.selftest.log
+r1-readonly	PASS	0	/home/xuqianhui/y700-elden/out/limbus-rootcap-r109-20261215/logs/r1-readonly.selftest.log
+parse-trace	PASS	0	/home/xuqianhui/y700-elden/out/limbus-rootcap-r109-20261215/logs/parse-trace.selftest.log
+diff-props	PASS	0	/home/xuqianhui/y700-elden/out/limbus-rootcap-r109-20261215/logs/diff-props.selftest.log
+scan-strings	PASS	0	/home/xuqianhui/y700-elden/out/limbus-rootcap-r109-20261215/logs/scan-strings.selftest.log
+OVERALL PASS

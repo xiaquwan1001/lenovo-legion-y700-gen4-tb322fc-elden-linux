@@ -1,0 +1,7 @@
+# synthetic U1 stock capture (fixture): 4 common with baseline + 2 new keys
+ro.build.fingerprint=google/.../TB322FC:16/...:user/release-keys
+ro.product.name
+ro.product.device=TB322FC
+ro.build.flavor
+ro.build.host=buildhost
+ro.boot.serialno=HA2ABH62

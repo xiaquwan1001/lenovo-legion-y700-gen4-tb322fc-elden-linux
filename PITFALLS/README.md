@@ -748,3 +748,4 @@
 | 715 | **#935** ABL 自动落盘裁剪按**全路径**排序：`-t-` 被目录名 `elden-abl` 切开 ⇒ 常量键、留下最旧 20 份、每次新写的都被删 | [935](sessions/935-ABL-dump裁剪按全路径排序-t-被目录名连字符切开-留下最旧删掉新件.md) |
 | 716 | **#936** bwrap 沙箱泄漏宿主 `TMPDIR` ⇒ GdkPixbuf 解码失败 ⇒ `<bitmap> needs a valid 'src'` | [936](sessions/936-bwrap沙箱泄漏宿主TMPDIR导致GdkPixbuf解码失败-bitmap-needs-valid-src.md) |
 | 717 | **#937** ABL logfs 镜像有 10 个 64 KiB 槽位：slot1..9 是另一台 12+256 机的静态出厂残留 | [937](sessions/937-ABL-logfs镜像有10个64KiB槽位-slot1到9是另一台设备的静态出厂残留.md) |
+| 718 | **#938** `vscreen exec` 不传 profile 的 `WAYLAND_DISPLAY`/`XDG_RUNTIME_DIR` ⇒ `wl-copy` 写进用户真会话剪贴板 | [938](sessions/938-vscreen-exec不传profile环境变量-wl-copy写进用户真会话剪贴板.md) |

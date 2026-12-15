@@ -1,0 +1,11 @@
+arm=clip-fixed
+verdict=PASS
+reason=clip-roundtrip-ok
+detail=get_text=ATL-R109-CLIP-DEPRECATED get_primary=ATL-R109-CLIP-PRIMARY count=1 desc=1:text/plain
+contract=ok
+apk=atl-clip-probe.apk
+apk_sha256=29ea6bd1466b2da1ac8270a1ed4c3793d94817d6a78dfa332e0a64186af3ccc0
+atl_prefix=/home/xuqianhui/y700-elden/out/atl-clipboard-20261215/prefix
+sandbox_rc=0
+atl_log=/home/xuqianhui/y700-elden/out/atl-clipboard-20261215/run-clip-fixed/atl-clip-probe/raw/atl.log
+host_clipboard_first=ATL-R109-CLIP-DEPRECATED

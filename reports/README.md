@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1576
+- 报告总数：1581
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -13,10 +13,10 @@
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `droidloom` | 79 | `droidloom-func-r106-20261215.md` |
 | `upstream` | 59 | `upstream-r91-20261213.md` |
-| `atl` | 37 | `atl-func-r104-20261215.md` |
+| `atl` | 39 | `atl-func-r104-20261215.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
-| `limbus` | 29 | `limbus-cant-run-20261215.md` |
+| `limbus` | 30 | `limbus-cant-run-20261215.md` |
 | `phosh` | 28 | `phosh-elden8-r77-20261211.md` |
 | `mobian` | 26 | `mobian-7.3-quilt-pack-r73-20261210.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
@@ -57,11 +57,11 @@
 | `t83` | 8 | `t83-a-class-device-r60-20261208.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `reboot` | 7 | `reboot-investigation-20261215-b.md` |
+| `review` | 7 | `review-r104-20261215.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
 | `aw86927` | 6 | `aw86927-v5-bot-triage-r72-20261210.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
-| `review` | 6 | `review-r104-20261215.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
@@ -113,6 +113,7 @@
 | `bootloader` | 3 | `bootloader-slotguid-brick-20261121.md` |
 | `c3` | 3 | `c3-spic-verdict-20261115.md` |
 | `cc` | 3 | `cc-page-switch-visual-20261201.md` |
+| `cleanup` | 3 | `cleanup-r105-20261215.md` |
 | `disk` | 3 | `disk-audit-20261126.md` |
 | `droid` | 3 | `droid-juicer-elden-20261203.md` |
 | `dts` | 3 | `dts-delta-prep-20261205.md` |
@@ -144,7 +145,6 @@
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
 | `backlog` | 2 | `backlog-consistency-r65-20261208.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
-| `cleanup` | 2 | `cleanup-r105-20261215.md` |
 | `cloud` | 2 | `cloud-archive-20261203.md` |
 | `code` | 2 | `code-boundary-preinject-20261031.md` |
 | `coolapk` | 2 | `coolapk-publish-20261129.md` |
@@ -646,10 +646,12 @@
 - `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
 - `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
 
-## `atl`（37）
+## `atl`（39）
 
 - `atl-func-r104-20261215.md` — ATL 功能面拓展 · 第104轮 lane A（2026-12-15）
 - `atl-func-r106-20261215.md` — ATL 功能面拓展 · 第 106 轮 lane B（2026-12-15）
+- `atl-func-r109-20261215.md` — ATL 功能面拓展 · 第 109 轮 lane A（2026-12-15）
+- `atl-upstream-draft-20261215.md` — ATL 上游化草案 · 第109轮 lane B（2026-12-15）
 - `atl-upstream-r104-20261215.md` — ATL 上游回流 · 第104轮 lane A（2026-12-15）
 - `atl-func-20261214.md` — ATL 功能面：MediaCodec 解码可见性（2026-12-14）
 - `atl-upstream-queueinput-offset-size-20261214.md` — ATL 上游化：`queueInputBuffer` 忽略 `(offset, size)`（2026-12-14）
@@ -758,10 +760,11 @@
 - `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
 - `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
 
-## `limbus`（29）
+## `limbus`（30）
 
 - `limbus-cant-run-20261215.md` — limbus 为什么现在运行不了（r106 lane D，2026-12-15）
 - `limbus-evidence-r108-20261215.md` — Limbus × droidloom cell 零改动只读取证（r108 lane D · LIMBUS-EVIDENCE0，2026-12-15）
+- `limbus-rootcap-kit-20261215.md` — LIMBUS-ROOTCAP-KIT：带 root 安卓环境捕获 limbus 反作弊探测点位（r109 lane C，2026-12-15）
 - `limbus-rootcap-plan-20261215.md` — LIMBUS-ROOTCAP：用「带 root 的安卓环境」捕获 limbus 反作弊探测点位（r108 lane C，2026-12-15）
 - `limbus-intel-r96-20261213.md` — Limbus / AppSealing 反作弊检测面 · 社区情报台账（r96 lane LB）
 - `limbus-g2-integrity-r69-20261209.md` — G2 C2（Play Integrity / SafetyNet / Widevine）在 droidloom 上的取证面与命令清单（第六十九轮 lane d，2026-12-09）
@@ -1468,6 +1471,16 @@
 - `reboot-investigation-20261214.md` — 平板整机重启调查 — 2026-12-13 20:00 → 2026-12-14 01:00 CST
 - `reboot-bootloader-by-kernel-20261125.md` — vk189/vk192 能不能 `reboot bootloader`：**与内核版本无关**，卡在「systemd → `reboot(2)`」这半段
 
+## `review`（7）
+
+- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
+- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
+- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
+- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
+- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
+- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
+- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
+
 ## `waydroid`（7）
 
 - `waydroid-proxy-err-20261030.md` — Waydroid 容器内浏览器 `ERR_PROXY_CONNECTION_FAILED` — 只读取证
@@ -1505,15 +1518,6 @@
 - `dwc3-v11-20261121.md` — dwc3 v11：sashiko 4 条逐条判定 + 改补丁 + 门禁（2026-11-21）
 - `dwc3-v10-plan-20261120.md` — dwc3 v9 → v10 备料方案（lane D，2026-11-20）
 - `dwc3-v9-plan-20261111.md` — dwc3 系列 v9 重构方案（Rob Herring 结构性反对 → port@0 双 endpoint + gpio-mux）
-
-## `review`（6）
-
-- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
-- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
-- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
-- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
-- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
-- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
 
 ## `build`（5）
 
@@ -1882,6 +1886,12 @@
 - `cc-panel-open-time-20261201.md` — T76② 「点条目切页有延迟」：把 cc 的面板重建耗时变成机器判据（2026-12-01）
 - `cc-interaction-deep-20261130.md` — cc-interaction-deep — gnome-control-center 48.4 侧栏三现象硬证据补齐（2026-11-30）
 
+## `cleanup`（3）
+
+- `cleanup-r105-20261215.md` — OUT 账本 + 内核构建树清理 · 第105轮 lane E（2026-12-15）
+- `cleanup-r109-20261215.md` — 项目精简归档整理 · 第109轮 lane D（CLEANUP-ARCHIVE，2026-12-15）
+- `cleanup-20261212.md` — 体积清理 —— `/tmp` 第一遍（2026-12-12 09:5x CST）
+
 ## `disk`（3）
 
 - `disk-audit-20261126.md` — 磁盘空间审计（2026-11-26）—— 剩余 43 G 在哪里、要不要动
@@ -2064,11 +2074,6 @@
 
 - `c1-noworkaround-20261013.md` — C1 端到端验收：去 workaround 后容器原生出网（vk126-c1）— 2026-10-13
 - `c1-iprule-vk95-20261011.md` — C1 内核侧根修：开启策略路由（`IP_ADVANCED_ROUTER` / `IP_MULTIPLE_TABLES`）— vk95（2026-10-11）
-
-## `cleanup`（2）
-
-- `cleanup-r105-20261215.md` — OUT 账本 + 内核构建树清理 · 第105轮 lane E（2026-12-15）
-- `cleanup-20261212.md` — 体积清理 —— `/tmp` 第一遍（2026-12-12 09:5x CST）
 
 ## `cloud`（2）
 

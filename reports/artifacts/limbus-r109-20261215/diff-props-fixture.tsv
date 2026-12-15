@@ -1,0 +1,16 @@
+side	key
+common	ro.build.fingerprint
+common	ro.build.flavor
+common	ro.product.device
+common	ro.product.name
+only_baseline	init.svc.adbd
+only_baseline	ro.boot.verifiedbootstate
+only_baseline	ro.boot.veritymode
+only_baseline	ro.bootimage.build.fingerprint
+only_baseline	ro.build.product
+only_baseline	ro.build.version.incremental
+only_baseline	ro.debuggable
+only_baseline	ro.secure
+only_baseline	sys.boot_completed
+only_captured	ro.boot.serialno
+only_captured	ro.build.host

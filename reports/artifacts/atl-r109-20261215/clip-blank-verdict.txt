@@ -1,0 +1,11 @@
+arm=clip-blank
+verdict=FAIL
+reason=negative-control-blank
+detail=clip_skipped, no clip read markers
+contract=ok
+apk=atl-clip-blank.apk
+apk_sha256=898f3eb0317a78b86556833f0815b5ec20fe60fc256a89a7e6c6cb10db58997f
+atl_prefix=/home/xuqianhui/y700-elden/out/atl-clipboard-20261215/prefix
+sandbox_rc=0
+atl_log=/home/xuqianhui/y700-elden/out/atl-clipboard-20261215/run-clip-blank/atl-clip-blank/raw/atl.log
+host_clipboard_first=

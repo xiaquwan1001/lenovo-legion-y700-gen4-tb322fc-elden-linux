@@ -1,0 +1,12 @@
+# synthetic ftrace fixture for host-parse-trace.py --self-test
+# app family = LimbusCompany; t0 = first app-family event = 1000.050000
+# in_window    [0.0, 0.2] after t0=1000.05: rel 0.000, 0.070, 0.149
+# dump_window  (0.2, 2.8]  : 1 row  (1000.350, rel 0.300)
+# out_of_window (> 2.8)    : 1 row  (1003.200, rel 3.150)
+# non-app control          : 1 row  (phoc-999 @ 1000.080)
+           phoc-999   [000] .... 1000.080000: rcap_open2: path="/etc/hosts"
+ LimbusCompany-4321 [001] .... 1000.050000: rcap_openat2: path="/proc/self/mountstats"
+ LimbusCompany-4322 [002] .... 1000.120000: rcap_pfind: key="ro.build.fingerprint"
+ LimbusCompany-4322 [002] .... 1000.199000: rcap_pfind: key="ro.product.name"
+ LimbusCompany-4321 [001] .... 1000.350000: rcap_openat2: path="/system/build.prop"
+ LimbusCompany-4321 [001] .... 1003.200000: rcap_openat2: path="/proc/self/maps"

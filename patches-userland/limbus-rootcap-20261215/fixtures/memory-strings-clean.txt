@@ -1,0 +1,3 @@
+hello android world
+another harmless line of text
+no_root_related_words_here_at_all

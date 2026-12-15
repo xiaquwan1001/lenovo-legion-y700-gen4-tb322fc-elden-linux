@@ -1,0 +1,7 @@
+# app=demo_app
+apk=demo_app.apk
+stage=5-window
+attribution=ran_ok
+counters=java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0
+atl_rc=124 inner_rc=124 window_hit=1
+window_hits=|demo_application|2402307

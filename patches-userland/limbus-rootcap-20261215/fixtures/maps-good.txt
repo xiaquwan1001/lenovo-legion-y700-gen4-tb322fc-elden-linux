@@ -1,0 +1,5 @@
+7000000000-7000100000 r-xp 00000000 fd:00 1234 /data/app/~~abc/com.ProjectMoon.LimbusCompany/base.apk
+7000100000-7000200000 rw-p 00000000 00:00 0 [anon:dalvik-main]
+7100000000-7101000000 r-xp 00000000 fd:02 42 /data/app/~~abc/com.ProjectMoon.LimbusCompany/lib/arm64/libcovault-appsec.so
+7200000000-7200400000 rw-s 00000000 00:0c 1234 /dev/ashmem/dalvik-heap (deleted)
+7300000000-7310000000 r--p 00000000 fd:00 9999 /system/lib64/libc.so

@@ -1,0 +1,12 @@
+libcovault-appsec.so
+ro.build.fingerprint=google/aosp_cf_arm64_only_phone/aosp_cf_arm64_only_phone:16/BP2A/15885347:user/release-keys
+KernelSU
+/proc/self/mountstats
+/proc/self/environ
+/proc/self/maps
+/system/build.prop
+TracerPid
+AppSealing
+DROIDLOOM_CELL=1
+com.ProjectMoon.LimbusCompany
+this-is-a-decoy-string-with-no-keyword

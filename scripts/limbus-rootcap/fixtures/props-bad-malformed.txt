@@ -1,0 +1,4 @@
+# negative fixture: malformed lines (whitespace in key, empty key, empty value key)
+bad line with spaces
+=value-without-key
+ro.ok.key=1

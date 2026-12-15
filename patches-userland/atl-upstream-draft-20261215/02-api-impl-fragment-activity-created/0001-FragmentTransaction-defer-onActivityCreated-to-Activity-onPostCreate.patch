@@ -1,0 +1,57 @@
+From 79c13cdb04c57f11d17fe58e4139887afabf9649 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Tue, 15 Dec 2026 15:02:14 +0800
+Subject: [PATCH] FragmentTransaction: defer onActivityCreated to
+ Activity.onPostCreate
+
+AI assistance: drafted with an AI assistant; reviewed, measured and
+decided by the author.
+
+addFragment() calls fragment.onActivityCreated() from commit(), i.e.
+while the activity's onCreate() is still running. The androidx
+ReportFragment injected by ComponentActivity.onCreate commits and
+executes a transaction there, so its onActivityCreated runs immediately
+and moves LifecycleRegistry to CREATED; the performRestore() that
+follows in ComponentActivity.onCreate then throws
+"IllegalStateException: Restarter must be created only during owner's
+initialization stage".
+
+AOSP dispatches activity-created from the host activity after onCreate
+returns (FragmentManager.dispatchActivityCreated()). Do the same in
+Activity.onPostCreate() and drop the call from the transaction commit,
+which keeps only the structural part.
+---
+ src/api-impl/android/app/Activity.java            | 5 +++++
+ src/api-impl/android/app/FragmentTransaction.java | 1 -
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/src/api-impl/android/app/Activity.java b/src/api-impl/android/app/Activity.java
+index 9c7d4b8..c308352 100644
+--- a/src/api-impl/android/app/Activity.java
++++ b/src/api-impl/android/app/Activity.java
+@@ -160,6 +160,11 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, La
+ 	@Export
+ 	protected void onPostCreate(Bundle savedInstanceState) {
+ 		Slog.i(TAG, "- onPostCreate - yay!");
++		/* Android delivers the activity-created callback only after onCreate has
++		 * returned (FragmentManager.dispatchActivityCreated()). */
++		for (Fragment fragment : fragments) {
++			fragment.onActivityCreated(savedInstanceState);
++		}
+ 		return;
+ 	}
+ 
+diff --git a/src/api-impl/android/app/FragmentTransaction.java b/src/api-impl/android/app/FragmentTransaction.java
+index 0af56b0..90c4e0f 100644
+--- a/src/api-impl/android/app/FragmentTransaction.java
++++ b/src/api-impl/android/app/FragmentTransaction.java
+@@ -80,6 +80,5 @@ public class FragmentTransaction {
+ 			container.addView(fragment.view);
+ 		}
+ 		fragment.onViewCreated(fragment.view, null);
+-		fragment.onActivityCreated(null);
+ 	}
+ }
+-- 
+2.53.0
+

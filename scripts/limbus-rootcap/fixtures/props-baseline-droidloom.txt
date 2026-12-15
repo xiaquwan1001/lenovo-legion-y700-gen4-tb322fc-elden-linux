@@ -1,0 +1,14 @@
+# T57 droidloom limbus property read set baseline (r108 plan §2 M2: 6 ro + 7 non-ro, normalized keys)
+ro.build.fingerprint
+ro.build.product
+ro.build.version.incremental
+ro.bootimage.build.fingerprint
+ro.product.name
+ro.product.device
+ro.build.flavor
+ro.debuggable
+ro.secure
+ro.boot.verifiedbootstate
+ro.boot.veritymode
+sys.boot_completed
+init.svc.adbd
