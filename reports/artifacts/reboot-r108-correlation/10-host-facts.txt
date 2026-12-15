@@ -1,0 +1,563 @@
+### host date/uptime
+2026年 12月 15日 星期二 13:43:39 CST
+ 13:43:39 up  7:43,  1 user,  load average: 32.96, 28.86, 16.63
+
+### host journalctl --list-boots
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+ -4 ec6dd8b25be84447b33c82347225fc2f Fri 2026-12-11 09:36:58 CST Fri 2026-12-11 23:58:02 CST
+ -3 4c853383bf2a47e5b1e4390ec1630bda Sat 2026-12-12 06:00:03 CST Sat 2026-12-12 23:58:27 CST
+ -2 57300afe722349f8899dd9e0083c0472 Sun 2026-12-13 06:00:05 CST Sun 2026-12-13 23:29:38 CST
+ -1 d993f99daa1c44aabd2d959111b9a483 Mon 2026-12-14 06:00:03 CST Mon 2026-12-14 23:29:18 CST
+  0 726fa9586c144655b253ad75cd2572dc Tue 2026-12-15 06:00:01 CST Tue 2026-12-15 13:43:39 CST
+
+### host last -x
+xuqianhu tty2                          Tue Dec 15 09:06 - still logged in
+gdm-gree tty1                          Tue Dec 15 06:00 - 09:06  (03:06)
+reboot   system boot  7.0.0-48-generic Tue Dec 15 06:00 - still running
+xuqianhu tty2                          Mon Dec 14 09:18 - crash 
+gdm-gree tty1                          Mon Dec 14 06:00 - 09:18  (03:18)
+reboot   system boot  7.0.0-48-generic Mon Dec 14 06:00 - crash 
+xuqianhu tty2                          Sun Dec 13 10:08 - crash 
+gdm-gree tty1                          Sun Dec 13 06:00 - 10:08  (04:08)
+reboot   system boot  7.0.0-48-generic Sun Dec 13 06:00 - crash 
+xuqianhu ssh          192.168.7.1      Sat Dec 12 14:21 - 14:21  (00:00)
+xuqianhu ssh          192.168.7.1      Sat Dec 12 14:20 - 14:20  (00:00)
+xuqianhu ssh          192.168.7.1      Sat Dec 12 14:18 - 14:18  (00:00)
+xuqianhu ssh          192.168.7.1      Sat Dec 12 14:17 - 14:17  (00:00)
+xuqianhu ssh          192.168.7.1      Sat Dec 12 14:16 - 14:16  (00:00)
+xuqianhu ssh          192.168.7.1      Sat Dec 12 14:15 - 14:15  (00:00)
+xuqianhu ssh          192.168.7.1      Sat Dec 12 14:05 - 14:05  (00:00)
+xuqianhu ssh          192.168.7.1      Sat Dec 12 14:03 - 14:03  (00:00)
+xuqianhu ssh          192.168.7.1      Sat Dec 12 14:03 - 14:03  (00:00)
+xuqianhu ssh          192.168.7.1      Sat Dec 12 14:03 - 14:03  (00:00)
+xuqianhu ssh          192.168.7.1      Sat Dec 12 14:03 - 14:03  (00:00)
+xuqianhu ssh          192.168.7.1      Sat Dec 12 14:03 - 14:03  (00:00)
+xuqianhu tty2                          Sat Dec 12 08:32 - crash 
+xuqianhu ssh          192.168.7.1      Sat Dec 12 08:31 - 08:31  (00:00)
+xuqianhu ssh          192.168.7.1      Sat Dec 12 08:30 - 08:30  (00:00)
+xuqianhu ssh          192.168.7.1      Sat Dec 12 08:30 - 08:30  (00:00)
+xuqianhu ssh          192.168.7.1      Sat Dec 12 08:30 - 08:30  (00:00)
+xuqianhu ssh          192.168.7.1      Sat Dec 12 08:30 - 08:30  (00:00)
+xuqianhu ssh          192.168.7.1      Sat Dec 12 08:30 - 08:30  (00:00)
+xuqianhu ssh          192.168.7.1      Sat Dec 12 08:30 - 08:30  (00:00)
+gdm-gree tty1                          Sat Dec 12 06:00 - 08:32  (02:32)
+
+### host boot -4 first/last
+2026-12-11T09:36:58+08:00 xuqianhui kernel: Linux version 7.0.0-48-generic (buildd@lcy02-amd64-070) (x86_64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 (Ubuntu 7.0.0-48.48-generic 7.0.14)
+2026-12-11T23:58:02+08:00 xuqianhui campus-route-pin[1342978]: [campus-route-pin] pinned 1/1 IPv6 prefixes via fe80::ca33:e5ff:fe8a:5d45 dev eno1 src 2001:da8:d800:5098:abf:b8ff:fe8a:c793 metric 500
+2026-12-11T23:58:02+08:00 xuqianhui systemd[1]: campus-route-pin.service: Deactivated successfully.
+2026-12-11T23:58:02+08:00 xuqianhui systemd[1]: Finished campus-route-pin.service - Pin campus-only Cernet prefixes to the wired NIC (dynamic gateway).
+
+### host boot -3 first/last
+2026-12-12T06:00:03+08:00 xuqianhui kernel: Linux version 7.0.0-48-generic (buildd@lcy02-amd64-070) (x86_64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 (Ubuntu 7.0.0-48.48-generic 7.0.14)
+2026-12-12T23:58:27+08:00 xuqianhui campus-route-pin[294721]: [campus-route-pin] pinned 1/1 IPv6 prefixes via fe80::ca33:e5ff:fe8a:5d45 dev eno1 src 2001:da8:d800:4592:abf:b8ff:fe8a:c793 metric 500
+2026-12-12T23:58:27+08:00 xuqianhui systemd[1]: campus-route-pin.service: Deactivated successfully.
+2026-12-12T23:58:27+08:00 xuqianhui systemd[1]: Finished campus-route-pin.service - Pin campus-only Cernet prefixes to the wired NIC (dynamic gateway).
+
+### host boot -2 first/last
+2026-12-13T06:00:05+08:00 xuqianhui kernel: Linux version 7.0.0-48-generic (buildd@lcy02-amd64-070) (x86_64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 (Ubuntu 7.0.0-48.48-generic 7.0.14)
+2026-12-13T23:29:37+08:00 xuqianhui node[808485]: 2026-12-13T15:29:37.639Z access GET /v1/sessions/42d64822-3581-4f05-b1f7-93393ad9a71c/stats 200 0.8ms
+2026-12-13T23:29:37+08:00 xuqianhui node[808485]: 2026-12-13T15:29:37.677Z access GET /v1/sessions/42d64822-3581-4f05-b1f7-93393ad9a71c/thinking 200 0.6ms
+2026-12-13T23:29:38+08:00 xuqianhui tailscaled[2148]: logtail: upload succeeded after 1 failures and 50s
+
+### host boot -1 first/last
+2026-12-14T06:00:03+08:00 xuqianhui kernel: Linux version 7.0.0-48-generic (buildd@lcy02-amd64-070) (x86_64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 (Ubuntu 7.0.0-48.48-generic 7.0.14)
+2026-12-14T23:29:18+08:00 xuqianhui campus-route-pin[3619687]: [campus-route-pin] pinned 1/1 IPv6 prefixes via fe80::ca33:e5ff:fe8a:5d45 dev eno1 src 2001:da8:d800:463a:abf:b8ff:fe8a:c793 metric 500
+2026-12-14T23:29:18+08:00 xuqianhui systemd[1]: campus-route-pin.service: Deactivated successfully.
+2026-12-14T23:29:18+08:00 xuqianhui systemd[1]: Finished campus-route-pin.service - Pin campus-only Cernet prefixes to the wired NIC (dynamic gateway).
+
+### host shutdown-target counts
+boot -4 : 2
+boot -3 : 2
+boot -2 : 2
+boot -1 : 2
+
+### host suspend counts
+boot -2 : 0
+boot -1 : 0
+
+### host tablet USB timeline
+-- boot -4
+2026-12-11T09:36:58+08:00 xuqianhui xhci_hcd
+2026-12-11T09:36:59+08:00 xuqianhui xhci_hcd
+2026-12-11T09:37:27+08:00 xuqianhui 2
+2026-12-11T09:37:27+08:00 xuqianhui xhci_hcd
+2026-12-11T09:37:33+08:00 xuqianhui 9
+2026-12-11T09:37:33+08:00 xuqianhui xhci_hcd
+2026-12-11T09:37:39+08:00 xuqianhui 10
+2026-12-11T09:37:40+08:00 xuqianhui xhci_hcd
+2026-12-11T09:37:47+08:00 xuqianhui 11
+2026-12-11T09:37:47+08:00 xuqianhui xhci_hcd
+2026-12-11T09:45:45+08:00 xuqianhui 4
+2026-12-11T09:45:49+08:00 xuqianhui xhci_hcd
+2026-12-11T09:46:12+08:00 xuqianhui 13
+2026-12-11T09:46:22+08:00 xuqianhui xhci_hcd
+2026-12-11T09:56:04+08:00 xuqianhui 14
+2026-12-11T09:56:08+08:00 xuqianhui xhci_hcd
+2026-12-11T09:56:31+08:00 xuqianhui 15
+2026-12-11T09:56:41+08:00 xuqianhui xhci_hcd
+2026-12-11T10:02:43+08:00 xuqianhui 16
+2026-12-11T10:02:47+08:00 xuqianhui xhci_hcd
+2026-12-11T10:03:10+08:00 xuqianhui 17
+2026-12-11T10:03:20+08:00 xuqianhui xhci_hcd
+2026-12-11T10:06:22+08:00 xuqianhui 18
+2026-12-11T10:06:26+08:00 xuqianhui xhci_hcd
+2026-12-11T10:06:49+08:00 xuqianhui 19
+2026-12-11T10:06:59+08:00 xuqianhui xhci_hcd
+2026-12-11T10:08:32+08:00 xuqianhui 20
+2026-12-11T10:08:56+08:00 xuqianhui xhci_hcd
+2026-12-11T13:45:11+08:00 xuqianhui 21
+2026-12-11T13:47:11+08:00 xuqianhui xhci_hcd
+2026-12-11T14:39:20+08:00 xuqianhui 27
+2026-12-11T14:39:28+08:00 xuqianhui xhci_hcd
+2026-12-11T14:39:30+08:00 xuqianhui 28
+2026-12-11T14:40:13+08:00 xuqianhui xhci_hcd
+2026-12-11T14:47:01+08:00 xuqianhui 29
+2026-12-11T14:47:35+08:00 xuqianhui xhci_hcd
+2026-12-11T14:47:57+08:00 xuqianhui 32
+2026-12-11T14:56:42+08:00 xuqianhui xhci_hcd
+2026-12-11T18:18:20+08:00 xuqianhui 33
+2026-12-11T18:19:52+08:00 xuqianhui xhci_hcd
+2026-12-11T18:26:18+08:00 xuqianhui 34
+2026-12-11T18:27:18+08:00 xuqianhui xhci_hcd
+2026-12-11T20:12:22+08:00 xuqianhui 36
+2026-12-11T21:02:59+08:00 xuqianhui xhci_hcd
+2026-12-11T22:17:37+08:00 xuqianhui 39
+2026-12-11T22:17:46+08:00 xuqianhui xhci_hcd
+2026-12-11T22:42:53+08:00 xuqianhui 12
+2026-12-11T22:43:04+08:00 xuqianhui 40
+2026-12-11T22:43:10+08:00 xuqianhui xhci_hcd
+2026-12-11T22:43:53+08:00 xuqianhui xhci_hcd
+2026-12-11T22:44:07+08:00 xuqianhui 42
+2026-12-11T22:44:08+08:00 xuqianhui xhci_hcd
+2026-12-11T22:45:04+08:00 xuqianhui ms
+2026-12-11T22:45:10+08:00 xuqianhui ms
+2026-12-11T22:45:15+08:00 xuqianhui ms
+2026-12-11T22:45:16+08:00 xuqianhui 41
+2026-12-11T22:45:43+08:00 xuqianhui xhci_hcd
+2026-12-11T23:28:05+08:00 xuqianhui 44
+2026-12-11T23:28:07+08:00 xuqianhui xhci_hcd
+-- boot -3
+2026-12-12T06:00:03+08:00 xuqianhui xhci_hcd
+2026-12-12T09:08:20+08:00 xuqianhui 3
+2026-12-12T09:08:25+08:00 xuqianhui xhci_hcd
+2026-12-12T09:08:50+08:00 xuqianhui 10
+2026-12-12T09:08:59+08:00 xuqianhui xhci_hcd
+2026-12-12T09:10:43+08:00 xuqianhui 11
+2026-12-12T09:11:10+08:00 xuqianhui xhci_hcd
+2026-12-12T09:15:36+08:00 xuqianhui 12
+2026-12-12T09:16:00+08:00 xuqianhui xhci_hcd
+2026-12-12T09:38:16+08:00 xuqianhui xhci_hcd
+2026-12-12T09:42:55+08:00 xuqianhui 14
+2026-12-12T09:42:56+08:00 xuqianhui xhci_hcd
+2026-12-12T14:29:29+08:00 xuqianhui ms
+2026-12-12T14:29:35+08:00 xuqianhui ms
+2026-12-12T14:29:39+08:00 xuqianhui 13
+2026-12-12T14:30:03+08:00 xuqianhui xhci_hcd
+2026-12-12T15:11:00+08:00 xuqianhui 28
+2026-12-12T15:11:23+08:00 xuqianhui xhci_hcd
+2026-12-12T15:12:52+08:00 xuqianhui 29
+2026-12-12T15:13:15+08:00 xuqianhui xhci_hcd
+2026-12-12T17:48:05+08:00 xuqianhui ms
+2026-12-12T17:48:10+08:00 xuqianhui ms
+2026-12-12T17:48:15+08:00 xuqianhui 30
+2026-12-12T17:48:39+08:00 xuqianhui xhci_hcd
+2026-12-12T19:24:57+08:00 xuqianhui ms
+2026-12-12T19:25:03+08:00 xuqianhui ms
+2026-12-12T19:25:07+08:00 xuqianhui 31
+2026-12-12T19:25:31+08:00 xuqianhui xhci_hcd
+-- boot -2
+2026-12-13T06:00:05+08:00 xuqianhui xhci_hcd
+2026-12-13T06:00:06+08:00 xuqianhui xhci_hcd
+2026-12-13T06:00:07+08:00 xuqianhui 2
+2026-12-13T06:00:07+08:00 xuqianhui xhci_hcd
+2026-12-13T06:01:10+08:00 xuqianhui 9
+2026-12-13T06:01:10+08:00 xuqianhui xhci_hcd
+2026-12-13T11:07:59+08:00 xuqianhui ms
+2026-12-13T11:08:05+08:00 xuqianhui ms
+2026-12-13T11:08:09+08:00 xuqianhui 4
+2026-12-13T11:08:32+08:00 xuqianhui xhci_hcd
+2026-12-13T14:27:59+08:00 xuqianhui 10
+2026-12-13T14:28:21+08:00 xuqianhui xhci_hcd
+2026-12-13T14:28:35+08:00 xuqianhui 17
+2026-12-13T14:28:36+08:00 xuqianhui xhci_hcd
+2026-12-13T14:35:42+08:00 xuqianhui 18
+2026-12-13T14:36:05+08:00 xuqianhui xhci_hcd
+2026-12-13T14:36:21+08:00 xuqianhui 19
+2026-12-13T14:36:22+08:00 xuqianhui xhci_hcd
+2026-12-13T14:37:54+08:00 xuqianhui 20
+2026-12-13T14:38:16+08:00 xuqianhui xhci_hcd
+2026-12-13T14:38:31+08:00 xuqianhui 21
+2026-12-13T14:38:32+08:00 xuqianhui xhci_hcd
+2026-12-13T14:44:42+08:00 xuqianhui 22
+2026-12-13T14:45:06+08:00 xuqianhui xhci_hcd
+2026-12-13T14:45:20+08:00 xuqianhui 23
+2026-12-13T14:45:21+08:00 xuqianhui xhci_hcd
+2026-12-13T14:46:27+08:00 xuqianhui 24
+2026-12-13T14:46:49+08:00 xuqianhui xhci_hcd
+2026-12-13T14:47:04+08:00 xuqianhui 25
+2026-12-13T14:47:04+08:00 xuqianhui xhci_hcd
+2026-12-13T14:52:07+08:00 xuqianhui 26
+2026-12-13T14:52:30+08:00 xuqianhui xhci_hcd
+2026-12-13T14:52:46+08:00 xuqianhui 27
+2026-12-13T14:52:46+08:00 xuqianhui xhci_hcd
+2026-12-13T15:02:40+08:00 xuqianhui 28
+2026-12-13T15:03:01+08:00 xuqianhui xhci_hcd
+2026-12-13T15:03:16+08:00 xuqianhui 29
+2026-12-13T15:03:17+08:00 xuqianhui xhci_hcd
+2026-12-13T15:03:23+08:00 xuqianhui 30
+2026-12-13T15:03:23+08:00 xuqianhui xhci_hcd
+2026-12-13T15:16:06+08:00 xuqianhui 31
+2026-12-13T15:16:27+08:00 xuqianhui xhci_hcd
+2026-12-13T15:16:42+08:00 xuqianhui 32
+2026-12-13T15:16:43+08:00 xuqianhui xhci_hcd
+2026-12-13T15:28:42+08:00 xuqianhui 33
+2026-12-13T15:29:04+08:00 xuqianhui xhci_hcd
+2026-12-13T15:29:18+08:00 xuqianhui 34
+2026-12-13T15:29:19+08:00 xuqianhui xhci_hcd
+2026-12-13T15:29:25+08:00 xuqianhui 35
+2026-12-13T15:29:25+08:00 xuqianhui xhci_hcd
+2026-12-13T15:30:10+08:00 xuqianhui 36
+2026-12-13T15:30:11+08:00 xuqianhui xhci_hcd
+2026-12-13T15:30:16+08:00 xuqianhui ms
+2026-12-13T15:30:22+08:00 xuqianhui ms
+2026-12-13T15:30:27+08:00 xuqianhui ms
+2026-12-13T15:30:33+08:00 xuqianhui ms
+2026-12-13T15:30:38+08:00 xuqianhui ms
+2026-12-13T15:30:44+08:00 xuqianhui ms
+2026-12-13T15:30:49+08:00 xuqianhui ms
+2026-12-13T15:30:55+08:00 xuqianhui ms
+2026-12-13T15:31:03+08:00 xuqianhui ms
+2026-12-13T15:31:09+08:00 xuqianhui ms
+2026-12-13T15:31:15+08:00 xuqianhui ms
+2026-12-13T15:31:48+08:00 xuqianhui ms
+2026-12-13T15:31:54+08:00 xuqianhui ms
+2026-12-13T15:32:18+08:00 xuqianhui ms
+2026-12-13T15:32:34+08:00 xuqianhui ms
+2026-12-13T15:32:40+08:00 xuqianhui ms
+2026-12-13T15:34:24+08:00 xuqianhui 37
+2026-12-13T15:34:46+08:00 xuqianhui xhci_hcd
+2026-12-13T15:35:01+08:00 xuqianhui 38
+2026-12-13T15:35:02+08:00 xuqianhui xhci_hcd
+2026-12-13T15:47:44+08:00 xuqianhui 39
+2026-12-13T15:48:06+08:00 xuqianhui xhci_hcd
+2026-12-13T15:48:20+08:00 xuqianhui 40
+2026-12-13T15:48:21+08:00 xuqianhui xhci_hcd
+2026-12-13T15:51:37+08:00 xuqianhui 41
+2026-12-13T15:51:38+08:00 xuqianhui xhci_hcd
+2026-12-13T15:51:44+08:00 xuqianhui ms
+2026-12-13T15:51:50+08:00 xuqianhui ms
+2026-12-13T15:51:55+08:00 xuqianhui ms
+2026-12-13T15:52:00+08:00 xuqianhui ms
+2026-12-13T15:52:06+08:00 xuqianhui ms
+2026-12-13T15:52:34+08:00 xuqianhui ms
+2026-12-13T15:52:59+08:00 xuqianhui 42
+2026-12-13T15:53:20+08:00 xuqianhui xhci_hcd
+2026-12-13T15:53:35+08:00 xuqianhui 43
+2026-12-13T15:53:35+08:00 xuqianhui xhci_hcd
+2026-12-13T16:09:12+08:00 xuqianhui 44
+2026-12-13T16:09:34+08:00 xuqianhui xhci_hcd
+2026-12-13T16:09:49+08:00 xuqianhui 45
+2026-12-13T16:09:50+08:00 xuqianhui xhci_hcd
+2026-12-13T16:16:10+08:00 xuqianhui 46
+2026-12-13T16:16:33+08:00 xuqianhui xhci_hcd
+2026-12-13T16:16:48+08:00 xuqianhui 47
+2026-12-13T16:16:49+08:00 xuqianhui xhci_hcd
+2026-12-13T16:16:56+08:00 xuqianhui 48
+2026-12-13T16:16:56+08:00 xuqianhui xhci_hcd
+2026-12-13T16:22:41+08:00 xuqianhui 49
+2026-12-13T16:23:04+08:00 xuqianhui xhci_hcd
+2026-12-13T16:23:19+08:00 xuqianhui 50
+2026-12-13T16:23:20+08:00 xuqianhui xhci_hcd
+2026-12-13T16:23:26+08:00 xuqianhui 51
+2026-12-13T16:23:26+08:00 xuqianhui xhci_hcd
+2026-12-13T16:23:35+08:00 xuqianhui 52
+2026-12-13T16:23:35+08:00 xuqianhui xhci_hcd
+2026-12-13T16:23:41+08:00 xuqianhui ms
+2026-12-13T16:23:46+08:00 xuqianhui ms
+2026-12-13T16:23:52+08:00 xuqianhui ms
+2026-12-13T16:23:57+08:00 xuqianhui ms
+2026-12-13T16:24:03+08:00 xuqianhui ms
+2026-12-13T16:24:08+08:00 xuqianhui ms
+2026-12-13T16:24:14+08:00 xuqianhui ms
+2026-12-13T16:24:19+08:00 xuqianhui ms
+2026-12-13T16:24:28+08:00 xuqianhui ms
+2026-12-13T16:24:33+08:00 xuqianhui ms
+2026-12-13T16:24:44+08:00 xuqianhui ms
+2026-12-13T16:25:14+08:00 xuqianhui ms
+2026-12-13T16:25:19+08:00 xuqianhui ms
+2026-12-13T16:25:58+08:00 xuqianhui ms
+2026-12-13T16:26:03+08:00 xuqianhui ms
+2026-12-13T16:30:14+08:00 xuqianhui 53
+2026-12-13T16:30:35+08:00 xuqianhui xhci_hcd
+2026-12-13T16:30:50+08:00 xuqianhui 54
+2026-12-13T16:30:51+08:00 xuqianhui xhci_hcd
+2026-12-13T16:31:00+08:00 xuqianhui 55
+2026-12-13T16:31:00+08:00 xuqianhui xhci_hcd
+2026-12-13T16:31:05+08:00 xuqianhui ms
+2026-12-13T16:31:11+08:00 xuqianhui ms
+2026-12-13T16:31:17+08:00 xuqianhui ms
+2026-12-13T16:31:22+08:00 xuqianhui ms
+2026-12-13T16:31:27+08:00 xuqianhui ms
+2026-12-13T16:31:36+08:00 xuqianhui ms
+2026-12-13T16:31:53+08:00 xuqianhui ms
+2026-12-13T16:31:59+08:00 xuqianhui ms
+2026-12-13T16:32:09+08:00 xuqianhui ms
+2026-12-13T16:32:39+08:00 xuqianhui ms
+2026-12-13T16:32:45+08:00 xuqianhui ms
+2026-12-13T16:33:22+08:00 xuqianhui ms
+2026-12-13T16:33:27+08:00 xuqianhui ms
+2026-12-13T16:39:07+08:00 xuqianhui ms
+2026-12-13T16:39:12+08:00 xuqianhui ms
+2026-12-13T16:39:52+08:00 xuqianhui ms
+2026-12-13T16:39:57+08:00 xuqianhui ms
+2026-12-13T16:40:25+08:00 xuqianhui ms
+2026-12-13T16:40:41+08:00 xuqianhui ms
+2026-12-13T16:41:12+08:00 xuqianhui 56
+2026-12-13T16:41:14+08:00 xuqianhui xhci_hcd
+2026-12-13T16:41:59+08:00 xuqianhui 57
+2026-12-13T16:41:59+08:00 xuqianhui xhci_hcd
+2026-12-13T18:44:52+08:00 xuqianhui ms
+2026-12-13T18:44:57+08:00 xuqianhui ms
+2026-12-13T18:45:01+08:00 xuqianhui 14
+2026-12-13T18:45:24+08:00 xuqianhui xhci_hcd
+2026-12-13T20:34:23+08:00 xuqianhui 61
+2026-12-13T20:34:47+08:00 xuqianhui xhci_hcd
+2026-12-13T23:24:54+08:00 xuqianhui 58
+-- boot -1
+2026-12-14T06:00:03+08:00 xuqianhui xhci_hcd
+2026-12-14T06:00:16+08:00 xuqianhui xhci_hcd
+2026-12-14T08:47:07+08:00 xuqianhui 3
+2026-12-14T08:47:13+08:00 xuqianhui xhci_hcd
+2026-12-14T09:23:29+08:00 xuqianhui 8
+2026-12-14T09:23:47+08:00 xuqianhui 9
+2026-12-14T09:23:52+08:00 xuqianhui xhci_hcd
+2026-12-14T11:19:50+08:00 xuqianhui 11
+2026-12-14T11:20:13+08:00 xuqianhui xhci_hcd
+2026-12-14T11:27:13+08:00 xuqianhui 78
+2026-12-14T11:27:37+08:00 xuqianhui xhci_hcd
+2026-12-14T11:29:32+08:00 xuqianhui 81
+2026-12-14T11:29:56+08:00 xuqianhui xhci_hcd
+2026-12-14T11:55:46+08:00 xuqianhui 82
+2026-12-14T11:55:50+08:00 xuqianhui xhci_hcd
+2026-12-14T11:55:54+08:00 xuqianhui 83
+2026-12-14T11:55:58+08:00 xuqianhui xhci_hcd
+2026-12-14T11:56:22+08:00 xuqianhui 84
+2026-12-14T11:56:31+08:00 xuqianhui xhci_hcd
+2026-12-14T11:57:12+08:00 xuqianhui 85
+2026-12-14T11:57:35+08:00 xuqianhui xhci_hcd
+2026-12-14T11:58:14+08:00 xuqianhui ms
+2026-12-14T11:58:19+08:00 xuqianhui ms
+2026-12-14T11:58:24+08:00 xuqianhui 86
+2026-12-14T11:58:48+08:00 xuqianhui xhci_hcd
+2026-12-14T12:04:37+08:00 xuqianhui 87
+2026-12-14T12:05:00+08:00 xuqianhui xhci_hcd
+2026-12-14T12:10:01+08:00 xuqianhui 88
+2026-12-14T12:12:46+08:00 xuqianhui xhci_hcd
+2026-12-14T12:17:41+08:00 xuqianhui ms
+2026-12-14T12:17:46+08:00 xuqianhui ms
+2026-12-14T12:17:51+08:00 xuqianhui 89
+2026-12-14T12:18:14+08:00 xuqianhui xhci_hcd
+2026-12-14T12:23:07+08:00 xuqianhui 90
+2026-12-14T12:23:30+08:00 xuqianhui xhci_hcd
+2026-12-14T12:48:53+08:00 xuqianhui 91
+2026-12-14T12:49:17+08:00 xuqianhui xhci_hcd
+2026-12-14T13:00:50+08:00 xuqianhui 92
+2026-12-14T13:01:13+08:00 xuqianhui xhci_hcd
+2026-12-14T13:16:38+08:00 xuqianhui 93
+2026-12-14T13:16:42+08:00 xuqianhui xhci_hcd
+2026-12-14T13:16:46+08:00 xuqianhui 94
+2026-12-14T13:16:50+08:00 xuqianhui xhci_hcd
+2026-12-14T13:17:15+08:00 xuqianhui 95
+2026-12-14T13:17:24+08:00 xuqianhui xhci_hcd
+2026-12-14T13:23:38+08:00 xuqianhui 96
+2026-12-14T13:24:02+08:00 xuqianhui xhci_hcd
+2026-12-14T13:24:45+08:00 xuqianhui 97
+2026-12-14T13:25:08+08:00 xuqianhui xhci_hcd
+2026-12-14T13:32:49+08:00 xuqianhui 98
+2026-12-14T13:33:13+08:00 xuqianhui xhci_hcd
+2026-12-14T13:33:46+08:00 xuqianhui ms
+2026-12-14T13:33:52+08:00 xuqianhui ms
+2026-12-14T13:33:55+08:00 xuqianhui 99
+2026-12-14T13:34:19+08:00 xuqianhui xhci_hcd
+2026-12-14T13:38:29+08:00 xuqianhui 100
+2026-12-14T13:38:52+08:00 xuqianhui xhci_hcd
+2026-12-14T13:39:38+08:00 xuqianhui ms
+2026-12-14T13:39:41+08:00 xuqianhui 101
+2026-12-14T13:40:04+08:00 xuqianhui xhci_hcd
+2026-12-14T13:40:36+08:00 xuqianhui ms
+2026-12-14T13:40:40+08:00 xuqianhui 102
+2026-12-14T13:41:03+08:00 xuqianhui xhci_hcd
+2026-12-14T13:41:32+08:00 xuqianhui 103
+2026-12-14T13:41:56+08:00 xuqianhui xhci_hcd
+2026-12-14T13:42:31+08:00 xuqianhui 104
+2026-12-14T13:42:54+08:00 xuqianhui xhci_hcd
+2026-12-14T13:43:27+08:00 xuqianhui 105
+2026-12-14T13:43:51+08:00 xuqianhui xhci_hcd
+2026-12-14T13:44:20+08:00 xuqianhui 106
+2026-12-14T13:44:44+08:00 xuqianhui xhci_hcd
+2026-12-14T13:45:29+08:00 xuqianhui 107
+2026-12-14T13:45:52+08:00 xuqianhui xhci_hcd
+2026-12-14T13:46:21+08:00 xuqianhui 108
+2026-12-14T13:46:45+08:00 xuqianhui xhci_hcd
+2026-12-14T13:47:11+08:00 xuqianhui ms
+2026-12-14T13:47:14+08:00 xuqianhui 109
+2026-12-14T13:47:37+08:00 xuqianhui xhci_hcd
+2026-12-14T13:48:07+08:00 xuqianhui 110
+2026-12-14T13:48:30+08:00 xuqianhui xhci_hcd
+2026-12-14T13:49:26+08:00 xuqianhui 111
+2026-12-14T13:49:50+08:00 xuqianhui xhci_hcd
+2026-12-14T13:50:38+08:00 xuqianhui 112
+2026-12-14T13:51:02+08:00 xuqianhui xhci_hcd
+2026-12-14T13:51:31+08:00 xuqianhui 113
+2026-12-14T13:51:54+08:00 xuqianhui xhci_hcd
+2026-12-14T13:52:44+08:00 xuqianhui 114
+2026-12-14T13:53:07+08:00 xuqianhui xhci_hcd
+2026-12-14T13:53:42+08:00 xuqianhui 115
+2026-12-14T13:54:06+08:00 xuqianhui xhci_hcd
+2026-12-14T13:54:54+08:00 xuqianhui 116
+2026-12-14T13:55:17+08:00 xuqianhui xhci_hcd
+2026-12-14T13:56:06+08:00 xuqianhui 117
+2026-12-14T13:56:29+08:00 xuqianhui xhci_hcd
+2026-12-14T13:57:17+08:00 xuqianhui 118
+2026-12-14T13:57:41+08:00 xuqianhui xhci_hcd
+2026-12-14T13:58:10+08:00 xuqianhui 119
+2026-12-14T13:58:34+08:00 xuqianhui xhci_hcd
+2026-12-14T13:59:09+08:00 xuqianhui 120
+2026-12-14T13:59:32+08:00 xuqianhui xhci_hcd
+2026-12-14T14:00:19+08:00 xuqianhui 121
+2026-12-14T14:00:43+08:00 xuqianhui xhci_hcd
+2026-12-14T14:01:14+08:00 xuqianhui 122
+2026-12-14T14:01:38+08:00 xuqianhui xhci_hcd
+2026-12-14T14:02:05+08:00 xuqianhui 123
+2026-12-14T14:02:28+08:00 xuqianhui xhci_hcd
+2026-12-14T14:03:03+08:00 xuqianhui 124
+2026-12-14T14:03:27+08:00 xuqianhui xhci_hcd
+2026-12-14T14:04:19+08:00 xuqianhui 125
+2026-12-14T14:04:43+08:00 xuqianhui xhci_hcd
+2026-12-14T14:05:35+08:00 xuqianhui 126
+2026-12-14T14:05:58+08:00 xuqianhui xhci_hcd
+2026-12-14T14:06:47+08:00 xuqianhui 127
+2026-12-14T14:07:10+08:00 xuqianhui xhci_hcd
+2026-12-14T14:07:59+08:00 xuqianhui 3
+2026-12-14T14:08:22+08:00 xuqianhui xhci_hcd
+2026-12-14T14:09:10+08:00 xuqianhui 4
+2026-12-14T14:09:34+08:00 xuqianhui xhci_hcd
+2026-12-14T14:10:24+08:00 xuqianhui 8
+2026-12-14T14:10:48+08:00 xuqianhui xhci_hcd
+2026-12-14T14:11:17+08:00 xuqianhui 9
+2026-12-14T14:11:40+08:00 xuqianhui xhci_hcd
+2026-12-14T14:12:10+08:00 xuqianhui 10
+2026-12-14T14:12:33+08:00 xuqianhui xhci_hcd
+2026-12-14T14:13:02+08:00 xuqianhui 11
+2026-12-14T14:13:26+08:00 xuqianhui xhci_hcd
+2026-12-14T14:14:01+08:00 xuqianhui 12
+2026-12-14T14:14:24+08:00 xuqianhui xhci_hcd
+2026-12-14T14:15:13+08:00 xuqianhui 13
+2026-12-14T14:15:36+08:00 xuqianhui xhci_hcd
+2026-12-14T14:16:06+08:00 xuqianhui 14
+2026-12-14T14:16:29+08:00 xuqianhui xhci_hcd
+2026-12-14T14:16:59+08:00 xuqianhui 15
+2026-12-14T14:17:23+08:00 xuqianhui xhci_hcd
+2026-12-14T14:18:15+08:00 xuqianhui 16
+2026-12-14T14:18:20+08:00 xuqianhui xhci_hcd
+2026-12-14T14:19:14+08:00 xuqianhui 17
+2026-12-14T14:19:23+08:00 xuqianhui xhci_hcd
+2026-12-14T14:21:05+08:00 xuqianhui 18
+2026-12-14T14:21:29+08:00 xuqianhui xhci_hcd
+2026-12-14T14:22:40+08:00 xuqianhui ms
+2026-12-14T14:22:46+08:00 xuqianhui ms
+2026-12-14T14:22:50+08:00 xuqianhui 19
+2026-12-14T14:23:13+08:00 xuqianhui xhci_hcd
+2026-12-14T14:53:41+08:00 xuqianhui 20
+2026-12-14T14:54:04+08:00 xuqianhui xhci_hcd
+2026-12-14T15:10:32+08:00 xuqianhui 21
+2026-12-14T15:13:12+08:00 xuqianhui xhci_hcd
+2026-12-14T15:15:25+08:00 xuqianhui 23
+2026-12-14T15:18:05+08:00 xuqianhui xhci_hcd
+2026-12-14T15:24:33+08:00 xuqianhui 25
+2026-12-14T15:27:13+08:00 xuqianhui xhci_hcd
+2026-12-14T15:28:17+08:00 xuqianhui 28
+2026-12-14T15:28:40+08:00 xuqianhui xhci_hcd
+2026-12-14T15:31:44+08:00 xuqianhui 29
+2026-12-14T15:32:08+08:00 xuqianhui xhci_hcd
+2026-12-14T15:33:20+08:00 xuqianhui 30
+2026-12-14T15:33:43+08:00 xuqianhui xhci_hcd
+2026-12-14T15:36:24+08:00 xuqianhui 31
+2026-12-14T15:36:48+08:00 xuqianhui xhci_hcd
+2026-12-14T15:46:23+08:00 xuqianhui 32
+2026-12-14T15:46:47+08:00 xuqianhui xhci_hcd
+2026-12-14T16:15:59+08:00 xuqianhui 41
+2026-12-14T16:16:22+08:00 xuqianhui xhci_hcd
+2026-12-14T18:35:26+08:00 xuqianhui 49
+2026-12-14T18:35:50+08:00 xuqianhui xhci_hcd
+2026-12-14T18:37:07+08:00 xuqianhui 62
+2026-12-14T18:37:31+08:00 xuqianhui xhci_hcd
+
+### host serial closed/open markers
+-- /var/log/elden-serial/ttyACM0.log.4.gz
+===== serial closed /dev/ttyACM0 (rc=0) 2026-12-11T13:45:11+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-11T13:47:12+08:00 =====
+===== serial closed /dev/ttyACM0 (rc=0) 2026-12-11T14:39:20+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-11T14:39:29+08:00 =====
+elden login: ===== serial closed /dev/ttyACM0 (rc=0) 2026-12-11T14:39:30+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-11T14:40:14+08:00 =====
+===== serial closed /dev/ttyACM0 (rc=0) 2026-12-11T14:47:01+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-11T14:47:36+08:00 =====
+elden login: ===== serial closed /dev/ttyACM0 (rc=0) 2026-12-11T14:47:57+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-11T14:56:43+08:00 =====
+===== serial closed /dev/ttyACM0 (rc=0) 2026-12-11T18:18:20+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-11T18:19:53+08:00 =====
+elden login: ===== serial closed /dev/ttyACM0 (rc=0) 2026-12-11T18:26:18+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-11T18:27:19+08:00 =====
+===== serial closed /dev/ttyACM0 (rc=0) 2026-12-11T20:12:22+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-11T21:03:00+08:00 =====
+===== serial closed /dev/ttyACM0 (rc=0) 2026-12-11T22:17:37+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-11T22:17:47+08:00 =====
+elden login: ===== serial closed /dev/ttyACM0 (rc=0) 2026-12-11T22:43:04+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-11T22:43:11+08:00 =====
+elden login: ===== serial closed /dev/ttyACM0 (rc=0) 2026-12-11T22:45:16+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-11T22:45:43+08:00 =====
+===== serial closed /dev/ttyACM0 (rc=0) 2026-12-11T23:28:05+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-11T23:28:08+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-12T06:00:09+08:00 =====
+-- /var/log/elden-serial/ttyACM0.log.3.gz
+===== serial closed /dev/ttyACM0 (rc=0) 2026-12-12T09:08:20+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-12T09:09:01+08:00 =====
+elden login: ===== serial closed /dev/ttyACM0 (rc=0) 2026-12-12T09:10:43+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-12T09:11:12+08:00 =====
+===== serial closed /dev/ttyACM0 (rc=0) 2026-12-12T09:15:37+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-12T09:16:02+08:00 =====
+===== serial closed /dev/ttyACM0 (rc=0) 2026-12-12T14:29:39+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-12T14:30:03+08:00 =====
+elden login: ===== serial closed /dev/ttyACM0 (rc=0) 2026-12-12T15:11:00+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-12T15:11:23+08:00 =====
+===== serial closed /dev/ttyACM0 (rc=0) 2026-12-12T15:12:52+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-12T15:13:16+08:00 =====
+===== serial closed /dev/ttyACM0 (rc=0) 2026-12-12T17:48:15+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-12T17:48:40+08:00 =====
+===== serial closed /dev/ttyACM0 (rc=0) 2026-12-12T19:25:07+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-12T19:25:31+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-13T06:00:11+08:00 =====
+-- /var/log/elden-serial/ttyACM0.log.2.gz
+===== serial closed /dev/ttyACM0 (rc=0) 2026-12-13T11:08:09+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-13T11:08:33+08:00 =====
+===== serial closed /dev/ttyACM0 (rc=0) 2026-12-13T18:45:01+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-13T18:45:26+08:00 =====
+===== serial closed /dev/ttyACM0 (rc=0) 2026-12-13T20:34:23+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-13T20:34:49+08:00 =====
+===== serial open /dev/ttyACM0 2026-12-14T06:00:09+08:00 =====
+
+### host fstrim
+2026-12-14T06:19:30+08:00 xuqianhui systemd[1]: Starting fstrim.service - Discard unused blocks on filesystems from /etc/fstab...
+2026-12-14T06:49:42+08:00 xuqianhui fstrim[868605]: /boot/efi: 1 GiB (1118392320 bytes) trimmed on /dev/disk/by-uuid/0FA2-7AD1
+2026-12-14T06:49:42+08:00 xuqianhui fstrim[868605]: /: 184.3 GiB (197910593536 bytes) trimmed on /dev/disk/by-uuid/ff5eb79f-cec3-4f1d-a84b-3869681b468d
+2026-12-14T06:49:42+08:00 xuqianhui systemd[1]: fstrim.service: Deactivated successfully.
+2026-12-14T06:49:42+08:00 xuqianhui systemd[1]: Finished fstrim.service - Discard unused blocks on filesystems from /etc/fstab.
+2026-12-14T06:49:42+08:00 xuqianhui systemd[1]: fstrim.service: Consumed 5.640s CPU time over 30min 11.657s wall clock time, 4.4M memory peak.
+NextElapseUSecRealtime=Mon 2026-12-21 00:12:01 CST
+LastTriggerUSec=Mon 2026-12-14 06:19:30 CST
+
+### host timers
+Wed 2026-12-16 00:42:21 CST      10h Tue 2026-12-15 06:34:26 CST       7h ago logrotate.timer                logrotate.service
+Mon 2026-12-21 00:12:01 CST   5 days Mon 2026-12-14 06:19:30 CST            - fstrim.timer                   fstrim.service

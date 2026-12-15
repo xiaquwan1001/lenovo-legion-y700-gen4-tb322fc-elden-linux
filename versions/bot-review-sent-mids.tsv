@@ -506,3 +506,13 @@ board-dts-conformance-20261201	20261019131848.344689-3-xiaqinghuan@mail.ustc.edu
 board-dts-conformance-20261201	20261022140811.469417-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-14
 m4-camss-v2-20261031	179591275081.1950356.3705166610865085128@mail.ustc.edu.cn	c:取不到线程	2026-12-14
 m2-2026-10-13	20261022140811.469417-1-xiaqinghuan@mail.ustc.edu.cn	c:取不到线程	2026-12-15
+camss-20261209	20261013102927.1141696-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-15
+camss-20261209	20261013102927.1141696-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-15
+camss-20261209	20261017081320.220525-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-15
+camss-20261209	20261026123211.243224-3-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb roles look up role switches attached to a graph endpoint）	2026-12-15
+camss-20261209	20261026123211.243224-4-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 0 词；lore=usb dwc3 support two connectors sharing one hs data bus）	2026-12-15
+camss-20261209	20261028093003.722745-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=dt bindings media add the qualcomm sm8750 camera subsystem）	2026-12-15
+camss-20261209	20261027051048.213177-2-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=dt bindings media i2c add giantec gt9764 camera lens actuato）	2026-12-15
+camss-20261209	20261028093003.722745-1-xiaqinghuan@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 1 词；lore=media camss add sm8750 support）	2026-12-15
+camss-20261209	179730876205.3750818.10757791282486815026@mail.ustc.edu.cn	b:subject 不匹配（最长公共词序列 5 词；lore=media camss video factor pipeline stream on off）	2026-12-15
+m4-camss-v2-20261031	179730876205.3750818.10757791282486815026@mail.ustc.edu.cn	a+b:equal	2026-12-15

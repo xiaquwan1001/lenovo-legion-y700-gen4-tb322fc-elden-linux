@@ -1,0 +1,48 @@
+r108 lane B (RESET-INSTRUMENT) artifacts manifest — 2026-12-15
+
+设备：root@192.168.7.1（elden / TB322FC，内核 7.4.0-rc6-debug-vk189-suspend-rustbinder-gecf6cff7cb06）
+全程 scripts/device-lock.sh -w 900 持锁；未改内核/槽位/引导；未开 PMIC 硬看门狗；未在设备编译。
+
+## 设备侧新增件（sha256 = 宿主 staging 同值）
+
+cc28729061f55840b4995dce4113b3ffd0ced08390e4a3ab59c2cc96c0012385  /usr/local/sbin/elden-hb.sh
+eb63c00346f37325dd02c746244bcfcf8d8246e09854c634fb23741a39a0b04a  /etc/systemd/system/elden-hb.service
+  symlink: /etc/systemd/system/multi-user.target.wants/elden-hb.service -> /etc/systemd/system/elden-hb.service
+
+789f452a5910f25c93cc819ce8ddbf5726e36b78565731a56dc142ced3b9d206  /home/xuqianhui1001/.local/bin/hub-tick.sh
+6ce31aa95f87775589824dcd8a0dc0b5725768ef5d3aba7344f9526ff9d93319  /home/xuqianhui1001/.config/systemd/user/hub-tick.service
+881f9d7a8df04e22d3d6b662647cae15dd24a91db19b2f90ea8b039042fc9684  /home/xuqianhui1001/.config/systemd/user/hub-tick.timer
+  symlink: ~xuqianhui1001/.config/systemd/user/timers.target.wants/hub-tick.timer -> .../hub-tick.timer
+  log:     /home/xuqianhui1001/.pi/hub-tick.log
+
+## 源文本（宿主 staging，已 scp 到设备 /tmp/r108 后 install）
+out/reboot-r108-instrument/staging/{elden-hb.sh,elden-hb.service,hub-tick.sh,hub-tick.service,hub-tick.timer}
+
+## 写前备份 / 基线（out/reboot-r108-instrument/backup/）
+pre-state.txt      部署前设备状态 + 6 个目标路径 ABSENT 证明 + 基线 unit sha
+bootids.txt        BOOT_ID_BEFORE=c298aa27-9ff3-4fb8-9177-b9b0c7ccf45e / BOOT_ID_AFTER=49f3360c-428c-4b45-8cc9-e7d0d1c10fb2
+hubtick-lines-before.txt  重启前 hub-tick.log 行数=2
+
+## 执行日志（out/reboot-r108-instrument/logs/）
+deploy-hb.log deploy-hubtick.log verify-hb.log verify-hb2.log verify-storm.log
+verify-hubtick.log pre-reboot.log verify-post-reboot.log verify-hubtick-post.log
+
+## 回滚命令（设备侧，root@192.168.7.1；全部持 device-lock）
+# 1) 设备心跳：
+systemctl disable --now elden-hb.service
+rm -f /etc/systemd/system/elden-hb.service /usr/local/sbin/elden-hb.sh
+systemctl daemon-reload
+# 2) hub tick（用户 1001）：
+su -s /bin/sh xuqianhui1001 -c 'XDG_RUNTIME_DIR=/run/user/1001 systemctl --user disable --now hub-tick.timer'
+rm -f /home/xuqianhui1001/.config/systemd/user/hub-tick.service \
+      /home/xuqianhui1001/.config/systemd/user/hub-tick.timer \
+      /home/xuqianhui1001/.local/bin/hub-tick.sh \
+      /home/xuqianhui1001/.pi/hub-tick.log
+su -s /bin/sh xuqianhui1001 -c 'XDG_RUNTIME_DIR=/run/user/1001 systemctl --user daemon-reload'
+
+## 下次硬复位后的读取命令（在平板 root shell 或 ssh elden-root 上）
+grep -a 'elden-hb' "$(ls -1t /var/log/pstore/*-console-pstore_blk-0 | head -1)" | tail -20
+# 一条命令版（含末尾 console 上下文，看死前最后一行）：
+f=$(ls -1t /var/log/pstore/*-console-pstore_blk-0 | head -1); grep -a 'elden-hb' "$f" | tail -10; echo '--- console tail ---'; tail -5 "$f"
+# hub 侧对齐：
+tail -20 /home/xuqianhui1001/.pi/hub-tick.log

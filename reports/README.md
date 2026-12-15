@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1570
+- 报告总数：1576
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -16,8 +16,8 @@
 | `atl` | 37 | `atl-func-r104-20261215.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
+| `limbus` | 29 | `limbus-cant-run-20261215.md` |
 | `phosh` | 28 | `phosh-elden8-r77-20261211.md` |
-| `limbus` | 27 | `limbus-cant-run-20261215.md` |
 | `mobian` | 26 | `mobian-7.3-quilt-pack-r73-20261210.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `d10` | 23 | `d10-monitor-r78-20261211.md` |
@@ -56,10 +56,12 @@
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `t83` | 8 | `t83-a-class-device-r60-20261208.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
+| `reboot` | 7 | `reboot-investigation-20261215-b.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
 | `aw86927` | 6 | `aw86927-v5-bot-triage-r72-20261210.md` |
 | `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
+| `review` | 6 | `review-r104-20261215.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
@@ -67,9 +69,8 @@
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
 | `iris` | 5 | `iris-framemd5-s274-20261211.md` |
-| `reboot` | 5 | `reboot-investigation-20261215-b.md` |
+| `m8` | 5 | `m8-krzysztof-r108-20261215.md` |
 | `reorg` | 5 | `reorg-comm-monitor-20261208.md` |
-| `review` | 5 | `review-r104-20261215.md` |
 | `sensor` | 5 | `sensor-autorotate-r71-20261209.md` |
 | `session` | 5 | `session-abort-forensics-r72-20261210.md` |
 | `tablet` | 5 | `tablet-dev-workstation-20261212.md` |
@@ -91,7 +92,6 @@
 | `host` | 4 | `host-stability-20261023.md` |
 | `konrad` | 4 | `konrad-lkml-style-r61-20261208.md` |
 | `m` | 4 | `m-series-open-items-20261212.md` |
-| `m8` | 4 | `m8-v8-decision-r92-20261213.md` |
 | `out` | 4 | `out-android-purge-20261126.md` |
 | `outbound` | 4 | `outbound-r68-lanea-20261209.md` |
 | `panel` | 4 | `panel-core-v4-sashiko-20261204.md` |
@@ -758,6 +758,38 @@
 - `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
 - `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
 
+## `limbus`（29）
+
+- `limbus-cant-run-20261215.md` — limbus 为什么现在运行不了（r106 lane D，2026-12-15）
+- `limbus-evidence-r108-20261215.md` — Limbus × droidloom cell 零改动只读取证（r108 lane D · LIMBUS-EVIDENCE0，2026-12-15）
+- `limbus-rootcap-plan-20261215.md` — LIMBUS-ROOTCAP：用「带 root 的安卓环境」捕获 limbus 反作弊探测点位（r108 lane C，2026-12-15）
+- `limbus-intel-r96-20261213.md` — Limbus / AppSealing 反作弊检测面 · 社区情报台账（r96 lane LB）
+- `limbus-g2-integrity-r69-20261209.md` — G2 C2（Play Integrity / SafetyNet / Widevine）在 droidloom 上的取证面与命令清单（第六十九轮 lane d，2026-12-09）
+- `limbus-verdict-r69-20261209.md` — Limbus × droidloom 反作弊路线裁决（第六十九轮 lane d，2026-12-09）
+- `limbus-appsealing-static-r49-20261208.md` — Limbus × AppSealing 2.35.1 `libcovault-appsec.so` 静态取证（第四十九轮 lane A，2026-12-08）
+- `limbus-hosts-r50-20261208.md` — limbus `/system/etc/hosts` 内容面判死（第五十轮 lane C，2026-12-08）
+- `limbus-r36-20261206.md` — limbus r36（T57 第三十一轮）：判掉唯一 undecided 行 + 下一条可执行判据 = `uname()` / `.hkr KERNEL_VER`
+- `limbus-r36-localversion-ab-20261206.md` — limbus KERNEL_VER 内核 A/B（T57 第三十二轮）：`A`/`B` 两臂**都 kill** ⇒ 通道证真、判据证伪
+- `limbus-singlekey-bootimage-r30-20261206.md` — limbus 单键实验（第三十轮 lane b）：`ro.bootimage.build.fingerprint` 存在性
+- `limbus-singlekey-r28-20261206.md` — limbus 反作弊 r28 lane e：属性面「入口级」新证（foreach/read 否证）+ 单键矩阵判决
+- `limbus-appsealing-howto-20261205.md` — limbus 反作弊「如何通过」：把判定依据从猜键变成读出它实际读什么（2026-12-05 r22 lane a）
+- `limbus-channels-r26-20261205.md` — limbus AppSealing「非属性通道」收窄成可判决矩阵（第二十六轮 lane a，只读取证，2026-12-05）
+- `limbus-keys3-20261205.md` — limbus 剩余三键单变量矩阵（2026-12-05，第二十轮 lane a，**三键全阴性**）
+- `limbus-libbinder-surface-20261205.md` — limbus `libbinder` 内容面单变量实验（2026-12-05，第二十一轮 lane a）——**该面不可用此法测（中性化后 cell 起不来），已按预案立刻回滚**
+- `limbus-maps-content-20261205.md` — T57 R2 — limbus `/proc/<pid>/maps` 内容面取证（第二十三轮 lane a，零改动只读）
+- `limbus-single-key-20261205.md` — T57 单键实验（第十九轮 lane a）：只改 `ro.product.name` ⇒ **阴性**，属性面这条键被削弱
+- `limbus-syscall-r24-20261205.md` — limbus AppSealing「非属性通道 / syscall 面」只读取证（第二十四轮 lane a，2026-12-05）
+- `limbus-t57-next-20261205.md` — T57 第十八轮 lane d — limbus AppSealing 启动调查（属性面 / maps 面 / 子进程面，只读取证 + 单变量实验设计）
+- `limbus-appsealing-root-bypass-20261202.md` — Research: Limbus Company × AppSealing 2.35.1 `Root_Detection=1`（ErrCode 20059）在 droidloom cell 里的绕过/解决面
+- `limbus-appsealing-20261129.md` — Limbus Company（安卓版）在 droidloom 下启动即被 AppSealing 杀掉 —— 定因与通路（2026-11-29）
+- `limbus-hkr-fields-20261129.md` — Limbus AppSealing 取证字段考古 + 宿主 bind-mount 分类（2026-11-29，G lane 只读）
+- `limbus-logo-exit-20261129.md` — Limbus Company（安卓）「看到 logo 动画后退出」—— 精确时间线、分层证据与假说裁决（2026-11-29，lane M）
+- `limbus-mounts-experiment-20261129.md` — Limbus mounts 假说判决实验（2026-11-29，lane I2 重派版）
+- `limbus-prop-experiment-20261129.md` — limbus prop 伪装实验（2026-11-29 12:3x–12:5xCST）：6 个键全部生效，但引入 PM 解析副作用
+- `limbus-selinux-enforcing-20261129.md` — Limbus 线下一步：SELinux enforcing 单变量 —— 结论 = 本栈上不可行，无宿主侧开关（2026-11-29）
+- `limbus-syscall-20261129.md` — Limbus AppSealing 判据「系统调用层」取证（内核 kprobe 观测，2026-11-29，设备 lane H）
+- `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
+
 ## `phosh`（28）
 
 - `phosh-elden8-r77-20261211.md` — phosh elden8（两枚补丁）+ 上机（2026-12-11 第七十七轮）
@@ -788,36 +820,6 @@
 - `phosh-replies-20261128.md` — phosh/gmobile 三封维护者回复处置 + 协议层讨论起头（2026-11-28）
 - `phosh-mr-2005-rework-20261124.md` — phosh !2005 第二轮（2026-11-24，按 guidog 意见重写）
 - `phosh-mr-power-mode-20261114.md` — phosh MR 提交材料（T20 / 2026-11-14）
-
-## `limbus`（27）
-
-- `limbus-cant-run-20261215.md` — limbus 为什么现在运行不了（r106 lane D，2026-12-15）
-- `limbus-intel-r96-20261213.md` — Limbus / AppSealing 反作弊检测面 · 社区情报台账（r96 lane LB）
-- `limbus-g2-integrity-r69-20261209.md` — G2 C2（Play Integrity / SafetyNet / Widevine）在 droidloom 上的取证面与命令清单（第六十九轮 lane d，2026-12-09）
-- `limbus-verdict-r69-20261209.md` — Limbus × droidloom 反作弊路线裁决（第六十九轮 lane d，2026-12-09）
-- `limbus-appsealing-static-r49-20261208.md` — Limbus × AppSealing 2.35.1 `libcovault-appsec.so` 静态取证（第四十九轮 lane A，2026-12-08）
-- `limbus-hosts-r50-20261208.md` — limbus `/system/etc/hosts` 内容面判死（第五十轮 lane C，2026-12-08）
-- `limbus-r36-20261206.md` — limbus r36（T57 第三十一轮）：判掉唯一 undecided 行 + 下一条可执行判据 = `uname()` / `.hkr KERNEL_VER`
-- `limbus-r36-localversion-ab-20261206.md` — limbus KERNEL_VER 内核 A/B（T57 第三十二轮）：`A`/`B` 两臂**都 kill** ⇒ 通道证真、判据证伪
-- `limbus-singlekey-bootimage-r30-20261206.md` — limbus 单键实验（第三十轮 lane b）：`ro.bootimage.build.fingerprint` 存在性
-- `limbus-singlekey-r28-20261206.md` — limbus 反作弊 r28 lane e：属性面「入口级」新证（foreach/read 否证）+ 单键矩阵判决
-- `limbus-appsealing-howto-20261205.md` — limbus 反作弊「如何通过」：把判定依据从猜键变成读出它实际读什么（2026-12-05 r22 lane a）
-- `limbus-channels-r26-20261205.md` — limbus AppSealing「非属性通道」收窄成可判决矩阵（第二十六轮 lane a，只读取证，2026-12-05）
-- `limbus-keys3-20261205.md` — limbus 剩余三键单变量矩阵（2026-12-05，第二十轮 lane a，**三键全阴性**）
-- `limbus-libbinder-surface-20261205.md` — limbus `libbinder` 内容面单变量实验（2026-12-05，第二十一轮 lane a）——**该面不可用此法测（中性化后 cell 起不来），已按预案立刻回滚**
-- `limbus-maps-content-20261205.md` — T57 R2 — limbus `/proc/<pid>/maps` 内容面取证（第二十三轮 lane a，零改动只读）
-- `limbus-single-key-20261205.md` — T57 单键实验（第十九轮 lane a）：只改 `ro.product.name` ⇒ **阴性**，属性面这条键被削弱
-- `limbus-syscall-r24-20261205.md` — limbus AppSealing「非属性通道 / syscall 面」只读取证（第二十四轮 lane a，2026-12-05）
-- `limbus-t57-next-20261205.md` — T57 第十八轮 lane d — limbus AppSealing 启动调查（属性面 / maps 面 / 子进程面，只读取证 + 单变量实验设计）
-- `limbus-appsealing-root-bypass-20261202.md` — Research: Limbus Company × AppSealing 2.35.1 `Root_Detection=1`（ErrCode 20059）在 droidloom cell 里的绕过/解决面
-- `limbus-appsealing-20261129.md` — Limbus Company（安卓版）在 droidloom 下启动即被 AppSealing 杀掉 —— 定因与通路（2026-11-29）
-- `limbus-hkr-fields-20261129.md` — Limbus AppSealing 取证字段考古 + 宿主 bind-mount 分类（2026-11-29，G lane 只读）
-- `limbus-logo-exit-20261129.md` — Limbus Company（安卓）「看到 logo 动画后退出」—— 精确时间线、分层证据与假说裁决（2026-11-29，lane M）
-- `limbus-mounts-experiment-20261129.md` — Limbus mounts 假说判决实验（2026-11-29，lane I2 重派版）
-- `limbus-prop-experiment-20261129.md` — limbus prop 伪装实验（2026-11-29 12:3x–12:5xCST）：6 个键全部生效，但引入 PM 解析副作用
-- `limbus-selinux-enforcing-20261129.md` — Limbus 线下一步：SELinux enforcing 单变量 —— 结论 = 本栈上不可行，无宿主侧开关（2026-11-29）
-- `limbus-syscall-20261129.md` — Limbus AppSealing 判据「系统调用层」取证（内核 kprobe 观测，2026-11-29，设备 lane H）
-- `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
 
 ## `mobian`（26）
 
@@ -1456,6 +1458,16 @@
 - `wl2868c-20261028.md` — wl2868c binding（M4-1）重生成与 v2 投递 — 2026-10-28
 - `wl2868c-driver-20261028.md` — wl2868c 驱动本体：基线与上游可接受性 — 2026-10-28
 
+## `reboot`（7）
+
+- `reboot-investigation-20261215-b.md` — 整机硬复位增量调查（B）— 2026-12-15 00:10:49 复位后续
+- `reboot-investigation-20261215.md` — 整机重启调查 — 2026-12-14 夜 → 2026-12-15 08:4x CST
+- `reboot-investigation-hub-20261215.md` — 平板硬复位 × 「平板侧 hub / 自主 agent」线索重查 — 2026-12-15
+- `reboot-r108-correlation-20261215.md` — 平板夜间硬复位 × 宿主电源 / USB-C 供电 / 充电器在位 对账（r108 lane A·RESET-CORR）
+- `reboot-r108-instrument-20261215.md` — r108 lane B · RESET-INSTRUMENT — 下一次硬复位的「死前现场」可观测化（2026-12-15）
+- `reboot-investigation-20261214.md` — 平板整机重启调查 — 2026-12-13 20:00 → 2026-12-14 01:00 CST
+- `reboot-bootloader-by-kernel-20261125.md` — vk189/vk192 能不能 `reboot bootloader`：**与内核版本无关**，卡在「systemd → `reboot(2)`」这半段
+
 ## `waydroid`（7）
 
 - `waydroid-proxy-err-20261030.md` — Waydroid 容器内浏览器 `ERR_PROXY_CONNECTION_FAILED` — 只读取证
@@ -1493,6 +1505,15 @@
 - `dwc3-v11-20261121.md` — dwc3 v11：sashiko 4 条逐条判定 + 改补丁 + 门禁（2026-11-21）
 - `dwc3-v10-plan-20261120.md` — dwc3 v9 → v10 备料方案（lane D，2026-11-20）
 - `dwc3-v9-plan-20261111.md` — dwc3 系列 v9 重构方案（Rob Herring 结构性反对 → port@0 双 endpoint + gpio-mux）
+
+## `review`（6）
+
+- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
+- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
+- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
+- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
+- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
+- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
 
 ## `build`（5）
 
@@ -1550,13 +1571,13 @@
 - `iris-backport-1222157-20261127.md` — Q36 硬件解码打通 —— backport 上游 iris 系列 1222157（2026-11-27 晚，上机）
 - `iris-decode-static-20261127.md` — iris 硬件解码失败 —— 静态代码判读（Q36 / T25，2026-11-27）
 
-## `reboot`（5）
+## `m8`（5）
 
-- `reboot-investigation-20261215-b.md` — 整机硬复位增量调查（B）— 2026-12-15 00:10:49 复位后续
-- `reboot-investigation-20261215.md` — 整机重启调查 — 2026-12-14 夜 → 2026-12-15 08:4x CST
-- `reboot-investigation-hub-20261215.md` — 平板硬复位 × 「平板侧 hub / 自主 agent」线索重查 — 2026-12-15
-- `reboot-investigation-20261214.md` — 平板整机重启调查 — 2026-12-13 20:00 → 2026-12-14 01:00 CST
-- `reboot-bootloader-by-kernel-20261125.md` — vk189/vk192 能不能 `reboot bootloader`：**与内核版本无关**，卡在「systemd → `reboot(2)`」这半段
+- `m8-krzysztof-r108-20261215.md` — M8 mdss —— Krzysztof Kozlowski 对 v7 1/3 的 per-variant 疑问：判读、schema 实证与 v8 修订（r108 lane E，2026-12-15）
+- `m8-v8-decision-r92-20261213.md` — M8 mdss —— sashiko 对 v7 1/3 的 [Low] 判读与 v8 方案（r92，2026-12-13）
+- `m8-reply-r79-20261211.md` — m8-mdss v6 → Konrad Dybcio：两条评审合并回信（r79，2026-12-11）
+- `m8-rsc-ownership-20261031.md` — M8 RSC 归属静态取证：RSC/RSCC 是否属于 MDSS 可复位域（2026-10-31）
+- `m8-dispcc-v2-20261029.md` — M8 dispcc v2：复位落点迁到显示侧（msm_mdss_reset）— 2026-10-29
 
 ## `reorg`（5）
 
@@ -1565,14 +1586,6 @@
 - `reorg-lane-scope-20261208.md` — 报告：lane 写者边界判据机械化（2026-12-08 · lane worker）
 - `reorg-mgmt-20261208.md` — 管理面去重盘点（2026-12-08，批次 1 · lane A）
 - `reorg-obsolete-20261208.md` — 废弃隔离盘点（2026-12-08，只读 lane C）
-
-## `review`（5）
-
-- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
-- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
-- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
-- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
-- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
 
 ## `sensor`（5）
 
@@ -1727,13 +1740,6 @@
 - `m-series-pickup-sweep-20261212.md` — M 线取件复核清扫（2026-12-12 06:2x–07:0x CST / 2026-12-11T22:1x–23:1xZ）
 - `m-series-silence-r59-20261208.md` — Research: M 系列静默天数现查 + 12-09 ping 稿数字核对（r59 lane D，2026-12-07）
 - `m-series-preserve-mask-prep-20261204.md` — M 系列 · arm-smmu preserve-mask 上游化备料（lane c，2026-12-04）
-
-## `m8`（4）
-
-- `m8-v8-decision-r92-20261213.md` — M8 mdss —— sashiko 对 v7 1/3 的 [Low] 判读与 v8 方案（r92，2026-12-13）
-- `m8-reply-r79-20261211.md` — m8-mdss v6 → Konrad Dybcio：两条评审合并回信（r79，2026-12-11）
-- `m8-rsc-ownership-20261031.md` — M8 RSC 归属静态取证：RSC/RSCC 是否属于 MDSS 可复位域（2026-10-31）
-- `m8-dispcc-v2-20261029.md` — M8 dispcc v2：复位落点迁到显示侧（msm_mdss_reset）— 2026-10-29
 
 ## `out`（4）
 
