@@ -1,7 +1,7 @@
 From c30a7fb9cfa4cc9d6cf5c3d8071af9e9c4c5e0f5 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 15 Dec 2026 12:40:00 +0800
-Subject: [PATCH v3 1/2] media: qcom: camss: csid: unwind the power-on path
+Subject: [PATCH v3 1/1] media: qcom: camss: csid: unwind the power-on path
  with one error label
 
 csid_set_power() repeats the same cleanup sequence in every error branch

@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1591
+- 报告总数：1593
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -37,7 +37,7 @@
 | `m3` | 13 | `m3-dts-merged-check-r79-20261211.md` |
 | `osk` | 13 | `osk-code-logic-r73-20261210.md` |
 | `sensors` | 13 | `sensors-path-r93-20261213.md` |
-| `camss` | 11 | `camss-gjorgji-20261215.md` |
+| `camss` | 12 | `camss-gjorgji-20261215.md` |
 | `comm` | 11 | `comm-lane-r67-20261209.md` |
 | `kernel` | 11 | `kernel-delta-r96-20261213.md` |
 | `review` | 11 | `review-r104-20261215.md` |
@@ -167,6 +167,7 @@
 | `g2` | 2 | `g2-func-r87-20261212.md` |
 | `gtk4` | 2 | `gtk4-row-activation-automation-20261130.md` |
 | `h20` | 2 | `h20-phosh-1165-draft-r52-20261208.md` |
+| `human` | 2 | `human-decisions-20261215.md` |
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `hygiene` | 2 | `hygiene-r67-20261209.md` |
 | `iio` | 2 | `iio-rate-and-phoc-inputbloat-20261212.md` |
@@ -283,7 +284,6 @@
 | `haptic` | 1 | `haptic-sound-fix-20261130.md` |
 | `hexagonrpc` | 1 | `hexagonrpc-upstream-registry-write-20261127.md` |
 | `hide` | 1 | `hide-android-partitions-20261119.md` |
-| `human` | 1 | `human-entries-audit-20261212.md` |
 | `hwdec` | 1 | `hwdec-iris-sm8750-feasibility-20261127.md` |
 | `in` | 1 | `in-device-stale-commands-audit-20261129.md` |
 | `incident` | 1 | `incident-accidental-m8-send-20261212.md` |
@@ -1230,10 +1230,11 @@
 - `sensors-692-backport-test-20261126.md` — 工单 S2 — fastrpc SENSORS_PD 回移试验核（传感器 #692 根因假设检验）· 2026-11-26
 - `sensors-hexagonrpcd-20261126.md` — 工单 S：`hexagonrpcd -s` 开机即硬崩的根因分析与落地路线（2026-11-26）
 
-## `camss`（11）
+## `camss`（12）
 
 - `camss-gjorgji-20261215.md` — CAMSS-GJORGJI（r111 MAIL-GJORGJI lane）：Gjorgji Rosikopulos 的 streams API 回复 — 2026-12-15
 - `camss-human-20261215.md` — CAMSS-HUMAN（r107 lane A）：Vijay Kumar Tumati 对 camss v2 2/2 的疑问 — 2026-12-15
+- `camss-v3-1of1-20261215.md` — camss v3 改版备料（单补丁 1/1）— 2026-12-15 r112
 - `camss-v25-rebase-20261117.md` — camss CSIPHY 2.4.0 delta：按 Bryan 要求重基到 on-list kaanapali v25（主机侧，2026-11-17 下午）
 - `camss-csiphy-24-delta-20261115.md` — camss CSIPHY SM8750 2.4.0 delta → 可投递补丁（本轮备料）
 - `camss-csiphy-v6-vs-240-20261113.md` — camss CSIPHY 对账：上游 kaanapali 表 vs vendor 2.4.0（B1）+ 0007 独立评估（B2）
@@ -2195,6 +2196,11 @@
 - `h20-phosh-1165-draft-r52-20261208.md` — H20 — phosh#1165 回帖稿（r52 lane A，2026-12-08）
 - `h20-phosh-1165-draft-r54-20261208.md` — H20（phosh#1165）回帖稿 v2 —— 加 AOSP「旋转建议」平台先例（第五十四轮 lane A）
 
+## `human`（2）
+
+- `human-decisions-20261215.md` — 人工待办裁定落实（2026-12-15 晚，r111 后续）
+- `human-entries-audit-20261212.md` — 「人工待办」多入口盘点 + 陈旧项归档 — 2026-12-12（r90）
+
 ## `hw`（2）
 
 - `hw-capability-drivers-20261127.md` — 硬件能力集合 × 驱动面审计（lane A）— 2026-11-27
@@ -2693,10 +2699,6 @@
 ## `hide`（1）
 
 - `hide-android-partitions-20261119.md` — 在文件管理器侧栏隐藏只读 Android / 持久化分区 — 机制调研 + 脚本 + 上机判据
-
-## `human`（1）
-
-- `human-entries-audit-20261212.md` — 「人工待办」多入口盘点 + 陈旧项归档 — 2026-12-12（r90）
 
 ## `hwdec`（1）
 
