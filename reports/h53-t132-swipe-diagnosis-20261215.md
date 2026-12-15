@@ -28,3 +28,10 @@
 - 出件：`out/phoc-touch-swipe/r96/phoc-r96-gesture`，843160 B，sha256 **`ac514cf35644baa4b86edd0bb0b0517cd2891a8484590903db736665aeefa78c`**，RUNPATH `$ORIGIN:/opt/elden-phoc-059`，符号/串判据通过（1 / 2 / `Screenshots` 1）。
 - 上机：`phoc-install.sh --install` ⇒ `/usr/bin/phoc` = `ac514cf3…`（divert+hold 在位、三枚补丁标记在）；一次 `stop greetd → start greetd` ⇒ `phoc=1 phosh=1`、`greetd active`、`dmesg recover_worker` = 0。
 - **待用户真手指确认**（注入验不了手势，PITFALLS #760/#755）：三指下滑后 `~/图片/Screenshots/` 应新增 PNG + 出现通知；C8 阴性对照同旧。回滚：`scp out/phoc-touch-swipe/r95/phoc-r95c-gesture root@192.168.7.1:/tmp/ && ssh … 'sh /root/phoc-install.sh --install /tmp/phoc-r95c-gesture; systemctl stop greetd; sleep 10; systemctl start greetd'`。
+
+
+## §3 追加（2026-12-15 晚用户反馈）
+
+- 用户 2026-12-15 **21:00 复测仍始终不成功**（r96 已上机后；≠ 我们查到的 19:33:45 那张图）。
+- 用户裁定：**H53 优先级下调**（音效、动画等都缺失，需要后续补全）；**怀疑与自动旋转有关**——类似之前侧边边缘滑动返回，需要方向判定，**前置条件没有清晰定义**。
+- 下一步（低优先）：先只读/复现核对「旋转态 × 手势方向/坐标」映射与起手带前置（r96 件在机 `ac514cf3…`，日志现在会发通知/可看 `journalctl _COMM=phoc`）；补齐音效/动画等交互反馈后再请用户测。
