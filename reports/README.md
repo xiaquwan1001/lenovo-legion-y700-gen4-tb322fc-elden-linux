@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1581
+- 报告总数：1585
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -13,7 +13,7 @@
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `droidloom` | 79 | `droidloom-func-r106-20261215.md` |
 | `upstream` | 59 | `upstream-r91-20261213.md` |
-| `atl` | 39 | `atl-func-r104-20261215.md` |
+| `atl` | 41 | `atl-func-r104-20261215.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
 | `limbus` | 30 | `limbus-cant-run-20261215.md` |
@@ -23,7 +23,7 @@
 | `d10` | 23 | `d10-monitor-r78-20261211.md` |
 | `mail` | 23 | `mail-calendar-r76-20261211.md` |
 | `device` | 22 | `device-r86-20261212.md` |
-| `android` | 20 | `android-native-runtime-selection-20261204.md` |
+| `android` | 21 | `android-a-slot-r110-20261215.md` |
 | `doc` | 20 | `doc-slim-r104-20261215.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `phoc` | 20 | `phoc-touch-swipe-20261213.md` |
@@ -53,11 +53,11 @@
 | `ux` | 9 | `ux-capture-harness-r77-20261211.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
+| `review` | 8 | `review-r104-20261215.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `t83` | 8 | `t83-a-class-device-r60-20261208.md` |
 | `wl2868c` | 8 | `wl2868c-v10-landed-20261111.md` |
 | `reboot` | 7 | `reboot-investigation-20261215-b.md` |
-| `review` | 7 | `review-r104-20261215.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
 | `aw86927` | 6 | `aw86927-v5-bot-triage-r72-20261210.md` |
@@ -646,13 +646,15 @@
 - `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
 - `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
 
-## `atl`（39）
+## `atl`（41）
 
 - `atl-func-r104-20261215.md` — ATL 功能面拓展 · 第104轮 lane A（2026-12-15）
 - `atl-func-r106-20261215.md` — ATL 功能面拓展 · 第 106 轮 lane B（2026-12-15）
 - `atl-func-r109-20261215.md` — ATL 功能面拓展 · 第 109 轮 lane A（2026-12-15）
+- `atl-func-r110-20261215.md` — ATL 功能面拓展 · 第 110 轮 lane C（2026-12-15）
 - `atl-upstream-draft-20261215.md` — ATL 上游化草案 · 第109轮 lane B（2026-12-15）
 - `atl-upstream-r104-20261215.md` — ATL 上游回流 · 第104轮 lane A（2026-12-15）
+- `atl-upstream-send-r110-20261215.md` — ATL 上游化实投 · r110 lane B `ATL-UPSTREAM-SEND`（2026-12-15）
 - `atl-func-20261214.md` — ATL 功能面：MediaCodec 解码可见性（2026-12-14）
 - `atl-upstream-queueinput-offset-size-20261214.md` — ATL 上游化：`queueInputBuffer` 忽略 `(offset, size)`（2026-12-14）
 - `atl-forge-r96-20261213.md` — atl-forge-r96 — OpenXR「伪造返回值」读数补齐 + T109 回流三判 + `atl-run --self-test`
@@ -958,8 +960,9 @@
 - `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
 - `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
 
-## `android`（20）
+## `android`（21）
 
+- `android-a-slot-r110-20261215.md` — 安卓 a 槽启动尝试（r110 lane A · H56-ANDROID-BOOT，2026-12-15）
 - `android-native-runtime-selection-20261204.md` — 选型研究：不依赖 AOSP 镜像、APK「原生进程」运行 —— 自研补充下的长期选择（2026-12-04）
 - `android-no-aosp-executable-route-20261203.md` — Research: 不编译 AOSP / 不用 AOSP 镜像 · 一条可执行路线（2026-12-03）
 - `android-compat-no-aosp-research-20261202.md` — Research: 主线 Linux（非 Android 宿主）跑 Android 应用的真实可行路径
@@ -1428,6 +1431,17 @@
 - `m4-skewcal-ab-20261027.md` — M4 R1 · SKEW_CAL A/B（设备侧热换模块，csiphy 3ph sm8750 lane 表）
 - `m4-camss-project-20261013.md` — M4 立项 — camss（B8）拆解方案 + 板级 DTS/binding 面包（2026-10-13）
 
+## `review`（8）
+
+- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
+- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
+- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
+- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
+- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
+- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
+- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
+- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
+
 ## `script`（8）
 
 - `script-audit-adb-20261118.md` — adb / fastboot 板块静态审查（R3）
@@ -1470,16 +1484,6 @@
 - `reboot-r108-instrument-20261215.md` — r108 lane B · RESET-INSTRUMENT — 下一次硬复位的「死前现场」可观测化（2026-12-15）
 - `reboot-investigation-20261214.md` — 平板整机重启调查 — 2026-12-13 20:00 → 2026-12-14 01:00 CST
 - `reboot-bootloader-by-kernel-20261125.md` — vk189/vk192 能不能 `reboot bootloader`：**与内核版本无关**，卡在「systemd → `reboot(2)`」这半段
-
-## `review`（7）
-
-- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
-- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
-- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
-- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
-- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
-- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
-- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
 
 ## `waydroid`（7）
 

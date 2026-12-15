@@ -1,0 +1,131 @@
+diff --git a/src/api-impl-jni/generated_headers/android_webkit_WebView.h b/src/api-impl-jni/generated_headers/android_webkit_WebView.h
+index 7ed73cc9..a5550afd 100644
+--- a/src/api-impl-jni/generated_headers/android_webkit_WebView.h
++++ b/src/api-impl-jni/generated_headers/android_webkit_WebView.h
+@@ -275,6 +275,14 @@ JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1loadDataWithBaseURL
+ JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1loadUrl
+   (JNIEnv *, jobject, jlong, jstring);
+ 
++/*
++ * Class:     android_webkit_WebView
++ * Method:    native_evaluateJavascript
++ * Signature: (JLjava/lang/String;)V
++ */
++JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1evaluateJavascript
++  (JNIEnv *, jobject, jlong, jstring);
++
+ #ifdef __cplusplus
+ }
+ #endif
+diff --git a/src/api-impl-jni/widgets/android_webkit_WebView.c b/src/api-impl-jni/widgets/android_webkit_WebView.c
+index ef0513d5..53729150 100644
+--- a/src/api-impl-jni/widgets/android_webkit_WebView.c
++++ b/src/api-impl-jni/widgets/android_webkit_WebView.c
+@@ -1,6 +1,7 @@
+ #include <gio/gunixinputstream.h>
+ #include <gtk/gtk.h>
+ #include <webkit/webkit.h>
++#include <jsc/jsc.h>
+ 
+ #include <androidfw/androidfw_c_api.h>
+ 
+@@ -85,6 +86,45 @@ JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1loadUrl(JNIEnv *env,
+ 	webkit_web_view_load_uri(webview, _CSTRING(url));
+ }
+ 
++static void js_eval_finished(GObject *object, GAsyncResult *result, gpointer user_data)
++{
++	GError *error = NULL;
++	JSCValue *value = webkit_web_view_evaluate_javascript_finish(WEBKIT_WEB_VIEW(object), result, &error);
++	char *json = NULL;
++
++	if (error) {
++		g_message("evaluateJavascript failed: %s", error->message);
++		g_clear_error(&error);
++	}
++	if (value) {
++		if (jsc_value_is_undefined(value) || jsc_value_is_null(value))
++			json = g_strdup("null");
++		else
++			json = jsc_value_to_json(value, 0);
++		g_object_unref(value);
++	}
++	if (!json)
++		json = g_strdup("null");
++
++	WrapperWidget *wrapper = WRAPPER_WIDGET(gtk_widget_get_parent(GTK_WIDGET(object)));
++	JNIEnv *env = get_jni_env();
++	J__WebView__internalJsResult(env, wrapper->jobj, _JSTRING(json));
++	g_free(json);
++}
++
++JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1evaluateJavascript(JNIEnv *env, jobject this, jlong widget_ptr, jstring script)
++{
++	if (!getenv("ATL_UGLY_ENABLE_WEBVIEW"))
++		return;
++
++	WebKitWebView *webview = _PTR(widget_ptr);
++	const char *script_str = _CSTRING(script);
++	char *script_copy = g_strdup(script_str);
++	(*env)->ReleaseStringUTFChars(env, script, script_str);
++	webkit_web_view_evaluate_javascript(webview, script_copy, -1, NULL, NULL, NULL, js_eval_finished, NULL);
++	g_free(script_copy);
++}
++
+ JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1loadDataWithBaseURL(JNIEnv *env, jobject this, jlong widget_ptr, jstring base_url, jstring data_jstr, jstring mime_type, jstring encoding)
+ {
+ 	if (!getenv("ATL_UGLY_ENABLE_WEBVIEW"))
+diff --git a/src/api-impl/android/webkit/ValueCallback.java b/src/api-impl/android/webkit/ValueCallback.java
+index a5c74425..f9cb84f4 100644
+--- a/src/api-impl/android/webkit/ValueCallback.java
++++ b/src/api-impl/android/webkit/ValueCallback.java
+@@ -1,3 +1,5 @@
+ package android.webkit;
+ 
+-public interface ValueCallback {}
++public interface ValueCallback<T> {
++	void onReceiveValue(T value);
++}
+diff --git a/src/api-impl/android/webkit/WebView.java b/src/api-impl/android/webkit/WebView.java
+index 8437e985..82391dbc 100644
+--- a/src/api-impl/android/webkit/WebView.java
++++ b/src/api-impl/android/webkit/WebView.java
+@@ -94,7 +94,7 @@ public class WebView extends ViewGroup {
+ 
+ 	public void loadUrl(String url) {
+ 		if (url.startsWith("javascript:")) {
+-			System.out.println("loadUrl: " + url + " - not implemented yet");
++			evaluateJavascript(url.substring("javascript:".length()), null);
+ 			return;
+ 		}
+ 		// webkit doesn't allow overwriting the file:// uri scheme. So we replace it with the android-asset:// scheme
+@@ -124,7 +124,22 @@ public class WebView extends ViewGroup {
+ 		loadDataWithBaseURL("about:blank", data, mimeType, encoding, "about:blank");
+ 	}
+ 
+-	public void evaluateJavascript(String script, ValueCallback resultCallback) {}
++	public void evaluateJavascript(String script, ValueCallback<String> resultCallback) {
++		jsResultCallback = resultCallback;
++		native_evaluateJavascript(widget, script);
++	}
++
++	private ValueCallback<String> jsResultCallback;
++
++	// to be used by native code
++	@Export
++	void internalJsResult(String value) {
++		ValueCallback<String> callback = jsResultCallback;
++		jsResultCallback = null;
++		if (callback != null) {
++			callback.onReceiveValue(value);
++		}
++	}
+ 
+ 	public static void setWebContentsDebuggingEnabled(boolean enabled) {}
+ 
+@@ -149,4 +164,5 @@ public class WebView extends ViewGroup {
+ 	protected native long native_constructor(Context context, AttributeSet attrs);
+ 	private native void native_loadDataWithBaseURL(long widget, String baseUrl, String data, String mimeType, String encoding);
+ 	private native void native_loadUrl(long widget, String url);
++	private native void native_evaluateJavascript(long widget, String script);
+ }
