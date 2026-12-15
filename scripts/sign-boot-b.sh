@@ -1,8 +1,8 @@
 #!/bin/bash
 # Sign a mainline boot image for slot b (self-signed AVB, see bootslot-b/README.md).
 #
-# usage: scripts/sign-boot-b.sh [in.img] [out.img]
-#        default: out/boot-elden-vk13.img -> bootslot-b/boot_b.img
+# usage: scripts/sign-boot-b.sh <in.img> [out.img]
+#        out.default = bootslot-b/boot_b.img；历史默认输入 out/boot-elden-vk13.img 已归档，不再默认（必须显式给 in.img）
 #
 # The signed image is padded to the boot partition size (96 MiB) and carries an
 # AVB hash footer signed with bootslot-b/avb.key. The matching vbmeta for slot b
@@ -13,7 +13,7 @@
 # 现役 avb.key 公钥 sha1 = 1e54e86e…，详见 reports/vbmeta-b-resign-20261121.md。
 set -eu
 cd "$(dirname "$0")/.."
-IN=${1:-out/boot-elden-vk13.img}
+IN=${1:?用法: sign-boot-b.sh <in.img> [out.img]（out/ 历史镜像已归档到 backup/out-history-20261105/，先查 versions/vk-registry.tsv 取现役件）}
 OUT=${2:-bootslot-b/boot_b.img}
 KEY=bootslot-b/avb.key
 [ -f "$IN" ] || { echo "no such image: $IN" >&2; exit 1; }

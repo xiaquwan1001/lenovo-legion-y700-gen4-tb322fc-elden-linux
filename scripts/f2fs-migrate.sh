@@ -1,6 +1,10 @@
 #!/bin/bash
 # f2fs-migrate.sh — 路线 A：**缩小 linux17(ext4) + 尾部新建 linux18(f2fs) + 本地复制**（零大文件传输）
 #
+# ⛔ 历史路线（2026-10-25 的「f2fs 并存」手术）：linux18 已于 2026-10-31 删除并入 linux17
+#   （DEVICE/README.md §3.3）。**勿再据此迁移**；本文件只作手术配方存档。
+#   2026-12-15 r104：`bootimg` 的 `build/vk151` 默认改为必须显式 KDIR=（旧树已归档）。
+#
 # 为什么是 A 而不是 B（2026-10-25 实测改写）：
 #   主机 ←→ 设备的 USB NCM 链路只有 **14.3 MB/s**（300 MB / 21.0 s，原始字节）。
 #   B（原地换）要把 30 GB 根搬去主机再搬回来 ≈ 1–1.5 h 纯传输，且 ext4 一旦格式化就没有本地回退。
@@ -313,7 +317,7 @@ bootimg() {
 	say "构建 elden_root=LABEL=$LABEL_NEW 的镜像（内核/DTB 逐字取自 vk152，ramdisk 用仓库 /init）"
 	[ -e "$ROOT/out/initramfs-full-elden.cpio.gz" ] || \
 		bash "$ROOT/scripts/build-initramfs.sh" full "$ROOT/out/rootfs-vk127.cpio.gz"
-	local kd=$ROOT/build/vk151
+	local kd=${KDIR:?需显式给内核树（旧内部默认树已归档；例：KDIR=build/daily）}
 	local kimg=$ROOT/out/.migrate-kernel.img
 	[ -e "$kimg" ] || python3 "$ROOT/scripts/mkbootimg.py" --unpack "$ROOT/out/boot-elden-vk152.img" \
 		--unpack-dir "$ROOT/out/.migrate-vk152" >/dev/null 2>&1

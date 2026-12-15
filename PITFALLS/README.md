@@ -746,3 +746,5 @@
 | 713 | **#933** atouch（uinput 虚拟触屏）在 droidloom cell 内**不可用**：cell 既无 `/dev/uinput` 也无 `/dev/input` | [933](sessions/933-atouch在droidloom-cell内不可用-无uinput无input节点-mknod-EPERM.md) |
 | 714 | **#934** `files/` 与 `extra/` 同 dst 各存一份：单源靠人记 ⇒ 改一处另一处不动（静默漂移） | [934](sessions/934-files与extra同dst两存导致静默漂移-单源断言与去重方向.md) |
 | 715 | **#935** ABL 自动落盘裁剪按**全路径**排序：`-t-` 被目录名 `elden-abl` 切开 ⇒ 常量键、留下最旧 20 份、每次新写的都被删 | [935](sessions/935-ABL-dump裁剪按全路径排序-t-被目录名连字符切开-留下最旧删掉新件.md) |
+| 716 | **#936** bwrap 沙箱泄漏宿主 `TMPDIR` ⇒ GdkPixbuf 解码失败 ⇒ `<bitmap> needs a valid 'src'` | [936](sessions/936-bwrap沙箱泄漏宿主TMPDIR导致GdkPixbuf解码失败-bitmap-needs-valid-src.md) |
+| 717 | **#937** ABL logfs 镜像有 10 个 64 KiB 槽位：slot1..9 是另一台 12+256 机的静态出厂残留 | [937](sessions/937-ABL-logfs镜像有10个64KiB槽位-slot1到9是另一台设备的静态出厂残留.md) |

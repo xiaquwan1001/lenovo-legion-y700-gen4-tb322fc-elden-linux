@@ -27,9 +27,10 @@
 set -u
 ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
 N=${1:-5}
-IMG=${2:-$ROOT/out/boot-elden-vk64.img}
+IMG=${2:-${IMG:-}}
 # --check：零副作用预检（不 boot/不刷），放在参数位置解释，避免被当成轮数
-if [ "$N" = "--check" ]; then CHECK_ONLY=1; N=0; IMG=${2:-$ROOT/out/boot-elden-vk64.img}; fi
+if [ "$N" = "--check" ]; then CHECK_ONLY=1; N=0; IMG=${2:-${IMG:-}}; fi
+[ -n "$IMG" ] || { echo "❌ 需显式给镜像路径（out/boot-elden-vk64.img 已归档；重建见 scripts/rebuild-vk64-image.sh）：bash $0 <轮数|--check> <image>" >&2; exit 2; }
 DEV=${DEV:-${TAB:-root@192.168.7.1}}
 LOG=${LOG:-$ROOT/logs/n5b-vk64-$(date +%Y%m%d-%H%M%S).log}
 SLOG=$LOG.serial

@@ -8,7 +8,7 @@
 #
 # 用法：
 #   bash scripts/deploy-v4l2loopback.sh                 # 默认 TARGET=root@192.168.7.1
-#   KSRC=build/vk151 bash scripts/deploy-v4l2loopback.sh # 指定内核源码树
+#   KSRC=build/daily bash scripts/deploy-v4l2loopback.sh # 指定内核源码树
 #   SKIP_BUILD=1 bash scripts/deploy-v4l2loopback.sh    # 只重装 out/ 里已有产物
 #
 # 回退：设备上删 `/lib/modules/<UTS>/extra/v4l2loopback.ko` + `depmod -a`，或 `modprobe -r v4l2loopback`。

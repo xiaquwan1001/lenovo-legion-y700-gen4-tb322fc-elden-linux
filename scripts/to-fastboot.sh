@@ -7,8 +7,8 @@
 #   旧路径 `eldroid-bootctl`（python3 件）已随 Alpine 根退场；misc-BCB 路径 ABL 不采纳。
 #
 # ★ 2026-11-13 实测警告（PITFALLS #650）：`--boot` 这条组合**不推荐**。
-#   本脚本用 `eldroid-bootctl reboot bootloader`（PSCI 暖复位，跳过 systemd 关机序列），
-#   随后立刻 `fastboot boot` —— 实测出现过「进 fastboot 后灌镜像 → 黑屏 + 屏幕崩坏/core dump，
+#   旧版曾用 `eldroid-bootctl reboot bootloader`（python3 件，已随 Alpine 根退场，现役走
+#   `lib-soft-bootloader.sh` 的 systemd 软路径）；随后立刻 `fastboot boot` —— 实测出现过「进 fastboot 后灌镜像 → 黑屏 + 屏幕崩坏/core dump，
 #   设备自行回正常槽位」；同一镜像改用 `ssh elden-root 'reboot bootloader'`（systemd 正常关机）
 #   再 `fastboot boot` 一次通过。**上机默认改为**：
 #       ssh elden-root 'sync; reboot bootloader'   # 等 fastboot

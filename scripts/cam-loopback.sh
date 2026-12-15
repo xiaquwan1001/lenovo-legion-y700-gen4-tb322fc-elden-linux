@@ -66,7 +66,7 @@ lsmod | grep -q v4l2loopback || modprobe v4l2loopback exclusive_caps=1 video_nr=
 [ -e $LOOP ] || { echo "FAIL: $LOOP 不存在（v4l2loopback 未加载）"; exit 1; }
 $( [ "$WHICH" = rear ] && echo 'v4l2-ctl -d /dev/v4l-subdev28 --set-ctrl exposure=3000,analogue_gain=32 >/dev/null 2>&1' )
 pkill -f 'gst-launch-1.0 -q libcamera[s]rc' 2>/dev/null
-pkill -f 'v4l2-ctl -d $LOOP --stream-out' 2>/dev/null
+pkill -f 'v4l2-ct[l] .*--stream-out-mmap' 2>/dev/null
 sleep 1
 # 写端 = v4l2-ctl（buffer 数可控，默认 8）；抓帧端 = gst(libcamerasrc) → fdsink
 setsid bash -c "gst-launch-1.0 -q libcamerasrc camera-name='$CAM' ! videoconvert ! videoscale \
@@ -79,10 +79,10 @@ echo "-- loop fmt:"; v4l2-ctl -d $LOOP --get-fmt-video 2>/dev/null | grep -E 'Wi
 EOF
 	;;
 stop)
-	S "pkill -f 'gst-launch-1.0 -q libcamerasrc' 2>/dev/null; echo stopped"
+	S "pkill -f 'gst-launch-1.0 -q libcamera[s]rc' 2>/dev/null; echo stopped"
 	;;
 status)
-	S 'echo "modules: $(lsmod | grep -c v4l2loopback)"; echo "node: $(ls '$LOOP' 2>/dev/null || echo missing)"; pgrep -af "gst-launch-1.0 -q libcamerasrc" | head -2'
+	S 'echo "modules: $(lsmod | grep -c v4l2loopback)"; echo "node: $(ls '$LOOP' 2>/dev/null || echo missing)"; pgrep -af "gst-launch-1.0 -q libcamera[s]rc" | head -2'
 	;;
 test)
 	N=${2:-20}

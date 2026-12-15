@@ -1,11 +1,9 @@
 #!/bin/bash
 # deploy-zh-ime.sh — 部署「触屏唤起的中文输入法」到设备（幂等）
 #
-# ⚠ STALE 2026-11-29（lane C 审计，两处，行为级：只登记不改）：
-#   ① `:33` 依赖检查用 `apk list -I`——现役 Debian trixie 根无 apk ⇒ 恒 MISS，照抄提示的
-#      `apk add` 会失败；应换 `dpkg -s <pkg>` + `apt install`。
-#   ② `:95` `pkill -f elden-ime-focusd` 裸字面量自匹配（技能 pkill-self-match）：若经 ssh
-#      远端执行，模式会命中本条 ssh 命令行。应改为 `pkill -x elden-ime-focusd` 或 `[f]` 括号技巧。
+# ✅ 2026-12-15 r104（lane D 落实 lane C 2026-11-29 审计两处）：
+#   ① 依赖检查由 `apk list -I` 改 `dpkg -s`（现役 Debian trixie 根）；
+#   ② `pkill/pgrep -f elden-ime-focusd` 改 `-x`（comm 精确匹配，避免 pkill-self-match 自匹配）。
 #
 # 目标栈（2026-10-20 实测通过）：
 #   squeekboard   触屏键盘 + 占 Wayland input-method 槽位 + 实现 sm.puri.OSK0（可 SetVisible 唤起/折叠）
@@ -36,7 +34,7 @@ scpq() { timeout "$STMO" scp -q "${SSHOPTS[@]}" "$@"; }
 
 echo "== 0) 依赖预检（缺包不自动装：设备网络不稳，装包失败会静默退回旧栈）"
 sshq 'for p in squeekboard fcitx5 fcitx5-rime fcitx5-gtk3 fcitx5-gtk4; do
-  if apk list -I 2>/dev/null | grep -q "^$p-"; then echo "  OK   $p"; else echo "  MISS $p   <-- apk add $p"; fi
+  if dpkg -s "$p" >/dev/null 2>&1; then echo "  OK   $p"; else echo "  MISS $p   <-- apt install $p"; fi
 done' || true
 
 echo "== 1) 拷脚本/源码到设备"
@@ -98,7 +96,7 @@ as "$E nohup squeekboard >/tmp/squeekboard.log 2>&1 &"
 sleep 2
 as "$E nohup fcitx5 --disable waylandim -d -u kimpanel >/tmp/fcitx5.log 2>&1 &"
 sleep 3
-as "$E pkill -f elden-ime-focusd" 2>/dev/null || true
+as "$E pkill -x elden-ime-focusd" 2>/dev/null || true
 as "$E ELDEN_IME_LOG=/tmp/elden-ime-focusd.log nohup /usr/local/bin/elden-ime-focusd >/dev/null 2>&1 &"
 sleep 1
 as "$E fcitx5-remote -o" >/dev/null 2>&1 || true
@@ -131,7 +129,7 @@ as "$E /usr/local/bin/elden-ime-toggle hide" >/dev/null 2>&1; sleep 2
 chk "hide -> Visible" "$(vis)" ""
 as "$E /usr/local/bin/elden-ime-toggle toggle" >/dev/null 2>&1; sleep 2
 chk "toggle -> Visible" "$(vis)" "true"
-chk "focusd 在跑" "$(pgrep -f elden-ime-focusd | head -1 | wc -l | tr -d ' ')" "1"
+chk "focusd 在跑" "$(pgrep -x elden-ime-focusd | head -1 | wc -l | tr -d ' ')" "1"
 chk "gsettings 键盘开关" "$(as "$E gsettings get org.gnome.desktop.a11y.applications screen-keyboard-enabled" | tr -d "'" )" "true"
 echo "  小计 ok=$ok fail=$fail"
 REMOTE

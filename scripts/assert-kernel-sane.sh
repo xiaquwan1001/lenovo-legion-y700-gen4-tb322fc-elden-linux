@@ -8,7 +8,7 @@
 #
 # 用法：
 #   scripts/assert-kernel-sane.sh [kernel-image]      # 默认 $KDIR/arch/arm64/boot/Image.gz
-#   KDIR=build/m1-73 scripts/assert-kernel-sane.sh     # 对重放/非默认树做闸门
+#   KDIR=build/daily scripts/assert-kernel-sane.sh     # 对重放/非默认树做闸门
 #   SKIP_KERNEL_ASSERT=1 ...                          # 显式绕过（请写明理由）
 #
 # 退出：0=通过；1=不通过（已打印具体原因）。
@@ -17,7 +17,7 @@ ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
 . "$ROOT/scripts/env-build.sh"
 
 # 树已由 env-build.sh 解析（默认 = patches/current-tree 指向的日常线树）；
-# KDIR= 可指向重放/实验树（如 build/m1-73、build/m4-base）。
+# KDIR= 可指向重放/实验树（如 build/daily、build/replay-20261129/pristine-7.3.6）。
 KIMG=${1:-$KDIR/arch/arm64/boot/Image.gz}
 CONF=$KDIR/.config
 SMAP=$KDIR/System.map

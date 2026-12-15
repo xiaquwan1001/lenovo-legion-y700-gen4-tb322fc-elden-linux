@@ -120,6 +120,9 @@ bwrap_run_argv() {
     --ro-bind "$ATL_PREFIX" "$ATL_PREFIX" \
     --ro-bind "$ATL_ART_OUT" "$ATL_ART_OUT"
   # 先铺 /tmp（per-apk），再把 X11 socket / 运行时目录挂回去；APK 的 ro-bind 放在最后，免得被 /tmp 遮住
+  # ★ 宿主 TMPDIR 不 bound 进沙箱（例如 TMPDIR=~/.cache/xxx）：继承进去指向不存在的路径会让
+  #   GdkPixbuf 解码失败（gdk_texture_new_for_pixbuf(NULL) ⇒ `<bitmap> needs a valid src`），
+  #   multitouch 因此从 ran_ok 跌到 system_service（本轮 A/B 实证）。故沙箱内固定 TMPDIR=/tmp（= SB_TMP）。
   printf '%s\n' --bind "$SB_TMP" /tmp
   [ -d /tmp/.X11-unix ] && printf '%s\n' --bind /tmp/.X11-unix /tmp/.X11-unix
   [ -n "${XDG_RUNTIME_DIR:-}" ] && [ -d "${XDG_RUNTIME_DIR:-}" ] \
@@ -138,6 +141,7 @@ bwrap_run_argv() {
     --bind "$SB_ART_CACHE" "$SB_ART_CACHE" \
     --bind "$SB_HOME" "$SB_HOME" \
     --setenv HOME "$SB_HOME" \
+    --setenv TMPDIR /tmp \
     -- "$ATL_BIN" ${ATL_EXTRA_ARGS[@]+"${ATL_EXTRA_ARGS[@]}"} "$APK"
 }
 
@@ -426,6 +430,16 @@ do_self_test() {
   local tmp; tmp="$(mktemp -d)"
   # shellcheck disable=SC2064
   trap "rm -rf '$tmp'" EXIT
+  # 2026-12-15（r104）：自检要离线可跑 —— 历史默认前缀不在盘上时造一个最小可执行假前缀
+  # （仅满足 --dry-run 的 [ -x "$ATL_BIN" ] 与 S4 的 ro-bind 只读断言；不碰真实前缀/APK）。
+  if [ ! -x "$ATL_BIN" ]; then
+    mkdir -p "$tmp/fake-prefix/bin"
+    printf '#!/bin/sh\nexit 0\n' > "$tmp/fake-prefix/bin/android-translation-layer"
+    chmod +x "$tmp/fake-prefix/bin/android-translation-layer"
+    export ATL_PREFIX="$tmp/fake-prefix"
+    ATL_BIN="$ATL_PREFIX/bin/android-translation-layer"
+    log "self-test: 默认前缀不可用，改用临时假前缀（仅 dry-run）"
+  fi
   local demo="$ATL_TEST_APKS/demo_app.apk"
 
   # S1 接口自证
@@ -579,6 +593,25 @@ do_self_test() {
   if [ "$n13" = 0 ]; then st_ok "S13 NEG: eglGetError: 12288 不计 gl（gl=0）"; else st_fail "S13 失效：eglGetError: 12288 被计 gl（gl=$n13）"; fi
   if [ "$n14" = 0 ]; then st_ok "S14 NEG: GSK 自打 gdk_gl_context 行不计 gl（gl=0）"; else st_fail "S14 失效：GSK 自打行被计 gl（gl=$n14）"; fi
   if [ "$n15" -gt 0 ]; then st_ok "S15 POS: 真失败（eglMakeCurrent failed）仍计 gl（gl=$n15）"; else st_fail "S15 失效：真失败没被计 gl"; fi
+
+  # S16/S17（2026-12-15 第 104 轮）：沙箱内 TMPDIR 必须固定到 /tmp（= SB_TMP），不得继承宿主
+  # TMPDIR（宿主 TMPDIR 可能指向未 bound 的目录 ⇒ GdkPixbuf 解码失败 ⇒ multitouch 掉到
+  # 4-framework/system_service；A/B 见 reports/atl-func-r104-20261215.md）。
+  local a16="$tmp/argv-tmpdir.txt" a17="$tmp/argv-tmpdir-host.txt"
+  if [ -f "$demo" ] && bash "$0" --dry-run "$demo" > "$a16" 2>&1 \
+     && grep -qF -- "--setenv TMPDIR /tmp" "$a16" \
+     && ! grep -qF -- "--setenv TMPDIR $HOME" "$a16"; then
+    st_ok "S16 dry-run argv：沙箱内 --setenv TMPDIR /tmp（不继承宿主 TMPDIR）"
+  else
+    st_fail "S16 argv 缺 --setenv TMPDIR /tmp（见 $a16）"
+  fi
+  if [ -f "$demo" ] && TMPDIR="$tmp/does-not-exist" bash "$0" --dry-run "$demo" > "$a17" 2>&1 \
+     && grep -qF -- "--setenv TMPDIR /tmp" "$a17" \
+     && ! grep -qF -- "--setenv TMPDIR $tmp/does-not-exist" "$a17"; then
+    st_ok "S17 NEG: 宿主 TMPDIR 指向不存在目录时 argv 仍固定 TMPDIR=/tmp"
+  else
+    st_fail "S17 NEG 失效：宿主 TMPDIR 泄漏进沙箱 argv（见 $a17）"
+  fi
 
   echo "== self-test: PASS=$ST_PASS FAIL=$ST_FAIL =="
   [ "$ST_FAIL" = 0 ]

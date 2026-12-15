@@ -161,7 +161,7 @@ case "$cmd" in
 status)
 	if have_fastboot; then echo "[slot] 当前位置：fastboot ($SER)"; show_attrs
 	elif have_adb; then echo "[slot] 当前位置：Android (adb $SER)  slot=$(adbx -s "$SER" shell getprop ro.boot.slot_suffix 2>/dev/null | tr -d '\r')"
-	elif have_linux; then echo "[slot] 当前位置：Linux (ssh)"; timeout 20 ssh -o StrictHostKeyChecking=no "$TAB" 'eldroid-bootctl slot info 2>/dev/null || qbootctl 2>/dev/null' 2>/dev/null || true
+	elif have_linux; then echo "[slot] 当前位置：Linux (ssh)"; timeout 20 ssh -o StrictHostKeyChecking=no "$TAB" 'qbootctl -a 2>/dev/null || true' 2>/dev/null || true
 	else echo "[slot] 未发现设备（fastboot/adb/ssh 都不可达）"; exit 1; fi
 	;;
 a|b)

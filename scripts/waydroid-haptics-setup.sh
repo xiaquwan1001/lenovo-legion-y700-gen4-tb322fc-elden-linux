@@ -1,10 +1,9 @@
 #!/bin/bash
 # waydroid-haptics-setup.sh — 部署「Waydroid 马达透传」桥（TASKS §6 ⑤）
 #
-# ⚠ STALE 2026-11-29（lane C 审计，行为级：只登记不改）：`:41` `rc-update show/add elden-hapticd`
-#   为 OpenRC 语法，现役 Debian trixie 根（systemd）无 rc-update ⇒ 该行恒失败/永不启用。
-#   现役等效 = hapticd 已由 `elden-hapticd.service`（systemd，rootfs/debian/stage.sh:412）管：
-#   `systemctl enable --now elden-hapticd`。同族 apk 期路径已由 reports/stale-alpine-audit-scripts-20261119.md 登记。
+# ✅ 2026-12-15 r104（lane D 落实 lane C 2026-11-29 审计）：`:46` 的 `rc-update show/add` 与
+#   `/etc/init.d/elden-hapticd start`（Alpine/OpenRC 语法，Debian trixie 根恒失败）已改为
+#   `systemctl enable --now elden-hapticd`（现役 unit 见 rootfs/debian/stage.sh:412）。
 #
 # 原理
 #   容器里的 waydroid vibrator HAL（android.hardware.vibrator@1.0-service.waydroid）
@@ -37,14 +36,13 @@ if [ "$VERIFY_ONLY" = 0 ]; then
   echo "[haptics] 1/4 编译并上传 daemon"
   bash scripts/build-hapticd.sh
   scp -q out/hapticd/elden-hapticd "$TAB:/usr/local/bin/elden-hapticd"
-  scp -q rootfs/persistent-overlay/elden-hapticd.initd "$TAB:/etc/init.d/elden-hapticd"
 
-  echo "[haptics] 2/4 设备侧安装 init 脚本 + lxc 挂载项（幂等）"
+  echo "[haptics] 2/4 设备侧启用 systemd unit + lxc 挂载项（幂等）"
   $SSH 'sh -s' <<'EOS'
 set -eu
-chmod 755 /usr/local/bin/elden-hapticd /etc/init.d/elden-hapticd
-rc-update show 2>/dev/null | grep -q 'elden-hapticd' || rc-update add elden-hapticd default
-/etc/init.d/elden-hapticd start 2>&1 | tail -2 || true
+chmod 755 /usr/local/bin/elden-hapticd
+systemctl enable --now elden-hapticd 2>/dev/null || true
+systemctl is-active elden-hapticd 2>/dev/null || true
 
 CFG=/var/lib/waydroid/lxc/waydroid/config
 MARK="# >>> elden-haptics bridge"

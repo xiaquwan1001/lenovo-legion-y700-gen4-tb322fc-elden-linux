@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1550
+- 报告总数：1557
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -13,7 +13,7 @@
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `droidloom` | 77 | `droidloom-66-land-r96-20261213.md` |
 | `upstream` | 59 | `upstream-r91-20261213.md` |
-| `atl` | 34 | `atl-func-20261214.md` |
+| `atl` | 36 | `atl-func-r104-20261215.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
 | `phosh` | 28 | `phosh-elden8-r77-20261211.md` |
@@ -24,18 +24,18 @@
 | `mail` | 23 | `mail-calendar-r76-20261211.md` |
 | `device` | 22 | `device-r86-20261212.md` |
 | `android` | 20 | `android-native-runtime-selection-20261204.md` |
+| `doc` | 20 | `doc-slim-r104-20261215.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `phoc` | 20 | `phoc-touch-swipe-20261213.md` |
-| `doc` | 19 | `doc-drift4-20261208.md` |
 | `bot` | 16 | `bot-review-triage-r85-20261212.md` |
 | `stevia` | 16 | `stevia-split-kbd-20261213.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `round` | 15 | `round-91-summary-20261213.md` |
 | `aw88461` | 14 | `aw88461-h45-exec-r84-20261212.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
+| `repo` | 14 | `repo-slim-r104-20261215.md` |
 | `m3` | 13 | `m3-dts-merged-check-r79-20261211.md` |
 | `osk` | 13 | `osk-code-logic-r73-20261210.md` |
-| `repo` | 13 | `repo-hygiene-r70-20261209.md` |
 | `sensors` | 13 | `sensors-path-r93-20261213.md` |
 | `comm` | 11 | `comm-lane-r67-20261209.md` |
 | `kernel` | 11 | `kernel-delta-r96-20261213.md` |
@@ -98,7 +98,9 @@
 | `progress` | 4 | `progress-audit-20261118.md` |
 | `pstore` | 4 | `pstore-blk-console-storm-20261214.md` |
 | `q32` | 4 | `q32-matrix-20261024.md` |
+| `reboot` | 4 | `reboot-investigation-20261215-b.md` |
 | `research` | 4 | `research-next-20261102.md` |
+| `stale` | 4 | `stale-cmd-r104-20261215.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
 | `t101` | 4 | `t101-debug-img-20261204.md` |
 | `todo` | 4 | `todo-sweep-20261212.md` |
@@ -130,8 +132,7 @@
 | `power` | 3 | `power-key-wake-triage-20261202.md` |
 | `r35` | 3 | `r35-reset-audit-laneA-timeline-20261206.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
-| `reboot` | 3 | `reboot-investigation-20261215.md` |
-| `stale` | 3 | `stale-alpine-audit-docs-20261119.md` |
+| `review` | 3 | `review-r104-20261215.md` |
 | `t127` | 3 | `t127-e3-r93-20261213.md` |
 | `t36` | 3 | `t36-e2e-20261202-b.md` |
 | `t55` | 3 | `t55-backspace-regression-20261203.md` |
@@ -180,7 +181,6 @@
 | `pms` | 2 | `pms-26-review-r96-20261213.md` |
 | `project` | 2 | `project-track-r80-20261211.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
-| `review` | 2 | `review-r91-20261213.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
 | `shutdown` | 2 | `shutdown-console-spam-20261125.md` |
 | `style` | 2 | `style-remediation-20261202.md` |
@@ -642,8 +642,10 @@
 - `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
 - `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
 
-## `atl`（34）
+## `atl`（36）
 
+- `atl-func-r104-20261215.md` — ATL 功能面拓展 · 第104轮 lane A（2026-12-15）
+- `atl-upstream-r104-20261215.md` — ATL 上游回流 · 第104轮 lane A（2026-12-15）
 - `atl-func-20261214.md` — ATL 功能面：MediaCodec 解码可见性（2026-12-14）
 - `atl-upstream-queueinput-offset-size-20261214.md` — ATL 上游化：`queueInputBuffer` 忽略 `(offset, size)`（2026-12-14）
 - `atl-forge-r96-20261213.md` — atl-forge-r96 — OpenXR「伪造返回值」读数补齐 + T109 回流三判 + `atl-run --self-test`
@@ -968,6 +970,29 @@
 - `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
 - `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
 
+## `doc`（20）
+
+- `doc-slim-r104-20261215.md` — r104 lane D — 文档精简拆分报告（2026-12-15）
+- `doc-drift4-20261208.md` — 现态更正审计（批次 4 · lane C，2026-12-08，只读）
+- `doc-trim6-20261207.md` — 文档下沉第 6 刀（2026-12-07，第四十轮 lane b）——`TASKS/dim/D10.md` 早期轮次读数
+- `doc-trim7-20261207.md` — 文档下沉第 7 刀：`TASKS/NEXT.md` §4.0a 已收口长行（2026-12-07，第四十一轮 lane d）
+- `doc-trim8-20261207.md` — 文档下沉第 8 刀：`TASKS/dim/D10.md` 早期读数表行（2026-12-07，第四十三轮 lane a）
+- `doc-trim5-20261206.md` — doc-trim5（2026-12-06 第三十八轮 lane DOC）— `TASKS/UPSTREAM.md` §7 一次性增量叙事逐字下沉
+- `doc-verify-t106-r36-20261206.md` — 文档核实 + 精简（第三十六轮 lane：T106 Mobian CI 复核 + `TASKS/next/README.md` 索引去漂移）
+- `doc-trim4-20261205.md` — doc-trim4（2026-12-05 第二十六轮 lane b）— 12-05 轮次叙事从 `INDEX.md` §0 / `TASKS/NEXT.md` §4 逐字下沉
+- `doc-verify-20261205.md` — 文档核实报告 — 2026-12-05 第十八轮 lane b（只读）
+- `doc-health-list-20261130.md` — 文档/工具卫生清单 — 2026-11-30（只读巡检；**只出清单，未改任何其它文件**）
+- `doc-audit-night-20261121.md` — 文档与踩坑精简（D6 lane）— 死指针 / 重复段 / 索引漂移 — 2026-11-21 夜
+- `doc-reality-audit-20261121.md` — 文档「与进度脱节」核实 + 收敛 — 2026-11-21
+- `doc-slim-plan-20261118.md` — 文档精简方案（只出方案，未改任何 SSOT；2026-11-18）
+- `doc-hygiene-20261117.md` — 文档/工具/工件卫生清理报告 (2026-11-17)
+- `doc-dedup-audit-20261112.md` — 文档重复描述（SSOT 违例）审计 — 2026-11-12
+- `doc-ime-scope-audit-20261111.md` — 文档口径核实：IME / 中文输入 真实进度与剩余动作（2026-11-11）
+- `doc-todo-20261111.md` — 文档整理待办分析（任务 D，2026-11-11，只读）
+- `doc-slim-20261102.md` — 文档精简 / 清理 / 修正审计（2026-11-02，只出报告，不改正文）
+- `doc-trim-20261102.md` — 文档精简执行报告（2026-11-02，搬家类 P2 + 剩余 P1 落地）
+- `doc-mail-audit-20261101.md` — 文档一致性审计 + 邮件分诊（2026-11-01，只读 lane）
+
 ## `gunyah`（20）
 
 - `gunyah-daily-line-20261126.md` — Gunyah 进「日常线」的可行性裁决（2026-11-26，lane G）
@@ -1013,28 +1038,6 @@
 - `phoc-ime-popup-visible-20261129.md` — phoc IME popup「协议层过、可视层不出现」+ T3 定因与修复验证（lane G）
 - `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
 - `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
-
-## `doc`（19）
-
-- `doc-drift4-20261208.md` — 现态更正审计（批次 4 · lane C，2026-12-08，只读）
-- `doc-trim6-20261207.md` — 文档下沉第 6 刀（2026-12-07，第四十轮 lane b）——`TASKS/dim/D10.md` 早期轮次读数
-- `doc-trim7-20261207.md` — 文档下沉第 7 刀：`TASKS/NEXT.md` §4.0a 已收口长行（2026-12-07，第四十一轮 lane d）
-- `doc-trim8-20261207.md` — 文档下沉第 8 刀：`TASKS/dim/D10.md` 早期读数表行（2026-12-07，第四十三轮 lane a）
-- `doc-trim5-20261206.md` — doc-trim5（2026-12-06 第三十八轮 lane DOC）— `TASKS/UPSTREAM.md` §7 一次性增量叙事逐字下沉
-- `doc-verify-t106-r36-20261206.md` — 文档核实 + 精简（第三十六轮 lane：T106 Mobian CI 复核 + `TASKS/next/README.md` 索引去漂移）
-- `doc-trim4-20261205.md` — doc-trim4（2026-12-05 第二十六轮 lane b）— 12-05 轮次叙事从 `INDEX.md` §0 / `TASKS/NEXT.md` §4 逐字下沉
-- `doc-verify-20261205.md` — 文档核实报告 — 2026-12-05 第十八轮 lane b（只读）
-- `doc-health-list-20261130.md` — 文档/工具卫生清单 — 2026-11-30（只读巡检；**只出清单，未改任何其它文件**）
-- `doc-audit-night-20261121.md` — 文档与踩坑精简（D6 lane）— 死指针 / 重复段 / 索引漂移 — 2026-11-21 夜
-- `doc-reality-audit-20261121.md` — 文档「与进度脱节」核实 + 收敛 — 2026-11-21
-- `doc-slim-plan-20261118.md` — 文档精简方案（只出方案，未改任何 SSOT；2026-11-18）
-- `doc-hygiene-20261117.md` — 文档/工具/工件卫生清理报告 (2026-11-17)
-- `doc-dedup-audit-20261112.md` — 文档重复描述（SSOT 违例）审计 — 2026-11-12
-- `doc-ime-scope-audit-20261111.md` — 文档口径核实：IME / 中文输入 真实进度与剩余动作（2026-11-11）
-- `doc-todo-20261111.md` — 文档整理待办分析（任务 D，2026-11-11，只读）
-- `doc-slim-20261102.md` — 文档精简 / 清理 / 修正审计（2026-11-02，只出报告，不改正文）
-- `doc-trim-20261102.md` — 文档精简执行报告（2026-11-02，搬家类 P2 + 剩余 P1 落地）
-- `doc-mail-audit-20261101.md` — 文档一致性审计 + 邮件分诊（2026-11-01，只读 lane）
 
 ## `bot`（16）
 
@@ -1144,6 +1147,23 @@
 - `ime-chinese-20261109.md` — 中文输入法可用性收口（2026-11-09）：配置器打不开、没有顶栏指示、切不到中文
 - `ime-osk0-dbus-spec-20261020.md` — 输入法控制面取证：sm.puri.OSK0 / Phosh 驱动链 / fcitx5 kimpanel / wvkbd 0.19.4
 
+## `repo`（14）
+
+- `repo-slim-r104-20261215.md` — 仓库精简 · 第104轮 lane C（2026-12-15）
+- `repo-hygiene-r70-20261209.md` — r70 仓库整理报告（L1 汇总）— 2026-12-09
+- `repo-slim-exec-20261208.md` — 仓库精简执行报告（A 类，2026-12-08）
+- `repo-slim4-b1-20261208.md` — 仓库重整批次 4 · lane B1（worktree 与 logs 回收）· 2026-12-08
+- `repo-slim4-b2-20261208.md` — 仓库重整批次 4 · lane B2（原厂 ROM 压缩 + out 候选清单）
+- `repo-slim4-b3-20261208.md` — 仓库重整批次 4 · lane B3：`out/` 回收执行（2026-12-08）
+- `repo-slim-r28-20261206.md` — 仓库精简（第二十八轮 lane a，2026-12-06）：out/ 同 sha256 大件硬链接去重
+- `repo-slim2-r29-20261206.md` — 仓库精简第二刀（第二十九轮 lane b，2026-12-06）：`reports/artifacts/` 去重 + 老证据件 zstd 压缩
+- `repo-slim3-r30-20261206.md` — 仓库精简第三刀（第三十轮 lane c，2026-12-06）：`reports/artifacts` 已无可压件 + `SESSIONS/archive` 出仓**否决**
+- `repo-hygiene-20261203.md` — 仓库卫生三件（reports 索引 / PITFALLS 死链 / T70 备料件入仓）— 2026-12-03
+- `repo-boundary-map-20261201.md` — 报告：上游化子仓库/子树边界测绘（2026-12-01）
+- `repo-slim-exec-20261129.md` — 仓库减重执行（lane F，2026-11-29 晚）
+- `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
+- `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
+
 ## `m3`（13）
 
 - `m3-dts-merged-check-r79-20261211.md` — M3-DTS 内容级复核：已随 `qcom-arm64-for-7.5-2` 取件（r79，2026-12-11）
@@ -1175,22 +1195,6 @@
 - `osk-voice-vosk-bridge-20261130.md` — OSK 自带语音输入键接活（Stevia 0.59 → whisper.cpp 桥）—— lane 报告（2026-11-30）
 - `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
 - `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
-
-## `repo`（13）
-
-- `repo-hygiene-r70-20261209.md` — r70 仓库整理报告（L1 汇总）— 2026-12-09
-- `repo-slim-exec-20261208.md` — 仓库精简执行报告（A 类，2026-12-08）
-- `repo-slim4-b1-20261208.md` — 仓库重整批次 4 · lane B1（worktree 与 logs 回收）· 2026-12-08
-- `repo-slim4-b2-20261208.md` — 仓库重整批次 4 · lane B2（原厂 ROM 压缩 + out 候选清单）
-- `repo-slim4-b3-20261208.md` — 仓库重整批次 4 · lane B3：`out/` 回收执行（2026-12-08）
-- `repo-slim-r28-20261206.md` — 仓库精简（第二十八轮 lane a，2026-12-06）：out/ 同 sha256 大件硬链接去重
-- `repo-slim2-r29-20261206.md` — 仓库精简第二刀（第二十九轮 lane b，2026-12-06）：`reports/artifacts/` 去重 + 老证据件 zstd 压缩
-- `repo-slim3-r30-20261206.md` — 仓库精简第三刀（第三十轮 lane c，2026-12-06）：`reports/artifacts` 已无可压件 + `SESSIONS/archive` 出仓**否决**
-- `repo-hygiene-20261203.md` — 仓库卫生三件（reports 索引 / PITFALLS 死链 / T70 备料件入仓）— 2026-12-03
-- `repo-boundary-map-20261201.md` — 报告：上游化子仓库/子树边界测绘（2026-12-01）
-- `repo-slim-exec-20261129.md` — 仓库减重执行（lane F，2026-11-29 晚）
-- `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
-- `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
 
 ## `sensors`（13）
 
@@ -1762,12 +1766,26 @@
 - `q32-kickoff-20261023.md` — Q32 开工轮（收尾）：取证工具落地 + 试点取证 + 一处判据更正；并附 UEFI 交叉评估
 - `q32-warm-vs-cold-preresearch-20261023.md` — Q32 预研（静态）：暖起 vs 冷起差异的可查线索（2026-10-23）
 
+## `reboot`（4）
+
+- `reboot-investigation-20261215-b.md` — 整机硬复位增量调查（B）— 2026-12-15 00:10:49 复位后续
+- `reboot-investigation-20261215.md` — 整机重启调查 — 2026-12-14 夜 → 2026-12-15 08:4x CST
+- `reboot-investigation-20261214.md` — 平板整机重启调查 — 2026-12-13 20:00 → 2026-12-14 01:00 CST
+- `reboot-bootloader-by-kernel-20261125.md` — vk189/vk192 能不能 `reboot bootloader`：**与内核版本无关**，卡在「systemd → `reboot(2)`」这半段
+
 ## `research`（4）
 
 - `research-next-20261102.md` — 下一步任务调研（2026-11-02）——三条线的判别性事实与可执行第一步
 - `research-horizontal-sm8750-20261101.md` — 横向同芯片调研：SM8750/SM8750P 平台上的 Linux/UEFI 真机进展（截至 2026-11-01）
 - `research-vertical-y700-lineage-20261101.md` — 纵向同产品线调研：Lenovo Legion Y700 五代（TB-9707F → TB323FU）与 Legion Tab 命名 —— 2026-11-01
 - `research-waydroid-sensors-hal-20261011.md` — 调研：Waydroid 传感器 HAL 的社区/上游经验（2026-10-11）
+
+## `stale`（4）
+
+- `stale-cmd-r104-20261215.md` — r104 lane D — 过时命令与主机侧过时脚本清理报告（2026-12-15）
+- `stale-alpine-audit-docs-20261119.md` — 文档层「过时 Alpine 件」审计（只读，2026-11-19）
+- `stale-alpine-audit-scripts-20261119.md` — 过时 Alpine 条目审计 — 脚本/可执行层（2026-11-19，只读）
+- `stale-cleanup-b-docs-20261119.md` — 文档层「过时 Alpine 件」清理（B/C 类落地，2026-11-19）
 
 ## `suspend`（4）
 
@@ -1960,17 +1978,11 @@
 - `rayburst-redirect-ab-20261127.md` — rayburst / aria2-next「GitHub release 302→Azure SAS 空等 0 字节」三档 A/B（D20，2026-11-27）
 - `rayburst-redirect-hang-20261126.md` — rayburst 下载 GitHub release hang 取证（2026-11-26，只读取证）
 
-## `reboot`（3）
+## `review`（3）
 
-- `reboot-investigation-20261215.md` — 整机重启调查 — 2026-12-14 夜 → 2026-12-15 08:4x CST
-- `reboot-investigation-20261214.md` — 平板整机重启调查 — 2026-12-13 20:00 → 2026-12-14 01:00 CST
-- `reboot-bootloader-by-kernel-20261125.md` — vk189/vk192 能不能 `reboot bootloader`：**与内核版本无关**，卡在「systemd → `reboot(2)`」这半段
-
-## `stale`（3）
-
-- `stale-alpine-audit-docs-20261119.md` — 文档层「过时 Alpine 件」审计（只读，2026-11-19）
-- `stale-alpine-audit-scripts-20261119.md` — 过时 Alpine 条目审计 — 脚本/可执行层（2026-11-19，只读）
-- `stale-cleanup-b-docs-20261119.md` — 文档层「过时 Alpine 件」清理（B/C 类落地，2026-11-19）
+- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
+- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
+- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
 
 ## `t127`（3）
 
@@ -2219,11 +2231,6 @@
 
 - `qemu-full-chain-20261113.md` — B16：QEMU 复刻 GRUB → vk188 → 串口 dmesg 全链（2026-11-13，主机侧）
 - `qemu-usage-survey-20261112.md` — QEMU 可用于哪些排错面 —— 技术评估（2026-11-12）
-
-## `review`（2）
-
-- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
-- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
 
 ## `route`（2）
 

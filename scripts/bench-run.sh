@@ -64,7 +64,7 @@ if [ "$ONLY" = all ] || [ "$ONLY" = cpu ]; then
 	if have sysbench; then
 		run sysbench-cpu sysbench cpu --cpu-max-prime=20000 --threads="$N" --time="$DUR" --events=0 run
 		grep -E 'events per second|total number of events|latency' "$OUTDIR/sysbench-cpu.log" >> "$SUM" 2>/dev/null
-	else say "  (no sysbench; 可 apk add sysbench)"; fi
+	else say "  (no sysbench; 可 apt install -y sysbench)"; fi
 	if have 7z; then
 		run 7zip-bench sh -c "7z b -mmt=$N"
 		grep -E '^Tot:|^Avr:|^CPU  usage' "$OUTDIR/7zip-bench.log" >> "$SUM" 2>/dev/null
@@ -126,7 +126,7 @@ if [ "$ONLY" = all ] || [ "$ONLY" = vk ]; then
 		run vkmark vkmark -b vertex -b clear --winsys wayland -s 800x600 -d "$((DUR * 1000))"
 		grep -iE 'Score|FPS' "$OUTDIR/vkmark.log" | tail -4 >> "$SUM" 2>/dev/null
 	else
-		say "  (no vkmark or no wayland; 可选 apk add vkmark)"
+		say "  (no vkmark or no wayland; 可选 vkmark 自编/换源，见 bench-install.sh 头注)"
 	fi
 fi
 

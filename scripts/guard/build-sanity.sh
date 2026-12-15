@@ -21,7 +21,7 @@
 #
 # 用法：
 #   build-sanity.sh <树> [--before|--after] [--rounds N] [--allow-dirty]
-#   树是必填的（收编进 hw-stability 后去掉了 y700 的默认 build/m1-73）
+#   树是必填的（收编进 hw-stability 后去掉了 y700 的旧默认树，已归档）
 #   退出码 0 = 可继续构建；非 0 = 停止（先处理内存/环境）
 #
 # 为什么 --rounds：单发阴性不算通过（位翻转是随机的）。默认前后各 2 轮，
@@ -47,7 +47,7 @@ done
 
 if [ -z "$KDIR" ]; then
 	echo "用法: build-sanity.sh <git 树|内核树> [--before|--after] [--rounds N] [--allow-dirty]" >&2
-	echo "  例: build-sanity.sh ~/y700-elden/build/m8v5-test --before --rounds 2 --allow-dirty" >&2
+	echo "  例: build-sanity.sh ~/y700-elden/build/daily --before --rounds 2 --allow-dirty" >&2
 	exit 64
 fi
 

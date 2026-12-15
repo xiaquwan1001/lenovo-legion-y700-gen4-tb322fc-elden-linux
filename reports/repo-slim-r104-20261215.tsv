@@ -1,0 +1,36 @@
+path	bytes	refs	ssot_hits	kind	disposition	sha256	reason
+out/android-assets-20261119	0	121	8	script-candidate	ruling-keep	(dir)	out-artifacts.tsv 标 superseded 但 SSOT 仍在引（versions/out-artifacts.tsv versions/cache-ledger.tsv versions/layout.tsv reports/android-assets-20261119.md …）；目录已空（0 B），无回收收益，scripts/repo-slim.py 判 ruling 未动
+out/boot-elden-vk201.img	85848064	27	5	script-candidate	ruling-keep	d02b8f7e2b729f83a307ebdc46bd4c9f11058b2322e579f079c8496da9502965	vk 身份表在账（versions/vk-kernel-identity.tsv + vk-registry.tsv + kernel-src-archive.tsv）；属硬禁区邻接面，未动
+out/boot-elden-vk202.img	85868544	33	5	script-candidate	ruling-keep	907599bbb4c4c9ae948b727073d1be399df85df921e13e2fdc71d581b5c2eb70	同上（vk 身份表在账），未动
+out/boot-elden-vk203.img	86003712	19	4	script-candidate	ruling-keep	2f623c0a8a6fc90082f21221ac54059af1678b8511d3bbed94b694bf07ebae1c	同上（vk 身份表在账），未动
+out/boot-elden-vk204.img	86003712	19	4	script-candidate	ruling-keep	821312d1bd0de61ede7874a32e5e586cf7d76c1a0eb8c03d2581cf3edf9bb7c3	同上（vk 身份表在账），未动
+out/boot-elden-vk205.img	86003712	33	5	script-candidate	ruling-keep	593525f98cfc03a460ceb4dfbd98d0817aac6a0abb0dc0f3346be9d67f92bf1e	同上（vk 身份表在账），未动
+out/boot-elden-vk206.img	86257664	45	8	script-candidate	ruling-keep	6fd3d574fb21dbeeaa4826c743785a4a05c4908b2e21de6b664766d06f66ac6e	同上（vk 身份表在账 + out-artifacts.tsv 在引），未动
+out/boot-elden-vk207.img	29	7	3	script-candidate	ruling-keep	3864137d3c585d8c4657e34681e4b28ad0185dff6a6521528527d3c907be6adf	符号链接 → kernel-r97/boot-elden-pon.img（实占 0，删链接会断 vk207 身份行，未动）
+out/boot-elden-vk208.img	33	9	4	script-candidate	ruling-keep	58d121e86ca8e5a76d10272ad34dc65f5948301eff08a0f0c3f59e4c813e03eb	符号链接 → kernel-r98/boot-elden-ramoops.img（实占 0，未动）
+out/boot-elden-vk209.img	35	13	5	script-candidate	ruling-keep	2c279fd1db607c3a8a46508eb438c4ee72f67a817f91427eeffaab374c840eb2	符号链接 → kernel-r99/boot-elden-pstoreblk.img（实占 0，未动）
+out/boot-elden-vk210.img	32	7	4	script-candidate	ruling-keep	a2d12541fa8a72482d61c3c47a5aa2da7b4b1e7f5c95ecaae9834005df052534	符号链接 → kernel-r100/boot-elden-kdump.img（实占 0，未动）
+out/boot-elden-vk211.img	37	8	4	script-candidate	ruling-keep	fd5f724fc23cb75d4ac669a393433773774c00c9a94e7420bfda107a7fc12db7	符号链接 → kernel-r101/boot-elden-kdump-640m.img（实占 0，未动）
+out/d23-kdump-20261201	85853021	109	6	script-candidate	ruling	(dir)	out-artifacts.tsv 2026-12-14 已改 superseded，但 versions/out-artifacts.tsv + reports/README.md 等仍按名引用；待裁定：同步改账本状态词后可由 out-archive.py 口径归档
+out/dtbo-dummy.img	4096	76	9	script-candidate	ruling-keep	ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7	4 KiB 小件 + vk-kernel-identity.tsv 在引；无回收意义，未动
+backup/dtbo_a-pre-uefi-20261110.img	33554432	21	1	backup-dup-group	ruling-skip	45f517902d2271abe9c8bf6cab2cfa43a3126d89684fc7f956b823f03e0929a7	与 backup/dtbo_a.img 同 inode 硬链接（ino=33959621 nlink=3）⇒ 删其一 0 字节回收；versions/backup-manifest.tsv:13 标 KEEP「保留双名作时点语义」，未动
+backup/dtbo_a.img	33554432	54	1	backup-dup-group	ruling-skip	45f517902d2271abe9c8bf6cab2cfa43a3126d89684fc7f956b823f03e0929a7	同上（同 inode 硬链接，nlink=3）；versions/backup-manifest.tsv:12 标 KEEP-CRITICAL，未动
+out/kernel-r96	6756807920	6	6	suggestion	ruling-keep	(dir)	out-artifacts.tsv pending（禁删，待上机）；内含 wt-base/wt-head/wt-apply 3×1.9G + obj-build 1.6G 构建树（可重建）为最大可回收面，需改账本
+out/kernel-r97	6155624450	7	6	suggestion	ruling-keep	(dir)	out-artifacts.tsv pending；wt-pon/wt-base 2×1.9G + obj 2.5G 构建树可重建，需先上机验收 PON
+out/kernel-r98	4418672398	9	7	suggestion	ruling-keep	(dir)	out-artifacts.tsv active（已上机 vk208）；wt 1.9G + obj 2.5G 可重建
+out/kernel-r99	4393723946	19	6	suggestion	ruling-keep	(dir)	out-artifacts.tsv active（已上机 vk209）+ kernel-r100 的 obj/wt 是指向它的符号链接 ⇒ 结构上有下游依赖，不可单删
+out/sensors-r94	3285199915	15	8	suggestion	ruling-keep	(dir)	out-artifacts.tsv active；3×1.1G vendor 镜像 + dl64 解包树，重打链 patches-userland/droidloom-sensors-hal-20261213/repack.sh
+out/atl-r71	2645421107	12	7	suggestion	ruling-keep	(dir)	out-artifacts.tsv active（ATL 前缀副本 + APK 语料），供后续轮复现
+out/droidloom-gapps-r69b	2537793739	10	9	suggestion	ruling-keep	(dir)	out-artifacts.tsv verified；1.78G cell 回滚备份 tar.zst 为 GApps 实验唯一回滚件（禁删）
+out/atl-gap-r86	1571056132	10	8	suggestion	ruling-keep	(dir)	out-artifacts.tsv active
+out/atl-r74	1533868009	9	6	suggestion	ruling-keep	(dir)	out-artifacts.tsv active
+out/atl-r96	1292307556	7	4	suggestion	ruling-keep	(dir)	out-artifacts.tsv pending
+out/sensors-r95	1073746488	7	5	suggestion	ruling-keep	(dir)	out-artifacts.tsv verified（已上机）
+out/atl-gap-r87	894294255	5	4	suggestion	ruling-keep	(dir)	out-artifacts.tsv active
+out/atl-offset-size-20261214	838675035	6	4	suggestion	ruling-keep	(dir)	out-artifacts.tsv 无独立行但本轮（r104）lane A 正在用，禁动
+df_avail_bytes_start	279730343936	-	-	df	baseline	-	df -B1 --output=avail / 开工（2026-12-15 09:3x）
+df_avail_bytes_end	278288998400	-	-	df	end	-	收尾读数；差 -1.44 GB = 并行 lane（A/D）写盘噪声，本 lane 移动 0 件
+du_out_bytes_start	63277835973	-	-	du	baseline	-	du -sb out 开工
+du_out_bytes_end	64497160939	-	-	du	end	-	收尾；+1.22 GB 系并行 lane A 新写 out/atl-func-r104-20261215 等，非本 lane
+du_backup_bytes_start	27122901397	-	-	du	baseline	-	du -sb backup 开工
+du_backup_bytes_end	27122906940	-	-	du	end	-	收尾；+5.5 KB = 本 lane 归档目录 logs/ + 报告附属（脚本 --apply 未写 SHA256SUMS，因 0 件）

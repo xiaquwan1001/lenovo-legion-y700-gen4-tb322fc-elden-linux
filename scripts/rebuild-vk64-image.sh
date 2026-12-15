@@ -12,7 +12,7 @@
 #              + CONFIG_LOCALVERSION="-debug" + LOCALVERSION_AUTO=y。
 #
 # 单变量纪律（与 reports/q24-n5-vk64-death-reproduced-20261015.md 对齐）：
-#   内核 = vk64 树（build/vk83-tree @ d02658e63）
+#   内核 = vk64 树（tag vk64 @ d02658e63；旧 build/vk83-tree 已归档，用 KDIR= 显式指）
 #   config = patches/config-vk40-bringup（sha256 a383cdb9…，与 vk64 manifest 一致）
 #   DTB = 该树自己的（含 H2 cambist→MX 绑定，与历史致死镜像逐字同源）
 #   ramdisk = 显式指定（默认 out/rootfs-vk127.cpio.gz；历史那份 initramfs-full-elden 已丢）
@@ -25,7 +25,7 @@
 # 退出码：0=成功；1=前置检查失败；2=构建失败；3=身份不匹配（产物已生成但不应用）
 set -uo pipefail
 ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
-KDIR=${KDIR:-$ROOT/build/vk83-tree}
+KDIR=${KDIR:?需显式给 vk64 树（旧 build/vk83-tree 已归档；重建示例：git worktree add build/vk64-tree vk64）}
 VERSION=${VERSION:-vk64}
 IMG=$ROOT/out/boot-elden-$VERSION.img
 CONFIG=$ROOT/patches/config-vk40-bringup

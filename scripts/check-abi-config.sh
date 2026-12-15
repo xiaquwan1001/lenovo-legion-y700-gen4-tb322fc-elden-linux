@@ -17,7 +17,7 @@
 # 用法：
 #   scripts/check-abi-config.sh                      # 比 patches/current-tree 指向的现役树 .config
 #   scripts/check-abi-config.sh path/to/.config
-#   scripts/check-abi-config.sh --ref patches/config-daily-c1 build/vk151/.config
+#   scripts/check-abi-config.sh --ref patches/config-daily-c1 build/daily/.config
 #   SKIP_ABI_ASSERT=1 ...                            # 显式绕过（必须写明理由）
 #
 # 退出：0=一致；1=有差异（打印具体项）。
@@ -59,7 +59,7 @@ REF=""
 if [ "${1:-}" = "--ref" ]; then REF=${2:-}; shift 2; fi
 CONF=${1:-}
 
-# 默认目标 = `patches/current-tree` 指向的**现役日常线树**（不再写死已退役的 build/m1-73：
+# 默认目标 = `patches/current-tree` 指向的**现役日常线树**（不再写死已退役的旧树名：
 # 2026-10-30 实测裸跑恒绿，检的是 7.2 血统旧树，门禁形同虚设）。
 if [ -z "$CONF" ]; then
 	CUR_TREE=$(sed -n 's/^\(build\/[^ #]*\).*/\1/p' "$ROOT/patches/current-tree" 2>/dev/null | head -1)
@@ -125,7 +125,7 @@ cat >&2 <<'MSG'
         · fastrpc: `of_node` 读成 NULL → rpmsg add/remove 死循环 → dmesg 刷屏、
           `/dev/fastrpc-*` 全缺、SSC 传感器全废
         · 用 SUSPEND=y 编出的内核上机「背光亮一下即掉电」（vk128/vk129 形态）
-      治法：把 .config 换回 SSOT（patches/config-vk127-working-*），或同步重编整套模块树。
+      治法：把 .config 换回 SSOT（现役 patches/config-daily-*，或 --ref 指定参考），或同步重编整套模块树。
       确要绕过：SKIP_ABI_ASSERT=1
 MSG
 exit 1

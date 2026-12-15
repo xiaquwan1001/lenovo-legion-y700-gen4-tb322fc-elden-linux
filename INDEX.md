@@ -53,24 +53,8 @@
 >   空格两枚 2u 贴簇内缘；键盒 53×53（9.9 mm）、单栏 285、中央留白 **419（41.4%）**。③ 布局文件写全 4 行（`null` 标分界、`@marker@` 造功能键）。
 > ④ 判据：C0–C7 全 ✅（`q v v` 逐键对账、backspace 门 1 PASS/0 FAIL、`ime-single-stack` FAIL=0），静态门 `--selftest` **15 个负控制全红**。
 > ⑤ 补丁 = `patches-userland/stevia-split-kbd-20261213/`；设备在役 sha `66d22dcc…a3e`，回滚件 `out/stevia-split-20261213/phosh-osk-stevia.pre-split`。
-> **★ 2026-12-12 09:0x CST（H45/H16 放行执行；一页 = `reports/aw88461-h45-exec-r84-20261212.md`，doctor **FAIL=0/WARN=16 存量**）**：
-> ① **回 Marco 的信已发**：`2026-12-12T00:37:30Z`，MID `<179703583346.2569142.3381923611816641105@mail.ustc.edu.cn>`，lore 命中（`00:37:17Z`）；发前 `send-rate --check --series reply-marco-20261212` rc=0。
-> ② **12-13 日位撤销、并入 v2**：单枚 follow-up 不发了（与信里「v2 不早于 12-18」自相矛盾）⇒ 折进 `patches/upstream/aw88461-v2-20261220/`（`PLAN.md` §3 八条 + `parts/` 副本）；v2 目标日 **2026-12-20**（12-18/12-19 被 ping-07/ping-01 占 lkml）。
-> ③ **H16 五封 ping 一次性放行**：12-14 ping-03 / 12-16 ping-04 / 12-17 ping-08 / 12-18 ping-07 / 12-19 ping-01，每封当天三闸现跑；台账 ledger **B25**。
-> ④ 判据坑已记录：`send-rate` 间隔层用真实 now 算 ⇒ 未来日预检假红（口径写进 `PLAN.md` §2，未改工具）。
-> **★ 2026-12-12 07:0x CST（aw88461：Marco 人评 + sashiko 分诊；回信草稿未发，待 H45）**：
-> ① **dvdd 指控成立（真 bug）**：`0003` 用 `devm_regulator_get_enable_optional()`（`devres.c:83-99` 把 `-ENODEV` 原样返回）而 `0001` 刚把 `dvdd-supply` 改成可选 ⇒ 没写轨的板 probe 失败；v2 改非 optional。
-> ② **I2SEN 指控本机不复现**：寄存器实测（新工具 `scripts/dev/aw88461-i2c.py`）—— 空闲 `SYSCTRL=0xd343`（profile 已置 I2SEN）、I2SEN=0 时 PLL 仍锁（`SYSST=0x0211`、NOCLKS bit5=0），置回 I2SEN 才出现 SWITCHING(bit8) ⇒ 按他建议 **v2 删全部 I2SEN 动作**。
-> ③ sashiko 10 封去重 4 类（dvdd 7 封 / shutdown 5 封 / FW_LOADER 1 封 / Fixes: 3 封）；回信草稿 44 行在 `out/mail-r82/`。**12-13 是否停排待裁**。
-> 判据 = `reports/aw88461-marco-review-r82-20261212.md`。
-> **★ 2026-12-12 06:2x CST（M 线取件清扫：2 封 ping 撤销，内容级可证）**：`msm-next` 已取 **M6 DSI-PHY**（`ad98aa1f1119e3`，committed 2026-12-06T11:50:28Z）与 **P3 gamma LUT**（`85ed774d54ab`，09:56:33Z），两者 diff 与本地件逐字相同 ⇒ 台账 M6 `合入✅`、M2 的 P3 结项，**ping-06/ping-02 撤销**（CALENDAR 行 `CANCELLED`），H16 的 7 封 ping 降为 **4 封**。
-> 另 4 个未取件（A2 battmgr / dwc3 v17 / pstore / coresight / camss CSID 的签名在各自维护者树 0 命中）⇒ ping 照排。本批零外发、未上机。判据 = `reports/{m6-merged-check,m-series-pickup-sweep}-20261212.md`。
-> **★ 2026-12-12 00:0x CST（平板 dev 工作站；一页 = `reports/tablet-dev-workstation-20261212.md`）**：主机 24:00 侧断电，`Median`/`PiliPlus`/`pi-hub` 的自主面迁平板。
-> ① 已装（回读值）：Flutter **3.50.2**（dart-sdk 按 arm64 重下，`flutter doctor` Linux toolchain ✓）、JDK **21.0.13.1**、Node **24.22.0**、pi **1.9.1**、pi-hub **0.28.0**（systemd user + `linger=yes`，`0.0.0.0:6768`，health 401）。
-> ② 模型走 **公网 USTC 直连**（`api.llm.ustc.edu.cn/v1`，provider `ustc-direct`，4 模型可见），不依赖主机 litellm；硬约束 = key 预算 3h/$30 + 12h/$70（12h 档部署时已用满，`reset_at` 00:00）。
-> ③ 三仓已落 `/root/work/`；**Median 是 Kotlin/AGP 工程（不是 Flutter）**，Android SDK 组件安装中，`aapt2` 仅 x86_64 的架构风险待定论。
 > **设备现态（2026-12-12 20:1x `scripts/device-ctl who`（只读 SSH）实测）**：在机 **vk206**（`7.4.0-rc6-debug-vk189-suspend-rustbinder-g06781135fc2d`，`boot_b` 冷启，`systemctl --failed` = 0）。细节与沿革只读 `DEVICE/README.md` §1.1。
-> **📚 更早各轮（2026-12-09 → 2026-12-11 的 17 段 ★ + 仓库重整 / 第二十六轮 / 最近一轮摘要）逐字下沉** → `TASKS/sessions/2026-12-12-INDEX-s0轮次下沉.md`（零删改；本节只留最近 4 段 = 2026-12-12，更早的 §0 沿革见文末指针）
+> **📚 2026-12-12 四段 ★ 逐字下沉** → `TASKS/sessions/2026-12-15-INDEX-s0-1212下沉.md`（零删改）；**更早各轮（2026-12-09 → 2026-12-11 的 17 段 ★ + 仓库重整 / 第二十六轮 / 最近一轮摘要）** → `TASKS/sessions/2026-12-12-INDEX-s0轮次下沉.md`（本节只留最近 3 天 = 2026-12-13 → 2026-12-15；更早的 §0 沿革见文末指针；2026-12-12 的「设备现态」一行留在上条）
 
 > **只有人能做/能放行的事 → `TASKS/HUMAN.md`**（放行 / 真手指验收 / 等外部回复三类；agent 可自推的不进该文件）。
 > **📚 2026-12-02 版的 §0**（原第二个 `## 0.` 块，208–356 行）已于 2026-12-05 逐字下沉 → `archive/topics/INDEX-§0-沿革-20261202.md`（第十八轮 lane b 查出「双 §0」，父代理执行）。

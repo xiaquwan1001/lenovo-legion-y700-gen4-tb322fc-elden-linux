@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # waydroid-proxy-setup.sh — 让 Waydroid 容器可访问 Google（复用主机 Clash 代理）
 #
-# ⚠ STALE 2026-11-29（lane C 审计，行为级：只登记不改）：`:73` 兕底 `apk add --no-cache android-tools`
-#   在现役 Debian trixie 根恒失败；建议改 `apt-get install -y android-tools`（同族登记见
-#   reports/stale-alpine-audit-scripts-20261119.md）。主路径（ip rule 注入）不依赖 apk，仍可用。
+# ✅ 2026-12-15 r104（lane D 落实 lane C 2026-11-29 审计）：`:77` 兕底 `apk add --no-cache android-tools`
+#   改为 `apt-get install -y android-tools`（现役 Debian trixie 根；Apache-2.0 同族历史见
+#   reports/stale-alpine-audit-scripts-20261119.md）。
 #
 # 背景：设备内核缺 CONFIG_IP_ADVANCED_ROUTER（连带 CONFIG_IP_MULTIPLE_TABLES 关），
 #       Android netd 的 ip rule / 多路由表下发失败 → 容器只有 192.168.240.0/24 链路路由，
@@ -74,7 +74,7 @@ set -e
 export HOME=/root XDG_RUNTIME_DIR=/run/phosh WAYLAND_DISPLAY=wayland-0 DISPLAY=:0
 BUS=\$(grep -z DBUS_SESSION_BUS_ADDRESS /proc/\$(ps -eo pid,comm | awk '\$2=="phosh"{print \$1; exit}')/environ 2>/dev/null | tr -d '\\0' | cut -d= -f2-)
 export DBUS_SESSION_BUS_ADDRESS="\$BUS"
-command -v adb >/dev/null 2>&1 || apk add --no-cache android-tools >/dev/null 2>&1
+command -v adb >/dev/null 2>&1 || apt-get install -y android-tools >/dev/null 2>&1
 mkdir -p /root/.android
 [ -f /root/.android/adbkey ] || adb keygen /root/.android/adbkey >/dev/null 2>&1
 # 把 adb 公钥注入容器（adbd 需鉴权）

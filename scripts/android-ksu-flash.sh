@@ -87,7 +87,7 @@ echo "   写前备份目录：$PRE"
 
 say "1) 写前备份（EDL 只读；单条 qdl 会话内多目标，避免第二发被 reset 打断）"
 cat <<EOF
-   # 进 EDL：fastboot 下 \`$FB oem edl\`（或 Android 下 \`adb reboot edl\`）
+   # 进 EDL：fastboot 下 \`$FB oem edl\`（或 Android 下 \`adb -s "\$SERIAL" reboot edl\`；SERIAL 必填）
    mkdir -p $PRE
    $QDL -s ufs $LOADER \\
        read $LBA_VBMETA_A    $PRE/vbmeta_a.bin \\
@@ -150,14 +150,14 @@ fi
 say "5) 写后核对（刷完必须做；两条路径，任一可判）"
 cat <<EOF
    # A. 系统起来后看 AVB/root 状态（不动设备写操作）：
-   adb wait-for-device
-   adb shell 'getprop ro.boot.veritymode; getprop ro.boot.verifiedbootstate; getprop ro.boot.slot_suffix'
+   adb -s "\$SERIAL" wait-for-device
+   adb -s "\$SERIAL" shell 'getprop ro.boot.veritymode; getprop ro.boot.verifiedbootstate; getprop ro.boot.slot_suffix'
    #   期望：veritymode=disabled（因为 Flags=1）、verifiedbootstate=orange、_a
-   adb shell 'ls -l /data/adb/ 2>/dev/null; getprop | grep -i kernelsu'    # KSU 首次启动后建 /data/adb/ksu
+   adb -s "\$SERIAL" shell 'ls -l /data/adb/ 2>/dev/null; getprop | grep -i kernelsu'    # KSU 首次启动后建 /data/adb/ksu
    #   最终判据 = 装 KernelSU-Next Manager APK 打开后显示「工作中 / Working」+ 能授权 root
 
    # B. 分区逐字节核对（EDL 只读；与刷写件 sha256 必须相等）：
-   # 进 EDL：adb reboot edl / fastboot oem edl
+   # 进 EDL：adb -s "\$SERIAL" reboot edl / fastboot oem edl
    mkdir -p $PKG/pre/$STAMP/post
    $QDL -s ufs $LOADER \\
        read $LBA_VBMETA_A    $PKG/pre/$STAMP/post/vbmeta_a.bin \\

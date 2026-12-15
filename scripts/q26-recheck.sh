@@ -28,7 +28,7 @@
 set -uo pipefail
 ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
 TAB=${TAB:-root@192.168.7.1}
-IMG=${IMG:-$ROOT/out/boot-elden-vk62.img}
+IMG=${IMG:?需显式给镜像（out/boot-elden-vk62.img 已归档；先按 out/boot-elden-vk62.manifest 重建）}
 SSID=${SSID:-P40 Pro}
 OBSERVE=${OBSERVE:-180}
 SSHH=(ssh -o StrictHostKeyChecking=no -o ConnectTimeout=6 -o BatchMode=yes)

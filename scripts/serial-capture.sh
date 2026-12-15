@@ -9,8 +9,12 @@
 #   scripts/serial-capture.sh                  # 等最多 180 s，写到 /tmp/serial-HHMMSS.log
 #   RECV_TIMEOUT=600 scripts/serial-capture.sh # 抓 10 分钟
 #   SERIAL_PORT=/dev/ttyACM1 scripts/serial-capture.sh
-# 停止：kill %1 / pkill -f serial-capture.sh（不会自杀，见 PITFALLS pkill-self-match）
+# 停止：kill "$(cat /tmp/serial-capture.pid)"（pid 文件由脚本写）；
+#       不要用 pkill -f serial-capture.sh —— 经 ssh/bash -c 下发时会匹配到自己所在的 shell 并自杀
+#       （见技能 pkill-self-match / 2026-11-12 审计）。
 set -uo pipefail
+PIDF=/tmp/serial-capture.pid
+echo $$ > "$PIDF"
 PORT=${SERIAL_PORT:-/dev/ttyACM0}
 WAIT=${WAIT_TIMEOUT:-180}     # 等节点出现的最长秒数
 RECV=${RECV_TIMEOUT:-600}     # 节点出现后抓多久

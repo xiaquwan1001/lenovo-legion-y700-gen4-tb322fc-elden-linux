@@ -102,7 +102,7 @@
 | **stevia: 功能键进 layout（#96/#62；原 layout/0006 修 #127）**（源 D18 自定义功能键片） | 备料 | 两枚补丁 + 草案 2026-11-30；**#127 已 closed（12-02）⇒「修 #127」落点消失** | — | 先问 #96 再定 layout/0006 是否仍有独立价值 ——（未排期） | `patches-userland/stevia-059-20261129/layout/`、`reports/d18-upstream-eval-20261130.md` §1.4、`TASKS/dim/D18.md` |
 | **桌面栈基线对齐发行版：P4 补丁分流 / P5 上游动作**（源 T88） | 备料 | 54 行分流台账 2026-12-02；P5 全部顺延 | — | P5 13 件 resend 等「发信冻结」解除；本地 11 件重打成 deb/divert ——（未排期） | `reports/desktop-patch-repartition-20261202.md`、`out/patch-repartition/desktop-stack.tsv`、`TASKS/next/T88.md` |
 
-> **⛔ 2026-11-25 重复性核查：`camss csiphy 2.4.0 v2` 不再作独立系列** —— 上游 `[PATCH v7 06/23] phy: qcom-mipi-csi2: Add SM8750 support`（Wenmeng Liu / From Hangxiang Ma，2026-11-14）把 `qcom,sm8750-csi2-phy` 映射到 **`mipi_csi2_dphy_3nm_kaanapali`（2.3.0 表）**，并已拿 **`Reviewed-by: Bryan O'Donoghue`（2026-11-20）**；Bryan 对我方 2026-11-15 RFC 的原话就是「align your work with the on-list stuff」⇒ 我方 binding 枚作废，只剩**13 条值差 / 净行为 4 条 0x0000 写**可作 1 枚 delta（等 v7 进树后投给 Bryan）。（`reports/dup-check-20261125.md`；`patches/upstream/camss-csiphy-24-v2-20261117/` 降级为 delta 素材）🟢 **M4-1（bindings）已投递并归档（2026-10-27，用户解冻投递）** —— 两线程：① **media 2 枚**（`gt9764` VCM + `s5kjns` 传感器，`[PATCH 0/2]`， ⟪全文见 `TASKS/sessions/2026-11-03-TASKS行694-M4.md`⟫ |csid` 0 条、BUG/WARN 0），但 sashiko #4「多 RDI 累积位」**未被判别**；② 对照上游 **v6**（8/8 取到）与 **v23 Kaanapali**（10-28）： ⟪全文见 `TASKS/sessions/2026-11-03-TASKS行694-M4.md`⟫ | M1 | 各成多轮 review 工程 | `reports/m4-camss-project-20261013.md`、`reports/m3-6-wireless-slice-20261013.md` | ⟪全文见 `TASKS/sessions/2026-11-25-§7M4增量叙事下沉.md`⟫
+> ⟪已下沉（2026-12-15 r104）：2026-11-25 camss csiphy 重复性核查原文 → `TASKS/sessions/2026-12-15-UPSTREAM历史块下沉.md` §A⟫
 
 
 > ⟪已下沉：TASKS/sessions/2026-12-06-§7增量叙事下沉.md⟫
@@ -116,9 +116,7 @@
 |---|---|---|---|---|---|
 | **G-E1** `awinic,aw88461` 智能功放（本板扬声器 PA） | **✅ 已合入（2026-12-08 现查）** | v3 两枚 patchwork **`accepted`**（`15040458`=1/2 binding、`15040459`=2/2 codec，series 1227661）；Mark Brown 已取件进 **`broonie/sound for-7.5`**（`2f1e8c7f7cd3` + `e316e097ee60`） | 7 | **12-09 复查撤销、不再 ping**；后续只在 7.5 合入 mainline 后登记「已到上游」。⟪已下沉 §16⟫ | `reports/aw88461-sashiko-review-20261201.md`、`reports/aw88461-upstream-prep-20261201.md`、`reports/comm-lane-r53-20261208.md` |
 
-> **2026-12-10 第七十二轮**：Marco Giunta 三封评审的 11 组判词完成（两条真 bug 成立、binding 四条成立、可读性整批成立；地址白名单无出处直接删；DAPM-vs-trigger work item 需上机证据）⇒ **10 枚增量补丁 + 3 封回信**备料在 `patches/upstream/aw88461-followup-20261210/`（checkpatch 10/10 0E/0W、`W=1` 编译 0 告警、`dt_binding_check` rc=0、`dt-validate` 4→0、msg-style 提交与回信全 GREEN），**零外发**。发前待：真机播放回归（超时改 20 ms/5 ms）+ DAPM 起机结论 + L0 复核。读数 `reports/aw88461-marco-triage-r72-20261210.md`。
-> **2026-12-11 第七十五轮（DAPM 起机结论已关）**：八项对表 + 本板播放回归 ⇒ **等价、无需增量拆分**：上游 8b9cb258abf6 在 PLL lock 轮询处切；我们整段 start 在 work item、`running` 只由 trigger 置位，lock 轮询同样不早于 trigger。实测存在 `PREPARED`（DAPM 已上电、trigger 未到）窗口，窗口内放大器仍全断电（PWDN 保持）；冷/热路径播放 rc=0、整 boot dmesg 0 条 `start failure/PLL lock failed`。结果已回给 Marco（`2026-12-11T02:53:44Z`，MID `<179695762304.3297925.17879816920864771428@mail.ustc.edu.cn>`）。读数 `reports/aw88461-trigger-r75-20261211.md`。
-> **2026-12-10 发信节奏闸**：Marco 的「两天三系列」反馈已入 `scripts/send/rate.py`（旧名 `scripts/send-rate.py` 已降为 deprecated wrapper）第二段（目标子系统列表 7 天 ≤2 次、同系列族间隔 ≥2 天；广播列表不计；答复不占额度），preflight G8 直接生效，自检 42/0 ⇒ `reports/send-pace-gate-20261210.md`、口径 `.pi/AGENT-OPS.md` §7。本集 12-10 判定 rc=1（`kernel.org` 当日已有 1 次）⇒ 顺延到下一个 UTC 日。
+> ⟪已下沉（2026-12-15 r104）：2026-12-10/12-11 aw88461 第七十二/七十五轮 + 发信节奏闸原文 → `TASKS/sessions/2026-12-15-UPSTREAM历史块下沉.md` §B⟫
 
 | **G-E2** `awinic,aw86937` 触觉（双马达） | 等回复 | 7 枚 2026-11-24 已投（门禁 2026-11-29 复跑绿）；v5 2026-12-08T00:39Z 已投（7/7 250） | 14 | v4 ping **CANCELLED**（台账 `B12`）⇒ 改走 **v5 测试者回信 = 台账 `B15`**（按 CALENDAR 尾注排 **2026-12-20**）—— 到期 2026-12-20；另 v5 的 8 条 sashiko 结论已判读登记（6 true-open = v6 必改，2 design-note），清单见 r72 triage 报告。⟪已下沉 §17⟫ | `patches/upstream/aw86927-v4-prep-20261124/`、`reports/aw86927-v5-bot-triage-r72-20261210.md` |
 | **G-E3** GTK3 `text-input-v3` v2 客户端不发 `show_input_panel()`（G1-38 OSK 自动弹出首激活断点的归属结论，2026-12-08 判定） | 缺口 | 判定 2026-12-08 | — | 先查上游 GTK GitLab 是否已有 issue/已修（未查，不投）；备选 = phoc 兼容分支（本地 B，不替代立项） | `reports/g138-breakpoint-attribution-20261208.md`、`reports/g1-38-osk-autoshow-relay-20261206.md` |
@@ -166,24 +164,12 @@ versions the same day」。⇒ 频率不再靠自律，写成**默认硬门**（
 - 现态：WCN7861 **v3 冻结不发**（解冻三条件在其 README）；同日第二版在 12-05 已被三处同时拦住（实测 rc=1）。
 
 **★2026-12-06 用户裁决（ping 口径）**：**静默 >7 天、最后发言是我方**的线程**允许 ping 一次**；发 ping 前必须先过三道核对（由子代理做、父代理复核）：① **投递地址正确**（用完整树 `get_maintainer.pl` 对当前投出件现算，与当初 To/Cc 比对，回复型必须沿用原线程并补全列表）；② **列表已订阅**（`scripts/mail-sub-check.py`，未 confirmed 的 nonmember hold 会静默扣审）；③ **机器人反馈已读**（sashiko / lkp / patchwork 通知里若有真问题 ⇒ 先改或先答，不许用 ping 掩盖）。已被 applied / 被他人做掉 / 撤回件 / 未投备料 / 已被新版本取代 ⇒ 一律 **NO-PING**。频率硬门不变：同一 UTC 日只发一封（键 = 人域/列表/家族）。候选审计与建议发送日 = `reports/ping-candidates-r37-20261206.md`。
-**已排期（2026-12-06 落）**：12-08 aw86927 v4 ping（补 Cc `griffin.kroah@fairphone.com`）、12-10 m6-dsi-phy v3 ping（To 改 Dmitry 现址 `lumag@kernel.org`）、12-13 coresight v2 ping（**条件件**：`coresight@lists.linaro.org` 订阅仍 pending ⇒ 届时未 confirmed 就不 Cc 该列表）—— ⚠**已作废**：该系列已合入 `char-misc-next`(+`char-misc-testing`)（committer 2026-12-11 17:37:56 +0000，`27ac8d26ec3d` ctcu / `c6ce787f576b` tpda；Greg 四封 applied 通知 2026-12-12）⇒ **ping 撤销（NO-PING）**，证据 = `reports/gregkh-coresight-applied-r87-20261212.md`。10 条 NO-PING 的逐条理由（已合入 3 / 被自家新版取代 3 / 已自撤回 1 / 已在排期 3 / 非内核渠道 1）见该报告 §判定计数。
-**★2026-12-07 04:1xZ 日历快照**：`out/mail-20261209/CALENDAR.tsv` 第 1 行 = **WCN7861 BT v4 @ 12-07**，其前置 **H1 未放行** ⇒ 当日名额尚未消耗（不是撞键，是差一句批准）；~~本日零外发、12-07 名额未消耗~~ **作废（同日 `2026-12-07T05:22:22Z` H1 已放行并投出：MID `<20261207052222.211349-1-xiaqinghuan@mail.ustc.edu.cn>`、patchwork `15060414` `new` ⇒ 12-07 名额已消耗，见下一条）**。第 2 行起 8 封 ping（12-08→12-15）同因缺放行 ⇒ 已合并成 **`TASKS/HUMAN.md` H16 一次性常设放行单**（8 份稿 + 每封三条硬门 + 条件件两处）。本日可做的部分已做完并留证：12-08 `aw86927` ping 的频率预读 `send-rate.py --check --date 2026-12-08` ⇒ **rc=0（7 键全 clear）**；`bash out/mail-20261209/gate.sh` ⇒ **rc=0（D1–D8 全绿，D4 只报 info）**，其中 D1–D8 的修复与自证见 `reports/d10-monitor-r46-20261207.md` §6。 **★条件件已解一件**：`linux-fsdevel@vger.kernel.org` 已于 `04:20Z` 收到 Welcome（TSV 转 confirmed）⇒ 12-15 的 pstore ping 不再被订阅阻塞；剩 `coresight@lists.linaro.org` 仍 unknown（只有人能解 = 登录 Postorius 点 Subscribe，`TASKS/HUMAN.md` **H17**）⇒ 12-13 那封按原口径**不 Cc 该列表**即可发。
-**★2026-12-07 05:2xZ 更新（H1 已放行并投出）**：WCN7861 BT v4 单补丁 `2026-12-07T05:22:22Z` **已发**（`Result: 250`，MID `<20261207052222.211349-1-xiaqinghuan@mail.ustc.edu.cn>`，lore `t.mbox.gz` **200**/3 597 B，patchwork **`15060414` `new`**（`2026-12-07T05:22:22`））⇒ **12-07 名额已消耗**（九键用满，见 `versions/send-log.tsv`）。全账 = `patches/upstream/wcn7861-bt-v4-20261206/SENT.md`、`out/mail-20261207/SENT.md`；H1 已结。配套口径：**不另发答 Krzysztof 的回信**（v4 的 commit message 即答案，且同日四键已满 ⇒ 再发即「same day multi-version」形态）。**12-13 coresight ping 改 Cc 列表**（⚠**已作废**：系列已合入 char-misc-next/testing，`27ac8d26ec3d`/`c6ce787f576b`，2026-12-11 17:37:56 +0000 ⇒ ping 撤销，见上条）：所有者答复「不需要 official acceptance」⇒ 台账该行 `not-needed`，稿子恢复 Cc、删掉「订阅 pending」那句（`out/mail-20261209/ping-07-coresight.txt`）。12-08 起仍按 H16 的 8 封 ping 日历走。
+> ⟪已下沉（2026-12-15 r104）：2026-12-06 ping 排期 / 12-07 日历快照原文 → `TASKS/sessions/2026-12-15-UPSTREAM历史块下沉.md` §C（当前日历 = `out/mail-20261209/CALENDAR.tsv`）⟫
 
-**★2026-12-09 17:4x CST 更新（H19 已裁 A + 披露落地 + 回信定 12-10）**：
-① **H19 = A（现案）**，用户 2026-12-09 会话内裁定：v5 保持 fallback pair（`compatible = "qcom,wcn7861-bt", "qcom,wcn7850-bt"` + `firmware-name` 必填且 `minItems: 2`），
-不改独立 compatible。依据 = 上游 `hci_qca.c` **无** WCN7861 专属代码（下游那些 `case QCA_WCN7861:` / `qca_wcn7861_uses_current_baudrate()` 来自本仓补丁 0004 等），
-故 sashiko 引的「software cannot use such to match」不成立；量化 = 纯上游 schema 诊断 44→43（`reports/t82-d07-dt-fallback-20261208.md`）。
-独立 compatible 留作「7861 特化将来上游化时」的纯增量路径（改回点 `patches/upstream/wcn7861-bt-v5-20261208/README.md`）。
-② **AI 披露**（同日同批裁定）已写进 v5 补丁 `---` 撕线之下 4 行（**不动 commit message**）：补丁 sha256 `cd8f43f1…890d` → `389cb8f9…1080`，
-`BASELINE.tsv:7` 已同步；复跑 `msg-style` GREEN / `mailinfo` rc=0 / `dt_binding_check` GATE PASS（`/tmp/pf-v4`@`t86-7.4-rc5`）。
-③ **回 Krzysztof 的信定 12-10 发**（他 2026-12-09T08:04:03Z 对 v4 的「Same comments」；我方 12-05 两封只答了频率、技术线程零回复）：
-投出件 `out/mail-20261210/reply-krzysztof/reply.txt`（8 行正文 + AI 披露；`In-Reply-To` = 他那封），审批 **approved**（by user，指纹 `234879aa…d155`），
-频门 12-10 八键 clear（rc=0），RUNBOOK = `out/mail-20261210/RUNBOOK.md`。**仓内旧口径「不另发答 Krzysztof 的回信」自本条起作废**（其前提「v4 的 message 即答案」已被 12-09 那封否证）。
-全账 = `reports/wcn7861-krzysztof-thread-r70-20261209.md`。
+> ⟪已下沉（2026-12-15 r104）：2026-12-09 WCN7861 v5 H19 更新原文 → `TASKS/sessions/2026-12-15-UPSTREAM历史块下沉.md` §D⟫
 
 **★状态（2026-12-05 用户口头裁决）**：本节的「暂不发邮件」**自 2026-12-06 早上起解除**（恢复正常频率发信）；
 但上面的频率硬门（G8 / rate_gate / 门 2）**继续生效**，且 `send-approval.sh --request` 这道用户核对闸不变。
 单件是否可发仍按 §7 各行的「可发性」判，不由本条放行。
 
-**★2026-12-06 第三十一轮 lane B：m8-mdss v6 预检复跑（零外发、未开 SMTP）** —— 裸跑唯一红门 = G5（0003 的 `段落 4 > 3`），带 2026-12-02 同一 `--allow-verbose` 豁免后 `PREFLIGHT_OK`；基线解析到 v7.3.6 而 BASELINE.tsv 写 v7.3-rc7，**四个 pre-image blob 在两 tag 上逐字相同**（G1/G2 rc=0 不受影响）。读数、receipt 路径与复跑命令见 `reports/send-preflight-m8-r31-20261206.md`。
+⟪已下沉（2026-12-15 r104）：2026-12-06 第三十一轮 lane B m8-mdss v6 预检复跑原文 → `TASKS/sessions/2026-12-15-UPSTREAM历史块下沉.md` §E⟫
