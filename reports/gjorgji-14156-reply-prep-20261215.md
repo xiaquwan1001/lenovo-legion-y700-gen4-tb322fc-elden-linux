@@ -7,7 +7,7 @@
 - 处理：需回一封极短更正（纠正公开错误论断 + 不再展开）；按 §7 回信非补丁审批闸，只受回复日额（3 封/日）与文风门约束。草稿 `out/mail-r112-gjorgji-20261215/reply-gjorgji-14156.txt`（To/Cc = 来信原样 8 人；自有 5 行、纯 ASCII、AI 披露保留在末尾样板）。
 - 门（2026-12-15T12:0xZ 跑）：`msg-style-check.py --reply` **GREEN**（自有 5 行 / 引用 3 行）；`mail-style-audit.py --thread incoming-14156.eml` **GREEN**（强锚点 4 / 附和 0 / 感谢 0 / 过程表态 0）；`send/rate.py --check --date 2026-12-16 … --series reply-gjorgji-14156` **rc=0**。
 - 2026-12-15 当日 `send/rate.py` 拒发（reply 日额已 3/3：04:26 reply-vijay / 05:51 reply-krzk / 09:49 reply-gjorgji）。
-- **2026-12-15 晚用户裁定：Gjorgji 邮件已交 peer 处理，下一轮不带它**（B30 结项移交；草稿留在 `out/mail-r112-gjorgji-20261215/` 备查）。
+- **2026-12-15 晚用户裁定：Gjorgji 邮件已交 peer 处理并标记为已经回复，不再排期/不再带它**（B30 结项 done；仓内草稿 `out/mail-r112-gjorgji-20261215/` 仅备查，不得实发）。
 
 ## §1 r112 排期（12-16 起 4 件争 4 个可用日 12-16/17/18/23）
 

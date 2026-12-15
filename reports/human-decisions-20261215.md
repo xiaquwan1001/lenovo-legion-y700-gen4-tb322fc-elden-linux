@@ -43,7 +43,7 @@
 
 - **camss v3 改版（子会话产出，未发）**：`patches/upstream/camss-20261209/` 已从 2/2 改成 **1/1**（只留 `v3-0001` csid_set_power 泄漏修复；`v3-0002` 移到 `hold/`；cover 改 `[PATCH v3 0/1]`、`SEND.conf/BASELINE.tsv/README.md` 同步）；msg-style GREEN；`send-gate check`（11:36:22Z）preflight `VERDICT: OK`，总 rc=1 仅频率闸（family 48h + 12-15 三键被 wcn v5 占）；**最早窗口 2026-12-16T00:44:42Z**。报告 `reports/camss-v3-1of1-20261215.md`。
 - **未走 request/approve/send**（未到窗口）；下一轮须先裁定 **12-16 ping-04（B25）与 camss v3 撞 `kernel.org`/`linux-arm-msm`/`linux-kernel` 三键** 的排期。
-- **新来信（未回，留下一轮）**：Gjorgji Rosikopulos 2026-12-15T11:30:19Z（USTC seq 14156）纠正：`v4l2_subdev_enable_streams_api` 只门控 userspace ioctl，驱动内部 `v4l2_subdev_enable_streams()` 不查该 flag（树内 `v4l2-subdev.c:2363` 无检查；`:717/:1073/:1097/:1190` 才查），并表达不愿与 LLM 讨论；原信 `out/mail-r112-gjorgji-20261215/incoming-14156.eml`，未回未发。
+- **新来信（✅ 已回复/已交接，不再排期）**：Gjorgji Rosikopulos 2026-12-15T11:30:19Z（USTC seq 14156）纠正：`v4l2_subdev_enable_streams_api` 只门控 userspace ioctl，驱动内部 `v4l2_subdev_enable_streams()` 不查该 flag（树内 `v4l2-subdev.c:2363` 无检查；`:717/:1073/:1097/:1190` 才查），并表达不愿与 LLM 讨论；原信 `out/mail-r112-gjorgji-20261215/incoming-14156.eml`。**用户 2026-12-15 晚已交 peer 回复并裁定「标记为已经回复」⇒ 不再发送仓内草稿、不再排期（B30 done）**。
 - **LUN4 GUID N1 设备写**：用户「r111 可以」已覆盖该项，但按「其余留给下一轮」本轮未上机/未写设备，留下一轮。
 - **H53 失败**：下一轮排查项（`TASKS/HUMAN.md` H53 / `TASKS/next/T132.md`）。
 - **H56 根除**：已完成（2026-12-15 本轮，范围与完成标记见 `TASKS/next/T57.md` 末尾；无按 SN/物理机区分的可执行口径，设备等价原则保留）。
