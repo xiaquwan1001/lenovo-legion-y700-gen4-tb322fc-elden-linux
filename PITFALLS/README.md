@@ -745,3 +745,4 @@
 | 712 | **#932** 宿主 uinput 虚拟触屏**到不了** droidloom 的 Android（宿主 UI 照旧有反应 ⇒ 自动机会假绿） | [932](sessions/932-宿主uinput虚拟触屏到不了droidloom的Android-宿主UI照旧有反应是假绿.md) |
 | 713 | **#933** atouch（uinput 虚拟触屏）在 droidloom cell 内**不可用**：cell 既无 `/dev/uinput` 也无 `/dev/input` | [933](sessions/933-atouch在droidloom-cell内不可用-无uinput无input节点-mknod-EPERM.md) |
 | 714 | **#934** `files/` 与 `extra/` 同 dst 各存一份：单源靠人记 ⇒ 改一处另一处不动（静默漂移） | [934](sessions/934-files与extra同dst两存导致静默漂移-单源断言与去重方向.md) |
+| 715 | **#935** ABL 自动落盘裁剪按**全路径**排序：`-t-` 被目录名 `elden-abl` 切开 ⇒ 常量键、留下最旧 20 份、每次新写的都被删 | [935](sessions/935-ABL-dump裁剪按全路径排序-t-被目录名连字符切开-留下最旧删掉新件.md) |

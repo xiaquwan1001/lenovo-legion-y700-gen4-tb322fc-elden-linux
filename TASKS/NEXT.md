@@ -19,6 +19,13 @@
 > 新坑 **`PITFALLS #926`**（取证顺序：ABL logfs → powerlog 二值 → `btime`；APSS 零痕迹 ≠ 无原因；宿主 relay 整夜 0 行是盲区）；
 > 需人项 **`H55`** = PON 判据的长按样本（等导出件上机后，现在不用做）。原始件 = `out/reboot-inv-20261214/`（160 KB，已登记）。
 
+> **📚 2026-12-15 08:4x CST（用户交办「查一下昨晚 y700 硬复位重启」；一页 = `reports/reboot-investigation-20261215.md`）**：
+> **结论**：昨晚**一次未计划硬复位** = **2026-12-15 00:10:49 CST**（boot `a4874506…` 自 18:37:22 存活 5 h 33 m / 20 007 s；新 boot `0eebe23a…` 00:11:09 起）。
+> 硬复位 = 无 `CLEAN-STOP` + journald unclean；ABL（复位后直读 logfs）= `PSHOLD` + `Hard Reset` + `VBAT 4373mV` + `cold boot`（与计划重启同形，不具区分力）；
+> **内核 panic 可排除（观测口径内）** = pstore/blk console 285 116 B 末尾停在 uptime 19985 s 的 healthd（无 panic/Oops）+ kdump 已装载而 `/var/crash` 无新 dump；PON 全 0（无区分力）；电池 95%/4391 mV/29.1 ℃ 充电中。⇒ 与 12-13 E1–E3 同族（硬复位、APSS 零痕迹）。
+> **同日修观测器自伤**：`abl-dump` 裁剪 `sort -t-` 被路径连字符切开 ⇒ 常量键删新留旧（13:24 后 ABL 自动件全丢）⇒ 改 basename `sort -rn` 并上机（`PITFALLS #935`）；原件 `out/reboot-inv-20261215/`（14 MB，已登记）。
+> **WCN7861 BT v5 已发**：2026-12-15T00:43:21Z，`Result: 250`，MID `<20261215004321.1557673-1-xiaqinghuan@mail.ustc.edu.cn>`，lore 已归档；账 = `patches/upstream/wcn7861-bt-v5-20261208/SENT.md`。
+
 > **📚 2026-12-13 22:0x–12-14 06:1x CST r96（五 lane：droidloom / pms#26 / 内核 / ATL / Limbus 情报；一页 = `reports/round-96-summary-20261213.md`）**：
 > ① **droidloom 设备在役 64 → `v0.1.0-66`**（八判据 8/8、`release=66`、`systemctl --failed=0`、相机 1、10 件可执行全非空、宿主件 sha 逐字节相等、无复位、未回滚）—— = `reports/droidloom-66-land-r96-20261213.md`；local 0002/0003 已重打为 `patches/local/droidloom-66/`。
 > ② **pms #26** guido 四条评审全部落地（面板泛化 / reset 改整表 / 行尾 `>` / `MsApplicationSettingsSection` 结构位）并回帖（note `2965025`），构建 PASS、单测 13 条；**未开 MR** = `reports/pms-26-review-r96-20261213.md`、`TASKS/next/T133.md` §12；分栏键盘三条裁决的翻案代价表 = `reports/stevia-split-kbd-decisions-r96-20261213.md`（新开口 D5/D6）。

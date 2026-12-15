@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1549
+- 报告总数：1550
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -130,6 +130,7 @@
 | `power` | 3 | `power-key-wake-triage-20261202.md` |
 | `r35` | 3 | `r35-reset-audit-laneA-timeline-20261206.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
+| `reboot` | 3 | `reboot-investigation-20261215.md` |
 | `stale` | 3 | `stale-alpine-audit-docs-20261119.md` |
 | `t127` | 3 | `t127-e3-r93-20261213.md` |
 | `t36` | 3 | `t36-e2e-20261202-b.md` |
@@ -179,7 +180,6 @@
 | `pms` | 2 | `pms-26-review-r96-20261213.md` |
 | `project` | 2 | `project-track-r80-20261211.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
-| `reboot` | 2 | `reboot-investigation-20261214.md` |
 | `review` | 2 | `review-r91-20261213.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
 | `shutdown` | 2 | `shutdown-console-spam-20261125.md` |
@@ -1960,6 +1960,12 @@
 - `rayburst-redirect-ab-20261127.md` — rayburst / aria2-next「GitHub release 302→Azure SAS 空等 0 字节」三档 A/B（D20，2026-11-27）
 - `rayburst-redirect-hang-20261126.md` — rayburst 下载 GitHub release hang 取证（2026-11-26，只读取证）
 
+## `reboot`（3）
+
+- `reboot-investigation-20261215.md` — 整机重启调查 — 2026-12-14 夜 → 2026-12-15 08:4x CST
+- `reboot-investigation-20261214.md` — 平板整机重启调查 — 2026-12-13 20:00 → 2026-12-14 01:00 CST
+- `reboot-bootloader-by-kernel-20261125.md` — vk189/vk192 能不能 `reboot bootloader`：**与内核版本无关**，卡在「systemd → `reboot(2)`」这半段
+
 ## `stale`（3）
 
 - `stale-alpine-audit-docs-20261119.md` — 文档层「过时 Alpine 件」审计（只读，2026-11-19）
@@ -2213,11 +2219,6 @@
 
 - `qemu-full-chain-20261113.md` — B16：QEMU 复刻 GRUB → vk188 → 串口 dmesg 全链（2026-11-13，主机侧）
 - `qemu-usage-survey-20261112.md` — QEMU 可用于哪些排错面 —— 技术评估（2026-11-12）
-
-## `reboot`（2）
-
-- `reboot-investigation-20261214.md` — 平板整机重启调查 — 2026-12-13 20:00 → 2026-12-14 01:00 CST
-- `reboot-bootloader-by-kernel-20261125.md` — vk189/vk192 能不能 `reboot bootloader`：**与内核版本无关**，卡在「systemd → `reboot(2)`」这半段
 
 ## `review`（2）
 

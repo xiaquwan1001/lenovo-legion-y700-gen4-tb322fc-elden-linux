@@ -95,9 +95,12 @@ mv -f "$TMP" "$DST" || exit 1
 } > "$META" 2>/dev/null || true
 
 # 裁剪：按 btime（文件名首段）倒序保留最近 KEEP 份
+# 注意：必须只把**文件名**喂给 sort —— 2026-12-15 实测 `-t-` 会被绝对路径里的 `elden-abl` 的 `-` 切开，
+# 第一键恒等于 `/var/log/elden`，排序退化成常量键 ⇒ 留下最旧的 20 份、把每次新写的那份删掉
+# （PITFALLS #935）。
 if [ "${KEEP:-0}" -gt 0 ] 2>/dev/null; then
-	ls -1 "$OUTDIR"/*.img 2>/dev/null | sort -t- -k1,1nr | tail -n +$((KEEP + 1)) | while read -r old; do
-		rm -f "$old" "${old%.img}.meta"
+	( cd "$OUTDIR" && ls -1 *.img 2>/dev/null ) | sort -rn | tail -n +$((KEEP + 1)) | while read -r old; do
+		rm -f "$OUTDIR/$old" "$OUTDIR/${old%.img}.meta"
 	done
 fi
 
