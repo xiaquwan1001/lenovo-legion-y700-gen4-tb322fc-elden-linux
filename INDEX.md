@@ -15,7 +15,11 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-16 22:1x CST（**r119 目视反馈修复**；上一条 = 2026-12-16 20:3x CST r117 上机实验））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-17 06:3x CST（**r120 T138 PMS gcc-panels**；上一条 = 2026-12-16 22:1x CST r119 目视反馈修复））
+> **★ 2026-12-17 06:3x CST（r120：T138 PMS 补完 `gcc-panels=true` 并上机验证 Wi-Fi Settings 入口）**：
+> ① **G1–G4 全 PASS**：chroot `-Dgcc-panels=true` 构建 `RESULT: PASS`（1144 目标），新件 4,262,904 B sha `861ec12a…`（含 CcWifi/CcNetwork/CcWwan/CcBluetooth/CcSound/CcOnlineAccounts + MsApplicationsPanel，NEEDED 含 libnm/libnma-gtk4/libmm-glib/libgoa 等）；设备 divert+hold 在役。
+> ② **真机验证**：下拉 → Wi-Fi 磁贴箭头 → 展开页上滑 → `Wi-Fi Settings` → PMS 内嵌 Wi-Fi 面板（Wi-Fi 开关/Saved Networks/隐藏网络/热点/Airplane Mode/可见网络列表）；侧栏 Connectivity 六面板齐、Applications/子页不回归；收尾回桌面无 pms 残留。
+> ③ **回滚**：旧 r96 件 `out/pms-26/phosh-mobile-settings`（`0f42e3ad…`）或 Debian 原件 `.dpkg-dist`（`765a0acf…`）；上游 issue 只出草稿（`reports/t138-upstream-issue-draft-20261217.md`，未外发，三落点待裁）；账 = `reports/t138-pms-gcc-panels-20261217.md`、`out/t138-pms/`。
 > **★ 2026-12-16 22:1x CST（r119：用户目视 — A 分栏通过；B 旋转过渡底部 1/3 全黑 → 定因修复）**：
 > ① **A（分栏 D5/D6）用户目视验收通过**（「a 的效果正确」）；在役 stevia 仍 D5 `8b13616a…19ab`。
 > ② **T136 底部 1/3 黑带根因**：r117 snapshot damage 用 `wlr_output_transformed_resolution()`（== 输出 buffer 契约要用原生坐标；transform 90/270 交换宽高后只盖顶部 1904 行，底部 1136 行 = 37.37% 黑带，`PITFALLS #943`）；修法 = damage 改 `(0,0,w,h)` 原生 buffer 尺寸；修前 90→normal 底部 1/3 黑 100.0% → 修后 12 次旋转/9 张过渡帧均 0.0%；稳定性 `hc=0 rec=0 gres=0 failed=0`；新件 **r119 `cc4052b7…`** 在役（回滚件 `/root/phoc-r117-v2` / freeze `8e8b7219…`）；账 = `reports/t136-rot-anim-bottom-black-r119-20261216.md`、`reports/review-r119-20261216.md`。

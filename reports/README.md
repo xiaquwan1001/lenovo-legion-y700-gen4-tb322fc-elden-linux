@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1619
+- 报告总数：1622
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -104,6 +104,7 @@
 | `stale` | 4 | `stale-cmd-r104-20261215.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
 | `t101` | 4 | `t101-debug-img-20261204.md` |
+| `t136` | 4 | `t136-rot-anim-bottom-black-r119-20261216.md` |
 | `todo` | 4 | `todo-sweep-20261212.md` |
 | `tree` | 4 | `tree-lease-migration-20261209.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
@@ -135,7 +136,6 @@
 | `r35` | 3 | `r35-reset-audit-laneA-timeline-20261206.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
 | `t127` | 3 | `t127-e3-r93-20261213.md` |
-| `t136` | 3 | `t136-rot-anim-bottom-black-r119-20261216.md` |
 | `t36` | 3 | `t36-e2e-20261202-b.md` |
 | `t55` | 3 | `t55-backspace-regression-20261203.md` |
 | `t57` | 3 | `t57-mounts-next-experiment-20261130.md` |
@@ -193,6 +193,7 @@
 | `t106` | 2 | `t106-mobian-ci-20261204.md` |
 | `t120` | 2 | `t120-deploy-r76-20261211.md` |
 | `t134` | 2 | `t134-fstrim-20261216.md` |
+| `t138` | 2 | `t138-pms-gcc-panels-20261217.md` |
 | `t14` | 2 | `t14-s3s4s6-offline-verify-20261114.md` |
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
@@ -1862,6 +1863,13 @@
 - `t101-dsc-device-20261203.md` — T101 DSC all-slices backport 上机：竖带消失（人眼 PASS）
 - `t101-payload-kconfig-gate-20261203.md` — T101：payload 拷进树的 `.c` 有没有人编译它 —— 检测器口径与 §44 门接线（2026-12-03）
 
+## `t136`（4）
+
+- `t136-rot-anim-bottom-black-r119-20261216.md` — T136 · 旋转过渡「底部三分之一全黑」定因 + 修复（r119 lane A，2026-12-16）
+- `t136-rot-anim-device-r117-20261216.md` — T136 · 旋转过渡动画件（render_pass 快照）构建 + 设备窗验收（r117 lane B，2026-12-16）
+- `t136-rot-anim-r116-20261216.md` — T136 · 旋转过渡动画 WIP GPU lockup 根因 + 纯 wlroots render_pass 快照草案（r116，2026-12-16）
+- `t136-upstream-draft-20261216.md` — T136 上游化草案（phoc 旋转过渡动画）— 查重、意图 issue、MR patch 规划
+
 ## `todo`（4）
 
 - `todo-sweep-20261212.md` — 全项目待办清扫 → 下一批可派工候选（2026-12-12）
@@ -2050,12 +2058,6 @@
 - `t127-e3-r93-20261213.md` — r93 L0 — 机判化两件：ydotoold A/B（E3）+ 录屏/区域选框机驱（T132 C5/C6）
 - `t127-d1-tools-r78-20261211.md` — T127 D1 出件：`ds-probe` + `uhid-kbd`（r78 lane A，L0 复核后补写）
 - `t127-e5-calibration-r78-20261211.md` — T127 D2 E5 触摸落点三点标定 + D4 指针源（r78 lane B，2026-12-11）
-
-## `t136`（3）
-
-- `t136-rot-anim-bottom-black-r119-20261216.md` — T136 · 旋转过渡「底部三分之一全黑」定因 + 修复（r119 lane A，2026-12-16）
-- `t136-rot-anim-device-r117-20261216.md` — T136 · 旋转过渡动画件（render_pass 快照）构建 + 设备窗验收（r117 lane B，2026-12-16）
-- `t136-rot-anim-r116-20261216.md` — T136 · 旋转过渡动画 WIP GPU lockup 根因 + 纯 wlroots render_pass 快照草案（r116，2026-12-16）
 
 ## `t36`（3）
 
@@ -2348,6 +2350,11 @@
 
 - `t134-fstrim-20261216.md` — T134 ⑤ 补充单变量：`fstrim` 路径 → 硬复位判否（2026-12-16）
 - `t134-reset-repro-20261214.md` — T134 ⑤ 单变量复位复现：`cell` 启停 ×10 + 静置 2 h 对照（2026-12-14）
+
+## `t138`（2）
+
+- `t138-pms-gcc-panels-20261217.md` — T138 — PMS 0.59 补完 `gcc-panels` 并上机验证（2026-12-17）
+- `t138-upstream-issue-draft-20261217.md` — T138 上游 issue/MR 草稿（**未外发**，待用户裁定落点与措辞）
 
 ## `t14`（2）
 
