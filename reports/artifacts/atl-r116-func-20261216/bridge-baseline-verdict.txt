@@ -1,0 +1,11 @@
+arm=bridge-baseline
+verdict=FAIL
+reason=bridge-unavailable
+detail=typeof="undefined" echo=<empty> add=<empty> on unpatched prefix
+contract=ok
+apk=atl-bridge-probe.apk
+apk_sha256=8bb61c43e44699fd7c23787a58750d5d4eff0ab5ffb9dac5207e090ada898741
+env_spec=WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1
+atl_prefix=/home/xuqianhui/y700-elden/out/atl-webview-js-r110-20261215/prefix
+sandbox_rc=0
+atl_log=/home/xuqianhui/y700-elden/out/atl-webview-bridge-r116-20261216/run-bridge-baseline/atl-bridge-probe/raw/atl.log

@@ -15,7 +15,13 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-16 15:5x CST（**文档整理轮**；上一条 = 2026-12-16 13:3x CST r115 T137 上机））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-16 19:0x CST（**r116 五 lane**；上一条 = 2026-12-16 15:5x CST 文档整理轮））
+> **★ 2026-12-16 19:0x CST（r116 五 lane：ATL 功能面 / Limbus 只读三件 / 分栏键盘 D5+D6 / T136 调研 / ATL 上游 02 包实投；零邮件外发 by 本会话）**：
+> ① **ATL 功能面**：WebView JavaScript 桥落地（`addJavascriptInterface`/`removeJavascriptInterface`/`JavascriptInterface`；`scripts/atl-webview-bridge.sh` 三臂 `bridge-baseline` FAIL ↔ `bridge-fixed` PASS/js-bridge-ok ↔ `bridge-blank` FAIL，自检 37/37）= `reports/atl-func-r116-20261216.md`。
+> ② **ATL 上游**：实投 **MR !376**（`FragmentTransaction: defer onActivityCreated to Activity.onPostCreate`，opened/mergeable/pipeline `3206763392` success，`2db81583` 基线）= `reports/atl-upstream-send-r116-20261216.md`。
+> ③ **Limbus 零改动只读三件**（U1 `.sealing_reports` 466 件 / U2 `pm` 139 / U4 modules 52 + kallsyms 320577 全零地址；零 launch 零写；判词不变）= `reports/limbus-u124-r116-20261216.md`；附注 18:07 CST 一次干净重启（`systemd-reboot.service`，非 lane）。
+> ④ **分栏键盘 D5/D6**：D5 主机侧 PASS（hint 属性 + q 行对象化，A9 门 15 NEG 全红）；D6 根因 = `device-ctl touch_native()` 只认 Transform 270（设备实读 90）→ 0004 补丁补全四支，真机标定未证实 = `reports/stevia-split-kbd-d5d6-r116-20261216.md`。
+> ⑤ **T136 旋转动画调研**：WIP 动画档 lockup 根因判词（原生 GL 离屏快照路径）+ 纯 wlroots render_pass 快照草案补丁（+293 行，未构建未上机）= `reports/t136-rot-anim-r116-20261216.md`。独立复核 = `reports/review-r116-20261216.md`（OK，5/5 PASS，无越界）。
 > **★ 2026-12-16 15:5x CST（文档整理轮：零新工作 / 零外发 / 零设备写）**：
 > ① **T137**：vk212 已上机闭环（见下条 r115）；12-16 14:14 跨夜前基线干净；跨夜复核排 12-17 09:00 CST（`pi-auto-t137-crossnight.timer`）。
 > ② **dwc3 v18（peer 会话进行中，未投）**：Thinh 12-15 评审 5 点 → 本地 v18 WIP（独立 `usb-hs-mux` driver + 独立 DT node + rebase `usb-testing`，基座 `ed33571be2468`）= `reports/dwc3-v18-rework-20261216.md`；Tier-2 上机出现黑屏事故，强制重启后设备在 fastboot（生产槽未写，见 `reports/dwc3-v18-hwtest-incident-20261216.md`）；回 Thinh 草稿待用户批准。

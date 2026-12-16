@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1604
+- 报告总数：1612
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -13,10 +13,10 @@
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `droidloom` | 79 | `droidloom-func-r106-20261215.md` |
 | `upstream` | 59 | `upstream-r91-20261213.md` |
-| `atl` | 41 | `atl-func-r104-20261215.md` |
+| `atl` | 43 | `atl-func-r116-20261216.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
-| `limbus` | 30 | `limbus-cant-run-20261215.md` |
+| `limbus` | 31 | `limbus-u124-r116-20261216.md` |
 | `phosh` | 28 | `phosh-elden8-r77-20261211.md` |
 | `mobian` | 26 | `mobian-7.3-quilt-pack-r73-20261210.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
@@ -25,9 +25,9 @@
 | `android` | 22 | `android-a-slot-r110-20261215.md` |
 | `device` | 22 | `device-r86-20261212.md` |
 | `phoc` | 21 | `phoc-rotation-transition-r113-20261215.md` |
+| `stevia` | 21 | `stevia-mr350-guido-timeline-20261216.md` |
 | `doc` | 20 | `doc-slim-r104-20261215.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
-| `stevia` | 20 | `stevia-mr350-guido-timeline-20261216.md` |
 | `bot` | 16 | `bot-review-triage-r85-20261212.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `round` | 15 | `round-91-summary-20261213.md` |
@@ -38,9 +38,9 @@
 | `osk` | 13 | `osk-code-logic-r73-20261210.md` |
 | `sensors` | 13 | `sensors-path-r93-20261213.md` |
 | `camss` | 12 | `camss-gjorgji-20261215.md` |
+| `review` | 12 | `review-r116-20261216.md` |
 | `comm` | 11 | `comm-lane-r67-20261209.md` |
 | `kernel` | 11 | `kernel-delta-r96-20261213.md` |
-| `review` | 11 | `review-r104-20261215.md` |
 | `send` | 11 | `send-gate-audit-20261212.md` |
 | `camera` | 10 | `camera-frame-r76-20261211.md` |
 | `dwc3` | 10 | `dwc3-v18-hwtest-incident-20261216.md` |
@@ -62,6 +62,7 @@
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
 | `aw86927` | 6 | `aw86927-v5-bot-triage-r72-20261210.md` |
+| `m8` | 6 | `m8-krzysztof-r114-20261216.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
@@ -69,7 +70,6 @@
 | `git` | 5 | `git-slim-exec-20261113.md` |
 | `gpu` | 5 | `gpu-chipid-align-20261129.md` |
 | `iris` | 5 | `iris-framemd5-s274-20261211.md` |
-| `m8` | 5 | `m8-krzysztof-r108-20261215.md` |
 | `reorg` | 5 | `reorg-comm-monitor-20261208.md` |
 | `sensor` | 5 | `sensor-autorotate-r71-20261209.md` |
 | `session` | 5 | `session-abort-forensics-r72-20261210.md` |
@@ -338,6 +338,7 @@
 | `pon` | 1 | `pon-reason-export-20261214.md` |
 | `preflight` | 1 | `preflight-tree-ref-accept-20261204.md` |
 | `preserve` | 1 | `preserve-abi-upstream-research-20261204.md` |
+| `promise` | 1 | `promise-checkpoint-20261216.md` |
 | `py` | 1 | `py-static-scan-20261120.md` |
 | `q6apm` | 1 | `q6apm-send-prep-r81-20261211.md` |
 | `qca` | 1 | `qca-fw-download-suspend-20261021.md` |
@@ -372,6 +373,7 @@
 | `t130` | 1 | `t130-rust-binder-r4-20261212.md` |
 | `t132` | 1 | `t132-device-land-r92-20261213.md` |
 | `t133` | 1 | `t133-pms-adaptive-apps-20261213.md` |
+| `t136` | 1 | `t136-rot-anim-r116-20261216.md` |
 | `t28` | 1 | `t28-relay-r69-20261209.md` |
 | `t29` | 1 | `t29-u3u4-pending-accept-20261130.md` |
 | `t36b` | 1 | `t36b-fullscreen-source-20261203.md` |
@@ -649,8 +651,10 @@
 - `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
 - `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
 
-## `atl`（41）
+## `atl`（43）
 
+- `atl-func-r116-20261216.md` — ATL 功能面拓展 · 第 116 轮 lane A（ATL-FUNC-NEXT，2026-12-16）
+- `atl-upstream-send-r116-20261216.md` — ATL 上游化 r116 lane E（ATL-UPSTREAM-02）：在飞件现查 + 实投 02 包
 - `atl-func-r104-20261215.md` — ATL 功能面拓展 · 第104轮 lane A（2026-12-15）
 - `atl-func-r106-20261215.md` — ATL 功能面拓展 · 第 106 轮 lane B（2026-12-15）
 - `atl-func-r109-20261215.md` — ATL 功能面拓展 · 第 109 轮 lane A（2026-12-15）
@@ -765,8 +769,9 @@
 - `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
 - `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
 
-## `limbus`（30）
+## `limbus`（31）
 
+- `limbus-u124-r116-20261216.md` — Limbus 零改动只读三件 U1/U2/U4（r116 lane B · LIMBUS-U124，2026-12-16）
 - `limbus-cant-run-20261215.md` — limbus 为什么现在运行不了（r106 lane D，2026-12-15）
 - `limbus-evidence-r108-20261215.md` — Limbus × droidloom cell 零改动只读取证（r108 lane D · LIMBUS-EVIDENCE0，2026-12-15）
 - `limbus-rootcap-kit-20261215.md` — LIMBUS-ROOTCAP-KIT：带 root 安卓环境捕获 limbus 反作弊探测点位（r109 lane C，2026-12-15）
@@ -1012,6 +1017,30 @@
 - `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
 - `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
+## `stevia`（21）
+
+- `stevia-mr350-guido-timeline-20261216.md` — stevia MR !350 与 guido 交互时间线 / 现况与下一步（2026-12-16）
+- `stevia-split-kbd-d5d6-r116-20261216.md` — 分栏键盘 D5/D6（r116 lane C，2026-12-16）
+- `stevia-ci-r107-20261215.md` — stevia MR !350 pipeline 失败处理 — 2026-12-15（r107 lane B · STEVIA-CI）
+- `stevia-mr350-r111-20261215.md` — stevia MR !350 guido 评审处理 — 2026-12-15（r111 lane B）
+- `stevia-upstream-prep-20261215.md` — stevia 分栏（split）上游客稿 — 2026-12-15（r106 lane C）
+- `stevia-split-kbd-20261213.md` — 横屏分栏软键盘（split 几何）落地 + 上机验收 — 2026-12-13
+- `stevia-split-kbd-decisions-r96-20261213.md` — 分栏键盘「三条裁决」对照表（r96，2026-12-13）
+- `stevia-split-kbd-v3-20261213.md` — 分栏键盘 v3：空格文字标签 + 按键可读性 + 竖屏分栏错落（2026-12-13，上机）
+- `stevia-344-verdict-20261212.md` — stevia `!344` closed 理由取证 + data 7 件转 deb 的可否判定（lane G4-b）
+- `stevia-candidate-only-r72-20261210.md` — T118(4b)「隐藏 OSK 键盘区、只保留候选栏」· 第七十二轮 lane I（重派）· 2026-12-10
+- `stevia-t116-t117-r72-20261210.md` — T117（中文候选上屏自带空格）+ T116（word 补全开关对 pipe 无效）· 第七十二轮 lane E · 2026-12-10
+- `stevia-draft-r65-20261208.md` — stevia 两件起草（第六十五轮 lane c）—— #57 评论稿 + layout/0006 投前自检
+- `stevia-059-rebase-build-20261203.md` — stevia 0.59 + 10 枚 rebase 补丁 交叉编（T93「编译」半，2026-12-03）
+- `stevia-059-rebase-device-20261203.md` — stevia 0.59 + rebase 补丁集 上机（T93 后半，2026-12-03）
+- `stevia-127-cleanup-mr-20261203.md` — stevia `#127` cleanup MR — 备料（2026-12-03，备料轮**未外发**）
+- `stevia-059-rebase-prep-20261202.md` — stevia 0.59 本机补丁集 rebase + 设备侧待测准备（2026-12-02，lane G）
+- `stevia-backspace-fix-20261202.md` — stevia OSK「退格键完全没反应」回归：定位、修法、落盘与上机（2026-12-02 16:2x CST）
+- `stevia-127-trace-20261201.md` — stevia#127 最小复现 + Wayland 消息取证（2026-12-01）
+- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
+- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
+- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
+
 ## `doc`（20）
 
 - `doc-slim-r104-20261215.md` — r104 lane D — 文档精简拆分报告（2026-12-15）
@@ -1057,29 +1086,6 @@
 - `gunyah-stage0-positive-20261024.md` — Gunyah 阶段 0/0b：**阳性** —— 本机确实跑在 Gunyah 下，且 SMCCC vendor-hyp 通道可用（2026-10-24）
 - `gunyah-vmm-first-attempt-20261024.md` — Gunyah VMM 第一步（2026-10-24 深夜）：用户态 harness 打通到 `VM_INIT`，RM 返回 **IRQ_INUSE(0x10)**
 - `gunyah-roadmap-20261021.md` — Gunyah 虚拟化线（拓展项）资产盘点 + 事实核查 + 分阶段规划
-
-## `stevia`（20）
-
-- `stevia-mr350-guido-timeline-20261216.md` — stevia MR !350 与 guido 交互时间线 / 现况与下一步（2026-12-16）
-- `stevia-ci-r107-20261215.md` — stevia MR !350 pipeline 失败处理 — 2026-12-15（r107 lane B · STEVIA-CI）
-- `stevia-mr350-r111-20261215.md` — stevia MR !350 guido 评审处理 — 2026-12-15（r111 lane B）
-- `stevia-upstream-prep-20261215.md` — stevia 分栏（split）上游客稿 — 2026-12-15（r106 lane C）
-- `stevia-split-kbd-20261213.md` — 横屏分栏软键盘（split 几何）落地 + 上机验收 — 2026-12-13
-- `stevia-split-kbd-decisions-r96-20261213.md` — 分栏键盘「三条裁决」对照表（r96，2026-12-13）
-- `stevia-split-kbd-v3-20261213.md` — 分栏键盘 v3：空格文字标签 + 按键可读性 + 竖屏分栏错落（2026-12-13，上机）
-- `stevia-344-verdict-20261212.md` — stevia `!344` closed 理由取证 + data 7 件转 deb 的可否判定（lane G4-b）
-- `stevia-candidate-only-r72-20261210.md` — T118(4b)「隐藏 OSK 键盘区、只保留候选栏」· 第七十二轮 lane I（重派）· 2026-12-10
-- `stevia-t116-t117-r72-20261210.md` — T117（中文候选上屏自带空格）+ T116（word 补全开关对 pipe 无效）· 第七十二轮 lane E · 2026-12-10
-- `stevia-draft-r65-20261208.md` — stevia 两件起草（第六十五轮 lane c）—— #57 评论稿 + layout/0006 投前自检
-- `stevia-059-rebase-build-20261203.md` — stevia 0.59 + 10 枚 rebase 补丁 交叉编（T93「编译」半，2026-12-03）
-- `stevia-059-rebase-device-20261203.md` — stevia 0.59 + rebase 补丁集 上机（T93 后半，2026-12-03）
-- `stevia-127-cleanup-mr-20261203.md` — stevia `#127` cleanup MR — 备料（2026-12-03，备料轮**未外发**）
-- `stevia-059-rebase-prep-20261202.md` — stevia 0.59 本机补丁集 rebase + 设备侧待测准备（2026-12-02，lane G）
-- `stevia-backspace-fix-20261202.md` — stevia OSK「退格键完全没反应」回归：定位、修法、落盘与上机（2026-12-02 16:2x CST）
-- `stevia-127-trace-20261201.md` — stevia#127 最小复现 + Wayland 消息取证（2026-12-01）
-- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
-- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
-- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
 
 ## `bot`（16）
 
@@ -1250,6 +1256,21 @@
 - `camss-v3-vs-upstream-v6-20261029.md` — camss v3 候选 × 上游高通 v6 逐枚对照 — 2026-10-29
 - `camss-upstream-response-20261028.md` — camss（M4）上游回信与元数据整改 — 2026-10-28
 
+## `review`（12）
+
+- `review-r116-20261216.md` — 第 116 轮独立复核（reviewer，2026-12-16，只读）
+- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
+- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
+- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
+- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
+- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
+- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
+- `review-r111-android-20261215.md` — Review — r111 lane A · ANDROID-GPT-AUDIT（独立复核，2026-12-15）
+- `review-r111-mail-20261215.md` — 独立复核 — r111 lane MAIL-GJORGJI（来信 USTC seq 14094）
+- `review-r111-stevia-20261215.md` — 独立复核 — r111 lane B · STEVIA-MR350-REPLY（2026-12-15 19:0x +08:00）
+- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
+- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
+
 ## `comm`（11）
 
 - `comm-lane-r67-20261209.md` — comm-lane r67（2026-12-09）— lane b 通信与外发：**B19 未发（频率门 rc=1，按停手条件停）** + 收信分诊 + bot-review
@@ -1277,20 +1298,6 @@
 - `kernel-upstream-delta-20261129.md` — 最新上游内核源码增量调研（对齐我们的工作面）— 2026-11-29
 - `kernel-rebase-cost-20261107.md` — 内核重基成本账：7.3-rc7 → 7.3.1（以及为什么暂不跳 7.4-rc1）— 2026-11-07
 - `kernel-abi-variants-20261020.md` — 内核 ABI 变体固化：内核镜像 + 模块树必须同进同退（2026-10-20）
-
-## `review`（11）
-
-- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
-- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
-- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
-- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
-- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
-- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
-- `review-r111-android-20261215.md` — Review — r111 lane A · ANDROID-GPT-AUDIT（独立复核，2026-12-15）
-- `review-r111-mail-20261215.md` — 独立复核 — r111 lane MAIL-GJORGJI（来信 USTC seq 14094）
-- `review-r111-stevia-20261215.md` — 独立复核 — r111 lane B · STEVIA-MR350-REPLY（2026-12-15 19:0x +08:00）
-- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
-- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
 
 ## `send`（11）
 
@@ -1539,6 +1546,15 @@
 - `aw86927-series-20261027.md` — U4：`aw86927` 固件波形能力 5 提交上游系列草案（2026-10-27）
 - `aw86927-series-v2-20261027.md` — aw86927 系列 v2（无固件路径）构建与门禁（2026-10-27 晚）
 
+## `m8`（6）
+
+- `m8-krzysztof-r114-20261216.md` — M8 mdss —— Krzysztof 2026-12-16 追问（"where?"）与维护者漏 Cc 责难：处置（r114）
+- `m8-krzysztof-r108-20261215.md` — M8 mdss —— Krzysztof Kozlowski 对 v7 1/3 的 per-variant 疑问：判读、schema 实证与 v8 修订（r108 lane E，2026-12-15）
+- `m8-v8-decision-r92-20261213.md` — M8 mdss —— sashiko 对 v7 1/3 的 [Low] 判读与 v8 方案（r92，2026-12-13）
+- `m8-reply-r79-20261211.md` — m8-mdss v6 → Konrad Dybcio：两条评审合并回信（r79，2026-12-11）
+- `m8-rsc-ownership-20261031.md` — M8 RSC 归属静态取证：RSC/RSCC 是否属于 MDSS 可复位域（2026-10-31）
+- `m8-dispcc-v2-20261029.md` — M8 dispcc v2：复位落点迁到显示侧（msm_mdss_reset）— 2026-10-29
+
 ## `build`（5）
 
 - `build-env-cross-vs-podman-20261128.md` — 交叉编 sysroot vs podman：长期手动管理负担评估（2026-11-28，用户提问）
@@ -1594,14 +1610,6 @@
 - `iris-rc5-adaptation-20261130.md` — iris 本机件重放到 v7.4-rc5 —— 改/删/等绝对值（2026-11-30，主机侧，无设备）
 - `iris-backport-1222157-20261127.md` — Q36 硬件解码打通 —— backport 上游 iris 系列 1222157（2026-11-27 晚，上机）
 - `iris-decode-static-20261127.md` — iris 硬件解码失败 —— 静态代码判读（Q36 / T25，2026-11-27）
-
-## `m8`（5）
-
-- `m8-krzysztof-r108-20261215.md` — M8 mdss —— Krzysztof Kozlowski 对 v7 1/3 的 per-variant 疑问：判读、schema 实证与 v8 修订（r108 lane E，2026-12-15）
-- `m8-v8-decision-r92-20261213.md` — M8 mdss —— sashiko 对 v7 1/3 的 [Low] 判读与 v8 方案（r92，2026-12-13）
-- `m8-reply-r79-20261211.md` — m8-mdss v6 → Konrad Dybcio：两条评审合并回信（r79，2026-12-11）
-- `m8-rsc-ownership-20261031.md` — M8 RSC 归属静态取证：RSC/RSCC 是否属于 MDSS 可复位域（2026-10-31）
-- `m8-dispcc-v2-20261029.md` — M8 dispcc v2：复位落点迁到显示侧（msm_mdss_reset）— 2026-10-29
 
 ## `reorg`（5）
 
@@ -2927,6 +2935,10 @@
 
 - `preserve-abi-upstream-research-20261204.md` — preserve ABI 上游化前置调研（lane e，2026-12-04）
 
+## `promise`（1）
+
+- `promise-checkpoint-20261216.md` — 外发「口头支票」检查点（2026-12-16，Krzysztof 来信触发）
+
 ## `py`（1）
 
 - `py-static-scan-20261120.md` — Python 静态扫描补盲区（pyflakes / vulture）— 2026-11-20
@@ -3062,6 +3074,10 @@
 ## `t133`（1）
 
 - `t133-pms-adaptive-apps-20261213.md` — T133 — phosh-mobile-settings：把「标记为自适应」做进 UI（issue #26）
+
+## `t136`（1）
+
+- `t136-rot-anim-r116-20261216.md` — T136 · 旋转过渡动画 WIP GPU lockup 根因 + 纯 wlroots render_pass 快照草案（r116，2026-12-16）
 
 ## `t28`（1）
 

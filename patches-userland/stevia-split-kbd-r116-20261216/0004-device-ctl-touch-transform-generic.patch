@@ -1,0 +1,78 @@
+diff --git a/scripts/device-ctl b/scripts/device-ctl
+--- a/scripts/device-ctl
++++ b/scripts/device-ctl
+@@ -382,26 +382,33 @@
+ }
+ 
+ # touch_native <逻辑X> <逻辑Y> → "面板X 面板Y mode_w mode_h"（0）/ 1=取不到几何或不支持 / 2=坐标越界
+-# 换算公式 = **r78 E5 三点实测标定**（reports/t127-e5-calibration-r78-20261211.md，PITFALLS #895 收口）：
+-#   wlr-randr Transform 270 / Scale 3 实测三点，TouchPoints 色块 bbox 中心拟合残差 ≤ 6 物理像素；
+-#   阴性对照（镜像符号写反，即旧 t==270 支）残差 ≥ 3721 物理像素，判别比 > 600×。
+-#   标定式：inject_x = mode_w − ly·scale，inject_y = lx·scale（即 #895 实测公式，旧 t==90 支）。
+-#   仅对实测过的 Transform 270 生效；其它 transform 不猜，直接报 1（要支持先重跑标定）。
++# 换算依据 = wlroots apply_output_transform（wlroots-0.20.x/types/wlr_cursor.c）+ r78 E5 三点实测
++# （reports/t127-e5-calibration-r78-20261211.md，PITFALLS #895 收口）：
++#   libinput 把 DIRECT 触摸归一化到 [0,1]，wlroots 先按 output transform 旋转/镜像，再映射到逻辑布局盒；
++#   逻辑盒尺寸 = wlr_output_effective_resolution（90/270 交换宽高）：
++#     t=0   : px = lx·s,    py = ly·s
++#     t=90  : px = ly·s,    py = mh − lx·s
++#     t=180 : px = mw − lx·s, py = mh − ly·s
++#     t=270 : px = mw − ly·s, py = lx·s        （r78 E5 唯一有真机三点实测的一支：残差 ≤6 px）
++#   0/90/180 是同一公式的另三支（r116 D6 补），FLIPPED_* 不猜、直接报 1。
+ touch_native() {
+ 	local lx=$1 ly=$2 geom mw mh t s
+ 	geom=$(display_geom) || return 1
+ 	read -r mw mh t s <<<"$geom"
+ 	[ -n "$mw" ] && [ -n "$mh" ] && [ -n "$t" ] && [ -n "$s" ] || return 1
+-	if [ "$t" != "270" ]; then
+-		echo "device-ctl: touch_native 只标定了 Transform 270（当前 t=$t）；其它 transform 需重跑 scripts/touch-calib.sh --run" >&2
+-		return 1
+-	fi
++	case "$t" in
++		0|90|180|270) ;;
++		*) echo "device-ctl: touch_native 仅标定了 Transform 0/90/180/270（当前 t=$t）；FLIPPED_* 需先标定" >&2
++		   return 1 ;;
++	esac
+ 	awk -v lx="$lx" -v ly="$ly" -v mw="$mw" -v mh="$mh" -v t="$t" -v s="$s" '
+ 		BEGIN {
+-			LW = mh / s; LH = mw / s
++			if (t == 90 || t == 270) { LW = mh / s; LH = mw / s } else { LW = mw / s; LH = mh / s }
+ 			if (lx + 0 < 0 || ly + 0 < 0 || lx + 0 > LW || ly + 0 > LH) exit 2
+-			# r78 E5 标定式（唯一公式，不再分互斥两支）：
+-			px = mw - ly * s; py = lx * s
++			if (t == 0)        { px = lx * s;         py = ly * s }
++			else if (t == 90)  { px = ly * s;         py = mh - lx * s }
++			else if (t == 180) { px = mw - lx * s;    py = mh - ly * s }
++			else               { px = mw - ly * s;    py = lx * s }
+ 			printf "%d %d %d %d\n", px + 0.5, py + 0.5, mw, mh
+ 		}'
+ }
+@@ -1194,6 +1201,28 @@
+ 		echo "[selftest] dry-run-tap-convert FAIL (rc=$rc)"
+ 		printf '%s\n' "$out" | sed 's/^/           | /'
+ 	fi
++	# 新增：Transform 0/90/180 的换算（同一 wlroots apply_output_transform 公式；r116 D6）
++	# 显式离线接缝逐支核对（t=0/90/180/270；270 与 r78 E5 实测一致）
++	for spec in "0 560 405 1680 1215" "90 560 405 1215 1360" "180 560 405 224 1825" "270 560 405 689 1680"; do
++		set -- $spec; mt=$1; mx=$2; my=$3; wx=$4; wy=$5
++		total=$((total + 1))
++		out=$(DEVICE_CTL_GEOM="1904 3040 $mt 3" bash "$SELF" --dry-run tap "$mx" "$my" 2>&1); rc=$?
++		if [ "$rc" = 0 ] && printf '%s\n' "$out" | grep -q "uinput-touch tap $wx $wy"; then
++			pass=$((pass + 1)); echo "[selftest] dry-run-tap-convert-t$mt PASS (rc=$rc)"
++		else
++			echo "[selftest] dry-run-tap-convert-t$mt FAIL (rc=$rc)"
++			printf '%s\n' "$out" | sed 's/^/           | /'
++		fi
++	done
++	# 竖屏（t=0）逻辑布局 634×1013：x=700 越界必须 rc=2
++	total=$((total + 1))
++	out=$(DEVICE_CTL_GEOM='1904 3040 0 3' bash "$SELF" --dry-run tap 700 200 2>&1); rc=$?
++	if [ "$rc" = 2 ] && printf '%s\n' "$out" | grep -q '越界'; then
++		pass=$((pass + 1)); echo "[selftest] dry-run-tap-oob-t0 PASS (rc=$rc)"
++	else
++		echo "[selftest] dry-run-tap-oob-t0 FAIL (rc=$rc want=2)"
++		printf '%s\n' "$out" | sed 's/^/           | /'
++	fi
+ 	# 阴性对照：越界逻辑坐标必须 rc=2，不得静默下发越界 tap
+ 	total=$((total + 1))
+ 	out=$(DEVICE_CTL_GEOM='1904 3040 270 3' bash "$SELF" --dry-run tap 2000 100 2>&1); rc=$?

@@ -1,0 +1,4 @@
+arm	verdict	reason	contract	apk	apk_sha256	env_spec
+bridge-baseline	FAIL	bridge-unavailable	ok	atl-bridge-probe.apk	8bb61c43e44699fd7c23787a58750d5d4eff0ab5ffb9dac5207e090ada898741	WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1
+bridge-fixed	PASS	js-bridge-ok	ok	atl-bridge-probe.apk	8bb61c43e44699fd7c23787a58750d5d4eff0ab5ffb9dac5207e090ada898741	WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1
+bridge-blank	FAIL	negative-control-blank	ok	atl-bridge-blank.apk	4ee5790e558b0e1dc7c10e7fc62684b2f005e3abe111288a3531e824217a3c4f	WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1

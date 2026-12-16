@@ -1,0 +1,446 @@
+diff --git a/src/api-impl-jni/generated_headers/android_webkit_WebView.h b/src/api-impl-jni/generated_headers/android_webkit_WebView.h
+index a5550afd..519e650d 100644
+--- a/src/api-impl-jni/generated_headers/android_webkit_WebView.h
++++ b/src/api-impl-jni/generated_headers/android_webkit_WebView.h
+@@ -283,6 +283,14 @@ JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1loadUrl
+ JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1evaluateJavascript
+   (JNIEnv *, jobject, jlong, jstring);
+ 
++/*
++ * Class:     android_webkit_WebView
++ * Method:    native_addJavascriptInterface
++ * Signature: (JLjava/lang/String;)V
++ */
++JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1addJavascriptInterface
++  (JNIEnv *, jobject, jlong, jstring);
++
+ #ifdef __cplusplus
+ }
+ #endif
+diff --git a/src/api-impl-jni/widgets/android_webkit_WebView.c b/src/api-impl-jni/widgets/android_webkit_WebView.c
+index 53729150..ec744c8f 100644
+--- a/src/api-impl-jni/widgets/android_webkit_WebView.c
++++ b/src/api-impl-jni/widgets/android_webkit_WebView.c
+@@ -3,6 +3,10 @@
+ #include <webkit/webkit.h>
+ #include <jsc/jsc.h>
+ 
++// name of the WebKit script message handler used by the JavaScript bridge
++// (window.webkit.messageHandlers.atlbridge.postMessage(...))
++#define JS_BRIDGE_HANDLER "atlbridge"
++
+ #include <androidfw/androidfw_c_api.h>
+ 
+ #include "../defines.h"
+@@ -30,6 +34,20 @@ static void asset_uri_scheme_request_cb(WebKitURISchemeRequest *request, gpointe
+ 	g_object_unref(stream);
+ }
+ 
++static void js_bridge_message_received(WebKitUserContentManager *manager, JSCValue *value, gpointer user_data)
++{
++	if (!getenv("ATL_UGLY_ENABLE_WEBVIEW"))
++		return;
++	if (!jsc_value_is_string(value))
++		return;
++	GtkWidget *webview = GTK_WIDGET(user_data);
++	char *message = jsc_value_to_string(value);
++	WrapperWidget *wrapper = WRAPPER_WIDGET(gtk_widget_get_parent(webview));
++	JNIEnv *env = get_jni_env();
++	J__WebView__internalJsMessage(env, wrapper->jobj, _JSTRING(message));
++	g_free(message);
++}
++
+ static void web_view_load_changed(WebKitWebView *web_view, WebKitLoadEvent load_event, gpointer user_data)
+ {
+ 	WrapperWidget *wrapper = WRAPPER_WIDGET(gtk_widget_get_parent(GTK_WIDGET(web_view)));
+@@ -74,6 +92,13 @@ JNIEXPORT jlong JNICALL Java_android_webkit_WebView_native_1constructor(JNIEnv *
+ 	webkit_web_context_register_uri_scheme(webkit_web_view_get_context(WEBKIT_WEB_VIEW(webview)), "android-asset", asset_uri_scheme_request_cb, NULL, NULL);
+ 	g_signal_connect(G_OBJECT(webview), "load-changed", G_CALLBACK(web_view_load_changed), NULL);
+ 	g_signal_connect(webview, "decide-policy", G_CALLBACK(decide_policy), wrapper);
++	// JavaScript bridge: a single message handler carries every addJavascriptInterface() object
++	WebKitUserContentManager *content_manager = webkit_web_view_get_user_content_manager(WEBKIT_WEB_VIEW(webview));
++	if (content_manager) {
++		g_signal_connect(content_manager, "script-message-received::" JS_BRIDGE_HANDLER, G_CALLBACK(js_bridge_message_received), webview);
++		if (!webkit_user_content_manager_register_script_message_handler(content_manager, JS_BRIDGE_HANDLER, NULL))
++			g_warning("could not register the %s script message handler", JS_BRIDGE_HANDLER);
++	}
+ 	return _INTPTR(webview);
+ }
+ 
+@@ -125,6 +150,26 @@ JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1evaluateJavascript(JN
+ 	g_free(script_copy);
+ }
+ 
++JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1addJavascriptInterface(JNIEnv *env, jobject this, jlong widget_ptr, jstring script)
++{
++	if (!getenv("ATL_UGLY_ENABLE_WEBVIEW"))
++		return;
++
++	WebKitWebView *webview = _PTR(widget_ptr);
++	WebKitUserContentManager *content_manager = webkit_web_view_get_user_content_manager(webview);
++	if (!content_manager)
++		return;
++
++	const char *script_str = _CSTRING(script);
++	WebKitUserScript *user_script = webkit_user_script_new(script_str,
++		WEBKIT_USER_CONTENT_INJECT_TOP_FRAME,
++		WEBKIT_USER_SCRIPT_INJECT_AT_DOCUMENT_START,
++		NULL, NULL);
++	(*env)->ReleaseStringUTFChars(env, script, script_str);
++	webkit_user_content_manager_add_script(content_manager, user_script);
++	webkit_user_script_unref(user_script);
++}
++
+ JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1loadDataWithBaseURL(JNIEnv *env, jobject this, jlong widget_ptr, jstring base_url, jstring data_jstr, jstring mime_type, jstring encoding)
+ {
+ 	if (!getenv("ATL_UGLY_ENABLE_WEBVIEW"))
+diff --git a/src/api-impl/android/webkit/JavascriptInterface.java b/src/api-impl/android/webkit/JavascriptInterface.java
+new file mode 100644
+index 00000000..d26d6bf4
+--- /dev/null
++++ b/src/api-impl/android/webkit/JavascriptInterface.java
+@@ -0,0 +1,18 @@
++package android.webkit;
++
++import java.lang.annotation.ElementType;
++import java.lang.annotation.Retention;
++import java.lang.annotation.RetentionPolicy;
++import java.lang.annotation.Target;
++
++/**
++ * Annotation that allows exposing methods to JavaScript (see
++ * {@link WebView#addJavascriptInterface(Object, String)}).
++ *
++ * Only {@code public} methods annotated with this annotation are reachable from
++ * the injected JavaScript object.
++ */
++@Retention(RetentionPolicy.RUNTIME)
++@Target({ElementType.METHOD})
++public @interface JavascriptInterface {
++}
+diff --git a/src/api-impl/android/webkit/WebView.java b/src/api-impl/android/webkit/WebView.java
+index 82391dbc..fcab5ac1 100644
+--- a/src/api-impl/android/webkit/WebView.java
++++ b/src/api-impl/android/webkit/WebView.java
+@@ -8,9 +8,19 @@ import android.util.Base64;
+ import android.view.MotionEvent;
+ import android.view.ViewGroup;
+ 
++import java.lang.reflect.Method;
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.HashMap;
++import java.util.HashSet;
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++
+ public class WebView extends ViewGroup {
+ 
+ 	private WebViewClient webViewClient;
++	private final HashMap<String, Object> jsInterfaces = new HashMap<>();
+ 
+ 	public WebView(Context context) {
+ 		this(context, null);
+@@ -64,6 +74,8 @@ public class WebView extends ViewGroup {
+ 	public void setInitialScale(int scaleInPercent) {}
+ 
+ 	public void addJavascriptInterface(Object object, String name) {
++		if (object == null || name == null)
++			return;
+ 		// HACK: directly call onRenderingDone for OctoDroid, as the javascript interface is not implemented yet
+ 		if (object.getClass().getName().startsWith("com.gh4a") && "NativeClient".equals(name)) {
+ 			try {
+@@ -72,6 +84,29 @@ public class WebView extends ViewGroup {
+ 				e.printStackTrace();
+ 			}
+ 		}
++		// only public methods annotated with @JavascriptInterface are exposed (same rule as Android)
++		HashSet<String> seen = new HashSet<>();
++		StringBuilder methods = new StringBuilder();
++		for (Method m : object.getClass().getMethods()) {
++			if (m.getAnnotation(JavascriptInterface.class) == null)
++				continue;
++			if (!seen.add(m.getName()))
++				continue;
++			if (methods.length() > 0)
++				methods.append(',');
++			methods.append(jsQuote(m.getName()))
++				.append(":function(){window.webkit.messageHandlers.atlbridge.postMessage(JSON.stringify({name:")
++				.append(jsQuote(name))
++				.append(",method:").append(jsQuote(m.getName()))
++				.append(",args:Array.prototype.slice.call(arguments)}));}");
++		}
++		if (methods.length() == 0)
++			return;
++		jsInterfaces.put(name, object);
++		// the script defines window[<name>] at document start; every exposed method posts a JSON
++		// message to the native side, which dispatches it back here through internalJsMessage()
++		String script = "(function(){window[" + jsQuote(name) + "]={" + methods + "};})();";
++		native_addJavascriptInterface(widget, script);
+ 	}
+ 
+ 	public void setWebChromeClient(WebChromeClient dummy) {}
+@@ -141,6 +176,243 @@ public class WebView extends ViewGroup {
+ 		}
+ 	}
+ 
++	// to be used by native code: a message posted by an injected bridge object
++	// (JSON: {"name":..., "method":..., "args":[...]}, as produced by JSON.stringify())
++	@Export
++	void internalJsMessage(String message) {
++		Object parsed;
++		try {
++			parsed = parseJson(message);
++		} catch (RuntimeException e) {
++			System.out.println("ATL jsBridge: cannot parse message: " + e);
++			return;
++		}
++		if (!(parsed instanceof Map))
++			return;
++		Map<?, ?> msg = (Map<?, ?>) parsed;
++		Object nameObj = msg.get("name");
++		Object methodObj = msg.get("method");
++		if (!(nameObj instanceof String) || !(methodObj instanceof String))
++			return;
++		String name = (String) nameObj;
++		String method = (String) methodObj;
++		Object target = jsInterfaces.get(name);
++		if (target == null)
++			return;
++		Object argsObj = msg.get("args");
++		List<?> args = argsObj instanceof List ? (List<?>) argsObj : Collections.emptyList();
++		for (Method m : target.getClass().getMethods()) {
++			if (!m.getName().equals(method) || m.getParameterTypes().length != args.size())
++				continue;
++			if (m.getAnnotation(JavascriptInterface.class) == null)
++				continue;
++			Object[] coerced = coerceJsArgs(m.getParameterTypes(), args);
++			if (coerced == null)
++				continue;
++			try {
++				m.invoke(target, coerced);
++			} catch (Exception e) {
++				System.out.println("ATL jsBridge: " + name + "." + method + " threw " + e);
++			}
++			return;
++		}
++		System.out.println("ATL jsBridge: no @JavascriptInterface method " + name + "." + method + "/" + args.size());
++	}
++
++	private static Object[] coerceJsArgs(Class<?>[] types, List<?> args) {
++		Object[] out = new Object[types.length];
++		for (int i = 0; i < types.length; i++) {
++			Object a = args.get(i);
++			Class<?> t = types[i];
++			try {
++				if (t == String.class)
++					out[i] = a == null ? null : String.valueOf(a);
++				else if (t == int.class || t == Integer.class)
++					out[i] = a instanceof Number ? Integer.valueOf(((Number) a).intValue()) : Integer.valueOf(String.valueOf(a));
++				else if (t == long.class || t == Long.class)
++					out[i] = a instanceof Number ? Long.valueOf(((Number) a).longValue()) : Long.valueOf(String.valueOf(a));
++				else if (t == double.class || t == Double.class)
++					out[i] = a instanceof Number ? Double.valueOf(((Number) a).doubleValue()) : Double.valueOf(String.valueOf(a));
++				else if (t == float.class || t == Float.class)
++					out[i] = a instanceof Number ? Float.valueOf(((Number) a).floatValue()) : Float.valueOf(String.valueOf(a));
++				else if (t == boolean.class || t == Boolean.class)
++					out[i] = a instanceof Boolean ? a : Boolean.valueOf(String.valueOf(a));
++				else if (a == null || t.isInstance(a))
++					out[i] = a;
++				else
++					return null;
++			} catch (RuntimeException e) {
++				return null;
++			}
++		}
++		return out;
++	}
++
++	private static String jsQuote(String s) {
++		StringBuilder b = new StringBuilder("\"");
++		for (int i = 0; i < s.length(); i++) {
++			char c = s.charAt(i);
++			switch (c) {
++				case '"': b.append("\\\""); break;
++				case '\\': b.append("\\\\"); break;
++				case '\n': b.append("\\n"); break;
++				case '\r': b.append("\\r"); break;
++				case '\t': b.append("\\t"); break;
++				default:
++					if (c < 0x20 || c > 0x7e)
++						b.append(String.format("\\u%04x", (int) c));
++					else
++						b.append(c);
++			}
++		}
++		return b.append("\"").toString();
++	}
++
++	// Minimal JSON reader for the messages produced by JSON.stringify(): objects, arrays,
++	// strings, numbers, true/false/null.
++	private static Object parseJson(String s) {
++		int[] pos = new int[] { 0 };
++		return parseJsonValue(s, pos);
++	}
++
++	private static Object parseJsonValue(String s, int[] pos) {
++		skipJsonWs(s, pos);
++		if (pos[0] >= s.length())
++			throw new IllegalArgumentException("unexpected end of JSON");
++		char c = s.charAt(pos[0]);
++		switch (c) {
++			case '{': {
++				pos[0]++;
++				LinkedHashMap<String, Object> map = new LinkedHashMap<>();
++				skipJsonWs(s, pos);
++				if (pos[0] < s.length() && s.charAt(pos[0]) == '}') {
++					pos[0]++;
++					return map;
++				}
++				while (true) {
++					skipJsonWs(s, pos);
++					String key = parseJsonString(s, pos);
++					skipJsonWs(s, pos);
++					if (pos[0] >= s.length() || s.charAt(pos[0]) != ':')
++						throw new IllegalArgumentException("expected ':' at " + pos[0]);
++					pos[0]++;
++					map.put(key, parseJsonValue(s, pos));
++					skipJsonWs(s, pos);
++					if (pos[0] >= s.length())
++						throw new IllegalArgumentException("unterminated object");
++					char d = s.charAt(pos[0]++);
++					if (d == ',')
++						continue;
++					if (d == '}')
++						return map;
++					throw new IllegalArgumentException("bad object at " + pos[0]);
++				}
++			}
++			case '[': {
++				pos[0]++;
++				ArrayList<Object> list = new ArrayList<>();
++				skipJsonWs(s, pos);
++				if (pos[0] < s.length() && s.charAt(pos[0]) == ']') {
++					pos[0]++;
++					return list;
++				}
++				while (true) {
++					list.add(parseJsonValue(s, pos));
++					skipJsonWs(s, pos);
++					if (pos[0] >= s.length())
++						throw new IllegalArgumentException("unterminated array");
++					char d = s.charAt(pos[0]++);
++					if (d == ',')
++						continue;
++					if (d == ']')
++						return list;
++					throw new IllegalArgumentException("bad array at " + pos[0]);
++				}
++			}
++			case '"':
++				return parseJsonString(s, pos);
++			case 't':
++				return parseJsonLiteral(s, pos, "true", Boolean.TRUE);
++			case 'f':
++				return parseJsonLiteral(s, pos, "false", Boolean.FALSE);
++			case 'n':
++				return parseJsonLiteral(s, pos, "null", null);
++			default:
++				return parseJsonNumber(s, pos);
++		}
++	}
++
++	private static String parseJsonString(String s, int[] pos) {
++		if (pos[0] >= s.length() || s.charAt(pos[0]) != '"')
++			throw new IllegalArgumentException("expected string at " + pos[0]);
++		pos[0]++;
++		StringBuilder b = new StringBuilder();
++		while (pos[0] < s.length()) {
++			char c = s.charAt(pos[0]++);
++			if (c == '"')
++				return b.toString();
++			if (c != '\\') {
++				b.append(c);
++				continue;
++			}
++			if (pos[0] >= s.length())
++				break;
++			char e = s.charAt(pos[0]++);
++			switch (e) {
++				case 'n': b.append('\n'); break;
++				case 'r': b.append('\r'); break;
++				case 't': b.append('\t'); break;
++				case 'b': b.append('\b'); break;
++				case 'f': b.append('\f'); break;
++				case 'u':
++					if (pos[0] + 4 > s.length())
++						throw new IllegalArgumentException("bad \\u escape");
++					b.append((char) Integer.parseInt(s.substring(pos[0], pos[0] + 4), 16));
++					pos[0] += 4;
++					break;
++				default: b.append(e);
++			}
++		}
++		throw new IllegalArgumentException("unterminated string");
++	}
++
++	private static Object parseJsonLiteral(String s, int[] pos, String lit, Object value) {
++		if (!s.startsWith(lit, pos[0]))
++			throw new IllegalArgumentException("bad literal at " + pos[0]);
++		pos[0] += lit.length();
++		return value;
++	}
++
++	private static Object parseJsonNumber(String s, int[] pos) {
++		int start = pos[0];
++		boolean isFloat = false;
++		while (pos[0] < s.length()) {
++			char c = s.charAt(pos[0]);
++			if ((c >= '0' && c <= '9') || c == '-' || c == '+') {
++				pos[0]++;
++			} else if (c == '.' || c == 'e' || c == 'E') {
++				isFloat = true;
++				pos[0]++;
++			} else {
++				break;
++			}
++		}
++		String num = s.substring(start, pos[0]);
++		if (num.isEmpty())
++			throw new IllegalArgumentException("bad number at " + start);
++		return isFloat ? (Object) Double.valueOf(num) : (Object) Long.valueOf(num);
++	}
++
++	private static void skipJsonWs(String s, int[] pos) {
++		while (pos[0] < s.length()) {
++			char c = s.charAt(pos[0]);
++			if (c == ' ' || c == '\t' || c == '\n' || c == '\r')
++				pos[0]++;
++			else
++				break;
++		}
++	}
++
+ 	public static void setWebContentsDebuggingEnabled(boolean enabled) {}
+ 
+ 	public void clearFormData() {}
+@@ -158,11 +430,17 @@ public class WebView extends ViewGroup {
+ 		return new Object();
+ 	}
+ 
+-	public void removeJavascriptInterface(String name) {}
++	public void removeJavascriptInterface(String name) {
++		if (name == null)
++			return;
++		jsInterfaces.remove(name);
++		evaluateJavascript("try{delete window[" + jsQuote(name) + "];}catch(e){}", null);
++	}
+ 
+ 	@Override
+ 	protected native long native_constructor(Context context, AttributeSet attrs);
+ 	private native void native_loadDataWithBaseURL(long widget, String baseUrl, String data, String mimeType, String encoding);
+ 	private native void native_loadUrl(long widget, String url);
+ 	private native void native_evaluateJavascript(long widget, String script);
++	private native void native_addJavascriptInterface(long widget, String script);
+ }

@@ -1,0 +1,18 @@
+total_files 466
+ext .ext 1
+ext .hkr 120
+ext .ro 223
+ext .so.hkr 1
+ext .str 120
+ext none 1
+.ro keyset sizes {23: 120, 3: 103}
+.str keyset sizes {21: 120}
+.hkr keyset sizes {23: 120}
+.so.hkr keyset sizes {3: 1}
+distinct_msg 3
+   223 '/#@!/Error - -3 / 0'
+   121 '[20059] Launching the App on rooting device is not allowed. The APP will be closed./#@!/-1 / 0'
+   120 '/#@!/LAUNCH'
+free_field_keyword_hits {}
+files_with_current_kernel_vk212 0
+latest3 [('2026-12-15T23:29:31', '2026-12-15PM032931.ro'), ('2026-12-15T23:29:42', '2026-12-15PM032942.ro'), ('2026-12-15T23:29:42', '2026-12-15PM032942.so.hkr')]

@@ -1,0 +1,268 @@
+diff --git a/src/layouts/us-split.json b/src/layouts/us-split.json
+index 3820750..3238168 100644
+--- a/src/layouts/us-split.json
++++ b/src/layouts/us-split.json
+@@ -16,70 +16,78 @@
+       "level": "",
+       "rows": [
+         [
+-          [
+-            "q",
+-            "1"
+-          ],
+-          [
+-            "w",
+-            "2"
+-          ],
+-          [
+-            "e",
+-            "3",
+-            "è",
+-            "é",
+-            "ê",
+-            "ë",
+-            "ē"
+-          ],
+-          [
+-            "r",
+-            "4"
+-          ],
+-          [
+-            "t",
+-            "5"
+-          ],
++          {
++            "symbol": "q",
++            "hint": "1"
++          },
++          {
++            "symbol": "w",
++            "hint": "2"
++          },
++          {
++            "symbol": "e",
++            "hint": "3",
++            "symbols": [
++              "è",
++              "é",
++              "ê",
++              "ë",
++              "ē"
++            ]
++          },
++          {
++            "symbol": "r",
++            "hint": "4"
++          },
++          {
++            "symbol": "t",
++            "hint": "5"
++          },
+           null,
+-          [
+-            "y",
+-            "6"
+-          ],
+-          [
+-            "u",
+-            "7",
+-            "û",
+-            "ü",
+-            "ù",
+-            "ú",
+-            "ū"
+-          ],
+-          [
+-            "i",
+-            "8",
+-            "î",
+-            "ï",
+-            "í",
+-            "ī",
+-            "ì"
+-          ],
+-          [
+-            "o",
+-            "9",
+-            "ô",
+-            "ö",
+-            "ò",
+-            "ó",
+-            "œ",
+-            "ø",
+-            "ō",
+-            "õ"
+-          ],
+-          [
+-            "p",
+-            "0"
+-          ]
++          {
++            "symbol": "y",
++            "hint": "6"
++          },
++          {
++            "symbol": "u",
++            "hint": "7",
++            "symbols": [
++              "û",
++              "ü",
++              "ù",
++              "ú",
++              "ū"
++            ]
++          },
++          {
++            "symbol": "i",
++            "hint": "8",
++            "symbols": [
++              "î",
++              "ï",
++              "í",
++              "ī",
++              "ì"
++            ]
++          },
++          {
++            "symbol": "o",
++            "hint": "9",
++            "symbols": [
++              "ô",
++              "ö",
++              "ò",
++              "ó",
++              "œ",
++              "ø",
++              "ō",
++              "õ"
++            ]
++          },
++          {
++            "symbol": "p",
++            "hint": "0"
++          }
+         ],
+         [
+           [
+diff --git a/src/pos-osk-key.c b/src/pos-osk-key.c
+index e8af83c..dab1cd0 100644
+--- a/src/pos-osk-key.c
++++ b/src/pos-osk-key.c
+@@ -18,6 +18,7 @@ enum {
+   PROP_WIDTH,
+   PROP_SYMBOL,
+   PROP_SYMBOLS,
++  PROP_HINT,
+   PROP_LABEL,
+   PROP_ICON,
+   PROP_STYLE,
+@@ -40,6 +41,7 @@ struct _PosOskKey {
+   double            width;
+   char             *symbol;
+   GStrv             symbols;
++  char             *hint;
+   char             *label;
+   char             *icon;
+   char             *style;
+@@ -73,6 +75,9 @@ pos_osk_key_set_property (GObject      *object,
+     g_strfreev (self->symbols);
+     self->symbols = g_value_dup_boxed (value);
+     break;
++  case PROP_HINT:
++    g_set_str (&self->hint, g_value_get_string (value));
++    break;
+   case PROP_LABEL:
+     g_set_str (&self->label, g_value_get_string (value));
+     break;
+@@ -119,6 +124,9 @@ pos_osk_key_get_property (GObject    *object,
+   case PROP_SYMBOLS:
+     g_value_set_boxed (value, self->symbols);
+     break;
++  case PROP_HINT:
++    g_value_set_string (value, self->hint);
++    break;
+   case PROP_LABEL:
+     g_value_set_string (value, self->label);
+     break;
+@@ -150,6 +158,7 @@ pos_osk_key_finalize (GObject *object)
+ 
+   g_clear_pointer (&self->symbols, g_strfreev);
+   g_clear_pointer (&self->symbol, g_free);
++  g_clear_pointer (&self->hint, g_free);
+   g_clear_pointer (&self->label, g_free);
+   g_clear_pointer (&self->icon, g_free);
+   g_clear_pointer (&self->style, g_free);
+@@ -204,6 +213,16 @@ pos_osk_key_class_init (PosOskKeyClass *klass)
+     g_param_spec_boxed ("symbols", "", "",
+                         G_TYPE_STRV,
+                         G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS);
++  /**
++   * PosOskKey:hint
++   *
++   * A small hint drawn in the key's corner. Unlike the first entry of
++   * PosOskKey:symbols it is not offered as a long-press candidate.
++   */
++  props[PROP_HINT] =
++    g_param_spec_string ("hint", "", "",
++                         NULL,
++                         G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS);
+   /**
+    * PosOskKey:label
+    *
+@@ -447,6 +466,24 @@ pos_osk_key_get_symbols (PosOskKey *self)
+   return self->symbols;
+ }
+ 
++/**
++ * pos_osk_key_get_hint:
++ * @self: The key
++ *
++ * Get the key's corner hint. This is drawn on the key but is not part of
++ * the long-press candidate list (unlike the entries of
++ * [method@Pos.OskKey.get_symbols]).
++ *
++ * Returns: (nullable): The key's hint
++ */
++const char *
++pos_osk_key_get_hint (PosOskKey *self)
++{
++  g_return_val_if_fail (POS_IS_OSK_KEY (self), NULL);
++
++  return self->hint;
++}
++
+ /**
+  * pos_osk_key_set_box:
+  * @self: The key
+diff --git a/src/pos-osk-key.h b/src/pos-osk-key.h
+index e8f3738..ab9ceed 100644
+--- a/src/pos-osk-key.h
++++ b/src/pos-osk-key.h
+@@ -37,6 +37,7 @@ const char         *pos_osk_key_get_icon (PosOskKey *self);
+ const char         *pos_osk_key_get_symbol (PosOskKey *self);
+ PosOskWidgetLayer   pos_osk_key_get_layer (PosOskKey *self);
+ GStrv               pos_osk_key_get_symbols (PosOskKey *self);
++const char         *pos_osk_key_get_hint (PosOskKey *self);
+ void                pos_osk_key_set_box (PosOskKey *self, const GdkRectangle *box);
+ const GdkRectangle *pos_osk_key_get_box (PosOskKey *self);
+ gboolean            pos_osk_key_get_expand (PosOskKey *self);
+diff --git a/src/pos-osk-widget.c b/src/pos-osk-widget.c
+index 91bd6bc..7fc5564 100644
+--- a/src/pos-osk-widget.c
++++ b/src/pos-osk-widget.c
+@@ -1718,10 +1718,13 @@ draw_key (PosOskWidget *self, PosOskKey *key, cairo_t *cr)
+       render_icon (cr, self->key_context, icon_theme, icon, icon_size, box, scale);
+     } else {
+       GStrv symbols = pos_osk_key_get_symbols (key);
++      const char *hint = pos_osk_key_get_hint (key);
+ 
+       render_label (cr, self->key_context, label ?: symbol, box);
+-      if (symbols)
+-        render_hint (cr, self->key_context, symbols[0], box);
++      if (hint == NULL && symbols)
++        hint = symbols[0];
++      if (hint)
++        render_hint (cr, self->key_context, hint, box);
+     }
+   }
+ 

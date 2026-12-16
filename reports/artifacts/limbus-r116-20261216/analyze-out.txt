@@ -1,0 +1,20 @@
+total_files 466
+ext .ext 1
+ext .hkr 120
+ext .ro 223
+ext .so.hkr 1
+ext .str 120
+ext none 1
+.ro keyset_sizes {23: 120, 3: 103}
+.str keyset_sizes {21: 120}
+.hkr keyset_sizes {23: 120}
+.so.hkr keyset_sizes {3: 1}
+distinct_msg 3
+   223 '/#@!/Error - -3 / 0'
+   121 '[20059] Launching the App on rooting device is not allowed. The APP will be closed./#@!/-1 / 0'
+   120 '/#@!/LAUNCH'
+free_field_keyword_hits {}
+files_with_current_kernel_vk212 0
+total 139 third 7 ['com.osfans.trime', 'org.fossify.keyboard', 'com.elden.roundtrip', 'com.android.droidloom.ime', 'com.ProjectMoon.LimbusCompany', 'com.xingin.xhs', 'com.android.droidloom.home']
+strict_hits []
+wide_hits ['com.android.companiondevicemanager', 'com.android.credentialmanager', 'com.android.documentsui', 'com.android.mtp', 'com.android.storagemanager', 'com.android.egg', 'com.android.hotspot2.osulogin']

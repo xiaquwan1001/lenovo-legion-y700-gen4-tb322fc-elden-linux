@@ -1,0 +1,24 @@
+{
+  "_redacted": "parent r116 2026-12-16: GitLab API project JSON field `runners_token` removed before push (GitHub push-protection GH013 false-positive block); other fields were a project-metadata dump.",
+  "id": 89936235,
+  "name": "Android Translation Layer",
+  "name_with_namespace": "Qinghuan Xia / Android Translation Layer",
+  "path_with_namespace": "xiaquwan1001/android_translation_layer",
+  "web_url": "https://gitlab.com/xiaquwan1001/android_translation_layer",
+  "visibility": "public",
+  "default_branch": "master",
+  "forked_from_project": {
+    "id": 23475119,
+    "path_with_namespace": "android_translation_layer/android_translation_layer"
+  },
+  "import_status": "finished",
+  "import_error": null,
+  "last_activity_at": "2026-12-15T08:07:00.038Z",
+  "permissions": {
+    "project_access": {
+      "access_level": 50,
+      "notification_level": 3
+    },
+    "group_access": null
+  }
+}

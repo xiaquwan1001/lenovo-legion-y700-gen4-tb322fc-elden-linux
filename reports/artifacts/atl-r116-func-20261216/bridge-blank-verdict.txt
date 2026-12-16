@@ -1,0 +1,11 @@
+arm=bridge-blank
+verdict=FAIL
+reason=negative-control-blank
+detail=bridge_skipped, no bridge markers
+contract=ok
+apk=atl-bridge-blank.apk
+apk_sha256=4ee5790e558b0e1dc7c10e7fc62684b2f005e3abe111288a3531e824217a3c4f
+env_spec=WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1
+atl_prefix=/home/xuqianhui/y700-elden/out/atl-webview-bridge-r116-20261216/prefix
+sandbox_rc=0
+atl_log=/home/xuqianhui/y700-elden/out/atl-webview-bridge-r116-20261216/run-bridge-blank/atl-bridge-blank/raw/atl.log
