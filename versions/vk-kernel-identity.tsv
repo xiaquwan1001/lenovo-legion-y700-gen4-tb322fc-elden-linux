@@ -168,3 +168,4 @@ vk208	boot-elden-vk208.img	vk208	7.4.0-rc6-debug-vk189-suspend-rustbinder-g439f5
 vk209	boot-elden-vk209.img	vk209	7.4.0-rc6-debug-vk189-suspend-rustbinder-gecf6cff7cb06	ed87c4f5269b	ecf6cff7cb06	missing			-	src_missing|tree_head_missing|kbin_shared3
 vk210	boot-elden-vk210.img	vk210	7.4.0-rc6-debug-vk189-suspend-rustbinder-gecf6cff7cb06	ed87c4f5269b	ecf6cff7cb06	missing			-	src_missing|tree_head_missing|kbin_shared3
 vk211	boot-elden-vk211.img	vk211	7.4.0-rc6-debug-vk189-suspend-rustbinder-gecf6cff7cb06	ed87c4f5269b	ecf6cff7cb06	missing			-	src_missing|tree_head_missing|kbin_shared3
+vk212	boot-elden-vk212.img	vk212	7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb	411782781119	0c176e8fd5eb	missing			-	src_missing|tree_head_missing

@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1599
+- 报告总数：1602
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -27,7 +27,7 @@
 | `phoc` | 21 | `phoc-rotation-transition-r113-20261215.md` |
 | `doc` | 20 | `doc-slim-r104-20261215.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
-| `stevia` | 19 | `stevia-ci-r107-20261215.md` |
+| `stevia` | 20 | `stevia-mr350-guido-timeline-20261216.md` |
 | `bot` | 16 | `bot-review-triage-r85-20261212.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `round` | 15 | `round-91-summary-20261213.md` |
@@ -53,6 +53,7 @@
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `ux` | 9 | `ux-capture-harness-r77-20261211.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
+| `dwc3` | 8 | `dwc3-v18-hwtest-plan-20261216.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `t83` | 8 | `t83-a-class-device-r60-20261208.md` |
@@ -61,7 +62,6 @@
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
 | `aw86927` | 6 | `aw86927-v5-bot-triage-r72-20261210.md` |
-| `dwc3` | 6 | `dwc3-v17-rebase-20261130.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
@@ -1058,8 +1058,9 @@
 - `gunyah-vmm-first-attempt-20261024.md` — Gunyah VMM 第一步（2026-10-24 深夜）：用户态 harness 打通到 `VM_INIT`，RM 返回 **IRQ_INUSE(0x10)**
 - `gunyah-roadmap-20261021.md` — Gunyah 虚拟化线（拓展项）资产盘点 + 事实核查 + 分阶段规划
 
-## `stevia`（19）
+## `stevia`（20）
 
+- `stevia-mr350-guido-timeline-20261216.md` — stevia MR !350 与 guido 交互时间线 / 现况与下一步（2026-12-16）
 - `stevia-ci-r107-20261215.md` — stevia MR !350 pipeline 失败处理 — 2026-12-15（r107 lane B · STEVIA-CI）
 - `stevia-mr350-r111-20261215.md` — stevia MR !350 guido 评审处理 — 2026-12-15（r111 lane B）
 - `stevia-upstream-prep-20261215.md` — stevia 分栏（split）上游客稿 — 2026-12-15（r106 lane C）
@@ -1442,6 +1443,17 @@
 - `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
 - `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
 
+## `dwc3`（8）
+
+- `dwc3-v18-hwtest-plan-20261216.md` — dwc3 双连接器（G7）硬件验收可行性与计划（v18 备料，2026-12-16）
+- `dwc3-v18-thinh-correspondence-20261216.md` — dwc3 v18 — Thinh Nguyen 往来邮件与评审历史（只读调查，2026-12-16）
+- `dwc3-v17-rebase-20261130.md` — dwc3 v16 → v17 rebase 到 v7.4-rc5（2026-11-30）
+- `dwc3-v16-20261125.md` — dwc3 v16 备料处置报告（2026-11-25）——**未投递，等放行**
+- `dwc3-g7-prep-20261121.md` — dwc3 v11 · G7 上机件备料（2026-11-21，主机侧）
+- `dwc3-v11-20261121.md` — dwc3 v11：sashiko 4 条逐条判定 + 改补丁 + 门禁（2026-11-21）
+- `dwc3-v10-plan-20261120.md` — dwc3 v9 → v10 备料方案（lane D，2026-11-20）
+- `dwc3-v9-plan-20261111.md` — dwc3 系列 v9 重构方案（Rob Herring 结构性反对 → port@0 双 endpoint + gpio-mux）
+
 ## `m4`（8）
 
 - `m4-camss-v2-20261031.md` — M4 camss v2（v2 0/2）— 撕 2/3、按 Loic 形状重构 3/3（存量修复，不含 SM8750 enable）
@@ -1524,15 +1536,6 @@
 - `aw86927-v5-send-prep-r59-20261208.md` — aw86927 v5 投前预检（r59，H18 已放行，卡频率门）
 - `aw86927-series-20261027.md` — U4：`aw86927` 固件波形能力 5 提交上游系列草案（2026-10-27）
 - `aw86927-series-v2-20261027.md` — aw86927 系列 v2（无固件路径）构建与门禁（2026-10-27 晚）
-
-## `dwc3`（6）
-
-- `dwc3-v17-rebase-20261130.md` — dwc3 v16 → v17 rebase 到 v7.4-rc5（2026-11-30）
-- `dwc3-v16-20261125.md` — dwc3 v16 备料处置报告（2026-11-25）——**未投递，等放行**
-- `dwc3-g7-prep-20261121.md` — dwc3 v11 · G7 上机件备料（2026-11-21，主机侧）
-- `dwc3-v11-20261121.md` — dwc3 v11：sashiko 4 条逐条判定 + 改补丁 + 门禁（2026-11-21）
-- `dwc3-v10-plan-20261120.md` — dwc3 v9 → v10 备料方案（lane D，2026-11-20）
-- `dwc3-v9-plan-20261111.md` — dwc3 系列 v9 重构方案（Rob Herring 结构性反对 → port@0 双 endpoint + gpio-mux）
 
 ## `build`（5）
 

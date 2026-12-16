@@ -15,7 +15,12 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-15 08:5x CST（**r103 接批**；上一条 = 2026-12-14 18:5x CST r97））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-16 13:3x CST（**r115 T137 上机**；上一条 = 2026-12-15 08:5x CST r103））
+> **★ 2026-12-16 13:3x CST（r115：平板夜间硬复位根因定案 + 修复上机 vk212）**：
+> ① **根因（kdump 复判）**：12-15 两次深夜复位 = 内核 panic（两份 `/var/crash/dmesg-kdump-1970012{9,30}T00*.txt` + vmcore 被 1970 mtime 漏读），栈同为 `synchronous external abort` @ `__pi_memset_generic`（THP 首次清零）← `do_huge_pmd_anonymous_page`；fault PA 落在 DT `adsp-rpc-remote-heap` `[0xf2c00000,0xf3800000)`，根因 = 该池标 `reusable;`（应 `no-map;`，上游 `730aae8cf388` 已修）= `reports/abrupt-reset-adsp-remote-heap-thp-20261216.md`；`PITFALLS #940/#941`；任务 `TASKS/next/T137.md`。
+> ② **修复已上机 vk212**（`out/boot-elden-vk212.img`，boot_b 签名件 sha `d7265948…e46b41`）：DT `no-map`/dmesg `nomap non-reusable`、fastrpc assigned、`/dev/fastrpc-adsp`+`elden-sensorspd` active、`systemctl --failed`=0、phoc/phosh/stevia=1、droidloomd active、THP=`[always]`、`tainted=0`、`device-regression --quick` 8P/0F/2S；门 = `out/kernel-r102/gate.sh` PASS=6/FAIL=0 + QEMU full-chain 4/4；回滚件 = vk211。
+> ③ **发见（部署新 UTS 期间）**：旧 vk211 上任一页分配（12-16 12:44 `Comm: depmod`，THP=never）仍可命中同一 adsp heap → panic（新 dmesg `19700130T131237Z`）；后续部署改为主机预生成 modules.dep + sync 原子 mv。
+> ④ **并发注意**：dwc3-v18（`.pi/plans/dwc3-v18-20261216/`、`reports/dwc3-v18-*.md`）与 stevia timeline 报告属同时段另一会话；本轮未改其文件，仅在 `TASKS/sessions/2026-12-16-第115轮.md` 留指针。
 > **★ 2026-12-15 08:5x CST（r103 接批复核；零外发）**：
 > ① **今晚 1 次未计划硬复位**（2026-12-15 00:10:49 CST）调查已收口 = `reports/reboot-investigation-20261215.md`（非 panic/非掉电/非用户态，ABL `PSHOLD`+`Hard Reset`+`cold boot`，与 12-13 E1–E3 同族，APSS 答不了）。
 > ② **ABL 自动落盘修复已上机复核**：设备脚本 sha `f89932a7…b1b6`；`KEEP=20` 夹具（20 旧 + 新生 8 MiB）实测删最旧 `1797000000`、保留新件 + 19 旧、计数 20（rc=0）。00:00 那次启动的新件是旧脚本（修复上机前）删掉的 ⇒ 真实留存待下次重启复核；旧 20 份现为 12-14 09:29–13:24。
@@ -53,7 +58,7 @@
 >   空格两枚 2u 贴簇内缘；键盒 53×53（9.9 mm）、单栏 285、中央留白 **419（41.4%）**。③ 布局文件写全 4 行（`null` 标分界、`@marker@` 造功能键）。
 > ④ 判据：C0–C7 全 ✅（`q v v` 逐键对账、backspace 门 1 PASS/0 FAIL、`ime-single-stack` FAIL=0），静态门 `--selftest` **15 个负控制全红**。
 > ⑤ 补丁 = `patches-userland/stevia-split-kbd-20261213/`；设备在役 sha `66d22dcc…a3e`，回滚件 `out/stevia-split-20261213/phosh-osk-stevia.pre-split`。
-> **设备现态（2026-12-12 20:1x `scripts/device-ctl who`（只读 SSH）实测）**：在机 **vk206**（`7.4.0-rc6-debug-vk189-suspend-rustbinder-g06781135fc2d`，`boot_b` 冷启，`systemctl --failed` = 0）。细节与沿革只读 `DEVICE/README.md` §1.1。
+> **设备现态（2026-12-16 13:2x `ssh` + `device-regression --quick` 实测）**：在机 **vk212**（`7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`，`boot_b` 冷启 sha `d7265948…e46b41`，`systemctl --failed` = 0，`device-regression --quick` 8P/0F/2S）。细节与沿革只读 `DEVICE/README.md` §1.1。
 > **📚 2026-12-12 四段 ★ 逐字下沉** → `TASKS/sessions/2026-12-15-INDEX-s0-1212下沉.md`（零删改）；**更早各轮（2026-12-09 → 2026-12-11 的 17 段 ★ + 仓库重整 / 第二十六轮 / 最近一轮摘要）** → `TASKS/sessions/2026-12-12-INDEX-s0轮次下沉.md`（本节只留最近 3 天 = 2026-12-13 → 2026-12-15；更早的 §0 沿革见文末指针；2026-12-12 的「设备现态」一行留在上条）
 
 > **只有人能做/能放行的事 → `TASKS/HUMAN.md`**（放行 / 真手指验收 / 等外部回复三类；agent 可自推的不进该文件）。

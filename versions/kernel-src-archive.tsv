@@ -204,3 +204,7 @@ vk210	boot-elden-vk210.img	ecf6cff7cb06
 # vk211：内核源与 vk209/vk210 **完全相同**（`ecf6cff7cb06`，`out/kernel-r101` 复用 `out/kernel-r100/{obj,wt}`）；
 #   本版只改 boot.img cmdline（`crashkernel=1024M` → `640M`）⇒ 不另记源树。
 vk211	boot-elden-vk211.img	ecf6cff7cb06
+# vk212：源提交 `0c176e8fd5eb` 在 `out/kernel-r102/wt`（detach 自 `ecf6cff7cb06`）；可重现真源 =
+#   `v7.4-base` + 18 枚 + `patches/local/pon-reason-export-20261214/0001` + r98 ramoops + r99 pstore-blk
+#   + `patches/local/adsp-heap-nomap-20261216/0001`（sm8750.dtsi `reusable;`→`no-map;`）。
+vk212	boot-elden-vk212.img	0c176e8fd5eb

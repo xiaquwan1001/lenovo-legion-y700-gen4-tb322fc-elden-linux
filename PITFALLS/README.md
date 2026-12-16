@@ -751,3 +751,4 @@
 | 718 | **#938** `vscreen exec` 不传 profile 的 `WAYLAND_DISPLAY`/`XDG_RUNTIME_DIR` ⇒ `wl-copy` 写进用户真会话剪贴板 | [938](sessions/938-vscreen-exec不传profile环境变量-wl-copy写进用户真会话剪贴板.md) |
 | 719 | **#939** 安卓 a 槽失败自动回落 b 时：`logfs` seg0 只剩 `_b` 记录（a 次被覆盖），且等待回落不能拿「ssh 可达」当判据 | [939](sessions/939-安卓a槽失败自动回落b槽-logfs-seg0被覆盖且等待回落须判boot_id变化.md) |
 | 720 | **#940** kdump 落盘件 mtime 停在 1970（crash kernel 时钟未同步）⇒ 按时间排序会漏读 panic 现场，把内核 panic 误判成「APSS 零痕迹硬复位」 | [940](sessions/940-kdump件mtime为1970排在旧件后-按时间排序漏读panic现场.md) |
+| 721 | **#941** 在役内核有 ADSP heap `reusable` bug 时，设备侧 `depmod -a` 也会触发同一 external abort：部署新 UTS 模块要在主机预生成 modules.dep，并 sync 后再切换 | [941](sessions/941-旧内核上部署新UTS模块别在设备跑depmod-同根因panic会丢事务.md) |

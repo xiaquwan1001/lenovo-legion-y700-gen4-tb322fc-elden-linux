@@ -136,7 +136,7 @@
    - G1c 解编 DTB 逐行 diff：仅 `reusable;` → `no-map;`（±各 1 行）— PASS
    - G2 manifest commit/UTS/kernel_sha/dtb_sha/image_sha/cmdline 全一致 — PASS；G3 `assert-kernel-sane` + `build-kernel.sh --selftest` — PASS（总 PASS=6 FAIL=0 SKIP=0）
    - 附：`dtbs_check`（sm8750-lenovo-elden.dtb）rc=0，仅有与本改动无关的既有 `tn@109ab000 (qcom,coresight-tnoc)` schema 告警 1 条、`Warning (` = 0。
-4. **上机验收（未做；待授权/设备窗）**：先备份 boot_b，部署整套新 UTS 模块（`DEPLOY_ANY_UTS=1 scripts/deploy-modules.sh --bundle … --uts …`），
+4. **上机验收（已完成，见 §8；2026-12-16 vk212）**：先备份 boot_b，部署整套新 UTS 模块（设备无法跑 depmod 时改为主机预生成 modules.dep 整目录部署，见 §8），
    再 `flash-b`（或先 `fastboot boot` 零写盘试）；判据 =
    - `/proc/device-tree/reserved-memory/adsp-rpc-remote-heap/no-map` 存在、`reusable` 不存在；
    - `fastrpc` / `elden-sensorspd` / 传感器采样正常（ADSP 仍能用该池）；
@@ -172,4 +172,39 @@ grep -n -A8 'adsp_rpc_remote_heap_mem:' ~/elden-cache/wt/lts-74/arch/arm64/boot/
 - 现场归档：`out/abrupt-reset-thp-20261216/raw/`、`out/abrupt-reset-thp-20261216/00-device-state.txt`
 - 旧报告：`reports/reboot-investigation-20261214.md`、`-20261215.md`、`-b.md`、`-hub-20261215.md`、`reports/reboot-r108-correlation-20261215.md`
 - 上游 delta 线索：`reports/kernel-delta-r96-20261213.md` §4（`730aae8cf388`，1/1，rc=0）
-- 任务：`TASKS/next/T134.md`（观测链）、`TASKS/next/T137.md`（本根因修复，待建）
+- 任务：`TASKS/next/T134.md`（观测链）、`TASKS/next/T137.md`（本根因修复，已上机 vk212）
+
+## §8 上机结果与部署期间新增样本（2026-12-16）
+
+### 8.1 部署中再次命中同一根因（强证据）
+
+- 12-16 12:44:04，在旧 vk211 内核上部署新 UTS 模块并运行设备侧 `depmod -a <UTS>` 时再次 panic：
+  `/var/crash/dmesg-kdump-19700130T131237Z.txt`（704 873 B，sha `35516a98…4028d9`，已归档 `out/abrupt-reset-thp-20261216/raw/`）。
+- 现场：`uptime 45940.655 s`、`Comm: depmod`（UID 0）、`Internal error: synchronous external abort: 0000000096000010`；
+  `pc: __pi_memset_generic+0x16c`，`lr: get_page_from_freelist+0x1cfc`，栈 `__alloc_frozen_pages_noprof ← alloc_pages_mpol ← vma_alloc_folio_noprof ← vma_alloc_zeroed_movable_folio ← __handle_mm_fault`；
+  `x8 = ffff000073400000` → PA **`0xf3400000`**（同样在 adsp heap `[0xf2c00000,0xf3800000)` 内），`x2=0xfc0`（单页清零）。
+- 关键点：**当时运行时 THP = `[never]` 仍是 `always madvise [never]`（旧 boot 上设的）** ⇒ 即使关 THP，普通 order-0 movable 页分配（匿名页故障）也可能从标 `reusable` 的 ADSP heap 拿到页并崩。
+  ⇒ THP=never 仅是降概率，不是修复；根因仍是 `reusable` → `no-map`。
+- 该次复位导致 `/lib/modules/<新 UTS>` 的 `mv`/`depmod` 事务未落盘（ext4 回滚到旧目录），设备回到旧内核重启。
+  ⇒ 后续部署改为：**主机侧 `depmod -b modstage -a <UTS>` 预生成 modules.dep，整目录 tar 推设备、解包 + sync + 原子 mv + sync，设备侧不跑 depmod**（避免在旧内核上触发高内存活动）；上机后不再需要任何 THP 临时设置。
+
+### 8.2 上机读数（vk212 = `out/boot-elden-vk212.img`）
+
+- 写盘：先备份 boot_b 到 `out/kernel-r102/rollback/boot_b-pre-r102-20261216.img`（100 663 296 B，sha `ef62f790…c59d03e6` = vk211 签名件）；
+  `scripts/flash-b.sh out/kernel-r102/boot-elden-adsp-heap-nomap.img --reboot` 写 boot_b，签名件 sha **`d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41`**，读回 sha 一致（96 MiB）。
+- 启动：`uname -r = 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`（boot_id `a095cd8a-5b95-49b6-b708-af2a266e7a36`，uptime 正常增长）。
+- DT / dmesg：
+  - `/proc/device-tree/reserved-memory/adsp-rpc-remote-heap/` = `no-map`（有）、无 `reusable`；
+  - `OF: reserved mem: 0x00000000f2c00000..0x00000000f37fffff (12288 KiB) nomap non-reusable adsp-rpc-remote-heap`；
+  - `qcom,fastrpc 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned reserved memory node adsp-rpc-remote-heap`（ADSP 仍可用该池）；
+- 功能：`/dev/fastrpc-adsp` 在、`elden-sensorspd.service` active、`systemctl --failed`=0、`modules` 1520、
+  `phoc=1 / phosh=1 / phosh-osk-stevia=1`、`droidloomd` active + `/dev/binderfs`、音频卡 `sm8750 - Lenovo-Y700-Gen4`、`/dev/dri/renderD128`、`/dev/video*` 19 个、THP=`[always]`、`tainted=0`；
+  `scripts/device-regression.sh --quick` = **8 PASS / 0 FAIL / 2 SKIP**（windows/lock-state 正常 SKIP；截图 82 019 B、topbar 像素、a11y 203 节点、Speaker Sink 均在）。
+- 回滚件：`out/boot-elden-vk211.img`（sha `fd5f724f…7fc12db7`，签名件 `ef62f790…` 已有备份）；旧 UTS 模块仍在设备 `/lib/modules/…gecf6cff7cb06`，新 UTS 为独立目录。
+- 后续观察：跨夜（或至少下一个夜间 agent 工作窗）若不再出现 new kdump / 复位即验收闭合；THP 保持默认 `always`。
+
+### 8.3 主机侧门/预检读数（本轮）
+
+- QEMU full-chain（新 `out/kernel-r102/Image` + `out/initramfs-slim.cpio.gz`）：J1–J4 **4/4 PASS**（13 s）。
+- 离线 gate：`out/kernel-r102/gate.sh` PASS=6 FAIL=0 SKIP=0（G1 新 DTB / G1b vk211 DTB 阴性 / G1c 解编 diff 仅 ±1 行 / G2 manifest sha+UTS / G3 内核身份+selftest）。
+- `dtbs_check` rc=0（仅既有 `tn@109ab000 (qcom,coresight-tnoc)` schema 告警）。
