@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1598
+- 报告总数：1599
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -142,6 +142,7 @@
 | `t86` | 3 | `t86-reset-optional-r61-20261208.md` |
 | `t9` | 3 | `t9-sampler-restored-20261121.md` |
 | `t98` | 3 | `t98-device-acceptance-20261203.md` |
+| `abrupt` | 2 | `abrupt-reset-adsp-remote-heap-thp-20261216.md` |
 | `apt` | 2 | `apt-upgrade-applied-20261129.md` |
 | `backlog` | 2 | `backlog-consistency-r65-20261208.md` |
 | `c1` | 2 | `c1-noworkaround-20261013.md` |
@@ -210,7 +211,6 @@
 | `a11y` | 1 | `a11y-click-r44-20261207.md` |
 | `a830` | 1 | `a830-upstream-diff-20261129.md` |
 | `abl` | 1 | `abl-dump-auto-20261214.md` |
-| `abrupt` | 1 | `abrupt-reset-20261211-2244.md` |
 | `acceptance` | 1 | `acceptance-automation-r28-20261206.md` |
 | `adsp` | 1 | `adsp-pd-leak-static-analysis-20261129.md` |
 | `alsa` | 1 | `alsa-devel-subscribe-20261201.md` |
@@ -2075,6 +2075,11 @@
 - `t98-experiment-20261203.md` — T98 上机实验：foot 里收起 OSK 后再点输入区不回（机制定论）
 - `t98-ime-deactivate-20261203.md` — T98 修法：点输入区重新呼出 OSK（phoc+stevia 两件套）· 2026-12-03
 
+## `abrupt`（2）
+
+- `abrupt-reset-adsp-remote-heap-thp-20261216.md` — 平板夜间硬复位根因：ADSP remote heap 标 reusable 被 THP 清零触碰 → synchronous external abort（2026-12-16）
+- `abrupt-reset-20261211-2244.md` — 平板整机卡死 ~25 s 后自动复位（2026-12-11 22:44:50，vk205，APSS 零痕迹）
+
 ## `apt`（2）
 
 - `apt-upgrade-applied-20261129.md` — 设备 apt 升级已执行（A 档「安全优先」推荐方案，2026-11-29 晚，父代理）
@@ -2408,10 +2413,6 @@
 ## `abl`（1）
 
 - `abl-dump-auto-20261214.md` — ABL logfs 自动落盘（T134 ④）—— 设备侧 oneshot，每次启动 dump 一份
-
-## `abrupt`（1）
-
-- `abrupt-reset-20261211-2244.md` — 平板整机卡死 ~25 s 后自动复位（2026-12-11 22:44:50，vk205，APSS 零痕迹）
 
 ## `acceptance`（1）
 
