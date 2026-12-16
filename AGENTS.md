@@ -1,6 +1,6 @@
 # y700-elden — 项目说明
 **Canonical open work: `TASKS/README.md`**（§7 = M 系列上游化，循环里引用必须带章节；其余按未关闭小节的优先级排）
-（grow-loop 工作面声明：说 `grow loop` 时按此文件排优先级；续轮/交接见全局规则 15/20/23）
+（工作面声明：续轮走 `auto_switch`（全局规则 15））
 
 > **项目描述只在本文件（细则已下沉 `.pi/AGENT-OPS.md` §8）。** 做事规范见 **`.pi/AGENT-OPS.md`**（agent 行为/授权唯一入口）；
 > 踩坑经验见 **`PITFALLS/README.md`**（开发经验唯一入口）；文档地图与状态见 **`INDEX.md`**（唯一入口）。
@@ -21,7 +21,7 @@
 - **设备等价**：同型号多台**物理地位完全等价**，唯一差异 = 容量；身份 = **(SN, hwboardid, 容量)**；任务按单元**当前状态**分派，
   产出必须**设备无关**（运行时读实际 GPT/DT）；称 **U1 / U2**；备份 `backup/<SN>-<容量档>/`；**禁用** `new-tablet` 与「两轨分机」。→ `DEVICE/README.md`
 - **存储与文档**：容量按体量一次给足、扩容首选回收 Android 专属分区（`DEVICE/README.md` §3），不写死配置；文档唯一入口 `INDEX.md`（§0 状态摘要、§2 入口阶梯）。
-- **构建抢槽位（2026-12-04 起自动）**：内核构建全走 `kbuild()`（`scripts/env-build.sh`）⇒ 自动 `build-slot take/drop`、并行度用**授予值**；
+- **构建抢槽位**：内核构建全走 `kbuild()`（`scripts/env-build.sh`）⇒ 内部经 `slots run` 持槽（禁手写 take/drop 配对）、并行度用**授予值**；
   `ELDEN_NO_SLOT=1` 关掉（A/B 测量）、`ELDEN_SLOT_STRICT=1` 改成「拿不到就不编」；非 kbuild 构建才手动 `slots`（全局规则 17/22/31）。
 - **chroot 构建免密入口**：phosh/phoc 一类只走 `sudo -n /usr/local/sbin/elden-chroot-build <源树> --name <名> [--test <名>…] -- <meson 参数…>`；
   封装 = `scripts/build-phosh-fork-tests.sh --detach`；**不要再写 `sudo bash scripts/...`**（不在免密面内）。→ `.pi/AGENT-OPS.md` §8.1
@@ -42,7 +42,7 @@
   ② 先查 `PITFALLS` 既有结论；③ 确认在机内核/槽位与网络现态。→ `.pi/AGENT-OPS.md` §0
 - 版本账：更新身份表**只走** `scripts/vk-identity.py --update`（增量合并、行序无关，结构上不可能删行；裸 `> 身份表` 会丢归档行）；清镜像只走 `scripts/out-archive.py`（默认 dry-run）。
 - 内核构建只走 `scripts/build-kernel.sh`（裸 `make` 按宿主 x86 重写 `.config`）；RAM 起新核前先部署整套 `/lib/modules/<UTS>`。
-- **设备现态判据 = `scripts/device-ctl who`**：平板恒在 Linux，只看 `ssh 192.168.7.1`；`adb` 非空 ≠ 在 Android（`MDX5T…` = P40pro 他人机，禁写）。
+- **设备现态判据 = `scripts/device-ctl who`**：平板恒在 Linux，只看 `ssh 192.168.7.1`；`adb` 非空 ≠ 在 Android（P40 Pro 属他人任务，写操作先 `dev-lease status` 确认归属）。
 - 设备侧脚本只写 **POSIX sh**、整文件 `scp` 到 /tmp 再 `sh`；设备侧查进程统一 `ps -eo comm | grep -cx`（`pgrep -x` 曾有假阴性）。
 - `pkill -f`/`pgrep -f` 自匹配的成因与判据见技能 `pkill-self-match`；本仓设备侧模式写字符组（`[t]tyACM`）+ `grep -vw $$`。
 - `PITFALLS` 编号只补不重排；正文行首 `N. ` 会被当成条目定义（有序列表写 `- **…**`）；条目标题必须含 `## #NNN`。
