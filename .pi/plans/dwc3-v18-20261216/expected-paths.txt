@@ -1,0 +1,16 @@
+# dwc3-v18-20261216 写面（仓根相对路径，一行一条）
+# 来源：PLAN.md lane 表 + gate.sh 的 report/worktree 判据 + 本轮实际产物
+# mail-io
+reports/dwc3-v18-thinh-correspondence-20261216.md
+# upstream-m
+reports/dwc3-v18-rework-20261216.md
+patches/upstream/dwc3-v18-wip-20261216/
+wt/dwc3-v18-usb-testing/
+# physical-exec
+reports/dwc3-v18-hwtest-plan-20261216.md
+reports/dwc3-v18-hwtest-incident-20261216.md
+# plan-doc（判据面）
+.pi/plans/dwc3-v18-20261216/PLAN.md
+.pi/plans/dwc3-v18-20261216/LANE.md
+.pi/plans/dwc3-v18-20261216/gate.sh
+.pi/plans/dwc3-v18-20261216/expected-paths.txt
