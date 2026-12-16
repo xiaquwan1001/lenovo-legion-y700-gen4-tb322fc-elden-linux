@@ -15,7 +15,13 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-16 13:3x CST（**r115 T137 上机**；上一条 = 2026-12-15 08:5x CST r103））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-16 15:5x CST（**文档整理轮**；上一条 = 2026-12-16 13:3x CST r115 T137 上机））
+> **★ 2026-12-16 15:5x CST（文档整理轮：零新工作 / 零外发 / 零设备写）**：
+> ① **T137**：vk212 已上机闭环（见下条 r115）；12-16 14:14 跨夜前基线干净；跨夜复核排 12-17 09:00 CST（`pi-auto-t137-crossnight.timer`）。
+> ② **dwc3 v18（peer 会话进行中，未投）**：Thinh 12-15 评审 5 点 → 本地 v18 WIP（独立 `usb-hs-mux` driver + 独立 DT node + rebase `usb-testing`，基座 `ed33571be2468`）= `reports/dwc3-v18-rework-20261216.md`；Tier-2 上机出现黑屏事故，强制重启后设备在 fastboot（生产槽未写，见 `reports/dwc3-v18-hwtest-incident-20261216.md`）；回 Thinh 草稿待用户批准。
+> ③ **Gjorgji seq 14156**：已交 peer 回复并结项（ledger B30 done；仓内草稿不得再发）。
+> ④ **外发**：12-16 camss v3 1/1 + reply-luiz 已发（r114）；下窗口 = wcn7861-bt v6（12-17 08:43 CST 后）；ping-04 已取消、ping-08 顺延 12-23。
+> ⑤ **文档整理**：`TASKS/README.md` 指针 41 行下沉 → `TASKS/sessions/2026-12-16-README指针下沉.md`（27 619 → 6 780 B，`doc-sink-verify --negctl` rc=0）；`reports/README.md` 重生成；`HISTORY/days` 刷新；`TASKS/UPSTREAM.md` M3/M4-c 行更新。
 > **★ 2026-12-16 13:3x CST（r115：平板夜间硬复位根因定案 + 修复上机 vk212）**：
 > ① **根因（kdump 复判）**：12-15 两次深夜复位 = 内核 panic（两份 `/var/crash/dmesg-kdump-1970012{9,30}T00*.txt` + vmcore 被 1970 mtime 漏读），栈同为 `synchronous external abort` @ `__pi_memset_generic`（THP 首次清零）← `do_huge_pmd_anonymous_page`；fault PA 落在 DT `adsp-rpc-remote-heap` `[0xf2c00000,0xf3800000)`，根因 = 该池标 `reusable;`（应 `no-map;`，上游 `730aae8cf388` 已修）= `reports/abrupt-reset-adsp-remote-heap-thp-20261216.md`；`PITFALLS #940/#941`；任务 `TASKS/next/T137.md`。
 > ② **修复已上机 vk212**（`out/boot-elden-vk212.img`，boot_b 签名件 sha `d7265948…e46b41`）：DT `no-map`/dmesg `nomap non-reusable`、fastrpc assigned、`/dev/fastrpc-adsp`+`elden-sensorspd` active、`systemctl --failed`=0、phoc/phosh/stevia=1、droidloomd active、THP=`[always]`、`tainted=0`、`device-regression --quick` 8P/0F/2S；门 = `out/kernel-r102/gate.sh` PASS=6/FAIL=0 + QEMU full-chain 4/4；回滚件 = vk211。

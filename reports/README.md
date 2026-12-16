@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1602
+- 报告总数：1604
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -43,6 +43,7 @@
 | `review` | 11 | `review-r104-20261215.md` |
 | `send` | 11 | `send-gate-audit-20261212.md` |
 | `camera` | 10 | `camera-frame-r76-20261211.md` |
+| `dwc3` | 10 | `dwc3-v18-hwtest-incident-20261216.md` |
 | `m6` | 10 | `m6-merged-check-20261212.md` |
 | `t84` | 10 | `t84-guido-r59-fork-corrupt-20261208.md` |
 | `userland` | 10 | `userland-divert-r80-20261211.md` |
@@ -53,7 +54,6 @@
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `ux` | 9 | `ux-capture-harness-r77-20261211.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
-| `dwc3` | 8 | `dwc3-v18-hwtest-plan-20261216.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `t83` | 8 | `t83-a-class-device-r60-20261208.md` |
@@ -1319,6 +1319,19 @@
 - `camera-ae-helper-20261017.md` — 相机 AE 上游正解落地：libcamera sensor helper（s5kjns / gc08a8）
 - `camera-vk127-20261017.md` — 相机在 vk127（M1-7.3 重放线）上跑通 + 容器侧 camera provider 缺口
 
+## `dwc3`（10）
+
+- `dwc3-v18-hwtest-incident-20261216.md` — dwc3 v18 Tier-2 硬件测试现象记录（2026-12-16，给交接会话）
+- `dwc3-v18-hwtest-plan-20261216.md` — dwc3 双连接器（G7）硬件验收可行性与计划（v18 备料，2026-12-16）
+- `dwc3-v18-rework-20261216.md` — dwc3 v18 rework — Thinh 2026-12-15 评审后的本地实现（2026-12-16）
+- `dwc3-v18-thinh-correspondence-20261216.md` — dwc3 v18 — Thinh Nguyen 往来邮件与评审历史（只读调查，2026-12-16）
+- `dwc3-v17-rebase-20261130.md` — dwc3 v16 → v17 rebase 到 v7.4-rc5（2026-11-30）
+- `dwc3-v16-20261125.md` — dwc3 v16 备料处置报告（2026-11-25）——**未投递，等放行**
+- `dwc3-g7-prep-20261121.md` — dwc3 v11 · G7 上机件备料（2026-11-21，主机侧）
+- `dwc3-v11-20261121.md` — dwc3 v11：sashiko 4 条逐条判定 + 改补丁 + 门禁（2026-11-21）
+- `dwc3-v10-plan-20261120.md` — dwc3 v9 → v10 备料方案（lane D，2026-11-20）
+- `dwc3-v9-plan-20261111.md` — dwc3 系列 v9 重构方案（Rob Herring 结构性反对 → port@0 双 endpoint + gpio-mux）
+
 ## `m6`（10）
 
 - `m6-merged-check-20261212.md` — M6（DSI-PHY v3）已取件复核 —— 内容级证据（2026-12-12 06:1x CST / 2026-12-11T22:1xZ）
@@ -1442,17 +1455,6 @@
 - `voice-models-ondevice-20261130.md` — 语音模型按设备实测换件：终稿 small-q8_0（快 2.1×）、partial base-q8_0（单次 0.6 s）（2026-11-30）
 - `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
 - `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
-
-## `dwc3`（8）
-
-- `dwc3-v18-hwtest-plan-20261216.md` — dwc3 双连接器（G7）硬件验收可行性与计划（v18 备料，2026-12-16）
-- `dwc3-v18-thinh-correspondence-20261216.md` — dwc3 v18 — Thinh Nguyen 往来邮件与评审历史（只读调查，2026-12-16）
-- `dwc3-v17-rebase-20261130.md` — dwc3 v16 → v17 rebase 到 v7.4-rc5（2026-11-30）
-- `dwc3-v16-20261125.md` — dwc3 v16 备料处置报告（2026-11-25）——**未投递，等放行**
-- `dwc3-g7-prep-20261121.md` — dwc3 v11 · G7 上机件备料（2026-11-21，主机侧）
-- `dwc3-v11-20261121.md` — dwc3 v11：sashiko 4 条逐条判定 + 改补丁 + 门禁（2026-11-21）
-- `dwc3-v10-plan-20261120.md` — dwc3 v9 → v10 备料方案（lane D，2026-11-20）
-- `dwc3-v9-plan-20261111.md` — dwc3 系列 v9 重构方案（Rob Herring 结构性反对 → port@0 双 endpoint + gpio-mux）
 
 ## `m4`（8）
 
