@@ -753,3 +753,4 @@
 | 720 | **#940** kdump 落盘件 mtime 停在 1970（crash kernel 时钟未同步）⇒ 按时间排序会漏读 panic 现场，把内核 panic 误判成「APSS 零痕迹硬复位」 | [940](sessions/940-kdump件mtime为1970排在旧件后-按时间排序漏读panic现场.md) |
 | 721 | **#941** 在役内核有 ADSP heap `reusable` bug 时，设备侧 `depmod -a` 也会触发同一 external abort：部署新 UTS 模块要在主机预生成 modules.dep，并 sync 后再切换 | [941](sessions/941-旧内核上部署新UTS模块别在设备跑depmod-同根因panic会丢事务.md) |
 | 722 | **#942** wlr_allocator_create_buffer 返回的 buffer 是 drop 不是 lock（n_locks=0）⇒ 误用 wlr_buffer_unlock 会触发断言 abort | [942](sessions/942-wlr_allocator_create_buffer返回的buffer是drop不是lock-误用wlr_buffer_unlock会触发断言abort.md) |
+| 723 | **#943** wlroots 渲染 pass 的 damage 是「输出 native buffer 坐标」——用 `wlr_output_transformed_resolution()` 会让 transform 90/270 的快照只画上部，留下约 1/3 黑带 | [943](sessions/943-wlr_render_pass的damage是buffer原生坐标-用output_transformed_resolution会在旋转过渡留1-3黑带.md) |

@@ -1,0 +1,348 @@
+diff --git a/src/output.c b/src/output.c
+index 42d0a9b..d26aeff 100644
+--- a/src/output.c
++++ b/src/output.c
+@@ -34,9 +34,15 @@
+ #include <wlr/types/wlr_output_layout.h>
+ #include <wlr/types/wlr_output_power_management_v1.h>
+ #include <wlr/types/wlr_xdg_shell.h>
++#include <wlr/render/allocator.h>
++#include <wlr/render/drm_format_set.h>
++#include <wlr/render/gles2.h>
+ #include <wlr/util/region.h>
+ #include <wlr/util/transform.h>
+ 
++#include <drm_fourcc.h>
++#include <math.h>
++
+ enum {
+   PROP_0,
+   PROP_WLR_OUTPUT,
+@@ -77,6 +83,12 @@ typedef struct _PhocOutputPrivate {
+   gboolean modeset_shield;
+   gboolean modeset_freeze;
+ 
++  /* Rotation animation (render-pass snapshots) */
++  struct wlr_texture    *rot_old_tex;
++  struct wlr_texture    *rot_new_tex;
++  gboolean               rot_active;
++  gint64                 rot_fade_start;
++
+   GSList  *blings;          /* (element-type: PhocBling) */
+   GSList  *debug_damage;    /* (element-type: PhocDebugDamageRegion) */
+ 
+@@ -567,6 +579,280 @@ render_cutouts (PhocOutput *self, PhocRenderContext *ctx)
+ }
+ 
+ 
++#define ROT_ANIM_MS_DEFAULT 350.0
++#define ROT_ANIM_ZOOM       0.06
++#define ROT_TIMEOUT_US      (4 * G_USEC_PER_SEC)
++
++static void
++phoc_output_rotation_reset (PhocOutput *self)
++{
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++
++  priv->rot_active = FALSE;
++  priv->rot_fade_start = 0;
++  g_clear_pointer (&priv->rot_old_tex, wlr_texture_destroy);
++  g_clear_pointer (&priv->rot_new_tex, wlr_texture_destroy);
++}
++
++static void
++phoc_output_clear_rotation (PhocOutput *self)
++{
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++
++  phoc_output_rotation_reset (self);
++  wlr_damage_ring_add_whole (&priv->damage_ring);
++  wlr_output_schedule_frame (self->wlr_output);
++}
++
++/*
++ * Render what the output currently shows into an offscreen buffer and return
++ * it as a wlroots texture. This only uses the wlroots render pass API: no raw
++ * GL, no pixel readback, and the buffer is locked for the lifetime of the
++ * texture.
++ */
++static struct wlr_texture *
++phoc_output_snapshot_scene (PhocOutput *self)
++{
++  PhocServer *server = phoc_server_get_default ();
++  PhocRenderer *renderer = phoc_server_get_renderer (server);
++  struct wlr_output *wlr_output = self->wlr_output;
++  struct wlr_renderer *wlr_renderer = wlr_output->renderer;
++  struct wlr_allocator *allocator = phoc_renderer_get_wlr_allocator (renderer);
++  const struct wlr_drm_format_set *formats;
++  const struct wlr_drm_format *fmt = NULL;
++  struct wlr_drm_format_set linear = {0};
++  struct wlr_buffer *buffer = NULL;
++  struct wlr_render_pass *pass;
++  struct wlr_texture *texture;
++  pixman_region32_t damage;
++  PhocRenderContext ctx;
++  int w = wlr_output->width, h = wlr_output->height;
++
++  if (!wlr_renderer || !wlr_renderer_is_gles2 (wlr_renderer) ||
++      !allocator || w <= 0 || h <= 0)
++    return NULL;
++
++  /* Prefer a primary (scanout) format so the snapshot dmabuf uses the same
++   * modifier/tiling class the driver already renders into every frame. */
++  formats = wlr_output_get_primary_formats (wlr_output, allocator->buffer_caps);
++  if (formats)
++    fmt = wlr_drm_format_set_get (formats, DRM_FORMAT_XRGB8888);
++  if (!fmt && formats)
++    fmt = wlr_drm_format_set_get (formats, DRM_FORMAT_ARGB8888);
++  if (fmt)
++    buffer = wlr_allocator_create_buffer (allocator, w, h, fmt);
++  if (!buffer) {
++    wlr_drm_format_set_add (&linear, DRM_FORMAT_XRGB8888, DRM_FORMAT_MOD_LINEAR);
++    fmt = wlr_drm_format_set_get (&linear, DRM_FORMAT_XRGB8888);
++    if (fmt)
++      buffer = wlr_allocator_create_buffer (allocator, w, h, fmt);
++    wlr_drm_format_set_finish (&linear);
++  }
++  if (!buffer) {
++    g_warning ("Rotation animation: failed to allocate snapshot buffer");
++    return NULL;
++  }
++
++  pass = wlr_renderer_begin_buffer_pass (wlr_renderer, buffer, NULL);
++  if (!pass) {
++    /* wlr_allocator_create_buffer() hands over an unlocked buffer: the
++     * creator owns a drop, not a lock (wlr_buffer_init leaves n_locks == 0). */
++    wlr_buffer_drop (buffer);
++    return NULL;
++  }
++
++  /* phoc_renderer_render_output() expects damage in buffer-local coordinates
++   * (it transforms boxes with phoc_output_transform_box() before testing them
++   * against ctx->damage, like the damage ring does during normal rendering).
++   * The snapshot buffer is w x h = the native output size; the transformed
++   * resolution swaps width and height for 90/270 rotations, which would leave
++   * the bottom (h - w) rows unrendered and black. */
++  pixman_region32_init_rect (&damage, 0, 0, w, h);
++  ctx = (PhocRenderContext){
++    .output = self,
++    .damage = &damage,
++    .alpha = 1.0,
++    .render_pass = pass,
++  };
++  phoc_renderer_render_output (renderer, self, &ctx);
++  render_cutouts (self, &ctx);
++  pixman_region32_fini (&damage);
++
++  if (!wlr_render_pass_submit (pass)) {
++    wlr_buffer_drop (buffer);
++    return NULL;
++  }
++
++  /* wlr_texture_from_buffer() locks the buffer for the lifetime of the
++   * texture, so the snapshot stays valid until the animation ends. */
++  texture = wlr_texture_from_buffer (wlr_renderer, buffer);
++  wlr_buffer_drop (buffer);
++  if (!texture)
++    g_warning ("Rotation animation: failed to create snapshot texture");
++  return texture;
++}
++
++/*
++ * Called right before a new transform is committed: snapshot the current
++ * frame so we can keep showing it (rotated into the new orientation) while
++ * the layer surfaces re-layout and then cross-fade to the new layout.
++ */
++static gboolean
++phoc_output_begin_rotation (PhocOutput *self, enum wl_output_transform new_tr)
++{
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++  struct wlr_output *wlr_output = self->wlr_output;
++  enum wl_output_transform old_tr = wlr_output->transform;
++
++  if (g_strcmp0 (g_getenv ("PHOC_ROTATION_ANIM"), "0") == 0)
++    return FALSE;
++  if (!wlr_output->enabled || wlr_output->width <= 0 || wlr_output->height <= 0 ||
++      old_tr == new_tr)
++    return FALSE;
++  /* Only plain rotations */
++  if (old_tr >= WL_OUTPUT_TRANSFORM_FLIPPED || new_tr >= WL_OUTPUT_TRANSFORM_FLIPPED)
++    return FALSE;
++
++  phoc_output_rotation_reset (self);
++
++  priv->rot_old_tex = phoc_output_snapshot_scene (self);
++  if (!priv->rot_old_tex)
++    return FALSE;
++
++  priv->rot_active = TRUE;
++  priv->rot_fade_start = 0;
++  return TRUE;
++}
++
++static double
++rotation_anim_ms (void)
++{
++  const char *env = g_getenv ("PHOC_ROTATION_ANIM_MS");
++
++  if (env) {
++    int ms = atoi (env);
++    if (ms > 0)
++      return ms;
++  }
++  return ROT_ANIM_MS_DEFAULT;
++}
++
++static double
++rotation_ease_in_out_cubic (double t)
++{
++  return t < 0.5 ? 4 * t * t * t : 1 - pow (-2 * t + 2, 3) / 2;
++}
++
++/* Returns TRUE if the frame was handled by the rotation animation */
++static gboolean
++phoc_output_draw_rotation (PhocOutput *self)
++{
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++  struct wlr_output *wlr_output = self->wlr_output;
++  int w = wlr_output->width, h = wlr_output->height;
++  gint64 now = g_get_monotonic_time ();
++  double anim_ms = rotation_anim_ms ();
++  double p, ease, zoom;
++  float alpha_old, alpha_new = 1.0f;
++  struct wlr_box old_box;
++  struct wlr_output_state pending;
++  struct wlr_render_pass *pass;
++  struct wlr_buffer *buffer;
++  pixman_region32_t damage;
++
++  if (!priv->rot_active)
++    return FALSE;
++
++  /* Phase 1: keep the frozen last frame on screen until the layer surfaces
++   * have re-laid out (bounded by the layout transaction timeout). */
++  if (priv->modeset_freeze)
++    return TRUE;
++
++  if (!priv->rot_new_tex) {
++    /* Phase 2 starts: snapshot the new layout once */
++    priv->rot_new_tex = phoc_output_snapshot_scene (self);
++    if (!priv->rot_new_tex) {
++      phoc_output_clear_rotation (self);
++      return FALSE;
++    }
++    priv->rot_fade_start = now;
++  }
++
++  p = (now - priv->rot_fade_start) / 1000.0 / anim_ms;
++  if (p >= 1.0 || now - priv->rot_fade_start > ROT_TIMEOUT_US) {
++    phoc_output_clear_rotation (self);
++    return FALSE;
++  }
++  ease = rotation_ease_in_out_cubic (p);
++  zoom = 1.0 - ROT_ANIM_ZOOM * ease;
++  alpha_old = (float) (1.0 - ease);
++
++  wlr_output_state_init (&pending);
++  pixman_region32_init_rect (&damage, 0, 0, w, h);
++  wlr_output_state_set_damage (&pending, &damage);
++
++  if (!wlr_output_configure_primary_swapchain (wlr_output, &pending,
++                                               &wlr_output->swapchain))
++    goto out;
++  buffer = wlr_swapchain_acquire (wlr_output->swapchain);
++  if (!buffer)
++    goto out;
++  pass = wlr_renderer_begin_buffer_pass (wlr_output->renderer, buffer, NULL);
++  if (!pass) {
++    wlr_buffer_unlock (buffer);
++    goto out;
++  }
++
++  wlr_render_pass_add_rect (pass, &(struct wlr_render_rect_options){
++    .color = { 0.0f, 0.0f, 0.0f, 1.0f },
++    .blend_mode = WLR_RENDER_BLEND_MODE_NONE,
++  });
++
++  /* New layout underneath (already rendered for the new output transform),
++   * the old frame on top, fading out while it shrinks slightly. The DRM
++   * output transform changed at commit time, so the frozen old frame is
++   * shown rotated into the new orientation by scanout. */
++  wlr_render_pass_add_texture (pass, &(struct wlr_render_texture_options){
++    .texture = priv->rot_new_tex,
++    .dst_box = { .width = w, .height = h },
++    .alpha = &alpha_new,
++    .transform = WL_OUTPUT_TRANSFORM_NORMAL,
++    .filter_mode = WLR_SCALE_FILTER_BILINEAR,
++    .blend_mode = WLR_RENDER_BLEND_MODE_PREMULTIPLIED,
++  });
++
++  old_box = (struct wlr_box){
++    .width = (int) lround (w * zoom),
++    .height = (int) lround (h * zoom),
++  };
++  old_box.x = (w - old_box.width) / 2;
++  old_box.y = (h - old_box.height) / 2;
++  wlr_render_pass_add_texture (pass, &(struct wlr_render_texture_options){
++    .texture = priv->rot_old_tex,
++    .dst_box = old_box,
++    .alpha = &alpha_old,
++    .transform = WL_OUTPUT_TRANSFORM_NORMAL,
++    .filter_mode = WLR_SCALE_FILTER_BILINEAR,
++    .blend_mode = WLR_RENDER_BLEND_MODE_PREMULTIPLIED,
++  });
++
++  if (!wlr_render_pass_submit (pass)) {
++    wlr_buffer_unlock (buffer);
++    goto out;
++  }
++  wlr_output_state_set_buffer (&pending, buffer);
++  wlr_buffer_unlock (buffer);
++
++  wlr_output_commit_state (wlr_output, &pending);
++
++ out:
++  pixman_region32_fini (&damage);
++  wlr_output_state_finish (&pending);
++  wlr_output_schedule_frame (wlr_output);
++  return TRUE;
++}
++
++
+ PHOC_TRACE_NO_INLINE static void
+ phoc_output_draw (PhocOutput *self)
+ {
+@@ -584,6 +870,9 @@ phoc_output_draw (PhocOutput *self)
+   if (!wlr_output->enabled)
+     return;
+ 
++  if (phoc_output_draw_rotation (self))
++    return;
++
+   /* Mode/transform change in progress: keep showing the last frame */
+   if (priv->modeset_freeze)
+     return;
+@@ -1146,6 +1435,8 @@ phoc_output_finalize (GObject *object)
+   PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
+   PhocDesktop *desktop = phoc_server_get_desktop (phoc_server_get_default ());
+ 
++  phoc_output_rotation_reset (self);
++
+   self->wlr_output->data = NULL;
+   self->wlr_output = NULL;
+ 
+@@ -2113,7 +2404,14 @@ output_manager_apply_config (PhocDesktop                        *desktop,
+     if (test_only) {
+       ok &= wlr_output_test_state (wlr_output, &pending);
+     } else {
++      if (config_head->state.enabled &&
++          (pending.committed & WLR_OUTPUT_STATE_TRANSFORM) &&
++          pending.transform != wlr_output->transform)
++        phoc_output_begin_rotation (output, pending.transform);
++
+       ok &= wlr_output_commit_state (wlr_output, &pending);
++      if (!ok)
++        phoc_output_clear_rotation (output);
+ 
+       phoc_output_set_layout_pos (output, oc);
+ 

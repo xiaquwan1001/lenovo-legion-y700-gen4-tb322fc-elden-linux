@@ -15,7 +15,11 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-16 20:3x CST（**r117 上机实验**；上一条 = 2026-12-16 19:0x CST r116 五 lane））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-16 22:1x CST（**r119 目视反馈修复**；上一条 = 2026-12-16 20:3x CST r117 上机实验））
+> **★ 2026-12-16 22:1x CST（r119：用户目视 — A 分栏通过；B 旋转过渡底部 1/3 全黑 → 定因修复）**：
+> ① **A（分栏 D5/D6）用户目视验收通过**（「a 的效果正确」）；在役 stevia 仍 D5 `8b13616a…19ab`。
+> ② **T136 底部 1/3 黑带根因**：r117 snapshot damage 用 `wlr_output_transformed_resolution()`（== 输出 buffer 契约要用原生坐标；transform 90/270 交换宽高后只盖顶部 1904 行，底部 1136 行 = 37.37% 黑带，`PITFALLS #943`）；修法 = damage 改 `(0,0,w,h)` 原生 buffer 尺寸；修前 90→normal 底部 1/3 黑 100.0% → 修后 12 次旋转/9 张过渡帧均 0.0%；稳定性 `hc=0 rec=0 gres=0 failed=0`；新件 **r119 `cc4052b7…`** 在役（回滚件 `/root/phoc-r117-v2` / freeze `8e8b7219…`）；账 = `reports/t136-rot-anim-bottom-black-r119-20261216.md`、`reports/review-r119-20261216.md`。
+> ③ 遗留：r117 过渡中间帧旧帧方向（侧向/倒置）未改，待用户复看。
 > **★ 2026-12-16 20:3x CST（r117 上机实验：分栏键盘 D5/D6 真机验证 + T136 旋转动画件）**：
 > ① **分栏键盘 D5/D6 真机 PASS**：D5 上线新件 **`8b13616a…19ab`**（Split 下长按 q 无弹窗、e 对照仅 `è é ê ë ē`、hint 1..0 仍在、逐键得 `abqeuio`、几何同 v3）；D6 `scripts/device-ctl` 0004+0005 应用（`--selftest` 100/100），竖屏 `Transform: normal`、TouchPoints 残差 2.5/3.8/3.8 px、5 点回放 `abq v v`。回滚件 v3 `fc67b798…a439`；账 = `reports/stevia-d5d6-device-r117-20261216.md`。
 > ② **T136 旋转动画**：v1（r116 草案）上机第 2 次旋转 SIGABRT（`wlr_buffer_unlock` 断言，`PITFALLS #942`）→ 自动回滚；修订 3 处 unlock→drop 后 v2 **`2533c1f2…`** 在役：10 次旋转 + ~14 min 观察 `hc=0 rec=0 failed=0`、60 张 grim 全非黑；R1 PASS / R2 PARTIAL（中间帧方向需目视）/ R3 未证实（真触摸）/ R4 PASS / R5 PASS。回滚件 freeze `8e8b7219…`；账 = `reports/t136-rot-anim-device-r117-20261216.md`。

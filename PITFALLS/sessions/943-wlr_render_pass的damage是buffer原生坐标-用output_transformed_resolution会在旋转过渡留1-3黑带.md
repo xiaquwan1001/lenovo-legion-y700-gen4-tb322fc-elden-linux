@@ -1,0 +1,6 @@
+# #943 wlroots 渲染 pass 的 damage 是「输出 native buffer 坐标」——用 `wlr_output_transformed_resolution()` 会让 transform 90/270 的快照只画上部，留下约 1/3 黑带
+
+- **场景**：phoc 旋转过渡动画（r117 v2，`phoc_output_snapshot_scene()`）渲染离屏快照时，把 damage 设为 `wlr_output_transformed_resolution(output)` 尺寸（注释误当 layout coordinates）。
+- **事实**：`phoc_renderer_render_output()` / `render_texture()` 的 damage 契约是**输出原生 buffer 坐标**（`src/render.c:210-231` 经 `phoc_output_transform_box()` 换到 buffer 坐标再求交；wlroots `wlr_damage_ring_rotate_buffer()` 按 `buffer->width/height` 裁剪）。快照 buffer = `wlr_output->width/height`（原生 mode 1904×3040）。`wlr_output_transformed_resolution()` 在 transform 90/270（奇数）时**交换宽高** ⇒ damage = 3040×1904，与 buffer 求交后只覆盖顶部 1904 行；底部 `3040−1904 = 1136` 行 = **37.37% ≈ 1/3** 既不 clear 也不画 surface（新 dmabuf 零值）⇒ 纯黑。含 90/270 的任一旋转必有此黑带（target=normal 时落在竖屏底部 1/3）。
+- **判据/修法**：给 snapshot render 的 damage 用 buffer 尺寸 `pixman_region32_init_rect(&damage, 0, 0, w, h)`（w/h = `wlr_output->width/height`），不要用 `wlr_output_transformed_resolution()`；修后 12 次旋转 / 9 张过渡帧（a3/b2/b3 未命中淡出窗）的底部 1/3 与四边 37.4% 条带黑像素 = **0.0%**（修前 99–100%）。过渡段视觉可用亮色测试壁纸 + 高采样抓帧 + 区域黑占比机判。
+- **账**：`reports/t136-rot-anim-bottom-black-r119-20261216.md`、`patches-userland/phoc-rotation-anim-r119-20261216/`、`reports/review-r119-20261216.md`。
