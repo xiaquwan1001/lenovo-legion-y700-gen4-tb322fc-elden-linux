@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1615
+- 报告总数：1617
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -63,6 +63,7 @@
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
 | `aw86927` | 6 | `aw86927-v5-bot-triage-r72-20261210.md` |
 | `m8` | 6 | `m8-krzysztof-r114-20261216.md` |
+| `ath12k` | 5 | `ath12k-vht-p40-20261216.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
@@ -78,7 +79,6 @@
 | `tmp` | 5 | `tmp-cleanup-l-20261209.md` |
 | `usb` | 5 | `usb-charging-dualport-20261126.md` |
 | `warn` | 5 | `warn-cleanup-and-index-slim-20261212.md` |
-| `ath12k` | 4 | `ath12k-rescan-r68-20261209.md` |
 | `audio` | 4 | `audio-boot-race-20261204.md` |
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
@@ -135,6 +135,7 @@
 | `r35` | 3 | `r35-reset-audit-laneA-timeline-20261206.md` |
 | `rayburst` | 3 | `rayburst-ab-20261127.md` |
 | `t127` | 3 | `t127-e3-r93-20261213.md` |
+| `t136` | 3 | `t136-rot-anim-bottom-black-r119-20261216.md` |
 | `t36` | 3 | `t36-e2e-20261202-b.md` |
 | `t55` | 3 | `t55-backspace-regression-20261203.md` |
 | `t57` | 3 | `t57-mounts-next-experiment-20261130.md` |
@@ -192,7 +193,6 @@
 | `t106` | 2 | `t106-mobian-ci-20261204.md` |
 | `t120` | 2 | `t120-deploy-r76-20261211.md` |
 | `t134` | 2 | `t134-fstrim-20261216.md` |
-| `t136` | 2 | `t136-rot-anim-device-r117-20261216.md` |
 | `t14` | 2 | `t14-s3s4s6-offline-verify-20261114.md` |
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
@@ -1557,6 +1557,14 @@
 - `m8-rsc-ownership-20261031.md` — M8 RSC 归属静态取证：RSC/RSCC 是否属于 MDSS 可复位域（2026-10-31）
 - `m8-dispcc-v2-20261029.md` — M8 dispcc v2：复位落点迁到显示侧（msm_mdss_reset）— 2026-10-29
 
+## `ath12k`（5）
+
+- `ath12k-vht-p40-20261216.md` — P40 Pro 5 GHz 热点连不上：phymode 假设证伪 + 全频段 scan 兜底复现（2026-12-16 20:00–21:13 CST）
+- `ath12k-rescan-r68-20261209.md` — ath12k-rescan 饥饿修复：drop-in 最小改 + 对照/修法两轮上机（第六十八轮 lane b，2026-12-09）
+- `ath12k-vht-ab-r66-20261209.md` — ath12k VHT-only 降级：A/B 上机（第六十六轮，2026-12-09 10:00–10:15）
+- `ath12k-vht-ab-r67-20261209.md` — ath12k VHT-only 降级：判据修复 + 重编 + 零写盘上机（第六十七轮，2026-12-09 10:34–10:55）
+- `ath12k-vht-only-r65-20261208.md` — ath12k VHT-only BSS 降级 — 第六十五轮 lane f
+
 ## `build`（5）
 
 - `build-env-cross-vs-podman-20261128.md` — 交叉编 sysroot vs podman：长期手动管理负担评估（2026-11-28，用户提问）
@@ -1676,13 +1684,6 @@
 - `warn-triage-20261212.md` — check-doctor WARN 逐条归类 + §49 A3 三态（T129 方案 B）— 2026-12-12 第八十八轮 lane G1
 - `warn-triage-r90-20261212.md` — check-doctor WARN 逐条归类 — 2026-12-12（r90，主会话）
 - `warn-remediation-20261125.md` — 收尾 WARN 治理（2026-11-25 晚）—— 6 条 → 3 条，每条都给复现/取舍
-
-## `ath12k`（4）
-
-- `ath12k-rescan-r68-20261209.md` — ath12k-rescan 饥饿修复：drop-in 最小改 + 对照/修法两轮上机（第六十八轮 lane b，2026-12-09）
-- `ath12k-vht-ab-r66-20261209.md` — ath12k VHT-only 降级：A/B 上机（第六十六轮，2026-12-09 10:00–10:15）
-- `ath12k-vht-ab-r67-20261209.md` — ath12k VHT-only 降级：判据修复 + 重编 + 零写盘上机（第六十七轮，2026-12-09 10:34–10:55）
-- `ath12k-vht-only-r65-20261208.md` — ath12k VHT-only BSS 降级 — 第六十五轮 lane f
 
 ## `audio`（4）
 
@@ -2048,6 +2049,12 @@
 - `t127-d1-tools-r78-20261211.md` — T127 D1 出件：`ds-probe` + `uhid-kbd`（r78 lane A，L0 复核后补写）
 - `t127-e5-calibration-r78-20261211.md` — T127 D2 E5 触摸落点三点标定 + D4 指针源（r78 lane B，2026-12-11）
 
+## `t136`（3）
+
+- `t136-rot-anim-bottom-black-r119-20261216.md` — T136 · 旋转过渡「底部三分之一全黑」定因 + 修复（r119 lane A，2026-12-16）
+- `t136-rot-anim-device-r117-20261216.md` — T136 · 旋转过渡动画件（render_pass 快照）构建 + 设备窗验收（r117 lane B，2026-12-16）
+- `t136-rot-anim-r116-20261216.md` — T136 · 旋转过渡动画 WIP GPU lockup 根因 + 纯 wlroots render_pass 快照草案（r116，2026-12-16）
+
 ## `t36`（3）
 
 - `t36-e2e-20261202-b.md` — T36 第二条路线（route ①）落地并上机复跑：两条手势流程 **真的关掉了窗口**（2026-12-02）
@@ -2339,11 +2346,6 @@
 
 - `t134-fstrim-20261216.md` — T134 ⑤ 补充单变量：`fstrim` 路径 → 硬复位判否（2026-12-16）
 - `t134-reset-repro-20261214.md` — T134 ⑤ 单变量复位复现：`cell` 启停 ×10 + 静置 2 h 对照（2026-12-14）
-
-## `t136`（2）
-
-- `t136-rot-anim-device-r117-20261216.md` — T136 · 旋转过渡动画件（render_pass 快照）构建 + 设备窗验收（r117 lane B，2026-12-16）
-- `t136-rot-anim-r116-20261216.md` — T136 · 旋转过渡动画 WIP GPU lockup 根因 + 纯 wlroots render_pass 快照草案（r116，2026-12-16）
 
 ## `t14`（2）
 
