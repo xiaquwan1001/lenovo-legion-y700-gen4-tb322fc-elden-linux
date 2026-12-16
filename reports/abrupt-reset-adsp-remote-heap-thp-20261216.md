@@ -52,8 +52,8 @@
    （实测 `always madvise [never]`），仅降低 THP fallback 概率、不修根因，重启回 `always`。
    根治 = 打上 `730aae8cf388`（`reusable;` → `no-map;`）新出 DTB/boot.img 上机。
 
-7. **另一种独立失败模式（勿混）**：12-15 22:21 那次没有 kdump 件，日志先有 239 条 `qcom-prm/gprsvc CMD timeout`，随后 `msm_dpu: hangcheck detected gpu lockup` / recovery，
-   显示 GPU 先卡约 10 min 后复位；与 ADSP heap/THP 这两次无关，另案跟踪。
+7. **另一种独立失败模式（勿混；用户裁定不追，仅记录）**：12-15 22:21 那次没有 kdump 件，日志先有 239 条 `qcom-prm/gprsvc CMD timeout`，随后 `msm_dpu: hangcheck detected gpu lockup` / recovery，
+   显示 GPU 先卡约 10 min 后复位；与 ADSP heap/THP 这两次无关。**2026-12-16 用户裁定**：可能和当时做的 phoc 插件工作有关，目前无复现条件，不追；除非将来再自然复现，否则不另案。
 
 ## §1 两次复位与 kdump 件对账
 
