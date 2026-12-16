@@ -21,7 +21,7 @@
 - **设备等价**：同型号多台**物理地位完全等价**，唯一差异 = 容量；身份 = **(SN, hwboardid, 容量)**；任务按单元**当前状态**分派，
   产出必须**设备无关**（运行时读实际 GPT/DT）；称 **U1 / U2**；备份 `backup/<SN>-<容量档>/`；**禁用** `new-tablet` 与「两轨分机」。→ `DEVICE/README.md`
 - **存储与文档**：容量按体量一次给足、扩容首选回收 Android 专属分区（`DEVICE/README.md` §3），不写死配置；文档唯一入口 `INDEX.md`（§0 状态摘要、§2 入口阶梯）。
-- **构建抢槽位**：内核构建全走 `kbuild()`（`scripts/env-build.sh`）⇒ 内部经 `slots run` 持槽（禁手写 take/drop 配对）、并行度用**授予值**；
+- **构建抢槽位**：内核构建全走 `kbuild()`（`scripts/env-build.sh`）⇒ 槽位由它内部持/放（`build-slot take/drop`；不要在外面手写配对）、并行度用**授予值**；
   `ELDEN_NO_SLOT=1` 关掉（A/B 测量）、`ELDEN_SLOT_STRICT=1` 改成「拿不到就不编」；非 kbuild 构建才手动 `slots`（全局规则 17/22/31）。
 - **chroot 构建免密入口**：phosh/phoc 一类只走 `sudo -n /usr/local/sbin/elden-chroot-build <源树> --name <名> [--test <名>…] -- <meson 参数…>`；
   封装 = `scripts/build-phosh-fork-tests.sh --detach`；**不要再写 `sudo bash scripts/...`**（不在免密面内）。→ `.pi/AGENT-OPS.md` §8.1
