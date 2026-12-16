@@ -1,0 +1,60 @@
+/home/xuqianhui/y700-elden/patches/upstream/camss-20261209/v3-0000-cover-letter.patch
+/home/xuqianhui/y700-elden/patches/upstream/camss-20261209/v3-0001-media-qcom-camss-csid-unwind-the-power-on-path-wi.patch
+OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<bryan.odonoghue@linaro.org>
+RCPT TO:<linux-media@vger.kernel.org>
+RCPT TO:<mchehab@kernel.org>
+RCPT TO:<loic.poulain@oss.qualcomm.com>
+RCPT TO:<vladimir.zapolskiy@linaro.org>
+RCPT TO:<vijay.tumati@oss.qualcomm.com>
+RCPT TO:<linux-arm-msm@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: bryan.odonoghue@linaro.org,
+	linux-media@vger.kernel.org
+Cc: mchehab@kernel.org,
+	loic.poulain@oss.qualcomm.com,
+	vladimir.zapolskiy@linaro.org,
+	vijay.tumati@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/1] media: qcom: camss: csid: unwind the power-on path with one error label
+Date: Wed, 16 Dec 2026 12:23:09 +0800
+Message-ID: <20261216042310.3583631-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: 250 
+OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<bryan.odonoghue@linaro.org>
+RCPT TO:<linux-media@vger.kernel.org>
+RCPT TO:<mchehab@kernel.org>
+RCPT TO:<loic.poulain@oss.qualcomm.com>
+RCPT TO:<vladimir.zapolskiy@linaro.org>
+RCPT TO:<vijay.tumati@oss.qualcomm.com>
+RCPT TO:<linux-arm-msm@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: bryan.odonoghue@linaro.org,
+	linux-media@vger.kernel.org
+Cc: mchehab@kernel.org,
+	loic.poulain@oss.qualcomm.com,
+	vladimir.zapolskiy@linaro.org,
+	vijay.tumati@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 1/1] media: qcom: camss: csid: unwind the power-on path with one error label
+Date: Wed, 16 Dec 2026 12:23:10 +0800
+Message-ID: <20261216042310.3583631-2-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216042310.3583631-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261216042310.3583631-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: 250 
