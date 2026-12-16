@@ -25,6 +25,7 @@
 #   b24        仅 2.4 GHz（测「别的频段」是否就够）
 #   rep5745    连续 25 次单频 5745 扫描（测「时长/跨过 bmiss 窗口」是否就够）
 #   roc        离频 14 s（`iw roc 5180 14000`，不扫描只离频；测「离频」本身）
+#   offc100 / offc1000  纯离频 100 ms / 1000 ms（`iw dev wlan0 offchannel 5180 <ms>`，不扫描）
 # 环境变量：
 #   DBG=1      先写 debug_mask=0x102(WMI|MGMT)（需 root），并计入 mgmt rx 事件数
 # 退出码：0 = PASS（无新增 reason 2 且 beacon rx 增长）；1 = FAIL；2 = 用法/前置错误
@@ -40,7 +41,7 @@ WINDOW="${3:-45}"
 IFACE="${4:-wlan0}"
 
 case "$VARIANT" in
-none | full | full_trig | f5745 | f5180 | s2412 | b5 | b24 | rep5745 | roc) ;;
+none | full | full_trig | f5745 | f5180 | s2412 | b5 | b24 | rep5745 | roc | offc100 | offc1000) ;;
 *)
 	sed -n '2,30p' "$0"
 	exit 2
@@ -108,7 +109,9 @@ rep5745)
 		n=$((n + 1))
 	done
 	;;
-roc) iw dev "$IFACE" roc 5180 14000 >/dev/null 2>&1 || rc=$? ;;
+roc) iw dev "$IFACE" roc start 5180 14000 >/dev/null 2>&1 || rc=$? ;;
+offc100) iw dev "$IFACE" offchannel 5180 100 >/dev/null 2>&1 || rc=$? ;;
+offc1000) iw dev "$IFACE" offchannel 5180 1000 >/dev/null 2>&1 || rc=$? ;;
 esac
 tcmd=$(date +%s)
 

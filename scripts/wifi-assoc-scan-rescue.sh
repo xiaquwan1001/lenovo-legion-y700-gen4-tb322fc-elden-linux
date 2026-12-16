@@ -1,6 +1,6 @@
 #!/bin/sh
-# wifi-assoc-scan-rescue.sh — 草案（未上机定稿）：关联后触发一次全频段扫描，
-# 绕过 WCN7850 固件对部分 5 GHz 热点「关联后不上送 beacon / 报 bmiss」的状态（见 §根因）
+# wifi-assoc-scan-rescue.sh — 草案（未上机定稿）：关联后做一次短离频（或全频段 scan trigger），
+# 绕开 WCN7850 固件对部分 5 GHz 热点「关联后不上送 beacon / 报 bmiss」的状态（见报告 §6–§10）
 #
 # 背景（reports/ath12k-vht-p40-20261216.md）：
 #   平板（WCN7850/ath12k）关联 P40 Pro 5 GHz 热点（5745/ch149/VHT80，无 HE）后
@@ -21,13 +21,18 @@
 #   RESCUE_DELAY   关联→触发前的等待秒数（默认 0；实测 reason2 在 assoc 后 ~6.4 s，
 #                  必须 ≤ ~3 s；脚本会等 authorized: yes 后再等这么长）
 #   RESCUE_AUTH_WAIT  等 authorized: yes 的最长秒数（默认 4）
-# 触发动作：`iw dev <iface> scan trigger`（异步；全频段）。失败只记日志，不重试。
+#   RESCUE_FREQ       离频目标（MHz，默认 5180；必需是合法/非当前信道，避免当前信道）
+#   RESCUE_DUR_MS     纯离频时长 ms（默认 200；实测 100 ms 即可）
+# 触发动作：先 `iw dev <iface> offchannel <freq> <ms>`（纯离频，不扫描；实测 100 ms 即救活）；
+# 若该命令失败再退到 `iw dev <iface> scan trigger`（全频段异步）。失败只记日志，不重试。
 set -u
 
 IFACE="${RESCUE_IFACE:-wlan0}"
 RESCUE_SSIDS="${RESCUE_SSIDS:-}"
 DELAY="${RESCUE_DELAY:-0}"
 AUTH_WAIT="${RESCUE_AUTH_WAIT:-4}"
+RESCUE_FREQ="${RESCUE_FREQ:-5180}"
+RESCUE_DUR_MS="${RESCUE_DUR_MS:-200}"
 MODE=loop
 QUIET=0
 
@@ -83,11 +88,15 @@ rescue_one() {
 		return 1
 	fi
 	[ "$DELAY" -gt 0 ] 2>/dev/null && sleep "$DELAY"
-	if iw dev "$IFACE" scan trigger >/dev/null 2>&1; then
-		log "bssid=$bssid authorized → 已提交全频段 scan trigger"
+	if iw dev "$IFACE" offchannel "$RESCUE_FREQ" "$RESCUE_DUR_MS" >/dev/null 2>&1; then
+		log "bssid=$bssid authorized → 已做纯离频 ${RESCUE_FREQ}MHz/${RESCUE_DUR_MS}ms"
 		return 0
 	fi
-	log "bssid=$bssid scan trigger 失败"
+	if iw dev "$IFACE" scan trigger >/dev/null 2>&1; then
+		log "bssid=$bssid authorized → offchannel 失败，已提交全频段 scan trigger"
+		return 0
+	fi
+	log "bssid=$bssid offchannel/scan trigger 均失败"
 	return 1
 }
 
