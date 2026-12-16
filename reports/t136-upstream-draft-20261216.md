@@ -53,14 +53,16 @@ wlroots 面 r116 已查（0.20.2 无 output transform transition API；`wlr_scen
 
 ### 3.1 提交拆分（按 recipe 顺序）
 
-| # | 角色 | 目录/来源 | 内容 | 改动面 | 备注 |
-|---|---|---|---|---|---|
-| 1 | **prep** | `patches-userland/phoc-rotation-anim-20261215/0002-layout-transaction-dont-wait-for-configures-that-never-ack.patch` | layout transaction 不再等永不 ack 的 configure：未 map 的 layer surface 不进事务；unmap/destroy 时离开事务；abort 时 generation++ 丢弃 stale ack | `src/layer-surface.{c,h}`, `src/layout-transaction.{c,h}`, `src/output.c` | 独立 bugfix，可先单独 MR / 也可作为本 MR 首枚 prep；直接解决 3 s `Timeout` 与 freeze/shield 卡住 |
-| 2 | **prep** | `patches-userland/phoc-rotation-anim-20261215/0003-layer-shell-effects-keep-folded-drag-surfaces-folded.patch` | 折叠态 drag layer surface 在尺寸变化（旋转）时立刻套用新的 folded margin，避免顶栏露出旧内容 | `src/layer-shell-effects.c` | 独立修复；建议**拆成单独 MR**（或维护者要求时从本 MR 拿掉），不进动画讨论主线 |
-| 3 | **feature（freeze 档）** | `patches-userland/phoc-rotation-anim-20261215/0001-output-freeze-last-frame-instead-of-black-shield.patch` | MODE/SCALE/TRANSFORM 触发布局事务时冻结上一帧而不是 raise 黑色 OutputShield；事务结束 damage whole 重绘 | `src/output.c` | 可先独立合入：解决「旋转黑屏」；上游化时**去掉 `PHOC_MODESET_SHIELD` 环境变量逃生口**（或按维护者意见处理） |
-| 4 | **feature（动画）** | `patches-userland/phoc-rotation-anim-r119-20261216/0001-output-rotation-animation-render-pass.patch` | 旋转过渡动画：render-pass 快照旧/新场景（`wlr_allocator_create_buffer` + `wlr_texture_from_buffer`），新帧上叠旧帧交叉淡出 + 轻微缩放收拢（默认 350 ms）；零原生 GL、零 readback | `src/output.c`（约 +293 行） | 依赖 #3 的 `modeset_freeze`；合入前做 §3.2 清理 |
+**已生成上游 draft 序列**：`patches-userland/phoc-upstream-draft-20261216/series/`（4 枚 `git format-patch`，基座 main `51808950fc`，README 同目录）。
 
-合计（4 枚按序叠到 main）：
+| # | 角色 | 序列文件（来自本地来源） | 内容 | 改动面 | 备注 |
+|---|---|---|---|---|---|
+| 1 | **feature（freeze）** | `0001-output-Freeze-last-frame-instead-of-raising-shield-o.patch`（来自 r113 0001，去 `PHOC_MODESET_SHIELD`） | MODE/SCALE/TRANSFORM 触发布局事务时冻结上一帧而不是 raise 黑色 OutputShield；事务结束 damage whole 重绘 | `src/output.c` | 必须排第一位：0002 的 output.c hunk 以本枚为上下文；可独立合入 |
+| 2 | **prep** | `0002-layout-transaction-Don-t-wait-for-configures-that-ne.patch`（来自 r113 0002） | layout transaction 不再等永不 ack 的 configure：未 map 的 layer surface 不进事务；unmap/destroy 时离开事务；abort 时 generation++ 丢弃 stale ack；事务不 active 时不报 configure_sent | `src/layer-surface.{c,h}`, `src/layout-transaction.{c,h}`, `src/output.c` | 独立 bugfix；直接解决 3 s `Timeout` 与 freeze 卡住 |
+| 3 | **prep（可拆独立 MR）** | `0003-layer-shell-effects-Keep-folded-drag-surfaces-folded.patch`（来自 r113 0003） | 折叠态 drag layer surface 在尺寸变化（旋转）时立刻套用新的 folded margin，避免顶栏露出旧内容 | `src/layer-shell-effects.c` | 可拆单独 MR，或维护者要求时从本 MR 拿掉 |
+| 4 | **feature（动画）** | `0004-output-Add-rotation-transition-animation.patch`（来自 r119 0001，去 `PHOC_ROTATION_ANIM*` env） | 旋转过渡动画：render-pass 快照旧/新场景（`wlr_allocator_create_buffer` + `wlr_texture_from_buffer`），新帧上叠旧帧交叉淡出 + 轻微缩放收拢（常量 350 ms / zoom 0.06）；零原生 GL、零 readback | `src/output.c`（约 +283 行） | 依赖 #1 的 `modeset_freeze`；快照 buffer 用 `wlr_buffer_drop`（swapchain 路径才 `wlr_buffer_unlock`） |
+
+合计（4 枚按序叠到 main，已含清理）：
 
 ```
  src/layer-shell-effects.c |  41 ++++++
@@ -68,8 +70,8 @@ wlroots 面 r116 已查（0.20.2 无 output transform transition API；`wlr_scen
  src/layer-surface.h       |   1 +
  src/layout-transaction.c  |  22 +++
  src/layout-transaction.h  |   1 +
- src/output.c              | 333 +++++++++++++++++++++++++++++++++++++++++++++-
- 6 files changed, 431 insertions(+), 12 deletions(-)
+ src/output.c              | 314 ++++++++++++++++++++++++++++++++++++++++++++--
+ 6 files changed, 407 insertions(+), 17 deletions(-)
 ```
 
 ### 3.2 合入前清理（投 MR 前必做）
@@ -81,23 +83,25 @@ wlroots 面 r116 已查（0.20.2 无 output transform transition API；`wlr_scen
 5. **buffer 生命周期**：`wlr_allocator_create_buffer()` 返回的是 drop 不是 lock（`PITFALLS #942`）——上机件已改 3 处 `wlr_buffer_unlock` → `wlr_buffer_drop`，投 MR 前确认补丁里没有残留 unlock。
 6. **依赖顺序**：动画用 `priv->modeset_freeze`（#3 引入），因此 #4 不能先于 #3 独立合入；若维护者对「是否保留 shield」有不同意见，fallback 是让动画挂在 shield 原逻辑上只做旧帧快照（需改 `phoc_output_draw_rotation` 的冻结判定）。
 
-### 3.3 兼容性实测（已跑）
+### 3.3 兼容性/构建实测（已跑）
 
-在 `/tmp/phoc-main-t136`（`git clone --depth 1 --branch main`，HEAD `51808950fc`）按序 `git apply --check` + `git apply`：
+在 `/tmp/phoc-main-t136`（`git clone --depth 1 --branch main`，HEAD `51808950fc`）按 draft 序列顺序实测：
 
 | 序 | 补丁 | 结果 |
 |---|---|---|
-| 1 | 0002 layout-transaction | `APPLY_OK` |
-| 2 | 0003 folded drag surface | `APPLY_OK` |
-| 3 | 0001 freeze last frame | `APPLY_OK` |
-| 4 | r119 animation | `APPLY_OK`（单独应用到 main 会失败：依赖前 3 枚的 output.c 上下文，属预期） |
+| 1 | 0001 freeze（清理版） | `APPLY_OK` |
+| 2 | 0002 layout-transaction | `APPLY_OK` |
+| 3 | 0003 folded drag surface | `APPLY_OK` |
+| 4 | 0004 animation（清理版） | `APPLY_OK` |
 
-（注意：单枚 0002/动画直贴 main 会 `APPLY_FAIL`，因为上下文来自前置补丁——不是冲突，按序列叠即可。）
+- 干净 worktree 重放 4/4 `git apply --check` + `git apply` 通过；合计 `6 files changed, 407 insertions(+), 17 deletions(-)`（sha256 逐枚记录在序列目录 README）。
+- aarch64 chroot 构建（`elden-chroot-build <tree> --name t136-upstream-draft-20261216 --subprojects-from /opt/elden/arm64-sid/build-phoc-src0580/phoc -- -Dbuildtype=release -Dembed-wlroots=enabled -Dgtk_doc=false -Dman=false -Dwlroots:renderers=gles2 -Dtests=false -Dxwayland=disabled`）：**RESULT: PASS**，712 targets。
+- 依赖顺序真相：0001 必须先于 0002/0004（0002 的 output.c hunk 与 0004 的 `modeset_freeze` 都依赖它）；单枚直贴 main 会因上下文不符失败，不是冲突。
 
 ### 3.4 issue 之后的下一步（待维护者回帖）
 
 1. 等 phoc issue 回帖（落点/是否接受 !619 之上的方案/配置偏好）；回帖后把答复写进 `patches-userland/upstream/review-log.md` 并定稿 MR 形态。
-2. 按 §3.2 清理并 rebase 到 main → 生成 `patches-userland/phoc-rotation-upstream-2026xxxx/` 序列（git format-patch 4 枚）→ 推 fork 开 MR（Draft 先）。
+2. 已按 §3.2 清理并 rebase 到 main → `patches-userland/phoc-upstream-draft-20261216/series/`（4 枚 + README；构建 PASS）；等 #438 回帖后推 fork 开 Draft MR。
 3. 本地产物与设备保持在役 r119（`cc4052b7…`）；回滚件不动。
 
 ## §4 指针

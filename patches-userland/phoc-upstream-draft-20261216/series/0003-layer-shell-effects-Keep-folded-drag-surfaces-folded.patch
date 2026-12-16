@@ -1,0 +1,84 @@
+From e46aac544a31d824c18df4b90308dcedb0939ff5 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Wed, 16 Dec 2026 22:47:11 +0800
+Subject: [PATCH 3/4] layer-shell-effects: Keep folded drag surfaces folded on
+ size change
+
+The folded margin of a draggable layer surface depends on the surface
+size, so it changes e.g. when the output rotates. A surface that is
+resting folded has to move along, otherwise it sticks out at its new
+size (e.g. the top panel showing part of the notification list after
+rotating to portrait) until it gets folded again.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Assisted-by: pi coding agent (LLM)
+---
+ src/layer-shell-effects.c | 41 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+
+diff --git a/src/layer-shell-effects.c b/src/layer-shell-effects.c
+index 515f635..b9866e1 100644
+--- a/src/layer-shell-effects.c
++++ b/src/layer-shell-effects.c
+@@ -136,6 +136,7 @@ G_DEFINE_TYPE (PhocLayerShellEffects, phoc_layer_shell_effects, G_TYPE_OBJECT)
+ 
+ static PhocLayerShellEffects     *phoc_layer_shell_effects_from_resource     (struct wl_resource *resource);
+ static PhocDraggableLayerSurface *phoc_draggable_layer_surface_from_resource (struct wl_resource *resource);
++static void                       apply_margin (PhocDraggableLayerSurface *drag_surface, double margin);
+ static PhocAlphaLayerSurface     *phoc_alpha_layer_surface_from_resource     (struct wl_resource *resource);
+ static PhocStackedLayerSurface   *phoc_stacked_layer_surface_from_resource   (struct wl_resource *resource);
+ 
+@@ -633,6 +634,7 @@ draggable_layer_surface_handle_commit (struct wl_listener *listener, void *data)
+     wl_container_of(listener, drag_surface, surface_handle_commit);
+   PhocLayerSurface *layer_surface = drag_surface->layer_surface;
+   gboolean changed = FALSE;
++  int32_t old_folded = drag_surface->current.folded;
+ 
+   if (layer_surface == NULL)
+     return;
+@@ -641,6 +643,45 @@ draggable_layer_surface_handle_commit (struct wl_listener *listener, void *data)
+     drag_surface->current.folded = drag_surface->pending.folded;
+     changed = TRUE;
+   }
++
++  /* The folded margin depends on the surface size, so it changes e.g. on
++   * rotation. A surface resting folded has to move along, otherwise it sticks
++   * out at its new size (the top panel showing part of the notification
++   * list after rotating to portrait) until it gets folded again.
++   * old_folded is 0 until the client set the margins for the first time. */
++  if (changed && old_folded != 0 &&
++      drag_surface->state == PHOC_DRAGGABLE_SURFACE_STATE_NONE &&
++      drag_surface->drag.last_state == ZPHOC_DRAGGABLE_LAYER_SURFACE_V1_DRAG_END_STATE_FOLDED) {
++    struct wlr_layer_surface_v1 *wlr_layer_surface = layer_surface->layer_surface;
++    PhocOutput *output = phoc_layer_surface_get_output (layer_surface);
++    gboolean resting_folded;
++
++    switch (wlr_layer_surface->current.anchor) {
++    case PHOC_LAYER_SHELL_EFFECT_DRAG_FROM_TOP:
++      resting_folded = wlr_layer_surface->current.margin.top == old_folded;
++      break;
++    case PHOC_LAYER_SHELL_EFFECT_DRAG_FROM_BOTTOM:
++      resting_folded = wlr_layer_surface->current.margin.bottom == old_folded;
++      break;
++    case PHOC_LAYER_SHELL_EFFECT_DRAG_FROM_LEFT:
++      resting_folded = wlr_layer_surface->current.margin.left == old_folded;
++      break;
++    case PHOC_LAYER_SHELL_EFFECT_DRAG_FROM_RIGHT:
++      resting_folded = wlr_layer_surface->current.margin.right == old_folded;
++      break;
++    default:
++      resting_folded = FALSE;
++      break;
++    }
++
++    if (resting_folded && output) {
++      g_debug ("Drag surface %p: folded margin %d -> %d", drag_surface,
++               old_folded, drag_surface->current.folded);
++      apply_margin (drag_surface, drag_surface->current.folded);
++      phoc_layer_shell_arrange (output);
++      phoc_output_damage_whole (output);
++    }
++  }
+   drag_surface->current.unfolded = drag_surface->pending.unfolded;
+   drag_surface->current.exclusive = drag_surface->pending.exclusive;
+   drag_surface->current.threshold = drag_surface->pending.threshold;
