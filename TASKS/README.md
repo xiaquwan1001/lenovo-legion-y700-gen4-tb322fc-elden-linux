@@ -49,6 +49,6 @@
 - 拆分沿革与验收 = `.pi/plans/2026-11-26-TASKS拆分.md`；历史叙事继续下沉 `TASKS/sessions/`（本索引不承载过程）。
 
 ## 指针
-- **现态唯一入口 = `INDEX.md` §0**；逐轮回执在 `TASKS/sessions/`（最近：`2026-12-16-第116轮.md` r116 五 lane：ATL WebView 桥 / Limbus U1-U2-U4 / 分栏 D5-D6 / T136 调研 / ATL 上游 MR !376；`2026-12-16-第114轮.md` T134 fstrim 判否 + 两件外发；`2026-12-16-第115轮.md` T137 vk212 上机；`2026-12-16-文档进度整理.md` 文档整理）。
+- **现态唯一入口 = `INDEX.md` §0**；逐轮回执在 `TASKS/sessions/`（最近：`2026-12-16-第117轮.md` r117 上机实验：分栏 D5/D6 真机 PASS + T136 旋转动画 v2 在役；`2026-12-16-第116轮.md` r116 五 lane：ATL WebView 桥 / Limbus U1-U2-U4 / 分栏 D5-D6 / T136 调研 / ATL 上游 MR !376；`2026-12-16-第114轮.md` T134 fstrim 判否 + 两件外发；`2026-12-16-第115轮.md` T137 vk212 上机；`2026-12-16-文档进度整理.md` 文档整理）。
 - 更早逐轮指针（原 41 行逐字原文，含全部报告路径）已下沉 → `TASKS/sessions/2026-12-16-README指针下沉.md`（只搬不删，判据 `scripts/doc-sink-verify.py`）。
 - 待人/待放行 = `TASKS/HUMAN.md`；未到期外发排期 = `out/mail-20261209/CALENDAR.tsv`；待办台账 = `.pi/pending/ledger.jsonl`；上游 M 系列 = `TASKS/UPSTREAM.md`。

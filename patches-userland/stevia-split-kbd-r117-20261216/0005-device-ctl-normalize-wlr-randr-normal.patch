@@ -1,0 +1,15 @@
+--- a/scripts/device-ctl
++++ b/scripts/device-ctl
+@@ -376,8 +376,11 @@
+ 		END {
+ 			pick = (cur != "") ? cur : first
+ 			if (pick == "" || t == "" || s == "") exit 1
++			# wlr-randr 对 NORMAL 打印 `normal`（其余打印数字或 flipped* 名）：只把 normal 归一为 0，
++			# flipped* 必须原样保留（旧写法 %d 会把 "flipped" 静默当 0 ⇒ 镜像朝向落点错，D6 实机读数 2026-12-16）
++			if (t == "normal") t = 0
+ 			split(pick, a, " ")
+-			printf "%d %d %d %s\n", a[1], a[2], t, s
++			printf "%d %d %s %s\n", a[1], a[2], t, s
+ 		}'
+ }
+ 

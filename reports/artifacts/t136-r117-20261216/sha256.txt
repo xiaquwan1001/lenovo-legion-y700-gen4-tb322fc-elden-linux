@@ -1,0 +1,7 @@
+8a6d85a13f273c810fa94609c5a57e359a71f45e2bcefbea57117c8552187488  patches-userland/phoc-rotation-anim-r116-20261216/0001-output-rotation-animation-render-pass.patch (11222 B)
+df6607b598bd997b675bb8650645030128bea2166152ffec8b61f9f38988d7b9  patches-userland/phoc-rotation-anim-r117-20261216/0001-output-rotation-animation-render-pass.patch (11371 B)
+4de84a8fc338afcee79ac349bb53c7624acd4b301ba2bd06db3223005161c983  patches-userland/phoc-rotation-anim-r117-20261216/delta-vs-r116-0001.patch (2840 B)
+2533c1f225b33b5270b5d4d0b8647784efc4b748daaceaded117143c184b6bf8  out/t136-rot-anim-r117-20261216/phoc-r117-anim (843464 B)
+368d4372b22b9888251c163a218d9af5d1c4109ef55e13d53a37bd5ea920ef3e  out/t136-rot-anim-r117-20261216/phoc-r117-anim-v1-abort (843464 B)
+8e8b72197b32d3acb9f4586d61eaa88d8d083532c0765bad25320d884ecb3c95  out/t136-rot-anim-r117-20261216/backup/phoc-r113-freeze (843240 B)
+ac514cf35644baa4b86edd0bb0b0517cd2891a8484590903db736665aeefa78c  out/t136-rot-anim-r117-20261216/backup/phoc-r96-baseline (843160 B)

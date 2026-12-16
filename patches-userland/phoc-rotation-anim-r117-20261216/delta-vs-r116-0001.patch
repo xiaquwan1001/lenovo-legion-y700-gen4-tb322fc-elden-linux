@@ -1,0 +1,73 @@
+--- /home/xuqianhui/y700-elden/patches-userland/phoc-rotation-anim-r116-20261216/0001-output-rotation-animation-render-pass.patch	2026-12-16 18:44:02.029150535 +0800
++++ /home/xuqianhui/y700-elden/patches-userland/phoc-rotation-anim-r117-20261216/0001-output-rotation-animation-render-pass.patch	2026-12-16 19:54:59.713428952 +0800
+@@ -1,5 +1,5 @@
+ diff --git a/src/output.c b/src/output.c
+-index 42d0a9b..aa55606 100644
++index 42d0a9b..ab73b6d 100644
+ --- a/src/output.c
+ +++ b/src/output.c
+ @@ -34,9 +34,15 @@
+@@ -31,7 +31,7 @@
+    GSList  *blings;          /* (element-type: PhocBling) */
+    GSList  *debug_damage;    /* (element-type: PhocDebugDamageRegion) */
+  
+-@@ -567,6 +579,275 @@ render_cutouts (PhocOutput *self, PhocRenderContext *ctx)
++@@ -567,6 +579,277 @@ render_cutouts (PhocOutput *self, PhocRenderContext *ctx)
+  }
+  
+  
+@@ -112,7 +112,9 @@
+ +
+ +  pass = wlr_renderer_begin_buffer_pass (wlr_renderer, buffer, NULL);
+ +  if (!pass) {
+-+    wlr_buffer_unlock (buffer);
+++    /* wlr_allocator_create_buffer() hands over an unlocked buffer: the
+++     * creator owns a drop, not a lock (wlr_buffer_init leaves n_locks == 0). */
+++    wlr_buffer_drop (buffer);
+ +    return NULL;
+ +  }
+ +
+@@ -130,14 +132,14 @@
+ +  pixman_region32_fini (&damage);
+ +
+ +  if (!wlr_render_pass_submit (pass)) {
+-+    wlr_buffer_unlock (buffer);
+++    wlr_buffer_drop (buffer);
+ +    return NULL;
+ +  }
+ +
+ +  /* wlr_texture_from_buffer() locks the buffer for the lifetime of the
+ +   * texture, so the snapshot stays valid until the animation ends. */
+ +  texture = wlr_texture_from_buffer (wlr_renderer, buffer);
+-+  wlr_buffer_unlock (buffer);
+++  wlr_buffer_drop (buffer);
+ +  if (!texture)
+ +    g_warning ("Rotation animation: failed to create snapshot texture");
+ +  return texture;
+@@ -307,7 +309,7 @@
+  PHOC_TRACE_NO_INLINE static void
+  phoc_output_draw (PhocOutput *self)
+  {
+-@@ -584,6 +865,9 @@ phoc_output_draw (PhocOutput *self)
++@@ -584,6 +867,9 @@ phoc_output_draw (PhocOutput *self)
+    if (!wlr_output->enabled)
+      return;
+  
+@@ -317,7 +319,7 @@
+    /* Mode/transform change in progress: keep showing the last frame */
+    if (priv->modeset_freeze)
+      return;
+-@@ -1146,6 +1430,8 @@ phoc_output_finalize (GObject *object)
++@@ -1146,6 +1432,8 @@ phoc_output_finalize (GObject *object)
+    PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
+    PhocDesktop *desktop = phoc_server_get_desktop (phoc_server_get_default ());
+  
+@@ -326,7 +328,7 @@
+    self->wlr_output->data = NULL;
+    self->wlr_output = NULL;
+  
+-@@ -2113,7 +2399,14 @@ output_manager_apply_config (PhocDesktop                        *desktop,
++@@ -2113,7 +2401,14 @@ output_manager_apply_config (PhocDesktop                        *desktop,
+      if (test_only) {
+        ok &= wlr_output_test_state (wlr_output, &pending);
+      } else {

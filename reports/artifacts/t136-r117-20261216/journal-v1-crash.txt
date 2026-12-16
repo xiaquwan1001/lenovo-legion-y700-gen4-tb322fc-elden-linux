@@ -1,0 +1,18 @@
+12月 16 19:48:47 elden phoc[121026]: phoc: types/buffer/buffer.c:65: wlr_buffer_unlock: Assertion `buffer->n_locks > 0' failed.
+12月 16 19:48:49 elden phoc[128752]: [backend/drm/backend.c:225] Initializing DRM backend for /dev/dri/card0 (msm)
+12月 16 19:48:49 elden phoc[128752]: [render/gles2/renderer.c:538] Creating GLES2 renderer
+12月 16 19:48:49 elden phoc[128752]: Running compositor on wayland display 'wayland-0'
+12月 16 19:48:49 elden phoc[128752]: [backend/drm/drm.c:1861] 'DSI-1' connected
+12月 16 19:48:49 elden phoc[128752]: [backend/drm/drm.c:1670]   1904x3040 @ 165.000 Hz (preferred)
+12月 16 19:48:49 elden phoc[128752]: [backend/drm/drm.c:1670]   1904x3040 @ 144.000 Hz 
+12月 16 19:48:49 elden phoc[128752]: [backend/drm/drm.c:1670]   1904x3040 @ 120.000 Hz 
+12月 16 19:48:49 elden phoc[128752]: [backend/drm/drm.c:1670]   1904x3040 @ 90.000 Hz 
+12月 16 19:48:49 elden phoc[128752]: [backend/drm/drm.c:1670]   1904x3040 @ 60.000 Hz 
+12月 16 19:48:49 elden phoc[128752]: [backend/drm/drm.c:1670]   1904x3040 @ 40.000 Hz 
+12月 16 19:48:49 elden phoc[128752]: [backend/drm/drm.c:1670]   1904x3040 @ 30.000 Hz 
+12月 16 19:48:49 elden phoc[128752]: [backend/drm/drm.c:1670]   1904x3040 @ 24.000 Hz 
+12月 16 19:48:49 elden phoc[128752]: [backend/drm/drm.c:1707] Physical size: 118x190
+12月 16 19:48:49 elden phoc[128752]: No panel found for compatibles
+12月 16 19:48:49 elden phoc[128752]: Output 'DSI-1' added ('(null)'/'(null)'/'(null)'), 118mm x 190mm
+12月 16 19:48:49 elden phoc[128752]: Enabling shell mode
+12月 16 19:48:50 elden phoc[128752]: phoc: types/buffer/buffer.c:65: wlr_buffer_unlock: Assertion `buffer->n_locks > 0' failed.

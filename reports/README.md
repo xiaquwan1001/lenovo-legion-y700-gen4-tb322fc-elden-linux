@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1612
+- 报告总数：1615
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -24,8 +24,8 @@
 | `mail` | 23 | `mail-calendar-r76-20261211.md` |
 | `android` | 22 | `android-a-slot-r110-20261215.md` |
 | `device` | 22 | `device-r86-20261212.md` |
+| `stevia` | 22 | `stevia-d5d6-device-r117-20261216.md` |
 | `phoc` | 21 | `phoc-rotation-transition-r113-20261215.md` |
-| `stevia` | 21 | `stevia-mr350-guido-timeline-20261216.md` |
 | `doc` | 20 | `doc-slim-r104-20261215.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `bot` | 16 | `bot-review-triage-r85-20261212.md` |
@@ -36,9 +36,9 @@
 | `repo` | 14 | `repo-slim-r104-20261215.md` |
 | `m3` | 13 | `m3-dts-merged-check-r79-20261211.md` |
 | `osk` | 13 | `osk-code-logic-r73-20261210.md` |
+| `review` | 13 | `review-r116-20261216.md` |
 | `sensors` | 13 | `sensors-path-r93-20261213.md` |
 | `camss` | 12 | `camss-gjorgji-20261215.md` |
-| `review` | 12 | `review-r116-20261216.md` |
 | `comm` | 11 | `comm-lane-r67-20261209.md` |
 | `kernel` | 11 | `kernel-delta-r96-20261213.md` |
 | `send` | 11 | `send-gate-audit-20261212.md` |
@@ -192,6 +192,7 @@
 | `t106` | 2 | `t106-mobian-ci-20261204.md` |
 | `t120` | 2 | `t120-deploy-r76-20261211.md` |
 | `t134` | 2 | `t134-fstrim-20261216.md` |
+| `t136` | 2 | `t136-rot-anim-device-r117-20261216.md` |
 | `t14` | 2 | `t14-s3s4s6-offline-verify-20261114.md` |
 | `t18` | 2 | `t18-charging-timing-20261111.md` |
 | `t38` | 2 | `t38-keypad-rootcause-20261128.md` |
@@ -373,7 +374,6 @@
 | `t130` | 1 | `t130-rust-binder-r4-20261212.md` |
 | `t132` | 1 | `t132-device-land-r92-20261213.md` |
 | `t133` | 1 | `t133-pms-adaptive-apps-20261213.md` |
-| `t136` | 1 | `t136-rot-anim-r116-20261216.md` |
 | `t28` | 1 | `t28-relay-r69-20261209.md` |
 | `t29` | 1 | `t29-u3u4-pending-accept-20261130.md` |
 | `t36b` | 1 | `t36b-fullscreen-source-20261203.md` |
@@ -993,6 +993,31 @@
 - `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
 - `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
 
+## `stevia`（22）
+
+- `stevia-d5d6-device-r117-20261216.md` — 分栏键盘 D5/D6 上机实验 — r117 lane A（2026-12-16，设备写）
+- `stevia-mr350-guido-timeline-20261216.md` — stevia MR !350 与 guido 交互时间线 / 现况与下一步（2026-12-16）
+- `stevia-split-kbd-d5d6-r116-20261216.md` — 分栏键盘 D5/D6（r116 lane C，2026-12-16）
+- `stevia-ci-r107-20261215.md` — stevia MR !350 pipeline 失败处理 — 2026-12-15（r107 lane B · STEVIA-CI）
+- `stevia-mr350-r111-20261215.md` — stevia MR !350 guido 评审处理 — 2026-12-15（r111 lane B）
+- `stevia-upstream-prep-20261215.md` — stevia 分栏（split）上游客稿 — 2026-12-15（r106 lane C）
+- `stevia-split-kbd-20261213.md` — 横屏分栏软键盘（split 几何）落地 + 上机验收 — 2026-12-13
+- `stevia-split-kbd-decisions-r96-20261213.md` — 分栏键盘「三条裁决」对照表（r96，2026-12-13）
+- `stevia-split-kbd-v3-20261213.md` — 分栏键盘 v3：空格文字标签 + 按键可读性 + 竖屏分栏错落（2026-12-13，上机）
+- `stevia-344-verdict-20261212.md` — stevia `!344` closed 理由取证 + data 7 件转 deb 的可否判定（lane G4-b）
+- `stevia-candidate-only-r72-20261210.md` — T118(4b)「隐藏 OSK 键盘区、只保留候选栏」· 第七十二轮 lane I（重派）· 2026-12-10
+- `stevia-t116-t117-r72-20261210.md` — T117（中文候选上屏自带空格）+ T116（word 补全开关对 pipe 无效）· 第七十二轮 lane E · 2026-12-10
+- `stevia-draft-r65-20261208.md` — stevia 两件起草（第六十五轮 lane c）—— #57 评论稿 + layout/0006 投前自检
+- `stevia-059-rebase-build-20261203.md` — stevia 0.59 + 10 枚 rebase 补丁 交叉编（T93「编译」半，2026-12-03）
+- `stevia-059-rebase-device-20261203.md` — stevia 0.59 + rebase 补丁集 上机（T93 后半，2026-12-03）
+- `stevia-127-cleanup-mr-20261203.md` — stevia `#127` cleanup MR — 备料（2026-12-03，备料轮**未外发**）
+- `stevia-059-rebase-prep-20261202.md` — stevia 0.59 本机补丁集 rebase + 设备侧待测准备（2026-12-02，lane G）
+- `stevia-backspace-fix-20261202.md` — stevia OSK「退格键完全没反应」回归：定位、修法、落盘与上机（2026-12-02 16:2x CST）
+- `stevia-127-trace-20261201.md` — stevia#127 最小复现 + Wayland 消息取证（2026-12-01）
+- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
+- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
+- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
+
 ## `phoc`（21）
 
 - `phoc-rotation-transition-r113-20261215.md` — T136 · phoc 旋转黑屏定因 + freeze 档上机（r113，2026-12-15）
@@ -1016,30 +1041,6 @@
 - `phoc-ime-popup-visible-20261129.md` — phoc IME popup「协议层过、可视层不出现」+ T3 定因与修复验证（lane G）
 - `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
 - `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
-
-## `stevia`（21）
-
-- `stevia-mr350-guido-timeline-20261216.md` — stevia MR !350 与 guido 交互时间线 / 现况与下一步（2026-12-16）
-- `stevia-split-kbd-d5d6-r116-20261216.md` — 分栏键盘 D5/D6（r116 lane C，2026-12-16）
-- `stevia-ci-r107-20261215.md` — stevia MR !350 pipeline 失败处理 — 2026-12-15（r107 lane B · STEVIA-CI）
-- `stevia-mr350-r111-20261215.md` — stevia MR !350 guido 评审处理 — 2026-12-15（r111 lane B）
-- `stevia-upstream-prep-20261215.md` — stevia 分栏（split）上游客稿 — 2026-12-15（r106 lane C）
-- `stevia-split-kbd-20261213.md` — 横屏分栏软键盘（split 几何）落地 + 上机验收 — 2026-12-13
-- `stevia-split-kbd-decisions-r96-20261213.md` — 分栏键盘「三条裁决」对照表（r96，2026-12-13）
-- `stevia-split-kbd-v3-20261213.md` — 分栏键盘 v3：空格文字标签 + 按键可读性 + 竖屏分栏错落（2026-12-13，上机）
-- `stevia-344-verdict-20261212.md` — stevia `!344` closed 理由取证 + data 7 件转 deb 的可否判定（lane G4-b）
-- `stevia-candidate-only-r72-20261210.md` — T118(4b)「隐藏 OSK 键盘区、只保留候选栏」· 第七十二轮 lane I（重派）· 2026-12-10
-- `stevia-t116-t117-r72-20261210.md` — T117（中文候选上屏自带空格）+ T116（word 补全开关对 pipe 无效）· 第七十二轮 lane E · 2026-12-10
-- `stevia-draft-r65-20261208.md` — stevia 两件起草（第六十五轮 lane c）—— #57 评论稿 + layout/0006 投前自检
-- `stevia-059-rebase-build-20261203.md` — stevia 0.59 + 10 枚 rebase 补丁 交叉编（T93「编译」半，2026-12-03）
-- `stevia-059-rebase-device-20261203.md` — stevia 0.59 + rebase 补丁集 上机（T93 后半，2026-12-03）
-- `stevia-127-cleanup-mr-20261203.md` — stevia `#127` cleanup MR — 备料（2026-12-03，备料轮**未外发**）
-- `stevia-059-rebase-prep-20261202.md` — stevia 0.59 本机补丁集 rebase + 设备侧待测准备（2026-12-02，lane G）
-- `stevia-backspace-fix-20261202.md` — stevia OSK「退格键完全没反应」回归：定位、修法、落盘与上机（2026-12-02 16:2x CST）
-- `stevia-127-trace-20261201.md` — stevia#127 最小复现 + Wayland 消息取证（2026-12-01）
-- `stevia-059-build-20261129.md` — stevia 0.59 带补丁交叉编 — 一页报告（2026-11-29）
-- `stevia-keypad-upstream-20261129.md` — stevia keypad 退格字面量 bug 上游投递（2026-11-29）
-- `stevia-pipe-completer-feasibility-20261129.md` — stevia 0.59 pipe completer 顶替 RIME 前端：可行性实验报告
 
 ## `doc`（20）
 
@@ -1225,6 +1226,22 @@
 - `osk-t49-keypad-menu-20261129.md` — T49 余项收尾：数字键盘布局菜单键（0004）+ `Keypad` 中文标签（0005）
 - `osk-stub-keypad-return-20261128.md` — phosh-osk-stub 0.46：数字键盘「ABC」切走后回不去（T49）—— 定因 + 补丁 0003 上机
 
+## `review`（13）
+
+- `review-r116-20261216.md` — 第 116 轮独立复核（reviewer，2026-12-16，只读）
+- `review-r117-20261216.md` — 独立复核 — 第一百一十七轮（r117，2026-12-16）：分栏键盘 D5/D6 上机 + T136 旋转动画件设备窗
+- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
+- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
+- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
+- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
+- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
+- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
+- `review-r111-android-20261215.md` — Review — r111 lane A · ANDROID-GPT-AUDIT（独立复核，2026-12-15）
+- `review-r111-mail-20261215.md` — 独立复核 — r111 lane MAIL-GJORGJI（来信 USTC seq 14094）
+- `review-r111-stevia-20261215.md` — 独立复核 — r111 lane B · STEVIA-MR350-REPLY（2026-12-15 19:0x +08:00）
+- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
+- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
+
 ## `sensors`（13）
 
 - `sensors-path-r93-20261213.md` — droidloom（G2）传感器「0 → 1」最小可行路径判定（r93 / L3，2026-12-13）
@@ -1255,21 +1272,6 @@
 - `camss-v3-reply-draft-20261029.md` — camss 线程回信（2026-10-29，**已发送**）
 - `camss-v3-vs-upstream-v6-20261029.md` — camss v3 候选 × 上游高通 v6 逐枚对照 — 2026-10-29
 - `camss-upstream-response-20261028.md` — camss（M4）上游回信与元数据整改 — 2026-10-28
-
-## `review`（12）
-
-- `review-r116-20261216.md` — 第 116 轮独立复核（reviewer，2026-12-16，只读）
-- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
-- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
-- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
-- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
-- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
-- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
-- `review-r111-android-20261215.md` — Review — r111 lane A · ANDROID-GPT-AUDIT（独立复核，2026-12-15）
-- `review-r111-mail-20261215.md` — 独立复核 — r111 lane MAIL-GJORGJI（来信 USTC seq 14094）
-- `review-r111-stevia-20261215.md` — 独立复核 — r111 lane B · STEVIA-MR350-REPLY（2026-12-15 19:0x +08:00）
-- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
-- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
 
 ## `comm`（11）
 
@@ -2338,6 +2340,11 @@
 - `t134-fstrim-20261216.md` — T134 ⑤ 补充单变量：`fstrim` 路径 → 硬复位判否（2026-12-16）
 - `t134-reset-repro-20261214.md` — T134 ⑤ 单变量复位复现：`cell` 启停 ×10 + 静置 2 h 对照（2026-12-14）
 
+## `t136`（2）
+
+- `t136-rot-anim-device-r117-20261216.md` — T136 · 旋转过渡动画件（render_pass 快照）构建 + 设备窗验收（r117 lane B，2026-12-16）
+- `t136-rot-anim-r116-20261216.md` — T136 · 旋转过渡动画 WIP GPU lockup 根因 + 纯 wlroots render_pass 快照草案（r116，2026-12-16）
+
 ## `t14`（2）
 
 - `t14-s3s4s6-offline-verify-20261114.md` — T14/T17「S3 + S4 + S6」主机侧离线复核（2026-11-14）
@@ -3074,10 +3081,6 @@
 ## `t133`（1）
 
 - `t133-pms-adaptive-apps-20261213.md` — T133 — phosh-mobile-settings：把「标记为自适应」做进 UI（issue #26）
-
-## `t136`（1）
-
-- `t136-rot-anim-r116-20261216.md` — T136 · 旋转过渡动画 WIP GPU lockup 根因 + 纯 wlroots render_pass 快照草案（r116，2026-12-16）
 
 ## `t28`（1）
 

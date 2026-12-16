@@ -15,7 +15,11 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-16 19:0x CST（**r116 五 lane**；上一条 = 2026-12-16 15:5x CST 文档整理轮））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-16 20:3x CST（**r117 上机实验**；上一条 = 2026-12-16 19:0x CST r116 五 lane））
+> **★ 2026-12-16 20:3x CST（r117 上机实验：分栏键盘 D5/D6 真机验证 + T136 旋转动画件）**：
+> ① **分栏键盘 D5/D6 真机 PASS**：D5 上线新件 **`8b13616a…19ab`**（Split 下长按 q 无弹窗、e 对照仅 `è é ê ë ē`、hint 1..0 仍在、逐键得 `abqeuio`、几何同 v3）；D6 `scripts/device-ctl` 0004+0005 应用（`--selftest` 100/100），竖屏 `Transform: normal`、TouchPoints 残差 2.5/3.8/3.8 px、5 点回放 `abq v v`。回滚件 v3 `fc67b798…a439`；账 = `reports/stevia-d5d6-device-r117-20261216.md`。
+> ② **T136 旋转动画**：v1（r116 草案）上机第 2 次旋转 SIGABRT（`wlr_buffer_unlock` 断言，`PITFALLS #942`）→ 自动回滚；修订 3 处 unlock→drop 后 v2 **`2533c1f2…`** 在役：10 次旋转 + ~14 min 观察 `hc=0 rec=0 failed=0`、60 张 grim 全非黑；R1 PASS / R2 PARTIAL（中间帧方向需目视）/ R3 未证实（真触摸）/ R4 PASS / R5 PASS。回滚件 freeze `8e8b7219…`；账 = `reports/t136-rot-anim-device-r117-20261216.md`。
+> ③ **设备现态**：vk212、boot `18:08:33` 未重启、`/usr/bin/phoc` = v2 `2533c1f2…`、stevia = D5 `8b13616a…`、`failed=0`；独立复核 = `reports/review-r117-20261216.md`。
 > **★ 2026-12-16 19:0x CST（r116 五 lane：ATL 功能面 / Limbus 只读三件 / 分栏键盘 D5+D6 / T136 调研 / ATL 上游 02 包实投；零邮件外发 by 本会话）**：
 > ① **ATL 功能面**：WebView JavaScript 桥落地（`addJavascriptInterface`/`removeJavascriptInterface`/`JavascriptInterface`；`scripts/atl-webview-bridge.sh` 三臂 `bridge-baseline` FAIL ↔ `bridge-fixed` PASS/js-bridge-ok ↔ `bridge-blank` FAIL，自检 37/37）= `reports/atl-func-r116-20261216.md`。
 > ② **ATL 上游**：实投 **MR !376**（`FragmentTransaction: defer onActivityCreated to Activity.onPostCreate`，opened/mergeable/pipeline `3206763392` success，`2db81583` 基线）= `reports/atl-upstream-send-r116-20261216.md`。
