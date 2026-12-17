@@ -49,11 +49,22 @@
 #                             节奏层原文：Marco Giunta「you sent 3 series in the span of 2 days.
 #                             Please don't do that. … give actual humans time to look into the code
 #                             before resubmitting, unless something is seriously broken.」
+#   G9 upstream-clean-check —— 「干净上游补丁」门（2026-12-17，r127 lane A；用户第 1 项定义）：
+#                             判据脚本 scripts/upstream-clean-check.py（一次跑待发件的集合，按它的
+#                             VERDICT 行判）。RED = prep/feat/patch 混枚（一枚里既机械改动又功能/修旧）、
+#                             本地私有改动（patches/local、config.elden、绝对家路径、通用代码里的机型串、
+#                             非上游夹具）、复述维护者原话（非回答语境）、无测试数据的断言（works/passes/
+#                             usable 而无命令/数字）、超前宣称未发布补丁（无 MID/sha）⇒ 判红。
+#                             WARN = 必填叙述项缺项（测试环境/原代码定位/改了什么/测试结果/回退降级）
+#                             ⇒ 只记 [warn] 写进 receipt，不判红；`--clean-strict` 才把叙述项缺项判红。
+#                             rc=2（仅 warn）/ 无 VERDICT 行 ⇒ [warn]，不计入 verdict。
+#                             `--no-clean-check` 跳过本门（回退开关；G1–G8 语义不变）。
 #
 # 用法:
 #   scripts/send-preflight.sh --series <patches/upstream/某目录> [--tree <pristine>]
 #                             [--base <tag>] [--send-sh <SEND.sh>] [--no-rcpt]
 #                             [--allow-verbose=<理由>] [--with-blob-drift] [--blob-drift-strict]
+#                             [--clean-strict] [--no-clean-check]
 #   scripts/send-preflight.sh --patch <file.patch> [--patch ...] [同上选项]
 #   系列名 = --series 的目录 basename（--patch 模式须用 --name 显式给）。
 # 退出码: 0 = 全绿可发; 1 = 有门 FAIL（拒发）; 2 = 环境不满足（树/tag/脚本缺失）。
@@ -78,6 +89,7 @@ CLAIM_CHECK="$REPO/scripts/patch-claim-check.sh"
 RCPT_CHECK="$REPO/scripts/mail-rcpt-check.py"
 RATE_CHECK="$(dirname "$(readlink -f "$0")")/rate.py"   # 2026-12-12：实件与 preflight 同目录（scripts/send/）
 MSG_STYLE="$REPO/scripts/msg-style-check.py"
+CLEAN_CHECK="$REPO/scripts/upstream-clean-check.py"   # G9（2026-12-17）：干净上游补丁门
 PRISTINE_SRC=/home/xuqianhui/elden-cache/src/geekidos-linux
 # apply worktree = 每 base tag 一棵的**长期单例缓存**（tree-lease `--ttl 0`，在 active/ 下即 §62 ③
 # 白名单内）。旧路径 /tmp/send-preflight-apply-<tag> 不再新建（既有树不碰，换回旧行为：
@@ -97,6 +109,7 @@ abs_patch() { case "$1" in /*) printf '%s\n' "$1" ;; *) printf '%s\n' "$REPO/$1"
 SELF_TEST=0
 SERIES="" NAME="" TREE="" ORIG_TREE="" BASE="" SEND_SH="" NO_RCPT=0 ALLOW_VERBOSE=""
 BLOB_DRIFT=0 BLOB_DRIFT_STRICT=0
+NO_CLEAN_CHECK=0 CLEAN_STRICT=0
 DRIFT_CHECK="$REPO/scripts/upstream-blob-drift.sh"
 declare -a PATCHES=()
 
@@ -112,6 +125,8 @@ while [ $# -gt 0 ]; do
     --no-rcpt) NO_RCPT=1; shift;;
     --with-blob-drift) BLOB_DRIFT=1; shift;;
     --blob-drift-strict) BLOB_DRIFT=1; BLOB_DRIFT_STRICT=1; shift;;
+    --clean-strict) CLEAN_STRICT=1; shift;;
+    --no-clean-check) NO_CLEAN_CHECK=1; shift;;
     --allow-verbose=*) ALLOW_VERBOSE="${1#*=}"; shift
                        # 豁免理由空 = 拒：不许 --allow-verbose= 空转成「静默放行」。
                        [ -n "$ALLOW_VERBOSE" ] || { echo "--allow-verbose needs a non-empty reason" >&2; exit 2; };;
@@ -601,6 +616,42 @@ if [ -n "$SERIES" ] && [ -f "$RATE_CHECK" ]; then
     *) say "[warn] G8 rc=$rc（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核" ;;
   esac
   say ""
+fi
+
+# G9 干净上游补丁（2026-12-17，r127 lane A；用户第 1 项定义）：判据脚本
+# scripts/upstream-clean-check.py —— 一次跑待发的整组件（系列语义：cover 可提供系列级
+# 测试证据，fix 应在 prep/cleanup 之前）。三态照 G5 的口径：VERDICT RED ⇒ [FAIL]；
+# WARN（必填叙述项缺项）⇒ [warn] 只记不拦；--clean-strict 把叙述项缺项也升为判红。
+# 缺脚本/环境错（rc=2 且无 VERDICT）⇒ 只 [warn]，不把发送路径变红。
+if [ "$NO_CLEAN_CHECK" = 0 ]; then
+  if [ ! -f "$CLEAN_CHECK" ]; then
+    say "===== G9 upstream-clean-check ====="
+    say "[warn] G9 判据脚本缺失（$CLEAN_CHECK）——未判定，不计入 verdict"
+    printf '%s\n' "[warn] G9 missing $CLEAN_CHECK" >> "$RECEIPT"
+    say ""
+  else
+    say "===== G9 upstream-clean-check（干净上游补丁门）====="
+    clean_args=(--name "$NAME")
+    for p in "${PATCHES[@]}"; do clean_args+=(--patch "$p"); done
+    if [ "$CLEAN_STRICT" = 1 ]; then clean_args+=(--strict-narrative); fi
+    say "\$ python3 scripts/upstream-clean-check.py ${clean_args[*]}"
+    out=$(timeout -k 5 60 python3 "$CLEAN_CHECK" "${clean_args[@]}" 2>&1); rc=$?
+    printf '%s\n' "$out" | tail -20 >> "$RECEIPT"
+    g9v=$(printf '%s\n' "$out" | grep -oE '^VERDICT: (RED|WARN|GREEN)' | tail -1 | awk '{print $2}')
+    case $rc in
+      0) say "[ok]   G9 upstream-clean-check 绿" ;;
+      1) say "[FAIL] G9 upstream-clean-check 判红（干净口径：prep/feat/patch 混枚、本地私有改动、复述维护者、无测试数据的断言、超前宣称）；判红项："
+         printf '%s\n' "$out" | grep -E '^   RED:' | head -10 | sed 's/^   /       /' | tee -a "$RECEIPT"
+         FAIL=1 ;;
+      *) if [ "${g9v:-}" = WARN ]; then
+           say "[warn] G9 upstream-clean-check 仅 warn（必填叙述项缺项；不判红，--clean-strict 可判红）；warn 项："
+           printf '%s\n' "$out" | grep -E '^   WARN:' | head -6 | sed 's/^   /       /' | tee -a "$RECEIPT"
+         else
+           say "[warn] G9 upstream-clean-check rc=$rc（脚本/环境异常）——未判定，不计入 verdict，人工复核"
+         fi ;;
+    esac
+    say ""
+  fi
 fi
 
 say "===== verdict ====="

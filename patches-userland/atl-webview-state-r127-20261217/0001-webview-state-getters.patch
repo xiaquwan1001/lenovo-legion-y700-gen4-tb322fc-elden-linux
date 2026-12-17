@@ -1,0 +1,64 @@
+diff --git a/src/api-impl/android/webkit/WebView.java b/src/api-impl/android/webkit/WebView.java
+--- a/src/api-impl/android/webkit/WebView.java
++++ b/src/api-impl/android/webkit/WebView.java
+@@ -22,6 +22,10 @@
+ 	private WebViewClient webViewClient;
+ 	private WebChromeClient webChromeClient;
+ 	private final HashMap<String, Object> jsInterfaces = new HashMap<>();
++	private String url;
++	private String originalUrl;
++	private String title;
++	private int progress;
+ 
+ 	public WebView(Context context) {
+ 		this(context, null);
+@@ -44,6 +48,23 @@
+ 		return new WebSettings();
+ 	}
+ 
++	// state accessors; filled in from the WebKit load/title/progress signals below
++	public String getUrl() {
++		return url;
++	}
++
++	public String getOriginalUrl() {
++		return originalUrl;
++	}
++
++	public String getTitle() {
++		return title;
++	}
++
++	public int getProgress() {
++		return progress;
++	}
++
+ 	public void setDownloadListener(DownloadListener downloadListener) {}
+ 
+ 	public void setScrollBarStyle(int scrollBarStyle) {}
+@@ -55,6 +76,9 @@
+ 	// to be used by native code
+ 	@Export
+ 	void internalLoadChanged(int loadState, String url) {
++		this.url = url;
++		if (this.originalUrl == null)
++			this.originalUrl = url;
+ 		if (loadState == /*WEBKIT_LOAD_STARTED*/ 0 && webViewClient != null) {
+ 			webViewClient.onPageStarted(this, url);
+ 		} else if (loadState == /*WEBKIT_LOAD_FINISHED*/ 3 && webViewClient != null) {
+@@ -209,6 +233,7 @@
+ 	// to be used by native code (WebKitWebView "notify::estimated-load-progress")
+ 	@Export
+ 	void internalProgressChanged(int progress) {
++		this.progress = progress;
+ 		if (webChromeClient != null)
+ 			webChromeClient.onProgressChanged(this, progress);
+ 	}
+@@ -216,6 +241,7 @@
+ 	// to be used by native code (WebKitWebView "notify::title")
+ 	@Export
+ 	void internalReceivedTitle(String title) {
++		this.title = title;
+ 		if (webChromeClient != null)
+ 			webChromeClient.onReceivedTitle(this, title);
+ 	}

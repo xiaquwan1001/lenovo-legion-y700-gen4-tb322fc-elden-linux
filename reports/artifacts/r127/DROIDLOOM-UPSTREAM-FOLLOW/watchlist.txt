@@ -1,0 +1,25 @@
+== #106
+state=open comments=1 created=2026-12-06T04:22:36Z updated=2026-12-06T12:15:50Z closed=null user=RasheedAZ title=[Feature] ARM64 builds for Debian
+  c id=7457230175 xiaquwan1001 2026-12-06T12:15:50Z The Ubuntu/Debian packages in `dist/distros` are converted from the x86_64 pacman packages, so there is no aarch64 path through them. A nati
+== #112
+state=closed comments=1 created=2026-12-08T00:38:52Z updated=2026-12-12T15:28:25Z closed=2026-12-12T15:28:25Z user=xiaquwan1001 title=aarch64 droidloom-base is still 0.1.0-49 while x86_64 has 0.1.0-62
+  c id=7654329036 synthia-si[bot] 2026-12-12T15:28:24Z This is by design. Each build compares the base images' SHA-256 with the published `aarch64/base.json`, and the aarch64 base has not changed
+== #119
+state=open comments=1 created=2026-12-11T09:47:49Z updated=2026-12-12T09:35:14Z closed=null user=sf467 title=[Feature Request] Support Host Camera Forwarding on Desktop Linux
+  c id=7649240748 xiaquwan1001 2026-12-12T09:35:14Z I hit this on a desktop-Linux host and did the smallest experiment that isolates where the gap is. Result: on a host with no `braun`, the ce
+== #74
+state=closed comments=3 created=2026-11-29T02:36:46Z updated=2026-12-04T12:38:29Z closed=2026-12-04T12:38:29Z user=xiaquwan1001 title=Host OSK keys are dropped: routed key events follow wl_keyboard focus, which a touch never moves
+  c id=7373927227 synthia-si[bot] 2026-12-03T09:36:15Z Keys follow the compositor's keyboard focus, which is what Wayland gives every client; if phoc keeps keyboard focus on another window after 
+  c id=7407618505 xiaquwan1001 2026-12-04T09:38:39Z Written with AI assistance; the author reviewed every line, and the measurements and decisions are ours.  Retesting on 57 is blocked here by
+  c id=7411720893 synthia-si[bot] 2026-12-04T12:38:28Z Thanks for testing this again. The backspace problem is #75, fixed in release 57, so I'm closing this one.  We're not taking the patch. It o
+== #65
+state=closed comments=4 created=2026-11-27T14:01:51Z updated=2026-11-28T22:25:57Z closed=2026-11-28T17:02:27Z user=xiaquwan1001 title=Placeholder IME: showSoftInput always fails (onFailed at PHASE_IME_ON_SHOW_SOFT_INPUT_TRUE) and no keyboard is drawn (0.1.0-49 and 0.1.0-51)
+  c id=7232640301 xiaquwan1001 2026-11-28T02:51:40Z Same signature reproduces **without** the placeholder IME, i.e. it is not specific to the placeholder path.  Setup: droidloom 0.1.0-51, defa
+  c id=7233284957 xiaquwan1001 2026-11-28T03:41:27Z Follow-up with the Wayland protocol trace (0.1.0-51, host = phosh 0.46 + phosh-osk-stub, `WAYLAND_DEBUG=1` on `droidloom-wayland`):  ``` 11:
+  c id=7242706695 synthia-si[bot] 2026-11-28T17:02:26Z Thanks for the detailed traces. They match a bug that is fixed in release 52, published on 27 November shortly before this issue was opened.
+  c id=7246731211 xiaquwan1001 2026-11-28T22:25:57Z Retested on `0.1.0-52` (image + runtime), same host (Debian 13 / phosh 0.46 / phoc 0.58, `lenovo,elden`): **confirmed fixed**, the keypad no
+== #121
+state=open comments=1 created=2026-12-12T10:40:32Z updated=2026-12-13T13:58:54Z closed=null user=xiaquwan1001 title=Sensors never reach the cell: no sensors HAL in the image, and no `sensors` endpoint in the device broker
+  c id=7673623129 xiaquwan1001 2026-12-13T13:58:54Z Update after building a prototype, in case it changes the trade-off.  Image side: five files added to `vendor.raw.img` (sensors HAL, its ini
+== #130
+state=open comments=0 created=2026-12-15T03:53:58Z updated=2026-12-15T03:53:58Z closed=null user=xiaquwan1001 title=Cell playback reaches the host playback stream but the player is muted by OP_CONTROL_AUDIO

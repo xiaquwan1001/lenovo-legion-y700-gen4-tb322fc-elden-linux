@@ -15,7 +15,13 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-17 19:0x CST（**r126 ath12k 驱动内修复候选 PASS + device tidy/T127 + ATL 桌面真音频**；上一条 = 2026-12-17 15:4x CST r125））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-17 20:0x CST（**r127 干净上游补丁门 / ATL WebView 状态访问器 / droidloom 上游 v67 / 安卓 recovery 取证 / Limbus root 捕获基线**；上一条 = 2026-12-17 19:0x CST r126））
+> **★ 2026-12-17 20:0x CST（r127 五 lane：干净上游补丁门 / ATL WebView 状态访问器 / droidloom 上游 v67 / a 槽 recovery 静态取证 / Limbus root 捕获基线）**：
+> ① **干净上游补丁门**：`scripts/upstream-clean-check.py` 落地并接进 `send/preflight.sh` G9（`--clean-strict`/`--no-clean-check`）；自测 27/27、真实 4 系列 3 WARN + 1 真红（wcn7861-bt-v6）、全量 90 目录 85 WARN/5 RED；`send/selftest.sh` 20/20 未破 = `reports/upstream-clean-check-20261217.md`。
+> ② **ATL**：WebView 状态访问器 `getUrl/getOriginalUrl/getTitle/getProgress` 落地（1 文件 +26 行；三臂 baseline FAIL ↔ fixed PASS/ran_ok ↔ blank FAIL；自检 43/43、既有 5 脚本不回归）；上游 130 issues/376 MRs 现查无维护者新回复；剪贴板读路径新 MR 草案未发 = `reports/atl-feature-upstream-r127-20261217.md`。
+> ③ **droidloom**：上游最新 **`v0.1.0-67`**（`7fc42b5`，3 commits/15 files/+1190−5，不触 keep 面）；T110 现算 retire 15 / keep 7 / unknown 0；4 条 open issue 零回复、本轮外发 0；设备仍 66，升 67 待裁 = `reports/droidloom-upstream-follow-r127-20261217.md`。
+> ④ **安卓启动 / Limbus**：a 槽 r121 确认跑原厂 recovery ramdisk，recovery `adb shell` 结构性死路（策略 `adbd→adbd:process` 缺 setcurrent）；落 recovery 非 retry 消费、疑似 ABL recovery 路径 = `reports/android-boot-recovery-r127-20261217.md`；rootcap 基线自检 89/89 + 新分类器 22/22 + U3/U4/U5 判读表与 R0–R8 总表落盘（零设备，root 目标仍卡 a 槽）= `reports/limbus-rootcap-baseline-r127-20261217.md`。
+> ⑤ 独立复核 = `reports/review-r127-20261217.md`（OK with notes；P0=0 / P1=1 已修 / P2=4）。
 > **★ 2026-12-17 19:0x CST（r126 四 lane：ath12k 驱动候选 / 设备收尾+T127 / 通信监控 / ATL 桌面真音频）**：
 > ① **ath12k 驱动内修复候选 PASS**（B20）：`ASSOC→AUTHORIZED` 后 `wiphy_work` 调 `remain_on_channel` 做 200 ms 异信道离频（5745→5180，不硬编码）；checkpatch 0E/0W/0C、build rc=0、QEMU 4/4；上机 A/B 阴性 FAIL_AS_EXPECTED、阳性无 rescue 即 `nmcli_rc=0` + beacon rx 增长 + DHCP + 151/152 s 长窗口 drops=0；零写盘回 vk212（boot_b 未改）= `reports/ath12k-assoc-retune-20261217.md`。
 > ② **设备收尾 + T127 尾项 PASS**：render 版 `wifi-assoc-scan-rescue.service` 上机（在线 verify FAIL 49→48，仅消该 drift）；`cursor-capture` 加 `XBGR8888` 解码后真机正/负对照 920 px vs grim 0（`PITFALLS #945`）；OSK0.Visible A/B 补齐（两臂点击均 true，`ignore-hw-keyboards=true` 豁免）= `reports/device-tidy-r126-20261217.md`。

@@ -1,0 +1,16 @@
+## ~/src/droidloom refs (read-only)
+3908d66
+3908d66 docs(agents): 授权口径收成三条明确例外（对齐全局 20）；标注 /mnt/puck 本机不存在；-j 1 需先 build-slot
+572e1c5 Package release 49
+origin/main(gh via mirror)= 7fc42b50a3d3395e761d0786dc3d0cc9d4268b0b
+main vs gh/main ancestor main:
+3908d66 docs(agents): 授权口径收成三条明确例外（对齐全局 20）；标注 /mnt/puck 本机不存在；-j 1 需先 build-slot
+--- local branches commits
+main=3908d66
+elden-rebase-58=493b8f5
+elden-rebase-61=4fd8fc3
+elden-rebase-62=46bf394
+--- 61 local diff names
+ graphics/droidloom-wayland/src/main.rs       | 14 ++++--
+ graphics/droidloom-wayland/src/text_input.rs | 69 +++++++++++++++++++++++++++-
+ 2 files changed, 78 insertions(+), 5 deletions(-)

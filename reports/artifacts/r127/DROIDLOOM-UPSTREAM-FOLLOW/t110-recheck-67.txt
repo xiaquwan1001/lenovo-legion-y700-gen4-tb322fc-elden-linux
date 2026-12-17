@@ -1,0 +1,211 @@
+# T110 auto-retire recheck 2026-12-17T11:12:50Z
+tag v0.1.0-67 = 7fc42b50a3d3395e761d0786dc3d0cc9d4268b0b
+gh/main = 7fc42b50a3d3395e761d0786dc3d0cc9d4268b0b
+ancestor 8fea479 v0.1.0-67: YES (8fea479 2026-12-04 Apps start a stopped Droidloom; APK files open with a double-click)
+ancestor 55ceff2 v0.1.0-67: YES (55ceff2 2026-12-01 SystemUI joins a disabled Droidloom network again at each start)
+ancestor d6a695d v0.1.0-67: YES (d6a695d 2026-12-03 supervisor: stop Android PID 1 with SIGKILL instead of waiting 10 s on uncaught SIGTERM)
+ancestor e22c6ff v0.1.0-67: YES (e22c6ff 2026-11-22 package-support: Find runuser in /usr/sbin too)
+ancestor 63d0443 v0.1.0-67: YES (63d0443 2026-12-01 Composer: the display extent follows the latest configure)
+--- git grep held v0.1.0-67 text_input.rs
+rc=1
+--- git grep key_target v0.1.0-67 (all)
+rc=1
+--- git grep held v0.1.0-67 (all)
+v0.1.0-67:android/aosp-patches/0021-minigbm-vram-images.patch:410:+/* Clears `image`: VRAM comes with whatever it last held. */
+v0.1.0-67:android/audio/droidloom-audio-client/src/lib.rs:166:            return Err(invalid("audio buffer already held or zero burst"));
+v0.1.0-67:android/binder-compat/0004-droidloom-servicemanager-registrations.patch:11:from root, KeyMint's only from its own user (nobody) or root, and a name held
+v0.1.0-67:android/binder-compat/0004-droidloom-servicemanager-registrations.patch:67:+        auto held = mNameToService.find(name);
+v0.1.0-67:android/binder-compat/0004-droidloom-servicemanager-registrations.patch:68:+        if (held != mNameToService.end() && held->second.ctx.debugPid != ctx.debugPid &&
+v0.1.0-67:android/binder-compat/0004-droidloom-servicemanager-registrations.patch:69:+            held->second.binder != nullptr && held->second.binder->isBinderAlive()) {
+v0.1.0-67:android/binder-compat/0004-droidloom-servicemanager-registrations.patch:71:+                  name.c_str(), held->second.ctx.debugPid);
+v0.1.0-67:android/binder-compat/0004-droidloom-servicemanager-registrations.patch:72:+            return Status::fromExceptionCode(Status::EX_SECURITY, "Service held by a live process.");
+v0.1.0-67:android/camera/droidloom-camera-service/src/main.rs:210:// SAFETY: no thread-bound state is held.
+v0.1.0-67:android/device/droidloom_arm64/android.software.app_widgets.xml:4:      Droidloom presents a handheld Android runtime. Declaring the standard
+v0.1.0-67:android/device/droidloom_arm64/droidloom_arm64.mk:108:# Games are not held to Android's 60 fps default: SurfaceFlinger rounds it
+v0.1.0-67:android/device/droidloom_x86_64/droidloom_x86_64.mk:93:# Games are not held to Android's 60 fps default: SurfaceFlinger rounds it
+v0.1.0-67:android/framework/droidloom-window-policy/src/input.rs:468:        let held = engine.process(touch(7, 0)).unwrap().unwrap().event;
+v0.1.0-67:android/framework/droidloom-window-policy/src/input.rs:494:        assert_eq!((lifted.action, lifted.down_time), (1, held.down_time));
+v0.1.0-67:android/framework/droidloom-window-policy/src/input_ffi.rs:678:        let held = verifier.pointers.entry(event.display).or_default();
+v0.1.0-67:android/framework/droidloom-window-policy/src/input_ffi.rs:682:            0 if held.is_empty() && ids.len() == 1 => *held = ids,
+v0.1.0-67:android/framework/droidloom-window-policy/src/input_ffi.rs:685:                let mut expected = held.clone();
+v0.1.0-67:android/framework/droidloom-window-policy/src/input_ffi.rs:689:                *held = expected;
+v0.1.0-67:android/framework/droidloom-window-policy/src/input_ffi.rs:691:            2 if *held == ids => {}
+v0.1.0-67:android/framework/droidloom-window-policy/src/input_ffi.rs:692:            6 if *held == ids && index < count => {
+v0.1.0-67:android/framework/droidloom-window-policy/src/input_ffi.rs:693:                held.remove(&event.pointers[index].id);
+v0.1.0-67:android/framework/droidloom-window-policy/src/input_ffi.rs:695:            1 if *held == ids && ids.len() == 1 => held.clear(),
+v0.1.0-67:android/framework/droidloom-window-policy/src/input_ffi.rs:696:            3 if *held == ids && event.flags & 0x20 != 0 && !verifier.reject_cancel => held.clear(),
+v0.1.0-67:android/framework/droidloom-window-policy/src/tasks.rs:532:        let mut held = task(1);
+v0.1.0-67:android/framework/droidloom-window-policy/src/tasks.rs:533:        held.keep_screen_on = true;
+v0.1.0-67:android/framework/droidloom-window-policy/src/tasks.rs:534:        assert_eq!(backend.register(held.clone()).unwrap(), first);
+v0.1.0-67:android/framework/droidloom-window-policy/src/tasks.rs:535:        assert_eq!(backend.register(held).unwrap(), first); // Unchanged: no I/O.
+v0.1.0-67:android/inputflinger/0006-droidloom-host-controllers.patch:85:+    // Buttons held in the application that loses the controllers come up as
+v0.1.0-67:android/inputflinger/0006-droidloom-host-controllers.patch:217:+        const auto held = mHostControllers.find(
+v0.1.0-67:android/inputflinger/0006-droidloom-host-controllers.patch:219:+        fd = held == mHostControllers.end() ? -1 : fcntl(held->second.get(), F_DUPFD_CLOEXEC, 0);
+v0.1.0-67:android/inputflinger/0006-droidloom-host-controllers.patch:245:+    // the host's; adding a held identity replaces that controller.
+v0.1.0-67:android/inputflinger/README.md:78:Switching applications cancels buttons still held in the one that lost them.
+v0.1.0-67:android/power/droidloom-power/src/lib.rs:252:        let held = self.held(now);
+v0.1.0-67:android/power/droidloom-power/src/lib.rs:260:            floor: self.policy.baseline.max(held),
+v0.1.0-67:android/power/droidloom-power/src/lib.rs:291:        let held = self.held(now);
+v0.1.0-67:android/power/droidloom-power/src/lib.rs:301:            session.floor = session.floor.max(held);
+v0.1.0-67:android/power/droidloom-power/src/lib.rs:317:        let held = self.held(now);
+v0.1.0-67:android/power/droidloom-power/src/lib.rs:326:            Hint::LoadDown => session.floor = session.floor.saturating_sub(HINT_STEP).max(held),
+v0.1.0-67:android/power/droidloom-power/src/lib.rs:474:    fn held(&self, now: Instant) -> u32 {
+v0.1.0-67:android/power/droidloom-power/src/lib.rs:769:        // A window opened by the tap starts at the held floor.
+v0.1.0-67:android/surfaceflinger/0008-droidloom-release-fences.patch:225:+// otherwise make BLAST recycle a buffer whose earlier release was withheld.
+v0.1.0-67:android/surfaceflinger/0011-droidloom-async-layer-commits.patch:24:+// reuse. Caller holds State::mutex; no callback runs while that lock is held.
+v0.1.0-67:android/surfaceflinger/0015-droidloom-scene-batches.patch:62: // reuse. Caller holds State::mutex; no callback runs while that lock is held.
+v0.1.0-67:android/surfaceflinger/0021-droidloom-release-backlog-diagnostics.patch:51: // otherwise make BLAST recycle a buffer whose earlier release was withheld.
+v0.1.0-67:android/surfaceflinger/0025-droidloom-unplaceable-scenes-stay-composed.patch:22: // reuse. Caller holds State::mutex; no callback runs while that lock is held.
+v0.1.0-67:android/surfaceflinger/0027-droidloom-moving-scenes-stay-composed.patch:20:+// has held for kSettleNs.
+v0.1.0-67:android/surfaceflinger/0027-droidloom-moving-scenes-stay-composed.patch:36: // reuse. Caller holds State::mutex; no callback runs while that lock is held.
+v0.1.0-67:android/surfaceflinger/0032-droidloom-frame-lanes.patch:403:+    bool held = false;
+v0.1.0-67:android/surfaceflinger/0032-droidloom-frame-lanes.patch:408:+            held = true;
+v0.1.0-67:android/surfaceflinger/0032-droidloom-frame-lanes.patch:412:+    if (!held) return;
+v0.1.0-67:android/surfaceflinger/0032-droidloom-frame-lanes.patch:474:+        // A held layer keeps the host's frame until its app's catch-up lands.
+v0.1.0-67:android/surfaceflinger/0032-droidloom-frame-lanes.patch:527:+        const auto held = mHeld.find(e.id);
+v0.1.0-67:android/surfaceflinger/0032-droidloom-frame-lanes.patch:529:+            (held != mHeld.end() && e.frame <= held->second)) {
+v0.1.0-67:android/surfaceflinger/0033-droidloom-blast-frame-lanes.patch:692:+            // The host is gone without ending the lane: nothing it held
+v0.1.0-67:android/surfaceflinger/0033-droidloom-blast-frame-lanes.patch:694:+            std::vector<ReleaseCallbackId> held;
+v0.1.0-67:android/surfaceflinger/0033-droidloom-blast-frame-lanes.patch:696:+                if (hold.lane) held.push_back(key);
+v0.1.0-67:android/surfaceflinger/0033-droidloom-blast-frame-lanes.patch:698:+            for (const auto& key : held) {
+v0.1.0-67:android/surfaceflinger/0037-droidloom-lane-end-reasons.patch:147:             // The host is gone without ending the lane: nothing it held
+v0.1.0-67:android/surfaceflinger/0037-droidloom-lane-end-reasons.patch:192:     bool held = false;
+v0.1.0-67:android/surfaceflinger/0037-droidloom-lane-end-reasons.patch:198:             held = true;
+v0.1.0-67:android/surfaceflinger/0037-droidloom-lane-end-reasons.patch:279:         // A held layer keeps the host's frame until its app's catch-up lands.
+v0.1.0-67:android/surfaceflinger/0039-droidloom-dequeue-stall-report.patch:45:+    std::string held;
+v0.1.0-67:android/surfaceflinger/0039-droidloom-dequeue-stall-report.patch:52:+        held += " " + std::to_string(key.framenumber) + ":" +
+v0.1.0-67:android/surfaceflinger/0039-droidloom-dequeue-stall-report.patch:61:+          "frame %" PRIu64 "; held:%s",
+v0.1.0-67:android/surfaceflinger/0039-droidloom-dequeue-stall-report.patch:66:+          held.c_str());
+v0.1.0-67:android/surfaceflinger/0045-droidloom-lanes-carry-composed-frames.patch:280:         // A held layer keeps the host's frame until its app's catch-up lands.
+v0.1.0-67:android/surfaceflinger/0046-droidloom-lanes-start-at-once.patch:3:A layer got a lane only once the whole scene had held its shape for
+v0.1.0-67:android/surfaceflinger/0046-droidloom-lanes-start-at-once.patch:4:100 ms, and its queue then held its first lane frame up to 100 ms more,
+v0.1.0-67:android/surfaceflinger/tests/layer_staging.cpp:294:    // A shape settles once it has held for kSettleNs; new content keeps it.
+v0.1.0-67:android/surfaceflinger/tests/release_queue.cpp:80:        const Queue::Key held{30, 1};
+v0.1.0-67:android/surfaceflinger/tests/release_queue.cpp:81:        auto heldRead = q.track(held);
+v0.1.0-67:android/surfaceflinger/tests/release_queue.cpp:83:        q.defer({held}, {&surfaceA}, [&](auto) { order.push_back(1); });
+v0.1.0-67:android/surfaceflinger/tests/release_queue.cpp:88:        q.publish(heldRead, Fence{60, signal}, true);
+v0.1.0-67:android/wifi/droidloom-supplicant/supplicant.cpp:498:    // Called with mutex_ held, so events keep the order of the calls.
+v0.1.0-67:docs/architecture.md:98:CANCEL carries Android's `FLAG_CANCELED` and the exact held pointer set; the
+v0.1.0-67:docs/architecture.md:429:SurfaceFlinger's transform hint is always 0. On a phone held sideways, apps
+v0.1.0-67:docs/architecture.md:765:configure serial) has held for 100 ms, so a moving scene stays composed instead
+v0.1.0-67:docs/latency-opportunities.md:80:   one held buffer stalls every later callback for that app (the cause of the
+v0.1.0-67:docs/surfaceflinger-shell.md:208:(`dequeue waited 1 s: ... held: FRAME:WHO`, `C` SF, `L` the lane, `LC`
+v0.1.0-67:docs/surfaceflinger-shell.md:241:GPU context and host targets for it. On the Pad 4 with Settings open, SF held
+v0.1.0-67:docs/surfaceflinger-shell.md:306:  caches and textures. The buffers SF maps in between are kept, held weakly,
+v0.1.0-67:docs/surfaceflinger-shell.md:352:  graphics lines. DMA-BUFs held by several processes are counted once, by
+v0.1.0-67:graphics/droidloom-composer-service/src/control.rs:677:            // No queue or WMS locks are held during bounded socket operations.
+v0.1.0-67:graphics/droidloom-surface-bridge/src/layers.rs:625:                    .is_some_and(|held| attached(l.id) != Some((l.buffer, held)));
+v0.1.0-67:graphics/droidloom-wayland/src/clock.rs:74:    lane_held: u64,
+v0.1.0-67:graphics/droidloom-wayland/src/clock.rs:77:    /// Lane frames their cadence would show, held for their fence.
+v0.1.0-67:graphics/droidloom-wayland/src/clock.rs:78:    lane_fence_held: u64,
+v0.1.0-67:graphics/droidloom-wayland/src/clock.rs:154:            "Droidloom lane audit: untimed={} untargeted={} period_us={} offsets_half_periods(-2..+2)={:?} untimed_gaps(0..5)={:?} cadences(0..5)={:?} held={} starved={} fence_held={} fence_signal_ms(after,0-2,2-4,4-8,8-12,12+)={:?} dropped={} latch_lead_us={}",
+v0.1.0-67:graphics/droidloom-wayland/src/clock.rs:161:            self.lane_held,
+v0.1.0-67:graphics/droidloom-wayland/src/clock.rs:163:            self.lane_fence_held,
+v0.1.0-67:graphics/droidloom-wayland/src/clock.rs:224:    pub(super) fn lane_held_audit(&mut self) {
+v0.1.0-67:graphics/droidloom-wayland/src/clock.rs:226:            audit.lane_held += 1;
+v0.1.0-67:graphics/droidloom-wayland/src/clock.rs:231:    pub(super) fn lane_fence_held_audit(&mut self) {
+v0.1.0-67:graphics/droidloom-wayland/src/clock.rs:233:            audit.lane_fence_held += 1;
+v0.1.0-67:graphics/droidloom-wayland/src/clock.rs:237:    /// A frame held for its fence shows; `before` is how long before the
+v0.1.0-67:graphics/droidloom-wayland/src/input.rs:119:        self.socket = None; // EOF makes InputFlinger cancel held input.
+v0.1.0-67:graphics/droidloom-wayland/src/input.rs:475:        assert!(receiver.receive_record().is_err()); // Native receiver can now cancel held input.
+v0.1.0-67:graphics/droidloom-wayland/src/layer_updates_test.rs:157:    let held = Content::Buffer { id: 10, ticket: 1 };
+v0.1.0-67:graphics/droidloom-wayland/src/layer_updates_test.rs:159:        (&mut buffered, held),
+v0.1.0-67:graphics/droidloom-wayland/src/layer_updates_test.rs:168:        wire.update(&mut buffered, geometry(), held);
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:311:    /// Reported as held off screen; each read is reported once.
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:512:    /// Audit: the frame held for its fence and the refresh it missed.
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:513:    fence_held: Option<(u64, u64)>,
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:840:            let Some(held) = b.ticket.filter(|held| *held != l.ticket) else {
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:846:                .find(|r| r.buffer == l.buffer && r.ticket == held)
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:854:                .find(|(_, v)| v.source() == Some((l.buffer, held)))
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:860:                "; layer {} wants buffer {} as ticket {} but ticket {held} is unreleased \
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:1073:        let mut held = String::new();
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:1088:            held += &format!(
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:1098:        if !held.is_empty() {
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:1100:                held += &format!(
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:1108:            eprintln!("Droidloom lane frames off screen, unreleased over a second:{held}");
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:1679:                    fence_held: None,
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:2033:                    // Audit: a frame its cadence would show, held for its fence.
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:2040:                        if lane.fence_held.is_none_or(|(f, _)| f != frame.frame) {
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:2041:                            lane.fence_held = target.map(|(present, _)| (frame.frame, present));
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:2043:                        self.lane_fence_held_audit();
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:2045:                        self.lane_held_audit();
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:2067:                        if let Some((held, missed)) = lane.fence_held.take()
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:2068:                            && held == frame.frame
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:2635:                    let held = stream
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:2639:                        .filter(|held| *held != l.ticket);
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:2640:                    let relabel = held.filter(|held| v.source() == Some((l.buffer, *held)));
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:2784:                        } else if let Some(held) = relabel {
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:2794:                                .find(|r| r.buffer == l.buffer && r.ticket == held)
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:3062:    fn a_starved_app_is_not_held_to_the_rate_its_waits_impose() {
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:3230:                fence_held: None,
+v0.1.0-67:graphics/droidloom-wayland/src/layers.rs:3288:            fence_held: None,
+v0.1.0-67:graphics/droidloom-wayland/src/main.rs:2741:                // The native receiver cancels held input on EOF. Recover this
+v0.1.0-67:runtime/droidloom-audio/src/lib.rs:291:    let mut held: Option<Region> = None;
+v0.1.0-67:runtime/droidloom-audio/src/lib.rs:318:                        && held.is_none()
+v0.1.0-67:runtime/droidloom-audio/src/lib.rs:352:                    held = Some(region);
+v0.1.0-67:runtime/droidloom-audio/src/lib.rs:358:                    let region = held.as_ref().ok_or_else(|| invalid("no audio credit"))?;
+v0.1.0-67:runtime/droidloom-audio/src/lib.rs:365:                    held = None;
+v0.1.0-67:runtime/droidloom-audio/src/lib.rs:385:                    if held.is_none()
+v0.1.0-67:runtime/droidloom-audio/tests/pipewire.rs:346:        // SAFETY: the playback slot is exclusively held until submit.
+v0.1.0-67:runtime/droidloom-audio/tests/pipewire.rs:442:        // SAFETY: the playback slot is exclusively held until submit.
+v0.1.0-67:runtime/droidloom-audio/tests/pipewire.rs:481:    let held = playback.acquire(256).unwrap();
+v0.1.0-67:runtime/droidloom-audio/tests/pipewire.rs:503:        std::slice::from_raw_parts_mut(held.pointer, held.frames as usize * 2).fill(0);
+v0.1.0-67:runtime/droidloom-audio/tests/pipewire.rs:505:    playback.submit(held.frames).unwrap();
+v0.1.0-67:runtime/droidloom-audio/tests/pipewire.rs:603:        // SAFETY: the exclusively held region has room for all these PCM16 samples.
+v0.1.0-67:runtime/droidloom-devices/src/brightness.rs:271:    // SystemUI went while a window held the backlight: the host gets its own back.
+v0.1.0-67:runtime/droidloom-supervisor/src/cpu_floor.rs:289:/// runs: on Endfield 40 of 224 threads held 1024 and more held the floors
+v0.1.0-67:runtime/droidloom-supervisor/src/credential_prompt.rs:401:        /// The user's PIN, when it is set, on and held by a provider here.
+v0.1.0-67:runtime/droidloom-supervisor/src/host_lock.rs:406:            "the framework's socket is held by PID {pid}, not system_server"
+v0.1.0-67:tools/droidloom-inspect.rs:64:        let mut held = vec![net];
+v0.1.0-67:tools/droidloom-inspect.rs:75:            held[0].as_raw_fd()
+v0.1.0-67:tools/droidloom-inspect.rs:91:            held.push(file);
+v0.1.0-67:tools/droidloom-pacing-probe/src/main.c:491:  uint32_t frames, late, shown, held, dlate, nonzero;
+v0.1.0-67:tools/droidloom-pacing-probe/src/main.c:511:    snprintf(disp, sizeof disp, "display shown %u held %u late %u maxgap %.1f%s", st.shown,
+v0.1.0-67:tools/droidloom-pacing-probe/src/main.c:512:             st.held, st.dlate, st.dgap_max / 1e6, st.shown && !st.nonzero ? " (no times)" : "");
+v0.1.0-67:tools/droidloom-pacing-probe/src/main.c:538:      if (periods > 1) st.held += periods - 1;
+v0.1.0-67:tools/droidloom-package/src/main.rs:316:    let held = Command::new("systemctl")
+v0.1.0-67:tools/droidloom-package/src/main.rs:320:    let held = String::from_utf8_lossy(&held.stdout).trim().parse::<u64>().ok();
+v0.1.0-67:tools/droidloom-package/src/main.rs:321:    let held = held.filter(|bytes| *bytes < 1 << 50).unwrap_or(0);
+v0.1.0-67:tools/droidloom-package/src/main.rs:322:    let limit = (available + held).saturating_sub(SPARE);
+rc=0
+--- packaging debian
+rc=1
+packaging/README.md
+packaging/arch
+packaging/cell-spec-arm64.json
+packaging/cell-spec-x86_64-u1000.json
+packaging/compat
+packaging/environment.d
+packaging/fedora
+packaging/home
+packaging/ime
+packaging/install-ime
+packaging/install-navigation
+packaging/install-presenter
+packaging/install-runtime
+packaging/install-supervisor
+packaging/licenses
+packaging/location
+packaging/nixos
+packaging/systemd
+packaging/tests
+packaging/verify-bundle
+--- origin/main..local main (via ~/src)
+local branches:   elden-rebase-58   elden-rebase-59 * elden-rebase-61   elden-rebase-62   main 
+--- 66..67 stat
+ .../droidloom-systemui/AndroidManifest.xml         |  20 +
+ .../src/com/android/systemui/SystemUIService.java  |   5 +
+ .../android/systemui/push/UnifiedPushBridge.java   | 384 ++++++++++++
+ .../systemui/push/UnifiedPushLinkActivity.java     |  25 +
+ .../android/systemui/push/UnifiedPushReceiver.java |  16 +
+ .../droidloom-systemui/tests/ChannelsProbe.java    |   4 +-
+ .../server/policy/DroidloomHostChannels.java       |   1 +
+ .../android/server/wm/DroidloomPackageControl.java |  44 ++
+ .../com/android/droidloom/runtime/HostChannel.java |   2 +-
+ docs/contracts/runtime-layout-v1.md                |  11 +-
+ graphics/droidloom-wayland/src/main.rs             |   3 +
+ graphics/droidloom-wayland/src/push/mod.rs         | 651 +++++++++++++++++++++
+ packaging/arch/version.json                        |   2 +-
+ runtime/droidloom-supervisor/src/control.rs        |  26 +
+ runtime/droidloom-supervisor/src/development.rs    |   1 +
+ 15 files changed, 1190 insertions(+), 5 deletions(-)

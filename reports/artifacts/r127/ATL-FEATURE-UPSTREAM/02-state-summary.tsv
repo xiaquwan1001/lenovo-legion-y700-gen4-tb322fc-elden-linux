@@ -1,0 +1,4 @@
+arm	verdict	reason	contract	apk	apk_sha256	env_spec
+state-baseline	FAIL	state-getters-missing	ok	atl-state-probe.apk	58cd8bbe081e95334bb6032b737fd65f32944f325a1c9aefa316102b06e8efe4	WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1
+state-fixed	PASS	webview-state-ok	ok	atl-state-probe.apk	58cd8bbe081e95334bb6032b737fd65f32944f325a1c9aefa316102b06e8efe4	WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1
+state-blank	FAIL	negative-control-blank	ok	atl-state-blank.apk	200e011d64d64da8e997a4947648ac797edf57aa76a33e79e632afa976e0977d	WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1

@@ -1,0 +1,135 @@
+#137	open	0	updated=2026-12-17T10:01:56Z	user=AssabTigleG	Windows Support
+#132	open	4	updated=2026-12-17T04:45:56Z	user=WynnCr	Error when opening playstore in droidloom
+#82	open	3	updated=2026-12-16T13:50:25Z	user=maybejaishkhan	Google Play Certification
+#136	open	0	updated=2026-12-16T13:36:28Z	user=pioner14	Apps are stopped when their window is on a hidden workspace (xdg_toplevel `suspended` treated as "sent to background")
+#134	closed	1	updated=2026-12-16T08:48:26Z	user=ahmedmbarektorjmene	Replace the Android System Image with a Native AOSP ART Runtime
+#135	open	0	updated=2026-12-16T06:22:55Z	user=zehuajun	x86_64 image has no Intel Vulkan driver: Vulkan-only games crash on Arc (xe)
+#133	open	0	updated=2026-12-15T14:53:16Z	user=ColdWindScholar	Render seems not  work properly
+#66	open	1	updated=2026-12-15T12:24:17Z	user=FFT-infra	[Feature request] Native stylus input and hardware codecs on ARM tablets
+#131	open	1	updated=2026-12-15T10:42:34Z	user=synthia-si[bot]	openSUSE Tumbleweed: RPM downloads return 404 and libgcc dependency does not match libgcc_s1
+#130	open	0	updated=2026-12-15T03:53:58Z	user=xiaquwan1001	Cell playback reaches the host playback stream but the player is muted by OP_CONTROL_AUDIO
+#129	open	0	updated=2026-12-15T00:04:20Z	user=Gibbz	Shared storage: generic rule to share the user's home (sdcard = home) instead of a per-directory list
+#96	open	1	updated=2026-12-14T22:43:11Z	user=SlamZDank	Zenless Zone Zero crashes after launch, GPU MMU faults, magenta textures (NVIDIA forwarding + niri)
+#127	open	4	updated=2026-12-14T21:06:24Z	user=BunCat09	Intel Arc A750 (DG2, 0x56a1) on xe: minigbm allocator fails to initialize, Android restart loop
+#73	closed	3	updated=2026-12-14T18:40:37Z	user=B612S	Trickcal: Chibi Go (arm64/Unity 6): Scudo heap corruption under Teto, AVProVideo EGL init failure, and self-kill at server-config load
+#128	open	0	updated=2026-12-14T12:49:20Z	user=synthia-si[bot]	Feature request: Offer GrapheneOS-style sandboxed Google Play in Droidloom
+#126	open	0	updated=2026-12-14T11:02:06Z	user=Tech-Tac	Fails to start on radeon GPU
+#125	open	0	updated=2026-12-14T07:47:32Z	user=Gibbz	android time doesnt match system time
+#122	open	2	updated=2026-12-13T16:35:53Z	user=zkqsky	GNOME/mutter: Android windows never appear — droidloom-wayland dies on first frame (dmabuf import fails: "Could not bind the given EGLImage to a CoglTexture2D")
+#124	open	1	updated=2026-12-13T15:45:27Z	user=x-legion	WebViewUpdateService rejects every Play-provided WebView, so WebView cannot receive security updates
+#103	open	2	updated=2026-12-13T15:43:16Z	user=x-legion	Black flash when refocusing an Android app window: background task loses its composition
+#123	open	0	updated=2026-12-13T15:43:13Z	user=x-legion	WebView (GMS sign-in) renders blank under HWUI Vulkan; Chrome and Compose apps are fine
+#104	open	1	updated=2026-12-13T14:30:41Z	user=x-legion	Chrome's tab strip stays unpainted after launch until input or resize (multi-step initial task size)
+#102	closed	1	updated=2026-12-13T14:30:31Z	user=x-legion	Empty status/navigation inset sources reserve ~34dp top and ~17dp bottom in every app window
+#121	open	1	updated=2026-12-13T13:58:54Z	user=xiaquwan1001	Sensors never reach the cell: no sensors HAL in the image, and no `sensors` endpoint in the device broker
+#37	open	2	updated=2026-12-13T02:41:21Z	user=KittenPro	Feature request - Add keyboard and mouse mappers
+#53	closed	2	updated=2026-12-12T15:44:17Z	user=charbguy	Not Opening Keyboard Settings
+#108	closed	1	updated=2026-12-12T15:44:15Z	user=j-a-sunny	nixos issue
+#12	closed	4	updated=2026-12-12T15:44:13Z	user=bomomoQWQ	IJM-packed ARM app fails under Teto when its loader extracts an x86_64 library
+#35	closed	6	updated=2026-12-12T15:44:11Z	user=Gibbz	Fix Alarms/notifications not triggering
+#112	closed	1	updated=2026-12-12T15:28:25Z	user=xiaquwan1001	aarch64 droidloom-base is still 0.1.0-49 while x86_64 has 0.1.0-62
+#105	closed	3	updated=2026-12-12T15:28:23Z	user=44114	BanG Dream! Our Notes (com.bilibili.sirius, arm64/Unity 6): CRIWARE criThread_GetJavaVM returns NULL because the extracted and APK-mapped copies of libcri_ware_unity.so are two different images
+#120	closed	1	updated=2026-12-12T15:28:21Z	user=synthia-si[bot]	Keep Droidloom's Android session running at a reported 0% while the host is still powered
+#118	closed	1	updated=2026-12-12T15:28:20Z	user=wt-5783	Android container EPOLLWAKEUP on NETLINK and CAP_WAKE_ALARM RTC alarms abort/wake host s2idle suspend
+#110	closed	1	updated=2026-12-12T15:28:18Z	user=x-legion	Invisible ANR dialog steals input focus when its app has no host window
+#95	closed	1	updated=2026-12-12T15:28:16Z	user=SemBuilds	NVIDIA forwarding: GPUs without VK_EXT_queue_family_foreign fail vkCreateDevice and EGL AHardwareBuffer import (940MX, with patch)
+#109	closed	2	updated=2026-12-12T15:28:14Z	user=xamionex	Hangs apps on clipboard copy and paste when item is an image
+#114	closed	1	updated=2026-12-12T15:28:12Z	user=SemBuilds	Cell keeps the GPU socket inode: restarting droidloom-gpu.socket silently disconnects every GPU client
+#67	closed	7	updated=2026-12-12T15:28:10Z	user=Gibbz	Boot hangs: system_server waits forever for android.hardware.health.IHealth/default (barbet, base 0.1.0-49)
+#101	closed	3	updated=2026-12-12T15:28:08Z	user=x-legion	JNIEnv abort in LaneWatcher thread kills Compose/WebView apps (Play Store, Aurora Store)
+#107	closed	1	updated=2026-12-12T15:28:06Z	user=Kilo-3ncrypt	Droidloom-wayland panics in smithay-client-toolkit presentation_time.rs line 136 on first presented frame (Hyprland)
+#117	closed	1	updated=2026-12-12T15:28:04Z	user=j-a-sunny	[nixos] gapps option takes no effect after rebuild: before-start skips setup on NixOS
+#111	closed	1	updated=2026-12-12T15:28:02Z	user=xiaquwan1001	A failed cell start wedges droidloom.service in start-limit-hit
+#116	closed	1	updated=2026-12-12T15:28:00Z	user=j-a-sunny	[nixos] package user units start in the GDM greeter session; polkit prompt loops on the login screen
+#113	closed	1	updated=2026-12-12T15:27:58Z	user=SemBuilds	droidloom-gpu.service cannot create /dev/nvidia*: NoNewPrivileges blocks nvidia-modprobe, probe aborts, unit hits start-limit
+#100	closed	1	updated=2026-12-12T15:27:56Z	user=Qipn	droidloom: recognise the mainline `adreno` GPU driver
+#97	closed	1	updated=2026-12-12T15:27:55Z	user=godorowski	x86_64 0.1.0-63 boots but cannot unlock because the Gatekeeper HAL is missing
+#119	open	1	updated=2026-12-12T09:35:14Z	user=sf467	[Feature Request] Support Host Camera Forwarding on Desktop Linux
+#115	open	2	updated=2026-12-08T10:39:08Z	user=EvilBorsch	OnePlus Pad 3: display off when hidden, disable Doze/background net restriction, fullscreen tablet layout, Split View partner ordering
+#106	open	1	updated=2026-12-06T12:15:50Z	user=RasheedAZ	[Feature] ARM64 builds for Debian
+#91	closed	3	updated=2026-12-05T14:03:07Z	user=sf467	Network unavailable; after connecting to the virtual Wi-Fi, it displays "Connected to device, but no internet access."
+#98	open	1	updated=2026-12-05T13:18:11Z	user=Duckyal	Cuttlefish-only RPMB mock and dangling PersistentDataBlock reference block first boot on real hardware
+#94	open	0	updated=2026-12-04T17:43:13Z	user=maybejaishkhan	Add support for input mapping
+#93	open	0	updated=2026-12-04T17:30:31Z	user=maybejaishkhan	Include an option for microG
+#85	closed	2	updated=2026-12-04T17:24:12Z	user=maybejaishkhan	[Bug] No app icons
+#92	closed	0	updated=2026-12-04T15:57:07Z	user=sf467	Forward requests to open URLs to the host machine
+#90	closed	0	updated=2026-12-04T15:57:06Z	user=sf467	Launching droidloom causes the computer to wake up automatically from the S0ix sleep state.
+#87	closed	2	updated=2026-12-04T12:38:40Z	user=venttarc	Apps freeze after a few seconds of inactivity
+#74	closed	3	updated=2026-12-04T12:38:29Z	user=xiaquwan1001	Host OSK keys are dropped: routed key events follow wl_keyboard focus, which a touch never moves
+#81	closed	4	updated=2026-12-04T12:29:21Z	user=PublicStaticVoidSassi	having problems launching droidloom
+#58	closed	2	updated=2026-12-04T12:23:49Z	user=EvilBorsch	Droidloom on Ubuntu 26.04 arm64 (OnePlus Pad 3): findings and fixes
+#69	closed	1	updated=2026-12-04T12:23:46Z	user=xiaquwan1001	Graphical Android IMEs are never presented on the host (Trime/Fossify), so selecting one yields no visible keyboard; only the bundled headless IME + host OSK works
+#79	closed	4	updated=2026-12-04T12:23:43Z	user=xiaquwan1001	Rotation (host transform change) stretches the composited Android display until the cell restarts
+#76	closed	1	updated=2026-12-04T12:23:39Z	user=enYao39	[Suggestion] Keep Android immersive mode inside its Wayland window by default on desktop
+#64	open	2	updated=2026-12-04T11:40:17Z	user=coffeecode3d	Clash Royale crashes on ARM devices, but works on x86 (even the ARM build, translated)
+#71	closed	1	updated=2026-12-04T11:08:54Z	user=ElyasSindi2020	[Feature] Nura/Alpine support and package
+#52	closed	2	updated=2026-12-04T10:40:21Z	user=realahmed7777	[Suggestion] spearate new reelased in their own release entry
+#51	closed	2	updated=2026-12-04T10:40:17Z	user=realahmed7777	[Feature Request] better way to isntall droidloom on immutable distros
+#44	closed	3	updated=2026-12-04T10:18:34Z	user=pharra	[Feature Request] Support nvidia-prolapse in kernel mode instead of forwarding in user mode for better performance
+#54	closed	1	updated=2026-12-04T10:09:15Z	user=AndusDEV	Add native Panfrost backend to minigbm (PineTab2 / RK3566 support)
+#55	closed	1	updated=2026-12-04T10:05:03Z	user=wt-5783	[Bug] 100% direct-layer import cache thrashing on 144 Hz high-res displays (5-buffer BLAST queue vs kSparesPerLayer=3 / kSpareBytes=96 MiB)
+#89	closed	1	updated=2026-12-04T09:49:36Z	user=Twig6943	[feat] [Feature] custom image/rom support
+#14	closed	4	updated=2026-12-04T09:32:34Z	user=bojogon7	add universal package format
+#6	closed	3	updated=2026-12-04T09:29:58Z	user=Qipn	NixOS support request
+#21	closed	3	updated=2026-12-04T09:29:20Z	user=pharra	Create a repo that add nixos flake support, welcome to try
+#25	closed	6	updated=2026-12-04T09:28:34Z	user=subby2006	Support for Fedora and Ubuntu
+#88	closed	2	updated=2026-12-04T09:11:41Z	user=amenyxia	supervisor: cell stop burns 10 s timeout (and daemon crash orphans cell) because Android PID 1 drops uncaught SIGTERM
+#84	closed	1	updated=2026-12-04T09:11:37Z	user=Twig6943	Make shortcuts use category like waydroid
+#83	closed	1	updated=2026-12-04T09:11:35Z	user=wt-5783	[Bug] Android content stays at windowed size after the host window returns to fullscreen
+#57	closed	1	updated=2026-12-04T09:11:33Z	user=wt-5783	[Bug] Shared user folder submounts overwrite installd mStorageMounts, breaking external app data cleanup on uninstall
+#86	closed	2	updated=2026-12-03T21:14:37Z	user=Rustbread	There is no installer.
+#77	closed	3	updated=2026-12-03T10:16:13Z	user=Gibbz	Relaunching a running app wedges the framework control thread: every later launch fails until the cell restarts
+#78	closed	1	updated=2026-12-03T09:36:31Z	user=TheNoswad	Display density ignores the output scale: Firefox pages render at half size on a scaled phone
+#26	closed	3	updated=2026-12-03T09:36:29Z	user=pharra	[Bug] Failed to launch hearthstone and unity app
+#18	closed	1	updated=2026-12-03T09:36:26Z	user=Garrythepro	Feature Request - Packages for other distros
+#20	closed	1	updated=2026-12-03T09:36:20Z	user=Tikily	Add Mali support to the GPU.
+#45	closed	1	updated=2026-12-03T09:31:58Z	user=oodzchen	Wayland: match desktop app_id and support xdg_toplevel_icon_v1
+#48	closed	2	updated=2026-12-03T09:31:57Z	user=wt-5783	[Bug] Virtual Wi-Fi "Droidloom" gets permanently disabled on captive-portal validation failure, breaking networking and ADB across reboots
+#75	closed	1	updated=2026-12-03T09:31:54Z	user=xiaquwan1001	Key injection forwards raw evdev codes, so virtual keyboards (host OSK) type the wrong key
+#40	closed	2	updated=2026-12-03T09:31:53Z	user=TheNoswad	Mali (panfrost): minigbm has no backend, Android restarts every 5 s and never boots
+#80	closed	1	updated=2026-12-03T09:31:51Z	user=coffeecode3d	droidloom-wayland exits when the idle composition-target release races an in-flight buffer (cell restarts)
+#72	closed	0	updated=2026-11-29T01:30:22Z	user=ansendings-afk	[Feature] Bridge Android MediaSession to host MPRIS
+#36	closed	2	updated=2026-11-28T23:56:15Z	user=Gibbz	Permission popups button press doesnt align with button
+#56	closed	2	updated=2026-11-28T23:56:13Z	user=maki40681	[Bug] ip failed (exit status: 1)
+#50	closed	1	updated=2026-11-28T23:56:11Z	user=Sun-Monolog	droidloom-gapps rejects valid apksigner output from Android SDK Build Tools 37.0.0
+#60	closed	1	updated=2026-11-28T23:56:09Z	user=synthia-si[bot]	Add game controller passthrough to Droidloom
+#49	closed	1	updated=2026-11-28T23:56:09Z	user=Sun-Monolog	NVIDIA forwarding: vkEnumeratePhysicalDevices uses the wrong VkInstance
+#68	closed	1	updated=2026-11-28T22:44:46Z	user=synthia-si[bot]	Cloudstream shows a black screen on Nat Geo MPD playback on CachyOS / Hyprland
+#46	closed	1	updated=2026-11-28T22:44:43Z	user=oodzchen	Camera: JPEG BLOB photo capture silently fails due to 16,384-pixel width bound in BufferMetadata::validate
+#34	closed	1	updated=2026-11-28T22:44:41Z	user=Gibbz	Make android keyboard empty spacer so apps fit to actual OSK
+#65	closed	4	updated=2026-11-28T22:25:57Z	user=xiaquwan1001	Placeholder IME: showSoftInput always fails (onFailed at PHASE_IME_ON_SHOW_SOFT_INPUT_TRUE) and no keyboard is drawn (0.1.0-49 and 0.1.0-51)
+#43	closed	1	updated=2026-11-28T14:59:57Z	user=TessertRavery	Keyboard layout switches from AZERTY to QWERTY in Android apps
+#70	closed	1	updated=2026-11-28T14:20:29Z	user=abdalrahman23	KDE/KWin Wayland: Droidloom fails when zwlr_output_power_manager_v1 is unavailable
+#63	closed	1	updated=2026-11-27T05:37:42Z	user=limegreen99	Video corrupted on AMD RDNA2 (6750 XT): minigbm YV12 "bad strides"
+#61	closed	1	updated=2026-11-26T15:42:05Z	user=synthia-si[bot]	XWayland fullscreen request leaves the top bar above Steam Big Picture
+#62	open	0	updated=2026-11-26T15:34:14Z	user=synthia-si[bot]	Select the Droidloom graphics backend based on the host GPU
+#59	closed	1	updated=2026-11-26T14:06:45Z	user=adas0x	In-app volume and brightness controls never reach the host
+#47	open	0	updated=2026-11-21T21:02:28Z	user=maybejaishkhan	Add a Tiny GUI utility
+#38	closed	2	updated=2026-11-21T07:00:53Z	user=yaxiaiyuting	Scrolling stops host-wide after an Android popup has been opened
+#42	closed	1	updated=2026-11-20T14:45:50Z	user=skjsbsnq	NVIDIA GPU forwarding: Unity 6 (PvZ 3) crashes with SIGSEGV (pc=0x0) calling vkGetPhysicalDeviceMemoryProperties2(KHR)
+#41	closed	1	updated=2026-11-20T14:45:48Z	user=Gibbz	The example health HAL wakes an idle cell every ~38 s
+#8	closed	4	updated=2026-11-20T14:45:45Z	user=laczek14	Difference with waydroid could be helpful in readme
+#7	closed	1	updated=2026-11-20T14:45:43Z	user=DonKongPaPa	No scroll event in the input path: mouse wheel and touchpad two-finger scrolling are dropped (input protocol major 5)
+#39	closed	0	updated=2026-11-20T12:07:54Z	user=maybejaishkhan	Create density-v1.json by default
+#22	open	5	updated=2026-11-18T17:30:22Z	user=Twig6943	[tracker] [feat] [feature] Support for CPUs without MOVBE
+#31	closed	1	updated=2026-11-18T10:25:10Z	user=taxin404	Triage: keymint/AVF retry flood, missing DMA-BUF heap, and netd tether-accounting failures
+#15	closed	3	updated=2026-11-18T10:25:07Z	user=pirate-boop	Title: Android netd crashes on NixOS when attaching a cgroup BPF program (EPERM)
+#33	closed	1	updated=2026-11-18T10:25:04Z	user=danielnop	Root detection false positive: /system/xbin/su present but non-functional (setgid blocked)
+#32	closed	2	updated=2026-11-18T10:02:42Z	user=maybejaishkhan	AUR package
+#24	closed	4	updated=2026-11-18T09:25:06Z	user=yaxiaiyuting	Wheel and trackpad scrolling do nothing inside Android windows
+#23	closed	3	updated=2026-11-18T09:25:04Z	user=yaxiaiyuting	Windows have no titlebar and cannot be moved on KWin and GNOME
+#29	closed	1	updated=2026-11-18T09:25:01Z	user=taxin404	doctor's cgroup check reads root controllers instead of the delegated session subtree
+#28	closed	1	updated=2026-11-18T09:24:59Z	user=taxin404	`crashes <package>` ignores the package and exits 0 for unknown names
+#30	closed	1	updated=2026-11-18T09:24:57Z	user=taxin404	Native window title uses the package name instead of the app label
+#27	closed	1	updated=2026-11-18T09:24:55Z	user=taxin404	DPI: `dpi` accepts values up to i32::MAX and collapses the display
+#2	closed	1	updated=2026-11-17T16:04:19Z	user=taxin404	Bug-hunt findings on a booting 0.1.0-20 cell: DPI clamp, crashes-on-unknown-package, doctor cgroup check, window title
+#11	closed	1	updated=2026-11-16T17:38:14Z	user=FenosoaTiavina	[Bug] Droidloom fails-closed on cgroup v2 hosts (CachyOS/Arch) due to legacy blkio and cpuset controllers
+#4	closed	1	updated=2026-11-16T12:34:41Z	user=taxin404	getSystemService(WifiManager.class) is null in cell -> wifi-adjacent apps crash (F-Droid BonjourManager NPE repro)
+#13	closed	3	updated=2026-11-16T12:04:15Z	user=abdalrahman23	Android boot loop: missing android.security Aconfig package
+#19	closed	1	updated=2026-11-16T11:12:13Z	user=DieMoe233	Cell start aborts every host FUSE mount (ntfs-3g, xdg-document-portal, fuse-overlayfs) and leaves stale "Transport endpoint is not connected" mounts
+#17	closed	10	updated=2026-11-16T10:33:13Z	user=DieMoe233	KWin/Plasma unsupported: hard bind of wlroots-only `zwlr_output_power_manager_v1`, then no linear DMA-BUF modifiers on NVIDIA
+#10	closed	3	updated=2026-11-16T10:24:20Z	user=clansty	niri: presenter exits with "Wayland global bind failure" (missing wp_linux_drm_syncobj_manager_v1 / zwlr_output_power_manager_v1)
+#16	closed	2	updated=2026-11-16T09:36:28Z	user=starfoxdot64	[PR] Build: HTTP 501 while downloading Android CI build
+#9	closed	1	updated=2026-11-06T16:55:14Z	user=Duckyal	Backgrounded app dies: SurfaceFlinger buffer-release deadlock stalls VSync → bg-anr on focus loss
+#5	closed	1	updated=2026-10-17T12:45:27Z	user=Duckyal	droidloomctl launch 无法启动主 Activity 未标记为 LAUNCHER 的应用
+#1	closed	3	updated=2026-09-12T14:16:48Z	user=taxin404	Droidloom cannot boot Android

@@ -1,0 +1,17 @@
+## 66..67 log
+7fc42b5 Package release 67
+37ad5e1 Android apps get UnifiedPush through the session's distributor
+80f4038 Settings can let an Android app run in the background or not
+
+## 66..67 graphics diff stat
+ graphics/droidloom-wayland/src/main.rs     |   3 +
+ graphics/droidloom-wayland/src/push/mod.rs | 651 +++++++++++++++++++++++++++++
+ 2 files changed, 654 insertions(+)
+
+## text_input.rs changed?
+
+## key_target in 66/65/64
+v0.1.0-64 key_target=0 held_textinput=0
+v0.1.0-65 key_target=0 held_textinput=0
+v0.1.0-66 key_target=0 held_textinput=0
+v0.1.0-67 key_target=0 held_textinput=0
