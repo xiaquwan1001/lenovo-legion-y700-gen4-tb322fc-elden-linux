@@ -15,7 +15,11 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-17 20:0x CST（**r127 干净上游补丁门 / ATL WebView 状态访问器 / droidloom 上游 v67 / 安卓 recovery 取证 / Limbus root 捕获基线**；上一条 = 2026-12-17 19:0x CST r126））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-17 20:4x CST（**r128 droidloom 66→67 上机 PASS / ATL 剪贴板读路径 MR !377**；上一条 = 2026-12-17 20:0x CST r127））
+> **★ 2026-12-17 20:4x CST（r128：droidloom 66→67 升级上机 + ATL 剪贴板读路径 MR !377）**：
+> ① **droidloom 66→67 升级 PASS**：`APPLY_RC=0`、八判据 8/8、未回滚；`release=67`、failed=0、cell ready；三件 host-bins 与 `out/droidloom-67/runtime-bins/SHA256SUMS` 逐字节相等（0002/0003 在 67 生效）；备份 `/root/droidloom-backup-67-20261217-203627`；服务 275→276、相机 1、传感器 3、DRM 不变 = `reports/droidloom-67-land-r128-20261217.md`。
+> ② **ATL MR !377 已投**：`ClipboardManager: implement clipboard read path`（opened/mergeable/pipeline 3212869634 success/lint 19077659444）；提交 `622c951c`、5 文件、描述 1090 字符回读一致；查重 clipboard MR 仅 !220、issue 0 = `reports/atl-upstream-send-r128-20261217.md`。
+> ③ **待批未动**：a 槽 E-A（EDL 只读 misc/logfs）与 E-D（H57 人按键）仍待父/用户批准；Limbus R5–R8 裁定未变；G9 叙述项是否升硬门待用户裁。
 > **★ 2026-12-17 20:0x CST（r127 五 lane：干净上游补丁门 / ATL WebView 状态访问器 / droidloom 上游 v67 / a 槽 recovery 静态取证 / Limbus root 捕获基线）**：
 > ① **干净上游补丁门**：`scripts/upstream-clean-check.py` 落地并接进 `send/preflight.sh` G9（`--clean-strict`/`--no-clean-check`）；自测 27/27、真实 4 系列 3 WARN + 1 真红（wcn7861-bt-v6）、全量 90 目录 85 WARN/5 RED；`send/selftest.sh` 20/20 未破 = `reports/upstream-clean-check-20261217.md`。
 > ② **ATL**：WebView 状态访问器 `getUrl/getOriginalUrl/getTitle/getProgress` 落地（1 文件 +26 行；三臂 baseline FAIL ↔ fixed PASS/ran_ok ↔ blank FAIL；自检 43/43、既有 5 脚本不回归）；上游 130 issues/376 MRs 现查无维护者新回复；剪贴板读路径新 MR 草案未发 = `reports/atl-feature-upstream-r127-20261217.md`。

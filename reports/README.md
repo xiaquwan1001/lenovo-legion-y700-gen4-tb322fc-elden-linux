@@ -4,16 +4,16 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1652
+- 报告总数：1654
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
 | 组 | 篇数 | 最近一篇 |
 |---|---|---|
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
-| `droidloom` | 80 | `droidloom-upstream-follow-r127-20261217.md` |
+| `droidloom` | 81 | `droidloom-67-land-r128-20261217.md` |
 | `upstream` | 60 | `upstream-clean-check-20261217.md` |
-| `atl` | 46 | `atl-desktop-r126-20261217.md` |
+| `atl` | 47 | `atl-desktop-r126-20261217.md` |
 | `limbus` | 33 | `limbus-rootcap-baseline-r127-20261217.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
@@ -509,8 +509,9 @@
 - `uefi-woa-prep-20261024.md` — UEFI WoaA / Gunyah 资源包与工具链准备报告
 - `uefi-restart-20261021.md` — UEFI 间接引导（G1-29）是否值得重启 — 2026-10-21
 
-## `droidloom`（80）
+## `droidloom`（81）
 
+- `droidloom-67-land-r128-20261217.md` — droidloom 66 → v0.1.0-67 升级上机 · 第一百二十八轮（2026-12-17）
 - `droidloom-upstream-follow-r127-20261217.md` — droidloom 上游跟读 + T110 对账 · 第一百二十七轮 lane C（2026-12-17）
 - `droidloom-func-r106-20261215.md` — droidloom 功能面扩大 · 第一百零六轮 lane E（2026-12-15，设备在役 `v0.1.0-66`）
 - `droidloom-issues-followup-r106-20261215.md` — droidloom 上游 issue 现查与反馈 · 第一百零六轮 lane E（2026-12-15）
@@ -655,11 +656,12 @@
 - `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
 - `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
 
-## `atl`（46）
+## `atl`（47）
 
 - `atl-desktop-r126-20261217.md` — ATL 桌面集成 + 真音频（D15/T107 余项）— 第一百二十六轮 lane D（2026-12-17）
 - `atl-feature-upstream-r127-20261217.md` — ATL 功能面拓展 + 上游化跟进 · 第 127 轮 lane B（ATL-FEATURE-UPSTREAM，2026-12-17）
 - `atl-func-r121-20261217.md` — ATL 功能面拓展 · 第 121 轮 lane A（ATL-FUNC-NEXT，2026-12-17）
+- `atl-upstream-send-r128-20261217.md` — ATL 上游化 r128：实投 MR `!377`（剪贴板读路径）
 - `atl-func-r116-20261216.md` — ATL 功能面拓展 · 第 116 轮 lane A（ATL-FUNC-NEXT，2026-12-16）
 - `atl-upstream-send-r116-20261216.md` — ATL 上游化 r116 lane E（ATL-UPSTREAM-02）：在飞件现查 + 实投 02 包
 - `atl-func-r104-20261215.md` — ATL 功能面拓展 · 第104轮 lane A（2026-12-15）
