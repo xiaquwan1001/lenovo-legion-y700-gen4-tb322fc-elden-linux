@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1654
+- 报告总数：1657
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -19,8 +19,8 @@
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
 | `phosh` | 32 | `phosh-gtk4-1563-rebase-20261217.md` |
 | `mobian` | 26 | `mobian-7.3-quilt-pack-r73-20261210.md` |
+| `android` | 25 | `android-aslot-ea-r128-20261217.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
-| `android` | 24 | `android-aslot-root-r121-20261217.md` |
 | `d10` | 23 | `d10-monitor-r78-20261211.md` |
 | `device` | 23 | `device-tidy-r126-20261217.md` |
 | `mail` | 23 | `mail-calendar-r76-20261211.md` |
@@ -30,8 +30,8 @@
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `review` | 19 | `review-r121-20261217.md` |
 | `bot` | 16 | `bot-review-triage-r85-20261212.md` |
+| `round` | 16 | `round-r129-20261217.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
-| `round` | 15 | `round-91-summary-20261213.md` |
 | `aw88461` | 14 | `aw88461-h45-exec-r84-20261212.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `repo` | 14 | `repo-slim-r104-20261215.md` |
@@ -390,6 +390,7 @@
 | `t89` | 1 | `t89-turnip-upstream-prep-20261208.md` |
 | `t92` | 1 | `t92-p8-fold-compensation-20261203.md` |
 | `task` | 1 | `task-inventory-20261107.md` |
+| `taskboard` | 1 | `taskboard-wire-20261217.md` |
 | `tb322fc` | 1 | `tb322fc-r2-kernel-public-build-audit-20261207.md` |
 | `tf` | 1 | `tf-g16-retest-20261026.md` |
 | `thermal` | 1 | `thermal-baseline-20261125.md` |
@@ -878,6 +879,34 @@
 - `mobian-rootfs-artifacts-20261026.md` — Mobian 迁移物料（第一步）：apt 包映射表 + 自建固件包
 - `mobian-migration-plan-20261021.md` — Mobian（Debian + Phosh）迁移可行性评估与方案 — 只读研究，2026-10-21
 
+## `android`（25）
+
+- `android-aslot-ea-r128-20261217.md` — 安卓 a 槽 E-A（EDL 只读 misc/logfs + 切槽观测）· 第一百二十八轮（2026-12-17）
+- `android-aslot-root-r121-20261217.md` — 安卓 a 槽恢复 + KSU root 目标尝试（r121 lane B · ANDROID-ASLOT-ROOT，2026-12-17）
+- `android-boot-recovery-r127-20261217.md` — 安卓 a 槽落 recovery：静态取证与下一步（r127 lane D · ANDROID-BOOT-RECOVERY，2026-12-17）
+- `android-a-slot-r110-20261215.md` — 安卓 a 槽启动尝试（r110 lane A · H56-ANDROID-BOOT，2026-12-15）
+- `android-gpt-audit-r111-20261215.md` — Android 启动问题：历史时间线 + GPT 分区大小/label 对账（r111 lane A，2026-12-15）
+- `android-native-runtime-selection-20261204.md` — 选型研究：不依赖 AOSP 镜像、APK「原生进程」运行 —— 自研补充下的长期选择（2026-12-04）
+- `android-no-aosp-executable-route-20261203.md` — Research: 不编译 AOSP / 不用 AOSP 镜像 · 一条可执行路线（2026-12-03）
+- `android-compat-no-aosp-research-20261202.md` — Research: 主线 Linux（非 Android 宿主）跑 Android 应用的真实可行路径
+- `android-without-aosp-20261202.md` — Research: 不编译 AOSP，在本机（SM8750P / mainline Linux + Phosh）跑安卓软件
+- `android-compat-route-decision-20261128.md` — droidloom vs Waydroid 路线裁决材料（Y700 四代 TB322FC，主线 Linux + Phosh）
+- `android-boot-audit-20261122.md` — 安卓「系统起不来」证据链审计（2026-11-22，主机侧只读）
+- `android-a-slot-laneC-20261121.md` — 安卓 a 槽 lane C：机制重判 · 材料核实 · 设备只读取证 · 执行单 · 脚本复核（2026-11-21）
+- `android-a-slot-materials-20261121.md` — a 槽 S2/S3 材料盘点 + 设备只读取证（2026-11-21）
+- `android-a-slot-mech-rejudge-20261121.md` — 安卓 a 槽「落 recovery」机制重判（2026-11-21，只读 lane）
+- `android-a-slot-s2s3-execplan-20261121.md` — a 槽 S2/S3 一页执行单（2026-11-21，self-contained）
+- `android-a-slot-attempt-20261120.md` — Android a 槽首启实测（2026-11-20 11:35–11:50，U2 HA2EXB0E）—— S1 的实测结论
+- `android-v3-bringup-packet-20261120.md` — 安卓精简 v3 首启验证 —— 「上机执行包」（S1–S5，主机侧准备完成，设备零写操作）
+- `android-assets-20261119.md` — 安卓原厂资产 → Linux 可用包（纯主机侧）
+- `android-ksu-avb-20261119.md` — KSU(init_boot) + AVB 自洽 —— 主机侧造件与对账（TB322FC / elden / ZUXOS 1.5.10.259）
+- `android-slim-v2-20261119.md` — 安卓「干净瘦身 v2」+ 卡 ZUXOS 动画静态定因
+- `android-slim-v3-20261119.md` — 安卓「彻底精简 v3」+ 安卓/Linux 双轨共存契约（2026-11-19）
+- `android-min-avb-facts-20261118.md` — 精简安卓全量包的 AVB / 虚拟 A/B / 去预装 事实与风险（S2）
+- `android-super-format-20261118.md` — super 封装格式、工具链与精简额度（S1）
+- `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
+- `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
+
 ## `q24`（25）
 
 - `q24-cam-on-retire-20261127.md` — Q24「相机常驻 + 熄屏」实测 → `cam-mode-off` 退役、改默认相机常驻（2026-11-27）
@@ -905,33 +934,6 @@
 - `q24-s123-20261012.md` — Q24 受控复现（2026-10-12 第 3 轮）：干净无相机台架 + 三值仪表硬门 + 首例硬门有效死亡
 - `q24-stageA-20261012.md` — Q24 阶段 A（安全采集）实测 + 设备挂死事件（2026-10-12）
 - `q24-repro-20261011.md` — Q24 复现 + RPMh 现场取证（2026-10-11）
-
-## `android`（24）
-
-- `android-aslot-root-r121-20261217.md` — 安卓 a 槽恢复 + KSU root 目标尝试（r121 lane B · ANDROID-ASLOT-ROOT，2026-12-17）
-- `android-boot-recovery-r127-20261217.md` — 安卓 a 槽落 recovery：静态取证与下一步（r127 lane D · ANDROID-BOOT-RECOVERY，2026-12-17）
-- `android-a-slot-r110-20261215.md` — 安卓 a 槽启动尝试（r110 lane A · H56-ANDROID-BOOT，2026-12-15）
-- `android-gpt-audit-r111-20261215.md` — Android 启动问题：历史时间线 + GPT 分区大小/label 对账（r111 lane A，2026-12-15）
-- `android-native-runtime-selection-20261204.md` — 选型研究：不依赖 AOSP 镜像、APK「原生进程」运行 —— 自研补充下的长期选择（2026-12-04）
-- `android-no-aosp-executable-route-20261203.md` — Research: 不编译 AOSP / 不用 AOSP 镜像 · 一条可执行路线（2026-12-03）
-- `android-compat-no-aosp-research-20261202.md` — Research: 主线 Linux（非 Android 宿主）跑 Android 应用的真实可行路径
-- `android-without-aosp-20261202.md` — Research: 不编译 AOSP，在本机（SM8750P / mainline Linux + Phosh）跑安卓软件
-- `android-compat-route-decision-20261128.md` — droidloom vs Waydroid 路线裁决材料（Y700 四代 TB322FC，主线 Linux + Phosh）
-- `android-boot-audit-20261122.md` — 安卓「系统起不来」证据链审计（2026-11-22，主机侧只读）
-- `android-a-slot-laneC-20261121.md` — 安卓 a 槽 lane C：机制重判 · 材料核实 · 设备只读取证 · 执行单 · 脚本复核（2026-11-21）
-- `android-a-slot-materials-20261121.md` — a 槽 S2/S3 材料盘点 + 设备只读取证（2026-11-21）
-- `android-a-slot-mech-rejudge-20261121.md` — 安卓 a 槽「落 recovery」机制重判（2026-11-21，只读 lane）
-- `android-a-slot-s2s3-execplan-20261121.md` — a 槽 S2/S3 一页执行单（2026-11-21，self-contained）
-- `android-a-slot-attempt-20261120.md` — Android a 槽首启实测（2026-11-20 11:35–11:50，U2 HA2EXB0E）—— S1 的实测结论
-- `android-v3-bringup-packet-20261120.md` — 安卓精简 v3 首启验证 —— 「上机执行包」（S1–S5，主机侧准备完成，设备零写操作）
-- `android-assets-20261119.md` — 安卓原厂资产 → Linux 可用包（纯主机侧）
-- `android-ksu-avb-20261119.md` — KSU(init_boot) + AVB 自洽 —— 主机侧造件与对账（TB322FC / elden / ZUXOS 1.5.10.259）
-- `android-slim-v2-20261119.md` — 安卓「干净瘦身 v2」+ 卡 ZUXOS 动画静态定因
-- `android-slim-v3-20261119.md` — 安卓「彻底精简 v3」+ 安卓/Linux 双轨共存契约（2026-11-19）
-- `android-min-avb-facts-20261118.md` — 精简安卓全量包的 AVB / 虚拟 A/B / 去预装 事实与风险（S2）
-- `android-super-format-20261118.md` — super 封装格式、工具链与精简额度（S1）
-- `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
-- `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
 
 ## `d10`（23）
 
@@ -1147,6 +1149,25 @@
 - `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
 - `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
+## `round`（16）
+
+- `round-r129-20261217.md` — 第一百二十九轮（r129）— ATL 回复现查 / wcn7861-bt-v6 已发登记 / a 槽与 G9 人工门复核（2026-12-17）
+- `round-91-summary-20261213.md` — 第九十一轮一页读数（2026-12-13，分栏键盘 v3 + 四方向推进 + 独立复核）
+- `round-93-summary-20261213.md` — 第九十三轮一页读数（2026-12-13 16:00–18:0x：机判化 / phoc 三指下滑出件 / M8 v8 核实与修正 / G2 传感器路径）
+- `round-96-summary-20261213.md` — 第九十六轮（r96）一页读数 — 2026-12-13 夜 → 12-14 06:1x CST
+- `round-75-summary-20261211.md` — 第七十五轮（2026-12-11）一页读数 — 两封来信的后续处置 + 一封新闭口 + 一条门禁缺陷
+- `round-76-summary-20261211.md` — 第七十六轮（2026-12-11 下午）一页读数 — 时序件 / T120 上机 / 相机取帧门 / 0003 self-NACK
+- `round-77-summary-20261211.md` — 第七十七轮（2026-12-11 15:0x–17:4x）一页读数 — UX 四件 / elden8 上机 / phoc 隔离门 / 验收机判化立项
+- `round-79-summary-20261211.md` — 第七十九轮一页读数（2026-12-11 18:5x–19:5x CST）
+- `round-80-summary-20261211.md` — 第八十轮一页读数（2026-12-11 20:2x–21:0x CST；设备不可用，四条 lane 全主机侧）
+- `round-72-summary-20261210.md` — 第七十二轮一页读数（2026-12-10）
+- `round-73-summary-20261210.md` — 第七十三轮 一页读数（2026-12-10，6 lane + 1 补派，零外发）
+- `round-67-summary-20261209.md` — 第六十七轮一页（2026-12-09）—— P40 热点挂起 + 4 lane 收口
+- `round-68-summary-20261209.md` — 第六十八轮一页读数（2026-12-09）
+- `round-69-summary-20261209.md` — 第六十九轮一页读数（2026-12-09）
+- `round-70-summary-20261209.md` — 第七十轮一页读数（2026-12-09）
+- `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
+
 ## `m1`（15）
 
 - `m1-u6-pas-dtbfw-leak-20261027.md` — U6 终审：`qcom_q6v5_pas` 的 DTB 固件在成功路径泄漏（D6 丢弃依据被推翻）
@@ -1164,24 +1185,6 @@
 - `m1-rebase-7.3rc7-execution-20261013.md` — M1 重基到 7.3-rc7：解冲突与系列完成执行报告（2026-10-13）
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
-
-## `round`（15）
-
-- `round-91-summary-20261213.md` — 第九十一轮一页读数（2026-12-13，分栏键盘 v3 + 四方向推进 + 独立复核）
-- `round-93-summary-20261213.md` — 第九十三轮一页读数（2026-12-13 16:00–18:0x：机判化 / phoc 三指下滑出件 / M8 v8 核实与修正 / G2 传感器路径）
-- `round-96-summary-20261213.md` — 第九十六轮（r96）一页读数 — 2026-12-13 夜 → 12-14 06:1x CST
-- `round-75-summary-20261211.md` — 第七十五轮（2026-12-11）一页读数 — 两封来信的后续处置 + 一封新闭口 + 一条门禁缺陷
-- `round-76-summary-20261211.md` — 第七十六轮（2026-12-11 下午）一页读数 — 时序件 / T120 上机 / 相机取帧门 / 0003 self-NACK
-- `round-77-summary-20261211.md` — 第七十七轮（2026-12-11 15:0x–17:4x）一页读数 — UX 四件 / elden8 上机 / phoc 隔离门 / 验收机判化立项
-- `round-79-summary-20261211.md` — 第七十九轮一页读数（2026-12-11 18:5x–19:5x CST）
-- `round-80-summary-20261211.md` — 第八十轮一页读数（2026-12-11 20:2x–21:0x CST；设备不可用，四条 lane 全主机侧）
-- `round-72-summary-20261210.md` — 第七十二轮一页读数（2026-12-10）
-- `round-73-summary-20261210.md` — 第七十三轮 一页读数（2026-12-10，6 lane + 1 补派，零外发）
-- `round-67-summary-20261209.md` — 第六十七轮一页（2026-12-09）—— P40 热点挂起 + 4 lane 收口
-- `round-68-summary-20261209.md` — 第六十八轮一页读数（2026-12-09）
-- `round-69-summary-20261209.md` — 第六十九轮一页读数（2026-12-09）
-- `round-70-summary-20261209.md` — 第七十轮一页读数（2026-12-09）
-- `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
 
 ## `aw88461`（14）
 
@@ -3184,6 +3187,10 @@
 ## `task`（1）
 
 - `task-inventory-20261107.md` — 任务盘点一页纸 — 2026-11-07
+
+## `taskboard`（1）
+
+- `taskboard-wire-20261217.md` — pi-taskboard 接线（y700-elden，2026-12-17）
 
 ## `tb322fc`（1）
 
