@@ -2,6 +2,8 @@
 **Canonical open work: `TASKS/README.md`**（§7 = M 系列上游化，循环里引用必须带章节；其余按未关闭小节的优先级排）
 （工作面声明：续轮走 `auto_switch`（全局规则 15））
 
+- **机械任务队列（pi-taskboard）**：跨会话待办入板 = `taskboard create <title> --cwd . [--level pN] --spec ...`；领取/进度/完成 = `claim` / `progress --note` / `done`（或工具 `taskboard` / `/board`）。任务指针 = `.pi/taskboard-pointer.md`（生成块，状态变更自动刷新）；漂移门 = `taskboard index --file .pi/taskboard-pointer.md --check`（已接入 `scripts/close-txn.sh` 的 gens 步，单据 `reports/taskboard-wire-20261217.md`）。**同一工作不双写**：未入板可留原路径，已入板只走板。pump 自动派发：本项目在 `allow.json` 已 enabled（也支持仅手工 claim）。
+
 > **项目描述只在本文件（细则已下沉 `.pi/AGENT-OPS.md` §8）。** 做事规范见 **`.pi/AGENT-OPS.md`**（agent 行为/授权唯一入口）；
 > 踩坑经验见 **`PITFALLS/README.md`**（开发经验唯一入口）；文档地图与状态见 **`INDEX.md`**（唯一入口）。
 

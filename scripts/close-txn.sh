@@ -255,6 +255,17 @@ step_gens() {
 	gen_one gen-history "$CTX_GEN_HISTORY" --check || rc=1
 	gen_one gen-scripts-index "$CTX_GEN_SCRIPTS_INDEX" --check-struct || rc=1
 	gen_one reports-index "$CTX_GEN_REPORTS_INDEX" --check || rc=1
+	# taskboard 任务指针（漂移 exit 1；缺 taskboard 或缺指针文件则跳过，不引入硬依赖）
+	if command -v taskboard >/dev/null 2>&1 && [ -f "$ROOT/.pi/taskboard-pointer.md" ]; then
+		if timeout -k 5 20 taskboard index --file "$ROOT/.pi/taskboard-pointer.md" --check >/dev/null 2>&1; then
+			GEN_DETAIL="$GEN_DETAIL taskboard-pointer=ok"
+		elif [ "$FIX" = 1 ] && timeout -k 5 20 taskboard index --file "$ROOT/.pi/taskboard-pointer.md" --write >/dev/null 2>&1; then
+			GEN_DETAIL="$GEN_DETAIL taskboard-pointer=fixed"
+		else
+			GEN_DETAIL="$GEN_DETAIL taskboard-pointer=STALE"
+			rc=1
+		fi
+	fi
 	S_DETAIL="$(printf '%s' "$GEN_DETAIL" | sed 's/^ //')"
 	step_log "$S_DETAIL" gens
 	[ "$rc" = 0 ] || {

@@ -128,7 +128,7 @@ scripts/upstream-clean-check.py --name <n> --patch a.patch [--patch b.patch ...]
 | `elden-dts-v13-20261209` | 1 | FEAT 1 | 0 | 3 | **2** | 干净面 OK：无私有改动/无混枚/无禁区断言。缺：测试环境、测试结果（有寄存器数 `0x3d6c000…` 但无运行命令/过程）、回退策略 —— 都是叙述项，按设计只 warn |
 | `m8-mdss-v8-20261213` | 4（cover+3） | FEAT 2 / PATCH 1 / COVER | 0 | 10 | **2** | 干净面 OK；3/3 有冷启数字（5/9 POR、15/15）故 test-results 不 warn；**注意 0001 在 cover 里提供了系列测试环境/结果，cover 自身仍 warn**；10 条 warn 全为 `narr-*` |
 | `aw88461-v2-20261220` | 12（cover+11） | FIX 4 / FEAT 1 / PREP 1 / PATCH 5 / COVER | 0 | 7 | **2** | cover 带板测（`Board test: … .config …`、`returned 0`）⇒ 经 `cover-evidence` 供整系列（1 行 info）；0011「Purely mechanical」被判 PREP 且**免 rollback 检查**；余 7 枚缺回退策略 warn；fixes 1–5 在 cleanups 6–11 之前 ⇒ 系列顺序合规 |
-| `wcn7861-bt-v6-20261215` | 1 | FEAT 1 | **1** | 2 | **1** | **真命中**（非假红）：commit message 写 `The fallback is usable:` 而全篇无实测数字/运行命令（唯一锚点是先例 sha `86029c6025292`，不算测数据）⇒ `assertion-no-data`。改法：加一句可复现实测（例：`dt_binding_check` 输出/DTS 实例），或删掉「usable」改陈述事实 |
+| `wcn7861-bt-v6-20261215` | 1 | FEAT 1 | **1** | 2 | **1** | **真命中**（非假红）：commit message 写 `The fallback is usable:` 而全篇无实测数字/运行命令（唯一锚点是先例 sha `86029c6025292`，不算测数据）⇒ `assertion-no-data`。**注（r129）：该系列已于 00:45:29Z 实发，属已发历史件，本地件不改**；若再出 v7 则加一句可复现实测（例：`dt_binding_check` 输出/DTS 实例）或删掉「usable」改陈述事实 |
 
 全量扫（`patches/upstream/*` 全部 90 个有补丁目录，逐目录 `--series`）：
 
@@ -176,7 +176,7 @@ scripts/upstream-clean-check.py --name <n> --patch a.patch [--patch b.patch ...]
 | # | 事项 | 需要谁裁 |
 |---|---|---|
 | 1 | **叙述项缺项是否升为硬门**：现状默认 WARN（4 个在飞系列全是 WARN，不拦发送），`--clean-strict` 可整单升红。要「发前必填五件套」就把 G9 默认改成 strict —— 会把 elden-dts v13(12-21)、m8 v8(12-18)、aw88461 v2(12-20) 全部挡下，需用户裁决 | 用户/父代理 |
-| 2 | wcn7861-bt-v6 的 `assertion-no-data`（「usable」无测数据）：补一句可复现实测或改陈述；G9 会拦它到改好为止 | 该系列负责人 |
+| 2 | ~~wcn7861-bt-v6 的 `assertion-no-data`~~ ⇒ **2026-12-17 r129 已核**：该系列已于 2026-12-17T00:45:29Z 实发（`SENT.md`/MID `<20261217004529.1011194-1-…>`），实发件不可回改；本次 RED 是**已发历史件**的真命中（扫描时误标「在飞」）。本地补丁与实发件保持一致不修改；若将来再出 v7 才按「加实测数据或改陈述」改。 | 已登记（r129） |
 | 3 | `narr-origin-code` 是否收紧到 `file:line` / `foo()`（§6 边界 2） | 用户/父代理 |
 | 4 | 是否把 `--with-clean` 之类并入 `send-gate.sh check` 的文档面（本轮只动 preflight；gate.sh 未改） | 父代理（收口时统一） |
 | 5 | 在飞系列逐条补「回退/降级策略」一句（203 条 warn 里绝大多数是它） | 各系列负责人 |
