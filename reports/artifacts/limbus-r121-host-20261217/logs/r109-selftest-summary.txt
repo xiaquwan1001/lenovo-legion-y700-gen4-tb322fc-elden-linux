@@ -1,0 +1,19 @@
+# r109 limbus-rootcap suite — host selftests, rerun for r121 lane C (2026-12-17)
+# command: timeout -k 10 120 sh scripts/limbus-rootcap/run-selftests.sh out/limbus-rootcap-r121-20261217/logs
+# summary tsv:
+script	result	rc	log
+ftrace-rootcap	PASS	0	out/limbus-rootcap-r121-20261217/logs/ftrace-rootcap.selftest.log
+mem-dump	PASS	0	out/limbus-rootcap-r121-20261217/logs/mem-dump.selftest.log
+r1-readonly	PASS	0	out/limbus-rootcap-r121-20261217/logs/r1-readonly.selftest.log
+parse-trace	PASS	0	out/limbus-rootcap-r121-20261217/logs/parse-trace.selftest.log
+diff-props	PASS	0	out/limbus-rootcap-r121-20261217/logs/diff-props.selftest.log
+scan-strings	PASS	0	out/limbus-rootcap-r121-20261217/logs/scan-strings.selftest.log
+OVERALL	PASS	0
+# per-script SELFTEST result lines (from out/limbus-rootcap-r121-20261217/logs/*.selftest.log):
+ftrace-rootcap: SELFTEST result=PASS total=19 pass=19 fail=0   (PASS lines counted: 19)
+mem-dump:       SELFTEST result=PASS total=17 pass=17 fail=0   (PASS lines counted: 17)
+r1-readonly:    SELFTEST result=PASS total=18 pass=18 fail=0   (PASS lines counted: 18)
+parse-trace:    SELFTEST result=PASS total=16 pass=16 fail=0   (PASS lines counted: 16)
+diff-props:     SELFTEST result=PASS total=12 pass=12 fail=0   (PASS lines counted: 12)
+scan-strings:   SELFTEST result=PASS total=7  pass=7  fail=0   (PASS lines counted: 7)
+# TOTAL = 19+17+18+16+12+7 = 89 PASS / 0 FAIL  (matches r109 report: 89/89 PASS incl. NEG)

@@ -1,0 +1,271 @@
+diff --git a/src/api-impl-jni/widgets/android_webkit_WebView.c b/src/api-impl-jni/widgets/android_webkit_WebView.c
+index ec744c8f..fda7dfe0 100644
+--- a/src/api-impl-jni/widgets/android_webkit_WebView.c
++++ b/src/api-impl-jni/widgets/android_webkit_WebView.c
+@@ -7,6 +7,28 @@
+ // (window.webkit.messageHandlers.atlbridge.postMessage(...))
+ #define JS_BRIDGE_HANDLER "atlbridge"
+ 
++// name of the WebKit script message handler that carries console.* calls
++#define CONSOLE_MESSAGE_HANDLER "atlconsole"
++
++// installed at document start: forwards console.log/info/debug/warn/error to the native handler as
++// JSON {"message":...,"level":...,"line":...,"source":...} where level is the ordinal of
++// android.webkit.ConsoleMessage.MessageLevel (TIP=0, LOG=1, WARNING=2, ERROR=3, DEBUG=4)
++static const char *console_hook_script =
++	"(function(){try{"
++	"var send=function(level,args){try{"
++	"var parts=[];"
++	"for(var i=0;i<args.length;i++)parts.push(String(args[i]));"
++	"var line=0;"
++	"try{var st=(new Error()).stack||'';var m=st.match(/:(\\d+):\\d+/);if(m)line=parseInt(m[1],10);}catch(e){}"
++	"window.webkit.messageHandlers." CONSOLE_MESSAGE_HANDLER ".postMessage(JSON.stringify({message:parts.join(' '),level:level,line:line,source:String(location.href)}));"
++	"}catch(e){}};"
++	"var names=['log','info','debug','warn','error'];"
++	"var levels={log:1,info:0,debug:4,warn:2,error:3};"
++	"for(var n=0;n<names.length;n++){var name=names[n];var orig=console[name];"
++	"console[name]=(function(level,orig){return function(){send(level,arguments);if(orig)return orig.apply(console,arguments);};})(levels[name],orig);"
++	"}"
++	"}catch(e){}})();";
++
+ #include <androidfw/androidfw_c_api.h>
+ 
+ #include "../defines.h"
+@@ -48,6 +70,47 @@ static void js_bridge_message_received(WebKitUserContentManager *manager, JSCVal
+ 	g_free(message);
+ }
+ 
++static void console_message_received(WebKitUserContentManager *manager, JSCValue *value, gpointer user_data)
++{
++	if (!getenv("ATL_UGLY_ENABLE_WEBVIEW"))
++		return;
++	if (!jsc_value_is_string(value))
++		return;
++	GtkWidget *webview = GTK_WIDGET(user_data);
++	char *message = jsc_value_to_string(value);
++	WrapperWidget *wrapper = WRAPPER_WIDGET(gtk_widget_get_parent(webview));
++	JNIEnv *env = get_jni_env();
++	J__WebView__internalConsoleMessage(env, wrapper->jobj, _JSTRING(message));
++	g_free(message);
++}
++
++static void web_view_title_changed(GObject *object, GParamSpec *pspec, gpointer user_data)
++{
++	if (!getenv("ATL_UGLY_ENABLE_WEBVIEW"))
++		return;
++	GtkWidget *webview = GTK_WIDGET(object);
++	const gchar *title = webkit_web_view_get_title(WEBKIT_WEB_VIEW(webview));
++	WrapperWidget *wrapper = WRAPPER_WIDGET(gtk_widget_get_parent(webview));
++	JNIEnv *env = get_jni_env();
++	J__WebView__internalReceivedTitle(env, wrapper->jobj, _JSTRING(title ? title : ""));
++}
++
++static void web_view_progress_changed(GObject *object, GParamSpec *pspec, gpointer user_data)
++{
++	if (!getenv("ATL_UGLY_ENABLE_WEBVIEW"))
++		return;
++	GtkWidget *webview = GTK_WIDGET(object);
++	double progress = webkit_web_view_get_estimated_load_progress(WEBKIT_WEB_VIEW(webview));
++	int percent = (int)(progress * 100.0 + 0.5);
++	if (percent < 0)
++		percent = 0;
++	if (percent > 100)
++		percent = 100;
++	WrapperWidget *wrapper = WRAPPER_WIDGET(gtk_widget_get_parent(webview));
++	JNIEnv *env = get_jni_env();
++	J__WebView__internalProgressChanged(env, wrapper->jobj, percent);
++}
++
+ static void web_view_load_changed(WebKitWebView *web_view, WebKitLoadEvent load_event, gpointer user_data)
+ {
+ 	WrapperWidget *wrapper = WRAPPER_WIDGET(gtk_widget_get_parent(GTK_WIDGET(web_view)));
+@@ -92,12 +155,25 @@ JNIEXPORT jlong JNICALL Java_android_webkit_WebView_native_1constructor(JNIEnv *
+ 	webkit_web_context_register_uri_scheme(webkit_web_view_get_context(WEBKIT_WEB_VIEW(webview)), "android-asset", asset_uri_scheme_request_cb, NULL, NULL);
+ 	g_signal_connect(G_OBJECT(webview), "load-changed", G_CALLBACK(web_view_load_changed), NULL);
+ 	g_signal_connect(webview, "decide-policy", G_CALLBACK(decide_policy), wrapper);
++	// WebChromeClient callbacks: title and load progress are WebKitWebView properties
++	g_signal_connect(webview, "notify::title", G_CALLBACK(web_view_title_changed), NULL);
++	g_signal_connect(webview, "notify::estimated-load-progress", G_CALLBACK(web_view_progress_changed), NULL);
+ 	// JavaScript bridge: a single message handler carries every addJavascriptInterface() object
+ 	WebKitUserContentManager *content_manager = webkit_web_view_get_user_content_manager(WEBKIT_WEB_VIEW(webview));
+ 	if (content_manager) {
+ 		g_signal_connect(content_manager, "script-message-received::" JS_BRIDGE_HANDLER, G_CALLBACK(js_bridge_message_received), webview);
+ 		if (!webkit_user_content_manager_register_script_message_handler(content_manager, JS_BRIDGE_HANDLER, NULL))
+ 			g_warning("could not register the %s script message handler", JS_BRIDGE_HANDLER);
++		// WebChromeClient.onConsoleMessage(): console.* hook + its own message handler
++		g_signal_connect(content_manager, "script-message-received::" CONSOLE_MESSAGE_HANDLER, G_CALLBACK(console_message_received), webview);
++		if (!webkit_user_content_manager_register_script_message_handler(content_manager, CONSOLE_MESSAGE_HANDLER, NULL))
++			g_warning("could not register the %s script message handler", CONSOLE_MESSAGE_HANDLER);
++		WebKitUserScript *console_hook = webkit_user_script_new(console_hook_script,
++			WEBKIT_USER_CONTENT_INJECT_TOP_FRAME,
++			WEBKIT_USER_SCRIPT_INJECT_AT_DOCUMENT_START,
++			NULL, NULL);
++		webkit_user_content_manager_add_script(content_manager, console_hook);
++		webkit_user_script_unref(console_hook);
+ 	}
+ 	return _INTPTR(webview);
+ }
+diff --git a/src/api-impl/android/webkit/ConsoleMessage.java b/src/api-impl/android/webkit/ConsoleMessage.java
+new file mode 100644
+index 00000000..70c5e0fb
+--- /dev/null
++++ b/src/api-impl/android/webkit/ConsoleMessage.java
+@@ -0,0 +1,44 @@
++package android.webkit;
++
++/**
++ * An HTTP or JavaScript console message, as passed to
++ * {@link WebChromeClient#onConsoleMessage(ConsoleMessage)}.
++ */
++public class ConsoleMessage {
++
++	public enum MessageLevel {
++		TIP,
++		LOG,
++		WARNING,
++		ERROR,
++		DEBUG
++	}
++
++	private final String message;
++	private final String sourceId;
++	private final int lineNumber;
++	private final MessageLevel messageLevel;
++
++	public ConsoleMessage(String message, String sourceId, int lineNumber, MessageLevel msgLevel) {
++		this.message = message;
++		this.sourceId = sourceId;
++		this.lineNumber = lineNumber;
++		this.messageLevel = msgLevel;
++	}
++
++	public MessageLevel messageLevel() {
++		return messageLevel;
++	}
++
++	public String message() {
++		return message;
++	}
++
++	public String sourceId() {
++		return sourceId;
++	}
++
++	public int lineNumber() {
++		return lineNumber;
++	}
++}
+diff --git a/src/api-impl/android/webkit/WebChromeClient.java b/src/api-impl/android/webkit/WebChromeClient.java
+index 364d0104..24cda629 100644
+--- a/src/api-impl/android/webkit/WebChromeClient.java
++++ b/src/api-impl/android/webkit/WebChromeClient.java
+@@ -1,4 +1,16 @@
+ package android.webkit;
+ 
+ public class WebChromeClient {
++
++	public void onProgressChanged(WebView view, int newProgress) {}
++
++	public void onReceivedTitle(WebView view, String title) {}
++
++	public boolean onConsoleMessage(ConsoleMessage consoleMessage) {
++		onConsoleMessage(consoleMessage.message(), consoleMessage.lineNumber(), consoleMessage.sourceId());
++		return false;
++	}
++
++	@Deprecated
++	public void onConsoleMessage(String message, int lineNumber, String sourceId) {}
+ }
+diff --git a/src/api-impl/android/webkit/WebView.java b/src/api-impl/android/webkit/WebView.java
+index fcab5ac1..8b706fe6 100644
+--- a/src/api-impl/android/webkit/WebView.java
++++ b/src/api-impl/android/webkit/WebView.java
+@@ -20,6 +20,7 @@ import java.util.Map;
+ public class WebView extends ViewGroup {
+ 
+ 	private WebViewClient webViewClient;
++	private WebChromeClient webChromeClient;
+ 	private final HashMap<String, Object> jsInterfaces = new HashMap<>();
+ 
+ 	public WebView(Context context) {
+@@ -109,7 +110,9 @@ public class WebView extends ViewGroup {
+ 		native_addJavascriptInterface(widget, script);
+ 	}
+ 
+-	public void setWebChromeClient(WebChromeClient dummy) {}
++	public void setWebChromeClient(WebChromeClient client) {
++		this.webChromeClient = client;
++	}
+ 
+ 	public void removeAllViews() {}
+ 
+@@ -176,6 +179,57 @@ public class WebView extends ViewGroup {
+ 		}
+ 	}
+ 
++	// to be used by native code: console.* calls forwarded by the document-start console hook
++	// (JSON: {"message":..., "level":<ConsoleMessage.MessageLevel ordinal>, "line":..., "source":...})
++	@Export
++	void internalConsoleMessage(String message) {
++		if (webChromeClient == null)
++			return;
++		Object parsed;
++		try {
++			parsed = parseJson(message);
++		} catch (RuntimeException e) {
++			System.out.println("ATL webChrome: cannot parse console message: " + e);
++			return;
++		}
++		if (!(parsed instanceof Map))
++			return;
++		Map<?, ?> msg = (Map<?, ?>) parsed;
++		Object messageObj = msg.get("message");
++		Object sourceObj = msg.get("source");
++		Object lineObj = msg.get("line");
++		Object levelObj = msg.get("level");
++		String text = messageObj == null ? "" : String.valueOf(messageObj);
++		String source = sourceObj == null ? "" : String.valueOf(sourceObj);
++		int line = lineObj instanceof Number ? ((Number) lineObj).intValue() : 0;
++		int level = levelObj instanceof Number ? ((Number) levelObj).intValue() : ConsoleMessage.MessageLevel.LOG.ordinal();
++		webChromeClient.onConsoleMessage(new ConsoleMessage(text, source, line, consoleLevel(level)));
++	}
++
++	// to be used by native code (WebKitWebView "notify::estimated-load-progress")
++	@Export
++	void internalProgressChanged(int progress) {
++		if (webChromeClient != null)
++			webChromeClient.onProgressChanged(this, progress);
++	}
++
++	// to be used by native code (WebKitWebView "notify::title")
++	@Export
++	void internalReceivedTitle(String title) {
++		if (webChromeClient != null)
++			webChromeClient.onReceivedTitle(this, title);
++	}
++
++	private static ConsoleMessage.MessageLevel consoleLevel(int ordinal) {
++		switch (ordinal) {
++			case 0: return ConsoleMessage.MessageLevel.TIP;
++			case 2: return ConsoleMessage.MessageLevel.WARNING;
++			case 3: return ConsoleMessage.MessageLevel.ERROR;
++			case 4: return ConsoleMessage.MessageLevel.DEBUG;
++			default: return ConsoleMessage.MessageLevel.LOG;
++		}
++	}
++
+ 	// to be used by native code: a message posted by an injected bridge object
+ 	// (JSON: {"name":..., "method":..., "args":[...]}, as produced by JSON.stringify())
+ 	@Export
+diff --git a/src/api-impl/meson.build b/src/api-impl/meson.build
+index a281dca3..d4c12e5f 100644
+--- a/src/api-impl/meson.build
++++ b/src/api-impl/meson.build
+@@ -724,6 +724,7 @@ srcs = [
+ 	'android/view/inputmethod/InputMethodSubtype.java',
+ 	'android/view/textservice/TextServicesManager.java',
+ 	'android/view/translation/ViewTranslationCallback.java',
++	'android/webkit/ConsoleMessage.java',
+ 	'android/webkit/CookieManager.java',
+ 	'android/webkit/CookieSyncManager.java',
+ 	'android/webkit/DownloadListener.java',

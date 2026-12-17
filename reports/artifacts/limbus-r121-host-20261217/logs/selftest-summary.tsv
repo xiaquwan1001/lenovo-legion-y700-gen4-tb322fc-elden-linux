@@ -1,0 +1,8 @@
+script	result	rc	log
+ftrace-rootcap	PASS	0	out/limbus-rootcap-r121-20261217/logs/ftrace-rootcap.selftest.log
+mem-dump	PASS	0	out/limbus-rootcap-r121-20261217/logs/mem-dump.selftest.log
+r1-readonly	PASS	0	out/limbus-rootcap-r121-20261217/logs/r1-readonly.selftest.log
+parse-trace	PASS	0	out/limbus-rootcap-r121-20261217/logs/parse-trace.selftest.log
+diff-props	PASS	0	out/limbus-rootcap-r121-20261217/logs/diff-props.selftest.log
+scan-strings	PASS	0	out/limbus-rootcap-r121-20261217/logs/scan-strings.selftest.log
+OVERALL PASS

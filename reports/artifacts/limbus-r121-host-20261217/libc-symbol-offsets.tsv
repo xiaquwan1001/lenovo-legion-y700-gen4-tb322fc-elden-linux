@@ -1,0 +1,13 @@
+# stock-259 bionic libc.so symbol offsets (limbus-rootcap r121 lane C)
+# libc sha256=62aaee6b74567fcb6c9e604bc3ef5f8b287f15b91fde33a3cbd8a1060a47c970 size=1226152 buildid=85a1677149dd58c9bc79f641cb77adea
+# provenance=from-libc:out/limbus-rootcap-r121-20261217/stock-259-bionic-libc.so
+# device path=/apex/com.android.runtime/lib64/bionic/libc.so (uprobe target uses the device path)
+# columns: symbol, st_value (ELF .dynsym), size_bytes, file_offset (PT_LOAD-mapped, uprobe offset), segment, note
+symbol	st_value	size_bytes	file_offset	segment	note
+__system_property_find	0x8cf20	20	0x8cf20	PT_LOAD_2	file_off==st_value
+__system_property_get	0x8cf6c	24	0x8cf6c	PT_LOAD_2	file_off==st_value
+__system_property_read_callback	0x8cf50	28	0x8cf50	PT_LOAD_2	file_off==st_value
+__system_property_read	0x8cf34	28	0x8cf34	PT_LOAD_2	file_off==st_value
+__system_property_foreach	0x8d01c	24	0x8d01c	PT_LOAD_2	file_off==st_value
+__system_property_find_nth	0x8d008	20	0x8d008	PT_LOAD_2	file_off==st_value
+__system_property_serial	0x8cfc4	12	0x8cfc4	PT_LOAD_2	file_off==st_value

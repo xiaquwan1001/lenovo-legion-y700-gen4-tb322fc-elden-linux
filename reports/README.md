@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1622
+- 报告总数：1628
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -13,16 +13,16 @@
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `droidloom` | 79 | `droidloom-func-r106-20261215.md` |
 | `upstream` | 59 | `upstream-r91-20261213.md` |
-| `atl` | 43 | `atl-func-r116-20261216.md` |
+| `atl` | 44 | `atl-func-r121-20261217.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
-| `limbus` | 31 | `limbus-u124-r116-20261216.md` |
+| `limbus` | 32 | `limbus-rootcap-host-r121-20261217.md` |
 | `phosh` | 28 | `phosh-elden8-r77-20261211.md` |
 | `mobian` | 26 | `mobian-7.3-quilt-pack-r73-20261210.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
+| `android` | 23 | `android-aslot-root-r121-20261217.md` |
 | `d10` | 23 | `d10-monitor-r78-20261211.md` |
 | `mail` | 23 | `mail-calendar-r76-20261211.md` |
-| `android` | 22 | `android-a-slot-r110-20261215.md` |
 | `device` | 22 | `device-r86-20261212.md` |
 | `stevia` | 22 | `stevia-d5d6-device-r117-20261216.md` |
 | `phoc` | 21 | `phoc-rotation-transition-r113-20261215.md` |
@@ -30,11 +30,11 @@
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `bot` | 16 | `bot-review-triage-r85-20261212.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
+| `review` | 15 | `review-r121-20261217.md` |
 | `round` | 15 | `round-91-summary-20261213.md` |
 | `aw88461` | 14 | `aw88461-h45-exec-r84-20261212.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `repo` | 14 | `repo-slim-r104-20261215.md` |
-| `review` | 14 | `review-r116-20261216.md` |
 | `m3` | 13 | `m3-dts-merged-check-r79-20261211.md` |
 | `osk` | 13 | `osk-code-logic-r73-20261210.md` |
 | `sensors` | 13 | `sensors-path-r93-20261213.md` |
@@ -63,6 +63,7 @@
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
 | `aw86927` | 6 | `aw86927-v5-bot-triage-r72-20261210.md` |
 | `m8` | 6 | `m8-krzysztof-r114-20261216.md` |
+| `t136` | 6 | `t136-gtk3-gtk4-buffer-latency-20261217.md` |
 | `ath12k` | 5 | `ath12k-vht-p40-20261216.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
@@ -104,7 +105,6 @@
 | `stale` | 4 | `stale-cmd-r104-20261215.md` |
 | `suspend` | 4 | `suspend-s2idle-20261125.md` |
 | `t101` | 4 | `t101-debug-img-20261204.md` |
-| `t136` | 4 | `t136-rot-anim-bottom-black-r119-20261216.md` |
 | `todo` | 4 | `todo-sweep-20261212.md` |
 | `tree` | 4 | `tree-lease-migration-20261209.md` |
 | `主机侧` | 4 | `主机侧-B13-20261117.md` |
@@ -652,8 +652,9 @@
 - `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
 - `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
 
-## `atl`（43）
+## `atl`（44）
 
+- `atl-func-r121-20261217.md` — ATL 功能面拓展 · 第 121 轮 lane A（ATL-FUNC-NEXT，2026-12-17）
 - `atl-func-r116-20261216.md` — ATL 功能面拓展 · 第 116 轮 lane A（ATL-FUNC-NEXT，2026-12-16）
 - `atl-upstream-send-r116-20261216.md` — ATL 上游化 r116 lane E（ATL-UPSTREAM-02）：在飞件现查 + 实投 02 包
 - `atl-func-r104-20261215.md` — ATL 功能面拓展 · 第104轮 lane A（2026-12-15）
@@ -770,8 +771,9 @@
 - `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
 - `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
 
-## `limbus`（31）
+## `limbus`（32）
 
+- `limbus-rootcap-host-r121-20261217.md` — LIMBUS-ROOTCAP-HOST：Limbus root 捕获套件主机侧对齐与 R1–R4 执行预备（r121 lane C，2026-12-17）
 - `limbus-u124-r116-20261216.md` — Limbus 零改动只读三件 U1/U2/U4（r116 lane B · LIMBUS-U124，2026-12-16）
 - `limbus-cant-run-20261215.md` — limbus 为什么现在运行不了（r106 lane D，2026-12-15）
 - `limbus-evidence-r108-20261215.md` — Limbus × droidloom cell 零改动只读取证（r108 lane D · LIMBUS-EVIDENCE0，2026-12-15）
@@ -892,6 +894,32 @@
 - `q24-stageA-20261012.md` — Q24 阶段 A（安全采集）实测 + 设备挂死事件（2026-10-12）
 - `q24-repro-20261011.md` — Q24 复现 + RPMh 现场取证（2026-10-11）
 
+## `android`（23）
+
+- `android-aslot-root-r121-20261217.md` — 安卓 a 槽恢复 + KSU root 目标尝试（r121 lane B · ANDROID-ASLOT-ROOT，2026-12-17）
+- `android-a-slot-r110-20261215.md` — 安卓 a 槽启动尝试（r110 lane A · H56-ANDROID-BOOT，2026-12-15）
+- `android-gpt-audit-r111-20261215.md` — Android 启动问题：历史时间线 + GPT 分区大小/label 对账（r111 lane A，2026-12-15）
+- `android-native-runtime-selection-20261204.md` — 选型研究：不依赖 AOSP 镜像、APK「原生进程」运行 —— 自研补充下的长期选择（2026-12-04）
+- `android-no-aosp-executable-route-20261203.md` — Research: 不编译 AOSP / 不用 AOSP 镜像 · 一条可执行路线（2026-12-03）
+- `android-compat-no-aosp-research-20261202.md` — Research: 主线 Linux（非 Android 宿主）跑 Android 应用的真实可行路径
+- `android-without-aosp-20261202.md` — Research: 不编译 AOSP，在本机（SM8750P / mainline Linux + Phosh）跑安卓软件
+- `android-compat-route-decision-20261128.md` — droidloom vs Waydroid 路线裁决材料（Y700 四代 TB322FC，主线 Linux + Phosh）
+- `android-boot-audit-20261122.md` — 安卓「系统起不来」证据链审计（2026-11-22，主机侧只读）
+- `android-a-slot-laneC-20261121.md` — 安卓 a 槽 lane C：机制重判 · 材料核实 · 设备只读取证 · 执行单 · 脚本复核（2026-11-21）
+- `android-a-slot-materials-20261121.md` — a 槽 S2/S3 材料盘点 + 设备只读取证（2026-11-21）
+- `android-a-slot-mech-rejudge-20261121.md` — 安卓 a 槽「落 recovery」机制重判（2026-11-21，只读 lane）
+- `android-a-slot-s2s3-execplan-20261121.md` — a 槽 S2/S3 一页执行单（2026-11-21，self-contained）
+- `android-a-slot-attempt-20261120.md` — Android a 槽首启实测（2026-11-20 11:35–11:50，U2 HA2EXB0E）—— S1 的实测结论
+- `android-v3-bringup-packet-20261120.md` — 安卓精简 v3 首启验证 —— 「上机执行包」（S1–S5，主机侧准备完成，设备零写操作）
+- `android-assets-20261119.md` — 安卓原厂资产 → Linux 可用包（纯主机侧）
+- `android-ksu-avb-20261119.md` — KSU(init_boot) + AVB 自洽 —— 主机侧造件与对账（TB322FC / elden / ZUXOS 1.5.10.259）
+- `android-slim-v2-20261119.md` — 安卓「干净瘦身 v2」+ 卡 ZUXOS 动画静态定因
+- `android-slim-v3-20261119.md` — 安卓「彻底精简 v3」+ 安卓/Linux 双轨共存契约（2026-11-19）
+- `android-min-avb-facts-20261118.md` — 精简安卓全量包的 AVB / 虚拟 A/B / 去预装 事实与风险（S2）
+- `android-super-format-20261118.md` — super 封装格式、工具链与精简额度（S1）
+- `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
+- `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
+
 ## `d10`（23）
 
 - `d10-monitor-r78-20261211.md` — D10 通信监视 r78（lane D，常设，只读 / 零外发）— 2026-12-11
@@ -943,31 +971,6 @@
 - `mail-cleanup-20261102.md` — 邮件本地资产清理（2026-11-02）
 - `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
 - `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
-
-## `android`（22）
-
-- `android-a-slot-r110-20261215.md` — 安卓 a 槽启动尝试（r110 lane A · H56-ANDROID-BOOT，2026-12-15）
-- `android-gpt-audit-r111-20261215.md` — Android 启动问题：历史时间线 + GPT 分区大小/label 对账（r111 lane A，2026-12-15）
-- `android-native-runtime-selection-20261204.md` — 选型研究：不依赖 AOSP 镜像、APK「原生进程」运行 —— 自研补充下的长期选择（2026-12-04）
-- `android-no-aosp-executable-route-20261203.md` — Research: 不编译 AOSP / 不用 AOSP 镜像 · 一条可执行路线（2026-12-03）
-- `android-compat-no-aosp-research-20261202.md` — Research: 主线 Linux（非 Android 宿主）跑 Android 应用的真实可行路径
-- `android-without-aosp-20261202.md` — Research: 不编译 AOSP，在本机（SM8750P / mainline Linux + Phosh）跑安卓软件
-- `android-compat-route-decision-20261128.md` — droidloom vs Waydroid 路线裁决材料（Y700 四代 TB322FC，主线 Linux + Phosh）
-- `android-boot-audit-20261122.md` — 安卓「系统起不来」证据链审计（2026-11-22，主机侧只读）
-- `android-a-slot-laneC-20261121.md` — 安卓 a 槽 lane C：机制重判 · 材料核实 · 设备只读取证 · 执行单 · 脚本复核（2026-11-21）
-- `android-a-slot-materials-20261121.md` — a 槽 S2/S3 材料盘点 + 设备只读取证（2026-11-21）
-- `android-a-slot-mech-rejudge-20261121.md` — 安卓 a 槽「落 recovery」机制重判（2026-11-21，只读 lane）
-- `android-a-slot-s2s3-execplan-20261121.md` — a 槽 S2/S3 一页执行单（2026-11-21，self-contained）
-- `android-a-slot-attempt-20261120.md` — Android a 槽首启实测（2026-11-20 11:35–11:50，U2 HA2EXB0E）—— S1 的实测结论
-- `android-v3-bringup-packet-20261120.md` — 安卓精简 v3 首启验证 —— 「上机执行包」（S1–S5，主机侧准备完成，设备零写操作）
-- `android-assets-20261119.md` — 安卓原厂资产 → Linux 可用包（纯主机侧）
-- `android-ksu-avb-20261119.md` — KSU(init_boot) + AVB 自洽 —— 主机侧造件与对账（TB322FC / elden / ZUXOS 1.5.10.259）
-- `android-slim-v2-20261119.md` — 安卓「干净瘦身 v2」+ 卡 ZUXOS 动画静态定因
-- `android-slim-v3-20261119.md` — 安卓「彻底精简 v3」+ 安卓/Linux 双轨共存契约（2026-11-19）
-- `android-min-avb-facts-20261118.md` — 精简安卓全量包的 AVB / 虚拟 A/B / 去预装 事实与风险（S2）
-- `android-super-format-20261118.md` — super 封装格式、工具链与精简额度（S1）
-- `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
-- `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
 
 ## `device`（22）
 
@@ -1126,6 +1129,24 @@
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
 
+## `review`（15）
+
+- `review-r121-20261217.md` — 独立复核 — r121（3 lane，reviewer 只读；2026-12-17）
+- `review-r116-20261216.md` — 第 116 轮独立复核（reviewer，2026-12-16，只读）
+- `review-r117-20261216.md` — 独立复核 — 第一百一十七轮（r117，2026-12-16）：分栏键盘 D5/D6 上机 + T136 旋转动画件设备窗
+- `review-r119-20261216.md` — r119 独立复核（reviewer，只读）— lane A · T136-BOTTOM-BLACK-FIX
+- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
+- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
+- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
+- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
+- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
+- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
+- `review-r111-android-20261215.md` — Review — r111 lane A · ANDROID-GPT-AUDIT（独立复核，2026-12-15）
+- `review-r111-mail-20261215.md` — 独立复核 — r111 lane MAIL-GJORGJI（来信 USTC seq 14094）
+- `review-r111-stevia-20261215.md` — 独立复核 — r111 lane B · STEVIA-MR350-REPLY（2026-12-15 19:0x +08:00）
+- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
+- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
+
 ## `round`（15）
 
 - `round-91-summary-20261213.md` — 第九十一轮一页读数（2026-12-13，分栏键盘 v3 + 四方向推进 + 独立复核）
@@ -1194,23 +1215,6 @@
 - `repo-slim-exec-20261129.md` — 仓库减重执行（lane F，2026-11-29 晚）
 - `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
 - `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
-
-## `review`（14）
-
-- `review-r116-20261216.md` — 第 116 轮独立复核（reviewer，2026-12-16，只读）
-- `review-r117-20261216.md` — 独立复核 — 第一百一十七轮（r117，2026-12-16）：分栏键盘 D5/D6 上机 + T136 旋转动画件设备窗
-- `review-r119-20261216.md` — r119 独立复核（reviewer，只读）— lane A · T136-BOTTOM-BLACK-FIX
-- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
-- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
-- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
-- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
-- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
-- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
-- `review-r111-android-20261215.md` — Review — r111 lane A · ANDROID-GPT-AUDIT（独立复核，2026-12-15）
-- `review-r111-mail-20261215.md` — 独立复核 — r111 lane MAIL-GJORGJI（来信 USTC seq 14094）
-- `review-r111-stevia-20261215.md` — 独立复核 — r111 lane B · STEVIA-MR350-REPLY（2026-12-15 19:0x +08:00）
-- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
-- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
 
 ## `m3`（13）
 
@@ -1560,6 +1564,15 @@
 - `m8-rsc-ownership-20261031.md` — M8 RSC 归属静态取证：RSC/RSCC 是否属于 MDSS 可复位域（2026-10-31）
 - `m8-dispcc-v2-20261029.md` — M8 dispcc v2：复位落点迁到显示侧（msm_mdss_reset）— 2026-10-29
 
+## `t136`（6）
+
+- `t136-gtk3-gtk4-buffer-latency-20261217.md` — T136 · phosh!1986 精读、GTK3 错尺寸 buffer 机制与上游 GTK4 现况（2026-12-17）
+- `t136-issue438-guidog-reply-20261217.md` — T136 · phoc#438 Guido 回复解读与下一步（2026-12-17）
+- `t136-rot-anim-bottom-black-r119-20261216.md` — T136 · 旋转过渡「底部三分之一全黑」定因 + 修复（r119 lane A，2026-12-16）
+- `t136-rot-anim-device-r117-20261216.md` — T136 · 旋转过渡动画件（render_pass 快照）构建 + 设备窗验收（r117 lane B，2026-12-16）
+- `t136-rot-anim-r116-20261216.md` — T136 · 旋转过渡动画 WIP GPU lockup 根因 + 纯 wlroots render_pass 快照草案（r116，2026-12-16）
+- `t136-upstream-draft-20261216.md` — T136 上游化草案（phoc 旋转过渡动画）— 查重、意图 issue、MR patch 规划
+
 ## `ath12k`（5）
 
 - `ath12k-vht-p40-20261216.md` — P40 Pro 5 GHz 热点连不上：phymode 假设证伪 + 全频段 scan 兜底复现（2026-12-16 20:00–21:13 CST）
@@ -1862,13 +1875,6 @@
 - `t101-lts72-qmpphy-gap-20261204.md` — T101 lane A：`phy@88e8000`（QMP USB3/DP combo）在 7.2.15 树上「不 match」—— **否证**
 - `t101-dsc-device-20261203.md` — T101 DSC all-slices backport 上机：竖带消失（人眼 PASS）
 - `t101-payload-kconfig-gate-20261203.md` — T101：payload 拷进树的 `.c` 有没有人编译它 —— 检测器口径与 §44 门接线（2026-12-03）
-
-## `t136`（4）
-
-- `t136-rot-anim-bottom-black-r119-20261216.md` — T136 · 旋转过渡「底部三分之一全黑」定因 + 修复（r119 lane A，2026-12-16）
-- `t136-rot-anim-device-r117-20261216.md` — T136 · 旋转过渡动画件（render_pass 快照）构建 + 设备窗验收（r117 lane B，2026-12-16）
-- `t136-rot-anim-r116-20261216.md` — T136 · 旋转过渡动画 WIP GPU lockup 根因 + 纯 wlroots render_pass 快照草案（r116，2026-12-16）
-- `t136-upstream-draft-20261216.md` — T136 上游化草案（phoc 旋转过渡动画）— 查重、意图 issue、MR patch 规划
 
 ## `todo`（4）
 

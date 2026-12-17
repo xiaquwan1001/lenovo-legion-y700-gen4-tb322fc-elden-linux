@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  WebView WebChromeClient callbacks 判据探针的最小 manifest（第 121 轮 lane A）。
+  无资源、无权限、无服务：整枚 APK = 本 manifest + 一枚 classes.dex。
+  只用「launcher activity」这一条最小事实（与 probes/atl-clipboard、atl-webview-js 探针同形）。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="com.example.atlchromeprobe">
+    <uses-sdk android:minSdkVersion="19" android:targetSdkVersion="29" />
+    <application android:label="atl-chrome-probe">
+        <activity android:name=".ChromeProbeActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

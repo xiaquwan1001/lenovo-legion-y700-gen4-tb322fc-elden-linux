@@ -15,7 +15,12 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-17 06:3x CST（**r120 T138 PMS gcc-panels**；上一条 = 2026-12-16 22:1x CST r119 目视反馈修复））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-17 12:4x CST（**r121 三 lane：ATL WebChromeClient / 安卓 a 槽 N1 / Limbus 捕获套件主机侧**；上一条 = 2026-12-17 06:3x CST r120 T138 PMS gcc-panels））
+> **★ 2026-12-17 12:4x CST（r121：ATL WebChromeClient / 安卓 a 槽 root 目标（N1）/ Limbus 捕获套件主机侧对齐）**：
+> ① **ATL 功能面**：WebView `WebChromeClient` 回调落地（`onConsoleMessage`/`onProgressChanged`/`onReceivedTitle` + `android.webkit.ConsoleMessage`，补丁 5 文件 +188/−1；`scripts/atl-webchrome-client.sh` 三臂 `chrome-baseline` FAIL ↔ `chrome-fixed` PASS/webchrome-client-ok ↔ `chrome-blank` FAIL，自检 44/44）= `reports/atl-func-r121-20261217.md`。
+> ② **安卓 a 槽**：**N1 修正 PASS**（`fastboot --set-active=a` 后 `boot_a.type ≠ abl_a.type`）；刷 KSU 套件后 a 槽 reset +35 s 到 `HA2EXB0E recovery`（非 r110 零枚举），但 recovery adbd 被 SELinux 拒（`shell_service.cpp:380` SIGABRT）⇒ 无 root shell、R1/R2 未执行；已按 pre 备份逐字节还原，**设备现 Linux `_b` 在线**（唯一残留 `metadata` 整分区 sha 变，已记）= `reports/android-aslot-root-r121-20261217.md`。
+> ③ **Limbus 捕获主机侧**：r109 自测 89/89；stock 259 bionic libc 解出并脚本化 7 个 `__system_property_*` 偏移；R1–R4 RUNBOOK + runblocks + 设备侧脚本自测 35/35（零设备动作）= `reports/limbus-rootcap-host-r121-20261217.md`。
+> ④ 独立复核 = `reports/review-r121-20261217.md`；并发 peer 面（T136 旋转动画/邮件/上游在飞件/ath12k）本轮未触碰。
 > **★ 2026-12-17 06:3x CST（r120：T138 PMS 补完 `gcc-panels=true` 并上机验证 Wi-Fi Settings 入口）**：
 > ① **G1–G4 全 PASS**：chroot `-Dgcc-panels=true` 构建 `RESULT: PASS`（1144 目标），新件 4,262,904 B sha `861ec12a…`（含 CcWifi/CcNetwork/CcWwan/CcBluetooth/CcSound/CcOnlineAccounts + MsApplicationsPanel，NEEDED 含 libnm/libnma-gtk4/libmm-glib/libgoa 等）；设备 divert+hold 在役。
 > ② **真机验证**：下拉 → Wi-Fi 磁贴箭头 → 展开页上滑 → `Wi-Fi Settings` → PMS 内嵌 Wi-Fi 面板（Wi-Fi 开关/Saved Networks/隐藏网络/热点/Airplane Mode/可见网络列表）；侧栏 Connectivity 六面板齐、Applications/子页不回归；收尾回桌面无 pms 残留。

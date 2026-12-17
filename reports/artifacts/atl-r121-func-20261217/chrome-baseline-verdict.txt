@@ -1,0 +1,11 @@
+arm=chrome-baseline
+verdict=FAIL
+reason=chrome-client-noop
+detail=no title/console/progress callbacks on unpatched prefix
+contract=ok
+apk=atl-chrome-probe.apk
+apk_sha256=57267908c5f54a52450bbf95c4d3b379e752af4e4dd6c839fa6d753eb97ea542
+env_spec=WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1
+atl_prefix=/home/xuqianhui/y700-elden/out/atl-webchrome-client-r121-20261217/base-prefix
+sandbox_rc=0
+atl_log=/home/xuqianhui/y700-elden/out/atl-webchrome-client-r121-20261217/run-chrome-baseline/atl-chrome-probe/raw/atl.log

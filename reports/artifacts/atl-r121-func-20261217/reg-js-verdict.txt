@@ -1,0 +1,11 @@
+arm=js-fixed
+verdict=PASS
+reason=js-eval-ok
+detail=number=42 string="ATL-R110-JS-42" loadurl="ATL-R110-LOADURL"
+contract=ok
+apk=atl-js-probe.apk
+apk_sha256=2365525a68a70632cbe087d3efb54c2637c0176daa59154b564e8438a8e72eb6
+env_spec=WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1
+atl_prefix=/home/xuqianhui/y700-elden/out/atl-webchrome-client-r121-20261217/prefix
+sandbox_rc=0
+atl_log=/home/xuqianhui/y700-elden/out/atl-webchrome-client-r121-20261217/reg-webview-js/run-js-fixed/atl-js-probe/raw/atl.log

@@ -1,0 +1,4 @@
+arm	verdict	reason	contract	apk	apk_sha256	env_spec
+chrome-baseline	FAIL	chrome-client-noop	ok	atl-chrome-probe.apk	57267908c5f54a52450bbf95c4d3b379e752af4e4dd6c839fa6d753eb97ea542	WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1
+chrome-fixed	PASS	webchrome-client-ok	ok	atl-chrome-probe.apk	57267908c5f54a52450bbf95c4d3b379e752af4e4dd6c839fa6d753eb97ea542	WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1
+chrome-blank	FAIL	negative-control-blank	ok	atl-chrome-blank.apk	e1d0ea231bb938a028bb7ca6f19ef66c79633f35aa95265ebcad641e6541778d	WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1
