@@ -1,6 +1,6 @@
 # wcn7861-bt-v6-20261215 —— WCN7861 走 WCN7850 fallback（v5 + 判词入 commit message）
 
-状态：**✅ 2026-12-17T00:45:29Z 已实发（B27）**：1/1 `Result: 250`，MID `<20261217004529.1011194-1-xiaqinghuan@mail.ustc.edu.cn>`；完整读数/门序/lore 状态见同目录 `SENT.md`（lore 回读因 Anubis 挑战页待复核）。
+状态：**✅ 2026-12-17T00:45:29Z 已实发（B27）**：1/1 `Result: 250`，MID `<20261217004529.1011194-1-xiaqinghuan@mail.ustc.edu.cn>`；完整读数/门序/lore 状态见同目录 `SENT.md`（lore 回读已确认；Sashiko 00:55Z `[Medium]` 与 v5 同题，已由 v6 判词反驳，无需 v7）。
 
 v5 已于 2026-12-15T00:43:21Z 实发
 （MID `<20261215004321.1557673-1-xiaqinghuan@mail.ustc.edu.cn>`）；本条是 sashiko 对 v5 的
