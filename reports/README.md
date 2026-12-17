@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1638
+- 报告总数：1639
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -17,7 +17,7 @@
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
 | `limbus` | 32 | `limbus-rootcap-host-r121-20261217.md` |
-| `phosh` | 29 | `phosh-gtk4-migration-route-20261217.md` |
+| `phosh` | 30 | `phosh-gtk4-1563-rebase-20261217.md` |
 | `mobian` | 26 | `mobian-7.3-quilt-pack-r73-20261210.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `android` | 23 | `android-aslot-root-r121-20261217.md` |
@@ -807,8 +807,9 @@
 - `limbus-syscall-20261129.md` — Limbus AppSealing 判据「系统调用层」取证（内核 kprobe 观测，2026-11-29，设备 lane H）
 - `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
 
-## `phosh`（29）
+## `phosh`（30）
 
+- `phosh-gtk4-1563-rebase-20261217.md` — phosh !1563（GTK4 移植）重基 + 交叉编译 + 设备实测（2026-12-17）
 - `phosh-gtk4-migration-route-20261217.md` — phosh GTK3→GTK4 迁移：依赖路线、卡点与可贡献项评估（2026-12-17）
 - `phosh-elden8-r77-20261211.md` — phosh elden8（两枚补丁）+ 上机（2026-12-11 第七十七轮）
 - `phosh-extkbd-semantics-r80-20261211.md` — 外接键盘 ⇒ 输入法：语义层事实、上游现态、三条设计（r80 lane B，2026-12-11）
