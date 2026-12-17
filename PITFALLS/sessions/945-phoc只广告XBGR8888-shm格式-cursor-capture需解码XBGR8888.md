@@ -1,0 +1,6 @@
+# #945 phoc 在 Mali/panfrost 上只广告 `WL_SHM_FORMAT_XBGR8888` 的 shm 抓帧格式：`cursor-capture` 只认 ARGB8888/XRGB8888 ⇒ 真机抓帧 rc=6
+
+- **场景**：2026-12-17 r126 lane B 首次把 `tools/cursor-capture`（r86 G4-a 出件，`--selftest` 25/25）装到 TB322FC 设备 `/usr/local/bin/cursor-capture`，真机调用直接失败 rc=6：`compositor advertised no readable shm format for the capture (need ARGB8888 or XRGB8888)`。
+- **判据/症状**：`WAYLAND_DEBUG=1 cursor-capture -o /tmp/x.png` 实测 `ext_image_copy_capture_session_v1.shm_format(0x34324258)` = `WL_SHM_FORMAT_XBGR8888`（'XB24'）；dmabuf 列表里才出现 `AR24 (0x34325241)` / `XR24 (0x34325258)`。根因 = wlroots GLES2 在 Mali/panfrost 上 `preferred_read_format = DRM_FORMAT_XBGR8888`，原样发给客户端；旧客户端只对 ARGB8888/XRGB8888 建 shm buffer 且不接 dmabuf ⇒ 拿不到带光标帧。
+- **修法（2026-12-17）**：`tools/cursor-capture.c` 的 `on_shm_format` 接受 `WL_SHM_FORMAT_XBGR8888` 并按其字节序解码（保留原两格式）；`--selftest` 仍 25/25；重建 `out/tools-r79/cursor-capture`（sha `5c786f3e…`）复装设备。真机正/负对照：光标区 `cc_cur` vs `cc_nc` 920 px / maxΔ765 / bbox `(948,1518)-(990,1587)`，同掩膜 `grim` >200 亮像素 0。
+- **账**：`reports/device-tidy-r126-20261217.md`、`reports/artifacts/r126/DEVICE-TIDY-R125-T127/{02-cursor-capture,03-cursor-capture-rebuild,04-cursor-ab-clean}.log`、`out/device-tidy-r126-20261217/cursor-capture-xbgr8888.patch`。

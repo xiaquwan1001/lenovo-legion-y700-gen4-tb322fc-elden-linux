@@ -349,11 +349,14 @@ static void on_shm_format(void *data, struct ext_image_copy_capture_session_v1 *
 {
 	struct cap *c = data;
 	(void)s;
-	/* prefer alpha, accept XRGB; anything else is not readable by our writers */
+	/* Prefer alpha; accept XRGB/XBGR too. wlroots advertises the renderer's
+	 * preferred read format: GLES2 on Mali/panfrost reports DRM_FORMAT_XBGR8888,
+	 * which reaches us as WL_SHM_FORMAT_XBGR8888 (fourcc 'XB24'). */
 	if (format == WL_SHM_FORMAT_ARGB8888) {
 		c->format = format;
 		c->have_format = 1;
-	} else if (format == WL_SHM_FORMAT_XRGB8888 && !c->have_format) {
+	} else if ((format == WL_SHM_FORMAT_XRGB8888 || format == WL_SHM_FORMAT_XBGR8888)
+	           && !c->have_format) {
 		c->format = format;
 		c->have_format = 1;
 	}
@@ -526,19 +529,21 @@ static int make_buffer(struct cap *c, char *err, size_t errlen)
 	return 0;
 }
 
-/* Convert the shm XRGB8888/ARGB8888 pixels to packed RGBA. */
+/* Convert the shm ARGB8888/XRGB8888/XBGR8888 pixels to packed RGBA. */
 static uint8_t *pixels_to_rgba(const struct cap *c, uint32_t *w, uint32_t *h)
 {
 	uint8_t *rgba = malloc((size_t)c->width * c->height * 4);
 	int has_alpha = c->format == WL_SHM_FORMAT_ARGB8888;
+	int xbgr = c->format == WL_SHM_FORMAT_XBGR8888;
 
 	if (!rgba)
 		return NULL;
 	for (size_t i = 0; i < (size_t)c->width * c->height; i++) {
 		const uint8_t *p = c->pixels + i * 4;
-		rgba[i * 4 + 0] = p[2];                       /* R */
+		/* ARGB/XRGB: little-endian B,G,R,A/X; XBGR: R,G,B,X. */
+		rgba[i * 4 + 0] = xbgr ? p[0] : p[2];         /* R */
 		rgba[i * 4 + 1] = p[1];                       /* G */
-		rgba[i * 4 + 2] = p[0];                       /* B */
+		rgba[i * 4 + 2] = xbgr ? p[2] : p[0];         /* B */
 		rgba[i * 4 + 3] = has_alpha ? p[3] : 0xff;    /* A */
 	}
 	*w = c->width;

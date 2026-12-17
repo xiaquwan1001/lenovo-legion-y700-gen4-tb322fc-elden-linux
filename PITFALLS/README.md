@@ -754,3 +754,4 @@
 | 721 | **#941** 在役内核有 ADSP heap `reusable` bug 时，设备侧 `depmod -a` 也会触发同一 external abort：部署新 UTS 模块要在主机预生成 modules.dep，并 sync 后再切换 | [941](sessions/941-旧内核上部署新UTS模块别在设备跑depmod-同根因panic会丢事务.md) |
 | 722 | **#942** wlr_allocator_create_buffer 返回的 buffer 是 drop 不是 lock（n_locks=0）⇒ 误用 wlr_buffer_unlock 会触发断言 abort | [942](sessions/942-wlr_allocator_create_buffer返回的buffer是drop不是lock-误用wlr_buffer_unlock会触发断言abort.md) |
 | 723 | **#943** wlroots 渲染 pass 的 damage 是「输出 native buffer 坐标」——用 `wlr_output_transformed_resolution()` 会让 transform 90/270 的快照只画上部，留下约 1/3 黑带 | [943](sessions/943-wlr_render_pass的damage是buffer原生坐标-用output_transformed_resolution会在旋转过渡留1-3黑带.md) |
+| 725 | **#945** phoc 在 Mali/panfrost 上只广告 `WL_SHM_FORMAT_XBGR8888` 的 shm 抓帧格式：`cursor-capture` 只认 ARGB8888/XRGB8888 ⇒ 真机抓帧 rc=6 | [945](sessions/945-phoc只广告XBGR8888-shm格式-cursor-capture需解码XBGR8888.md) |

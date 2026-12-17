@@ -1,0 +1,19 @@
+# r126 lane A: ath12k one short off-channel excursion after station authorization (vk212 base 0c176e8fd5eb)
+#   (/home/xuqianhui/y700-elden/out/ath12k-assoc-retune-20261217/make-boot-img.sh)
+generated=2026-12-17T09:32:33Z
+image=/home/xuqianhui/y700-elden/out/ath12k-assoc-retune-20261217/boot-elden-vk212-ath12k-retune.img
+image_size=86257664
+image_sha256=717efe3fdf52cefdac5afbd1742465f61941de14d55f8269e48bb27372cd3f54
+kernel=/home/xuqianhui/y700-elden/out/ath12k-assoc-retune-20261217/wt/arch/arm64/boot/Image.gz
+kernel_sha256=5cca32e89417797db611000d7c548b05db5be4743d4e637d02784d9d893224c2
+dtb=/home/xuqianhui/y700-elden/out/ath12k-assoc-retune-20261217/wt/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+dtb_sha256=0a4452acfc4e7546f6c1d82d52054a6a68ecee5f742c342af698a46ba2fff53d
+ramdisk=/home/xuqianhui/y700-elden/out/ramdisk-vk181-working.cpio.gz
+ramdisk_sha256=3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e
+kernel_source_commit=0c176e8fd5eb6304e975854607310126b944803b
+kernel_patch=patches/local/ath12k-assoc-retune-20261217/0001-ath12k-retune-channel-after-station-authorization.patch
+kernel_uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+config_sha256=ed9fd0db144c72ec72729e0ff0acb598e1ec884f2c310090316af89c442de556
+cmdline=console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M
+mkbootimg_args=--header_version 2 --os_version 15.0.0 --os_patch_level 2025-08 --kernel /home/xuqianhui/y700-elden/out/ath12k-assoc-retune-20261217/wt/arch/arm64/boot/Image.gz --ramdisk /home/xuqianhui/y700-elden/out/ramdisk-vk181-working.cpio.gz --dtb /home/xuqianhui/y700-elden/out/ath12k-assoc-retune-20261217/wt/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb --cmdline console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M --base 0x00000000 --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --second_offset 0x00f00000 --tags_offset 0x00000100 --dtb_offset 0x01f00000 --pagesize 4096 -o /home/xuqianhui/y700-elden/out/ath12k-assoc-retune-20261217/boot-elden-vk212-ath12k-retune.img
+verification=NOT_TESTED_ON_DEVICE

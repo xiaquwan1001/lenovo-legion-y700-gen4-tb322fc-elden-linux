@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1639
+- 报告总数：1645
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -13,22 +13,22 @@
 | `uefi` | 86 | `uefi-bslot-plan-20261121.md` |
 | `droidloom` | 79 | `droidloom-func-r106-20261215.md` |
 | `upstream` | 59 | `upstream-r91-20261213.md` |
-| `atl` | 44 | `atl-func-r121-20261217.md` |
+| `atl` | 45 | `atl-desktop-r126-20261217.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
 | `limbus` | 32 | `limbus-rootcap-host-r121-20261217.md` |
-| `phosh` | 30 | `phosh-gtk4-1563-rebase-20261217.md` |
+| `phosh` | 31 | `phosh-gtk4-1563-rebase-20261217.md` |
 | `mobian` | 26 | `mobian-7.3-quilt-pack-r73-20261210.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `android` | 23 | `android-aslot-root-r121-20261217.md` |
 | `d10` | 23 | `d10-monitor-r78-20261211.md` |
+| `device` | 23 | `device-tidy-r126-20261217.md` |
 | `mail` | 23 | `mail-calendar-r76-20261211.md` |
-| `device` | 22 | `device-r86-20261212.md` |
 | `stevia` | 22 | `stevia-d5d6-device-r117-20261216.md` |
 | `phoc` | 21 | `phoc-rotation-transition-r113-20261215.md` |
 | `doc` | 20 | `doc-slim-r104-20261215.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
-| `review` | 17 | `review-r121-20261217.md` |
+| `review` | 18 | `review-r121-20261217.md` |
 | `bot` | 16 | `bot-review-triage-r85-20261212.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `round` | 15 | `round-91-summary-20261213.md` |
@@ -39,7 +39,7 @@
 | `osk` | 13 | `osk-code-logic-r73-20261210.md` |
 | `sensors` | 13 | `sensors-path-r93-20261213.md` |
 | `camss` | 12 | `camss-gjorgji-20261215.md` |
-| `comm` | 11 | `comm-lane-r67-20261209.md` |
+| `comm` | 12 | `comm-monitor-r126-20261217.md` |
 | `kernel` | 11 | `kernel-delta-r96-20261213.md` |
 | `send` | 11 | `send-gate-audit-20261212.md` |
 | `camera` | 10 | `camera-frame-r76-20261211.md` |
@@ -56,10 +56,10 @@
 | `ux` | 9 | `ux-capture-harness-r77-20261211.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
 | `wl2868c` | 9 | `wl2868c-input-rails-20261216.md` |
+| `ath12k` | 8 | `ath12k-assoc-retune-20261217.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
 | `script` | 8 | `script-audit-adb-20261118.md` |
 | `t83` | 8 | `t83-a-class-device-r60-20261208.md` |
-| `ath12k` | 7 | `ath12k-p40-hotspot-test-r125-20261217.md` |
 | `reboot` | 7 | `reboot-investigation-20261215-b.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
@@ -653,8 +653,9 @@
 - `upstream-hits-review-20261012.md` — 上游命中审计复核 —— 对 `reports/upstream-hits-20261012.md`（lane/upstream 53fbe5a）的独立核对
 - `upstream-lane-merge-20261012.md` — 上游回移 lane 收尾：按裁决清洗 + 合入基线 + 出日常镜像 — 2026-10-12
 
-## `atl`（44）
+## `atl`（45）
 
+- `atl-desktop-r126-20261217.md` — ATL 桌面集成 + 真音频（D15/T107 余项）— 第一百二十六轮 lane D（2026-12-17）
 - `atl-func-r121-20261217.md` — ATL 功能面拓展 · 第 121 轮 lane A（ATL-FUNC-NEXT，2026-12-17）
 - `atl-func-r116-20261216.md` — ATL 功能面拓展 · 第 116 轮 lane A（ATL-FUNC-NEXT，2026-12-16）
 - `atl-upstream-send-r116-20261216.md` — ATL 上游化 r116 lane E（ATL-UPSTREAM-02）：在飞件现查 + 实投 02 包
@@ -807,9 +808,10 @@
 - `limbus-syscall-20261129.md` — Limbus AppSealing 判据「系统调用层」取证（内核 kprobe 观测，2026-11-29，设备 lane H）
 - `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
 
-## `phosh`（30）
+## `phosh`（31）
 
 - `phosh-gtk4-1563-rebase-20261217.md` — phosh !1563（GTK4 移植）重基 + 交叉编译 + 设备实测（2026-12-17）
+- `phosh-gtk4-1563-round2-20261217.md` — phosh !1563（GTK4 移植）第 2 轮：layer-shell 根因修复 + 插件端口 + 设备实测（2026-12-17）
 - `phosh-gtk4-migration-route-20261217.md` — phosh GTK3→GTK4 迁移：依赖路线、卡点与可贡献项评估（2026-12-17）
 - `phosh-elden8-r77-20261211.md` — phosh elden8（两枚补丁）+ 上机（2026-12-11 第七十七轮）
 - `phosh-extkbd-semantics-r80-20261211.md` — 外接键盘 ⇒ 输入法：语义层事实、上游现态、三条设计（r80 lane B，2026-12-11）
@@ -949,6 +951,32 @@
 - `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
 - `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
 
+## `device`（23）
+
+- `device-tidy-r126-20261217.md` — r126 lane B — DEVICE-TIDY-R125-T127：r125 unit 对齐 + T127 尾项（cursor-capture 上机 / OSK0.Visible 采样）
+- `device-r86-20261212.md` — lane P（r86 上机只读取证，零设备写）— 20261212
+- `device-net-dns-r63-20261208.md` — 设备网络（#3）：github 类域名被劫持到黑洞 IP —— 判据、证据、已落修法
+- `device-piliplus-bg-and-heat-r63-20261208.md` — PiliPlus 后台播放「杀不掉」与「发热」取证（r63，2026-12-08）
+- `device-reboot-hang-r63-20261208.md` — 2026-12-08「重启卡在只剩一个光标的空白屏 / 关不掉机」取证（r63，只读取证）
+- `device-regression-r39-20261207.md` — 上机回归 lane（2026-12-07 第三十九轮 lane b）
+- `device-reboot-verify-20261205.md` — 双 DM 修复后首次重启复验（lane d）— 2026-12-05 06:0x
+- `device-deployed-gate-20261204.md` — 设备部署门：设备上跑的必须是「进度最新且功能最全」的那一版（2026-12-04，第十一轮 lane G）
+- `device-frame-20261204.md` — D5 收尾：设备只读回归 screenshot / topbar-color 两项红的真因 = 屏 DPMS=Off（空闲熄屏），并修掉唤醒助手自身两个缺陷
+- `device-regression-topbar-orientation-20261203.md` — device-regression 顶栏颜色判据改成方向自适应（假 FAIL 修正）
+- `device-desktop-stack-deviations-20261202.md` — 本机平板桌面栈 vs 发行版包管理 — 逐项对账（2026-12-02，全程只读）
+- `device-thermal-check-20261202.md` — 设备发热排查（2026-12-02 11:0x CST，只读 + 清理一个残留）
+- `device-probe-20261201.md` — 设备只读取证 — GPU speedbin / 音频 aw88461 / 健康速览（2026-12-01）
+- `device-automation-inventory-20261130.md` — 设备自动化调试/控制能力盘点（TB322FC / elden）
+- `device-ctl-20261130.md` — device-ctl — 平板统一控制 CLI（工单 B 落地报告）
+- `device-ctl-integration-20261130.md` — 工单 G：`scripts/device-ctl` 接入清单（只读盘点，2026-11-30）
+- `device-regression-20261130.md` — 统一设备回归入口 `scripts/device-regression.sh`（2026-11-30）
+- `device-window-20261121-night.md` — 设备窗口清单（2026-11-21 夜，待用户放行）
+- `device-status-20261119.md` — 设备可用性核查：U2 `HA2EXB0E` —— 「ABL 内存类硬件故障 / 全原厂态等送修 ⇒ 不再上机」作废（2026-11-19）
+- `device-session-20261116-vk192.md` — vk192 上机 + 持久化（2026-11-16）
+- `device-session-20261113-vk191.md` — 设备会话 — 2026-11-13 夜：vk191 ramdisk 零写盘验证 + s2idle 复测
+- `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
+- `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
+
 ## `mail`（23）
 
 - `mail-calendar-r76-20261211.md` — 邮件时序件 r76 — 逐日频门现跑 / 12-12 ping-06 预演 / 0011·0012 排期（2026-12-11）
@@ -974,31 +1002,6 @@
 - `mail-cleanup-20261102.md` — 邮件本地资产清理（2026-11-02）
 - `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
 - `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
-
-## `device`（22）
-
-- `device-r86-20261212.md` — lane P（r86 上机只读取证，零设备写）— 20261212
-- `device-net-dns-r63-20261208.md` — 设备网络（#3）：github 类域名被劫持到黑洞 IP —— 判据、证据、已落修法
-- `device-piliplus-bg-and-heat-r63-20261208.md` — PiliPlus 后台播放「杀不掉」与「发热」取证（r63，2026-12-08）
-- `device-reboot-hang-r63-20261208.md` — 2026-12-08「重启卡在只剩一个光标的空白屏 / 关不掉机」取证（r63，只读取证）
-- `device-regression-r39-20261207.md` — 上机回归 lane（2026-12-07 第三十九轮 lane b）
-- `device-reboot-verify-20261205.md` — 双 DM 修复后首次重启复验（lane d）— 2026-12-05 06:0x
-- `device-deployed-gate-20261204.md` — 设备部署门：设备上跑的必须是「进度最新且功能最全」的那一版（2026-12-04，第十一轮 lane G）
-- `device-frame-20261204.md` — D5 收尾：设备只读回归 screenshot / topbar-color 两项红的真因 = 屏 DPMS=Off（空闲熄屏），并修掉唤醒助手自身两个缺陷
-- `device-regression-topbar-orientation-20261203.md` — device-regression 顶栏颜色判据改成方向自适应（假 FAIL 修正）
-- `device-desktop-stack-deviations-20261202.md` — 本机平板桌面栈 vs 发行版包管理 — 逐项对账（2026-12-02，全程只读）
-- `device-thermal-check-20261202.md` — 设备发热排查（2026-12-02 11:0x CST，只读 + 清理一个残留）
-- `device-probe-20261201.md` — 设备只读取证 — GPU speedbin / 音频 aw88461 / 健康速览（2026-12-01）
-- `device-automation-inventory-20261130.md` — 设备自动化调试/控制能力盘点（TB322FC / elden）
-- `device-ctl-20261130.md` — device-ctl — 平板统一控制 CLI（工单 B 落地报告）
-- `device-ctl-integration-20261130.md` — 工单 G：`scripts/device-ctl` 接入清单（只读盘点，2026-11-30）
-- `device-regression-20261130.md` — 统一设备回归入口 `scripts/device-regression.sh`（2026-11-30）
-- `device-window-20261121-night.md` — 设备窗口清单（2026-11-21 夜，待用户放行）
-- `device-status-20261119.md` — 设备可用性核查：U2 `HA2EXB0E` —— 「ABL 内存类硬件故障 / 全原厂态等送修 ⇒ 不再上机」作废（2026-11-19）
-- `device-session-20261116-vk192.md` — vk192 上机 + 持久化（2026-11-16）
-- `device-session-20261113-vk191.md` — 设备会话 — 2026-11-13 夜：vk191 ramdisk 零写盘验证 + s2idle 复测
-- `device-window-checklist-20261031.md` — 设备窗口执行单（B 类阻塞合并）— 2026-10-31
-- `device-rescue-and-q28-m1-badboot-20261017.md` — 换机后 P0 抢救 + M1-7.3 线首个 Q28 坏发现场（2026-10-17）
 
 ## `stevia`（22）
 
@@ -1095,11 +1098,12 @@
 - `gunyah-vmm-first-attempt-20261024.md` — Gunyah VMM 第一步（2026-10-24 深夜）：用户态 harness 打通到 `VM_INIT`，RM 返回 **IRQ_INUSE(0x10)**
 - `gunyah-roadmap-20261021.md` — Gunyah 虚拟化线（拓展项）资产盘点 + 事实核查 + 分阶段规划
 
-## `review`（17）
+## `review`（18）
 
 - `review-r121-20261217.md` — 独立复核 — r121（3 lane，reviewer 只读；2026-12-17）
 - `review-r122-r123-20261217.md` — 独立复核 — r122 lane D/E/F + r123 lane G（2026-12-17，reviewer，只读）
 - `review-r125-20261217.md` — r125 独立复核（reviewer，只读）— lane I（P40 热点实测）与 lane J（UNIT-PACKAGING）
+- `review-r126-20261217.md` — r126 独立复核 — reviewer（只读，2026-12-17）
 - `review-r116-20261216.md` — 第 116 轮独立复核（reviewer，2026-12-16，只读）
 - `review-r117-20261216.md` — 独立复核 — 第一百一十七轮（r117，2026-12-16）：分栏键盘 D5/D6 上机 + T136 旋转动画件设备窗
 - `review-r119-20261216.md` — r119 独立复核（reviewer，只读）— lane A · T136-BOTTOM-BLACK-FIX
@@ -1284,8 +1288,9 @@
 - `camss-v3-vs-upstream-v6-20261029.md` — camss v3 候选 × 上游高通 v6 逐枚对照 — 2026-10-29
 - `camss-upstream-response-20261028.md` — camss（M4）上游回信与元数据整改 — 2026-10-28
 
-## `comm`（11）
+## `comm`（12）
 
+- `comm-monitor-r126-20261217.md` — D10 通信监控 r126（lane C，2026-12-17，主机只读 / 零外发）
 - `comm-lane-r67-20261209.md` — comm-lane r67（2026-12-09）— lane b 通信与外发：**B19 未发（频率门 rc=1，按停手条件停）** + 收信分诊 + bot-review
 - `comm-lane-r69-20261209.md` — comm-lane r69（2026-12-09，lane f）— B14 12-10 实发前的复核句 / 通信面候选行 / 零实发
 - `comm-lane-r49-20261208.md` — 通信 lane r49（第四十九轮 lane D / D10 常设第十轮）— 2026-12-08 现查；**本轮零外发**
@@ -1501,6 +1506,17 @@
 - `wl2868c-20261028.md` — wl2868c binding（M4-1）重生成与 v2 投递 — 2026-10-28
 - `wl2868c-driver-20261028.md` — wl2868c 驱动本体：基线与上游可接受性 — 2026-10-28
 
+## `ath12k`（8）
+
+- `ath12k-assoc-retune-20261217.md` — r126 lane A — B20 驱动内修复候选：ath12k 在 STA authorized 后做一次短离频→返回工作信道（PASS）
+- `ath12k-p40-hotspot-test-r125-20261217.md` — r125 lane I — P40 5 GHz 热点端到端长窗口验证（wifi-assoc-scan-rescue）— PASS
+- `ath12k-wifi-rescue-r123-20261217.md` — r123 lane G — wifi-assoc-scan-rescue systemd 常驻部署 + P40 现态只读复测（2026-12-17）
+- `ath12k-vht-p40-20261216.md` — P40 Pro 5 GHz 热点连不上：phymode 假设证伪 + 全频段 scan 兜底复现（2026-12-16 20:00–21:13 CST）
+- `ath12k-rescan-r68-20261209.md` — ath12k-rescan 饥饿修复：drop-in 最小改 + 对照/修法两轮上机（第六十八轮 lane b，2026-12-09）
+- `ath12k-vht-ab-r66-20261209.md` — ath12k VHT-only 降级：A/B 上机（第六十六轮，2026-12-09 10:00–10:15）
+- `ath12k-vht-ab-r67-20261209.md` — ath12k VHT-only 降级：判据修复 + 重编 + 零写盘上机（第六十七轮，2026-12-09 10:34–10:55）
+- `ath12k-vht-only-r65-20261208.md` — ath12k VHT-only BSS 降级 — 第六十五轮 lane f
+
 ## `m4`（8）
 
 - `m4-camss-v2-20261031.md` — M4 camss v2（v2 0/2）— 撕 2/3、按 Loic 形状重构 3/3（存量修复，不含 SM8750 enable）
@@ -1533,16 +1549,6 @@
 - `t83-fwgen-acf-20261201.md` — T83-A #16：speaker ACF（awinic/y700-gen4-speakers.bin）解析 + 只留 REG 段自造件判定
 - `t83-fwgen-haptic-bdf-20261201.md` — T83 · A/G 类「真自造」两件：haptic 波形 + ath12k BDF 容器（2026-12-01，host 侧）
 - `t83-haptic-device-window-20261201.md` — T83 haptic 件的真实设备窗（2026-12-01）
-
-## `ath12k`（7）
-
-- `ath12k-p40-hotspot-test-r125-20261217.md` — r125 lane I — P40 5 GHz 热点端到端长窗口验证（wifi-assoc-scan-rescue）— PASS
-- `ath12k-wifi-rescue-r123-20261217.md` — r123 lane G — wifi-assoc-scan-rescue systemd 常驻部署 + P40 现态只读复测（2026-12-17）
-- `ath12k-vht-p40-20261216.md` — P40 Pro 5 GHz 热点连不上：phymode 假设证伪 + 全频段 scan 兜底复现（2026-12-16 20:00–21:13 CST）
-- `ath12k-rescan-r68-20261209.md` — ath12k-rescan 饥饿修复：drop-in 最小改 + 对照/修法两轮上机（第六十八轮 lane b，2026-12-09）
-- `ath12k-vht-ab-r66-20261209.md` — ath12k VHT-only 降级：A/B 上机（第六十六轮，2026-12-09 10:00–10:15）
-- `ath12k-vht-ab-r67-20261209.md` — ath12k VHT-only 降级：判据修复 + 重编 + 零写盘上机（第六十七轮，2026-12-09 10:34–10:55）
-- `ath12k-vht-only-r65-20261208.md` — ath12k VHT-only BSS 降级 — 第六十五轮 lane f
 
 ## `reboot`（7）
 

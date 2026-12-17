@@ -1,0 +1,124 @@
+diff --git a/drivers/net/wireless/ath/ath12k/core.h b/drivers/net/wireless/ath/ath12k/core.h
+index 4d859b41d..bfe37fb3e 100644
+--- a/drivers/net/wireless/ath/ath12k/core.h
++++ b/drivers/net/wireless/ath/ath12k/core.h
+@@ -346,6 +346,7 @@ struct ath12k_link_vif {
+ 	u16 num_stations;
+ 	bool is_csa_in_progress;
+ 	struct wiphy_work bcn_tx_work;
++	struct wiphy_work assoc_retune_wk;
+ 
+ 	bool set_wds_vdev_param;
+ 	bool nawds_enabled;
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index 7872e7cb3..284e350af 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -265,6 +265,8 @@ static int ath12k_start_vdev_delay(struct ath12k *ar,
+ static void ath12k_mac_stop(struct ath12k *ar);
+ static int ath12k_mac_vdev_create(struct ath12k *ar, struct ath12k_link_vif *arvif);
+ static int ath12k_mac_vdev_delete(struct ath12k *ar, struct ath12k_link_vif *arvif);
++static void ath12k_mac_assoc_retune_work(struct wiphy *wiphy,
++					 struct wiphy_work *work);
+ 
+ static const char *ath12k_mac_phymode_str(enum wmi_phy_mode mode)
+ {
+@@ -4240,6 +4242,7 @@ static void ath12k_mac_init_arvif(struct ath12k_vif *ahvif,
+ 	INIT_DELAYED_WORK(&arvif->connection_loss_work,
+ 			  ath12k_mac_vif_sta_connection_loss_work);
+ 	wiphy_work_init(&arvif->bcn_tx_work, ath12k_mac_bcn_tx_work);
++	wiphy_work_init(&arvif->assoc_retune_wk, ath12k_mac_assoc_retune_work);
+ 
+ 	arvif->num_stations = 0;
+ 
+@@ -4280,6 +4283,7 @@ static void ath12k_mac_remove_link_interface(struct ieee80211_hw *hw,
+ 
+ 	cancel_delayed_work_sync(&arvif->connection_loss_work);
+ 	wiphy_work_cancel(ath12k_ar_to_hw(ar)->wiphy, &arvif->bcn_tx_work);
++	wiphy_work_cancel(ath12k_ar_to_hw(ar)->wiphy, &arvif->assoc_retune_wk);
+ 
+ 	ath12k_dbg(ar->ab, ATH12K_DBG_MAC, "mac remove link interface (vdev %d link id %d)",
+ 		   arvif->vdev_id, arvif->link_id);
+@@ -7417,6 +7421,10 @@ static int ath12k_mac_handle_link_sta_state(struct ieee80211_hw *hw,
+ 						    link_conf->power_type);
+ 		}
+ 
++		if (vif->type == NL80211_IFTYPE_STATION &&
++		    !ieee80211_vif_is_mld(vif))
++			wiphy_work_queue(hw->wiphy, &arvif->assoc_retune_wk);
++
+ 	/* IEEE80211_STA_AUTHORIZED -> IEEE80211_STA_ASSOC: station may be in removal,
+ 	 * deauthorize it.
+ 	 */
+@@ -14109,6 +14117,71 @@ int ath12k_mac_op_remain_on_channel(struct ieee80211_hw *hw,
+ }
+ EXPORT_SYMBOL(ath12k_mac_op_remain_on_channel);
+ 
++/*
++ * Firmware leaves beacon reception on an associated station vdev stalled until
++ * the radio has been tuned to another channel and back. Once the station is
++ * authorized, make one short off-channel excursion through the regular
++ * remain-on-channel path: it dwells on another channel of the band the vdev is
++ * operating in and returns to the operating channel afterwards. This runs once
++ * per association and only for a non-ML station.
++ */
++#define ATH12K_ASSOC_RETUNE_DURATION_MS	200
++
++static void ath12k_mac_assoc_retune_work(struct wiphy *wiphy,
++					 struct wiphy_work *work)
++{
++	struct ath12k_link_vif *arvif = container_of(work, struct ath12k_link_vif,
++						     assoc_retune_wk);
++	struct ieee80211_vif *vif = ath12k_ahvif_to_vif(arvif->ahvif);
++	struct ieee80211_chanctx_conf *ctx;
++	struct ieee80211_bss_conf *link_conf;
++	struct ieee80211_supported_band *sband;
++	struct ieee80211_channel *cur_chan, *retune_chan = NULL;
++	struct ath12k *ar = arvif->ar;
++	int i, ret;
++
++	lockdep_assert_wiphy(wiphy);
++
++	if (!ar || arvif->ahvif->vdev_type != WMI_VDEV_TYPE_STA || !arvif->is_up ||
++	    ieee80211_vif_is_mld(vif))
++		return;
++
++	link_conf = ath12k_mac_get_link_bss_conf(arvif);
++	if (!link_conf)
++		return;
++
++	ctx = wiphy_dereference(wiphy, link_conf->chanctx_conf);
++	if (!ctx || !ctx->def.chan)
++		return;
++
++	cur_chan = ctx->def.chan;
++	sband = wiphy->bands[cur_chan->band];
++	if (!sband)
++		return;
++
++	for (i = 0; i < sband->n_channels; i++) {
++		struct ieee80211_channel *chan = &sband->channels[i];
++
++		if (chan->center_freq == cur_chan->center_freq ||
++		    (chan->flags & (IEEE80211_CHAN_DISABLED | IEEE80211_CHAN_RADAR)))
++			continue;
++
++		retune_chan = chan;
++		break;
++	}
++	if (!retune_chan)
++		return;
++
++	ath12k_dbg(ar->ab, ATH12K_DBG_MAC, "assoc retune: off-channel %u MHz for %u ms\n",
++		   retune_chan->center_freq, ATH12K_ASSOC_RETUNE_DURATION_MS);
++
++	ret = ath12k_mac_op_remain_on_channel(ath12k_ar_to_hw(ar), vif, retune_chan,
++					      ATH12K_ASSOC_RETUNE_DURATION_MS,
++					      IEEE80211_ROC_TYPE_NORMAL);
++	if (ret)
++		ath12k_dbg(ar->ab, ATH12K_DBG_MAC, "assoc retune failed: %d\n", ret);
++}
++
+ void ath12k_mac_op_set_rekey_data(struct ieee80211_hw *hw,
+ 				  struct ieee80211_vif *vif,
+ 				  struct cfg80211_gtk_rekey_data *data)

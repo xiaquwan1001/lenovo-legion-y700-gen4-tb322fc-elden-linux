@@ -15,7 +15,13 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-17 15:4x CST（**r125 P40 5 GHz 热点端到端长窗口 PASS + unit packaging**；上一条 = 2026-12-17 13:3x CST r122–123））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-17 19:0x CST（**r126 ath12k 驱动内修复候选 PASS + device tidy/T127 + ATL 桌面真音频**；上一条 = 2026-12-17 15:4x CST r125））
+> **★ 2026-12-17 19:0x CST（r126 四 lane：ath12k 驱动候选 / 设备收尾+T127 / 通信监控 / ATL 桌面真音频）**：
+> ① **ath12k 驱动内修复候选 PASS**（B20）：`ASSOC→AUTHORIZED` 后 `wiphy_work` 调 `remain_on_channel` 做 200 ms 异信道离频（5745→5180，不硬编码）；checkpatch 0E/0W/0C、build rc=0、QEMU 4/4；上机 A/B 阴性 FAIL_AS_EXPECTED、阳性无 rescue 即 `nmcli_rc=0` + beacon rx 增长 + DHCP + 151/152 s 长窗口 drops=0；零写盘回 vk212（boot_b 未改）= `reports/ath12k-assoc-retune-20261217.md`。
+> ② **设备收尾 + T127 尾项 PASS**：render 版 `wifi-assoc-scan-rescue.service` 上机（在线 verify FAIL 49→48，仅消该 drift）；`cursor-capture` 加 `XBGR8888` 解码后真机正/负对照 920 px vs grim 0（`PITFALLS #945`）；OSK0.Visible A/B 补齐（两臂点击均 true，`ignore-hw-keyboards=true` 豁免）= `reports/device-tidy-r126-20261217.md`。
+> ③ **ATL 桌面+真音频 PASS（主机侧）**：真库接回默认前缀（脚本零改动）；桌面 `.desktop` Exec 实跑 `stage=5-window ran_ok / opensles=off`；真音频 RMS 4875.9（真库）vs 4632.4（shim）；shim 不转正/暂不退役 = dormant fallback = `reports/atl-desktop-r126-20261217.md`。
+> ④ **通信监控（零外发）**：48h 收信 863 在窗/30 唯一 MID，需新草稿=0；bot-review rc=3（未处理 4）；B27 lore 回读 rc=0；12-18 M8(H58) 与 peer boot-draft 撞 4 键只能一个 = `reports/comm-monitor-r126-20261217.md`。
+> ⑤ 独立复核 = `reports/review-r126-20261217.md`（OK with notes，无 P0/P1）。
 > **★ 2026-12-17 15:4x CST（r125：P40 5 GHz 热点端到端验证 + `wifi-assoc-scan-rescue` 纳入 packaging）**：
 > ① **P40 5 GHz 热点实测 PASS**：P40 关 WLAN→开 5 GHz 热点（SSID `HUAWEI P40 Pro`）→平板扫到 5745/ch149/VHT80 无 HE；停 `wifi-scan-refresh` 后 `nmcli con up` 命中 rescue `authorized → 已做纯离频 5180MHz/200ms`；**重连 3/3 PASS**；**长窗口 332 s / 33 采样**：drops=0、beacon rx 108→3281、reason2=0、ping 网关/外网 33/33；`ustcnet` 白名单跳过回归 PASS；收尾平板回 ustcnet（5805 / `114.214.185.238/20`）、P40 还原测试前态、lock free = `reports/ath12k-p40-hotspot-test-r125-20261217.md`。
 > ② **unit 纳入 packaging**：`services.tsv`/`MANIFEST.tsv`/`files/` 新增 `wifi-assoc-scan-rescue`；`render.py --check` rc=0、`verify.sh --offline` FAIL=0 WARN=0；render 产物与设备侧手落 unit 差 3 行（预期 online drift，下一轮可部署 render 版对齐）= `reports/unit-packaging-r125-20261217.md`。
