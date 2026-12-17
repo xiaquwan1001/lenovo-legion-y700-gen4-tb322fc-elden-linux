@@ -1,0 +1,40 @@
+[ 4460.450720] [ T107576] apexd: Failed to open device-mapper: No such file or directory
+[ 4460.450795] [ T107576] apexd: DM_LIST_DEVICES failed: Bad file descriptor
+[ 4460.450800] [ T107576] apexd: Failed to fetch dm devices
+[ 4460.450842] [ T107576] libbinder.AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+[ 4460.450939] [ T107421] servicemanager: Caller(pid=157,uid=0,sid=u:r:droidloom_unconfined:s0) Unregistering apexservice
+[ 4460.450954] [ T107421] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb400ff562ca07980) with descriptor: '(not cached)'
+[ 4460.450981] [ T107576] libbinder.AidlLazyServiceRegistrar: Unregistered all clients and exiting
+[ 4461.869227] [ T107040] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_273/cgroup.kill: No such file or directory
+[ 4462.571374] [   T1282] elden-hb up=4462 load=1.71 proc=566 freq=2745;
+[ 4472.574251] [   T1282] elden-hb up=4472 load=1.68 proc=567 freq=1555;
+[ 4482.579325] [   T1282] elden-hb up=4482 load=1.57 proc=560 freq=556;
+[ 4489.620874] [ T108439] Droidloom SurfaceFlinger bridge disconnected: 
+[ 4489.620878] [ T108439] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 4489.630999] [ T107421] servicemanager: Caller(pid=268,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[ 4489.631164] [ T107421] servicemanager: Caller(pid=268,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[ 4489.631278] [ T107421] servicemanager: Caller(pid=268,uid=1000,sid=u:r:droidloom_unconfined:s0) Found mapper/minigbm in device VINTF manifest.
+[ 4492.581021] [   T1282] elden-hb up=4492 load=1.49 proc=566 freq=3532;
+[ 4496.689412] [ T113087] Droidloom SurfaceFlinger bridge disconnected: 
+[ 4496.689417] [ T113087] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 4500.226794] [ T113358] Droidloom SurfaceFlinger bridge disconnected: 
+[ 4500.226799] [ T113358] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 4500.382777] [ T107421] servicemanager: Notifying artd they don't (previously: do) have clients when we now have no record of a client
+[ 4500.382991] [ T107421] servicemanager: Caller(pid=888,uid=1082,sid=u:r:droidloom_unconfined:s0) Unregistering artd
+[ 4500.383006] [ T107421] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb400ff562ca1f030) with descriptor: '(not cached)'
+[ 4502.582426] [   T1282] elden-hb up=4502 load=1.57 proc=567 freq=3532;
+[ 4503.778827] [ T113523] Droidloom SurfaceFlinger bridge disconnected: 
+[ 4503.778831] [ T113523] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 4510.852042] [ T108112] healthd: battery l=82 v=4148 t=35.3 h=2 st=2 c=-700000 fc=6916000 cc=244 chg=u
+[ 4512.583967] [   T1282] elden-hb up=4512 load=1.48 proc=563 freq=3532;
+[ 4514.364121] [ T113641] Droidloom SurfaceFlinger bridge disconnected: 
+[ 4514.364126] [ T113641] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 4521.432818] [ T114030] Droidloom SurfaceFlinger bridge disconnected: 
+[ 4521.432823] [ T114030] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 4522.585363] [   T1282] elden-hb up=4522 load=1.41 proc=563 freq=3532;

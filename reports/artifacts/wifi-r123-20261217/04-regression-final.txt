@@ -1,0 +1,26 @@
+# 2026-12-17 r123 lane G — 白名单回归 + 收尾设备态
+
+## ④ 重连/长窗口（P40 路径）
+BLOCKED（见 02-p40-readonly.txt：P40 热点未开 → 无 5 GHz 热点可用；未执行 nmcli con up "HUAWEI P40 Pro"、
+未停 wifi-scan-refresh、未做重连 3 次/≥5 min 长窗口）。
+
+## ⑤ 白名单回归
+### ustcnet（不在白名单 → 必须不触发）
+unit 常驻日志（当前连接 ustcnet）：
+  [scan-rescue] ssid='ustcnet' 不在白名单 — 本关联跳过
+`wifi-assoc-scan-rescue.sh --once`：输出 `[scan-rescue] ssid='ustcnet' 不在白名单 — skip`，rc=2
+`wifi-assoc-scan-rescue.sh --check`：`iface=wlan0 bssid=30:5f:77:13:2d:e0 ssid=ustcnet allowed=no`
+连接态：Connected to 30:5f:77:13:2d:e0 / SSID ustcnet / freq 5805.0 / inet 114.214.185.238/20 /
+       nmcli `ustcnet:wlan0:activated` ⇒ 连接正常、无扫描动作触发。
+
+### vivo（热点/设备不在场）
+adb devices -l 只有 P40；平板 fresh scan 无 vivo SSID ⇒ **SKIP**（未做 --once skip 读数）。
+
+## ⑥ 收尾设备态（scripts/device-lock.sh -w 1800 内复核）
+rescue_active=active（NRestarts=0，MainPID 75583）
+rescue_enabled=enabled
+scan_refresh=active（全程未 stop）
+wlan0 = Connected to 30:5f:77:13:2d:e0 / SSID ustcnet（ip 114.214.185.238/20，见上）
+systemctl --failed 计数 = 0
+/tmp/scan.txt、/tmp/nmcli-up-*.log 计数 = 0（本轮未产生临时件）
+device-lock --status = free (/tmp/elden-device-root_192_168_7_1.lock)

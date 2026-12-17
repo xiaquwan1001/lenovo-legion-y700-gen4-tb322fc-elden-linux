@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1628
+- 报告总数：1635
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -17,7 +17,7 @@
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
 | `limbus` | 32 | `limbus-rootcap-host-r121-20261217.md` |
-| `phosh` | 28 | `phosh-elden8-r77-20261211.md` |
+| `phosh` | 29 | `phosh-gtk4-migration-route-20261217.md` |
 | `mobian` | 26 | `mobian-7.3-quilt-pack-r73-20261210.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `android` | 23 | `android-aslot-root-r121-20261217.md` |
@@ -29,8 +29,8 @@
 | `doc` | 20 | `doc-slim-r104-20261215.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `bot` | 16 | `bot-review-triage-r85-20261212.md` |
+| `review` | 16 | `review-r121-20261217.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
-| `review` | 15 | `review-r121-20261217.md` |
 | `round` | 15 | `round-91-summary-20261213.md` |
 | `aw88461` | 14 | `aw88461-h45-exec-r84-20261212.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
@@ -45,6 +45,7 @@
 | `camera` | 10 | `camera-frame-r76-20261211.md` |
 | `dwc3` | 10 | `dwc3-v18-hwtest-incident-20261216.md` |
 | `m6` | 10 | `m6-merged-check-20261212.md` |
+| `t136` | 10 | `t136-anim-strategy-r122-20261217.md` |
 | `t84` | 10 | `t84-guido-r59-fork-corrupt-20261208.md` |
 | `userland` | 10 | `userland-divert-r80-20261211.md` |
 | `wcn7861` | 10 | `wcn7861-krzysztof-thread-r70-20261209.md` |
@@ -61,10 +62,9 @@
 | `reboot` | 7 | `reboot-investigation-20261215-b.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
 | `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
+| `ath12k` | 6 | `ath12k-wifi-rescue-r123-20261217.md` |
 | `aw86927` | 6 | `aw86927-v5-bot-triage-r72-20261210.md` |
 | `m8` | 6 | `m8-krzysztof-r114-20261216.md` |
-| `t136` | 6 | `t136-gtk3-gtk4-buffer-latency-20261217.md` |
-| `ath12k` | 5 | `ath12k-vht-p40-20261216.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
 | `desktop` | 5 | `desktop-baseline-b6-local-bins-20261203.md` |
 | `driver` | 5 | `driver-dt-upstream-conformance-20261201.md` |
@@ -806,8 +806,9 @@
 - `limbus-syscall-20261129.md` — Limbus AppSealing 判据「系统调用层」取证（内核 kprobe 观测，2026-11-29，设备 lane H）
 - `limbus-appsealing-20261126.md` — Limbus Company × AppSealing（INKA v2.35.1.0）—— 「安卓上跑 Limbus」值不值得投（2026-11-26，lane D3）
 
-## `phosh`（28）
+## `phosh`（29）
 
+- `phosh-gtk4-migration-route-20261217.md` — phosh GTK3→GTK4 迁移：依赖路线、卡点与可贡献项评估（2026-12-17）
 - `phosh-elden8-r77-20261211.md` — phosh elden8（两枚补丁）+ 上机（2026-12-11 第七十七轮）
 - `phosh-extkbd-semantics-r80-20261211.md` — 外接键盘 ⇒ 输入法：语义层事实、上游现态、三条设计（r80 lane B，2026-12-11）
 - `phosh-alt-tab-r72-20261210.md` — phosh T115 二阶：Alt+Tab 展开概览不再聚焦搜索框（第七十二轮 lane K，2026-12-10）
@@ -1111,6 +1112,25 @@
 - `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
 - `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
+## `review`（16）
+
+- `review-r121-20261217.md` — 独立复核 — r121（3 lane，reviewer 只读；2026-12-17）
+- `review-r122-r123-20261217.md` — 独立复核 — r122 lane D/E/F + r123 lane G（2026-12-17，reviewer，只读）
+- `review-r116-20261216.md` — 第 116 轮独立复核（reviewer，2026-12-16，只读）
+- `review-r117-20261216.md` — 独立复核 — 第一百一十七轮（r117，2026-12-16）：分栏键盘 D5/D6 上机 + T136 旋转动画件设备窗
+- `review-r119-20261216.md` — r119 独立复核（reviewer，只读）— lane A · T136-BOTTOM-BLACK-FIX
+- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
+- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
+- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
+- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
+- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
+- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
+- `review-r111-android-20261215.md` — Review — r111 lane A · ANDROID-GPT-AUDIT（独立复核，2026-12-15）
+- `review-r111-mail-20261215.md` — 独立复核 — r111 lane MAIL-GJORGJI（来信 USTC seq 14094）
+- `review-r111-stevia-20261215.md` — 独立复核 — r111 lane B · STEVIA-MR350-REPLY（2026-12-15 19:0x +08:00）
+- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
+- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
+
 ## `m1`（15）
 
 - `m1-u6-pas-dtbfw-leak-20261027.md` — U6 终审：`qcom_q6v5_pas` 的 DTB 固件在成功路径泄漏（D6 丢弃依据被推翻）
@@ -1128,24 +1148,6 @@
 - `m1-rebase-7.3rc7-execution-20261013.md` — M1 重基到 7.3-rc7：解冲突与系列完成执行报告（2026-10-13）
 - `m1-rebase-7.3rc7-feasibility-20261013.md` — M1 资产树基线重基可行性评估（7.2.0 血统 → 7.3-rc7）
 - `m1-clean-tree-20261011.md` — M1 干净上游资产树：组装 + 构建验证（2026-10-11）
-
-## `review`（15）
-
-- `review-r121-20261217.md` — 独立复核 — r121（3 lane，reviewer 只读；2026-12-17）
-- `review-r116-20261216.md` — 第 116 轮独立复核（reviewer，2026-12-16，只读）
-- `review-r117-20261216.md` — 独立复核 — 第一百一十七轮（r117，2026-12-16）：分栏键盘 D5/D6 上机 + T136 旋转动画件设备窗
-- `review-r119-20261216.md` — r119 独立复核（reviewer，只读）— lane A · T136-BOTTOM-BLACK-FIX
-- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
-- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
-- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
-- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
-- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
-- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
-- `review-r111-android-20261215.md` — Review — r111 lane A · ANDROID-GPT-AUDIT（独立复核，2026-12-15）
-- `review-r111-mail-20261215.md` — 独立复核 — r111 lane MAIL-GJORGJI（来信 USTC seq 14094）
-- `review-r111-stevia-20261215.md` — 独立复核 — r111 lane B · STEVIA-MR350-REPLY（2026-12-15 19:0x +08:00）
-- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
-- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
 
 ## `round`（15）
 
@@ -1360,6 +1362,19 @@
 - `m6-debian-candidate-boot-nousb-20261026.md` — M6 首次上机：Debian 目标根候选镜像 `fastboot boot` 后设备**全程无 USB**（未收口）
 - `m6-switch-root-breakpoint-resolved-20261026.md` — M6 / T19 断点已解：不是 switch_root 内部，是 Debian 根缺 `switch_root` symlink
 
+## `t136`（10）
+
+- `t136-anim-strategy-r122-20261217.md` — T136 · phoc 输出过渡动画策略调整（r122 lane E · ANIM-STRATEGY，2026-12-17）
+- `t136-gtk3-gtk4-buffer-latency-20261217.md` — T136 · phosh!1986 精读、GTK3 错尺寸 buffer 机制与上游 GTK4 现况（2026-12-17）
+- `t136-issue438-guidog-reply-20261217.md` — T136 · phoc#438 Guido 回复解读与下一步（2026-12-17）
+- `t136-latency-ab-r122-20261217.md` — T136 · 旋转过渡动画档 vs freeze-only 档设备侧延迟 A/B（r122 lane F，2026-12-17）
+- `t136-mr838-ci-fix-r124-20261217.md` — T136 · MR !838 CI 阻塞修复（r124 lane H，2026-12-17）
+- `t136-mr838-watch-r122-20261217.md` — T136 · MR !838 / issue #438 / phoc main 只读现查（r122 lane D，2026-12-17）
+- `t136-rot-anim-bottom-black-r119-20261216.md` — T136 · 旋转过渡「底部三分之一全黑」定因 + 修复（r119 lane A，2026-12-16）
+- `t136-rot-anim-device-r117-20261216.md` — T136 · 旋转过渡动画件（render_pass 快照）构建 + 设备窗验收（r117 lane B，2026-12-16）
+- `t136-rot-anim-r116-20261216.md` — T136 · 旋转过渡动画 WIP GPU lockup 根因 + 纯 wlroots render_pass 快照草案（r116，2026-12-16）
+- `t136-upstream-draft-20261216.md` — T136 上游化草案（phoc 旋转过渡动画）— 查重、意图 issue、MR patch 规划
+
 ## `t84`（10）
 
 - `t84-guido-r59-fork-corrupt-20261208.md` — t84 / phosh !2018：guido 二次评审的处置起点 + fork 仓损坏恢复（r59 lane 中断）
@@ -1546,6 +1561,15 @@
 - `wayland-sponsor-choice-20261203.md` — wayland-protocols sponsor 选谁：成员项目候选对比与建议（2026-12-03）
 - `wayland-protocols-issue-20261129.md` — wayland-protocols 讨论 issue 投递报备（2026-11-29）
 
+## `ath12k`（6）
+
+- `ath12k-wifi-rescue-r123-20261217.md` — r123 lane G — wifi-assoc-scan-rescue systemd 常驻部署 + P40 现态只读复测（2026-12-17）
+- `ath12k-vht-p40-20261216.md` — P40 Pro 5 GHz 热点连不上：phymode 假设证伪 + 全频段 scan 兜底复现（2026-12-16 20:00–21:13 CST）
+- `ath12k-rescan-r68-20261209.md` — ath12k-rescan 饥饿修复：drop-in 最小改 + 对照/修法两轮上机（第六十八轮 lane b，2026-12-09）
+- `ath12k-vht-ab-r66-20261209.md` — ath12k VHT-only 降级：A/B 上机（第六十六轮，2026-12-09 10:00–10:15）
+- `ath12k-vht-ab-r67-20261209.md` — ath12k VHT-only 降级：判据修复 + 重编 + 零写盘上机（第六十七轮，2026-12-09 10:34–10:55）
+- `ath12k-vht-only-r65-20261208.md` — ath12k VHT-only BSS 降级 — 第六十五轮 lane f
+
 ## `aw86927`（6）
 
 - `aw86927-v5-bot-triage-r72-20261210.md` — aw86927 v5 — sashiko-bot 8 条未处理结论判读（r72，只读零外发）
@@ -1563,23 +1587,6 @@
 - `m8-reply-r79-20261211.md` — m8-mdss v6 → Konrad Dybcio：两条评审合并回信（r79，2026-12-11）
 - `m8-rsc-ownership-20261031.md` — M8 RSC 归属静态取证：RSC/RSCC 是否属于 MDSS 可复位域（2026-10-31）
 - `m8-dispcc-v2-20261029.md` — M8 dispcc v2：复位落点迁到显示侧（msm_mdss_reset）— 2026-10-29
-
-## `t136`（6）
-
-- `t136-gtk3-gtk4-buffer-latency-20261217.md` — T136 · phosh!1986 精读、GTK3 错尺寸 buffer 机制与上游 GTK4 现况（2026-12-17）
-- `t136-issue438-guidog-reply-20261217.md` — T136 · phoc#438 Guido 回复解读与下一步（2026-12-17）
-- `t136-rot-anim-bottom-black-r119-20261216.md` — T136 · 旋转过渡「底部三分之一全黑」定因 + 修复（r119 lane A，2026-12-16）
-- `t136-rot-anim-device-r117-20261216.md` — T136 · 旋转过渡动画件（render_pass 快照）构建 + 设备窗验收（r117 lane B，2026-12-16）
-- `t136-rot-anim-r116-20261216.md` — T136 · 旋转过渡动画 WIP GPU lockup 根因 + 纯 wlroots render_pass 快照草案（r116，2026-12-16）
-- `t136-upstream-draft-20261216.md` — T136 上游化草案（phoc 旋转过渡动画）— 查重、意图 issue、MR patch 规划
-
-## `ath12k`（5）
-
-- `ath12k-vht-p40-20261216.md` — P40 Pro 5 GHz 热点连不上：phymode 假设证伪 + 全频段 scan 兜底复现（2026-12-16 20:00–21:13 CST）
-- `ath12k-rescan-r68-20261209.md` — ath12k-rescan 饥饿修复：drop-in 最小改 + 对照/修法两轮上机（第六十八轮 lane b，2026-12-09）
-- `ath12k-vht-ab-r66-20261209.md` — ath12k VHT-only 降级：A/B 上机（第六十六轮，2026-12-09 10:00–10:15）
-- `ath12k-vht-ab-r67-20261209.md` — ath12k VHT-only 降级：判据修复 + 重编 + 零写盘上机（第六十七轮，2026-12-09 10:34–10:55）
-- `ath12k-vht-only-r65-20261208.md` — ath12k VHT-only BSS 降级 — 第六十五轮 lane f
 
 ## `build`（5）
 

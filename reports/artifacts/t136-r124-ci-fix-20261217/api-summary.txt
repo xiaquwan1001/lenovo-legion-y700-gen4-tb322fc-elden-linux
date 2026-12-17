@@ -1,0 +1,36 @@
+# r124 lane H — MR !838 / fork branch API state (fetched 2026-12-17T13:1x CST)
+project: World/Phosh/phoc (MR 838) | fork project 41085 (xuqianhui1001/phoc)
+MR: !838 "Draft: layout-transaction: Track transactions per output"
+  state=opened draft=true has_conflicts=false detailed_merge_status=draft_status
+  updated_at=2026-12-17T05:02:15.567Z
+  sha=9311df362f2aa61298d25b24a4d52d7f5fb8f109   <-- DRIFTED from f356af96f488fd6a4777607da7a5f36d3c4cce7d
+  user_notes_count=0  discussions=2 (both system notes)
+  head_pipeline: id=1167227 status=success sha=9311df362f2a source=merge_request_event
+                 created=2026-12-17T05:02:15.844Z finished=2026-12-17T05:04:08.487Z
+fork branch layout-transaction-per-output:
+  head=9311df362f2aa61298d25b24a4d52d7f5fb8f109 (title "layout-transaction: Do not wait for configures that never get acked")
+  can_push=true
+MR commits (2):
+  0434b668c695  layout-transaction: Track layout transactions per output          (Qianhui Xu, 2026-12-17T12:56:17+08:00)
+  9311df362f2a  layout-transaction: Do not wait for configures that never get acked (Qianhui Xu, 2026-12-17T13:01:50+08:00)
+MR pipelines:
+  1167227 9311df362f2a success merge_request_event 2026-12-17T05:02:15Z
+  1167226 9625176104c3 failed  merge_request_event 2026-12-17T04:58:09Z
+  1167198 f356af96f488 failed  merge_request_event 2026-12-17T04:20:45Z
+  1167197 f356af96f488 failed  push                2026-12-17T04:20:33Z
+pipeline 1167227 jobs: 16 total = 13 success + 2 failed(allow_failure=true: both alpine) + 1 manual
+  build-gtkdoc                        success allow_failure=false (21.33s)
+  check-format                        success allow_failure=true
+  check-commit-log/check-dist/check-g-style/check-license/check-po  success
+  asan-test-native-debian-forky       success allow_failure=true
+  scan-build-native-debian-forky      success allow_failure=false
+  unit-test-with-xwayland-debian-forky success allow_failure=false
+  build-with-xwayland-debian-forky    success allow_failure=false
+  build-with-xwayland-debian-forky-clang success allow_failure=false
+  package-deb-debian-forky:arm64      success allow_failure=false
+  package-deb-debian-forky:sanitizers:arm64 manual allow_failure=true
+  build-with-xwayland-alpinelinux-edge   failed allow_failure=true
+  build-without-xwayland-alpinelinux-edge failed allow_failure=true
+pipeline 1167226 (intermediate, sha 9625176104c3) failed: blocking check-g-style (plus 2 alpine + asan allow_failure) -> superseded by 9311df3
+upstream main: 51808950fc4fb2cf3fc4c22d1d608b5ee9038fe9 (unchanged, 2026-11-27)
+issue #438 notes: last human note still 2968796 (2026-12-17T02:40:32Z); system 2968809 (MR mention). No new comments.

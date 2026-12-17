@@ -1,0 +1,30 @@
+# 2026-12-17 r123 lane G — wifi-assoc-scan-rescue systemd unit 部署
+# 宿主 staging：out/wifi-p40-r123-20261217/wifi-assoc-scan-rescue.{service,confd}
+
+## 部署前机态
+/etc/systemd/system/wifi-assoc-scan-rescue.service = 不存在（is-enabled=not-found）
+/etc/conf.d/wifi-assoc-scan-rescue = 不存在
+/usr/local/sbin/wifi-assoc-scan-rescue.sh = 不存在（无旧件可备份）
+
+## 部署（scripts/device-ctl put，各自持锁 + sha256 双向校验）
+put: /usr/local/sbin/wifi-assoc-scan-rescue.sh sha=50724b4cd2c76e78a1f0f753d1e6991a804e9cad4bf6faa469b8b503b5a8b840 size=4789  (--mode 755)
+put: /etc/systemd/system/wifi-assoc-scan-rescue.service sha=a33c7c62a56d59742296fa7592af320f4c2be1420110ea53a369043dc8366ba0 size=537  (--mode 644)
+put: /etc/conf.d/wifi-assoc-scan-rescue sha=c4ff730d0ffd5f8f32220edc3c83cf727fe7f92a54ba82b7dadd6a8990d14285 size=318  (--mode 644)
+（脚本字节 = 仓库 scripts/wifi-assoc-scan-rescue.sh，零改动）
+
+## 启用（scripts/device-lock.sh -w 1800 内）
+systemctl daemon-reload && systemctl enable --now wifi-assoc-scan-rescue
+is-enabled = enabled
+is-active  = active
+ActiveState=active SubState=running
+FragmentPath=/etc/systemd/system/wifi-assoc-scan-rescue.service
+MainPID=75583
+EnvironmentFiles=/etc/conf.d/wifi-assoc-scan-rescue (ignore_errors=yes)
+/var/log/wifi-assoc-scan-rescue.log:
+  [scan-rescue] start: iface=wlan0 ssids=[HUAWEI P40 Pro] delay=0s
+  [scan-rescue] ssid='ustcnet' 不在白名单 — 本关联跳过
+
+## 回退命令（设备侧）
+systemctl disable --now wifi-assoc-scan-rescue
+rm -f /etc/systemd/system/wifi-assoc-scan-rescue.service /etc/conf.d/wifi-assoc-scan-rescue /usr/local/sbin/wifi-assoc-scan-rescue.sh /var/log/wifi-assoc-scan-rescue.log
+systemctl daemon-reload

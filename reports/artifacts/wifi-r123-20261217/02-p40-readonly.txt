@@ -1,0 +1,34 @@
+# 2026-12-17 r123 lane G — P40 只读现态检查（**零写 P40**）
+# 只读命令：adb devices -l / getprop / settings get / dumpsys wifi / dumpsys tethering / ip addr / ip route
+#             平板侧 `iw dev wlan0 scan`（fresh，45 s 超时内完成）
+
+## P40（MDX5T20730009849，ELS-AN00）
+ro.product.model = ELS-AN00
+settings get global wifi_on = 1
+settings get global wifi_ap_on = null
+ip -4 addr:
+  1: lo 127.0.0.1/8
+  8: rmnet0 100.175.240.210/32            ← 蜂窝在线
+  46: rndis0 192.168.42.129/24            ← USB tethering（宿主）；**无 ap0 / 无 192.168.43.x**
+ip route: 192.168.42.0/24 dev rndis0      ← 无 WiFi 默认路由
+dumpsys tethering | grep -iE 'wifi|ap0|SoftAp' = （空）
+dumpsys wifi:
+  Wi-Fi is enabled
+  mWifiInfo SSID: <unknown ssid>, Supplicant state: DISCONNECTED, Frequency: -1MHz
+  rec[16..20] 10:02:54 SSID us1A58F3BE ASSOCIATED → ObtainIP → COMPLETED；rec[55] 10:03:24 DISCONNECTED
+
+⇒ **P40 热点未开（无 AP 接口、无 192.168.43.x、tethering 无 wifi 项）；WiFi 已开但当前未连接。**
+
+## 平板侧扫描（fresh `iw dev wlan0 scan`，2.4+5+6 GHz）
+grep -iE 'huawei|P40' = 无命中（scan_rc=1；此前 `iw scan dump` 同样无 HUAWEI/P40）
+现场 SSID：ustcnet（2412/2462/5240/5300/5805/5825）、eduroam、ustc-guest、iPhone 18 Duo（5745）
+⇒ 平板在 2.4 GHz 与 5 GHz 都扫不到 `HUAWEI P40 Pro` ⇒ **BLOCKED：P40 热点未广播（不是仅非 5 GHz 问题）**。
+
+## 平板 NM profile（只读）
+HUAWEI P40 Pro : 802-11-wireless（ssid=HUAWEI P40 Pro, key-mgmt=wpa-psk）
+P40 Pro        : 802-11-wireless（旧 profile，未动）
+PSK 核对（不打印明文）：remote sha256 = a34730faa1acba15b460c311458179f9e4e324fc5c6a9b0f7bcbc5dd8aa5b959
+                        host ~/.config/elden/p40-hotspot.psk sha256 相同 ⇒ profile 口令与主机 psk 文件一致。
+
+## 判定
+**P40 5 GHz 热点测试 = BLOCKED（P40 热点未开）。未对 P40 做任何写操作，未尝试反复开关。**

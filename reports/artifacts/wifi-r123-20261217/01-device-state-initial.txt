@@ -1,0 +1,12 @@
+# 2026-12-17 r123 lane G — 设备现态（只读，scripts/device-lock.sh -w 1800 内）
+lock before: free (/tmp/elden-device-root_192_168_7_1.lock)
+uname=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+uptime=3334
+scan_refresh=active
+rescue_unit=inactive
+rescue_enabled=not-found
+nm_active=ustcnet:wlan0:activated / tailscale0:tailscale0:activated / lo:lo:activated / lxcbr0:lxcbr0:activated
+wlan_link=Connected to 30:5f:77:13:2d:e0 (on wlan0) | SSID: ustcnet
+confd_list=backlight-floor elden-hapticd wifi-scan-refresh
+iw_ver=iw version 6.17
+rescue_script_locs=（不存在：/usr/local/sbin、/usr/local/bin、/root、/tmp 均无 wifi-assoc-scan-rescue.sh）

@@ -1,0 +1,5 @@
+# 2026-12-17 r123 lane G — adb devices -l（宿主侧，只读）
+List of devices attached
+MDX5T20730009849       device usb:1-1 product:ELS-AN00 model:ELS_AN00 device:HWELS transport_id:1
+
+# 结论：只有 P40（MDX5T20730009849 / ELS-AN00）在线；vivo（10AF5J0FHQ0039G）不在线 ⇒ vivo 回归 SKIP。

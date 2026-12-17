@@ -15,7 +15,13 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-17 12:4x CST（**r121 三 lane：ATL WebChromeClient / 安卓 a 槽 N1 / Limbus 捕获套件主机侧**；上一条 = 2026-12-17 06:3x CST r120 T138 PMS gcc-panels））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-17 13:3x CST（**r122–123 接手 T136 遗留 + P40 热点兜底 unit**；上一条 = 2026-12-17 12:4x CST r121 三 lane））
+> **★ 2026-12-17 13:3x CST（r122–123：T136 MR !838 现查 / 动画策略 / 设备延迟 A/B + P40 热点兜底 unit）**：
+> ① **T136 MR !838 现查**：`opened`/draft、无评审意见；pipeline `1167198` failed 唯一阻塞 = `build-gtkdoc`（`phoc_output_get_layout_transaction` 缺 `(transfer none)`）；CI 修复草稿已落盘（未应用/未 push）= `reports/t136-mr838-watch-r122-20261217.md`。
+> ② **动画策略**：0006 增量（淡出取代/不叠加 shield 150 ms、默认 200 ms、≥400 ms 封顶 150 ms、≥1000 ms 跳过；chroot 构建 PASS）= `patches-userland/phoc-anim-strategy-r122-20261217/`、`reports/t136-anim-strategy-r122-20261217.md`。
+> ③ **设备延迟 A/B（已恢复 r119 收尾）**：A r119 总中位 **553.3 ms** vs B freeze-only **217.1 ms**，Δ总 +321.4 ms、Δ冻结 −5.0 ms（事务不被拉长、淡出串行叠加 ~0.33 s）；0 黑帧、`hc=0 rec=0` = `reports/t136-latency-ab-r122-20261217.md`。
+> ④ **P40 兜底 unit + 回归**：`wifi-assoc-scan-rescue` 已部署 `enabled/active`（白名单 `HUAWEI P40 Pro`，`ustcnet` 跳过回归 PASS）；**P40 5 GHz 复测 BLOCKED**（P40 热点未开，零写 P40，已给用户开热点步骤）= `reports/ath12k-wifi-rescue-r123-20261217.md`。
+> ⑤ 独立复核 = `reports/review-r122-r123-20261217.md`；并发 peer 面（GTK4 路线研究/邮件/上游在飞件）未触碰。
 > **★ 2026-12-17 12:4x CST（r121：ATL WebChromeClient / 安卓 a 槽 root 目标（N1）/ Limbus 捕获套件主机侧对齐）**：
 > ① **ATL 功能面**：WebView `WebChromeClient` 回调落地（`onConsoleMessage`/`onProgressChanged`/`onReceivedTitle` + `android.webkit.ConsoleMessage`，补丁 5 文件 +188/−1；`scripts/atl-webchrome-client.sh` 三臂 `chrome-baseline` FAIL ↔ `chrome-fixed` PASS/webchrome-client-ok ↔ `chrome-blank` FAIL，自检 44/44）= `reports/atl-func-r121-20261217.md`。
 > ② **安卓 a 槽**：**N1 修正 PASS**（`fastboot --set-active=a` 后 `boot_a.type ≠ abl_a.type`）；刷 KSU 套件后 a 槽 reset +35 s 到 `HA2EXB0E recovery`（非 r110 零枚举），但 recovery adbd 被 SELinux 拒（`shell_service.cpp:380` SIGABRT）⇒ 无 root shell、R1/R2 未执行；已按 pre 备份逐字节还原，**设备现 Linux `_b` 在线**（唯一残留 `metadata` 整分区 sha 变，已记）= `reports/android-aslot-root-r121-20261217.md`。

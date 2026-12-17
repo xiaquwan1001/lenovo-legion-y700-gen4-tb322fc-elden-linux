@@ -1,0 +1,66 @@
+# T136 r122 lane D — GitLab API 现查摘要（2026-12-17T04:48Z–04:59Z）
+# 命令（token 从 ~/.config/pi-auto/tokens.env 的 GITLAB_TOKEN_GNOME 读，未打印；代理 http://127.0.0.1:7890；timeout -k 5 60）：
+#   sh out/t136-mr838-watch-r122-20261217/fetch.sh
+#   sh out/t136-mr838-watch-r122-20261217/fetch_pipeline.sh
+#   sh out/t136-mr838-watch-r122-20261217/fetch_traces.sh
+#   sh out/t136-mr838-watch-r122-20261217/fetch_files.sh
+#   sh out/t136-mr838-watch-r122-20261217/fetch_main_ref.sh
+#   sh out/t136-mr838-watch-r122-20261217/fetch_main_jobs.sh
+# 原文 JSON/日志：out/t136-mr838-watch-r122-20261217/raw/
+
+## MR !838 (World/Phosh/phoc)
+iid=838 title="Draft: layout-transaction: Track transactions per output"
+state=opened draft=true work_in_progress=true
+created_at=2026-12-17T04:20:44.771Z updated_at=2026-12-17T04:20:45.758Z
+source_branch=layout-transaction-per-output target_branch=main
+sha=f356af96f488fd6a4777607da7a5f36d3c4cce7d
+merge_status=can_be_merged detailed_merge_status=draft_status has_conflicts=false
+blocking_discussions_resolved=true reviewers=[] assignees=[]
+user_notes_count=0 upvotes=0 downvotes=0 approvals approved=false approved_by=[]
+closes_issues=[] discussions=[]
+web_url=https://gitlab.gnome.org/World/Phosh/phoc/-/merge_requests/838
+mr_commits=2: f356af96f4 "layout-transaction: Do not wait for configures that never get acked" (2026-12-17T10:37:23+08:00), f8319cf60b "layout-transaction: Track layout transactions per output" (2026-12-17T10:37:18+08:00)
+fork_branch layout-transaction-per-output sha=f356af96... (未变)
+
+head_pipeline: id=1167198 iid=13 project_id=41085 source=merge_request_event status=failed
+  created=2026-12-17T04:20:45.778Z finished=2026-12-17T04:23:46.490Z duration=158s coverage=51.90
+  web_url=https://gitlab.gnome.org/xuqianhui1001/phoc/-/pipelines/1167198
+push pipeline: id=1167197 iid=12 project_id=41085 source=push status=failed
+
+pipeline 1167198 jobs (16 total):
+  success=11: package-deb-debian-forky:arm64, check-g-style, check-license, check-commit-log,
+              check-dist, check-po, scan-build-native-debian-forky, asan-test-native-debian-forky,
+              unit-test-with-xwayland-debian-forky, build-with-xwayland-debian-forky-clang,
+              build-with-xwayland-debian-forky
+  manual=1:  package-deb-debian-forky:sanitizers:arm64
+  failed=4:
+    7543053 build-gtkdoc                               test+docs  allow_failure=false  BLOCKING
+      trace: "Checking log… ../src/output.h:134: Warning: Phoc: phoc_output_get_layout_transaction:
+              return value: Missing (transfer) annotation" / "Found new warning." / ERROR: Job failed: exit code 1
+    7543056 check-format                              style-checks allow_failure=true
+      trace: diff suggestions for src/layer-surface.c, src/layer-surface.h, src/layout-transaction.c,
+             src/layout-transaction.h; hint: git rebase 51808950fc --exec "./.gitlab-ci/check-style.py -r"
+    7543048 build-with-xwayland-alpinelinux-edge     build allow_failure=true
+    7543049 build-without-xwayland-alpinelinux-edge  build allow_failure=true
+      trace (both): subprojects/wlroots-0.20.x/backend/libinput/switch.c:28:
+              error: enumeration value 'LIBINPUT_SWITCH_CAMERA_LENS_COVER' not handled in switch [-Werror=switch]
+
+pipeline 1167197 (push, same sha) jobs (14 total): check-format=success; build-gtkdoc=failed;
+  both alpine=failed; rest success; sanitizers=manual.
+
+## issue #438
+iid=438 title="Add a rotation transition animation when output transform changes"
+state=opened created_at=2026-12-16T14:38:15.044Z updated_at=2026-12-17T02:40:32.772Z
+labels=[] user_notes_count=2
+notes: 2968452 guidog 2026-12-16T18:07:39.805Z (既有：四点)
+       2968796 xuqianhui1001 2026-12-17T02:40:32.683Z (既有：我们的回帖)
+       2968809 system 2026-12-17T04:20:45.672Z "mentioned in merge request !838"
+=> 无新维护者评论。
+
+## upstream main (World/Phosh/phoc)
+main sha=51808950fc4fb2cf3fc4c22d1d608b5ee9038fe9
+committed=2026-11-27T16:34:16.000+00:00 title="Merge branch 'hide-cursor' into 'main'"
+latest 15 commits newest = 51808950fc => 51808950fc 后无新 commit。
+main pipelines latest: 1154513 (51808950fc) success 2026-11-27; 1153420 success; ...
+main pipeline 1154513 jobs: all success except sanitizers:arm64=manual (incl check-format success,
+  build-gtkdoc success, both alpine success) => 基线当日为绿。

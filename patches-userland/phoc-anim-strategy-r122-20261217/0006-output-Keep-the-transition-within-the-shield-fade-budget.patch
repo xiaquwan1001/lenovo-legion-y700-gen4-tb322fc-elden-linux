@@ -1,0 +1,144 @@
+From f5d196503236f36406fe3a5d0575c232c9da0b33 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 17 Dec 2026 12:57:53 +0800
+Subject: [PATCH] output: Keep the transition within the shield fade budget
+
+The transition fades for its full configured duration once the layout
+transaction finished, no matter how long the layer surfaces took to give
+us new buffers. On GTK3 phosh that wait is around 1.2 s (see phosh!1986),
+so a 250 ms fade on top of it drags the rotation out noticeably longer
+than the 150 ms shield fade it takes the place of.
+
+Budget the fade like the shield fade: record when the transition started
+and, once the layout transaction finished, cap the fade to the 150 ms
+shield fade length when the wait is already 400 ms and skip the fade
+entirely when it is 1000 ms or more. That also covers the 3 s layout
+transaction timeout.
+
+Lower the default of output-transition-duration from 250 ms to 200 ms:
+it is the midpoint between the 150 ms shield fade and the 250 ms shield
+default, 50 ms longer than the fade it replaces and 150 ms shorter than
+the 350 ms of the earlier draft, and slow transactions shorten or skip
+it. 0 still disables the transition.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+
+Assisted-by: pi coding agent (LLM)
+---
+ data/mobi.phosh.phoc.gschema.xml |  7 +++++--
+ src/output.c                     | 36 ++++++++++++++++++++++++++++++--
+ 2 files changed, 39 insertions(+), 4 deletions(-)
+
+diff --git a/data/mobi.phosh.phoc.gschema.xml b/data/mobi.phosh.phoc.gschema.xml
+index a329c8d..fca32c1 100644
+--- a/data/mobi.phosh.phoc.gschema.xml
++++ b/data/mobi.phosh.phoc.gschema.xml
+@@ -19,11 +19,14 @@
+     </key>
+ 
+     <key name="output-transition-duration" type="u">
+-      <default>250</default>
++      <default>200</default>
+       <summary>Output transition duration</summary>
+       <description>
+         Duration in milliseconds of the crossfade when the output mode,
+-        scale or transform changes. 0 disables the transition.
++        scale or transform changes. 0 disables the transition. The crossfade
++        takes the place of the 150 ms shield fade that used to be played once
++        the layout transaction finished, so keep the value in that ballpark;
++        a slow layout transaction shortens or skips it.
+       </description>
+     </key>
+   </schema>
+diff --git a/src/output.c b/src/output.c
+index 286d942..925da41 100644
+--- a/src/output.c
++++ b/src/output.c
+@@ -85,6 +85,7 @@ typedef struct _PhocOutputPrivate {
+   struct wlr_texture    *transition_old_tex;
+   struct wlr_texture    *transition_new_tex;
+   gboolean               transition_active;
++  gint64                 transition_start_us;
+   gint64                 transition_fade_start;
+   guint                  transition_duration_ms;
+   guint                  transition_flags;
+@@ -584,6 +585,18 @@ render_cutouts (PhocOutput *self, PhocRenderContext *ctx)
+ #define OUTPUT_TRANSITION_ZOOM      0.06
+ #define OUTPUT_TRANSITION_TIMEOUT_US (4 * G_USEC_PER_SEC)
+ 
++/* A mode, scale or transform change used to raise the shield and lower it
++ * again with a 150 ms fade once the layout transaction finished (see
++ * on_transaction_active_changed()). The crossfade starts at that same point
++ * and takes the place of that fade, so it is budgeted like it instead of
++ * being run on top of it: a freeze that already took long enough to dominate
++ * the rotation is capped to the shield fade length, and one that took longer
++ * still is skipped altogether (this also covers the 3 s layout transaction
++ * timeout). */
++#define OUTPUT_TRANSITION_SHIELD_FADE_MS 150
++#define OUTPUT_TRANSITION_SLOW_FREEZE_MS 400
++#define OUTPUT_TRANSITION_SKIP_MS       1000
++
+ typedef enum {
+   PHOC_OUTPUT_TRANSITION_TRANSFORM = 1 << 0,
+   PHOC_OUTPUT_TRANSITION_MODE      = 1 << 1,
+@@ -596,6 +609,7 @@ phoc_output_transition_reset (PhocOutput *self)
+   PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
+ 
+   priv->transition_active = FALSE;
++  priv->transition_start_us = 0;
+   priv->transition_fade_start = 0;
+   priv->transition_duration_ms = 0;
+   priv->transition_flags = 0;
+@@ -788,6 +802,7 @@ phoc_output_begin_transition (PhocOutput *self, const struct wlr_output_state *p
+     return FALSE;
+ 
+   priv->transition_active = TRUE;
++  priv->transition_start_us = g_get_monotonic_time ();
+   priv->transition_fade_start = 0;
+   priv->transition_duration_ms = duration_ms;
+   priv->transition_flags = flags;
+@@ -810,7 +825,7 @@ phoc_output_draw_transition (PhocOutput *self)
+   struct wlr_output *wlr_output = self->wlr_output;
+   int w = wlr_output->width, h = wlr_output->height;
+   gint64 now = g_get_monotonic_time ();
+-  double anim_ms = priv->transition_duration_ms;
++  double anim_ms;
+   double p, ease, zoom, fit;
+   float alpha_old, alpha_new = 1.0f;
+   struct wlr_box old_box;
+@@ -828,7 +843,23 @@ phoc_output_draw_transition (PhocOutput *self)
+     return TRUE;
+ 
+   if (!priv->transition_new_tex) {
+-    /* Phase 2 starts: snapshot the new layout once */
++    gint64 frozen_us = now - priv->transition_start_us;
++
++    /* Phase 2 starts: snapshot the new layout once. The fade replaces the
++     * shield fade, it must not extend a slow rotation further. */
++    if (frozen_us >= OUTPUT_TRANSITION_SKIP_MS * 1000) {
++      g_debug ("Output transition: skipping, layout took %" G_GINT64_FORMAT "ms",
++               frozen_us / 1000);
++      phoc_output_clear_transition (self);
++      return FALSE;
++    }
++    if (frozen_us >= OUTPUT_TRANSITION_SLOW_FREEZE_MS * 1000 &&
++        priv->transition_duration_ms > OUTPUT_TRANSITION_SHIELD_FADE_MS) {
++      g_debug ("Output transition: layout took %" G_GINT64_FORMAT "ms, capping fade to %ums",
++               frozen_us / 1000, OUTPUT_TRANSITION_SHIELD_FADE_MS);
++      priv->transition_duration_ms = OUTPUT_TRANSITION_SHIELD_FADE_MS;
++    }
++
+     priv->transition_new_tex = phoc_output_snapshot_scene (self);
+     if (!priv->transition_new_tex) {
+       phoc_output_clear_transition (self);
+@@ -837,6 +868,7 @@ phoc_output_draw_transition (PhocOutput *self)
+     priv->transition_fade_start = now;
+   }
+ 
++  anim_ms = priv->transition_duration_ms;
+   p = (now - priv->transition_fade_start) / 1000.0 / anim_ms;
+   if (p >= 1.0 || now - priv->transition_fade_start > OUTPUT_TRANSITION_TIMEOUT_US) {
+     phoc_output_clear_transition (self);
+-- 
+2.53.0
+
