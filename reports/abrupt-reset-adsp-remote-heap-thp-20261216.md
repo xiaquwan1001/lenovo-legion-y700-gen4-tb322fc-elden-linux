@@ -208,3 +208,16 @@ grep -n -A8 'adsp_rpc_remote_heap_mem:' ~/elden-cache/wt/lts-74/arch/arm64/boot/
 - QEMU full-chain（新 `out/kernel-r102/Image` + `out/initramfs-slim.cpio.gz`）：J1–J4 **4/4 PASS**（13 s）。
 - 离线 gate：`out/kernel-r102/gate.sh` PASS=6 FAIL=0 SKIP=0（G1 新 DTB / G1b vk211 DTB 阴性 / G1c 解编 diff 仅 ±1 行 / G2 manifest sha+UTS / G3 内核身份+selftest）。
 - `dtbs_check` rc=0（仅既有 `tn@109ab000 (qcom,coresight-tnoc)` schema 告警）。
+
+### 8.4 跨夜复核（2026-12-17 09:01 CST，只读）
+
+- **设备现态**：`uname -r` = `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`（vk212）；`boot_id` = `c9325821-6552-4f76-9c3f-8cac0b171469`；
+  `uptime -s` = `2026-12-16 20:53:46`（跨夜运行 ~12.1 h，uptime 43 643 s）。
+- **重启归属（不是复发）**：`journalctl -b -1` 尾为 `Finished systemd-reboot.service - System Reboot.` → `Shutting down.`
+  （2026-12-16 20:50:57 CST，`elden-powerlog` clean-shutdown marker 已落），`journalctl` 无 panic/oops；`/sys/fs/pstore` 空。
+  （当日还发生过 18:07 与 20:50 两次干净 reboot，分别有 r116 报告与 ath12k 报告记录；均非硬复位。）
+- **无新故障**：`/var/crash` 最新 kdump 仍是既有 `19700130T131237Z`（12-16 12:44，vk212 前的旧内核样本），无新 `dmesg-kdump-*`/`vmcore-*`；
+  `dmesg | grep -c "synchronous external abort"` = **0**；`/proc/sys/kernel/tainted` = **0**；`systemctl --failed` = **0**。
+- **缓解已生效**：DT `adsp-rpc-remote-heap/no-map` = 有、`reusable` = 无；`/dev/fastrpc-adsp` 在；`elden-sensorspd` = active；`droidloomd` = active；
+  `phoc=1 / phosh=1`；THP = `[always] madvise never`。
+- **结论**：vk212（`reusable`→`no-map`）跨夜无 `synchronous external abort`/panic/硬复位，THP 保持 `[always]`，T137 **验收闭合**。
