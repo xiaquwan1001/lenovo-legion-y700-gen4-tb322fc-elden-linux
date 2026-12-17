@@ -1,6 +1,6 @@
 # wcn7861-bt-v6-20261215 —— WCN7861 走 WCN7850 fallback（v5 + 判词入 commit message）
 
-状态：**备料完成，零外发 / 待频率窗**（用户 2026-12-15「可以备料，准备完成再发」；未跑 `git send-email`、未调 `request/send`、未写 `versions/send-log.tsv`）。`send-gate check` 预检：G1/G2/G3/G5/G6 全绿，**唯一阻塞 = 频率闸**（同族 `family:wcn7861-bt` 48h 间隔，v5 已占 2026-12-15T00:43:21Z）⇒ 最早 **2026-12-17T00:43:21Z**（CST 08:43）后重跑 check/request/send；12-17 当天要先复核与 ping-08 的撞键。
+状态：**✅ 2026-12-17T00:45:29Z 已实发（B27）**：1/1 `Result: 250`，MID `<20261217004529.1011194-1-xiaqinghuan@mail.ustc.edu.cn>`；完整读数/门序/lore 状态见同目录 `SENT.md`（lore 回读因 Anubis 挑战页待复核）。
 
 v5 已于 2026-12-15T00:43:21Z 实发
 （MID `<20261215004321.1557673-1-xiaqinghuan@mail.ustc.edu.cn>`）；本条是 sashiko 对 v5 的
