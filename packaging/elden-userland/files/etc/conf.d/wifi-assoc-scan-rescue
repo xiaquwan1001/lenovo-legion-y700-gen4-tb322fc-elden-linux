@@ -1,0 +1,8 @@
+# /etc/conf.d/wifi-assoc-scan-rescue — wifi-assoc-scan-rescue.sh 参数（见脚本头部）
+# 白名单只列已知需要兜底的 SSID；不在列表内的 AP（ustcnet/vivo 等）一律跳过。
+RESCUE_SSIDS="HUAWEI P40 Pro"
+RESCUE_IFACE=wlan0
+RESCUE_DELAY=0
+RESCUE_AUTH_WAIT=4
+RESCUE_FREQ=5180
+RESCUE_DUR_MS=200

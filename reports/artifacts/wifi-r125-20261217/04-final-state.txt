@@ -1,0 +1,21 @@
+# r125 lane I — 收尾最终态（2026-12-17 14:52 前后实测）
+
+== 平板（经 scripts/device-lock.sh -w 1800 串行只读）
+uname -r = 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+wifi-scan-refresh = active
+wifi-assoc-scan-rescue = active（enabled）
+iw dev wlan0 link = Connected to 30:5f:77:13:2d:e0；SSID: ustcnet；freq: 5805.0
+ip -4 addr wlan0 = 114.214.185.238/20（dynamic）
+nmcli active = ustcnet:wlan0:activated | tailscale0:tailscale0:activated | lo | lxcbr0
+systemctl --failed = 0
+设备 /tmp 无 r125/scan.txt/nmcli-up 临时件（no-r125-tmp）
+
+== 锁
+scripts/device-lock.sh --status = free (/tmp/elden-device-root_192_168_7_1.lock)
+
+== P40（ELS-AN00，adb MDX5T20730009849）
+settings get global wifi_on = 1
+dumpsys wifi = Wi-Fi is enabled
+ip -4 addr = rndis0 192.168.42.129/24（USB 共享网络，测试前已开）；无 192.168.43.x / 无 AP 接口
+UI：个人热点 switch=off；AP 频段 = 2.4 GHz 频段（= 测试前原值）
+/data/local/tmp/ui*.xml 已清（rm -f）

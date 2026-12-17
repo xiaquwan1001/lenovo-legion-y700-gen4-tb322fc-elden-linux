@@ -1,0 +1,79 @@
+# r125 lane I — 平板 `iw dev wlan0 scan` 读到 P40 5 GHz 热点（2026-12-17 14:19，P40 操作后、停 wifi-scan-refresh 前）
+# 命令：scripts/device-lock.sh -w 1800 bash -c 'ssh root@192.168.7.1 "iw dev wlan0 scan" > /tmp/tab-scan-r125.txt'
+# 宿主 /tmp 原始输出（61,536 B）测后已清；以下为 P40 BSS 块的原始行节选（未改字）。
+
+BSS f2:7f:5d:3e:3d:36(on wlan0)
+	TSF: 64716864 usec (0d, 00:01:04)
+	freq: 5745.0
+	beacon interval: 100 TUs
+	capability: ESS Privacy ShortPreamble SpectrumMgmt ShortSlotTime (0x0531)
+	signal: -48.00 dBm
+	last seen: 9416 ms ago
+	SSID: HUAWEI P40 Pro
+	Supported rates: 6.0* 9.0 12.0* 18.0 24.0* 36.0 48.0 54.0
+	DS Parameter set: channel 149
+	TIM: DTIM Count 1 DTIM Period 2 Bitmap Control 0x0 Bitmap[0] 0x0
+	Country: CN	Environment: Indoor/Outdoor
+		Channels [36 - 36] @ 23 dBm
+		...
+		Channels [149 - 149] @ 27 dBm
+		...
+	Power constraint: 0 dB
+	TPC report: TX power: 25 dBm
+	RSN:	 * Version: 1
+		 * Group cipher: CCMP
+		 * Pairwise ciphers: CCMP
+		 * Authentication suites: PSK
+		 * Capabilities: 16-PTKSA-RC 1-GTKSA-RC (0x000c)
+	WMM:	 * Parameter version 1
+		 * BE: CW 15-1023, AIFSN 3
+		 * BK: CW 15-1023, AIFSN 7
+		 * VI: CW 7-15, AIFSN 2, TXOP 3008 usec
+		 * VO: CW 3-7, AIFSN 2, TXOP 1504 usec
+	BSS Load:
+		 * station count: 0
+		 * channel utilisation: 0/255
+		 * available admission capacity: 0 [*32us]
+	HT capabilities:
+		Capabilities: 0x1ef
+			RX LDPC
+			HT20/HT40
+			...
+		HT TX/RX MCS rate indexes supported: 0-15
+	HT operation:
+		 * primary channel: 149
+		 * secondary channel offset: above
+		 * STA channel width: any
+		 * ...
+		 * HT protection: no
+	Extended capabilities:
+		 * Operating Mode Notification
+		 * Max Number Of MSDUs In A-MSDU is unlimited
+	VHT capabilities:
+		VHT Capabilities (0x0381f1b1):
+			Max MPDU length: 7991
+			Supported Channel Width: neither 160 nor 80+80
+			RX LDPC
+			short GI (80 MHz)
+			TX STBC
+			SU Beamformee
+		VHT RX MCS set:
+			1 streams: MCS 0-9
+			2 streams: MCS 0-9
+		VHT RX highest supported: 975 Mbps
+		VHT TX MCS set:
+			1 streams: MCS 0-9
+			2 streams: MCS 0-9
+		VHT TX highest supported: 975 Mbps
+		VHT extended NSS: supported
+	VHT operation:
+		 * channel width: 1 (80 MHz)
+		 * center freq segment 1: 155
+		 * center freq segment 2: 0
+		 * VHT basic MCS set: 0xfffa
+
+# 核对结论：
+#   freq=5745.0 MHz / primary channel=149 / VHT operation width=1 (80 MHz) center1=155 / VHT Cap 0x0381f1b1
+#   BSS 块内无 HE capabilities / EHT IE（与 reports/ath12k-vht-p40-20261216.md §2 历史读数一致）
+#   BSSID f2:7f:5d:3e:3d:36（随机本地管理地址，起热点每次可变）
+#   RSN PSK CCMP；beacon interval 100 TU；DTIM period 2；signal -48 dBm

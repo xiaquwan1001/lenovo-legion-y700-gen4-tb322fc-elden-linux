@@ -1,0 +1,35 @@
+# r125 lane I — 测试前只读基线（2026-12-17 14:12–14:15 宿主 adb，只读）
+# 宿主：adb devices → MDX5T20730009849 device（P40/ELS-AN00）
+
+== adb shell 'getprop ro.product.model; getprop ro.build.display.id; settings get global wifi_on'
+ELS-AN00
+ELS-AN00 2.0.0.166(C00E160R6P6)
+1
+
+== adb shell 'dumpsys wifi | grep "Wi-Fi is"'
+Wi-Fi is enabled
+
+== adb shell 'settings get global wifi_ap_on; dumpsys tethering ...; ip -4 addr'
+wifi_ap_on = null
+ip -4 addr:
+46: rndis0: <BROADCAST,MULTICAST,UP,LOWER_UP> ... inet 192.168.42.129/24 ...
+（无 ap0 / 无 192.168.43.x；rmnet* 为蜂窝）
+hotspot off（UI 个人热点 switch=off）
+
+== UI（uiautomator dump，测试前）
+个人热点页：
+  个人热点 switch = off
+  设备名称 = HUAWEI P40 Pro
+  密码 summary sha256 = a34730faa1acba15b460c311458179f9e4e324fc5c6a9b0f7bcbc5dd8aa5b959（与 ~/.config/elden/p40-hotspot.psk 一致；明文不落盘）
+更多共享设置页：
+  AP 频段 = 2.4 GHz 频段
+  通过蓝牙共享网络 = off
+  USB 共享网络 = on（已共享网络）
+
+== 平板只读基线（同期，scripts/device-lock.sh --status = free）
+uname -r = 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+uptime = 14:12:51 up 2:17
+wifi-scan-refresh = active
+wifi-assoc-scan-rescue = active / enabled
+iw dev wlan0 link: Connected to 30:5f:77:13:2d:e0；SSID ustcnet；freq 5805.0
+nmcli active: ustcnet:wlan0:activated / tailscale0 / lo / lxcbr0

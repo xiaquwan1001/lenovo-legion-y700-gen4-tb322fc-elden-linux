@@ -42,6 +42,7 @@ time-sync	ours	longrun	Set the wall clock once the network is up	/usr/local/sbin
 waydroid-ipv6	ours	longrun	Keep the Waydroid bridge and container dual-stack (ULA + NAT66)	/usr/local/sbin/waydroid-ipv6			-	5	container-backend	container-backend net-manager		multi-user.target	1
 net-up	ours	oneshot	Bring up WiFi via NetworkManager (repo /init skips this in openrc mode)	/usr/local/sbin/net-up.sh			/run/net-up.log	0		net-manager		multi-user.target	1
 wifi-scan-refresh	ours	longrun	Periodic NetworkManager scan while connected, keeps the AP candidate list fresh	/usr/local/sbin/wifi-scan-refresh.sh	--loop	WIFI_SCAN_INTERVAL=170	/var/log/wifi-scan-refresh.log	5	session-bus	net-manager		multi-user.target	1
+wifi-assoc-scan-rescue	ours	longrun	Post-assoc short off-channel rescue for whitelisted SSIDs (WCN7850 beacon-stall fallback)	/usr/local/sbin/wifi-assoc-scan-rescue.sh	--loop		/var/log/wifi-assoc-scan-rescue.log	5	session-bus	net-manager		multi-user.target	1
 ath12k-retry	ours	oneshot	Re-bind ath12k PCI devices that failed first probe	/usr/local/sbin/ath12k-retry.sh			/var/log/ath12k-retry.log	0	fs-local	fs-local		multi-user.target	1
 hexagonrpcd-adsp-sensorspd	package	longrun	ADSP sensorspd service (QRTR svc 400) — package-provided	/usr/bin/hexagonrpcd-adsp-sensorspd			-	5				multi-user.target	1
 waydroid-container	package	longrun	Waydroid container manager — package-provided	/usr/bin/waydroid	container start		-	5	container-host	container-host		multi-user.target	1

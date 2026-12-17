@@ -2,6 +2,7 @@ dst	kind	sha256	size	mode	repo_src
 /etc/conf.d/backlight-floor	config	827b4507fb110ef92c389bd72aa9023fa50ef77f7156918b198e383d13d4623c	270	644	files/etc/conf.d/backlight-floor
 /etc/conf.d/elden-hapticd	config	b399a9996090de7033c02833b55c114498de57c8f36c77a7caee732fb72e0c88	468	644	files/etc/conf.d/elden-hapticd
 /etc/conf.d/greetd	config	7b2d260526ee2392fab1aa11ff9325a273c8c54412efdac7db1c143a6792b0f0	29	644	files/etc/conf.d/greetd
+/etc/conf.d/wifi-assoc-scan-rescue	config	c4ff730d0ffd5f8f32220edc3c83cf727fe7f92a54ba82b7dadd6a8990d14285	318	644	files/etc/conf.d/wifi-assoc-scan-rescue
 /etc/conf.d/wifi-scan-refresh	config	f3afd2d06571ae0573128d2b822351c7e8a5eeb4a29886a5d9df8cf7ec3cb838	943	644	files/etc/conf.d/wifi-scan-refresh
 /etc/default/kdump-tools	config	15c8d0207be4739109af973d37ef78a010d47506632fe847e473c98482727944	622	644	files/etc/default/kdump-tools
 /etc/elden-keyboard.conf	config	8e9cebc605a3f8e4eb456007080a52ac9b45859dd203ea51d2b78d54b44d0615	946	644	files/etc/elden-keyboard.conf
@@ -100,6 +101,7 @@ dst	kind	sha256	size	mode	repo_src
 /usr/local/sbin/waydroid-ui.sh	script	7c0cb0809a8199fd10f244e60c53c8482a68c4741bb598e47578c15722eeed04	1173	755	files/usr/local/sbin/waydroid-ui.sh
 /usr/local/sbin/wd-ctl.sh	script	1f6e7af9918fa8c6d34e5e2d7f3d0f103efe28adda8471b32a91cac38302a91d	5203	755	files/usr/local/sbin/wd-ctl.sh
 /usr/local/sbin/wd-restart.sh	script	166cca88642b85c74e1b4e7fc812a2d761bf962a5e3dbae46da33dd473fc0c6b	816	755	files/usr/local/sbin/wd-restart.sh
+/usr/local/sbin/wifi-assoc-scan-rescue.sh	script	50724b4cd2c76e78a1f0f753d1e6991a804e9cad4bf6faa469b8b503b5a8b840	4789	755	files/usr/local/sbin/wifi-assoc-scan-rescue.sh
 /usr/local/sbin/wifi-scan-refresh.sh	script	c50e42c8f45b2071d2d04cf58106c738a716122b1d89648fc636b4b09fbce233	4524	755	files/usr/local/sbin/wifi-scan-refresh.sh
 /usr/share/applications/apk-install.desktop	script	9729709db2791adf0f75f7ec2c35402f48fb3a80ba2be98bd1ed0de9d775eadf	405	644	files/usr/share/applications/apk-install.desktop
 /usr/share/applications/apk-manager.desktop	script	15269ea60aa8e4fa1c3f29684d0db5629946b18e4407069cbfa5f847849d1833	348	644	files/usr/share/applications/apk-manager.desktop

@@ -15,7 +15,11 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-17 13:3x CST（**r122–123 接手 T136 遗留 + P40 热点兜底 unit**；上一条 = 2026-12-17 12:4x CST r121 三 lane））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-17 15:4x CST（**r125 P40 5 GHz 热点端到端长窗口 PASS + unit packaging**；上一条 = 2026-12-17 13:3x CST r122–123））
+> **★ 2026-12-17 15:4x CST（r125：P40 5 GHz 热点端到端验证 + `wifi-assoc-scan-rescue` 纳入 packaging）**：
+> ① **P40 5 GHz 热点实测 PASS**：P40 关 WLAN→开 5 GHz 热点（SSID `HUAWEI P40 Pro`）→平板扫到 5745/ch149/VHT80 无 HE；停 `wifi-scan-refresh` 后 `nmcli con up` 命中 rescue `authorized → 已做纯离频 5180MHz/200ms`；**重连 3/3 PASS**；**长窗口 332 s / 33 采样**：drops=0、beacon rx 108→3281、reason2=0、ping 网关/外网 33/33；`ustcnet` 白名单跳过回归 PASS；收尾平板回 ustcnet（5805 / `114.214.185.238/20`）、P40 还原测试前态、lock free = `reports/ath12k-p40-hotspot-test-r125-20261217.md`。
+> ② **unit 纳入 packaging**：`services.tsv`/`MANIFEST.tsv`/`files/` 新增 `wifi-assoc-scan-rescue`；`render.py --check` rc=0、`verify.sh --offline` FAIL=0 WARN=0；render 产物与设备侧手落 unit 差 3 行（预期 online drift，下一轮可部署 render 版对齐）= `reports/unit-packaging-r125-20261217.md`。
+> ③ 独立复核 = `reports/review-r125-20261217.md`。
 > **★ 2026-12-17 13:3x CST（r122–123：T136 MR !838 现查 / 动画策略 / 设备延迟 A/B + P40 热点兜底 unit）**：
 > ① **T136 MR !838 现查**：`opened`/draft、无评审意见；pipeline `1167198` failed 唯一阻塞 = `build-gtkdoc`（`phoc_output_get_layout_transaction` 缺 `(transfer none)`）；CI 修复草稿已落盘（未应用/未 push）= `reports/t136-mr838-watch-r122-20261217.md`。
 > ② **动画策略**：0006 增量（淡出取代/不叠加 shield 150 ms、默认 200 ms、≥400 ms 封顶 150 ms、≥1000 ms 跳过；chroot 构建 PASS）= `patches-userland/phoc-anim-strategy-r122-20261217/`、`reports/t136-anim-strategy-r122-20261217.md`。
