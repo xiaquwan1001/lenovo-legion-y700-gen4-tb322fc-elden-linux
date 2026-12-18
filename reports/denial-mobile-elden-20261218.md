@@ -52,7 +52,8 @@
 | 传感器/旋转 | `/sys/bus/iio/devices`；unit 状态 | 仅 `spmi-adc5-gen3`；`hexagonrpcd` 按策略 mask（PITFALLS #692/#694 attach ADSP 硬崩）；`iio-sensor-proxy` inactive | 已知不支持（本根策略排除；旋转用 `/etc/denial/outputs.conf` 静态 transform） |
 | kdump | `cat /sys/kernel/kexec_crash_size` / `kexec_crash_loaded` | `805306368` / `1`；`kdump-load.service` success | PASS |
 | 网络 | `ip route`；`curl -w %{http_code}` | 默认路由 `wlan0 metric 600` 优先、`usb0 metric 700` 兜底；WiFi 下 deb/ustc 均 200；宿主 NAT 用 `scripts/host-nat-up.sh`（需 sudo） | PASS |
-| 休眠 | `systemctl suspend` + journal/`suspend_stats` | `PM: suspend entry (deep)` 21:35:22 → `PM: suspend exit` 21:35:26，success=1 fail=0，boot_id 不变；电源键短按只做 DPMS（Denial `powerButtonAction=dpms`） | 栈 PASS；电源键短按≠挂起（需在 Denial 设置里改动作） |
+| 休眠/唤醒 | `systemctl suspend`/Denial idle + journal/`suspend_stats` | s2idle 3/3、deep 3/3（RTC 定时唤醒，deep ~6–7 s / s2idle ~15–20 s）、Denial idle-suspend 端到端 1/1（22:14:43 `requested system sleep after inactivity` → 22:14:44 entry → 22:15:44 exit）；累计 success=7 fail=0，boot_id 不变，resume 后面板重下+WiFi 重关联 | PASS |
+| 睡眠能力配置 | Denial `settings.json` power + 生效日志 | `idleSuspendEnabled=true, idleSuspendTimeoutSeconds=600, suspendMode=s2idle, idleSleep=suspend`；生效策略 `suspend_timeout_seconds=600 suspend_mode="s2idle" idle_sleep=Suspend`；移动壳把短按电源键硬编码为 `power_button_action=Dpms`（dpms.rs），长按 = 电源菜单；`mem_sleep` 现 `[s2idle] deep` | 已开启 |
 | 失败单元 | `systemctl --failed --no-legend` | 空（0） | PASS |
 | 根容量 | `df -h /` | 380 GiB（101217275×4k blocks） | PASS |
 
@@ -78,9 +79,10 @@
 ## 4. 未做 / 人项
 
 1. **宿主 NAT**（可选，WiFi 已通）：跑 `sudo scripts/host-nat-up.sh`（`--check` 复验）；设备 USB 兜底路由已是 metric 700。
-2. **休眠**：栈实测 PASS；用户当前电源键短按只做 DPMS（Denial 默认 `powerButtonAction=dpms`、`idleSuspendEnabled=false`）。
-   若要「短按电源键=挂起」需在 Denial 设置里改 Power button action / 开启 idle suspend；注意 Denial 默认 `suspendMode=deep`
-   （上游 #424 记录过别的设备 deep 会重启；本机 vk212 实测 deep 1/1 成功，保守可改 `s2idle`）。
+2. **休眠**：已开启 idle suspend（10 min）+ `suspendMode=s2idle`（Denial settings.json）；短按电源键仍是 DPMS
+   （移动壳在 `dpms.rs` 硬编码 `power_button_action=Dpms`，设置里的 suspend 不生效于 phone profile），
+   长按电源键开电源菜单可手选挂起。deep 在本机 vk212 3/3、s2idle 3/3 均恢复成功且 `fail=0`；
+   保守默认取 s2idle（上游 #424 记录过别家 deep 重启）。唤醒源：RTC `wakealarm` / 电源键。
 3. **Denial Vulkan 段错误**：证据已跟帖到上游 #392（comment 7842806070），待维护者反馈；当前用 `DENIAL_NO_VULKAN=1` 规避。
    上游若要 backtrace，本机需装 `systemd-coredump` 或 gdb 再复现取 core。
 4. 屏空闲后 DPMS 自动 Off（≈1 min 无输入）；唤醒需真实输入/重启 greetd；不影响系统，记录备查。
