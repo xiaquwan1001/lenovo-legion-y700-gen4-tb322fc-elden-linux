@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1676
+- 报告总数：1677
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -337,6 +337,7 @@
 | `ping06` | 1 | `ping06-preflight-r79-20261211.md` |
 | `pinyin` | 1 | `pinyin-lexicon-enrich-20261203.md` |
 | `plans` | 1 | `plans-flatten-decoupling-20261212.md` |
+| `plugin` | 1 | `plugin-exec-acceptance-gaps-20261218.md` |
 | `pmic` | 1 | `pmic-pon-reset-reason-20261127.md` |
 | `pon` | 1 | `pon-reason-export-20261214.md` |
 | `preflight` | 1 | `preflight-tree-ref-accept-20261204.md` |
@@ -2994,6 +2995,10 @@
 ## `plans`（1）
 
 - `plans-flatten-decoupling-20261212.md` — 拆门禁耦合（二）：`.pi/plans` 扁平化 + §56 解耦（92 目录 → 34）（2026-12-12 主会话）
+
+## `plugin`（1）
+
+- `plugin-exec-acceptance-gaps-20261218.md` — 插件能力缺口证据：执行与验收/workflow 失控（pi-agent-handoff + pi-taskboard）
 
 ## `pmic`（1）
 
