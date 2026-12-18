@@ -54,6 +54,7 @@
 - 分仓迁移说明（12-18 五个 armlinux-* 仓迁出入口与基线）：`reports/MOVED-TO-armlinux-phosh.md`、`reports/MOVED-TO-armlinux-atl.md`、`reports/MOVED-TO-armlinux-droidloom.md`、`reports/MOVED-TO-armlinux-waydroid.md`。
 - 分仓迁移说明补第五仓（IME 新仓与基线）：`reports/MOVED-TO-armlinux-ime.md`。
 - 安卓 a 槽专线流程退化复盘与归档件污染事故：`reports/android-aslot-process-regression-20261218.md`。
+- 平板现有 Linux 系统被安卓恢复会话破坏的证据汇总（送门禁侧 E 门）：`reports/android-linux-destroyed-20261218.md`。
 - 2026-12-18 设备在机非安卓待测项（H14/H5 PASS、H53 仍 FAIL、H55 负结果）：`reports/device-tests-r133-20261218.md`。
 - 插件能力缺口证据（handoff/taskboard 执行与验收面，投递 owner 用）：`reports/plugin-exec-acceptance-gaps-20261218.md`。
 - 第 132 轮与 129 轮收口记录、外发预检和任务板接线说明：`reports/round-132-summary-20261218.md`、`reports/mail-monitor-prep-20261218.md`、`reports/round-r129-20261217.md`、`reports/taskboard-wire-20261217.md`。
