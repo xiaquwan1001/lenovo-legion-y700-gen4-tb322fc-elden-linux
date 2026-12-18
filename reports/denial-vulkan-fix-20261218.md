@@ -42,3 +42,48 @@
 - 产物：`out/denial-vulkan-fix-20261218/{libvulkan_freedreno.lazyfix.so,libvulkan_freedreno.deb-orig.so,libvulkan_freedreno.so,libvulkan_freedreno.debug,vulkan-ok.png,session.conf.no-vulkan-off}`
 - 源码构建树：`build/mesa-vulkan-lazyfix-26.1.6/`（含 cross/native file 与 build log）
 - 回退：见 §0 表格末行；另 `apt-mark hold libgl1-mesa-dri libegl-mesa0 libglx-mesa0 libgbm1 mesa-libgallium mesa-vulkan-drivers` 已设，防 apt 把 26.1.6 降回 25.0.7。
+
+## 4. 后续加固与上游查重（2026-12-19）
+
+设备根 = Denial Mobile（Debian 13.8 trixie），`/etc/denial/session.conf` 在（Denial 路线）。
+
+### 4.1 发行版件改为 dpkg-divert（PITFALLS #654）
+
+原态：自定义件直接覆盖 dpkg-owned 路径，`dpkg -V mesa-vulkan-drivers` = `??5?????? /usr/lib/aarch64-linux-gnu/libvulkan_freedreno.so`；`dpkg-divert --list` 无条目。
+
+处置（设备实测）：
+
+1. 把发行版原件放回规范路径：`out/denial-vulkan-fix-20261218/libvulkan_freedreno.deb-orig.so`（sha256 `ee284e44…0b7f01`，md5 `133e801f53b4eca60359dd77c7127d03` = 包 `md5sums` 记录值）。
+2. `dpkg-divert --package elden-mesa-turnip-lazyfix --divert /usr/lib/aarch64-linux-gnu/libvulkan_freedreno.so.dpkg-dist --rename /usr/lib/aarch64-linux-gnu/libvulkan_freedreno.so`（rc=0）。
+3. 把修复件放回规范路径：`out/denial-vulkan-fix-20261218/libvulkan_freedreno.lazyfix.so`（sha256 `a468fe1261182ea619c222d38e29cf33aea76904540df3bcbd1e3f2a7658c771`）。
+
+验证读数：
+
+| 项 | 读数 |
+|---|---|
+| `dpkg -V mesa-vulkan-drivers mesa-libgallium` | 无输出，rc=0 |
+| `dpkg-divert --list \| grep vulkan` | 1 条：`/usr/lib/aarch64-linux-gnu/libvulkan_freedreno.so` → `.dpkg-dist`，package = `elden-mesa-turnip-lazyfix` |
+| `.dpkg-dist` | sha256 `ee284e44…0b7f01`，md5 `133e801f…`（= 包 md5sums） |
+| 规范路径 | sha256 `a468fe12…8c771`（lazyfix 件） |
+| `apt-mark showhold` | 含 `mesa-vulkan-drivers`（另有 `mesa-libgallium`/`libegl-mesa0`/`libgl1-mesa-dri`/`libglx-mesa0`/`libgbm1`） |
+| 台账 | `versions/local-bins.tsv` 已登记（divert `elden-mesa-turnip-lazyfix`，到期 2027-03-31） |
+| 重载后会话 | `systemctl restart greetd` 后 `greetd` active、`NRestarts=0`、`deniald` 1 个；journal `vulkan_frames=100 gles_frames=0` |
+
+### 4.2 固件恢复生效验证（tplg / haptic / vpu）
+
+恢复后设备文件 sha256 与 `versions/firmware-manifest.tsv` 一致：tplg `c6fffdbc…`、haptic `7f81d4b1…`、vpu `9f6352d5…`。启动早期（文件恢复前）`dmesg` 只有 vpu 失败记录（`Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2`）。本轮重绑验证：
+
+| 固件 | 验证动作 | 读数 |
+|---|---|---|
+| vpu | `echo aa00000.video-codec > /sys/bus/platform/drivers/qcom-iris/{unbind,bind}`；`v4l2-ctl -d /dev/video17 --info` | unbind/bind rc=0；`Driver name: iris_driver` / `Card type: Iris Decoder`；dmesg 无新增 firmware 失败 |
+| haptic | 6-005a/6-005b 走 `aw86927-haptics` unbind/bind；`systemctl restart elden-hapticd`；`vibrate 100 1` | unbind/bind rc=0；input `event2/event3` 重建；`elden-hapticd` active；`vibrate` rc=0，`rumble ON` 两马达 |
+| tplg | 作为 user 1001 `pw-play /tmp/t.wav`（440 Hz 0.1 s） | rc=0；dmesg 无新增 audio/asoc/q6apm 错误 |
+
+### 4.3 Mesa `mesa-26.1` backport 查重（`78f9b71d`）
+
+查询（GitLab API `gitlab.freedesktop.org/api/v4/projects/mesa%2Fmesa`，2026-12-19）：
+
+- 提交 `78f9b71dd7c15a5c2245ce897e4641c0a63357ff`（`vulkan: commonize VK_EXT_device_memory_report`，MR !42828，2026-10-02 merged）：containing branches = `main` / `26.3` / `staging/26.3`；**不含 `26.1` 与 `26.2`**。
+- 分支 head：`26.1` = `c5ec97122e`（2026-08-19 `docs: add sha sum for 26.1.8`）< 修复日期 2026-10-02；`26.2` = `94d50afc13`（2026-11-25 `docs: add sha sum for 26.2.8`）；`26.3` = `fe31263565`（2026-12-09）。
+- 源码核对：`mesa-26.1.8` 与 `mesa-26.2.8` 的 `src/freedreno/vulkan/tu_device.cc` 仍是旧行 `vk_emit_device_memory_report(&device->vk, type, mem->bo->unique_id, mem->bo->size, ...)`；`26.2` 分支同样未含。
+- 结论：`mesa-26.1` 已于 26.1.8（2026-08-19）结束维护，修复（2026-10-02）晚于 EOL；MR !42828 只针对 `main` 且是跨 7 驱动公共化重构，不适合向 EOL 分支提稳定回移。**不改提 mesa-26.1 backport**；等 Debian 升到含修复的 Mesa（或跳到 26.3+）即可撤销本 divert。
