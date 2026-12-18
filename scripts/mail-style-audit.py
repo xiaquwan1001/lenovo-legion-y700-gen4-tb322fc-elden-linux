@@ -30,6 +30,10 @@
     M7 过程承诺/表态句      `understood`/`i'll keep it brief`/`from now on`/`thanks for
                            your patience` 一族：1 → warn，≥2 → 判红
                            （「validating its user」的典型形态：只承诺改进流程，不谈代码）
+    M8 本地树/机器日志     引用 `commit <sha>`（本地提交 reviewer 无法复核）或贴带时间戳的
+                           原始日志行 → 判红（Thinh 2026-12-18：I can't review commits in
+                           your local tree / Responding to review with agent output wastes
+                           reviewers' time）
 
 判据来源全部可核：Marco Giunta 2026-12-10 17:57 UTC+8 那封（INBOX seq 12364 的引用块，
 解码后的 `> ` 段就是逐字原文）。
@@ -147,6 +151,13 @@ PROCESS_RE = re.compile(
     r"|thanks?\s+(?:again\s+)?for\s+your\s+(?:patience|engagement|understanding|time)"
     r"|\bi\s+appreciate\b|\bkeep\s+it\s+brief\b|\bi'?ll\s+keep\s+this\s+short\b")
 PROCESS_RED = 2
+
+# M8：本地树 commit / 原始机器日志行（Thinh 2026-12-18）。
+# 判红：本地 commit hash 不是 reviewer 树里的东西；带时间戳的 dump 是 agent 输出形态。
+LOCAL_COMMIT_RE = re.compile(r"(?i)\bcommits?\b[^\n]{0,40}\b[0-9a-f]{7,40}\b")
+RAW_LOG_LINE_RE = re.compile(
+    r"\b\d{1,2}:\d{2}:\d{2}\b.*(?:=|\bout\s+(?:low|high)\b)"
+    r"|\bgpio\d+\b.*\b(?:out|in)\s+(?:low|high)\b")
 
 WORD_RE = re.compile(r"[a-z0-9][a-z0-9'_.-]*")
 
@@ -334,6 +345,25 @@ def audit_reply(path, thread_path=None):
                          % (len(proc), ", ".join(proc))))
     elif proc:
         findings.append(("WARN", "M7", "过程表态 %r" % proc[0]))
+
+    # ---- M8 本地树 commit / 机器日志 dump
+    local_commits, log_lines = [], []
+    for ln in raw_own:
+        for mm in LOCAL_COMMIT_RE.finditer(ln):
+            local_commits.append(mm.group(0).strip())
+        if RAW_LOG_LINE_RE.search(ln):
+            log_lines.append(ln.strip()[:100])
+    m["local_commits"], m["raw_log_lines"] = local_commits, log_lines
+    if local_commits:
+        findings.append(("RED", "M8",
+                         "引用本地树 commit（%s）——reviewer 看不到你的本地提交；"
+                         "改成投到列表的补丁号/MID 或公开 URL"
+                         % ", ".join(local_commits[:3])))
+    if log_lines:
+        findings.append(("RED", "M8",
+                         "贴原始机器日志行 %d 条（%s）——回信写结论与 1-2 行证据指针，"
+                         "不贴时间戳 dump"
+                         % (len(log_lines), log_lines[0])))
 
     # ---- 基座层：msg-style-check 的 R7-R10（同一封，quiet 版）
     base = MSG.reply_findings(path, quiet=True)
@@ -544,6 +574,10 @@ MUTATIONS = [
      "Both items are fixed and the whitelist is removed.\n", "M5", "RED"),
     ("M7 过程承诺两句",
      GOOD_REPLY + "\nUnderstood.  I'll keep it brief from now on.\n", "M7", "RED"),
+    ("M8 引用本地树 commit",
+     GOOD_REPLY + "\nThe new driver is in commit 4eeda2fc9.\n", "M8", "RED"),
+    ("M8 贴机器日志时间戳",
+     GOOD_REPLY + "\n18:06:28 gpio29 out high, udc configured, high-speed.\n", "M8", "RED"),
 ]
 
 
@@ -588,7 +622,7 @@ def selftest():
         for desc, text, rule, _lvl in MUTATIONS:
             saved = {k: globals()[k] for k in
                      ("AFFIRM_RED_RE", "PARROT_N_RED", "THANKS_RED", "SELF_CERT_RE",
-                      "CLAIM_RE", "PROCESS_RED")}
+                      "CLAIM_RE", "PROCESS_RED", "LOCAL_COMMIT_RE", "RAW_LOG_LINE_RE")}
             disable = {
                 "M1": {"PARROT_N_RED": 99},
                 "M2": {"AFFIRM_RED_RE": re.compile(r"(?!)")},
@@ -596,6 +630,8 @@ def selftest():
                 "M4": {"SELF_CERT_RE": re.compile(r"(?!)")},
                 "M5": {"CLAIM_RE": re.compile(r"(?!)")},
                 "M7": {"PROCESS_RED": 99},
+                "M8": {"LOCAL_COMMIT_RE": re.compile(r"[^\s\S]"),
+                       "RAW_LOG_LINE_RE": re.compile(r"[^\s\S]")},
             }[rule]
             for k, v in disable.items():
                 if k in saved:

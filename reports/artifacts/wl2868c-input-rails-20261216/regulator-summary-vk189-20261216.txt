@@ -1,0 +1,115 @@
+ regulator                      use open bypass  opmode voltage current     min     max
+---------------------------------------------------------------------------------------
+ regulator-dummy                  1   10      0 unknown     0mV     0mA     0mV     0mV 
+    3d00000.gpu-vddcx             0                                 0mA     0mV     0mV
+    3d00000.gpu-vdd               0                                 0mA     0mV     0mV
+    vreg_s4g_0p75                 0    0      0    fast   300mV     0mA   300mV   900mV 
+    camera_ldo1                   0    1      0 unknown  1128mV     0mA  1128mV  1128mV 
+       11-0056-dvdd               0                                 0mA     0mV     0mV
+    camera_ldo2                   0    1      0 unknown  1288mV     0mA  1288mV  1288mV 
+       12-0031-dvdd               0                                 0mA     0mV     0mV
+    camera_ldo3                   0    1      0 unknown  2816mV     0mA  2816mV  2816mV 
+       12-0031-avdd               0                                 0mA     0mV     0mV
+    camera_ldo4                   0    1      0 unknown  2824mV     0mA  2824mV  2824mV 
+       11-0056-avdd               0                                 0mA     0mV     0mV
+    camera_ldo5                   0    1      0 unknown  2808mV     0mA  2808mV  2808mV 
+       11-000c-vdd                0                                 0mA     0mV     0mV
+    ldo6                          0    0      0 unknown  2800mV     0mA     0mV     0mV 
+    camera_ldo7                   0    3      0 unknown  1800mV     0mA  1800mV  1800mV 
+       12-0031-dovdd              0                                 0mA     0mV     0mV
+       11-0056-dovdd              0                                 0mA     0mV     0mV
+       11-000c-vddio              0                                 0mA     0mV     0mV
+ vph_pwr                          8   12      0 unknown  3700mV     0mA  3700mV  3700mV 
+    vreg_s7i_1p2                  5    7      0    fast  1312mV     0mA  1224mV  1340mV 
+       wcn7861-pmu-vddrfa1p2      1                                 0mA  1312mV  1340mV
+       vreg_l1i_1p2               0    0      0  normal  1200mV     0mA  1200mV  1200mV 
+       vreg_l2i_1p2               1    1      0  normal  1200mV     0mA  1200mV  1200mV 
+          audio-codec-vdd-px      1                                 0mA     0mV     0mV
+       vreg_l1d_1p2               1    1      0  normal  1200mV     0mA  1200mV  1200mV 
+          1d84000.ufs-vccq        1                              1200mA     0mV     0mV
+       vreg_l2j_1p2               0    0      0  normal  1200mV     0mA  1200mV  1200mV 
+       vreg_l3g_1p2               6   13      0  normal  1200mV     0mA  1200mV  1256mV 
+          ad27000.isp-vdd-csiphy5-1p2   0                                14mA*    0mV     0mV
+          ad27000.isp-vdd-csiphy4-1p2   0                                14mA*    0mV     0mV
+          ad27000.isp-vdd-csiphy3-1p2   0                                14mA*    0mV     0mV
+          ad27000.isp-vdd-csiphy2-1p2   0                                14mA*    0mV     0mV
+          ad27000.isp-vdd-csiphy1-1p2   0                                14mA*    0mV     0mV
+          ad27000.isp-vdd-csiphy0-1p2   0                                14mA*    0mV     0mV
+          88e3000.phy-vdda12      1                                 0mA     0mV     0mV
+          1c00000.pcie-vddpe-3v3   1                                 0mA     0mV     0mV
+          1c06000.phy-vdda-pll    1                                 0mA     0mV     0mV
+          1d80000.phy-vdda-pll    0                                18mA*    0mV     0mV
+          88e8000.phy-vdda-phy    1                                21mA     0mV     0mV
+          ae96000.dsi-vdda        1                                16mA     0mV     0mV
+          ae94000.dsi-vdda        1                                16mA     0mV     0mV
+       vreg_l2f_1p2               1    1      0  normal  1200mV     0mA  1200mV  1200mV 
+          wcn7861-pmu-vddio1p2    1                                30mA  1200mV  1200mV
+    vreg_s8i_0p9                  0    0      0    fast   900mV     0mA   900mV   972mV 
+    vreg_s1d_0p97                 3    6      0    fast   880mV     0mA   880mV  1100mV 
+       vreg_l3i_0p88              2    4      0  normal   880mV     0mA   880mV   912mV 
+          ad27000.isp-vdd-csiphy4-0p9   0                               148mA*    0mV     0mV
+          ad27000.isp-vdd-csiphy2-0p9   0                               148mA*    0mV     0mV
+          ae97000.phy-vdds        1                                98mA     0mV     0mV
+          ae95000.phy-vdds        1                                98mA     0mV     0mV
+       vreg_l2d_0p88              2    2      0  normal   880mV     0mA   880mV   912mV 
+          88e3000.phy-vdd         1                                 0mA     0mV     0mV
+          88e8000.phy-vdda-pll    1                                36mA     0mV     0mV
+       vreg_l3d_0p88              0    0      0  normal   880mV     0mA   880mV   920mV 
+       vreg_l1j_0p91              0    1      0    idle   880mV     0mA   880mV   920mV 
+          1d80000.phy-vdda-phy    0                               213mA*    0mV     0mV
+       vreg_l1g_0p91              0    0      0  normal   912mV     0mA   912mV   936mV 
+       vreg_l1f_0p88              2    6      0  normal   880mV     0mA   880mV   920mV 
+          ad27000.isp-vdd-csiphy5-0p9   0                               148mA*    0mV     0mV
+          ad27000.isp-vdd-csiphy3-0p9   0                               148mA*    0mV     0mV
+          ad27000.isp-vdd-csiphy1-0p9   0                               148mA*    0mV     0mV
+          ad27000.isp-vdd-csiphy0-0p9   0                               148mA*    0mV     0mV
+          1c00000.pcie-vdda       1                                 0mA     0mV     0mV
+          1c06000.phy-vdda-phy    1                                 0mA     0mV     0mV
+    vreg_s3d_1p2                  0    0      0    fast  1200mV     0mA  1200mV  1300mV 
+    vreg_s4d_0p85                 1    1      0    fast   876mV     0mA   500mV  1036mV 
+       wcn7861-pmu-vddaon         1                                 0mA   876mV  1036mV
+    vreg_s1g_0p5                  0    0      0    fast   300mV     0mA   300mV   700mV 
+    vreg_s2j_1p1                  0    0      0    fast  1000mV     0mA  1000mV  1100mV 
+    vreg_s3g_1p8                  3    7      0    idle  1864mV     0mA  1856mV  2000mV 
+       wcn7861-pmu-vddrfa1p8      1                                 0mA  1860mV  2000mV
+       vreg_l2g_1p8               0    0      0  normal  1200mV     0mA  1200mV  1856mV 
+       vreg_l3f_1p8               1    1      0  normal  1800mV     0mA  1800mV  1800mV 
+          wcn7861-pmu-vddio       1                                30mA  1800mV  1800mV
+       vreg_l1b_1p8               0    0      0  normal  1800mV     0mA  1800mV  1800mV 
+       vreg_l4b_1p8               0    0      0  normal  1800mV     0mA  1800mV  1800mV 
+       vreg_l10b_1p8              0    0      0  normal  1800mV     0mA  1800mV  1800mV 
+       vreg_l15b_1p8              4    5      0  normal  1800mV     0mA  1800mV  1800mV 
+          c400000.spmi:pmic@7:phy@fd00-vdd18   0                                 0mA     0mV     0mV
+          5-004f-vdd1v8           1                                55mA     0mV     0mV
+          audio-codec-vdd-buck    1                                 0mA     0mV     0mV
+          audio-codec-vdd-io      1                                 0mA     0mV     0mV
+          audio-codec-vdd-rxtx    1                                 0mA     0mV     0mV
+    vreg_s3j_1p1                  0    0      0    fast  1000mV     0mA  1000mV  1100mV 
+    vreg_s5f_0p5                  2    2      0    fast   876mV     0mA   500mV  1000mV 
+       wcn7861-pmu-vdddig         1                                 0mA   876mV  1000mV
+       wcn7861-pmu-vdd            1                                 0mA   876mV  1000mV
+    vreg_bob1                     6   11      0    fast  3032mV     0mA  3032mV  3992mV 
+       5-0043-vcc                 1                                 0mA     0mV     0mV
+       5-0042-vcc                 1                                 0mA     0mV     0mV
+       audio-codec-vdd-mic-bias   1                                 0mA     0mV     0mV
+       vreg_l2b_3p0               0    0      0  normal  3008mV     0mA  3008mV  3048mV 
+       vreg_l5b_3p1               1    2      0  normal  3104mV     0mA  3104mV  3144mV 
+          c400000.spmi:pmic@7:phy@fd00-vdd3   0                                 0mA     0mV     0mV
+          5-004f-vdd3v3           1                                11mA     0mV     0mV
+       vreg_l6b_1p8               0    0      0  normal  1800mV     0mA  1800mV  3008mV 
+       vreg_l7b_1p8               0    0      0  normal  1800mV     0mA  1800mV  3008mV 
+       vreg_l8b_1p8               1    1      0  normal  3000mV     0mA  1800mV  3008mV 
+          8804000.mmc-vqmmc       1                               325mA  3000mV  3008mV
+       vreg_l9b_2p9               1    1      0  normal  3000mV     0mA  2960mV  3008mV 
+          8804000.mmc-vmmc        1                               800mA  3000mV  3008mV
+       vreg_l14b_3p2              0    0      0  normal  3200mV     0mA  3200mV  3200mV 
+       vreg_l16b_2p8              0    0      0  normal  2800mV     0mA  2800mV  2800mV 
+    vreg_bob2                     1    1      0    fast  3000mV     0mA  3000mV  3000mV 
+       vreg_l17b_2p5              1    1      0  normal  2504mV     0mA  2504mV  2504mV 
+          1d84000.ufs-vcc         1                              1300mA     0mV     0mV
+ vreg_1v8_vddio                   2    1      0 unknown  1800mV     0mA  1800mV  1800mV 
+    ae94000.dsi.0-vddio           1                                 0mA     0mV     0mV
+ vreg_6v1_vsp                     2    1      0 unknown  6100mV     0mA  6100mV  6100mV 
+    ae94000.dsi.0-vsp             1                                 0mA     0mV     0mV
+ vreg_5v8_vsn                     2    1      0 unknown  5800mV     0mA  5800mV  5800mV 
+    ae94000.dsi.0-vsn             1                                 0mA     0mV     0mV

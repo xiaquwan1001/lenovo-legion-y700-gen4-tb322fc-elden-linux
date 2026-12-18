@@ -1,0 +1,499 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 17 Dec 2026 10:37:44 +0800
+Subject: [PATCH] output: Add output transition animation
+
+When the output mode, scale or transform changes, snapshot the old scene before the commit and cross-fade it into a snapshot of the new layout once the layer surfaces have re-laid out. The old snapshot is scaled to fit (a no-op for transform changes, fitting for mode changes) and slightly shrunk while fading out.
+
+The transition duration is read from the new output-transition-duration GSetting (0 disables it) so no animation length is hardcoded. Snapshots use the wlroots render-pass API only (wlr_allocator_create_buffer + wlr_texture_from_buffer), no raw GL and no readback.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+
+Assisted-by: pi coding agent (LLM)
+---
+ data/mobi.phosh.phoc.gschema.xml |   9 +
+ src/output.c                     | 368 ++++++++++++++++++++++++++++++-
+ src/server.c                     |   9 +
+ src/server.h                     |   1 +
+ 4 files changed, 384 insertions(+), 3 deletions(-)
+
+diff --git a/data/mobi.phosh.phoc.gschema.xml b/data/mobi.phosh.phoc.gschema.xml
+index c99e4fa..a329c8d 100644
+--- a/data/mobi.phosh.phoc.gschema.xml
++++ b/data/mobi.phosh.phoc.gschema.xml
+@@ -17,6 +17,15 @@
+         don't hide.
+       </description>
+     </key>
++
++    <key name="output-transition-duration" type="u">
++      <default>250</default>
++      <summary>Output transition duration</summary>
++      <description>
++        Duration in milliseconds of the crossfade when the output mode,
++        scale or transform changes. 0 disables the transition.
++      </description>
++    </key>
+   </schema>
+ 
+   <!-- Legacy schema -->
+diff --git a/src/output.c b/src/output.c
+index 03c0ecc..5681e09 100644
+--- a/src/output.c
++++ b/src/output.c
+@@ -33,9 +33,15 @@
+ #include <wlr/types/wlr_output_layout.h>
+ #include <wlr/types/wlr_output_power_management_v1.h>
+ #include <wlr/types/wlr_xdg_shell.h>
++#include <wlr/render/allocator.h>
++#include <wlr/render/drm_format_set.h>
++#include <wlr/render/gles2.h>
+ #include <wlr/util/region.h>
+ #include <wlr/util/transform.h>
+ 
++#include <drm_fourcc.h>
++#include <math.h>
++
+ enum {
+   PROP_0,
+   PROP_WLR_OUTPUT,
+@@ -75,6 +81,14 @@ typedef struct _PhocOutputPrivate {
+   PhocLayoutTransaction *transaction;
+   gboolean modeset_freeze;
+ 
++  /* Output transition animation (render-pass snapshots) */
++  struct wlr_texture    *transition_old_tex;
++  struct wlr_texture    *transition_new_tex;
++  gboolean               transition_active;
++  gint64                 transition_fade_start;
++  guint                  transition_duration_ms;
++  guint                  transition_flags;
++
+   GSList  *blings;          /* (element-type: PhocBling) */
+   GSList  *debug_damage;    /* (element-type: PhocDebugDamageRegion) */
+ 
+@@ -575,6 +589,341 @@ render_cutouts (PhocOutput *self, PhocRenderContext *ctx)
+ }
+ 
+ 
++#define OUTPUT_TRANSITION_ZOOM      0.06
++#define OUTPUT_TRANSITION_TIMEOUT_US (4 * G_USEC_PER_SEC)
++
++typedef enum {
++  PHOC_OUTPUT_TRANSITION_TRANSFORM = 1 << 0,
++  PHOC_OUTPUT_TRANSITION_MODE      = 1 << 1,
++  PHOC_OUTPUT_TRANSITION_SCALE     = 1 << 2,
++} PhocOutputTransitionFlags;
++
++static void
++phoc_output_transition_reset (PhocOutput *self)
++{
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++
++  priv->transition_active = FALSE;
++  priv->transition_fade_start = 0;
++  priv->transition_duration_ms = 0;
++  priv->transition_flags = 0;
++  g_clear_pointer (&priv->transition_old_tex, wlr_texture_destroy);
++  g_clear_pointer (&priv->transition_new_tex, wlr_texture_destroy);
++}
++
++static void
++phoc_output_clear_transition (PhocOutput *self)
++{
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++
++  phoc_output_transition_reset (self);
++  wlr_damage_ring_add_whole (&priv->damage_ring);
++  wlr_output_schedule_frame (self->wlr_output);
++}
++
++/*
++ * Render what the output currently shows into an offscreen buffer and return
++ * it as a wlroots texture. This only uses the wlroots render pass API: no raw
++ * GL, no pixel readback, and the buffer is locked for the lifetime of the
++ * texture.
++ */
++static struct wlr_texture *
++phoc_output_snapshot_scene (PhocOutput *self)
++{
++  PhocServer *server = phoc_server_get_default ();
++  PhocRenderer *renderer = phoc_server_get_renderer (server);
++  struct wlr_output *wlr_output = self->wlr_output;
++  struct wlr_renderer *wlr_renderer = wlr_output->renderer;
++  struct wlr_allocator *allocator = phoc_renderer_get_wlr_allocator (renderer);
++  const struct wlr_drm_format_set *formats;
++  const struct wlr_drm_format *fmt = NULL;
++  struct wlr_drm_format_set linear = {0};
++  struct wlr_buffer *buffer = NULL;
++  struct wlr_render_pass *pass;
++  struct wlr_texture *texture;
++  pixman_region32_t damage;
++  PhocRenderContext ctx;
++  int w = wlr_output->width, h = wlr_output->height;
++
++  if (!wlr_renderer || !wlr_renderer_is_gles2 (wlr_renderer) ||
++      !allocator || w <= 0 || h <= 0)
++    return NULL;
++
++  /* Prefer a primary (scanout) format so the snapshot dmabuf uses the same
++   * modifier/tiling class the driver already renders into every frame. */
++  formats = wlr_output_get_primary_formats (wlr_output, allocator->buffer_caps);
++  if (formats)
++    fmt = wlr_drm_format_set_get (formats, DRM_FORMAT_XRGB8888);
++  if (!fmt && formats)
++    fmt = wlr_drm_format_set_get (formats, DRM_FORMAT_ARGB8888);
++  if (fmt)
++    buffer = wlr_allocator_create_buffer (allocator, w, h, fmt);
++  if (!buffer) {
++    wlr_drm_format_set_add (&linear, DRM_FORMAT_XRGB8888, DRM_FORMAT_MOD_LINEAR);
++    fmt = wlr_drm_format_set_get (&linear, DRM_FORMAT_XRGB8888);
++    if (fmt)
++      buffer = wlr_allocator_create_buffer (allocator, w, h, fmt);
++    wlr_drm_format_set_finish (&linear);
++  }
++  if (!buffer) {
++    g_warning ("Output transition: failed to allocate snapshot buffer");
++    return NULL;
++  }
++
++  pass = wlr_renderer_begin_buffer_pass (wlr_renderer, buffer, NULL);
++  if (!pass) {
++    /* wlr_allocator_create_buffer() hands over an unlocked buffer: the
++     * creator owns a drop, not a lock (wlr_buffer_init leaves n_locks == 0). */
++    wlr_buffer_drop (buffer);
++    return NULL;
++  }
++
++  /* phoc_renderer_render_output() expects damage in buffer-local coordinates
++   * (it transforms boxes with phoc_output_transform_box() before testing them
++   * against ctx->damage, like the damage ring does during normal rendering).
++   * The snapshot buffer is w x h = the native output size; the transformed
++   * resolution swaps width and height for 90/270 rotations, which would leave
++   * the bottom (h - w) rows unrendered and black. */
++  pixman_region32_init_rect (&damage, 0, 0, w, h);
++  ctx = (PhocRenderContext){
++    .output = self,
++    .damage = &damage,
++    .alpha = 1.0,
++    .render_pass = pass,
++  };
++  phoc_renderer_render_output (renderer, self, &ctx);
++  render_cutouts (self, &ctx);
++  pixman_region32_fini (&damage);
++
++  if (!wlr_render_pass_submit (pass)) {
++    wlr_buffer_drop (buffer);
++    return NULL;
++  }
++
++  /* wlr_texture_from_buffer() locks the buffer for the lifetime of the
++   * texture, so the snapshot stays valid until the animation ends. */
++  texture = wlr_texture_from_buffer (wlr_renderer, buffer);
++  wlr_buffer_drop (buffer);
++  if (!texture)
++    g_warning ("Output transition: failed to create snapshot texture");
++  return texture;
++}
++
++static gboolean
++phoc_output_mode_changed (PhocOutput                    *self,
++                          const struct wlr_output_state *pending)
++{
++  struct wlr_output *wlr_output = self->wlr_output;
++  int width, height, refresh;
++
++  if (!(pending->committed & WLR_OUTPUT_STATE_MODE))
++    return FALSE;
++
++  switch (pending->mode_type) {
++  case WLR_OUTPUT_STATE_MODE_FIXED:
++    if (!pending->mode)
++      return FALSE;
++    width = pending->mode->width;
++    height = pending->mode->height;
++    refresh = pending->mode->refresh;
++    break;
++  case WLR_OUTPUT_STATE_MODE_CUSTOM:
++    width = pending->custom_mode.width;
++    height = pending->custom_mode.height;
++    refresh = pending->custom_mode.refresh;
++    break;
++  default:
++    return FALSE;
++  }
++
++  if (wlr_output->current_mode) {
++    return wlr_output->current_mode->width != width ||
++           wlr_output->current_mode->height != height ||
++           wlr_output->current_mode->refresh != refresh;
++  }
++
++  return wlr_output->width != width || wlr_output->height != height;
++}
++
++static guint
++phoc_output_pending_transition_flags (PhocOutput                    *self,
++                                      const struct wlr_output_state *pending)
++{
++  struct wlr_output *wlr_output = self->wlr_output;
++  guint flags = 0;
++
++  if ((pending->committed & WLR_OUTPUT_STATE_TRANSFORM) &&
++      pending->transform != wlr_output->transform)
++    flags |= PHOC_OUTPUT_TRANSITION_TRANSFORM;
++  if (phoc_output_mode_changed (self, pending))
++    flags |= PHOC_OUTPUT_TRANSITION_MODE;
++  if ((pending->committed & WLR_OUTPUT_STATE_SCALE) &&
++      !G_APPROX_VALUE (pending->scale, wlr_output->scale, DBL_EPSILON))
++    flags |= PHOC_OUTPUT_TRANSITION_SCALE;
++
++  return flags;
++}
++
++/*
++ * Called right before a new mode, scale or transform is committed: snapshot the
++ * current frame so we can cross-fade to the new layout once the layer surfaces
++ * re-laid out. For transform changes scanout shows the frozen frame in the new
++ * orientation; for mode changes the old snapshot is scaled to fit the new mode.
++ */
++static gboolean
++phoc_output_begin_transition (PhocOutput *self, const struct wlr_output_state *pending)
++{
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++  struct wlr_output *wlr_output = self->wlr_output;
++  PhocServer *server = phoc_server_get_default ();
++  guint flags, duration_ms;
++
++  if (!wlr_output->enabled || wlr_output->width <= 0 || wlr_output->height <= 0)
++    return FALSE;
++
++  flags = phoc_output_pending_transition_flags (self, pending);
++  if (!flags)
++    return FALSE;
++
++  duration_ms = phoc_server_get_output_transition_duration (server);
++  if (duration_ms == 0)
++    return FALSE;
++
++  phoc_output_transition_reset (self);
++
++  priv->transition_old_tex = phoc_output_snapshot_scene (self);
++  if (!priv->transition_old_tex)
++    return FALSE;
++
++  priv->transition_active = TRUE;
++  priv->transition_fade_start = 0;
++  priv->transition_duration_ms = duration_ms;
++  priv->transition_flags = flags;
++  g_debug ("Starting output transition (flags: 0x%x, duration: %ums)",
++           flags, duration_ms);
++  return TRUE;
++}
++
++static double
++transition_ease_in_out_cubic (double t)
++{
++  return t < 0.5 ? 4 * t * t * t : 1 - pow (-2 * t + 2, 3) / 2;
++}
++
++/* Returns TRUE if the frame was handled by the transition animation */
++static gboolean
++phoc_output_draw_transition (PhocOutput *self)
++{
++  PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
++  struct wlr_output *wlr_output = self->wlr_output;
++  int w = wlr_output->width, h = wlr_output->height;
++  gint64 now = g_get_monotonic_time ();
++  double anim_ms = priv->transition_duration_ms;
++  double p, ease, zoom, fit;
++  float alpha_old, alpha_new = 1.0f;
++  struct wlr_box old_box;
++  struct wlr_output_state pending;
++  struct wlr_render_pass *pass;
++  struct wlr_buffer *buffer;
++  pixman_region32_t damage;
++
++  if (!priv->transition_active)
++    return FALSE;
++
++  /* Phase 1: keep the frozen last frame on screen until the layer surfaces
++   * have re-laid out (bounded by the layout transaction timeout). */
++  if (priv->modeset_freeze)
++    return TRUE;
++
++  if (!priv->transition_new_tex) {
++    /* Phase 2 starts: snapshot the new layout once */
++    priv->transition_new_tex = phoc_output_snapshot_scene (self);
++    if (!priv->transition_new_tex) {
++      phoc_output_clear_transition (self);
++      return FALSE;
++    }
++    priv->transition_fade_start = now;
++  }
++
++  p = (now - priv->transition_fade_start) / 1000.0 / anim_ms;
++  if (p >= 1.0 || now - priv->transition_fade_start > OUTPUT_TRANSITION_TIMEOUT_US) {
++    phoc_output_clear_transition (self);
++    return FALSE;
++  }
++  ease = transition_ease_in_out_cubic (p);
++  zoom = 1.0 - OUTPUT_TRANSITION_ZOOM * ease;
++  alpha_old = (float) (1.0 - ease);
++
++  wlr_output_state_init (&pending);
++  pixman_region32_init_rect (&damage, 0, 0, w, h);
++  wlr_output_state_set_damage (&pending, &damage);
++
++  if (!wlr_output_configure_primary_swapchain (wlr_output, &pending,
++                                               &wlr_output->swapchain))
++    goto out;
++  buffer = wlr_swapchain_acquire (wlr_output->swapchain);
++  if (!buffer)
++    goto out;
++  pass = wlr_renderer_begin_buffer_pass (wlr_output->renderer, buffer, NULL);
++  if (!pass) {
++    wlr_buffer_unlock (buffer);
++    goto out;
++  }
++
++  wlr_render_pass_add_rect (pass, &(struct wlr_render_rect_options){
++    .color = { 0.0f, 0.0f, 0.0f, 1.0f },
++    .blend_mode = WLR_RENDER_BLEND_MODE_NONE,
++  });
++
++  /* New layout underneath (already rendered for the new output transform),
++   * the old frame on top, fading out while it shrinks slightly. The DRM
++   * output transform changed at commit time, so the frozen old frame is
++   * shown rotated into the new orientation by scanout. */
++  wlr_render_pass_add_texture (pass, &(struct wlr_render_texture_options){
++    .texture = priv->transition_new_tex,
++    .dst_box = { .width = w, .height = h },
++    .alpha = &alpha_new,
++    .transform = WL_OUTPUT_TRANSFORM_NORMAL,
++    .filter_mode = WLR_SCALE_FILTER_BILINEAR,
++    .blend_mode = WLR_RENDER_BLEND_MODE_PREMULTIPLIED,
++  });
++
++  /* Fit the old frame into the new output (identical dimensions for transform
++   * changes, scaled to fit on mode changes) and shrink it slightly. */
++  fit = MIN ((double)w / priv->transition_old_tex->width,
++             (double)h / priv->transition_old_tex->height);
++  old_box = (struct wlr_box){
++    .width = (int) lround (priv->transition_old_tex->width * fit * zoom),
++    .height = (int) lround (priv->transition_old_tex->height * fit * zoom),
++  };
++  old_box.x = (w - old_box.width) / 2;
++  old_box.y = (h - old_box.height) / 2;
++  wlr_render_pass_add_texture (pass, &(struct wlr_render_texture_options){
++    .texture = priv->transition_old_tex,
++    .dst_box = old_box,
++    .alpha = &alpha_old,
++    .transform = WL_OUTPUT_TRANSFORM_NORMAL,
++    .filter_mode = WLR_SCALE_FILTER_BILINEAR,
++    .blend_mode = WLR_RENDER_BLEND_MODE_PREMULTIPLIED,
++  });
++
++  if (!wlr_render_pass_submit (pass)) {
++    wlr_buffer_unlock (buffer);
++    goto out;
++  }
++  wlr_output_state_set_buffer (&pending, buffer);
++  wlr_buffer_unlock (buffer);
++
++  wlr_output_commit_state (wlr_output, &pending);
++
++ out:
++  pixman_region32_fini (&damage);
++  wlr_output_state_finish (&pending);
++  wlr_output_schedule_frame (wlr_output);
++  return TRUE;
++}
++
++
+ PHOC_TRACE_NO_INLINE static void
+ phoc_output_draw (PhocOutput *self)
+ {
+@@ -592,6 +941,9 @@ phoc_output_draw (PhocOutput *self)
+   if (!wlr_output->enabled)
+     return;
+ 
++  if (phoc_output_draw_transition (self))
++    return;
++
+   /* Mode/transform change in progress: keep showing the last frame */
+   if (priv->modeset_freeze)
+     return;
+@@ -770,9 +1122,13 @@ phoc_output_handle_commit (struct wl_listener *listener, void *data)
+     update_output_manager_config (desktop);
+   }
+ 
+-  if (event->state->committed & WLR_OUTPUT_STATE_ENABLED && self->wlr_output->enabled) {
+-    priv->gamma_lut_changed = TRUE;
+-    wlr_output_schedule_frame (self->wlr_output);
++  if (event->state->committed & WLR_OUTPUT_STATE_ENABLED) {
++    if (self->wlr_output->enabled) {
++      priv->gamma_lut_changed = TRUE;
++      wlr_output_schedule_frame (self->wlr_output);
++    } else {
++      phoc_output_clear_transition (self);
++    }
+   }
+ 
+   if (event->state->committed & WLR_OUTPUT_STATE_SCALE)
+@@ -1148,6 +1504,8 @@ phoc_output_finalize (GObject *object)
+   PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
+   PhocDesktop *desktop = phoc_server_get_desktop (phoc_server_get_default ());
+ 
++  phoc_output_transition_reset (self);
++
+   self->wlr_output->data = NULL;
+   self->wlr_output = NULL;
+ 
+@@ -2053,7 +2411,11 @@ output_manager_apply_config (PhocDesktop                        *desktop,
+     if (test_only) {
+       ok &= wlr_output_test_state (wlr_output, &pending);
+     } else {
++      phoc_output_begin_transition (output, &pending);
++
+       ok &= wlr_output_commit_state (wlr_output, &pending);
++      if (!ok)
++        phoc_output_clear_transition (output);
+ 
+       phoc_output_set_layout_pos (output, oc);
+ 
+diff --git a/src/server.c b/src/server.c
+index 51a9cfe..65d5afa 100644
+--- a/src/server.c
++++ b/src/server.c
+@@ -1106,6 +1106,15 @@ phoc_server_get_use_focus_frame (PhocServer *self)
+   return g_settings_get_boolean (self->settings, "focus-frame");
+ }
+ 
++
++guint
++phoc_server_get_output_transition_duration (PhocServer *self)
++{
++  g_assert (PHOC_IS_SERVER (self));
++
++  return g_settings_get_uint (self->settings, "output-transition-duration");
++}
++
+ /**
+  * phoc_server_get_xx_cutouts_manager:
+  * @self: the server
+diff --git a/src/server.h b/src/server.h
+index 23ec0a1..0a56540 100644
+--- a/src/server.h
++++ b/src/server.h
+@@ -86,6 +86,7 @@ void                   phoc_server_set_linux_dmabuf_surface_feedback (PhocServer
+                                                                       bool        enable);
+ gboolean               phoc_server_get_allow_input         (PhocServer *self);
+ gboolean               phoc_server_get_use_focus_frame     (PhocServer *self);
++guint                  phoc_server_get_output_transition_duration (PhocServer *self);
+ PhocXxCutoutsManager * phoc_server_get_xx_cutouts_manager  (PhocServer *self);
+ 
+ void                   phoc_server_notify_activity         (PhocServer *self,
+-- 
+2.53.0
+

@@ -1,0 +1,40 @@
+From 92a06eddb9eec8f19637a9043321927a5930858c Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Wed, 16 Dec 2026 21:43:07 +0800
+Subject: [PATCH 2/2] arm64: dts: qcom: sm8750-lenovo-elden: fix two DTS
+ comments
+
+Drop the redundant comment on the camera PMIC voltages.
+
+Describe the reserved GPIO ranges as reserved for the secure world, as
+sm8750-mtp and sm8750-qrd do.  The consumer of these GPIOs is not
+documented.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+index bdff3573b112c..188c18655158b 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -98,7 +98,6 @@ pmic@2f {
+ 		vsys-supply = <&wl2868c_vsys>;
+ 
+ 		regulators {
+-			/* Voltages include the offsets programmed by stock firmware. */
+ 			camera_ldo1: ldo1 {
+ 				regulator-name = "camera_ldo1";
+ 				regulator-min-microvolt = <1128000>;
+@@ -140,6 +139,7 @@ camera_ldo7: ldo7 {
+ };
+ 
+ &tlmm {
++	/* reserved for secure world */
+ 	gpio-reserved-ranges = <39 1>, <74 1>;
+ 
+ 	camera_pmic_default: camera-pmic-default-state {
+-- 
+2.53.0
+

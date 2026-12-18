@@ -1,0 +1,16 @@
+# 外发「口头支票」台账 —— scripts/promise-check.py 的唯一真源（doctor §66）。
+# 列（TAB，9 列）：id	promised_at	to	evidence	artifact	scheduled	state	sent_evidence	escalation
+#   promised_at  = 首次在外发邮件里作出承诺的 UTC 日期（YYYY-MM-DD）
+#   to           = 收件人（简写）
+#   evidence     = 承诺原文的 路径[:行号]（逗号可多件；必须存在且行号非空）
+#   artifact     = 承诺要投递的目录/件（相对仓库根；必须存在）
+#   scheduled    = 最早允许投递日（YYYY-MM-DD；open 行必填）
+#   state        = open / done / void
+#   sent_evidence= state=done/void 的实发/撤回证据 路径[:行号]（open 填 -）
+#   escalation   = none | human:H<nn> | pending:<id> | user:<YYYY-MM-DD>:<裁决文本>
+#                  open 且 scheduled 在未来时必须是 human:/pending:/user:（否则 §66 FAIL：
+#                  「口头支票未投递且排期未到 ⇒ 上报用户裁决是否提前排期」）
+# id 不复用；结果就地改 state（不删行）。
+id	promised_at	to	evidence	artifact	scheduled	state	sent_evidence	escalation
+P01	2026-12-15	Krzysztof Kozlowski <krzk@kernel.org>	out/mail-r108-mdss/reply-krzk-mdss.txt:25,out/mail-r108-mdss/reply-krzk-mdss.body.txt:12,out/mail-r114-krzk-mdss-20261216/reply-krzk-mdss.txt:19	patches/upstream/m8-mdss-v8-20261213	2026-12-18	done	patches/upstream/m8-mdss-v8-20261213/SENT.md:11	human:H58
+P02	2026-12-12	Marco Giunta <marco_giunta@outlook.it>	out/mail-r82/reply-marco-20261212.txt:65,out/mail-r82/reply-marco-20261212.txt:71	patches/upstream/aw88461-v2-20261220	2026-12-20	open	-	user:2026-12-12:用户 H45/H46 裁定留 12-20（不提前）

@@ -1,0 +1,4 @@
+# elden-dts-boot-draft-20261216 的 pre-image 基线 = qcom for-next 上 ca0eb21c2777 的板 DTS。
+# 本系列两枚都在 ca0eb21c2777 之上应用；显式传 --base ca0eb21c2777（preflight 会建/复用
+# send-preflight-apply-ca0eb21c2777 工作树）。第三列 = 补丁 index 行的 pre-image 缩写 sha。
+arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts	qcom@for-next	73f4452

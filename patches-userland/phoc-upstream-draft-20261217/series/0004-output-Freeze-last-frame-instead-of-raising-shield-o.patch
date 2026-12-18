@@ -1,0 +1,88 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 17 Dec 2026 10:37:38 +0800
+Subject: [PATCH] output: Freeze last frame instead of raising shield on
+ modeset
+
+When the output mode, scale or transform changes phoc raises the black output shield while the layer surfaces are re-configured. This makes a rotation a hard black flash until the layout transaction finishes.
+
+Keep the last presented frame on screen during the transaction instead and damage the whole output once the layer surfaces acked their new configure. Only freeze when the arrange actually started a transaction; the layout transaction still times out after 3s, so the freeze stays bounded.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+
+Assisted-by: pi coding agent (LLM)
+---
+ src/output.c | 31 ++++++++++++++++++++-----------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
+
+diff --git a/src/output.c b/src/output.c
+index c79c94b..03c0ecc 100644
+--- a/src/output.c
++++ b/src/output.c
+@@ -73,7 +73,7 @@ typedef struct _PhocOutputPrivate {
+   GQueue  *layer_surfaces[ZWLR_LAYER_SHELL_V1_LAYER_OVERLAY + 1];
+ 
+   PhocLayoutTransaction *transaction;
+-  gboolean modeset_shield;
++  gboolean modeset_freeze;
+ 
+   GSList  *blings;          /* (element-type: PhocBling) */
+   GSList  *debug_damage;    /* (element-type: PhocDebugDamageRegion) */
+@@ -124,14 +124,16 @@ on_transaction_active_changed (PhocOutput            *self,
+ {
+   PhocOutputPrivate *priv = phoc_output_get_instance_private (self);
+ 
+-  if (!priv->modeset_shield)
++  if (!priv->modeset_freeze)
+     return;
+ 
+   if (phoc_layout_transaction_is_active (transaction))
+     return;
+ 
+-  priv->modeset_shield = FALSE;
+-  phoc_output_lower_shield (self, PHOC_EASING_EASE_OUT_QUINT, 150);
++  /* Clients finished re-layouting: drop the frozen frame and repaint */
++  priv->modeset_freeze = FALSE;
++  wlr_damage_ring_add_whole (&priv->damage_ring);
++  wlr_output_schedule_frame (self->wlr_output);
+ }
+ 
+ 
+@@ -590,6 +592,10 @@ phoc_output_draw (PhocOutput *self)
+   if (!wlr_output->enabled)
+     return;
+ 
++  /* Mode/transform change in progress: keep showing the last frame */
++  if (priv->modeset_freeze)
++    return;
++
+   needs_frame = wlr_output->needs_frame;
+   needs_frame |= pixman_region32_not_empty (&priv->damage_ring.current);
+   needs_frame |= priv->gamma_lut_changed;
+@@ -743,13 +749,16 @@ phoc_output_handle_commit (struct wl_listener *listener, void *data)
+     gboolean configure_sent;
+ 
+     configure_sent = phoc_layer_shell_arrange (self);
+-    /* The arranging of the layer surfaces will kick of a transaction,
+-     * dim screen until this finished to avoid flickering */
+-    if (configure_sent &&
+-        !priv->modeset_shield &&
+-        !phoc_output_shield_is_raised (priv->shield)) {
+-      phoc_output_raise_shield (self, FALSE);
+-      priv->modeset_shield = TRUE;
++    /* Configures to unmapped layer surfaces don't start a transaction,
++     * nothing would end the freeze then */
++    configure_sent = configure_sent &&
++      phoc_layout_transaction_is_active (phoc_output_get_layout_transaction (self));
++    /* The arranging of the layer surfaces will kick of a transaction.
++     * Keep the last presented frame on screen until the layer surfaces are
++     * re-configured instead of dimming the screen with the shield (the
++     * layout transaction times out after 3s, so the freeze is bounded). */
++    if (configure_sent) {
++      priv->modeset_freeze = TRUE;
+     }
+     phoc_output_damage_whole (self);
+   }
+-- 
+2.53.0
+

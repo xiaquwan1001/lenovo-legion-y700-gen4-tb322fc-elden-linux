@@ -15,7 +15,15 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-17 20:4x CST（**r128 droidloom 66→67 上机 PASS / ATL 剪贴板读路径 MR !377**；上一条 = 2026-12-17 20:0x CST r127））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-18 12:4x CST（**r131 分仓 6 个 armlinux 仓落地 / phosh!2005 第三轮变基重推 / pms#26 行 Comment / dwc3 v18 host-role 前置 / M8 v8 实发 4/4 250**；上一条 = 2026-12-17 20:4x CST r128））
+> **★ 2026-12-18 12:4x CST（r131：分仓 / phosh!2005 / pms#26 / dwc3 v18 / M8 v8 实发）**（一页 = `reports/round-131-summary-20261218.md`，逐轮 = `TASKS/sessions/2026-12-18-第131轮.md`）：
+> ① **分仓 6 个 `armlinux-*` 落地**（USTC public，本地=远端 HEAD / clean / `redline-check` OK）：atl/phosh/ime/droidloom/waydroid/gaming（Limbus+Steam/Proton）；`MIGRATED.md` 已登记；红线首轮 ratchet（atl 98→95、phosh 928→899、ime 447→441、droidloom 619→602、waydroid 185→185、gaming 369→371）。
+> ② **phosh!2005 第三轮**：按 guidog 12-17 四条改（还原无关缩进/拆 2 commit/去 g_assert 程序流）→ rebase `main@cb545cc` → 推 `521037e`（`999ef42`+`521037e`）；编译 rc=0；回帖 note 2969966/2969967；4 讨论 resolve。
+> ③ **pms#26**：应用行副标题 desktop id → Comment（空值不设 subtitle）；chroot 384/384 + 2/2 test PASS；回帖 note 2969970；未开 MR。
+> ④ **dwc3 v18**：Thinh 12-18 回信要求 host+device 双 role 实测；正式件 `patches/upstream/dwc3-v18-20261216/` 与 host-watch 备齐，cover 留 `@@HOST_ROLE_TEST@@` 占位；**未发**，待用户 OTG 实测。
+> ⑤ **M8 mdss v8 实发**（H58 按推荐维持 + 外发默认允许）：`2026-12-18T04:32:40Z` 4/4 `Result: 250`，MID `<20261218043240.1908744-1..4-xiaqinghuan@mail.ustc.edu.cn>`，15 RCPT；`SENT.md` 落盘、P01→done、H58 结清；lore 待回读。
+> ⑥ 落盘 peer 欠账：promise 门 §66、PITFALLS #944/mailctl、T136 v2/!838、review-log 第 16 行、ath12k §11、M8 SEND.conf r114 CC 全集；doctor FAIL=0（清掉 pitfalls-index / layout / S3 / core / P01）。
+> ⑦ **设备今日观察**：05:00 `systemd-suspend` 失败（Device or resource busy）、05:14 进入 s2idle、05:54:47 新 boot（`boot_id b3634e35…`），现 online vk212、`systemctl --failed`=1（systemd-suspend）；仅只读观察，未立项。
 > **★ 2026-12-17 20:4x CST（r128：droidloom 66→67 升级上机 + ATL 剪贴板读路径 MR !377）**：
 > ① **droidloom 66→67 升级 PASS**：`APPLY_RC=0`、八判据 8/8、未回滚；`release=67`、failed=0、cell ready；三件 host-bins 与 `out/droidloom-67/runtime-bins/SHA256SUMS` 逐字节相等（0002/0003 在 67 生效）；备份 `/root/droidloom-backup-67-20261217-203627`；服务 275→276、相机 1、传感器 3、DRM 不变 = `reports/droidloom-67-land-r128-20261217.md`。
 > ② **ATL MR !377 已投**：`ClipboardManager: implement clipboard read path`（opened/mergeable/pipeline 3212869634 success/lint 19077659444）；提交 `622c951c`、5 文件、描述 1090 字符回读一致；查重 clipboard MR 仅 !220、issue 0 = `reports/atl-upstream-send-r128-20261217.md`。
@@ -234,7 +242,7 @@
 
 | 区 | 顶层条目（与 `layout.tsv` 同源） | 版本控制 |
 |---|---|---|
-| 入口 | `AGENTS.md` `INDEX.md` `README.md` `PROGRESS.md` `LICENSE` `REPOS.md` | track |
+| 入口 | `AGENTS.md` `INDEX.md` `README.md` `PROGRESS.md` `LICENSE` `REPOS.md` `MIGRATED.md` | track |
 | 角度文档 | `DEVICE/` `TASKS/` `RESOURCES/` `RUNBOOK-BRINGUP/` `PITFALLS/` `SESSIONS/` `HISTORY/` `archive/` | track |
 | 源码/补丁/工具 | `scripts/` `tools/` `patches/` `patches-userland/` `reference/` `versions/` `packaging/` `initramfs/` `rootfs/` `probes/` `net/` `waydroid-ota/` `restore-259/` `cycle.sh` `elden-net.sh` `.githooks/` `.gitignore` | track |
 | 证据/备份 | `reports/`（md 入库，大件 ignore）· `backup/`（**不可再生**：删前必须云盘或 bundle 兜底）· `assets/`（原厂安卓资产提取树，2026-11-19 起；专有、仅本机用、不入库，脚本可重建） | track / ignore |

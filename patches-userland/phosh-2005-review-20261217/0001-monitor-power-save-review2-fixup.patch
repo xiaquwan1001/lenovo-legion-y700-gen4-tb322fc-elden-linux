@@ -1,0 +1,124 @@
+--- a/src/monitor/monitor.c
++++ b/src/monitor/monitor.c
+@@ -234,6 +234,17 @@
+ 
+ 
+ static void
++update_power_mode (PhoshMonitor *self, PhoshMonitorPowerSaveMode mode)
++{
++  if (self->power_mode == mode)
++    return;
++
++  self->power_mode = mode;
++  g_object_notify_by_pspec (G_OBJECT (self), props[PHOSH_MONITOR_PROP_POWER_MODE]);
++}
++
++
++static void
+ wlr_output_power_handle_mode(void *data,
+                              struct zwlr_output_power_v1 *output_power,
+                              enum zwlr_output_power_v1_mode mode)
+@@ -256,19 +267,7 @@
+     g_return_if_reached ();
+   }
+ 
+-  self->power_mode = m;
+-  g_object_notify_by_pspec (G_OBJECT (self), props[PHOSH_MONITOR_PROP_POWER_MODE]);
+-}
+-
+-
+-static void
+-phosh_monitor_set_power_mode (PhoshMonitor *self, PhoshMonitorPowerSaveMode mode)
+-{
+-  if (self->power_mode == mode)
+-    return;
+-
+-  self->power_mode = mode;
+-  g_object_notify_by_pspec (G_OBJECT (self), props[PHOSH_MONITOR_PROP_POWER_MODE]);
++  update_power_mode (self, m);
+ }
+ 
+ 
+@@ -282,15 +281,9 @@
+ 
+   g_warning ("Failed to set output power mode for %s\n", self->name);
+ 
+-  /* We assume another client holds the single power object for this output,
+-   * which is why the request was refused and the object is inert from now on.
+-   * Drop it and report the output as on. We can't observe the panel state, so
+-   * this is an assumption, but it keeps input and idle blanking working, which
+-   * a monitor reported as blanked would disable. A later
+-   * phosh_monitor_set_power_save_mode() asks for a fresh object, so power
+-   * control comes back once the other client is gone. */
+   g_clear_pointer (&self->wlr_output_power, zwlr_output_power_v1_destroy);
+-  phosh_monitor_set_power_mode (self, PHOSH_MONITOR_POWER_SAVE_MODE_ON);
++  /* We no longer have a valid object, assume `on` as we don't know any better */
++  update_power_mode (self, PHOSH_MONITOR_POWER_SAVE_MODE_ON);
+ }
+ 
+ 
+@@ -300,20 +293,22 @@
+ };
+ 
+ 
+-static void
++static gboolean
+ phosh_monitor_request_output_power (PhoshMonitor *self)
+ {
+   struct zwlr_output_power_manager_v1 *power_manager;
+ 
+   if (self->wlr_output_power)
+-    return;
++    return TRUE;
+ 
+   power_manager = phosh_wayland_get_zwlr_output_power_manager_v1 (phosh_wayland_get_default ());
+   self->wlr_output_power = zwlr_output_power_manager_v1_get_output_power (power_manager,
+                                                                           self->wl_output);
+-  if (self->wlr_output_power)
+-    zwlr_output_power_v1_add_listener (self->wlr_output_power,
+-                                       &wlr_output_power_listener_v1, self);
++  if (self->wlr_output_power == NULL)
++    return FALSE;
++
++  zwlr_output_power_v1_add_listener (self->wlr_output_power, &wlr_output_power_listener_v1, self);
++  return TRUE;
+ }
+ 
+ 
+@@ -428,14 +423,12 @@
+   wl_output_add_listener (self->wl_output, &output_listener, self);
+ 
+   self->xdg_output =
+-    zxdg_output_manager_v1_get_xdg_output (phosh_wayland_get_zxdg_output_manager_v1 (
+-                                             phosh_wayland_get_default ()),
+-                                           self->wl_output);
++    zxdg_output_manager_v1_get_xdg_output(phosh_wayland_get_zxdg_output_manager_v1(phosh_wayland_get_default()),
++                                          self->wl_output);
+   g_return_if_fail (self->xdg_output);
+   zxdg_output_v1_add_listener (self->xdg_output, &xdg_output_v1_listener, self);
+ 
+-  phosh_monitor_request_output_power (self);
+-  g_return_if_fail (self->wlr_output_power);
++  g_return_if_fail (phosh_monitor_request_output_power (self));
+ 
+   self->gamma_control = zwlr_gamma_control_manager_v1_get_gamma_control (
+     phosh_wayland_get_zwlr_gamma_control_manager_v1 (phosh_wayland_get_default ()),
+@@ -675,15 +668,9 @@
+     g_return_if_reached ();
+   }
+ 
+-  /* A previous request may have been refused, which destroyed the object; ask
+-   * for a new one. If the client that held it went away we get power control
+-   * back and drive the output from here on. If the request is refused again
+-   * the failed handler runs and keeps the local state in sync without
+-   * touching the panel, so the screen saver manager, the power button and
+-   * idle blanking stay usable. */
+-  phosh_monitor_request_output_power (self);
+-  if (!self->wlr_output_power) {
+-    phosh_monitor_set_power_mode (self, mode);
++  /* Re-request in case we lost the handler due to a `failed` event */
++  if (!phosh_monitor_request_output_power (self)) {
++    update_power_mode (self, mode);
+     return;
+   }
+ 

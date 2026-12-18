@@ -193,6 +193,14 @@
   发完**同一轮**把链接、iid、发送时间、以及“已核贡献要求/已核查重”的读数写进 `TASKS/next/T109.md` 台账与 `reports/`。频率：同一仓每轮 ≤1 条（`PITFALLS #847` 同类理由）。
   注意：本条**不覆盖**内核补丁/上游信件（那些仍走上一条 `send-approval.sh` 闸），也不覆盖其他 GitLab/GNOME 项目。
 
+  **★口头支票检查点（2026-12-16 用户定；Krzysztof「Really, where? I see no such code.」触发）**：
+  凡在外发回信/邮件里许诺「in the next revision / in vN / will be posted」而该修订尚未投递，必须登记
+  `versions/promise-ledger.tsv`（列/schema 见文件头；evidence = 承诺原文 `path:line`，artifact = 待投目录，scheduled = 最早可投日）。
+  判据 = `scripts/promise-check.py`，检查点 = `scripts/doctor/66-promise-check.sh`（`--domain mail` / fast 档）：
+  **排期未到而仍未投 + escalation=none ⇒ FAIL**（必须上报用户裁决是否提前排期：`escalation=human:Hxx` 或 `pending:Bxx`；
+  用户裁决后改 `user:<date>:<裁决>`）；逾期/当日到期仍 open 也 FAIL；open 但 artifact 已出现实发痕迹（SENT.md）也 FAIL。
+  另外自动扫描最近 7 天 `out/mail*/` 文本里的强承诺句式，未登记台账 ⇒ WARN 提醒登记。
+
 ---
 
 ## 8. 项目描述细则（2026-12-11 自 AGENTS.md 下沉）

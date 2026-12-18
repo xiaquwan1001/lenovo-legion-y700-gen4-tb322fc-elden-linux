@@ -3,9 +3,9 @@
 
 子命令
 ------
-  inbox [--days N] [--limit N] [--mailbox all|inbox|junk|sent]
+  inbox [--days N] [--limit N] [--mailbox all|inbox|junk|sent]   # 文本列：id|date|from|subject|arrival(INTERNALDATE)
   unread [--days N] [--limit N]
-  search <关键词...> [--days N]
+  search <关键词...> [--days N] [--field subject|from|any]   # 默认 any
   show <序号>      # USTC: 取整封（BODY.PEEK）；Outlook: himalaya message read
   fetch <序号> -o FILE
   lore <list> <msgid...> [-o DIR]
@@ -77,7 +77,39 @@ def emit(rows, as_json):
         print(json.dumps(rows, ensure_ascii=False, indent=1))
     else:
         for r in rows:
-            print("{id}|{date}|{frm}|{subject}".format(**{k: r.get(k, "") for k in ("id", "date", "frm", "subject")}))
+            line = "{id}|{date}|{frm}|{subject}".format(**{k: r.get(k, "") for k in ("id", "date", "frm", "subject")})
+            if r.get("internaldate"):
+                line += "|arrival=%s" % r["internaldate"]
+            print(line)
+
+
+def annotate_delayed_dups(rows):
+    """标记「新 UID + 旧 Date + 同 Message-ID」的延迟补投副本（列表审核放行等）。
+
+    返回警告行（调用方打 stderr）。规则：同 mailbox + 非空 Message-ID 出现多次，
+    若某份的 INTERNALDATE 比 Date 头晚 > 1 天，视为延迟副本并置 delayed_copy=True。
+    """
+    from email.utils import parsedate_to_datetime
+    groups = {}
+    for r in rows:
+        mid = (r.get("message-id") or "").strip()
+        if mid:
+            groups.setdefault((r.get("mailbox", ""), mid), []).append(r)
+    warns = []
+    for (mb, mid), grp in groups.items():
+        if len(grp) < 2:
+            continue
+        for r in grp:
+            try:
+                arr = parsedate_to_datetime(r.get("internaldate", ""))
+                hdr = parsedate_to_datetime(r.get("date", ""))
+                if (arr - hdr).total_seconds() > 86400:
+                    r["delayed_copy"] = True
+                    warns.append("[warn] 延迟补投副本: mailbox=%s id=%s arrival=%s date=%s msgid=%s"
+                                 % (mb, r.get("id"), r.get("internaldate"), r.get("date"), mid))
+            except Exception:
+                pass
+    return warns
 
 
 def fail(msg, code):
@@ -229,14 +261,22 @@ def ustc_list(a, conn=None):
                 errs.append("search %s -> %s" % (box, typ))
                 continue
             for i in data[0].split():
-                t, d = M.fetch(i, "(BODY.PEEK[HEADER.FIELDS (DATE FROM SUBJECT MESSAGE-ID)])")
+                t, d = M.fetch(i, "(INTERNALDATE BODY.PEEK[HEADER.FIELDS (DATE FROM SUBJECT MESSAGE-ID)])")
                 if t != "OK" or not d or not d[0]:
                     continue
-                m = email.message_from_bytes(d[0][1])
+                raw = b""
+                meta = b""
+                if isinstance(d[0], tuple):
+                    meta, raw = d[0][0], d[0][1]
+                else:
+                    raw = d[0]
+                mi = re.search(rb'INTERNALDATE "([^"]+)"', meta if isinstance(meta, bytes) else b"")
+                m = email.message_from_bytes(raw)
                 rows.append({"mailbox": box.strip('"'), "id": i.decode(),
                              "date": dec_hdr(m.get("Date")), "frm": dec_hdr(m.get("From")),
                              "subject": dec_hdr(m.get("Subject")),
-                             "message-id": (m.get("Message-ID") or "").strip()})
+                             "message-id": (m.get("Message-ID") or "").strip(),
+                             "internaldate": mi.group(1).decode("utf-8", "replace") if mi else ""})
             if a.limit and len(rows) >= a.limit:
                 break
     finally:
@@ -249,6 +289,8 @@ def ustc_list(a, conn=None):
         fail("USTC 账号内错误: " + "; ".join(errs), EXIT_USAGE)
     for e in errs:
         print("[warn] %s" % e, file=sys.stderr)
+    for w in annotate_delayed_dups(rows):
+        print(w, file=sys.stderr)
     return rows[: a.limit] if a.limit else rows
 
 
@@ -520,8 +562,9 @@ def cmd_selftest(a):
                 return "NO", [None]
             raw = (b"Date: Mon, 1 Dec 2025 10:00:00 +0800\r\n"
                    b"From: alice@example.org\r\nSubject: =?utf-8?B?5L2g5aW9?=\r\n"
-                   b"Message-ID: <m1@example.org>\r\n\r\nbody")
-            return "OK", [(b"1 (BODY[] {0}", raw), b")"]
+                   b"Message-ID: <m" + (i if isinstance(i, bytes) else str(i).encode()) +
+                   b"@example.org>\r\n\r\nbody")
+            return "OK", [(b'1 (INTERNALDATE "17-Dec-2026 01:02:21 +0800" BODY[] {0}', raw), b")"]
 
         def logout(self):
             return "BYE", [b""]
@@ -533,6 +576,7 @@ def cmd_selftest(a):
     try:
         rows = ustc_list(ap, conn=fm)
         t("阳性: 假 IMAP 列出信件且全程 BODY.PEEK", len(rows) >= 1 and fm.fetched, "%d 行" % len(rows))
+        t("阳性: 行内带 INTERNALDATE", rows and rows[0].get("internaldate") == "17-Dec-2026 01:02:21 +0800", str(rows[0].get("internaldate") if rows else None))
     except AssertionError as e:
         t("阳性: 假 IMAP 列出信件且全程 BODY.PEEK", False, str(e))
 
@@ -696,6 +740,22 @@ def cmd_selftest(a):
     t("search④ NEG: 正样本被 kw_valid 判对（校验器本身不总是 False）",
       kw_valid(k1) and kw_valid(k3))
 
+    # 反样本 7: 延迟补投副本识别（新到达 + 旧 Date + 同 Message-ID）
+    dup_rows = [
+        {"mailbox": "INBOX", "id": "12493", "date": "Thu, 10 Dec 2026 17:40:10 +0100",
+         "internaldate": "11-Dec-2026 00:40:37 +0800", "message-id": "<x@y>"},
+        {"mailbox": "INBOX", "id": "14650", "date": "Thu, 10 Dec 2026 17:40:10 +0100",
+         "internaldate": "17-Dec-2026 01:02:21 +0800", "message-id": "<x@y>"},
+    ]
+    wdup = annotate_delayed_dups(dup_rows)
+    t("反样本7: 延迟补投副本被标 delayed_copy（仅补投那封）",
+      dup_rows[1].get("delayed_copy") is True and not dup_rows[0].get("delayed_copy") and len(wdup) == 1, str(wdup))
+    fresh_rows = [
+        {"mailbox": "INBOX", "id": "1", "date": "Thu, 10 Dec 2026 17:40:10 +0100",
+         "internaldate": "10-Dec-2026 17:40:30 +0100", "message-id": "<z@y>"},
+    ]
+    t("反样本7 NEG: 正常到达不标 delayed_copy", not annotate_delayed_dups(fresh_rows) and not fresh_rows[0].get("delayed_copy"))
+
     fails = 0
     for name, ok, note in results:
         print("[%s] %s%s" % ("PASS" if ok else "FAIL", name, (" — " + note) if note else ""))
@@ -718,8 +778,8 @@ def main():
         p.add_argument("--limit", type=int, default=0)
         if name == "search":
             p.add_argument("words", nargs="+")
-            p.add_argument("--field", default="subject", choices=list(SEARCH_FIELDS),
-                           help="搜索字段（默认 subject；any = subject OR from）")
+            p.add_argument("--field", default="any", choices=list(SEARCH_FIELDS),
+                           help="搜索字段（默认 any = subject OR from；可显式 subject/from）")
     p = sub.add_parser("show"); p.add_argument("num")
     p = sub.add_parser("fetch"); p.add_argument("num"); p.add_argument("-o", required=True)
     p = sub.add_parser("lore"); p.add_argument("list"); p.add_argument("msgid", nargs="+"); p.add_argument("-o", dest="outdir", default=None)
