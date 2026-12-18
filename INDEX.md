@@ -15,7 +15,10 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-18 15:2x CST（**安卓 a 槽 E-H 根因定案**；上一条 = 2026-12-18 13:0x CST r132））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-18 19:2x CST（**Linux 根重建方案 + Denial 生态评估**；上一条 = 2026-12-18 15:2x CST E-H 根因定案））
+> **★ 2026-12-18 19:2x CST（Linux 重建方案 / Denial 生态调研；只读，零写盘）**：
+> ① **Linux 重建方案落盘**：设备现态 = fastboot `HA2EXB0E`、SSH 不通、无可用 Linux（`linux17` 已毁）；核过 LUN0 pre GPT 含 **18 分区**（`linux17` 193.0 GiB @LBA `73277435..123871226`、`userdata` 256.7 GiB）、minbase ext4 6,442,450,944 B O_DIRECT sha `abf96ec4…` 与 `.sha256` 一致、vk212 启动件 `1718a8fe…`（86,257,664 B）+ 全量 ramdisk/模块包齐 ⇒ 路线 = `linux-gpt-apply --restore` 写前快照 → EDL 写 minbase/主机重建根 → 签 vk212 写 `boot_b` → 整套模块 → daily-baseline + deploy-desktop-shell + Mesa + overlay；最小化 9 坑与验收门见报告 `reports/linux-rebuild-plan-20261218.md`。
+> ② **Denial 生态整理**：`denialwm/denial` v0.7.4（2026-12-17，1828★）已有 Debian 13 ARM64 官方签名 APT 包；mobile profile 走 `DENIAL_SHELL_PROFILE=mobile`，旋转走 `steinerd`→`iio-sensor-proxy` 回退，不捆绑中文输入法；`phonewave`（服务/设备/整机镜像）与 `denial-apps`、`linux-perpetua` 接受外部 PR，`denial`/`droidloom` 不接受 PR；整机镜像 = 共用 Arch rootfs + 共用 init_boot + 每设备 boot，官方设备表无 TB322FC，最近似平板 `iceland`（1904×3040/NT36536/sensors=adsp/rtc-offset）可作设备模板；结论 = 在 Debian 13 + vk212 根上并行试 Denial、保留 Phosh，不直接刷 Arch 镜像；详见 `reports/denial-ecosystem-findings-20261218.md`。
 > **★ 2026-12-18 15:2x CST（安卓 a 槽专线 E-F/E-G/E-H）**（报告 = `reports/android-aslot-rawdump-rootcause-20261218.md` §0–§6）：
 > ① **E-H 根因定案**：20 KiB debug 补丁（强制 adb 早启）写后读回 5/5 OK，+32 s adb 上线；logcat 钉死 zygote 死在 `SystemServiceRegistry` `NoClassDefFoundError`（前置：`boot-framework-adservices.art` component_count=31 > allowed 30）。根因 = 原厂 super 内 `/system/apex/com.android.ondevicepersonalization.capex` 损坏（deflate 流 offset `0x269000` 起 57 344 B 全零 = rawprogram 14 扇区空洞 345466..345480；v1 super 同 md5 `c4d669f3…`）→ 该 APEX 未挂载 → BOOTCLASSPATH 缺 `framework-ondevicepersonalization.jar`（50 vs 51）。
 > ② **下一步（E-I）**：换入完好同版本（`360499999`）`com.android.ondevicepersonalization.capex`（super offset `1 041 797 120` = LUN0 4K LBA `344849`，6 459 392 B）并读回校验。

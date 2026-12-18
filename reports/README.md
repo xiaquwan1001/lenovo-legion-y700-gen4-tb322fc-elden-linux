@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1679
+- 报告总数：1681
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -94,6 +94,7 @@
 | `gitlab` | 4 | `gitlab-d-round-final-20261203.md` |
 | `host` | 4 | `host-stability-20261023.md` |
 | `konrad` | 4 | `konrad-lkml-style-r61-20261208.md` |
+| `linux` | 4 | `linux-rebuild-plan-20261218.md` |
 | `m` | 4 | `m-series-open-items-20261212.md` |
 | `out` | 4 | `out-android-purge-20261126.md` |
 | `outbound` | 4 | `outbound-r68-lanea-20261209.md` |
@@ -126,7 +127,6 @@
 | `grub` | 3 | `grub-rehash-20261115.md` |
 | `hexagonrpcd` | 3 | `hexagonrpcd-heap-oob-20261127.md` |
 | `kexec` | 3 | `kexec-target-boots-20261024.md` |
-| `linux` | 3 | `linux-latest-alignment-route-20261129.md` |
 | `local` | 3 | `local-binding-audit-20261201.md` |
 | `m12` | 3 | `m12-charger-upstream-20261125.md` |
 | `m2` | 3 | `m2-a2-vendor-qbg-20261028.md` |
@@ -254,6 +254,7 @@
 | `d13` | 1 | `d13-gesture-leniency-20261128.md` |
 | `d14` | 1 | `d14-reverse-wiring-20261128.md` |
 | `daily` | 1 | `daily-linux-deploy-20261122.md` |
+| `denial` | 1 | `denial-ecosystem-findings-20261218.md` |
 | `determinism` | 1 | `determinism-gap-and-q28-plan-20261023.md` |
 | `dispcc` | 1 | `dispcc-battmgr-20261028.md` |
 | `distro` | 1 | `distro-upstream-feasibility-20261121.md` |
@@ -1846,6 +1847,13 @@
 - `konrad-style-p0-apply-r56-20261208.md` — r56 lane A — Konrad 风格批评 P0 三处删改落地（备料树，零外发）（2026-12-08）
 - `konrad-style-p1-apply-r57-20261208.md` — r57 lane A — Konrad 风格清单 P1 三处落实（#4/#5/#6，备料，零外发）2026-12-08
 
+## `linux`（4）
+
+- `linux-rebuild-plan-20261218.md` — Linux 根重建方案与资产核对（2026-12-18）
+- `linux-latest-alignment-route-20261129.md` — 平板 Linux 逐层对齐最新上游 —— 路线（2026-11-29，父代理）
+- `linux-to-bl-vendor-reset-20261123.md` — Linux → BL 软路径：**一直可用**，此前的「只能物理键」结论被推翻（2026-11-23）
+- `linux-to-fastboot-20261121.md` — Linux → fastboot（BL）软路径：三条臂全灭，现役 vk192 只能物理键
+
 ## `m`（4）
 
 - `m-series-open-items-20261212.md` — 上游化 M 系列「未结项」清点 + 本周动作（2026-12-12，只读）
@@ -2052,12 +2060,6 @@
 - `kexec-target-boots-20261024.md` — kexec 目标其实**启动到了用户态**：冷/暖/kexec 这条轴的真正断点在 GIC ITS，不在显示 — 2026-10-24
 - `kexec-vk147-display-inherit-20261023.md` — kexec 到 vk147（Q11 / C12 复跑）+ display unbind 副作用 — 2026-10-23
 - `kexec-plan-20261021.md` — kexec（Q11）可执行实验方案 — 2026-10-21
-
-## `linux`（3）
-
-- `linux-latest-alignment-route-20261129.md` — 平板 Linux 逐层对齐最新上游 —— 路线（2026-11-29，父代理）
-- `linux-to-bl-vendor-reset-20261123.md` — Linux → BL 软路径：**一直可用**，此前的「只能物理键」结论被推翻（2026-11-23）
-- `linux-to-fastboot-20261121.md` — Linux → fastboot（BL）软路径：三条臂全灭，现役 vk192 只能物理键
 
 ## `local`（3）
 
@@ -2665,6 +2667,10 @@
 ## `daily`（1）
 
 - `daily-linux-deploy-20261122.md` — 设备进入「日常 Linux」的部署件与工具（主机侧改造 + 清单）
+
+## `denial`（1）
+
+- `denial-ecosystem-findings-20261218.md` — Denial 生态调研与对本项目价值评估（2026-12-18）
 
 ## `determinism`（1）
 
