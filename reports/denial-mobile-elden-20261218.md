@@ -12,8 +12,8 @@
 - **硬件面**：触控驱动 NT36536 注册（`NVTCapacitiveTouchScreen` event4）；音频 Speaker playback + Internal analog microphone 均在
   （`speaker-test -D pipewire` 正常打开，rc=0）；双马达 `aw86927` FF 事件可注入（`vibrate 100 1` 两个 event 均 rumble ON）；
   WiFi `wlp1s0` 可扫描（`nmcli dev wifi list` 见 9+ AP，凭据属人项）；kdump 崩溃内核已装载（`kexec_crash_loaded=1`，预留 805 306 368 B）。
-- **`systemctl --failed` = 0**（本轮修掉 3 个 failed：`kdump-load.service` 缺 `/var/lib/kdump/*`、`net-up.service` 无 WiFi 凭据白等 200 s、
-  `elden-time-baseline.service` 离线 180 s 后 exit 1 / 与 `time-sync.sh` 抢 chronyd pid）。
+- **`systemctl --failed` = 0**（本轮修掉 4 个 failed：`kdump-load` 缺 `/var/lib/kdump/*`、`net-up` 无 WiFi 凭据白等 200 s、
+  `elden-time-baseline` 离线 180 s 后 exit 1 / 与 `time-sync.sh` 抢 chronyd pid、`elden-resource-sample` 缺采样脚本）。
 - **主机侧唯一未绿项**：USB-NCM 默认路由已修（`default via 192.168.7.9 dev usb0`，原脚本写死 `.3` 不通），但宿主 `ip_forward=0` 且无
   `MASQUERADE` ⇒ 设备 `curl http://deb.debian.org` = `000`；补 NAT 需宿主 sudo（人项，见 §4）。
 
@@ -26,6 +26,7 @@
 | `kdump-load.service` failed | 缺 `/var/lib/kdump/` 部署件（Image/initrd/指针） | `IMAGE=out/kernel-r102/Image out/kdump-20261214/initrd-kdump.cpio.gz scripts/kdump-load.sh --deploy`；`systemctl start kdump-load` → `loaded: Image-…g0c176e8fd5eb + initrd-kdump.cpio.gz（预留 805306368 B）`、`kexec_crash_loaded=1` |
 | 设备无默认路由 | `usb0-host-route.sh` 写死宿主 `.3`，实际 udhcpd 租给宿主 `.9` | 脚本改动态发现（neigh → `/run/udhcpd.leases` → 探 `.2–.20`）；设备/构建脚本同步（`out/denial-rootfs/device/usb0-host-route.*` + `scripts/denial-rootfs-build.sh`） |
 | `net-up.service` failed | 无已保存 WiFi 凭据（人项）时仍等 200 s 后 exit 1 | `scripts/net-up.sh`：无 `802-11-wireless` profile 时记日志 exit 0（凭据配好后 NM 自连）；`packaging/elden-userland/files/` 同步 |
+| `elden-resource-sample.service` failed（定时器触发后发现） | 新根缺 `/usr/local/sbin/suspend-resource-sample.sh`（unit 在、脚本未装） | 部署 `scripts/suspend-resource-sample.sh`；补齐后 `systemctl start` rc=0（采样写 `/var/lib/elden/suspend-resource.tsv`）；已补进构建脚本 |
 | `elden-time-baseline.service` failed | 离线 180 s 后 exit 1；且与 `time-sync.sh` 并发抢 chronyd（`Another chronyd may already be running`） | 与 `time-sync.sh` 共用 `/run/time-sync.lock` 互斥；离线（DNS 不通）则 exit 0 并保留 chrony 启用；`time-sync.sh` 离线时提前停止 12×重试（两处副本同步） |
 
 ## 2. 验收读数（2026-12-18 21:1x–21:2x CST，实机）

@@ -104,6 +104,7 @@ EOF
 	[ -d "$REPO/packaging/elden-userland/extra/etc" ] && cp -a "$REPO/packaging/elden-userland/extra/etc/." "$R/etc/"
 	install -m 755 "$REPO/scripts/fix-ab-mark-successful.sh" "$R/usr/local/sbin/ab-mark-successful"
 	install -m 755 "$REPO/scripts/elden-time-baseline.sh" "$R/usr/local/sbin/elden-time-baseline.sh"
+	install -m 755 "$REPO/scripts/suspend-resource-sample.sh" "$R/usr/local/sbin/suspend-resource-sample.sh"
 	# greetd stop hook (stage.sh only installs hooks/*.pre; missing .stop logs 203/EXEC)
 	if [ -f "$REPO/packaging/elden-userland/out/units/hooks/greetd.stop" ]; then
 		install -m 755 "$REPO/packaging/elden-userland/out/units/hooks/greetd.stop" "$R/usr/local/libexec/elden/greetd.stop"
