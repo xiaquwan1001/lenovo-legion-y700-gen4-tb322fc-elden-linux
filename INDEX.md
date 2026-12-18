@@ -17,7 +17,7 @@
 
 ## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-18 23:5x CST（**Denial Mobile 能力补回**；上一条 = 2026-12-18 19:2x CST Linux 根重建方案 + Denial 生态评估））
 > **★ 2026-12-18 23:5x CST（Denial Mobile 能力补回：传感器/中文输入法/Vulkan 根治/droidloom 67/x86-Steam）**：
-> ① **Vulkan 段错误根治**：根因 = Turnip `tu_memory_emit_report()` 在 `VK_EXT_device_memory_report` + lazy memory（`mem->bo==NULL`）解引用（`tu_device.cc:3570`）；自实现 backport（Mesa main 同源 `78f9b71d` / MR !42828）上机 PASS：`vulkan_frames=100 gles_frames=0`、`Outputs 1/1 active`、`grim` 3.5 MB、无 SIGSEGV；`/etc/denial/session.conf` 已去 `DENIAL_NO_VULKAN=1`。报告 `reports/denial-vulkan-fix-20261218.md`（前序 `reports/denial-vulkan-20261218.md`、补丁 `patches/userland/mesa-turnip-lazy-memory-report-20261218/`）。
+> ① **Vulkan 段错误根治**：根因 = Turnip `tu_memory_emit_report()` 在 `VK_EXT_device_memory_report` + lazy memory（`mem->bo==NULL`）解引用（`tu_device.cc:3570`）；自实现 backport（Mesa main 同源 `78f9b71d` / MR !42828）上机 PASS：`vulkan_frames=100 gles_frames=0`、`Outputs 1/1 active`、`grim` 3.5 MB、无 SIGSEGV；`/etc/denial/session.conf` 已去 `DENIAL_NO_VULKAN=1`。报告 `reports/denial-vulkan-fix-20261218.md`（前序 `reports/denial-vulkan-20261218.md`、补丁 `patches/userland/mesa-turnip-lazy-memory-report-20261218/`），已回帖 `denialwm/denial#392`（comment-7845672539，`upstream-gate check` rc=0）。
 > ② **中文输入法**：fcitx5 用户服务 + rime-luna-pinyin + profile `DefaultIM=rime`；uinput 真键盘 `nihao`→`你好`（`e4 bd a0 e5 a5 bd 0a`）；报告 `reports/denial-ime-20261218.md`（入口 `scripts/denial-ime-harden.sh`）。
 > ③ **传感器/自动旋转**：`HasAccelerometer/HasAmbientLight/HasProximity` 全 true，`elden-sensorspd`/`iio-sensor-proxy` active；报告 `reports/denial-sensors-20261218.md`。
 > ④ **droidloom 67 补装**：9/9 判据 PASS、`droidloomctl status` = Android is ready、adb `10.177.0.2:5555 device`；报告 `reports/denial-droidloom-20261218.md`。

@@ -28,9 +28,10 @@
 6. **自编**：按 `reports/mesa-a830-chipid-build-20261129.md` 的交叉链（trixie sysroot `~/elden-cache/sysroot/trixie/root` + aarch64 g++ 15；`meson setup ... -Dgallium-drivers=freedreno -Dvulkan-drivers=freedreno -Dplatforms=wayland -Dglx=disabled -Degl=enabled -Dgles1=disabled -Dgles2=enabled -Dgbm=disabled -Dllvm=disabled -Dbuildtype=release -Dvideo-codecs=jpegdec`；`ninja -j6 src/freedreno/vulkan/libvulkan_freedreno.so`）。产物 `GLIBC` 最高需求 **2.38**（设备 2.41 OK），`chipid bytes` 含 A830 `0xffff44050000` = 1（与设备原包 26.1.6 一致）。
 7. **上机**：备份原 `.so` → `device-ctl put` 覆盖 → `session.conf` 去 `DENIAL_NO_VULKAN=1` → `systemctl restart greetd` → 12 s 后 `deniald` 存活、NRestarts=0、`vulkan_frames=100 gles_frames=0`、`Outputs 1/1 active`、`grim` 3.5 MB。
 
-## 2. 上游后续（按用户口径，**本轮不外发**）
+## 2. 上游后续（已发 `denialwm/denial#392`）
 
-- Mesa：main 已含同源修复（`78f9b71d`）；26.1.6 早于它，可在 `denialwm/denial#392` 回帖给出 root cause + 该 commit + 本机 backport 实测（issue #392 原作者同为 Adreno+Turnip+Impeller Vulkan，签名一致；其 Mesa 26.2.8 若早于 2026-10-02 也会命中，需确认）。
+- **已回帖**：2026-12-18T15:55Z 在 `denialwm/denial#392` 发 root cause + Mesa main `78f9b71d`（MR !42828，带 URL）+ 本机 26.1.6 backport 实测（100 Vulkan 帧 / 0 GLES / 0 SIGSEGV / grim 3.5 MB）；链接 `https://github.com/denialwm/denial/issues/392#issuecomment-7845672539`，收据/草稿 sha 见 `patches/userland/mesa-turnip-lazy-memory-report-20261218/SENT.md`；发前 `upstream-gate check` rc=0（PASS=16/WARN=3/FAIL=0）。
+- Mesa：main 已含同源修复（`78f9b71d`）；26.1.6 早于它。
 - 如需给 Mesa stable 提 backport：目标 = `mesa-26.1` 分支，补丁 = 本报告 §0 的 16 行等价改动或直接 cherry-pick `78f9b71d`（后者改动面更大，含 vk_device 公共接口）；**发帖/开 MR 前必须 `upstream-gate check` 出 receipt**（全局规则 42），本轮只备料。
 - Denial：`deniald` 启用 `VK_EXT_device_memory_report` 本身合法，不必改；若想绕过旧 Mesa 可在 `DENIAL_NO_VULKAN` 之外加文档/检测，但以 Mesa 修复为准。
 
