@@ -65,6 +65,7 @@ CMD=""; SERIES_ARG=""; DRY_RUN=1 RCPT_PROBE=0 YES=0
 BY="" NOTE="" LOG_ARG=""
 BASE_ARG="" TREE_ARG="" ALLOW_VERBOSE="" DATE_ARG=""
 BLOB_DRIFT=0 BLOB_DRIFT_STRICT=0
+NO_CROSS_GATE="${ELDEN_NO_CROSS_GATE:-0}"
 INIT_TO="" INIT_CC="" INIT_FROM="" INIT_NAME=""
 
 usage() { sed -n '2,/^set -uo pipefail/p' "$0" | sed '$d'; exit "${1:-2}"; }
@@ -88,6 +89,8 @@ while [ $# -gt 0 ]; do
     --allow-verbose=*) ALLOW_VERBOSE="${1#*=}"; shift ;;
     --with-blob-drift) BLOB_DRIFT=1; shift ;;
     --blob-drift-strict) BLOB_DRIFT=1; BLOB_DRIFT_STRICT=1; shift ;;
+    --no-cross-gate) NO_CROSS_GATE=1; shift ;;
+    --cross-gate) NO_CROSS_GATE=0; shift ;;
     --date) DATE_ARG="${2:?--date 需要 YYYY-MM-DD}"; shift 2 ;;
     --to) INIT_TO="${2:?--to 需要地址}"; shift 2 ;;
     --cc) INIT_CC="${2:?--cc 需要地址}"; shift 2 ;;
@@ -270,6 +273,7 @@ do_check() {
   [ -n "$ALLOW_VERBOSE" ] && pf_args+=(--allow-verbose="$ALLOW_VERBOSE")
   [ "$BLOB_DRIFT" = 1 ] && pf_args+=(--with-blob-drift)
   [ "$BLOB_DRIFT_STRICT" = 1 ] && pf_args+=(--blob-drift-strict)
+  [ "$NO_CROSS_GATE" = 1 ] && pf_args+=(--no-cross-gate)
   echo "== check：$SERIES_REL（SERIES_NAME=$SERIES_NAME，${#PATCHES[@]} 件）"
   echo "   preflight：${pf_args[*]}（G4 收件人探针 = $([ "$RCPT_PROBE" = 1 ] && echo on || echo 'off（--rcpt 打开）')）"
   timeout -k 10 1800 bash "$PRE" "${pf_args[@]}" >"$pf_log" 2>&1; local pf_rc=$?
@@ -413,6 +417,20 @@ do_send() {
   assert_subjects
   assert_ascii
   echo "✓ ④ Subject 编号/版本与 ASCII 断言通过"
+
+  # ④b cross_gate receipt 绑定校验（仅当 receipt 含 cross_gate: 行；backward-compatible）
+  local cg_line cg_receipt cg_sha cg_out
+  cg_line=$(grep '^cross_gate:' "$receipt" | tail -1 || true)
+  if [ -n "$cg_line" ]; then
+    cg_receipt=$(printf '%s\n' "$cg_line" | awk '{print $2}')
+    cg_sha=$(printf '%s\n' "$cg_line" | awk '{print $3}')
+    [ -f "$cg_receipt" ] || gate_refuse "④b cross_gate receipt 不存在：$cg_receipt"
+    [ "$(sha256sum "$cg_receipt" | awk '{print $1}')" = "$cg_sha" ] \
+      || gate_refuse "④b cross_gate receipt sha 不符（篡改或旧 receipt）"
+    cg_out=$(timeout -k 5 60 cpg upstream verify --receipt "$cg_receipt" --series "$SERIES_DIR" 2>&1) \
+      || gate_refuse "④b cross_gate 校验失败：$cg_out"
+    echo "✓ ④b cross_gate receipt 校验通过（series hash / TTL 一致）"
+  fi
 
   # ⑤ 批量 git send-email
   local -a cmd=(git send-email --confirm=never --no-annotate)

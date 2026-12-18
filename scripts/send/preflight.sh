@@ -110,6 +110,7 @@ SELF_TEST=0
 SERIES="" NAME="" TREE="" ORIG_TREE="" BASE="" SEND_SH="" NO_RCPT=0 ALLOW_VERBOSE=""
 BLOB_DRIFT=0 BLOB_DRIFT_STRICT=0
 NO_CLEAN_CHECK=0 CLEAN_STRICT=0
+NO_CROSS_GATE="${ELDEN_NO_CROSS_GATE:-0}"
 DRIFT_CHECK="$REPO/scripts/upstream-blob-drift.sh"
 declare -a PATCHES=()
 
@@ -127,6 +128,8 @@ while [ $# -gt 0 ]; do
     --blob-drift-strict) BLOB_DRIFT=1; BLOB_DRIFT_STRICT=1; shift;;
     --clean-strict) CLEAN_STRICT=1; shift;;
     --no-clean-check) NO_CLEAN_CHECK=1; shift;;
+    --no-cross-gate) NO_CROSS_GATE=1; shift;;
+    --cross-gate) NO_CROSS_GATE=0; shift;;
     --allow-verbose=*) ALLOW_VERBOSE="${1#*=}"; shift
                        # 豁免理由空 = 拒：不许 --allow-verbose= 空转成「静默放行」。
                        [ -n "$ALLOW_VERBOSE" ] || { echo "--allow-verbose needs a non-empty reason" >&2; exit 2; };;
@@ -219,10 +222,27 @@ PATCH
     if ! grep -q '^baseline_tag: drm-misc-next+' "$receipt"; then echo "self-test FAIL(5): receipt baseline_tag 未含 drm-misc-next"; exit 1; fi
     if grep -q '^baseline_tag: v7' "$receipt"; then echo "self-test FAIL(5): drm-misc 系列竟解析到 mainline 基线"; exit 1; fi
     echo "self-test 5/5 ok: BASELINE.tsv tree_ref=drm-misc@drm-misc-next ⇒ 解析到 drm-misc-next 树（rc=0）"
+    # 例6：G10 阴控 —— PATH 里没有 cpg ⇒ 必 [FAIL] G10、rc=1、无 PREFLIGHT_OK（不许降级为 warn）。
+    NEWPATH=$(printf '%s' "$PATH" | tr ':' '\n' | grep -v '/\.pi/agent/bin' | paste -sd:)
+    out=$(PATH="$NEWPATH" "$0" --name selftest-g10-nocpg --series "$S7" --no-rcpt 2>&1); rc=$?
+    if [ $rc -ne 1 ]; then echo "self-test FAIL(6): 缺 cpg 期望 rc=1，got $rc"; exit 1; fi
+    if ! echo "$out" | grep -q '^\[FAIL\] G10'; then echo "self-test FAIL(6): 缺 cpg 未记 [FAIL] G10"; exit 1; fi
+    if echo "$out" | grep -q 'PREFLIGHT_OK'; then echo "self-test FAIL(6): 缺 cpg 输出含 PREFLIGHT_OK"; exit 1; fi
+    receipt=$(echo "$out" | grep -oP 'receipt: \K.*' | tail -1)
+    if grep -q 'PREFLIGHT_OK' "$receipt"; then echo "self-test FAIL(6): 缺 cpg receipt 含 PREFLIGHT_OK"; exit 1; fi
+    if ! grep -q 'CROSSGATE_RESULT: FAIL' "$receipt"; then echo "self-test FAIL(6): receipt 缺 CROSSGATE_RESULT: FAIL"; exit 1; fi
+    echo "self-test 6/7 ok: 缺 cpg ⇒ G10 [FAIL]、rc=1、无 PREFLIGHT_OK（阴控 0→1）"
+    # 例7：回滚开关 --no-cross-gate 必须真跳 G10（默认开、可回滚），其余门仍判。
+    out=$("$0" --name selftest-g10-rollback --series "$S7" --no-rcpt --no-cross-gate 2>&1); rc=$?
+    if [ $rc -ne 0 ]; then echo "self-test FAIL(7): --no-cross-gate 期望 rc=0，got $rc"; exit 1; fi
+    if echo "$out" | grep -q 'G10 cross-project-gate'; then echo "self-test FAIL(7): --no-cross-gate 仍跑了 G10"; exit 1; fi
+    if ! echo "$out" | grep -q '^PREFLIGHT_OK'; then echo "self-test FAIL(7): 回滚后缺 PREFLIGHT_OK"; exit 1; fi
+    echo "self-test 7/7 ok: --no-cross-gate 回滚开关生效（G10 被跳过，其余门绿）"
   else
     if [ $rc -ne 2 ]; then echo "self-test FAIL(5): 本地树缺，期望 rc=2，got $rc"; exit 1; fi
     if ! echo "$out" | grep -q undeterminable; then echo "self-test FAIL(5): rc=2 但输出未含 undeterminable"; exit 1; fi
     echo "self-test 5/5 ok: 本地 drm-misc-next 缺 ⇒ rc=2 且输出含 undeterminable（未静默回落 mainline）"
+    echo "self-test 6-7/7 skipped: 本地 drm-misc-next 树缺（G10 阴控/回滚例需该基线）"
   fi
   exit 0
 fi
@@ -652,6 +672,47 @@ if [ "$NO_CLEAN_CHECK" = 0 ]; then
     esac
     say ""
   fi
+fi
+
+# G10 跨项目门禁（cpg upstream check --profile y700-kernel）：真生产接线。
+# 默认开；--no-cross-gate / ELDEN_NO_CROSS_GATE=1 一键回滚。失败不允许降级为 warn。
+if [ "$NO_CROSS_GATE" = 0 ]; then
+  say "===== G10 cross-project-gate（跨项目通用门禁）====="
+  CG_BIN=$(command -v cpg 2>/dev/null || true)
+  if [ -z "$CG_BIN" ]; then
+    say "[FAIL] G10 找不到 cpg（跨项目门禁未安装/不在 PATH）⇒ 拒发；回滚用 --no-cross-gate"
+    printf '%s\n' "CROSSGATE_RESULT: FAIL" >> "$RECEIPT"
+    FAIL=1
+  else
+    CG_TAG=${NAME:-series}
+    CG_RECEIPT="$RECEIPT_DIR/$CG_TAG-crossgate-$UTC.json"
+    cg_args=(upstream check --profile y700-kernel --channel kernel-mail --kind patch
+             --exit-style cpg --json --receipt-file "$CG_RECEIPT")
+    if [ -n "$SERIES" ]; then
+      cg_args+=(--series "$SERIES")
+    elif [ "${#PATCHES[@]}" -eq 1 ]; then
+      cg_args+=(--patch "${PATCHES[0]}" --name "$NAME")
+    else
+      say "[FAIL] G10 多枚 --patch 模式未给 --series，无法做系列级门禁 ⇒ 拒发"
+      FAIL=1
+    fi
+    say "\$ $CG_BIN ${cg_args[*]}"
+    cg_out=$(timeout -k 5 120 "$CG_BIN" "${cg_args[@]}" 2>&1); cg_rc=$?
+    printf '%s\n' "$cg_out" | grep -vE '^VERDICT:' | head -12 | sed 's/^/       /' | tee -a "$RECEIPT"
+    if [ "$cg_rc" -eq 0 ]; then
+      say "[ok]   G10 cross-project-gate 绿"
+      printf '%s\n' "CROSSGATE_RESULT: PASS" >> "$RECEIPT"
+    else
+      say "[FAIL] G10 cross-project-gate rc=$cg_rc（FAIL/SKIP/环境错均拒发；回滚 --no-cross-gate）"
+      printf '%s\n' "CROSSGATE_RESULT: FAIL" >> "$RECEIPT"
+      FAIL=1
+    fi
+    if [ -f "$CG_RECEIPT" ]; then
+      cg_sha=$(sha256sum "$CG_RECEIPT" | awk '{print $1}')
+      say "cross_gate: $CG_RECEIPT $cg_sha"
+    fi
+  fi
+  say ""
 fi
 
 say "===== verdict ====="
