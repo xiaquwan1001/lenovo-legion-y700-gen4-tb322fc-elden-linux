@@ -13,6 +13,9 @@
 
 ## 说明
 
+- 各仓根目录均有 `TRAJECTORY.md`（发展轨迹概况：分阶段历程/关键决策/现状/证据指针，不搬运会话）。
+- 红线 ratchet 已首次收紧并推送（atl 98→95、phosh 928→927、ime 447→441、droidloom 619→606、waydroid 187→185 行）；复核 PASS。
+
 - 各仓已包含迁移 provenance（`MIGRATION.md`）、`README.md`、`LICENSE` 与 tag `migrated-from-y700-elden@05b1452`。
 - 验收：manifest 文件集合与基线 blob 逐条一致（missing=0 / mismatched=0），新仓 `git fsck` 通过，工作树 clean。
 - 旧内容仍在 y700-elden（观察期）；`reports/` 全量历史证据库仍以 y700 为准，新仓只带组件前缀报告。
