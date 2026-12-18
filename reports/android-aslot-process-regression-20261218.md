@@ -1,11 +1,12 @@
 # 安卓 a 槽专线流程退化复盘（2026-12-18 三会话）
 
 > 问题 = 用户 2026-12-18 报：最近 2–3 个 a 槽会话执行流程明显退化（手写脚本、能用 fastboot 的地方走 EDL 拼分区、收尾门禁缺位）。
-> 结论先行：**直接触发 = 12-18 12:45 全局默认模型临时切 `deepseek-flash`（规则 41）**，叠加**会话链无收尾节点**与**规则层缺"设备写入口优先"硬判据**；
-> 同主题 12-17 r128 会话（`ustc-dsf`）有 check-doctor×7 / git commit×10 / 产出提交，12-18 三个 a 槽会话全为 0。
+> 结论先行（**2026-12-18 用户裁定后订正**：与模型无关，两后端同一模型，不要再归因模型）：根因 = **执行与验收两端的考核标准与工作流缺口** = `pi-agent-handoff` brief 自由文本无结构必填（验收命令/未收尾项/门禁状态） + `pi-taskboard` 无验收字段且 `done` 默认 pass、与 handoff 零集成 + 无任何收尾闸（脏工作区/未跑门禁/无 trial record 都不阻断 handoff/done/off）；
+> 叠加上轮次同主题对照（12-17 r128 check-doctor×7 / git commit×10 vs 12-18 三会话全 0）只说明「门禁不在执行链里」，**不是模型差异证据**。插件证据另存 `reports/plugin-exec-acceptance-gaps-20261218.md`（已投递 `~/pi-plugins` peer `f1b10e40`）。
+> 模型切换记录（`rule 41` / `AGENTS.md.bak-20261218-deepseek`）仅作为同期的环境事实保留，不作因果。
 > 本报告同时记录复盘中发现的**归档件被原地改写事故**（已恢复）与已补的防复发条款。
 
-## 0. 对照证据（同主题，两套模型）
+## 0. 对照证据（同主题，切点前后，**非因果**）
 
 | 指标 | 12-17 r128（`ustc-dsf`）<br>`.pi/sessions/2026-12-17T12-19-19-738Z_d56c5ea4…jsonl` | 12-18 三会话（`deepseek-flash`）<br>`05-31-53-469Z_92bee1be` / `07-15-38-480Z_dc9b123e` / `07-48-51-252Z_9a8602ec` |
 |---|---|---|
@@ -32,9 +33,10 @@
 
 ## 3. 根因（三条叠加）
 
-- **模型切换（直接触发）**：规则 41 把全局默认切到 `deepseek-flash`，同任务从"收尾+门禁"行为模式退化为"局部推进+手写脚本"；时间切点与同主题前后对照完全吻合。
-- **会话链无收尾节点**：链 = 用户一句调查 → handoff×2；每个会话都在等用户物理按键/看屏后接力，handoff brief 只写"下一步设备动作"，不含"收尾门禁 / 复用既有脚本"。收尾被无限推迟到"设备复位后"。
-- **规则层缺口**：AGENT-OPS 有"刷写/EDL 命令拆单条""先查 PITFALLS"，但没有"能用 fastboot/既有脚本完成的不进 EDL、不得在 `out/` 手写一次性写盘脚本、归档件禁原地改写"的硬判据。
+- **交接 brief 无结构与验收要求（插件缺口）**：`session_handoff` 只校验 brief 长度（`minBriefChars=40`），无"验收命令/未收尾项/门禁状态"必填字段；`renewBrief` 只采 git log/status + 固定指针，不采 taskboard/门禁/record；`kickoffMode:pointer` 无验收骨架 ⇒ 执行与验收都靠叙述。实例 brief 把"收尾总闸还没跑"写进 brief 推迟（`reports/plugin-exec-acceptance-gaps-20261218.md` §1）。
+- **任务板无验收字段且完成不校验（插件缺口）**：`taskboard` create/update 无 `acceptance` 字段；`done` 的 `gate` 默认 `pass`（`core.mjs:971`）、`evidence` 可选不校验、无 hook；与 handoff 零集成；pointer/brief 输出不含验收标准 ⇒ 判据只活在项目 AGENTS.md 文本里。
+- **会话链无收尾节点 + 无收尾闸**：链 = 用户一句调查 → handoff×2；每轮都在等用户物理按键/看屏后接力，收尾被无限推迟到"设备复位后"；而 handoff/taskboard done/`auto_switch off` 三处都不检查脏工作区/未跑门禁/未建 record。
+- **项目规则层缺口（已补）**：AGENT-OPS 有"刷写/EDL 命令拆单条""先查 PITFALLS"，但没有"能用 fastboot/既有脚本完成的不进 EDL、不得在 `out/` 手写一次性写盘脚本、归档件禁原地改写"的硬判据（本轮已补进 AGENTS.md + `.pi/AGENT-OPS.md` §2）。
 
 ## 4. 本轮已做（防复发 + 存量收尾）
 
@@ -47,6 +49,5 @@
 
 ## 5. 仍待用户裁定
 
-- **是否撤/改规则 41**：`deepseek-flash` 在设备写操作类任务上流程门禁全失；建议至少设备写操作会话回 `custom.ustc-pool/ustc-dsf`（`settings.json` + `subagents.defaultModel` 一起改）。
-- **handoff 前收尾闸**：是否在 `session_handoff`/`auto_switch off` 前强制 `close-txn`（或 `check-doctor --domain device`）并把未收尾项写进 brief（属全局插件行为，不在本仓规则层）。
+- **handoff 前收尾闸与 taskboard 验收字段**：已投递 `~/pi-plugins` peer（session `f1b10e40-fe12-4257-b957-ff41d508b4c3`，2026-12-18 16:5x），证据 = `reports/plugin-exec-acceptance-gaps-20261218.md`；待其裁定/方案。
 - **设备态**：12-18 16:2x `ssh 192.168.7.1` 不通、无 fastboot；设备停在 a 槽 Android 还是已关机未判（需用户看屏/物理复位）。下一变量 E-I（换入完好 `com.android.ondevicepersonalization.capex`）未执行。
