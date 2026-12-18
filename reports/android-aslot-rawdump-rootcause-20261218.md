@@ -79,3 +79,10 @@
 - **E-I 下一变量**：换入完好的同版本（`360499999`）`com.android.ondevicepersonalization.capex` 到 super 内该 6 459 392 B 位置（super offset `1 041 797 120` → LUN0 4K LBA `344849`，覆盖 345466..345480 空洞）并读回校验；来源 = 干净原厂 ROM 包 / 其它 Android 16 build 同模块 APEX / OTA payload。
 - **收尾（进行中，差物理复位）**：`05-restore-b-and-log-linux.sh` 已完成写回 `backup/android-aslot-invest-20261218/pre/` 的 LUN4 GPT 双表（sha `e896ade2…`/`75aeb89e…`；active=b，b 侧 GUID 合法），并 EDL 清零 `misc` head 4 KiB（读回 sha `ad7facb2…`）；但 reset 后设备落回 ABL fastboot（18d1:d00d），未回 Linux `_b`；随后 `fastboot getvar all | head -120` 截断响应后 ABL fastboot USB 栈不再响应 OUT（pyusb write 超时）→ 需用户长按电源 10–15 s 物理复位；复位后若仍进 fastboot 再读 LUN0/LUN4 GPT+logfs 排查，若回 Linux 则补核 `qbootctl -a=_b` / `slot_suffix=_b` / `systemctl --failed=0`。super 的 20 KiB debug 补丁保留（pre 5 块在 `debug-patch/pre/`，可回写），a 槽其余写面（vbmeta_a `419e01ac…`、metadata `29b7be67…`、super = 原厂）维持 E-G 状态。
 - 日志：`reports/artifacts/android-aslot-invest-20261218/debug-adb-attempt.log`、`reports/artifacts/android-aslot-invest-20261218/restore-to-linux.log`。
+
+## 7. E-I 实测与回退（2026-12-18 15:58–16:14，据 `ei-odp-capex.log` / `reset-ei-gpt.log` 订正 §6 末条）
+
+- 15:58 `06-ei-odp-capex.sh` **实际执行**（设备已在 EDL 9008）：pre 5 段备份 → 写入 5 段（1588 块 = 6 504 448 B）→ 5/5 读回逐字节一致（`EI_PATCH_READBACK_OK`）→ EDL reset → 190 s 回 Linux `_b` → `to-fastboot` → `--set-active=a` → reboot 观测。观测只写到 +14 s（`adb=[MDX5T20730009849:device]`，仅 P40）即中断，无 `post/result.txt` ⇒ **a 槽启动结果未取得**（不得据 §5 写「E-I 未执行」，也不得写已修复）。
+- 16:13 `07-reset-ei.sh` + `07b-reset-gpt.sh`：`fastboot --set-active=b` → EDL 写回 pre 5 段（读回 5/5 OK）→ EDL 清零 misc head 4 KiB（`ad7facb2…`）→ `linux-gpt-apply` 写回 pre LUN4 GPT 双表（主 `e896ade2…` / 备 `75aeb89e…`，主备读回+设备端 sha 一致）→ reset → **25 s 回 Linux `_b`**（`reset-ei-gpt.log`：`Active slot: _b`、`systemctl starting`、`failed=0`、`LIVE_LUN4_PRIMARY_MATCH_PRE OK`；该轮 `/tmp/slot-attr.py` 报缺 `/tmp/partlun.py` 属脚本补传缺口，非写面失败）。
+- 16:2x 起设备离线（`ssh 192.168.7.1` 超时、`lsusb` 无 `18d1`/`05c6`、宿主 `enx*` 无平板 NCM 口）⇒ 当前态未判（可能停在 a 槽 Android / 关机），需用户看屏并长按电源 10–15 s 物理复位。
+- **磁盘写面此刻 = E-I 前的状态**（5 段已按 pre 写回、GPT/misc 已复位）；下一设备窗应重跑 `06-ei-odp-capex.sh`（其 pre 备份会覆盖 `out/.../e-i/pre`，建议先另存上一份 pre）并延长观测。
