@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1684
+- 报告总数：1691
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -35,15 +35,16 @@
 | `aw88461` | 14 | `aw88461-h45-exec-r84-20261212.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `repo` | 14 | `repo-slim-r104-20261215.md` |
+| `camss` | 13 | `camss-v3-duplicate-20261218.md` |
 | `m3` | 13 | `m3-dts-merged-check-r79-20261211.md` |
 | `osk` | 13 | `osk-code-logic-r73-20261210.md` |
 | `sensors` | 13 | `sensors-path-r93-20261213.md` |
-| `camss` | 12 | `camss-gjorgji-20261215.md` |
 | `comm` | 12 | `comm-monitor-r126-20261217.md` |
 | `dwc3` | 11 | `dwc3-v18-host-role-test-plan-20261218.md` |
 | `kernel` | 11 | `kernel-delta-r96-20261213.md` |
 | `send` | 11 | `send-gate-audit-20261212.md` |
 | `camera` | 10 | `camera-frame-r76-20261211.md` |
+| `denial` | 10 | `denial-droidloom-20261218.md` |
 | `m6` | 10 | `m6-merged-check-20261212.md` |
 | `t136` | 10 | `t136-anim-strategy-r122-20261217.md` |
 | `t84` | 10 | `t84-guido-r59-fork-corrupt-20261208.md` |
@@ -86,7 +87,6 @@
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
-| `denial` | 4 | `denial-ecosystem-findings-20261218.md` |
 | `elden` | 4 | `elden-dts-v13-prep-r67-20261209.md` |
 | `g1` | 4 | `g1-38-osk-autoshow-relay-20261206.md` |
 | `g3` | 4 | `g3-x86-rebuild-r91-20261213.md` |
@@ -1252,6 +1252,22 @@
 - `repo-slim-candidates-20261125.md` — 仓库瘦身盘点（只读盘点 lane）— 2026-11-25
 - `repo-slim-audit-20261113.md` — 仓库瘦身审计（文档 + 脚本）— 2026-11-13
 
+## `camss`（13）
+
+- `camss-v3-duplicate-20261218.md` — camss v3 重复核查与收口 — 2026-12-18
+- `camss-gjorgji-20261215.md` — CAMSS-GJORGJI（r111 MAIL-GJORGJI lane）：Gjorgji Rosikopulos 的 streams API 回复 — 2026-12-15
+- `camss-human-20261215.md` — CAMSS-HUMAN（r107 lane A）：Vijay Kumar Tumati 对 camss v2 2/2 的疑问 — 2026-12-15
+- `camss-v3-1of1-20261215.md` — camss v3 改版备料（单补丁 1/1）— 2026-12-15 r112
+- `camss-v25-rebase-20261117.md` — camss CSIPHY 2.4.0 delta：按 Bryan 要求重基到 on-list kaanapali v25（主机侧，2026-11-17 下午）
+- `camss-csiphy-24-delta-20261115.md` — camss CSIPHY SM8750 2.4.0 delta → 可投递补丁（本轮备料）
+- `camss-csiphy-v6-vs-240-20261113.md` — camss CSIPHY 对账：上游 kaanapali 表 vs vendor 2.4.0（B1）+ 0007 独立评估（B2）
+- `camss-v6-rebase-plan-20261113.md` — camss 路线改接 Qualcomm v6（2026-11-13）
+- `camss-delta-20261102.md` — M4 camss：我方 v2(9 发) 与上游在审系列的覆盖差集 + 裁决（2026-11-02）
+- `camss-icc-table-fix-20261031.md` — D6：camss interconnect 表不一致 —— 给 Hangxiang 的 fix 素材（2026-10-31）
+- `camss-v3-reply-draft-20261029.md` — camss 线程回信（2026-10-29，**已发送**）
+- `camss-v3-vs-upstream-v6-20261029.md` — camss v3 候选 × 上游高通 v6 逐枚对照 — 2026-10-29
+- `camss-upstream-response-20261028.md` — camss（M4）上游回信与元数据整改 — 2026-10-28
+
 ## `m3`（13）
 
 - `m3-dts-merged-check-r79-20261211.md` — M3-DTS 内容级复核：已随 `qcom-arm64-for-7.5-2` 取件（r79，2026-12-11）
@@ -1299,21 +1315,6 @@
 - `sensors-ssc-restored-20261127.md` — ★ 传感器回来了：主线 Linux 上 SSC 三属性全 true + `ssccli` 出真值（2026-11-27 收口）
 - `sensors-692-backport-test-20261126.md` — 工单 S2 — fastrpc SENSORS_PD 回移试验核（传感器 #692 根因假设检验）· 2026-11-26
 - `sensors-hexagonrpcd-20261126.md` — 工单 S：`hexagonrpcd -s` 开机即硬崩的根因分析与落地路线（2026-11-26）
-
-## `camss`（12）
-
-- `camss-gjorgji-20261215.md` — CAMSS-GJORGJI（r111 MAIL-GJORGJI lane）：Gjorgji Rosikopulos 的 streams API 回复 — 2026-12-15
-- `camss-human-20261215.md` — CAMSS-HUMAN（r107 lane A）：Vijay Kumar Tumati 对 camss v2 2/2 的疑问 — 2026-12-15
-- `camss-v3-1of1-20261215.md` — camss v3 改版备料（单补丁 1/1）— 2026-12-15 r112
-- `camss-v25-rebase-20261117.md` — camss CSIPHY 2.4.0 delta：按 Bryan 要求重基到 on-list kaanapali v25（主机侧，2026-11-17 下午）
-- `camss-csiphy-24-delta-20261115.md` — camss CSIPHY SM8750 2.4.0 delta → 可投递补丁（本轮备料）
-- `camss-csiphy-v6-vs-240-20261113.md` — camss CSIPHY 对账：上游 kaanapali 表 vs vendor 2.4.0（B1）+ 0007 独立评估（B2）
-- `camss-v6-rebase-plan-20261113.md` — camss 路线改接 Qualcomm v6（2026-11-13）
-- `camss-delta-20261102.md` — M4 camss：我方 v2(9 发) 与上游在审系列的覆盖差集 + 裁决（2026-11-02）
-- `camss-icc-table-fix-20261031.md` — D6：camss interconnect 表不一致 —— 给 Hangxiang 的 fix 素材（2026-10-31）
-- `camss-v3-reply-draft-20261029.md` — camss 线程回信（2026-10-29，**已发送**）
-- `camss-v3-vs-upstream-v6-20261029.md` — camss v3 候选 × 上游高通 v6 逐枚对照 — 2026-10-29
-- `camss-upstream-response-20261028.md` — camss（M4）上游回信与元数据整改 — 2026-10-28
 
 ## `comm`（12）
 
@@ -1384,6 +1385,19 @@
 - `camera-linux-vk127-20261018.md` — Linux 侧相机在 7.3 vk127 上出流成功 + 冷起无桌面（greetd 崩）修复（2026-10-18）
 - `camera-ae-helper-20261017.md` — 相机 AE 上游正解落地：libcamera sensor helper（s5kjns / gc08a8）
 - `camera-vk127-20261017.md` — 相机在 vk127（M1-7.3 重放线）上跑通 + 容器侧 camera provider 缺口
+
+## `denial`（10）
+
+- `denial-droidloom-20261218.md` — Denial Mobile 补装 droidloom 67（Debian trixie 根，2026-12-18）
+- `denial-ecosystem-findings-20261218.md` — Denial 生态调研与对本项目价值评估（2026-12-18）
+- `denial-ime-20261218.md` — Denial Mobile 中文输入法（IME）链路实测与打通（2026-12-18，lane I）
+- `denial-layout-20261218.md` — Denial 线分区布局与 label 规划（2026-12-18，已上机写入 · 含 Limbus 最小安卓保留）
+- `denial-line-elden-plan-20261218.md` — Denial 线：elden 按 Denial Mobile 形状重建与上游设备支持（2026-12-18 立）
+- `denial-mobile-elden-20261218.md` — Denial Mobile on elden：vk212 + Debian trixie 根会话/硬件验收与收尾（2026-12-18）
+- `denial-sensors-20261218.md` — Denial Mobile 传感器 / 自动旋转（lane S）— 2026-12-18
+- `denial-vulkan-20261218.md` — Denial Vulkan 段错误：取证（core/backtrace）+ 单变量缓解（2026-12-18）
+- `denial-vulkan-fix-20261218.md` — Denial Vulkan 段错误根治：Turnip lazy-memory + VK_EXT_device_memory_report 空指针（2026-12-18）
+- `denial-x86-20261218.md` — Denial Mobile x86/Steam 游戏通道安装与实测（2026-12-18）
 
 ## `m6`（10）
 
@@ -1790,13 +1804,6 @@
 - `c5-u7-container-camera-20261028.md` — C5/U7 容器相机：从「需装 APK」推进到「HAL 静态元数据为空」——真卡点换人（2026-10-28）
 - `c5-u7-gralloc-device-20261028.md` — C5/U7 容器相机 gralloc 崩溃：设备侧判别 E1/E2 与最小修法（2026-10-28）
 - `c5-u7-gralloc-layout-20261028.md` — C5/U7 容器相机「帧交给图形层」崩溃：gralloc 布局定位（2026-10-28）
-
-## `denial`（4）
-
-- `denial-ecosystem-findings-20261218.md` — Denial 生态调研与对本项目价值评估（2026-12-18）
-- `denial-layout-20261218.md` — Denial 线分区布局与 label 规划（2026-12-18，已上机写入 · 含 Limbus 最小安卓保留）
-- `denial-line-elden-plan-20261218.md` — Denial 线：elden 按 Denial Mobile 形状重建与上游设备支持（2026-12-18 立）
-- `denial-mobile-elden-20261218.md` — Denial Mobile on elden：vk212 + Debian trixie 根会话/硬件验收与收尾（2026-12-18）
 
 ## `elden`（4）
 

@@ -15,7 +15,14 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-18 19:2x CST（**Linux 根重建方案 + Denial 生态评估**；上一条 = 2026-12-18 15:2x CST E-H 根因定案））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-18 23:5x CST（**Denial Mobile 能力补回**；上一条 = 2026-12-18 19:2x CST Linux 根重建方案 + Denial 生态评估））
+> **★ 2026-12-18 23:5x CST（Denial Mobile 能力补回：传感器/中文输入法/Vulkan 根治/droidloom 67/x86-Steam）**：
+> ① **Vulkan 段错误根治**：根因 = Turnip `tu_memory_emit_report()` 在 `VK_EXT_device_memory_report` + lazy memory（`mem->bo==NULL`）解引用（`tu_device.cc:3570`）；自实现 backport（Mesa main 同源 `78f9b71d` / MR !42828）上机 PASS：`vulkan_frames=100 gles_frames=0`、`Outputs 1/1 active`、`grim` 3.5 MB、无 SIGSEGV；`/etc/denial/session.conf` 已去 `DENIAL_NO_VULKAN=1`。报告 `reports/denial-vulkan-fix-20261218.md`（前序 `reports/denial-vulkan-20261218.md`、补丁 `patches/userland/mesa-turnip-lazy-memory-report-20261218/`）。
+> ② **中文输入法**：fcitx5 用户服务 + rime-luna-pinyin + profile `DefaultIM=rime`；uinput 真键盘 `nihao`→`你好`（`e4 bd a0 e5 a5 bd 0a`）；报告 `reports/denial-ime-20261218.md`（入口 `scripts/denial-ime-harden.sh`）。
+> ③ **传感器/自动旋转**：`HasAccelerometer/HasAmbientLight/HasProximity` 全 true，`elden-sensorspd`/`iio-sensor-proxy` active；报告 `reports/denial-sensors-20261218.md`。
+> ④ **droidloom 67 补装**：9/9 判据 PASS、`droidloomctl status` = Android is ready、adb `10.177.0.2:5555 device`；报告 `reports/denial-droidloom-20261218.md`。
+> ⑤ **x86/Steam**：box64 0.3.4 通过 x86-64 busybox；Steam ARM64 客户端到 `WaitingForCredentials`（登录=人工门）；报告 `reports/denial-x86-20261218.md`。
+> ⑥ **设备现态**：Denial root 固件恢复自定义 tplg（`c6fffdbc…`）/haptic（`7f81d4b1…`）并补回 `qcom/vpu/vpu35_p4.mbn`（`9f6352d5…`）；人工门 = Steam 登录、OSK 逐键触控、自动旋转端到端。
 > **★ 2026-12-18 19:2x CST（Linux 重建方案 / Denial 生态调研；只读，零写盘）**：
 > ① **Linux 重建方案落盘**：设备现态 = fastboot `HA2EXB0E`、SSH 不通、无可用 Linux（`linux17` 已毁）；核过 LUN0 pre GPT 含 **18 分区**（`linux17` 193.0 GiB @LBA `73277435..123871226`、`userdata` 256.7 GiB）、minbase ext4 6,442,450,944 B O_DIRECT sha `abf96ec4…` 与 `.sha256` 一致、vk212 启动件 `1718a8fe…`（86,257,664 B）+ 全量 ramdisk/模块包齐 ⇒ 路线 = `linux-gpt-apply --restore` 写前快照 → EDL 写 minbase/主机重建根 → 签 vk212 写 `boot_b` → 整套模块 → daily-baseline + deploy-desktop-shell + Mesa + overlay；最小化 9 坑与验收门见报告 `reports/linux-rebuild-plan-20261218.md`。
 > ② **Denial 生态整理**：`denialwm/denial` v0.7.4（2026-12-17，1828★）已有 Debian 13 ARM64 官方签名 APT 包；mobile profile 走 `DENIAL_SHELL_PROFILE=mobile`，旋转走 `steinerd`→`iio-sensor-proxy` 回退，不捆绑中文输入法；`phonewave`（服务/设备/整机镜像）与 `denial-apps`、`linux-perpetua` 接受外部 PR，`denial`/`droidloom` 不接受 PR；整机镜像 = 共用 Arch rootfs + 共用 init_boot + 每设备 boot，官方设备表无 TB322FC，最近似平板 `iceland`（1904×3040/NT36536/sensors=adsp/rtc-offset）可作设备模板；结论 = 在 Debian 13 + vk212 根上并行试 Denial、保留 Phosh，不直接刷 Arch 镜像；详见 `reports/denial-ecosystem-findings-20261218.md`。

@@ -1,0 +1,21 @@
+--- a/src/freedreno/vulkan/tu_device.cc	2026-07-30 01:31:27.000000000 +0800
++++ b/src/freedreno/vulkan/tu_device.cc	2026-12-18 23:34:17.511777012 +0800
+@@ -3567,8 +3567,16 @@
+                 : VK_DEVICE_MEMORY_REPORT_EVENT_TYPE_FREE_EXT;
+    }
+ 
+-   vk_emit_device_memory_report(&device->vk, type, mem->bo->unique_id,
+-                                mem->bo->size, VK_OBJECT_TYPE_DEVICE_MEMORY,
++   /* Lazy memory may not have a BO at any given time, so it must not
++    * depend on mem->bo. Use the memory object itself for the id and
++    * the requested size, so the alloc and free reports always match.
++    */
++   const uint64_t mem_obj_id =
++      mem->lazy ? (uint64_t)(uintptr_t)mem : mem->bo->unique_id;
++   const VkDeviceSize size = mem->lazy ? mem->vk.size : mem->bo->size;
++
++   vk_emit_device_memory_report(&device->vk, type, mem_obj_id,
++                                size, VK_OBJECT_TYPE_DEVICE_MEMORY,
+                                 (uintptr_t)(mem), /* heap_index */ 0);
+ }
+ 

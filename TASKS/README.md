@@ -55,7 +55,7 @@
 - 分仓迁移说明补第五仓（IME 新仓与基线）：`reports/MOVED-TO-armlinux-ime.md`。
 - 安卓 a 槽专线流程退化复盘与归档件污染事故：`reports/android-aslot-process-regression-20261218.md`。
 - 平板现有 Linux 系统被安卓恢复会话破坏的证据汇总（送门禁侧 E 门）：`reports/android-linux-destroyed-20261218.md`。
-- Linux 根被覆盖后的重建路径、资产核对与最小化坑：`reports/linux-rebuild-plan-20261218.md`；Denial/phonewave/整机镜像生态评估与 PR 政策：`reports/denial-ecosystem-findings-20261218.md`。 Denial 路线分区/布局：`reports/denial-layout-20261218.md`；Denial 路线目标与阶段：`reports/denial-line-elden-plan-20261218.md`；vk212+Debian trixie Denial 会话/硬件验收与收尾：`reports/denial-mobile-elden-20261218.md`。
+- Linux 根被覆盖后的重建路径、资产核对与最小化坑：`reports/linux-rebuild-plan-20261218.md`；Denial/phonewave/整机镜像生态评估与 PR 政策：`reports/denial-ecosystem-findings-20261218.md`。 Denial 路线分区/布局：`reports/denial-layout-20261218.md`；Denial 路线目标与阶段：`reports/denial-line-elden-plan-20261218.md`；vk212+Debian trixie Denial 会话/硬件验收与收尾：`reports/denial-mobile-elden-20261218.md`；Denial 中文输入法（fcitx5+Rime）实测与加固：`reports/denial-ime-20261218.md`（入口 `scripts/denial-ime-harden.sh [apply|check]`）；Denial 传感器/自动旋转：`reports/denial-sensors-20261218.md`；droidloom 67 补装：`reports/denial-droidloom-20261218.md`；x86/Steam 通道：`reports/denial-x86-20261218.md`；Vulkan 段错误根治（Turnip lazy-memory + VK_EXT_device_memory_report）：`reports/denial-vulkan-fix-20261218.md`（补丁 `patches/userland/mesa-turnip-lazy-memory-report-20261218/`；前序取证 `reports/denial-vulkan-20261218.md`）。
 - 2026-12-18 设备在机非安卓待测项（H14/H5 PASS、H53 仍 FAIL、H55 负结果）：`reports/device-tests-r133-20261218.md`。
 - 插件能力缺口证据（handoff/taskboard 执行与验收面，投递 owner 用）：`reports/plugin-exec-acceptance-gaps-20261218.md`。
 - 第 132 轮与 129 轮收口记录、外发预检和任务板接线说明：`reports/round-132-summary-20261218.md`、`reports/mail-monitor-prep-20261218.md`、`reports/round-r129-20261217.md`、`reports/taskboard-wire-20261217.md`。

@@ -38,6 +38,7 @@ ssot	.pi/pending/**	待批台账真值（AGENT-OPS §5），每天被 host-queue
 ssot	.pi/host-queue/**	只读巡检队列真值（timer 每 15 min 无人值守跑）
 ssot	.pi/device-jobs/**	设备窗事务队列真值，写错会串行化失效
 parent	.pi/plans/**	计划目录：父会话建与归档；轮次内 gate.sh/gates/*.sh 属**报告类一次性件**（丢弃无损失），故默认父会话、派单可用 --allow 打开；长期结论请写 reports/ 而不是计划目录
+parent	.pi/boot/**	开机简报工作面指针与 INBOX（编排面，父会话维护）
 parent	.pi/reports/**	编排层报告（派发/收尾回执），与 reports/ 同口径但属编排面，默认父会话
 parent	scripts/check-doctor.sh	doctor 门注册表（ALL/FAST 接线）：接线由父会话做，门本体在 scripts/ 归实现 lane
 parent	archive/**	归档动作（退役计划/退场入口 mv 进 archive/）：父会话执行；lane 需写归档件时由派单开

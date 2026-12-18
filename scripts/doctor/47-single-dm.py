@@ -16,7 +16,7 @@
   B 设备（一次只读 ssh；不可达 ⇒ 诚实 SKIP）：
     B1 `systemctl is-enabled display-manager` 解析到的 unit 文件名必须含 `greetd`
     B2 `gdm` 与 `gdm3` 两个 unit 的 is-enabled 必须是 `masked` 或 `disabled`
-    B3 `pgrep -xc gdm3` == 0 且 `pgrep -x phoc` == 1（桌面归属唯一）
+    B3 `pgrep -xc gdm3` == 0 且桌面合成器进程唯一：`phoc`（Phosh）或 `deniald`（Denial）二选一恰好 1（两者同存也是红）
     B4 最近 90 s 内 `gdm-greeter` / `gnome-session-shutdown` 命中 0 次（无抖动）
 
 用法：
@@ -97,10 +97,16 @@ def judge(facts):
         ph = int(facts.get("phoc_procs") or 0)
     except ValueError:
         ph = -1
-    if ph == 1:
-        out.append(("ok", "phoc 进程 = 1（桌面归属唯一）"))
+    try:
+        dn = int(facts.get("deniald_procs") or 0)
+    except ValueError:
+        dn = -1
+    if ph >= 0 and dn >= 0 and ph + dn == 1:
+        which = "phoc" if ph == 1 else "deniald"
+        out.append(("ok", "桌面合成器 %s 进程 = 1（桌面归属唯一）" % which))
     else:
-        out.append(("fail", "phoc 进程 = %s（应当恰好 1）" % facts.get("phoc_procs")))
+        out.append(("fail", "桌面合成器进程 phoc=%s deniald=%s（应恰好一个=1）"
+                    % (facts.get("phoc_procs"), facts.get("deniald_procs"))))
 
     try:
         c = int(facts.get("churn_90s") or 0)
@@ -158,6 +164,7 @@ def probe_device():
         "echo 'gdm3='$(systemctl is-enabled gdm3 2>&1); "
         "echo 'gdm3procs='$(pgrep -xc gdm3 2>/dev/null; :); "
         "echo 'phoc='$(pgrep -x phoc | wc -l); "
+        "echo 'deniald='$(pgrep -xc deniald 2>/dev/null; :); "
         "echo 'churn='$(journalctl -b 0 --since '-90s' --no-pager 2>/dev/null "
         "| grep -cE 'gdm-greeter|gnome-session-shutdown'); "
     )
@@ -181,6 +188,8 @@ def probe_device():
             facts["gdm3_procs"] = v
         elif k == "phoc":
             facts["phoc_procs"] = v
+        elif k == "deniald":
+            facts["deniald_procs"] = v
         elif k == "churn":
             facts["churn_90s"] = v
     return facts
@@ -209,10 +218,12 @@ def selftest():
     healthy = {
         "enabled_display_manager": "/usr/lib/systemd/system/greetd.service",
         "enabled_gdm": "masked", "enabled_gdm3": "masked",
-        "gdm3_procs": "0", "phoc_procs": "1", "churn_90s": "0",
+        "gdm3_procs": "0", "phoc_procs": "1", "deniald_procs": "0", "churn_90s": "0",
     }
     res = judge(healthy)
     chk("健康桩全 ok", all(l == "ok" for l, _ in res) and len(res) == 6)
+    healthy_dn = dict(healthy, phoc_procs="0", deniald_procs="1")
+    chk("健康桩（Denial）全 ok", all(l == "ok" for l, _ in judge(healthy_dn)))
 
     # 每条判据单独打坏都必须红
     for key, val, label in [
@@ -228,6 +239,10 @@ def selftest():
         f[key] = val
         r = judge(f)
         chk("打坏 %s(%s) ⇒ 红" % (label, val), any(l == "fail" for l, _ in r))
+    both = dict(healthy, phoc_procs="1", deniald_procs="1")
+    chk("两个桌面合成器同存 ⇒ 红", any(l == "fail" for l, _ in judge(both)))
+    none = dict(healthy, phoc_procs="0", deniald_procs="0")
+    chk("无桌面合成器 ⇒ 红", any(l == "fail" for l, _ in judge(none)))
 
     # masked 与 disabled 都算合法
     for v in ("masked", "disabled", "not-found"):

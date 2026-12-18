@@ -1,4 +1,4 @@
-<!-- 结构指纹 fp=73c56552c24b3c81（--check 只比这个；引用计数不进指纹、随生成刷新） -->
+<!-- 结构指纹 fp=240d8bd978c51331（--check 只比这个；引用计数不进指纹、随生成刷新） -->
 <!-- 本文件由 scripts/gen-scripts-index.py 生成；不要手改。
      重新生成：python3 scripts/gen-scripts-index.py
      过期检查：python3 scripts/gen-scripts-index.py --check   (rc=1 = 需要重新生成) -->
@@ -7,9 +7,9 @@
 
 `scripts/` 是「命名即接口」的命令层：**没有统一 dispatch**，每个任务一个脚本。本索引给地图，不是规范。设计与统计口径见 `reports/scripts-index-20261120.md`（arch-audit P1#3）。
 
-- 入口总数：**617**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
-- 分组：门禁 200 / 设备操作 137 / 造件 94 / 取证 75 / 一次性 4 / 公共库 8 / 其它 99
-- 引用数为 0 的孤立件：**0**（判定口径见下）
+- 入口总数：**626**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 `scripts/{doctor,bisect,audio-tplg,audio-ucm,wd-audio-test}/*`）
+- 分组：门禁 203 / 设备操作 141 / 造件 95 / 取证 76 / 一次性 4 / 公共库 8 / 其它 99
+- 引用数为 0 的孤立件：**7**（判定口径见下）
 
 ## 判据（怎么读这张表）
 
@@ -27,7 +27,7 @@
 
 > 本文件由生成器重写，**手改会被下一次生成覆盖**；要改内容就改被索引脚本的头注释，要改分组就改 `gen-scripts-index.py` 的 `GROUPS`。
 
-## 门禁（200）
+## 门禁（203）
 
 | 入口 | 用途 | 引用 |
 |---|---|---|
@@ -131,6 +131,8 @@
 | `scripts/close-txn-selftest.sh` | scripts/close-txn.sh 的离线自检（绝不连设备、绝不碰真 git 远端） | 8 |
 | `scripts/close-txn.sh` | 「收尾」事务：把收尾五项串成一条可回放、可续跑、三态退出码的事务 | 31 |
 | `scripts/d23-kdump-run.sh` | D23 崩溃取证通道：kdump 可行性实测的一条链（主机侧驱动，默认 --dry-run） | 27 |
+| `scripts/denial-droidloom-install.sh` | 把 droidloom 67 首次装进 Denial Mobile（Debian trixie aarch64）根 | 0 |
+| `scripts/denial-sensors-verify.sh` | read-only acceptance for the Denial Mobile SSC sensor stack. | 0 |
 | `scripts/deploy-bt-suspend-guard.sh` | 把 BT suspend 保护钩子部署到设备并验证。 | 10 |
 | `scripts/deploy-haptic-sound.sh` | 部署/自检「aw86927 震动 + 按键音」两件本地补件。 | 12 |
 | `scripts/device-ctl` | 平板（TB322FC/elden）宿主机侧统一控制 CLI | 1212 |
@@ -225,6 +227,7 @@
 | `scripts/uefi-fv-strings.py` | 在 UEFI FD 的**内层（LZMA 压缩的）FVMAIN** 里搜 ASCII 字串。 | 20 |
 | `scripts/upstream-clean-check.py` | 「干净上游补丁」门（2026-12-17，r127 lane A，用户第 1 项定义） | 33 |
 | `scripts/upstream-context-mining.py` | 从 GitLab 的 merged / closed MR + 评审 note 里做「语境提取」。 | 55 |
+| `scripts/upstream-dup-check.py` | 发前重复性门（G11；2026-12-18 camss v3 撞 e7c03fedf123a 后新增）。 | 5 |
 | `scripts/ux-probe.sh` | 真机交互/体验抽检（常驻 lane 的机检入口；只读） | 40 |
 | `scripts/forensics/verify-tree-integrity.py` | 校验某个 git 工作树/仓库里所有 tracked 文件的内容完整性。 | 29 |
 | `scripts/verify-tree-integrity.py` | 校验某个 git 工作树/仓库里所有 tracked 文件的内容完整性。 | 29 |
@@ -232,7 +235,7 @@
 | `scripts/zero-to-desktop-check.sh` | 「起机 → 桌面」这一段（RUNBOOK S5–S12）的一条命令自检 | 35 |
 | `scripts/zst-archive-20261129.py` | lane F 一次性减重执行器（zstd -19 归档 + 全件反向验证 + 删原件）。 | 5 |
 
-## 设备操作（137）
+## 设备操作（141）
 
 | 入口 | 用途 | 引用 |
 |---|---|---|
@@ -260,7 +263,11 @@
 | `scripts/camera-stream-up.sh` | 在设备上把 camss 采集链路配置到可出流（幂等）。 | 32 |
 | `scripts/charge-ctl.sh` | battery / charger control for TB322FC (elden), qcom-battmgr. | 46 |
 | `scripts/charge-watch.sh` | keep the qcom-battmgr charger settings applied. | 82 |
+| `scripts/denial-droidloom-stage.sh` | 宿主侧驱动：把 droidloom 67 物料下发到 Denial 根并（可选）跑安装 | 0 |
+| `scripts/denial-ime-harden-device.sh` | Denial Mobile (fcitx5 + Rime) 输入法加固，设备侧 root 跑。 | 0 |
+| `scripts/denial-ime-harden.sh` | Denial Mobile (fcitx5 + Rime) 输入法加固 host 侧入口。 | 2 |
 | `scripts/denial-rootfs-build.sh` | build Debian 13 (trixie) arm64 rootfs with Denial mobile shell + vk212 overlay, | 3 |
+| `scripts/denial-x86-steam.sh` | 在 Denial Mobile（Wayland + 自带 rootless Xwayland :0）上启原生 ARM64 Steam | 0 |
 | `scripts/deploy-camera-modules.sh` | 收口指针（script-redundancy-audit S15 + B13 §2，2026-11-17）：设备侧模块 tar 的**传输/备份/解包/depmod/读回校验** | 28 |
 | `scripts/deploy-desktop-shell.sh` | 把「minbase 根」补成能起 Phosh 桌面的 appliance（主机侧驱动，幂等） | 307 |
 | `scripts/deploy-iio-sensor-proxy-patches.sh` | install / verify / roll back the patched | 16 |
@@ -374,7 +381,7 @@
 | `scripts/wd.sh` | 主机侧 Waydroid 快捷控制（**每次 <15s 返回，绝不长等待**） | 13 |
 | `scripts/win-x86-rootfs.sh` | 构建/部署 glibc aarch64 rootfs（Win-x86 转译 PoC 阶段A） | 29 |
 
-## 造件（94）
+## 造件（95）
 
 | 入口 | 用途 | 引用 |
 |---|---|---|
@@ -421,6 +428,7 @@
 | `scripts/wd-audio-test/build.sh` | Build the Waydroid container-audio test dexes (TestAudio / TestCodec / ListCodecs). | 152 |
 | `scripts/c1-iprule-build.sh` | RETIRED 2026-11-27：C1 策略路由内核（vk95 一发）一次性构建器，C1 已由 vk103/vk126 落地，配方在 TASKS/reports C1 记录；可复核：reports/c1-iprule-vk95-20261011.md | 7 |
 | `scripts/compressed-img-manifest.py` | 压缩态官方包的「还原可信性」判据（§18 委托件）。 | 6 |
+| `scripts/denial-x86-install.sh` | 把 G3 物料（Steam ARM64 feed + steamrt + Hangover 11.16）推到 | 0 |
 | `scripts/detect-memory-corruption.py` | 找出「页缓存里的内容 ≠ 磁盘上的内容」的文件。 | 23 |
 | `scripts/forensics/detect-memory-corruption.py` | 找出「页缓存里的内容 ≠ 磁盘上的内容」的文件。 | 23 |
 | `scripts/dev-super-relabel.sh` | 设备侧（POSIX sh）：把 Android `super`（sda10，22 GiB 动态分区容器）转成 Linux 分区 | 18 |
@@ -473,7 +481,7 @@
 | `scripts/uefi-r21-p7-ladder.sh` | UEFI R21「p7 / preamble7」一族镜像的**唯一重建入口**（G1-29 线，纯主机侧） | 153 |
 | `scripts/uefi-repack-v2aligned.py` | 把 UEFI payload（BootShim + FD）打成一个 **ABL 会真跳进去** 的 boot.img。 | 23 |
 
-## 取证（75）
+## 取证（76）
 
 | 入口 | 用途 | 引用 |
 |---|---|---|
@@ -493,6 +501,7 @@
 | `scripts/c0-android-evidence.sh` | C0「真 Android 对照取证」采集器 | 12 |
 | `scripts/cache-audit.sh` | 缓存/工作区台账核对（versions/cache-ledger.tsv ↔ 磁盘 ↔ 软链指向） | 7 |
 | `scripts/cc-page-switch-visual.sh` | 机器判据：gnome-control-center「切页面」的**视觉**耗时（T76② 第二步） | 8 |
+| `scripts/denial-droidloom-evidence.sh` | droidloom 67 在 Denial 根上的上机取证（只读 + 启一个内置应用 + 截图） | 0 |
 | `scripts/deskstack-sample.sh` | RETIRED 2026-11-27：A 臂熄屏状态机单次采样包，2026-11-14 对照已做完，配方在 reports/ 桌面栈对照报告；可复核：reports/scripts-index-20261120.md | 6 |
 | `scripts/devlogs.sh` | runtime log capture for feature bring-up/verification. | 17 |
 | `scripts/display-drop-forensics.sh` | 设备侧「桌面显示栈自发掉线」一次抓全 | 6 |
@@ -678,3 +687,15 @@
 | `scripts/vk-identity.py` | (无头注释) | 160 |
 | `scripts/win-x86-run.sh` | 在设备 glibc-rootfs chroot 内运行 Win-x86（Box64+Wine）命令 | 26 |
 | `scripts/wireplumber-alsa-selfheal.sh` | 用户会话内的音频自愈：WirePlumber 起完若「没有真 sink/source」就重启它。 | 10 |
+
+## 孤立件（引用数 = 0）
+
+没有脚本、也没有文档提到这些 basename。**不等于可删**：很多是人手跑的入口。处置建议 = 要么在 `TASKS/README.md` 或某报告里落一条指针（变活），要么标「一次性」并说明留档理由。
+
+- `scripts/denial-droidloom-evidence.sh` — droidloom 67 在 Denial 根上的上机取证（只读 + 启一个内置应用 + 截图）
+- `scripts/denial-droidloom-stage.sh` — 宿主侧驱动：把 droidloom 67 物料下发到 Denial 根并（可选）跑安装
+- `scripts/denial-ime-harden-device.sh` — Denial Mobile (fcitx5 + Rime) 输入法加固，设备侧 root 跑。
+- `scripts/denial-x86-steam.sh` — 在 Denial Mobile（Wayland + 自带 rootless Xwayland :0）上启原生 ARM64 Steam
+- `scripts/denial-x86-install.sh` — 把 G3 物料（Steam ARM64 feed + steamrt + Hangover 11.16）推到
+- `scripts/denial-droidloom-install.sh` — 把 droidloom 67 首次装进 Denial Mobile（Debian trixie aarch64）根
+- `scripts/denial-sensors-verify.sh` — read-only acceptance for the Denial Mobile SSC sensor stack.
