@@ -73,6 +73,13 @@ if ! ps -eo comm 2>/dev/null | grep -qx NetworkManager; then
 	log "NetworkManager started"
 fi
 
+# 没有任何已保存的 WiFi 凭据（人项）⇒ 不是失败；配好凭据后 NM 自动建 profile 并自连。
+# 2026-12-18：新重建根（Denial trixie）上无凭据，旧行为会白等 200 s 再把 net-up.service 打成 failed。
+if ! nmcli -t -f TYPE connection show 2>/dev/null | grep -qx '802-11-wireless'; then
+	log "no saved WiFi profile (credentials human-gated) — leaving $IF to NM"
+	exit 0
+fi
+
 # wait for an IPv4 address (NM auto-connects the saved profile)
 i=0
 while [ "$i" -lt 100 ]; do

@@ -44,6 +44,12 @@ try=0; ntp_ok=1
 while [ $try -lt 12 ]; do
 	if timeout 90 chronyd -q "pool ntp.aliyun.com iburst" >>"$LOG" 2>&1; then ntp_ok=0; break; fi
 	try=$((try + 1))
+	# 离线（无 DNS/外网）时不再空转 12 次（最长 ~22 min 占着 chrony pid）：交给后面的 HTTP 兜底，
+	# chronyd 保持/恢复运行，联网后自动校时。2026-12-18 新重建根实测。
+	if ! timeout 5 getent hosts ntp.aliyun.com >/dev/null 2>&1; then
+		echo "[time-sync] no DNS for ntp.aliyun.com (offline) — stop retrying at try=$try" >>"$LOG"
+		break
+	fi
 	sleep 20
 done
 echo "[time-sync] after step: $(date -u) (tries=$try ntp_ok=$ntp_ok)" >>"$LOG"

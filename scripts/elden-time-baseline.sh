@@ -122,6 +122,18 @@ if ! command -v systemctl >/dev/null 2>&1; then
 	log "无 systemctl（非 systemd 根）→ 交给 openrc 期 time-sync.sh 家族，退出 0"
 	exit 0
 fi
+# 与 time-sync.sh 互斥：两者都会启/停 chronyd，并发会把 chrony.service 打成 failed
+# （2026-12-18 实测：time-sync 的 `chronyd -q` 与 timedated 启动的 chrony.service 抢 pid 文件）。
+# 先到者持锁；后到者最多等 200 s，仍被占就让位（对方跑完会自己起 chronyd）。
+if [ -e /run/time-sync.lock ] || [ -d /run ]; then
+	exec 9>/run/time-sync.lock 2>/dev/null || true
+	if command -v flock >/dev/null 2>&1; then
+		if ! flock -w 200 9 2>/dev/null; then
+			log "time-sync.sh 仍持锁（>200 s）→ 让位 exit 0（chronyd 由对方收尾）"
+			exit 0
+		fi
+	fi
+fi
 # 1) 确保 NTP 开着：首选 timedatectl set-ntp true（chrony 已经 ntp-units.d 注册），
 #    失败（无 dbus / 单元未注册）退回 systemctl enable --now chrony.service。
 if command -v timedatectl >/dev/null 2>&1 && timedatectl set-ntp true >>"$LOG" 2>&1; then
@@ -138,5 +150,11 @@ while [ "$i" -lt 60 ]; do
 	[ "$s" = yes ] && { log "NTPSynchronized=yes（等待约 $((i * 3)) s）"; exit 0; }
 	sleep 3; i=$((i + 1))
 done
-log "超时 180 s 仍未同步（NTPSynchronized=$s）→ exit 1（单元进 --failed，失败可见）"
+# 离线态（无外网/DNS：新根未配 WiFi 凭据或宿主 NAT 未开）不把一次正常启动打成 failed；
+# chrony 仍保持启用，联网后会自动校时。有外网却 180 s 未同步才是真问题 ⇒ exit 1。
+if ! timeout 5 getent hosts deb.debian.org >/dev/null 2>&1; then
+	log "超时 180 s 未同步且无外网/DNS（离线态）→ exit 0；chrony 保持启用，联网后自动同步"
+	exit 0
+fi
+log "超时 180 s 仍未同步（NTPSynchronized=$s，外网可达）→ exit 1（单元进 --failed，失败可见）"
 exit 1

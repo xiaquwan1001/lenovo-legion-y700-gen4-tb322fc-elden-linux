@@ -37,3 +37,4 @@
 *	墙钟	perf	2027-03-31	父会话	单门 >16 s / 总 >20 s 的软预算提醒（机器忙时出现，门自述「只提醒不拦截」）；同理含 `子门无输出` 的超时形态。复核 = 若常态超预算再调 THR_MS/TOT_MS 或拆档。
 49-serial-evidence.sh	uptime 未回绕	state	2026-12-31	父会话	A4（跨重启取证）需「自开流以来设备重启过」；本条只在重启后才有判据可读，重启前是诚实 SKIP（门自己写「无从判断」）。复核 = 下一次整机重启后该行应消失（随之 H14/T131 跨重启项一起核）。
 65-sessions-window.sh	未归档（最老	skip	2027-01-31	父会话	138 件早于窗口期未归档，其中 111 件是 .pi/sessions/subagent-artifacts（按 mtime 落在窗口外，不是真历史会话）；归档器 sessions-archive-old.sh 会连带压缩子代理产物，等回溯价值过期后一次跑。复核 = 跑 `scripts/sessions-archive-old.sh --apply` 后该行应消失。
+43-desktop-baseline.py	SKIP 设备当前为 Denial 路线	state	2027-03-31	父会话	设备 2026-12-18 起改 Denial Mobile（trixie，内核 vk212），phosh/forky 桌面栈基线门不适用；Denial 验收见 reports/denial-mobile-elden-20261218.md。复核 = 若设备切回 phosh/forky 路线该 warn 应消失并重新判门。

@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1681
+- 报告总数：1684
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -86,6 +86,7 @@
 | `audit` | 4 | `audit-20261029-crossdoc.md` |
 | `bl` | 4 | `bl-stuck-20261118-forensics.md` |
 | `c5` | 4 | `c5-u7-sf-skimage-20261029.md` |
+| `denial` | 4 | `denial-ecosystem-findings-20261218.md` |
 | `elden` | 4 | `elden-dts-v13-prep-r67-20261209.md` |
 | `g1` | 4 | `g1-38-osk-autoshow-relay-20261206.md` |
 | `g3` | 4 | `g3-x86-rebuild-r91-20261213.md` |
@@ -254,7 +255,6 @@
 | `d13` | 1 | `d13-gesture-leniency-20261128.md` |
 | `d14` | 1 | `d14-reverse-wiring-20261128.md` |
 | `daily` | 1 | `daily-linux-deploy-20261122.md` |
-| `denial` | 1 | `denial-ecosystem-findings-20261218.md` |
 | `determinism` | 1 | `determinism-gap-and-q28-plan-20261023.md` |
 | `dispcc` | 1 | `dispcc-battmgr-20261028.md` |
 | `distro` | 1 | `distro-upstream-feasibility-20261121.md` |
@@ -1791,6 +1791,13 @@
 - `c5-u7-gralloc-device-20261028.md` — C5/U7 容器相机 gralloc 崩溃：设备侧判别 E1/E2 与最小修法（2026-10-28）
 - `c5-u7-gralloc-layout-20261028.md` — C5/U7 容器相机「帧交给图形层」崩溃：gralloc 布局定位（2026-10-28）
 
+## `denial`（4）
+
+- `denial-ecosystem-findings-20261218.md` — Denial 生态调研与对本项目价值评估（2026-12-18）
+- `denial-layout-20261218.md` — Denial 线分区布局与 label 规划（2026-12-18，已上机写入 · 含 Limbus 最小安卓保留）
+- `denial-line-elden-plan-20261218.md` — Denial 线：elden 按 Denial Mobile 形状重建与上游设备支持（2026-12-18 立）
+- `denial-mobile-elden-20261218.md` — Denial Mobile on elden：vk212 + Debian trixie 根会话/硬件验收与收尾（2026-12-18）
+
 ## `elden`（4）
 
 - `elden-dts-v13-prep-r67-20261209.md` — elden 板 DTS v13 备料（第六十七轮 lane c，第二次派发，2026-12-09）
@@ -2667,10 +2674,6 @@
 ## `daily`（1）
 
 - `daily-linux-deploy-20261122.md` — 设备进入「日常 Linux」的部署件与工具（主机侧改造 + 清单）
-
-## `denial`（1）
-
-- `denial-ecosystem-findings-20261218.md` — Denial 生态调研与对本项目价值评估（2026-12-18）
 
 ## `determinism`（1）
 

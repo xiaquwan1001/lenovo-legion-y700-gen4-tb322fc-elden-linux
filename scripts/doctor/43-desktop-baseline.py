@@ -230,6 +230,7 @@ echo '@@MESAF'; ls -1 /usr/lib/aarch64-linux-gnu/libgallium-*.so 2>&1
 echo '@@LOCAL'; find /usr/local -xdev \( -path '*phoc*' -o -path '*phosh*' \) -print 2>/dev/null | sort
 echo '@@STATS'; find /usr/local -xdev \( -path '*phoc*' -o -path '*phosh*' \) -print 2>/dev/null | while read -r p; do stat -c '%s|%y|%n' "$p" 2>/dev/null || echo "MISSING||$p"; case "$p" in /usr/local/share/*) q="/usr/share/${p#/usr/local/share/}"; stat -c '%s|%y|%n' "$q" 2>/dev/null || echo "MISSING||$q" ;; *) echo "NOPATH||$p" ;; esac; done
 echo '@@SOFTRENDER'; if [ -e /etc/elden-soft-render ]; then echo present; else echo absent; fi
+echo '@@ROUTE'; if [ -f /etc/denial/session.conf ]; then echo denial; else echo phosh; fi
 echo '@@DONE'
 '''
 
@@ -688,6 +689,11 @@ def check_all(rep):
         return
     rep.info('设备查询：单次 ssh（device-ctl ssh，LOCK_WAIT=900）取 %d 段，耗时 %.1f s'
              % (len(sec), dt))
+    route = '\n'.join(sec.get('ROUTE', [])).strip()
+    if route == 'denial':
+        rep.warnf('SKIP 设备当前为 Denial 路线（/etc/denial/session.conf 在）：本门是 phosh/forky 基线，不适用；'
+                  'Denial 验收见 reports/denial-mobile-elden-20261218.md（静态判据仍已跑完）')
+        return
     check_device(rep, sec)
 
 

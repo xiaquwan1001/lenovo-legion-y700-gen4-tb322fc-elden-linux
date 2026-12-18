@@ -1,0 +1,74 @@
+# Denial Mobile on elden：vk212 + Debian trixie 根会话/硬件验收与收尾（2026-12-18）
+
+> 设备：TB322FC / elden（SN `HA2EXB0E`），Linux 槽 `_b`，内核 `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`（vk212），
+> 根 = LUN0 `denial` 分区（380 GiB ext4，LABEL=linux）+ Debian 13 trixie + Denial Mobile（`DENIAL_NO_VULKAN=1` GLES 路径）。
+> 前序：`reports/denial-layout-20261218.md`（GPT/分区）、`reports/denial-line-elden-plan-20261218.md`（路线）、
+> `reports/denial-ecosystem-findings-20261218.md`（生态调研）。
+
+## 0. 结论（数字）
+
+- **Denial 会话在跑**：`greetd=active`（NRestarts=0）、`deniald`/`denial-settings` 在线；`denialctl status` = `Outputs 1/1 active`；
+  输出 `1904×3040 @ 165.000 Hz`，scale 1.75；首屏中文欢迎向导截图 = `out/denial-rootfs/denial-mobile-first.png`（810 KiB）。
+- **硬件面**：触控驱动 NT36536 注册（`NVTCapacitiveTouchScreen` event4）；音频 Speaker playback + Internal analog microphone 均在
+  （`speaker-test -D pipewire` 正常打开，rc=0）；双马达 `aw86927` FF 事件可注入（`vibrate 100 1` 两个 event 均 rumble ON）；
+  WiFi `wlp1s0` 可扫描（`nmcli dev wifi list` 见 9+ AP，凭据属人项）；kdump 崩溃内核已装载（`kexec_crash_loaded=1`，预留 805 306 368 B）。
+- **`systemctl --failed` = 0**（本轮修掉 3 个 failed：`kdump-load.service` 缺 `/var/lib/kdump/*`、`net-up.service` 无 WiFi 凭据白等 200 s、
+  `elden-time-baseline.service` 离线 180 s 后 exit 1 / 与 `time-sync.sh` 抢 chronyd pid）。
+- **主机侧唯一未绿项**：USB-NCM 默认路由已修（`default via 192.168.7.9 dev usb0`，原脚本写死 `.3` 不通），但宿主 `ip_forward=0` 且无
+  `MASQUERADE` ⇒ 设备 `curl http://deb.debian.org` = `000`；补 NAT 需宿主 sudo（人项，见 §4）。
+
+## 1. 本轮修复（已落盘 + 上机生效）
+
+| 项 | 根因 | 修法/落点 |
+|---|---|---|
+| 音频只有 Dummy Output | 重建根缺 UCM2 两文件 + WirePlumber 等 ALSA 就绪/自愈 drop-in | 部署 `scripts/audio-ucm/{HiFi.conf,Lenovo-Y700-Gen4.conf}`、`scripts/wait-alsa-card-ready.sh`、`scripts/wireplumber-alsa-selfheal.sh` + `scripts/systemd/*`；重启 WirePlumber 后 Sink = `内置音频 Speaker playback`、Source = `Internal analog microphone (WCD939x AMIC1)`；已补进 `scripts/denial-rootfs-build.sh` |
+| `elden-hapticd.service` masked/failed（缺二进制） | 新根没装 `elden-hapticd`，unit 被 stage mask | 部署 `out/hapticd/elden-hapticd`（sha `aca55cb1…`）+ `out/ffrumble/ffrumble`；`unmask + enable --now`；`/var/log/elden-hapticd.log` 见两马达（event2/event3，6-005a/6-005b）；已补进构建脚本 |
+| `kdump-load.service` failed | 缺 `/var/lib/kdump/` 部署件（Image/initrd/指针） | `IMAGE=out/kernel-r102/Image out/kdump-20261214/initrd-kdump.cpio.gz scripts/kdump-load.sh --deploy`；`systemctl start kdump-load` → `loaded: Image-…g0c176e8fd5eb + initrd-kdump.cpio.gz（预留 805306368 B）`、`kexec_crash_loaded=1` |
+| 设备无默认路由 | `usb0-host-route.sh` 写死宿主 `.3`，实际 udhcpd 租给宿主 `.9` | 脚本改动态发现（neigh → `/run/udhcpd.leases` → 探 `.2–.20`）；设备/构建脚本同步（`out/denial-rootfs/device/usb0-host-route.*` + `scripts/denial-rootfs-build.sh`） |
+| `net-up.service` failed | 无已保存 WiFi 凭据（人项）时仍等 200 s 后 exit 1 | `scripts/net-up.sh`：无 `802-11-wireless` profile 时记日志 exit 0（凭据配好后 NM 自连）；`packaging/elden-userland/files/` 同步 |
+| `elden-time-baseline.service` failed | 离线 180 s 后 exit 1；且与 `time-sync.sh` 并发抢 chronyd（`Another chronyd may already be running`） | 与 `time-sync.sh` 共用 `/run/time-sync.lock` 互斥；离线（DNS 不通）则 exit 0 并保留 chrony 启用；`time-sync.sh` 离线时提前停止 12×重试（两处副本同步） |
+
+## 2. 验收读数（2026-12-18 21:1x–21:2x CST，实机）
+
+| 面 | 命令/判据 | 读数 | 结论 |
+|---|---|---|---|
+| 会话 | `ps -eo comm`；`denialctl status` | `greetd`/`deniald`/`denial-settings` 在线；`Outputs 1/1 active`；`1904×3040 @ 165.000 Hz scale 1.750` | PASS |
+| 首屏 | `grim` 整帧（`WAYLAND_DISPLAY=wayland-1`） | 810 554 B，中文「欢迎使用 Denial」5 步向导 + WiFi/68% 电量 | PASS |
+| 触控硬件 | `dmesg`；`/proc/bus/input/devices` | `novatek-nvt36xxx-spi spi0.0`：NT36536 识别/固件上传；`NVTCapacitiveTouchScreen` = `mouse0 event4` | 驱动 PASS；**真手指触控属人项**（uinput 虚拟触摸设备被 `deniald` 接受 `input device added`，但本轮注入的 tap 未驱动向导页切换，疑似 Denial 过滤虚拟输入；见 §4） |
+| 音频 | `wpctl status`；`speaker-test -D pipewire` | Speaker playback + Internal analog microphone 均在；sine 播放无报错 | PASS（听感属人项） |
+| 触觉 | `vibrate 100 1`；`systemctl is-active elden-hapticd` | active；event2/event3 各 `rumble ON mag=0xffff 100ms` | PASS（手感属人项） |
+| WiFi | `nmcli device status`；`nmcli dev wifi list` | `wlp1s0` disconnected；扫描出 9+ 个 AP（edu/ustcnet/eduroam…） | 驱动/扫描 PASS；**连网凭据属人项** |
+| 传感器/旋转 | `/sys/bus/iio/devices`；unit 状态 | 仅 `spmi-adc5-gen3`；`hexagonrpcd` 按策略 mask（PITFALLS #692/#694 attach ADSP 硬崩）；`iio-sensor-proxy` inactive | 已知不支持（本根策略排除；旋转用 `/etc/denial/outputs.conf` 静态 transform） |
+| kdump | `cat /sys/kernel/kexec_crash_size` / `kexec_crash_loaded` | `805306368` / `1`；`kdump-load.service` success | PASS |
+| 网络 | `ip route`；`curl -w %{http_code}` | `default via 192.168.7.9 dev usb0`；http=`000`（宿主未开 NAT/ip_forward） | 设备侧 PASS；宿主 NAT 属人项 |
+| 失败单元 | `systemctl --failed --no-legend` | 空（0） | PASS |
+| 根容量 | `df -h /` | 380 GiB（101217275×4k blocks） | PASS |
+
+辅助自检判读（脚本仍按旧 Phosh 基线写，结论按路线解读）：
+
+- `scripts/zero-to-desktop-check.sh`：S5 systemd ok、S6 显示 ok、S9 根 380 GiB ok；S7 默认路由已 ok 但 HTTP `000`（宿主 NAT 未开）；
+  S10（Phosh 49 包基线）/S11（phoc+phosh+stevia 三进程）/S12（phoc 打开 renderD128）**不适用于 Denial 路线**（非故障）。
+- `scripts/device-regression.sh --quick`：3 PASS（ssh、audio、lock-state）/ 6 FAIL / 1 SKIP；6 个 FAIL 全是 phoc/phosh/wlrctl/grid/a11y
+  判据（Denial 无这些进程/协议）⇒ 字段不适用，非桌面故障。
+- `scripts/check-doctor.sh`：收口复跑 **FAIL=0 WARN=8**（门 43 已加 Denial 路线诚实 SKIP 并登记；文档/台账/索引同步）。
+
+## 3. 收尾改动（仓内）
+
+- 报告指针：`TASKS/README.md`、`INDEX.md` §0 登记本报告 + `denial-layout-20261218.md` + `denial-line-elden-plan-20261218.md`。
+- 台账：`versions/out-artifacts.tsv` 增 `out/denial-rootfs`；`versions/doctor-warn-register.tsv` 登记门 43 Denial-route SKIP。
+- 门：`scripts/doctor/43-desktop-baseline.py` 加 `@@ROUTE` 探测（`/etc/denial/session.conf` 在 ⇒ `[warn] SKIP`，静态判据仍跑，selftest 18/18）。
+- 生成物：重跑 `scripts/gen-scripts-index.py`、`scripts/reports-index.py`。
+- 脚本改动：`scripts/denial-rootfs-build.sh`、`scripts/net-up.sh`、`scripts/time-sync.sh`、`scripts/elden-time-baseline.sh`、
+  `packaging/elden-userland/files/usr/local/sbin/{net-up.sh,time-sync.sh}`、`scripts/doctor/43-desktop-baseline.py`。
+
+## 4. 未做 / 人项
+
+1. **物理触控 / 锁屏 / OSK 实指验证**：需人手指触屏（驱动与 input 节点已就绪）；本轮 uinput 虚拟触摸被 compositor 接受设备但未驱动 UI 切换，
+   不作为硬件结论。Denial 会话锁屏 locind 状态有 `Session does not support lock screen` WARN（greeter 会话属性），未见功能影响。
+2. **WiFi 连网凭据**：设备可扫描；`nmcli device wifi connect …` 需用户输入 SSID/PSK（属人项）。
+3. **宿主 NAT**：设备路由已指向 `192.168.7.9`，但宿主 `ip_forward=0` 且无 `MASQUERADE`（需宿主 sudo：
+   `sysctl -w net.ipv4.ip_forward=1` + `iptables -t nat -A POSTROUTING -s 192.168.7.0/24 -j MASQUERADE`）；补齐后 S7 HTTP/时间同步转绿。
+4. **休眠唤醒**：本轮未做(`systemctl suspend` 可能需物理唤醒，避免无人值守失联)；`reports/suspend-fail-20261218.md` 记录过 alarmtimer −EBUSY。
+5. **Denial Vulkan/Stagecraft 段错误**：默认 Vulkan 在 Adreno 830 + Mesa 26.1.6 上 `deniald` exit 139；现用 `DENIAL_NO_VULKAN=1` GLES 稳定。
+   可向 Denial 提 issue（不接受 PR），本轮未发（外发需收口时另行过 `upstream-gate`）。
+6. 屏空闲后 DPMS 自动 Off（≈1 min 无输入）；唤醒需真实输入/重启 greetd；不影响系统，记录备查。

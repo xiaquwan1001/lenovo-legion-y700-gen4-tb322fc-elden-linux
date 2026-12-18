@@ -81,6 +81,7 @@ n_pkgs=$(grep -c -v '^#' "$APTLIST")
 free_kb=$(df -Pk "$(dirname "$ROOTDIR")" 2>/dev/null | awk 'NR==2{print $4}')
 [ -n "${free_kb:-}" ] && [ "$free_kb" -lt 20971520 ] && die "磁盘可用 < 20 GiB（$((free_kb/1024/1024)) GiB）"
 UTS=$(ls -1 "$STAGE/lib/modules" 2>/dev/null | head -1)
+[ -n "${UTS:-}" ] || UTS=$(ls -1 "$STAGE/usr/lib/modules" 2>/dev/null | head -1)
 [ -n "${UTS:-}" ] || die "stage-debian 里没有模块树（先跑 stage.sh）"
 step ok "apt-list $n_pkgs 个包；模块树 $UTS；stage $(du -sh "$STAGE" | cut -f1)"
 step ok "ROOTDIR=$ROOTDIR  可用 $((free_kb/1024/1024)) GiB"
@@ -155,8 +156,10 @@ say "4 覆盖 stage-debian（固件/模块/用户态/单元/init）"
 #     `/lib -> usr/lib` 这个符号链接**替换成真目录** ⇒ `/lib/ld-linux-aarch64.so.1` 消失 ⇒
 #     此后 chroot 里所有 arm64 程序都跑不了（报 `qemu-aarch64: Could not open '/lib/ld-linux…'`）。
 #   --chown=root:root：overlay 是普通用户建的，`rsync -a` 会把属主原样带进目标根。
-rsync -aHAX --numeric-ids --keep-dirlinks --chown=root:root "$STAGE/" "$ROOTDIR/" \
+rsync -aHAX --numeric-ids --keep-dirlinks "$STAGE/" "$ROOTDIR/" \
 	|| die "rsync overlay 失败"
+# overlay/rsync without --delete leaves host-pointing build symlink in module tree; drop it
+find "$ROOTDIR/usr/lib/modules" -maxdepth 2 -name build -type l -delete 2>/dev/null || true
 # 幂等修复：如果上一次已经踩过（/lib 变成了真目录），把它还原成 usr-merge 的符号链接。
 if [ ! -L "$ROOTDIR/lib" ] && [ -d "$ROOTDIR/usr/lib" ]; then
 	step warn "/lib 不是符号链接（usr-merge 被破坏）→ 还原"
