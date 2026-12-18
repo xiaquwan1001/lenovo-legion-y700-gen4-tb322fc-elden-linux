@@ -1,4 +1,4 @@
-From 7d2373d657b8fb508b5f7bc2b31605bd15480d76 Mon Sep 17 00:00:00 2001
+From 999ef42b810e08d582fd73789e76e16dedd4215f Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Fri, 18 Dec 2026 11:09:45 +0800
 Subject: [PATCH 1/2] monitor: Keep power save state consistent when output

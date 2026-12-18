@@ -1,4 +1,4 @@
-From 75c06826e9b9caf9d1385803231663959fdacf55 Mon Sep 17 00:00:00 2001
+From 521037e5246085a9c6217db21d1271f1b21ba214 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Fri, 18 Dec 2026 11:10:48 +0800
 Subject: [PATCH 2/2] monitor: Share output power setup between constructed and
