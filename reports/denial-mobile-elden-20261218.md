@@ -14,8 +14,18 @@
   WiFi `wlp1s0` 可扫描（`nmcli dev wifi list` 见 9+ AP，凭据属人项）；kdump 崩溃内核已装载（`kexec_crash_loaded=1`，预留 805 306 368 B）。
 - **`systemctl --failed` = 0**（本轮修掉 4 个 failed：`kdump-load` 缺 `/var/lib/kdump/*`、`net-up` 无 WiFi 凭据白等 200 s、
   `elden-time-baseline` 离线 180 s 后 exit 1 / 与 `time-sync.sh` 抢 chronyd pid、`elden-resource-sample` 缺采样脚本）。
-- **主机侧唯一未绿项**：USB-NCM 默认路由已修（`default via 192.168.7.9 dev usb0`，原脚本写死 `.3` 不通），但宿主 `ip_forward=0` 且无
-  `MASQUERADE` ⇒ 设备 `curl http://deb.debian.org` = `000`；补 NAT 需宿主 sudo（人项，见 §4）。
+- **用户复验通过**：手指触控 / Denial OSK / 锁屏验收通过；WiFi 已连 `ustcnet`（`wlp1s0` 114.214.180.79/20），
+  设备经 WiFi `curl deb.debian.org` = 200 / `mirrors.ustc.edu.cn` = 200。
+- **网络**：USB-NCM 默认路由脚本改动态发现宿主租约地址，并降为 metric 700 兜底（WiFi DHCP metric 600 优先）；
+  宿主 NAT 缺 sudo 动作已给出脚本 `scripts/host-nat-up.sh`（`sudo scripts/host-nat-up.sh` / `--check` / `--down`）。
+- **休眠**：用户电源键短按日志 = `systemd-logind: Power key pressed short` + `deniald` DPMS 唤醒，**未进入 suspend**
+  （Denial 默认 `powerButtonAction=dpms`、`idleSuspendEnabled=false`）。受控实测 `systemctl suspend`：
+  21:35:22 `PM: suspend entry (deep)` → 21:35:26 `PM: suspend exit`，`suspend_stats success=1 fail=0`，boot_id 不变，
+  resume 后面板时序/固件重下+WiFi 重关联（dmesg 有据）。
+- **Denial Vulkan 段错误**：已按去重结论跟帖到已有 issue #392（Adreno 830 + Mesa 26.1.6 + 0.7.4 复现 2/2，纯 SIGSEGV、
+  dmesg 无 GPU fault、`vkcube` rc=0、`DENIAL_NO_VULKAN=1` 稳定）；评论 URL
+  https://github.com/denialwm/denial/issues/392#issuecomment-7842806070 ，证据
+  `out/denial-rootfs/denial-vulkan-crash.log`、receipt `out/denial-rootfs/upstream-gate-receipt-392.json`。
 
 ## 1. 本轮修复（已落盘 + 上机生效）
 
@@ -35,13 +45,14 @@
 |---|---|---|---|
 | 会话 | `ps -eo comm`；`denialctl status` | `greetd`/`deniald`/`denial-settings` 在线；`Outputs 1/1 active`；`1904×3040 @ 165.000 Hz scale 1.750` | PASS |
 | 首屏 | `grim` 整帧（`WAYLAND_DISPLAY=wayland-1`） | 810 554 B，中文「欢迎使用 Denial」5 步向导 + WiFi/68% 电量 | PASS |
-| 触控硬件 | `dmesg`；`/proc/bus/input/devices` | `novatek-nvt36xxx-spi spi0.0`：NT36536 识别/固件上传；`NVTCapacitiveTouchScreen` = `mouse0 event4` | 驱动 PASS；**真手指触控属人项**（uinput 虚拟触摸设备被 `deniald` 接受 `input device added`，但本轮注入的 tap 未驱动向导页切换，疑似 Denial 过滤虚拟输入；见 §4） |
+| 触控/OSK/锁屏 | 用户手指实机验收 | 手指触控、Denial OSK、锁屏均通过 | PASS（用户复验） |
 | 音频 | `wpctl status`；`speaker-test -D pipewire` | Speaker playback + Internal analog microphone 均在；sine 播放无报错 | PASS（听感属人项） |
 | 触觉 | `vibrate 100 1`；`systemctl is-active elden-hapticd` | active；event2/event3 各 `rumble ON mag=0xffff 100ms` | PASS（手感属人项） |
-| WiFi | `nmcli device status`；`nmcli dev wifi list` | `wlp1s0` disconnected；扫描出 9+ 个 AP（edu/ustcnet/eduroam…） | 驱动/扫描 PASS；**连网凭据属人项** |
+| WiFi | `nmcli -t -f ACTIVE,NAME,DEVICE connection show --active` | `yes:ustcnet:wlp1s0`（114.214.180.79/20）；扫描 9+ AP | PASS（用户已配凭据） |
 | 传感器/旋转 | `/sys/bus/iio/devices`；unit 状态 | 仅 `spmi-adc5-gen3`；`hexagonrpcd` 按策略 mask（PITFALLS #692/#694 attach ADSP 硬崩）；`iio-sensor-proxy` inactive | 已知不支持（本根策略排除；旋转用 `/etc/denial/outputs.conf` 静态 transform） |
 | kdump | `cat /sys/kernel/kexec_crash_size` / `kexec_crash_loaded` | `805306368` / `1`；`kdump-load.service` success | PASS |
-| 网络 | `ip route`；`curl -w %{http_code}` | `default via 192.168.7.9 dev usb0`；http=`000`（宿主未开 NAT/ip_forward） | 设备侧 PASS；宿主 NAT 属人项 |
+| 网络 | `ip route`；`curl -w %{http_code}` | 默认路由 `wlan0 metric 600` 优先、`usb0 metric 700` 兜底；WiFi 下 deb/ustc 均 200；宿主 NAT 用 `scripts/host-nat-up.sh`（需 sudo） | PASS |
+| 休眠 | `systemctl suspend` + journal/`suspend_stats` | `PM: suspend entry (deep)` 21:35:22 → `PM: suspend exit` 21:35:26，success=1 fail=0，boot_id 不变；电源键短按只做 DPMS（Denial `powerButtonAction=dpms`） | 栈 PASS；电源键短按≠挂起（需在 Denial 设置里改动作） |
 | 失败单元 | `systemctl --failed --no-legend` | 空（0） | PASS |
 | 根容量 | `df -h /` | 380 GiB（101217275×4k blocks） | PASS |
 
@@ -57,6 +68,8 @@
 
 - 报告指针：`TASKS/README.md`、`INDEX.md` §0 登记本报告 + `denial-layout-20261218.md` + `denial-line-elden-plan-20261218.md`。
 - 台账：`versions/out-artifacts.tsv` 增 `out/denial-rootfs`；`versions/doctor-warn-register.tsv` 登记门 43 Denial-route SKIP。
+- 网络脚本：`scripts/host-nat-up.sh`（宿主 NAT 需 sudo：ip_forward + MASQUERADE + FORWARD，幂等/`--check`/`--down`）；
+  `usb0-host-route.sh` 改 metric 700 兜底（WiFi metric 600 优先）。
 - 门：`scripts/doctor/43-desktop-baseline.py` 加 `@@ROUTE` 探测（`/etc/denial/session.conf` 在 ⇒ `[warn] SKIP`，静态判据仍跑，selftest 18/18）。
 - 生成物：重跑 `scripts/gen-scripts-index.py`、`scripts/reports-index.py`。
 - 脚本改动：`scripts/denial-rootfs-build.sh`、`scripts/net-up.sh`、`scripts/time-sync.sh`、`scripts/elden-time-baseline.sh`、
@@ -64,12 +77,10 @@
 
 ## 4. 未做 / 人项
 
-1. **物理触控 / 锁屏 / OSK 实指验证**：需人手指触屏（驱动与 input 节点已就绪）；本轮 uinput 虚拟触摸被 compositor 接受设备但未驱动 UI 切换，
-   不作为硬件结论。Denial 会话锁屏 locind 状态有 `Session does not support lock screen` WARN（greeter 会话属性），未见功能影响。
-2. **WiFi 连网凭据**：设备可扫描；`nmcli device wifi connect …` 需用户输入 SSID/PSK（属人项）。
-3. **宿主 NAT**：设备路由已指向 `192.168.7.9`，但宿主 `ip_forward=0` 且无 `MASQUERADE`（需宿主 sudo：
-   `sysctl -w net.ipv4.ip_forward=1` + `iptables -t nat -A POSTROUTING -s 192.168.7.0/24 -j MASQUERADE`）；补齐后 S7 HTTP/时间同步转绿。
-4. **休眠唤醒**：本轮未做(`systemctl suspend` 可能需物理唤醒，避免无人值守失联)；`reports/suspend-fail-20261218.md` 记录过 alarmtimer −EBUSY。
-5. **Denial Vulkan/Stagecraft 段错误**：默认 Vulkan 在 Adreno 830 + Mesa 26.1.6 上 `deniald` exit 139；现用 `DENIAL_NO_VULKAN=1` GLES 稳定。
-   可向 Denial 提 issue（不接受 PR），本轮未发（外发需收口时另行过 `upstream-gate`）。
-6. 屏空闲后 DPMS 自动 Off（≈1 min 无输入）；唤醒需真实输入/重启 greetd；不影响系统，记录备查。
+1. **宿主 NAT**（可选，WiFi 已通）：跑 `sudo scripts/host-nat-up.sh`（`--check` 复验）；设备 USB 兜底路由已是 metric 700。
+2. **休眠**：栈实测 PASS；用户当前电源键短按只做 DPMS（Denial 默认 `powerButtonAction=dpms`、`idleSuspendEnabled=false`）。
+   若要「短按电源键=挂起」需在 Denial 设置里改 Power button action / 开启 idle suspend；注意 Denial 默认 `suspendMode=deep`
+   （上游 #424 记录过别的设备 deep 会重启；本机 vk212 实测 deep 1/1 成功，保守可改 `s2idle`）。
+3. **Denial Vulkan 段错误**：证据已跟帖到上游 #392（comment 7842806070），待维护者反馈；当前用 `DENIAL_NO_VULKAN=1` 规避。
+   上游若要 backtrace，本机需装 `systemd-coredump` 或 gdb 再复现取 core。
+4. 屏空闲后 DPMS 自动 Off（≈1 min 无输入）；唤醒需真实输入/重启 greetd；不影响系统，记录备查。

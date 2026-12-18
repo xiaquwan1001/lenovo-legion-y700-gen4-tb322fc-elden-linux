@@ -208,7 +208,8 @@ while :; do
 	if ! ip route show default 2>/dev/null | grep -q .; then
 		gw=$(find_host || true)
 		if [ -n "$gw" ] && ip -4 addr show "$DEV" 2>/dev/null | grep -q "inet "; then
-			ip route replace default via "$gw" dev "$DEV" && echo "[usb0-route] default via $gw dev $DEV"
+			# metric 700: WiFi(DHCP metric 600) 优先；USB 只作宿主可达时的兜底
+			ip route replace default via "$gw" dev "$DEV" metric 700 && echo "[usb0-route] default via $gw dev $DEV metric 700"
 			if [ -x /usr/local/sbin/time-sync.sh ]; then
 				setsid /usr/local/sbin/time-sync.sh >/dev/null 2>&1 &
 			fi
