@@ -1,0 +1,72 @@
+From 7d2373d657b8fb508b5f7bc2b31605bd15480d76 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Fri, 18 Dec 2026 11:09:45 +0800
+Subject: [PATCH 1/2] monitor: Keep power save state consistent when output
+ power setup fails
+
+zwlr_output_power_v1 allows one power object per output, so the request is
+refused with failed when another client holds one for the panel and the
+object becomes inert.
+
+wlr_output_power_handle_failed() only logged a warning, leaving
+PhoshMonitor.power_mode at PHOSH_MONITOR_POWER_SAVE_MODE_OFF. The screen
+saver derives active from that value, so the shell considered the panel
+blanked forever: the power key did nothing and idle blanking never happened.
+
+Drop the inert object and report the output as on. This is an assumption,
+stated as such.
+
+Tested on Lenovo Y700 (SM8750P, aarch64), Debian sid, phosh/phoc 0.59rc1.
+
+Assisted-by: pi coding agent (LLM); reviewed and edited by the author.
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ src/monitor/monitor.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/src/monitor/monitor.c b/src/monitor/monitor.c
+index 237aba2..77bc244 100644
+--- a/src/monitor/monitor.c
++++ b/src/monitor/monitor.c
+@@ -233,6 +233,17 @@ static const struct zxdg_output_v1_listener xdg_output_v1_listener =
+ };
+ 
+ 
++static void
++update_power_mode (PhoshMonitor *self, PhoshMonitorPowerSaveMode mode)
++{
++  if (self->power_mode == mode)
++    return;
++
++  self->power_mode = mode;
++  g_object_notify_by_pspec (G_OBJECT (self), props[PHOSH_MONITOR_PROP_POWER_MODE]);
++}
++
++
+ static void
+ wlr_output_power_handle_mode(void *data,
+                              struct zwlr_output_power_v1 *output_power,
+@@ -256,8 +267,7 @@ wlr_output_power_handle_mode(void *data,
+     g_return_if_reached ();
+   }
+ 
+-  self->power_mode = m;
+-  g_object_notify_by_pspec (G_OBJECT (self), props[PHOSH_MONITOR_PROP_POWER_MODE]);
++  update_power_mode (self, m);
+ }
+ 
+ 
+@@ -269,6 +279,10 @@ wlr_output_power_handle_failed(void *data,
+ 
+   g_return_if_fail (PHOSH_IS_MONITOR (self));
+   g_warning("Failed to set output power mode for %s\n", self->name);
++
++  g_clear_pointer (&self->wlr_output_power, zwlr_output_power_v1_destroy);
++  /* We no longer have a valid object, assume `on` as we don't know any better */
++  update_power_mode (self, PHOSH_MONITOR_POWER_SAVE_MODE_ON);
+ }
+ 
+ 
+-- 
+2.53.0
+

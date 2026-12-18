@@ -34,3 +34,9 @@
 
 - 报告：`reports/pms-26-review-r96-20261213.md`（四条落点 + 构建/单测读数 + 上机 C1–C6 + 回读比对）
 - 上一轮：`reports/t133-pms-adaptive-apps-20261213.md`
+
+## note 2969970 — 行副标题改 Comment（2026-12-18T03:16:34.017Z）
+
+- 回应 guido note `2969476`（2026-12-17T16:47:20Z）：应用行打印应用名 + `Comment`，不打印 desktop id。
+- 正文真源：`out/pms-26-row-comment-20261218/reply-body.txt`（已投，含 AI 披露）；回读 note id `2969970`。
+- 代码/构建/产物/回退：`reports/pms-26-row-comment-20261218.md`；补丁 `patches-userland/pms-26-row-comment-20261218/`。

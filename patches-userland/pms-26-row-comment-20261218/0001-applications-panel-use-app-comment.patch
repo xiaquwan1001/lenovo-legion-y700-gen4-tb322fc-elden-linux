@@ -1,0 +1,21 @@
+--- a/src/ms-applications-panel.c
++++ b/src/ms-applications-panel.c
+@@ -107,14 +107,15 @@
+ {
+   GtkWidget *row, *chevron;
+   GIcon *icon;
+-  const char *name, *app_id;
++  const char *name, *comment;
+ 
+   name = g_app_info_get_display_name (app_info);
+-  app_id = g_app_info_get_id (app_info);
++  comment = g_app_info_get_description (app_info);
+ 
+   row = GTK_WIDGET (adw_action_row_new ());
+   adw_preferences_row_set_title (ADW_PREFERENCES_ROW (row), name);
+-  adw_action_row_set_subtitle (ADW_ACTION_ROW (row), app_id);
++  if (comment && *comment)
++    adw_action_row_set_subtitle (ADW_ACTION_ROW (row), comment);
+   /* Rows open the per application page on a tap, see on_row_activated() */
+   gtk_list_box_row_set_activatable (GTK_LIST_BOX_ROW (row), TRUE);
+ 
