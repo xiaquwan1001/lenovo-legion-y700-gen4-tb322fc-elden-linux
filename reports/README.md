@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1675
+- 报告总数：1676
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -18,7 +18,7 @@
 | `limbus` | 33 | `limbus-rootcap-baseline-r127-20261217.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
-| `android` | 26 | `android-aslot-rawdump-rootcause-20261218.md` |
+| `android` | 27 | `android-aslot-process-regression-20261218.md` |
 | `mobian` | 26 | `mobian-7.3-quilt-pack-r73-20261210.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `mail` | 24 | `mail-monitor-prep-20261218.md` |
@@ -854,8 +854,9 @@
 - `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
 - `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
 
-## `android`（26）
+## `android`（27）
 
+- `android-aslot-process-regression-20261218.md` — 安卓 a 槽专线流程退化复盘（2026-12-18 三会话）
 - `android-aslot-rawdump-rootcause-20261218.md` — 安卓 a 槽崩溃真因：rawdump 内含完整 Android 内核 panic（2026-12-18 专线第一段落）
 - `android-aslot-ea-r128-20261217.md` — 安卓 a 槽 E-A（EDL 只读 misc/logfs + 切槽观测）· 第一百二十八轮（2026-12-17）
 - `android-aslot-root-r121-20261217.md` — 安卓 a 槽恢复 + KSU root 目标尝试（r121 lane B · ANDROID-ASLOT-ROOT，2026-12-17）

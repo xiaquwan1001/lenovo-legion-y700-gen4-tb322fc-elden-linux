@@ -15,7 +15,11 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-18 13:0x CST（**r132 suspend 取证 / 邮件监控+ping-01 预检 / gaming 启动器 / phosh 红线清理2**；上一条 = 2026-12-18 12:4x CST r131））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-18 15:2x CST（**安卓 a 槽 E-H 根因定案**；上一条 = 2026-12-18 13:0x CST r132））
+> **★ 2026-12-18 15:2x CST（安卓 a 槽专线 E-F/E-G/E-H）**（报告 = `reports/android-aslot-rawdump-rootcause-20261218.md` §0–§6）：
+> ① **E-H 根因定案**：20 KiB debug 补丁（强制 adb 早启）写后读回 5/5 OK，+32 s adb 上线；logcat 钉死 zygote 死在 `SystemServiceRegistry` `NoClassDefFoundError`（前置：`boot-framework-adservices.art` component_count=31 > allowed 30）。根因 = 原厂 super 内 `/system/apex/com.android.ondevicepersonalization.capex` 损坏（deflate 流 offset `0x269000` 起 57 344 B 全零 = rawprogram 14 扇区空洞 345466..345480；v1 super 同 md5 `c4d669f3…`）→ 该 APEX 未挂载 → BOOTCLASSPATH 缺 `framework-ondevicepersonalization.jar`（50 vs 51）。
+> ② **下一步（E-I）**：换入完好同版本（`360499999`）`com.android.ondevicepersonalization.capex`（super offset `1 041 797 120` = LUN0 4K LBA `344849`，6 459 392 B）并读回校验。
+> ③ **设备收尾（差物理复位）**：pre LUN4 GPT 双表（`e896ade2…`/`75aeb89e…`）已写回 + misc head 4KiB 已清零；reset 后仍进 fastboot 且 USB fastboot 栈不响应（getvar 管道截断所致），待用户长按电源 10–15 s 复位后核实 Linux `_b`；super 保留 20 KiB debug 补丁（pre 5 块在 `debug-patch/pre/`）；vbmeta_a/metadata 维持 E-G 状态。
 > **★ 2026-12-18 13:0x CST（r132：4 lane）**（一页 = `reports/round-132-summary-20261218.md`，逐轮 = `TASKS/sessions/2026-12-18-第132轮.md`）：
 > ① **suspend 取证（只读）**：两条 journal 不同 boot —— 上一 boot 电量耗尽 → ABL `Reset by PSHOLD` 掉电关机；当前 boot RTC 丢钟慢 3297.98 s，`upowerd` 0% 电量请求 suspend 被 alarmtimer 2 s 门限 −EBUSY 拒（`suspend_stats` fail=2 `alarmtimer.0.auto` errno=-16）；报告 `reports/suspend-fail-20261218.md`。
 > ② **邮件监控+预检（零外发）**：M8 v8 lore 4/4 归档 2026-12-18T04:33:00Z；新 sashiko 3 封（Low×3/Medium×1，待 triage=B31）；phosh!1563 guidog note 2969324 方向性负评（建议暂停该线=T139）；Konrad 12-16 v10 DTS 3 条未入账（影响 12-21 v13=T140）；12-19 ping-01 预检 rate rc=0、`gate.sh` 仅 D4 旧 guard 需 `--refresh-guard`、信封 5 收件人/17 行/813 B 纯 ASCII、msg-style GREEN；报告 `reports/mail-monitor-prep-20261218.md`。

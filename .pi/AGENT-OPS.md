@@ -60,6 +60,8 @@
   逐步 `timeout -k`、逐步落 `out/device-jobs/<id>/<ts>/journal.jsonl`、失败可 `--resume` 续跑、`--dry-run` 只打印）。
   L0 不再逐条手敲上机步骤；`pre` 任一断言失败即整笔不执行（不动设备）。真读两笔现成件：
   `20261204-readonly-sample`（只读最小闭环）、`20261204-quick-verify`（只读回归，屏熄屏时截图项会红＝真实设备态）。
+- **入口优先 / 少走 EDL**（2026-12-18 a 槽流程退化复盘 = `reports/android-aslot-process-regression-20261218.md`）：设备写操作先查 `scripts/` 既有入口（`slot-switch.sh` / `linux-gpt-apply.sh` / `gpt-slot-*.py` / `recover-lun4-slotguid.sh` / `to-fastboot.sh` / `edl-peek.sh`）；**能用 fastboot 完成的不进 EDL**；一次性刷写脚本禁只落 `out/`（须入库 `scripts/` 或 `reports/artifacts/`）；`out/`、`backup/` 下归档 `.img` 禁跑原地改写工具（`fsck.f2fs -l` 会改写镜像、硬链接会连带毁两件）——先操作副本。
+- **会话接力也要收尾**：`session_handoff`/收工前不要求跑全量 `close-txn`，但至少确认本轮产物已落盘、`reports/` 新报告有指针、`scripts/check-doctor.sh` 本域无新增 FAIL；未收尾项写进 brief（不许把 dirty/未入账推到�下一轮"设备复位后"）。
 - **封装脚本**：主机侧构建/打包脚本可跑；**刷写/EDL 命令一律拆单条**（该机对批量/连续命令容错差，见 `PITFALLS` #3）。
   **进 fastboot 的首选路径 = `ssh elden-root 'sync; systemctl reboot --reboot-argument=bootloader'`**
   （★2026-11-24 实机：现役根 systemd 257 **移除了 reboot 位置参数**，`systemctl reboot bootloader` 报 `Too many arguments.` 且设备不动；

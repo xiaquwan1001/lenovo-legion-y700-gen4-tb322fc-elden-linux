@@ -1,0 +1,48 @@
+From a015c95a047c086dea39a9182813180e84cd65d5 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Mon, 2 Nov 2026 13:29:11 +0800
+Subject: [PATCH v9 2/3] drm/msm/mdss: reset all block resets described in DT
+
+msm_mdss_reset() acquires only the first reset listed in the MDSS
+device node.  Platforms can describe more than one MDSS block reset: on
+SM8750 the second one, DISP_CC_MDSS_CORE_INT2_BCR, belongs to the second
+MDSS core domain that dispcc describes with its own GDSC
+(mdss_int2_gdsc) and its own clock family (disp_cc_mdss_mdp1_clk,
+disp_cc_mdss_ahb1_clk, ...), and it is left out of reset when the
+bootloader hands over with the display block still running.
+
+Switch to the reset control array API so that every reset listed in the
+device node is asserted and released as one group.  The one-shot array
+is released with reset_control_put() right after the reset pulse, so
+the exclusive reset controls are not held until unbind.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ drivers/gpu/drm/msm/msm_mdss.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/msm/msm_mdss.c b/drivers/gpu/drm/msm/msm_mdss.c
+index f619052..93b582c 100644
+--- a/drivers/gpu/drm/msm/msm_mdss.c
++++ b/drivers/gpu/drm/msm/msm_mdss.c
+@@ -14,6 +14,7 @@
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
++#include <linux/property.h>
+ #include <linux/reset.h>
+ 
+ #include <linux/soc/qcom/ubwc.h>
+@@ -325,7 +326,8 @@ static int msm_mdss_reset(struct device *dev)
+ {
+ 	struct reset_control *reset;
+ 
+-	reset = reset_control_get_optional_exclusive(dev, NULL);
++	reset = fwnode_reset_control_array_get(dev_fwnode(dev),
++					       RESET_CONTROL_OPTIONAL_EXCLUSIVE);
+ 	if (!reset) {
+ 		/* Optional reset not specified */
+ 		return 0;
+-- 
+2.53.0
+

@@ -27,6 +27,7 @@
   `ELDEN_NO_SLOT=1` 关掉（A/B 测量）、`ELDEN_SLOT_STRICT=1` 改成「拿不到就不编」；非 kbuild 构建才手动 `slots`（全局规则 17/22/31）。
 - **chroot 构建免密入口**：phosh/phoc 一类只走 `sudo -n /usr/local/sbin/elden-chroot-build <源树> --name <名> [--test <名>…] -- <meson 参数…>`；
   封装 = `scripts/build-phosh-fork-tests.sh --detach`；**不要再写 `sudo bash scripts/...`**（不在免密面内）。→ `.pi/AGENT-OPS.md` §8.1
+- **设备写入口优先**：能用 fastboot 完成的不进 EDL；先查 `scripts/` 既有入口（`slot-switch.sh`/`linux-gpt-apply.sh`/`gpt-slot-*.py`）；一次性写盘脚本不得只落 `out/`；归档 `.img` 禁跑 `fsck.f2fs -l` 一类原地改写工具。→ `.pi/AGENT-OPS.md` §2
 - **上机先过 QEMU**：凡要烧设备/人肉看屏/`fastboot` 的验证，先写一条 QEMU 对照（`scripts/qemu-full-chain-smoke.sh`，单轮 ~35 s）；
   QEMU 判不了的面（真外设、EFI-stub 差异、电源域）显式写「需上机」。→ `reports/qemu-usage-survey-20261112.md`、`.pi/AGENT-OPS.md` §8.2
 - **能力缺口默认上游化（2026-11-25 用户定）**：上游缺能力/驱动/控制链/接口时，默认 = 查上游是否已有人在做 + 按 `TASKS/README.md` §7

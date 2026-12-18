@@ -1,0 +1,505 @@
+From eb244a3d150b94802b014f63b4aec7087224475a Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Tue, 15 Dec 2026 13:40:00 +0800
+Subject: [PATCH v9 1/3] dt-bindings: display: msm: mdss-common: describe
+ additional block resets
+
+Some SoCs provide more than one reset for the MDSS hardware block.  On
+SM8750 the display clock controller exposes a second one,
+DISP_CC_MDSS_CORE_INT2_BCR, for a second MDSS core domain that dispcc
+models with its own GDSC (mdss_int2_gdsc) and its own clock family
+(disp_cc_mdss_mdp1_clk, disp_cc_mdss_ahb1_clk, ...).  Other dispcc
+drivers also define a second MDSS core reset, but their device trees do
+not describe it yet and converting them is out of scope for this
+series; only SM8750 needs it here.
+
+Describe the property as one or two resets in the shared mdss-common
+schema, then state the count in each platform schema: the other 29
+consumers set maxItems: 1 and SM8750 sets minItems: 2.  The shared
+two-entry items list is also the upper bound, so a node listing three
+resets is rejected while each single-reset platform is limited to one.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ .../devicetree/bindings/display/msm/mdss-common.yaml        | 4 +++-
+ .../devicetree/bindings/display/msm/qcom,eliza-mdss.yaml    | 3 +++
+ .../devicetree/bindings/display/msm/qcom,glymur-mdss.yaml   | 3 +++
+ .../bindings/display/msm/qcom,kaanapali-mdss.yaml           | 3 +++
+ .../devicetree/bindings/display/msm/qcom,milos-mdss.yaml    | 3 +++
+ .../devicetree/bindings/display/msm/qcom,msm8998-mdss.yaml  | 3 +++
+ .../devicetree/bindings/display/msm/qcom,qcm2290-mdss.yaml  | 3 +++
+ .../devicetree/bindings/display/msm/qcom,qcs8300-mdss.yaml  | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sa8775p-mdss.yaml  | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sar2130p-mdss.yaml | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sc7180-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sc7280-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sc8180x-mdss.yaml  | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sc8280xp-mdss.yaml | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sdm670-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sdm845-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm6115-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm6125-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm6150-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm6350-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm6375-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm7150-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm7250-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8150-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8250-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8350-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8450-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8550-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8650-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml   | 6 +++++-
+ .../devicetree/bindings/display/msm/qcom,x1e80100-mdss.yaml | 3 +++
+ 31 files changed, 95 insertions(+), 2 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/display/msm/mdss-common.yaml b/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
+index c6305a6..9ec6927 100644
+--- a/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
++++ b/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
+@@ -84,8 +84,10 @@ properties:
+           - const: cpu-cfg
+ 
+   resets:
++    minItems: 1
+     items:
+-      - description: MDSS_CORE reset
++      - description: MDSS core reset
++      - description: second MDSS core reset, if the SoC has a second MDSS core domain
+ 
+   memory-region:
+     maxItems: 1
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,eliza-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,eliza-mdss.yaml
+index bd4ba91..76f1ab4 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,eliza-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,eliza-mdss.yaml
+@@ -38,6 +38,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,glymur-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,glymur-mdss.yaml
+index 64dde43..30addda 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,glymur-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,glymur-mdss.yaml
+@@ -38,6 +38,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,kaanapali-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,kaanapali-mdss.yaml
+index 6d63919..68d455b 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,kaanapali-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,kaanapali-mdss.yaml
+@@ -40,6 +40,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,milos-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,milos-mdss.yaml
+index 7010ffa..33d1610 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,milos-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,milos-mdss.yaml
+@@ -38,6 +38,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,msm8998-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,msm8998-mdss.yaml
+index 2d9edab..82d5f0a 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,msm8998-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,msm8998-mdss.yaml
+@@ -35,6 +35,9 @@ properties:
+   iommus:
+     maxItems: 1
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,qcm2290-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,qcm2290-mdss.yaml
+index 49a7b5c..212821d 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,qcm2290-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,qcm2290-mdss.yaml
+@@ -50,6 +50,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,qcs8300-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,qcs8300-mdss.yaml
+index 287cce4..b859f1a 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,qcs8300-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,qcs8300-mdss.yaml
+@@ -34,6 +34,9 @@ properties:
+   interconnect-names:
+     maxItems: 3
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sa8775p-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sa8775p-mdss.yaml
+index b68e7ef..3090eb7 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sa8775p-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sa8775p-mdss.yaml
+@@ -35,6 +35,9 @@ properties:
+   interconnect-names:
+     maxItems: 3
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sar2130p-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sar2130p-mdss.yaml
+index fb3d24b..c7f7a31 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sar2130p-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sar2130p-mdss.yaml
+@@ -39,6 +39,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sc7180-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sc7180-mdss.yaml
+index 7a0555b..3867974 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sc7180-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sc7180-mdss.yaml
+@@ -45,6 +45,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sc7280-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sc7280-mdss.yaml
+index b643d3a..08389b4 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sc7280-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sc7280-mdss.yaml
+@@ -45,6 +45,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sc8180x-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sc8180x-mdss.yaml
+index 00e82bd..d40eaa4 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sc8180x-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sc8180x-mdss.yaml
+@@ -44,6 +44,9 @@ properties:
+   interconnect-names:
+     maxItems: 3
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sc8280xp-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sc8280xp-mdss.yaml
+index a710cc8..88c48c0 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sc8280xp-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sc8280xp-mdss.yaml
+@@ -31,6 +31,9 @@ properties:
+       - const: ahb
+       - const: core
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sdm670-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sdm670-mdss.yaml
+index 7dc2693..ffbc8e4 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sdm670-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sdm670-mdss.yaml
+@@ -38,6 +38,9 @@ properties:
+   interconnect-names:
+     maxItems: 2
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sdm845-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sdm845-mdss.yaml
+index 6e8b69e..4d06398 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sdm845-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sdm845-mdss.yaml
+@@ -39,6 +39,9 @@ properties:
+   interconnect-names:
+     maxItems: 2
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm6115-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm6115-mdss.yaml
+index d4fac93..f629992 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm6115-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm6115-mdss.yaml
+@@ -41,6 +41,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm6125-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm6125-mdss.yaml
+index 3deb9dc..d5b9892 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm6125-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm6125-mdss.yaml
+@@ -44,6 +44,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm6150-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm6150-mdss.yaml
+index 46e9335..c661401 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm6150-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm6150-mdss.yaml
+@@ -43,6 +43,9 @@ properties:
+   interconnect-names:
+     maxItems: 2
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm6350-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm6350-mdss.yaml
+index bba666b..1c9f778 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm6350-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm6350-mdss.yaml
+@@ -44,6 +44,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm6375-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm6375-mdss.yaml
+index e22b4c4..7429c88 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm6375-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm6375-mdss.yaml
+@@ -44,6 +44,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm7150-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm7150-mdss.yaml
+index 9b0621d..864832a 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm7150-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm7150-mdss.yaml
+@@ -48,6 +48,9 @@ properties:
+       - const: mdp1-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm7250-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm7250-mdss.yaml
+index b2d0833..3c23d3e 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm7250-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm7250-mdss.yaml
+@@ -49,6 +49,9 @@ properties:
+       - const: mdp1-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm8150-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm8150-mdss.yaml
+index e6dc549..2ce81d7 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm8150-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm8150-mdss.yaml
+@@ -44,6 +44,9 @@ properties:
+   interconnect-names:
+     maxItems: 2
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm8250-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm8250-mdss.yaml
+index 51368cd..5200b9b 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm8250-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm8250-mdss.yaml
+@@ -43,6 +43,9 @@ properties:
+   interconnect-names:
+     maxItems: 2
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm8350-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm8350-mdss.yaml
+index f5acf52..a71f52b 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm8350-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm8350-mdss.yaml
+@@ -49,6 +49,9 @@ properties:
+       - const: mdp1-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm8450-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm8450-mdss.yaml
+index 747a2e9..c87a9f8 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm8450-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm8450-mdss.yaml
+@@ -35,6 +35,9 @@ properties:
+   interconnect-names:
+     maxItems: 3
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm8550-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm8550-mdss.yaml
+index 59192c5..5d160e9 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm8550-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm8550-mdss.yaml
+@@ -39,6 +39,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm8650-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm8650-mdss.yaml
+index 0f7f795..b08e73b 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm8650-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm8650-mdss.yaml
+@@ -38,6 +38,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml
+index 46dc0d2..52401bf 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml
+@@ -38,6 +38,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    minItems: 2
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+@@ -101,7 +104,8 @@ examples:
+             interconnect-names = "mdp0-mem",
+                                  "cpu-cfg";
+ 
+-            resets = <&disp_cc_mdss_core_bcr>;
++            resets = <&disp_cc_mdss_core_bcr>,
++                     <&disp_cc_mdss_core_int2_bcr>;
+ 
+             power-domains = <&mdss_gdsc>;
+ 
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,x1e80100-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,x1e80100-mdss.yaml
+index 8c65a80..7361db9 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,x1e80100-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,x1e80100-mdss.yaml
+@@ -34,6 +34,9 @@ properties:
+   interconnect-names:
+     maxItems: 3
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+-- 
+2.53.0
+
