@@ -61,3 +61,10 @@
 - 插件源码：`~/pi-plugins/pi-agent-handoff/{extensions/pi-agent-handoff.ts,src/brief.ts,src/brief-compose.ts}`、`~/pi-plugins/pi-taskboard/{extensions/pi-taskboard.ts,src/core.mjs,src/pointer.mjs,src/pump.mjs}`
 - 事故与产物：`reports/android-aslot-process-regression-20261218.md`、`out/android-aslot-invest-20261218/*.sh`、`reports/artifacts/android-aslot-invest-20261218/scripts/`
 - 板现状：`.pi/taskboard-pointer.md`（active=1 done，ready=0）；`taskboard list --all` 可复核
+
+## 6. 投递结果与独立复核（2026-12-18 17:0x）
+
+- peer 会话：`~/pi-plugins` `f1b10e40-fe12-4257-b957-ff41d508b4c3` 已实现并本地提交 **`6b6a635`**（19 files, +491/−40；未 push/未发版，未动 y700-elden）。
+- 改动摘要（peer 报）：taskboard 增 `acceptance`（create/update `--acceptance`，schema v3）；`done` gate 改 `pass|fail|unverified`（默认 `unverified`），`--gate pass` 强制 acceptance+evidence+summary 否则 exit3 `verification-required`；list/show/brief/pointer/pump 暴露验收与 UNVERIFIED；`brief --json` 增 active/unaccepted/nextMarker 快照；handoff 增 `acceptance` 参数 + brief 自动追加验收标准/board 快照/未收尾项；`agent-handoff.json` 增 `closingGate`（`warn` 默认 / `block`）；next marker 只读互通（未自动建板任务）。
+- **本会话复核（4 个廉价锚点 + 同 gate 重跑）**：① `git log` HEAD=`6b6a635`、19 files +491/−40；② `core.mjs` gate 默认 `unverified`（:1026）且 `verification-required`（:1035-1046）、`brief-compose.ts` acceptance/closingGate（:91-137）、`config.ts:55` 默认 warn；③ 重跑 `npm test -w pi-taskboard` = **93 pass / 0 fail**；④ 重跑 `npm test -w pi-agent-handoff` = **133 pass / 6 skip / 0 fail**、`bash tools/verify.sh` = **pass=11 skip=0 fail=0**（与 peer 报数一致）。
+- 待办/提醒：新工具 schema 需 `/reload` 或新会话才对本机其它会话生效；y700-elden 的 `~/.pi/agent/agent-handoff.json` 仍无 `closingGate`（默认 warn），要阻断交接须显式设 `"closingGate":"block"`；pi-plugins 未 push/发版（归其仓流程）。
