@@ -15,7 +15,13 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-18 12:4x CST（**r131 分仓 6 个 armlinux 仓落地 / phosh!2005 第三轮变基重推 / pms#26 行 Comment / dwc3 v18 host-role 前置 / M8 v8 实发 4/4 250**；上一条 = 2026-12-17 20:4x CST r128））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-18 13:0x CST（**r132 suspend 取证 / 邮件监控+ping-01 预检 / gaming 启动器 / phosh 红线清理2**；上一条 = 2026-12-18 12:4x CST r131））
+> **★ 2026-12-18 13:0x CST（r132：4 lane）**（一页 = `reports/round-132-summary-20261218.md`，逐轮 = `TASKS/sessions/2026-12-18-第132轮.md`）：
+> ① **suspend 取证（只读）**：两条 journal 不同 boot —— 上一 boot 电量耗尽 → ABL `Reset by PSHOLD` 掉电关机；当前 boot RTC 丢钟慢 3297.98 s，`upowerd` 0% 电量请求 suspend 被 alarmtimer 2 s 门限 −EBUSY 拒（`suspend_stats` fail=2 `alarmtimer.0.auto` errno=-16）；报告 `reports/suspend-fail-20261218.md`。
+> ② **邮件监控+预检（零外发）**：M8 v8 lore 4/4 归档 2026-12-18T04:33:00Z；新 sashiko 3 封（Low×3/Medium×1，待 triage=B31）；phosh!1563 guidog note 2969324 方向性负评（建议暂停该线=T139）；Konrad 12-16 v10 DTS 3 条未入账（影响 12-21 v13=T140）；12-19 ping-01 预检 rate rc=0、`gate.sh` 仅 D4 旧 guard 需 `--refresh-guard`、信封 5 收件人/17 行/813 B 纯 ASCII、msg-style GREEN；报告 `reports/mail-monitor-prep-20261218.md`。
+> ③ **gaming 启动器**：`~/projects/armlinux-gaming` commit `67b3e84`+`ce0eaa7`（standalone Xwayland+Steam 启动器、OSK 开关；selftest 8/5；未上机；未 push）。
+> ④ **phosh 红线清理2**：`~/projects/armlinux-phosh` commit `cd36504`+`ffeb992`：redline 204f/899h → 188f/845h；`a11y-click --selftest` 19/19。
+> ⑤ 复核 = `reports/review-r132-ACD-20261218.md`（A/C/D PASS-WITH-NOTES，P0=0/P1=0/P2=8，关键项已修）+ `reports/review-r132-B-20261218.md`。
 > **★ 2026-12-18 12:4x CST（r131：分仓 / phosh!2005 / pms#26 / dwc3 v18 / M8 v8 实发）**（一页 = `reports/round-131-summary-20261218.md`，逐轮 = `TASKS/sessions/2026-12-18-第131轮.md`）：
 > ① **分仓 6 个 `armlinux-*` 落地**（USTC public，本地=远端 HEAD / clean / `redline-check` OK）：atl/phosh/ime/droidloom/waydroid/gaming（Limbus+Steam/Proton）；`MIGRATED.md` 已登记；红线首轮 ratchet（atl 98→95、phosh 928→899、ime 447→441、droidloom 619→602、waydroid 185→185、gaming 369→371）。
 > ② **phosh!2005 第三轮**：按 guidog 12-17 四条改（还原无关缩进/拆 2 commit/去 g_assert 程序流）→ rebase `main@cb545cc` → 推 `521037e`（`999ef42`+`521037e`）；编译 rc=0；回帖 note 2969966/2969967；4 讨论 resolve。

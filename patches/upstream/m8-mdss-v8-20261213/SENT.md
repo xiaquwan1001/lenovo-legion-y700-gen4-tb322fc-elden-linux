@@ -18,5 +18,6 @@
 - **收件面**：To 3（linux-arm-msm@、dri-devel@、freedreno@）; Cc 12（devicetree@、linux-kernel@、konradybcio@、lumag@、abelvesa@、andersson@、robin.clark@、robh@、krzk+dt@、conor+dt@、airlied@、simona@）=
   15 RCPT（SEND.conf r114 修正后全集）。
 - **频率台账**：`versions/send-log.tsv` 自动 record 已记 `2026-12-18T04:32:37Z m8-mdss-v8-20261213 n_msg=4`（10 键）。
-- **lore 归档**：待回读（发后首次 `mailctl.py lore-search 20261218043240.1908744` 遇 404/pass-challenge，网络侧重试后补记）。
+- **lore 归档**：**已回读确认**（2026-12-18T04:53Z 复核，`reports/mail-monitor-prep-20261218.md` §2）：4/4 于 **2026-12-18T04:33:00Z** 归档（发后 ~20 s）；`mailctl.py lore-search 20261218043240.1908744` rc=0；raw 4 枚均 200（8711/24360/6884/7712 B）；`t.mbox.gz` 200/16199 B。链接：`https://lore.kernel.org/all/20261218043240.1908744-1..4-xiaqinghuan@mail.ustc.edu.cn/`。
+- **sashiko 自动评审（3 封，待 triage）**：`<sashiko-outbox-276707@kernel.org>` 2026-12-18T04:42:21Z（2/3，1×[Low] reset array get pins one-shot resets until unbind）；`<sashiko-outbox-276709@kernel.org>` 04:42:43Z（3/3，1×[Medium] two-reset MDSS fix untested after dropping RSCC）；`<sashiko-outbox-276733@kernel.org>` 04:46:43Z（1/3，2×[Low] false SM8750-only reset claim for 9 INT2 SoCs / omitted qcom,sm7250-mdss.yaml constraint）⇒ 待判读是否回帖或出 v9，不自行改已发件。
 - **关联**：H58（按推荐维持 12-18）；`versions/promise-ledger.tsv` P01 → done；`TASKS/UPSTREAM.md` M8；`patches/upstream/m8-mdss-v8-20261213/README.md` 状态更新。
