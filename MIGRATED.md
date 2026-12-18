@@ -17,7 +17,7 @@
 - 验收：manifest 文件集合与基线 blob 逐条一致（missing=0 / mismatched=0），新仓 `git fsck` 通过，工作树 clean。
 - 旧内容仍在 y700-elden（观察期）；`reports/` 全量历史证据库仍以 y700 为准，新仓只带组件前缀报告。
 - 未建：`armlinux-hw-support`（用户裁决不需要）；`armlinux-uefi`/`armlinux-gunyah`/`armlinux-mobian`/`armlinux-gaming` 暂缓（见 `/home/xuqianhui/.pi/plans/y700-repo-split/`）。
-- 待办：新仓产品名/设备路径等通用红线清理（用户裁决先推后清，见 `LOCAL-CLONES.md`）。
+- 通用红线：5 仓均已加 ratchet（`python3 tools/redline-check.py` + `tools/redline-allowlist.tsv` 冻结 2026-12-18 基线），只许减不许增；存量清理后续逐步收紧（用户裁决先推后清，见 `LOCAL-CLONES.md`）。
 - 备份：`~/backup/y700-elden-pre-split-20261218.bundle`（546M）+ `~/backup/y700-armlinux-6-tablet-20261218.tgz`（65M）。
 
 ## 旧路径指针
