@@ -90,6 +90,12 @@ def main():
     ap.add_argument("--linux-name", default="linux")
     ap.add_argument("--linux-gib", type=int, default=0, help="0 = 吃满 last_usable 之前所有空闲")
     ap.add_argument("--keep-esp-gib", type=float, default=0.0, help=">0 时在尾部再留一个 ESP（FAT32）")
+    ap.add_argument("--tail-relocate", default="",
+                    help="NAME:SECTORS[,...] 把该分区原样（label/type/part_guid/flags）移到尾部，原 LBA 让给新主分区（如 pstoreblk:2048）")
+    ap.add_argument("--align-sectors", type=int, default=1024,
+                    help="新主分区起点向上对齐的扇区数（默认 1024 = 4 MiB @4096B）")
+    ap.add_argument("--pre-part", default="",
+                    help="NAME:SECTORS[,...] 在保留分区与主分区之间新建分区（4 MiB 对齐，如 userdata:16777216=64GiB）")
     ap.add_argument("--drop-extra", default="", help="额外要删的 label（逗号分隔）")
     ap.add_argument("--keep-extra", default="", help="额外要保的 label（逗号分隔，优先于 drop）")
     ap.add_argument("--allow-drop-live", action="store_true",
@@ -148,16 +154,65 @@ def main():
     if missing:
         sys.exit(f"✗ 保留项缺失：{missing} —— 这份 dump 不含必需分区（是不是拿错了 LUN？）")
 
+    reloc = []   # [(name, sectors, orig_entry)]
+    for spec in [x for x in a.tail_relocate.split(",") if x]:
+        if ":" not in spec:
+            sys.exit(f"✗ --tail-relocate 需 NAME:SECTORS：{spec}")
+        nm, secs = spec.split(":", 1)
+        orig = next((e for e in ents if e and e["name"] == nm), None)
+        if orig is None:
+            sys.exit(f"✗ --tail-relocate 的分区不存在：{nm}")
+        try:
+            secs = int(secs)
+        except ValueError:
+            sys.exit(f"✗ --tail-relocate 扇区数非法：{spec}")
+        if secs <= 0:
+            sys.exit(f"✗ --tail-relocate 扇区数必须 >0：{spec}")
+        reloc.append((nm, secs, orig))
+        keep.discard(nm)
+
     kept = [e for e in ents if e and e["name"] in keep]
-    dropped = [e for e in ents if e and e["name"] not in keep]
+    reloc_names = {r[0] for r in reloc}
+    dropped = [e for e in ents if e and e["name"] not in keep and e["name"] not in reloc_names]
     first_usable, last_usable = hdr["first_usable"], hdr["last_usable"]
     tot = lambda lst: sum(e["last"] - e["first"] + 1 for e in lst) * SECTOR
 
     lin_first = lin_last = esp = None
+    tail_parts = []
+    pre_parts = []
     if a.lun == 0:
-        lin_first = max(e["last"] for e in kept) + 1
-        lin_last = (min(last_usable, lin_first + a.linux_gib * (2 ** 30) // SECTOR - 1)
-                    if a.linux_gib else last_usable)
+        align = a.align_sectors if a.align_sectors > 1 else 1
+        cur = max(e["last"] for e in kept) + 1
+        for spec in [x for x in a.pre_part.split(",") if x]:
+            if ":" not in spec:
+                sys.exit(f"✗ --pre-part 需 NAME:SECTORS：{spec}")
+            nm, secs = spec.split(":", 1)
+            if any(e["name"] == nm for e in kept):
+                sys.exit(f"✗ --pre-part {nm} 与保留分区重名")
+            if any(p[0] == nm for p in pre_parts):
+                sys.exit(f"✗ --pre-part 重名：{nm}")
+            try:
+                secs = int(secs)
+            except ValueError:
+                sys.exit(f"✗ --pre-part 扇区数非法：{spec}")
+            if secs <= 0:
+                sys.exit(f"✗ --pre-part 扇区数必须 >0：{spec}")
+            start = (cur + align - 1) // align * align
+            end = start + secs - 1
+            pre_parts.append((nm, secs, start, end))
+            cur = end + 1
+        lin_first = (cur + align - 1) // align * align
+        tail_end = last_usable
+        for nm, secs, orig in reversed(reloc):
+            pf, pl = tail_end - secs + 1, tail_end
+            if pf <= first_usable:
+                sys.exit(f"✗ 尾部空间不足以放下 {nm}")
+            tail_parts.append((nm, secs, orig, pf, pl))
+            tail_end = pf - 1
+        tail_parts.reverse()
+        lin_last = tail_end
+        if a.linux_gib:
+            lin_last = min(lin_last, lin_first + a.linux_gib * (2 ** 30) // SECTOR - 1)
         if a.keep_esp_gib:
             n = int(a.keep_esp_gib * (2 ** 30)) // SECTOR
             esp = (lin_last - n + 1, lin_last)
@@ -167,6 +222,10 @@ def main():
         for e in kept:
             if e["first"] >= lin_first:
                 sys.exit(f"✗ 保留分区 {e['name']} 落在新 linux 区间内（{e['first']}..{e['last']}）")
+        for nm, secs, orig, pf, pl in tail_parts:
+            for e in kept:
+                if e["first"] <= pl and pf <= e["last"]:
+                    sys.exit(f"✗ 尾部重定位 {nm} ({pf}..{pl}) 与保留分区 {e['name']} 重叠")
 
     print(f"== LUN{a.lun} 计划 ==")
     print(f"  保留 {len(kept):2d} 项 / {tot(kept)/2**20:8.1f} MiB：{', '.join(sorted(e['name'] for e in kept))}")
@@ -174,6 +233,12 @@ def main():
         print(f"  删除 {len(dropped):2d} 项 / {tot(dropped)/2**30:8.2f} GiB：{', '.join(sorted(e['name'] for e in dropped))}")
     else:
         print("  删除 0 项")
+    if pre_parts:
+        for nm, secs, pf, pl in pre_parts:
+            print(f"  前置新建 {nm:12s} {pf}..{pl} ({secs} 扇区, {secs*SECTOR/2**30:.2f} GiB)")
+    if tail_parts:
+        for nm, secs, orig, pf, pl in tail_parts:
+            print(f"  尾部重定位 {nm:12s} {pf}..{pl} ({secs} 扇区, {secs*SECTOR/2**20:.1f} MiB) 原 {orig['first']}..{orig['last']}")
     if lin_first:
         print(f"  {a.linux_name:>10s}: {lin_first}..{lin_last}  ({(lin_last-lin_first+1)*SECTOR/2**30:.2f} GiB)"
               + (f"   [ESP {esp[0]}..{esp[1]} {a.keep_esp_gib} GiB]" if esp else ""))
@@ -184,7 +249,8 @@ def main():
         if clob:
             print(f"  ⚠ 新 {a.linux_name} 区间覆盖以下被删分区**原有的数据区**"
                   f"（写这个分区就会毁掉它们，回退表也救不回来）：{clob}")
-        print(f"  last_usable={last_usable}（未用尾部 {(last_usable-lin_last)*SECTOR/2**20:.2f} MiB）")
+        tail_used = sum(pl - pf + 1 for _, _, _, pf, pl in tail_parts) if a.lun == 0 else 0
+        print(f"  last_usable={last_usable}（尾部分区占用 {tail_used*SECTOR/2**20:.2f} MiB、未用尾部 {(last_usable-lin_last-tail_used)*SECTOR/2**20:.2f} MiB）")
     else:
         print(f"  （LUN{a.lun} 不新建分区：firmware-only LUN，腾出的空间留作空洞）")
 
@@ -193,22 +259,35 @@ def main():
         return 0
 
     lin_slot = esp_slot = None
+    slot_map = {}
     if lin_first:
         lin_slot = next((e["idx"] for e in dropped if e["name"] in ("super", "elden-super")),
                         dropped[0]["idx"] if dropped else
                         next(i for i in range(hdr["nents"]) if ents[i] is None))
+        slot_map[lin_slot] = lambda i: g.make_entry(i, g.LINUX_FS_GUID, uuid.uuid4(),
+                                                    lin_first, lin_last, a.linux_name)
+    used = set(slot_map) | {e["idx"] for e in kept}
     if esp:
-        used = {lin_slot} | {e["idx"] for e in kept}
         esp_slot = next(i for i in range(hdr["nents"]) if i not in used)
+        used.add(esp_slot)
+        slot_map[esp_slot] = lambda i: g.make_entry(i, g.EFI_SYS_GUID, uuid.uuid4(), esp[0], esp[1], "eldenesp")
+    for nm, secs, pf, pl in pre_parts:
+        sl = next(i for i in range(hdr["nents"]) if i not in used)
+        used.add(sl)
+        slot_map[sl] = (lambda nm=nm, pf=pf, pl=pl: lambda i: g.make_entry(
+            i, g.LINUX_FS_GUID, uuid.uuid4(), pf, pl, nm))()
+    for nm, secs, orig, pf, pl in tail_parts:
+        sl = next(i for i in range(hdr["nents"]) if i not in used)
+        used.add(sl)
+        slot_map[sl] = (lambda orig=orig, pf=pf, pl=pl, nm=nm: lambda i: g.make_entry(
+            i, orig["type"], orig["part_guid"], pf, pl, nm, flags=orig["flags"]))()
     new_block = bytearray()
     for i in range(hdr["nents"]):
         e = ents[i]
         if e is not None and e["name"] in keep:
             new_block += e["raw"]
-        elif lin_first and i == lin_slot:
-            new_block += g.make_entry(i, g.LINUX_FS_GUID, uuid.uuid4(), lin_first, lin_last, a.linux_name)
-        elif esp and i == esp_slot:
-            new_block += g.make_entry(i, g.EFI_SYS_GUID, uuid.uuid4(), esp[0], esp[1], "eldenesp")
+        elif i in slot_map:
+            new_block += slot_map[i](i)
         else:
             new_block += bytes(hdr["entsz"])
     assert len(new_block) == hdr["nents"] * hdr["entsz"]

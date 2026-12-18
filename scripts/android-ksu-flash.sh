@@ -121,6 +121,31 @@ cat <<EOF
    #   boot_a 的 byte6 若含 0x80（UNBOOTABLE），先清标志再刷，否则 ABL 直接拒绝尝试
 EOF
 
+say "2b) GPT 护栏（Denial + Limbus 最小安卓布局；表被换回原厂 = 拒刷）"
+# 2026-12-18 事故 = 原厂全量线刷换回 LUN0 GPT、吞并 Linux 根。现 canonical 表在
+# DEVICE/gpt-denial-limbus64/（16 项）；fastboot 可零写直查分区大小，先当护栏/提醒。
+# 期望值（4096B 扇区）：denial=101217275 扇区=0x60873FB000；userdata=64 GiB=0x1000000000；pstoreblk=8 MiB=0x800000
+GPT_GUARD_OK=1
+for _spec in "denial:0x60873FB000" "userdata:0x1000000000" "pstoreblk:0x800000"; do
+  _p=${_spec%%:*}; _want=${_spec##*:}
+  _got=$(timeout -k 3 8 $FB getvar partition-size:$_p 2>&1 | sed -n "s/^partition-size:$_p: *//p" | head -1 | tr -d '\r')
+  if [ "$_got" = "$_want" ]; then
+    echo "   GPT-GUARD PASS  partition-size:$_p = $_got"
+  else
+    GPT_GUARD_OK=0
+    echo "   GPT-GUARD FAIL  partition-size:$_p 期望 $_want 实得 '${_got:-<none>}'"
+  fi
+done
+if [ "$GPT_GUARD_OK" != 1 ]; then
+  echo "   !! LUN0 GPT 不是 Denial 布局（很可能被原厂/恢复线刷换回）：" >&2
+  echo "      先跑 scripts/elden-gpt-guard.py restore --enter-edl --apply 写回 canonical（先备份现表）；" >&2
+  echo "      写回前不要刷任何分区，更不要 fastboot -w。" >&2
+  [ "$APPLY" = 1 ] && { echo "!! APPLY=1 且 GPT 护栏失败 ⇒ 停" >&2; exit 3; }
+fi
+if [ "$MODE" != backup ] && [ "$APPLY" = 1 ] && [ "$GPT_GUARD_OK" = 1 ]; then
+  echo "   GPT 护栏通过；继续刷 a 槽两件（不触碰 b 槽/GPT）"
+fi
+
 say "3) 校验本地件指纹（不信手里的文件，先对 SHA256SUMS）"
 cat <<EOF
    ( cd $PKG && sha256sum -c SHA256SUMS )

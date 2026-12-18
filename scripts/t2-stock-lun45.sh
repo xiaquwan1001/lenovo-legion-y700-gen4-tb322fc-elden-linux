@@ -109,10 +109,23 @@ tail -6 "$O/step1.raw.log" | tee -a "$LOG"
 say "step1 rc=$rc1"
 [ "$rc1" -eq 0 ] || { say "!! step1 失败 ⇒ 停止（不再写 LUN0），设备留在 9008"; exit 3; }
 
-# 2) LUN0（super/userdata/metadata/lenovoraw/lenovocust + GPT）：~15 GiB
-say "--- step2: rawprogram_save_persist_unsparse0 + patch0"
+# 2) LUN0（super/userdata/metadata/lenovoraw/lenovocust）——★护栏版 XML（2026-12-18）：
+#    原厂 rawprogram_save_persist_unsparse0.xml + patch0.xml 会写 gpt_main0/gpt_backup0 并把
+#    userdata last_lba 改成盘尾（12-18 事故吞并 linux17 的根因）。现在 LUN0 canonical 表是
+#    DEVICE/gpt-denial-limbus64/（最小安卓集 + denial 386.11 GiB + pstoreblk）；
+#    make-stock-guarded-xml.py 剥掉 GPT program 与全部 patch0，并保证剩余每条数据写入都只落在
+#    非受保护区（绝不碰 denial/pstoreblk）⇒ 原厂数据照刷、GPT 不动。
+say "--- step2: guarded rawprogram0 (no GPT write, no patch0) + userdata writes"
+GUARD_DIR=$O/guarded-$TS
+GUARD_PY=$HOME/y700-elden/scripts/make-stock-guarded-xml.py
+mkdir -p "$GUARD_DIR"
+timeout -k 5 60 python3 "$GUARD_PY" --stock-xml rawprogram_save_persist_unsparse0.xml \
+  --patch-xml patch0.xml --out-dir "$GUARD_DIR" 2>&1 | tee -a "$LOG"
+grc=${PIPESTATUS[0]}
+say "guarded-xml rc=$grc"
+[ "$grc" -eq 0 ] || { say "!! 护栏 XML 生成失败 ⇒ 一个字节都不写 LUN0"; exit 5; }
 : > "$O/step2.raw.log"
-timeout -k 10 3000 "$Q" -R $QF -s ufs "$L" rawprogram_save_persist_unsparse0.xml patch0.xml >"$O/step2.raw.log" 2>&1
+timeout -k 10 3000 "$Q" -R $QF -s ufs "$L" "$GUARD_DIR/rawprogram0.guarded.xml" "$GUARD_DIR/patch0.guarded.xml" >"$O/step2.raw.log" 2>&1
 rc2=$?
 tail -6 "$O/step2.raw.log" | tee -a "$LOG"
 say "step2 rc=$rc2"
@@ -122,9 +135,10 @@ say "step2 rc=$rc2"
 say "--- step2b: 读回六 LUN 主表并比 sha"
 : > "$O/readback.log"
 timeout -k 10 300 "$Q" -R -s ufs "$L" \
-  read 0/0+6 "$O/rb-gpt0.bin" read 4/0+6 "$O/rb-gpt4.bin" >"$O/readback.log" 2>&1
+  read 0/0+6 "$O/rb-gpt0.bin" read 0/123871227+5 "$O/rb-gpt0-backup.bin" \
+  read 4/0+6 "$O/rb-gpt4.bin" >"$O/readback.log" 2>&1
 rb_rc=$?
-say "readback rc=$rb_rc （文件在 $O/rb-gpt*.bin；与 $PKG/gpt_main0.bin,gpt_main4.bin 逐字节比）"
+say "readback rc=$rb_rc （文件在 $O/rb-gpt*.bin；主表 24576 B / LUN0 备表 20480 B）"
 # 写后读回同样是 dump：rc 与产物长度都要过硬，否则「读回失败」会被下面的 cmp 当成「表不对」。
 for lun in 0 4; do
   vd=$(timeout -k 5 30 python3 "$DV" --part "rb-gpt$lun" --rc "$rb_rc" --log "$O/readback.log" \
@@ -133,10 +147,17 @@ for lun in 0 4; do
   say "readback $lun $vd"
   [ "$vrc" -eq 0 ] || { say "!! 写后读回不可信（verdict rc=$vrc）⇒ 本次刷写结果未知，不要发 reset、不要改槽属性"; exit 7; }
 done
-for p in 0 4; do
-  if cmp -s "$O/rb-gpt$p.bin" "$PKG/gpt_main$p.bin"; then say "GPT LUN$p 读回 = 原厂件 OK"
-  else say "WARN GPT LUN$p 读回 != 原厂件（属性字节差异属正常，几何差异要查）"; fi
-done
+# 护栏判据（LUN0）：读回必须与 canonical 逐字节一致；不一致 = 停，不要 reset/不要起机
+GUARD=$HOME/y700-elden/scripts/elden-gpt-guard.py
+timeout -k 5 60 python3 "$GUARD" check --main "$O/rb-gpt0.bin" --backup "$O/rb-gpt0-backup.bin" 2>&1 | tee -a "$LOG"
+grc=$?
+say "LUN0 GPT guard rc=$grc（0=PASS 1=DRIFT 2=ERROR）"
+if [ "$grc" -ne 0 ]; then
+  say "!! LUN0 GPT 护栏报警：恢复表 = scripts/elden-gpt-guard.py restore --apply（设备已在 9008，勿加 --enter-edl）"
+  exit 8
+fi
+if cmp -s "$O/rb-gpt4.bin" "$PKG/gpt_main4.bin"; then say "GPT LUN4 读回 = 原厂件 OK"
+else say "WARN GPT LUN4 读回 != 原厂件（属性字节差异属正常，几何差异要查）"; fi
 
 # 3) reset 回正常启动（唯一一条不带 -R 的 qdl）
 say "--- reset"
