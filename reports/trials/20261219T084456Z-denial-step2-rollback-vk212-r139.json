@@ -1,0 +1,18 @@
+{
+  "label": "denial-step2-rollback-vk212-r139",
+  "ts": "2026-12-19T08:44:56Z",
+  "vk": "vk212",
+  "image": "out/denial-step2-20261219/boot_b-rollback-vk212.img",
+  "image_sha256": "d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41",
+  "manifest": "",
+  "kernel_uts": "",
+  "kernel_payload_sha256": "",
+  "config_sha256": "",
+  "dtb_packed_sha256": "",
+  "reset_type": "cold",
+  "deploy": "none",
+  "probe": "none",
+  "verdict": "PASS：以回滚件刷 boot_b 回 vk212 → reboot 后 14s SSH 上线，uname=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb，设备侧 boot_b 读回 sha=d7265948… 与回滚件一致（离开 Denial Mobile 收束）",
+  "log_dir": "out/denial-step2-20261219/r139",
+  "note": "r139：flash 命令在会话内直接执行（Sending 98304KB OKAY 2.253s/Writing 0.043s rc=0），当次 flash 日志未落 r139 目录；本目录 verify-vk212.log 为事后只读核验（ssh uname/readback/systemctl/os-release）；systemctl --failed=1（kdump-load.service），与 r135-r137 同镜像读数 0 不同，来源见 verify-vk212.log"
+}

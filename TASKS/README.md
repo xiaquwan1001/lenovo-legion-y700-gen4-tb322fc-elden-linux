@@ -63,6 +63,7 @@
 - Denial Step2 r137：pstore 修复件上机仍挂死（180 s 零枚举，早于 early gadget/pstore late_initcall），转新树驱动/DTS 二分：`reports/denial-step2-r137-20261219.md`；五条 E 门登记 cross-project-gate 回执（`cpg gates audit` 41/41 PASS，mode=plan-only）：`reports/android-gates-registration-20261219.md`。
 - Denial Step2 r138：二分 s1（回退 arm-smmu preserve-boot-mappings 3 文件 -103 行）仍无屏幕/无 USB（观察至 114 s）⇒ arm-smmu 新码非单独充分原因；变更面盘点与下一刀（整枚 revert cbe971771 / DTS mdss / commit 组二分）：`reports/denial-step2-r138-20261219.md`。
 - Denial 线收束（2026-12-19 17:0x）：主线可复用经验 10 条逐条核验 + 离开 Denial Mobile（设备已恢复 vk212 `d7265948…`，14 s SSH，`uname -r`=7.4.0-rc6-…g0c176e8fd5eb）：`reports/denial-mainline-lessons-20261219.md`。
+- Denial 主线经验报告复核（reviewer 只读二次核验 PASS-WITH-NOTES，P1=4/P2=7/补漏 16 条已并入）：`reports/review-denial-mainline-lessons-20261219.md`。
 - 2026-12-18 设备在机非安卓待测项（H14/H5 PASS、H53 仍 FAIL、H55 负结果）：`reports/device-tests-r133-20261218.md`。
 - 插件能力缺口证据（handoff/taskboard 执行与验收面，投递 owner 用）：`reports/plugin-exec-acceptance-gaps-20261218.md`。
 - 第 132 轮与 129 轮收口记录、外发预检和任务板接线说明：`reports/round-132-summary-20261218.md`、`reports/mail-monitor-prep-20261218.md`、`reports/round-r129-20261217.md`、`reports/taskboard-wire-20261217.md`。

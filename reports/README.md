@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1715
+- 报告总数：1716
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -24,7 +24,7 @@
 | `device` | 24 | `device-tests-r133-20261218.md` |
 | `mail` | 24 | `mail-monitor-prep-20261218.md` |
 | `d10` | 23 | `d10-monitor-r78-20261211.md` |
-| `review` | 22 | `review-r134-20261219.md` |
+| `review` | 23 | `review-denial-mainline-lessons-20261219.md` |
 | `stevia` | 22 | `stevia-d5d6-device-r117-20261216.md` |
 | `phoc` | 21 | `phoc-rotation-transition-r113-20261215.md` |
 | `doc` | 20 | `doc-slim-r104-20261215.md` |
@@ -1031,8 +1031,9 @@
 - `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
 - `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
 
-## `review`（22）
+## `review`（23）
 
+- `review-denial-mainline-lessons-20261219.md` — 复核：`reports/denial-mainline-lessons-20261219.md`（只读二次核验 + 查漏补缺）
 - `review-r134-20261219.md` — r134 独立复核报告（2026-12-19，reviewer，三 lane：A/B/C）
 - `review-r132-ACD-20261218.md` — 第 132 轮 A/C/D 三条 lane 独立复核（reviewer，只读）
 - `review-r132-B-20261218.md` — 第132轮 lane B 独立复核 — 邮件监控 + ping-01 预检（2026-12-18）
