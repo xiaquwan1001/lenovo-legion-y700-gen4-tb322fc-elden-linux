@@ -15,7 +15,10 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-19 09:3x CST（**ping-01 G10 红门顺延**；上一条 = 2026-12-19 09:0x CST Denial rootfs setuid 修复））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-19 09:3x CST（T141 G10/K1 豁免接线修复；上一条 = 2026-12-19 09:0x CST Denial rootfs setuid 修复））
+> **★ 2026-12-19 09:3x CST（T141 已修；ping-01 仍顺延 2026-12-24）**：
+> cpg `upstream check` 增 `--waive K1=<理由>`（白名单 K1、理由非空、receipt 记 `waivers`）；preflight `--allow-verbose` 同源接 G10 K1。
+> 自测：cpg selftest **52/52**、preflight selftest **8/8**；ping-01 v17 阴控（无豁免）G10 RED rc=1 → 带豁免 `PREFLIGHT_OK` rc=0（receipts `…012740Z`/`…012810Z`）。台账 T141=done；报告 `reports/ping-01-20261219-gate-red.md` §5；12-24 当日仍三闸现跑。
 > **★ 2026-12-19 09:3x CST（12-19 ping-01-a2-battmgr 当日执行 → G10 红门 → 顺延 2026-12-24，零外发）**：
 > gate.sh 刷新 D4 guard 83→89 后 rc=0；ping-day 干跑 5 收件人/17 行/813 B/纯 ASCII/In-Reply-To 在；当日 `send/rate.py --check` rc=0（5 键 clear）、订阅三行 confirmed、§FACTS torvalds/next 均 0；**唯一红门 = `scripts/send/preflight.sh` rc=1**：G10 `cpg upstream check --profile y700-kernel` 的 K1 对历史冻结补丁（11-29 v17，无新 diff）判 RED（msg-style 段落 6>3），`--allow-verbose` 只降 G5 不接 G10；按 boot 指令顺延并报备，未 request/approve/send；`CALENDAR.tsv` ping-01 → 2026-12-24（该日 `rate.py --check --date 2026-12-24` rc=0），根因台账 T141；报告 `reports/ping-01-20261219-gate-red.md`。
 > 设备/网络：`adb` 仅他人机 P40、`fastboot` 空、`ssh 192.168.7.1` 超时 ⇒ 与 `DEVICE/README.md` §1.1 一致（本机平板无可用 Linux）。
