@@ -47,7 +47,7 @@
 ### 2.1 `E-GPT-COVERAGE`
 
 - **目的**：任何会写盘的 qdl/rawprogram/patch、`fastboot flash`/`-w`/`--set-active`、`linux-gpt-apply`、`t2-stock-lun45.sh` 之前，拿「当前设备 GPT」与「目标写入 LBA 区间 / 目标表」逐 LBA 求交；触及 allowlist 外分区或会让现有分区块消失 ⇒ 拒绝。
-- **防的历史事故**：12-18 `patch0.xml` 把 `userdata` 扩到 `NUM_DISK_SECTORS-6` 吞并 `linux17` 193 GiB（`reports/android-linux-destroyed-20261218.md:44-57,91-97`；L3 R1）；11-20/11-21 `--set-active` 搬 GUID 的半完成态（`reports/bootloader-slotguid-brick-20261121.md:39-55`；L3 R2，GUID 判据由 E-HIGHRISK/专用检查覆盖，覆盖门先管 LBA）；12-18 报告建议原文（`destroyed:140-143`）。
+- **防的历史事故**：12-18 `patch0.xml` 把 `userdata` 扩到 `NUM_DISK_SECTORS-6` 吞并 `linux17` 193 GiB（`reports/android-linux-destroyed-20261218.md:44-57,91-97`；L3 R1）；11-20/11-21 `--set-active` 搬 GUID 的半完成态（`archive/20261219-reports-old/bootloader-slotguid-brick-20261121.md:39-55`；L3 R2，GUID 判据由 E-HIGHRISK/专用检查覆盖，覆盖门先管 LBA）；12-18 报告建议原文（`destroyed:140-143`）。
 - **接入点**：
   1. `scripts/t2-stock-lun45.sh`：`0.5)` 已把 `pre-gpt0-lba0-33.bin` 落盘（`$SNAP/gpt0-lba0-33.bin`，`:62-86`），在 `step2`（`:112`）之前读它 + guarded XML 的写区间调本门；已有 `elden-gpt-guard.py` 管写后。
   2. `scripts/linux-gpt-apply.sh`：`compare`（`:171-175`）之后追加「目标表几何 vs 当前表」；非必需（GPT-only 写不直接覆盖数据区，但 `--lun 0` 换表可能改变 userdata 边界 ⇒ 可作 warning/FAIL）。

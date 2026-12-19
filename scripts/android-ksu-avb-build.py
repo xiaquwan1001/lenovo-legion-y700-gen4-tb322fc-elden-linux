@@ -29,7 +29,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AVBTOOL = os.path.join(REPO, 'tools', 'avbtool.py')
 def odirect_sha(path):
     """**O_DIRECT 直读** sha256（绕过页缓存）——见 scripts/odirect-sha.py 与
-    reports/odirect-sha-gate-20261120.md。页缓存污染时 buffered 连读多次会「稳定但错」，
+    archive/20261219-reports-old/odirect-sha-gate-20261120.md。页缓存污染时 buffered 连读多次会「稳定但错」，
     所以主机侧文件身份一律走它。工具 O_DIRECT 不可用（tmpfs 等）时自己退回 buffered 并打
     WARN；这里再留一层纯 python buffered 兜底。"""
     tool = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'odirect-sha.py')

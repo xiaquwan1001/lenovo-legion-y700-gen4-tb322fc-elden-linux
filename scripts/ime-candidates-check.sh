@@ -88,7 +88,7 @@ EOF
 )
 
 # 取远端体检输出（单次往返，只读）。默认走 scripts/device-ctl ssh：获设备锁 + `timeout -k` + 留证
-# out/device-ctl/<ts>/cmd.log（reports/device-ctl-integration-20261130.md 候选 #9）。S_TIMEOUT=60 保持
+# out/device-ctl/<ts>/cmd.log（archive/20261219-reports-old/device-ctl-integration-20261130.md 候选 #9）。S_TIMEOUT=60 保持
 # 原来的 60 s 单次预算（device-ctl 的默认是 10 s，直接换会把体检判成超时）。
 # HOST 被显式覆盖（env HOST / -H）且 ≠ TAB 时保留原裸 ssh：device-ctl 只认 TAB，换过去会静默查错目标。
 fetch_remote() {

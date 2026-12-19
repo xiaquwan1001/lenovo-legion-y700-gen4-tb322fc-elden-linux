@@ -8,13 +8,13 @@
   `device-regression.sh` 与 `reports/*-device-*.md`，没有任何一条机器判据。
   本探针把「在机内核 ↔ vk 账本」与「功能矩阵」钉成一次 ssh 取全的 JSON 读数。
 
-判据（每条 ↔ 探针段 ↔ 阈值；真机读数见 reports/device-deployed-gate-20261204.md）：
+判据（每条 ↔ 探针段 ↔ 阈值；真机读数见 archive/20261219-reports-old/device-deployed-gate-20261204.md）：
   内核面
     uts              `uname -r` 非空
     modules-dir      `/lib/modules/$(uname -r)` 存在且 `.ko*` 数 > 0（UTS ↔ 模块树同名 = 零部署的前提）
     vermagic         采样一个模块的 `modinfo -F vermagic` 首词 == `uname -r`（模块树与内核同代）
     vk-current       在机 UTS 反查到 registry 的 vk 号 ≥ 期望 vk（缺省 = registry 最后一行；`--expect-vk` 覆盖）
-  功能面（报告 reports/t82-preserve-mask-device-20261204.md 与 vk197/vk199 行的判据）
+  功能面（报告 archive/20261219-reports-old/t82-preserve-mask-device-20261204.md 与 vk197/vk199 行的判据）
     audio-speaker    `wpctl status` 的 Sinks 段有名字含 Speaker 的硬件 PCM
     audio-mic        `wpctl status` 的 Sources 段有名字含 Microphone 的硬件 PCM
     fastrpc-adsp     `/dev/fastrpc-adsp` 存在
@@ -233,7 +233,7 @@ def evaluate(sections, rows, expect_vk):
         '/dev/video* = %s vs /sys/class/video4linux/video[0-9]* = %s' % (vdev, vsys))
     smr = as_int('SMR')
     add('smr-out-of-range', smr == 0,
-        'dmesg "SMR mask .* out of range" 计数 = %s（应 0；见 reports/t82-preserve-mask-device-20261204.md）'
+        'dmesg "SMR mask .* out of range" 计数 = %s（应 0；见 archive/20261219-reports-old/t82-preserve-mask-device-20261204.md）'
         % (smr if smr is not None else '?'))
     drm = {}
     for ln in lines_of('DRM'):

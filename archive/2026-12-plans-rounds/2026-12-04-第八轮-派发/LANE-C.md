@@ -6,8 +6,8 @@ L1 = worker `custom.ustc-pool/ustc-glm`；L2 = 3 个 worker（C1 / C3 并行，C
 - `scripts/droidloom-58-upgrade.sh`（M，C1）：判据三处缺陷修 + `--selftest`
 - `scripts/fake-pkg-droidloom-58/`（新，夹具 ×4）
 - `scripts/droidloom-58-vendor-only.sh`（新，C2）：`--dry-run/--apply/--rollback/--check/--selftest`
-- `reports/droidloom-58-prep-20261204.md`（新，C1 主体 §1–7 + C2 追加 §8–12 + L1 复核 §13）
-- `reports/droidloom-issues-reply-prep-20261204.md`（新，C3，13 165 B）
+- `archive/20261219-reports-old/droidloom-58-prep-20261204.md`（新，C1 主体 §1–7 + C2 追加 §8–12 + L1 复核 §13）
+- `archive/20261219-reports-old/droidloom-issues-reply-prep-20261204.md`（新，C3，13 165 B）
 
 ## 数字（全部可复跑）
 | 项 | 读数 | 命令 |

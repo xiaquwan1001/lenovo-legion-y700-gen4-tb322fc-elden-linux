@@ -59,7 +59,7 @@ libgvc                   MISSING
 ```
 
 按任务口径**没有**自行 `apt install`（`libaccountsservice-dev` 等 13+ 个 `-dev` 包需要装；另有
-`libadwaita-1 >= 1.9` 在 trixie/sid sysroot 里都是 1.7.6，见 `reports/pms-0.59-build-20261130.md` §2）。
+`libadwaita-1 >= 1.9` 在 trixie/sid sysroot 里都是 1.7.6，见 `archive/20261219-reports-old/pms-0.59-build-20261130.md` §2）。
 
 ## 2. 任务指定的原生构建：**环境阻塞**
 
@@ -102,7 +102,7 @@ RC=0  →  src/libms.a.p/ms-apps-panel.c.o (61696 B)
 ```
 
 整树 `ninja -k 0` 仍失败，但**失败只在 3 个未改动的既有文件**（0.59 要 adw 1.9 / gtk 4.22，
-trixie sysroot 只有 adw 1.7.6 / gtk 4.18；成因已在 `reports/pms-0.59-build-20261130.md` §2.2 记录）：
+trixie sysroot 只有 adw 1.7.6 / gtk 4.18；成因已在 `archive/20261219-reports-old/pms-0.59-build-20261130.md` §2.2 记录）：
 
 ```
 $ ninja -C /tmp/pms-apps-build-cross -k 0     # RC=1，33 条 error
@@ -203,8 +203,8 @@ build-slot drop
 | **`phosh-plugins` ≥0.54 / `phosh-settings` ≥0.40** | 只有 Ubuntu 的 `libphosh-0.45-dev` | **装不上**：`dpkg -c libphosh-0.45-dev_0.54.0-1_amd64.deb` 只提供 `libphosh-0.45.pc`，**没有** `phosh-plugins.pc` / `phosh-settings.pc`（这两个 .pc 由 phosh 源码树内部生成，发行版不打进 dev 包） |
 
 ⇒ 要做到「主机完整 `meson compile` 绿」，必须**先在主机编一份 phosh（≥0.54）**把两个 .pc 装出来，或者进容器
-（仓内 `reports/build-env-cross-vs-podman-20261128.md` 的路线）。两条都比「一份 draft MR 的编译级验证」贵得多，
-且**真正的目标环境是设备**（设备栈 GTK 4.18.6 / adw 1.7.6 ⇒ 连 0.59 都跑不了，见 `reports/pms-0.59-build-20261130.md` §2）。
+（仓内 `archive/20261219-reports-old/build-env-cross-vs-podman-20261128.md` 的路线）。两条都比「一份 draft MR 的编译级验证」贵得多，
+且**真正的目标环境是设备**（设备栈 GTK 4.18.6 / adw 1.7.6 ⇒ 连 0.59 都跑不了，见 `archive/20261219-reports-old/pms-0.59-build-20261130.md` §2）。
 
 **已做的替代验证（真实、可复核）**：新 TU 在真实 meson/ninja 工程里编过（§3.1，`RC=0`，0 warning）；
 `gtk4-builder-tool validate` 对两个 .ui 返回「找不到模板父类型 MsPanel/AdwApplicationWindow」= 预期（模板类未注册），

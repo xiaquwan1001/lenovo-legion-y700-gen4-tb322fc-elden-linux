@@ -1,7 +1,7 @@
 # #474 · `checkpatch.pl` 用「文件参数」喂 mbox 会伪造 ERROR（必须 stdin）
 
 - 日期：2026-10-31
-- 发现场景：投递前静态门禁独立复核（lane D，`reports/code-boundary-preinject-20261031.md`）
+- 发现场景：投递前静态门禁独立复核（lane D，`archive/20261219-reports-old/code-boundary-preinject-20261031.md`）
 - 影响：会得出「补丁有 2–18 条 ERROR」的假 FAIL，进而错误回退/重写**本来干净**的补丁；反之若把它当噪声忽略，又会漏掉真问题。两种错都很贵。
 
 ## 现象

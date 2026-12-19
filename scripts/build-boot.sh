@@ -19,7 +19,7 @@ ROOTFS=$OUT/initramfs-root
 VERSION=${VERSION:-vk28}
 mkdir -p "$OUT"
 
-# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / reports/scripts-hardening-4-20261123.md §3）
+# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §3）
 # 本件打印的 sha256 是**产物身份**（下一步就被 fastboot/kexec 刷/热重启的那一个图）⇒
 # buffered 读可能给「稳定但错」的页缓存副本 ⇒ 默认拒绝（rc=90），显式
 # ODIRECT_SHA_ALLOW_BUFFERED=1 才降级为告警（值只能当线索）。

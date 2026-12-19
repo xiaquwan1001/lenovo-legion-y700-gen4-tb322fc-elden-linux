@@ -1,7 +1,7 @@
 #!/bin/bash
 # suspend-boot-panic-capture.sh — 把「CONFIG_SUSPEND=y 后启动即死」(vk128/vk129) 变成可判定的 panic 栈
 #
-# 背景（reports/suspend-enable-vk128-vk129-fail-20261018.md）：
+# 背景（archive/20261219-reports-old/suspend-enable-vk128-vk129-fail-20261018.md）：
 #   vk128/vk129 = 在机 vk127 config + 只加 suspend 组（15 项 diff），两次上机都是
 #   「fastboot 交接后只亮背光、SSH 不通、约十几秒后关机」。已排除的替代解释：
 #     · 模块树失配 —— 已从镜像内读出 UTS = 7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty，

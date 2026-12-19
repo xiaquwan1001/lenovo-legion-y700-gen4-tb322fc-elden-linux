@@ -9,15 +9,15 @@
 `TASKS/README.md §7` 与 `reports/upstream-status-20261027.md` 里写着：
 
 ```
-补丁 `patches/upstream/aw86927-20261027/`（5 枚 853 行 + README 59 行）、判定 `reports/aw86927-series-20261027.md`（192 行）
-补丁 `patches/local/b5-resoc-20261027/`、报告 `reports/b5-resoc-20261027.md`
+补丁 `patches/upstream/aw86927-20261027/`（5 枚 853 行 + README 59 行）、判定 `archive/20261219-reports-old/aw86927-series-20261027.md`（192 行）
+补丁 `patches/local/b5-resoc-20261027/`、报告 `archive/20261219-reports-old/b5-resoc-20261027.md`
 ```
 
 而主仓里这 8 条路径**一条都不存在**：
 
 ```sh
-ls patches/upstream/aw86927-20261027 reports/aw86927-series-20261027.md \
-   patches/local/b5-resoc-20261027 reports/b5-resoc-20261027.md
+ls patches/upstream/aw86927-20261027 archive/20261219-reports-old/aw86927-series-20261027.md \
+   patches/local/b5-resoc-20261027 archive/20261219-reports-old/b5-resoc-20261027.md
 # → No such file or directory ×4（另有 4 条同类）
 ```
 

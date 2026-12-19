@@ -22,32 +22,32 @@
 
 ## 索引回填（编号 235）：581 脏基线不是基线
 
-**#235** `reset_tree()` 回滚失败残留越积越多，`manifest.worktree_after` 列 29 个 `M` 看着像「本来就该脏」，某些补丁此时必然 apply 失败。可复算做法 = 逐子模块 `git checkout -- .` 归零后按配方顺序重放（2026-11-09 实测 p62 配方 80/80 全部应用成功）。重建前先归零。原文：reports/uefi-p62-r63-fastboot-trial-20261109.md
+**#235** `reset_tree()` 回滚失败残留越积越多，`manifest.worktree_after` 列 29 个 `M` 看着像「本来就该脏」，某些补丁此时必然 apply 失败。可复算做法 = 逐子模块 `git checkout -- .` 归零后按配方顺序重放（2026-11-09 实测 p62 配方 80/80 全部应用成功）。重建前先归零。原文：archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md
 
 ## 索引回填（编号 236）：582 资产清理打断世代可重放
 
-**#236** `scripts/uefi-repack-v2aligned.py` 默认 `--base` 指向 11-03 归档里的 boot_b-live.img，该目录已被后续清理删掉 ⇒ `--gen p6x` repack 段 `FileNotFoundError`。删档前先 `grep -rn "<路径>" scripts/ out/`；临时解 = 显式 `--base <同基座 boot.img>`（`only-kernel-differs` 断言会把关）。原文：reports/uefi-p62-r63-fastboot-trial-20261109.md
+**#236** `scripts/uefi-repack-v2aligned.py` 默认 `--base` 指向 11-03 归档里的 boot_b-live.img，该目录已被后续清理删掉 ⇒ `--gen p6x` repack 段 `FileNotFoundError`。删档前先 `grep -rn "<路径>" scripts/ out/`；临时解 = 显式 `--base <同基座 boot.img>`（`only-kernel-differs` 断言会把关）。原文：archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md
 
 ## 索引回填（编号 237）：583 fastboot getvar 在设备离开 fastboot 时阻塞到 timeout
 
-**#237** 采样器每 3 s 探 ABL 存活，交棒后 90 采样串行能挂十几分钟（看着像脚本死了）。改法 = 先 `fastboot devices | grep -qx $SER` 再发 getvar，否则记 `alive=gone`。原文：reports/uefi-p62-r63-fastboot-trial-20261109.md
+**#237** 采样器每 3 s 探 ABL 存活，交棒后 90 采样串行能挂十几分钟（看着像脚本死了）。改法 = 先 `fastboot devices | grep -qx $SER` 再发 getvar，否则记 `alive=gone`。原文：archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md
 
 ## 索引回填（编号 238）：584 fastboot | grep -q 的 SIGPIPE 打断 bulk 通道
 
-**#238** `fastboot … | grep -q`（或 `| head`/`| tail`）把 SIGPIPE 送回 fastboot 客户端，打断设备侧 bulk 通道 ⇒ 之后 `fastboot devices` 空。纪律：fastboot 输出重定向到文件再分析，别接会早退的管道。原文：reports/uefi-p62-r63-fastboot-trial-20261109.md
+**#238** `fastboot … | grep -q`（或 `| head`/`| tail`）把 SIGPIPE 送回 fastboot 客户端，打断设备侧 bulk 通道 ⇒ 之后 `fastboot devices` 空。纪律：fastboot 输出重定向到文件再分析，别接会早退的管道。原文：archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md
 
 ## 索引回填（编号 239）：585 ssh+fastboot 复合命令挂住、timeout 失效：挂点在开头裸 ssh
 
-**#239** 复合命令整条挂住时先怀疑开头的裸 `ssh`（无 ServerAliveInterval/无 ConnectTimeout），不是 fastboot；给 ssh 段套 `timeout -k` 与 `-o ConnectTimeout=` 后即可被截断。原文：reports/tooling-hang-investigation-20261109.md
+**#239** 复合命令整条挂住时先怀疑开头的裸 `ssh`（无 ServerAliveInterval/无 ConnectTimeout），不是 fastboot；给 ssh 段套 `timeout -k` 与 `-o ConnectTimeout=` 后即可被截断。原文：archive/20261219-reports-old/tooling-hang-investigation-20261109.md
 
 ## 索引回填（编号 241）：587 dump 先断言字节数；首扇区 FAT12 不是「读到别的分区」的证据
 
-**#241** `ssh … 'dd if=…' > file` 会静默短读（实测少尾 32 KiB，恰好丢光唯一记录区）；本机 logfs 本身就是 vfat，偏移 3 也是 `MSDOS5.0` ⇒ 不能拿「首扇区 FAT12」当「读到了别的分区」的判据（当时据此写进坑里，是错的）。纪律：`dd` 后断言 `stat -c%s` = 期望容量（logfs = 8 388 608）；取件一律 `/dev/disk/by-partlabel/logfs`；分析前 `cmp` `0x7FC000` 的 `SBLOG01` 头块。原文：reports/beacon-recheck-20261110.md
+**#241** `ssh … 'dd if=…' > file` 会静默短读（实测少尾 32 KiB，恰好丢光唯一记录区）；本机 logfs 本身就是 vfat，偏移 3 也是 `MSDOS5.0` ⇒ 不能拿「首扇区 FAT12」当「读到了别的分区」的判据（当时据此写进坑里，是错的）。纪律：`dd` 后断言 `stat -c%s` = 期望容量（logfs = 8 388 608）；取件一律 `/dev/disk/by-partlabel/logfs`；分析前 `cmp` `0x7FC000` 的 `SBLOG01` 头块。原文：archive/20261219-reports-old/beacon-recheck-20261110.md
 
 ## 索引回填（编号 244）：两件「静默挂死/静默消失」工具坑（挂 50 min、零输出）
 
-**#244** 与 #583（getvar 阻塞）/#585（裸 ssh 挂住）同族：长跑采样器里的阻塞调用必须逐个套 `timeout -k`，管道早退会静默吞掉输出；两实例完整时间线见原文：reports/uefi-p63-p66-beacon-20261109.md
+**#244** 与 #583（getvar 阻塞）/#585（裸 ssh 挂住）同族：长跑采样器里的阻塞调用必须逐个套 `timeout -k`，管道早退会静默吞掉输出；两实例完整时间线见原文：archive/20261219-reports-old/uefi-p63-p66-beacon-20261109.md
 
 ## 索引回填（编号 247）：593 计时判据只能作正控，不能作反证
 
-**#247** 给 PrePi 加 25 s 停留（R70）：`fastboot boot` 形态 54.5→128.7 s（+74.3≈3×25，仪器成立），flashed 形态 +0 s。当时推断「+0 ⇒ 没跑到 PrePi」是错的——flashed 是**硬复位**，复位把停留整段剪断，与「从没跑过」不可分。正解：先测同形态无停留基线（`_b` 回暖 ≈18 s），差值才是失败发寿命（≈10 s）；判「跑到哪」用复位后仍存的通道。原文：reports/uefi-p69-flashed-and-vbmeta-20261110.md
+**#247** 给 PrePi 加 25 s 停留（R70）：`fastboot boot` 形态 54.5→128.7 s（+74.3≈3×25，仪器成立），flashed 形态 +0 s。当时推断「+0 ⇒ 没跑到 PrePi」是错的——flashed 是**硬复位**，复位把停留整段剪断，与「从没跑过」不可分。正解：先测同形态无停留基线（`_b` 回暖 ≈18 s），差值才是失败发寿命（≈10 s）；判「跑到哪」用复位后仍存的通道。原文：archive/20261219-reports-old/uefi-p69-flashed-and-vbmeta-20261110.md

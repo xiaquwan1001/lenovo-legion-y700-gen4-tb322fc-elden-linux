@@ -103,4 +103,4 @@ echo "== 10) 真发"
 timeout -k 5 900 "${CMD[@]}" 2>&1 | tee "logs/sent-$(date +%Y%m%d-%H%M%S).txt"
 echo
 echo "→ 发完：① 记 SENT.md（v2 cover MID + 每封 Result）② patchwork/lore 复核"
-echo "  ③ 更新 TASKS/UPSTREAM.md G-E1 与 reports/aw88461-upstream-prep-20261201.md"
+echo "  ③ 更新 TASKS/UPSTREAM.md G-E1 与 archive/20261219-reports-old/aw88461-upstream-prep-20261201.md"

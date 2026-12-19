@@ -1,9 +1,9 @@
 # qcom_battmgr 充电阈值「静默成功」—— 1 枚（原计划 2 枚，2/2 已上游化）
 
 > 状态：**只备料**。未投递、未 send-email、未上机验证、未 commit（仓内）。
-> 立项来源 = `reports/charge-threshold-ineffective-20261202.md` §1 Finding 5、`TASKS/dim/D11.md:24`、
-> `reports/power-thermal-audit-20261202.md` G7/Z2。
-> 本系列报告 = `reports/battmgr-silent-success-prep-20261202.md`。
+> 立项来源 = `archive/20261219-reports-old/charge-threshold-ineffective-20261202.md` §1 Finding 5、`TASKS/dim/D11.md:24`、
+> `archive/20261219-reports-old/power-thermal-audit-20261202.md` G7/Z2。
+> 本系列报告 = `archive/20261219-reports-old/battmgr-silent-success-prep-20261202.md`。
 
 ## 0. 一句话
 

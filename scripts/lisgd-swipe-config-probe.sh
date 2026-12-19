@@ -1,7 +1,7 @@
 #!/bin/sh
 # lisgd-swipe-config-probe.sh — **设备侧**：起一只「测试用 lisgd」，注入指定几何的滑动，
 # 回报每条手势回调被调用了几次。用来把 T36 的「配置/映射层」变成机器判据
-# （判据口径 = reports/t36-lisgd-automation-eval-20261201.md §2 路线 B）。
+# （判据口径 = archive/20261219-reports-old/t36-lisgd-automation-eval-20261201.md §2 路线 B）。
 #
 # 为什么需要它：部署中的 lisgd-edge-swipe 按**名字**绑定物理触摸屏节点（启动时解析一次），
 # 而 uinput-touch 每次新建一个 evdev 节点 ⇒ 注入到不了它（2026-12-01 实测：靶子窗口在、

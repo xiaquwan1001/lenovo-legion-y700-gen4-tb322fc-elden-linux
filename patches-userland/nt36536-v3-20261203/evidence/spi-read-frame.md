@@ -113,7 +113,7 @@ $ git show 052ced6af:patches/upstream/nt36536-ts-20261201/0003-…-add-SPI-bus-s
 `spi_write_then_read()`（pristine 树 `drivers/spi/spi.c`）在一个 message 里挂**两枚**
 `spi_transfer`（写 2 字节 + 读 count 字节）；本机 QUP 上这样读回来的是发出去的字节
 （trim = `30 00 00 00 00 00`，期望 `15 … 23 65 03`）—— 原始实测见
-`reports/nt36536-patch7-hotplug-20261202.md` §5、§8.2。
+`archive/20261219-reports-old/nt36536-patch7-hotplug-20261202.md` §5、§8.2。
 
 ## 5. 本轮对 v2→v5 的逐枚核对（`spi_write_then_read` 还在不在代码里）
 

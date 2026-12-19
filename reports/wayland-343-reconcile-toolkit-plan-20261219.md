@@ -4,8 +4,8 @@
 - 数据源：fd.o API `projects/2891/issues/343` 与 `/notes`（PAT，2026-12-19T03:0xZ 现读：`user_notes_count=20`，
   `/notes` 返回 21 条含 1 条 system note；末条 = Quackdoc `2026-12-18T21:00:47Z`，`updated_at` 同刻，state=opened）；
   本地草案与报告（见各条指针）；本机 GTK 树 `~/src/gtk10010/gtk`。
-- 前置件：`reports/wayland-nav-protocol-draft-20261203.md`、`reports/wayland-343-redescription-20261203.md`、
-  `reports/t74-xdg-nav-rfc-final-20261208.md`、`reports/wayland-public-discussion-plan-20261203.md`。
+- 前置件：`archive/20261219-reports-old/wayland-nav-protocol-draft-20261203.md`、`archive/20261219-reports-old/wayland-343-redescription-20261203.md`、
+  `reports/t74-xdg-nav-rfc-final-20261208.md`、`archive/20261219-reports-old/wayland-public-discussion-plan-20261203.md`。
 
 ---
 
@@ -19,7 +19,7 @@
 2. **内部不一致共 5 处，已全部裁定**（§1）：最实质的是 **issue 描述写的「per-toplevel」与 XML 的「per-surface」对不上**，
    裁定以 XML 的 per-surface 为准；本地 12-01 旧稿已加「已被取代」横幅（§1.3）。
 3. **GTK / Qt 下一步 = 先做本地挂点实证 + toy client，再备外发草稿**：agx 12-03 明说要等 toolkit 维护者反馈；
-   上游准入按 GOVERNANCE（`reports/wayland-public-discussion-plan-20261203.md` §1.2 留档）还要 3 个实现
+   上游准入按 GOVERNANCE（`archive/20261219-reports-old/wayland-public-discussion-plan-20261203.md` §1.2 留档）还要 3 个实现
    （`wp_`：2C+1S 或 1C+2S）。现状 = phoc 服务端原型（1S）+ 待写 GTK 客户端（1C）+ 待写 Qt 客户端（2C）⇒
    **2C+1S 凑齐 3 个实现，GTK/Qt 两个 client 就是当前瓶颈**。本轮未外发任何东西，外发草稿只是本地文件（§2、§3）。
 
@@ -32,7 +32,7 @@
 | I1 | **对象模型矛盾**：issue 描述现文（2026-12-04 重写，API `description` 直读）写 "delivered to the **toplevel** that owns the input, plus **per-toplevel** availability"；`xdg-nav-v2.xml` 是 per-surface（`get_navigation_intent(wl_surface)`，描述里 "the surface the input was delivered to, whether that surface is a toplevel, a popup or an input-method surface"，全文 only 1 处 toplevel 且无 toplevel 状态）；12-03 报告 §0③/§5 已主动退让到纯 per-surface；12-04 评论自述 "I put the object on `wl_surface`"；12-09 评论又把 per-surface vs per-toplevel 列为未决 | **per-surface 为唯一口径**（12-03 报告的论证：不引 xdg-shell 依赖、消解 RAOF「为何绑 toplevel」整问、agx 的 note 3819264 本就怀疑 per-surface 而非肯定 toplevel；代价 = 跨 surface 视图逐 surface 报同一状态，XML 已写 "compositor behaviour unspecified"）。"back 属于哪个窗口的栈"是**客户端语义**，不是协议对象。备选（维护者坚持 per-toplevel 时把 availability 移到 `xdg_toplevel`）只作退路，不作主口径 | 本次不改线上描述（不外发）；待发修正文本 = §1.6 |
 | I2 | **事件名不一致**：12-04 评论说 draft 形状是 "one event `navigate(action)` … one request `set_availability(action, availability)`"；XML 实际是 `intent(direction)` + `set_availability(direction, availability)`，枚举叫 `direction` 不叫 `action` | 以 XML 的 **`intent(direction)` / `direction`** 为准；以后回帖统一用 XML 词汇 | §1.6 待发修正句 |
 | I3 | **命名空间/文件多头**：本地同时存在 `xdg-nav-v1.xml`（11-29，xdg_surface + phase）、`wayland-protocols-nav-intent-20261201/wp-navigation-intent-v1.xml`（12-01，三阶段 + `capabilities` 事件、per-toplevel 状态）、`wayland-protocols-nav-20261203/wp-navigation-intent-v1.xml`（12-03）、`wayland-protocols-nav-20261203/experimental/xx-navigation-intent-v1.xml`（`xx_`）与规范稿 `patches/upstream/.../xdg-nav-v2.xml`（12-08，接口 `wp_navigation_intent_*_v1`）；文件名带 `xdg` 但接口是 `wp_`；12-03 报告推荐先走 `experimental/`（`xx_`，2 周评审、1 个 MR），12-04 评论问 prefix 无人答 | ① 规范稿唯一 = `xdg-nav-v2.xml`（改名留到提 MR 时做：上游惯例文件名 `navigation-intent-v1.xml` 无前缀，见 12-03 报告 §6#2）；② **12-01 稿标记作废**（已在本轮改 README 首段加横幅，见 §1.3）；③ prefix：本地口径 = 按 12-03 报告「先 `experimental/xx_` 提 Draft MR、命名空间等维护者表态」，但 XML 内容保持 `wp_` 词干（改名是机械替换）；提交形态等用户批 | README 横幅已加；提交前再做一次 word/name 统一 |
-| I4 | **「未决」标签过期**：12-09 评论仍向 agx 追问 prefix 与 per-surface vs per-toplevel；TASKS/T85（12-09 段）也写「等 agx 两问才开 Draft MR」；但 TASKS/UPSTREAM 第 92 行写「下一步=提交 interface XML RFC」；`reports/wayland-public-discussion-plan-20261203.md` §1.1 引 README「RFC ⇒ 开 Draft MR」 | 两个"未决"里 **per-surface 是我方设计决定**（已由 I1 裁定），不再当阻塞项；**prefix 是维护者偏好**，按 12-03 报告走 `xx_`/`wp_` 机械改名即可，也不阻塞 Draft MR | 待更新 `TASKS/next/T85.md` / `TASKS/UPSTREAM.md` 的旧状态行（下一轮 D10 顺带；本轮只记在此） |
+| I4 | **「未决」标签过期**：12-09 评论仍向 agx 追问 prefix 与 per-surface vs per-toplevel；TASKS/T85（12-09 段）也写「等 agx 两问才开 Draft MR」；但 TASKS/UPSTREAM 第 92 行写「下一步=提交 interface XML RFC」；`archive/20261219-reports-old/wayland-public-discussion-plan-20261203.md` §1.1 引 README「RFC ⇒ 开 Draft MR」 | 两个"未决"里 **per-surface 是我方设计决定**（已由 I1 裁定），不再当阻塞项；**prefix 是维护者偏好**，按 12-03 报告走 `xx_`/`wp_` 机械改名即可，也不阻塞 Draft MR | 待更新 `TASKS/next/T85.md` / `TASKS/UPSTREAM.md` 的旧状态行（下一轮 D10 顺带；本轮只记在此） |
 | I5 | **可用性方向/默认值在多份文本里各写一遍**：12-01 稿是 `capabilities` **event**（方向反了）；规范稿是 `set_availability` **request**，未上报默认 unavailable、合成器可自行用掉输入、合成器可对 unavailable 发 intent、客户端必须忽略 | 以规范稿 XML 为准；12-01 稿作废（横幅已写） | 无其它动作 |
 
 ### 1.3 已执行的本地改动（本轮唯一写面）

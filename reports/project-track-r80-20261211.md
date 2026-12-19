@@ -31,7 +31,7 @@
 ## 2. 下一步（≤3 条）
 
 1. **droidloom v0.1.0-64 评审**（触发已成立）：T110 #8 `held`/#9 `key_target` 判据在 64 树重跑 + #112（aarch64 base）复核 ⇒ 判「升/不升」。
-2. **wp #343**：答 agx 12-09 追问后提交 interface XML RFC MR（草案在手，`reports/t85-xdg-nav-rfc-20261201.md`）。
+2. **wp #343**：答 agx 12-09 追问后提交 interface XML RFC MR（草案在手，`archive/20261219-reports-old/t85-xdg-nav-rfc-20261201.md`）。
 3. **!2018 pipeline** 手动 job 待网页点 run（需人，归 HUMAN 类）；其余全部「等对方」，无外发欠账。
 
 > 基线复核：`scripts/check-doctor.sh` 本轮开始时 FAIL=1 WARN=17（既有红门，非本轮引入）；结束时对比见回执。写权仅 `reports/project-track-r80-20261211.md` + `out/projects-r80/**`；TASKS/INDEX 零改动。

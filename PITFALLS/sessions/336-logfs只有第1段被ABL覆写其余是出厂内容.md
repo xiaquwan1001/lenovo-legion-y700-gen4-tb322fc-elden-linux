@@ -51,5 +51,5 @@ logfs.bin  / logfs2.bin / logfs3.bin（11-20 三次 dump）
 ## 处置
 
 - 判别顺序改为：**H5（刷原厂 `vbmeta_a`，10 min，需物理键）→ 落点当场取 seg0 `logfs` + cmdline** →
-  S3（原厂 `super` 对照，14.5 GiB）降级为对照实验。全账 = `reports/android-a-slot-laneC-20261121.md`。
+  S3（原厂 `super` 对照，14.5 GiB）降级为对照实验。全账 = `archive/20261219-reports-old/android-a-slot-laneC-20261121.md`。
 - 证据件：`logs/a-slot-analysis-20261121/{super-head4M.bin,super-tail4M.bin,misc-64k.bin,device-forensics.txt,SHA256SUMS.txt}`。

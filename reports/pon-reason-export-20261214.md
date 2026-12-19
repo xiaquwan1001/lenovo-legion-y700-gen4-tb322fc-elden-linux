@@ -3,7 +3,7 @@
 > 对象：在役内核线 `v7.4-base` → HEAD `06781135f`（tag `v7.4-base` + 18 枚本地件），设备 `root@192.168.7.1`（elden / Legion Y700 Gen4 / TB322FC）。
 > 本 lane 边界：**只出件，不刷机、不 fastboot、不 reboot、不 ssh 改设备**；`~/elden-cache/wt/lts-74` 主树工作区零改动
 > （`git worktree add --detach out/kernel-r97/wt-pon 06781135f` + `out/kernel-r97/wt-base 06781135f`）。
-> 上游背景：`TASKS/next/T134.md`、`reports/reboot-investigation-20261214.md` §2/§3/§4、`reports/pmic-pon-reset-reason-20261127.md` §2/§3、
+> 上游背景：`TASKS/next/T134.md`、`reports/reboot-investigation-20261214.md` §2/§3/§4、`archive/20261219-reports-old/pmic-pon-reset-reason-20261127.md` §2/§3、
 > 现场 `out/reboot-inv-20261214/raw/abl-log-current-boot.txt`（`PM: Reset by PSHOLD` + `Reset Type: Hard Reset`）。
 
 ## §0 一页读数
@@ -226,7 +226,7 @@ pon | …（同一行，逐字相同）
 | **内核 panic**：`echo c > /proc/sysrq-trigger`（`panic=15` 后自重启） | `poff:soft` 或 `fault:<…>` | 同上；`warm_reset` 一般 0 | ⚠ 单看 PON 位**判不开** panic 与干净重启（两者都由软件收尾）⇒ 必须配 T134 第②件（ramoops `console-size` 扩容）看 `Kernel panic` |
 | **长按电源键**（人工，`TASKS/HUMAN.md` H55） | `poff:kpd-long`（可能带 `+…`） | `reason2` bit7（KPDPWR_N = Long Power Key hold） | **唯一**直接判「按键」的一支；ABL 同族记录 = `PON by PWR key DEB` |
 | **PMIC 看门狗** | `poff:pmic-wd` 或 `fault:pbs-wd` | `reason2` bit2 / FAULT_REASON1 bit12（`PBS_WATCHDOG_TO`） | 坐实/排除「PMIC 狗咬」 |
-| **AP 挂死 → 固件拉 PS_HOLD**（E1/E2/E3 的最可能形态） | `poff:ps-hold` | `reason2` bit1（PS_HOLD=1）；且**没有** SMPL/UVLO 类位 | 与「按键」互斥；但**分不开** AOP/TZ/内核谁拉低（`reports/pmic-pon-reset-reason-20261127.md` §2 的结论，与本件不冲突） |
+| **AP 挂死 → 固件拉 PS_HOLD**（E1/E2/E3 的最可能形态） | `poff:ps-hold` | `reason2` bit1（PS_HOLD=1）；且**没有** SMPL/UVLO 类位 | 与「按键」互斥；但**分不开** AOP/TZ/内核谁拉低（`archive/20261219-reports-old/pmic-pon-reset-reason-20261127.md` §2 的结论，与本件不冲突） |
 | **掉电 / 掉轨** | `fault:uvlo`（或 `poff:…+uvlo`） | FAULT_REASON1 bit6（UVLO）/bit5（OVLO）；`reason1` 可能带 `smpl` | 与 `PS_HOLD` 互斥；与 ABL 的 `VBAT: 4040mV` 交叉校验 |
 | **全 0 / `unknown` / `unreadable`** | `poff:unknown`（全 0）或 `unreadable`（`err!=0`） | 所有字段 0 | **不等于「没有复位原因」**：见 §4.3（read-to-clear 可能已被引导链消费） |
 
@@ -250,7 +250,7 @@ elden: pon regs base=0x1300 subtype=0x9 layout=gen23 s3_reset=0x0 rt_sts=0x0 err
 
 ### 4.2 寄存器偏移/位定义不是本机实测
 来源 = 下游 Qualcomm `qpnp-power-on.c` 的 `PON_OFFSET()` 宏（GEN1 `0x08/0x0a/0x0c`，GEN2/GEN3 `0xc0/0xc2/0xc5`，另加 `0xc7/0xc8/0xc9/0xca`）
-+ Qualcomm "PON reset status" 位表，二者与 `reports/pmic-pon-reset-reason-20261127.md` §2 一致。**主线树里零副本**
++ Qualcomm "PON reset status" 位表，二者与 `archive/20261219-reports-old/pmic-pon-reset-reason-20261127.md` §2 一致。**主线树里零副本**
 （`git grep -E 'PON_PON_REASON|WARM_RESET_REASON' -- drivers include arch/arm64/boot/dts` = 0 命中；`drivers/power/reset/qcom-pon.c` 只写
 `PON_SOFT_RB_SPARE`）。`reason1/2/3` 的名称映射 = `PON_REASON1 / POFF_REASON1 / PON_OFF_REASON`（下游名：开机源 / 关机原因位 / 序列选择子）；
 下游**没有** `REASON2/REASON3` 这两个寄存器名（`0xC1` 不存在常量），硬编就是凭记忆写位定义 ⇒ 不写。

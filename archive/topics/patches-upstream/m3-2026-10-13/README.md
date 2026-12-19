@@ -7,7 +7,7 @@
 上游基线：
 - **pristine 参照 = tag 提交** `24a19b953e`（`Linux 7.3-rc7`）。「以 `build/m2-worktree` 当 pristine」是错的——它是工作树，当前 = pristine + 本片补丁（tip `6d73764570`）。重建 pristine 参照：`git -C geekidos-linux worktree add --detach <dir> 24a19b953e`。
 - 本片工作树 = `build/m2-worktree`，分支 `m3/usb-psy-name`（tip `6d73764570`）；独立复核树 = `build/m3-verify-0001`。
-规则 = `reports/upstream-policy-20261013.md`；分片与验收口径 = `reports/m3-series-plan-20261013.md`。
+规则 = `archive/20261219-reports-old/upstream-policy-20261013.md`；分片与验收口径 = `archive/20261219-reports-old/m3-series-plan-20261013.md`。
 
 ## M3-1 USB 双连接器片 —— 3 枚已投（2026-10-13，cover MID `20261013102927.1141696-1..4`；后被 `../m3-v2-2026-10-17/` 取代，见文首）
 
@@ -35,7 +35,7 @@
 
 ## 独立复核（lane D / `ustc-audit`，2026-10-13）
 
-复核报告：`reports/m3-1-0001-verify-20261013.md`（编排者已对关键项二次复跑，见下）。
+复核报告：`archive/20261219-reports-old/m3-1-0001-verify-20261013.md`（编排者已对关键项二次复跑，见下）。
 
 | 项 | 结论 |
 |---|---|
@@ -50,8 +50,8 @@
 
 | 片 | 内容 |
 |---|---|
-| M3-2 | 板基础片（UFS/PMIC regulator/TLMM/gpio-keys/ramoops/framebuffer/pmic-glink + `&usb` 段）；切分台账 = `reports/m3-2-board-basics-split-20261013.md`（⛔ 空骨架，待重建），依赖面 = `reports/m3-missing-support-matrix-20261013.md` |
-| M3-3..M3-6 | 音频/显示/相机/无线；依赖面与 Q2 偏离 = `reports/m3-missing-support-matrix-20261013.md` |
+| M3-2 | 板基础片（UFS/PMIC regulator/TLMM/gpio-keys/ramoops/framebuffer/pmic-glink + `&usb` 段）；切分台账 = `archive/20261219-reports-old/m3-2-board-basics-split-20261013.md`（⛔ 空骨架，待重建），依赖面 = `archive/20261219-reports-old/m3-missing-support-matrix-20261013.md` |
+| M3-3..M3-6 | 音频/显示/相机/无线；依赖面与 Q2 偏离 = `archive/20261219-reports-old/m3-missing-support-matrix-20261013.md` |
 
 ## 发送纪律
 

@@ -1,7 +1,7 @@
 # LANE d — limbus 反作弊启动调查（researcher，设备只读）
 
 > 账 = `.pi/plans/2026-12-05-第十八轮-精简-文档核实-ATL-与-limbus/`。判据 = `PLAN.md` §2 lane d + `gate.sh --lane d`。
-> 必读：`TASKS/next/T57.md`（全文）、`reports/t57-r1-mounts-20261130.md`、`reports/limbus-syscall-20261129.md`、`reports/t57-mounts-next-experiment-20261130.md`。
+> 必读：`TASKS/next/T57.md`（全文）、`archive/20261219-reports-old/t57-r1-mounts-20261130.md`、`archive/20261219-reports-old/limbus-syscall-20261129.md`、`archive/20261219-reports-old/t57-mounts-next-experiment-20261130.md`。
 
 ## 已否证的（不要重做）
 模拟器检测、`ro.debuggable`、release-keys、`/dev/goldfish*`、`/dev/qemu_pipe`、USB 调试、调试器 hook、`/data/adb`、SELinux（宿主内核无 `CONFIG_SECURITY_SELINUX`，`is_selinux_enabled` 恒 0）、**mounts 文本（R1 阴性，`grep -c droidloom` 92→31 仍 20059）**。

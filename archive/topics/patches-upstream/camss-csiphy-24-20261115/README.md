@@ -15,7 +15,7 @@
 
 上游 `lane_regs_x1e80100[]` 注释自称 “4nm 2PH v 2.1.2”，**数据上确实等于 vendor 的 v2.1.2**；
 vendor 自 v2.2.0/v2.3.0 起改了 SM8750 这张 2ph 表的值。逐版本取证见
-`reports/camss-csiphy-v6-vs-240-20261113.md` §2.2（18 张 `csiphy_2ph_*_reg` 逐版本扫）：
+`archive/20261219-reports-old/camss-csiphy-v6-vs-240-20261113.md` §2.2（18 张 `csiphy_2ph_*_reg` 逐版本扫）：
 
 | 版本 | `0x0000` | `0x0008` | `0x0060` |
 |---|---|---|---|

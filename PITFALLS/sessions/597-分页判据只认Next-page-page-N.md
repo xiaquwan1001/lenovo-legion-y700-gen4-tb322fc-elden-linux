@@ -18,4 +18,4 @@
   解析正则要求 `id` 后紧跟日期 ⇒ 未读行**整条丢弃且无告警**；实测 `--days 9 --mailbox inbox` 修复前 **9 行**、修复后 **36 行**（与直读 himalaya 一致）。
   修法 = 解析前 `sed` 去 `*` 列 + 每页比对「广告行数 vs 解析行数」不相等就 WARN；自检里加反样本（`*` 行必须出现）。
   纪律：**任何「按列解析外部输出」的工具，都要有行数守恒断言**，否则格式一变就是静默漏数据。
-- 出处：`scripts/read-mail-outlook.sh`、`reports/outlook-mail-tooling-20261128.md` §3（§3.1 分页 / §3.2 漏信）。
+- 出处：`scripts/read-mail-outlook.sh`、`archive/20261219-reports-old/outlook-mail-tooling-20261128.md` §3（§3.1 分页 / §3.2 漏信）。

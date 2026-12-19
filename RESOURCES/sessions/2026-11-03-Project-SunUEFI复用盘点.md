@@ -22,7 +22,7 @@
 
 ### A1 ★ UEFI 自研 UFS 只读栈（G1-29 的第二条路线）
 
-**为什么重要**：我们 11-03 的裁决是「装对树内 `PatchedBinaries/UFSDxe.efi`（`00ae059f…`）再试」（`reports/uefi-next-step-decision-20261103.md`），本质是**换黑盒二进制**，成败不可解释、失败也无法定位。SunUEFI 反过来做：**根本不加载 UFSDxe**，从寄存器层自己写。
+**为什么重要**：我们 11-03 的裁决是「装对树内 `PatchedBinaries/UFSDxe.efi`（`00ae059f…`）再试」（`archive/20261219-reports-old/uefi-next-step-decision-20261103.md`），本质是**换黑盒二进制**，成败不可解释、失败也无法定位。SunUEFI 反过来做：**根本不加载 UFSDxe**，从寄存器层自己写。
 
 | 文件 | 规模 | 作用 |
 |---|---|---|

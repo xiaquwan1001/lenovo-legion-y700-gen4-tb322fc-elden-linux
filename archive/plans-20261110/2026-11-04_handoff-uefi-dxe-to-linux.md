@@ -1,7 +1,7 @@
 # HANDOFF · 2026-11-04 收尾 —— UEFI 线：从「DxeCore 从未启动」到「DXE 全走完、只等一个 loader」
 
 > 给**下一轮会话**的唯一入口文档。上一轮的规划在 `.pi/plans/2026-11-04_131500-新一轮待办规划.md`，
-> 权威状态在 `TASKS/README.md` §5 的 2026-11-04 傍晚块，证据正文在 `reports/uefi-ramoops-channel-20261104R.md`。
+> 权威状态在 `TASKS/README.md` §5 的 2026-11-04 傍晚块，证据正文在 `archive/20261219-reports-old/uefi-ramoops-channel-20261104R.md`。
 > 本文只写「现在在哪、下一步做什么、怎么复现、别踩什么」。
 
 ---

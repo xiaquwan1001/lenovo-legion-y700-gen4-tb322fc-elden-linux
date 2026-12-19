@@ -1,9 +1,9 @@
 #!/bin/bash
-# RETIRED 2026-11-27：ramoops 盖 initrd 的 QEMU 单轮回归，根因与守卫已定案 reports/uefi-grub-initrd-rootcause-20261115.md；可复核：reports/pstore-ram-initrd-guard-20261116.md
+# RETIRED 2026-11-27：ramoops 盖 initrd 的 QEMU 单轮回归，根因与守卫已定案 archive/20261219-reports-old/uefi-grub-initrd-rootcause-20261115.md；可复核：archive/20261219-reports-old/pstore-ram-initrd-guard-20261116.md
 # qemu-ramoops-initrd-ab.sh — QEMU 复现「ramoops zone 盖住 initrd ⇒ 内核自己的 console
 # 写坏 initrd」并用内核守卫（fs/pstore/ram.c: ramoops_skip_zone）拦住它的单轮回归。
 #
-# 背景（真机根因）：reports/uefi-grub-initrd-rootcause-20261115.md
+# 背景（真机根因）：archive/20261219-reports-old/uefi-grub-initrd-rootcause-20261115.md
 #   Mu UEFI 把 GRUB LoadFile2 的 initrd buffer 分配进 DTB 的 ramoops@c2000000 保留区，
 #   内核 t=0.0269 s 就把 ramoops 注册成 printk console ⇒ 每行 console 输出都写进那 8 MB
 #   ⇒ initrd 中间几 MB 被内核自己覆盖 ⇒ 解包 ~120 ms 即 broken padding。

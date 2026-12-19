@@ -38,5 +38,5 @@ audioreach-topology @ 993a17dcb672357998a463a73f120064d6c74f4f (2026-09-18, glym
 - **未取证**：linux-firmware 维护者对本件「非厂商发布、个人自建 tplg」的态度（无先例可引——现有 qcom tplg 全部由 Qualcomm/Linaro 提交）。
   这是**流程风险**而非许可风险。
 - **未取证**：`alsatplg` 版本对产物的影响面。实测 host 1.2.15.2 与设备 1.2.16-1 都能产出同 sha256，但只覆盖这一件。
-- 与 `reports/hw-capability-firmware-20261127.md` §3.7 的旧口径差异（包内旧版 16860 B / sha `3bd05394…`）**仍然成立**：
+- 与 `archive/20261219-reports-old/hw-capability-firmware-20261127.md` §3.7 的旧口径差异（包内旧版 16860 B / sha `3bd05394…`）**仍然成立**：
   投递必须用 18236 B 这一版；包内旧副本需 re-stage（属另一 lane 的打包面）。

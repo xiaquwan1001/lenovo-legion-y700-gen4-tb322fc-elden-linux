@@ -25,8 +25,8 @@ L0 = 父会话（本文件 + `gate.sh` + 裁定 + 复核）；L1 = 4 条域级 l
 |---|---|---|---|---|---|
 | **A** | researcher | D10 通信只读巡检（g 轮，窗口 = f 轮结束至今） | `reports/d10-monitor-20261204-a.md`、`TASKS/dim/D10.md` | `gate.sh --lane a` | — |
 | **B** | reviewer | 机器人评审全扫 e 轮（sashiko/lkp/syzbot） | `reports/bot-review-sweep-20261204.md` | `gate.sh --lane b` | — |
-| **C** | researcher | T82 `0003` 判 FAIL 的根因：新增 10 条 `arm-smmu … cbfrsynra=0x800 cb=14`（stream 0x800）从哪来 + 修正候选补丁 | `reports/t82-0003-smmu-stream-20261204.md`、`patches-userland/dt-fixdts-20261203/0004-*.patch`（**新建**） | `gate.sh --lane c` | — |
-| **D** | worker | T80 两条工具缺口：`device-ctl kill-by-name` + `a11y-click`（extents→tap），各带 `--selftest` | `scripts/device-ctl`、`scripts/a11y-click.py`（新建）、`reports/t80-tool-gaps-20261204.md` | `gate.sh --lane d` | — |
+| **C** | researcher | T82 `0003` 判 FAIL 的根因：新增 10 条 `arm-smmu … cbfrsynra=0x800 cb=14`（stream 0x800）从哪来 + 修正候选补丁 | `archive/20261219-reports-old/t82-0003-smmu-stream-20261204.md`、`patches-userland/dt-fixdts-20261203/0004-*.patch`（**新建**） | `gate.sh --lane c` | — |
+| **D** | worker | T80 两条工具缺口：`device-ctl kill-by-name` + `a11y-click`（extents→tap），各带 `--selftest` | `scripts/device-ctl`、`scripts/a11y-click.py`（新建）、`archive/20261219-reports-old/t80-tool-gaps-20261204.md` | `gate.sh --lane d` | — |
 
 并发 4（主机侧，无编译、无设备访问）；不需要 build-slot / mem-slot。
 
@@ -48,9 +48,9 @@ L0 只核 4 个廉价锚点：越界 diff（`git status --porcelain`）/ gate rc
 ## 5. 第二/三波（同日追加，L0 裁定）
 
 - **lane E（已收）**：T82 `0003+0004` 成对出件 ⇒ `out/boot-elden-t82-0003-0004-20261204.img`；父代理零写盘上机 = PASS
-  （`reports/t82-0003-0004-build-20261204.md` / `reports/t82-0003-0004-device-20261204.md`）。
+  （`archive/20261219-reports-old/t82-0003-0004-build-20261204.md` / `archive/20261219-reports-old/t82-0003-0004-device-20261204.md`）。
 - **lane F（本波）**：T82 `0002`（删 `q6apm-dai` iommus 覆盖 ⇒ `SMR mask 0x80 out of range for SMMU (0x2)`）定性 + 候选修法或「保持原状」裁决；
-  边界 = `reports/t82-0002-smmu-smr-20261204.md` + 可新建 `patches-userland/dt-fixdts-20261203/0005-*.patch`；**不上机**（设备面归 L0）。
-- **lane G（本波）**：§7 M 系列 + `reports/pending-approvals-20261203.md` 现状刷新（只读外发面、不改状态行）；
-  边界 = `reports/upstream-status-refresh-20261204.md`。
+  边界 = `archive/20261219-reports-old/t82-0002-smmu-smr-20261204.md` + 可新建 `patches-userland/dt-fixdts-20261203/0005-*.patch`；**不上机**（设备面归 L0）。
+- **lane G（本波）**：§7 M 系列 + `archive/20261219-reports-old/pending-approvals-20261203.md` 现状刷新（只读外发面、不改状态行）；
+  边界 = `archive/20261219-reports-old/upstream-status-refresh-20261204.md`。
 - 两 lane 均**零外发、零设备**；gate 仍用 `gate.sh`（产物另行人工核）。

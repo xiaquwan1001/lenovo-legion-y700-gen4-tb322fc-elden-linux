@@ -16,7 +16,7 @@
 ## 2. 为何 v3 / 改了什么
 
 - **代码零改动**：v3 的 `diff --git` 段与 v2 sent 件**逐字节相同**（`cmp` 证明，见
-  `reports/m6-dsi-phy-v3-20261126.md`）。commit message 正文也未动。
+  `archive/20261219-reports-old/m6-dsi-phy-v3-20261126.md`）。commit message 正文也未动。
 - **新增**：`Signed-off-by:` 之后紧跟 `Tested-by: Jianfeng Liu <liujianfeng1994@gmail.com>`
   （小米 Pad 5 Pro，2026-11-26T03:23Z lore 回信）。
 - **`---` 线下**：新增 `Changes since v2` 段（无代码改动 / 新 Tested-by / 为何重发）；
@@ -41,7 +41,7 @@ thread 断裂 / subject 空——挂到一条在某些客户端看不到 subject
 v2 原件（内容来源）：`../m6-dsi-pll-v2-20261113-sent-20261117/0001-…firs.patch`
 （与 `../dsi-phy-muxes-v2-20261116/0001-v2-sent.patch` 的 diff 段 cmp 相同，md5 `656f0f2cf25b1c7becafb9a64be48e6d`）。
 
-## 5. 门禁（2026-11-26 实测，原始输出见 `reports/m6-dsi-phy-v3-20261126.md`）
+## 5. 门禁（2026-11-26 实测，原始输出见 `archive/20261219-reports-old/m6-dsi-phy-v3-20261126.md`）
 
 | 门 | 命令 | 结果 |
 |---|---|---|

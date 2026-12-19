@@ -5,7 +5,7 @@
   原文与判定 = `../../reports/comm-triage-20261124-e.md` §②1、`../../reports/comm-triage-20261125.md` §2.2。
 - 范围：**3 个 patch 与 v14 逐字节相同**（`diff --git` 段 `cmp` 相同 + `git patch-id` 相同；见 `CHECKLIST.md`）。
   **只重写 cover**：新线程、正文首段说明「同内容，只因维护者要求补真机测试与 linux-usb 列表而重发」并引 Greg 原话，
-  新增 `Testing on hardware` 段（数据**只**取 `../../reports/g7-routeA-dtfix-20261123.md` §8）。
+  新增 `Testing on hardware` 段（数据**只**取 `../../../20261219-reports-old/g7-routeA-dtfix-20261123.md` §8）。
 - 收件人：`To: Thinh Nguyen`；`Cc:` **`gregkh` + `linux-usb@vger.kernel.org`**（v12/v13/v14 三代都缺 linux-usb）
   + `robh`/`krzk+dt`/`conor+dt`/`devicetree`/`linux-arm-msm`/`lkml`。
 - 文件：`v15-0000-cover-letter.patch`（新写）、`v15-0001..0003-*.patch`（v14 同内容，仅 `Date:` 与 `Subject:` 的版本号 v14→v15）、

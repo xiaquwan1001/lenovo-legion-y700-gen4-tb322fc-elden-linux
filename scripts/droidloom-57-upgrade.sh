@@ -14,7 +14,7 @@
 #   READY_TIMEOUT_S  cell ready 轮询总窗口，默认 180（58 首起实测 >25 s，55 的固定 25 s 偏短）
 #   READY_POLL_S     轮询间隔，默认 5
 #   CTL_TIMEOUT_S    单次 droidloomctl status 的 timeout 上限，默认 20
-#                    （cell 未 ready 时 status 自身会阻塞 250 s：reports/droidloom-58-device-20261204.md §2.4）
+#                    （cell 未 ready 时 status 自身会阻塞 250 s：archive/20261219-reports-old/droidloom-58-device-20261204.md §2.4）
 #
 # 仅 selftest 用的 env（真实设备路径不读它们，默认行为与 55 脚本等价）：
 #   DROIDLOOMCTL_BIN      替换 droidloomctl 二进制（夹具假 ctl）
@@ -23,19 +23,19 @@
 #   SHOWTOPO_CMD          替换判据 7 的显示拓扑命令（夹具 JSON）
 #   DROIDLOOM_WAYLAND_INFO 替换 wayland-info 二进制名（默认 wayland-info）
 #
-# 2026-12-04 建（自 55 脚本派生，reports/droidloom-rebase-58-20261204.md lane H §5）：
+# 2026-12-04 建（自 55 脚本派生，archive/20261219-reports-old/droidloom-rebase-58-20261204.md lane H §5）：
 #   与 55 的差别：① 58 官方 runtime 的 /usr/bin 全量先装（上游 58 的 droidloom-applications /
 #   droidloom-doctor 也在包内），再用我们带 3 条 local 提交的 3 件覆盖（droidloomd /
 #   droidloom-wayland / droidloom-supervisor）；② helper 用 **58 官方件**（runuser-sbin-path
 #   已由上游 e22c6ff 收取，不再需要我方 004 编译件），判据 8 改为「官方 helper 在双路径且
 #   strings 含 /usr/sbin/runuser」；③ image 包只带 vendor.raw.img，system/product/system_ext
 #   仍来自 base-49，不许删。
-# 2026-12-04 就绪判据假阴性修（reports/droidloom-59-device-20261204.md §2/§4，本工单）：
+# 2026-12-04 就绪判据假阴性修（archive/20261219-reports-old/droidloom-59-device-20261204.md §2/§4，本工单）：
 #   ① wait_cell_ready 每次 poll 原文落日志（rc/耗时/输出头 3 行 -> $READY_LOG_DIR/ready-probe-<UTC>.log，--check 也写）；
 #   ② 独立就绪信号做主判据：journal 'Android is ready' ≥1 为主，adb wait-for-device 为备用（整体 timeout 30），
 #      ctl_ready 降为辅助读数（主绿 ctl 未绿 = WARN 不判红）；
 #   ③ judge1 = 主信号 or ctl_ready 任一真 ⇒ PASS，日志写明是哪一个绿。
-# 2026-12-04 判据工具缺陷修（reports/droidloom-58-device-20261204.md §2.4/§3）：
+# 2026-12-04 判据工具缺陷修（archive/20261219-reports-old/droidloom-58-device-20261204.md §2.4/§3）：
 #   ① droidloomctl status 未 ready 时每次阻塞 250 s ⇒ 全部调用套 timeout $CTL_TIMEOUT_S，
 #   等待与判据 1 共用 ctl_ready()；等待语义 = 连续 6 次非 ready 判失败。
 #   ② 判据 7 弃「grim > 60KB」（grim 在本机恒报 no supported format found，对任何版本都 FAIL，
@@ -43,7 +43,7 @@
 #   wayland-info 的 wl_output；都取不到记 SKIP（不是 FAIL）。
 #   ③ 固定 25 s 等待改参数化轮询（READY_TIMEOUT_S / READY_POLL_S）。
 #
-# 依据：reports/droidloom-54-device-window-20261129.md（ABI 8 vs 9 真因与回滚实测）
+# 依据：archive/20261219-reports-old/droidloom-54-device-window-20261129.md（ABI 8 vs 9 真因与回滚实测）
 #       PITFALLS/sessions/612-droidloom-host-bins-need-matching-runtime.md
 # 纪律：POSIX sh；不停系统级无关服务；备份先于任何写入。
 #
@@ -119,7 +119,7 @@ ready_log() {
 
 # 主就绪信号：cell 用户单元 journal 里出现 'Android is ready' ≥1 次
 # （droidloom-wayland 四通道握手的上游口径；L0 实测 apply 后 ~10 s 即出现，
-# 而 ctl status 同期被 'Waiting for Droidloom to respond' 阻塞 ⇒ 假阴性，reports/droidloom-59-device-20261204.md §2）。
+# 而 ctl status 同期被 'Waiting for Droidloom to respond' 阻塞 ⇒ 假阴性，archive/20261219-reports-old/droidloom-59-device-20261204.md §2）。
 # timeout 必须套在外部命令 journalctl 一侧（as_user 是 shell 函数，别重犯 timeout <函数> 的 bug）。
 primary_ready() {
   [ "$(as_user timeout -k 5 "$CTL_TIMEOUT_S" "$JOURNALCTL_BIN" --user -u "$USER_SVC" -n 200 -o cat 2>/dev/null | grep -c 'Android is ready')" -ge 1 ]
@@ -135,7 +135,7 @@ latest_backup() {
 }
 
 # droidloomctl status 的唯一入口：统一套 timeout $CTL_TIMEOUT_S（防未 ready 时 250 s 阻塞
-# 吃掉整个轮询，reports/droidloom-58-device-20261204.md §2.4/§3.2）。
+# 吃掉整个轮询，archive/20261219-reports-old/droidloom-58-device-20261204.md §2.4/§3.2）。
 # DROIDLOOMCTL_BIN 仅 selftest 用（替换成夹具假 ctl）。
 # 注意：timeout 只能 exec 外部命令，as_user 是 shell 函数 ⇒ timeout 必须放在
 # as_user 的参数侧（外部命令 droidloomctl 那一侧），否则恒红（L0 设备实测 2026-12-04）。
@@ -153,7 +153,7 @@ ctl_ready() { ctl_status | grep -qi ready; }
 # 轮询等 ready（2026-12-04 改）：主信号 = journal 'Android is ready'；ctl_ready 降为辅助读数；
 # 窗口耗尽后还试 adb 备用信号（timeout 30）；三者全拿不到才 FAIL。
 # 每次 poll 原文（rc/耗时/输出头 3 行 + 主信号读数）都写进 ready_log 取证
-# （L0 上一轮就因 poll 原文没留档而无法定位假阴性，reports/droidloom-59-device-20261204.md §3/§4）。
+# （L0 上一轮就因 poll 原文没留档而无法定位假阴性，archive/20261219-reports-old/droidloom-59-device-20261204.md §3/§4）。
 wait_cell_ready() {
   consec=0
   interval=$READY_POLL_S
@@ -333,7 +333,7 @@ judge1() {
 
 # 判据 7：显示拓扑（与 droidloom 无关）。
 # 旧写法「grim 截图 > 60KB」在本机恒报 no supported format found（同一会话 phoc/wayland 正常、
-# droidloom 在跑），对任何版本都 FAIL、无区分力 ⇒ 弃用（reports/droidloom-58-device-20261204.md §2.4）。
+# droidloom 在跑），对任何版本都 FAIL、无区分力 ⇒ 弃用（archive/20261219-reports-old/droidloom-58-device-20261204.md §2.4）。
 # 新写法：优先 wlr-randr --json（解析到至少一个 output 的 mode 宽高均非零）；
 # 取不到退化 wayland-info 的 wl_output（width 非零）；两条都不可用 → 返回 2 = SKIP（不是 FAIL）。
 # SHOWTOPO_CMD / DROIDLOOM_WAYLAND_INFO 仅 selftest 用。

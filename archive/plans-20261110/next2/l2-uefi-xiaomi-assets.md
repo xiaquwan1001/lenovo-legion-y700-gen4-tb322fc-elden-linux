@@ -11,7 +11,7 @@
 | upstream-mu-silicium 参考 | `reference/upstream-mu-silicium` | `5f6bdcf45b72` 2026-11-04 | **20K（仅 stub：README + dodge UFSDxe.inf + binaries 说明）** | — | ⚠️ 只是占位，不是完整树 |
 | UniXNU-dada（小米15/SM8750） | **未 clone**（仅 4 个补丁 vendored 于 `patches/uefi/20261103-v4header/`） | 上游 pushed 2026-10-27 | GitHub API `size=607` KB | NOASSERTION | ❌ 缺；获取：`git clone --depth 1 https://github.com/7Night-kqx/UniXNU-dada`，预估 <5 MB |
 | UniXNU-Pagani_SM8750（一加13T） | 未 clone | pushed 2026-11-02 | API `size=10785` KB ≈10.8 MB | NOASSERTION | ❌ 缺；浅克隆预估 <50 MB，含 oneplus13tPkg 完整 Mu-Silicium 派生结构 |
-| UniXNU-erhai（一加 Pad 2 Pro/SM8750P，同芯片家族） | 未 clone | 2026-10-22 | 未见 API 数据 | — | ❌ 缺；次要，`reports/uefi-external-scan-20261103.md:30-32` |
+| UniXNU-erhai（一加 Pad 2 Pro/SM8750P，同芯片家族） | 未 clone | 2026-10-22 | 未见 API 数据 | — | ❌ 缺；次要，`archive/20261219-reports-old/uefi-external-scan-20261103.md:30-32` |
 
 补充：SunUEFI 本地副本里还包含 `upstream/Mu-Silicium` 工作区引用（`tools/build_product.sh:9-11` 依赖 `.firmware-workspace.json`/`upstream/` 子模块，见 `docs/devel/uefi-core.md` §固件构建与组装），即它本身就是 Mu-Silicium 衍生（`piano.dsc:35` `!include PakalaPkg/PakalaPkg.dsc.inc`），与我们 7-mu-lenovo 同族。证据：`git -C external/ext-repos/sunuefi log -1`、`gh api repos/7Night-kqx/UniXNU-dada`。
 
@@ -68,7 +68,7 @@ SunUEFI 的 UFS 栈**不是** EDK2 MdeModulePkg UfsPassThru，也不是厂商 UF
 - **v≥3 分支**：v3/v4 头**没有 kernel/ramdisk load addresses、没有 tags**，页大小恒 4096；区分 v3/v4 用 **offset 20 的 header_size**（v3=1580, v4=1584，补丁 hunk 原文 `header_size != (1584 if version == 4 else 1580)`）。v4 头比 v3 多 4 字节（reserved/签名相关），且 v4 在 ramdisk 后追加 **4 KiB 空 boot signature block**（补丁：`signature = start + align(ramdisk_size, page)`，要求全零 4096）。
 - **kernel/ramdisk 尺寸**：v≥3 从 offset 8 起直接读两个 `uint32`（`struct.unpack_from('<II', data, 8)`），跳过 v0-v2 的 kernel_address 字段。
 - **页对齐修正**：旧代码 `start = page * (1 + -(-kernel_size // page))` 对 v0-v2 正确但写法繁琐；新代码 `start = page + align(kernel_size, page)` 等价化简——**这一条就是 kernel 数据区页对齐起点**，ramdisk 从其后对齐页开始。
-- 解决的问题：小米 15 ABL 接受 **Android boot image v4** 头（SM8750 出厂即 v4 世代），用 v3/v4 头可携带更大的 kernel 分区（无 second/tags 布局约束），供 BootShim(112B)+gzip FV+DTB 的 2,195,456 B 组合 payload 过 ABL 校验（`reports/uefi-external-scan-20261103.md:41-43`，README 称 host 侧已验证、`fastboot boot` 未真机跑）。
+- 解决的问题：小米 15 ABL 接受 **Android boot image v4** 头（SM8750 出厂即 v4 世代），用 v3/v4 头可携带更大的 kernel 分区（无 second/tags 布局约束），供 BootShim(112B)+gzip FV+DTB 的 2,195,456 B 组合 payload 过 ABL 校验（`archive/20261219-reports-old/uefi-external-scan-20261103.md:41-43`，README 称 host 侧已验证、`fastboot boot` 未真机跑）。
 
 ### C.2 `mu-silicium-bootshim-header-size.patch`（BootShim.S）
 
@@ -87,7 +87,7 @@ SunUEFI 的 UFS 栈**不是** EDK2 MdeModulePkg UfsPassThru，也不是厂商 UF
 
 ## D. 我们当前卡点在他们实现里如何被绕开
 
-当前死点（`reports/uefi-payload-execution-20261104.md`）：PrePi 全走完、DxeCore 已交接，死点在 **M2→M3 之间，嫌疑 = shim 拷贝后的 `dc civac` 4 MiB cache 维护循环**（§0 结论 6，§3 变体 7 `nocivac` 待发）。
+当前死点（`archive/20261219-reports-old/uefi-payload-execution-20261104.md`）：PrePi 全走完、DxeCore 已交接，死点在 **M2→M3 之间，嫌疑 = shim 拷贝后的 `dc civac` 4 MiB cache 维护循环**（§0 结论 6，§3 变体 7 `nocivac` 待发）。
 
 **SunUEFI BootShim 的硬证据**（`external/ext-repos/sunuefi/uefi/handoff/bootshim/BootShim.S`）：
 - 拷贝循环 `.Lcopy`（:81-86）：`ldp/stp` 16B 步进、`subs x6, x6, #16`，**长度直接用 `ldr x6, =FD_SIZE` 构建期字面量**（:80）——和我们 fixcopylen 的「构建期常量长度」修法一致（同源独立发现）。

@@ -24,4 +24,4 @@ libssc-bin_0.4.4-2.1_arm64.deb: 成功
 install: '/etc/udev/rules.d/81-libssc-elden.rules' 与 '/etc/udev/rules.d/81-libssc-elden.rules' 为同一文件
 UDEV-OK
 [ssc-deploy] ④ 等 ≤10 s 读 net.hadess.SensorProxy
-[ssc-deploy] FATAL: 10 s 内 HasAccelerometer 未变 true —— 跑 bash scripts/deploy-ssc-sensors.sh --check 看矩阵分诊（大概率 udev 属性或 SSC QMI 面问题，见 reports/sensor-libssc-prep-20261126.md §4.4）
+[ssc-deploy] FATAL: 10 s 内 HasAccelerometer 未变 true —— 跑 bash scripts/deploy-ssc-sensors.sh --check 看矩阵分诊（大概率 udev 属性或 SSC QMI 面问题，见 archive/20261219-reports-old/sensor-libssc-prep-20261126.md §4.4）

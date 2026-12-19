@@ -4,7 +4,7 @@
 # 注意：**设备在版 = Debian 13 trixie**（phosh 0.46 / phoc 0.46 / glib 2.84.4）。
 # 要与设备同 ABI 编件（如 libgmobile）请显式覆盖：
 #   SUITE=trixie MIRROR=http://deb.debian.org/debian PKGS_ENV="<包表>" SYSROOT=… bash rootfs/build-sysroot.sh
-# 范例（T34）= reports/gmobile-t34-build-deploy-20261128.md §1 + rootfs/cross-aarch64-gmobile.ini 头注。
+# 范例（T34）= archive/20261219-reports-old/gmobile-t34-build-deploy-20261128.md §1 + rootfs/cross-aarch64-gmobile.ini 头注。
 set -euo pipefail
 
 # 默认路径按仓根推导（2026-11-28 修正：旧值 /home/xuqianhui1001/… 在本机不存在）

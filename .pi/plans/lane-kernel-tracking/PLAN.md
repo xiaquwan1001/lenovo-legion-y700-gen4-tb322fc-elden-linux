@@ -5,8 +5,8 @@
 
 ## 1. 现状一句话
 
-B1 已上机（GPU chip id 定案 `0x44050001`，DT + catalog 成对，`reports/vk199-5001-persist-20261129.md`）；
-B3 真值已取（fuse `0xe8` = 232 ⇒ **speedbin 档 2**，`supported_hw = BIT(2)`，`reports/device-probe-20261201.md` §2.3）；
+B1 已上机（GPU chip id 定案 `0x44050001`，DT + catalog 成对，`archive/20261219-reports-old/vk199-5001-persist-20261129.md`）；
+B3 真值已取（fuse `0xe8` = 232 ⇒ **speedbin 档 2**，`supported_hw = BIT(2)`，`archive/20261219-reports-old/device-probe-20261201.md` §2.3）；
 余 = **未来 7.4 进 stable 的 A/B 类删除** + `M3-DTS` v11 重放时的上机判定 + 4 枚件的 checkpatch 重出件。
 
 ## 2. 开放项清单
@@ -30,12 +30,12 @@ B3 真值已取（fuse `0xe8` = 232 ⇒ **speedbin 档 2**，`supported_hw = BIT
 - ①③ ④ 的判据（源文件原话）：每条给出「改/删/等」的绝对值（改了哪些文件、删了多少行、门禁与上机结果）；
   且必须有 **rebase 后 apply/编译 rc=0** + 与上游 diff 证据 + checkpatch `--strict` 0E/0W/0C。
 - 版本面判据：kernel.org `releases.json` 现查（mainline vs stable 两个值），不凭交接文字。
-- 全账以 `reports/t69-gpu-rc4-replay-20261203.md` 为准（其 §6「未编译」指补丁文件本身，不是这些代码没上机）。
+- 全账以 `archive/20261219-reports-old/t69-gpu-rc4-replay-20261203.md` 为准（其 §6「未编译」指补丁文件本身，不是这些代码没上机）。
 
 ## 4. 指针
 
 - 源：`TASKS/next/T69.md`（L5 +「★2026-11-29 晚」/「★2026-11-30」/「★2026-12-01」/「★2026-12-03 交接偏差更正」各节 + §口径表）。
-- 报告：`reports/kernel-upstream-delta-20261129.md`、`reports/a830-upstream-diff-20261129.md`、`reports/gpu-truth-20261129.md`、
-  `reports/gpu-chipid-recheck-20261129.md`、`reports/device-probe-20261201.md`、`reports/t69-gpu-rc4-replay-20261203.md`。
+- 报告：`archive/20261219-reports-old/kernel-upstream-delta-20261129.md`、`archive/20261219-reports-old/a830-upstream-diff-20261129.md`、`archive/20261219-reports-old/gpu-truth-20261129.md`、
+  `archive/20261219-reports-old/gpu-chipid-recheck-20261129.md`、`archive/20261219-reports-old/device-probe-20261201.md`、`archive/20261219-reports-old/t69-gpu-rc4-replay-20261203.md`。
 - 件：`patches/replay-20261229/`、`patches-userland/gpu-rc4-20261203/`、`patches/current-tree`；`PITFALLS #778`、`#779`。
 - 迁移盘点：`reports/paradigm-migration-inventory-20261208.md` §2（T69 行）。

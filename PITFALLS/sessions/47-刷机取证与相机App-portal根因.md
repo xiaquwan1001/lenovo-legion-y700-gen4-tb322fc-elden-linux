@@ -1,7 +1,7 @@
 # 四十七、刷机取证与「相机 App 无画面」的 portal 根因（#331–#336）
 
-> 报告：`reports/suspend-enable-vk128-vk129-fail-20261018.md`（内核侧）、
-> `reports/camera-app-portal-rootcause-20261018.md`（相机侧）。
+> 报告：`archive/20261219-reports-old/suspend-enable-vk128-vk129-fail-20261018.md`（内核侧）、
+> `archive/20261219-reports-old/camera-app-portal-rootcause-20261018.md`（相机侧）。
 
 ## 结果速览
 

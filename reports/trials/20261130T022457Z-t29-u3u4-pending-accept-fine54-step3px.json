@@ -13,6 +13,6 @@
   "deploy": "none",
   "probe": "raw",
   "verdict": "KNEE_PINNED: folded OSK handle, 54 device px (3 device px = 1.00 logical px per step x18): off -15.99 -> pending_accept -15 -> state 1 (no accept); off -16.99 -> pending_accept -16 -> accept; off -17.98 -> state 2 => threshold = 16 logical px = 48.0 device px (matches DRAG_ACCEPT_THRESHOLD_DISTANCE 16 at WLR_RANDR_SCALE=3)",
-  "log_dir": "reports/t29-u3u4-pending-accept-20261130.md",
+  "log_dir": "archive/20261219-reports-old/t29-u3u4-pending-accept-20261130.md",
   "note": ""
 }

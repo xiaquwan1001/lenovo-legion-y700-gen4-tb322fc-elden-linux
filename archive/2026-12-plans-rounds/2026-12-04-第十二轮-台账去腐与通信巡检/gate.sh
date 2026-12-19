@@ -22,8 +22,8 @@ case "${1:---all}" in
   *) echo "usage: bash $0 [--lane <lane>]"; exit 2 ;;
 esac
 
-REP_A=reports/pending-ledger-decay-20261204.md
-REP_B=reports/t82-ledger-close-20261204.md
+REP_A=archive/20261219-reports-old/pending-ledger-decay-20261204.md
+REP_B=archive/20261219-reports-old/t82-ledger-close-20261204.md
 REP_C1=reports/d10-monitor-20261204-g.md
 REP_C2=reports/bot-review-sweep-20261204-g.md
 

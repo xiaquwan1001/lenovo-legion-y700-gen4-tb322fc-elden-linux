@@ -16,8 +16,8 @@
 ```
 原始读数：ok: 25 行 / MISS: 7 行 / == 汇总: rc=1 ==   GATE_ALL_RC=1
 MISS 全部集中在 lane d：
-  MISS: reports/t105-atl-p0-20261204.md 缺失或空
-  MISS: reports/t105-atl-p0-20261204.md 缺 题② 32 位取证 / wolfSSL 步 / bionic_translation 步
+  MISS: archive/20261219-reports-old/t105-atl-p0-20261204.md 缺失或空
+  MISS: archive/20261219-reports-old/t105-atl-p0-20261204.md 缺 题② 32 位取证 / wolfSSL 步 / bionic_translation 步
         / art_standalone 步 / ATL 步 / dalvikvm 判据
 ```
 
@@ -28,7 +28,7 @@ MISS 全部集中在 lane d：
 | a | `gate.sh --lane a` | **0** | 通过（9 项全 ok，含 `bot-review-check --self-test rc=0`） |
 | b | `gate.sh --lane b` | **0** | 通过（含 `在飞补丁冻结` = `git diff --quiet -- patches/upstream/` 成立） |
 | c | `gate.sh --lane c` | **0** | 通过（7 项 ok，含 `grim` / `timeout` / `零上机` 三个 grep 命中） |
-| d | `gate.sh --lane d` | **1** | **未交付**，非失败：`reports/t105-atl-p0-20261204.md` 不存在（`ls` 证实）；`scripts/atl-p0-build.sh` **存在且 `bash -n` rc=0**（5 865 B，11:10 仍在被改） ⇒ lane D 仍在飞 |
+| d | `gate.sh --lane d` | **1** | **未交付**，非失败：`archive/20261219-reports-old/t105-atl-p0-20261204.md` 不存在（`ls` 证实）；`scripts/atl-p0-build.sh` **存在且 `bash -n` rc=0**（5 865 B，11:10 仍在被改） ⇒ lane D 仍在飞 |
 
 **gate rc = 1，且唯一红源 = lane d 未交付** ⇒ 按任务口径记「未交付」，A/B/C 三条 lane 的门为真绿。
 
@@ -88,8 +88,8 @@ MISS 全部集中在 lane d：
 
 **① 真产物改名法（lane B）**
 ```
-mv reports/t101-debug-img-20261204.md /tmp/verify-rollback/
-bash gate.sh --lane b  →  MISS: reports/t101-debug-img-20261204.md 缺失或空
+mv archive/20261219-reports-old/t101-debug-img-20261204.md /tmp/verify-rollback/
+bash gate.sh --lane b  →  MISS: archive/20261219-reports-old/t101-debug-img-20261204.md 缺失或空
                            MISS: … 缺 initcall_debug cmdline          NEG_RC=1
 mv 回 reports/  →  gate.sh --lane b → ok: (3241 B) / ok: 含 initcall_debug   POS_RC=0
 校验：回滚后 wc -c = 3241（与改名前同）、sha256 30b2d2f6… 未变
@@ -97,7 +97,7 @@ mv 回 reports/  →  gate.sh --lane b → ok: (3241 B) / ok: 含 initcall_debug
 
 **② 真产物改名法（lane C）**
 ```
-mv reports/droidloom-58-prep-20261204.md /tmp/verify-rollback/
+mv archive/20261219-reports-old/droidloom-58-prep-20261204.md /tmp/verify-rollback/
 gate.sh --lane c → 4 条 MISS（缺失或空 / timeout / grim / 零上机）  NEG_RC=1
 mv 回 → gate.sh --lane c  POS_RC=0 ；git status 仍 ?? 一行（原状态）；字节数 26186 未变
 ```
@@ -121,10 +121,10 @@ reports/d10-monitor-20261204-c.md 强制返回 1（VERIFY_NEG=1）
 | # | 级别 | 位置 | 报告写 | 实测 | 影响 |
 |---|---|---|---|---|---|
 | D1 | **P1** | `reports/d10-monitor-20261204-c.md` L9 / L34 / L119 + `TASKS/dim/D10.md` c 轮行 | 「lore `t.mbox.gz` **仍 404**（索引滞后）」 | `curl` `lore.kernel.org/{all,dri-devel}/<MID>/t.mbox.gz` = **HTTP 200 / 5 870 B**（noproxy 与代理各 3 次，全 200；`gunzip` 正常） | 同一事实在**同轮两份 lane A 报告里互相矛盾**：`bot-review-sweep-…-c.md` L50 写「**200，非 404**，线程含 sashiko 回信全文」——sweep 与实测一致，D10 报告错；且该错已被**抄进 `TASKS/dim/D10.md` 表行**。派生风险：D10 §⑨「下轮须复测 lore 是否补档」= 假待办；「他人经 lore 的维护者还没看到 v2」这条判断被高估 |
-| D2 | P2 | `reports/mobian-ci-check-20261204.md` L28 | job `10766710` 历时 **5369 s** | 该 job `duration=5364.259`（`5369` 是 **bridge job 10766338** 的 duration；`TASKS/next/T106.md` L32 已写 5364） | 数字串位（5 s），不影响定因 |
-| D3 | P2 | `reports/droidloom-58-prep-20261204.md` §5 L95 / §12 L226 / §13.1 L266-267 vs §14.5 L335 | C1 `6/6`、C2 `7/7` | 现脚本实测 `7/7` / `8/8`（+ `timeout_external`） | 报告**前段未随 §14 更新**（同一文件两处自相矛盾）。LANE-C 回执同样是 `6/6`/`7/7` ⇒ 上报给 L0 的数是改前版本 |
+| D2 | P2 | `archive/20261219-reports-old/mobian-ci-check-20261204.md` L28 | job `10766710` 历时 **5369 s** | 该 job `duration=5364.259`（`5369` 是 **bridge job 10766338** 的 duration；`TASKS/next/T106.md` L32 已写 5364） | 数字串位（5 s），不影响定因 |
+| D3 | P2 | `archive/20261219-reports-old/droidloom-58-prep-20261204.md` §5 L95 / §12 L226 / §13.1 L266-267 vs §14.5 L335 | C1 `6/6`、C2 `7/7` | 现脚本实测 `7/7` / `8/8`（+ `timeout_external`） | 报告**前段未随 §14 更新**（同一文件两处自相矛盾）。LANE-C 回执同样是 `6/6`/`7/7` ⇒ 上报给 L0 的数是改前版本 |
 | D4 | P2 | `reports/bot-review-sweep-20261204-c.md` L12 / L133 | 全扫 `60 个目标` | 现全扫 **`61 个目标`**（未核 35 / 结论 60 / 未处理 H0·M1·L0 **全等**；`m-gic-its-claim` 仍 `empty body http=404`） | 差 1 = 扫描后又新增的 `drm-panel-failed-state-v6-20261204/`（11:08）；对「无未处理 High」结论无影响 |
-| D5 | P2 | `reports/upstream-preflight-tree-ref-20261204.md` §1/§4 + 任务书 | `send-preflight.sh` 用 `sh -n` 校验 | `sh -n` **rc=2**（`72: Syntax error: "(" unexpected`）；`bash -n` rc=0。脚本本体是 bash（`#( … )` 数组/进程替换），gate.sh 对 B 也只跑 `bash -n` ⇒ **C 脚本走 `sh -n`、B 脚本走 `bash -n` 的口径不一致** | 非缺陷但会误导后续 lane 用 `sh -n` 判 B 脚本 ⇒ 恒红；建议报告注明「本脚本是 bash，`sh -n` 不适用」 |
+| D5 | P2 | `archive/20261219-reports-old/upstream-preflight-tree-ref-20261204.md` §1/§4 + 任务书 | `send-preflight.sh` 用 `sh -n` 校验 | `sh -n` **rc=2**（`72: Syntax error: "(" unexpected`）；`bash -n` rc=0。脚本本体是 bash（`#( … )` 数组/进程替换），gate.sh 对 B 也只跑 `bash -n` ⇒ **C 脚本走 `sh -n`、B 脚本走 `bash -n` 的口径不一致** | 非缺陷但会误导后续 lane 用 `sh -n` 判 B 脚本 ⇒ 恒红；建议报告注明「本脚本是 bash，`sh -n` 不适用」 |
 | D6 | P2 | `scripts/droidloom-58-*.sh:101/403/405/442`（注释） | 任务书判据：`grep -n 'timeout .*as_user'` **必须 0 行** | 该 grep **返回 4 行**（全为解释性注释）；排除注释后可执行体匹配 = **0 行** | 修法本身正确（`as_user timeout -k 5 …` 在位、`timeout_external` 反例存在且有阴性对照记录）；但**字面判据不满足** ⇒ 建议把注释里的旧写法改成不与 grep 形态相撞的措辞，否则后续自动门会误红 |
 
 **无偏差项（抽查一致，抽样列）**：patchwork `state/msgid/date/series` 四项逐字；`bot-review-check --self-test` = 39/39 rc=0；`send-preflight --self-test` = 5/5 rc=0；镜像 sha `025a317f…` 与源 `cf61d555…`；blob 基线 4/4 `same` rc=0；blob 分类 **5+10+33+16+2 = 66** 自洽（且 66 系列 / 204 行与 `/tmp/b2-drift.tsv` 对得上）；`gh api` base 代次 = 4 条全 `0.1.0-49`；55 脚本 sha256 与 HEAD 相同；salsa pipeline `1229028` / 子 `1229030` / job `10766710`。⇒ **报告与实测的主干数字基本对得上，D1 是唯一会被下轮抄成事实的那条。**
@@ -136,25 +136,25 @@ reports/d10-monitor-20261204-c.md 强制返回 1（VERIFY_NEG=1）
 **A. lane A（通信与上游评审）**
 - `M scripts/bot-review-check.py`（+133/−8）— A3 ✓（与 tooling 报告 L1 复核逐字一致）
 - `M TASKS/dim/D10.md`（表尾 +1 行）— 回执自述属 lane A；**注意：`TASKS/dim/D10.md` 不在 PLAN §1 的禁改清单里**（禁改的是 `UPSTREAM/G1/G2`）⇒ 形式不违规，但「L1 回执称越界为空」与此行不完全一致；且该新行含 **D1 的错误读数** ⇒ 建议 L0 同轮修
-- `?? reports/d10-monitor-20261204-c.md`、`?? reports/bot-review-sweep-20261204-c.md`、`?? reports/bot-review-tooling-20261204.md` — ✓
+- `?? reports/d10-monitor-20261204-c.md`、`?? reports/bot-review-sweep-20261204-c.md`、`?? archive/20261219-reports-old/bot-review-tooling-20261204.md` — ✓
 
 **B. lane B（上游化门与基线债）**
 - `M scripts/send-preflight.sh`（+105/−…）— B1 ✓
-- `?? reports/upstream-preflight-tree-ref-20261204.md`、`?? reports/upstream-blob-baseline-plan-20261204.md`、`?? reports/t101-debug-img-20261204.md`、`?? reports/panel-v6-sashiko-medium-race-20261204.md`（11:09，B 侧追加） — ✓
+- `?? archive/20261219-reports-old/upstream-preflight-tree-ref-20261204.md`、`?? archive/20261219-reports-old/upstream-blob-baseline-plan-20261204.md`、`?? archive/20261219-reports-old/t101-debug-img-20261204.md`、`?? archive/20261219-reports-old/panel-v6-sashiko-medium-race-20261204.md`（11:09，B 侧追加） — ✓
 - `?? reports/artifacts/send-preflight/*.txt`（15 个 receipt）— ✓ 脚本产物。**但其中 `drm-panel-failed-state-v6-…-T030855Z.txt` 的 `baseline_tag: v7.3.6` 与 `tree: …/drm-misc-next` 并存**（同 receipt 缺 `baseline_source:` 行）⇒ 该次跑是显式 `--tree`（走 mainline 默认 BASE_TAG 分支，`scripts/send-preflight.sh:219-240` 只在 BASELINE 推导路径覆盖 `BASE_TAG`）。**不是脚本缺陷**（§2.2 阴性对照证明 BASELINE 路径正确出 `drm-misc-next+<sha>`），但 **`reports/upstream-preflight-tree-ref-…md` §3 只举了 BASELINE 推导那种 receipt，读者会以为 `baseline_tag: v7.3.6` 是残留假红**；`panel-v6-…md` §5 引用的正是这条 receipt ⇒ 建议加一行说明「显式 `--tree` 时 `baseline_tag` 仍是 BASE_TAGS 首命中」
 - **`?? patches/upstream/drm-panel-failed-state-v6-20261204/`（新增目录，11:08，含 `[PATCH v3]` + `BASELINE.tsv` + README 11:09）— 形式合规**：PLAN §1 只禁「改在飞系列既有 `.patch` 内容」，明写「只许新建目录」；`git diff --quiet -- patches/upstream/` = **通过**（既有件一字未改，v5↔v6 `BASELINE.tsv` `cmp` = IDENTICAL）
 - `M versions/send-approvals.tsv`（**验收过程中 11:09:48 出现的新行**）：`drm-panel-failed-state-v6-20261204  pending  059fc87d…  -  -  20261204T030948Z …` ⇒ **`pending` 不是外发**（外发需 `approved` + 指纹一致），`send-calibration.tsv` 未动 ⇒ **判定 = 待发摘要已生成，未外发**；与 `panel-v6-…md` §6「连 `--request` 也没跑」**矛盾**（实际 `--request` 跑了并落了一行）⇒ P2 文书不一致，请 L0 核对该行由谁写、是否需要注明 `--request` 产生
 
 **C. lane C（droidloom 58）**
-- `M scripts/droidloom-58-upgrade.sh`（+314/−…）、`?? scripts/droidloom-58-vendor-only.sh`、`?? scripts/fake-pkg-droidloom-58/`（夹具 ×4）、`?? reports/droidloom-58-prep-20261204.md`、`?? reports/droidloom-issues-reply-prep-20261204.md` — ✓
+- `M scripts/droidloom-58-upgrade.sh`（+314/−…）、`?? scripts/droidloom-58-vendor-only.sh`、`?? scripts/fake-pkg-droidloom-58/`（夹具 ×4）、`?? archive/20261219-reports-old/droidloom-58-prep-20261204.md`、`?? archive/20261219-reports-old/droidloom-issues-reply-prep-20261204.md` — ✓
 - **`scripts/droidloom-55-upgrade.sh` 未被改动**（sha256 与 HEAD 逐位同）✓；`patches/upstream/**` 未动 ✓；报告内 `ssh/scp/adb` 只出现在「给 L0 的执行单」段（§10/§11）且报告含「未上机」声明 ✓
 
 **D. T106 / lane D / L0**
 - `?? TASKS/next/T106.md`、`M TASKS/next/README.md`（T105/T106 +2 行）、`M TASKS/NEXT.md`（T105/T106 +2 行）— **状态行归 L0**（PLAN §1「改动 `TASKS/UPSTREAM.md`/`G1.md`/`G2.md` 状态行 = 归 L0」；`NEXT.md`/`next/README.md` 不在禁改清单，但按 §4「收尾只 L0 动」的口径应算 **L0 或 L0 授权**）⇒ 请 L0 认领
-- `?? TASKS/next/T105.md`、`?? reports/android-native-runtime-selection-20261204.md`、`?? scripts/atl-p0-build.sh`（11:10 仍在改）— lane D（T105 线）在飞
+- `?? TASKS/next/T105.md`、`?? archive/20261219-reports-old/android-native-runtime-selection-20261204.md`、`?? scripts/atl-p0-build.sh`（11:10 仍在改）— lane D（T105 线）在飞
 - `M reports/README.md`（1170→1171、android 组 19→20、+ `## android`(20) 分组）— **L0 索引重生成**；⚠ 该重生成发生在 10:25，**未收录 10:36 之后落盘的 9 份本轮报告**（t101 / upstream-* / droidloom-* / mobian / d10-c / bot-* / panel-v6）⇒ 收尾前需再跑一次 `reports-index.py`
 - `?? .pi/plans/2026-12-04-第八轮-派发/`（PLAN/LANE-A/B/C/gate.sh）+ 本验收件 — L0/验收 ✓
-- `?? reports/mobian-ci-check-20261204.md` — T106 ✓
+- `?? archive/20261219-reports-old/mobian-ci-check-20261204.md` — T106 ✓
 
 **E. 四类越界专项核查结论**
 1. **`patches/upstream/**` 既有补丁改动**：**无**（`git diff --quiet -- patches/upstream/` 通过；`git status` 该路径只有 1 条 `??` 新目录）
@@ -179,7 +179,7 @@ reports/d10-monitor-20261204-c.md 强制返回 1（VERIFY_NEG=1）
 
 ### 建议 L0 处置（≤3 条）
 1. **修 D1（P1，阻塞下轮引用）**：把 `reports/d10-monitor-20261204-c.md` L9/§③/§⑨ 与 `TASKS/dim/D10.md` c 轮行的「lore `t.mbox.gz` 仍 404」改为「**200**（复测 `all`/`dri-devel` 两路径各 3 次，5 870 B）」，并删掉「下轮复测 lore 补档」这条假待办；判据一句：`timeout -k 5 60 curl -sS --noproxy '*' -o /dev/null -w '%{http_code}\n' 'https://lore.kernel.org/all/<MID>/t.mbox.gz'` ⇒ `200`。
-2. **收口 lane D 判据**：`reports/t105-atl-p0-20261204.md` 目前**不存在** ⇒ gate rc=1 属「未交付」而非「失败」；LANE-D 回执亦未落盘（`.pi/plans/…/` 只有 LANE-A/B/C）。要么让 lane D 出报告后复跑 `gate.sh --lane d`，要么在 PLAN 里把 lane d 标 `SKIP+原因` 再收尾，别把 rc=1 带进 §4 收尾。
+2. **收口 lane D 判据**：`archive/20261219-reports-old/t105-atl-p0-20261204.md` 目前**不存在** ⇒ gate rc=1 属「未交付」而非「失败」；LANE-D 回执亦未落盘（`.pi/plans/…/` 只有 LANE-A/B/C）。要么让 lane D 出报告后复跑 `gate.sh --lane d`，要么在 PLAN 里把 lane d 标 `SKIP+原因` 再收尾，别把 rc=1 带进 §4 收尾。
 3. **一致性小修（一次提交内做完）**：`droidloom-58-prep` §5/§12/§13.1 的 `6/6`/`7/7` 改 `7/7`/`8/8`（对齐 §14.5）；`mobian-ci-check` L28 的 `5369 s` 改 `5364 s`（5 369 是 bridge job）；`send-preflight.sh` 注释里的旧写法措辞改掉（消除 `timeout .*as_user` 的字面命中）；重跑 `reports-index.py` 把本轮 9 份报告收进 `reports/README.md`。
 
 ---
@@ -187,4 +187,4 @@ reports/d10-monitor-20261204-c.md 强制返回 1（VERIFY_NEG=1）
 ### 附：本次验收对仓库的净影响
 - 新增 1 件：本文件（`.pi/plans/2026-12-04-第八轮-派发/VERIFY-A-B-C-20261204.md`）。
 - 临时实验件：`/tmp/verify-rollback/`（已空）、`/tmp/verify-gate/`（/tmp 内副本，不在仓内）、`mktemp -d` 造的假系列目录（已 `rm -rf`）。
-- 回滚校验：`reports/t101-debug-img-20261204.md` = 3 241 B / `30b2d2f6…`、`reports/droidloom-58-prep-20261204.md` = 26 186 B（与实验前一致）；`gate.sh --lane b`/`--lane c` 回滚后均 **rc=0**。
+- 回滚校验：`archive/20261219-reports-old/t101-debug-img-20261204.md` = 3 241 B / `30b2d2f6…`、`archive/20261219-reports-old/droidloom-58-prep-20261204.md` = 26 186 B（与实验前一致）；`gate.sh --lane b`/`--lane c` 回滚后均 **rc=0**。

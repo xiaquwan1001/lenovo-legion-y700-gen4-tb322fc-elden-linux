@@ -19,7 +19,7 @@
 #   elden-time-baseline.sh --check [--root DIR]     # 只读巡检（设备本地 / 构建 chroot）
 #   elden-time-baseline.sh --help
 #
-# 判据事实（2026-11-23 静态取证，见 reports/d1-host-side-20261123.md）：
+# 判据事实（2026-11-23 静态取证，见 archive/20261219-reports-old/d1-host-side-20261123.md）：
 #   * Debian chrony 4.9-2 提供 /usr/lib/systemd/ntp-units.d/50-chrony.list（内容 = chrony.service）
 #     —— /opt/elden/mobian-rootfs（systemd 262.1-1 同版）实读；
 #   * systemd-timedated 262 的 NTP 发现走 ntp-units.d（strings systemd-timedated 实读：

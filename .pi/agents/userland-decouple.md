@@ -10,13 +10,13 @@ thinking: high
 
 ## 先读
 - `packaging/elden-userland/`（`MANIFEST.tsv`/`services.tsv`/`deps.tsv`/`sources.tsv`/`provides.tsv`/`coupling-waivers.tsv`/`debian-exclude.tsv`/`tools/{verify.sh,check-coupling.sh,render.py,check-pkgmap.sh}`）
-- `reports/userland-service-inventory-20261025.md`、`reports/userland-service-consolidation-20261025.md`、
-  `reports/waydroid-droidloom-userland-interface-20261026.md`（14 条硬依赖 / 7 类接口 / 只抽象 3 点）
+- `archive/20261219-reports-old/userland-service-inventory-20261025.md`、`archive/20261219-reports-old/userland-service-consolidation-20261025.md`、
+  `archive/20261219-reports-old/waydroid-droidloom-userland-interface-20261026.md`（14 条硬依赖 / 7 类接口 / 只抽象 3 点）
 - `TASKS/README.md` §4 T14/T17/T18/T20、§2 C 系列
 - `PITFALLS #397`、`#417`（全仓 grep 与 grep rc 误判，**禁止重犯**）
 
 ## 目标（按顺序）
-1. **补审计背书**：`reports/userland-dealpine-audit-20261026.md`（T20 明确缺失）。
+1. **补审计背书**：`archive/20261219-reports-old/userland-dealpine-audit-20261026.md`（T20 明确缺失）。
    逐条列 `services.tsv` 每行 + `deps.tsv` 每个抽象 + `coupling-waivers.tsv` 每条豁免：
    归属（ours / package / kernel）、宿主接口、文件证据（`file:line`）、豁免理由、失败模式。
    必须解释「为什么这 3 个抽象点现在做、其余不做」。
@@ -30,7 +30,7 @@ thinking: high
       **必须**：`dash -n initramfs/init`、diff 说明、回滚命令、`services.tsv` 同步；**不改 systemd/openrc 渲染语义**。
 4. **全门禁**：`packaging/elden-userland/tools/verify.sh --offline`、`check-coupling.sh`（含 `--self-test`）、
    `render.py --check`、`check-pkgmap.sh` 全部 `FAIL=0`（WARN 尽量 0）。
-5. **报告**：`reports/userland-dealpine-audit-20261026.md`（骨架先行、分节追加）+
+5. **报告**：`archive/20261219-reports-old/userland-dealpine-audit-20261026.md`（骨架先行、分节追加）+
    `TASKS/sessions/2026-10-26-用户态解耦审计与三抽象.md`。
 
 ## 硬约束

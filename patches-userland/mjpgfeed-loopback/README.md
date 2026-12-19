@@ -37,4 +37,4 @@ aarch64-linux-gnu-gcc -O2 -static -o mjpgfeed mjpgfeed.c
 - 配套内核侧修复：`patches/extmod/0002-v4l2loopback-mjpeg-sizeimage-2bytes.patch`
   （v4l2loopback 压缩格式 `.depth` 32 → 16，否则 `sizeimage = w*h*4` 超 Android HAL 的
   `kMaxBytesPerPixel = 2` 上限）。
-- 背景与取证：`reports/c5-u7-container-camera-20261028.md` §7–§15、`PITFALLS #460`。
+- 背景与取证：`archive/20261219-reports-old/c5-u7-container-camera-20261028.md` §7–§15、`PITFALLS #460`。

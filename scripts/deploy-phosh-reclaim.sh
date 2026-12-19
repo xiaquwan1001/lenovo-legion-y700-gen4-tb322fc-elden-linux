@@ -2,7 +2,7 @@
 # deploy-phosh-reclaim.sh — 把带「SensorProxy 重启后重新 claim 加速度计」补丁的 phosh
 # 装到设备并钉住（防 apt 覆盖），可回滚到 Debian 原包。
 #
-# 背景（reports/sensors-t52-deploy-20261128.md §6.1 / reports/phosh-reclaim-patch-20261128.md）：
+# 背景（archive/20261219-reports-old/sensors-t52-deploy-20261128.md §6.1 / archive/20261219-reports-old/phosh-reclaim-patch-20261128.md）：
 #   phosh 0.46 只监听 net.hadess.SensorProxy 的 notify::has-accelerometer 与
 #   notify::accelerometer-orientation；iio-sensor-proxy 重启后 name owner 变了而这两个
 #   属性值不变 ⇒ 不重新 ClaimAccelerometer ⇒ 会话内自动旋转永久消失（只能重启 greetd）。

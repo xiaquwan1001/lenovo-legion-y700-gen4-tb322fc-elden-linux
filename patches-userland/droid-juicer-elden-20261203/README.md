@@ -1,6 +1,6 @@
 # droid-juicer `lenovo,elden.toml` — **不新开 MR，已按裁决合流进 `!46`**
 
-> 独立 reviewer 核验初判 = **FAIL / BLOCK**（`reports/outbound-review-20261203.md` §3）。
+> 独立 reviewer 核验初判 = **FAIL / BLOCK**（`archive/20261219-reports-old/outbound-review-20261203.md` §3）。
 > **2026-12-03 22:0xZ 用户裁决：按 Linux 内核规范与职责定** ⇒ 采纳 `!46` 口径，已合流并推送。
 
 ## 裁决口径（判据 = 驱动硬编码名 + Android 打包职责）

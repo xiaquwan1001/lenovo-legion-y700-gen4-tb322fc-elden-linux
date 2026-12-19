@@ -20,7 +20,7 @@ ssh elden-root 'sha256sum /usr/bin/droidloomd /usr/bin/droidloom-supervisor'
 
 ### 处置
 
-`reports/droidloom-54-rebuild-20261129.md` §5.1/§5.2 的替换清单漏了 `droidloom-supervisor`；
+`archive/20261219-reports-old/droidloom-54-rebuild-20261129.md` §5.1/§5.2 的替换清单漏了 `droidloom-supervisor`；
 今后**任何 `development.rs` 改动必须两件同批换**，并在部署后立刻用行为面读数确认（不要以「unit active」当成功）。
 
-全账 = `reports/t57-r1-mounts-20261130.md`、`reports/t57-r0-selinux-refuted-20261130.md`。
+全账 = `archive/20261219-reports-old/t57-r1-mounts-20261130.md`、`archive/20261219-reports-old/t57-r0-selinux-refuted-20261130.md`。

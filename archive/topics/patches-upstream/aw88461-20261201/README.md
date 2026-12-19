@@ -4,7 +4,7 @@
 - 本目录：`0001`（binding）+ `0002`（driver/Kconfig/Makefile）＝ **2 枚一个系列**，`Assisted-by: LLM` 披露在每枚尾部。
 - 门禁：**2/2 干净落树 · checkpatch 0 真 ERROR（唯一 ERROR = AI trailer 假阳性）· 单文件/整模块编译 0 warning ·
   `dt_binding_check` rc=0 · 消费者形状正/负样本 3/3 如预期**。逐条命令与原始输出 = `GATES.md` + `logs/`。
-- 分析全文：`reports/aw88461-upstream-prep-20261201.md`（拆件依据 / 与 aw88395 家族对齐与偏离 / 剩余缺口）。
+- 分析全文：`archive/20261219-reports-old/aw88461-upstream-prep-20261201.md`（拆件依据 / 与 aw88395 家族对齐与偏离 / 剩余缺口）。
 
 ## 1. 为什么拆成 2 枚（不是 1 枚，也不是 3 枚）
 

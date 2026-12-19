@@ -1,7 +1,7 @@
 #!/bin/bash
 # build-droidloom-userland-crates.sh — 主机交叉编 droidloom 4 个「C 依赖」件（不走 Arch ARM sysroot）
 #
-# 背景：T44（reports/t44-ubuntu-build-scoping-20261128.md）实证真 C 依赖只有
+# 背景：T44（archive/20261219-reports-old/t44-ubuntu-build-scoping-20261128.md）实证真 C 依赖只有
 #   wayland-client / gbm / libpipewire-0.3（+ 构建期 glslangValidator）。
 #   本脚本用 trixie arm64 sysroot（`scripts/sysroot-add-droidloom-deps.sh` 补齐后）在
 #   **Ubuntu/Pop 主机**上交叉编 `droidloom-{wayland,audio,devices,gpu-server}`。

@@ -31,7 +31,7 @@
 #   连点时序（设备侧 C）：移 A → 按下/抬起 A → **先抬起再移动** → 移 B → 等到 interval → 按下/抬起 B。
 #   先抬后移是关键：若抬起时指针已经移走，GTK 看到的是"拖动"（>8 px）而不是点击。
 #   证据与机制（press 只记 active_row、release 才 select+activate、8 px 拖动阈值）见
-#   reports/gtk4-row-activation-automation-20261130.md 与 reports/gtk4-row-tap-interval-20261130.md。
+#   archive/20261219-reports-old/gtk4-row-activation-automation-20261130.md 与 archive/20261219-reports-old/gtk4-row-tap-interval-20261130.md。
 #
 # 前置（脚本自检，不满足即 rc=3）：设备解锁、cc（gnome-control-center）有 toplevel、屏幕未 dim。
 #   若 cc 不在，脚本按报告 §2.2 配方自己起一个，并在**收尾只杀自己起的那个**。

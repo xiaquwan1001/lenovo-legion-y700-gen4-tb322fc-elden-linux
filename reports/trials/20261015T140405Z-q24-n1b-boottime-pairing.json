@@ -14,5 +14,5 @@
   "probe": "none",
   "verdict": "N1b-CONFIRMS-MECHANISM",
   "log_dir": "",
-  "note": "Boot-time CC pairing (camera.conf = camcc+cambist): both CCs bound at boot, 'dmesg|grep rpmhpd' COMPLETELY EMPTY (0 pending msgs) while 13 other providers still printed pending. vs N1 (runtime modprobe) which showed 2 pending and no change. => rpmhpd sync_state release depends on BIND TIMING; mechanism is real but one-shot at boot window. Rails identical (mx=on/mxc=off-0/mmcx=on) so pm_genpd cannot discriminate. No death reproduced (never blanked). See reports/q24-n1b-boottime-pairing-20261015.md"
+  "note": "Boot-time CC pairing (camera.conf = camcc+cambist): both CCs bound at boot, 'dmesg|grep rpmhpd' COMPLETELY EMPTY (0 pending msgs) while 13 other providers still printed pending. vs N1 (runtime modprobe) which showed 2 pending and no change. => rpmhpd sync_state release depends on BIND TIMING; mechanism is real but one-shot at boot window. Rails identical (mx=on/mxc=off-0/mmcx=on) so pm_genpd cannot discriminate. No death reproduced (never blanked). See archive/20261219-reports-old/q24-n1b-boottime-pairing-20261015.md"
 }

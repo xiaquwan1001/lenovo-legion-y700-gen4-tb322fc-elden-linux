@@ -65,8 +65,8 @@
 - **触发原因**：要摆脱 `boot.img` 96 MiB 上限（>64 MB initrd / 多菜单）。
 - **原始目的**：把引导层从 ABL 直载内核改为「ABL → 我们的 UEFI → GRUB/菜单 → 内核」。
 - **当前状态**：**两形态均通、并行**，但**日常不用**——现役是 `boot_b` 自签直启。
-  - flashed 真根因已定 = 原厂 `dtbo_a` 的 Android DTBO 被 ABL 合进我们的 DTB（`PITFALLS/README.md:297` #600；`reports/uefi-dtbo-a-rootcause-20261110.md`）。
-  - 间接形态断点已定 = Mu UEFI 把 initrd 分配进 `ramoops` 保留区，内核自己把 initrd 覆盖（`INDEX.md:91`；`reports/uefi-grub-initrd-rootcause-20261115.md`）；修法已做 2 枚可上游系列并真机 A/B 验证。
+  - flashed 真根因已定 = 原厂 `dtbo_a` 的 Android DTBO 被 ABL 合进我们的 DTB（`PITFALLS/README.md:297` #600；`archive/20261219-reports-old/uefi-dtbo-a-rootcause-20261110.md`）。
+  - 间接形态断点已定 = Mu UEFI 把 initrd 分配进 `ramoops` 保留区，内核自己把 initrd 覆盖（`INDEX.md:91`；`archive/20261219-reports-old/uefi-grub-initrd-rootcause-20261115.md`）；修法已做 2 枚可上游系列并真机 A/B 验证。
 - **互斥**：同一 `boot` 槽、同一次启动只能一种形态。**且枚举结论不得跨形态横移**——同一 Mu 固件 `fastboot boot` 时 `SimpleFileSystem=8`，从 `boot_a` flash 启动时只有 1（`PITFALLS/README.md:268` #571）。
 - **能否整合**：**是（作为可选臂）**。做法 = `boot_a` 固定为 UEFI 干净世代、`boot_b` 固定 mainline 直启；菜单只在 `set_active a` 时生效。代价 = ESP 需同步维护（`\EFI\BOOT\BOOTAA64.EFI` sha `244c5f65…`）+ 每次改菜单要重打 EFI（`DEVICE/README.md:142`、`INDEX.md:128`）。风险 = ESP FAT 写坏（需 `sync`+`fsck.vfat -n`）；`dtbo_a` 必须保持全 0，否则必卡 logo。
 
@@ -79,7 +79,7 @@
   - 共存契约：Android 住前段、Linux 住后段，两边各自可写、互不覆盖。
 - **当前状态**：**GPT-minimal 已废并被明文禁止**，**共存契约冻结在用**。判据：
   - `DEVICE/README.md:279-289`：**禁止**再用「单 `linux` 从 LBA 90504 起」的设计；
-  - 现场 EDL 读回 LUN0 主表 16 条目**两两不重叠**、无单 `linux` 分区，`scripts/android-linux-coexist-check.py` rc=0（`DEVICE/README.md:288` 现态条、`reports/android-slim-v3-20261119.md:14` 结论 1）；
+  - 现场 EDL 读回 LUN0 主表 16 条目**两两不重叠**、无单 `linux` 分区，`scripts/android-linux-coexist-check.py` rc=0（`DEVICE/README.md:288` 现态条、`archive/20261219-reports-old/android-slim-v3-20261119.md:14` 结论 1）；
   - 实测共存：刷安卓 3 次 Linux 全程可登（`INDEX.md:12`）。
 - **互斥**：★**物理互斥**——两者对 LBA 90504 起同一段主张不同边界；换向 = 写表 + 重刷 `super`（~20 min，`INDEX.md:105` 回退口径）。
 - **能否整合**：**否**（只能二选一，已选共存契约）。可整合的只是**术语**：把 `RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md` 与 `ZERO-TO-DESKTOP.md` 里矿存的 `linux` 标签改写成 `linux17` + `LABEL=linux` 双口径（当前 `ZERO-TO-DESKTOP.md:101` 仍写 `write $BLK/73277435 …`，LBA 正确、标签需核）。
@@ -128,7 +128,7 @@
 - **首次出现**：**2026-11-18** 登记为待办（`INDEX.md:77`、`TASKS/README.md:207` 待办 ②）；造件完成 2026-11-18/19。
 - **触发原因**：安卓侧需要一个可回退的 root（GKI LKM 路线），用于取 vendor 侧证据 / 过环境。
 - **原始目的**：`magiskboot` + `kernelsu.ko` + `avbtool` 重签，替换 `init_boot_a` 与 `vbmeta_a`，**不动 `super`**。
-- **当前状态**：**造件完成、未上机**。判据：`TASKS/README.md:213`（`out/android-root-20261119/`：`init_boot_ksu.img` `e30ce75d…`、`vbmeta_a_root.img` `5d93ba43…`、SHA256SUMS 8/8、`scripts/android-ksu-avb-build.py`、刷写脚本默认 dry-run）；v3 报告结论 6 明确 **KSU 未并入 v3**（`reports/android-slim-v3-20261119.md:20`）。
+- **当前状态**：**造件完成、未上机**。判据：`TASKS/README.md:213`（`out/android-root-20261119/`：`init_boot_ksu.img` `e30ce75d…`、`vbmeta_a_root.img` `5d93ba43…`、SHA256SUMS 8/8、`scripts/android-ksu-avb-build.py`、刷写脚本默认 dry-run）；v3 报告结论 6 明确 **KSU 未并入 v3**（`archive/20261219-reports-old/android-slim-v3-20261119.md:20`）。
 - **互斥**：**与 `super` 不互斥**（只动 init_boot_a + vbmeta_a），但**与「原厂 AVB 绿灯」互斥**（Flags=1 即 verity disabled；且 `boot` 链必须保持 OEM key `8fcb864f…`，改链 key 即致命——`TASKS/README.md:213` 硬事实 ②）。
 - **能否整合**：**是**。动作 = 排进同一次设备窗口（清 BCB → v3 首启取证 → KSU 一发 → revert 演练）。代价 = 1 发刷写 + 1 发回退。风险 = 与 v3 首启取证互相污染（两个变量同窗 ⇒ 违反单变量）。
 
@@ -153,16 +153,16 @@
 
 ### 1.12 安卓 slim v1 / v2 / v3
 
-- **首次出现**：v1 = **2026-11-18**（`super_min.img` 8481.5 MiB / `system_a` 5.0 GiB，上机两次 `boot_completed=1`，`TASKS/README.md:207` 判据行）；v2 = **2026-11-19**（**仅方案与体积模型**，A 变体 super 8864 MiB / B 变体 8480 MiB，`reports/android-slim-v2-20261119.md:21` 结论 8，无成品件）；v3 = **2026-11-19**（`system_a` 3920 MiB / `super_min_v3.img` 7109 MiB，`reports/android-slim-v3-20261119.md:15` 结论 2）。
+- **首次出现**：v1 = **2026-11-18**（`super_min.img` 8481.5 MiB / `system_a` 5.0 GiB，上机两次 `boot_completed=1`，`TASKS/README.md:207` 判据行）；v2 = **2026-11-19**（**仅方案与体积模型**，A 变体 super 8864 MiB / B 变体 8480 MiB，`archive/20261219-reports-old/android-slim-v2-20261119.md:21` 结论 8，无成品件）；v3 = **2026-11-19**（`system_a` 3920 MiB / `super_min_v3.img` 7109 MiB，`archive/20261219-reports-old/android-slim-v3-20261119.md:15` 结论 2）。
 - **触发原因**：原厂 `system` 11.43 GiB 里 5 GiB 是预装池；v1 卡 ZUXOS 动画，静态定因到「桌面占位 + 空目录/SELinux + launcher.db 47 行」三面（v2 报告结论 3–5）；v3 = 三面同办的彻底版。
 - **原始目的**：把 `super` 压到最小，为 Linux 让出后端空间（共存契约下 `super` 仍占 22 GiB 跨度，但镜像可小）。
-- **当前状态**：**v1 现役**（`super` = `e3d0d26f…` 8481.5 MiB，`DEVICE/README.md:288` 现态句）；**v3 已造件 + EDL 写入 + 读回逐字节一致，但卡 ZUXOS 动画未采用**（`51eae107…`；`reports/android-slim-v3-20261119.md:18` 结论 5 记录 `qdl reset` 后设备未重新枚举、首启未取证）；v2 **不出件**（被 v3 取代）。
-- **互斥**：★同一 `super` 分区只能一版；且每次替换都要重跑 AVB 判据（现役 `vbmeta_a` Flags=1，换尺寸不触发重签，`reports/android-slim-v2-20261119.md:22` 结论 9）。
+- **当前状态**：**v1 现役**（`super` = `e3d0d26f…` 8481.5 MiB，`DEVICE/README.md:288` 现态句）；**v3 已造件 + EDL 写入 + 读回逐字节一致，但卡 ZUXOS 动画未采用**（`51eae107…`；`archive/20261219-reports-old/android-slim-v3-20261119.md:18` 结论 5 记录 `qdl reset` 后设备未重新枚举、首启未取证）；v2 **不出件**（被 v3 取代）。
+- **互斥**：★同一 `super` 分区只能一版；且每次替换都要重跑 AVB 判据（现役 `vbmeta_a` Flags=1，换尺寸不触发重签，`archive/20261219-reports-old/android-slim-v2-20261119.md:22` 结论 9）。
 - **能否整合**：**是**。动作 = 把 v2 标为「不出件的中间方案」只留档，主线只保留 v1（现役）/v3（候补）；v3 采用与否由 §0 已列的顺序取证（S1 清 BCB → S2 原厂 metadata → S3 原厂 super 对照 → S4 二分 → S5 `console=ttyGS0`）决定。代价 = 1–2 次 EDL 写盘（每次 ~2 min 48 s @42.2 MiB/s）。风险 = BCB 污染产生假失败样本（`INDEX.md:14`：后两发很可能是启 recovery，**不算 Android 失败**）。
 
 ### 1.13 QEMU 对照 vs 真机
 
-- **首次出现**：口径化 **2026-11-12** `[声明]`（`AGENTS.md:29-30`；调研 `reports/qemu-usage-survey-20261112.md`）。
+- **首次出现**：口径化 **2026-11-12** `[声明]`（`AGENTS.md:29-30`；调研 `archive/20261219-reports-old/qemu-usage-survey-20261112.md`）。
 - **触发原因**：真机验证贵（写盘/人肉看屏/断电风险），需要低成本对照。
 - **原始目的**：「凡要烧设备/看屏的验证，先写一条 QEMU 对照」；QEMU 判不了的面（真外设、EFI-stub 差异、电源域）显式写「需上机」。
 - **当前状态**：**互补分层、在用**。判据：`scripts/qemu-full-chain-smoke.sh`（单轮 ~35 s）、`scripts/qemu-ramoops-initrd-ab.sh` 的 A/B 曾定案 pstore 守卫（`INDEX.md:128`、`TASKS/README.md:247`）；QEMU 装法陷阱登记 `PITFALLS/README.md:344`（#666：`-dtb` 与 initrd 同址冲突、必须 `-device loader` 装 initrd）；反面样例 `PITFALLS/README.md:343`（#659：QEMU 6.45 s 解包成功 vs 设备 36 ms 失败 ⇒ 断点在 GRUB 交接，QEMU 恰好帮定位）。
@@ -174,7 +174,7 @@
 - **首次出现**：迁移期（`archive/2026-10-04-*`、`-10-08-*` 等批次目录存在即 2026-10 上旬）；`SESSIONS/` 冻结 = 2026-10-15 起（`INDEX.md:246`）。
 - **触发原因**：文档收敛（12→6 角度）+ 旧入口/旧计划/退役脚本需要地方放，同时 `reports/` 变成「专题证据」主目录。
 - **原始目的**：`reports/` = 证据层（md 入库、大件 ignore）；`archive/` = 退役件（旧计划、旧脚本批次、历史快照）。
-- **当前状态**：**职责已分但内容重叠**。判据：`INDEX.md:250`（顶层布局 4 区 + `archive/` 归「角度文档」track；`reports/` 归「证据/备份」）；`reports/README.md:1-7`（**机器生成勿手改**，559 篇）；`ls archive/topics | wc -l` = **110**；同事实多代快照并存 = `archive/topics/upstream/upstream-status-{20261026,20261027,20261029,20261105}.md` + 现役 `reports/upstream-status-20261113.md`。
+- **当前状态**：**职责已分但内容重叠**。判据：`INDEX.md:250`（顶层布局 4 区 + `archive/` 归「角度文档」track；`reports/` 归「证据/备份」）；`reports/README.md:1-7`（**机器生成勿手改**，559 篇）；`ls archive/topics | wc -l` = **110**；同事实多代快照并存 = `archive/topics/upstream/upstream-status-{20261026,20261027,20261029,20261105}.md` + 现役 `archive/20261219-reports-old/upstream-status-20261113.md`。
 - **互斥**：无物理互斥；风险是**同一结论两处写、两处漂**（`INDEX.md` §2「时间序裁决」即为此立的规则）。
 - **能否整合**：**部分**。动作 = ① 把 `reports/` 里已被取代的「当前一页」类快照（`upstream-status-20261029/20261105`、`reports/uefi-*` 的已被根因报告取代的中间件）移入 `archive/topics/` 同子目录（已有先例）；② 在 `reports/README.md` 保持机器生成的前提下，加一个 `scripts/reports-index.py` 的「superseded-by」字段（若脚本不支持则记 TODO，不手改生成物）。代价 = 1 次批量移动 + 修若干死链。风险 = 移动破坏历史会话里的路径引用（`PITFALLS` 正文大量引用 `archive/topics/...`）——移动前必须 `grep -rn <文件名>` 查引用再加软链或留 stub。
 
@@ -185,7 +185,7 @@
 | 组合 | 类型 | 判据 | 换向代价 |
 |---|---|---|---|
 | GPT-minimal ↔ 共存契约 | ★物理互斥（同一 LBA 段） | `DEVICE/README.md:279-289` | 写表 + 重刷 `super`（~20 min） |
-| slim v1 ↔ v3 ↔ 原厂 super | ★物理互斥（同一 `super`） | `reports/android-slim-v3-20261119.md:15-19` | EDL 写 7109–8481 MiB（~3 min） |
+| slim v1 ↔ v3 ↔ 原厂 super | ★物理互斥（同一 `super`） | `archive/20261219-reports-old/android-slim-v3-20261119.md:15-19` | EDL 写 7109–8481 MiB（~3 min） |
 | boot_a ↔ boot_b | ★物理互斥（`active` + retry 单点） | `PITFALLS/README.md:351,358` | `set_active` + `mark-successful` + 补 retry |
 | rootfs day-1 ↔ minbase ↔ 190 GiB | ★同一 `linux17` | `ZERO-TO-DESKTOP.md:32,177` | 重写 / `resize2fs` 只增不减 |
 | UEFI flashed ↔ 间接 GRUB | 单次启动互斥（枚举结论不可横移） | `PITFALLS/README.md:268` | `set_active` + ESP 维护 |
@@ -202,8 +202,8 @@
 | 主线 | 内容 | 唯一入口 | 现状判据 |
 |---|---|---|---|
 | **L（Linux 日常栈）** | `boot_b` 自签直启 + `linux17` + minbase→`resize2fs`→`daily-baseline` + 桌面壳（自编 phoc/phosh 两件） | `RUNBOOK-BRINGUP/ZERO-TO-DESKTOP.md`、`DEVICE/README.md` §1.1/§1.7 | 1253 包 / `/` 190 GiB / GPU `Adreno 830` GLES 3.2 / `glmark2-es2` 2594（`INDEX.md:28`） |
-| **A（Android 共存与精简）** | 共存契约（冻结）+ `super` 精简（v1 现役 / v3 候补）+ KSU 支线（同窗口） | `DEVICE/README.md` §1.7、`reports/android-slim-v3-20261119.md` | 契约 rc=0；v1 `super` `e3d0d26f…` 上机 2/2 `boot_completed=1` |
-| **U（上游化 M 系列）** | 新上游基线（7.4-rc3 `aebb727447`）+ 逐系列 patch + 按系列逐次批准投递 | `TASKS/README.md` §7、`reports/upstream-status-20261113.md` | 17 封全 250（11-17 批次）；唯一在档未发件已清零（`INDEX.md:97`） |
+| **A（Android 共存与精简）** | 共存契约（冻结）+ `super` 精简（v1 现役 / v3 候补）+ KSU 支线（同窗口） | `DEVICE/README.md` §1.7、`archive/20261219-reports-old/android-slim-v3-20261119.md` | 契约 rc=0；v1 `super` `e3d0d26f…` 上机 2/2 `boot_completed=1` |
+| **U（上游化 M 系列）** | 新上游基线（7.4-rc3 `aebb727447`）+ 逐系列 patch + 按系列逐次批准投递 | `TASKS/README.md` §7、`archive/20261219-reports-old/upstream-status-20261113.md` | 17 封全 250（11-17 批次）；唯一在档未发件已清零（`INDEX.md:97`） |
 
 **为什么不保留第 4 条**：UEFI 两形态、QEMU、droidloom、redroid、Gunyah 都是「有触发条件才启用」的**可选臂**，任一都不需要日常维护成本；把它们写成「臂」而不是「线」，可以避免再次出现「两轨分机」式的角色固化。
 
@@ -215,11 +215,11 @@
 | M-2 | `DEVICE/README.md` §1.7 增补两张小表：**槽位归属表**（a/b/recovery_b）+ **dtbo 用法表**（`dtbo_b`=4 KiB dummy→带 footer；`dtbo_a`=原厂 or 32 MiB 全零，二态） | 新会话不必再 grep `PITFALLS #600` | 低（纯文档） |
 | M-3 | 把 `reports/` 内已被取代的「当前一页」类快照移入 `archive/topics/`（先 `grep -rn` 查引用） | 移动后 `scripts/check-doctor.sh` FAIL=0、死链 0 | 中（死链） |
 | M-4 | 在 `TASKS/README.md` §7 M1 行加**明确 dead pointer 抬头**（树已删、方法学转技能 `kernel-downstream-replay`） | 行首已有 `⚠️MIGRATION-LOST`；补「不再恢复」一句 | 低 |
-| M-5 | `reports/android-slim-v2-20261119.md` 顶部标「**不出件的中间方案，已被 v3 取代**」 | 与 v3 报告的 #6/#8 口径一致 | 低 |
+| M-5 | `archive/20261219-reports-old/android-slim-v2-20261119.md` 顶部标「**不出件的中间方案，已被 v3 取代**」 | 与 v3 报告的 #6/#8 口径一致 | 低 |
 
 ### 3.3 必须等设备窗口（一次窗口只带 1 个变量）
 
-1. **v3 首启取证**（按 `INDEX.md:14` 的 S1–S5 顺序：清 BCB → `qbootctl -a` → 原厂 `metadata` → 原厂 `super` 对照 → 二分 v2b → `console=ttyGS0`）——**这是 Android 侧唯一在飞的判据缺口**（`reports/android-slim-v3-20261119.md:18`「首启未上机」）。
+1. **v3 首启取证**（按 `INDEX.md:14` 的 S1–S5 顺序：清 BCB → `qbootctl -a` → 原厂 `metadata` → 原厂 `super` 对照 → 二分 v2b → `console=ttyGS0`）——**这是 Android 侧唯一在飞的判据缺口**（`archive/20261219-reports-old/android-slim-v3-20261119.md:18`「首启未上机」）。
 2. **KSU 一发 + revert 演练**（与 ① 分开窗口；`scripts/android-ksu-flash.sh` 默认 dry-run）。
 3. **UEFI 臂常规化**（可选，非阻塞）：GRUB 嵌入菜单重打 + `set_active a` 冷起回归。仅在「需要 >64 MB initrd 或多菜单」时才值得。
 4. ~~槽位 `mark-successful` 收口~~ **已做（2026-11-19 下午）**：`getvar slot-successful:b` = yes。
@@ -238,7 +238,7 @@
 ## 4. 未取证 / 存疑（不编造）
 
 1. **各分叉「首次出现日期」多为文档声明日期**，未逐条对齐 git 提交史（本审计不写 git）。可核方式：`git log --diff-filter=A --format='%ad %h %s' -- <路径>`。已核实的日期：2026-10-06（两轨作废，`TASKS/README.md:117`）、2026-11-10（UEFI flashed，`TASKS/README.md:51`）、2026-11-17 22:0x（GPT-minimal 定案，`INDEX.md:105`）、2026-11-19（共存契约，`DEVICE/README.md:279`）。
-2. **v3 首启是否真的「卡 ZUXOS 动画」**：目前只有「EDL 写入后设备未重新枚举 + BCB=`boot-recovery`」两条实测（`reports/android-slim-v3-20261119.md:18-19`），首启判据**未取得**——本文把 v3 记为「候补」而非「失败」。
+2. **v3 首启是否真的「卡 ZUXOS 动画」**：目前只有「EDL 写入后设备未重新枚举 + BCB=`boot-recovery`」两条实测（`archive/20261219-reports-old/android-slim-v3-20261119.md:18-19`），首启判据**未取得**——本文把 v3 记为「候补」而非「失败」。
 3. **`reports/` 篇数口径**：`reports/README.md:7` 报 559（md），`ls reports` 得 581（含 `.tsv` 与 `artifacts/`）。两者不矛盾但不可混用，本文两个数都标了来源。
 4. **`archive/README.md` 与 `archive/topics/README.md` 均不存在**（两次 `head` 输出为空）⇒ `archive/` 的目录级规则目前只在 `INDEX.md:250` 与 `RESOURCES/README.md` §3 里，属文档缺口（非 SSOT 违规，但影响 M-3 的可执行判据）。
 5. **`dtbo_dummy` 与「32 MiB 全零 dtbo_a」是两件不同的东西**：前者 4096 B（`scripts/build-boot.sh:76`），后者由 `truncate -s 33554432` 现做（`TASKS/README.md:51`）。历史文档里两者常被混称「dtbo 全 0」，本文按实测尺寸区分。

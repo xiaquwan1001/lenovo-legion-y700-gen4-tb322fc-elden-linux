@@ -67,7 +67,7 @@
 **5) 基座：rebase 到 Greg 的 usb-testing**
 > "Also, please rebase on Greg's usb-testing."
 
-对照 v17 现状：基座 = torvalds **v7.4-rc5**（`fe6ff8d5d675`），见 `patches/upstream/dwc3-v17-20261130/README.md` 与 `reports/dwc3-v17-rebase-20261130.md §1`。注意分支名是 **`usb-testing`**（gregkh/usb），不是 `usb-next`；既有报告 `reports/upstream-ready-check-20261203.md §R9` 提示 `usb-next` 上 `drivers/usb/roles/class.c` 已漂（`8ea703e63ffb…`），v18 重切时按 usb-testing 现取。
+对照 v17 现状：基座 = torvalds **v7.4-rc5**（`fe6ff8d5d675`），见 `patches/upstream/dwc3-v17-20261130/README.md` 与 `archive/20261219-reports-old/dwc3-v17-rebase-20261130.md §1`。注意分支名是 **`usb-testing`**（gregkh/usb），不是 `usb-next`；既有报告 `archive/20261219-reports-old/upstream-ready-check-20261203.md §R9` 提示 `usb-next` 上 `drivers/usb/roles/class.c` 已漂（`8ea703e63ffb…`），v18 重切时按 usb-testing 现取。
 
 **全文（逐字，供答复起草时对照，勿再引用进回信）**
 
@@ -248,7 +248,7 @@ Thinh
 
 - **ping-04 必须取消**：`out/mail-20261209/CALENDAR.tsv` 的 `out/mail-20261209/ping-04-dwc3-v17.txt`（原排 2026-12-16，To Thinh，Cc 8 个）—— 维护者刚回信，再发 ping = 严重减分。**本轮不要发任何信**（发信只由父会话在用户批后做）。
 - 回信必须是 **reply-all 且带 In-Reply-To `<ayHJ_BFwMt5vPJWV@vbox>`**（线程不散；Cc 至少保留 gregkh / linux-usb / robh / krzk+dt / conor+dt / devicetree / linux-arm-msm / linux-kernel）。
-- v18 下次投递补 **Felipe Balbi `<balbi@kernel.org>` 与 Heikki Krogerus `<heikki.krogerus@linux.intel.com>`**（`reports/upstream-routing-audit-20261203.md §388`：yaml 的 get_maintainer 与 `roles/` 实际审阅人；v17 未 Cc）。
+- v18 下次投递补 **Felipe Balbi `<balbi@kernel.org>` 与 Heikki Krogerus `<heikki.krogerus@linux.intel.com>`**（`archive/20261219-reports-old/upstream-routing-audit-20261203.md §388`：yaml 的 get_maintainer 与 `roles/` 实际审阅人；v17 未 Cc）。
 - 回信只答评审、不夹带 v18 计划细节/排期/门禁（等真发 v18 时在 cover 里说，且 cover 必须自己短）。
 
 ---
@@ -305,7 +305,7 @@ for mid in 20260311192118.hpf6nujgikytngvl@synopsys.com 20260313221402.nk3e5od5q
 sed -n '36,100p' patches/upstream/dwc3-v17-20261130/v17-0000-cover-letter.patch
 sed -n '95,200p' patches/upstream/dwc3-v17-20261130/v17-0003-*.patch
 grep -n 'ping-04' out/mail-20261209/CALENDAR.tsv
-sed -n '160,200p' reports/upstream-ready-check-20261203.md
+sed -n '160,200p' archive/20261219-reports-old/upstream-ready-check-20261203.md
 sed -n '60,75p' TASKS/UPSTREAM.md
 ```
 

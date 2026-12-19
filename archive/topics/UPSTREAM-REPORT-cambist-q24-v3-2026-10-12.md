@@ -45,10 +45,10 @@
 
 ## 6. 本地证据索引
 
-- 受控差分 + 死法：`reports/q24-noc-20261012.md`（§2 NoC 否证、§3 自恢复复位）
-- 死法取证 + 触发矩阵：`reports/q24-r9-20261012.md`（§4 PMIC/WDT、§5 矩阵）
-- 机制轮：`reports/q24-mech-20261012.md`（GPU PM 否定、末帧 dispcc）
-- H1 DT 臂否证：`reports/q24-h1-result-20261012.md`（+ `patches/q24-h1-cambist-dt.patch`）
+- 受控差分 + 死法：`archive/20261219-reports-old/q24-noc-20261012.md`（§2 NoC 否证、§3 自恢复复位）
+- 死法取证 + 触发矩阵：`archive/20261219-reports-old/q24-r9-20261012.md`（§4 PMIC/WDT、§5 矩阵）
+- 机制轮：`archive/20261219-reports-old/q24-mech-20261012.md`（GPU PM 否定、末帧 dispcc）
+- H1 DT 臂否证：`archive/20261219-reports-old/q24-h1-result-20261012.md`（+ `patches/q24-h1-cambist-dt.patch`）
 - 纪律：`PITFALLS #209`（自恢复复位、无需 POR）、`#210`（NoC 否证）、`#211`（PMIC/WDT）、`#212`（最小触发=配对）
 ## 7. 邮件正文（最终版，纯 ASCII，与 `~/文档/elden-upstream-v3-email.txt` 和 `out/q24-regression-v3-email.txt` 一致）
 

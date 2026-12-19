@@ -3,7 +3,7 @@
 #
 # 取代（不是删除）`scripts/sysroot-add-debs.sh` 与 `scripts/sysroot-add-droidloom-deps.sh`：
 #   那两个走 `chroot /opt/elden/arm64-trixie && apt-get download`，因此**必须 root** ⇒ 子代理 lane 被堵
-#   （reports/build-env-cross-vs-podman-20261128.md §2 的「权限」一行）。本脚本改走 `apt-get -o Dir=<sysroot>/.apt`，
+#   （archive/20261219-reports-old/build-env-cross-vs-podman-20261128.md §2 的「权限」一行）。本脚本改走 `apt-get -o Dir=<sysroot>/.apt`，
 #   与 `rootfs/build-sysroot.sh` 同一套机制，因此**普通用户即可**。
 #
 # 用法：

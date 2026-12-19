@@ -31,7 +31,7 @@
 每个 dxe 目录的**文本三件已入库**：`build.log` `manifest.txt` `SHA256SUMS`（`git ls-files 'reports/artifacts/uefi-dxe*20261104*'` → 各 11 份）。
 已入库的 `SHA256SUMS` 覆盖 4 个文件（`cd <dir> && sha256sum -c SHA256SUMS` → 11/11 目录全 OK）：
 `SM8750_EFI.fd`、`BootShim.bin`、`kernel.bin`、`uefi-v0.img`。
-**未登记 sha 的 4 个**：`bootpayload.bin`、`payload-v2aligned.bin`、`payload-v2aligned.bin.gz`、`lenovo-y700g4-v3.img`（不在 SHA256SUMS 里，只有 `payload-v2aligned.bin` 被 `reports/uefi-payload-execution-20261104.md:82`/`scripts/uefi-repack-v2aligned.py` 提到名字；`lenovo-y700g4-v3.img` 仅出现在 `scripts/uefi-build-variant.sh`）。
+**未登记 sha 的 4 个**：`bootpayload.bin`、`payload-v2aligned.bin`、`payload-v2aligned.bin.gz`、`lenovo-y700g4-v3.img`（不在 SHA256SUMS 里，只有 `payload-v2aligned.bin` 被 `archive/20261219-reports-old/uefi-payload-execution-20261104.md:82`/`scripts/uefi-repack-v2aligned.py` 提到名字；`lenovo-y700g4-v3.img` 仅出现在 `scripts/uefi-build-variant.sh`）。
 ⇒ 缺口 A：这 4 类中间件既无 sha 也无入库，属「可重生成但指纹未留」。
 
 ### 1.4 与最近提交「vk 身份表收录本轮 8 个 out/uefi-*.img」的一致性
@@ -43,7 +43,7 @@
 - **只是「按名字收录」，不是「sha 收录」**：新增行的形状是
   `(no-payload)\tuefi-….img\t-\t(无内核载荷)…\tskip`（`versions/vk-kernel-identity.tsv:76-83`，表头 11 列见 `:1`）——`kbin_sha`/`src_sha` 列**全空**，flag=`skip`。这张表是「内核身份表」，UEFI 镜像无内核载荷故 skip，**没有 sha 字段可用**。
 - **out/ 侧 sha 未登记在任何受管文本里**：`out/*.img` 被 `.gitignore` 的 `/out/*`+`!/out/*.manifest` 挡住（`git ls-files out/uefi-20261104-dxe.img` 空）；`sha256sum out/uefi-20261104-dxe.img` = `d1727231…`，`git grep d1727231` → 0 命中。
-  唯一例外是坏消息里的好消息：`reports/uefi-payload-execution-20261104.md:44-49,101` 记了这 8 个镜像的**8 位 sha 前缀**，逐个与实测一致（fca136d9/23f1cbdb/351640e2/e18f0be4/ce3292d4/daf8d891/e5aa7164、v2aligned 3724ce34）⇒ **8 个已被「报告内 8 位前缀」事实登记**。
+  唯一例外是坏消息里的好消息：`archive/20261219-reports-old/uefi-payload-execution-20261104.md:44-49,101` 记了这 8 个镜像的**8 位 sha 前缀**，逐个与实测一致（fca136d9/23f1cbdb/351640e2/e18f0be4/ce3292d4/daf8d891/e5aa7164、v2aligned 3724ce34）⇒ **8 个已被「报告内 8 位前缀」事实登记**。
 - **后续提交 9bcf0b6/1e613ee 的 11 个 dxe 镜像连前缀都没有**：`out/uefi-20261104-dxe{,2..11}.img` 实测 sha 前缀（d1727231/dd3ca219/f2a9e4b9/c6b93b25/9d74be12/9e4dffcd/8fb6755a/3364d61e/a8f0fc0e/bfd04e84/400206d7）**`git grep` 全 0 命中**；身份表也只有名字行（`versions/vk-kernel-identity.tsv:78-88`，即 dxe 到 dxe11 共 11 行）。
   `reports/artifacts/uefi-boot-20261103-dxe*/` 里只有 `boot.txt`（ABL 日志），**没有 SHA256SUMS**。
 
@@ -96,13 +96,13 @@
 
 | 文件 | INDEX.md | PROGRESS.md | TASKS/README.md |
 |---|---|---|---|
-| reports/uefi-next-step-decision-20261103.md | 0 | 0 | **1** |
-| reports/uefi-posctrl-20261103-summary.md | 0 | 0 | **1** |
-| reports/uefi-payload-execution-20261104.md | 0 | 0 | **3** |
-| reports/uefi-posctrl-linux-entry-20261103.md | 0 | 0 | 0 |
-| reports/uefi-mail-triage-20261103.md | 0 | 0 | 0 |
-| reports/uefi-github-scan-20261103.md | 0 | 0 | 0 |
-| reports/uefi-external-scan-20261103.md | 0 | 0 | 0 |
+| archive/20261219-reports-old/uefi-next-step-decision-20261103.md | 0 | 0 | **1** |
+| archive/20261219-reports-old/uefi-posctrl-20261103-summary.md | 0 | 0 | **1** |
+| archive/20261219-reports-old/uefi-payload-execution-20261104.md | 0 | 0 | **3** |
+| archive/20261219-reports-old/uefi-posctrl-linux-entry-20261103.md | 0 | 0 | 0 |
+| archive/20261219-reports-old/uefi-mail-triage-20261103.md | 0 | 0 | 0 |
+| archive/20261219-reports-old/uefi-github-scan-20261103.md | 0 | 0 | 0 |
+| archive/20261219-reports-old/uefi-external-scan-20261103.md | 0 | 0 | 0 |
 | RESOURCES/sessions/2026-11-03-Project-SunUEFI复用盘点.md | 0 | 0 | 0 |
 | TASKS/sessions/2026-11-04-UEFI载荷首次被执行.md | 0 | 0 | **1** |
 | PITFALLS/sessions/2026-11-04-UEFI-DxeCore从未启动.md | 0 | 0 | **1** |
@@ -114,9 +114,9 @@
 - **RESOURCES/README.md ＝ 已覆盖**：`:80` 有「★2026-11-03 增第二路线（Project-SunUEFI）」正文，`:231` 把该 session 文件列入表。
 - **INDEX.md ＝ 遗漏且指针过期**：全文 0 处提到上述任何报告；`:189` 现状快照仍写「当前口径与四臂判别结果只读 `TASKS/README.md` §5（**11-01/11-02 块**）」——TASKS §5 现在已有 11-03/11-04 三块，指针口径已落后。
 - **PROGRESS.md ＝ 遗漏**：里程碑表最大日期 = `| 2026-11-02`（`grep -oE '^\| 2026-1[0-9]-[0-9]{2}' PROGRESS.md | sort -u | tail -1`），`grep -n '2026-11-0[34]' PROGRESS.md` → **0 行**；文件 mtime `Nov 2 13:28`。即 11-03（判据纠正/下一步决策）与 11-04（载荷执行/DXE）两条里程碑在公开面完全缺失。
-- **子报告（mail/github/external-scan、posctrl-linux-entry）无顶级指针 ＝ 可接受**：它们都被 `reports/uefi-next-step-decision-20261103.md` / `reports/uefi-posctrl-20261103-summary.md` / `reports/uefi-payload-execution-20261104.md` 引用，而后者已被 TASKS §5 收录；INDEX §2 的「跨角度写主角度一个文件」规则允许这种聚合引用（doctor §8 `reports/ 无孤儿报告` 也 PASS）。
+- **子报告（mail/github/external-scan、posctrl-linux-entry）无顶级指针 ＝ 可接受**：它们都被 `archive/20261219-reports-old/uefi-next-step-decision-20261103.md` / `archive/20261219-reports-old/uefi-posctrl-20261103-summary.md` / `archive/20261219-reports-old/uefi-payload-execution-20261104.md` 引用，而后者已被 TASKS §5 收录；INDEX §2 的「跨角度写主角度一个文件」规则允许这种聚合引用（doctor §8 `reports/ 无孤儿报告` 也 PASS）。
 
-**缺失登记项汇总**：INDEX.md `:189` 口径过期（必须补）；PROGRESS.md 缺 11-03/11-04 两条里程碑（建议补）；`reports/uefi-posctrl-linux-entry-20261103.md` 在 SSOT 级无独立指针（建议补一行，非硬缺口）。
+**缺失登记项汇总**：INDEX.md `:189` 口径过期（必须补）；PROGRESS.md 缺 11-03/11-04 两条里程碑（建议补）；`archive/20261219-reports-old/uefi-posctrl-linux-entry-20261103.md` 在 SSOT 级无独立指针（建议补一行，非硬缺口）。
 
 ## 4. HISTORY/days/2026-11-03.md 对最新 4 个提交的覆盖
 
@@ -141,7 +141,7 @@
 
 | # | 项 | 动作（可直接粘贴） | 验收 |
 |---|---|---|---|
-| M-1 | `INDEX.md` 口径过期：`:189` 仍写「当前口径与四臂判别结果只读 `TASKS/README.md` §5（**11-01/11-02 块**）」 | 改成「…只读 `TASKS/README.md` §5（**11-03/11-04 块**；11-01/11-02 已下沉）」；并在 §2 报告索引里加一行 `reports/uefi-payload-execution-20261104.md`、`reports/uefi-posctrl-20261103-summary.md` | `grep -n '11-0[34]' INDEX.md` 非空；`./scripts/check-doctor.sh` §7/§8 仍 `[ok]` |
+| M-1 | `INDEX.md` 口径过期：`:189` 仍写「当前口径与四臂判别结果只读 `TASKS/README.md` §5（**11-01/11-02 块**）」 | 改成「…只读 `TASKS/README.md` §5（**11-03/11-04 块**；11-01/11-02 已下沉）」；并在 §2 报告索引里加一行 `archive/20261219-reports-old/uefi-payload-execution-20261104.md`、`archive/20261219-reports-old/uefi-posctrl-20261103-summary.md` | `grep -n '11-0[34]' INDEX.md` 非空；`./scripts/check-doctor.sh` §7/§8 仍 `[ok]` |
 | M-2 | `reports/artifacts/uefi-dxe*-20261104/` **11 目录 226 MB 裸未跟踪**（既未入库也无 ignore 规则 ⇒ 每次 `git status` 88 行噪声） | 二选一（建议 a）：**(a) 只入库「可复现身份」三件**：每目录只 `git add` `BootShim.bin`+`manifest.txt`+`SHA256SUMS`（合计 <100 KB），其余 `.img/.bin/.fd` 加 ignore：在 `.gitignore` 末段追加 `reports/artifacts/uefi-dxe*-20261104/*.img`、`*.bin`、`*.gz`、`*.fd`（**逐目录点名**，与既有 `uefi-ddr-20261101/*.img` 风格一致）；**(b) 全量入库**（226 MB，不可逆地撞仓库体量，不推荐） | `git status --porcelain \| grep -c uefi-dxe` = 0；`du -sh .git` 增量 <1 MB |
 | M-3 | `HISTORY/days/2026-11-03.md` 落后：首行写「13 条」，实际 11-03 提交 **23** 条，被点名的 `cc6c16f/1e613ee/c716521/9bcf0b6` 全缺 | 跑生成器（**勿手改**，`scripts/gen-history.sh:9` 自述派生物）：`scripts/gen-history.sh && git diff --stat HISTORY/` | 首行变「23 条」；4 个 hash 各命中 1 次；`scripts/gen-history.sh --check` rc=0；`check-doctor` §10 warn 消失 |
 
@@ -150,7 +150,7 @@
 | # | 项 | 动作 |
 |---|---|---|
 | S-1 | `PROGRESS.md` 公开面缺 11-03（判据纠正 + 下一步裁决）与 11-04（载荷执行 / DXE 卡点）两条里程碑（`grep -n '2026-11-0[34]'` = 0 行，mtime 停在 Nov 2） | 在里程碑表末尾（现有最大日期行 `\| 2026-11-02`）之后追加两行：11-03 =「UEFI 三线核查后裁决 + 载荷可执行性重定位（9 发零写盘）」、11-04 =「载荷首次被执行→Mu PrePi 走完→**DxeCore 未启动（LZMA 段）**」，各带 `reports/` 指针 |
-| S-2 | `reports/uefi-posctrl-linux-entry-20261103.md` 在 SSOT 级无独立指针 | 不必单独登记（已被 `uefi-posctrl-20261103-summary.md` 聚合引用，doctor §8 「无孤儿报告」PASS）；若要登记就并进 M-1 的同一行 |
+| S-2 | `archive/20261219-reports-old/uefi-posctrl-linux-entry-20261103.md` 在 SSOT 级无独立指针 | 不必单独登记（已被 `uefi-posctrl-20261103-summary.md` 聚合引用，doctor §8 「无孤儿报告」PASS）；若要登记就并进 M-1 的同一行 |
 | S-3 | 本轮 `.pi/plans/next/` 三份 lane 交付物未入库 | 按用户习惯决定：入 `.pi/plans/` 或仅作临时件；若要留档建议 `git add .pi/plans/next/` |
 
 ### 5.3 无需动作（已核）

@@ -1,10 +1,10 @@
 # arm-smmu: trust the masks of live SMRs（v0 备件，**未发**）
 
-> 台账条目：`.pi/pending/ledger.jsonl` **D9**。结论来源 = `reports/preserve-abi-upstream-research-20261204.md` §更正C
-> 与 `reports/m-series-preserve-mask-prep-20261204.md` §更正1/3（父代理 20:3x 复核发现上游已有 QC 保 boot SMR 的导入循环）。
+> 台账条目：`.pi/pending/ledger.jsonl` **D9**。结论来源 = `archive/20261219-reports-old/preserve-abi-upstream-research-20261204.md` §更正C
+> 与 `archive/20261219-reports-old/m-series-preserve-mask-prep-20261204.md` §更正1/3（父代理 20:3x 复核发现上游已有 QC 保 boot SMR 的导入循环）。
 > **状态：只备料，未发信/未建 MR**（投递需 `TASKS/UPSTREAM.md` §7 + `scripts/send-approval.sh` 逐次批准）。
 > **2026-12-04 21:2x 评估结论 = HOLD（不投）**：编译已过、上机无判别力、无 reproducer。
-> 全文 = `reports/d9-upstream-readiness-eval-20261204.md`（含 §6 两处缺陷修正与 §5 三条最小可信化路径）。
+> 全文 = `archive/20261219-reports-old/d9-upstream-readiness-eval-20261204.md`（含 §6 两处缺陷修正与 §5 三条最小可信化路径）。
 
 ## 三问门
 
@@ -32,7 +32,7 @@ if (mask & ~smmu->smr_mask_mask) {   /* arm-smmu.c:1463-1466 */
 "we may have live SMRs by now; tread carefully..."，但那条路径只是「跳过一次探测」，没有把活 SMR 的 mask 并进
 `smr_mask_mask`；「一个空闲 SMR 都不剩」时更直接 `return`，`smr_mask_mask` 保持空值。
 
-本机实测（fork 的 preserve 分支，见 `reports/vk200-preserve-mask-20261204.md`）同一族判据给出 22 条
+本机实测（fork 的 preserve 分支，见 `archive/20261219-reports-old/vk200-preserve-mask-20261204.md`）同一族判据给出 22 条
 `SMR mask … out of range for SMMU`；把导入的 mask 并进 `smr_mask_mask` 后 **22→0**、iommu group 26→35、
 fastrpc compute-cb 0→15。本备件是把同一件事按**上游既有代码路径**重写（不含 fork 的 DT 属性、不含任何平台判断）。
 
@@ -86,4 +86,4 @@ python3 scripts/msg-style-check.py <本目录>/0001-*.patch            # 期望 
 | 2026-12-04 21:04 | `eb7d6ffd…`（2753 B） | `bd0d9161…0d1fd9e1`（2821 B） | commit message 删掉一行“实测报文” `SMR mask 0x3f00 out of range for SMMU (0x7f00)`，改为描述 + 一句自答（固件写坏的位）；补上“全表占满时 `smr_mask_mask` 为空”的事实。**代码逐行未变**（`1 file changed, 18 insertions(+)`） | ① 那行报文全仓/全网都查不到出处（`reports/`、`out/`、trial dmesg 零命中）⇒ 属无证据举例，硬线不允许；② 重生成以消除“承报 `36 lines checked` 与文件 72 行对不上”的不确定性（旧件与新件都报同样的 3 条 trailing whitespace = perl 5.40 对空 context 行的**误报**，不是补丁缺陷，见上节方法学） |
 
 复跑（新件）：`sha256sum` + `checkpatch --strict --ignore TRAILING_WHITESPACE` + `scripts/msg-style-check.py` 全绿；命令见
-`reports/d9-upstream-readiness-eval-20261204.md` §8。评估结论（HOLD）与上机无判别力的证据链见同一篇 §3/§5。
+`archive/20261219-reports-old/d9-upstream-readiness-eval-20261204.md` §8。评估结论（HOLD）与上机无判别力的证据链见同一篇 §3/§5。

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # gate-board-dts-pure-upstream.sh — 纯上游 schema 下的板级 DTS 诊断数门（T82 第一件，2026-12-01）
 #
-# 为什么有这个：reports/driver-dt-upstream-conformance-20261201.md §2 证明日常线的
+# 为什么有这个：archive/20261219-reports-old/driver-dt-upstream-conformance-20261201.md §2 证明日常线的
 # 「dtbs_check 绿」是**自证**的 —— 树里自带的 6 个新 binding + 改过的 binding 把 44 条本该
 # 出现的 schema 诊断兜住了。把 schema 换回上游原样后，真实差集是另一组数字（run C）。
 # 那组数字当时是手敲三条脚本（/tmp/dtcon/run{,B,C}.sh）跑出来的，没有门：本地 binding 再
@@ -24,7 +24,7 @@
 # 白名单（T82 第二件，2026-12-01）:
 #   哪些本地 binding 是**明知没有上游出口、故意留着**的，记在
 #   versions/dt-local-binding-whitelist.tsv（path/kind/reason/reopen_when/owner_report 五列，
-#   逐条带可判的重开条件；来源 = reports/local-binding-audit-20261201.md 的 8 个 keep-local）。
+#   逐条带可判的重开条件；来源 = archive/20261219-reports-old/local-binding-audit-20261201.md 的 8 个 keep-local）。
 #   --whitelist 在 run C（纯上游 schema）之上把这 8 个 binding 回填，再跑一轮 run W：
 #     白名单外诊断 = run W 数（这些才是该继续往上游化/修 DT 的真差集，未来 ratchet 的对象）
 #     白名单内诊断 = run C 数 − run W 数（白名单件兜住的诊断，恒可核对相加 = 全量）
@@ -109,7 +109,7 @@ INJECT="${GATE_PURE_INJECT_BROKEN_DTS:-0}"
 # 来源 = `git -C <tree> diff --name-status v7.3.6-base HEAD -- Documentation/devicetree/bindings`
 # （报告 §6 C6 只逐条列了 6 个新增文件，对被改文件写的是「M 23 个」；本树实测是 **18 个 M**
 #  —— 18 + 6 = 24 个 —— 报告里那个 23 与实测不符，以这里逐条的 18 个为准，见
-#  reports/t82-pure-upstream-gate-20261201.md）。改 binding 后请同步这个数组。
+#  archive/20261219-reports-old/t82-pure-upstream-gate-20261201.md）。改 binding 后请同步这个数组。
 LOCAL_MODIFIED_BINDINGS=(
 	Documentation/devicetree/bindings/arm/qcom.yaml
 	Documentation/devicetree/bindings/clock/qcom,sm8750-gcc.yaml

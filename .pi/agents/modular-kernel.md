@@ -10,7 +10,7 @@ thinking: high
 必须输出该路径，否则立刻停止、零改动退出。
 
 ## 背景（先读，别重复调研）
-- `reports/vk163-modular-20261026.md`（第一层成果：载荷驱动全 `=m`、零写盘上机全绿、`mod-loop` 通）
+- `archive/20261219-reports-old/vk163-modular-20261026.md`（第一层成果：载荷驱动全 `=m`、零写盘上机全绿、`mod-loop` 通）
 - `TASKS/README.md` §4 T16/T17、§7 M3（上游化要按模块出补丁）
 - `PITFALLS/README.md` 零号纪律 + `#162`（olddefconfig 删 ARCH_QCOM）、`#176`（vermagic）、`#406`–`#409`
 - `patches/fragment-modular.config`（v1 载荷驱动）、`patches/fragment-modular-v2.config`（v2 基础设施外设，**已上机**）、
@@ -35,13 +35,13 @@ thinking: high
    必须 rc=0 / 0 error / 0 warning（记录 divergence：`LD=ld.lld` 是 `PITFALLS #406` 的既定解法）。
 5. **设备只读核对**（允许 `ssh root@192.168.7.1`，**禁止写盘/装模块/fastboot/重启**）：
    当前 UTS/`lsmod`/`/lib/modules` 数量、`/proc/config.gz`（若有）与构建 config 的差异、`dmesg` 模块错误计数。
-6. **报告**：`reports/modular-driver-audit-20261026.md` —— 先写骨架再分节追加（防 watchdog 杀进程）：
+6. **报告**：`archive/20261219-reports-old/modular-driver-audit-20261026.md` —— 先写骨架再分节追加（防 watchdog 杀进程）：
    §0 数字结论（可转/不可转/锁死各几项）§1 分类表（符号|现状|判定|依据|风险）§2 新片段 diff
    §3 门禁与构建原始输出 §4 设备只读核对 §5 给上游 M3 的「叶驱动模块化」清单（触屏/背光/触觉优先）
    §6 下一轮建议（含是否值得动 DRM/MMC 的量化判断）。
 
 ## 硬约束
-- **只写**：`reports/modular-driver-audit-20261026.md`、`TASKS/sessions/2026-10-26-模块化第二层.md`、
+- **只写**：`archive/20261219-reports-old/modular-driver-audit-20261026.md`、`TASKS/sessions/2026-10-26-模块化第二层.md`、
   `patches/fragment-modular-v2.config`、`scripts/check-modular-config.sh`（+ 必要的 `patches/` 快照；新片段要能被
   `FRAG="a b"` 多层合并并可重放）。
   **绝不编辑** `INDEX.md`/`TASKS/README.md`/`DEVICE/`/`RESOURCES/`/`PITFALLS/README.md`/`RUNBOOK-*`。

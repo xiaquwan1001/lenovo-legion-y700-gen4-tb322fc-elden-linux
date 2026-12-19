@@ -31,4 +31,4 @@ ssh root@192.168.7.1 'uptime -p; cat /proc/sys/kernel/random/boot_id'   # 连续
 - 「设备没反应」的第一嫌疑 = **命令没发出去**，不是内核/ABL。判据 = `boot_id` 是否变 + 设备侧日志；
   静态判断（`kallsyms` 有没有钩子）永远排在这两条之后（承 #690/#701 的旧错因）。
 - 修好后实测：Linux → BL **18–19 s**；BL → Linux（`fastboot boot` 零写盘）**21–29 s** 到 SSH；
-  闭环脚本 `scripts/autotest-cycle.sh`，详见 `reports/autonomous-test-cycle-20261125.md`。
+  闭环脚本 `scripts/autotest-cycle.sh`，详见 `archive/20261219-reports-old/autonomous-test-cycle-20261125.md`。

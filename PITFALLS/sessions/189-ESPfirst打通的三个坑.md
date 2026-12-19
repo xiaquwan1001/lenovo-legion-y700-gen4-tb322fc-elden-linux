@@ -1,6 +1,6 @@
 # 189 — 路线 B（ESP-first）打通路上踩到的三个坑：`BootIntoFastboot` 写死、`extra_cmdline` 不生效、面板不是证据通道
 
-日期：2026-11-08 · 线：G1-29 · 正文：`reports/uefi-espboot-r58b-success-20261108.md`
+日期：2026-11-08 · 线：G1-29 · 正文：`archive/20261219-reports-old/uefi-espboot-r58b-success-20261108.md`
 
 ## #565 本树 `LinuxLoader` 把 `BootIntoFastboot = TRUE` **写死**，`fastboot boot` 起的 UEFI 件永远进不了 `BootLinux`
 

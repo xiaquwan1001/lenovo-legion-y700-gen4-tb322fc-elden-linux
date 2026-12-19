@@ -65,7 +65,7 @@ REGISTRY = [
         "id": "HR-004",
         "title": "fastboot --set-active（搬 type GUID，非幂等）",
         "patterns": [r"\bfastboot\b[^\n]*--set-active\b"],
-        "docs": "reports/bootloader-slotguid-brick-20261121.md；PITFALLS #673/#706；scripts/gpt-slot-flip-active.py 头注",
+        "docs": "archive/20261219-reports-old/bootloader-slotguid-brick-20261121.md；PITFALLS #673/#706；scripts/gpt-slot-flip-active.py 头注",
     },
     {
         "id": "HR-005",

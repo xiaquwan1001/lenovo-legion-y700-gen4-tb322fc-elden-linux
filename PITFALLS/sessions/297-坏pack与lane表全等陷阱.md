@@ -19,4 +19,4 @@ tar: 归档文件中异常的 EOF          # 941 MB 后截断
 **只有 `0x0000/0x0400/0x0800/0x0c00` 这 4 条真的生效**。
 ⇒ 写补丁 cover / 回信时**不得**把「表已与 vendor 全等」说成「修复了 xxx」；净行为要单独一句话讲清。
 
-证据：`reports/camss-csiphy-24-delta-20261115.md` §1/§3、`patches/upstream/camss-csiphy-24-20261115/GATES.md` §0。
+证据：`archive/20261219-reports-old/camss-csiphy-24-delta-20261115.md` §1/§3、`patches/upstream/camss-csiphy-24-20261115/GATES.md` §0。

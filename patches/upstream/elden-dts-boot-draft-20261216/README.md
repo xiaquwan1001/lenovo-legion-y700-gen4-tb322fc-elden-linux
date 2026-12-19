@@ -7,7 +7,7 @@
 
 ## 1. 范围裁决变化（要求 1 的落点）
 
-`reports/dts-v10-sashiko-20261126.md` §5/§6 原裁 (A)「不扩、写进 cover」，但 §6 明写发信/改口径
+`archive/20261219-reports-old/dts-v10-sashiko-20261126.md` §5/§6 原裁 (A)「不扩、写进 cover」，但 §6 明写发信/改口径
 触发条件之一 = **人类维护者重提 core 节点**。Konrad 这次正好重提，故本稿按触发条件改为
 **补证据充分的 core boot 节点**，并保留无证据项的空缺 + 诚实依赖说明（要求 2）。
 
@@ -38,7 +38,7 @@
 | `stdout-path` / 串口 | 原厂/下游/Pengyu 三份 DT 均无 `stdout-path`；原厂只启 `uart14`（蓝牙）；本机 console 走 USB gadget `ttyGS0`。写哪个 UART 是猜 |
 | `simple-framebuffer` | `out/dwc3-v18-20261216/board-dts-v18.dts:1210-1216`：MDSS 的 `DISP_CC_MDSS_CORE_BCR` 复位会抽掉 ABL 交接的 framebuffer，故工作 DT 故意不描述；显示/fbcon 随 panel 系列来 |
 | USB | 两个 Type-C 连接器共享 HS 数据总线，依赖在飞的 dwc3/mux 系列（`M3`）；不写猜测形状 |
-| `reserved-memory/splash_region` | 属显示交接；且上游会有 `unit_address_vs_reg` 冲突（已知，见 `reports/driver-dt-upstream-conformance-20261201.md:115`），本稿不铺显示 |
+| `reserved-memory/splash_region` | 属显示交接；且上游会有 `unit_address_vs_reg` 冲突（已知，见 `archive/20261219-reports-old/driver-dt-upstream-conformance-20261201.md:115`），本稿不铺显示 |
 | camera PMIC 真实输入轨 | 布线未文档化（v10 已声明）；保留固定 regulator 占位，只更新注释。**注意**：`patches/upstream/elden-dts-delta-v2-prep-20261206/` 的 one-line 占位注释若先落地，本稿的注释应与之一致后 rebase |
 
 ## 5. 本地门禁读数（2026-12-16，草稿轮）

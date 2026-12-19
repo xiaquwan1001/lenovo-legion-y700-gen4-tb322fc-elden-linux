@@ -7,7 +7,7 @@
     - **层③ codec=0**：`MediaCodecList` 恒 0 ⇒ `NuPlayer: Failed to create audio/vorbis decoder`。两个原因叠加：**(a)** vendor `/vendor/etc/media_codecs_google_*.xml` 只有 `OMX.google.*`，而 `Codec2InfoBuilder`（`sfplugin/Codec2InfoBuilder.cpp:534`）要求 XML 有 `c2.android.*` 条目才认 Codec2 软件编解码器（否则 `component '...' not found in xml` → 跳过）⇒ 用 AOSP `frameworks/av/libstagefright/data/media_codecs_google_c2_{audio,video,telephony}.xml` 覆盖；**(b)** **`debug.stagefright.ccodec=0`**（Waydroid 写死在宿主 `/var/lib/waydroid/waydroid_base.prop`，由 lxc.py `props.append("debug.stagefright.ccodec=0")` 生成）⇒ `Codec2InfoBuilder` 的 `switch(option)` **`case 0: continue`** 跳过全部 Codec2 codec。**修**：`waydroid_base.prop` 里改 `=4`。**这一条最能解释「重启 mediaserver 后 codec=53、重启容器又回 0」的诡异现象——别误判成 boot race。**
     - **层④ 解码器 start 失败 err=-12**：`TestCodec` configure OK 但 start 全 FAIL；日志 `CCodecBufferChannel: ... allocatorID 16`（=DMABUFHEAPS）+ `E DMABUFHEAPS: No ion heap of name system exists` + `start: cannot allocate memory at all` + `NO_MEMORY`。真根因 = 容器**无 `/dev/dma_heap`**：宿主 `system_heap.ko` 未加载（无 `/dev/dma_heap/system`）且 LXC `config_nodes` 未挂。**修**：宿主 `modprobe system_heap`（并写 `/etc/modules` 持久）+ `lxc.mount.entry = /dev/dma_heap dev/dma_heap none bind,create=dir,optional 0 0`。注意 PITFALLS #130：**只加 `system_heap`，不要加载 `cma_heap`**（后者造 `/dev/dma_heap/reserved` 会干扰 libcamera）。
     - **操作坑**：(1) vendor.img **满盘 0 空间**，`open(w)` 原地改文件会 `ENOSPC` 截成 0 字节——改 `/vendor` 一律走 bind mount，别动镜像（本轮曾误截，已从备份还原校验）。(2) `lxc.mount.entry` 的 `create=file` 在**只读** `/system`/`/vendor` 上，仅当目标文件**已存在**才成功；新造 rc 文件必然失败并让 LXC 「Failed to setup mount entries」（`blank_screen.rc` 能挂是因为镜像里本就有该文件）。要给 init 加 action，可**追加到已 bind 的既有 rc**（如 `/root/wd/blank_screen.rc`）。(3) `setprop ctl.restart media` 在服务处于 `init.svc.media=stopping` 时不生效；要强制重建用 `kill -9 $(pidof mediaserver)`。(4) 裸 `app_process` 跑 `MediaPlayer` 会因无 `Context` 在 `setDataSource→FileUtils.convertToModernFd` NPE——MediaPlayer 整链只能用真 app（如 DeskClock timer）测。
-    - 全量配方/持久化清单/构建侧收口建议：`reports/container-audio-20261011.md`；测试工具 `scripts/wd-audio-test/`。
+    - 全量配方/持久化清单/构建侧收口建议：`archive/20261219-reports-old/container-audio-20261011.md`；测试工具 `scripts/wd-audio-test/`。
 
 190. **★Waydroid 镜像（lineage-20 `m vendorimage`）在本树重建的 3 个必须先修的树漂移（2026-10-11 实机出镜像）。**
     - **① 必须先 `apply-waydroid-patches`**（`/mnt/Samsung/waydroid-build`，envsetup 后为 shell 函数）。
@@ -43,8 +43,8 @@
 
 ## 索引回填（编号 258）：603 判容器有没有网唯一判据 = 容器内 HTTP 码
 
-**#258** 校园网 ICMP 出站被拦 ⇒ 宿主 `ping 8.8.8.8` 也 100% loss，容器跟着「假不通」；容器 `/etc/resolv.conf` 本来就是 No such file（DNS 由 netd/dnsmasq 下发）。判据：`waydroid shell -- curl -s -o /dev/null -w '%{http_code}\n' -m 8 https://www.baidu.com`（期望 200）。`github.com` 不通是上游被墙，不是容器坏。原文：reports/droidloom-feasibility-20261110.md
+**#258** 校园网 ICMP 出站被拦 ⇒ 宿主 `ping 8.8.8.8` 也 100% loss，容器跟着「假不通」；容器 `/etc/resolv.conf` 本来就是 No such file（DNS 由 netd/dnsmasq 下发）。判据：`waydroid shell -- curl -s -o /dev/null -w '%{http_code}\n' -m 8 https://www.baidu.com`（期望 200）。`github.com` 不通是上游被墙，不是容器坏。原文：archive/20261219-reports-old/droidloom-feasibility-20261110.md
 
 ## 索引回填（编号 263）：608 droidloom 过不了 rootfs 属主契约
 
-**#263** droidloom 在本 rootfs 上过不了「祖先目录必须 root:root 且不可组写」契约 ⇒ L3（droidloom cell）被挡；改属主前先列受影响路径并留回退。原文：reports/droidloom-feasibility-20261110.md
+**#263** droidloom 在本 rootfs 上过不了「祖先目录必须 root:root 且不可组写」契约 ⇒ L3（droidloom cell）被挡；改属主前先列受影响路径并留回退。原文：archive/20261219-reports-old/droidloom-feasibility-20261110.md

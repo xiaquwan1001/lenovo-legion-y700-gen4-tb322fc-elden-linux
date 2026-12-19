@@ -17,7 +17,7 @@ Subject: [PROPOSAL / NOT TESTED] arm64: dts: qcom: sm8750-lenovo-elden: add flas
 `in_voltage1_label=pmk8550_vref_1p25`），53 个 `thermal_zone*` 里没有 flash LED 相关项。
 
 影响：**不影响出光**（闪光灯本体已实测可用，见
-`reports/front-camera-flash-20261019.md` §1–§2），只影响「闪光灯 NTC 温度监控 /
+`archive/20261219-reports-old/front-camera-flash-20261019.md` §1–§2），只影响「闪光灯 NTC 温度监控 /
 长时打闪的热保护观测」。上游 `leds-qcom-flash.c` 自带基于 `REG_THERM_THRSH1/2` +
 `REG_STATUS2` 的实时降流（`get_allowed_flash_current()`），所以**功能安全链不依赖这个 NTC**。
 
@@ -107,7 +107,7 @@ Subject: [PROPOSAL / NOT TESTED] arm64: dts: qcom: sm8750-lenovo-elden: add flas
 
 | 项 | 结论 |
 |---|---|
-| 闪光灯控制器绑定（`leds_qcom_flash`） | 已就位，实测可用（`reports/front-camera-flash-20261019.md` §1–§2） |
+| 闪光灯控制器绑定（`leds_qcom_flash`） | 已就位，实测可用（`archive/20261219-reports-old/front-camera-flash-20261019.md` §1–§2） |
 | `rear_flash` 的 `led-sources=<1 4>` | 与 stock 的 flash0+flash3 并联一致；寄存器实测 `0xee4e=0x09` 证实通道映射正确 |
 | `led-max-microamp` / `flash-max-microamp` / `flash-max-timeout-us` | 与 stock 的 1500 mA / 500 mA(torch) / 1280 ms 语义一致 |
 | `qcom,camera-flash` 复合节点 / `led_switch_*` | 上游用 ganged-channel + 单一 led 表达，**功能等价**，无需移植 |

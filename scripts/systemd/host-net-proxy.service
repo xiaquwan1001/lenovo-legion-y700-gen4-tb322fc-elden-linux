@@ -4,7 +4,7 @@
 #       而 Bettbox 只监听 127.0.0.1:7890 且 allow-lan: false，
 #       故必须由宿主侧做端口中继（systemd-socket-activate + systemd-socket-proxyd）。
 #       本 unit 取代手工 scripts/host-net-proxy.sh，登录即可用、Bettbox 后起能自愈。
-# 取证：reports/waydroid-proxy-systemd-20261030.md
+# 取证：archive/20261219-reports-old/waydroid-proxy-systemd-20261030.md
 #
 # 安装（用户级，无需 root）：
 #   mkdir -p ~/.config/systemd/user
@@ -29,7 +29,7 @@
 
 [Unit]
 Description=Expose Bettbox 127.0.0.1:7890 to 192.168.7.9:7897 for Waydroid container
-Documentation=file:%h/y700-elden/reports/waydroid-proxy-systemd-20261030.md
+Documentation=file:%h/y700-elden/archive/20261219-reports-old/waydroid-proxy-systemd-20261030.md
 After=default.target
 
 [Service]

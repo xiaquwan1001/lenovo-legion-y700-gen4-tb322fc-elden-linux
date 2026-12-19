@@ -16,4 +16,4 @@
 主仓被跟踪 6525 路径 / 932 MiB，其中 `reports/artifacts/` 占 798 MiB（86%），而 UEFI 试验目录里
 每个都带一份 4 MiB 的 `SM8750_EFI.fd` + `bootpayload.bin` + 5 MiB `build.log`，30 个 trial 高度重复。
 不入库后：`reports/artifacts` 由 798 MiB → 48.7 MiB，主仓 checkout 体积与 clone 时间同步下降。
-审计依据 = `reports/git-tree-audit-20261113.md` §2。
+审计依据 = `archive/20261219-reports-old/git-tree-audit-20261113.md` §2。

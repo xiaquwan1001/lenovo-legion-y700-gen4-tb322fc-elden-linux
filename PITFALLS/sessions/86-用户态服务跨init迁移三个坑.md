@@ -1,7 +1,7 @@
 # 86 · 用户态服务跨 init 迁移的三个静默坑（#397）
 
 **日期**：2026-10-25 · **pi 会话 id**：宿主会话 · **主题**：`packaging/elden-userland/` 落地时实测踩到的三个「不报错、只失效」坑
-**证据**：`reports/userland-service-inventory-20261025.md` §3.3/§3.4、`packaging/elden-userland/tools/{render.py,verify.sh}`
+**证据**：`archive/20261219-reports-old/userland-service-inventory-20261025.md` §3.3/§3.4、`packaging/elden-userland/tools/{render.py,verify.sh}`
 
 ## #397a OpenRC 服务名 ≠ systemd 单元名（依赖被静默忽略）
 

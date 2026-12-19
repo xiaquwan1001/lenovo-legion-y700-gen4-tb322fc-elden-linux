@@ -2,8 +2,8 @@
 
 > lane c。产物 = **`scripts/droidloom-rotation-check.sh`**（新文件，16→19 个键的读数契约、5 条判据、三态退出码、`--selftest` 造红造绿、`--template` 骨架）。
 > 判据**不新造语义**：全部从两份既有报告抄下来再写成可执行形式 ——
-> `reports/droidloom-rotation-20261130.md`（合成空间被首帧 configure 钉死 + 已开窗口不重配）、
-> `reports/droidloom-7479-device-20261204.md`（旋转后 `xdg_toplevel.configure` 计数 = 0）。
+> `archive/20261219-reports-old/droidloom-rotation-20261130.md`（合成空间被首帧 configure 钉死 + 已开窗口不重配）、
+> `archive/20261219-reports-old/droidloom-7479-device-20261204.md`（旋转后 `xdg_toplevel.configure` 计数 = 0）。
 > 分级：[实测] = 本机命令输出；[静态] = 报告/脚本事实；[未取证] = 本轮没有的数（写明缺什么）。
 
 ## 0. 一句话结论
@@ -65,7 +65,7 @@
 ```
 $ timeout -k 5 120 bash scripts/droidloom-rotation-check.sh --selftest ; echo RC=$?
   PASS  样本 green（造绿）rc=0 期望 0；RESULT: GREEN
-  PASS  样本 red-stale-window（用 reports/droidloom-7479-device-20261204.md §3 真读数造坏 = 阴性控制）rc=1 期望 1；命中 C2/C3/C4
+  PASS  样本 red-stale-window（用 archive/20261219-reports-old/droidloom-7479-device-20261204.md §3 真读数造坏 = 阴性控制）rc=1 期望 1；命中 C2/C3/C4
   PASS  样本 red-stale-window 的 C5 判绿（buffer 3039x1902 → dest 1013x634 两轴都是 3.000×）⇒ 该样本证的是「空间错」不是「拉伸」
   PASS  样本 red-divisor（只注入 C4 坏值）rc=1 期望 1；只 C4 红（单判据隔离）
   PASS  样本 red-display（只注入 C1 坏值）rc=1 期望 1；只 C1 红
@@ -85,7 +85,7 @@ RC=0
 
 ## 5. 拿仓内真读数复跑（样本目录随报告入库）
 
-`out/droidloom-r69/sample-7479-20261204/expr.env` 逐项标了来源（`reports/droidloom-7479-device-20261204.md` §1/§3.1/§3.2/§3.3）；**报告里没取到的一律留空**（`WINDOW_BOUNDS_BEFORE/AFTER` → SKIP，不借 54 期的数）。
+`out/droidloom-r69/sample-7479-20261204/expr.env` 逐项标了来源（`archive/20261219-reports-old/droidloom-7479-device-20261204.md` §1/§3.1/§3.2/§3.3）；**报告里没取到的一律留空**（`WINDOW_BOUNDS_BEFORE/AFTER` → SKIP，不借 54 期的数）。
 
 ```
 $ timeout -k 5 60 bash scripts/droidloom-rotation-check.sh --check out/droidloom-r69/sample-7479-20261204 ; echo RC=$?
@@ -153,4 +153,4 @@ bash scripts/droidloom-rotation-check.sh --check out/dl-rot-r69/run-XXXX
 - 脚本：`scripts/droidloom-rotation-check.sh`（`--help` 自带判据表与采集命令）
 - 自测与样本：`out/droidloom-r69/selftest.log`、`out/droidloom-r69/sample-7479-20261204/{expr.env,check.log}`
 - 上游态（含 T110 七条 keep 复核、`#106` 零回复、`#79` 已 closed）：`reports/droidloom-upstream-follow-r69-20261209.md`
-- 事实源：`reports/droidloom-rotation-20261130.md`（§1.1/§1.3/§4.1）、`reports/droidloom-7479-device-20261204.md`（§2/§3）、`TASKS/next/T73.md`、`TASKS/next/T110.md`
+- 事实源：`archive/20261219-reports-old/droidloom-rotation-20261130.md`（§1.1/§1.3/§4.1）、`archive/20261219-reports-old/droidloom-7479-device-20261204.md`（§2/§3）、`TASKS/next/T73.md`、`TASKS/next/T110.md`

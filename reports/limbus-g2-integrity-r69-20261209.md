@@ -3,8 +3,8 @@
 > **性质：纯主机侧只读**。本文件**不含任何 droidloom cell 的新数值**——凡需设备取值处一律写「**待 lane e 读数**」占位。
 > 未 ssh、未 adb、未装 APK、未改镜像。证据分级：**[实测]**（本轮主机侧跑出的原始输出）/ **[静态]**（仓内报告或用例原文）/
 > **[外证]**（公开资料，带来源）/ **[推断]** / **[待设备]**（占位，禁臆测）。
-> 先例引用不重推：`reports/c3-pi-tiers-closeout-20261110.md`、`reports/c3-spic-verdict-20261115.md`、
-> `reports/android-compat-20261026.md:110`、`reports/droidloom-app-compat-20261125.md`、`reports/droidloom-feasibility-plan-20261030.md:129,142`。
+> 先例引用不重推：`archive/20261219-reports-old/c3-pi-tiers-closeout-20261110.md`、`archive/20261219-reports-old/c3-spic-verdict-20261115.md`、
+> `archive/20261219-reports-old/android-compat-20261026.md:110`、`archive/20261219-reports-old/droidloom-app-compat-20261125.md`、`archive/20261219-reports-old/droidloom-feasibility-plan-20261030.md:129,142`。
 
 ---
 
@@ -12,7 +12,7 @@
 
 | # | 判断 | 结论 | 依据（可指回） |
 |---|---|---|---|
-| **B1** | droidloom 上能不能把 PI **测**出来（拿到一次 token 回包）？ | **能测，条件是先有 GApps + Play 服务 + 接受一次清数据** | 上游已验证 ARM64 cell 能登 Google 账号、开 Play Store（`reports/droidloom-app-compat-20261125.md:34` [静态·上游原文]）；GApps add-on 形状已核（同文 §1.2）；SPIC 件在位（`out/apk/spic-v1.4.0.apk`，11 219 447 B，sha256 `a9b0036e…3e471` [实测]） |
+| **B1** | droidloom 上能不能把 PI **测**出来（拿到一次 token 回包）？ | **能测，条件是先有 GApps + Play 服务 + 接受一次清数据** | 上游已验证 ARM64 cell 能登 Google 账号、开 Play Store（`archive/20261219-reports-old/droidloom-app-compat-20261125.md:34` [静态·上游原文]）；GApps add-on 形状已核（同文 §1.2）；SPIC 件在位（`out/apk/spic-v1.4.0.apk`，11 219 447 B，sha256 `a9b0036e…3e471` [实测]） |
 | **B2** | 测出来能不能**过** BASIC/DEVICE？ | **不能承诺**；STRONG **结构性不可能** | C3 三档：BASIC/DEVICE「不加对策必失败」+ STRONG 结构性否证（`c3-pi-tiers-closeout-20261110.md` §0/§2）；上游明文免责 *"Protected media, hardware attestation, and Play Integrity are not supported claims"* |
 | **B3** | Widevine 能做到哪一级？ | **只 ClearKey**；L3 **连库都没有**，L1 需 TEE（本机无 TEE 给 guest，且 droidloom 分配器拒绝 protected allocation） | `c3-pi-tiers-closeout-20261110.md` §3（Waydroid 侧同型：`/vendor/lib64/mediadrm/` 只有 `libdrmclearkeyplugin.so`）；`droidloom-feasibility-plan-20261030.md:129,142` |
 
@@ -45,7 +45,7 @@
 
 ### 1.2 SafetyNet Attestation
 
-- **[静态]** 已由 Google **停服**（2024 起 API 停用）⇒ 新请求拿不到有效 verdict，只作历史对照（`reports/android-compat-20261026.md:110`；`reports/c3-identity-drm-20261013.md:16`）。
+- **[静态]** 已由 Google **停服**（2024 起 API 停用）⇒ 新请求拿不到有效 verdict，只作历史对照（`archive/20261219-reports-old/android-compat-20261026.md:110`；`archive/20261219-reports-old/c3-identity-drm-20261013.md:16`）。
 - **本报告的判据因此只用 PI**；SafetyNet 若要测，只有「历史对照」意义（YASNAC 1.25 MB，`c3-identity-drm-20261013.md:74`）。
 - **否证条件**（什么新证据会让 SafetyNet 重新变成必测项）：目标 App 明确调用 `SafetyNetApi` 且其失败是硬阻断（需反编译或运行期 logcat 证据），
   或 Google 恢复该 API（无预期）。
@@ -92,7 +92,7 @@
 | G9 | L2 | key attestation 链 | 需装 KeyAttestation 类 APK（**未在位，需用户批准**）；判据 = 链中 `verified`/`deviceLocked` 与 rootOfTrust 段 | 同上 `keyattestation.txt` |
 | G10 | L0 | APK 侧 PI 依赖（**本轮已完成**） | `python3 out/limbus-r69/dex-scan.py out/limbus-static-r49-20261208/dex/classes2.dex` / `… classes.dex` / `dex-caller-xref.py …` | `out/limbus-r69/E1-E3-evidence.txt`（已落盘） |
 
-**装包纪律（L2）**：SPIC 是**单包 APK**，可走 `droidloomctl install <apk>`；split 包不支持（`reports/android-no-aosp-executable-route-20261203.md:30` [静态·`--help` 原文]）。
+**装包纪律（L2）**：SPIC 是**单包 APK**，可走 `droidloomctl install <apk>`；split 包不支持（`archive/20261219-reports-old/android-no-aosp-executable-route-20261203.md:30` [静态·`--help` 原文]）。
 装包 = 设备写操作 ⇒ 归 lane e / 用户批准，**lane d 本轮不装**。装完必须核 `pm list packages | grep -x package:com.henrikherzig.playintegritychecker`（不信 rc）。
 
 ---

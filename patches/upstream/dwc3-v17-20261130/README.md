@@ -30,7 +30,7 @@
   + `v17-000{1,2,3}-…patch`（diff 段 = v16 内容，tearline 下加 rebase 说明 + 披露段）。
 - 投递：**未发**（本轮禁止发信）。放行后建议沿用 v16 口径：`To: Thinh Nguyen`，
   `Cc: gregkh + linux-usb + robh/krzk+dt/conor+dt/devicetree/linux-arm-msm/lkml`，新线程。
-- 门禁数字（命令与原始输出见 `../../../reports/dwc3-v17-rebase-20261130.md`）：
+- 门禁数字（命令与原始输出见 `../../../archive/20261219-reports-old/dwc3-v17-rebase-20261130.md`）：
   | 门 | 结果 |
   |---|---|
   | G1 apply | `git am` 3/3 rc=0；`patch --fuzz=0 --dry-run` 3/3 rc=0，无 fuzz/offset |

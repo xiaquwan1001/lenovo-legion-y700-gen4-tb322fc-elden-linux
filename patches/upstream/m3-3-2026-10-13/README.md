@@ -3,7 +3,7 @@
 上游基线：
 - **pristine 参照 = tag 提交** `24a19b953e`（`Linux 7.3-rc7`）。
 - 本片工作树 = `build/m3-3-worktree`（分支 `m3-3/audio`，pristine `24a19b953e`，tip `17507cd07242b291f331cf37b7eec5f0cbd63725`）。
-- 规则 = `reports/upstream-policy-20261013.md`；依赖面 = `reports/m3-missing-support-matrix-20261013.md`；本片分析 = `reports/m3-3-audio-thermal-slice-20261013.md`。
+- 规则 = `archive/20261219-reports-old/upstream-policy-20261013.md`；依赖面 = `archive/20261219-reports-old/m3-missing-support-matrix-20261013.md`；本片分析 = `archive/20261219-reports-old/m3-3-audio-thermal-slice-20261013.md`。
 
 ## 补丁 —— 2 枚就绪（未发送）
 

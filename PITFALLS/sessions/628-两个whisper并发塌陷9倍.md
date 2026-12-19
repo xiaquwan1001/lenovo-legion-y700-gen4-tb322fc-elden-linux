@@ -27,4 +27,4 @@ ssh elden 'W=/var/lib/elden/voice;
 # ⇒ 29489 ms（单独跑 3255 ms）
 ```
 
-全账 = `reports/voice-bridge-partial-device-20261130.md`；前序 = `reports/voice-bridge-partial-20261130.md`（lane 主机侧实现与自测）。
+全账 = `archive/20261219-reports-old/voice-bridge-partial-device-20261130.md`；前序 = `archive/20261219-reports-old/voice-bridge-partial-20261130.md`（lane 主机侧实现与自测）。

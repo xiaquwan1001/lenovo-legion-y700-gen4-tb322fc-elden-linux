@@ -3,8 +3,8 @@
 #
 # 为什么有这个脚本（2026-12-01，用户裁决「现在就测，测不到就不要了」）：
 #   D23 的 A 案（kdump/crashkernel）此前只有口径、没有可执行件。ramoops/pstore 路线已证否
-#   （`reports/evidence-channel-20261126.md`：本机 DDR 内容不跨复位存活，ECC 780/780 不可恢复），
-#   kexec 跳转链本身在 2026-10-24 已证能到用户态（`reports/kexec-target-boots-20261024.md`）。
+#   （`archive/20261219-reports-old/evidence-channel-20261126.md`：本机 DDR 内容不跨复位存活，ECC 780/780 不可恢复），
+#   kexec 跳转链本身在 2026-10-24 已证能到用户态（`archive/20261219-reports-old/kexec-target-boots-20261024.md`）。
 #   剩下的只是「把 crashkernel= 预留 + kdump-tools 装载 + 触发 panic + 回读 vmcore」串成一条链，
 #   并且**每一步都能先离线看到命令序列**（--dry-run），避免到设备窗口才发现少一步。
 #
@@ -445,7 +445,7 @@ echo c > /proc/sysrq-trigger' || say "⑥ 触发命令的 ssh 被切断（预期
 	{ [ -n "$bid2" ] && [ "$bid" != "$bid2" ] && [ "${up1:-999999}" -lt "${up0:-0}" ]; } \
 		|| die "⑥ 换代判据不成立（boot_id 变=$([ "$bid" != "$bid2" ] && echo yes || echo no)，uptime ${up0}s→${up1}s）⇒ 设备根本没重启/没换内核，panic 没生效" 9
 	dev 180 "$READBACK_CMD" || die "⑥ 回读失败（设备回来了但取不到证据）" 9
-	say "⑥ 回读完成。判读见 reports/d23-kdump-prep-20261201.md §1 判据表"
+	say "⑥ 回读完成。判读见 archive/20261219-reports-old/d23-kdump-prep-20261201.md §1 判据表"
 }
 
 case "$PHASE" in

@@ -32,5 +32,5 @@ else if (available)       sysfs_emit_at(buf, count, "%s ", label);
 
 ## 指针
 
-`reports/m12-upstream-test-20261125.md` §4（更正 + 源码位置）、`reports/usb-charging-sdp-limit-20261125.md`
+`archive/20261219-reports-old/m12-upstream-test-20261125.md` §4（更正 + 源码位置）、`archive/20261219-reports-old/usb-charging-sdp-limit-20261125.md`
 （原结论页，已加更正块）。

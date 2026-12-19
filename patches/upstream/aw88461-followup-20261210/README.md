@@ -93,7 +93,7 @@ address with incremental patches on top, rather than as a v4.」⇒ 命名 `aw88
 ## 4. 未验证面（发前必须知道）
 
 1. **真机播放未回归**：本集把 PLL 等待 100 ms → 20 ms、静音后 10 ms → 5 ms（对齐 aw882xx）。
-   设备上 aw88461 只做过 I2C probe 取证（`reports/device-probe-20261201.md`），**没有本驱动的播放回归**；
+   设备上 aw88461 只做过 I2C probe 取证（`archive/20261219-reports-old/device-probe-20261201.md`），**没有本驱动的播放回归**；
    发前若要上机，需把驱动进内核并放一段音频，看 `dmesg` 有无 `PLL lock failed` / `amplifier ready failed`。
 2. `set_tdm_slot`/全速率/CCO_MUX/profile 控制等 10 号项未做（已在回信与封面声明为下一系列）。
 3. `PITFALLS`/`TASKS` 里的「v4」旧名作废：本目录 = 唯一真源（原 `aw88461-v4-20261210/` 已并入并删除）。

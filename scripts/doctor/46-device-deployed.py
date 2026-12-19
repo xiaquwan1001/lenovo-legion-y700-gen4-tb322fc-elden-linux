@@ -7,7 +7,7 @@
   `scripts/check-device-deployed.py`（一次只读 ssh 取全 13 项 + 落 JSON 报告），本节只做：
     A 静态（不需要设备）
       A1 `scripts/check-doctor.sh` 的 ALL 含本节、FAST 不含（需要一次 ssh ⇒ 只进全量，口径同 §36/§43）
-      A2 设计/实测报告 `reports/device-deployed-gate-20261204.md` 存在（判据口径必须能读）
+      A2 设计/实测报告 `archive/20261219-reports-old/device-deployed-gate-20261204.md` 存在（判据口径必须能读）
     B 设备（subprocess 调探针 `--json`）
       B1 探针判 PASS ⇒ 本节 PASS；判 FAIL ⇒ 本节 FAIL 并逐条列出缺项/落后 vk；
          设备不可达 ⇒ `[warn] SKIP 设备不可达（不判 PASS）`，rc=0（口径同 §36/§43）。
@@ -43,7 +43,7 @@ if '--expect-vk' in ARGV:
 
 GATE = '46-device-deployed.py'
 PROBE = os.path.join(ROOT, 'scripts', 'check-device-deployed.py')
-REPORT = 'reports/device-deployed-gate-20261204.md'
+REPORT = 'archive/20261219-reports-old/device-deployed-gate-20261204.md'
 CHECK_DOCTOR = 'scripts/check-doctor.sh'
 PROBE_TIMEOUT = 180
 

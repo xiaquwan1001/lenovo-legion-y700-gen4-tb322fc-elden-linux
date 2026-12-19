@@ -14,7 +14,7 @@
 - 门禁（本轮实跑）：pristine v7.3-rc7（`24a19b953e`）`git am` **3/3 干净**；`checkpatch --strict` 3/3
   **0E/0W/0C**；3/3 diff vs v4 逐字节相同 ⇒ v4 的 `dt_binding_check` 与 `W=1` 结论继续有效。
 - 投递：`out/mail-20261114/send-mdss-v5.log`（**4 × `Result: 250`**，`--thread` 新线程）。
-  全账 `reports/mail-send-20261114-mdss-v5.md`。
+  全账 `archive/20261219-reports-old/mail-send-20261114-mdss-v5.md`。
 - 本目录文件名为 `git format-patch` 原样输出（未按 `v5-` 前缀重命名）；同一系列的历史版本在
   `../m8-mdss-v4-20261113/`（保留作审计链，勿再投）。
 
@@ -33,7 +33,7 @@
    v4/v5 的 1/3 正文与 v3 相同却只带 `Signed-off-by`（v4 与 v5 均如此，v5 未改 1/3 故沿用）。
    若发 v6（无论删不删 3/3）应把该 Acked-by 补回。
 2. **测量边界未闭合**：`0xa000` 单变量 A/B 与「v4/v5 两枚形状」的上机验证**都没做**
-   （`reports/mdss-int2-evidence-20261113.md` §2.3 标「未证实」）。
+   （`archive/20261219-reports-old/mdss-int2-evidence-20261113.md` §2.3 标「未证实」）。
 
 ## 下一步（等回信）
 

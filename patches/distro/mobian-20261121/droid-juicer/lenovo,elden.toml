@@ -99,7 +99,7 @@ firmware = [
 # ---- F. 传感器 DSP 树（HexagonFS 根，绝对路径） ----------------------------
 # hexagonrpcd 以 `-R /usr/share/qcom/sm8750/LENOVO/TB322FC` 当 served-files 根，
 # 它要的是 sensors/{sns_reg.conf,config/,registry/}（DEVICE/README §1.2 末行 +
-# reports/modular-mobian-transition-20261026.md §4）。`files` 的 destination 用绝对
+# archive/20261219-reports-old/modular-mobian-transition-20261026.md §4）。`files` 的 destination 用绝对
 # 路径是允许的：firmware.rs:273 = PathBuf::from(extract_path).join(destination)，
 # Rust 的 join 遇绝对路径直接替换前缀 ⇒ 实际落点就是这里。
 #

@@ -3,8 +3,8 @@
 > 为什么有 v16：sashiko 2026-11-25T08:29:30Z 对 v15 1/3 报两条 `[Low]`
 > （`incomplete endpoint schema under port@0`、`inter-version changelog above tearline`），
 > 同一时段 08:31:24Z 的系列小结判 **2/3・3/3 无问题**。⇒ 只重出 1/3，2/3、3/3 与 v15 内容相同。
-> 原文与逐条判别 = `../../../reports/comm-triage-20261125.md` §2.6、`../../../reports/mobian-phosh-upstream-20261125.md` §2.3 A1；
-> 处置报告 = `../../../reports/dwc3-v16-20261125.md`。
+> 原文与逐条判别 = `../../../reports/comm-triage-20261125.md` §2.6、`../../../20261219-reports-old/mobian-phosh-upstream-20261125.md` §2.3 A1；
+> 处置报告 = `../../../20261219-reports-old/dwc3-v16-20261125.md`。
 >
 > **门编号**：本文 G1–G5 按本轮任务单的 5 条门；G6–G8 是附加/未跑项。
 > 与 v14/v15 的 `GATES-v14.md` 编号**不一一对应**（那边 G4=binding、G5=dtbs_check、G6=样例）。

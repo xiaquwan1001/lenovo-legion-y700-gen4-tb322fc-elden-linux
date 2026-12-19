@@ -1,7 +1,7 @@
 # #709 `phosh-osk-stub` 0.46 的 `completion-mode` **没有 `always`**（枚举只有 none/hint/manual）——照新版本文档配会静默「什么都不发生」
 
 - 日期：2026-11-21 17:0x（U2 HA2EXB0E，现役 trixie 栈 `phosh-osk-stub 0.46.0-1`）
-- 触发：按 `reports/ime-osk-zh-matrix-20261122.md` 的推荐路线 R1 落地「`completion-mode=always`」时，
+- 触发：按 `archive/20261219-reports-old/ime-osk-zh-matrix-20261122.md` 的推荐路线 R1 落地「`completion-mode=always`」时，
   `gsettings set` 直接报 **`提供的值不在有效范围内`**；`sm.puri.phosh.osk.enums.xml` 里只有 `nick="none|hint|manual"`。
 
 ## 判据（三条，都可离线复现）

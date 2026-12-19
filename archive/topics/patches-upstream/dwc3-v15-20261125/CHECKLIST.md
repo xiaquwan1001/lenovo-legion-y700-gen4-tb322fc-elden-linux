@@ -58,7 +58,7 @@
       「This is the v14 series again, unchanged… Greg Kroah-Hartman asked for exactly two things when he replied
       to v14 on 2026-11-24:」+ 缩进引文 `Please test on real hardware before resending, AND also cc: the proper
       mailing lists (you forgot the usb list).`（MID `<2026112405-sniff-untying-8990@gregkh>`）。
-- [x] **`Testing on hardware` 段：数据只取 `reports/g7-routeA-dtfix-20261123.md` §8**，逐条带数字与出处判据：
+- [x] **`Testing on hardware` 段：数据只取 `archive/20261219-reports-old/g7-routeA-dtfix-20261123.md` §8**，逐条带数字与出处判据：
       两个 role switch `waiting_for_supplier=0`；`/sys/class/mux` 基线空 / 候选 `muxchip0`；
       `/sys/class/udc` 有 `a600000.usb` 且 HS gadget 在 connector 0 枚举；
       `Failed to create device link` **7 ≤ 基线 8**（并写明少的那条是 `msm_dsi ↔ panel@0`，7 条 = pmic_glink 族）；

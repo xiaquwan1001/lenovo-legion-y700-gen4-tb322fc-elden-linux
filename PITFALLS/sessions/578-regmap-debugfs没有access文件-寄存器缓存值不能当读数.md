@@ -12,4 +12,4 @@
   - 想从用户态读 PMIC/SPMI 寄存器：先 `ls /sys/kernel/debug/regmap/<usid>-<sid>/` 看有没有 `access`；没有就是没路。
     **不要**为了取证去开 `CONFIG_REGMAP_ALLOW_WRITE_DEBUGFS`（等于给用户态任意写 PMIC 的能力）。
   - 需要寄存器真值时：走驱动（临时 `dev_info` 打印后 RAM 起核）或专用 debugfs，而不是 `registers` 缓存表。
-- 关联：`#738`（ABL logfs 只留最近一次启动）、`reports/pmic-pon-reset-reason-20261127.md`（本条的完整上下文与结论）。
+- 关联：`#738`（ABL logfs 只留最近一次启动）、`archive/20261219-reports-old/pmic-pon-reset-reason-20261127.md`（本条的完整上下文与结论）。

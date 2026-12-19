@@ -44,4 +44,4 @@
 - 采集方式订正：`nohup <cmd> >/dev/ttyGS0` 会被 nohup 判成「stdout 是终端」而改写到 `nohup.out`（本轮用户态日志全丢）
   ⇒ 串口采样写 `setsid <cmd> </dev/null >/dev/ttyGS0 2>&1 &`。
 - 新的一手事实：SM8750 上 `-s` 的断言点是 DSP 侧 `sns_registry_sensor.c:309`（早前一次抓到同类 `:279`），与上游 `linux-msm/hexagonrpc#29` 同族。
-  全账 = `reports/sensors-692-attach-crash-serial-20261127.md`。
+  全账 = `archive/20261219-reports-old/sensors-692-attach-crash-serial-20261127.md`。

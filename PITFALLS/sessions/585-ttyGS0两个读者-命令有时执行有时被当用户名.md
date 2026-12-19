@@ -52,4 +52,4 @@ $ sudo ls -l /proc/460/fd
 
 - 代码：`initramfs/init`（`respawn()` / ttyGS 段）、`scripts/serial-run.sh`、`scripts/serial-console.sh`、`packaging/elden-userland/.../99-elden-serial-mm-ignore.rules`
 - 设计说明：`initramfs/usb-gadget` 头注（GS0=console → ttyACM0，GS1=root shell → ttyACM1）
-- 相关：PITFALLS #472（串口/SSH 同源，失联即全盲）、#418（串口仲裁）、`reports/q28-DOSSIER.md` §b B4（「不能靠串口 logger 判显示」）
+- 相关：PITFALLS #472（串口/SSH 同源，失联即全盲）、#418（串口仲裁）、`archive/20261219-reports-old/q28-DOSSIER.md` §b B4（「不能靠串口 logger 判显示」）

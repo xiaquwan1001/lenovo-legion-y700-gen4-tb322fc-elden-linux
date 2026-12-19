@@ -7,7 +7,7 @@
 
 1. **「v2 备料」这件事已经做完了，而且是在 2026-10-29 就做完的**：
    三枚补丁（binding / driver / dtsi）+ 四项门禁全绿，落在
-   `patches/upstream/q28-dispcc-v2-20261029/`（形状说明见 `reports/m8-dispcc-v2-20261029.md`）。
+   `patches/upstream/q28-dispcc-v2-20261029/`（形状说明见 `archive/20261219-reports-old/m8-dispcc-v2-20261029.md`）。
 2. 这个 v2 形状**已经投出去了**——就是 2026-11-13 的 `drm/msm/mdss` **v4** 三连
    （`patches/upstream/m8-mdss-v4-20261113/`）：1/3（binding）在 v3 上已有 Rob 的 Ack、
    3/3（dts）带 Abel RV + Dmitry RV，2/3（driver）卡在 Dmitry 三问上（⇒ A1 / B3）。
@@ -27,10 +27,10 @@
 
 - 落点：`disp_cc_sm8750_probe()` 内、`clk_taycan_elu_pll_configure()` **之前**；
 - 动作：`of_machine_is_compatible("lenovo,elden")` 门控下，`regmap_write()` 断言三枚 BCR
-  （`0x8000` / `0xa000` / `0xc000`，逐位表见 `reports/mdss-int2-evidence-20261113.md` §1），
+  （`0x8000` / `0xa000` / `0xc000`，逐位表见 `archive/20261219-reports-old/mdss-int2-evidence-20261113.md` §1），
   `msleep(50)` 后**逆序**释放。
 
-Taniya Das 2026-10-22 22:52 +0800 否决两点（转述，见 `reports/m8-dispcc-v2-20261029.md` §1.2）：
+Taniya Das 2026-10-22 22:52 +0800 否决两点（转述，见 `archive/20261219-reports-old/m8-dispcc-v2-20261029.md` §1.2）：
 ① 复位职责属显示 SW，不属 clk driver；② dispcc 整块复位 + PLL 重配会闪屏。
 我方 2026-10-28 已回信接受并承诺改形状（同报告 §1.2）。
 

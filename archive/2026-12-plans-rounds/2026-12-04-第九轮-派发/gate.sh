@@ -27,14 +27,14 @@ lane_a() {
 
 lane_b() {
   local r=0
-  need reports/preflight-tree-ref-accept-20261204.md || r=1
-  need reports/upstream-rebase-gates-20261204.md || r=1
-  need reports/panel-v3-send-rereview-20261204.md || r=1
+  need archive/20261219-reports-old/preflight-tree-ref-accept-20261204.md || r=1
+  need archive/20261219-reports-old/upstream-rebase-gates-20261204.md || r=1
+  need archive/20261219-reports-old/panel-v3-send-rereview-20261204.md || r=1
   bash -n scripts/send-preflight.sh || { echo "MISS: send-preflight.sh 语法"; r=1; }
-  has reports/preflight-tree-ref-accept-20261204.md '5/5|self.?test' 'self-test 读数' || r=1
-  has reports/preflight-tree-ref-accept-20261204.md 'undeterminable|rc=2' '不可判反例' || r=1
-  has reports/upstream-rebase-gates-20261204.md 'checkpatch' 'checkpatch 读数' || r=1
-  has reports/panel-v3-send-rereview-20261204.md 'drm-misc-next' 'drm-misc-next 基线' || r=1
+  has archive/20261219-reports-old/preflight-tree-ref-accept-20261204.md '5/5|self.?test' 'self-test 读数' || r=1
+  has archive/20261219-reports-old/preflight-tree-ref-accept-20261204.md 'undeterminable|rc=2' '不可判反例' || r=1
+  has archive/20261219-reports-old/upstream-rebase-gates-20261204.md 'checkpatch' 'checkpatch 读数' || r=1
+  has archive/20261219-reports-old/panel-v3-send-rereview-20261204.md 'drm-misc-next' 'drm-misc-next 基线' || r=1
   # 越界：在飞系列补丁冻结（只许新建目录）
   if git diff --quiet -- patches/upstream/; then echo "ok: 在飞补丁冻结"; else echo "MISS: patches/upstream 被改"; r=1; fi
   return $r
@@ -44,10 +44,10 @@ lane_c() {
   local r=0
   need scripts/atl-run.sh || r=1
   bash -n scripts/atl-run.sh 2>/dev/null && echo "ok: atl-run.sh 语法" || { echo "MISS: atl-run.sh 语法"; r=1; }
-  need reports/t105-atl-p1-20261204.md || r=1
-  has reports/t105-atl-p1-20261204.md '归因|六类' '六类归因' || r=1
-  has reports/t105-atl-p1-20261204.md 'APK' 'APK 读数' || r=1
-  has reports/t105-atl-p1-20261204.md '零设备|不碰设备|未碰设备' '零设备声明' || r=1
+  need archive/20261219-reports-old/t105-atl-p1-20261204.md || r=1
+  has archive/20261219-reports-old/t105-atl-p1-20261204.md '归因|六类' '六类归因' || r=1
+  has archive/20261219-reports-old/t105-atl-p1-20261204.md 'APK' 'APK 读数' || r=1
+  has archive/20261219-reports-old/t105-atl-p1-20261204.md '零设备|不碰设备|未碰设备' '零设备声明' || r=1
   return $r
 }
 

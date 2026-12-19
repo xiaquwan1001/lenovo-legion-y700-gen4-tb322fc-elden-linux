@@ -1,6 +1,6 @@
 # 删除 `rpmhpd` 的 vendor `presync_floor`（U3 → D13，2026-10-27）
 
-判定报告 = `reports/u3-rpmhpd-presync-floor-20261027.md`。
+判定报告 = `archive/20261219-reports-old/u3-rpmhpd-presync-floor-20261027.md`。
 
 - 基树：`build/aw-chip`（7.3 线 scratch worktree @ `24223e44a`，与日常线载荷同源）
 - 文件：`0001-pmdomain-rpmhpd-drop-vendor-presync-floor.diff`（`git diff` 格式，**−8 行**）

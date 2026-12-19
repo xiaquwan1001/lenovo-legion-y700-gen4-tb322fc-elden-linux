@@ -1,7 +1,7 @@
 # Gunyah 主线侧模块源码（对应 build/gunyah-port 的外置模块）
 
 这三个件是「TZ SIP → hyp boot info → 厂商 DTBO overlay → RM 可用」的实现，与在机验证过的
-`.ko` 逐字同源（2026-10-24，见 `reports/gunyah-mainline-rm-up-20261024.md`）。
+`.ko` 逐字同源（2026-10-24，见 `archive/20261219-reports-old/gunyah-mainline-rm-up-20261024.md`）。
 
 | 目录 | 作用 |
 |---|---|

@@ -3,7 +3,7 @@
  *
  * 目的：判定 ABL 是否真的把 boot.img 的 kernel 段装载并跳进去执行。
  * 做法：**第一条指令**就把四块已知不被回落启动清零的 carveout 各填一页 0xFF
- *       （单调编码：整页 0xFF = 到达；见 reports/uefi-ddr-blackbox-20261101.md §2），
+ *       （单调编码：整页 0xFF = 到达；见 archive/20261219-reports-old/uefi-ddr-blackbox-20261101.md §2），
  *       然后 `b .` 永久自旋 —— 载荷内不再有任何依赖（不需要栈、不需要 UART、不需要 UEFI）。
  * 判据：复位回 Linux 后用 scripts/blackbox.py 读回；page0 popcount>=6 占比 >=50% ⇒ 执行过。
  *

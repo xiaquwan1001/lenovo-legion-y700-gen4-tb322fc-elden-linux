@@ -1,6 +1,6 @@
 # aw86927 SRAM 窗口 → per-chip 数据表（U4，2026-10-27）
 
-本地（**非上游**）重构草案。分析/上游化判定 = `reports/u4-aw86927-sramwindow-20261027.md`。
+本地（**非上游**）重构草案。分析/上游化判定 = `archive/20261219-reports-old/u4-aw86927-sramwindow-20261027.md`。
 
 - 基树：`build/aw-chip`（7.3 线 scratch worktree @ `24223e44a`，与日常线载荷同源）
 - 文件：`0001-input-aw86927-move-sram-window-to-per-chip-data.diff`（`git diff` 格式，1 文件 +39 −25）

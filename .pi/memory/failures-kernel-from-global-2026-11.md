@@ -99,7 +99,7 @@ build-manifest.sh 的 `kernel_sha256`/`kernel=` 记录的是 linux/ 树的 Image
 
 ---
 
-C0 真 Android 基线的 root 专属项（backup/HA2EXB0E-16+512/c0-baseline/，U2 a 槽未 root）实测现状：`/proc/partitions` = Permission denied（但 `/dev/block/by-name/` 120 项可采，已作块设备证据）；`dumpsys drm` = Can't find service: drm；`sensor-list.txt` 可采（42 传感器，含 icm4x6xa 等）；packages.txt 322 行、getprop-all.txt 1052 行已采。（2026-12-03 核：原文「⇒ U1（stock+root）补采的候选项 = /proc/partitions 全表 + 受保护 dumpsys（drm 等）」已过时——root 专属项于 2026-10-13 裁决**不补采**，见 `reports/c0-android-baseline-20261011.md` 第 4 条（块设备映射由 by-name.txt 120 条覆盖、dumpsys drm 实测无服务对象、原厂件可离线取自 backup/stock-259/、含 /persist 的 21 个设备独有分区已由 EDL 提取）；C0 剩余项只有 30s 传感器 CSV 与 5 个目标 App 录屏。本条只保留采集现状数字作参考，勿再当待办。）
+C0 真 Android 基线的 root 专属项（backup/HA2EXB0E-16+512/c0-baseline/，U2 a 槽未 root）实测现状：`/proc/partitions` = Permission denied（但 `/dev/block/by-name/` 120 项可采，已作块设备证据）；`dumpsys drm` = Can't find service: drm；`sensor-list.txt` 可采（42 传感器，含 icm4x6xa 等）；packages.txt 322 行、getprop-all.txt 1052 行已采。（2026-12-03 核：原文「⇒ U1（stock+root）补采的候选项 = /proc/partitions 全表 + 受保护 dumpsys（drm 等）」已过时——root 专属项于 2026-10-13 裁决**不补采**，见 `archive/20261219-reports-old/c0-android-baseline-20261011.md` 第 4 条（块设备映射由 by-name.txt 120 条覆盖、dumpsys drm 实测无服务对象、原厂件可离线取自 backup/stock-259/、含 /persist 的 21 个设备独有分区已由 EDL 提取）；C0 剩余项只有 30s 传感器 CSV 与 5 个目标 App 录屏。本条只保留采集现状数字作参考，勿再当待办。）
 
 ---
 
@@ -107,7 +107,7 @@ C0 真 Android 基线的 root 专属项（backup/HA2EXB0E-16+512/c0-baseline/，
 
 ---
 
-内核 payload 重放到 7.3-rc7（cherry-pick 3-way）恰好产生 16 个冲突文件，与 reports/m1-rebase-7.3rc7-execution-20261013.md §2 的处置表逐条对应（dsi_host.c、dsi_manager.c、msm_iommu.c、panel/Kconfig、panel-novatek-nt36536.c、msm_fbdev.c、sound/soc/codecs/Makefile、q6apm-lpass-dais.c 等）。cherry-pick 3-way 会在非冲突文件上也自动合并（fs/crypto/keyring.c、f2fs/data.c、blk-crypto.h 等）——不是因为它们冲突，而是 git 自动合并。裁决口径以该表为准逐文件处理，不凭直觉改。
+内核 payload 重放到 7.3-rc7（cherry-pick 3-way）恰好产生 16 个冲突文件，与 archive/20261219-reports-old/m1-rebase-7.3rc7-execution-20261013.md §2 的处置表逐条对应（dsi_host.c、dsi_manager.c、msm_iommu.c、panel/Kconfig、panel-novatek-nt36536.c、msm_fbdev.c、sound/soc/codecs/Makefile、q6apm-lpass-dais.c 等）。cherry-pick 3-way 会在非冲突文件上也自动合并（fs/crypto/keyring.c、f2fs/data.c、blk-crypto.h 等）——不是因为它们冲突，而是 git 自动合并。裁决口径以该表为准逐文件处理，不凭直觉改。
 
 ---
 

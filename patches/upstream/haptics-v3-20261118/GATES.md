@@ -23,7 +23,7 @@ git am patches/upstream/haptics-v3-20261118/000[1-6]-*.patch
 `df53055c540f`（"Input: aw86927 - add support for Awinic AW86938"）是上游真实提交，
 **本机内核仓是浅克隆**（`build/m3v2-7.3rc7/.git/shallow` 315 个根，该文件历史截断在
 `7.4-rc1`），`git cat-file -t df53055c540f` = 无此对象 ⇒ checkpatch 的
-`UNKNOWN_COMMIT_ID` 检查必然命中。全 sha 曾在 `reports/aw86927-series-v2-20261027.md:51`
+`UNKNOWN_COMMIT_ID` 检查必然命中。全 sha 曾在 `archive/20261219-reports-old/aw86927-series-v2-20261027.md:51`
 （kernel.org cgit log 页）核过；v2 的 `README.md` 也把这条登记为已知假阳性。
 ⇒ 结论取 **内容级 0E/0W/0C**，不把这 1 个 W 当作补丁缺陷。
 

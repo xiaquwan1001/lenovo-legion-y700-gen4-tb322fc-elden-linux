@@ -1,6 +1,6 @@
 # coresight CTCU/TPDA 缺 MODULE_DEVICE_TABLE —— v1（2026-11-27）
 
-> 来源：`reports/capbatch-vk194-20261127.md` §7、`reports/upstream-coresight-fixes-20261127.md`
+> 来源：`archive/20261219-reports-old/capbatch-vk194-20261127.md` §7、`archive/20261219-reports-old/upstream-coresight-fixes-20261127.md`
 > 状态：**v1 备料完成，门禁全绿**（见 `GATES.md`）。投递走 `SEND.sh`（默认 dry-run）。
 > 口径：`TASKS/README.md` §7 —— 用户 2026-11-26 全面放行，备料+门禁全绿即可投。
 > （本目录此前的 `0001`/`0002` 裸 diff 已由 `v1-*` 正式件取代；TNOC 的 DTS 部分已拆到
@@ -28,7 +28,7 @@
 - 模块 alias：`of:N*T*Cqcom,sa8775p-ctcu` / `amba:d???F0F??`（`modinfo -F alias`）。
 - **撤掉 `/etc/modules-load.d/elden-coresight.conf` 后开机自动加载**：
   `lsmod` 有 `coresight_ctcu` + `coresight_tpda`，`/sys/bus/amba/devices/*` 未绑定数 = **0**。
-- 该兜底文件即由本缺陷产生，上游合入后可删（本机已移除，见 `reports/upstream-coresight-fixes-20261127.md` §3）。
+- 该兜底文件即由本缺陷产生，上游合入后可删（本机已移除，见 `archive/20261219-reports-old/upstream-coresight-fixes-20261127.md` §3）。
 
 ## 4. 收件人
 

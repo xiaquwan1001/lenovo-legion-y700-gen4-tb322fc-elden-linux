@@ -7,7 +7,7 @@
 > 最后更新：现查 `git log -1 --format=%ad --date=short -- PITFALLS/`（勿写死日期）。**条目编号范围不写死**（写死必漂）：现查 `scripts/check-doctor.sh §8` 的正文编号对账。
 > 条目唯一性 = 每个 `#NNN` 在 `sessions/*.md` 里**只被定义一次**；新增条目取当前最大号 +1。
 >
-> **2026-11-12 去重审计**（`reports/pitfalls-dedup-audit-20261112.md` + `reports/script-cleanup-audit-20261112.md` + `reports/doc-dedup-audit-20261112.md`）：13 组重复已指针化、9 条被推翻条目已加 superseded 标记、`#53/#192/#282–#285` 撞号已让位；**28 个 `#NNN` 的正文只在专题报告**——该欠账 2026-11-20 实测清零：全库 226 条索引、sessions 正文 226/226（机器清单与逐条处置见 `reports/pitfalls-body-backfill-20261120.md`）；原「只在专题报告」条目已在对应主题 sessions 文件补「结论+判据+指针」小节，报告原文仍是细节真源。
+> **2026-11-12 去重审计**（`archive/20261219-reports-old/pitfalls-dedup-audit-20261112.md` + `archive/20261219-reports-old/script-cleanup-audit-20261112.md` + `archive/20261219-reports-old/doc-dedup-audit-20261112.md`）：13 组重复已指针化、9 条被推翻条目已加 superseded 标记、`#53/#192/#282–#285` 撞号已让位；**28 个 `#NNN` 的正文只在专题报告**——该欠账 2026-11-20 实测清零：全库 226 条索引、sessions 正文 226/226（机器清单与逐条处置见 `archive/20261219-reports-old/pitfalls-body-backfill-20261120.md`）；原「只在专题报告」条目已在对应主题 sessions 文件补「结论+判据+指针」小节，报告原文仍是细节真源。
 
 ---
 
@@ -222,13 +222,13 @@
 | 190 | **#524** 「诊断模式能过」不能外推到「真启动能过」——`CmdBoot` 两条分支差三件事 | [524](sessions/172-诊断模式与真启动不是同一条路径.md) |
 | 191 | **#525** `eldroid-bootctl reboot bootloader` 可能卡死 Linux；UEFI 实验失败会让 **ABL 写槽位 retry | [525](sessions/173-reboot-bootloader卡死Linux与ABL写槽位retry.md) |
 | 192 | **#526** `SbProbeMode` 被运行期无条件重置为 0 ⇒ **真启动被我们自己的探针写屏搞崩 | [526](sessions/174-探针模式被运行期重置为0导致真启动必崩.md) |
-| 193 | **#527** | [uefi-flt-attribution-20261106.md](../reports/uefi-flt-attribution-20261106.md) <!-- created=2026-11-06, last=2026-11-06 archived=2026-11-14 --> |
-| 194 | **#528** | [uefi-flt-attribution-20261106.md](../reports/uefi-flt-attribution-20261106.md) <!-- created=2026-11-06, last=2026-11-06 archived=2026-11-14 --> |
-| 195 | **#529** 异常归因行必须带 **`ESR` + `FAR`**：本轮 R17 只打了 `pc/img/base/size/off`，正好缺「写穿（FAR 落在 splash 越界处）vs 野指针（FAR 在别处）」的判别依据，只能重启一轮补打。 | [uefi-flt-attribution-20261106.md](../reports/uefi-flt-attribution-20261106.md) <!-- created=2026-11-06, last=2026-11-06 archived=2026-11-14 --> |
-| 196 | **#530** | [uefi-flt-attribution-20261106.md](../reports/uefi-flt-attribution-20261106.md) <!-- created=2026-11-06, last=2026-11-06 archived=2026-11-14 --> |
-| 197 | **#531** | [uefi-flt-attribution-20261106.md](../reports/uefi-flt-attribution-20261106.md) <!-- created=2026-11-06, last=2026-11-06 archived=2026-11-14 --> |
-| 198 | **#532** | [uefi-eb-and-ddr-20261106.md](../reports/uefi-eb-and-ddr-20261106.md) <!-- created=2026-11-06, last=2026-11-06 archived=2026-11-14 --> |
-| 199 | **#533** | [uefi-eb-and-ddr-20261106.md](../reports/uefi-eb-and-ddr-20261106.md) <!-- created=2026-11-06, last=2026-11-06 archived=2026-11-14 --> |
+| 193 | **#527** | [uefi-flt-attribution-20261106.md](../archive/20261219-reports-old/uefi-flt-attribution-20261106.md) <!-- created=2026-11-06, last=2026-11-06 archived=2026-11-14 --> |
+| 194 | **#528** | [uefi-flt-attribution-20261106.md](../archive/20261219-reports-old/uefi-flt-attribution-20261106.md) <!-- created=2026-11-06, last=2026-11-06 archived=2026-11-14 --> |
+| 195 | **#529** 异常归因行必须带 **`ESR` + `FAR`**：本轮 R17 只打了 `pc/img/base/size/off`，正好缺「写穿（FAR 落在 splash 越界处）vs 野指针（FAR 在别处）」的判别依据，只能重启一轮补打。 | [uefi-flt-attribution-20261106.md](../archive/20261219-reports-old/uefi-flt-attribution-20261106.md) <!-- created=2026-11-06, last=2026-11-06 archived=2026-11-14 --> |
+| 196 | **#530** | [uefi-flt-attribution-20261106.md](../archive/20261219-reports-old/uefi-flt-attribution-20261106.md) <!-- created=2026-11-06, last=2026-11-06 archived=2026-11-14 --> |
+| 197 | **#531** | [uefi-flt-attribution-20261106.md](../archive/20261219-reports-old/uefi-flt-attribution-20261106.md) <!-- created=2026-11-06, last=2026-11-06 archived=2026-11-14 --> |
+| 198 | **#532** | [uefi-eb-and-ddr-20261106.md](../archive/20261219-reports-old/uefi-eb-and-ddr-20261106.md) <!-- created=2026-11-06, last=2026-11-06 archived=2026-11-14 --> |
+| 199 | **#533** | [uefi-eb-and-ddr-20261106.md](../archive/20261219-reports-old/uefi-eb-and-ddr-20261106.md) <!-- created=2026-11-06, last=2026-11-06 archived=2026-11-14 --> |
 | 200 | **#534** 每个 DXE 映像都有自己一份库静态变量 ⇒ 「自检打印」变成刷屏洪水 | [534](sessions/175-屏显自检刷屏与logfs通道四坑.md) |
 | 201 | **#535** `ReadBlocks/WriteBlocks` 的 `Lba` 是块号，不是字节偏移 | [535](sessions/175-屏显自检刷屏与logfs通道四坑.md) |
 | 202 | **#536** 需要跨模块/跨阶段共享的调试状态，放固定物理地址而不是库静态量 | [536](sessions/175-屏显自检刷屏与logfs通道四坑.md) |
@@ -264,20 +264,20 @@
 | 232 | **#576** `fcitx5-configtool` 只是薄壳 —— 缺 `fcitx5-config-qt` 时「点配置图标没反应」 | [576](sessions/05-设备上装包环境.md) |
 | 233 | **#577** `gtk4-layer-shell` 在 Python 里必须 `LD_PRELOAD`，否则每条 `set_*` 都警告且无 layer surface | [577](sessions/05-设备上装包环境.md) |
 | 234 | **#578** Phosh 没有 SNI 托盘；Wayland 的输入法槽位（`text-input-v3`）OSK 与 fcitx5 **二选一 | [578](sessions/05-设备上装包环境.md) |
-| 235 | **#579** | [uefi-p62-r63-fastboot-trial-20261109.md](../reports/uefi-p62-r63-fastboot-trial-20261109.md) <!-- created=2026-11-09, last=2026-11-09 archived=2026-11-14 --> |
-| 236 | **#580** ** `logfs` 记录**只由 FV 内 `LinuxLoader` 写**（`LinuxLoader.c` 入口 `SbDumpLog("entry")` + `BootLinux()` 的 `"preeb"`，`patches/uefi/20261106R31`），BdsDxe 自己不写 ⇒ ⇒ 正文：`../reports/uefi-p62-r63-fastboot-trial-20261109.md` | <!-- archived=2026-11-14 -->
-| 237 | **#581** | [uefi-p62-r63-fastboot-trial-20261109.md](../reports/uefi-p62-r63-fastboot-trial-20261109.md) <!-- created=2026-11-09, last=2026-11-09 archived=2026-11-14 --> |
-| 238 | **#582** | [uefi-p62-r63-fastboot-trial-20261109.md](../reports/uefi-p62-r63-fastboot-trial-20261109.md) <!-- created=2026-11-09, last=2026-11-09 archived=2026-11-14 --> |
-| 239 | **#583** | grep -qx $SER` 再发 getvar，否则记 `alive=gone` | [uefi-p62-r63-fastboot-trial-20261109.md](../reports/uefi-p62-r63-fastboot-trial-20261109.md) <!-- created=2026-11-09, last=2026-11-09 archived=2026-11-14 --> |
-| 240 | **#584** ** 「设备明明在 fastboot，脚本/agent 却看不到」= **`fastboot … | grep -q`（或 `| head`/`| tail`）把 SIGPIPE 送回 fastboot 客户端**，打断设备侧 bulk 通道 ⇒ 之后 `fastboot devices` 空、`g… —— 结论与判据见正文（[专题报告](../reports/uefi-p62-r63-fastboot-trial-20261109.md)） | <!-- archived=2026-11-14 -->
-| 241 | **#585** ** 「ssh+fastboot 复合命令整条挂住、timeout 失效」的挂点在**开头裸 ssh**，不是 fastboot —— 结论与判据见正文（[专题报告](../reports/tooling-hang-investigation-20261109.md)） | <!-- archived=2026-11-14 -->
-| 242 | **#586** 「落盘信标读到 `st=8`」**不能**证明「这一发跑到了 8」：R66 信标把检查点写到**固定 LBA**（logfs 最后 16 KiB 记录区第 2 块）且内容只含 `st`/`tag` ⇒ 上一发留下的字节与这一发完全相同，两次 dump 逐字节一致。 | [uefi-p63-p66-beacon-20261109.md](../reports/uefi-p63-p66-beacon-20261109.md) <!-- created=2026-11-10, last=2026-11-10 archived=2026-11-14 --> |
-| 243 | **#587** | [beacon-recheck-20261110.md](../reports/beacon-recheck-20261110.md) <!-- created=2026-11-10, last=2026-11-10 archived=2026-11-14 --> |
-| 244 | **#588** | [uefi-p63-p66-beacon-20261109.md](../reports/uefi-p63-p66-beacon-20261109.md) <!-- created=2026-11-10, last=2026-11-10 archived=2026-11-14 --> |
-| 245 | **#589** ** **无条件检查点不能当分支判据** —— 结论与判据见正文（[专题报告](../reports/beacon-recheck-20261110.md)） | <!-- archived=2026-11-14 -->
-| 246 | **#590** ** 两件「静默挂死/静默消失」工具坑（2026-11-10 实测，挂 50 min、零输出） —— 结论与判据见正文（[专题报告](../reports/uefi-p63-p66-beacon-20261109.md)） | <!-- archived=2026-11-14 -->
-| 247 | **#591** | [uefi-p67-flash-trial-20261110.md](../reports/uefi-p67-flash-trial-20261110.md) <!-- created=2026-11-10, last=2026-11-10 archived=2026-11-14 --> |
-| 248 | **#592** | [uefi-p67-flash-trial-20261110.md](../reports/uefi-p67-flash-trial-20261110.md) <!-- created=2026-11-10, last=2026-11-10 archived=2026-11-14 --> |
+| 235 | **#579** | [uefi-p62-r63-fastboot-trial-20261109.md](../archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md) <!-- created=2026-11-09, last=2026-11-09 archived=2026-11-14 --> |
+| 236 | **#580** ** `logfs` 记录**只由 FV 内 `LinuxLoader` 写**（`LinuxLoader.c` 入口 `SbDumpLog("entry")` + `BootLinux()` 的 `"preeb"`，`patches/uefi/20261106R31`），BdsDxe 自己不写 ⇒ ⇒ 正文：`../archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md` | <!-- archived=2026-11-14 -->
+| 237 | **#581** | [uefi-p62-r63-fastboot-trial-20261109.md](../archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md) <!-- created=2026-11-09, last=2026-11-09 archived=2026-11-14 --> |
+| 238 | **#582** | [uefi-p62-r63-fastboot-trial-20261109.md](../archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md) <!-- created=2026-11-09, last=2026-11-09 archived=2026-11-14 --> |
+| 239 | **#583** | grep -qx $SER` 再发 getvar，否则记 `alive=gone` | [uefi-p62-r63-fastboot-trial-20261109.md](../archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md) <!-- created=2026-11-09, last=2026-11-09 archived=2026-11-14 --> |
+| 240 | **#584** ** 「设备明明在 fastboot，脚本/agent 却看不到」= **`fastboot … | grep -q`（或 `| head`/`| tail`）把 SIGPIPE 送回 fastboot 客户端**，打断设备侧 bulk 通道 ⇒ 之后 `fastboot devices` 空、`g… —— 结论与判据见正文（[专题报告](../archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md)） | <!-- archived=2026-11-14 -->
+| 241 | **#585** ** 「ssh+fastboot 复合命令整条挂住、timeout 失效」的挂点在**开头裸 ssh**，不是 fastboot —— 结论与判据见正文（[专题报告](../archive/20261219-reports-old/tooling-hang-investigation-20261109.md)） | <!-- archived=2026-11-14 -->
+| 242 | **#586** 「落盘信标读到 `st=8`」**不能**证明「这一发跑到了 8」：R66 信标把检查点写到**固定 LBA**（logfs 最后 16 KiB 记录区第 2 块）且内容只含 `st`/`tag` ⇒ 上一发留下的字节与这一发完全相同，两次 dump 逐字节一致。 | [uefi-p63-p66-beacon-20261109.md](../archive/20261219-reports-old/uefi-p63-p66-beacon-20261109.md) <!-- created=2026-11-10, last=2026-11-10 archived=2026-11-14 --> |
+| 243 | **#587** | [beacon-recheck-20261110.md](../archive/20261219-reports-old/beacon-recheck-20261110.md) <!-- created=2026-11-10, last=2026-11-10 archived=2026-11-14 --> |
+| 244 | **#588** | [uefi-p63-p66-beacon-20261109.md](../archive/20261219-reports-old/uefi-p63-p66-beacon-20261109.md) <!-- created=2026-11-10, last=2026-11-10 archived=2026-11-14 --> |
+| 245 | **#589** ** **无条件检查点不能当分支判据** —— 结论与判据见正文（[专题报告](../archive/20261219-reports-old/beacon-recheck-20261110.md)） | <!-- archived=2026-11-14 -->
+| 246 | **#590** ** 两件「静默挂死/静默消失」工具坑（2026-11-10 实测，挂 50 min、零输出） —— 结论与判据见正文（[专题报告](../archive/20261219-reports-old/uefi-p63-p66-beacon-20261109.md)） | <!-- archived=2026-11-14 -->
+| 247 | **#591** | [uefi-p67-flash-trial-20261110.md](../archive/20261219-reports-old/uefi-p67-flash-trial-20261110.md) <!-- created=2026-11-10, last=2026-11-10 archived=2026-11-14 --> |
+| 248 | **#592** | [uefi-p67-flash-trial-20261110.md](../archive/20261219-reports-old/uefi-p67-flash-trial-20261110.md) <!-- created=2026-11-10, last=2026-11-10 archived=2026-11-14 --> |
 | 249 | **#593** 计时判据只能作**正控**，不能作反证（硬复位会把它剪断） | [593](sessions/193-flashed判据五坑与vbmeta分支.md) |
 | 250 | **#594** logfs **看不到**失败那一发；而且**恢复动作会覆盖它 | [594](sessions/193-flashed判据五坑与vbmeta分支.md) |
 | 251 | **#595** `oem sbread` **只存在于我们自己的 UEFI**，stock fastboot 里没有 | [595](sessions/193-flashed判据五坑与vbmeta分支.md) |
@@ -289,17 +289,17 @@
 | 257 | **#601 判「从哪个槽、哪份件起的」不能用 `androidboot.slot_suffix`**：我们的 `boot.img` 头里烤死 `_b`，ABL 对 Linux 件不追加自己的 suffix ⇒ 从 `boot_a` 起仍只显示 `_b`（害我误判一次）。 | [194-dtbo_a是a槽卡logo的真根因.md](sessions/194-dtbo_a是a槽卡logo的真根因.md) <!-- created=2026-11-10, last=2026-11-10 --> |
 | 258 | **#602 `logfs` 对最近的启动根本不再写**：失败发与成功 `_b` 启动前后 sha 完全相同（`9e614b36…`）⇒ `#594/#597` 的「信标未变 ⇒ 没跑到」不成立。 | [194-dtbo_a是a槽卡logo的真根因.md](sessions/194-dtbo_a是a槽卡logo的真根因.md) <!-- created=2026-11-10, last=2026-11-10 --> |
 | 259 | **#558** 从 GRUB 走「EFI-stub 内核」在本平台会在 ExitBootServices 之后立即死，**四通道同时静默 | [558](sessions/195-GRUB起来了但EFI-stub交接死在本平台.md) |
-| 260 | **#603 判「容器有没有网」不能用 `ping` / `resolv.conf`**：校园网 ICMP 出站被拦 ⇒ 宿主自己 `ping 8.8.8.8` 也是 100% loss，容器跟着「不通」… | [droidloom-feasibility-20261110.md](../reports/droidloom-feasibility-20261110.md) <!-- created=2026-11-10, last=2026-11-10 archived=2026-11-14 --> |
-| 261 | **#604** 合成器缺 `wp_linux_drm_syncobj_manager_v1` 时先查「谁没广告」，别先怪内核/驱动** —— 结论与判据见正文（[专题报告](../reports/droidloom-feasibility-20261110.md)） | <!-- archived=2026-11-14 -->
-| 262 | **#605 `make olddefconfig` 删 `CONFIG_ARCH_QCOM` 的旧坑已不复现，但验证方式要换** | [droidloom-feasibility-20261110.md](../reports/droidloom-feasibility-20261110.md) <!-- created=2026-11-10, last=2026-11-10 archived=2026-11-14 --> |
-| 263 | **#606** 判「合成器支不支持 `linux-drm-syncobj`」别去编 phoc，先起一个 headless wlroots** —— 结论与判据见正文（[专题报告](../reports/droidloom-feasibility-20261110.md)） | <!-- archived=2026-11-14 -->
-| 264 | **#607** 内核 LOCALVERSION 一改，设备上整棵模块树就“消失”，症状会伪装成「GPU/显示坏了」** —— 结论与判据见正文（[专题报告](../reports/droidloom-feasibility-20261110.md)） | <!-- archived=2026-11-14 -->
-| 265 | **#608** droidloom 在本 rootfs 上过不了它的“祖先目录必须 root:root 且不可组写”契约** —— 结论与判据见正文（[专题报告](../reports/droidloom-feasibility-20261110.md)） | <!-- archived=2026-11-14 -->
-| 266 | **#609** 给合成器补 `linux-drm-syncobj-v1` 时 `drm_fd` 必须有值 —— 结论与判据见正文（[专题报告](../reports/droidloom-l2-phoc-syncobj-20261111.md)） |
-| 267 | **#610** phoc 主机侧构建的三个硬坑** —— 结论与判据见正文（[专题报告](../reports/droidloom-l2-phoc-syncobj-20261111.md)） |
+| 260 | **#603 判「容器有没有网」不能用 `ping` / `resolv.conf`**：校园网 ICMP 出站被拦 ⇒ 宿主自己 `ping 8.8.8.8` 也是 100% loss，容器跟着「不通」… | [droidloom-feasibility-20261110.md](../archive/20261219-reports-old/droidloom-feasibility-20261110.md) <!-- created=2026-11-10, last=2026-11-10 archived=2026-11-14 --> |
+| 261 | **#604** 合成器缺 `wp_linux_drm_syncobj_manager_v1` 时先查「谁没广告」，别先怪内核/驱动** —— 结论与判据见正文（[专题报告](../archive/20261219-reports-old/droidloom-feasibility-20261110.md)） | <!-- archived=2026-11-14 -->
+| 262 | **#605 `make olddefconfig` 删 `CONFIG_ARCH_QCOM` 的旧坑已不复现，但验证方式要换** | [droidloom-feasibility-20261110.md](../archive/20261219-reports-old/droidloom-feasibility-20261110.md) <!-- created=2026-11-10, last=2026-11-10 archived=2026-11-14 --> |
+| 263 | **#606** 判「合成器支不支持 `linux-drm-syncobj`」别去编 phoc，先起一个 headless wlroots** —— 结论与判据见正文（[专题报告](../archive/20261219-reports-old/droidloom-feasibility-20261110.md)） | <!-- archived=2026-11-14 -->
+| 264 | **#607** 内核 LOCALVERSION 一改，设备上整棵模块树就“消失”，症状会伪装成「GPU/显示坏了」** —— 结论与判据见正文（[专题报告](../archive/20261219-reports-old/droidloom-feasibility-20261110.md)） | <!-- archived=2026-11-14 -->
+| 265 | **#608** droidloom 在本 rootfs 上过不了它的“祖先目录必须 root:root 且不可组写”契约** —— 结论与判据见正文（[专题报告](../archive/20261219-reports-old/droidloom-feasibility-20261110.md)） | <!-- archived=2026-11-14 -->
+| 266 | **#609** 给合成器补 `linux-drm-syncobj-v1` 时 `drm_fd` 必须有值 —— 结论与判据见正文（[专题报告](../archive/20261219-reports-old/droidloom-l2-phoc-syncobj-20261111.md)） |
+| 267 | **#610** phoc 主机侧构建的三个硬坑** —— 结论与判据见正文（[专题报告](../archive/20261219-reports-old/droidloom-l2-phoc-syncobj-20261111.md)） |
 | 268 | **#611 跑构建目录里的 phoc 要指 `GSETTINGS_SCHEMA_DIR`**：phoc 启动即读 `mobi.phosh.phoc`（它自己的 schema），宿主没装 phosh 就… | [196-phoc广告syncobj与arm64构建坑.md](sessions/196-phoc广告syncobj与arm64构建坑.md) <!-- created=2026-11-11, last=2026-11-11 --> |
-| 269 | **#612** 编 phoc 时「设备在版版本」与「系统 wlroots」必须一起看** —— 结论与判据见正文（[专题报告](../reports/droidloom-l2-phoc-syncobj-20261111.md)） |
-| 270 | **#613 换合成器二进制后判据要分两层看**：`wayland-info` 里出现目标全局只证明「广告了」，还要看客户端能不能 **bind 后继续跑** —— 本轮两条判据 = ① 57 个全局含 `wp_linux_drm_syncobj_manager_v1` v1… | [droidloom-l2-phoc-syncobj-20261111.md](../reports/droidloom-l2-phoc-syncobj-20261111.md) <!-- created=2026-11-11, last=2026-11-11 --> |
+| 269 | **#612** 编 phoc 时「设备在版版本」与「系统 wlroots」必须一起看** —— 结论与判据见正文（[专题报告](../archive/20261219-reports-old/droidloom-l2-phoc-syncobj-20261111.md)） |
+| 270 | **#613 换合成器二进制后判据要分两层看**：`wayland-info` 里出现目标全局只证明「广告了」，还要看客户端能不能 **bind 后继续跑** —— 本轮两条判据 = ① 57 个全局含 `wp_linux_drm_syncobj_manager_v1` v1… | [droidloom-l2-phoc-syncobj-20261111.md](../archive/20261219-reports-old/droidloom-l2-phoc-syncobj-20261111.md) <!-- created=2026-11-11, last=2026-11-11 --> |
 | 271 | **#614** droidloom 起不来先过这四道门，别怀疑内核 | [614](sessions/269-droidloom启动四道门.md) |
 | 272 | **#615** 「点输入框 OSK 不弹」在 phoc 上是协议分工（`enable` 对 v≥2 客户端**故意** return） | [615](sessions/270-OSK不弹是phoc版本门.md) |
 | 273 | **#616** droidloom 通知紧循环：不能靠热补丁二进制「降级」，只能重编加 env 门 | [616](sessions/270-OSK不弹是phoc版本门.md) |

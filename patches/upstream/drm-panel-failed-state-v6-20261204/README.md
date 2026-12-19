@@ -8,7 +8,7 @@
 > `<20261204011210.2494057-1-xiaqinghuan@mail.ustc.edu.cn>`，2026-12-04T01:12:10Z 已实发）上
 > sashiko-bot 新留的 1 条 `[Medium]`（2026-12-04T01:25:51Z，key `a03a53c6bd7a6b3d`）：
 > `drm/panel: unlocked prepared/enabled checks race with prepare_failed`。
-> 逐条判读与证据行号见 `reports/panel-v6-sashiko-medium-race-20261204.md`。
+> 逐条判读与证据行号见 `archive/20261219-reports-old/panel-v6-sashiko-medium-race-20261204.md`。
 > **本目录 = 备料，零外发；待用户批准后才允许走 SEND 流程。**
 
 ## 为什么是「v3 重发整枚」而不是另出一枚 0002

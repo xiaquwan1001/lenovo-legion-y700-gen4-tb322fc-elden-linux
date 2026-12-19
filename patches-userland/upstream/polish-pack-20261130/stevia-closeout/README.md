@@ -8,7 +8,7 @@
 
 **A（推荐，零新噪声）**：在已存在的 `#127` 里补一句「这个修法该留在 stevia 还是移去别处」的追问，
 然后**关闭 !344 并指向 #127**。理由：同一个 bug 已经有 issue，再开一条就是 guidog 说的 noise；
-`reports/upstream-open-issues-dedupe-20261130.md` 同一条纪律。
+`archive/20261219-reports-old/upstream-open-issues-dedupe-20261130.md` 同一条纪律。
 
 - 追问正文 → 直接用 `#127` 追加（把 `issue-body.md` 后三段拿过去即可，前两段 #127 已有）。
 - 关闭评论 → `close-comment.md`（当前版，指向 `#127`）。

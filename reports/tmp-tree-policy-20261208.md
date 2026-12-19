@@ -94,11 +94,11 @@
 
 74 份报告记录 `git -C <base> worktree add --detach /tmp/<topic> <sha>`。样例（原文）：
 
-- `reports/n2-panel-replay-20261201.md:114` —
+- `archive/20261219-reports-old/n2-panel-replay-20261201.md:114` —
   `git -C /home/xuqianhui/elden-cache/src/geekidos-linux worktree add --detach /tmp/n2-panel-20261201 fe6ff8d5d675c`
   后接 `cd /tmp/n2-panel-20261201` + `git am`。**收尾只写报告，不 `worktree remove`。**
 - `reports/aw86927-v5-r59-*.md` — `worktree add --detach /tmp/aw86927-v5-r59 v7.3.6-base`（**今天仍在用这个习惯**）。
-- `reports/dwc3-g7-prep-20261121.md` — `worktree add --detach $PWD/build/g7-tree`（这个是**反例**：落在 `build/`，属少数）。
+- `archive/20261219-reports-old/dwc3-g7-prep-20261121.md` — `worktree add --detach $PWD/build/g7-tree`（这个是**反例**：落在 `build/`，属少数）。
 
 建树的动机全是「我要一个干净树跑一次 gate / apply 一次系列 / 做一次 diff」，**一次性语义**；
 但建树命令里没有任何字段记录 owner/轮次/到期，`/tmp` 也没有「清单」可看 ⇒ 收尾时**没有触发点**提醒你拆树。

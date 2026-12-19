@@ -239,7 +239,7 @@ cmd_ps() {
 
 # kill-by-name <COMM> — 按 comm 精确名杀进程（替代 `pkill -x <名字>` / `pkill -f` 两条错路）
 #
-# 为什么要有它（T80 实测，reports/t80-atspi-pilot-20261203.md §3 缺陷②）：
+# 为什么要有它（T80 实测，archive/20261219-reports-old/t80-atspi-pilot-20261203.md §3 缺陷②）：
 #   * `pkill -f <模式>` 会自匹配调用它的那条 shell（命令行里就含该模式，技能 `pkill-self-match`）；
 #   * `pkill -x <名字>` 在名字 >15 字符时**永远杀不到** —— 内核 comm 截断到 15 字符（PITFALLS #821）。
 # 判据口径：设备侧一次 `ps -eo pid=,comm=,args=` 快照 → 宿主侧按 comm 精确比较（键 = 名字前 15 字符）
@@ -332,7 +332,7 @@ cmd_grab() {
 	# 的源件，deploy-desktop-shell.sh §18 ④ 按 sha 逐字节比对，改动要连带重跑 deploy）——坐标同源
 	# （520,520 / 480,480），但稳定/重试策略**不同**：本处两次移动之间不等待、移动后 sleep 1 重抓一次；
 	# wake-screen.sh 间插 sleep 0.3 并最多 10 次 ×0.5 s 探测 + 60 KB 字节门。
-	# 去重方案（未实施，见 reports/device-ctl-integration-20261130.md 尾节）：让 wake-screen.sh 长出一个
+	# 去重方案（未实施，见 archive/20261219-reports-old/device-ctl-integration-20261130.md 尾节）：让 wake-screen.sh 长出一个
 	# 「只扫一次」的原子口径，本处改为远端调用它，常量只留在 wake-screen.sh。
 	local wake_x1=520 wake_y1=520 wake_x2=480 wake_y2=480 wake_settle=1
 	local body

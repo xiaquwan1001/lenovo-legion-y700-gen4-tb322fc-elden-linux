@@ -23,7 +23,7 @@
 #
 # 为什么是「保持」而不是「修复」：cell 出网本身已通（2026-12-03 实测裸 IP ICMP / TCP/53 /
 #   captive 端点 TCP/80 探针 3/3）——未知的是它能否跨重启/跨 wlan0 重连保持。本件就是那条
-#   保持链。判据纠错与实测输出见 reports/droidloom-cell-net-persist-20261203.md。
+#   保持链。判据纠错与实测输出见 archive/20261219-reports-old/droidloom-cell-net-persist-20261203.md。
 #
 # 用法（宿主 = 平板 eleden，root）：
 #   scripts/droidloom-cell-net.sh            # 默认 = check（三连判据，只读）

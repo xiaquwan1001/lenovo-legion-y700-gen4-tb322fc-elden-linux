@@ -3,7 +3,7 @@
 #
 # 口径：`TASKS/README.md` §7（用户 2026-11-26 全面放行：备料+门禁全绿即可投）。
 #   通道 = USTC smtp；门禁 = dtbs_check（sm8750-mtp/qrd）+ dt_binding_check + checkpatch --strict，
-#   日志与命令见同目录 GATES.md，证据见 reports/upstream-coresight-fixes-20261127.md。
+#   日志与命令见同目录 GATES.md，证据见 archive/20261219-reports-old/upstream-coresight-fixes-20261127.md。
 #
 # 用法：
 #   bash SEND.sh          # dry-run
@@ -64,4 +64,4 @@ fi
 echo "== 5) 真发"
 timeout -k 5 600 "${CMD[@]}" | tee "logs/sent-$(date +%Y%m%d-%H%M%S).txt"
 echo "→ 发完：① 记 SENT.md（MID + Result）② lore 复核 linux-arm-msm/devicetree"
-echo "  ③ 回填 TASKS/UPSTREAM.md §7 与 reports/upstream-coresight-fixes-20261127.md"
+echo "  ③ 回填 TASKS/UPSTREAM.md §7 与 archive/20261219-reports-old/upstream-coresight-fixes-20261127.md"

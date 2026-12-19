@@ -15,7 +15,7 @@
 
 ## 后果（已发生的误判）
 
-- `reports/m3-v5-recovery-20261030.md` §3.2 用「`dt-validate` rc=0 ⇒ 通过」推理，得出
+- `archive/20261219-reports-old/m3-v5-recovery-20261030.md` §3.2 用「`dt-validate` rc=0 ⇒ 通过」推理，得出
   「binding 的 mux-state 互斥没被校验」这一结论 —— 实际是**误判**（schema 有牙）。
 - 2026-10-30 复跑时我在板上镜像也用 `dtvalidate_rc=0` 判过 DTB，同样无效，只是当时靠
   「`compatible_errors=0`」旁证才没出事。
@@ -38,5 +38,5 @@ $V/dt-validate /tmp/good.dtb | wc -l             # 0 = 真通过
 
 ## 关联
 
-- `reports/m3v5-fix-20261030.md` §5（5 例正/反向探针，全部按诊断文本判定）
+- `archive/20261219-reports-old/m3v5-fix-20261030.md` §5（5 例正/反向探针，全部按诊断文本判定）
 - 与 `#470` 合并理解：**这一族工具的退出码都不能当门禁判据**，只能当「命令跑没跑完」

@@ -23,14 +23,14 @@
 |---|---|---|---|
 | `out/` | **18 G** | 造件/上机候选/sysroot/ATL（204 个目录 + 38 件 `*.img` 2.6 G） | `versions/out-artifacts.tsv`（29 行） |
 | `backup/` | **23 G** | 原厂包/分区 dump/git bundle/历史镜像 | `versions/backup-manifest.tsv`（36 行） |
-| `wt/` | **8.8 G** | 内核 worktree（3 棵） | 上一轮 `reports/repo-slim-exec-20261129.md` §C |
+| `wt/` | **8.8 G** | 内核 worktree（3 棵） | 上一轮 `archive/20261219-reports-old/repo-slim-exec-20261129.md` §C |
 | `reports/` | 1.7 G（其中 `artifacts/` **1.6 G**、`trials/` 28 M） | 报告 + 证据件 | `reports/README.md`（生成物） |
 | `.pi/` | 1.1 G（其中 `sessions/` **1.1 G**、`subagent-artifacts/` 279 M） | harness 会话日志 | `.gitignore:106` `/\.pi/sessions/` |
 | `.git/` | **893 M**（6 packs，`size-pack 880.17 MiB`，`in-pack 551888`，`garbage 0`） | 历史 | `git count-objects -vH` |
 | `logs/` | 636 M | 取证日志（11-20/21 三批 ≈ 404 M） | `.gitignore:54` `/logs/` |
 | `packaging/` | 516 M（`debian/` 509 M） | Debian 打包工作区 | — |
 | `runs/` | 493 M（`laneBootAnalyze` 266 M + `laneDeviceV3` 226 M） | lane 工作区 | AGENT-OPS §5 |
-| `bootslot-b/` | 424 M | boot_b 时点件（上轮 zst 归档后余件） | `reports/repo-slim-exec-20261129.md` §B |
+| `bootslot-b/` | 424 M | boot_b 时点件（上轮 zst 归档后余件） | `archive/20261219-reports-old/repo-slim-exec-20261129.md` §B |
 | `assets/` | 324 M（`android-20261119/` 319 M） | 素材 | — |
 | `SESSIONS/` | 128 M（`archive/` 127 M） | 会话归档 | `SESSIONS/ARCHIVE-INDEX.tsv` |
 | `archive/` | 58 M | 已压缩归档（`artifacts/` 45 M 为 `*.tar.zst`） | — |
@@ -54,7 +54,7 @@
 
 | # | 路径 | 体积 | 语义（哪条线） | 判据 | 风险 |
 |---|---|---|---|---|---|
-| A1 | `out/sysroot-trixie-arm64.dirty-20261129` | **1.2 G**（真回收 ≈ 1.14 G） | T47 sysroot lock 门重建前的混装态（wayland 1.26 + xkbcommon 1.13 多版本叠加） | `versions/out-artifacts.tsv:26` 状态 = **superseded**，指针 `reports/t47-sysroot-lock-gate-20261129.md`；`out-status.py` 词表「superseded = 被取代可删候选」；`find -links 1` 累计 1137 MiB ⇒ **不是硬链接幻影，删了真回收** | 低。唯一影响 = T47 报告里「重建前长什么样」的现场不可再取；结论与 lock 数字在报告里 |
+| A1 | `out/sysroot-trixie-arm64.dirty-20261129` | **1.2 G**（真回收 ≈ 1.14 G） | T47 sysroot lock 门重建前的混装态（wayland 1.26 + xkbcommon 1.13 多版本叠加） | `versions/out-artifacts.tsv:26` 状态 = **superseded**，指针 `archive/20261219-reports-old/t47-sysroot-lock-gate-20261129.md`；`out-status.py` 词表「superseded = 被取代可删候选」；`find -links 1` 累计 1137 MiB ⇒ **不是硬链接幻影，删了真回收** | 低。唯一影响 = T47 报告里「重建前长什么样」的现场不可再取；结论与 lock 数字在报告里 |
 | A2 | `backup/git-history-rewrite-20261112` | **789 M** | 2026-11-12 git 历史重写前的两份 pre-rewrite bundle | `versions/backup-manifest.tsv` 该类 = **MERGE-DELETE**，理由原文：「两份 pre-rewrite bundle 被 `git-slim-20261113`/main-all 覆盖（refs/origin…）」 | 中低。**删前必须先证覆盖**：`git bundle list-heads backup/git-slim-20261113/main-all-*.bundle` 与 `git rev-list` 对比两份旧 bundle 头；证不了就别删（`backup/git-slim-20261113` 是「现役 git 备份唯一真源」） |
 | A3 | `out/sysroot-sid-arm64.bak-20261203` | 表观 **2.6 G**，**真实可回收 ≈ 18 M** | 2026-12-03 sysroot 整包刷新前的硬链接快照 | `versions/out-artifacts.tsv:29` pending + 备注「确认新 sysroot 稳定后可删」；实测 32873 个文件中 **32639 个与 `out/sysroot-sid-arm64` 同 inode** ⇒ `du` 的 2.6 G 是**共享块重复计数** | 低风险但**低收益**。列出来是防误记账：**别把它当 2.6 G 的空间来源**；真要删，删它是安全的（live 侧同 inode 不受影响） |
 | A4 | `logs/a-slot-forensics-20261121`（147 M）+ `logs/uefi-flashed-20261121`（135 M）+ `logs/forensics-20261120-2210`（122 M） | **404 M** | UEFI/a 槽刷写与 panic 取证日志（11-20/21 两夜） | `.gitignore:54` `/logs/` 整目录不入库（注释：「与 `/logs/` 同类：可再生成/体量大 ⇒ 整目录不入库；要长期留存的结论写进 `reports/` 或 `patches/` 下的 `runs/`」）；结论已落 `reports/uefi-*`、`reports/pitfalls-*` | 中低。这些是一次性串口/内核日志，**不可再生**；结论在报告里，原文细节只在日志里。建议先 `tar.zst` 再删（进 B 档更稳，见 B2） |
@@ -71,7 +71,7 @@
 |---|---|---|---|---|---|
 | B1 | `reports/artifacts/uefi-*`（249 个 `uefi-*` 目录，其中 60 个 ≥ 20 M，各 ≈ 23 M） | **≈ 1.4 G**（`reports/artifacts/` 全集 1.6 G） | 2026-11-06→11-11 UEFI 逐轮构建+上机取证（`build.log` 5 M + `SM8750_EFI.fd` 4 M + payload 若干，多数件是硬链接） | `.gitignore:182-206` 明确「artifacts 只入库可读证据（md/txt/清单/patch/diff/小图），日志与二进制一律不入库」⇒ 大头**本就不在 git 里**；先例 = `archive/artifacts/uefi-2026110X-*.tar.zst`（45 M）+ `backup/artifacts-bundle-20261105/uefi-dxe-20261104-binaries.tar.zst`（45.9 M）+ `RESOURCES/README.md §3.3 A8`（同法已执行过一轮） | 中。文本三件（`build.log`/`manifest.txt`/`SHA256SUMS`）与 `BootShim.bin` **必须留在原处**（A8 的既有口径）；UEFI 线已结项（`TASKS/README.md` 拓展行），但 `archive/artifacts/` 已有 12+ 个同类 zst，压缩后 ≈ 1/8 |
 | B2 | `logs/` 余下 232 M（`device-s2` 65 M、`device-s1` 17 M、`uefi-esp-probe` 23 M、`android-v3-S2` 93 M…） | 232 M | 与 A4 同源，未列入 A4 的批次 | 同上 | 低 |
-| B3 | `backup/bootslot-b-archive-20261129-zst`（1.2 G）+ `backup/bootslot-b-archive-20261129`（166 M） | **1.4 G** | 2026-11-29 lane F B 批把 15 件 boot_b 归档到 `-zst`，**同一批又留了一份未压的 `-20261129`（166 M）**；`-zst` 内是 1.2 G 的 zst 压缩体 | `reports/repo-slim-exec-20261129.md` §B 只登记了 `-zst`；`versions/backup-manifest.tsv` **两个目录都没有行**（见 §5 偏差） | 中。删 `-zst` 前必须确认 `bootslot-b/` 保留的 5 件在（`ls bootslot-b/*.img`）；这是回滚链，**建议只裁 166 M 的未压重复体，`-zst` 留** |
+| B3 | `backup/bootslot-b-archive-20261129-zst`（1.2 G）+ `backup/bootslot-b-archive-20261129`（166 M） | **1.4 G** | 2026-11-29 lane F B 批把 15 件 boot_b 归档到 `-zst`，**同一批又留了一份未压的 `-20261129`（166 M）**；`-zst` 内是 1.2 G 的 zst 压缩体 | `archive/20261219-reports-old/repo-slim-exec-20261129.md` §B 只登记了 `-zst`；`versions/backup-manifest.tsv` **两个目录都没有行**（见 §5 偏差） | 中。删 `-zst` 前必须确认 `bootslot-b/` 保留的 5 件在（`ls bootslot-b/*.img`）；这是回滚链，**建议只裁 166 M 的未压重复体，`-zst` 留** |
 | B4 | `SESSIONS/archive/` | 127 M | 旧会话归档（已 `.gz`） | `SESSIONS/ARCHIVE-INDEX.tsv` + 门 `scripts/doctor/41-session-archive.sh`；`RESOURCES/README.md §3.3 H1` = 「⏸ 挂起 = 用户统一操作（先上云盘再本地瘦身）」 | **不要动**。H1 是用户裁定挂起项；列在这里只为标注「已压过、无可再压」 |
 | B5 | `assets/android-20261119/` | 319 M | 安卓线素材（11-19 安卓瘦身轮） | 无台账行（`assets/` 不在 `out-artifacts.tsv` 视野）；`versions/repo-boundaries.tsv` 若有行需先看 | 中。**先确认是哪条线的素材**（`reports/android-slim-v*` 系列引用），未核前不建议动 |
 | B6 | `.pi/sessions/`（1.1 G，其中 `subagent-artifacts/` 279 M） | 1.1 G | harness 会话记录 | `.gitignore:106`；`RESOURCES/README.md §3.3 H1` 同款「挂起 = 用户统一操作」；`.pi/trash/` 受 harness 保护（当前只有 `2026-11-30-apk-gui-duplicate/`） | **不要动**（harness 管辖 + 用户裁定挂起）。列出仅为体积归因 |
@@ -91,12 +91,12 @@
 | C3 | `backup/git-slim-20261113` | 1.2 G | 全项目 git bundle（main/geekidos/m3v2 全 refs） | manifest KEEP-CRITICAL「**现役 git 备份唯一真源**（旧 kernel-g…）」；A2 的删除判定依赖它 |
 | C4 | `backup/HA2EXB0E-16+512` | 1.2 G | U2 独有分区 dump / pre-unlock 基线 / gpt 手术档 | manifest KEEP-CRITICAL「唯一」 |
 | C5 | `out/atl-20261204` | **3.2 G** | **本轮 lane C（T105 ATL P1）在飞造件** | 本轮 PLAN §2 lane C 的产物边界 `out/atl-p1-*/`；在飞期间删 = 断 lane |
-| C6 | `out/min-restore-20261119` | 2.5 G | 在机恢复件（唯一含 `/init` 成品，EDL 写回 sha `abf96ec4…` 一致） | `out-artifacts.tsv:12` **verified**；`reports/bigfile-verdict-20261120.md` B 档「不能删」 |
+| C6 | `out/min-restore-20261119` | 2.5 G | 在机恢复件（唯一含 `/init` 成品，EDL 写回 sha `abf96ec4…` 一致） | `out-artifacts.tsv:12` **verified**；`archive/20261219-reports-old/bigfile-verdict-20261120.md` B 档「不能删」 |
 | C7 | `out/sysroot-{sid,trixie}-arm64` | 2.5 G + 1.8 G | 交叉编 sysroot（sid = 0.59 对齐实验环境；trixie = gmobile 用户态编译环境） | `out-artifacts.tsv:25` **active** / `:27` **pending（禁删）** |
 | C8 | `out/*.img` × 38 | 2.6 G | 在役/回滚/取证件 | `scripts/out-archive.py` KEEP 表 ∪ vk197/198/199；`versions/out-images-sha256-20261105.tsv` |
 | C9 | `out/evidence-20261126` | 328 M | ramoops/取证通道实验件（4 个 boot.img） | `out-artifacts.tsv:22` **pending（禁删）** |
 | C10 | `backup/{fw 782 M, stock-259 247 M, stock-elden 262 M, avf 249 M}` + `backup/{gpt,gpt-20261031,lun4-gpt-20261101,misc,slot-probe,rawdump.img,sde-gpt-{head,tail}.bin,vbmeta_a-orig,vbmeta_b}` | ≈ 1.8 G | 原厂固件子集 / 双槽原厂件 / GPT 主备表 / EDL raw dump / vbmeta | manifest 全部为 **KEEP-CRITICAL / KEEP-REF**，逐行有 keep_reason |
-| C11 | `wt/fastrpc-sensorspd-test` | **4.5 G** | **git worktree 本体**（搬树 = 破 worktree 登记） | `reports/repo-slim-exec-20261129.md` §0-3：上轮已裁定「保留三棵树」，只归档过 `vmlinux*` 中间件（同类再用同法可回收 ~2.9 G） |
+| C11 | `wt/fastrpc-sensorspd-test` | **4.5 G** | **git worktree 本体**（搬树 = 破 worktree 登记） | `archive/20261219-reports-old/repo-slim-exec-20261129.md` §0-3：上轮已裁定「保留三棵树」，只归档过 `vmlinux*` 中间件（同类再用同法可回收 ~2.9 G） |
 | C12 | `~/elden-cache/build/`（`build/` symlink 目标） | **62 G** | 各线内核构建树 | **硬约束**：删前必须有 bundle 结论（AGENTS.md + `RESOURCES/README.md §3.3 B1`）。`replay-20261129`（16 G）是 `patches/current-tree` 指向的现役树，`daily`（3.9 G）是在役日常线 |
 | C13 | `~/elden-cache/src/geekidos-linux`（8.2 G）+ `external`（3.5 G） | 11.7 G | 内核源树 / 外部树 | §5d 的 15 行「源树暂不可核」就是靠它；`versions/layout.tsv` 登记 |
 
@@ -113,7 +113,7 @@
 | 全盘搜 | 深度 5 内 `/` 无命中；伴生 `ARCHIVE.tsv` / `ROLLBACK.sh` 在 `~/` 深度 4 内也无命中 | `find / -maxdepth 5 -name out-history-20261105 -not -path '/proc/*' -not -path '/sys/*'` |
 | 门禁已判红 | `bash scripts/doctor/05-vk.sh` 出 **21 条 `[FAIL]`**，其中一条原文：「**身份表有行但镜像文件缺失且未登记退役（真丢件；若是按计划删除，先补 `versions/vk-kernel-identity-retired.tsv`）→** …」共 **109 个名字**，且 109/109 都在 `versions/out-images-sha256-20261105.tsv`（124 数据行）里有行 | `bash scripts/doctor/05-vk.sh 2>&1 \| grep 真丢件` |
 | 为什么文档没发现 | `scripts/check-doctor.sh:21` 把 `05-vk.sh` 标成 **[全量]**（fast 档不跑）⇒ INDEX §0 反复书写的「`check-doctor --fast` FAIL=0」**不与它冲突，但也覆盖不了它** | `grep -n '05-vk' scripts/check-doctor.sh` |
-| 时间线 | `reports/disk-cleanup-20261116.md §3.2` 实测 8.13 G / 114 件「无可删项」；`reports/disk-audit-20261126.md:43` 仍点名列其中 2 个文件 ⇒ **至少存续到 2026-11-26**；之后无任何报告记录其删除 | — |
+| 时间线 | `reports/disk-cleanup-20261116.md §3.2` 实测 8.13 G / 114 件「无可删项」；`archive/20261219-reports-old/disk-audit-20261126.md:43` 仍点名列其中 2 个文件 ⇒ **至少存续到 2026-11-26**；之后无任何报告记录其删除 | — |
 
 **这是本 lane 唯一 P0。需 L0 裁决三选一**：
 (a) 该目录实际已被某轮删除（谁、什么时候、为何无记录）⇒ 应补 `versions/vk-kernel-identity-retired.tsv` 109 行 + 更正 manifest / `TASKS/G1.md:5` / `RESOURCES/README.md:168`；
@@ -155,7 +155,7 @@
 
 ## 7. 本 lane 未做/判不了
 
-- **没跑** `scripts/out-archive.py`（连 dry-run 也没跑，避免任何写路径）；`out/*.img` 的归档口径直接引上一轮 dry-run（`reports/repo-slim-candidates-20261125.md` §1④：24 件 → 归档 10 件 735.7 MiB，同盘 rename 净释放 0）。
+- **没跑** `scripts/out-archive.py`（连 dry-run 也没跑，避免任何写路径）；`out/*.img` 的归档口径直接引上一轮 dry-run（`archive/20261219-reports-old/repo-slim-candidates-20261125.md` §1④：24 件 → 归档 10 件 735.7 MiB，同盘 rename 净释放 0）。
 - **没进 `build/` 任何树内部**做「哪棵可删」判定 —— 按硬约束只给体积。
 - `reports/artifacts` 的 421 个目录**未逐目录判 SSOT 引用**（只按命名批次分类）；B1 若要执行，需先跑 `scripts/doc-assets-allowlist.txt` 口径的引用检查（`check-doc-assets`），否则会重演上轮 B 批「历史文档引用 → 门 FAIL」。
 - `assets/android-20261119`（319 M）与 `packaging/debian`（509 M）**语义未核**，只列体积，不算候选。
@@ -170,6 +170,6 @@
 | A4 | `logs/{a-slot-forensics,uefi-flashed}-20261121` + `logs/forensics-20261120-2210`（404 M，gitignored、不可再生） | **先归档再删** | `logs/archived-20261204/forensics-20261120-21.tar.zst` = **116,874,717 B**（38 条目 = 12+16+7 文件 + 3 目录，`zstd -t` 通过、`tar -t | wc -l` = 38）；原件已删 |
 | A2 | `backup/git-history-rewrite-20261112`（789 M） | **暂不删** | 判据未成立：未做 `git bundle list-heads` 覆盖证明；`backup/git-slim-20261113` 是现役 git 备份唯一真源 ⇒ 证不了覆盖就不动 |
 | A3 | `out/sysroot-sid-arm64.bak-20261203`（表观 2.6 G，真实 ≈18 M） | **不删** | 低收益、防误记账：它 32 639/32 873 文件与 live 侧同 inode，`du` 的 2.6 G 是共享块重复计数，**不得当空间来源** |
-| B 档 | 已归档 2.9 G 候选（`wt/`、`build/` 下 tree 等） | **未动** | `build/` 需 bundle 结论；`wt/` 属上轮 `reports/repo-slim-exec-20261129.md` §C 范围，另轮做 |
+| B 档 | 已归档 2.9 G 候选（`wt/`、`build/` 下 tree 等） | **未动** | `build/` 需 bundle 结论；`wt/` 属上轮 `archive/20261219-reports-old/repo-slim-exec-20261129.md` §C 范围，另轮做 |
 
 盘面：删除前后 `df -h /home` = 658 G→**656 G** 已用、232 G→**234 G** 可用（省 ≈1.6 G：1.2 G 直删 + 0.4 G 日志 − 0.11 G 归档）。

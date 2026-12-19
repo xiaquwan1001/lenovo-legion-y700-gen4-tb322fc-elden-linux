@@ -645,7 +645,7 @@ if [ -n "${APK:-}" ]; then
 	case "$APK" in /*) ;; *) APK="$PWD/$APK" ;; esac
 fi
 
-# 内层需要的库路径（见 reports/t105-atl-p0-20261204.md §6.1）。
+# 内层需要的库路径（见 archive/20261219-reports-old/t105-atl-p0-20261204.md §6.1）。
 # 第四段 java/dex/…/natives 是必需的：ATL 二进制的 RUNPATH 硬编码了构建时的前缀
 # （reports/atl-native-wrap-20261205.md §6），换前缀（如 atl-wrap-20261205）时 RUNPATH 指向不存在的路径，
 # 只能靠 LD_LIBRARY_PATH 把 libtranslation_layer_main.so 找回来。

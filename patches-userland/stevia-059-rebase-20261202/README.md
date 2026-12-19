@@ -29,9 +29,9 @@
 | 09 | 0007-pipe-empty-stdout | stevia-059-20261129/rime | 干净 | 原样 |
 | 10 | 0000-build-env-libsoup-floor | stevia-059-20261129（TSV 行 30，obsolete-drop/编环境 delta） | 干净 | 原样保留（仅为交叉 sysroot 3.6.5；上游投递与纯 /usr 打包不用此件） |
 | — | stevia-keypad-backspace-20261129/0001（MR !344，TSV 行 31） | 独立目录 | **check 失败：`src/pos-input-surface.c:827 补丁未应用`** | **已吸收，不 apply**：layout/0006+0007 落上后 `on_keypad_symbol_pressed()` 已把 IM 活跃时的 keypad 退格改走 `pos_input_surface_submit_symbol()`（工作树 `src/pos-input-surface.c:865`），与 !344 语义逐字等价。上游 MR 仍 open，投递照旧从原目录取 |
-| 11 | 0009-keypad-entry-always | 2026-12-03 lane H5（无旧件） | 干净 | 布局菜单里**无条件**加 `Keypad`；见 `reports/osk-user-feedback-20261203.md` §1 |
-| 12 | 0011-completion-mode-button-hidden | 2026-12-03 lane H5（无旧件） | 干净 | `pipe` 补全器无 mode 时藏掉 `mode_button`；见 `reports/osk-ui-path-and-candidates-20261203.md` |
-| 13 | ime-activate-on-press | 2026-12-03 lane L5（T98，无旧件） | 干净（`pos-app.c`/`pos-input-method.c` 不被 01–12 触碰 ⇒ 对 pristine v0.59.0 也能单独 check） | 隐藏后「再点输入区」不回调的 stevia 半：`PosInputMethod` 新增 `activate` 信号（重复 activate 也发），`pos-app.c` 在「已 active + surface 被隐藏 + 门控允许」时把 surface 重新显示；**必须配** `../phoc-t98-20261203/0001-…`（唯一能发 activate 的是 compositor）。判定链 = `reports/t98-ime-deactivate-20261203.md` |
+| 11 | 0009-keypad-entry-always | 2026-12-03 lane H5（无旧件） | 干净 | 布局菜单里**无条件**加 `Keypad`；见 `archive/20261219-reports-old/osk-user-feedback-20261203.md` §1 |
+| 12 | 0011-completion-mode-button-hidden | 2026-12-03 lane H5（无旧件） | 干净 | `pipe` 补全器无 mode 时藏掉 `mode_button`；见 `archive/20261219-reports-old/osk-ui-path-and-candidates-20261203.md` |
+| 13 | ime-activate-on-press | 2026-12-03 lane L5（T98，无旧件） | 干净（`pos-app.c`/`pos-input-method.c` 不被 01–12 触碰 ⇒ 对 pristine v0.59.0 也能单独 check） | 隐藏后「再点输入区」不回调的 stevia 半：`PosInputMethod` 新增 `activate` 信号（重复 activate 也发），`pos-app.c` 在「已 active + surface 被隐藏 + 门控允许」时把 surface 重新显示；**必须配** `../phoc-t98-20261203/0001-…`（唯一能发 activate 的是 compositor）。判定链 = `archive/20261219-reports-old/t98-ime-deactivate-20261203.md` |
 
 ## 2. 验证（全部离线，未编译）
 

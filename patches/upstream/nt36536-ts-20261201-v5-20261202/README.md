@@ -90,7 +90,7 @@ v4 发出后 sashiko 在 v4 线程上又给 2 条 `[Low]`（均非缺陷，属 `
 | msg-style | `scripts/msg-style-check.py <本目录>` | **VERDICT: GREEN**（7/7 OK；v4 目录对照同为 GREEN） |
 
 `dt_binding_check` 本轮**未重跑**：4/7、6/7 的 hunk 与 v4 逐字相同（§2 的两份 diff 之外无改动），
-v4 的 rc=0 记录见 `reports/nt36536-ts-v4-bot-review-20261202.md` §4。
+v4 的 rc=0 记录见 `archive/20261219-reports-old/nt36536-ts-v4-bot-review-20261202.md` §4。
 
 ## 4. 与旧目录的关系（发送面）
 

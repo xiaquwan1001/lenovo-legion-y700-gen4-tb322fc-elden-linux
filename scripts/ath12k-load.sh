@@ -1,5 +1,5 @@
 #!/bin/sh
-# ★★★ RETIRED（2026-11-22 脚本审计批 1，reports/scripts-audit-20261122.md §3）★★★
+# ★★★ RETIRED（2026-11-22 脚本审计批 1，archive/20261219-reports-old/scripts-audit-20261122.md §3）★★★
 # 此脚本已退役，勿再装机/调用。理由：
 #   1. 【2026-11-23 批 3 已就地修掉】原把**设备路径**写进 driver/bind，而 sysfs bind 只吃
 #      设备名（ath12k-retry.sh:50-51 NOTE 明写）⇒ 被调用必静默失效。现改为写设备名 +

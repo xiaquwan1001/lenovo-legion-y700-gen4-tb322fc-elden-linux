@@ -112,4 +112,4 @@ echo "== 9) 真发"
 timeout -k 5 600 "${CMD[@]}" | tee "logs/sent-$(date +%Y%m%d-%H%M%S).txt"
 echo
 echo "→ 发完：① 记 SENT.md（cover MID + 每封 Result）② lore 复核 linux-usb / linux-devicetree"
-echo "  ③ 更新 TASKS §7 与 reports/dwc3-v17-rebase-20261130.md"
+echo "  ③ 更新 TASKS §7 与 archive/20261219-reports-old/dwc3-v17-rebase-20261130.md"

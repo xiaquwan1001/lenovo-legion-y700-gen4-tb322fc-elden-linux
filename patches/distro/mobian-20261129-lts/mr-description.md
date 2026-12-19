@@ -67,7 +67,7 @@ dpkg-buildpackage -a arm64 -b -Pcross,nocheck -us -uc -rfakeroot   # 见 README.
 
 ## 5. 差异面 vs Mobian 现有分支（维护者关心点）
 
-1. **payload 在树内而非 `debian/patches/`**（162 files vs sdm670 的 122 枚 patch）——理由：payload 来自项目 replay 树（`reports/kernel-lts-replay-20261129.md`，含 8 处冲突裁决 + iris 7.2.15 API 适配）；可按维护者偏好改 quilt 系列。
+1. **payload 在树内而非 `debian/patches/`**（162 files vs sdm670 的 122 枚 patch）——理由：payload 来自项目 replay 树（`archive/20261219-reports-old/kernel-lts-replay-20261129.md`，含 8 处冲突裁决 + iris 7.2.15 API 适配）；可按维护者偏好改 quilt 系列。
 2. **Source: linux**（非 `linux-7.2-sm8750`）；二元包名仍带 `7.2-sm8750`。
 3. config 用**全量设备 config**（`config.elden`）而非「Debian fragment + Mobian fragment + 设备 fragment 叠加」——debian/debian.arm64/mobian 三个 fragment 仍随包提供（拼接在 elden 之前），`olddefconfig` 下 elden 值收敛。
 4. 7.2 LTS 口径：日常线走最新内核，LTS 分支只为 MR 稳定面；上游化主线（7.3/7.4）在项目侧另线推进。

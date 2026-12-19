@@ -40,5 +40,5 @@
 
 ## 未完成
 
-- 逐提交编译与 `dt-doc-validate` 未重跑（命令在 v2 的 `reports/aw86927-series-v2-20261027.md` §4，可直接复跑）。
+- 逐提交编译与 `dt-doc-validate` 未重跑（命令在 v2 的 `archive/20261219-reports-old/aw86927-series-v2-20261027.md` §4，可直接复跑）。
 - AW86937 仍**无实物**，commit message 已避免声称实测。

@@ -33,5 +33,5 @@ ssh elden 'for t in 4 8; do for i in 1 2 3; do /var/lib/elden/voice/whisper-cli 
 ### 边界
 
 只测现役 small-q5_1；small-q8_0（主机快 25%、CER 更好）与 base-q5_1（快 74%、精度掉级）**未上机**。
-重载场景（phoc/浏览器忙）未测。全账 = `reports/voice-bridge-threads8-20261130.md`、
-主机侧候选表 = `reports/t58-voice-rtf-partial-20261130.md`。
+重载场景（phoc/浏览器忙）未测。全账 = `archive/20261219-reports-old/voice-bridge-threads8-20261130.md`、
+主机侧候选表 = `archive/20261219-reports-old/t58-voice-rtf-partial-20261130.md`。

@@ -2,7 +2,7 @@
 # verify.sh — T55 stevia 补丁的**静态**自检（含变异测试）
 #
 # 为什么只能静态：真行为（Android 里 OSK ⌫ 删不删）要跑 droidloom+Android，判在设备上
-# （见 reports/t55-fix-b-stevia-evdev-20261203.md「上机验收序列」）。本脚本钉死的是两条
+# （见 archive/20261219-reports-old/t55-fix-b-stevia-evdev-20261203.md「上机验收序列」）。本脚本钉死的是两条
 # **结构**事实，一旦有人改回旧行为立刻 FAIL：
 #
 #   1. 编辑键（Enter/BackSpace/方向键）发的是各自**固定的 evdev 码**，不再由

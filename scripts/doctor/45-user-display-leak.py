@@ -10,7 +10,7 @@
   当时的纪律只写在派单文字里（「严禁在 `:0` 建可见窗口」），「只是探一下」被理解成不受约束
   ⇒ 纪律必须变成会红的检查。本节 = 全局规则 16（唯一入口 `vscreen`）的机检化。
   事故全链 = `PITFALLS/sessions/833-子代理探针继承WAYLAND_DISPLAY弹到用户桌面.md`；
-  判据表 / 三态实测 / 标定读数 / 盲区 = `reports/gate-user-display-leak-20261204.md`。
+  判据表 / 三态实测 / 标定读数 / 盲区 = `archive/20261219-reports-old/gate-user-display-leak-20261204.md`。
 
 ★ 一处**实测推翻任务书**的口径修正（数字与复现命令在报告 §3）：
   任务书把「`/proc/<pid>/cwd` 在仓库内」当作可信度最高的 provenance。本机实测：pi 自身的
@@ -145,7 +145,7 @@ BOTH = not RUNTIME and not STATIC
 
 GATE = '45-user-display-leak.py'
 CHECK_DOCTOR = 'scripts/check-doctor.sh'
-REPORT = 'reports/gate-user-display-leak-20261204.md'
+REPORT = 'archive/20261219-reports-old/gate-user-display-leak-20261204.md'
 PITFALL_DOC = 'PITFALLS/sessions/833-子代理探针继承WAYLAND_DISPLAY弹到用户桌面.md'
 VSCREEN = os.path.expanduser('~/bin/vscreen')
 

@@ -1,6 +1,6 @@
 # M6 B5 系列 v2（2026-11-02）—— 在公开 base `6628e7d4c6` 上重切
 
-> **2026-12-02 风格整改（只动 cover 文本；`.patch` 本体 sha256 逐字节不变）**：`0000-cover-letter.patch` 压到正文 ≤30 非空行 / ≤3 段，去掉产品/平台名，AI 披露移到 `---` 之下，并补回原文件缺失的 `---` 分隔行（此前 diffstat 落在 commit message 里）；改动前后的 `msg-style-check` 读数与每枚 `.patch` 的 sha256 对照 = `reports/style-remediation-20261202.md`。
+> **2026-12-02 风格整改（只动 cover 文本；`.patch` 本体 sha256 逐字节不变）**：`0000-cover-letter.patch` 压到正文 ≤30 非空行 / ≤3 段，去掉产品/平台名，AI 披露移到 `---` 之下，并补回原文件缺失的 `---` 分隔行（此前 diffstat 落在 commit message 里）；改动前后的 `msg-style-check` 读数与每枚 `.patch` 的 sha256 对照 = `archive/20261219-reports-old/style-remediation-20261202.md`。
 
 > 状态：**2026-11-02 收尾轮修掉一处会打崩 SM8650 双 DSI 板的门控缺陷后重出；未发送**
 > （投递按 `TASKS/README.md` §7 逐次批准）。
@@ -107,7 +107,7 @@ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j26 W=1 drivers/gpu/drm/msm/
 
 ## §6 发布状态与两条待裁决
 
-**当前决定：不发（保留意见）**。理由 = 本系列自己设的发布条件（`reports/m6-b5-v2-parent-review-20261102.md` §1）
+**当前决定：不发（保留意见）**。理由 = 本系列自己设的发布条件（`archive/20261219-reports-old/m6-b5-v2-parent-review-20261102.md` §1）
 是「树内要有使用者」，而 v7.4-rc1 里**没有任何板子启用 command-mode bonded 对**：树内 6 块
 `qcom,dual-dsi-mode` 板（`sm8650-ayaneo-pocket-s2`、`sm8250-xiaomi-elish-common`、`sdm845-db845c`、
 `sdm845-mtp`、`sm8150-hdk`、`qrb5165-rb5`）都不是 SM8750，也没有板级 DTS 可承载这次新增的路径。

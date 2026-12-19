@@ -12,7 +12,7 @@
 |---|---|---|
 | 仓 | HEAD `e99134d9bc`，worktree clean | `git log --oneline -1` / `git status --porcelain` |
 | 设备 | 在线 Linux，`7.3.6-debug-vk189-suspend-ga6726a2def8f`（生产 boot_b） | `scripts/device-ctl who` |
-| 已有件 | `out/boot-elden-t82-preserve-mask-20261204.img`（85 848 064 B，sha `4947b447…`），`fastboot boot` 零写盘已 PASS（`reports/t82-preserve-mask-device-20261204.md`） | `ls -l out/`、报告 §0 |
+| 已有件 | `out/boot-elden-t82-preserve-mask-20261204.img`（85 848 064 B，sha `4947b447…`），`fastboot boot` 零写盘已 PASS（`archive/20261219-reports-old/t82-preserve-mask-device-20261204.md`） | `ls -l out/`、报告 §0 |
 | vk 账 | 末行 = `vk199`；**无 vk200** | `tail -6 versions/vk-registry.tsv` |
 | 资源 | build-slot 已占 12（他人 lane），可用 -j14 | `build-slot avail` |
 
@@ -25,8 +25,8 @@ UTS 与在机 `/lib/modules` 同名（零模块部署），已上机 PASS。lane
 
 | lane | 角色 | 文件边界 | gate 命令 | 依赖 | 资源槽 |
 |---|---|---|---|---|---|
-| K | worker | `versions/vk-registry.tsv`、`versions/kernel-src-archive.tsv`、`versions/vk-kernel-identity.tsv`、`out/boot-elden-vk200.img`（符号链接或硬拷贝）、`out/boot-elden-vk200.manifest`、`reports/vk200-preserve-mask-20261204.md`；**只读** `build/replay-20261129/pristine-7.3.6` | `bash .pi/plans/2026-12-04-第十一轮-派发/gate.sh --lane k` | — | 无（不重编） |
-| G | worker | `scripts/check-device-deployed.py`、`scripts/doctor/46-device-deployed.py`、`scripts/check-doctor.sh`（只加 46 到 ALL + 头注一行）、`reports/device-deployed-gate-20261204.md`、`TASKS/NEXT.md`（指针一行）、`scripts/README.md`（重生成） | `bash .pi/plans/2026-12-04-第十一轮-派发/gate.sh --lane g` | — | 无 |
+| K | worker | `versions/vk-registry.tsv`、`versions/kernel-src-archive.tsv`、`versions/vk-kernel-identity.tsv`、`out/boot-elden-vk200.img`（符号链接或硬拷贝）、`out/boot-elden-vk200.manifest`、`archive/20261219-reports-old/vk200-preserve-mask-20261204.md`；**只读** `build/replay-20261129/pristine-7.3.6` | `bash .pi/plans/2026-12-04-第十一轮-派发/gate.sh --lane k` | — | 无（不重编） |
+| G | worker | `scripts/check-device-deployed.py`、`scripts/doctor/46-device-deployed.py`、`scripts/check-doctor.sh`（只加 46 到 ALL + 头注一行）、`archive/20261219-reports-old/device-deployed-gate-20261204.md`、`TASKS/NEXT.md`（指针一行）、`scripts/README.md`（重生成） | `bash .pi/plans/2026-12-04-第十一轮-派发/gate.sh --lane g` | — | 无 |
 | P（父代理） | 设备窗 | 设备 boot_b | 见 §3 | K | 设备串行锁 |
 
 ## 2. 不改动声明

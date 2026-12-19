@@ -209,7 +209,7 @@ build rc=0
 ### 12.1 措辞：把「同一轨」的硬件推断降级为显式 stand-in
 
 原稿提交信息与 DTS 注释写成「The camera PMIC is fed from the always-on system rail … VIN12/34/5/7 feed the LDOs」——
-那是**推断**（`reports/elden-v10-vin-supply-20261126.md` §6-1/§6-2 自己写明：无原理图、VIN12 输入上限未知），
+那是**推断**（`archive/20261219-reports-old/elden-v10-vin-supply-20261126.md` §6-1/§6-2 自己写明：无原理图、VIN12 输入上限未知），
 补丁正文却按事实陈述。已改为：
 
 - 提交信息：`The camera PMIC has five inputs on this board: VSYS … and VIN12, VIN34, VIN5 and VIN7, which feed the LDOs in use. The SPMI PMICs that generate those rails are not described yet, so all five are modelled as one always-on fixed regulator standing in for them; the board's actual input wiring is not documented in the sources this file was derived from.`

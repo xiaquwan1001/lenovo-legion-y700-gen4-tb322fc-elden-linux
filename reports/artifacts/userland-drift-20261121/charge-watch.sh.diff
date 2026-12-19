@@ -4,7 +4,7 @@
  : >"$LOG"
  log "started"
  
--# ---- 启动顺序竞态（2026-11-11 实测，reports/t18-charging-timing-20261111.md）----
+-# ---- 启动顺序竞态（2026-11-11 实测，archive/20261219-reports-old/t18-charging-timing-20261111.md）----
 -# /init 在 boot 后 9.0 s 就拉起本脚本，而 `qcom-battmgr-usb` 的 power_supply 节点
 -# 要 12.84 s 才被 healthd 发现 ⇒ 首轮空转，下一轮在 ~19 s（旧的 sleep 10）。
 -# 插电后这段时间里 ADSP 默认给 100 mA（见文件头），没有人顶回 ⇒ 净放电。

@@ -13,7 +13,7 @@
 - **配套纪律**：① 动手前先 `git bundle create <备份> --all` 并 `bundle verify`；
   ② 中断后**先删 `objects/pack/tmp_pack_*`** 再谈别的（不删会白占数 GB）；
   ③ 收口判据 = 该仓各 worktree 的 `git log` 与文件读取仍正常 + `fsck --connectivity-only` 只剩 dangling 无所谓。
-- **出处**：`reports/git-slim-exec-20261113.md` §4。
+- **出处**：`archive/20261219-reports-old/git-slim-exec-20261113.md` §4。
 
 ## 追加（2026-11-13 夜，同族第二例）
 

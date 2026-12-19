@@ -253,7 +253,7 @@ $ scripts/device-ctl ssh 'dmesg | grep -iE "video-codec" | grep -icE "bound|prob
 
 脚本按设计不搬走 dpkg 拥有件（见 §5 `[warn]` 行），设备文件 sha 改前改后同为 `9db7ccea…3bab`。
 「功能面」这条在本机**无判据可跑**（本核 `CONFIG_SND_HDA_INTEL is not set`、无 Intel ASoC ⇒ 无请求方；见
-`reports/t83-a-class-firmware-swap-20261201.md` §2.4）。故该项记 **SKIP，不算 PASS**；它的落地形态只能是「账务剔除」，不是「文件移除」。
+`archive/20261219-reports-old/t83-a-class-firmware-swap-20261201.md` §2.4）。故该项记 **SKIP，不算 PASS**；它的落地形态只能是「账务剔除」，不是「文件移除」。
 
 ### 6.4 回归护栏（与这 3 件无关、但换装后必须仍绿）→ 换装 boot 里 **phosh 会话整轮起不来**
 

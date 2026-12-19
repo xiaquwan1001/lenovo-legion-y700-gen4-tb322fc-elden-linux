@@ -4,7 +4,7 @@
 > 决策依据：投递前对 linux-next 核对时判定「固件波形」是最容易被否的一块
 > （上游自带驱动内正弦表 `aw86927_waveform[]`，来自 `df53055c540f`「Input: aw86927 - add support for
 > Awinic AW86938」），于是按「先交最容易被收的部分」重切。
-> 对应报告：`reports/aw86927-series-v2-20261027.md`。
+> 对应报告：`archive/20261219-reports-old/aw86927-series-v2-20261027.md`。
 
 - **基线**：`linux-next` **master** 的 `drivers/input/misc/aw86927.c` 与
   `Documentation/devicetree/bindings/input/awinic,aw86927.yaml`（2026-10-27 抓取）。

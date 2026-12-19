@@ -3,7 +3,7 @@
 # GVolumeMonitor 使用者）侧栏只显示白名单分区；Android 的 system/vendor/persist/metadata/modem 等
 # 只读分区不再出现。
 #
-# 原理（三层，细节见 reports/hide-android-partitions-20261119.md）：
+# 原理（三层，细节见 archive/20261219-reports-old/hide-android-partitions-20261119.md）：
 #   a) udisks2：udev 属性 UDISKS_IGNORE=1 ⇒ Block.HintIgnore=TRUE
 #      ⇒ gvfs-udisks2-volume-monitor 里 should_include_volume() 第一条判断就把它丢掉（"Block:Ignore trumps everything"）。
 #      Nautilus 侧栏 / GTK places sidebar / gio mount -l 三者同源（GVolumeMonitor），一次生效。
@@ -399,5 +399,5 @@ say "== 完成（mode=$MODE dry_run=$DRY_RUN）"
 if [ "$DRY_RUN" = "1" ]; then
 	say "   这是 dry-run：什么都没写。真正落地：sudo $0 --apply"
 fi
-say "   上机验收：见 reports/hide-android-partitions-20261119.md §5"
+say "   上机验收：见 archive/20261219-reports-old/hide-android-partitions-20261119.md §5"
 exit 0

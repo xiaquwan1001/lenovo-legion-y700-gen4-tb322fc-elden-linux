@@ -78,7 +78,7 @@
   ≥ 3 件原始证据落盘；报告含 `TRACE_CLEANED` 与设备基线回读（`Root_Detection=1` / `20059`，除非真翻绿）。
 
 ### f. droidloom 代次排障（T104：55 正常，57+ 停在 Android boot phase）
-- 起点：`TASKS/next/T104.md`、`reports/droidloom-58-device-20261204.md`、`scripts/droidloom-{55,57,58,59,61}-upgrade.sh`、
+- 起点：`TASKS/next/T104.md`、`archive/20261219-reports-old/droidloom-58-device-20261204.md`、`scripts/droidloom-{55,57,58,59,61}-upgrade.sh`、
   `scripts/droidloom-58-vendor-only.sh`。
 - 主机侧先做：55 vs 57/58/61 的 runtime/base/image 三面差分（版本、ABI、property、init 序），先出**可判决表**再上机。
 - 设备侧：按报告「五步」选最小变量（官方-only / 只换 runtime 保留 55 vendor / 非阻塞 ready 判据 + journal 独立信号），

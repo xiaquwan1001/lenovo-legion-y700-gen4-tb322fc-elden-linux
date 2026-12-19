@@ -1,7 +1,7 @@
 #!/bin/bash
 # retire-reboot2.sh — 把设备上的 `/usr/local/sbin/reboot2` 换成「拒绝壳」（幂等；2026-11-27）
 #
-# 为什么（PITFALLS #749，证据 reports/upstream-coresight-fixes-20261127.md §5）：
+# 为什么（PITFALLS #749，证据 archive/20261219-reports-old/upstream-coresight-fixes-20261127.md §5）：
 #   `reboot2` 是 Alpine 期的「带 reason 的 reboot」工具，早被 `systemctl reboot
 #   --reboot-argument=bootloader`（systemd ≥257）取代。它走 PSCI 暖复位、与 ABL 状态耦合，
 #   2026-11-27 实测把设备带进「phosh 起来后整机卡死、USB 全消失」（要长按电源 15 s）。

@@ -91,7 +91,7 @@ libssc 给的是 `gfloat`（`drv-ssc-accel.c:52`），赋值即截断 ⇒ 原始
 
 ## 3. 问③：12-02 的 `normal` 是什么条件下读到的？今天为何是 `undefined`
 
-| 项 | 12-02（`reports/triage-20261202.md` §2） | 今天（r71 只读复读，2026-12-09 20:56–20:58） |
+| 项 | 12-02（`archive/20261219-reports-old/triage-20261202.md` §2） | 今天（r71 只读复读，2026-12-09 20:56–20:58） |
 |---|---|---|
 | `busctl … AccelerometerOrientation` | **`s "normal"`**（同刻 `AccelerometerTilt="face-up"`、`HasAccelerometer=true`） | 20:56:49 首读 `s "undefined"`；**20:58:17 `s "left-up"`** |
 | 当时的姿态 | **报告未记录**（缺证据） | 平放（accel 恒 `1,0,9`，tilt=face-up） |
@@ -158,7 +158,7 @@ Kept:
 - 本地镜像（3.9 + 我方 3 补丁）：`/tmp/iio-verify/src/`（`meson.build:2 version '3.9'`），用于读带补丁后的行号与 `drivers.h` 结构。
 - 设备原始读数：`dpkg -l`（`3.9-3elden`/`libssc2 0.4.4-2.1`）、`busctl get-property`（`undefined`→`left-up`、tilt `face-up`）、`journalctl -b -u iio-sensor-proxy`（`1, 0, 9`、`Found SSC accelerometer`、`Emitted orientation changed: undefined→left-up→normal→left-up`）、`udevadm info -q property`（`ssc-accel` in type、矩阵 `-1,0,0;0,1,0;0,0,-1`）。
 - `gitlab.gnome.org/World/Phosh/phosh` tag `v0.59.0` `src/rotation-manager.c`：`:123` 唯一取值、`:136-137` undefined 分支、`grep tilt`=0 —— 判 ① 的直接证据。
-- 仓内：`build/sync-phosh-20261129/src/rotation-manager.c`（带补丁副本，`match_orientation` 在 `:118`、getter `:129`、映射 `:134-144`、`set_mode` `:865/:877`）、`patches-userland/phosh-reclaim-20261128/000{1,2,3}`（均不碰 orientation）、`patches-userland/iio-sensor-proxy-20261128/README.md`（0001 claim race + 0002/0003 ALS，均不碰 orientation）、`reports/triage-20261202.md:37`、`reports/phosh-reclaim-patch-20261128.md:201`（已记「平放本来就是 undefined」）、`reports/phosh-reclaim-reinstall-r71-20261209.md:114`（**更正对象**）、`reports/sensors-t52-deploy-20261128.md:67`。
+- 仓内：`build/sync-phosh-20261129/src/rotation-manager.c`（带补丁副本，`match_orientation` 在 `:118`、getter `:129`、映射 `:134-144`、`set_mode` `:865/:877`）、`patches-userland/phosh-reclaim-20261128/000{1,2,3}`（均不碰 orientation）、`patches-userland/iio-sensor-proxy-20261128/README.md`（0001 claim race + 0002/0003 ALS，均不碰 orientation）、`archive/20261219-reports-old/triage-20261202.md:37`、`archive/20261219-reports-old/phosh-reclaim-patch-20261128.md:201`（已记「平放本来就是 undefined」）、`reports/phosh-reclaim-reinstall-r71-20261209.md:114`（**更正对象**）、`archive/20261219-reports-old/sensors-t52-deploy-20261128.md:67`。
 
 Rejected:
 - `reports/phosh-reclaim-reinstall-r71-20261209.md:114`「undefined 属 SSC 驱动链不供 orientation 属性的形态」—— 与 §2 源码证据矛盾，已在本报告更正。

@@ -190,7 +190,7 @@ check_ref() { # $1=tree $2=local-tree $3=path:line[-end]
   fi
 }
 
-DTS_SUBDIRS="${DTS_SUBDIRS:-arch/arm64/boot/dts/qcom}"   # 默认只扫 qcom 板级 DT（全树扫描 = 2000+ 文件 × awk，实测 >300 s，见 reports/patch-claim-consumers-20261201.md）
+DTS_SUBDIRS="${DTS_SUBDIRS:-arch/arm64/boot/dts/qcom}"   # 默认只扫 qcom 板级 DT（全树扫描 = 2000+ 文件 × awk，实测 >300 s，见 archive/20261219-reports-old/patch-claim-consumers-20261201.md）
 dts_dirs() { # $1=tree → 空格分隔的待扫目录
   local d out=""
   for d in $DTS_SUBDIRS; do [ -d "$1/$d" ] && out="$out $1/$d"; done

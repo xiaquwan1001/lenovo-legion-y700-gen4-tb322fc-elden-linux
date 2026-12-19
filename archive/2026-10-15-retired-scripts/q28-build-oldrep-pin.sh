@@ -1,7 +1,7 @@
 #!/bin/bash
 # q28-build-oldrep-pin.sh — E1 判定臂 vk108：**旧源码重编 + PINUTS**。
 #
-# 目的（reports/q28-storm-bias-audit-20261011.md §7.5 E1）：
+# 目的（archive/20261219-reports-old/q28-storm-bias-audit-20261011.md §7.5 E1）：
 #   oldK(vk94) 与 newK(vk104) 只在「构建身份（UTS_VERSION #N/日期 → .rodata 布局）+1 个 ADSP DT 提交」上不同。
 #   本臂 = **旧源码 d02658e63** + a383cdb9 config + **PINUTS 钉死 localversion 串**
 #         + vk94 的旧 ramdisk（ramdisk 已证与 STORM 无关，保持与 vk94 其余一致）。

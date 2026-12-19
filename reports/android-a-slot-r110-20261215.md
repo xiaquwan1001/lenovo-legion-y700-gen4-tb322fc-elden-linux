@@ -15,15 +15,15 @@
 
 | # | 假设 / 变量 | 历史结论（时间 + 指针） | 现状（本轮开工实测） | 本轮是否动 | 本轮后状态 |
 |---|---|---|---|---|---|
-| **H3** | `misc`/BCB 残留 | **已排除**：11-21 09:19 清 4 KiB 零后仍失败；三发期间头 4 KiB 全 0（`reports/a-slot-h5-three-way-20261121.md` §2；`reports/android-a-slot-laneC-20261121.md` §A） | `misc` 头 4 KiB sha `ad7facb2…` = 全 0；整 1 MiB sha `ca6dc3b6…` | 复清 4 KiB 零（读回仍 `ad7facb2…`） | **已排除（复核）** |
-| **H4** | `metadata` 被擦/不一致 | **已排除**：11-20 20:26 S2 实跑写前=写后=原厂 `a735fbc7…`（no-op），a 槽仍失败（`reports/a-slot-h5-three-way-20261121.md` §2；`reports/android-a-slot-laneC-20261121.md` §A） | `metadata` = f2fs（magic `0xf2f52010`，block_count 16384，`feature=0x499`，ver 6.6.118）；本轮只读未写 | 否 | **已排除（复核）** |
-| **H5** | `vbmeta_a` 自签/rollback | **已排除**：11-21 三发（原厂 flags=0 vs 自签 flags=1）现象逐字相同（`reports/a-slot-h5-three-way-20261121.md` §0/§2） | `vbmeta_a` = `55929c15…` = **原厂件**（flags=0） | 否 | **已排除（复核）** |
+| **H3** | `misc`/BCB 残留 | **已排除**：11-21 09:19 清 4 KiB 零后仍失败；三发期间头 4 KiB 全 0（`archive/20261219-reports-old/a-slot-h5-three-way-20261121.md` §2；`archive/20261219-reports-old/android-a-slot-laneC-20261121.md` §A） | `misc` 头 4 KiB sha `ad7facb2…` = 全 0；整 1 MiB sha `ca6dc3b6…` | 复清 4 KiB 零（读回仍 `ad7facb2…`） | **已排除（复核）** |
+| **H4** | `metadata` 被擦/不一致 | **已排除**：11-20 20:26 S2 实跑写前=写后=原厂 `a735fbc7…`（no-op），a 槽仍失败（`archive/20261219-reports-old/a-slot-h5-three-way-20261121.md` §2；`archive/20261219-reports-old/android-a-slot-laneC-20261121.md` §A） | `metadata` = f2fs（magic `0xf2f52010`，block_count 16384，`feature=0x499`，ver 6.6.118）；本轮只读未写 | 否 | **已排除（复核）** |
+| **H5** | `vbmeta_a` 自签/rollback | **已排除**：11-21 三发（原厂 flags=0 vs 自签 flags=1）现象逐字相同（`archive/20261219-reports-old/a-slot-h5-three-way-20261121.md` §0/§2） | `vbmeta_a` = `55929c15…` = **原厂件**（flags=0） | 否 | **已排除（复核）** |
 | **H6a** | `/data` 文件系统类型（ext4 vs f2fs） | **已排除**：11-21 三发 ext4/f2fs 结果相同（同上） | `userdata` = f2fs（magic `0xf2f52010`，block_count 67305043，`feature=0x828`，version `6.6.118-android15-8-g350f378eb496-…`，encryption_level 0） | 否 | **已排除（复核）** |
-| **H6b** | `/data` 状态/初始化路径（**让 Android 自己格式化**） | **存活（主推）**：唯一干净成功↔失败差异 = 旧 `/data`（11-18 两发 `boot_completed=1`，`reports/android-slim-v2-20261119.md` §… 与 `reports/android-boot-audit-20261122.md` §1）；11-21 三发只换 fs 类型、未触碰它（`reports/a-slot-h5-three-way-20261121.md` §2 表） | `/data` 自 11-19 21:16 起是主机侧空 f2fs；Android 从未挂载过 | 否（= **E2，人项**） | **存活（未测）** |
-| **H2** | `super` 内容（v1/v3 slim） | **存活但已降权**：v1 曾在旧 `/data` 上两发 `boot_completed=1`；无失败样本与 super 共变（`reports/android-boot-audit-20261122.md` §2 H2） | `super` 头 512K sha `67ff7604…` = **v1 精简件在机** | 否（严禁） | **存活（未测）** |
-| **H1** | ABL 自己选 `recovery_a` / 槽位机制 | **无样本（未证伪）**：lane C 11-21 改判「9 条 Mission 记录全是出厂 seg≥1 遗留」（`reports/android-a-slot-laneC-20261121.md` §0.1、`PITFALLS #703`）；#702 的「ABL 直接走 recovery_a」按 #703 降权 | `boot_a` byte6=`0x22`（retry=4 / succ=0 / unbootable=0），`qbootctl -a`=`_b` | **E1/E3 间接检验** | **未测**（本轮两发都没拿到 a 槽本次 ABL seg0；但两发都证明 ABL **确实尝试了** a 槽：属性被写成 `0x82`） |
-| **H7** | 观测黑盒（失败点只有目视/无日志） | **存活**：a 链 ramdisk 无 `/system/bin/recovery`，`pstore` 空，11-21 三发只有目视 + USB 不枚举（`reports/android-boot-audit-20261122.md` §2 H7、§3 E1/E3） | 实测失败形态：a 槽尝试期主机侧 USB 零枚举（见 §2.3/§3.3） | **E1（seg0 通道）+ E3（ttyGS0 通道）都试** | **存活（本轮两通道均未打通）** |
-| **新·路径面** | dtbo_a / LUN4 GPT type GUID / 切槽脚本（用户目视提示：崩溃警告后 BL 警告闪一次瞬间掉电） | 11-21 晚曾踩 `fastboot --set-active` 搬 type GUID ⇒ ABL `ValidateSlotGuids` 掉 fastboot（`scripts/recover-lun4-slotguid.sh` 头注、`reports/bootloader-slotguid-brick-20261121.md`） | ① `dtbo_a` sha `45f51790…` = **原厂 `drivers…/dtbo.img`**（`backup/official-rom-15.10.259/dtbo.img`）✅；② 当前 LUN4 GPT vs 11-20 基线（`backup/HA2EXB0E-16+512/edl-20261120-2208/gpt4-primary.bin`）：**type GUID 差异 0、几何差异 0**；~~`boot_a` guid ≠ `abl_a` guid ✅~~（**r111 订正**：实测 `boot_a` type GUID == `abl_a` type GUID = `77036cd4…`，a 侧按 ABL `ValidateSlotGuids` 判据非法、b 侧合法；见 `reports/android-gpt-audit-r111-20261215.md` §0 #5 / E9/E16）；③ 本轮**未用** `fastboot --set-active`（只用 `qbootctl -s a` + `slot-attr.py`，不搬 GUID）；④ 回落 seg0 里无 `Device Error` / `ValidateSlotGuids` | 只读核对（零写） | **已排除（本轮复核）** |
+| **H6b** | `/data` 状态/初始化路径（**让 Android 自己格式化**） | **存活（主推）**：唯一干净成功↔失败差异 = 旧 `/data`（11-18 两发 `boot_completed=1`，`archive/20261219-reports-old/android-slim-v2-20261119.md` §… 与 `archive/20261219-reports-old/android-boot-audit-20261122.md` §1）；11-21 三发只换 fs 类型、未触碰它（`archive/20261219-reports-old/a-slot-h5-three-way-20261121.md` §2 表） | `/data` 自 11-19 21:16 起是主机侧空 f2fs；Android 从未挂载过 | 否（= **E2，人项**） | **存活（未测）** |
+| **H2** | `super` 内容（v1/v3 slim） | **存活但已降权**：v1 曾在旧 `/data` 上两发 `boot_completed=1`；无失败样本与 super 共变（`archive/20261219-reports-old/android-boot-audit-20261122.md` §2 H2） | `super` 头 512K sha `67ff7604…` = **v1 精简件在机** | 否（严禁） | **存活（未测）** |
+| **H1** | ABL 自己选 `recovery_a` / 槽位机制 | **无样本（未证伪）**：lane C 11-21 改判「9 条 Mission 记录全是出厂 seg≥1 遗留」（`archive/20261219-reports-old/android-a-slot-laneC-20261121.md` §0.1、`PITFALLS #703`）；#702 的「ABL 直接走 recovery_a」按 #703 降权 | `boot_a` byte6=`0x22`（retry=4 / succ=0 / unbootable=0），`qbootctl -a`=`_b` | **E1/E3 间接检验** | **未测**（本轮两发都没拿到 a 槽本次 ABL seg0；但两发都证明 ABL **确实尝试了** a 槽：属性被写成 `0x82`） |
+| **H7** | 观测黑盒（失败点只有目视/无日志） | **存活**：a 链 ramdisk 无 `/system/bin/recovery`，`pstore` 空，11-21 三发只有目视 + USB 不枚举（`archive/20261219-reports-old/android-boot-audit-20261122.md` §2 H7、§3 E1/E3） | 实测失败形态：a 槽尝试期主机侧 USB 零枚举（见 §2.3/§3.3） | **E1（seg0 通道）+ E3（ttyGS0 通道）都试** | **存活（本轮两通道均未打通）** |
+| **新·路径面** | dtbo_a / LUN4 GPT type GUID / 切槽脚本（用户目视提示：崩溃警告后 BL 警告闪一次瞬间掉电） | 11-21 晚曾踩 `fastboot --set-active` 搬 type GUID ⇒ ABL `ValidateSlotGuids` 掉 fastboot（`scripts/recover-lun4-slotguid.sh` 头注、`archive/20261219-reports-old/bootloader-slotguid-brick-20261121.md`） | ① `dtbo_a` sha `45f51790…` = **原厂 `drivers…/dtbo.img`**（`backup/official-rom-15.10.259/dtbo.img`）✅；② 当前 LUN4 GPT vs 11-20 基线（`backup/HA2EXB0E-16+512/edl-20261120-2208/gpt4-primary.bin`）：**type GUID 差异 0、几何差异 0**；~~`boot_a` guid ≠ `abl_a` guid ✅~~（**r111 订正**：实测 `boot_a` type GUID == `abl_a` type GUID = `77036cd4…`，a 侧按 ABL `ValidateSlotGuids` 判据非法、b 侧合法；见 `reports/android-gpt-audit-r111-20261215.md` §0 #5 / E9/E16）；③ 本轮**未用** `fastboot --set-active`（只用 `qbootctl -s a` + `slot-attr.py`，不搬 GUID）；④ 回落 seg0 里无 `Device Error` / `ValidateSlotGuids` | 只读核对（零写） | **已排除（本轮复核）** |
 
 ### 0.2 本轮实验设计（只动哪两个单变量 + 为何不重跑旧实验）
 
@@ -120,7 +120,7 @@
 
 | 项 | 值 |
 |---|---|
-| 写入件 | `out/android-v3-bringup-20261120/boot-ttygs0-boot.img`（100663296 B，sha **`0dad04f1d2f41fc2126eb2bda045adec8c8dce3ad95535442e53369dfc0280af`**；= 原厂 `boot.img` 的 header v4 cmdline 窗口追加 `console=ttyGS0`，全文件只差 `[44,57]` 14 B，见 `reports/bootimg-v4-cmdline-20261120.md`） |
+| 写入件 | `out/android-v3-bringup-20261120/boot-ttygs0-boot.img`（100663296 B，sha **`0dad04f1d2f41fc2126eb2bda045adec8c8dce3ad95535442e53369dfc0280af`**；= 原厂 `boot.img` 的 header v4 cmdline 窗口追加 `console=ttyGS0`，全文件只差 `[44,57]` 14 B，见 `archive/20261219-reports-old/bootimg-v4-cmdline-20261120.md`） |
 | 写前 `boot_a` | `b428a31d…` = 原厂 `backup/official-rom-15.10.259/boot.img`（回退件现成） |
 | 写后读回 | **`0dad04f1…`** ✅ 逐字节一致（`post-e3/01-boot_a-readback.txt`） |
 | 写前属性 | `boot_a byte6=0x82`（E1 后 ABL 留下的）→ `set a --retry 7 --no-unbootable --successful` → `0x7a` |
@@ -144,7 +144,7 @@
 - 主机 kernel journal（16:15:40–16:17:10）：`16:15:53 usb 1-1: USB disconnect, device number 17` → 直到 `16:16:53 usb 1-1: new high-speed USB device number 25 … idVendor=1d6b idProduct=0104 … Product: TB322FC mainline … SerialNumber: HA2EXB0E`（= **mainline 回落启动**的 gadget 重新枚举）才出现。
 - 即：**整个 a 槽尝试窗口（~60 s）主机侧 USB 零枚举**（无 `18d1` adb、无 `05c6`、无 ACM）。
 - 串口增量 133 875 B 的内容只有两段：① 16:15:53 前 mainline 的关机（`systemd-shutdown … Rebooting.`）；② 16:16:53 `serial open` 之后的 **mainline 回落启动**（`novatek-nvt36xxx` / `elden-hb` / `msm_dpu` / `systemd-journald` / `droidloom` 容器 init = 主线上的 Android 容器）。**没有任何一行来自 a 槽的 Android kernel/init**。
-- 判读：`console=ttyGS0` 要出字需要 gadget 先把 `acm` 功能挂上 UDC；本机 a 槽在到达该步之前就已经死了/或根本没到 init 配 gadget。⇒ **E3 的串口通道在「a 槽 USB 零枚举」前提下同样拿不到日志**（与 `reports/a-slot-h5-three-way-20261121.md` §5 第 2 条的预判一致）。
+- 判读：`console=ttyGS0` 要出字需要 gadget 先把 `acm` 功能挂上 UDC；本机 a 槽在到达该步之前就已经死了/或根本没到 init 配 gadget。⇒ **E3 的串口通道在「a 槽 USB 零枚举」前提下同样拿不到日志**（与 `archive/20261219-reports-old/a-slot-h5-three-way-20261121.md` §5 第 2 条的预判一致）。
 - 局限（如实记）：主机 `/dev/ttyACM1`（第二个 ACM，`acm.GS1`）当时无读者、未抓；无法回溯确认它是否出现过字节。下次若再做，应在等待窗口同时挂 `/dev/ttyACM0` 与 `/dev/ttyACM1` 两个读端。
 
 ### 3.4 回落 `_b` 后取证
@@ -180,7 +180,7 @@
 
 ## 5. E2 人项（若父会话/用户决定继续）：精确步骤 + 回退
 
-> 作用域实证：原厂 `recovery_a` 的 `system/etc/recovery.fstab` 里带 `formattable` 的**只有** `metadata` 与 `/data`（`reports/a-slot-h5-three-way-20261121.md` §4）⇒ **不会**动 `super` / `linux17` / `boot_b`。
+> 作用域实证：原厂 `recovery_a` 的 `system/etc/recovery.fstab` 里带 `formattable` 的**只有** `metadata` 与 `/data`（`archive/20261219-reports-old/a-slot-h5-three-way-20261121.md` §4）⇒ **不会**动 `super` / `linux17` / `boot_b`。
 
 **前置（agent 做，持锁）**：`qbootctl -a` 确认 `_b`；`boot_a`=原厂 `b428a31d…`（本轮收尾已是）；`misc` 4 KiB 全 0；`boot_a` 属性 `--retry 7 --no-unbootable --successful`（`0x7f`，需先 `qbootctl -s a` 或一并写 active）；`boot_a` 属性 **不能**留在 `0x82`。
 

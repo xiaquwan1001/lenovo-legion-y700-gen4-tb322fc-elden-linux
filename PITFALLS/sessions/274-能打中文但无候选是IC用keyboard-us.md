@@ -2,7 +2,7 @@
 
 > 索引行见 `PITFALLS/README.md` 第 274 行。首次取证：2026-11-11 晚（用户报「中文能够打出，但是没有候选词。没有候选窗」）。
 > 前置 `#615`（phoc 版本门）/ `#618`（`GTK_IM_MODULE=fcitx` 遮蔽 text-input-v3）见 `sessions/270-`、`sessions/273-`。
-> 权威报告 `reports/ime-osk-firefox-rootcause-20261112.md`（§8 追加）、截图 `reports/artifacts/ime-candidates-20261111.png`。
+> 权威报告 `archive/20261219-reports-old/ime-osk-firefox-rootcause-20261112.md`（§8 追加）、截图 `reports/artifacts/ime-candidates-20261111.png`。
 
 ## 现象
 

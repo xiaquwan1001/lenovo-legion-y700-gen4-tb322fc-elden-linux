@@ -100,7 +100,7 @@ scale 8/3 is advertised as 2.6666667461395264 but reported as
 
 `0003-phosh-auto-rotation-quick-setting.patch` **不再提交上游**，已移至 `../withdrawn/`。
 原因：phosh 0.55 核心的旋转快捷设置（`src/quick-settings.c` → `phosh_rotation_manager_set_orientation_locked()`）
-已经是自动旋转开关，额外插件只是重复入口。历史文案见 `reports/userland-auto-rotation-toggle-20261011.md`。
+已经是自动旋转开关，额外插件只是重复入口。历史文案见 `archive/20261219-reports-old/userland-auto-rotation-toggle-20261011.md`。
 
 ---
 
@@ -124,5 +124,5 @@ agent 不做：填账号密码/token、代点提交。
   `failed` 里置「屏亮」并**丢弃** proxy，`phosh_monitor_set_power_save_mode()` 每次请求时**重试**拿 proxy
   —— 正是 guidog 2026-11-14 的意见。
 - 上游分支已 force-update（fork `xuqianhui1001/phosh`，`283c9e8`，MR !2005）；编译门见
-  `../../reports/phosh-mr-2005-rework-20261124.md` §3（aarch64 + phosh 自己的 `-Werror` 全套，0 warning）。
+  `../../archive/20261219-reports-old/phosh-mr-2005-rework-20261124.md` §3（aarch64 + phosh 自己的 `-Werror` 全套，0 warning）。
 - **MR 描述与回帖仍待用户手做**（`gitlab.gnome.org/api` 从本机出口 406、无 token），文案在报告 §4。

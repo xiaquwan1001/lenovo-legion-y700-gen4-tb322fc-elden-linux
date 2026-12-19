@@ -11,4 +11,4 @@
 - patchwork 只用来查 `state`/`commit_ref`/`events`（#M11 事件 API 口径），**不**用来判有无人类回复。
 - 例外：lore 被 Anubis/403 挡时按「未复核」记台账（如 2026-12-02 的 0002/0003），不要拿 patchwork comments=0 顶替。
 
-**同族**：#724（查缺口必须查维护者树）、M11 事件 API 更正（patchwork events 可用）、T82 处置 `reports/reject-handling-20261201.md`。
+**同族**：#724（查缺口必须查维护者树）、M11 事件 API 更正（patchwork events 可用）、T82 处置 `archive/20261219-reports-old/reject-handling-20261201.md`。

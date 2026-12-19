@@ -18,7 +18,7 @@
 | **ADSP fastrpc non-secure** | `arch/arm64/boot/dts/qcom/sm8750.dtsi` | **vk190 相对 vk189 的唯一功能增量**；源头 `patches/upstream/sm8750-adsp-nonssecure-20261107/`（已投上游） |
 | ramoops `record-size` | `arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts` | `patches/dt/0001-…ramoops-record-size.patch` |
 | CDSP compute-CB stream-ID mask | `sm8750.dtsi` 的 `compute-cb@12/@14` | 上游 accepted `14924748`（开 CDSP 前必修） |
-| **Gunyah 7.3 移植** | `drivers/virt/gunyah/`（10 个源文件）、`arch/arm64/gunyah/`、`include/{linux,uapi/linux}/gunyah.h`、`include/linux/gunyah_qtvm.h`、`include/linux/phy/phy-qcom-qmp-usb-ss.h`、`arch/arm64/{Kbuild,include/asm/gunyah.h}`、`drivers/virt/{Kconfig,Makefile}` | 来自 piano 代次 `ff6cf0aa`（`yzddmr6/linux-sm8750-piano`），API 适配 1 处 = `vma_interval_tree_foreach` → `mapping_rmap_tree_foreach`；见 `reports/gunyah-73-port-20261112.md` |
+| **Gunyah 7.3 移植** | `drivers/virt/gunyah/`（10 个源文件）、`arch/arm64/gunyah/`、`include/{linux,uapi/linux}/gunyah.h`、`include/linux/gunyah_qtvm.h`、`include/linux/phy/phy-qcom-qmp-usb-ss.h`、`arch/arm64/{Kbuild,include/asm/gunyah.h}`、`drivers/virt/{Kconfig,Makefile}` | 来自 piano 代次 `ff6cf0aa`（`yzddmr6/linux-sm8750-piano`），API 适配 1 处 = `vma_interval_tree_foreach` → `mapping_rmap_tree_foreach`；见 `archive/20261219-reports-old/gunyah-73-port-20261112.md` |
 
 **不含**：`.config`（另存 `patches/config-daily-c2-suspend-20261113`）、构建产物 `.o`/`Image*`/`.ko`。
 

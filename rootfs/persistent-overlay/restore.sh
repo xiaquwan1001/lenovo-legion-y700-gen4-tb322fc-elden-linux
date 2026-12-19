@@ -27,7 +27,7 @@ tar xzf etc-greetd.tar.gz       -C /etc/greetd --owner=0 --group=0
 tar xzf etc-NM-conf.d.tar.gz    -C /etc/NetworkManager/conf.d --owner=0 --group=0
 
 # --- 网络自愈：HTTPS 信任链 + PMTU 黑洞（2026-10-18） ---------------------
-# 见 reports/net-https-mtu-rootcause-20261018.md 与 PITFALLS §49。
+# 见 archive/20261219-reports-old/net-https-mtu-rootcause-20261018.md 与 PITFALLS §49。
 # net-selfheal.sh 已在 usr-local-sbin.tar.gz 里；此处只装触发点。
 mkdir -p /etc/NetworkManager/dispatcher.d
 tar xzf etc-NM-dispatcher.tar.gz -C /etc/NetworkManager/dispatcher.d --owner=0 --group=0

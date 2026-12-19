@@ -2,10 +2,10 @@
 
 > **状态：v4 已实发（2026-12-02T06:14Z，7 封 250，MID `<20261202061414.548247-1..7>`；lore 7/7 在档）**。v3（03:40Z）已转上一版。
 > v4 只改 0005：`ABS_MT_TOUCH_MAJOR` 用 `nvt_ts_chip_data.reports_width` 门控（sashiko `[Medium]`，成立）+ `PACKET_SIZE` 109→108
-> （sashiko 那条「校验和偏移差一」判**误报**，依据见 `reports/nt36536-ts-v4-bot-review-20261202.md`）。
+> （sashiko 那条「校验和偏移差一」判**误报**，依据见 `archive/20261219-reports-old/nt36536-ts-v4-bot-review-20261202.md`）。
 > 基底 = **torvalds 7.4-rc5**（`fe6ff8d5d675c`）；第 7 枚 no-flash 固件下载按 Konrad 的 (b) 裁决写 = 只 `request_firmware()` + 可选 `firmware-name`，不内置任何 blob。
 > 目标不是新写一个 900 行驱动，而是**把 NT36536 接进已被合入的 `novatek-nvt-ts`**——理由与先例见
-> `reports/novatek-touch-upstream-prep-20261201.md` §9（standalone `nt36xxx` 系列 2020–2024 共 11 版、2 位作者、4 年，patchwork 全停在 `new`）。
+> `archive/20261219-reports-old/novatek-touch-upstream-prep-20261201.md` §9（standalone `nt36xxx` 系列 2020–2024 共 11 版、2 位作者、4 年，patchwork 全停在 `new`）。
 
 ## 0. 为什么是这个形状
 
@@ -24,13 +24,13 @@
 用 `nvt_ts_data.powered` 门控 `nvt_ts_stop()`、改准 cascade 标记描述符的注释、改用 `__free()` 释放。
 7 枚 Subject 均为 `[PATCH v3 N/7]`。v2 的东西仍在：0002 的 `dev_set_drvdata(dev, data)` 与胶水层
 `i2c_get_match_data()`/`spi_get_device_match_data()`。逐条判定与门禁原文 =
-`reports/nt36536-ts-v3-bottriage-20261202.md`（v2 之前的变化见 `reports/nt36536-ts-v2-botfix-20261202.md`）。
+`archive/20261219-reports-old/nt36536-ts-v3-bottriage-20261202.md`（v2 之前的变化见 `archive/20261219-reports-old/nt36536-ts-v2-botfix-20261202.md`）。
 
 **v3b（同日追加，版本号仍是 v3）**：把真机热插拔实测暴露的三处缺陷修进同一批 —— 0003 的 SPI 读改
 **单枚全双工 transfer**（地址 + 1 dummy 出、载荷自 `rx+2` 进；原 `spi_write_then_read()` 两段在本板回读 tx 字节）、
 0002 的 reset GPIO 改 `devm_gpiod_get_optional()`、0007 的 trim 不匹配补一条 `dev_err`。
 供电两路**判定不改代码**（DT 平台 dummy regulator 已使 probe 不失败；依据与两案权衡见
-`reports/nt36536-ts-v3b-hardware-fixes-20261202.md`）。六道门全部重跑，原始日志在 `logs/v3b-gates-20261202/`。
+`archive/20261219-reports-old/nt36536-ts-v3b-hardware-fixes-20261202.md`）。六道门全部重跑，原始日志在 `logs/v3b-gates-20261202/`。
 
 **v3c（同日追加，版本号仍是 v3）**：v3b 之后真机还剩最后一处缺口 —— probe/trim/级联选通都过，下载链却停在
 `auto-copy timed out, status 56`（7 次 open 全同）。根因 = 容器里的「长度」字是**末字节的文件偏移**（不是字节数），
@@ -38,14 +38,14 @@
 SRAM 末尾 `0x1158c0` 逐字出现在镜像 0xf0 处）。修法 = 同一处 `partition->size + 1` + 一段注释；**不在 parse 归一**
 （这个字还要写进 ILM/DLM 长度寄存器，且在跑的原厂驱动逐字节就是这么做的）。修后真机自证 = evdev 打开即走完
 下载链到 `firmware 1a.01 event protocol f1 PID 6097`，25 s 窗口内抓到 5112 字节事件流（**真触点判定仍归手指**）；
-报告 = `reports/nt36536-ts-v3c-partition-length-20261202.md`，六道门原始日志 = `logs/v3c-gates-20261202/`。
+报告 = `archive/20261219-reports-old/nt36536-ts-v3c-partition-length-20261202.md`，六道门原始日志 = `logs/v3c-gates-20261202/`。
 
 **v4（2026-12-02 13:0x，v3 发出后的机器人评审）**：sashiko 在 v3 线程给 2 条 `[Medium]` —— ①「校验和偏移差一」
 判**误报**（在跑的本地驱动 `novatek-nvt36xxx-spi.c:640-644` = `sum(data[1..64])` 对 `data[65]`，换成报告坐标即
 `sum(buf[0..63])` 对 `buf[64]`，与 v3 逐字节等价；只把 `PACKET_SIZE` 109→108 对齐真实报文长度，109 是本地缓冲
 （含永不参与的空位）的长度）；②「`ABS_MT_TOUCH_MAJOR` 无条件注册」判**成立**，新增 `nvt_ts_chip_data.reports_width`，
 只有 NT36536 置 `true`。7 枚 Subject 升 `v4`，其余件 diffs 逐字未变；六道门 + `dt_binding_check` 全绿，
-新指纹 `eaa22831…`。报告 = `reports/nt36536-ts-v4-bot-review-20261202.md`。
+新指纹 `eaa22831…`。报告 = `archive/20261219-reports-old/nt36536-ts-v4-bot-review-20261202.md`。
 
 | # | 文件 | 内容 | 门禁 |
 |---|---|---|---|
@@ -100,7 +100,7 @@ make -j18 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- dt_binding_check DT_SCHEMA
 
 ## 4. 现状指针
 
-- 可行性/先例审计：`reports/novatek-touch-upstream-prep-20261201.md`
+- 可行性/先例审计：`archive/20261219-reports-old/novatek-touch-upstream-prep-20261201.md`
 - 台账行：`TASKS/UPSTREAM.md` G-E3
 - 本机在跑的完整实现（926 行，含固件下载）：`build/daily/drivers/input/touchscreen/novatek-nvt36xxx-spi.c`
 - 工作树（本轮用过，可复跑）：`wt/nt36536-20261201`（detached @ `fe6ff8d5d675c`，两个 commit：`5dc14345df674`、`5886c33fede43`）
@@ -123,6 +123,6 @@ probe with driver novatek-nvt-ts-spi failed with error -2
 
 **已处置（v3b，2026-12-02）**：选了「驱动端 optional」——0002 的 reset GPIO 现在走 `devm_gpiod_get_optional()`
 （binding 里 `reset-gpios` 本就不在 `required`；本板无该线，复位走带内 `0x7fff80←0x5a` + `0x1fb43e←0x69`，
-取证 = `reports/t86-nt36536-reset-power-forensics-20261202.md`）。供电两路**未改**：`devm_regulator_bulk_get()`
+取证 = `archive/20261219-reports-old/t86-nt36536-reset-power-forensics-20261202.md`）。供电两路**未改**：`devm_regulator_bulk_get()`
 在有 OF 的平台上缺 supply 会拿到 dummy regulator（`regulator/core.c` 的 `have_full_constraints()` 路径）
 ⇒ probe 本来就不失败，真机上那句 `-2` 确实是 reset GPIO 那行报的。

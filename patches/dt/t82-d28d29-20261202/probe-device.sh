@@ -1,7 +1,7 @@
 #!/bin/sh
 # probe-device.sh — T82 D28/D29 上机判据（设备侧执行；只读，不改设备任何文件）
 #
-# 判据来源 = reports/t82-d28d29-prep-20261202.md（诊断/改法/机判边界/回滚指纹）。
+# 判据来源 = archive/20261219-reports-old/t82-d28d29-prep-20261202.md（诊断/改法/机判边界/回滚指纹）。
 # 被测改动 = patches/dt/t82-d28d29-20261202/0001-*.patch（mdss 收回 iommus、DPU 不再挂）。
 #
 # 用法（设备上，root）:

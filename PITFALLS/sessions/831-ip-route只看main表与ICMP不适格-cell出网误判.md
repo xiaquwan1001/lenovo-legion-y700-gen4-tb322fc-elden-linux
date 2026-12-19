@@ -5,7 +5,7 @@
 
 ## 事实
 
-`reports/android-no-aosp-executable-route-20261203.md` 与父代理复核都按下面两条下了「droidloom cell 出网是坏的」的结论：
+`archive/20261219-reports-old/android-no-aosp-executable-route-20261203.md` 与父代理复核都按下面两条下了「droidloom cell 出网是坏的」的结论：
 
 ```sh
 adb -s 10.177.0.2:5555 shell ip route
@@ -40,6 +40,6 @@ adb -s 10.177.0.2:5555 shell "toybox nc -w5 wifi.vivo.com.cn 80 </dev/null"; ech
 
 ## 相关
 
-- 11-26 的修复（`reports/droidloom-cell-network-20261126.md` §8）本身是对的，但它的**判据**里也混了 ping；
+- 11-26 的修复（`archive/20261219-reports-old/droidloom-cell-network-20261126.md` §8）本身是对的，但它的**判据**里也混了 ping；
   重 boot 后仍要验的是「`table wlan0` 的 default + TCP 探针」是否还在（`T102`）。
 - 与 **#827**（`grim` 0 字节 = `DSI-1 Enabled: no`）、**#830**（截图看不出 DSI 打包错）同族：**判据读数本身要先证合格**。

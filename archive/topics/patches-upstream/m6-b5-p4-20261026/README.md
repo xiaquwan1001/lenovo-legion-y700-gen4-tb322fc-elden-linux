@@ -1,6 +1,6 @@
 # M6 · B5-P4 — vendor DSI video/bonded 使能增量补丁草案（2026-10-26）
 
-> 状态：**备料草案（DRAFT），冻结不发**。产出依据 `reports/b5-dsi-resoc-20261013.md` §1.2/§2.4 的 P4 切分
+> 状态：**备料草案（DRAFT），冻结不发**。产出依据 `archive/20261219-reports-old/b5-dsi-resoc-20261013.md` §1.2/§2.4 的 P4 切分
 > （hunk H01/H02/H12/H19/H20/H23/H26/H34/H37–H42/H45/H46 + 编译必需的支撑 hunks）。
 > 基线 = pristine `v7.3-rc7`（`24a19b953e`）；机械门见 §3。
 

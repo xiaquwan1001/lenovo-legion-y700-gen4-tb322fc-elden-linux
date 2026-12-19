@@ -1,7 +1,7 @@
 # sm8250-widgets-20261202 — 独立单枚重投（Mark Brown 流程异议的落实）
 
 > **Status: 已备料、门禁全绿，未投递**（投递须过 `SEND.sh` 的门 0/门 1 = preflight receipt + 用户二次核对批准）。
-> 本轮报告 = `reports/sm8250-widgets-standalone-20261202.md`；回信草稿 = `out/mail-20261202/re-widgets-mark-brown.txt`。
+> 本轮报告 = `archive/20261219-reports-old/sm8250-widgets-standalone-20261202.md`；回信草稿 = `out/mail-20261202/re-widgets-mark-brown.txt`。
 
 ## 1. 为什么重投
 
@@ -46,7 +46,7 @@ dry-run 的 `RCPT TO` 清单逐行核对（`logs/dry-run-0001-sm8250-widgets.txt
 
 ## 4. 门禁
 
-见 `reports/sm8250-widgets-standalone-20261202.md` §3（逐门原始输出）：`git apply --check` rc=0
+见 `archive/20261219-reports-old/sm8250-widgets-standalone-20261202.md` §3（逐门原始输出）：`git apply --check` rc=0
 （v7.3.6 与 v7.4-rc3 两棵 pristine）、`dt_binding_check` rc=0、`checkpatch --strict` 0E/0W/0C、
 `msg-style-check` GREEN、`send-preflight` 六门全绿（receipt
 `reports/artifacts/send-preflight/sm8250-widgets-20261202-20261202T003543Z.txt`）。

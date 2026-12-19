@@ -1,6 +1,6 @@
 # M4-2…M4-4 camss 驱动系列 **v3**（2026-10-29 候选，**未发**）
 
-> **2026-12-02 风格整改（只动 cover 文本；`.patch` 本体 sha256 逐字节不变）**：`0000-cover-letter.patch` 压到正文 ≤30 非空行 / ≤3 段，去掉产品/平台名，AI 披露移到 `---` 之下，并补回原文件缺失的 `---` 分隔行（此前 diffstat 落在 commit message 里）；改动前后的 `msg-style-check` 读数与每枚 `.patch` 的 sha256 对照 = `reports/style-remediation-20261202.md`。
+> **2026-12-02 风格整改（只动 cover 文本；`.patch` 本体 sha256 逐字节不变）**：`0000-cover-letter.patch` 压到正文 ≤30 非空行 / ≤3 段，去掉产品/平台名，AI 披露移到 `---` 之下，并补回原文件缺失的 `---` 分隔行（此前 diffstat 落在 commit message 里）；改动前后的 `msg-style-check` 读数与每枚 `.patch` 的 sha256 对照 = `archive/20261219-reports-old/style-remediation-20261202.md`。
 
 面向上游 `linux-media` 的 **camss SM8750 驱动主体**，9 提交。v1 已投、v2 已整（v2 未发），本目录 = **v3 候选**：
 在 v2 基础上修掉 sashiko 自动评审剩下的 #4 两条（High 位掩码累积 / Medium 三字段数据竞争），并明确 **#8 不改**
@@ -9,8 +9,8 @@
 - 源分支：`build/m4-v3` @ **`m4/v3-20261029`**（tip `413d7e784`，9 提交 / 14 文件 / **+1979 −61**）
 - 基线：v2 tip `ca3d71e71`；`git diff ca3d71e71 <tip>` = **`+42 −1`，只有 `camss-csid-980.c` 与 `camss-csid.h`**
 - 上一版：`patches/upstream/m4-camss-series-20261028-v2/`（其 README 记录了 v1→v2 的 4 处修复）
-- 本次自检与判断：`reports/m4-camss-v3-20261029.md`
-- finding 定性原件：`reports/camss-upstream-response-20261028.md` §5、`reports/m4-sashiko-triage-20261028.md`
+- 本次自检与判断：`archive/20261219-reports-old/m4-camss-v3-20261029.md`
+- finding 定性原件：`archive/20261219-reports-old/camss-upstream-response-20261028.md` §5、`archive/20261219-reports-old/m4-sashiko-triage-20261028.md`
 
 ## v3 相对 v2 的改动（只有 0004 + cover）
 
@@ -33,7 +33,7 @@
 | 其余 8 枚与 v2 一致 | **已证**：剔除 `index`/`From` 行后逐字节比较，0001/2/3/6/7/8/9 无差异；0005 仅 4 个 `@@` 行号平移 |
 | pristine `git am` 9 枚 | **未跑**（v2 跑过）；v3 验证了 0005–0009 对改后 0004 的 `git am -3` 干净 |
 | `dtbs_check` | **未跑**（0001/0009 未改） |
-| **上机出流复验** | **未做（本 lane 纯主机）**。判断**需要**跑：命令寄存器写入值从「累积位图」变「单流位」属行为变更。最小命令见 `reports/m4-camss-v3-20261029.md` §4 |
+| **上机出流复验** | **未做（本 lane 纯主机）**。判断**需要**跑：命令寄存器写入值从「累积位图」变「单流位」属行为变更。最小命令见 `archive/20261219-reports-old/m4-camss-v3-20261029.md` §4 |
 
 ## 发送
 

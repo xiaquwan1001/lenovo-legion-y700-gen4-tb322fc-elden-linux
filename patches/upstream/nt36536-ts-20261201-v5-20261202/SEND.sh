@@ -6,11 +6,11 @@
 # **v5（2026-12-02，版本号 v5）**：v4（2026-12-02T06:14Z 实发，7/7 `Result: 250`）原样七枚 +
 #   两处 `cleanup.h` 写法清理（改动只在 3/7 与 7/7，其余五枚 hunk 逐字未变）。
 #   依据 = sashiko 在 v4 线程上的两条 `[Low]`（key e367d4df44d6505e / 3ee99b41a9b247dc），
-#   逐条判定与门禁原文见 reports/bot-lowrisk-fixes-20261202-b.md、本目录 README.md §2/§3。
+#   逐条判定与门禁原文见 archive/20261219-reports-old/bot-lowrisk-fixes-20261202-b.md、本目录 README.md §2/§3。
 #   旧代次 v3/v4 的 changelog 见 patches/upstream/nt36536-ts-20261201/SEND.sh 注释（本目录不复述）。
-# 口径来源：reports/novatek-touch-upstream-prep-20261201.md（先例审计）、TASKS/UPSTREAM.md G-E3。
+# 口径来源：archive/20261219-reports-old/novatek-touch-upstream-prep-20261201.md（先例审计）、TASKS/UPSTREAM.md G-E3。
 # 第 7 枚的写法依据 = Konrad Dybcio 2026-12-01T13:31:43Z 的裁决（方案 (b)：DT 里 firmware-name，
-# blob 由用户/发行版自备）—— 原文与抓取记录见 reports/nt36536-ts-patch7-20261202.md。
+# blob 由用户/发行版自备）—— 原文与抓取记录见 archive/20261219-reports-old/nt36536-ts-patch7-20261202.md。
 #
 # 契约 = patches/upstream/SEND-TEMPLATE.sh：
 #   门 0 = `scripts/send-preflight.sh` 的 PREFLIGHT_OK receipt 存在、无 VERDICT: FAIL、< 24 h；
@@ -79,7 +79,7 @@ CC="linux-input@vger.kernel.org,devicetree@vger.kernel.org,linux-kernel@vger.ker
 CC="$CC,robh@kernel.org,krzk+dt@kernel.org,conor+dt@kernel.org"
 CC="$CC,konrad.dybcio@oss.qualcomm.com,kholk11@gmail.com,gchan9527@gmail.com"
 EXPECT=7
-VER=5      # 系列版本：v5 = v4 已发后的 2 条 sashiko [Low]（cleanup.h 写法）处置（reports/bot-lowrisk-fixes-20261202-b.md）
+VER=5      # 系列版本：v5 = v4 已发后的 2 条 sashiko [Low]（cleanup.h 写法）处置（archive/20261219-reports-old/bot-lowrisk-fixes-20261202-b.md）
 
 mapfile -t PATCHES < <(ls -1 00[0-9][0-9]-*.patch 2>/dev/null | sort)
 

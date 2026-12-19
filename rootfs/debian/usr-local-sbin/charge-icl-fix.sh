@@ -2,7 +2,7 @@
 # charge-icl-fix.sh — 事件驱动地把 input_current_limit 顶回 current_max
 #
 # 由 /etc/udev/rules.d/90-elden-charge.rules 在 power_supply 的 add/change
-# 事件里调用（reports/t18-charging-timing-20261111.md）。
+# 事件里调用（archive/20261219-reports-old/t18-charging-timing-20261111.md）。
 # 与 charge-watch.sh 的区别：本脚本**只做一次**，不循环；两者互补
 # （udev 事件窗口趋零，charge-watch 兜住没有事件的情况）。
 #

@@ -29,4 +29,4 @@
 ## 相关
 
 - `scripts/n5b-vk64-death-rate.sh`（已加显示健康门 + `force_reboot_vk64`，本轮先手测出 SysRq-b 通道）
-- `PITFALLS #368`（reboot2 早期下发把 USB 打没）、`#150–#152`（SysRq-b/reboot 纪律）、`reports/q24-n5b-20261023.md`
+- `PITFALLS #368`（reboot2 早期下发把 USB 打没）、`#150–#152`（SysRq-b/reboot 纪律）、`archive/20261219-reports-old/q24-n5b-20261023.md`

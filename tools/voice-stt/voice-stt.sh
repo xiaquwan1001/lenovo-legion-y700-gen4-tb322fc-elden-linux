@@ -1,7 +1,7 @@
 #!/bin/sh
 # voice-stt.sh — 语音输入 PoC 链路（录音 → 本地 STT → 注入当前焦点）
 #
-# 设计要点（详见 reports/voice-input-feasibility-20261129.md）：
+# 设计要点（详见 archive/20261219-reports-old/voice-input-feasibility-20261129.md）：
 #   * 录音 = 设备侧 PipeWire 的 `pw-record`（source: alsa_input.platform-sound.HiFi__Mic__source，16 kHz 单声道）
 #   * STT  = 主机侧 whisper.cpp（x86 用于快跑；aarch64 件在 build/voice-20261129/arm64/bin/）
 #   * 注入 = 设备侧 `wl-copy` + `ydotool key ctrl+v`
@@ -20,7 +20,7 @@
 #   voice-stt.sh e2e --wav <file>           # 跳过录音，直接用现成 wav 跑完整链（可无人验证）
 #   voice-stt.sh e2e --wav <f> --device-local  # wav 推到设备，在设备本地跑 aarch64 whisper-cli（测真机延迟）
 #
-# 防幻觉三道闸（2026-11-30 改造，详见 reports/voice-vad-antihallucination-20261130.md）：
+# 防幻觉三道闸（2026-11-30 改造，详见 archive/20261219-reports-old/voice-vad-antihallucination-20261130.md）：
 #   ① 底噪自适应能量门 noise_gate：10 ms 帧 RMS 的 10 分位 = 噪声地板，阈值 = max(地板+OFFSET, 绝对下限)；
 #      旧版固定 −40 dB 只等于「数字静音」，真实底噪 −15…−38 dB 直接放行 ⇒ whisper 幻觉「字幕製作:貝爾」上屏。
 #   ② whisper 侧 VAD：--vad -vm <silero ggml>（VOICE_STT_VAD_MODEL），无语音段不送解码器。

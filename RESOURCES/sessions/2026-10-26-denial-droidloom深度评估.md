@@ -131,7 +131,7 @@
 
 `docs/KNOWN_ISSUES.md` 第一条原文要点：supervisor 在 **init 加载属性区之前**把各分区属性文件投影成 release 元数据——清 `ro.debuggable` 与 boot debug 标志、开 secure ADB 默认、把 `userdebug/eng/test-keys/dev-keys` 换成 `user`/release keys；Java `Build` 字段、`getprop`、直接读 `build.prop` 三处一致；`adb root` 随之失效（宿主管理与 system-service UID 保留）；不改镜像签名、不改 SELinux 强制、**不做硬件证明**，因此**不保证任何 app 或 Play Integrity 通过**。作者还明确记录：**Moto cell 上 Play 显示「未认证设备」**、**DRM/integrity 行为未测**。
 
-**判读**：这与我们 C3 已取证的事实一致（`reports/c3-identity-drm-20261013.md`：build=test-keys/userdebug ⇒ PI device integrity 必失败；arm64 A13 无 Widevine L3）。droidloom 提供的**唯一新东西**是「在 init 之前统一投影属性、三处读取一致」的**做法**（可移植到 Waydroid 镜像的 property overlay），以及「Google 可选 add-on 可离线构建并登录 Play」的先例——**不构成 PI/Widevine 的新解法**。
+**判读**：这与我们 C3 已取证的事实一致（`archive/20261219-reports-old/c3-identity-drm-20261013.md`：build=test-keys/userdebug ⇒ PI device integrity 必失败；arm64 A13 无 Widevine L3）。droidloom 提供的**唯一新东西**是「在 init 之前统一投影属性、三处读取一致」的**做法**（可移植到 Waydroid 镜像的 property overlay），以及「Google 可选 add-on 可离线构建并登录 Play」的先例——**不构成 PI/Widevine 的新解法**。
 
 ### 4.3 架构思路（不一定搬，但值得记）
 

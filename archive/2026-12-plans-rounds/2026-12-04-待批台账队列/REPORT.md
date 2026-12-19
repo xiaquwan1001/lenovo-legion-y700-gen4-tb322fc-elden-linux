@@ -5,7 +5,7 @@
 | 件 | 作用 |
 |---|---|
 | `scripts/pending-queue.py`（430 行） | 台账求值器：`--check` / `--due` / `--date` / `--brief` / `--json` / `--selftest`；**只读**（gate A2 静态判 0 处外发/写盘调用） |
-| `.pi/pending/ledger.jsonl`（20 条） | 待人工/待外发/待设备台账（11 open / 2 blocked / 6 done / 1 cancelled），从 `reports/pending-approvals-20261204.md` 机械搬运 |
+| `.pi/pending/ledger.jsonl`（20 条） | 待人工/待外发/待设备台账（11 open / 2 blocked / 6 done / 1 cancelled），从 `archive/20261219-reports-old/pending-approvals-20261204.md` 机械搬运 |
 | `.pi/pending/README.md` | schema + 维护纪律（结项改 `state` 不删行；改日期不是「今天没空」的出口） |
 | `scripts/close-txn.sh` | 新增 `pending` 步（`ALL_STEPS` 变 7 步）：`due>0` ⇒ 退码 3，台账坏 ⇒ 退码 1 |
 | `.pi/AGENT-OPS.md` §5 | 一句接线：真值在台账，散文版降为沿革 |

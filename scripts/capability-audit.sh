@@ -12,7 +12,7 @@
 #   scripts/capability-audit.sh --tsv      # 机读（制表符分隔，供对账脚本吃）
 #
 # 退出码：0 = 采集成功；2 = 设备不可达；4 = 用法错。
-# 判据出处：reports/hw-capability-drivers-20261127.md、reports/hw-capability-firmware-20261127.md、
+# 判据出处：archive/20261219-reports-old/hw-capability-drivers-20261127.md、archive/20261219-reports-old/hw-capability-firmware-20261127.md、
 #           DEVICE/CAPABILITIES.md §0/§1。
 set -uo pipefail
 

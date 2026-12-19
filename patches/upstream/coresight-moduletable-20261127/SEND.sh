@@ -4,7 +4,7 @@
 # 口径：`TASKS/README.md` §7（用户 2026-11-26 全面放行：备料+门禁全绿即可投）。
 #   通道 = USTC smtp（`~/.gitconfig` 的 sendemail.*；技能 `upstream-mail-ustc`）。
 #   本系列两枚补丁各自 1 行；证据 = 同一台 SM8750 上「模块化前无 alias / 加宏后有 alias 且 udev 自动加载」
-#   （reports/upstream-coresight-fixes-20261127.md）。
+#   （archive/20261219-reports-old/upstream-coresight-fixes-20261127.md）。
 #
 # 用法：
 #   bash SEND.sh          # dry-run：干净性检查 + git send-email --dry-run
@@ -65,4 +65,4 @@ fi
 echo "== 5) 真发"
 timeout -k 5 600 "${CMD[@]}" | tee "logs/sent-$(date +%Y%m%d-%H%M%S).txt"
 echo "→ 发完：① 记 SENT.md（MID + Result）② lore 复核 coresight/linux-arm-kernel"
-echo "  ③ 回填 TASKS/UPSTREAM.md §7 与 reports/upstream-coresight-fixes-20261127.md"
+echo "  ③ 回填 TASKS/UPSTREAM.md §7 与 archive/20261219-reports-old/upstream-coresight-fixes-20261127.md"

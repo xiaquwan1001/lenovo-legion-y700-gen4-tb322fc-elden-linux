@@ -14,7 +14,7 @@ export DEB_BUILD_PROFILES="cross nocheck" DEB_HOST_ARCH=arm64
 export CCACHE_DIR="$HOME/.cache/ccache-elden"
 cd "$TREE" || exit 1
 rm -f ../linux-image-7.2-sm8750_7.2.15-2_arm64.deb ../linux-headers-7.2-sm8750_7.2.15-2_arm64.deb
-echo "=== $(date -Iseconds) PACK START (serial: dtbinst race, see reports/kbuild-dtbinst-race-20261129.md) ==="
+echo "=== $(date -Iseconds) PACK START (serial: dtbinst race, see archive/20261219-reports-old/kbuild-dtbinst-race-20261129.md) ==="
 fakeroot debian/rules binary-arch DEB_BUILD_OPTIONS=parallel=1
 rc=$?
 echo "=== $(date -Iseconds) PACK rc=$rc ==="

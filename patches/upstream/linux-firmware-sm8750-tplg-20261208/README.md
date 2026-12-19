@@ -54,6 +54,6 @@ sha256sum /tmp/r.bin   # → c6fffdbc…73eb42，18236 B，与设备件一致
 1. 用户裁 `LICENSE-ASSESSMENT.md` §3 四条（投不投 / 路径串 / 版权行 / Version 标记）。
 2. 若裁「投」：准备 git 提交（`qcom/sm8750/...` 二进制 + `WHENCE` 两段），**不要**把 m4/conf 塞进 linux-firmware。
 3. `scripts/send-approval.sh --request` → 审批 → 发 `linux-firmware@kernel.org`（**本 lane 未做**）。
-4. 打包面另算：`reports/hw-capability-firmware-20261127.md` §3.7 记的「包内旧版 16860 B / sha `3bd05394…`」
+4. 打包面另算：`archive/20261219-reports-old/hw-capability-firmware-20261127.md` §3.7 记的「包内旧版 16860 B / sha `3bd05394…`」
    需 re-stage（不属本目录）。
 5. 板级 DTS 侧无改动需求（路径由 card name 决定），但若将来改 `model` / `driver_name`，**必须同步改 WHENCE 的 Link 名**。

@@ -3,7 +3,7 @@
 #
 # 采：sched_energy_aware 字节数 / 八核 cpu_capacity / 3×60 s current_now（均值+标准差+符号）/
 #     time_in_state 60 s 差分（policy0、policy6）/ cpuss-0-0 温度 / 背光前后值 / uname -r。
-# 判据出处：reports/sm8750-eas-capacity-prep-20261202.md §1.2-1.3
+# 判据出处：archive/20261219-reports-old/sm8750-eas-capacity-prep-20261202.md §1.2-1.3
 #   基线（无属性）: EA 字节数 0、八核 1024、dmesg 有 "fallback to 1024"
 #   期望（有属性）: EA 字节数 2（"1\n"）、cpu0-5 884、cpu6-7 1024、无 fallback 行
 # 只读：不写任何 sysfs 节点，不改 governor，不加载/卸载模块，不主动加负载。

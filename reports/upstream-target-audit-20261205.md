@@ -48,7 +48,7 @@
 
 ### 2.3 camss：唯一「投错」，而且是可补的那种
 `get_maintainer.pl drivers/media/platform/qcom/camss/camss-csid.c` 输出含 **`Mauro Carvalho Chehab <mchehab@kernel.org>`**，
-而我方 v2 实投的 To/Cc（`06-recipients.txt`）里**没有他**。这与 2026-12-03 的落点审计结论一致（`reports/upstream-routing-audit-20261203.md`）。
+而我方 v2 实投的 To/Cc（`06-recipients.txt`）里**没有他**。这与 2026-12-03 的落点审计结论一致（`archive/20261219-reports-old/upstream-routing-audit-20261203.md`）。
 ⇒ 下次 ping 的收件面 = 原收件面 + `Cc: Mauro Carvalho Chehab <mchehab@kernel.org>`；**不需要重投，也不是「没救」**。
 
 ## §3 政策阻塞（明天要发也仍需用户点头）

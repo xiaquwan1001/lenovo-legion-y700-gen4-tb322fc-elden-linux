@@ -15,7 +15,7 @@ Mu esp-first 重放 OK=84 / FAIL=0；p69 证 `BOOTAA64.EFI` **未被执行**（�
 
 ## 3. 判据
 
-- ① 的判据（源：`reports/uefi-mu-espfirst-replay-20261121.md` §8 重放夹具）：同载荷两形态（RAM vs flashed）读数可直接对比；
+- ① 的判据（源：`archive/20261219-reports-old/uefi-mu-espfirst-replay-20261121.md` §8 重放夹具）：同载荷两形态（RAM vs flashed）读数可直接对比；
   已立结论 = 84/0 的前提是 RAM 形态 ⇒ flashed 形态需复跑同一夹具。
 - ② 的判据：屏上取证（人肉看屏后落截图/目视记录）；按 AGENTS「上机先过 QEMU」先写/跑 QEMU 对照，
   QEMU 判不了的面（真 UEFI 固件路径、EFI-stub 差异、电源域）显式写「需上机」。
@@ -24,7 +24,7 @@ Mu esp-first 重放 OK=84 / FAIL=0；p69 证 `BOOTAA64.EFI` **未被执行**（�
 ## 4. 指针
 
 - 源：`TASKS/dim/D7.md`（L7 开放项①②③）。
-- 报告：`reports/uefi-mu-espfirst-replay-20261121.md` §8、`reports/uefi-dtbo-a-rootcause-20261110.md`；
-  QEMU 口径 `reports/qemu-usage-survey-20261112.md`、`scripts/qemu-full-chain-smoke.sh`。
+- 报告：`archive/20261219-reports-old/uefi-mu-espfirst-replay-20261121.md` §8、`archive/20261219-reports-old/uefi-dtbo-a-rootcause-20261110.md`；
+  QEMU 口径 `archive/20261219-reports-old/qemu-usage-survey-20261112.md`、`scripts/qemu-full-chain-smoke.sh`。
 - 迁移盘点：`reports/paradigm-migration-inventory-20261208.md` §1（D7 行）。
 - 边界：本 lane 是**非主线**拓展面（`TASKS/README.md` §4），不阻塞 G1–G3。

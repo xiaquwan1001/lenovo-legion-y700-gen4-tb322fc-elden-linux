@@ -1,7 +1,7 @@
 # A2 备答：如果维护者问「kaanapali 也用 SM8550 属性，为什么 SM8750 要特殊？」
 
 > 本文件**不是补丁的一部分**，也不随邮件一起发；只在 review 回包里被问到时抄用。
-> 事实来源与证据指针见 `reports/m2-a2-linuxnext-compare-20261027.md` §3。
+> 事实来源与证据指针见 `archive/20261219-reports-old/m2-a2-linuxnext-compare-20261027.md` §3。
 
 ## 我方立场（三句话）
 
@@ -26,4 +26,4 @@ upower -d | grep -E "energy-rate|voltage|current"     # 稳态下 energy-rate �
 
 - ❌「SM8750 和 kaanapali 是同一代 QBG，所以两个都有问题」——没有 kaanapali 数据，属推断。
 - ❌「厂商驱动也这么干」——厂商走的是 downstream `qti_battery_charger`（依赖三个上游不收的接口族），
-  这句话会引出「那你怎么不把那个驱动上游化」（`reports/m2-a2-vendor-repo-check-20261026.md` §1）。
+  这句话会引出「那你怎么不把那个驱动上游化」（`archive/20261219-reports-old/m2-a2-vendor-repo-check-20261026.md` §1）。

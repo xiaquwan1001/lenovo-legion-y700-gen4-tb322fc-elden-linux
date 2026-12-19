@@ -119,7 +119,7 @@
   实物模板：`y700四代工具/解BL/Y700 三代解锁工具箱by某贼.zip` → `bin/res/sn.img`（附 `HexTool.exe`/`hexconvetor.exe`）。
 - 并发 worker 的限流与 SIGPIPE 复盘：`archive/topics/复盘-2026-10-02-swarm.md`、全局 `~/.pi/agent/AGENTS.md`（ustc_ai 20 req/窗口 + $30/3h 预算；现用 provider `deepseek`）。⚠️ 该轮 harness `pi-messenger-swarm` 已卸载 → 脚本失效、结论有效（`archive/2026-10-04-retired-entrypoints/README.md` §3）。
 - 社区通用：`gsi-device-adaptation`、`qualcomm-*-flashing` 技能（`.pi/skills/`）。
-- 下载通道坑（GitHub release 302→Azure SAS 空等 0 字节；rayburst / aria2-next 三档 A/B 已做完、2026-11-28 裁决不再跟踪但留档）= `../reports/rayburst-redirect-ab-20261127.md`。
+- 下载通道坑（GitHub release 302→Azure SAS 空等 0 字节；rayburst / aria2-next 三档 A/B 已做完、2026-11-28 裁决不再跟踪但留档）= `../archive/20261219-reports-old/rayburst-redirect-ab-20261127.md`。
 
 ---
 
@@ -134,7 +134,7 @@
 | boot 打包/签名 | `scripts/mkbootimg.py`（自研 v2 头，pack/unpack/`--selftest`；**取代 2026-10-17 丢失的 `tools/mkbootimg/`**，后者已于 2026-11-06 清掉空壳）、`scripts/sign-boot-b.sh`、b 槽自签密钥 **`bootslot-b/avb.key`**（`scripts/sign-boot-b.sh:14` 实际取值；原 AOSP testkey `env-pass/keys/testkey_rsa4096.pem` ⚠️MIGRATION-LOST(2026-10-17)，见 §3.5） |
 | AVB | `avbtool`（**实测不需 pycryptodome**）；b 槽自签密钥 `bootslot-b/avb.key` |
 | GPT | `scripts/gpt-surgery-tb322fc.py`（list/build，读实际 GPT）、`scripts/gpt-dump.sh`（4096 B 扇区专用）、`scripts/slot-attr.py` |
-| EDL 工具链（**源码自建，单根目录 `~/edl/`**，2026-11-03 重编） | **不再用 apt/.deb 打包版**（qdl 2.4-3 与 edl-ng 1.6.0 均已于 2026-11-03 卸载）。① **`~/edl/qdl`** = `linux-msm/qdl` **v2.9** 源码（干净构建，`qdl/build/qdl`，`~/.local/bin/qdl` 软链）——整包 `rawprogram`/`flashmap`/sparse/`sha256`/`--skipblock`/`--dry-run`/512·4096 扇区探测，**仍未上机**；② `~/edl/edl-ng` = `strongtz/edl-ng` 源码（`v1.6.0-2-g4a658ee`，提供 `printgpt`/`read-part`/`write-part`/`erase-*`/`reset`/`ramdump`；**本机无 dotnet，暂不可构建**，已真机验证的是旧 .deb 安装态，取证结论仍有效）；③ `~/edl/bkerler-edl`（含 `.venv`）= `peek` 族/Diag/loader 检索备胎；④ `~/edl/qdlrs` 只观察；⑤ `~/edl/survey` = 调研 issue 快照。loader：`~/下载/tb322fc/xbl_s_devprg_ns.melf`。构建依赖已装 `libusb-1.0-0-dev`（不再需 sysroot）。说明/追新/清理记录见 `~/edl/README.md`；选型与勘误见 `reports/edl-toolchain-survey-20261101.md`（§6/§7） |
+| EDL 工具链（**源码自建，单根目录 `~/edl/`**，2026-11-03 重编） | **不再用 apt/.deb 打包版**（qdl 2.4-3 与 edl-ng 1.6.0 均已于 2026-11-03 卸载）。① **`~/edl/qdl`** = `linux-msm/qdl` **v2.9** 源码（干净构建，`qdl/build/qdl`，`~/.local/bin/qdl` 软链）——整包 `rawprogram`/`flashmap`/sparse/`sha256`/`--skipblock`/`--dry-run`/512·4096 扇区探测，**仍未上机**；② `~/edl/edl-ng` = `strongtz/edl-ng` 源码（`v1.6.0-2-g4a658ee`，提供 `printgpt`/`read-part`/`write-part`/`erase-*`/`reset`/`ramdump`；**本机无 dotnet，暂不可构建**，已真机验证的是旧 .deb 安装态，取证结论仍有效）；③ `~/edl/bkerler-edl`（含 `.venv`）= `peek` 族/Diag/loader 检索备胎；④ `~/edl/qdlrs` 只观察；⑤ `~/edl/survey` = 调研 issue 快照。loader：`~/下载/tb322fc/xbl_s_devprg_ns.melf`。构建依赖已装 `libusb-1.0-0-dev`（不再需 sysroot）。说明/追新/清理记录见 `~/edl/README.md`；选型与勘误见 `archive/20261219-reports-old/edl-toolchain-survey-20261101.md`（§6/§7） |
 | locked 链构建（路 C） | `scripts/build-locked-chain.sh`（testkey 重打全链，从本单元 stock dump 自动读参数）+ `scripts/extract-avbpubkey.py`（从 AVB 镜像提公钥 blob，大端 header）。⚠ 原厂受信 key 2597c218 的 AOSP testkey 在本机已丢失（`env-pass/keys/` 目录不存在，`env-pass` 被 `.gitignore` 排除） |
 | 设备端操作 | `scripts/{flash-b,thermal-watch,thermal-stress,bench-run,bench-install,serial-run,serial-log,oob-gs1-activate,win-x86-rootfs,win-x86-run,waydroid-proxy-setup,charge-ctl,charge-watch}.sh`、`scripts/wd-net-baseline.dev.sh`（设备侧 Waydroid 网络基线采集：`ip rule`/table 99·1002/网关 ping/出网 curl/netd 错误） |
 | Q28 显示取证 + 跨重启串口抓取（2026-10-09/10 新增） | `archive/2026-10-15-retired-scripts/` 下的 `q28-boot-cycle.sh`（温启→零写盘 `fastboot boot` 诊断内核→取证，单轮 GOOD/BAD，SSH over USB-NCM，本机无 adbd）、`q28-ab-delay.sh`（同时间窗 base/exp 各 N 轮统计坏发率，判 delay 能否压制 Q28）、`q28-verdict.sh`（串口日志三层判 GOOD/BAD：L1 cmd-DMA/panel-init、L2 ctl-reset/frame-done/vblank）、`q28-devprobe.sh`（设备端三态 NOCARD/STORM/GOOD，POSIX sh，只数风暴签名会把「无 card0」误判 GOOD）、`q28-race-hunt.sh`（设备端 rpm tracepoints 密集复现 power-on 竞态、零构建）、`scripts/serial-logger.sh`（ttyACM 跨重启自动重连抓取，pid `/tmp/q28_serial_logger.pid`）。**⚠️归档复核（2026-11-27，更正原「MIGRATION-LOST 本机已无」说法）**：上列 5 个归档件**逐字仍在** `archive/2026-10-15-retired-scripts/`（2026-10-17 随迁到位），`scripts/` 下无活入口 = 已退场；温启取证**现役替代 = `scripts/q28-reboot-until-good.sh`**，三态探头现役 = `scripts/q28-devprobe{,2}.sh`（在 `scripts/`，不在 archive）；重放配方见 `TASKS/README.md` §5 Q28 行 |
@@ -175,7 +175,7 @@
 
 ### 2.3 主机大容量资产（占盘大户，勿误删）
 
-> **2026-11-29 仓库减重执行轮**（用户授权「保留最近几版、其余删除」）：执行账 + 保留集/删除集判据 + 每批门禁矩阵 = `../reports/repo-slim-exec-20261129.md`；工具 = `scripts/repo-slim.py`（dry-run 默认）、`scripts/zst-archive-20261129.py`（zst 归档 + 全件反验）。已落地：`bootslot-b/` 15 件、`wt/` 的 `vmlinux*` 三件 → zst 后删原件（净释放 ~2.6 GiB）；`out/*.img` 批次因 §5d 身份表耦合已回滚，退役机制另立项。
+> **2026-11-29 仓库减重执行轮**（用户授权「保留最近几版、其余删除」）：执行账 + 保留集/删除集判据 + 每批门禁矩阵 = `../archive/20261219-reports-old/repo-slim-exec-20261129.md`；工具 = `scripts/repo-slim.py`（dry-run 默认）、`scripts/zst-archive-20261129.py`（zst 归档 + 全件反验）。已落地：`bootslot-b/` 15 件、`wt/` 的 `vmlinux*` 三件 → zst 后删原件（净释放 ~2.6 GiB）；`out/*.img` 批次因 §5d 身份表耦合已回滚，退役机制另立项。
 
 > **2026-11-02 起**：设备的可重建工作区也归项目内 `external/`（`mesa-out`/`lc-cross`/`alpine-sysroot`/`phoc-work`/`aosp-vndk33`），
 > 原 `~/` 路径保留**同名软链**（文档与 cross-file 里的绝对路径不用改）；`external/` 与 `wt/` 均 gitignore。
@@ -193,7 +193,7 @@
 | `external/aosp-vndk33`（`~/aosp-vndk33` 软链） | VNDK33/AIDL 头与接口源（相机 HAL 交叉编译的依赖面） | ~74 M |
 | `backup/fw/tb322fc-edl/`（`~/下载/tb322fc` 软链） | EDL 全量包 65 件（rawprogram/patch/firehose）；**2026-11-03 从 `~/下载` 收归项目**，原路径留同名软链 | 599 M |
 | `backup/official-rom-15.10.259/`（`~/文档/TB322FC_15.10.259` 软链） | 官方全量线刷包（`super_1..8.img` 合计约 15 G 为 `super_4.img` 独占；含 `uefi.elf` 5.0 M / `abl.elf` / `xbl_s.melf` / `NON-HLOS.bin` / `dspso.bin` / GPT 双表 / `rawprogram*.xml`）。**2026-11-03 从 `~/文档` 收归项目**，原路径留同名软链；`backup/stock-259/` 只是其中 13 个分区的子集。**2026-12-08 起 5 个大件已 `zstd -19` 压缩**（`super_1/3/4/6/7.img.zst`，逐件解压回读 sha256 与原件一致才删原件；台账 = 同目录 `COMPRESS-MANIFEST.tsv`，含原 sha256 + 还原命令）⇒ 16.79 GB → 11.31 GB。**用前必须先解压**：`zstd -d super_4.img.zst -o super_4.img`（`scripts/android-lpdump.py` / `android-rom-segassemble.py` / `android-v3-bringup-walkthrough.sh` 都按 `.img` 原路径找件）；完整性门 = `python3 scripts/compressed-img-manifest.py --pkg backup/official-rom-15.10.259`（doctor §18 已在用） | 11.3 G（压缩后） |
-| `external/ext-repos/`（`~/ext-repos` 软链） | **Y700/UEFI 专用上游 clone**：`mu`（Mu-Silicium 主仓，403 M）、`dl`（245 M）、`mu-dodge`（dodge 的 4 个 UFSDxe 文件）、`sunuefi`（20 M）、`af`、`vk64rd`、**`LTBox`（2026-11-18 新收：`miner7222/LTBox` 3.3.5，Rust GUI 刷写工具，原生支持 TB322FC；`~/LTBox` 留同名软链；定位 = 刷写校验 / AVB / EDL 逻辑的参考实现，评估见 `reports/ltbox-evaluation-20261118.md`）**。**2026-11-03 从 `~/` 收归项目**（原判为「机器级」有误：内容 100% 本机型专用） | 1.1 G |
+| `external/ext-repos/`（`~/ext-repos` 软链） | **Y700/UEFI 专用上游 clone**：`mu`（Mu-Silicium 主仓，403 M）、`dl`（245 M）、`mu-dodge`（dodge 的 4 个 UFSDxe 文件）、`sunuefi`（20 M）、`af`、`vk64rd`、**`LTBox`（2026-11-18 新收：`miner7222/LTBox` 3.3.5，Rust GUI 刷写工具，原生支持 TB322FC；`~/LTBox` 留同名软链；定位 = 刷写校验 / AVB / EDL 逻辑的参考实现，评估见 `archive/20261219-reports-old/ltbox-evaluation-20261118.md`）**。**2026-11-03 从 `~/` 收归项目**（原判为「机器级」有误：内容 100% 本机型专用） | 1.1 G |
 | `stock-src/` | 联想 GPL 源码 | 2.0 G |
 | `~/.cache/ccache-elden`（**仓库外**，机器级构建缓存） | 内核构建 ccache；不入库、不属项目资产，但是本机最大项目相关占盘项之一（清理前须确认无构建在跑） | 13 G |
 
@@ -214,7 +214,7 @@ L2 原厂 system 修剪（super 拆包 → debugfs 删包 → e2fsck → splice 
 ### 2.5 资产瘦身优先级（**已作废，2026-11-03 下沉归档**）
 
 > 原 2026-10-02 的 P 级方案自注「数字大量过期」且**从未执行**，已被 2026-10-23 全量对账（A0–A7）取代：
-> **现行清理纪律 = 本节 §3.3 可清理标记 + `reports/assets-inventory-20261023.md` §5**；2026-11-03 整理 = `archive/2026-11-19-docs-audit-retired/superseded/asset-tidy-20261103.md`。
+> **现行清理纪律 = 本节 §3.3 可清理标记 + `archive/20261219-reports-old/assets-inventory-20261023.md` §5**；2026-11-03 整理 = `archive/2026-11-19-docs-audit-retired/superseded/asset-tidy-20261103.md`。
 > 历史方案原文 → `sessions/2026-11-03-资产瘦身优先级-1002审计.md`。
 
 
@@ -243,7 +243,7 @@ L2 原厂 system 修剪（super 拆包 → debugfs 删包 → e2fsck → splice 
 - **排除（ignore）**：上游 clone、构建产物、可再生成物、大二进制 dump、运行时状态、设备敏感数据。
 - git 仓库根 = 本目录；分支 `main`。上游内核树 `geekidos-linux/` **不是** submodule，其进度以 `patches/` 为准。
 - **缓存与工作区的归属（2026-11-26 起）**：可再生/同机可共享的大件（内核构建树 `build/`、上游克隆 `geekidos-linux/` `Y700-elden-linux/`、第三方工作区 `external/`、相机交叉编译 `dl-cam/`）物理在 **`~/elden-cache/`**，仓库里只有软链或纳管源件；**「能不能删 / 能不能共享 / 怎么重建」只读 `versions/cache-ledger.tsv`**（核对 = `scripts/cache-audit.sh --check`，布局 zone=cache 见 `versions/layout.tsv`）。
-  仓库外的同类缓存：`~/.cache/ccache-elden`（编译缓存 19 G，`scripts/env-build.sh` 上限已按实测 20 G→60 G）、`~/toolchains/`（aarch64 交叉工具链，全机共享）——两者删掉只影响速度，不影响正确性。剩余空间候选（`out/` 39 G 可再生工作区、19 组重复 9.9 G、`.pi/sessions` 压缩）= `reports/disk-audit-20261126.md`（只读审计，删除需用户批准）。
+  仓库外的同类缓存：`~/.cache/ccache-elden`（编译缓存 19 G，`scripts/env-build.sh` 上限已按实测 20 G→60 G）、`~/toolchains/`（aarch64 交叉工具链，全机共享）——两者删掉只影响速度，不影响正确性。剩余空间候选（`out/` 39 G 可再生工作区、19 组重复 9.9 G、`.pi/sessions` 压缩）= `archive/20261219-reports-old/disk-audit-20261126.md`（只读审计，删除需用户批准）。
 - **异地备份（2026-10-04 起）**：顶层仓 `origin` = `git@git.ustc.edu.cn:xqh/y700-elden`（@xqh，SSH key `~/.ssh/id_ed25519_gitlab_ustc`，全分支+标签）——**这条仍然现役**。
   - ⚠️ **2026-10-24 起 `origin/main` 有意落后**（用户裁定「暂时落后」）：本地历史因剔除一个 2.75 GB 的
     `reports/trials/*/serial-delta.log`（曾触发 GitHub 100 MB 拒收）被重写，`origin/main` 是**保护分支**拒绝 force push，
@@ -262,7 +262,7 @@ L2 原厂 system 修剪（super 拆包 → debugfs 删包 → e2fsck → splice 
       **2026-11-02 前**的做法（仓库外活文件 + `sync-hermes-memory.sh` 单向快照进 `.pi/hermes-memory-mirror/`）已废弃：
       镜像目录删除，旧脚本留档 `archive/2026-11-02-hermes-mirror-retired/`。
     - **② 不可重下的大二进制 → 云盘**：`scripts/pack-cloud-backup.sh [DEST]` 按 **T1/T2** 硬链接整理（link count=2，**0 额外占盘**）+ `MANIFEST.sha256`；
-      清单/理由 = `../reports/cloud-backup-manifest-20261016.md`。已生成 `~/cloud-backup-y700-elden-20261016/`（**6.9 G / 3594 文件，sha256 全验 OK**）⇒ **已上传**（2026-12-12 云侧现查：`pan:y700平板zuxos/cloud-backup-y700-elden-20261016.tar.zst`，5,072,311,446 B）。
+      清单/理由 = `../archive/20261219-reports-old/cloud-backup-manifest-20261016.md`。已生成 `~/cloud-backup-y700-elden-20261016/`（**6.9 G / 3594 文件，sha256 全验 OK**）⇒ **已上传**（2026-12-12 云侧现查：`pan:y700平板zuxos/cloud-backup-y700-elden-20261016.tar.zst`，5,072,311,446 B）。
       **但 10-16 之后的增量（`HA2EXB0E` 的 dev-dump/edl 两批、`fw` 191M→782M）与 `backup/` 其余约 18.77 GiB 仍未上云**，逐项对账见 `../reports/kernel-72-and-cloud-check-20261212.md`。
       分层：**T1** 不可再生（设备独有分区/GPT/解锁前取证/内核 bundle/AVF/rootfs 归档）· **T2** 可重下但代价高（原厂厂商资产/EDL 全量包/厂商工具）·
       **T3-sessions** = `.pi/sessions/`（体积/会话数**以备份当时的 MANIFEST 为准**；**真实拷贝**冻结快照，非硬链接）。
@@ -288,14 +288,14 @@ L2 原厂 system 修剪（super 拆包 → debugfs 删包 → e2fsck → splice 
 > **① 机器真源** `versions/layout.tsv`（门 = `scripts/check-layout.sh` / `check-doctor` §14）；
 > **② 人读面** `INDEX.md` §2「顶层布局」；**③ 体积**一律现查 `du -sh <路径>`（不写死）。
 > 2026-10-23 那次的 49 行快照与逐项处置说明 → `sessions/2026-11-03-顶层台账快照-20261023.md`；
-> 盘点权威报告 = `reports/assets-inventory-20261023.md`，2026-11-03 整理（外部资产收拢 / 3.0 G 冗余删除 / git 树 450 M→201 M）
-> = `archive/2026-11-19-docs-audit-retired/superseded/asset-tidy-20261103.md`、`reports/git-tree-consolidation-20261103.md`。**删除纪律见 §3**。
+> 盘点权威报告 = `archive/20261219-reports-old/assets-inventory-20261023.md`，2026-11-03 整理（外部资产收拢 / 3.0 G 冗余删除 / git 树 450 M→201 M）
+> = `archive/2026-11-19-docs-audit-retired/superseded/asset-tidy-20261103.md`、`archive/20261219-reports-old/git-tree-consolidation-20261103.md`。**删除纪律见 §3**。
 
 
 ### 3.3 可清理标记（不动手，等确认）
 
 编号对应 `README.md` §2.5 的 P 级；状态：⬜ 未执行 / ◐ 部分 / ✅ 已执行 / ⛔ 无需执行。
-**2026-10-23 复核**：A0–A7 见 `../reports/assets-inventory-20261023.md` §5；**用户 2026-10-23 批准后已全部执行**（执行记录 + 每级 df + 保留理由 = `../archive/topics/清理清单-20261023.md`）。
+**2026-10-23 复核**：A0–A7 见 `../archive/20261219-reports-old/assets-inventory-20261023.md` §5；**用户 2026-10-23 批准后已全部执行**（执行记录 + 每级 df + 保留理由 = `../archive/topics/清理清单-20261023.md`）。
 **2026-11-05 复核**：全仓逐项盘点（含引用命中/可再生性/前置闸）= `../archive/2026-11-19-docs-audit-retired/superseded/asset-tidy-20261105.md` + 机器账 `../reports/asset-inventory-20261105.tsv`（56 行，含每行 `verify_cmd`）；文档账目 = `../reports/doc-audit-20261105.md`。本轮**执行了 A8 + B1**（B1 见下表），B2–B4 仍待批。
 **2026-11-09 清理轮（用户当面批准「可以删掉冗余文件」）**：删 UEFI **判死世代**镜像目录 `out/r21-sbstop-p8…p53`（44 个目录）+
 `out/real-ladder` + 历史取证目录 `reports/artifacts/uefi-{ddr,ddrcut,posctrl}-2026110{1,3}` 与 `uefi-20261107R33…R40`（6 个）+
@@ -304,9 +304,9 @@ L2 原厂 system 修剪（super 拆包 → debugfs 删包 → e2fsck → splice 
 逐项账（含重建入口）= `../archive/2026-11-19-docs-audit-retired/superseded/asset-cleanup-20261109.md`；候选来源 = `../.pi/plans/2026-11-09-整理候选清单.md`。
 
 **2026-11-10 清理轮（用户当面批准「先发送，再清理，最后开始上机」）**：删 `out/r21-sbstop-p54…p61` + `p63…p65`（11 代，各 641 M，全部 `--gen pNN --verify` 可逐字节复现，删前现跑 `--gen p61 --verify` = **PASS**）+ `reports/artifacts/uefi-20261104R*`（R7-r1 除外，它是 p7 配方的导出源）+ 残留 `out/boot-elden-posctrl-20261103.img`；**释放 7.39 GiB**（根分区 558 G→551 G）。保留 = `out/r21-sbstop-p62`（零写盘成功形态对照）+ `p66`（最新世代，待 p67 取代）。
-逐项账（含重建入口）= `../archive/2026-11-19-docs-audit-retired/superseded/asset-cleanup-20261110.md`；候选来源 = `../reports/tidy-audit-20261110.md` §3。
+逐项账（含重建入口）= `../archive/2026-11-19-docs-audit-retired/superseded/asset-cleanup-20261110.md`；候选来源 = `../archive/20261219-reports-old/tidy-audit-20261110.md` §3。
 
-**2026-11-05 完整性基线（BIOS 静默损坏事件后设）**：`../versions/out-images-sha256-20261105.tsv` = 129 件镜像的 sha256 + 是否入账 + manifest 比对 + 第 7 列 `path`（含 114 件已归档件）；全仓校验报告（重试定性）= `../reports/integrity-audit-20261105.md`。复算须走 `O_DIRECT`（页缓存会给出错哈希，`PITFALLS #513`）：表头注释带完整命令（`awk ... print $1"  "$7` 后逐件 `dd iflag=direct | sha256sum`）。
+**2026-11-05 完整性基线（BIOS 静默损坏事件后设）**：`../versions/out-images-sha256-20261105.tsv` = 129 件镜像的 sha256 + 是否入账 + manifest 比对 + 第 7 列 `path`（含 114 件已归档件）；全仓校验报告（重试定性）= `../archive/20261219-reports-old/integrity-audit-20261105.md`。复算须走 `O_DIRECT`（页缓存会给出错哈希，`PITFALLS #513`）：表头注释带完整命令（`awk ... print $1"  "$7` 后逐件 `dd iflag=direct | sha256sum`）。
 
 | 标记 | 目标 | 体积 | 前置闸 | 状态 |
 |---|---|---|---|---|
@@ -332,7 +332,7 @@ L2 原厂 system 修剪（super 拆包 → debugfs 删包 → e2fsck → splice 
 | **A8** | `reports/artifacts/uefi-dxe{,2..11}-20261104/` 二进制载荷（77 件，7 类/目录） | 236 200 182 B | 已打包 `backup/artifacts-bundle-20261105/uefi-dxe-20261104-binaries.tar.zst`（45.9 M，`zstd -t` OK、抽检 sha 一致）+ `SHA256SUMS.all`（77 行） | ✅ **2026-11-05 已执行**（净释放 ≈ 172 MiB；文本三件 `build.log/manifest.txt/SHA256SUMS` 与 `BootShim.bin` 留原处） |
 | **B1** | `build/` 旧线 worktree（29 棵：vk151 / vk-camssv3 / gunyah-port / m3v5-{fix,daily,pristine} / m4-* / b5-* / m8ab-* / q28-* / m1-73 / vk64-{sync,ret}-arm 等） | 释放 **174 G**（`build/` 190.7 G → **16 G**） | 逐棵：detached HEAD 先建 `tidy-20261105/<name>` 保留 ref；脏树导出 `tracked.diff` + `untracked.tgz`；共享 `.git` 整体备份 `backup/build-bundles/m3v2-7.3rc7-git-20261105.tar.zst`（1.33 G，含全部 142 个未推送提交 + 26 个 worktree 元数据，已抽验） | ✅ **2026-11-05 已执行**（明细 `backup/build-bundles/MANIFEST-20261105.tsv` + `dirty-20261105/*/`；新增日常线树 `build/daily` = `replay-m1-73-vk127` + `patches/config-vk163-modular-v2-20261026`，`patches/current-tree` 已改指它） |
 | **B2** | `env-pass/backup-20261002/`（2026-10-02 老 rootfs 整包 3.44 G） | 3.44 G | 先验证 `rootfs/` 重建链能覆盖 10-02 时期内容 | 🛑 **结案 = 用户 2026-11-06 裁决「backup 不上云、留在本地即可」** ⇒ 本项不再执行、不再每轮询问；文件继续留盘（盘上可用 456 G，无压力）。⚠️ **2026-11-18 实测：`backup/build-bundles/m3v2-7.3rc7-git-20261105.tar.zst`（1.33 G）本盘已不在**，现存只有 `dirty-20261105/*/`（606 KB diffs）+ `MANIFEST*.tsv`；未推送提交的全量副本现在只在 `backup/git-slim-20261113/m3v2-all-20261113.bundle`（413 M） |
-| **B3** | `out/` 历史镜像（129 件 `*.img`，8.78 GiB） | 已归档 7.66 GiB / `out/` 剩 1.12 GiB | **账目闸**：每件都在 `versions/vk-kernel-identity.tsv` 有行 ⇒ 不能删；改为**脚本同时扫归档目录**（`scripts/vk-identity.py` 的 `out_images()`）⇒ 账表一行未改、新鲜度门 `C=0` | ⚠ **2026-12-03 已上云删本地**（覆盖下方 11-05 行）：114 件已打成云盘归档 `pan:backup/archive-20261203/y700-out-history-20261105.tar.zst`（7,978,960,432 B，sha256 `52b54974…`）后本地目录已删 ⇒ 归档目录里**已无实物**；逐件 sha 仍在 `versions/out-images-sha256-20261105.tsv`（path 列 110 行），逐件豁免账已补进 `versions/vk-kernel-identity-retired.tsv` 的 `offsite:` 行（109 件），取回命令见 `versions/offsite-archives.tsv`；取证 `reports/cloud-archive-20261203.md`。取回一行：`timeout -k 10 3600 env -u http_proxy -u https_proxy -u all_proxy NO_PROXY='*' rclone copy pan:backup/archive-20261203/y700-out-history-20261105.tar.zst /tmp/`<br>◐ **2026-11-05 已执行（历史）**：114 件 `mv` 到 `backup/out-history-20261105/`（逐件 sha 账 `ARCHIVE.tsv` + `ROLLBACK.sh`），`out/` 只留 15 件在机/在用/取证件；脚本 `scripts/out-archive.py`；执行账 `../reports/out-archive-20261105.md`。**净释放 0 字节**（同盘 rename），真回收需 `tar.zst` 或上云后删（→ 12-03 已做，见本行上方） |
+| **B3** | `out/` 历史镜像（129 件 `*.img`，8.78 GiB） | 已归档 7.66 GiB / `out/` 剩 1.12 GiB | **账目闸**：每件都在 `versions/vk-kernel-identity.tsv` 有行 ⇒ 不能删；改为**脚本同时扫归档目录**（`scripts/vk-identity.py` 的 `out_images()`）⇒ 账表一行未改、新鲜度门 `C=0` | ⚠ **2026-12-03 已上云删本地**（覆盖下方 11-05 行）：114 件已打成云盘归档 `pan:backup/archive-20261203/y700-out-history-20261105.tar.zst`（7,978,960,432 B，sha256 `52b54974…`）后本地目录已删 ⇒ 归档目录里**已无实物**；逐件 sha 仍在 `versions/out-images-sha256-20261105.tsv`（path 列 110 行），逐件豁免账已补进 `versions/vk-kernel-identity-retired.tsv` 的 `offsite:` 行（109 件），取回命令见 `versions/offsite-archives.tsv`；取证 `archive/20261219-reports-old/cloud-archive-20261203.md`。取回一行：`timeout -k 10 3600 env -u http_proxy -u https_proxy -u all_proxy NO_PROXY='*' rclone copy pan:backup/archive-20261203/y700-out-history-20261105.tar.zst /tmp/`<br>◐ **2026-11-05 已执行（历史）**：114 件 `mv` 到 `backup/out-history-20261105/`（逐件 sha 账 `ARCHIVE.tsv` + `ROLLBACK.sh`），`out/` 只留 15 件在机/在用/取证件；脚本 `scripts/out-archive.py`；执行账 `../archive/20261219-reports-old/out-archive-20261105.md`。**净释放 0 字节**（同盘 rename），真回收需 `tar.zst` 或上云后删（→ 12-03 已做，见本行上方） |
 | **B4** | `.pi/trash/files/`（pi 回收站，90 项） | 484 M | 无（回收站语义） | 🛑 **结案 = 用户 2026-11-06 裁决「trash 不用清理，等用户自己清」** ⇒ 本项不再执行、不再每轮询问（`.pi/trash` 受 harness 保护，agent 也确实删不动） |
 
 **纪律**：按 P0→P3 逐级、不并行；每级前后记 `df -h`；删前先导出独有内容；删后回改
@@ -366,24 +366,24 @@ git log --oneline -10
 | 类别 | 内容 | 状态 | 影响 / 重建路径 |
 |---|---|---|---|
 | 内核线 | `geekidos-linux` refs `vk87–vk126`、`m1/*`、`m3/*` | ⚠️MIGRATION-LOST（**2026-10-23 复核：仍缺**；但 bundle 已补齐到当前全量） | 现役线（含部署 vk94、`m1-73/baseline` tip `c7da05b1d8`）无提交对象。**2026-11-18 实测更正：`backup/kernel-git-repair-2026-10-23/elden-all-refs-66.bundle`（290 M）与 10-10 pre-boundary（265 M）在本盘已不在**；现役全量 bundle = `backup/git-slim-20261113/{main,geekidos,m3v2}-all-20261113.bundle`（539/315/413 M，`main-all` 含 `refs/original` = 改史前 tip `18e6b78c`）。悬空提交 `f61b4b82ca` 的覆盖性**未验证**（删 pre-rewrite bundle 前必须先验） |
-| 资产树 | `build/`（原 ~4 G） | ✅ **已重建（2026-10-23：40 G / 7 棵）**，但**不是纯可再生** | 两独立仓含本地独有 commit（`base-7.2` 的 `master`/`elden-payload-v2`、`m3v2-7.3rc7` 的 `m3v2`/`replay-m1-73-vk127`）；回收前先 bundle（`reports/assets-inventory-20261023.md` §4.1） |
+| 资产树 | `build/`（原 ~4 G） | ✅ **已重建（2026-10-23：40 G / 7 棵）**，但**不是纯可再生** | 两独立仓含本地独有 commit（`base-7.2` 的 `master`/`elden-payload-v2`、`m3v2-7.3rc7` 的 `m3v2`/`replay-m1-73-vk127`）；回收前先 bundle（`archive/20261219-reports-old/assets-inventory-20261023.md` §4.1） |
 | 镜像 | `out/*.img`（`vk42–vk126`）+ 云盘归档件 | ◐ **部分重建**：现查 `ls out/*.img 2>/dev/null \| wc -l`（本地现值）+ **109 件在云盘归档**（本地已删 ⇒ 该命令扫不到）；旧口径 2026-11-05 归档后 = `out/` 15 + 归档 114 = 129；vk130/vk131 仅剩 `.manifest`，A4 已删其 `.img` | 旧号仍缺；`.manifest` 220 个（仍在 `out/` 入库）；台架臂不可复跑（在机 b 槽 + `backup/HA2EXB0E` 各留 1 份）；历史镜像逐件路径/ sha 见 `versions/out-images-sha256-20261105.tsv` 的 path 列与 `versions/vk-kernel-identity-retired.tsv` 的 `offsite:` 行；**归档目录 `backup/out-history-20261105/ARCHIVE.tsv` 已随目录上云（本地无此文件）**，其内容逐件已抄进上述两表，取回 = `versions/offsite-archives.tsv` 的 `restore_cmd` |
-| 日志/工具 | `logs/`、`tools/` | ✅ **2026-11-06 `tools/` 已入库**（`.gitignore` 由整目录 `/tools/` 改为 `/tools/*` + 白名单：`avbtool.py`、`l2-extract/`、`gunyah-modules/` 源码；构建产物 `.dtb/.bin/vmmtest` 仍挡；20 个文本文件）；`tools/mkbootimg/` 空壳（只剩 pyc）已删，打包器在 `scripts/mkbootimg.py` | `tools/` 原 232 K → 现 1.0 M（多出来的是 `avbtool.py` 204 K + gunyah 源码）；`wd-audio-test` 仍未迁（C6 工具，`reports/container-audio-20261011.md`） |
+| 日志/工具 | `logs/`、`tools/` | ✅ **2026-11-06 `tools/` 已入库**（`.gitignore` 由整目录 `/tools/` 改为 `/tools/*` + 白名单：`avbtool.py`、`l2-extract/`、`gunyah-modules/` 源码；构建产物 `.dtb/.bin/vmmtest` 仍挡；20 个文本文件）；`tools/mkbootimg/` 空壳（只剩 pyc）已删，打包器在 `scripts/mkbootimg.py` | `tools/` 原 232 K → 现 1.0 M（多出来的是 `avbtool.py` 204 K + gunyah 源码）；`wd-audio-test` 仍未迁（C6 工具，`archive/20261219-reports-old/container-audio-20261011.md`） |
 | Q28 取证脚本 | `archive/2026-10-15-retired-scripts/` 下的 `q28-boot-cycle.sh`、`q28-ab-delay.sh`、`q28-verdict.sh`、`q28-race-hunt.sh` | ✅**在盘（2026-11-27 复核：四件逐字仍在 archive，原「MIGRATION-LOST／仍缺」标注已更正）**；活入口已退场，现役替代 = `scripts/q28-reboot-until-good.sh`；三态探头 = `scripts/q28-devprobe{,2}.sh`（在 `scripts/`） | Q28 取证/采样链的**重放配方**在 `TASKS/README.md` §5 的 Q28 行；§2.1 表内引用处已同步更正为「归档件在盘、活入口退场」（2026-11-27） |
 | 签名密钥 | AOSP testkey `env-pass/keys/testkey_rsa4096.pem`（`env-pass/` 整目录不入 git） | ⚠️MIGRATION-LOST（2026-10-17；**2026-11-02 复核本机已无该目录**） | 现役 b 槽自签密钥 = **`bootslot-b/avb.key`**（`scripts/sign-boot-b.sh:14` 实际取值）；locked 全链重打 = `scripts/build-locked-chain.sh`；§2.1 表内引用处已就地带注 |
 | 可重下 | `edk2-*`、`mu_wide_platforms`、`uefi-firmware-backup`、`qdl`、`twrp`、`pkgs*`、`probe`、`rootfs/{alpine,dl,debs}` | LOST-REDOWNLOADABLE（2026-10-23：仍均为空） | 重下/重建，非硬伤 |
 
 **2026-11-02 新增：两枚镜像静默损坏（不是迁移缺口，是内容坏了）** —— `out/boot-elden-vk155.img`、`out/boot-elden-m3v5-onboard-b.img` 的 boot header 正常、4096 处有 gzip magic，但 zlib 解压 CRC 失败；文件 sha256 与各自 `.manifest` 的 `image_sha256` 不符，而 mtime 未变 ⇒ 不可再作构建身份证据。`check-doctor` §5d 每轮 WARN 报出；损坏前的身份行留档 `reports/artifacts/vk-identity-corrupt-20261102.txt`。重建或删除后本条与 WARN 一并收口。
 **已用备份包补回（2026-10-17）**：`.pi/sessions/`（文件数/体积见 `versions/cloud-backup-20261016.MANIFEST.sha256`，含 subagent 工件）、`~/mnt/Samsung/mesa-out/`（Mesa 26.1.8，14 文件）、`backup/fw/vendor/firmware/wlan/*`（11 条软链）。
-**核对**：`~/下载/cloud-backup-y700-elden-20261016.tar.zst` 按包内 `MANIFEST.sha256` 全量校验 = **3608/3609 OK、0 缺失**；唯一差异 = `mnt/Samsung/l2/dump-super.sh`（本地版=新机路径适配，实测仅 2 行差，保留本地版）。核对后 **tar 已删除**；清单留档 `versions/cloud-backup-20261016.MANIFEST.sha256`（内容摘要 = `reports/cloud-backup-manifest-20261016.md`）。
+**核对**：`~/下载/cloud-backup-y700-elden-20261016.tar.zst` 按包内 `MANIFEST.sha256` 全量校验 = **3608/3609 OK、0 缺失**；唯一差异 = `mnt/Samsung/l2/dump-super.sh`（本地版=新机路径适配，实测仅 2 行差，保留本地版）。核对后 **tar 已删除**；清单留档 `versions/cloud-backup-20261016.MANIFEST.sha256`（内容摘要 = `archive/20261219-reports-old/cloud-backup-manifest-20261016.md`）。
 另：`~/下载/migration-2026-10.tar.xz`（490 M，dotfiles/secrets 迁移包）**未动**。
 
-> **2026-10-23 对账**：上表状态已按现查刷新；完整逐项（含体积与 A0–A7 清理候选）= `../reports/assets-inventory-20261023.md`。
+> **2026-10-23 对账**：上表状态已按现查刷新；完整逐项（含体积与 A0–A7 清理候选）= `../archive/20261219-reports-old/assets-inventory-20261023.md`。
 > 另查得 5.07 G 的 `cloud-backup-y700-elden-20261016.tar.zst` **尚在 `.pi/trash/`**（核对后删除的 tar 落进了回收站，非真删）——随 A0 一并回收。
 >
-> **2026-12-04 口径刷新（新一轮云盘归档）**：上面的「云备份 20261016」是旧一轮；2026-12-03 批次（科大云盘 `pan:backup/archive-20261203/`，含**已删本地的 `backup/out-history-20261105`**）的云端实物读数（8 个归档件的大小 + sha256、删源条件、恢复方式）已抄回仓内 = `../reports/cloud-archive-20261203.md`；机器台账 = `versions/offsite-archives.tsv`。
+> **2026-12-04 口径刷新（新一轮云盘归档）**：上面的「云备份 20261016」是旧一轮；2026-12-03 批次（科大云盘 `pan:backup/archive-20261203/`，含**已删本地的 `backup/out-history-20261105`**）的云端实物读数（8 个归档件的大小 + sha256、删源条件、恢复方式）已抄回仓内 = `../archive/20261219-reports-old/cloud-archive-20261203.md`；机器台账 = `versions/offsite-archives.tsv`。
 >
-> 那一轮为何一度把 §5d 弄成「109 件真丢件」误判，以及修后的门读数与三类后续债 = `../reports/offsite-ledger-20261204.md`（门三态改造在 `scripts/vk-identity.py`：退役⇒OK / 云盘⇒WARN / 未登记⇒FAIL）。
+> 那一轮为何一度把 §5d 弄成「109 件真丢件」误判，以及修后的门读数与三类后续债 = `../archive/20261219-reports-old/offsite-ledger-20261204.md`（门三态改造在 `scripts/vk-identity.py`：退役⇒OK / 云盘⇒WARN / 未登记⇒FAIL）。
 
 ---
 
@@ -409,11 +409,11 @@ git log --oneline -10
 
 ## 5. 脚本角度指针（`scripts/` 里「只出现在生成索引里」的可用件）
 
-> **立此节原因**：T14 / `reports/arch-audit-20261127.md` A7 实测——`scripts/` 现查 **363 个入口**，只有 **144 个**被 14 份活面文档提到，
+> **立此节原因**：T14 / `archive/20261219-reports-old/arch-audit-20261127.md` A7 实测——`scripts/` 现查 **363 个入口**，只有 **144 个**被 14 份活面文档提到，
 > 其余 **219 个**只能靠**生成物** `scripts/README.md` 找到；而生成物是机器全量清单、不是语义入口（「一半脚本只能靠索引找到」= 每个会话固定的重造轮子成本）。
 >
-> 分类依据与逐条结论：`reports/scripts-ref-audit-20261127.md`（184 个 plain 孤儿三分类 + 7 条死引用逐条处置 + 复现命令）。
-> T16 复核（2026-11-27）：上一轮误判为 ③ 的 62 条已重判，① 退役 37 / ② 补指针 25（即本节新立面与补行）、0 条 ③，逐条表见 `reports/scripts-ref-audit-t16-20261127.md`。
+> 分类依据与逐条结论：`archive/20261219-reports-old/scripts-ref-audit-20261127.md`（184 个 plain 孤儿三分类 + 7 条死引用逐条处置 + 复现命令）。
+> T16 复核（2026-11-27）：上一轮误判为 ③ 的 62 条已重判，① 退役 37 / ② 补指针 25（即本节新立面与补行）、0 条 ③，逐条表见 `archive/20261219-reports-old/scripts-ref-audit-t16-20261127.md`。
 >
 > **本节的收录口径**（三分类里的②「补指针」）：只收**仍可重跑、值得被找到**的件，每行 = 脚本名 + 真的干什么 + 何时用。
 > ① 已退场件（3 件，见报告分类表）在各脚本头有 `RETIRED 2026-11-27：<原因>` 行，**不动文件、不删文件**，也不出现在本节；
@@ -468,7 +468,7 @@ git log --oneline -10
 | | `scripts/build-phoc046-trixie.sh` | 在 Debian 13 trixie arm64 chroot 里编「设备在版 phoc 0.46 + 补丁」（动态 libwlroots-0.18、glibc 2.41），产物 `out/phoc-046-edge-swipe-arm64-<日期>/`——上机验证上游 MR 前的设备件。 |
 | | `scripts/build-phoc-cross.sh` | **无 root/无 chroot** 交叉编 phoc（0.46 设备版或上游树）到 trixie arm64：`rootfs/cross-aarch64-phoc.ini` + sysroot，判据 NEEDED/GLIBC 与 chroot 版对照——子代理也能编。 |
 | | `scripts/sysroot-add-debs.sh` | 通用：把 trixie arm64 的任意 deb 解进 sysroot（含 /lib 绝对路径链接修正），为交叉编补依赖——`sysroot-add-droidloom-deps.sh` 的泛化版。 |
-| sysroot lock 门（T47 收尾 2026-11-29） | `scripts/doctor/35-sysroot-lock.sh` | `rootfs/sysroot-trixie.pkgs ↔ .lock ↔ sysroot/debs` 三方对账门（check-doctor §35，`--only 35` 单跑）：防 lock 手改/漂移/半途写入假绿；判定语义、反作弊三连实测与 arch:all 漏锁修复记录见 `reports/t47-sysroot-lock-gate-20261129.md`，lock 重生成入口 = `bash scripts/sysroot-add.sh --lock-only`。 |
+| sysroot lock 门（T47 收尾 2026-11-29） | `scripts/doctor/35-sysroot-lock.sh` | `rootfs/sysroot-trixie.pkgs ↔ .lock ↔ sysroot/debs` 三方对账门（check-doctor §35，`--only 35` 单跑）：防 lock 手改/漂移/半途写入假绿；判定语义、反作弊三连实测与 arch:all 漏锁修复记录见 `archive/20261219-reports-old/t47-sysroot-lock-gate-20261129.md`，lock 重生成入口 = `bash scripts/sysroot-add.sh --lock-only`。 |
 | | `scripts/build-phoc-mr-arm64.sh` | 在 Debian sid arm64 chroot 里编 **phoc MR 分支**并取产物/元数据（`out/phoc-edge-swipe-arm64-<日期>/`）——给上游 MR 补架构编译证据时（换 SRC/OUT 环境变量即可复用）。 |
 | | `scripts/glycin-bwrap-shim.sh` | 在 bwrap 前装 shim 让 glycin 判定沙箱不可用、退直跑 loader——修 gdk-pixbuf 2.44 断言杀 phosh 时。 |
 | 上游 / 词库 | `scripts/lore-fetch-raw.py` | 按 Message-ID 直接从 lore 取 raw（自动过 Anubis PoW）——需要上游邮件原文/附件补丁。 |

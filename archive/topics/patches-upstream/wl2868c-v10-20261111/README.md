@@ -1,7 +1,7 @@
 # wl2868c v10（2026-11-11）
 
 - 触发：sashiko `<sashiko-outbox-205554@kernel.org>`（2026-11-09）对 v9 2/2 的 3 条 Medium
-  + v7 评审未结转的 2 条 Low；权威方案 `reports/wl2868c-v10-plan-20261111.md`。
+  + v7 评审未结转的 2 条 Low；权威方案 `archive/20261219-reports-old/wl2868c-v10-plan-20261111.md`。
 - 文件：`v10-0000-cover-letter.patch`（AI 披露 + changelog 在 `---` 线下 + 5 条逐项回应）、
   `v10-0001`（binding：example 加 `vin12-supply`；MAINTAINERS 驱动 F: 移出）、
   `v10-0002`（driver：①SYS_EN 才播种 ②GPIOD_OUT_HIGH→supply→显式释放→startup 延时→ID 读，

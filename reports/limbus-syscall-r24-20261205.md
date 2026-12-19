@@ -17,7 +17,7 @@
    - `inotify`：**`inotify_init1` 1 次 + `inotify_add_watch` 1 次**（主线程，watch 自己的 `.sealing_reports` 目录）；
    - `/system/build.prop` **0 次**（属性值是走 `/dev/__properties__/*` 读的，86 个事件，属属性面）。
 2. 另外还命中三类**属性面完全覆盖不到**的通道：`/proc/self/mounts` 读（1 次/run3，6 次/run2）、**app 自己 `unshare(CLONE_NEWNS)` 2 次 + `mount` 15 次**（自己建 mnt ns，§5）、`/proc/self/fd` 全表枚举（Thread-5：1027 openat + 3270 readlinkat + 3270 newfstatat + 1007 newfstat + 54 getdents64）。
-3. **边界（不得当判据用）**：通道命中 ≠ 判据。`mounts` 文本已由 R1（`reports/t57-r1-mounts-20261130.md`，92→31 行仍 kill）判阴性；`maps` 文本上一轮判「不可判定」（`reports/limbus-maps-content-20261205.md`）；本轮 `ptrace` 的目标是自己的子进程（自瞄），不是环境探测器。故本判据只说明「**属性面以外还有真实执行的 syscall 通道，且它们被逐条数出来了**」，不给「哪一条触发 20059」的结论。
+3. **边界（不得当判据用）**：通道命中 ≠ 判据。`mounts` 文本已由 R1（`archive/20261219-reports-old/t57-r1-mounts-20261130.md`，92→31 行仍 kill）判阴性；`maps` 文本上一轮判「不可判定」（`reports/limbus-maps-content-20261205.md`）；本轮 `ptrace` 的目标是自己的子进程（自瞄），不是环境探测器。故本判据只说明「**属性面以外还有真实执行的 syscall 通道，且它们被逐条数出来了**」，不给「哪一条触发 20059」的结论。
 4. **方法有效性正对照**：同一管线复现了历轮 kprobe 已知事实（`/proc/self/mounts` 读、su 路径探测 10 次、maps 读），说明「抓得到、切得准」；阴性对照见 §6（phoc 同窗口同 filter = **0 行**通道命中）。
 
 ## 1. 方法与实跑参数

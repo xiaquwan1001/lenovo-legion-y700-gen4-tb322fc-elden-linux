@@ -14,4 +14,4 @@
   另一条等效路（不用重启会话）= 运行时 D-Bus 调 phoc 的 debug 开关注入 domain（lane 记录里用的就是这个）。
 - **连带坑**：`PITFALLS #783` 说 `grim` 在 idle 熄屏时必报 `failed to copy output`；本机还有一条 —— **`Transform` 与 scale 现查要用 `wlr-randr`**（`Scale: 3.000000`），触摸注入坐标必须 ×3 换算，见 `PITFALLS #769`。
 
-**指针**：`reports/t29-u3u4-pending-accept-20261130.md`、`reports/trials/20261130T0224*.json`。
+**指针**：`archive/20261219-reports-old/t29-u3u4-pending-accept-20261130.md`、`reports/trials/20261130T0224*.json`。

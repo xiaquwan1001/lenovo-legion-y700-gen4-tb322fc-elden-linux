@@ -3,7 +3,7 @@
 - 日期：2026-10-20
 - 主题：Phosh 上把「点输入框 → 触屏键盘 → 拼音 → 候选 → 上屏中文」跑通的三个硬约束
 - 结论：**① 没 `fcitx5-gtk` 中文完全不工作；② fcitx5 必须 `--disable waylandim`（把 IM 槽位让给 squeekboard）；
-  ③ 自编候选条不需要**（候选由 `fcitx5-gtk` 的 IM 模块自绘）。完整验收见 `reports/zh-ime-touch-chinese-20261020.md`。
+  ③ 自编候选条不需要**（候选由 `fcitx5-gtk` 的 IM 模块自绘）。完整验收见 `archive/20261219-reports-old/zh-ime-touch-chinese-20261020.md`。
 
 ## 1. 「进程都在跑」≠「能用」
 

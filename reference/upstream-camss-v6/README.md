@@ -29,4 +29,4 @@ scripts/lore-fetch-raw.py all $(for i in $(seq 0 7); do \
 依赖（未合并）：x1e-csi2-phy v13、x1e80100-camss dtsi v12、**kaanapali camss v15**。
 v6 明确**不含 DTS**（另由 `pakala-camera v2` 2026-06-18 承担）。
 
-对照结论见 `reports/camss-v3-vs-upstream-v6-20261029.md`。
+对照结论见 `archive/20261219-reports-old/camss-v3-vs-upstream-v6-20261029.md`。

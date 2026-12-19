@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """a11y-click.py — AT-SPI node extents → `device-ctl tap` coordinates (host side, no device needed to self-test).
 
-Why (T80, reports/t80-atspi-pilot-20261203.md §2/§3): `a11y-act` fires AT-SPI actions, but GTK4 list
+Why (T80, archive/20261219-reports-old/t80-atspi-pilot-20261203.md §2/§3): `a11y-act` fires AT-SPI actions, but GTK4 list
 rows expose none (PITFALLS #799) and non-phosh windows are refused by its whitelist. Those nodes still
 report `Component.GetExtents` rectangles, so the fallback for "activate the row named X" is:
 name → extents → centre → `device-ctl tap X Y` (one pointer event, in the device-lock discipline).

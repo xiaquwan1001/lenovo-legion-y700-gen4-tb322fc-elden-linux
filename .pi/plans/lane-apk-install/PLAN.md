@@ -34,7 +34,7 @@ apk 基础设施已落地：`tools/apk-install/apk_install.py`（`plan`/`install
 ## 4. 指针
 
 - 源：`TASKS/next/T51.md`（L5 +「★2026-11-30 lane 产物裁决」/「★2026-12-01 真装/真卸改机判」/「★2026-12-05 用户体检」三节）。
-- 报告：`reports/apk-install-mvp-20261128.md`、`reports/apk-install-verbs-20261129.md`、`reports/gesture-apk-flows-20261201.md`、
-  `reports/t51-gui-duplicate-decision-20261130.md`、`reports/native-apk-install-feasibility-20261128.md`。
+- 报告：`archive/20261219-reports-old/apk-install-mvp-20261128.md`、`archive/20261219-reports-old/apk-install-verbs-20261129.md`、`archive/20261219-reports-old/gesture-apk-flows-20261201.md`、
+  `archive/20261219-reports-old/t51-gui-duplicate-decision-20261130.md`、`archive/20261219-reports-old/native-apk-install-feasibility-20261128.md`。
 - 件：`tools/apk-install/apk_install.py`、`scripts/apk-install-gui`、`apk-install.desktop`、`apk-manager.desktop`；测试包 `/home/xuqianhui1001/下载/elden-gui-test.apk`（8 538 B，`com.elden.roundtrip`）。
 - 迁移盘点：`reports/paradigm-migration-inventory-20261208.md` §2（T51 行）。

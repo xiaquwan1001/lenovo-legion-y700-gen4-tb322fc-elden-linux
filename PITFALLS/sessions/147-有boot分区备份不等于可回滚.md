@@ -1,6 +1,6 @@
 # #483 · 「有 boot 分区备份」≠「可回滚」：写 boot 分区前必须先抓当前态基线（`logfs` + GPT 双表）
 
-- 日期：2026-11-01（事故现场 `reports/uefi-slotboot-stuck-fastboot-20261101.md`）
+- 日期：2026-11-01（事故现场 `archive/20261219-reports-old/uefi-slotboot-stuck-fastboot-20261101.md`）
 
 ## 事故形态
 

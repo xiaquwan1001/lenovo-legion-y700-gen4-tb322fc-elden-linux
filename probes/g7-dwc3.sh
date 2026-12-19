@@ -5,7 +5,7 @@
 #   scripts/autotest-cycle.sh --image <件>.img --test probes/g7-dwc3.sh --label g7
 # 基线对照：同一脚本跑在 bootslot-b/boot_b.img（日常核）上，逐行 diff 才有效。
 #
-# 判据（reports/g7-routeA-dtfix-20261123.md §3 + 2026-11-25 更正）：
+# 判据（archive/20261219-reports-old/g7-routeA-dtfix-20261123.md §3 + 2026-11-25 更正）：
 #   · `Failed to create device link` 的判据是 **≤ 日常基线**，不是 =0 —— 实测基线本身
 #     就有 8 条（qcom_pmic_glink → 5-0042/5-0043/88e8000.phy/a600000.usb），是既有状态。
 #   · role switch 两个都注册且 waiting_for_supplier=0。

@@ -1,5 +1,5 @@
 # required-firmware.tsv — 本机固件能力集合 SSOT（TB322FC / SM8750P, mainline Linux）
-# 真源: reports/hw-capability-firmware-20261127.md §2.3（真实固件请求集）/ §3（逐项定因）。
+# 真源: archive/20261219-reports-old/hw-capability-firmware-20261127.md §2.3（真实固件请求集）/ §3（逐项定因）。
 # 之后加硬件块只改本文件 + 重跑 build.sh 的 A2 门禁；不要在脚本里另维护一份名单。
 #
 # 列（TAB 分隔，8 列）:

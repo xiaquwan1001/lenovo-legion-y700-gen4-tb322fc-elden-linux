@@ -1,7 +1,7 @@
 # 157 · UEFI：载荷执行的三层判据 + 两条通道在本机的真实边界
 
 > 来源会话：2026-11-03 晚 ~ 11-04（UEFI 线 7 发零写盘）。
-> 正文/证据：`reports/uefi-payload-execution-20261104.md`、`TASKS/sessions/2026-11-04-UEFI载荷首次被执行.md`。
+> 正文/证据：`archive/20261219-reports-old/uefi-payload-execution-20261104.md`、`TASKS/sessions/2026-11-04-UEFI载荷首次被执行.md`。
 
 ## **#490** `Booting OKAY ~10.1 s` 只到「ABL 接受并跳了」这一层——判据要分三层
 
@@ -49,4 +49,4 @@
 
 ## 索引回填（编号 233）：579 判 FD 里的补丁必须先解压内层 FV（579）
 
-**#233** 本树 `SM8750_EFI.fd` 只有 4 MiB，真正内层 FVMAIN（12.8 MiB）被 LZMA 包在外层 FV 的 GUIDed section 里 ⇒ `grep -a`/`strings` 对 FD 直接搜必然 0 命中（不是补丁没进）。做法：`python3 scripts/uefi-fv-strings.py <fd> <pattern…>`（解压内层再搜，`--dump` 可导出）；判分支可达再按 `.text`/`.data` RVA 反汇编对照。同族 #570（「FD 里有、屏上没有」≠ 没编进去）。原文：reports/uefi-p62-r63-fastboot-trial-20261109.md
+**#233** 本树 `SM8750_EFI.fd` 只有 4 MiB，真正内层 FVMAIN（12.8 MiB）被 LZMA 包在外层 FV 的 GUIDed section 里 ⇒ `grep -a`/`strings` 对 FD 直接搜必然 0 命中（不是补丁没进）。做法：`python3 scripts/uefi-fv-strings.py <fd> <pattern…>`（解压内层再搜，`--dump` 可导出）；判分支可达再按 `.text`/`.data` RVA 反汇编对照。同族 #570（「FD 里有、屏上没有」≠ 没编进去）。原文：archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md

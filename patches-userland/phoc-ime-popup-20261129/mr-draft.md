@@ -1,7 +1,7 @@
 # MR DRAFT — phoc: input popup surfaces (`zwp_input_popup_surface_v2`) —— 最终版（未投递）
 
 > 状态：**MR 备料完成（2026-12-02）**，落盘不投递。投递由父代理逐条裁决。
-> 门禁原始输出、缺口清单、CI 口径核对 = `reports/phoc-input-popup-mr-prep-20261202.md`。
+> 门禁原始输出、缺口清单、CI 口径核对 = `archive/20261219-reports-old/phoc-input-popup-mr-prep-20261202.md`。
 > 补丁正文 = 本目录 `0001-*.patch` + `0002-*.patch` + `0003-*.patch`（`git am` 直接承接）。
 
 ## 目标仓
@@ -85,7 +85,7 @@ Built with `-Dembed-wlroots=enabled`, `meson test` green except `xwayland`, whic
 Known gap: only clamped to the output, so caret rectangles outside the surface (terminal scroll offsets) can push popups off screen.
 ```
 
-> 末行 "Known gap" 如实披露 `reports/phoc-input-popup-mr-prep-20261202.md` §4 的 G1/G2；
+> 末行 "Known gap" 如实披露 `archive/20261219-reports-old/phoc-input-popup-mr-prep-20261202.md` §4 的 G1/G2；
 > 若先补了 G1/G2，此行须同步删掉。
 
 ## 本地验证（2026-12-02 复跑，数字见报告 §2）

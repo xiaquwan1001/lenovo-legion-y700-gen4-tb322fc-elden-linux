@@ -1,6 +1,6 @@
 # U2 — phosh：`home-drag-threshold` 与 `animation-speed` 两个配置键（T29 U2）
 
-> **来源**：`reports/phosh-gestures-assessment-20261128.md` §5（P1/P2/P8/P12）、§6（U2）。
+> **来源**：`archive/20261219-reports-old/phosh-gestures-assessment-20261128.md` §5（P1/P2/P8/P12）、§6（U2）。
 > **状态**：**草案齐（README + mr-draft + 伪 diff），但优先级被用户裁决降级** —— 见 §6 门结论与 §7 R1。
 > **形态**：`World/Phosh/phosh` **issue（特性请求）**，不是 MR（无代码可交；键的语义要维护者定）。
 > **本轮未发、未 clone `main`** ⇒ 所有 diff 为**伪 diff（不可 apply）**，行号取自本机 `0.46.0` tarball 并注明。
@@ -29,7 +29,7 @@ phosh 的手势/动效参数**全部硬编码**，且到 `main`（0.59/0.60-dev�
 
 - 设备 `gsettings list-recursively` 全量（`reports/artifacts/phosh-gestures-20261128/device-probe.log`）：
   `sm.puri.phosh` 10 键、`sm.puri.phoc` 2 键（`auto-maximize=false` 偏离默认 / `scale-to-fit=false`），
-  **零个**手势/动画/圆角键（`reports/phosh-gestures-assessment-20261128.md` §1.3）。
+  **零个**手势/动画/圆角键（`archive/20261219-reports-old/phosh-gestures-assessment-20261128.md` §1.3）。
 - `phoc --help` 只有 `-C/-E/-S/-X/-v/--version`；`phoc.ini` 只有 `[core] xwayland` + 每输出 11 项（同报告 §1.2）。
 - 动效总闸现值 = `org.gnome.desktop.interface enable-animations` **true**（同报告 §1.3-C）。
 - 上游判据（2026-11-27 抓取，`reports/artifacts/phosh-gestures-20261128/gl-*.json`）：近 90 天 phosh MR 64 / issue 26，
@@ -99,7 +99,7 @@ phosh MR 列表（前 100 条，2026-11-29 现查）标题含 `schema|animation|
 
 **技术上门是通的（无重复、无在办冲突、归属层清楚），但「值得投」这一步被用户裁决否掉了本机动机**：
 
-- `reports/phosh-gestures-assessment-20261128.md` §9（用户 2026-11-28 真机裁决）：
+- `archive/20261219-reports-old/phosh-gestures-assessment-20261128.md` §9（用户 2026-11-28 真机裁决）：
   「**底部 home-bar 手势**（P7 zoom 过渡等）→ **保持 phosh 默认即可，是正常的** ⇒ 本报告 §5 的 home-bar 项**关闭**」；
   「revealer 400 ms / deck 200 ms 硬编码（P9 等）→ **暂不评价，等收集场景反馈** ⇒ **挂起**」。
 - ⇒ 本机**没有**「我需要这个键」的诉求了。剩余可投理由只有「可配性本身对上游有用」这一条泛化主张，**弱**。
@@ -111,7 +111,7 @@ phosh MR 列表（前 100 条，2026-11-29 现查）标题含 `schema|animation|
 | # | 项 | 状态 |
 |---|---|---|
 | R1 | 用户 2026-11-28 裁决已关闭本机 home-bar 手势诉求、挂起时长诉求 ⇒ **U2 的立项动机失效** | 见 §6 门结论（本 lane 只记录，不改 TASKS） |
-| R2 | 上游 `main` 的 `src/home.c` 行号 = `:37`（`reports/phosh-gestures-assessment-20261128.md` §2.2 记），本 lane **未 clone main 复核** | 未证实（本目录行号一律取 0.46.0 tarball） |
+| R2 | 上游 `main` 的 `src/home.c` 行号 = `:37`（`archive/20261219-reports-old/phosh-gestures-assessment-20261128.md` §2.2 记），本 lane **未 clone main 复核** | 未证实（本目录行号一律取 0.46.0 tarball） |
 | R3 | `mobi.phosh.shell` 22 个键的逐条清单来自报告 §2.3，本 lane 未用 API 重抓 | 未复核（API 单件端点本轮 406） |
 | R4 | 「GSettings 加键不改截图」是推断（依赖默认值不变） | 未证实（无 CI 跑） |
 | R5 | 0.46 `osk-unfold-delay` 的 [0.5,2.0] 范围**无代码 clamp**（grep `0.5|2.0` 于 `src/settings.c` 零命中）⇒ 新键若照抄该形态，范围只是文档约定 | 已核实到「找不到 clamp」，不等于「上游不打算 clamp」 |

@@ -22,14 +22,14 @@
 - 单栈门：`bash scripts/ime-single-stack.sh --check` → FAIL=0（7 判据，C1–C9 为其内含项）。
 - 候选条翻页判据 = `ime-single-stack.sh` 的 **C9**；每键震动 = **C8**（源文件 L7 原文）。
 - 重编后回归：`bash scripts/daily-baseline.sh --check` → `MISS=0`（`IME_STACK=osk`）。
-- ①a 判据：重编件在机后 `Completers.Rime user-data` 为空仍出候选、`~/.local/share/rime/build/` 仍生成（口径 = `reports/d3-rime-ondevice-20261124.md`）。
+- ①a 判据：重编件在机后 `Completers.Rime user-data` 为空仍出候选、`~/.local/share/rime/build/` 仍生成（口径 = `archive/20261219-reports-old/d3-rime-ondevice-20261124.md`）。
 - ①b 判据（源文件未给自动判据）：真人屏上长句连续选词，属人判。
 
 ## 4. 指针
 
 - 源：`TASKS/dim/D3.md`（L7 开放项①a/①b/③/④ + 2026-11-29 增量节）。
-- 报告：`reports/d3-rime-ondevice-20261124.md`、`reports/ime-osk-zh-matrix-20261122.md`、`reports/ime-osk-zero-to-usable-20261121.md`、
-  `reports/voice-input-feasibility-20261129.md`；`PITFALLS #713/#715/#716`。
+- 报告：`archive/20261219-reports-old/d3-rime-ondevice-20261124.md`、`archive/20261219-reports-old/ime-osk-zh-matrix-20261122.md`、`archive/20261219-reports-old/ime-osk-zero-to-usable-20261121.md`、
+  `archive/20261219-reports-old/voice-input-feasibility-20261129.md`；`PITFALLS #713/#715/#716`。
 - 迁移盘点：`reports/paradigm-migration-inventory-20261208.md` §1（D3 行）。
 
 需人片 → `TASKS/HUMAN.md`（待裁决组）：①b 屏上长句连续选词（真人判读，报告 §1 D3 行 ＋C 片）。

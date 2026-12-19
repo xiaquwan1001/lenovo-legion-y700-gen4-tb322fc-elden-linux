@@ -252,5 +252,5 @@ $ awk 'uptime 回落' …                                            → 仅两�
 - 设备侧既有整理（**已独立复核，不照抄**，且成文于 00:25 ⇒ **不含 E3**）：`/home/xuqianhui1001/reports/kernel-side-hard-reset-attribution-20261214.md`、`/home/xuqianhui1001/hw-stability/evidence/inbox/2026-12-13-elden-autoreboot/MANIFEST.md`（副本见 `out/reboot-inv-20261214/device-evidence/`）。
 - 设备侧原始读数：`/root/powerlog.txt`、`/var/log/elden-probe/probe.log`（+ `snap/`）、`/var/log/dmesg-<boot_id>.txt`、`/home/xuqianhui1001/.dotnet/10.0.405.*`。
 - 宿主侧：`journalctl --list-boots`、`git log`、`/var/log/elden-serial/ttyACM0.log.1`。
-- 仓库内既有结论：`reports/abrupt-reset-20261211-2244.md`（同症状先例 + ABL PON 读法 + 控制组）、`reports/b5-apss-wdt-static-review-20261126.md`、`scripts/abl-log.sh`、`reports/round-96-summary-20261213.md`、`reports/droidloom-66-land-r96-20261213.md`。
+- 仓库内既有结论：`reports/abrupt-reset-20261211-2244.md`（同症状先例 + ABL PON 读法 + 控制组）、`archive/20261219-reports-old/b5-apss-wdt-static-review-20261126.md`、`scripts/abl-log.sh`、`reports/round-96-summary-20261213.md`、`reports/droidloom-66-land-r96-20261213.md`。
 - 本 lane 原始件：`out/reboot-inv-20261214/boots.tsv`、`raw/{list-boots,journal-tail-boots,probe-timeline,mdss-freeze-stat,powerlog-relevant,host-serial-and-journal-gap,abl-log-current-boot}.txt`。

@@ -1,8 +1,8 @@
 #!/bin/bash
-# RETIRED 2026-11-27：Q32 暖起 vs 冷起三臂实验单发执行器，实验已完成，配方在 reports/q32-warm-vs-cold-preresearch-20261023.md；可复核：reports/主机侧-B13-20261117.md
+# RETIRED 2026-11-27：Q32 暖起 vs 冷起三臂实验单发执行器，实验已完成，配方在 archive/20261219-reports-old/q32-warm-vs-cold-preresearch-20261023.md；可复核：reports/主机侧-B13-20261117.md
 # q32-arm.sh — Q32 三臂实验的单发执行器（暖起 vs 冷起）。
 #
-# 背景：reports/q32-warm-vs-cold-preresearch-20261023.md（§2 复位入口 / §3 ABL 交接 framebuffer / §5 三臂）
+# 背景：archive/20261219-reports-old/q32-warm-vs-cold-preresearch-20261023.md（§2 复位入口 / §3 ABL 交接 framebuffer / §5 三臂）
 # 判据：同一臂内 ≥2 发**结果一致**才算证据；跨臂差异要按「固件有没有留活显示」(FW_LIVE_FB) 解释，
 #       不接受「因为暖所以坏」。
 #
@@ -188,4 +188,4 @@ echo "[Q32/$ARM] 完成 $N 发。汇总："
 for d in $(ls -dt "$TDIR"/*-q32${ARM}-r* 2>/dev/null | head -"$N"); do
 	printf '  %s  %s\n' "$(basename "$d")" "$(grep -E 'verdict=|fw_live_fb=|reset_depth=' "$d/README.txt" 2>/dev/null | tr '\n' ' ')"
 done
-echo "★ 判据：同臂内 ≥2 发一致才算证据；跨臂差异按 FW_LIVE_FB 解释（reports/q32-warm-vs-cold-preresearch-20261023.md §5）"
+echo "★ 判据：同臂内 ≥2 发一致才算证据；跨臂差异按 FW_LIVE_FB 解释（archive/20261219-reports-old/q32-warm-vs-cold-preresearch-20261023.md §5）"

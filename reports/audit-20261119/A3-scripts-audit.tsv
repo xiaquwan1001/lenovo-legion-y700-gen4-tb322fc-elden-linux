@@ -37,7 +37,7 @@ scripts/audio-ucm/Lenovo-Y700-Gen4.conf	(无注释)	2026-10-17	0	1	KEEP	门禁/�
 scripts/audio-ucm/install.sh	install.sh — deploy the ALSA UCM2 config for Lenovo-Y700-Gen4 (TB322FC/elden).  Without it, ACP/Wire	2026-10-17	70	7	KEEP	门禁/活集闭包引用，必须保留	
 scripts/b3b-session-retry.sh	b3b-session-retry.sh — 零构建实验：在坏发台上重走一次 modeset，看面板是否点亮。  动机：B1 首样本证明「让失败非致命」不够，缺的是「谁发起重试」 （reports/q	2026-10-17	5	0	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
 scripts/b5-u2-atomic-timeline.sh	b5-u2-atomic-timeline.sh — M6/B5 **U2** 取证门：原子回调时序（零写盘、可复跑）  背景：B5（bonded-DSI per-SoC cfg）把厂商非原子桥回调 	2026-10-28	7	0	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
-scripts/backup-triage.sh	backup-triage.sh — backup/ 去重与分级处置（默认 dry-run） 依据: reports/backup-triage-20261118.md + versions/back	2026-11-18	1	0	KEEP	近期 G2/进行中工作，保留	
+scripts/backup-triage.sh	backup-triage.sh — backup/ 去重与分级处置（默认 dry-run） 依据: archive/20261219-reports-old/backup-triage-20261118.md + versions/back	2026-11-18	1	0	KEEP	近期 G2/进行中工作，保留	
 scripts/bb-magic-scan.py	bb-magic-scan.py — DDR 窗口魔数扫描（0xA5A5A5A5 连续段）。	2026-11-03	2	0	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
 scripts/bench-install.sh	bench-install.sh — 设备侧：安装可选基准工具（需要网络）  只装 Alpine 源里有的（已核实 USTC/aliyun latest-stable 均有 aarch64）： sys	2026-10-17	53	0	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
 scripts/bench-run.sh	bench-run.sh — 设备侧 CPU/GPU/内存/磁盘 基准（task-7，工具自适应，缺少的自动跳过）  设计：只用设备上已有的工具（mesa-demos / vulkan-tools 已	2026-10-17	59	1	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
@@ -145,7 +145,7 @@ scripts/esp-put-loader.sh	esp-put-loader.sh — 把一份 Loader.efi（Mu LinuxL
 scripts/extract-avbpubkey.py	从带 AVB vbmeta header 的镜像提取 public key blob（.avbpubkey）。	2026-10-17	8	1	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
 scripts/extract-avf-assets.sh	extract-avf-assets.sh — 从原厂 system 镜像离线提取 AVF（Android Virtualization Framework）资产：crosvm / vm / micr	2026-10-17	19	0	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
 scripts/extract-mesa-libs.sh	extract-mesa-libs.sh — 从 Waydroid AOSP 构建产物里抽出 Mesa/gralloc 动态库（方案 B 用）  用法： bash extract-mesa-libs.	2026-11-02	4	2	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
-scripts/f2fs-host-bench.sh	f2fs-host-bench.sh — f2fs vs ext4 的主机 loop 台架（G1，零设备写盘）  目的（`reports/f2fs-plan-20261021.md` §7 G1）：在	2026-10-25	2	0	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
+scripts/f2fs-host-bench.sh	f2fs-host-bench.sh — f2fs vs ext4 的主机 loop 台架（G1，零设备写盘）  目的（`archive/20261219-reports-old/f2fs-plan-20261021.md` §7 G1）：在	2026-10-25	2	0	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
 scripts/f2fs-migrate.sh	f2fs-migrate.sh — 路线 A：**缩小 linux17(ext4) + 尾部新建 linux18(f2fs) + 本地复制**（零大文件传输）  为什么是 A 而不是 B（2026-1	2026-11-09	14	0	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
 scripts/fb-survey.py	fb-survey.py — 事后从 DRAM 读回 splash_region，还原 shim 的「整屏纯色」执行轨迹。	2026-11-03	2	0	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
 scripts/fetch-x86-assets.sh	fetch-x86-assets.sh — 主机侧下载 Win-x86 转译 PoC 所需离线资产到 pkgs-x86/ 用法: bash scripts/fetch-x86-assets.sh [r	2026-10-17	1	0	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
@@ -246,7 +246,7 @@ scripts/q28-disp-ab-sample.sh	q28-disp-ab-sample.sh — 取「一发」Q28 显�
 scripts/q28-por-rounds.sh	q28-por-rounds.sh — 取 N 发**真实 POR 冷起**的 Q28 同口径样本（每发 = 用户一次断电开机）。  与 q28-coldboot-collect.sh 的区别： · 	2026-11-17	17	0	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
 scripts/q28-reboot-until-good.sh	"Reboot the tablet until the panel actually inits (Q28 GOOD boot) — bounded. Checks: dmesg ""Failed to"	2026-10-18	5	0	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
 scripts/q28-watchdog.sh	q28-watchdog.sh — 主机侧管理：把 Q28 运营兜底看门狗装到设备/开关/查状态。  设备侧实现 = rootfs/persistent-overlay/q28-boot-watchd	2026-11-17	27	0	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
-scripts/q32-arm.sh	q32-arm.sh — Q32 三臂实验的单发执行器（暖起 vs 冷起）。  背景：reports/q32-warm-vs-cold-preresearch-20261023.md（§2 复位入口 	2026-11-17	18	0	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
+scripts/q32-arm.sh	q32-arm.sh — Q32 三臂实验的单发执行器（暖起 vs 冷起）。  背景：archive/20261219-reports-old/q32-warm-vs-cold-preresearch-20261023.md（§2 复位入口 	2026-11-17	18	0	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
 scripts/q32-boot-evidence.sh	q32-boot-evidence.sh — Q32（暖起 vs 冷起）**只读取证**：把「本次启动的复位深度」与 「本次启动固件有没有留活显示」两个自变量固定成可复核的字符串。  设计依据：rep	2026-10-24	13	3	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
 scripts/qemu-full-chain-smoke.sh	qemu-full-chain-smoke.sh — QEMU 复刻「AAVMF → GRUB → EFI-stub → vk188 内核 → 串口 dmesg」全链 （B16，2026-11-13；	2026-11-13	4	0	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	
 scripts/qemu-ramoops-initrd-ab.sh	qemu-ramoops-initrd-ab.sh — QEMU 复现「ramoops zone 盖住 initrd ⇒ 内核自己的 console 写坏 initrd」并用内核守卫（fs/pstor	2026-11-16	8	0	KEEP	versions/*.tsv 账目引用（工件生成器/取证脚本），保留	

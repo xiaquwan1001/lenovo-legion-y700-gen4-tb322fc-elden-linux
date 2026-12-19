@@ -82,7 +82,7 @@
 
 ## 4. 与旋转判据的关系（本轮唯一「产品化」动作）
 
-`#79` 已 closed 但设备侧现象仍可复现（`reports/droidloom-7479-device-20261204.md` §3：旋转后 `xdg_toplevel.configure` 计数 = 0）。本轮把它的读法固化成 `scripts/droidloom-rotation-check.sh`（`--check` / `--selftest` / `--template`），判据口径与「如何复跑」见 **`reports/droidloom-rotation-criteria-r69-20261209.md`**；自测 `PASS=12 FAIL=0`（含造坏 3 例 + 真读数样本必须判红）。
+`#79` 已 closed 但设备侧现象仍可复现（`archive/20261219-reports-old/droidloom-7479-device-20261204.md` §3：旋转后 `xdg_toplevel.configure` 计数 = 0）。本轮把它的读法固化成 `scripts/droidloom-rotation-check.sh`（`--check` / `--selftest` / `--template`），判据口径与「如何复跑」见 **`reports/droidloom-rotation-criteria-r69-20261209.md`**；自测 `PASS=12 FAIL=0`（含造坏 3 例 + 真读数样本必须判红）。
 
 ## 5. 下一动作（≤2，全部零外发）
 

@@ -53,11 +53,11 @@ exec "$BACK_BIN"
 
 **硬件/工具事实（已实测，不重做）**
 - 两枚 FF 节点：`/dev/input/event2` = 马达 A = i2c `6-005a`（左）、`/dev/input/event3` = 马达 B = `6-005b`（右）
-  （`reports/motor-haptics-vk127-20261017.md:12`、`.pi/memory/notes-q28-vk127-20261017-18.md:32`）。
+  （`archive/20261219-reports-old/motor-haptics-vk127-20261017.md:12`、`.pi/memory/notes-q28-vk127-20261017-18.md:32`）。
 - `ffrumble [dev] [ms] [magnitude]`：默认 `/dev/input/event2 600 0xffff`；`ms` **十进制**（`atoi` 语义）、
   `magnitude` 支持 `0x`；`strong=weak=mag`；行为**前台阻塞 `ms+50`**（`scripts/ffrumble.c:16-20,50-52,110`；
   规格 `packaging/elden-userland/sources/ffrumble/README.md`）。`ffrumble` 是**直连 evdev 的阳性对照**，
-  绕过 `elden-hapticd`（后者的 `amplitude=0` 会静音，`reports/motor-haptics-vk127-20261017.md:41`）。
+  绕过 `elden-hapticd`（后者的 `amplitude=0` 会静音，`archive/20261219-reports-old/motor-haptics-vk127-20261017.md:41`）。
 - 权限：`lisgd-edge-swipe` 是**系统级** unit（无 `User=`，以 root 跑，`out/units/systemd/lisgd-edge-swipe.service`）
   ⇒ wrapper 以 root 打开 `event2`，**不依赖** `input` 组/udev 规则（若改成 `systemctl --user` 的用户 unit 则要另查
   `/dev/input/event*` 的可写性——这是本 lane 无法 ssh 验证的一点，见 §4 R3）。
@@ -88,7 +88,7 @@ time ffrumble /dev/input/event2 25 0x8000      # 期望 real ≈ 0.08–0.10s（
 5. 若还想让 lisgd 不被 `system()` 卡 500 ms（F1 的第二个后果），用 §0 的可选 detach 形态。
 
 **强度/时长标定建议（需上机，属"手感"不是"能否"）**：
-`MS` 取 **40 ms** 起步（`25` 对 aw86927 的 CONT 包络偏短，`reports/motor-haptics-vk127-20261017.md:41-53` 说明了
+`MS` 取 **40 ms** 起步（`25` 对 aw86927 的 CONT 包络偏短，`archive/20261219-reports-old/motor-haptics-vk127-20261017.md:41-53` 说明了
 "前强后弱"是厂商包络、不是驱动漏写）；`MAG` 三档试 `0x4000 / 0x8000 / 0xffff`。
 `MS≥120` 会变成"嗡"，不适合"咔"的手感。
 
@@ -319,8 +319,8 @@ systemctl restart lisgd-edge-swipe      # 回到仓内件
 | 渲染顺序（OVERLAY 在视图之上；touch points 最后） | `phoc/src/render.c:505-521,287-300` |
 | OSK 是 overlay layer | `phoc/src/layer-shell.c:258,452-501` |
 | 触屏节点/几何 | `lisgd-edge-swipe:19-46`（`NVTCapacitiveTouchScreen`、DRM modes） |
-| 两马达节点映射 | `reports/motor-haptics-vk127-20261017.md:12`；`.pi/memory/notes-q28-vk127-20261017-18.md:32` |
-| haptics 静音缺陷（amplitude=0） | `reports/motor-haptics-vk127-20261017.md:41-53` |
+| 两马达节点映射 | `archive/20261219-reports-old/motor-haptics-vk127-20261017.md:12`；`.pi/memory/notes-q28-vk127-20261017-18.md:32` |
+| haptics 静音缺陷（amplitude=0） | `archive/20261219-reports-old/motor-haptics-vk127-20261017.md:41-53` |
 | home bar 高度 15 px / 拖动 | `phosh/src/home.h:16`；`src/home.c:462-517,725` |
 | 顶栏拖动 | `phosh/src/top-panel.c:436,731-743`；`src/drag-surface.c` |
 | phosh 已有 feedbackd 事件 `window-close` | `phosh/src/overview.c:171-177`（`phosh_trigger_feedback("window-close")`） |

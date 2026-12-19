@@ -3,7 +3,7 @@
 #
 # ✅ 2026-12-15 r104（lane D 落实 lane C 2026-11-29 审计）：`:77` 兕底 `apk add --no-cache android-tools`
 #   改为 `apt-get install -y android-tools`（现役 Debian trixie 根；Apache-2.0 同族历史见
-#   reports/stale-alpine-audit-scripts-20261119.md）。
+#   archive/20261219-reports-old/stale-alpine-audit-scripts-20261119.md）。
 #
 # 背景：设备内核缺 CONFIG_IP_ADVANCED_ROUTER（连带 CONFIG_IP_MULTIPLE_TABLES 关），
 #       Android netd 的 ip rule / 多路由表下发失败 → 容器只有 192.168.240.0/24 链路路由，

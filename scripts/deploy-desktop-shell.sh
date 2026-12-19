@@ -813,7 +813,7 @@ if [ "$MODE" = check ]; then
 	if [ "$USB_ONLINE" = 1 ]; then
 		if [ -n "$ICL_NOW" ] && [ -n "$ICL_MAX" ] && [ "$ICL_NOW" -ge 500000 ]; then
 			ok "ICL=$ICL_NOW（max=$ICL_MAX）⇒ 插着线应净充电（>500 mA 档；100 mA 档必净放电）"
-		else no "online 但 ICL=${ICL_NOW:-?} < 500000 ⇒ 净放电（见 reports/usb-charging-dualport-20261126.md）"; fi
+		else no "online 但 ICL=${ICL_NOW:-?} < 500000 ⇒ 净放电（见 archive/20261219-reports-old/usb-charging-dualport-20261126.md）"; fi
 	else ok "USB 未接（online=$USB_ONLINE），不判 ICL"; fi
 else
 	need_restart=0
@@ -847,7 +847,7 @@ fi
 
 # ---------------------------------------------------------------------------
 # 18) 面板唤醒通道（elden-wake.path / .service）—— 2026-11-27 立
-# 为什么要有（reports/panel-wake-service-20261126.md §4 的待办）：熄屏时 dpms=On / bl_power=0 /
+# 为什么要有（archive/20261219-reports-old/panel-wake-service-20261126.md §4 的待办）：熄屏时 dpms=On / bl_power=0 /
 #   status=connected 全是「亮」的假象（PITFALLS #735），唯一判据是合成器能不能出帧；
 #   `ssh elden 'elden-wake'`（或 touch /run/elden-wake.trigger）是那条 SSH 唤醒通道的服务端。
 #   2026-11-26 它是**手工 additive 装到设备**的：仓内唯一源件是 scripts/wake-screen.sh，
@@ -1091,7 +1091,7 @@ if [ -f "$APK_TOOL_SRC" ] && [ -f "$APK_GUI_SRC" ] && [ -f "$APK_DESK_SRC" ] && 
 fi
 
 # 22) 语音输入一键入口（elden-voice-input，2026-11-30）
-#   链路：pw-record / --wav → whisper.cpp（STT）→ wl-copy → ydotool Ctrl+V（详见 reports/voice-input-e2e-20261130.md）。
+#   链路：pw-record / --wav → whisper.cpp（STT）→ wl-copy → ydotool Ctrl+V（详见 archive/20261219-reports-old/voice-input-e2e-20261130.md）。
 #   静音门：max_volume < -40 dB ⇒ exit 2 不上屏（防 whisper 静音幻觉「哦」）。
 #   判据四件：两件源文件在 + sha 与仓内一致 / .desktop 通过 desktop-file-validate（主机侧）/
 #   设备上 --selftest 绿（RESULT PASS）/ 不碰 phosh/OSK（本节零依赖改它们）。
@@ -1172,7 +1172,7 @@ kbd_grid_verdict() {
 
 # 23) 自研「键盘设置」GUI（D18 v1：震动强度 / 按键声音；2026-11-30）
 #   ⚠️ 节号说明：同日另一 lane 的「语音输入」抢先占了 §22（本文件里已在其上方）⇒ 本节取 §23。
-#   控制面事实（reports/d18-kbd-settings-v1-20261130.md §1）：Stevia 0.59 的按键反馈**只**走
+#   控制面事实（archive/20261219-reports-old/d18-kbd-settings-v1-20261130.md §1）：Stevia 0.59 的按键反馈**只**走
 #   libfeedback（`src/pos-input-surface.c:220-222` = lfb_event_new("button-pressed") +
 #   set_important + trigger_feedback_async），0.59 二进制里 `ELDEN_OSK_*` **0 命中**
 #   ⇒ /etc/environment 那套（0.46 osk-stub 自打补丁）已废；唯一活写入面 =
@@ -1293,7 +1293,7 @@ if [ -f "$PMS_DEB" ]; then
 		ok "MobileSettings.desktop 无致命校验错误（仅上游 OnlyShowIn=Phosh 私有值，已白名单）"
 	fi
 else
-	no "缺 $PMS_DEB（先出件：源码与 0.55 构建配方见 reports/pms-0.59-build-20261130.md）"
+	no "缺 $PMS_DEB（先出件：源码与 0.55 构建配方见 archive/20261219-reports-old/pms-0.59-build-20261130.md）"
 fi
 
 echo "== 25) 语音链（Stevia 语音键 → elden-vosk-bridge → whisper，T58）=="
@@ -1351,8 +1351,8 @@ fi
 
 # ---------------------------------------------------------------------------
 # 26) droidloom cell「出网」保持件的**部署门**（D4/G2，2026-12-03）
-#   取证 = reports/droidloom-cell-net-persist-20261203.md（机制 + §12.5 安装/回退三条 + §12.6 残余风险）、
-#          reports/cell-net-deploy-gate-20261203.md（本节自身的口径与需上机部分）。
+#   取证 = archive/20261219-reports-old/droidloom-cell-net-persist-20261203.md（机制 + §12.5 安装/回退三条 + §12.6 残余风险）、
+#          archive/20261219-reports-old/cell-net-deploy-gate-20261203.md（本节自身的口径与需上机部分）。
 #   为什么要有这一节：`scripts/droidloom-cell-net.sh` + `scripts/systemd/droidloom-cell-net.service`
 #   两件早就在仓，但**部署路径只写在报告 §12.5 的手工命令里**（`git grep -l droidloom-cell-net
 #   -- scripts/` 对本节之前 = 只有那两件自身，门/部署脚本 0 命中）⇒ 与 §18 当年的「件在仓、接线丢」同形。
@@ -1436,7 +1436,7 @@ fi
 
 CN_SRC=$ROOT/scripts/droidloom-cell-net.sh
 CN_UNIT=$ROOT/scripts/systemd/droidloom-cell-net.service
-CN_REPORT=reports/droidloom-cell-net-persist-20261203.md
+CN_REPORT=archive/20261219-reports-old/droidloom-cell-net-persist-20261203.md
 # 落位目标**不在这里写死**：从仓内 unit 的 ConditionPathExists 读出来（下面⑤），
 # unit 文件的设备目标路径只在本节第⑥条与 §12.5 的安装命令里各钉一次，两边一比就红。
 CN_DST_UNIT=/etc/systemd/system/droidloom-cell-net.service

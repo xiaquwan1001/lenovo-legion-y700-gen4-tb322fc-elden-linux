@@ -356,7 +356,7 @@ OSK 可见性不看像素先看事实源：stevia 的 `sm.puri.OSK0` 有 `Visibl
    GTK3（v1）走的是 enable→`activate_osk` 老路，**本来就是好的**——「GTK3 发不出 show_input_panel ⇒ 是缺口」
    这个立论要撤：GTK3 的请求面残缺属实，但它不构成 OSK 不弹的成因。
 3. 因此 `patches/phoc-osk-versiongate-20261111/`（去门，enable 一律 `activate_osk`）仍然是**正解**，而且它要修的
-   是 GTK4 这一侧；在役 T98 件**没有**这枚补丁（`reports/t98-ime-deactivate-20261203.md:31` 也记着门还在），
+   是 GTK4 这一侧；在役 T98 件**没有**这枚补丁（`archive/20261219-reports-old/t98-ime-deactivate-20261203.md:31` 也记着门还在），
    所以 §9 的第 2 条（给 0.59 构建链补上补丁并上机）才是这条线的实际待办。
 4. 未验：装上此后 GTK4 是否**无需点按**即弹（预期是，因为门被删）；也未验 GTK3 与 T98 按下路径叠加后有没有
    双弹/抖动。上机验证判据 = 同一 A/B（`Visible` 属性）+ 三条窗口（GTK3 探针 / zenity / foot）。

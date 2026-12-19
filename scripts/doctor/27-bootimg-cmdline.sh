@@ -2,7 +2,7 @@
 # 27-bootimg-cmdline.sh — §27 boot/vendor_boot cmdline 改写器自检门（委托脚本自带 --selftest）。
 # 立此节的原因（2026-11-21）：S5「console=ttyGS0 取证件」依赖 scripts/boot-img-cmdline.py 的
 # 等长原地改写（v3/v4 boot + vendor_boot v3/v4）。这类「只写窗口、窗口外必须逐字节不变」的
-# 工具**没有门就只靠人记**：2026-11-20 上线时只有一次性验证（reports/bootimg-v4-cmdline-20261120.md），
+# 工具**没有门就只靠人记**：2026-11-20 上线时只有一次性验证（archive/20261219-reports-old/bootimg-v4-cmdline-20261120.md），
 # 2026-11-21 加 vendor_boot 支持时同样只能靠手跑。本门把 4 正例 + 4 反例固化成一次运行：
 #   正例：boot v3/v4、vendor_boot v3/v4 —— `--verify` 逐字节全等 + `--append` 后窗口外不变
 #   反例：坏 header_size / 截断件 / 坏 magic / 超长 cmdline 必须被拒

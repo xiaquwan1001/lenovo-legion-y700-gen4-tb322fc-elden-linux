@@ -54,7 +54,7 @@ view-details/uninstall 做成可选后端（portal / PackageKit / 外部 helper 
 1. **AI 披露**：MR 描述有独立 `## AI disclosure` 段 + 提交 trailer `Assisted-by: AI`（两处都在）。
 2. **每条论断有据**：描述里 schema key 引 `data/mobi.phosh.shell.gschema.xml:29`、filter 行为引
    `src/app-grid.c:291` / `:464`、终端用法引 `docs/phosh.gsettings.rst:49`；运行时 5 步
-   （含 `gsettings get` 前后值）逐步列出，本机证据见 `reports/phosh-appmenu-20261130.md` §8.2
+   （含 `gsettings get` 前后值）逐步列出，本机证据见 `archive/20261219-reports-old/phosh-appmenu-20261130.md` §8.2
    （截图 `artifacts/phosh-appmenu-20261130/menu-popover.png` / `menu-unmark-state.png`）。
 3. **review 到达后逐条回**：MR 目前 0 reviewer / 0 note，待维护者（likely `guidog`）评审。
 

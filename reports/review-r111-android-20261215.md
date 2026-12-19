@@ -40,7 +40,7 @@
 
 ## 3. 需父会话修的文字问题（P2，均不推翻核心结论）
 
-1. **(P2) `pstoredu` 不实**：报告 §3 D1 与 §1#4 称「`pstoredump` 另名 `pstoredu`」。实测 GPT-minimal dump `985be289…`（idx14 label = **`pstoredump`**，未改名）；该文字沿自 `reports/bl-stuck-20261118-forensics.md:12`。请改为「`pstoredump` 未改名（仅 `super`/`userdata` → `elden-super`/`elden-data`）」，或注明 forensics 原文有误。
+1. **(P2) `pstoredu` 不实**：报告 §3 D1 与 §1#4 称「`pstoredump` 另名 `pstoredu`」。实测 GPT-minimal dump `985be289…`（idx14 label = **`pstoredump`**，未改名）；该文字沿自 `archive/20261219-reports-old/bl-stuck-20261118-forensics.md:12`。请改为「`pstoredump` 未改名（仅 `super`/`userdata` → `elden-super`/`elden-data`）」，或注明 forensics 原文有误。
 2. **(P2) 归因示例数值错**：报告 §2.2「stock→11-20 22:08 attrs」括号举例「`boot_a 0x77`、`boot_b 0x37`」。实测 11-20 22:08 `boot_a` = **0x82**（unbootable，`0x77` 是 stock 值），`boot_b` = 0x37 正确；`tables.md` 该格正确显示 `tries=0,unbootable`。修文字示例即可。
 3. **(P2) 文件名少后缀**：报告 §1#2 引 `backup/HA2EXB0E-16+512/gpt_before-esp-20261108_primary`；实际文件是 `gpt_before-esp-20261108-0934_primary.bin`（sha `4c01d222` 对）。补 `-0934`。
 4. **(P2，可选) 读数计数措辞**：报告头（:4）「设备侧只做三次只读 `dd if=` 读取」；两个脚本合计 6 次 `dd if=`（dump 轮 2 次 + verify 轮 4 次）+ qbootctl/cat 查询。语义无害，建议改「两轮只读 dd if=（共 6 次）」。

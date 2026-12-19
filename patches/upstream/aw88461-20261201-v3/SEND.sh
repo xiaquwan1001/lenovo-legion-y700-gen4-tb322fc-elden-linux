@@ -124,4 +124,4 @@ echo "  封数（Result 行）= $n"
 [ "$rc" = 0 ] && [ "$n" -eq 3 ] || { echo "❌ 发送未全绿（rc=$rc, 250=$n）⇒ 不要重试，按 #803 排查并报备"; exit 1; }
 echo
 echo "→ 发完：① 记 out/mail-20261201/SENT.md（v3 cover MID + 每封 Result）② patchwork/lore 复核"
-echo "  ③ 更新 TASKS/UPSTREAM.md G-E1 与 reports/aw88461-upstream-prep-20261201.md"
+echo "  ③ 更新 TASKS/UPSTREAM.md G-E1 与 archive/20261219-reports-old/aw88461-upstream-prep-20261201.md"

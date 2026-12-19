@@ -22,7 +22,7 @@ v8 = v7 板件原封不动 + 补上那一行（`qcom.yaml`）。**没有其它�
 - 同一文件由 **Pengyu Luo** 先投：`[PATCH v2 0/2] Introduce Lenovo Legion Y700 Gen4`（2026-07-26，1170 行，based on `sm8750-qrd`）；
   状态 = `changes-requested`（Abel Vesa 2026-07-27、Konrad Dybcio 2026-09-02 都 review 过），**无 v3、未合入**。
 - **2026-10-25 双方已确认移交**（Pengyu 原话「squash them and send the whole thing your way」）⇒ 本系列
-  **supersedes** 其 v2，不是抢投。证据与回撤经过 = `reports/dup-check-20261125.md` 附节。
+  **supersedes** 其 v2，不是抢投。证据与回撤经过 = `archive/20261219-reports-old/dup-check-20261125.md` 附节。
 - `1/2` 的那一行 = 他 v2 里加的同一行 ⇒ cover 里如实署名，并请他指定 trailer 形式
   （`Co-developed-by` 需连带他的 `Signed-off-by`，我方**不代签**）。
 

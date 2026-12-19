@@ -21,7 +21,7 @@
 
 v14 是当前在档最新代（v11→v13 已投，v14 备料修 sashiko 三条 [Low]）。v14 相对 v10/v11 把 `port@0`
 收紧了：mux 分支内禁 plain `endpoint` 与 `endpoint@2+`。**板件正是这条新约束的首个消费者**，因此
-用 v14 复验才有意义（用 v10 复验只能证明旧形状）。交叉依赖全账 = `../../reports/upstream-recheck-20261124.md` §6。
+用 v14 复验才有意义（用 v10 复验只能证明旧形状）。交叉依赖全账 = `../../../20261219-reports-old/upstream-recheck-20261124.md` §6。
 
 ## 2. 复现命令
 

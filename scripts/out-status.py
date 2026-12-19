@@ -204,7 +204,7 @@ def do_init(root, force):
         "# out/ 造件生命周期账本（scripts/out-status.py --check 的真源；arch-audit P1#6）",
         "# 列：out/<dir> <TAB> 状态 <TAB> 依据 <TAB> 报告指针 <TAB> 最后核对日期",
         "# 状态词表：active=现役/唯一造件；verified=已上机/已核验可复用；superseded=被取代可删候选；pending=等首启/上机（禁删）",
-        "# 维护口径：造件时即写一行；改状态必须同时改「依据」与「最后核对日期」（见 reports/out-status-ledger-20261120.md）",
+        "# 维护口径：造件时即写一行；改状态必须同时改「依据」与「最后核对日期」（见 archive/20261219-reports-old/out-status-ledger-20261120.md）",
         "# 本文件由 --init 生成初版（推断规则见 scripts/out-status.py infer_one），已人工复核。",
         "#",
     ]

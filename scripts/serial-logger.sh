@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ★ RETIRED-for-forensics（2026-11-23，D5 批 4 / reports/scripts-hardening-4-20261123.md §2）：**保留文件，但退出「取证工具」序列**。
+# ★ RETIRED-for-forensics（2026-11-23，D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §2）：**保留文件，但退出「取证工具」序列**。
 #   为什么：PITFALLS #622 —— 本件的 `cat $PORT &` + 重连循环在本机会 open/close 狂抖（拿 EOF 立即退出），
 #   日志里只有 opened/closed 标记、真数据 0 行；另有孤儿 `cat` 占住 /dev/ttyACM0 的已知隐患
 #   （.pi/memory/failures-device.md:95）。⇒ 用它取 panic / Q28 坏发证据会得出**假阴性**。

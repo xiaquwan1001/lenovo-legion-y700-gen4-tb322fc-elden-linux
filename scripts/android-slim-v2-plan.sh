@@ -1,5 +1,5 @@
 #!/bin/bash
-# ★ SUPERSEDED-BY（2026-11-23，D5 批 4 / reports/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。
+# ★ SUPERSEDED-BY（2026-11-23，D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。
 #   后继实现 = `scripts/android-slim-v3-build.sh`（v3 = v2-B 删全集 + 空目录占位 + 布局裁剪 + 重建 ext4 后 e2fsck/round-trip），
 #   它才是真正出件的构建器；本件是 **v2 的「只打印不落盘」计划器**，作为 v2 口径的记录与体积活码器仍可只读重跑。
 #   为何不删：`DEVICE/README.md:288` 与 `TASKS/sessions/*` 仍把它当作「需用户确认的 apply 类清单」范例引用
@@ -11,7 +11,7 @@
 #       只删了 3 棵子树（/system/preinstall、/system/etc/AI、/system/etc/bgmusic），
 #       但 /system/etc/launcher.db 里 47 条默认布局仍指向池里的包 ⇒ 恢复出厂后桌面全是占位图标。
 #       v2 = 删的内容更明确 + 把「占位来源」一起处理（布局裁剪 + 空目录占位）。
-# 依据：reports/android-slim-v2-20261119.md（本轮）；reports/android-min-avb-facts-20261118.md（AVB 边界）
+# 依据：archive/20261219-reports-old/android-slim-v2-20261119.md（本轮）；archive/20261219-reports-old/android-min-avb-facts-20261118.md（AVB 边界）
 #
 # 用法：
 #   scripts/android-slim-v2-plan.sh --variant A          # 默认 dry-run：打印清单/体积/命令

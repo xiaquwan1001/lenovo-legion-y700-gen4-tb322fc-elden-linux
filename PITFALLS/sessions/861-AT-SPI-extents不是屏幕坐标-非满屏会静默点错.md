@@ -1,7 +1,7 @@
 ## #861 AT-SPI `extents` 不是屏幕坐标：非满屏 surface 上「extents→tap」会静默点到错处且 rc=0
 
 - **何时** 2026-12-06 第三十六轮（T80 两条工具缺口的上机验收）。`scripts/a11y-click.py` 的整个前提
-  （T80 报告 `reports/t80-atspi-pilot-20261203.md` §2.3 写的「第三方 app 节点带真实 extents，坐标就是屏幕像素」）
+  （T80 报告 `archive/20261219-reports-old/t80-atspi-pilot-20261203.md` §2.3 写的「第三方 app 节点带真实 extents，坐标就是屏幕像素」）
   在**非满屏窗口**上不成立：它按 extents 中心下发 `device-ctl tap`，落点整块偏移，而工具报 `rc=0`（纯静默）。
 - **根因** Wayland 客户端**拿不到自己在屏幕上的位置**（协议不提供全局坐标），所以 AT-SPI `Component.GetExtents`
   只能给「相对某个 surface」的矩形；GTK4 的子节点连相对位置都给不出来，x/y **恒为 0**。

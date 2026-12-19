@@ -28,7 +28,7 @@ const ph = COMMON + "\n\n" + [
 const k = COMMON + "\n\n" + [
   "你是 lane K（researcher，主机侧，不上机）。",
   "目标三件：① 现查上游最新基线（7.4-rc7 / 7.5-rc1 任一已发布就用它，v7.4 tag 也行）与在役 `g06781135f`（v7.4-base + 16 枚 + 0017/0018）的**逐面差量**；② 按 reports/upstream-divergence-plan-20261210.md 的 S3「7.5 清件」把本地件逐条判「等 / 删 / 换上游」，并给出可执行清单；③ 给下一枚 vk 出件（构建 + 门禁 + 阴性对照，**不上机**）。",
-  "已知（别重推）：在役内核串现查 = 7.4.0-rc6-debug-vk189-suspend-rustbinder-g06781135f（scripts/device-ctl who）；永久本地件真源 = versions/kernel-local-ledger.tsv（§1b = a830 chip id 降级 / 板级 &gpu compatible / &gpu_zap_shader firmware-name 等「上游形状变更跟随」）；T130 走 Rust binder（7.4 已删 C binder）；S2 上机终读数 = reports/s2-74-device-20261211.md；a830 可删面 ≈330 行 = reports/a830-upstream-diff-20261129.md。",
+  "已知（别重推）：在役内核串现查 = 7.4.0-rc6-debug-vk189-suspend-rustbinder-g06781135f（scripts/device-ctl who）；永久本地件真源 = versions/kernel-local-ledger.tsv（§1b = a830 chip id 降级 / 板级 &gpu compatible / &gpu_zap_shader firmware-name 等「上游形状变更跟随」）；T130 走 Rust binder（7.4 已删 C binder）；S2 上机终读数 = reports/s2-74-device-20261211.md；a830 可删面 ≈330 行 = archive/20261219-reports-old/a830-upstream-diff-20261129.md。",
   "产出：reports/kernel-delta-r96-<date>.md（差量表：文件 / 上游 commit / 本地 commit / 判「等·删·换」）与 reports/kernel-local-cleanup-r96-<date>.md（清件表必须带「替代」列：上游 commit 或永久本地理由，**不许无替代删**）。",
   "门禁：`dtbs_check` 该板 0 新 WARN（先取基线再比）、`git apply --check` rc=0、`arm64 defconfig`（或本仓在役 config fragment）编译 rc=0，外加一枚**阴性对照**（故意漏改一处应红）。构建走 kbuild，别裸 make。",
   "禁区：不上机/不刷机/不 kexec；不动 TASKS/README.md §0 数字；不改 versions/kernel-src-archive.tsv 归档行。",

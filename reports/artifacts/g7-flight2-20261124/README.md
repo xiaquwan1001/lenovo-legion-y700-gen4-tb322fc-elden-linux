@@ -7,7 +7,7 @@
 - `g7a2-dmesg.txt`：候选核完整 dmesg（42 条内核 WARN 的原文）
 - `boot-cmd.txt`：fastboot 输出
 
-⚠ 判读口径以 `reports/g7-routeA-dtfix-20261123.md` §7 为准（含 2026-11-24 的两次更正：
+⚠ 判读口径以 `archive/20261219-reports-old/g7-routeA-dtfix-20261123.md` §7 为准（含 2026-11-24 的两次更正：
 判据 1「=0」不可达 ⇒ 改「不高于基线」；42 条 WARN 归因于 DSI PLL 未锁）。
 
 ## 追加：2026-11-24 第二次上机（只为找判据 3 的观测面，零写盘）

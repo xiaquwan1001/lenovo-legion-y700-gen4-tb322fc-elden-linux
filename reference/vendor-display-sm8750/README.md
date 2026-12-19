@@ -32,4 +32,4 @@
 
 ## 对照结论
 
-见 `reports/q28-dispcc-static-20261012.md`（命令路径逐项对照、复位终态差异、PHY reset clamp 候选、下一步实验）。
+见 `archive/20261219-reports-old/q28-dispcc-static-20261012.md`（命令路径逐项对照、复位终态差异、PHY reset clamp 候选、下一步实验）。

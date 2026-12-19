@@ -1,7 +1,7 @@
 # 上游化补丁提交前门（checklist）
 
-> 入口纪律 = `.pi/AGENT-OPS.md` §3「上游化三问门」；规则展开 = `reports/upstream-policy-20261013.md`；
-> 分片与验收口径 = `reports/m3-series-plan-20261013.md` §0。本文件只放**每次发补丁前必跑的机械门**。
+> 入口纪律 = `.pi/AGENT-OPS.md` §3「上游化三问门」；规则展开 = `archive/20261219-reports-old/upstream-policy-20261013.md`；
+> 分片与验收口径 = `archive/20261219-reports-old/m3-series-plan-20261013.md` §0。本文件只放**每次发补丁前必跑的机械门**。
 > 每个系列目录（`m2-*/`、`m3-*/` …）另带自己的 `README.md` 记录该系列的设计取舍与验收证据。
 
 ## 0. 三问（写任何一行代码前，人工判定）
@@ -51,7 +51,7 @@ bash scripts/send-gate.sh send --series $SER --dry-run
 
 ## 2. Q3 违例扫描（发送前 grep，命中即拦）
 
-见 `reports/upstream-policy-20261013.md` §9：`module_param`/调试插桩 → `of_device_is_compatible("qcom,...")` 散落判定 → 跨模块全局变量（`apm_src_port`）。当前违例清单：panel `force_hz`（已剥）、DSI `dev_info` 插桩、`btqca` IBS 全局禁用、`ath12k` MHI_TIMEOUT、aw86927 魔数、Q28 `dsi_cmd_delay_us` cmdline、vendor-only DT 属性。
+见 `archive/20261219-reports-old/upstream-policy-20261013.md` §9：`module_param`/调试插桩 → `of_device_is_compatible("qcom,...")` 散落判定 → 跨模块全局变量（`apm_src_port`）。当前违例清单：panel `force_hz`（已剥）、DSI `dev_info` 插桩、`btqca` IBS 全局禁用、`ath12k` MHI_TIMEOUT、aw86927 魔数、Q28 `dsi_cmd_delay_us` cmdline、vendor-only DT 属性。
 
 ## 3. 发送与归档纪律
 
@@ -86,4 +86,4 @@ bash scripts/send-gate.sh send --series $SER --dry-run
 | M2 首发小系列 | `m2-2026-10-13/` | A2 battmgr 在评审；A1 已撤稿；P3 gamma LUT OOB 已发 |
 | M3-1 USB 双连接器 | `m3-2026-10-13/` | ✅ **已发送并归档**（cover+3 枚，`20261013102927.1141696-1..4`；linux-usb + linux-devicetree 各 4/4） |
 | M3-3 音频（aw88461） | `m3-3-2026-10-13/` | 🔒 **备料封存**：2 枚（Q2 裁定「并入 aw88395 家族」） |
-| M3-4 显示（panel） | `m3-4-2026-10-13/` | 🔒 **备料封存**：4 枚（H1 `to_primary_dsi` 阻断，见 `reports/m3-4-display-slice-20261013.md` §5） |
+| M3-4 显示（panel） | `m3-4-2026-10-13/` | 🔒 **备料封存**：4 枚（H1 `to_primary_dsi` 阻断，见 `archive/20261219-reports-old/m3-4-display-slice-20261013.md` §5） |

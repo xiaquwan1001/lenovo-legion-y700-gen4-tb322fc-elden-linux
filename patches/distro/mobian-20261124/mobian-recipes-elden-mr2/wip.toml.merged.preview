@@ -47,7 +47,7 @@ model = ""
 # —— Lenovo Legion Y700 Gen4 (TB322FC / elden / SM8750)
 #
 # ★ 本 MR 不含：这是**将来同批件**（MR-2）的草稿，不随第一件 droid-juicer config MR 提交。
-#   依据 = reports/mobian-mr-plan-20261122.md §3.3：wip 条目单独提交是死条目
+#   依据 = archive/20261219-reports-old/mobian-mr-plan-20261122.md §3.3：wip 条目单独提交是死条目
 #   （qcom-wip 不带内核包，没有 linux-image-*-sm8750 .deb 建不出可启镜像，
 #   且改 devices/qcom/* 会触发 CI qcom job，提交即红）。
 #   MR-2 的同批件 = 本片段 + devices/qcom/droid-juicer/lenovo,elden.toml 副本

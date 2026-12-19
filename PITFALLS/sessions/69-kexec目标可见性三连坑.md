@@ -1,6 +1,6 @@
 # kexec 目标可见性三连坑：白名单吞 token、继承 dwc3 断网、pstore 字节序≠时间序
 
-> 日期：2026-10-24 · 会话：kexec/冷暖复盘（`reports/kexec-target-boots-20261024.md`）
+> 日期：2026-10-24 · 会话：kexec/冷暖复盘（`archive/20261219-reports-old/kexec-target-boots-20261024.md`）
 > 适用：任何「hash 跳到新内核后，怎么知道它跑到哪」的场合（kexec、远程刷写、自复位 experiment）。
 
 ## #378 「目标内核可见性」的三个静默陷阱（本轮各踩一次，共三次上机）

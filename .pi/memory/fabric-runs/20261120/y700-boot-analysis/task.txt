@@ -12,7 +12,7 @@
 - `factory-mode:1`。
 
 ## 要求（证据驱动，不猜）
-1. 读证据源：`PITFALLS/README.md` #695 及其引用、`DEVICE/README.md`、`RESOURCES/README.md` §1.3、`reports/android-v3-bringup-packet-20261120.md` §10、`runs/laneDeviceV3/{getvar-before.txt,getvar-after.txt,steps.log,settings.log}`，以及仓内关于 ABL/BCB/GPT attr/factory-mode 的既有结论（用 grep 找，别通读全仓）。
+1. 读证据源：`PITFALLS/README.md` #695 及其引用、`DEVICE/README.md`、`RESOURCES/README.md` §1.3、`archive/20261219-reports-old/android-v3-bringup-packet-20261120.md` §10、`runs/laneDeviceV3/{getvar-before.txt,getvar-after.txt,steps.log,settings.log}`，以及仓内关于 ABL/BCB/GPT attr/factory-mode 的既有结论（用 grep 找，别通读全仓）。
 2. 需要补充的**只读**取证可以做（走 EDL 读分区、`fastboot getvar`、读 pstore/misc/GPT 副本），**不得写任何分区、不得改 slot、不得 reboot 到写操作**；每条都要落日志。
 3. 形成**假设列表**，每条给：假设 → 支持证据（file:line 或命令输出）→ 判别实验（只读即可做的优先）→ 若为真的修复动作 → 风险/回退。至少覆盖：
    - `boot_a` GPT attr 0x87 是否让 ABL 判 a 槽不可引导并锁住重试（PITFALLS #695 的完整机理是什么）

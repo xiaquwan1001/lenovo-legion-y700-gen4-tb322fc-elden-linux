@@ -102,7 +102,7 @@ done
 | `n_port1` | 10 | `ports: 'port@2' is a required property` | **REJECT**（第二口占 port@1） |
 | `nomuxprop` | 9 | `'usb-role-switch' is a required property` | **REJECT**（缺控制器级 `usb-role-switch`） |
 
-含义：折叠后的 binding 与 10-30 改定的形状（`reports/m3v5-binding-reshape-20261030.md` §2）**结论完全一致**，
+含义：折叠后的 binding 与 10-30 改定的形状（`archive/20261219-reports-old/m3v5-binding-reshape-20261030.md` §2）**结论完全一致**，
 即本轮唯一的内容订正是 description 文本，schema 行为未变。
 
 ## 6. G6 pristine `git am` 逐枚

@@ -62,7 +62,7 @@
 
 > 触发：上一轮用 `slot-attr.py --allow-wrong-lun set a --active --retry 7` 单改 ACTIVE 位（= §3① 明确禁止的半完成态），
 > 本轮又连调两次 `fastboot --set-active=b`，设备落到 `ValidateSlotGuids: BootableSlot _b does not have valid guids`。
-> 全账 = `reports/bootloader-slotguid-brick-20261121.md`。
+> 全账 = `archive/20261219-reports-old/bootloader-slotguid-brick-20261121.md`。
 
 - **1) 判据原文（源码级）**：`Platforms/QcomModulePkg/Library/BootLib/PartitionTableUpdate.c:1542-1602`
    `ValidateSlotGuids()` 取 `boot_<slot>` 与 `abl_<slot>` 的 `PartitionTypeGUID`，**相同即 `EFI_DEVICE_ERROR`**；

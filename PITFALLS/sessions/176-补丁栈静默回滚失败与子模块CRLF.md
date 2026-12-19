@@ -6,7 +6,7 @@
 - 结论：① `revert_patch()` 用 `git apply -R … || true` **吞掉回滚失败** ⇒ 残留改动只看主仓 `git status` 查不到
   （在 `MU_BASECORE` / `Common/MU_TIANO` / `Silicon/Arm/MU_TIANO` 里）；② 子模块补丁若被 `git diff` 归一化掉 CRLF，
   裸 `git apply` 会静默对不上 ⇒ 补丁未进配方而构建「成功」。
-- 证据指针：`reports/uefi-p45-ebscreen-prebuilt-20261107.md` §6、
+- 证据指针：`archive/20261219-reports-old/uefi-p45-ebscreen-prebuilt-20261107.md` §6、
   `scripts/uefi-build-variant.sh`（`apply_patch`/`revert_patch`/`reset_tree`）、
   补丁 `patches/uefi/20261107R39-ebscreen/`、`patches/uefi/20261107R40-noclear/`
 - ★SSOT 待并入：`PITFALLS/README.md` #545（已并入）
@@ -34,4 +34,4 @@
 
 ## 索引回填（编号 246）：592 给 LF 文件生成补丁别转 CRLF
 
-**#246** 本仓惯例（`BdsEntry.c` 是 CRLF）会让 diff 上下文行带 `\r`，套到 LF 文件（如 `PrePi.c`）上严格 apply 失败（`git apply --check` 行号对不上，`--ignore-whitespace` 才过）。生成前 `grep -c $'\r'` 看目标行尾并跟随；`--ignore-whitespace` 兜底会把「补丁没进配方」和「宽松匹配」混在一起（#520 同族）。原文：reports/uefi-p67-flash-trial-20261110.md
+**#246** 本仓惯例（`BdsEntry.c` 是 CRLF）会让 diff 上下文行带 `\r`，套到 LF 文件（如 `PrePi.c`）上严格 apply 失败（`git apply --check` 行号对不上，`--ignore-whitespace` 才过）。生成前 `grep -c $'\r'` 看目标行尾并跟随；`--ignore-whitespace` 兜底会把「补丁没进配方」和「宽松匹配」混在一起（#520 同族）。原文：archive/20261219-reports-old/uefi-p67-flash-trial-20261110.md

@@ -2,7 +2,7 @@
 
 > **⛔ 状态：已被 v6 路线取代（2026-11-13）** —— 上游正统是 Qualcomm v6（`../qcom-camss-sm8750-v6-20260721/`）。
 > 本系列不再出后续版本：0001/0004/0008 被 v6 覆盖、0005（SOF）/0006（物理连续）被 reviewer 否、
-> 0003 已作独立通用修复投递、0009 等 v6 合入后 rebase。对账与逐项处置 = `reports/camss-v6-rebase-plan-20261113.md`。
+> 0003 已作独立通用修复投递、0009 等 v6 合入后 rebase。对账与逐项处置 = `archive/20261219-reports-old/camss-v6-rebase-plan-20261113.md`。
 > 以下正文保留为历史备料。
 
 面向上游 `linux-media` 的 **camss SM8750 驱动主体**，9 提交。**v1 已投**（2026-10-28，
@@ -12,7 +12,7 @@
 
 - 源分支：`build/m4-base` @ **`m4/v2-20261028`**（tip `ca3d71e71`，9 提交 / 14 文件 / **+1938 −61**）
 - 基线：pristine `24a19b953`（Linux 7.3-rc7）
-- 评审原件：见 `reports/m4-sashiko-triage-20261028.md`
+- 评审原件：见 `archive/20261219-reports-old/m4-sashiko-triage-20261028.md`
 
 ## v2 相对 v1 的改动（逐条对应 Sashiko finding）
 
@@ -37,7 +37,7 @@
 | `checkpatch.pl --strict` ×9 | **0 errors / 0 checks**；3 条 WARNING 全为同一假阳性（`added file(s), does MAINTAINERS need updating?`，patch 1/4/8） |
 | pristine `git am` 9 枚 | **9/9 干净**（`/tmp/v2p`） |
 | `dtbs_check` | 未重跑（schema/DTS 未改，沿用 v1 的 0 warning 结果） |
-| **上机复验** | ✅ **2026-10-28 已做**：零写盘热换该 4 处修复的模块，front/rear 各 **90/90 帧、30.0–30.26 fps、错误计数 0→0**、像素正常（NONZERO 99.67%）⇒ 不回归。详见 `reports/m4-sashiko-triage-20261028.md` §5 |
+| **上机复验** | ✅ **2026-10-28 已做**：零写盘热换该 4 处修复的模块，front/rear 各 **90/90 帧、30.0–30.26 fps、错误计数 0→0**、像素正常（NONZERO 99.67%）⇒ 不回归。详见 `archive/20261219-reports-old/m4-sashiko-triage-20261028.md` §5 |
 
 ## 发送
 

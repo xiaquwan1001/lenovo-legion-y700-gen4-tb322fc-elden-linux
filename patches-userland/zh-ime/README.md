@@ -2,7 +2,7 @@
 
 > 状态：**已上机验收（2026-10-20，TB322FC / vk127 / Alpine 3.24 / Phosh 0.55.0 / phoc 0.55.1）**
 > 部署：`bash scripts/deploy-zh-ime.sh`（幂等，自带 7 项自检）
-> 报告：`reports/zh-ime-touch-chinese-20261020.md`
+> 报告：`archive/20261219-reports-old/zh-ime-touch-chinese-20261020.md`
 
 ## 1. 最终栈（三个组件，各司其职）
 

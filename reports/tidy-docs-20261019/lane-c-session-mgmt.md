@@ -12,7 +12,7 @@
 3. **`sess` 还会串味**：同一关键词 `vk127` 在 `~/.pi/agent/sessions/--home-xuqianhui--/2026-10-19T03-44-17-188Z_*.jsonl` 命中（别的项目的会话里提到 elden）⇒ 不加 `PI_SESSION_DIR` 时是「漏 95% + 混入他人」。
 4. **`rg .pi/sessions`（`INDEX.md:91` 写的那条命令）大概率空转**：`/.pi/sessions/` 在 `.gitignore:78` 被整目录忽略，ripgrep 对显式目录入参仍应用 ignore 规则 ⇒ 需 `rg -uuu`。**待实测**（命令见 §3.4）。
 5. **`SESSIONS/` 冻结目录建议 KEEP**（零改动、零风险），只改三处措辞把「唯一权威/零风险」这类会误导的断言降级为「档案 + 校验基准」。理由见 §5。
-6. 附带发现两处**数字互相矛盾**且都会误导 agent：`RESOURCES/README.md:257` 写 `.pi/sessions` = **108 M**，同文件 `:237`/`:349` 与 `reports/cloud-backup-manifest-20261016.md:67` 写 **390/391 M**；`SESSIONS/README.md:52` 写「主会话 jsonl **162**」、`:38` 写「顶层现 **168**」、磁盘实测 **198**。
+6. 附带发现两处**数字互相矛盾**且都会误导 agent：`RESOURCES/README.md:257` 写 `.pi/sessions` = **108 M**，同文件 `:237`/`:349` 与 `archive/20261219-reports-old/cloud-backup-manifest-20261016.md:67` 写 **390/391 M**；`SESSIONS/README.md:52` 写「主会话 jsonl **162**」、`:38` 写「顶层现 **168**」、磁盘实测 **198**。
 
 ---
 
@@ -69,7 +69,7 @@
 
 | 位置 | 原文 | 实测/冲突源 | 改为 |
 |---|---|---|---|
-| `RESOURCES/README.md:257` | `` `.pi/sessions/`（jsonl 会话轨迹，含会话子目录副本） | ~108 M `` | 同文件 `:237` 写 `390 M`、`:349` 写 `311 文件 / 391 M`；`reports/cloud-backup-manifest-20261016.md:67` 写 `390 M / 595 文件` | 删体积数字，只留 `体积/文件数见 §3.3 云备份台账` |
+| `RESOURCES/README.md:257` | `` `.pi/sessions/`（jsonl 会话轨迹，含会话子目录副本） | ~108 M `` | 同文件 `:237` 写 `390 M`、`:349` 写 `311 文件 / 391 M`；`archive/20261219-reports-old/cloud-backup-manifest-20261016.md:67` 写 `390 M / 595 文件` | 删体积数字，只留 `体积/文件数见 §3.3 云备份台账` |
 | `SESSIONS/README.md:52` | `磁盘**主会话** jsonl **162**` / `:38` `磁盘顶层现 **168** 个 jsonl` | 本次 `ls .pi/sessions` 顶层 = **198** 个 jsonl（末个 `2026-10-19T07-59-47`） | 两处都改成 `磁盘 jsonl 数**不写死**（`ls .pi/sessions/*.jsonl | wc -l` 为准）` |
 | `RESOURCES/README.md:311`（H1 行） | `归档非活跃会话（保留最近若干）` / `删除待任务 #2 完成 + 用户确认` | 与 `INDEX.md:13`「不可再生/代价高」、`cloud-backup:67`「丢了没有第二份」互斥 | 改 `**唯一全文记录，不得删除**；只允许整包云备份（见 §3.3 T3-sessions）` |
 

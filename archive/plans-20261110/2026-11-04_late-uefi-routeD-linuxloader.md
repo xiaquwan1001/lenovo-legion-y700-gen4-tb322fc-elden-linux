@@ -48,7 +48,7 @@
 | A（退路，交接文档首选） | GRUB standalone arm64 塞进 FV，GRUB 用 `ext2` 读 `linux17` 的 `/boot` | ~1.2 MB（F1 余量够，F2 已实测尺寸） | 0 | 多一层 GRUB + 要新写 grub.cfg + 内核参数手抄 |
 | B（最后） | GPT 手术建 ESP | — | **有** | 需要备份/回退，`linux17` 有数据 |
 
-**为什么 D 优先**：D 不引入任何新二进制、不动 FD 尺寸、不碰盘，而且**复用的就是当前每次启动都在跑的 ABL 同源代码路径**（ABL 本体 = `LinuxLoader`，见 `reports/uefi-migration-interface-20261026.md` §1.1）。A 的每一条优势 D 都有，D 还少一层。
+**为什么 D 优先**：D 不引入任何新二进制、不动 FD 尺寸、不碰盘，而且**复用的就是当前每次启动都在跑的 ABL 同源代码路径**（ABL 本体 = `LinuxLoader`，见 `archive/20261219-reports-old/uefi-migration-interface-20261026.md` §1.1）。A 的每一条优势 D 都有，D 还少一层。
 
 ---
 

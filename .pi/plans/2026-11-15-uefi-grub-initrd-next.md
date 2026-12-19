@@ -138,7 +138,7 @@ ssh elden-root 'sha256sum /efi/EFI/BOOT/BOOTAA64.EFI'   # 期望 6e51fc60…（L
 
 ---
 
-## ★2026-11-15 勘误与增量（主机侧 lane 收口，权威 = `reports/uefi-grub-initrd-memmap-20261115.md`）
+## ★2026-11-15 勘误与增量（主机侧 lane 收口，权威 = `archive/20261219-reports-old/uefi-grub-initrd-memmap-20261115.md`）
 
 > 本节覆盖上文 §0/§1 里**已作废**的两条假设，其余保留。
 

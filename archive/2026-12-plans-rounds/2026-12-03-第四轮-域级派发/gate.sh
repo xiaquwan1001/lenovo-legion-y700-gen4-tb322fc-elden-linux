@@ -22,16 +22,16 @@ rc=0
 run_lane() {
   local id="$1" r=0
   case "$id" in
-    a) chk_file reports/upstream-ready-check-20261203.md 3000 || r=1
-       chk_grep reports/upstream-ready-check-20261203.md '7\.4-rc[0-9]|mainline|基线' '基线现查' || r=1 ;;
+    a) chk_file archive/20261219-reports-old/upstream-ready-check-20261203.md 3000 || r=1
+       chk_grep archive/20261219-reports-old/upstream-ready-check-20261203.md '7\.4-rc[0-9]|mainline|基线' '基线现查' || r=1 ;;
     b) chk_file reports/d10-monitor-20261203-f.md 1500 || r=1
        chk_grep reports/d10-monitor-20261203-f.md '零外发|未外发' '零外发声明' || r=1
        chk_file TASKS/dim/D10.md 1000 || r=1 ;;
     c) chk_file reports/bot-review-sweep-20261203-d.md 1500 || r=1
        chk_grep reports/bot-review-sweep-20261203-d.md 'self-test|self_test|selftest' 'self-test 读数' || r=1 ;;
-    d) chk_file reports/droidloom-issue48-20261203.md 2000 || r=1
-       chk_grep reports/droidloom-issue48-20261203.md 'fork' 'forks 现查' || r=1 ;;
-    e) chk_file reports/cell-net-deploy-gate-20261203.md 1000 || r=1
+    d) chk_file archive/20261219-reports-old/droidloom-issue48-20261203.md 2000 || r=1
+       chk_grep archive/20261219-reports-old/droidloom-issue48-20261203.md 'fork' 'forks 现查' || r=1 ;;
+    e) chk_file archive/20261219-reports-old/cell-net-deploy-gate-20261203.md 1000 || r=1
        chk_grep scripts/deploy-desktop-shell.sh 'droidloom-cell-net' '部署门接线' || r=1 ;;
     *) echo "FAIL: 未知 lane '$id'"; r=2 ;;
   esac

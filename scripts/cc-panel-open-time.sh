@@ -1,7 +1,7 @@
 #!/bin/bash
 # cc-panel-open-time.sh — 机器判据：gnome-control-center 每次切面板的**重建耗时**（T76②）
 #
-# 背景（T76，`reports/cc-interaction-deep-20261130.md`）：用户报「点条目切页有明显延迟」。
+# 背景（T76，`archive/20261219-reports-old/cc-interaction-deep-20261130.md`）：用户报「点条目切页有明显延迟」。
 # 源码直证 = cc 每次激活面板都 `g_type_ensure` + `g_object_new`（`shell/cc-panel-loader.c:213→225`，
 # **零实例缓存**），代价每次付一遍；cc 自己在 `shell/cc-window.c:153` 留了 profile 点：
 #   g_debug ("Time to open panel '%s': %lfs", name, elapsed_time);

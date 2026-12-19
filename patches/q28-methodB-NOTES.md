@@ -7,7 +7,7 @@ edition that rounded *before* reparent (inside the SM8750 branch of
 has been recalibrated to the upstream semantics (round in
 `dsi_link_clk_set_rate_6g()` *after* reparent; authorititative bool
 `byte_intf_clk_div_2`). See
-`reports/q28-upstream-static-20261012.md` for the authoritative analysis.
+`archive/20261219-reports-old/q28-upstream-static-20261012.md` for the authoritative analysis.
 The rest of this file is kept as history.
 
 Original status (superseded): **draft only**. Not compiled, not applied to the
@@ -167,4 +167,4 @@ SM8750 → `dsi_phy_3nm_8750_cfgs` → `msm_dsi_dphy_timing_calc_v4`（`dsi_phy_
 
 ⇒ 实际落地补丁 `q28-round-vk86.patch` 的 `intf != byte → /2` 在 SM8750 上**产出正确的
 `byte_intf = rounded/2`**。（该写法对“no-div2 + 取整改速率”的板仍会错误减半，属通用脆弱。）
-本文件其余内容为历史草稿；当前口径以 `reports/q28-DOSSIER.md` §j / §j-附 为准。
+本文件其余内容为历史草稿；当前口径以 `archive/20261219-reports-old/q28-DOSSIER.md` §j / §j-附 为准。

@@ -161,8 +161,8 @@ python3 scripts/bot-review-check.py \
 |---|---:|---:|---|---|
 | `nt36536-ts-20261201` | 12 | 0 | 已处理（10 条 key 迁移 + 2 条重复上报，旧行有实修依据） | 新行只写 `supersedes`，实修依据在旧 key 行（`v2 0002` / `v3 0005` / `v3 0007`），链已核通 |
 | `aw88461-followup-20261210` | 7 | 0 | 已处理（代码已修，有指针） | 台账 7 条同因（缺 `dvdd-supply` ⇒ `-ENODEV`），处置写「`0005:39 devm_regulator_get_enable(dvdd)`」，`2026-12-12` |
-| `m3-dwc3-v7-20261106` | 6 | 0 | 已处理（key 迁移） | 旧 key 行处置 =「历史清账：判定=已修（`reports/bot-review-backlog-triage-20261202.md`）」 |
-| `m4-camss-series-20261029-v3` | 4 | 0 | 已处理（3 条 true-fixed + 1 条 false-positive） | false-positive 有停流兜底判据（`reports/m4-sashiko-triage-20261028.md` F7） |
+| `m3-dwc3-v7-20261106` | 6 | 0 | 已处理（key 迁移） | 旧 key 行处置 =「历史清账：判定=已修（`archive/20261219-reports-old/bot-review-backlog-triage-20261202.md`）」 |
+| `m4-camss-series-20261029-v3` | 4 | 0 | 已处理（3 条 true-fixed + 1 条 false-positive） | false-positive 有停流兜底判据（`archive/20261219-reports-old/m4-sashiko-triage-20261028.md` F7） |
 | `board-dts-conformance-20261201` | 3 | 0 | 已处理（true-fixed，有行号指针） | 处置写「v17 0003 已废 GPIO 路径 / `grep flush_work`=0 命中」等 |
 | `m2-2026-10-13` | 2 | **2** | **标红**：台账自述 `true-open`（真 bug、上游未修） | 处置 = 「归 M2/P3，等 review，不另做」；`dpu_crtc.c:831/886/931` 未修 |
 | `wl2868c-v12-20261117` | 2 | 0 | 已处理（true-fixed） | 处置含修法指针 |

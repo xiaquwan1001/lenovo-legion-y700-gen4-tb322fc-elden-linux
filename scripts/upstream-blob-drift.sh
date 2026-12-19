@@ -2,7 +2,7 @@
 # upstream-blob-drift.sh — 「上游件基线漂移 ⇒ 强制 rebase」机械门（缺口 = 12-03 报告 §3 #10 / §5）
 #
 # 为什么存在：
-#   12-03 报告（reports/upstream-ready-check-20261203.md §R0/§R1/§R15）的 blob 比对是
+#   12-03 报告（archive/20261219-reports-old/upstream-ready-check-20261203.md §R0/§R1/§R15）的 blob 比对是
 #   人肉跑的：逐枚 `sed -n 's/^index \([0-9a-f]*\)\.\..*/\1/p'` 取记录值，再逐个
 #   `curl cgit plain/<path>` + `git hash-object` 取现值，肉眼对 sha。每次投递前重跑一遍
 #   （12-08/12-09 定稿前必须再跑），漏一枚就可能在漂掉的基线上原样重投。

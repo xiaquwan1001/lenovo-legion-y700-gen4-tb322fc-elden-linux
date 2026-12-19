@@ -30,6 +30,6 @@ curl -sL 'https://patchwork.kernel.org/project/linux-media/patch/<msgid>/mbox/' 
 
 ## 与本仓的关系
 
-- 对账与处置：`reports/camss-v6-rebase-plan-20261113.md`
+- 对账与处置：`archive/20261219-reports-old/camss-v6-rebase-plan-20261113.md`
 - 我们的自建系列（已标 superseded）：`../m4-camss-series-20261028-v2/`
 - 唯一硬分歧 = CSIPHY 2.3.0（v6 复用 kaanapali）vs 2.4.0（本机 vendor 表证据）；见对账报告 §2。

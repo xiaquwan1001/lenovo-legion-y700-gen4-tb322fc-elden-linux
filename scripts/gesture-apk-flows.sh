@@ -11,8 +11,8 @@
 # T36c 的定位（别搞混）：它证的是**配置层**（scripts 与 lisgd-edge-swipe 的手势表/方向映射/回调），
 # 不证「phoc 把触摸投给谁、窗口真的关不关」——后两者在**部署实例**层不可注入验证
 # （deployed lisgd 按名字绑物理触摸屏）⇒ 仍归人工。口径出处
-# reports/t36-lisgd-automation-eval-20261201.md §2 路线 B。
-# 详表 / 判别力 / 假绿风险 = reports/gesture-apk-flows-20261201.md
+# archive/20261219-reports-old/t36-lisgd-automation-eval-20261201.md §2 路线 B。
+# 详表 / 判别力 / 假绿风险 = archive/20261219-reports-old/gesture-apk-flows-20261201.md
 #
 # 用法（宿主侧运行）：
 #   scripts/gesture-apk-flows.sh --help
@@ -371,7 +371,7 @@ windows_has() {
 #        {"data":false,"error":"success"} ⇒ no
 #      error≠success / data 非布尔 / 没 data / 不是 JSON ⇒ absent（判据失效，绝不猜）。
 #   ① `(states…)` 行 = `wlrctl toplevel list` 的 `app_id: 标题 (states…)`（本机 wlrctl v0.2.2
-#      **唯一可用**的全屏面，见 reports/gesture-apk-flows-wlrctl-probe-20261201.md §2）：
+#      **唯一可用**的全屏面，见 archive/20261219-reports-old/gesture-apk-flows-wlrctl-probe-20261201.md §2）：
 #      只认**自己 id 那一行**的最后一对括号 ⇒ 别的窗口的 `(fullscreen)`、
 #      标题/文件名里的 `fullscreen`（`mpv: fullscreen-test.mp4 (activated)`）都不算。
 #   ② 裸状态行 = `wlrctl toplevel app_id <id> fullscreen` 的答案（上游 v0.3 才有该选择器；
@@ -555,7 +555,7 @@ residue_ok() {
 
 # --------------------------------------------------------------------------- 手势几何（离线可判）
 # uinput-touch 的坐标 = **面板 native**（1904x3040，恒竖）：它把 0..65535 线性映射到 VS_W×VS_H，
-# 而 lisgd 读 evdev 原始值用的也是面板 native（reports/edge-swipe-orientation-20261130.md §2）
+# 而 lisgd 读 evdev 原始值用的也是面板 native（archive/20261219-reports-old/edge-swipe-orientation-20261130.md §2）
 # ⇒ 物理左缘恒为 x≈0，与 phoc 的 transform 无关；「视觉左缘」在哪由 transform 决定（下表）。
 # edge_geom <transform 0|90|180|270> → "x1 y1 x2 y2"（物理左缘向内滑 = x 增大方向）
 # 2026-12-01 修正：旧版恒发「物理左缘」的滑动手势，与本机 transform=90 不匹配（实测靶子窗口不关）。
@@ -667,7 +667,7 @@ test_lisgd_verdict() {
 #   ② 阴性对照（仅当 test≠device 时的**同一条物理边**）：设备真机上那条边在这个 transform 下
 #      必须不再触发 L。它是右缘时（270）反向回调必须触发 ⇒ wantR=1，判别力更强。
 # 注：wantR=1 只由「边表」推出方向也一致，步长为「沿该边的向内法向」（edge_geom 就是这条）；
-#     2026-12-01 上机实测 tr=270 正是 L=0/R=1（见 reports/gesture-apk-flows-20261201.md §12）。
+#     2026-12-01 上机实测 tr=270 正是 L=0/R=1（见 archive/20261219-reports-old/gesture-apk-flows-20261201.md §12）。
 swipe_config_plan() {
 	local dev_tr=$1 tst_tr=$2 base_edge tst_edge g wl wr
 	base_edge=$(visual_left_edge "$dev_tr") || return 1
@@ -1026,7 +1026,7 @@ cmd_back_swipe_fullscreen() {
 }
 
 # --------------------------------------------------------------------------- 流程：T36c back-swipe-config
-# 配置/映射层（reports/t36-lisgd-automation-eval-20261201.md §2 路线 B）。
+# 配置/映射层（archive/20261219-reports-old/t36-lisgd-automation-eval-20261201.md §2 路线 B）。
 #
 # 为什么只能这样测：部署中的 lisgd-edge-swipe 按**名字**绑物理触摸屏节点（启动时解析一次），
 # 而 uinput-touch 每次都新建一个 evdev 节点 ⇒ 注入到不了它（2026-12-01 上机实测）。

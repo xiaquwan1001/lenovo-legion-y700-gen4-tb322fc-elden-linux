@@ -38,7 +38,7 @@ Q24（熄屏 × 相机 → 硬复位）在 vk64（7.2 血统）上 n=8 死 6，�
 
 ## 本项目实例
 
-- 报告：`reports/q24-retention-rootcause-20261023.md`
+- 报告：`archive/20261219-reports-old/q24-retention-rootcause-20261023.md`
 - 上游对应修复：`pmdomain: qcom: rpmhpd: Skip retention by default`（Mike Tipton, 2026-06-29，`Reviewed-by: Konrad Dybcio`），**7.3 已含**
 - 臂：`patches/candidate-q24-retention/0001-*.patch`（+9/−5，与上游同形）
 

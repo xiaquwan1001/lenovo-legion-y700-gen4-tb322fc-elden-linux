@@ -23,28 +23,28 @@
 
 | 源 | 现状一句话 | 判类 | 迁移目标 | 依据/指针 |
 |---|---|---|---|---|
-| `TASKS/dim/D1.md` | ✅ 已日用（vk189 在机、桌面/音频/触觉全 ok）；开放项 5 条全为设备日常边角 | **B** | `.pi/plans/lane-device-daily/PLAN.md`；＋C 片（plymouth mask「未实施、需你拍板」）→ HUMAN 新建行 | D1.md L7 开放项①②④⑤；追加指针节 `reports/apt-upgrade-feasibility-20261129.md` |
+| `TASKS/dim/D1.md` | ✅ 已日用（vk189 在机、桌面/音频/触觉全 ok）；开放项 5 条全为设备日常边角 | **B** | `.pi/plans/lane-device-daily/PLAN.md`；＋C 片（plymouth mask「未实施、需你拍板」）→ HUMAN 新建行 | D1.md L7 开放项①②④⑤；追加指针节 `archive/20261219-reports-old/apt-upgrade-feasibility-20261129.md` |
 | `TASKS/dim/D2.md` | 「已进树 1 系列；SENT 8 系列；可投 4 件」；dwc3 v17 / elden DTS delta / awqz 类在飞 | **A** | `UPSTREAM.md` §7 现有行 **M2 / M3 / M3-DTS / M6 / M8**（不新建） | D2.md L7 全文；§7「2026-11-26 投递」表；`reports/upstream-status-20261205.md` |
-| `TASKS/dim/D3.md` | ✅ 拼音/单栈可用；余 ①a 源码正解需重编 osk-stub、①b「屏上长句连续选词 = 需真人判读」、③④ | **B** | `.pi/plans/lane-ime-desktop/PLAN.md`；＋C 片（①b 真人）→ HUMAN 新建行 | D3.md L7 开放项①a/①b/③；`reports/d3-rime-ondevice-20261124.md` |
+| `TASKS/dim/D3.md` | ✅ 拼音/单栈可用；余 ①a 源码正解需重编 osk-stub、①b「屏上长句连续选词 = 需真人判读」、③④ | **B** | `.pi/plans/lane-ime-desktop/PLAN.md`；＋C 片（①b 真人）→ HUMAN 新建行 | D3.md L7 开放项①a/①b/③；`archive/20261219-reports-old/d3-rime-ondevice-20261124.md` |
 | `TASKS/dim/D4.md` | 共存契约冻结；开放项 = 三个最小单变量实验 / KSU 件未上机 / slim v3 / Waydroid C5+C8+C9 | **B** | `.pi/plans/lane-android-coexist/PLAN.md`（与 G2 C5/C9 合并，见 §3） | D4.md L7 开放项①②③④ |
 | `TASKS/dim/D5.md` | ✅「**本维度已收口（2026-11-24 对账）**…现无开放项」 | **D** | 归档（不迁） | D5.md L7 首句 + 开放项全部删除线 |
 | `TASKS/dim/D6.md` | PITFALLS 降噪一轮完成；唯一剩余 = ③ §5 Q 表与 §7 增量块继续下沉 | **B** | `.pi/plans/lane-doc-condense/PLAN.md` | D6.md L7 开放项③；2026-11-27 增量节（D6③ 零欠账判据） |
 | `TASKS/dim/D7.md` | UEFI Mu esp-first 84/0；三项待定（RAM vs flashed 形态、BDS 屏上取证、`boot_a` 冷起回归） | **B** | `.pi/plans/lane-uefi-boot/PLAN.md` | D7.md L7 开放项①②③ |
-| `TASKS/dim/D8.md` | Steam 仅到过登录界面（日志级）；Box64+Wine PoC 环境已不存在；先做 D8-0 环境重建 | **B** | `.pi/plans/lane-g3-x86/PLAN.md` | D8.md L7；`reports/g3-claim-audit-20261129.md` |
+| `TASKS/dim/D8.md` | Steam 仅到过登录界面（日志级）；Box64+Wine PoC 环境已不存在；先做 D8-0 环境重建 | **B** | `.pi/plans/lane-g3-x86/PLAN.md` | D8.md L7；`archive/20261219-reports-old/g3-claim-audit-20261129.md` |
 | `TASKS/dim/D9.md` | 主机稳定性/取证：13 脚本 O_DIRECT、Q28 根因「结项=运营判断」、新证据只记账 | **B** | `.pi/plans/lane-host-stability/PLAN.md` | D9.md L7 开放项①②③；HUMAN H2（arm-smmu 已判 HOLD） |
 | `TASKS/dim/D10.md` | 常设通信巡检（邮件/lore/patchwork + Mobian/phosh GitLab），口径「只读：不回复、不外发、不推 MR」 | **B** | `.pi/plans/lane-comms-monitor/PLAN.md`；其**产出**是 UPSTREAM 台账的「静默天数/阶段」心跳源 | D10.md L7 开放项①–④ |
-| `TASKS/dim/D11.md` | 热/功耗基线已采；s2idle 首闭环通过；GPU min_freq A/B 无收益 ⇒ 抓手 = 灭屏/面板断电 | **B** | `.pi/plans/lane-power-thermal/PLAN.md` | D11.md L7；`reports/gpu-minfreq-ab-20261125.md`、`reports/suspend-s2idle-20261125.md` |
+| `TASKS/dim/D11.md` | 热/功耗基线已采；s2idle 首闭环通过；GPU min_freq A/B 无收益 ⇒ 抓手 = 灭屏/面板断电 | **B** | `.pi/plans/lane-power-thermal/PLAN.md` | D11.md L7；`archive/20261219-reports-old/gpu-minfreq-ab-20261125.md`、`archive/20261219-reports-old/suspend-s2idle-20261125.md` |
 | `TASKS/dim/D12.md` | ✅ 定型：Firefox「崩溃」= 合成器先死（EPIPE）；纪律已进 PITFALLS #716 | **D** | 归档 | D12.md L7（含「否（已收口）」） |
-| `TASKS/dim/D13.md` | lisgd 侧滑返回**已端到端 PASS 并常驻**；余 = 吞事件/返回动画要走上游 phoc #125 | **A** | `UPSTREAM.md` §7 **新建行**「phoc: edge-swipe-back 手势（`PhocGestureSwipe`）」；与 T35 同一对象 | D13.md L7（★端到端 PoC = PASS 段）；`reports/d13-gesture-leniency-20261128.md` |
-| `TASKS/dim/D14.md` | ✅ 2026-11-28 上机结项（反向接法 9 V / +1.679 A）；上游已被 Joonhoe Kim 提交覆盖 ⇒ M12 不投 | **D** | 归档；`UPSTREAM.md` M12 保持「⛔ 不投」终态 | D14.md L7（★2026-11-28 结项段）；`reports/d14-reverse-wiring-20261128.md`；UPSTREAM M12 行 |
+| `TASKS/dim/D13.md` | lisgd 侧滑返回**已端到端 PASS 并常驻**；余 = 吞事件/返回动画要走上游 phoc #125 | **A** | `UPSTREAM.md` §7 **新建行**「phoc: edge-swipe-back 手势（`PhocGestureSwipe`）」；与 T35 同一对象 | D13.md L7（★端到端 PoC = PASS 段）；`archive/20261219-reports-old/d13-gesture-leniency-20261128.md` |
+| `TASKS/dim/D14.md` | ✅ 2026-11-28 上机结项（反向接法 9 V / +1.679 A）；上游已被 Joonhoe Kim 提交覆盖 ⇒ M12 不投 | **D** | 归档；`UPSTREAM.md` M12 保持「⛔ 不投」终态 | D14.md L7（★2026-11-28 结项段）；`archive/20261219-reports-old/d14-reverse-wiring-20261128.md`；UPSTREAM M12 行 |
 | `TASKS/dim/D15.md` | 🟢 用户 11-25「Firefox 相关没太大问题」⇒ 降级不作缺陷跟踪；开放项①= 「问清用户测试输入的具体动作」（关键缺口） | **C** | `HUMAN.md` 新建行（一次口述确认）或直接随用户裁决销项 | D15.md L7 现状/开放项① |
 | `TASKS/dim/D16.md` | ✅（索引标 ✅；5 条 FAIL 背后 = 自 patch 的 unit 未部署，已修） | **D** | 归档 | `TASKS/dim/README.md` D16 行；D16.md L7 |
 | `TASKS/dim/D17.md` | ✅（索引标 ✅；A/B 守护单元块设备枚举竞态已解） | **D** | 归档 | `TASKS/dim/README.md` D17 行；D17.md L7 |
-| `TASKS/dim/D18.md` | 自研「键盘设置」GUI v1 上机（selftest 15/15）；四控制面里 震动/按键声音「能写不生效」、词库引擎「能列不能改」、自定义功能键「需上游」 | **B** | `.pi/plans/lane-kbd-settings/PLAN.md`；＋C 片（GUI 目视一次）→ HUMAN；＋A 片（「新增引擎/自定义功能键需上游」→ 候选，见尾节裁决） | D18.md 「★2026-11-30 v1 上机」四类控制面表 + 「剩余（需人）：GUI 目视一次」；`reports/d18-kbd-settings-v1-20261130.md` |
-| `TASKS/dim/D19.md` | ✅ 无人值守 BL⇄Linux 闭环已实跑；遗留 1 项 = 无硬件看门狗 ⇒ **APSS watchdog 备料已出**（DT+binding，基址 0x16410000 静态复核中等偏强） | **A** | `UPSTREAM.md` §7 **新建行**「arm64: dts: qcom: sm8750 APSS watchdog（+binding）」 | D19.md L7（① APSS watchdog 段 + ★2026-11-26 B5 静态复核）；`patches/local/apss-wdt-20261125/`、`reports/b5-apss-wdt-static-review-20261126.md` |
+| `TASKS/dim/D18.md` | 自研「键盘设置」GUI v1 上机（selftest 15/15）；四控制面里 震动/按键声音「能写不生效」、词库引擎「能列不能改」、自定义功能键「需上游」 | **B** | `.pi/plans/lane-kbd-settings/PLAN.md`；＋C 片（GUI 目视一次）→ HUMAN；＋A 片（「新增引擎/自定义功能键需上游」→ 候选，见尾节裁决） | D18.md 「★2026-11-30 v1 上机」四类控制面表 + 「剩余（需人）：GUI 目视一次」；`archive/20261219-reports-old/d18-kbd-settings-v1-20261130.md` |
+| `TASKS/dim/D19.md` | ✅ 无人值守 BL⇄Linux 闭环已实跑；遗留 1 项 = 无硬件看门狗 ⇒ **APSS watchdog 备料已出**（DT+binding，基址 0x16410000 静态复核中等偏强） | **A** | `UPSTREAM.md` §7 **新建行**「arm64: dts: qcom: sm8750 APSS watchdog（+binding）」 | D19.md L7（① APSS watchdog 段 + ★2026-11-26 B5 静态复核）；`patches/local/apss-wdt-20261125/`、`archive/20261219-reports-old/b5-apss-wdt-static-review-20261126.md` |
 | `TASKS/dim/D20.md` | ⛔ 2026-11-28 用户裁决「过时了，删掉」⇒ 本维度不再跟踪 | **D** | 归档（历史行原样保留） | D20.md L7 首句 |
-| `TASKS/dim/D21.md` | ✅ Gunyah 线结项：「不做、不进日常线」；子 VM 无接收面、`gunyah_wdt` 已在主线无补丁可投 | **D** | 归档；止损判据 R1/R2/R3 留在 `reports/gunyah-daily-line-20261126.md` §0 | D21.md L7 + 「2026-11-26 午后裁定」节 |
-| `TASKS/dim/D22.md` | 传感器「有问题」已核实（归因层错）；落地脚本 `deploy-ssc-sensors.sh` 备好，**放行后一条命令**；但 `-s` 前置 = 先建取证通道 | **C** | `HUMAN.md` 新建行「放行 `bash scripts/deploy-ssc-sensors.sh --from-debian`」；＋A 片（上游 udev 规则只打 `ssc-light/compass`，`drv-ssc-accel.c:36` 仍查 `ssc-accel`） | D22.md L7（★落地脚本段 + 硬门「先建取证通道」）；`reports/sensor-ssc-deploy-20261126.md` |
+| `TASKS/dim/D21.md` | ✅ Gunyah 线结项：「不做、不进日常线」；子 VM 无接收面、`gunyah_wdt` 已在主线无补丁可投 | **D** | 归档；止损判据 R1/R2/R3 留在 `archive/20261219-reports-old/gunyah-daily-line-20261126.md` §0 | D21.md L7 + 「2026-11-26 午后裁定」节 |
+| `TASKS/dim/D22.md` | 传感器「有问题」已核实（归因层错）；落地脚本 `deploy-ssc-sensors.sh` 备好，**放行后一条命令**；但 `-s` 前置 = 先建取证通道 | **C** | `HUMAN.md` 新建行「放行 `bash scripts/deploy-ssc-sensors.sh --from-debian`」；＋A 片（上游 udev 规则只打 `ssc-light/compass`，`drv-ssc-accel.c:36` 仍查 `ssc-accel`） | D22.md L7（★落地脚本段 + 硬门「先建取证通道」）；`archive/20261219-reports-old/sensor-ssc-deploy-20261126.md` |
 | `TASKS/dim/D23.md` | ❌ 2026-12-01 关闭（用户裁决「测不到就不要了」）；kdump 4 轮上机全部否证，降级能力 = 串口 relay + `--list-boots` | **D** | 归档（「已出列，无开放项」） | D23.md L7 首句 |
 | `TASKS/dim/D24.md` | 🟡 droidloom 附属仓库整理 + 上游缺陷/社区分叉评估（常设 lane）；首轮结论「只当实验」，4 个硬数字已复核 | **A** | `UPSTREAM.md` §7 **新建行**「droidloom: 上游缺陷/分叉对照（issue 聚类 + 我方 6 缺陷 2 覆盖）」；与 T110 同对象族 | D24.md「现状一句/开放项」两行 + 「首轮结论」节 |
 | `TASKS/dim/D25.md` | ✅ 两项都已在机可用（真机屏幕级验证，含真卸载 1657→1656）；余 = 上游化决策：`Mark as Mobile Friendly` 可提 MR、卸载兜底**不投** | **A** | `UPSTREAM.md` §7 **新建行**「phosh: app-grid 长按菜单暴露 `force-adaptive`（MR）」 | D25.md「现状一句」「开放项②」两行；`patches-userland/phosh-appmenu-20261130/mr-draft.md` |
@@ -57,8 +57,8 @@
 
 | 源 | 现状一句话 | 判类 | 迁移目标 | 依据/指针 |
 |---|---|---|---|---|
-| `T7.md` | ⏸ upstream-gated：elden DTS v10 在飞；v11 仅 cover 备料、不可发；12-10 静默则发 ping | **A** | 现有行 **M3-DTS**（阶段 = 等回复，到期日 12-10） | T7.md L5；UPSTREAM M3-DTS 行；`reports/dts-v10-sashiko-20261126.md` |
-| `T28.md` | 🟡 P2 件已出并在役；未闭合 = 可视层 popup + `text_input_rectangle`；决策已定「开写 P2」 | **A** | **新建行**「phoc: `zwp_input_popup_surface` 实现（P2）」 | T28.md L5（「✅ 2026-11-29 决策 = 开写 P2」）；`reports/phosh-ime-popup-research-20261128.md` |
+| `T7.md` | ⏸ upstream-gated：elden DTS v10 在飞；v11 仅 cover 备料、不可发；12-10 静默则发 ping | **A** | 现有行 **M3-DTS**（阶段 = 等回复，到期日 12-10） | T7.md L5；UPSTREAM M3-DTS 行；`archive/20261219-reports-old/dts-v10-sashiko-20261126.md` |
+| `T28.md` | 🟡 P2 件已出并在役；未闭合 = 可视层 popup + `text_input_rectangle`；决策已定「开写 P2」 | **A** | **新建行**「phoc: `zwp_input_popup_surface` 实现（P2）」 | T28.md L5（「✅ 2026-11-29 决策 = 开写 P2」）；`archive/20261219-reports-old/phosh-ime-popup-research-20261128.md` |
 | `T29.md` | 🟡 U1 = gmobile **!131** 已提交留档；U2 动机被用户裁决否掉、置底；U3/U4/U6a 件已上机 | **A** | **新建行**「gmobile !131 评审跟进」+ 候选 U3/U4/U6a 备注（U2 标撤回） | T29.md L5 + 「★2026-11-30 父代理（外发已办）」节 |
 | `T35.md` | ⏸ 等 **phoc #125** 维护者回复（MR 已转 Draft） | **A** | **新建行**「phoc #125 edge-swipe MR」（与 D13 同一对象，合并一行） | T35.md L5；`patches/phoc-edge-swipe-20261128/` |
 | `T36.md` | ✅ 2026-12-03 人手三项全部通过（侧边返回 / OSK 时左缘滑动 / 全屏视频内滑动） | **D** | 归档 | T36.md L5；`TASKS/next/README.md` T36 行 |
@@ -77,8 +77,8 @@
 | `T70.md` | ✅ 2026-11-29 晚收口（5001 上机 + vk199 持久化，830v1 硬件渲染） | **D** | 归档；＋A 片（Mesa 侧改动上游化）已由 T89 承载 | T70.md 顶部收口块 |
 | `T71.md` | ✅ 已执行（116 升 / 0 删；自编件与内核不受影响） | **D** | 归档 | T71.md 标题行 + 「现状」表 |
 | `T72.md` | ✅ 正解已落地（wrapper `WLR_XWAYLAND`）：`xdpyinfo` 通、软链已删 | **D** | 归档 | T72.md 「根因」表 + README T72 行 |
-| `T73.md` | 🟡 本机补丁出件（单测 3/3）未上机；上游 **issue #79** 已发且候选修复已贴（PR 通道被 GitHub 拒） | **A** | **新建行**「droidloom #79 旋转后合成空间不跟随」（阶段 = 等回复 + 本机上机） | T73.md 「上游状态」表；`reports/droidloom-rotation-20261130.md` |
-| `T74.md` | 🟡 三个上游 PAT 在位且通；fd.o **#343** 实质回复已投；余 = 等回应 + 出 interface XML | **A** | **新建行**「wayland-protocols #343 / `wp_navigation_intent_v1`」 | T74.md 「下一步 = 等对方回应…」段；`reports/wayland-protocols-issue-20261129.md` |
+| `T73.md` | 🟡 本机补丁出件（单测 3/3）未上机；上游 **issue #79** 已发且候选修复已贴（PR 通道被 GitHub 拒） | **A** | **新建行**「droidloom #79 旋转后合成空间不跟随」（阶段 = 等回复 + 本机上机） | T73.md 「上游状态」表；`archive/20261219-reports-old/droidloom-rotation-20261130.md` |
+| `T74.md` | 🟡 三个上游 PAT 在位且通；fd.o **#343** 实质回复已投；余 = 等回应 + 出 interface XML | **A** | **新建行**「wayland-protocols #343 / `wp_navigation_intent_v1`」 | T74.md 「下一步 = 等对方回应…」段；`archive/20261219-reports-old/wayland-protocols-issue-20261129.md` |
 | `T75.md` | ✅ 结案：自动亮度开 ⇒ 不画填充（上游有意） | **D** | 归档 | T75.md 标题 + README T75 行 |
 | `T76.md` | 🟡 实为 cc 48.4；①②③ 机判结案（8 px 拖动阈值）；余 = **真手指 dwell/抖动 + OSK layer** | **C** | `HUMAN.md` 新建行（真手指 dwell/抖动 + OSK layer 两项目视） | T76.md 「余人工」段 |
 | `T77.md` | ✅ 入口已恢复（应用网格 Feedback → Haptic strength）；余 = 两份重复 `.desktop` | **D** | 归档（重复 desktop 并入 `.pi/plans/lane-device-daily`） | T77.md 标题 + README T77 行 |
@@ -86,10 +86,10 @@
 | `T79.md` | 🟡 5 件已落地、投递已复核（`p-m-s#143` / `stevia!344` / `phosh!2005`）；余 = 回 `phosh!2005` 4 条 inline + `phoc#125` 搬运待裁 | **A** | **新建行**「phosh!2005 / stevia!344 / p-m-s#143 评审回应」 | T79.md 「余量（取代上面旧口径）」段 |
 | `T80.md` | 🟡 两条工具缺口已上机验收；余 = 撕屏取证/音色听感（归人 H7）+ 3 项工具缺口 | **B** | `.pi/plans/lane-device-automation/PLAN.md`；＋C 片 = HUMAN 现有 **H7** | T80.md 「余（归人）：…见 `TASKS/HUMAN.md` H7」段 |
 | `T81.md` | ✅ 2026-11-30 结项（四处裸 `scp` 全切 `put`；MISS=0，两阴性对照成立） | **D** | 归档 | T81.md 标题 + README T81 行 |
-| `T82.md` | 🟡 45 行按可修性重分档；3 枚 binding 已实发（2 被拒）；6 枚 examples 排序补丁走 `patches/local/`；余 fix-dts 按 §7 逐次批准 | **A** | **新建行**「board-dts-conformance 系列（含 6 枚 examples）」+ `arm-smmu`/`q6apm-dai` 候选分列 | T82.md 「余 fix-dts 同批或单投，按 §7 逐次批准」段；`reports/driver-dt-upstream-conformance-20261201.md` |
+| `T82.md` | 🟡 45 行按可修性重分档；3 枚 binding 已实发（2 被拒）；6 枚 examples 排序补丁走 `patches/local/`；余 fix-dts 按 §7 逐次批准 | **A** | **新建行**「board-dts-conformance 系列（含 6 枚 examples）」+ `arm-smmu`/`q6apm-dai` 候选分列 | T82.md 「余 fix-dts 同批或单投，按 §7 逐次批准」段；`archive/20261219-reports-old/driver-dt-upstream-conformance-20261201.md` |
 | `T83.md` | 🟡 零成本 3 件已备件（只 dry-run）；余 = 设备窗 + haptic/ACF 自造 | **B** | `.pi/plans/lane-firmware-blob/PLAN.md` | T83.md 「零成本项（先做）」表 + README T83 行 |
 | `T84.md` | 🟡 第一步三态机 + 机判已落（host 7/7）；余 = UI + 设备窗 + **H15 放行后 push 开 MR** | **A** | **新建行**「phosh: 旋转意图建议按钮（MR）」；＋C 片 = HUMAN 现有 **H15** | T84.md 「剩余（需人）」段（`HUMAN.md` **H15**） |
-| `T85.md` | 🟡 RFC 草案已出（wayland-scanner 三连绿）+ 7 组查重；余 = 等 ack / 客户端原型 | **A** | 与 T74 同一对象族（`xdg-nav` / intent 协议），合并一行 | T85.md 「下一步 = 出 interface XML RFC」段；`reports/touch-input-infrastructure-survey-20261201.md` |
+| `T85.md` | 🟡 RFC 草案已出（wayland-scanner 三连绿）+ 7 组查重；余 = 等 ack / 客户端原型 | **A** | 与 T74 同一对象族（`xdg-nav` / intent 协议），合并一行 | T85.md 「下一步 = 出 interface XML RFC」段；`archive/20261219-reports-old/touch-input-infrastructure-survey-20261201.md` |
 | `T86.md` | 🟡 屏驱 v6 备件已出未发（v5 才 1 天、维护者无意见）；余 = 真手指 `evtest` 验收 | **A** | **新建行**「nt36536 触屏驱动 v6」；＋C 片 = HUMAN 现有 **H5** | T86.md 「余项（唯一）：真手指 evtest」段；README T86 行 |
 | `T87.md` | ✅ 2026-12-03 用户裁定「暂不需要收起键」（下滑手势 + DBus 已够） | **D** | 归档 | T87.md 标题 + README T87 行 |
 | `T88.md` | 🟡 桌面栈已切 forky 并上机（V1–V5 绿）；余 = **`droid-juicer` MR 未 push（人放行 H4）** + P4 补丁分流 / P5 上游 | **C** | `HUMAN.md` 现有 **H4**（放行 droid-juicer MR）；＋A 片（P5 上游）→ 尾节裁决 | T88.md 标题下 ★ 段（V3 判定式失效 + T91）与 README 第二行「余 = `droid-juicer` MR 未 push（人放行，`TASKS/HUMAN.md` H4）」 |
@@ -107,7 +107,7 @@
 | `T100.md` | ✅ 结项：`ns 'osk'` 不在 draggable 表属结构必然（注册缺失在 stevia 侧、自洽） | **D** | 归档 | T100.md 标题 + README T100 行 |
 | `T101.md` | ✅ 结项：竖带根因 = 7.2.15 `slice_per_pkt` 硬编码 1；余（不阻塞）= shutdown 与 droidloom 收尾互锁 | **D** | 归档（互锁并入 `lane-device-daily`） | T101.md 标题 + README T101 行 |
 | `T102.md` | ✅ 结项：`droidloom-cell-net` boot 即全绿（路由/出网/adb），二次独立复现 | **D** | 归档 | T102.md 标题 + README T102 行 |
-| `T103.md`（**无文件，仅 README 行**） | ✅ 结项：`send-preflight` 的 G1 基线支持 `BASELINE.tsv tree_ref`，不可判即 rc=2 | **D** | 归档；**建议**把 README 该行改指向 `reports/upstream-preflight-tree-ref-20261204.md`（消除无文件幽灵行） | `TASKS/next/README.md` T103 行（`ls TASKS/next/T103.md` 不存在） |
+| `T103.md`（**无文件，仅 README 行**） | ✅ 结项：`send-preflight` 的 G1 基线支持 `BASELINE.tsv tree_ref`，不可判即 rc=2 | **D** | 归档；**建议**把 README 该行改指向 `archive/20261219-reports-old/upstream-preflight-tree-ref-20261204.md`（消除无文件幽灵行） | `TASKS/next/README.md` T103 行（`ls TASKS/next/T103.md` 不存在） |
 | `T104.md` | ✅ 61 已转正 + 跨重启四判据全绿；余 ≈ 上游 base > `0.1.0-49`（只影响未来代次） | **D** | 归档；上游 base 依赖留在 HUMAN 现有 **H10** | T104.md 「结论（8 个单变量档）」节 + 「剩余」段 |
 | `T105.md` | ✅ ATL 主线结项：基线 4/4 `5-window ran_ok`；余 = 上游 issue/MR（**需批准**） | **A** | **新建行**「ATL 上游 issue/MR（native runtime 决策余项）」 | T105.md L5 + 「余 = 8 条先决决策其余 6 条…」段 |
 | `T106.md` | 🟡 Mobian CI 已绿（pipeline 1229766 success）；余 = ① 常设抽查 ② fork 修法可合成 MR 给 `Mobian-team/packaging-tools`（未投，需 §7 批准） | **C** | `HUMAN.md` 现有 **H3**（放行 salsa 外部写）；＋A 片（fork 修法 MR）→ 尾节裁决；常设抽查并入 `lane-comms-monitor` | T106.md 标题下 ★ 段 + 「余项 = ① 常设抽查 ② 上游贡献…未投，需 §7 批准」 |
@@ -133,11 +133,11 @@
 | `TASKS/G1.md` G1-8 | 🟢 已出分（vkmark 25532 / es2gears 164 FPS / 温控峰 81.9 °C）；「GL vs Vulkan 公平对比未完成」 | **D** | 归档（对比缺口不阻塞，标「不追」） | G1.md **L61** |
 | `TASKS/G1.md` G1-10 | ❌ 取消：本机无 NFC 硬件（vendor 无 hw xml / 无固件 / GSMArena `NFC: No`） | **D** | 归档 | G1.md **L63** |
 | `TASKS/G2.md` C5 | 🟡 ②b 已达成（容器 1 个 camera device、真帧 Y mean 107）；**剩余 = U7（App 预览 / 前后摄切换）**；`config_nodes` 已持久绑 `/dev/video100` | **B** | `.pi/plans/lane-waydroid-camera/PLAN.md`（与 D4 开放项③ 合并） | G2.md **L14**（含「剩余 = U7…」） |
-| `TASKS/G2.md` C8 | 🟡 书面结论已出：维持低优先不立项；2026-10-24 曾改「阶段 0 阳性，进入立项评估」，随后 D21 裁定「不做、不进日常线」 | **D** | 归档；结论由其继承者 `TASKS/dim/D21.md` + `reports/gunyah-daily-line-20261126.md` 承载 | G2.md **L17**；D21.md 「2026-11-26 午后裁定」节（**本行状态词与 D21 结论已不一致，见 §5**） |
+| `TASKS/G2.md` C8 | 🟡 书面结论已出：维持低优先不立项；2026-10-24 曾改「阶段 0 阳性，进入立项评估」，随后 D21 裁定「不做、不进日常线」 | **D** | 归档；结论由其继承者 `TASKS/dim/D21.md` + `archive/20261219-reports-old/gunyah-daily-line-20261126.md` 承载 | G2.md **L17**；D21.md 「2026-11-26 午后裁定」节（**本行状态词与 D21 结论已不一致，见 §5**） |
 | `TASKS/G2.md` C9 | 🟡 首条真实商业反作弊样本入表（Limbus/AppSealing 20059）；**其余 5 维待出数** | **B** | `.pi/plans/lane-compat-scorecard/PLAN.md`（与 T57 同源，合并一个 lane） | G2.md **L18** |
 | `TASKS/G2.md` C0 | 🟢 已采（U2 a 槽 stock 基线 22 文件 + SHA256SUMS，Widevine L1 / HDCP 2.3 等已固化） | **D** | 归档 | G2.md **L9** |
 | `TASKS/G2.md` C1 | 🎯 治本完成（`CONFIG_IPV6_MULTIPLE_TABLES`）；vk103 实机无 workaround 即出网 | **D** | 归档 | G2.md **L10** |
-| `TASKS/G2.md` C3 | 🟢 已实测收口（`deviceRecognitionVerdict = []` ⇒ BASIC/DEVICE/STRONG 全不满足；Widevine 只有 ClearKey） | **D** | 归档（G2 核心验收判据已落书面） | G2.md **L12**；`reports/c3-spic-verdict-20261115.md` |
+| `TASKS/G2.md` C3 | 🟢 已实测收口（`deviceRecognitionVerdict = []` ⇒ BASIC/DEVICE/STRONG 全不满足；Widevine 只有 ClearKey） | **D** | 归档（G2 核心验收判据已落书面） | G2.md **L12**；`archive/20261219-reports-old/c3-spic-verdict-20261115.md` |
 
 ---
 
@@ -180,7 +180,7 @@
 4. **D1 的 plymouth mask**（「已归因…修法（未实施、需你拍板）」）：进 C（HUMAN 新行）还是并入 `lane-device-daily` 的 B 类执行清单。
 5. **D22 的 `deploy-ssc-sensors.sh --from-debian`**：脚本就绪但前置硬门是「先建取证通道」，而 D23（取证通道）已于 12-01 关闭 ⇒ 这一条现在是「放行即可」还是「前置仍缺、应挂起」需裁决（文件自述两处口径冲突，见 §5）。
 6. **D15 是否销项**：🟢「降级不作缺陷跟踪」但有开放项「问清用户动作」—— 保留为 C 一行，还是按用户 11-25 表态直接 D 类。
-7. **T103 幽灵行**：`TASKS/next/README.md` 有 T103 行但 `TASKS/next/T103.md` 不存在（正文指向 `reports/upstream-preflight-tree-ref-20261204.md`）—— 是否建文件、还是把行改成报告指针后从 T 系列出列。
+7. **T103 幽灵行**：`TASKS/next/README.md` 有 T103 行但 `TASKS/next/T103.md` 不存在（正文指向 `archive/20261219-reports-old/upstream-preflight-tree-ref-20261204.md`）—— 是否建文件、还是把行改成报告指针后从 T 系列出列。
 8. **约 14 个新建台账行的对象命名**：拟名见 §4.1；台账行名一旦定下就是机读键，建议一次性过目。
 
 ---

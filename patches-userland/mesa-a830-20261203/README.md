@@ -1,7 +1,7 @@
 # patches-userland/mesa-a830-20261203 — T70 备料件：A830v1 chip-id 回移（26.3.1 → 26.1.6）
 
 日期：2026-12-03　任务行：`TASKS/next/T70.md`
-上游化/构建账：`reports/mesa-a830-chipid-build-20261129.md`、`reports/vk198-736-persist-20261129.md` §1
+上游化/构建账：`archive/20261219-reports-old/mesa-a830-chipid-build-20261129.md`、`archive/20261219-reports-old/vk198-736-persist-20261129.md` §1
 
 ## 为什么入仓
 
@@ -59,11 +59,11 @@ strings -a /home/xuqianhui/y700-elden/out/mesa-a830-26.1.6/libgallium-26.1.6.so 
 ③ 的形态说明：表是按 C 结构体编进二进制的（生成头 `build-patched/src/freedreno/common/freedreno_devices.h:117`
 = `{ {0, 0xffff44050001}, "Adreno (TM) 830v1", &__info28 }`），所以十六进制串在 `.so` 里**没有 ASCII 形态**
 （`0x0000ffff44050001` / `0xffff44050001` 文本命中均为 0）；判据只能按数值字节计数。阴性对照（`patch -R` 重链后
-`grep -c 830v1` = 0）见 `reports/mesa-a830-chipid-build-20261129.md` §对照。
+`grep -c 830v1` = 0）见 `archive/20261219-reports-old/mesa-a830-chipid-build-20261129.md` §对照。
 
 产物 sha（构建期 manifest，`out/mesa-a830-26.1.6/manifest.txt`）：
 `libgallium-26.1.6.so` = `e9d629bb…`、`libvulkan_freedreno.so` = `a723c69b…`；
-2026-11-30 又因 EGL 平台缺失重编过一版（`8c22510e…`，成对换 `libEGL_mesa`，见 `reports/mesa-egl-rebuild-20261130.md`、PITFALLS #786）。
+2026-11-30 又因 EGL 平台缺失重编过一版（`8c22510e…`，成对换 `libEGL_mesa`，见 `archive/20261219-reports-old/mesa-egl-rebuild-20261130.md`、PITFALLS #786）。
 
 ## 回滚口径：`dpkg-divert` + `apt-mark hold`（PITFALLS #654）
 
@@ -86,5 +86,5 @@ apt-mark unhold mesa libgl1-mesa-dri mesa-vulkan-drivers
 
 ## 边界
 
-未重新编译、未上机（本件是**已上机件**的源码侧原件，上机读数见 `TASKS/next/T70.md` 抬头与 `reports/vk199-5001-persist-20261129.md`）；
+未重新编译、未上机（本件是**已上机件**的源码侧原件，上机读数见 `TASKS/next/T70.md` 抬头与 `archive/20261219-reports-old/vk199-5001-persist-20261129.md`）；
 不适用 `checkpatch`（用户态补丁）。本目录只做「原件归档」，不含构建脚本。

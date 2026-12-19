@@ -29,7 +29,7 @@
 5 个 `promote` 全是「常驻基础设施的契约门」（pending-queue / close-txn / host-queue / device-job / build-slot）——
 这五件基础设施今天**只被一次性轮次门守过一次**，轮次一归档就等于**无人守**。
 
-> 注（口径冲突，不自行抹平）：`PLAN.md` §0 与 `reports/gate-matrix-refresh-20261202.md` 都写「49 个门」，
+> 注（口径冲突，不自行抹平）：`PLAN.md` §0 与 `archive/20261219-reports-old/gate-matrix-refresh-20261202.md` 都写「49 个门」，
 > 但 `scripts/doctor/` 实有 50 个 `.sh/.py`，其中 `_lib.sh`（共享库）与 `ab-bench.sh`（基准器）不进 `--list` ⇒
 > **登记子门 = 48**。差 1 的来源未考（可能是把 `_lib.sh` 算进 49，也可能是清单未随某次退役同步）；
 > 本报告一律用现查值 48，后续引用请先跑 `scripts/check-doctor.sh --list | wc -l`。

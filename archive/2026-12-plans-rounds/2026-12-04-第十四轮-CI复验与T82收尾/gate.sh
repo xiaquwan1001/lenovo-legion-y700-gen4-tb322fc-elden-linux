@@ -35,7 +35,7 @@ a_check_report() { # $1 = report path；供 X 阴性对照复用
 }
 lane_a() {
   echo "== lane a =="
-  R=reports/t106-mobian-ci-recheck-20261204.md
+  R=archive/20261219-reports-old/t106-mobian-ci-recheck-20261204.md
   if a_check_report "$R"; then ok "A1 报告结构与数字面（$(wc -c <"$R") B）"; else fail "A1 $(a_check_report "$R")"; fi
   # X 反作弊：桩报告必须判红
   T=$(mktemp); printf '# stub\nstatus: success\n' >"$T"
@@ -99,7 +99,7 @@ lane_b() {
 # ---------- lane c：bot key 迁移债 ----------
 lane_c() {
   echo "== lane c =="
-  R=reports/bot-review-key-migration-20261204.md
+  R=archive/20261219-reports-old/bot-review-key-migration-20261204.md
   if [ -s "$R" ] && [ "$(wc -c <"$R")" -ge 1500 ]; then ok "A1 报告存在（$(wc -c <"$R") B）"; else fail "A1 报告缺失或过小"; fi
   if timeout -k 5 120 python3 scripts/bot-review-check.py --self-test >/tmp/g14c-st.log 2>&1; then ok "A2 --self-test rc=0（含 dry-run 断言）"; else fail "A2 --self-test rc=$?（见 /tmp/g14c-st.log）"; fi
   if grep -q -- '--migrate-keys' scripts/bot-review-check.py && grep -q -- '--write' scripts/bot-review-check.py; then
@@ -145,7 +145,7 @@ PY
 lane_d() {
   echo "== lane d =="
   DIR=patches/upstream/wcn7861-bt-binding-20261204
-  R=reports/t82-wcn7861-bt-binding-20261204.md
+  R=archive/20261219-reports-old/t82-wcn7861-bt-binding-20261204.md
   np=$(ls "$DIR"/*.patch 2>/dev/null | wc -l)
   if [ "$np" -ge 1 ]; then ok "A1 备件 $np 枚"; else fail "A1 无 *.patch"; fi
   if ls "$DIR"/*.patch >/dev/null 2>&1; then
@@ -191,7 +191,7 @@ e_check() { local f=$1 id n_verdict=0
 }
 lane_e() {
   echo "== lane e =="
-  R=reports/t82-wontfix-binding-decisions-20261204.md
+  R=archive/20261219-reports-old/t82-wontfix-binding-decisions-20261204.md
   if e_check "$R"; then ok "A1 5 条全覆盖 + 裁决 + 证据指针（$(wc -c <"$R") B）"; else fail "A1 $(e_check "$R")"; fi
   T=$(mktemp); printf 'D09 D10 D30 D31 D32 联合系列 不做 联合系列 驱动内置表 不做 联合系列 驱动内置表\nreports/a.md reports/b.md reports/c.md reports/d.md reports/e.md\n' >"$T"
   if e_check "$T" >/dev/null 2>&1; then fail "X1 缺 D33 的桩报告竟判绿"; else ok "X1 缺 D33 判红"; fi
@@ -199,7 +199,7 @@ lane_e() {
 }
 
 # ---------- lane f：droidloom 上游取证 + rebase 61/62 可行性 ----------
-F_CHECK_REPORT=reports/droidloom-61-62-rebase-20261204.md
+F_CHECK_REPORT=archive/20261219-reports-old/droidloom-61-62-rebase-20261204.md
 f_check_report() { local f=$1
   [ -s "$f" ] || return 1
   [ "$(wc -c <"$f")" -ge 1500 ] || return 1
@@ -226,7 +226,7 @@ lane_f() {
 }
 
 # ---------- lane g：wcn7861 binding 编译 + 上机 + 邮件草稿 ----------
-G_REPORT=reports/wcn7861-bt-binding-device-20261204.md
+G_REPORT=archive/20261219-reports-old/wcn7861-bt-binding-device-20261204.md
 G_EVID=reports/g-wcn7861-binding-20261204
 g_check_report() { local f=$1 k
   [ -s "$f" ] || return 1

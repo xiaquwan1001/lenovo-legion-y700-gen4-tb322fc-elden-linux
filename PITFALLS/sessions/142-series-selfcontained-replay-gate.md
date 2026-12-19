@@ -38,6 +38,6 @@ bash scripts/check-series-selfcontained.sh patches/upstream/<series> <base-commi
 
 ## 顺带记住的三条
 
-- **base 不能是系列自身 tip**：`reports/code-boundary-preinject-20261031.md` 曾把 `34865c8915`（= v5 自身 tip）当 base ⇒ 「终态与 tip 逐字节相同」是自指。base 必须是系列**父提交**。
+- **base 不能是系列自身 tip**：`archive/20261219-reports-old/code-boundary-preinject-20261031.md` 曾把 `34865c8915`（= v5 自身 tip）当 base ⇒ 「终态与 tip 逐字节相同」是自指。base 必须是系列**父提交**。
 - `git am` 失败文案要分清：**「补丁格式探测失败」= 不是邮件格式**；**「补丁不适用 / 冲突」= 内容问题**。混在一起会把重出方向带偏。
 - 与 `#474`（`checkpatch` 必须 stdin，文件参数会假报 ERROR）同类：**工具调用形态本身会制造假阴性/假阳性**，投递类门禁每条都要有正负例自检。

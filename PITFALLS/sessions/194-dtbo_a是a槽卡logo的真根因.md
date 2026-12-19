@@ -1,7 +1,7 @@
 # 194 — `dtbo_a` 是「a 槽卡 logo」的真根因（flashed 形态三年全败的真正解释）
 
 - 日期：2026-11-10（深夜）
-- 关联：`TASKS/README.md` §5「2026-11-10（深夜，`dtbo_a` 真根因）」；正文 `reports/uefi-dtbo-a-rootcause-20261110.md`
+- 关联：`TASKS/README.md` §5「2026-11-10（深夜，`dtbo_a` 真根因）」；正文 `archive/20261219-reports-old/uefi-dtbo-a-rootcause-20261110.md`
 
 ## 现象与机理
 

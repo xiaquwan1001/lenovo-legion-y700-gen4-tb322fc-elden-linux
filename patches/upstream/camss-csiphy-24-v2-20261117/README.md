@@ -1,6 +1,6 @@
 # phy: qcom: mipi-csi2: SM8750 2.4.0 lane 表 **v2（按 Bryan 要求重基到 on-list kaanapali v25）**
 
-> **2026-12-02 风格整改（只动 cover 文本；`.patch` 本体 sha256 逐字节不变）**：`0000-cover-letter.patch` 压到正文 ≤30 非空行 / ≤3 段，去掉产品/平台名，AI 披露移到 `---` 之下，并补回原文件缺失的 `---` 分隔行（此前 diffstat 落在 commit message 里）；改动前后的 `msg-style-check` 读数与每枚 `.patch` 的 sha256 对照 = `reports/style-remediation-20261202.md`。
+> **2026-12-02 风格整改（只动 cover 文本；`.patch` 本体 sha256 逐字节不变）**：`0000-cover-letter.patch` 压到正文 ≤30 非空行 / ≤3 段，去掉产品/平台名，AI 披露移到 `---` 之下，并补回原文件缺失的 `---` 分隔行（此前 diffstat 落在 commit message 里）；改动前后的 `msg-style-check` 读数与每枚 `.patch` 的 sha256 对照 = `archive/20261219-reports-old/style-remediation-20261202.md`。
 
 > ⚠️ **无实测声明（2026-11-17，必须随任何投放一起送）**：本系列**没有做上机出流回归**。
 > 6 道门全部是**静态/夹具**：`apply --check` + `repo am`（夹具仓）、`checkpatch --strict`、`W=1` 单目录编译、
@@ -22,7 +22,7 @@
 ## 与 v1 的差别（为什么必须重基）
 
 Bryan O'Donoghue 2026-11-15 17:44 UTC 对我方 RFC 的回信要求「先基于 on-list 的 8750/Kaanapali 工作」
-（`<57ea8341-4685-4b50-9072-cceab6fc1623@kernel.org>`，摘录见 `reports/upstream-replies-20261117.md` §3.1）。
+（`<57ea8341-4685-4b50-9072-cceab6fc1623@kernel.org>`，摘录见 `archive/20261219-reports-old/upstream-replies-20261117.md` §3.1）。
 对账后我方 v1 有三处需要改：
 
 | 项 | v1（2026-11-15） | v2（本目录） |
@@ -38,7 +38,7 @@ Bryan O'Donoghue 2026-11-15 17:44 UTC 对我方 RFC 的回信要求「先基于 
 - Qualcomm 自己的 SM8750 系列（`media: qcom: camss: Add SM8750 support` v6，patchwork `1131656`）
   `[4/7]` 把 `sm8750_resources` 直接指向 `csiphy_res_kaanapali`（其 subject 写的是 **v2.3.0** 两相 CSIPHY）；
 - 本机 vendor `camera.ko` 的 SM8750 表 = `csiphy_2ph_v2_4_0_reg`，而 **v2.3.0 与 v2.4.0/v2.4.1 的 18 张 2ph 表逐字节同值**
-  （`reports/camss-csiphy-v6-vs-240-20261113.md` §2.2）⇒ vendor 侧证据与 Qualcomm 的 v2.3.0 口径一致，
+  （`archive/20261219-reports-old/camss-csiphy-v6-vs-240-20261113.md` §2.2）⇒ vendor 侧证据与 Qualcomm 的 v2.3.0 口径一致，
   而上游 phy 驱动当前用的 v2.1.2 值与两者都不同。
 
 ## 两枚内容

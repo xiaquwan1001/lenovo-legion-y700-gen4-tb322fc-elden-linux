@@ -35,7 +35,7 @@
 ## 节 B — §3.2 `patches/` 行 amend（Q28 补丁系列上机/草稿分类）
 
 **位置**：§3.2 顶层台账 `patches/` 行。
-**理由**：`patches/` 现有 6 个 `q28-*.patch` + `q28-methodB-NOTES.md` 无登记。分类据 `patches/q28-methodB-NOTES.md`、`reports/q28-DOSSIER.md`（C13/C14、§B5）与 `reports/q28-handoff-20261010.md` §2/§6：
+**理由**：`patches/` 现有 6 个 `q28-*.patch` + `q28-methodB-NOTES.md` 无登记。分类据 `patches/q28-methodB-NOTES.md`、`archive/20261219-reports-old/q28-DOSSIER.md`（C13/C14、§B5）与 `archive/20261219-reports-old/q28-handoff-20261010.md` §2/§6：
 - **已上机取证（RAM `fastboot boot`，非日常 boot_b）**：`q28-dsi-regdump*.patch`（vk72/vk73/vk75 好/坏寄存器差分）、`q28-poweron-propagate.patch`（vk74 4/4 复现）、`q28-cmd-dma-delay.patch`（vk84 base/exp 单变量对，暖 8/8 GOOD 不判别、冷 A/B 仅 T1=NOCARD 未定案）。
 - **候选未独立上机**：`q28-dsi-cmd-recover.patch`（vk64 源 d02658e63 的有界复位）。
 - **草稿未编/未 apply/未上机**：`q28-methodB-round-byteclk.patch`+`q28-methodB-NOTES.md`（取整 byte-clk，`git apply --check` 通过，落点待按上游校准）。
@@ -65,12 +65,12 @@
 ## 节 D — §3.2 `out/` 行 amend（10-10 清理后现状）
 
 **位置**：§3.2 `out/` 行。
-**理由**：原记 4.6 G 失真。`reports/local-cleanup-audit-20261010.md` 顶部「父代执行状态」记已回收 ≈6.28 G（out/ 9.4→3.6 G），实测现 `du -sh out` ≈3.5 G、`out/*.img` = 41 个。需反映：现役/在途留盘口径与 `versions/vk-identity-inflight.txt` 一致——vk71-mxc/mxnom 用户已判死（可删）、vk74-q28power 与 vk84-q28delay-{base,exp} 在途留、vk64=持久 boot_b 内核。**注**：简报与审计 B 表提到的通用输出 `out/boot-elden.img` 现已**不存在**（清理时已无，非待处置）。
+**理由**：原记 4.6 G 失真。`archive/20261219-reports-old/local-cleanup-audit-20261010.md` 顶部「父代执行状态」记已回收 ≈6.28 G（out/ 9.4→3.6 G），实测现 `du -sh out` ≈3.5 G、`out/*.img` = 41 个。需反映：现役/在途留盘口径与 `versions/vk-identity-inflight.txt` 一致——vk71-mxc/mxnom 用户已判死（可删）、vk74-q28power 与 vk84-q28delay-{base,exp} 在途留、vk64=持久 boot_b 内核。**注**：简报与审计 B 表提到的通用输出 `out/boot-elden.img` 现已**不存在**（清理时已无，非待处置）。
 
 <<<OLD file=RESOURCES.md
 | `out/` | 4.6 G | ignore | boot 产物 / cpio / modules |
 ===
-| `out/` | ~3.5 G（41 个 img） | ignore（`*.manifest` 入库） | boot 产物 / cpio / modules。**2026-10-10 清理审计已回收 ~6.28 G（9.4→3.6）**；留盘口径同 `versions/vk-identity-inflight.txt`：vk64=持久 boot_b 内核（+`Image-vk64.gz`）、**在途留**=vk84-q28delay-{base,exp}+vk74-q28power（Q28 冷 A/B 未定案）、vk77/vk78 modular 线；**用户已判死可删**=vk71-mxc/mxnom（Q24 变体）。逐项见 `reports/local-cleanup-audit-20261010.md` 与 `reports/tidy-20261010/cleanup-candidates.md` |
+| `out/` | ~3.5 G（41 个 img） | ignore（`*.manifest` 入库） | boot 产物 / cpio / modules。**2026-10-10 清理审计已回收 ~6.28 G（9.4→3.6）**；留盘口径同 `versions/vk-identity-inflight.txt`：vk64=持久 boot_b 内核（+`Image-vk64.gz`）、**在途留**=vk84-q28delay-{base,exp}+vk74-q28power（Q28 冷 A/B 未定案）、vk77/vk78 modular 线；**用户已判死可删**=vk71-mxc/mxnom（Q24 变体）。逐项见 `archive/20261219-reports-old/local-cleanup-audit-20261010.md` 与 `reports/tidy-20261010/cleanup-candidates.md` |
 >>>
 
 ---

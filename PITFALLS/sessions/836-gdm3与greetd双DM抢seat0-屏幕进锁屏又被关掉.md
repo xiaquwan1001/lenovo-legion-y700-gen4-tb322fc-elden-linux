@@ -2,7 +2,7 @@
 
 > 发现：2026-12-04 23:1x（用户报「设备进 phosh 锁屏后自己关掉、重新上电」，并明确纠正两件事：
 > 过热不是自动重启的原因 —— 是用户看到过热后主动重启；且当前不过热）。
-> 取证与修复报告：`reports/dual-dm-gdm-greetd-20261204.md`。机检：`scripts/doctor/47-single-dm.py`。
+> 取证与修复报告：`archive/20261219-reports-old/dual-dm-gdm-greetd-20261204.md`。机检：`scripts/doctor/47-single-dm.py`。
 
 ## 现象
 

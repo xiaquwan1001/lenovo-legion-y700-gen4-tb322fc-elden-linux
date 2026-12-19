@@ -23,14 +23,14 @@
 | `checkpatch.pl --strict --no-tree` | **0 error**；4→3 条 warning 全是 `Unknown commit id 'cb55f39bf7b1' / '93c97bc8d85d'` |
 | 「Unknown commit id」判读 | **本地浅树假阴性**（`build/daily` 只有 6 层历史，`git rev-list --count HEAD` = 6）。已按 GitHub API 对 mainline 核实：`cb55f39bf7b1e687b88dc9825c21a7d3454b5acb` = `drm/msm/dsi/phy: Fix reading zero as PLL rates when unprepared`（Krzysztof Kozlowski，2025-09-08），`compare/cb55f39bf7b1...master` = `status: ahead, behind_by: 0`（⇒ 是 master 祖先）；`93c97bc8d85d` = `drm/msm: dsi: fix PLL init in bonded mode`；`44784327815b` 在本地可读 = `Revert "drm/msm: dsi: fix PLL init in bonded mode"` |
 | 构建 + 在机运行 | **由 vk192 承担**：`git show vk192:drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c` 第 1155 行 = 与 v2 **逐字相同**的 `writel(0xc0, pll->phy->pll_base + REG_DSI_7nm_PHY_PLL_SYSTEM_MUXES);`（v2 只删注释块），vk192 = 当前在机持久件（s2idle 3/3、全绿） |
-| 寄存器实测（v1 期） | `phy_enable` 预置时 `muxes=0x0`；打补丁后面板使能处读回 `0xc0`，`dsi_isr(host0)=41`（坏发 0）→ `reports/m1-73-e1-pllfix-20261014.md` §1、`reports/m1-73-e1b-pllfix-20261014.md` |
+| 寄存器实测（v1 期） | `phy_enable` 预置时 `muxes=0x0`；打补丁后面板使能处读回 `0xc0`，`dsi_isr(host0)=41`（坏发 0）→ `archive/20261219-reports-old/m1-73-e1-pllfix-20261014.md` §1、`archive/20261219-reports-old/m1-73-e1b-pllfix-20261014.md` |
 
 ## 3. v2 相对 v1 的两处改动
 
 1. **注释 → 提交信息**（Dmitry 意见）。代码从 `+9` 行变 `+1` 行。
 2. **`Fixes:` 换靶**：v1 指 `44784327815b`（且**标题写错**成 `"drm/msm/dsi: phy: rework PLL bias enable/disable"`，
    该 commit 真实标题是 `Revert "drm/msm: dsi: fix PLL init in bonded mode"` ⇒ 当时 checkpatch 就报 `FIXES_TAG`，
-   见 `reports/code-style-and-duty-overlap-audit-20261030.md` A1-01）。
+   见 `archive/20261219-reports-old/code-style-and-duty-overlap-audit-20261030.md` A1-01）。
    v2 指 **`cb55f39bf7b1`**（引入计数器 + 预置的那枚）；revert 只在正文里叙述（用 checkpatch 要求的 `commit <sha> ("<title>")` 格式）。
 
 ## 4. 发送 —— ✅ 已投（2026-11-16 22:50 / 23:03 两发，均 `Result: 250`）

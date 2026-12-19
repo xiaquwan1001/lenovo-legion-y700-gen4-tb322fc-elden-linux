@@ -6,7 +6,7 @@
 - 结论（一句话）：**`vermagic` 比对的是 UTS release 字符串，`…-vk127-00002-g<sha>-dirty` 里的 `<sha>`
   不同就是不同的树**；同串只保证「名字一样」，不保证任何结构体布局一致，加载后踩内存的表现是
   slab 链表损坏（`list_del corruption` / `list_add corruption`）而不是干净的 `-EINVAL`。
-- 证据指针：`reports/gunyah-612-driver-port-20261025.md` §6
+- 证据指针：`archive/20261219-reports-old/gunyah-612-driver-port-20261025.md` §6
 
 ## 症状
 

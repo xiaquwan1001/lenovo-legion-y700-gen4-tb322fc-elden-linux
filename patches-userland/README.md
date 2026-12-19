@@ -2,7 +2,7 @@
 
 > 这里放**已上机验证**的用户态补丁（内核补丁仍在 `patches/`）。
 > 产物 = 设备上重编的 `/usr/bin/phoc` 与 `/usr/libexec/phosh`（Alpine 3.24 stable，aarch64）。
-> 证据/根因记录见 `reports/userland-display-scale-refresh-20261011.md`、`PITFALLS.md` #77 / #182。
+> 证据/根因记录见 `archive/20261219-reports-old/userland-display-scale-refresh-20261011.md`、`PITFALLS.md` #77 / #182。
 
 ## 补丁清单
 
@@ -37,7 +37,7 @@ DPI 推导的有理数（如 8/3 → 2.6666667461395264）。二者不相等，�
 **撤销原因**：phosh 0.55 核心的旋转快捷设置（`src/quick-settings.c`）本来就是同一个开关
 （`phosh_rotation_manager_set_orientation_locked()`），额外插件只是第二个入口 ⇒ 重复。
 设备侧已删除 `/usr/lib/phosh/plugins/*auto-rotation-quick-setting*` 并 `gsettings reset sm.puri.phosh.plugins quick-settings`。
-原文/历史证据：`withdrawn/0003-phosh-auto-rotation-quick-setting.patch`、`reports/userland-auto-rotation-toggle-20261011.md`。
+原文/历史证据：`withdrawn/0003-phosh-auto-rotation-quick-setting.patch`、`archive/20261219-reports-old/userland-auto-rotation-toggle-20261011.md`。
 
 > 通用插件机制（下次再加插件时有用）：插件必须在 `plugins/meson.build` 的 `quick_setting_plugins` 列表里；
 > 产物 = `/usr/lib/phosh/plugins/libphosh-plugin-<name>.so` + `<name>.plugin`；用 `gsettings`（`sm.puri.phosh.plugins`）启用；
@@ -45,7 +45,7 @@ DPI 推导的有理数（如 8/3 → 2.6666667461395264）。二者不相等，�
 
 ## 构建（设备上，aarch64 原生）
 
-依赖（编译期，任务汇报后**保留不删**）见 `reports/userland-display-scale-refresh-20261011.md` §5。
+依赖（编译期，任务汇报后**保留不删**）见 `archive/20261219-reports-old/userland-display-scale-refresh-20261011.md` §5。
 一键脚本：`build-phoc-phosh.sh`（需设备已 `apk add` 上述依赖）。
 
 ```sh

@@ -1,7 +1,7 @@
 # patches-userland/gpu-rc4-20261203 — T69① a830 对表后的「仍需本地」件
 
 日期：2026-12-03　基树：`/tmp/w740` = `v7.4-rc4-512-gfe6ff8d5d675c`
-全账与判定：`reports/t69-gpu-rc4-replay-20261203.md`
+全账与判定：`archive/20261219-reports-old/t69-gpu-rc4-replay-20261203.md`
 
 ## 为什么只有 4 枚、且只有 C 类
 

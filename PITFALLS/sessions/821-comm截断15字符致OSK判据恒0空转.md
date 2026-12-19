@@ -19,4 +19,4 @@
   在已知该进程在跑的时刻执行判据，若仍为 0，说明判据坏了而不是进程没跑。
   阴性对照（进程不在时确实 0）不能替代这一条（两者都会给 0）。
 - 修法落地：门禁改成前缀匹配 + 新增 `@@OSKNAMES` 证据段 + 「两个启动者必 FAIL」用例（`--selftest` 9/9）；
-  `TASKS/next/T88.md` 不变量行同步改口径。`reports/desktop-baseline-gate-20261202.md` §9 有复跑原文。
+  `TASKS/next/T88.md` 不变量行同步改口径。`archive/20261219-reports-old/desktop-baseline-gate-20261202.md` §9 有复跑原文。

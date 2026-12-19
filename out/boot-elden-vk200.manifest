@@ -28,12 +28,12 @@ kernel_git_head=a6726a2def8f12b625e851930149c6be8fa82146
 kernel_git_state=clean
 project_git_head=e99134d9bc112a351867b91d85723bc8485d9499
 verification=TRIAL_PASS_ON_DEVICE_2026-12-04;PERSISTED_boot_b_2026-12-04(boot_id=78f20fa7;smr_out_of_range=0;iommu_groups=35;fastrpc_cb=15)
-verification_evidence=reports/t82-preserve-mask-device-20261204.md
+verification_evidence=archive/20261219-reports-old/t82-preserve-mask-device-20261204.md
 artifact_source=out/boot-elden-t82-preserve-mask-20261204.img (byte-identical copy, same sha256)
 build_worktree=/tmp/t82pm-build (deleted 2026-12-04)
 mkbootimg_args_note=recorded from the t82 build; its -o path is the historical build output, not this file
 rollback_image=vk199 (flash boot_b back to out/boot-elden-vk199.img)
-provenance_note=PLAN 2026-12-04 lane K stated the patch would be in build/replay-20261129/pristine-7.3.6 working tree; measured fact = that tree is pristine (no patch, no assume-unchanged bit), the patch lived only in the throwaway worktree /tmp/t82pm-build (see reports/vk200-preserve-mask-20261204.md)
+provenance_note=PLAN 2026-12-04 lane K stated the patch would be in build/replay-20261129/pristine-7.3.6 working tree; measured fact = that tree is pristine (no patch, no assume-unchanged bit), the patch lived only in the throwaway worktree /tmp/t82pm-build (see archive/20261219-reports-old/vk200-preserve-mask-20261204.md)
 
 # --- lane I (T82 preserve-mask) appendix, 2026-12-04 ---------------
 patch_series=fork-local, single patch, NOT an upstream series

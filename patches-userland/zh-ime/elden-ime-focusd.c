@@ -18,7 +18,7 @@
 //   State 恒 0，刚收到 kimpanel 信号 `Visible->1` 的同 1 s 内就被 `SetVisible(0)` 收回（弹了又收）。
 //   现改为「本 IC 曾真正进过 fcitx（State 见过 1）才允许用 State==0 当收起判据」。
 //
-// 2026-11-12（G1-38「自动弹/收没做好」的静态定案，reports/ime-osk-lifecycle-20261112.md）：
+// 2026-11-12（G1-38「自动弹/收没做好」的静态定案，archive/20261219-reports-old/ime-osk-lifecycle-20261112.md）：
 //   ① 零矩形误弹 —— fcitx5 建 IC 时先发 SetRelativeSpotRect(0,0,0,0)，旧代码 `(void)params`
 //      把它也当「有人要打字」⇒ 现在解析矩形，w<=0&&h<=0 只记「疑似失焦」，不再弹。
 //   ② 收起漏收 —— 旧代码只认 State==0；现在补三条：零矩形持续 2 s（同窗换控件/关输入框）、

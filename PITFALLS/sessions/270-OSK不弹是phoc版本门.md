@@ -1,8 +1,8 @@
 # 点输入框 OSK 不弹 = phoc 的「版本门」，不是缺 bb1f7465（#615）+ droidloom 通知降级不可行（#616）
 
 > 索引行见 `PITFALLS/README.md` 第 270/271 行。首次取证：2026-11-11（设备实测 + phoc 源码静态），
-> 消费者报告 `reports/ime-osk-pop-20261111.md`、`reports/doc-ime-scope-audit-20261111.md`、
-> `reports/droidloom-warn-20261111.md`。
+> 消费者报告 `archive/20261219-reports-old/ime-osk-pop-20261111.md`、`archive/20261219-reports-old/doc-ime-scope-audit-20261111.md`、
+> `archive/20261219-reports-old/droidloom-warn-20261111.md`。
 
 ## #615 「点输入框 OSK 不弹」在 phoc 上是协议分工（`enable` 对 v≥2 客户端**故意** return）
 
@@ -97,7 +97,7 @@ handle_text_input_enable (...)
   `chainloader`（只能串 EFI 应用）；GRUB 自己**从不调** `ExitBootServices`、不碰内存属性、不做 `SetVirtualAddressMap`。
   `master` 与 2.14 的 `linux.c` 逐字相同 ⇒ **换版本无收益**。
 - **第一发实验（最省）**：cmdline 加 **`efi=noruntime`** 单变量 ⇒ 一次把「EFI runtime 服务在 EBS 后被内核调用 → 固件侧掉电」
-  整类证实/排除。其余候选机制 M1–M6、5 条实验清单与判据见 `reports/grub-project-scan-20261111.md` §3/§4。
+  整类证实/排除。其余候选机制 M1–M6、5 条实验清单与判据见 `archive/20261219-reports-old/grub-project-scan-20261111.md` §3/§4。
 - **别再做的事**：在 GRUB 配置里用 `set` 变量拼 cmdline（E2a 因此拿到残缺 cmdline 秒死，曾被我方误读成「白闪与 msm 无关」）；
   把拍屏 OCR 出的驱动名当证据（`gcc_ao_clk_driver_init` 等名字在 vmlinux 里根本不存在）。
 

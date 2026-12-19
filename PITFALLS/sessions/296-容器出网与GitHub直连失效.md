@@ -13,4 +13,4 @@
   `WayDroid session is stopped`，即使 `waydroid status` 双 RUNNING）；容器截图往外取不能找 `/var/lib/waydroid/data/...`，
   用 `waydroid shell -- screencap -p /data/local/tmp/x.png` + `base64 -w0` 取出。
 
-证据：`reports/c3-spic-verdict-20261115.md` §2/§4。
+证据：`archive/20261219-reports-old/c3-spic-verdict-20261115.md` §2/§4。

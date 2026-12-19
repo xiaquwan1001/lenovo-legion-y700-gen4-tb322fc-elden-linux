@@ -9,7 +9,7 @@
 
 ## 为什么
 
-真机根因（`reports/uefi-grub-initrd-rootcause-20261115.md`，2026-11-15 夜定案）：
+真机根因（`archive/20261219-reports-old/uefi-grub-initrd-rootcause-20261115.md`，2026-11-15 夜定案）：
 Mu UEFI 把 GRUB LoadFile2 的 64 MB initrd buffer 分配进 DTB 的 `ramoops@c2000000`（8 MB `no-map`）保留区；
 内核在 **t=0.0269 s** 就把 ramoops 注册成 printk console ⇒ 之后每一行 console 输出都写进那 8 MB
 ⇒ initrd 中间几 MB 被内核自己覆盖 ⇒ 解包 ~120 ms 即 `broken padding`，启动失败回落 b 槽。
@@ -52,6 +52,6 @@ initrd 用 `initrd=0x50000000,<size>` + `-device loader,…` 钉在物理地址�
 
 ## 发信前还要做的事
 
-1. ~~真机 UEFI/GRUB 路径验证~~ **已完成（2026-11-16，见上门禁表最后一行与 `reports/pstore-ram-initrd-guard-20261116.md` §5）**。
+1. ~~真机 UEFI/GRUB 路径验证~~ **已完成（2026-11-16，见上门禁表最后一行与 `archive/20261219-reports-old/pstore-ram-initrd-guard-20261116.md` §5）**。
 2. **等用户逐系列批准**（`TASKS/README.md` §7）；cover letter 正文已填在 `0000-cover-letter.patch`。
 3. 发信前对 mainline 当前 tip 再跑一次 apply-check（本轮基线 = `gh/master` `9d66f26fef`）。

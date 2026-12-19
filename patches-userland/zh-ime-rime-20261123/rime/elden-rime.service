@@ -1,7 +1,7 @@
 # elden-rime.service — A 方案（pipe + 常驻守护）的 systemd user unit
 # 安装：cp elden-rime.service ~/.config/systemd/user/ && systemctl --user daemon-reload
 # 启动：systemctl --user enable --now elden-rime
-# 依据：graphical-session.target 在本栈不 active（reports/ime-osk-zero-to-usable-20261121.md §0.3
+# 依据：graphical-session.target 在本栈不 active（archive/20261219-reports-old/ime-osk-zero-to-usable-20261121.md §0.3
 #       第 2 步注释），所以用 default.target 而不是 graphical-session.target 做 WantedBy。
 [Unit]
 Description=Elden RIME pinyin candidate daemon (phosh-osk-stub pipe completer backend)

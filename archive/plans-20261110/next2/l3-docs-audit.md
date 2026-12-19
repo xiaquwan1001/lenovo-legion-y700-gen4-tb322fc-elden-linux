@@ -62,7 +62,7 @@
 ### B8（核对通过项，无需改）
 - INDEX.md 写死「layout.tsv 46 项」↔ check-doctor §14 entries=46 一致。
 - check-progress-counts.sh 现查 G1 33/35、G2 8/12 ↔ TASKS §0 表一致（脚本导出）。
-- `reports/upstream-status-20261029.md`、`reports/gunyah-decision-20261025.md`、`reports/mobian-migration-plan-20261021.md` 等被引报告均在磁盘；check-doc-assets checked=315 全绿。
+- `reports/upstream-status-20261029.md`、`archive/20261219-reports-old/gunyah-decision-20261025.md`、`archive/20261219-reports-old/mobian-migration-plan-20261021.md` 等被引报告均在磁盘；check-doc-assets checked=315 全绿。
 - versions/layout.tsv=53 行（46 项 + 表头等）；git log 总提交 940（HEAD=5f6bdcf, 2026-11-04）。
 - 「交 DXE Core / 未上机」旧口径已被 G1-29 行 11-04 更新覆盖（载荷已执行到 DXE，§5 有 2026-11-04 块），无残留的「未上机」结论被当现状引用；唯一风险点是 B5 的行内历史段。
 

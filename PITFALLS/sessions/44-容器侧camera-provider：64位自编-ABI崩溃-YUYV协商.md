@@ -1,6 +1,6 @@
 # 44 — 容器侧 camera provider（64-bit 自编 / vendor.img 烘入 / ABI 崩溃 / YUYV 协商）
 
-> 2026-10-18 实测（vk127，Waydroid 1.6.2 MAINLINE）。报告：`reports/waydroid-camera-provider-64bit-20261018.md`。
+> 2026-10-18 实测（vk127，Waydroid 1.6.2 MAINLINE）。报告：`archive/20261219-reports-old/waydroid-camera-provider-64bit-20261018.md`。
 > 补丁与构建脚本：`patches/waydroid-camera-64bit-20261018/`。
 
 ## #306 vendor.img 是「100% 满」的：`debugfs write` 直接 `Could not allocate inode`

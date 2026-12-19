@@ -1,6 +1,6 @@
 Subject: [PATCH] PrePi: 关键台阶各停 25 s（P00/P08/P10）—— 用**启动耗时**给 flashed 形态做免屏判据
 
-2026-11-10R70 y700-elden（承接 R69 的 6 s/3 s 屏停留；判据缺口见 reports/uefi-p67-flash-trial-20261110.md §4）
+2026-11-10R70 y700-elden（承接 R69 的 6 s/3 s 屏停留；判据缺口见 archive/20261219-reports-old/uefi-p67-flash-trial-20261110.md §4）
 
 ## 为什么
 

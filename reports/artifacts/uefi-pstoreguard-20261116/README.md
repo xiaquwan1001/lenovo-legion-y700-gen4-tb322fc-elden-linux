@@ -5,4 +5,4 @@
 - `arming-pstoreguard.cfg`：本轮自打的嵌入菜单（G1 = `elden.dtb` 含 ramoops；G2 = `elden-noramoops.dtb` 对照）。
 - EFI 不入库（9.5 MB，可重建）：`scripts/grub-arm64-arming-build.sh --cfg out/grub-arm64-arming-20261116/arming-pstoreguard.cfg --out <out>`；
   真机验证时装的那一枚 sha256 = `cc6391b3…`（全值见 `DEVICE/README.md` §1.1）。
-- 账：`reports/pstore-ram-initrd-guard-20261116.md` §5。
+- 账：`archive/20261219-reports-old/pstore-ram-initrd-guard-20261116.md` §5。

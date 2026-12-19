@@ -1,12 +1,12 @@
 # A6 资产体积审计（只读）— 审计代理: A6-assets / 2026-11-19
 # 列: path	大小(约)	类别	引用者	建议动作	预计释放	复核命令	风险
-out/android-slim-v3-20261119	41G	NEEDS-USER(现役实验)	TASKS/sessions/2026-11-19-安卓共存契约与v3精简上机.md; reports/android-slim-v3-20261119.md §7/§8; 脚本 scripts/android-slim-v3-build.sh	本轮 S3–S5 计划(S3刷原厂super对照/S4二分v2b/S5造console件)还在用; 不动	0	sed -n '1,40p' TASKS/sessions/2026-11-19-安卓共存契约与v3精简上机.md	高: 活跃二分材料, 提前删会毁掉在机v3的回退路径
+out/android-slim-v3-20261119	41G	NEEDS-USER(现役实验)	TASKS/sessions/2026-11-19-安卓共存契约与v3精简上机.md; archive/20261219-reports-old/android-slim-v3-20261119.md §7/§8; 脚本 scripts/android-slim-v3-build.sh	本轮 S3–S5 计划(S3刷原厂super对照/S4二分v2b/S5造console件)还在用; 不动	0	sed -n '1,40p' TASKS/sessions/2026-11-19-安卓共存契约与v3精简上机.md	高: 活跃二分材料, 提前删会毁掉在机v3的回退路径
 out/android-slim-v3-20261119/new/super_dbg.img	7.0G	PURGE-CANDIDATE(确认后)	无脚本引用; sha 8b42f20dd8cc2205 ≠ super_min_v3 51eae1075fe159b0(非硬链重复,是debug变体)	S5 取完日志后删	7.0G	grep -rn super_dbg scripts/ reports/	低
 out/android-slim-v3-20261119/verify	3.9G	PURGE-CANDIDATE(确认后)	sha 与 new/system_a.img 是否一致未逐字节取证; 若一致为纯校验副本	校验sha后删	3.9G	sha256sum out/android-slim-v3-20261119/verify/system_a.img out/android-slim-v3-20261119/new/system_a.img	低: 删前必须核对sha一致
 out/android-slim-v3-20261119/work	3.4G	PURGE-CANDIDATE(可再生)	构建中间物(scripts/android-slim-v3-build.sh 可重建)	冻结期后删	3.4G	grep -n work scripts/android-slim-v3-build.sh	低
-out/android-slim-v2b-20261119	25G	ARCHIVE(冻结后)	S4 二分对照物(见上会话文件); 验证完 v2b/v3 取舍后整体归档到 backup/out-history	先留, S4 结束后移 archive	20G(verify 5.5G+work 4.8G+new 10G)	grep -n v2b reports/android-slim-v3-20261119.md	中: 与在机实验有对照关系
-out/android-min-20261118	14G	ARCHIVE(历史)	被 reports/android-slim-v3-20261119.md 叙述引用但无脚本引用; pkg/super_min.img 8.3G 为 v1 产物	移 backup/out-history 或删 pkg(可由脚本重建)	~13G	grep -rn "android-min-20261118" scripts/ | grep -v __pycache__	中: 建议先 archive 后删
-out/android-min-avb-20261118	15G	ARCHIVE(历史)	reports/android-min-avb-facts-20261118.md(证据报告); parts/ 15G 为拆分原件, 可由 official-rom super 重拆	核对 facts 报告引用项后 archive	~14G	grep -n "parts/" reports/android-min-avb-facts-20261118.md	中
+out/android-slim-v2b-20261119	25G	ARCHIVE(冻结后)	S4 二分对照物(见上会话文件); 验证完 v2b/v3 取舍后整体归档到 backup/out-history	先留, S4 结束后移 archive	20G(verify 5.5G+work 4.8G+new 10G)	grep -n v2b archive/20261219-reports-old/android-slim-v3-20261119.md	中: 与在机实验有对照关系
+out/android-min-20261118	14G	ARCHIVE(历史)	被 archive/20261219-reports-old/android-slim-v3-20261119.md 叙述引用但无脚本引用; pkg/super_min.img 8.3G 为 v1 产物	移 backup/out-history 或删 pkg(可由脚本重建)	~13G	grep -rn "android-min-20261118" scripts/ | grep -v __pycache__	中: 建议先 archive 后删
+out/android-min-avb-20261118	15G	ARCHIVE(历史)	archive/20261219-reports-old/android-min-avb-facts-20261118.md(证据报告); parts/ 15G 为拆分原件, 可由 official-rom super 重拆	核对 facts 报告引用项后 archive	~14G	grep -n "parts/" archive/20261219-reports-old/android-min-avb-facts-20261118.md	中
 out/min-restore-20261119	6.4G	ARCHIVE(历史)	rootfs-minbase-gadget 镜像, 与 p2-minbase 重复一代(rootfs-minbase-build.sh 可重建)	确认设备已稳定运行后删	6.4G	sha256sum 两镜像对比 out/p2-minbase-20261118/rootfs-minbase-20261118.ext4.img	中: 是最近的可用恢复镜像, 建议保留最新一代
 out/p2-minbase-20261118	6.1G	MUST-KEEP(近期恢复镜像)	rootfs-minbase-build.sh 产物; 2026-11-19 会话确认设备在跑 Linux, 此为最近整代 rootfs	保留至 min-restore 判定后二选一	0	grep -rn minbase scripts/rootfs-minbase-build.sh	低
 out/stage-min-20261118	1.8G	PURGE-CANDIDATE(可再生)	构建中间物(lib/)	删	1.8G	du -sh out/stage-min-20261118/lib	低

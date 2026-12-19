@@ -11,4 +11,4 @@
   - 判据命令：`systemctl show -p NRestarts -p Result elden-sensorspd`（修后 = 0 / success）、`--failed` = 0。
 - 另一条同源事实：**「传感器不起」先看 `/dev/fastrpc-adsp` 是否存在**，再看内核 DTB 有没有 `qcom,non-secure-domain`
   （G1-34 / `PITFALLS #741`），别一上来查 hexagonrpcd 或 libssc。
-- 关联：`reports/sensors-ssc-persistent-20261127.md` 修订节、仓库副本 `packaging/elden-userland/files/{etc/systemd/system/elden-sensorspd.service,usr/local/sbin/elden-sensorspd-start}`。
+- 关联：`archive/20261219-reports-old/sensors-ssc-persistent-20261127.md` 修订节、仓库副本 `packaging/elden-userland/files/{etc/systemd/system/elden-sensorspd.service,usr/local/sbin/elden-sensorspd-start}`。

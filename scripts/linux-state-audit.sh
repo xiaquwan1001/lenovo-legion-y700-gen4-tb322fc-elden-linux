@@ -1,5 +1,5 @@
 #!/bin/sh
-# ★ STALE 头注（2026-11-23，D5 批 4 / reports/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。
+# ★ STALE 头注（2026-11-23，D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。
 #   不归档的理由：它是「Linux 进度被改后怎么查」的**活入口**，INDEX.md（§1 使命/§3 去哪读）与
 #   RUNBOOK-BRINGUP/{LINUX-STATE-REPRO,ZERO-TO-DESKTOP,GPT-MINIMAL-DESIGN}.md 都直接指它（归档会成批悬挂）。
 #   ✅ 设备等价（2026-11-24 修，原审计 §5 批 2 第 9 条）：A/H 段的 GPT 基线/独有分区 dump 改为
@@ -25,7 +25,7 @@ set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT" || exit 2
 
-# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / reports/scripts-hardening-4-20261123.md §3）
+# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §3）
 # 本件的 sha 是**台账漂移判据**（与 INDEX/基线登记值比对）⇒ buffered 读可能给「稳定但错」的
 # 页缓存副本，把好件报成 DRIFT（或反之）⇒ 拿不到 O_DIRECT 就不下结论：一律报 NO-ODIRECT。
 # 纯 POSIX sh（/bin/sh=dash，不用 local）；降级取证：ODIRECT_SHA_ALLOW_BUFFERED=1（告警）。

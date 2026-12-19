@@ -26,7 +26,7 @@ origin	https://git.ustc.edu.cn/xqh/y700-elden.git (push)
 ?? reports/artifacts/m3v5-onboard-20261030/g2-removed-m.txt
 ?? reports/artifacts/m3v5-onboard-20261030/g3-abi.log
 ?? reports/artifacts/tablet-offload-20261030/
-?? reports/m3v5-onboard-plan-20261030.md
+?? archive/20261219-reports-old/m3v5-onboard-plan-20261030.md
 ## upstream tracking of current branch
 github/main
 ## glab version + auth status (NO --show-token)

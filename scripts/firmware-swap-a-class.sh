@@ -1,8 +1,8 @@
 #!/bin/sh
 # firmware-swap-a-class.sh — T83「A 类零成本减负」三件的可回滚换装脚本（2026-12-01）。
 #
-# 范围（件表 = 上游判据见 reports/firmware-blob-reimplementation-feasibility-20261201.md §0/§1；
-#       本轮落地与实测证据见 reports/t83-a-class-firmware-swap-20261201.md）：
+# 范围（件表 = 上游判据见 archive/20261219-reports-old/firmware-blob-reimplementation-feasibility-20261201.md §0/§1；
+#       本轮落地与实测证据见 archive/20261219-reports-old/t83-a-class-firmware-swap-20261201.md）：
 #   ① qcom/vpu/vpu35_p4.mbn        ← 上游 qcom/vpu/vpu35_p4_s7.mbn（WHENCE: Link vpu35_p4.mbn -> vpu35_p4_s7.mbn）
 #   ② qcom/sm8750/gen80000_zap.mbn ← 上游同名同路径件（同尺寸 12088、不同 build）
 #   ③ skl_hda_dsp_generic-tplg.bin ← 上游无此路径；Debian alsa-topology-conf 1.2.5.1-3 包文件，本机内核零请求 ⇒ 可移除

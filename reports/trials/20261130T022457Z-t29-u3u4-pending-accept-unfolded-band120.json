@@ -13,6 +13,6 @@
   "deploy": "none",
   "probe": "raw",
   "verdict": "UNFOLDED_STATE_REACHED: drag_start at layout 506.86,166.48 margin=0 (device y=500, transparent band above visible keyboard, inside handle=274 logical); down-drag 120 device px: off +15.98 pending_accept +15 state 1; off +18.65 pending_accept +18 => accept => same 16-logical/48-device px knee in unfolded state",
-  "log_dir": "reports/t29-u3u4-pending-accept-20261130.md",
+  "log_dir": "archive/20261219-reports-old/t29-u3u4-pending-accept-20261130.md",
   "note": ""
 }

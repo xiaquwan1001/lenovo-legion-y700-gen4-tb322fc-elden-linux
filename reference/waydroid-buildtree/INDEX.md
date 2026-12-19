@@ -53,5 +53,5 @@ git -C hardware/waydroid         remote add ustc git@git.ustc.edu.cn:xqh/y700-el
 
 - **构建产物**：`out/target/product/waydroid_arm64_only/vendor.img`（86 M，含 C2/C10 固化态）——已进云盘包（`~/cloud-backup-y700-elden-20261016/T2-.../`）；
   也可由本目录脚本 + USTC 源重编（`m vendorimage`，1–3 h）。
-- **大镜像**：`/mnt/Samsung/l2/*.img`（47 G）、`ccache`、`fiotest` —— 见 `../../reports/cloud-backup-manifest-20261016.md` §5（云全量包已覆盖 / 可重建）。
+- **大镜像**：`/mnt/Samsung/l2/*.img`（47 G）、`ccache`、`fiotest` —— 见 `../../archive/20261219-reports-old/cloud-backup-manifest-20261016.md` §5（云全量包已覆盖 / 可重建）。
 - **上游项目本体**：1254 个项目的源码（可 `repo sync` 重下）。

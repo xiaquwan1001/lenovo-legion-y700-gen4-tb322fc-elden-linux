@@ -37,7 +37,7 @@
 #                  SKIP（音频不在本脚本职责，缺 Speaker 不等于设备坏）
 #   9  lock-state   `device-ctl lock-state` 的 state=                             yes/no = PASS；
 #                  unknown = SKIP（本机 greeter 态 LockedHint 不可信，
-#                  见 reports/gtk4-row-activation-automation-20261130.md §2.1.1）
+#                  见 archive/20261219-reports-old/gtk4-row-activation-automation-20261130.md §2.1.1）
 #  10  ui-row       `scripts/gtk4-row-probe.sh --row 蓝牙`（仅 --ui）              rc=0；不跑时 SKIP
 #
 # 输出：每项一行 `[PASS]/[FAIL]/[SKIP] name  detail`，末尾 `== N PASS / M FAIL / K SKIP ==`；
@@ -363,7 +363,7 @@ c_lock_state() {
 		;;
 	unknown)
 		CURST=SKIP
-		CURDET="state=unknown（本机 greeter 态 LockedHint 不可信，见 reports/gtk4-row-activation-automation-20261130.md §2.1.1 ⇒ SKIP）"
+		CURDET="state=unknown（本机 greeter 态 LockedHint 不可信，见 archive/20261219-reports-old/gtk4-row-activation-automation-20261130.md §2.1.1 ⇒ SKIP）"
 		;;
 	*)
 		CURST=FAIL

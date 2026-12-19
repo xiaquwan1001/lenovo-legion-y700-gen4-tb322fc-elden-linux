@@ -3,7 +3,7 @@ r"""uefi-repack-v2aligned.py — 把 UEFI payload（BootShim + FD）打成一个
 
 ## 为什么需要这个脚本（2026-11-03/04 定论）
 
-ABL 对 `fastboot boot` 的镜像有两条完全不同的结局（`reports/uefi-posctrl-20261103-summary.md` §2）：
+ABL 对 `fastboot boot` 的镜像有两条完全不同的结局（`archive/20261219-reports-old/uefi-posctrl-20261103-summary.md` §2）：
 
   * **0.056 s + `usb_read failed`**  = 头校验阶段就被否掉，载荷从未执行（我们 11-01 起那批 v0 件）；
   * **Sending 1.4–1.9 s + `Booting OKAY ~10.1 s` + DRAM 被改写** = ABL 真的跳进去了。

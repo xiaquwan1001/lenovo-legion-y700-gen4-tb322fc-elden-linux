@@ -1,5 +1,5 @@
 #!/bin/sh
-# ★ STALE 头注（2026-11-23，D5 批 4 / reports/scripts-hardening-4-20261123.md §2）：**保留为取证指针，不归档**。
+# ★ STALE 头注（2026-11-23，D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §2）：**保留为取证指针，不归档**。
 #   不归档的理由：RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md:146 + TASKS/README.md 把本件当「卡 BL 后一条命令恢复」的
 #   入口；它是 2026-11-17/18 那次**真恢复成功**的现场驱动程序（不可重建的一次性经验）。
 #   ❗ 再启用硬约束（qdl 全 LUN 覆写是全仓最高危动作之一）：必须先过 `scripts/rawprogram-preflight.py`

@@ -81,7 +81,7 @@
 |---|---|---|---|
 | `reports/artifacts/uefi-dxe{,2..11}-20261104/` 下 77 个二进制载荷（`SM8750_EFI.fd`、`bootpayload.bin`、`kernel.bin`、`lenovo-y700g4-v3.img`、`payload-v2aligned.bin{,.gz}`、`uefi-v0.img`）打包后删除原件 | 236 200 182 B → bundle **45 868 877 B**，净释放 **≈172 MiB** | `backup/artifacts-bundle-20261105/uefi-dxe-20261104-binaries.tar.zst`（`zstd -t` OK；77 成员）+ `SHA256SUMS.all`（77 行，逐件 sha）；原目录文本三件（`build.log`/`manifest.txt`/`SHA256SUMS`）与 `BootShim.bin` 留原处 | 抽检 1 件端到端 sha 一致（`ce766c5b…` = dex5 `SM8750_EFI.fd`） |
 
-**裁决理由**：这 11 份是 UEFI DXE 二分的中间载荷（每目录 7 件同名、内容跨目录高度重复），终态结论与构建配方已在 `reports/uefi-payload-execution-20261104.md` 等报告；打包后仍可逐件按 sha 复现，等于零证据损失。
+**裁决理由**：这 11 份是 UEFI DXE 二分的中间载荷（每目录 7 件同名、内容跨目录高度重复），终态结论与构建配方已在 `archive/20261219-reports-old/uefi-payload-execution-20261104.md` 等报告；打包后仍可逐件按 sha 复现，等于零证据损失。
 
 ### 6.2 裁决为「不删」（本轮及可预见期）
 

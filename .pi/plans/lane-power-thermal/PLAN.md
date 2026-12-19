@@ -23,19 +23,19 @@ GPU `min_freq` 525→160 MHz 的 A/B **无收益**（+288.0 vs +289.3 mA，差 0
 
 ## 3. 判据
 
-- 上机窗顺序（源：`reports/power-on-demand-20261125.md`）：先跑其 §1.0 只读普查（`/tmp/pm-census.txt`）与阶段 1.0/1.1，
+- 上机窗顺序（源：`archive/20261219-reports-old/power-on-demand-20261125.md`）：先跑其 §1.0 只读普查（`/tmp/pm-census.txt`）与阶段 1.0/1.1，
   再用 `.pi/plans/2026-11-25-device-power-management.md` §3 序列。
 - 驻留时长只认 dmesg `PM: suspend entry/exit` 单调时钟差；`suspend_stats/*_hw_sleep` 恒 0（x86 PMC 专用）**不可当驻留时长**。
 - 功耗差分口径：屏亮 199.5 ± 24.7 mA ↔ 屏灭 1050.5 ± 19.1 mA（4.41/4.44 V）⇒ Δ ≈ 851 mA ≈ 3.76 W；插线时只得差分，绝对值需拔线（需批准）。
 - 测温口径：55 zone 全 `step_wise`，4 个 cooling_device `cur_state` 全 0、`scaling_max_freq` 未降、dmesg 命中 0 ⇒ 「无限流」判据；
-  `CONFIG_THERMAL_STATISTICS=n` ⇒ `cooling_device*/stats` 不可用（替代判据见 `reports/power-thermal-audit-20261202.md`）。
+  `CONFIG_THERMAL_STATISTICS=n` ⇒ `cooling_device*/stats` 不可用（替代判据见 `archive/20261219-reports-old/power-thermal-audit-20261202.md`）。
 - 空载频率判据：`time_in_state` 60 s 差分（瞬时 `scaling_cur_freq` 恒显 2227200 是采样自扰，不得用来判空载）。
 
 ## 4. 指针
 
 - 源：`TASKS/dim/D11.md`（L7 + ★2026-12-02 发热复查 / 电源体检 / EAS A/B 三节）。
-- 报告：`reports/thermal-baseline-20261125.md`、`reports/suspend-s2idle-20261125.md`、`reports/gpu-minfreq-ab-20261125.md`、
-  `reports/power-on-demand-20261125.md`、`reports/device-thermal-check-20261202.md`、`reports/power-thermal-audit-20261202.md`、
-  `reports/eas-capacity-ab-20261202.md`；计划件 `.pi/plans/2026-11-25-device-power-management.md`。
+- 报告：`archive/20261219-reports-old/thermal-baseline-20261125.md`、`archive/20261219-reports-old/suspend-s2idle-20261125.md`、`archive/20261219-reports-old/gpu-minfreq-ab-20261125.md`、
+  `archive/20261219-reports-old/power-on-demand-20261125.md`、`archive/20261219-reports-old/device-thermal-check-20261202.md`、`archive/20261219-reports-old/power-thermal-audit-20261202.md`、
+  `archive/20261219-reports-old/eas-capacity-ab-20261202.md`；计划件 `.pi/plans/2026-11-25-device-power-management.md`。
 - 迁移盘点：`reports/paradigm-migration-inventory-20261208.md` §1（D11 行）。
 - 明确不做（源文件口径）：`deep` 睡眠、强制 OSI、`powersave`、USB autosuspend、UFS/interconnect 手调、本轮去 `clk_ignore_unused`。

@@ -2,7 +2,7 @@
 
 > 2026-12-05 13:17–13:20 CST。**零写盘**：未写分区、未 `pm clear`、未重装、未改 cell root、未改 image/cell.json；设备侧仅 debugfs/tracefs 临时位（已 `TRACE_CLEANED` 写回）+ `/tmp` 临时件（已删）；宿主侧只写本报告与 `out/limbus-t57-20261205/`。
 > 设备锁：`scripts/device-lock.sh -w 300`（lib-device-lock fd 9，整笔持有），窗口 **2026-12-05 13:17:41 – 13:19:54 CST**，期间全部命令在锁内串行执行，结束自然释放。入口 = `ssh elden`（用户级）/ `ssh elden-root`（root）→ `adb -s 10.177.0.2:5555`（全程带 `-s`；`MDX5T…` 未触碰）。
-> 派单 = `.pi/plans/2026-12-05-第十八轮-精简-文档核实-ATL-与-limbus/LANE-d.md`；前置 = `TASKS/next/T57.md`、`reports/t57-r1-mounts-20261130.md`（mounts 已否证）、`reports/limbus-syscall-20261129.md`（判定线程 Thread-3、~100 ms 窗口）、`reports/t57-mounts-next-experiment-20261130.md`。
+> 派单 = `.pi/plans/2026-12-05-第十八轮-精简-文档核实-ATL-与-limbus/LANE-d.md`；前置 = `TASKS/next/T57.md`、`archive/20261219-reports-old/t57-r1-mounts-20261130.md`（mounts 已否证）、`archive/20261219-reports-old/limbus-syscall-20261129.md`（判定线程 Thread-3、~100 ms 窗口）、`archive/20261219-reports-old/t57-mounts-next-experiment-20261130.md`。
 
 ## §0 结论先行
 

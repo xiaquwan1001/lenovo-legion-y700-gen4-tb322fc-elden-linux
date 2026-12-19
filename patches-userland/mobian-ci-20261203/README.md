@@ -1,6 +1,6 @@
 # mobian-ci-20261203 — 我方 salsa fork 的 CI/打包面小修（未推）
 
-来源 = `reports/mobian-ci-failure-20261203.md`（2026-12-03 lane 定因）与父代理实测。
+来源 = `archive/20261219-reports-old/mobian-ci-failure-20261203.md`（2026-12-03 lane 定因）与父代理实测。
 
 | 件 | 内容 | 判据 |
 |---|---|---|
@@ -11,4 +11,4 @@
 ## 未推的原因
 
 本机**没有 salsa.debian.org 的凭据**（`secret-tool lookup host salsa.debian.org` rc=1；`git credential fill` 无返回；`~/.config/pi-auto/tokens.env` 只有 `GITLAB_TOKEN`/`GH_TOKEN`）。
-⇒ 需要用户给一把 salsa PAT（放进 `~/.config/pi-auto/tokens.env`，形如 `SALSA_TOKEN=`，0600），或由用户手动做三件（见 `reports/mobian-ci-actions-20261203.md` §2）。
+⇒ 需要用户给一把 salsa PAT（放进 `~/.config/pi-auto/tokens.env`，形如 `SALSA_TOKEN=`，0600），或由用户手动做三件（见 `archive/20261219-reports-old/mobian-ci-actions-20261203.md` §2）。

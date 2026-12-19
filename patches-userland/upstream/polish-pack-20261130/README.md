@@ -8,7 +8,7 @@
 > 输入来源：`patches-userland/upstream/mr-style-audit-20261130.md`（风格/长度基准）、
 > `rewrites/{phosh-2005,stevia-344}.md`（收敛稿）、`assisted-by-plan-20261130.md`（披露位置）、
 > `patches-userland/phosh-appmenu-20261130/pms-placement.md` §6（issue 草稿）、
-> `reports/upstream-issues-mining-20261130.md` §0（官方政策五条）。
+> `archive/20261219-reports-old/upstream-issues-mining-20261130.md` §0（官方政策五条）。
 
 ## 0. 五个待投对象（按此顺序做，前面的做完再往下）
 

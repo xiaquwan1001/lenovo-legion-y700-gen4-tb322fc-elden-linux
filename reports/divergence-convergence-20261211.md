@@ -23,7 +23,7 @@
 ## 2 rpmhpd：删掉只在本树存在的 `presync_floor` 死码（K5）
 
 - **事实**：`presync_floor` 是本树独有（上游 7.4 无该字段）；U3 已判**不可达**（`gfx`/`gmxc` 在
-  `pm_genpd_summary` 里 0 consumer，GPU 走 GMU/AOP 不经 rpmpd，见 `reports/u3-rpmhpd-presync-floor-20261027.md`）。
+  `pm_genpd_summary` 里 0 consumer，GPU 走 GMU/AOP 不经 rpmpd，见 `archive/20261219-reports-old/u3-rpmhpd-presync-floor-20261027.md`）。
 - **本机做法**（`d43934de2`）：删字段、文档、两个初始化项与 `rpmhpd_aggregate_corner()` 的 `else if` 分支。
 - **判据**：删后 `drivers/pmdomain/qcom/rpmhpd.c` 与 pristine `7.3.6`（`41f5cbb1b`）**逐字节相同**；
   `kbuild drivers/pmdomain/qcom/rpmhpd.o` rc=0。上机判据 = `pm_genpd_summary` 无新增 `sync_state pending`。
@@ -56,7 +56,7 @@ greetd.service loaded failed failed   (每 6 s 一轮)
 ```
 
 **因**：当时在机内核报 `0x44050001`（`a6726a2de`），而 forky 的 Mesa 26.2.8-2 与 26.2.7 一样**不认 830v1**
-⇒ 与 `reports/vk198-736-persist-20261129.md` §1 的 A/B 完全一致。此前能跑是因为盘上那两枚是**自编件**
+⇒ 与 `archive/20261219-reports-old/vk198-736-persist-20261129.md` §1 的 A/B 完全一致。此前能跑是因为盘上那两枚是**自编件**
 （`libgallium` 24 773 816 B / `libEGL` 464 552 B），dpkg 视角一直是「被 divert 顶掉的本地件」。
 
 **教训**（写进清单与 B6 口径）：`dpkg -V` 报 `missing …dpkg-dist` 时，**不能**据此认为「当前文件是发行版原件」——
@@ -98,7 +98,7 @@ rename 型 divert 的目标缺失只说明原件丢了，`/usr` 下那份可能�
 ⇒ 判定：**今天没有上游件可换**（两条都还没合）。真风险是「下次抬基线时，这 11 贴要在新形状上重贴」。
 做法（写进重放清单，不是本轮动作）：抬到 7.4/7.5 时**先取上游 iris 为基**（含 UBWC 门控），再把 1222157 的
 11 贴按新版 `formats[]`/`crop` 形状重贴，最后贴 colorspace 那 4 行；判据 = `framemd5` 90/90 与软解一致
-（方法见 `reports/iris-backport-1222157-20261127.md` §2.3）。
+（方法见 `archive/20261219-reports-old/iris-backport-1222157-20261127.md` §2.3）。
 
 ## 7 phosh T120 区（U2）：上游已同向修，本地已回滚 ⇒ 结项
 

@@ -11,4 +11,4 @@
   2. `rootfs/cross-aarch64.ini` 写死 `--sysroot=/TB322FC/out/sysroot-arm64`（本机不存在）⇒ 另建 `rootfs/cross-aarch64-gmobile.ini`。
   3. Debian trixie 的 GLib 头**不在** `libglib2.0-dev`（那只是 57 KB 元包，只有 gdb 脚本），实际在 `libgio-2.0-dev`；`gio-2.0.pc` 还会层层要 `libsysprof-capture-4-dev` → `libmount-dev` → `libselinux1-dev`/`uuid-dev` → `libblkid-dev`/`libsepol-dev`。少一个就 `Dependency lookup … found: NO`。
   4. GCC 的 `--sysroot` **不作用于 `-I`**：手写交叉编译命令行时要另设 `PKG_CONFIG_SYSROOT_DIR=<sysroot>`，只设 `PKG_CONFIG_LIBDIR` 会读到宿主 `/usr/include`。
-- 复现：`reports/gmobile-t34-build-deploy-20261128.md`（§1 构建 / §3 验收数据 / §4 阈值推导）。
+- 复现：`archive/20261219-reports-old/gmobile-t34-build-deploy-20261128.md`（§1 构建 / §3 验收数据 / §4 阈值推导）。

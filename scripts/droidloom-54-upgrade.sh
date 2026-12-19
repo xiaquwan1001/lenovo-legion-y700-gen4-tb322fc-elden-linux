@@ -6,13 +6,13 @@
 #   sh droidloom-54-upgrade.sh --rollback   # 回滚到最近一次备份
 #   sh droidloom-54-upgrade.sh --check      # 只跑判据（只读），不动系统
 #
-# 2026-12-02 修 004 判据（缺陷分析见 reports/droidloom-upgrade-55-prep-20261202.md §1）：
+# 2026-12-02 修 004 判据（缺陷分析见 archive/20261219-reports-old/droidloom-upgrade-55-prep-20261202.md §1）：
 #   原脚本把 droidloom-package-helper 当「无补丁包内件」装上游原件（004-runuser-sbin-path
 #   被抹）；现 helper 必须来自 $PKG_DIR/host-bins/（我们带 004 的编译件），且新增判据 8
 #   校验 /usr/lib/droidloom/droidloom-package-helper（droidloomctl.rs:533,552 真实调用路径）
 #   strings 含 /usr/sbin/runuser。判据函数 check_helper_004 可单测（正反例见报告 §3）。
 #
-# 依据：reports/droidloom-54-device-window-20261129.md（ABI 8 vs 9 真因与回滚实测）
+# 依据：archive/20261219-reports-old/droidloom-54-device-window-20261129.md（ABI 8 vs 9 真因与回滚实测）
 #       PITFALLS/sessions/612-droidloom-host-bins-need-matching-runtime.md
 # 纪律：POSIX sh；不停系统级无关服务；备份先于任何写入。
 set -eu
@@ -106,7 +106,7 @@ install_new() {
   done
   # package-helper：**必须装我们带 004 的编译件**（host-bins 里），不是包内件。
   # 真实调用路径 = /usr/lib/droidloom/droidloom-package-helper（droidloomctl.rs:533,552），
-  # /usr/bin 同名件一并覆盖，避免双份不一致（reports/droidloom-upstream-lane-20261130.md U1）。
+  # /usr/bin 同名件一并覆盖，避免双份不一致（archive/20261219-reports-old/droidloom-upstream-lane-20261130.md U1）。
   [ -f "$PKG_DIR/host-bins/droidloom-package-helper" ] ||
     die "缺 $PKG_DIR/host-bins/droidloom-package-helper（004 补丁件必须随物料提供）"
   check_helper_004 "$PKG_DIR/host-bins/droidloom-package-helper" ||

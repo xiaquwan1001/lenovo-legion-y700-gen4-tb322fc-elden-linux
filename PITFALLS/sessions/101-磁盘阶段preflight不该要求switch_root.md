@@ -38,6 +38,6 @@ PID 1 的 `exec /bin/sh` 拿不到 tty（`/bin/sh: 0: can't access tty`）⇒ �
 
 ## 证据
 
-`reports/m6-switch-root-breakpoint-resolved-20261026.md`（逐字 trace + 目标根工具核对表）、
+`archive/20261219-reports-old/m6-switch-root-breakpoint-resolved-20261026.md`（逐字 trace + 目标根工具核对表）、
 `TASKS` T19、`initramfs/init`（`root_phase_disk` / `have_applet` / `SWITCH_ROOT_CMD`）、
 `scripts/test-init-preflight.sh`、`rootfs/debian/stage.sh` 门禁 I。

@@ -39,4 +39,4 @@ python3 scripts/slot-attr.py show
 再谈「偏离 = 失败标志」。只拿设备自己两次 dump 对比，无法区分「OEM 编码」与「运行时打的标志」。
 
 证据：`backup/official-rom-15.10.259/gpt_main4.bin`、`gpt_backup4.bin`（原厂）、`backup/HA2EXB0E-16+512/edl-20261118/gpt4-primary.bin`（11-17 设备态）、
-`backup/lun4-gpt-20261101/lun4-gpt-primary.bin`、`scripts/slot-attr.py` 头注释（位定义）、`reports/script-audit-edl-20261118.md`。
+`backup/lun4-gpt-20261101/lun4-gpt-primary.bin`、`scripts/slot-attr.py` 头注释（位定义）、`archive/20261219-reports-old/script-audit-edl-20261118.md`。

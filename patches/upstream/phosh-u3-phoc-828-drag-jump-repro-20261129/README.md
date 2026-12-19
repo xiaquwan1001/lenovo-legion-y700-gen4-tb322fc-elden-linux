@@ -1,6 +1,6 @@
 # U3 — phoc `!828`：补「1904×3040 触摸屏上的拖拽接受跳变」实测（T29 U3）
 
-> **来源**：`reports/phosh-gestures-assessment-20261128.md` §4.1（!828 行）、§5（P3）、§6（U3）。
+> **来源**：`archive/20261219-reports-old/phosh-gestures-assessment-20261128.md` §4.1（!828 行）、§5（P3）、§6（U3）。
 > **状态**：**BLOCKED** —— 文案骨架齐，**缺一份设备实测数据**（跳变位移量/曲线或慢动作视频）。
 > 本 lane 无设备授权、无设备窗 ⇒ **不编造任何数值**；`mr-draft.md` 里所有测量位点都是显式占位符。
 > **形态**：`World/Phosh/phoc` **MR 评论（复现数据补充）**，不是新 MR、不是 issue。
@@ -24,9 +24,9 @@
 | 项 | 现状 |
 |---|---|
 | 代码级 | **有**：0.46 的接受阈值/追帧语义（`gesture-swipe.c:21`、`clear_backlog()` `:96-112`），且 `CAPTURE_THRESHOLD_MS` 与 phoc `view.c:28` 的 150 ms 淡入同值（两处共用一个数，容易混） |
-| 现象级（本机） | **仅定性**：`reports/phosh-gestures-assessment-20261128.md` §5 P3 记「本机 phoc 0.46 无补偿」，**未测位移量** |
+| 现象级（本机） | **仅定性**：`archive/20261219-reports-old/phosh-gestures-assessment-20261128.md` §5 P3 记「本机 phoc 0.46 无补偿」，**未测位移量** |
 | 设备/分辨率 | 有：`card0-DSI-1` **1904×3040**、`scaling-factor=0`（自动缩放）、phoc 0.46.0-1、wlroots 0.18.2-3（`reports/artifacts/phosh-gestures-20261128/device-probe.log`） |
-| 人眼判定 | `reports/phosh-gestures-assessment-20261128.md` §5.1 / §9：跳变**是否可感**属「需设备窗 + 人目视」，**未判** |
+| 人眼判定 | `archive/20261219-reports-old/phosh-gestures-assessment-20261128.md` §5.1 / §9：跳变**是否可感**属「需设备窗 + 人目视」，**未判** |
 | 结论 | ⇒ **能给上游的是「这台设备 + 这个分辨率 + 这套缩放」的复现面与量化数据，而这一半还没取** |
 
 ## 3. 拟改文件与函数
@@ -102,7 +102,7 @@ phosh 侧 **不能**修（它只是被同步的一方）；`!806`（user-driven 
 | R1 | 跳变位移量（`jump_px`）与可感性 | **BLOCKED** | 一次设备窗：B1 或 B2 任一条跑通 + 人目视一句 |
 | R2 | `!828` 在 1904×3040 自动缩放下是否已足够（= 后续是否要开新 issue） | **未证实** | 需升到含 !828 的 phoc（≥0.60 或自 backport）后复测 |
 | R3 | 「`CAPTURE_THRESHOLD_MS` 150 ms 与 `view.c` 淡入 150 ms 是否同一参数」 | 未证实（数值相同，语义不同；0.46 `gesture-swipe.c:21` vs `view.c:28`） | 读 !828 上下文即可，不需设备 |
-| R4 | 本机 phoc 0.46 的 drag 路径精确行号（`cursor.c:1028-1120`） | 沿用 `reports/gesture-animation-feasibility-20261128.md` 的「未复验」标注 | 一次 grep（本 lane 未做） |
+| R4 | 本机 phoc 0.46 的 drag 路径精确行号（`cursor.c:1028-1120`） | 沿用 `archive/20261219-reports-old/gesture-animation-feasibility-20261128.md` 的「未复验」标注 | 一次 grep（本 lane 未做） |
 
 ## 8. 复现（只读）
 

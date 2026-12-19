@@ -2,7 +2,7 @@
 
 > 对象 = `xdg-nav-v2.xml`（内容名 `navigation_intent_v1`，文件原名 xdg-nav 沿用本仓历史）。
 > 判据来源 = 上游 `wayland-protocols` main 快照的 `README.md` / `GOVERNANCE.md`（本机 `/tmp/wpsrc`，2026-12-08 取）
-> + 本仓 `reports/gesture-protocol-references-20261201.md`、`reports/wayland-nav-protocol-draft-20261203.md`。
+> + 本仓 `archive/20261219-reports-old/gesture-protocol-references-20261201.md`、`archive/20261219-reports-old/wayland-nav-protocol-draft-20261203.md`。
 > 每条 = 判据 / 本稿实况 / 结论。**未通过的条目不粉饰**。
 
 ---
@@ -16,7 +16,7 @@
 
 ## 2. 命名（命名空间 / 接口名 / 文件名 / 版本后缀）
 
-- **判据**：GOVERNANCE §2.1.3 = `xdg_` 给「让客户端把 surface 当窗口配置、影响其管理」；§2.1.4 = `wp_` 给 plumbing；README「Interface naming convention」= 接口同词干 + `_v1`；文件名 = 目录/短名 + `-vN`，不带前缀（`reports/wayland-nav-protocol-draft-20261203.md` §6 对 1.49 快照实测 `find -name 'wp-*.xml'` = 0 例）。
+- **判据**：GOVERNANCE §2.1.3 = `xdg_` 给「让客户端把 surface 当窗口配置、影响其管理」；§2.1.4 = `wp_` 给 plumbing；README「Interface naming convention」= 接口同词干 + `_v1`；文件名 = 目录/短名 + `-vN`，不带前缀（`archive/20261219-reports-old/wayland-nav-protocol-draft-20261203.md` §6 对 1.49 快照实测 `find -name 'wp-*.xml'` = 0 例）。
 - **实况**：v1 用 `xdg_nav_v1` + `xdg_navigation_v1`（词干不一致、`xdg_` 与我们「不绑 xdg-shell」的结论冲突）。v2 = `wp_navigation_intent_manager_v1` + `wp_navigation_intent_v1`，同词干 + `_manager`；提交路径改为 `staging/navigation-intent/navigation-intent-v1.xml`（+ `README` 带 Maintainers，`meson.build` 一行 `'navigation-intent': {'v1': []}`）。本机文件名 `xdg-nav-v2.xml` 是仓内历史名，**投 MR 时改**。
 - **存疑（不掩饰）**：`wp_` vs `xdg_` 是对 GOVERNANCE §2.1.3/2.1.4 的判断题；若维护者认为「可用性上报 = 影响窗口管理」则应改 `xdg_`，改动 = 前缀 + 依赖行，形状不变。
 - **结论**：✅ 通过（命名空间归属列为待裁决，非阻塞）。

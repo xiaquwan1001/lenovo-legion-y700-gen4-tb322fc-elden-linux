@@ -1,6 +1,6 @@
 # PITFALLS 193 — flashed 形态判据的五个坑（2026-11-10 实测）
 
-> 索引见 `PITFALLS/README.md` 表尾 #593–#597；正文来源 = `reports/uefi-p69-flashed-and-vbmeta-20261110.md`。
+> 索引见 `PITFALLS/README.md` 表尾 #593–#597；正文来源 = `archive/20261219-reports-old/uefi-p69-flashed-and-vbmeta-20261110.md`。
 
 ## #593 计时判据只能作**正控**，不能作反证（硬复位会把它剪断）
 
@@ -46,7 +46,7 @@ Linux 又起不来 ⇒ **bl 里读不到 logfs**，只有回 Linux 才能 `dd`�
 ## #597 解读 logfs 前先数**记录条数与固件版本**：别把历史记录当本轮的
 
 本轮早先据 `logfs-p67-flashed.bin` 得出「2 条记录、`[3806]` 与 `[12984]` 属同一次启动、中间 9 s 空窗」，
-并写进了 `reports/uefi-p67-flash-trial-20261110.md` §3。复数是 **10 条**（每 64 KiB 一条），
+并写进了 `archive/20261219-reports-old/uefi-p67-flash-trial-20261110.md` §3。复数是 **10 条**（每 64 KiB 一条），
 且 blk1–blk9 的 `UEFI Ver = 6.0.250606…` 而当前固件是 `6.0.260611…` ⇒ **那 9 条是旧固件时期的历史记录**。
 ⇒ 「9 s 空窗 + 回退 `_b`」不是一次启动内的回退，而是**一发失败尝试的寿命**（与 §593 测出的 ≈10 s 吻合）。
 
@@ -69,7 +69,7 @@ Linux 又起不来 ⇒ **bl 里读不到 logfs**，只有回 Linux 才能 `dd`�
 走「哈希不匹配 = 校验失败」分支（屏上那 5 s 警告）⇒ **不交棒**。
 
 - 纪律：在**过这道墙之前**问「我们的固件跑到哪一层」是无效问题；先让 `_a` 用与 `_b` 同样的「校验关闭」口径。
-- 见 `TASKS §5`「2026-11-10（晚，p69/R70 + 金标准对照）」块、`reports/uefi-p69-flashed-and-vbmeta-20261110.md` §4。
+- 见 `TASKS §5`「2026-11-10（晚，p69/R70 + 金标准对照）」块、`archive/20261219-reports-old/uefi-p69-flashed-and-vbmeta-20261110.md` §4。
 
 ## #599 判别「谁的责任」最省的一发 = **把正在跑的槽逐字节刷进另一槽**
 
@@ -89,19 +89,19 @@ Linux 又起不来 ⇒ **bl 里读不到 logfs**，只有回 Linux 才能 `dd`�
 
 ## 索引回填（编号 242）：588 flashed 失败先刷已知能跑的对照件
 
-**#242** flashed 形态失败时先刷「同形态下已验证可用」的对照件，再谈是哪个补丁的锅：2026-11-09 当天 7 次写 `boot_a` 全败，刷回 `p60` 才发现对照件同样失败 ⇒ 前面几发「换补丁」全部无效（白烧约 2 h）。判据纪律：A/B 的 B 必须同形态已验证；没有对照，失败只能归因到「形态」。原文：reports/uefi-p63-p66-beacon-20261109.md
+**#242** flashed 形态失败时先刷「同形态下已验证可用」的对照件，再谈是哪个补丁的锅：2026-11-09 当天 7 次写 `boot_a` 全败，刷回 `p60` 才发现对照件同样失败 ⇒ 前面几发「换补丁」全部无效（白烧约 2 h）。判据纪律：A/B 的 B 必须同形态已验证；没有对照，失败只能归因到「形态」。原文：archive/20261219-reports-old/uefi-p63-p66-beacon-20261109.md
 
 ## 索引回填（编号 249）：595 oem sbread 只存在于我们自己的 UEFI fastboot
 
-**#249** stock ABL 上 `oem sbread:0:20` / `oem sbread 0 20` 都 `FAILED (remote: 'unknown command')`（该命令由 `20261104R21-hostdiag` 加给我们自己的 UEFI）。失败发结局若停在 ABL ⇒ bl 里读不到 logfs ⇒「写标记→尝试→bl 读回」类探针在本机不成立。原文：reports/uefi-p69-flashed-and-vbmeta-20261110.md
+**#249** stock ABL 上 `oem sbread:0:20` / `oem sbread 0 20` 都 `FAILED (remote: 'unknown command')`（该命令由 `20261104R21-hostdiag` 加给我们自己的 UEFI）。失败发结局若停在 ABL ⇒ bl 里读不到 logfs ⇒「写标记→尝试→bl 读回」类探针在本机不成立。原文：archive/20261219-reports-old/uefi-p69-flashed-and-vbmeta-20261110.md
 
 ## 索引回填（编号 250）：596 别拿振动当判据：FV 里没有 haptic 驱动
 
-**#250** `grep -ci haptic build.log`=0、FD strings 无匹配 ⇒「一短一长」两下来自 stock 固件（logfs 里 `I2CHapticDxe: aw ram play` 属原厂 UEFI），只能当「发生了几次启动尝试」的时钟。想用外设当判据，先 grep 自己的 FV 里有没有那个组件。原文：reports/uefi-p69-flashed-and-vbmeta-20261110.md
+**#250** `grep -ci haptic build.log`=0、FD strings 无匹配 ⇒「一短一长」两下来自 stock 固件（logfs 里 `I2CHapticDxe: aw ram play` 属原厂 UEFI），只能当「发生了几次启动尝试」的时钟。想用外设当判据，先 grep 自己的 FV 里有没有那个组件。原文：archive/20261219-reports-old/uefi-p69-flashed-and-vbmeta-20261110.md
 
 ## 索引回填（编号 251）：597 读 logfs 前先数条数+看固件版本
 
-**#251** 曾把 p67 的 8 MiB 数成「2 条记录、同一次启动、中间 9 s 空窗」写进报告；实为 **10 条**，blk1–9 是 `6.0.250606` 旧固件历史（当前 `6.0.260611`）⇒ 那段「回退 `_b`」其实是一发失败尝试的寿命（≈10 s，与 #593 吻合）。判据：`grep -c 'Booting from slot'` + 每条抽 `UEFI Ver`/`KeyPress`。原文：reports/uefi-p69-flashed-and-vbmeta-20261110.md
+**#251** 曾把 p67 的 8 MiB 数成「2 条记录、同一次启动、中间 9 s 空窗」写进报告；实为 **10 条**，blk1–9 是 `6.0.250606` 旧固件历史（当前 `6.0.260611`）⇒ 那段「回退 `_b`」其实是一发失败尝试的寿命（≈10 s，与 #593 吻合）。判据：`grep -c 'Booting from slot'` + 每条抽 `UEFI Ver`/`KeyPress`。原文：archive/20261219-reports-old/uefi-p69-flashed-and-vbmeta-20261110.md
 
 ## 索引回填（编号 252）：598 同镜像 _a/_b 差异先比 vbmeta Flags
 

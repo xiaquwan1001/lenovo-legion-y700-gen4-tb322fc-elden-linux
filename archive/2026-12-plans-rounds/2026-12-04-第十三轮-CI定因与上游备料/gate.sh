@@ -22,15 +22,15 @@ case "${1:---all}" in
   *) echo "usage: $0 [--lane <lane>]"; exit 2 ;;
 esac
 
-REP_A=reports/t106-mobian-ci-20261204.md
+REP_A=archive/20261219-reports-old/t106-mobian-ci-20261204.md
 REP_B1=reports/d10-monitor-20261204-h.md
 REP_B2=reports/bot-review-sweep-20261204-h.md
 DIR_C=patches/upstream/arm-smmu-preserve-mask-v0-20261204
-REP_C=reports/m-series-preserve-mask-prep-20261204.md
-REP_D=reports/t82-remaining-ledger-20261204.md
-REP_E=reports/preserve-abi-upstream-research-20261204.md
+REP_C=archive/20261219-reports-old/m-series-preserve-mask-prep-20261204.md
+REP_D=archive/20261219-reports-old/t82-remaining-ledger-20261204.md
+REP_E=archive/20261219-reports-old/preserve-abi-upstream-research-20261204.md
 DIR_F=patches/upstream/arm-smmu-qcom-smr-mask-20261204
-REP_F=reports/d9-arm-smmu-qcom-smr-mask-prep-20261204.md
+REP_F=archive/20261219-reports-old/d9-arm-smmu-qcom-smr-mask-prep-20261204.md
 
 size_of() { stat -c%s "$1" 2>/dev/null || echo 0; }
 
@@ -126,7 +126,7 @@ lane_d() {
   grep -qE '代价|人日|工作量' "$REP_D" && ok "含代价列" || fail "缺代价列"
   # T82.md 必须真的追加了一节（标题+指针）
   grep -qE '^## .*余项细化' TASKS/next/T82.md && ok "T82.md 已追加「余项细化」节" || fail "T82.md 未见「余项细化」节"
-  grep -q 'reports/t82-remaining-ledger-20261204.md' TASKS/next/T82.md && ok "T82.md 指向本报告" || fail "T82.md 未指向本报告"
+  grep -q 'archive/20261219-reports-old/t82-remaining-ledger-20261204.md' TASKS/next/T82.md && ok "T82.md 指向本报告" || fail "T82.md 未指向本报告"
   # 边界：不许改台账真源与 patches
   # 2026-12-04 父代理改：lane f 本轮会在 patches/upstream 下出备件，故 lane d 的边界只看台账与 patches-userland
   local dirty; dirty=$(git status --porcelain -- versions/dt-conformance-ledger.tsv patches-userland 2>/dev/null)

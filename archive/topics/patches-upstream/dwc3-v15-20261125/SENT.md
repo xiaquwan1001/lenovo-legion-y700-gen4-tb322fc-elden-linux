@@ -10,7 +10,7 @@
 | 收件人 | To `Thinh.Nguyen@synopsys.com`；Cc `gregkh@linuxfoundation.org`, **`linux-usb@vger.kernel.org`**（v12–v14 缺的就是它）, `robh@`, `krzk+dt@`, `conor+dt@`, `devicetree@`, `linux-arm-msm@`, `linux-kernel@` |
 | 线程 | **新线程**（无 `In-Reply-To`/`References`；cover 正文说明 v14 被发了两次、v15 同时取代两批） |
 | 内容 | 1/3、2/3、3/3 与 v14 **diff 段 `cmp` 逐字节相同**（`git patch-id` = `aa6ed734239b` / `5688adec43ea` / `60721b9fb7fb`），只有 cover 是新的 |
-| Greg 两条要求 | ① 真机测过 → cover 的 `Testing on hardware` 段（g7a2 vs 日常核同轮对照，`reports/g7-routeA-dtfix-20261123.md` §8）；② 补 `linux-usb` → 已在 Cc |
+| Greg 两条要求 | ① 真机测过 → cover 的 `Testing on hardware` 段（g7a2 vs 日常核同轮对照，`archive/20261219-reports-old/g7-routeA-dtfix-20261123.md` §8）；② 补 `linux-usb` → 已在 Cc |
 
 ## lore 复核（独立于投递日志）
 

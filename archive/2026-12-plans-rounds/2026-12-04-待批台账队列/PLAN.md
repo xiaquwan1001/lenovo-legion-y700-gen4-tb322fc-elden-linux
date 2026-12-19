@@ -1,6 +1,6 @@
 # PLAN: 2026-12-04 待批台账队列（Q3）— `.pi/pending/ledger.jsonl` + `scripts/pending-queue.py`
 
-来源：本轮瓶颈分析结论「Q3 待批/等待触发器队列」。动机（数字）：`reports/pending-approvals-20261204.md`
+来源：本轮瓶颈分析结论「Q3 待批/等待触发器队列」。动机（数字）：`archive/20261219-reports-old/pending-approvals-20261204.md`
 把 21 条待办写成散文，其中 **4 条带日期触发器**（B1/B2 = 12-09；B3/B4 = 12-10）；散文台账的判据是
 「人有没有记得重读」，于是每天重写一版（12-03 → 12-04 逐条搬运），到点该做的事靠记性。
 
@@ -8,7 +8,7 @@
 
 | 项 | 读数 | 命令 |
 |---|---|---|
-| 散文台账条数 | A 3 / B 9 / C 4 / D 4 / E 7 = 27 条（含已结） | `grep -c '^| ' reports/pending-approvals-20261204.md` |
+| 散文台账条数 | A 3 / B 9 / C 4 / D 4 / E 7 = 27 条（含已结） | `grep -c '^| ' archive/20261219-reports-old/pending-approvals-20261204.md` |
 | 带日期触发器 | 4（12-09 两条、12-10 两条） | 同上 §B |
 | 外发批准台账 | `versions/send-approvals.tsv`（pending/approved + 内容指纹） | 头注 |
 | 收尾事务 | `scripts/close-txn.sh` 六步已上线（Q1） | `scripts/close-txn.sh` |

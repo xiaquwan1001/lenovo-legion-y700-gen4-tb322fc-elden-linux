@@ -38,4 +38,4 @@ grep -w msm_dsim_glb        /proc/kallsyms     # 模块参数 glb=
 ## 纪律
 
 - 会 `taint` 内核（`O`）并**改变可达代码路径** ⇒ 只用于取证。
-- 结论与用法见 `reports/q28-DOSSIER.md` §s、`TASKS/sessions/2026-10-22-Q28软件闩锁与link_configured误清.md`。
+- 结论与用法见 `archive/20261219-reports-old/q28-DOSSIER.md` §s、`TASKS/sessions/2026-10-22-Q28软件闩锁与link_configured误清.md`。

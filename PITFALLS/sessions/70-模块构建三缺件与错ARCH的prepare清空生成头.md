@@ -38,4 +38,4 @@ modinfo -F vermagic .probe/foo.ko     # 必须逐字等于在机 uname -r
 
 `gunyah_wdt.ko` 编成后 `modinfo -F vermagic` = `7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty SMP preempt mod_unload aarch64`，
 与在机 `uname -r` 逐字相同 ⇒ `insmod` 成功、驱动绑定 `gunyah-wdt`、`rmmod` 干净。
-见 `reports/gunyah-stage0-positive-20261024.md` §2。
+见 `archive/20261219-reports-old/gunyah-stage0-positive-20261024.md` §2。

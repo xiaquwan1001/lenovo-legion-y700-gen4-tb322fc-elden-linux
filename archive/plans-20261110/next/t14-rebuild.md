@@ -8,7 +8,7 @@
 ## 0. 一句话结论
 
 **任务书的现状前提已过时**：7 个 ELF 现在**全部可重建**（`ok=7 missing=0`），
-「4 ok / 3 missing」是 `reports/userland-service-inventory-20261025.md:122` 的快照，
+「4 ok / 3 missing」是 `archive/20261219-reports-old/userland-service-inventory-20261025.md:122` 的快照，
 而两个缺口在**同一天**的提交 `0e60a55`（2026-10-25「补齐两个构建缺口」）里已补。
 
 所以本轮真正缺的不是"补源/补 recipe"，而是**「可重建」的判据太弱**：
@@ -59,7 +59,7 @@ $ bash packaging/elden-userland/tools/verify.sh --rebuild         # 真编 4 个
 **缺口期证据（说明任务书前提的确切时点）**：
 
 ```console
-$ sed -n '53,58p' reports/userland-service-inventory-20261025.md   # 3 个 missing 的原始记录
+$ sed -n '53,58p' archive/20261219-reports-old/userland-service-inventory-20261025.md   # 3 个 missing 的原始记录
 | `ffrumble` | **静态** | ❌ **无源** |
 | `waydroid-sensord` | 动态 **musl** | ❌ 无 recipe |
 | `waydroid-sensord-udp` | 动态 **musl** | ⚠️ 有 Makefile，缺宿主交叉 recipe |
@@ -167,7 +167,7 @@ $ mv /tmp/ffrumble.sh packaging/elden-userland/build/      # 复原 ⇒ 立刻�
 
 1. **"可重建"不含"可复现字节"**：3 个 identical / 3 个 diff + 1 个 absent 的混合，随时有人误读成"漂移"。
    已写进 `build/README.md` 表格与 `sources.tsv:9` 口径，但 `TASKS/README.md:123` 与
-   `reports/userland-service-inventory-20261025.md:122` 两处**旧数字**仍在（本任务不改 SSOT 文档）。
+   `archive/20261219-reports-old/userland-service-inventory-20261025.md:122` 两处**旧数字**仍在（本任务不改 SSOT 文档）。
 2. **构建环境未钉版本**：chroot 是 `sid` + USTC 镜像，`g++`/`libgbinder` 一升级就可能改 sha。
    要真正"任何一台主机可重出同一字节"，需要给 `apt` 做快照 pin（未证方案，本轮未做）。
 3. **musl 变体缺失** ⇒ 现在**无法**在 Alpine 根上重建 HAL；Alpine 回退路线是断的（只有设备旧件）。

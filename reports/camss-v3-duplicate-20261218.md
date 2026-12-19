@@ -15,7 +15,7 @@
 ## 时序（为何漏掉）
 
 - 2026-11-22/23 Robert Ijtsma v1；2026-11-24 v2（Loic/Bryan R-b）；**2026-11-27 合入 `camss-next`**（`e7c03fedf123a`）。
-- 2026-11-25 本仓 `reports/dup-check-20261125.md` 只查了 camss csiphy，未查 `camss-next`，也未按函数名查 lore。
+- 2026-11-25 本仓 `archive/20261219-reports-old/dup-check-20261125.md` 只查了 camss csiphy，未查 `camss-next`，也未按函数名查 lore。
 - 2026-12-16T04:23Z 我方 v3 发出；Bryan 12-16T08:12Z 给 R-b；**12-18T11:23Z** 在 `camss-next` apply 时撞车，贴出冲突并指出 `e7c03fedf123a`。
 
 ## 已做动作

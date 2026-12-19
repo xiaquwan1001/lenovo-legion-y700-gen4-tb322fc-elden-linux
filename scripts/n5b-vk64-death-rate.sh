@@ -6,8 +6,8 @@
 #   TASKS §5 Q24 / G1-22），本脚本不再作为取样入口。只留作历史配方与 #288/#363 判据的原文出处；
 #   真要复活必须先读 PITFALLS #712（软路径 = `sync; systemctl reboot bootloader`，不再需要物理键）。
 #
-# 背景：reports/q24-n5-vk64-death-reproduced-20261015.md（第 2 发致死，n=2）
-#   对照：reports/q24-n2prime-both-arms-survive-20261015.md（M1-7.3 上 12 发全存活）
+# 背景：archive/20261219-reports-old/q24-n5-vk64-death-reproduced-20261015.md（第 2 发致死，n=2）
+#   对照：archive/20261219-reports-old/q24-n2prime-both-arms-survive-20261015.md（M1-7.3 上 12 发全存活）
 #
 # ★ 判据纪律（PITFALLS #288）：
 #   - 死活唯一可信判据 = /proc/sys/kernel/random/boot_id 是否变化
@@ -40,7 +40,7 @@ exec > >(tee -a "$LOG") 2>&1
 # 串口采集统一走 lib（relay 常驻日志 优先；#359）。死亡瞬间 dmesg 是 T5 唯一的完整记录。
 . "$(dirname "$0")/lib-serial-source.sh"
 
-# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / reports/scripts-hardening-4-20261123.md §3）
+# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §3）
 # 镜像 sha（--check 打印 + 认件）是**上机身份**⇒ buffered 读可能给「稳定但错」的页缓存副本
 # ⇒ 拿不到 O_DIRECT 就拒绝（rc=90）；降级取证：ODIRECT_SHA_ALLOW_BUFFERED=1（告警）。
 ODIRECT_SHA=${ODIRECT_SHA:-$ROOT/scripts/odirect-sha.py}
@@ -86,10 +86,10 @@ trap stop_serial EXIT
 SSH() { timeout 25 ssh -o StrictHostKeyChecking=no -o ConnectTimeout=8 -o BatchMode=yes "$DEV" "$@" 2>/dev/null; }
 FB()  { timeout 20 fastboot devices > /tmp/n5b-fbdev.txt 2>/dev/null; grep -q "${SER:-HA2EXB0E}" /tmp/n5b-fbdev.txt; }
 
-# ★ 审计批 1（2026-11-22，reports/scripts-audit-20261122.md §3）：`reboot2 bootloader` 已停用，
+# ★ 审计批 1（2026-11-22，archive/20261219-reports-old/scripts-audit-20261122.md §3）：`reboot2 bootloader` 已停用，
 #   软路径统一口径 = scripts/lib-soft-bootloader.sh（`sync; systemctl reboot bootloader`）。
 REBOOT_FB() { . "$(dirname "$0")/lib-soft-bootloader.sh"; TAB=$DEV SER=${SER:-HA2EXB0E} soft_to_bootloader "${1:-90}"; }
-# ★ 2026-11-24 更正（PITFALLS #712 + reports/linux-to-bl-vendor-reset-20261123.md §0）：
+# ★ 2026-11-24 更正（PITFALLS #712 + archive/20261219-reports-old/linux-to-bl-vendor-reset-20261123.md §0）：
 #   2026-11-21 的「#701：Linux→BL 三条软路径全灭」实测已作废（`reboot bootloader` 一直可用；
 #   旧错因 = 静态判据 + fail-closed 从未真发命令）。现在**先真发一次软路径**，真失败才停手要物理键。
 BL_NEED_PHYS='软路径本次未进 fastboot，需物理键（PITFALLS #712 仍是首选路径）'

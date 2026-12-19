@@ -53,4 +53,4 @@ sudo journalctl -u iio-sensor-proxy -b | grep -c ClaimAccelerometer   # 期望 �
   只是 `LightLevel`/`ProximityNear` 会持续变化 ⇒ 靠新的 `PropertiesChanged` 自愈；`mode=OFF` 这类「不变属性」
   才致命。上游真修法应是**name owner 变化时重建 `PhoshSensorProxyManager`**（`shell.c` 单点创建，4 个消费者共享），
   本轮为避免改 shell 生命周期先用消费者侧重试落地。
-- 关联：`#764`（代理侧 claim 竞态，同一族问题的另一半）；部署/迭代记录 = `reports/sensors-t52-deploy-20261128.md` §6、`reports/phosh-reclaim-patch-20261128.md` §9–§11。
+- 关联：`#764`（代理侧 claim 竞态，同一族问题的另一半）；部署/迭代记录 = `archive/20261219-reports-old/sensors-t52-deploy-20261128.md` §6、`archive/20261219-reports-old/phosh-reclaim-patch-20261128.md` §9–§11。

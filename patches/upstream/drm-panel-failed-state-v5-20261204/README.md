@@ -1,7 +1,7 @@
 # drm/panel: skip enable after a failed prepare — v2（2026-12-04，**已实发**）
 
 > 来源 = `0001` 已发版（patchwork **15051099**，`<20261203150951.261099-1-xiaqinghuan@mail.ustc.edu.cn>`）
-> 收到 sashiko-bot 3 条评审后的修法件；逐条判读见 `reports/panel-core-v4-sashiko-20261204.md`。
+> 收到 sashiko-bot 3 条评审后的修法件；逐条判读见 `archive/20261219-reports-old/panel-core-v4-sashiko-20261204.md`。
 > 本目录 = **已发件**（2026-12-04T01:12:10Z，见文末「投递事实」）。`SEND.sh` 已按 `SEND-TEMPLATE.sh`
 > 填好 send 段，仍受 preflight receipt + `send-approval` 批准两道硬门约束。
 
@@ -77,7 +77,7 @@ git -C /tmp/dmn apply         0001-drm-panel-skip-enable-after-a-failed-prepare.
 | 发送通道 | `SEND.sh --yes`（git-send-email 2.53.0 / USTC SMTP 465 SSL），`Result: 250` ×1，日志 `logs/sent-0001-panel-failed-prepare.txt` |
 | 门 | preflight receipt `reports/artifacts/send-preflight/drm-panel-failed-state-v5-20261204-20261204T011133Z.txt`（G1 apply@drm-misc-next `a5646fb8` / G2 claim / G3 checkpatch strict 0E / G4 rcpt 0 REJECTED / G5 msg-style 绿 / G6 订阅 confirmed）⇒ `VERDICT: OK`；`send-approval --status` = approved，指纹 `957a2ef6…`（与申请时一致） |
 | patchwork（发送后待归档） | 首发时按 msgid 查 `/api/1.2/patches/?msgid=…` 仍空；归档后补 id 与 URL |
-| 评审 | 已修 sashiko 3 条（v1 = `15051099`）：`[Medium] disable()`、`[Medium] prepare_failed 无锁`、`[Low] commit/doc`，判读见 `reports/panel-core-v4-sashiko-20261204.md` |
+| 评审 | 已修 sashiko 3 条（v1 = `15051099`）：`[Medium] disable()`、`[Medium] prepare_failed 无锁`、`[Low] commit/doc`，判读见 `archive/20261219-reports-old/panel-core-v4-sashiko-20261204.md` |
 
 ### 后续（`reports/bot-review-sweep-20261204-b.md` P2-1）
 

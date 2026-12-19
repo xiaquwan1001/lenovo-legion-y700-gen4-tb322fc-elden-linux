@@ -27,5 +27,5 @@ patchwork 现查（`api/1.2/patches/<id>/`）：
   - `[v2,2/2] 14928872` = 本目录 `0002`+`0003` 合并（pipeline stream on/off 抽 helper；
     **失败即 `camss_video_subdevs_set_stream(video, false)` 回退** = `0003` 的全部内容）
 - ⇒ 后续只跟 1197609 v2 的 review，**不要再投本目录任何一枚**（会与自己撞车）。
-- 全账：`reports/b2-camss-0003-recheck-20261113.md`；同时纠正 B2 原报告「10-29 已投且无反对 ⇒ 不重投」
+- 全账：`archive/20261219-reports-old/b2-camss-0003-recheck-20261113.md`；同时纠正 B2 原报告「10-29 已投且无反对 ⇒ 不重投」
   —— `handled-elsewhere` 的语义是「本项目不管」，不是「在审」。

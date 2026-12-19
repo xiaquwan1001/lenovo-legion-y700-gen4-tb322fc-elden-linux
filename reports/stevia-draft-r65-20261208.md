@@ -49,7 +49,7 @@ scripts/upstream-context-mining.py --project World/Phosh/phosh \
 
 ### 2.1 形态裁定 = **评论稿**，不做补丁
 
-草案 U3（`reports/d18-upstream-eval-20261130.md` §2.3）是**协议提案大纲**，不是 patch：
+草案 U3（`archive/20261219-reports-old/d18-upstream-eval-20261130.md` §2.3）是**协议提案大纲**，不是 patch：
 「给 pipe 加可选 surrounding-text / selection 字段」有 ≥3 种合理形状（stdin 前置行 / 额外 argv / 环境变量 + 一次 `set_surrounding_text` vfunc），
 选哪种是上游设计决定（#57 正文已经把它归到「DBus completer」名下）。按任务口径「设计稿 ⇒ 出评论稿而非假补丁」，
 本 lane **不生成 `*r65*.patch`**，改成：一句现状 + 两句缺失能力 + **一个**决定问题（pipe 先补 vfunc，还是等 DBus）。

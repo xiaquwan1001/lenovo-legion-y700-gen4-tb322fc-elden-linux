@@ -2,7 +2,7 @@
 
 # droidloom 54 本机补丁：旋转后合成空间不跟随（2026-11-30）
 
-对应 `reports/droidloom-rotation-20261130.md` R1 与上游
+对应 `archive/20261219-reports-old/droidloom-rotation-20261130.md` R1 与上游
 <https://github.com/denialwm/droidloom/issues/79>。
 
 ## 改了什么

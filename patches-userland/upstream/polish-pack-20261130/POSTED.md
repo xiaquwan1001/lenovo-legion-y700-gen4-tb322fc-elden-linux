@@ -59,7 +59,7 @@ curl -s -H "PRIVATE-TOKEN: $TOKEN" ".../merge_requests/2005/notes?sort=asc" | jq
 | 落点追问 | `POST /projects/19269/issues/127/notes` | note **`2951813`**，`13:24:18.804Z`，9 行 / 836 字符（含 `Assisted-by:`） |
 
 > 与草案的差异：草案原本要「新开一条 placement issue」，实际改为**复用已存在的 #127**（同一 bug 的 issue，11-29 就开着）——
-> 这是 `reports/upstream-open-issues-dedupe-20261130.md` 的纪律，也是 guidog「cut down the noise」的直接落实。
+> 这是 `archive/20261219-reports-old/upstream-open-issues-dedupe-20261130.md` 的纪律，也是 guidog「cut down the noise」的直接落实。
 > 文件 `stevia-closeout/{close-comment,issue-body,issue-title}` 仍在，`README.md` 已写明方案 A（复用 #127）是推荐路径。
 
 ### 5.2 `phosh!2005` 的 commit 补 `Assisted-by:` 并压短（force-push）

@@ -37,5 +37,5 @@ grep AMBA_ID /sys/bus/amba/devices/*/uevent
 
 ## 相关
 
-- 报告：`reports/capbatch-vk194-20261127.md` §6/§7；`DEVICE/CAPABILITIES.md` 表格行 13/15/16。
+- 报告：`archive/20261219-reports-old/capbatch-vk194-20261127.md` §6/§7；`DEVICE/CAPABILITIES.md` 表格行 13/15/16。
 - 同族教训：`PITFALLS #452`（门禁静默跳过）、`#681`（模块零自动加载 ⇒ 聚合永不 bind）。

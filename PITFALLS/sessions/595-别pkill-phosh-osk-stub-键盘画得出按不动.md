@@ -13,4 +13,4 @@
   桌面被顶掉。复原路径与本节相同：`systemctl restart greetd` + `uinput-touch swipe` 上滑解锁（约 25 s），
   之后复核 `systemctl --failed` = 0、`droidloom*` user unit 8 条 running、`/usr/local/bin/phosh-osk-stevia` sha 回原件。
   ⇒ 纪律：**任何要停 OSK 的实验，先写好「会话会被顶掉 + 复原命令」再动手**，并在同一轮里把复原读数贴进报告。
-  实例 = `reports/stevia-127-trace-20261201.md` §8（中途故障与恢复）。
+  实例 = `archive/20261219-reports-old/stevia-127-trace-20261201.md` §8（中途故障与恢复）。

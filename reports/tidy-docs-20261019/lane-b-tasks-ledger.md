@@ -2,7 +2,7 @@
 
 > 数据来源（全部只读，未跑 git 写、未碰设备、未跑构建）：
 > - `TASKS/README.md`（全文 504 行，工作区口径 174 KB；行号一律指**物理行**）
-> - 交叉引用核对：`reports/` 下已存在的专题稿（`q24-*`、`q28-*`、`camera-*`、`waydroid-camera-provider-*`、`m1-*`、`m3-*`、`migration-rebuild-audit-20261017.md`）、`reports/Q24-Q28-INDEX.md`、`archive/topics/history-chain-tasks5-20261014.md`
+> - 交叉引用核对：`reports/` 下已存在的专题稿（`q24-*`、`q28-*`、`camera-*`、`waydroid-camera-provider-*`、`m1-*`、`m3-*`、`migration-rebuild-audit-20261017.md`）、`archive/20261219-reports-old/Q24-Q28-INDEX.md`、`archive/topics/history-chain-tasks5-20261014.md`
 > - 同轮姊妹报告：`reports/tidy-docs-20261019/lane-a-pitfalls-index.md`（方法互证）
 
 ## 0. 方法与两个必须先说的偏差
@@ -53,10 +53,10 @@ LC_ALL=C awk '{printf "%d\t%d\t%s\n", NR, length($0), substr($0,1,40)}' TASKS/RE
 
 | # | 行号范围 | 破损形态（原文片段） | 修法 |
 |---|---|---|---|
-| B1 | **L34–L37**（G1-22「熄屏/睡眠稳定性（Q24）」） | L34 以 `\| **G1-22** \| ... \| 🆕 **2026-10-11**：…与 Q24 特征完全一致。` 结束（**无行尾 3 个单元格**）；L35 以 `  **★ 2026-10-19 口径更正（用户指示）：Q24 不是绝对的**` 开头（2 空格缩进、无 `\|`）；L36 `  🆕 **口径提醒（2026-10-09 深夜）**…`；L37 `  🟡 **未根治（H2 重开，2026-10-08）**…` 末尾才是 `\| 任一 mainline \| 装相机模块后长时空闲不断电 \| .pi/plans/…、scripts/sleep-sweep.sh、out/boot-elden-vk63.img…` | 合并成**一行**；顺带按 §5 模板把 L35–L37 的叙事搬去 `reports/q24-suspend-hypothesis-excluded-20261019.md` / `reports/q24-n5-vk64-death-reproduced-20261015.md`（都已存在），行内只留「状态 + 样本数 + 口径一句 + 指针」 |
+| B1 | **L34–L37**（G1-22「熄屏/睡眠稳定性（Q24）」） | L34 以 `\| **G1-22** \| ... \| 🆕 **2026-10-11**：…与 Q24 特征完全一致。` 结束（**无行尾 3 个单元格**）；L35 以 `  **★ 2026-10-19 口径更正（用户指示）：Q24 不是绝对的**` 开头（2 空格缩进、无 `\|`）；L36 `  🆕 **口径提醒（2026-10-09 深夜）**…`；L37 `  🟡 **未根治（H2 重开，2026-10-08）**…` 末尾才是 `\| 任一 mainline \| 装相机模块后长时空闲不断电 \| .pi/plans/…、scripts/sleep-sweep.sh、out/boot-elden-vk63.img…` | 合并成**一行**；顺带按 §5 模板把 L35–L37 的叙事搬去 `archive/20261219-reports-old/q24-suspend-hypothesis-excluded-20261019.md` / `archive/20261219-reports-old/q24-n5-vk64-death-reproduced-20261015.md`（都已存在），行内只留「状态 + 样本数 + 口径一句 + 指针」 |
 | B2 | **L47–L48**（G1-33「相机 × 熄屏共存（Q24 修复）」） | L47 结束于 `…**相机`（截断）；L48 `  🟡 **未根治（H2 重开，2026-10-08）**：cambist 节点单挂 MX 电源域…` 末尾才是 `\| 任一 mainline \| 相机常驻 + 装 cambist 后长时空闲不断电 \| …` | 同 B1；且本行与 B1 有 **≈800 B 逐字重复**，见 §4 —— 建议**先做去重再做合并**，合并后本行目标 ≤600 B |
-| B3 | **L52–L56**（G1-5「相机出流」） | L52 `\| **G1-5** \| **相机出流** \| ✅ **已打通…**…（缺任一 AE 都不可用）——`（截断）；L53 `① \`ipa: simple: agc\` 的 \`exposureTarget\` 有**不可达下限**…`（**列 0 直起，无 `\|` 无缩进**）；L54 `② **增益步长被整数截断**…`；L55 `③ **helper 增益语义必须与驱动一致**…`；L56 `**实测（在机 vk127，冷起 \`exp=256 gain=1\`…`（列 0 直起），行尾 `\| 任一 mainline \| \`cam\`/\`libcamerasrc\` 出真实画面；Snapshot 预览+录像朝向正 \| \`PITFALLS\` #129–#131、…` | 合并成一行；①②③ 三个 bug 的完整推导移到已存在的 `reports/camera-linux-vk127-20261018-agc-rootcause.md`，行内只留「输出流 ✅ / AE ✅ / App 出图 ✅ + 三组数字 + 剩余 3 项 + 指针」 |
-| B4 | **L78–L83**（§2 C5「相机共享」） | L78 结束于 `…远低于表上限 833/480 MH…`（截断）；L79 `donor 的平台自产 \`@2.5-service_64\` 也**在首笔事务 SIGSEGV**…`（列 0）；L80 `下一步 = **自编 interface libs（Bn/Bp…**…`（列 0）；L81/L82/L83 均以 **TAB** 开头（`\t进而用 **3 行最小客户端**…` 等），L83 末尾才是 `\| 容器 \| 容器内相机出预览 \| — \|` | 合并成一行；L79–L83（约 4.8 KB）整段是 provider 根因推导，已有落点 `reports/waydroid-camera-provider-rootcause-20261019.md`（含 #344–#349），行内留「②b 达成 `Number of camera devices: 1` + U7 三项剩余 + 指针」 |
+| B3 | **L52–L56**（G1-5「相机出流」） | L52 `\| **G1-5** \| **相机出流** \| ✅ **已打通…**…（缺任一 AE 都不可用）——`（截断）；L53 `① \`ipa: simple: agc\` 的 \`exposureTarget\` 有**不可达下限**…`（**列 0 直起，无 `\|` 无缩进**）；L54 `② **增益步长被整数截断**…`；L55 `③ **helper 增益语义必须与驱动一致**…`；L56 `**实测（在机 vk127，冷起 \`exp=256 gain=1\`…`（列 0 直起），行尾 `\| 任一 mainline \| \`cam\`/\`libcamerasrc\` 出真实画面；Snapshot 预览+录像朝向正 \| \`PITFALLS\` #129–#131、…` | 合并成一行；①②③ 三个 bug 的完整推导移到已存在的 `archive/20261219-reports-old/camera-linux-vk127-20261018-agc-rootcause.md`，行内只留「输出流 ✅ / AE ✅ / App 出图 ✅ + 三组数字 + 剩余 3 项 + 指针」 |
+| B4 | **L78–L83**（§2 C5「相机共享」） | L78 结束于 `…远低于表上限 833/480 MH…`（截断）；L79 `donor 的平台自产 \`@2.5-service_64\` 也**在首笔事务 SIGSEGV**…`（列 0）；L80 `下一步 = **自编 interface libs（Bn/Bp…**…`（列 0）；L81/L82/L83 均以 **TAB** 开头（`\t进而用 **3 行最小客户端**…` 等），L83 末尾才是 `\| 容器 \| 容器内相机出预览 \| — \|` | 合并成一行；L79–L83（约 4.8 KB）整段是 provider 根因推导，已有落点 `archive/20261219-reports-old/waydroid-camera-provider-rootcause-20261019.md`（含 #344–#349），行内留「②b 达成 `Number of camera devices: 1` + U7 三项剩余 + 指针」 |
 
 ### 1.4 另一类结构问题（不破坏渲染，但破坏「列=字段」）
 
@@ -110,7 +110,7 @@ LC_ALL=C awk '{printf "%d\t%d\t%s\n", NR, length($0), substr($0,1,40)}' TASKS/RE
 | 6 | **L56** | **3 100–3 199** | §1 / G1-5 续行 | `**实测（在机 vk127，冷起 \`exp=256 gain=1\`，明亮环境，1280×720，AE 自行收敛）**：后摄 \`s5kjns\` \`16→2.6→5.5…` |
 | 7 | **L77** | **3 200–3 599** | §2 / C4 | `\| **C4** \| **传感器注入原型**（~~uinput + UDP~~ **作废**→ **UDP HAL 真实现**） \| ✅ **已打通（2026-10-11，路线 C）**…` |
 | 8 | **L422** | **3 200–3 599** | §7 / M1 | `\| M1 \| 干净上游资产树（upstream tip + payload 重放，剔除 D 类与 vk 历史） \| ⚠️MIGRATION-LOST(2026-10-17：…` |
-| 9 | **L424** | **3 200–3 599** | §7 / M3 | `\| M3 \| 板支持系列（DTS+binding 随行；拆片见 \`reports/m3-series-plan-20261013.md\`） \| 🟡 **已开工（2026-10-13）**…` |
+| 9 | **L424** | **3 200–3 599** | §7 / M3 | `\| M3 \| 板支持系列（DTS+binding 随行；拆片见 \`archive/20261219-reports-old/m3-series-plan-20261013.md\`） \| 🟡 **已开工（2026-10-13）**…` |
 | 10 | **L19** | **2 500–3 099** | §0 / 运维/资产 | `\| 运维/资产 \| 内核迭代至 **vk124-merged / vk126-c1**（Q28/Q24 实验线最新；**在机 boot_b = \`m1-baseline-f3\`**…` |
 
 > 紧随其后（同一量级，合起来构成 19 行「长行集合」）：L426（2 500–3 099，§7/M5）、
@@ -128,22 +128,22 @@ LC_ALL=C awk '{printf "%d\t%d\t%s\n", NR, length($0), substr($0,1,40)}' TASKS/RE
 
 | 行号 | 字节 | 现状内容 | 判定 | 正确落点 |
 |---|---|---|---|---|
-| L190 | 12 961 | Q24 的 8 轮实验经过（N1/N1c/N1b/N2'/N3/N5/N7）+ suspend 排除 + 2026-10-18 电源键真因 | **台账(≈200 B) + 口径裁决(≈200 B) + 过程叙事(≈12.5 KB)** | 叙事 → `reports/q24-n1-syncstate-falsified-20261015.md`、`q24-n1b-boottime-pairing-20261015.md`、`q24-n2prime-both-arms-survive-20261015.md`、`q24-n5-vk64-death-reproduced-20261015.md`、`q24-n7-vk127-20261017.md`、`q24-suspend-hypothesis-excluded-20261019.md`、`suspend-enable-vk128-vk129-fail-20261018.md`（**全部已存在**，本轮只是把正文搬回去） |
-| L192 | 8 200–8 299 | Q28 的 7 臂否证 + B1/B3-b + armA 5 发 + 方案 C 否证 + 上游 v2 投递 | **台账 + 口径裁决 + 过程叙事** | `reports/q28-DOSSIER.md`、`q28-dsi-recover-20261012.md`、`q28-armA-20261015.md`、`q28-b1-firstsample-20261015.md`、`q28-badboot-m1-baseline-20261015.md`、`reports/q28-INDEX.md` |
-| L83 | 4 800–4 899 | C5②a 三层缺陷 + ②b 第四个 sizeof 缺陷的完整推导 | 过程叙事（纯） | `reports/waydroid-camera-provider-rootcause-20261019.md`（已存在，§含 #344–#349） |
+| L190 | 12 961 | Q24 的 8 轮实验经过（N1/N1c/N1b/N2'/N3/N5/N7）+ suspend 排除 + 2026-10-18 电源键真因 | **台账(≈200 B) + 口径裁决(≈200 B) + 过程叙事(≈12.5 KB)** | 叙事 → `archive/20261219-reports-old/q24-n1-syncstate-falsified-20261015.md`、`q24-n1b-boottime-pairing-20261015.md`、`q24-n2prime-both-arms-survive-20261015.md`、`q24-n5-vk64-death-reproduced-20261015.md`、`q24-n7-vk127-20261017.md`、`q24-suspend-hypothesis-excluded-20261019.md`、`suspend-enable-vk128-vk129-fail-20261018.md`（**全部已存在**，本轮只是把正文搬回去） |
+| L192 | 8 200–8 299 | Q28 的 7 臂否证 + B1/B3-b + armA 5 发 + 方案 C 否证 + 上游 v2 投递 | **台账 + 口径裁决 + 过程叙事** | `archive/20261219-reports-old/q28-DOSSIER.md`、`q28-dsi-recover-20261012.md`、`q28-armA-20261015.md`、`q28-b1-firstsample-20261015.md`、`q28-badboot-m1-baseline-20261015.md`、`archive/20261219-reports-old/q28-INDEX.md` |
+| L83 | 4 800–4 899 | C5②a 三层缺陷 + ②b 第四个 sizeof 缺陷的完整推导 | 过程叙事（纯） | `archive/20261219-reports-old/waydroid-camera-provider-rootcause-20261019.md`（已存在，§含 #344–#349） |
 | L78 | 4 700–4 799 | C5 前置（1497 .ko、17 video*）+ ②a/②b 拆分 + 互斥坑 | 台账（②b 达成/U7 三项）+ 过程叙事 | 叙事 → 同上；台账留在本行（≤400 B） |
 | L15 | 3 200–3 599 | 「G1 阻塞项速览」行里塞了 Q28 的历史口径链（NOCARD 分支=身份伪影、STORM、PINUTS…） | **口径裁决（历史链）** | 历史链 → `archive/topics/history-chain-tasks5-20261014.md`（已存在）；本行只留「Q28/Q24/Q26/G1-6 的当前状态 + 权威=§5」 |
-| L19 | 2 500–3 099 | 运维/资产：vk 编号谱系 + vk84 的 config sha + vk81/82/83 作废 + MIGRATION-LOST + 207 项抢救 | 台账（资产清单）+ 过程叙事（作废理由） | 镜像/回退/sha/在机 boot_b → `DEVICE/README.md` §1.1；丢失项清单 → `reports/migration-rebuild-audit-20261017.md`（已存在） |
-| L56 | 3 100–3 199 | G1-5 的 AE 实测（曝光阶梯、RGB mean、推翻两假设、交叉编译 10 s） | 过程叙事（纯） | `reports/camera-linux-vk127-20261018-agc-rootcause.md`（已存在） |
-| L77 | 3 200–3 599 | C4 路线 C 的部署/实测 + 历史路线 B 的失败链 | 台账（已打通）+ 过程叙事 | 叙事 → `reports/c4-route-c-20261011.md`、`research-waydroid-sensors-hal-20261011.md`（已存在） |
-| L422 | 3 200–3 599 | M1 树构建细节（11 提交、UTS、Image.gz 尺寸、重基评估） | 过程叙事 | `reports/m1-rebase-7.3rc7-feasibility-20261013.md`、`m1-clean-tree-20261011.md` |
-| L424 | 3 200–3 599 | M3-1 三枚补丁的投递与 DTB 诊断 382→372 | 过程叙事 | `reports/m3-series-plan-20261013.md`、`patches/upstream/m3-2026-10-13/README.md` |
-| L426 | 2 500–3 099 | M5 的「原前提被推翻」静态取证（457 行、620 行、零命中） | 台账（立项完成）+ 过程叙事 | `reports/m5-dm-default-key-20261013.md`（已存在） |
-| L500 | 2 500–3 099 | §7「未决」：WCN 首探（pwrseq 3.9 s vs probe 4.4 s、MHI 30 s 用满、−110） | 台账（未决一项）+ 过程叙事 | `reports/e3-wcn-dyndbg-20261014.md`（已存在） |
-| L37 | 1 600–2 499 | G1-22 的 H1/D1/D2 样本 + vk81/82/83 死内核作废（与 L48 重复） | 过程叙事（与 L48 重复） | 见 §4 —— **跟 L48 一起只保留一份**，搬 `PITFALLS #162` + `reports/q24-repro-20261011.md` |
-| L49/L58 | 1 600–2 499 | G1-34 传感器路线历史 / G1-7 BT 的 H1–H4 假设排序 | 过程叙事 | `reports/research-waydroid-sensors-hal-20261011.md`、`archive/topics/BT-2026-10-04-subagent.md` |
-| L50 | 1 600–2 499 | G1-35 HTTPS/PMTU 的完整因果链 | 台账（已修复）+ 过程叙事 | `reports/net-https-mtu-rootcause-20261018.md`（已存在） |
-| L74/L84/L88 | 1 600–2 499 | C1 去 workaround 全过程 / C6 四层缺陷 / C10 三期固化 | 台账 + 过程叙事 | `reports/c1-noworkaround-20261013.md`、`container-audio-20261011.md`、`waydroid-haptics-20261013.md` |
+| L19 | 2 500–3 099 | 运维/资产：vk 编号谱系 + vk84 的 config sha + vk81/82/83 作废 + MIGRATION-LOST + 207 项抢救 | 台账（资产清单）+ 过程叙事（作废理由） | 镜像/回退/sha/在机 boot_b → `DEVICE/README.md` §1.1；丢失项清单 → `archive/20261219-reports-old/migration-rebuild-audit-20261017.md`（已存在） |
+| L56 | 3 100–3 199 | G1-5 的 AE 实测（曝光阶梯、RGB mean、推翻两假设、交叉编译 10 s） | 过程叙事（纯） | `archive/20261219-reports-old/camera-linux-vk127-20261018-agc-rootcause.md`（已存在） |
+| L77 | 3 200–3 599 | C4 路线 C 的部署/实测 + 历史路线 B 的失败链 | 台账（已打通）+ 过程叙事 | 叙事 → `archive/20261219-reports-old/c4-route-c-20261011.md`、`research-waydroid-sensors-hal-20261011.md`（已存在） |
+| L422 | 3 200–3 599 | M1 树构建细节（11 提交、UTS、Image.gz 尺寸、重基评估） | 过程叙事 | `archive/20261219-reports-old/m1-rebase-7.3rc7-feasibility-20261013.md`、`m1-clean-tree-20261011.md` |
+| L424 | 3 200–3 599 | M3-1 三枚补丁的投递与 DTB 诊断 382→372 | 过程叙事 | `archive/20261219-reports-old/m3-series-plan-20261013.md`、`patches/upstream/m3-2026-10-13/README.md` |
+| L426 | 2 500–3 099 | M5 的「原前提被推翻」静态取证（457 行、620 行、零命中） | 台账（立项完成）+ 过程叙事 | `archive/20261219-reports-old/m5-dm-default-key-20261013.md`（已存在） |
+| L500 | 2 500–3 099 | §7「未决」：WCN 首探（pwrseq 3.9 s vs probe 4.4 s、MHI 30 s 用满、−110） | 台账（未决一项）+ 过程叙事 | `archive/20261219-reports-old/e3-wcn-dyndbg-20261014.md`（已存在） |
+| L37 | 1 600–2 499 | G1-22 的 H1/D1/D2 样本 + vk81/82/83 死内核作废（与 L48 重复） | 过程叙事（与 L48 重复） | 见 §4 —— **跟 L48 一起只保留一份**，搬 `PITFALLS #162` + `archive/20261219-reports-old/q24-repro-20261011.md` |
+| L49/L58 | 1 600–2 499 | G1-34 传感器路线历史 / G1-7 BT 的 H1–H4 假设排序 | 过程叙事 | `archive/20261219-reports-old/research-waydroid-sensors-hal-20261011.md`、`archive/topics/BT-2026-10-04-subagent.md` |
+| L50 | 1 600–2 499 | G1-35 HTTPS/PMTU 的完整因果链 | 台账（已修复）+ 过程叙事 | `archive/20261219-reports-old/net-https-mtu-rootcause-20261018.md`（已存在） |
+| L74/L84/L88 | 1 600–2 499 | C1 去 workaround 全过程 / C6 四层缺陷 / C10 三期固化 | 台账 + 过程叙事 | `archive/20261219-reports-old/c1-noworkaround-20261013.md`、`container-audio-20261011.md`、`waydroid-haptics-20261013.md` |
 
 **分层总账**：19 个长行里，**纯过程叙事 = 9 行（L83/L56/L422/L424/L426/L500/L49/L50/L84 量级）**，
 **叙事+台账混合 = 10 行**，**纯台账 = 0 行**。
@@ -157,7 +157,7 @@ LC_ALL=C awk '{printf "%d\t%d\t%s\n", NR, length($0), substr($0,1,40)}' TASKS/RE
 
 | 片段（原文首句） | 出现位置 | 重复量 | 唯一差异 |
 |---|---|---|---|
-| `🆕 **2026-10-11**：**最小触发 = \`camcc\`+\`cambist\` 配对 + 真实熄屏**（历史「cambist 单模块」否证）；FIX-3 挂死（\`PITFALLS #177\`）；E4a/FIX-2 在 \`LOCALVERSION=-vk64\` 台架实测**仍死** ⇒ 三路全败。` ＋ `⚫ ~~用户裁决（2026-10-09 深夜，实机确认）…~~ **← 绝对口径已于 2026-10-19 作废…**；历史操作纪律保留如下： 操作口径固化为**互斥二选一**…本轮另有一次相机在位期间的**无痕重启**…与 Q24 特征完全一致。` | **L34（G1-22 状态格）／L47（G1-33 状态格）** | 两段合计 **≈800–900 B 逐字相同**（含破折号、`⇒`、`PITFALLS #177` 引用） | L34 多一句 `详见 \`TASKS\` §5 Q24 / \`reports/q24-repro-20261011.md\`。`；两行「任务」列不同（`熄屏/睡眠稳定性（Q24）` vs `相机 × 熄屏共存（Q24 修复）`） |
+| `🆕 **2026-10-11**：**最小触发 = \`camcc\`+\`cambist\` 配对 + 真实熄屏**（历史「cambist 单模块」否证）；FIX-3 挂死（\`PITFALLS #177\`）；E4a/FIX-2 在 \`LOCALVERSION=-vk64\` 台架实测**仍死** ⇒ 三路全败。` ＋ `⚫ ~~用户裁决（2026-10-09 深夜，实机确认）…~~ **← 绝对口径已于 2026-10-19 作废…**；历史操作纪律保留如下： 操作口径固化为**互斥二选一**…本轮另有一次相机在位期间的**无痕重启**…与 Q24 特征完全一致。` | **L34（G1-22 状态格）／L47（G1-33 状态格）** | 两段合计 **≈800–900 B 逐字相同**（含破折号、`⇒`、`PITFALLS #177` 引用） | L34 多一句 `详见 \`TASKS\` §5 Q24 / \`archive/20261219-reports-old/q24-repro-20261011.md\`。`；两行「任务」列不同（`熄屏/睡眠稳定性（Q24）` vs `相机 × 熄屏共存（Q24 修复）`） |
 | `🟡 **未根治（H2 重开，2026-10-08）**…H1（去 power-domains）7/9、D1 \`use_rpm=false\` 6/9、D2 去 \`critical_cbcrs\` 7/9…` | **L37（G1-22 续行）／L48（G1-33 续行）** | ≈700 B 同义复述（非完全逐字：L37 多「（死前用户态日志被 page cache 吞，与既往一致）」，L48 多 vk63 提交号 `86ea33c25` 与 patch id `be79b256d`） | 见左 |
 | `最小触发 = \`camcc-sm8750\` + \`cambistmclkcc-sm8750\` 配对 + 真实熄屏（单独任一不触发，12/12 与 3/3 存活）` | **L161（§4 item 3）** ＋ **L34/L47**（简写为 `camcc`+`cambist`）＋ **L190（Q24 格内）**（`camcc` + `cambistmclkcc`） | 4 处同句不同写法 | — |
 | `根因=单模块 \`cambistmclkcc-sm8750\`` | **L187（Q21 行）**、**L227（§5.2 补救表）**、L35/L48 变体 | 3 处 | — |
@@ -167,7 +167,7 @@ LC_ALL=C awk '{printf "%d\t%d\t%s\n", NR, length($0), substr($0,1,40)}' TASKS/RE
 | 内容 | 唯一保留 | 其余处置 |
 |---|---|---|
 | 「最小触发 + 用户裁决 + 互斥二选一 + 样本数」 | **L190（§5 Q24，「★当前口径」块）** —— 它是 §0/§1/§4 三处都显式指向的权威（L15「权威 = §5 Q28 尾」、L34「详见 §5 Q24」同构） | L34/L47 各留 ≤1 句「口径见 §5 Q24」+ 指针；L161 整段删成「口径见 §5 Q24」 |
-| H1/D1/D2/H2 的历史样本（7/9、6/9、7/9、3 轮 2 掉电） | **L37（G1-22 续行）** 保留一份（它带 PITFALLS #162 死内核作废说明） | **L48 整段删**，改一行指针「H1/D1/D2/H2 历史样本见 G1-22 与 `reports/q24-repro-20261011.md`」 |
+| H1/D1/D2/H2 的历史样本（7/9、6/9、7/9、3 轮 2 掉电） | **L37（G1-22 续行）** 保留一份（它带 PITFALLS #162 死内核作废说明） | **L48 整段删**，改一行指针「H1/D1/D2/H2 历史样本见 G1-22 与 `archive/20261219-reports-old/q24-repro-20261011.md`」 |
 | 2026-10-19「Q24 不是绝对的」更正 | **L190（Q24）** ＋ **L35（G1-22 续行）** ⚠️ 这两处目前也是**互相复述**（都写「9 发/41 发存活、vk64 是唯一候选、N5b 扩样」） | 保留 L190（含 2026-10-18 电源键真因），L35 压成「★2026-10-19 口径更正见 §5 Q24（7.3 线 41 发存活，suspend 能力级排除）」 |
 
 ### 4.3 G1-22 / G1-33 合并建议（明确"两者分工"而非简单删除）
@@ -181,7 +181,7 @@ LC_ALL=C awk '{printf "%d\t%d\t%s\n", NR, length($0), substr($0,1,40)}' TASKS/RE
 | ID | 定位 | 该行只写 | 目标字节 |
 |---|---|---|---|
 | **G1-22** | **现象与回归线（"为什么这是项目级风险"）** | 状态符号 + 「最小触发 = 配对 + 真实熄屏」一句 + 历史规避纪律（`elden_nocamera=1` / `cam-mode.sh on/off`）+ H1/D1/D2/H2 样本与其作废标记 + 指向 Q24 | ≤ 700 B（含 2 条指针） |
-| **G1-33** | **修复线（"每轮 arm 怎么处置"）** | 状态符号 + 「修复臂清单 = E4a/FIX-2/FIX-3/H1/H2 全否证」一句 + 当前唯一候选（血统差异 / N5b）+ 指向 Q24 与 `reports/q24-repro-20261011.md` | ≤ 500 B |
+| **G1-33** | **修复线（"每轮 arm 怎么处置"）** | 状态符号 + 「修复臂清单 = E4a/FIX-2/FIX-3/H1/H2 全否证」一句 + 当前唯一候选（血统差异 / N5b）+ 指向 Q24 与 `archive/20261219-reports-old/q24-repro-20261011.md` | ≤ 500 B |
 
 若确认要压成一个 ID：**合并到 G1-22**，G1-33 改成 `G1-22.1`（保留原编号在 ID 列括注一次，供历史引用检索），
 并在 `PITFALLS/README.md` 与 `reports/q24-*/Q24-Q28-INDEX.md` 加一行「G1-33 → G1-22.1」映射。
@@ -213,12 +213,12 @@ LC_ALL=C awk '{printf "%d\t%d\t%s\n", NR, length($0), substr($0,1,40)}' TASKS/RE
   ·AE（vk127，`patches/libcamera-ae-totalfix-20261018/` 三补丁）：后摄稳定 115.2（exp 3174/gain 28），前摄稳定 133.5（exp 2532/gain 16）；三因 = `exposureTarget` 不可达下限 / `againMinStep` 整数截断 / helper 增益语义必须 identity。
   ·App 出图（2026-10-19）：真因是 **phoc seat 无键盘 ⇒ `is-active` 恒 false ⇒ `Camera::start()` 永不触发**；起 squeekboard 后出真动态预览。⚠ 未持久化。
   ·剩余：① 上游送 3 个 patch；② 极暗需更长曝光（驱动上限 3174×64）；③ 色偏/AWB 未标定（回退 uncalibrated）。
-  | 任一 mainline | `cam`/`libcamerasrc` 出真实画面；Snapshot 预览+录像朝向正 | `PITFALLS` #129–#131、#320、#322、#343；`out/boot-elden-cdsp-vk47clean-camrot2.manifest`；内核 `8b69eb153`；报告 `reports/camera-linux-vk127-20261018-agc-rootcause.md`、`reports/camera-snapshot-window-focus-20261019.md` |
+  | 任一 mainline | `cam`/`libcamerasrc` 出真实画面；Snapshot 预览+录像朝向正 | `PITFALLS` #129–#131、#320、#322、#343；`out/boot-elden-cdsp-vk47clean-camrot2.manifest`；内核 `8b69eb153`；报告 `archive/20261219-reports-old/camera-linux-vk127-20261018-agc-rootcause.md`、`archive/20261219-reports-old/camera-snapshot-window-focus-20261019.md` |
 ```
 
 > ⚠️ 注意：上面示范里我把长状态写成 4 个 `·` 子句，是为了保住「4 组样本数」。
 > **落地时更推荐的状态串**（单行、无换行、≈300 B）：
-> `✅ 出流/AE/App 三项已上机验收（30.06+30.26 fps；AE 稳定 115.2/133.5；Snapshot 出动态预览）；剩余 3 项：上游 3 patch、极暗曝光、AWB 未标定；① ② ③ 推导与阶梯数据见 reports/camera-linux-vk127-20261018-agc-rootcause.md、reports/camera-snapshot-window-focus-20261019.md`
+> `✅ 出流/AE/App 三项已上机验收（30.06+30.26 fps；AE 稳定 115.2/133.5；Snapshot 出动态预览）；剩余 3 项：上游 3 patch、极暗曝光、AWB 未标定；① ② ③ 推导与阶梯数据见 archive/20261219-reports-old/camera-linux-vk127-20261018-agc-rootcause.md、archive/20261219-reports-old/camera-snapshot-window-focus-20261019.md`
 
 ---
 
@@ -262,7 +262,7 @@ LC_ALL=C awk '{printf "%d\t%d\t%s\n", NR, length($0), substr($0,1,40)}' TASKS/RE
 | **B4** | **§5 Q24 搬叙事**：L190 从 12 961 B 压到 ≈800 B（状态 + 最小触发 + 样本数 41/12/9/9/n=2 + 下一步 N5b/N6' + 「不得写 Q24 已解」+ 指针链） | 190 | **≈ -12.1 KB** | **中高**（纪律红线：样本数与"不得写已解"必须留）→ 逐句核对 §6 第 1 条 | 单独 revert；建议先存 `git show HEAD:TASKS/README.md` 备份 |
 | **B5** | **§5 Q28 搬叙事**：L192 从 ≈8.2 KB 压到 ≈900 B（状态 + 坏发率 ~50% + 判据四项 + armA 计数 0/3 vs 2/2 + 下一步方案 B/上游 + 指针） | 192 | **≈ -7.3 KB** | **中高**（判据与"devprobe2 会误报"必须留，见 §6 第 2 条） | 单独 revert |
 | **B6** | **§1 G1-5 搬叙事**：L52–L56 合并后按 §5.2 压到 ≤600 B | 52–56 | **≈ -4.8 KB** | 中（①②③ 三因与"第 0 帧"推翻结论要留一句） | 单独 revert |
-| **B7** | **§0 两行瘦身**：L15（历史口径链 → `archive/topics/history-chain-tasks5-20261014.md`）、L19（资产/作废理由 → `DEVICE/README.md` §1.1 + `reports/migration-rebuild-audit-20261017.md`） | 15、19 | **≈ -4.6 KB** | 低（两处落点都已存在） | 单独 revert |
+| **B7** | **§0 两行瘦身**：L15（历史口径链 → `archive/topics/history-chain-tasks5-20261014.md`）、L19（资产/作废理由 → `DEVICE/README.md` §1.1 + `archive/20261219-reports-old/migration-rebuild-audit-20261017.md`） | 15、19 | **≈ -4.6 KB** | 低（两处落点都已存在） | 单独 revert |
 | **B8** | **§5 列语义归位**：L186/L187/L188/L189/L190/L192/L193/L194/L197/L198 恢复「未知/为什么/怎么测/关联」四列；L193 的第 6 格（★机上验收）并回「关联任务」格；L189/L196/L198 收 ≤1.2 KB | 186–215 | **≈ -3.2 KB** | 中（语义重排易改味；建议只做"截断 + 指针"不做改写） | 单独 revert |
 | **B9** | **§7 四行搬叙事**：L422/M1、L424/M3、L426/M5、L500/未决 | 422–428、500 | **≈ -9.0 KB** | 低（落点报告均在） | 单独 revert |
 | **B10**（可选） | **§1 其余 1.2–1.6 KB 行**（L33、L38、L42、L47、L57、L60、L62）按 §5.1 列预算压到 ≤600 B | 29–63 | **≈ -5.0 KB** | 中（行数多、逐行判断） | 单独 revert |

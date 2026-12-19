@@ -1,6 +1,6 @@
 # Waydroid 容器侧 64-bit external camera provider（2026-10-18，vk127）
 
-> 对应任务 `TASKS/README.md` C5 ②a；报告 `reports/waydroid-camera-provider-64bit-20261018.md`；
+> 对应任务 `TASKS/README.md` C5 ②a；报告 `archive/20261219-reports-old/waydroid-camera-provider-64bit-20261018.md`；
 > 坑 `PITFALLS` §44（#306–#313）。**这不是上游补丁**，是给 AOSP `hardware/interfaces` 树打的本地设备补丁。
 
 ## 文件
@@ -52,4 +52,4 @@ NDK/平台两套 libc++ 头、donor interface 库（`SELFIFACE=1`）、legacy pa
 **下一步**：按容器 VNDK33（`TQ3A.230901.001`）的 AOSP tag 重取 `system/libhidl` / `system/libhwbinder` /
 `system/core` / `frameworks/native` 头重编（我们现用 `tm-release` 快照 ≠ 容器 tag），再用 `hidl-smoke` 二分
 （`defaultServiceManager()` → `sm->get()`）收敛到具体结构体。验收口径不变：`dumpsys media.camera` → `Number of camera devices: 1`。
-详见 `reports/waydroid-camera-provider-64bit-20261018.md` §8/§9、`PITFALLS` #314–#317。
+详见 `archive/20261219-reports-old/waydroid-camera-provider-64bit-20261018.md` §8/§9、`PITFALLS` #314–#317。

@@ -275,7 +275,7 @@ timeout -k 5 60 scripts/device-lock.sh ssh root@192.168.7.1 'grim /tmp/m1.png'  
 - 工具：`tools/uinput-touch.c`(+`-build.sh`，在役 sha `f1f874e8…`)、`scripts/ux-capture.sh`、`scripts/device-ctl`、
   `scripts/atspi-probe.sh`、`scripts/gtk4-row-probe.sh`、`scripts/osk-flows.sh`、`scripts/touch-probe.html`
 - 坑：`#715`/`#348`（三种注入 + 假键盘）、`#755`（OSK 层表面，**待重测**）、`#769`、`#849`/`#895`、`#893`、`#903`/`#904`
-- 报告：`reports/ux-capture-harness-r77-20261211.md` §5/§8、`reports/device-automation-inventory-20261130.md` §3.2、
+- 报告：`reports/ux-capture-harness-r77-20261211.md` §5/§8、`archive/20261219-reports-old/device-automation-inventory-20261130.md` §3.2、
   `reports/phoc-extkbd-isolation-r77-20261211.md`、`reports/ux-extkbd-candidate-bar-r77-20261211.md` §1/§3、
   `reports/ux-osk-swipe-r77-20261211.md` §2.1
 - 源（本轮取证位置）：`~/elden-cache/wt/phoc-pointer-drag-r77/src/{device-state,seat,input-device,render,touch-point,debug-control}.c`、

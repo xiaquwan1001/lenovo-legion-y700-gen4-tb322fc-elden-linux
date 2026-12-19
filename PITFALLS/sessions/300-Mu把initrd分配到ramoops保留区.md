@@ -20,7 +20,7 @@
    `no-map` 保留区的交集**（本轮脚本化核对 46 段）；有交集就是本条。
 - **2** 取证件与复现：`patches/local/uefi-initrd-probe-20261115/`（`ELDEN[resv]/[unpack-in]/[unpack-out]/[diag]` 探针 +
    panic_notifier 栈底重打 + 大字菜单）；判据 = `sum=0x5c53688e`。
-- **3** 修法优先级见 `reports/uefi-grub-initrd-rootcause-20261115.md` §5：内核 `pstore/ram` 拒绝与 initrd 重叠的 zone（可上游）
+- **3** 修法优先级见 `archive/20261219-reports-old/uefi-grub-initrd-rootcause-20261115.md` §5：内核 `pstore/ram` 拒绝与 initrd 重叠的 zone（可上游）
    > GRUB 侧对 `/reserved-memory/*` 先 `AllocatePages` 占位（不改 Mu）> 挪 DTB 里的 ramoops（只是把冲突挪走）。
 - **4** **`arm64_memblock_init()` 里不要采样 initrd 内容**：那一刻 `__va(initrd)` 还没映射，读一下就挂死（无任何输出）。
 - **5** 失败现场仍拍屏或「起得来的那一发」自己 `dmesg` 落盘；pstore 在这里必然留不下（记录写的就是那块被自己写乱的缓冲）。

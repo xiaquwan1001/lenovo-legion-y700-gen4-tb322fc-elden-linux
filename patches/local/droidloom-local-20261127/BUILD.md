@@ -73,7 +73,7 @@ sudo -u <uid> XDG_RUNTIME_DIR=/run/user/<uid> systemctl --user restart droidloom
 
 ## 6. 对 `source-52` 重打（2026-11-28 实测，升级后**必做**）
 
-> 背景与踩坑全链 = `PITFALLS #768`、`reports/droidloom-upgrade-52-763-20261128.md` §2–§3。
+> 背景与踩坑全链 = `PITFALLS #768`、`archive/20261219-reports-old/droidloom-upgrade-52-763-20261128.md` §2–§3。
 > 一句话：`/usr/bin/droidloomd` 与 `/usr/lib/droidloom/droidloom-package-helper` 是 002/003/004 的**承接件**，
 > 任何 `tar` 覆盖（升级**或**回滚到旧 release）都会换成上游原件 ⇒ cell 起不来。
 

@@ -34,7 +34,7 @@
 5. **录屏是四件里唯一「完全没有现成件」的**：设备上 `wf-recorder` **未装**（2026-11-30 inventory `MISSING`，
    2026-12-11 r77 复核仍未装），`gpu-screen-recorder` 非 Debian 归档件，`wl-screenrec` 未装未验；
    ScreenCast portal 后端 `xdg-desktop-portal-wlr` **未装**，phosh 自家 portal 不实现 ScreenCast
-   （`reports/phosh059-stage-20261129.md:29`）。协议面不缺：phoc 同时有 `zwlr_screencopy_v1`
+   （`archive/20261219-reports-old/phosh059-stage-20261129.md:29`）。协议面不缺：phoc 同时有 `zwlr_screencopy_v1`
    （`desktop.c:715`）与 `ext-image-copy-capture-v1`（`server.c:353-355`）。
    ⇒ 录屏首版形态 = **一个小 daemon/脚本 + 一个入口**（推荐先「顶栏快捷设置磁贴 + 通知开关」，
    不改 phosh/phoc 一行），中期再谈把「录制」做成上游 phosh 插件。
@@ -91,10 +91,10 @@
   **对有 security-context 的客户端隐藏**，无 secctx 的普通客户端全可见（`server.c:398-432` + `desktop.c:1310-1338`）
   ⇒ `grim`/`wf-recorder` 这类普通客户端能拍；沙箱化应用必须走 portal。
 - portal 现状：`xdg-desktop-portal-phosh` 0.59 只做 settings/notification +（Rust 侧）filechooser/wallpaper/account，
-  **无 ScreenCast**（`reports/phosh059-stage-20261129.md:29`）；`xdg-desktop-portal-wlr` 未装（`device-dpkg-query.txt`）。
-- 工具：`grim` 在位；`wf-recorder` 未装（`reports/device-automation-inventory-20261130.md:223`、
+  **无 ScreenCast**（`archive/20261219-reports-old/phosh059-stage-20261129.md:29`）；`xdg-desktop-portal-wlr` 未装（`device-dpkg-query.txt`）。
+- 工具：`grim` 在位；`wf-recorder` 未装（`archive/20261219-reports-old/device-automation-inventory-20261130.md:223`、
   `reports/ux-capture-harness-r77-20261211.md:451`）；`ffmpeg -f kmsgrab` 在本 GPU 取不到帧
-  （`reports/cc-page-switch-visual-20261201.md:54`）。
+  （`archive/20261219-reports-old/cc-page-switch-visual-20261201.md:54`）。
 
 ---
 

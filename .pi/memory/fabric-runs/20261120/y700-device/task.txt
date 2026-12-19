@@ -2,7 +2,7 @@
 
 **① 资产清理（先做，省磁盘）**：按本项目计划里「B 档可确定作废的 v2b/min（≈23 G）」清单，逐件记录 path+size+sha256 到 `runs/laneAssetCleanup/manifest.tsv`，然后删除；删完 `du -sh out` 与 `df -h /` 前后对比。只删清单里点名的件，任何拿不准的保留并在汇报里列出。
 
-**② 设备 v3 首启**：读 `reports/android-v3-bringup-packet-20261120.md` §10（上一轮预演回执），设备现态 = fastboot（HA2EXB0E）。
+**② 设备 v3 首启**：读 `archive/20261219-reports-old/android-v3-bringup-packet-20261120.md` §10（上一轮预演回执），设备现态 = fastboot（HA2EXB0E）。
 - 先 `fastboot getvar all` 存档到 `runs/laneDeviceV3/getvar-before.txt`（timeout 60）。
 - 现态是 fastboot 时 S1 会 exit 3 ⇒ 按 §10 的结论走可用入口（S2/S3/S4 经 `fastboot oem edl`，或 S5 `fastboot boot` 零写盘）。**每步先用 §10 表格里的真实 argv（含引号）**，不要照抄 `logc` 打印的吞引号版本（F1 缺陷）。
 - 每步执行前把「将执行命令」写进 `runs/laneDeviceV3/steps.log`；失败/超时就停，**不连续重试超过 2 次**，保留设备在可回落状态（b 槽）。

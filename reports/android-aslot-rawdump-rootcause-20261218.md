@@ -49,7 +49,7 @@
 - 用户在 recovery 菜单执行 `Wipe data/factory reset` → `Reboot system now`（作用域经 `recovery.fstab` 实证仅 `metadata` + `userdata`）。
 - 重启后**不再崩/落 recovery**，而是进入 **ZUXOS 开机动画（Lenovo/ZUXOS 动态特效）后无限循环、未进桌面** —— 与 11-18「wipe 后卡 ZUXOS 动画」同形。
   说明：内核/init 第一阶段已过（修掉的 `metadata root inode` + `dm-verity hash too small` 两处致命错误不再出现），卡点后移到 **Android userspace / system_server 未完成启动**（`service.bootanim.exit` 不置 1，bootanim `part3` 无限循环）。
-  静态分析主推 = `reports/android-slim-v2-20261119.md` §3 H1（v1 slim `system` 删掉 `/system/preinstall`，全新 `/data` 首启触发 ZUI 预装链）。
+  静态分析主推 = `archive/20261219-reports-old/android-slim-v2-20261119.md` §3 H1（v1 slim `system` 删掉 `/system/preinstall`，全新 `/data` 首启触发 ZUI 预装链）。
 - 该状态下 Android 默认无 USB 串口/adb（`lsusb` 无 `18d1/05c6`，`adb devices` 无 HA2EXB0E），主机无通道；人工按键进 fastboot 后可继续。
 
 ## 5. E-G：原厂 super 基线对照（2026-12-18 14:04–14:25）

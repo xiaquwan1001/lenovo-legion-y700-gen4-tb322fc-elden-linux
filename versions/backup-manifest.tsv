@@ -1,4 +1,4 @@
-# versions/backup-manifest.tsv — backup/ 逐项台账（2026-11-18 triage，报告 = reports/backup-triage-20261118.md）
+# versions/backup-manifest.tsv — backup/ 逐项台账（2026-11-18 triage，报告 = archive/20261219-reports-old/backup-triage-20261118.md）
 # 列: path	bytes	sha_or_dirhash	class	keep_reason	alt_source	refs_in_repo
 backup/HA2EXB0E-16+512	1245571766	dir	KEEP-CRITICAL	U2独有分区dump(part-*)/pre-unlock基线/gpt-20261025手术档/boot_b各时点快照; EDL不刷这些分区=唯一副本	无; 云备份20261016覆盖旧75件(dev-dump-20261117/edl-20261118未覆盖)	243
 backup/artifacts-bundle-20261105	45878146	(包内SHA256SUMS.all)	KEEP-CRITICAL	uefi-dxe二进制载荷tar.zst为唯一保存(源reports/artifacts二进制A8已删)	无	5

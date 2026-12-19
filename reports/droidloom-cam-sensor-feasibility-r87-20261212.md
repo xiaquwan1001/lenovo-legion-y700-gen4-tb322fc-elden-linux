@@ -278,7 +278,7 @@ timeout -k 60 3000 scripts/camera-frame-gate.sh --check --sensor gc08a8
 - 上游源码 `~/src/droidloom` @ `v0.1.0-61-2-g4fd8fc3`（`android/camera/*`、`runtime/droidloom-devices`、`runtime/droidloom-supervisor`、`android/device/droidloom_arm64/*`、`docs/contracts/runtime-layout-v1.md`、`docs/architecture.md`、`android/hardware/README.md`）— 唯一权威的"有没有这条通道"。
 - `reports/g2-func-r87-20261212.md` §0/§1（行 11/12/15）— 现状读数基线，不重做。
 - `reports/camera-frame-r76-20261211.md` §1/§3、`reports/camera-front-r78-20261211.md` §1/§3 — 宿主相机出真帧的既有硬证据。
-- `reports/sensor-autorotate-r71-20261209.md` §E2、`reports/sensors-t52-deploy-20261128.md` §0 — 宿主传感器链（libssc + iio-sensor-proxy）工作正常的既有证据。
+- `reports/sensor-autorotate-r71-20261209.md` §E2、`archive/20261219-reports-old/sensors-t52-deploy-20261128.md` §0 — 宿主传感器链（libssc + iio-sensor-proxy）工作正常的既有证据。
 - GitHub `denialwm/droidloom` issue #119（2026-12-11，open）— 上游自述 braun 只在 Phonewave、桌面 Linux 无等价物。
 - `reports/atl-gap-r86-20261212.md` §4 — 判词表格式来源。
 - 设备实时读数（本轮，经 `scripts/device-lock.sh`）：cell `adb 10.177.0.2:5555` + 宿主 `ssh root@192.168.7.1`，命令与输出见 §1.2/§1.3/§4。

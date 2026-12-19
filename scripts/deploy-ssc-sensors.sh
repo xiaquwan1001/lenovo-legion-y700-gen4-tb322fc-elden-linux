@@ -3,8 +3,8 @@
 # （libssc2 + libssc-bin + iio-sensor-proxy 3.9 ssc 版 + 81-libssc-elden.rules），让
 # net.hadess.SensorProxy HasAccelerometer=true。
 #
-# 背景：reports/sensor-claim-verify-20261126.md（缺口全在用户态）+
-#       reports/sensor-libssc-prep-20261126.md（路线 A = Debian testing/unstable 官方包直装）。
+# 背景：archive/20261219-reports-old/sensor-claim-verify-20261126.md（缺口全在用户态）+
+#       archive/20261219-reports-old/sensor-libssc-prep-20261126.md（路线 A = Debian testing/unstable 官方包直装）。
 # 关键坑：iio-sensor-proxy 3.9 官方 udev 规则仍只打 ssc-light/ssc-compass，
 #         没有 ssc-accel ⇒ 必须补仓内 81-libssc-elden.rules（PITFALLS #451）。
 #
@@ -40,7 +40,7 @@ FROM_DEBIAN=0
 PKG_DIR=${PKG_DIR:-}
 ORIG_PKG_DIR=${ORIG_PKG_DIR:-}
 
-# Debian pool 官方包（testing/forky；sha256 见 reports/sensor-libssc-prep-20261126.md §3.4）
+# Debian pool 官方包（testing/forky；sha256 见 archive/20261219-reports-old/sensor-libssc-prep-20261126.md §3.4）
 DEBIAN_POOL=http://deb.debian.org/debian/pool/main
 DEB_IIO=iio-sensor-proxy_3.9-1_arm64.deb
 DEB_LIBSSC2=libssc2_0.4.4-2.1_arm64.deb
@@ -252,7 +252,7 @@ printf '%s  %s\\n' $SHA_IIO $DEB_IIO $SHA_LIBSSC2 $DEB_LIBSSC2 $SHA_LIBSSCBIN $D
 			case $out in *true*) OK=1; break ;; esac
 		done
 		if [ -n "$OK" ]; then say "PASS: HasAccelerometer=true"; else
-			die "10 s 内 HasAccelerometer 未变 true —— 跑 bash $0 --check 看矩阵分诊（大概率 udev 属性或 SSC QMI 面问题，见 reports/sensor-libssc-prep-20261126.md §4.4）"
+			die "10 s 内 HasAccelerometer 未变 true —— 跑 bash $0 --check 看矩阵分诊（大概率 udev 属性或 SSC QMI 面问题，见 archive/20261219-reports-old/sensor-libssc-prep-20261126.md §4.4）"
 		fi
 	fi
 

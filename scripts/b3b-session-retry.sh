@@ -1,9 +1,9 @@
 #!/bin/sh
-# RETIRED 2026-11-27：B3-b 用户态重启会话对照，单次实验，判据与结果在 reports/q28-b1-firstsample-20261015.md；可复核：reports/script-cleanup-audit-20261112.md
+# RETIRED 2026-11-27：B3-b 用户态重启会话对照，单次实验，判据与结果在 archive/20261219-reports-old/q28-b1-firstsample-20261015.md；可复核：archive/20261219-reports-old/script-cleanup-audit-20261112.md
 # b3b-session-retry.sh — 零构建实验：在坏发台上重走一次 modeset，看面板是否点亮。
 #
 # 动机：B1 首样本证明「让失败非致命」不够，缺的是「谁发起重试」
-# （reports/q28-b1-firstsample-20261015.md）。本脚本测最廉价的候选形态 B3-b：
+# （archive/20261219-reports-old/q28-b1-firstsample-20261015.md）。本脚本测最廉价的候选形态 B3-b：
 # 由用户态重启会话（= 触发一次新的 atomic commit），而非整机复位。
 #
 # 用法：sh b3b-session-retry.sh before|retry

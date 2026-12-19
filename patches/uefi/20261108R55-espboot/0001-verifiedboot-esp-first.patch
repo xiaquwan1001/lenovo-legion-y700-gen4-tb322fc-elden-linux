@@ -20,7 +20,7 @@ Subject: [PATCH] QcomModulePkg/avb: ESP-first boot path in LoadImageAndAuth()
   已由 LinuxLoader.inf [Protocols] 链接，无需改 .inf。
 
 验证：RELEASE_CLANGPDB/AARCH64 LinuxLoader 构建通过；产物 sha256 见
-reports/route-b-impl-20261108.md §2。
+archive/20261219-reports-old/route-b-impl-20261108.md §2。
 
 应用方式（不提交 Mu 树 git）：
   cd build/uefi-woa-prep/repos/7-mu-lenovo

@@ -9,7 +9,7 @@ LEAK_HITS=0
 .pi/plans/tablet-sync.sh
 "TASKS/sessions/2026-10-30-\345\271\263\346\235\277\346\226\255\347\224\265\347\273\255\344\275\234\344\270\216\345\220\214\346\255\245\350\247\204\345\210\222.md"
 reports/artifacts/tablet-offload-20261030/
-reports/tablet-offload-plan-20261030.md
+archive/20261219-reports-old/tablet-offload-plan-20261030.md
 ## 3) products exist + sizes
 1615 .pi/plans/pi-tablet-night.service
 8407 .pi/plans/tablet-night-runner.sh
@@ -17,7 +17,7 @@ reports/tablet-offload-plan-20261030.md
 4331 .pi/plans/tablet-queue.example.jsonl
 4010 .pi/plans/tablet-sync.sh
 5684 TASKS/sessions/2026-10-30-平板断电续作与同步规划.md
-29123 reports/tablet-offload-plan-20261030.md
+29123 archive/20261219-reports-old/tablet-offload-plan-20261030.md
 ## 4) gates re-run by L1 itself
 runner syntax OK
 queue ok 6

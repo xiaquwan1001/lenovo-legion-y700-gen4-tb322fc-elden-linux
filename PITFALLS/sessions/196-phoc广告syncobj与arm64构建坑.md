@@ -9,7 +9,7 @@
   且 subproject 默认 `renderers=gles2,vulkan` 会因缺 `glslang` configure 失败 ⇒ 传 `-Dwlroots:renderers=gles2`；
   ③ 即使 `-Dxwayland=disabled`，wlroots 头仍 `#include <xcb/xcb_ewmh.h>` ⇒ 必须装 xcb 系列 dev；
   ④ 直接跑构建目录里的 phoc 必须 `GSETTINGS_SCHEMA_DIR=<builddir>/data`，否则缺 `mobi.phosh.phoc` schema 直接退出。
-- **证据指针**：`reports/droidloom-l2-phoc-syncobj-20261111.md`、
+- **证据指针**：`archive/20261219-reports-old/droidloom-l2-phoc-syncobj-20261111.md`、
   `reports/artifacts/droidloom-l2-phoc-20261111/{wayland-info-patched.txt,wayland-info-pristine.txt,phoc-patched-run.log}`、
   `patches/phoc-syncobj-20261111/0001-desktop-advertise-linux-drm-syncobj-v1.patch`、
   `scripts/build-phoc-arm64.sh`、`out/phoc-syncobj-arm64-20261111/{phoc,MANIFEST.md}`
@@ -28,11 +28,11 @@
 
 ## 索引回填（编号 264）：609 给合成器补 syncobj 时 drm_fd 必须有值
 
-**#264** phoc 补 `linux-drm-syncobj-v1` 实现时 `drm_fd` 未初始化会导致渲染上下文拿不到 DRM fd（全局广告了但客户端 bind 后不工作）；初始化顺序上 drm_fd 要在合成器创建渲染上下文之前赋值。原文：reports/droidloom-l2-phoc-syncobj-20261111.md
+**#264** phoc 补 `linux-drm-syncobj-v1` 实现时 `drm_fd` 未初始化会导致渲染上下文拿不到 DRM fd（全局广告了但客户端 bind 后不工作）；初始化顺序上 drm_fd 要在合成器创建渲染上下文之前赋值。原文：archive/20261219-reports-old/droidloom-l2-phoc-syncobj-20261111.md
 
 ## 索引回填（编号 265）：610 phoc 主机侧构建三个硬坑
 
-**#265** ① subprojects 目录名是 `wlroots-0.20.x`，`-Dembed-wlroots=enabled` 要求名为 `wlroots`（改名或软链）；② arm64 交叉构建的 pkg-config 路径要显式指目标 sysroot；③ 构建目录里的 schema 见 #611。原文：reports/droidloom-l2-phoc-syncobj-20261111.md
+**#265** ① subprojects 目录名是 `wlroots-0.20.x`，`-Dembed-wlroots=enabled` 要求名为 `wlroots`（改名或软链）；② arm64 交叉构建的 pkg-config 路径要显式指目标 sysroot；③ 构建目录里的 schema 见 #611。原文：archive/20261219-reports-old/droidloom-l2-phoc-syncobj-20261111.md
 
 ## 索引回填（编号 266）：跑构建目录里的 phoc 要指 GSETTINGS_SCHEMA_DIR（611 同族）
 
@@ -40,8 +40,8 @@
 
 ## 索引回填（编号 267）：612 编 phoc 时「设备在版版本」与「系统 wlroots」必须一起看
 
-**#267** 设备上跑的 phoc 版本与宿主/构建时链接的 wlroots 版本要成对核对：协议全局是 phoc+wlroots 共同决定，只查一边会得出「版本够了」的假结论。原文：reports/droidloom-l2-phoc-syncobj-20261111.md
+**#267** 设备上跑的 phoc 版本与宿主/构建时链接的 wlroots 版本要成对核对：协议全局是 phoc+wlroots 共同决定，只查一边会得出「版本够了」的假结论。原文：archive/20261219-reports-old/droidloom-l2-phoc-syncobj-20261111.md
 
 ## 索引回填（编号 268）：换合成器二进制后判据分两层（613 同族）
 
-**#268** `wayland-info` 里出现目标全局只证明「广告了」，还要看客户端能否 **bind 后继续跑**：① 57 个全局含 `wp_linux_drm_syncobj_manager_v1` v1；② `droidloom-wayland` 0 次 `bind failure` 且进入 `session mode: desktop`。另：`su <user> -c` 起的客户端没有 `DBUS_SESSION_BUS_ADDRESS` ⇒ 日志刷 `session bus disconnected; retrying` 是预期噪声，不是失败判据（别据此回滚）。原文：reports/droidloom-l2-phoc-syncobj-20261111.md
+**#268** `wayland-info` 里出现目标全局只证明「广告了」，还要看客户端能否 **bind 后继续跑**：① 57 个全局含 `wp_linux_drm_syncobj_manager_v1` v1；② `droidloom-wayland` 0 次 `bind failure` 且进入 `session mode: desktop`。另：`su <user> -c` 起的客户端没有 `DBUS_SESSION_BUS_ADDRESS` ⇒ 日志刷 `session bus disconnected; retrying` 是预期噪声，不是失败判据（别据此回滚）。原文：archive/20261219-reports-old/droidloom-l2-phoc-syncobj-20261111.md

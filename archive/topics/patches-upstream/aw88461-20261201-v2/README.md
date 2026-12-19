@@ -8,7 +8,7 @@
   cover MID `<20261130152838.979263-1-xiaqinghuan@mail.ustc.edu.cn>`；patchwork `15038341`（1/2）/`15038342`（2/2）= `new`；
   lore `linux-sound/all/?q=aw88461` = 4 条命中（含 sashiko-bot 回帖）。
 - **评审来源**：patchwork comment **27420223**（`sashiko-bot`，2026-11-30T15:52:44Z，挂在 2/2 上），5 条。
-  逐条核对与判据 = `../../reports/aw88461-sashiko-review-20261201.md`。
+  逐条核对与判据 = `../../../20261219-reports-old/aw88461-sashiko-review-20261201.md`。
 - **本目录**：v2 三封（cover + binding + driver/Kconfig/Makefile），相对 v1 只动 driver 一枚与 Kconfig 一行 `imply`；binding **逐字节未变**。
 
 ## 0. v2 改了什么（对应 5 条评审）
@@ -57,7 +57,7 @@ bash SEND.sh          # dry-run（8 项静态检查 + send-email --dry-run）
 bash SEND.sh --yes    # 真发
 ```
 
-发后必做（与 v1 同口径）：`out/mail-20261201/SENT.md` 记 cover MID + 每封 `Result` → patchwork/lore 复核 → 回填 `TASKS/UPSTREAM.md` G-E1 与 `reports/aw88461-upstream-prep-20261201.md`。
+发后必做（与 v1 同口径）：`out/mail-20261201/SENT.md` 记 cover MID + 每封 `Result` → patchwork/lore 复核 → 回填 `TASKS/UPSTREAM.md` G-E1 与 `archive/20261219-reports-old/aw88461-upstream-prep-20261201.md`。
 
 ## 3. 文件
 

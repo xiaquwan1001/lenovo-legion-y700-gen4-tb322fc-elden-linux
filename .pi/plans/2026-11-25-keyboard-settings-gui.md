@@ -73,7 +73,7 @@
 
 - **0.46 没有任何 sound/click 代码**：`grep -rniE 'sound|bell|click_?audio|gsound|canberra|libpulse' /tmp/osks/phosh-osk-stub-0.46.0/src /data /meson.build` 只命中 `data/keymap.txt:1029-1030`（X keymap 的 `AudibleBell`，与我们无关）。
 - **上游 stevia 也没有 sound 代码**，它把这件事交给 feedbackd：`src/pos-input-surface.c:45-46`（`KEY_PRESS_EVENT "key-pressed"` / `BUTTON_PRESS_EVENT "button-pressed"`）、`:213-223`（`pos_input_surface_trigger_feedback()` → `lfb_event_trigger_feedback_async`）、调用点 `:267,416,556,799,834`；依赖 `meson.build:121-123`（`libfeedback-0.0`）。**我们 0.46 用的是同一族 API，只是事件名固定成 `button-pressed`**（见 §1.1 最后一行）。
-- **音频侧现成件**（都已核实）：键盘点击音资产 `/usr/share/sounds/freedesktop/stereo/button-pressed.oga` 由 `scripts/asset-install-linux.sh:88-104` 从 ZUI 的 `sounds/ui/Effect_Tick.ogg` 映射而来（`:94`）；播放器 `pw-play` 在机上实测可用（`PITFALLS/sessions/330-重建根丢的是音频UCM与tplg资产.md:26`：`pw-play tone.wav` rc=0），会话里 pipewire/wireplumber/pipewire-pulse 三件 active（`reports/device-window-20261121-night.md:52`）。
+- **音频侧现成件**（都已核实）：键盘点击音资产 `/usr/share/sounds/freedesktop/stereo/button-pressed.oga` 由 `scripts/asset-install-linux.sh:88-104` 从 ZUI 的 `sounds/ui/Effect_Tick.ogg` 映射而来（`:94`）；播放器 `pw-play` 在机上实测可用（`PITFALLS/sessions/330-重建根丢的是音频UCM与tplg资产.md:26`：`pw-play tone.wav` rc=0），会话里 pipewire/wireplumber/pipewire-pulse 三件 active（`archive/20261219-reports-old/device-window-20261121-night.md:52`）。
 - **feedbackd 侧现成件**：我们自己的 `feedback` 包装脚本已经在打 `org.sigxcpu.Feedback.TriggerFeedback`（`packaging/elden-userland/files/usr/local/bin/feedback:1-9`）；目标包根里有 `libfeedback-0.0.so.0`（`/opt/elden/mobian-rootfs/usr/lib/aarch64-linux-gnu/libfeedback-0.0.so.0`）。
 - **结论**：**要么走 feedbackd 主题（零补丁，但要先测通 §1.1 ②），要么补一枚补丁**。补丁点与 haptic **同一处**（`on_osk_key_symbol()`，0.46 `:381-390`），形态照抄 `haptic/0001` 的 `g_spawn`（默认命令 `pw-play /usr/share/sounds/freedesktop/stereo/button-pressed.oga`，env/config gated，未配置 = 与上游逐字节一致）。
 
@@ -226,7 +226,7 @@ ninja -C /tmp/oskgui-build && build-slot drop <id>     # 官方口径：AGENTS.m
 
 ### 5.2 `0008-osk-stub-keypress-sound.patch`（仅当 feedbackd 路不通才需要）
 
-同一函数、同形态：`sound.enabled=1` 时 `g_spawn_command_line_async("pw-play /usr/share/sounds/freedesktop/stereo/button-pressed.oga")`（声音文件可配）。~10 行；**默认关**（没配 = 与上游逐字节一致）。注意 `g_spawn` 每键一次 fork/exec ⇒ 与 `ffrumble` 同级开销（现役已验证可接受，`reports/ime-single-stack-20261124.md:93-106`（§5b））。
+同一函数、同形态：`sound.enabled=1` 时 `g_spawn_command_line_async("pw-play /usr/share/sounds/freedesktop/stereo/button-pressed.oga")`（声音文件可配）。~10 行；**默认关**（没配 = 与上游逐字节一致）。注意 `g_spawn` 每键一次 fork/exec ⇒ 与 `ffrumble` 同级开销（现役已验证可接受，`archive/20261219-reports-old/ime-single-stack-20261124.md:93-106`（§5b））。
 
 > **优先做 §1.1 ② 的 feedbackd 路**：若通，**声音+震动强度都由 feedbackd 的 gsettings/主题控制，两枚补丁都不需要**，且与上游 stevia 的形状一致（上游就是 libfeedback）。
 > **但有一条旧结论必须先复核**：`archive/topics/AUDIO-INPUT-2026-10-04.md:121-123` 记录 feedbackd「每个事件只能一种类型（Sound 或 Vibra），要两者兼得需自定义主题」，且当时 `profile=full` 的主题**只映射 Sound**（Vibra 只在 `quiet`）。若这条仍成立，「声音 + 震动同时」的实用解恰好是**现状的两条并行链**（feedbackd 发声音、`ffrumble` 补丁发震动）。
@@ -250,7 +250,7 @@ ninja -C /tmp/oskgui-build && build-slot drop <id>     # 官方口径：AGENTS.m
 
 | 步 | 判据 | 判死时怎么办 |
 |---|---|---|
-| PoC-0 | ① 关掉钩子后点 3 键，`/dev/input/event2` **仍**无 `EV_FF` = feedbackd 路**不通**（方法照 `reports/ime-single-stack-20261124.md:93-106`（§5b）：`python3` 读 event2 7 s + `tools/uinput-touch.c` 点键）；② `pw-play …button-pressed.oga` 无声 = 音频侧或会话问题（先修音频，与键盘无关） | 不通 ⇒ 震动只走 `ffrumble` + 0007；声音走 0008；**并在文档里把"feedbackd 路不通"的原因写清**（若原因是 `profile`/主题，就不要动代码） |
+| PoC-0 | ① 关掉钩子后点 3 键，`/dev/input/event2` **仍**无 `EV_FF` = feedbackd 路**不通**（方法照 `archive/20261219-reports-old/ime-single-stack-20261124.md:93-106`（§5b）：`python3` 读 event2 7 s + `tools/uinput-touch.c` 点键）；② `pw-play …button-pressed.oga` 无声 = 音频侧或会话问题（先修音频，与键盘无关） | 不通 ⇒ 震动只走 `ffrumble` + 0007；声音走 0008；**并在文档里把"feedbackd 路不通"的原因写清**（若原因是 `profile`/主题，就不要动代码） |
 | PoC-1（震动） | 改 `mag` 0x2000→0x6666 后**手感无差别**，或 `strings` 无 `elden/osk.conf` | 补丁没打上/读错路径；先 `tr '\0' '\n' </proc/<pid>/environ` 与 `~/.config/elden/osk.conf` 双向确认 |
 | PoC-1（引擎） | `Completers default` 改了但打字候选**不变** | mid-combo 被打回（`pos-completer-manager.c:138-176` 的 fallback 会打 `g_critical`，看 journal）；或改的是 root 的 dconf（必须**会话用户+会话总线**：`XDG_RUNTIME_DIR=/run/user/<uid>` + `DBUS_SESSION_BUS_ADDRESS=…`，见 `scripts/deploy-desktop-shell.sh:525-540` 的正确写法） |
 | PoC-2（GUI 写入） | GUI 改了值、`gsettings get` 也变了，但键盘行为不变 | 90% 是「GUI 跑在错误的会话总线」或「该键需要重启却没重启」⇒ 检查 §2 的"生效时机"列 |

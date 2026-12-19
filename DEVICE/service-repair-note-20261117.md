@@ -9,7 +9,7 @@
 > - **此后设备一直在真实使用**：11-17 21:4x adb 在线复核、11-18 19:0x 最小安卓包 EDL 写 8.28 GiB 设备端 sha 一致并两发 `boot_completed=1`、
 >   11-19 深夜主线 Linux 6 GiB 最小根写入 + `ssh root@192.168.7.1` 可登入 ⇒ **不需要送修、不需要换主板**。
 > - **本页保留的用途**：仅作「2026-11-17 上午的现象描述 + 9 类软件原因排除表」历史存档（反例教材）。
->   现态与上机判据：`DEVICE/README.md` §1.1 首条 + §1.6；全账 `reports/device-status-20261119.md`、`reports/bl-stuck-20261118-forensics.md` §7。
+>   现态与上机判据：`DEVICE/README.md` §1.1 首条 + §1.6；全账 `archive/20261219-reports-old/device-status-20261119.md`、`archive/20261219-reports-old/bl-stuck-20261118-forensics.md` §7。
 > - 下面的「当前状态 / 判定 / 期望维修动作」三段 = **作废时点（11-17 上午）的历史值**，与设备现态无关。
 
 > ~~给售后/维修工程师看的一页纸~~（**已作废**）。作废时点（2026-11-17 上午）本机为**官方 259 固件 + 官方镜像**（我方已全量刷回），
@@ -97,8 +97,8 @@ fastboot -s HA2EXB0E oem edl           # 4 s 内 lsusb 出现 05c6:9008
 
 ## 证据指针（我方内部，供核对，不随机器上交）
 
-- 全账：`reports/bl-stuck-20261117-device-window.md`（§2 九类排除表、§7 原厂刷写与 39/39 校验、§8 结论）
-- 历史同类案例 10 例与排查决策树：`reports/bl-history-and-playbook.md`
+- 全账：`archive/20261219-reports-old/bl-stuck-20261117-device-window.md`（§2 九类排除表、§7 原厂刷写与 39/39 校验、§8 结论）
+- 历史同类案例 10 例与排查决策树：`archive/20261219-reports-old/bl-history-and-playbook.md`
 - 二进制取证：`reports/artifacts/bl-stuck-20261117/`（`misc`/`vbmeta_a,b`/`dtbo_b`/`logfs`/`xbl_sc_logs` + `SHA256SUMS.txt`）
 - 39 分区刷写前现值 dump：`backup/HA2EXB0E-16+512/dev-dump-20261117/`（`SHA256SUMS.txt` 已入仓）
 - 硬件稳定性上交：`~/hw-stability/evidence/inbox/20261117-y700-elden-bl-load-error/`

@@ -36,7 +36,7 @@
 | out/android-slim-v2b-20261119 | 11G（8 大件 + 3 img） | 中间方案，已被 android-slim-v3-20261119 取代，仅留作 v3 对照基线（arch-audit 20261120 如实登记） |
 
 其余 9 个触发目录全部有报告命中（reports/<name>.md 直命中 3 个；被其他报告引用 6 个，
-如 android-min-20261118 ← reports/android-assets-20261119.md）。审计提到的
+如 android-min-20261118 ← archive/20261219-reports-old/android-assets-20261119.md）。审计提到的
 「android-min-20261118 无报告」实际是「无同名报告、但有引用」，按 §5 #5 口径判过。
 
 ## 4. 命令原始输出摘录
@@ -53,16 +53,16 @@
 rc=0
 ----
 == 23. out/ 造件账本门（>200MB 或 >1 .img 必须有报告，arch-audit P0#2）==
-  [ok]   out/android-assets-20261119 ← reports/android-assets-20261119.md（大件 ZuiWallpaperSetting.apk (271MB)）
-  [ok]   out/android-min-20261118 ← reports/android-assets-20261119.md（大件 super_min.img (8481MB)）
-  [ok]   out/android-min-avb-20261118 ← reports/android-min-avb-facts-20261118.md（大件 product_a.img (992MB)）
-  [ok]   out/android-root-20261119 ← reports/android-ksu-avb-20261119.md（8 个 .img）
+  [ok]   out/android-assets-20261119 ← archive/20261219-reports-old/android-assets-20261119.md（大件 ZuiWallpaperSetting.apk (271MB)）
+  [ok]   out/android-min-20261118 ← archive/20261219-reports-old/android-assets-20261119.md（大件 super_min.img (8481MB)）
+  [ok]   out/android-min-avb-20261118 ← archive/20261219-reports-old/android-min-avb-facts-20261118.md（大件 product_a.img (992MB)）
+  [ok]   out/android-root-20261119 ← archive/20261219-reports-old/android-ksu-avb-20261119.md（8 个 .img）
   [ok]   out/android-slim-v2b-20261119 已豁免登记（scripts/out-manifest-exempt.tsv:3）
-  [ok]   out/android-slim-v3-20261119 ← reports/android-slim-v3-20261119.md（大件 super_rb.img (7109MB)）
-  [ok]   out/min-restore-20261119 ← reports/device-status-20261119.md（大件 rootfs-minbase-gadget-20261119.ext4.img (6144MB)）
-  [ok]   out/p2-minbase-20261118 ← reports/hide-android-partitions-20261119.md（大件 rootfs-minbase-20261118.ext4.img (6144MB)）
-  [ok]   out/uefi-ddrmarks-clean-20261102 ← reports/bl-stuck-20261117-device-window.md（2 个 .img）
-  [ok]   out/uefi-ddrmarks-sysram-20261102 ← reports/uefi-ddrcut-fallback-20261101.md（2 个 .img）
+  [ok]   out/android-slim-v3-20261119 ← archive/20261219-reports-old/android-slim-v3-20261119.md（大件 super_rb.img (7109MB)）
+  [ok]   out/min-restore-20261119 ← archive/20261219-reports-old/device-status-20261119.md（大件 rootfs-minbase-gadget-20261119.ext4.img (6144MB)）
+  [ok]   out/p2-minbase-20261118 ← archive/20261219-reports-old/hide-android-partitions-20261119.md（大件 rootfs-minbase-20261118.ext4.img (6144MB)）
+  [ok]   out/uefi-ddrmarks-clean-20261102 ← archive/20261219-reports-old/bl-stuck-20261117-device-window.md（2 个 .img）
+  [ok]   out/uefi-ddrmarks-sysram-20261102 ← archive/20261219-reports-old/uefi-ddrcut-fallback-20261101.md（2 个 .img）
   [info] 触发门禁的 out/ 目录 10 个，WARN 0 条，豁免登记 1 条
 rc=0
 

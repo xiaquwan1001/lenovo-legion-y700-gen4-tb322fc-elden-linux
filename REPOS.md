@@ -17,7 +17,7 @@
   **可写（这是发补丁前的工作树）**。判据：`git -C geekidos-linux remote -v; git -C geekidos-linux rev-parse HEAD`。
 - **patches/upstream/（118 个系列目录）**：纯文本补丁系列 + SENT.md 台账，对应上树的逐系列
   topic 分支；**可写**，由 `SEND-TEMPLATE.sh`/`send-approval.sh` 消费。谁在用：grep 实测
-  reports/ 与 TASKS 内大量引用（见 reports/repo-boundary-map-20261201.md）。
+  reports/ 与 TASKS 内大量引用（见 archive/20261219-reports-old/repo-boundary-map-20261201.md）。
 - **内核 worktree（一次性 topic 面，**2026-12-08 已全部回收**）**：
   退役清单（每条含 HEAD sha、dirty.diff、还原命令）= `backup/wt-archive-20261208/<name>/MANIFEST.md`；
   回收动作 = `git -C ~/elden-cache/src/geekidos-linux worktree remove --force` 或 `rm -rf`（无 `.git` 的快照）。

@@ -98,10 +98,10 @@ HEAD `ec74c4795a`（detached，= tag `vk185`），`status` 干净；`.o` 6.15 G/
 | `backup/official-rom-15.10.259`（16 G） | **不可再生（保留）** | `RESOURCES/README.md:192`：「官方全量线刷包…2026-11-03 从 `~/文档` 收归项目」；`archive/2026-11-19-docs-audit-retired/superseded/asset-slim-20261112.md:46`：11-11 裁决「官方固件不可再生 ⇒ 保留」；`backup/stock-259/SHA256SUMS` 为其 13 分区子集校验表 |
 | `backup/out-history-20261105`（7.6 G） | **不可删（门禁耦合）** | `scripts/out-archive.py` 头注 + `ARCHIVE.tsv` 逐件 sha256；`scripts/vk-identity.py` 与 `check-doctor §5d` **扫这个目录**，删/压会破版本账（`asset-slim:49`） |
 | `backup/fw/`（782 M） | **不可再生（真机采集）** | `backup/fw/README.md`：来源 = 真机 UFS 分区 `probe.sh` 采集 + EDL 包；`backup/lun4-gpt-*/SHA256SUMS`、`backup/avf/SHA256SUMS` 齐 |
-| `backup/git-slim-20261113`（1.2 G） | **不可再生（历史保险），但内容多为旧代** | 3 个 `--all` bundle；`reports/git-slim-exec-20261113.md` 有生成命令与 `git bundle verify` 判据 |
-| `backup/git-repair-20261105`（882 M）/`git-history-rewrite-2026{1103,1112}`（1.07 G） | **需人拍板（多代并存）** | `reports/project-audit-20261111.md:71` 已判「同一性质多代并存，最新已验证…可归档或删旧代」 |
+| `backup/git-slim-20261113`（1.2 G） | **不可再生（历史保险），但内容多为旧代** | 3 个 `--all` bundle；`archive/20261219-reports-old/git-slim-exec-20261113.md` 有生成命令与 `git bundle verify` 判据 |
+| `backup/git-repair-20261105`（882 M）/`git-history-rewrite-2026{1103,1112}`（1.07 G） | **需人拍板（多代并存）** | `archive/20261219-reports-old/project-audit-20261111.md:71` 已判「同一性质多代并存，最新已验证…可归档或删旧代」 |
 | `backup/HA2EXB0E-16+512`（1.1 G） | **不可再生（U2 单元专有）** | `SHA256SUMS.unlock`；`DEVICE/README.md` 设备等价原则 = 备份按 `(SN, 容量)` |
-| `backup/device-test-20261113`（164 M） | **证据（保留）** | vk191 在机取证件（`boot-elden-vk191.img` + `.manifest`）；`reports/device-session-20261113-vk191.md` |
+| `backup/device-test-20261113`（164 M） | **证据（保留）** | vk191 在机取证件（`boot-elden-vk191.img` + `.manifest`）；`archive/20261219-reports-old/device-session-20261113-vk191.md` |
 | `bootslot-b/`（1.5 G） | **不可再生（含 `avb.key` 私钥）+ 部分可复现** | 5 件 `boot_b-*.img`；重建需私钥重新签名 → 私钥本身不可再生 |
 | `geekidos-linux/`（2.1 G） | **可复现（远程可达）** | HEAD `ba28ec16f` ∈ `origin/v7.2-elden`（`branch -r --contains`）；远程 = `git@github.com:GEEKiDoS/linux.git` + `git.ustc.edu.cn/xqh/y700-elden-kernel.git` |
 | `stock-src/`（2.0 G） | **可复现（GitHub clone + `blob:none`）** | `android_kernel_lenovo_sm8750` → `lenovo-basements/…`；`-modules` → 同 org；clean |
@@ -184,7 +184,7 @@ HEAD `ec74c4795a`（detached，= tag `vk185`），`status` 干净；`.o` 6.15 G/
 1. `backup/official-rom-15.10.259/`（16 G）——官方 259 全量线刷包，不可再生（`RESOURCES:192`、`asset-slim:46`）。
 2. `backup/out-history-20261105/`（7.6 G）——**被 `vk-identity.py` + `check-doctor §5d` 扫描**，删除会破版本账门（`out-archive.py` 头注、`asset-slim:49`）。
 3. `backup/fw/`（782 M）、`backup/HA2EXB0E-16+512/`（1.1 G）、`backup/stock-259/`+`avf/`+`stock-elden/`（758 M）——真机采集/单元专有。
-4. `backup/device-test-20261113/`（164 M）——vk191 在机取证件（对应 `reports/device-session-20261113-vk191.md`）。
+4. `backup/device-test-20261113/`（164 M）——vk191 在机取证件（对应 `archive/20261219-reports-old/device-session-20261113-vk191.md`）。
 5. `bootslot-b/`（1.5 G）——含 `avb.key` 私钥（不可再生，且禁止入库）。
 6. `reports/artifacts/`（1.8 G）——表态证据（1849 文件已入库，`*.bin`/`*.log` 原件）。
 7. `build/daily` 的**源树与 `.config`**（不含 `.o`）——在役日常线树（`patches/current-tree` = `build/daily`）。

@@ -2,7 +2,7 @@
 
 面向上游 `linux-media` 的 **camss SM8750 驱动主体**，9 提交。承接 M4-1（sensor binding 三枚已投，
 `patches/upstream/m4-camss-2026-10-13/sent-20261027/`）。
-规则 = `reports/upstream-policy-20261013.md`；拆解方案 = `reports/m4-camss-project-20261013.md` §2.1。
+规则 = `archive/20261219-reports-old/upstream-policy-20261013.md`；拆解方案 = `archive/20261219-reports-old/m4-camss-project-20261013.md` §2.1。
 
 **状态：v1 已投**（2026-10-28 03:41Z，`[PATCH 0/9]` 10 封全 `Result: 250`，cover MID `<20261028034105.326535-1..10@mail.ustc.edu.cn>`，实发转录 `out/mail-20261028/m4-camss-20261028-send.txt`；v2 见 `../m4-camss-series-20261028-v2/`）。上一版草稿（7 提交、含 `NOT FOR UPSTREAM` 提交、未拆 R3/R4）
 保留在 `../m4-camss-series-20261027/` 作历史，**不要再发那一版**。
@@ -55,7 +55,7 @@ for c in $(git rev-list --reverse 24a19b953..m4/send-20261028); do
 
 - **R1 数值出处** ✅ **已定案**：2ph v2.4.0 lane 表与厂商 `csiphy_2ph_v2_4_0_reg` 地址/掩码/类型 103/103 相同、
   data 99/103；4 条差异 = SKEW_CAL 数据字节，**改用厂商值 `0x00`**（本机 A/B 90 帧 ×2 无可测差异，正文已写明）。
-  正文另点明「本机是 **2ph** 变体，3ph 表地址体系不同不能复用」（`reports/m4-csiphy-vendor-provenance-20261027.md`）。
+  正文另点明「本机是 **2ph** 变体，3ph 表地址体系不同不能复用」（`archive/20261219-reports-old/m4-csiphy-vendor-provenance-20261027.md`）。
 - **R2 `0x138`** ✅ 已解决（厂商每代参数结构 `csiphy_v2_4_0[+4] = 0x1138`）。
 - **R3 架构性改动** ✅ **已拆成独立提交**（#5），cover letter 里给了三段论证（为什么 gen4 VFE 不再报中断、
   序号为何只由 SOF 递增、错误帧为何用 ERROR 而非丢弃）。

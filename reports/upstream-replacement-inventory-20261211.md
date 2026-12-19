@@ -39,7 +39,7 @@
 | K2 | fastrpc `qcom,non-secure-domain`（M10，dtsi + 驱动） | **已 Applied** `6b032524be16`（Bjorn `for-next`） | ✅ 基线 ≥7.5 换上游 | 同上；DT 属性与驱动一起删 |
 | K3 | DSI-PHY `PLL_SYSTEM_MUXES` 首启补写（M6，9 行） | master 的 `dsi_pll_{enable,disable}_pll_bias()` 已有两处写；我们那处 `dsi_7nm_phy_enable()` 补写**仍不在上游** | ⏳ 在飞 | v3 已得维护者 R-b、等取件（判据：`PLL_SYSTEM_MUXES` 2→3）；合入前必须留 |
 | K4 | `a830` chip id `0x44050000→0x44050001`（dtsi+catalog+`adreno_is_a830`） | **上游 7.4 已是 `0x44050001`**（`a8xx_catalog.c:1535` + `sm8750.dtsi:2187`；a830 的 catalog 已从 `a6xx_catalog.c` 拆出，按老路径查会误判 404）；Mesa 只有 ≥26.3.1 认 830v1，26.2.x 不认 | ✅ 已消除（2026-12-11） | 取「树跟随自己的 7.3.6 基线值 = `0x44050000`」（撤销 `a6726a2de`，提交 `ba87323e8`）+ Mesa 回发行版原件 ⇒ 两条 divert、两个 hold、Mesa 补丁全撤。基线 ≥7.4 且 Mesa ≥26.3 时再一起切 5001 |
-| K5 | `rpmhpd` `presync_floor`（+8） | master **无**该字段 | ❌ 上游无，但**本地已判死代码**（`reports/u3-rpmhpd-presync-floor-20261027.md`：`gfx`/`gmxc` 0 consumer） | **直接删**（不是换上游）；删后与 pristine 7.3.6 逐字节相同 |
+| K5 | `rpmhpd` `presync_floor`（+8） | master **无**该字段 | ❌ 上游无，但**本地已判死代码**（`archive/20261219-reports-old/u3-rpmhpd-presync-floor-20261027.md`：`gfx`/`gmxc` 0 consumer） | **直接删**（不是换上游）；删后与 pristine 7.3.6 逐字节相同 |
 | K6 | `qcom_battmgr` SM8750 + `current_inverted`（+112/−3） | master **无** `QCOM_BATTMGR_SM8750` 枚举 | ❌ 留 | A2 battmgr v3 在飞（M2）；合入前本地件是刚需 |
 | K7 | ath12k 三处 workaround（`MHI_TIMEOUT_DEFAULT_MS 90000→3000`、IBS deepsleep、beacon 计时器；+886） | master 仍是 `90000`，另两条也无 | ❌ 留 | 板上 WCN7861 不这样做就 90 s 阻塞启动；上游异步 probe 落地后可回收（无排期） |
 | K8 | `q6apm`/`audioreach` 命令路径（+614 域内含 aw88395 binding） | 上游 ≥7.4 有 `audioreach_gpr_dest_domain()` 解析（我们原先写死 ADSP）；我们的 `send_cmd_sync` 返回值检查上游没有 | ⚠ 已回移一半（2026-12-11，`6478d0d15`） | GPR dest domain 已按上游回移（编译 rc=0，待上机听音频）；`send_cmd_sync` 的返回值检查留本地，可作为独立小贴上游化 |

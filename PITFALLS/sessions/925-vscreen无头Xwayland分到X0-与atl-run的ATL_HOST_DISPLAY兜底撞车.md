@@ -21,4 +21,4 @@
   改哪一边都要同时补一条阴性对照（真桌面 display 仍被拒）。
 
 **指针**：`reports/atl-forge-r96-20261213.md` §7 SKIP③（原始读数）· `scripts/atl-run.sh`（`ATL_HOST_DISPLAY` 兜底与 `REFUSE` 分支）·
-`reports/t105-atl-p1-20261204.md`（显示隔离事故与纠正，本条是它的第二个边界）
+`archive/20261219-reports-old/t105-atl-p1-20261204.md`（显示隔离事故与纠正，本条是它的第二个边界）

@@ -3,7 +3,7 @@
 > 基线 = 上游 **v0.59.0**（`build/sync-phosh-20261129`，git HEAD `d587ead`）。
 > 本目录 = 两枚独立可 apply 的补丁 + 设备侧 helper + 上机/回滚说明。
 > 产物 = `out/phosh-appmenu-20261130/`（phosh + libphosh-0.45.so.0 + helper + SHA256SUMS）。
-> 报告 = `reports/phosh-appmenu-20261130.md`。
+> 报告 = `archive/20261219-reports-old/phosh-appmenu-20261130.md`。
 
 ## 1. 现状（实测真值）
 
@@ -76,7 +76,7 @@ linux-image*/systemd/udev/initramfs/grub/apt/dpkg/libc6/mesa/wayland/network-man
 绝对路径/不存在四种）；② `dpkg -S` 输出 → 包名（去重、剥 `:arch`、忽略 `dpkg-query:` 诊断行）；
 ③ 保护名单匹配 + Remv 解析 + 阈值（1/2/3 通过，0/4/17 拒绝）。共 **34 项检查**。
 
-## 3. 判据（全部本轮实跑，原始输出见 `reports/phosh-appmenu-20261130.md` §3 与
+## 3. 判据（全部本轮实跑，原始输出见 `archive/20261219-reports-old/phosh-appmenu-20261130.md` §3 与
 `out/phosh-appmenu-20261130/gate*.log`）
 
 | # | 判据 | 结果 |

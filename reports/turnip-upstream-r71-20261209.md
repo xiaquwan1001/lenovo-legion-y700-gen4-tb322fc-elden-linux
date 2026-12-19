@@ -111,7 +111,7 @@ a830 的 4 个 id（`0xffff44050000` DRM-fuse / `0xffff44050001` DRM-无fuse / `
 | 项 | 读数 | 来源 |
 |---|---|---|
 | 宿主（x86 本机）Mesa | `26.2.4-1ubuntu1~26.04.1`（`mesa-libgallium`/`libegl-mesa0`/`mesa-vulkan-drivers`），**与本项无关**（a830 在设备侧） | `dpkg -l` 现查 2026-12-09 |
-| 设备侧件 | 自编 `mesa 26.2.7-1`：`libgallium-26.2.7-1.so` + `libEGL_mesa.so.0.0.0`，`dpkg-divert` 到 `.dpkg-dist` + `apt-mark hold mesa-libgallium libegl-mesa0` | `TASKS/next/T89.md` §3-§4；`versions/local-bins.tsv:12`（`/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0  local  reports/forky-baseline-claim-audit-20261202.md  2027-03-31`） |
+| 设备侧件 | 自编 `mesa 26.2.7-1`：`libgallium-26.2.7-1.so` + `libEGL_mesa.so.0.0.0`，`dpkg-divert` 到 `.dpkg-dist` + `apt-mark hold mesa-libgallium libegl-mesa0` | `TASKS/next/T89.md` §3-§4；`versions/local-bins.tsv:12`（`/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0  local  archive/20261219-reports-old/forky-baseline-claim-audit-20261202.md  2027-03-31`） |
 | 补丁件 | `~/elden-cache/src/Y700-elden-linux/mesa-26.1.6/a830-chip-id.patch`（1 hunk / +1 行，内容 = `GPUId(chip_id=0xffff44050001, name="Adreno (TM) 830v1"),`） | 本机 `cat` 现查 |
 | 已打补丁树 | `build/mesa-a830-26.2.7/mesa-26.2.7/src/freedreno/common/freedreno_devices.py:1389` 该行存在；`VERSION` = `26.2.7-1` | 本机 `grep`/`cat` 现查 |
 | 发行版窗口 | forky/sid = `26.2.8-2`（**无**该行）；trixie-backports = `26.1.6-1~bpo13+1`（无）；`26.3.1-1` **仅 experimental** | <https://sources.debian.org/api/src/mesa/> + <https://api.ftp-master.debian.org/madison?package=mesa&table=all>（两者一致，2026-12-09） |

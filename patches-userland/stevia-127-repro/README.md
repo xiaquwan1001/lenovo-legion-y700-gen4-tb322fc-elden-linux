@@ -2,7 +2,7 @@
 
 上游 issue：<https://gitlab.gnome.org/World/Phosh/stevia/-/work_items/127>
 （keypad ⌫ 在 IM 活跃时出现字面 `KEY_BACKSPACE`）。本目录只放**最小客户端**；
-本轮结论见 `reports/stevia-127-trace-20261201.md`。
+本轮结论见 `archive/20261219-reports-old/stevia-127-trace-20261201.md`。
 
 ## 依赖
 

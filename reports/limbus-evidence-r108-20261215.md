@@ -80,7 +80,7 @@ tar -xzf out/limbus-r108/sealing_reports.tar.gz -C out/limbus-r108/extracted
 
 - 全字段值扫描（排除 `msg` 外的全部键）：**没有任何字段值命中** `su|magisk|xposed|frida|root|emulator|houdini|hack|mount|debug|ptrace|detect|trace|hook|integrity|safetynet|/proc|/system`（除固定的 `Root_Detection`/`Emulator_*`/`HOUDINI_SYSTEM` 键名与空值）。
 - `msg` 全库去重后**只有 3 种**（见上表），没有「检测到了什么」类文本；`hackingDetectedTimeFromLaunch` 本轮 36–89 ms（51 个不同取值，集合见 §2.4 摘要）。
-- **回答 r96 的问题「有无明文报告/点名检测项」：没有。** `.sealing_reports` 里只有结论位（`Root_Detection`/`ErrCode`/`msg`/`hackingDetectedTimeFromLaunch`）+ 环境位（`KERNEL_VER`/`Emulator_*` 等），与 T57 字段考古一致并覆盖到全部 464 件、全部扩展名 [实测 vs 既有实证：`reports/limbus-hkr-fields-20261129.md`]。
+- **回答 r96 的问题「有无明文报告/点名检测项」：没有。** `.sealing_reports` 里只有结论位（`Root_Detection`/`ErrCode`/`msg`/`hackingDetectedTimeFromLaunch`）+ 环境位（`KERNEL_VER`/`Emulator_*` 等），与 T57 字段考古一致并覆盖到全部 464 件、全部扩展名 [实测 vs 既有实证：`archive/20261219-reports-old/limbus-hkr-fields-20261129.md`]。
 
 ### 2.3 `.sealing_reports_info/`（r106 没列到；本轮首查）
 

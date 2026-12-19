@@ -7,7 +7,7 @@ index 76dcb4f9..574f2b04 100644
  	b		_Start
  
 -	/* Fake Linux kernel header */
-+	/* Fake Linux kernel header（ABL 只读这几个字段，取值见 reports/uefi-payload-execution-20261104.md） */
++	/* Fake Linux kernel header（ABL 只读这几个字段，取值见 archive/20261219-reports-old/uefi-payload-execution-20261104.md） */
  
 -_StackBase:
 -	/* Text Offset */

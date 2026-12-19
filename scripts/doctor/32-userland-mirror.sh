@@ -18,8 +18,8 @@ else
   case $rc in
     0) summary=$(grep '汇总：' <<<"$out" | head -1 | sed 's/^汇总：//')
        ok "镜像一致性门 PASS（$summary）"
-       info "13 组同名不同内容已于 2026-11-27 逐组裁定（明细 reports/userland-mirror-adjudication-20261127.md）："
-       info "  bash scripts/check-userland-mirror.sh --check ／ --diff <名> ／ reports/userland-mirror-gate-20261127.md" ;;
+       info "13 组同名不同内容已于 2026-11-27 逐组裁定（明细 archive/20261219-reports-old/userland-mirror-adjudication-20261127.md）："
+       info "  bash scripts/check-userland-mirror.sh --check ／ --diff <名> ／ archive/20261219-reports-old/userland-mirror-gate-20261127.md" ;;
     1) grep '^\  \[FAIL\]' <<<"$out" | head -5
        fail "镜像一致性门：存在白名单外的同名不同内容漂移（rc=1）" ;;
     *) info "镜像一致性门 SKIP（rc=$rc）：$(head -1 <<<"$out")" ;;

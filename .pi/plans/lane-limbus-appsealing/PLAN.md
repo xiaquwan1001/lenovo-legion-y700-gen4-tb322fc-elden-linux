@@ -36,7 +36,7 @@ Limbus Company 1.118.0 在 droidloom 现形态启动 0.1–0.2 s 被 kill（`E A
 ## 4. 指针
 
 - 源：`TASKS/next/T57.md`（L5 原行 + R0/R1 两轮 + 第十八至三十二轮各 ★ 节 + 第四十轮收口节）；同源 `TASKS/G2.md` C9 行（L18）。
-- 报告：`reports/limbus-appsealing-20261129.md`、`reports/limbus-prop-experiment-20261129.md`、`reports/limbus-r1-mounts-20261130.md`、
+- 报告：`archive/20261219-reports-old/limbus-appsealing-20261129.md`、`archive/20261219-reports-old/limbus-prop-experiment-20261129.md`、`reports/limbus-r1-mounts-20261130.md`、
   `reports/limbus-singlekey-20261205.md`、`reports/limbus-keys3-20261205.md`、`reports/limbus-libbinder-surface-20261205.md`、
   `reports/limbus-channels-r26-20261205.md`、`reports/limbus-singlekey-bootimage-r30-20261206.md`、`reports/limbus-r36-localversion-ab-20261206.md`。
 - 件：`patches-userland/droidloom-*`、`out/limbus-*/`、`scripts/droidloom-supervisor-repro.sh`、`scripts/limbus-localversion-ab-arm.sh`。

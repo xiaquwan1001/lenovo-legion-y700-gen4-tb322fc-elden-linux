@@ -49,6 +49,6 @@ Editor notes (do not paste into the letter):
   asked for the dependency statement to be up front, not at the end.
 - Do not argue with the AI reviewer by name; state scope, not rebuttals.
 - The 450-line figure is from the downstream board file, apps_rsc block,
-  lines 855-1299 (see reports/dts-v10-sashiko-20261126.md section 5.2).
+  lines 855-1299 (see archive/20261219-reports-old/dts-v10-sashiko-20261126.md section 5.2).
 - Do not claim boot, do not claim a date, do not promise which series comes
   first between "power" and "console/storage/USB" if that is still open.

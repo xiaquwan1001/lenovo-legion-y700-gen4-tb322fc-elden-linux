@@ -1,6 +1,6 @@
 # #761 Android 应用要出宿主键盘，droidloom 窗口必须**自己有宿主键盘焦点**；`adb shell input tap` 不给焦点 ⇒ 自动化会假阴性
 
-- 日期：2026-11-28（T43 上机验收时定位；`reports/phoc-046-edge-swipe-deploy-20261128.md` §2）
+- 日期：2026-11-28（T43 上机验收时定位；`archive/20261219-reports-old/phoc-046-edge-swipe-deploy-20261128.md` §2）
 - 现象：小红书号段框 / Android Settings 搜索框，看起来「点了有光标、但宿主 OSK 不出来」；
   Android 侧一切正常（`mInputShown=true`、`mImeWindowVis=1`，`DroidloomIME: start input restarting=false editable=true` + `show request`）。
 - 因果链（本轮实测，`WAYLAND_DEBUG=1` + 探针 eprintln 双证）：
@@ -16,4 +16,4 @@
 - 判据/纪律：**验 Android 应用的宿主键盘，三步缺一不可** —— ① 宿主侧 `ydotool` 点输入框（拿焦点）② `grim` 看宿主截图（不看 `adb screencap`，`#753`）③ `adb shell uiautomator dump` 读文本框内容核对字符真的进去了。
 - 附带：`droidloom-wayland` 的这个 `focused_task` 依赖意味着**虚拟键盘场景本身脆弱**（OSK 是 phosh 的 layer 表面，理论上会参与键盘焦点仲裁）；
   是否要放宽成「`entered` 即可 enable」属产品取舍，需先有真手指证据再动，勿凭推理改（本轮已试改并**回滚**，见 `out/` 无对应部署件）。
-- 出处：`reports/phoc-046-edge-swipe-deploy-20261128.md` §2、PITFALLS `#65` 因果链（`reports/t38-keypad-rootcause-20261128.md`）。
+- 出处：`archive/20261219-reports-old/phoc-046-edge-swipe-deploy-20261128.md` §2、PITFALLS `#65` 因果链（`archive/20261219-reports-old/t38-keypad-rootcause-20261128.md`）。

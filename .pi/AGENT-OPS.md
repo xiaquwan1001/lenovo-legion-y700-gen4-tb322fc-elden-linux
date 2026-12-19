@@ -90,13 +90,13 @@
   **日常一次过 = `scripts/device-regression.sh --quick`**（9 项只读，5.8 s；`--ui` 加 GTK4 行激活项；退码 0/1/3 + `--json`），别再逐条手敲。
 - **报告必须被引用**：新落盘的 `reports/*.md` **不得成为孤儿** —— 至少从对应角度的 `README.md`
   （如 `TASKS/README.md` §5 的 Q 行）或 `PITFALLS` 条目链过去；否则结论会随文件沉底
-  （2026-10-15 实例：`reports/q24-causal-audit-20261015.md` 既未入 git 也无人引用）。
+  （2026-10-15 实例：`archive/20261219-reports-old/q24-causal-audit-20261015.md` 既未入 git 也无人引用）。
 - **入库前门**：`.githooks/pre-commit` 会跑 `scripts/check-doctor.sh --staged-fast`（§7 入口文档
   完整性 / §8 索引↔磁盘对账 / §9 SESSIONS 快照 / §10–§11 / §13–§14，实测 ~0.4 s）。
   **§12（驱动模块化 config 门）不在这一档**——它与文档/索引提交无关，却要跑两遍 `make olddefconfig`
   （旧版正是它让每次提交白付 3.2 s）；手改 `.config` 由收尾轮**全量** doctor 兜住。
   **提交被拦时先修，不要习惯性 `--no-verify`**；确需绕过用 `ELDEN_HOOK_SKIP=1`（如大批量归档搬迁）。
-  收尾仍要跑**全量** `scripts/check-doctor.sh`（并发子门，稳态 ~1.4 s；见 `reports/script-audit-20261105.md`）。
+  收尾仍要跑**全量** `scripts/check-doctor.sh`（并发子门，稳态 ~1.4 s；见 `archive/20261219-reports-old/script-audit-20261105.md`）。
   > 2026-11-27 复测现值：30 子门规模下旧数已失效（争用口径实测 full 24.1 s / fast 12.3 s，同机另有
   > lane 占 -j22）；同日门禁改造后（§24 廉价结构指纹路径 + §28 selftest 桩 + §27 verify 并发）：
   > full **14.5 s**（load1=35）／fast **3.0 s**（load1=35）；idle: not-measured。逐子门秒数与软阈值
@@ -104,7 +104,7 @@
 - **归因分层**：报「驱动/内核坏」前先分清 initramfs/rootfs 打包（C）与用户态配置（D）（`PITFALLS` #115）。
 - **提交+推送绑定**（2026-11-26 用户定，硬规则）：本地 commit 后**必须同轮推送**（github + origin 双远端），不留领先提交过夜——背景 = 本机多次资产丢失事故（`build/`、`m1/*` refs 未随迁等）。收尾门含「`git log --oneline @{u}..main` = 0」。批量积压时按主题分批推（每批推送前后对账 hash）。
 - **主线优先**（服务上游化）：厂商私有 compatible 先找主线等效驱动，只补 DT/config/固件命名；主线没有则分「架构性不可做 / 私有 / 可自研」，只立第三类。
-- **上游化三问门**（写代码前）：① 有对应主线子系统 → 必须用其框架；② 有同类芯片驱动 → 复用/扩展而非新写；③ 硬件事实进 DT/数据表、软件策略才进 C。红线框架表、违例清单与下游隔离清单见 `reports/upstream-policy-20261013.md`。
+- **上游化三问门**（写代码前）：① 有对应主线子系统 → 必须用其框架；② 有同类芯片驱动 → 复用/扩展而非新写；③ 硬件事实进 DT/数据表、软件策略才进 C。红线框架表、违例清单与下游隔离清单见 `archive/20261219-reports-old/upstream-policy-20261013.md`。
 - **一次正反判断**：同一方案/推理/建议只做一次正反判断，不重复论证（正文口径；全局同 `~/.pi/agent/AGENTS.md`「硬性规则」第 6 条）。
 - **失败先复盘**：长任务反复失败无进展时，先落盘复盘（操作史/根因/文件清单）再换方案（同全局 `~/.pi/agent/AGENTS.md`）。
 - 不硬编码其他机器的 home 路径；用 `~` 与项目相对路径。
@@ -223,7 +223,7 @@
 
 - 判据：凡是要烧设备 / 人肉看屏 / 进 `fastboot` 的验证，先补一条 QEMU 对照（`scripts/qemu-full-chain-smoke.sh`，单轮 ~35 s）并配负数对照；
   QEMU 判不了的面（真外设、EFI-stub 差异、电源域）必须在报告里**显式写「需上机」**，不得用 QEMU 绿冒充上机绿。
-- 配方与边界：`reports/qemu-usage-survey-20261112.md`（`-M virt,acpi=off`；`ramfb` 能出字、`virtio-gpu` 不能）。
+- 配方与边界：`archive/20261219-reports-old/qemu-usage-survey-20261112.md`（`-M virt,acpi=off`；`ramfb` 能出字、`virtio-gpu` 不能）。
 
 ### 8.3 能力缺口默认上游化（2026-11-25 用户定）
 
@@ -238,7 +238,7 @@
 
 ### 8.5 G2 验收口径（推导链）
 
-- 路线裁决与推翻条件 = `reports/android-compat-route-decision-20261128.md`；路线表 = `TASKS/ANDROID-COMPAT.md` §6。
+- 路线裁决与推翻条件 = `archive/20261219-reports-old/android-compat-route-decision-20261128.md`；路线表 = `TASKS/ANDROID-COMPAT.md` §6。
 - 验收一律按「取证判定」写：GMS 登录 / Play Integrity / SafetyNet / Widevine 各自做到哪一级，附可复现证据；
   不预设「不可能」，也不承诺结果（`RESOURCES/README.md` §1.3）。
 

@@ -119,7 +119,7 @@ select line: TLMM GPIO29 (gpiochip8 line 29) — 现态 out low = 「connector@0
 ⇒ **本轮新增的硬件事实**：`线在 port0（长边） + GPIO29 out low` 同时成立，把 cover 里
 「which receptacle corresponds to mux state 0/1 is **not proven**」的**一半**钉住了（state 0 = 长边 / connector@0 / port0）；
 **另一半（换到短边后 GPIO29 是否翻 high / 数据面是否跟随）仍缺样本 = 本计划的 Tier-1 目标**。
-（口径注：「port0 = 长边」的独立证据 = `reports/usb-dual-port-test-protocol-20261029.md` 首段「SSH 经 USB-NCM 走长边」+ 上游 DT 注释 `connector@0 /* Long edge */`；强度=中，建议 Tier-1 用「换口后 partner 从 port0 移到 port1」再复验一次。）
+（口径注：「port0 = 长边」的独立证据 = `archive/20261219-reports-old/usb-dual-port-test-protocol-20261029.md` 首段「SSH 经 USB-NCM 走长边」+ 上游 DT 注释 `connector@0 /* Long edge */`；强度=中，建议 Tier-1 用「换口后 partner 从 port0 移到 port1」再复验一次。）
 
 ---
 
@@ -234,7 +234,7 @@ usb_hs_mux: mux-controller {
 | **(d1)** GPIO29 观测（A 位） | 无 | `grep ' gpio29 ' /sys/kernel/debug/gpio` | `out low`（= mux-state 0） |
 | **(b1)** **拔出** A（**用户**） | 拔掉长边 Type-C | watch 打印变化 | `port0-partner` 消失；`udc.state` 离开 `configured`（`not attached`/`powered`）；`gpio29` 允许保持 low（active_port 未变）；≤10 s 内 1 条 `request … was not queued to ep3in` 类 dwc3 事件 |
 | **(b2)** **改插** connector B（短边）（**用户**） | 插短边 Type-C | 同上 | **`gpio29` 由 `out low` → `out high`**（本项是核心新证据）；`port1-partner` 出现；`udc.state=configured`（`high-speed`）；`Fixed dependency cycle`/devlink 计数不新增 |
-| **(c)** A/B 同插（异角色，**用户**） | 长边接 PC（保持数据）+ 短边接 PD 充电器 | 同 watch | 判据（长边优先仲裁）：**gpio29 回到 `out low`**、`port0-partner` 在、`port1-partner` 也可能在但 `udc` 数据口仍是 port0；充电面读 `ucsi-source-psy-pmic_glink.ucsi.02` ONLINE / `qcom-battmgr-usb` 电压（参考 `reports/usb-dual-port-test-protocol-20261029.md` 的 A/B/C/D 四格） |
+| **(c)** A/B 同插（异角色，**用户**） | 长边接 PC（保持数据）+ 短边接 PD 充电器 | 同 watch | 判据（长边优先仲裁）：**gpio29 回到 `out low`**、`port0-partner` 在、`port1-partner` 也可能在但 `udc` 数据口仍是 port0；充电面读 `ucsi-source-psy-pmic_glink.ucsi.02` ONLINE / `qcom-battmgr-usb` 电压（参考 `archive/20261219-reports-old/usb-dual-port-test-protocol-20261029.md` 的 A/B/C/D 四格） |
 | **(c2)** A/B 同插（同角色，可选） | 两口都接主机（需用户第二台主机或一个 U 盘/键盘于短边） | 同 watch | 期望：**只有长边拿到数据面**（`gpio29` low），短边若做 host 尝试则**不成功**（`dmesg` 无该口枚举）；这条是「两个口同角色 » 一人胜出」的负向判据 |
 | **(e)** dmesg / role / UDC / typec 读数 | 每步后 | `probes/g7-dwc3.sh` + `dmesg | tail -40` | 两个 role switch 名不变、`waiting_for_supplier=0/0`；`/sys/class/mux` 仍空（本内核预期）；`WARNING:` 计数不增（=1）；无 `BUG:`/`Oops`/`call trace` |
 
@@ -245,8 +245,8 @@ usb_hs_mux: mux-controller {
 ### 3.2 Tier-2：**一次 `fastboot boot` 窗口**（零写盘）——验证 v17/v18 的 mux-controller 路径
 
 前置件（主机侧先做，**本轮未做、也未构建**）：7.4 树（建议 `v7.4-rc5` 或与日常线同代）+ `patches/upstream/dwc3-v17-20261130/v17-000{1,2,3}` +
-§2.3 改造后的板 DTS + `CONFIG_MUX_GPIO=y`（原 `=m`；样张见 `reports/dwc3-g7-prep-20261121.md` §1.4 的 fragment 与 `check-abi-config.sh` 门）；
-打包参照 `out/g7-routeA-dtfix-20261123/` 的可复现配方（`reports/g7-routeA-dtfix-20261123.md` §6 六条：DTS→DTB→镜像三级 sha），
+§2.3 改造后的板 DTS + `CONFIG_MUX_GPIO=y`（原 `=m`；样张见 `archive/20261219-reports-old/dwc3-g7-prep-20261121.md` §1.4 的 fragment 与 `check-abi-config.sh` 门）；
+打包参照 `out/g7-routeA-dtfix-20261123/` 的可复现配方（`archive/20261219-reports-old/g7-routeA-dtfix-20261123.md` §6 六条：DTS→DTB→镜像三级 sha），
 以及 **模块树必须与 UTS 配对**（`PITFALLS #40/#41`、`T69 ①` 的 vermagic 事故）。
 
 起机（**需用户在场**：进 fastboot 是物理动作）：
@@ -278,7 +278,7 @@ fastboot boot out/<v18 件>.img         # 零写盘（PITFALLS #3：fastboot 逐
 | ② mux 放**自己的节点**，不进 dwc3 | 与 §2.3 一致（`mux-controller` 独立节点）。若 v18 改成由新 driver 消费 `mux-controls`，则 `mux-controls` 应从 `&usb` **移到新 driver 节点**、`&usb` 侧只留 `usb-role-switch` + `ports`；上机件构建前先确认绑定形状，否则命中 §6 R3（dwc3 probe 失败） |
 | ③ 问「同角色换口为什么要重初始化控制器」 | 验收要**显式覆盖同角色换口**：Tier-1 的 (b2)（device→device 换口）就是该场景。除「是否枚举成功」外，**加采控制器是否被重新初始化**：`boot_id`/`uptime` 连续（无重启）、`/sys/class/udc/a600000.usb/state` 的 `configured→not attached→configured` 时间序、`dmesg` 里有无 dwc3 reset/core init 类行（`dwc3 … soft reset`/`Core Soft Reset`），以及 `gpiod` 侧 `active_port` 变化引起的最小动作。判据写法：**换口前后 `uname -r`+`boot_id` 不变**，且控制器初始化行**不应出现**（若出现 = 意见③ 成立，需回驱动侧） |
 | ④ **port switch 从未测试** | = 本文件存在的理由：Tier-1 立刻可补（零刷机，只需人换线），得到 `gpio29` 翻转 + partner 迁移的**首份样本**；Tier-2 补 v18 代码路径样本 |
-| ⑤ rebase 到 Greg 的 `usb-testing` | Tier-2 件的**基座**取 `gregkh-usb/usb-testing`（不是 v7.4-rc5）；基座变了 ⇒ `reports/dwc3-v17-rebase-20261130.md` 的门禁（apply/checkpatch/build）与 `out/g7-*` 的旧配方都要按新基座重跑，**§3.2 的「前置件」清单以 `wt/dwc3-v18-usb-testing` 的 HEAD 为准** |
+| ⑤ rebase 到 Greg 的 `usb-testing` | Tier-2 件的**基座**取 `gregkh-usb/usb-testing`（不是 v7.4-rc5）；基座变了 ⇒ `archive/20261219-reports-old/dwc3-v17-rebase-20261130.md` 的门禁（apply/checkpatch/build）与 `out/g7-*` 的旧配方都要按新基座重跑，**§3.2 的「前置件」清单以 `wt/dwc3-v18-usb-testing` 的 HEAD 为准** |
 
 ---
 

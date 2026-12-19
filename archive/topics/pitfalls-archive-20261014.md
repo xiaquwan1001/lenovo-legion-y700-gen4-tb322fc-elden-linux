@@ -10,7 +10,7 @@
 
 163. **★Q28 的真实变量是**冷/暖复位**，不是时间/温度（推翻 10-09「强时间相关」推断，用户实机纠正）。**
     - 当时定案（现已再被收窄）：冷起基本失败 / 暖起基本成功、与时间无关；A/B 必须固定复位类型（真实 POR 判据见 #166/#192）。后续 #192/#195/#217 证明真正变量是内核构建身份（UTS 版本串），冷/暖不是独立根因。
-    - 证据：`reports/q28-binary-determinism-20261010.md` 等（见 #192 台账）。
+    - 证据：`archive/20261219-reports-old/q28-binary-determinism-20261010.md` 等（见 #192 台账）。
 
 ## #167
 
@@ -25,14 +25,14 @@
 > 状态：已被取代（#171/#192 那条「构建身份」线已作废）
 
 168. **★Q28 冷起复现的敏感点尚未定性：同一内核+DTB 逐字节相同、仅 initramfs `/init` 差一个模块加载器，冷 fastboot 路径一次 STORM(C2) 一次 NOCARD(A2)。**
-    - → [已由 #192/#195 定性：冷起落 NOCARD/STORM 由内核构建身份（UTS）决定；ramdisk/DTB 已 2×2 交叉排除。证据 `reports/q28-retro-audit-20261011.md`、`reports/q28-storm-bias-audit-20261011.md`]
+    - → [已由 #192/#195 定性：冷起落 NOCARD/STORM 由内核构建身份（UTS）决定；ramdisk/DTB 已 2×2 交叉排除。证据 `archive/20261219-reports-old/q28-retro-audit-20261011.md`、`archive/20261219-reports-old/q28-storm-bias-audit-20261011.md`]
 
 ## #171
 
 > 状态：已被取代（溯源审计降级 + #217/#223）
 
 171. **★Q28 在本机当前状态是「按内核二进制确定性」的，不是「冷/暖」也不是 ~60% 随机（2026-10-10 夜，同一路径连测 21 发）。**
-    - **已自审降级并作废（`reports/q28-binary-determinism-provenance-20261010.md`）**：原 21 发仅 7 发有仓库原始日志；声称的 8% 二进制差实为 `.rodata` 整段平移 4 字节假象（源头 `LOCALVERSION` 多 1 字符，无指令语义变化）；同一 vk64.img 冷 POR/冷 fastboot 3/3 = STORM，反证「不是冷/暖」。结论由 #192（构建身份/UTS 版本串）取代。
+    - **已自审降级并作废（`archive/20261219-reports-old/q28-binary-determinism-provenance-20261010.md`）**：原 21 发仅 7 发有仓库原始日志；声称的 8% 二进制差实为 `.rodata` 整段平移 4 字节假象（源头 `LOCALVERSION` 多 1 字符，无指令语义变化）；同一 vk64.img 冷 POR/冷 fastboot 3/3 = STORM，反证「不是冷/暖」。结论由 #192（构建身份/UTS 版本串）取代。
     - 附工具修复留存：`assert-kernel-sane.sh` mtime 陈旧检测仅对本树默认 `Image.gz` 生效（外部 `KERNEL_IMG=` 靠 UTS 对齐保身份）。
 
 ## #175
@@ -63,8 +63,8 @@
     - **推论（方法学，重要）**：**冷起 A/B 不能用来评估 Q28 补丁**——改代码本身就改变被观测对象（observer effect）。`round`/Method-B 的 NOCARD **不能**当「修复无效」证据（同理 `vk90/vk92` 的 NOCARD 判定作废）。若确要做冷起对照，须先有「改代码但不改构建身份」的手段——当前无。
     - **可复用台架**：`d02658e63`+`-vk64`（UTS 逐字 `7.2.0-debug-vk64-gd02658e63cf6`），冷起 GOOD 5/5，产物 `out/boot-elden-vk97-base-lv64.img`（`vk97`）/ `vk100-base2-lv64.img`（`vk100`）；臂可经 `scripts/q28-build-arm-lv64.sh` 重建。
     - **★可控性已验证（vk102-c1pin，同日）**：把版本串**钉死**回 `…-vk64-gd02658e63cf6`（`CONFIG_LOCALVERSION_AUTO=n` + `LOCALVERSION=-vk64-gd02658e63cf6`）后，**改内核源码 + 改 config（加 IP_ADVANCED_ROUTER 等）仍冷起 GOOD 1/1**（`ip rule` 亦生效）⇒ **法则只认版本串内容；钉死后冷起 A/B 恢复可用**（此前『冷起 A/B 作废』只对『版本串随源码漂移』的默认构建成立）。镜像 `out/boot-elden-vk102-c1pin.img`。
-    - **旧结论重判（2026-10-11 `reports/q28-retro-audit-20261011.md`）**：`§k`「按内核二进制确定性」、`vk90/vk92` 的 NOCARD、round 的 NOCARD=「修复无效」、T1/T2/T3 冷 A/B 样本**均作废**；决定性证据=**同一 round 补丁未钉 UTS(`vk96`)=NOCARD 3/3 而钉死(`vk105-round-pin`)=GOOD**。冷起 A/B 的方法前提 = PINUTS。Q28 收尾口径见 `reports/q28-DOSSIER.md` §p。
-    - **★法则范围限定（同日补）**：该法则只解释 **NOCARD 分支**（构建身份→有无 card0）；**STORM 是独立随机**——同日一次**日常 boot_b 纯净冷起**（UTS 同串）落在 **STORM**（`card0` 在、`storm=45`、`vblank wait timed out`、无 `phoc/phosh`/无会话）。⇒ 日常 Q28 痛点（STORM）仍在，与 boot 镜像身份无关。证据 `reports/wd-net-baseline-20261011.md` §4。
+    - **旧结论重判（2026-10-11 `archive/20261219-reports-old/q28-retro-audit-20261011.md`）**：`§k`「按内核二进制确定性」、`vk90/vk92` 的 NOCARD、round 的 NOCARD=「修复无效」、T1/T2/T3 冷 A/B 样本**均作废**；决定性证据=**同一 round 补丁未钉 UTS(`vk96`)=NOCARD 3/3 而钉死(`vk105-round-pin`)=GOOD**。冷起 A/B 的方法前提 = PINUTS。Q28 收尾口径见 `archive/20261219-reports-old/q28-DOSSIER.md` §p。
+    - **★法则范围限定（同日补）**：该法则只解释 **NOCARD 分支**（构建身份→有无 card0）；**STORM 是独立随机**——同日一次**日常 boot_b 纯净冷起**（UTS 同串）落在 **STORM**（`card0` 在、`storm=45`、`vblank wait timed out`、无 `phoc/phosh`/无会话）。⇒ 日常 Q28 痛点（STORM）仍在，与 boot 镜像身份无关。证据 `archive/20261219-reports-old/wd-net-baseline-20261011.md` §4。
     - **设备日常 boot_b 即该身份**（会话初已稳定跑 3h；本次「纯净冷起」亦 GOOD：`card0`+`DSI-1 connected`+`phoc/phosh=1`+`storm=0`）⇒ **Q28 不构成日常 / Waydroid 的现实阻塞**；此前「Q28 挡 Waydroid」实为在 **RAM 起实验内核（NOCARD 倾向）** 上做验证所致。
 
 ## #195
@@ -82,7 +82,7 @@
     - 结论：**源码、DTB、ramdisk 全部排除；唯一变量 = 内核构建身份（`UTS_VERSION` 的 `#N`/日期长度 → `.rodata` 布局）**。`#60`（2 位）落竞态坏侧、3 位构建落好侧 ⇒ **STORM 不是「独立随机」，而是逐启动随机、坏发率由构建身份决定**（§p 的「STORM 独立随机」更正）。日常 boot_b = `vk94` = `#60` 内核 ⇒ 真痛点来源。
     - 治法：**日常镜像用新构建身份（3 位 `#N`）重编**（同源码 + ADSP DTB；cold GOOD 20+ 发）。**⚠️ 已作废（#217/#223）：3 位身份是偏置不是解**——`vk113-dailyid`（`#121`）真机冷起仍 L1FAIL；10-12 深夜 7 发 4 坏/7、坏发按时间成簇 ⇒ 缓解不在镜像层。
     - 方法学：**冷起 A/B 必须 PINUTS，且记录 `#N` 位数**；否则构建身份混淆结果（同 #192 observer effect）。
-    - 证据：`reports/q28-storm-bias-audit-20261011.md`、`reports/trials/index.tsv`（`*q28storm*`）、`logs/q28-cold-*`。
+    - 证据：`archive/20261219-reports-old/q28-storm-bias-audit-20261011.md`、`reports/trials/index.tsv`（`*q28storm*`）、`logs/q28-cold-*`。
 
 ---
 

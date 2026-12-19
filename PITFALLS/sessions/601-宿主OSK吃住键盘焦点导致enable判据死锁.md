@@ -1,6 +1,6 @@
 # #762 宿主 OSK 吃住键盘焦点 ⇒ droidloom 的 `enable` 判据死锁（「点输入框唤不出键盘」的真因，T43 ① 修不了）
 
-- 日期：2026-11-28（用户报「手动点小红书还是唤不出输入法」，父代理探针定位并修；`reports/phoc-046-edge-swipe-deploy-20261128.md` §2）
+- 日期：2026-11-28（用户报「手动点小红书还是唤不出输入法」，父代理探针定位并修；`archive/20261219-reports-old/phoc-046-edge-swipe-deploy-20261128.md` §2）
 - 现象：Android 应用（小红书号段框、Android Settings 搜索框）点输入框，**手指和鼠标都不起宿主键盘**；
   Android 侧完全正常（`mInputShown=true`、`mImeWindowVis=1`、`DroidloomIME: start input restartable=false editable=true` + `show request`）。
 - 因果链（探针 eprintln + `WAYLAND_DEBUG` 双证）：
@@ -18,4 +18,4 @@
   焦点换走时 `entered` 会清空 ⇒ 仍会 disable，不至于无限泛洪。
 - 纪律：**任何「必须 X 有焦点才让出 Y」的状态机，都要问一句「虚拟键盘/IME 这类 layer 表面会不会把 X 的焦点抢走」**；
   一旦是，X 永远等不到，Y 永远不出来（互等）。诊断套路 = 在判据处 eprintln（`DROIDLOOM_TRACE=input` 门控）+ 一次 `grim` 复核。
-- 出处：`reports/phoc-046-edge-swipe-deploy-20261128.md` §2、`patches/local/droidloom-local-20261128/README.md` §②。
+- 出处：`archive/20261219-reports-old/phoc-046-edge-swipe-deploy-20261128.md` §2、`patches/local/droidloom-local-20261128/README.md` §②。

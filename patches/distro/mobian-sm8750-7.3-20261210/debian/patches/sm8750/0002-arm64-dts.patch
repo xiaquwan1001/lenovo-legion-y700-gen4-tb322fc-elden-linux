@@ -3201,7 +3201,7 @@ index 000000000000..a951c94ff1ee
 + * Upstream 默认 disabled（iris 固件由厂商签名）；本机用从官方 ROM /vendor/firmware
 + * 抽出的 signed vpu35_4v.mbn，已按驱动默认名装为 /lib/firmware/qcom/vpu/vpu35_p4.mbn
 + * ⇒ 不需要 firmware-name 覆盖（保持板级覆盖最小，便于上游）。
-+ * 证据：reports/hwdec-iris-sm8750-feasibility-20261127.md
++ * 证据：archive/20261219-reports-old/hwdec-iris-sm8750-feasibility-20261127.md
 + */
 +&iris {
 +	status = "okay";

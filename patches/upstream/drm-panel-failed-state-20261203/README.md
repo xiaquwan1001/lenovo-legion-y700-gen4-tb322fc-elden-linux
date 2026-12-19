@@ -14,7 +14,7 @@
 | patchwork | **id 15051099**，project `DRI Development`（dri-devel），submitter `xiaqinghuan@mail.ustc.edu.cn`，state `new` |
 | patchwork URL | `https://patchwork.kernel.org/project/dri-devel/patch/20261203150951.261099-1-xiaqinghuan@mail.ustc.edu.cn/` |
 | 评审 | sashiko-bot 2026-12-03T15:33:29Z 一条评论，含 3 条 finding：`[Medium] drm_panel_disable() 跳过 disable` / `[Medium] prepare_failed 无锁（TOCTOU）` / `[Low] commit rationale + kernel-doc` |
-| 我方处置 | 3 条逐条判读 + 修法 + 四道门 = `reports/panel-core-v4-sashiko-20261204.md`；修法落 `../drm-panel-failed-state-v5-20261204/`（`[PATCH v2]` 单枚），**待用户二次核对后由 `scripts/send-approval.sh` 放行** |
+| 我方处置 | 3 条逐条判读 + 修法 + 四道门 = `archive/20261219-reports-old/panel-core-v4-sashiko-20261204.md`；修法落 `../drm-panel-failed-state-v5-20261204/`（`[PATCH v2]` 单枚），**待用户二次核对后由 `scripts/send-approval.sh` 放行** |
 
 > 本文件此前写「**未投递** / `SEND.sh` exit 99」= 备料期状态，实发后未同步（2026-12-04 纠正）。
 > 评论取数命令：`curl -sS --noproxy '*' https://patchwork.kernel.org/api/patches/15051099/comments/`。

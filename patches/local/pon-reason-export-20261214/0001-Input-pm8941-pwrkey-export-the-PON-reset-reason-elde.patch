@@ -32,7 +32,7 @@ also printed on a second line, and the same snapshot is exposed read-only as
 Register offsets and bit meanings are NOT from mainline -- they are the
 downstream qpnp-power-on.c ones (GEN1 0x08/0x0a/0x0c, GEN2/GEN3
 0xc0/0xc2/0xc5, 0xc7/0xc8/0xc9/0xca) cross-checked against the "PON reset
-status" table in reports/pmic-pon-reset-reason-20261127.md.  The PON block on
+status" table in archive/20261219-reports-old/pmic-pon-reset-reason-20261127.md.  The PON block on
 this board is qcom,pmk8350-pon, subtype PON_GEN3_HLOS, so the GEN2/GEN3
 offsets are the ones that matter here.
 
@@ -87,14 +87,14 @@ index 34b4afbb1..a20e08095 100644
 + * PON_SOFT_RB_SPARE for reboot-mode and never reads the latched reason
 + * registers, and user space cannot read them either because
 + * CONFIG_REGMAP_ALLOW_WRITE_DEBUGFS is off (the regmap debugfs "registers"
-+ * file only shows the cache).  See reports/pmic-pon-reset-reason-20261127.md
++ * file only shows the cache).  See archive/20261219-reports-old/pmic-pon-reset-reason-20261127.md
 + * in the elden repo (mainline side) and the T134 task.
 + *
 + * Offsets and bit meanings are taken from the downstream Qualcomm
 + * qpnp-power-on.c (its PON_OFFSET() macro: GEN1 0x08/0x0a/0x0c, GEN2 and GEN3
 + * 0xc0/0xc2/0xc5, plus 0xc7/0xc8/0xc9/0xca) which follows the PMIC "PON reset
 + * status" register map.  They were cross-checked against the table in
-+ * reports/pmic-pon-reset-reason-20261127.md section 2.  Do not "fix" these numbers
++ * archive/20261219-reports-old/pmic-pon-reset-reason-20261127.md section 2.  Do not "fix" these numbers
 + * from memory: the file you are looking at is the only in-tree copy.
 + *
 + * All of these registers are clear-on-read in the PMIC: the first read

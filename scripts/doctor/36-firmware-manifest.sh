@@ -2,7 +2,7 @@
 # 36-firmware-manifest.sh — §36 设备固件台账双向门（P3 固件清单化 lane，2026-11-29）。
 #
 # 立此门的原因：设备 /lib/firmware 43 MB / 121 件 100% 手工注入（dpkg -S 零命中，无包管兜底，
-#   见 reports/align-firmware-inventory-20261129.md），此前没有任何门——手工换固件/新注入件
+#   见 archive/20261219-reports-old/align-firmware-inventory-20261129.md），此前没有任何门——手工换固件/新注入件
 #   不记账就会静默漂移。真源 = versions/firmware-manifest.tsv；判定器 = scripts/firmware-audit.sh
 #   （本门只做调度与语义转译，不重复实现判据，双向对账逻辑与反作弊在 audit 脚本内）。
 # 判定：

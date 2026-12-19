@@ -1,7 +1,7 @@
 #!/bin/bash
 # f2fs-host-bench.sh — f2fs vs ext4 的主机 loop 台架（G1，零设备写盘）
 #
-# 目的（`reports/f2fs-plan-20261021.md` §7 G1）：在真机上动 GPT 之前，先把
+# 目的（`archive/20261219-reports-old/f2fs-plan-20261021.md` §7 G1）：在真机上动 GPT 之前，先把
 #   ① mkfs/挂载/GC/fsck 走通  ② 参数定案  ③ 量化「高利用率后 4K fsync 掉多少」
 # 全部在主机上做完。**必须用 4096 B 扇区的 loop**（本机 UFS logical_block_size=4096），
 # 否则对齐条件与设备不一致，测出来的数不能迁移。

@@ -35,6 +35,6 @@ scripts/esp-install-grub.sh --efi out/grub-dbg.efi --tag dbg --activate
 
 ## 结论（2026-11-15）
 
-见 `reports/uefi-grub-initrd-rootcause-20261115.md`：**Mu UEFI 把 initrd buffer 分配在 DTB 的
+见 `archive/20261219-reports-old/uefi-grub-initrd-rootcause-20261115.md`：**Mu UEFI 把 initrd buffer 分配在 DTB 的
 `ramoops@c2000000`（8 MB, no-map）保留区内，内核 ramoops 控制台/环形缓冲在 t≈0.027 s 起就往那里写，
 把 initrd 中间几 MB 覆盖掉** ⇒ `broken padding`。删掉 ramoops 节点的 DTB 一发生效（起进 SSH）。

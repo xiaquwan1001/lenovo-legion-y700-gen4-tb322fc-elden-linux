@@ -26,11 +26,11 @@ L0 = 父会话（只写本文件 + `gate.sh` + 裁定记录 + 派单）；L1 = �
 
 | lane | 角色 | 域 | 文件边界（只许写这些） | gate 命令 | 依赖 |
 |---|---|---|---|---|---|
-| **A** | researcher | D2 上游化：在飞 9 件对当前基线的**可发性/漂移**现查 + 12-09 批次备料 | `reports/upstream-ready-check-20261203.md` | `bash .pi/plans/2026-12-03-第四轮-域级派发/gate.sh --lane a` | — |
+| **A** | researcher | D2 上游化：在飞 9 件对当前基线的**可发性/漂移**现查 + 12-09 批次备料 | `archive/20261219-reports-old/upstream-ready-check-20261203.md` | `bash .pi/plans/2026-12-03-第四轮-域级派发/gate.sh --lane a` | — |
 | **B** | researcher | D10 通信只读巡检（f 轮），窗口 = e 轮结束至今 | `reports/d10-monitor-20261203-f.md`、`TASKS/dim/D10.md` | `…/gate.sh --lane b` | — |
 | **C** | reviewer | 机器人评审全扫 d 轮（sashiko/lkp/syzbot）+ key 迁移债收敛 | `reports/bot-review-sweep-20261203-d.md` | `…/gate.sh --lane c` | — |
-| **D** | worker | D24 droidloom：上游 issue 内容级聚类 + forks 现查 + 三态建议（只草拟不清发） | `reports/droidloom-issue48-20261203.md` | `…/gate.sh --lane d` | — |
-| **E** | worker | D4/G2：`droidloom-cell-net.sh` + unit 纳入部署门（`--check` 节），不动设备 | `scripts/deploy-desktop-shell.sh`（仅追加新节）、`reports/cell-net-deploy-gate-20261203.md` | `…/gate.sh --lane e` | — |
+| **D** | worker | D24 droidloom：上游 issue 内容级聚类 + forks 现查 + 三态建议（只草拟不清发） | `archive/20261219-reports-old/droidloom-issue48-20261203.md` | `…/gate.sh --lane d` | — |
+| **E** | worker | D4/G2：`droidloom-cell-net.sh` + unit 纳入部署门（`--check` 节），不动设备 | `scripts/deploy-desktop-shell.sh`（仅追加新节）、`archive/20261219-reports-old/cell-net-deploy-gate-20261203.md` | `…/gate.sh --lane e` | — |
 
 并发上限：5 条（主机侧，全部只读/单文件写，无资源槽冲突；无编译任务 ⇒ 不需要 build-slot）。
 
@@ -56,6 +56,6 @@ L0 只核 4 个廉价锚点：越界 diff（`git status --porcelain`）/ gate �
 | 时间 | lane | 决定 | 依据（锚点） |
 |---|---|---|---|
 | 21:3x | — | 本批派发（5 lane） | 门 FAIL=0；5 条文件边界两两不相交；零外发零设备写 |
-| | 22:2x | A–E 全批 | **复核通过（非产出方 reviewer）**：gate rc=0；5 lane 抽样全部复现；外发对账零出入；P0/P1 = 0，P2×2 | `reports/round4-verification-20261203.md`（sha256 `29108e54…37d9`） |
+| | 22:2x | A–E 全批 | **复核通过（非产出方 reviewer）**：gate rc=0；5 lane 抽样全部复现；外发对账零出入；P0/P1 = 0，P2×2 | `archive/20261219-reports-old/round4-verification-20261203.md`（sha256 `29108e54…37d9`） |
 | 22:1x | A2 口径 | 收敛为「12-09 发第二封 ping、不重投不 rebase」 | `TASKS/UPSTREAM.md` M2 行；A §4 第 7 条 |
-| 22:0x | 外发 3 件 | stevia `!348` 假证据已修（`1605171`）；droid-juicer 合流 `!46`（`b8795b9`+note）；G-E3 不发厂商函 | `reports/outbound-review-20261203.md`、`reports/droid-juicer-g-e3-decisions-20261203.md` |
+| 22:0x | 外发 3 件 | stevia `!348` 假证据已修（`1605171`）；droid-juicer 合流 `!46`（`b8795b9`+note）；G-E3 不发厂商函 | `archive/20261219-reports-old/outbound-review-20261203.md`、`archive/20261219-reports-old/droid-juicer-g-e3-decisions-20261203.md` |

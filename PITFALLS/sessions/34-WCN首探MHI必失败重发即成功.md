@@ -9,4 +9,4 @@ M1-7.3 树下 ath12k 首次 PCI probe 的 MHI power-on 在 **4.4 s** 发起后�
     - 附带未决：首探等待窗口内 WCN 被 pwrseq 掉电（BT 侧释放引用）；`/sys/kernel/debug/pwrseq` 稳态 `regulators-enable/clock-enable`=2，WLAN 消费方是否持引用未定。
     - **修法**：A 内核内重发（MHI 超时 ⇒ `power_down` ⇒ 重试）/ C 延迟 work 重探（不阻塞 init）；B `-EPROBE_DEFER` 重探时机不确定；D 用户态 `ath12k-retry` 提前到 /init 早期（最小改动兜底，~11 s 已证可用）。**别再用「加大超时 / 延后首探」**（均已否证）；`CONFIG_ATH12K=m` + 后台 insmod（#259/#260）只绕开 init 阻塞，**不解决首探失败**。
     - 纪律：判「首探 vs 重发」必须看 **probe 序号**，任何时间戳上的成功都可能是重发。
-    - 证据：`reports/e3-wcn-dyndbg-20261014.md`（§0–§9）、`TASKS/sessions/2026-10-14-wcn-firstprobe-dyndbg.md`、`logs/arm-e3-dyndbg/`、`logs/arm-e3a-mhi30/`。
+    - 证据：`archive/20261219-reports-old/e3-wcn-dyndbg-20261014.md`（§0–§9）、`TASKS/sessions/2026-10-14-wcn-firstprobe-dyndbg.md`、`logs/arm-e3-dyndbg/`、`logs/arm-e3a-mhi30/`。

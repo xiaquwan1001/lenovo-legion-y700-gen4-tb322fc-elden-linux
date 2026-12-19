@@ -83,7 +83,7 @@ v10 那轮的形状（`../dwc3-v10-20261120/elden-dts/`）= 在板件里加 mux 
 | G5 `dtbs_check` 对照（不带 v10 binding） | 同 G4，树 = 7.4-rc3 原样 | 跑了 | elden **8 诊断**（5 条 mux/usb 相关）⇒ 依赖实证 |
 | G6 负样例（真 DTB） | 两 endpoint 同 `mux-state`；删 `mux-controls` 保 `mux-state` | 跑了 | **5** / **8** 诊断，首行分别 `ports:port@0: 'oneOf' conditional failed`、`endpoint@0: False schema does not allow 0` |
 | G7 `dt_binding_check` | `rm -f processed-schema.json && make ... -j4 dt_binding_check`（全量 5959 schema） | 跑了 | **rc=0**，5420 example `DTC [C]`，0 error/warning 行 |
-| G8 上机 | — | **没跑**（离线；执行单见 `reports/upstream-queue-prep-20261121.md` §3） | — |
+| G8 上机 | — | **没跑**（离线；执行单见 `archive/20261219-reports-old/upstream-queue-prep-20261121.md` §3） | — |
 | G9 `DT_SCHEMA_FILES` 形状 | — | **故意不跑** | 公共片段无 `select:` ⇒ 恒空转假绿（`PITFALLS #696`、`../dwc3-v10-20261120/README.md` §4） |
 
 跑不动/不需要的项与原因：
@@ -137,7 +137,7 @@ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- CHECK_DTBS=1 -j4 \
 
 ## 4. 未尽项（下一轮入口）
 
-1. **上机（G8）**：mux 实际切换/两口枚举/角色切换都没验；GPIO 29 的语义/极性/`mux-state 0/1 ↔ 长边短边` 仍无硬件证据（`../dwc3-v10-20261120/README.md` §7.1）。执行单 = `reports/upstream-queue-prep-20261121.md` §3。
+1. **上机（G8）**：mux 实际切换/两口枚举/角色切换都没验；GPIO 29 的语义/极性/`mux-state 0/1 ↔ 长边短边` 仍无硬件证据（`../dwc3-v10-20261120/README.md` §7.1）。执行单 = `archive/20261219-reports-old/upstream-queue-prep-20261121.md` §3。
 2. **形状仍不是最终拓扑**：真机两口在 `pmic-glink` + `ucsi` 下，`port@1` 才是 SS + 每口一颗 `fsa4480`；本轮两个**根级** `usb-c-connector` 只表达「HS 各一个座」。DP/altmode 无法在本 DTS 上测（`usb_dp_qmpphy` 仍 `disabled`）。
 3. **`0001` 的 dtsi 标签**是否愿意单独成一枚（而非折进板件），要按维护者上一轮的偏好再判一次；本轮两枚都可 apply，两种折法成本一样。
 4. **v8 的 cover**：若走 B，cover 只需一句「v7 + document the compatible」；若走 A，必须写依赖（否则会被当噪声）。
@@ -159,13 +159,13 @@ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- CHECK_DTBS=1 -j4 \
 
 ---
 
-## 6. 投前必补：与 Pengyu Luo v2 的关系（2026-11-25 加，来源 = `reports/dup-check-20261125.md` 附节）
+## 6. 投前必补：与 Pengyu Luo v2 的关系（2026-11-25 加，来源 = `archive/20261219-reports-old/dup-check-20261125.md` 附节）
 
 **本目录目前完全没有提到 `[PATCH v2 0/2] Introduce Lenovo Legion Y700 Gen4`（Pengyu Luo，2026-07-26，
 新建的正是同一个文件），这是投前硬缺口** —— 不写会被当成「重复造板件」。
 
 1. **不停投**：对方已于 **2026-10-25** 把板 DTS 归口移交我方（「squash them and send the whole thing your way」），
-   且其 v2 = `changes-requested`、无 v3、未合入（`reports/research-vertical-y700-lineage-20261101.md` §2.4/§5.1）。
+   且其 v2 = `changes-requested`、无 v3、未合入（`archive/20261219-reports-old/research-vertical-y700-lineage-20261101.md` §2.4/§5.1）。
 2. **cover 必写三件**：
    - 本系列 **supersedes** 其 `[PATCH v2 0/2]`（附 lore 链接 + 双方移交共识的表述）；
    - 继承自他 v2 的事实（NT36536 面板节点、`dsiclk_sel=0` 等）标注 `Co-developed-by: Pengyu Luo <mitltlatltl@gmail.com>`

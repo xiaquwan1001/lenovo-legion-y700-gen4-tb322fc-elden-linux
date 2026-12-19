@@ -2,7 +2,7 @@
 
 - **日期**：2026-10-28
 - **场景**：B5 第 5 步被判定为「`0x001f0200` / `0x44440400` 涉及 bit30/29，上游无描述 ⇒ 永久隔离、不得进上游」
-  （`reports/b5-per-soc-cfg-design-20261027.md` §1 第 4 项、`RFC-SCOPE.md` R1）。复核时发现**这句是错的**。
+  （`archive/20261219-reports-old/b5-per-soc-cfg-design-20261027.md` §1 第 4 项、`RFC-SCOPE.md` R1）。复核时发现**这句是错的**。
 
 ## 事实
 

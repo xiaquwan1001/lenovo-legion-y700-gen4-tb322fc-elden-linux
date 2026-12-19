@@ -1,7 +1,7 @@
 # #414–#416 · 卡死取证的三个反直觉事实：pmsg 不落地、串口 console 后起、mount --move 之后 /proc 没了
 
 > 2026-10-26 · 场景：把根从 Alpine 换成 Debian 的候选镜像，`fastboot boot` 后设备「活着但全静默」（有 USB gadget，无 SSH/无 fastboot/串口无输出）。
-> 相关：`PITFALLS/sessions/95-…`（这一类故障的形态）、`reports/m6-debian-candidate-boot-nousb-20261026.md`（完整调试记录）。
+> 相关：`PITFALLS/sessions/95-…`（这一类故障的形态）、`archive/20261219-reports-old/m6-debian-candidate-boot-nousb-20261026.md`（完整调试记录）。
 
 ## #414 pstore/pmsg **不能**当取证通道（这颗内核上写成功但读不到）
 

@@ -43,7 +43,7 @@ apt-get install -y --allow-downgrades /tmp/phosh_0.59.0_arm64.deb /tmp/phosh-com
 → install-rc=100
 ```
 
-根因（`apply-p2-diagnose*.log` + `reports/forky-abi20-abi21-rebuild-20261203.md`）：
+根因（`apply-p2-diagnose*.log` + `archive/20261219-reports-old/forky-abi20-abi21-rebuild-20261203.md`）：
 
 1. 我方 staged deb 是 11-29 对 **ABI20**（trixie `libgnome-desktop-3.so.20`）交叉编的：`objdump -p` 实测 deb 内 `usr/libexec/phosh` 与 `libphosh-0.45.so.0` 均 `NEEDED libgnome-desktop-3.so.20`。
 2. 12-02 forky 刷新把设备换成 `libgnome-desktop-3-21 51.0-1`（`.so.21`）+ `gnome-desktop3-data 51.0-1`，并 **remove 了 `libgnome-desktop-3-20t64`**（apt history 实锤：`Remove: … libgnome-desktop-3-20t64:arm64 (44.3-3) …`；`libgnome-desktop-3-21:arm64 (51.0-1, automatic)`）。

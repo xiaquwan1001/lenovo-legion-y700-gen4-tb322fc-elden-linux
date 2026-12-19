@@ -1,7 +1,7 @@
 # droidloom cell（release 61）GApps add-on 安装实验（第六十九轮 lane g，2026-12-09）
 
 > **授权**：用户本轮明确「允许装 gapp，设备没有数据」⇒ 允许清空 `data_dir` 的 `data/metadata` 做首次激活。
-> **先例不重推**：`reports/droidloom-app-compat-20261125.md` §1.2（合约逐字段）、`reports/limbus-g2-integrity-r69-20261209.md` §2（G1–G10 判据）。
+> **先例不重推**：`archive/20261219-reports-old/droidloom-app-compat-20261125.md` §1.2（合约逐字段）、`reports/limbus-g2-integrity-r69-20261209.md` §2（G1–G10 判据）。
 > 证据分级：[实测]（本轮原始输出，日志在 `out/droidloom-gapps-r69b/`）/ [静态]（源码/文档原文）/ [推断]。
 > 设备入口：`scripts/device-lock.sh` + `ssh root@192.168.7.1`；droidloom cell u1001。
 

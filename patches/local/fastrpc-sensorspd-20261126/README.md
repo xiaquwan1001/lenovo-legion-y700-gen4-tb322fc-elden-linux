@@ -31,7 +31,7 @@ patchwork state=`handled-elsewhere` 但树上无痕。**上游未合入 ⇒ 只�
 
 ## 在本项目里的用途（工单 S2，2026-11-26）
 
-检验 `reports/sensors-hexagonrpcd-20261126.md` 假说 A（~85% 静态置信）：
+检验 `archive/20261219-reports-old/sensors-hexagonrpcd-20261126.md` 假说 A（~85% 静态置信）：
 本机 SM8750 ADSP compute-cb `reg=3..8`（sid 非零）+ 在机内核未含此修复 ⇒
 `hexagonrpcd … -s`（INIT_ATTACH_SNS）第一条 RPC 即 SMMU fault ⇒ sensors PD fatal ⇒ 整机复位
 （`PITFALLS #692`）。判据：打上本补丁的试验内核上 attach 存活 ⇒ A 证实；仍崩 ⇒ 排除 A，指向 B/C。

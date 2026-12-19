@@ -4,8 +4,8 @@
 # 为什么需要这个：现行 16 G 转包 259 包里的 super 只带非零 4 KiB 块（14.53 GiB），
 # 分区已裁到极限（全部 ext4 空闲只有 44 MiB）、b 槽与 a 槽共享 extent（去 b 槽省 0 字节）
 # ⇒ 唯一能让"待刷文件"真变小的是：删预装内容 + 重建分区 + lpmake 重打。
-# 依据：reports/android-super-format-20261118.md（S1，格式与额度）、
-#       reports/android-min-avb-facts-20261118.md（S2，AVB/虚拟 A/B/去预装边界）
+# 依据：archive/20261219-reports-old/android-super-format-20261118.md（S1，格式与额度）、
+#       archive/20261219-reports-old/android-min-avb-facts-20261118.md（S2，AVB/虚拟 A/B/去预装边界）
 #
 # 需 root 的只有 mount/loop 与 mke2fs 的属主保真（原始件属主是 root:root，含 security.selinux 与文件 caps）。
 #

@@ -1,7 +1,7 @@
 # HANDOFF · 2026-11-04 收尾 —— UEFI 线：`continue` 已能进 BootLinux，卡在随机同步异常
 
 > 上一轮入口：`.pi/plans/2026-11-04_handoff-uefi-dxe-to-linux.md`（DXE→BDS 之后无 ESP）。
-> 本轮证据正文：`reports/uefi-noavb-dtbo-bootchain-20261104R.md`。
+> 本轮证据正文：`archive/20261219-reports-old/uefi-noavb-dtbo-bootchain-20261104R.md`。
 > 新坑：`PITFALLS/sessions/162-UEFI进DXE之后的取证纪律.md` #506–#508。
 
 ## 0. 一句话状态
@@ -41,7 +41,7 @@
 > ```
 > 
 > 判据：`diag st=Aborted last=[K] …` ⇒ 到达第 N 阶段；**无响应/USB 掉线 ⇒ 崩在第 N 阶段之前**。
-> 阶梯 5 → 3 → 4 → 2，每档 3 次（崩溃随机）。详见 `reports/uefi-noavb-dtbo-bootchain-20261104R.md` §8。
+> 阶梯 5 → 3 → 4 → 2，每档 3 次（崩溃随机）。详见 `archive/20261219-reports-old/uefi-noavb-dtbo-bootchain-20261104R.md` §8。
 
 ```bash
 # 1) 造测试件：R20 镜像 + 注入 cmdline 令牌

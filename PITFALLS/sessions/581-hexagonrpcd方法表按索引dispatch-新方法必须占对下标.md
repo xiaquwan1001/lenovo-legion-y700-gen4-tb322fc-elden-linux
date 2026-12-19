@@ -10,5 +10,5 @@
   - `n_procs` 必须**等于表长**（本次修完 = 37），既不能少（方法被当越界拒），也不能多（读越界）；
   - 加方法后的自检：`grep -c '\.def =' hexagonrpcd/apps_std.c` 与 `n_procs` 对账 + 交叉 ASan 跑一发。
 - ASan 复现手法（aarch64 交叉、静态 libasan、先 `systemctl disable --now` 让 listener 槽位空闲、重启后再跑、
-  报告落 `/tmp/asan.out`）：见 `reports/hexagonrpcd-heap-oob-20261127.md` §2。
+  报告落 `/tmp/asan.out`）：见 `archive/20261219-reports-old/hexagonrpcd-heap-oob-20261127.md` §2。
 - 关联：`#741`（attach 三必踩）、补丁 `patches/userland/hexagonrpc-write-20261127/`。

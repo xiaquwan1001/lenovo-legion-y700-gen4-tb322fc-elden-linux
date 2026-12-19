@@ -13,7 +13,7 @@ runs.run('research-upstream', {
   agent: 'researcher',
   context: 'fresh',
   async: true,
-  output: `${ROOT}/reports/q28-upstream-research-20261010.md`,
+  output: `${ROOT}/archive/20261219-reports-old/q28-upstream-research-20261010.md`,
   acceptance: 'attested',
   task: `目标：为 Q28（TB322FC/SM8750P 主线 Linux，面板首条 DCS 写 ff 20 走 bonded 命令 DMA 超时 -110，~71% 开机坏发）调研上游是否已有已知问题/修复。
 
@@ -31,7 +31,7 @@ runs.run('research-upstream', {
 4. bonded DSI（双 DSI 拼宽）cmd mode 已知问题（如 dual-DSI panel bringup、slave 触发时序）。
 5. 有没有人报告过"冷启概率性失败、重启后概率恢复"的同类 DSI 现象。
 
-不要重复论证已知结论；只补外部证据。产出 = reports/q28-upstream-research-20261010.md：§1 命中清单（带出处）§2 对本树修复方向的启示 §3 未命中（明确说"未找到上游同类"也是结论）。`,
+不要重复论证已知结论；只补外部证据。产出 = archive/20261219-reports-old/q28-upstream-research-20261010.md：§1 命中清单（带出处）§2 对本树修复方向的启示 §3 未命中（明确说"未找到上游同类"也是结论）。`,
 });
 
 // ---- Lane A + B：起跑后并发 await（先各 start，再各 await，确保并发）----

@@ -5,7 +5,7 @@
 # 连续/重复调用会留下「GUID 侧 ≠ ACTIVE 位」的半完成态；ABL 在 FindBootableSlot() 里判 GUID 非法，
 # 直接 LoadImageAndAuth → Device Error → Launching fastboot（内核根本没跑）。
 # 取证口径：EDL 读 LUN4 主/备表 + `logfs` 里 FAT12 卷内的 `UEFILOG1.TXT`（`mdir -i logfs.bin ::/`）。
-# 全账：reports/bootloader-slotguid-brick-20261121.md
+# 全账：archive/20261219-reports-old/bootloader-slotguid-brick-20261121.md
 #
 # 用法：
 #   scripts/recover-lun4-slotguid.sh                       # 默认 dry-run：只读设备现表 + 打印判定

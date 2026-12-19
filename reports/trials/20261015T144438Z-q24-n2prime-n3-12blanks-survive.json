@@ -14,5 +14,5 @@
   "probe": "none",
   "verdict": "Q24-RECIPE-NOT-REPRODUCIBLE",
   "log_dir": "",
-  "note": "12 real DPMS On->Off blanks with camera stack loaded, ALL SURVIVED (boot_id unchanged): armA boot-time-pair 3/3, armB runtime-pair 4/4, N3 full-stack-19-modules 5/5 (valid transitions verified On before Off). PITFALLS #212 recipe 'pair + blank' NOT reproducible on m1-baseline-f3 (7.3-rc7). Historical lethal record was on vk64 (7.2 lineage) => image-lineage difference is now the strongest testable candidate. Also found+fixed: sleep-sweep.sh gave fake 3/3 ALIVE because reboot hangs (PITFALLS #288). See reports/q24-n2prime-both-arms-survive-20261015.md"
+  "note": "12 real DPMS On->Off blanks with camera stack loaded, ALL SURVIVED (boot_id unchanged): armA boot-time-pair 3/3, armB runtime-pair 4/4, N3 full-stack-19-modules 5/5 (valid transitions verified On before Off). PITFALLS #212 recipe 'pair + blank' NOT reproducible on m1-baseline-f3 (7.3-rc7). Historical lethal record was on vk64 (7.2 lineage) => image-lineage difference is now the strongest testable candidate. Also found+fixed: sleep-sweep.sh gave fake 3/3 ALIVE because reboot hangs (PITFALLS #288). See archive/20261219-reports-old/q24-n2prime-both-arms-survive-20261015.md"
 }

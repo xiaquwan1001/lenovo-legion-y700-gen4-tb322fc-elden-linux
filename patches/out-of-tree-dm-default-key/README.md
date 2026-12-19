@@ -1,7 +1,7 @@
 # patches/out-of-tree-dm-default-key — vendor key ABI 的 out-of-tree 封存区
 
-> 立项报告：`reports/m5-dm-default-key-20261013.md`（§3/§4 设计，§5 验证命令）。
-> 上游化规则：`reports/upstream-policy-20261013.md` §6 第一行（C2 = out-of-tree patchset，**永不进上游包**）。
+> 立项报告：`archive/20261219-reports-old/m5-dm-default-key-20261013.md`（§3/§4 设计，§5 验证命令）。
+> 上游化规则：`archive/20261219-reports-old/upstream-policy-20261013.md` §6 第一行（C2 = out-of-tree patchset，**永不进上游包**）。
 
 ## 是什么
 

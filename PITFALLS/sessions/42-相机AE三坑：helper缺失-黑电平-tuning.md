@@ -1,7 +1,7 @@
 # 四十二、相机 AE 三坑：软 ISP 无 sensor helper、黑电平、设备无外网
 
 > 2026-10-17 晚实测（vk127 / 7.3 线，Q28 坏发 boot 下全走 SSH）。收录 **#296–#298**。
-> 主报告 `reports/camera-vk127-20261017.md` §9–§12；补丁与 tuning 归档 `patches/camera-ae-fix-20261017/`。
+> 主报告 `archive/20261219-reports-old/camera-vk127-20261017.md` §9–§12；补丁与 tuning 归档 `patches/camera-ae-fix-20261017/`。
 
 ## #296 libcamera 软 ISP **没有 sensor helper** ⇒ 把 V4L2 增益码当真实增益（AE 直接废掉）
 

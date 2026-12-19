@@ -2,7 +2,7 @@
 
 > 基线 = 上游 **v0.59.0**（`build/sync-stevia-20261129`，lane 内提交号见下表）。
 > 旧 9 枚补丁（`../zh-ime-rime-20261123/`，**只读参照**，未改动）→ 本目录重落地 7 件（1 件为编环境 delta，非功能件）。
-> 分类依据 = `reports/upstream-patch-rebase-matrix-20261129.md` §2.3/§3/§4。
+> 分类依据 = `archive/20261219-reports-old/upstream-patch-rebase-matrix-20261129.md` §2.3/§3/§4。
 
 ## 1. 补丁清单与新旧映射
 
@@ -38,7 +38,7 @@
 
 ## 3. rime/0003 选路：**(a) 不做 in-tree 接线**
 
-依据 = `reports/stevia-pipe-completer-feasibility-20261129.md` + 本轮源码复核：
+依据 = `archive/20261219-reports-old/stevia-pipe-completer-feasibility-20261129.md` + 本轮源码复核：
 - 管道候选列表可表达（pipe 协议 = stdin 全量 preedit → stdout 换行候选）；候选条滚动 0.59 已上游吸收。
 - **pipe 覆盖不了的**：空格选首选/数字选词/退格音节语义（脚本拿不到键事件）、候选点击的「无尾随空格回填」、`update`/`delete_surrounding` 通路 —— 即纯 pipe **不构成完整中文输入法**；但我们本轮只交付 OSK 本体，中文候选走 pipe PoC（`reports/artifacts/stevia-pipe-20261129/rime-pipe-backend.py` + `gsettings set mobi.phosh.osk.Completers.Pipe command ...`）先保底。
 - 选 (a) 而非 (b) 的理由：in-tree 重放 ~250–350 行且每次升级重打；pipe 缺口收敛为一枚 ~30 行的上游补丁形状（可行性报告 §3(a)），上游化代价小一个量级。实测中**未发现 pipe 能覆盖已验证中文行为**的证据，也未发现「必须 in-tree」的行为（PoC 已演示候选），故不触发任务书里「默认 (a) 除非…」的翻转条件。

@@ -10,11 +10,11 @@ has()  { grep -qiE "$2" "$1" || { echo "MISS: $1 缺 $3"; return 1; }; echo "ok:
 
 lane_a() {
   local r=0
-  need reports/t101-lts72-qmpphy-gap-20261204.md || r=1
-  has reports/t101-lts72-qmpphy-gap-20261204.md '88e8000' '88e8000 锚点' || r=1
-  has reports/t101-lts72-qmpphy-gap-20261204.md 'qmp-combo|qmp_combo' 'qmp-combo 锚点' || r=1
-  has reports/t101-lts72-qmpphy-gap-20261204.md 'rc=0|rc 0' '编译 rc 读数' || r=1
-  has reports/t101-lts72-qmpphy-gap-20261204.md '零设备|不碰设备|未碰设备' '零设备声明' || r=1
+  need archive/20261219-reports-old/t101-lts72-qmpphy-gap-20261204.md || r=1
+  has archive/20261219-reports-old/t101-lts72-qmpphy-gap-20261204.md '88e8000' '88e8000 锚点' || r=1
+  has archive/20261219-reports-old/t101-lts72-qmpphy-gap-20261204.md 'qmp-combo|qmp_combo' 'qmp-combo 锚点' || r=1
+  has archive/20261219-reports-old/t101-lts72-qmpphy-gap-20261204.md 'rc=0|rc 0' '编译 rc 读数' || r=1
+  has archive/20261219-reports-old/t101-lts72-qmpphy-gap-20261204.md '零设备|不碰设备|未碰设备' '零设备声明' || r=1
   [ -d patches/replay-20261204-lts ] && echo "ok: 补件目录在" || { echo "MISS: patches/replay-20261204-lts 未建"; r=1; }
   # 2026-12-04 第十二轮改（父代理 L0 授权）：原 `git diff --quiet -- TASKS/` 比工作区 vs index，
   # 任何后续轮次合法改 TASKS/ 都会让本断言随时间必红（台账 D6 本体）。改为按该轮自己的提交判。
@@ -29,8 +29,8 @@ lane_a() {
 
 lane_b() {
   local r=0
-  need reports/vk-ledger-debt-20261204.md || r=1
-  has reports/vk-ledger-debt-20261204.md 'FAIL 20|20 →|20->|20→' '改前 FAIL=20 读数' || r=1
+  need archive/20261219-reports-old/vk-ledger-debt-20261204.md || r=1
+  has archive/20261219-reports-old/vk-ledger-debt-20261204.md 'FAIL 20|20 →|20->|20→' '改前 FAIL=20 读数' || r=1
   if timeout 300 bash scripts/check-doctor.sh --only 05 >/tmp/gate10-b.log 2>&1; then
     echo "ok: --only 05 rc=0"; else echo "MISS: --only 05 仍红（/tmp/gate10-b.log）"; r=1; fi
   grep -qE '汇总: FAIL=0' /tmp/gate10-b.log && echo "ok: 05 汇总 FAIL=0" || { echo "MISS: 05 汇总非 FAIL=0"; r=1; }

@@ -38,7 +38,7 @@ if [ ! -f "$CHK" ]; then
   exit 0
 fi
 if [ ! -f "$SUBS" ]; then
-  bad "versions/mail-subscriptions.tsv 缺失（订阅台账）→ 恢复它（口径见 reports/mail-channel-hardening-20261201.md）"
+  bad "versions/mail-subscriptions.tsv 缺失（订阅台账）→ 恢复它（口径见 archive/20261219-reports-old/mail-channel-hardening-20261201.md）"
   exit 0
 fi
 if ! command -v python3 >/dev/null 2>&1; then

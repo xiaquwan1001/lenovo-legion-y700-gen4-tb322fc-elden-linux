@@ -10,10 +10,10 @@
   3. 段 0 = 2026-11-26 23:11:29 那次启动（= `#737` 最后复位后的回落启动，`_b` 槽），它记的上一发复位是
      `PM: Reset by PSHOLD` + `PM: Reset Type: Hard Reset`，`PM: PON by` **空**。
 - 判据（照抄可用）：
-  - **不要**把「10 段环形」当回溯能力（`reports/uefi-observability-pivot-20261101.md` §1.1 的结论在本机现态已不成立）。
+  - **不要**把「10 段环形」当回溯能力（`archive/20261219-reports-old/uefi-observability-pivot-20261101.md` §1.1 的结论在本机现态已不成立）。
     要拿「崩的那一发」的 ABL 记录，只能**复位后设备一起来就去读**，晚一发就被覆盖。
   - `Reset by PSHOLD` / `Reset Type: Hard Reset` 与**正常重启同款**（`#184`/`#182`）⇒ 该字段**不能**判根因，
     也不能用来区分「PMIC/AOP 硬复位」与「内核 reboot」。它是「AP 侧 PS_HOLD 被拉低」的**路径**记录，不是**来源**记录。
   - 读取链：`scripts/logfs-decode.py <img> --tsv`（每段一行）/ `--segment N`（整段正文）；取件 `ssh elden-root 'dd if=/dev/sde68 bs=1M count=8'`。
 - 指针：`reports/artifacts/sensors-692-logfs-20261127/README.md`（采集上下文与同轮 PD/PDR 现态）、
-  `reports/sensors-692-backport-test-20261126.md` §8（`#737` 的实测基线）。
+  `archive/20261219-reports-old/sensors-692-backport-test-20261126.md` §8（`#737` 的实测基线）。

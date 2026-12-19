@@ -22,4 +22,4 @@
 - **判「能否上机」先算可观测面**：`dtc` 数 `status = "okay"`，逐个确认 **root 介质（ufs/nvme/mmc）**、
   **console 通道**、**判据要读的节点** 三者都在，缺一即「结构性不可观测」，别把它当回归去查。
 - 要在上游树上验 USB/dwc3，必须同树使能 UFS（+ display/WCN 才能看副作用）；只加 USB 节点的树只能验「内核起没起」。
-- 本次落盘：`reports/dwc3-g7-prep-20261121.md` §5；设备无写盘（`fastboot boot`），`fastboot reboot` 即回 vk192。
+- 本次落盘：`archive/20261219-reports-old/dwc3-g7-prep-20261121.md` §5；设备无写盘（`fastboot boot`），`fastboot reboot` 即回 vk192。

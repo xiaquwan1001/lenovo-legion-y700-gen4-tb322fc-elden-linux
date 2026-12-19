@@ -17,41 +17,41 @@ fcded88bcd0c48d1	nt36536-ts-20261201	[Medium] unbalanced disable in nvt_ts_stop(
 993aa7f0ae4bd8bc	nt36536-ts-20261201	[High] wrong descriptor offsets in nvt_ts_fw_parse()	误报：对真实 253952 B 镜像实测，limit 必须 = 0x100（只有 size!=0 && file_offs==0 命中）且 cascade 侧 file_offs==limit 校验通过；v3 0007 只改误导性注释，搜索条件不动	2026-12-02
 a89f080b765d436d	nt36536-ts-20261201	[High] nvt_ts_report_nt36xxx() 报文 offset 差一	v3 0005 修：记录从 buf[0]、校验和覆盖前 64 字节、校验字节在 buf[64]	2026-12-02
 28f1a8344eabf871	nt36536-ts-20261201	[Low] 固件上传辅助函数可用 __free()	v3 0007 采纳：__free(kfree) + __free(firmware)，删掉 out_free 标签与 release_firmware()	2026-12-02
-618b4eb177db797c	m3-v4-20261026	dt-bindings: usb: snps,dwc3: mux-state if-then blocks allow dupl=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-49f61afdff7a7173	m3-v4-20261026	dt-bindings: usb: snps,dwc3: missing endpoint validation in port=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-7f5bbabb1a78172f	m3-v4-20261026	dt-bindings: usb: snps,dwc3: custom mux properties and incomplet=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-860eb548d05f0813	m3-v4-20261026	usb: roles: propagate -EPROBE_DEFER from usb_role_switch_at_endpoi=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-f0c43ac0da432e72	m3-v4-20261026	usb: dwc3: recursive spinlock deadlock on dwc->lock in dwc3_mux_ro=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-2b0f663c01e5a5c5	m3-v4-20261026	usb: dwc3: role mux unreachable without controller usb-role-switch=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-f6e7d75697359342	m3-v4-20261026	usb: dwc3: init race and missing mode cleanup in dwc3_role_mux_ini=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-af3025aa11b16ff6	m3-v4-20261026	usb: dwc3: SUSPHY not cleared in dwc3_set_prtcap() on same-role mu=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-05d8668c1e9d9665	m3-v4-20261026	usb: dwc3: dwc3_mux_role_get() hides pending role on inactive port	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-1ddd55ef5d91a179	m3-v4-20261026	usb: dwc3: fwnode_handle leak on error path in dwc3_role_mux_ini=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-57f624d447e33886	m3-v4-20261026	usb: dwc3: broken and racy mux->error reporting in dwc3_mux_role=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-c1dd84534223d868	m3-v4-20261026	usb: dwc3: missing dwc3_pre_set_role() call in dwc3_mux_role_set=	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-a10cdd369ae762af	haptics-v3-20261118	Input: aw86927: race in aw86927_close() and unbind queues	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-fd1334a03c5adaf6	haptics-v3-20261118	Input: aw86927: commit message and comment mismatch on	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-9b9f8f3ac52e5a8f	board-dts-single-20261113-sent-20261117	arm64: dts: qcom: undocumented lenovo,elden board compatible	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-c0e6b47065364263	board-dts-single-20261113-sent-20261117	arm64: dts: qcom: undocumented willsemi,wl2868c compatible	历史清账：判定=已过期（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-d51f65210c17173f	board-dts-single-20261113-sent-20261117	arm64: dts: qcom: sm8750-lenovo-elden.dts lacks core boot	历史清账：判定=已过期（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-5d5d4237c5dab221	m8-mdss-v5-20261114	arm64: dts: qcom: sm8750: unattached INT2 domain reset on	历史清账：判定=已过期（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-d16afe24cd91c6ee	m8-mdss-v5-20261114	arm64: dts: qcom: sm8750: unattached（`…1677541-4` 线程）	历史清账：判定=已过期（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-24c60ae94d4a7bf9	aw88461-20261201-v3	(结论首句见 reports/bot-review-backlog-triage-20261202.md 总表)	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-bf93203cdb91fce1	sm8750-adsp-nonsecure-20261107	(结论首句见 reports/bot-review-backlog-triage-20261202.md 总表)	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-ba7d968c26c32350	sm8750-adsp-nonsecure-20261107	arm64: dts: qcom: sm8750: v2 revision note placed in commit	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-7dc828aeb0717177	sm8750-adsp-nonsecure-20261107	arm64: dts: qcom: sm8750: qcom,non-secure-domain placed before	历史清账：判定=已修（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
-b02cef05bfe902f8	sm8750-tnoc-periphid-20261127	(结论首句见 reports/bot-review-backlog-triage-20261202.md 总表)	历史清账：判定=已过期（依据与证据见 reports/bot-review-backlog-triage-20261202.md）	2026-12-02
+618b4eb177db797c	m3-v4-20261026	dt-bindings: usb: snps,dwc3: mux-state if-then blocks allow dupl=	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+49f61afdff7a7173	m3-v4-20261026	dt-bindings: usb: snps,dwc3: missing endpoint validation in port=	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+7f5bbabb1a78172f	m3-v4-20261026	dt-bindings: usb: snps,dwc3: custom mux properties and incomplet=	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+860eb548d05f0813	m3-v4-20261026	usb: roles: propagate -EPROBE_DEFER from usb_role_switch_at_endpoi=	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+f0c43ac0da432e72	m3-v4-20261026	usb: dwc3: recursive spinlock deadlock on dwc->lock in dwc3_mux_ro=	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+2b0f663c01e5a5c5	m3-v4-20261026	usb: dwc3: role mux unreachable without controller usb-role-switch=	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+f6e7d75697359342	m3-v4-20261026	usb: dwc3: init race and missing mode cleanup in dwc3_role_mux_ini=	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+af3025aa11b16ff6	m3-v4-20261026	usb: dwc3: SUSPHY not cleared in dwc3_set_prtcap() on same-role mu=	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+05d8668c1e9d9665	m3-v4-20261026	usb: dwc3: dwc3_mux_role_get() hides pending role on inactive port	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+1ddd55ef5d91a179	m3-v4-20261026	usb: dwc3: fwnode_handle leak on error path in dwc3_role_mux_ini=	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+57f624d447e33886	m3-v4-20261026	usb: dwc3: broken and racy mux->error reporting in dwc3_mux_role=	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+c1dd84534223d868	m3-v4-20261026	usb: dwc3: missing dwc3_pre_set_role() call in dwc3_mux_role_set=	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+a10cdd369ae762af	haptics-v3-20261118	Input: aw86927: race in aw86927_close() and unbind queues	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+fd1334a03c5adaf6	haptics-v3-20261118	Input: aw86927: commit message and comment mismatch on	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+9b9f8f3ac52e5a8f	board-dts-single-20261113-sent-20261117	arm64: dts: qcom: undocumented lenovo,elden board compatible	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+c0e6b47065364263	board-dts-single-20261113-sent-20261117	arm64: dts: qcom: undocumented willsemi,wl2868c compatible	历史清账：判定=已过期（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+d51f65210c17173f	board-dts-single-20261113-sent-20261117	arm64: dts: qcom: sm8750-lenovo-elden.dts lacks core boot	历史清账：判定=已过期（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+5d5d4237c5dab221	m8-mdss-v5-20261114	arm64: dts: qcom: sm8750: unattached INT2 domain reset on	历史清账：判定=已过期（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+d16afe24cd91c6ee	m8-mdss-v5-20261114	arm64: dts: qcom: sm8750: unattached（`…1677541-4` 线程）	历史清账：判定=已过期（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+24c60ae94d4a7bf9	aw88461-20261201-v3	(结论首句见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md 总表)	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+bf93203cdb91fce1	sm8750-adsp-nonsecure-20261107	(结论首句见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md 总表)	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+ba7d968c26c32350	sm8750-adsp-nonsecure-20261107	arm64: dts: qcom: sm8750: v2 revision note placed in commit	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+7dc828aeb0717177	sm8750-adsp-nonsecure-20261107	arm64: dts: qcom: sm8750: qcom,non-secure-domain placed before	历史清账：判定=已修（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
+b02cef05bfe902f8	sm8750-tnoc-periphid-20261127	(结论首句见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md 总表)	历史清账：判定=已过期（依据与证据见 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md）	2026-12-02
 55207fc6705a74c6	novatek-nt36536-panel-v2-20261201	40Hz 排在 30Hz 后与 commit message 自述矛盾	已在 v3 重排（40Hz 移到 10226 之前，120/60/40/30/24）；出件 `patches/upstream/novatek-nt36536-panel-v3-20261202/`，未发	2026-12-02
 2c078b078e1c3d8c	m8-mdss-v5-20261114	1/3 commit message 术语与 3/3 不一致	v6 只改 message（diff hunks 逐字不变、`Reviewed-by` 保留）；出件 `patches/upstream/m8-mdss-v6-20261202/`，未发	2026-12-02
 f050f178b116c3ab	m8-mdss-v5-20261114	2/3 同上	同上	2026-12-02
 16bf9092bd479170	m8-mdss-v5-20261114	同上（重投线程重复）	同上	2026-12-02
-8dd4b7ec8824c304	-	-	[Medium] 校验和偏移差一：判误报（在跑的本地驱动 sum(data[1..64]) 对 data[65]，与 v4 的 sum(buf[0..63]) 对 buf[64] 逐字节等价）；只把 PACKET_SIZE 109→108 对齐真实报文长度；v4 未发，见 reports/nt36536-ts-v4-bot-review-20261202.md	2026-12-02（**更正 2026-12-04（bot 全扫 f 轮）**：v4 已于 2026-12-02T06:14Z 实发，见 `patches/upstream/nt36536-ts-20261201/SENT.md` 与 `versions/send-approvals.tsv`；原「v4 未发」指登记当时状态）
+8dd4b7ec8824c304	-	-	[Medium] 校验和偏移差一：判误报（在跑的本地驱动 sum(data[1..64]) 对 data[65]，与 v4 的 sum(buf[0..63]) 对 buf[64] 逐字节等价）；只把 PACKET_SIZE 109→108 对齐真实报文长度；v4 未发，见 archive/20261219-reports-old/nt36536-ts-v4-bot-review-20261202.md	2026-12-02（**更正 2026-12-04（bot 全扫 f 轮）**：v4 已于 2026-12-02T06:14Z 实发，见 `patches/upstream/nt36536-ts-20261201/SENT.md` 与 `versions/send-approvals.tsv`；原「v4 未发」指登记当时状态）
 944fd2948713f6d6	-	-	[Medium] ABS_MT_TOUCH_MAJOR 无条件注册：判成立（NT11205/NT36672A 不报宽度）；v4 用 nvt_ts_chip_data.reports_width 门控，仅 NT36536 置 true；v4 未发	2026-12-02（**更正 2026-12-04（bot 全扫 f 轮）**：v4 已于 2026-12-02T06:14Z 实发，见 `patches/upstream/nt36536-ts-20261201/SENT.md` 与 `versions/send-approvals.tsv`；原「v4 未发」指登记当时状态）
 d9cd1a1b3362d8cb	-	-	[Low] 'enable 里反向调 drm_panel_prepare' 类意见：v3 出件 patch 4 已在 commit message 说明为何不把 guard 挪进 drm_panel_enable（void、无法区分 never-called 与 failed）；v3 未发	2026-12-02
 e367d4df44d6505e	nt36536-ts-20261201	[Low] nvt_ts_spi_read 手写 kmalloc/memset/kfree + out 标签	成立：v5 3/7 改用 __free(kfree)+kzalloc()，删 memset()/out:；七门绿；出件 patches/upstream/nt36536-ts-20261201-v5-20261202/，未发	2026-12-02
 3ee99b41a9b247dc	nt36536-ts-20261201	[Low] nvt_ts_fw_upload 的 __free() 变量先 =NULL 后赋值	成立：v5 7/7 在分配点一条语句定义+初始化（cleanup.h:140-150 明文建议）；七门绿；同目录出件，未发	2026-12-02
 35fbbdce615295a4	board-dts-single-20261113-sent-20261117	[Low] 板件 2/2 phandle 节点非字母序（&i2c10 在 &qupv3_2 后）	成立：上一轮已出 drop-in 件 patches/upstream/board-dts-pending-20261202/（i2c10@132 → qupv3_2@189，dtb 逐字节相同）；不单独发版，等下次实质改动带上	2026-12-02
-f92334475c4e5a62	-	-	[Medium] 「unattached INT2 domain reset」：事实成立（pristine 树里 MDSS_INT2_GDSC / DISP_CC_MDSS_CORE_INT2_BCR / *1_clk 零消费者）；判「成立+需澄清」= 3/3 message 已披露该 reset 未隔离实测，建议补一句 mainline 无该域消费者；v7 不发，证据与草案见 reports/mdss-v6-bot-triage-20261203.md（m8-mdss-v6-20261202）	2026-12-03
+f92334475c4e5a62	-	-	[Medium] 「unattached INT2 domain reset」：事实成立（pristine 树里 MDSS_INT2_GDSC / DISP_CC_MDSS_CORE_INT2_BCR / *1_clk 零消费者）；判「成立+需澄清」= 3/3 message 已披露该 reset 未隔离实测，建议补一句 mainline 无该域消费者；v7 不发，证据与草案见 archive/20261219-reports-old/mdss-v6-bot-triage-20261203.md（m8-mdss-v6-20261202）	2026-12-03
 b2e93761d1d04e7a	-	-	[Low] binding 描述措辞：成立，应改「MDSS core INT2 reset」（不用 interrupt controller；同文件上游样式 MDSS_CORE reset）；diff 草案见 out/mdss-v6-triage-20261203/，v7 不发（m8-mdss-v6-20261202）	2026-12-03
 3cae6bba549f6ab4	-	-	同一 [Medium] 的旧口径 key（含入口 mid，v6 cover 线程）⇒ 已被 f92334475c4e5a62 取代；结论见该行（m8-mdss-v6-20261202）	2026-12-03
 7b76ec88696c03ca	-	-	同一 [Low] 的旧口径 key（含入口 mid，v6 cover 线程）⇒ 已被 b2e93761d1d04e7a 取代；结论见该行（m8-mdss-v6-20261202）	2026-12-03
@@ -113,7 +113,7 @@ ef2c9004ae3dab79	sm8750-tnoc-periphid-20261127	（迁移自旧口径 key b02cef0
 49ee5ce8ead06915	-	-	真问题；v2 把 prepare_failed 读写全移进 follower_lock（v2 :633/640、:704/706、:754）	2026-12-04
 f58b4c67b1efb2b2	-	-	真问题（文本）；v2 正文改用 sti_dvo_pre_enable() 理由 + doc 补 unprepare 清标志	2026-12-04
 a03a53c6bd7a6b3d	-	-	真问题；v3（drm-panel-failed-state-v6-20261204，2026-12-04T04:03:32Z 已发）把四个 helper 的状态检查全移进 follower_lock 且 prepare_failed 早退在锁内 ⇒ prepared&&prepare_failed 不可并存，sashiko 指出的 unprepare 态泄漏不可达	2026-12-04
-b139208a0a19cd02	-	-	真问题但纯 doc/措辞（follower_lock kernel-doc 未同步 + commit claim 过宽，4 个面板驱动仍无锁读标志）；裁决 = 当前不为两条 Low respin（v3 才发 0.3 h，Krzysztof 12-02 已因一天五版摘过件），折叠进下一次由人类评审触发的那一版（v4 改动面 = drm_panel.h doc 一处 + message 第三段）；证据 reports/panel-v3-send-rereview-20261204.md §4.1/§5	2026-12-04
+b139208a0a19cd02	-	-	真问题但纯 doc/措辞（follower_lock kernel-doc 未同步 + commit claim 过宽，4 个面板驱动仍无锁读标志）；裁决 = 当前不为两条 Low respin（v3 才发 0.3 h，Krzysztof 12-02 已因一天五版摘过件），折叠进下一次由人类评审触发的那一版（v4 改动面 = drm_panel.h doc 一处 + message 第三段）；证据 archive/20261219-reports-old/panel-v3-send-rereview-20261204.md §4.1/§5	2026-12-04
 4089ef80c414b1e5	-	-	[High] 判真：上游 qca_get_baudrate_value() 无 8 Mbps 项（v7.4-rc5 最高 3500000），本机 8M 依赖未提交的 peripheral 速率协商。v4 裁决 = binding 例子与 dts 降到 3000000（方向见 patches/candidate-bt-maxspeed-3000k.patch），cover 明说 8M 属另一系列；v3 冻结不发（用户裁决 + #847 频率门）	2026-12-06
 e86698a3331bda42	-	-	[Medium] 判真：fallback 复用 qca_soc_data_wcn7850 时若省略 firmware-name 会灌 WCN7850 默认固件。v4 = fallback 对 if/then 要求 firmware-name 必填，driver 0 行；判读见 reports/wcn7861-reply-draft-r34-20261206.md §2.1	2026-12-06
 22600e3ae1829c37	-	-	[Low] 判真；v4 删独立 schema（改 fallback 对），重复 schema 问题随文件消失	2026-12-06
@@ -132,9 +132,9 @@ da07a19c098a2c29	-	-	[High] true-fixed：v17 0003 全文已无 flush_work()（gr
 0b7a73f6c3511ef4	-	-	[High] true-open：真 bug，v7.4-rc3 的 _dpu_crtc_get_gc_lut() 仍按 PGC_TBL_LEN 无条件读（dpu_crtc.c:831），上游未修；修法已在飞 = [PATCH v2] reject undersized gamma LUT blobs（2026-11-17 投，MID 20261117052046.32092-1，2026-11-29 ping）⇒ 归 M2/P3，等 review，不另做	2026-12-06
 efad3fde2738e630	-	-	[High] true-open：真 bug，v7.4-rc3 的 dpu_crtc_atomic_begin()→_dpu_crtc_setup_cp_blocks() 里 kzalloc_obj(*gc_lut)（dpu_crtc.c:886/931）在 atomic 上下文；最小修法 = atomic_check 里把 LUT 打包进 crtc state（或 crtc 初始化时一次分配），atomic_begin 只拷寄存器；属 M2 线新单枚（未备料），本轮不修	2026-12-06
 dde8ce3e54bb6c4b	-	-	[High] true-fixed：v3 0004 把 __csid_{aup,rup}_update() 改成「写完即清位」（patch:209/219/237/247），CAMSS_INIT_BUF_COUNT 的逐流写不再重发陈旧 RUP/AUP	2026-12-06
-eb82b5920858b881	-	-	[High] true-fixed：v3 0005 在 csid_configure_stream() 里 mask |= INFO_CAMIF_SOF|INFO_RUP_DONE（patch:49-52）⇒ csid_isr() 的 clear 分支可达；2026-10-28 上机双摄 90/90、错误 0→0（reports/m4-sashiko-triage-20261028.md §5）	2026-12-06
+eb82b5920858b881	-	-	[High] true-fixed：v3 0005 在 csid_configure_stream() 里 mask |= INFO_CAMIF_SOF|INFO_RUP_DONE（patch:49-52）⇒ csid_isr() 的 clear 分支可达；2026-10-28 上机双摄 90/90、错误 0→0（archive/20261219-reports-old/m4-sashiko-triage-20261028.md §5）	2026-12-06
 4e1b1fe50784bacd	-	-	[High] true-fixed：v3 0004 `dt_id = port & 0x03`（patch:349），对齐上游 gen3 ad136e52634d 写法；原 vc=0 恒 0 的问题消失	2026-12-06
-5d3bebde31debacf	-	-	[High] false-positive（对本系列）：命中代码是 pristine 7.3.6 就有的 csid_set_stream() need_vc_update 门（camss-csid.c:775），非 patch 9（纯 DTS）引入；停流有 csid_set_power(0)+下次 power(1) 置位的兜底。判据=reports/m4-sashiko-triage-20261028.md F7；若真要改成独立 camss 修复线	2026-12-06
+5d3bebde31debacf	-	-	[High] false-positive（对本系列）：命中代码是 pristine 7.3.6 就有的 csid_set_stream() need_vc_update 门（camss-csid.c:775），非 patch 9（纯 DTS）引入；停流有 csid_set_power(0)+下次 power(1) 置位的兜底。判据=archive/20261219-reports-old/m4-sashiko-triage-20261028.md F7；若真要改成独立 camss 修复线	2026-12-06
 eec47be03c1467ff	-	-	[High] true-fixed：elden-dts v8–v10 的 2/2 已先 enable &gpi_dma2(128) 与 &qupv3_2(132) 再 &i2c10(136)（archive/topics/patches-upstream/elden-dts-v10-20261126/v10-0002）；本 High 是 2026-10-28 wl2868c-v3 那代板件的状态	2026-12-06
 a617e4c8b20ebdf2	-	-	[High] true-fixed：wl2868c v5（2026-11-02）把 cci1_1 的 pin 从 gpio119/120 改成 gpio111/164 并在 commit 里点名 cci2 pads（archive/topics/patches-upstream/wl2868c-v5-20261102/v5-0003:13-15,177,192）；后续 elden-dts 干脆只描述 cci0/cci1 bus0（daily DTS 无 cci1_1 节点）	2026-12-06
 7b6dbd8203789d52	-	-	[-] lkp W=1 真警告（core.c:171 mux_role set but not used），v17 0003 已无该局部变量（grep mux_role = 只有 dwc3_mux_role_set/get 函数名）⇒ 已消失；非缺陷，登记即清	2026-12-06
@@ -146,7 +146,7 @@ d16c7e7c280d6143	-	-	[Medium] true-fixed：v17 1/3 不再有 port@2（mux 用标
 abcb3b5d160e378e	-	-	[Medium] false-positive（判据不成立/设计取向）：v17 1/3 正文已给依据「一条被 mux 的数据流在该 port 的 OF graph 里就是一个 endpoint，不是独立 port」（v17-0001:12-15），维护者未反对；无 binding 规则禁止	2026-12-06
 06cff8dd5603c882	-	-	[Medium] true-fixed：v17 0003 用 port->seq = ++mux->seq + dwc3_role_mux_pick() 实现「最早请求者赢」（patch:415-423），不再是「port0 优先」的静态选择	2026-12-06
 fd0adc4f7f40de2e	-	-	[Medium] true-fixed：willsemi,wl2868c binding 由独立 wl2868c 系列提供且已进 regulator.git for-7.5 + linux-next（84e67d2ee13f），本系列不再需要自带 schema	2026-12-06
-4f916c5cae22eb2e	-	-	[Medium] false-positive（范围外且已被接受）：板 DTS 不声称可独立启动，v10 cover 有专节「Not described, not claimed」，Krzysztof 对 1/2 给了 Acked-by；同 reports/bot-review-backlog-triage-20261202.md #17 口径	2026-12-06
+4f916c5cae22eb2e	-	-	[Medium] false-positive（范围外且已被接受）：板 DTS 不声称可独立启动，v10 cover 有专节「Not described, not claimed」，Krzysztof 对 1/2 给了 Acked-by；同 archive/20261219-reports-old/bot-review-backlog-triage-20261202.md #17 口径	2026-12-06
 1fce9953270cbc7c	-	-	[Medium] true-fixed：v4 0002 把 AW86938_PLAYCFG1_BST_MODE_MASK 从 GENMASK(5,5) 放宽到 GENMASK(6,5)（v4-0002 patch:27-28），1-bit 掩码问题消失	2026-12-06
 b23647d21e27a60d	-	-	[Medium] true-fixed：v4 0006 用 devm_add_action_or_reset(haptics->dev, aw86927_reset, haptics)（v4-0006 patch:146,174），reset 走 devres；v4 已于 2026-11-24 实投	2026-12-06
 b9ae7bf715155c0c	-	-	[Medium] true-fixed：v3 0001/cover 已改成「three full and two lite CSIDs, six CSIPHY, three full and two lite VFEs, three CSITPGs」（v3-0000:5-6）	2026-12-06

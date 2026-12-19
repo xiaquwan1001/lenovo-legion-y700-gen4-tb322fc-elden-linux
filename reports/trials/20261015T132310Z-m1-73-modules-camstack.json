@@ -14,5 +14,5 @@
   "probe": "none",
   "verdict": "CAM-STACK-UP-NO-STREAM",
   "log_dir": "",
-  "note": "P0: deployed 1497 modules to /lib/modules/7.3.0-rc7-debug-ged6f232d10e3 (vermagic match). Camera stack loaded: media0 + 17 video nodes, s5kjns+gc08a8 bound ENABLED. Stream fails: VFE4+RDI3 -> EINVAL 'Pixel clock too high for VFE'; VFE0+RDI0 -> EPIPE (no clock err). See reports/m1-73-modules-p0-20261015.md"
+  "note": "P0: deployed 1497 modules to /lib/modules/7.3.0-rc7-debug-ged6f232d10e3 (vermagic match). Camera stack loaded: media0 + 17 video nodes, s5kjns+gc08a8 bound ENABLED. Stream fails: VFE4+RDI3 -> EINVAL 'Pixel clock too high for VFE'; VFE0+RDI0 -> EPIPE (no clock err). See archive/20261219-reports-old/m1-73-modules-p0-20261015.md"
 }

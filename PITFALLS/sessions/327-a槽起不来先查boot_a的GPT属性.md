@@ -41,7 +41,7 @@ ABL 启 a → Android 内核走到 EBS → 内核/init 阶段失败 → 复位 �
 
 ## 指针
 
-- 全账：`reports/android-a-slot-attempt-20261120.md`（含 logs/device-s1-113527/ 的 GPT 双表 dump、logfs 8 MiB）
+- 全账：`archive/20261219-reports-old/android-a-slot-attempt-20261120.md`（含 logs/device-s1-113527/ 的 GPT 双表 dump、logfs 8 MiB）
 - 相关：`PITFALLS #672`（boot_a 被标 UNBOOTABLE 导致「最小包 3 发全败」）、`#290`（无 fastboot fetch）、
   `#690`（主线核无 vendor RESTART2 ⇒ 软进 fastboot/EDL 不存在，只能人手按键）
 - 上机包：`scripts/android-v3-bringup-walkthrough.sh`（S1 已包含清 BCB，但**未**包含复位 `boot_a` 属性 —— 本坑的机械化补丁待做）

@@ -1,7 +1,7 @@
 #!/bin/bash
 # lib-fastboot.sh — fastboot / ssh 设备调用的安全封装（2026-11-09 工具挂死调查产物）
 #
-# 报告：reports/tooling-hang-investigation-20261109.md
+# 报告：archive/20261219-reports-old/tooling-hang-investigation-20261109.md
 # 三个根因，对应三条纪律：
 #   ① 一条 shell 命令里**不同时**出现 ssh 与 fastboot —— 两次挂死实例的挂点都是
 #      命令链开头的裸 ssh（板子 reboot 进 bootloader 后网络消失，已建立的 TCP

@@ -4,7 +4,7 @@
 - pi 会话 id：见 `.pi/sessions/*.jsonl`（关键词「pstore 归档 / wdog-off miss / 交棒成立」）
 - 主题：一个**被自己写错的判据**差点让「交棒成立」这个里程碑再次被丢掉；以及 UEFI 侧开关与内核侧缺位的组合
 - 结论：见下 `## #551`
-- 证据指针：`reports/uefi-p52-p53-handoff-confirmed-20261107.md`、
+- 证据指针：`archive/20261219-reports-old/uefi-p52-p53-handoff-confirmed-20261107.md`、
   `reports/artifacts/uefi-p51-uefi-kernel-console/console-ramoops-0.bin`、
   `reports/artifacts/uefi-p53-wdog-console/console-ramoops-0.bin`、
   `reports/artifacts/uefi-boot-20261107-205704/logfs.img`

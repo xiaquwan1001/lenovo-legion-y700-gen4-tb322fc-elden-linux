@@ -16,4 +16,4 @@
 - **处置**：整批回滚到备份（8 件 sha 全回 52 值）+ `systemctl start droidloomd` + `systemctl --user reset-failed/start droidloom` ⇒ 20 s 内 `Android is ready`。
 - **可复用口径**：droidloom「release」= **宿主件 + runtime 包**两半；`package.json` 的 `release` 本身可能过期（本机记 51 实跑 52），
   所以判据要用「宿主件源码 PROTOCOL_MAJOR ↔ runtime 侧同常量/代次」而不是只看包元数据。
-- **取证件**：`reports/droidloom-54-device-window-20261129.md`（时间线、8 件 sha、回滚实测）。
+- **取证件**：`archive/20261219-reports-old/droidloom-54-device-window-20261129.md`（时间线、8 件 sha、回滚实测）。

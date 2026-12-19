@@ -1,7 +1,7 @@
 # 四十六、相机 AE 三个独立 bug：exposureTarget 不可达 / 增益步长被截断 / helper 语义不符（#323–#330）
 
 > **本节推翻 §45 #322**（「libcrypto 构建导致黑帧」）。
-> 报告：`reports/camera-linux-vk127-20261018-agc-rootcause.md`；
+> 报告：`archive/20261219-reports-old/camera-linux-vk127-20261018-agc-rootcause.md`；
 > 配方与补丁：`patches/libcamera-ae-totalfix-20261018/`（三个补丁 + tuning + 实测）；
 > 图：`logs/cam-bright-20261018/`。
 

@@ -27,4 +27,4 @@
 - 相关：#927/#930（判据自伤）、#933（先核前提再建判据）。
 
 **指针**：`packaging/elden-userland/tools/verify.sh`（A2 段）· `packaging/elden-userland/extra/README.md`
-（单源硬线）· `TASKS/next/T135.md` §「还没做的」③ · `reports/userland-mirror-adjudication-20261127.md`（13 组历史裁定）
+（单源硬线）· `TASKS/next/T135.md` §「还没做的」③ · `archive/20261219-reports-old/userland-mirror-adjudication-20261127.md`（13 组历史裁定）

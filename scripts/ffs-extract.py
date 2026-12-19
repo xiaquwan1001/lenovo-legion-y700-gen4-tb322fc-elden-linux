@@ -10,7 +10,7 @@
      Tiano（`D42AE6BD…`）无解压器 ⇒ 如实报 unsupported。
   3. 解出的 PE32 落盘并可按字符串过滤（如 UFS.c / ufs_error_log），用于定位厂商 DXE 模块。
 
-背景: `reports/uefi-gunyah-reassess-20261024.md` §1.3 —— 厂商 blob 里 UFS.c 0 命中，因为模块压缩存放。
+背景: `archive/20261219-reports-old/uefi-gunyah-reassess-20261024.md` §1.3 —— 厂商 blob 里 UFS.c 0 命中，因为模块压缩存放。
 """
 import os, struct, uuid, lzma, argparse
 

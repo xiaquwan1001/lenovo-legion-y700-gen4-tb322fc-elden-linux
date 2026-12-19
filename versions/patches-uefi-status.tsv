@@ -1,35 +1,35 @@
 # versions/patches-uefi-status.tsv — patches/uefi/ 逐目录分级（2026-11-06 整理轮）
-# 生成方式：分类由 in_recipe（对半自动：当时世代配方求交）+ 人工读报告判定理由；方法与逐条理由见 reports/patches-uefi-grading-20261106.md
+# 生成方式：分类由 in_recipe（对半自动：当时世代配方求交）+ 人工读报告判定理由；方法与逐条理由见 archive/20261219-reports-old/patches-uefi-grading-20261106.md
 # ⚠ 快照口径（2026-11-09 补记）：本表主体是 2026-11-06 的分级；R19–R62 这 18 个目录当时尚未产生，已定额补登（理由列注明）。
 #   「现查某目录在不在配方」别读本表：用 `grep -c 该目录 patches/uefi/<最新>-recipe.txt` 或 `--gen <最新> --verify`（配方现查）。
 # 列：dir <TAB> patches <TAB> in_recipe <TAB> status <TAB> 理由 <TAB> 证据
 # status：ACTIVE=当前活线累积栈 / RETIRED=结论已推翻或作废（补丁留档，勿再应用）/ UNCLEAR=待确认
 dir	patches	in_recipe	status	reason	evidence
-20261106R6-eb-banners	1	1	ACTIVE	p13 世代：EB 前后 A/B/C 三行强制 banner（配 p12 的 D=JUMP-BANNER，scale 1 构建）	patches/uefi/p13-recipe.txt；reports/uefi-onboard-walkthrough-20261106.md
-20261106R3-bootlinux-eb	1	1	ACTIVE	p10 世代：BootLinux 里 EB 前后 40/41/42 标记（把「崩在 EB」与「EB 后回不了话」分开）	patches/uefi/p10-recipe.txt；reports/uefi-onboard-walkthrough-20261106.md
-20261106R4-real-boot	1	1	ACTIVE	p11 世代：SbProbeMode 默认 3 + 去 R18 CpuDeadLoop（= 真启动件）	patches/uefi/p11-recipe.txt；reports/uefi-onboard-walkthrough-20261106.md
-20261106R5-jump-banner	1	1	ACTIVE	p12 世代：跳内核前强制一行屏显（EB 后唯一可用通道）	patches/uefi/p12-recipe.txt；reports/uefi-onboard-walkthrough-20261106.md
-20261106-vsstop35	1	1	ACTIVE	p8/p9 世代新增：FindBootableSlot 尾段 VS_STOP(35..38)（34→27 窗口二分）	patches/uefi/p8-recipe.txt；reports/uefi-vsstop35-tail-static-20261106.md
-20261106R2-gate-outwrite	1	1	ACTIVE	p9 世代新增：out: 的诊断 SerialPortWrite 按 SbProbeMode 门控（修 sbprobe=3 契约漏洞）	patches/uefi/p9-recipe.txt；reports/uefi-vsstop35-tail-static-20261106.md
-20261031-prepi-vis	1	0	RETIRED	同上（PrePi 入口 FB marker）	reports/uefi-prepi-visibility-static-20261031.md
-20261031-vis	1	0	RETIRED	屏显通道已判废（ConOut no-op/写穿帧缓冲，PITFALLS #514/#515）；marker 方案由宿主可读通道取代	reports/uefi-visibility-channels-20261031.md
-20261101-ddr	1	0	RETIRED	DDR 读回恒 0xFF ⇒ 黑匣子通道不可用（--shim ddrmarks 仍留档）	reports/uefi-ddr-blackbox-20261101.md
-20261102-ddr-clean	2	0	RETIRED	同族：ddrmarks 的 cache 维护清洗版，结论仍不可用	reports/uefi-ddrcut-fallback-20261101.md
-20261103-posctrl	2	0	RETIRED	superseded：`text_offset=0` 已固化进 `scripts/uefi-repack-v2aligned.py`（不再需要补丁）；DDR marks 部分属已废通道；目录内 markspin*.S/bin/o 是该轮的 BootShim 试验件	reports/uefi-posctrl-20261103-summary.md
-20261103-v4header	4	0	RETIRED	ABL 静默拒 v3/v4 头（PITFALLS #387/#418）；现行打包一律 v2+base 0	reports/uefi-next-step-decision-20261103.md
-20261104-dual	1	0	RETIRED	同上（色带+DDR 分级）	reports/uefi-payload-execution-20261104.md
+20261106R6-eb-banners	1	1	ACTIVE	p13 世代：EB 前后 A/B/C 三行强制 banner（配 p12 的 D=JUMP-BANNER，scale 1 构建）	patches/uefi/p13-recipe.txt；archive/20261219-reports-old/uefi-onboard-walkthrough-20261106.md
+20261106R3-bootlinux-eb	1	1	ACTIVE	p10 世代：BootLinux 里 EB 前后 40/41/42 标记（把「崩在 EB」与「EB 后回不了话」分开）	patches/uefi/p10-recipe.txt；archive/20261219-reports-old/uefi-onboard-walkthrough-20261106.md
+20261106R4-real-boot	1	1	ACTIVE	p11 世代：SbProbeMode 默认 3 + 去 R18 CpuDeadLoop（= 真启动件）	patches/uefi/p11-recipe.txt；archive/20261219-reports-old/uefi-onboard-walkthrough-20261106.md
+20261106R5-jump-banner	1	1	ACTIVE	p12 世代：跳内核前强制一行屏显（EB 后唯一可用通道）	patches/uefi/p12-recipe.txt；archive/20261219-reports-old/uefi-onboard-walkthrough-20261106.md
+20261106-vsstop35	1	1	ACTIVE	p8/p9 世代新增：FindBootableSlot 尾段 VS_STOP(35..38)（34→27 窗口二分）	patches/uefi/p8-recipe.txt；archive/20261219-reports-old/uefi-vsstop35-tail-static-20261106.md
+20261106R2-gate-outwrite	1	1	ACTIVE	p9 世代新增：out: 的诊断 SerialPortWrite 按 SbProbeMode 门控（修 sbprobe=3 契约漏洞）	patches/uefi/p9-recipe.txt；archive/20261219-reports-old/uefi-vsstop35-tail-static-20261106.md
+20261031-prepi-vis	1	0	RETIRED	同上（PrePi 入口 FB marker）	archive/20261219-reports-old/uefi-prepi-visibility-static-20261031.md
+20261031-vis	1	0	RETIRED	屏显通道已判废（ConOut no-op/写穿帧缓冲，PITFALLS #514/#515）；marker 方案由宿主可读通道取代	archive/20261219-reports-old/uefi-visibility-channels-20261031.md
+20261101-ddr	1	0	RETIRED	DDR 读回恒 0xFF ⇒ 黑匣子通道不可用（--shim ddrmarks 仍留档）	archive/20261219-reports-old/uefi-ddr-blackbox-20261101.md
+20261102-ddr-clean	2	0	RETIRED	同族：ddrmarks 的 cache 维护清洗版，结论仍不可用	archive/20261219-reports-old/uefi-ddrcut-fallback-20261101.md
+20261103-posctrl	2	0	RETIRED	superseded：`text_offset=0` 已固化进 `scripts/uefi-repack-v2aligned.py`（不再需要补丁）；DDR marks 部分属已废通道；目录内 markspin*.S/bin/o 是该轮的 BootShim 试验件	archive/20261219-reports-old/uefi-posctrl-20261103-summary.md
+20261103-v4header	4	0	RETIRED	ABL 静默拒 v3/v4 头（PITFALLS #387/#418）；现行打包一律 v2+base 0	archive/20261219-reports-old/uefi-next-step-decision-20261103.md
+20261104-dual	1	0	RETIRED	同上（色带+DDR 分级）	archive/20261219-reports-old/uefi-payload-execution-20261104.md
 20261104-dxe	14	8	ACTIVE	在 p7 配方里（`patches/uefi/p7-recipe.txt`，35 项累积栈，= 当前活线）	scripts/uefi-r21-p7-ladder.sh
-20261104-fbband	1	0	RETIRED	同上（色带探针）	reports/uefi-payload-execution-20261104.md
-20261104-fbfill	1	0	RETIRED	早期 payload 执行探针；真因已由 fixcopylen（#497）解释	reports/uefi-payload-execution-20261104.md
+20261104-fbband	1	0	RETIRED	同上（色带探针）	archive/20261219-reports-old/uefi-payload-execution-20261104.md
+20261104-fbfill	1	0	RETIRED	早期 payload 执行探针；真因已由 fixcopylen（#497）解释	archive/20261219-reports-old/uefi-payload-execution-20261104.md
 20261104-fixcopylen	1	1	ACTIVE	在 p7 配方里（`patches/uefi/p7-recipe.txt`，35 项累积栈，= 当前活线）	scripts/uefi-r21-p7-ladder.sh
-20261104-m3block	1	0	RETIRED	同上（M3 整块蓝）	reports/uefi-payload-execution-20261104.md
-20261104-nocivac	1	0	RETIRED	同上（去 dc civac）；cache 死点已由 #497 同源解释	reports/uefi-payload-execution-20261104.md
+20261104-m3block	1	0	RETIRED	同上（M3 整块蓝）	archive/20261219-reports-old/uefi-payload-execution-20261104.md
+20261104-nocivac	1	0	RETIRED	同上（去 dc civac）；cache 死点已由 #497 同源解释	archive/20261219-reports-old/uefi-payload-execution-20261104.md
 20261104-prepi	1	1	ACTIVE	在 p7 配方里（`patches/uefi/p7-recipe.txt`，35 项累积栈，= 当前活线）	scripts/uefi-r21-p7-ladder.sh
-20261104-prog	1	0	RETIRED	同上（进度改色）	reports/uefi-payload-execution-20261104.md
-20261104R-pstore	2	0	RETIRED	pstore/pmsg 不能当取证通道（PITFALLS #414）	reports/uefi-ramoops-channel-20261104R.md
+20261104-prog	1	0	RETIRED	同上（进度改色）	archive/20261219-reports-old/uefi-payload-execution-20261104.md
+20261104R-pstore	2	0	RETIRED	pstore/pmsg 不能当取证通道（PITFALLS #414）	archive/20261219-reports-old/uefi-ramoops-channel-20261104R.md
 20261104R10-noqrks	1	1	ACTIVE	在 p7 配方里（`patches/uefi/p7-recipe.txt`，35 项累积栈，= 当前活线）	scripts/uefi-r21-p7-ladder.sh
-20261104R11-bdsprobe	1	0	RETIRED	BDS/SFS 探针 → 被 R13 loaderstart（进 FV loader）取代	reports/uefi-ramoops-channel-20261104R.md
-20261104R12-sfsprobe	1	0	RETIRED	同上	reports/uefi-ramoops-channel-20261104R.md
+20261104R11-bdsprobe	1	0	RETIRED	BDS/SFS 探针 → 被 R13 loaderstart（进 FV loader）取代	archive/20261219-reports-old/uefi-ramoops-channel-20261104R.md
+20261104R12-sfsprobe	1	0	RETIRED	同上	archive/20261219-reports-old/uefi-ramoops-channel-20261104R.md
 20261104R13-loaderstart	1	1	ACTIVE	在 p7 配方里（`patches/uefi/p7-recipe.txt`，35 项累积栈，= 当前活线）	scripts/uefi-r21-p7-ladder.sh
 20261104R14-avbprobe	1	1	ACTIVE	在 p7 配方里（`patches/uefi/p7-recipe.txt`，35 项累积栈，= 当前活线）	scripts/uefi-r21-p7-ladder.sh
 20261104R15-noavbprobe	1	1	ACTIVE	在 p7 配方里（`patches/uefi/p7-recipe.txt`，35 项累积栈，= 当前活线）	scripts/uefi-r21-p7-ladder.sh
@@ -40,10 +40,10 @@ dir	patches	in_recipe	status	reason	evidence
 20261104R2-slow-serial	1	1	ACTIVE	在 p7 配方里（`patches/uefi/p7-recipe.txt`，35 项累积栈，= 当前活线）	scripts/uefi-r21-p7-ladder.sh
 20261104R20-stage-bisect	1	1	ACTIVE	在 p7 配方里（`patches/uefi/p7-recipe.txt`，35 项累积栈，= 当前活线）	scripts/uefi-r21-p7-ladder.sh
 20261104R21-hostdiag	1	1	ACTIVE	在 p7 配方里（`patches/uefi/p7-recipe.txt`，35 项累积栈，= 当前活线）	scripts/uefi-r21-p7-ladder.sh
-20261104R4-excprint	1	0	RETIRED	异常打印探针：DXE 异常从未打出（异常处理不在该路径）	reports/uefi-ramoops-channel-20261104R.md
+20261104R4-excprint	1	0	RETIRED	异常打印探针：DXE 异常从未打出（异常处理不在该路径）	archive/20261219-reports-old/uefi-ramoops-channel-20261104R.md
 20261104R5-dxebase	1	1	ACTIVE	在 p7 配方里（`patches/uefi/p7-recipe.txt`，35 项累积栈，= 当前活线）	scripts/uefi-r21-p7-ladder.sh
-20261104R5-excnoscroll	1	0	RETIRED	同上（滚屏版）	reports/uefi-ramoops-channel-20261104R.md
-20261104R6-excimg	1	0	RETIRED	同上（带 Image 名）	reports/uefi-ramoops-channel-20261104R.md
+20261104R5-excnoscroll	1	0	RETIRED	同上（滚屏版）	archive/20261219-reports-old/uefi-ramoops-channel-20261104R.md
+20261104R6-excimg	1	0	RETIRED	同上（带 Image 名）	archive/20261219-reports-old/uefi-ramoops-channel-20261104R.md
 20261104R7-loadmap	1	1	ACTIVE	在 p7 配方里（`patches/uefi/p7-recipe.txt`，35 项累积栈，= 当前活线）	scripts/uefi-r21-p7-ladder.sh
 20261104R8-names	1	1	ACTIVE	在 p7 配方里（`patches/uefi/p7-recipe.txt`，35 项累积栈，= 当前活线）	scripts/uefi-r21-p7-ladder.sh
 20261105-diagentry	1	1	ACTIVE	在 p7 配方里（`patches/uefi/p7-recipe.txt`，35 项累积栈，= 当前活线）	scripts/uefi-r21-p7-ladder.sh
@@ -70,18 +70,18 @@ dir	patches	in_recipe	status	reason	evidence
 20261106R26-preeb-dtdiag	1	1	ACTIVE	EB 之前打 dtb 地址/魔数/fdt 总长/内核地址（EB 后屏会被熄，必须提前）	patches/uefi/p31-recipe.txt
 20261106R27-fbscroll	1	1	PARTIAL	满屏有界清屏+回顶 + [F] 报有效 scale（s=4 已实测）；但仍有「满屏不刷新」遗留（PITFALLS #532）	patches/uefi/p32-recipe.txt
 20261106R28-fbexplicit-init	1	1	ACTIVE	去掉 SerialPortWrite 惰性初始化（异常上下文二次崩），改 LinuxLoader 入口显式初始化；已构建未上机	patches/uefi/p33-recipe.txt
-20261106R29-fbgeometry	1	1	ACTIVE	★帧缓冲控制台改像素语义几何（lim=min(24MiB,描述符,面板)、cols/rows 按 scale 算定、绘制前验预算、满屏有界清屏回顶、ScrollUp 按字节）；上机 OCR 验证 [F] 三数自洽	patches/uefi/p34-recipe.txt；reports/uefi-p34-p36-logfs-20261106.md §3.1；PITFALLS #532(关闭)
-20261106R30-faultdump	1	1	ACTIVE	★异常归因两档：先一行 [K] FLT(pc/esr/far) → 清屏重钉 → [K] sp= → x0..x28/FP/LR；刻意不读栈内存（避免二次异常）	patches/uefi/p34-recipe.txt；reports/uefi-p34-p36-logfs-20261106.md §1
+20261106R29-fbgeometry	1	1	ACTIVE	★帧缓冲控制台改像素语义几何（lim=min(24MiB,描述符,面板)、cols/rows 按 scale 算定、绘制前验预算、满屏有界清屏回顶、ScrollUp 按字节）；上机 OCR 验证 [F] 三数自洽	patches/uefi/p34-recipe.txt；archive/20261219-reports-old/uefi-p34-p36-logfs-20261106.md §3.1；PITFALLS #532(关闭)
+20261106R30-faultdump	1	1	ACTIVE	★异常归因两档：先一行 [K] FLT(pc/esr/far) → 清屏重钉 → [K] sp= → x0..x28/FP/LR；刻意不读栈内存（避免二次异常）	patches/uefi/p34-recipe.txt；archive/20261219-reports-old/uefi-p34-p36-logfs-20261106.md §1
 20261106R31-logfsdump	1	1	ACTIVE	★控制台环形日志 + logfs 尾部 16 KiB 转储（entry/preeb）+ oem sbread 读回；含 LBA/BufferSize/响应 64B 三个坑的修法	patches/uefi/p35-recipe.txt；scripts/uefi-logfs-read.py；PITFALLS #535/#537
-20261106R32-ringshared	1	1	ACTIVE	★环改全固件共享（0xE3F80000 32KiB）+ [F] 自检只进环不上屏（修 #534 刷屏）+ EB 后用缓存 BlkIo 转储（tag=posteb）	patches/uefi/p36-recipe.txt；reports/uefi-p34-p36-logfs-20261106.md §3.2/§3.4
-20261107R33-true-nobs	1	1	ACTIVE	★EB 后转储改**真**无 boot service（SbDumpLogNoBs/SbWriteLogWindowNoBs 全改静态缓冲）+ 修 NoBs 版 LBA 单位漏改 + EB 前后环内标记（BL-in/BL-vm/EBC-call/EBC-ret/post gbs）——p37 的 pc=0 崩点	patches/uefi/p38-recipe.txt；reports/uefi-p38-true-nobs-20261107.md；PITFALLS #543
-20261107R34-screenmarks	1	1	ACTIVE	阶段标记改屏显（pre-BL/BL-in/preeb-go/preeb-ok）+ 去掉 R33 入口大转储	patches/uefi/p39-recipe.txt；reports/uefi-p39-p43-continue-20261107.md
+20261106R32-ringshared	1	1	ACTIVE	★环改全固件共享（0xE3F80000 32KiB）+ [F] 自检只进环不上屏（修 #534 刷屏）+ EB 后用缓存 BlkIo 转储（tag=posteb）	patches/uefi/p36-recipe.txt；archive/20261219-reports-old/uefi-p34-p36-logfs-20261106.md §3.2/§3.4
+20261107R33-true-nobs	1	1	ACTIVE	★EB 后转储改**真**无 boot service（SbDumpLogNoBs/SbWriteLogWindowNoBs 全改静态缓冲）+ 修 NoBs 版 LBA 单位漏改 + EB 前后环内标记（BL-in/BL-vm/EBC-call/EBC-ret/post gbs）——p37 的 pc=0 崩点	patches/uefi/p38-recipe.txt；archive/20261219-reports-old/uefi-p38-true-nobs-20261107.md；PITFALLS #543
+20261107R34-screenmarks	1	1	ACTIVE	阶段标记改屏显（pre-BL/BL-in/preeb-go/preeb-ok）+ 去掉 R33 入口大转储	patches/uefi/p39-recipe.txt；archive/20261219-reports-old/uefi-p39-p43-continue-20261107.md
 20261107R35-fastboot-branch	1	1	ACTIVE	打死分支判据（flags/LIA st/goto-fastboot）——**打在 USB 洪水之前会被冲掉**（教训）	patches/uefi/p40-recipe.txt；同上
 20261107R36-fastboot-loopmark	1	1	ACTIVE	判据搬到 FastbootInitialize() 循环里再打（`[K] fb-loop LIA=… flags=…`）= 走 fastboot 分支的直证	patches/uefi/p41-recipe.txt；同上
 20261107R38-cached-dump	1	1	ACTIVE	SbDumpLog 先走缓存 BlkIo 直写（**预防性**；后证 preeb 转储本来就成功）	patches/uefi/p43-recipe.txt；同上
-20261107R39-ebscreen	1	1	ACTIVE	p41/p43 崩在 preeb 段分不下去：把 SbDumpLog 三步（in/ring-ok/write）+ EB 段每步（eb-go/eb-ret/bb4/posteb-go/posteb-ok）全改屏显	patches/uefi/p45-recipe.txt；reports/uefi-p45-ebscreen-prebuilt-20261107.md
+20261107R39-ebscreen	1	1	ACTIVE	p41/p43 崩在 preeb 段分不下去：把 SbDumpLog 三步（in/ring-ok/write）+ EB 段每步（eb-go/eb-ret/bb4/posteb-go/posteb-ok）全改屏显	patches/uefi/p45-recipe.txt；archive/20261219-reports-old/uefi-p45-ebscreen-prebuilt-20261107.md
 20261107R40-noclear	1	1	ACTIVE	异常 dump 不再清屏（R30 清屏会抹掉崩溃前全部 [K] 标记，而那是唯一判据）；R29 后 63 行装得下	同上
-20261107R41-noebdump	1	1	ACTIVE	删掉 EB 后落盘（p45 实锤 BlkIo->WriteBlocks 读出 0 ⇒ blr 0）+ PPH 段 pph-go/pph-ok；**删掉这枚探针后 UEFI 路径一发打通内核**	patches/uefi/p46-recipe.txt；reports/uefi-p46-kernel-boot-success-20261107.md
+20261107R41-noebdump	1	1	ACTIVE	删掉 EB 后落盘（p45 实锤 BlkIo->WriteBlocks 读出 0 ⇒ blr 0）+ PPH 段 pph-go/pph-ok；**删掉这枚探针后 UEFI 路径一发打通内核**	patches/uefi/p46-recipe.txt；archive/20261219-reports-old/uefi-p46-kernel-boot-success-20261107.md
 20261106R19-fbconsole-bound	1	1	ACTIVE	在 p61 配方内（2026-11-09 现查补登；11-06 分级时尚未产生）	patches/uefi/p61-recipe.txt；scripts/uefi-r21-p7-ladder.sh --gen p61 --verify
 20261106R20-faultattrs	1	1	ACTIVE	在 p61 配方内（2026-11-09 现查补登；11-06 分级时尚未产生）	patches/uefi/p61-recipe.txt；scripts/uefi-r21-p7-ladder.sh --gen p61 --verify
 20261106R21-fblazyinit	1	1	ACTIVE	在 p61 配方内（2026-11-09 现查补登；11-06 分级时尚未产生）	patches/uefi/p61-recipe.txt；scripts/uefi-r21-p7-ladder.sh --gen p61 --verify

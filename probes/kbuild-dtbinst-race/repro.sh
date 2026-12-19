@@ -8,7 +8,7 @@
 # With make -jN, two recipes can race on the same missing directory and
 # `install -D` fails with `cannot create directory ...: File exists`
 # (observed with uutils coreutils 0.10.0 install; GNU install is
-# believed tolerant, see reports/kbuild-dtbinst-race-20261129.md).
+# believed tolerant, see archive/20261219-reports-old/kbuild-dtbinst-race-20261129.md).
 #
 # Modes:
 #   ./repro.sh [-j N] [-r ROUNDS] [--kernel-tree DIR]

@@ -78,7 +78,7 @@ $ ninja -C build -j8
   新开 build 目录 `out/phosh-T115-alt-tab-r72/build`（不复用 r71 的 build 目录，留 r71 产物原样）。
 - **踩到的既有坑（现查现记）**：第一次不带 `ELDEN_AARCH64_SYSROOT` 直接 `meson setup + ninja` ⇒
   `libglib-2.0.so: undefined reference to pcre2_*@PCRE2_10.47` / `libgdk_pixbuf-2.0.so: undefined reference to gly_*`
-  （= `reports/t98-ime-deactivate-20261203.md:131`、`reports/sysroot-forky-refresh-20261203.md:227` 记录的同一条：
+  （= `archive/20261219-reports-old/t98-ime-deactivate-20261203.md:131`、`archive/20261219-reports-old/sysroot-forky-refresh-20261203.md:227` 记录的同一条：
   `cc-aarch64-trixie.sh` 不导出该变量时会回落 trixie sysroot）。导出后 718/718 全绿。
 - 编译期 warning：全日志 4 条，**无一条**落在 `home.c` / `overview.c`。
 - 产物（`out/phosh-T115-alt-tab-r72/`）：

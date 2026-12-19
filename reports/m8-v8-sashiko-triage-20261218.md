@@ -61,7 +61,7 @@ A/B 臂（同一内核基线，仅 DT `resets` 不同；`fastboot boot` 零写�
 采样走 `scripts/q28-disp-ab-sample.sh` 或 `scripts/trial.sh --reset por --deploy fastboot-boot --probe q28`。
 
 样本量依据：历史 `only0154` 0/5 vs base 5/9 Fisher 双侧 p≈0.083 **未达显著**；exp 0/10 vs 5/9 p=0.011 才达显著
-（`reports/q28-disp-init-ab-20261022.md` §6b）⇒ 每臂至少 9–10 发，三臂共约 27 发真 POR（每发约 2 min，需有人在机旁）。
+（`archive/20261219-reports-old/q28-disp-init-ab-20261022.md` §6b）⇒ 每臂至少 9–10 发，三臂共约 27 发真 POR（每发约 2 min，需有人在机旁）。
 
 执行前提：① 设备从 peer 释放；② 用户在现场做断电 + 按键进 fastboot（全局规则 5 物理动作）；
 ③ 主机侧用当前可启动树叠加 v9 2/3+3/3 构镜像，`fastboot boot` 零写盘。

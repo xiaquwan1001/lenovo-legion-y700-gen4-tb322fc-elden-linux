@@ -4,7 +4,7 @@
 
 上游化账面缺口 = `TASKS/README.md` **N2**（m3-4 panel 系列 2026-10-13 起一直 upstream-ready 但从未投递）。
 来源系列 = `../m3-4-2026-10-13/`（原件，基线 7.3-rc7、`24a19b953e`）；本目录 = 该系列 4 枚的
-**v7.4-rc5 重放 + 门禁复跑 + 可投件**，逻辑不改。复盘报告 = `reports/n2-panel-replay-20261201.md`。
+**v7.4-rc5 重放 + 门禁复跑 + 可投件**，逻辑不改。复盘报告 = `archive/20261219-reports-old/n2-panel-replay-20261201.md`。
 
 ## 0. 基线
 
@@ -55,7 +55,7 @@ git am /home/xuqianhui/y700-elden/patches/upstream/m3-4-2026-10-13/000[1-4]-*.pa
 原件里让 `to_primary_dsi()` 无条件返回 `ctx->dsi[0]`（原为 `is_dual_dsi ? ctx->dsi[1] : ctx->dsi[0]`）
 的那一 hunk **未包含**：它是板级事实（elden DSI 布线）套在树内唯一 panel desc 上，会改既有
 `csot,pp8807hb1-1` 的 DMA/命令主口。拟定设计仍是 per-panel desc 字段（`u8 primary_dsi;`），
-见 `../../reports/m3-4-display-slice-20261013.md` §5。**本系列不碰这一条。**
+见 `../../../20261219-reports-old/m3-4-display-slice-20261013.md` §5。**本系列不碰这一条。**
 
 ## 4. 门禁（全绿；逐条命令 + 原始输出摘要在 `GATES.md`）
 

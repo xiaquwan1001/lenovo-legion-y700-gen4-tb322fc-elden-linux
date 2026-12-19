@@ -2,7 +2,7 @@
 
 # T43：droidloom-wayland 本机 IME 缓解（2026-11-28）
 
-对应 `reports/t38-keypad-rootcause-20261128.md` 因果链的**客户端两环**：Android 侧
+对应 `archive/20261219-reports-old/t38-keypad-rootcause-20261128.md` 因果链的**客户端两环**：Android 侧
 `showSoftInput` 恒 false（#65）⇒ 应用提交后 `start input restarting=true` ⇒ IMMS 收 IME
 ⇒ **droidloom-wayland 忠实 `disable()` 宿主 text-input**（第 3 环）⇒ 宿主 OSK 收起，且
 之后 `Editor.needs_enable()` 不再 `enable()`（第 5 环）⇒ 点输入框再也出不来。
@@ -83,7 +83,7 @@ sudo cp -a /usr/bin/droidloom-wayland /root/droidloom-backup-20261128-t43/` 再
 `t38_withholds_disable_while_entered_and_holds_state`（抑制 disable + Leave 照旧收）。
 强制 re-enable 分支需 wayland resource，未做单测（fixture 无 resource），由设备验收覆盖。
 
-## 上机验收记录（2026-11-28，自动化；详见 `reports/phoc-046-edge-swipe-deploy-20261128.md` §2）
+## 上机验收记录（2026-11-28，自动化；详见 `archive/20261219-reports-old/phoc-046-edge-swipe-deploy-20261128.md` §2）
 
 - 部署：`/usr/bin/droidloom-wayland` = 本补丁件 7 955 888 B / sha `8908c37e…`（原件备份 `/root/droidloom-backup-20261128-t43/`，release 51 `01e3d30c…`）。
 - 已验：宿主 `ydotool` 点小红书号段框 ⇒ **宿主数字键盘弹出**；连输 10 位 ⇒ 框内 `151 2345 6789`、**键盘不自隐**（判据 1 的前半）。

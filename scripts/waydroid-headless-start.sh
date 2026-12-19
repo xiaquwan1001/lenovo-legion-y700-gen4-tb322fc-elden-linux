@@ -1,5 +1,5 @@
 #!/bin/bash
-# ★ 场景限定头注（2026-11-23，D5 批 4 / reports/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。
+# ★ 场景限定头注（2026-11-23，D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。
 #   ✔ 只在「Q28 坏发、无 phoc/phosh、无合成器」时用（2026-10-18 实测可行，证据 .pi/memory/notes-camera-waydroid.md:62）。
 #   ✘ **正常态起会话不要用它**：headless weston = 空合成器错路（scripts/waydroid-cam-restart.sh:3-5，2026-10-19 判定）；
 #     正常态一律用 `scripts/waydroid-cam-restart.sh`。

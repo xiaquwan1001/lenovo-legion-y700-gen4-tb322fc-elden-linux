@@ -1,5 +1,5 @@
 # T1 修改建议 — INDEX/TASKS/DEVICE 进度同步（提案，交 integrator 落盘）
-> 本文件是 worker 的**只读提案**：不改任何既有文档；下面每个 `<<<OLD … === … >>>` 块的 OLD 均为从目标文件**逐字节提取**（脚本内 `count==1` 断言通过），integrator 可直接套用。口径：INDEX 只留指针、数字/样本/日期照权威输入（`reports/q28-DOSSIER.md`、`reports/q28-handoff-20261010.md`、`reports/q28-upstream-diff-20261010.md`、`PITFALLS #162–#165`），不确定的写「待复核」。
+> 本文件是 worker 的**只读提案**：不改任何既有文档；下面每个 `<<<OLD … === … >>>` 块的 OLD 均为从目标文件**逐字节提取**（脚本内 `count==1` 断言通过），integrator 可直接套用。口径：INDEX 只留指针、数字/样本/日期照权威输入（`archive/20261219-reports-old/q28-DOSSIER.md`、`archive/20261219-reports-old/q28-handoff-20261010.md`、`archive/20261219-reports-old/q28-upstream-diff-20261010.md`、`PITFALLS #162–#165`），不确定的写「待复核」。
 > **本轮权威口径摘要**：Q28 根因已定案=**bonded 双 DSI 首条 DCS 命令的命令 DMA 引擎 hang**（~60% 冷起，L2 DPU ctl reset -22 为下游）；冷起失效有 **NOCARD/STORM 两模式**；判据=**SSH 读全 dmesg + 查 card0**（串口 logger 漏 0–20 s）。**`PITFALLS #162`：vk81/82/83 因 `make olddefconfig` 删 `ARCH_QCOM` = 无 QCOM 驱动的死内核、作废**——凡在这三镜像上得到的上机结果一律作废、需好档重测。
 
 ---
@@ -38,7 +38,7 @@
 <<<OLD file=TASKS.md
 🟡 Q28 显示间歇（**首次好/坏寄存器差分到手**；dmesg 级判据已立；剩三个单变量实验）
 ===
-🟡 Q28 显示间歇（**根因已定案**=bonded 双 DSI 首条 DCS 命令的命令 DMA 引擎 hang，~60% 冷起；冷起失效有 NOCARD/STORM 两模式，判据=SSH 读全 dmesg + 查 card0；**冷 A/B 仅 1 次且撞 NOCARD，剩 Method B→vk85 冷 A/B**；细节见 `reports/q28-DOSSIER.md`、`TASKS.md` §5 Q28）
+🟡 Q28 显示间歇（**根因已定案**=bonded 双 DSI 首条 DCS 命令的命令 DMA 引擎 hang，~60% 冷起；冷起失效有 NOCARD/STORM 两模式，判据=SSH 读全 dmesg + 查 card0；**冷 A/B 仅 1 次且撞 NOCARD，剩 Method B→vk85 冷 A/B**；细节见 `archive/20261219-reports-old/q28-DOSSIER.md`、`TASKS.md` §5 Q28）
 >>>
 ```
 
@@ -54,7 +54,7 @@
 <<<OLD file=TASKS.md
 **下一步 = 再抓一发坏发与基线对拍**
 ===
-**【2026-10-10 定案，权威=SSOT `reports/q28-DOSSIER.md`，覆盖本行上文全部旧推断】** 根因=L1：bonded 双 DSI 首条 DCS（`ff 20`）命令 DMA 引擎 hang（~60% 冷起，hang 时 STATUS0=0x20003、TRIG_DMA=0x1 自不清；L2 DPU `ctl 1 reset failure -22`/frame done/vblank 风暴 = L1 下游，非独立 bug；`PITFALLS #164`）。冷起失效有两模式（`#165`）：NOCARD（无 card0，~0.86 s DSI host probe `DSI PLL(0) lock failed` → display-subsystem 组件没聚齐）与 STORM（有 card0 的 cmd-DMA 风暴）；两者同指一根=冷起首次 DSI PLL/PHY 未稳定锁定。**判据修正**：三态 NOCARD/STORM/GOOD，判显示必须 SSH 读全 dmesg + 查 `card0` 有无（串口 logger 重连漏 0–20 s；只数风暴签名会把 NOCARD 误判 GOOD）；`DSI PLL lock failed`×4 与 `Failed to create device link` 在 GOOD 冷/暖起也出现（DOSSIER §f-2/§g-2，良性/会重试成功），card0 有无才是判据、不是这两行。**下一步（DOSSIER §f，冷起需用户断电配合）**：① 先定 `fastboot boot` 冷路径是否等价真 POR（不等价则用真 POR 做 A/B）；② Method B 按上游「加」部分重出到 vk85（落点 generic `dsi_link_clk_set_rate_6g()`、对象 `msm_host->byte_clk`，非 `_v2_9` 分支、非 `dsi_calc_clk_rate_6g`、非 cherry-pick `2028280686f4`——本树 7.2 基线三 commit 全 NOT-IN-TREE，逐字移植无效）；③ 三臂冷起 A/B（base vs round vs delay/CLK_STATUS 轮询），每轮 `scripts/q28-devprobe.sh` 三态判 + SSH 读全 dmesg + 查 card0；④ 若取整仍高坏发转 CMD engine 编程 / PHY `save/restore_pll_state`；⑤ 采 GOOD 冷暖对照坐实 DSI_PLL/device-link 基线。*
+**【2026-10-10 定案，权威=SSOT `archive/20261219-reports-old/q28-DOSSIER.md`，覆盖本行上文全部旧推断】** 根因=L1：bonded 双 DSI 首条 DCS（`ff 20`）命令 DMA 引擎 hang（~60% 冷起，hang 时 STATUS0=0x20003、TRIG_DMA=0x1 自不清；L2 DPU `ctl 1 reset failure -22`/frame done/vblank 风暴 = L1 下游，非独立 bug；`PITFALLS #164`）。冷起失效有两模式（`#165`）：NOCARD（无 card0，~0.86 s DSI host probe `DSI PLL(0) lock failed` → display-subsystem 组件没聚齐）与 STORM（有 card0 的 cmd-DMA 风暴）；两者同指一根=冷起首次 DSI PLL/PHY 未稳定锁定。**判据修正**：三态 NOCARD/STORM/GOOD，判显示必须 SSH 读全 dmesg + 查 `card0` 有无（串口 logger 重连漏 0–20 s；只数风暴签名会把 NOCARD 误判 GOOD）；`DSI PLL lock failed`×4 与 `Failed to create device link` 在 GOOD 冷/暖起也出现（DOSSIER §f-2/§g-2，良性/会重试成功），card0 有无才是判据、不是这两行。**下一步（DOSSIER §f，冷起需用户断电配合）**：① 先定 `fastboot boot` 冷路径是否等价真 POR（不等价则用真 POR 做 A/B）；② Method B 按上游「加」部分重出到 vk85（落点 generic `dsi_link_clk_set_rate_6g()`、对象 `msm_host->byte_clk`，非 `_v2_9` 分支、非 `dsi_calc_clk_rate_6g`、非 cherry-pick `2028280686f4`——本树 7.2 基线三 commit 全 NOT-IN-TREE，逐字移植无效）；③ 三臂冷起 A/B（base vs round vs delay/CLK_STATUS 轮询），每轮 `scripts/q28-devprobe.sh` 三态判 + SSH 读全 dmesg + 查 card0；④ 若取整仍高坏发转 CMD engine 编程 / PHY `save/restore_pll_state`；⑤ 采 GOOD 冷暖对照坐实 DSI_PLL/device-link 基线。*
 >>>
 ```
 
@@ -94,7 +94,7 @@
 <<<OLD file=INDEX.md
 ① **Q28 显示间歇失败**（只有背光无桌面）→ 日常可用性第一道门。**已拿到首个好/坏同口径差分**：断点 = 面板首条 DCS 写走 **bonded 命令 DMA 超时**（不是 DPU modeset），只有 `STATUS0 0x0→0x20003`、`CLK_STATUS 0x2343→0x3743`（多 `DYN_PCLK_ACTIVE`+`DYN_CMD_PCLK_ACTIVE`）、`cmd_dma_busy/cmd_engine_busy 0→1` 四项不同 ⇒ 假说收窄到「首次 modeset 命令引擎撞 DYN 像素时钟域切换」；**dmesg 级判据**：`command DMA timeout`+`panel init attempt failed`（同批 5 坏/2 好零误报；`vblank timeout` 单独用会误判）；剩三个单变量实验（delay / busy 重触发 / 查谁开 DYN pclk）。详见 `.pi/plans/2026-10-09-深夜-Q28寄存器差分-模块化在机验证-槽位险情.md` §1；
 ===
-① **Q28 显示间歇失败**（只有背光无桌面）→ 日常可用性第一道门。**根因已定案**=bonded 双 DSI 首条 DCS 命令的命令 DMA 引擎 hang（冷起 ~60%；冷起失效有 NOCARD/STORM 两模式；判据=SSH 读全 dmesg + 查 card0）。细节/样本/下一步一律不在此复述，权威=`TASKS.md` §5 Q28 与 `reports/q28-DOSSIER.md`（SSOT）；
+① **Q28 显示间歇失败**（只有背光无桌面）→ 日常可用性第一道门。**根因已定案**=bonded 双 DSI 首条 DCS 命令的命令 DMA 引擎 hang（冷起 ~60%；冷起失效有 NOCARD/STORM 两模式；判据=SSH 读全 dmesg + 查 card0）。细节/样本/下一步一律不在此复述，权威=`TASKS.md` §5 Q28 与 `archive/20261219-reports-old/q28-DOSSIER.md`（SSOT）；
 >>>
 ```
 
@@ -127,7 +127,7 @@
 `archive/2026-10-02-merged/` | **本轮合并掉的旧文档原文**（MISSION-SCOPE/DEVICES/ANDROID-COMPAT-PLAN/ROUTE-DECISION/PLAN-NODEV/DOCS-CHANGELOG）
 ===
 `archive/2026-10-02-merged/` | **本轮合并掉的旧文档原文**（MISSION-SCOPE/DEVICES/ANDROID-COMPAT-PLAN/ROUTE-DECISION/PLAN-NODEV/DOCS-CHANGELOG）
-`reports/` | **活跃主题工作区**：进行中主题的专题/取证稿所在（如 `reports/q28-DOSSIER.md` 为 Q28 单一事实源）；主题定案后证据迁 `archive/topics/` 归档层
+`reports/` | **活跃主题工作区**：进行中主题的专题/取证稿所在（如 `archive/20261219-reports-old/q28-DOSSIER.md` 为 Q28 单一事实源）；主题定案后证据迁 `archive/topics/` 归档层
 >>>
 ```
 
@@ -148,7 +148,7 @@
 kexec 已定论不可用（见 `TASKS.md` §4）。提交号：Linux 侧提交的唯一入口 = `TASKS.md` §7。
 ===
 kexec 已定论不可用（见 `TASKS.md` §4）。提交号：Linux 侧提交的唯一入口 = `TASKS.md` §7。
-- **2026-10-10 离线快照（Q28 调试轮收尾；本轮整理时 adb/fastboot 均无设备在场）**：boot_b **持久直启仍 = `vk64`（未动）**；本轮 vk74/vk84 仅 `fastboot boot` RAM 取证，**永不作 boot_b**。Q28 根因/双模式/判据/下一步见 `reports/q28-DOSSIER.md`、`TASKS.md` §5 Q28。
+- **2026-10-10 离线快照（Q28 调试轮收尾；本轮整理时 adb/fastboot 均无设备在场）**：boot_b **持久直启仍 = `vk64`（未动）**；本轮 vk74/vk84 仅 `fastboot boot` RAM 取证，**永不作 boot_b**。Q28 根因/双模式/判据/下一步见 `archive/20261219-reports-old/q28-DOSSIER.md`、`TASKS.md` §5 Q28。
 - **主机串口 logger** = `scripts/serial-logger.sh`（pid 文件 `/tmp/q28_serial_logger.pid`，常驻；主机重启需重跑）。**判 Q28 显示不能只靠串口 logger**（重连会漏 0–20 s，盖住 NOCARD 的 0.86 s 现场），须 SSH 读全 dmesg + 查 `card0`。
 >>>
 ```
@@ -169,7 +169,7 @@ kexec 已定论不可用（见 `TASKS.md` §4）。提交号：Linux 侧提交�
 <<<OLD file=TASKS.md
 **下一步三个单变量实验**（代价序）：① 命令 DMA 触发前插 delay；② 超时后若 engine 仍 busy 则 reset 引擎重试一次；③ 查是谁开了 DYN pclk（`logs/q28-BAD-vk75dump-*/state.txt` 已存）。详见 `.pi/plans/2026-10-09-深夜-Q28寄存器差分-模块化在机验证-槽位险情.md` §1。
 ===
-**下一步（2026-10-10 定案后更新，权威=`reports/q28-DOSSIER.md` §f）**：① 先定 `fastboot boot` 冷路径是否等价用户真 POR 冷起（不等价则改用真 POR 做 A/B）；② Method B 按上游「加」部分重出到 vk85（落点 generic `dsi_link_clk_set_rate_6g()`、对象 `msm_host->byte_clk`，非 `_v2_9` 分支、非 cherry-pick `2028280686f4`）；③ 三臂冷起 A/B（base vs round vs delay/`REG_DSI_CLK_STATUS` 轮询），需用户断电配合，每轮 `scripts/q28-devprobe.sh` 三态判 + SSH 读全 dmesg + 查 card0；④ 若取整仍高坏发转 CMD engine 编程 / PHY pll save-restore；⑤ 采 GOOD 冷暖对照坐实基线。判据/根因详见 §5 Q28 与 `reports/q28-DOSSIER.md`。
+**下一步（2026-10-10 定案后更新，权威=`archive/20261219-reports-old/q28-DOSSIER.md` §f）**：① 先定 `fastboot boot` 冷路径是否等价用户真 POR 冷起（不等价则改用真 POR 做 A/B）；② Method B 按上游「加」部分重出到 vk85（落点 generic `dsi_link_clk_set_rate_6g()`、对象 `msm_host->byte_clk`，非 `_v2_9` 分支、非 cherry-pick `2028280686f4`）；③ 三臂冷起 A/B（base vs round vs delay/`REG_DSI_CLK_STATUS` 轮询），需用户断电配合，每轮 `scripts/q28-devprobe.sh` 三态判 + SSH 读全 dmesg + 查 card0；④ 若取整仍高坏发转 CMD engine 编程 / PHY pll save-restore；⑤ 采 GOOD 冷暖对照坐实基线。判据/根因详见 §5 Q28 与 `archive/20261219-reports-old/q28-DOSSIER.md`。
 >>>
 ```
 
@@ -185,7 +185,7 @@ kexec 已定论不可用（见 `TASKS.md` §4）。提交号：Linux 侧提交�
 <<<OLD file=TASKS.md
 **2026-10-10 深夜驱动侧两版本上机判定：FIX-2/FIX-3 均破启动链路**——FIX-3（vk82，删 use_rpm + lazy-on + quiesce，`e1d2c658a`）卡联想 logo（probe 读写未 resume 域 MMIO → NoC hang），已 revert（`67fcff7f0`）；FIX-2（vk83，probe 常持票，`86193a58a`）一次卡 logo、一次过 logo 但内核不响应 ssh（只剩充电标志）。vk81（MXC DT + 原版 probe）能启动 ⇒ 剩余定位手段 = ttyACM0 串口抓早期 dmesg；详细判定与下一步见 `.pi/plans/2026-10-10-E4a-FIX1-DT.md` §FIX-3/FIX-2 上机判定。
 ===
-**2026-10-10 E4a/FIX-2/FIX-3 上机判定作废（`PITFALLS #162`）**：这三版（vk81/82/83）经核实是 `make olddefconfig` 删 `ARCH_QCOM` 后的无 QCOM 驱动死内核，「熄屏即死 / 卡 logo / 破启动」是无 QCOM 内核的预期表现，非三路根治失败的证据 ⇒ 作废。**下一轮 = 恢复好档（`patches/config-before-fragment-20261009-210432.bak`，sha a80cbabb）重做 E4a/FIX-2/FIX-3 三路**；历史 H1/H2/D1/D2 样本（vk63 好档）保留不受影响。详见 `reports/q28-DOSSIER.md`（死内核事故 C16）与 `.pi/plans/2026-10-10-E4a-FIX1-DT.md`。
+**2026-10-10 E4a/FIX-2/FIX-3 上机判定作废（`PITFALLS #162`）**：这三版（vk81/82/83）经核实是 `make olddefconfig` 删 `ARCH_QCOM` 后的无 QCOM 驱动死内核，「熄屏即死 / 卡 logo / 破启动」是无 QCOM 内核的预期表现，非三路根治失败的证据 ⇒ 作废。**下一轮 = 恢复好档（`patches/config-before-fragment-20261009-210432.bak`，sha a80cbabb）重做 E4a/FIX-2/FIX-3 三路**；历史 H1/H2/D1/D2 样本（vk63 好档）保留不受影响。详见 `archive/20261219-reports-old/q28-DOSSIER.md`（死内核事故 C16）与 `.pi/plans/2026-10-10-E4a-FIX1-DT.md`。
 >>>
 ```
 
@@ -216,6 +216,6 @@ kexec 已定论不可用（见 `TASKS.md` §4）。提交号：Linux 侧提交�
 3. **vk84 实际 config sha 与 a80cbabb 不一致**：任务 A/DOSSIER 称 vk84「config=恢复好档 a80cbabb」，但 `out/boot-elden-vk84-q28delay-*.manifest` 记 `config_sha256=a383cdb99dfe…`（≠ 好档备份 a80cbabb）。推断：a383cdb9 = 好档(a80cbabb) + 模块化片段(olddefconfig 修好后) 派生的构建 config；且 vk84-exp 冷起出 `DSI PLL probe` 现场 ⇒ 确含 QCOM 驱动（非死内核），方向不受影响。edit 里用「恢复好档 a80cbabb **系**」表述并在 A 段留痕，**待复核**：请 integrator 确认对 vk84 应记 a383cdb9（构建态）还是 a80cbabb（好档基线）。
 4. **vk81「相机加载成功 + 桌面起来」与死内核判定矛盾**：G1-22/§4 记录 vk81 E4a 曾「相机 10 模块加载成功 + 桌面起来、熄屏即死」，但 #162 判 vk81 无 QCOM 驱动（不应出桌面/不应加载 camss）。两者不能同真。edit C 里以「待复核：归属请 integrator 复核」保留该矛盾，未擅自删除历史观测。若确为死内核，则该「桌面起来」观测本身也作废。
 5. **`DSI PLL lock failed`/`Failed to create device link` 是否良性噪声仍属未决 2**（DOSSIER §f-2/§g-2 仅「初步/强提示」，GOOD 冷暖对照基线尚未正式坐实）。edit B2 已按「良性/会重试成功、card0 有无才是判据」写入，并把「采 GOOD 冷暖对照坐实基线」列为下一步⑤；**待复核**。
-6. **DOSSIER §g-1：`reports/q28-orchestration-20261010.md` 正文冷/暖方向仍与 #163 相反**（磁盘上未真正纠正）。此为 reports/ 内不一致，非 INDEX/TASKS/DEVICE 范围，本任务未碰；提请 integrator 决定是否单独修正该过程稿。
+6. **DOSSIER §g-1：`archive/20261219-reports-old/q28-orchestration-20261010.md` 正文冷/暖方向仍与 #163 相反**（磁盘上未真正纠正）。此为 reports/ 内不一致，非 INDEX/TASKS/DEVICE 范围，本任务未碰；提请 integrator 决定是否单独修正该过程稿。
 7. **vk85 尚未存在**：edit 中「重出到 vk85」是按 DOSSIER §f/upstream-diff §5 的**计划**表述（vk85 未编、未 apply、未上机）。若 integrator 倾向「先编再写台账」，可把 vk85 措辞降级为「计划中」。
 8. **未纳入本轮 edit 的 F 类开放项**（#106 死挂装弹待命中、M1–M5 上游化、G1-8 基准、kexec crashkernel 串口重测、dt-ui 三项非主线）：这些在 **INDEX §3「未开工 / 已定不做」段与 TASKS §4** 现有条目里已在位且与 DOSSIER 无冲突，无需改动；仅 Q28（F1）与 Q24（F2）两项因本轮定案/作废结论而需更新，已产 edit。

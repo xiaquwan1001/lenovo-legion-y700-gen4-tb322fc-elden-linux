@@ -1,7 +1,7 @@
 # patches/upstream/t69-a830-diff-20261208 — T69 a830 三枚草案（重建）
 
 日期：2026-12-08　全账：`reports/t69-a830-drafts-20261208.md`
-重建依据：`reports/t69-gpu-rc4-replay-20261203.md`（A/B/C 三表）、`reports/a830-upstream-diff-20261129.md`
+重建依据：`archive/20261219-reports-old/t69-gpu-rc4-replay-20261203.md`（A/B/C 三表）、`archive/20261219-reports-old/a830-upstream-diff-20261129.md`
 
 ## 目录性质（先读这一段）
 

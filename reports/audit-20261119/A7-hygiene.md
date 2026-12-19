@@ -25,7 +25,7 @@
 | 04-retired / 05e-manifest / 05f-abi(门本身) / 06-hygiene / s07-08-docs / 09-sessions / 10-history / 11-hooks / 13-assets / 14-layout / 15-timeline / s16-tasks-counts / 17-shell-hygiene / 18-flashpkg-geometry / 19-slotattr-selftest / 20-rootfs-image / 21-write-precheck / 22-desktop-chain | PASS（22 号门含反作弊自检 5/5） | — |
 | 05-vk §5d | warn ×4：①源树 geekidos-linux/ 不在盘 ⇒ 75 行内核身份暂不可核（已逐行登记 `versions/kernel-src-archive.tsv`）②账本例外 uts_dup（`vk-ledger-known-issues.tsv`）③4 个 posctrl boot 镜像载荷解不出（免于核对）④身份表降级一致（C=2） | 已登记豁免（①④）/ C 类存量（②③） |
 | 05f §ABI | warn ×1：无内核树 .config ⇒ ABI 核对跳过（不可核；影响记录 `reports/disk-cleanup-20261119-validation-impact.md`） | C 类存量（随 2026-11-19 磁盘清理衍生，已登记） |
-| s07-08-docs §8 | warn ×1：`reports/stale-cleanup-b-docs-20261119.md` 无人引用（grep 全仓仅命中其自身，已独立复核） | **本轮可修（5 分钟）** |
+| s07-08-docs §8 | warn ×1：`archive/20261219-reports-old/stale-cleanup-b-docs-20261119.md` 无人引用（grep 全仓仅命中其自身，已独立复核） | **本轮可修（5 分钟）** |
 | 12-modular | warn ×1：无构建树（build/daily 不在盘）⇒ 模块化门禁跳过；同上影响记录 | C 类存量 |
 
 WARN 分类合计：本轮可修 1 / 已登记豁免 2 / C 类存量 4。C 类根因同源：geekidos-linux 源树与 build 树不在盘（2026-11-19 清理），恢复入口 = `versions/layout.tsv` 注释。
@@ -63,7 +63,7 @@ doctor §16（TASKS §0 手写数字 ↔ 本脚本对账）PASS ⇒ 数字与 TA
 | notes-migration.md | 3,921 | 6 | 3 | 650 |
 
 - 7 文件共 352,388 B；**超 300 字条目 332 条**（按 `\n---\n` 切分统计）——与全局纪律「一条 ≤300 字，只写判据+处置+指针」偏差显著，尤其 MEMORY.md（均条目 ~700 B）与 notes-display.md（单块 2,851 B 无分隔）。
-- **与 PITFALLS 重复**：未做逐条 diff（预算内未取证）；间接证据 = doctor §6 静态卫生与 2026-11-12 去重审计（`reports/pitfalls-dedup-audit-20261112.md`）均 PASS/已收口，但 2026-11-19 磁盘清理后新增的 build 树缺失类 WARN 未同步进 .pi/memory 判据（§1.1 C 类）。重复度定量：**未取证**。
+- **与 PITFALLS 重复**：未做逐条 diff（预算内未取证）；间接证据 = doctor §6 静态卫生与 2026-11-12 去重审计（`archive/20261219-reports-old/pitfalls-dedup-audit-20261112.md`）均 PASS/已收口，但 2026-11-19 磁盘清理后新增的 build 树缺失类 WARN 未同步进 .pi/memory 判据（§1.1 C 类）。重复度定量：**未取证**。
 
 ## 4. 文档体检（docs-health）
 
@@ -92,7 +92,7 @@ doctor §16（TASKS §0 手写数字 ↔ 本脚本对账）PASS ⇒ 数字与 TA
 ## 6. 行动清单（三档）
 
 **5 分钟可修（1 项）**
-1. 给 `reports/stale-cleanup-b-docs-20261119.md` 补一处指针（在对应 README/TASKS 行加引用），消 doctor §8 的唯一「报告无人引用」WARN。
+1. 给 `archive/20261219-reports-old/stale-cleanup-b-docs-20261119.md` 补一处指针（在对应 README/TASKS 行加引用），消 doctor §8 的唯一「报告无人引用」WARN。
 
 **需重排编号（0 项硬需求）**
 - PITFALLS 无真重号、doctor 编号对账门 PASS ⇒ **不需要重排**；跳号 159 个属历史遗留（README 头部已声明「条目编号范围不写死」），若要补齐应走「新条目取最大号+1」而非回填。

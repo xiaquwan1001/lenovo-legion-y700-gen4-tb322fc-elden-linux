@@ -2,7 +2,7 @@
 # firmware-audit.sh — 设备 /lib/firmware 手工注入件台账双向闸（P3 固件清单化 lane，2026-11-29）。
 #
 # 真源：versions/firmware-manifest.tsv（列 = path/sha256/size/source/added_date/replaceability/note）；
-# 基准与判定来源 = reports/align-firmware-inventory-20261129.md（dpkg -S 全未命中 ⇒ 100% 手工/vendor 注入）。
+# 基准与判定来源 = archive/20261219-reports-old/align-firmware-inventory-20261129.md（dpkg -S 全未命中 ⇒ 100% 手工/vendor 注入）。
 # 用法：
 #   scripts/firmware-audit.sh --check    # 真闸：ssh 只读取设备 sha，双向对账（默认模式同 --check）
 #   scripts/firmware-audit.sh --selftest # 只跑 mktemp 夹具自检，不联网不碰设备

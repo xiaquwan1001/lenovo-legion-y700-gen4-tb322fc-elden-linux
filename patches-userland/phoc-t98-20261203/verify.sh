@@ -2,7 +2,7 @@
 # verify.sh — T98 phoc+stevia 补丁的**静态**自检（含阴性对照的结构性证明）
 #
 # 为什么只能静态：真行为（点哪弹不弹键盘）要跑 phoc，判在设备上（见
-# reports/t98-ime-deactivate-20261203.md「上机验收序列」）。本脚本保证的是
+# archive/20261219-reports-old/t98-ime-deactivate-20261203.md「上机验收序列」）。本脚本保证的是
 # 「activate 只可能发生在 relay 判定该 surface 有**已启用** text-input 之后」这条结构，
 # 一旦有人把调用挪到 guard 之前、或加了无 guard 的调用点，脚本立刻 FAIL。
 #

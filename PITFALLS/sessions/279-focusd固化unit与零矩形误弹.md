@@ -3,7 +3,7 @@
 - 日期：2026-11-12
 - pi 会话 id：本项目会话（11-12 晚）
 - 主题：G1-38「OSK 自动弹出/收起没做好」的处置 (a) 落地与上机判据
-- 静态取证全量：`reports/ime-osk-lifecycle-20261112.md`（§0–§5，平板当时在 Android，无 Linux 实测）
+- 静态取证全量：`archive/20261219-reports-old/ime-osk-lifecycle-20261112.md`（§0–§5，平板当时在 Android，无 Linux 实测）
 
 ## 结论（四个缺口）
 

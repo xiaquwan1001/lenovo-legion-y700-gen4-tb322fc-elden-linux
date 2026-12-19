@@ -29,6 +29,6 @@ PITFALLS 降噪一轮完成（7 文件 +16 行、编号零改动）；本仓 `do
 ## 4. 指针
 
 - 源：`TASKS/dim/D6.md`（L7 开放项③ + 「2026-11-27 增量」节 + ★2026-11-30 / 12-06 两节）；`PITFALLS/README.md`。
-- 报告：`reports/pitfalls-condense-20261122.md` §4/§5、`reports/tasks-next-sink-20261127.md`、`reports/doc-health-list-20261130.md`、
+- 报告：`archive/20261219-reports-old/pitfalls-condense-20261122.md` §4/§5、`archive/20261219-reports-old/tasks-next-sink-20261127.md`、`archive/20261219-reports-old/doc-health-list-20261130.md`、
   `reports/repo-slim-r28-20261206.md`、`reports/repo-slim2-r29-20261206.md`。
 - 迁移盘点：`reports/paradigm-migration-inventory-20261208.md` §1（D6 行）。

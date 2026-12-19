@@ -1,7 +1,7 @@
 # UEFI 线下一步实验设计（DxeCore 从未启动 → 内层 FV 解压失败）
 
 > 性质：**只读分析**（未改仓库文件、未接触设备、未 commit）。
-> 口径来源：`PITFALLS/sessions/2026-11-04-UEFI-DxeCore从未启动.md`、`reports/uefi-payload-execution-20261104.md`、
+> 口径来源：`PITFALLS/sessions/2026-11-04-UEFI-DxeCore从未启动.md`、`archive/20261219-reports-old/uefi-payload-execution-20261104.md`、
 > `TASKS/README.md` §5、`patches/uefi/20261104-dxe/`。
 > 本文件只做**增量**：不推翻「DxeCore 从未被启动」，只排实验顺序。
 
@@ -20,12 +20,12 @@
 | F1 | 屏上出现 `[P11]` = 已把控制交给 DXE Core | **否证**。`[P11]` 打在 `LoadDxeCoreFromFv()` **返回之后**；本轮实测返回 `0x8000000000000E0E`… 精确值 `0x800000000000000E` = `EFI_NOT_FOUND`，且 `[D00]` 从未出现 | `PITFALLS/sessions/2026-11-04-UEFI-DxeCore从未启动.md:7,25-35`；插桩点 `patches/uefi/20261104-dxe/0004-prepi-print-loaddxecore-status.patch`（`PrePi.c:255` `SbMark("[P11]")` 在 `LoadDxeCoreFromFv` 之后） |
 | F2 | 「FV 发现链/HOB 里没有 FV」导致找不到 DxeCore | **否证**。HOB 里确实有 1 个 FV（`0xFF300000`/`0x400000`），`FfsAnyFvFindFirstFile` 找到 FV_IMAGE 文件，失败在更内层 GUIDED 段解码 | `PITFALLS/…DxeCore从未启动.md:8`（`[G04n]`/`[G11]` 打印） |
 | F3 | 压缩数据本身坏 / 压缩参数错 / 字典 16 MiB 分配失败 / scratch 64 KiB 不足 | **否证**。主机用**同一份** `Sdk/C/LzmaDec.c` 解出 `res=0`、`0xC45008` 字节；Python `lzma` 同成功。代码层面：`LzmaDecode` 只用 `SzAlloc` 拿 probs（≤16 KB），`SCRATCH_BUFFER_REQUEST_SIZE = SIZE_64KB` 且 `SzAlloc` 只在 `BufferSize >= Size` 时返回 | `PITFALLS/…DxeCore从未启动.md:9`；`MU_BASECORE/MdeModulePkg/Library/LzmaCustomDecompressLib/LzmaDecompress.c:14`（64 KiB）、`:28-50`（SzAlloc 语义）、`:203`（`LzmaDecode` 调用点，`Destination` 直通、`p.dic=dest` 无字典分配） |
-| F4 | shim 的 4 MiB FD 拷贝没跑完 / 没 `br` 进 UEFI | **否证**。进度色带 4/4 + M2 绿带 ⇒ 拷贝完成并跳转；UEFI 版本行打印 = PrePi 真的在执行 | `reports/uefi-payload-execution-20261104.md:17`（§0#5）、`:92-93`（§7 表格首行）；色带补丁 `patches/uefi/20261104-prog/`、`20261104-fbband/` |
-| F5 | `usb_read failed` = 交棒；存在 1–2 s 看门狗复位 | **否证**。自旋探针同样触发 `usb_read failed` 但标记全 0；自旋载荷躺数分钟无人复位 | `reports/uefi-payload-execution-20261104.md:27`（§1 表）；`TASKS/README.md:137`（11-03 下午块） |
-| F6 | DDR stage 标记页可「事后读回」判读 | **否证**。自家载荷（PrePi 侧）写了 ~1.9 GB `0xFF` 把 shim 早写的 stage 页抹掉；三窗读回恒 100% `0xFF`。两次对照（纯重启 / 同路径启动真内核）证明不是 ABL/启动路径 | `reports/uefi-payload-execution-20261104.md:20`（§0#8）、`:51-56`（§4）；取证目录 `reports/artifacts/uefi-readback-20261103-184958/` |
-| F7 | `0xFF300000` 不是真 DRAM / 写不进去 | **否证**。Linux 侧写 `0x42` 读回 `0x42`，`0xFF300000`/`0xFF600000`/`0xFF7FF000` 三处全过 | `reports/uefi-payload-execution-20261104.md:19`（§0#7） |
-| F8 | `splash_region` 的 43 MiB 整块可写 | **否证**。整屏填红到约 137 行后整机无响应；安全可写仅前 ~448 KiB（`0`–`0x70000`） | `reports/uefi-payload-execution-20261104.md:16`（§0#4）、`:35-36`（§2.2） |
-| F9 | 低相关四条：只改 `text_offset` 即可 / EDL `peek` 可回读 / 必须升 Mu v4.1 / 必须写 tiny DXE | **均否证或「不作为」**：载荷头须三件齐（`code0` branch + `image_size` + `flags=0xa` + v2 base 0）；loader 无 `peek`；v4.1 的内存图缺口本机已覆盖；同 SoC 已证现有链可用 | `TASKS/README.md:137,158`；`reports/uefi-next-step-decision-20261103.md:15`；`PlatformMemoryMapLib.c:22,31` |
+| F4 | shim 的 4 MiB FD 拷贝没跑完 / 没 `br` 进 UEFI | **否证**。进度色带 4/4 + M2 绿带 ⇒ 拷贝完成并跳转；UEFI 版本行打印 = PrePi 真的在执行 | `archive/20261219-reports-old/uefi-payload-execution-20261104.md:17`（§0#5）、`:92-93`（§7 表格首行）；色带补丁 `patches/uefi/20261104-prog/`、`20261104-fbband/` |
+| F5 | `usb_read failed` = 交棒；存在 1–2 s 看门狗复位 | **否证**。自旋探针同样触发 `usb_read failed` 但标记全 0；自旋载荷躺数分钟无人复位 | `archive/20261219-reports-old/uefi-payload-execution-20261104.md:27`（§1 表）；`TASKS/README.md:137`（11-03 下午块） |
+| F6 | DDR stage 标记页可「事后读回」判读 | **否证**。自家载荷（PrePi 侧）写了 ~1.9 GB `0xFF` 把 shim 早写的 stage 页抹掉；三窗读回恒 100% `0xFF`。两次对照（纯重启 / 同路径启动真内核）证明不是 ABL/启动路径 | `archive/20261219-reports-old/uefi-payload-execution-20261104.md:20`（§0#8）、`:51-56`（§4）；取证目录 `reports/artifacts/uefi-readback-20261103-184958/` |
+| F7 | `0xFF300000` 不是真 DRAM / 写不进去 | **否证**。Linux 侧写 `0x42` 读回 `0x42`，`0xFF300000`/`0xFF600000`/`0xFF7FF000` 三处全过 | `archive/20261219-reports-old/uefi-payload-execution-20261104.md:19`（§0#7） |
+| F8 | `splash_region` 的 43 MiB 整块可写 | **否证**。整屏填红到约 137 行后整机无响应；安全可写仅前 ~448 KiB（`0`–`0x70000`） | `archive/20261219-reports-old/uefi-payload-execution-20261104.md:16`（§0#4）、`:35-36`（§2.2） |
+| F9 | 低相关四条：只改 `text_offset` 即可 / EDL `peek` 可回读 / 必须升 Mu v4.1 / 必须写 tiny DXE | **均否证或「不作为」**：载荷头须三件齐（`code0` branch + `image_size` + `flags=0xa` + v2 base 0）；loader 无 `peek`；v4.1 的内存图缺口本机已覆盖；同 SoC 已证现有链可用 | `TASKS/README.md:137,158`；`archive/20261219-reports-old/uefi-next-step-decision-20261103.md:15`；`PlatformMemoryMapLib.c:22,31` |
 
 ### §1.2 仍然**开放**的两条（本轮要设计实验而不是当结论用）
 

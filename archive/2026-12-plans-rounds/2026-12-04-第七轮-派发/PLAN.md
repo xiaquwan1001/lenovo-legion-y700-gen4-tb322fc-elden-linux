@@ -33,9 +33,9 @@ C1–C4 issue 评论、T88 droid-juicer MR、Mobian MR 投递（§7 逐次批准
 |---|---|---|---|---|
 | **A** | researcher | D10 h 轮通信只读巡检 + **IMAP 全对账**（窗口 = 2026-12-03T22:30Z 至今；图形会话已解锁，上一轮盲区须补上） | `reports/d10-monitor-20261204-b.md`、`TASKS/dim/D10.md` | `gate.sh --lane a` |
 | **B** | reviewer | 机器人评审 f 轮全扫（sashiko/lkp/syzbot；含新系列 `15051099` 的 patchwork 面补核） | `reports/bot-review-sweep-20261204-b.md` | `gate.sh --lane b` |
-| **C** | worker | §7 漂移件 rebase 备料：M8 mdss v6（drift×2）/ P3 gamma LUT / M11 pstore / M1-U6 q6v5_pas 四件在 `drm-misc-next`、`torvalds@master` 上重放 | `patches/upstream/rebase-20261204/`（新目录）、`reports/upstream-rebase-prep-20261204.md` | `gate.sh --lane c` |
-| **D** | worker | G4 工具债：`scripts/bot-review-check.py` 加「按 patchwork 全量 series 反查」模式（新系列不进缓存 ⇒ 恒「未核」），带回退与反例自测 | `scripts/bot-review-check.py`、`reports/bot-review-series-backfill-20261204.md` | `gate.sh --lane d` |
-| **E** | researcher | T100 归属取证：OSK 面（`ns 'osk'`）为何在 draggable 表里恒 NULL —— stevia/phoc 两侧代码取证，给「该在哪一侧注册」的结论 | `reports/t100-osk-draggable-20261204.md` | `gate.sh --lane e` |
+| **C** | worker | §7 漂移件 rebase 备料：M8 mdss v6（drift×2）/ P3 gamma LUT / M11 pstore / M1-U6 q6v5_pas 四件在 `drm-misc-next`、`torvalds@master` 上重放 | `patches/upstream/rebase-20261204/`（新目录）、`archive/20261219-reports-old/upstream-rebase-prep-20261204.md` | `gate.sh --lane c` |
+| **D** | worker | G4 工具债：`scripts/bot-review-check.py` 加「按 patchwork 全量 series 反查」模式（新系列不进缓存 ⇒ 恒「未核」），带回退与反例自测 | `scripts/bot-review-check.py`、`archive/20261219-reports-old/bot-review-series-backfill-20261204.md` | `gate.sh --lane d` |
+| **E** | researcher | T100 归属取证：OSK 面（`ns 'osk'`）为何在 draggable 表里恒 NULL —— stevia/phoc 两侧代码取证，给「该在哪一侧注册」的结论 | `archive/20261219-reports-old/t100-osk-draggable-20261204.md` | `gate.sh --lane e` |
 
 并发 5（主机侧；无编译、无设备访问）；**不需要 build-slot / mem-slot**（C 只做 `git apply --check` + 静态 diff，
 若确需起 worktree 编一个小目标，先 `build-slot take y700-elden:rebase-prep --jobs 4` 并报给 L0）。
@@ -50,7 +50,7 @@ C1–C4 issue 评论、T88 droid-juicer MR、Mobian MR 投递（§7 逐次批准
 
 | lane | 角色 | 域 | 文件边界 | gate |
 |---|---|---|---|---|
-| **F** | worker | 取一棵可复现的 `drm-misc-next` 树（filtered + sparse：只 `drivers/gpu/drm` + `include/drm`），核 blob 与 `BASELINE.tsv` 一致，再用 `send-preflight.sh --tree <该树>` 重跑并给 receipt | `scripts/fetch-drm-misc-next.sh`（新建）、`reports/drm-misc-next-tree-20261204.md`（新建）；**不改** `scripts/send-preflight.sh`、不改 `patches/upstream/**` | `gate.sh --lane f` |
+| **F** | worker | 取一棵可复现的 `drm-misc-next` 树（filtered + sparse：只 `drivers/gpu/drm` + `include/drm`），核 blob 与 `BASELINE.tsv` 一致，再用 `send-preflight.sh --tree <该树>` 重跑并给 receipt | `scripts/fetch-drm-misc-next.sh`（新建）、`archive/20261219-reports-old/drm-misc-next-tree-20261204.md`（新建）；**不改** `scripts/send-preflight.sh`、不改 `patches/upstream/**` | `gate.sh --lane f` |
 
 F 的硬约束：网络一律走默认代理 env（诊断可 `--noproxy '*'` 对照但结论要两条都测）；每条 `git`/`curl` 套
 `timeout -k`；树落 `~/elden-cache/src/drm-misc-next`（**不入仓**），磁盘 > 8 GB 就停下报 L0；
@@ -64,7 +64,7 @@ F 的硬约束：网络一律走默认代理 env（诊断可 `--noproxy '*'` 对
 
 | lane | 角色 | 域 | 文件边界 | gate |
 |---|---|---|---|---|
-| **G** | worker | `send-approval.sh --request`：preflight receipt 选择（优先最新 `PREFLIGHT_OK` + 并存较新 FAIL 时显式警告 + 24 h 过期标记）+ `SEND.sh` 自动探测 + 空收件人时用 `get_maintainer.pl` 出「拟收件人」 | `scripts/send-approval.sh`、`reports/send-approval-fixes-20261204.md`（新建） | `gate.sh --lane g` |
+| **G** | worker | `send-approval.sh --request`：preflight receipt 选择（优先最新 `PREFLIGHT_OK` + 并存较新 FAIL 时显式警告 + 24 h 过期标记）+ `SEND.sh` 自动探测 + 空收件人时用 `get_maintainer.pl` 出「拟收件人」 | `scripts/send-approval.sh`、`archive/20261219-reports-old/send-approval-fixes-20261204.md`（新建） | `gate.sh --lane g` |
 
 G 的硬约束：`--approve` 语义 / 指纹计算 / `versions/send-approvals.tsv` 格式不动（指纹
 `957a2ef6…` 改前改后必须相同，用改前副本对照证明）；**仍不许 `--approve`、不许发信**；`--self-test` 新增两条反例且既有用例不退化。

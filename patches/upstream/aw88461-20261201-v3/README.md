@@ -75,7 +75,7 @@ bash SEND.sh --yes      # 真发（脚本自己断言 Result: 250 == 3）
 ```
 
 发后必做：`out/mail-20261201/SENT.md` 记 cover MID + 每封 `Result` → patchwork/lore 复核 → 回填
-`TASKS/UPSTREAM.md` G-E1 与 `reports/aw88461-upstream-prep-20261201.md`。
+`TASKS/UPSTREAM.md` G-E1 与 `archive/20261219-reports-old/aw88461-upstream-prep-20261201.md`。
 
 ## 3. 文件
 

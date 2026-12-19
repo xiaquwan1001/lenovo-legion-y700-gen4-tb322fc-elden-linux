@@ -92,7 +92,7 @@ PASS: 文档引用的资产路径全部存在
 
 ## 4. 与上一轮的差集
 
-对照件 = **`reports/doc-health-list-20261130.md`**（`ls -t reports | grep -i -E 'doctor|health'` 里唯一同类；
+对照件 = **`archive/20261219-reports-old/doc-health-list-20261130.md`**（`ls -t reports | grep -i -E 'doctor|health'` 里唯一同类；
 它记录的基线 `FAIL=0 / WARN=5`、收尾 `FAIL=2 / WARN=6`）。本轮为**干净基线**（并发 lane 只落 1 个新报告，
 未污染 reports/ 索引：§31 现查 [ok]「reports/README.md 是最新的（1299 篇）」）。
 
@@ -126,7 +126,7 @@ PASS: 文档引用的资产路径全部存在
 2. **P2｜清 §29 陈旧 sha 账**：`out/d23-kdump-20261201/SHA256SUMS.tsv` 第 2/3 行（`out/boot-elden-vk199-crashkernel.img`、
    `out/boot-elden-vk199.img`）指向已不在盘的文件（门只点名第 3 行）。
    先确认 `90bbd750…` 在 `versions/vk-kernel-identity.tsv:99`（vk199 = `missing`）与
-   `reports/d23-kdump-prep-20261201.md:68` 有账，再删/标状态两行 —— 不要动第 1 行（现存 crashkernel 的 sha 记录）。
+   `archive/20261219-reports-old/d23-kdump-prep-20261201.md:68` 有账，再删/标状态两行 —— 不要动第 1 行（现存 crashkernel 的 sha 记录）。
 3. **需人｜设备面 5 面补核**（§36 / §43 / §46 / §47 / §49）：本轮按边界禁设备，5 条全是**诚实 SKIP、不当 PASS**。
    需在有设备的机器上跑一次全量 doctor 才能判。
 4. **收尾必做（本轮产物自身引起）**：本报告落盘后

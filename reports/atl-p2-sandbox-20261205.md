@@ -47,7 +47,7 @@
 | `--self-test` | 离线自检（8 条断言，0.19 s） | 0 / 1 |
 
 `.desktop` 的 `Exec` **只指向 `scripts/atl-sandbox.sh --run <apk>`，绝不指向裸 `android-translation-layer`** ——
-这是把 P1 的显示隔离事故（`reports/t105-atl-p1-20261204.md` §3）在**入口层面**堵死；`D3 NEG` 断言就是查这条。
+这是把 P1 的显示隔离事故（`archive/20261219-reports-old/t105-atl-p1-20261204.md` §3）在**入口层面**堵死；`D3 NEG` 断言就是查这条。
 
 ## 2. self-test：断言数与 NEG 原文
 

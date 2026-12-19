@@ -6,7 +6,7 @@
   （divert + hold）换回 GPU 渲染。两轮的验收（V1–V5、`GL renderer: Adreno (TM) 830v1`）都是**人工读数**，
   没有一条机器判据 ⇒ 任何人把自编 phoc bundle / `/usr/local` 覆盖层 / 手写 OSK unit 写回去，
   都不会有任何东西变红，直到下一次「桌面又不对了」。本门把这 6 条不变量钉成可复跑的判据。
-  设计/实测/边界 = `reports/desktop-baseline-gate-20261202.md`。
+  设计/实测/边界 = `archive/20261219-reports-old/desktop-baseline-gate-20261202.md`。
 
 判据（每条都能在报告的不变量↔命令对照表里指回原始命令）：
   A 静态（不需要设备，任何时候都能跑）
@@ -70,7 +70,7 @@ if '--now' in ARGV:
     TODAY = datetime.date.fromisoformat(ARGV[ARGV.index('--now') + 1])
 
 GATE = '43-desktop-baseline.py'
-REPORT = 'reports/desktop-baseline-gate-20261202.md'
+REPORT = 'archive/20261219-reports-old/desktop-baseline-gate-20261202.md'
 RUNBOOK = 'RUNBOOK-BRINGUP/ZERO-TO-DESKTOP.md'
 T89 = 'TASKS/next/T89.md'
 CHECK_DOCTOR = 'scripts/check-doctor.sh'

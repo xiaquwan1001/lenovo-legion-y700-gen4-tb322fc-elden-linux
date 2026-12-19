@@ -28,13 +28,13 @@ backup/android-a-slot-r110-20261215/pre/lun4-gpt-backup.bin: len=139264, parts=0
 
 ### commit / line references
 - commit ed8835a891 exists, message includes "未结：wipe 后卡 ZUXOS 动画" (matches report §1 row9).
-- reports/bl-stuck-20261118-forensics.md :12/:37/:46/:84/:195-203/:209 all exist and match claims.
-- reports/bootloader-slotguid-brick-20261121.md :1/:17/:40/:47/:51 exist (ValidateSlotGuids, :1542-1602, :560-621).
+- archive/20261219-reports-old/bl-stuck-20261118-forensics.md :12/:37/:46/:84/:195-203/:209 all exist and match claims.
+- archive/20261219-reports-old/bootloader-slotguid-brick-20261121.md :1/:17/:40/:47/:51 exist (ValidateSlotGuids, :1542-1602, :560-621).
 - reports/pstore-blk-partition-20261214.md:12-13 match (pstoredump 128->120 MiB, pstoreblk 5970344..5972391 8 MiB).
 - TASKS/G1.md:20 matches (userdata 449.7->256.7 GiB, linux17 193.0 GiB idx16).
-- reports/a-slot-h5-three-way-20261121.md:12 (11-19 21:16 ext4 /data) & :26 f2fs.
+- archive/20261219-reports-old/a-slot-h5-three-way-20261121.md:12 (11-19 21:16 ext4 /data) & :26 f2fs.
 - reports/android-a-slot-r110-20261215.md:53 block_count 67305043.
-- reports/best-state-and-gap-20261122.md:74 (11-18 19:0x super_min v1 two boot_completed=1).
+- archive/20261219-reports-old/best-state-and-gap-20261122.md:74 (11-18 19:0x super_min v1 two boot_completed=1).
 - report §1 row2 cites `backup/HA2EXB0E-16+512/gpt_before-esp-20261108_primary` (missing) —
   actual file is `gpt_before-esp-20261108-0934_primary.bin` with sha 4c01d222… (matches sha).
 

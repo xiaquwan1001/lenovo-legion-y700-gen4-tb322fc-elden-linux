@@ -1,7 +1,7 @@
 # #618 修好 phoc 版本门后 Firefox/GTK **仍不弹**：`GTK_IM_MODULE=fcitx` 让客户端根本不发 text-input-v3
 
 > 索引行见 `PITFALLS/README.md` 第 273 行。首次取证：2026-11-11 晚（用户现场报「Firefox 搜索栏点输入框弹不出键盘」）。
-> 权威报告 `reports/ime-osk-firefox-rootcause-20261112.md`；前置 #615 见 `sessions/270-OSK不弹是phoc版本门.md`。
+> 权威报告 `archive/20261219-reports-old/ime-osk-firefox-rootcause-20261112.md`；前置 #615 见 `sessions/270-OSK不弹是phoc版本门.md`。
 > 新增探针 `probes/ime/kimpanel-probe.py`。
 
 ## 现象
@@ -40,7 +40,7 @@ GTK3 对照：`GTK_IM_MODULE=fcitx` → 0/0/false；`env -u GTK_IM_MODULE -u QT_
 
 - **`/etc/environment` 是 `pam_env` 注入的** ⇒ `sudo -u USER` 也会带上；
    只有 `sudo -u USER env -u GTK_IM_MODULE ...`（`env` 在 `sudo` **之后**）才清得掉。
-   上一轮 `reports/ime-osk-pop-20261111.md` §2 的「客户端发了 enable」就是 `env -u` 起的，**不代表默认会话**。
+   上一轮 `archive/20261219-reports-old/ime-osk-pop-20261111.md` §2 的「客户端发了 enable」就是 `env -u` 起的，**不代表默认会话**。
 - 判据**必须**看 `get_text_input`/`enable()` 计数，不能只看「窗口有没有焦点」——
    `wl_keyboard.enter` 在两条臂都正常（grab_focus 有效），差别只在 IM 协议面。
 

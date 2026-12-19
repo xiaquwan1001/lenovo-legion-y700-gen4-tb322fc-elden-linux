@@ -63,7 +63,7 @@ $ curl -sS -o /dev/null -w '%{http_code}\n' https://lore.kernel.org/all/20260101
   （另注：本系列 1/2 改的就是 `coresight-ctcu-core.c`，不是 `coresight-ctcu.c`，与上游现名一致 ✔）
 
 > 复核脚本化提示：`curl -sS https://lore.kernel.org/all/<MID>/t.mbox.gz`（**别带浏览器 UA/header**，否则吃 Anubis 挑战页）；
-> 判命中用 `gzip` magic + `grep -c '^From mboxrd'`，别用 HTTP 码单判。完整逐项证据 = `reports/upstream-sent-backfill-20261127.md`。
+> 判命中用 `gzip` magic + `grep -c '^From mboxrd'`，别用 HTTP 码单判。完整逐项证据 = `archive/20261219-reports-old/upstream-sent-backfill-20261127.md`。
 
 ## v2（2026-11-27T13:30Z / 21:30 CST）—— James Clark 的 R-b + Fixes 标签
 

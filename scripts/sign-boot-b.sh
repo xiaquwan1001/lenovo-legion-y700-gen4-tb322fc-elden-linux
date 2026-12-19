@@ -10,7 +10,7 @@
 # scripts/build-vbmeta-b.sh -> out/vbmeta-b/vbmeta_b-flags3.img; its --check mode
 # verifies the whole chain offline (also check-doctor §26).
 # 2026-11-21: 2026-10-18 换钥后 vbmeta_b 没跟着重签 —— 旧注释里那个 fc1e3b33… 是旧钥；
-# 现役 avb.key 公钥 sha1 = 1e54e86e…，详见 reports/vbmeta-b-resign-20261121.md。
+# 现役 avb.key 公钥 sha1 = 1e54e86e…，详见 archive/20261219-reports-old/vbmeta-b-resign-20261121.md。
 set -eu
 cd "$(dirname "$0")/.."
 IN=${1:?用法: sign-boot-b.sh <in.img> [out.img]（out/ 历史镜像已归档到 backup/out-history-20261105/，先查 versions/vk-registry.tsv 取现役件）}

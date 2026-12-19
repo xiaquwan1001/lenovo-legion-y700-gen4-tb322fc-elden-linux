@@ -31,4 +31,4 @@
   判据 = `pw-play` 该文件时 `pactl list sink-inputs` 出现 `Sink Input #N`。
 
 **可重放脚本**：`scripts/deploy-haptic-sound.sh`（`--check` 全绿即两条都在位）。
-**指针**：`reports/haptic-sound-fix-20261130.md`、`TASKS/dim/D18.md`。上游形态 = `gitlab.freedesktop.org/feedbackd/feedbackd`（无同类既有 issue，草稿在报告附录）。
+**指针**：`archive/20261219-reports-old/haptic-sound-fix-20261130.md`、`TASKS/dim/D18.md`。上游形态 = `gitlab.freedesktop.org/feedbackd/feedbackd`（无同类既有 issue，草稿在报告附录）。

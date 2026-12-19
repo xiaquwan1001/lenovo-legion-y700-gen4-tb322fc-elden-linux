@@ -12,12 +12,12 @@ set -eu
 cd "$(dirname "$0")/.."
 TAB=${TABLET:-root@192.168.7.1}
 
-# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / reports/scripts-hardening-4-20261123.md §3）
+# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §3）
 # 本机页缓存会给「稳定但错」的副本（buffered 连读多次一致 ≠ O_DIRECT 真值）⇒ 本件的 image
 # sha 是**写盘门判据**（与设备读回比对，不一致就 abort）⇒ 必须 O_DIRECT 直读。
 # 非 O_DIRECT 读（工具/文件系统拿不到真值）= 判据不可信 ⇒ 默认**拒绝**（rc=90）；显式
 # ODIRECT_SHA_ALLOW_BUFFERED=1 才降级为「告警 + buffered 值」（值只能当线索，不能当门）。
-# 工具：scripts/odirect-sha.py --require-odirect；取证：reports/odirect-sha-gate-20261120.md。
+# 工具：scripts/odirect-sha.py --require-odirect；取证：archive/20261219-reports-old/odirect-sha-gate-20261120.md。
 ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/.." && pwd)/scripts/odirect-sha.py}
 sha_direct() {   # sha_direct <文件> → 64 位 sha256；文件不存在 → 空；拿不到真值 → rc=90
 	local f=$1 v

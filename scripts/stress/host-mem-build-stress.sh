@@ -7,7 +7,7 @@
 #
 # 背景：本机（PRIME Z790-P D4 / i7-14700KF / 61 GiB DDR4 无 ECC）2026-10-20 定性为
 #   **内存侧位翻转**（页缓存副本被改写，磁盘真值正确）。判据与工具见
-#   `reports/host-memory-bitflip-rootcause-20261020.md`、`scripts/kbuild-sanity.sh`。
+#   `archive/20261219-reports-old/host-memory-bitflip-rootcause-20261020.md`、`scripts/kbuild-sanity.sh`。
 #
 # 本脚本 = 把「待测且未编译的树」变成内存测试负载：
 #   ① 前置体检门（kbuild-sanity.sh --before）

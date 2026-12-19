@@ -34,6 +34,6 @@
 ## 4. 指针
 
 - 源：`TASKS/G1.md` G1-38 行（L38，含「★2026-12-06 上机」段）；`TASKS/HUMAN.md` H6（**已过期**，勿迁回人）。
-- 报告：`reports/g1-38-osk-autoshow-relay-20261206.md`、`reports/ime-osk-lifecycle-20261112.md`；
+- 报告：`reports/g1-38-osk-autoshow-relay-20261206.md`、`archive/20261219-reports-old/ime-osk-lifecycle-20261112.md`；
   沿革 `TASKS/sessions/2026-11-14-TASKS-1-G1-37-38沿革.md`；`PITFALLS #619/#624/#643/#644/#645`。
 - 迁移盘点：`reports/paradigm-migration-inventory-20261208.md` §3（G1-38 行）、§5-B2（归属裁决）、§6-5（H6 过期）。

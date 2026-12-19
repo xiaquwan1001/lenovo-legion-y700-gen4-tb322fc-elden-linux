@@ -87,5 +87,5 @@ squeekboard &            # 起来后 seat caps 变 6 或 7，wl_keyboard.enter �
 ## 6. 关联
 
 - 相关条目：#335（portal 后端缺，snapshot 只走 pipewiresrc）、#318（greetd 崩导致无桌面）、
-  §46（相机 AE）、`reports/camera-app-portal-rootcause-20261018.md`（前置的一半）
-- 报告：`reports/camera-snapshot-window-focus-20261019.md`
+  §46（相机 AE）、`archive/20261219-reports-old/camera-app-portal-rootcause-20261018.md`（前置的一半）
+- 报告：`archive/20261219-reports-old/camera-snapshot-window-focus-20261019.md`

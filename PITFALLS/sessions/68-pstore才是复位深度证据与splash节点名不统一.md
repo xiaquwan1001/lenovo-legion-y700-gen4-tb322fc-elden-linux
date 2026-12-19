@@ -2,7 +2,7 @@
 
 - 编号：**#374**（pstore 才是复位深度证据）、**#375**（DT splash 节点名不一致 + 无 simpledrm 的误读）
 - 日期：2026-10-23
-- 报告：`reports/q32-kickoff-20261023.md`；判据来源 `reports/q32-warm-vs-cold-preresearch-20261023.md`
+- 报告：`archive/20261219-reports-old/q32-kickoff-20261023.md`；判据来源 `archive/20261219-reports-old/q32-warm-vs-cold-preresearch-20261023.md`
 
 ---
 
@@ -43,7 +43,7 @@
 | `reboot: Restarting system` 且**无** command、**无** `SYSTEM_RESET2` | 架构 `SYSTEM_RESET`（`reboot -f`） |
 | 整个 pstore **空** | POR / 断电（旁证），或「已被读过一次」 |
 
-判据表见 `reports/q32-matrix-20261024.md`。
+判据表见 `archive/20261219-reports-old/q32-matrix-20261024.md`。
 
 ### 附带结论
 

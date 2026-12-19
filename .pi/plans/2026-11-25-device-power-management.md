@@ -5,7 +5,7 @@
 > 父代理已在设备上采到只读基线（2026-11-25 09:1x，在机 `7.3.1-debug-vk189-suspend-00005-g4bdf1711b5c0`），
 > 本文把它当**现状**（不再写成「待核」），并在 §7 标明一处与仓库历史的**口径差异**。
 >
-> **★2026-11-25 19:xx 增量（第二份，不让本文吸收）**：`reports/power-on-demand-20261125.md`（407 行）
+> **★2026-11-25 19:xx 增量（第二份，不让本文吸收）**：`archive/20261219-reports-old/power-on-demand-20261125.md`（407 行）
 > —— 主题 = 「按需使用节点 + 休眠」的深化，与本文**互补**而非替代：新增四个观测/操作面
 > （**N1** `/sys/power/pm_test` 分级试挂，可在**零失联**前提下跑完整 suspend/resume 回调；**N2** debugfs `wakeup_sources` 总账
 > （谁能唤醒 + `prevent_sleep_time`）；**N3** `/sys/power/pm_wakeup_irq` 定位唤醒源 IRQ；**N4** `pm_print_times` 量化恢复时延），
@@ -19,7 +19,7 @@
 |---|---|---|
 | 机型 | TB322FC = SM8750(P) = elden | `AGENTS.md` |
 | 内核 | `7.3.1-debug-vk189-suspend-00005-g4bdf1711b5c0`（= vk192 件，`CONFIG_SUSPEND=y`） | `DEVICE/README.md` §1.1、`versions/vk-registry.tsv` vk192 行 |
-| 桌面 | systemd + greetd + phoc/phosh **0.46**，Mesa 26.1.6，**phoc 走 GL** | `reports/thermal-baseline-20261125.md` 头 |
+| 桌面 | systemd + greetd + phoc/phosh **0.46**，Mesa 26.1.6，**phoc 走 GL** | `archive/20261219-reports-old/thermal-baseline-20261125.md` 头 |
 | 宿主 | 无 Android 宿主（Waydroid 容器在机、zramswap 在机） | `DEVICE/README.md` §1.1 |
 | cmdline | 含 `clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0` | `out/boot-elden-vk189.manifest` |
 | 登录通道 | **USB-NCM `192.168.7.1`**（拔 VBUS ⇒ 断 SSH） | `DEVICE/README.md` §1.1 |
@@ -72,7 +72,7 @@ timeout -k 5 5 cat /sys/class/power_supply/qcom-battmgr-bat/charge_full_design
 
 ### 1.3 设备侧采集器（POSIX sh，落盘后取回；避免 SSH 自身耗 CPU）
 
-> 背景：`sshd-session` 在本机空载时占 6.6% CPU（`reports/thermal-baseline-20261125.md` §1）⇒ 采样必须在**设备本地**跑，主机只在窗口结束后取数。
+> 背景：`sshd-session` 在本机空载时占 6.6% CPU（`archive/20261219-reports-old/thermal-baseline-20261125.md` §1）⇒ 采样必须在**设备本地**跑，主机只在窗口结束后取数。
 
 ```sh
 cat > /tmp/pm-sample.sh <<'EOF'
@@ -144,10 +144,10 @@ nohup sh /tmp/pm-sample.sh 3600 /var/lib/elden/pm/$(date +%Y%m%d-%H%M).tsv >/dev
 
 | # | 机制 | 现状（实测/证据） | 差距 | 动作 | 设备侧判据命令 | 风险 · 回退 | 收益量级 |
 |---|---|---|---|---|---|---|---|
-| **M1** | 系统挂起 **s2idle** 日常化 | `mem_sleep=[s2idle] deep`、本 boot `success/fail=0/0`；历史同 UTS 上 `rtcwake -m mem -s 45` **3/3 rc=0**（`reports/device-session-20261116-vk192.md` §待机） | 没有「长驻留（≥5 min）成功」与「日常触发路径」；BT/WiFi 两个已知弹出源没做前置 | ①`rfkill block bluetooth` 前置 ②5 min 驻留验收（S4）③再定「电源键短按 = suspend」还是 phosh 空闲挂起 | `cat /sys/power/mem_sleep`；`cat /sys/power/suspend_stats/{success,fail}`；`dmesg \| grep -E "PM: suspend (entry\|exit)\|Some devices failed"` | 风险：BT 固件下载窗口（23–25.4 s）内挂起必 `-110`（`reports/qca-fw-download-suspend-20261021.md`）。回退：`rfkill unblock bluetooth`；`loginctl` 层不动，随时 `echo on > /sys/power/state` 无关 | **最大**：屏灭 idle 与 s2idle 之间通常是**数倍**差（本轮建立数字） |
+| **M1** | 系统挂起 **s2idle** 日常化 | `mem_sleep=[s2idle] deep`、本 boot `success/fail=0/0`；历史同 UTS 上 `rtcwake -m mem -s 45` **3/3 rc=0**（`archive/20261219-reports-old/device-session-20261116-vk192.md` §待机） | 没有「长驻留（≥5 min）成功」与「日常触发路径」；BT/WiFi 两个已知弹出源没做前置 | ①`rfkill block bluetooth` 前置 ②5 min 驻留验收（S4）③再定「电源键短按 = suspend」还是 phosh 空闲挂起 | `cat /sys/power/mem_sleep`；`cat /sys/power/suspend_stats/{success,fail}`；`dmesg \| grep -E "PM: suspend (entry\|exit)\|Some devices failed"` | 风险：BT 固件下载窗口（23–25.4 s）内挂起必 `-110`（`archive/20261219-reports-old/qca-fw-download-suspend-20261021.md`）。回退：`rfkill unblock bluetooth`；`loginctl` 层不动，随时 `echo on > /sys/power/state` 无关 | **最大**：屏灭 idle 与 s2idle 之间通常是**数倍**差（本轮建立数字） |
 | **M2** | GPU devfreq 空闲频点 | `3d00000.gpu`：`simple_ondemand`，`cur=min=525 MHz`、`max=1100`、`polling=10 ms`。**来源是我们自己的 `gpu-devfreq-tune.service`**（`scripts/deploy-desktop-shell.sh` §8：`min_freq>=525MHz`、`polling_interval=10`，为 T19 首绘卡顿） | 上游 OPP 表最低 **160 MHz**（`sm8750.dtsi` gpu opp-table 首档），我们把地板抬了 3.3× | 上机窗 A/B：`min_freq=160000000`；并考虑 `polling_interval` 10→50（少 100 次/s 唤醒） | `cat /sys/class/devfreq/3d00000.gpu/{available_frequencies,cur_freq,min_freq,polling_interval,governor}`；`cat /sys/class/devfreq/3d00000.gpu/trans_stat` | 风险：首绘/滚动卡顿回归（T19）。回退：`systemctl restart gpu-devfreq-tune`（脚本会把 min 抬回 525、polling 回 10） | 中：空载 GPU 从 525→160 MHz |
 | **M3** | 屏灭 / DPMS（熄屏） | `card0-DSI-1/dpms` 是 **0444 只读**（`notes-display.md`、`PITFALLS #456`）；熄屏只能走 `ScreenSaver.SetActive` + 读回 `bl_power=4` | 没有「屏灭态」的功耗样本；`#694` 掉电链只在**锁屏/熄屏**路径上被观察到 | 上机窗 S3 采屏灭态；同时核对 `systemd-inhibit --list` 是否有人挡挂起 | `cat /sys/class/backlight/aw99706-backlight/bl_power`；`gdbus call … org.gnome.ScreenSaver.GetActive`；`systemd-inhibit --list` | 风险：假熄屏（读回不校验 ⇒ 整轮假样本）。回退：`SetActive false`；异常时 `systemctl restart greetd`（D12 纪律） | 中：面板+DSI+DPU 关断 |
-| **M4** | WiFi/BT 射频 | `ath12k` 在机；`net-selfheal.sh` 主动 `iw set power_save off`（ath12k 突发丢包源，`reports/net-https-mtu-rootcause-20261018.md`）；`wifi-scan-refresh.service` 每 **150 s** 全信道扫描（5.6–8.4 s，**4–6% 占空比**，`etc-conf.d-wifi-scan-refresh`）；BT 状态未固定 | 扫描占空比是**可调**（150→170，贴身 bss_expiration_age 180 s 上限）；BT 未用时没 rfkill | ①扫描间隔 150→170 s（省 1/5 扫描时间）②挂起前置 `rfkill block bluetooth` ③`power_save` **不做永久 on**（会回退网络问题） | `systemctl is-active wifi-scan-refresh`；`iw dev wlan0 get power_save`；`rfkill list` | 风险：候选 AP 榜变慢（>`180 s` 就塌）；回退：改回 150 + `systemctl restart wifi-scan-refresh` | 中低：射频 4–6% 占空比 + BT 控制器常驻 |
+| **M4** | WiFi/BT 射频 | `ath12k` 在机；`net-selfheal.sh` 主动 `iw set power_save off`（ath12k 突发丢包源，`archive/20261219-reports-old/net-https-mtu-rootcause-20261018.md`）；`wifi-scan-refresh.service` 每 **150 s** 全信道扫描（5.6–8.4 s，**4–6% 占空比**，`etc-conf.d-wifi-scan-refresh`）；BT 状态未固定 | 扫描占空比是**可调**（150→170，贴身 bss_expiration_age 180 s 上限）；BT 未用时没 rfkill | ①扫描间隔 150→170 s（省 1/5 扫描时间）②挂起前置 `rfkill block bluetooth` ③`power_save` **不做永久 on**（会回退网络问题） | `systemctl is-active wifi-scan-refresh`；`iw dev wlan0 get power_save`；`rfkill list` | 风险：候选 AP 榜变慢（>`180 s` 就塌）；回退：改回 150 + `systemctl restart wifi-scan-refresh` | 中低：射频 4–6% 占空比 + BT 控制器常驻 |
 | **M5** | 常驻负载裁剪（相机栈 / hexagonrpcd / Waydroid / zramswap） | `cam-mode.sh` 定义「相机 ⇄ 熄屏」互斥（相机模块在位时熄屏掉电 = 常态，`reports/q24-*`）；`hexagonrpcd` 已 mask（D1②）；Waydroid + zramswap 在机 active | 需要**每轮确认**「日常态 = 相机栈 off」；Waydroid 不用时没有停 | 窗口前后各一条：`cam-mode.sh status`；不用 Waydroid 时 `systemctl stop waydroid-container`（**本轮只记录，不擅自停**——用户可能在用） | `sh /usr/local/sbin/cam-mode.sh status`；`lsmod \| grep -cE "camss\|cci\|camcc\|cambist"`；`systemctl is-active waydroid-container zramswap`；`zramctl` | 风险：停 Waydroid 打断用户；回退：`systemctl start waydroid-container` | 中：相机栈常驻是**已知掉电主因之一** |
 | **M6** | PSCI cpuidle 集群/域空闲（OSI） | `current_driver=psci_idle`；`cpu0` 仅 `WFI` + `cpu-sleep-0 ret`；55 温区、4 cooling device | **DT 不缺**（cluster/system 域状态在上游 `sm8750.dtsi` 里齐备）；缺的是**固件 OSI 宣告**——上游 psci 默认 PC 模式，`cpuidle-psci` 只在 `psci_has_osi_support()` 为真时才用层级拓扑 | **本轮只做判据**（S5）；若确认 PC 模式 ⇒ 结论 = Linux 侧不可管理，不再投入（§4） | 见 §2.1 | 风险：以「加内核 patch 强制 OSI」推进 ⇒ 固件不配套可能挂死/唤不醒。回退：不落地 | 不确定（PC 模式下硬件可能仍自行下电） |
 | **M7** | cmdline `clk_ignore_unused` / `pd_ignore_unused` | 两个都在（`out/boot-elden-vk189.manifest`）⇒ 未用的 clock/PD 保持点亮 | 从没做过 A/B | 候选：零写盘 `fastboot boot` 一件去掉这两词的镜像，看能不能到桌面（**本轮不做**，§4） | `cat /proc/cmdline` | 风险：显示/相机/PCIe probe 失败（bring-up 期加它们正是为此）。回退：`fastboot boot` 回原件，不改 boot_b | 未知（可能小） |
@@ -223,14 +223,14 @@ nohup sh /tmp/pm-sample.sh 3600 /var/lib/elden/pm/$(date +%Y%m%d-%H%M).tsv >/dev
 
 | 项 | 理由 |
 |---|---|
-| **`deep` 睡眠（PSCI SYSTEM_SUSPEND）** | 7.2 时代进 `mem` 即黑屏死机；vk130 实测 **deep 也是 1.43 s 就 exit**（`reports/suspend-pcie-l2-blocker-20261020.md` §1）；本机固件不支持 ⇒ 只做 s2idle |
+| **`deep` 睡眠（PSCI SYSTEM_SUSPEND）** | 7.2 时代进 `mem` 即黑屏死机；vk130 实测 **deep 也是 1.43 s 就 exit**（`archive/20261219-reports-old/suspend-pcie-l2-blocker-20261020.md` §1）；本机固件不支持 ⇒ 只做 s2idle |
 | **强制 OSI 模式（内核 patch `use_osi=true`）** | 上游语义要求固件宣告（`psci_has_osi_support()`，`cpuidle-psci-domain.c:132`）；固件不宣告时 `psci_set_osi_mode()` 必失败（`FW_BUG failed to set OSI mode`）；强行推进 = 与 QCOM hyp 不配套，风险是挂死/唤不醒。**先花 3 min 把判据拿到（S5），再决定要不要立题** |
 | **`powersave` governor** | schedutil + EAS 已在（`energy_model` 有 cpu0/cpu6），空载 95% 时间在最低档 556 MHz ⇒ 无收益，只丢性能 |
 | **USB autosuspend / 关 gadget** | `usb-gadget` 显式 `power/control=on`（`packaging/elden-userland/files/usr/local/sbin/usb-gadget:19`）——那是 SSH/串口生命线；省下的量极小 |
 | **UFS / interconnect devfreq 手调** | `1d84000.ufs` 只有 100/403 MHz 两档且由驱动 gear 决定；interconnect 无 devfreq 入口（父代理实测），手调没有稳定接口 |
 | **主动限频/热兜底（`thermal-watch.sh AUTO_FALLBACK`）** | 无 trip 触发（`dmesg` 空）、空载 40 °C ⇒ 限频是负收益；`thermal-watch.sh` 只留监控（默认 `AUTO_FALLBACK=0`） |
 | **cmdline 去 `clk_ignore_unused/pd_ignore_unused`（本轮）** | 需零写盘 `fastboot boot` 试验 + 可能打断显示/相机 probe；收益未知。列为**下一轮单独立项**（一件镜像、一条判据：能到桌面 + 能亮屏） |
-| **`power_save=on` 永久开** | `net-selfheal.sh` 已经因为 ath12k 突发丢包强制 off（`reports/net-https-mtu-rootcause-20261018.md`）⇒ 只允许测量期 A/B，不落地 |
+| **`power_save=on` 永久开** | `net-selfheal.sh` 已经因为 ath12k 突发丢包强制 off（`archive/20261219-reports-old/net-https-mtu-rootcause-20261018.md`）⇒ 只允许测量期 A/B，不落地 |
 
 ---
 
@@ -254,13 +254,13 @@ nohup sh /tmp/pm-sample.sh 3600 /var/lib/elden/pm/$(date +%Y%m%d-%H%M).tsv >/dev
 | U14 | EAS 的开关是 sysctl `sched_energy_aware`（默认 1）；能量表 debugfs = `/sys/kernel/debug/energy_model` | `kernel/sched/topology.c:315-317` + `Documentation/power/energy-model.rst` |
 | U15 | `turbostat` 属 x86 工具（`tools/power/x86/turbostat/`）⇒ aarch64 不适用 | `tools/power/x86/turbostat/turbostat.c` |
 
-**仓内证据（非上游）**：`reports/thermal-baseline-20261125.md`（40 °C 基线、95% 时间 556 MHz、无限流）、
+**仓内证据（非上游）**：`archive/20261219-reports-old/thermal-baseline-20261125.md`（40 °C 基线、95% 时间 556 MHz、无限流）、
 `.pi/memory/failures-kernel.md:9`（7.2 时代 `mem_sleep` 默认 deep ⇒ 进 mem 黑屏死机、PSCI SYSTEM_SUSPEND 未支持）、
-`reports/suspend-pcie-l2-blocker-20261020.md`（deep 也 1.43 s exit；四次同型）、
-`reports/qca-fw-download-suspend-20261021.md`（BT 下载 23.0/25.4 s vs `FW_DOWNLOAD_TIMEOUT` 3 s ⇒ 窗口内挂起必 `-110`）、
-`reports/t9-vk130-pcie-l2-live-20261021.md`（`rfkill block bluetooth` 后 held **56.5 min**，`success=2`）、
-`reports/t9-rtc-wake-limit-20261020.md`（RTC epoch 停滞导致 `rtcwake` 立即返回）、
-`reports/device-session-20261116-vk192.md`（本 UTS 上 `rtcwake -m mem -s 45` **3/3 rc=0**、`success=3 fail=0`）、
+`archive/20261219-reports-old/suspend-pcie-l2-blocker-20261020.md`（deep 也 1.43 s exit；四次同型）、
+`archive/20261219-reports-old/qca-fw-download-suspend-20261021.md`（BT 下载 23.0/25.4 s vs `FW_DOWNLOAD_TIMEOUT` 3 s ⇒ 窗口内挂起必 `-110`）、
+`archive/20261219-reports-old/t9-vk130-pcie-l2-live-20261021.md`（`rfkill block bluetooth` 后 held **56.5 min**，`success=2`）、
+`archive/20261219-reports-old/t9-rtc-wake-limit-20261020.md`（RTC epoch 停滞导致 `rtcwake` 立即返回）、
+`archive/20261219-reports-old/device-session-20261116-vk192.md`（本 UTS 上 `rtcwake -m mem -s 45` **3/3 rc=0**、`success=3 fail=0`）、
 `PITFALLS #651`（`wakeup_count` 读会阻塞、`suspend_stats` 是**目录**）、`PITFALLS #625`（`CONFIG_SUSPEND=y` 必须配同 config 全量重编的模块树）、`PITFALLS #694`（锁屏/熄屏路径的掉电链）、`PITFALLS #456`（dpms 只读 ⇒ 熄屏必须读回校验）。
 
 ---
@@ -280,8 +280,8 @@ nohup sh /tmp/pm-sample.sh 3600 /var/lib/elden/pm/$(date +%Y%m%d-%H%M).tsv >/dev
 
 父代理本轮口径：「`suspend_stats=0/0` ⇒ suspend 从未成功挂起过」。
 仓库有**同 UTS 的反证**：2026-11-13 夜 vk191、2026-11-16 vk192 两次上机都跑了 `rtcwake -m mem -s 45`，
-**3/3 rc=0**、`suspend_stats success=3 fail=0`（`reports/device-session-20261113-vk191.md` §待机、
-`reports/device-session-20261116-vk192.md` §待机；vk192 与在机 UTS 逐字相同）。
+**3/3 rc=0**、`suspend_stats success=3 fail=0`（`archive/20261219-reports-old/device-session-20261113-vk191.md` §待机、
+`archive/20261219-reports-old/device-session-20261116-vk192.md` §待机；vk192 与在机 UTS 逐字相同）。
 
 ⇒ 正确读法：**`0/0` = 本 boot 未尝试过**，不是「内核不能挂」。真缺口是：
 ① 没有**长驻留**（≥5 min）与**日常触发路径**的证据；② BT/WiFi 两个已知弹出源没做前置；

@@ -3,7 +3,7 @@
 > 基线 = `~/elden-cache/wt/phoc-059-rebase-20261202`（phoc **v0.59.0** + 在役 7 枚本地 commit，
 > HEAD `0edc953`；= 在役件 `out/phoc-059-rebase-20261203/phoc` `9e422d7b…` 的源码树）。
 > 配套 stevia 件 = `../stevia-059-rebase-20261202/13-ime-activate-on-press.patch`（两件缺一不可）。
-> 立项 = `TASKS/next/T98.md`；判定链与上机验收见 `reports/t98-ime-deactivate-20261203.md`。
+> 立项 = `TASKS/next/T98.md`；判定链与上机验收见 `archive/20261219-reports-old/t98-ime-deactivate-20261203.md`。
 
 ## 1 为什么改 phoc（而不是只改 stevia）
 

@@ -1,6 +1,6 @@
 # charger-icl-20261125 —— `qcom_battmgr` USB 输入限流可写（⛔ **2026-11-25 判：已被上游覆盖，不投**）
 
-> **2026-12-02 风格整改（只动 cover 文本；`.patch` 本体 sha256 逐字节不变）**：`0000-cover-letter.patch` 压到正文 ≤30 非空行 / ≤3 段，去掉产品/平台名，AI 披露移到 `---` 之下，并补回原文件缺失的 `---` 分隔行（此前 diffstat 落在 commit message 里）；改动前后的 `msg-style-check` 读数与每枚 `.patch` 的 sha256 对照 = `reports/style-remediation-20261202.md`。
+> **2026-12-02 风格整改（只动 cover 文本；`.patch` 本体 sha256 逐字节不变）**：`0000-cover-letter.patch` 压到正文 ≤30 非空行 / ≤3 段，去掉产品/平台名，AI 披露移到 `---` 之下，并补回原文件缺失的 `---` 分隔行（此前 diffstat 落在 commit message 里）；改动前后的 `msg-style-check` 读数与每枚 `.patch` 的 sha256 对照 = `archive/20261219-reports-old/style-remediation-20261202.md`。
 
 > ## ⛔ 2026-11-25 裁决：**本系列作废（重复上游已合入的实现）**
 >
@@ -25,7 +25,7 @@
 > 状态：**v1 系列已成型，只等放行**。投递冻结期 = `../README.md` §3；真发要用户按
 > `TASKS/README.md` §7「按系列逐次批准」放行。投递动作 = `bash SEND.sh`（默认 dry-run）→
 > 放行后 `bash SEND.sh --yes`。
-> 定因：`reports/usb-charging-sdp-limit-20261125.md`；三路径裁决 = `reports/m12-charger-upstream-20261125.md`（选 B）。
+> 定因：`archive/20261219-reports-old/usb-charging-sdp-limit-20261125.md`；三路径裁决 = `archive/20261219-reports-old/m12-charger-upstream-20261125.md`（选 B）。
 > 源码基线：`build/elden-tree` = `v7.4-rc3`（`aebb727447`）。
 
 ## 1. 系列内容
@@ -60,7 +60,7 @@
   「用户态想设更低」做不到 —— 已在 cover 的 open questions 里主动问了。
 - **不改 UCSI 那条路**：UCSI psy 无 set 路径（`ucsi.c` 无电流类 opcode，`SET_POWER_LEVEL` 只在
   `debugfs.c`），改 `UCSI_TYPEC_DEFAULT_CURRENT` 只改「上报值」，不动 ADSP 实际限流（证据 =
-  `reports/m12-charger-upstream-20261125.md` §2）。
+  `archive/20261219-reports-old/m12-charger-upstream-20261125.md` §2）。
 - **不新造 PMIC glink charger 客户端**（路径 A）：需要未公开 owner/service，维护者第一问就是
   「为什么不用 `qcom_battmgr`」，暂缓。
 

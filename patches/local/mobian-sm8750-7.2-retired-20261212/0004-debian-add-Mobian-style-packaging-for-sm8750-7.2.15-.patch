@@ -73,7 +73,7 @@ index 000000000000..eddd48f8aa08
 +this branch, mirroring how mobian-sdm670-7.3 carries sdm670 patches
 +in debian/patches; here the payload is pre-applied in-tree because it
 +originates from the project's replay tree (see
-+reports/kernel-lts-replay-20261129.md).
++archive/20261219-reports-old/kernel-lts-replay-20261129.md).
 diff --git a/debian/README.source b/debian/README.source
 new file mode 100644
 index 000000000000..368da8c9d451

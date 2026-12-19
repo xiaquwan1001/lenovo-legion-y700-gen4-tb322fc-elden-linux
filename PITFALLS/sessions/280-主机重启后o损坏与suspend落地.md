@@ -40,7 +40,7 @@ done
 ## 附：同轮落地的 suspend/CDSP 相关事实
 
 - `CONFIG_SUSPEND=y` 的内核**必须配一整套同 config 编出的模块树**（`struct device.of_node` 偏移会变；
-  vk128/vk129 的「背光亮一下即掉电」就是这么来的，`reports/vk129-abi-fix-verified-20261020.md` 已实证）。
+  vk128/vk129 的「背光亮一下即掉电」就是这么来的，`archive/20261219-reports-old/vk129-abi-fix-verified-20261020.md` 已实证）。
   本轮 UTS 改成 `-debug-vk189-suspend`（**新目录**）并把 1499 个 `.ko` 全量重编部署，
   避免污染在机的 `-vk188-sysfbfb…` 与 `-vk184…` 两棵树。
 - 打包门 `scripts/assert-kernel-sane.sh` 的 ABI 子门以 `patches/config-vk127-working-*` 为参考，

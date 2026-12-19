@@ -556,7 +556,7 @@ done
 ok "依赖名解析完毕（$nunits 个单元）"
 
 sec "I. 磁盘根 /init 工具链（overlay ∪ Debian chroot）"
-# 2026-10-26 M6 事故（`reports/m6-switch-root-breakpoint-resolved-20261026.md`）：
+# 2026-10-26 M6 事故（`archive/20261219-reports-old/m6-switch-root-breakpoint-resolved-20261026.md`）：
 # Debian 根的 /init 在 preflight **第一屏**把自己判成「根不完整」→ rescue shell；
 # PID 1 无 tty ⇒ 全静默，看起来像「卡在 switch_root 内部」。真因只是一个
 # **磁盘阶段根本用不到的命令** `switch_root`（Debian 的 busybox 包只装 /bin/busybox，

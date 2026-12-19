@@ -43,7 +43,7 @@
 | **判据命令** | `ls -d backup/out-history*`；`find / -maxdepth 5 -name out-history-20261105 -not -path '/proc/*' -not -path '/sys/*'`；`grep out-history versions/backup-manifest.tsv` |
 | **旁证（门已判红）** | `timeout -k 5 200 bash scripts/doctor/05-vk.sh` → **21 条 `[FAIL]`**，其中「身份表有行但镜像文件缺失且未登记退役（**真丢件**）」点出 **109 个镜像名**；109/109 都在 `versions/out-images-sha256-20261105.tsv`（124 数据行）里有行，即正是该归档批 |
 | **为什么 §0 的「FAIL=0」没拦住** | `scripts/check-doctor.sh:21` 把 `05-vk.sh` 标为 **[全量]**（fast 档不跑）；INDEX §0 各轮写的都是 `check-doctor --fast`，**两者不矛盾但口径必须写清** |
-| **时间线** | `reports/disk-cleanup-20261116.md §3.2` 实测 8.13 G / 114 件、判为「无可删项」；`reports/disk-audit-20261126.md:43` 仍点名列其中 2 个文件（0.09 G）⇒ 至少存续到 2026-11-26；此后**无任何报告记录其删除或迁移** |
+| **时间线** | `reports/disk-cleanup-20261116.md §3.2` 实测 8.13 G / 114 件、判为「无可删项」；`archive/20261219-reports-old/disk-audit-20261126.md:43` 仍点名列其中 2 个文件（0.09 G）⇒ 至少存续到 2026-11-26；此后**无任何报告记录其删除或迁移** |
 | **需 L0 裁定** | (a) 已删 ⇒ 补 `versions/vk-kernel-identity-retired.tsv` 109 行 + 同步改 manifest / `TASKS/G1.md:5` / `RESOURCES/README.md:168,§3.3 B3`；(b) 已迁移 ⇒ 给出新路径；(c) 未定 ⇒ 至少把「fast 档绿 ≠ 全量档绿」的口径写进 §0 |
 
 ---
@@ -89,9 +89,9 @@
 
 | 文件 | `reports/README.md` 收录 | 孤儿判据（`reports-orphan-check.py`） | 备注 |
 |---|---|---|---|
-| `reports/preflight-tree-ref-accept-20261204.md` | **未收**（`grep -c` = 0） | 不计孤儿 | 因 `TASKS/NEXT.md` 有指针（顶层 md 也算语料） |
-| `reports/upstream-rebase-gates-20261204.md` | **未收**（= 0） | **孤儿** | — |
-| `reports/panel-v3-send-rereview-20261204.md` | **未收**（= 0） | **孤儿** | — |
+| `archive/20261219-reports-old/preflight-tree-ref-accept-20261204.md` | **未收**（`grep -c` = 0） | 不计孤儿 | 因 `TASKS/NEXT.md` 有指针（顶层 md 也算语料） |
+| `archive/20261219-reports-old/upstream-rebase-gates-20261204.md` | **未收**（= 0） | **孤儿** | — |
+| `archive/20261219-reports-old/panel-v3-send-rereview-20261204.md` | **未收**（= 0） | **孤儿** | — |
 | `PITFALLS/sessions/833-子代理探针继承WAYLAND_DISPLAY弹到用户桌面.md` | **已收** | — | `PITFALLS/README.md:504`，表行 463，条目 **#833**；`<!-- created=2026-12-04, last=2026-12-04 -->` |
 
 | 面 | 读数 | 判据命令 |

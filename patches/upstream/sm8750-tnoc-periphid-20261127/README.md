@@ -1,6 +1,6 @@
 # SM8750 TNOC AMBA periphid —— v1（2026-11-27）
 
-> 来源：`reports/capbatch-vk194-20261127.md` §6/§7、`reports/upstream-coresight-fixes-20261127.md`
+> 来源：`archive/20261219-reports-old/capbatch-vk194-20261127.md` §6/§7、`archive/20261219-reports-old/upstream-coresight-fixes-20261127.md`
 > 状态：**v1 备料完成，门禁全绿**（`GATES.md`）。投递走 `SEND.sh`（默认 dry-run）。
 > 口径：`TASKS/README.md` §7（用户 2026-11-26 全面放行）。
 

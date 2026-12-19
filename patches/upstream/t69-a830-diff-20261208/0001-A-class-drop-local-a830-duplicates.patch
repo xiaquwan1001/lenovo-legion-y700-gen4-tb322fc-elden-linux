@@ -5,15 +5,15 @@ Host: build/replay-20261129/pristine-7.3.6 (v7.3.6 + elden payload；本仓本�
 Purpose: replay 时不得带过去（不做上游件）
 
 This is not a submission candidate. It is the executable form of the "A class"
-replay action in reports/t69-gpu-rc4-replay-20261203.md §2: upstream v7.4-rc5
+replay action in archive/20261219-reports-old/t69-gpu-rc4-replay-20261203.md §2: upstream v7.4-rc5
 provides every line removed here, so a rebase onto 7.4 must drop them instead of
 carrying them forward.
 
 Replay only. Do not queue this in SEND.sh / BASELINE.tsv.
 
 Basis
-- reports/t69-gpu-rc4-replay-20261203.md §2 (A1-A11, 逐条 file:line)
-- reports/a830-upstream-diff-20261129.md §2 (A 类)
+- archive/20261219-reports-old/t69-gpu-rc4-replay-20261203.md §2 (A1-A11, 逐条 file:line)
+- archive/20261219-reports-old/a830-upstream-diff-20261129.md §2 (A 类)
 
 What goes away and where upstream it comes from (v7.4-rc5 tree, sha fe6ff8d5d675c)
 - a6xx_catalog.c a830_nonctxt_regs[] (local :2091) -> a8xx_catalog.c:13-76

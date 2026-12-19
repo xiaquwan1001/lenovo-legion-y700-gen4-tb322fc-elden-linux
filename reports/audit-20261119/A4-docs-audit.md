@@ -93,8 +93,8 @@ timeout -k 3 60 bash scripts/check-doctor.sh            # FAIL=0
 | README.md §4 已知问题表 -> TASKS/README.md §5（源留一行指针） | 两处维护同一结论文（Q28/Q32/Q24/#106），INDEX §0 已收口 | 批二 |
 | AGENTS.md 3 段（发布CI/上游发信/记忆细则） -> 全局 ~/.pi/agent/AGENTS.md（项目侧只留差异） | 与全局层近逐字重复；跨仓改动 | 批三 |
 | 8 篇 reports/asset-*-2026110x.md -> RESOURCES/README.md §3（旧文件 ARCHIVE-TO archive/2026-11-19-docs-audit-retired/superseded/） | 同主题滚动 5 版，结论互相覆盖无作废链 | 批二 |
-| reports/stale-cleanup-b-docs-20261119.md -> INDEX.md §0 第 10 条补指针（APPEND，非移动） | check-doctor §13 孤儿报告 | 批一 |
-| TASKS/README.md 9 个已删脚本名 -> 标注「已删，见 reports/script-cleanup-audit-20261112.md」或改指 archive/2026-11-06-retired-scripts/（原地改，非移动） | 读者按名找脚本落空 | 批二 |
+| archive/20261219-reports-old/stale-cleanup-b-docs-20261119.md -> INDEX.md §0 第 10 条补指针（APPEND，非移动） | check-doctor §13 孤儿报告 | 批一 |
+| TASKS/README.md 9 个已删脚本名 -> 标注「已删，见 archive/20261219-reports-old/script-cleanup-audit-20261112.md」或改指 archive/2026-11-06-retired-scripts/（原地改，非移动） | 读者按名找脚本落空 | 批二 |
 | DEVICE/README.md §1.1 -> 拆「现态一段 + 沿革进 sessions」（本轮只登记） | 70 行四代口径叠写，易看漏压过链 | 批三 |
 | RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md / GPT-MINIMAL-DESIGN.md 死命令段 -> 人工裁决后作废标注（原地） | 涉及上机操作与设备重建唯一入口 | 批三 |
 

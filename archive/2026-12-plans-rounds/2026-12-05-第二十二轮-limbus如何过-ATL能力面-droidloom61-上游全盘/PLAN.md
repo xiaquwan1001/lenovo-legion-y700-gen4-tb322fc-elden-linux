@@ -16,8 +16,8 @@
 | 资源 | LOAD OK busy 8%、内存可申请 18863 MB、构建槽位 26 空闲 | `host-load --brief`、`build-slot avail` |
 | limbus 基线 | 属性面 5 键全阴性；libbinder 内容面「不可用等长替换法测」（cell 起不来，已回滚）；mounts 面 R1 阴性；SELinux 不可达；maps 文本 0 命中 | `TASKS/next/T57.md` 尾三节、`reports/limbus-libbinder-surface-20261205.md` §6 |
 | ATL 基线 | 默认档 5/5 `5-window ran_ok`（`native_window.c` 两 hunk）；残留 `0xd8` 已定因到 libunity swappy → bionic mutex | `reports/atl-default-arch-20261205.md`、`reports/atl-pthread-0xd8-20261205.md` |
-| droidloom 基线 | 设备在 **release 55**（58/59 因就绪判据假阴性自动回滚）；上游最新 **`v0.1.0-62`**、aarch64 base 镜像仍停 `0.1.0-49`；就绪判据已改为 journal 主信号 + adb 备用 | `TASKS/dim/D24.md`、`reports/droidloom-59-ready-probe-20261204.md`、`reports/droidloom-61-62-rebase-20261204.md` |
-| 上游 | 12-09 四项（A2/P3/pas/camss）到期动作：全部「按期 ping、不提前、不取消」；`reports/upstream-status-20261125.md` 已 10 天未更新 | `reports/upstream-recheck-20261205.md` |
+| droidloom 基线 | 设备在 **release 55**（58/59 因就绪判据假阴性自动回滚）；上游最新 **`v0.1.0-62`**、aarch64 base 镜像仍停 `0.1.0-49`；就绪判据已改为 journal 主信号 + adb 备用 | `TASKS/dim/D24.md`、`archive/20261219-reports-old/droidloom-59-ready-probe-20261204.md`、`archive/20261219-reports-old/droidloom-61-62-rebase-20261204.md` |
+| 上游 | 12-09 四项（A2/P3/pas/camss）到期动作：全部「按期 ping、不提前、不取消」；`archive/20261219-reports-old/upstream-status-20261125.md` 已 10 天未更新 | `reports/upstream-recheck-20261205.md` |
 
 ## 1. lane 表
 

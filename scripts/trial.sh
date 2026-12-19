@@ -29,7 +29,7 @@
 #                                 先跑 scripts/uefi-a-slot-prepare.sh --check（只读）；非 READY 则**幂等调用**
 #                                 uefi-a-slot-prepare.sh（备份 + 写 32 MiB 全 0 + 读回校验）再复检；
 #                                 --no-a-slot-prep 关掉自动修复（回到旧行为：非 READY 即中止）
-#                                 （真 dtbo_a 合 overlay 会卡 logo，reports/uefi-dtbo-a-rootcause-20261110.md）
+#                                 （真 dtbo_a 合 overlay 会卡 logo，archive/20261219-reports-old/uefi-dtbo-a-rootcause-20261110.md）
 #                                  --max-wait：部署后等 SSH 回来的预算（秒，默认 300）；
 #                                  超时判 NOROUTE 时会把 fastboot 侧槽属性/getvar/lsusb 落成
 #                                  LOGDIR/fastboot-site.txt（判读现场，不再只有一句 README）
@@ -49,7 +49,7 @@ SSH="ssh -o StrictHostKeyChecking=no -o ConnectTimeout=8 $TAB"
 S() { timeout "${2:-25}" $SSH "$1" 2>/dev/null; }
 ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
 
-# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / reports/scripts-hardening-4-20261123.md §3）
+# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §3）
 # record 里的 image_sha256 是「同一发/同一个件」的身份字段（后续报告/台账靠它认件）⇒
 # buffered 读可能给「稳定但错」的页缓存副本 ⇒ 拿不到 O_DIRECT 就**不写 record**（rc=90）。
 # 降级取证：ODIRECT_SHA_ALLOW_BUFFERED=1（告警 + buffered 值，只当线索）。
@@ -240,7 +240,7 @@ _vk() { basename "${1:-}" .img | grep -oE 'vk[0-9]+[A-Za-z0-9._-]*' | head -1; }
 cmd=${1:-}; shift || true
 case "$cmd" in
 	gate)
-		# 设备锁：gate 只读槽属性，但两个 agent 同时 gate 会与刷写/实验互相踩（reports/device-ctl-integration-20261130.md
+		# 设备锁：gate 只读槽属性，但两个 agent 同时 gate 会与刷写/实验互相踩（archive/20261219-reports-old/device-ctl-integration-20261130.md
 		# 候选 #8）。已持锁时库自己跳过（看 lib 导出的持锁标记；run 子命令在下面同一库取的锁）；
 		# 退码映射不变：gate 仍只用 0/3/1 表 OK/WARN/FAIL（不换成 device-ctl 的 0/1/2/3）。
 		. "$ROOT/scripts/lib-device-lock.sh"; device_lock_acquire
@@ -347,7 +347,7 @@ case "$cmd" in
 		# 2026-11-18 审计 R2 P2-9：旧版写死 30×5 s，忽略 --max-wait；冷起/RAM 变体常被判 NOROUTE。
 		# P2-10：NOROUTE 分支只写 README，不留槽属性/getvar 现场 ⇒ 判读缺一半。
 		# 2026-11-30：等 SSH 回来改走 device-ctl wait-ssh（统一设备锁 + timeout -k + cmd.log；
-		# reports/device-ctl-integration-20261130.md 候选 #1）。本 run 已持锁并 export
+		# archive/20261219-reports-old/device-ctl-integration-20261130.md 候选 #1）。本 run 已持锁并 export
 		# 已持锁标记由 lib 导出（:242 的 device_lock_acquire）⇒ device-ctl 继承后不自锁；rc 语义不变：0=up，非 0=NOROUTE。
 		_wait=${MAXWAIT:-300}
 		ok=0

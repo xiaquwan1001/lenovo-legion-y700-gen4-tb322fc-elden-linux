@@ -1,6 +1,6 @@
 # 设备上自编 libcamera 0.7.1（排查/修复软 ISP 黑帧）— 2026-10-18
 
-> 结论请看 `reports/camera-linux-vk127-20261018.md` §7 与 `PITFALLS` §45（#322）。
+> 结论请看 `archive/20261219-reports-old/camera-linux-vk127-20261018.md` §7 与 `PITFALLS` §45（#322）。
 > **一句话**：系统里 Alpine 的 `libcamera` 包（启用 libcrypto / IPA 签名 / 进程内 IPA）在这台机器上会让软 ISP
 > 输出**第 1 帧之后全黑**；用**同一份 0.7.1 源码、但 meson 找不到 libcrypto（IPA 走隔离）**构建出来的库，
 > 两摄都能出真实图像（AE 需要几帧爬升，后摄前 2 帧允许是 0）。

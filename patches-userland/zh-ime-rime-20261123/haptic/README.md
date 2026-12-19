@@ -4,7 +4,7 @@
 
 - 硬件链路**已经在**：`aw86927-haptics` 驱动 + haptics-v3 系列两枚 FF 节点（`/dev/input/event2` =
   马达 A=6-005a、`event3` = 马达 B=6-005b），`ffrumble` 宿主基线工具已部署（`scripts/deploy-desktop-shell.sh:392-406`，
-  `reports/best-state-and-gap-20261122.md:52`：触觉 2026-11-20 用户实测两侧震）。
+  `archive/20261219-reports-old/best-state-and-gap-20261122.md:52`：触觉 2026-11-20 用户实测两侧震）。
 - **phosh-osk-stub 0.46 源码里没有任何 haptic/ff/vibrate 钩子**（全 `src/*.c` grep `haptic|rumble|vibrat|EV_FF` = 0 命中，2026-11-23 本机 /tmp/osks/phosh-osk-stub-0.46.0 核实）。
   ⇒ 触屏打字没震感不是"震坏了"，是 OSK 从来没接这条线。
 
@@ -24,7 +24,7 @@ Wayland 合成器），外部进程**拿不到** per-key 信号；D-Bus 侧 `sm.
 phosh-osk-stub；不打算投上游，走 divert+hold 纪律，PITFALLS #654）。
 
 - 默认幅度 0x3333（≈20% 满幅，ffrumble 语义 `strong=weak=mag`，`scripts/ffrumble.c:83-84`）
-  + 30 ms：短于可感阈值下限（aw86927 CONT 模式最短有效 ~20 ms，`reports/motor-haptics-vk127-20261017.md:41-45`
+  + 30 ms：短于可感阈值下限（aw86927 CONT 模式最短有效 ~20 ms，`archive/20261219-reports-old/motor-haptics-vk127-20261017.md:41-45`
   的 amplitude 链路），长于 30 ms 打字节奏里会拖泥带水。**具体手感需上机标定**（§3）。
 - 开关：环境变量即开关（user unit/drop-in 里 `Environment=`），无需新 GSettings schema。
 

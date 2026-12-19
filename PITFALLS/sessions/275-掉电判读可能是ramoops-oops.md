@@ -1,7 +1,7 @@
 # #620 「UEFI 后 ~60–70 s 硬件掉电」这个判读**可能是错的** —— 三臂日志全是一模一样的 ramoops oops
 
 > 索引行见 `PITFALLS/README.md` 第 275 行。首次取证：2026-11-11 22:00（用户现场贴三臂屏上日志 + 我复核）。
-> 涉及 `#617`（GRUB→EFI-stub 掉电判读）与 `reports/grub-project-scan-20261111.md` 的前提。
+> 涉及 `#617`（GRUB→EFI-stub 掉电判读）与 `archive/20261219-reports-old/grub-project-scan-20261111.md` 的前提。
 
 ## 一、结论（先看这 6 行）
 
@@ -97,9 +97,9 @@ ramoops_init_przs("dmesg", dev, cxt, &cxt->dprzs, &paddr, dump_mem_sz, cxt->reco
 
 - **`#617`「EBS 之后 60–70 s 硬件掉电」** → 至少这三发是 **ramoops oops + panic**，不是掉电。
   `#617` 的「pstore 空 + 无 watchdog + uptime 归零」三条判据**全部可由 panic 解释**，不构成「硬件掉电」的证明。
-- **`reports/grub-project-scan-20261111.md` §3.1 的推论**「kernel proper 在 EBS 后不碰固件 ⇒ 掉电更像固件计时器」
+- **`archive/20261219-reports-old/grub-project-scan-20261111.md` §3.1 的推论**「kernel proper 在 EBS 后不碰固件 ⇒ 掉电更像固件计时器」
   → 前提（「掉电」）未被证实，该推论**暂缓**。
-- **`reports/grub-direct-vs-secondstage-20261110.md` §1 主根因「EFI 内存契约 ~469 MiB」**
+- **`archive/20261219-reports-old/grub-direct-vs-secondstage-20261110.md` §1 主根因「EFI 内存契约 ~469 MiB」**
   → 与本次日志不符：本次 `Mem abort` 前内存表正常（`Total pages` 未见 469 MiB 级限制的报错），
   且崩溃点与内存契约无关。**该根因需重估**。
 

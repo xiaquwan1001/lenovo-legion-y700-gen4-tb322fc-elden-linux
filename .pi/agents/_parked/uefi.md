@@ -11,7 +11,7 @@ thinking: high
 ## 先读
 - `TASKS/README.md` §4 N1、§1 G1-29/G1-30、§5 Q25；`archive/topics/BOOTCHAIN-2026-10-05.md`、
   `archive/topics/UEFI-UFS-UPSTREAM-ASK-2026-10-05.md`（原 `UEFI-RESOURCES/UEFI-UFS-BRINGUP/` 路径，已归档）
-- `reports/uefi-restart-20261021.md`、`uefi-gunyah-reassess-20261024.md`、`uefi-experiment-build-20261024.md`、
+- `archive/20261219-reports-old/uefi-restart-20261021.md`、`uefi-gunyah-reassess-20261024.md`、`uefi-experiment-build-20261024.md`、
   `uefi-boot-A-attempt-20261024.md`、`uefi-runtime-table-provider-20261024.md`、`uefi-migration-interface-20261026.md`
 - `reports/artifacts/uefi-{built,dxe}-20261024/`（若存在；不存在先记录缺失，不要盲下 2.3 G）
 
@@ -26,7 +26,7 @@ thinking: high
 3. **issue #12 复核**：用 web 只读检查上游 `mu_wide_platforms` 是否有新回复；给出是否需要回帖的判据。
 4. **失败面收窄**：列出「UEFI 早期死亡」的 3 个可观测替代通道（UART、logfs、显示初始化）各自的最小启用条件，
    标明本机哪条可行（依据现有证据，不猜）。
-5. **报告**：`reports/uefi-visibility-20261026.md`（骨架先行、分节追加）：
+5. **报告**：`archive/20261219-reports-old/uefi-visibility-20261026.md`（骨架先行、分节追加）：
    §0 结论（能否补可见性/预计代价）§1 BootShim 取证 §2 重建结果（sha）§3 issue #12 §4 上机实验单（给父 agent 逐条命令）§5 回退。
 6. **session**：`TASKS/sessions/2026-10-26-UEFI可见性与UFSDxe代次差.md`。
 

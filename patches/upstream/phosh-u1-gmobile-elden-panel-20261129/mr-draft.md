@@ -34,7 +34,7 @@ Assisted-by: pi coding agent (LLM)
     Part-of: <https://gitlab.gnome.org/World/Phosh/gmobile/-/merge_requests/131>
     Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-> 说明：commit 正文为改写后的形态（`reports/phosh-replies-20261128.md` §2.1 记录「描述压到 4 段 + 补
+> 说明：commit 正文为改写后的形态（`archive/20261219-reports-old/phosh-replies-20261128.md` §2.1 记录「描述压到 4 段 + 补
 > Signed-off-by / Assisted-by / Part-of」）；本 lane **未再向 git 取回原始 message**，如要逐字引用请以
 > `git log 4865aa8 -1` 为准。标题仍是 `display-panels:`（**与 commit 的 `data:` 不一致，见 README §7 R4**）。
 

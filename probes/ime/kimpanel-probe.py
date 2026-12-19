@@ -10,7 +10,7 @@ D-Bus 调用（`SetRelativeSpotRect` 等）——这是 `elden-ime-focusd` 的�
       GTK_IM_MODULE=fcitx QT_IM_MODULE=fcitx \
       python3 kimpanel-probe.py 25
 
-背景见 reports/ime-osk-pop-20261111.md 与 patches-userland/zh-ime/elden-ime-focusd.c。
+背景见 archive/20261219-reports-old/ime-osk-pop-20261111.md 与 patches-userland/zh-ime/elden-ime-focusd.c。
 """
 import sys
 

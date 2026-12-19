@@ -74,7 +74,7 @@
 | **#5**（行 51–55） | 「`kexec -e` 失败…**分支点未定位**（无存活 console…）」 | 第二条 #94（Q11，行 977）：**已定位**触发点 = `device_shutdown()`（`setsid nohup`+fsync 取证）；「不作迭代通道」结论不变 | 收窄子句——但目标号被 #94 重复拖累，**先裁决 #94 重编号**再改指针 |
 | **#60**（行 644–648） | 「每次进 fastboot 后…**先 `fastboot --set-active=a`**」 | **#114**：该规则是**错误规则、AGENTS 已删除**，改为「不要改 active slot」（保护在用 b 槽）；槽位改用 `qbootctl`（#126/#133） | **加作废行**（已出 edit 块，指 #114） |
 
-**注意（按简报要求注记）**：`reports/q28-DOSSIER.md` §g 所列「旧报告里发现、未被已定案覆盖的不一致」（含 `reports/q28-orchestration-20261010.md` §0/§4 冷/暖方向反写、#165 NOCARD 归因存疑、NOCARD 无落盘日志等，约 6 条）**全部在 `reports/` 文件里、不属于 PITFALLS 条目**——**源头文件随对应主题归档时一并修正即可**，本审计不在 PITFALLS 侧改动它们。
+**注意（按简报要求注记）**：`archive/20261219-reports-old/q28-DOSSIER.md` §g 所列「旧报告里发现、未被已定案覆盖的不一致」（含 `archive/20261219-reports-old/q28-orchestration-20261010.md` §0/§4 冷/暖方向反写、#165 NOCARD 归因存疑、NOCARD 无落盘日志等，约 6 条）**全部在 `reports/` 文件里、不属于 PITFALLS 条目**——**源头文件随对应主题归档时一并修正即可**，本审计不在 PITFALLS 侧改动它们。
 
 ---
 

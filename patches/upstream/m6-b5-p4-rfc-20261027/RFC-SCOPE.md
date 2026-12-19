@@ -2,7 +2,7 @@
 
 > 目标：把 `patches/upstream/m6-b5-p4-20261026/`（45 hunk、含 Q28 实验钩子、checkpatch 有 style 问题）
 > 收敛成一封**上游能接的 RFC**。本文件只定「说什么 / 不说什么 / 先等什么」，不含补丁正文。
-> 领域规则：`reports/upstream-policy-20261013.md`；分片依据：`reports/b5-dsi-resoc-20261013.md`。
+> 领域规则：`archive/20261219-reports-old/upstream-policy-20261013.md`；分片依据：`archive/20261219-reports-old/b5-dsi-resoc-20261013.md`。
 
 ## 1. 主张（一句话）
 

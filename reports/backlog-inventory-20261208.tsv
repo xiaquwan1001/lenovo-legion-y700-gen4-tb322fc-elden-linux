@@ -23,7 +23,7 @@ H14	一次计划内重启验 G1-39 持久化面（mtu 1400 + NM dispatcher）	�
 H10	droidloom 上游 base > 0.1.0-49 发布（T104 复测 57+ 唯一阻塞）：每轮现查发布页	等外部	external	yes	sed -n '40p' TASKS/HUMAN.md	TASKS/HUMAN.md:40
 T41	Mobian qcom-linux #61：fork 分支已推、issue 已追问（note 843512）；余 = 等维护者选 7.2/7.3 与先后后开 MR。源=HUMAN:39(H9)+UPSTREAM:82	在飞·等回复	external	no	python3 scripts/comm-monitor.py --since 2026-12-07T12:52:19Z	TASKS/NEXT.md:119
 T67	LTS 7.2.15 重放件：显示面已翻绿（含 0004/0005）；余 = Mobian MR 投递（§7 批准）+ LTS 件 reboot 卡 droidloom 收尾	余两项·混合阻塞	external	no	python3 scripts/comm-monitor.py --since 2026-12-08T00:00:00Z	TASKS/NEXT.md:127
-T69	GPU/内核差量：A 类删 ~330 行 + B 类 10 项照抄上游；3 枚草案 `git apply --check` 通过但未编译未上机	待落地·主机侧可自主	none	yes	git -C /tmp/w740 log --oneline -1 && ls reports/t69-gpu-rc4-replay-20261203.md	TASKS/NEXT.md:128
+T69	GPU/内核差量：A 类删 ~330 行 + B 类 10 项照抄上游；3 枚草案 `git apply --check` 通过但未编译未上机	待落地·主机侧可自主	none	yes	git -C /tmp/w740 log --oneline -1 && ls archive/20261219-reports-old/t69-gpu-rc4-replay-20261203.md	TASKS/NEXT.md:128
 T56	§7 M 系列 5 条漂移已合并结项（🟢）；余 = 等维护者，12-09 时间闸后再议 ping	已结项·余等回复	external	yes	python3 scripts/comm-monitor.py --since 2026-12-08T00:00:00Z	TASKS/NEXT.md:130
 T37	D10 四线程常设跟踪（gmobile !131 / droidloom #69 / phoc #125 / phoc !829）：余 = !829 归档复核 + #125 搬运待裁	常设·两处待裁	human	no	python3 scripts/comm-monitor.py --since 2026-12-08T00:00:00Z	TASKS/NEXT.md:132
 T79	上游评审风格整改：5 件已落地；余 = `phoc#125` 搬运/关 MR 待裁 + `stevia#127` 回帖草稿待放行	余两项·待裁	human	no	sed -n '134p' TASKS/NEXT.md	TASKS/NEXT.md:134
@@ -40,7 +40,7 @@ T105	ATL native runtime：P0 链端到端已通；UPSTREAM 记「8 条先决决�
 T107	ATL OpenSLES 面：`atl-p0-build.sh --step 5` 已接；余 = 上游缺口 issue/MR（需批准）+ shim 转正。源=D15(ledger:33)	余两项·一可自主	human	no	ls scripts/atl-p0-build.sh && bash scripts/atl-p0-build.sh --step 5	TASKS/NEXT.md:167
 T109	ATL 上游化常设 lane：11 行台账、3 条「该提」已全部发完（MR !368/!369）；余 = 只看维护者回复	常设·等回复	external	yes	python3 scripts/comm-monitor.py --since 2026-12-08T00:00:00Z	TASKS/NEXT.md:168
 T89	mesa turnip device table 补 0x44050001：本机已收口（GL renderer 830v1）；余 = 上游化（1 行补丁未投）	余一项·可自主	none	yes	ls TASKS/next/T89.md && grep -n 'turnip' TASKS/UPSTREAM.md	TASKS/UPSTREAM.md:89
-T28	phoc `zwp_input_popup_surface`（P2）：2 补丁 +469/+79 已出未投；余 = 按 trixie sysroot 重编预检后投	备料·门禁可自主	none	yes	grep -n "P2" reports/phoc-ime-popup-mr-20261129.md	TASKS/NEXT.md:120
+T28	phoc `zwp_input_popup_surface`（P2）：2 补丁 +469/+79 已出未投；余 = 按 trixie sysroot 重编预检后投	备料·门禁可自主	none	yes	grep -n "P2" archive/20261219-reports-old/phoc-ime-popup-mr-20261129.md	TASKS/NEXT.md:120
 T95	stevia!348 / phosh#1329：我方末条 12-02，12-07 复核零新回复；无待投内容	在飞·等回复	external	yes	python3 scripts/comm-monitor.py --since 2026-12-07T00:00:00Z	TASKS/UPSTREAM.md:90
 G-E3a	GTK3 text-input-v3 v2 客户端不发 `show_input_panel()`（G1-38 OSK 自动弹出归属定因）：先查上游 GTK GitLab 是否已有 issue/已修	缺口·未查上游	none	yes	python3 scripts/comm-monitor.py --since 2026-12-08T00:00:00Z	TASKS/UPSTREAM.md:112
 N2	nt36536 panel 4 枚增强 v3（5 封 250）：等 dri-devel 评论；patchwork.freedesktop 全 404 ⇒ 网页复核待做	在飞·复核待做	external	yes	python3 scripts/comm-monitor.py --since 2026-12-08T00:00:00Z	TASKS/UPSTREAM.md:113

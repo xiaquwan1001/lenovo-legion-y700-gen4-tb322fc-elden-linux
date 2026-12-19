@@ -75,7 +75,7 @@ lane_k() {
     skip "树自产 Image.gz 不存在 ⇒ 第三条判据 SKIP"
   fi
   # K6 报告存在
-  [ -s reports/vk200-preserve-mask-20261204.md ] && ok "有 reports/vk200-preserve-mask-20261204.md" || fail "缺 vk200 报告"
+  [ -s archive/20261219-reports-old/vk200-preserve-mask-20261204.md ] && ok "有 archive/20261219-reports-old/vk200-preserve-mask-20261204.md" || fail "缺 vk200 报告"
   # K7 不越界：版本表现存 vk 行数不减少（2026-12-04 裁定 A：行数 ≠ 最高号 200，本表历史有断号/退役行记在别的表，
   #   故用「首尾锚点 + 开工基线行数 149」判历史未被截断）
   local n; n=$(grep -c '^vk[0-9]' versions/vk-registry.tsv)
@@ -111,7 +111,7 @@ lane_g() {
   echo "$out" | tail -4 | sed 's/^/    /'
   if [ $rc -eq 0 ] && echo "$out" | grep -qi 'skip'; then ok "离线 ⇒ SKIP（rc=0）"; else fail "离线未走诚实 SKIP（rc=$rc）"; fi
   # G5 报告 + 指针
-  [ -s reports/device-deployed-gate-20261204.md ] && ok "有报告" || fail "缺 reports/device-deployed-gate-20261204.md"
+  [ -s archive/20261219-reports-old/device-deployed-gate-20261204.md ] && ok "有报告" || fail "缺 archive/20261219-reports-old/device-deployed-gate-20261204.md"
   grep -q 'device-deployed' TASKS/NEXT.md 2>/dev/null && ok "TASKS/NEXT.md 有指针" || fail "TASKS/NEXT.md 无指针"
 }
 

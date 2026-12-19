@@ -10,7 +10,7 @@
   `master has incomplete components` ⇒ 整机没有 `card0`。**花了两轮上机才定位**（第一轮怀疑 PHY/DP，
   是错的）。本门把这条判据钉成 host-only、零 ssh、~0.15 s 的机器检查，任何 payload 重放之后都跑得到。
   检测器本体 = `scripts/payload-kconfig-coverage.py`；事故全链与修法 = `TASKS/next/T101.md`
-  （「T101 定因」一节）；本门的口径与假红边界 = `reports/t101-payload-kconfig-gate-20261203.md`。
+  （「T101 定因」一节）；本门的口径与假红边界 = `archive/20261219-reports-old/t101-payload-kconfig-gate-20261203.md`。
 
 判据（A 全静态，不需要设备）：
   A1 检测器在且自测过：`scripts/payload-kconfig-coverage.py` 存在且 `--selftest` rc=0
@@ -26,7 +26,7 @@
      若仍在树里 ⇒ 跑 `--at cc189448e` **必须 rc=1 且输出含 `panel-novatek-nt36536.c`**。
      它变绿 = 检测器被改弱（或 base ref 漂了），比事故本身更糟 ⇒ FAIL；提交已不在树里 ⇒ `[warn] SKIP`
      （不判 FAIL：历史重写不是回归）。
-  A5 报告在且被指向：`reports/t101-payload-kconfig-gate-20261203.md` 存在，且 `TASKS/next/T101.md`
+  A5 报告在且被指向：`archive/20261219-reports-old/t101-payload-kconfig-gate-20261203.md` 存在，且 `TASKS/next/T101.md`
      里有含该文件名的指针行（判据不能只活在 reports/ 里成孤儿；§33 的语料含 TASKS 顶层，但本篇
      走的是任务正文指针，两头的查全各有其门）。
 
@@ -68,7 +68,7 @@ NO_SELFTEST = '--no-selftest' in ARGV
 GATE = '44-payload-kconfig.py'
 DETECTOR = 'scripts/payload-kconfig-coverage.py'
 CHECK_DOCTOR = 'scripts/check-doctor.sh'
-REPORT = 'reports/t101-payload-kconfig-gate-20261203.md'
+REPORT = 'archive/20261219-reports-old/t101-payload-kconfig-gate-20261203.md'
 TASK_DOC = 'TASKS/next/T101.md'
 
 # 被检的 payload 树与钉死的 git 坐标（换 LTS 重放世代时改这两行，别改判据）

@@ -23,4 +23,4 @@
 - 投 binding 补丁前自问三问：① pristine 驱动真的读该属性吗（逐字 grep）？② pristine binding 真的没有吗？③ 上游 in-tree DTS 真的有人用吗？三问全真才投。
 - 边界：0001 那类「驱动确实读但 binding 没写」的缺口，**先看上游是否有人在做**；没有人用（无 in-tree 消费者）就默认不动 binding——维护者口径 = "brings no practical benefit"。
 
-**同族**：#724（查缺口必须查维护者树）、T82 台账 `reports/t82-dt-conformance-ledger-20261201.md`、拒信处置 `reports/reject-handling-20261201.md`。
+**同族**：#724（查缺口必须查维护者树）、T82 台账 `archive/20261219-reports-old/t82-dt-conformance-ledger-20261201.md`、拒信处置 `archive/20261219-reports-old/reject-handling-20261201.md`。

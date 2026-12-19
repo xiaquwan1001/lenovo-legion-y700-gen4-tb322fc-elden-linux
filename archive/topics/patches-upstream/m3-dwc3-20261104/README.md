@@ -19,7 +19,7 @@
 | `0002-usb-roles-look-up-role-switches-attached-to-a-graph-.patch` | `usb_role_switch_at_endpoint()` | `patches/upstream/m3-v4-20261026/0002-usb-roles-at-endpoint-lookup.patch` | `m3v5-20261030/v5-0002` 的 `drivers/usb/roles/class.c` hunk | 45+ |
 | `0003-usb-dwc3-support-two-connectors-sharing-one-HS-data-.patch` | DWC3 双连接器仲裁 | `patches/upstream/m3-v4-20261026/0003-usb-dwc3-two-connectors-shared-hs.patch` | `m3v5-20261030/v5-0002` 的 `core.c`/`core.h`/`drd.c` hunk | 342+/2− |
 
-合计 6 文件 **501+/4−**（对 base）。**不含** `drivers/usb/typec/ucsi/ucsi.c`（v5 的 F2 相对 pristine 是无操作，见 `reports/m3v5-pristine-replay-20261030.md` §4-2）。
+合计 6 文件 **501+/4−**（对 base）。**不含** `drivers/usb/typec/ucsi/ucsi.c`（v5 的 F2 相对 pristine 是无操作，见 `archive/20261219-reports-old/m3v5-pristine-replay-20261030.md` §4-2）。
 
 **为什么这样拼**：三个补丁的文件集互不重叠（yaml / `roles/class.c` / `dwc3/{core.c,core.h,debugfs.c,drd.c}`），
 因此「v4+fixup」可以按文件级原位折叠，而不需要 reorder 或改语义。折叠后**没有任何"1/2 单独重投"**，
@@ -38,7 +38,7 @@
 - 生成树：`build/m3v6-dwc3`（`git -C build/m3v2-7.3rc7 worktree add --detach … 24a19b953e`），分支 `m3v6`
 - 提交：`1e1e1560fc45…`（binding）/ `7d1d0ea9822f…`（roles）/ `fce197bb2e8c…`（dwc3）
 - 折叠方法：先在 pristine 上 `git am` v4×3 + v5×2 得到终态树（6 文件 sha256 与 `build/m3v5-pristine` tip
-  `34865c8915` **逐字节一致**，即 `reports/m3v5-pristine-replay-20261030.md` §3 记录的那组 sha256），
+  `34865c8915` **逐字节一致**，即 `archive/20261219-reports-old/m3v5-pristine-replay-20261030.md` §3 记录的那组 sha256），
   再从该终态按文件集 `git checkout <final> -- <paths>` 分三次提交，使每枚补丁只碰自己的文件。
 - 重出：`git format-patch -3 --cover-letter --no-signature -o patches/upstream/m3-dwc3-20261104/ HEAD`
 

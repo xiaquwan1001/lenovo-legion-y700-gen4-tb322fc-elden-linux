@@ -51,7 +51,7 @@ EOF
 
 1. **内核 .deb**：Mobian 收 LTS（6.1/6.6/6.12/6.18），我们在 7.3/7.4 线；且需要 Debian packaging
    （`debian/` 从 `Mobian-team/devices/kernels/qcom-linux` cherry-pick「Add Debian packaging」）。
-   6.18 能不能承载本机功能面，见 `reports/mobian-upstream-firstpr-20261121.md` §1（结论：**不能直接用**，
+   6.18 能不能承载本机功能面，见 `archive/20261219-reports-old/mobian-upstream-firstpr-20261121.md` §1（结论：**不能直接用**，
    SM8750 的 USB 节点 v7.0 才进上游、显示 v7.1、GPU v7.4）。
 2. **droid-juicer 配置**：同仓上级目录 `../droid-juicer/`（已交，含启动阻塞规避）。
 3. **dtb 进镜像**：Mobian 侧要求 dtb 来自内核包（`qcom/sm8750-lenovo-elden.dtb`），

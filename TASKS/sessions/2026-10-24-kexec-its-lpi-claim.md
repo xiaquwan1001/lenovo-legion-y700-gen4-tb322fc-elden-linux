@@ -4,7 +4,7 @@
 - pi 会话 id：$PI_SESSION_ID
 - 主题：kexec 目标「静默挂死」的真因（GIC ITS 命令队列停摆）+ incoming 侧 claim 修法
 - 结论（一句话）：**kexec 交接后 `GICR_CTLR.EnableLPIs` 在本 SoC 上是 RES1、清不掉，而 LPI 属性表/待发表跨 kexec 没有被保留 ⇒ incoming 内核 `redist_disable_lpis()` 返回 -EBUSY、`its_cpu_init()` 直接返回、LPI 从未重配 ⇒ ITS 命令队列停摆（99 次 ×1.25 s，`/init` 被拖到 126 s）。修法 = incoming 侧用 `memblock_reserve()` **认领**继承的 LPI 表、走 preallocated 路径：`ITS queue timeout 99→0`、`/init 126.35 s→1.31 s`。**
-- 证据指针：`reports/kexec-target-boots-20261024.md` §6/§7/§8；
+- 证据指针：`archive/20261219-reports-old/kexec-target-boots-20261024.md` §6/§7/§8；
   `reports/artifacts/kexec-pstore-probe-20261024/{k5,k8,k13,k15,k16}-*`（目标逐字 dmesg + 载具 `k8-carrier-kmsg.log` + 内核写盘报告）；
   registry `vk153/vk157/vk159/vk160`（lane `kexec-its`）
 - ★SSOT 待并入：无（已并入 §5 Q32，2026-11-05）

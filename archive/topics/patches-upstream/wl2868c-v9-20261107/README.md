@@ -1,6 +1,6 @@
 # wl2868c v9（2026-11-07 备料，**2026-11-07T01:50Z 已投递**）
 
-> 触发：`reports/upstream-delta-20261107.md` §3 第 1 条（我方唯一未答的上游欠账）。
+> 触发：`archive/20261219-reports-old/upstream-delta-20261107.md` §3 第 1 条（我方唯一未答的上游欠账）。
 > 状态：**已投递（2026-11-07 09:50 CST，3 封全 `Result: 250`，封面 `<20261107015014.22374-1-xiaqinghuan@mail.ustc.edu.cn>`）**；日志 `out/mail-20261107/send-wl2868c-v9.log`。
 > 归档复核（2026-11-07 现查 patchwork API）：`devicetree 1/2 needs-ack` + `arm-msm 2/2 new`；v8 两枚已自动 `superseded`。
 > 基线：**发信前已按 §7 重基到当轮 master** `d48723711b`（7.4-rc2 线，`Merge tag 'arm64-fixes'`，2026-11-06 13:18 -0800）；

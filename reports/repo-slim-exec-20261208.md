@@ -24,8 +24,8 @@
 
 | # | 目标 | 原 `du -sh` / apparent | tarball | sha256 首 16 | 验证（一行） |
 |---|---|---|---|---|---|
-| A1 | `logs/a-slot-forensics-20261121/` | **开工时已不存在** | — | — | `rg -l -F 'logs/a-slot-forensics-20261121' --glob '!logs/**' .` = 5 命中（`reports/android-a-slot-mech-rejudge-20261121.md` 等，均为结论承接；现为 6 = 加上本报告自身 1 处）；关键件现存 `reports/artifacts/android-a-slot-forensics-20261121/`（736 K，含 `SHA256SUMS.txt`）⇒ 无新增回收 |
-| A2 | `logs/uefi-flashed-20261121/` | **开工时已不存在** | — | — | `rg -l -F 'logs/uefi-flashed-20261121' --glob '!logs/**' .` = 2 命中（`reports/bootloader-slotguid-brick-20261121.md`、`reports/disk-audit-20261126.md`；现为 3 = 加上本报告自身）⇒ 无新增回收 |
+| A1 | `logs/a-slot-forensics-20261121/` | **开工时已不存在** | — | — | `rg -l -F 'logs/a-slot-forensics-20261121' --glob '!logs/**' .` = 5 命中（`archive/20261219-reports-old/android-a-slot-mech-rejudge-20261121.md` 等，均为结论承接；现为 6 = 加上本报告自身 1 处）；关键件现存 `reports/artifacts/android-a-slot-forensics-20261121/`（736 K，含 `SHA256SUMS.txt`）⇒ 无新增回收 |
+| A2 | `logs/uefi-flashed-20261121/` | **开工时已不存在** | — | — | `rg -l -F 'logs/uefi-flashed-20261121' --glob '!logs/**' .` = 2 命中（`archive/20261219-reports-old/bootloader-slotguid-brick-20261121.md`、`archive/20261219-reports-old/disk-audit-20261126.md`；现为 3 = 加上本报告自身）⇒ 无新增回收 |
 | A3 | `logs/uefi-esp-probe-20261121/` | 23 M / 24 063 903 B | 2 290 843 B | `019958a36d6d0208` | `zstd -t` 通过（24 074 240 B 解压）；`tar -tf` = 8 entries，首条 `uefi-esp-probe-20261121/BOOTAA64.EFI` |
 | A4 | `logs/restore-20261121/` | 9.1 M / 9 437 184 B | 17 921 B | `73ace6c822c6352e` | `zstd -t` 通过（9 441 280 B）；`tar -tf` = 3 entries |
 | A5 | `logs/recover-slotguid-20261121-164208/` | 8.3 M / 8 626 176 B | 27 687 B | `da010e3d749a7656` | `zstd -t` 通过（8 642 560 B）；`tar -tf` = 12 entries |
@@ -67,7 +67,7 @@ da010e3d749a76566847a6e7cbad9b90b69498d2b8b113672c767327094d30fa  archive-202612
 | # | 目标 | 状态 | 理由 |
 |---|---|---|---|
 | A1 | `logs/a-slot-forensics-20261121/` | **跳过（已不存在）** | 2026-12-02 审计时 147 M；2026-12-08 开工实测 `du -sh` = `MISSING`。`logs/` 总基线 635 M → 346 M 与之吻合 ⇒ 前轮已归档/清掉；关键件仍在 `reports/artifacts/android-a-slot-forensics-20261121/`（736 K + `SHA256SUMS.txt`）。本轮无从回收，**不重建、不重复归档**。 |
-| A2 | `logs/uefi-flashed-20261121/` | **跳过（已不存在）** | 同上（计划 135 M，实测 MISSING）；结论仍在 `reports/bootloader-slotguid-brick-20261121.md` 两处引用。 |
+| A2 | `logs/uefi-flashed-20261121/` | **跳过（已不存在）** | 同上（计划 135 M，实测 MISSING）；结论仍在 `archive/20261219-reports-old/bootloader-slotguid-brick-20261121.md` 两处引用。 |
 | A10 | `.pi/sessions/subagent-artifacts/`（245 M） | **跳过** | 清单对该条的前置条件是「**先跑一次上云包**（`scripts/pack-cloud-backup.sh` 引它）」——本轮未被授权跑上云包，故按任务书跳过。 |
 | A11 | `archive/artifacts/*.tar.zst`（8 件 / 45 M） | **无动作** | 已是 zstd 态，清单本身标「无动作，只登记」；再压 0 收益。 |
 

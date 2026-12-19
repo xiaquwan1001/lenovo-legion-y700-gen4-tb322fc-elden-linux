@@ -43,7 +43,7 @@
 做法（可复现）：
 1. `build/m3v2-7.3rc7` 上 `git worktree add --detach build/m3v6-dwc3 24a19b953e`；
 2. 依次 `git am` v4×3 + v5×2（全 rc=0）⇒ 终态 6 文件 sha256 与 `build/m3v5-pristine` tip `34865c8915` **逐字节一致**
-   （= `reports/m3v5-pristine-replay-20261030.md` §3 的 `f74763e2…/301464ac…/a0b5bb38…/144ba216…/7e3d62dc…/c354808d…`）；
+   （= `archive/20261219-reports-old/m3v5-pristine-replay-20261030.md` §3 的 `f74763e2…/301464ac…/a0b5bb38…/144ba216…/7e3d62dc…/c354808d…`）；
 3. 从 base 建分支 `m3v6`，按上表文件集 `git checkout <终态> -- <paths>` 分三次提交（每枚只碰自己的文件）；
 4. `git format-patch -3 --cover-letter --no-signature` 出到 `patches/upstream/m3-dwc3-20261104/`；
 5. cover 正文手写（`0000-cover-letter.patch`），`base-commit:` 置于**末尾**（b4/format-patch 的规范位置）。

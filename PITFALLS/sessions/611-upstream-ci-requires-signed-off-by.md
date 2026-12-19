@@ -18,6 +18,6 @@
   （`text-input-unstable-v3.xml`）⇒ 直接 `(1, 0)` 只能删 ASCII 一字节，CJK 会删半个字符。
   正确形状 = 走**共用的提交路径**（`pos_input_surface_submit_symbol()` → 真 `KEY_BACKSPACE` 键事件），
   顺带还能继承长按整词删除。见 `patches-userland/stevia-keypad-backspace-20261129/0001-*.patch`（v2）。
-- **取证件**：`patches-userland/stevia-keypad-backspace-20261129/SENT.md`、`reports/stevia-keypad-upstream-20261129.md`。
+- **取证件**：`patches-userland/stevia-keypad-backspace-20261129/SENT.md`、`archive/20261219-reports-old/stevia-keypad-upstream-20261129.md`。
 - **可复用口径**：以后任何上游 MR/PR 的出口门加一条 —— `git log -1 --format=%B | grep -q '^Signed-off-by: '`，
   缺了就**不算 SENT-ready**（GitLab 用 ci-fairy，GitHub 侧用 DCO bot，同理）。

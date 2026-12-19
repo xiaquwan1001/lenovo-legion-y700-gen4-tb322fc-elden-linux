@@ -1,6 +1,6 @@
 # /etc/udev/rules.d/90-elden-charge.rules — 充电 ICL 兜底（2026-11-11）
 #
-# 为什么需要（reports/t18-charging-timing-20261111.md）：
+# 为什么需要（archive/20261219-reports-old/t18-charging-timing-20261111.md）：
 #   充电策略在 ADSP 侧，`charge-watch.sh` 是**轮询**补救，而 ADSP 每次重插/重新协商
 #   都会把 `input_current_limit` 拉回 100 mA（脚本头注释原文：
 #   "the ADSP defaults it to 100 mA, which makes the tablet net-discharge even

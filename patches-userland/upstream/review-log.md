@@ -2,7 +2,7 @@
 
 > **投前硬门（政策级，2026-11-30）**：`Assisted-by: pi coding agent (LLM)` 必须出现在 **commit 尾 + MR 描述末**；
 > 人工须能完全解释每处改动；**禁 AI 生成媒体**（图/视频/音频）。政策原文 = `phosh#1353` →
-> `codeberg.org/Phosh/phosh-dev-site/pulls/15`；逐字要点 = `reports/upstream-issues-mining-20261130.md` §0。
+> `codeberg.org/Phosh/phosh-dev-site/pulls/15`；逐字要点 = `archive/20261219-reports-old/upstream-issues-mining-20261130.md` §0。
 >
 > 用途：把每次维护者的纠正变成下次投前的自查项（技能 `.pi/skills/upstream-pr-etiquette/SKILL.md` §5）。
 > 四分类：`归属` / `复用` / `过长` / `缺证据`（另设 `流程` 记 DCO/commit message 类）。
@@ -19,7 +19,7 @@
 | 入账判据 | 对象上存在**我方 authored 非系统 note**（`system=false` 且非 `changed the description`/`added N commit`/`mentioned in` 等事件型） |
 | 实际入账 | **9 个对象 / 12 条我方正文 note**（另 3 个我方 authored 对象无我方 note：`phoc!820`、`phosh!2013`、`p-m-s#143`） |
 | 分类 | 沿用 `scripts/upstream-context-mining.py` 的 `CATEGORIES` 正则表（10 类），**按命中对象数**计；逐条人工复核 |
-| 数字/频次报告 | `reports/t79-reply-archive-20261201.md` |
+| 数字/频次报告 | `archive/20261219-reports-old/t79-reply-archive-20261201.md` |
 
 ```bash
 # 复算（token 从 secret-tool 取，不落盘、不进输出）
@@ -71,7 +71,7 @@ curl -s --proxy http://$P -H "PRIVATE-TOKEN: $TOKEN" \
 | 10 | 2026-11-30 | `stevia!344` | 流程 | 12:06 / **50** / 「moving this to an issue to confirm placement first」 | **无回复** | 被质疑后改正 |
 | 11 | 2026-11-30 | `stevia!344` | 流程 | 13:24 / **146** / 自关：「Closing this in favour of stevia#127, which already tracks the same bug」 | 无（MR 已 closed） | 被否（自关收口） |
 | 12 | 2026-11-30 | [`stevia#127`](https://gitlab.gnome.org/World/Phosh/stevia/-/issues/127) | 缺证据 | 13:24 / **831** / 「let me ask the placement question here… 现象描述 + 代码路径」 | 13:51 「**Idk** since I'm still unclear why you end up in this situation but **lead us down the completely wrong path** … by claiming it happens always so **please be more careful and check yourself** … trace the Wayland messages … build a **minimal** test client」 | 被否（证据链被指不实） |
-| 14 | 2026-12-01 | [`phosh!2005`](https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/2005) | 复用 + 断言 | 10:09 / **~900** / 「Reworked, thanks.」+ 逐条 4 点（helper 抽取 / 该分支是 libwayland 建 proxy 失败的兜底不是「别家占用」/ 两处注释改成假设语气）+ 下一条 commit `d08d1247` | 待回 | 已回（note `2952911`；提交 `d08d1247` 已 push 到分支 `monitor-power-mode-unavailable`，描述补 addendum） | CI：`1156439` `failed`（`commit-log-check` 缺 `Signed-off-by` + `check-style` 两处 uncrustify）⇒ `1bf5c18a` 补 DCO 尾注并逐字照抄 CI 的 style hunk ⇒ `1156935` `success`（`reports/phosh-pipeline-1156439-20261202.md`） |
+| 14 | 2026-12-01 | [`phosh!2005`](https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/2005) | 复用 + 断言 | 10:09 / **~900** / 「Reworked, thanks.」+ 逐条 4 点（helper 抽取 / 该分支是 libwayland 建 proxy 失败的兜底不是「别家占用」/ 两处注释改成假设语气）+ 下一条 commit `d08d1247` | 待回 | 已回（note `2952911`；提交 `d08d1247` 已 push 到分支 `monitor-power-mode-unavailable`，描述补 addendum） | CI：`1156439` `failed`（`commit-log-check` 缺 `Signed-off-by` + `check-style` 两处 uncrustify）⇒ `1bf5c18a` 补 DCO 尾注并逐字照抄 CI 的 style hunk ⇒ `1156935` `success`（`archive/20261219-reports-old/phosh-pipeline-1156439-20261202.md`） |
 | 15 | 2026-12-02 | [`phosh#1329`](https://gitlab.gnome.org/World/Phosh/phosh/issues/1329) | 归属（先问落点） | 03:38Z / **~700** / 问「可见的『收起键盘』入口该落在 stevia 布局键 / phosh shell 侧 / 其它」；附我方事实（foot 不建 text-input ⇒ 无 deactivate；手势在本机可用但不可发现） | 待回 | note `2953658`（正文含 `Assisted-by: pi coding agent (LLM); reviewed and edited by the author.`） |
 | 16 | 2026-12-17 | [`phosh!2005`](https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/2005) | 精简 / 代码质量 | 12:22 / **267** / 「Reworked as suggested: ... Pushed as 936d952.」（回答 guidog 12-17 的 7 条 inline：helper 改名+统一写入点 / 返回值 gboolean / 压注释 / 还原无关缩进） | 待回（本轮评审 `2968995–2969003`，其后仅我方 note `2969051`，7 条讨论已 resolve） | 已回（push `936d952`；pipeline `1167440` running） |
 | 13 | 2026-11-30 | [`stevia#127`](https://gitlab.gnome.org/World/Phosh/stevia/-/issues/127) | 缺证据 + 流程 | 15:04 / **~300** / 承认「happens always」段是错的并致歉，重述实际复现路径 | **无回复**（issue 仍 opened，3 条我方/维护者正文 note） | 被否后改正（维护者要求的「Wayland trace + 最小复现客户端」尚未交） |
@@ -102,11 +102,11 @@ curl -s --proxy http://$P -H "PRIVATE-TOKEN: $TOKEN" \
 | 复用现有框架 / 测试 / 命名一致 | 各 1 | 均 `phoc!820` |
 | 动机先行 / 别加 workaround | 0 | — |
 
-> 与 `reports/upstream-context-mining-20261130.md` §0.2（全仓第三方样本）对照：全仓榜首是「归属/层级 17」，
+> 与 `archive/20261219-reports-old/upstream-context-mining-20261130.md` §0.2（全仓第三方样本）对照：全仓榜首是「归属/层级 17」，
 > **我方自己的榜首是「人工把关/AI 腔 5」+「过长 4」** —— 即我们被点名的问题集中在**呈现方式**，不是技术判断。
 > 正则误判诚实记录：`stevia!344` 被正则归到 `evidence`（命中 "reproduce"），人工复核应记 **归属/根因错位**（「the bug is elsewhere」）。
 
 ## 统计口径
-- 全量证据与频次：`reports/upstream-context-mining-20261130.md`
-- 本轮逐条归档数字结论与建议：`reports/t79-reply-archive-20261201.md`
+- 全量证据与频次：`archive/20261219-reports-old/upstream-context-mining-20261130.md`
+- 本轮逐条归档数字结论与建议：`archive/20261219-reports-old/t79-reply-archive-20261201.md`
 - 分类脚本：`scripts/upstream-context-mining.py`（`--self-notes <iid>` 可回放单 MR 全部维护者原话）

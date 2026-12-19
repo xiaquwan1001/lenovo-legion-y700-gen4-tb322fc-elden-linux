@@ -1,6 +1,6 @@
 # 四十九、设备网络「HTTPS 全废 / git 随机失败」= 0 字节证书配置 + 手机热点 PMTU 黑洞
 
-日期 2026-10-18 | 设备 U2 `7.3.0-rc7-debug-vk127` | 完整报告 `reports/net-https-mtu-rootcause-20261018.md`
+日期 2026-10-18 | 设备 U2 `7.3.0-rc7-debug-vk127` | 完整报告 `archive/20261219-reports-old/net-https-mtu-rootcause-20261018.md`
 
 **一句话**：设备上"网络坏了"其实是**两个独立故障叠加**——① `/etc/ca-certificates.conf` 被清成 0 字节 ⇒ 信任锚全空 ⇒ 所有 HTTPS 立即失败；② 手机热点广播 MTU 1500 而上游实际 1400 且不下发 ICMP frag-needed ⇒ PMTU 黑洞，且 TLS 后量子混合曲线把 ClientHello 撑到 1423 字节正好跨 MTU，触发连接死锁。
 

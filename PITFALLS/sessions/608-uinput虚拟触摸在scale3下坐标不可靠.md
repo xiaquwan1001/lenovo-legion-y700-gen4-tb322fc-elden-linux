@@ -18,5 +18,5 @@
   - 只对 **≥200 物理像素**的目标用盲打（整条按钮、列表项、桌面图标、锁屏滑动）；
   - 要在小目标上做可复现验证时，改成**比例标定**（先点 3×3 网格各一次，记录落点，再算仿射）或**换通道**
     （`adb shell input tap` 只对 Android 窗口有效；host 侧小目标建议先用 `wlrctl toplevel focus` 让目标窗口独占）。
-- **关联**：`reports/osk-stub-keypad-return-20261128.md` §3（T49 的「未验」就是这条造成的）、
-  `reports/droidloom-upgrade-51-ime-20261127.md` §3.1（原始用法，当时目标都是大件所以没暴露）。
+- **关联**：`archive/20261219-reports-old/osk-stub-keypad-return-20261128.md` §3（T49 的「未验」就是这条造成的）、
+  `archive/20261219-reports-old/droidloom-upgrade-51-ime-20261127.md` §3.1（原始用法，当时目标都是大件所以没暴露）。

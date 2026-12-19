@@ -155,7 +155,7 @@ prefix 用机械改名处理，均不阻塞 Draft MR）+ 本轮备料包落盘 +
 现文（第 92 行，逐字）：
 
 ```text
-| **wayland-protocols #343 / wp_navigation_intent_v1（xdg-nav）**（源 T74、T85） | 在飞 | note 3818229 2026-11-30；interface XML RFC 草案 2026-12-01 | 7 | 等对方 ack；我方下一步 = 提交 interface XML RFC ——（未排期） | `reports/wayland-protocols-issue-20261129.md`、`reports/t85-xdg-nav-rfc-20261201.md`、`TASKS/next/T74.md`、`TASKS/next/T85.md` |
+| **wayland-protocols #343 / wp_navigation_intent_v1（xdg-nav）**（源 T74、T85） | 在飞 | note 3818229 2026-11-30；interface XML RFC 草案 2026-12-01 | 7 | 等对方 ack；我方下一步 = 提交 interface XML RFC ——（未排期） | `archive/20261219-reports-old/wayland-protocols-issue-20261129.md`、`archive/20261219-reports-old/t85-xdg-nav-rfc-20261201.md`、`TASKS/next/T74.md`、`TASKS/next/T85.md` |
 ```
 
 不一致：① 「最新代次/日期」停在 12-01，漏 12-04 描述重写、12-08 `xdg-nav-v2.xml` 定稿、12-19 备料包与现查读数；

@@ -3,7 +3,7 @@
 
 为什么需要：`~/.local/bin/send-mail-ustc.py` 走 `smtplib`，发送成功后**不做 IMAP `APPEND`**
 （Coremail 不会自动把 Bcc/自发件放进 Sent Items 时尤其明显）⇒ `mdss v5` 那批四封在 Sent Items
-里查不到，邮件账与 lore 归档对不上（`reports/q28-dossier-B-mail-external.md` §⑤-3、`PITFALLS #…`）。
+里查不到，邮件账与 lore 归档对不上（`archive/20261219-reports-old/q28-dossier-B-mail-external.md` §⑤-3、`PITFALLS #…`）。
 本工具只写**自己的** Sent Items，不改变已发出的任何邮件，零外部副作用。
 
 用法（默认 dry-run，不联网、不登录）：

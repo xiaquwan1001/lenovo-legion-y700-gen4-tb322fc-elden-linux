@@ -25,12 +25,12 @@
 
 | lane | 角色 | 文件边界（互斥） | gate 命令 | 资源槽 |
 |---|---|---|---|---|
-| a | researcher | `reports/t106-mobian-ci-20261204.md` | `bash .pi/plans/2026-12-04-第十三轮-CI定因与上游备料/gate.sh --lane a` | 无 |
+| a | researcher | `archive/20261219-reports-old/t106-mobian-ci-20261204.md` | `bash .pi/plans/2026-12-04-第十三轮-CI定因与上游备料/gate.sh --lane a` | 无 |
 | b | researcher | `reports/d10-monitor-20261204-h.md`、`reports/bot-review-sweep-20261204-h.md` | `… --lane b` | 无 |
-| c | worker | `patches/upstream/arm-smmu-preserve-mask-v0-20261204/`、`reports/m-series-preserve-mask-prep-20261204.md` | `… --lane c` | 无（不编译） |
-| d | worker | `reports/t82-remaining-ledger-20261204.md`、`TASKS/next/T82.md`（只在末尾追加一节） | `… --lane d` | 无 |
-| e | researcher | `reports/preserve-abi-upstream-research-20261204.md` | `… --lane e` | 无 |
-| f | worker | `patches/upstream/arm-smmu-qcom-smr-mask-20261204/`、`reports/d9-arm-smmu-qcom-smr-mask-prep-20261204.md` | `… --lane f` | 无 |
+| c | worker | `patches/upstream/arm-smmu-preserve-mask-v0-20261204/`、`archive/20261219-reports-old/m-series-preserve-mask-prep-20261204.md` | `… --lane c` | 无（不编译） |
+| d | worker | `archive/20261219-reports-old/t82-remaining-ledger-20261204.md`、`TASKS/next/T82.md`（只在末尾追加一节） | `… --lane d` | 无 |
+| e | researcher | `archive/20261219-reports-old/preserve-abi-upstream-research-20261204.md` | `… --lane e` | 无 |
+| f | worker | `patches/upstream/arm-smmu-qcom-smr-mask-20261204/`、`archive/20261219-reports-old/d9-arm-smmu-qcom-smr-mask-prep-20261204.md` | `… --lane f` | 无 |
 | P（父代理） | 收口 + 复核 | `TASKS/NEXT.md`、`INDEX.md`、`.pi/pending/ledger.jsonl` | §3 | 设备串行锁 |
 
 ## 2. 各 lane 判据要点

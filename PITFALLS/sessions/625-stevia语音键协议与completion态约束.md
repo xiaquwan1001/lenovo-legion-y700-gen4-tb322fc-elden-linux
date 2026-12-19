@@ -28,7 +28,7 @@
 验证到「Stevia 自己的客户端代码（上游 `tools/pos-speech-test`）连上 2700 → 收到 `text` 信号 `got '欢迎大家来体验打模院推出的语音识别模型'`」；
 **面板按钮点击未做**（缺 completion 模式靶子 + 需真人/解锁会话），whisper 非流式 ⇒ 本桥只发空 `partial`。
 
-**指针**：`reports/osk-voice-vosk-bridge-20261130.md`、`TASKS/next/T58.md`。
+**指针**：`archive/20261219-reports-old/osk-voice-vosk-bridge-20261130.md`、`TASKS/next/T58.md`。
 
 ---
 
@@ -48,4 +48,4 @@
 `udevadm info /sys/class/input/event2` 仍给 `FEEDBACKD_TYPE=vibra` + `TAGS=:uaccess:`（由包内
 `/usr/lib/udev/rules.d/72-feedbackd.rules` 提供），feedbackd 仍持有 event2/event3，`ffrumble /dev/input/event2 200 0x8000`
 = `rumble ON id=0`、`fbcli -E button-pressed` 无报错。`scripts/deploy-haptic-sound.sh` 已改成「设备包内规则命中即 SKIP 并删本机件」。
-全账 = `reports/feedbackd-0811-upgrade-20261130.md`。
+全账 = `archive/20261219-reports-old/feedbackd-0811-upgrade-20261130.md`。

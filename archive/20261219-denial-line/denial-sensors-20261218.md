@@ -154,7 +154,7 @@ rm -f /usr/local/bin/hexagonrpcd-patched /usr/local/sbin/elden-sensorspd-start /
 1. 本机**没有做物理旋转动作**（人手持倾斜/横置），也没有擅自改用户 `rotationLock.enabled=false`／重启 Denial 会话
    （遵守「不碰显示会话」边界）。⇒ 「解锁旋转锁后横置画面是否跟随」**本轮未验证**，需用户操作：
    长按/点快捷设置 `auto_rotate` tile 解锁 → 横置平板观察 `DSI-1` transform/画面。
-2. `AccelerometerOrientation/AccelerometerTilt` 读数为 `undefined` 属**已知非判据**（`reports/sensors-ssc-restored-20261127.md` §0、
+2. `AccelerometerOrientation/AccelerometerTilt` 读数为 `undefined` 属**已知非判据**（`archive/20261219-reports-old/sensors-ssc-restored-20261127.md` §0、
    `reports/sensor-autorotate-r71-20261209.md`：需客户端 claim + 姿态变化；平放未倾斜时初值即 undefined）。本轮另做过
    `monitor-sensor --accel` 短时 claim 试验，仍为 `undefined`（`claim-probe*.log`），受上面同一条非判据约束，不计为故障。
 3. steinerd 是可选升级（Denial `sensors/steinerd`），当前不需要；若要换掉 iio-sensor-proxy 属后续立项。

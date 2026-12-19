@@ -1,11 +1,11 @@
 #!/bin/bash
 # 35-sysroot-lock.sh — §35 sysroot lock 一致门（T47：pkgs ↔ lock ↔ sysroot 三方对账）。
 #
-# 立此节的原因（2026-11-29，lane C / 工具门禁债）：T47 落地后（reports/sysroot-t47-zeroroot-20261128.md）
+# 立此节的原因（2026-11-29，lane C / 工具门禁债）：T47 落地后（archive/20261219-reports-old/sysroot-t47-zeroroot-20261128.md）
 #   依赖真源拆成两层 —— `rootfs/sysroot-trixie.pkgs`（72 项，表达「要什么」）与
 #   `rootfs/sysroot-trixie.lock`（600 条 pkg=version，闭包+版本真源），但 lock 只靠
 #   `scripts/sysroot-add.sh --check` 手跑保护，没有任何 doctor 门 ⇒ 手改/漂移/半途写入都会静默假绿。
-#   本门的判定语义、反作弊三连实测与首战果（arch:all 漏锁）见 reports/t47-sysroot-lock-gate-20261129.md。
+#   本门的判定语义、反作弊三连实测与首战果（arch:all 漏锁）见 archive/20261219-reports-old/t47-sysroot-lock-gate-20261129.md。
 # 判定（纯文本可判的直接判，需要 sysroot 证据的缺 sysroot 就诚实 SKIP，不当 PASS 也不误报）：
 #   a) pkgs 每一项在 lock 里都有 `pkg=version` 行 —— 缺失 = FAIL（文本即可定案）；
 #   b) lock 每行能由 pkgs 或依赖闭包解释：闭包离线不可算（apt -s 要联网取索引），唯一离线可得

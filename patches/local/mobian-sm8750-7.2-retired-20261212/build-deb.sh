@@ -1,6 +1,6 @@
 #!/bin/bash
 # t101: Mobian debian 打包路径重编 LTS 7.2.15（deb2 = 7.2.15-2）
-# 主机侧 only。上一轮口径 = reports/mobian-lts-mr-prep-20261129.md §3/§5
+# 主机侧 only。上一轮口径 = archive/20261219-reports-old/mobian-lts-mr-prep-20261129.md §3/§5
 set -uo pipefail
 TREE=/home/xuqianhui/elden-cache/build/mobian-lts-deb2-20261203/pristine-7.2.15
 JOBS=${JOBS:-12}
@@ -28,7 +28,7 @@ echo "=== $(date -Iseconds) dpkg-buildpackage rc=$rc ==="
 
 # 打包段串行补跑（PITFALLS: scripts/Makefile.dtbinst 高并行 mkdir 竞态
 #  → scripts/package/builddeb `set -eu` 首步即退 → 出废包；见
-#    reports/kbuild-dtbinst-race-20261129.md）。上一轮同法 = parallel=1。
+#    archive/20261219-reports-old/kbuild-dtbinst-race-20261129.md）。上一轮同法 = parallel=1。
 if [ $rc -ne 0 ]; then
   echo "=== dpkg-buildpackage failed rc=$rc; stopping ==="
   exit $rc

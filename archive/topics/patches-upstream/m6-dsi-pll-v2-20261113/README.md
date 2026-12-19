@@ -1,6 +1,6 @@
 # dsi/phy PLL_SYSTEM_MUXES v2（B4 / A3 备料）— 2026-11-13
 
-> 状态：**v2 草案就绪，未发送**；同时给出对 `reports/upstream-74-replay-20261113.md` §3
+> 状态：**v2 草案就绪，未发送**；同时给出对 `archive/20261219-reports-old/upstream-74-replay-20261113.md` §3
 > 「上游已覆盖 ⇒ 建议 retire」这一判定的**复核结论：不成立**（依据见 §1，逐条 file:line）。
 > 基线：`gh/master` = `9d66f26fef`（7.4-rc3 线）。门禁在 `/tmp/g74` 做，仓库内不留工作树。
 > 零发信、零设备动作。

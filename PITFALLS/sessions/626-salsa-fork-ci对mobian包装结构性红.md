@@ -33,4 +33,4 @@
 
 - **不改 fork CI 配置**（需 Maintainer PAT，本机没有 salsa PAT）。
 - 后续推分支用 `git push -o ci.skip`，不再产生红色通知；维护者若问，答「fork 跑 Debian 通用 salsa-ci vs Mobian 包装」并给本条目判据。
-- 全账 = `reports/mobian-fork-ci-diagnosis-20261130.md`。
+- 全账 = `archive/20261219-reports-old/mobian-fork-ci-diagnosis-20261130.md`。

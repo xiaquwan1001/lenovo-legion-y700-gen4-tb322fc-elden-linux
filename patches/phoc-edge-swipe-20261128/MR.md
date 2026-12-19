@@ -20,7 +20,7 @@
 
 ## 内容边界（这一版不做什么）
 
-- **没有动画**（follow-finger / 松手过渡 / drop shadow 属第二版；可行性见 `reports/gesture-animation-feasibility-20261128.md`）。
+- **没有动画**（follow-finger / 松手过渡 / drop shadow 属第二版；可行性见 `archive/20261219-reports-old/gesture-animation-feasibility-20261128.md`）。
 - **没有 gsettings 接线**（`edge-width` 只是 GObject 属性，默认 16 逻辑 px）。
 - **没有新协议**（逐级 back 意图属于 phosh/协议层）。
 

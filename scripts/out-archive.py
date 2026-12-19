@@ -49,7 +49,7 @@ KEEP = {
     # 7.3.1-debug-vk189-suspend-00005-g4bdf1711b5c0，TASKS §4 D1）；vk192 = 回退件
     # （INDEX §0 11-23 块「vk192 日用态未变」）。两者旧表都没有 ⇒ 旧表会误归档。
     'boot-elden-vk189.img', 'boot-elden-vk192.img',
-    # M3-1 线（RESOURCES §3 / reports/m3v5-onboard-plan-20261030.md 在引）
+    # M3-1 线（RESOURCES §3 / archive/20261219-reports-old/m3v5-onboard-plan-20261030.md 在引）
     'boot-elden-m3v5-onboard.img', 'boot-elden-m3v5-onboard-b.img',
     'boot-elden-m3v5-f2.img',
     # 取证：2026-11-03 静默损坏件（PITFALLS #512 实物证据）
@@ -64,7 +64,7 @@ KEEP = {
 
 def odirect_sha(path):
     """**O_DIRECT 直读** sha256（绕过页缓存）——见 scripts/odirect-sha.py 与
-    reports/odirect-sha-gate-20261120.md。页缓存污染时 buffered 连读多次会「稳定但错」，
+    archive/20261219-reports-old/odirect-sha-gate-20261120.md。页缓存污染时 buffered 连读多次会「稳定但错」，
     所以主机侧文件身份一律走它。工具 O_DIRECT 不可用（tmpfs 等）时自己退回 buffered 并打
     WARN；这里再留一层纯 python buffered 兜底。"""
     tool = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'odirect-sha.py')

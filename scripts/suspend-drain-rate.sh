@@ -3,7 +3,7 @@
 #
 # 背景：Q24 一直只说「掉电/不断电」，从没有过**可比较的速率**。
 #   Q24（DPMS 熄屏）与本实验（整机 suspend）是两个子系统，不得互相顶替
-#   （`reports/q24-suspend-hypothesis-excluded-20261019.md` §1.3）。
+#   （`archive/20261219-reports-old/q24-suspend-hypothesis-excluded-20261019.md` §1.3）。
 #   本脚本给 suspend 分支一个硬指标：%SOC 变化 / 小时 + boot_id 是否变 + 唤醒后栈是否还在。
 #
 # 前置：
@@ -99,7 +99,7 @@ echo "-- 等待 ${MIN} 分钟（$(date '+%H:%M:%S') → $(date -d "+${MIN} min" 
 sleep $((MIN * 60))
 
 # --- 4. 唤醒 ---
-# ★ 2026-10-20 实测（reports/t9-rtc-wake-limit-20261020.md）：
+# ★ 2026-10-20 实测（archive/20261219-reports-old/t9-rtc-wake-limit-20261020.md）：
 #   RTC wakealarm / rtcwake **唤不醒 s2idle**（挂了 6+ 分钟没醒）。
 #   ⇒ 唤醒只能人工按电源键。脚本在这里明确等待并提示，不做静默超时。
 echo

@@ -6,7 +6,7 @@
  *   持有一个 librime session，把 OSK 每次按键送来的 preedit 增量喂给 RIME，
  *   再把 RIME 的候选按 `pipe` completer 协议吐给薄客户端。
  *
- * 关键设计（为什么这样做，见 reports/ime-rime-backend-20261123.md §1.4）：
+ * 关键设计（为什么这样做，见 archive/20261219-reports-old/ime-rime-backend-20261123.md §1.4）：
  *  1) **增量喂键而不是每次重放**：OSK 只给"当前完整 preedit"，不给键序列。
  *     于是维护 `fed`（已经喂进 session 的 preedit 快照），每次请求比较新旧：
  *       - 追加   → 只把新增字符 process_key 进去（1 次调用/键）

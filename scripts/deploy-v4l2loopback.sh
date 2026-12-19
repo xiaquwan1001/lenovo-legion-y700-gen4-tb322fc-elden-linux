@@ -48,7 +48,7 @@ if [ "$SKIP_BUILD" = 0 ]; then
 		say "打补丁：$(basename "$PATCH2")"
 		patch -d "$SRC" -p1 < "$PATCH2" || { say "打补丁失败"; exit 1; }
 	fi
-	# vermagic 逐字匹配：临时把生成文件改成目标 UTS，编完立刻恢复（见 reports/v4l2loopback-build-20261026.md）
+	# vermagic 逐字匹配：临时把生成文件改成目标 UTS，编完立刻恢复（见 archive/20261219-reports-old/v4l2loopback-build-20261026.md）
 	RELF=$KSRC/include/config/kernel.release
 	UTSH=$KSRC/include/generated/utsrelease.h
 	# 2026-11-18 审计 R4：① 备份名带 $$（旧版固定 /tmp/.v4l2-*.bak：并发两次或上次

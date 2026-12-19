@@ -10,7 +10,7 @@
 #        scripts/check-doctor.sh --json         机器可读汇总（fail/warn/sections）
 #
 # ★ 2026-11-05 重构（脚本审计轮）：649 行单体 → **调度器 + 独立子门**。
-#   动机与验收数据见 reports/script-audit-20261105.md 与 accept/RESULTS.md：
+#   动机与验收数据见 archive/20261219-reports-old/script-audit-20261105.md 与 accept/RESULTS.md：
 #     · 旧版全量 12.5 s，其中 90% 在四个**互不依赖**的段（§5 vk 镜像解压 3.3 s、§6 静态扫描
 #       3.75 s、§12 olddefconfig 3.2 s、§5f pahole 1.05 s），却全部串行 `$(...)` 执行；
 #     · 旧版 --staged-fast 自称「纯文本 ~0.2 s」，实测 3.79 s —— §12 在 fast 档那个 `fi`
@@ -140,26 +140,26 @@ ALL="04-retired.sh 05-vk.sh 05e-manifest.sh 05f-abi.sh 06-hygiene.sh s07-08-docs
 #   两轮上机才定位）。**只进全量、不进 FAST**：它要 `git diff`/`git show` 扫 build/（gitignored、可再生）下的 payload 树，
 #   成本随 payload 提交数增长，放 pre-commit 档等于让 commit 依赖一棵不在版本控制下的树。实测单跑墙钟 0.34 s
 #   （A1 自测 0.05 + A2 真树 0.08 + A4 钉点 0.07 + 反作弊 0.15），远低于 FAST 剩余预算（总 6 s / 现 3.7 s）——
-#   即「不进 FAST」的理由是**依赖形状**而非墙钟，实测与两态读数 = reports/t101-payload-kconfig-gate-20261203.md。
+#   即「不进 FAST」的理由是**依赖形状**而非墙钟，实测与两态读数 = archive/20261219-reports-old/t101-payload-kconfig-gate-20261203.md。
 #   无树机器上 A2/A4 走诚实 SKIP（warn，rc=0，口径同 §36/§43）；反作弊 16 条（含红→绿两态与接线副本）。
 # 2026-12-04 加 46（用户要求「设备部署 = 进度最新且功能最全」）：在机内核 ↔ vk 账本 + 功能矩阵门
 #   （判定本体 = scripts/check-device-deployed.py：一次只读 ssh 取全 12 项，落 out/device-deployed/<UTC>.json；
 #   设备不可达 = 诚实 SKIP（warn，rc=0，口径同 §36/§43）。**只进全量、不进 FAST**（需要 ssh）。
 #   反作弊 9 条（落后 vk / 缺 fastrpc / 缺音频 sink / SMR 越界 / video 计数 / vermagic / 模块树 / 离线 SKIP）。
-#   判据表/真机读数 = reports/device-deployed-gate-20261204.md。
+#   判据表/真机读数 = archive/20261219-reports-old/device-deployed-gate-20261204.md。
 # 2026-12-04 加 45（PITFALLS #833 事故固化）：「测试窗口弹到用户 `:0` 桌面」的机检门（全局规则 16 的机检化）。
 #   A 层只读 /proc（现查 0.02–0.03 s）：`WAYLAND_DISPLAY=wayland-0` 或 `DISPLAY=:0` + 判决 provenance（env 指向项目路径 /
 #   exe 在 ~/.local/atl-* / argv0 是本项目建窗二进制）；**「cwd 在仓库内」经实测降级为报表证据** —— pi 自己起的每条
-#   bash/timeout/python3 都满足它，拿它判决会让 fast 档恒红（数字与复现 = reports/gate-user-display-leak-20261204.md §3）。
+#   bash/timeout/python3 都满足它，拿它判决会让 fast 档恒红（数字与复现 = archive/20261219-reports-old/gate-user-display-leak-20261204.md §3）。
 #   B 层扫 scripts/**/*.sh|py + .pi/skills/**/SKILL.md + .pi/plans/**/*.md（564 文件，~0.85 s）：命令位的建窗二进制 /
 #   `$VAR/bin/android-translation-layer` / 带路径的 *.apk，±3 行无 vscreen·env -u·unset·xvfb-run 即红；
 #   设备侧件与注释/散文行按「非宿主会话 / 非命令行」计数抑制（不静默放过）。反作弊 17 条（B 红绿两态 + A 正/负/不可判 + 夹具零残留）。
 #   纳入 FAST 的理由 = 纪律必须守到提交前档；代价 = 内联自测让整门 3.2–4.4 s（判定段本身 0.82 s、自测段 2.1 s），
 #   重载时刻 fast 总墙钟会响「>6 s」的软 WARN（实测 5.60 s 那次即如此）。若判定预算优先：从 FAST= 去掉本 token 即可，
-#   本门 C2 会自己 WARN 提醒，不会静默失守。判据表/标定/盲区 = reports/gate-user-display-leak-20261204.md。
+#   本门 C2 会自己 WARN 提醒，不会静默失守。判据表/标定/盲区 = archive/20261219-reports-old/gate-user-display-leak-20261204.md。
 # 2026-12-02 加 43（T88/T89 基线固化）：forky 桌面栈基线不变量门（V1–V5 + mesa 钉值 + /usr/local 覆盖层）。
 #   一次 ssh 只读取全（device-ctl ssh，LOCK_WAIT=900，实测 ~1 s）⇒ 只进全量档；设备离线 = 诚实 SKIP（warn，rc=0，
-#   口径同 §36）。静态面带反作弊 8 连（含白名单过期自毁）；设计/实测/边界 = reports/desktop-baseline-gate-20261202.md。
+#   口径同 §36）。静态面带反作弊 8 连（含白名单过期自毁）；设计/实测/边界 = archive/20261219-reports-old/desktop-baseline-gate-20261202.md。
 # 2026-11-29 加 35（T47 / 工具门禁债）：sysroot lock 一致门（pkgs↔lock↔debs；无 sysroot 时闭包核验与
 #   .pc 抽检诚实 SKIP 为 warn，不判 FAIL；纯文本 + 夹具自检 ~0.1 s，纳入 fast）。详见子门头注释。
 FAST="s07-08-docs.py 09-sessions.sh 10-history.sh 11-hooks.sh 13-assets.sh 14-layout.sh 15-timeline.sh s16-tasks-counts.py 17-shell-hygiene.sh 18-flashpkg-geometry.sh 19-slotattr-selftest.sh 21-write-precheck.sh 22-desktop-chain.py 23-out-manifest.sh 27-bootimg-cmdline.sh 28-soft-bl-selftest.sh 30-tasks-routing.py 34-apk-install.sh 35-sysroot-lock.sh 38-repo-boundaries.sh s38-upstream-ledger.py 39-mail-subscriptions.sh 40-style-calibration.sh 41-session-archive.sh 45-user-display-leak.py 50-pending-ledger.sh 51-close-txn.sh 52-host-queue.sh 53-device-job.sh 54-build-slot.sh 56-plans-hygiene.sh 58-doc-sink.sh 59-mail-ledger.sh 60-no-send-claim.sh 62-tree-lease.sh 63-local-ledger.sh 64-human-ledger.sh 65-sessions-window.sh 66-promise-check.sh"
@@ -282,7 +282,7 @@ fi
 #   FAST 预算 = 总 6 s（现基线 3.0 s）：并发调度下这几门只占各自的时间，固把 38–41 纳入 fast
 #   （各自 ≤0.7 s 且都有反作弊）；42 只进全量档 —— 它守投递链，而一旦 FORCE=1 跑全量 --self-test
 #   就要 18 s（会让 full 档每次多两条恒响的单门墙钟 WARN）。逐门反作弊口径写在各子门头注释。
-#   未接线项（本期做不了的，缺口登记在 reports/gate-matrix-refresh-20261202.md）：
+#   未接线项（本期做不了的，缺口登记在 archive/20261219-reports-old/gate-matrix-refresh-20261202.md）：
 #   mailctl / patch-claim-check 不在本 lane 文件面内。
 #   判定契约不变：判据仍只看子门输出的 [ok]/[FAIL]/[warn] 行。
 declare -A START_NS SECS_MS

@@ -1,8 +1,8 @@
 # droidloom#100 评估（第五十二轮 lane B，2026-12-08）
 
 > 只读、零外发、零设备。读数来源 = GitHub API（`gh api`，默认代理，`timeout -k`）+ 仓内既有读数
-> （`TASKS/next/T69.md`/`T70.md`、`reports/t69-gpu-rc4-replay-20261203.md`、`reports/driver-gap-device-audit-20261127.md`、
-> `reports/gpu-chipid-recheck-20261129.md`、`out/droidloom-59/`、`out/droidloom-r28-20261206/`）+ 本地源码树
+> （`TASKS/next/T69.md`/`T70.md`、`archive/20261219-reports-old/t69-gpu-rc4-replay-20261203.md`、`archive/20261219-reports-old/driver-gap-device-audit-20261127.md`、
+> `archive/20261219-reports-old/gpu-chipid-recheck-20261129.md`、`out/droidloom-59/`、`out/droidloom-r28-20261206/`）+ 本地源码树
 > （`build/droidloom-61-src`、`build/replay-20261129/pristine-7.3.6`、`/tmp/w740` = upstream 7.4-rc5 快照）。
 
 ## §1 issue #100 读数（2026-12-08 现查）
@@ -78,14 +78,14 @@ out/droidloom-r28-20261206/x10-run.log:108（release=61 那次 apply）
 这条读数覆盖 55/59/61 三个版本、12-04 与 12-06 两个窗口，是「本仓读数优先」的直接证据。
 
 **④ 与仓内另一处说法不冲突，但需要区分**（记录在此避免下轮误读）
-`reports/driver-gap-device-audit-20261127.md:28` 写 `3d00000.gpu → adreno`：那是 **GPU 平台设备绑定的 driver 名**
+`archive/20261219-reports-old/driver-gap-device-audit-20261127.md:28` 写 `3d00000.gpu → adreno`：那是 **GPU 平台设备绑定的 driver 名**
 （`/sys/devices/platform/soc@0/3d00000.gpu/driver`），不是 render 节点 `device/driver` 的解析结果。两者不是同一读数。
 
 ## §3 结论的诚实边界（缺什么）
 
 - **没有一条原始设备读数**直接写 `readlink /sys/class/drm/renderD128/device` 与 `basename(ridev/driver)`。
-  现有最接近的是 `reports/gpu-chipid-recheck-20261129.md:98`（`card0` 的 `DRIVER=msm_dpu`）与
-  `reports/droidloom-feasibility-20261110.md:100`（`renderD128` 的 `device/driver` → `msm_dpu`，2026-11-10 读数）。
+  现有最接近的是 `archive/20261219-reports-old/gpu-chipid-recheck-20261129.md:98`（`card0` 的 `DRIVER=msm_dpu`）与
+  `archive/20261219-reports-old/droidloom-feasibility-20261110.md:100`（`renderD128` 的 `device/driver` → `msm_dpu`，2026-11-10 读数）。
   本轮纪律 = 零设备，故未补取。**要闭合只差这一条只读命令**：
   `readlink -f /sys/class/drm/renderD128/device; readlink -f /sys/class/drm/renderD128/device/driver`。
 - issue 正文的前提与我们树里的形态**不完全一致**：正文称「mainline 6.15 把 adreno 从 msm 拆出来（msm 只剩 KMS）」，

@@ -43,7 +43,7 @@
 | C：回 90（阴性对照） | `90` | `init=3040x1904 … cur=3040x1904` | `Rect(0, 0 - 3039, 1761)` | `configure`=**1**；`logical_size (1013,634)` → `configure (1013,587)` → `set_destination(1013,587)` | `r69-C-90again.png`：与 A 一致 |
 
 - 原始协议行：`out/dl-rot-r69/05-wayland-raw-lines.txt`（含 `xdg_toplevel@33.configure`、`wp_viewport@35.set_destination` 全行）；计数：`04-wayland-debug-counts.txt`。
-- **判据核验**：两向截图均无非等比拉伸、无裁切、无旧方向窗口残留；Android 显示尺寸与窗口 bounds 每步同步翻转；**configure 计数 > 0**（对比 12-04 release 55 的 =0，`reports/droidloom-7479-device-20261204.md` §3.2）。
+- **判据核验**：两向截图均无非等比拉伸、无裁切、无旧方向窗口残留；Android 显示尺寸与窗口 bounds 每步同步翻转；**configure 计数 > 0**（对比 12-04 release 55 的 =0，`archive/20261219-reports-old/droidloom-7479-device-20261204.md` §3.2）。
 - **阴性对照/复原**：C 步与 A 步逐项一致（transform、Android 尺寸、mBounds、渲染）⇒ 现象与 transform 双向绑定、可复原。
 
 ## 3. 完整性只读读数（喂 lane d，不做结论；`06-integrity-readings.txt` / `06b-*`）

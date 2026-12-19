@@ -54,7 +54,7 @@ done
 结论：**4/4 枚 0 error / 0 warning**。唯一 CHECK（`udelay(10)`）保留：对端引擎在紧寄存器
 轮询里等 `INTR_CTRL.CMD_DMA_DONE`，换 `usleep_range()` 会把 10 us 的轮询粒度交给调度器；
 上限 500 次轮询 = 5 ms，且每条命令只走一次。**理由已写进 2/4 的 commit message**（原
-`reports/m6-b5-v2-parent-review-20261102.md` §2.2 的建议已落实）。
+`archive/20261219-reports-old/m6-b5-v2-parent-review-20261102.md` §2.2 的建议已落实）。
 
 ## 2. 编译门（`W=1`）
 

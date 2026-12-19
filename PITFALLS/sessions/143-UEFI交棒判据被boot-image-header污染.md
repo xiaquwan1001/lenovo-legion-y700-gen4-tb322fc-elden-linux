@@ -32,4 +32,4 @@
 
 10-30/31 一整批结论（「交棒需厂商 UFSDxe × cachefix shim」「E1/X1/X2 交叉换件」「重建即失效」「早期写 FB 致命」）
 全部建立在被污染的判据上 ⇒ 那 7 发载荷**从未被执行**，结论作废。纠正与重测见
-`reports/uefi-cleanheader-reframe-20261101.md`。
+`archive/20261219-reports-old/uefi-cleanheader-reframe-20261101.md`。

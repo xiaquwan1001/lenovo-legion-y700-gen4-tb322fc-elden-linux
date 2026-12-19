@@ -77,9 +77,9 @@ probe 里「Put back in reset」三处都不用改。`msleep(100)` 也照旧（�
 | 判据 | 读数 | 出处 |
 |---|---|---|
 | binding `required` 不含 `reset-gpios`/`vcc`/`iovcc` | `novatek,nvt-ts.yaml` `required: compatible, reg, interrupts` | pristine `v7.3.6-base`（本轮现查） |
-| live 基底 DT 的 `touchscreen@0` 属性全集（12 条） | 无 `reset-gpios`、零 `vcc`/`iovcc` 引用 | `reports/t86-nt36536-v3-20261203.md` §1、`reports/artifacts/t86-nt36536-v3-20261203/live-touchscreen-node.dts` |
-| 原厂 `dtbo_a` entry 51（board-id `0x2000b`）`novatek@0` 属性（11 条） | 同上，只有 `novatek,irq-gpio` 一条跨引用 | 同上、`reports/nt36536-vendor-dtb-20261202.md` |
-| 厂商 `nvt_36xxx.ko` 符号表 | 无 `gpio_set_value`/`gpio_direction_output`/`regulator_*` | `reports/t86-nt36536-reset-power-forensics-20261202.md` |
+| live 基底 DT 的 `touchscreen@0` 属性全集（12 条） | 无 `reset-gpios`、零 `vcc`/`iovcc` 引用 | `archive/20261219-reports-old/t86-nt36536-v3-20261203.md` §1、`reports/artifacts/t86-nt36536-v3-20261203/live-touchscreen-node.dts` |
+| 原厂 `dtbo_a` entry 51（board-id `0x2000b`）`novatek@0` 属性（11 条） | 同上，只有 `novatek,irq-gpio` 一条跨引用 | 同上、`archive/20261219-reports-old/nt36536-vendor-dtb-20261202.md` |
+| 厂商 `nvt_36xxx.ko` 符号表 | 无 `gpio_set_value`/`gpio_direction_output`/`regulator_*` | `archive/20261219-reports-old/t86-nt36536-reset-power-forensics-20261202.md` |
 
 ⇒ A 案（板 DT 补 `reset-gpios`）**连一个合法 phandle 都编不出来**（没有线），所以只剩 B（驱动 optional）。
 
@@ -336,6 +336,6 @@ $ scripts/device-ctl ssh 'readlink -f /sys/bus/spi/devices/spi0.0/driver; grep -
 ## 关联
 
 - `TASKS/next/T86.md`（A/B 两案裁决与 2026-12-03 复核）
-- `reports/t86-nt36536-reset-power-forensics-20261202.md`、`reports/t86-nt36536-v3-20261203.md`（vendor DTB 取证）
-- `reports/nt36536-patch7-hotplug-20261202.md`（热插拔方法与回滚口径）
+- `archive/20261219-reports-old/t86-nt36536-reset-power-forensics-20261202.md`、`archive/20261219-reports-old/t86-nt36536-v3-20261203.md`（vendor DTB 取证）
+- `archive/20261219-reports-old/nt36536-patch7-hotplug-20261202.md`（热插拔方法与回滚口径）
 - `patches/upstream/nt36536-ts-20261201-v5-20261202/`（系列 v5，已发；0002 含同一处 optional 改动）

@@ -248,5 +248,5 @@ python3 tools/obj-attribution.py v1 v12 v2
   上机前 `patchelf --remove-rpath` + bundle + wrapper 三步一件不能少（PITFALLS #782 更正段）。
 - 本轮构建**未取构建槽位**（小 C 构建、`-j8`、总时长 <2 min），符合项目规范里「小小的 phoc 构建可不拿」。
 - 补丁 0001 的 `Assisted-by` 已在位；`-Wredundant-decls` 双声明、0003 的 `Fixes:` sha 等**文字级**遗留
-  （`reports/phoc-input-popup-mr-prep-20261202.md` §4）本轮未动 —— 投递前整理，不影响上机判据。
+  （`archive/20261219-reports-old/phoc-input-popup-mr-prep-20261202.md` §4）本轮未动 —— 投递前整理，不影响上机判据。
 - 三变体产物未 strip（8.7 MB）；上线前 strip 与否按在役件形态，本轮未改。

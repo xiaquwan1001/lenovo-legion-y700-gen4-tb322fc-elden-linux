@@ -88,7 +88,7 @@ commit message 折行/拼写）；`-f` 文件模式把它当**源码**扫，patc
 - **未做插拔重下发测试**（旧 README §5.2 那条）：原始 A/B 脚本只做「写 → 采样」，没有 unplug/re-plug。
   cover 的「Not tested」第 2 条已如实写明「没测固件是否会在新一次充电器通知时重置限流」。
 - **PD 充电器回归未在硬件上跑**：`sc8280xp/x1e80100` 与 PD 路径只有编译/静态判据（G3/G4）。
-- **未联网核 lore/patchwork 是否已有人做同一件事**（本轮禁联网；`reports/m12-charger-upstream-20261125.md`
+- **未联网核 lore/patchwork 是否已有人做同一件事**（本轮禁联网；`archive/20261219-reports-old/m12-charger-upstream-20261125.md`
   §1 已把检索式与「未核实」标注留给下一轮）。
 - 临时 worktree `/tmp/m12-gates`、构建目录 `/tmp/kb-m12` **已在收尾时删除**；`build/elden-tree` 工作区
   保持 clean（`git status --porcelain` 空）。

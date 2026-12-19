@@ -21,13 +21,13 @@
 
 | lane | 角色 | 文件边界（互斥） | gate 命令 | 依赖 | 资源槽 |
 |---|---|---|---|---|---|
-| a | researcher | `reports/t106-mobian-ci-recheck-20261204.md` | `gate.sh --lane a` | 无 | 无（只读 API） |
+| a | researcher | `archive/20261219-reports-old/t106-mobian-ci-recheck-20261204.md` | `gate.sh --lane a` | 无 | 无（只读 API） |
 | b | researcher | `reports/d10-monitor-20261204-i.md`、`reports/bot-review-sweep-20261204-i.md` | `gate.sh --lane b` | 无 | 无（联网只读） |
-| c | worker | `scripts/bot-review-check.py`、`versions/bot-review-handled.tsv`、`reports/bot-review-key-migration-20261204.md` | `gate.sh --lane c` | 无 | 无 |
-| d | worker | `patches/upstream/wcn7861-bt-binding-20261204/`、`reports/t82-wcn7861-bt-binding-20261204.md` | `gate.sh --lane d` | 无 | 无 |
-| e | worker | `reports/t82-wontfix-binding-decisions-20261204.md` | `gate.sh --lane e` | 无 | 无 |
-| f | researcher | `reports/droidloom-61-62-rebase-20261204.md`（+ `~/src/droidloom` 分支 `elden-rebase-61/62`） | `gate.sh --lane f` | 用户 21:5x 追加 | 无（主机侧 git） |
-| g | worker | `reports/wcn7861-bt-binding-device-20261204.md`、`reports/g-wcn7861-binding-20261204/`、`out/mail-20261204/wcn7861-bt-binding*` | `gate.sh --lane g` | 用户 22:2x 追加（编译+上机+草稿） | 设备锁（device-job）+ 构建槽 |
+| c | worker | `scripts/bot-review-check.py`、`versions/bot-review-handled.tsv`、`archive/20261219-reports-old/bot-review-key-migration-20261204.md` | `gate.sh --lane c` | 无 | 无 |
+| d | worker | `patches/upstream/wcn7861-bt-binding-20261204/`、`archive/20261219-reports-old/t82-wcn7861-bt-binding-20261204.md` | `gate.sh --lane d` | 无 | 无 |
+| e | worker | `archive/20261219-reports-old/t82-wontfix-binding-decisions-20261204.md` | `gate.sh --lane e` | 无 | 无 |
+| f | researcher | `archive/20261219-reports-old/droidloom-61-62-rebase-20261204.md`（+ `~/src/droidloom` 分支 `elden-rebase-61/62`） | `gate.sh --lane f` | 用户 21:5x 追加 | 无（主机侧 git） |
+| g | worker | `archive/20261219-reports-old/wcn7861-bt-binding-device-20261204.md`、`reports/g-wcn7861-binding-20261204/`、`out/mail-20261204/wcn7861-bt-binding*` | `gate.sh --lane g` | 用户 22:2x 追加（编译+上机+草稿） | 设备锁（device-job）+ 构建槽 |
 | P（父代理） | 收口 + 复核 | `TASKS/NEXT.md`、`INDEX.md`、`TASKS/next/T82.md`、`.pi/pending/ledger.jsonl` | `bash scripts/close-txn.sh` | a–e | 设备串行锁 |
 
 ## 2. 各 lane 判据要点

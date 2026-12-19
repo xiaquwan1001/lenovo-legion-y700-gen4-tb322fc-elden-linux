@@ -1,6 +1,6 @@
 # U4 — phoc `#293`：1904×3040 + 自动缩放下「手势/应用步进」的复现数据（T29 U4）
 
-> **来源**：`reports/phosh-gestures-assessment-20261128.md` §5（P11）、§3（V9）、§6（U4）。
+> **来源**：`archive/20261219-reports-old/phosh-gestures-assessment-20261128.md` §5（P11）、§3（V9）、§6（U4）。
 > **状态**：**BLOCKED** —— 文案骨架齐，**缺设备实测的步进量化**（每一「步」多少 px / 多少 Hz）。
 > 本 lane 无设备窗 ⇒ **不填任何数值**；`mr-draft.md` 用硬占位符。
 > **形态**：`World/Phosh/phoc` **issue 评论（复现数据）**，投在 **#293**，不是新 issue。
@@ -19,7 +19,7 @@
 | 项 | 现状 |
 |---|---|
 | 设备/缩放 | **有**：`card0-DSI-1` 1904×3040；`gsettings get org.gnome.desktop.interface scaling-factor` = **`uint32 0`**（自动）；phoc 0.46.0-1 / wlroots 0.18.2-3（`reports/artifacts/phosh-gestures-20261128/device-probe.log`） |
-| phoc 侧代表值 | **有**：`phoc.ini` 的 `[output:*] scale` / `scale-filter` 键存在但 `[output:DSI-1]` 段**两行均注释**（走自动）；`reports/phosh-gestures-assessment-20261128.md` §1.2 + §3-V12 |
+| phoc 侧代表值 | **有**：`phoc.ini` 的 `[output:*] scale` / `scale-filter` 键存在但 `[output:DSI-1]` 段**两行均注释**（走自动）；`archive/20261219-reports-old/phosh-gestures-assessment-20261128.md` §1.2 + §3-V12 |
 | 观感/步进量化 | **无**：报告 §3-V9 只记「上游 #293 open + 本机自动缩放」；§5.1 明确「是否有拖影/撕裂（60 Hz 面板块度未知）」= 需设备窗 |
 | 结论 | ⇒ 我们能给上游的**唯一增量** = 「这块面板在自动缩放下的步进量化」，**而它还没测** |
 
@@ -36,7 +36,7 @@
 - 社交风险：**#293 只有 2 条 note 且 2 年半没动** ⇒ 很可能被当「low priority / by design（整数缩放是设计选择）」。
   所以评论里**不要**提「应该支持分数缩放」这种大命题，只给数据 + 一句「若属 by design 请关单/标 wontfix，我们好在我们侧记录规避」。
 - 若日后本机想规避：可用 `phoc.ini` 固定 `[output:DSI-1] scale=2`（整数），但 phoc 配置路径被会话硬编码为
-  `-C /usr/share/phosh/phoc.ini`（`reports/phosh-gestures-assessment-20261128.md` §1.1）⇒ 属下游写操作，**非本项范围**。
+  `-C /usr/share/phosh/phoc.ini`（`archive/20261219-reports-old/phosh-gestures-assessment-20261128.md` §1.1）⇒ 属下游写操作，**非本项范围**。
 
 ## 5. 验收判据（可复核命令）
 
@@ -83,7 +83,7 @@ ssh elden 'cat /sys/class/drm/card0-DSI-1/modes'
 ### 门结论（三问合成 ⇒ 该不该投、按什么顺序）
 
 **优先级最低的一件，建议「有闲再投」**：① 增量只有一个数据点，② 定性可能被判 by design，
-③ 本机**没有产品诉求**（`reports/phosh-gestures-assessment-20261128.md` §5 把它列为「值得上游（提供数据）」，不是我们的缺陷）。
+③ 本机**没有产品诉求**（`archive/20261219-reports-old/phosh-gestures-assessment-20261128.md` §5 把它列为「值得上游（提供数据）」，不是我们的缺陷）。
 ⇒ 若投，顺序放在 U5 之后；且只在**顺手**有设备窗时取 B1/B2 的数再投。
 
 ## 7. 残留 / 未证实

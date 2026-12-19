@@ -1,7 +1,7 @@
 #!/bin/bash
 # qemu-full-chain-smoke.sh — QEMU 复刻「AAVMF → GRUB → EFI-stub → vk188 内核 → 串口 dmesg」全链
-# （B16，2026-11-13；替掉 UEFI 线拍屏取证。配方依据 reports/qemu-usage-survey-20261112.md §3
-#   + 本轮实测修正，见 reports/qemu-full-chain-20261113.md）
+# （B16，2026-11-13；替掉 UEFI 线拍屏取证。配方依据 archive/20261219-reports-old/qemu-usage-survey-20261112.md §3
+#   + 本轮实测修正，见 archive/20261219-reports-old/qemu-full-chain-20261113.md）
 #
 # 判据（四条全绿 = PASS）：
 #   1) 串口有 `Linux version`（vk188 UTS）

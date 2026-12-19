@@ -17,7 +17,7 @@
 | EFI-stub 判定 | **不通**（2026-11-10 三发）：pc1 / pc2（内存图 +612 MiB Conv）/ fbdiag 内核 均为「只剩背光→掉电」，`/sys/fs/pstore` 空 ⇒ 死在 ramoops 注册前 ⇒ **菜单保持两层** |
 | R72 | **loader 侧**（不是 FD）：`20261110R72-loader-menu/` 修「倒计时不动 / 按键后仍到点启动 / 按过键反被强拉回第 0 项」；件 `out/espboot-20261110/Loader-r72.efi`（`566cb12d…`），已在 ESP 的 `BOOTAA64.EFI` 与 `/EFI/elden/Loader.efi` |
 | GRUB | 双层菜单定案：GRUB 选「loader/重启/关机」，loader 选内核；GRUB 的倒计时文字走 `ConOut`（本平台 no-op）⇒ 交互件 `timeout=-1`。件 `out/grub-20261110/{grub-menu.efi,grub-chain.efi}`（已放 ESP `/EFI/grub/`） |
-| 正文 | `reports/uefi-clean-pc1-and-grub-menu-20261110.md` |
+| 正文 | `archive/20261219-reports-old/uefi-clean-pc1-and-grub-menu-20261110.md` |
 
 > loader 侧仍按 §「两件套」纪律：FD（`--gen pc1`）+ `Loader.efi`（快照 + R72 补丁）。R57/R58/R59/R60/R63/R64/R65 仍无逐代补丁，靠快照。
 
@@ -36,21 +36,21 @@
 > ⇒「`_b` 一直好、`_a` 一直坏」。清 `dtbo_a` 后 **p69 写 `boot_a` 直接闭环**：129.2 s（基线 54.5 + R70 **74.3 s**）、
 > 信标 `R68LOG n=3 s1:bds-in s2:r54-in s3:blk-enum s4:blk-conn s5:fs-enum s9:esp-ld-ok`、`elden_bootloader=esp`。
 > ⇒ **`vbmeta_a` 不是墙**（原厂 Flags 0 照样起），**不要再按下面那条 `vbmeta` 假设做实验**。
-> 正文 `reports/uefi-dtbo-a-rootcause-20261110.md`；坑 `PITFALLS #600/#601/#602`。
+> 正文 `archive/20261219-reports-old/uefi-dtbo-a-rootcause-20261110.md`；坑 `PITFALLS #600/#601/#602`。
 >
 > **2026-11-10 晚更正（已被上条覆盖，保留作被推翻的记录）**：`R70` 的计时判据证明「停留确实执行」，但**不能**判 flashed 形态跑到哪（硬复位剪断）；
 > 真正的门槛在更前面 —— 把设备 `boot_b` **逐字节**刷进 `boot_a` 也起不来，而 `avbtool` 显示两槽唯一差异是
 > **`vbmeta_a` Flags 0 vs `vbmeta_b` Flags 3** ⇒ 根因假设 = `vbmeta_a` 校验失败导致 ABL 不交棒。
-> 正文 `reports/uefi-p69-flashed-and-vbmeta-20261110.md`；坑 `PITFALLS #593–#597`。
+> 正文 `archive/20261219-reports-old/uefi-p69-flashed-and-vbmeta-20261110.md`；坑 `PITFALLS #593–#597`。
 >
 > **2026-11-10 更正**：11-09 晚又推进了 p63–p66 四代，且**四发写 `boot_a` 全部失败回退 `_b`**；
 > 关键对照 = **`p60`（此前在 `fastboot boot` 形态验证过）写 `boot_a` 同样失败** ⇒ flashed 形态的失败
 > **与某一个补丁无关**，不要再用「换个补丁再刷一次」的方式试。
-> 正文/判据：`reports/uefi-p63-p66-beacon-20261109.md`；TASKS §5「2026-11-09（晚，p63→p66）」块。
+> 正文/判据：`archive/20261219-reports-old/uefi-p63-p66-beacon-20261109.md`；TASKS §5「2026-11-09（晚，p63→p66）」块。
 
 | 项 | 值 |
 |---|---|
-| 最新世代 | **`p69`** = p68(`R69` PrePi `[P00]`+6 s / `[P10]`/`[P11]` 各 3 s 屏停留) + **`20261110R70-prepi-timing`**（PrePi `[P00]`/`[P08]`/`[P10]` 各停 **25 s**，把「回落到 `_b` 的总耗时」当免屏分级判据：0/+25/+50/+75 s）。**已上机（两形态）**：`fastboot boot` +74.3 s（仪器成立），写 `boot_a` +0 s（**被硬复位剪断，不能反证**）⇒ 结论见 `reports/uefi-p69-flashed-and-vbmeta-20261110.md`。上一代 `p68` = p67 + R69（未上机、已被 p69 覆盖）。上一代 `p66` = p65 + `20261109R67-panelhold`（屏上 `[K] R67 blk=<blk 句柄数> fs=<SFS 卷数>` + `Stall(10 s)`，**零依赖**判据通道）；**已构建、上机一发但屏读数未记**（会话中断） |
+| 最新世代 | **`p69`** = p68(`R69` PrePi `[P00]`+6 s / `[P10]`/`[P11]` 各 3 s 屏停留) + **`20261110R70-prepi-timing`**（PrePi `[P00]`/`[P08]`/`[P10]` 各停 **25 s**，把「回落到 `_b` 的总耗时」当免屏分级判据：0/+25/+50/+75 s）。**已上机（两形态）**：`fastboot boot` +74.3 s（仪器成立），写 `boot_a` +0 s（**被硬复位剪断，不能反证**）⇒ 结论见 `archive/20261219-reports-old/uefi-p69-flashed-and-vbmeta-20261110.md`。上一代 `p68` = p67 + R69（未上机、已被 p69 覆盖）。上一代 `p66` = p65 + `20261109R67-panelhold`（屏上 `[K] R67 blk=<blk 句柄数> fs=<SFS 卷数>` + `Stall(10 s)`，**零依赖**判据通道）；**已构建、上机一发但屏读数未记**（会话中断） |
 | 上机跑通的最新一代 | **`p65`/`p64`/`p63`/`p62`** 在 `fastboot boot`（零写盘）形态都能把内核从 ESP 起起来；**flashed 形态全部失败** |
 | 信标 | `20261109R66-beacon2`（v2，按内容指纹 `SBLOG0` 认 logfs）**可用**；`20261109R65-beacon`（v1，按容量 4–16 MiB 认分区）**已废**（本机 3 个 8 MiB 分区 ⇒ 必撞车） |
 | 复现（一条命令） | `scripts/uefi-r21-p7-ladder.sh --gen p69 --mkimg-only --rebuild`（p69 无指纹，只能重建比关键字串）；`--gen p6{3,4,5,6} --verify` 同法 |
@@ -88,11 +88,11 @@
   `VS_STOP(35..38)`）；`p9-recipe.txt` = `p8` + `20261106R2-gate-outwrite`（把 `out:` 那条 R15 诊断写纳入
   `SbProbeMode`）。**p7 保持不动**（在盘件仍靠它逐字节复现）；新世代的件名/构建目录用
   `PFX=p8 RECIPE=…p8-recipe.txt BUILD_ARCHIVE=… scripts/uefi-r21-p7-ladder.sh --mkimg-only --rebuild`。
-  静态判定与上机排产见 `reports/uefi-vsstop35-tail-static-20261106.md`。
+  静态判定与上机排产见 `archive/20261219-reports-old/uefi-vsstop35-tail-static-20261106.md`。
 - **上机世代（2026-11-06 傍晚）**：`p10` = p9 + `20261106R3-bootlinux-eb`（EB 前后标记 40/41/42）；
   `p11` = p10 + `20261106R4-real-boot`（`SbProbeMode` 默认 3 + 去掉 R18 的 `CpuDeadLoop`，= **真启动件**）；
   `p12` = p11 + `20261106R5-jump-banner`（跳内核前强制一行屏显）。上机结论见
-  `reports/uefi-onboard-walkthrough-20261106.md`（含「EB 后宿主判据失效」与「一会话一发电平 ≥40」两条纪律）。
+  `archive/20261219-reports-old/uefi-onboard-walkthrough-20261106.md`（含「EB 后宿主判据失效」与「一会话一发电平 ≥40」两条纪律）。
   `p13` = p12 + `20261106R6-eb-banners`（`--scale 1` 的四行 banner：A pre-EB / B post-EB / C post-PPH / D JUMP），
   **仅用于屏上定位、字号小需拍照判读**。**⚠ 2026-11-06 深夜判定：p13 的判据设计错** —— 四行全在
   `BootLinux()` 内，而当时的崩点在它之前，上机只会"四行全无"、信息量为 0（未上机即作废）。
@@ -130,18 +130,18 @@
   `p35` = p34 + `R31-logfsdump`（控制台环形日志 + `logfs` 尾部 16 KiB 转储 + `oem sbread:<off>:<len>`）；
   `p36` = p35 + `R32-ringshared`（环放 **`0xE3F80000` 全固件共享**、`[F]` 自检**只进环不上屏**
   —— 修 `PITFALLS #534` 的刷屏、EB 后用缓存 `BlkIo` 转储 `tag=posteb`）。**那一轮的活线是 p36**（历史）。
-  上机账与判据：`reports/uefi-p34-p36-logfs-20261106.md`；宿主读端 `scripts/uefi-logfs-read.py`。
+  上机账与判据：`archive/20261219-reports-old/uefi-p34-p36-logfs-20261106.md`；宿主读端 `scripts/uefi-logfs-read.py`。
   ⚠ 纪律：`oem sbread` 一次 ≤512 B、块间 sleep（连读 1200 B 会把 USB 端点打死，`PITFALLS #537`）；
   真内核件（82 MB）仍**一会话一发**。
 
 - **2026-11-07 世代（p37→p38，p38 已构建、未上机）**：
   `p37` = p36 原样件（无新构建）上机真内核载荷 ⇒ 拿到 `preeb`、**拿不到 `posteb`**，屏上
-  `[K] FLT pc=00000000 esr=86000007`（见 `reports/uefi-p37-logfs-20261107.md`）。
+  `[K] FLT pc=00000000 esr=86000007`（见 `archive/20261219-reports-old/uefi-p37-logfs-20261107.md`）。
   `p38` = p36 + `R33-true-nobs`（**修 R32 的伪 NoBs**：`SbDumpLogNoBs()`/`SbWriteLogWindowNoBs()`
   仍用 `AllocatePool/FreePool`，EB 后 `gBS` 已死 ⇒ `blr` 到 0；并修 NoBs 版 LBA 单位漏改），
   另加 EB 前后环内标记 `[K] BL-in` / `BL-vm=` / `gbs=…` / `EBC-call` / `EBC-ret0|ret!` / `post gbs=`。
   配方 `p38-recipe.txt`；镜像 `out/r21-sbstop-p38/uefi-preamble38-r1.img`（`0e2bddbd…`）；
-  静态复核 `reports/uefi-p38-static-verify-20261107.md`（PASS）；上机单 `reports/uefi-p38-true-nobs-20261107.md` §2。
+  静态复核 `archive/20261219-reports-old/uefi-p38-static-verify-20261107.md`（PASS）；上机单 `archive/20261219-reports-old/uefi-p38-true-nobs-20261107.md` §2。
 
 - **2026-11-07 世代（p39→p43，全部上机过）**：
   `p39` = p38 + `R34-screenmarks`（`pre-BL`/`BL-in`/`preeb-go`/`preeb-ok` 改成**屏显**；去掉 R33 的入口大转储）；
@@ -149,21 +149,21 @@
   USB 洪水冲掉）；`p41` = p40 + `R36-fastboot-loopmark`（把判据搬到 `FastbootInitialize()` 的循环里，
   屏上 `[K] fb-loop LIA=… flags=…`）；`p43` = p41 + `R38-cached-dump`（`SbDumpLog` 先走缓存 BlkIo 直写）。
   **关键纪律**：本树 `BootIntoFastboot` 写死 TRUE ⇒ `fastboot boot` 之后**必须再发 `fastboot continue`**
-  才会走 `BootLinux`（前四发就是漏了这一步）。崩点与判读见 `reports/uefi-p39-p43-continue-20261107.md`。
+  才会走 `BootLinux`（前四发就是漏了这一步）。崩点与判读见 `archive/20261219-reports-old/uefi-p39-p43-continue-20261107.md`。
 
 - **2026-11-07 夜 世代（p45，已构建、静态复核 PASS，未上机）**：
   `p45` = `p43` + `R39-ebscreen`（`SbDumpLog` 内三步上屏 `dump-in`/`dump-ring-ok`/`dump-write`，
   EB 段每步上屏 `eb-go`/`eb-ret`/`bb4`/`posteb-go`/`posteb-ok`）+ `R40-noclear`（异常 dump
   **不再清屏**——R30 的清屏会抹掉崩溃前全部 `[K]` 标记）。配方 `p45-recipe.txt`；镜像
   `out/r21-sbstop-p45/uefi-preamble45-r1.img`（`fbde3a70…`）；报告
-  `reports/uefi-p45-ebscreen-prebuilt-20261107.md`。**同一轮把 `apply_patch()` 加了
+  `archive/20261219-reports-old/uefi-p45-ebscreen-prebuilt-20261107.md`。**同一轮把 `apply_patch()` 加了
   `--ignore-whitespace` 兜底、`revert_patch()` 不再吞错（`PITFALLS #545`）。**
 
 - **2026-11-07 深夜 世代（p46，✅ 上机成功：UEFI 路径真起内核）**：
   `p46` = `p45` + `R41-noebdump`（删掉 `SbDumpLogNoBs("posteb")` 整段 —— p45 实锤 EB 之后
   `BlkIo->WriteBlocks` 读出 0 ⇒ `blr 0`；并给 `PreparePlatformHardware()` 加 `pph-go`/`pph-ok`）。
   配方 `p46-recipe.txt`；镜像 `out/r21-sbstop-p46/uefi-preamble46-r1.img`（`e78b86bc…`）；
-  上机账/证据 `reports/uefi-p46-kernel-boot-success-20261107.md`。**纪律：UEFI 路径必须
+  上机账/证据 `archive/20261219-reports-old/uefi-p46-kernel-boot-success-20261107.md`。**纪律：UEFI 路径必须
   `fastboot boot` 之后再发 `fastboot continue`；且内核 cmdline 来自 `boot_b` 头部，
   `sbstop=`/`sbprobe=` 走这条路无效（`PITFALLS #547`）。**
 
@@ -172,7 +172,7 @@
   （`APRIORI.inc` + `DXE.dsc.inc` 同步注掉 —— 只改 `DXE.inc` 会被 APRIORI 拉回 FV，单变量白做）。
   真因 = `SdccDxe` 抢初始化 SD 主控（`8804000.mmc`）→ 内核接手 `mmc0: ADMA error` → 整机硬复位。
   配方 `p58-recipe.txt`（76）；镜像 `out/r21-sbstop-p58/uefi-preamble58-r1.img`（`d76ede27…`）；
-  报告 `reports/uefi-p58-sdccdxe-handoff-success-20261107.md`；坑 `PITFALLS #554/#555`。
+  报告 `archive/20261219-reports-old/uefi-p58-sdccdxe-handoff-success-20261107.md`；坑 `PITFALLS #554/#555`。
   ⚠ 摘任何 DXE 件都要三处清单同步（`APRIORI.inc`/`DXE.inc`/`DXE.dsc.inc`）。
 
 ## 2. 重建与"可复现"的精确含义

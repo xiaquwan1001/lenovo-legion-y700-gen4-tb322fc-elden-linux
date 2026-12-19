@@ -1,8 +1,8 @@
 #!/bin/bash
-# RETIRED 2026-11-27：T14 Mobian 换根重建 recipe 可执行化，T14 已收口，配方权威在 reports/t14-userland-recipe-20261111.md §3；配方：reports/t14-userland-recipe-20261111.md；可复核：reports/scripts-index-20261120.md
+# RETIRED 2026-11-27：T14 Mobian 换根重建 recipe 可执行化，T14 已收口，配方权威在 archive/20261219-reports-old/t14-userland-recipe-20261111.md §3；配方：archive/20261219-reports-old/t14-userland-recipe-20261111.md；可复核：archive/20261219-reports-old/scripts-index-20261120.md
 # t14-rebuild.sh — T14「Mobian 换根重建 recipe」可执行化（2026-11-13，主机侧，零设备动作）
 #
-# 依据：reports/t14-userland-recipe-20261111.md §3（P0 → R1 → R2 → R3 → R4）。
+# 依据：archive/20261219-reports-old/t14-userland-recipe-20261111.md §3（P0 → R1 → R2 → R3 → R4）。
 # 前提已过时项不再检查（ELF 源码缺口已于 0e60a55 关闭，ok=7/missing=0）。
 #
 # 用法：
@@ -11,7 +11,7 @@
 #
 # D1–D5（部署到 Mobian 根 + 功能验收）**待上机**，不在本脚本（C-U8）。
 #
-# 需人决策的 4 项（见 reports/t14-userland-recipe-20261111.md §4；本脚本不做裁决）：
+# 需人决策的 4 项（见 archive/20261219-reports-old/t14-userland-recipe-20261111.md §4；本脚本不做裁决）：
 #   D-1 diff=4 验收口径：eldroid-sensord/ffrumble/elden-ime-focusd/reboot2 重编 sha 与设备件
 #       不一致；是否对 ffrumble（纯重写件）再做一轮上机 A/B 命中数回归（建议：做）。
 #   D-2 musl 备选分支去留：waydroid-sensord.sh --target=musl 从未真跑；换根已定案，建议保留并

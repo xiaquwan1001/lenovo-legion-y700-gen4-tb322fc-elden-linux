@@ -6,7 +6,7 @@
 >
 > 手段 = **零写盘 + 一次 `reboot`**：不改设备配置、不刷任何槽、不动内核。全部原始读数落
 > `reports/d-reboot-20261205/`（18 份）。真因与本轮 mask 的逐条命令见
-> `reports/dual-dm-gdm-greetd-20261204.md`、`PITFALLS #836`。
+> `archive/20261219-reports-old/dual-dm-gdm-greetd-20261204.md`、`PITFALLS #836`。
 
 ## 0. 一句话结论
 

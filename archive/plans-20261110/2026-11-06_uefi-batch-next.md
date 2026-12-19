@@ -1,10 +1,10 @@
 > **2026-11-06 22:40 执行完毕（本文件已兑现）**：H1/H2 已建（`20261106R17-faulthandler-image` / `R18-rehook-exception`），
 > D1/D2 两发已打（p25 无输出、p26 命中），**问题不在「哪个驱动」而改判**：PC 在 `LinuxLoader` 自己的 `SerialPortWrite` 内。
-> 结果与更正见 `reports/uefi-flt-attribution-20261106.md`；**下一批执行单 = 本文件 §7**（p27：帧缓冲控制台硬边界 + 清剩余未门控屏显写）。
+> 结果与更正见 `archive/20261219-reports-old/uefi-flt-attribution-20261106.md`；**下一批执行单 = 本文件 §7**（p27：帧缓冲控制台硬边界 + 清剩余未门控屏显写）。
 
 # 2026-11-06 夜 UEFI 下一批（p25/p26）：把崩溃 PC 落到模块名，再决定「剔除驱动」还是「跳内核调用约定」
 
-> 入口前提：读 `reports/uefi-day-20261106-digest.md`（当日 4 段推进 + 5 条作废）。
+> 入口前提：读 `archive/20261219-reports-old/uefi-day-20261106-digest.md`（当日 4 段推进 + 5 条作废）。
 > 不可动摇的三条：真件**默认静默**（R12）、**一会话一发**（82 MB）、每轮崩后核 `slot info`（`PITFALLS #525`）。
 > 预算：主机侧 ~2 h，上机 **2 发**（≤15 min，需用户在机旁 + 至多 1 次断电）。
 

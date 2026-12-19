@@ -1,6 +1,6 @@
 # elden 板 DTS v11 备料（**只有 cover/changelog 文本，无 DTS 改动**，未投递）
 
-> 来源裁决：`reports/dts-v10-sashiko-20261126.md` §5（选 (A)：不改 DTS，把拆分计划写进下一版 cover/changelog）。
+> 来源裁决：`archive/20261219-reports-old/dts-v10-sashiko-20261126.md` §5（选 (A)：不改 DTS，把拆分计划写进下一版 cover/changelog）。
 > 上一代（已投、只读）：`../elden-dts-v10-20261126/`。
 
 ## 为什么这个目录里没有 patch

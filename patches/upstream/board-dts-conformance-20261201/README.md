@@ -1,8 +1,8 @@
 # board-dts-conformance-20261201 — T82 第二件：45 条诊断的安全子集 patch 草案
 
 > **Status: draft only — 不投递、不 commit。** 台账 = `versions/dt-conformance-ledger.tsv`（45 行 = run C 诊断逐条）；
-> 审计报告 = `reports/driver-dt-upstream-conformance-20261201.md`（§2.1/§2.2 诊断分类）；
-> 本轮报告 = `reports/t82-dt-conformance-ledger-20261201.md`。
+> 审计报告 = `archive/20261219-reports-old/driver-dt-upstream-conformance-20261201.md`（§2.1/§2.2 诊断分类）；
+> 本轮报告 = `archive/20261219-reports-old/t82-dt-conformance-ledger-20261201.md`。
 
 ## 0. 三问门（写任何一行代码前，人工判定）
 

@@ -23,7 +23,7 @@
 | **b** | phosh/phoc：`!2018`/`!2013`/`phoc#125`/`phosh#1165` 只读跟进 + T28 IME relay 断点函数级定因（源码级），有评审则出改版并过真构建 | impl-worker:custom.ustc-pool/ustc-qwen | `wt/t84-rotation-suggest/**`、`patches-userland/phoc-ime-popup-20261129/**`、`reports/{phosh,phoc,t28}-r69-*.md`、`build/phosh-fork-*` | `gate.sh --lane b` | 无设备；GitLab 读走 IPv6；真构建用 `sudo -n /usr/local/sbin/elden-chroot-build`；`build-slot` |
 | **c** | droidloom：上游现查（>63 / #106 / #100 / 新 issue）+ T110 台账复核 + T73 旋转判据脚本化（`--check`/`--selftest`，供设备 lane 复跑） | android-compat:custom.ustc-pool/ustc-dsf | `scripts/droidloom-rotation-check.sh`（新）、`reports/droidloom-*-r69-*.md`、`out/droidloom-r69/**` | `gate.sh --lane c` | 无设备（只读 GitHub `gh`）；不 push |
 | **d** | limbus 反作弊路线裁决 + G2 C2 完整性（PI/SafetyNet/Widevine）取证面与命令清单 | android-compat:custom.ustc-pool/ustc-dsf | `reports/{limbus-g2-integrity,limbus-verdict}-r69-*.md`、`out/limbus-r69/**` | `gate.sh --lane d` | 无设备（读仓内报告 + apk/工具）；需设备项写成 `TASKS/HUMAN.md` 候选句 |
-| **e** | 设备 lane（独占锁）：T73 旋转复测（cell 61 基线）+ cell 完整性现状只读读数 | physical-exec:custom.ustc-pool/ustc-glm | `reports/droidloom-rotation-r69-*.md`、`out/dl-rot-r69/**`、`scripts/device-*`（只修 bug）、`patches/local/droidloom-*`（仅备份记录） | `gate.sh --lane e` | **独占设备**（`scripts/device-lock.sh` / `device-job.sh`）；**零写盘**；`wlr-randr`/`droidloomctl` 形态按 `reports/droidloom-7479-device-20261204.md` §2 坑；改动前备份、收尾还原 |
+| **e** | 设备 lane（独占锁）：T73 旋转复测（cell 61 基线）+ cell 完整性现状只读读数 | physical-exec:custom.ustc-pool/ustc-glm | `reports/droidloom-rotation-r69-*.md`、`out/dl-rot-r69/**`、`scripts/device-*`（只修 bug）、`patches/local/droidloom-*`（仅备份记录） | `gate.sh --lane e` | **独占设备**（`scripts/device-lock.sh` / `device-job.sh`）；**零写盘**；`wlr-randr`/`droidloomctl` 形态按 `archive/20261219-reports-old/droidloom-7479-device-20261204.md` §2 坑；改动前备份、收尾还原 |
 | **f** | D10 通信（常设）：邮件增量 + 我方 GitLab/GitHub 线程回复态势 + bot-review 一次 + B14 12-10 前置复核（**不实发**） | mail-io:custom.ustc-pool/ustc-dsf | `out/mail-20261209/**`（只读优先）、`out/gitlab-20261209-r69/**`、`reports/{d10-monitor,comm-lane}-r69-*.md`、`versions/bot-review-sent-mids.tsv`（只经脚本） | `gate.sh --lane f` | 无设备；零实发；GitLab 读走 IPv6 |
 
 **禁止面（全部 lane）**：不 `git push`、不 `git commit`（L0 统一）；不改 `INDEX.md` / `TASKS/**` / `PITFALLS/**` / `AGENTS.md` / `versions/`（除 lane f 经脚本写的台账行）；
@@ -52,7 +52,7 @@
 4. 有 Soong/构建需求一律写「需 AOSP 树」判词，不假装编过。
 
 ### d — limbus 反作弊 + G2 完整性（判词与取证面，不碰设备）
-1. 结论输入：`reports/limbus-appsealing-static-r49-20261208.md`（免重编路 = 0）、`TASKS/next/T57.md`（已收口）、`TASKS/ANDROID-COMPAT.md` §1 C2、`reports/c3-pi-tiers-closeout-20261110.md`、`reports/android-compat-route-decision-20261128.md`。
+1. 结论输入：`reports/limbus-appsealing-static-r49-20261208.md`（免重编路 = 0）、`TASKS/next/T57.md`（已收口）、`TASKS/ANDROID-COMPAT.md` §1 C2、`archive/20261219-reports-old/c3-pi-tiers-closeout-20261110.md`、`archive/20261219-reports-old/android-compat-route-decision-20261128.md`。
 2. 产出 A：**limbus 路线裁决**——把「还剩哪几条路（重建 image 的 identity/props 面、cell mount 面、GMS/完整性面、放弃）」各写清：代价、判据、**推翻条件**，并给一条**推荐 + 一条不做**（不许含糊「以后再说」）。
 3. 产出 B：**G2 C2 完整性取证面清单**——Play Integrity / SafetyNet / Widevine 在 droidloom 上「现在能测什么、用什么命令测、读数落在哪」；对本机已装 cell 的 GMS/DRM 现状只写「待 e lane 读数」的占位，不臆测数值。
 4. 需要人/需设备的事项各写一行候选（给 L0 收口进 `TASKS/HUMAN.md`，lane 自己不写该文件）。
@@ -62,7 +62,7 @@
 1. 起点读数（改前）：`droidloomctl status`、`grep -o '"release": [0-9]*' /usr/share/droidloom/package.json`、`wlr-randr --json`（transform/scale/enabled）、`loginctl list-sessions`、`ps -eo comm` 计数。
 2. T73 旋转复测（cell 61 基线；2026-12-04 的阻塞 = base ≤49 已解除）：开一枚窗口、`wlr-randr --output DSI-1 --transform normal` ↔ `90`，读 `dumpsys window displays` 的 Android 显示尺寸、窗口 `mBounds`、`xdg_toplevel.configure` 行数（presenter `WAYLAND_DEBUG=1` 或轮转日志）、`grim` 截图；判据 = **是否非等比拉伸 / 旧方向窗口**，每步贴原始读数；**阴性对照** = 改回原 transform 后现象复原。
 3. 完整性只读读数（喂 d lane）：`dumpsys media.drm`（DRM 安全级别/GMS Widevine 等级）、`pm list packages | grep -Ei 'gms|vending|gmscore'`、`getprop | grep -Ei 'attest|tee|verifiedboot'`、`dumpsys package com.google.android.gms | head`（只读取值）。
-4. 写盘纪律：`window-mode` 改配置必须 **先备份 → 记忆属主 1001 → 收尾逐字节还原**（`reports/droidloom-7479-device-20261204.md` §2 坑）；不重装、不清数据、不改 slot、不重启设备；需要重启就说「需用户许可」。
+4. 写盘纪律：`window-mode` 改配置必须 **先备份 → 记忆属主 1001 → 收尾逐字节还原**（`archive/20261219-reports-old/droidloom-7479-device-20261204.md` §2 坑）；不重装、不清数据、不改 slot、不重启设备；需要重启就说「需用户许可」。
 5. 收尾：`device-ctl who` 回 vk200、`slot-switch.sh status` 记读数、离散读数落 `out/dl-rot-r69/`。
 
 ### f — D10 通信（零实发）

@@ -47,7 +47,7 @@
 | 2 | **T74** | 把 `wp_navigation_intent_v1` interface XML RFC 定稿（草案已在树，缺的是规范自检 + 提交稿） | `wayland-scanner client-header patches/upstream/wayland-navigation-intent-20261129/xdg-nav-v1.xml /tmp/t.h` | scanner 三连（client-header / server-header / private-code）全 rc=0；`README-rfc.md` 补齐 7 组查重结论；产出可直接投的 RFC 文本（**投递仍需 §7 呈批**） | 1–2 h |
 | 3 | **T107** | ATL OpenSLES 面「shim 转正」：把默认链 1→5 的 step 5 判据跑成常态门 | `bash scripts/atl-p0-build.sh --step 5` | `--check` 缺项=0 / rc=0；默认链 1→5 全绿；阴性对照（撤掉 libopensles）必红 | 0.5–1 d |
 | 4 | **B13** | 把 U1 a 槽 SUSFS root 内核的**唯一现存源**（GitHub artifact，有保留期）下载归档 + 记 sha256 | `gh api repos/xuqianhui/tb322fc-r2-kernel-public-build/actions/artifacts --jq '.artifacts[]|{name,size_in_bytes,expired}'` | `out/`（或 `~/elden-cache`）落 65 490 924 B 件 + `sha256` 记账行；台账 B13 转 done；随后可 disable workflow | 30 min |
-| 5 | **T69** | GPU/内核差量落地：3 枚已 `git apply --check` 通过的草案真编一次（此前「未编译、未上机」） | `git -C /tmp/w740 log --oneline -1 && ls reports/t69-gpu-rc4-replay-20261203.md` | 草案对基树 `git apply` rc=0 + 单对象编译 0 warning；`a8xx_catalog.c` 删除行数与台账 A 类一致（~330 行的对应子集） | 3–4 h |
+| 5 | **T69** | GPU/内核差量落地：3 枚已 `git apply --check` 通过的草案真编一次（此前「未编译、未上机」） | `git -C /tmp/w740 log --oneline -1 && ls archive/20261219-reports-old/t69-gpu-rc4-replay-20261203.md` | 草案对基树 `git apply` rc=0 + 单对象编译 0 warning；`a8xx_catalog.c` 删除行数与台账 A 类一致（~330 行的对应子集） | 3–4 h |
 
 备选（同样可自主，排在 top 5 之后）：**G-E3a**（查上游 GTK GitLab 是否已有 `show_input_panel()` issue，30–45 min，只读）、**stevia layout/0006**（投前草稿 + 自检，1–2 h）。
 

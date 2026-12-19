@@ -1,7 +1,7 @@
 # U1 — gmobile：新增 `lenovo,elden` 显示面板条目（T29 U1 / T33）
 
-> **来源**：`reports/phosh-gestures-assessment-20261128.md` §4.4 + §6（U1）、`reports/gmobile-panel-entry-prep-20261128.md`（素材）、
-> `reports/phosh-replies-20261128.md` §2.1（维护者回复后的改写）。
+> **来源**：`archive/20261219-reports-old/phosh-gestures-assessment-20261128.md` §4.4 + §6（U1）、`archive/20261219-reports-old/gmobile-panel-entry-prep-20261128.md`（素材）、
+> `archive/20261219-reports-old/phosh-replies-20261128.md` §2.1（维护者回复后的改写）。
 > **状态**：**已提交（不是待投件）**。上游 **`World/Phosh/gmobile` !131**，`opened` / `draft=false`，
 > sha `4865aa8de663cd51be06c1e91da7c51de4b5338f`，2 notes，`updated_at 2026-11-28T09:39:36Z`
 > （本目录 2026-11-29 现查 GitLab API 复核，见 §6）。
@@ -18,7 +18,7 @@
   **运行时丢 JSON 无效**，只能重编 `libgmobile` 或上游收录。
 
 本机 compat = `lenovo,elden`；设备侧 `libgmobile0 0.3.1-1` 内置 display-panels **26 条**、上游 `main` **38 条**，
-`grep -iE "lenovo|elden|8750"` **零命中**（`reports/phosh-gestures-assessment-20261128.md` §4.4）。
+`grep -iE "lenovo|elden|8750"` **零命中**（`archive/20261219-reports-old/phosh-gestures-assessment-20261128.md` §4.4）。
 
 ## 2. 现状证据（本仓实测/取证）
 
@@ -28,7 +28,7 @@
 | 分辨率 | 1904 × 3040（竖） | `/sys/class/drm/card0-DSI-1/modes` |
 | 圆角半径 | **80 px（四角相同）** | 原厂 Android persist dump：`backup/HA2EXB0E-16+512/unique/part-persist.bin` 里 `RoundedCorner{position=TopLeft, radius=80, center=Point(80,80)}` ×4（同一 dump 还有 `1904 x 3040`、`density 640`） |
 | 无开孔 | `cutouts: []` | 官方「无开孔」+ cell 侧 `dumpsys window` 的 `mDisplayCutout` 为空 |
-| 有效显示区 | 118.6 × 189.4 mm（由 8.8" 对角 + 16:10 推算，误差 <1%） | `reports/gmobile-panel-entry-prep-20261128.md` §2 |
+| 有效显示区 | 118.6 × 189.4 mm（由 8.8" 对角 + 16:10 推算，误差 <1%） | `archive/20261219-reports-old/gmobile-panel-entry-prep-20261128.md` §2 |
 | 键形态（0.3.1 vs main） | 本机 0.3.1 = 标量 `border-radius`；上游 `main` = `corner-radii: [4 值]` | `strings libgmobile.so.0` 对照 `fairphone,fp5.json` |
 
 ## 3. 拟改文件与函数
@@ -53,7 +53,7 @@
 ```sh
 # 上游侧（结构合法 + 被 catalog 收进）
 curl -sS --noproxy '*' "https://gitlab.gnome.org/api/v4/projects/22559/repository/files/data%2Fdevices%2Fdisplay-panels%2Flenovo%2Celden.json/raw?ref=lenovo-elden-panel"
-# 本机侧（重编 libgmobile 后，见 reports/gmobile-t34-build-deploy-20261128.md）
+# 本机侧（重编 libgmobile 后，见 archive/20261219-reports-old/gmobile-t34-build-deploy-20261128.md）
 ssh elden 'gresource list /usr/lib/aarch64-linux-gnu/libgmobile.so.0 | grep -i "lenovo,elden"'
 ssh elden 'gsettings get sm.puri.phosh shell-layout'      # 需 = 'device' 才会走 get_corner_shift
 ssh elden 'journalctl -b --user -u phosh | grep -i "border.radius\|corner"'
@@ -71,7 +71,7 @@ ssh elden 'journalctl -b --user -u phosh | grep -i "border.radius\|corner"'
 ### Q2 — 是否上游已在做（in-flight）
 
 **没有别人在做这台设备**。`!131` 是**我们自己的** MR（作者 `xuqianhui1001`），
-维护者 Guido 已回复（`2026-11-28T08:43Z`，见 `reports/phosh-replies-20261128.md` §1）：
+维护者 Guido 已回复（`2026-11-28T08:43Z`，见 `archive/20261219-reports-old/phosh-replies-20261128.md` §1）：
 「Is this AI generated? … Please compare your MR to what others in the same area do and adjust commit message and MR description accordingly」
 ⇒ 已按该口径改 commit（`display-panels:` → `data:`、补 `Signed-off-by`/`Assisted-by`/`Part-of`、描述压到 3 行，新 sha `4865aa8`）并回帖 `2949022`。
 **现状态 = 等 review**，无我方新动作。

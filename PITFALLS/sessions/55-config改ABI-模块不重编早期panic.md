@@ -44,11 +44,11 @@
    **镜像 UTS 必须在 `/lib/modules/<UTS>` 存在，且早期模块（`coresight` 等）的 md5 与本次构建产物一致**，
    否则拒绝出镜像。这与 #293（RAM 起新内核不部署模块树 ⇒ 无 DRM）是同一个坑的两副面孔。
 - 归因纪律：看到「只加了个开关就启动即死」，**先问这个开关改不改结构体布局**，
-   而不是去读那个子系统的代码找 bug。vk128/vk129 的原报告（`reports/suspend-enable-vk128-vk129-fail-20261018.md` §2）
+   而不是去读那个子系统的代码找 bug。vk128/vk129 的原报告（`archive/20261219-reports-old/suspend-enable-vk128-vk129-fail-20261018.md` §2）
    就是因为漏了这一步，把 ABI 失配误判成「suspend 代码本身启动即死」，白等了 2 天。
 - 强烈建议开 `CONFIG_MODVERSIONS=y`：能把这类失配从「随机 panic」变成「加载时明确报 CRC 不匹配」。
 
-**证据**：`reports/suspend-panic-rootcause-20261020.md`、`reports/artifacts/vk129-panic-screen-20261020.txt`
+**证据**：`archive/20261219-reports-old/suspend-panic-rootcause-20261020.md`、`reports/artifacts/vk129-panic-screen-20261020.txt`
 
 ---
 
@@ -112,4 +112,4 @@ systemd 按 `BindsTo` **正常停止** service；而 `Restart=always` **只覆�
 - 解包后**断言 `.ko` 数量**（本项目 1497）与关键模块存在，不靠「tar 返回 0」；
 - ssh 长命令加 `ServerAliveInterval=15` —— 大 tar 解包会断连（首次断在 1197/1497）。
 
-**证据**：`reports/vk129-abi-fix-verified-20261020.md`、`reports/artifacts/vk129-abi-fix-verified-20261020.txt`
+**证据**：`archive/20261219-reports-old/vk129-abi-fix-verified-20261020.md`、`reports/artifacts/vk129-abi-fix-verified-20261020.txt`

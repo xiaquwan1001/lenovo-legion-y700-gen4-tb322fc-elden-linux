@@ -11,7 +11,7 @@
 
 ## 1. 为何是这个形状
 
-四条形状结论来自 `reports/gesture-protocol-references-20261201.md` §4，并与已发出的
+四条形状结论来自 `archive/20261219-reports-old/gesture-protocol-references-20261201.md` §4，并与已发出的
 `out/mail-20261201/fdo-343-note-2.md` 正文一致（三阶段、阈值不进协议、per-surface 投递 + per-toplevel 状态）：
 
 | 决定 | 落点 | 理由（一句话） |
@@ -47,7 +47,7 @@
   二是同一 toplevel 下可能有多个 surface 需要收事件，绑到 xdg_toplevel 会把投递面搞错。
 - phoc `phoc_layer_surface_effects_unstable_v1`（Phosh 私有）：标准协议缺位时的过渡实现，
   本协议是它的上游化替代方向（不是替代它的全部语义，只覆盖返回意图）。
-- 被否决路线（keysym `XF86Back`、toolkit 自处理）：判据见 `reports/gesture-protocol-references-20261201.md` §2/§3。
+- 被否决路线（keysym `XF86Back`、toolkit 自处理）：判据见 `archive/20261219-reports-old/gesture-protocol-references-20261201.md` §2/§3。
 
 ## 4. 验证命令（本机实测，可直接复跑）
 

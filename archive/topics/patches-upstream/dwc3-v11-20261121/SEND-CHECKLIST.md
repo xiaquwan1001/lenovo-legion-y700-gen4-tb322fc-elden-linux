@@ -140,7 +140,7 @@ for p in /home/xuqianhui/y700-elden/patches/upstream/dwc3-v11-20261121/v11-000{1
 ## 4. v11 相对 v10 已闭合的评审（sashiko v10 三条 + krzk 一条）
 
 sashiko 于 **2026-11-21T02:33/02:40Z** 对 v10 回 3 封（v10 是 02:21Z 投的，晚 12–19 分钟），
-**不在** `reports/mail-inbox-20261121.md` 的窗口内（该报告截到 02:00Z）⇒ 本轮新增发现：
+**不在** `archive/20261219-reports-old/mail-inbox-20261121.md` 的窗口内（该报告截到 02:00Z）⇒ 本轮新增发现：
 
 | 来源 MID | 级别 | 意见 | v11 处置 | 判据 |
 |---|---|---|---|---|

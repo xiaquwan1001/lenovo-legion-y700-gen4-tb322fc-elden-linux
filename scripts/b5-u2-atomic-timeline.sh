@@ -1,10 +1,10 @@
 #!/bin/bash
-# RETIRED 2026-11-27：B5/U2 原子回调时序取证门，一次性取证，判据在 reports/b5-per-soc-cfg-design-20261027.md；可复核：reports/artifacts/tablet-offload-20261030/l2a-dep-grep-3.log
+# RETIRED 2026-11-27：B5/U2 原子回调时序取证门，一次性取证，判据在 archive/20261219-reports-old/b5-per-soc-cfg-design-20261027.md；可复核：reports/artifacts/tablet-offload-20261030/l2a-dep-grep-3.log
 # b5-u2-atomic-timeline.sh — M6/B5 **U2** 取证门：原子回调时序（零写盘、可复跑）
 #
 # 背景：B5（bonded-DSI per-SoC cfg）把厂商非原子桥回调 `.enable/.disable` 映射到
 # 7.3 的 `.atomic_pre_enable/.atomic_enable/.atomic_disable/.atomic_post_disable`。
-# 这个映射**静态判不了**（`reports/b5-per-soc-cfg-design-20261027.md` §1 第 9 项）：
+# 这个映射**静态判不了**（`archive/20261219-reports-old/b5-per-soc-cfg-design-20261027.md` §1 第 9 项）：
 # 唯一判据是现场时间线——「面板 prepare 必须夹在 pre_enable 与 enable 之间」这类顺序。
 #
 # 判据（任一不满足 ⇒ rc=1）：

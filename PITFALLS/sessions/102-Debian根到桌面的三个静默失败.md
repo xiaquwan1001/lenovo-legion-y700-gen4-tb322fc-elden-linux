@@ -69,7 +69,7 @@ qbootctl[433]: No slots found, is this an A/B device?
 
 ## 证据
 
-- `reports/m6-switch-root-breakpoint-resolved-20261026.md` §8
+- `archive/20261219-reports-old/m6-switch-root-breakpoint-resolved-20261026.md` §8
 - `linux17:/var/log/journal/*/system.journal`（可 `chroot <root> journalctl -D /var/log/journal` 读）
 - `rootfs/debian/stage.sh`（门禁 D2/I）、`rootfs/debian/install-overlay.sh`（#423 固化）
 - `packaging/elden-userland/hooks/greetd.pre`、`files/usr/local/sbin/{net-up.sh,qbootctl-mark.sh}`

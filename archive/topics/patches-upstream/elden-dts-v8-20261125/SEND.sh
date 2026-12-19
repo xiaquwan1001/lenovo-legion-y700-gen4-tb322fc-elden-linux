@@ -7,7 +7,7 @@
 # 与 v7 的差别只有 cover + 新增 1/2：
 #   · 2/2 的 diff 段与 v7 逐字节相同（本脚本第 2 步现场 cmp）
 #   · 1/2 = qcom.yaml 加 `lenovo,elden`（v7 漏的那一行；dtbs_check 缺它直接判根节点不合法）
-#   · cover 必含「supersedes Pengyu Luo v2 + 2026-10-25 移交」段（`reports/dup-check-20261125.md` 附节）
+#   · cover 必含「supersedes Pengyu Luo v2 + 2026-10-25 移交」段（`archive/20261219-reports-old/dup-check-20261125.md` 附节）
 #
 # 用法：
 #   bash SEND.sh                 # dry-run：件数/编号 + 与 v7 同内容 + cover 必含段 + send-email --dry-run

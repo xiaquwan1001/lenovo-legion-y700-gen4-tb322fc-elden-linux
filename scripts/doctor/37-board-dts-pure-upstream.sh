@@ -1,7 +1,7 @@
 #!/bin/bash
 # 37-board-dts-pure-upstream.sh — §37 纯上游 schema 下的板级 DTS 诊断数门（T82 第一件）。
 #
-# 立此节的原因（2026-12-01）：reports/driver-dt-upstream-conformance-20261201.md §2 量化了
+# 立此节的原因（2026-12-01）：archive/20261219-reports-old/driver-dt-upstream-conformance-20261201.md §2 量化了
 #   「合规 ≠ 完整」—— 日常线 dtbs_check 只报 1 条，是因为树里自带 6 个新 binding + 改过 18 个
 #   binding 把 44 条 schema 诊断兜住了；换回上游原样 schema 是 45 条。那组数字当时是手敲脚本得到
 #   的，没有门：本地 binding 再放宽一条、或多带一个私有 binding，现有门（gate-upstream-dtbs G4）

@@ -8,7 +8,7 @@
      Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 
 时，续行上的收件人**会被静默丢掉**（dry-run 只报「收件人合计: 4 个」而不报错）。
-`reports/upstream-status-20261113.md` 里「dry-run 已过」只核了行数与 ASCII，没核收件人集合。
+`archive/20261219-reports-old/upstream-status-20261113.md` 里「dry-run 已过」只核了行数与 ASCII，没核收件人集合。
 
 本工具不做发送，只比对三种视角：
   A. RFC 合规解析（`email.message_from_bytes`，认折行）——「本该发给谁」；

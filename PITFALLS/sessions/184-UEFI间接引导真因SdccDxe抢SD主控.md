@@ -1,7 +1,7 @@
 # #554 · UEFI 间接引导「交棒后 ~4 s 整机硬复位」的真因 = `SdccDxe` 抢初始化 SD 主控
 
 - 日期：2026-11-07（深夜·三，G1-29，U2 `HA2EXB0E`，p58 一发闭环）
-- 发现场景：`reports/uefi-p58-sdccdxe-handoff-success-20261107.md`
+- 发现场景：`archive/20261219-reports-old/uefi-p58-sdccdxe-handoff-success-20261107.md`
 
 ## 现象链
 

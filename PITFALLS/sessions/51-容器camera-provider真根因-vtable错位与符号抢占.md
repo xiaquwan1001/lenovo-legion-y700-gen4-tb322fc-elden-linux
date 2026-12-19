@@ -3,7 +3,7 @@
 > 设备 vk127，Waydroid 1.6.2 MAINLINE（`TQ3A.230901.001`，VNDK 33）。上一会话把 C5 ②b 卡在
 > 「provider 注册成功后首笔 binder 事务 SIGSEGV」，并把原因记成含糊的「工具链 ABI 不一致」。
 > 本轮把三层**独立**缺陷全部指名并修掉，provider 首次 **`init.svc…= running`**（不再 crash-loop）。
-> 报告：`reports/waydroid-camera-provider-64bit-20261018.md`；构建脚本 `dl-cam/build-cam-provider.sh`。
+> 报告：`archive/20261219-reports-old/waydroid-camera-provider-64bit-20261018.md`；构建脚本 `dl-cam/build-cam-provider.sh`。
 
 ## #344 「`BHwBinder::transact` 崩在 `pc=0xffffffffffffffe0`」= 容器 `IBinder` 比 AOSP 多一个虚函数
 
@@ -199,7 +199,7 @@
 - 且 **suspend 假设已被能力级排除**：本机 `CONFIG_SUSPEND=n`（`/sys/power/state` 空、无 `mem_sleep`），
   20 份历史 `patches/config-*` 里只有 1 份开启过（vk128，上机即死、从未成为基线）；
   `ScreenSaver.SetActive(true)` 只走 DPMS，与 `PM_SUSPEND` 是不同子系统。
-  ⇒ 排除项靠**能力/存档证据**，不必再跑实验（`reports/q24-suspend-hypothesis-excluded-20261019.md`）。
+  ⇒ 排除项靠**能力/存档证据**，不必再跑实验（`archive/20261219-reports-old/q24-suspend-hypothesis-excluded-20261019.md`）。
 - 现在的口径：**未解**，但**「在位即常态掉电」不再当既成事实**；「镜像血统」是唯一受实测支持的候选，
   需 **N5b**（vk64 上 n≥5）或 **N6'**（vk127 上反向加回 7.2 payload 子集二分）定性。
   **日常仍默认零相机模块 + `cam-mode.sh on/off`**（安全策略，不是判决），

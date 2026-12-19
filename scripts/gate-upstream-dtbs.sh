@@ -23,7 +23,7 @@
 #   1 = 有门红
 #   2 = 输入/环境不满足（系列目录/补丁/基线/工具缺失等，一门都没跑成）
 #
-# 判绿口径（与 reports/upstream-readiness-audit-20261201.md §2 一致）:
+# 判绿口径（与 archive/20261219-reports-old/upstream-readiness-audit-20261201.md §2 一致）:
 #   - checkpatch 只看 ERROR：`added, moved or deleted file(s), does MAINTAINERS
 #     need updating?` 这类 W 是 v7–v10 同款提示，不修也不判红（计数照打）。
 #   - dtbs_check 不看 rc：`scripts/Makefile.dtbs:cmd_dtb_check` 末尾 `|| true`（PITFALLS #696），

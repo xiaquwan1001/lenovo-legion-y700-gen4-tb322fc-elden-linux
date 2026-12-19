@@ -17,5 +17,5 @@
   "note": "handoff-witness: boot.txt/FAILED-usb; post mode=linux boot_id=# ssh post 2026-11-07T19:59:22+08:00",
   "verdict_tag": "absent",
   "verdict_final": "ABLBOOT_NOTAG",
-  "correction": "verdict 字段为旧判据（fastboot 无应答/USB 消失）写的候选值，不代表结论；本轮改为必须看内核 cmdline 是否含 elden_bootpath=uefi。结论见 reports/uefi-p49-p50-cmdline-witness-20261107.md"
+  "correction": "verdict 字段为旧判据（fastboot 无应答/USB 消失）写的候选值，不代表结论；本轮改为必须看内核 cmdline 是否含 elden_bootpath=uefi。结论见 archive/20261219-reports-old/uefi-p49-p50-cmdline-witness-20261107.md"
 }

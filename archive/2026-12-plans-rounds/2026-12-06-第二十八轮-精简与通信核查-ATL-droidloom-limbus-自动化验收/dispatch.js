@@ -52,7 +52,7 @@ const d = COMMON + "\n\n" + [
 
 const e = COMMON + "\n\n" + [
   "你是 lane e = limbus 反作弊单变量矩阵（设备，只读优先；设备 lane 第一棒，后接 f、g）。",
-  "起点（先读）：TASKS/next/T57.md 最后两节（R0/R1 否证 + ro.product.name 单键阴性）、reports/limbus-single-key-20261205.md（实验步骤/前置门/回滚口径）、reports/t57-r1-mounts-20261130.md。",
+  "起点（先读）：TASKS/next/T57.md 最后两节（R0/R1 否证 + ro.product.name 单键阴性）、reports/limbus-single-key-20261205.md（实验步骤/前置门/回滚口径）、archive/20261219-reports-old/t57-r1-mounts-20261130.md。",
   "设备：本机平板在线（Linux）ssh root@192.168.7.1；cell adb 串 = 10.177.0.2:5555（先 `scripts/device-ctl who` + `adb devices` 确认，所有 adb 一律 -s）。整笔持 `scripts/device-lock.sh -w 300` 或 `scripts/device-job.sh`。",
   "本轮动作：从剩余单键矩阵里挑**下一条**（建议 `ro.build.flavor` 或 `ro.product.device`；fingerprint 前两段有 init 自动派生混淆，若选它须在报告里写清如何隔离）。流程：前置门 `resolve-activity` 能解析 limbus launcher → 只改一个键（补丁出件到 patches-userland/droidloom-single-key-<key>-20261206/，附 ROLLBACK 与改前 sha）→ 重启 cell → `.hkr` 三判据（Root_Detection / ErrCode 20059 / 存活秒数 + Kill Process 计数）→ **逐字节回滚并复验 cell `Android is ready`**。",
   "若某键无法在不破坏 PM 的前提下单改：不要硬来，转为只读取证（kprobe/sched trace 继续收窄），给「下一条该测什么 + 为什么」的判决，同样算完成。",
@@ -63,7 +63,7 @@ const e = COMMON + "\n\n" + [
 
 const f = COMMON + "\n\n" + [
   "你是 lane f = droidloom 代次排障（主机分析 + 设备；设备 lane 第二棒）。",
-  "起点（先读）：TASKS/next/T104.md、reports/droidloom-58-device-20261204.md（三档全挂 + 五步计划）、reports/droidloom-7479-device-20261204.md、scripts/droidloom-{55,57,58,59,61}-upgrade.sh 与 scripts/droidloom-58-vendor-only.sh 的头部说明。",
+  "起点（先读）：TASKS/next/T104.md、archive/20261219-reports-old/droidloom-58-device-20261204.md（三档全挂 + 五步计划）、archive/20261219-reports-old/droidloom-7479-device-20261204.md、scripts/droidloom-{55,57,58,59,61}-upgrade.sh 与 scripts/droidloom-58-vendor-only.sh 的头部说明。",
   "先做主机侧差分（不许先上机乱试）：55 正常 vs 57/58/59/61 的 runtime / base / image 三面逐项对照（版本号、ABI/GLIBC、property 默认值、init 顺序、framework 就绪信号），产出一张「哪一面是唯一变量」的可判决表。",
   "再上机最小变量（每次只改一个维度）：① 官方-only 件；② 只换 runtime、保留 55 vendor/image；③ 非阻塞 ready 判据（journal/adb 独立信号，不用会阻塞 250 s 的 `droidloomctl status` 单次调用）。判据 = `Android is ready` + `adb -s 10.177.0.2:5555 get-state` = device；失败必须走官方脚本自动回滚 55，并复验 55 健康。",
   "设备：ssh root@192.168.7.1；整笔持 scripts/device-lock.sh -w 300；不 pm clear、不写账号、不改 boot/槽位、不解锁桌面。",

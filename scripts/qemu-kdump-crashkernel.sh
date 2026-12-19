@@ -17,7 +17,7 @@
 #
 # 退出码：0 = 两组判据全绿；1 = 判据不符（含负例不符 / 正例不符）；2 = 缺前置。
 #
-# 实测要点（来自 scripts/qemu-full-chain-smoke.sh 与 reports/qemu-usage-survey-20261112.md）：
+# 实测要点（来自 scripts/qemu-full-chain-smoke.sh 与 archive/20261219-reports-old/qemu-usage-survey-20261112.md）：
 #   - `-M virt` 必须 cmdline 带 `acpi=off`（本内核无 CONFIG_ACPI ⇒ build_all_zonelists 空指针 panic）。
 #   - 串口判据只能走 `console=ttyAMA0,115200 earlycon=pl011,0x09000000`（设备的 ttyGS0/efifb 在 virt 上不存在）。
 #   - TCG 无 KVM，单轮 ≈ 35 s；`panic=-1` 让 panic 不自动重启，日志留在原地。

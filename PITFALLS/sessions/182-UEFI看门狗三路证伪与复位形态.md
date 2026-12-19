@@ -1,7 +1,7 @@
 # #552 · UEFI 交棒后 ~4 s 硬复位：三条「关看门狗」的路全证伪，且复位**不是**独立定时器
 
 - 日期：2026-11-07（深夜·二，G1-29，U2 `HA2EXB0E`，四发零写盘）
-- 发现场景：`reports/uefi-p54-p57-wdog-negative-20261107.md`
+- 发现场景：`archive/20261219-reports-old/uefi-p54-p57-wdog-negative-20261107.md`
 
 ## 事实（每条都有 logfs / ramoops / ABL log 证据）
 

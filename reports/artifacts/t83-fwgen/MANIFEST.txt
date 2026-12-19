@@ -1,4 +1,4 @@
-# T83 自造件清单（2026-12-01）—— 见 reports/t83-fwgen-haptic-bdf-20261201.md
+# T83 自造件清单（2026-12-01）—— 见 archive/20261219-reports-old/t83-fwgen-haptic-bdf-20261201.md
 # 生成器: tools/fwgen/aw86927-waveform.py · tools/fwgen/board2-trim.sh
 # 注意: .gitignore 的 reports/artifacts/** 只放行 md/txt/tsv/json/sha256 ⇒ *.bin 不入库，本文件是唯一可入库的记录
 

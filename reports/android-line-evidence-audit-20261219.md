@@ -30,7 +30,7 @@
 
 | # | L3 主张（摘要） | 回查原始证据（文件:行号） | 判定 | 纠正 / 限定（可直接替换 L3 文本） |
 |---|---|---|---|---|
-| 1 | 11-16 夜~11-17 18:53 GPT-minimal 改名 ⇒ ABL `Device Error` | `reports/android-gpt-audit-r111-20261215.md:14,35,114,129`；`reports/bl-stuck-20261118-forensics.md:12` | 证实 | 精确写入时刻[未证实]（`android-gpt-audit-r111-20261215.md:151`）；结论（改名态 vs stock）证实。 |
+| 1 | 11-16 夜~11-17 18:53 GPT-minimal 改名 ⇒ ABL `Device Error` | `reports/android-gpt-audit-r111-20261215.md:14,35,114,129`；`archive/20261219-reports-old/bl-stuck-20261118-forensics.md:12` | 证实 | 精确写入时刻[未证实]（`android-gpt-audit-r111-20261215.md:151`）；结论（改名态 vs stock）证实。 |
 | 2 | 11-17 19:2x T1 只写 88 KiB GPT 回原厂，现象变「ABL 真启动」 | `android-gpt-audit-r111-20261215.md:36,130`；`bl-stuck-20261118-forensics.md:16` | 证实 | — |
 | 3 | 11-17 20:02–20:04 整包原厂线刷 + `fastboot -w`；`linux17`/ESP 被覆盖（Linux 首次被毁） | `android-gpt-audit-r111-20261215.md:37`；`RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md:90,92,94` | 证实[事实] | 数据被物理覆盖/归零的逐区取证[推断]（台账记 `RUNBOOK:94`「EDL 6 点采样全 0 已证」；本复核未复跑）。 |
 | 4 | 11-18 19:0x v1 `super_min` + 旧 `/data` 两发 `boot_completed=1` | `android-gpt-audit-r111-20261215.md:39`；`android-boot-audit-20261122.md:13`；`android-slim-v2-20261119.md:104,165` | 证实 | — |
@@ -74,11 +74,11 @@
 ### ② logfs/旧证据误归因（≥3 次）
 
 - **确证的误归因实例（文档级）**：
-  1. `reports/android-slim-v3-20261119.md:179`：把 logfs 8 MiB 里 9+ 条 `Booting from slot (_a)`（实为**出厂 seg≥1 遗留**）当作「本次 ABL 每次都交内核」⇒ 结论「失败点在 Android 内核/init 之后」。后由 `android-boot-audit-20261122.md:21` 点名推翻。
-  2. `reports/android-a-slot-attempt-20261120.md:44-46`：把 `Shutting Down UEFI Boot Services` 10 条 / 13311 ms 与 11-19「同族」⇒「失败在 EBS 之后」；同报告 `:49` 其实已写「本轮没有新 logfs 条目增量证据」。laneC:17 与 `:202` 明确判该证据链无效。
-  3. `reports/android-a-slot-mech-rejudge-20261121.md:18-19,276,370`：把 logfs「Mission Mode 9/9 / Recovery 0」当 H1 的**反证**；laneC:38 更正为「9 条是出厂遗留，只能当原厂样板，不能当反证」。
+  1. `archive/20261219-reports-old/android-slim-v3-20261119.md:179`：把 logfs 8 MiB 里 9+ 条 `Booting from slot (_a)`（实为**出厂 seg≥1 遗留**）当作「本次 ABL 每次都交内核」⇒ 结论「失败点在 Android 内核/init 之后」。后由 `android-boot-audit-20261122.md:21` 点名推翻。
+  2. `archive/20261219-reports-old/android-a-slot-attempt-20261120.md:44-46`：把 `Shutting Down UEFI Boot Services` 10 条 / 13311 ms 与 11-19「同族」⇒「失败在 EBS 之后」；同报告 `:49` 其实已写「本轮没有新 logfs 条目增量证据」。laneC:17 与 `:202` 明确判该证据链无效。
+  3. `archive/20261219-reports-old/android-a-slot-mech-rejudge-20261121.md:18-19,276,370`：把 logfs「Mission Mode 9/9 / Recovery 0」当 H1 的**反证**；laneC:38 更正为「9 条是出厂遗留，只能当原厂样板，不能当反证」。
   4. `PITFALLS #702`（`PITFALLS/sessions/334-set-active后ABL走recovery-recovery会写BCB.md:1-12`）：其 logfs 证据同源被 #703 更正为「无证据命题」。
-- **不是误归因的**：`reports/android-a-slot-laneC-20261121.md:15-29`（发现/更正者）；`reports/android-a-slot-r110-20261215.md:8,102-110,157`（明确写 seg0 只有 `_b`、a 槽记录被覆盖，未据出厂段下结论）。
+- **不是误归因的**：`archive/20261219-reports-old/android-a-slot-laneC-20261121.md:15-29`（发现/更正者）；`reports/android-a-slot-r110-20261215.md:8,102-110,157`（明确写 seg0 只有 `_b`、a 槽记录被覆盖，未据出厂段下结论）。
 - **判定**：L3「≥3 次」**数量成立**，但 L3 R3 名单「11-20 报告 §3.1、11-21 laneC、12-15 r110」**需纠正**为上面四处（至少 3 个文档实例）。
 
 ### ③ 槽属性/BCB confound
@@ -176,6 +176,6 @@
 ## 5. 来源
 
 - L3：`reports/android-line-history-retrospective-20261219.md`
-- 关键原始件：`reports/android-linux-destroyed-20261218.md`、`reports/android-aslot-process-regression-20261218.md`、`reports/android-aslot-rawdump-rootcause-20261218.md`、`reports/android-aslot-ea-r128-20261217.md`、`reports/android-aslot-root-r121-20261217.md`、`reports/android-boot-recovery-r127-20261217.md`、`reports/android-a-slot-r110-20261215.md`、`reports/android-a-slot-attempt-20261120.md`、`reports/android-a-slot-laneC-20261121.md`、`reports/a-slot-h5-three-way-20261121.md`、`reports/android-a-slot-mech-rejudge-20261121.md`、`reports/android-boot-audit-20261122.md`、`reports/android-gpt-audit-r111-20261215.md`、`reports/bootloader-slotguid-brick-20261121.md`、`reports/bl-stuck-20261118-forensics.md`、`reports/linux-rebuild-plan-20261218.md`、`reports/plugin-exec-acceptance-gaps-20261218.md`
+- 关键原始件：`reports/android-linux-destroyed-20261218.md`、`reports/android-aslot-process-regression-20261218.md`、`reports/android-aslot-rawdump-rootcause-20261218.md`、`reports/android-aslot-ea-r128-20261217.md`、`reports/android-aslot-root-r121-20261217.md`、`reports/android-boot-recovery-r127-20261217.md`、`reports/android-a-slot-r110-20261215.md`、`archive/20261219-reports-old/android-a-slot-attempt-20261120.md`、`archive/20261219-reports-old/android-a-slot-laneC-20261121.md`、`archive/20261219-reports-old/a-slot-h5-three-way-20261121.md`、`archive/20261219-reports-old/android-a-slot-mech-rejudge-20261121.md`、`archive/20261219-reports-old/android-boot-audit-20261122.md`、`reports/android-gpt-audit-r111-20261215.md`、`archive/20261219-reports-old/bootloader-slotguid-brick-20261121.md`、`archive/20261219-reports-old/bl-stuck-20261118-forensics.md`、`reports/linux-rebuild-plan-20261218.md`、`reports/plugin-exec-acceptance-gaps-20261218.md`
 - 规则/脚本/台账：`RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md`、`PITFALLS/README.md` 与 `PITFALLS/sessions/{308,334,27,166}`、`scripts/t2-stock-lun45.sh`、`scripts/elden-gpt-guard.py`、`scripts/linux-gpt-apply.sh`、`scripts/android-linux-coexist-check.py`、`scripts/android-v3-bringup-walkthrough.sh`、`reports/trials/index.tsv`
 - 会话 jsonl 重算对象：`.pi/sessions/2026-12-17T12-19-19-738Z_d56c5ea4…jsonl`、`.pi/sessions/2026-12-18T{05-31-53-469Z_92bee1be,07-15-38-480Z_dc9b123e,07-48-51-252Z_9a8602ec}…jsonl`

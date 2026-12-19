@@ -8,7 +8,7 @@
 #   7.4-rc3 两枚核（一个带本仓 vendor-reset 补丁、一个**不带**）表现相同 ⇒ **钩子不是必要条件**，
 #   真正起作用的是 `reboot(2)` 的 **cmd 字符串**（systemd 位置参数 → machine_restart(cmd)），
 #   ABL 依该字符串决定进 fastboot。历史结论之所以错，是因为旧工具**默认拒绝**发软命令（fail-closed），
-#   从未真正发出过 `reboot bootloader`。证据 = reports/linux-to-bl-vendor-reset-20261123.md §0。
+#   从未真正发出过 `reboot bootloader`。证据 = archive/20261219-reports-old/linux-to-bl-vendor-reset-20261123.md §0。
 #   因此：**默认臂改为直接 `reboot bootloader`**；PSCI 钩子只在与其它方案对比时才有意义。
 #
 # 历史（保留作沿革）：本脚本最初假设只有 vk41 起的 PSCI SYSTEM_RESET2 vendor reset 钩子管用：
@@ -30,7 +30,7 @@
 # 纪律：
 #   * 写 misc 前先把原 4 KiB 备份到 /var/lib/elden/misc-bcb.bak（打印 sha256），失败即不写。
 #   * 只写 **头 4 KiB**（AOSP `struct bootloader_message` 在分区偏移 0）；不碰 misc 其余部分
-#     （qbootctl 的 slot 计数区在别处，见 reports/android-min-avb-facts-20261118.md §3）。
+#     （qbootctl 的 slot 计数区在别处，见 archive/20261219-reports-old/android-min-avb-facts-20261118.md §3）。
 #   * 本脚本自己会重启，**调用者不要在同一 ssh 会话里等它返回**（连接会断）。
 set -u
 

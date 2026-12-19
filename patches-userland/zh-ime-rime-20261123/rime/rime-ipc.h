@@ -2,7 +2,7 @@
  *
  * rime-ipc.h — elden RIME pipe-completer 的进程间协议（客户端/守护共用）
  *
- * 背景（上游事实，见 reports/ime-rime-backend-20261123.md §1.2）：
+ * 背景（上游事实，见 archive/20261219-reports-old/ime-rime-backend-20261123.md §1.2）：
  *   phosh-osk-stub 的 `pipe` completer 每按一次键就 spawn 一次
  *   `sm.puri.phosh.osk.Completers.Pipe command`，把**完整 preedit** 写到子进程
  *   stdin，从 stdout 按行读候选（pos-completer-pipe.c:340-368）。

@@ -17,7 +17,7 @@
 #
 # 硬纪律：
 #   * **绝不**映射到 linux-image-* / firmware-qcom-soc（前者没有本机板 DTS，
-#     后者无 sm8750 目录，见 reports/mobian-migration-plan-20261021.md §2 #1/#5）。
+#     后者无 sm8750 目录，见 archive/20261219-reports-old/mobian-migration-plan-20261021.md §2 #1/#5）。
 #   * Alpine 的 *-openrc / apk-tools / alpine-* / musl* 一律 drop，不找替代。
 
 ## ---- Alpine 基础/包管理（全部 drop） ----

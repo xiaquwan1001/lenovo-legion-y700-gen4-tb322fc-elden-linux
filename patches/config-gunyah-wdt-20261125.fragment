@@ -1,7 +1,7 @@
 # config-gunyah-wdt-20261125.fragment — D19 遗留项：把 Gunyah hyp watchdog 做成可上机候选核件
 #
 # 用途：日常线 build/daily（7.3.1 + payload v2）默认 `# CONFIG_GUNYAH_WATCHDOG is not set`，
-#       本片段把它开成模块，得到「内核 + gunyah_wdt.ko」的可上机件（reports/d19-gunyah-wdt-20261125.md）。
+#       本片段把它开成模块，得到「内核 + gunyah_wdt.ko」的可上机件（archive/20261219-reports-old/d19-gunyah-wdt-20261125.md）。
 #
 # 合并方式（片段不入 SSOT .config；收工后 .config sha256 = 34c7d658… 必须复原）：
 #   cd build/daily && scripts/config -m GUNYAH_WATCHDOG \

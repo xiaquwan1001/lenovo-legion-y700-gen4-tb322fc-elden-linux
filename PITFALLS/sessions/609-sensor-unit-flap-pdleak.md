@@ -24,7 +24,7 @@
 - **验收**：`systemctl show -p Type -p Restart -p RestartPreventExitStatus` = `simple/on-failure/4`；
   `show -p SubState -p NRestarts -p Result` = `running/0/success`；`ps -o etime -C hexagonrpcd-pat` **> 180 s 存活**；
   `iio-sensor-proxy` journal 出现 `Accel sent by driver (quirk applied): 0, 1, 9`。
-- **取证件**：`reports/sensors-attach-flap-pdleak-20261129.md`。
+- **取证件**：`archive/20261219-reports-old/sensors-attach-flap-pdleak-20261129.md`。
 
 ---
 
@@ -39,7 +39,7 @@
   - 若确实需要「零写盘重启」，用项目现成路径（`reboot2`/`reboot` + `qbootctl` 槽位核对），别拿 remoteproc 当开关；
   - 复位后必须复核：`systemctl --failed` 空、`droidloomctl status` = `Android is ready`、greetd/phosh 会话回来、
     `iio-sensor-proxy` 有 accel 数据（本次均在 5 min 内自愈）。
-- **取证件**：`reports/sensors-attach-flap-pdleak-20261129.md` §3。
+- **取证件**：`archive/20261219-reports-old/sensors-attach-flap-pdleak-20261129.md` §3。
 
 **机器守护（2026-11-29 同日补）**：`scripts/check-shell-hygiene.py` 新增 **H6** 规则 —— 往
 `/sys/class/remoteproc/*/state` **写** `stop`/`start`（`>` 重定向或 `tee` 两种写法都算，`cat` 不算）即命中；

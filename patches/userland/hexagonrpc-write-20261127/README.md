@@ -1,7 +1,7 @@
 # hexagonrpcd：允许 registry 写 + 放大 listener 输入缓冲（本地草稿，未上游投递）
 
 - 基线：`linux-msm/hexagonrpc` **`da7a374`（v0.5.0+，2026-10-01）** —— 从 GitHub 浅克隆后 `git diff` 生成，**未改上游任何分支**。
-- 动机：`reports/hexagonrpc-upstream-registry-write-20261127.md`。SM8750 的 sensors PD 在 attach 时要写
+- 动机：`archive/20261219-reports-old/hexagonrpc-upstream-registry-write-20261127.md`。SM8750 的 sensors PD 在 attach 时要写
   `/persist/sensors/registry/**`，v0.5.0 的 `apps_std_fopen_with_env()` 对 `w`/`a` 直接 `AEE_EUNSUPPORTED` ⇒ DSP 断言
   （我们这代板子表现为**整机静默复位**，`PITFALLS #737`；同族 X1P42100 表现为 ADSP SSR，见上游 issue #29）。
 - 本补丁做六件（**369 行 diff / 约 190 行代码**）：

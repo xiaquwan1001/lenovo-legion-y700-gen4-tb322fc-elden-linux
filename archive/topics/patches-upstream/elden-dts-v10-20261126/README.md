@@ -2,7 +2,7 @@
 
 > 用途：回应 sashiko 对 **v9 2/2** 的第 3 条 `[Medium]`（`missing vin*-supply
 > properties on pmic@2f for active LDOs`）——**唯一改动**= `pmic@2f` 补四条输入轨。
-> 定因链与判据原文：`reports/elden-v10-vin-supply-20261126.md`。
+> 定因链与判据原文：`archive/20261219-reports-old/elden-v10-vin-supply-20261126.md`。
 > 上一代：`../elden-dts-v9-20261126/`（已投，`SENT.md`）。
 
 ## 文件

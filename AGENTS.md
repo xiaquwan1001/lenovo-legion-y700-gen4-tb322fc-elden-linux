@@ -14,7 +14,7 @@
 
 - **G1 完整 Linux + 上游化**：主线 Linux **功能特性完整**，正确驱动全部原厂固件（ADSP/CDSP/WCN7861/GPU/触屏/触觉/功放/tplg/相机…）；
   达标后**按模块向上游提交**（checkpatch/DTC/`dtbs_check` 绿；分级与顺序 **以 `TASKS/README.md` §7 为准**）。
-- **G2 安卓容器**：**不依赖 Android 宿主**运行安卓应用；**主路线 = droidloom**（2026-11-28 用户裁决，Waydroid 降冷备；推翻条件 = `reports/android-compat-route-decision-20261128.md`）。
+- **G2 安卓容器**：**不依赖 Android 宿主**运行安卓应用；**主路线 = droidloom**（2026-11-28 用户裁决，Waydroid 降冷备；推翻条件 = `archive/20261219-reports-old/android-compat-route-decision-20261128.md`）。
   核心验收 = **可用性 + 风控/完整性等级**（GMS 登录、Play Integrity/SafetyNet、Widevine 能做到哪一级）；**取证判定，不预设"不可能"也不承诺**（`RESOURCES/README.md` §1.3、`TASKS/README.md` §5 Q1/§6）。
 - **G3 x86 模拟**：以 **Steam 游戏**为验收载体，跑通 x86 用户态/游戏（Box64 + Wine/Proton）；**拓展（不阻塞 G1–G3）**：UEFI 间接引导、Gunyah 虚拟化做 VM（`TASKS/README.md` §4/§5）。
 
@@ -29,7 +29,7 @@
   封装 = `scripts/build-phosh-fork-tests.sh --detach`；**不要再写 `sudo bash scripts/...`**（不在免密面内）。→ `.pi/AGENT-OPS.md` §8.1
 - **设备写入口优先**：能用 fastboot 完成的不进 EDL；先查 `scripts/` 既有入口（`slot-switch.sh`/`linux-gpt-apply.sh`/`gpt-slot-*.py`）；一次性写盘脚本不得只落 `out/`；归档 `.img` 禁跑 `fsck.f2fs -l` 一类原地改写工具。→ `.pi/AGENT-OPS.md` §2
 - **上机先过 QEMU**：凡要烧设备/人肉看屏/`fastboot` 的验证，先写一条 QEMU 对照（`scripts/qemu-full-chain-smoke.sh`，单轮 ~35 s）；
-  QEMU 判不了的面（真外设、EFI-stub 差异、电源域）显式写「需上机」。→ `reports/qemu-usage-survey-20261112.md`、`.pi/AGENT-OPS.md` §8.2
+  QEMU 判不了的面（真外设、EFI-stub 差异、电源域）显式写「需上机」。→ `archive/20261219-reports-old/qemu-usage-survey-20261112.md`、`.pi/AGENT-OPS.md` §8.2
 - **能力缺口默认上游化（2026-11-25 用户定）**：上游缺能力/驱动/控制链/接口时，默认 = 查上游是否已有人在做 + 按 `TASKS/README.md` §7
   口径**尝试提 PR/MR/issue**，并把缺口写成台账待办行；本机规避只作「合入前临时手段」，**不得替代立项**。投递仍按 §7 逐次批准。→ `.pi/AGENT-OPS.md` §8.3
 - **上游发信**（三件前提）：① 开头披露 AI 辅助（作者校对，内容/测量/决定归作者）；② 每条论断附可复现证据；③ **逐条**回应 reviewer，不遗漏不说套话。

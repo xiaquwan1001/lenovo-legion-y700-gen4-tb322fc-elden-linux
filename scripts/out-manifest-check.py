@@ -111,16 +111,23 @@ def referenced(root, name):
         return "reports/%s.md" % name
     if os.path.isdir(repdir):
         needle = "out/" + name
-        for fn in sorted(os.listdir(repdir)):
-            fp = os.path.join(repdir, fn)
-            if not fn.endswith(".md") or not os.path.isfile(fp):
-                continue
-            try:
-                with open(fp, encoding="utf-8", errors="replace") as f:
-                    if needle in f.read():
-                        return "%s/%s" % (REPORTS, fn)
-            except OSError:
-                pass
+        dirs = [(REPORTS, repdir)]
+        adir = os.path.join(root, "archive")
+        if os.path.isdir(adir):
+            for d in sorted(os.listdir(adir)):
+                if d.endswith("-reports-old") and os.path.isdir(os.path.join(adir, d)):
+                    dirs.append(("archive/" + d, os.path.join(adir, d)))
+        for label, dpath in dirs:
+            for fn in sorted(os.listdir(dpath)):
+                fp = os.path.join(dpath, fn)
+                if not fn.endswith(".md") or not os.path.isfile(fp):
+                    continue
+                try:
+                    with open(fp, encoding="utf-8", errors="replace") as f:
+                        if needle in f.read():
+                            return "%s/%s" % (label, fn)
+                except OSError:
+                    pass
     return None
 
 

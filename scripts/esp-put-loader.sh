@@ -34,7 +34,7 @@ die() { echo "[esp-put] ERROR: $*" >&2; exit 1; }
 # sha_direct <文件>：**O_DIRECT 直读**算 sha256（绕过页缓存），工具回退 buffered 时 shell 侧
 # 兜底并打 WARN。为什么必须 O_DIRECT（2026-11-20 实测）：页缓存被污染时 buffered 连读多次
 # 「稳定但错」（v1 件 637a9965… vs 真值 e3d0d26f…），旧「双 sha256 硬门」抓不到。
-# 工具：scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：reports/odirect-sha-gate-20261120.md。
+# 工具：scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：archive/20261219-reports-old/odirect-sha-gate-20261120.md。
 ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/.." && pwd)/scripts/odirect-sha.py}
 sha_direct() {
 	local f=$1 out v

@@ -106,7 +106,7 @@
 | 项 | 状态 | 替代读数 |
 |---|---|---|
 | aarch64 `droidloom-base` 的 `.PKGINFO`（release 代次字段逐字） | **未取证**：包 903 MB，按 r69 纪律不下载大镜像 | 资产名 + 尺寸（§3）已足以判定「aarch64 base 最新 = 49」 |
-| 64 与 61 的 `Cargo.toml` 代次 / ABI 8-vs-9 面 | **未取证**（本轮只跑 T110 判据相关文件） | 装机前需按 `reports/droidloom-54-device-window-20261129.md` 复核 ABI，判据 3 会抓 |
+| 64 与 61 的 `Cargo.toml` 代次 / ABI 8-vs-9 面 | **未取证**（本轮只跑 T110 判据相关文件） | 装机前需按 `archive/20261219-reports-old/droidloom-54-device-window-20261129.md` 复核 ABI，判据 3 会抓 |
 | 我方三件 host-bins 在 64 上的**可编译性** | **未取证**（未编译） | 0002 需 rebase（上下文 582→717 行）；0003 冲突面小；**编译未跑，不许当作「可装机」** |
 
 ---

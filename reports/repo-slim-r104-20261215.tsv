@@ -1,5 +1,5 @@
 path	bytes	refs	ssot_hits	kind	disposition	sha256	reason
-out/android-assets-20261119	0	121	8	script-candidate	ruling-keep	(dir)	out-artifacts.tsv 标 superseded 但 SSOT 仍在引（versions/out-artifacts.tsv versions/cache-ledger.tsv versions/layout.tsv reports/android-assets-20261119.md …）；目录已空（0 B），无回收收益，scripts/repo-slim.py 判 ruling 未动
+out/android-assets-20261119	0	121	8	script-candidate	ruling-keep	(dir)	out-artifacts.tsv 标 superseded 但 SSOT 仍在引（versions/out-artifacts.tsv versions/cache-ledger.tsv versions/layout.tsv archive/20261219-reports-old/android-assets-20261119.md …）；目录已空（0 B），无回收收益，scripts/repo-slim.py 判 ruling 未动
 out/boot-elden-vk201.img	85848064	27	5	script-candidate	ruling-keep	d02b8f7e2b729f83a307ebdc46bd4c9f11058b2322e579f079c8496da9502965	vk 身份表在账（versions/vk-kernel-identity.tsv + vk-registry.tsv + kernel-src-archive.tsv）；属硬禁区邻接面，未动
 out/boot-elden-vk202.img	85868544	33	5	script-candidate	ruling-keep	907599bbb4c4c9ae948b727073d1be399df85df921e13e2fdc71d581b5c2eb70	同上（vk 身份表在账），未动
 out/boot-elden-vk203.img	86003712	19	4	script-candidate	ruling-keep	2f623c0a8a6fc90082f21221ac54059af1678b8511d3bbed94b694bf07ebae1c	同上（vk 身份表在账），未动

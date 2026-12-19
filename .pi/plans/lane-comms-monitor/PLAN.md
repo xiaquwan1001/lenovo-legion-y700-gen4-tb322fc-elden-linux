@@ -35,7 +35,7 @@
 ## 4. 指针
 
 - 源：`TASKS/dim/D10.md`（L7 开放项①–④ + 复扫轮次读数表 + ★常设项/机检口径各节 + r40–r46 行）。
-- 报告：`reports/d10-monitor-r40…r46-20261207.md`、`reports/mail-inbox-20261121.md`、`reports/mobian-mr-plan-20261122.md`、
-  `reports/phosh-mr-power-mode-20261114.md`、`reports/bot-review-backlog-triage-20261202.md`、`reports/mail-target-review-20261206.md`。
+- 报告：`reports/d10-monitor-r40…r46-20261207.md`、`archive/20261219-reports-old/mail-inbox-20261121.md`、`archive/20261219-reports-old/mobian-mr-plan-20261122.md`、
+  `archive/20261219-reports-old/phosh-mr-power-mode-20261114.md`、`archive/20261219-reports-old/bot-review-backlog-triage-20261202.md`、`reports/mail-target-review-20261206.md`。
 - 迁移盘点：`reports/paradigm-migration-inventory-20261208.md` §1（D10 行）、§2 T106 行（「常设抽查并入 lane-comms-monitor」）。
 - 并入项：`T106` 的「① 常设抽查」由本 lane 承接（源 `TASKS/next/T106.md` 标题下 ★ 段）；其 ②（fork 修法 MR 未投）属 ＋A 片，不在本 lane。

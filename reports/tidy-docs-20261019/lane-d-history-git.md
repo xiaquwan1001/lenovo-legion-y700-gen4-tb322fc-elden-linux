@@ -269,23 +269,23 @@ git 按内容比对 ⇒ 不产生 diff（只有 mtime 变）。也就是说「�
 
 | 报告 | 引用状态（grep 全仓，含 `*.md`/脚本/`versions/`） | 判定 |
 |---|---|---|
-| `reports/m1-73-dts-fix-catchup-20261013.md` | **有引用**：`TASKS/README.md:432` 的**花括号glob** `reports/m1-73-{onboard-image,boot-failure,dts-fix-catchup,daily-config-rebuild}-20261013.md`（故此文件按字面名 grep 命中为 0，父 agent 的计数把它误判成孤儿） | **不是孤儿**，但引用是 glob ⇒ 见 5.2-① 的写法建议 |
-| `reports/motor-haptics-vk127-20261017.md` | **零引用**（仅自引：`:4/:63/:66/:84`；`PITFALLS` §29/§30 只覆盖 2026-10-13 的 C10 一期/二期，**没有**「桥 amplitude 默认 0 ⇒ 静音」这条） | 孤儿 |
-| `reports/vk127-stress-20261017.md` | **零引用**（仅自引 `:20`；`TASKS/README.md:139` T4 行只指向 `reports/vk127-sampling-20261017.md` + trials `s{3,4,5,6}`，**未覆盖 s7/s8**） | 孤儿 |
-| `reports/session-2026-10-13-evening.md` | **零引用**（`reports/Q24-Q28-INDEX.md:66` 指的同名日报是 `reports/session-2026-10-13.md`，白天那份） | 孤儿 |
-| `reports/init-systemd-vs-openrc-20261011.md` | **零引用**（`SESSIONS/README.md:254` 指的是 `~/文档/arm平板-systemd-vs-openrc-glibc-vs-musl-调研-2026-10-11.md`，不是仓内这份） | **额外孤儿** |
-| `reports/libc-musl-vs-glibc-20261011.md` | **零引用**（同上；仅自引 `:15/:20`） | **额外孤儿** |
-| （`reports/egltest.cpp`） | 仓内无指针；`PITFALLS/sessions/45-…md:58` 说的是设备侧 `/tmp/egltest.cpp` | 源片段，非报告；建议在 `reports/camera-linux-vk127-20261018.md` §1 的复现器段补一句「仓内副本：`reports/egltest.cpp`」 |
+| `archive/20261219-reports-old/m1-73-dts-fix-catchup-20261013.md` | **有引用**：`TASKS/README.md:432` 的**花括号glob** `reports/m1-73-{onboard-image,boot-failure,dts-fix-catchup,daily-config-rebuild}-20261013.md`（故此文件按字面名 grep 命中为 0，父 agent 的计数把它误判成孤儿） | **不是孤儿**，但引用是 glob ⇒ 见 5.2-① 的写法建议 |
+| `archive/20261219-reports-old/motor-haptics-vk127-20261017.md` | **零引用**（仅自引：`:4/:63/:66/:84`；`PITFALLS` §29/§30 只覆盖 2026-10-13 的 C10 一期/二期，**没有**「桥 amplitude 默认 0 ⇒ 静音」这条） | 孤儿 |
+| `archive/20261219-reports-old/vk127-stress-20261017.md` | **零引用**（仅自引 `:20`；`TASKS/README.md:139` T4 行只指向 `archive/20261219-reports-old/vk127-sampling-20261017.md` + trials `s{3,4,5,6}`，**未覆盖 s7/s8**） | 孤儿 |
+| `archive/20261219-reports-old/session-2026-10-13-evening.md` | **零引用**（`archive/20261219-reports-old/Q24-Q28-INDEX.md:66` 指的同名日报是 `archive/20261219-reports-old/session-2026-10-13.md`，白天那份） | 孤儿 |
+| `archive/20261219-reports-old/init-systemd-vs-openrc-20261011.md` | **零引用**（`SESSIONS/README.md:254` 指的是 `~/文档/arm平板-systemd-vs-openrc-glibc-vs-musl-调研-2026-10-11.md`，不是仓内这份） | **额外孤儿** |
+| `archive/20261219-reports-old/libc-musl-vs-glibc-20261011.md` | **零引用**（同上；仅自引 `:15/:20`） | **额外孤儿** |
+| （`reports/egltest.cpp`） | 仓内无指针；`PITFALLS/sessions/45-…md:58` 说的是设备侧 `/tmp/egltest.cpp` | 源片段，非报告；建议在 `archive/20261219-reports-old/camera-linux-vk127-20261018.md` §1 的复现器段补一句「仓内副本：`reports/egltest.cpp`」 |
 
 ### 5.2 挂载点（每条一处，最小改动）
 
 | # | 报告 | 挂载点（文件:行 → 加什么） |
 |---|---|---|
-| ① | `m1-73-dts-fix-catchup-20261013.md` | `TASKS/README.md:432` 保留 glob，但在同段尾加一句把三个易漏项点出来：`（其中 `dts-fix-catchup` = 73e→73f 的 3 处板 DTS 差异台账；`boot-failure` = 两 DTB 逐节点差异）`。**若想让它可被逐文件 grep**：把 432 的 glob 拆成 4 条显式路径（1 行改 4 行）。**也可并入** `reports/session-2026-10-13-evening.md` §2 的 `m1-73-dts-fixes` 行（那行现在只写「报告」，没写文件名）。 |
-| ② | `motor-haptics-vk127-20261017.md` | **`PITFALLS/sessions/30-Waydroid马达透传二期：AIDLHAL替换.md`** 末尾（`#239–#243` 段之后）加一条 `#2xx. **桥 amplitude 默认 0 ⇒ 马达静音**（2026-10-17 vk127 实测，修法 = 默认 0→255 + 运行中改幅要重新上传；kprobe 判据 `aw86927_haptics_play_work` 命中数）` + 证据指针 `reports/motor-haptics-vk127-20261017.md`。同时在 **`TASKS/README.md:88`（C10 行）** 尾补：`**2026-10-17 补**：vk127 线复测发现桥 amplitude 默认 0（静音）已修并上机验收，见 reports/motor-haptics-vk127-20261017.md`。 |
-| ③ | `vk127-stress-20261017.md` | **`TASKS/README.md:192`（§5 Q28 行）尾**加：`**🆕 2026-10-17**：T4 的 3/3 GOOD 之后**第 4 发即坏发（s7，教科书级 L1 签名、SSH 存活、L2 风暴持续）**，断电真 POR 后 s8 = GOOD（`dsi_isr` 0→41）⇒ 「按会话成簇、整机复位解除」又多一组同镜像配对；报告 reports/vk127-stress-20261017.md`。同段也可在 **`reports/q28-DOSSIER.md:420`（§r 的 T6 补记处）** 加一行指针（该处现在只指 `q28-badboot-m1-baseline-20261015.md`）。 |
-| ④ | `session-2026-10-13-evening.md` | **`reports/Q24-Q28-INDEX.md:66`** 尾（现为「详见 `reports/session-2026-10-13.md`。」）改为「详见 `reports/session-2026-10-13.md`（白天）+ `reports/session-2026-10-13-evening.md`（晚间：M1 重基定案 + 12 lane 产物与编排者复核表）。」**或**挂到 `TASKS/README.md:432` 证据层同段（`reports/session-2026-10-13-evening.md` 的 §2 表正是 432 那 4 份 m1-73 报告的产出台账）。 |
-| ⑤ | `init-systemd-vs-openrc-20261011.md` + ⑥ `libc-musl-vs-glibc-20261011.md` | **两篇同为「不切」裁决**（同会话 `01a12a67`），→ 在 **`TASKS/README.md` §4/§5「已定不做 / 搁置」**区（`INDEX.md:110` 也列了同一组）加一行：`- **宿主 rootfs 不切 glibc、不切 systemd**（2026-10-11 裁决，零收益/高重建成本）：`reports/libc-musl-vs-glibc-20261011.md`、`reports/init-systemd-vs-openrc-20261011.md``。这样「已定不做」清单与证据一次对齐，且两篇互为准据不再孤立。 |
+| ① | `m1-73-dts-fix-catchup-20261013.md` | `TASKS/README.md:432` 保留 glob，但在同段尾加一句把三个易漏项点出来：`（其中 `dts-fix-catchup` = 73e→73f 的 3 处板 DTS 差异台账；`boot-failure` = 两 DTB 逐节点差异）`。**若想让它可被逐文件 grep**：把 432 的 glob 拆成 4 条显式路径（1 行改 4 行）。**也可并入** `archive/20261219-reports-old/session-2026-10-13-evening.md` §2 的 `m1-73-dts-fixes` 行（那行现在只写「报告」，没写文件名）。 |
+| ② | `motor-haptics-vk127-20261017.md` | **`PITFALLS/sessions/30-Waydroid马达透传二期：AIDLHAL替换.md`** 末尾（`#239–#243` 段之后）加一条 `#2xx. **桥 amplitude 默认 0 ⇒ 马达静音**（2026-10-17 vk127 实测，修法 = 默认 0→255 + 运行中改幅要重新上传；kprobe 判据 `aw86927_haptics_play_work` 命中数）` + 证据指针 `archive/20261219-reports-old/motor-haptics-vk127-20261017.md`。同时在 **`TASKS/README.md:88`（C10 行）** 尾补：`**2026-10-17 补**：vk127 线复测发现桥 amplitude 默认 0（静音）已修并上机验收，见 archive/20261219-reports-old/motor-haptics-vk127-20261017.md`。 |
+| ③ | `vk127-stress-20261017.md` | **`TASKS/README.md:192`（§5 Q28 行）尾**加：`**🆕 2026-10-17**：T4 的 3/3 GOOD 之后**第 4 发即坏发（s7，教科书级 L1 签名、SSH 存活、L2 风暴持续）**，断电真 POR 后 s8 = GOOD（`dsi_isr` 0→41）⇒ 「按会话成簇、整机复位解除」又多一组同镜像配对；报告 archive/20261219-reports-old/vk127-stress-20261017.md`。同段也可在 **`archive/20261219-reports-old/q28-DOSSIER.md:420`（§r 的 T6 补记处）** 加一行指针（该处现在只指 `q28-badboot-m1-baseline-20261015.md`）。 |
+| ④ | `session-2026-10-13-evening.md` | **`archive/20261219-reports-old/Q24-Q28-INDEX.md:66`** 尾（现为「详见 `archive/20261219-reports-old/session-2026-10-13.md`。」）改为「详见 `archive/20261219-reports-old/session-2026-10-13.md`（白天）+ `archive/20261219-reports-old/session-2026-10-13-evening.md`（晚间：M1 重基定案 + 12 lane 产物与编排者复核表）。」**或**挂到 `TASKS/README.md:432` 证据层同段（`archive/20261219-reports-old/session-2026-10-13-evening.md` 的 §2 表正是 432 那 4 份 m1-73 报告的产出台账）。 |
+| ⑤ | `init-systemd-vs-openrc-20261011.md` + ⑥ `libc-musl-vs-glibc-20261011.md` | **两篇同为「不切」裁决**（同会话 `01a12a67`），→ 在 **`TASKS/README.md` §4/§5「已定不做 / 搁置」**区（`INDEX.md:110` 也列了同一组）加一行：`- **宿主 rootfs 不切 glibc、不切 systemd**（2026-10-11 裁决，零收益/高重建成本）：`archive/20261219-reports-old/libc-musl-vs-glibc-20261011.md`、`archive/20261219-reports-old/init-systemd-vs-openrc-20261011.md``。这样「已定不做」清单与证据一次对齐，且两篇互为准据不再孤立。 |
 
 ---
 

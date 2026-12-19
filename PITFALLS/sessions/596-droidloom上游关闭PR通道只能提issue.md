@@ -7,4 +7,4 @@
   - 官方**没有 AUR 包**（`aur.archlinux.org/rpc/v5/search/droidloom` → resultcount 0），「Arch 支持」实为自托管 pacman 仓库。
   - 唯一的第三方同构线 = `EvilBorsch/droidloom` 的 `eb/*`（`eb/main` ahead **25** / behind **0**，含 `.deb` 打包 + 57 s 交叉编 + 逐文件 `.MTREE` 校验）；它的 3 条 commit 正是我方 3 条本地 patch 的上游风格等价物（`201000a` runuser `/usr/sbin`、`5380af3` 去 `--forward-signals`、`2712d37` 宿主 resolver 进 lease）。
 - 纪律：以后**不要**在任务/报告里写「给 droidloom 提 PR」；正确动作 = 提 issue（正文附 `compare/main...<our-fork>:<branch>` 链接与可复现日志），响应人事实上是 `synthia-si[bot]`（Discord↔issue 桥）。
-- 出处：`reports/droidloom-fork-survey-20261128.md`（§1/§2/§6 + §11 父代理复核表）。
+- 出处：`archive/20261219-reports-old/droidloom-fork-survey-20261128.md`（§1/§2/§6 + §11 父代理复核表）。

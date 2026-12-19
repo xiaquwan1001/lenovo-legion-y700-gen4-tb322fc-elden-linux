@@ -255,7 +255,7 @@ scripts/check-doctor.sh --only 43            # doctor 里跑同一份判据
 - 唯一允许的自编件 = T89 的两件 mesa（本地 divert + `apt-mark hold`，sha256 钉在门里）；
   其余 phoc 私有 bundle / `/usr/local` 覆盖件 / 手写 OSK unit 若回来，判红。
 - 判据：`scripts/doctor/43-desktop-baseline.py` 输出 FAIL=0（`/usr/local` 白名单遗留件按 WARN 记账，
-  到期日之后自动升级为 FAIL）；设计与「判不了什么」见 `reports/desktop-baseline-gate-20261202.md`。
+  到期日之后自动升级为 FAIL）；设计与「判不了什么」见 `archive/20261219-reports-old/desktop-baseline-gate-20261202.md`。
 
 ---
 

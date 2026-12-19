@@ -20,7 +20,7 @@
   本轮用它把「`boot_b` 内容与主机件一致」从**单工具结论**升成**双工具结论**；
   同时 `edl.py r boot_b` 三次独立读 sha 全同 ⇒ 读路径本身也没坏。
 - **默认改用 `~/edl/qdl/build/qdl`（tag v2.9）**做读/校验（`read` / `sha256` / `-u` 分块 / `--dry-run`）；
-  `edl.py` 只留 loader/Sahara 与 GPT 小写 ⇒ 这是 `reports/edl-toolchain-survey-20261101.md` §4.5
+  `edl.py` 只留 loader/Sahara 与 GPT 小写 ⇒ 这是 `archive/20261219-reports-old/edl-toolchain-survey-20261101.md` §4.5
   早已写下的结论（「bkerler 仅保留 loader/Diag 用途，避免其 qfil 已知返回码 bug bkerler issue 808/809/810」），本轮再次撞到。
 - **写路径永不信任退出码**：`cmd_program()` 在设备拒绝 `<program>` 时仍返回 True（bkerler issue 808）、
   `qfil` 会**静默只写一部分分区**却退出 0、`gpt <dir>` 会打印成功但**一字节都不写**（技能 `qualcomm-edl-flashing` §Pitfalls）
@@ -33,6 +33,6 @@
 就会写成「ESP 上是个 XML」，进而怀疑 GPT/ESP 被写坏。**规则：9008 取证的每条「读回」都要有
 ① LUN 归属（`printgpt` 行）② 扇区单位（4096）③ 第二个工具或第二次独立读 三件里至少两件。**
 
-证据：`reports/bl-stuck-20261116.md` §1/§2/§8（含分块脚本与 `qdl` 命令）、
-`reports/edl-toolchain-survey-20261101.md` §2/§4、技能 `qualcomm-edl-flashing`（`rs/ws` LBA 单位、qfil 静默部分写）、
+证据：`archive/20261219-reports-old/bl-stuck-20261116.md` §1/§2/§8（含分块脚本与 `qdl` 命令）、
+`archive/20261219-reports-old/edl-toolchain-survey-20261101.md` §2/§4、技能 `qualcomm-edl-flashing`（`rs/ws` LBA 单位、qfil 静默部分写）、
 `PITFALLS #486`（本机 loader 不放行 `peek` ⇒ 「EDL 直读 DDR」路不通，同类"工具能力边界"）。

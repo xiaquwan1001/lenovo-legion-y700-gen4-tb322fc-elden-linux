@@ -23,4 +23,4 @@ timeout -k 5 62 ssccli --sensor light --timeout 60 | awk 'NR>1&&$NF!=p{c++}{p=$N
 ```
 
 推论：任何"频次/抖动量级"结论必须写明**采集通道 + 是否 root**，否则不可比。
-细节 = `reports/sensors-orientation-als-20261128.md` §3.1/§4。
+细节 = `archive/20261219-reports-old/sensors-orientation-als-20261128.md` §3.1/§4。

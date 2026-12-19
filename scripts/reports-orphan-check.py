@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """reports-orphan-check.py — `reports/*.md` 是否被「角度层」指针引用（可复跑判据 + 反作弊 + 自测）。
 
-立此脚本的原因（2026-11-26，TASKS/NEXT.md §4.0a T10 / `reports/arch-audit-20261127.md` A16）：
+立此脚本的原因（2026-11-26，TASKS/NEXT.md §4.0a T10 / `archive/20261219-reports-old/arch-audit-20261127.md` A16）：
 A16 判「468 篇报告无角度 README 指针」，但那个数字**没有落成脚本**，所以每次都得手数、且手数
 口径不同（实测 A16 的 225/32.5% 与 468/59 在下面三种语料刻度上都复现不出来）。本脚本把口径固定死。
 

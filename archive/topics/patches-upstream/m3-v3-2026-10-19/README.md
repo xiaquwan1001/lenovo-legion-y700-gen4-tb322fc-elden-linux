@@ -3,7 +3,7 @@
 > **本系列只含「形状」两枚**：binding + 通用 role-switch 查找 helper。DWC3 驱动实现**不在本系列**，
 > 待形状被 ack 后作为 v4 发出（含 v2 sashiko 12 条修复）。
 > 前序：v2 = `patches/upstream/m3-v2-2026-10-17/`（2 枚，已发、人类 0 回复、sashiko 12 条）。
-> 形状判断依据：`reports/m3-v3-binding-decision-20261019.md`（C0，选 A=维持自定义 gpio mux）。
+> 形状判断依据：`archive/20261219-reports-old/m3-v3-binding-decision-20261019.md`（C0，选 A=维持自定义 gpio mux）。
 
 ## 1. 系列构成
 

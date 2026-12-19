@@ -13,6 +13,6 @@
   "deploy": "none",
   "probe": "raw",
   "verdict": "REPRO: folded OSK handle, 120 device px (8px/step x15): identical knee -15.99(-15,state1) / -18.65(-18,accept) / -21.31(state2); post-drag OSK back to folded (grim md5 identical)",
-  "log_dir": "reports/t29-u3u4-pending-accept-20261130.md",
+  "log_dir": "archive/20261219-reports-old/t29-u3u4-pending-accept-20261130.md",
   "note": ""
 }

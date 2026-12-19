@@ -50,7 +50,7 @@
 本机 `meson`/`ninja` 可用，且有 `/tmp/phosh-mr-20261130/_b`（base `726bf75`，aarch64 交叉）配置好的 build，
 对 **打过补丁的 `monitor.c`** 复用其 `compile_commands.json` 参数编译：**rc=0，`monitor.c` 自身 0 warning/0 error**
 （stderr 里只有 sysroot 头文件的 `-Wredundant-decls` 存量噪声，与本改动无关）。
-完整复跑命令见 `reports/phosh2005-review-reply-20261201.md`。
+完整复跑命令见 `archive/20261219-reports-old/phosh2005-review-reply-20261201.md`。
 
 ## 未做 / 待确认
 

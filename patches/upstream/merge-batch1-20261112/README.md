@@ -1,6 +1,6 @@
 # 上游合并批 1 —— 必修 3 + 顺带 3（2026-11-12 备料，**尚未 apply**）
 
-依据 `reports/upstream-merge-candidates-20261112.md` §1（lane D，逐枚实测双树 `git apply --check` rc=0）。
+依据 `archive/20261219-reports-old/upstream-merge-candidates-20261112.md` §1（lane D，逐枚实测双树 `git apply --check` rc=0）。
 本目录只放**取回的原始 mbox**（patchwork 原样）+ sha，不改任何构建树。
 
 ## 内容

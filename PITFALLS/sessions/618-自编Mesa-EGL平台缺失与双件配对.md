@@ -52,4 +52,4 @@ python3 /tmp/probe.py   # eglGetPlatformDisplay(0x31D8, wl_display_connect(None)
 - 自编件替发行版文件 = PITFALLS **#654**（`dpkg-divert` + `apt-mark hold`）+ 本条（**softlink/ldconfig** 这一层）。
 - 与 **#781**（VERSION/soname）同族：都是「文件换对了但加载路径/名字不对 ⇒ 假绿或假红」。
 
-**指针**：`reports/mesa-egl-rebuild-20261130.md`（lane 构建 + 探针原文）、`TASKS/next/T70.md`（5001 线）、本仓 `PITFALLS #654/#781`。
+**指针**：`archive/20261219-reports-old/mesa-egl-rebuild-20261130.md`（lane 构建 + 探针原文）、`TASKS/next/T70.md`（5001 线）、本仓 `PITFALLS #654/#781`。

@@ -25,4 +25,4 @@
 - 附带：`/opt/elden-phoc-059` 那份 wlroots 是本地构建件，**不要**用 `apt` 升级/清理它；它不在 ld.so 默认路径。
 
 **指针**：`patches-userland/phoc-touch-swipe-20261213/README.md` §6 · `reports/phoc-touch-swipe-20261213.md` §5 ·
-`reports/phoc-059-rebase-device-20261203.md`（`/opt/elden-phoc-059` 落点来源）· `PITFALLS #654`（divert+hold）
+`archive/20261219-reports-old/phoc-059-rebase-device-20261203.md`（`/opt/elden-phoc-059` 落点来源）· `PITFALLS #654`（divert+hold）

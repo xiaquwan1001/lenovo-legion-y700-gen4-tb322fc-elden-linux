@@ -26,4 +26,4 @@ phosh 0.55 的**核心**旋转快捷设置本就直接调用
 
 **产物**：`patches-userland/withdrawn/0003-...patch`（原文+撤销说明）、
 `patches-userland/README.md`、`rootfs/persistent-overlay/userland-display/`（设备侧副本已同步）、
-`reports/userland-auto-rotation-toggle-20261011.md`（历史记录，保留）。
+`archive/20261219-reports-old/userland-auto-rotation-toggle-20261011.md`（历史记录，保留）。

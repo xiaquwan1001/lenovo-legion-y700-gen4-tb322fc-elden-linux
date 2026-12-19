@@ -12,7 +12,7 @@
 | `build-evidence.txt` | 构建/产物判据的实测输出（NEEDED diff、GLIBC、marker、sha256） |
 
 > `+elden2` 中间件（`2f4c6a73…`）只在本机验证过「重试仍读缓存 ⇒ 无效」，未留存（设备备份
-> `/root/phosh.prelink.20261128-210742`）。上机验证结论 = `reports/phosh-reclaim-patch-20261128.md` §11。
+> `/root/phosh.prelink.20261128-210742`）。上机验证结论 = `archive/20261219-reports-old/phosh-reclaim-patch-20261128.md` §11。
 
 终版 `/usr/libexec/phosh` sha256 = `9c01c2593ea78dd1567f213c808a944beb97f948f8821346cb535247edebeb80`
 （首版 `da9b0a27…e63ce`；Debian 原件 = `e3b1008fe2e50b2b0565ecf9f148b634dfb17056b3da2d0a2d1b37d235eb6fdc`，
@@ -110,7 +110,7 @@ max `GLIBC_2.38`（设备 glibc 2.41）；`.deb` 内 `/usr/libexec/phosh` 含只
 
 见 `scripts/deploy-phosh-reclaim.sh`（`--check` 只读 / `CONFIRM=yes --apply` / `--rollback`）。
 上机口径（2026-11-28 21:0x）：`--check` → `CONFIRM=yes --apply` → `systemctl restart greetd`（一次）→
-重启代理验判据，结果 = `reports/phosh-reclaim-patch-20261128.md` §11（PASS）。
+重启代理验判据，结果 = `archive/20261219-reports-old/phosh-reclaim-patch-20261128.md` §11（PASS）。
 
 ## 7. 上游 `main` 端口（2026-11-28 实测，编译通过）
 

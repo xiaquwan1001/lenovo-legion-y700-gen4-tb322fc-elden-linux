@@ -1,6 +1,6 @@
 # uefi-rb-20261031 — UEFI 重打包口径纠正的证据目录（2026-10-31 深夜 → 11-01 上午）
 
-对应报告：`reports/uefi-cleanheader-reframe-20261101.md`；坑：`PITFALLS #479/#480`。
+对应报告：`archive/20261219-reports-old/uefi-cleanheader-reframe-20261101.md`；坑：`PITFALLS #479/#480`。
 
 | 子目录 | 内容 | 复现命令 |
 |---|---|---|

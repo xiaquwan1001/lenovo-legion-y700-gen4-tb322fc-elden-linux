@@ -116,7 +116,7 @@ KO=$(SSH "find $MDIR -name '*.ko' 2>/dev/null | wc -l" | tr -d '\r')
 echo "-- 目标模块树现有 .ko = ${KO:-0}"
 if [ "${KO:-0}" -lt 1000 ]; then
 	echo "❌ 目标模块树不完整（期望 ~1497）⇒ 拒绝切换。"
-	echo "   先把对应模块树部署到 $MDIR（见 reports/vk129-abi-fix-verified-20261020.md §4.3 的四条部署纪律）"
+	echo "   先把对应模块树部署到 $MDIR（见 archive/20261219-reports-old/vk129-abi-fix-verified-20261020.md §4.3 的四条部署纪律）"
 	exit 1
 fi
 

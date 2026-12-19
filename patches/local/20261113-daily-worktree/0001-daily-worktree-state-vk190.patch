@@ -6,7 +6,7 @@ index d876bc0e542..d1931bf258b 100644
  
  # for cleaning
  subdir- += boot
-+# 7.3 移植: piano 树 gunyah hypercall/timer (SMC 接口, 见 reports/gunyah-73-port-20261112.md)
++# 7.3 移植: piano 树 gunyah hypercall/timer (SMC 接口, 见 archive/20261219-reports-old/gunyah-73-port-20261112.md)
 +obj-$(CONFIG_GUNYAH_HYPERCALLS)	+= gunyah/
 diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
 index aa28614b111..9f196da9646 100644
@@ -833,7 +833,7 @@ index f29901bd782..8714756d7ae 100644
  
  obj-$(CONFIG_NITRO_ENCLAVES)	+= nitro_enclaves/
  obj-$(CONFIG_ACRN_HSM)		+= acrn/
-+# 7.3 移植: 主线未收 gunyah, 源自 piano 树 ff6cf0aa (见 reports/gunyah-73-port-20261112.md)
++# 7.3 移植: 主线未收 gunyah, 源自 piano 树 ff6cf0aa (见 archive/20261219-reports-old/gunyah-73-port-20261112.md)
 +obj-$(CONFIG_GUNYAH)		+= gunyah/
  obj-y				+= coco/
 diff --git a/drivers/virt/gunyah/Kconfig b/drivers/virt/gunyah/Kconfig

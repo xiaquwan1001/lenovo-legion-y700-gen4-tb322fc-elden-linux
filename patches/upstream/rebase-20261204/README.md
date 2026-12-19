@@ -2,7 +2,7 @@
 
 > **STATUS: DRAFT（非邮件；本轮零投递、零外发）**。本目录只放「已在当前基线上重放并核对过」的补丁文本；
 > 在飞系列的既有 `.patch`（证物）与 `TASKS/` 状态行**一字未改**。
-> 发送时机：12-09 / 12-10 两条触发条件本轮均**未到期**（见 `reports/upstream-rebase-prep-20261204.md` §5），
+> 发送时机：12-09 / 12-10 两条触发条件本轮均**未到期**（见 `archive/20261219-reports-old/upstream-rebase-prep-20261204.md` §5），
 > 故本轮只备料，不 `--request`、不 `--approve`、不发。
 
 ## 1. 基线树（两份，均只读）
@@ -28,7 +28,7 @@
 | `m11-0002-pstore-ram-skip-zones-overlapping-initrd.patch` | `pstore-ram-initrd-overlap-20261116/0002-…` | rc=0（零偏移） | 未核（该树 sparse 无 `fs/`） | 1 file, +90 −24 | `659217ac…12ff6795` |
 | `m1u6-0001-remoteproc-qcom-q6v5-pas-release-dtb-firmware.patch` | `m1-pas-dtbfw-20261027/0001-…` | rc=0（偏移 +21 / +28） | 未核（该树 sparse 无 `drivers/remoteproc/`） | 1 file, +5 −4 | `84059890…f57a8e6ebd2` |
 
-完整 sha256 与逐 hunk 读数见 `reports/upstream-rebase-prep-20261204.md` §2/§3。
+完整 sha256 与逐 hunk 读数见 `archive/20261219-reports-old/upstream-rebase-prep-20261204.md` §2/§3。
 
 ## 3. 与源件的差异（只有两种，都是 rebase 副作用 + 一处真冲突的机械解）
 

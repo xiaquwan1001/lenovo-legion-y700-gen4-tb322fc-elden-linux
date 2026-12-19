@@ -16,7 +16,7 @@
 | 项目自建管理面 | `scripts/lane.sh`（工作树+分支+vk 分配）、`scripts/host-queue.sh`（+`elden-host-queue.timer`，15 min）、`scripts/pending-queue.py`（`.pi/pending/ledger.jsonl` 33 行）、`scripts/device-job.sh`（`.pi/device-jobs/` 2 件）、`.pi/missions/`（10 件）、`.pi/agents/`（24 张角色卡）、`.pi/ORCHESTRATION.md` + `.pi/CONCURRENCY.md` | 见各文件 |
 | 与全局规则已知冲突 | `ORCHESTRATION.md` 写 `maxSubagentDepth: 2`、角色卡白名单 `tools:`；全局 `~/.pi/agent/AGENTS.md` 规则 18/24 已定「3 层、只三个标签、`tools: inherit`」 | `grep -n maxSubagentDepth .pi/ORCHESTRATION.md` |
 | 门禁面板 | `scripts/doctor/` 49 个门 + `scripts/check-doctor.sh`（full/fast 两档）+ `scripts/gate-matrix`（`--measure`/`--plan`，40 项实测在 `reports/gate-matrix-20261202.tsv`） | `scripts/check-doctor.sh --list` |
-| 轮次自建门 | `.pi/plans/` 68 个计划目录，**15 个带 `gates/`，plan-local 门脚本 118 个**；`reports/gate-matrix-refresh-20261202.md` 只接了 5 个 | `ls .pi/plans/*/gate.sh .pi/plans/*/gates/*.sh \| wc -l` |
+| 轮次自建门 | `.pi/plans/` 68 个计划目录，**15 个带 `gates/`，plan-local 门脚本 118 个**；`archive/20261219-reports-old/gate-matrix-refresh-20261202.md` 只接了 5 个 | `ls .pi/plans/*/gate.sh .pi/plans/*/gates/*.sh \| wc -l` |
 | 废弃面 | `archive/` 入库 875 件 / 58 MB；`.pi/plans/` 3.2 MB 历史轮次；`.pi/lanes/` 10 件；`SESSIONS/archive` 127 MB（ignore）；`reports/` 4632 入库件 | `git ls-files archive \| wc -l` |
 | 通用工具（不得重写） | `proj-audit`（tool/doc/danger/junk/dup，本轮实测 FAIL=0 WARN=100 INFO=644）、`docs-health`（每日 09:00 timer，0 FAIL 才收尾）、`host-budget`（host-load/build-slot/mem-slot）、`mem`/`sessfind`、`mailbox-send` + systemd timer（pi-auto 的跨天路径） | `proj-audit --quiet .` |
 
@@ -51,7 +51,7 @@
 | C2 | 抽 dedup 真值件：**已落 2 件**（`scripts/lane-scope-check.py`+doctor §55、`scripts/comm-monitor.py`+doctor §57）；**余下 4 件**：`lib-gate-report.sh`（5 份 `a_check_report`）、`doc-sink-verify.py`（6 份）、`mail-ledger` 阈值表（3 处）、`no-send-claim`（10+ 份「零外发」正则） | 每件带 `--selftest`；抽完后 `md5sum` 唯一、`grep -rc 'status --porcelain' .pi/plans/*/gate.sh` 归零 | 都在 archive 掉的轮次里，抽出来前先 `git mv` 回来读；纯脚本工作，无设备 |
 | C3 | ✅ **已完成**（2026-12-08）：`scripts/comm-monitor.py`（1007 行）+ `versions/lore-watch.tsv`，doctor §57 守不腐 | `--selftest` 8/8；真网络六面合法 JSON（40.3 s）；§57 进 fast | 一度被网关 `APIConnectionError` 打断，重派后完成并由父会话独立复跑 |
 | C4 | `TASKS/next/T##`（32 已封账）+ `TASKS/dim/D##`（9 已封账）正文下沉到 `sessions/`，文件留 1 行指针 | `scripts/doctor/30-tasks-routing.py` rc=0 + `check-doc-assets.sh` rc=0 | 只能迁正文不能动行；`TASKS/NEXT.md` 短表与 `next/README.md` 状态表是活面 |
-| C5 | **判定「已在 SSOT 声明，不再动」**：`reports/q28-DOSSIER.md` 首块已写「散落过程稿收敛于此、旧报告只作证据附件（见 `q28-INDEX.md`）」⇒ 5 件被取代版**已有上位声明**，再搬会破 6–13 处引用 | `head -5 reports/q28-DOSSIER.md` 含该声明 | 若将来要真隔离，先用 `reports/q28-INDEX.md` 标 superseded 再批量 `git mv` |
+| C5 | **判定「已在 SSOT 声明，不再动」**：`archive/20261219-reports-old/q28-DOSSIER.md` 首块已写「散落过程稿收敛于此、旧报告只作证据附件（见 `q28-INDEX.md`）」⇒ 5 件被取代版**已有上位声明**，再搬会破 6–13 处引用 | `head -5 archive/20261219-reports-old/q28-DOSSIER.md` 含该声明 | 若将来要真隔离，先用 `archive/20261219-reports-old/q28-INDEX.md` 标 superseded 再批量 `git mv` |
 | C6 | 派发侧修 `Output path claim`：默认给 `output: false` 或显式路径（PITFALLS #864） | 下一批并行 workflow 全绿且产物落盘 | **对照实验已做**（2026-12-08）：带 `output:false` 的最小 researcher 探针**正常完成、无 claim 冲突**（对照 = 同批不带 output 的三个 workflow child 全部报 `Output path changed after it was claimed.`）⇒ 后续「子代理只交回执、父会话落盘」的派单统一带 `output:false`。附证：探针自报文件「9 行」，父会话 `wc -l`/`awk NR` 现查 = **8 行**（`read` 的分页提示口径 ≠ `wc -l`）—— 再次说明子代理自报必须复核 |
 
 ## 5. 批次 3 执行（2026-12-08，L0 派单 + 独立复核）

@@ -8,7 +8,7 @@ out/linuxstop5.img	100663296	1	2026-11-04	archive-candidate	同上	identity.tsv:
 out/linuxstop6.img	100663296	1	2026-11-04	archive-candidate	同上	identity.tsv:80	是	sha256sum out/linuxstop*.img
 out/linuxstop7.img	100663296	1	2026-11-04	archive-candidate	同上	identity.tsv:81	是	sha256sum out/linuxstop*.img
 out/*.img(历史主体,非在机非取证)	8166915360	53	2026-10-21~11-02	archive-candidate	vk系列历史件53个4.08G+其余历史img；均登记identity.tsv，可由build树+patches重放再生	identity.tsv全表	是(replay技能)	ls out/boot-elden-vk*.img|wc -l
-out/corrupt-20261102	110292992	2	2026-11-02	keep	静默损坏取证件(TASKS/sessions/2026-11-02-重建损坏镜像.md)	reports/rebuild-corrupt-img-20261102.md	否(取证)	ls out/corrupt-20261102
+out/corrupt-20261102	110292992	2	2026-11-02	keep	静默损坏取证件(TASKS/sessions/2026-11-02-重建损坏镜像.md)	archive/20261219-reports-old/rebuild-corrupt-img-20261102.md	否(取证)	ls out/corrupt-20261102
 out/debian	714663007	5	2026-10-28	keep	rootfs固件链+debian包，G1依赖	RESOURCES §3	否	du -sb out/debian
 out/stage-debian	134384685	5	2026-10-26	delete-candidate	staging副本，与out/debian、modstage大量同sha(asset-inventory-20261101.md表1#9)	0(rg)	是(重staging)	rg -lF stage-debian --glob '!out/**' --glob '!build/**'
 out/m3v5-onboard	111234585	7	2026-10-30	keep	当前主线镜像配套内核+模块散件集	m3v5-onboard系列manifest/报告	部分	du -sb out/m3v5-onboard

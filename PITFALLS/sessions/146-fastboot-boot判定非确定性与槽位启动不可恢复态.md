@@ -1,6 +1,6 @@
 # #482 · `fastboot boot` 的**接受/拒绝是非确定性的**，不能拿 header 逐字段差分去追
 
-- 日期：2026-11-01（上机，零写盘；详见 `reports/uefi-ddr-blackbox-20261101.md` §6.1 与本文件）
+- 日期：2026-11-01（上机，零写盘；详见 `archive/20261219-reports-old/uefi-ddr-blackbox-20261101.md` §6.1 与本文件）
 
 ## 观测
 

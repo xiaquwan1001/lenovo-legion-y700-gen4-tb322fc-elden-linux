@@ -8,4 +8,4 @@
   消费点 = `gles.rs:281-332`（把钉死的 extent 当 `target_width/height` 传给 `draw_layer`）+ `gles.rs:591-617`（按 x/y 各自归一化 ⇒ 宽高比一变就非等比拉伸）。
 - **另**：旋转不会重配已开窗口（`graphics/droidloom-wayland/src/main.rs:2497` `transform_changed` 空实现），`window-policy windowed 1904x3040` 在横屏被钳成 1902x1902。
 - **上游**：`denialwm/droidloom` **#79**（2026-11-30 发）。
-- **指针**：`reports/droidloom-rotation-20261130.md`、`TASKS/next/T73.md`。
+- **指针**：`archive/20261219-reports-old/droidloom-rotation-20261130.md`、`TASKS/next/T73.md`。

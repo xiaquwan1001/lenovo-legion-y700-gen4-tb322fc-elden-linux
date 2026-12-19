@@ -26,7 +26,7 @@
 #   · 总时限由 `--max-wait`（默认 300 s）兜住，超时即判 indeterminate 并落现场。
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / reports/scripts-hardening-4-20261123.md §3）
+# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §3）
 # IMGSHA 是本发的**刷写身份**（写进 timing.txt / 后续报告靠它认件）⇒ 拿不到 O_DIRECT
 # 就**不刷**（rc=90）；降级取证：ODIRECT_SHA_ALLOW_BUFFERED=1（告警 + buffered 值）。
 ODIRECT_SHA=${ODIRECT_SHA:-$ROOT/scripts/odirect-sha.py}
@@ -170,7 +170,7 @@ logfs_snap() { # logfs_snap <tag>
 	done
 	if [ "$n" = "8388608" ]; then say "logfs 快照 $tag = $n B ✔"; else say "⚠ logfs 快照 $tag = $n B（期望 8388608，已重试 3 次）"; fi
 	# 2026-11-18 审计 R2 P2-4：光有「8 MiB」只证明读全了，**不证明是本发的记录**。
-	# logfs 会逐字节不变（sha 相同）而设备照样失败（reports/bl-stuck-20261118-forensics.md §2.3）
+	# logfs 会逐字节不变（sha 相同）而设备照样失败（archive/20261219-reports-old/bl-stuck-20261118-forensics.md §2.3）
 	# ⇒ 必须记 sha，并在 post 时与 pre 比对；相同就标 no-new-record，禁止拿它当本发判据。
 	sha256sum "$OUTDIR/logfs-$tag.bin" 2>/dev/null | awk '{print $1}' > "$OUTDIR/logfs-$tag.sha"
 	say "   logfs $tag sha=$(cat "$OUTDIR/logfs-$tag.sha" 2>/dev/null | cut -c1-16)"
@@ -194,7 +194,7 @@ say "   取证目录 $OUTDIR"
 # ---- B13 §3（2026-11-17）：a 槽目标的 dtbo 前置 ----
 # 原厂 dtbo_a 是合法 Android DTBO（23.3 MB）；ABL 在 BootLinux 后会把它合进我们的 DTB ⇒ 卡联想 logo。
 # 所以凡写 `*_a` 的分派入口必须先保证 dtbo_a = 32 MiB 全 0；脚本自带**备份 + 写后读回**，且幂等。
-# 判据来源：reports/uefi-dtbo-a-rootcause-20261110.md、PITFALLS sessions/01-02。
+# 判据来源：archive/20261219-reports-old/uefi-dtbo-a-rootcause-20261110.md、PITFALLS sessions/01-02。
 a_slot_prep() {
 	local st
 	st=$(bash "$ROOT/scripts/uefi-a-slot-prepare.sh" --check 2>/dev/null | grep -oE 'STATUS=[A-Z_]+' | head -1)

@@ -27,7 +27,7 @@
 
 **上机证据**：E1b 臂（同 1 行语义 + 5 条探针）物理 POR 干净发实测 **面板有内容 + 触屏可操作**，
 探针实证 `phy_enable … muxes=0xc0`、`bias_en EARLY-RET` ×21、`dsi_isr=41`（= vk94 基线）。
-证据层 `reports/m1-73-e1b-pllfix-20261014.md`、`reports/m1-display-rootcause-analysis-20261014.md`。
+证据层 `archive/20261219-reports-old/m1-73-e1b-pllfix-20261014.md`、`archive/20261219-reports-old/m1-display-rootcause-analysis-20261014.md`。
 
 **验收门（本机实跑）**
 
@@ -51,7 +51,7 @@
 
 ## 本地件（不在本目录，勿发上游）
 
-- **`c7da05b1d8` ath12k `MHI_TIMEOUT_DEFAULT_MS 90000→3000`**：`reports/upstream-policy-20261013.md` §3
+- **`c7da05b1d8` ath12k `MHI_TIMEOUT_DEFAULT_MS 90000→3000`**：`archive/20261219-reports-old/upstream-policy-20261013.md` §3
   列为 **Q3 违例 D4**（"全局超时 | 掩盖 WCN 上电时序 | **删；正确解 = probe defer**"）。
   ⇒ **仅作功能基线的本地件**；上游形态应改为 `probe defer`（WCN 未就绪时不阻塞内核 initcall），另立项。
 - **板 DTS 追赶**（`&i2c0 disabled`、`splash_region` 改名）：属 **M3 板支持系列**（板尚未上游），随 M3-2 发。

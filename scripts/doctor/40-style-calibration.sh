@@ -9,7 +9,7 @@
 # 接口（★被委托件**没有** `--check`：实际接口 = collect/classify/report + --from-local/--selftest）：
 #   本门用 `--selftest`（纯离线、0.02 s）。因此本门判的是**分类器不退化**（13 条 gold + 3 条
 #   规则改坏阴性对照），**不判**台账滞后/未消费反馈 —— 那一面没有机器判据，缺口登记在
-#   reports/gate-matrix-refresh-20261202.md「未接线项」，这里不假装覆盖。
+#   archive/20261219-reports-old/gate-matrix-refresh-20261202.md「未接线项」，这里不假装覆盖。
 #   台账列数（7 列：date/source/reviewer/category/my_snippet/rule/status）另做一道结构检查：
 #   它被 msg-style-check 与人工抽检共用，畸形行会让下游按空规则走。
 #

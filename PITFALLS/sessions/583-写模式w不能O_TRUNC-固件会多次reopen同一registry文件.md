@@ -17,7 +17,7 @@
 **落地**：`apps_std` 的写打开只对 `'a'` 传 `O_APPEND`，`'w'` 传 0（不截断），并在代码里写明原因；
 上游 PR `linux-msm/hexagonrpc#31` 的提交正文与 PR 描述都写了这条 A/B 数据。
 
-**可复查**：`reports/hexagonrpcd-overlay-hexagonfs-20261127.md` §2/§3；
+**可复查**：`archive/20261219-reports-old/hexagonrpcd-overlay-hexagonfs-20261127.md` §2/§3；
 补丁原文 `patches/userland/hexagonrpc-pr31-20261127/0003-*.patch`；
 判据命令见报告 §4（`find /var/lib/hexagonrpc -type f -printf "%s %p\n"` + `busctl get-property … HasAccelerometer`）。
 

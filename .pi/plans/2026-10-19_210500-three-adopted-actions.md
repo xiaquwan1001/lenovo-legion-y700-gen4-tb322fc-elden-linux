@@ -82,7 +82,7 @@ Y700 **Gen5 / SM8850 / bonded DSI / v7.3-rc4；读 `clk_summary` 会 runtime-res
 - 主题：`Re: drm/msm/dsi: fix AHB clock staying enabled across suspend`（`In-Reply-To: <20261016125036.1069-1-26rote@gmail.com>`）。
 - 内容 4 段：① 我们平台（SM8750P + bonded dual-DSI NT36536，v7.3-rc7）与他的观察对应；② 我们**实测**的
   dispcc/MMCX runtime 状态（B1 数据，注明 `clk_summary` 副作用）；③ 我们在坏启动（面板 init 失败）时
-  观测到 DPU `core_irq` 3 s 内冻结（`reports/q28-DOSSIER.md`），与「dispcc 残留 active」是否并存**仅作观察陈述**；
+  观测到 DPU `core_irq` 3 s 内冻结（`archive/20261219-reports-old/q28-DOSSIER.md`），与「dispcc 残留 active」是否并存**仅作观察陈述**；
   ④ 问一个**低负担**问题：他的 v7.3-rc4 台架在「显示关、系统醒」时是否也看到 dispcc 残留 runtime active。
 - 明确写：**不需要他提供日志**、我们不是要 patch review。
 - 纯 ASCII、无附件（技能 `upstream-mail-ustc` §1）。
@@ -90,7 +90,7 @@ Y700 **Gen5 / SM8850 / bonded DSI / v7.3-rc4；读 `clk_summary` 会 runtime-res
 ### B3 发送与入库
 1. `send-mail-ustc.py <draft>` dry-run（核对头/行数/非 ASCII）→ `--send`。
 2. `read-mail-ustc.py --days 2 --grep Joonhoe` 回读确认已发。
-3. 产物：`reports/joonhoe-kim-contact-20261019.md`（含 B1 数据、邮件全文、Message-ID）+ 会话记录一行。
+3. 产物：`archive/20261219-reports-old/joonhoe-kim-contact-20261019.md`（含 B1 数据、邮件全文、Message-ID）+ 会话记录一行。
 
 **用户确认点**：发送前把草稿正文贴给用户过目（对外发言；用户已原则批准，但正文需一眼确认）。
 
@@ -110,7 +110,7 @@ Y700 **Gen5 / SM8850 / bonded DSI / v7.3-rc4；读 `clk_summary` 会 runtime-res
 2. DT schema 里 `snps,dwc3` 或其父节点已有 `muxes` 可用位（查 `Documentation/devicetree/bindings/usb/`）；
 3. sashiko 的 binding 5 条中「是否改用标准 mux」被明确点名（是）。
 
-产出：`reports/m3-v3-binding-decision-20261019.md`（≤1 页：选 A/B、理由、对驱动改动量的估计）。
+产出：`archive/20261219-reports-old/m3-v3-binding-decision-20261019.md`（≤1 页：选 A/B、理由、对驱动改动量的估计）。
 **若选标准 mux**：驱动侧从自写 `dwc3_role_mux` 改为 `mux_control` ⇒ 代码量下降，但 binding 重写、
 cover letter 需重新回答 Konrad 的 topology 质疑。
 **若维持自定义**：必须逐条回答 sashiko 的 binding 5 条（`port@2` 语义、`usb-role-switch` 位置、
@@ -162,7 +162,7 @@ make -j16 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- W=1 drivers/usb/dwc3/     
 
 - `patches/upstream/m1-2026-10-14/README.md`（状态更新）
 - `patches/upstream/m3-v3-2026-10-2x/**`（新建）
-- `reports/joonhoe-kim-contact-20261019.md`、`reports/m3-v3-binding-decision-20261019.md`、`reports/m3-v3-sashiko-ledger.md`
+- `archive/20261219-reports-old/joonhoe-kim-contact-20261019.md`、`archive/20261219-reports-old/m3-v3-binding-decision-20261019.md`、`reports/m3-v3-sashiko-ledger.md`
 - `TASKS/README.md`（§7 M6 L1 行、§1 M3-1 行）
 - `TASKS/sessions/2026-10-19-{m1-投递,m3-v3,joonhoe-contact}.md`（按需合并为 1–2 个）
 - 可能：`PITFALLS/`（若出现新坑）

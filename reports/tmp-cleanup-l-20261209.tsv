@@ -1,6 +1,6 @@
 path	du_bytes	verdict	reason
 /tmp/trixie-sysroot	2693350363	kept	kept-toolchain: arm64 交叉编译 sysroot（789 包闭包，patches-userland/zh-ime-rime-20261123/{BUILD.md:36,sound/README.md:43} 仍把它当现行路径）⇒ 不是可弃中间产物；位置违 AGENT-OPS §3 tree-lease 条，见回执
-/tmp/t82v-wt	1642928101	deleted	rm-rebuildable-git-archive: `git -C …/pristine-7.3.6 archive a6726a2de | tar -x -C /tmp/t82v-wt`（原命令仍在 reports/t82-d28d29-verify-20261202.md:21）；无 .git、48h 内零写入、零非-md 引用；cat-file 判据不适用于非 git 目录，改用『报告留了原样重建命令』
+/tmp/t82v-wt	1642928101	deleted	rm-rebuildable-git-archive: `git -C …/pristine-7.3.6 archive a6726a2de | tar -x -C /tmp/t82v-wt`（原命令仍在 archive/20261219-reports-old/t82-d28d29-verify-20261202.md:21）；无 .git、48h 内零写入、零非-md 引用；cat-file 判据不适用于非 git 目录，改用『报告留了原样重建命令』
 /tmp/up-pristine-736	1642543995	kept	kept-other-lane-domain: ath12k VHT 线参照树（HEAD 41f5cbb1b03b:OK、dirty=0、对象库在 pristine-7.3.6），r65/r66 报告与 scripts/pre-poweroff-snapshot.sh:58 仍引用；lane a 本轮同域作业 ⇒ 不在本轮删
 /tmp/t82-stylecheck	1642543945	kept	kept-cat-file-fail: linked worktree 的 gitdir 指向已删的 /tmp/bdfk-check/.git/worktrees/t82-stylecheck ⇒ `rev-parse HEAD` UNRESOLVED，命中停手条件（cat-file -e 不通过一律留）。1.64 GB 待 L0 决
 /tmp/vendor_a.img	1537212416	kept	kept-unreproducible: super.img 提取出的 vendor 分区镜像（1.54 GB），全盘 maxdepth3 未找到 super.img 原件；out/vendor-extract-20261127 只剩 1.5 MB 配置 ⇒ 删了要回设备重导
@@ -14,7 +14,7 @@ path	du_bytes	verdict	reason
 /tmp/dis_va.txt	719482677	deleted	rm-derived-dump: 反汇编文本（719 482 677 B），零引用，可用 objdump 从同一 .so 重出
 /tmp/apk-base-347	568181114	kept	kept-uncertain-attribution: 6 个 APK 成品（含 347 版），零引用但是否可由现有流水线重出无法证明；今天另有 lane 在做 350 版
 /tmp/s4-android-build	547635229	deleted	rm-buildart: CACHEDIR.TAG 在 = cargo CARGO_TARGET_DIR，重编即生成
-/tmp/esp-full.bin	536870912	kept	kept-unreproducible: 设备 ESP 分块 cat 出来的镜像（reports/bl-stuck-20261116.md:37），源分块已不在 /tmp
+/tmp/esp-full.bin	536870912	kept	kept-unreproducible: 设备 ESP 分块 cat 出来的镜像（archive/20261219-reports-old/bl-stuck-20261116.md:37），源分块已不在 /tmp
 /tmp/gopeed-flutter3	503723437	kept	kept-source-tree: 含源码 + .dart_tool 的 flutter 工作副本（非纯产物），12-06
 /tmp/gh-init	488270276	deleted	rm-buildart: GRADLE_USER_HOME 形态（caches/ daemon/ native/ init.d/）= gradle 依赖缓存，重跑自动重下
 /tmp/se	488114091	deleted	rm-buildart: SETools 1.2.3 的 pip/venv 解包（SETools/ *.dist-info/ __pycache__/ _cffi_backend*.so），pip 重装即回

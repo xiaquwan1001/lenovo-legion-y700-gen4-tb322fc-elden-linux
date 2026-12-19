@@ -37,11 +37,11 @@
 
 ## 索引回填（编号 260）：605 olddefconfig 删 ARCH_QCOM 旧坑已不复现，验证方式要换
 
-**#260** 7.3 树上对 `build/daily` 实跑 `scripts/config --enable NF_TABLES…` + `make olddefconfig`，`CONFIG_ARCH_QCOM=y` 仍在（旧条目警告只对 7.2 血统成立）。另：`make O=/tmp/x olddefconfig` 在脏树里直接失败（`The source tree is not clean`），别用 out-of-tree 目录做配置验证——改前 `cp .config` 备份，验完回滚。原文：reports/droidloom-feasibility-20261110.md
+**#260** 7.3 树上对 `build/daily` 实跑 `scripts/config --enable NF_TABLES…` + `make olddefconfig`，`CONFIG_ARCH_QCOM=y` 仍在（旧条目警告只对 7.2 血统成立）。另：`make O=/tmp/x olddefconfig` 在脏树里直接失败（`The source tree is not clean`），别用 out-of-tree 目录做配置验证——改前 `cp .config` 备份，验完回滚。原文：archive/20261219-reports-old/droidloom-feasibility-20261110.md
 
 ## 索引回填（编号 262）：607 内核 LOCALVERSION 一改，设备上整棵模块树就「消失」
 
-**#262** 症状伪装成「GPU/显示坏了」：模块目录按 `uname -r` 精确匹配，LOCALVERSION 变了 ⇒ `/lib/modules/<新UTS>` 为空 ⇒ DRM 组件集不齐。判据：`ls /lib/modules/$(uname -r)` 非空 + `dmesg | grep -E 'probe deferring'`。原文：reports/droidloom-feasibility-20261110.md
+**#262** 症状伪装成「GPU/显示坏了」：模块目录按 `uname -r` 精确匹配，LOCALVERSION 变了 ⇒ `/lib/modules/<新UTS>` 为空 ⇒ DRM 组件集不齐。判据：`ls /lib/modules/$(uname -r)` 非空 + `dmesg | grep -E 'probe deferring'`。原文：archive/20261219-reports-old/droidloom-feasibility-20261110.md
 
 ## #777 本机 `install` 是 uutils coreutils ⇒ `make dtbs_install -jN` 与 `builddeb` 会假失败
 
@@ -53,7 +53,7 @@
 
 **别踩的推导**：`/usr/bin/coreutils` 也是 **uutils 多调用二进制**（`coreutils 0.10.0 (multi-call binary)`），拿它当「GNU 对照」会得出「GNU 也坏」的错结论（本项目 2026-11-29 亲历并纠正）。
 
-**指针**：`reports/kbuild-dtbinst-race-20261129.md`（含 §父代理纠正与再纠正）、`probes/kbuild-dtbinst-race/repro.sh`（`--selftest`/`--kernel-tree`，带 `-j1` 阴性对照）。
+**指针**：`archive/20261219-reports-old/kbuild-dtbinst-race-20261129.md`（含 §父代理纠正与再纠正）、`probes/kbuild-dtbinst-race/repro.sh`（`--selftest`/`--kernel-tree`，带 `-j1` 阴性对照）。
 
 ## #778 本机裸读 GPU aperture / qfprom nvmem 会直接把设备打 panic 重启
 
@@ -61,7 +61,7 @@
 
 **判据/替代**：① GPU chip id **不要指望硬件寄存器**——本内核 `drivers/gpu/drm/msm/adreno/adreno_device.c:142 find_chipid()` 只从 DT compatible `qcom,adreno-%08x` 解析，在机上读到的值 = DT 回声；要硬件真值只能走厂商工具/合法 nvmem consumer。② speedbin fuse 也走内核 nvmem consumer（DT `qcom,gpu-speed-bin` 之类），不裸读 qfprom 节点。③ 读任何 MMIO 前先确认该电源域已上电（GX/GMU），否则 dead read。
 
-**指针**：`reports/gpu-truth-20261129.md` §0（三次重启的逐条命令与恢复证据）。
+**指针**：`archive/20261219-reports-old/gpu-truth-20261129.md` §0（三次重启的逐条命令与恢复证据）。
 
 ## #779 模块目录按 UTS 目录名整目录拷贝/改名 ⇒ vermagic 全盘不匹配，伪装成「GPU/显示回归」
 
@@ -71,7 +71,7 @@
 `<mod>: version magic '…-g<旧>' should be '…-g<新>'`。症状伪装成硬件/驱动回归——provider 模块
 （`icc_bwmon`/`camcc_sm8750`/时钟域）全拒载 ⇒ `3d37000.gmu` 起不来 ⇒ `gcc/gxclkctl/gpucc: sync_state()
 pending due to 3d37000.gmu` ⇒ msm 组件主驱动等不齐、无 `card0`。2026-11-29 GPU chip id 对齐件就是这样被判成
-「4/4 崩」（`reports/gpu-chipid-recheck-20261129.md`）。
+「4/4 崩」（`archive/20261219-reports-old/gpu-chipid-recheck-20261129.md`）。
 
 **判据**：① `modinfo -F vermagic <任一 .ko>` == `uname -r`；② `journalctl -b -o cat | grep -c 'version magic'` == 0；
 ③ 模块目录 mtime 比内核构建时间新、且与另一 UTS 目录**字节相同** = 拷贝痕迹。
@@ -83,7 +83,7 @@ pending due to 3d37000.gmu` ⇒ msm 组件主驱动等不齐、无 `card0`。202
 `version magic`（不在 GPU 关键字里）。同理 `disp_cc_mdss_pclk* orphan reparent -110` /
 `msm_dsi … device link (0x180)` 在**成功件里也出现**，是良性噪声。
 
-**指针**：`reports/gpu-chipid-recheck-20261129.md`（含 2/2 复测 + 阴性对照）、PITFALLS #262（LOCALVERSION 改动
+**指针**：`archive/20261219-reports-old/gpu-chipid-recheck-20261129.md`（含 2/2 复测 + 阴性对照）、PITFALLS #262（LOCALVERSION 改动
 同理）、`reports/artifacts/gpu-chipid-recheck-20261129/`（4 次引导的原始判据输出）。
 
 ## #780 slim busybox initramfs 启动件缺 ADSP/CDSP/传感器/声卡 —— 而桌面照常绿
@@ -107,7 +107,7 @@ VERSION=<vk> bash scripts/build-boot.sh`（本机 vk197/vk198 同件，镜像 85
 **别踩的推导**：`/lib/firmware/qcom/sm8750/` 里 `adsp.mdt`/`cdsp.mdt` 明明在盘 ⇒ 不是固件缺失，是**时序**；
 `fastboot boot` 的 RAM 件与持久件用同一份 ramdisk 时判据才可平移。
 
-**指针**：`reports/vk198-736-persist-20261129.md` §2、`versions/vk-registry.tsv` vk198 行。
+**指针**：`archive/20261219-reports-old/vk198-736-persist-20261129.md` §2、`versions/vk-registry.tsv` vk198 行。
 
 ## #809 dt binding 里写 `type: string` 不是合法写法：dt 标量类型必须走 `$ref: /schemas/types.yaml#/definitions/*`
 
@@ -133,7 +133,7 @@ properties:usb-psy-name:type: 'string' is not one of ['boolean', 'object']
 在 `types.yaml` 里另立；② 别拿 `make dt_binding_check` 的 rc 当判据（该项 rc 常为 0，见 #134/#135），要看
 `SCHEMA` 行下面的逐条 `: ` 报错。
 
-**指针**：`reports/t82-dt-conformance-batch2-20261201.md` §2（成品 +5 行）、§4②（首版被拒的原始输出）；
+**指针**：`archive/20261219-reports-old/t82-dt-conformance-batch2-20261201.md` §2（成品 +5 行）、§4②（首版被拒的原始输出）；
 草案 `patches/upstream/board-dts-conformance-20261201/0004-*`。
 
 ## #810 dtschema 下节点带 `ports` 图对象时，`allOf: $ref <common>.yaml#` 分支的注解会整批丢失 ⇒ 必须做「去 ports 对照」才能把「属性缺声明」和「工具链 artifact」分开
@@ -156,5 +156,5 @@ dwc3 binding 补丁）的 `processed-schema.json` 对板 DTB 亦为 0 条 ⇒ �
 + 嵌套 `$ref` + graph `ports` 的组合），不能当通用结论移植。② 因此 D19 的正确处置是「等 ports 重构系列
 （`patches/upstream/dwc3-v17-20261130/`）合入后复测」，**不是**补 binding。
 
-**指针**：`reports/t82-dt-conformance-batch2-20261201.md` §1（D19 行）、§4③⑤；台账
+**指针**：`archive/20261219-reports-old/t82-dt-conformance-batch2-20261201.md` §1（D19 行）、§4③⑤；台账
 `versions/dt-conformance-ledger.tsv` 的 D19 行。

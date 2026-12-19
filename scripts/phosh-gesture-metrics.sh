@@ -2,7 +2,7 @@
 # phosh-gesture-metrics.sh — phosh/phoc 手势量化「实测侧」只读采集（设备侧执行）
 #
 # 用途：为 U3/U4/U6a 一次设备窗采集手势/动画/缩放相关「实测值」，与
-#   reports/phosh-gesture-visual-hostprep-20261129.md §2 的「源码常量 → 预期值」表逐条对照。
+#   archive/20261219-reports-old/phosh-gesture-visual-hostprep-20261129.md §2 的「源码常量 → 预期值」表逐条对照。
 # 纪律：只读。不 gsettings set、不写文件（除 stdout）、不注入输入、不动服务。
 #   所有命令都是读：dpkg -l / gsettings get / cat /sys / ps / systemctl is-active / wlr-randr(可选)。
 #

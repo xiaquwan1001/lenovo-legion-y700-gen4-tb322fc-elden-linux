@@ -40,7 +40,7 @@
 
 | # | 社区声称的检测面 | 来源行 | T57 已有结论 | 对账判 |
 |---|---|---|---|---|
-| 1 | `mounts` 文本匹配（含 droidloom/宿主路径明文可见） | GitHub RE（`/proc/self/mountstats`）、我们 A 类 bind 观察 | **已排除**：R1 切片 `grep -c droidloom` 92→31、总行 327→316，`Kill Process`=3 / `Root_Detection=1` / `20059` 逐项不变（`reports/t57-r1-mounts-20261130.md`） | **已排除**（社区面已被实验否证，不再投） |
+| 1 | `mounts` 文本匹配（含 droidloom/宿主路径明文可见） | GitHub RE（`/proc/self/mountstats`）、我们 A 类 bind 观察 | **已排除**：R1 切片 `grep -c droidloom` 92→31、总行 327→316，`Kill Process`=3 / `Root_Detection=1` / `20059` 逐项不变（`archive/20261219-reports-old/t57-r1-mounts-20261130.md`） | **已排除**（社区面已被实验否证，不再投） |
 | 2 | 属性面（`ro.product.name` / `ro.build.fingerprint` / `flavor` / `device` / `incremental` / `ro.bootimage.build.fingerprint` 六键） | 酷安 75197699「Property Modified」、74918700「改机型」 | **六键全阴性**（r19/r20/r22/r30），且 uprobe 7 入口 93 279 事件证 `foreach=0` ⇒ 「全表枚举找可疑属性」在 API 层否证 | **已排除**（这一层结案；社区「改机型」诉求对应的是真机会有的持久标记，我们栈里不存在） |
 | 3 | `/proc/self/maps` 内容（品牌串 / 库路径） | 酷安泛论、GitHub RE（maps 只按库名找基址、不读内容） | **已阴性/不可判定**：R1 收窄为大概率阴性；r49 静态证 `sscanf+strstr("libcovault-appsec.so"/"base.apk"/"libil2cpp.so")` 找基址，**不读内容、不哈希**；r23 修正 `-i` 漏检（`PITFALLS #840`） | **已排除**（静态面独立佐证） |
 | 4 | 子进程 / `popen` 面 | 无社区提及 | **已削弱**：sched fork+exec tracepoint 全程 **0 次 `sched_process_exec`**；仅一个 fork-only 子进程 414740 | **已排除**（社区无新证据） |

@@ -59,7 +59,7 @@ diff = 每枚仅一处：tearline 后新增 7 行（`---` + 披露 5 行 + 空�
   现查 pristine `v7.3.6`（worktree `/tmp/upv`）：`drivers/leds/flash/leds-qcom-flash.c` 对 `power-supplies|battery-current|battery-voltage` **零命中**；binding 同。三条属性全部来自本地 payload（`patches/replay-20261229/0001-elden-payload-v2-*.patch` binding 行 421/436/440 + 驱动 `qcom_flash_get_battery()`），commit message 行号 248/256 也是本地树 ⇒ **Luca 完全正确，我方证据链循环自证**。
   **回信已发（明确 withdraw，承认从本地树取证、错因一句、今后只对 pristine 上游取证）**：MID **`<20261201130828.3644649-1-xiaqinghuan@mail.ustc.edu.cn>`**，`Result: 250`（`logs/sent-reject-0002-withdraw.txt`），存档 `reply-0002-flash-led-withdraw.txt`。
 - **0003 sm8250 widgets：未回、未撤**。lore 线程现查 1 封（仅我方原 patch，`t.mbox.gz`）；claim 本身成立（pristine `sound/soc/qcom/common.c:198` 读 `"widgets"`，qcom,sm8250.yaml 无该属性）⇒ 留在评审静默期，不发任何东西。
-- **处置结论**：0001 = 关闭（不改不重投，该缺口按 §7「能力缺口默认上游化」仅当出现 in-tree 消费者时重议）；0002 = 已 withdraw + 台账/PITFALLS #813 落判据；教训条目 = `PITFALLS/sessions/813-*.md`（binding/驱动 claim 只许对 pristine 上游树取证）；全账 = `reports/reject-handling-20261201.md`。
+- **处置结论**：0001 = 关闭（不改不重投，该缺口按 §7「能力缺口默认上游化」仅当出现 in-tree 消费者时重议）；0002 = 已 withdraw + 台账/PITFALLS #813 落判据；教训条目 = `PITFALLS/sessions/813-*.md`（binding/驱动 claim 只许对 pristine 上游树取证）；全账 = `archive/20261219-reports-old/reject-handling-20261201.md`。
 - 两封回信均带 AI 披露（照既有体例）；线程头 `In-Reply-To`/`References` 指向各自拒信 MID。
 
 ## 6. 2026-12-02T00:31Z 批次（用户会话内批准「允许投递」）：8 封补丁 + 1 封回信
@@ -74,7 +74,7 @@ diff = 每枚仅一处：tearline 后新增 7 行（`---` + 披露 5 行 + 空�
 | 3 | 回信 Mark Brown（`re-widgets-mark-brown.txt`） | 1 | 同上 10 地址 | **实发 `<179617158100.1340974.3877267448879700615@mail.ustc.edu.cn>`**（原记 `<179617158015.…>` 是 dry-run 预发 MID，2026-12-02 D10 巡检按 `Sent Items` UID 1723786567 + lore 线程第 3 封 + patchwork comment 27425902 三处对齐后更正），`In-Reply-To: <a5939937…@sirena.org.uk>` | 发送 OK | lore 线程 `…/20261201120404.2467804-1-…/t.mbox.gz` 第 3 封在档 |
 
 - 第 2 批的第 7 枚写法依据 = Konrad Dybcio `2026-12-01T13:31:43Z` 的裁决（方案 (b)：DT `firmware-name`、blob 由用户/分布式自备），
-  `firmware-name` 为 optional、无内置 blob、无 linux-firmware 承诺（`reports/nt36536-ts-patch7-20261202.md`）。
+  `firmware-name` 为 optional、无内置 blob、无 linux-firmware 承诺（`archive/20261219-reports-old/nt36536-ts-patch7-20261202.md`）。
 - 发送前父代理发现并修掉两处**会毁投递**的问题：
   ① `0001–0005` 的 commit message **缺 `Signed-off-by`**（checkpatch ERROR；6 枚里只有 0006/0007 有）⇒ 已补；
   ② `scripts/send-preflight.sh` **G1 逐枚对 pristine 查** ⇒ 依赖系列 4/7 假红（发的是累积序列）⇒ 改成**累积模式**
@@ -107,7 +107,7 @@ diff = 每枚仅一处：tearline 后新增 7 行（`---` + 披露 5 行 + 空�
 ## 8. 2026-12-02T01:42Z coresight 订阅催批信（回信/催办类，不在 send-approval 闸内）
 
 - 触发：用户在 Postorius 登录态实测列表页回显 **`You have a subscription request pending. If you don't hear back soon, please contact the list owners.`**
-  ⇒ pending 在 moderator 队列（策略 = `confirm_then_moderate`；`reports/coresight-subscription-state-20261202.md` §0 的「两种策略」二选一已定死）。
+  ⇒ pending 在 moderator 队列（策略 = `confirm_then_moderate`；`archive/20261219-reports-old/coresight-subscription-state-20261202.md` §0 的「两种策略」二选一已定死）。
 - 收件人：`coresight-owner@lists.linaro.org`；To-only（`--suppress-cc=all`，头部随文件）。
 - 正文：`subscribe-request-coresight-owner.txt`；日志 `logs/sent-subscribe-coresight-owner.txt`。
 - MID `<20261202014243.4150198-1-xiaqinghuan@mail.ustc.edu.cn>`，**Result: 250**（dry-run 先绿：`logs/` 同名 dry-run 未留档，RCPT 实测见发送前终端输出）。
@@ -134,7 +134,7 @@ diff = 每枚仅一处：tearline 后新增 7 行（`---` + 披露 5 行 + 空�
 3. 0007：分区载荷长度按**格式语义** `size + 1`（长度字 = 最后一字节的文件偏移，对所有分区成立）；trim 不匹配改 **`dev_err`**（不再静默）。
 4. 机器人那批 8 条真缺陷 + 1 条误报（`fw_parse` 描述符搜索，用真实 253952 B 镜像实测判负→只改注释）+ `__free()` 建议；另补 AI 披露行（v1/v2 从未带）。
 
-**真机证据（发前）**：零重启热插拔（模块 vermagic = 在机内核）⇒ probe 成功 → `trim 15 0e 00 23 65 03` → `cascade strap 02` → **`firmware 1a.01 event protocol f1 PID 6097`**、无 `auto-copy timed out`；反面对照（挪走 blob）`-2` + `dev_err`×5、不致命；回滚后旧内建驱动与 input 节点复原。全账 = `reports/nt36536-patch7-hotplug-20261202.md`、`reports/nt36536-ts-v3c-partition-length-20261202.md`。
+**真机证据（发前）**：零重启热插拔（模块 vermagic = 在机内核）⇒ probe 成功 → `trim 15 0e 00 23 65 03` → `cascade strap 02` → **`firmware 1a.01 event protocol f1 PID 6097`**、无 `auto-copy timed out`；反面对照（挪走 blob）`-2` + `dev_err`×5、不致命；回滚后旧内建驱动与 input 节点复原。全账 = `archive/20261219-reports-old/nt36536-patch7-hotplug-20261202.md`、`archive/20261219-reports-old/nt36536-ts-v3c-partition-length-20261202.md`。
 
 ## 10. 2026-12-02T06:14Z 批次：nt36536-ts **v4**（7 封，v3 发出后 2 条 sashiko [Medium] 的处置版）
 
@@ -157,7 +157,7 @@ diff = 每枚仅一处：tearline 后新增 7 行（`---` + 披露 5 行 + 空�
 门禁（全部重跑）：preflight `VERDICT: OK`（G1 累积 7/7 on `v7.3.6-base`、G2 claim 7/7、G3 checkpatch **0 ERROR ×7**；2 个已知 W = 0003 MAINTAINERS、0007 binding 文档宜单独一枚）、arm64 `W=1` 三模块 **0 warning**、`dt_binding_check` rc=0、msg-style **GREEN**。
 原始日志 = `patches/upstream/nt36536-ts-20261201/logs/v4-gates-20261202/`（含复跑 README）。
 
-**真触点口径（不夸大）**：用户本轮实测「下滑始终正常」——那是在机**内建** `novatek-nvt36xxx-spi` 的表现；`/tmp/nvt-hot/`（v3 模块 + `user-touch.sh`）已被 /tmp 清理，**本系列模块的真触点仍未做过**（`reports/nt36536-patch7-hotplug-20261202.md` §9 的门照旧）。
+**真触点口径（不夸大）**：用户本轮实测「下滑始终正常」——那是在机**内建** `novatek-nvt36xxx-spi` 的表现；`/tmp/nvt-hot/`（v3 模块 + `user-touch.sh`）已被 /tmp 清理，**本系列模块的真触点仍未做过**（`archive/20261219-reports-old/nt36536-patch7-hotplug-20261202.md` §9 的门照旧）。
 **证据耐久性教训**：该报告引用的 `/tmp/nvt-hotplug/*.log`、`/tmp/nvt-hot/*.log` 现已不存在；只有 `reports/artifacts/nt36536-v3c-20261202/` 里的镜像解析件留下。今后设备侧日志一律先落 `reports/artifacts/` 再写报告。
 
 ## 11. 2026-12-02T09:09–09:10Z 三系列同批：panel **v3** / mdss **v6** / nt36536-ts **v5**（16 封全 250）

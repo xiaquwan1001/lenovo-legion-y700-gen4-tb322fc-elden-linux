@@ -401,7 +401,7 @@ fi
 # 取证通道建好再评估）。本节补最后一道：不管包从哪条路径进来（旧 chroot 残留 / 未来依赖链
 # 变动 / 手工 apt install），unit 都不得可自启。幂等：未装 → ok；装了且已 mask → ok；
 # 装了未 mask → --check 报 MISS / fix 落 mask（**不卸载**，保留二进制供取证；
-# 卸载 = 手工 `apt-get purge hexagonrpcd`，见 reports/d1-host-side-20261123.md 回退节）。
+# 卸载 = 手工 `apt-get purge hexagonrpcd`，见 archive/20261219-reports-old/d1-host-side-20261123.md 回退节）。
 say "[6. hexagonrpcd 不得可自启（builder 不装 / 在机 mask）]"
 HXD=$(P /usr/bin/hexagonrpcd)
 HXU=$(P /etc/systemd/system/hexagonrpcd.service)

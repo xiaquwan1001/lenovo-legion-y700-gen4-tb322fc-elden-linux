@@ -4,7 +4,7 @@
 来源：PITFALLS #548（2026-11-07 实际事故）。TASKS/README.md §0 手写「G1 34/36 / G2 8/12」，
 而 scripts/check-progress-counts.sh 从 §1/§2 的行内标记现算真值；两者只靠人工比对。本轮
 §1 某状态格写了个 ✅，脚本立刻算成 35/36，§0 还是 34/36 —— check-doctor 全绿、无人发现。
-本门把这条漂移机械化。交付报告（判据/正则/实测/负向验证）：reports/counts-gate-20261107.md。
+本门把这条漂移机械化。交付报告（判据/正则/实测/负向验证）：archive/20261219-reports-old/counts-gate-20261107.md。
 **真值 = check-progress-counts.sh --tsv 的输出**（EMOJI 优先级口径
 是既有契约，本门只消费、不改口径）；**被查对象 = TASKS §0 的两处手写数字**（两向都查）：
   ① 完成度列：G1/G2 表格行末格的 `N/M`；

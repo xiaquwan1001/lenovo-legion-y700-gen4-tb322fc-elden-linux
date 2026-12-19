@@ -5,7 +5,7 @@
 # 为什么必须在**设备真会话**里跑（而不是本机 vscreen）：
 #   IME 链路 = phoc 0.46.0-1（自编，wlr_text_input_v3 + wlr_input_method_v2 中继）+ phosh + phosh-osk-stevia。
 #   headless sway（vscreen）只能证明「客户端真的发、本脚本的正则真打得到行」，证明不了 phoc 有没有中继给键盘。
-#   vscreen 那一段的做法与原始输出见 reports/ime-text-input-capture-20261202.md §②。
+#   vscreen 那一段的做法与原始输出见 archive/20261219-reports-old/ime-text-input-capture-20261202.md §②。
 #
 # 纪律（硬约束，脚本按此写死）：
 #   · **不重启 phoc / phosh / 会话 / 设备**；phoc 侧只读 journal，不注入环境变量（重启才能注入 ⇒ 不做）。

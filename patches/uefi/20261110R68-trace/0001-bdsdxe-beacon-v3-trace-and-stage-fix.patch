@@ -1,6 +1,6 @@
 Subject: [PATCH] BdsDxe: 信标 v3（每 boot 唯一时间戳 + 累积轨迹）并修正 stage 8 语义
 
-2026-11-10R68 y700-elden（对应 PITFALLS #586/#589，复核 reports/beacon-recheck-20261110.md）。
+2026-11-10R68 y700-elden（对应 PITFALLS #586/#589，复核 archive/20261219-reports-old/beacon-recheck-20261110.md）。
 
 ## 为什么（v2 = R66 的两个缺陷，都是"判据骗人"）
 

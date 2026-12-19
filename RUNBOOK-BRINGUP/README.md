@@ -5,7 +5,7 @@
 > 本文件 = **首次上机全流程**（Phase −1…6，假设未动过的新机）；两者不重复：本文件讲「怎么装」，那篇讲「怎么把装好的状态复现回来」。
 > **要精简分区表 / 只要最小 Debian（无桌面）时**，另读 **`GPT-MINIMAL-DESIGN.md`**（LUN0 18→10 项、单 `linux` 472 GiB、刷机件清单、P0–P5 实验计划）。
 > **要从 EDL/fastboot 一路到「可用桌面」并逐环溯源时，读 `ZERO-TO-DESKTOP.md`**（2026-11-19 实测版：S1–S12 每步命令/判据/失败形态/回退 + 一页速查；驱动脚本 `scripts/deploy-desktop-shell.sh`）。
-> 该链路的**静态回归门** = `scripts/doctor/22-desktop-chain.py`（check-doctor §22：链件语法 / 坑号锚点 / 手册步连续 / 删包必拒自检），交付与负向验证见 `../reports/desktop-chain-gate-20261119.md`。
+> 该链路的**静态回归门** = `scripts/doctor/22-desktop-chain.py`（check-doctor §22：链件语法 / 坑号锚点 / 手册步连续 / 删包必拒自检），交付与负向验证见 `../archive/20261219-reports-old/desktop-chain-gate-20261119.md`。
 
 > 本角度文件夹的策展 SSOT（`README.md`）；`sessions/` 存以会话为单位的进度。标准见 `INDEX.md` §2。
 > **适用 = 任一 TB322FC / elden / SM8750(P) 单元**（台账 `../DEVICE/README.md` §2.2）。它们**物理等价**，
@@ -299,7 +299,7 @@ fastboot reboot
 OOB 串口：`bash scripts/serial-run.sh 'uname -r; id'`。
 
 > ★ **持久根（Phase 4/5）熄屏稳定性**：**未解 / 间歇性**。根因已锁定为单模块 **`cambistmclkcc-sm8750`**（相机 BIST MCLK 时钟控制器）× DT 电源域耦合（H1/D1/D2/H2 四种改法均未根治）；**无相机模块态安全**。
-> **★ 2026-10-19 口径更正**：「相机模块在位 ⇒ 熄屏必掉电」**不是绝对的** —— vk127（7.3 线）完整相机栈在位 + 真实熄屏 **41 发存活**，致死只在 vk64（7.2 血统）复现过（n=2:1死1活），suspend 已被能力级排除（`CONFIG_SUSPEND=n`）⇒ 待 N5b 扩样定性；下面的规避步骤仍作为**默认安全策略**保留，但做相机常驻类实验时不必因「必然掉电」而放弃（证据 `reports/q24-suspend-hypothesis-excluded-20261019.md`）。**★2026-11-14 作废其中的 `idle-delay=0` 一条**：Q24「相机 + 熄屏 ⇒ 掉电」在 7.2→7.3 切主线时已定性解决（`TASKS/README.md` §5 Q24 = 根因指名「7.2 缺 skip retention by default」，运营线 8/8 无坏发），继续禁空闲熄屏属**文档错位遗留**（本条旧文本被当成现行策略，实际已无依据），并直接造成「空闲不熄屏」被误当 bug 排查（同狱 `TASKS/sessions/2026-11-14-T20-电源键不熄屏.md`）。现行口径：**`idle-delay` 恢复用户值（默认 300 s）**；仍保留不自动加载相机模块（`elden_nocamera=1`），相机常驻实验仍按 Q24 的取证纪律单独开窗口。样本数/实验矩阵以 `../TASKS/README.md` §5 Q24 与 §1 G1-22/G1-33 为准（本文件不维护状态）。
+> **★ 2026-10-19 口径更正**：「相机模块在位 ⇒ 熄屏必掉电」**不是绝对的** —— vk127（7.3 线）完整相机栈在位 + 真实熄屏 **41 发存活**，致死只在 vk64（7.2 血统）复现过（n=2:1死1活），suspend 已被能力级排除（`CONFIG_SUSPEND=n`）⇒ 待 N5b 扩样定性；下面的规避步骤仍作为**默认安全策略**保留，但做相机常驻类实验时不必因「必然掉电」而放弃（证据 `archive/20261219-reports-old/q24-suspend-hypothesis-excluded-20261019.md`）。**★2026-11-14 作废其中的 `idle-delay=0` 一条**：Q24「相机 + 熄屏 ⇒ 掉电」在 7.2→7.3 切主线时已定性解决（`TASKS/README.md` §5 Q24 = 根因指名「7.2 缺 skip retention by default」，运营线 8/8 无坏发），继续禁空闲熄屏属**文档错位遗留**（本条旧文本被当成现行策略，实际已无依据），并直接造成「空闲不熄屏」被误当 bug 排查（同狱 `TASKS/sessions/2026-11-14-T20-电源键不熄屏.md`）。现行口径：**`idle-delay` 恢复用户值（默认 300 s）**；仍保留不自动加载相机模块（`elden_nocamera=1`），相机常驻实验仍按 Q24 的取证纪律单独开窗口。样本数/实验矩阵以 `../TASKS/README.md` §5 Q24 与 §1 G1-22/G1-33 为准（本文件不维护状态）。
 > 规避（旧内核/未确认时用）：
 > ```bash
 > # 持久根上（拿到 phoc 的 session bus 后）
@@ -429,7 +429,7 @@ bash scripts/iterate.sh kernel --boot       # 全量重编一次；此后驱动�
 - 前置已就绪：内核 `CONFIG_KEXEC_FILE=y`（`KEXEC_SIG` 关）、设备 `kexec-tools 2.0.32`。
 - 关键约束：**只能喂未压缩 `Image`**（`Image.gz` 不行）；`scripts/kexec-boot.sh` 已处理。
 - 先验安全：`scripts/kexec-boot.sh --load-only`（只加载不切换）；失败时当前内核照常运行。
-- **kdump 崩溃转储（D23 A 案，2026-12-01 主机侧备料完成、待上机）**：上面的 kexec 热重载本机不可用，但**同机制的 `kexec -p` crash 内核**是另一回事（不靠 `device_shutdown()`，由 panic 路径进入），它才是无人值守可存盘的取证通道。一条链 = `scripts/d23-kdump-run.sh`（默认 `--dry-run` 只打印命令序列；`--go --phase deploy` 投放+装包+`kdump-config load`，`--go --phase trigger` 触发 panic 并回读 `/var/crash`），零写盘件 = `out/boot-elden-vk199-crashkernel.img`（vk199 的 cmdline-only 派生，只加 `crashkernel=512M`）。**本版本 kdump-tools 没有 `KDUMP_SAVEDIR`/`KDUMP_KERNELVER`/`KDUMP_IMMEDIATE_REBOOT` 三个字段**（真字段 = `KDUMP_COREDIR`/`KDUMP_FAIL_CMD`），产物默认也不叫 `vmcore` 而是 `dump.<ts>.dumpfile` —— 字段名与产物名的逐字出处、PASS/否证判据、以及「测不到就直接关闭 D23」的四条写死条件，见 `reports/d23-kdump-prep-20261201.md`。
+- **kdump 崩溃转储（D23 A 案，2026-12-01 主机侧备料完成、待上机）**：上面的 kexec 热重载本机不可用，但**同机制的 `kexec -p` crash 内核**是另一回事（不靠 `device_shutdown()`，由 panic 路径进入），它才是无人值守可存盘的取证通道。一条链 = `scripts/d23-kdump-run.sh`（默认 `--dry-run` 只打印命令序列；`--go --phase deploy` 投放+装包+`kdump-config load`，`--go --phase trigger` 触发 panic 并回读 `/var/crash`），零写盘件 = `out/boot-elden-vk199-crashkernel.img`（vk199 的 cmdline-only 派生，只加 `crashkernel=512M`）。**本版本 kdump-tools 没有 `KDUMP_SAVEDIR`/`KDUMP_KERNELVER`/`KDUMP_IMMEDIATE_REBOOT` 三个字段**（真字段 = `KDUMP_COREDIR`/`KDUMP_FAIL_CMD`），产物默认也不叫 `vmcore` 而是 `dump.<ts>.dumpfile` —— 字段名与产物名的逐字出处、PASS/否证判据、以及「测不到就直接关闭 D23」的四条写死条件，见 `archive/20261219-reports-old/d23-kdump-prep-20261201.md`。
 - 首测务必用**与运行内核同源（同 config、同 `LOCALVERSION`）且已知可启**的内核，并保留 `fastboot boot` 作为带外回退。
 - 取证与根因分析：`archive/topics/KEXEC-2026-10-05.md`。
 

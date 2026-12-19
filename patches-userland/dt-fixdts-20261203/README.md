@@ -3,12 +3,12 @@
 > **★2026-12-03 设备窗结论**：`0003`（D28+D29）**判 FAIL（不得落地）** —— 上机新增 10 条
 > `arm-smmu 15000000.iommu: Unhandled context fault … cbfrsynra=0x800`（基线同判据 = 0）；
 > `0002`（D15+D16）新增 `q6apm-dai … SMR mask 0x80 out of range for SMMU (0x2)`（基线无）⇒ 不得落地；
-> `0001`（D03）现象正常但需单独冷起复验。全账 `reports/t82-fixdts-device-20261203.md`。
+> `0001`（D03）现象正常但需单独冷起复验。全账 `archive/20261219-reports-old/t82-fixdts-device-20261203.md`。
 
-> 轮次：2026-12-03。来源 = `reports/t82-fixdts-deviceplan-20261201.md`（逐条改法/风险已定稿）、
-> `versions/dt-conformance-ledger.tsv` 的 7 条 `fix-dts`、`reports/driver-dt-upstream-conformance-20261201.md` §2.2。
+> 轮次：2026-12-03。来源 = `archive/20261219-reports-old/t82-fixdts-deviceplan-20261201.md`（逐条改法/风险已定稿）、
+> `versions/dt-conformance-ledger.tsv` 的 7 条 `fix-dts`、`archive/20261219-reports-old/driver-dt-upstream-conformance-20261201.md` §2.2。
 > 本目录 = **设备侧备件**（等设备窗用），**不是**上游系列，**不进 `patches/upstream/`、不外发**。
-> 详细取证与判据 = `reports/t82-fixdts-prep-20261203.md`；日志 = `out/dt-fixdts-20261203/logs/`。
+> 详细取证与判据 = `archive/20261219-reports-old/t82-fixdts-prep-20261203.md`；日志 = `out/dt-fixdts-20261203/logs/`。
 > 生成基线：`build/replay-20261129/pristine-7.3.6` 的 HEAD `a6726a2def8f12b625e851930149c6be8fa82146`，
 > schema 基线 tag `v7.3.6-base`。三枚补丁均在该 HEAD 上生成、在该 HEAD 上 `git apply --check` 通过。
 
@@ -198,7 +198,7 @@ scripts/device-ctl ssh 'dmesg | grep -Ei "Unhandled context fault|msm_drm_bind|-
 ## 状态（2026-12-03 定案）
 - `0002-dts-elden-drop-q6apmdai-iommus-override.patch` = **REJECTED**：删覆盖后 `q6apm-dai` 的 SMR 掩码 `0x80` 超出本机 `smr_mask_mask=0x2`（`arm-smmu.c:1524-1528`）⇒ 失去 IOMMU 附件。理由与证据 = `TASKS/next/T82.md` D15/D16 段。
 - `0003-dts-elden-mdss-iommus-upstream-shape.patch` = **REJECTED**（2026-12-03 上机 FAIL：新增 10 条 `stream 0x800` SMMU fault）。
-- `0001-dts-sm8750-gcc-power-domains-cx-only.patch` = 上机 **GOOD**（12 分钟冷起，见 `reports/t82-0001-coldboot-device-20261203.md`）。
+- `0001-dts-sm8750-gcc-power-domains-cx-only.patch` = 上机 **GOOD**（12 分钟冷起，见 `archive/20261219-reports-old/t82-0001-coldboot-device-20261203.md`）。
 
 ## 5. `0004`（2026-12-04 新增，驱动侧候选，**不是 DTS 改动**）
 
@@ -211,7 +211,7 @@ scripts/device-ctl ssh 'dmesg | grep -Ei "Unhandled context fault|msm_drm_bind|-
   gate 早退 ⇒ ABL 遗留扫描出（物理 `0xfc800f00…`）落进空域 ⇒ 10 条 `TF`（`fsr=0x402`, `cbfrsynra=0x800`）。
 - 0004 = 两处小改（`arm-smmu.c` 接受 mdss 也是 master 且先看自身 `memory-region`；`msm_iommu.c`
   的 splash 预订同样先看自身）。**必须先打 0004（重建内核）再上 0003**，顺序反了会复现同一批 fault。
-- 全账（`file:line`、SID 展开、三分类、三道门原始读数）= `reports/t82-0003-smmu-stream-20261204.md`。
+- 全账（`file:line`、SID 展开、三分类、三道门原始读数）= `archive/20261219-reports-old/t82-0003-smmu-stream-20261204.md`。
 - 边界：这是**本机规避**，不进 `patches/upstream/`、不外发；上游化要把「平台特例」换成通用机制（见报告 §7）。
 - 状态：**未上机**（本 lane 纯主机只读，零设备操作）。三道门绿：`git apply --check` rc=0、
   `checkpatch --strict` 0/0/0、`msg-style-check` GREEN。

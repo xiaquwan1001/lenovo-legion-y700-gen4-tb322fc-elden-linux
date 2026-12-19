@@ -5,8 +5,8 @@
 > 只有在带着这个本地属性的树上才成立；commit message 末段也明写了这一点。
 
 > 轮次：2026-12-04 第六轮 lane I（worker，**纯主机侧出件，零设备写**）。
-> 定因链、方案取舍、四道门原始读数、上机判据 = `reports/t82-preserve-mask-20261204.md`；
-> 上游侧的系统性前提 = `reports/t82-0002-smmu-smr-20261204.md` §5.3 ③ 与台账 D37。
+> 定因链、方案取舍、四道门原始读数、上机判据 = `archive/20261219-reports-old/t82-preserve-mask-20261204.md`；
+> 上游侧的系统性前提 = `archive/20261219-reports-old/t82-0002-smmu-smr-20261204.md` §5.3 ③ 与台账 D37。
 > 生成基线 = `build/replay-20261129/pristine-7.3.6` 的 HEAD `a6726a2def8f12b625e851930149c6be8fa82146`。
 
 ## 0. 一枚补丁

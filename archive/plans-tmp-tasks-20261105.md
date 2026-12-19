@@ -35,7 +35,7 @@
 5. **不可及**：在机 boot_b / GPT 等设备侧本轮不校验（如实标注）。
 
 ## 交付
-- `/home/xuqianhui/y700-elden/reports/integrity-audit-20261105.md`：§0 一句话结论（几红几黄）+ §1 汇总表（项/件数/失败数/重试后恢复数/真损坏数）+ §2 逐条异常（路径、期望 vs 实测、重试结果、定性）+ §3 未覆盖范围 + §4 复核命令。
+- `/home/xuqianhui/y700-elden/archive/20261219-reports-old/integrity-audit-20261105.md`：§0 一句话结论（几红几黄）+ §1 汇总表（项/件数/失败数/重试后恢复数/真损坏数）+ §2 逐条异常（路径、期望 vs 实测、重试结果、定性）+ §3 未覆盖范围 + §4 复核命令。
 - 机器账 `/home/xuqianhui/y700-elden/reports/integrity-audit-20261105.tsv`（列：scope\tpath\texpected\tactual\tretry_result\tverdict）。
 
 回执 ≤25 行：交付路径 + 关键数字（红/黄/恢复数）+ 复核命令。
@@ -116,7 +116,7 @@
 - 不 git commit（父进程统一提交）。
 
 ## 交付
-- `/home/xuqianhui/y700-elden/reports/ssot-merge-20261105-round2.md`（并入条数 by 角度 / 关闭标记数 / 保留 PENDING 清单 / 未处理残留 / 新增超长行=0 / check-doctor 结果）。
+- `/home/xuqianhui/y700-elden/archive/20261219-reports-old/ssot-merge-20261105-round2.md`（并入条数 by 角度 / 关闭标记数 / 保留 PENDING 清单 / 未处理残留 / 新增超长行=0 / check-doctor 结果）。
 - 回执 ≤25 行。
 
 ---

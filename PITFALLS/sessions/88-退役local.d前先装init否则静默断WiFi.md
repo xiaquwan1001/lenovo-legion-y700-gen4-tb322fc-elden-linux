@@ -1,7 +1,7 @@
 # 88 · 退役 `local.d` 前必须先装新 `/init`，否则静默断 WiFi（#399）
 
 **日期**：2026-10-25 · **pi 会话 id**：宿主会话 · **主题**：入口收敛（/init vs local.d vs 服务管理器）时的顺序陷阱 + OpenRC oneshot 的 `crashed` 假状态
-**证据**：`reports/userland-service-consolidation-20261025.md`、设备 `/root/bak/20261025-entry-consolidation/`、`packaging/elden-userland/tools/render.py`
+**证据**：`archive/20261219-reports-old/userland-service-consolidation-20261025.md`、设备 `/root/bak/20261025-entry-consolidation/`、`packaging/elden-userland/tools/render.py`
 
 ## #399a 仓库 `/init` 与在机 disk `/init` 是两个版本
 

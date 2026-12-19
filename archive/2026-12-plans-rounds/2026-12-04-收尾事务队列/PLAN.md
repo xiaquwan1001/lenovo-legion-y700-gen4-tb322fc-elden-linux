@@ -12,7 +12,7 @@
 | 项 | 读数 | 命令 |
 |---|---|---|
 | 生成器新鲜度 | `gen-history --check` rc=**1**（落后 2 条）；`gen-scripts-index --check-struct` rc=0；`reports-index --check` rc=0 | 三条 check 命令 |
-| 门禁 | 全量 `check-doctor` 35+ 子门，稳态 11–15 s | `reports/gate-acceptance-matrix-20261201.md` |
+| 门禁 | 全量 `check-doctor` 35+ 子门，稳态 11–15 s | `archive/20261219-reports-old/gate-acceptance-matrix-20261201.md` |
 | 设备只读回归 | `device-regression --quick` 8 PASS / 0 FAIL / 2 SKIP，5.8 s | `out/device-regression/20261204-174925/` |
 | 计数门 | `check-progress-counts.sh --selftest` 断言 36/38、10/13 | 脚本头注释 |
 | 推送积压 | github **93** / origin **26** | `git rev-list --count <r>/main..main` |

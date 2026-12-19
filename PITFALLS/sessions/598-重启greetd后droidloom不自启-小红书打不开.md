@@ -1,6 +1,6 @@
 # #759 换 phoc/重启 greetd 后 `droidloom.service` 不会自己回来（症状 = 小红书打不开、catalog 每 2 s 报 `No such file or directory`）
 
-- 日期：2026-11-28（phoc 0.46+edge-swipe 上机时踩到；`reports/phoc-046-edge-swipe-deploy-20261128.md` §3）
+- 日期：2026-11-28（phoc 0.46+edge-swipe 上机时踩到；`archive/20261219-reports-old/phoc-046-edge-swipe-deploy-20261128.md` §3）
 - 现象：换完 phoc 重启 greetd，桌面正常、`systemctl --failed` 干净，但 **Android 应用全打不开**；
   `journalctl` 里 `droidloom-applications` 每 2 s 一条
   `droidloom-applications: subscription deferred: connect catalog subscription: No such file or directory (os error 2)`。
@@ -17,4 +17,4 @@
   不要先怀疑刚换的合成器。
 - 缺口（待补，已登记 `TASKS/NEXT.md` T46）：让它在会话重建后自动回来（候选：phosh 的 xdg-autostart 里
   `systemctl --user start graphical-session.target`，或给 droidloom 加 `Wants=`/`BindsTo=` 到 phosh 会话目标）。
-- 出处：`reports/phoc-046-edge-swipe-deploy-20261128.md` §3。
+- 出处：`archive/20261219-reports-old/phoc-046-edge-swipe-deploy-20261128.md` §3。

@@ -2,7 +2,7 @@
 # g138-edge.sh — G1-38 OSK 边角判据（T-H1 / T-H3 / T-A6 / T-H5）
 # 用法（设备侧）：sh /tmp/g138-edge.sh [case]
 #   case = alt-tab | tab-button | fcitx-restart | fcitx-stop | all
-# 判据口径见 reports/ime-osk-lifecycle-20261112.md §5
+# 判据口径见 archive/20261219-reports-old/ime-osk-lifecycle-20261112.md §5
 set -u
 U=1001
 H=/home/xuqianhui1001

@@ -40,4 +40,4 @@
 
 - 补丁 `patches/uefi/20261104-fixcopylen/0001-*`；构建 `reports/artifacts/uefi-fixcopylen-20261104/`（`manifest.txt` 记录 11 枚补丁与 worktree 状态）；镜像 `out/uefi-20261104-fixcopylen.img`（sha256 `c0118018…`）。
 - 对照件：`reports/artifacts/uefi-dxe10-20261104/`（同 FD 插桩、旧 shim）。
-- 前置结论：`PITFALLS #493–#496`、`reports/uefi-payload-execution-20261104.md`。
+- 前置结论：`PITFALLS #493–#496`、`archive/20261219-reports-old/uefi-payload-execution-20261104.md`。

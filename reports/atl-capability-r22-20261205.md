@@ -20,7 +20,7 @@
 | 3 | 原生库 wrap（`libgame.so` 9 枚缺符号） | ✅ 跨过（OpenSLES thin shim） | `atl-run.sh ndk_sample_endless_tunnel` → `ran_ok` | 其它 NDK 面（AAsset/AMediaCodec 等按需） | 逐符号 shim（`patches-userland/atl-20261205/`） | 中 |
 | 4 | **pthread / mutex 边界** | 🟡 **本轮落地守卫** | `atl-run.sh sample_unity_app`；A/B 见 §2 | 上游 bug 的「记录为空」不可在此层修 | EINVAL 早拒 + 诊断（本补丁） | 小 |
 | 5 | 音频播放（AudioTrack / OpenSLES 播声） | 🟡 链接已通、**出声未验** | 需带音频样本 APK + 宿主 PipeWire 采集（`pw-record`）判据 | 「无声但 ran_ok」不可区分 | 加音频判据（采集 RMS>阈值） | 中 |
-| 6 | 输入（直投 InputFlinger） | 🟡 ATL 侧直投可用；宿主键以原始 evdev 码到达 | `reports/droidloom-7479-device-20261204.md` 的 `abcqqqq` 口径 | ATL 侧无 `wl_keyboard.enter` 语义 | 事件映射层 | 中 |
+| 6 | 输入（直投 InputFlinger） | 🟡 ATL 侧直投可用；宿主键以原始 evdev 码到达 | `archive/20261219-reports-old/droidloom-7479-device-20261204.md` 的 `abcqqqq` 口径 | ATL 侧无 `wl_keyboard.enter` 语义 | 事件映射层 | 中 |
 | 7 | 剪贴板 / 通知 | ⬜ 未接 | 无夹具 | 需宿主 wayland 协议桥 | 新增桥 | 中 |
 | 8 | MediaCodec 解码可见性 | ⬜ 未接（决策=只做「解码可见性」，不做硬解） | 无夹具 | 软件解码 + 帧可见 | 接 `libstagefright` 桩 | 大 |
 | 9 | WebView | ⬜ 未接（双档决策已定） | 无夹具 | WebView 初始化链 | 双档（真 WebView / 桩） | 大 |

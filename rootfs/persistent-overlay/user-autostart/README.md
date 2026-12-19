@@ -48,4 +48,4 @@ bash scripts/deploy-zh-ime.sh
 ```
 
 依赖包：`squeekboard fcitx5 fcitx5-rime fcitx5-gtk3 fcitx5-gtk4`（**`fcitx5-gtk3/4` 缺了中文完全不工作**）。
-验收与坑：`patches-userland/zh-ime/README.md`、`reports/zh-ime-touch-chinese-20261020.md`、`PITFALLS` §59。
+验收与坑：`patches-userland/zh-ime/README.md`、`archive/20261219-reports-old/zh-ime-touch-chinese-20261020.md`、`PITFALLS` §59。

@@ -7,10 +7,10 @@ L1 = worker lead；L2 = B1/B2/B3 三个 `custom.ustc-pool/ustc-glm` worker，同
 | 件 | 路径 | 读数 |
 |---|---|---|
 | B1 脚本 | `scripts/send-preflight.sh`（唯一代码改动） | BASELINE.tsv `tree_ref` 推导树；无 BASELINE 且未显式给 --tree/--base ⇒ rc=2「undeterminable」，不回落 mainline；显式 --tree 仍最高优先 |
-| B1 报告 | `reports/upstream-preflight-tree-ref-20261204.md` | self-test 4→5 条 rc=0；v5 系列实测 VERDICT: OK rc=0（drm-misc-next 树，receipt `…T023730Z.txt`） |
-| B2 报告 | `reports/upstream-blob-baseline-plan-20261204.md` | 66 系列：可安全钉 5 / 待 rebase 10 / 作废 33 / 无需 16 / 已有 2；全量 --check 204 行实跑入表；BASELINE 现值 4/4 一致 |
+| B1 报告 | `archive/20261219-reports-old/upstream-preflight-tree-ref-20261204.md` | self-test 4→5 条 rc=0；v5 系列实测 VERDICT: OK rc=0（drm-misc-next 树，receipt `…T023730Z.txt`） |
+| B2 报告 | `archive/20261219-reports-old/upstream-blob-baseline-plan-20261204.md` | 66 系列：可安全钉 5 / 待 rebase 10 / 作废 33 / 无需 16 / 已有 2；全量 --check 204 行实跑入表；BASELINE 现值 4/4 一致 |
 | B3 镜像 | `out/t101-dbg-20261204/boot-elden-lts72-dbg-msm-20261204.img` | sha256 `025a317f22ab…dd7ba09`，85,536,768 B；header v2 不变；三段 sha256 与原件相同 |
-| B3 报告 | `reports/t101-debug-img-20261204.md` | cmdline 逐字含 `initcall_debug` + `dyndbg="file drivers/gpu/drm/msm/* +p"`；坑：两个 --append 会互相覆盖，已分两次串行 |
+| B3 报告 | `archive/20261219-reports-old/t101-debug-img-20261204.md` | cmdline 逐字含 `initcall_debug` + `dyndbg="file drivers/gpu/drm/msm/* +p"`；坑：两个 --append 会互相覆盖，已分两次串行 |
 
 ## L1 自复核（独立重跑，2026-12-04）
 

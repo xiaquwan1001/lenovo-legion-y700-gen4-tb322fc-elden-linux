@@ -12,4 +12,4 @@
 - 判据：
   - 诊断消息要**带方法号**（`Method %u invoked with %u/%u buffers, signature mismatch`），否则只能靠猜；
   - 写新方法时对照 AOSP `apps_std.idl`（`idl/apps_std.idl`）逐参数数：`in sequence<T>` = 1 个 size word + 1 个 inbuf。
-- 关联：`#742`（方法表按索引 dispatch）、`#741`（attach 三必踩）、`reports/hexagonrpcd-writable-overlay-20261127.md`。
+- 关联：`#742`（方法表按索引 dispatch）、`#741`（attach 三必踩）、`archive/20261219-reports-old/hexagonrpcd-writable-overlay-20261127.md`。

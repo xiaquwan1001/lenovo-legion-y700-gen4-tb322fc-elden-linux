@@ -28,7 +28,7 @@ glink-edge / qcom,qmp / qcom,smem-states 齐备
 两个保护域（启动 1.2 s 就收到 state=UP 指示），并按之起了 APR/GPR 客户端
 （`Adding APR/GPR dev: gprsvc:service:2:3` / `2:7`）。
 ⇒ T6「后续① 补齐 ADSP 的 PD 依赖」中的**能力层不缺**；缺的只可能是**顺序**（rproc stop 前没有逐个 PD 的
-shutdown 握手），这需要看驱动侧，见 `reports/sensors-adsp-pd-pdr-20261127.md`。
+shutdown 握手），这需要看驱动侧，见 `archive/20261219-reports-old/sensors-adsp-pd-pdr-20261127.md`。
 
 ## 2. ABL logfs（`/dev/sde68`，8 MiB，sha256 f3d98a3b…）
 
@@ -45,7 +45,7 @@ shutdown 握手），这需要看驱动侧，见 `reports/sensors-adsp-pd-pdr-20
   不能据此判根因** ⇒ 本次采集**不构成**「谁拉低了 PS_HOLD」的证据。
 - seg1–9 是 `_a`（stock Android 期）、VBAT 3.9–4.0 V 的陈旧段，被本段覆盖前遗留。
 - **新增事实（判据纠偏）**：该机的 `UEFILOG1.TXT` FAT 目录项 size = **65536（= 1 段 64 KiB）**，
-  即当前固件**只留最近一次启动**；`reports/uefi-observability-pivot-20261101.md` §1.1 的「10 段环形可回溯」
+  即当前固件**只留最近一次启动**；`archive/20261219-reports-old/uefi-observability-pivot-20261101.md` §1.1 的「10 段环形可回溯」
   在本机现态下**不成立**（10 段里 9 段是陈旧残留，顺序/时效不可依赖）。要拿「崩的那一发」的 ABL 记录，
   必须在复位后第一发就去读，不能事后回溯。
 

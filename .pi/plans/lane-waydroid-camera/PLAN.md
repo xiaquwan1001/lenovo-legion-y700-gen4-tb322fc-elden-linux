@@ -19,7 +19,7 @@
 - ③ JPEG 能力缺口（未解）：HAL **只在 MJPEG 源**下广告 JPEG(BLOB)，NV12 源只有 2 条 YUV 流、格式 33 缺席
   ⇒ OpenCamera `no picture sizes` 即退出。源：同 C5 行「★2026-10-28 第二轮（推翻上一版结论）」段。
 - ④ 前置固件面：`v4l2loopback` 已升上游 v0.15.4（`/dev/video100` 在 vk184 重新可用）；旧 EFAULT 真根因 = `.config` 改动致
-  `struct video_device` 布局漂移 56 字节（不是版本）。升级路径不得回退。源：同 C5 行「★2026-11-12」段 + `reports/v4l2loopback-73-upgrade-20261112.md`。
+  `struct video_device` 布局漂移 56 字节（不是版本）。升级路径不得回退。源：同 C5 行「★2026-11-12」段 + `archive/20261219-reports-old/v4l2loopback-73-upgrade-20261112.md`。
 - ⑤ 边界：C5 行「剩余 = U7 + C3 身份/DRM 实测」中的 **C3 已 D 类收口**（`deviceRecognitionVerdict=[]`，见 `lane-compat-scorecard` 的已知读数），
   本 lane 不再承载 C3。源：`TASKS/G2.md` C3 行（L12）+ 报告 §3。
 
@@ -35,7 +35,7 @@
 ## 4. 指针
 
 - 源：`TASKS/G2.md` C5 行（L14，含 2026-10-23 / 10-27 / 10-28 / 11-12 各段）；同族 `TASKS/dim/D4.md` L7 开放项④。
-- 报告：`reports/v4l2loopback-73-upgrade-20261112.md`、`reports/container-audio-20261011.md`（同批容器面口径参照）；
+- 报告：`archive/20261219-reports-old/v4l2loopback-73-upgrade-20261112.md`、`archive/20261219-reports-old/container-audio-20261011.md`（同批容器面口径参照）；
   逐段原文 `TASKS/sessions/2026-11-03-TASKS行81-C5.md`；`PITFALLS #373`。
 - 件：`scripts/waydroid-camera-bake.sh`、`scripts/cam-loopback.sh`、`patches/waydroid-camera-64bit-20261018/`。
 - 迁移盘点：`reports/paradigm-migration-inventory-20261208.md` §3（C5 行）、§1（D4 行，报告注「与 C5 合并」）。

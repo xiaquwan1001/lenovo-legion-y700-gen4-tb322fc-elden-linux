@@ -27,7 +27,7 @@ $ ls -l /tmp/elden-device-*
 所以**它自己内部是自洽的**（拿自己的锁、写自己的 holder 信息）。只有当「一个 lane 用 `device-lock.sh`
 包住整轮、另一个 lane 的脚本直接走 lib」时才暴露——而 `device-ctl` 正是后者，于是
 「父代理用 `device-lock.sh` 串住设备窗」这条纪律**从未真正挡住并行的 `device-ctl` 调用**。
-所有文档（`.pi/CONCURRENCY.md` §2.5、`.pi/ORCHESTRATION.md` §6、`reports/device-automation-inventory-20261130.md`）
+所有文档（`.pi/CONCURRENCY.md` §2.5、`.pi/ORCHESTRATION.md` §6、`archive/20261219-reports-old/device-automation-inventory-20261130.md`）
 都写着「唯一实现 = `lib-device-lock.sh`、设备串行」——**纪律断言为真，实现为假**。
 
 ## 判据（怎么证明修好了）

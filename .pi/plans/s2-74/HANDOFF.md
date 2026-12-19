@@ -37,7 +37,7 @@
 ## 明早必须补的两条验证（别忘，S2 的验收面）
 
 - **iris**：0004 零冲突落上，但上游 7.4 改的是 `formats[]` 去索引 + `iris_hw_caps.ubwc` 门控这个主题 ⇒ 必须跑
-  `framemd5` 90/90 与软解一致（方法 = `reports/iris-backport-1222157-20261127.md` §2.3）。
+  `framemd5` 90/90 与软解一致（方法 = `archive/20261219-reports-old/iris-backport-1222157-20261127.md` §2.3）。
 - **相机**：camss 出图抽检（gc08a8/s5kjns 的 pad ops 签名是这轮新改的，编译过 ≠ 出图对）。
 
 ## 卡人的（不要自己试）

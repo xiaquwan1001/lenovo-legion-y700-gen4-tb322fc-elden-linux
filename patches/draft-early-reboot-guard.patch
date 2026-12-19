@@ -7,7 +7,7 @@ index 0000000..27da2aa
 +#!/usr/bin/env bash
 +# lib-boot-ready.sh — 「复位/进 fastboot 前的系统就绪门」（host 侧，经 SSH 判定当前运行的系统）
 +#
-+# 动机（见 reports/audit-early-reboot-20261012.md）：
++# 动机（见 archive/20261219-reports-old/audit-early-reboot-20261012.md）：
 +#   系统尚未起来（桌面未起、DSI/DRM 仍在 bring-up）时就发 reboot2 bootloader，
 +#   偶发把设备打进「无任何 USB 通道」态（fastboot/NCM 全无、ping 不通），只能长按断电恢复
 +#   （PITFALLS #143）。2026-10-12 实测：uptime≈20s 发 reboot2 → 全通道丢失；

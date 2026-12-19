@@ -26,7 +26,7 @@ git apply 0004-osk-stub-rime-userdir-fallback.patch      # 或 patch -p1 -N -s
 librime 把「非 NULL 空串」当合法路径（`rime_api.h` 只判非 NULL），`InstallationUpdate` 对 `""` 调
 `create_directories("")` 必败 ⇒ 每次启动 `deployment_tasks.cc:90 Error creating user data dir:`，
 用户词典/定制/`installation_id` 不持久化、部署产物落进进程 cwd（osk-stub 由 phosh 拉起，cwd 不在用户目录）。
-详见 `reports/d3-ime-userdir-fallback-20261124.md`、`reports/rime-completer-userdir-20261124.md` §3。
+详见 `archive/20261219-reports-old/d3-ime-userdir-fallback-20261124.md`、`archive/20261219-reports-old/rime-completer-userdir-20261124.md` §3。
 
 ## 门禁（原始命令见报告）
 

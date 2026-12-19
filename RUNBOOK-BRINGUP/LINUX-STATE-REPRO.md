@@ -6,7 +6,7 @@
 >
 > 与 `RUNBOOK-BRINGUP/README.md` 的分工：那篇 = **首次上机全流程**（Phase −1…6，假设是从未动过的新机）；
 > 本文件 = **状态复现 / 迁移 / 事故恢复**（3 种入口状态 → 同一目标态），所有命令都经过实机验证或 dry-run。
-> 判据纪律的权威出处 = `.pi/AGENT-OPS.md`；坑 = `PITFALLS/`；本次事故全账 = `reports/bl-stuck-20261118-forensics.md`。
+> 判据纪律的权威出处 = `.pi/AGENT-OPS.md`；坑 = `PITFALLS/`；本次事故全账 = `archive/20261219-reports-old/bl-stuck-20261118-forensics.md`。
 
 ---
 
@@ -278,13 +278,13 @@ bash scripts/linux-state-audit.sh --snapshot versions/state-$(date +%Y%m%d-%H%M)
 
 ---
 
-## 6. 事故回放：2026-11-17「卡 BL」误判（反面教材，全文见 `reports/bl-stuck-20261118-forensics.md`）
+## 6. 事故回放：2026-11-17「卡 BL」误判（反面教材，全文见 `archive/20261219-reports-old/bl-stuck-20261118-forensics.md`）
 
 1. **现象**：`continue`/`boot` 全报 `Device Error` / `Load Error`；39 个引导固件分区已回原厂且 39/39 校验。
 2. **误判**：拿「错误串自变」+「单发 `poke` 不返回」推「运行期大块内存访问不稳 = 唯一存活解释（硬件类）」，
    写进 `DEVICE/service-repair-note-*.md` 准备送修。
    **⬛ 该送修单已于 2026-11-19 整体标作废（顶部 `⛔ 作废` 抬头）**；设备不需要送修、不需要换主板。
-   新旧口径对照 / 在线判定 / 上机计划 = `reports/device-status-20261119.md`；上机判据 = `DEVICE/README.md` §1.6。
+   新旧口径对照 / 在线判定 / 上机计划 = `archive/20261219-reports-old/device-status-20261119.md`；上机判据 = `DEVICE/README.md` §1.6。
 3. **真因（单变量证据）**：**只写 88 KiB 的 GPT（LUN0+LUN4 主备表，零镜像改动）**，现象立刻从「直接落 fastboot」
    变成「解锁警告 → 联想 logo」；再把 LUN4/LUN0 全套原厂刷上 + `fastboot -w`，Android 16 完整启动
    （`sys.boot_completed=1`）。⇒ **非原厂 GPT** 才是 ABL `load/authenticate` 失败的原因。
@@ -317,7 +317,7 @@ bash scripts/linux-state-audit.sh --snapshot versions/state-$(date +%Y%m%d-%H%M)
   默认即 dry-run，`--dry-run` 可显式写。**未上机**（设备不在线）；判据 = 真机一次写表读回 sha 相等。
 - S5 ESP 组装已自动化（2026-11-18）：`scripts/esp-apply.sh --esp-dir <dir> --gpt <LUN0 主表 dump>`
   = 查分区 LBA → 必需件校验 → mkfs.fat + mtools 组 FAT32 → `mtype` 逐文件 sha 自查 → qdl 写 + 读回对账；
-  默认 dry-run，`--build-only` 离线自测，`--apply` 才写。**未上机**。细节/自测证据：`reports/esp-gpt-apply-automation-20261118.md`。
+  默认 dry-run，`--build-only` 离线自测，`--apply` 才写。**未上机**。细节/自测证据：`archive/20261219-reports-old/esp-gpt-apply-automation-20261118.md`。
 - 这两条落地的判据：**在 U2 上从「原厂 Android」一口气跑到「Linux 登入」全程无手工步骤**（当前需 2 次人工）。
 
 ---
@@ -326,8 +326,8 @@ bash scripts/linux-state-audit.sh --snapshot versions/state-$(date +%Y%m%d-%H%M)
 
 换了根（Alpine → Debian trixie）之后，仓里大量「可执行步骤」仍按 Alpine 写；审计做了两轮（文档层/脚本层，子代理 + 父代理抽检）：
 
-- `reports/stale-alpine-audit-docs-20261119.md`（C 17 / B 12 / A 12）
-- `reports/stale-alpine-audit-scripts-20261119.md`（C 29 / B 10 / A 7）
+- `archive/20261219-reports-old/stale-alpine-audit-docs-20261119.md`（C 17 / B 12 / A 12）
+- `archive/20261219-reports-old/stale-alpine-audit-scripts-20261119.md`（C 29 / B 10 / A 7）
 
 **已修的 6 条**（抽检成立后才改）：`build-boot.sh` 根 label、`to-fastboot.sh`/`slot-switch.sh` 的软复位静默空等（`PITFALLS #690`）、
 本文件 S7 的设备侧 `python3`、`f2fs-migration.md` 全文作废抬头（`/dev/sda18` 现为 ESP）。
@@ -346,5 +346,5 @@ bash scripts/linux-state-audit.sh --snapshot versions/state-$(date +%Y%m%d-%H%M)
 上 debugfs 删 `droid-juicer` / `plymouth-*` / `qcom-modem-setup` / `bootmac-bluetooth` 的 enable 链接
 → 重算 sha256 → 按 §3 S3 重写根 → 验证「开机即桌面」。
 
-**资源重审** = `reports/resource-revue-20261119.md`（~16 条在用 / 12 条过时 / 4 类缺口，含
+**资源重审** = `archive/20261219-reports-old/resource-revue-20261119.md`（~16 条在用 / 12 条过时 / 4 类缺口，含
 `apt-list.txt` 的 `libssc2`/`libssc-bin` 在 Debian 13 不存在 ⇒ 传感器必须源码编译路线）。

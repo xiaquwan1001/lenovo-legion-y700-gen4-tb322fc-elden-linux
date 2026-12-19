@@ -5,23 +5,23 @@
 # NT36536 解码 / binding(compatible) / no-flash 固件下载）；每枚都过了 README §3 的四道门。
 # **v2（同日）**：0002 在 probe 里补 `dev_set_drvdata()`——v1 删了 `i2c_set_clientdata()` 却没替身，
 #   suspend/resume 的 `dev_get_drvdata()` 拿到 NULL（sashiko [High]），修法与证据见
-#   reports/nt36536-ts-v2-botfix-20261202.md。
+#   archive/20261219-reports-old/nt36536-ts-v2-botfix-20261202.md。
 # **v3（同日）**：v2 的机器人评审逐条定真伪后修 6 条真缺陷（0005/0007 为引入点），1 条误报只改注释；
-#   逐条判定与门禁原文见 reports/nt36536-ts-v3-bottriage-20261202.md；Subject 均 `[PATCH v3 N/7]`。
+#   逐条判定与门禁原文见 archive/20261219-reports-old/nt36536-ts-v3-bottriage-20261202.md；Subject 均 `[PATCH v3 N/7]`。
 # **v3b（同日，版本号仍 v3）**：真机热插拔实测的三处缺陷修进同一批 —— 0003 改单枚全双工 SPI 读帧、
 #   0002 reset GPIO 改 `_optional`、0007 trim 不匹配补 `dev_err`；供电两路判定不改代码。
 #   门禁重跑日志 = patches/upstream/nt36536-ts-20261201/logs/v3b-gates-20261202/，
-#   报告 = reports/nt36536-ts-v3b-hardware-fixes-20261202.md。
+#   报告 = archive/20261219-reports-old/nt36536-ts-v3b-hardware-fixes-20261202.md。
 # **v3c（同日，版本号仍 v3）**：0007 的分区载荷补上最后一字节（容器的长度字段 = 末字节的文件偏移，
 #   少 1 字节时 boot loader 不启动自动拷贝，真机停在 auto-copy timeout）；门禁重跑日志 =
-#   logs/v3c-gates-20261202/，真机自证与报告 = reports/nt36536-ts-v3c-partition-length-20261202.md。
+#   logs/v3c-gates-20261202/，真机自证与报告 = archive/20261219-reports-old/nt36536-ts-v3c-partition-length-20261202.md。
 # **v4（同日，v3 发出后的机器人评审）**：sashiko 在 v3 线程上给 2 条 [Medium] —— ①「校验和偏移差一」判**误报**
 #   （在跑的本地驱动 `novatek-nvt36xxx-spi.c` 就是 `sum(data[1..64])` 对 `data[65]`，逐字节等价；只把
 #   `PACKET_SIZE` 109→108 对齐真实报文长度）；②「`ABS_MT_TOUCH_MAJOR` 无条件注册」判**成立**，改为
-#   `nvt_ts_chip_data.reports_width` 门控（只有 NT36536 置 true）。报告 = reports/nt36536-ts-v4-bot-review-20261202.md。
-# 口径来源：reports/novatek-touch-upstream-prep-20261201.md（先例审计）、TASKS/UPSTREAM.md G-E3。
+#   `nvt_ts_chip_data.reports_width` 门控（只有 NT36536 置 true）。报告 = archive/20261219-reports-old/nt36536-ts-v4-bot-review-20261202.md。
+# 口径来源：archive/20261219-reports-old/novatek-touch-upstream-prep-20261201.md（先例审计）、TASKS/UPSTREAM.md G-E3。
 # 第 7 枚的写法依据 = Konrad Dybcio 2026-12-01T13:31:43Z 的裁决（方案 (b)：DT 里 firmware-name，
-# blob 由用户/发行版自备）—— 原文与抓取记录见 reports/nt36536-ts-patch7-20261202.md。
+# blob 由用户/发行版自备）—— 原文与抓取记录见 archive/20261219-reports-old/nt36536-ts-patch7-20261202.md。
 #
 # 契约 = patches/upstream/SEND-TEMPLATE.sh：
 #   门 0 = `scripts/send-preflight.sh` 的 PREFLIGHT_OK receipt 存在、无 VERDICT: FAIL、< 24 h；
@@ -74,7 +74,7 @@ CC="linux-input@vger.kernel.org,devicetree@vger.kernel.org,linux-kernel@vger.ker
 CC="$CC,robh@kernel.org,krzk+dt@kernel.org,conor+dt@kernel.org"
 CC="$CC,konrad.dybcio@oss.qualcomm.com,kholk11@gmail.com,gchan9527@gmail.com"
 EXPECT=7
-VER=4      # 系列版本：v4 = v3 已发后的 2 条 sashiko [Medium] 处置（reports/nt36536-ts-v4-bot-review-20261202.md）
+VER=4      # 系列版本：v4 = v3 已发后的 2 条 sashiko [Medium] 处置（archive/20261219-reports-old/nt36536-ts-v4-bot-review-20261202.md）
 
 mapfile -t PATCHES < <(ls -1 00[0-9][0-9]-*.patch 2>/dev/null | sort)
 

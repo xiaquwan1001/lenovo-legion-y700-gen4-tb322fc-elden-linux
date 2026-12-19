@@ -1,6 +1,6 @@
 # 世代：pc1m（"pc1 + memory-map + allocation trace"）= pc1 配方 − R71 + R74 + R75
 #   2026-11-15 y700-elden，目标 = 让 EFI 内存图能容纳大 initrd（GRUB 路径 64 MB initrd 交接坏掉）并带分配取证。
-#   报告：reports/mu-memmap-20261115.md
+#   报告：archive/20261219-reports-old/mu-memmap-20261115.md
 #   − R71（屏上静默）：本代的判读通道就是屏（插桩行要被人眼/拍照读到），R71 会让 SerialPortWrite 不画帧缓冲。
 #                      代价 = 恢复 R2 的每字符忙等，启动变慢（p69 同形态实测 ~55 s 到 GRUB 菜单）。
 #   + R74（pc2 用过的原件，未改一字）：Apps Free 0xD65C0000 + 0x26240000 Conv（DXE Heap 之上、Display Reserved 之前）。

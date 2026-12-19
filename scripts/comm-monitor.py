@@ -702,7 +702,7 @@ def collect_botreview(since, fixture=None, net=False, timeout=BOTREVIEW_TIMEOUT)
 
 # ---------------------------------------------------------------- 面 7：fd.o wayland-protocols #343
 # 只读面：只读 #343 的 issue 元数据与 notes（REST GET 带 PAT；无 PAT 回退匿名 GraphQL GET）。
-# REST notes 匿名 401，但 GraphQL GET 匿名 200（口径见 reports/wayland-343-raof-challenge-20261203.md）。
+# REST notes 匿名 401，但 GraphQL GET 匿名 200（口径见 archive/20261219-reports-old/wayland-343-raof-challenge-20261203.md）。
 
 def _fdowp_rest(token):
     base = "%s/projects/%s/issues/%s" % (FDO_API, FDOWP_PROJECT, FDOWP_IID)

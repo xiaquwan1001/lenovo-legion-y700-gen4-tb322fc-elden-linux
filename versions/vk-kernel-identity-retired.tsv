@@ -10,7 +10,7 @@
 #     .pi/memory/MEMORY.md 2026-10-17 / PITFALLS #751）；本表是它的 companion，不是替代。
 #   * 与 out-archive.py 的 mv 归档不同：退役件不在任何扫描目录（out/ 与 backup/out-history-*）。
 #   * 授权：用户 2026-11-29「仓库减重可以按照时间顺序保留最近几版，其余删除」；
-#     执行与保留判据见 reports/repo-slim-exec-20261129.md「A 批第二轮（真删）」。
+#     执行与保留判据见 archive/20261219-reports-old/repo-slim-exec-20261129.md「A 批第二轮（真删）」。
 #
 # 列：image <TAB> date <TAB> reason <TAB> sha256 <TAB> deleted_by <TAB> bytes <TAB> uts <TAB> kbin_sha
 #   sha256 = 整镜像文件 sha（O_DIRECT 直读，纪律见 MEMORY.md 2026-11-05「页缓存位翻转」条）；

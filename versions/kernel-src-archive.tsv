@@ -47,7 +47,7 @@
 #     分支 ref 从未归档（对象在、ref 不在；硬造 ref = 自己给自己发证明）⇒ 退回原树，保留本表降级。
 #   · 复跑：GIT_NO_LAZY_FETCH=1 git -C geekidos-linux rev-list --all --count（现 rc≠0）
 #           python3 scripts/vk-identity.py --gate（现 0 FAIL） / --check（现「降级一致」）
-#   全账 = reports/warn-remediation-20261125.md
+#   全账 = archive/20261219-reports-old/warn-remediation-20261125.md
 # 影响面与处理记录：reports/disk-cleanup-20261119-validation-impact.md
 #
 # ★2026-11-29：`736-replay` 行 = 日常基线 7.3.6 重放件（T68）。其源树在 `build/replay-20261129/pristine-7.3.6`
@@ -144,8 +144,8 @@ vk199	boot-elden-vk199.img	a6726a2def8f
 #   chipid 提交）上打 DT/C 补丁后重打包的**零写盘 fastboot boot 试验件**。三列逐字取自现扫描
 #   （`scripts/vk-identity.py` 的 build/image/src_sha），源树 = `build/replay-20261129/pristine-7.3.6`
 #   （非 `linux/` 约定路径 ⇒ 扫描源看不到该 sha），故同 736-* / vk198 口径登记「暂不可核」。
-#   逐件用途 = reports/t82-dtsfix-build-20261203.md、reports/t82-fixdts-device-20261203.md、
-#   reports/t82-0003-0004-build-20261204.md、reports/t82-preserve-mask-20261204.md。
+#   逐件用途 = archive/20261219-reports-old/t82-dtsfix-build-20261203.md、archive/20261219-reports-old/t82-fixdts-device-20261203.md、
+#   archive/20261219-reports-old/t82-0003-0004-build-20261204.md、archive/20261219-reports-old/t82-preserve-mask-20261204.md。
 t82-0003-0004-20261204	boot-elden-t82-0003-0004-20261204.img	a6726a2def8f
 t82-dtsfix-20261203	boot-elden-t82-dtsfix-20261203.img	a6726a2def8f
 t82-dtsfix-20261203-rd	boot-elden-t82-dtsfix-20261203-rd.img	a6726a2def8f
@@ -155,12 +155,12 @@ t82-fixdts-0001-rd	boot-elden-t82-fixdts-0001-rd.img	a6726a2def8f
 t82-preserve-mask-20261204	boot-elden-t82-preserve-mask-20261204.img	a6726a2def8f
 # ★2026-12-04（同轮）：`vk197` 的 sha 4da9a8b69fc8 在 bundle refs 上可达（身份表该行 src_ref 已解析），
 #   但**构建时的工作区脏改动未归档**（UTS 带 -dirty，逐字节源不可复刻）⇒ 与表内全部 `-dirty` 行
-#   （dtbo1–3 / vk151 / vk172… ）同口径登记；脏改动内容见 reports/dt-vk197-adsp-iris-20261127.md。
+#   （dtbo1–3 / vk151 / vk172… ）同口径登记；脏改动内容见 archive/20261219-reports-old/dt-vk197-adsp-iris-20261127.md。
 #   加这行的直接原因是完整性判据（src_archive_complete）：表内任何带 src_sha 的行未登记 ⇒ 全表降级失效（C=1）。
 vk197	boot-elden-vk197.img	4da9a8b69fc8-dirty
 # ★2026-12-04（第十一轮 lane K）：`vk200` = 生产命名件，与 `t82-preserve-mask-20261204` **逐字节同件**
 #   （未重编），源提交 a6726a2def8f；补丁只活在 lane I 的一次性 worktree `/tmp/t82pm-build`（已删），
-#   pristine 树本身未打补丁 ⇒ 与上排 T82 各件同口径登记「暂不可核」。账 = reports/vk200-preserve-mask-20261204.md。
+#   pristine 树本身未打补丁 ⇒ 与上排 T82 各件同口径登记「暂不可核」。账 = archive/20261219-reports-old/vk200-preserve-mask-20261204.md。
 vk200	boot-elden-vk200.img	a6726a2def8f
 vk201	boot-elden-vk201.img	b479fc4471fd
 #   vk201 = 分叉收敛第一批（q6apm dest-domain 回移 + rpmhpd 删死码），树 = `build/replay-20261129/pristine-7.3.6`

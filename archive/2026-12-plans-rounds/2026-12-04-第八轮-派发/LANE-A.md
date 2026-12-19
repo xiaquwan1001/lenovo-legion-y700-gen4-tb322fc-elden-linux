@@ -9,7 +9,7 @@ L1 = researcher（本文件作者）；L2 = 3 个 worker（模型 `custom.ustc-p
 |---|---|---|---|
 | A1 | D10 i 轮只读巡检 | `reports/d10-monitor-20261204-c.md`（+`TASKS/dim/D10.md` 表尾 +1 行） | 窗内人类 **0**；USTC IMAP 三箱窗内 2/1/0 全 bot（人类 0）；patchwork 窗内评论 1（sashiko）；GitLab 人类 note **0**；需我方动作 4 条（需批 2） |
 | A2 | 机器人评审 g 轮全扫 | `reports/bot-review-sweep-20261204-c.md` | self-test 34/34（改前版）；全扫 **rc=3**、60 目标 / 未核 35 / 结论 60、未处理 **H0·M1·L0** |
-| A3 | 工具债（net_get 空 body + key 迁移机检） | `scripts/bot-review-check.py`（改）+ `reports/bot-review-tooling-20261204.md` | self-test **34/34 → 39/39**（+5）；`net_get` 三文案分离；`--key-migration-audit` 默认关、**仅旧口径 0** |
+| A3 | 工具债（net_get 空 body + key 迁移机检） | `scripts/bot-review-check.py`（改）+ `archive/20261219-reports-old/bot-review-tooling-20261204.md` | self-test **34/34 → 39/39**（+5）；`net_get` 三文案分离；`--key-migration-audit` 默认关、**仅旧口径 0** |
 
 ## 2. L1 复核（独立重跑，详见各报告末节「L1 复核」）
 

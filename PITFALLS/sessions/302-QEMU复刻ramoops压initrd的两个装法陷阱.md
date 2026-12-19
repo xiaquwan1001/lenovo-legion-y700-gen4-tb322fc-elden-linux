@@ -21,4 +21,4 @@ ramoops 节点插在 QEMU 自己 `-M virt,dumpdtb=` 出来的 dtb 里（`dtc` �
 **验证**：守卫版（`fs/pstore/ram.c` 的 `ramoops_skip_zone`）串口出
 `ignoring console zone … overlaps the initrd` + `Run /init`；无守卫版出
 `Initramfs unpacking failed: invalid magic at start of compressed archive`。
-账：`reports/pstore-ram-initrd-guard-20261116.md`、`patches/upstream/pstore-ram-initrd-overlap-20261116/`。
+账：`archive/20261219-reports-old/pstore-ram-initrd-guard-20261116.md`、`patches/upstream/pstore-ram-initrd-overlap-20261116/`。

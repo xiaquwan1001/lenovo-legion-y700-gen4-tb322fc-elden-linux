@@ -1,6 +1,6 @@
 # driver-warnings-20261201 — W=1/sparse/smatch 驱动静态审计零风险修
 
-日期：2026-12-01。审计报告：`reports/driver-w1-sparse-audit-20261201.md`。
+日期：2026-12-01。审计报告：`archive/20261219-reports-old/driver-w1-sparse-audit-20261201.md`。
 
 **结果：W=1 在当前树（HEAD `a6726a2de`）与基线（v7.3.6-base）上，对全部审计对象均为 0 告警，因此本目录不产任何 patch。**
 

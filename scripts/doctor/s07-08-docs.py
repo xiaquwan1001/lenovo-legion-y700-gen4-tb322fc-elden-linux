@@ -182,7 +182,7 @@ for ln in open(os.path.join(root, 'PITFALLS', 'README.md'), encoding='utf-8', er
         _ln = re.sub(r'#\d{1,3}\s*[–—\-]\s*#?\d{1,3}', 'X', ln)
         nums = set(re.findall(r'#(\d{1,3})\b', re.sub(r'`[^`]*`', 'X', _ln)))
         idxnums |= nums
-        if '../reports/' in ln:
+        if '../reports/' in ln or '../archive/' in ln:
             idxrows_reports |= nums
         if re.search(r'archived=20\d\d-\d\d-\d\d', ln):
             idx_archived |= nums
@@ -192,7 +192,10 @@ for ln in open(os.path.join(root, 'PITFALLS', 'README.md'), encoding='utf-8', er
 def _defined_in_reports(num):
     import glob as _g
     pat = re.compile(r'#%s\b' % re.escape(num))
-    for rp in _g.glob(os.path.join(root, 'reports', '*.md')):
+    candidates = _g.glob(os.path.join(root, 'reports', '*.md'))
+    for adir in sorted(_g.glob(os.path.join(root, 'archive', '*-reports-old'))):
+        candidates += _g.glob(os.path.join(adir, '*.md'))
+    for rp in candidates:
         try:
             if pat.search(open(rp, encoding='utf-8', errors='replace').read()):
                 return os.path.basename(rp)
@@ -305,7 +308,7 @@ for rel in TBL_DOCS:
 emit('TBL', TBL)
 
 # ---- 8f. reports/ 不得有孤儿（AGENT-OPS §3「报告必须被引用」的**粗筛**版）----
-# 立此判据的原因：2026-10-15 实例——`reports/q24-causal-audit-20261015.md` 既未入 git
+# 立此判据的原因：2026-10-15 实例——`archive/20261219-reports-old/q24-causal-audit-20261015.md` 既未入 git
 # 也无人引用，结论随文件沉底。2026-10-19 复盘又查出 5 篇孤儿报告。
 # 判据：报告文件名必须出现在**自身以外**的 md/sh/py/tsv 里（含 glob 写法）。
 # 白名单 = reports/ 下的索引类文件（它们引用别人，不需要被别人引用）。

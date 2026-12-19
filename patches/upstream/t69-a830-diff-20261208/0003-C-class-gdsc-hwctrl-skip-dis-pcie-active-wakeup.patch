@@ -5,7 +5,7 @@ Host: v7.4-rc5 (fe6ff8d5d675c01793b9f051d16055dd4aa75244)
 Purpose: 上游候选（需要时另起系列走 §7）
 
 Basis
-- reports/t69-gpu-rc4-replay-20261203.md §4 C1/C2 and §5 (0001/0002/0003)
+- archive/20261219-reports-old/t69-gpu-rc4-replay-20261203.md §4 C1/C2 and §5 (0001/0002/0003)
 - Code is already in the running kernel (build/replay-20261129/pristine-7.3.6,
   commit 3a3f694f2 "elden payload v2"), so this is a re-derivation of the
   upstreamable form, not a new experiment.

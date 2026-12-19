@@ -21,7 +21,7 @@
 # Modes
 #   --check     read-only self-test: architecture, package state, running binary,
 #               backend bits, and the "before" criteria from
-#               reports/sensors-orientation-als-20261128.md §3.3. Writes nothing.
+#               archive/20261219-reports-old/sensors-orientation-als-20261128.md §3.3. Writes nothing.
 #   --apply     dpkg -i the patched deb, then restart the proxy (the restart is what
 #               re-runs discovery; patch 0001 makes the client claim that races with it
 #               stick). Takes the device lock if scripts/device-lock.sh is present.
@@ -93,7 +93,7 @@ show_state () {
 }
 
 show_criteria () {
-	hdr "criteria from reports/sensors-orientation-als-20261128.md §3.3 (read-only)"
+	hdr "criteria from archive/20261219-reports-old/sensors-orientation-als-20261128.md §3.3 (read-only)"
 	if have journalctl; then
 		say "ClaimLight/ClaimAccelerometer since boot : $(journalctl -u iio-sensor-proxy -b --no-pager 2>/dev/null | grep -cE 'ClaimLight|ClaimAccelerometer' || true)"
 		say "'already claimed ... no-op' since boot    : $(journalctl -u iio-sensor-proxy -b --no-pager 2>/dev/null | grep -c 'already claimed device, no-op' || true)"

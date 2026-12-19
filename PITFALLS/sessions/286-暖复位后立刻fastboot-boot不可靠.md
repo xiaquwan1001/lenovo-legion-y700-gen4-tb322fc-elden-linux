@@ -19,4 +19,4 @@
   再 `fastboot boot`，或改用 `reboot -f bootloader`。
 - **残留未解释**：这次崩坏的屏上文字只由人目击（无 pstore 记录：`/sys/fs/pstore` 为空，ramoops 存在但
   panic 未落盘——因为崩在 early userspace 之前？未定）。**不得**据此断言「v191 镜像坏」：同镜像对照已通过。
-- 出处：`reports/device-session-20261113-vk191.md`。
+- 出处：`archive/20261219-reports-old/device-session-20261113-vk191.md`。

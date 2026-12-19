@@ -37,7 +37,7 @@ out/android-slim-v2b-20261119/	仓库内	cache-build	0（已删）	`scripts/andr
 out/	仓库内	artifact	7.1G	**件不可再生**（造件 sha 账 = `versions/out-candidate-sha.tsv`，门 doctor §23/§25/§29）；其中 39 G 曾是 Android 镜像构建工作区（2026-11-26 已删，见下面三行）	项目私有	归档只走 `scripts/out-archive.py`（默认 dry-run；2026-11-26 dry-run = 8 件/572 MiB 待归档）；39 G 工作区删除**需用户批准**
 backup/	仓库内	backup	29G	**不可再生**（原厂 dump/固件/线刷包）	**禁止外发**	删前必须云盘或 bundle 兜底（RESOURCES §3）
 bootslot-b/	仓库内	secret	1.8G	可重签（需 `bootslot-b/avb.key`）	**含私钥，禁止外发**	见 doctor §26
-assets/	仓库内	asset	323M	`scripts/android-assets-extract-20261119.py` 可重建	**禁止外发**（专有固件）	见 reports/android-assets-20261119.md
+assets/	仓库内	asset	323M	`scripts/android-assets-extract-20261119.py` 可重建	**禁止外发**（专有固件）	见 archive/20261219-reports-old/android-assets-20261119.md
 reports/	仓库内	doc	2.0G	md 入库；`reports/artifacts/` 下大件按 .gitignore	项目私有	报告必须被引用（doctor §8f）
 .pi/sessions/	仓库内	artifact	1.0G	**不可再生**（会话原文 = 结论溯源；`sessfind`/session-librarian 依赖）	个人私有（**禁止外发**：含对话与凭据片段）	可压缩：378 个 jsonl，实测最大件 gzip -1 后 ≈43% ⇒ 全量约 −0.45 G；**动手前先确认 sessfind/session-librarian 能读 .gz**
 reports/artifacts/	仓库内	artifact	2.0G	部分可重建（截图/串口日志；结论已入 `reports/*.md`）	项目私有	归档候选（顶部 8 个目录 ≈ 300M：`bl-stuck-20261116/17`、`uefi-edl-read-20261101`、`uefi-*p5x`），删除需用户批准

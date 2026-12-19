@@ -31,7 +31,7 @@ ENV{ACCEL_MOUNT_MATRIX}="-1, 0, 0; 0, 1, 0; 0, 0, -1"     # ★2026-11-28 三轮
 > 教训：姿态矩阵不要靠"两条口述约束联立"定案，必须**两种姿态各目视一次**（竖屏 + 横屏），因为竖屏只锁 x 行、横屏才锁 y 行。
 
 诚实标注：`det = −1`（不是真旋转，是镜像）。代理不校验 det，orientation/tilt 判据不受影响、可用；
-若要"必须真旋转"，则说明两条约束有一条不成立，需按 `reports/sensors-orientation-als-20261128.md` §2.4 的候选表做一次物理动作区分。
+若要"必须真旋转"，则说明两条约束有一条不成立，需按 `archive/20261219-reports-old/sensors-orientation-als-20261128.md` §2.4 的候选表做一次物理动作区分。
 
 ## 判据与上线顺序
 
@@ -39,4 +39,4 @@ ENV{ACCEL_MOUNT_MATRIX}="-1, 0, 0; 0, 1, 0; 0, 0, -1"     # ★2026-11-28 三轮
 - **② 必须先解 `#764`**（或不重启代理直接 `udevadm trigger` 后由新会话 claim），否则 `AccelerometerTilt` 是缓存值，验收是假绿。
 - **③** 验收：平放 ⇒ `face-up`；竖持顶边朝上 ⇒ 画面正立（phosh `rotation-manager.c` 映射 `normal→0°/right-up→270°/bottom-up→180°/left-up→90°`）。
 
-细节与推算 = `reports/sensors-orientation-als-20261128.md` §2；物理确认脚本在该报告 §2.5。
+细节与推算 = `archive/20261219-reports-old/sensors-orientation-als-20261128.md` §2；物理确认脚本在该报告 §2.5。

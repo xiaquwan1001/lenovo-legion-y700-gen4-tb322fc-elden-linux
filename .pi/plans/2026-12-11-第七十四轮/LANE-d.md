@@ -8,7 +8,7 @@
 ## 边界
 
 - 只读：`~/elden-cache/wt/lts-74`、`patches/replay-20261210-74/`、`patches/replay-20261210/`、
-  `reports/iris-backport-1222157-20261127.md`、`build/replay-20261129/pristine-7.3.6`。
+  `archive/20261219-reports-old/iris-backport-1222157-20261127.md`、`build/replay-20261129/pristine-7.3.6`。
 - 写：`reports/iris-static-s274-20261211.md`、`out/iris-r74/**`。**不碰**设备、不碰 `versions/`、不改内核树。
 
 ## 要回答的三件事（每条给命令 + 原始读数）

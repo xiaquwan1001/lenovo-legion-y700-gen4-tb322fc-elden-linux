@@ -48,7 +48,7 @@ systemctl is-active  charge-watch.service  → inactive
 「功能有脚本、行为却不发生」时，先查 **`systemctl is-enabled/is-active` 与 `/etc/systemd/system/*.wants/`**，
 不要查驱动、不要查 ADSP；并根/换 init 系统之后，所有「由 `/init` 拉起」的脚本都要重新接一遍 systemd。
 
-详情与命令块：`reports/usb-charging-dualport-20261126.md`；上游侧（ICL 可写来源）= `reports/m12-daily-already-writable-20261125.md`。
+详情与命令块：`archive/20261219-reports-old/usb-charging-dualport-20261126.md`；上游侧（ICL 可写来源）= `archive/20261219-reports-old/m12-daily-already-writable-20261125.md`。
 
 ## 追加（同日 11:2x，同一条链的第二课）：洼地阈值不能用「USB 规范电压」当门
 

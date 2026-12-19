@@ -134,7 +134,7 @@ have_applet() { # have_applet <name> —— 命中则定义同名函数并返回
 # reported "No working init found" + panic.  Catch the userspace half of that
 # here, with a message that says what is actually missing.
 #
-# **2026-10-26 M6 事故（`reports/m6-switch-root-breakpoint-resolved-20261026.md`）**：
+# **2026-10-26 M6 事故（`archive/20261219-reports-old/m6-switch-root-breakpoint-resolved-20261026.md`）**：
 # 旧版本**一律**要求 `switch_root`，于是 Debian 根（无 busybox applet 链接）的 /init
 # 在 preflight 第一屏就判「根不完整」→ rescue shell；PID 1 无 tty ⇒ 全静默，
 # 看起来像「卡在 switch_root 内部」。真因只是一个**磁盘阶段根本用不到的命令**。

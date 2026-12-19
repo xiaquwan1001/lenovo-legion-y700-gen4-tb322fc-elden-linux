@@ -35,5 +35,5 @@ kill $QPID; echo "[qemu] 用时 Ns（上限 ${BOOT_WAIT}s）"
 ## 相关
 
 - 资产侧：`/tmp/qfc` 与 GRUB standalone 每次运行都重建（用户 2026-11-27 提示「早期 QEMU 资产可能是内存不稳期的产物，应清理重编」）⇒ 不再复用旧 `grubaa64.efi`。
-- 本轮报告：`reports/capbatch-vk194-20261127.md` §3；门本体 `scripts/qemu-full-chain-smoke.sh`（头注已补 `BOOT_WAIT`）。
+- 本轮报告：`archive/20261219-reports-old/capbatch-vk194-20261127.md` §3；门本体 `scripts/qemu-full-chain-smoke.sh`（头注已补 `BOOT_WAIT`）。
 - 同族教训：`PITFALLS #452`（门禁自己静默跳过比没有门禁更危险）、`#745`（字数阈值挡不住模板化空句）。

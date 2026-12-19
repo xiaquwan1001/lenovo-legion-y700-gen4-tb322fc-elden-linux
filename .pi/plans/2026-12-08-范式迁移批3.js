@@ -37,7 +37,7 @@ const outs = await runs.all([
     task: `Lane K：落地用户 2026-12-08 五项杂项裁决。先读 ${inv} 相关行。
 ① D15 降级：TASKS/dim/D15.md 改判 D 类——横幅改为「🔒 已封账（2026-12-08 用户裁决降级，不作缺陷跟踪）」，TASKS/dim/README.md 该行标记同步。
 ② D22 挂起：TASKS/dim/D22.md 标题下加「> ⛔ 挂起（2026-12-08 用户裁决；前置取证通道已关、deploy 脚本就绪但不执行；重开 = 用户放行）」，TASKS/dim/README.md 同步；TASKS/HUMAN.md 不加行（挂起 ≠ 需人）。
-③ T103 幽灵行重新生成：按 TASKS/next/T##.md 现有文件的格式（先读一个近邻如 T102.md 学结构）新建 TASKS/next/T103.md，内容 = 状态一行（结项/指针）+ 正文指针 reports/upstream-preflight-tree-ref-20261204.md + 判据指针（取自 TASKS/next/README.md T103 行现文）；TASKS/next/README.md 该行的「幽灵行」措辞改回正常行标记。
+③ T103 幽灵行重新生成：按 TASKS/next/T##.md 现有文件的格式（先读一个近邻如 T102.md 学结构）新建 TASKS/next/T103.md，内容 = 状态一行（结项/指针）+ 正文指针 archive/20261219-reports-old/upstream-preflight-tree-ref-20261204.md + 判据指针（取自 TASKS/next/README.md T103 行现文）；TASKS/next/README.md 该行的「幽灵行」措辞改回正常行标记。
 ④ D1 plymouth mask 归入脚本：在 .pi/plans/lane-device-daily/PLAN.md 的开放项清单追加一条「plymouth mask 修法（归因已完成，2026-12-08 用户裁决归入本 lane 脚本执行；源指针 = TASKS/dim/D1.md 开放项①）」；TASKS/dim/D1.md 该开放项行尾加「→ 已归入 .pi/plans/lane-device-daily/PLAN.md（2026-12-08）」。
 ⑤ G1/G2 的 9 项 D 判行内标记：TASKS/G1.md（G1-8/10/22/30/33）与 TASKS/G2.md（C0/C1/C3/C8）对应行状态列追加「→ 已封账 2026-12-08（盘点判 D）」；C8 行额外加「⚠ 与 D21 裁决冲突标记见 ${inv} §6-3」，不改行内既有文字。
 验收：bash scripts/doctor/13-assets.sh rc=0；python3 scripts/doctor/30-tasks-routing.py rc=0；python3 scripts/doctor/s07-08-docs.py rc=0。

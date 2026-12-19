@@ -14,7 +14,7 @@
 | 待批台账 | `due=0 scheduled=4 conditions=6 open=10`（四项 scheduled 均在 12-09/10 到期） | `python3 scripts/pending-queue.py --brief` |
 | 上一轮 | 第十五轮 5 lane gate a–e 全 rc=0（门禁拆分 + 双 DM 重启复验 + WCN7861 驱动 consumer + 两面） | `.pi/plans/2026-12-05-第十五轮-门禁拆分与上机复验/PLAN.md` |
 | 上一轮遗留 | 用户 2026-12-05 裁定：`D12` v7(已合入 ca0eb21c) vs v10 2/2 逐 hunk 裁定，**留到下一条会话** ⇒ 本轮 lane e | `.pi/pending/ledger.jsonl` D12 |
-| ATL 现态 | P0 四步绿 + P1 六枚 APK 出窗读数齐（2 `ran_ok` / 2 `gl` / 1 `native_symbol` / 1 `vulkan`）；夹具 `scripts/atl-run.sh` 在位；P2 未开工 | `reports/t105-atl-p0-20261204.md` / `reports/t105-atl-p1-20261204.md` / `bash scripts/atl-run.sh --list` |
+| ATL 现态 | P0 四步绿 + P1 六枚 APK 出窗读数齐（2 `ran_ok` / 2 `gl` / 1 `native_symbol` / 1 `vulkan`）；夹具 `scripts/atl-run.sh` 在位；P2 未开工 | `archive/20261219-reports-old/t105-atl-p0-20261204.md` / `archive/20261219-reports-old/t105-atl-p1-20261204.md` / `bash scripts/atl-run.sh --list` |
 
 判断：
 - **设备本轮不派 lane**（无到期项；设备动作留给有明确判据的轮次），只保留只读核对；

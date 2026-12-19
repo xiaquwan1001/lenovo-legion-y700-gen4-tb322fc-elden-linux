@@ -37,7 +37,7 @@
 | `scripts/osk-face-run.sh` | 场景脚本 + 稠密采样（`readings.tsv`） | 判据绑死 OSK 的 `sm.puri.OSK0 Visible`，帧只用来算 sha8，不做像素差 |
 | `scripts/gtk4-row-probe.sh` | 指针/像素判据（hover 带、MAE 阈值） | 只能测一件事，场景写死在脚本里 |
 | `scripts/ux-probe.sh` | 三态判据框架（PASS/FAIL/SKIP） | 只读快照，不做输入-响应配对 |
-| `reports/device-automation-inventory-20261130.md` §3.2 | **设计**：三档判据 + 阴性对照 + 「连拍间隔 ≥1 s」 | 只有文字，没有实现 |
+| `archive/20261219-reports-old/device-automation-inventory-20261130.md` §3.2 | **设计**：三档判据 + 阴性对照 + 「连拍间隔 ≥1 s」 | 只有文字，没有实现 |
 
 设计直接抄 §3.2 的三档判据，把第 2/3 档（区域像素 / 整屏差）做成 `diff` 子命令。
 

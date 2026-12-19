@@ -21,7 +21,7 @@ The payload made `to_primary_dsi()` return `ctx->dsi[0]` unconditionally
 fact (elden DSI wiring) applied to the only in-tree panel desc, so it changes the
 DMA/command master of the existing `csot,pp8807hb1-1` panel. It is deliberately
 left out of this series. Proposed design: a per-panel desc field
-(`u8 primary_dsi;`) — see `../../reports/m3-4-display-slice-20261013.md` §5.
+(`u8 primary_dsi;`) — see `../../../archive/20261219-reports-old/m3-4-display-slice-20261013.md` §5.
 
 ## Gates run
 

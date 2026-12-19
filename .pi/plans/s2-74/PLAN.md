@@ -11,7 +11,7 @@
 | L-build | `Image.gz dtbs modules` | `build-kernel.sh` 符号守卫 + `modpost` 零 error | L-replay | `build-slot`（脚本内自动） |
 | L-dtbs | `dtbs_check` 对 `sm8750-lenovo-elden.dtb` | `make W=1 CHECK_DTBS=y qcom/sm8750-lenovo-elden.dtb` rc=0 | L-build | `slots run` |
 | L-boot | 设备 `boot_b` / `fastboot boot` | phoc/phosh=1、无 `unsupported GPU`、音卡+`pw-play` rc=0、`pm_genpd` pending=0、vermagic 错=0 | L-build + vk 号 | 设备独占（规则 11） |
-| L-iris | `framemd5` 90/90（iris） | `reports/iris-backport-1222157-20261127.md` §2.3 | L-boot | 设备独占 |
+| L-iris | `framemd5` 90/90（iris） | `archive/20261219-reports-old/iris-backport-1222157-20261127.md` §2.3 | L-boot | 设备独占 |
 
 ## 已知风险（上机首选怀疑对象）
 

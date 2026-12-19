@@ -1,7 +1,7 @@
 # #523 · `ExitBootServices` 之后**宿主侧判据天然失效**（≠ 崩溃）+ 同会话 stage≥40 会污染
 
 > 索引行见 `PITFALLS/README.md`；2026-11-06 傍晚 UEFI 线（G1-29）上机取证。
-> 证据：`reports/uefi-onboard-walkthrough-20261106.md` §1–§2、`reports/artifacts/uefi-p9-onboard-20261106/results.tsv`。
+> 证据：`archive/20261219-reports-old/uefi-onboard-walkthrough-20261106.md` §1–§2、`reports/artifacts/uefi-p9-onboard-20261106/results.tsv`。
 
 ## 结论（两条，一条判据 + 一条纪律）
 

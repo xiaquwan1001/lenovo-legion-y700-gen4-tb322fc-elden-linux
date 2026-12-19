@@ -28,7 +28,7 @@ AP 侧无 panic/oops（`tainted=0`）、pstore 空。唯一留下来的证据是
 
 主线**完全没有 PON reason 出口**：`drivers/power/reset/qcom-pon.c` 只往 `PON_SOFT_RB_SPARE` 写 reboot-mode magic，从不读 reason 寄存器；
 用户态也读不到（`CONFIG_REGMAP_ALLOW_WRITE_DEBUGFS` 未开，`/sys/kernel/debug/regmap/*/registers` 只吐缓存）——
-这两条都是 `reports/pmic-pon-reset-reason-20261127.md` 的实测结论。
+这两条都是 `archive/20261219-reports-old/pmic-pon-reset-reason-20261127.md` 的实测结论。
 
 ## ⚠ 两条必须记住的风险
 
@@ -37,7 +37,7 @@ AP 侧无 panic/oops（`tainted=0`）、pstore 空。唯一留下来的证据是
    改这个文件时**不要**在 `show()` 里加 `regmap_read`。
 2. **寄存器偏移/位定义来自下游**：主线树里没有任何副本（`git grep PON_REASON` 在 `drivers/ include/ arch/` = 0 命中）。
    本补丁用的是下游 `qpnp-power-on.c` 的 `PON_OFFSET()` 布局（GEN1 `0x08/0x0a/0x0c`，GEN2/GEN3 `0xc0/0xc2/0xc5`，另加
-   `0xc7/0xc8/0xc9/0xca`），与 `reports/pmic-pon-reset-reason-20261127.md` §2 的表一致。**别凭记忆改这些数**。
+   `0xc7/0xc8/0xc9/0xca`），与 `archive/20261219-reports-old/pmic-pon-reset-reason-20261127.md` §2 的表一致。**别凭记忆改这些数**。
    若第一次上机看到全 0 / `pmic=…:unknown`，先怀疑「引导链已把 reason 读走」（ABL 有 `boot_smem_store_pon_status`），
    而不是「没有复位原因」。
 
@@ -70,4 +70,4 @@ bash out/kernel-r97/gate.sh --with-dtbs    # G1..G6
 ## 本件不是上游件
 
 本地取证用，**没有**按上游格式分条（无 `Signed-off-by` 链、无 AI 披露），也未提交上游 —— 主线 PON 正在被 SPMI sub-device 系列重写
-（见 `reports/pmic-pon-reset-reason-20261127.md` §4）。要上游化请另立 lane，按「叶驱动模块化 / 通用 `power_on_reason` ABI」方向做。
+（见 `archive/20261219-reports-old/pmic-pon-reset-reason-20261127.md` §4）。要上游化请另立 lane，按「叶驱动模块化 / 通用 `power_on_reason` ABI」方向做。

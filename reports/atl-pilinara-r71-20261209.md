@@ -195,8 +195,8 @@ done
 |---|---|---|
 | `reports/limbus-verdict-r69-20261209.md` | 4 条剩余路线（R-a/R-b/R-c/R-d），推荐 R-d 放弃；「免重编 = 0」 | droidloom 侧的结论底账 |
 | `reports/limbus-appsealing-static-r49-20261208.md` | 24 行四分类 = 已阴性 10 / 免重编可改 1 / 须重建 image 2 / **架构性不可达 10**；`libcovault-appsec.so` sha `eded729f…` | 反作弊面可达性 |
-| `reports/triage-20261202.md` §1 | 死亡真因 = AppSealing 2.35.1 `Root_Detection=1`（ErrCode 20059），与 GMS 无关 | 现象基线 |
-| `reports/c3-pi-tiers-closeout-20261110.md` | PI 三档：BASIC/DEVICE 不满足、STRONG 结构性不可达 | 完整性面天花板（与运行时无关） |
+| `archive/20261219-reports-old/triage-20261202.md` §1 | 死亡真因 = AppSealing 2.35.1 `Root_Detection=1`（ErrCode 20059），与 GMS 无关 | 现象基线 |
+| `archive/20261219-reports-old/c3-pi-tiers-closeout-20261110.md` | PI 三档：BASIC/DEVICE 不满足、STRONG 结构性不可达 | 完整性面天花板（与运行时无关） |
 
 ### 3.2 本轮自己复算的读数（命令 + 原始输出）
 

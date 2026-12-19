@@ -1,5 +1,5 @@
 #!/bin/bash
-# RETIRED 2026-11-27：2026-10-31 执行单配套的一次性窗口取证采集包，产物已在 reports/artifacts/device-window-20261031/；可复核：reports/script-audit-ssh-20261118.md
+# RETIRED 2026-11-27：2026-10-31 执行单配套的一次性窗口取证采集包，产物已在 reports/artifacts/device-window-20261031/；可复核：archive/20261219-reports-old/script-audit-ssh-20261118.md
 # device-window-collect.sh — 设备窗口只读采集包（2026-10-31 执行单配套）
 #
 # 一次采齐所有「读回型」判据，输出到 reports/artifacts/device-window-20261031/。
@@ -64,7 +64,7 @@ if [ "$MODE" = baseline ]; then
 	gate 10-waydroid "waydroid status 2>&1 | head -5; waydroid shell dumpsys media.camera 2>/dev/null | grep -E 'Number of camera devices|Device 0 maps' | head -3"
 	gate 11-tablet-night "grep -c USTC_API_KEY /root/.config/pi-tablet-night.env 2>/dev/null; ls -l /root/.config/pi-tablet-night.env 2>/dev/null"
 elif [ "$MODE" = post-shutdown ]; then
-	# ---- T3 关机后取证（W2 判据，reports/shutdown-greetd-hang-plan-20261030.md §4.4） ----
+	# ---- T3 关机后取证（W2 判据，archive/20261219-reports-old/shutdown-greetd-hang-plan-20261030.md §4.4） ----
 	gate 20-poweroff-timing "journalctl -b -1 -o short-unix --no-pager | grep -E 'Stopping greetd|Stopped greetd|timed out\. Killing|Failed with result|System is powering off|final.target'"
 	gate 21-timeout-count "journalctl -b -1 --no-pager | grep -c 'timed out. Killing' || true"
 	gate 22-greetd-log "stat -c '%y %s' /var/log/greetd.log; tail -5 /var/log/greetd.log"
@@ -76,7 +76,7 @@ fi
 if [ "$DRY" = 1 ]; then
 	echo "== dry-run 完成（未连设备） rc=0 =="
 else
-	echo "== 完成（失败 gate 数=$GATE_FAIL）；逐条核对判据见 reports/device-window-checklist-20261031.md =="
+	echo "== 完成（失败 gate 数=$GATE_FAIL）；逐条核对判据见 archive/20261219-reports-old/device-window-checklist-20261031.md =="
 	[ "$GATE_FAIL" = 0 ] || { echo "== 注意：有 $GATE_FAIL 条判据未采到，勿当作「设备正常」 ==" >&2; exit 1; }
 fi
 exit 0

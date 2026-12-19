@@ -2,7 +2,7 @@
 
 > 性质：**主机侧**跑 APK + 只读读 ATL 源码。零设备写（未 ssh/adb/scp/fastboot）、**零外发**（未发信/issue/MR/评论，未 push）、
 > 不装系统包、不 commit。GUI **全程 `vscreen exec lob-remake`**（本 lane 独占），未碰 `:0`、未起 `Xvfb :N`。
-> 账 = `.pi/plans/2026-12-05-第十八轮-精简-文档核实-ATL-与-limbus/LANE-c.md` / `PLAN.md` §2 lane c；上游依据 = `TASKS/next/T105.md`、`reports/t105-atl-p1-20261204.md`、`reports/atl-opensles-20261205.md`。
+> 账 = `.pi/plans/2026-12-05-第十八轮-精简-文档核实-ATL-与-limbus/LANE-c.md` / `PLAN.md` §2 lane c；上游依据 = `TASKS/next/T105.md`、`archive/20261219-reports-old/t105-atl-p1-20261204.md`、`reports/atl-opensles-20261205.md`。
 > 物料：ATL 前缀 `~/.local/atl-wrap-20261205`（**只读**，未改）、源树 `out/atl-20261204/src/android_translation_layer`（ATL `b87f0455f`，只读）、APK `out/atl-20261204/src/atl_test_apks/`。
 > 新件：`scripts/atl-gles-surface.sh`、`out/atl-t108-20261205/{src,bin,egl-probe,evidence}/`、`out/atl-t108-20261205/matrix-20261205.tsv`；改件 `scripts/atl-run.sh`、`scripts/atl-sandbox.sh`（各一处 `attribute()` 的 gl 判据）。
 

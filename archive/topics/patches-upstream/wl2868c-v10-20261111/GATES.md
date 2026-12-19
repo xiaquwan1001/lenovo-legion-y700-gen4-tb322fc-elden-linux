@@ -2,7 +2,7 @@
 
 门禁树：`/tmp/wl10-tree`（= `build/base-7.2` 的 worktree，checkout 到 pristine 基点
 `25f7927e6ccb6f4d8652b2b474d4c935faf580f6`「linux 7.2 pristine (tarball)」，
-v10 两件 commit 由 v9 补丁 am 后按 `reports/wl2868c-v10-plan-20261111.md` §7 改出）。
+v10 两件 commit 由 v9 补丁 am 后按 `archive/20261219-reports-old/wl2868c-v10-plan-20261111.md` §7 改出）。
 注：v9 正式基线是 7.4-rc2 `d48723711b`；本轮复用方案 §8 已验证的 7.2 pristine
 （`devm_regulator_get_enable_optional()` 在 7.2 已存在，见方案 §4.3 的逐行证据）。
 

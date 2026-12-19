@@ -83,7 +83,7 @@ sha/size 取自该 tar（**0.59 rebase 2026-12-02 构建产物**，不是设备�
 | 5 | `usr/local/share/metainfo/mobi.phosh.Stevia.metainfo.xml` | `/usr/share/metainfo/mobi.phosh.Stevia.metainfo.xml` | 13136 | `e6d8d99efe67b72dc33fc69031e9afbdbdb0da46db2471ccc884c6d62500d153` |
 | 6 | `usr/local/share/phosh-osk-stevia/completers/hunspell.completer` | `/usr/share/phosh-osk-stevia/completers/hunspell.completer` | 5240 | `9ca7b50c82fd92f5609cc80302c90bd000f88bee6a62d803dc2b52c20f723df7` |
 | 7 | `usr/local/share/phosh-osk-stevia/layouts.json` | `/usr/share/phosh-osk-stevia/layouts.json` | 6660 | `792d37c04fcfa44f8ef1a4a6f92e743e1a6471f4a04cf3634fe858d11f3c8d24` |
-| — | `usr/local/bin/phosh-osk-stevia` | **不进 data deb**（二进制走 divert 或回发行版） | 2274024 | `0f310307784f674419a0a3f5bd042971a52a2f6fe35ad054e370a06e39c914f0`（`reports/stevia-059-rebase-device-20261203.md` §1） |
+| — | `usr/local/bin/phosh-osk-stevia` | **不进 data deb**（二进制走 divert 或回发行版） | 2274024 | `0f310307784f674419a0a3f5bd042971a52a2f6fe35ad054e370a06e39c914f0`（`archive/20261219-reports-old/stevia-059-rebase-device-20261203.md` §1） |
 
 （`payload` 里另有 23 个 `.mo`；zh_CN 翻译是否已编进二进制而未落在 payload 的 `.mo` 集合里，**未核实** ⇒ 若 data deb 要带
 zh_CN，必须另加 `usr/share/locale/zh_CN/LC_MESSAGES/*.mo`，这会把「7 件」变成「8+ 件」，需先定口径。）

@@ -1,10 +1,10 @@
 #!/bin/sh
-# RETIRED 2026-11-27：Q28 显示初始化补丁 A/B 冷起采样执行器，各臂样本已做完，配方在 reports/q28-disp-init-ab-20261022.md；可复核：reports/q28-v2-mdss-reset-20261023.md
+# RETIRED 2026-11-27：Q28 显示初始化补丁 A/B 冷起采样执行器，各臂样本已做完，配方在 archive/20261219-reports-old/q28-disp-init-ab-20261022.md；可复核：archive/20261219-reports-old/q28-v2-mdss-reset-20261023.md
 # q28-disp-ab-sample.sh — 取「一发」Q28 显示初始化补丁 A/B 冷起样本。
 #
 # 背景：armadaos-freedom 的 0154（dispcc probe 复位活显示 BCR）+ 0155（DSI PHY
 # DIGTOP_PWRDN_B 随 PLL bias 置/清），均只对 lenovo,elden 生效。见
-# reference/upstream-armadaos-freedom/README.md §5.1、reports/q28-disp-init-ab-20261022.md
+# reference/upstream-armadaos-freedom/README.md §5.1、archive/20261219-reports-old/q28-disp-init-ab-20261022.md
 #
 # 用法：
 #   scripts/q28-disp-ab-sample.sh base|exp|only0154|only0155|daily|exp73|o155_73|daily73|v2|vk151 ["备注"]
@@ -36,7 +36,7 @@ case "$arm" in
 	vk151)   label=q28disp-vk151;   img=$ROOT/out/boot-elden-vk151.img ;;
 	*) echo "usage: $0 base|exp|only0154|only0155|daily|exp73|o155_73|daily73|v2|vk151 [note]" >&2; exit 2 ;;
 esac
-[ -f "$img" ] || { echo "缺镜像 $img（见 reports/q28-disp-init-ab-20261022.md 重建配方）" >&2; exit 2; }
+[ -f "$img" ] || { echo "缺镜像 $img（见 archive/20261219-reports-old/q28-disp-init-ab-20261022.md 重建配方）" >&2; exit 2; }
 
 # 2026-11-09 PITFALLS #584：先落变量再判断（`| grep -q` 的 SIGPIPE 会打断 fastboot 通道）
 _fbd=$(timeout 8 fastboot devices 2>/dev/null)

@@ -5,7 +5,7 @@
 - 主题：`scripts/check-progress-counts.sh` 的取标记规则与「用 ✅ 加重语气」的写法冲突
 - 结论：见下 `## #548`
 - 证据指针：`scripts/check-progress-counts.sh` 的 `scan()`；`TASKS/README.md` §1 G1-29 行；
-  `reports/progress-review-20261107.md` §0/§3
+  `archive/20261219-reports-old/progress-review-20261107.md` §0/§3
 - ★SSOT 待并入：`PITFALLS/README.md` #548（已并入）
 
 ## #548 `TASKS` §1 状态格里混入 `✅` ⇒ 机器完成度静默 +1（脚本按 emoji 优先级取，不看位置）

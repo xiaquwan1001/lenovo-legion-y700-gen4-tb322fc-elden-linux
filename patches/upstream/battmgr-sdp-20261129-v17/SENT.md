@@ -18,7 +18,7 @@
 - commit message 一字未改；From 与 Signed-off-by 已统一为 `Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>`。
 - 语义保持：SM8750 复用 SM8550 属性表但去掉 POWER_NOW（`num_properties = ARRAY_SIZE(...) - 1`）、变体 enum + `of_variants` + probe 分支，全部原样。
 
-## 门禁（本轮实测，全文见 `reports/battmgr-v17-rebase-20261129.md`）
+## 门禁（本轮实测，全文见 `archive/20261219-reports-old/battmgr-v17-rebase-20261129.md`）
 
 | 门 | 结果 |
 |---|---|
@@ -51,4 +51,4 @@
   （curl 直取被 Anubis 403，用本机 Firefox 渲染通道取得；线程全 mbox 备查：`https://lore.kernel.org/all/<MID>/t.mbox.gz`。）
 - **patchwork**：`/project/linux-pm/m/<MID>/` 暂 404（未摄取；patchwork 有延迟不能当第一判据，以 lore 为准）。复查命令：`https://patchwork.kernel.org/project/linux-pm/m/20261129091917.1324744-1-xiaqinghuan@mail.ustc.edu.cn/` 与列表搜索 `?q=power_now+SM8750`。
 - **后续**：盯 review（Sebastian / Konrad），回信走 `read-mail-ustc.py --replies-only`；形状备选与答复话术见 `../m2-a2-linuxnext-20261027/REPLY-kaanapali.md`。
-- 完整投递报告：`reports/battmgr-v17-send-20261129.md`。
+- 完整投递报告：`archive/20261219-reports-old/battmgr-v17-send-20261129.md`。

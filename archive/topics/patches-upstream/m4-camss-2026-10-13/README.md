@@ -1,7 +1,7 @@
 # M4 camss 立项 — 已就绪补丁草案（2026-10-13）
 
-面向上游投递的 **binding 草案**（M4-1 先行小件）。规则 = `reports/upstream-policy-20261013.md`；
-拆解方案 = `reports/m4-camss-project-20261013.md`。
+面向上游投递的 **binding 草案**（M4-1 先行小件）。规则 = `archive/20261219-reports-old/upstream-policy-20261013.md`；
+拆解方案 = `archive/20261219-reports-old/m4-camss-project-20261013.md`。
 
 ## 内容
 

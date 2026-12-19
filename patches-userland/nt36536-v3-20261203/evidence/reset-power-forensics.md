@@ -101,7 +101,7 @@ entry 50: … =0 / 2
 entry 51: … =1 / 3        ← 唯一完整定义触屏节点的那一枚
 ```
 
-⇒ 「**5 个提到、1 个完整定义**」（与 `reports/nt36536-vendor-dtb-20261202.md` §5 的更正一致；
+⇒ 「**5 个提到、1 个完整定义**」（与 `archive/20261219-reports-old/nt36536-vendor-dtb-20261202.md` §5 的更正一致；
 47–50 只给同一节点加 `panel`）。
 
 本机生效的是 **entry 51**（`qcom,board-id = <0x2000b 0x00>`、`model = "…Sun QRD SKU2 V8 Power Grid"`，
@@ -161,7 +161,7 @@ regulator 的 `*-supply`，dtc 必须登记，而它没有 ⇒ **穷尽性证明
   `supply vcc not found, using regulator dummy`（真机日志已见，见 §4）并正常工作 ⇒
   现状**不致命**，本轮**不改**（理由见报告 §5.3）。
 - **实际的复位手段 = 带内寄存器**：`0x7fff80 ← 0x5a`（ENG_RST）+ `0x1fb43e ← 0x69`（SWRST_N8），
-  上下电时序靠 `drm_panel_follower` + `pinctrl_pm_select_*`（`reports/t86-nt36536-reset-power-forensics-20261202.md` §2
+  上下电时序靠 `drm_panel_follower` + `pinctrl_pm_select_*`（`archive/20261219-reports-old/t86-nt36536-reset-power-forensics-20261202.md` §2
   与厂商 `nvt_36xxx.ko` 符号表：无 `gpio_set_value`/`gpio_direction_output`/任何 `regulator_*`）。
 
 ## 3. 明确「不要做」（无证据的编造，写了就是污染上游）
@@ -197,7 +197,7 @@ $ dmesg | grep novatek | tail -8
 ⇒ 一个**零 reset GPIO、零 regulator**的驱动在这块板上跑完了整条下载链（panel prepare 触发）：
 「无 GPIO 也能工作」不是论证，是现态。
 （v3c 那一轮的 `supply vcc not found, using dummy regulator` / `supply iovcc not found, …` 两行，
-= 系列驱动在同样无供电器 DT 下的行为，见 `reports/nt36536-ts-v3c-partition-length-20261202.md` §4。）
+= 系列驱动在同样无供电器 DT 下的行为，见 `archive/20261219-reports-old/nt36536-ts-v3c-partition-length-20261202.md` §4。）
 
 ## 5. 取不到的部分（诚实缺口）
 

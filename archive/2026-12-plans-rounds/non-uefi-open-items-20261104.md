@@ -24,7 +24,7 @@ T17 换根（S2–S7）的主机侧前置、C3/G3 的取证脚本化（详见 §
 | 门禁 | **全绿**：checkpatch 4/4 `0E/0W`（0002 唯 1 CHECK=udelay 已释）、`W=1` 编译 rc=0/0 warning、`check-series-selfcontained` **PASS=4 FAIL=0 WARN=0** | `TASKS/README.md:552`；`patches/upstream/m6-b5-v2-20261102/GATES.md` §0 |
 | 形态 | base = 公开 `6628e7d4c6`（Linux v7.4-rc1），4 枚 **+673 −6**，含一处崩溃级门控修复（`msm_dsi_host_get_bonded_cfg()`） | 同上；`TASKS/sessions/2026-11-02-B5v2收尾修门控缺陷.md` §1 |
 | 阻塞① | **用户裁决**：2026-11-02「保守处理，本轮不发，等下一轮项目全盘审计与重构」 | `TASKS/sessions/2026-11-02-B5v2收尾修门控缺陷.md` §4；`TASKS/README.md:552` ③ |
-| 阻塞② | **自设发布条件未满足**：v7.4-rc1 树内 6 块 `qcom,dual-dsi-mode` 板**无一是 SM8750**、也无一块需要 command-mode bonded ⇒ 「树内无使用者」 | `TASKS/sessions/2026-11-02-B5v2收尾修门控缺陷.md` §2；`reports/m6-b5-v2-parent-review-20261102.md` |
+| 阻塞② | **自设发布条件未满足**：v7.4-rc1 树内 6 块 `qcom,dual-dsi-mode` 板**无一是 SM8750**、也无一块需要 command-mode bonded ⇒ 「树内无使用者」 | `TASKS/sessions/2026-11-02-B5v2收尾修门控缺陷.md` §2；`archive/20261219-reports-old/m6-b5-v2-parent-review-20261102.md` |
 | 落地形态 | cover 已改为如实声明「使用者板级件另发」+ 讲清 data-gate（覆盖方案 B） | 同上 §2 |
 
 ⇒ **判定**：属「已过门禁、只等用户批准」，但**批准本身需要先回答「无使用者要不要发」**——这是技术叙事决定，不是纯行政审批。
@@ -86,59 +86,59 @@ T17 换根（S2–S7）的主机侧前置、C3/G3 的取证脚本化（详见 §
 | A4/A5 | wl2868c `cci1_1` 引脚 + 1/4 拆 qcom.yaml | ✅ v5 已改（gpio111/164） | `reports/mail-send-20261102-wl2868c.md` §1/§2 |
 | A6 | quic 旧地址纪律 | ✅ 已记规则（未重发补丁） | `reports/mail-triage-20261102.md` §2 A6 |
 | A7 | M8 mdss v3 | ✅ 11-02 已发（但「发前真机 A/B」未做） | `reports/mail-send-20261102-mdss.md` §0 |
-| — | M3-1 sashiko 8 条（5 High） | ✅ v5 cover **逐条回应 sashiko 12 条**，草案 `out/mail-20261029b/01,02` 被 v5 吸收 | `reports/m3-v5-selfcontained-20261031.md:16`；`reports/m3-v5-recovery-20261030.md:254-255` |
+| — | M3-1 sashiko 8 条（5 High） | ✅ v5 cover **逐条回应 sashiko 12 条**，草案 `out/mail-20261029b/01,02` 被 v5 吸收 | `archive/20261219-reports-old/m3-v5-selfcontained-20261031.md:16`；`archive/20261219-reports-old/m3-v5-recovery-20261030.md:254-255` |
 
 ### 2.2 **仍有 3 条未处理**（按紧急度降序）
 
 | 线程 | 待做什么 | 为何未做 | 证据 |
 |---|---|---|---|
-| **aw86927 v3** | sashiko 4/5、5/5 各 1 条 Medium；v3 需保持 Krzysztof 的 **Acked-by 2/5** 原样 | **v3 补丁本身未生成**（`patches/upstream/` 只有 `aw86927-20261027` 与 `-v2`）；回帖草案 `out/mail-20261029b/07-aw86927-v3-note.txt` 保留未发 | `reports/upstream-status-20261029.md` §1 aw86927 行；`reports/mail-cleanup-20261102.md:296` 区段（07 号文件“C 保留”） |
-| **M4-1 gt9764 binding 选路** | 回帖说明“复用 `dongwoon,dw9768.yaml`”或论证独立 binding；并回答“只给 binding 不说 driver” | 草案 `out/mail-20261029b/03-M4-1-gt9764-user.txt` 保留未发；11-02 批只解决了 wl2868c 那一枚 | `reports/upstream-status-20261029.md` §1 M4-1 行；`reports/mail-cleanup-20261102.md:297` |
+| **aw86927 v3** | sashiko 4/5、5/5 各 1 条 Medium；v3 需保持 Krzysztof 的 **Acked-by 2/5** 原样 | **v3 补丁本身未生成**（`patches/upstream/` 只有 `aw86927-20261027` 与 `-v2`）；回帖草案 `out/mail-20261029b/07-aw86927-v3-note.txt` 保留未发 | `reports/upstream-status-20261029.md` §1 aw86927 行；`archive/20261219-reports-old/mail-cleanup-20261102.md:296` 区段（07 号文件“C 保留”） |
+| **M4-1 gt9764 binding 选路** | 回帖说明“复用 `dongwoon,dw9768.yaml`”或论证独立 binding；并回答“只给 binding 不说 driver” | 草案 `out/mail-20261029b/03-M4-1-gt9764-user.txt` 保留未发；11-02 批只解决了 wl2868c 那一枚 | `reports/upstream-status-20261029.md` §1 M4-1 行；`archive/20261219-reports-old/mail-cleanup-20261102.md:297` |
 | **M8 v3 的开放点** | cover 已自认“复位时刻在 PLL 之后”，等上游表态，**不欠回信** | — | `reports/mail-send-20261102-mdss.md` §0/§4 |
 
 补充两条诚实标注：
 
-- **camss 的 Shuai Liu 4 条意见（含 icc 表不一致）未公开收口**：系列已放弃 6 枚、让给 Hangxiang，草案 `05/06` 未发；icc 表的修法已出素材但**归属 Hangxiang、明确不投**（`TASKS/README.md:568` 末段、`reports/camss-icc-table-fix-20261031.md`）。
-- **「11-02 之后有没有新回信」= 未证**：最后一份全量邮件分诊窗口止于 **2026-11-02 03:57Z**（`reports/mail-triage-20261102.md` §0）；此后唯一分诊 `reports/uefi-mail-triage-20261103.md` 标题即限定“UEFI/引导链/UFS”。要下结论必须先重跑一次分诊（工具/命令在该文件 §5）。
+- **camss 的 Shuai Liu 4 条意见（含 icc 表不一致）未公开收口**：系列已放弃 6 枚、让给 Hangxiang，草案 `05/06` 未发；icc 表的修法已出素材但**归属 Hangxiang、明确不投**（`TASKS/README.md:568` 末段、`archive/20261219-reports-old/camss-icc-table-fix-20261031.md`）。
+- **「11-02 之后有没有新回信」= 未证**：最后一份全量邮件分诊窗口止于 **2026-11-02 03:57Z**（`reports/mail-triage-20261102.md` §0）；此后唯一分诊 `archive/20261219-reports-old/uefi-mail-triage-20261103.md` 标题即限定“UEFI/引导链/UFS”。要下结论必须先重跑一次分诊（工具/命令在该文件 §5）。
 - **地址纪律缓存**：mdss 系列回信必须用 `abhinav.kumar@linux.dev` / `jesszhan0024@gmail.com`；`quic_*@quicinc.com` 已 550（`reports/mail-triage-20261102.md` §2 A6）。
 
 ## 3. 各开放项的最小下一步
 
 ### 3.1 T14 用户态服务独立固化
 
-- **现状**：10-28 真机 `verify.sh` **FAIL=0 WARN=0**（80 条含 19 unit 逐字一致，`TASKS/README.md:123`）；但**重建性**仍缺——清单里 7 个 ELF **4 ok / 3 missing**（`reports/userland-service-inventory-20261025.md:37`）：`ffrumble`（静态、无源）、`waydroid-sensord`（动态 musl、无 recipe）、`waydroid-sensord-udp`（动态 musl、有 Makefile 缺宿主交叉 recipe）（`:55-58`）。
+- **现状**：10-28 真机 `verify.sh` **FAIL=0 WARN=0**（80 条含 19 unit 逐字一致，`TASKS/README.md:123`）；但**重建性**仍缺——清单里 7 个 ELF **4 ok / 3 missing**（`archive/20261219-reports-old/userland-service-inventory-20261025.md:37`）：`ffrumble`（静态、无源）、`waydroid-sensord`（动态 musl、无 recipe）、`waydroid-sensord-udp`（动态 musl、有 Makefile 缺宿主交叉 recipe）（`:55-58`）。
 - **最小下一步（纯主机）**：
-  1. **30 min**：重写 `ffrumble` 源（按 `reports/motor-haptics-vk127-20261017.md` 的 EV_FF 用法）⇒ WARN 3→2（`reports/userland-service-inventory-20261025.md:133`）。
+  1. **30 min**：重写 `ffrumble` 源（按 `archive/20261219-reports-old/motor-haptics-vk127-20261017.md` 的 EV_FF 用法）⇒ WARN 3→2（`archive/20261219-reports-old/userland-service-inventory-20261025.md:133`）。
   2. **1–2 h**：补齐 `waydroid-sensord(-udp)` 宿主构建 recipe（debootstrap/docker 里装 `libgbinder-dev libglibutil-dev` 后 `make -C patches-userland/waydroid-sensord-udp`），产物路径写回 `sources.tsv`（`:135-136`）。
   3. 第三步（`/init` 与 local.d 5 个重复入口收敛）**需改 boot.img** ⇒ 归入 T17。
 - **阻塞**：无（步骤 1–2 零设备、零写盘）。
-- **为什么重要**：这两个 sensord 是 **G2 传感器 HAL 的唯一真源**；Mobian/glibc 下动态 musl 必重编，**编不出来 = 容器传感器直接消失**（`reports/userland-service-inventory-20261025.md:57,62`）。
+- **为什么重要**：这两个 sensord 是 **G2 传感器 HAL 的唯一真源**；Mobian/glibc 下动态 musl 必重编，**编不出来 = 容器传感器直接消失**（`archive/20261219-reports-old/userland-service-inventory-20261025.md:57,62`）。
 
 ### 3.2 T17 Alpine→Mobian（S2–S7）
 
-- **现状**：交界面核对完成（零写盘）；S1/S2 完成、S3🟡缺一块、S4🟡方法已验、S5⬜、S6🟡已渲染未部署、S7⬜（`reports/mobian-migration-plan-20261021.md:130-136`）。
-- **最小下一步（主机侧，按依赖序）**：S3 补传感器 DSP 目录 `/usr/share/qcom/sm8750/LENOVO/TB322FC` 进 firmware 包（`reports/modular-mobian-transition-20261026.md:150-153`）→ S4 `depmod -b <暂存根> <UTS>`（已实测 rc=0、免 root，`:49-57`）→ S5 `initramfs-tools` hook → S6 18 个 systemd unit 铺进暂存树 + `systemd-analyze verify`（`reports/modular-mobian-transition-20261026.md:173-174`）。
-- **需设备的关口只在 S7**：一条 `fastboot boot` 换根（`ROOTARGS=elden_root=LABEL=linux17`，内核/DTB/ramdisk 零变更，`reports/modular-mobian-transition-20261026.md:43-45`）；回退 `reboot2 bootloader` + `fastboot reboot`。
+- **现状**：交界面核对完成（零写盘）；S1/S2 完成、S3🟡缺一块、S4🟡方法已验、S5⬜、S6🟡已渲染未部署、S7⬜（`archive/20261219-reports-old/mobian-migration-plan-20261021.md:130-136`）。
+- **最小下一步（主机侧，按依赖序）**：S3 补传感器 DSP 目录 `/usr/share/qcom/sm8750/LENOVO/TB322FC` 进 firmware 包（`archive/20261219-reports-old/modular-mobian-transition-20261026.md:150-153`）→ S4 `depmod -b <暂存根> <UTS>`（已实测 rc=0、免 root，`:49-57`）→ S5 `initramfs-tools` hook → S6 18 个 systemd unit 铺进暂存树 + `systemd-analyze verify`（`archive/20261219-reports-old/modular-mobian-transition-20261026.md:173-174`）。
+- **需设备的关口只在 S7**：一条 `fastboot boot` 换根（`ROOTARGS=elden_root=LABEL=linux17`，内核/DTB/ramdisk 零变更，`archive/20261219-reports-old/modular-mobian-transition-20261026.md:43-45`）；回退 `reboot2 bootloader` + `fastboot reboot`。
 - **阻塞**：主机侧不阻塞；**S7 需设备**；另外前置是 T14 步骤 3（`/init` 入口收敛，否则新 init 双启）。
 
 ### 3.3 C3 Play Integrity / DRM 取证
 
 - **现状**：本机取证已做——GMS 已登录、**Widevine 不存在**（仅 clearkey）、build = `userdebug` + `test-keys`、PI/SafetyNet 回包待装检测 App（`TASKS/README.md:74`）。
-- **最小下一步（已从“社区三做法各变一变量”压缩为一次取证）**：装一个 PI 检查器 APK，取 `BASIC/DEVICE/STRONG` 三档回包 + 记 `ro.build.fingerprint`/`ro.build.tags`/`ro.product.first_api_level`（`reports/research-next-20261102.md:147`、§4 R3）。
+- **最小下一步（已从“社区三做法各变一变量”压缩为一次取证）**：装一个 PI 检查器 APK，取 `BASIC/DEVICE/STRONG` 三档回包 + 记 `ro.build.fingerprint`/`ro.build.tags`/`ro.product.first_api_level`（`archive/20261219-reports-old/research-next-20261102.md:147`、§4 R3）。
 - **阻塞**：**需设备 + 上行网络 + APK 侧载（需用户确认）**（`TASKS/README.md:74` 末句）。
-- **证据已写明上限**：PIFork 是 Zygisk 模块且 A13+ 连 `DEVICE` 都要 locked bootloader + 硬件背书（`reports/research-next-20261102.md:135-136`）⇒ **STRONG/DEVICE 结构性不可达**；TrickyStore（伪造 keybox）应按硬规则 2 **不投入**（`:148-149`）。
+- **证据已写明上限**：PIFork 是 Zygisk 模块且 A13+ 连 `DEVICE` 都要 locked bootloader + 硬件背书（`archive/20261219-reports-old/research-next-20261102.md:135-136`）⇒ **STRONG/DEVICE 结构性不可达**；TrickyStore（伪造 keybox）应按硬规则 2 **不投入**（`:148-149`）。
 
 ### 3.4 G3 Box64 / Steam / gamescope
 
 - **现状**：Box64 0.4.5 + Wine 9 PoC ✅；**官方 ARM64 Steam 客户端已到登录界面**（3/3 轮 `SetLoginState: WaitingForCredentials`、`steamwebhelper` 恒 7 进程、0 SIGSEGV；截图判据 10-29 已闭环）（`TASKS/README.md:17`）。
-- **最小下一步（路线已换代）**：技术选型从 “Box64+Wine” 改为 **Valve ARM64 steamrt（或 Canonical arm64 snap）+ FEX-2610 + Proton(ARM64)**，跑**一个 Frame-verified 标题**并记启动时间/能否进游戏/帧率（`reports/research-next-20261102.md:161-163`、§4 R3）。
-- **阻塞**：**需设备 + 2–4 h（含下载与依赖）**；无不可回退副作用（只装用户态包，`reports/research-next-20261102.md` §4 R3 末行）。
+- **最小下一步（路线已换代）**：技术选型从 “Box64+Wine” 改为 **Valve ARM64 steamrt（或 Canonical arm64 snap）+ FEX-2610 + Proton(ARM64)**，跑**一个 Frame-verified 标题**并记启动时间/能否进游戏/帧率（`archive/20261219-reports-old/research-next-20261102.md:161-163`、§4 R3）。
+- **阻塞**：**需设备 + 2–4 h（含下载与依赖）**；无不可回退副作用（只装用户态包，`archive/20261219-reports-old/research-next-20261102.md` §4 R3 末行）。
 - **gamescope 现状**：本仓 `grep -rl gamescope reports/ TASKS/ patches-userland/` = **0 命中**（命令已实跑）⇒ 它**不在** G3 任何计划里；不建议自行引入（未证收益）。
 
 ### 3.5 N2 Gunyah / T9 suspend
 
-- **N2 Gunyah VM**：**终局裁决 2026-10-25 = 本 firmware 下不做**（`TASKS/README.md:131`；`reports/gunyah-decision-20261025.md`）。不是“阻塞”，是**已结项**；6.12 驱动集仅作 G1 上游补丁素材（§7 M9）。**最小下一步 = 无**。
-- **T9 suspend 掉电率**：2026-10-28 用户裁决 **优先级最低、暂不排期**（`TASKS/README.md:132`）。**最小下一步 = 无**（恢复时按 `reports/qca-fw-download-suspend-20261021.md` 历史口径）。
+- **N2 Gunyah VM**：**终局裁决 2026-10-25 = 本 firmware 下不做**（`TASKS/README.md:131`；`archive/20261219-reports-old/gunyah-decision-20261025.md`）。不是“阻塞”，是**已结项**；6.12 驱动集仅作 G1 上游补丁素材（§7 M9）。**最小下一步 = 无**。
+- **T9 suspend 掉电率**：2026-10-28 用户裁决 **优先级最低、暂不排期**（`TASKS/README.md:132`）。**最小下一步 = 无**（恢复时按 `archive/20261219-reports-old/qca-fw-download-suspend-20261021.md` 历史口径）。
 
 ## 4. 纯主机、零风险、不需要设备的项
 
@@ -146,13 +146,13 @@ T17 换根（S2–S7）的主机侧前置、C3/G3 的取证脚本化（详见 §
 
 | # | 项 | 为何零风险 | 证据 |
 |---|---|---|---|
-| H1 | **T14 ffrumble 重写**（30 min） | 只改仓库内源文件 + `verify.sh` | `reports/userland-service-inventory-20261025.md:133` |
+| H1 | **T14 ffrumble 重写**（30 min） | 只改仓库内源文件 + `verify.sh` | `archive/20261219-reports-old/userland-service-inventory-20261025.md:133` |
 | H2 | **T14 sensord 构建 recipe**（1–2 h） | 在 debootstrap/docker 里 `make`，不动设备 | 同上 `:135-136` |
-| H3 | **T17 S3/S4/S5/S6**（主机侧换根物料） | 全部落在 `out/stage-debian/` 暂存树；`depmod -b` 已实测免 root | `reports/modular-mobian-transition-20261026.md:49-57,173-174`；`reports/mobian-migration-plan-20261021.md:130-136` |
+| H3 | **T17 S3/S4/S5/S6**（主机侧换根物料） | 全部落在 `out/stage-debian/` 暂存树；`depmod -b` 已实测免 root | `archive/20261219-reports-old/modular-mobian-transition-20261026.md:49-57,173-174`；`archive/20261219-reports-old/mobian-migration-plan-20261021.md:130-136` |
 | H4 | **邮件重分诊**（1 h） | IMAP 只读（`BODY.PEEK`，不置 `\Seen`） | `reports/mail-triage-20261102.md` §0/§5 |
 | H5 | **aw86927 v3 生成 + 门禁**（3–4 h） | 只改 `patches/`；发信需用户批（不在本项内） | `reports/upstream-status-20261029.md` §1 |
 | H6 | **M4-1 gt9764 选路论证**（0.5 h） | 纯文档：选 `dongwoon,dw9768.yaml` 还是独立 binding | `reports/upstream-status-20261029.md` §1 M4-1 |
-| H7 | **M6 B5 v2 复跑门禁 + 发信计划书**（1 h） | 只在 `build/m3v2-7.3rc7` 的 `b5/v2-fixed` 分支跑 checkpatch/`git am` | `reports/m6-b5-v2-20261102.md`；`GATES.md` §5 |
+| H7 | **M6 B5 v2 复跑门禁 + 发信计划书**（1 h） | 只在 `build/m3v2-7.3rc7` 的 `b5/v2-fixed` 分支跑 checkpatch/`git am` | `archive/20261219-reports-old/m6-b5-v2-20261102.md`；`GATES.md` §5 |
 | H8 | **M8 v3 开放点的主机侧预备**（2 h） | 设计“复位时刻在 PLL 之后”的 A/B 矩阵，不需要当时上机 | `reports/mail-send-20261102-mdss.md` §4 |
 | H9 | **M1 树重放**（半天，可选） | ⚠️ `build/m1-upstream/` **实测不存在**（`ls` 报 No such file），行内 MIGRATION-LOST 标注**属实** | `TASKS/README.md:565`；`TASKS/sessions/2026-11-03-TASKS行691-M1.md` |
 
@@ -185,11 +185,11 @@ T17 换根（S2–S7）的主机侧前置、C3/G3 的取证脚本化（详见 §
 | **C3 Play Integrity / DRM 取证** | 本机已取证：GMS 已登录、**Widevine 不存在**（仅 clearkey）、build=`userdebug`+`test-keys`、PI/SafetyNet 回包未取 | 需设备 + 上行网络 + APK 侧载（需用户确认） | 装 PI 检查器 APK，取 BASIC/DEVICE/STRONG 三档回包 + 记 `ro.build.fingerprint`/`ro.build.tags`/`ro.product.first_api_level` | 是 | 2–3 h | 8（结论上限已知：STRONG/DEVICE 结构性不可达；TrickyStore 按硬规则 2 不投入） |
 | **G3 Box64 / Steam** | Box64 0.4.5 + Wine 9 PoC ✅；官方 ARM64 Steam 客户端已到登录界面（3/3 轮 `WaitingForCredentials`、`steamwebhelper` 恒 7 进程、0 SIGSEGV） | 需设备 + 2–4 h（含下载与依赖） | 选型换代：Valve ARM64 steamrt（或 Canonical arm64 snap）+ FEX-2610 + Proton(ARM64)，跑一个 Frame-verified 标题并记启动时间/进游戏/帧率 | 是 | 2–4 h | 7（无不可回退副作用，纯用户态包） |
 | **N2 Gunyah VM** | 终局裁决 2026-10-25 = 本 firmware 下**不做**；6.12 驱动集只作 G1 素材 | —（已结项） | 无 | 否 | 0 | —（结项） |
-| **T9 suspend 掉电率** | 2026-10-28 用户裁决**优先级最低、暂不排期** | 用户排期 | 无（恢复时按 `reports/qca-fw-download-suspend-20261021.md` 历史口径） | 是（若恢复） | 未估 | —（暂不排期） |
+| **T9 suspend 掉电率** | 2026-10-28 用户裁决**优先级最低、暂不排期** | 用户排期 | 无（恢复时按 `archive/20261219-reports-old/qca-fw-download-suspend-20261021.md` 历史口径） | 是（若恢复） | 未估 | —（暂不排期） |
 
 **表外必读两条**（不进排序，但影响上表判断）：
 
-- **「11-02 之后有没有新回信」= 未证**：最后一份全量分诊窗口止于 2026-11-02 03:57Z；此后唯一分诊 `reports/uefi-mail-triage-20261103.md` 标题即限定 UEFI/引导链/UFS。**上表所有「等 review」行的时效性都建立在这个未证前提上** ⇒ 重分诊（H4，1 h）应视为所有上游行的前置。
+- **「11-02 之后有没有新回信」= 未证**：最后一份全量分诊窗口止于 2026-11-02 03:57Z；此后唯一分诊 `archive/20261219-reports-old/uefi-mail-triage-20261103.md` 标题即限定 UEFI/引导链/UFS。**上表所有「等 review」行的时效性都建立在这个未证前提上** ⇒ 重分诊（H4，1 h）应视为所有上游行的前置。
 - **camss Shuai Liu 4 条意见（含 icc 表不一致）未公开收口**：系列已放弃 6 枚、让给 Hangxiang，草案 `05/06` 未发、icc 修法素材明确不投（`TASKS/README.md:568` 末段）。
 
 ## 6. 推荐（最近 1–2 周最值得做的 3–5 项）
@@ -212,13 +212,13 @@ T17 换根（S2–S7）的主机侧前置、C3/G3 的取证脚本化（详见 §
 
 ### R3 T14 重建性收尾（1.5–2.5 h）· 纯主机零风险
 
-- **为何现在做**：10-28 真机 `verify.sh` 已 FAIL=0 WARN=0，但**重建性 7 个 ELF 中 4 ok / 3 missing**（`ffrumble` 静态无源、两个 `waydroid-sensord*` 动态 musl 无/缺宿主 recipe，`reports/userland-service-inventory-20261025.md:37,55-58`）。这两个 sensord 是 **G2 传感器 HAL 的唯一真源**——一旦 T17 换到 glibc（Mobian），动态 musl 二进制**编不出来就等于容器传感器直接消失**。所以它的优先级**随 T17 进度上升**，现在做是给 T17 拆盲。
+- **为何现在做**：10-28 真机 `verify.sh` 已 FAIL=0 WARN=0，但**重建性 7 个 ELF 中 4 ok / 3 missing**（`ffrumble` 静态无源、两个 `waydroid-sensord*` 动态 musl 无/缺宿主 recipe，`archive/20261219-reports-old/userland-service-inventory-20261025.md:37,55-58`）。这两个 sensord 是 **G2 传感器 HAL 的唯一真源**——一旦 T17 换到 glibc（Mobian），动态 musl 二进制**编不出来就等于容器传感器直接消失**。所以它的优先级**随 T17 进度上升**，现在做是给 T17 拆盲。
 - **需设备?** 否（debootstrap/docker 里 `make`）。**与 UEFI 轮并行**：**可完全并行**。
 - **风险**：零（只改仓库内源 + recipe；真机复验另计）。
 
 ### R4 T17 主机侧 S3–S6（4–6 h）· 纯主机零风险（S7 才能需设备）
 
-- **为何现在做**：全部落在 `out/stage-debian/` 暂存树，`depmod -b` 已实测 rc=0 免 root（`reports/modular-mobian-transition-20261026.md:49-57,173-174`）；独立于 UEFI。做完后换根就只剩**一条 `fastboot boot`**（`ROOTARGS=elden_root=LABEL=linux17`，内核/DTB/ramdisk 零变更）。
+- **为何现在做**：全部落在 `out/stage-debian/` 暂存树，`depmod -b` 已实测 rc=0 免 root（`archive/20261219-reports-old/modular-mobian-transition-20261026.md:49-57,173-174`）；独立于 UEFI。做完后换根就只剩**一条 `fastboot boot`**（`ROOTARGS=elden_root=LABEL=linux17`，内核/DTB/ramdisk 零变更）。
 - **需设备?** 否（S3/S4/S5/S6）；**S7 是，占用 U2 的 fastboot，与 UEFI 轮串行**。
 - **前置**：T14 步骤 3（`/init` 与 local.d 5 个重复入口收敛）否则新 init 双启；所以 **R3 → R4** 有顺序。
 - **风险**：主机侧零；S7 可回退（`reboot2 bootloader` + `fastboot reboot`）。
@@ -226,7 +226,7 @@ T17 换根（S2–S7）的主机侧前置、C3/G3 的取证脚本化（详见 §
 ### R5（需设备，可选，不与 UEFI 轮并行）G3 Steam 选型换代试跑（2–4 h，U2）
 
 - **为何现在做**：官方 ARM64 Steam 客户端已到登录界面且无 SIGSEGV（`TASKS/README.md:17`），说明设备侧瓶颈不在“能不能跑”，而在**路线选择**：从 “Box64+Wine” 换到 “Valve ARM64 steamrt（或 Canonical arm64 snap）+ FEX-2610 + Proton(ARM64)” 并用**一个 Frame-verified 标题**给结论。这是唯一能推进 G3 的动作。
-- **需设备?** **是（U2）**。**与 UEFI 轮并行**：**不能真并行**（同一台 U2 的 fastboot/adb）；但 UEFI 轮是**零写盘单发、结果 10 s 内可见**（`reports/uefi-payload-execution-20261104.md`），所以可“排在两发 UEFI 之间”做长下载，实操上只需避免同时操作 adb。
+- **需设备?** **是（U2）**。**与 UEFI 轮并行**：**不能真并行**（同一台 U2 的 fastboot/adb）；但 UEFI 轮是**零写盘单发、结果 10 s 内可见**（`archive/20261219-reports-old/uefi-payload-execution-20261104.md`），所以可“排在两发 UEFI 之间”做长下载，实操上只需避免同时操作 adb。
 - **风险**：无不可回退副作用（只装用户态包）。**不建议**同时引入 gamescope（仓内 0 命中，收益未证）。
 
 ### 明确不做 / 不在本窗口

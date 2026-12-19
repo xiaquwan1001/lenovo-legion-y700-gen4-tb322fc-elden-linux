@@ -6,7 +6,7 @@
 #   * `ydotool click 0x00` **不发任何按键事件**（libinput debug-events 无 POINTER_BUTTON，rc 仍 0）；
 #   * `ydotool mousemove --absolute -x/-y` 等价于**相对移动**（虚拟 uinput 设备 EV=7，无 EV_ABS）。
 # ⇒ 只有 ①自建 uinput 指针的 BTN_LEFT 点击、②`wtype` 键盘 + Enter 两条路能真正激活行
-# （各 5/5 实测）。证据与命令见 reports/gtk4-row-activation-automation-20261130.md。
+# （各 5/5 实测）。证据与命令见 archive/20261219-reports-old/gtk4-row-activation-automation-20261130.md。
 #
 # 用法
 #   scripts/gtk4-row-probe.sh --row 声音                   # 指针路线（默认）

@@ -27,4 +27,4 @@ python3 读 /dev/input/event2 + 点 3 个键 ⇒ 应见 EV_FF(type 0x15) code=0 
 ## 顺带（同轮，候选条）
 
 0.46 的候选条是 `pos-completion-bar.c` 里 GtkBox 平铺 + RIME completer `limit=9` ⇒ **固定间距/固定个数、
-不能右划展开**（用户 2026-11-24 记为明日待办）；改法见 `reports/ime-single-stack-20261124.md` §5c。
+不能右划展开**（用户 2026-11-24 记为明日待办）；改法见 `archive/20261219-reports-old/ime-single-stack-20261124.md` §5c。

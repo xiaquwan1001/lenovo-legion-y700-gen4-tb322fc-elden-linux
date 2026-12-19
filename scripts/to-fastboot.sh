@@ -47,7 +47,7 @@ if [ -n "$FLASH" ]; then
 fi
 
 echo "[to-fastboot] device -> fastboot ..."
-# ★★ 2026-11-24 更正（PITFALLS #712，实测见 reports/linux-to-bl-vendor-reset-20261123.md §0）：
+# ★★ 2026-11-24 更正（PITFALLS #712，实测见 archive/20261219-reports-old/linux-to-bl-vendor-reset-20261123.md §0）：
 # `sync; systemctl reboot bootloader` 在**无 PSCI vendor-reset 钩子**的现役 vk192 上同样进 fastboot
 # （同启动内对照：无参 `systemctl reboot` 回 Linux，`reboot bootloader` ~21 s 进 fastboot）。
 # ⇒ 2026-11-19 那版「#690：无钩子 ⇒ 拒绝走软路径、直接要物理键」已作废（旧错因 = 只比 kallsyms

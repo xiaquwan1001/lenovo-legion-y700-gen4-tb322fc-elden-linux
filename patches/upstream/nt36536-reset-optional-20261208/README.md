@@ -12,8 +12,8 @@
 1. **binding 本来就写可选**（`Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml`）：
    `required:` 只有 `compatible/reg/interrupts`，`reset-gpios`/`vcc-supply`/`iovcc-supply` 都在
    `properties` 里但**不在** `required`。驱动强制取 `reset` 是**实现落后于文档**，不是给坏 DT 让路。
-2. **这块板子没有可写的东西**（T86 取证，`reports/t86-nt36536-reset-power-forensics-20261202.md`
-   + `reports/t86-nt36536-v3-20261203.md`）：live 基底 DT 与厂商 `dtbo_a` entry 51 的触屏节点属性全集里
+2. **这块板子没有可写的东西**（T86 取证，`archive/20261219-reports-old/t86-nt36536-reset-power-forensics-20261202.md`
+   + `archive/20261219-reports-old/t86-nt36536-v3-20261203.md`）：live 基底 DT 与厂商 `dtbo_a` entry 51 的触屏节点属性全集里
    **没有** `reset-gpios`、**零** `vcc`/`iovcc` 引用；厂商 `nvt_36xxx.ko` 无 `gpio_set_value`/`regulator_*`
    符号。复位是带内寄存器复位（`0x7fff80←0x5a`、`0x1fb43e←0x69`）+ `drm_panel_follower` + `pinctrl_pm_select_*`。
    ⇒ 改 DT 那一侧（选项 A）**连一个合法 phandle 都编不出来**。

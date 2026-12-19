@@ -5,16 +5,16 @@ Host: build/replay-20261129/pristine-7.3.6 (v7.3.6 + elden payload；本仓本�
 Purpose: replay 时不得带过去（不做上游件）
 
 This is not a submission candidate. It is the executable form of the "B class"
-replay action in reports/t69-gpu-rc4-replay-20261203.md §3: the local
+replay action in archive/20261219-reports-old/t69-gpu-rc4-replay-20261203.md §3: the local
 sm8750.dtsi GPU/GMU blocks carry downstream copies where upstream v7.4-rc5 has a
 value already verified on sm8750 hardware, so the replay takes the upstream value.
 
 Replay only. Do not queue this in SEND.sh / BASELINE.tsv.
 
 Basis
-- reports/t69-gpu-rc4-replay-20261203.md §3 (B3/B4/B6/B7/B8; B5 deliberately
+- archive/20261219-reports-old/t69-gpu-rc4-replay-20261203.md §3 (B3/B4/B6/B7/B8; B5 deliberately
   not taken, B1 already settled at 0x44050001)
-- speedbin premise (measured, reports/device-probe-20261201.md §2.3): qfprom cell
+- speedbin premise (measured, archive/20261219-reports-old/device-probe-20261201.md §2.3): qfprom cell
   gpu-speed-bin@138,0 = 0xE8 = 232 -> speedbin 2 under both mappings.
 
 Changes

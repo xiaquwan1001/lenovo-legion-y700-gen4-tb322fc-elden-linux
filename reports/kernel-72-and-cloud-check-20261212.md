@@ -9,7 +9,7 @@
 | 问 | 答 | 判据 |
 |---|---|---|
 | 7.2 树上的私有改动，7.4 覆盖了吗 | **功能性改动全部有落点**：5 个本地提交里 3 个在 7.4 逐 hunk 命中、1 个被「上游重写」取代、1 个（Debian 7.2.15-1 打包）被 7.2.15-2 取代；唯一「不在了」的 `rpmhpd.presync_floor` 是**我们主动删掉的死码** | §1 表 + §1.4 |
-| 7.2 树能删吗 | **可以删，但只删一份**：同内容还有 2 份完整克隆（都含全部 5 个提交），删除前把 `reports/kernel-lts-replay-20261129.md` 加 retire 横幅 | §2 |
+| 7.2 树能删吗 | **可以删，但只删一份**：同内容还有 2 份完整克隆（都含全部 5 个提交），删除前把 `archive/20261219-reports-old/kernel-lts-replay-20261129.md` 加 retire 横幅 | §2 |
 | `backup/` 历史归档都在云盘了吗 | **没有**。22 GiB 里只有 **3.05 GiB**（13 项）落在 2026-10-16 那个云包清单内，而且这些项在 10-16 之后还有**增量未覆盖**；**8.23 GiB（34 项）明确无云端副本**；`official-rom`（10.54 GiB）只有同版本 zip 在云端，**逐件等价从未核过** | §3 |
 | 能不能用「云盘已有」来减 `backup/` | **不能**。应当先补传，再谈删 | §3.4 |
 
@@ -31,7 +31,7 @@
 |---|---|---|
 | `arch/arm64/boot/dts/qcom/sm8750.dtsi` | 93.3%（334/358） | DTS 已随主线演进（`adreno-44050000` 等节点换写法）；板级 `sm8750-lenovo-elden.dts` 在 7.4 树内且已进 qcom for-7.5 |
 | `drivers/gpu/drm/msm/adreno/a6xx_catalog.c` | 3.4%（9/263） | **上游重写**：7.4 用 `adreno/a8xx_catalog.c`，`a830_nonctxt_regs`/`a830_pwrup_reglist`/`a830_ifpc_reglist` 逐项在；`adreno_is_a830()` 在 `adreno_gpu.h:615` ⇒ 不需要搬 |
-| `drivers/pmdomain/qcom/rpmhpd.c` | 16.7%（1/6） | `presync_floor` 是**本树独有的死码，已被我们主动删除**：`reports/divergence-convergence-20261211.md` §2（K5）判「U3 不可达：`gfx`/`gmxc` 在 `pm_genpd_summary` 里 0 consumer，GPU 走 GMU/AOP 不经 rpmpd」，依据 `reports/u3-rpmhpd-presync-floor-20261027.md`、`patches/local/rpmhpd-drop-presync-floor-20261027/` |
+| `drivers/pmdomain/qcom/rpmhpd.c` | 16.7%（1/6） | `presync_floor` 是**本树独有的死码，已被我们主动删除**：`reports/divergence-convergence-20261211.md` §2（K5）判「U3 不可达：`gfx`/`gmxc` 在 `pm_genpd_summary` 里 0 consumer，GPU 走 GMU/AOP 不经 rpmpd」，依据 `archive/20261219-reports-old/u3-rpmhpd-presync-floor-20261027.md`、`patches/local/rpmhpd-drop-presync-floor-20261027/` |
 | `drivers/usb/typec/mux.c` | 0%（0/1） | **我的比对假阴性**：7.4 `mux.c:84` 就是 `= { };`（7.2 写 `= {};`，归一化时花括号内空格没抹平） |
 
 其余 23 个文件（bluetooth/btqca、clk、ath12k、camss、aw86927、battmgr、audioreach/q6apm、bindings 等）新增行覆盖率均 ≥95%，逐条都在 7.4 树内。
@@ -54,7 +54,7 @@
 
 远端面：该仓 `git remote -v` **为空**（只剩 remote-tracking ref `fork/mobian-sm8750-7.2`）；5 个提交里 **4 个**曾推到那个 fork，最后一个 `ea73ed5609cf` 只在本地。
 
-⇒ 处置建议（**本轮未执行**）：删 `build/replay-20261129/pristine-7.2.15/.git`（7.7 G，工作树留着 → 报告里的 `文件:line` 引用不断）或整树删（12 G，但需给 `reports/kernel-lts-replay-20261129.md` 加 retire 横幅，它 §复现里 3 条 `git -C …/pristine-7.2.15` 会失效）。**两份 `mobian-*` 至少要留一份**，否则 5 个提交就只剩 4 个在 fork 上。
+⇒ 处置建议（**本轮未执行**）：删 `build/replay-20261129/pristine-7.2.15/.git`（7.7 G，工作树留着 → 报告里的 `文件:line` 引用不断）或整树删（12 G，但需给 `archive/20261219-reports-old/kernel-lts-replay-20261129.md` 加 retire 横幅，它 §复现里 3 条 `git -C …/pristine-7.2.15` 会失效）。**两份 `mobian-*` 至少要留一份**，否则 5 个提交就只剩 4 个在 fork 上。
 
 ## 3. `backup/` 与云盘对账（云侧读数全是 2026-12-12 现查）
 
@@ -82,7 +82,7 @@ env -u http_proxy -u https_proxy -u all_proxy NO_PROXY='*' rclone size pan:backu
 
 | 类 | 项数 | 体量 | 云端状态（判据） |
 |---|---|---|---|
-| **A. 落进 2026-10-16 云包清单**（`HA2EXB0E-16+512`、`gpt`、`misc`、`sde-gpt-{head,tail}.bin`、`slot-probe`、`avf`、`rawdump.img`、`stock-elden`、`stock-259`、`fw`、`dtbo_a.img`、`doctor-scripts-wt-20261015`） | 13 | **3.05 GiB** | 在 `cloud-backup-y700-elden-20261016.tar.zst`（5,072,311,446 B，云端 mtime 2026-10-16 09:11）里；清单 = `reports/cloud-backup-manifest-20261016.md` §2/§3 |
+| **A. 落进 2026-10-16 云包清单**（`HA2EXB0E-16+512`、`gpt`、`misc`、`sde-gpt-{head,tail}.bin`、`slot-probe`、`avf`、`rawdump.img`、`stock-elden`、`stock-259`、`fw`、`dtbo_a.img`、`doctor-scripts-wt-20261015`） | 13 | **3.05 GiB** | 在 `cloud-backup-y700-elden-20261016.tar.zst`（5,072,311,446 B，云端 mtime 2026-10-16 09:11）里；清单 = `archive/20261219-reports-old/cloud-backup-manifest-20261016.md` §2/§3 |
 | **B. 2026-12-03 批** | 0（本地已删） | — | `pan:backup/archive-20261203/`，**唯一有台账的一件** = `versions/offsite-archives.tsv` 的 `out-history-20261105` 行 |
 | **C. 10-16 之后新建、无云端副本** | 34 | **8.23 GiB** | 云盘上没有任何同名/同族对象（§3.1 全量清单比对） |
 | **D. 官方 ROM** | 1 | **10.54 GiB**（apparent 16.79 GB，含与 `fw`/`tb322fc-edl` 的硬链接去重） | 只有同版本 zip（11.46 GB）；2026-12-03 判「重复、未上传」并自标「**只比了同版本 ROM，未逐分区对 sha = 未闭合断言**」 |

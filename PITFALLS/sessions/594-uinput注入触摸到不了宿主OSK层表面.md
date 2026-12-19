@@ -7,4 +7,4 @@
 - 判据/影响：
   - 「键盘能不能用」这类验收**必须用真手**（T36/T38 口径），或用 `WAYLAND_DEBUG=1` 观察 osk-stub 有没有收到 `wl_touch`，**不能**拿 `uinput-touch tap` 的失败当作「OSK 坏了」的证据（假阴性），也不能拿它的「应用收到隐藏请求」当作「触点归属缺陷」的证据。
   - 这条同时解释了为什么「用户在真机上打字正常，而自动化总失败」不矛盾。
-- 复现：`reports/t38-keypad-split-20261128.md` §3 的五行对照表；截图 `reports/artifacts/t38-20261128/{t38-10-settings,t38-11-typed,t38-15-mouse-on-keypad}.png`。
+- 复现：`archive/20261219-reports-old/t38-keypad-split-20261128.md` §3 的五行对照表；截图 `reports/artifacts/t38-20261128/{t38-10-settings,t38-11-typed,t38-15-mouse-on-keypad}.png`。

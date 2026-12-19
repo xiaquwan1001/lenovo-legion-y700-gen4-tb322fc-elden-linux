@@ -34,7 +34,7 @@ rc=0。原始日志：`out/t82-r60/gate-20261208-090821.log`；gate 分轮日志
 | ③ 上游 schema 不足/过严（需提上游 binding patch） | 33 | 75% |
 | **合计** | **44** | 100% ✓ |
 
-**结构结论**：纯上游差集的主体不是「我们 DT 写错」（①只有 2 条、且都是明知故犯的临时件），而是 ① 24 个本地 binding 里**除白名单 8 个之外还有 16 个**在兜 33 条「上游 binding 缺能力」的差（gcc/dwc3/dsi-phy/pcie/sound/camera/输入/音频等），② 8 个白名单件兜 9 条。run A 只剩 1 条 = 本地 binding 面铺得非常宽，这正是 §2 报告（reports/driver-dt-upstream-conformance-20261201.md）说的「自证」。
+**结构结论**：纯上游差集的主体不是「我们 DT 写错」（①只有 2 条、且都是明知故犯的临时件），而是 ① 24 个本地 binding 里**除白名单 8 个之外还有 16 个**在兜 33 条「上游 binding 缺能力」的差（gcc/dwc3/dsi-phy/pcie/sound/camera/输入/音频等），② 8 个白名单件兜 9 条。run A 只剩 1 条 = 本地 binding 面铺得非常宽，这正是 §2 报告（archive/20261219-reports-old/driver-dt-upstream-conformance-20261201.md）说的「自证」。
 
 ## 3. 逐条归因（摘要）
 

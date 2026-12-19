@@ -18,4 +18,4 @@
 - **根因**：登录环境的 profile 里写死了 `wayland-1`（多实例遗留），而 phoc 现在导出的是 `wayland-0`。
 - **正解/判据**：脚本里**显式覆盖** `WAYLAND_DISPLAY=wayland-0`（本仓脚本已这么做）；判据 = `ls /run/user/1001/wayland-*` 与 `XDG_RUNTIME_DIR=/run/user/1001 WAYLAND_DISPLAY=wayland-0 grim /tmp/x.png` 能出图。别改用户 profile（会影响真实会话）。
 
-**指针**：`tools/voice-stt/voice-stt.sh`、`reports/voice-input-e2e-20261130.md`、`TASKS/next/T58.md`。
+**指针**：`tools/voice-stt/voice-stt.sh`、`archive/20261219-reports-old/voice-input-e2e-20261130.md`、`TASKS/next/T58.md`。

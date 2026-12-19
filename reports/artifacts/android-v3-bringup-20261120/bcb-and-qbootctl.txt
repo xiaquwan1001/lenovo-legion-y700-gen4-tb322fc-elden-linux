@@ -22,5 +22,5 @@ db4609ac feat(android): 精简 v3 造件 + 共存契约冻结（DEVICE §1.7 / I
 
     docs(android): 收尾——BCB 清 0（原 boot-recovery）、super 现态=v1、v1/v3 liblp blockdev size 差异需拉平
 
- reports/android-slim-v3-20261119.md | 10 ++++++++++
+ archive/20261219-reports-old/android-slim-v3-20261119.md | 10 ++++++++++
  1 file changed, 10 insertions(+)

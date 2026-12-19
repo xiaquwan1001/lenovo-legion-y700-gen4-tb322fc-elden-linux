@@ -26,10 +26,10 @@
 
 | lane | 角色 | 文件边界（互斥） | gate 命令 | 依赖 | 资源槽 |
 |---|---|---|---|---|---|
-| a | worker | `.pi/pending/ledger.jsonl`、`reports/pending-ledger-decay-20261204.md` | `bash .pi/plans/2026-12-04-第十二轮-台账去腐与通信巡检/gate.sh --lane a` | — | 无（不重编） |
-| b | worker | `TASKS/next/T82.md`、`reports/t82-ledger-close-20261204.md` | `… gate.sh --lane b` | — | 无 |
+| a | worker | `.pi/pending/ledger.jsonl`、`archive/20261219-reports-old/pending-ledger-decay-20261204.md` | `bash .pi/plans/2026-12-04-第十二轮-台账去腐与通信巡检/gate.sh --lane a` | — | 无（不重编） |
+| b | worker | `TASKS/next/T82.md`、`archive/20261219-reports-old/t82-ledger-close-20261204.md` | `… gate.sh --lane b` | — | 无 |
 | c | researcher | `reports/d10-monitor-20261204-g.md`、`reports/bot-review-sweep-20261204-g.md` | `… gate.sh --lane c` | — | 无 |
-| P（父代理） | 设备窗串行 | 设备只读、`reports/device-frame-20261204.md`、`TASKS/NEXT.md`、本 PLAN 裁定表 | 见 §3 | — | 设备串行锁 |
+| P（父代理） | 设备窗串行 | 设备只读、`archive/20261219-reports-old/device-frame-20261204.md`、`TASKS/NEXT.md`、本 PLAN 裁定表 | 见 §3 | — | 设备串行锁 |
 
 ## 2. 不改动声明
 
@@ -41,7 +41,7 @@
 ## 3. 父代理本面（设备串行，只读）
 
 1. `scripts/wake-screen.sh` 后 `scripts/device-regression.sh --quick`，取 `screenshot` / `topbar-color` 两项读数（D5）。
-2. 若仍红：`device-ctl lock-state` + DPMS 读数 + `grab` 原始输出落 `reports/device-frame-20261204.md`，按「设备态 vs 门故障」归类后再定 D5 结项/保持。
+2. 若仍红：`device-ctl lock-state` + DPMS 读数 + `grab` 原始输出落 `archive/20261219-reports-old/device-frame-20261204.md`，按「设备态 vs 门故障」归类后再定 D5 结项/保持。
 3. 收口：C4 在 ledger 结项（依赖 lane b）、`TASKS/NEXT.md` 指针一行、`scripts/reports-index.py --write`、`check-doctor --fast`。
 
 ## 4. 复核安排（全局规则 7：不压 L0）

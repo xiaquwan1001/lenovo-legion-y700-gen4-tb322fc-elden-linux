@@ -29,7 +29,7 @@ C=probing 1 + 1468 B ⇒ ok 3 s）⇒ 已落设备（运行时 + `/etc/sysctl.d/
 ## 4. 指针
 
 - 源：`TASKS/G1.md` G1-39 行（L39）+「★2026-12-06 第三十六轮（根治面判定 + 当场修掉持久化缺陷）」段。
-- 报告：`reports/g1-39-tcp-mtu-probing-20261206.md`、`reports/g1-39-pmtu-rootcause-r36-20261206.md`、`reports/net-https-mtu-rootcause-20261018.md`；
+- 报告：`reports/g1-39-tcp-mtu-probing-20261206.md`、`reports/g1-39-pmtu-rootcause-r36-20261206.md`、`archive/20261219-reports-old/net-https-mtu-rootcause-20261018.md`；
   `PITFALLS/sessions/49-设备网络HTTPS全废与PMTU黑洞.md`（#340–#342）。
 - 件：`scripts/net-selfheal.sh`、`scripts/net-mtu-blackhole-lab.sh`、`packaging/elden-userland/out/units/systemd/net-selfheal.service`、
   `/etc/sysctl.d/99-elden-mtu-probing.conf`。

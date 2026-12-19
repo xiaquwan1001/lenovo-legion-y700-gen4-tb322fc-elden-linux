@@ -11,7 +11,7 @@
 | 仓 | HEAD `ce922ab658`，worktree clean，与 github/origin 同点 | `git log --oneline -1` / `git ls-remote` |
 | 上一轮 | 第十八轮 4 lane gate a–d 全 rc=0，`check-doctor` rc=0 | `.pi/plans/2026-12-05-第十八轮-.../` |
 | limbus | T57 剩余候选已收敛为**属性面**：app 与 `getprop` 同一 property area，约 25 个品牌实键；下一步 = 只改 `ro.product.name` 单键 | `TASKS/next/T57.md`、`reports/limbus-t57-next-20261205.md` |
-| ATL | 真墙①（OpenSLES）与②（GLES/SurfaceView，实为判据 #839）已跨过；**真墙③ Vulkan WSI 未动**（`sample_unity` 在 `bionic_vkGetPhysicalDeviceSurfaceCapabilitiesKHR` 崩） | `reports/atl-gles-surface-20261205.md`、`reports/t105-atl-p1-20261204.md` |
+| ATL | 真墙①（OpenSLES）与②（GLES/SurfaceView，实为判据 #839）已跨过；**真墙③ Vulkan WSI 未动**（`sample_unity` 在 `bionic_vkGetPhysicalDeviceSurfaceCapabilitiesKHR` 崩） | `reports/atl-gles-surface-20261205.md`、`archive/20261219-reports-old/t105-atl-p1-20261204.md` |
 | 精简 | 第十八轮清掉 491 MB + 41 孤儿；lean-audit 余项 = `TASKS/sessions` 350 孤儿、`PITFALLS` 索引正文重复 65.7 KB、reports 同主题 8 组 | `.pi/plans/lean-audit-20261203.md` |
 | 上游 | 12-09 批次到期项（A2 v3 / P3 / pas dtbfw / camss v2）+ DTS v10 ping（12-10）+ pstore（12-14） | `TASKS/UPSTREAM.md` §7 |
 | 设备 | 在线 Linux `7.3.6-debug-vk189-suspend-ga6726a2def8f`；adb 侧仅 P40pro（他人机，禁碰） | `scripts/device-ctl who` |

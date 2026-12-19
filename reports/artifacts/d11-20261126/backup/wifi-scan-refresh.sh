@@ -1,7 +1,7 @@
 #!/bin/sh
 # wifi-scan-refresh.sh — 连通态周期扫描：让「可用 WiFi 候选榜」不掉成只剩已连接那一项
 #
-# 背景（2026-10-19 U2 实测，PITFALLS #354，报告 reports/wifi-scan-stale-20261019.md）：
+# 背景（2026-10-19 U2 实测，PITFALLS #354，报告 archive/20261219-reports-old/wifi-scan-stale-20261019.md）：
 #   1) NM **不在「已连接」时做周期扫描**：nm-device-wifi.c: _scan_notify_allowed() 里
 #      ACTIVATED 分支写死 `periodic_allowed = FALSE`，注释原文「we ask the supplicant to
 #      background scan for us」。

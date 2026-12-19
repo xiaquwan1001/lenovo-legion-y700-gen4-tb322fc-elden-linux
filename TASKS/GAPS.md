@@ -1,6 +1,6 @@
 ## 5. 查漏补缺（GAPS）
 
-> **★镜像件口径（2026-11-11 回填，`reports/project-audit-20261111.md` §1）**：本节各历史块里提到的
+> **★镜像件口径（2026-11-11 回填，`archive/20261219-reports-old/project-audit-20261111.md` §1）**：本节各历史块里提到的
 > `out/r21-sbstop-p*/uefi-preamble*-r1.img` 等件**已于 2026-11-10「发送清理」会话删除**（释放 7.39 GiB），
 > 同批 `out/boot-elden-*.img` 多数只剩同名 `.manifest`（2026-11-05 `out/` 归档 + 11-10 清理）
 > ⇒ 这些路径一律以「`out/<件名>.manifest` + `versions/vk-kernel-identity.tsv` + 对应会话记录」为证据，
@@ -9,7 +9,7 @@
 ### 沿革索引（2026-10-30 → 2026-11-10；49 个历史块，原文已全部下沉）
 
 > **块号约定**：`NN` ⇔ `sessions/2026-11-13-TASKS5沿革-NN.md`（37 块，一块一文件）；其余块在表内直写路径。
-> **2026-11-19 搬家**（`reports/doc-slim-plan-20261118.md` §3 C3）：最后 12 个仍带**内联正文**的块逐字搬到 `sessions/2026-11-19-TASKS5内联块下沉.md`；下方表只留「日期 → 要点 → 全文」。
+> **2026-11-19 搬家**（`archive/20261219-reports-old/doc-slim-plan-20261118.md` §3 C3）：最后 12 个仍带**内联正文**的块逐字搬到 `sessions/2026-11-19-TASKS5内联块下沉.md`；下方表只留「日期 → 要点 → 全文」。
 > 每块里的作废/更正标记**随正文一起搬**，不在本表复述；状态数字口径仍只看 §0。
 
 | 日期 | 块 | 要点（原文标题关键词） | 全文 |
@@ -41,11 +41,11 @@
 | **Q26** | ✅ 已结（原文逐字下沉 → `TASKS/sessions/2026-12-15-§5已结Q行下沉.md`；证据/报告指针随原文） | — | — | — |
 | **Q28** | ✅ 已结（原文逐字下沉 → `TASKS/sessions/2026-12-15-§5已结Q行下沉.md`；证据/报告指针随原文） | — | — | — |
 | **Q31** | ✅ 已结（原文逐字下沉 → `TASKS/sessions/2026-12-15-§5已结Q行下沉.md`；证据/报告指针随原文） | — | — | — |
-| **Q1** | **容器内的 GMS 身份 / Play Integrity / Widevine 能做到哪一级**（不作猜测，先取证） | 决定 G2 兼容上限与是否需要 VM/换路线 | 复现三条社区做法各一次（只变一个变量）：① Waydroid + GApps；② 未认证设备注册；③ Widevine L3 注入。**本机取证**：GMS 登录 ✅、Google 连通 ✅、**Widevine 不存在**（只有 ClearKey）、`build=test-keys/userdebug` ⇒ 不加对策 PI device 必失败；STRONG **结构性否证**（无 TEE、keymaster 4.0 软实现）。**★2026-11-10 书面收口 = `reports/c3-pi-tiers-closeout-20261110.md`**（三档结论 / 结构性否证三条 / 换路线净增益 0 / 唯一剩余动作 = 一次 SPIC 回包） | **C3**；社区侧与逐轮证据 → `TASKS/sessions/2026-11-14-TASKS-5-Q行沿革下沉.md` §Q1、`TASKS/sessions/2026-11-06-TASKS行411-Q1.md` |
+| **Q1** | **容器内的 GMS 身份 / Play Integrity / Widevine 能做到哪一级**（不作猜测，先取证） | 决定 G2 兼容上限与是否需要 VM/换路线 | 复现三条社区做法各一次（只变一个变量）：① Waydroid + GApps；② 未认证设备注册；③ Widevine L3 注入。**本机取证**：GMS 登录 ✅、Google 连通 ✅、**Widevine 不存在**（只有 ClearKey）、`build=test-keys/userdebug` ⇒ 不加对策 PI device 必失败；STRONG **结构性否证**（无 TEE、keymaster 4.0 软实现）。**★2026-11-10 书面收口 = `archive/20261219-reports-old/c3-pi-tiers-closeout-20261110.md`**（三档结论 / 结构性否证三条 / 换路线净增益 0 / 唯一剩余动作 = 一次 SPIC 回包） | **C3**；社区侧与逐轮证据 → `TASKS/sessions/2026-11-14-TASKS-5-Q行沿革下沉.md` §Q1、`TASKS/sessions/2026-11-06-TASKS行411-Q1.md` |
 | Q2 | ✅ 已结（原文逐字下沉 → `TASKS/sessions/2026-12-15-§5已结Q行下沉.md`；证据/报告指针随原文） | — | — | — |
-| Q3 | **droidloom**（Linux 原生跑 Android 应用，Wayland 直出窗口）在 arm64 宿主是否可用 | 形态优于容器（无需 Android 镜像） | **结论：维持「只跟踪」**（2026-11-11 口径，三次复核逐版收窄）：① 上游自修订 27 起**有 aarch64 包**（最新 `0.1.0-30`）⇒ 自构建不再是唯一路径；② 合成器门槛只剩 `wp_linux_drm_syncobj_manager_v1`（phoc 补丁 + aarch64 二进制已在 `out/phoc-syncobj-arm64-20261111/phoc`）；③ 内核前置已通（`vk187b` 上机 nftables，`ready=True blockers=0`）；④ **L1–L4 全绿**（`vk187b` 上 applications 列出 2 个 Android 应用、Settings 上屏 = 用户目视）；⑤ 身份/完整性上游明确免责 ⇒ 对 G2 硬验收**无净增益**（五维：可用性 1/5、图形 2/5、输入 2/5、音频 3/5、身份 0/5）。复启判据 = R1 受阻或需要「无 Android 镜像」形态 | 逐轮证据 → `TASKS/sessions/2026-11-14-TASKS-5-Q行沿革下沉.md` §Q3、`reports/droidloom-feasibility-20261108.md`、`reports/droidloom-l2-phoc-syncobj-20261111.md`、`TASKS/sessions/2026-11-11-droidloom-L3-上机打通.md`；**C12** |
-| Q4 | **无 KVM 前提下 VM 路线值不值得投**（**书面评估已完成 2026-10-02**，结论见 TASKS C8） | 决定要不要开第二条腿 | 结论：**维持低优先**。① 设备侧 KVM 不可达（XBL 在 secure-boot 链内加载 hyp，主线 `-el2.dtb` overlay 只适用 Qualcomm dev kit，ABL 重签救不了——hyp 加载点在 ABL 上一级）；② 独立 gunyah 驱动（v17）未进主线（本地 7.2 树 `drivers/virt/` 无 gunyah 目录）；③ 唯一新路线 = KVM-in-EL1+Gunyah backend（RFC 00/34，Linaro，2025-04，配 `qemu-for-gunyah`），WIP（pinned pages/无 guest_memfd/禁 swap）。**决定性上机实验**：vk40 起机后 `dmesg \| grep -i gunyah`（本地 qcom_scm 已带 gunyah UUID 探测）——通则路线第一步成立，败则归档 | **C8**（🟡 书面结论已出；**2026-10-25 终结 = 不可行，见 §4 N2 终局裁决与 `reports/gunyah-decision-20261025.md`**） |
-| **Q5** | **真 Android 对照基线**（一旦覆盖 a 槽就不可复得）：GMS 属性 8 段、Widevine 级别、7 颗传感器读数曲线、目标 App 行为 | 兼容层的"标准答案"，也是判定容器是否等价的尺子 | ✅ **主体已采（2026-10-11，U2 a 槽 stock，报告 `reports/c0-android-baseline-20261011.md`）**：`getprop` 全量、Widevine **L1**（`dumpsys IDrmFactory/widevine`）、42 传感器清单、分区/包、AVF apex、账号（0）。**剩**：30 s 传感器 CSV、5 App 录屏（均为 App 行为项，与 root 无关）。**PI 判定不属本基线**（对象 = Waydroid 容器 → §2 C3）。U1 a 槽（stock+root）可另采；root 专属项已判定无产出、不补采（2026-10-13） | **G2/C0**；`backup/HA2EXB0E-16+512/c0-baseline/` |
+| Q3 | **droidloom**（Linux 原生跑 Android 应用，Wayland 直出窗口）在 arm64 宿主是否可用 | 形态优于容器（无需 Android 镜像） | **结论：维持「只跟踪」**（2026-11-11 口径，三次复核逐版收窄）：① 上游自修订 27 起**有 aarch64 包**（最新 `0.1.0-30`）⇒ 自构建不再是唯一路径；② 合成器门槛只剩 `wp_linux_drm_syncobj_manager_v1`（phoc 补丁 + aarch64 二进制已在 `out/phoc-syncobj-arm64-20261111/phoc`）；③ 内核前置已通（`vk187b` 上机 nftables，`ready=True blockers=0`）；④ **L1–L4 全绿**（`vk187b` 上 applications 列出 2 个 Android 应用、Settings 上屏 = 用户目视）；⑤ 身份/完整性上游明确免责 ⇒ 对 G2 硬验收**无净增益**（五维：可用性 1/5、图形 2/5、输入 2/5、音频 3/5、身份 0/5）。复启判据 = R1 受阻或需要「无 Android 镜像」形态 | 逐轮证据 → `TASKS/sessions/2026-11-14-TASKS-5-Q行沿革下沉.md` §Q3、`archive/20261219-reports-old/droidloom-feasibility-20261108.md`、`archive/20261219-reports-old/droidloom-l2-phoc-syncobj-20261111.md`、`TASKS/sessions/2026-11-11-droidloom-L3-上机打通.md`；**C12** |
+| Q4 | **无 KVM 前提下 VM 路线值不值得投**（**书面评估已完成 2026-10-02**，结论见 TASKS C8） | 决定要不要开第二条腿 | 结论：**维持低优先**。① 设备侧 KVM 不可达（XBL 在 secure-boot 链内加载 hyp，主线 `-el2.dtb` overlay 只适用 Qualcomm dev kit，ABL 重签救不了——hyp 加载点在 ABL 上一级）；② 独立 gunyah 驱动（v17）未进主线（本地 7.2 树 `drivers/virt/` 无 gunyah 目录）；③ 唯一新路线 = KVM-in-EL1+Gunyah backend（RFC 00/34，Linaro，2025-04，配 `qemu-for-gunyah`），WIP（pinned pages/无 guest_memfd/禁 swap）。**决定性上机实验**：vk40 起机后 `dmesg \| grep -i gunyah`（本地 qcom_scm 已带 gunyah UUID 探测）——通则路线第一步成立，败则归档 | **C8**（🟡 书面结论已出；**2026-10-25 终结 = 不可行，见 §4 N2 终局裁决与 `archive/20261219-reports-old/gunyah-decision-20261025.md`**） |
+| **Q5** | **真 Android 对照基线**（一旦覆盖 a 槽就不可复得）：GMS 属性 8 段、Widevine 级别、7 颗传感器读数曲线、目标 App 行为 | 兼容层的"标准答案"，也是判定容器是否等价的尺子 | ✅ **主体已采（2026-10-11，U2 a 槽 stock，报告 `archive/20261219-reports-old/c0-android-baseline-20261011.md`）**：`getprop` 全量、Widevine **L1**（`dumpsys IDrmFactory/widevine`）、42 传感器清单、分区/包、AVF apex、账号（0）。**剩**：30 s 传感器 CSV、5 App 录屏（均为 App 行为项，与 root 无关）。**PI 判定不属本基线**（对象 = Waydroid 容器 → §2 C3）。U1 a 槽（stock+root）可另采；root 专属项已判定无产出、不补采（2026-10-13） | **G2/C0**；`backup/HA2EXB0E-16+512/c0-baseline/` |
 | Q6 | 兼容层验收的**量化判据**——**已定稿（2026-10-02，A15）**：10 条用例+阈值见 `README.md §6` §5 | 避免"看起来能用"的自欺 | 上机后按用例表逐条实测打分（打分模板同处） | **C9**（模板就绪） |
 | Q7 | ✅ 已结（原文逐字下沉 → `TASKS/sessions/2026-12-15-§5已结Q行下沉.md`；证据/报告指针随原文） | — | — | — |
 | Q8 | ✅ 已结（原文逐字下沉 → `TASKS/sessions/2026-12-15-§5已结Q行下沉.md`；证据/报告指针随原文） | — | — | — |
@@ -65,7 +65,7 @@
 | **Q30** | ✅ 已结（原文逐字下沉 → `TASKS/sessions/2026-12-15-§5已结Q行下沉.md`；证据/报告指针随原文） | — | — | — |
 | **Q20** | **流程病：引导链问题先外部取证/自研、后本地检索** ⇒ 把 7、8 月已定的结论（版本门、.120 trap、失败特征串、**U1 已于 2026-08-16 用降级路解成功一次**）在 10-03 重新发现一遍，多花一轮必败实验。根因：`references/*.md` 正文不入上下文，**不 grep 等于不存在**（`PITFALLS` #87） | 上不设防就会再犯（下次是新 ROM 版本 / 新单元 / AVB 参数） | 已落：① `AGENTS.md` 新增「本地优先」规则；② `RUNBOOK` §0.5 ★权威顺序置顶（含版本门与停手串）；③ 本文末一条 grep 命令作开场强制动作；④ 引用旧成功记录先查单元+固件态 | 流程（无单元依赖） |
 
-| **Q33** | **WCD939X 冷起 5425 行 `ASoC error (-16)` 读重试（耗 20 s）** | 音频最终可用，但启动多等 20 s、并刷屏 | 抓调用栈/调用者（T139 音频卡初始化上下文），确认 `soc_component_read_no_lock()` 的 EBUSY 来源（regmap 在 runtime-suspend 时读）；复现命令见 `reports/vk163-por-boot-latency-20261026.md` §3 | T21 / G1-4 / `PITFALLS #421` |
+| **Q33** | **WCD939X 冷起 5425 行 `ASoC error (-16)` 读重试（耗 20 s）** | 音频最终可用，但启动多等 20 s、并刷屏 | 抓调用栈/调用者（T139 音频卡初始化上下文），确认 `soc_component_read_no_lock()` 的 EBUSY 来源（regmap 在 runtime-suspend 时读）；复现命令见 `archive/20261219-reports-old/vk163-por-boot-latency-20261026.md` §3 | T21 / G1-4 / `PITFALLS #421` |
 | **Q34** | ✅ 已结（原文逐字下沉 → `TASKS/sessions/2026-12-15-§5已结Q行下沉.md`；证据/报告指针随原文） | — | — | — |
 | **Q35** | ✅ 已结（原文逐字下沉 → `TASKS/sessions/2026-12-15-§5已结Q行下沉.md`；证据/报告指针随原文） | — | — | — |
 | **Q36** | ✅ 已结（原文逐字下沉 → `TASKS/sessions/2026-12-15-§5已结Q行下沉.md`；证据/报告指针随原文） | — | — | — |
@@ -100,7 +100,7 @@
 | API 双重限流（20 req/窗口 + $30/3h） | worker"干净退出"像崩溃 | 用 provider `deepseek`；并发 ≤3；见 `archive/topics/复盘-2026-10-02-swarm.md` |
 | vermagic 耦合 | 改 `CONFIG_LOCALVERSION` → 相机 `.ko` 全废 | 改内核版本必须整套重编 `.ko` |
 | 备份目录命名 | 历史 `backup/new-tablet/` 语义已废 | 新操作一律 `backup/<SN>-<容量档>/`；脚本默认值参数化（A16） |
-| systemd 单元自建后设备上没有（D16） | 传感器竞态「出数后再起 iio-sensor-proxy」曾裸奔：冷启 `HasAccelerometer=false` | ✅ 2026-11-27 晚固化成 `elden-sensorproxy-sync` 单元 + `deploy-desktop-shell.sh` §19 四件判据（真重启与失败路径双验）；全过程 = `reports/d16-sensorproxy-sync-20261127.md` |
+| systemd 单元自建后设备上没有（D16） | 传感器竞态「出数后再起 iio-sensor-proxy」曾裸奔：冷启 `HasAccelerometer=false` | ✅ 2026-11-27 晚固化成 `elden-sensorproxy-sync` 单元 + `deploy-desktop-shell.sh` §19 四件判据（真重启与失败路径双验）；全过程 = `archive/20261219-reports-old/d16-sensorproxy-sync-20261127.md` |
 
 ---
 

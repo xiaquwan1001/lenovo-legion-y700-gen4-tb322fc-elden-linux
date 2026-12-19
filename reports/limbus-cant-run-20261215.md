@@ -38,10 +38,10 @@
 
 ### 2.1 直接原因（已实证）
 
-- **判定 + 杀进程**：AppSealing 在启动早期自己执行 root 判定（历史 kprobe/uprobe 显示判定线程读 `/proc/self/mounts`×6、`/proc/self/mountstats`×4、su 清单、`/proc/self/maps`，并在判定后挂 `signal(14)+alarm` 看门狗），判定成立后主动 `Kill Process`；历史读数 `hackTime` 47–132 ms，本轮新报告 `88 ms` [实测 + 既有实证：`TASKS/next/T57.md`、`reports/limbus-logo-exit-20261129.md`、`reports/limbus-hkr-fields-20261129.md`]。
+- **判定 + 杀进程**：AppSealing 在启动早期自己执行 root 判定（历史 kprobe/uprobe 显示判定线程读 `/proc/self/mounts`×6、`/proc/self/mountstats`×4、su 清单、`/proc/self/maps`，并在判定后挂 `signal(14)+alarm` 看门狗），判定成立后主动 `Kill Process`；历史读数 `hackTime` 47–132 ms，本轮新报告 `88 ms` [实测 + 既有实证：`TASKS/next/T57.md`、`archive/20261219-reports-old/limbus-logo-exit-20261129.md`、`archive/20261219-reports-old/limbus-hkr-fields-20261129.md`]。
 - **错误码含义**：`20059` = `[20059] Launching the App on rooting device is not allowed. The APP will be closed.`；反汇编里 `20059` 是**本地编译期常量**（`0x977fc: mov w2, #0x4e5b @0x977fc`，函数 `0x92fc0–0x9f8e4`）[既有实证：`reports/limbus-appsealing-static-r49-20261208.md` §①.5(a)、①-3]。
 - **不是模拟器检测**：`.hkr` 的 `Emulator_Detection` / `Emulator_ProductName` / `Emulator_Version` / `HOUDINI_SYSTEM` 全空，历史 42 次全空 [实测 + `TASKS/next/T57.md`]。
-- **报告不写判定依据**：`.hkr` 字段全集 23 键，无 mount/device/bind 键、无 `Suspicious_*`/Frida/Xposed；「被判」与「未判」样本差集只有 4 个**结论位**（`Root_Detection`/`ErrCode`/`msg`/`hackingDetectedTimeFromLaunch`）[既有实证：`TASKS/next/T57.md`、`reports/limbus-hkr-fields-20261129.md`]。
+- **报告不写判定依据**：`.hkr` 字段全集 23 键，无 mount/device/bind 键、无 `Suspicious_*`/Frida/Xposed；「被判」与「未判」样本差集只有 4 个**结论位**（`Root_Detection`/`ErrCode`/`msg`/`hackingDetectedTimeFromLaunch`）[既有实证：`TASKS/next/T57.md`、`archive/20261219-reports-old/limbus-hkr-fields-20261129.md`]。
 
 ### 2.2 结构性门槛（为何修不了）
 
@@ -49,8 +49,8 @@
 
 - **属性面**：`ro.product.name`、`ro.build.fingerprint` 前两段、`ro.build.flavor`、`ro.product.device`、`ro.build.version.incremental`、`ro.bootimage.build.fingerprint` **逐键单变量全阴性**；uprobe 7 入口 93 279 事件证 `foreach=0` ⇒「全表枚举找可疑属性」在 API 层否证 [既有实证：`TASKS/next/T57.md` r19/r20/r22/r28/r30 段、`reports/limbus-singlekey-bootimage-r30-20261206.md`]。
 - **内核串面**：`CONFIG_LOCALVERSION` A/B 两臂都 kill（`KERNEL_VER` 后缀段非判据）[既有实证：`reports/limbus-r36-localversion-ab-20261206.md`]。
-- **mounts 文本面**：切片把 `grep -c droidloom /proc/self/mounts` 92→31、总行 327→316，仍在 +87 ms 被杀 [既有实证：`reports/t57-r1-mounts-20261130.md`]。
-- **SELinux**：宿主内核没编 `CONFIG_SECURITY_SELINUX`、`selinux_compat.c` 的 `getenforce` 恒 0；R0 kprobe 两轮 SELinux 面 **0 命中** ⇒ 结构不可达，外观版 SELinux 无收益 [既有实证：`TASKS/next/T57.md`、`reports/t57-r0-selinux-refuted-20261130.md`]。
+- **mounts 文本面**：切片把 `grep -c droidloom /proc/self/mounts` 92→31、总行 327→316，仍在 +87 ms 被杀 [既有实证：`archive/20261219-reports-old/t57-r1-mounts-20261130.md`]。
+- **SELinux**：宿主内核没编 `CONFIG_SECURITY_SELINUX`、`selinux_compat.c` 的 `getenforce` 恒 0；R0 kprobe 两轮 SELinux 面 **0 命中** ⇒ 结构不可达，外观版 SELinux 无收益 [既有实证：`TASKS/next/T57.md`、`archive/20261219-reports-old/t57-r0-selinux-refuted-20261130.md`]。
 - **maps / hosts / 其他**：静态确认 `/proc/self/maps` 只按库名找基址、不读内容不哈希；`/system/etc/hosts` 与 AOSP 原版逐字节相同；`/data/adb` 单变量与 USB 调试已证伪；`libbinder` 等长中性化会让 cell 起不来 [既有实证：`reports/limbus-appsealing-static-r49-20261208.md`、`reports/limbus-hosts-r50-20261208.md`、`TASKS/next/T57.md`]。
 - **免重编路 = 0**：r49 对 `libcovault-appsec.so`（1 774 064 B）24 行四分类 = 已阴性 10 / 免重编可改 1（且只是判定之后的报告/文案/退出）/ 须重建 image 2 / 架构性不可达 10；判定体在加密 `assets/AppSealing/*`（21 件，熵 ≈7.9–8.0）[既有实证：`reports/limbus-appsealing-static-r49-20261208.md` §②]。
 - **路线裁决**：r69 压成 4 条路线并**推荐 R-d 放弃**（R-a 重建 image 身份面 = 不做；R-b cell mount 残 31 条 = 不做；R-c 完整性/GMS = 不做且不是 limbus 判定面）；APK 内的 Play Integrity 调用点属 Firebase Auth 自带依赖，且本形态 PI 三档结构性不满足（过了 AppSealing 还有第二道门）[既有实证：`reports/limbus-verdict-r69-20261209.md` §0/§2/§3、`reports/limbus-g2-integrity-r69-20261209.md`]。

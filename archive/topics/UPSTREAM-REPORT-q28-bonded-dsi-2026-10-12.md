@@ -4,7 +4,7 @@
 > 目标收件方向（建议同时发）：
 > ① **GEEKiDOS/linux**（本树 origin，`bonded_cmd_xfer`/`peer command DMA timeout` 这条路径出自本树）→ GitHub issue；
 > ② **linux-arm-msm / dri-devel / freedreno**（转发 Dmitry Baryshkov、Abel Vesa；nt36536 上游驱动作者 Pengyu Luo）→ 邮件。
-> 相关：`PITFALLS #217/#223/#224`、`reports/q28-identity-retest-20261012.md`、`reports/q28-vk113-20261012.md`、`reports/q28-DOSSIER.md`。
+> 相关：`PITFALLS #217/#223/#224`、`archive/20261219-reports-old/q28-identity-retest-20261012.md`、`archive/20261219-reports-old/q28-vk113-20261012.md`、`archive/20261219-reports-old/q28-DOSSIER.md`。
 
 ## 1. 为什么发（一句话）
 
@@ -47,7 +47,7 @@
 | 构建身份（`#N`/UTS 布局） | 2 位 vs 3 位构建号、同一源码重编、空提交/一行打印等 20+ 发 | **不是充分条件**：当晚 3 位臂照样坏（4 坏/7），历史「3 位 0/20」落在无坏发的时间窗内 |
 | 上游 byte-clk 取整（`2028280686f4`） | 把该补丁按上游语义移植到本树（`dsi_link_clk_set_rate_6g()` 内、reparent 之后取整 + `byte_intf_clk_div_2`）→ `vk114` | **仍坏**（签名逐字同） |
 | ramdisk / initrd 组合 | 同一内核 + 两套 ramdisk（完整 initramfs vs 模块化 overlay）交替 | 两套都出坏发，未分离出轴 |
-| DTB | 换 DTB（含/不含 ADSP `non-secure-domain`） | 结果不变（`reports/q28-storm-bias-audit-20261011.md` §6.1） |
+| DTB | 换 DTB（含/不含 ADSP `non-secure-domain`） | 结果不变（`archive/20261219-reports-old/q28-storm-bias-audit-20261011.md` §6.1） |
 | 断电时长 / POR 质量 | 严格 POR（断电 30 s）后再测 | 仍坏 |
 | 运行期恢复 | 坏发台架上 `unbind/bind` panel + `msm_dsi` host | **更糟**：`card0` 消失、fb 切 dummy、GPU hangcheck lockup（`PITFALLS #224`） |
 
@@ -80,10 +80,10 @@
 
 ## 8. 本地证据索引
 
-- 当晚 7 发 + 成簇分析 + 双否证：`reports/q28-identity-retest-20261012.md`（§6/§7）
-- 日常候选镜像（3 位身份）+ 否证：`reports/q28-vk113-20261012.md`
-- 身份审计（早期结论，已被 §5 降级）：`reports/q28-storm-bias-audit-20261011.md`
-- 根因/双模式/判据 SSOT：`reports/q28-DOSSIER.md`
+- 当晚 7 发 + 成簇分析 + 双否证：`archive/20261219-reports-old/q28-identity-retest-20261012.md`（§6/§7）
+- 日常候选镜像（3 位身份）+ 否证：`archive/20261219-reports-old/q28-vk113-20261012.md`
+- 身份审计（早期结论，已被 §5 降级）：`archive/20261219-reports-old/q28-storm-bias-audit-20261011.md`
+- 根因/双模式/判据 SSOT：`archive/20261219-reports-old/q28-DOSSIER.md`
 - 训练样本（机器可读）：`reports/trials/index.tsv`（`q28*|vk113*|vk94-ctl*|vk104-ctl*|vk114*`）
 - 坏发台架重绑负结果：`logs/q28-rebind-20261012/dmesg-after-rebind.txt`
 - 工具：`scripts/q28-devprobe2.sh`、`scripts/q28-cold-run.sh`、`scripts/q28-build-daily-id.sh`、`patches/q28-methodB-round-byteclk.patch`

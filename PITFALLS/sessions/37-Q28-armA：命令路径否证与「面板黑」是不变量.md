@@ -1,7 +1,7 @@
 ## 三十七、Q28 arm A：命令路径否证、「面板黑」是不变量、以及我们所有「软件侧点亮代理」的集体失效（2026-10-15 实测）
 
-> 证据：`reports/q28-armA-20261015.md`、`.pi/plans/2026-10-15-armA-采样协议.md`、
-> `logs/armA-sampling-20261015/`（s1–s5 逐发）、`reports/q28-badboot-m1-baseline-20261015.md`。
+> 证据：`archive/20261219-reports-old/q28-armA-20261015.md`、`.pi/plans/2026-10-15-armA-采样协议.md`、
+> `logs/armA-sampling-20261015/`（s1–s5 逐发）、`archive/20261219-reports-old/q28-badboot-m1-baseline-20261015.md`。
 
 274. **★Q28 的不变量是「面板黑」，不是 `-110`：arm A 去掉 vendor bonded 命令协议后，坏发里 `command DMA timeout` 签名消失，但面板依然黑。**
     - 设计：arm A（`out/boot-elden-armA-nobonded.img`）= baseline（`m1-baseline-f3`）**单文件 3 处**改动，停用 vendor bonded 写路径、改走标准 `need_sync` 双写；唯一变量，对照臂**免构建**（`boot_b` 就是父臂）。5 发**全真 POR**。
@@ -33,7 +33,7 @@
     - **实测否证**：GOOD 台（s7，用户确认亮、`dsi_isr=41`）与两发坏发（s4/s6）三方**完全一致** —— `mdss_gdsc=on` / `mdss_int2_gdsc=off-0` ⇒ **零判别力、不建臂**。
     - **口径（关键）**：`/dev/mem` 被 `CONFIG_STRICT_DEVMEM=y` 挡住 ⇒ 只能走 `pm_genpd`；而它暴露的是 genpd **状态机视图**（`mdss_gdsc` 因 `ae00000.display-subsystem` 持有而**恒 on**），**不是 `gdscr` 寄存器原值**。⇒ 否证的是「这条路」，**不是 `HW_CONTROL_MASK` 位本身**；要读寄存器位须写内核侧 debugfs 钩子 = 新变量。
     - **教训**：静态 delta 的「机制像」不等于「可判别」；**先做零成本只读判别，能省掉一个臂**（本条正是省掉了一个单变量臂的实例）。
-    - 证据：`reports/q28-armA-20261015.md` §8.1、`logs/armA-sampling-20261015/{s4-baseline,s6-baseline-bad2,s7-baseline}/genpd-*.txt`。
+    - 证据：`archive/20261219-reports-old/q28-armA-20261015.md` §8.1、`logs/armA-sampling-20261015/{s4-baseline,s6-baseline-bad2,s7-baseline}/genpd-*.txt`。
 
 279. **★「让失败非致命」≠「会重试」：B1 解开了软件闩锁，但守卫后面本来就没有重试循环 —— 必须区分「解除守卫」与「提供重试者」。**
     - B1 臂（`.pi/plans/2026-10-15-方案B-可恢复化设计.md`）把 `dsi_bonded_cmd_failed` 的「一次失败永久闩死」改成有界重试（3 次），并删掉 3 处 short-circuit 清理的 early-return。
@@ -41,7 +41,7 @@
     - **但面板依然黑**：`Failed to initialize panel` 全场**只出现 1 次**、`panel prepared`=0、**没有第二次 atomic commit**。
       `drm_panel_prepare()` 由 **DRM panel bridge 在 atomic commit 里调用一次**；失败后**没有任何一方发起新 commit**。
     - ⇒ **教训**：修「守卫是否允许重试」时，先确认**上游有没有重试者**。否则只得到「不再闩死」而非「会恢复」。
-    - 证据：`reports/q28-b1-firstsample-20261015.md`、trial `20261015T120428Z-b1-recoverable-s1-dark`。
+    - 证据：`archive/20261219-reports-old/q28-b1-firstsample-20261015.md`、trial `20261015T120428Z-b1-recoverable-s1-dark`。
 
 280. **★★Q28 坏发态下「重走 modeset」救不回（B3-b 否证）——恢复只能整机复位，且这与「软件闩锁」无关（B1 已解闩锁仍无效）。**
     - 实验（零构建，`scripts/b3b-session-retry.sh`，在 B1 坏发台上）：停 greetd → `pkill phoc` → 重启 greetd。
@@ -58,4 +58,4 @@
     - 实测：B1 坏发台上该行出现 **192 次**（与 `ctl N reset failure -22` 同数），随后 `frame done timeout` / `vblank timeout`。
     - 读法：它**不是** DSI/PHY 的故障，而是 **DPU CTL 复位永远完不成** —— 属 L1 失败之后的 L2 表现。
       与 `#164`「L2 是 L1 的后果」一致，**不要**把它当独立根因去修。
-    - 证据：`reports/q28-b1-firstsample-20261015.md` §2。
+    - 证据：`archive/20261219-reports-old/q28-b1-firstsample-20261015.md` §2。

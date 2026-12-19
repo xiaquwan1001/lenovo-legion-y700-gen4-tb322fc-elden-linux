@@ -146,5 +146,5 @@ else
 fi
 
 log "总结：done=$(ls "$STATE"/*.done 2>/dev/null | wc -l) fail=$(ls "$STATE"/*.fail 2>/dev/null | wc -l) rc=$overall_rc"
-log "早上主机 review 序列：tablet-sync.sh --preflight && --fetch-tablet && 逐分支 --merge-tablet；见 reports/tablet-offload-plan-20261030.md §3.4"
+log "早上主机 review 序列：tablet-sync.sh --preflight && --fetch-tablet && 逐分支 --merge-tablet；见 archive/20261219-reports-old/tablet-offload-plan-20261030.md §3.4"
 exit $overall_rc

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """rawprogram-preflight.py — 线刷包 rawprogram XML 的**写前**几何预检（纯主机、无 USB）。
 
-来源：2026-11-18 LTBox 评估（`reports/ltbox-evaluation-20261118.md` §1 P0-1..4）。它比我们的
+来源：2026-11-18 LTBox 评估（`archive/20261219-reports-old/ltbox-evaluation-20261118.md` §1 P0-1..4）。它比我们的
 bash 刷机路径多做的四件事，这里用 python 独立实现，不引入 GPL 代码：
 
   R1 每个 `<program>` 节点必须自带 `filename|label` 与 `physical_partition_number`、`start_sector`；

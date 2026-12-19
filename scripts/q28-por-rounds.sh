@@ -4,7 +4,7 @@
 # 与 q28-coldboot-collect.sh 的区别：
 #   · 连续取 N 轮（默认 2），每轮之间**等用户下一次断电**，不用手工重跑；
 #   · 每轮同时落三样东西：clkdiag 全量、devprobe v2 判定（L1/L2 分开）、`reports/trials/*.json` 记录；
-#   · 判据口径固定在 `reports/q28-dpu-intf-next-20261023.md` §2（4 个数）。
+#   · 判据口径固定在 `archive/20261219-reports-old/q28-dpu-intf-next-20261023.md` §2（4 个数）。
 #
 # 用法：
 #   scripts/q28-por-rounds.sh [N=2] [每轮等机秒数=900] [起始轮号=1]
@@ -124,7 +124,7 @@ for k in $(seq 0 $((N - 1))); do
 		echo "  ⚠ trial 记录失败（继续）" >&2
 	fi
 
-	# ---- 4) 打印判据四数（reports/q28-dpu-intf-next-20261023.md §2）----
+	# ---- 4) 打印判据四数（archive/20261219-reports-old/q28-dpu-intf-next-20261023.md §2）----
 	echo "[POR] VERDICT=$VERDICT  L1=${L1:-?} L2=${L2:-?}  产物: $OUT_REL"
 	grep -E '^(command DMA timeout|peer command DMA timeout|DSI_PLL_lockfail|reset failure|STORM|recovery is not complete|failed to acquire mdss resets)' \
 		"$ROOT/$OUT_REL" | sed 's/^/    /'

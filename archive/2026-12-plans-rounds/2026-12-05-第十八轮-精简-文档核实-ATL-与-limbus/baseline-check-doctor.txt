@@ -211,8 +211,8 @@
   [ok]   reports/README.md 最新（reports/README.md 是最新的（1249 篇））
 == 32. 用户态镜像一致性 + packaging verify 接线（A9/A10） ==（2.458s）
   [ok] 镜像一致性门 PASS（同 sha 配对 34 ｜ 白名单漂移(WARN) 1 ｜ 白名单外漂移(FAIL) 0 ｜ 设备专有件(无副本) 110）
-  info 13 组同名不同内容已于 2026-11-27 逐组裁定（明细 reports/userland-mirror-adjudication-20261127.md）：
-  info   bash scripts/check-userland-mirror.sh --check ／ --diff <名> ／ reports/userland-mirror-gate-20261127.md
+  info 13 组同名不同内容已于 2026-11-27 逐组裁定（明细 archive/20261219-reports-old/userland-mirror-adjudication-20261127.md）：
+  info   bash scripts/check-userland-mirror.sh --check ／ --diff <名> ／ archive/20261219-reports-old/userland-mirror-gate-20261127.md
   [ok] packaging verify.sh --offline：FAIL=0（43 条 ok，A–E/G 段）
   info ==== verify: FAIL=0 WARN=0 ====
 
@@ -291,10 +291,10 @@
   [ok]   dpkg -V phosh phoc phosh-osk-stevia phosh-mobile-settings phosh-tour libgmobile0 无输出（包内文件未被就地改）
   [ok]   两件自编 mesa 的 sha256 与 T89 逐字节一致（libgallium-26.2.7-1.so / libEGL_mesa.so.0.0.0）
   [ok]   apt-mark showhold 含 libegl-mesa0 mesa-libgallium
-  [warn] 本地 divert 已登记且未过期（到期 2027-03-31，剩 116 天，divert 名 local）：/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0 ← reports/forky-baseline-claim-audit-20261202.md
-  [warn] 本地 divert 已登记且未过期（到期 2027-03-31，剩 116 天，divert 名 elden-stevia-059-override）：/usr/bin/phosh-osk-stevia ← reports/stevia-059-rebase-device-20261203.md
-  [warn] 本地 divert 已登记且未过期（到期 2027-03-31，剩 116 天，divert 名 local）：/usr/lib/aarch64-linux-gnu/libgallium-26.2.7-1.so ← reports/forky-baseline-claim-audit-20261202.md
-  [warn] 本地 divert 已登记且未过期（到期 2027-03-31，剩 116 天，divert 名 elden-phoc-059-override）：/usr/bin/phoc ← reports/phoc-059-rebase-device-20261203.md
+  [warn] 本地 divert 已登记且未过期（到期 2027-03-31，剩 116 天，divert 名 local）：/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0 ← archive/20261219-reports-old/forky-baseline-claim-audit-20261202.md
+  [warn] 本地 divert 已登记且未过期（到期 2027-03-31，剩 116 天，divert 名 elden-stevia-059-override）：/usr/bin/phosh-osk-stevia ← archive/20261219-reports-old/stevia-059-rebase-device-20261203.md
+  [warn] 本地 divert 已登记且未过期（到期 2027-03-31，剩 116 天，divert 名 local）：/usr/lib/aarch64-linux-gnu/libgallium-26.2.7-1.so ← archive/20261219-reports-old/forky-baseline-claim-audit-20261202.md
+  [warn] 本地 divert 已登记且未过期（到期 2027-03-31，剩 116 天，divert 名 elden-phoc-059-override）：/usr/bin/phoc ← archive/20261219-reports-old/phoc-059-rebase-device-20261203.md
   [info] 本地 divert 共 4 条，全部已登记且未过期（地图 versions/local-bins.tsv）
   [warn] 白名单遗留件 ×1（到期 2027-03-31，剩 116 天）：/usr/local/share/locale/zh_CN/LC_MESSAGES/phosh-osk-stevia.mo —— 例 1014B 2026-11-29 14:29 → 包内 缺失；包内无同名件 ⇒ 不构成遮蔽（是包缺这条数据）；理由：包内无 zh_CN 翻译（phosh-osk-stevia-common 只有 22 个语言）；删前必须先有上游/Debian 的 zh_CN
   [ok]   /etc/elden-soft-render 不存在（T89 之后走 GPU，不再需要 pixman 软合成）
@@ -309,8 +309,8 @@
   [ok]   反作弊自检：好件（T88/T89 基线快照） ⇒ FAIL=0（WARN=3）
   [ok]   反作弊自检：设备离线 ⇒ 诚实 SKIP（warn，rc=0），不是 PASS
   [ok]   反作弊自检：未登记的本地 divert（/usr/bin/phoc，elden-phoc-059-override） ⇒ 抓到了：[FAIL] 本地 divert 未在 versions/local-bins.tsv 登记：/usr/bin/phoc（divert 名 elden-phoc-059-override；dpkg-divert 原文：diversion of /usr/bin/phoc to /usr/bin/phoc.dpkg-dist by elden-phoc-059-override）—— 未登记即 FAIL：先按 path/divert/source/reexpire 登记再上机
-  [ok]   反作弊自检：已登记未过期的本地 divert ⇒ WARN ⇒ FAIL=0（WARN=4）：[warn] 本地 divert 已登记且未过期（到期 2027-03-31，剩 116 天，divert 名 local）：/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0 ← reports/desktop-baseline-gate-20261202.md
-  [ok]   反作弊自检：台账条目已过期 ⇒ FAIL ⇒ 抓到了：[FAIL] 本地 divert 台账条目已过期 338 天（到期 2026-01-01）：/usr/bin/phoc ← reports/desktop-baseline-gate-20261202.md —— 重新复核并改到期日，或撤 divert 回发行版件
+  [ok]   反作弊自检：已登记未过期的本地 divert ⇒ WARN ⇒ FAIL=0（WARN=4）：[warn] 本地 divert 已登记且未过期（到期 2027-03-31，剩 116 天，divert 名 local）：/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0 ← archive/20261219-reports-old/desktop-baseline-gate-20261202.md
+  [ok]   反作弊自检：台账条目已过期 ⇒ FAIL ⇒ 抓到了：[FAIL] 本地 divert 台账条目已过期 338 天（到期 2026-01-01）：/usr/bin/phoc ← archive/20261219-reports-old/desktop-baseline-gate-20261202.md —— 重新复核并改到期日，或撤 divert 回发行版件
   [ok]   反作弊自检：台账文件缺失 ⇒ FAIL ⇒ 抓到了：[FAIL] 缺本地件台账 versions/local-bins.tsv（本地 divert 未登记即 FAIL：台账缺失不能当无事）—— 按表头 path/divert/source/reexpire 建表并逐条登记
   [ok]   反作弊自检通过（13/13）
 
@@ -338,15 +338,15 @@
   [ok]   反作弊自检：A3 副本 cd-no44 ⇒ FAIL（门写了没人跑）：FAIL=1 ['[FAIL] scripts/check-doctor.sh 的 ALL 不含 44-payload-kconfig.py（门写了没人跑 = 没有门；跑 scripts/check-doctor.sh --list 复查）']
   [ok]   反作弊自检：A3 副本 cd-in-fast ⇒ FAIL（扫树件不许进 pre-commit 档）：FAIL=1 ['[FAIL] scripts/check-doctor.sh 把 44-payload-kconfig.py 放进了 FAST（本门要 git 扫 build/ 下的 payload 树，与 §43 同档次只进全量；移档请连同本文件头注「分档」一起改）']
   [ok]   反作弊自检通过（16/16）
-  [ok]   A1 无泄漏：390 个可读进程（排除：宿主会话/无判决 provenance=322、非本用户=486），墙钟 0.066s（判据：WAYLAND_DISPLAY∈['wayland-0'] 或 DISPLAY∈[':0'] + provenance②②b③④；cwd 在仓库内只作报表证据，理由见本节头 ★ 与 reports/gate-user-display-leak-20261204.md §3）
+  [ok]   A1 无泄漏：390 个可读进程（排除：宿主会话/无判决 provenance=322、非本用户=486），墙钟 0.066s（判据：WAYLAND_DISPLAY∈['wayland-0'] 或 DISPLAY∈[':0'] + provenance②②b③④；cwd 在仓库内只作报表证据，理由见本节头 ★ 与 archive/20261219-reports-old/gate-user-display-leak-20261204.md §3）
   [ok]   A2 无反向观测命中：无「已在 vscreen 里却仍带 WAYLAND_DISPLAY=wayland-0」的进程
   [ok]   B1–B2 无裸跑建窗命令：语料 608 文件（允许清单 5、±3行已隔离 0、非宿主会话 45、文件级隔离 9、散文行 0、行内注记 0）
   [ok]   C1 已接全量档（ALL 含 45-user-display-leak.py）
-  [ok]   C2 已接 fast 档（FAST 含 45-user-display-leak.py；墙钟读数见 reports/gate-user-display-leak-20261204.md）
+  [ok]   C2 已接 fast 档（FAST 含 45-user-display-leak.py；墙钟读数见 archive/20261219-reports-old/gate-user-display-leak-20261204.md）
   [ok]   C3 允许清单 4 条，逐条有理由
   [ok]   C4 唯一入口在机：/home/xuqianhui/bin/vscreen
-  [ok]   C5 报告在：reports/gate-user-display-leak-20261204.md
-  [info] 墙钟 1.447s（A 只读 /proc，B 只读 5 个模式的文本；预算与实测见 reports/gate-user-display-leak-20261204.md）
+  [ok]   C5 报告在：archive/20261219-reports-old/gate-user-display-leak-20261204.md
+  [info] 墙钟 1.447s（A 只读 /proc，B 只读 5 个模式的文本；预算与实测见 archive/20261219-reports-old/gate-user-display-leak-20261204.md）
 
   [ok]   反作弊自检：①B1 真树语料非空（空语料 = 恒绿死门）：语料 608 文件 / 允许清单 5
   [ok]   反作弊自检：②B1 语料缺失 ⇒ SKIP 而非 PASS
@@ -369,7 +369,7 @@
 
 == 46. 设备部署门（进度最新且功能最全：在机 vk ≥ 账本末行 + 功能矩阵） ==（0.970s）
   [ok]   scripts/check-doctor.sh 已接线：ALL 含 46-device-deployed.py、FAST 不含（需要一次 ssh ⇒ 只进全量，口径同 §36/§43）
-  [ok]   报告在：reports/device-deployed-gate-20261204.md
+  [ok]   报告在：archive/20261219-reports-old/device-deployed-gate-20261204.md
   [ok]   uts：uname -r = 7.3.6-debug-vk189-suspend-ga6726a2def8f
   [ok]   modules-dir：/lib/modules/7.3.6-debug-vk189-suspend-ga6726a2def8f 存在=yes，.ko* 数=1505
   [ok]   vermagic：模块 vermagic 首词=7.3.6-debug-vk189-suspend-ga6726a2def8f vs uname -r=7.3.6-debug-vk189-suspend-ga6726a2def8f
@@ -379,7 +379,7 @@
   [ok]   fastrpc-adsp：/dev/fastrpc-adsp = present
   [ok]   qrtr-svc-400：qrtr-lookup svc 400 计数 = 1
   [ok]   video-nodes：/dev/video* = 19 vs /sys/class/video4linux/video[0-9]* = 19
-  [ok]   smr-out-of-range：dmesg "SMR mask .* out of range" 计数 = 0（应 0；见 reports/t82-preserve-mask-device-20261204.md）
+  [ok]   smr-out-of-range：dmesg "SMR mask .* out of range" 计数 = 0（应 0；见 archive/20261219-reports-old/t82-preserve-mask-device-20261204.md）
   [ok]   drm-dsi-1：card0-DSI-1 = connected（connected 连接器：card0-DSI-1）
   [ok]   wifi-ipv4：wlan0 IPv4 = 114.214.224.32/21
   [ok]   bt-controller：bt 控制器 = hci0

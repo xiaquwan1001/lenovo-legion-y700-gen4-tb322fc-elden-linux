@@ -42,7 +42,7 @@
 #   scene.txt                本次跑的场景原文（sha256 记在 SUMMARY；重跑用）
 #   cmd.log                  实际下发的每条 ssh/grim/ydotool 命令
 #
-# 判据（三档，越靠前越稳，沿用 reports/device-automation-inventory-20261130.md §3.2）：
+# 判据（三档，越靠前越稳，沿用 archive/20261219-reports-old/device-automation-inventory-20261130.md §3.2）：
 #   1) 语义：wlrctl toplevel list / AT-SPI（本工具不做，用 device-ctl windows、a11y-dump）
 #   2) 区域像素：diff 的 bbox + ratio（本工具给的就是这一档）
 #   3) 整屏差：ratio 阈值（--threshold；过阈 rc=5）

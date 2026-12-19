@@ -15,7 +15,7 @@
 #   python3 scripts/gate-matrix.py --selftest
 #       用假计时数据断言分档逻辑；阴性对照 = 构造「超阈值仍判 FAST」的坏分类器，必须被检出（rc=1）。
 #
-# 分档语义（与 reports/gate-acceptance-matrix-20261201.md 一致）:
+# 分档语义（与 archive/20261219-reports-old/gate-acceptance-matrix-20261201.md 一致）:
 #   FAST     ≤30 s   日常必跑（每轮会话开头 / 每次 commit 前）
 #   STANDARD ≤3 min  投递/构建前必跑
 #   FULL     ≤15 min 收尾与投递前

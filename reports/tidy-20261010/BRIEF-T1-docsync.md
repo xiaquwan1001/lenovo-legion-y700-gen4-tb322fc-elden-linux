@@ -8,9 +8,9 @@
 文档分层 SSOT：INDEX.md=唯一入口+现状指针（不复述数字）；TASKS.md=唯一任务台账（§0 进度总览、§1 G1 任务行、§5 查漏补缺 Q 表、§7 上游化）；DEVICE.md=设备/单元台账（§1.1 U2 在机状态）。2026-10-10 的 Q28 调试轮产出大量新结论，全部**未同步**进这三份文档。
 
 ## 权威输入（按优先级，先读 1 和 2）
-1. `reports/q28-DOSSIER.md` —— Q28 权威汇总：根因已定案（bonded 双 DSI 首条 DCS 命令的**命令 DMA 引擎 hang**，~60% 冷起；L2 DPU ctl reset -22 是下游）；冷起失效有 **NOCARD / STORM 两种模式**；判据=SSH 读全 dmesg+查 card0（串口 logger 会漏 0–20s）；§f=5 个未决+下一步优先级；§g=6 条旧报告不一致（以 DOSSIER 为准）。
-2. `reports/q28-handoff-20261010.md` 顶部横幅时间线（**后面的横幅推翻前面的**；§3 的 cherry-pick 方案已被推翻）。
-3. `reports/q28-upstream-diff-20261010.md`（上游 2028280686f4 对本树 NOT-IN-TREE、逐字移植无效，Method B 是按机制自落）；`reports/q28-two-layers-20261010.md`（正文初判被其顶部★横幅推翻，只信顶部）。
+1. `archive/20261219-reports-old/q28-DOSSIER.md` —— Q28 权威汇总：根因已定案（bonded 双 DSI 首条 DCS 命令的**命令 DMA 引擎 hang**，~60% 冷起；L2 DPU ctl reset -22 是下游）；冷起失效有 **NOCARD / STORM 两种模式**；判据=SSH 读全 dmesg+查 card0（串口 logger 会漏 0–20s）；§f=5 个未决+下一步优先级；§g=6 条旧报告不一致（以 DOSSIER 为准）。
+2. `archive/20261219-reports-old/q28-handoff-20261010.md` 顶部横幅时间线（**后面的横幅推翻前面的**；§3 的 cherry-pick 方案已被推翻）。
+3. `archive/20261219-reports-old/q28-upstream-diff-20261010.md`（上游 2028280686f4 对本树 NOT-IN-TREE、逐字移植无效，Method B 是按机制自落）；`archive/20261219-reports-old/q28-two-layers-20261010.md`（正文初判被其顶部★横幅推翻，只信顶部）。
 4. PITFALLS.md 条目 #162–#165（用 grep 定位）：#162=make olddefconfig 删 ARCH_QCOM 导致 **vk81/82/83 是无 QCOM 驱动的死内核、作废**；#163=Q28 冷/暖方向修正（冷起基本失败、暖起基本成功，与时间无关）；#164/#165=根因与 GOOD 判据修正。
 5. `git log --oneline -15` 看本轮历史；工作区未提交的 reports/、patches/q28-*、scripts/q28-*、out/*vk84*.manifest 都是本轮产物。
 

@@ -1,6 +1,6 @@
 # droidloom 61 上机（第二十二轮 lane c）：61 与 57/58/59 同困——base-49 上 Android boot 不完成 ⇒ 自动/手动回滚，设备停 55（2026-12-05）
 
-> **一句话结论**：上游最新 release 已到 **`v0.1.0-63`**（62→63 仅 4 条非我方面提交）；本轮按计划上机 **`v0.1.0-61`**（runtime+image sha 与 GitHub release digest 逐字一致），装包成功（`package.json release = 61`、宿主件/八判据启动链全走通），但 **journal 主信号 `Android is ready` 与 adb 备用信号在 ~40 min 窗口内全不绿**，`droidloomctl status` 反复停在 **`Android boot phase: waiting for Android's property service to respond`** —— 与 57/58/59 完全同一失败类（`reports/droidloom-59-device-20261204.md` §6）。**按硬线回滚并核实：设备现态 = release 55 健康**（cell ready / `systemctl --failed` 空 / 在役三件 sha 回 55 值 / helper 回我方 `43d78a56…`）。
+> **一句话结论**：上游最新 release 已到 **`v0.1.0-63`**（62→63 仅 4 条非我方面提交）；本轮按计划上机 **`v0.1.0-61`**（runtime+image sha 与 GitHub release digest 逐字一致），装包成功（`package.json release = 61`、宿主件/八判据启动链全走通），但 **journal 主信号 `Android is ready` 与 adb 备用信号在 ~40 min 窗口内全不绿**，`droidloomctl status` 反复停在 **`Android boot phase: waiting for Android's property service to respond`** —— 与 57/58/59 完全同一失败类（`archive/20261219-reports-old/droidloom-59-device-20261204.md` §6）。**按硬线回滚并核实：设备现态 = release 55 健康**（cell ready / `systemctl --failed` 空 / 在役三件 sha 回 55 值 / helper 回我方 `43d78a56…`）。
 > 就绪判据沿用 59 修好版（journal `Android is ready` 主信号 + ctl 辅助 + adb 备用 + 每次 poll 原文落日志），**假阴性已排除**：主信号本身 0 命中。
 
 ## 0. 设备锁窗与 marker（串行协议）

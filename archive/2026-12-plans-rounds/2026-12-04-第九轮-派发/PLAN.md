@@ -27,8 +27,8 @@ L0 = 父会话（调度/裁定/gate/设备面串行）；L1 = 3 条主题 lead�
 | L1 | 标签/模型 | 主题 | L2 拆分 | 产物边界 | gate |
 |---|---|---|---|---|---|
 | **A** | researcher `custom.ustc-pool/ustc-dsf` | 通信 + 机器人评审（双常设）+ T106 CI 取证 | A1 D10 d 轮；A2 bot 评审 d 轮全扫（含 v6 新系列）；A3 Mobian CI 只读一次 | `reports/d10-monitor-20261204-d.md`、`reports/bot-review-sweep-20261204-d.md`、`TASKS/dim/D10.md`、bot 台账 | `gate.sh --lane a` |
-| **B** | worker `custom.ustc-pool/ustc-glm` | 上游件可发性与 T103 收口 | B1 preflight `tree_ref` 验收（self-test 5/5 + 正/反例）；B2 7 枚 rebase 件四道门 + 可发判定；B3 panel v3 发前重核 | `reports/preflight-tree-ref-accept-20261204.md`、`reports/upstream-rebase-gates-20261204.md`、`reports/panel-v3-send-rereview-20261204.md` | `gate.sh --lane b` |
-| **C** | worker `custom.ustc-pool/ustc-glm` | T105 P1 真实 APK 三档验证（ATL） | C1 `scripts/atl-run.sh` 夹具；C2 5 个目标 APK 分阶段判据；C3 6 条决策落字草案 | `scripts/atl-run.sh`、`reports/t105-atl-p1-20261204.md`、`out/atl-p1-*/`（不入仓） | `gate.sh --lane c` |
+| **B** | worker `custom.ustc-pool/ustc-glm` | 上游件可发性与 T103 收口 | B1 preflight `tree_ref` 验收（self-test 5/5 + 正/反例）；B2 7 枚 rebase 件四道门 + 可发判定；B3 panel v3 发前重核 | `archive/20261219-reports-old/preflight-tree-ref-accept-20261204.md`、`archive/20261219-reports-old/upstream-rebase-gates-20261204.md`、`archive/20261219-reports-old/panel-v3-send-rereview-20261204.md` | `gate.sh --lane b` |
+| **C** | worker `custom.ustc-pool/ustc-glm` | T105 P1 真实 APK 三档验证（ATL） | C1 `scripts/atl-run.sh` 夹具；C2 5 个目标 APK 分阶段判据；C3 6 条决策落字草案 | `scripts/atl-run.sh`、`archive/20261219-reports-old/t105-atl-p1-20261204.md`、`out/atl-p1-*/`（不入仓） | `gate.sh --lane c` |
 
 依赖：无相互依赖（文件互斥）。资源槽：C 起编前 `build-slot take y700-elden:T105-p1 --jobs 8`、收工 `drop`；大内存步骤 `mem-slot`；出窗一律 `vscreen exec lob-remake -- …`，**禁碰 `:0`**。
 设备面 = L0 串行：T101 调试镜像零写盘 `fastboot boot` 探针（`out/t101-dbg-20261204/*.img`，上一轮已出件未上机）+ panel v3 批准呈报。
@@ -56,16 +56,16 @@ L0 只核 4 个廉价锚点：越界 diff / gate rc / 产物路径 + sha256 / �
 | lane | 状态 | 产物 | gate | L0 复核 |
 |---|---|---|---|---|
 | A 通信+bot | ✅ 收 | `reports/d10-monitor-20261204-d.md`、`reports/bot-review-sweep-20261204-d.md`、`TASKS/dim/D10.md` | rc=1（唯一红源 = L0 未提交 `TASKS/NEXT.md`，已裁定接受） | patchwork `15052888` msgid/date/series 三字段符合；self-test 39/39；台账 116 行 |
-| B 上游件 | ✅ 收 | `reports/preflight-tree-ref-accept-20261204.md`、`reports/upstream-rebase-gates-20261204.md`、`reports/panel-v3-send-rereview-20261204.md` | rc=0 | patches 冻结、三报告在位、T103 正反例齐 |
+| B 上游件 | ✅ 收 | `archive/20261219-reports-old/preflight-tree-ref-accept-20261204.md`、`archive/20261219-reports-old/upstream-rebase-gates-20261204.md`、`archive/20261219-reports-old/panel-v3-send-rereview-20261204.md` | rc=0 | patches 冻结、三报告在位、T103 正反例齐 |
 | C T105 P1 | ⏳ 在飞 | `scripts/atl-run.sh`、`reports/t105-atl-p1-*.md` | — | 过程已纠偏：全程 `vscreen exec … env -u WAYLAND_DISPLAY DISPLAY=:3`（ps 现查） |
 | E 精简+文档 | ✅ 收 | `.pi/plans/…/LANE-E-{slim,docs}.md` | 不适用（只读） | 已按裁决执行 A1 删 / A4 归档后删（见 LANE-E-slim.md 末节） |
-| F `:0` 泄漏门 | ✅ 收 | `scripts/doctor/45-user-display-leak.py`、`scripts/tests/fixtures/display-leak/`、`reports/gate-user-display-leak-20261204.md` | `--only 45` FAIL=0 | self-test 17/17；**阴性控制我自造泄漏进程 ⇒ 报 A1 FAIL，清理后 rc=0** |
-| G 云盘入账 | ✅ 收 | `versions/offsite-archives.tsv`、retired +109 行、`scripts/vk-identity.py`、4 处文档、`reports/cloud-archive-20261203.md`、`reports/offsite-ledger-20261204.md` | `05-vk.sh` FAIL 21→20 | 20 条构成现查一致（18 uts_dup / 1 src / 1 freshness）；`vk-kernel-identity.tsv` 未动；selftest rc=0 |
-| H 独立复核 | ⏳ 在飞 | `reports/round9-verification-20261204.md` | — | — |
+| F `:0` 泄漏门 | ✅ 收 | `scripts/doctor/45-user-display-leak.py`、`scripts/tests/fixtures/display-leak/`、`archive/20261219-reports-old/gate-user-display-leak-20261204.md` | `--only 45` FAIL=0 | self-test 17/17；**阴性控制我自造泄漏进程 ⇒ 报 A1 FAIL，清理后 rc=0** |
+| G 云盘入账 | ✅ 收 | `versions/offsite-archives.tsv`、retired +109 行、`scripts/vk-identity.py`、4 处文档、`archive/20261219-reports-old/cloud-archive-20261203.md`、`archive/20261219-reports-old/offsite-ledger-20261204.md` | `05-vk.sh` FAIL 21→20 | 20 条构成现查一致（18 uts_dup / 1 src / 1 freshness）；`vk-kernel-identity.tsv` 未动；selftest rc=0 |
+| H 独立复核 | ⏳ 在飞 | `archive/20261219-reports-old/round9-verification-20261204.md` | — | — |
 
 ## 7. 独立复核（lane H）结论与 L0 处置（2026-12-04 14:3x）
 
-`reports/round9-verification-20261204.md`：gate 全跑 + 每 lane 抽 2 数复跑 + 越界专查 ⇒ **P0=0 / P1=0 / P2=4**，四条均已就地修：
+`archive/20261219-reports-old/round9-verification-20261204.md`：gate 全跑 + 每 lane 抽 2 数复跑 + 越界专查 ⇒ **P0=0 / P1=0 / P2=4**，四条均已就地修：
 
 | # | 偏差 | 处置 |
 |---|---|---|

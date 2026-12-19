@@ -1,13 +1,13 @@
 #!/bin/bash
 # uefi-r21-p7-ladder.sh — UEFI R21「p7 / preamble7」一族镜像的**唯一重建入口**（G1-29 线，纯主机侧）
 #
-# 为什么有它（2026-11-06 整理轮）：11-06 的判据阶梯（`reports/uefi-vsstop-and-fbconsole-20261106.md` §6）
+# 为什么有它（2026-11-06 整理轮）：11-06 的判据阶梯（`archive/20261219-reports-old/uefi-vsstop-and-fbconsole-20261106.md` §6）
 # 直接 `fastboot boot` 这四件——
 #     out/r21-sbstop/uefi-preamble7-r1.img   （ABL 侧载 UEFI 的入场件）
 #     out/r21-sbstop/p7-m3-stop34.img / stop27.img  （窗口上下界）
 #     out/r21-sbstop/p7-s26-pb3.img          （sbprobe=3 通道基件）
 # 而它们的产出方式是**手敲命令**：`grep -rn 'p7-m3\|preamble7' scripts/` 当时零命中
-# ⇒ 活线基线事实上不可再生（`reports/out-uefi-trim-20261106.md` §0/§3）。
+# ⇒ 活线基线事实上不可再生（`archive/20261219-reports-old/out-uefi-trim-20261106.md` §0/§3）。
 #
 # 本脚本把三步固化成命令：
 #   1) 构建 UEFI 变体 R7（probe-markonly / mode 3）—— 配方 = `patches/uefi/p7-recipe.txt`
@@ -58,7 +58,7 @@
 #     ⇒ 默认不重建；`--rebuild` 只用于「归档 FD 丢了/要改补丁」的场合。
 #
 # 纪律：**零写盘** —— 本脚本只写 `out/`（或 --outdir），不碰设备、不 flash、不改 GPT/槽位。
-#       上机部分仍按 `reports/uefi-vsstop-and-fbconsole-20261106.md` §6 手打（每崩一次要物理断电）。
+#       上机部分仍按 `archive/20261219-reports-old/uefi-vsstop-and-fbconsole-20261106.md` §6 手打（每崩一次要物理断电）。
 set -uo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -85,7 +85,7 @@ die() { echo "uefi-r21-p7-ladder: $*" >&2; exit 1; }
 # sha_direct <文件>：**O_DIRECT 直读**算 sha256（绕过页缓存），工具回退 buffered 时 shell 侧
 # 兜底并打 WARN。为什么必须 O_DIRECT（2026-11-20 实测）：页缓存被污染时 buffered 连读多次
 # 「稳定但错」（v1 件 637a9965… vs 真值 e3d0d26f…），旧「双 sha256 硬门」抓不到。
-# 工具：scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：reports/odirect-sha-gate-20261120.md。
+# 工具：scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：archive/20261219-reports-old/odirect-sha-gate-20261120.md。
 ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/.." && pwd)/scripts/odirect-sha.py}
 sha_direct() {
 	local f=$1 out v

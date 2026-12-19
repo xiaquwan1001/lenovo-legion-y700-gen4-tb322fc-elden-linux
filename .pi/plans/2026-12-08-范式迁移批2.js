@@ -10,7 +10,7 @@ const outs = await runs.all([
 动作（不搬正文、不改事实）：
 ① 对每个判 D 的 dim/D##.md 与 next/T##.md：文件标题下加一行横幅 > 🔒 已封账/已收口（2026-12-08 范式迁移盘点判 D；判据指针 = ${inv}）。若文件已有同类横幅则不重复。
 ② TASKS/dim/README.md 与 TASKS/next/README.md 对应行加「→ 已封账 2026-12-08」标记（改状态列或行尾，不改行内事实）。
-③ T103 是幽灵行（README 有行、T103.md 不存在）：按 ${inv} §6-2 处置 = README 该行改「→ 已封账（幽灵行，正文 = reports/upstream-preflight-tree-ref-20261204.md）」，不新建文件。
+③ T103 是幽灵行（README 有行、T103.md 不存在）：按 ${inv} §6-2 处置 = README 该行改「→ 已封账（幽灵行，正文 = archive/20261219-reports-old/upstream-preflight-tree-ref-20261204.md）」，不新建文件。
 验收：bash scripts/doctor/13-assets.sh rc=0；python3 scripts/doctor/30-tasks-routing.py rc=0；python3 scripts/doctor/s07-08-docs.py rc=0。
 只动 TASKS/dim/、TASKS/next/ 下判 D 的文件与两个 README。完成后报 ≤10 行：封账文件数 + 三门 rc。`
   },

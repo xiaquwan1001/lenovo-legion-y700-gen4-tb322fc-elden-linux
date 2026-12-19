@@ -223,7 +223,7 @@ do_apply() {
   fi
   say ""
   say "APPLIED: 复制 $nf 文件, $nl symlink; 状态表 $STATE"
-  say "未安装: bootanimation/*.zip（Plymouth 参考，见 reports/android-assets-20261119.md）"
+  say "未安装: bootanimation/*.zip（Plymouth 参考，见 archive/20261219-reports-old/android-assets-20261119.md）"
   show_gsettings
 }
 

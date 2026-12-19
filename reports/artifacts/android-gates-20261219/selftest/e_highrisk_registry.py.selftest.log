@@ -10,7 +10,7 @@
          HR-003 fastboot -w / --wipe / erase —— 必读：RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md §S2/§S3；PITFALLS #673/#706；reports/android-linux-destroyed-20261218.md:44-57
   [ok] 反例-fastboot --set-active 无 receipt     expect=FAIL got=FAIL
          FAIL 缺少 receipt 或 risk_id 不匹配（期望 HR-004）
-         HR-004 fastboot --set-active（搬 type GUID，非幂等） —— 必读：reports/bootloader-slotguid-brick-20261121.md；PITFALLS #673/#706；scripts/gpt-slot-flip-active.py 头注
+         HR-004 fastboot --set-active（搬 type GUID，非幂等） —— 必读：archive/20261219-reports-old/bootloader-slotguid-brick-20261121.md；PITFALLS #673/#706；scripts/gpt-slot-flip-active.py 头注
   [ok] 反例-bash t2-stock-lun45.sh 无 receipt    expect=FAIL got=FAIL
          FAIL 缺少 receipt 或 risk_id 不匹配（期望 HR-001）
          HR-001 t2-stock-lun45.sh 原厂全 LUN 线刷 —— 必读：RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md §S2/§S3；PITFALLS #673/#706；reports/android-linux-destroyed-20261218.md

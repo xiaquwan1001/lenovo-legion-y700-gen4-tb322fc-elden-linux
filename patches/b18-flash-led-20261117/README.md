@@ -34,6 +34,6 @@
 
 ## 无缺口部分（不要再写补丁）
 
-见 `patches/0013-flash-led-ntc-thermal.patch` 尾表与 `reports/front-camera-flash-20261019.md`：
+见 `patches/0013-flash-led-ntc-thermal.patch` 尾表与 `archive/20261219-reports-old/front-camera-flash-20261019.md`：
 `leds_qcom_flash` 绑定/`led-sources`/限流语义/`qcom,camera-flash` 等价性/前摄无闪光灯——全部已定案。
 另：`flash-leds = <&rear_flash>`（dts:2322）与 ancillary link 已就绪，内核侧**不需要**新补丁。

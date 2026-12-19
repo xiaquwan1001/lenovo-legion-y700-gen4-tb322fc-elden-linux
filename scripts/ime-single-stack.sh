@@ -296,7 +296,7 @@ fi
 echo
 if [ "$fail" -eq 0 ]; then
 	echo "结果: 单栈成立（FAIL=0 SKIP=$skipn；SKIP = 本机 schema 没有该键的 N/A 判据）"
-	# reports/device-ctl-integration-20261130.md 候选 #12：判据强度不变（仍靠人看），只把文字拆成
+	# archive/20261219-reports-old/device-ctl-integration-20261130.md 候选 #12：判据强度不变（仍靠人看），只把文字拆成
 	# 「机器旁证 + 人看判据」两行。机器那一条只能证 wlrctl 里存在 toplevel，**不等于**按键链通。
 	echo "机器部分（旁证，非判据升级）：scripts/device-ctl unlock && scripts/device-ctl assert-window 'osk|OSK'"
 	echo "  ★这只证 osk toplevel 在（wlrctl list 命中），不证键盘真弹出、也不证按键进入应用 —— 输入框不收键 / 候选窗不出，它照样 PASS"

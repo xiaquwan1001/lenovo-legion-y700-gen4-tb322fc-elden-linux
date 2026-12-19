@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # backup-triage.sh — backup/ 去重与分级处置（默认 dry-run）
-# 依据: reports/backup-triage-20261118.md + versions/backup-manifest.tsv
+# 依据: archive/20261219-reports-old/backup-triage-20261118.md + versions/backup-manifest.tsv
 # 动作:
 #   dedup-hardlink  fw/tb322fc-edl 与 official-rom-15.10.259 逐字节相同文件 → 同 inode (ln, 同盘)
 #   delete-dup      boot_a-pre-uefi-20261108.img (== stock-259/boot_a.img, sha 相同)

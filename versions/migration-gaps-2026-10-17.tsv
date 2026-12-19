@@ -1,11 +1,11 @@
 # ⚠️MIGRATION-LOST 迁移缺口登记（2026-10-17 换机 xuqianhui1001→xuqianhui）
 # 列：path	status	impact	recovery	evidence
 # status: LOST（不可再生/代价高） / LOST-REDOWNLOADABLE（可重下） / EXPECTED-ABSENT（按决定清空） / RESTORED / RESTORED-ADAPTED
-build/	LOST	M1/M3 内核资产树+全部 worktree 丢失；M1-7.3 末态无树	按 reports/m1-rebase-7.3rc7-execution-20261013.md + patches/upstream/m1-2026-10-14/ 在 pristine 24a19b953e 上重放	目录不存在；.gitignore /build/
+build/	LOST	M1/M3 内核资产树+全部 worktree 丢失；M1-7.3 末态无树	按 archive/20261219-reports-old/m1-rebase-7.3rc7-execution-20261013.md + patches/upstream/m1-2026-10-14/ 在 pristine 24a19b953e 上重放	目录不存在；.gitignore /build/
 geekidos-linux refs vk87..vk126,m1/*,m3/*	LOST	现役内核线（含部署 vk94、m1-73/baseline tip c7da05b1d8）无提交对象	按 versions/vk-kernel-identity.tsv 的 src_sha 重建或从镜像重放	bundle 最新=vk86（2026-10-10，43 ref）
 out/*.img (vk42..vk126)	LOST	台架臂、在机镜像不可复跑	由 patches/ + patches/config-vkNN-* 重建；在机 b 槽(m1-baseline-f3)与 backup/HA2EXB0E 各留 1 份	仅 153 个 .manifest 在库
 logs/	LOST	reports 证据指针悬空（logs/bench-20261011, logs/ui-20261011）	原始日志不可重建	reports/TASKS 引用
-tools/	LOST	含 tools/wd-audio-test/（C6 音频取证工具）	按 reports/container-audio-20261011.md 重写	—
+tools/	LOST	含 tools/wd-audio-test/（C6 音频取证工具）	按 archive/20261219-reports-old/container-audio-20261011.md 重写	—
 edk2-gunyah,edk2-gunyah-qemu,edk2-aarch64-gunyah,mu_wide_platforms,uefi-firmware-backup	LOST-REDOWNLOADABLE	G1-29/C8 取证材料	重新 git clone	RESOURCES §1.6
 qdl,twrp,pkgs,pkgs-phosh,pkgs-x86,probe,flashing-bundle	LOST-REDOWNLOADABLE	工具与包缓存	重下/重装（rootfs/debs-manifest.txt 记版本）	—
 rootfs/alpine,rootfs/dl,rootfs/debs	LOST-REDOWNLOADABLE	rootfs 构建缓存与源码包	rootfs/build-rootfs.sh 重生成	—
@@ -17,6 +17,6 @@ mnt/Samsung/l2/dump-super.sh	RESTORED-ADAPTED	包内旧版指向 /home/xuqianhui
 boot_b(m1-baseline-f3)	RESTORED	2026-10-15 在机 boot_b = M1-7.3 功能基线	2026-10-17 ssh+dd 流式取回：backup/HA2EXB0E-16+512/boot_b-m1-baseline-f3-20261017.img，sha256 78a2beb1e0f4… 双端一致（= DEVICE §1.1 签名后 sha）	backup/HA2EXB0E-16+512/device-rescue-20261017/
 lib/modules/7.3.0-rc7-debug-ged6f232d10e3（1497 .ko）	RESTORED	设备侧模块树（相机/音频/WiFi 等全部 =m 驱动）	2026-10-17 流式 zstd tar 取回，tar 流 sha256 ee3f059b5eb2… 双端一致，解压 ko=1497	同上
 /usr/local/sbin + /root/q24bak + /etc/{init.d,modules-load.d,conf.d,modprobe.d} + /proc/config.gz	RESTORED	设备侧运维脚本与配置（cam-mode.sh、原版 cambistmclkcc/camcc .ko 等）	2026-10-17 device-config-20261017.tar.zst（502 KB / 207 项）	同上
-q28 现场（M1-7.3 坏发）	EVIDENCE	7.3-rc7 线首个完整 Q28 坏发现场	2026-10-17 dmesg 1835 行 + pm_genpd_summary + clk_summary	reports/device-rescue-and-q28-m1-badboot-20261017.md
-geekidos-linux refs vk87..vk126（可恢复部分）	RESTORED-PARTIAL	提交史仍不可再生；但补丁内容可再生	backup/kernel-git-repair-2026-10-10/elden-all-refs-pre-boundary.bundle（43 refs，含 q28/vk86）+ patches/upstream/{m1,m2,m3,m3-3,m3-4,m3-6,m4-camss} + patches/q28-*（22 枚）	reports/migration-rebuild-audit-20261017.md §2/§3
-out/*.img 重建可行性	AUDITED	config 可复原到 sha 级（153 manifest 含 config_sha256；patches/config-vk* 11 份 + fragment 8 份），但镜像哈希不可能一致 ⇒ 旧台架镜像 sha 不得再被引用	按 patches/config-daily-c1 + fragment-c1-iprule{,6} 重编并用 vk-identity.py 分配新号（不复用旧号）	reports/migration-rebuild-audit-20261017.md §3 R2
+q28 现场（M1-7.3 坏发）	EVIDENCE	7.3-rc7 线首个完整 Q28 坏发现场	2026-10-17 dmesg 1835 行 + pm_genpd_summary + clk_summary	archive/20261219-reports-old/device-rescue-and-q28-m1-badboot-20261017.md
+geekidos-linux refs vk87..vk126（可恢复部分）	RESTORED-PARTIAL	提交史仍不可再生；但补丁内容可再生	backup/kernel-git-repair-2026-10-10/elden-all-refs-pre-boundary.bundle（43 refs，含 q28/vk86）+ patches/upstream/{m1,m2,m3,m3-3,m3-4,m3-6,m4-camss} + patches/q28-*（22 枚）	archive/20261219-reports-old/migration-rebuild-audit-20261017.md §2/§3
+out/*.img 重建可行性	AUDITED	config 可复原到 sha 级（153 manifest 含 config_sha256；patches/config-vk* 11 份 + fragment 8 份），但镜像哈希不可能一致 ⇒ 旧台架镜像 sha 不得再被引用	按 patches/config-daily-c1 + fragment-c1-iprule{,6} 重编并用 vk-identity.py 分配新号（不复用旧号）	archive/20261219-reports-old/migration-rebuild-audit-20261017.md §3 R2

@@ -1,6 +1,6 @@
 # U6 — phoc `#385` / `#376`：单手可达性下拉 与 禁用边缘平铺（T29 U6）
 
-> **来源**：`reports/phosh-gestures-assessment-20261128.md` §4.3（#385/#376 行）、§5（P2）、§6（U6，标注「**部分**（需人目视确认诉求真实性）」）。
+> **来源**：`archive/20261219-reports-old/phosh-gestures-assessment-20261128.md` §4.3（#385/#376 行）、§5（P2）、§6（U6，标注「**部分**（需人目视确认诉求真实性）」）。
 > **状态**：**BLOCKED** —— 两件的「诉求真实性」都要用户/人手裁决，本 lane 不给结论、不推荐现在投。
 > **形态**：`World/Phosh/phoc` **issue 评论**（各一条，不合并；两个 issue 的关注者不同）。
 
@@ -12,7 +12,7 @@
 - 上游诉求 = 底缘下拉整屏（reachability / 单手可达）。本轮**无 MR**。
 - 我们的相关事实（**代码级，已核**）：phosh 的 overview 拖拽**只能从 home bar 起手**——
   `src/home.c:725,729` 设 `exclusive-zone`/`exclusive` = `PHOSH_HOME_BAR_HEIGHT`，`src/home.h:16` `= 15`（px）；
-  ⇒ 屏幕底部**任意位置**起划**不会**拉出 overview（`reports/phosh-gestures-assessment-20261128.md` §2.1 末尾「必读的使用面事实」）。
+  ⇒ 屏幕底部**任意位置**起划**不会**拉出 overview（`archive/20261219-reports-old/phosh-gestures-assessment-20261128.md` §2.1 末尾「必读的使用面事实」）。
   这与 #385 的「底缘整条可起手」正好是同一片地皮。
 
 ### U6b —— phoc `#376` `Allow to disable edge-tiling`
@@ -26,7 +26,7 @@
 | 项 | 现状 |
 |---|---|
 | home bar 可拖区 = 15 px | **有（代码级）**：`home.c:725,729` + `home.h:16`（本 lane 逐行核对 0.46.0） |
-| 底部任意位置起划不生效 | **有（推论 + 用户实测语境）**：`reports/phosh-gestures-assessment-20261128.md` §2.1；用户 2026-11-28 真机裁决「底部 home-bar 手势**保持 phosh 默认即可，是正常的**」（同报告 §9） |
+| 底部任意位置起划不生效 | **有（推论 + 用户实测语境）**：`archive/20261219-reports-old/phosh-gestures-assessment-20261128.md` §2.1；用户 2026-11-28 真机裁决「底部 home-bar 手势**保持 phosh 默认即可，是正常的**」（同报告 §9） |
 | 单手够不到顶部 / 需要 reachability | **无**：没有任何人（用户/我方）说过「够不到」。这条是**上游 issue 的诉求**，不是我们的 |
 | 边缘平铺干扰 | **无**：本机 `sm.puri.phoc auto-maximize=false`、`scale-to-fit=false`，**未观察过**平铺行为 |
 | 结论 | ⇒ #385 我们只能提供「phosh 侧可拖区只有 15 px」这条**代码事实**（对上游有用，但那属 **phosh**，不是 phoc）；#376 我们**无话可说** |
@@ -36,7 +36,7 @@
 **本项不改任何代码**（评论件）。若上游日后在 phoc 内建「底缘下拉」：
 - 识别点会在 `src/cursor.c` 触摸路径（与 `!829` 同族）；
 - 但**真正的动作**（把当前视图整体下移）在 phoc 里没有现成通路：`view->box` 只有 int 坐标 + 立即 damage
-  （`src/view.h:60-70`、`view_update_position()`），无补间（`reports/gesture-animation-feasibility-20261128.md` Finding 4，已复核）；
+  （`src/view.h:60-70`、`view_update_position()`），无补间（`archive/20261219-reports-old/gesture-animation-feasibility-20261128.md` Finding 4，已复核）；
 - ⇒ 若上游要做，成本 = 手势 + 一个新的「整体位移」通路，**不是**一个键的事。
 
 ## 4. 风险与兼容性
@@ -79,7 +79,7 @@ ssh elden 'gsettings get sm.puri.phoc auto-maximize; gsettings get sm.puri.phoc 
   ⇒ 我们若要发声，价值最高的一句是「phosh 侧目前只有 15 px 可拖区，phoc 侧若做整屏下移，
   两个手势会抢同一片底缘，建议先约定谁先吃」（跨仓协调信息，不是 feature request）。
 - #376：**phoc**（平铺逻辑在 `toggle-tiled-*` 键绑定/`view` 层，`src/keybindings.c` 注册表见
-  `reports/phosh-gestures-assessment-20261128.md` §1.3-D）；**与 wlroots 无关**（wlroots 无平铺概念）；**协议无关**。
+  `archive/20261219-reports-old/phosh-gestures-assessment-20261128.md` §1.3-D）；**与 wlroots 无关**（wlroots 无平铺概念）；**协议无关**。
 - 两件都**不该**在 phosh 解决（shell 拿不到别人的 toplevel 几何）。
 
 ### 门结论（三问合成 ⇒ 该不该投、按什么顺序）

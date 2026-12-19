@@ -57,7 +57,7 @@ phoc 有速度向量，mutter 用 SwipeTracker），而意图是唯一有跨栈�
 
 ## 为什么不是 keysym / 不是 xdg-shell 内嵌扩展
 
-1. **keysym（XF86Back 注入）**：否决，四条判据见 `reports/gesture-protocol-references-20261201.md` §2——
+1. **keysym（XF86Back 注入）**：否决，四条判据见 `archive/20261219-reports-old/gesture-protocol-references-20261201.md` §2——
    把意图降级成按键（丢 cancelled/availability）、按键盘焦点分发（收件人错）、
    职责倒挂（client 反过来猜这键是不是导航）、多客户端即崩。且 fd.o #343 note_3818255 中
    agx 明确 "1. is out of question"。
@@ -96,7 +96,7 @@ phoc 有速度向量，mutter 用 SwipeTracker），而意图是唯一有跨栈�
 - **不发的条件**（任一成立即不发，回 #343 里说明等待）：
   1. agx 未 ack XML 形状（我方已书面承诺 ack 后写 XML；#343 notes 末条仍是我方 12-01T01:44Z，无新回复）；
   2. #343 或 wayland-devel 出现同题竞争提案/已有 MR——投前查重须重跑（本轮查重快照见
-     `reports/t85-xdg-nav-rfc-20261201.md`，截至 2026-12-01 无同题 MR）；
+     `archive/20261219-reports-old/t85-xdg-nav-rfc-20261201.md`，截至 2026-12-01 无同题 MR）；
   3. XML 形状需改（如 per-toplevel vs per-surface 被 agx 重新质疑——note 3819264 曾问过）；
   4. 无法给出可运行原型承诺（纯 RFC 文本+无原型 = 大概率吃 "需要 evidence" 式回复）。
 

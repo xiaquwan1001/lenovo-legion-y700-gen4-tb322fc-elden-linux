@@ -10,10 +10,10 @@ thinking: high
 
 ## 先读
 - `TASKS/README.md` §7（M1–M9 状态）+ §4 T1/T5/T13
-- `reports/upstream-policy-20261013.md`（三问门/框架表/Q3 违例/下游隔离）
-- `reports/m3-series-plan-20261013.md`、`reports/m3-v3-binding-decision-20261019.md`、
-  `reports/m1-rebase-7.3rc7-execution-20261013.md`、`reports/b5-dsi-resoc-20261013.md`、
-  `reports/m5-dm-default-key-20261013.md`、`reports/q28-dispcc-20261022/README`（`patches/upstream/q28-dispcc-2026-10-22/`）、
+- `archive/20261219-reports-old/upstream-policy-20261013.md`（三问门/框架表/Q3 违例/下游隔离）
+- `archive/20261219-reports-old/m3-series-plan-20261013.md`、`archive/20261219-reports-old/m3-v3-binding-decision-20261019.md`、
+  `archive/20261219-reports-old/m1-rebase-7.3rc7-execution-20261013.md`、`archive/20261219-reports-old/b5-dsi-resoc-20261013.md`、
+  `archive/20261219-reports-old/m5-dm-default-key-20261013.md`、`reports/q28-dispcc-20261022/README`（`patches/upstream/q28-dispcc-2026-10-22/`）、
   `patches/upstream/m-gic-its-claim-20261024/README.md`
 - 邮箱只读：`scripts/read-mail-ustc.py --replies-only`（**禁止发信**，冻结中）
 

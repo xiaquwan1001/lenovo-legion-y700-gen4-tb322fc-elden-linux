@@ -1,6 +1,6 @@
 # tools/voice-stt — 语音输入 PoC（录音 → 本地 STT → 注入当前焦点）
 
-> 配套报告：`reports/voice-input-feasibility-20261129.md`（通路判定 / 引擎选型 / 实测数字 / 诚实边界）
+> 配套报告：`archive/20261219-reports-old/voice-input-feasibility-20261129.md`（通路判定 / 引擎选型 / 实测数字 / 诚实边界）
 > 状态（2026-11-29）：链路**各段单独实测通过**；「一句真人话 → 上屏」的整链**尚未跑**（缺一次用户说话）。
 
 ## 1. 链路

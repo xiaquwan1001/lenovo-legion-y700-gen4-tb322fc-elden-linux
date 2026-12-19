@@ -12,7 +12,7 @@
 #   1 = 归因到某个失败阶段（六类之一，见下面归因表）
 #   2 = 环境不可用（缺二进制 / vscreen 起不来 / 显示隔离断言失败 / APK 不存在）—— 不产出归因结论
 #
-# ★ 显示隔离（2026-12-04 事故后写死；背景见 reports/t105-atl-p1-20261204.md「隔离事故与纠正」）：
+# ★ 显示隔离（2026-12-04 事故后写死；背景见 archive/20261219-reports-old/t105-atl-p1-20261204.md「隔离事故与纠正」）：
 #   ATL 是 GTK4 程序，只要环境里留着 WAYLAND_DISPLAY（或指向 :0 的 DISPLAY），
 #   它就把窗口弹到**用户真实桌面**并抢焦点。所以：
 #     · 运行一律走 `vscreen exec <profile> -- env -u WAYLAND_DISPLAY -u DISPLAY <本脚本> --__inner …`
@@ -99,7 +99,7 @@ vs_display() {
 usage() { awk 'NR>1 { if (/^#/) { sub(/^# ?/, ""); print; next } exit }' "$0"; }
 
 # ATL 的库路径（三段缺一不可：art 自己的 lib64 缺 ⇒ libnativehelper.so 找不到，
-# 见 reports/t105-atl-p0-20261204.md §6.1）；dex2oat 必须在 PATH，否则 ATL 只 WARN 后退回解释器。
+# 见 archive/20261219-reports-old/t105-atl-p0-20261204.md §6.1）；dex2oat 必须在 PATH，否则 ATL 只 WARN 后退回解释器。
 ATL_LIBDIR="$ATL_PREFIX/lib/x86_64-linux-gnu"
 ATL_LD="$ATL_LIBDIR/art:$ATL_LIBDIR:$ATL_ART_OUT/lib64:$ATL_ART_OUT/lib:$ATL_PREFIX/lib"
 

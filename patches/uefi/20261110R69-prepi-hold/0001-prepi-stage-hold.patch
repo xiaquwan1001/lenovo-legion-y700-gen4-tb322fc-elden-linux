@@ -1,6 +1,6 @@
 Subject: [PATCH] PrePi: 入口/关键台阶上屏停留（P00 停 6 s、P10/P11 各停 3 s），给 flashed 形态一个肉眼硬判据
 
-2026-11-10R69 y700-elden（承接 PITFALLS #586/#589；判据缺口见 reports/uefi-p67-flash-trial-20261110.md §4）。
+2026-11-10R69 y700-elden（承接 PITFALLS #586/#589；判据缺口见 archive/20261219-reports-old/uefi-p67-flash-trial-20261110.md §4）。
 
 ## 为什么
 

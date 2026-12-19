@@ -19,7 +19,7 @@
 | **脚本** | `patches-userland/droidloom-vendor-probe-20261213/probe.sh`（+ `payload/droidloom-probe`、`README.md`） |
 | **工具链** | `debugfs`/`e2fsck`/`dumpe2fs`/`file`/`fdisk`（e2fsprogs 1.47.2）现成，**不需要 root、不需要 loop mount、不需要 simg2img**（镜像本身不是 sparse） |
 | **上游闸（本轮新返现，对 P1 有用）** | supervisor 启动前对 vendor 镜像只查两道：**非 sparse**、**偏移 1024+56=1080 处 ext4 magic**（`development.rs:173-185`、常量 `:32-34`）；演练镜像**两道都过** [实测-源码]+[实测-本机] |
-| **口径修正（推翻了旧记账）** | vendor 镜像是 **`loop,ro,nodev,nosuid` 只读挂载**（`development.rs:803` 传 `read_only=true` → `mount_image` `:1041-1058`），**不是**「本地生成的可写层」（`reports/droidloom-54-device-window-20261129.md:55` 的措辞过时）[实测-源码] |
+| **口径修正（推翻了旧记账）** | vendor 镜像是 **`loop,ro,nodev,nosuid` 只读挂载**（`development.rs:803` 传 `read_only=true` → `mount_image` `:1041-1058`），**不是**「本地生成的可写层」（`archive/20261219-reports-old/droidloom-54-device-window-20261129.md:55` 的措辞过时）[实测-源码] |
 | **新发现维护风险** | 上游 `packaging/install-runtime:104-108` 用 `diff -qr payload/images /var/lib/droidloom/images/current` 判「镜像可复用」；本地重打后**不再相等** ⇒ 下次上游升级会把 `current` 重指到包内全新镜像目录 ⇒ **本地重打被静默回退**（安全但需重做）。见 §4.2 |
 | **做了什么 / 没做什么** | 做了：镜像定位、fs 判定、复制、注入、fsck、全树逐件对账、交叉校验、回滚命令、**61 与 64 两个代次各跑一遍**（都 PASS）。<br>**收尾清理**：演练后已删 2×1.1 G 镜像副本与 64 代解包树（`out/droidloom-r91/vendor-r91-{base,probe}.img`、`out/droidloom-r91-64/src/`），保留 `11-summary.json`/`0*.tsv`/脚本；复跑用 `probe.sh` 重建，sha 见本表。<br>没做：**任何设备动作**；cell 冷启验证；VINTF xml / init rc / SELinux 的 cell 侧行为（§6 未验面） |
 

@@ -29,9 +29,9 @@
 ### 1.1a 面板熄屏的 SSH 唤醒（2026-11-26 加）
 
 - **判据**：idle 熄屏时 `dpms=On` / `bl_power=0` / `status=connected` **三条 sysfs 全指向「亮」**，`adb screencap` 也可能返回成功图（140 KB）⇒ **唯一判据 = 合成器出帧**（`grim` 成功且 PNG > 60 KB）。详见 `PITFALLS #735`。
-- **唤醒**：`ssh elden 'elden-wake'`（用户）或 `ssh elden-root 'touch /run/elden-wake.trigger'`（服务 `elden-wake.path`，enabled）。脚本 SSOT = `scripts/wake-screen.sh`（`--check` / `--selftest`）；报告 = `reports/panel-wake-service-20261126.md`。
+- **唤醒**：`ssh elden 'elden-wake'`（用户）或 `ssh elden-root 'touch /run/elden-wake.trigger'`（服务 `elden-wake.path`，enabled）。脚本 SSOT = `scripts/wake-screen.sh`（`--check` / `--selftest`）；报告 = `archive/20261219-reports-old/panel-wake-service-20261126.md`。
 - **纪律**：任何「取不到画面/复验失败」的结论之前，先唤醒再看一眼，否则会把熄屏误判成功能坏。
-- **设备侧命令口径（现役 Debian 13 trixie 根）**：哪些 Alpine/busybox 期写法已过时或**会打爆设备**（`wlr-randr --off` 让 phoc 退出、`pkill -f` 自匹配、`apk`/`rc-service`/`/root/glibc-rootfs` 废路径…）逐条审计 = `reports/in-device-stale-commands-audit-20261129.md`（有害 6 / 过时 9 / 废路径 4 组，含改法）。
+- **设备侧命令口径（现役 Debian 13 trixie 根）**：哪些 Alpine/busybox 期写法已过时或**会打爆设备**（`wlr-randr --off` 让 phoc 退出、`pkill -f` 自匹配、`apk`/`rc-service`/`/root/glibc-rootfs` 废路径…）逐条审计 = `archive/20261219-reports-old/in-device-stale-commands-audit-20261129.md`（有害 6 / 过时 9 / 废路径 4 组，含改法）。
 
 ### 1.1b 平板当开发终端（主机断电时的替代工作面，2026-12-08 加）
 
@@ -50,14 +50,14 @@
 - ★**2026-12-12 13:4x 复核（只读）**：`device-regression --quick` = **7P / 1F / 2S**，唯一 FAIL = `droidloom-cell-net.service`（G2 无 binder 的既有现象，非本轮引入；`droidloom.service` 仍假绿）；`/proc/bus/input/devices` = 8 个、`ydotoold` 单实例 0 重启；journal 3.1 G（跨 boot 累积），iio 本 boot 2.3 MB/h（debug drop-in 打在限速前）。读数 = `reports/iio-rate-and-phoc-inputbloat-20261212.md`、`reports/g2-open-items-20261212.md`。
 - ★**历史现态（2026-12-08 15:2x 父代理 `scripts/device-ctl ssh` 实测：`uname -r` + `sha256sum /dev/disk/by-partlabel/boot_b`，压过下面全部）**：在机 **vk200**（`boot_b` sha **`7bb214c4…2bb3bd`** = `out/boot-elden-vk200.img`；内核 `7.3.6-debug-vk189-suspend-ga6726a2def8f`；`systemctl --failed` 空；`uptime` 49 min、3 users）。**与 12-04 那条逐字同值**（12-04→12-08 未换核）；12-05..12-08 的设备面变化（`mtu 1400` 持久化待真重启验、`session-c1.scope` stop 90→15 s、github 域名 pin）属配置面，不改内核身份。
 - ★**历史现态（2026-12-04 19:5x 父代理 ssh 实测：`uname -r` + `sha256sum /dev/disk/by-partlabel/boot_b` 对 `versions/vk-registry.tsv` vk200 行）**：`boot_b` sha **`7bb214c4…2bb3bd`** = `out/boot-elden-vk200.img`（85 848 064 B，未签件 `4947b447…61cff5`）经 `flash-b.sh` 自签件；内核 **`7.3.6-debug-vk189-suspend-ga6726a2def8f`**（树 `build/replay-20261129/pristine-7.3.6` @ `a6726a2def8f` + fork-local `arm-smmu` preserve-mask 定宽补丁，`CONFIG_ARM_SMMU=y` builtin ⇒ `.ko` delta = 0）；`boot_id` = `78f20fa7-0ec6-4d41-a018-b4039433b47f`、`qbootctl` Active `_b`、`--failed`=0、`card0-DSI-1 connected`、`phoc`=1、`SMR mask … out of range` **0**（vk199 为 22）、`--quick` **8P/0F/2S**（2026-12-04 19:32 复核）。回滚件 = vk199（`out/boot-elden-vk199.img`）。
-- **历史（2026-11-29 21:0x 时为现态；在机 vk199 = 7.3.6 + Adreno 830v1）**：`boot_b` sha **`f2e66809…3b04`** = `out/boot-elden-vk199.img`（85 848 064 B，`90bbd750…f97f`）经 `flash-b.sh` 自签件；内核 **`7.3.6-debug-vk189-suspend-ga6726a2def8f`**（树 `build/replay-20261129/pristine-7.3.6` 分支 `chipid-44050001`，与 vk198 的 `563bea0f7` 只差 3 行 GPU chip id）；**`Vulkan device: Adreno (TM) 830v1`**（自编 Mesa `libgallium-26.1.6-1~bpo13+1.so` + `dpkg-divert` 2 处 + `apt-mark hold` 3 包；PITFALLS #781）；ramdisk 仍须全量（PITFALLS #780）。账 = `reports/vk199-5001-persist-20261129.md`、`versions/vk-registry.tsv` vk199 行；回滚件 = `out/boot-elden-vk198.img`、`bootslot-b/boot_b-device-20261129-vk197.img`。
+- **历史（2026-11-29 21:0x 时为现态；在机 vk199 = 7.3.6 + Adreno 830v1）**：`boot_b` sha **`f2e66809…3b04`** = `out/boot-elden-vk199.img`（85 848 064 B，`90bbd750…f97f`）经 `flash-b.sh` 自签件；内核 **`7.3.6-debug-vk189-suspend-ga6726a2def8f`**（树 `build/replay-20261129/pristine-7.3.6` 分支 `chipid-44050001`，与 vk198 的 `563bea0f7` 只差 3 行 GPU chip id）；**`Vulkan device: Adreno (TM) 830v1`**（自编 Mesa `libgallium-26.1.6-1~bpo13+1.so` + `dpkg-divert` 2 处 + `apt-mark hold` 3 包；PITFALLS #781）；ramdisk 仍须全量（PITFALLS #780）。账 = `archive/20261219-reports-old/vk199-5001-persist-20261129.md`、`versions/vk-registry.tsv` vk199 行；回滚件 = `out/boot-elden-vk198.img`、`bootslot-b/boot_b-device-20261129-vk197.img`。
 - **历史（2026-11-29 20:1x 时为现态；在机 vk198 = 7.3.6）**：`boot_b` = `998d7d64…`（= `out/boot-elden-vk198.img` 经 `flash-b.sh` 签名后的 96 MiB 件；未签件 sha `1edd2f3e…`，`versions/vk-registry.tsv` vk198 行已记账），`qbootctl` 槽 = `_b`；
-  内核 **`7.3.6-debug-vk189-suspend-g563bea0f74a5`**（日常线 = `build/replay-20261129/pristine-7.3.6` 分支 `baseline-736`，`patches/current-tree` 已指向该树；7.3.1 的 `build/daily` 降为历史树）；**chip id 仍是 `0x44050000`**（`0x44050001` 内核侧 2/2 可用但 Mesa 26.1.6 不认，见 `reports/vk198-736-persist-20261129.md` §1）；
+  内核 **`7.3.6-debug-vk189-suspend-g563bea0f74a5`**（日常线 = `build/replay-20261129/pristine-7.3.6` 分支 `baseline-736`，`patches/current-tree` 已指向该树；7.3.1 的 `build/daily` 降为历史树）；**chip id 仍是 `0x44050000`**（`0x44050001` 内核侧 2/2 可用但 Mesa 26.1.6 不认，见 `archive/20261219-reports-old/vk198-736-persist-20261129.md` §1）；
   `systemctl --failed` = 0、`phoc` 在、DSI-1 connected、`gen80000`×3 + `Loaded GMU firmware v5.1.25`、`remoteproc` 2 + `/dev/fastrpc-*` 3 + 声卡 2、`HasAccelerometer`=true、`wlan0` 有 IPv4、adb 在线、`version magic` 0 条、0 trace；`/lib/modules/7.3.6-debug-vk189-suspend-g563bea0f74a5` 1505 .ko（vermagic 对账 0 错）。
   **★7.3.6 基线件必须用全量 ramdisk**（`out/ramdisk-vk181-working.cpio.gz`，与 vk197 同件）：slim busybox initramfs 下 remoteproc 见不到 `/lib/firmware` ⇒ 无 ADSP/CDSP/传感器/声卡而桌面照常（PITFALLS #780）。回滚件 = `bootslot-b/boot_b-device-20261129-vk197.img`（`6341a981…`）。
 - **历史（2026-11-29 06:3x 时为现态；在机 vk197）**：`boot_b` = `6341a981…`（= `out/boot-elden-vk197.img` 经 `flash-b.sh` 签名件，`versions/vk-registry.tsv` vk197 行已记账），`qbootctl` = `_b` Active/Successful/Bootable 全 1；
   内核 `7.3.1-debug-vk189-suspend-g4da9a8b69fc8-dirty`（= vk195/vk196/vk197 同一 Image，DT 为 vk197 版）；**ADSP fastrpc 已在**（`/dev/fastrpc-adsp` + `fastrpc-cdsp`，vk197 的 DT `non-secure-domain` 生效）、传感器三属性 true（`HasAccelerometer`=true；`AccelerometerOrientation` 未 claim 时读 `undefined`，需图形会话 claim，ssh 里 `monitor-sensor` 报 `Sensor claim not allowed` 属会话策略）；
-  `/` = `/dev/sda17` 190 G / 25 G 已用（14%）/ `systemctl --failed` = **0 units**；`/dev/video*` **19** 个（iris 板级已开）；`iio-sensor-proxy 3.9-3elden`、phosh `9c01c259…`(+elden3)、phoc `500e32cd…`（2026-11-29 13:4x 现查；顶上 U3/U4 件）、**`libgmobile.so.0` = 自编 0.7.5 + `lenovo,elden` 面板条目 `1e425ddd…`**（2026-11-29 上机，`gresource list` 前缀 `/mobi/phosh/…`；回滚件 `/root/gmobile-backup-20261129/`，报告 `reports/gmobile-075-elden-deploy-20261129.md`）、**phosh-osk-stub `75e2a199…`**（2026-11-29 装 0001–0005 件，旧件留 `/usr/bin/phosh-osk-stub.bak-20261129` = `361e393b…`；**新件生效需下一次会话/OSK 重启**）、droidloomd `de0f1dca…`；传感器 unit `/etc/systemd/system/elden-sensorspd.service` = `9d7e4f64…`（2026-11-29 改 `Type=simple`，`PITFALLS #772`）。
+  `/` = `/dev/sda17` 190 G / 25 G 已用（14%）/ `systemctl --failed` = **0 units**；`/dev/video*` **19** 个（iris 板级已开）；`iio-sensor-proxy 3.9-3elden`、phosh `9c01c259…`(+elden3)、phoc `500e32cd…`（2026-11-29 13:4x 现查；顶上 U3/U4 件）、**`libgmobile.so.0` = 自编 0.7.5 + `lenovo,elden` 面板条目 `1e425ddd…`**（2026-11-29 上机，`gresource list` 前缀 `/mobi/phosh/…`；回滚件 `/root/gmobile-backup-20261129/`，报告 `archive/20261219-reports-old/gmobile-075-elden-deploy-20261129.md`）、**phosh-osk-stub `75e2a199…`**（2026-11-29 装 0001–0005 件，旧件留 `/usr/bin/phosh-osk-stub.bak-20261129` = `361e393b…`；**新件生效需下一次会话/OSK 重启**）、droidloomd `de0f1dca…`；传感器 unit `/etc/systemd/system/elden-sensorspd.service` = `9d7e4f64…`（2026-11-29 改 `Type=simple`，`PITFALLS #772`）。
   **本轮设备发生过一次整机复位**（2026-11-29 06:0x，由 `remoteproc0 stop` 触发，`PITFALLS #773`）：复位后自愈（`--failed` 空、cell `Android is ready`、greetd/phosh 会话回来、传感器 attach 成功）；从此 boot 起 `hexagonrpcd-patched` 常驻（`SubState=running`、`NRestarts=0`）。
   **注意**：本节以下「在机 vk192」等条目 = 历史时点（2026-11-20 及更早），不再是现态；`Waydroid` 现态 = **未初始化**（`waydroid status` = not initialized，G2 主路线已改 droidloom）。
 - **历史（2026-11-20 23:10 时为现态；在机 vk192）= b 槽主启 Linux（开关机可重复验证）+ PC 声音默认转发到平板**：
@@ -88,10 +88,10 @@
   ⟪历史定界（2026-11-19 13:20 之前）⟫ ~~`ath12k` MHI `-110`、无 `/dev/fastrpc-adsp`、`snd-sc8280xp` deferred（均 ADSP/GPR 未就绪）~~ —— 该三项已随 `apt install udev` 全部消失（见本条上文），此处仅作定界前记录。
   **旧 `linux17` 根 fs 已确认丢失**（EDL 6 点采样全零，成因 = 原厂 `userdata` 覆盖 + `fastboot -w`），故本次为重建而非恢复。
   安卓面（2026-11-19 21:5x 更新）：a 槽 = **已回刷 v1 精简件**（`super_min.img`，读回 `e3d0d26f…` 逐字节一致；`boot_a`/`init_boot_a`/`vendor_boot_a` = 原厂，`vbmeta_a` = 自签 Flags=1）；
-  **上机 3 发均未进桌面**（v3 卡 ZUXOS 动画；另两发卡 logo 后掉电，但当时 `misc` BCB = `boot-recovery` ⇒ 很可能启的是 recovery，不作数）；Linux（b 槽 + `linux17`）全程未受影响，现居 Linux。详见 `reports/android-slim-v3-20261119.md` §7。
+  **上机 3 发均未进桌面**（v3 卡 ZUXOS 动画；另两发卡 logo 后掉电，但当时 `misc` BCB = `boot-recovery` ⇒ 很可能启的是 recovery，不作数）；Linux（b 槽 + `linux17`）全程未受影响，现居 Linux。详见 `archive/20261219-reports-old/android-slim-v3-20261119.md` §7。
   **设备不需要送修**（「ABL 内存类硬件故障 / 全原厂态等送修」= 已作废口径，2026-11-19 标废）：真因 = 非原厂 GPT（11-17 19:2x 单变量定因），
   此后设备连续三次真实上机（11-17 20:0x 完整起 Android 16 / 11-18 19:0x 最小安卓包 / 11-19 深夜本最小根）⇒ 硬件无故障证据。
-  旧送修单仅作历史存档：`DEVICE/service-repair-note-20261117.md` 顶部作废块；对照表 `reports/device-status-20261119.md`。
+  旧送修单仅作历史存档：`DEVICE/service-repair-note-20261117.md` 顶部作废块；对照表 `archive/20261219-reports-old/device-status-20261119.md`。
 - **历史：在机 = 持久化的 `vk192`（2026-11-16）**：`uname -r` = `7.3.1-debug-vk189-suspend-00005-g4bdf1711b5c0`
   （= `build/daily` HEAD `4bdf1711b5` + tag `vk192`；内核 payload `0a55e52c…`，dtb `89c9336d…`，ramdisk `3282ae6c…`）。
   **持久件 = `boot_b` 自签 `vk192`**（`bootslot-b/boot_b.img` = 96 MiB，分区读回 sha `06c081ca…`，空载件 `out/boot-elden-vk192.img` = `bdf47f5f…`）；
@@ -99,11 +99,11 @@
   **模块树 = 1510 个 `.ko` 已部署 `/lib/modules/7.3.1-debug-vk189-suspend-00005-g4bdf1711b5c0`**（新 UTS ⇒ 整套重编，不能沿用 vk190 那套）。
   **判据（本轮全绿，2026-11-16）**：`bound ae94000.dsi` + `[drm] fb0` / `wlp1s0` UP（ustcnet）/ `/dev/fastrpc-adsp` + `qrtr-lookup` 的 `400 Snapdragon Sensor Core service` /
   SensorProxy `HasAccelerometer/HasProximity/HasAmbientLight = true` / Waydroid + zramswap active / s2idle `rtcwake -m mem -s 45` **3/3 rc=0（`suspend_stats` fail=0）**。
-  **★2026-11-28 状态更正（本轮实测）**：Waydroid **已不在初始化状态** —— `waydroid status` = `Waydroid is not initialized`、`/var/lib/waydroid/images` 不存在（`waydroid-container.service` 仍 running、`lxc 6.0.4` 在位）；恢复需 `waydroid init` + 回刷 `vendor.img` + 三套自编 HAL 重部署（`reports/best-state-and-gap-20261122.md` A7；口径与成本见 `reports/android-compat-route-decision-20261128.md` J3）。同日在机安卓侧唯一可用 runtime = **droidloom `cell u1001`（`Android is ready`，6 个应用）**。
+  **★2026-11-28 状态更正（本轮实测）**：Waydroid **已不在初始化状态** —— `waydroid status` = `Waydroid is not initialized`、`/var/lib/waydroid/images` 不存在（`waydroid-container.service` 仍 running、`lxc 6.0.4` 在位）；恢复需 `waydroid init` + 回刷 `vendor.img` + 三套自编 HAL 重部署（`archive/20261219-reports-old/best-state-and-gap-20261122.md` A7；口径与成本见 `archive/20261219-reports-old/android-compat-route-decision-20261128.md` J3）。同日在机安卓侧唯一可用 runtime = **droidloom `cell u1001`（`Android is ready`，6 个应用）**。
   **本版内容 = pstore/ram 守卫**（拒绝与 initrd 重叠的 ramoops zone，两枚提交 `5c72e9e838`+`4bdf1711b5`，上游已投 3×250）。
-  证据 `reports/device-session-20261116-vk192.md`、`reports/pstore-ram-initrd-guard-20261116.md`。
+  证据 `archive/20261219-reports-old/device-session-20261116-vk192.md`、`archive/20261219-reports-old/pstore-ram-initrd-guard-20261116.md`。
   - 历史：`vk191` 曾以 **RAM 启动**（`fastboot boot`，kernel/dtb 同 vk190、仅 ramdisk 换成立即 SN 版）在机 2026-11-13→11-16；
-    其判据与证据见 `reports/device-session-20261113-vk191.md`（现役已换成 vk192，那条仅供沿革）。
+    其判据与证据见 `archive/20261219-reports-old/device-session-20261113-vk191.md`（现役已换成 vk192，那条仅供沿革）。
   - `boot_a` **未动** = UEFI 干净世代 `pc1`（分区 sha `1ca2b8e69167…`，件 `out/r21-sbstop-pc1/uefi-preamblec1-r1.img` `40d43397…`，**目录已删**（2026-11-16 清理，sha 复核 = `reports/disk-cleanup-20261116.md`））；
     要用 UEFI 路先显式 `fastboot set_active a`（该槽 `unbootable=yes` 的历史口径见下方 11-09/11-10 块）。
     **槽属性现态（2026-11-16 14:06 现查，`slot-attr.py show`）**：`boot_a` retry=7 succ=1 active=1 unbootable=0（本轮 a 槽暖启成功 7↓6 → **`mark-successful a` 回 7/1**，不会再递减）；`boot_b` retry=6 succ=1 active=0 ⇒ 已回 `_b`（14:07:48 = 16 s 到 SSH）。
@@ -128,12 +128,12 @@
     （`TB322FC_CN_OPEN_USER_Q00041.1_W_ZUXOS_1.5.10.259_ST_260611`、`sys.boot_completed=1`、slot `_a`、`verifiedbootstate=orange`）。
     真因 = **非原厂 GPT**（LUN0 改名/多出 `linux17`+`eldenesp`、LUN4 槽属性非 stock）；只写 88 KiB GPT 就把「全镜像 `Device Error`」变成「ABL 真的去启动」⇒ **硬件判读全部作废，送修单作废**。
     Linux 侧：`linux17` 条目/槽镜像/ESP 已被原厂件覆盖，但 `linux17` 的 ext4 数据物理上保留在 LBA `73277435`（192 GiB）⇒ 重建走 `RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md` §3 S3a（先重建条目、不格式化）。
-    本节下面「在机 vk192」的描述 = **历史时点**（2026-11-16），不是现态；取证 = `reports/bl-stuck-20261118-forensics.md` §7。
+    本节下面「在机 vk192」的描述 = **历史时点**（2026-11-16），不是现态；取证 = `archive/20261219-reports-old/bl-stuck-20261118-forensics.md` §7。
 
     **★★历史（19:36 T2 之前）：设备卡 BL，进不了系统（镜像/分区当时是清白的）**：
     **至今（2026-11-17 18:05）已把“软件层”排到底：全量刷回原厂引导固件 39 分区（设备端 sha256 39/39 == 官方 259 件）+ A/B 双槽原厂 `boot/vbmeta/dtbo`，冷起仍落 fastboot；
     连原厂 `boot_b.img` 与 1 MiB 自制合法 boot.img 的 `fastboot boot` 也都是 `Device Error` ⇒ 失败点固定在 ABL 的 load/authenticate，与 flash 内容无关。
-    全账 = `reports/bl-stuck-20261117-device-window.md` §7/§8；历史案例与决策树 = `reports/bl-history-and-playbook.md`。
+    全账 = `archive/20261219-reports-old/bl-stuck-20261117-device-window.md` §7/§8；历史案例与决策树 = `archive/20261219-reports-old/bl-history-and-playbook.md`。
     18:53 时点态 = `current-slot=a`、`unbootable:a/b=no/no`、`retry=a7/b6`；那一时点“非原厂物只剩 GPT 里的 `linux17`/`eldenesp`”一句 **自 19:2x T1 写回原厂 GPT 后已失效**（条目消失、ext4 数据仍留在 LBA `73277435`）。
     回退到 Linux 件：`bootslot-b/boot_b.img`（`06c081ca…`）+ `backup/vbmeta_b-20261110.img`（`e974ebab…`）+ `out/dtbo-dummy.img`；引导固件旧值 dump = `backup/HA2EXB0E-16+512/dev-dump-20261117/`。
     原 11-17 上午现态（活沿革，留作对照）：
@@ -142,12 +142,12 @@
     （自研 `out/boot-elden-vk192.img` 与 11-14/15 实测能起的 `out/r21-sbstop-pc1/uefi-preamblec1-r1.img` `40d43397…`（已删，sha 见上））**3/3 同错**（`Load Error`）；
     `fastboot reboot` 与 EDL `reset` 都 20 s 内落回 fastboot。⇒ **镜像/分区/固件已由 11-16 夜 EDL+`qdl` 双工具逐项对账为台账值**
     ⇒ 剩下 ABL 载入/认证通路（**未定因**；18:5x 复核后不再定为硬件，`poke` 那条证据已撤回）。
-    全账 = `reports/bl-stuck-20261116.md` §9；按全局规则 12 已上交 `~/hw-stability/evidence/inbox/20261117-y700-elden-bl-load-error/`，**项目内不深挖**。
+    全账 = `archive/20261219-reports-old/bl-stuck-20261116.md` §9；按全局规则 12 已上交 `~/hw-stability/evidence/inbox/20261117-y700-elden-bl-load-error/`，**项目内不深挖**。
     恢复动作（代价升序，下次设备窗口）：① 长按 10 s 全断电→只按电源；② 充到 >3.7 V 再试；③ EDL 分块同值重刷 `xbl`/`abl`/`boot_b`；④ EDL 全量刷 stock（`backup/stock-259`）。
     **2026-11-17 15:22 复测（零写盘，只 `getvar`）**：`battery-voltage:3425`、`battery-soc-ok:no`、`factory-mode:1`、`off-mode-charge:1`、`unlocked:yes`、`variant:SM8 UFS`。
     **★但电量已不作为判据（用户 16:0x 定：fastboot 下 UI 看不到电量、也测不到协商充电速率 ⇒ 不读/不推/不作阻塞理由）**；
     同一窗口 `logfs` 里 ABL 自报 `VBAT: 3899mV`——**★18:5x 复核：这条不能用**（logfs 只存成功交接段 `#485`/`#594`，该读数属过去某次成功启动；活值 `battery-voltage` 3425 mV@15:22 → **3571 mV@18:53**、`battery-soc-ok:no` 未变）⇒ 充电通路未排除但不得当阻塞理由。
-    **★2026-11-17 16:02–16:50 第二次设备窗口（全账 = `reports/bl-stuck-20261117-device-window.md`）：仍未恢复，已按 AGENT-OPS 停手保留现场。**
+    **★2026-11-17 16:02–16:50 第二次设备窗口（全账 = `archive/20261219-reports-old/bl-stuck-20261117-device-window.md`）：仍未恢复，已按 AGENT-OPS 停手保留现场。**
     本轮 **11 次启动尝试**（`continue` ×4 / `boot` ×5 / EDL `reset` 冷起 ×3）全败，且**失败串自变**：
     `Failed to load image from partition: Device Error` ↔ `Failed to load/authenticate boot image: Load Error` ↔ `… Device Error`
     ⇒ 「同错逐字相同」的旧口径被推翻。**新增排除 10 条**：镜像内容（qdl `06c081ca…`）与写路径、GPT（5 LUN 全解析）、
@@ -157,7 +157,7 @@
     ⇒ 11-17 18:5x 复核：**「剩下强候选 = 运行期加载/内存通路（疑似硬件）」这条判读撤回**（DRAM 侧被自证反驳、错误串自变 = `#482` 已知特性、`poke` 无正控 + `#486` 门控），结论改 **未定因**；已按规则 12 追加证据到
     `~/hw-stability/evidence/inbox/20261117-y700-elden-bl-load-error/MANIFEST.md`，**项目内不深挖**。
     本轮写操作只有两类且已复原：`--set-active` 来回（终态 `b`）、`flash boot_b` 同一内容件（读回 `06c081ca…` 不变）。
-    下一步（需人）：① 长按 15–20 s 完全断电→等 10 s→只按电源（不插 USB）；② 分级刷机预案 **A/B/C**（用户亲自刷，全量 dry-run 已验：73 分区 / 15.6 GiB / 78 patch）见 `reports/bl-stuck-20261118-forensics.md` §4；③ 或改「Android 优先」恢复可用系统。
+    下一步（需人）：① 长按 15–20 s 完全断电→等 10 s→只按电源（不插 USB）；② 分级刷机预案 **A/B/C**（用户亲自刷，全量 dry-run 已验：73 分区 / 15.6 GiB / 78 patch）见 `archive/20261219-reports-old/bl-stuck-20261118-forensics.md` §4；③ 或改「Android 优先」恢复可用系统。
 
     **换下件 = 验证用嵌入菜单 GRUB `cc6391b3…`**（11-16 11:45 装，两臂 G1/G2 对照 + D + reboot/poweroff），已备份 `BOOTAA64.EFI.daily-v8-20261116.bak`（注意：备份名取的是**新件** tag，内容 = cc6391b3）。
     **换件前实际在役件 = `92a4d8b2…`**（9.5 MB GRUB，11-15 23:01 装、此前 `DEVICE` 未记录 → 本轮补登），已备份 `BOOTAA64.EFI.grub-fixr2-20261116.bak`；
@@ -176,7 +176,7 @@
     `/boot/initrd.img` = `3282ae6c…`（64 595 425 B，11-12 起未动）、`/boot/elden.dtb` = `84c2e0bf…`（含 ramoops）、`/boot/elden-noramoops.dtb` = `818f4d85…`。
   - **上机通道口径（新，`PITFALLS #650`）**：进 fastboot 用 `ssh elden-root 'sync; reboot bootloader'`，
     **不要**用 `scripts/to-fastboot.sh --boot`（暖复位后立刻 `fastboot boot` 实测黑屏+崩坏，同镜像 systemd 路径一次过）。
-  - **★2026-11-16 新增 `fake-hwclock`（时间基线）**：硬件 RTC **不可写**（`hwclock -w` ⇒ `ioctl(RTC_SET_TIME) … 没有那个设备`，`/sys/class/rtc/rtc0` 恒停在 1970-01-08 起算），此前每 boot 的早期 journal/日志全落在假钟上（watchdog 日志 162/170 行时间戳不可信）。现装 `fake-hwclock`：`fake-hwclock-load.service` + `fake-hwclock-save.timer` 均 enabled，`/etc/fake-hwclock.data` 定时落盘，开机即恢复系统时间。**取证口径**：仍以 `boot id + short-monotonic` 为主，时间戳只作旁证。→ `reports/q28-DOSSIER.md` §t-2 的 T1
+  - **★2026-11-16 新增 `fake-hwclock`（时间基线）**：硬件 RTC **不可写**（`hwclock -w` ⇒ `ioctl(RTC_SET_TIME) … 没有那个设备`，`/sys/class/rtc/rtc0` 恒停在 1970-01-08 起算），此前每 boot 的早期 journal/日志全落在假钟上（watchdog 日志 162/170 行时间戳不可信）。现装 `fake-hwclock`：`fake-hwclock-load.service` + `fake-hwclock-save.timer` 均 enabled，`/etc/fake-hwclock.data` 定时落盘，开机即恢复系统时间。**取证口径**：仍以 `boot id + short-monotonic` 为主，时间戳只作旁证。→ `archive/20261219-reports-old/q28-DOSSIER.md` §t-2 的 T1
   - **★2026-11-13 夜已部署的资源采样器**：`/usr/local/sbin/suspend-resource-sample.sh`（sha256 前 16 = 现查 `sha256sum`）+
     `elden-resource-sample.timer`（30 min，`OnBootSec=5min`）⇒ 追加写 `/var/lib/elden/suspend-resource.tsv`（TSV 表头 20 列）。
     **判据**：`systemctl is-active elden-resource-sample.service` 应很快回 `inactive`（oneshot）；TSV 行数随时间增长。
@@ -208,9 +208,9 @@
 - **Linux 侧提交的唯一入口 = `../TASKS/README.md` §7**（原沿革尾部条，随沿革搬家后在此保留指针）。
 - **沿革：2026-10-15 晚 M1-7.3 模块树补齐 / vk127 重放冷起 + `boot_b` 刷写验收 / 2026-10-10 Q28 离线快照** → `sessions/2026-11-19-§1.1历史快照三轮下沉.md` §B（逐字未改，历史值）。其中仍有效的构建侧两条硬规则 = **必带 `ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-`** + **必 `export LOCALVERSION=`**（裸 `make` 会静默删 `ARCH_QCOM`；多一个 `+` 则上机被拒，`PITFALLS #282–#284`）。
 - **主机串口 logger** = `python3 scripts/serial-tap.py --port /dev/ttyACM0 --out logs/serial-<ts>.log`（一次 open 长期持有 + select，pid `/tmp/serial-tap.pid`，常驻；主机重启需重跑）。⚠ `scripts/serial-logger.sh` 已从取证序列退场（`cat` 循环 open/close 狂抖、真数据 0 行，`PITFALLS` #622）。**判 Q28 显示不能只靠串口 logger**（重连会漏 0–20 s，盖住 NOCARD 的 0.86 s 现场），须 SSH 读全 dmesg + 查 `card0`。
-- ★**2026-10-17 晚：相机 AE 正解 = libcamera 侧 sensor helper（用户态，与内核 UTS 无关）**：设备 `/usr/lib/libcamera/ipa/ipa_soft_simple.so` 已换成自编版（含 `s5kjns`/`gc08a8` 的增益模型 + 黑电平 4096；主机交叉编译，配方 `reports/camera-ae-helper-20261017.md` §2），原包备份 `/root/ipa-bak-20261017/`。**相机驱动 `.ko` 保持原版**（增益码语义未改，`/root/cam-ko-bak-20261017/` 里的补丁版只属 vk127 目录、未使用）。相机栈仍需 `CAM_FORCE=1 camera-modules-load.sh` 手动加载（cmdline `elden_nocamera=1`）。
+- ★**2026-10-17 晚：相机 AE 正解 = libcamera 侧 sensor helper（用户态，与内核 UTS 无关）**：设备 `/usr/lib/libcamera/ipa/ipa_soft_simple.so` 已换成自编版（含 `s5kjns`/`gc08a8` 的增益模型 + 黑电平 4096；主机交叉编译，配方 `archive/20261219-reports-old/camera-ae-helper-20261017.md` §2），原包备份 `/root/ipa-bak-20261017/`。**相机驱动 `.ko` 保持原版**（增益码语义未改，`/root/cam-ko-bak-20261017/` 里的补丁版只属 vk127 目录、未使用）。相机栈仍需 `CAM_FORCE=1 camera-modules-load.sh` 手动加载（cmdline `elden_nocamera=1`）。
 - `CONFIG_LOCALVERSION` 一变，相机 20 个 `.ko` 必须整套重编（vermagic 耦合）；vk50 起模块化后驱动可单独重编。
-- **容器（Waydroid）侧在机资产（2026-10-13，TASKS C10 三期）**：`/var/lib/waydroid/images/vendor.img` 已**固化**自编 AIDL V2 vibrator HAL（`/vendor/bin/hw/android.hardware.vibrator-service.elden` + rc + vintf fragment）与静态 RRO `EldenVibrationOverlay`（`/vendor/overlay`，把 Settings 振动强度档位 1→3）；运行期只剩宿主 daemon `elden-hapticd`（systemd 单元 `elden-hapticd.service`，源 `packaging/elden-userland/out/units/systemd/`；Alpine 期为 OpenRC + `/etc/conf.d`）与一条 `sys/class/leds` 桥挂载。**回退镜像** `/var/lib/waydroid/images/vendor.img.bak-elden-haptics-20261013-115055`；复现 `scripts/waydroid-haptics-bake-patch.py` + `bake-vendor.sh`（2026-11-20 注：`bake-vendor.sh` 全仓已无此件，`find . -name bake-vendor.sh` 空；镜像 sha256 账见 `versions/out-images-sha256-20261105.tsv`）；细节 `reports/waydroid-haptics-20261013.md`、踩坑 `PITFALLS #232–#246`。 **★2026-10-29**：当前在机 `vendor.img` = **打过 camera gralloc 布局修复补丁**的版本（`/lib64/hw/camera.device@3.{4,5,6}-external-impl.so` + `provider@2.{4,5}-external.so` 五个文件替换，镜像 sha256 `82769ed6…`，其余字节与 10-19 镜像相同）；该次推送前的回退件 = `/var/lib/waydroid/images/vendor.img.bak-l1d-20261029-103701`。
+- **容器（Waydroid）侧在机资产（2026-10-13，TASKS C10 三期）**：`/var/lib/waydroid/images/vendor.img` 已**固化**自编 AIDL V2 vibrator HAL（`/vendor/bin/hw/android.hardware.vibrator-service.elden` + rc + vintf fragment）与静态 RRO `EldenVibrationOverlay`（`/vendor/overlay`，把 Settings 振动强度档位 1→3）；运行期只剩宿主 daemon `elden-hapticd`（systemd 单元 `elden-hapticd.service`，源 `packaging/elden-userland/out/units/systemd/`；Alpine 期为 OpenRC + `/etc/conf.d`）与一条 `sys/class/leds` 桥挂载。**回退镜像** `/var/lib/waydroid/images/vendor.img.bak-elden-haptics-20261013-115055`；复现 `scripts/waydroid-haptics-bake-patch.py` + `bake-vendor.sh`（2026-11-20 注：`bake-vendor.sh` 全仓已无此件，`find . -name bake-vendor.sh` 空；镜像 sha256 账见 `versions/out-images-sha256-20261105.tsv`）；细节 `archive/20261219-reports-old/waydroid-haptics-20261013.md`、踩坑 `PITFALLS #232–#246`。 **★2026-10-29**：当前在机 `vendor.img` = **打过 camera gralloc 布局修复补丁**的版本（`/lib64/hw/camera.device@3.{4,5,6}-external-impl.so` + `provider@2.{4,5}-external.so` 五个文件替换，镜像 sha256 `82769ed6…`，其余字节与 10-19 镜像相同）；该次推送前的回退件 = `/var/lib/waydroid/images/vendor.img.bak-l1d-20261029-103701`。
 
 ### 1.2 固件清单与通路（"正常驱动原厂全部固件"的分解）
 
@@ -272,7 +272,7 @@ vendor 板上 SMB1501 是 `qcom,smb1501@68`/`@69`（`backup/stock-elden/elden.dt
 **归入远期项**，当前不作为任何任务的前置。
 
 **接法候选**：要「数据 + 快充」同时成立，历史候选接法 **PD 插长边、数据线插短边**；「数据+充电并存」已于 2026-10-30 反向接法实测（见下条），**仅热切换/启动期仲裁**未验证（`TASKS` §7 M3-1）。
-详细采样日志与判据表 = `../reports/usb-dual-port-test-protocol-20261029.md` §8。
+详细采样日志与判据表 = `../archive/20261219-reports-old/usb-dual-port-test-protocol-20261029.md` §8。
 
 **2026-10-30 反向接法实测**：用户接短边数据线、长边充电线；SSH 数据链路可用，两 UCSI online，`.01` 报 PD，`.02` 报 Type-C；六次采样中电池显示 100%、Charging、约 1.86–1.95 A，`qcom-battmgr-usb` 约 8.81–8.87 V / 1.46–1.62 A（标识 SDP 与 PD 报告不一致，归属未证实）。因此本次只证明**同时有数据和充电**，不证明快充功率、充电器端实际输入或长期稳定性。原「需 M3-1 仲裁才有数据」作为本接法的必需条件被当前观察推翻，启动时与热切换行为仍待区分；证据 `../reports/artifacts/usb-reverse-20261030/snapshot.txt`。
 
@@ -282,7 +282,7 @@ vendor 板上 SMB1501 是 `qcom,smb1501@68`/`@69`（`backup/stock-elden/elden.dt
 
 | 场景 | 按键 | 证据 |
 |---|---|---|
-| GRUB 2.14 菜单 | **音量上 / 音量下 = 上下移动高亮**；**电源键 = 确认启动** | 用户 2026-11-08 实测（`reports/uefi-grub-esp-handoff-wall-20261108.md` §2b） |
+| GRUB 2.14 菜单 | **音量上 / 音量下 = 上下移动高亮**；**电源键 = 确认启动** | 用户 2026-11-08 实测（`archive/20261219-reports-old/uefi-grub-esp-handoff-wall-20261108.md` §2b） |
 | 超时 | `grub.cfg` 里 `set timeout=8` ⇒ 8 s 后自动选第一项 | 同上 |
 
 ⇒ 后续任何「启动菜单」方案（沿用 GRUB 或自写 loader）都以这组按键为输入契约：**不需要键盘，也不需要触摸**。
@@ -291,7 +291,7 @@ vendor 板上 SMB1501 是 `qcom,smb1501@68`/`@69`（`backup/stock-elden/elden.dt
 
 ### 1.6 设备当前可用性与下一步上机判据（2026-11-19 立）
 
-> **结论：设备可用，不需要送修；离线≠坏机。** 判据与全账 = `reports/device-status-20261119.md`。
+> **结论：设备可用，不需要送修；离线≠坏机。** 判据与全账 = `archive/20261219-reports-old/device-status-20261119.md`。
 > 这一节存在的理由：本仓曾有一轮（2026-11-17 上午）把「ABL load/authenticate 失败」读成硬件故障并起草送修单，
 > 18:5x 判读撤回、19:2x 单变量定因 = **非原厂 GPT**。为防止该口径回流，此处固化为「怎么判在线 / 下一步跑什么 / 哪几件是人的动作」。
 
@@ -330,7 +330,7 @@ timeout 10 ssh -o BatchMode=yes -o ConnectTimeout=5 root@192.168.7.1 'uname -r' 
 ### 1.7 安卓 / Linux 共存分区契约（2026-11-19 立，★先读这条再动任何写操作）
 
 > 一句话：**Android 住前段（`super` + `userdata`），Linux 住后段（`linux17`），`boot_a` 归 Android、`boot_b` 归 Linux；
-> 谁都不许改对方那段的起点。** 判据与全账 = `reports/android-slim-v3-20261119.md` §1；脚本 = `scripts/android-linux-coexist-check.py`。
+> 谁都不许改对方那段的起点。** 判据与全账 = `archive/20261219-reports-old/android-slim-v3-20261119.md` §1；脚本 = `scripts/android-linux-coexist-check.py`。
 
 | 分区 | LBA（4096 B/扇区） | 大小 | 归属 |
 |---|---|---|---|
@@ -346,7 +346,7 @@ timeout 10 ssh -o BatchMode=yes -o ConnectTimeout=5 root@192.168.7.1 'uname -r' 
 - 判据只认读回：EDL `read` + `sha256sum` 与主机件相等，不接受「传输完成」。
 
 **现态（2026-11-19 21:5x）**：契约 rc=0（三段 LBA 逐字节一致、16 条目两两不重叠、无 `linux`/`elden-super`/`elden-data` 单分区）；
-`super` 现为 **v1 精简件**（`e3d0d26f…`，8481.5 MiB；v3 件 `51eae107…` 已读回验证但卡 ZUXOS 动画，暂不采用）；`linux17`/`userdata`（已 erase，raw 未格式化）/`boot_b` 状态见 `reports/android-slim-v3-20261119.md` §7。
+`super` 现为 **v1 精简件**（`e3d0d26f…`，8481.5 MiB；v3 件 `51eae107…` 已读回验证但卡 ZUXOS 动画，暂不采用）；`linux17`/`userdata`（已 erase，raw 未格式化）/`boot_b` 状态见 `archive/20261219-reports-old/android-slim-v3-20261119.md` §7。
 
 ---
 
@@ -405,7 +405,7 @@ timeout 10 ssh -o BatchMode=yes -o ConnectTimeout=5 root@192.168.7.1 'uname -r' 
 | `backup_lba` | `61390847` | **`123871231`**（现 dump；头 0x20 处 8B LE） | `gpt-dump.sh` 会打印 |
 | `userdata` | 211.4 GiB | **256.7 GiB**（手术后；first=5972392 last=73277434） | `gpt-surgery-tb322fc.py list` |
 | `linux17` | （已删） | **192.0 GiB**（idx16，first=73277435 **last=123609082**，`/dev/sda17`；★2026-10-31 删 `linux18` 后并回，见 §3.3。本表其余列仍为 **2026-10-03 快照**，当时 `linux17` = 193.0 GiB / last=123871226） | 同上（**写前一律以 `scripts/gpt-surgery-tb322fc.py list` 实测为准**） |
-| `eldenesp`（ESP） | — | **512 MiB**（idx17，first=123609088 **last=123740159**，EFI System，`/dev/sda18`；2026-11-08 在**尾部空闲区纯追加**，未动任何已有分区，见 `reports/uefi-grub-esp-handoff-wall-20261108.md`）。**现役内容以 `DEVICE/README.md` §1.1 为准**（2026-11-14 现查：`/EFI/BOOT/BOOTAA64.EFI`=`244c5f65…` v3b-bigfont GRUB 嵌入菜单版、`/EFI/elden/Loader.efi`=`6e51fc60…` r73、`/boot/boot.img`=vk190 `54e84588…`、`/boot/{dtbo.img(32M),vendor_boot.img(96M)}`、`/menu.cfg`、`/espboot.force`、`/loader.log`、`/espboot.log`）；**FAT 写后必须 `sync`+`umount` 再 `fsck.vfat -n` 核对文件数**（曾因 dirty bit 被 `fsck -a` 丢掉 `dtbo.img`） | 同上 |
+| `eldenesp`（ESP） | — | **512 MiB**（idx17，first=123609088 **last=123740159**，EFI System，`/dev/sda18`；2026-11-08 在**尾部空闲区纯追加**，未动任何已有分区，见 `archive/20261219-reports-old/uefi-grub-esp-handoff-wall-20261108.md`）。**现役内容以 `DEVICE/README.md` §1.1 为准**（2026-11-14 现查：`/EFI/BOOT/BOOTAA64.EFI`=`244c5f65…` v3b-bigfont GRUB 嵌入菜单版、`/EFI/elden/Loader.efi`=`6e51fc60…` r73、`/boot/boot.img`=vk190 `54e84588…`、`/boot/{dtbo.img(32M),vendor_boot.img(96M)}`、`/menu.cfg`、`/espboot.force`、`/loader.log`、`/espboot.log`）；**FAT 写后必须 `sync`+`umount` 再 `fsck.vfat -n` 核对文件数**（曾因 dirty bit 被 `fsck -a` 丢掉 `dtbo.img`） | 同上 |
 | free slots | 16–31（可加 16 个分区） | 18–31（ESP 占用 idx17） | 同上 |
 | boot/dtbo/vbmeta 大小 | 100663296 / 33554432 / 65536 | 同（同型号同布局） | `fastboot getvar partition-size:*` |
 | 备份目录规范 | `backup/<SN>-<容量档>/`（**禁用 `new-tablet`**） | 同 | — |
@@ -433,7 +433,7 @@ timeout 10 ssh -o BatchMode=yes -o ConnectTimeout=5 root@192.168.7.1 'uname -r' 
 2. **可再生的大对象不外置到设备**：内核/模块/镜像/归档留主机，用 `sshfs`/NFS/`scp` 按需取；TF 卡未修好前不指望它。
 3. **回收 Android 分区是主要扩容手段**（§2.4 Phase B），不是二次缩 `userdata`。
 4. 任何改动前先备份分区（**设备侧 `dd` / 官方线刷包解出 / EDL 读回——本机 ABL 无 `fastboot fetch`，`PITFALLS` #290**）+ GPT 双表 dump；改后**读回校验**（回读 md5/sha256，不看"传输完成"）。
-5. **文件系统选型（ext4 vs f2fs）**：见 `reports/f2fs-plan-20261021.md`；结论 = f2fs 可行但 P2，随 Phase B GPT 手术一并做（`DEVICE/sessions/2026-10-21-f2fs根分区可行性.md`）。
+5. **文件系统选型（ext4 vs f2fs）**：见 `archive/20261219-reports-old/f2fs-plan-20261021.md`；结论 = f2fs 可行但 P2，随 Phase B GPT 手术一并做（`DEVICE/sessions/2026-10-21-f2fs根分区可行性.md`）。
 
 ### 3.3 当前容量决定（2026-10-30 用户裁定；**2026-10-31 已执行完毕**）
 

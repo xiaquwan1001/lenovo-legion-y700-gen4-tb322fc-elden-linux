@@ -1,7 +1,7 @@
 # droid-juicer `configs/lenovo,elden.toml` 成品 + recipes 片段（Mobian 第一件 MR 备料）
 
 > 本轮（2026-11-23）：把 `patches/distro/mobian-20261121/droid-juicer/lenovo,elden.toml`
-> 按 `reports/mobian-mr-plan-20261122.md` §2.2 的三处修改**成品化**，并做本地预检。
+> 按 `archive/20261219-reports-old/mobian-mr-plan-20261122.md` §2.2 的三处修改**成品化**，并做本地预检。
 > **禁发信 / 禁 fork / 禁 push / 禁 MR / 禁 git commit / 未碰设备** —— 本目录全部为静态交付。
 > 上游基线 = `gitlab.com/mobian1/droid-juicer` master @ 0.4.3（本地副本 `/tmp/droid-juicer/`，
 > `src/firmware.rs` 行号判据与 11-21/11-22 报告一致）。
@@ -86,7 +86,7 @@ EOF
 # .mdt 计数（期望 0）
 grep -c '\.mdt' patches/distro/mobian-20261123/droid-juicer/lenovo,elden.toml
 # GPT 基名（4096 B 扇区，LUN0/LUN4）
-# （见 reports/mobian-firstmr-20261123.md §2 附录脚本）
+# （见 archive/20261219-reports-old/mobian-firstmr-20261123.md §2 附录脚本）
 # 风格对照
 diff <(sed 's/#.*//' /tmp/droid-juicer/configs/shift,axolotl.toml | grep -v '^\s*$') \
      <(sed 's/#.*//' patches/distro/mobian-20261123/droid-juicer/lenovo,elden.toml | grep -v '^\s*$')

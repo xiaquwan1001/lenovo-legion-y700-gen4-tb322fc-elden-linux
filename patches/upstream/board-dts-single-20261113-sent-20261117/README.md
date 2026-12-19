@@ -11,7 +11,7 @@
 | 板 DTS 上一次投递 = **v6 系列 4/5 + 5/5**（2026-11-04 03:26Z，`[PATCH v6 4/5]`/`[PATCH v6 5/5]`） | `../wl2868c-20261104-v6/README.md` |
 | Krzysztof 对 5/5 的裁决：*"I do not understand why this is a separate patch. You add new hardware, so the commit is 'add new hardware'. One logical action, one commit."* | `<20261104-elfish-booby-of-awe-27d2b6@quoll>`（`reports/mail-triage-20261105.md` 第 7 行） |
 | 此后板 DTS **再未投递**（v7/v8/v9 的 `wl2868c-*` 目录只含 regulator binding+driver，无板 DTS） | `../wl2868c-v7-20261106/`、`../wl2868c-v9-20261107/`、`../wl2868c-v11-20261113/` 文件清单 |
-| 上游主线 `lenovo,elden` 0 命中 ⇒ 尚未被任何人的版本吸收 | `reports/upstream-replies-20261117.md` §5 |
+| 上游主线 `lenovo,elden` 0 命中 ⇒ 尚未被任何人的版本吸收 | `archive/20261219-reports-old/upstream-replies-20261117.md` §5 |
 
 ⇒ 本轮是**同一系列的续版**（内容 = v6 的 4/5+5/5 合并），编号续 **v7**，单枚无 cover。
 

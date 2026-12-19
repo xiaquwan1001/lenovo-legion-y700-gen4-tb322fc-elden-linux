@@ -62,7 +62,7 @@
 | `rm-unpack-dup` | 9 | 5 032 786 274 | 展开件（`.PKGINFO`/`.MTREE`/`.BUILDINFO`+`usr/`、erofs 解包根、boot 物料目录）；同型压缩件仍在盘上 ⇒ 可重解。大件：`dl49` 1.45 G、`droidloom-55` 1.26 G、`img55` 1.20 G、`erofs49` 0.34 G |
 | `rm-buildart` | 10 | 2 687 341 516 | `CACHEDIR.TAG`（`s4-android-build`）、GRADLE_USER_HOME（`gh-init`）、pip/venv 解包（`se`、`cv5lib`）、内核构建输出（`kbuild-base-g5`/`kbuild-v10-g2`）、镜像对照件（`chk-boot`）、`dl54-pin-test` |
 | `rm-buildart-dtb-dup` | 15 | 1 780 281 615 | 11-29 dtb-installer 试验的 15 份同内容副本（`dtbinst-dst-{1,2,5,6}`、`dtbinst-fixed-{1..8}`、`dtbinst-fixed-j1-{1,3}`）：抽 4 份验证首 3 个文件前 8 MiB md5 全同（`2865fd8b2106/4a24809882e8/2d3169d29594`）⇒ 只保 1 份的等价性；零引用、10 天 |
-| `rm-rebuildable-git-archive` | 1 | 1 642 928 101 | `t82v-wt`：报告 `reports/t82-d28d29-verify-20261202.md:21` 留着原命令 `git -C …/pristine-7.3.6 archive a6726a2de \| tar -x -C /tmp/t82v-wt` |
+| `rm-rebuildable-git-archive` | 1 | 1 642 928 101 | `t82v-wt`：报告 `archive/20261219-reports-old/t82-d28d29-verify-20261202.md:21` 留着原命令 `git -C …/pristine-7.3.6 archive a6726a2de \| tar -x -C /tmp/t82v-wt` |
 | `rm-derived-dump` | 2 | 864 961 121 | `dis_va.txt`（719 MB 反汇编文本，零引用）、`s2-index.pkl`（145 MB pickle 索引） |
 | `rm-buildart-bootimage` | 2 | 421 999 603 | `frv`、`rd`：`*.cpio`/`ramdisk.gz`/`bootx` 拆包回包中间件 |
 | `rm-worktree` | 1 | 293 576 115 | `r454base0`：判据 ④ 全过（`git worktree remove` 报「不是一个工作区」⇒ 主仓登记早已失效，改 `rm -rf`；建议 L0 跑 `git -C ~/lobcorp-remake-rs worktree prune`） |

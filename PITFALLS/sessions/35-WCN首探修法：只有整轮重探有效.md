@@ -2,7 +2,7 @@
 
 > 承接 §34（首探必失败、重发即成功）。目标 = 把「重发」做进内核，去掉对用户态 `ath12k-retry` 的依赖。
 > 设备 U2 `HA2EXB0E`，三臂全部 `fastboot boot` 零写盘；**单变量**：ramdisk `4d4834e6` / DTB `c8018843` / cmdline 与 `m1-baseline` **逐字节同**。
-> 证据 `reports/f1-f3-wcn-firstprobe-20261014.md`、`logs/arm-{f1-mhiretry,f2-socreset,f3-defer}/`。
+> 证据 `archive/20261219-reports-old/f1-f3-wcn-firstprobe-20261014.md`、`logs/arm-{f1-mhiretry,f2-socreset,f3-defer}/`。
 
 264. **★同一 MHI 实例内重发无效（连每轮 SoC 全局复位也无效）——必须让驱动 core 重跑整轮 probe。**
 

@@ -141,7 +141,7 @@ ssh elden-root 'apt-mark showhold; dpkg-divert --list | grep -c elden; dpkg -V'
 
 ### S2 攻 7.4（主战役，按"先重贴 5 区、再吸收其余"的顺序）
 1. **在 7.4-rc6/7.4 上按上游新形状重贴**（顺序即难度）：
-   - iris：以上游 `iris_vdec.c`（含 `formats[]` 去索引 + `iris_hw_caps.ubwc` 门控）为基，把 1222157 的 11 贴按新形状重贴，最后贴 colorspace 4 行；门 = `framemd5` 90/90 与软解一致（方法 `reports/iris-backport-1222157-20261127.md` §2.3）。
+   - iris：以上游 `iris_vdec.c`（含 `formats[]` 去索引 + `iris_hw_caps.ubwc` 门控）为基，把 1222157 的 11 贴按新形状重贴，最后贴 colorspace 4 行；门 = `framemd5` 90/90 与软解一致（方法 `archive/20261219-reports-old/iris-backport-1222157-20261127.md` §2.3）。
    - panel nt36536：以上游 `panel-novatek-nt36536.c` 为基 diff（现差 124 行）。
    - camss：以上游 `camss.*` 为基，接 v2 系列（18 文件）。
    - ath12k：保留三条 workaround，其余跟上游（重点看异步 probe 是否已让 MHI 3000 ms 变冗余）。

@@ -1,7 +1,7 @@
 #!/bin/bash
 # rebuild-vk64-image.sh — 重建 Q24/N5b 台架镜像 out/boot-elden-vk64.img
 #
-# 为什么需要它：换机后 out/*.img 未随迁（reports/migration-rebuild-audit-20261017.md），
+# 为什么需要它：换机后 out/*.img 未随迁（archive/20261219-reports-old/migration-rebuild-audit-20261017.md），
 #   而 scripts/n5b-vk64-death-rate.sh 依赖该镜像；旧脚本 scripts/q24-rebuild-arms.sh 已丢失。
 #   本脚本把 vk64 的重放配方固化，避免配方再次随机器消失。
 #
@@ -11,7 +11,7 @@
 #   达成方式 = vk64 树（tag vk64 = d02658e63，干净工作树）+ LOCALVERSION=-vk64
 #              + CONFIG_LOCALVERSION="-debug" + LOCALVERSION_AUTO=y。
 #
-# 单变量纪律（与 reports/q24-n5-vk64-death-reproduced-20261015.md 对齐）：
+# 单变量纪律（与 archive/20261219-reports-old/q24-n5-vk64-death-reproduced-20261015.md 对齐）：
 #   内核 = vk64 树（tag vk64 @ d02658e63；旧 build/vk83-tree 已归档，用 KDIR= 显式指）
 #   config = patches/config-vk40-bringup（sha256 a383cdb9…，与 vk64 manifest 一致）
 #   DTB = 该树自己的（含 H2 cambist→MX 绑定，与历史致死镜像逐字同源）
@@ -42,7 +42,7 @@ fail() { echo "❌ $*" >&2; exit 1; }
 # sha_direct <文件>：**O_DIRECT 直读**算 sha256（绕过页缓存），工具回退 buffered 时 shell 侧
 # 兜底并打 WARN。为什么必须 O_DIRECT（2026-11-20 实测）：页缓存被污染时 buffered 连读多次
 # 「稳定但错」（v1 件 637a9965… vs 真值 e3d0d26f…），旧「双 sha256 硬门」抓不到。
-# 工具：scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：reports/odirect-sha-gate-20261120.md。
+# 工具：scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：archive/20261219-reports-old/odirect-sha-gate-20261120.md。
 ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/.." && pwd)/scripts/odirect-sha.py}
 sha_direct() {
 	local f=$1 out v

@@ -3,7 +3,7 @@
 > 状态：DRAFT ONLY。本轮无凭据使用、无 `git push`、无 GitLab POST。
 > 目标仓库：`World/Phosh/phoc`（id 16763）。目标 issue：**#77 “Support input-popup”**（opened 2019-09-20，0 notes）。
 > 基线：`main`（`src/input-method-relay.c` 与 `v0.59.0`/`v0.59.rc1` 逐字节相同，md5 `a405390ab2016138ee9b77fdb6fb89ee`）。
-> 关联证据：`reports/phosh-ime-popup-research-20261128.md` §1–§3。
+> 关联证据：`archive/20261219-reports-old/phosh-ime-popup-research-20261128.md` §1–§3。
 
 ---
 

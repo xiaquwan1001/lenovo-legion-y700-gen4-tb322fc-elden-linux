@@ -24,7 +24,7 @@
 
 两封 `In-Reply-To` = Dmitry 的 `<e4ul4zxjta4oyo5fpjjzwkykb4gicztcn7yrgjw7aer6bqowkw@6nx2arhvmyca>`。
 账见 `../dsi-phy-muxes-v2-20261116/{40-sent.txt,logs-v2-send.log,logs-v2-resent.log,README.md}`。
-v2 投出后 **0 回**（`reports/upstream-replies-20261117.md` §1.2）。
+v2 投出后 **0 回**（`archive/20261219-reports-old/upstream-replies-20261117.md` §1.2）。
 
 ## 2. 相对上一版（v1）改了什么（正文已自述）
 

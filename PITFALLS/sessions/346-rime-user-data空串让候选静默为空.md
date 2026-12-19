@@ -1,8 +1,8 @@
 # #713 空 `user-data` 让 librime 每发部署失败（`.userdb` 不持久化 + 产物落进 cwd），**不是**「候选为空」
 
 > 2026-11-24 设备窗轮。**初版把因果写强了，同日已按隔离实验更正**（见 §3）。
-> 定因全文 = `reports/rime-completer-userdir-20261124.md`（主机侧 librime 1.13.1 三段实验）；
-> 设备侧修复与证据 = `reports/d3-rime-ondevice-20261124.md`。
+> 定因全文 = `archive/20261219-reports-old/rime-completer-userdir-20261124.md`（主机侧 librime 1.13.1 三段实验）；
+> 设备侧修复与证据 = `archive/20261219-reports-old/d3-rime-ondevice-20261124.md`。
 
 ## 判据
 

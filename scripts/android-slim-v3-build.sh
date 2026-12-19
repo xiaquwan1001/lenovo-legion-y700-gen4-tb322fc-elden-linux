@@ -1,12 +1,12 @@
 #!/bin/bash
-# RETIRED 2026-11-27：v3 super 已写入并 EDL 读回校验通过（一次性构建器），配方与判据在 reports/android-slim-v3-20261119.md；替代/复核：该报告 §7/§8；可复核：reports/disk-audit-20261126.md
+# RETIRED 2026-11-27：v3 super 已写入并 EDL 读回校验通过（一次性构建器），配方与判据在 archive/20261219-reports-old/android-slim-v3-20261119.md；替代/复核：该报告 §7/§8；可复核：archive/20261219-reports-old/disk-audit-20261126.md
 # android-slim-v3-build.sh — 安卓「彻底精简 + 无占位 + 可共存」system/super 构建器（主机侧，需 root）
 #
 # v3 = v2-B（删全部 /system/preinstall 池与 etc/AI/bgmusic）+ 一批「无用功能」leaf 包；
 #       三件 v1 缺的动作：① 空目录占位（File#list() 得空数组而不是 null）② 按包名裁桌面默认布局
 #       ③ 重建 ext4 后 e2fsck/round-trip 自检。**不含 root（KernelSU 刷完系统后单独补装）**。
 #
-# 与 v1/v2 的关键差异（判据来自 reports/android-slim-v2-20261119.md）：
+# 与 v1/v2 的关键差异（判据来自 archive/20261219-reports-old/android-slim-v2-20261119.md）：
 #   v1 直接删 /system/preinstall ⇒ 首启 PreInstallPackageHelper 无输入 + launcher.db 47 条占位布局 = 卡动画。
 #   v3 保留空目录 + 裁剪布局 + 删掉布局指向的包，三者一致。
 #

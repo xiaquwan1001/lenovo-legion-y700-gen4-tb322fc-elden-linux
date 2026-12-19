@@ -6,7 +6,7 @@
 - 结论：① **每模块一份库静态变量 ⇒ 自检打印被刷上百遍把屏吃光**；② `ReadBlocks/WriteBlocks` 的
   LBA 是**块号不是字节偏移**（写侧同 bug ⇒ logfs 一直没真写进去）；③ fastboot 响应只有 64 B；
   ④ `oem` 的 `Arg` 带命令名，不能按字面前缀剥。
-- 证据指针：`reports/uefi-p34-p36-logfs-20261106.md`、`patches/uefi/20261106R{29..32}-*/`、
+- 证据指针：`archive/20261219-reports-old/uefi-p34-p36-logfs-20261106.md`、`patches/uefi/20261106R{29..32}-*/`、
   `scripts/uefi-logfs-read.py`
 - ★SSOT 待并入：`TASKS/README.md` §5「夜·五」（已并入）；`PITFALLS/README.md` #534–#537（已并入）
 
@@ -101,20 +101,20 @@
 
 ## 索引回填（编号 234）：580 logfs 记录只由 FV 内 LinuxLoader 写
 
-**#234** `LinuxLoader.c` 入口 `SbDumpLog("entry")` + `BootLinux()` 的 `"preeb"`（`patches/uefi/20261106R31`），BdsDxe 自己不写 ⇒ flashed 形态没走到 FV LinuxLoader 时 logfs 零记录，「logfs 没动静」≠「UEFI 没跑」，先分层确认走到了哪层。原文：reports/uefi-p62-r63-fastboot-trial-20261109.md
+**#234** `LinuxLoader.c` 入口 `SbDumpLog("entry")` + `BootLinux()` 的 `"preeb"`（`patches/uefi/20261106R31`），BdsDxe 自己不写 ⇒ flashed 形态没走到 FV LinuxLoader 时 logfs 零记录，「logfs 没动静」≠「UEFI 没跑」，先分层确认走到了哪层。原文：archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md
 
 ## 索引回填（编号 240）：586 落盘信标必须带世代串+单调计数
 
-**#240** 「落盘信标读到 `st=8`」不能证明「这一发跑到 8」：R66 信标写**固定 LBA**（logfs 记录区第 2 块）且只含 `st`/`tag` ⇒ 上一发残留字节与这一发完全相同。纪律：任何「持久化自证」带世代串+单调计数（`R68STG st=<n> gen=p67 cnt=<读改写+1>`）。同族 #580/#582。原文：reports/uefi-p63-p66-beacon-20261109.md
+**#240** 「落盘信标读到 `st=8`」不能证明「这一发跑到 8」：R66 信标写**固定 LBA**（logfs 记录区第 2 块）且只含 `st`/`tag` ⇒ 上一发残留字节与这一发完全相同。纪律：任何「持久化自证」带世代串+单调计数（`R68STG st=<n> gen=p67 cnt=<读改写+1>`）。同族 #580/#582。原文：archive/20261219-reports-old/uefi-p63-p66-beacon-20261109.md
 
 ## 索引回填（编号 243）：589 无条件检查点不能当分支判据
 
-**#243** 检查点若在两条分支上都会执行（无条件路径），读到它只能证明「进入了函数」，不能区分走了哪条分支 ⇒ 判据检查点必须放在**分支独占**位置并带分支标识。原文：reports/beacon-recheck-20261110.md（独立子代理复核）。
+**#243** 检查点若在两条分支上都会执行（无条件路径），读到它只能证明「进入了函数」，不能区分走了哪条分支 ⇒ 判据检查点必须放在**分支独占**位置并带分支标识。原文：archive/20261219-reports-old/beacon-recheck-20261110.md（独立子代理复核）。
 
 ## 索引回填（编号 245）：591 诊断缓冲与分区识别共用静态缓冲互踩
 
-**#245** R66 `R66IsLogfs()` 用 `m_R66Buf` 读分区尾部做指纹自检，而 R66 又把同一数组当写入缓冲 ⇒ 每调用一次识别就清掉已累积轨迹（首测只剩最后一条 `s9:esp-ld-ok`、头部 `R68LOG` 整个消失，看着像「信标没工作」）。纪律：诊断缓冲按用途分开命名，凡「读-判-写」同一分区的辅助函数默认它会把你的缓冲踩掉。原文：reports/uefi-p67-flash-trial-20261110.md
+**#245** R66 `R66IsLogfs()` 用 `m_R66Buf` 读分区尾部做指纹自检，而 R66 又把同一数组当写入缓冲 ⇒ 每调用一次识别就清掉已累积轨迹（首测只剩最后一条 `s9:esp-ld-ok`、头部 `R68LOG` 整个消失，看着像「信标没工作」）。纪律：诊断缓冲按用途分开命名，凡「读-判-写」同一分区的辅助函数默认它会把你的缓冲踩掉。原文：archive/20261219-reports-old/uefi-p67-flash-trial-20261110.md
 
 ## 索引回填（编号 248）：594 失败发之后先拷 logfs 再恢复设备
 
-**#248** logfs 只在 slot0（前 64 KiB）变化，内容是成功 `_b` 的记录；失败 `_a` 尝试零记录（「没写」与「被覆盖」同象）。`set_active b`+`reboot` 之后才读 ⇒ slot0 已被恢复发覆盖、证据丢失。纪律顺序：失败发 → `dd` 拷 logfs → 再恢复。原文：reports/uefi-p69-flashed-and-vbmeta-20261110.md
+**#248** logfs 只在 slot0（前 64 KiB）变化，内容是成功 `_b` 的记录；失败 `_a` 尝试零记录（「没写」与「被覆盖」同象）。`set_active b`+`reboot` 之后才读 ⇒ slot0 已被恢复发覆盖、证据丢失。纪律顺序：失败发 → `dd` 拷 logfs → 再恢复。原文：archive/20261219-reports-old/uefi-p69-flashed-and-vbmeta-20261110.md

@@ -6,7 +6,7 @@
   旧 A3 审计（`reports/audit-20261119/A3-scripts-audit.tsv`）是一次性产物，会过期。
 
 本工具只读：不改任何被索引脚本，只写 `scripts/README.md`。
-设计与本轮统计（分组/引用数分布/孤立件判定）：reports/scripts-index-20261120.md。
+设计与本轮统计（分组/引用数分布/孤立件判定）：archive/20261219-reports-old/scripts-index-20261120.md。
 
 用法：
   gen-scripts-index.py                 # 重新生成 scripts/README.md
@@ -346,7 +346,7 @@ def render_md(entries):
     L.append("# scripts/ 索引")
     L.append("")
     L.append("`scripts/` 是「命名即接口」的命令层：**没有统一 dispatch**，每个任务一个脚本。"
-             "本索引给地图，不是规范。设计与统计口径见 `reports/scripts-index-20261120.md`"
+             "本索引给地图，不是规范。设计与统计口径见 `archive/20261219-reports-old/scripts-index-20261120.md`"
              "（arch-audit P1#3）。")
     L.append("")
     L.append(f"- 入口总数：**{total}**（`scripts/*.sh|*.py` 或带 shebang 的可执行文本 + 一层子目录 "

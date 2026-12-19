@@ -186,7 +186,7 @@ rc=0                                                  # 各自 1 条：D36 tnoc 
 
 细节：run A 唯一残留诊断 = **D36** `tn@109ab000 (qcom,coresight-tnoc): 'arm,primecell-periphid' does not match any of the regexes`（在飞 `sm8750-tnoc-periphid-20261127` 承载）；因此「新增诊断 = 0」是**实测**，不是推断。
 
-> run C（纯上游 schema，45→40 的账）本轮**没有重跑**：重跑要可写树，而本轮硬线禁止开新 worktree。相关读数指回既有报告（`reports/t82-fixdts-prep-20261203.md` §3 = 45；`reports/t82-dt-conformance-batch2-20261201.md` §4/§5 = +0001–0004 后 40）。**这不是假绿**：本批补丁不进 run C 的配置（run C 会回退 18 个本地 modified、删 6 个本地 added binding），结构上不可能改变 run C 计数。
+> run C（纯上游 schema，45→40 的账）本轮**没有重跑**：重跑要可写树，而本轮硬线禁止开新 worktree。相关读数指回既有报告（`archive/20261219-reports-old/t82-fixdts-prep-20261203.md` §3 = 45；`archive/20261219-reports-old/t82-dt-conformance-batch2-20261201.md` §4/§5 = +0001–0004 后 40）。**这不是假绿**：本批补丁不进 run C 的配置（run C 会回退 18 个本地 modified、删 6 个本地 added binding），结构上不可能改变 run C 计数。
 
 ## 7. gate 状态（rc=0，全绿）
 

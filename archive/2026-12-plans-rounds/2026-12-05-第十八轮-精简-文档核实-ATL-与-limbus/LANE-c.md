@@ -1,7 +1,7 @@
 # LANE c — ATL 线推进：真墙② GLES/SurfaceView（worker）
 
 > 账 = `.pi/plans/2026-12-05-第十八轮-精简-文档核实-ATL-与-limbus/`。判据 = `PLAN.md` §2 lane c + `gate.sh --lane c`。
-> 背景：`TASKS/next/T105.md` / `reports/t105-atl-p1-20261204.md` / `reports/atl-opensles-20261205.md`。
+> 背景：`TASKS/next/T105.md` / `archive/20261219-reports-old/t105-atl-p1-20261204.md` / `reports/atl-opensles-20261205.md`。
 
 ## 目标（二选一即可，但必须到「定因级」）
 - **A：跨过** —— `gles3jni` 从 `3-native gl`（GLThread 拿不到 EGL surface）前进到 `5-window ran_ok`；或

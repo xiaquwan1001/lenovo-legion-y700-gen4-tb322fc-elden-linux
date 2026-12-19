@@ -18,7 +18,7 @@
   ⇒ **只有 window/frame 一级矩形可信**；按控件级点按需宿主侧再叠「控件在窗口内的布局」，本轮不做、无可靠来源。源：「★2026-12-07 第四十四轮」节末段。
 - ③ OSK/layer surface 触摸注入不可用：注入触摸点打不动 layer-shell 上的键（`#755`）⇒ 该面只能用 AT-SPI 语义动作绕过。源：「★2026-12-01 OSK 侧四个真手指项转机器判据」节。
 - ④ 顶栏标定一类「已知弱项」维护：`device-regression.sh` 第 6 项按 grab.png 的 IHDR 取帧方向、每方向各自标定（竖屏 `(W/2,20)`、无窗态 `(10,112,112)`），
-  换壁纸/主题会 FAIL ≠ 桌面坏。源：「★2026-12-03 判据修正」节 + `reports/device-regression-20261130.md`。
+  换壁纸/主题会 FAIL ≠ 桌面坏。源：「★2026-12-03 判据修正」节 + `archive/20261219-reports-old/device-regression-20261130.md`。
 - ⑤ 归人面（不在本 lane 执行）：撕屏取证（`grim` 单帧 92–400 ms，60 fps 级取证做不到）与音色听感。源：「★2026-12-06 第三十六轮」末句。
 
 ## 3. 判据
@@ -34,8 +34,8 @@
 ## 4. 指针
 
 - 源：`TASKS/next/T80.md`（原行「6 类真空」表 + P1 接入 + 第三/四十四轮各 ★ 节）。
-- 报告：`reports/device-automation-inventory-20261130.md`、`reports/device-ctl-20261130.md`、`reports/device-regression-20261130.md`、
-  `reports/atspi-probe-20261130.md`、`reports/t80-atspi-pilot-20261203.md`、`reports/t80-a11y-click-r36-20261206.md`、`reports/a11y-click-r44-20261207.md`。
+- 报告：`archive/20261219-reports-old/device-automation-inventory-20261130.md`、`archive/20261219-reports-old/device-ctl-20261130.md`、`archive/20261219-reports-old/device-regression-20261130.md`、
+  `archive/20261219-reports-old/atspi-probe-20261130.md`、`archive/20261219-reports-old/t80-atspi-pilot-20261203.md`、`reports/t80-a11y-click-r36-20261206.md`、`reports/a11y-click-r44-20261207.md`。
 - 件：`scripts/device-ctl`、`scripts/a11y-click.py`、`scripts/device-regression.sh`、`scripts/gtk4-row-probe.sh`、`scripts/osk-flows.sh`、`scripts/gesture-apk-flows.sh`。
 - 迁移盘点：`reports/paradigm-migration-inventory-20261208.md` §2（T80 行）、§5-A（T80→H7 已并）。
 

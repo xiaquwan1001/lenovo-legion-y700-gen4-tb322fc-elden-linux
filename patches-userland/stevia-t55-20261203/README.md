@@ -1,8 +1,8 @@
 # stevia T55 修复（方案 B）：编辑键保留自身 evdev 码
 
 补丁目录 = `patches-userland/stevia-t55-20261203/`（**独立目录**，未动 `stevia-059-rebase-20261202/` 的 01..13）。
-根因与方案 B 草案 = `reports/t55-backspace-regression-20261203.md` §0/§2/§6；
-落地报告（构建读数 / 上机验收 / 回滚）= `reports/t55-fix-b-stevia-evdev-20261203.md`。
+根因与方案 B 草案 = `archive/20261219-reports-old/t55-backspace-regression-20261203.md` §0/§2/§6；
+落地报告（构建读数 / 上机验收 / 回滚）= `archive/20261219-reports-old/t55-fix-b-stevia-evdev-20261203.md`。
 
 ## 0. 三行结论
 

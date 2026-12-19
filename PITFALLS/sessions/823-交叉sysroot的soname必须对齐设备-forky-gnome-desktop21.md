@@ -24,5 +24,5 @@
 - 一般化：**交叉 sysroot 是「发行版快照」，不是「本机 ABI」**。任何在 sysroot 里做过半升级（glibc 已 forky、库仍 trixie）的环境，
   必须用上面的 `comm -23` 对目标机 `ldconfig -p` 做一次差集；`file`/`max GLIBC`/补丁标记全绿**不能**替代这一条
   （本次三样都全绿，件仍然一件都跑不起来）。
-- 修法与落点：把 sysroot 的 gnome-desktop 升到 forky 51.0-1 后重编两件（`reports/forky-abi20-abi21-rebuild-20261203.md`）；
+- 修法与落点：把 sysroot 的 gnome-desktop 升到 forky 51.0-1 后重编两件（`archive/20261219-reports-old/forky-abi20-abi21-rebuild-20261203.md`）；
   上机/回滚脚本 = `scripts/phoc-059-rebase-install.sh`（`--uninstall` 必须**先撤 divert** 再谈补拷，否则 `dpkg-divert --remove` 报「会覆盖 /usr/bin/phoc」）。

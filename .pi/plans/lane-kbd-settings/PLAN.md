@@ -37,8 +37,8 @@
 ## 4. 指针
 
 - 源：`TASKS/dim/D18.md`（L7 +「★2026-11-30 v1 上机」/「两个缺口已修」/「上游化评估」/「落地（父代理）」四节）。
-- 报告：`reports/d18-kbd-settings-v1-20261130.md`、`reports/d18-upstream-eval-20261130.md`、`reports/haptic-sound-fix-20261130.md`、
-  `reports/feedbackd-0811-upgrade-20261130.md`；计划件 `.pi/plans/2026-11-25-keyboard-settings-gui.md`。
+- 报告：`archive/20261219-reports-old/d18-kbd-settings-v1-20261130.md`、`archive/20261219-reports-old/d18-upstream-eval-20261130.md`、`archive/20261219-reports-old/haptic-sound-fix-20261130.md`、
+  `archive/20261219-reports-old/feedbackd-0811-upgrade-20261130.md`；计划件 `.pi/plans/2026-11-25-keyboard-settings-gui.md`。
 - 件：`packaging/elden-userland/files/{usr/local/bin/elden-keyboard-settings,usr/local/sbin/elden-keyboard-apply,usr/share/applications/elden-keyboard-settings.desktop,etc/elden-keyboard.conf}`。
 - 迁移盘点：`reports/paradigm-migration-inventory-20261208.md` §1（D18 行）、§5-B1（＋A 片裁决）。
 

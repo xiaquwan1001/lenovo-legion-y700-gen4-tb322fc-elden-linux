@@ -1,6 +1,6 @@
 # 188 — 路线 B 首试「判不出来」：RELEASE 剥 DEBUG + 菜单歧义 + GRUB 超时不推进
 
-日期：2026-11-08 · 线：G1-29 路线 B · 正文：`reports/uefi-espboot-r55-indeterminate-20261108.md`
+日期：2026-11-08 · 线：G1-29 路线 B · 正文：`archive/20261219-reports-old/uefi-espboot-r55-indeterminate-20261108.md`
 
 ## #559 实验件没有**面板可见**的自证标记时，一次上机的屏照可以同时兼容「成功路径没跑」和「跑了自己死」⇒ 整轮白烧
 

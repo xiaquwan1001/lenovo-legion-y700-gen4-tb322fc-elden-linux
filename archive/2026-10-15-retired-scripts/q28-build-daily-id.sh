@@ -1,7 +1,7 @@
 #!/bin/bash
 # q28-build-daily-id.sh — Q28 收尾：以「3 位构建号」新**构建身份**重编**日常镜像**。
 #
-# 背景（PITFALLS #192/#195、reports/q28-storm-bias-audit-20261011.md）：
+# 背景（PITFALLS #192/#195、archive/20261219-reports-old/q28-storm-bias-audit-20261011.md）：
 #   冷起 GOOD/NOCARD/STORM 由**内核构建身份**（UTS_VERSION 里的 `#N`/日期长度 → .rodata 布局）决定：
 #   `#60`（2 位，= 现役日常 vk94 的身份）臂 4 坏/2 好；3 位构建号臂 0 坏/12+（Fisher p≈0.005）。
 #   治法：日常镜像用 3 位 `#N` 新身份重编 ⇒ 本脚本。

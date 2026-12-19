@@ -72,10 +72,10 @@ Subject: Re: [PATCH 2/2] arm64: dts: qcom: sm8750: describe the TNOC AMBA periph
 覆盖本系列 1/2 的绑定改动。该系列**已有 Suzuki K Poulose（11-20）与 Abel Vesa 回复**（patchwork `linux-arm-msm` state = `new`，
 [lore 线程 11 封](https://lore.kernel.org/all/20261118-fix-tracenoc-probe-v1-0-0298dc5f05ac@oss.qualcomm.com/))。
 ⇒ **本系列（B）与它正面重叠**，v2 前需决定：撤回 / 降为「给 Jie Gan 系列补 SM8750 数据点」/ 明确差异化（例如只提交未被其覆盖的部分）。
-详见 `reports/upstream-sent-backfill-20261127.md` §5。
+详见 `archive/20261219-reports-old/upstream-sent-backfill-20261127.md` §5。
 
 > 复核脚本化提示：`curl -sS https://lore.kernel.org/all/<MID>/t.mbox.gz`（**别带浏览器 UA/header**，否则吃 Anubis）；
-> 判命中用 gzip magic + `grep -c '^From mboxrd'`。完整逐项证据 = `reports/upstream-sent-backfill-20261127.md`。
+> 判命中用 gzip magic + `grep -c '^From mboxrd'`。完整逐项证据 = `archive/20261219-reports-old/upstream-sent-backfill-20261127.md`。
 
 ## 后续：自认 superseded（2026-11-27T13:23Z / 21:23 CST，用户放行后发出）
 

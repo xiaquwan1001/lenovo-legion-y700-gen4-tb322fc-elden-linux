@@ -41,7 +41,7 @@ scripts/ 已有 lib-* 分层（lib-fastboot.sh、lib-device-lock.sh 等 sourced 
 | # | 级别 | 问题 | 判据路径 | 建议动作 | 收益 | 风险 |
 |---|---|---|---|---|---|---|
 | 1 | **P0** | 审计结论未入库（git status 未跟踪 reports/audit-20261119/ 等），断电即丢——06:21 crash 已示范一次 | `git status --short` | 主会话本轮就 `git add` 提交 | 消除单点丢失 | 无 |
-| 2 | **P0** | out/ 造件无「报告↔镜像」账本门禁，删错 v3 final 会毁掉唯一可用造件 | `reports/android-slim-v3-20261119.md` 头部「首启判据未取得」 | 给 out/ 增加轻量 manifest 门禁（check-doctor 加一节：每个 out/<name>/ 必须有对应 reports/<name>.md 或归档标注），删除动作前强制查账 | 防误删 22G 级关键件；本报告 §7.2 的 min-20261118 缺报告即实例 | 门禁实现 1–2h，需防误报 |
+| 2 | **P0** | out/ 造件无「报告↔镜像」账本门禁，删错 v3 final 会毁掉唯一可用造件 | `archive/20261219-reports-old/android-slim-v3-20261119.md` 头部「首启判据未取得」 | 给 out/ 增加轻量 manifest 门禁（check-doctor 加一节：每个 out/<name>/ 必须有对应 reports/<name>.md 或归档标注），删除动作前强制查账 | 防误删 22G 级关键件；本报告 §7.2 的 min-20261118 缺报告即实例 | 门禁实现 1–2h，需防误报 |
 | 3 | P1 | 240 个一次性脚本无索引，重复造轮子（A3 审计 20261119 是一次性 tsv 会过期） | `ls scripts/*.sh \| wc -l`、`reports/audit-20261119/A3-scripts-audit.tsv` | 生成 scripts/README.md 索引（名称/用途/依赖 lib），A3 升级为可重跑脚本 | 降低维护与派发成本 | 无 |
 | 4 | P1 | shellcheck 疑似真逻辑错误 2 处（SC1073 解析中断、SC2081 恒假分支）未修 | `deadcode.md` 命中表；scripts/rebuild-vk64-image.sh、scripts/uefi-build-variant.sh | 修 2 处文案转义/glob 比较并重跑 shellcheck -S error | 消除门禁盲区 | 低（改前人工读行） |
 | 5 | P1 | 证据→数据引用无存在性校验：报告引用的 out/ 镜像可被静默删除 | 本轮 §6 A 档多项删除建议本身依赖此风险 | 同 #2 的 manifest 门禁覆盖 | 证据链完整 | 同 #2 |

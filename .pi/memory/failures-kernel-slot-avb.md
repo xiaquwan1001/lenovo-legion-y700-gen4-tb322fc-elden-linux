@@ -104,7 +104,7 @@ Q28 坏发卡点精确定位（vk118/vk119/vk120 首命令探针）：**首条 D
 ---
 Q28 旧结论「首条 DCS 超时后 DSI host 楔死、面板级 reset 救不回、重试必然 -5」被代码级纠正（2026-10-12）：重试那条 `-5` (EIO) 来自 `dsi_manager.c` 静态闩锁 `dsi_bonded_cmd_failed` 在 `dsi_mgr_bonded_cmd_xfer()` 开头的 `return -EIO` 短路——第 2/3 次 DCS 根本没触碰 DMA 硬件。该 bool 全树只写 true、从不清零，且短路 5 处 bridge 上下电路径（pre_enable/power_off/enable/post_disable）⇒ 故障自锁。清闩锁后重试确实打到硬件（vk116 首个坏发日志第 2/3 次变成 -110 而非 -5）。但这不改变「驱动内 reset 不救场」的结论（见 vk117）。
 ---
-设备侧复位路径陷阱（2026-10-12 实锤，待用户确认型号行为后落 PITFALLS）：桌面未起完（uptime≈20s）时执行 `reboot2 bootloader` 会把设备挂到**无任何 USB 通道**（既非 fastboot 也非 SSH，需物理 POR）。推测此前某些「hang 桌面挂起」现象是脚本里过早 reboot2 造成。对策已落地：`scripts/lib-boot-ready.sh`（复位前就绪门 = uptime>=90s + 桌面已起，fail-closed）已接线到 q28-boot-cycle.sh/q28-layout-ab.sh/q28-layout-one.sh（分支 audit/early-reboot，合并 commit bd97123，审计报告 reports/audit-early-reboot-20261012.md）。
+设备侧复位路径陷阱（2026-10-12 实锤，待用户确认型号行为后落 PITFALLS）：桌面未起完（uptime≈20s）时执行 `reboot2 bootloader` 会把设备挂到**无任何 USB 通道**（既非 fastboot 也非 SSH，需物理 POR）。推测此前某些「hang 桌面挂起」现象是脚本里过早 reboot2 造成。对策已落地：`scripts/lib-boot-ready.sh`（复位前就绪门 = uptime>=90s + 桌面已起，fail-closed）已接线到 q28-boot-cycle.sh/q28-layout-ab.sh/q28-layout-one.sh（分支 audit/early-reboot，合并 commit bd97123，审计报告 archive/20261219-reports-old/audit-early-reboot-20261012.md）。
 ---
 Q28 坏发首条 DCS 超时后**驱动内复位 DSI ctrl/PHY 路线否证**（vk117 寄存器转储）：控制器确实被复位（CTRL 0x175→0x171、CLK_STATUS 0x3743→0x1743、CMD_DMA_CTRL 0xd4000000→0x14000000），`unbalanced disables` 6→0，但第 2/3 次 DCS 仍逐字相同失败（command DMA timeout status=0x2200200 → master=-110 peer=-110）。vk116 的清闩锁 + 重试使失败从 -5 变回 -110（证明软件闩锁真被清、重试真打到 DMA 硬件），但救不回场。 — Failed: 驱动内 DSI ctrl/PHY 复位不是 Q28 的修复路径。
 ---

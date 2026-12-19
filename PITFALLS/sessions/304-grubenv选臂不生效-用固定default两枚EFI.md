@@ -15,7 +15,7 @@
 **处置（已验证可行的替代）**：不要在 cfg 里做「运行期选臂」，改成**编译期固定 `default` 的两枚 EFI**，
 切臂 = 换 ESP 上的 `BOOTAA64.EFI`（8 MB，`scp`+sha 约 5 s）：
 `scripts/grub-arm64-arming-build.sh --cfg out/.../arming-ab-arm0.cfg` 与 `…-arm1.cfg`（只差 `set default=N`）。
-台架细节见 `reports/q28-ab-rig-20261116.md`。
+台架细节见 `archive/20261219-reports-old/q28-ab-rig-20261116.md`。
 
 **附带**：自己写 grubenv 编辑脚本时别用 `data.split(b"#")` 取正文——文件首行就是 `# GRUB Environment Block`，
 那样会把整块 key 清空（本次把 10 个键全丢了，已从 `.bak` 恢复）。见 `scripts/grubenv-set.sh`（逐行跳过 `#` 的实现）。

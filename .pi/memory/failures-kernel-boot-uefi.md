@@ -20,7 +20,7 @@ Mu/EDK2 的 ClangPdbToolChain 插件读 CLANG_BIN：自动探测时才会在路�
 ---
 DSI PLL(0) lock failed status=0x00000000 是**开机 probe 期既存噪声**（t≈0.88s ×4），在好发(vk64/vk84)和坏发中**完全相同出现**（各 8 次）。它不是 Q28 判据、不是 Q28 触发点、不随好/坏变化。Q28 的真实判据仍是首次 bonded 命令的 `command DMA timeout: status=0x2200200` + `panel init attempt failed`。未来分析 DSI 日志时不要把 PLL(0) lock failed 当新信号。**2026-11-10 复核（UEFI/ESP 引导路径，`elden_bootloader=esp`）**：同 4 条 `DSI PLL(0) lock failed status=0x00000000` + 4 条 `disp_cc_mdss_{pclk0,pclk1,byte0,byte1}_clk_src: orphan reparent failed: -110` 照旧在 t≈0.87 s 出现，而同一次启动 `dsi_isr`=41、`card0-DSI-1`=connected、`fb0` 正常 ⇒ 该噪声**跨引导路径一致、与好坏发无关**；同批还有 `msm_dsi … Failed to create device link (0x180) with supplier ae96000.dsi for panel@0`（bonded 第二路 DSI 的 device link 未建），好发里同样出现，仅当 bonded 双 DSI 真出问题（Q28/M6）时才能当线索。成因口径 = `clk_ignore_unused` 在无 panel mode 时提前 enable DSI PLL（`archive/topics/复盘.md` 2026-09-30）。
 ---
-## 2026-11-12 · UEFI/GRUB 线三条取证通道结论（细节 `PITFALLS #621/#622/#623`，报告 `reports/uefi-vk188-fbcon-20261112.md`）
+## 2026-11-12 · UEFI/GRUB 线三条取证通道结论（细节 `PITFALLS #621/#622/#623`，报告 `archive/20261219-reports-old/uefi-vk188-fbcon-20261112.md`）
 
 - **屏上有内核字 = `earlycon=efifb keep_bootcon`**（光开 `CONFIG_SYSFB_SIMPLEFB` **无字**：fbcon 接管太晚 + msm 接管 DPU 后 GOP buffer 不再被扫描）。取证时同时写 `panic=0`，否则 `panic=15` 十几秒后自动重启，看起来和掉电一模一样。
 - **「十多秒掉电」不是掉电**：`panic=15` 的重启。判据 = 设 `panic=0` 后不再重启、屏上停在最后一行。

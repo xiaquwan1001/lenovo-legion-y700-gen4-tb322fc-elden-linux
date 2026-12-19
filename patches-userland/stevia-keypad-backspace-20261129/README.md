@@ -4,7 +4,7 @@
 
 - `src/pos-keypad.c:109`：`on_backspace_clicked()` 把键**名**当**符号**发：`symbol_clicked (self, "KEY_BACKSPACE");`
 - `src/pos-input-surface.c:826-832`：`on_keypad_symbol_pressed()` 在 IM 活跃时 `pos_input_method_send_string (self->input_method, symbol, TRUE)` ⇒ 字面字符串 `"KEY_BACKSPACE"` 被提交进输入框；IM 不活跃时才走 `pos_vk_driver_*`（键码路径，正常）。
-- 真因报告：`reports/t38-keypad-rootcause-20261128.md`（配合 `reports/upstream-patch-rebase-matrix-20261129.md` §6.4，0.46.0 与 0.59.0 同代码，无版本依赖）。
+- 真因报告：`archive/20261219-reports-old/t38-keypad-rootcause-20261128.md`（配合 `archive/20261219-reports-old/upstream-patch-rebase-matrix-20261129.md` §6.4，0.46.0 与 0.59.0 同代码，无版本依赖）。
 
 ## 受影响版本
 
@@ -37,4 +37,4 @@ v2 无此问题。⇒ `PITFALLS #775`。
 
 ## 门禁
 
-见 `reports/stevia-keypad-upstream-20261129.md`（apply --check / meson 编译原始输出）。
+见 `archive/20261219-reports-old/stevia-keypad-upstream-20261129.md`（apply --check / meson 编译原始输出）。

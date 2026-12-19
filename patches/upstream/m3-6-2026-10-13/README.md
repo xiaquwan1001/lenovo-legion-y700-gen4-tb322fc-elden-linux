@@ -1,7 +1,7 @@
 # M3-6 无线片 — 补丁草案（2026-10-13）
 
 基底：pristine `24a19b953e`（Linux 7.3-rc7）。工作树：`build/m3-6-worktree`（分支 `m3-6/draft`）。
-规则：`reports/upstream-policy-20261013.md` §1/§3。分析：`reports/m3-6-wireless-slice-20261013.md`。
+规则：`archive/20261219-reports-old/upstream-policy-20261013.md` §1/§3。分析：`archive/20261219-reports-old/m3-6-wireless-slice-20261013.md`。
 
 ## 补丁
 

@@ -16,7 +16,7 @@
 | `fastboot reboot/reboot-bootloader` | to-fastboot.sh:75-77、slot-switch.sh:94-95,179、android-ksu-flash.sh:138 | 进/出 BL | **不可达**（apply 链路无 fastboot） |
 | `systemctl reboot`（含 `--reboot-argument=bootloader`） | elden-to-bootloader.sh:87-132、lib-soft-bootloader.sh:52-57 | 软进 BL | **不可达**于 16:13 链路 |
 | `reboot2` | G1-24/TASKS 历史（已停用） | — | 不在现役脚本 |
-| SysRq / `/proc/sysrq-trigger` | `reports/script-redundancy-audit-20261112.md`（eldroid-bootctl 6 s sysrq-b 看门狗，历史） | 卡死兜底 | 现役 droidloom 链路无 |
+| SysRq / `/proc/sysrq-trigger` | `archive/20261219-reports-old/script-redundancy-audit-20261112.md`（eldroid-bootctl 6 s sysrq-b 看门狗，历史） | 卡死兜底 | 现役 droidloom 链路无 |
 | `qbootctl -m` | slot-switch.sh:139 | 写槽属性 | **不可达** |
 | remoteproc stop（`echo stop > .../remoteproc0/state`） | 见 PITFALLS #773（非脚本内，历史操作） | — | **不可达**但已知会**整机复位** |
 | `dd` 到块设备（misc/BCB） | elden-to-bootloader.sh:95-127 | 写 BCB | **不可达** |

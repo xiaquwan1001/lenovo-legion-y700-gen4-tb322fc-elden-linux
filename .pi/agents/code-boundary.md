@@ -10,7 +10,7 @@ thinking: high
 
 ## 先读
 `.pi/ORCHESTRATION.md` → `.pi/AGENT-OPS.md` §3（研发纪律：上游化三问门/归因分层/一次正反判断）
-→ `reports/upstream-policy-20261013.md`（红线框架表/违例清单/下游隔离）
+→ `archive/20261219-reports-old/upstream-policy-20261013.md`（红线框架表/违例清单/下游隔离）
 → `TASKS/README.md` §7（M 行）与派工单指定的 `patches/`、`reports/`。
 
 ## 职责（检查，不代做需求）

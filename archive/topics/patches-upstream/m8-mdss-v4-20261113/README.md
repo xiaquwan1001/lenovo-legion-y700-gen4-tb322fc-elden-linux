@@ -49,4 +49,4 @@ v4 投出后收到两条回信（11-13）：
   承认质疑、给出可观测事实与两条边界、声明无 datasheet 直证、附收窄后的 message；
 - **v5 已发**：`patches/upstream/m8-mdss-v5-20261114/`（3/3 diff 逐字节相同、只改 message +
   subject 改 "describe the second MDSS block reset"；三个 R-b 全保留）。
-- 全账 `reports/mail-send-20261114-mdss-v5.md`；本 v4 目录**保留作审计链**，勿再投。
+- 全账 `archive/20261219-reports-old/mail-send-20261114-mdss-v5.md`；本 v4 目录**保留作审计链**，勿再投。

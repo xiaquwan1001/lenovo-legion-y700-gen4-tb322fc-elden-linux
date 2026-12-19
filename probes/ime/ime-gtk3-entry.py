@@ -5,7 +5,7 @@
   * `GTK_IM_MODULE=fcitx`  ⇒ 客户端不发 `zwp_text_input_v3.enable`（OSK 只能靠 focusd 桥弹）；
   * `GTK_IM_MODULE=wayland` 或 `env -u GTK_IM_MODULE` ⇒ 走 text-input-v3，phoc 转发 activate。
 
-配合 `WAYLAND_DEBUG=1` 抓包，判据计数见 `reports/ime-osk-firefox-rootcause-20261112.md` §2。
+配合 `WAYLAND_DEBUG=1` 抓包，判据计数见 `archive/20261219-reports-old/ime-osk-firefox-rootcause-20261112.md` §2。
 在设备上以 GUI 用户身份运行：
 
     env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus \

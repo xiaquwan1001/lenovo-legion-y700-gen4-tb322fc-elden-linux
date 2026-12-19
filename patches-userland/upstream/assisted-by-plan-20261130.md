@@ -8,7 +8,7 @@
 > `codeberg.org/Phosh/phosh-dev-site/pulls/15`，`content/docs/development/contributing-guidelines.md` 第 1 条）
 > 逐字要求 **「Add `Assisted-by:` lines to the relevant commits **and** the merge request
 > description.」** —— 即 **commit 与 MR 描述都要有**，这是两份独立的位置，不是「写一处就够」。
-> 政策取数过程见 `reports/upstream-issues-mining-20261130.md` §0；
+> 政策取数过程见 `archive/20261219-reports-old/upstream-issues-mining-20261130.md` §0；
 > 描述风格与长度审计见 `patches-userland/upstream/mr-style-audit-20261130.md` §1、§3 P1-b。
 >
 > 本文件**不改**上面两份文件里的结论；只在它们之上补「描述/commit 两个位置的 `Assisted-by:`
@@ -271,7 +271,7 @@ issue 问落点**。若用户采纳「关闭」，则**不要发 C2、也不要�
    「描述有、commit 无」的半合规状态 —— 政策字面要求两者都有，但 commit 侧已公开 3 天且
    maintainer 无异议，**权衡留给用户**。
 4. **是否先问再改**：本计划默认「先发 comment 问一句，等回复再 PUT 描述」
-   （与 `reports/upstream-issues-mining-20261130.md` §3 待办 3 的「改描述前先在 MR 里问一句」一致）。
+   （与 `archive/20261219-reports-old/upstream-issues-mining-20261130.md` §3 待办 3 的「改描述前先在 MR 里问一句」一致）。
 
 ---
 

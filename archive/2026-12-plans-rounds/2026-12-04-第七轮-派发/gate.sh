@@ -25,11 +25,11 @@ lane_b() {
 }
 lane_c() {
   local r=0
-  need reports/upstream-rebase-prep-20261204.md || r=1
+  need archive/20261219-reports-old/upstream-rebase-prep-20261204.md || r=1
   local n
   n=$(ls patches/upstream/rebase-20261204/*.patch 2>/dev/null | wc -l)
   if [ "$n" -ge 1 ]; then echo "ok: rebase 备料 $n 枚补丁"; else echo "MISS: patches/upstream/rebase-20261204/ 下无 .patch"; r=1; fi
-  grep -q 'git apply --check' reports/upstream-rebase-prep-20261204.md || { echo "MISS: lane c 未记 apply --check 读数"; r=1; }
+  grep -q 'git apply --check' archive/20261219-reports-old/upstream-rebase-prep-20261204.md || { echo "MISS: lane c 未记 apply --check 读数"; r=1; }
   # 越界：在飞系列既有补丁内容必须冻结
   # 排除项：本 lane 自己的新目录 + L0 本轮实发后改写的已发系列台账（README/SEND.sh）
   if ! git diff --quiet -- patches/upstream/ ':!patches/upstream/rebase-20261204' ':!patches/upstream/drm-panel-failed-state-v5-20261204'; then
@@ -38,28 +38,28 @@ lane_c() {
 }
 lane_d() {
   local r=0
-  need reports/bot-review-series-backfill-20261204.md || r=1
+  need archive/20261219-reports-old/bot-review-series-backfill-20261204.md || r=1
   python3 -c "import ast;ast.parse(open('scripts/bot-review-check.py').read())" || { echo "MISS: bot-review-check.py 语法"; r=1; }
   if python3 scripts/bot-review-check.py --self-test >/tmp/gate-lane-d-selftest.log 2>&1; then
     echo "ok: bot-review-check --self-test rc=0"
   else
     echo "MISS: bot-review-check --self-test 非 0（log=/tmp/gate-lane-d-selftest.log）"; r=1
   fi
-  grep -qi 'patchwork' reports/bot-review-series-backfill-20261204.md || { echo "MISS: lane d 未写 patchwork 反查"; r=1; }
+  grep -qi 'patchwork' archive/20261219-reports-old/bot-review-series-backfill-20261204.md || { echo "MISS: lane d 未写 patchwork 反查"; r=1; }
   return $r
 }
 lane_e() {
   local r=0
-  need reports/t100-osk-draggable-20261204.md || r=1
-  grep -q 'draggable' reports/t100-osk-draggable-20261204.md || { echo "MISS: lane e 未处理 draggable"; r=1; }
-  grep -qE '[A-Za-z0-9_-]+\.(c|h):[0-9]+' reports/t100-osk-draggable-20261204.md || { echo "MISS: lane e 无 文件:行号"; r=1; }
+  need archive/20261219-reports-old/t100-osk-draggable-20261204.md || r=1
+  grep -q 'draggable' archive/20261219-reports-old/t100-osk-draggable-20261204.md || { echo "MISS: lane e 未处理 draggable"; r=1; }
+  grep -qE '[A-Za-z0-9_-]+\.(c|h):[0-9]+' archive/20261219-reports-old/t100-osk-draggable-20261204.md || { echo "MISS: lane e 无 文件:行号"; r=1; }
   return $r
 }
 lane_f() {  local r=0
-  need reports/drm-misc-next-tree-20261204.md || r=1
+  need archive/20261219-reports-old/drm-misc-next-tree-20261204.md || r=1
   [ -s scripts/fetch-drm-misc-next.sh ] && echo "ok: scripts/fetch-drm-misc-next.sh" || { echo "MISS: fetch-drm-misc-next.sh"; r=1; }
   bash -n scripts/fetch-drm-misc-next.sh || { echo "MISS: 脚本语法"; r=1; }
-  grep -qE 'PREFLIGHT_(OK|FAIL)' reports/drm-misc-next-tree-20261204.md || { echo "MISS: lane f 未记 preflight verdict（拿不到树也必须如实写 rc）"; r=1; }
+  grep -qE 'PREFLIGHT_(OK|FAIL)' archive/20261219-reports-old/drm-misc-next-tree-20261204.md || { echo "MISS: lane f 未记 preflight verdict（拿不到树也必须如实写 rc）"; r=1; }
   # 越界：preflight 本体与在飞补丁不许动
   if ! git diff --quiet -- scripts/send-preflight.sh patches/upstream/ ':!patches/upstream/rebase-20261204' ':!patches/upstream/drm-panel-failed-state-v5-20261204'; then
     echo "MISS: send-preflight.sh 或在飞补丁被改"; r=1; else echo "ok: send-preflight.sh 与在飞补丁冻结"; fi
@@ -67,15 +67,15 @@ lane_f() {  local r=0
 }
 lane_g() {
   local r=0
-  need reports/send-approval-fixes-20261204.md || r=1
+  need archive/20261219-reports-old/send-approval-fixes-20261204.md || r=1
   bash -n scripts/send-approval.sh || { echo "MISS: send-approval.sh 语法"; r=1; }
   if scripts/send-approval.sh --self-test >/tmp/gate-lane-g-selftest.log 2>&1; then
     echo "ok: send-approval --self-test rc=0"
   else
     echo "MISS: send-approval --self-test 非 0（log=/tmp/gate-lane-g-selftest.log）"; r=1
   fi
-  grep -qE 'PREFLIGHT_(OK|FAIL)' reports/send-approval-fixes-20261204.md || { echo "MISS: lane g 未记新申请单结论行"; r=1; }
-  grep -q '957a2ef6' reports/send-approval-fixes-20261204.md || { echo "MISS: lane g 未证明指纹不变"; r=1; }
+  grep -qE 'PREFLIGHT_(OK|FAIL)' archive/20261219-reports-old/send-approval-fixes-20261204.md || { echo "MISS: lane g 未记新申请单结论行"; r=1; }
+  grep -q '957a2ef6' archive/20261219-reports-old/send-approval-fixes-20261204.md || { echo "MISS: lane g 未证明指纹不变"; r=1; }
   return $r
 }
 lane_h() {

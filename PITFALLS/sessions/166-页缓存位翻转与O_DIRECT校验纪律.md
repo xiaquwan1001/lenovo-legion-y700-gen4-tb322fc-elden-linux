@@ -6,7 +6,7 @@
   这会让基线校验既产生假阳性（判文件坏）也产生假阴性（在坏缓存上算出的 sha 写进账）。
 - 结论：① 镜像/产物基线校验**一律用 `O_DIRECT`**（或冷启动后第一次读）；② `echo 3 > drop_caches`
   在本机是**危险动作**（实测直接整机卡死、自动重启，两次同症状）；③ 见 `-- 判据命令` 一节。
-- 证据指针：`reports/out-archive-20261105.md` §5、`reports/integrity-audit-20261105.md`（前一轮「0 真损坏」）、
+- 证据指针：`archive/20261219-reports-old/out-archive-20261105.md` §5、`archive/20261219-reports-old/integrity-audit-20261105.md`（前一轮「0 真损坏」）、
   `PITFALLS #512`（前两形态：git pack 校验和不符 / 文件名位翻转）
 - ★SSOT 待并入：无（已进 `PITFALLS/README.md` 索引 #513，2026-11-05）
 

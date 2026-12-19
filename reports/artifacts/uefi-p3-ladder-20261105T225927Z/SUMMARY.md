@@ -8,7 +8,7 @@
 ⇒ **`VS_STOP(16..25)` 一次都不会命中**。
 
 后果：2026-11-05 夜 `vs-stop20…25` + `pre-stop16/18/19` 共 **10 发全部无效**，它们的行为等于
-「未加探针的对照件」，一律崩在同一处。`reports/uefi-screenlog-crash-20261105.md` §10–§12 的
+「未加探针的对照件」，一律崩在同一处。`archive/20261219-reports-old/uefi-screenlog-crash-20261105.md` §10–§12 的
 窗口收窄结论（含「首要嫌疑 `FindBootableSlot`」）**作废**。
 
 ## 1. 修法（主机侧，两版）

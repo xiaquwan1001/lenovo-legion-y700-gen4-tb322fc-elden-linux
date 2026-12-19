@@ -51,7 +51,7 @@ DNS/SSID 那套判据本轮根本没被触及。
 
 | 文件 | 内容 |
 |---|---|
-| `01-unit-cat.txt` | unit 生效段（`Type=oneshot`、`TimeoutStartSec=480`、`DL_WAIT_EGRESS=300`、`ConditionPathExists=/usr/local/sbin/droidloom-cell-net.sh`）+ 两枚落位件 sha 与 `reports/t102-cellnet-persistence-20261204.md` 逐字节相同（无漂移） |
+| `01-unit-cat.txt` | unit 生效段（`Type=oneshot`、`TimeoutStartSec=480`、`DL_WAIT_EGRESS=300`、`ConditionPathExists=/usr/local/sbin/droidloom-cell-net.sh`）+ 两枚落位件 sha 与 `archive/20261219-reports-old/t102-cellnet-persistence-20261204.md` 逐字节相同（无漂移） |
 | `02-unit-show.txt` | 本 boot 的 `activating (start)` 活体（Main PID 5482 + `sleep 5` 子进程）+ 时钟口径警告（本机无 RTC，realtime 跳变 ⇒ 报告只用「单次迭代 / 5 s 预算」比值） |
 | `03-journal-boot-1-failed.txt` | failed 那一代 boot 全文 + 定量读法（506 s 寿命、133/134 s ×3、26.8×） |
 | `04-journal-boot-0-live.txt` | 当前 boot 同形重现（单次 32 min）+ `droidloomd` 的 binder 缺失行 + `droidloom-applications` 旁证 |

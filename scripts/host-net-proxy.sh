@@ -27,7 +27,7 @@
 # 现状查看/回退：
 #   systemctl --user status host-net-proxy.service
 #   systemctl --user disable --now host-net-proxy.service && rm ~/.config/systemd/user/host-net-proxy.service
-# 取证报告：reports/waydroid-proxy-systemd-20261030.md
+# 取证报告：archive/20261219-reports-old/waydroid-proxy-systemd-20261030.md
 set -uo pipefail
 
 UPSTREAM_PORT="${UPSTREAM_PORT:-7890}"

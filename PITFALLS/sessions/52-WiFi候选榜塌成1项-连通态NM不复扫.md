@@ -1,6 +1,6 @@
 # 五十二、WiFi 候选榜塌成只剩已连接项 = 连通态 NM 不复扫（bgscan 86400 s）
 
-日期 2026-10-19 | 设备 U2 `7.3.0-rc7-debug-vk127` | 完整报告 `reports/wifi-scan-stale-20261019.md`
+日期 2026-10-19 | 设备 U2 `7.3.0-rc7-debug-vk127` | 完整报告 `archive/20261219-reports-old/wifi-scan-stale-20261019.md`
 修复 `scripts/wifi-scan-refresh.sh` + OpenRC 服务 `wifi-scan-refresh`（`TASKS` G1-36）
 
 **一句话**：连通态下 NetworkManager **不做**周期扫描（`periodic_allowed=FALSE`），把复扫交给

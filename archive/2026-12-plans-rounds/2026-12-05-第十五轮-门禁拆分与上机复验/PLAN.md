@@ -58,5 +58,5 @@
 |---|---|---|---|
 | 2026-12-05 06:0x | — | 骨架生成并填判据 | `scripts/round-new.sh` + 本轮 5 lane 边界 |
 | 2026-12-05 06:0x | — | 先提交第十四轮遗留产物（`a3f8595d52`） | worktree 有 23 项未入库，属跨轮记账债 |
-| 2026-12-05 06:0x | c | 「拆分门禁」= 轮次 gate 的分 lane 化工具（不是 check-doctor，后者 2026-11-05 已拆完；也不是 05-vk 分档，D2 已裁维持现口径） | `scripts/check-doctor.sh` 头注释 + `reports/pending-ledger-decay-20261204.md` §3 |
+| 2026-12-05 06:0x | c | 「拆分门禁」= 轮次 gate 的分 lane 化工具（不是 check-doctor，后者 2026-11-05 已拆完；也不是 05-vk 分档，D2 已裁维持现口径） | `scripts/check-doctor.sh` 头注释 + `archive/20261219-reports-old/pending-ledger-decay-20261204.md` §3 |
 | 2026-12-05 06:0x | — | 凭据面改用 `tokens.env`，本轮不再以 keyring 锁为 SKIP 理由 | 用户原话 + `tokens.env` 头注 |

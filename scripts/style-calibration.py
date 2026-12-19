@@ -72,23 +72,23 @@ def classify_text(text):
 # ---------------------------------------------------------------- 来源 (b)：仓内文本
 # 已核实的评审证据文件（相对 REPO），带逐字原文锚点。
 LOCAL_EVIDENCE = [
-    ("reports/reject-handling-20261201.md", "Luca Weiss", "claim-bogus",
+    ("archive/20261219-reports-old/reject-handling-20261201.md", "Luca Weiss", "claim-bogus",
      "All of these three claims are completely bogus. Either your LLM is very badly "
      "hallucinating or you run this on a completely different source tree."),
-    ("reports/reject-handling-20261201.md", "Konrad Dybcio", "no-consumer",
-     "slop"),  # 判词经 reports/upstream-watch-20261201.md 转述，见 §0 0001
-    ("reports/reject-handling-20261201.md", "(self) duplicate of Venkat Yadlapati", "duplicate-post",
+    ("archive/20261219-reports-old/reject-handling-20261201.md", "Konrad Dybcio", "no-consumer",
+     "slop"),  # 判词经 archive/20261219-reports-old/upstream-watch-20261201.md 转述，见 §0 0001
+    ("archive/20261219-reports-old/reject-handling-20261201.md", "(self) duplicate of Venkat Yadlapati", "duplicate-post",
      "Venkat Yadlapati 2026-11-22T19:20Z [PATCH v2]"),
     # category_hint = curated 人工归类（regex 命中 other/None 时采用；见 classify_items）。
-    ("reports/aw88461-sashiko-review-20261201.md", "sashiko-bot", "missing-tests",
+    ("archive/20261219-reports-old/aw88461-sashiko-review-20261201.md", "sashiko-bot", "missing-tests",
      "[High] aw88461_fault() 在 start() 里把设备永久锁死"),
     ("reports/comm-track-20261130-p.md", "Guido Günther (agx)", "other",
      "同样否掉 keysym 路线，主张 xdg-nav 型协议由客户端告知可用性"),
     ("reports/comms-track-20261129-b.md", "flamingradian", "no-consumer",
      "Can you maybe look at the existing file types instead?"),
-    ("reports/phosh2005-review-reply-20261201.md", "guidog", "claim-bogus",
+    ("archive/20261219-reports-old/phosh2005-review-reply-20261201.md", "guidog", "claim-bogus",
      "You don't know this for certain and can only assume it so it should be phrased as such."),
-    ("reports/upstream-verbosity-targets-20261130.md", "phoc!820 maintainer", "style-verbose",
+    ("archive/20261219-reports-old/upstream-verbosity-targets-20261130.md", "phoc!820 maintainer", "style-verbose",
      "less verbose (is it AI created?)"),
 ]
 

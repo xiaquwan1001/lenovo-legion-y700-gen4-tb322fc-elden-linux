@@ -117,7 +117,7 @@ Linux 分区 | `linux17` 192 GiB | **`linux` = LBA 90504..123871226 = 472.19 GiB
 | `aop_a/b`、`aop_config_a/b` | 512 KiB ×2 各 | R2 实测 | Always-On Processor（睡眠/唤醒、传感器低功耗路径）+ 配置 |
 | `cpucp_a/b`、`cpucp_dtb_a/b` | 1 MiB / 128 KiB ×2 | R2 机制 | CPUCP 协处理器（功耗/热管理）+ 其 DTB |
 | `shrm_a/b` | 192 KiB ×2 | R2 机制 | Shared Resource Manager（内存共享/boot 期协同） |
-| `pvmfw_a/b` | 1 MiB ×2 | R2 推断 | Protected VM 固件（Gunyah pVM；`reports/gunyah-pvm-attempt-20261025.md` 用过真 pvmfw）⇒ 只在 VM 路线用；因 Gunyah 非主线 ⇒ 若确认不碰可进 `minimal-v2` |
+| `pvmfw_a/b` | 1 MiB ×2 | R2 推断 | Protected VM 固件（Gunyah pVM；`archive/20261219-reports-old/gunyah-pvm-attempt-20261025.md` 用过真 pvmfw）⇒ 只在 VM 路线用；因 Gunyah 非主线 ⇒ 若确认不碰可进 `minimal-v2` |
 | `spuservice_a/b` | 64 KiB ×2 | C 推断 | SPU service 固件（**0 篇项目文档**，纯名称推断） |
 | `soccp_debug_a/b`、`soccp_dcd_a/b` | 512 KiB / 16 KiB ×2 | C 推断 | SOCCP 子系统的调试/DCD 数据（未验证） |
 | `pdp_a/b`、`pdp_cdb_a/b` | 128 KiB / 64 KiB ×2 | C 推断 | PDP/CDB（未验证；与 Qualcomm debug policy 相关） |

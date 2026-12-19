@@ -29,7 +29,7 @@ rc 0 绿 / 1 红 / 2 仅 warn 或环境错）27 例自测全过、4 个在飞系
 | 同上（系列层顺序） | `series-order` | WARN | 系列里 prep/cleanup 枚排在 fix 枚之前（口径 = aw88461 v2 cover「fixes 1-5 first, cleanups 6-11 after」） |
 | 同上（分类） | 输出每枚 `class=COVER|FIX|FEAT|PREP|PATCH` | 读数 | 分类取 summary（去掉 `[PATCH …]` 与子系统前缀）的起始动词 + `Fixes:`/prep 声明 |
 | **干净②** 能复用现有框架就复用（不在通用代码里塞板级特例） | `private-product-in-diff` | RED | 通用内核代码路径（`drivers/ sound/ net/ fs/ kernel/ mm/ include/ …`，排除 `arch/*/boot/dts/**` 与 `Documentation/devicetree/bindings/**`）的新增行出现产品/机型串（**词表复用 `msg-style-check.py` 的 `PRODUCT_NAMES`**）；`Copyright` 行豁免 |
-| 干净②（残留面） | — | 说明 | 「该用框架却自造」不可机判；本源仍归 `reports/upstream-policy-20261013.md` 三问门 + 人审（已有 `scripts/patch-claim-check.sh` 管 claim 证据面） |
+| 干净②（残留面） | — | 说明 | 「该用框架却自造」不可机判；本源仍归 `archive/20261219-reports-old/upstream-policy-20261013.md` 三问门 + 人审（已有 `scripts/patch-claim-check.sh` 管 claim 证据面） |
 | **干净③** 交代测试环境 | `narr-test-env` | WARN（strict→RED） | 消息含板/内核版本/defconfig/qemu/`make …`/`dtbs_check`/`dmesg`/cold POR 等环境记号；**cover letter 可为整系列提供**（`info: cover-evidence`） |
 | **干净④** 引用原代码分析问题（file:line / 符号 / 引用） | `narr-origin-code` | WARN（strict→RED） | 消息含 `file:line`、`foo()` 符号、全大写宏/寄存器名、或 `*.c/.h/.yaml/.dts/.dtsi` 文件名 |
 | **干净⑤** 改了什么 | `narr-what-changed` + `empty-message` | WARN / RED | 正文 ≥4 词且（summary+正文）带改动/意图动词；空主语或正文 <4 词 ⇒ `empty-message` **RED**（空夹具不得绿） |

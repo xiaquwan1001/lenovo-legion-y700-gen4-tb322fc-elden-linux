@@ -2,7 +2,7 @@
 
 - 编号：**#372**（背光下限）、**#373**（容器相机 bind 丢失 + `cam-loopback.sh` 假阳性）
 - 日期：2026-10-23
-- 报告：`reports/closeout-q29-backlight-camera-20261023.md`
+- 报告：`archive/20261219-reports-old/closeout-q29-backlight-camera-20261023.md`
 
 ---
 

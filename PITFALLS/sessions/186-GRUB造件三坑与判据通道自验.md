@@ -1,6 +1,6 @@
 # 186 — GRUB/EFI 造件三坑：x86 发行版没有 arm64 模块、`strings` 验不了含中文的嵌入 cfg、判据通道自己没验证
 
-日期：2026-11-08 · 线：G1-29 后半（启动菜单主机侧备料）· 正文：`reports/uefi-grub-menu-qemu-smoke-20261108.md`
+日期：2026-11-08 · 线：G1-29 后半（启动菜单主机侧备料）· 正文：`archive/20261219-reports-old/uefi-grub-menu-qemu-smoke-20261108.md`
 
 ## #556 x86 发行版**没有** arm64 GRUB 模块；但可以从 ubuntu-ports 的 arm64 deb 里解包交叉用；两个连带坑
 

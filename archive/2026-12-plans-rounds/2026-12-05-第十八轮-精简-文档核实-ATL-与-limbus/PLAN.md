@@ -14,8 +14,8 @@
 | 磁盘 | `/home` 937G 用 693G（78%），可用 197G | `df -h /home` |
 | 精简台账 | `lean-audit-20261203.md` 已出 A–E 表；**收尾顺序步 1（runs 两 lane 492 MB + SESSIONS/archive 127 MB 出仓）零 md 断链**尚未执行 | `.pi/plans/lean-audit-20261203.md` §收尾顺序 |
 | 文档体检 | `docs-health --brief` = **1 FAIL**（`y700-elden/AGENTS.md` 11 KB > 10 KB），177 文档 / 15 项目 | `~/.pi/agent/bin/docs-health --brief` |
-| ATL 现态 | P0/P1/P2 全绿；真墙①（OpenSLES）shim 档跨过、矩阵 4/4；**真墙② = GLES/SurfaceView 无 EGL surface（`gles3jni` 仍 `3-native gl`）未动** | `reports/atl-opensles-20261205.md` / `reports/t105-atl-p1-20261204.md` |
-| limbus 现态 | T57：`Root_Detection=1`/`20059`；SELinux 与 mounts 文本两类假说**已否证**；剩余候选 = ① bionic 属性面（共享内存，syscall 不可见）② `/proc/self/maps` 品牌串 ③ popen 子进程 / A 类文件内容 | `TASKS/next/T57.md` / `reports/t57-r1-mounts-20261130.md` |
+| ATL 现态 | P0/P1/P2 全绿；真墙①（OpenSLES）shim 档跨过、矩阵 4/4；**真墙② = GLES/SurfaceView 无 EGL surface（`gles3jni` 仍 `3-native gl`）未动** | `reports/atl-opensles-20261205.md` / `archive/20261219-reports-old/t105-atl-p1-20261204.md` |
+| limbus 现态 | T57：`Root_Detection=1`/`20059`；SELinux 与 mounts 文本两类假说**已否证**；剩余候选 = ① bionic 属性面（共享内存，syscall 不可见）② `/proc/self/maps` 品牌串 ③ popen 子进程 / A 类文件内容 | `TASKS/next/T57.md` / `archive/20261219-reports-old/t57-r1-mounts-20261130.md` |
 | 设备 | 在线 Linux（`7.3.6-debug-vk189-suspend-ga6726a2def8f`）；adb 侧仅有 P40pro（他人机，禁写） | `scripts/device-ctl who` |
 | 资源 | 28 核 load 0.55，内存可申请 18231 MB，托管会话 0 | `pi-load --brief` |
 

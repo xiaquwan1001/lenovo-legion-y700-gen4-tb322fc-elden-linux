@@ -3,8 +3,8 @@
 > ⛔ **已被 `../m4-camss-series-20261028/` 取代（2026-10-28 定稿）：本目录是 7 提交草稿，含 `NOT FOR UPSTREAM` 提交、R3/R4 未拆、R1 仍是 `0x54`、R6 未闭。不要再发这一版。**
 
 面向上游 `linux-media` 的 **camss sm8750 驱动主体**分片草案。承接 M4-1（binding 三枚已投，
-`patches/upstream/m4-camss-2026-10-13/sent-20261027/`）。规则 = `reports/upstream-policy-20261013.md`；
-拆解方案 = `reports/m4-camss-project-20261013.md` §2.1。
+`patches/upstream/m4-camss-2026-10-13/sent-20261027/`）。规则 = `archive/20261219-reports-old/upstream-policy-20261013.md`；
+拆解方案 = `archive/20261219-reports-old/m4-camss-project-20261013.md` §2.1。
 
 **状态：未投递。** 本轮只做「可评审分片 + 每条提交都自洽可编译」；评审风险见 §4（其中 3 条须在投递前处理）。
 
@@ -56,7 +56,7 @@ for c in $(git rev-list --reverse 24a19b953..HEAD); do
 > 「lane 数据取自厂商 CSIPHY 2.4.0 (2ph) register map，除 4 条 SKEW_CAL 外逐条一致」、「common status 块 = `0x1000 + 0x138`，与厂商每代参数表一致」。
 
 - **R1（已降级，剩 4 条待决策）硬件数值出处** —— 2026-10-27 用原厂 `backup/stock-elden/vendor_dlkm/camera.ko`
-  （**not stripped**）做了数据段级对账（`reports/m4-csiphy-vendor-provenance-20261027.md`）：
+  （**not stripped**）做了数据段级对账（`archive/20261219-reports-old/m4-csiphy-vendor-provenance-20261027.md`）：
   我们的 `lane_regs_sm8750`（103 条）与厂商符号 **`csiphy_2ph_v2_4_0_reg`**（1648 B = 103×16）**地址/掩码/类型 103/103 相同、`data` 99/103 相同**；
   **剩余 4 条全部是 SKEW_CAL 的 `0x5c` 偏移**（我们 `0x54`、厂商 `0x00`），且**82 张厂商表里没有任何一张含 `0x54`**
   ⇒ 这 4 个值是**我方偏离**，投递前必须二选一：(a) 回退成厂商 `0x00` 做一次上机 A/B；(b) 保留并在正文显式声明「SKEW_CAL 由我们打开」。
@@ -68,7 +68,7 @@ for c in $(git rev-list --reverse 24a19b953..HEAD); do
   仍是「数据段一致」而非「运行期验证」（该偏移只走 `csiphy_isr()` 错误路径），但已不再是"猜的"。
 - **R3（必须）提交 3 是架构性改动**：把「帧起始」从 VFE 移到 CSID（gen4 VFE 的 `isr` 是 nop），
   并且 `vfe_buf_done()` 的 sequence 语义随之改变（帧号只由 SOF 递增、SOF 前完成的 buffer 标 `VB2_BUF_STATE_ERROR`）。
-  按项目方案（`reports/m4-camss-project-20261013.md` §2.1 M4-3/M4-4）这应当**单独立 RFC**并附上
+  按项目方案（`archive/20261219-reports-old/m4-camss-project-20261013.md` §2.1 M4-3/M4-4）这应当**单独立 RFC**并附上
   「为什么 gen4 的 VFE 不再报中断」「错误帧为何用 ERROR 而非丢弃」的说明，而不是夹在 csid-980 里。
 - **R4（建议）提交 4 混了两件事**：DMA 连续性校验（硬件要求）与起流失败回退（通用清理）应拆两枚，评审更好过。
 - **R5（不用改）MAINTAINERS 假阳性**：`MAINTAINERS` 的 `QUALCOMM CAMERA SUBSYSTEM DRIVER` 段已含
@@ -79,7 +79,7 @@ for c in $(git rev-list --reverse 24a19b953..HEAD); do
   「有节点无驱动 / 有驱动无节点」都不可接受 ⇒ 投递时必须把 dtsi 节点补齐（或与 M3 的 SoC 基础系列合并送）。
 - **R7（已知遗留，未纳入）**：csid-980 里 `for (k < CAMSS_INIT_BUF_COUNT) { aup; rup; }` 的重复 RUP（= 下游
   `CAMSS_INIT_BUF_COUNT` 规避）、SOF/EOF 用时间戳排序的兼容分支、以及 `mc-entity.c` 的核心改动**都不在本系列**；
-  这些归 M4-5（`reports/m4-camss-project-20261013.md` §2.1），根因未定案前不进上游。
+  这些归 M4-5（`archive/20261219-reports-old/m4-camss-project-20261013.md` §2.1），根因未定案前不进上游。
 
 ## 5. 与本地功能树的差异（为什么不直接 `git diff` 上游）
 

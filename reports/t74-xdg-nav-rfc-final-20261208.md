@@ -5,9 +5,9 @@
   同目录 `email-draft.txt`（59 行）、`REVIEW-CHECKLIST.md`（8 项）、本文件。
 - 上游惯例依据 = `wayland-protocols` main 快照的 `README.md` / `GOVERNANCE.md`（本轮现取，落 `/tmp/wpsrc`）
   + 本机 `staging/*.xml` 逐文件取证（`/usr/share/wayland-protocols`，`wayland-scanner 1.24.0`）。
-- 前序件：`xdg-nav-v1.xml`（11-29，本目录）、`reports/wayland-nav-protocol-draft-20261203.md` 与
+- 前序件：`xdg-nav-v1.xml`（11-29，本目录）、`archive/20261219-reports-old/wayland-nav-protocol-draft-20261203.md` 与
   `patches-userland/wayland-protocols-nav-20261203/wp-navigation-intent-v1.xml`（12-03 中间稿）、
-  `reports/gesture-protocol-references-20261201.md`（三阶段先例/keysym 否决）。
+  `archive/20261219-reports-old/gesture-protocol-references-20261201.md`（三阶段先例/keysym 否决）。
 
 ## 0. 一句话结论
 
@@ -104,7 +104,7 @@ gcc -std=c99 -Wall -Wextra -Werror -pedantic -I/tmp/nav2 -c /tmp/nav2/t.c       
 
 **结论：新协议**。reviewer 会先问的两点及本稿的答法：
 1. 「为什么不是 `xdg_toplevel` 上的一条事件？」→ §4 反 (a)(b)(c) 三条，写在 email-draft 的 `xdg-shell:` 与末段「One question」里。
-2. 「为什么不按焦点投给客户端？」（RAOF 路线）→ 状态必须与投递同地址；一旦按焦点投递，「这份可用性属于谁」不可判定。已在 `reports/wayland-343-raof-challenge-20261203.md` 论证过，本轮不重开。
+2. 「为什么不按焦点投给客户端？」（RAOF 路线）→ 状态必须与投递同地址；一旦按焦点投递，「这份可用性属于谁」不可判定。已在 `archive/20261219-reports-old/wayland-343-raof-challenge-20261203.md` 论证过，本轮不重开。
 
 ## 5. 降级方案（若被拒，逐级退，不重写）
 
@@ -112,7 +112,7 @@ gcc -std=c99 -Wall -Wextra -Werror -pedantic -I/tmp/nav2 -c /tmp/nav2/t.c       
 2. **嫌 `wp_` 入池门槛（3 ACK + 3 实现，GOVERNANCE §2.2.2/4）太高**：走 `experimental/`（`xx_navigation_intent_*`）。GOVERNANCE §2.2.1 只要「合法 XML + 提案 MR + 明确标注 experimental」，两周即可合入；XML 改动 = 前缀 `xx_` + 免责段一句话（12-03 已在 `patches-userland/.../experimental/` 备好这份机改变体）。
 3. **只认「一个 event」的极简派**：先只把 `intent` 作为 xdg-shell 的事件投出去，可用性留作后续协议；代价明说 —— 关窗 fallback 退化为合成器本地策略，本议题一半目标不达成。
 4. **整体被拒**：本机落成 phoc/phosh 私有协议（同 `phoc_layer_surface_effects_v1` 的命运），台账记「缺口」而不是「已解决」，等任一工具包明确要。
-5. **地板**：keysym（`XF86Back`）仅作本机过渡，**不作提案**（`reports/gesture-protocol-references-20261201.md` §2 四条否决判据仍然有效）。
+5. **地板**：keysym（`XF86Back`）仅作本机过渡，**不作提案**（`archive/20261219-reports-old/gesture-protocol-references-20261201.md` §2 四条否决判据仍然有效）。
 
 ## 6. 下一步（谁去发）
 

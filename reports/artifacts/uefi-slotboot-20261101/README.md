@@ -1,6 +1,6 @@
 # uefi-slotboot-20261101 — 「槽位正常启动」实验与事故现场
 
-事故全记录：`reports/uefi-slotboot-stuck-fastboot-20261101.md`
+事故全记录：`archive/20261219-reports-old/uefi-slotboot-stuck-fastboot-20261101.md`
 
 | 文件 | 说明 |
 |---|---|

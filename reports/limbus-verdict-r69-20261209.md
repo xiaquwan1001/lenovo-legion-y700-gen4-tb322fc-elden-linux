@@ -47,9 +47,9 @@
 | `TASKS/next/T57.md` r28/r30/r36 段 | r28 uprobe：判定线程读取集 = fingerprint×2 / build.product×2 / incremental×1 / `ro.bootimage.build.fingerprint`×2；r30 该键单变量**阴性**⇒属性面结案；r36 内核 `CONFIG_LOCALVERSION` A/B 两臂都杀 | R-a 的「可读键已穷尽」依据 |
 | `TASKS/next/T57.md` r18（五维取证）/r19/r20/r21 | 6 键同改 ⇒ **limbus launcher 在 PM 层不可解析**（功能性副作用先例）；单键 4 档全阴性；`libbinder` 等长中性化 ⇒ cell 起不来 | R-a 的风险底账 |
 | `reports/limbus-channels-r26-20261205.md` | 14 行通道矩阵 = 6 in-window / 7 out-of-window / 1 undecided；phoc 阴性对照 hits 0 | 「通道命中 ≠ 判据」，不再投采集窗 |
-| `reports/android-compat-route-decision-20261128.md` §1.2 #26 | limbic 反作弊 = **(c) 形态固有**，不是可修缺陷 | 与 R-d 一致 |
-| `reports/c3-pi-tiers-closeout-20261110.md` + `reports/c3-spic-verdict-20261115.md` | PI 三档：BASIC/DEVICE「不加对策必失败」、STRONG **结构性不可达**；Waydroid 实测 `deviceRecognitionVerdict=[]`；Widevine **连 L3 库都没有** | R-c 的天花板 |
-| `reports/droidloom-feasibility-plan-20261030.md:129,142` | droidloom 分配器**拒绝 protected allocation**；vendor `mediadrm/` 只有 ClearKey | R-c 在 droidloom 上**比 Waydroid 更窄**（不是更宽） |
+| `archive/20261219-reports-old/android-compat-route-decision-20261128.md` §1.2 #26 | limbic 反作弊 = **(c) 形态固有**，不是可修缺陷 | 与 R-d 一致 |
+| `archive/20261219-reports-old/c3-pi-tiers-closeout-20261110.md` + `archive/20261219-reports-old/c3-spic-verdict-20261115.md` | PI 三档：BASIC/DEVICE「不加对策必失败」、STRONG **结构性不可达**；Waydroid 实测 `deviceRecognitionVerdict=[]`；Widevine **连 L3 库都没有** | R-c 的天花板 |
+| `archive/20261219-reports-old/droidloom-feasibility-plan-20261030.md:129,142` | droidloom 分配器**拒绝 protected allocation**；vendor `mediadrm/` 只有 ClearKey | R-c 在 droidloom 上**比 Waydroid 更窄**（不是更宽） |
 | `TASKS/ANDROID-COMPAT.md` §6 §0（2026-11-28 用户裁决） | AOSP/Android 镜像重编**不是主线待办，需求下移** | R-a 需要用户裁决才可能重启，且当前是「不做」 |
 
 ---
@@ -65,7 +65,7 @@
 | 项 | 内容 |
 |---|---|
 | 具体做什么 | 从 droidloom 源 + AOSP 侧重建 `image`/`base` 包，改**镜像级**身份：`ro.build.tags`＝release-keys、镜像签名身份、`ro.product.*` 全段（含 init 的 `property_derive_build_fingerprint()` 派生面）、`ro.boot.flash.locked`/`vbmeta.device_state` 的 guest 视角 |
-| 代价 | **[估算] 3–5 人日 + 一次完整镜像构建 + 至少 2 轮 cell 重装**。basis：①本机**无 AOSP 树**（`reports/droidloom-rebase-58-20261204.md:90` 原文）；②上游对我们是**预编译** `base` 903 MB + `image` 68 MB（`reports/android-no-aosp-executable-route-20261203.md:104`）；③镜像重编需要 podman/chroot 构建环境，而 podman **未安装**（`reports/build-env-podman-eval-20261128.md:15`）且该项活已被用户 11-28 **出列**。**构建时长本轮未取证**（不许当读数） |
+| 代价 | **[估算] 3–5 人日 + 一次完整镜像构建 + 至少 2 轮 cell 重装**。basis：①本机**无 AOSP 树**（`archive/20261219-reports-old/droidloom-rebase-58-20261204.md:90` 原文）；②上游对我们是**预编译** `base` 903 MB + `image` 68 MB（`archive/20261219-reports-old/android-no-aosp-executable-route-20261203.md:104`）；③镜像重编需要 podman/chroot 构建环境，而 podman **未安装**（`archive/20261219-reports-old/build-env-podman-eval-20261128.md:15`）且该项活已被用户 11-28 **出列**。**构建时长本轮未取证**（不许当读数） |
 | 判据 | J1–J4 + 阴性对照；另加**前置门**：`resolve-activity` 能解析 `com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity`（r18 副作用教训） |
 | 推翻条件（重新打开） | ①出现新证据说明 app 读了**我们从未改过**的 image 级通道（镜像签名链 / keystore attestation / SELinux `getenforce` 之外的新 syscall 面）；②r28 的「读取集」被证伪（例如 uprobe 漏了 `__system_property_find` 以外的取值路径）；③上游 droidloom 提供「certified-like」构型或改 identity 生成方式（`docs/*.md` 口径变化）；④用户重新裁决允许重编 image |
 | 风险 | **高**：6 键同改已有「PM 层不可解析」先例；镜像重装可能清 cell 数据（GApps add-on 要求全新 data）；一次构建失败即烧掉整轮；且属性面**已逐键阴性**，期望值最低 |
@@ -84,8 +84,8 @@
 
 | 项 | 内容 |
 |---|---|
-| 具体做什么 | 给 cell 装 GApps add-on（`tools/droidloom-gapps`，输入须是 Magisk 模块形归档、**≤ 512 MiB**、**必须显式 `--sha256`**、`SDK = 37`，即 Android 17 —— `reports/droidloom-app-compat-20261125.md` §1.2 逐字段核过），再装 SPIC 求一次 PI token |
-| 代价 | **[估算] 0.5–1 人日 + 一次清数据**：GApps 首次激活**要求全新 `data_dir`**（`data`/`metadata` 必须为空，`BUILDING.md` 原文）；SPIC 单包可 `droidloomctl install`（**单包支持、split 不支持**，`reports/android-no-aosp-executable-route-20261203.md:30`）；SPIC 件已在位 `out/apk/spic-v1.4.0.apk`（11 219 447 B，sha256 `a9b0036e…3e471`） |
+| 具体做什么 | 给 cell 装 GApps add-on（`tools/droidloom-gapps`，输入须是 Magisk 模块形归档、**≤ 512 MiB**、**必须显式 `--sha256`**、`SDK = 37`，即 Android 17 —— `archive/20261219-reports-old/droidloom-app-compat-20261125.md` §1.2 逐字段核过），再装 SPIC 求一次 PI token |
+| 代价 | **[估算] 0.5–1 人日 + 一次清数据**：GApps 首次激活**要求全新 `data_dir`**（`data`/`metadata` 必须为空，`BUILDING.md` 原文）；SPIC 单包可 `droidloomctl install`（**单包支持、split 不支持**，`archive/20261219-reports-old/android-no-aosp-executable-route-20261203.md:30`）；SPIC 件已在位 `out/apk/spic-v1.4.0.apk`（11 219 447 B，sha256 `a9b0036e…3e471`） |
 | 判据 | SPIC 回包 JSON 的 `deviceIntegrity.deviceRecognitionVerdict`；**不允许**用界面颜色代替原文 |
 | 推翻条件 | ①运行期证据表明 AppSealing 判定链**消费** PI token（需密文载荷解密或 uprobe 到 `IntegrityManager.requestIntegrityToken`）；②PI 在本形态能拿到 `MEETS_DEVICE_INTEGRITY`（当前**结构性不满足**，见报告 B §3）；③上游改口径 |
 | 风险 | **低但无收益**：本形态 PI 上限 = BASIC/DEVICE 不满足、STRONG 不可达（C3）；droidloom 分配器**拒绝 protected allocation** ⇒ Widevine 连「将来有 L3 库」的通路都被封。装 GApps 还要清 cell 数据（现役 cell 数据不可作数） |
@@ -94,7 +94,7 @@
 
 | 项 | 内容 |
 |---|---|
-| 具体做什么 | 在 droidloom 上不再投任何 limbus 过关实验；limbus 走 **Steam/Proton 版**（用户在跑：`PLAN.md` §0 [实测]「主机有 Steam 版 Limbus 在跑 112% CPU」）或退回 stock Android（需重新锁 BL，与 G1 互斥，`reports/c3-pi-tiers-closeout-20261110.md` §4） |
+| 具体做什么 | 在 droidloom 上不再投任何 limbus 过关实验；limbus 走 **Steam/Proton 版**（用户在跑：`PLAN.md` §0 [实测]「主机有 Steam 版 Limbus 在跑 112% CPU」）或退回 stock Android（需重新锁 BL，与 G1 互斥，`archive/20261219-reports-old/c3-pi-tiers-closeout-20261110.md` §4） |
 | 代价 | **0 人日**；账面收益 = 释放后续轮次的设备窗与 lane 名额 |
 | 判据 | 本条不需要实验判据；**收口判据 = 本裁决被 L0 采纳并写进 `TASKS/ANDROID-COMPAT.md` / `TASKS/next/T57.md` 状态行**（lane d 不改这两处） |
 | 推翻条件（= 全局复启条件，任一命中即重启） | ①用户给新判定面线索（新的 `.hkr` 键 / 新样本 / 官方答复）；②上游 droidloom 改 identity 生成方式或提供 certified-like 变体；③出现新版 AppSealing 且静态面可读（密文载荷被解出 ⇒ 「架构性不可达」降级为「须重建 image」，r49 ⑤-2 的判据）；④有人证明 Firebase Auth 的 PI 调用在 droidloom 上能拿到 token（会把 R-c 重新变成「值得测」）；⑤有人在**其他** Android-on-Linux 形态上实测过 2.35.1（外证，需可复现命令） |
@@ -150,10 +150,10 @@ cat out/limbus-r69/E1-E3-evidence.txt
 # 既有判据指针（不重跑，只指路）
 #   免重编=0        : reports/limbus-appsealing-static-r49-20261208.md §①-3、②四类计数
 #   属性面结案      : TASKS/next/T57.md r28/r30/r36 段
-#   mounts 92→31    : TASKS/next/T57.md r1 段（reports/t57-r1-mounts-20261130.md）
-#   PI/Widevine 上限: reports/c3-pi-tiers-closeout-20261110.md §0/§3、reports/c3-spic-verdict-20261115.md §0
-#   GApps add-on 形状: reports/droidloom-app-compat-20261125.md §1.2
-#   无 AOSP 树      : reports/droidloom-rebase-58-20261204.md:90
+#   mounts 92→31    : TASKS/next/T57.md r1 段（archive/20261219-reports-old/t57-r1-mounts-20261130.md）
+#   PI/Widevine 上限: archive/20261219-reports-old/c3-pi-tiers-closeout-20261110.md §0/§3、archive/20261219-reports-old/c3-spic-verdict-20261115.md §0
+#   GApps add-on 形状: archive/20261219-reports-old/droidloom-app-compat-20261125.md §1.2
+#   无 AOSP 树      : archive/20261219-reports-old/droidloom-rebase-58-20261204.md:90
 ```
 
 **本轮未做（显式）**：任何设备动作（ssh/adb/`droidloomctl`）、任何 APK 安装、任何 image/镜像构建、任何反编译（无 jadx/baksmali 在位且不装大件）、任何外发。

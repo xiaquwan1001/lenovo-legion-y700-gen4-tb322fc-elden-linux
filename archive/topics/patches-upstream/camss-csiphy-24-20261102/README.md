@@ -13,7 +13,7 @@
 （`git show 6628e7d4c6:.../camss.c | grep -c 8750` = **0**；`camss.h` 里也还没有 `CAMSS_8750`）。
 ⇒ 单投时评审的第一句话仍会是「who sets CAMSS_8750 / 使用者呢」。
 
-`reports/camss-delta-20261102.md` §3 第 1 条原写「4 枚独立小修可先投」需按此更正：
+`archive/20261219-reports-old/camss-delta-20261102.md` §3 第 1 条原写「4 枚独立小修可先投」需按此更正：
 
 | 4 枚「独有」 | 现状 |
 |---|---|

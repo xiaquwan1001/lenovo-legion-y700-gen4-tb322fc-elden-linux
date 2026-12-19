@@ -2,7 +2,7 @@
 # q32-boot-evidence.sh — Q32（暖起 vs 冷起）**只读取证**：把「本次启动的复位深度」与
 # 「本次启动固件有没有留活显示」两个自变量固定成可复核的字符串。
 #
-# 设计依据：reports/q32-warm-vs-cold-preresearch-20261023.md §2/§3
+# 设计依据：archive/20261219-reports-old/q32-warm-vs-cold-preresearch-20261023.md §2/§3
 #   · 复位深度：`psci: SYSTEM_RESET2 vendor reset_type=…` 是**上一个**内核在复位前打的，
 #     所以证据渠道是 **pstore/ramoops（上一个启动的 console 尾部）**，不是本次 dmesg。
 #     架构 `SYSTEM_RESET` 与物理 POR 在内核侧不可区分 ⇒ 由调用方声明（RESET_DECLARED=por|cold|warm）。

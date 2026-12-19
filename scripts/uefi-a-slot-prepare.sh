@@ -6,7 +6,7 @@
 #   原厂 `dtbo_a` 是合法 Android DTBO（magic D7B7AB1E / 23.3 MB）⇒ 合进我们的 Linux DTB ⇒ **卡联想 logo**、
 #   USB 不枚举、~10 s 后 ABL 放弃回落。`dtbo_b` 早在 2026-10-03 就写成全 0（「假 dtbo」）⇒「`_b` 一直好、`_a` 一直坏」。
 #   这是项目第一天的坑（PITFALLS/sessions/01「假 dtbo 必须两个槽都写」、sessions/02 第 10 条），
-#   2026-11-09/10 的 p60–p69 全部打在 `_a` 上故每发注定卡 logo。正文 reports/uefi-dtbo-a-rootcause-20261110.md。
+#   2026-11-09/10 的 p60–p69 全部打在 `_a` 上故每发注定卡 logo。正文 archive/20261219-reports-old/uefi-dtbo-a-rootcause-20261110.md。
 #
 # 做什么：
 #   1) 首次运行把 `dtbo_a` 原厂件备份到 `backup/dtbo_a-pre-uefi-<日期>.img`（存在且 sha 一致则跳过）；
@@ -42,7 +42,7 @@ say() { echo "[$(date +%H:%M:%S)] $*"; }
 # sha_direct <文件>：**O_DIRECT 直读**算 sha256（绕过页缓存），工具回退 buffered 时 shell 侧
 # 兜底并打 WARN。为什么必须 O_DIRECT（2026-11-20 实测）：页缓存被污染时 buffered 连读多次
 # 「稳定但错」（v1 件 637a9965… vs 真值 e3d0d26f…），旧「双 sha256 硬门」抓不到。
-# 工具：scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：reports/odirect-sha-gate-20261120.md。
+# 工具：scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：archive/20261219-reports-old/odirect-sha-gate-20261120.md。
 ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/.." && pwd)/scripts/odirect-sha.py}
 sha_direct() {
 	local f=$1 out v

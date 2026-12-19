@@ -86,7 +86,7 @@ E2. **分层定位**（每层给一条命令 + 原始输出 + PASS/FAIL）：
 udev `81-libssc-elden.rules` 在不在、`libssc2/bin` 版本）；③ D-Bus 面（`busctl` HasAccelerometer / AccelerometerOrientation，
 `monitor-sensor` 5 s 采样是否出数）；④ phosh 面（`gsettings get org.gnome.settings-daemon.peripherals.touchscreen orientation-lock`、
 phosh 版本/是否仍是我们的 dpkg-divert 件、rotation manager mode 是否 OFF）；⑤ 合成器面（DSI-1 当前 transform）。
-**对照基线**：`reports/triage-20261202.md` §2（12-02 实测链：HasAccelerometer=true、`orientation-lock=true` 是当时根因）⇒ 本轮要判
+**对照基线**：`archive/20261219-reports-old/triage-20261202.md` §2（12-02 实测链：HasAccelerometer=true、`orientation-lock=true` 是当时根因）⇒ 本轮要判
 「同一处复发 / 新断点」。
 E3. **处置边界（硬门）**：`TASKS/dim/D22.md` 明文挂起 —— **不得 enable/start/restart 任何 `hexagonrpcd*`**（#692 硬崩），
 不得改内核/DTB/模块，不得重启会话（Q28）。可自主做的只在「无写盘风险」面：

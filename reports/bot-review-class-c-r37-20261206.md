@@ -12,14 +12,14 @@
 
 | # | 系列 | 结论 | 关键证据 |
 |---|---|---|---|
-| 1 | `camss-drop-contiguous-20261113` | **未投** | 目录只有 1 枚 `.patch`（无 README/无 MID/无发送日志）；`reports/upstream-backlog-audit-20261129.md:77`「**不单独投**」；lore 侧 `linux-media` 搜 `DMA-contiguity` 只命中 2026-10-31 那两封，`camss d:20261113..20261207` 无我方件 |
-| 2 | `camss-icc-20261031` | **未投**（有意的归属决策） | `reports/camss-icc-table-fix-20261031.md:18`「**这是给 Hangxiang 系列的素材，不由我方投递**」；`reports/patch-delivery-audit-20261107.md:65`「未投（有意决策）」；lore 三处搜索（linux-devicetree `voted interconnect` / linux-media `require only the voted` / linux-arm-msm `drop the camss interconnect`）**全 0 命中** |
+| 1 | `camss-drop-contiguous-20261113` | **未投** | 目录只有 1 枚 `.patch`（无 README/无 MID/无发送日志）；`archive/20261219-reports-old/upstream-backlog-audit-20261129.md:77`「**不单独投**」；lore 侧 `linux-media` 搜 `DMA-contiguity` 只命中 2026-10-31 那两封，`camss d:20261113..20261207` 无我方件 |
+| 2 | `camss-icc-20261031` | **未投**（有意的归属决策） | `archive/20261219-reports-old/camss-icc-table-fix-20261031.md:18`「**这是给 Hangxiang 系列的素材，不由我方投递**」；`archive/20261219-reports-old/patch-delivery-audit-20261107.md:65`「未投（有意决策）」；lore 三处搜索（linux-devicetree `voted interconnect` / linux-media `require only the voted` / linux-arm-msm `drop the camss interconnect`）**全 0 命中** |
 | 3 | `dispcc-reset-v2-20261113` | **拆件随 `m8-mdss-v4-20261113`** 投（本目录零发信） | `dispcc-reset-v2-20261113/README.md:4`「零发信、零设备动作」+ `:11`「这个 v2 形状**已经投出去了**——就是 2026-11-13 的 `drm/msm/mdss` **v4** 三连」；v4 的 cover MID `cover.1794558882.git.xiaqinghuan@mail.ustc.edu.cn` → lore **200**，`out/mail-20261113/send-mdss-v4.log` **4×`Result: 250`** |
 | 4 | `m3-1-v5-dt-resend-20261102` | **已投** | MID `179359806935.413510.7108025505776923330@mail.ustc.edu.cn` → lore **200**（7 948 B）；`archive/topics/upstream/upstream-status-20261105.md:42`「11-02（05:40Z）dwc3 `v5 1/2` 单封重投 … 在档」；Krzysztof 的回信 `20261102-armored-arcane-serval-43faf4@quoll` 以它为 `In-Reply-To` |
 | 5 | `m3-4-2026-10-13` | **拆件随 `novatek-nt36536-panel-v2-20261201`** 投（本目录从未单独投） | 4 枚补丁 body 与 v2 的 `2/4…5/4` 逐字节同（差异仅 `index` 缩写与签名）；v2 MID `20261201103915.3503057-2` → lore **200**；lore `dri-devel` 最早 nt36536 40Hz 件 = **2026-12-01**，无 10-13 件 |
 | 6 | `phoc-im-keyboard-grab-2026-10-18` | **已投**（上游 GitLab MR，已 merged） | `gitlab.gnome.org` commit **`bb1f7465`**：`author_name: Xu Qianhui`、`Part-of: …/phoc/-/merge_requests/820`、committed **2026-10-26T15:01:08+01:00**；README:3 的「MR 待推送」已过期 |
 | 7 | `wcn7861-bt-driver-20261205` | **已投**（作为 `wcn7861-bt-20261205` 的 **2/2**） | `wcn7861-bt-20261205/SENT.md:18` 2/2 MID `20261205015945.1695359-3-xiaqinghuan@mail.ustc.edu.cn`、`:12`「`Result: 250` × 3」；该 MID → lore **200**（15 206 B） |
-| 8 | `wl2868c-driver-20261028` | **未投**（该版；驱动内容后来随 v3 2/3 出） | lore `linux-devicetree wl2868c d:20261025..20261101` 只有 `[PATCH v2]` **单枚 binding**（2026-10-28T12:04:42）、`[PATCH v3 0/3]`、`[PATCH v4 0/4]`，**没有** `[PATCH v2 0/2]` 加驱动；`reports/patch-delivery-audit-20261107.md:75`「driver 系列该版未投；被后续 v5/v6/v9 取代」 |
+| 8 | `wl2868c-driver-20261028` | **未投**（该版；驱动内容后来随 v3 2/3 出） | lore `linux-devicetree wl2868c d:20261025..20261101` 只有 `[PATCH v2]` **单枚 binding**（2026-10-28T12:04:42）、`[PATCH v3 0/3]`、`[PATCH v4 0/4]`，**没有** `[PATCH v2 0/2]` 加驱动；`archive/20261219-reports-old/patch-delivery-audit-20261107.md:75`「driver 系列该版未投；被后续 v5/v6/v9 取代」 |
 | 9 | `m-gic-its-claim-20261024` | **已投**；题面那个 404 MID 是 **dry-run 预生成值，记错来源已定位** | 正确 MID = `20261024075856.835932-1-xiaqinghuan@mail.ustc.edu.cn` → lore **200**（10 846 B）；`20261024073343.795643-1-…` → lore **404**，它的出处是 `README.md:42`「门 7 投递 dry-run … **预生成** Message-ID」（不是实发） |
 
 ## 1. 逐条详证
@@ -28,7 +28,7 @@
 
 - 目录面：`ls` 只有 `0001-media-camss-drop-the-DMA-contiguity-requirement-on-c.patch`；`grep -E 'Message-I[dD]'`
   = **0 命中**；无 `README.md`、无 `SENT.md`、无 `logs/`。
-- 项目口径：`reports/upstream-backlog-audit-20261129.md:77` 原文
+- 项目口径：`archive/20261219-reports-old/upstream-backlog-audit-20261129.md:77` 原文
   「两目录**无 README** | 补 README + 并入 camss 主体线，**不单独投**」（同格点名 `camss-icc-20261031`）。
   同文件 `:248` 再次点名「`camss-icc` / `camss-drop-contiguous`（依赖尚不存在的 `sm8750_resources`）」。
 - lore 面（阴性证据，两发）：
@@ -37,15 +37,15 @@
   - `https://lore.kernel.org/linux-media/?q=camss+d%3A20261113..20261207` ⇒ 首页 10 条**全是他人的**
     camss 线程（allan、Hangxiang v4/v8 等），无 `xiaqinghuan@mail.ustc.edu.cn` 的 camss 件。
 - 判定：**未投**。置信 high（三面一致：无本地记录 + 项目明写不单独投 + 归档侧 0 命中）。
-- 备注（判读，不是证据）：`reports/git-tree-audit-20261113.md:137` 显示本地有分支 `camss/drop-contiguous-20261113`
+- 备注（判读，不是证据）：`archive/20261219-reports-old/git-tree-audit-20261113.md:137` 显示本地有分支 `camss/drop-contiguous-20261113`
   —— 说明件是**在本地树上做的**，与「未投」不矛盾。
 
 ### 1.2 `camss-icc-20261031` → 未投（有意决策）
 
-- `reports/camss-icc-table-fix-20261031.md:18`：「| 归属 | **这是给 Hangxiang 系列的素材，不由我方投递**
+- `archive/20261219-reports-old/camss-icc-table-fix-20261031.md:18`：「| 归属 | **这是给 Hangxiang 系列的素材，不由我方投递**
   （enable 系列整体归他；我方只发 fix-only 的 camss 0/2） |」；`:29-30` 只给「应用顺序（在 Hangxiang 的 enable 系列之后）」，
   即设计成给别人的素材，不是自己的投递件。
-- `reports/patch-delivery-audit-20261107.md:65`：「| `camss-icc-20261031/` | 归属 Hangxiang，**不投递** | 未投（有意决策） | `TASKS` §7 M4 行；`reports/camss-icc-table-fix-20261031.md` |」。
+- `archive/20261219-reports-old/patch-delivery-audit-20261107.md:65`：「| `camss-icc-20261031/` | 归属 Hangxiang，**不投递** | 未投（有意决策） | `TASKS` §7 M4 行；`archive/20261219-reports-old/camss-icc-table-fix-20261031.md` |」。
 - lore 三发全 0 命中（判据：lore 查询无结果时返回 404 —— 本轮用已知无结果串 `zzqqxxnotaword` 校正过这一行为）：
   - `linux-devicetree?q="voted interconnect"` ⇒ 404/0；
   - `linux-media?q="require only the voted"` ⇒ 404/0；
@@ -72,7 +72,7 @@
 - 回读记录：`archive/topics/upstream/upstream-status-20261105.md:42`
   「| **11-02**（05:40–06:06Z） | dwc3 `v5 1/2` 单封重投 + M8 `v3 0/3` + wl2868c `v5 0/4` + 3 封回信 | 1 + 4 + 5 + 3 |
   `179359806935.413510…`、… | [234]–[247] | 在档 …|」（[nnn] = Sent Items 序号回读）；
-  `reports/patch-delivery-audit-20261107.md:45`「1/2 binding 单封已投 2026-11-02 05:40Z | MID `179359806935.413510…`；`reports/mail-send-20261102-b5-m3dt.md`（Sent[235] 回读）」。
+  `archive/20261219-reports-old/patch-delivery-audit-20261107.md:45`「1/2 binding 单封已投 2026-11-02 05:40Z | MID `179359806935.413510…`；`reports/mail-send-20261102-b5-m3dt.md`（Sent[235] 回读）」。
 - 第三方落档：本地 mbox 缓存里 Krzysztof Kozlowski 的回信 `Message-ID: <20261102-armored-arcane-serval-43faf4@quoll>`
   `In-Reply-To: <179359806935.413510.7108025505776923330@mail.ustc.edu.cn>`，正文抬头
   「On Mon, Nov 02, 2026 at 01:41:09PM +0800, Qianhui Xu wrote: > Resending only 1/2 …」。
@@ -85,7 +85,7 @@
 ### 1.5 `m3-4-2026-10-13` → 拆件随 `novatek-nt36536-panel-v2-20261201` 投
 
 - 本目录从未单独投：README（`:1-17`）只有 series 表 + 门禁 + 收件人，**无状态行、无 MID、无 send 日志**；
-  `reports/patch-delivery-audit-20261107.md:67`「| `m3-4-2026-10-13/` | 无状态行 | 备料封存 |」。
+  `archive/20261219-reports-old/patch-delivery-audit-20261107.md:67`「| `m3-4-2026-10-13/` | 无状态行 | 备料封存 |」。
 - lore 侧面：`https://lore.kernel.org/dri-devel/?q=novatek-nt36536+40Hz` 首页最早条目 = **2026-12-01**
   （`[PATCH 0/4] … 20261201091454`），**没有 2026-10-13 的 4 枚**。
 - 机械同一性（我跑的）：把 4 枚 `.patch` 的 `diff --git` 之后整段与新系列 `v2-0001…v2-0004` 逐对 `diff`，
@@ -134,7 +134,7 @@
 - 本仓交叉：`archive/topics/patches-upstream/wl2868c-20261028-v2/` **只有** `0001-regulator-dt-bindings …patch` 一枚
   （= 那封单枚 binding），与该 cover「Patch 1 是今天早些时候单独发出的 v2」逐条对上
   （`out/mail-20261028/wl2868c-driver/cover-letter.txt:8-11` 引用 `<20261028120442.99375-1…>`）。
-- 台账口径：`reports/patch-delivery-audit-20261107.md:75`「| `wl2868c-driver-20261028/` | 无 README | driver 系列该版未投；被后续 v5/v6/v9 取代 | `reports/mail-triage-20261030.md:164`「未投」 |」。
+- 台账口径：`archive/20261219-reports-old/patch-delivery-audit-20261107.md:75`「| `wl2868c-driver-20261028/` | 无 README | driver 系列该版未投；被后续 v5/v6/v9 取代 | `reports/mail-triage-20261030.md:164`「未投」 |」。
 - 驱动内容后来确实出去过：`[PATCH v3 2/3] regulator: willsemi,wl2868c: add the WL2868C camera PMIC driver`
   = `20261031034300.272730-3`（2026-10-31T03:43:04Z，在档）。但**未做逐字节比对**，所以只作说明、不作「拆件」结论。
 - 判定：**未投**（指本目录这一版）。置信 high。
@@ -147,7 +147,7 @@
 |---|---|---|
 | 该系列投没投？ | **已投**（2026-10-24 15:58 +0800，用户批准） | `README.md:69-70`「`git send-email`（USTC 通道）**已发**，SMTP `Result: 250`；Message-ID **`<20261024075856.835932-1-xiaqinghuan@mail.ustc.edu.cn>`**」；lore `t.mbox.gz` **200**（10 846 B）；`out/mail-20261029/lore-archive.txt` 该 MID 行首列 = `y`，Subject = `[PATCH] irqchip/gic-v3-its: Claim LPI tables inherited across kexec on DT` |
 | `20261024073343.795643-1` 是什么？ | **`git send-email --dry-run` 预生成的 Message-ID**，不是实发值 ⇒ 题面「README 记的 MID」这句其实是**把门禁记录当成了投递记录** | `README.md:42`「| 7 投递 dry-run | `git send-email --dry-run --confirm=never` | `Result: OK`，**预生成** `Message-ID: <20261024073343.795643-1-…>` |」—— 原文自己就写了「预生成」；lore 该 MID **404**（与 dry-run 不真发一致） |
-| 后续状态 | **已撤回**（2026-10-26，Marc Zyngier 否方案） | `TASKS/UPSTREAM.md:76`（M9-收口）「✅ **已撤回（2026-10-26，长期规划取舍）**」，撤回回信 MID `179301488974.13269.12823732532276833194@mail.ustc.edu.cn`（`In-Reply-To` Marc 原件，Sent Items [151] 回读）；`reports/patch-delivery-audit-20261107.md:49`「已投；10-26 已撤回」 |
+| 后续状态 | **已撤回**（2026-10-26，Marc Zyngier 否方案） | `TASKS/UPSTREAM.md:76`（M9-收口）「✅ **已撤回（2026-10-26，长期规划取舍）**」，撤回回信 MID `179301488974.13269.12823732532276833194@mail.ustc.edu.cn`（`In-Reply-To` Marc 原件，Sent Items [151] 回读）；`archive/20261219-reports-old/patch-delivery-audit-20261107.md:49`「已投；10-26 已撤回」 |
 
 ⇒ **正确 MID = `20261024075856.835932-1-xiaqinghuan@mail.ustc.edu.cn`**（lore 200）。
 建议 L0 顺手把 `README.md:42` 那行改成「dry-run 预生成 MID（**未投递**，勿用作归档判据）」，并在 L1 状态行补「2026-10-26 已撤回」——
@@ -157,13 +157,13 @@
 
 1. **phoc 的状态行与事实相反，且仓内两份文档互相矛盾**：
    - `patches/upstream/phoc-im-keyboard-grab-2026-10-18/README.md:3`「状态：**补丁已写好、已上机验证；MR 待推送**」；
-   - `reports/doc-ime-scope-audit-20261111.md:103`「上游侧该修复已进 0.59~rc1（`bb1f7465`，**2026-11-08**），我们那份 MR 仍「待推送」」；
+   - `archive/20261219-reports-old/doc-ime-scope-audit-20261111.md:103`「上游侧该修复已进 0.59~rc1（`bb1f7465`，**2026-11-08**），我们那份 MR 仍「待推送」」；
    - `TASKS/next/T60.md:7`「2026-10-26，已随 v0.59.0 发布」；
    - **上游事实（GitLab API）**：`bb1f7465` committed **2026-10-26T15:01:08+01:00**，作者 = 本方，`Part-of !820`。
    ⇒ 结论：README 与 doc-ime-scope-audit 都**过期**（前者停在 10-18，后者在日期上写 11-08）。本轮按上游元数据判「已投」。
-2. **m-gic README 缺「已撤回」**：`reports/code-style-and-duty-overlap-audit-20261030.md:249`（C-03）已指出
+2. **m-gic README 缺「已撤回」**：`archive/20261219-reports-old/code-style-and-duty-overlap-audit-20261030.md:249`（C-03）已指出
    「系列 README **全文 0 处**提到「被否 / 撤回 / Marc Zyngier」」，本轮复核仍成立（`grep -n '被否\|撤回\|Zyngier' patches/upstream/m-gic-its-claim-20261024/README.md` = 0 命中）。
-3. **`reports/mail-send-20261102-b5-m3dt.md` 缺失**：m3-1 的重投报告被 `reports/patch-delivery-audit-20261107.md:45` 引用，
+3. **`reports/mail-send-20261102-b5-m3dt.md` 缺失**：m3-1 的重投报告被 `archive/20261219-reports-old/patch-delivery-audit-20261107.md:45` 引用，
    但当前 `reports/` 里没有该文件 ⇒ m3-1 的「Result: 250」原话无法从仓内取到（本轮用 lore 200 + Sent Items 台账替代）。
 4. **`wl2868c-driver-20261028` 的驱动补丁与 v3 2/3 是否逐字节同 —— 未核**（本版无发送，核它不影响结论；若 L0 想按「拆件」记账需另做一次 diff）。
 5. **`dispcc-reset-v2-20261113` 与 mdss v4 不是同一份文件**（RSCC 差异，见 §1.3）：按「拆件随大系列」记账时必须带这句限定，

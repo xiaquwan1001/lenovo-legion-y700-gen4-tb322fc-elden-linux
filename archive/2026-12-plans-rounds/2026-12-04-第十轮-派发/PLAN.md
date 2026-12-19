@@ -12,7 +12,7 @@
 | 门 05（vk） | **FAIL=20 WARN=4**：18 `uts_dup*` 命名硬错 + 1 源树未登记（`t82-*` 7 件）+ 1 身份表过期 | `bash scripts/check-doctor.sh --only 05` |
 | bot 评审 | 全扫 rc=0（未处理 0；未核 34 = 无 MID 可核，非「无回复」） | `python3 scripts/bot-review-check.py --series-dir patches/upstream` |
 | 资源 | build-slot 空（可用 -j26）、磁盘 231 G 可用、`nproc`=28 | `build-slot status`、`df -h /home` |
-| 待人工/待外发 | §A 三条已于 12-04T06:3xZ 执行完；§B ping 触发日期 12-09/12-10 **未到** ⇒ 本轮零外发 | `reports/pending-approvals-20261204.md` |
+| 待人工/待外发 | §A 三条已于 12-04T06:3xZ 执行完；§B ping 触发日期 12-09/12-10 **未到** ⇒ 本轮零外发 | `archive/20261219-reports-old/pending-approvals-20261204.md` |
 
 ## 1. 排序（机器可判在前；需设备/需人排后）
 
@@ -29,8 +29,8 @@
 
 | lane | 标签 | 写面 | 交付 + 判据 |
 |---|---|---|---|
-| **A** | worker | `reports/t101-lts72-qmpphy-gap-20261204.md`、`patches/replay-20261204-lts/`（新建）、`build/replay-20261129/pristine-7.2.15/`（gitignored 树内 jj apply） | 定因：7.2.15 vs 7.3.6 的 `drivers/phy/qualcomm/` 逐文件/逐函数差量（重点 `phy-qcom-qmp-combo.c`、`phy-qcom-qmp-pcs-usb*`、`phy-qcom-qmp.h`、`dt-bindings`、`Kconfig/Makefile`），解释 `88e8000` 无 `probe of` 行为；出补件清单 + 用 `build-slot take y700-elden:t101-qmp --jobs 16` 编译 `drivers/phy/qualcomm/` rc=0；**不碰设备、不发信、不改 TASKS 状态行** |
-| **B** | worker | `versions/vk-ledger-known-issues.tsv`、`versions/kernel-src-archive.tsv`、`reports/vk-ledger-debt-20261204.md`、必要时 `out/*` 改名 | `bash scripts/check-doctor.sh --only 05` **FAIL 20→0**（WARN 允许存量）；逐条给「改名 / 登记例外」二选一 + 理由（例外须套 `scripts/vk-identity.py` 头注既有判据，禁批量白名单）；身份表**禁无参重生成**（先备份 + 逐行核对，或走 `--src-archive-write`）；不改 registry 号语义、不动 `patches/`、不碰设备 |
+| **A** | worker | `archive/20261219-reports-old/t101-lts72-qmpphy-gap-20261204.md`、`patches/replay-20261204-lts/`（新建）、`build/replay-20261129/pristine-7.2.15/`（gitignored 树内 jj apply） | 定因：7.2.15 vs 7.3.6 的 `drivers/phy/qualcomm/` 逐文件/逐函数差量（重点 `phy-qcom-qmp-combo.c`、`phy-qcom-qmp-pcs-usb*`、`phy-qcom-qmp.h`、`dt-bindings`、`Kconfig/Makefile`），解释 `88e8000` 无 `probe of` 行为；出补件清单 + 用 `build-slot take y700-elden:t101-qmp --jobs 16` 编译 `drivers/phy/qualcomm/` rc=0；**不碰设备、不发信、不改 TASKS 状态行** |
+| **B** | worker | `versions/vk-ledger-known-issues.tsv`、`versions/kernel-src-archive.tsv`、`archive/20261219-reports-old/vk-ledger-debt-20261204.md`、必要时 `out/*` 改名 | `bash scripts/check-doctor.sh --only 05` **FAIL 20→0**（WARN 允许存量）；逐条给「改名 / 登记例外」二选一 + 理由（例外须套 `scripts/vk-identity.py` 头注既有判据，禁批量白名单）；身份表**禁无参重生成**（先备份 + 逐行核对，或走 `--src-archive-write`）；不改 registry 号语义、不动 `patches/`、不碰设备 |
 | **C** | researcher | `reports/d10-monitor-20261204-e.md`、`out/d10-20261204-e/` | 窗口 = 12-04 d 轮末 → 本轮；IMAP（两通道）+ lore/patchwork + 14 个 GitLab/GitHub 对象只读；需我方动作逐条（外发类标「需批」）；**零外发 / 零设备** |
 | **D** | reviewer | `reports/bot-review-sweep-20261204-e.md` | `--self-test` + `--series-dir patches/upstream` 全扫；[High]/[Medium] 逐条真伪；**不 mark-done、不改台账、零外发** |
 

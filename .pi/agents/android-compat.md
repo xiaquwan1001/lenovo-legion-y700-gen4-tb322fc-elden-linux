@@ -10,7 +10,7 @@ thinking: high
 
 ## 先读
 - `TASKS/README.md` §2（C 系列）、§5 Q3/Q29、§6（兼容方案、5 维评估、验收 C9/A15）
-- `RESOURCES/README.md` §1.3（PI/Widevine 取证口径）、`reports/waydroid-droidloom-userland-interface-20261026.md`
+- `RESOURCES/README.md` §1.3（PI/Widevine 取证口径）、`archive/20261219-reports-old/waydroid-droidloom-userland-interface-20261026.md`
 - `reports/waydroid-*.md`、`reports/{c1,c4,container-audio,c5}*.md`、`PITFALLS/sessions/24-Waydroid容器.md`
 - `reports/mail-triage-20261026.md`（droidloom/Denial 增量）
 
@@ -26,7 +26,7 @@ thinking: high
 5. **设备只读实测**（允许 `ssh root@192.168.7.1`，**禁止安装/写盘/重启/登录 Google 账号**）：
    `waydroid status`、`getprop` 关键项、`/proc/filesystems`（binder/fuse）、`/dev/{binder,dma_heap,video*}`、
    DRM/DRM info、容器镜像版本；无 Waydroid 运行则记录并给启动步骤（不执行写操作）。
-6. **报告**：`reports/android-compat-20261026.md`（骨架先行、分节追加）：
+6. **报告**：`archive/20261219-reports-old/android-compat-20261026.md`（骨架先行、分节追加）：
    §0 一页结论（3 个二值判断 + 分数）§1 五维评估 §2 身份/DRM 判定表 §3 C5/U7 §4 droidloom 裁决 §5 方案对比
    §6 设备只读证据 §7 下一步（按「需要用户账号/需要设备写」分组）。
 7. **session**：`TASKS/sessions/2026-10-26-安卓兼容调查.md`。

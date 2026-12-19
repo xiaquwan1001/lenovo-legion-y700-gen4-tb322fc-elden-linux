@@ -6,7 +6,7 @@
 #   `systemctl reboot --reboot-argument=bootloader`（同机实测 rc=0、~9 s 进 fastboot）。
 #   本库据此**探测 systemctl 能力**再选形态（老 systemd 仍走位置参数），见 sb_reboot_cmd()。
 #
-# 判据来源：PITFALLS #712（2026-11-23 同启动内对照实测，`reports/linux-to-bl-vendor-reset-20261123.md` §0）
+# 判据来源：PITFALLS #712（2026-11-23 同启动内对照实测，`archive/20261219-reports-old/linux-to-bl-vendor-reset-20261123.md` §0）
 #   `sync; systemctl reboot bootloader`（= reboot(2) 带 cmd 串）在**无 PSCI vendor-reset 钩子**的
 #   现役 vk192 上也进 fastboot（~21 s；同启动内无参 `systemctl reboot` 回 Linux 作对照）。
 #   ⇒ PITFALLS #690/#701 的「Linux → BL 只能物理键 / 三条软路径全灭」**已作废**，

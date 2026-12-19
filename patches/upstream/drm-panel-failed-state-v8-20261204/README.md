@@ -10,7 +10,7 @@
 来源 = sashiko 对已发 `[PATCH v3]`（MID `<20261204040332.175830-1-…>`，patchwork `15052888`，
 `patches/upstream/drm-panel-failed-state-v6-20261204/`）的一条 `[Low]`
 （`<sashiko-outbox-249081@kernel.org>`，2026-12-04T04:19:24Z，台账 key `b139208a0a19cd02`）。
-两条 finding 均判真（证据 `reports/panel-v3-send-rereview-20261204.md` §4.1/§5）：
+两条 finding 均判真（证据 `archive/20261219-reports-old/panel-v3-send-rereview-20261204.md` §4.1/§5）：
 
 - **L-1 commit message 锁断言过宽**：「All reads and writes … happen with follower_lock held」读起来像
   全局成立，但 4 个面板驱动仍在 backlight `->update_status()` 里无锁读标志

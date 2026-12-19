@@ -5,7 +5,7 @@
   `aw88461` v1/v2/v3 共 **9 封**投到 `alsa-devel@alsa-project.org` 全被 Mailman 3 以
   `The message is being held because: The sender is in the nonmember hold list` 静默扣审 ——
   SMTP 照样回 250、patchwork 也没有、只有自己邮箱里的 hold 通知。根因不是「订阅没生效」，
-  而是**订阅请求从未发出**（`reports/mail-channel-hardening-20261201.md` §1）⇒ 补办后
+  而是**订阅请求从未发出**（`archive/20261219-reports-old/mail-channel-hardening-20261201.md` §1）⇒ 补办后
   `13:42:47Z` 收到 Welcome 才成立。本脚本把「这个列表到底订上没有」变成可机器判的一件事。
 
 判据口径（硬线，别放宽）：
@@ -317,7 +317,7 @@ def confirm_actions(addr, kind):
         "Mailman3 命令入口 = %s-request@%s 正文 `join`。" % (base or "HyperKitty", a.split("@")[0],
                                                           a.rsplit("@", 1)[1], a.split("@")[0],
                                                           a.rsplit("@", 1)[1]),
-        "Mailman 坑（reports/coresight-list-subscribe-20261127.md §0）：回 confirm 可能被当成**站点注册** "
+        "Mailman 坑（archive/20261219-reports-old/coresight-list-subscribe-20261127.md §0）：回 confirm 可能被当成**站点注册** "
         "token ⇒ 报 `No confirmation token found` 时不要连发，直接走网页登录态。",
         "只读复核：`--verify %s`（匿名搜 HyperKitty，不登录不发信）。" % a,
     ] + common

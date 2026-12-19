@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gen-pinyin-aux.py — 给 elden-pinyin-completer 生成「音节切分 + 词频」辅助索引（aux）。
 
-为什么需要（2026-12-02，`reports/ime-candidates-sjd-20261202.md`）：
+为什么需要（2026-12-02，`archive/20261219-reports-old/ime-candidates-sjd-20261202.md`）：
 `shards/<首字母>.json` 只有「整串全拼 → 词」和**同一 key 内**的词频序，缺两样东西：
   · **音节边界**：`shouji` 要切成 `shou ji` 才能做简拼（`sj` ↔ 收集/涉及/数据），
     CC-CEDICT 生成器里本来有边界但没落盘；

@@ -43,7 +43,7 @@ index da3fe68244..640ebe8244 100644
 + * in-tree code; the SM8750 compatible check in dsi_host.c/dsi_manager.c still
 + * gates every use until the master link moves into this table as well.
 + * TODO(doc): err_clear_bits/err_cleanup_bits touch bits that dsi.xml does not
-+ * describe (see reports/b5-per-soc-cfg-design-20261027.md, RFC-SCOPE R1).
++ * describe (see archive/20261219-reports-old/b5-per-soc-cfg-design-20261027.md, RFC-SCOPE R1).
 + */
 +static const struct msm_dsi_bonded_cfg sm8750_dsi_bonded_cfg = {
 +	.master_link_id = DSI_0,

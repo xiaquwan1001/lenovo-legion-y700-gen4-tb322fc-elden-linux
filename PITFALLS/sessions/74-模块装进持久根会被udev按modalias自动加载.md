@@ -14,6 +14,6 @@
 
 ## 纪律
 
-- 说「零写盘实验」时，只承诺「不写分区」；模块安装属持久副作用，要在报告里显式列出（本轮已记：`reports/gunyah-boot-test-20261024.md` §4）。
+- 说「零写盘实验」时，只承诺「不写分区」；模块安装属持久副作用，要在报告里显式列出（本轮已记：`archive/20261219-reports-old/gunyah-boot-test-20261024.md` §4）。
 - 需要「绝对无副作用」时：模块放 `/tmp` 用 `insmod <绝对路径>`，或实验后 `rm -rf /lib/modules/<UTS>/kernel/{...}` + `depmod -a` + `rmmod`。
 - 反过来利用它：想让日用线验证某个 =m 驱动，把 `.ko` 放进模块树即可（udev 自动绑 modalias），不用改 `/etc/modules`。

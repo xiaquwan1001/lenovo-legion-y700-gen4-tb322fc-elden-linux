@@ -2,7 +2,7 @@
 
 > 2026-10-27 晚。为回答 Konrad 的「基线换 `linux-next/master`」，把所有在途系列对 linux-next 过了一遍。
 > 本轮**先写错、后自查纠正**：错判进了报告、任务台账与索引三处，纠正也落在三处。
-> 完整表 = `reports/upstream-dedup-audit-20261027.md`（§2 已有「纠正本报告上一版」段）。
+> 完整表 = `archive/20261219-reports-old/upstream-dedup-audit-20261027.md`（§2 已有「纠正本报告上一版」段）。
 
 ### 一、错在哪（逐条）
 

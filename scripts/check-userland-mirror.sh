@@ -28,7 +28,7 @@ POOL_DIRS=("$REPO/scripts" "$REPO/rootfs/persistent-overlay" "$REPO/initramfs")
 # files 内部 bin/sbin 两份同 sha，故 14 个漂移对 = 13 组）。
 # 同内容对若日后变成不同内容而名字不在此表 ⇒ 直接 FAIL（防门空转）。
 # ---------------------------------------------------------------------------
-# 2026-11-27 已逐组裁定（13 组 → 全部同 sha；判据与证据 = reports/userland-mirror-adjudication-20261127.md）：
+# 2026-11-27 已逐组裁定（13 组 → 全部同 sha；判据与证据 = archive/20261219-reports-old/userland-mirror-adjudication-20261127.md）：
 #   方向 A（scripts/ 权威 → files/ 刷成部署源，设备侧仍是旧版待部署）= scale.sh / slot-attr.py /
 #     ath12k-load.sh / charge-watch.sh / openrc-enable.sh / q28-watchdog.sh / sleep-{bisect,cumulative}.sh；
 #   方向 B（files/ == 设备，已上机验证的更新件回灌权威源）= net-up.sh / time-sync.sh /

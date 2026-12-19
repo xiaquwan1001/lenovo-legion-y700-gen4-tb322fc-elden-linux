@@ -1,7 +1,7 @@
 # 87 · `build-manifest.sh` 把「树里的内核」记成「打进镜像的内核」（#398）
 
 **日期**：2026-10-25 · **pi 会话 id**：宿主会话 · **主题**：只换 ramdisk 的 A/B 打包时，manifest 的 kernel 身份字段会指向错误的文件
-**证据**：`out/boot-elden-vk162-fstype.manifest`（修前/修后）、`scripts/build-manifest.sh:75-79`（修前）、`reports/g0-fstype-zero-write-20261025.md`
+**证据**：`out/boot-elden-vk162-fstype.manifest`（修前/修后）、`scripts/build-manifest.sh:75-79`（修前）、`archive/20261219-reports-old/g0-fstype-zero-write-20261025.md`
 
 ## 症状（差点误导一次 A/B）
 

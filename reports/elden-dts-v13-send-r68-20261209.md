@@ -252,7 +252,7 @@ checkpatch `0 errors / 0 warnings / 0 checks`（§3 G2、§5.3 G3 两条独立�
    ② 保留但删去 vendor 数值（`0x3d37000/0x68000` 属下游树事实，pristine 树里取不到证）。
    ⇒ 状态：**待确认**（L0/用户决定；本轮不动投递件，以免 sha 变导致全部门读数作废）。
 2. **「使能 iris 的收益」尚无实测** —— message 只说「已连线 + 固件可得 ⇒ enable」，未宣称解码可用
-   （无 overclaim）；但 `reports/dt-vk197-adsp-iris-20261127.md` + `TASKS` Q36 记的是
+   （无 overclaim）；但 `archive/20261219-reports-old/dt-vk197-adsp-iris-20261127.md` + `TASKS` Q36 记的是
    「DT + 签名固件已活、**真解码仍红**」⇒ reviewer 可能问「enable 了能干什么」。
    ⇒ 建议 12-21 前决定是否补一句现状（或先做 Q36 上机验再投）；本轮不改件。状态：**待确认**。
 

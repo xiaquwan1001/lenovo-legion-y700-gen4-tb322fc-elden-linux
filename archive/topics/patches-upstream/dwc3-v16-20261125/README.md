@@ -4,8 +4,8 @@
   （`dt-bindings: usb: snps,dwc3: incomplete endpoint schema under port@0`、
   `dt-bindings: usb: snps,dwc3: inter-version changelog above tearline`），
   以及同一波 `08:31:24Z` 的系列小结（判 **2/3・3/3 无问题**）。
-  原文与判定 = `../../../reports/comm-triage-20261125.md` §2.6、`../../../reports/mobian-phosh-upstream-20261125.md` §2.3 A1；
-  处置报告 = `../../../reports/dwc3-v16-20261125.md`。
+  原文与判定 = `../../../reports/comm-triage-20261125.md` §2.6、`../../../20261219-reports-old/mobian-phosh-upstream-20261125.md` §2.3 A1；
+  处置报告 = `../../../20261219-reports-old/dwc3-v16-20261125.md`。
 - 范围：**只重出 1/3**（三处改动见 `GATES-v16.md` §2）；
   **2/3、3/3 与 v15 内容逐字节相同**（`cmp` diff 段静默 + `git patch-id` 相同；
   整文件只剩 `From`/`Date`/`Subject` 三行生成器头部，见 `logs/G5-identity.log`）。

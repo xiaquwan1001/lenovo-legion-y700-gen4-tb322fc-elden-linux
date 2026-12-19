@@ -46,7 +46,7 @@
 
 - **T107（ATL 真墙①）— 不一致一处。** `TASKS/next/T107.md:11-13`「下一步」仍写「最小：用真正的 OpenSLES 实现…先验证 tunnel 能否真正跑起（stage 前进到 5-window）」——此事**已完成**：`reports/atl-opensles-20261205.md:251`（判据已达成）+ `INDEX.md:86`（thin shim ⇒ tunnel `5-window ran_ok`，矩阵 4/4）。**以 reports/atl-opensles-20261205.md + INDEX.md:86 为准**（2026-12-05 第十七轮晚于 T107 立件第十六轮，时间序裁决 `INDEX.md` §2）；T107.md 的「下一步」节需父代理刷新。
 - **T57（limbus 定因）— 一致。** `TASKS/next/T57.md:5`（真判据 = `Root_Detection=1` + ErrCode 20059，模拟器检测已证伪）与 `:10`（R1 阴性、mounts 文本被排除、剩余三候选）自洽；INDEX 侧现行 §0（INDEX.md:92 起的第十七轮块）无矛盾表述。注：`INDEX.md:315` 的历史块仍写「AppSealing 模拟器检测 kill」——是 2026-11-29 定因更正**之前**的旧叙事残留，按时间序以 T57.md 为准（该历史块未被 §9 更正回写）。
-- **G2 C9 — 不一致一处。** `TASKS/G2.md:16` C9 行仍写「判定面 = **模拟器检测**，待一次改 prop 对照实验定案」——与 `TASKS/next/T57.md:5`「**已证伪模拟器检测**…真判据 = Root_Detection」直接矛盾；与 `reports/limbus-appsealing-20261129.md` §9（已更正定因）矛盾。**以 TASKS/next/T57.md + 该报告为准**（11-29 §9 更正晚于 C9 行初写；C9 的「🟡 首条样本入表」事实本身无争议，仅定因字段陈旧）。
+- **G2 C9 — 不一致一处。** `TASKS/G2.md:16` C9 行仍写「判定面 = **模拟器检测**，待一次改 prop 对照实验定案」——与 `TASKS/next/T57.md:5`「**已证伪模拟器检测**…真判据 = Root_Detection」直接矛盾；与 `archive/20261219-reports-old/limbus-appsealing-20261129.md` §9（已更正定因）矛盾。**以 TASKS/next/T57.md + 该报告为准**（11-29 §9 更正晚于 C9 行初写；C9 的「🟡 首条样本入表」事实本身无争议，仅定因字段陈旧）。
 
 ## 最该先修三条（供父代理裁定）
 

@@ -9,7 +9,7 @@ GUIDed section 里（`grep -a`/`strings` 直接搜 FD 必然 0 命中 —— 202
   scripts/uefi-fv-strings.py <fd> <pattern> [pattern ...]      # 逐条打印命中数（0/1），有命中则退出码 0
   scripts/uefi-fv-strings.py <fd> --dump <out.bin>             # 只写出解压后的内层 FV
 
-复算口径见 reports/uefi-espboot-recursive-dump-rootcause-20261108.md §3。
+复算口径见 archive/20261219-reports-old/uefi-espboot-recursive-dump-rootcause-20261108.md §3。
 """
 import lzma
 import sys

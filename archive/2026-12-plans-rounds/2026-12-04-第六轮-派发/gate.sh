@@ -23,8 +23,8 @@ lane_b() {
 }
 lane_c() {
   local r=0
-  need reports/t82-0003-smmu-stream-20261204.md || r=1
-  grep -q '0x800' reports/t82-0003-smmu-stream-20261204.md || { echo "MISS: lane c 未处理 stream 0x800"; r=1; }
+  need archive/20261219-reports-old/t82-0003-smmu-stream-20261204.md || r=1
+  grep -q '0x800' archive/20261219-reports-old/t82-0003-smmu-stream-20261204.md || { echo "MISS: lane c 未处理 stream 0x800"; r=1; }
   # 越界：已发那枚（15051099，v1）内容必须冻结；lane H 另出 v5 目录属授权范围
   if ! git diff --quiet -- patches/upstream/drm-panel-failed-state-20261203/0001-drm-panel-skip-enable-after-a-failed-prepare.patch; then
     echo "MISS: 已发的 panel core v1 补丁被改动"; r=1; else echo "ok: 已发 v1 补丁冻结"; fi
@@ -32,7 +32,7 @@ lane_c() {
 }
 lane_d() {
   local r=0
-  need reports/t80-tool-gaps-20261204.md || r=1
+  need archive/20261219-reports-old/t80-tool-gaps-20261204.md || r=1
   if [ -f scripts/a11y-click.py ]; then echo "ok: scripts/a11y-click.py"; else echo "MISS: scripts/a11y-click.py"; r=1; fi
   bash -n scripts/device-ctl || { echo "MISS: scripts/device-ctl 语法"; r=1; }
   grep -q 'kill-by-name' scripts/device-ctl || { echo "MISS: device-ctl 无 kill-by-name"; r=1; }

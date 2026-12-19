@@ -1,8 +1,8 @@
 #!/bin/bash
-# RETIRED 2026-11-27：v3 首启验证 S1–S5 执行包，只服务 2026-11-19 那轮 bring-up，配方在 reports/android-slim-v3-20261119.md；可复核：reports/android-a-slot-mech-rejudge-20261121.md
+# RETIRED 2026-11-27：v3 首启验证 S1–S5 执行包，只服务 2026-11-19 那轮 bring-up，配方在 archive/20261219-reports-old/android-slim-v3-20261119.md；可复核：archive/20261219-reports-old/android-a-slot-mech-rejudge-20261121.md
 # android-v3-bringup-walkthrough.sh — 安卓精简 v3「首启验证」上机执行包（S1–S5，默认 dry-run）
 #
-# 背景（2026-11-19，`reports/android-slim-v3-20261119.md` §7/§8 + `INDEX.md` §0）：
+# 背景（2026-11-19，`archive/20261219-reports-old/android-slim-v3-20261119.md` §7/§8 + `INDEX.md` §0）：
 #   v3 已写入 super 且 EDL 读回逐字节一致，但 3 发上机都没进桌面，其中 2 发被 **BCB 污染**
 #   （`misc` = boot-recovery / bootonce-bootloader ⇒ 那两发很可能启的是 recovery，不是 Android）。
 #   因此下一轮纪律 = 每一步「清 BCB → 读回校验全 0 → 才 reset」；顺序 S1→S5：
@@ -12,9 +12,9 @@
 #     S4 二分：v2b（删池/AI/bgmusic、保留 18 个 leaf 包）
 #     S5 日志通道：console=ttyGS0 的 boot 件（2026-11-20 解锁：原厂 boot.img = header v4，
 #        scripts/boot-img-cmdline.py 已支持 v3/v4（等长原地替换 cmdline 窗口），件由 S5 自己造/核；
-#        细节与「fastboot 是否认」的需上机项见 reports/bootimg-v4-cmdline-20261120.md）
+#        细节与「fastboot 是否认」的需上机项见 archive/20261219-reports-old/bootimg-v4-cmdline-20261120.md）
 #
-# 权威文档：`reports/android-v3-bringup-packet-20261120.md`（本脚本 = 其机械化形态）
+# 权威文档：`archive/20261219-reports-old/android-v3-bringup-packet-20261120.md`（本脚本 = 其机械化形态）
 #
 # 用法：
 #   scripts/android-v3-bringup-walkthrough.sh                 # 默认 --dry-run：只打印命令 + 前置校验 + 判据
@@ -120,7 +120,7 @@ logc() { [ -n "$STEPLOG" ] && printf '%s\n' "$*" >> "$STEPLOG/commands.log"; ret
 
 # _q <args...>：把 argv 渲染成**可直接照抄**的 shell 形式（带单引号/转义）。
 # 为什么要：旧实现 `printf … "$*"` 丢掉远端命令的引号，`ssh host 'a; b'` 会打成
-#   `ssh host a; b`（手抄就在**主机**上跑 `b`）——见 reports/android-v3-bringup-packet-20261120.md §10.3 F1。
+#   `ssh host a; b`（手抄就在**主机**上跑 `b`）——见 archive/20261219-reports-old/android-v3-bringup-packet-20261120.md §10.3 F1。
 _q() { local a; for a in "$@"; do printf '%q ' "$a"; done; }
 
 # run <超时秒> <命令...>：dry-run 只打印；apply 真跑并把输出 tee 进步骤目录
@@ -145,7 +145,7 @@ hass() { grep -qx -- "$1"; }
 #   旧口径「双 sha256 硬门」（build 脚本 §7）在本机不可靠，必须用 O_DIRECT 或先 pcache-wash。
 #   （入口 ~/hw-stability/AGENTS.md；AGENTS 硬规则 12：硬件稳定性不在项目里深挖）
 # 2026-11-20 P0-5：sha_direct 改走 scripts/odirect-sha.py（O_DIRECT 硬门，见该文件头注释
-# 与 reports/odirect-sha-gate-20261120.md）。O_DIRECT 直读绕过页缓存，单次即可判定；
+# 与 archive/20261219-reports-old/odirect-sha-gate-20261120.md）。O_DIRECT 直读绕过页缓存，单次即可判定；
 # 工具内部 O_DIRECT 不可用时退回 buffered 并打 stderr WARN，shell 侧此时补 buffered 兜底。
 sha_direct() {
 	local f=$1 out v
@@ -918,7 +918,7 @@ S5() {
 	say "S5) 日志通道：console=ttyGS0 的 boot 件（boot v4 + vendor_boot v4 改写器都已就位）"
 	info "件：$want（源 = $src，header v4 / header_size=1584 / cmdline 原为空）"
 	info "件：$wvnd（源 = $srcv，VNDRBOOT v4 / header_size=2128 / cmdline 111 B，原含 console=ttynull）"
-	info "造件与验收：reports/bootimg-v4-cmdline-20261120.md（2026-11-21 增量：vendor_boot 支持 + --selftest）"
+	info "造件与验收：archive/20261219-reports-old/bootimg-v4-cmdline-20261120.md（2026-11-21 增量：vendor_boot 支持 + --selftest）"
 
 	if [ ! -e "$wvnd" ]; then
 		info "vendor_boot 侧件缺（$wvnd）——若需排查「ABL 只取 vendor_boot 侧 cmdline」，主机侧一键造："

@@ -84,7 +84,7 @@ ssh root@192.168.7.1 'cd /root/persistent-overlay && sh restore.sh'
 | `userland-display/build-phoc-phosh.sh`、`000{1,2}-*.patch`、`alpine-phosh-*.patch`、`build-deps.txt` | 构建脚本 / 补丁 / 依赖清单（**真源 = 仓库 `patches-userland/`，此处为设备侧副本**） | 由 install 脚本使用 |
 
 - 三个改动：①phoc 只认 preferred mode ⇒ 非 preferred 刷新率档被忽略（屏恒 165 Hz）；②phosh `GetCurrentState` 上报的 scale 不在 `supported_scales` 里 ⇒ g-c-c 比例行显 100%；③~~新增「自动旋转」快速设置磁贴~~ **已撤销（2026-10-19，内置磁贴已覆盖，重复）**。
-  根因/证据：`reports/userland-display-scale-refresh-20261011.md`、`reports/userland-auto-rotation-toggle-20261011.md`、`PITFALLS` #182/#77。
+  根因/证据：`archive/20261219-reports-old/userland-display-scale-refresh-20261011.md`、`archive/20261219-reports-old/userland-auto-rotation-toggle-20261011.md`、`PITFALLS` #182/#77。
 - ⚠️ **`userland-display/` 与 `patches-userland/` 是两份拷贝**（设备侧无法访问仓库）。改了 `patches-userland/` 里的任一文件，要**同步**到 `userland-display/`（反之亦然）。
 - ⚠️ 这些二进制/插件是**非包管理**的；后续 `apk upgrade` 会把 `phoc`/`phosh` 换回原版（upstream 未合并前），需重跑 install-on-device.sh。
 

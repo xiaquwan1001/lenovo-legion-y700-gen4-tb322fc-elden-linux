@@ -1,6 +1,6 @@
 // osk-ime — 触摸中文输入法的「唤起 / 折叠隐藏」控制面
 //
-// 设计（依据 reports/ime-osk0-dbus-spec-20261020.md 的源码取证）：
+// 设计（依据 archive/20261219-reports-old/ime-osk0-dbus-spec-20261020.md 的源码取证）：
 //   * 本进程是 zwp_input_method_v2 的客户端（和 fcitx5 抢同一个 seat slot），
 //     因此它**能**看到 focus 事件：activate() / deactivate()。
 //     ⇒ 文本框获得焦点 = activate ⇒ 唤起 wvkbd；失焦 = deactivate ⇒ 折叠 wvkbd。

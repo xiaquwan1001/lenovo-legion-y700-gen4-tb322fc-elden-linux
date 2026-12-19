@@ -207,8 +207,8 @@ lrwxrwxrwx 1 root root  10 11月 5日 23:40 modules.conf -> ../modules
 -rw-r--r-- 1 root root 238 11月27日 19:07 /root/elden-coresight.conf.retired-20261127
 7.4.0-rc6-debug-vk189-suspend-rustbinder-g06781135fc2d
 ```
-⇒ `elden-coresight.conf` **不在** `modules-load.d`，退役副本在位（与 `reports/upstream-coresight-fixes-20261127.md` §4 记述一致）。
-`reports/upstream-coresight-fixes-20261127.md` 的「上游合入后可删」条目因此**没有遗留动作**：本机在 2026-11-27 就按「补宏后 alias 自足」把它移走了。
+⇒ `elden-coresight.conf` **不在** `modules-load.d`，退役副本在位（与 `archive/20261219-reports-old/upstream-coresight-fixes-20261127.md` §4 记述一致）。
+`archive/20261219-reports-old/upstream-coresight-fixes-20261127.md` 的「上游合入后可删」条目因此**没有遗留动作**：本机在 2026-11-27 就按「补宏后 alias 自足」把它移走了。
 
 ---
 
@@ -250,7 +250,7 @@ lrwxrwxrwx 1 root root  10 11月 5日 23:40 modules.conf -> ../modules
 1. **linux-next 侧没有内容级取证**（只有 404 = 对象不在该仓；`/log/?h=master` 端点 301 未跟随）。⇒ 「未进 linux-next」是**较强但非终结**的判据；下一轮用 `/commit/?id=` 200 反证实证即可闭合。
 2. **主线合并时间不可预言**（取决于 7.5 合并窗口实际开启日）；本报告不写预测日期。
 3. **`char-misc-linus` 的「0 命中」只来自 `/log/` 首页窗口**（200 条，最新一条 = 2026-12-02 10:55:42 +0100 < 我方 12-11 提交 ⇒ 该分支 tip 早于本提交），不是全历史 grep；已用「tip 早于提交时间」补强。另：`char-misc.git` 的 `/commit/?id=` 判不了分支（共有对象仍回 200，本轮已实测）。
-4. **设备侧只做了 `ls` 与 `uname`**（只读，未 reload/未改配置）。`/root/elden-coresight.conf.retired-20261127` 的**内容**未读（238 B，未 `cat`），只在 §2-⑦ 引 `reports/upstream-coresight-fixes-20261127.md` §4 的记述。
+4. **设备侧只做了 `ls` 与 `uname`**（只读，未 reload/未改配置）。`/root/elden-coresight.conf.retired-20261127` 的**内容**未读（238 B，未 `cat`），只在 §2-⑦ 引 `archive/20261219-reports-old/upstream-coresight-fixes-20261127.md` §4 的记述。
 5. **`out/mail-20261209/CALENDAR.tsv` 仍把该系列排成 `2026-12-18` 的 ping-07**（`grep -n coresight` 命中第 9 行），
    且草稿 `out/mail-20261209/ping-07-coresight.txt` 仍 `STATUS: DRAFT`。本任务授权面 = `SENT.md` + `TASKS/UPSTREAM.md` §7，
    **未改**这两处 ⇒ 交 L0 决定是否同轮把 CALENDAR 该行改 `cancelled`、草稿改名 `-NOT-TO-SEND`（不属本报告授权范围）。

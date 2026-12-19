@@ -1,8 +1,8 @@
 # sm8750-eas-capacity-20261202 — `capacity-dmips-mhz`（EAS 前置件）
 
 > **Status: draft only — 不投递、不 commit、不随其它系列混发。** 本轮报告 =
-> `reports/sm8750-eas-capacity-prep-20261202.md`（取值依据、门禁原始输出、上机 A/B 计划）。
-> 缺口出处 = `reports/power-thermal-audit-20261202.md` §4.3-G1 / §6-P5。
+> `archive/20261219-reports-old/sm8750-eas-capacity-prep-20261202.md`（取值依据、门禁原始输出、上机 A/B 计划）。
+> 缺口出处 = `archive/20261219-reports-old/power-thermal-audit-20261202.md` §4.3-G1 / §6-P5。
 
 ## 0. 三问门
 
