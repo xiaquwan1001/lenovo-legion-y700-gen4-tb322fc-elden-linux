@@ -1,0 +1,18 @@
+{
+  "label": "denial-step2-rollback-vk212-r136",
+  "ts": "2026-12-19T08:05:52Z",
+  "vk": "vk212",
+  "image": "out/denial-step2-20261219/boot_b-rollback-vk212.img",
+  "image_sha256": "d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41",
+  "manifest": "",
+  "kernel_uts": "",
+  "kernel_payload_sha256": "",
+  "config_sha256": "",
+  "dtb_packed_sha256": "",
+  "reset_type": "cold",
+  "deploy": "none",
+  "probe": "none",
+  "verdict": "PASS：fastboot flash boot_b 回滚件 → reboot → 25s SSH 上线，uname 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb，读回 boot_b sha=d7265948…，systemctl failed=0，pstore 无 7.3.7 记录",
+  "log_dir": "out/denial-step2-20261219/r136",
+  "note": "r136 步骤 1-2：fastboot probe HA2EXB0E/product elden_prc_wifi；本地 sha d7265948… 核对一致；flash OKAY 2.251s/0.051s；readback dd iflag=direct = d7265948…"
+}

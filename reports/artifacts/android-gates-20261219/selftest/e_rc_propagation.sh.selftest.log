@@ -1,0 +1,10 @@
+=== bash e_rc_propagation.sh --selftest ===
+  [ok]   正例-run 成功 rc=0 (rc=0)
+  [ok]   反例-run 子进程 exit 4 必须传回 4 (rc=4)
+  [ok]   正例-scan 好脚本 PASS (rc=0)
+  [ok]   反例-scan 12-18 tee 吞 rc 形状 (rc=1)
+  [ok]   反例-scan fastboot|head (rc=1)
+  [ok]   空夹具-scan 空文件必须 SKIP (rc=3)
+  [ok]   反例-run 日志打印 rc=4
+SELFTEST OK: 7 cases (good=PASS bad=FAIL empty=SKIP)
+SELFTEST_RC=0

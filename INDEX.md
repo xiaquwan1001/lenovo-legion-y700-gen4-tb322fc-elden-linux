@@ -15,7 +15,11 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-19 16:1x CST（r135 三线：Denial 回滚 vk212 成功后试 nohandoff 对照件仍仅背光无 USB（253s 零枚举）；设备现停 nohandoff 内核，待用户物理进 BL 刷回滚件；phosh+mobian 接续备料与安卓历史复盘已落盘；未 push 未外发））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-19 16:1x CST（r136 两线：回滚 vk212 后 `ARM64_FDT_HANDOFF=n` 对照件仍仅背光无 USB（181 s 零枚举）⇒ handoff 全段排除，设备现停 nohandoffctl 内核待物理进 BL；安卓线证据复核 24 条=证实19/需纠正5，五门草案+脚本自测 rc=0；未 push 未外发））
+> **★ 2026-12-19 16:01–16:2x CST（r136 两线：Denial 上机对照 + 安卓证据归因/E 门草案）**：
+> ① **Denial 上机**：刷回滚件 `d7265948…` 回 vk212（25 s SSH、boot_b 读回 sha 一致、failed=0）→ 软路径 12 s 进 BL → 刷 `ARM64_FDT_HANDOFF=n` 对照件 `fb4c0978…`（配置 diff 仅 3 行）→ **181 s 无 USB 枚举/SSH 不回/仅背光** ⇒ `CONFIG_ARM64_FDT_HANDOFF=y` 整段排除，挂点收敛到新树驱动/DTS/built-in probe（首嫌 `cbe971771` arm-smmu 新路径、mdss GDSC+iommus、dwc3-qcom/ucsi）；设备现停 `boot_b=fb4c0978…` 挂死内核，待用户物理进 BL 刷回滚件；下一发首选 pstore 修复件 `cbedab39…` 或驱动/DTS 二分；报告 `reports/denial-step2-r136-20261219.md`，2 条 trial record；仍 25 commits 未 push/未开 PR；
+> ② **安卓证据复核+L2**：24 条事件复核 = 实证 19 / 需纠正 5（#6/#8/#10/#18/#21）；8 类模式 = 实证 6 / 需纠正 2（R3/R7）；五条 E 门草案（GPT-COVERAGE/BACKUP-SUFFICIENCY/RC-PROPAGATION/POST-STATE/HIGHRISK-REGISTRY）已出并各自 selftest rc=0（10/10/7/7/13 cases，汇总 rc=0，未接线）；产物 `reports/android-line-evidence-audit-20261219.md`、`reports/android-line-gate-drafts-20261219.md`、`reports/artifacts/android-gates-20261219/`；
+> ③ 本批落盘：3 份新报告 + 草案脚本/夹具 + trial records；`reports/README.md` 已重生（1711 篇）；未改现有 scripts/门禁。
 > **★ 2026-12-19 15:45–16:1x CST（r135 三线：Denial Step2 r135 / phosh+mobian 备料 / 安卓历史复盘；未 push 未外发）**：
 > ① **Denial L1**：设备在 fastboot 时先刷回滚件 `d7265948…` 回 vk212（21 s SSH 上线，boot_b 读回 sha 一致、`systemctl --failed`=0）→ 软路径 9 s 进 BL → 刷 nohandoff 对照件 `e5b67321…` → **253 s 无 USB 枚举/无 SSH/仅背光**（用户目视）；按 §8.5 判读挂点与 handoff own_tree 换树路径无关（残余例外：`fdt_handoff_check(stock)` 非 NOTFOUND 走 `while(true)`，待 `ARM64_FDT_HANDOFF=n` 对照件二选一）；离线已备两枚诊断件 `fb4c0978…`（HANDOFF=n）与 `cbedab39…`（pstore 修复版）；设备现停 nohandoff 挂死内核，需用户物理进 BL → 刷回滚件 vk212；报告 `reports/denial-step2-r135-20261219.md`，2 条 trial record；上游 `linux-perpetua` `elden-port` 仍 25 commits 未 push，PR 诚实状态修正稿在 `out/denial-step2-20261219/r135/pr-linux-perpetua.updated.md`，Step2 未过前禁止 push/开 PR；
 > ② **phosh+mobian L2**：只读接续备料 `reports/phosh-mobian-return-prep-20261219.md`：phosh 根在设备上已不存在（`linux17` 12-18 被删；LUN0 仅 386.11 GiB `denial`，16/16 条目满），未收口 17 条（10 在飞 / 3 待裁 / 4 设备侧），回切顺序 = 恢复 vk212 → 备份 Denial 根增量 → 主机重建 phosh 根（`ROOTSPEC=LABEL=linux`）→ 才能覆盖写；

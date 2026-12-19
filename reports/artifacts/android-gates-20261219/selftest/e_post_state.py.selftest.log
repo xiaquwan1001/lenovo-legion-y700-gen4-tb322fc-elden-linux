@@ -1,0 +1,23 @@
+=== python3 e_post_state.py --selftest ===
+  [ok] 正例-全部判据成立                            expect=PASS got=PASS
+         OK   current_slot=a
+         OK   gpt0_sha=abc123
+  [ok] 反例-值不符                               expect=FAIL got=FAIL
+         FAIL 判据不符 current_slot: expect=a actual=b
+         OK   gpt0_sha=abc123
+  [ok] 反例-actual 缺 key                      expect=FAIL got=FAIL
+         FAIL 缺实测项 gpt0_sha（期望 abc123）
+         OK   current_slot=a
+  [ok] 反例-12-18 落 fastboot 未达判据             expect=FAIL got=FAIL
+         FAIL 判据不符 adb_HA2EXB0E: expect=device actual=none
+         FAIL 缺实测项 linux_boot_id_changed（期望 1）
+  [ok] 反例-有期望但 actual 空                     expect=FAIL got=FAIL
+         FAIL 声明了 2 条期望但 actual 缺失/为空 ⇒ 写后状态未判
+         FAIL 缺实测项 current_slot（期望 a）
+  [ok] 空夹具-空 expect 必须 SKIP                 expect=SKIP got=SKIP
+         SKIP 没有声明任何期望判据（空夹具；空夹具不判通过）
+  [ok] 空夹具-两者皆空                             expect=SKIP got=SKIP
+         SKIP 没有声明任何期望判据（空夹具；空夹具不判通过）
+  [ok]   blocker 文件写出行为
+SELFTEST OK: 7 cases (good=PASS bad=FAIL empty=SKIP)
+SELFTEST_RC=0

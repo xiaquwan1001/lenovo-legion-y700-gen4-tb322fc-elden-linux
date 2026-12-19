@@ -1,0 +1,36 @@
+=== python3 e_highrisk_registry.py --selftest ===
+  [ok] 正例-良性命令 fastboot devices               expect=PASS got=PASS
+         PASS 未命中高危登记表
+  [ok] 正例-良性命令 git status                     expect=PASS got=PASS
+         PASS 未命中高危登记表
+  [ok] 正例-预检工具不算高危                            expect=PASS got=PASS
+         PASS 未命中高危登记表
+  [ok] 反例-fastboot -w 无 receipt               expect=FAIL got=FAIL
+         FAIL 缺少 receipt 或 risk_id 不匹配（期望 HR-003）
+         HR-003 fastboot -w / --wipe / erase —— 必读：RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md §S2/§S3；PITFALLS #673/#706；reports/android-linux-destroyed-20261218.md:44-57
+  [ok] 反例-fastboot --set-active 无 receipt     expect=FAIL got=FAIL
+         FAIL 缺少 receipt 或 risk_id 不匹配（期望 HR-004）
+         HR-004 fastboot --set-active（搬 type GUID，非幂等） —— 必读：reports/bootloader-slotguid-brick-20261121.md；PITFALLS #673/#706；scripts/gpt-slot-flip-active.py 头注
+  [ok] 反例-bash t2-stock-lun45.sh 无 receipt    expect=FAIL got=FAIL
+         FAIL 缺少 receipt 或 risk_id 不匹配（期望 HR-001）
+         HR-001 t2-stock-lun45.sh 原厂全 LUN 线刷 —— 必读：RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md §S2/§S3；PITFALLS #673/#706；reports/android-linux-destroyed-20261218.md
+  [ok] 反例-qdl write 无 receipt                 expect=FAIL got=FAIL
+         FAIL 缺少 receipt 或 risk_id 不匹配（期望 HR-005）
+         HR-005 qdl write（裸 EDL 写分区） —— 必读：RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md §S2/§S3；PITFALLS #669/#675/#673
+  [ok] 反例-rawprogram+patch 无 receipt          expect=FAIL got=FAIL
+         FAIL 缺少 receipt 或 risk_id 不匹配（期望 HR-002）
+         HR-002 rawprogram*.xml + patch*.xml（qdl 全量线刷包） —— 必读：RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md §S2/§S3；PITFALLS #673/#706；reports/android-linux-destroyed-20261218.md
+  [ok] 反例-receipt cmd_sha 不符                  expect=FAIL got=FAIL
+         FAIL receipt cmd_sha256 与当前命令不符
+         HR-003 fastboot -w / --wipe / erase —— 必读：RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md §S2/§S3；PITFALLS #673/#706；reports/android-linux-destroyed-20261218.md:44-57
+  [ok] 反例-receipt 缺字段                         expect=FAIL got=FAIL
+         FAIL receipt 缺字段/为空：evidence
+         FAIL receipt 缺字段/为空：approver
+  [ok] 正例-receipt 有效放行                        expect=PASS got=PASS
+         PASS 高危已登记且 receipt 有效（cmd_sha256=1d2715012d26…）
+         HR-003 fastboot -w / --wipe / erase —— 必读：RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md §S2/§S3；PITFALLS #673/#706；reports/android-linux-destroyed-20261218.md:44-57
+  [ok] 空夹具-空命令                                expect=SKIP got=SKIP
+         SKIP 空命令行（空夹具）
+  [ok]   空夹具-空 cmd-file 映射 SKIP
+SELFTEST OK: 13 cases (good=PASS bad=FAIL empty=SKIP)
+SELFTEST_RC=0

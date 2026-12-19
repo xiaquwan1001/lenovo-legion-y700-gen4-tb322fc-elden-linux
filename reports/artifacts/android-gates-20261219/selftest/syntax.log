@@ -1,0 +1,10 @@
+=== bash -n e_rc_propagation.sh ===
+rc=0
+=== py_compile e_gpt_coverage.py ===
+rc=0
+=== py_compile e_backup_sufficiency.py ===
+rc=0
+=== py_compile e_post_state.py ===
+rc=0
+=== py_compile e_highrisk_registry.py ===
+rc=0

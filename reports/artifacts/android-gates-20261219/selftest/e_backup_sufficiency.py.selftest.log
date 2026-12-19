@@ -1,0 +1,28 @@
+=== python3 e_backup_sufficiency.py --selftest ===
+  [ok] 正例-super 覆盖有本体备份                         expect=PASS got=PASS
+         OK   super 本体备份 40960 B ≥ 分区 40960 B，sha=938e37614259…
+         PASS 所有将被覆盖的分区均有充分备份或带理由 waiver
+  [ok] 反例-12-18 只备份 GPT 无 linux17 本体            expect=FAIL got=FAIL
+         FAIL 缺本体备份：linux17（300..399，409600 B）既无 manifest 也无 waiver
+         FAIL 缺本体备份：userdata（200..299，409600 B）既无 manifest 也无 waiver
+  [ok] 正例-linux17 有本体备份 + super 有备份             expect=PASS got=PASS
+         OK   linux17 本体备份 409600 B ≥ 分区 409600 B，sha=2094073b56e0…
+         OK   super 本体备份 40960 B ≥ 分区 40960 B，sha=938e37614259…
+  [ok] 反例-备份字节不足                                expect=FAIL got=FAIL
+         FAIL 备份容量不足：super 备份 100 B < 分区 40960 B
+  [ok] 反例-sha256 不符                             expect=FAIL got=FAIL
+         FAIL 备份件 sha256 不符：super manifest=000000000000 actual=938e37614259
+  [ok] 正例-带理由 waiver                            expect=PASS got=PASS
+         OK   linux17：waiver（用户批准不备份（重建） / approver=xuqianhui）
+         PASS 所有将被覆盖的分区均有充分备份或带理由 waiver
+  [ok] 反例-空字段 waiver 不算豁免                       expect=FAIL got=FAIL
+         FAIL waiver 第 1 行缺 reason/approver（不允许空字段豁免）
+         FAIL 缺本体备份：linux17（300..399，409600 B）既无 manifest 也无 waiver
+  [ok] 空夹具-空 GPT                                expect=SKIP got=SKIP
+         SKIP 当前 GPT 缺失或为空（空夹具）
+  [ok] 空夹具-空计划                                  expect=SKIP got=SKIP
+         SKIP 没有声明写入区间（空计划）
+  [ok] SKIP-写入区间不落任何分区                          expect=SKIP got=SKIP
+         SKIP 写入区间不落在任何现有分区内（无需本体备份）
+SELFTEST OK: 10 cases (good=PASS bad=FAIL empty=SKIP)
+SELFTEST_RC=0

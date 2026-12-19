@@ -1,0 +1,18 @@
+{
+  "label": "denial-step2-nohandoffctl-20261219",
+  "ts": "2026-12-19T08:05:54Z",
+  "vk": "",
+  "image": "out/denial-step2-20261219/boot_b-elden-step2-nohandoffctl-signed.img",
+  "image_sha256": "fb4c0978e5a3fc3430ca097eb6bd9ecef218b039c5d0525ec8ba1ffb5169b66a",
+  "manifest": "",
+  "kernel_uts": "",
+  "kernel_payload_sha256": "",
+  "config_sha256": "",
+  "dtb_packed_sha256": "",
+  "reset_type": "cold",
+  "deploy": "none",
+  "probe": "none",
+  "verdict": "NOROUTE：仅背光；ARM64_FDT_HANDOFF=n 对照件 reboot 后 181s 内宿主机零 USB 枚举、SSH 不回（handoff 全段排除 ⇒ 挂点在新树驱动/DTS/其它 built-in probe）",
+  "log_dir": "out/denial-step2-20261219/r136",
+  "note": "r136 步骤 3-4：vk212 软路径进 BL 12s → fastboot flash boot_b sha fb4c0978… 写入 OKAY 2.262s/0.062s → reboot → 观察 181s（每 ~3s lsusb+ssh 探测，32 行样本）无 18d1/05c6/ACM；设备停挂在该件，需用户物理进 BL 后刷回滚件"
+}
