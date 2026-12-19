@@ -1,6 +1,7 @@
 ---
 name: "y700-adsp-ssc-sensors-bringup"
-description: "在 y700-elden(TB322FC/SM8750P) 主线 Linux 上启用 ADSP 上的 Snapdragon Sensor Core(SSC)：加速度计/重力旋转/接近光/环境光/罗盘。触发词：传感器 no IIO node、hexagonrpcd、sensor_pd、QRTR svc 400、/dev/fastrpc-adsp 缺失、monitor-sensor 无 accel、自动旋转不工作。"
+description: y700-elden 上启用 ADSP Sensor Core(SSC)：加速度/光感/罗盘 bringup 与排障。
+disable-model-invocation: true
 version: 4
 created: "2026-10-09"
 updated: "2026-10-09"

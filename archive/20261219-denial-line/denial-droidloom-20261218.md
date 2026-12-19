@@ -35,6 +35,6 @@
 ## 3. 备注 / 残余
 
 - `app-droidloom-cell@autostart.service` 曾 failed（`Unit droidloom.service not found` 的旧日志，22:36 之前；之后已出现并 active）；当前 system failed=0。
-- GPU：`render_node=/dev/dri/renderD128`、`graphics_backend=drm`；在 **Vulkan 修复后**（见 `reports/denial-vulkan-fix-20261218.md`）Denial 走 Vulkan/Impeller，droidloom 在 greetd 重启后仍 active。
+- GPU：`render_node=/dev/dri/renderD128`、`graphics_backend=drm`；在 **Vulkan 修复后**（见 `archive/20261219-denial-line/denial-vulkan-fix-20261218.md`）Denial 走 Vulkan/Impeller，droidloom 在 greetd 重启后仍 active。
 - 未测：真实 APK 安装/联网/GMS（G2 其它面）；未跑全量 device-regression。
 - 回退：`systemctl --user -M xuqianhui1001@ stop droidloom`、`systemctl stop droidloomd`；删 `/usr/lib/droidloom /usr/share/droidloom /var/lib/droidloom /etc/droidloom /usr/bin/droidloom*`，恢复 `/root/droidloom-backup-d67-20261218-144042`（如有旧件）。

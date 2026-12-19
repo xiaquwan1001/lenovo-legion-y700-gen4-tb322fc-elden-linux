@@ -1,6 +1,7 @@
 ---
 name: "wifi-link-flap-triage"
-description: "y700-elden 设备上排查 WiFi 慢/周期性掉线/bmiss/flapping（beacon rx 速率、roam reason、被动扫描、two-manager）、以及用 reboot2+fastboot 做零写盘 A/B 启动的方法。"
+description: y700-elden 设备 WiFi 慢/掉线/flapping 排查，及 reboot2+fastboot 零写盘 A/B 启动。
+disable-model-invocation: true
 version: 1
 created: "2026-10-06"
 updated: "2026-10-06"

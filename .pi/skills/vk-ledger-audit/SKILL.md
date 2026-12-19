@@ -1,6 +1,7 @@
 ---
 name: "vk-ledger-audit"
-description: "审查 elden 项目 vk 版本账目：vk 号 ↔ 内核源 ↔ 镜像 ↔ 设备证据四列对齐。触发词：vk 版本号审查/对账、registry 与镜像不一致、boot.img 里到底是哪个内核、manifest 与镜像矛盾、版本号不可复现。"
+description: 审查 elden 项目 vk 版本账：vk 号/内核源/镜像/设备证据四列对齐与不一致排查。
+disable-model-invocation: true
 version: 5
 created: "2026-10-06"
 updated: "2026-10-12"

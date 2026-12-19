@@ -1,6 +1,6 @@
 # Denial PR 线 K0/K1 进展：linux-perpetua elden 设备端口（2026-12-19）
 
-> 本盘 = `reports/denial-pr-prep-20261219.md` 的后续执行（用户 2026-12-19「允许 fork，可以开始」）。
+> 本盘 = `archive/20261219-denial-line/denial-pr-prep-20261219.md` 的后续执行（用户 2026-12-19「允许 fork，可以开始」）。
 > 范围：fork、Step 0 fixture 重建、`linux-perpetua` 本地分支 20 枚 commit、Gate 1 构建/检查；
 > **未 push、未开 PR、未外发、未上机**。
 
@@ -66,7 +66,7 @@
 
 - `~/src/denial/linux-perpetua`：branch `elden-port`，20 commits，clean；objdir `/tmp/lp-build-elden`（完整 Image+modules+dtbs 已编好）。
 - `~/src/denial/phonewave`：仅 fork + remote，未改（下一阶段 P1）。
-- 项目仓 dirty（未 commit）：`reports/denial-pr-prep-20261219.md`、`reports/README.md`、`INDEX.md`、本报告、`out/denial-pr-20261219/`、`dedup-denial-osk.json`（前序遗留）。
+- 项目仓 dirty（未 commit）：`archive/20261219-denial-line/denial-pr-prep-20261219.md`、`reports/README.md`、`INDEX.md`、本报告、`out/denial-pr-20261219/`、`dedup-denial-osk.json`（前序遗留）。
 
 ## 4. 唯一 Gate 1 FAIL 与处置建议
 

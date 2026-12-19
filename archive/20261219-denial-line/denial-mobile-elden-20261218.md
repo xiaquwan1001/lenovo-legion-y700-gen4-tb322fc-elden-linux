@@ -2,8 +2,8 @@
 
 > 设备：TB322FC / elden（SN `HA2EXB0E`），Linux 槽 `_b`，内核 `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`（vk212），
 > 根 = LUN0 `denial` 分区（380 GiB ext4，LABEL=linux）+ Debian 13 trixie + Denial Mobile（`DENIAL_NO_VULKAN=1` GLES 路径）。
-> 前序：`reports/denial-layout-20261218.md`（GPT/分区）、`reports/denial-line-elden-plan-20261218.md`（路线）、
-> `reports/denial-ecosystem-findings-20261218.md`（生态调研）。
+> 前序：`archive/20261219-denial-line/denial-layout-20261218.md`（GPT/分区）、`archive/20261219-denial-line/denial-line-elden-plan-20261218.md`（路线）、
+> `archive/20261219-denial-line/denial-ecosystem-findings-20261218.md`（生态调研）。
 
 ## 0. 结论（数字）
 

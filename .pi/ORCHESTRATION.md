@@ -28,9 +28,10 @@
 | `mail-io` | 邮件收发：收信分诊、lore 归档核对、补丁/回信草稿、归档落盘 | **未经用户按批放行的发信**、凭据落盘 |
 | `code-boundary` | 代码边界检查：上游化三问门、checkpatch/DTC/ABI、下游隔离、单写者/模块边界 | 越界重构、无指派的功能实现 |
 
-二级执行（叶，可选）：`impl-worker`（有界实现）、`verify-worker`（只读独立复核），以及既有专题卡
-（`upstream-m`/`uefi`/`android-compat`/`userland-decouple`/`modular-kernel`/`el2-virt`/`github-facade`/`task-planner`，作为某个子任务的专才）。
-**30 天零命中的 9 张专题卡已搬 `.pi/agents/_parked/`（2026-12-08 仓库重整 B6）并由 project settings
+二级执行（叶，可选）：`impl-worker`（有界实现）、`verify-worker`（只读独立复核），以及现役专题卡
+（`upstream-m`/`android-compat`/`userland-decouple`/`modular-kernel`/`task-planner`，作为某个子任务的专才；
+活跃/停放计数现查 `ls .pi/agents/*.md` / `ls .pi/agents/_parked/*.md`）。
+**零命中/重复的专题卡已搬 `.pi/agents/_parked/`（含 2026-12-19 归档的 `doc-audit`/`el2-virt`/`github-facade`/`uefi`）并由 project settings
 `subagents.agentExcludeDirs=["agents/_parked"]` 排除发现；恢复 = `git mv` 回上层，别只改排除表。**
 
 ---

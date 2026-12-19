@@ -1,0 +1,11 @@
+{
+  "bashKinds": {
+    "redirect": "off",
+    "append_redirect": "off",
+    "tee": "off",
+    "sed_inplace": "off",
+    "perl_inplace": "off",
+    "dd_of": "block",
+    "truncate": "block"
+  }
+}

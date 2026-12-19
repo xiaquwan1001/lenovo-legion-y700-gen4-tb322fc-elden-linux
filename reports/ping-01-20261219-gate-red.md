@@ -36,7 +36,7 @@
 
 - `date -u` = 2026-12-19T01:20Z；`ip route` 两条默认路由（enx0276… 192.168.42.129 / eno1 114.214.176.1）。
 - `adb devices` = `MDX5T20730009849 device`（他人机 P40）；`fastboot devices` 空；`ssh 192.168.7.1` 连接超时 ⇒ 与 `DEVICE/README.md` §1.1 现态一致（本机平板无可用 Linux，停在 Android/fastboot，Linux 重建为待办）。
-- 最近会话 = `reports/denial-rootfs-suid-strip-20261219.md`（Denial rootfs setuid 修复，提交 `2a7f1d5d07`）+ `reports/denial-vulkan-fix-20261218.md`，与本轮邮件工作面无冲突。
+- 最近会话 = `archive/20261219-denial-line/denial-rootfs-suid-strip-20261219.md`（Denial rootfs setuid 修复，提交 `2a7f1d5d07`）+ `archive/20261219-denial-line/denial-vulkan-fix-20261218.md`，与本轮邮件工作面无冲突。
 
 ## 4. 复现
 

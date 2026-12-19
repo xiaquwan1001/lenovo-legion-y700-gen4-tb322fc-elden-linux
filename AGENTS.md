@@ -35,7 +35,7 @@
 - **上游发信**（三件前提）：① 开头披露 AI 辅助（作者校对，内容/测量/决定归作者）；② 每条论断附可复现证据；③ **逐条**回应 reviewer，不遗漏不说套话。
   风格硬线：写给人看、只写直接相关内容、**通用代码不得出现产品/平台特例**、不加「实际没用」的东西（技能 `upstream-kernel-style`，机器检查 `scripts/msg-style-check.py`）。
   **外发策略（2026-11-27 用户改）：默认一律允许，发完立刻报备**（同轮把 MID/链接、原始日志、lore 回读写进 `SENT.md` 与报告）；审批/频率闸全文 = `.pi/AGENT-OPS.md` §7。
-- **通用技能在全局** `~/.pi/agent/skills/{android,software-development}/`；旧 `.pi/skills/<名>` 是历史写法（清单 `.pi/skills/README.md`）。
+- **通用技能在全局** `~/.pi/agent/skills/{android,software-development}/`；旧 `.pi/skills/<名>` 是历史写法（清单 `.pi/skills/README.md`）。自 2026-12-19 起，低使用/项目专属技能一律 `disable-model-invocation`（不自动注入；需要时 `/skill:<名>` 或 read 正文）。
 
 > 模型/别名/并发/限流口径见全局 `rules/cross-project.md` + `models.json`/`settings.json` 的 `subagents` 段 + 技能 `ustc-model-gateway`、`subagent-dispatch`。
 
@@ -52,8 +52,9 @@
 - **不要在本机平板上编译**（过热 → 断电重启到 BL）：内核用 aarch64-linux-gnu，musl 用户态用 `~/toolchains/aarch64-linux-musl-cross`。
 - **自编件替发行版同名包的二进制，只 `install` 会被 apt 静默冲刷**（实测 phoc 被换回原件）⇒ 必须 `dpkg-divert --divert <bin>.dpkg-dist` + `apt-mark hold`；脚本 `scripts/phoc-install.sh`，细则 `PITFALLS #654`。
 - 「收尾」= 产物落盘 + SSOT 同步 + 设备安全态 + `check-doctor` **FAIL=0**（WARN 逐条归类：本轮修 / 已登记豁免；C 类存量不阻塞）+ 工作区 clean。→ `.pi/AGENT-OPS.md` §5
+- **权限/交互终端缺口 = 人工门**（`sudo_exec` 报 requires an interactive session、命令不在 NOPASSWD、需密码/交互终端）⇒ 立即停并上报；**不得用旧镜像/旧产物/旧报告命令/降级通道绕过**（2026-12-19 #948–#950）。→ `.pi/AGENT-OPS.md` §1
 - 子代理派发口径 = 全局 `AGENTS.md` 硬性规则 8/24 + 技能 `subagent-dispatch`（别名/provider 现查 `~/.pi/agent/models.json`）；本项目编排形状见 `.pi/ORCHESTRATION.md` §4。
-- **本仓对规则 24「只有三个标签」的例外（2026-12-12 用户窗内裁定：改写文档、不退役）**：`.pi/agents/*.md` 的角色卡是**活跃派工面**（15 张活跃 + `_parked/` 9 张，计数现查 `ls .pi/agents/*.md`；台账引用计数随轮次涨落，不在常驻层写死），语义 = `researcher`/`reviewer`/`worker` + 本仓角色正文；工具面仍一律 `tools: inherit`、模型不写 `model:`（继承全局位次，见 `rules/cross-project.md`「模型网关与限流」）。退役须同时改完这些台账，不能只删卡。
+- **本仓对规则 24「只有三个标签」的例外（2026-12-12 用户窗内裁定：改写文档、不退役）**：`.pi/agents/*.md` 的角色卡是**活跃派工面**（活跃/停放计数现查 `ls .pi/agents/*.md` / `ls .pi/agents/_parked/*.md`；台账引用计数随轮次涨落，不在常驻层写死），语义 = `researcher`/`reviewer`/`worker` + 本仓角色正文；工具面仍一律 `tools: inherit`、模型不写 `model:`（继承全局位次，见 `rules/cross-project.md`「模型网关与限流」）。退役须同时改完这些台账，不能只删卡。
 - **其余判据不在本文件**（b 槽签名、双层压缩、kexec 取证、`build/*` 删除前 bundle、geekidos-linux 浅克隆、顶层布局、EDL 工具链、Q28 协变量、`.pi/trash`）：见 `.pi/memory/`（`MEMORY.md` / `failures-kernel*.md` / `failures-device.md` / `notes-display.md` / `notes-q28-vk127-20261017-18.md`）与 `PITFALLS/`；检索 `mem <关键词>`。
 
 ## 细节（指针）

@@ -59,7 +59,7 @@ phosh+mobian 在设备上**已经不存在**（原 `linux17` 12-18 被原厂线�
 
 ### 2.1 Denial 现在占了什么【直接】
 
-**LUN0 GPT = 16 项**（canonical 真源 `DEVICE/gpt-denial-limbus64/`：主表 `3c158ad6…`、备表 `dfe2768d…`；`reports/denial-layout-20261218.md` §1）：
+**LUN0 GPT = 16 项**（canonical 真源 `DEVICE/gpt-denial-limbus64/`：主表 `3c158ad6…`、备表 `dfe2768d…`；`archive/20261219-denial-line/denial-layout-20261218.md` §1）：
 
 | 分区 | 扇区 | 大小 | 角色 |
 |---|---|---|---|
@@ -70,7 +70,7 @@ phosh+mobian 在设备上**已经不存在**（原 `linux17` 12-18 被原厂线�
 
 - 删掉的：`linux17`（193.00 GiB）、`rawdump`、`pstoredump`、旧几何 `userdata`；**LUN4 未动**（`boot_a`/`init_boot_a`/`vbmeta_a` = 安卓捕获槽；`boot_b`/`init_boot_b` = Linux 槽）。
 - **条目已到 16/16**（文档口径「允许上限放宽到 16；**不得再增**，剩余需求进文件系统内」）⇒ **没有第二个 Linux 分区可用**。
-- **fs LABEL = `linux`**（主机实测：`out/denial-rootfs/rootfs-denial-trixie-20261218.ext4.img` volume name `"linux"`；`elden-rootfs-20261218.tar.zst` 同源）。⚠ 与 `reports/denial-layout-20261218.md` §2「fs LABEL 应为 `denial`」的**计划口径不一致**（实际落地 = `linux`，与 vk212 cmdline `elden_root=LABEL=linux` 对得上）。
+- **fs LABEL = `linux`**（主机实测：`out/denial-rootfs/rootfs-denial-trixie-20261218.ext4.img` volume name `"linux"`；`elden-rootfs-20261218.tar.zst` 同源）。⚠ 与 `archive/20261219-denial-line/denial-layout-20261218.md` §2「fs LABEL 应为 `denial`」的**计划口径不一致**（实际落地 = `linux`，与 vk212 cmdline `elden_root=LABEL=linux` 对得上）。
 - **boot_b 现值（2026-12-19 15:5x）** = 调试内核签名件 **`eafb1595…`**（`7.3.7-devices1-elden` + `CONFIG_PSTORE_BLK=y`）；设备**仅背光、无 USB/SSH**，停在它。回滚件 = `out/denial-step2-20261219/boot_b-rollback-vk212.img` **`d7265948…`**（= vk212）。
 - Denial 根资产（主机）：`out/denial-rootfs/rootfs-denial-trixie-20261218.ext4.img`（**6,442,450,944 B**，sha **`5d7af0fc…`**，12-19 09:05 补 suid/属组 38 项）；`out/denial-rootfs/elden-rootfs-20261218.tar.zst`（**794,921,194 B**，**12-18 21:20**）；`/opt/elden/denial-rootfs`（2.5 G，942 包，含 `denial` 包）——INDEX 12-19 09:0x 记该主机树**仍需** `sudo bash /tmp/fix-host-denial-rootfs.sh`（suid 未修）。
 - 槽标记机制欠账：设备 `/usr/local/sbin/slot-attr.py` 缺 `partlun.py` ⇒ `mark-successful b` 从未生效（INDEX §0 ④；独立欠账）。
@@ -83,7 +83,7 @@ phosh+mobian 在设备上**已经不存在**（原 `linux17` 12-18 被原厂线�
 
 | 资产 | 路径 / 数字 | 状态 |
 |---|---|---|
-| 6 GiB minbase ext4 | `out/min-restore-20261119/rootfs-minbase-gadget-20261119.ext4.img`，**6,442,450,944 B**，sha **`abf96ec4…`**，LABEL=`linux` | 11-19 trixie 165 包**中间态**（无 0.59 桌面） |
+| 6 GiB minbase ext4 | `out/min-restore-20261119/rootfs-minbase-gadget-20261119.ext4.img`，**6,442,450,944 B**，sha **`abf96ec4…`**，LABEL=`linux` | 11-19 trixie 165 包**中间态**（无 0.59 桌面）；**⛔ 禁止作为当前基线/写盘镜像（2026-12-19 #948）** |
 | 完整 Debian 根树 | `/opt/elden/mobian-rootfs`：**1.9 G / 833 包 / forky/sid**，**phosh + phoc 都是 0.58.0-1**，dpkg status 时间 **2026-10-26** | **落后在役基线**（phosh `0.59.0-1+b1+elden8` / phoc r119） |
 | 重建入口 | `rootfs/debian/build-rootfs.sh`（`SUITE=sid`，apt-list.txt **153 行**含 `phoc`/`phosh` **无版本钉**）；**`ROOTSPEC` 默认 `LABEL=linux17`** ⇒ 新布局必须显式 `ROOTSPEC=LABEL=linux` | 可用，需改参数 |
 | 部署 / 验收链 | `scripts/mobian-daily-baseline.sh`、`deploy-desktop-shell.sh`（`--check`）、`mesa-deploy.sh`/`install-mesa-a830.sh`、`phoc-install.sh`、`ime-single-stack.sh`、**`scripts/zero-to-desktop-check.sh`**（只读一条命令）、`packaging/elden-userland`（**260 文件**） | 在 |
@@ -128,7 +128,7 @@ phosh+mobian 在设备上**已经不存在**（原 `linux17` 12-18 被原厂线�
 
 ### 3.1 必须等 L1 结束【直接 + 解读】
 
-1. **设备窗口与 `boot_b`**：现在 `boot_b` = 失败的 debug 件，物理回 BL + 刷回滚件 vk212 正是 `reports/denial-k1-port-20261219.md` §8.4 的待办 1–2；同一槽不能两边轮流占（「一次窗口一个目的」）。
+1. **设备窗口与 `boot_b`**：现在 `boot_b` = 失败的 debug 件，物理回 BL + 刷回滚件 vk212 正是 `archive/20261219-denial-line/denial-k1-port-20261219.md` §8.4 的待办 1–2；同一槽不能两边轮流占（「一次窗口一个目的」）。
 2. **覆盖写 `denial`**：会抹掉 Denial 根（L1 的 Step2/Step3 还要它）⇒ 必须等 L1 收敛 **且** §2.3 备份完成。
 3. **外发**：L1 的 PR 投递（linux-perpetua device PR / phonewave PR / denial issue）顺延到 Step2 通过；当前全仓零外发口径仍在（#343 Draft MR 也还等用户批）。
 4. **`slot-attr.py` 缺 `partlun.py`**（`mark-successful b` 从未生效）：共用槽机制，phosh 回归同样需要它先修好。
@@ -182,7 +182,7 @@ phosh+mobian 在设备上**已经不存在**（原 `linux17` 12-18 被原厂线�
 - `TASKS/UPSTREAM.md` §7 行 85–99（phosh 家族在飞/已裁）
 - `TASKS/NEXT.md` §4、`TASKS/next/{T79,T84,T133,T136,T138,T41,T67,T28,T35,T95,T29}.md`
 - `TASKS/dim/{D2,D3,D10,D13,D18,D22,D25}.md`、`TASKS/HUMAN.md`（H43/H53/H54）、`.pi/pending/ledger.jsonl`（B24/D13/T126/T128/T138/T139/T140/T141）
-- `reports/denial-layout-20261218.md`、`reports/denial-line-elden-plan-20261218.md`、`reports/linux-rebuild-plan-20261218.md`、`reports/denial-k1-port-20261219.md`（§7/§8）、`reports/denial-pr-prep-20261219.md`、`reports/denial-rootfs-suid-strip-20261219.md`
+- `archive/20261219-denial-line/denial-layout-20261218.md`、`archive/20261219-denial-line/denial-line-elden-plan-20261218.md`、`reports/linux-rebuild-plan-20261218.md`、`archive/20261219-denial-line/denial-k1-port-20261219.md`（§7/§8）、`archive/20261219-denial-line/denial-pr-prep-20261219.md`、`archive/20261219-denial-line/denial-rootfs-suid-strip-20261219.md`
 - `reports/phosh-1563-guidog-audit-20261218.md`、`reports/round-134-summary-20261219.md`、`reports/t84-phosh-mr-2018-20261207.md`、`reports/wayland-343-draft-mr-prep-20261219.md`、`reports/t138-pms-gcc-panels-20261217.md`
 - `DEVICE/README.md` §1.1 / §U1-U2 表、`MIGRATED.md`、`versions/local-bins.tsv`
 - 主机实测（本文件现跑）：`out/denial-rootfs/*.ext4.img`（`file`/`blkid`/`sha256sum`）、`out/denial-rootfs/elden-rootfs-20261218.tar.zst`（`tar -t` grep）、`out/kernel-r102/boot-elden-adsp-heap-nomap.{img,manifest}`、`out/min-restore-20261119/*`、`out/phosh-abi21-r77/`、`out/t136-rot-anim-r119-20261216/phoc-r119-anim`、`out/stevia-d5d6-device-r117-20261216/`、`out/t138-pms/`、`/opt/elden/mobian-rootfs`（dpkg status）、`df -h /`

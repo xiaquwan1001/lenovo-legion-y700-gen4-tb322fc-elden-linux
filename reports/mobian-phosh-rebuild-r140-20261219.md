@@ -3,12 +3,12 @@
 > ⚠ **后续更正（2026-12-19 晚）**：本报告 §3 的主机全量重建命令与「写盘走 EDL」已作废；实际发生的事故（旧 minbase 镜像 / EDL / 主机 qemu 全量装）与正确恢复步骤见 `reports/incident-20261219-mobian-rootfs-mistake.md`，踩坑编号 PITFALLS **#948/#949/#950**。
 
 > 轮次：r140（用户指令：① 把 Denial Mobile 线的进度记录；② 继续走完整 mobian+phosh）。
-> 前序：`reports/denial-mobile-line-progress-20261219.md`（Denial 线收束记录）、`reports/phosh-mobian-return-prep-20261219.md`（回切备料 §2.3/§3.3 步骤 1–12）。
+> 前序：`archive/20261219-denial-line/denial-mobile-line-progress-20261219.md`（Denial 线收束记录）、`reports/phosh-mobian-return-prep-20261219.md`（回切备料 §2.3/§3.3 步骤 1–12）。
 > 约束：零外发；设备动作仅只读（SSH 备份采集）；**零设备写盘**（覆盖写 `denial` 须等 ① 根镜像就绪 ② L1 收口 + 用户授权）。
 
 ## 0. 结论（数字先行）
 
-- **Denial Mobile 线进度已记录并入库**：`reports/denial-mobile-line-progress-20261219.md` + `INDEX.md` §0 + `TASKS/README.md` 指针，commit **`3cb03658b8`**。
+- **Denial Mobile 线进度已记录并入库**：`archive/20261219-denial-line/denial-mobile-line-progress-20261219.md` + `INDEX.md` §0 + `TASKS/README.md` 指针，commit **`3cb03658b8`**。
 - **设备只读备份完成（按用户「再生方便的不用备份到 pc」口径收窄）**：
   `out/denial-rootfs/backup-20261219/denial-device-state-20261219.tar.zst` **59,566,902 B**、sha256 `cc8d0d530558c85e8f77fb92f931c63d34fe1fe351b48dea248dac53c8a48578`；
   内容 = 非再生状态面（`/etc/denial`、`/usr/local`、`/opt`、`/var/lib/hrpcd-root*`、`/etc/droidloom`、`/etc/apt/{preferences.d,sources.list*}`、`/etc/greetd`、`/etc/systemd/system`、`~/.config`、`~/.local/share/fcitx5`），**1480 条**；跳过可再生的 `/home`（11 G，Steam/Droidloom 物料）与 `/root`（4 G，droidloom 备份等）。
@@ -17,11 +17,11 @@
 - **根重建配方修好并 dry-run 通过（P1）**：`rootfs/debian/build-rootfs.sh` 桌面档 fstab 门禁去掉 `linux17` 硬编码、改为跟随 `$ROOTSPEC`；`ROOTSPEC=LABEL=linux ROOTDIR=/opt/elden/mobian-rootfs-20261219 OUT=…/out/debian-mobian-20261219 bash rootfs/debian/build-rootfs.sh --dry-run` **rc=0**（apt-list 151 包、stage 141 M、模块树 vk212 UTS、磁盘 233 GiB 可用）。
 - **待用户一步（本 hub 会话无 sudo 交付面）**：`sudo_exec` 工具报「requires an interactive session」；`sudo -n -l` 的 NOPASSWD 只覆盖 `elden-chroot-build`/`ncm-host-up.sh`/`mount,umount,losetup`，不含 debootstrap/chroot。真跑重建根需用户在主终端执行 §3 一条命令（后台 detached，日志 `/tmp/mobian-rootfs-build-20261219.log`）。
 - **回滚点核对**：`boot_b` 回滚件 `out/denial-step2-20261219/boot_b-rollback-vk212.img` 在位（sha `d7265948…`）；canonical LUN0 GPT `out/gpt-denial-20261218/gpt0-limbus64_{main,backup}0.bin`（sha `3c158ad6…`/`dfe2768d…`）与 12-18 写后读回 `backup/HA2EXB0E-16+512/edl-apply-readback-20261218-204510/gpt0-*.bin` 逐个一致。
-  ⚠ 记录不符：`reports/denial-layout-20261218.md` 所称回退目录 `…/edl-apply-readback-20261218-204510/rollback/` **不存在**；同目录实际只有 `pre-write-primary.bin`（sha `1f694b43…` 11 项旧表）与 `pre-write-backup.bin`（sha `1c18d4b1…`），18 分区改前表在 `backup/android-restore-20261218/gpt/gpt0-{primary,backup}.bin`。写盘前回退资产应引这两组，不引不存在的 `rollback/`。
+  ⚠ 记录不符：`archive/20261219-denial-line/denial-layout-20261218.md` 所称回退目录 `…/edl-apply-readback-20261218-204510/rollback/` **不存在**；同目录实际只有 `pre-write-primary.bin`（sha `1f694b43…` 11 项旧表）与 `pre-write-backup.bin`（sha `1c18d4b1…`），18 分区改前表在 `backup/android-restore-20261218/gpt/gpt0-{primary,backup}.bin`。写盘前回退资产应引这两组，不引不存在的 `rollback/`。
 
 ## 1. Denial Mobile 线进度记录（本轮第①件）
 
-- 新增总账 `reports/denial-mobile-line-progress-20261219.md`：§0 现态快照（设备在机：SSH 可通、`uname -r` vk212、Debian 13.8、根 22 G/380 G、`systemctl --failed`=1 `kdump-load.service`）、§1 G-D1–G-D4 阶段表、§2 能力实测（会话/IME/传感器/droidloom 67/x86-Steam/Vulkan 根治）、§3 Step2 r135–r138 取证链与下一刀、§4 资产 sha、§5 收束决策、§6 交接 phosh+mobian。
+- 新增总账 `archive/20261219-denial-line/denial-mobile-line-progress-20261219.md`：§0 现态快照（设备在机：SSH 可通、`uname -r` vk212、Debian 13.8、根 22 G/380 G、`systemctl --failed`=1 `kdump-load.service`）、§1 G-D1–G-D4 阶段表、§2 能力实测（会话/IME/传感器/droidloom 67/x86-Steam/Vulkan 根治）、§3 Step2 r135–r138 取证链与下一刀、§4 资产 sha、§5 收束决策、§6 交接 phosh+mobian。
 - SSOT 同步：`INDEX.md` §0 新条（17:3x）+ `TASKS/README.md` 指针；`reports/README.md` 重生（1719 篇）；commit `3cb03658b8`。
 - ⚠ 顺带记：Denial 收束后 `kdump-load.service` 又为 failed（12-18 夜曾 =0；r139 也是 failed）——重开 Denial 线或回 Denial 根时需重跑 `scripts/kdump-load.sh --deploy`（boot cmdline 需 `crashkernel=`）。
 
@@ -56,7 +56,9 @@ etc/denial usr/local opt var/lib/hrpcd-root var/lib/hrpcd-root.bak-20261218 \
 - 判据：`bash -n` 通过；`ROOTSPEC=LABEL=linux … --dry-run` rc=0，计划显示 `fstab（LABEL=linux / ext4）`、`tar -I 'zstd -3 -T0' → out/debian-mobian-20261219/elden-rootfs-<日期>.tar.zst`。
 - 前置实查：`rootfs/debian/apt-list.txt` 151 包（已含 daily-baseline P0/P1 全部 51 个；`sudo/fcitx5/xwayland` 等无缺）；`out/stage-debian` 141 M 含固件/模块树 `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`/用户态/单元；`etc/apt` sid 索引现查 `phosh`/`phoc`/`phosh-mobile-settings` 候选 = `0.59~rc1-1`（重建后版本高于旧 `/opt/elden/mobian-rootfs` 的 0.58.0-1；fork 件 `0.59.0-1+b1+elden8` dpkg 版本高于 `0.59~rc1-1`，可直接 dpkg -i 覆盖）。
 
-## 3. 待用户执行：主机侧重建 phosh+mobian 根（sudo，后台数十分钟）
+## 3. ⚠【历史·勿执行】主机侧重建 phosh+mobian 根（已作废，见文首更正）
+
+> **此节所有命令已作废（2026-12-19 事故 #948/#949/#950）**：不要按这里复制执行；正确恢复步骤只看 `reports/incident-20261219-mobian-rootfs-mistake.md` §3。
 
 本会话为 pi-hub 会话，`sudo_exec` 拒绝（非交互会话）；请在有终端的主机 shell 执行：
 
@@ -86,6 +88,6 @@ sudo env ROOTSPEC=LABEL=linux \
 
 ## 5. 本轮改动与证据
 
-- 新：`reports/denial-mobile-line-progress-20261219.md`、`reports/mobian-phosh-rebuild-r140-20261219.md`、`versions/phosh-inservice-manifest-20261219.tsv`、`out/denial-rootfs/backup-20261219/{denial-device-state-20261219.tar.zst,.sha256,dpkg-selections.txt,key-sha-device.txt}`。
+- 新：`archive/20261219-denial-line/denial-mobile-line-progress-20261219.md`、`reports/mobian-phosh-rebuild-r140-20261219.md`、`versions/phosh-inservice-manifest-20261219.tsv`、`out/denial-rootfs/backup-20261219/{denial-device-state-20261219.tar.zst,.sha256,dpkg-selections.txt,key-sha-device.txt}`。
 - 改：`rootfs/debian/build-rootfs.sh`（fstab 门禁参数化）、`INDEX.md` §0、`TASKS/README.md`、`reports/README.md`（重生）。
 - 设备只读实测命令：`ssh elden-root 'uname -r; cat /etc/debian_version; df -BG /; systemctl --failed --no-legend; dpkg-query -W …'`；主机实测：`sha256sum`、`tar --zstd -xO | sha256sum` 比对、`tar -tf | grep -c .`=1480。

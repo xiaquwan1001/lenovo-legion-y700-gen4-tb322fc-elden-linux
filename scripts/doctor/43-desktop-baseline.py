@@ -692,7 +692,7 @@ def check_all(rep):
     route = '\n'.join(sec.get('ROUTE', [])).strip()
     if route == 'denial':
         rep.warnf('SKIP 设备当前为 Denial 路线（/etc/denial/session.conf 在）：本门是 phosh/forky 基线，不适用；'
-                  'Denial 验收见 reports/denial-mobile-elden-20261218.md（静态判据仍已跑完）')
+                  'Denial 验收见 archive/20261219-denial-line/denial-mobile-elden-20261218.md（静态判据仍已跑完）')
         return
     check_device(rep, sec)
 

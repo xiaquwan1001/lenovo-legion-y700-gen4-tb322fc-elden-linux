@@ -2,7 +2,7 @@
 
 > 范围：只整理/核验**这次 Denial 上游化暴露、且对主线 Linux 内核上游化有复用价值**的经验；Denial 私有契约（fdt-handoff、devices/check、phonewave 等）单列不核验。
 > 主线依据取本机 `~/src/qcom-for-next`（v7.4-rc1 基线，commit `1745cacf8`）内的 `Documentation/` 原文；行号均现查。
-> 复核：`reports/review-denial-mainline-lessons-20261219.md`（reviewer，PASS-WITH-NOTES，P0=0/P1=4/P2=7，补漏 16 条已并入 §2.1）。
+> 复核：`archive/20261219-denial-line/review-denial-mainline-lessons-20261219.md`（reviewer，PASS-WITH-NOTES，P0=0/P1=4/P2=7，补漏 16 条已并入 §2.1）。
 > 设备动作 = §4（离开 Denial Mobile：恢复 vk212，已实测并归档 `out/denial-step2-20261219/r139/verify-vk212.log` + `reports/trials/20261219T084456Z-denial-step2-rollback-vk212-r139.json`）。
 
 ## 0. 结论（先看数字）
@@ -69,11 +69,11 @@
 - `phonewave` 的 `device.toml`、`boot/tail/*`、`stock-firmware.conf`、整机镜像模型。
 - Denial 社区政策（denial 不收 PR、droidloom 只 issue、fork、upstream-gate 4h receipt）；AI 披露的 **Denial 格式**不带走，但披露**义务**在主线成文（G4）。
 - 本轮二分结论（handoff 全段排除、arm-smmu s1 无效、剩余候选 clk/DTS/dwc3/基线）与设备侧局部状态（`slot-attr.py`/`partlun.py` 缺件、GPT 16 项上限、phosh 根被删）；**pstore/blk 参数行为不在此列**（是主线内核事实，已提回 G16）。
-- 已提上游 issue 台账口径：`reports/denial-issues-20261219.md` 记「拆 7 条」，其中 **6 条**已 `upstream-gate record` 写入 records.tsv（原报告口径，不合并成 7）。
+- 已提上游 issue 台账口径：`archive/20261219-denial-line/denial-issues-20261219.md` 记「拆 7 条」，其中 **6 条**已 `upstream-gate record` 写入 records.tsv（原报告口径，不合并成 7）。
 
 ## 4. 离开 Denial Mobile — 执行记录（2026-12-19 17:0x CST）
 
-- **决策**：停止 Denial Mobile 上游化推进（`linux-perpetua` 设备 PR 不投、fork 不 push）；Denial 线仅留档（本报告 + `reports/denial-*.md` + 已提 issue 台账）；回到 phosh+mobian 重建路线（`reports/phosh-mobian-return-prep-20261219.md`）。
+- **决策**：停止 Denial Mobile 上游化推进（`linux-perpetua` 设备 PR 不投、fork 不 push）；Denial 线仅留档（本报告 + `archive/20261219-denial-line/denial-*.md` + 已提 issue 台账）；回到 phosh+mobian 重建路线（`reports/phosh-mobian-return-prep-20261219.md`）。
 - **前置状态**：r138 结束时设备停在 s1 挂死内核（`boot_b`=`a22fbf08…`）；本轮会话开始时现查 `fastboot devices` = `HA2EXB0E fastboot`（设备已在 BL，物理进入动作发生在会话前）。
 - **设备恢复 vk212（本会话执行，已归档只读核验）**：
   - 刷前核本地回滚件：`out/denial-step2-20261219/boot_b-rollback-vk212.img` sha256 = `d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41`。

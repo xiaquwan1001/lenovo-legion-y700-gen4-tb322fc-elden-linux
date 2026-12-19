@@ -8,12 +8,12 @@ Denial Mobile（Debian trixie + vk212，`root@192.168.7.1`）对比 Phosh 能力
 
 ## 写面（`expected-paths`，文件互斥）
 
-- `reports/denial-sensors-20261218.md`（agent 已收尾/复核）
-- `reports/denial-ime-20261218.md`（fcitx5+Rime 打通，`scripts/denial-ime-harden.sh`）
-- `reports/denial-droidloom-20261218.md`（droidloom 67 补装，`scripts/denial-droidloom-*.sh`）
-- `reports/denial-vulkan-20261218.md`（前序取证）
-- `reports/denial-vulkan-fix-20261218.md`（Turnip lazy-memory 根治，补丁 `patches/userland/mesa-turnip-lazy-memory-report-20261218/`）
-- `reports/denial-x86-20261218.md`（box64 + Steam ARM64 到登录界面，`scripts/denial-x86-*.sh`）
+- `archive/20261219-denial-line/denial-sensors-20261218.md`（agent 已收尾/复核）
+- `archive/20261219-denial-line/denial-ime-20261218.md`（fcitx5+Rime 打通，`scripts/denial-ime-harden.sh`）
+- `archive/20261219-denial-line/denial-droidloom-20261218.md`（droidloom 67 补装，`scripts/denial-droidloom-*.sh`）
+- `archive/20261219-denial-line/denial-vulkan-20261218.md`（前序取证）
+- `archive/20261219-denial-line/denial-vulkan-fix-20261218.md`（Turnip lazy-memory 根治，补丁 `patches/userland/mesa-turnip-lazy-memory-report-20261218/`）
+- `archive/20261219-denial-line/denial-x86-20261218.md`（box64 + Steam ARM64 到登录界面，`scripts/denial-x86-*.sh`）
 
 ## 硬约束（执行记录）
 
@@ -25,12 +25,12 @@ Denial Mobile（Debian trixie + vk212，`root@192.168.7.1`）对比 Phosh 能力
 
 | 项 | 读数 | 证据 |
 |---|---|---|
-| Vulkan 修复上机 | `greetd` active、`greetd NRestarts=0`、journal 含 `Using the Impeller rendering backend (Vulkan)`、`vulkan_frames=100 gles_frames=0`、`grim` 3,499,177 B | `reports/denial-vulkan-fix-20261218.md`、`out/denial-vulkan-fix-20261218/` |
+| Vulkan 修复上机 | `greetd` active、`greetd NRestarts=0`、journal 含 `Using the Impeller rendering backend (Vulkan)`、`vulkan_frames=100 gles_frames=0`、`grim` 3,499,177 B | `archive/20261219-denial-line/denial-vulkan-fix-20261218.md`、`out/denial-vulkan-fix-20261218/` |
 | `session.conf` | `DENIAL_NO_VULKAN` 已移除（含 `DENIAL_SHELL_PROFILE=mobile` 等） | 设备 `/etc/denial/session.conf` |
 | 传感器 | `HasAccelerometer/HasAmbientLight/HasProximity` 全 `b true` | `ssh root@192.168.7.1` busctl、`out/denial-sensors-20261218/` |
-| 中文输入法 | 用户 fcitx5 服务配置 active；profile `DefaultIM=rime`；`nihao`→`你好`（`e4 bd a0 e5 a5 bd 0a`） | `reports/denial-ime-20261218.md`、`out/denial-ime-20261218/` |
-| droidloom | `droidloomctl status` = `cell u1001 ... Android is ready`；`adb devices` → `10.177.0.2:5555 device`；`droidloomd` active | `reports/denial-droidloom-20261218.md`、`out/denial-droidloom-20261218/` |
-| x86/Steam | box64 `0.3.4+dfsg-1`；Steam 到 `SetLoginState: WaitingForCredentials - OK`（登录=人工门） | `reports/denial-x86-20261218.md`、`out/denial-x86-20261218/` |
+| 中文输入法 | 用户 fcitx5 服务配置 active；profile `DefaultIM=rime`；`nihao`→`你好`（`e4 bd a0 e5 a5 bd 0a`） | `archive/20261219-denial-line/denial-ime-20261218.md`、`out/denial-ime-20261218/` |
+| droidloom | `droidloomctl status` = `cell u1001 ... Android is ready`；`adb devices` → `10.177.0.2:5555 device`；`droidloomd` active | `archive/20261219-denial-line/denial-droidloom-20261218.md`、`out/denial-droidloom-20261218/` |
+| x86/Steam | box64 `0.3.4+dfsg-1`；Steam 到 `SetLoginState: WaitingForCredentials - OK`（登录=人工门） | `archive/20261219-denial-line/denial-x86-20261218.md`、`out/denial-x86-20261218/` |
 | 设备 failed units | `systemctl --failed` 空 | ssh 只读复核 |
 | 固件台账 | 自定义 tplg `c6fffdbc…` / haptic `7f81d4b1…` / vpu `9f6352d5…` 已恢复到 Denial root；删去已不存在的重复 `updates/novatek…` 行 | `versions/firmware-manifest.tsv`、`scripts/firmware-audit.sh --check` |
 | 主机门禁 | `scripts/check-doctor.sh` FAIL=0（收尾轮复跑） | 本轮实测 |

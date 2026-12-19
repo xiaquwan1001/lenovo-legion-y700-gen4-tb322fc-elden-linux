@@ -43,7 +43,7 @@
 - `denialwm/denial#245`：环境写「fcitx5 5.1.23, running as the Wayland input method (`zwp_input_method_v2`, **no GTK_IM_MODULE**;
   `QT_IM_MODULE=fcitx`)」；副作用 = fcitx5 在跑时 polkit 认证对话框被合成器断连（**本机未复测，记为已知风险**）。
 - Denial `README.md`（`/usr/share/doc/denial/README.md` L65/L69）：mobile 壳自带多布局 OSK；无中文引擎，
-  `reports/denial-ecosystem-findings-20261218.md` L40 结论一致。
+  `archive/20261219-denial-line/denial-ecosystem-findings-20261218.md` L40 结论一致。
 
 ### 1.3 设备现状与基线差距（实测）
 

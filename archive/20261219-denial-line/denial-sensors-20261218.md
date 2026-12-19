@@ -129,7 +129,7 @@ rm -f /usr/local/bin/hexagonrpcd-patched /usr/local/sbin/elden-sensorspd-start /
 
 ### 主机侧（仓库）
 
-- 新增 `reports/denial-sensors-20261218.md`（本文件）
+- 新增 `archive/20261219-denial-line/denial-sensors-20261218.md`（本文件）
 - 新增 `scripts/denial-sensors-verify.sh`（只读验收，11 项 ALL-PASS）
 - 产物/日志 `out/denial-sensors-20261218/**`（含 `hosttest/test-map.c` 布局判据探针、`build/hexagonrpcd-patched.*`、
   `stage/elden-iio-sensor-proxy.pref`、全部 `.log` 与设备侧 `remote-*.sh`）
@@ -139,7 +139,7 @@ rm -f /usr/local/bin/hexagonrpcd-patched /usr/local/sbin/elden-sensorspd-start /
 
 已核实（只读）：
 
-- **路径**（`reports/denial-ecosystem-findings-20261218.md` §2.2，Denial v0.7.4 源码级）：
+- **路径**（`archive/20261219-denial-line/denial-ecosystem-findings-20261218.md` §2.2，Denial v0.7.4 源码级）：
   `compositor/src/bin/deniald/system_sensor.rs` 先试 `org.steinerd`（`org.steinerd.Sensors1`），**缺失时回退
   `net.hadess.SensorProxy`（iio-sensor-proxy）**；`orientation_sensor.rs` 用 `ClaimAccelerometer` / `AccelerometerOrientation`。
 - **steinerd**：设备上未安装（无 `steiner*` 可执行件/unit，`org.steinerd` 无 owner）⇒ 走回退路径。

@@ -1,7 +1,6 @@
 ---
-name: uefi-vis
+name: uefi
 description: UEFI 早期可见性与 UFSDxe 代次差实验（主机侧重建 + 静态取证），上机由父 agent 排他
-model: custom.ustc-pool/ustc-dsf
 timeoutMs: 7200000
 thinking: high
 ---

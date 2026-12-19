@@ -1,7 +1,7 @@
 # Denial 线：elden 按 Denial Mobile 形状重建与上游设备支持（2026-12-18 立）
 
 > 用户 2026-12-18 指令：「这次先走 denial 线：把本地驱动、内核等按 Denial Mobile 的形状跑通，能提 issue/PR 设备支持的尽量提」。
-> 前置事实：`reports/linux-rebuild-plan-20261218.md`（Linux 根被覆盖、设备在 fastboot）、`reports/denial-ecosystem-findings-20261218.md`（生态调研）。
+> 前置事实：`reports/linux-rebuild-plan-20261218.md`（Linux 根被覆盖、设备在 fastboot）、`archive/20261219-denial-line/denial-ecosystem-findings-20261218.md`（生态调研）。
 
 ## 0. 目标与验收
 
@@ -12,9 +12,9 @@
 
 ## 1. 已完成（本轮）
 
-- **LUN0 GPT 最终布局（2026-12-18 20:45，16 项）**：在 Limbus 捕获线要求下保留最小安卓集——`super`(22 GiB, 90504..5857671)、`vbmeta_system_a/b`(各 64 KiB)、`metadata`(64 MiB)、新 `userdata`(64 GiB, 5874688..22651903)；其后 `denial`(22651904..123869178, **386.11 GiB**, 4 MiB 对齐)；尾部 `pstoreblk`(8 MiB, 123869179..123871226)。删 `linux17/rawdump/pstoredump/旧 userdata`；LUN4 **未动**（a 槽安卓捕获、b 槽 Denial）。主/备表读回逐字节一致 + 设备端 sha256 一致（`3c158ad6…` / `dfe2768d…`）。详见 `reports/denial-layout-20261218.md`；回退 = `backup/HA2EXB0E-16+512/edl-apply-readback-20261218-204510/rollback/`。
+- **LUN0 GPT 最终布局（2026-12-18 20:45，16 项）**：在 Limbus 捕获线要求下保留最小安卓集——`super`(22 GiB, 90504..5857671)、`vbmeta_system_a/b`(各 64 KiB)、`metadata`(64 MiB)、新 `userdata`(64 GiB, 5874688..22651903)；其后 `denial`(22651904..123869178, **386.11 GiB**, 4 MiB 对齐)；尾部 `pstoreblk`(8 MiB, 123869179..123871226)。删 `linux17/rawdump/pstoredump/旧 userdata`；LUN4 **未动**（a 槽安卓捕获、b 槽 Denial）。主/备表读回逐字节一致 + 设备端 sha256 一致（`3c158ad6…` / `dfe2768d…`）。详见 `archive/20261219-denial-line/denial-layout-20261218.md`；回退 = `backup/HA2EXB0E-16+512/edl-apply-readback-20261218-204510/rollback/`。
 - **设备在 fastboot**（`HA2EXB0E fastboot`，20:47 CST）；`denial` 尚未写文件系统（等 rootfs 备好）。
-- **护栏（2026-12-18 20:5x）**：canonical GPT 入库 `DEVICE/gpt-denial-limbus64/`；`scripts/elden-gpt-guard.py`（check/restore/self-test 6/6）；`scripts/make-stock-guarded-xml.py`（self-test 4/4）；`t2-stock-lun45.sh` 改用护栏 XML + 写后 guard（exit 8）；`android-ksu-flash.sh` §2b fastboot 三值护栏 PASS。详见 `reports/denial-layout-20261218.md` §5。
+- **护栏（2026-12-18 20:5x）**：canonical GPT 入库 `DEVICE/gpt-denial-limbus64/`；`scripts/elden-gpt-guard.py`（check/restore/self-test 6/6）；`scripts/make-stock-guarded-xml.py`（self-test 4/4）；`t2-stock-lun45.sh` 改用护栏 XML + 写后 guard（exit 8）；`android-ksu-flash.sh` §2b fastboot 三值护栏 PASS。详见 `archive/20261219-denial-line/denial-layout-20261218.md` §5。
 - **主机侧备料**：`~/src/denial/phonewave`（上游 main）；`~/src/denial/linux-perpetua` 浅克隆进行中（perpetua/v7.3）。
 
 ## 2. 阻塞 / 下一步
@@ -37,5 +37,5 @@
 - 本地参考内核树：`out/kernel-r102/wt`（7.4-rc6 + `elden 0001/13…0018`，HEAD `0c176e8fd`，UTS `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`）。
 - 板 DTS：`out/kernel-r102/wt/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts`（`compatible = "lenovo,elden", "qcom,sm8750"`；面板 `csot,pp8807hb1-1`/`novatek,nt36536`；触控 `novatek,nt36536-ts`）。
 - 上游模板：`devices/erhai`（OnePlus Pad 3，同为 SM8750，`sm8750-oneplus-erhai.dts`）、`devices/iceland`（OnePlus Pad 4，NT36536、sensors=adsp、rtc-offset=on）。
-- 已完成调研：`reports/denial-ecosystem-findings-20261218.md`；设备重建方案：`reports/linux-rebuild-plan-20261218.md`。
+- 已完成调研：`archive/20261219-denial-line/denial-ecosystem-findings-20261218.md`；设备重建方案：`reports/linux-rebuild-plan-20261218.md`。
 - 上游契约：`/tmp/lp-add-device.md`（可从仓库 `.claude/skills/add-device/SKILL.md` 重取）、`denialwm/linux-perpetua/.github/CONTRIBUTING.md`。

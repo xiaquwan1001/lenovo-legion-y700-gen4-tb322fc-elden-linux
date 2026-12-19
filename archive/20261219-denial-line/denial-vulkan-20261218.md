@@ -3,7 +3,7 @@
 > Lane V（Vulkan 段错误取证与尝试修复）。设备：TB322FC / elden，SSH `root@192.168.7.1`，
 > 内核 `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`（vk212），根 = Denial Mobile
 > （Debian 13 trixie aarch64，`denial 0.7.4-1`，`denial-flutter-engine 0.7.4-1`，Mesa `26.1.6-1~bpo13+1`）。
-> 前序：`reports/denial-mobile-elden-20261218.md` §0/§4（2/2 复现、`vkcube` rc=0、`DENIAL_NO_VULKAN=1` 稳定）、
+> 前序：`archive/20261219-denial-line/denial-mobile-elden-20261218.md` §0/§4（2/2 复现、`vkcube` rc=0、`DENIAL_NO_VULKAN=1` 稳定）、
 > 证据 `out/denial-rootfs/denial-vulkan-crash.log`、上游跟帖
 > https://github.com/denialwm/denial/issues/392#issuecomment-7842806070 。
 >

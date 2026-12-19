@@ -67,3 +67,4 @@ physical-exec	out/**	造件与 manifest（25-out-status 台账对面；大件不
 verify-worker	reports/**	只读独立复核报告（worker 自报不可信 ⇒ L1 复跑结论的唯一落点）
 parent	RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md	2026-12-09 仓库整理 lane B 修死链（persistent-overlay 路径改 rootfs/），父会话提交
 parent	.gitignore	2026-12-12 G4 cursor-capture 白名单（!/tools/cursor-capture.c）；父会话登记
+parent	.pi/write-guard.json	2026-12-19 降噪：关闭 bash 常规重定向/tee/sed 的 AI 可见告警，保留 write/edit 读门与 dd/truncate 拦截；父会话直接维护

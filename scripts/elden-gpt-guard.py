@@ -4,7 +4,7 @@
 为什么存在（2026-12-18）：
   * 12-18 安卓恢复会话全量线刷把 LUN0 GPT 换回原厂 16 项（userdata 扩到盘尾）并覆盖
     了当时的 linux17 根（reports/android-linux-destroyed-20261218.md）。
-  * 现布局（reports/denial-layout-20261218.md）在 LUN0 保留最小安卓集 + `denial`(386.11 GiB)
+  * 现布局（archive/20261219-denial-line/denial-layout-20261218.md）在 LUN0 保留最小安卓集 + `denial`(386.11 GiB)
     + 尾部 `pstoreblk`，共 16 项；canonical 表在 DEVICE/gpt-denial-limbus64/（SHA256SUMS 固定）。
   * 本脚本 = 机检护栏：把设备读回的 LUN0 主/备表与 canonical 逐字节比对；不一致就非零退出，
     并列出「缺了谁/多了谁/几何变了」；`--restore` 用 linux-gpt-apply.sh 写回 canonical。

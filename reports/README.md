@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1721
+- 报告总数：1701
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -23,11 +23,10 @@
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `device` | 24 | `device-tests-r133-20261218.md` |
 | `mail` | 24 | `mail-monitor-prep-20261218.md` |
-| `review` | 24 | `review-denial-mainline-lessons-20261219.md` |
 | `d10` | 23 | `d10-monitor-r78-20261211.md` |
+| `review` | 23 | `review-mainline-upstream-gate-scripts-20261219.md` |
 | `stevia` | 22 | `stevia-d5d6-device-r117-20261216.md` |
 | `phoc` | 21 | `phoc-rotation-transition-r113-20261215.md` |
-| `denial` | 20 | `denial-issues-20261219.md` |
 | `doc` | 20 | `doc-slim-r104-20261215.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `round` | 19 | `round-134-summary-20261219.md` |
@@ -221,6 +220,7 @@
 | `abl` | 1 | `abl-dump-auto-20261214.md` |
 | `acceptance` | 1 | `acceptance-automation-r28-20261206.md` |
 | `adsp` | 1 | `adsp-pd-leak-static-analysis-20261129.md` |
+| `agent` | 1 | `agent-degradation-audit-20261219.md` |
 | `alsa` | 1 | `alsa-devel-subscribe-20261201.md` |
 | `arch` | 1 | `arch-audit-20261127.md` |
 | `assets` | 1 | `assets-inventory-20261023.md` |
@@ -1006,33 +1006,6 @@
 - `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
 - `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
-## `review`（24）
-
-- `review-denial-mainline-lessons-20261219.md` — 复核：`reports/denial-mainline-lessons-20261219.md`（只读二次核验 + 查漏补缺）
-- `review-mainline-upstream-gate-scripts-20261219.md` — review-mainline-upstream-gate-scripts
-- `review-r134-20261219.md` — r134 独立复核报告（2026-12-19，reviewer，三 lane：A/B/C）
-- `review-r132-ACD-20261218.md` — 第 132 轮 A/C/D 三条 lane 独立复核（reviewer，只读）
-- `review-r132-B-20261218.md` — 第132轮 lane B 独立复核 — 邮件监控 + ping-01 预检（2026-12-18）
-- `review-r121-20261217.md` — 独立复核 — r121（3 lane，reviewer 只读；2026-12-17）
-- `review-r122-r123-20261217.md` — 独立复核 — r122 lane D/E/F + r123 lane G（2026-12-17，reviewer，只读）
-- `review-r125-20261217.md` — r125 独立复核（reviewer，只读）— lane I（P40 热点实测）与 lane J（UNIT-PACKAGING）
-- `review-r126-20261217.md` — r126 独立复核 — reviewer（只读，2026-12-17）
-- `review-r127-20261217.md` — 独立复核 · 第一百二十七轮（r127，2026-12-17）
-- `review-r116-20261216.md` — 第 116 轮独立复核（reviewer，2026-12-16，只读）
-- `review-r117-20261216.md` — 独立复核 — 第一百一十七轮（r117，2026-12-16）：分栏键盘 D5/D6 上机 + T136 旋转动画件设备窗
-- `review-r119-20261216.md` — r119 独立复核（reviewer，只读）— lane A · T136-BOTTOM-BLACK-FIX
-- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
-- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
-- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
-- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
-- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
-- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
-- `review-r111-android-20261215.md` — Review — r111 lane A · ANDROID-GPT-AUDIT（独立复核，2026-12-15）
-- `review-r111-mail-20261215.md` — 独立复核 — r111 lane MAIL-GJORGJI（来信 USTC seq 14094）
-- `review-r111-stevia-20261215.md` — 独立复核 — r111 lane B · STEVIA-MR350-REPLY（2026-12-15 19:0x +08:00）
-- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
-- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
-
 ## `d10`（23）
 
 - `d10-monitor-r78-20261211.md` — D10 通信监视 r78（lane D，常设，只读 / 零外发）— 2026-12-11
@@ -1058,6 +1031,32 @@
 - `d10-monitor-20261205-d.md` — D10 通信窗口监控（第二十一轮 lane c，2026-12-05，只读）
 - `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
 - `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
+
+## `review`（23）
+
+- `review-mainline-upstream-gate-scripts-20261219.md` — review-mainline-upstream-gate-scripts
+- `review-r134-20261219.md` — r134 独立复核报告（2026-12-19，reviewer，三 lane：A/B/C）
+- `review-r132-ACD-20261218.md` — 第 132 轮 A/C/D 三条 lane 独立复核（reviewer，只读）
+- `review-r132-B-20261218.md` — 第132轮 lane B 独立复核 — 邮件监控 + ping-01 预检（2026-12-18）
+- `review-r121-20261217.md` — 独立复核 — r121（3 lane，reviewer 只读；2026-12-17）
+- `review-r122-r123-20261217.md` — 独立复核 — r122 lane D/E/F + r123 lane G（2026-12-17，reviewer，只读）
+- `review-r125-20261217.md` — r125 独立复核（reviewer，只读）— lane I（P40 热点实测）与 lane J（UNIT-PACKAGING）
+- `review-r126-20261217.md` — r126 独立复核 — reviewer（只读，2026-12-17）
+- `review-r127-20261217.md` — 独立复核 · 第一百二十七轮（r127，2026-12-17）
+- `review-r116-20261216.md` — 第 116 轮独立复核（reviewer，2026-12-16，只读）
+- `review-r117-20261216.md` — 独立复核 — 第一百一十七轮（r117，2026-12-16）：分栏键盘 D5/D6 上机 + T136 旋转动画件设备窗
+- `review-r119-20261216.md` — r119 独立复核（reviewer，只读）— lane A · T136-BOTTOM-BLACK-FIX
+- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
+- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
+- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
+- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
+- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
+- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
+- `review-r111-android-20261215.md` — Review — r111 lane A · ANDROID-GPT-AUDIT（独立复核，2026-12-15）
+- `review-r111-mail-20261215.md` — 独立复核 — r111 lane MAIL-GJORGJI（来信 USTC seq 14094）
+- `review-r111-stevia-20261215.md` — 独立复核 — r111 lane B · STEVIA-MR350-REPLY（2026-12-15 19:0x +08:00）
+- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
+- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
 
 ## `stevia`（22）
 
@@ -1107,29 +1106,6 @@
 - `phoc-ime-popup-visible-20261129.md` — phoc IME popup「协议层过、可视层不出现」+ T3 定因与修复验证（lane G）
 - `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
 - `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
-
-## `denial`（20）
-
-- `denial-issues-20261219.md` — Denial/Droidloom 体验反馈提 issue（2026-12-19）
-- `denial-k1-port-20261219.md` — Denial PR 线 K0/K1 进展：linux-perpetua elden 设备端口（2026-12-19）
-- `denial-mainline-lessons-20261219.md` — Denial Mobile 线暴露的「主线 Linux 内核可复用经验」逐条核验 + 离开 Denial Mobile（2026-12-19）
-- `denial-mobile-line-progress-20261219.md` — Denial Mobile 线进度总账（2026-12-19 收束记录）
-- `denial-pr-prep-20261219.md` — Denial（denialwm）elden 开箱即用支持：PR/issue 备料整理（2026-12-19）
-- `denial-rootfs-suid-strip-20261219.md` — Denial rootfs setuid/setgid 被 `chown -R` 吃掉：sudo 不可用（2026-12-19）
-- `denial-step2-r135-20261219.md` — Denial Step2 r135（2026-12-19 15:47–15:57 CST）：回滚到 vk212 + nohandoff 对照件上机（仍挂死）+ 下一批离线诊断件
-- `denial-step2-r136-20261219.md` — Denial Step2 r136（2026-12-19 16:01–16:06 CST）：回滚 vk212 → `ARM64_FDT_HANDOFF=n` 对照件上机（仍挂死）→ handoff 全段排除
-- `denial-step2-r137-20261219.md` — Denial Step2 r137（2026-12-19 16:10–16:15 CST）：回滚 vk212 → pstore 修复件上机（仍挂死，180 s 零枚举）
-- `denial-step2-r138-20261219.md` — Denial Step2 r138（2026-12-19 16:20–16:30 CST）：二分 s1（回退 arm-smmu 新码）仍无屏幕/无 USB → 变更面分析与收尾
-- `denial-droidloom-20261218.md` — Denial Mobile 补装 droidloom 67（Debian trixie 根，2026-12-18）
-- `denial-ecosystem-findings-20261218.md` — Denial 生态调研与对本项目价值评估（2026-12-18）
-- `denial-ime-20261218.md` — Denial Mobile 中文输入法（IME）链路实测与打通（2026-12-18，lane I）
-- `denial-layout-20261218.md` — Denial 线分区布局与 label 规划（2026-12-18，已上机写入 · 含 Limbus 最小安卓保留）
-- `denial-line-elden-plan-20261218.md` — Denial 线：elden 按 Denial Mobile 形状重建与上游设备支持（2026-12-18 立）
-- `denial-mobile-elden-20261218.md` — Denial Mobile on elden：vk212 + Debian trixie 根会话/硬件验收与收尾（2026-12-18）
-- `denial-sensors-20261218.md` — Denial Mobile 传感器 / 自动旋转（lane S）— 2026-12-18
-- `denial-vulkan-20261218.md` — Denial Vulkan 段错误：取证（core/backtrace）+ 单变量缓解（2026-12-18）
-- `denial-vulkan-fix-20261218.md` — Denial Vulkan 段错误根治：Turnip lazy-memory + VK_EXT_device_memory_report 空指针（2026-12-18）
-- `denial-x86-20261218.md` — Denial Mobile x86/Steam 游戏通道安装与实测（2026-12-18）
 
 ## `doc`（20）
 
@@ -2575,6 +2551,10 @@
 ## `adsp`（1）
 
 - `adsp-pd-leak-static-analysis-20261129.md` — ADSP PD 泄漏：AP 侧 attach/release 是对称的，那槽位是怎么被占满的？（2026-11-29 静态分析）
+
+## `agent`（1）
+
+- `agent-degradation-audit-20261219.md` — Agent 执行退化审计：误导/干扰源清单与处置建议（2026-12-19）
 
 ## `alsa`（1）
 

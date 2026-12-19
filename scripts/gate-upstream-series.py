@@ -3,7 +3,7 @@
 # 三态退出码 0=PASS / 1=FAIL / 2=SKIP（--selftest / --checklist）
 """gate-upstream-series.py — 主线 Linux 内核上游化验收门禁（L/G 机械可检项，2026-12-19）。
 
-为什么有这个：`reports/denial-mainline-lessons-20261219.md` §2（L1–L10）+ §2.1（G1–G16）
+为什么有这个：`archive/20261219-denial-line/denial-mainline-lessons-20261219.md` §2（L1–L10）+ §2.1（G1–G16）
 把主线 `Documentation/` 的成文规则逐条核验完了，但其中**可机械检查**的条目当时只写在
 报告里、没有可复跑的门：换个人、换一轮就靠手抄，漏检（例如 25 枚 series 一次投、
 新 binding 缺双许可、binding 与 driver 混提）不会有任何东西响。本脚本把这些项固化成
@@ -1006,7 +1006,7 @@ def check_dt(tree, effectives, out, opts):
 
 CHECKLIST = """\
 主线 Linux 上游化 — 人工核对清单（本脚本不可机检的项；逐条对应
-reports/denial-mainline-lessons-20261219.md §2/§2.1 的依据）
+archive/20261219-denial-line/denial-mainline-lessons-20261219.md §2/§2.1 的依据）
 
 1. L5 最小可启动级递增、一逻辑一 patch 可独立审阅/回退
    依据：submitting-patches.rst:168-196（bisect/可独立审阅）；bindings/submitting-patches.rst:57-73

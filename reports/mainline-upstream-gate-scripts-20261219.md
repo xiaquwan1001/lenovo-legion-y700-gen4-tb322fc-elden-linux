@@ -1,7 +1,7 @@
 # 主线 Linux 内核上游化验收门禁脚本（2026-12-19）
 
-> 依据：`reports/denial-mainline-lessons-20261219.md` §2（L1–L10）+ §2.1（G1–G16），主线原文取本机 `~/src/qcom-for-next`（v7.4-rc1 `1745cacf8`）。
-> 范围：只把**可机械检查**的条目落成门禁脚本，不可机检项收敛为 `--checklist` 人工清单；不改两份既有报告（`reports/denial-mainline-lessons-20261219.md`、`reports/review-denial-mainline-lessons-20261219.md`）任何结论、不改现有门禁语义。
+> 依据：`archive/20261219-denial-line/denial-mainline-lessons-20261219.md` §2（L1–L10）+ §2.1（G1–G16），主线原文取本机 `~/src/qcom-for-next`（v7.4-rc1 `1745cacf8`）。
+> 范围：只把**可机械检查**的条目落成门禁脚本，不可机检项收敛为 `--checklist` 人工清单；不改两份既有报告（`archive/20261219-denial-line/denial-mainline-lessons-20261219.md`、`archive/20261219-denial-line/review-denial-mainline-lessons-20261219.md`）任何结论、不改现有门禁语义。
 > 本轮只读约束：不联网、不外发、不碰设备、不 git commit。
 > 2026-12-19 修订：按复核报告（`.pi/sessions/subagent-artifacts/outputs/0e794761-5891-4f53-87a8-a461c3700129/reports/review-mainline-upstream-gate-scripts-20261219.md`）修完 P1=3 / P2=5，逐条见 §9。
 > 2026-12-19 第二轮复核修订：按 `reports/review-mainline-upstream-gate-scripts-20261219.md`（第二轮）修 P2-2..P2-5（P2-6 仅登记调用侧建议、不改语义），逐条见 §10。
@@ -146,7 +146,7 @@ SELFTEST: PASS=36 FAIL=0
 ## 5. 其它实测样例（读数 + rc）
 
 1. **好样本（合成夹具，4 枚 + cover，`/tmp/upstream-gate-demo/good/patches`）**：`python3 scripts/gate-upstream-series.py /tmp/upstream-gate-demo/good/patches --no-maintainer --tree ~/src/qcom-for-next` → **rc=0**，`PASS=14 FAIL=0 WARN=4 SKIP=2 N/A=3`；`VERDICT: PASS（含 SKIP 未核项 2 条，见上）`（SKIP = G14 按 `--no-maintainer` 关闭、dt 检查未请求；该好样本含 binding，故 dt SKIP 文案为「系列触及 binding/DT，但未加 --dt-checks」）。
-2. **仓内真 series（只读）**：`python3 scripts/gate-upstream-series.py patches/upstream/aw88461-followup-fix-20261213 --no-maintainer --tree ~/src/qcom-for-next` → **rc=0**，`PASS=4 FAIL=0 WARN=2 SKIP=2 N/A=7`；`[WARN] G6 疑似修复提交未见 Fixes: 标签：1 枚`、`[WARN] G9 单枚补丁未带 base-commit`、`[PASS] L2 ... checkpatch ERROR=0 WARNING=0 CHECK=0`。与 `reports/denial-mainline-lessons-20261219.md:46-47` 同口径。
+2. **仓内真 series（只读）**：`python3 scripts/gate-upstream-series.py patches/upstream/aw88461-followup-fix-20261213 --no-maintainer --tree ~/src/qcom-for-next` → **rc=0**，`PASS=4 FAIL=0 WARN=2 SKIP=2 N/A=7`；`[WARN] G6 疑似修复提交未见 Fixes: 标签：1 枚`、`[WARN] G9 单枚补丁未带 base-commit`、`[PASS] L2 ... checkpatch ERROR=0 WARNING=0 CHECK=0`。与 `archive/20261219-denial-line/denial-mainline-lessons-20261219.md:46-47` 同口径。
 3. **本机主线树真跑 `--dt-checks`（DTS / DTSI → `CHECK_DTBS=1`，2026-12-19）**：
    - 夹具：`/tmp/upstream-gate-dt-real/dts/patches`（仅改 `arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts` 路径）与 `/tmp/upstream-gate-dt-real/dtsi2/patches`（仅改 `arch/arm64/boot/dts/qcom/sm8750.dtsi` 路径）；主线树 `~/src/qcom-for-next`（`1745cacf8`）只读，`O=` 用临时 `/tmp/upstream-gate-dt-obj`（`--dt-obj`），走 build-slot。
    - 命令（DTS）：`python3 scripts/gate-upstream-series.py /tmp/upstream-gate-dt-real/dts/patches --tree ~/src/qcom-for-next --dt-checks --no-maintainer --checkpatch ~/src/qcom-for-next/scripts/checkpatch.pl --dt-obj /tmp/upstream-gate-dt-obj --jobs 12 --dt-timeout 1400`
@@ -196,7 +196,7 @@ SELFTEST: PASS=36 FAIL=0
 - 新增：`reports/mainline-upstream-gate-scripts-20261219.md`（本报告；2026-12-19 修订）
 - 合规指针（§33 孤儿门）：`TASKS/README.md:67` 新增 1 行（本轮只补最小一条）
 - 生成索引（§24 / §31 门要求重新生成）：`scripts/README.md`、`reports/README.md`
-- 未改：`reports/denial-mainline-lessons-20261219.md`、`reports/review-denial-mainline-lessons-20261219.md` 及现有门禁脚本语义。
+- 未改：`archive/20261219-denial-line/denial-mainline-lessons-20261219.md`、`archive/20261219-denial-line/review-denial-mainline-lessons-20261219.md` 及现有门禁脚本语义。
 
 ## 8. 验证命令与读数
 

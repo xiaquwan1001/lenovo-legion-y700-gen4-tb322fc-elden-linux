@@ -1,9 +1,9 @@
 # Denial（denialwm）elden 开箱即用支持：PR/issue 备料整理（2026-12-19）
 
 > 范围：只整理（只读调研 + 资产清点 + 合规清单 + 工作分解），**未改上游、未提交、未外发**。
-> 前序：`reports/denial-ecosystem-findings-20261218.md`（生态/PR 政策）、`reports/denial-line-elden-plan-20261218.md`（路线）、
-> `reports/denial-layout-20261218.md`（分区/根）、`reports/denial-mobile-elden-20261218.md`（已上机能力）、
-> `reports/denial-issues-20261219.md`（12-19 已提 6 条 issue）。
+> 前序：`archive/20261219-denial-line/denial-ecosystem-findings-20261218.md`（生态/PR 政策）、`archive/20261219-denial-line/denial-line-elden-plan-20261218.md`（路线）、
+> `archive/20261219-denial-line/denial-layout-20261218.md`（分区/根）、`archive/20261219-denial-line/denial-mobile-elden-20261218.md`（已上机能力）、
+> `archive/20261219-denial-line/denial-issues-20261219.md`（12-19 已提 6 条 issue）。
 
 ## 0. 结论（先看数字/矩阵）
 
@@ -54,7 +54,7 @@
 - 任何 issue/PR 前 `upstream-gate check --channel github --kind pr|issue --repo ...` 出 receipt（rc=0，留 `~/.pi/agent/state/upstream-gate/receipts/` + `record` 写台账）。
 - U1–U25 关键项：`--placement`、`--motivation`、`--channel-evidence`（`upstream-gate probe`）、`--dedup-evidence`、`--flood-evidence`、
   `--files-changed-list`、`--env`、`--repro`、`--changes`、`--require-disclosure`；`--profile y700-kernel` 时多枚系列需 cover、msg-style 检查。
-- denial 仓 12-19 已提 6 条（`reports/denial-issues-20261219.md`，records.tsv 6/6 已记）→ 本次 PR 不重复提同题 issue。
+- denial 仓 12-19 已提 6 条（`archive/20261219-denial-line/denial-issues-20261219.md`，records.tsv 6/6 已记）→ 本次 PR 不重复提同题 issue。
 
 ## 2. 本地资产清点（可直接复用）
 

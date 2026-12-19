@@ -2,7 +2,7 @@
 
 > 设备：TB322FC / elden，SSH `root@192.168.7.1`，内核 `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`（vk212），
 > 根 = Denial Mobile（Debian 13 trixie，`denial 0.7.4-1`，Mesa `26.1.6-1~bpo13+1`）。
-> 前序：`reports/denial-vulkan-20261218.md`（core/backtrace 定位到 `tu_AllocateMemory` / `tu_device.cc:3570`）、
+> 前序：`archive/20261219-denial-line/denial-vulkan-20261218.md`（core/backtrace 定位到 `tu_AllocateMemory` / `tu_device.cc:3570`）、
 > `out/denial-vulkan-20261218/`（core、bt、试探日志）。
 
 ## 0. 结论（数字）
@@ -37,7 +37,7 @@
 
 ## 3. 产物与回退
 
-- 报告：本文件；前序取证：`reports/denial-vulkan-20261218.md`
+- 报告：本文件；前序取证：`archive/20261219-denial-line/denial-vulkan-20261218.md`
 - 补丁：`patches/userland/mesa-turnip-lazy-memory-report-20261218/0001-tu-fix-null-deref-for-lazy-memory-in-device-memory-report.patch`
 - 产物：`out/denial-vulkan-fix-20261218/{libvulkan_freedreno.lazyfix.so,libvulkan_freedreno.deb-orig.so,libvulkan_freedreno.so,libvulkan_freedreno.debug,vulkan-ok.png,session.conf.no-vulkan-off}`
 - 源码构建树：`build/mesa-vulkan-lazyfix-26.1.6/`（含 cross/native file 与 build log）

@@ -1,6 +1,7 @@
 ---
 name: "kernel-downstream-replay"
-description: "把下游内核树（7.2-elden 一类）重放到新上游基线（如 7.3-rc7）并重建可用镜像：下游 payload 基点对象丢失后的替代重建、用「在机 DTB 指纹」反查正确的下游 tag、16 文件冲突裁决、dtbs_check、自研 mkbootimg 打包与自校验。触发词：重放 M1 线、payload 基点丢了、cherry-pick 下游树、DTB 尺寸不对、dtbs_check、boot.img 打包、mkbootimg 丢失、build/m1-upstream 丢了。"
+description: 下游内核树重放到新上游基线并重建镜像（payload 基点/DTB 指纹/tag 反查/boot.img 自校验）。
+disable-model-invocation: true
 version: 1
 created: "2026-10-17"
 updated: "2026-10-17"
