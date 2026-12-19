@@ -1,4 +1,4 @@
-# 本仓技能目录（2026-12-04 拆分后；2026-12-19 起 4 项均 disable-model-invocation：不自动注入，需 `/skill:<名>` 或 read）
+# 本仓技能目录（2026-12-04 拆分后；2026-12-19 起现存 3 项均 disable-model-invocation：不自动注入，需 `/skill:<名>` 或 read）
 
 本目录现在**只放设备专属技能**（y700/TB322FC/elden 绑定）：
 
@@ -6,8 +6,13 @@
 |---|---|
 | `kernel-downstream-replay` | 下游内核树重放到新上游基线（7.2-elden → 7.3-rc7，payload/M1 实验线） |
 | `vk-ledger-audit` | elden 的 vk 版本账目四列对账 |
-| `wifi-link-flap-triage` | 本设备 WiFi 掉线/flapping + reboot2 零写盘 A/B 启动 |
 | `y700-adsp-ssc-sensors-bringup` | 本设备 ADSP/SSC 传感器 bringup |
+
+**已退役（2026-12-19，移出 `.pi/skills/` ⇒ 不再被技能加载/检索）**：
+
+- `wifi-link-flap-triage` → `archive/2026-12-19-retired-skills/wifi-link-flap-triage/`
+  （判据 = Q26 ✅ 已结 + Procedure 用已作废的 `reboot2 bootloader` + 硬写串号 `HA2EXB0E`；见该归档 README 与 `PITFALLS/sessions/15-*` §15.1）
+
 
 **已上提全局 `~/.pi/agent/skills/`（通用知识，任何项目可见）**：
 

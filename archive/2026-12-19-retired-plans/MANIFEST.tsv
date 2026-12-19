@@ -1,0 +1,20 @@
+# archive/2026-12-19-retired-plans/MANIFEST.tsv — 旧轮次计划归档账（2026-12-19）
+# 判据：reports/agent-degradation-audit-20261219.md D10（>30 天非 lane 旧计划移 archive）+ 本轮复核
+#   ① 日期前缀单层 md（2026-10-07 → 2026-11-20，≥29 天）；② 全仓活跃面（非 archive/reports/HISTORY/sessions）零引用（git grep -F 复核）；
+#   ③ 仍在活跃面被引用的旧计划（TASKS/G1、TASKS/dim、RESOURCES、scripts/doctor 等）一律未动。
+# 复原：mv <归档路径> <原路径>；索引 = .pi/plans/README.md
+原名	原路径	归档路径	字节	行数	sha256
+2026-10-07-dp5基线-相机补全-加速度.md	.pi/plans/2026-10-07-dp5基线-相机补全-加速度.md	archive/2026-12-19-retired-plans/2026-10-07-dp5基线-相机补全-加速度.md	13004	170	9afdcfd19899b2cc5e4c68d1e07e339f3c750b53ed91c0e5b3d42e913c24569f
+2026-10-09-Q28-密集复现与vk74.md	.pi/plans/2026-10-09-Q28-密集复现与vk74.md	archive/2026-12-19-retired-plans/2026-10-09-Q28-密集复现与vk74.md	15798	213	ed84f0e0652332a70165d827060e69dfe27615aa32090161aaeb9d01937d129f
+2026-10-09-深夜-Q28寄存器差分-模块化在机验证-槽位险情.md	.pi/plans/2026-10-09-深夜-Q28寄存器差分-模块化在机验证-槽位险情.md	archive/2026-12-19-retired-plans/2026-10-09-深夜-Q28寄存器差分-模块化在机验证-槽位险情.md	18999	230	d26d0c9af13cffc5f15604c64425762492879722255943c93fa4e6cb3582f5ff
+2026-10-10-E4a-FIX1-DT.md	.pi/plans/2026-10-10-E4a-FIX1-DT.md	archive/2026-12-19-retired-plans/2026-10-10-E4a-FIX1-DT.md	14052	171	ca128418577fadedb8319031780a68569d7183701fbf3522ff01ded7dae5410e
+2026-10-10-迭代流程优化.md	.pi/plans/2026-10-10-迭代流程优化.md	archive/2026-12-19-retired-plans/2026-10-10-迭代流程优化.md	6665	91	fefda50a2033fb0d8e1cbf4067ba12044d51311cb160de50169e1e3cbc5cd725
+2026-10-12-Q24-静态复核与实验计划.md	.pi/plans/2026-10-12-Q24-静态复核与实验计划.md	archive/2026-12-19-retired-plans/2026-10-12-Q24-静态复核与实验计划.md	6342	64	f44afb5b0fedf63f8a2abc4e59799dd107f130520ecfaec8cd3f7f30f3dfe0ab
+2026-10-15-armA-采样协议.md	.pi/plans/2026-10-15-armA-采样协议.md	archive/2026-12-19-retired-plans/2026-10-15-armA-采样协议.md	19402	338	7dfafe64494a980327cae35ec58f36f496c4b2c9a834a1358bf11b9c8849490a
+2026-10-15-方案B-可恢复化设计.md	.pi/plans/2026-10-15-方案B-可恢复化设计.md	archive/2026-12-19-retired-plans/2026-10-15-方案B-可恢复化设计.md	11931	213	54a3d330766d38fecdf82457c68eac107384c67df36097fdc35222a57c8368d9
+2026-10-19_210500-three-adopted-actions.md	.pi/plans/2026-10-19_210500-three-adopted-actions.md	archive/2026-12-19-retired-plans/2026-10-19_210500-three-adopted-actions.md	12278	184	1390ce3eec4f7cecfa46d68bef71aa586406a623248fa6e2e818ab5b6537a99e
+2026-10-26-批次规划-模块化-解耦-上游-UEFI-安卓-文档.md	.pi/plans/2026-10-26-批次规划-模块化-解耦-上游-UEFI-安卓-文档.md	archive/2026-12-19-retired-plans/2026-10-26-批次规划-模块化-解耦-上游-UEFI-安卓-文档.md	4154	44	6f412cb624bbe478a5efd1112a2f9321914e8756f431e441e6bcb1867c42041b
+2026-10-28-并行派发规划.md	.pi/plans/2026-10-28-并行派发规划.md	archive/2026-12-19-retired-plans/2026-10-28-并行派发规划.md	4693	55	a45ae5cb7a8b35d9f6b3dc3cf9d36e15f0ab953beeba3d9646f08733c92632eb
+2026-10-30-待办整编-构建补完-待测.md	.pi/plans/2026-10-30-待办整编-构建补完-待测.md	archive/2026-12-19-retired-plans/2026-10-30-待办整编-构建补完-待测.md	3823	41	f0b864a6627bcaba2ee0aaa19aa7e874f59487562b0d47d3a2ba942ebbae392a
+2026-11-18-脚本审查修复BACKLOG.md	.pi/plans/2026-11-18-脚本审查修复BACKLOG.md	archive/2026-12-19-retired-plans/2026-11-18-脚本审查修复BACKLOG.md	5427	58	d2336ff01bda04adaf0b5a8ccc97cbde76bb3223c3df663dd5caf756a7cfe072
+2026-11-20-进度整理与待办规划.md	.pi/plans/2026-11-20-进度整理与待办规划.md	archive/2026-12-19-retired-plans/2026-11-20-进度整理与待办规划.md	14109	119	f42dd1dc1f43b400dc943caa5989d2158d2491cadad943f3bc85604df2954129
