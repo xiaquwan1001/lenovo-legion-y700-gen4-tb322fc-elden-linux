@@ -1,0 +1,18 @@
+{
+  "label": "denial-step2-pstore-fixed-20261219",
+  "ts": "2026-12-19T08:15:44Z",
+  "vk": "",
+  "image": "out/denial-step2-20261219/boot_b-elden-step2-pstore-fixed-signed.img",
+  "image_sha256": "cbedab398defea0d0b392ab947b7b9582bc96228913d7794a54ab970babf57c1",
+  "manifest": "",
+  "kernel_uts": "",
+  "kernel_payload_sha256": "",
+  "config_sha256": "",
+  "dtb_packed_sha256": "",
+  "reset_type": "cold",
+  "deploy": "none",
+  "probe": "none",
+  "verdict": "NOROUTE：仅背光；PSTORE_BLK=y+PARTLABEL=pstoreblk+best_effort=Y 修复件 reboot 后 180s 内宿主机零 USB 枚举、SSH 不回（连 early gadget 也未出；pstore late_initcall 未留记录）",
+  "log_dir": "out/denial-step2-20261219/r137",
+  "note": "r137 步骤 4-5：vk212 软路径 12s 进 BL → fastboot flash boot_b sha cbedab39… 写入 OKAY 2.253s/0.050s → reboot → 观察 180s（每 6s lsusb+ssh 探测，30 行样本）无 18d1/05c6 枚举；设备现停挂在该件，需用户物理进 BL 后刷回滚件，再读 /var/log/pstore 看是否有 7.3.7 记录"
+}

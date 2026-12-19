@@ -60,6 +60,7 @@
 - 三线接续（2026-12-19）：安卓线历史多次问题只读复盘 `reports/android-line-history-retrospective-20261219.md`；回到 phosh+mobian 的只读接续备料 `reports/phosh-mobian-return-prep-20261219.md`。
 - 安卓线 E 门与证据复核（2026-12-19）：24 条事件复核（证实 19/需纠正 5）`reports/android-line-evidence-audit-20261219.md`；五门草案与草案脚本 `reports/android-line-gate-drafts-20261219.md`（脚本在 `reports/artifacts/android-gates-20261219/`）。
 - Denial Step2 r136：回滚 vk212 后 `ARM64_FDT_HANDOFF=n` 对照件仍挂死（181 s 无枚举）、handoff 全段排除、下一发 pstore-fixed 或驱动/DTS 二分：`reports/denial-step2-r136-20261219.md`。
+- Denial Step2 r137：pstore 修复件上机仍挂死（180 s 零枚举，早于 early gadget/pstore late_initcall），转新树驱动/DTS 二分：`reports/denial-step2-r137-20261219.md`；五条 E 门登记 cross-project-gate 回执（`cpg gates audit` 41/41 PASS，mode=plan-only）：`reports/android-gates-registration-20261219.md`。
 - 2026-12-18 设备在机非安卓待测项（H14/H5 PASS、H53 仍 FAIL、H55 负结果）：`reports/device-tests-r133-20261218.md`。
 - 插件能力缺口证据（handoff/taskboard 执行与验收面，投递 owner 用）：`reports/plugin-exec-acceptance-gaps-20261218.md`。
 - 第 132 轮与 129 轮收口记录、外发预检和任务板接线说明：`reports/round-132-summary-20261218.md`、`reports/mail-monitor-prep-20261218.md`、`reports/round-r129-20261217.md`、`reports/taskboard-wire-20261217.md`。
