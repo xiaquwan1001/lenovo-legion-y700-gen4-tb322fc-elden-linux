@@ -1,0 +1,1 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)

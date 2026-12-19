@@ -1,0 +1,15 @@
+== 1) 设备可达性 ==
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+Debian GNU/Linux forky/sid
+== 2) 包盘点 ==
+  ok    udev
+  ok    phosh
+  ok    phoc
+  ok    greetd
+  ok    seatd
+  ok    gnome-session-bin
+  ok    phosh-osk-stevia
+  ok    libglib2.0-bin
+  ok    gnome-settings-daemon
+  ok    upower
+  MISS  dbus-x11 安装失败（/tmp/apt-dbus-x11.log）

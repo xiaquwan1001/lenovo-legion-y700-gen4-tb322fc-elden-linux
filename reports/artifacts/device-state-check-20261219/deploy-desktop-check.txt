@@ -1,0 +1,144 @@
+== 1) 设备可达性 ==
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+Debian GNU/Linux forky/sid
+== 2) 包盘点 ==
+  ok    udev
+  ok    phosh
+  ok    phoc
+  ok    greetd
+  ok    seatd
+  ok    gnome-session-bin
+  ok    phosh-osk-stevia
+  ok    libglib2.0-bin
+  ok    gnome-settings-daemon
+  ok    upower
+  MISS  dbus-x11
+  MISS  xwayland
+== 2b) udev / 模块自动加载（#681）==
+  ok    systemd-udevd active
+  ok    /dev/dri/card0 + /dev/fb0 在（GPU/显示已 bind）
+  ok    DPU 组件聚合已 bound（ae01000.display-controller）
+== 3) 桌面用户 ==
+  ok    xuqianhui1001 存在
+== 3b) 账户接入面（authorized_keys + sudo 免密）==
+  MISS  xuqianhui1001 无主机公钥 ⇒ 文档默认入口 ssh elden 会被拒（只有 root@ 可登）
+  ok    xuqianhui1001 sudo -n 免密可用
+== 4) 会话包装脚本 ==
+  ok    elden-session-user 与仓内一致
+== 4b) 时间同步脚本（RTC 写不了 ⇒ 每次冷起都要补时钟）==
+  MISS  time-sync.sh 缺/与仓内不一致（冷起时钟不会补）
+== 5) greetd appliance 配置 ==
+  ok    config.toml 已是 appliance 模式
+  ok    greetd drop-in 在
+== 6) 软件合成开关（Mesa 不认 Adreno 830 时）==
+  ok    无 fd_pipe_new2 证据（保持 GL 路径；若桌面仍黑屏再手动 touch 该开关）
+== 7) 网络前置（usb0 默认路由 + DNS）==
+  MISS  缺 usb0-host-route.service（重启后默认路由会丢）
+  ok    当前默认路由：default via 202.141.189.1 dev wlan0 proto dhcp src 202.141.189.213 metric 600 
+  MISS  缺 resolv 上游 DNS（resolvectl query 会失败）
+== 8) GPU devfreq 固化（T19 首绘卡顿）==
+  MISS  gpu-devfreq-tune 未真正生效（2/4 项不满足：脚本缺 / unit 未 enabled / min_freq<525MHz / polling!=10）
+== 8b) 启动队列不卡（#691：卡住的 job 会让桌面永远起不来，屏上停在开机服务日志）==
+  ok    启动队列阻塞件已全部 mask（droid-juicer.service plymouth-start.service plymouth-quit.service plymouth-quit-wait.service plymouth-switch-root.service）
+  ok    graphical.target active（启动队列已走完）
+== 9) 会话现态 ==
+  ok    greetd active
+  ok    phoc/phosh/osk 三进程在（3）
+  ok    截图 643082B（/tmp/desk-check.png；字节门只是代理，顶栏仍需人看）
+== 10) 音频（tplg + UCM2 + 路由；重建根必丢，2026-11-20 实测） ==
+  MISS  音频未就绪（缺件数=2，Sink= │ * 35. Dummy Output [vol: 1.00] │  │ ）
+== 11) 触觉（aw86927 FF 两个马达 + ffrumble 取证工具） ==
+  MISS  触觉未就绪（haptics 节点=2，ffrumble=0）
+== 12) T9 资源采样器（重启根必丢：脚本 + timer + /var/lib/elden，2026-11-21 实测） ==
+  MISS  T9 采样器未就绪（缺件数=2，脚本 sha 设备=无 仓内=71a7bbd4c37959cf2a96a8558581b199a2f0deebac9288f857472595a75be0a5）
+== 13) A/B 槽自动 mark-successful（重启体检；不置位 ~7 次重启卡 fastboot #181/#697） ==
+  MISS  A/B mark-successful 未就绪（缺件数=2，脚本 sha 设备=无 仓内=719fe939ac78fef059a814bd37f8de121bb9edb0b59f11f818141f8ef6423f0b，active 槽 _b）
+== 14) 输入法候选后端（RIME；#713：user-data 空串 ⇒ 候选静默为空）==
+  MISS  RIME 相关件缺 3 项（目录属主 / build/*.prism.bin / screen-keyboard-enabled，见 #713；Completers.Rime 已 N/A）
+  ok    §15 判据反例自检通过（1 正例 + 4 反例：默认 ['<Alt>F4'] / 空 / 子串 / 垃圾都必须非 0）
+== 15) 「返回」关窗链（§15：wm close 含 XF86Back + lisgd + uinput-back）==
+  MISS  wm close 解析后不含 XF86Back（现 ['<Alt>F4']，close_ok=1）⇒ 返回键关不了窗
+  MISS  缺 lisgd（滑动返回的事件源；apt 包 lisgd，trixie 0.3.7-1+b1）
+  MISS  缺 uinput-back（发 KEY_BACK 的那一半；应由本脚本从 out/tools/uinput-back 装）
+  MISS  缺 GTK4/Adw 的 gir（apt install gir1.2-gtk-4.0 gir1.2-adw-1 python3-gi-cairo）
+== 17) 充电链（#734：charge-watch + udev 事件路，缺一即净放电）==
+  MISS  charge-watch.sh 与仓内不一致（设备 59efd23b6f6c1ce31e49a233d7d179bdc767eb7ad769025be03dc92e53857c67 / 仓内 74b00cbbd7e094b4b702290b8ea8c600c67ab09ad1038b3a10b26c6d1c3b1fab）⇒ 顶不回 ICL 或没有洼地保护
+  MISS  charge-icl-fix.sh 缺或与仓内不一致（udev 事件路）
+  MISS  缺 udev 规则 /etc/udev/rules.d/90-elden-charge.rules（插拔后 1 s 内不会顶回）
+  ok    charge-watch.service enabled+active
+  ok    ICL=900000（max=900000）⇒ 插着线应净充电（>500 mA 档；100 mA 档必净放电）
+== 18) 面板唤醒通道（elden-wake.path/.service：SSH 触发熄屏唤醒）==
+  MISS  elden-wake.path 缺或与仓内不一致（设备 缺 / 仓内 b89b631d02c61e9cd8b0c1a54490f14b957efcceb6ebbc545fb69b22dbe4b1f2）⇒ 重跑本脚本
+  MISS  elden-wake.service 缺或与仓内不一致（设备 缺 / 仓内 f3169d61b9c9448b728eb4b0c6da41e884dade54630d69a65a44c66c9a415d92）⇒ 重跑本脚本
+  MISS  elden-wake.path 状态 = not-found/inactive（要 enabled + active：enabled 保重启后回来，active 才是真在监控）
+  MISS  缺 /usr/local/bin/elden-wake 或不可执行 ⇒ SSH 唤醒通道没落地
+== 19) 传感器出数后同步代理（elden-sensorproxy-sync）==
+  ok    elden-sensorproxy-sync.sh 与仓内一致
+  MISS  elden-sensorproxy-sync.service 缺或与 units-extra 不一致（设备 缺）⇒ 重跑本脚本
+  ok    elden-sensorproxy-sync enabled（重启后仍会跑）
+  MISS  HasAccelerometer=?（要 true：查 elden-sensorspd / SSC attach / 本单元 journal）
+== 20) 传感器 FastRPC 服务不重启-loop（elden-sensorspd，#772）==
+  ok    elden-sensorspd.service 与仓内一致
+  ok    Type=simple（常驻服务不该有启动超时判据）
+  ok    RestartPreventExitStatus 含 4（ENOSPC 不重试）
+  MISS  SubState=dead / NRestarts=0（要 running / 0）
+  ok    本 boot 无 'Could not attach to FastRPC node'
+== 21) 双击 .apk 图形入口（apk-install-gui + MIME 关联，#T51）==
+  MISS  apk_install.py 缺或与仓内不一致（设备 10a0d25c6194c8d89c4d60a77dc29b81dfc8ad61612d18e3d3438adc309e090f）⇒ 重跑本脚本
+  ok    apk-install-gui 与仓内一致
+  ok    apk-install.desktop 与仓内一致
+  ok    apk-manager.desktop 与仓内一致（应用网格入口）
+  MISS  MIME 默认处理器 = 未设（要 apk-install.desktop）
+  ok    设备上 --self-test 绿（13/13 hard checks + reversal=PASS -> SELF-TEST PASS）
+== 22) 语音输入一键入口（elden-voice-input + .desktop）==
+  MISS  elden-voice-input 缺或与仓内不一致（设备 缺）⇒ 重跑本脚本
+  MISS  elden-voice-input.desktop 缺或与仓内不一致（设备 缺）⇒ 重跑本脚本
+  ok    .desktop 语法合法（desktop-file-validate）
+  MISS  设备上 --selftest 红 ⇒ 看 /tmp/voice-st.log（13 条里有 FAIL；2026-12-07 起第 8 条缺 fixture 会自动现造，红通常意味着 whisper-cli/模型/ffmpeg 或 Wayland socket 真缺）
+== 23) 自研「键盘设置」GUI（elden-kbd-settings，D18 v1）==
+  MISS  elden-kbd-settings 缺或与仓内不一致（设备 缺）⇒ 重跑本脚本
+  MISS  elden-kbd-settings.desktop 缺或与仓内不一致（设备 缺）⇒ 重跑本脚本
+  MISS  设备上 --selftest 红或未跑（无输出）⇒ 输出：-bash: 行 1: /usr/local/bin/elden-kbd-settings: 没有那个文件或目录
+  MISS  .desktop 校验/入库失败（DFV=1 UDD=1）⇒ 看设备 /tmp/kbd-dfv.log
+  MISS  --dry-run 未认出控制面（feedbackd schema 漂了 / 导入失败）⇒ -bash: 行 1: /usr/local/bin/elden-kbd-settings: 没有那个文件或目录
+  MISS  应用网格「键盘设置」重复或缺失（可见 0 个（要求恰好 1）；重复 Name=：无）⇒ 旧代 .desktop 应带 NoDisplay=true；改完重跑本脚本装新件
+== 24) 移动设置（phosh-mobile-settings：允许集 0.55.0-elden1 / 官方 0.59.0-1，T78：震动强度 UI 的唯一系统入口）==
+  MISS  phosh-mobile-settings 版本 未装（期望 0.55.0-elden1 0.59.0-1）⇒ 重跑本脚本
+  MISS  /usr/bin/phosh-mobile-settings 缺
+  MISS  MobileSettings.desktop 缺（应用网格看不到「移动设置」）
+  MISS  gschema 件缺（启动会 GLib-GIO-ERROR）
+  MISS  二进制里 grep max-haptic-strength = 0（Feedback 面板写入路径丢）
+  MISS  gsettings 缺 org.sigxcpu.feedbackd max-haptic-strength（feedbackd 降级/未装）
+  MISS  MobileSettings.desktop 校验失败（/usr/share/applications/mobi.phosh.MobileSettings.desktop: file does not exist）
+== 25) 语音链（Stevia 语音键 → elden-vosk-bridge → whisper，T58）==
+  MISS  elden-vosk-bridge 缺或与仓内不一致（设备 缺）⇒ 重跑本脚本
+  MISS  unit 缺或与仓内不一致（设备 缺）⇒ 重跑本脚本
+  MISS  模型 /var/lib/elden/voice/small-q8_0.bin 缺或 sha 不符（设备 缺）⇒ 从 ~/elden-cache/models/voice-20261130/ 推上去
+  MISS  模型 /var/lib/elden/voice/base-q5_1.bin 缺或 sha 不符（设备 缺）⇒ 从 ~/elden-cache/models/voice-20261130/ 推上去
+  MISS  模型 /var/lib/elden/voice/base-q8_0.bin 缺或 sha 不符（设备 缺）⇒ partial 会退回 ELDEN_VOSK_MODEL 或禁用
+  MISS  elden-vosk-bridge 用户服务非 active（现为 inactive）
+  MISS  桥件 --selftest 红或未跑（-bash: 行 1: /usr/local/bin/elden-vosk-bridge: 没有那个文件或目录）
+  MISS  unit Environment 缺 ELDEN_VOSK_PARTIAL=1（unit 被改回默认？）
+  MISS  unit Environment 缺 ELDEN_VOSK_MODEL=/var/lib/elden/voice/small-q8_0.bin（unit 被改回默认？）
+  MISS  unit Environment 缺 ELDEN_VOSK_PARTIAL_MODEL=/var/lib/elden/voice/base-q8_0.bin（unit 被改回默认？）
+  MISS  unit Environment 缺 ELDEN_VOSK_PARTIAL_INTERVAL=1.2（unit 被改回默认？）
+== 26) droidloom cell 出网保持件部署门（两件在仓 + 落位路径一致；**本节零设备访问**）==
+  ok    §26 判据反例自检通过（1 正例 + 4 反例：Condition 漂名 / Condition 缺失 / ExecStop 换件 / Condition 多值）
+  ok    sh -n 通过：scripts/droidloom-cell-net.sh（解析期对 dash 也安全；本体按 bash 写 = unit 用 /bin/bash 调）
+  ok    脚本 shebang = #!/bin/bash（与 unit 的 ExecStart=/bin/bash 同一解释器）
+  ok    仓内件 mode=755（与 §12.5 的 --mode 755 一致）
+  ok    systemd-analyze verify rc=0（systemd 259；主机侧可能提示设备路径不可执行，属预期）
+  ok    unit 语义锚点齐（oneshot+RemainAfterExit / DL_DNS_REDIRECT=1 / DL_WAIT_EGRESS=300+TimeoutStartSec / After=multi-user+Wants=ath12k-rescan / ExecStart=/bin/bash / WantedBy）
+  ok    unit 内部路径自洽（ExecStart == ExecStop == ConditionPathExists = /usr/local/sbin/droidloom-cell-net.sh）
+  ok    落位目标与 archive/20261219-reports-old/droidloom-cell-net-persist-20261203.md §12.5 的安装命令逐字一致（脚本 /usr/local/sbin/droidloom-cell-net.sh --mode 755、unit /etc/systemd/system/droidloom-cell-net.service --mode 644）
+  ok    设备窗第三条（daemon-reload + enable --now/restart）在 archive/20261219-reports-old/droidloom-cell-net-persist-20261203.md §12.5 有唯一入口 ⇒ 本节可直接引用
+  MISS  脚本 --selftest 红 ⇒     ✗ N4 新目标生效：未命中 dnat\ to\ 202.38.64.18（/home/xuqianhui/.cache/pi-tmp/tmp.tt03qoMi0y/nftstate 内容见下） SELFTEST FAIL （内容坏了 ⇒ 部署它没有意义，先修两件再谈落位）
+  INFO  设备窗三条（唯一入口 = archive/20261219-reports-old/droidloom-cell-net-persist-20261203.md §12.5；本节不代跑：unit 的 ExecStart 会建/删 nft 表，apply 最长阻塞 480 s）：
+        ① scripts/device-ctl put scripts/droidloom-cell-net.sh /usr/local/sbin/droidloom-cell-net.sh --mode 755
+        ② scripts/device-ctl put scripts/systemd/droidloom-cell-net.service /etc/systemd/system/droidloom-cell-net.service --mode 644 --owner root:root
+        ③ ssh root@192.168.7.1 'systemctl daemon-reload && systemctl enable --now droidloom-cell-net.service && systemctl status droidloom-cell-net.service --no-pager | head -8'
+        首跑判据 = active (exited) + 日志「裸 IP 探针 2/2 绿」+ 表 ip dl_dns_redirect 的 dnat 目标 + /run/droidloom-cell-net.state 首行 OK（尾行 CHECK 可能 red，见 §12.6）
+        回退一条 = systemctl disable --now droidloom-cell-net.service && rm -f /etc/systemd/system/droidloom-cell-net.service && systemctl daemon-reload（残留表另删：nft delete table ip dl_dns_redirect）
+        本节**不判**（需上机）：unit 是否已装/active、nft 表与 dnat 目标、state 文件、DNS 探针红绿、换网时 [skip] 行为、真 reboot 后的时序（§12.6 残余风险 1/2/3）
+
+结果: 未达标（MISS=56）

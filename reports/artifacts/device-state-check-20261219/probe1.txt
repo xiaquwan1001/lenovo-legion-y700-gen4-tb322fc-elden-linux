@@ -1,0 +1,25 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
++ uname -r
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
++ cat /etc/os-release
++ head -4
+PRETTY_NAME="Debian GNU/Linux forky/sid"
+NAME="Debian GNU/Linux"
+VERSION_CODENAME=forky
+ID=debian
++ cat /etc/debian_version
+forky/sid
++ cat /proc/cmdline
+console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal androidboot.force_normal_boot=1 silent_boot.mode=nonsilent
++ df -h / /boot
+文件系统        大小  已用  可用 已用% 挂载点
+/dev/sda17      189G  3.0G  177G    2% /
+/dev/sda17      189G  3.0G  177G    2% /
++ uptime
+ 19:20:00 up 11 min,  2 users,  load average: 0.10, 0.11, 0.09
++ id
+uid=0(root) gid=0(root) 组=0(root)
++ who
+root     sshd         2026-12-19 19:20 (192.168.7.9)
+xuqianhui1001 seat0        2026-12-19 19:08
+xuqianhui1001 tty7         2026-12-19 19:08

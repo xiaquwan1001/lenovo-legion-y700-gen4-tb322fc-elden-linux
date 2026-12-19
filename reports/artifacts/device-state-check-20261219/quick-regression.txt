@@ -1,0 +1,13 @@
+[PASS] ssh            ssh up（0s，root@192.168.7.1）
+[PASS] session        phoc=1 phosh=1 phosh-osk-stevia=1
+[FAIL] failed-units   systemctl --failed = 8 个单元失败
+[FAIL] windows        windows rc=1（device-ctl: 设备端缺 wlrctl（退出码 127）；装它：apt install wlrctl）
+[PASS] screenshot     grab.png 643082 B > 20000（只证出帧，不证「桌面正常」）
+[FAIL] topbar-color   (952,20) 既非无窗态 (10,112,112) 也非有窗态 (0,0,0)（tol=16 · 竖屏 1904x3042）· pixel (952,20) = (38,69,88); want (10,112,112); tol 16; |Δ| = (28,43,24)
+[PASS] a11y           phosh 动作节点 19 个 ≥ 5
+[SKIP] audio          Sinks 段无名字含 Speaker 的条目（音频不在本脚本职责 ⇒ SKIP，不判 FAIL）
+[PASS] lock-state     state=no（原始证据见 lock-state.log）
+[SKIP] ui-row         未跑（--ui 才跑；会开 cc、约 1–2 分钟）
+== 5 PASS / 3 FAIL / 2 SKIP ==
+日志：/home/xuqianhui/y700-elden/out/device-regression/20261219-192044/（每项一个文件；截图 grab.png）
+结论：有 FAIL —— 先看对应 .log；screenshot/topbar-color 的 FAIL 先排「屏熄/换 UI 态/换壁纸」，不等于桌面坏

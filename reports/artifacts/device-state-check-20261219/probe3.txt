@@ -1,0 +1,19 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+959
+ 
+ 
+ 
+ 
+ 
+      2 greetd
+      1 phoc
+      1 phosh
+/dev/fb0
+
+/dev/dri/:
+by-path
+card0
+renderD128
+[always] madvise never
+0
+19
