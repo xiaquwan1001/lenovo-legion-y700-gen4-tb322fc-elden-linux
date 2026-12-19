@@ -63,6 +63,7 @@
 - Denial Step2 r137：pstore 修复件上机仍挂死（180 s 零枚举，早于 early gadget/pstore late_initcall），转新树驱动/DTS 二分：`reports/denial-step2-r137-20261219.md`；五条 E 门登记 cross-project-gate 回执（`cpg gates audit` 41/41 PASS，mode=plan-only）：`reports/android-gates-registration-20261219.md`。
 - Denial Step2 r138：二分 s1（回退 arm-smmu preserve-boot-mappings 3 文件 -103 行）仍无屏幕/无 USB（观察至 114 s）⇒ arm-smmu 新码非单独充分原因；变更面盘点与下一刀（整枚 revert cbe971771 / DTS mdss / commit 组二分）：`reports/denial-step2-r138-20261219.md`。
 - Denial 线收束（2026-12-19 17:0x）：主线可复用经验 10 条逐条核验 + 离开 Denial Mobile（设备已恢复 vk212 `d7265948…`，14 s SSH，`uname -r`=7.4.0-rc6-…g0c176e8fd5eb）：`reports/denial-mainline-lessons-20261219.md`。
+- Denial Mobile 线进度总账（2026-12-19 17:3x 收束记录：现状快照 / G-D1–D4 阶段表 / 能力实测 / Step2 r135–r138 取证链 / 资产 sha / 收束决策 / 交接 phosh+mobian）：`reports/denial-mobile-line-progress-20261219.md`。
 - Denial 主线经验报告复核（reviewer 只读二次核验 PASS-WITH-NOTES，P1=4/P2=7/补漏 16 条已并入）：`reports/review-denial-mainline-lessons-20261219.md`。
 - 主线 Linux 上游化验收门禁脚本（L/G 可机检项落成 `scripts/gate-upstream-series.py`，其余收敛为 `--checklist` 人工清单，selftest 36/36 PASS；复核 PASS-WITH-NOTES P0=0/P1=0/P2=6）：`reports/mainline-upstream-gate-scripts-20261219.md`。
 - 主线门禁脚本第二轮复核（reviewer 同一条门复跑 PASS-WITH-NOTES，P0=0/P1=0/P2=6，可提交）：`reports/review-mainline-upstream-gate-scripts-20261219.md`。

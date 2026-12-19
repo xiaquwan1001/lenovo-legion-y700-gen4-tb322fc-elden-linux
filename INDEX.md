@@ -16,6 +16,7 @@
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
 ## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-19 17:0x CST（离开 Denial Mobile：设备已刷回回滚件恢复 vk212（14 s SSH，`uname -r`=7.4.0-rc6-…g0c176e8fd5eb，boot_b 读回 sha=`d7265948…`）；主线可复用经验 10 条已逐条核验留档 `reports/denial-mainline-lessons-20261219.md`；Denial 线停止推进、保持未 push；未外发））
+> **★ 2026-12-19 17:3x CST（Denial Mobile 线进度记录落盘）**：进度总账 `reports/denial-mobile-line-progress-20261219.md`（§0 现态：SSH 可通、vk212、`/etc/debian_version`=13.8、`/` 22G/380G、`systemctl --failed`=1 `kdump-load.service`；G-D1 ✅ / G-D2 🟡 Step2 挂死未过 / G-D3 🟡 设备等价落地+phonewave 草稿 / G-D4 issue 7/7 已提、PR 0 投递；资产 sha 重算；交接 = phosh+mobian，先只读备份 Denial 根增量再重建根）；线收束保持未 push；零设备写/零外发。
 > **★ 2026-12-19 17:0x CST（Denial 线收束：主线经验逐条核验 + 离开 Denial Mobile）**：
 > ① **主线可复用经验核验**（`reports/denial-mainline-lessons-20261219.md`）：候选 10 条对主线 `~/src/qcom-for-next`（7.4-rc1 `1745cacf8`）原文逐条核验 = 直接成立 2（L1 提交拆分、L10 SoB/DCO）/ 需改述后成立 8（L2–L9）；Denial 私有契约单列不带走；
 > ② **复核**：`reports/review-denial-mainline-lessons-20261219.md`（reviewer 只读二次核验，PASS-WITH-NOTES：P0=0/P1=4/P2=7/补漏 16 条，已并入报告）；
