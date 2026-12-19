@@ -53,3 +53,18 @@ python3 scripts/send/rate.py --check --date 2026-12-24 \
   --cc "Sebastian Reichel <sre@kernel.org>,Konrad Dybcio <konradybcio@kernel.org>,linux-arm-msm@vger.kernel.org,linux-kernel@vger.kernel.org" \
   --series battmgr-sdp-20261129-v17              # rc=0
 ```
+
+## 5. T141 修复与复验（2026-12-19 09:2x–09:3x CST）
+
+- **选型 = 方案 ①**：preflight 把 `--allow-verbose` 的冻结文本豁免传给 cpg（同一后端同一文本），不给回复型 ping 新增第二条审 envelope 的路（避免扩大改动面）。
+- **改动**：
+  - `~/cross-project-gate/cpg/upstream_gate.py`：新增 `--waive RULE=REASON`（白名单仅 `K1`、RULE/REASON 必需非空、未知名/空理由 exit 2 fail-closed）；K1 判红时若命中豁免降 `[WARN]` 且理由写进 `results` 与 receipt `waivers` 字段。
+  - `~/cross-project-gate/projects/y700/scripts/send/preflight.sh`（=`scripts/send/preflight.sh` 目标）：`--allow-verbose` 非空时向 G10 追加 `--waive "K1=$ALLOW_VERBOSE"`；selftest 新增例 8。
+- **自测**：
+  - `python3 ~/cross-project-gate/cpg/upstream_gate.py selftest` → **52/52 ok**（含 `y700-k1-red-no-waiver` rc=1 阴控、`y700-k1-waived` rc=0、空理由/未知名 rc=2、receipt 留理由）。
+  - `bash scripts/send/preflight.sh --self-test` → **8/8 ok**（例 8：无豁免 G10 RED、给 `--allow-verbose` 后 G10 绿）。
+- **ping-01 v17 复验**：
+  - 不给豁免（阴性对照）→ `PREFLIGHT_FAIL battmgr-sdp-20261129-v17 …-20261219T012740Z.txt`，**rc=1**（G5 + G10 均红）。
+  - 给 `--allow-verbose="ping 无新 diff：系列补丁文本是已投出的冻结文本，G5 判的是那封历史文本"` → `PREFLIGHT_OK battmgr-sdp-20261129-v17 …-20261219T012810Z.txt`，**rc=0**（G10 `[ok]`）。
+  - 收据：`reports/artifacts/send-preflight/battmgr-sdp-20261129-v17-20261219T012740Z.txt` / `…012810Z.txt` 及各自 `-crossgate-…json`。
+- **状态**：T141 → `done`；12-24 当日仍按三闸现跑（`gate.sh` / `preflight.sh` / 订阅复核 / rate）再 request/approve/send，零提前外发。

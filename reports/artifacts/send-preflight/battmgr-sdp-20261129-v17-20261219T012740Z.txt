@@ -1,0 +1,119 @@
+# send-preflight receipt
+series: battmgr-sdp-20261129-v17
+date_utc: 20261219T012740Z
+baseline_tag: v7.3.6
+tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+baseline_source: BASELINE.tsv tree_ref=torvalds@v7.4-rc4（mainline ⇒ PRISTINE_SRC + BASE_TAGS）
+patches: 1
+  0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+
+--G1 mode: single
+===== 0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6 apply --check /home/xuqianhui/y700-elden/patches/upstream/battmgr-sdp-20261129-v17/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+[ok]   G1 applies clean on v7.3.6
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch patches/upstream/battmgr-sdp-20261129-v17/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+== patch-claim-check: 0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+== pristine tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6
+[ok]   [auto-backtick] grep 'qcom,sm8750-pmic-glink' found in pristine:
+       /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml:51:              - qcom,sm8750-pmic-glink
+       /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6/arch/arm64/boot/dts/qcom/sm8750-qrd.dts:197:		compatible = "qcom,sm8750-pmic-glink",
+       /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6/arch/arm64/boot/dts/qcom/sm8750-mtp.dts:204:		compatible = "qcom,sm8750-pmic-glink",
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-v7.3.6/scripts/checkpatch.pl --no-tree --strict - < patches/upstream/battmgr-sdp-20261129-v17/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+total: 0 errors, 0 warnings, 0 checks, 61 lines checked
+
+"[PATCH v3] power: supply: qcom_battmgr: do not report power_now on" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py patches/upstream/battmgr-sdp-20261129-v17/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+== patches/upstream/battmgr-sdp-20261129-v17/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+   subject: power: supply: qcom_battmgr: do not report power_now on
+   长度: 正文 20 行(不含 2 行 trailer) / 最长行 75 列 / 6 段
+   RED: 段落 6 > 3
+   WARN: 『Tested on Lenovo Legion Y700 Gen4 (TB322」实测硬件行含产品名 'Lenovo'（灰区：仅作证据陈述）
+   WARN: 『Tested on Lenovo Legion Y700 Gen4 (TB322」实测硬件行含产品名 'Y700'（灰区：仅作证据陈述）
+   WARN: 『Tested on Lenovo Legion Y700 Gen4 (TB322」实测硬件行含产品名 'TB322FC'（灰区：仅作证据陈述）
+   WARN: R1 diff 块注释连续 7 行 ≥ 阈值 5 HIGH（≥7 行，Konrad r55 #1 量级）: drivers/power/supply/qcom_battmgr.c:67
+VERDICT: RED
+[FAIL] G5 msg-style 判红（判据 = .pi/skills/upstream-kernel-style/SKILL.md）；判红项：
+       RED: 段落 6 > 3
+
+===== G4 mail-rcpt-check =====
+$ python3 scripts/mail-rcpt-check.py --from-send-sh out/mail-20261209/ping-day/ping-01-a2-battmgr/SEND.sh
+UNKNOWN   linux-pm@vger.kernel.org                      554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [117.70.177.78] blocked using zen.spamhaus.org; Lis
+UNKNOWN   sre@kernel.org                                -    smtp1.kernel.org | TimeoutError: timed out
+UNKNOWN   konradybcio@kernel.org                        -    smtp1.kernel.org | TimeoutError: timed out
+UNKNOWN   linux-arm-msm@vger.kernel.org                 554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [117.70.177.78] blocked using zen.spamhaus.org; Lis
+UNKNOWN   linux-kernel@vger.kernel.org                  554  smtp.subspace.kernel.org | 5.7.1 Service unavailable; Client host [117.70.177.78] blocked using zen.spamhaus.org; Lis
+== 5 个收件人：OK=0 REJECTED=0 UNKNOWN=5（黑名单 1 条，其中命中 0）==
+   注意：UNKNOWN 不是判据（可能 greylist/网络/代理），别据此改名单。
+[ok]   G4 rcpt check 无 REJECTED
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight patches/upstream/battmgr-sdp-20261129-v17
+[ERR]  patches/upstream/battmgr-sdp-20261129-v17 下没有 SEND.sh ⇒ 无法读收件人（先备 SEND.sh）
+[warn] G6 rc=2（无 SEND.sh/表缺失等，订阅状态未判定）——不计入 verdict，人工复核
+
+===== G8 send-rate（每域/列表/系列族 每天 ≤1；目标列表 7 天 ≤2；同族间隔 ≥2 天）=====
+$ python3 scripts/send/rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+backfill: 新事件 5，跳过 11，台账 /home/xuqianhui/y700-elden/versions/send-log.tsv（dry-run，--write 才落盘）
+  + 2026-12-08T00:39:32Z  aw86927-v5-prep-20261207  keys=163.com,devicetree@vger.kernel.org,family:aw86927,gmail.com,kernel.org,linux-input@vger.kernel.org,linux-kernel@vger.kernel.org,oss.qualcomm.com  n_msg=7
+  + 2026-12-11T03:58:26Z  aw88461-followup-20261210  keys=devicetree@vger.kernel.org,family:aw88461-followup,gmail.com,kernel.org,linux-kernel@vger.kernel.org,linux-sound@vger.kernel.org,perex.cz,suse.com  n_msg=11
+$ python3 scripts/send/rate.py --check --from-send-sh out/mail-20261209/ping-day/ping-01-a2-battmgr/SEND.sh
+  REPLY 类别=答复（不占人域/列表/系列族额度）：同一地址今日已 0 封，上限 3
+send-rate: 判定日 2026-12-19（UTC）· 类别 reply · 上限 1 次/天 · 收件人 5 个 · 键 4 个
+  kernel.org                                 clear          
+  linux-arm-msm@vger.kernel.org              clear          
+  linux-kernel@vger.kernel.org               clear          
+  linux-pm@vger.kernel.org                   clear          
+[ok]   G8 频率键今日均未用满（可发）
+
+===== G9 upstream-clean-check（干净上游补丁门）=====
+$ python3 scripts/upstream-clean-check.py --name battmgr-sdp-20261129-v17 --patch patches/upstream/battmgr-sdp-20261129-v17/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+upstream-clean-check: battmgr-sdp-20261129-v17
+  patch 0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patc class=PATCH prep=no fix=no feat=no
+   WARN: [narr-test-results] 0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch: 缺测试结果（命令+数字；缺 命令/过程）
+   WARN: [narr-rollback] 0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch: 缺回退/降级策略
+counts: red=0 warn=2
+VERDICT: WARN
+[warn] G9 upstream-clean-check 仅 warn（必填叙述项缺项；不判红，--clean-strict 可判红）；warn 项：
+       WARN: [narr-test-results] 0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch: 缺测试结果（命令+数字；缺 命令/过程）
+       WARN: [narr-rollback] 0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch: 缺回退/降级策略
+
+===== G11 upstream-dup-check（维护者树 + lore 函数名查重）=====
+$ python3 scripts/upstream-dup-check.py --name battmgr-sdp-20261129-v17 --patch patches/upstream/battmgr-sdp-20261129-v17/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+== upstream-dup-check: battmgr-sdp-20261129-v17 (1 patch)
+   paths: drivers/power/supply/qcom_battmgr.c
+   symbols: qcom_battmgr_probe
+   second token: BATT_POWER_NOW
+   WARN: no maintainer-tree mapping for touched paths (versions/dup-check-trees.tsv)
+VERDICT: WARN
+[warn] G11 upstream-dup-check rc=2（无维护者树映射/网络不可达/无函数符号：未判定，不计入 verdict，人工复核）；未判定项：
+       WARN: no maintainer-tree mapping for touched paths (versions/dup-check-trees.tsv)
+
+===== G10 cross-project-gate（跨项目通用门禁）=====
+$ /home/xuqianhui/.pi/agent/bin/cpg upstream check --profile y700-kernel --channel kernel-mail --kind patch --exit-style cpg --json --receipt-file /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/battmgr-sdp-20261129-v17-crossgate-20261219T012740Z.json --series patches/upstream/battmgr-sdp-20261129-v17
+       {
+        "schema": "upstream-gate/receipt/1",
+        "schema_rev": 2,
+        "engine": "cpg",
+        "generated_at": "2026-12-19T01:28:10Z",
+        "profile": "y700-kernel",
+        "channel": "kernel-mail",
+        "kind": "patch",
+        "repo": "",
+        "series": "patches/upstream/battmgr-sdp-20261129-v17",
+        "series_sha256": "70fe6c4cc728fe242738fa877d5b7980c93038b355883c0fdcd3c00e40492c06",
+        "inputs_sha256": "70fe6c4cc728fe242738fa877d5b7980c93038b355883c0fdcd3c00e40492c06",
+[FAIL] G10 cross-project-gate rc=1（FAIL/SKIP/环境错均拒发；回滚 --no-cross-gate）
+CROSSGATE_RESULT: FAIL
+cross_gate: /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/battmgr-sdp-20261129-v17-crossgate-20261219T012740Z.json c5e1c23e0b9120cf39fb955d0a021127ff81d68f9d552564e98b4e6585e423ca
+
+===== verdict =====
+VERDICT: FAIL（存在 [FAIL] 门 ⇒ 拒发）
+script_sha256: 4f8b802d29a2d6c81a6446a8f19f047cec33b0a86986f99feb9217dd1cd8d4a1
+PREFLIGHT_FAIL battmgr-sdp-20261129-v17 /home/xuqianhui/y700-elden/reports/artifacts/send-preflight/battmgr-sdp-20261129-v17-20261219T012740Z.txt 20261219T012740Z 4f8b802d29a2d6c81a6446a8f19f047cec33b0a86986f99feb9217dd1cd8d4a1

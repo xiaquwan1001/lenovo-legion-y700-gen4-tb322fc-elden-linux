@@ -9,6 +9,7 @@
 
 > **★2026-12-19（ping-01 当日执行停于 G10 红门，顺延 2026-12-24；零外发）**：前置 gate.sh（guard 83→89 刷新后 rc=0）、干跑（5 收件人/17 行/813 B/纯 ASCII/In-Reply-To 在）、rate 当日 rc=0（5 键 clear）、订阅三行 confirmed、§FACTS 两树 0 均绿；唯一红门 = preflight G10 cpg K1（历史冻结补丁 v17 的 msg-style RED，`--allow-verbose` 只降 G5 不接 G10）。未 request/approve/send；
 > `CALENDAR.tsv` ping-01 → 2026-12-24（当日 `rate.py --check --date 2026-12-24` rc=0）；根因/修法台账 = **T141**（回复型 ping 的 G10/K1 接线）；一页 = `reports/ping-01-20261219-gate-red.md`。注：T140 boot-draft 原最早 12-24，现最早 12-25。
+> **★2026-12-19 09:3x CST（T141 已修，方案①）**：cpg 增 `--waive K1=<理由>`（白名单 K1、理由非空、写 receipt `waivers`）；preflight `--allow-verbose` 同源接 G10 K1。自测 cpg 52/52 + preflight 8/8；ping-01 v17 阴控 G10 RED（rc=1）→ 带豁免 `PREFLIGHT_OK`（rc=0）。台账 T141=done；12-24 仍当日三闸现跑。
 
 > **★2026-11-21（全天增量）①–⑨ 过程叙事已逐字下沉** → `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` §E（2026-11-29 拆分，零改写）。
 
