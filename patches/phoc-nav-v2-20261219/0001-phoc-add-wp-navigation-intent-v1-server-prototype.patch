@@ -1,0 +1,484 @@
+--- a/protocols/meson.build
++++ b/protocols/meson.build
+@@ -26,6 +26,7 @@
+   ['wlr-output-power-management-unstable-v1.xml'],
+   ['wlr-screencopy-unstable-v1.xml'],
+   ['xx-cutouts-v1.xml'],
++  ['navigation-intent-v1.xml'],
+ ]
+ 
+ wayland_client_protocols = [[wl_protocol_dir, 'staging/ext-idle-notify/ext-idle-notify-v1.xml']]
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -95,6 +95,8 @@
+   'phoc-tracing.h',
+   'phoc-types.c',
+   'phoc-types.h',
++  'navigation-intent.c',
++  'navigation-intent.h',
+   'phosh-private.c',
+   'phosh-private.h',
+   'phosh-thumbnail.c',
+--- a/src/server.c
++++ b/src/server.c
+@@ -19,6 +19,7 @@
+ #include "toplevel-identifier.h"
+ #include "utils.h"
+ #include "virtual.h"
++#include "navigation-intent.h"
+ #include "xdg-dialog.h"
+ #include "xdg-toplevel.h"
+ #include "xdg-toplevel-decoration.h"
+@@ -108,6 +109,7 @@
+   struct wlr_virtual_pointer_manager_v1        *virtual_pointer;
+   struct wlr_xdg_decoration_manager_v1         *xdg_decoration_manager;
+   struct wlr_xdg_shell                         *xdg_shell;
++  PhocNavigationIntent                         *navigation_intent;
+   struct wlr_xdg_wm_dialog_v1                  *xdg_wm_dialog;
+   PhocToplevelIdentifierManager                *toplevel_identifier_manager;
+   PhocToplevelPidfdManager                     *toplevel_pidfd_manager;
+@@ -367,6 +369,8 @@
+   wl_signal_add (&self->xdg_shell->events.new_toplevel, &self->xdg_shell_toplevel);
+   self->xdg_shell_toplevel.notify = phoc_handle_xdg_shell_toplevel;
+ 
++  self->navigation_intent = phoc_navigation_intent_new ();
++
+   self->xdg_wm_dialog = wlr_xdg_wm_dialog_v1_create (self->wl_display, PHOC_XDG_DIALOG_VERSION);
+   wl_signal_add (&self->xdg_wm_dialog->events.new_dialog, &self->xdg_new_dialog);
+   self->xdg_new_dialog.notify = phoc_handle_xdg_new_dialog;
+--- a/src/cursor.c
++++ b/src/cursor.c
+@@ -17,6 +17,7 @@
+ #include "gesture.h"
+ #include "input-method-relay.h"
+ #include "layer-shell-effects.h"
++#include "navigation-intent.h"
+ #include "server.h"
+ #include "style-manager.h"
+ #include "timed-animation.h"
+@@ -1220,6 +1221,11 @@
+ 
+   swipe_gesture = phoc_gesture_swipe_new ();
+   g_signal_connect (swipe_gesture, "swipe", G_CALLBACK (on_swipe), self);
++
++  /* Navigation intents: reuse the same swipe gesture, no new recognizer */
++  g_signal_connect (swipe_gesture, "begin", G_CALLBACK (phoc_navigation_intent_on_gesture_begin), self);
++  g_signal_connect (swipe_gesture, "end", G_CALLBACK (phoc_navigation_intent_on_gesture_end), self);
++  g_signal_connect (swipe_gesture, "cancel", G_CALLBACK (phoc_navigation_intent_on_gesture_cancel), self);
+   phoc_cursor_add_gesture (self, PHOC_GESTURE (swipe_gesture));
+ 
+   /*
+--- /dev/null
++++ b/src/navigation-intent.c
+@@ -0,0 +1,367 @@
++/*
++ * Copyright © 2026 the y700-elden authors
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#define G_LOG_DOMAIN "phoc-navigation-intent"
++
++#include "phoc-config.h"
++
++#include <wayland-server-core.h>
++#include <wlr/types/wlr_compositor.h>
++#include <wlr/util/box.h>
++
++#include "desktop.h"
++#include "server.h"
++#include "cursor.h"
++#include "gesture.h"
++#include "output.h"
++#include "seat.h"
++#include "view.h"
++#include "navigation-intent.h"
++
++#define NAVIGATION_INTENT_MANAGER_V1_VERSION 1
++/* Compositor policy, deliberately not part of the protocol */
++#define NAVIGATION_INTENT_EDGE_ZONE_PX 32
++
++/**
++ * PhocNavigationIntent:
++ *
++ * Server side of the wp_navigation_intent_v1 protocol: forwards compositor
++ * recognized navigation intents (e.g. from edge swipes) to clients and stores
++ * the per-surface availability the clients report.
++ */
++struct _PhocNavigationIntent {
++  GObject             parent;
++
++  struct wl_global   *global;
++
++  /* wlr_surface -> NavObject */
++  GHashTable         *navs_by_surface;
++};
++
++typedef struct _NavObject {
++  struct wl_resource *resource;
++  struct wlr_surface *surface;
++  struct wl_listener  surface_destroy;
++  /* Reported via set_availability, defaults to unavailable */
++  bool                availability[WP_NAVIGATION_INTENT_V1_DIRECTION_FORWARD + 1];
++} NavObject;
++
++static PhocNavigationIntent *nav_singleton = NULL;
++
++static void
++nav_object_destroy (NavObject *nav)
++{
++  if (!nav)
++    return;
++
++  wl_list_remove (&nav->surface_destroy.link);
++  if (nav->surface && nav_singleton)
++    g_hash_table_remove (nav_singleton->navs_by_surface, nav->surface);
++  free (nav);
++}
++
++static void
++handle_surface_destroy (struct wl_listener *listener, void *data)
++{
++  NavObject *nav = wl_container_of (listener, nav, surface_destroy);
++
++  /* The object stays alive but inert until the client destroys it */
++  wl_list_remove (&nav->surface_destroy.link);
++  wl_list_init (&nav->surface_destroy.link);
++  if (nav_singleton)
++    g_hash_table_remove (nav_singleton->navs_by_surface, nav->surface);
++  nav->surface = NULL;
++}
++
++static void
++handle_resource_destroy (struct wl_resource *resource)
++{
++  NavObject *nav = wl_resource_get_user_data (resource);
++
++  nav->resource = NULL;
++  nav_object_destroy (nav);
++}
++
++static void
++handle_set_availability (struct wl_client   *client,
++                         struct wl_resource *resource,
++                         uint32_t            direction,
++                         uint32_t            availability)
++{
++  NavObject *nav = wl_resource_get_user_data (resource);
++
++  if (!wp_navigation_intent_v1_direction_is_valid (direction,
++                                                   wl_resource_get_version (resource)) ||
++      !wp_navigation_intent_v1_availability_is_valid (availability,
++                                                      wl_resource_get_version (resource))) {
++    g_debug ("Ignoring invalid direction %u or availability %u",
++             direction, availability);
++    return;
++  }
++
++  nav->availability[direction] =
++    (availability == WP_NAVIGATION_INTENT_V1_AVAILABILITY_AVAILABLE);
++}
++
++static void
++handle_destroy (struct wl_client *client, struct wl_resource *resource)
++{
++  wl_resource_destroy (resource);
++}
++
++static const struct wp_navigation_intent_v1_interface navigation_impl = {
++  .destroy = handle_destroy,
++  .set_availability = handle_set_availability,
++};
++
++static void
++handle_get_navigation_intent (struct wl_client   *client,
++                              struct wl_resource *resource,
++                              uint32_t            id,
++                              struct wl_resource *surface_resource)
++{
++  PhocNavigationIntent *self = wl_resource_get_user_data (resource);
++  struct wlr_surface *surface;
++  NavObject *nav;
++
++  surface = wlr_surface_from_resource (surface_resource);
++  if (!surface) {
++    wl_resource_post_error (resource, WL_DISPLAY_ERROR_INVALID_OBJECT,
++                            "invalid wl_surface");
++    return;
++  }
++
++  if (g_hash_table_contains (self->navs_by_surface, surface)) {
++    wl_resource_post_error (resource,
++                            WP_NAVIGATION_INTENT_MANAGER_V1_ERROR_NAVIGATION_INTENT_EXISTS,
++                            "surface already has a navigation intent object");
++    return;
++  }
++
++  nav = calloc (1, sizeof (NavObject));
++  if (!nav) {
++    wl_client_post_no_memory (client);
++    return;
++  }
++
++  nav->resource = wl_resource_create (client, &wp_navigation_intent_v1_interface,
++                                      wl_resource_get_version (resource), id);
++  if (!nav->resource) {
++    free (nav);
++    wl_client_post_no_memory (client);
++    return;
++  }
++  wl_resource_set_implementation (nav->resource, &navigation_impl, nav,
++                                  handle_resource_destroy);
++
++  nav->surface = surface;
++  nav->surface_destroy.notify = handle_surface_destroy;
++  wl_signal_add (&surface->events.destroy, &nav->surface_destroy);
++
++  g_hash_table_insert (self->navs_by_surface, surface, nav);
++}
++
++static const struct wp_navigation_intent_manager_v1_interface nav_manager_impl = {
++  .destroy = handle_destroy,
++  .get_navigation_intent = handle_get_navigation_intent,
++};
++
++static void
++handle_bind (struct wl_client *client, void *data, uint32_t version, uint32_t id)
++{
++  PhocNavigationIntent *self = PHOC_NAVIGATION_INTENT (data);
++  struct wl_resource *resource;
++
++  resource = wl_resource_create (client, &wp_navigation_intent_manager_v1_interface,
++                                 version, id);
++  if (!resource) {
++    wl_client_post_no_memory (client);
++    return;
++  }
++  wl_resource_set_implementation (resource, &nav_manager_impl, self, NULL);
++}
++
++G_DEFINE_TYPE (PhocNavigationIntent, phoc_navigation_intent, G_TYPE_OBJECT)
++
++
++static void
++phoc_navigation_intent_finalize (GObject *object)
++{
++  PhocNavigationIntent *self = PHOC_NAVIGATION_INTENT (object);
++
++  g_clear_pointer (&self->navs_by_surface, g_hash_table_unref);
++  wl_global_remove (self->global);
++  nav_singleton = NULL;
++
++  G_OBJECT_CLASS (phoc_navigation_intent_parent_class)->finalize (object);
++}
++
++static void
++phoc_navigation_intent_init (PhocNavigationIntent *self)
++{
++  struct wl_display *wl_display = phoc_server_get_wl_display (phoc_server_get_default ());
++
++  self->navs_by_surface = g_hash_table_new (g_direct_hash, g_direct_equal);
++  self->global = wl_global_create (wl_display, &wp_navigation_intent_manager_v1_interface,
++                                   NAVIGATION_INTENT_MANAGER_V1_VERSION, self, handle_bind);
++}
++
++static void
++phoc_navigation_intent_class_init (PhocNavigationIntentClass *klass)
++{
++  GObjectClass *object_class = G_OBJECT_CLASS (klass);
++
++  object_class->finalize = phoc_navigation_intent_finalize;
++}
++
++PhocNavigationIntent *
++phoc_navigation_intent_new (void)
++{
++  g_assert (nav_singleton == NULL);
++
++  nav_singleton = g_object_new (PHOC_TYPE_NAVIGATION_INTENT, NULL);
++  return nav_singleton;
++}
++
++void
++phoc_navigation_intent_send_intent (PhocNavigationIntent                *self,
++                                    PhocView                            *view,
++                                    enum wp_navigation_intent_v1_direction direction)
++{
++  NavObject *nav;
++
++  g_assert (PHOC_IS_NAVIGATION_INTENT (self));
++  g_assert (PHOC_IS_VIEW (view));
++
++  if (!view->wlr_surface)
++    return;
++
++  nav = g_hash_table_lookup (self->navs_by_surface, view->wlr_surface);
++  if (!nav || !nav->resource)
++    return;
++
++  wp_navigation_intent_v1_send_intent (nav->resource, direction);
++}
++
++gboolean
++phoc_navigation_intent_get_availability (PhocNavigationIntent                *self,
++                                         PhocView                            *view,
++                                         enum wp_navigation_intent_v1_direction direction)
++{
++  NavObject *nav;
++
++  g_assert (PHOC_IS_NAVIGATION_INTENT (self));
++  g_assert (PHOC_IS_VIEW (view));
++  g_assert (direction <= WP_NAVIGATION_INTENT_V1_DIRECTION_FORWARD);
++
++  if (!view->wlr_surface)
++    return FALSE;
++
++  nav = g_hash_table_lookup (self->navs_by_surface, view->wlr_surface);
++
++  return nav ? nav->availability[direction] : FALSE;
++}
++
++/*
++ * Gesture glue: run the navigation intent delivery on the existing touch
++ * swipe gesture of the cursor so no additional gesture recognizer is
++ * introduced. Thresholds and edge geometry are compositor policy.
++ */
++typedef struct _NavGestureState {
++  bool                                  active;
++  enum wp_navigation_intent_v1_direction direction;
++} NavGestureState;
++
++static NavGestureState gesture_state;
++
++static bool
++edge_direction_at (double lx, double ly, enum wp_navigation_intent_v1_direction *direction)
++{
++  PhocDesktop *desktop = phoc_server_get_desktop (phoc_server_get_default ());
++  PhocOutput *output;
++  struct wlr_box box;
++
++  output = phoc_desktop_layout_get_output (desktop, lx, ly);
++  if (!output)
++    return false;
++
++  wlr_output_layout_get_box (desktop->layout, output->wlr_output, &box);
++
++  if (lx - box.x < NAVIGATION_INTENT_EDGE_ZONE_PX) {
++    *direction = WP_NAVIGATION_INTENT_V1_DIRECTION_BACK;
++    return true;
++  }
++  if (box.x + box.width - lx < NAVIGATION_INTENT_EDGE_ZONE_PX) {
++    *direction = WP_NAVIGATION_INTENT_V1_DIRECTION_FORWARD;
++    return true;
++  }
++  if (box.y + box.height - ly < NAVIGATION_INTENT_EDGE_ZONE_PX) {
++    *direction = WP_NAVIGATION_INTENT_V1_DIRECTION_BACK;
++    return true;
++  }
++
++  return false;
++}
++
++void
++phoc_navigation_intent_on_gesture_begin (PhocGesture *gesture, gpointer sequence, PhocCursor *cursor)
++{
++  PhocView *view;
++  double lx, ly;
++  enum wp_navigation_intent_v1_direction direction;
++
++  g_return_if_fail (nav_singleton && PHOC_IS_CURSOR (cursor));
++
++  if (gesture_state.active)
++    return;
++
++  if (!phoc_gesture_get_point (gesture, sequence, &lx, &ly))
++    return;
++
++  if (!edge_direction_at (lx, ly, &direction))
++    return;
++
++  view = phoc_seat_get_focus_view (cursor->seat);
++  if (!view)
++    return;
++
++  gesture_state.active = true;
++  gesture_state.direction = direction;
++  g_debug ("navigation gesture started at %.1f,%.1f (direction %d)", lx, ly, direction);
++}
++
++void
++phoc_navigation_intent_on_gesture_end (PhocGesture *gesture, gpointer sequence, PhocCursor *cursor)
++{
++  PhocView *view;
++  gboolean available;
++
++  if (!gesture_state.active || !nav_singleton)
++    return;
++
++  gesture_state.active = false;
++
++  view = phoc_seat_get_focus_view (cursor->seat);
++  if (!view)
++    return;
++
++  available = phoc_navigation_intent_get_availability (nav_singleton, view,
++                                                       gesture_state.direction);
++  g_debug ("navigation gesture ended (direction %d, client reports %s); sending intent",
++           gesture_state.direction, available ? "available" : "unavailable");
++  phoc_navigation_intent_send_intent (nav_singleton, view, gesture_state.direction);
++}
++
++void
++phoc_navigation_intent_on_gesture_cancel (PhocGesture *gesture, gpointer sequence, PhocCursor *cursor)
++{
++  if (!gesture_state.active)
++    return;
++
++  /* Cancelled before it became an intent: send nothing */
++  gesture_state.active = false;
++  g_debug ("navigation gesture cancelled");
++}
+--- /dev/null
++++ b/src/navigation-intent.h
+@@ -0,0 +1,41 @@
++/*
++ * Copyright © 2026 the y700-elden authors
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#pragma once
++
++#include <navigation-intent-v1-protocol.h>
++
++#include <glib-object.h>
++
++#include "view.h"
++#include "gesture.h"
++#include "cursor.h"
++
++G_BEGIN_DECLS
++
++#define PHOC_TYPE_NAVIGATION_INTENT (phoc_navigation_intent_get_type ())
++
++G_DECLARE_FINAL_TYPE (PhocNavigationIntent,
++                      phoc_navigation_intent,
++                      PHOC,
++                      NAVIGATION_INTENT,
++                      GObject)
++
++PhocNavigationIntent *phoc_navigation_intent_new (void);
++
++void phoc_navigation_intent_send_intent (PhocNavigationIntent          *self,
++                                         PhocView                      *view,
++                                         enum wp_navigation_intent_v1_direction direction);
++
++gboolean phoc_navigation_intent_get_availability (PhocNavigationIntent          *self,
++                                                   PhocView                      *view,
++                                                   enum wp_navigation_intent_v1_direction direction);
++
++void phoc_navigation_intent_on_gesture_begin (PhocGesture *gesture, gpointer sequence, PhocCursor *cursor);
++void phoc_navigation_intent_on_gesture_end (PhocGesture *gesture, gpointer sequence, PhocCursor *cursor);
++void phoc_navigation_intent_on_gesture_cancel (PhocGesture *gesture, gpointer sequence, PhocCursor *cursor);
++
++G_END_DECLS

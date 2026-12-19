@@ -1,7 +1,12 @@
 # GTK GDK: wp_navigation_intent_v1 最小挂点（选项 B，本地 fork，未外发）
 
 - 目标树：`~/src/gtk10010`（GTK 4.25.2，HEAD `856140ec`）。
-- 补丁：`0001-gdk-wayland-add-wp-navigation-intent-v1.patch`（unified diff，10 文件 / +347 行，其中 9 个 C/头/meson 文件 +161 行，vendored XML 186 行）。
+- 补丁：`0001-gdk-wayland-add-wp-navigation-intent-v1.patch`。**r142 lane B 已整理为 `git format-patch` 形态**
+  （`From:`/`Date:`/`Subject:`/`Signed-off-by:`，无 `Assisted-by:`；基于干净 `origin/main` `b1bd0fe6`），
+  10 文件 / +347 行（9 个 C/头/meson 文件 +161 行 + vendored XML 186 行）。
+  仅 `gdk/wayland/meson.build` 的 hunk 由 r134 fork 基线的 `@@ -126,6` 校正为 origin/main 的 `@@ -124,6`；
+  其余 diff 字节不变。r134 原 unified diff 保留在 `preformat/`。
+  `git apply --check` 对干净 `origin/main` worktree rc=0。
 - 依据：`patches/upstream/wayland-navigation-intent-20261129/xdg-nav-v2.xml`（协议规范稿，接口 `wp_navigation_intent_manager_v1` / `wp_navigation_intent_v1`）；挂点分析 = `reports/gtk-nav-hook-surface-20261219.md`。
 
 ## 改动摘要

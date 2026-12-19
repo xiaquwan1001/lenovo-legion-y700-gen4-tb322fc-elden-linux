@@ -1,3 +1,35 @@
+From f7f44a7e8a3981650b28887dfa05c9c2323c0478 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 19 Dec 2026 21:45:40 +0800
+Subject: [PATCH] gdk: Add navigation-intent support on GdkSurface
+
+Add a way for the compositor to send navigation intents (back/forward)
+to a surface, and for the application to report whether navigating in a
+direction would currently have an effect, using the
+wp_navigation_intent_v1 protocol.
+
+The Wayland backend binds wp_navigation_intent_manager_v1, creates a
+wp_navigation_intent_v1 object for each surface, emits
+GdkSurface::navigation-intent when an intent event arrives, and
+implements gdk_surface_set_navigation_availability() by sending
+set_availability to the compositor. Backends that do not implement the
+optional vfunc keep the default no-op behaviour.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ gdk/gdkenums.h                                |  29 +++
+ gdk/gdksurface.c                              |  61 ++++++
+ gdk/gdksurface.h                              |   5 +
+ gdk/gdksurfaceprivate.h                       |   6 +
+ gdk/wayland/gdkdisplay-wayland.c              |   9 +
+ gdk/wayland/gdkdisplay-wayland.h              |   2 +
+ gdk/wayland/gdksurface-wayland-private.h      |   1 +
+ gdk/wayland/gdksurface-wayland.c              |  43 ++++
+ gdk/wayland/meson.build                       |   5 +
+ gdk/wayland/protocol/navigation-intent-v1.xml | 186 ++++++++++++++++++
+ 10 files changed, 347 insertions(+)
+ create mode 100644 gdk/wayland/protocol/navigation-intent-v1.xml
+
 diff --git a/gdk/gdkenums.h b/gdk/gdkenums.h
 index ff816c21..8402d7c4 100644
 --- a/gdk/gdkenums.h
@@ -318,10 +350,10 @@ index 23630ea2..c5b123d4 100644
    surface_class->destroy_notify = gdk_wayland_surface_destroy_notify;
    surface_class->drag_begin = _gdk_wayland_surface_drag_begin;
 diff --git a/gdk/wayland/meson.build b/gdk/wayland/meson.build
-index cb23a6d1..948580f7 100644
+index e6af6e7d..880e95fa 100644
 --- a/gdk/wayland/meson.build
 +++ b/gdk/wayland/meson.build
-@@ -126,6 +126,11 @@ proto_sources = [
+@@ -124,6 +124,11 @@ proto_sources = [
      'stability': 'staging',
      'version': 1,
    },
@@ -525,3 +557,6 @@ index 00000000..ebcd6139
 +    </event>
 +  </interface>
 +</protocol>
+-- 
+2.53.0
+
