@@ -1,0 +1,18 @@
+{
+  "label": "denial-step2-bisect-s1-arm-smmu-20261219",
+  "ts": "2026-12-19T08:26:48Z",
+  "vk": "",
+  "image": "out/denial-step2-20261219/boot_b-elden-step2-s1-signed.img",
+  "image_sha256": "a22fbf0898df3740e15461f831f873ed687e881cb383533a5882bd236d873667",
+  "manifest": "",
+  "kernel_uts": "",
+  "kernel_payload_sha256": "",
+  "config_sha256": "",
+  "dtb_packed_sha256": "",
+  "reset_type": "cold",
+  "deploy": "none",
+  "probe": "none",
+  "verdict": "NOROUTE：回退 arm-smmu preserve-boot-mappings 3 文件（-103 行）后仍无屏幕/无 USB 枚举/SSH 不回（观察至 114 s，用户报告无画面；lsusb 无 18d1/05c6）",
+  "log_dir": "out/denial-step2-20261219/r138",
+  "note": "r138 bisect-s1：基于官方 Step2 件仅替换内核（bootimg-replace verify=only-kernel-differs），Image 50153984 B，签名件 sha a22fbf08…；设备现停 s1 内核，需用户物理进 BL 刷回滚件 d7265948…"
+}

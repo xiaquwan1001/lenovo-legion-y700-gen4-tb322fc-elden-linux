@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1713
+- 报告总数：1714
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -30,7 +30,7 @@
 | `doc` | 20 | `doc-slim-r104-20261215.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `round` | 19 | `round-134-summary-20261219.md` |
-| `denial` | 17 | `denial-issues-20261219.md` |
+| `denial` | 18 | `denial-issues-20261219.md` |
 | `bot` | 16 | `bot-review-triage-r85-20261212.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `aw88461` | 14 | `aw88461-h45-exec-r84-20261212.md` |
@@ -1173,7 +1173,7 @@
 - `round-70-summary-20261209.md` — 第七十轮一页读数（2026-12-09）
 - `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
 
-## `denial`（17）
+## `denial`（18）
 
 - `denial-issues-20261219.md` — Denial/Droidloom 体验反馈提 issue（2026-12-19）
 - `denial-k1-port-20261219.md` — Denial PR 线 K0/K1 进展：linux-perpetua elden 设备端口（2026-12-19）
@@ -1182,6 +1182,7 @@
 - `denial-step2-r135-20261219.md` — Denial Step2 r135（2026-12-19 15:47–15:57 CST）：回滚到 vk212 + nohandoff 对照件上机（仍挂死）+ 下一批离线诊断件
 - `denial-step2-r136-20261219.md` — Denial Step2 r136（2026-12-19 16:01–16:06 CST）：回滚 vk212 → `ARM64_FDT_HANDOFF=n` 对照件上机（仍挂死）→ handoff 全段排除
 - `denial-step2-r137-20261219.md` — Denial Step2 r137（2026-12-19 16:10–16:15 CST）：回滚 vk212 → pstore 修复件上机（仍挂死，180 s 零枚举）
+- `denial-step2-r138-20261219.md` — Denial Step2 r138（2026-12-19 16:20–16:30 CST）：二分 s1（回退 arm-smmu 新码）仍无屏幕/无 USB → 变更面分析与收尾
 - `denial-droidloom-20261218.md` — Denial Mobile 补装 droidloom 67（Debian trixie 根，2026-12-18）
 - `denial-ecosystem-findings-20261218.md` — Denial 生态调研与对本项目价值评估（2026-12-18）
 - `denial-ime-20261218.md` — Denial Mobile 中文输入法（IME）链路实测与打通（2026-12-18，lane I）
