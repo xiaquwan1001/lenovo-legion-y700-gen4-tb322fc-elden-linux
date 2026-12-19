@@ -15,7 +15,12 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-19 09:3x CST（T141 G10/K1 豁免接线修复；上一条 = 2026-12-19 09:0x CST Denial rootfs setuid 修复））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-19 11:5x CST（r134 零外发三 lane：GTK GDK 导航协议挂点补丁 / comm-monitor fd.o 面 / #343 Draft MR 本地备料包；上一条 = 2026-12-19 09:3x CST T141 G10/K1 豁免接线修复））
+> **★ 2026-12-19 11:5x CST（r134 三 lane，全主机侧、零外发；一页 = `reports/round-134-summary-20261219.md`）**：
+> ① **lane A GTK GDK 挂点最小补丁（选项 B）**：本地 GTK 4.25.2 fork（`~/src/gtk10010`）改动 10 文件（代码面 9 文件 +161 行 + vendored XML 186 行）；补丁 `patches-userland/wayland-nav-gdk-20261219/0001-gdk-wayland-add-wp-navigation-intent-v1.patch`（+347）；`wayland-scanner --strict` rc=0、`meson setup --wrap-mode=nodownload` rc=0、`ninja -j8` 链接 `libgtk-4.so.1.2502.0` rc=0、`nm -D` 导出 `gdk_surface_set_navigation_availability` + 两枚举（系统 GTK 4.22.4 阴控 0）；诚实边界 = 无合成器真往返、未 arm64/GIR/单测。
+> ② **lane B comm-monitor 补 fd.o 面 `fdowp`**：`scripts/comm-monitor.py` FACES 六→七（仅只读 GET/GraphQL）；`--selftest` 8/8 rc=0、doctor §57 A1–A4 全 ok；live 只读读数 #343 `total_notes=21`（human 20 / system 1）、末条 Quackdoc `2026-12-18T21:00:47Z`、无新发言。
+> ③ **lane C #343 Draft MR 本地备料包**：`patches/upstream/wayland-navigation-intent-20261129/draft-20261219/` 9 文件（`navigation-intent-v1.xml` = 规范稿逐字节 `be305b06…`；`xx-navigation-intent-v1.xml` 7 行 `wp_`→`xx_` 机械改名；commit/MR 描述与 #343 描述修正草案）；scanner `--strict` 五模式对两份 XML 10/10 rc=0；口径 = per-surface 已裁定，prefix 先走 `experimental/`+`xx_`；**只等用户批准外发**。
+> ④ 复核 = `reports/review-r134-20261219.md`（PASS-WITH-NOTES，P0=0/P1=0/P2=7；B-1/C-1 已修，其余记录在案）；台账 T85/UPSTREAM 旧状态行已同步；未 commit 前工作区含本轮与前序脏面（父会话收口统一提交）。
 > **★ 2026-12-19 09:3x CST（T141 已修；ping-01 仍顺延 2026-12-24）**：
 > cpg `upstream check` 增 `--waive K1=<理由>`（白名单 K1、理由非空、receipt 记 `waivers`）；preflight `--allow-verbose` 同源接 G10 K1。
 > 自测：cpg selftest **52/52**、preflight selftest **8/8**；ping-01 v17 阴控（无豁免）G10 RED rc=1 → 带豁免 `PREFLIGHT_OK` rc=0（receipts `…012740Z`/`…012810Z`）。台账 T141=done；报告 `reports/ping-01-20261219-gate-red.md` §5；12-24 当日仍三闸现跑。

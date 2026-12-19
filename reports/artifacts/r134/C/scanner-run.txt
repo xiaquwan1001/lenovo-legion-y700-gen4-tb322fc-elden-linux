@@ -1,0 +1,15 @@
+# wayland-scanner 实跑记录（r134 lane C，2026-12-19T03:50:30Z）
+wayland-scanner 1.24.0
+# host: Linux 7.0.0-48-generic x86_64
+# ---- navigation-intent-v1.xml ----
+client-header --strict rc=0 stderr_bytes=0 out=14750
+server-header --strict rc=0 stderr_bytes=0 out=13703
+private-code --strict rc=0 stderr_bytes=0 out=2735
+public-code --strict rc=0 stderr_bytes=0 out=2461
+enum-header --strict rc=0 stderr_bytes=0 out=2197
+# ---- xx-navigation-intent-v1.xml ----
+client-header --strict rc=0 stderr_bytes=0 out=14771
+server-header --strict rc=0 stderr_bytes=0 out=13724
+private-code --strict rc=0 stderr_bytes=0 out=2753
+public-code --strict rc=0 stderr_bytes=0 out=2479
+enum-header --strict rc=0 stderr_bytes=0 out=2203

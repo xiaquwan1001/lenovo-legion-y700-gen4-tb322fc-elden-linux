@@ -2,8 +2,8 @@
 # 57-comm-monitor.sh — §57 通信巡检工具自身不腐（`scripts/comm-monitor.py` + `versions/lore-watch.tsv`）。
 #
 # 立此节的原因（2026-12-08 仓库重整批次 2）：D10 通信巡检此前每轮由 agent 现编 jq/curl，
-# 六个面（三箱 / GNOME / salsa / gitlab.com+GitHub / lore / bot-review）的口径每轮都可能漂。
-# 现在口径收进 `scripts/comm-monitor.py`（六 collector + `--fixture` 离线自检）与 `versions/lore-watch.tsv`，
+# 七个面（三箱 / GNOME / salsa / gitlab.com+GitHub / lore / bot-review / fd.o wayland-protocols）的口径每轮都可能漂。
+# 现在口径收进 `scripts/comm-monitor.py`（七 collector + `--fixture` 离线自检）与 `versions/lore-watch.tsv`，
 # 但**工具一旦腐坏没人知道** —— 本节只跑**离线**自检，不联网、不碰设备、不发信：
 #
 #   A1 工具在且可跑（`--help` rc=0）
@@ -21,7 +21,7 @@ TOOL="$ROOT/scripts/comm-monitor.py"
 TSV="$ROOT/versions/lore-watch.tsv"
 
 if [ ! -f "$TOOL" ]; then
-	bad "A1 缺 scripts/comm-monitor.py（D10 六面巡检的机械入口；恢复它或用 git show 取回）"
+	bad "A1 缺 scripts/comm-monitor.py（D10 七面巡检的机械入口；恢复它或用 git show 取回）"
 	exit 0
 fi
 if ! command -v python3 >/dev/null 2>&1; then

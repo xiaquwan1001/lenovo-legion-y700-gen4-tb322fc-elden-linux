@@ -1,0 +1,9 @@
+[PASS] ① 七面齐全且没有被判 error（botreview rc=3=attention）；fdowp #343 notes 4（human 3/system 1），窗内新=[3 FredFunk]，末条=newest — statuses={'mail': 'ok', 'gitlab': 'ok', 'salsa': 'ok', 'forge': 'ok', 'lore': 'ok', 'botreview': 'attention', 'fdowp': 'ok'} fdowp total=4 human=3 last={'id': 3, 'author': 'FredFunk', 'created_at': '2026-12-08T20:18:36Z'} new=[3]
+[PASS] ② mail 窗口 4 封（投递面优先：seq101 Date 旧仍计入）/ 可动作 2（100+101 都 To 我）/ Sent 1 — window=4 actionable=['100', '101'] sent=1 stale101=[{'mailbox': 'INBOX', 'seq': '101', 'date': 'Mon, 07 Dec 2026 03:00:00 +0000', 'frm': 'old@example.org', 'subject': 'before window', 'message_id': '<c@d>', 'from_self': False, 'self_in_to_cc': True, 'actionable': True, 'date_in_window': False, 'stale_date': True}]
+[PASS] ③ gitlab 对象数=len(GITLAB_OBJECTS) 且 changed=[phosh#1165] — count=9 changed=['phosh#1165']
+[PASS] ④ lore 7 线程、new_items=[]（字节数相同 = 零新件） — new=[]
+[PASS] ⑤ botreview rc=3 原样带出且解析到「未处理 3」 — rc=3 status=attention
+[PASS] ⑥ 报告骨架含 §0 七行 + 七面 json 块 — len=10138
+[PASS] 阴性1 lore 字节 +7 ⇒ new_items 命中且 delta=7（rc 仍 0） — rc=0 new=['wcn7861-v2'] delta=7 
+[PASS] 阴性2 单面 error 只污染该面 + fdowp 空 notes ⇒ status=error（不得静默 0 假绿；rc 仍 0） — rc=0 statuses={'mail': 'ok', 'gitlab': 'error', 'salsa': 'ok', 'forge': 'ok', 'lore': 'ok', 'botreview': 'attention', 'fdowp': 'error'} fdowp_errors=['notes 为空（0 条）—— 不静默当 0，按 error'] 
+selftest: 8/8 通过

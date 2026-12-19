@@ -1,0 +1,3 @@
+00000000004fe0e0 T gdk_navigation_availability_get_type
+00000000004fe060 T gdk_navigation_direction_get_type
+0000000000576bd0 T gdk_surface_set_navigation_availability

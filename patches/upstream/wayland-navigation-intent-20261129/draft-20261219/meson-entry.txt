@@ -1,0 +1,17 @@
+# meson.build entries for the draft MR (only one path is used per MR).
+
+# --- Path A (recommended per 2026-12-03 report: experimental/xx_) ---
+# upstream paths:
+#   experimental/xx-navigation-intent/xx-navigation-intent-v1.xml
+#   experimental/xx-navigation-intent/README   (copy of ./README-protocol)
+# insert into experimental_protocols, alphabetically between
+# 'xx-keyboard-filter' and 'xx-session-management' (tab indent):
+	'xx-navigation-intent': {'v1': []},
+
+# --- Path B (staging/, if maintainers settle the namespace on wp_) ---
+# upstream paths:
+#   staging/navigation-intent/navigation-intent-v1.xml
+#   staging/navigation-intent/README   (copy of ./README-protocol)
+# insert into staging_protocols, alphabetically between
+# 'linux-drm-syncobj' and 'pointer-warp' (tab indent):
+	'navigation-intent': {'v1': []},

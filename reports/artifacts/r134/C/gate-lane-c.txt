@@ -1,0 +1,7 @@
+INFO lane c WP343-DRAFT-MR-PREP 
+PASS c 报告在位 21285 B
+PASS c XML 在位 patches/upstream/wayland-navigation-intent-20261129/draft-20261219/navigation-intent-v1.xml
+PASS c wayland-scanner --strict rc=0 
+PASS c 零外发声明 
+PASS c 含 commit/MR 文本草案 
+GATE_RC=0

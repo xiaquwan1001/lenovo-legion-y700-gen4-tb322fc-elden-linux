@@ -1,0 +1,4 @@
+# 发前重复性门（G11 upstream-dup-check.py）维护者树映射表
+# 列（TAB 分隔）：路径前缀<TAB>GitLab API base<TAB>project<TAB>ref
+# 只列已确认的维护者树；无映射路径在门里记 WARN（未判定，不假绿）。
+drivers/media/platform/qcom/camss/	https://gitlab.freedesktop.org/api/v4	linux-media/users/bodonoghue	camss-next

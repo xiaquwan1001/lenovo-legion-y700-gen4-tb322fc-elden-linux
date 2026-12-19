@@ -1,0 +1,23 @@
+INFO lane a GTK-NAV-GDK-PATCH 
+PASS a 报告在位 7285 B
+PASS a 报告含信号面 
+PASS a 报告含 availability 反向 API 
+PASS a 零外发声明 
+PASS a 含编译读数 
+PASS a 补丁文件在位 patches-userland/wayland-nav-gdk-20261219/0001-gdk-wayland-add-wp-navigation-intent-v1.patch
+PASS a 补丁含 navigation 新增行 
+PASS a 补丁格式为 unified diff 
+INFO lane b COMM-MONITOR-FDO-FACE 
+PASS b 报告在位 10837 B
+PASS b comm-monitor.py 含新面 
+PASS b 零外发声明 
+PASS b 含阴性对照/fixture 
+PASS b 含自检读数 
+PASS b 含 #343 读数锚点 
+INFO lane c WP343-DRAFT-MR-PREP 
+PASS c 报告在位 21285 B
+PASS c XML 在位 patches/upstream/wayland-navigation-intent-20261129/draft-20261219/navigation-intent-v1.xml
+PASS c wayland-scanner --strict rc=0 
+PASS c 零外发声明 
+PASS c 含 commit/MR 文本草案 
+rc=0

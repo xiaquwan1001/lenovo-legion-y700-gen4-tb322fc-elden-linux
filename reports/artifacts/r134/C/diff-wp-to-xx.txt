@@ -1,0 +1,56 @@
+--- patches/upstream/wayland-navigation-intent-20261129/draft-20261219/navigation-intent-v1.xml	2026-12-19 11:50:23.688656788 +0800
++++ patches/upstream/wayland-navigation-intent-20261129/draft-20261219/xx-navigation-intent-v1.xml	2026-12-19 11:50:23.689697487 +0800
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+-<protocol name="navigation_intent_v1">
++<protocol name="xx_navigation_intent_v1">
+   <copyright>
+     Copyright © 2026 Qianhui Xu &lt;xiaqinghuan@mail.ustc.edu.cn&gt;
+ 
+@@ -53,7 +53,7 @@
+     only be done by creating a new major version of the extension.
+   </description>
+ 
+-  <interface name="wp_navigation_intent_manager_v1" version="1">
++  <interface name="xx_navigation_intent_manager_v1" version="1">
+     <description summary="global for navigation intent objects">
+       A global interface used to create navigation intent objects for
+       surfaces.
+@@ -61,14 +61,14 @@
+ 
+     <request name="destroy" type="destructor">
+       <description summary="destroy the navigation intent manager">
+-        Destroy the wp_navigation_intent_manager_v1 object. Objects created
++        Destroy the xx_navigation_intent_manager_v1 object. Objects created
+         through it remain valid.
+       </description>
+     </request>
+ 
+     <enum name="error">
+       <description summary="manager error values">
+-        These errors are raised on the wp_navigation_intent_manager_v1
++        These errors are raised on the xx_navigation_intent_manager_v1
+         object.
+       </description>
+       <entry name="navigation_intent_exists" value="0"
+@@ -81,17 +81,17 @@
+         intents delivered to that surface, and to report whether navigation
+         actions would do anything for it.
+ 
+-        If the wl_surface already has a wp_navigation_intent_v1 object
++        If the wl_surface already has a xx_navigation_intent_v1 object
+         associated, the navigation_intent_exists protocol error is raised.
+       </description>
+-      <arg name="id" type="new_id" interface="wp_navigation_intent_v1"
++      <arg name="id" type="new_id" interface="xx_navigation_intent_v1"
+            summary="the new navigation intent object"/>
+       <arg name="surface" type="object" interface="wl_surface"
+            summary="the surface"/>
+     </request>
+   </interface>
+ 
+-  <interface name="wp_navigation_intent_v1" version="1">
++  <interface name="xx_navigation_intent_v1" version="1">
+     <description summary="navigation intent for a surface">
+       An additional interface to a wl_surface object which lets the
+       compositor deliver navigation intents to the client, and the client

@@ -1,5 +1,13 @@
 # SENT — camss v3 单补丁 1/1（2026-12-16，B28）
 
+> **2026-12-18 状态：重复撤下（duplicate / superseded）。** 维护者树 `camss-next` 已有等价修复
+> `e7c03fedf123a`（Robert Ijtsma，2026-11-27，`csid_set_power()` 统一 goto unwind + parent put）
+> 及后续 `e8afdb0b`（`csid->id` → `csid_index(csid)`）；我方 v3 与它同函数同修复、冲突 4 处。
+> Bryan 12-18T11:23Z 回信贴出 merge diff；我方 12-18T15:14:17Z 回信确认请 drop（不发 v4，
+> MID `<179760685730.2015804.7178522551124367482@mail.ustc.edu.cn>`，lore 15:14:28Z 在档）。
+> 详见 `reports/camss-v3-duplicate-20261218.md`、`out/mail-20261218/camss-dup/SENT.md`。
+> 下面为 12-16 首次投递时的原始记录。
+
 - **命令序列**：`send-gate.sh check --series patches/upstream/camss-20261209 --tree ~/elden-cache/trees/active/send-preflight-apply-24a19b953e2a3 --base v7.3-rc7`（`PREFLIGHT_OK`，receipt `reports/artifacts/send-gate/camss-20261209-20261216T041950Z.txt`；8 键 clear）→ `request`（申请单 `out/mail-20261216/APPROVAL-REQUEST.md`，指纹 `bc0d715492a3de89ced9a47ef39eb6775555fffeb0d780ee37f3df7d61b99a85`）→ `approve --by user --note "用户 2026-12-15：可以备料，准备完成再发（2026-12-16 窗口到点执行）"` → `send --dry-run`（8 RCPT ×2，Subject 通过）→ `send --yes`。
 - **实发读数**：**2/2 `Result: 250`**，时刻 `2026-12-16T04:23:09Z`（cover 12:23:09 +0800 / 0001 12:23:10 +0800），日志 `reports/artifacts/send-gate/logs/camss-20261209-sent-20261216T042310Z.txt`。
 - **信头 MID**：

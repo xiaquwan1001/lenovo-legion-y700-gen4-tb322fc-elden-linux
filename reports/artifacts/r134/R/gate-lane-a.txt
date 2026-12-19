@@ -1,0 +1,10 @@
+INFO lane a GTK-NAV-GDK-PATCH 
+PASS a 报告在位 7285 B
+PASS a 报告含信号面 
+PASS a 报告含 availability 反向 API 
+PASS a 零外发声明 
+PASS a 含编译读数 
+PASS a 补丁文件在位 patches-userland/wayland-nav-gdk-20261219/0001-gdk-wayland-add-wp-navigation-intent-v1.patch
+PASS a 补丁含 navigation 新增行 
+PASS a 补丁格式为 unified diff 
+rc=0

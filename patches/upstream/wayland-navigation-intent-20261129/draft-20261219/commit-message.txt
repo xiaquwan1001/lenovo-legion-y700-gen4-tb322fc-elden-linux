@@ -1,0 +1,52 @@
+# Commit message draft — NOT SENT (local only)
+#
+# Primary variant = experimental/xx_ (as retained in
+# reports/wayland-343-reconcile-toolkit-plan-20261219.md §1 I3).
+# Staging/wp_ alternative subject is given at the bottom; body is shared.
+#
+# AI disclosure note: wayland-protocols has no explicit AI policy. Checked
+# on 2026-12-19 via the fd.o GitLab API/raw files at ref=main:
+# README.md (304 lines), GOVERNANCE.md (217 lines), MEMBERS.md,
+# .gitlab/merge_request_templates/New protocol.md — no mention of AI/LLM/
+# generative tools; there is no CONTRIBUTING.md (raw = 404).
+# So the disclosure is a plain sentence in the commit body (not a trailer,
+# since the repo defines no trailer convention for it); the MR description
+# repeats one line.
+#
+# ----------------------------------------------------------------------
+
+Subject: xx-navigation-intent-v1: navigation intent and availability protocol
+
+A compositor that recognises a back or forward request has nowhere to send
+it. Core Wayland lets it claim a touch stream as a global gesture
+(wl_touch.cancel), but the only shell-side action left is closing the view,
+which is wrong for any client that keeps a navigation history of its own.
+A hardware back key or a mouse back button has no navigation meaning in any
+protocol either, and only the client knows whether navigating would do
+anything.
+
+Add a protocol with two messages and nothing else. xx_navigation_intent_v1
+is an additional object for a wl_surface, created through the
+xx_navigation_intent_manager_v1 global. The compositor sends
+intent(direction) to the object of the surface the input was delivered to;
+the client reports set_availability(direction, availability) so the
+compositor knows whether the action would do anything before it decides to
+claim the input for that action or for something else. direction is back or
+forward; availability is unavailable or available, and defaults to
+unavailable until reported. The object does not depend on any shell
+protocol, so a popup or an input-method surface can answer as well as a
+toplevel.
+
+Gesture recognition, thresholds, timing, whether a sequence is claimed at
+all, and the fallback action stay compositor policy. The event carries no
+distance, progress, phase or serial: it is one event per decision, and a
+client must not wait for a later event before acting.
+
+This commit was prepared with the help of an LLM coding agent and edited
+and proofread by the author; the content and decisions are the author's.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+
+# ----------------------------------------------------------------------
+# Alternative subject for Path B (staging/ + wp_ interfaces):
+#   navigation-intent-v1: navigation intent and availability protocol

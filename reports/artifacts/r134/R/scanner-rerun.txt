@@ -1,0 +1,14 @@
+# r134 reviewer — lane C independent rerun: wayland-scanner --strict, five modes x two XMLs
+# command: wayland-scanner --strict <mode> <xml> /dev/null (stderr captured)
+navigation-intent-v1.xml:    client-header rc=0 stderr=0B
+navigation-intent-v1.xml:    server-header rc=0 stderr=0B
+navigation-intent-v1.xml:    private-code rc=0 stderr=0B
+navigation-intent-v1.xml:    public-code rc=0 stderr=0B
+navigation-intent-v1.xml:    enum-header rc=0 stderr=0B
+xx-navigation-intent-v1.xml: client-header rc=0 stderr=0B
+xx-navigation-intent-v1.xml: server-header rc=0 stderr=0B
+xx-navigation-intent-v1.xml: private-code rc=0 stderr=0B
+xx-navigation-intent-v1.xml: public-code rc=0 stderr=0B
+xx-navigation-intent-v1.xml: enum-header rc=0 stderr=0B
+# overall: SCANNER_ALL_RC=0
+# wayland-scanner version: 1.24.0

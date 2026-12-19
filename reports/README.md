@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1693
+- 报告总数：1702
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -24,22 +24,22 @@
 | `device` | 24 | `device-tests-r133-20261218.md` |
 | `mail` | 24 | `mail-monitor-prep-20261218.md` |
 | `d10` | 23 | `d10-monitor-r78-20261211.md` |
+| `review` | 22 | `review-r134-20261219.md` |
 | `stevia` | 22 | `stevia-d5d6-device-r117-20261216.md` |
 | `phoc` | 21 | `phoc-rotation-transition-r113-20261215.md` |
-| `review` | 21 | `review-r132-ACD-20261218.md` |
 | `doc` | 20 | `doc-slim-r104-20261215.md` |
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
-| `round` | 18 | `round-131-summary-20261218.md` |
+| `round` | 19 | `round-134-summary-20261219.md` |
 | `bot` | 16 | `bot-review-triage-r85-20261212.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `aw88461` | 14 | `aw88461-h45-exec-r84-20261212.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
 | `repo` | 14 | `repo-slim-r104-20261215.md` |
 | `camss` | 13 | `camss-v3-duplicate-20261218.md` |
+| `comm` | 13 | `comm-monitor-fdo-face-20261219.md` |
 | `m3` | 13 | `m3-dts-merged-check-r79-20261211.md` |
 | `osk` | 13 | `osk-code-logic-r73-20261210.md` |
 | `sensors` | 13 | `sensors-path-r93-20261213.md` |
-| `comm` | 12 | `comm-monitor-r126-20261217.md` |
 | `denial` | 11 | `denial-rootfs-suid-strip-20261219.md` |
 | `dwc3` | 11 | `dwc3-v18-host-role-test-plan-20261218.md` |
 | `kernel` | 11 | `kernel-delta-r96-20261213.md` |
@@ -56,6 +56,7 @@
 | `scripts` | 9 | `scripts-ref-audit-20261127.md` |
 | `ux` | 9 | `ux-capture-harness-r77-20261211.md` |
 | `voice` | 9 | `voice-bridge-partial-20261130.md` |
+| `wayland` | 9 | `wayland-343-draft-mr-prep-20261219.md` |
 | `wl2868c` | 9 | `wl2868c-input-rails-20261216.md` |
 | `ath12k` | 8 | `ath12k-assoc-retune-20261217.md` |
 | `m4` | 8 | `m4-camss-v2-20261031.md` |
@@ -64,7 +65,6 @@
 | `m8` | 7 | `m8-v8-sashiko-triage-20261218.md` |
 | `reboot` | 7 | `reboot-investigation-20261215-b.md` |
 | `waydroid` | 7 | `waydroid-proxy-err-20261030.md` |
-| `wayland` | 7 | `wayland-229-wm-gestures-20261203.md` |
 | `aw86927` | 6 | `aw86927-v5-bot-triage-r72-20261210.md` |
 | `MOVED` | 5 | `MOVED-TO-armlinux-atl.md` |
 | `build` | 5 | `build-env-cross-vs-podman-20261128.md` |
@@ -126,6 +126,7 @@
 | `forky` | 3 | `forky-abi20-abi21-rebuild-20261203.md` |
 | `gmobile` | 3 | `gmobile-075-elden-deploy-20261129.md` |
 | `grub` | 3 | `grub-rehash-20261115.md` |
+| `gtk` | 3 | `gtk-nav-gdk-patch-20261219.md` |
 | `hexagonrpcd` | 3 | `hexagonrpcd-heap-oob-20261127.md` |
 | `kexec` | 3 | `kexec-target-boots-20261024.md` |
 | `local` | 3 | `local-binding-audit-20261201.md` |
@@ -347,6 +348,7 @@
 | `py` | 1 | `py-static-scan-20261120.md` |
 | `q6apm` | 1 | `q6apm-send-prep-r81-20261211.md` |
 | `qca` | 1 | `qca-fw-download-suspend-20261021.md` |
+| `qt` | 1 | `qt-nav-hook-surface-20261219.md` |
 | `r70` | 1 | `r70-review.md` |
 | `r71` | 1 | `r71-review-20261209.md` |
 | `r72` | 1 | `r72-close-audit-20261210.md` |
@@ -1024,6 +1026,31 @@
 - `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
 - `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
 
+## `review`（22）
+
+- `review-r134-20261219.md` — r134 独立复核报告（2026-12-19，reviewer，三 lane：A/B/C）
+- `review-r132-ACD-20261218.md` — 第 132 轮 A/C/D 三条 lane 独立复核（reviewer，只读）
+- `review-r132-B-20261218.md` — 第132轮 lane B 独立复核 — 邮件监控 + ping-01 预检（2026-12-18）
+- `review-r121-20261217.md` — 独立复核 — r121（3 lane，reviewer 只读；2026-12-17）
+- `review-r122-r123-20261217.md` — 独立复核 — r122 lane D/E/F + r123 lane G（2026-12-17，reviewer，只读）
+- `review-r125-20261217.md` — r125 独立复核（reviewer，只读）— lane I（P40 热点实测）与 lane J（UNIT-PACKAGING）
+- `review-r126-20261217.md` — r126 独立复核 — reviewer（只读，2026-12-17）
+- `review-r127-20261217.md` — 独立复核 · 第一百二十七轮（r127，2026-12-17）
+- `review-r116-20261216.md` — 第 116 轮独立复核（reviewer，2026-12-16，只读）
+- `review-r117-20261216.md` — 独立复核 — 第一百一十七轮（r117，2026-12-16）：分栏键盘 D5/D6 上机 + T136 旋转动画件设备窗
+- `review-r119-20261216.md` — r119 独立复核（reviewer，只读）— lane A · T136-BOTTOM-BLACK-FIX
+- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
+- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
+- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
+- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
+- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
+- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
+- `review-r111-android-20261215.md` — Review — r111 lane A · ANDROID-GPT-AUDIT（独立复核，2026-12-15）
+- `review-r111-mail-20261215.md` — 独立复核 — r111 lane MAIL-GJORGJI（来信 USTC seq 14094）
+- `review-r111-stevia-20261215.md` — 独立复核 — r111 lane B · STEVIA-MR350-REPLY（2026-12-15 19:0x +08:00）
+- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
+- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
+
 ## `stevia`（22）
 
 - `stevia-d5d6-device-r117-20261216.md` — 分栏键盘 D5/D6 上机实验 — r117 lane A（2026-12-16，设备写）
@@ -1073,30 +1100,6 @@
 - `phoc-u3u4-device-window-20261129.md` — phoc U3/U4 设备窗（2026-11-29 12:2x–12:3x CST）：件已上机，数值判据未取到
 - `phoc-046-edge-swipe-deploy-20261128.md` — phoc 0.46+edge-swipe 与 droidloom T43 IME 缓解：设备部署记录（2026-11-28）
 
-## `review`（21）
-
-- `review-r132-ACD-20261218.md` — 第 132 轮 A/C/D 三条 lane 独立复核（reviewer，只读）
-- `review-r132-B-20261218.md` — 第132轮 lane B 独立复核 — 邮件监控 + ping-01 预检（2026-12-18）
-- `review-r121-20261217.md` — 独立复核 — r121（3 lane，reviewer 只读；2026-12-17）
-- `review-r122-r123-20261217.md` — 独立复核 — r122 lane D/E/F + r123 lane G（2026-12-17，reviewer，只读）
-- `review-r125-20261217.md` — r125 独立复核（reviewer，只读）— lane I（P40 热点实测）与 lane J（UNIT-PACKAGING）
-- `review-r126-20261217.md` — r126 独立复核 — reviewer（只读，2026-12-17）
-- `review-r127-20261217.md` — 独立复核 · 第一百二十七轮（r127，2026-12-17）
-- `review-r116-20261216.md` — 第 116 轮独立复核（reviewer，2026-12-16，只读）
-- `review-r117-20261216.md` — 独立复核 — 第一百一十七轮（r117，2026-12-16）：分栏键盘 D5/D6 上机 + T136 旋转动画件设备窗
-- `review-r119-20261216.md` — r119 独立复核（reviewer，只读）— lane A · T136-BOTTOM-BLACK-FIX
-- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
-- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
-- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
-- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
-- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
-- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
-- `review-r111-android-20261215.md` — Review — r111 lane A · ANDROID-GPT-AUDIT（独立复核，2026-12-15）
-- `review-r111-mail-20261215.md` — 独立复核 — r111 lane MAIL-GJORGJI（来信 USTC seq 14094）
-- `review-r111-stevia-20261215.md` — 独立复核 — r111 lane B · STEVIA-MR350-REPLY（2026-12-15 19:0x +08:00）
-- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
-- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
-
 ## `doc`（20）
 
 - `doc-slim-r104-20261215.md` — r104 lane D — 文档精简拆分报告（2026-12-15）
@@ -1143,8 +1146,9 @@
 - `gunyah-vmm-first-attempt-20261024.md` — Gunyah VMM 第一步（2026-10-24 深夜）：用户态 harness 打通到 `VM_INIT`，RM 返回 **IRQ_INUSE(0x10)**
 - `gunyah-roadmap-20261021.md` — Gunyah 虚拟化线（拓展项）资产盘点 + 事实核查 + 分阶段规划
 
-## `round`（18）
+## `round`（19）
 
+- `round-134-summary-20261219.md` — 第 134 轮一页（2026-12-19，主机侧零外发三 lane）
 - `round-131-summary-20261218.md` — 第131轮汇总 — 2026-12-18（分仓落地 / phosh!2005 变基 / pms#26 细节 / dwc3 v18 备料 / M8 v8 实发）
 - `round-132-summary-20261218.md` — 第132轮汇总（2026-12-18 下午）—— suspend 取证 / 邮件监控+ping-01 预检 / gaming 启动器 / phosh 红线清理2
 - `round-r129-20261217.md` — 第一百二十九轮（r129）— ATL 回复现查 / wcn7861-bt-v6 已发登记 / a 槽与 G9 人工门复核（2026-12-17）
@@ -1268,6 +1272,22 @@
 - `camss-v3-vs-upstream-v6-20261029.md` — camss v3 候选 × 上游高通 v6 逐枚对照 — 2026-10-29
 - `camss-upstream-response-20261028.md` — camss（M4）上游回信与元数据整改 — 2026-10-28
 
+## `comm`（13）
+
+- `comm-monitor-fdo-face-20261219.md` — comm-monitor 新增 fd.o wayland-protocols 面（`fdowp`）— 2026-12-19
+- `comm-monitor-r126-20261217.md` — D10 通信监控 r126（lane C，2026-12-17，主机只读 / 零外发）
+- `comm-lane-r67-20261209.md` — comm-lane r67（2026-12-09）— lane b 通信与外发：**B19 未发（频率门 rc=1，按停手条件停）** + 收信分诊 + bot-review
+- `comm-lane-r69-20261209.md` — comm-lane r69（2026-12-09，lane f）— B14 12-10 实发前的复核句 / 通信面候选行 / 零实发
+- `comm-lane-r49-20261208.md` — 通信 lane r49（第四十九轮 lane D / D10 常设第十轮）— 2026-12-08 现查；**本轮零外发**
+- `comm-lane-r50-20261208.md` — 通信 lane r50（第五十轮 lane D / D10 常设第十一轮）— 2026-12-08 派工、现查 UTC 2026-12-07；**本轮零外发**
+- `comm-lane-r51-20261208.md` — 通信 lane r51（第五十一轮 lane B / D10 常设）— 2026-12-08 派工、现查 UTC 2026-12-07；**本轮外发 0 条（零外发）**
+- `comm-lane-r53-20261208.md` — 通信 lane r53（第五十三轮 lane B / D10 常设，只读）— 窗内 16 投递（人类 13）/ 状态级事件 2 / **本 lane 外发 0 条**
+- `comm-lane-r63-20261208.md` — 通信 lane r63（D10 常设，只读巡检）— 人类新信 1（我方收件面，r53 窗末之后）/ bot 新 High 0 / 到期台账 0 / 频门 rc=0
+- `comm-lane-r34-20261206.md` — 通信只读 lane · 第三十四轮（2026-12-06）
+- `comm-triage-r37-20261206.md` — R2 外部回复巡检（第三十七轮，2026-12-06T14:0xZ 现查，零外发 / 零投递 / 零回帖）
+- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
+- `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
+
 ## `m3`（13）
 
 - `m3-dts-merged-check-r79-20261211.md` — M3-DTS 内容级复核：已随 `qcom-arm64-for-7.5-2` 取件（r79，2026-12-11）
@@ -1315,21 +1335,6 @@
 - `sensors-ssc-restored-20261127.md` — ★ 传感器回来了：主线 Linux 上 SSC 三属性全 true + `ssccli` 出真值（2026-11-27 收口）
 - `sensors-692-backport-test-20261126.md` — 工单 S2 — fastrpc SENSORS_PD 回移试验核（传感器 #692 根因假设检验）· 2026-11-26
 - `sensors-hexagonrpcd-20261126.md` — 工单 S：`hexagonrpcd -s` 开机即硬崩的根因分析与落地路线（2026-11-26）
-
-## `comm`（12）
-
-- `comm-monitor-r126-20261217.md` — D10 通信监控 r126（lane C，2026-12-17，主机只读 / 零外发）
-- `comm-lane-r67-20261209.md` — comm-lane r67（2026-12-09）— lane b 通信与外发：**B19 未发（频率门 rc=1，按停手条件停）** + 收信分诊 + bot-review
-- `comm-lane-r69-20261209.md` — comm-lane r69（2026-12-09，lane f）— B14 12-10 实发前的复核句 / 通信面候选行 / 零实发
-- `comm-lane-r49-20261208.md` — 通信 lane r49（第四十九轮 lane D / D10 常设第十轮）— 2026-12-08 现查；**本轮零外发**
-- `comm-lane-r50-20261208.md` — 通信 lane r50（第五十轮 lane D / D10 常设第十一轮）— 2026-12-08 派工、现查 UTC 2026-12-07；**本轮零外发**
-- `comm-lane-r51-20261208.md` — 通信 lane r51（第五十一轮 lane B / D10 常设）— 2026-12-08 派工、现查 UTC 2026-12-07；**本轮外发 0 条（零外发）**
-- `comm-lane-r53-20261208.md` — 通信 lane r53（第五十三轮 lane B / D10 常设，只读）— 窗内 16 投递（人类 13）/ 状态级事件 2 / **本 lane 外发 0 条**
-- `comm-lane-r63-20261208.md` — 通信 lane r63（D10 常设，只读巡检）— 人类新信 1（我方收件面，r53 窗末之后）/ bot 新 High 0 / 到期台账 0 / 频门 rc=0
-- `comm-lane-r34-20261206.md` — 通信只读 lane · 第三十四轮（2026-12-06）
-- `comm-triage-r37-20261206.md` — R2 外部回复巡检（第三十七轮，2026-12-06T14:0xZ 现查，零外发 / 零投递 / 零回帖）
-- `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
-- `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
 
 ## `denial`（11）
 
@@ -1537,6 +1542,18 @@
 - `voice-vad-antihallucination-20261130.md` — 语音输入防幻觉三道闸（底噪自适应门 + whisper VAD + 结果闸）—— 报告（2026-11-30）
 - `voice-input-feasibility-20261129.md` — 输入法语音输入（voice → text）可行性与 PoC —— lane G 报告（2026-11-29）
 
+## `wayland`（9）
+
+- `wayland-343-draft-mr-prep-20261219.md` — wayland-protocols #343：本地 Draft MR 备料包（r134 lane C，2026-12-19）
+- `wayland-343-reconcile-toolkit-plan-20261219.md` — wayland-protocols #343：内部口径收口 + GTK / Qt 下一步规划（2026-12-19）
+- `wayland-229-wm-gestures-20261203.md` — !229 `staging/wm-gestures` 关系判定（2026-12-03）
+- `wayland-343-raof-challenge-20261203.md` — wayland-protocols #343：RAOF（2026-12-03）质疑的事实、技术判定与回复草稿
+- `wayland-343-redescription-20261203.md` — wayland-protocols #343：按 guidog 二分法重考虑 + 描述精简重写（2026-12-03）
+- `wayland-nav-protocol-draft-20261203.md` — `wp_navigation_intent_v1` 协议草案 + 评审说明（2026-12-03）
+- `wayland-public-discussion-plan-20261203.md` — wayland 公开讨论投放方案（2026-12-03）
+- `wayland-sponsor-choice-20261203.md` — wayland-protocols sponsor 选谁：成员项目候选对比与建议（2026-12-03）
+- `wayland-protocols-issue-20261129.md` — wayland-protocols 讨论 issue 投递报备（2026-11-29）
+
 ## `wl2868c`（9）
 
 - `wl2868c-input-rails-20261216.md` — WL2868C 输入轨（VSYS / VIN12 / VIN34 / VIN5 / VIN7）本地取证 — 2026-12-16
@@ -1622,16 +1639,6 @@
 - `waydroid-camera-provider-64bit-20261018.md` — Waydroid 容器侧 camera provider：64-bit 自编 + 烘进 vendor.img（vk127，2026-10-18）
 - `waydroid-haptics-20261013.md` — Waydroid 马达透传（vibrator HAL → aw86927 FF）— 2026-10-13 实测
 - `waydroid-sensors-next-20261011.md` — 调查：Waydroid 传感器『下一步到底做什么』（2026-10-11，只读）
-
-## `wayland`（7）
-
-- `wayland-229-wm-gestures-20261203.md` — !229 `staging/wm-gestures` 关系判定（2026-12-03）
-- `wayland-343-raof-challenge-20261203.md` — wayland-protocols #343：RAOF（2026-12-03）质疑的事实、技术判定与回复草稿
-- `wayland-343-redescription-20261203.md` — wayland-protocols #343：按 guidog 二分法重考虑 + 描述精简重写（2026-12-03）
-- `wayland-nav-protocol-draft-20261203.md` — `wp_navigation_intent_v1` 协议草案 + 评审说明（2026-12-03）
-- `wayland-public-discussion-plan-20261203.md` — wayland 公开讨论投放方案（2026-12-03）
-- `wayland-sponsor-choice-20261203.md` — wayland-protocols sponsor 选谁：成员项目候选对比与建议（2026-12-03）
-- `wayland-protocols-issue-20261129.md` — wayland-protocols 讨论 issue 投递报备（2026-11-29）
 
 ## `aw86927`（6）
 
@@ -2063,6 +2070,12 @@
 - `grub-rehash-20261115.md` — arm64 standalone GRUB：LoadFile2 填 buffer 后回读校验（grub-rehash 一发）
 - `grub-project-scan-20261111.md` — GRUB 项目扫描（上游 2.14 线 + 同机型社区）——在「EFI-stub 直启 ~60–70 s 硬件掉电」这个新事实下
 - `grub-direct-vs-secondstage-20261110.md` — 直接 GRUB → EFI-stub 内核 为什么掉电，而「二级 Loader」没事
+
+## `gtk`（3）
+
+- `gtk-nav-gdk-patch-20261219.md` — GTK GDK wp_navigation_intent_v1 挂点最小 patch（2026-12-19，r134 lane A，未外发）
+- `gtk-nav-hook-surface-20261219.md` — GTK 侧 wp_navigation_intent_v1 挂点实证（2026-12-19，本地，未外发）
+- `gtk-qt-outreach-targets-20261219.md` — GTK 侧 / Qt 侧 外发落点调研（wayland-protocols #343 `wp_navigation_intent_v1`，2026-12-19）
 
 ## `hexagonrpcd`（3）
 
@@ -3051,6 +3064,10 @@
 ## `qca`（1）
 
 - `qca-fw-download-suspend-20261021.md` — BT 固件下载窗口 × suspend：根因、修复与副作用（2026-10-21）
+
+## `qt`（1）
+
+- `qt-nav-hook-surface-20261219.md` — Qt 侧 wp_navigation_intent_v1 挂点实证（2026-12-19，本地，未外发）
 
 ## `r70`（1）
 

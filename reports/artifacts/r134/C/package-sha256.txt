@@ -1,0 +1,10 @@
+# package file listing + sha256 (2026-12-19)
+fb56039b8892433be8f9f105d4a7802c9b050ffbea9ce4a2c69a4c155dd6efb5  patches/upstream/wayland-navigation-intent-20261129/draft-20261219/commit-message.txt
+f66502ee4852918ab490ab5bf8ad659c8575b33432eed8508f59dcf4298a8fa7  patches/upstream/wayland-navigation-intent-20261129/draft-20261219/issue-343-description-amendment.md
+681135d167509f66729a010ad7aa3f62a344f0746e539a115cb7f2a9568cf928  patches/upstream/wayland-navigation-intent-20261129/draft-20261219/mechanical-rename.md
+613c4ef385cda96b3eeeb808747e221a1a5548048ef4acf2dc4da236ec3c0d81  patches/upstream/wayland-navigation-intent-20261129/draft-20261219/meson-entry.txt
+db051eaf4ef4cc5e96acb8f281a2ae211ec358341c32f62dfd733e9458ccb2ae  patches/upstream/wayland-navigation-intent-20261129/draft-20261219/mr-description.md
+be305b063f07a1fa77f5df5d0b6dbd92dc5b7b6a6a3a40507f0e465ed80ef60b  patches/upstream/wayland-navigation-intent-20261129/draft-20261219/navigation-intent-v1.xml
+c0e8e5419569b7a9775a7c82a1851f85d0ab02931449b629a5a0c4c6feefdd19  patches/upstream/wayland-navigation-intent-20261129/draft-20261219/README.md
+6f7ee858254cc6d01f121c2bbc1843b4e7155b0bb12f6abcc763235ff15ef14c  patches/upstream/wayland-navigation-intent-20261129/draft-20261219/README-protocol
+1a76a77b6661a5c9e34511e71f02f2b426734a8c6b5d492e98a40d620869fba5  patches/upstream/wayland-navigation-intent-20261129/draft-20261219/xx-navigation-intent-v1.xml

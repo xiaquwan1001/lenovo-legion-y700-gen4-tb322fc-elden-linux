@@ -1,0 +1,24 @@
+# fd.o #343 read-only timestamp check (r134 lane C, 2026-12-19)
+
+Method: read-only HTTP GET with PAT (GITLAB_TOKEN_FREEDESKTOP), timeout -k 5 20, no writes/POSTs.
+Endpoints:
+  GET /api/v4/projects/2891/issues/343                -> HTTP 200, 2881 bytes
+  GET /api/v4/projects/2891/issues/343/notes?per_page=100&sort=desc -> HTTP 200, 28055 bytes
+
+Readings:
+  iid             : 343
+  state           : opened
+  title           : Navigation/“back” intent on touchscreens: is there a protocol-level answer?
+  user_notes_count: 20
+  updated_at      : 2026-12-18T21:00:47.603Z
+  notes returned  : 21 (includes 1 system note)
+  newest 3 notes  :
+    3867715 Quackdoc   2026-12-18T21:00:47.587Z system=False
+    3843583 xuqianhui  2026-12-09T13:18:47.501Z system=False
+    3842962 agx        2026-12-09T09:08:34.369Z system=False
+  description     : 1159 chars / 178 words / 3 paragraphs
+                    (para 2 still says "toplevel that owns the input" / "per-toplevel availability")
+
+Compare with reports/wayland-343-reconcile-toolkit-plan-20261219.md (read 2026-12-19T03:0xZ):
+  user_notes_count=20, 21 notes incl 1 system note, last = Quackdoc 2026-12-18T21:00:47Z,
+  updated_at same, state=opened  -> IDENTICAL, no new notes between the two reads.

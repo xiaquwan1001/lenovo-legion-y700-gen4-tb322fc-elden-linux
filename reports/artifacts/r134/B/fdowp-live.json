@@ -1,0 +1,208 @@
+{
+ "tool": "comm-monitor",
+ "face": "fdowp",
+ "since": "2026-12-07T04:10:19Z",
+ "generated_at": "2026-12-19T03:51:08Z",
+ "result": {
+  "face": "fdowp",
+  "status": "ok",
+  "errors": [],
+  "notes": [
+   "fd.o wayland/wayland-protocols #343（项目 2891）：有 PAT 走 REST v4 GET，无 PAT 回退匿名 GraphQL GET；只读，不发任何东西"
+  ],
+  "token_source": "tokens.env:GITLAB_TOKEN_FREEDESKTOP",
+  "source": "rest-v4+pat",
+  "issue": {
+   "iid": 343,
+   "title": "Navigation/“back” intent on touchscreens: is there a protocol-level answer?",
+   "state": "opened",
+   "updated_at": "2026-12-18T21:00:47.603Z",
+   "user_notes_count": 20
+  },
+  "total_notes": 21,
+  "system_notes": 1,
+  "human_notes": 20,
+  "last_note": {
+   "id": 3867715,
+   "author": "Quackdoc",
+   "created_at": "2026-12-18T21:00:47.587Z"
+  },
+  "new_notes": [
+   {
+    "id": 3841524,
+    "author": "FredFunk",
+    "created_at": "2026-12-08T20:18:36.606Z"
+   },
+   {
+    "id": 3842658,
+    "author": "xuqianhui",
+    "created_at": "2026-12-09T06:02:06.070Z"
+   },
+   {
+    "id": 3842962,
+    "author": "agx",
+    "created_at": "2026-12-09T09:08:34.369Z"
+   },
+   {
+    "id": 3843583,
+    "author": "xuqianhui",
+    "created_at": "2026-12-09T13:18:47.501Z"
+   },
+   {
+    "id": 3867715,
+    "author": "Quackdoc",
+    "created_at": "2026-12-18T21:00:47.587Z"
+   }
+  ],
+  "changed": true,
+  "items": [
+   {
+    "id": 3817974,
+    "author": "orowith2os",
+    "created_at": "2026-11-30T03:41:42.673Z",
+    "system": false,
+    "body_head": "If done with a new protocol or an upgrade, it should be threshold-based to allow more dynamic workflows and visuals imo (like Android does). It also shouldn't be tied to xdg-shell imo. It can be more "
+   },
+   {
+    "id": 3818137,
+    "author": "xuqianhui",
+    "created_at": "2026-11-30T06:21:35.463Z",
+    "system": false,
+    "body_head": "a reasonable suggestion. I will reconsider it"
+   },
+   {
+    "id": 3818229,
+    "author": "xuqianhui",
+    "created_at": "2026-11-30T07:37:24.427Z",
+    "system": false,
+    "body_head": "Thanks. Two short answers; the long rationale is in my issue write-up, so this stays brief. 1. Threshold-based: agreed. I would specify (distance, velocity, time window) instead of a fixed edge strip,"
+   },
+   {
+    "id": 3818251,
+    "author": "agx",
+    "created_at": "2026-11-30T07:52:53.305Z",
+    "system": false,
+    "body_head": "I don't think the gesture itself should be part of the protocol at all. How the \"back\" is triggered should be up to the compositor (think e.g. Androids back button when using button navigation). The p"
+   },
+   {
+    "id": 3818255,
+    "author": "agx",
+    "created_at": "2026-11-30T07:53:51.648Z",
+    "system": false,
+    "body_head": "I think 1. is out of question as the compositor has no way of telling whether `back` is even a useful action at this point. A `xdg-nav` protocol would allow for forward/back \"actions\" and also add a w"
+   },
+   {
+    "id": 3818950,
+    "author": "xuqianhui",
+    "created_at": "2026-11-30T12:29:23.651Z",
+    "system": false,
+    "body_head": "Agreed — dropping gesture-progress from the protocol; intent-only (\"go forward\"/\"go backward\"), trigger is compositor policy. On availability: I'll model it as a per-surface state the client updates a"
+   },
+   {
+    "id": 3819264,
+    "author": "agx",
+    "created_at": "2026-11-30T14:08:02.456Z",
+    "system": false,
+    "body_head": "I'm not certain \"back\" is a per surface (not a per toplevel state) so I'd maybe wait for some more feedback here as this needs support from the toolkit maintainers."
+   },
+   {
+    "id": 3819658,
+    "author": "xuqianhui",
+    "created_at": "2026-11-30T14:46:13.256Z",
+    "system": false,
+    "body_head": "Per-surface vs per-toplevel: I think these are two different things and both are needed. Availability (\"can this view go back at all?\") is a toplevel property — it describes a navigation stack, not a "
+   },
+   {
+    "id": 3821031,
+    "author": "RAOF",
+    "created_at": "2026-12-01T01:08:44.593Z",
+    "system": false,
+    "body_head": "This is similar to what https://gitlab.freedesktop.org/wayland/wayland-protocols/-/merge_requests/526 is intended to be extended into; we'll see if there's anything we can bring to this discussion rig"
+   },
+   {
+    "id": 3821089,
+    "author": "xuqianhui",
+    "created_at": "2026-12-01T01:44:09.392Z",
+    "system": false,
+    "body_head": "On !526: I read that series as the *global* case — a gatekeeper registers an action name, clients subscribe by token, delivery is focus-independent. \"Back\" differs in two ways that an action-name mode"
+   },
+   {
+    "id": 3828383,
+    "author": "RAOF",
+    "created_at": "2026-12-03T09:35:29.241Z",
+    "system": false,
+    "body_head": "This seems to be inconsistent with the previous description? > On touchscreens, swiping in from the screen edge is the conventional \"back\" gesture This *is* a global gesture, not associated with any p"
+   },
+   {
+    "id": 3828425,
+    "author": "agx",
+    "created_at": "2026-12-03T09:59:34.418Z",
+    "system": false,
+    "body_head": "@xuqianhui the links to the phosh/phoc discussions are broken in the MR description. I don't think they're super useful but currently they are 404."
+   },
+   {
+    "id": 3828435,
+    "author": "agx",
+    "created_at": "2026-12-03T10:06:46.090Z",
+    "system": false,
+    "body_head": "> Why do we need to involve the compositor here? I think there's two things mixed in this issue currently: 1. Sending `nav-forward`, `nav-back` style events that would e.g. facilitate button style nav"
+   },
+   {
+    "id": 3830978,
+    "author": "xuqianhui",
+    "created_at": "2026-12-04T06:31:08.387Z",
+    "system": true,
+    "body_head": "changed the description"
+   },
+   {
+    "id": 3830979,
+    "author": "xuqianhui",
+    "created_at": "2026-12-04T06:31:13.116Z",
+    "system": false,
+    "body_head": "Thanks — I rewrote the description along your split: the intent event plus availability needs the compositor, gesture recognition is explicitly out of scope now. Dropped the broken phoc links too."
+   },
+   {
+    "id": 3831233,
+    "author": "xuqianhui",
+    "created_at": "2026-12-04T09:11:15.267Z",
+    "system": false,
+    "body_head": "Status: I have a first draft of the XML implementing the split you described (only intent + availability, no phase/threshold/master events). Before I open a Draft MR, two things need your call: 1. Pre"
+   },
+   {
+    "id": 3841524,
+    "author": "FredFunk",
+    "created_at": "2026-12-08T20:18:36.606Z",
+    "system": false,
+    "body_head": "[I recently worked on back and forward gestures in kwin](https://invent.kde.org/plasma/kwin/-/merge_requests/10590#note_1743776), focusing currently on KDE Plasma Mobile, and got pointed to this proto"
+   },
+   {
+    "id": 3842658,
+    "author": "xuqianhui",
+    "created_at": "2026-12-09T06:02:06.070Z",
+    "system": false,
+    "body_head": "Good data point, thanks. Following the split in note 3828435 the gesture and its progress stay in the compositor, so live feedback is the compositor's to draw -- and with the availability state it can"
+   },
+   {
+    "id": 3842962,
+    "author": "agx",
+    "created_at": "2026-12-09T09:08:34.369Z",
+    "system": false,
+    "body_head": "> It would be nice if the protocol would provide live feedback, so that apps can animate the back/forward gesture while you're swiping it. We were thinking the same initially in phoc but *if* the app "
+   },
+   {
+    "id": 3843583,
+    "author": "xuqianhui",
+    "created_at": "2026-12-09T13:18:47.501Z",
+    "system": false,
+    "body_head": "@agx > _if_ the app live animates the gesture feedback, why wouldn't it track the gesture too in the first place? The reserved edge is the case it covers: recognition is the compositor's, it decides w"
+   },
+   {
+    "id": 3867715,
+    "author": "Quackdoc",
+    "created_at": "2026-12-18T21:00:47.587Z",
+    "system": false,
+    "body_head": "I don't think this should necessarily be tied to touch or any specific control scheme but I do think this is necessary. I'm currently working on two relevant ecosystems. A phone style app ecosystem an"
+   }
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+# r134 reviewer — lane A independent rerun: patch --dry-run on clean HEAD copy of ~/src/gtk10010
+# procedure: git -C ~/src/gtk10010 archive HEAD gdk | tar -x -C /tmp/r134-gtk-head.XXXXXX
+#            cd /tmp/r134-gtk-head.XXXXXX && patch -p1 --dry-run < <repo>/patches-userland/wayland-nav-gdk-20261219/0001-gdk-wayland-add-wp-navigation-intent-v1.patch
+# dry-run rc=0 (all 10 files clean)
+# also: fork ~/src/gtk10010 HEAD = 856140ec (GTK 4.25.2); tracked diff vs HEAD == patch's 9 modified files
+#       (identical modulo index/`diff --git` headers); untracked fork XML:
+#       /home/xuqianhui/src/gtk10010/gdk/wayland/protocol/navigation-intent-v1.xml
+#       sha256=be305b063f07a1fa77f5df5d0b6dbd92dc5b7b6a6a3a40507f0e465ed80ef60b (== xdg-nav-v2.xml)
+# patch stats: 10 files, +347/-0 (9 code files +161, vendored XML +186); matches report claim
+# patch sha256: 0ddbe38492fbb372006fca778ea87bcb851b6cd0e40ea691f7d095ac9ac0de4e
+#               (identical copy at reports/artifacts/r134/A/)

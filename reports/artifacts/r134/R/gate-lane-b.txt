@@ -1,0 +1,8 @@
+INFO lane b COMM-MONITOR-FDO-FACE 
+PASS b 报告在位 10837 B
+PASS b comm-monitor.py 含新面 
+PASS b 零外发声明 
+PASS b 含阴性对照/fixture 
+PASS b 含自检读数 
+PASS b 含 #343 读数锚点 
+rc=0

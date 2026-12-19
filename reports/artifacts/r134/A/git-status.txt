@@ -1,0 +1,14 @@
+ M gdk/gdkenums.h
+ M gdk/gdksurface.c
+ M gdk/gdksurface.h
+ M gdk/gdksurfaceprivate.h
+ M gdk/wayland/gdkdisplay-wayland.c
+ M gdk/wayland/gdkdisplay-wayland.h
+ M gdk/wayland/gdksurface-wayland-private.h
+ M gdk/wayland/gdksurface-wayland.c
+ M gdk/wayland/meson.build
+?? arm64-cross.ini
+?? arm64-prefix/
+?? gdk/wayland/protocol/navigation-intent-v1.xml
+?? subprojects/.wraplock
+?? tools-wrapper/

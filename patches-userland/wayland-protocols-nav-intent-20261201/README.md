@@ -1,5 +1,11 @@
 # wp_navigation_intent_v1 — 协议 XML 草稿（未投递）
 
+> **已被取代（2026-12-19 核对）**：本目录 12-01 稿含 `begin/update/end` 阶段与 `capabilities` 事件、可用性按 toplevel，
+> 与 #343 后续收敛结论（intent-only + `set_availability` request、纯 per-surface）相反。
+> **规范稿 = `patches/upstream/wayland-navigation-intent-20261129/xdg-nav-v2.xml`**（12-08，scanner 五模式 rc=0，
+> sha256 `be305b063f07a1fa…`）；口径裁定见 `reports/wayland-343-reconcile-toolkit-plan-20261219.md` §1。
+> 本件仅作历史留档，不得再引用其消息形状。
+
 状态：**草稿，只落盘**。未提交上游、未开 MR、未发任何外部请求。
 协议本体 = `wp-navigation-intent-v1.xml`（wayland-scanner 两面均 rc=0）。
 

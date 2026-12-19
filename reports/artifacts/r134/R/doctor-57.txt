@@ -1,0 +1,7 @@
+
+== 57. 通信巡检工具（comm-monitor）离线自检 + 台账结构 ==
+  [ok]   A1 工具可跑（--help rc=0）
+  [ok]   A2 --selftest 8/8 绿（离线 fixture，含 lore 字节变化与单面 error 两条阴性对照）
+  [ok]   A3 lore-watch.tsv 表头逐字、7 行
+  [ok]   A4 工具无设备/外发通道（ssh/fastboot/smtplib/sendmail = 0）
+rc=0

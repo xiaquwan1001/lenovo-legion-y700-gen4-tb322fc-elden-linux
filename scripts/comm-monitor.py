@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""comm-monitor.py — D10 六面通信巡检的机械读数器（只读；不发信/不回帖/不碰设备）。
+"""comm-monitor.py — D10 七面通信巡检的机械读数器（只读；不发信/不回帖/不碰设备）。
 
 用法
 ----
@@ -7,13 +7,14 @@
   python3 scripts/comm-monitor.py --selftest                 # 离线：临时 fixture + 6 条断言 + 2 阴性对照
   python3 scripts/comm-monitor.py --since ... --fixture DIR  # 离线：读 DIR/<face>.json
 
-六面（face 名 = --fixture 文件名）
+七面（face 名 = --fixture 文件名）
   1 mail       USTC 三箱：调 `scripts/mailctl.py inbox --json` 取件，再用 mailctl 的凭据补 To/Cc
   2 gitlab     gitlab.gnome.org：`World/Phosh` 组级 `updated_after` + `GITLAB_OBJECTS` 逐对象列表端点
   3 salsa      salsa.debian.org：`Mobian-team` 组级 + `SALSA_OBJECTS`
   4 forge      gitlab.com `mobian1` + ATL，GitHub `droidloom` / `hexagonrpc`
   5 lore       `versions/lore-watch.tsv` 逐条取 `/raw` 字节数，与 last_bytes 比
   6 botreview  `scripts/bot-review-check.py`（默认走缓存离线，`--botreview-net` 才联网），rc 原样带出
+  7 fdowp      fd.o `wayland/wayland-protocols` #343：有 PAT 走 REST v4 GET，无 PAT 回退匿名 GraphQL GET（只读）
 
 口径（照 reports/d10-monitor-r47-20261207.md，勿重新发明）
   · mailctl `--json` 的 `date` 是 `Date:` 头、`id` 是 seq 不是 UID ⇒ 窗口按 `Date:` 头近似，报告里必须写清。
@@ -26,7 +27,7 @@
     要新鲜读数就单跑 `scripts/bot-review-check.py` 或用 `--botreview-net`（受 `--botreview-timeout` 限制）。
 
 退出码
-  0 六面都跑完（**某面 status=error 仍返回 0**，错误在 JSON/报告里逐面标出）
+  0 七面都跑完（**某面 status=error 仍返回 0**，错误在 JSON/报告里逐面标出）
   1 自检失败
   2 用法错误
 """
@@ -55,7 +56,7 @@ LORE_WATCH = REPO / "versions" / "lore-watch.tsv"
 BOTREVIEW_CACHE = pathlib.Path.home() / ".cache" / "bot-review-check"
 TOKENS_ENV = pathlib.Path.home() / ".config" / "pi-auto" / "tokens.env"
 
-FACES = ("mail", "gitlab", "salsa", "forge", "lore", "botreview")
+FACES = ("mail", "gitlab", "salsa", "forge", "lore", "botreview", "fdowp")
 
 UA = "elden-comm-monitor/1.0"
 HTTP_TIMEOUT = 25     # 单次 HTTP 读超时（秒）；脚本总预算 < 180 s
@@ -101,6 +102,20 @@ GITHUB_API = "https://api.github.com"
 GITHUB_OBJECTS = (
     {"name": "droidloom#106", "repo": "denialwm/droidloom", "number": "106"},
     {"name": "hexagonrpc#31", "repo": "linux-msm/hexagonrpc", "number": "31"},
+)
+
+# 面 7：fd.o wayland/wayland-protocols #343（项目 id 2891）
+FDO_API = "https://gitlab.freedesktop.org/api/v4"
+FDO_GRAPHQL = "https://gitlab.freedesktop.org/api/graphql"
+FDOWP_PROJECT = "wayland%2Fwayland-protocols"
+FDOWP_IID = "343"
+FDOWP_TIMEOUT = HTTP_TIMEOUT
+# GitLab GraphQL 只读查询（GET ?query=...；不用 POST）。注意 workItem(iid:) 不存在，必须 workItems。
+FDOWP_GQL = (
+    'query{project(fullPath:"wayland/wayland-protocols"){workItems(iid:"343"){nodes{'
+    'iid title state createdAt updatedAt widgets{... on WorkItemWidgetNotes{'
+    'discussions(first:100){nodes{notes(first:100){nodes{'
+    'id author{username} createdAt system body}}}}}}}}}}'
 )
 
 
@@ -685,6 +700,135 @@ def collect_botreview(since, fixture=None, net=False, timeout=BOTREVIEW_TIMEOUT)
     return res
 
 
+# ---------------------------------------------------------------- 面 7：fd.o wayland-protocols #343
+# 只读面：只读 #343 的 issue 元数据与 notes（REST GET 带 PAT；无 PAT 回退匿名 GraphQL GET）。
+# REST notes 匿名 401，但 GraphQL GET 匿名 200（口径见 reports/wayland-343-raof-challenge-20261203.md）。
+
+def _fdowp_rest(token):
+    base = "%s/projects/%s/issues/%s" % (FDO_API, FDOWP_PROJECT, FDOWP_IID)
+    issue = http_json(base, token=token, timeout=FDOWP_TIMEOUT)
+    notes = []
+    page = 1
+    while True:
+        batch = http_json("%s/notes?per_page=100&sort=asc&page=%d" % (base, page),
+                          token=token, timeout=FDOWP_TIMEOUT)
+        if not isinstance(batch, list):
+            raise RuntimeError("notes 端点返回非数组: %r" % (batch,))
+        notes.extend(batch)
+        if len(batch) < 100 or page >= 5:
+            break
+        page += 1
+    return issue, notes
+
+
+def _fdowp_graphql(token):
+    url = FDO_GRAPHQL + "?" + urllib.parse.urlencode({"query": FDOWP_GQL})
+    d = http_json(url, token=token, header="Authorization", token_prefix="Bearer ",
+                  timeout=FDOWP_TIMEOUT)
+    if d.get("errors"):
+        raise RuntimeError("graphql: %s" % one_line(json.dumps(d["errors"], ensure_ascii=False)))
+    try:
+        w = d["data"]["project"]["workItems"]["nodes"][0]
+    except (KeyError, IndexError, TypeError):
+        raise RuntimeError("graphql 响应缺 data.project.workItems.nodes[0]")
+    raw_notes = []
+    for wd in w.get("widgets") or []:
+        for disc in ((wd or {}).get("discussions") or {}).get("nodes") or []:
+            raw_notes.extend(((disc or {}).get("notes") or {}).get("nodes") or [])
+    issue = {"iid": w.get("iid"), "title": w.get("title"), "state": w.get("state"),
+             "updated_at": w.get("updatedAt")}
+    notes = [{"id": n.get("id"), "author": n.get("author"),
+              "created_at": n.get("createdAt"), "system": n.get("system"),
+              "body": n.get("body")} for n in raw_notes]
+    return issue, notes
+
+
+def _fdowp_live(res):
+    tok, src = token_for("gitlab.freedesktop.org", ["GITLAB_TOKEN_FREEDESKTOP"])
+    res["token_source"] = src
+    errors = []
+    if tok:
+        try:
+            issue, notes = _fdowp_rest(tok)
+            res["source"] = "rest-v4+pat"
+            return issue, notes
+        except Exception as e:
+            errors.append("REST(PAT): %s" % one_line(str(e)))
+    try:
+        issue, notes = _fdowp_graphql(tok)
+        res["source"] = "graphql-get" + ("+pat" if tok else "-anon")
+        if errors:
+            res["notes"].append("REST 失败已回退 GraphQL GET: %s" % errors[0])
+        return issue, notes
+    except Exception as e:
+        errors.append("GraphQL: %s" % one_line(str(e)))
+        raise RuntimeError("; ".join(errors))
+
+
+def _fdowp_issue(raw):
+    return {"iid": raw.get("iid"), "title": raw.get("title"),
+            "state": (raw.get("state") or "").lower(),
+            "updated_at": raw.get("updated_at") or raw.get("updatedAt"),
+            "user_notes_count": raw.get("user_notes_count")}
+
+
+def _fdowp_notes(raw_notes):
+    out, seen = [], set()
+    for n in raw_notes:
+        nid = n.get("id")
+        if isinstance(nid, str) and "/" in nid:
+            m = re.search(r"(\d+)$", nid)
+            nid = int(m.group(1)) if m else nid
+        if nid in seen:
+            continue
+        seen.add(nid)
+        author = n.get("author")
+        if isinstance(author, dict):
+            author = author.get("username")
+        out.append({"id": nid, "author": author,
+                    "created_at": n.get("created_at") or n.get("createdAt"),
+                    "system": bool(n.get("system")),
+                    "body_head": one_line(n.get("body"), 200)})
+    out.sort(key=lambda n: n.get("created_at") or "")
+    return out
+
+
+def collect_fdowp(since, fixture=None):
+    res = face_result("fdowp")
+    res["notes"].append("fd.o wayland/wayland-protocols #343（项目 2891）：有 PAT 走 REST v4 GET，"
+                        "无 PAT 回退匿名 GraphQL GET；只读，不发任何东西")
+    try:
+        fx = load_fixture(fixture, "fdowp")
+        if fx is not None:
+            res["token_source"] = "fixture"
+            res["source"] = "fixture"
+            issue_raw, notes_raw = fx["issue"], fx["notes"]
+        else:
+            issue_raw, notes_raw = _fdowp_live(res)
+        issue = _fdowp_issue(issue_raw)
+        notes = _fdowp_notes(notes_raw)
+        if not notes:
+            raise RuntimeError("notes 为空（0 条）—— 不静默当 0，按 error")
+        human = [n for n in notes if not n["system"]]
+        if not human:
+            raise RuntimeError("只有 system note（%d 条），无人类 note" % len(notes))
+        res["issue"] = issue
+        res["total_notes"] = len(notes)
+        res["system_notes"] = len(notes) - len(human)
+        res["human_notes"] = len(human)
+        res["last_note"] = {k: human[-1][k] for k in ("id", "author", "created_at")}
+        res["new_notes"] = [{"id": n["id"], "author": n["author"],
+                             "created_at": n["created_at"]}
+                            for n in human if is_after(n["created_at"], since)]
+        res["changed"] = bool(res["new_notes"]) or is_after(issue.get("updated_at"), since)
+        res["items"] = notes
+        res["status"] = "ok"
+    except Exception as e:
+        res["status"] = "error"
+        res["errors"].append(one_line(str(e)))
+    return res
+
+
 # ==== collectors-end ====
 
 
@@ -702,6 +846,7 @@ def collect_faces(since, fixture=None, botreview_net=False, botreview_timeout=BO
                     "salsa": collect_salsa,
                     "forge": collect_forge,
                     "lore": collect_lore,
+                    "fdowp": collect_fdowp,
                 }[face](since, fixture=fixture)
         except Exception as e:  # 兜底：任何未预料异常也只污染该面（整脚本仍返 0）
             r = face_result(face)
@@ -730,6 +875,7 @@ FACE_LABEL = {
     "forge": "面 4 gitlab.com / GitHub",
     "lore": "面 5 lore 在飞线程",
     "botreview": "面 6 bot-review 全树",
+    "fdowp": "面 7 fd.o wayland-protocols #343",
 }
 
 
@@ -755,6 +901,12 @@ def face_digest(face, r):
             r.get("thread_count"), r.get("new_items"), r.get("shrunk_items"))
     if face == "botreview":
         return "rc=%s（%s），%s" % (r.get("rc"), r.get("mode"), r.get("summary") or "（无小结）")
+    if face == "fdowp":
+        ln = r.get("last_note") or {}
+        return "#343 notes=%s（human %s / system %s），窗内新 note %s，末条=%s@%s" % (
+            r.get("total_notes"), r.get("human_notes"), r.get("system_notes"),
+            [n.get("id") for n in (r.get("new_notes") or [])],
+            ln.get("created_at"), ln.get("author"))
     return ""
 
 
@@ -799,7 +951,7 @@ SELFTEST_SINCE = "2026-12-07T04:10:19Z"
 
 
 def _selftest_fixtures():
-    """六面 fixture：形状与真实 collector 的输入一致（mail 的 to/cc 已是地址对列表）。"""
+    """七面 fixture：形状与真实 collector 的输入一致（mail 的 to/cc 已是地址对列表）。"""
     return {
         "mail": {"rows": [
             {"mailbox": "INBOX", "id": "100", "date": "Mon, 07 Dec 2026 04:18:14 +0000",
@@ -883,6 +1035,19 @@ def _selftest_fixtures():
         "botreview": {"rc": 3,
                       "summary": "小结：71 个目标，未核 0，未投递 23（自述没投过，不计入未核），"
                                  "机器人结论 129 条（未处理 3：High 0 / Medium 3 / Low 0）"},
+        "fdowp": {"issue": {"iid": "343", "title": "t", "state": "opened",
+                            "updated_at": "2026-12-08T20:18:36.000Z", "user_notes_count": 3},
+                  "notes": [
+                      {"id": 1, "author": {"username": "agx"},
+                       "created_at": "2026-11-30T07:52:53Z", "system": False, "body": "a"},
+                      {"id": 4, "author": {"username": "xuqianhui"},
+                       "created_at": "2026-12-04T06:31:08Z", "system": True,
+                       "body": "changed the description"},
+                      {"id": 2, "author": {"username": "xuqianhui"},
+                       "created_at": "2026-12-04T09:11:15Z", "system": False, "body": "b"},
+                      {"id": 3, "author": {"username": "FredFunk"},
+                       "created_at": "2026-12-08T20:18:36Z", "system": False, "body": "c"},
+                  ]},
     }
 
 
@@ -914,11 +1079,20 @@ def run_selftest():
         doc = run(since, fixture=tmp)
         faces = doc["faces"]
 
-        # ① 六面齐全且 fixture 下都 ok（collector 各自 try/except 的分母）
-        t("① 六面齐全且没有被判 error（botreview rc=3 ⇒ attention 是正确读数）",
+        # ① 七面齐全且 fixture 下都 ok（collector 各自 try/except 的分母）；
+        #    fdowp 同条带上 #343 阳性读数（notes 4 = human 3 / system 1，窗内新 note=[3 FredFunk]，末条=newest）
+        fd = faces["fdowp"]
+        t("① 七面齐全且没有被判 error（botreview rc=3=attention）；fdowp #343 notes 4"
+          "（human 3/system 1），窗内新=[3 FredFunk]，末条=newest",
           [f for f in FACES if f in faces] == list(FACES)
-          and all(faces[f]["status"] != "error" for f in FACES),
-          "statuses=%r" % {f: faces[f]["status"] for f in FACES})
+          and all(faces[f]["status"] != "error" for f in FACES)
+          and fd["total_notes"] == 4 and fd["human_notes"] == 3
+          and fd["system_notes"] == 1 and fd["last_note"]["author"] == "FredFunk"
+          and [n["id"] for n in fd["new_notes"]] == [3] and fd["changed"] is True,
+          "statuses=%r fdowp total=%s human=%s last=%r new=%r" % (
+              {f: faces[f]["status"] for f in FACES},
+              fd.get("total_notes"), fd.get("human_notes"), fd.get("last_note"),
+              [n.get("id") for n in (fd.get("new_notes") or [])]))
 
         # ② mail：「我方在 To/Cc」判读（阳性 1 条）+ 投递面优先阴性：
         # seq101 的 Date 早于窗口（旧判据会丢它）但投递在窗内 ⇒ 新判据必须计入且标 stale_date
@@ -951,9 +1125,9 @@ def run_selftest():
           b["rc"] == 3 and "未处理 3" in b["summary"] and b["status"] == "attention",
           "rc=%r status=%s" % (b["rc"], b["status"]))
 
-        # ⑥ 报告骨架：§0 表六行 + 逐面原始字段（JSON 块可解析）
+        # ⑥ 报告骨架：§0 表七行 + 逐面原始字段（JSON 块可解析）
         rep = render_report(doc)
-        t("⑥ 报告骨架含 §0 六行 + 六面 json 块",
+        t("⑥ 报告骨架含 §0 七行 + 七面 json 块",
           all(("| %s |" % FACE_LABEL[f]) in rep for f in FACES)
           and rep.count("```json") == len(FACES),
           "len=%d" % len(rep))
@@ -975,9 +1149,11 @@ def run_selftest():
               "rc=%d new=%r delta=%r %s" % (rc1, d1["faces"].get("lore", {}).get("new_items"),
                                             row0.get("delta"), one_line(err1, 120)))
 
-        # 阴性对照 2：某面 {"status":"error"} ⇒ rc=0，该面 error，其余面不受污染
+        # 阴性对照 2：某面 {"status":"error"} ⇒ rc=0，该面 error，其余面不受污染；
+        #   同时把 fdowp notes 置空 ⇒ 必须 status=error 且 errors 非空（不得静默 0 note 假绿）
         neg2 = json.loads(json.dumps(fixtures))
         neg2["gitlab"] = {"status": "error"}
+        neg2["fdowp"]["notes"] = []
         with tempfile.TemporaryDirectory(prefix="comm-monitor-neg2-") as tmp2:
             _write_fixtures(tmp2, neg2)
             rc2, out2, err2 = _cli_json(tmp2)
@@ -986,10 +1162,14 @@ def run_selftest():
             except ValueError:
                 d2 = {"faces": {}}
             st2 = {f: d2["faces"].get(f, {}).get("status") for f in FACES}
-            t("阴性2 单面 error ⇒ rc=0 且只污染该面",
+            fd2 = d2["faces"].get("fdowp", {})
+            t("阴性2 单面 error 只污染该面 + fdowp 空 notes ⇒ status=error（不得静默 0 假绿；rc 仍 0）",
               rc2 == 0 and st2["gitlab"] == "error"
-              and all(st2[f] != "error" for f in FACES if f != "gitlab"),
-              "rc=%d statuses=%r %s" % (rc2, st2, one_line(err2, 120)))
+              and all(st2[f] != "error" for f in FACES if f not in ("gitlab", "fdowp"))
+              and fd2.get("status") == "error" and bool(fd2.get("errors"))
+              and fd2.get("total_notes") is None,
+              "rc=%d statuses=%r fdowp_errors=%r %s" % (
+                  rc2, st2, fd2.get("errors"), one_line(err2, 120)))
 
     fails = 0
     for name, ok, note in results:
@@ -1001,7 +1181,7 @@ def run_selftest():
 
 def main():
     ap = argparse.ArgumentParser(prog="comm-monitor.py",
-                                 description="D10 六面通信巡检机械读数器（只读）")
+                                 description="D10 七面通信巡检机械读数器（只读）")
     ap.add_argument("--since", help="窗口起点 ISO8601 UTC，如 2026-12-07T04:10:19Z")
     ap.add_argument("--json", action="store_true", help="stdout 打成一份 JSON")
     ap.add_argument("--report", metavar="PATH", help="写报告骨架（§0 表 + 逐面原始字段）")

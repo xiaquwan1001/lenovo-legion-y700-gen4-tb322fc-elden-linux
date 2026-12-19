@@ -1,0 +1,527 @@
+diff --git a/gdk/gdkenums.h b/gdk/gdkenums.h
+index ff816c21..8402d7c4 100644
+--- a/gdk/gdkenums.h
++++ b/gdk/gdkenums.h
+@@ -1432,4 +1432,33 @@ typedef enum {
+   GDK_MEMORY_N_FORMATS
+ } GdkMemoryFormat;
+ 
++/**
++ * GdkNavigationDirection:
++ * @GDK_NAVIGATION_DIRECTION_BACK: go back in the view's history
++ * @GDK_NAVIGATION_DIRECTION_FORWARD: go forward in the view's history
++ *
++ * The direction of a navigation intent.
++ *
++ * Since: 4.26
++ */
++typedef enum {
++  GDK_NAVIGATION_DIRECTION_BACK GDK_AVAILABLE_ENUMERATOR_IN_4_26 = 0,
++  GDK_NAVIGATION_DIRECTION_FORWARD GDK_AVAILABLE_ENUMERATOR_IN_4_26 = 1,
++} GdkNavigationDirection;
++
++/**
++ * GdkNavigationAvailability:
++ * @GDK_NAVIGATION_AVAILABILITY_UNAVAILABLE: the action would have no effect
++ * @GDK_NAVIGATION_AVAILABILITY_AVAILABLE: the action is meaningful right now
++ *
++ * Whether navigating in a direction would have an effect for a surface's
++ * view right now.
++ *
++ * Since: 4.26
++ */
++typedef enum {
++  GDK_NAVIGATION_AVAILABILITY_UNAVAILABLE GDK_AVAILABLE_ENUMERATOR_IN_4_26 = 0,
++  GDK_NAVIGATION_AVAILABILITY_AVAILABLE GDK_AVAILABLE_ENUMERATOR_IN_4_26 = 1,
++} GdkNavigationAvailability;
++
+ G_END_DECLS
+diff --git a/gdk/gdksurface.c b/gdk/gdksurface.c
+index e2e4fe67..f8d0e3ed 100644
+--- a/gdk/gdksurface.c
++++ b/gdk/gdksurface.c
+@@ -91,6 +91,7 @@ enum {
+   EVENT,
+   ENTER_MONITOR,
+   LEAVE_MONITOR,
++  NAVIGATION_INTENT,
+   LAST_SIGNAL
+ };
+ 
+@@ -798,6 +799,31 @@ gdk_surface_class_init (GdkSurfaceClass *klass)
+                   G_TYPE_NONE,
+                   1,
+                   GDK_TYPE_MONITOR);
++
++  /**
++   * GdkSurface::navigation-intent:
++   * @surface: the `GdkSurface`
++   * @direction: the direction to navigate in
++   *
++   * Emitted when the user asked to navigate back or forward for @surface's
++   * view. It is up to the application to decide whether the request has any
++   * effect; until it reports a direction as available with
++   * [method@Gdk.Surface.set_navigation_availability], the compositor assumes
++   * it is unavailable.
++   *
++   * Since: 4.26
++   */
++  signals[NAVIGATION_INTENT] =
++    g_signal_new (g_intern_static_string ("navigation-intent"),
++                  G_OBJECT_CLASS_TYPE (object_class),
++                  G_SIGNAL_RUN_LAST,
++                  0,
++                  NULL,
++                  NULL,
++                  NULL,
++                  G_TYPE_NONE,
++                  1,
++                  GDK_TYPE_NAVIGATION_DIRECTION);
+ }
+ 
+ static void
+@@ -2072,6 +2098,34 @@ gdk_surface_beep (GdkSurface *surface)
+   gdk_display_beep (surface->display);
+ }
+ 
++/**
++ * gdk_surface_set_navigation_availability:
++ * @surface: a `GdkSurface`
++ * @direction: the direction to report on
++ * @availability: whether navigating in @direction would have an effect
++ *
++ * Tells the compositor whether navigating in @direction would have an effect
++ * for @surface's view right now. Backends that do not support navigation
++ * intents ignore this.
++ *
++ * Since: 4.26
++ */
++void
++gdk_surface_set_navigation_availability (GdkSurface               *surface,
++                                         GdkNavigationDirection    direction,
++                                         GdkNavigationAvailability availability)
++{
++  g_return_if_fail (GDK_IS_SURFACE (surface));
++
++  if (GDK_SURFACE_DESTROYED (surface))
++    return;
++
++  if (GDK_SURFACE_GET_CLASS (surface)->set_navigation_availability)
++    GDK_SURFACE_GET_CLASS (surface)->set_navigation_availability (surface,
++                                                                  direction,
++                                                                  availability);
++}
++
+ void
+ _gdk_display_set_surface_under_pointer (GdkDisplay *display,
+                                         GdkDevice  *device,
+@@ -3016,6 +3070,13 @@ gdk_surface_leave_monitor (GdkSurface *surface,
+   g_signal_emit (surface, signals[LEAVE_MONITOR], 0, monitor);
+ }
+ 
++void
++gdk_surface_emit_navigation_intent (GdkSurface            *surface,
++                                    GdkNavigationDirection direction)
++{
++  g_signal_emit (surface, signals[NAVIGATION_INTENT], 0, direction);
++}
++
+ GdkSubsurface *
+ gdk_surface_create_subsurface (GdkSurface *surface)
+ {
+diff --git a/gdk/gdksurface.h b/gdk/gdksurface.h
+index 1b0e31b8..ed972990 100644
+--- a/gdk/gdksurface.h
++++ b/gdk/gdksurface.h
+@@ -109,6 +109,11 @@ cairo_surface_t *
+ GDK_AVAILABLE_IN_ALL
+ void          gdk_surface_beep            (GdkSurface       *surface);
+ 
++GDK_AVAILABLE_IN_4_26
++void          gdk_surface_set_navigation_availability (GdkSurface               *surface,
++                                                       GdkNavigationDirection    direction,
++                                                       GdkNavigationAvailability availability);
++
+ GDK_AVAILABLE_IN_ALL
+ void       gdk_surface_queue_render       (GdkSurface       *surface);
+ 
+diff --git a/gdk/gdksurfaceprivate.h b/gdk/gdksurfaceprivate.h
+index c217fd9f..53e3ddb9 100644
+--- a/gdk/gdksurfaceprivate.h
++++ b/gdk/gdksurfaceprivate.h
+@@ -140,6 +140,9 @@ struct _GdkSurfaceClass
+ 
+   /* optional */
+   gboolean     (* beep)                 (GdkSurface       *surface);
++  void         (* set_navigation_availability) (GdkSurface               *surface,
++                                                GdkNavigationDirection    direction,
++                                                GdkNavigationAvailability availability);
+ 
+   void         (* destroy_notify)       (GdkSurface *surface);
+   GdkDrag *    (* drag_begin)           (GdkSurface         *surface,
+@@ -283,6 +286,9 @@ void       gdk_surface_enter_monitor (GdkSurface *surface,
+ void       gdk_surface_leave_monitor (GdkSurface *surface,
+                                       GdkMonitor *monitor);
+ 
++void       gdk_surface_emit_navigation_intent (GdkSurface            *surface,
++                                               GdkNavigationDirection direction);
++
+ void gdk_surface_destroy_notify       (GdkSurface *surface);
+ 
+ void gdk_synthesize_surface_state (GdkSurface     *surface,
+diff --git a/gdk/wayland/gdkdisplay-wayland.c b/gdk/wayland/gdkdisplay-wayland.c
+index a8b6912c..80c2814c 100644
+--- a/gdk/wayland/gdkdisplay-wayland.c
++++ b/gdk/wayland/gdkdisplay-wayland.c
+@@ -105,6 +105,7 @@
+ #define EXPORTER_V1_VERSION             1
+ #define EXPORTER_V2_VERSION             1
+ #define FRACTIONAL_SCALE_VERSION        1
++#define NAVIGATION_INTENT_VERSION       1
+ #define GTK_SHELL1_VERSION              7
+ #define IDLE_INHIBIT_VERSION            1
+ #define IMPORTER_V1_VERSION             1
+@@ -700,6 +701,13 @@ gdk_registry_handle_global (void               *data,
+         wl_registry_bind (display_wayland->wl_registry, id,
+                           &wp_fractional_scale_manager_v1_interface, FRACTIONAL_SCALE_VERSION);
+     }
++  else if (match_global (display_wayland, interface, version, wp_navigation_intent_manager_v1_interface.name, 0))
++    {
++      display_wayland->navigation_intent =
++        wl_registry_bind (display_wayland->wl_registry, id,
++                          &wp_navigation_intent_manager_v1_interface,
++                          NAVIGATION_INTENT_VERSION);
++    }
+   else if (match_global (display_wayland, interface, version, wp_viewporter_interface.name, 0))
+     {
+       display_wayland->viewporter =
+@@ -950,6 +958,7 @@ gdk_wayland_display_dispose (GObject *object)
+   g_clear_pointer (&display_wayland->idle_inhibit_manager, zwp_idle_inhibit_manager_v1_destroy);
+   g_clear_pointer (&display_wayland->xdg_activation, xdg_activation_v1_destroy);
+   g_clear_pointer (&display_wayland->fractional_scale, wp_fractional_scale_manager_v1_destroy);
++  g_clear_pointer (&display_wayland->navigation_intent, wp_navigation_intent_manager_v1_destroy);
+   g_clear_pointer (&display_wayland->viewporter, wp_viewporter_destroy);
+   g_clear_pointer (&display_wayland->presentation, wp_presentation_destroy);
+   g_clear_pointer (&display_wayland->single_pixel_buffer, wp_single_pixel_buffer_manager_v1_destroy);
+diff --git a/gdk/wayland/gdkdisplay-wayland.h b/gdk/wayland/gdkdisplay-wayland.h
+index b755f68b..37d0a381 100644
+--- a/gdk/wayland/gdkdisplay-wayland.h
++++ b/gdk/wayland/gdkdisplay-wayland.h
+@@ -39,6 +39,7 @@
+ #include <gdk/wayland/primary-selection-unstable-v1-client-protocol.h>
+ #include <gdk/wayland/xdg-activation-v1-client-protocol.h>
+ #include <gdk/wayland/fractional-scale-v1-client-protocol.h>
++#include <gdk/wayland/navigation-intent-v1-client-protocol.h>
+ #include <gdk/wayland/viewporter-client-protocol.h>
+ #include <gdk/wayland/presentation-time-client-protocol.h>
+ #include <gdk/wayland/single-pixel-buffer-v1-client-protocol.h>
+@@ -128,6 +129,7 @@ struct _GdkWaylandDisplay
+   struct zwp_idle_inhibit_manager_v1 *idle_inhibit_manager;
+   struct xdg_activation_v1 *xdg_activation;
+   struct wp_fractional_scale_manager_v1 *fractional_scale;
++  struct wp_navigation_intent_manager_v1 *navigation_intent;
+   struct wp_viewporter *viewporter;
+   struct wp_presentation *presentation;
+   struct wp_single_pixel_buffer_manager_v1 *single_pixel_buffer;
+diff --git a/gdk/wayland/gdksurface-wayland-private.h b/gdk/wayland/gdksurface-wayland-private.h
+index bd506162..c75cfbe4 100644
+--- a/gdk/wayland/gdksurface-wayland-private.h
++++ b/gdk/wayland/gdksurface-wayland-private.h
+@@ -34,6 +34,7 @@ struct _GdkWaylandSurface
+     struct xdg_surface *xdg_surface;
+     struct zxdg_surface_v6 *zxdg_surface_v6;
+     struct wp_fractional_scale_v1 *fractional_scale;
++    struct wp_navigation_intent_v1 *navigation_intent;
+     struct wp_viewport *viewport;
+     struct ext_background_effect_surface_v1 *background_effect;
+     GdkWaylandColorSurface *color;
+diff --git a/gdk/wayland/gdksurface-wayland.c b/gdk/wayland/gdksurface-wayland.c
+index 23630ea2..c5b123d4 100644
+--- a/gdk/wayland/gdksurface-wayland.c
++++ b/gdk/wayland/gdksurface-wayland.c
+@@ -663,6 +663,21 @@ gdk_wayland_surface_beep (GdkSurface *surface)
+   return TRUE;
+ }
+ 
++static void
++gdk_wayland_surface_set_navigation_availability (GdkSurface               *surface,
++                                                  GdkNavigationDirection    direction,
++                                                  GdkNavigationAvailability availability)
++{
++  GdkWaylandSurface *self = GDK_WAYLAND_SURFACE (surface);
++
++  if (self->display_server.navigation_intent == NULL)
++    return;
++
++  wp_navigation_intent_v1_set_availability (self->display_server.navigation_intent,
++                                            (uint32_t) direction,
++                                            (uint32_t) availability);
++}
++
+ static void
+ gdk_wayland_surface_dispose (GObject *object)
+ {
+@@ -990,6 +1005,24 @@ static const struct wp_fractional_scale_v1_listener fractional_scale_listener =
+   gdk_wayland_surface_fractional_scale_preferred_scale_cb,
+ };
+ 
++static void
++navigation_intent_intent (void                           *data,
++                          struct wp_navigation_intent_v1 *navigation_intent,
++                          uint32_t                        direction)
++{
++  GdkWaylandSurface *self = GDK_WAYLAND_SURFACE (data);
++
++  GDK_DISPLAY_DEBUG (gdk_surface_get_display (GDK_SURFACE (self)), EVENTS,
++                     "navigation intent %u, surface %p", direction, self);
++
++  gdk_surface_emit_navigation_intent (GDK_SURFACE (self),
++                                      (GdkNavigationDirection) direction);
++}
++
++static const struct wp_navigation_intent_v1_listener navigation_intent_listener = {
++  navigation_intent_intent,
++};
++
+ static void
+ surface_enter (void              *data,
+                struct wl_surface *wl_surface,
+@@ -1102,6 +1135,14 @@ gdk_wayland_surface_create_wl_surface (GdkSurface *surface)
+       wp_fractional_scale_v1_add_listener (self->display_server.fractional_scale,
+                                            &fractional_scale_listener, self);
+     }
++  if (display_wayland->navigation_intent)
++    {
++      self->display_server.navigation_intent =
++          wp_navigation_intent_manager_v1_get_navigation_intent (display_wayland->navigation_intent,
++                                                                 wl_surface);
++      wp_navigation_intent_v1_add_listener (self->display_server.navigation_intent,
++                                            &navigation_intent_listener, self);
++    }
+   if (display_wayland->viewporter)
+     {
+       self->display_server.viewport =
+@@ -1151,6 +1192,7 @@ gdk_wayland_surface_destroy_wl_surface (GdkWaylandSurface *self)
+ {
+   g_clear_pointer (&self->display_server.background_effect, ext_background_effect_surface_v1_destroy);
+   g_clear_pointer (&self->display_server.viewport, wp_viewport_destroy);
++  g_clear_pointer (&self->display_server.navigation_intent, wp_navigation_intent_v1_destroy);
+   g_clear_pointer (&self->display_server.fractional_scale, wp_fractional_scale_v1_destroy);
+   g_clear_pointer (&self->display_server.color, gdk_wayland_color_surface_free);
+ 
+@@ -1528,6 +1570,7 @@ gdk_wayland_surface_class_init (GdkWaylandSurfaceClass *klass)
+   surface_class->set_input_region = gdk_wayland_surface_set_input_region;
+   surface_class->destroy = gdk_wayland_surface_destroy;
+   surface_class->beep = gdk_wayland_surface_beep;
++  surface_class->set_navigation_availability = gdk_wayland_surface_set_navigation_availability;
+ 
+   surface_class->destroy_notify = gdk_wayland_surface_destroy_notify;
+   surface_class->drag_begin = _gdk_wayland_surface_drag_begin;
+diff --git a/gdk/wayland/meson.build b/gdk/wayland/meson.build
+index cb23a6d1..948580f7 100644
+--- a/gdk/wayland/meson.build
++++ b/gdk/wayland/meson.build
+@@ -126,6 +126,11 @@ proto_sources = [
+     'stability': 'staging',
+     'version': 1,
+   },
++  {
++    'name': 'navigation-intent',
++    'stability': 'private',
++    'version': 1,
++  },
+   {
+     'name': 'linux-dmabuf',
+     'stability': 'unstable',
+diff --git a/gdk/wayland/protocol/navigation-intent-v1.xml b/gdk/wayland/protocol/navigation-intent-v1.xml
+new file mode 100644
+index 00000000..ebcd6139
+--- /dev/null
++++ b/gdk/wayland/protocol/navigation-intent-v1.xml
+@@ -0,0 +1,186 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<protocol name="navigation_intent_v1">
++  <copyright>
++    Copyright © 2026 Qianhui Xu &lt;xiaqinghuan@mail.ustc.edu.cn&gt;
++
++    Permission is hereby granted, free of charge, to any person obtaining a
++    copy of this software and associated documentation files (the "Software"),
++    to deal in the Software without restriction, including without limitation
++    the rights to use, copy, modify, merge, publish, distribute, sublicense,
++    and/or sell copies of the Software, and to permit persons to whom the
++    Software is furnished to do so, subject to the following conditions:
++
++    The above copyright notice and this permission notice (including the next
++    paragraph) shall be included in all copies or substantial portions of the
++    Software.
++
++    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
++    THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
++    FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
++    DEALINGS IN THE SOFTWARE.
++  </copyright>
++
++  <description summary="navigation intent and its availability">
++    This protocol carries two things between a compositor and a client: the
++    intent to go back or forward, sent by the compositor to the surface the
++    input was delivered to, and whether such an action would do anything,
++    sent by the client.
++
++    Neither of them is a gesture. How a compositor recognises a navigation
++    intent, and whether it recognises one at all, is compositor policy: an
++    edge swipe, a hardware back key, a mouse back button, a keyboard
++    shortcut or an accessibility device are all equally valid triggers, and
++    none of them appear in this protocol. A client does not have to bind
++    this protocol, a compositor does not have to offer it, and a compositor
++    does not have to turn every trigger it recognises into an intent.
++
++    Availability exists because only the client knows whether it has
++    anywhere to navigate to. A compositor that wants to claim an edge swipe
++    for itself has to decide whether the swipe belongs to the client;
++    without an answer it can only guess, and the guess is wrong exactly for
++    the clients with the most navigation state.
++
++    The key words "must", "must not", "required", "shall", "shall not",
++    "should", "should not", "recommended",  "may", and "optional" in this
++    document are to be interpreted as described in IETF RFC 2119.
++
++    Warning! The protocol described in this file is currently in the testing
++    phase. Backward compatible changes may be added together with the
++    corresponding interface version bump. Backward incompatible changes can
++    only be done by creating a new major version of the extension.
++  </description>
++
++  <interface name="wp_navigation_intent_manager_v1" version="1">
++    <description summary="global for navigation intent objects">
++      A global interface used to create navigation intent objects for
++      surfaces.
++    </description>
++
++    <request name="destroy" type="destructor">
++      <description summary="destroy the navigation intent manager">
++        Destroy the wp_navigation_intent_manager_v1 object. Objects created
++        through it remain valid.
++      </description>
++    </request>
++
++    <enum name="error">
++      <description summary="manager error values">
++        These errors are raised on the wp_navigation_intent_manager_v1
++        object.
++      </description>
++      <entry name="navigation_intent_exists" value="0"
++        summary="the surface already has a navigation intent object"/>
++    </enum>
++
++    <request name="get_navigation_intent">
++      <description summary="create a navigation intent object for a surface">
++        Create an object for the given wl_surface to receive navigation
++        intents delivered to that surface, and to report whether navigation
++        actions would do anything for it.
++
++        If the wl_surface already has a wp_navigation_intent_v1 object
++        associated, the navigation_intent_exists protocol error is raised.
++      </description>
++      <arg name="id" type="new_id" interface="wp_navigation_intent_v1"
++           summary="the new navigation intent object"/>
++      <arg name="surface" type="object" interface="wl_surface"
++           summary="the surface"/>
++    </request>
++  </interface>
++
++  <interface name="wp_navigation_intent_v1" version="1">
++    <description summary="navigation intent for a surface">
++      An additional interface to a wl_surface object which lets the
++      compositor deliver navigation intents to the client, and the client
++      report whether those intents would do anything.
++
++      The object describes one wl_surface and does not depend on any shell
++      protocol. A compositor delivers an intent on the object belonging to
++      the surface the input was delivered to, whether that surface is a
++      toplevel, a popup or an input-method surface.
++
++      If the associated wl_surface is destroyed, this object becomes inert
++      and should be destroyed.
++    </description>
++
++    <request name="destroy" type="destructor">
++      <description summary="destroy the navigation intent object">
++        Destroy the navigation intent object. No further intents are sent
++        for this surface, and the compositor must not rely on any
++        availability reported for it. This does not affect any other object
++        and does not claim or release any input.
++      </description>
++    </request>
++
++    <enum name="direction">
++      <description summary="navigation directions">
++        The direction of a navigation intent.
++
++        These are the two directions any navigation history can have, and
++        they are named after the values the Linux input stack already uses
++        for the same actions (BTN_BACK and BTN_FORWARD,
++        XF86Back and XF86Forward). Neither is mandatory: a client without
++        forward history reports forward as unavailable, and a compositor
++        without a trigger for one direction simply never sends it.
++      </description>
++      <entry name="back" value="0" summary="go back in the view's history"/>
++      <entry name="forward" value="1"
++             summary="go forward in the view's history"/>
++    </enum>
++
++    <enum name="availability">
++      <description summary="whether a direction would do anything">
++        Whether navigating in a direction would have an effect for this
++        surface's view right now.
++      </description>
++      <entry name="unavailable" value="0"
++             summary="the action would have no effect"/>
++      <entry name="available" value="1"
++             summary="the action is meaningful right now"/>
++    </enum>
++
++    <request name="set_availability">
++      <description summary="report whether a direction would do anything">
++        Tell the compositor whether performing the given direction would
++        have an effect for this surface's view at this time.
++
++        Until this request has been sent for a direction, the compositor
++        must assume that direction is unavailable, and may use the input
++        for its own purpose instead of sending an intent. A client should
++        send this for both directions after creating the object, and
++        whenever its navigation state changes.
++
++        A compositor may send an intent for a direction that is reported as
++        unavailable; a client must then ignore it. A client whose view
++        spans several surfaces should report the same availability for all
++        of them; what a compositor does with objects that disagree is
++        unspecified.
++
++        A client must only send values defined in the direction and
++        availability enums.
++      </description>
++      <arg name="direction" type="uint" enum="direction"
++           summary="the navigation direction"/>
++      <arg name="availability" type="uint" enum="availability"
++           summary="whether the direction would do anything"/>
++    </request>
++
++    <event name="intent">
++      <description summary="the user asked to navigate">
++        The compositor has decided that the user asked to go back or
++        forward, and that this surface is the one the request belongs to.
++
++        The event is sent once per decision and describes the whole
++        decision: it carries no distance, velocity, progress or phase. A
++        compositor that lets a gesture be cancelled before it becomes an
++        intent sends nothing, and a client must not wait for a later event
++        before acting.
++      </description>
++      <arg name="direction" type="uint" enum="direction"
++           summary="the navigation direction"/>
++    </event>
++  </interface>
++</protocol>

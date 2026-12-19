@@ -1,0 +1,10 @@
+ gdk/gdkenums.h                           | 29 +++++++++++++++
+ gdk/gdksurface.c                         | 61 ++++++++++++++++++++++++++++++++
+ gdk/gdksurface.h                         |  5 +++
+ gdk/gdksurfaceprivate.h                  |  6 ++++
+ gdk/wayland/gdkdisplay-wayland.c         |  9 +++++
+ gdk/wayland/gdkdisplay-wayland.h         |  2 ++
+ gdk/wayland/gdksurface-wayland-private.h |  1 +
+ gdk/wayland/gdksurface-wayland.c         | 43 ++++++++++++++++++++++
+ gdk/wayland/meson.build                  |  5 +++
+ 9 files changed, 161 insertions(+)

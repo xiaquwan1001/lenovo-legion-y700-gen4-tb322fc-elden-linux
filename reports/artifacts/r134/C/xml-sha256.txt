@@ -1,0 +1,3 @@
+be305b063f07a1fa77f5df5d0b6dbd92dc5b7b6a6a3a40507f0e465ed80ef60b  patches/upstream/wayland-navigation-intent-20261129/xdg-nav-v2.xml
+be305b063f07a1fa77f5df5d0b6dbd92dc5b7b6a6a3a40507f0e465ed80ef60b  patches/upstream/wayland-navigation-intent-20261129/draft-20261219/navigation-intent-v1.xml
+1a76a77b6661a5c9e34511e71f02f2b426734a8c6b5d492e98a40d620869fba5  patches/upstream/wayland-navigation-intent-20261129/draft-20261219/xx-navigation-intent-v1.xml
