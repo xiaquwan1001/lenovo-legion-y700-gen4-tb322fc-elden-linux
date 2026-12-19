@@ -1008,7 +1008,7 @@
 ## `review`（24）
 
 - `review-denial-mainline-lessons-20261219.md` — 复核：`reports/denial-mainline-lessons-20261219.md`（只读二次核验 + 查漏补缺）
-- `review-mainline-upstream-gate-scripts-20261219.md` — 复核：主线上游化门禁脚本（第二轮 · 同一条门复跑）
+- `review-mainline-upstream-gate-scripts-20261219.md` — review-mainline-upstream-gate-scripts
 - `review-r134-20261219.md` — r134 独立复核报告（2026-12-19，reviewer，三 lane：A/B/C）
 - `review-r132-ACD-20261218.md` — 第 132 轮 A/C/D 三条 lane 独立复核（reviewer，只读）
 - `review-r132-B-20261218.md` — 第132轮 lane B 独立复核 — 邮件监控 + ping-01 预检（2026-12-18）

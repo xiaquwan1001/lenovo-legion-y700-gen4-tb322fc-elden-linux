@@ -1,89 +1,79 @@
-# 复核：主线上游化门禁脚本（第二轮 · 同一条门复跑）
-
-复核对象：`scripts/gate-upstream-series.py`（1547 行，可执行）、`reports/mainline-upstream-gate-scripts-20261219.md`（209 行）、附带变更 `TASKS/README.md`（+1 行 `:67`）/`scripts/README.md`/`reports/README.md`（生成索引）。
-上一轮报告：`.pi/sessions/subagent-artifacts/outputs/0e794761-5891-4f53-87a8-a461c3700129/reports/review-mainline-upstream-gate-scripts-20261219.md`（P1=3 / P2=5）。
-复核性质：只读；未改仓库、未 commit、未联网、未碰设备；自造样本与临时 obj 均在 `/tmp` 且已清理（复核结束 `git status --short` 与开始时完全一致：3 个 M + 2 个 ??）。
-
 ## Review
 
-**Verdict: PASS-WITH-NOTES**（P0=0 / P1=0 / P2=6；可以提交，建议顺手改 `TASKS/README.md:67` 的陈旧数字）
+**Verdict: PASS-WITH-NOTES**（P0=0 / P1=0 / P2=4；可提交）
 
-### 摘要（≤20 行）
+### 摘要（≤15 行）
 
-- 上一轮 3 条 P1 全部真修好，已用独立复跑 + 自造样本逐条验证（非采信 worker 自报）：
-  - **P1-1 已修**：`check_dt` 在 `CHECK_DTBS=1` 前先 `make defconfig`（`scripts/gate-upstream-series.py:887-896`，失败/超时显式 `[FAIL] L3`），复用 `--dt-obj` 时先删目标 dtb 强制重新校验（`:903-908`）。我在本机主线树 `~/src/qcom-for-next`（`1745cacf8`）用**新建** `/tmp` obj 真跑 `.dtsi` 夹具：**41.7 s 冷启动，rc=1，`[FAIL] L3 dtbs_check 诊断 3 条 > 基线 0`**，3 条诊断文本与报告 §5.3 逐字一致（wl2868c / apss-wdt-sm8750 两条），不再出现 `Configuration file ".config" not found!`；同一 obj 复跑 **7.4 s**，仍报 3 条（**不再假绿**）。
-  - **P1-2 已修**：`.dtsi` 纳入（`:820-823`）+ 板级映射（`BOARD_DTBS`:88、`_dtbs_for_paths`:774-813）。自造「只改 `arch/arm64/boot/dts/qcom/sm8750.dtsi`」样本：`--dt-checks --dt-baseline 3` → `[PASS] L3 … qcom/sm8750-lenovo-elden.dtb` rc=0（真跑 41.7 s/7.6 s）；不给 `--dt-checks` → `[SKIP] L3/G1/G3 系列触及 binding/DT，但未加 --dt-checks`（**不再 N/A**）；`--arch arm` 不匹配 → `[SKIP] L3 DT 改动未映射…` **rc=2**（不给 PASS）；缺 dtc / 缺树同样 `[SKIP]` **rc=2**。
-  - **P1-3 已修**：正则重写（`AI_IDENT_RE`:74-77、`AI_DISCLOSURE_RE`:78-81）。实测（import 脚本直测 + 端到端自造补丁）：`Co-developed-by: John Doe <john@gmail.com>` → ident=False/disc=False，端到端 `[N/A] G4`（不再被 gmail 击穿成假 PASS）；`Co-developed-by: Claude <noreply@anthropic.com>` → `[WARN] G4`；`Signed-off-by: Ai Zhang <zhang@example.com>` → `[N/A] G4`（不再假 FAIL）；`Good` 披露句（`prepared with Claude` 等 12 条正例）全命中。
-- 上一轮 5 条 P2 均逐条落地并复核：P2-1 计数已改（我实测 rc=0 10 例 / rc=1 16 例 / rc=2 4 例 = 30，与报告 §0/§4 完全一致）；P2-2 `--dt-obj`/`--arch`/`--cross-compile`（`:1483-1487`）；P2-3 `--dt-w1` 默认关、默认与 `gate-upstream-dtbs.sh:406` 同口径（`:909`）；P2-4 `DUAL_LICENSE_RE` 精确 `OR`（`:84-85`）+ selftest `neg/binding-license-and`；P2-5 死代码已清（无 `replace("if","if")`）、`get-maintainer` 断言 `[PASS] G14`、`good/range-mode` 已加、默认路径提示写进 §6。
-- `--selftest` 我实跑：**`SELFTEST: PASS=30 FAIL=0`，rc=0**（与报告 §4 的 30 行原始输出逐行一致）。
-- 报告数字复核：`--checklist` 74 行/15 项 rc=0 ✓；demo 好样本 `PASS=14 FAIL=0 WARN=4 SKIP=2 N/A=3` rc=0 ✓；仓内 `patches/upstream/aw88461-followup-fix-20261213 --no-maintainer` `PASS=4 FAIL=0 WARN=2 SKIP=2 N/A=7` rc=0 ✓；`gen-scripts-index.py --check` 627 ✓ / `reports-index.py --check` 1717 ✓；`check-doctor.sh --only 24/31/33` 逐门 rc=0 FAIL=0 WARN=0 ✓；全量 `check-doctor.sh` **rc=0 FAIL=0 WARN=16 墙钟 16.101s** ✓（§8 的「时钟相关 17」已注明）。
-- **诚实声明核对**：`make dt_binding_check` 未真跑已在 §0/§6/§13 明确写出；我另用 60 s 限时直跑 `make -C ~/src/qcom-for-next O=/tmp/... ARCH=arm64 dt_binding_check` 观察到进程正常推进到 `DTEX`（无 `.config` 报错，证明 G1 路径可行，非恒红），并确认 `~/src/qcom-for-next` 仍 clean。`--dt-baseline 0` 默认对存量 3 条诊断会 FAIL 已在 §6 写清（我用 `--dt-baseline 0` 复跑得 rc=1，与声明一致）。
-- 新发现问题均为 P2（见 Findings）：`TASKS/README.md:67` 指路行仍写「selftest 17/17 PASS」（陈旧数字，应为 30/30）；`AI_IDENT_RE` 对裸 `claude|gemini|codex` 仍有误伤（`Signed-off-by: Claude Dubois` → 假 FAIL；正文里主线真实 SoC 名 `gemini` → 假 WARN）；`.dtsi` 板级映射固定只映射 elden（`sm8750.dtsi` 实为 3 板共用）；`check_dt:854` 早退会漏印 G1 SKIP；`scripts/README.md:629` 索引描述为 `(无头注释)`。
-- 是否可提交：**可提交**（P0=0/P1=0）。建议提交前顺手把 `TASKS/README.md:67` 的 `17/17` 改为 `30/30`（一行改动，不必重开复核）。
+- 独立复跑全部与 worker 报数一致：`--selftest` **PASS=35 FAIL=0 rc=0**（13×rc=0 / 17×rc=1 / 5×rc=2）；`--checklist` 74 行/15 项 rc=0；真实 series `PASS=4 FAIL=0 WARN=2 SKIP=2 N/A=7` rc=0；`gen-scripts-index.py --check` rc=0（627）；`reports-index.py --check` rc=0（1718）；doctor `--only 24/31/33` 逐门 rc=0 FAIL=0 WARN=0。
+- P2-2..P2-5 逐条用**自造样本**（独立 git 夹具 + 自写假 make 树，未复用 selftest helper）复核，全部真修好：人名 `Claude Dubois`/`Gemini Liu` → `[N/A] G4`；正文 `gemini` 平台名 → `[N/A] G4`；`CodexBot`/`Claude <noreply@anthropic.com>`/`GPT-4 <gpt@openai.com>` → `[FAIL] G4`；3 板 include 扫描 → 3 个 dtb 目标；无直接 include → 回落 `BOARD_DTBS`；binding+未映射 DT 同系列 → 同时出现 `[PASS] G1` 与 `[SKIP] L3`，rc=2；`scripts/README.md:162` 描述已是头注释文字（非「无头注释」）。
+- P1 项无回归：`--dt-checks` 缺省 → `[SKIP] L3/G1/G3`；缺 dtc → rc=2；gmail/`Ai Zhang` 不误判；`Co-developed-by: Claude` 无披露 → `[WARN] G4`，有披露 → `[PASS] G4`。
+- 报告 §2/§10 的脚本行号（77/88/97/103/406/795/826/868/391/481/692/542/601/627/448/573/648/730）逐条与源码一致；§10 的 `ast.parse` 64 KiB 截断根因与 `gen-scripts-index.py:122,154` 一致。
+- 新发现 4 条全为 P2（见 Findings）：① `.dtsi` 只被别的 `.dtsi` include 时静默回落 elden.dtb（假绿风险，实测 `[PASS] L3（qcom/sm8750-lenovo-elden.dtb）`）；② 裸模型名 SoB 无 AI 域时漏检（`Signed-off-by: Claude <claude@example.com>` → `[N/A] G4`）；③ 报告 §0/§4 的 13 例 rc=0 分项加总为 14；④ §9 历史表行号/读数已过期。
+- 是否可提交：**可提交**（P0=0/P1=0）；建议顺手改 ②（1 行判据）与 ③④（文档两处）。
 
-### Correct（已核正确，独立复跑）
+---
 
-- 三态退出码与 SKIP 不冒充 PASS：自造 `.dtsi` 无 `--dt-checks` → `[SKIP] L3/G1/G3 …` 且 rc=0 但 `VERDICT: PASS（含 SKIP 未核项 2 条）`；缺 dtc/缺树/`--arch` 不匹配 → `[SKIP]` **rc=2**；`--checklist` rc=0。
-- `check_dt` 走 build-slot（`_slot_take`:752-763 持槽 `--jobs/--pid/--quiet`、`_slot_drop`:765-771）且 `finally` 里 drop + 清临时 obj（`:933-936`）；`keep_obj` 时保留（`:860-865`）。
-- 真实主线树只读：我跑完全部 dt 检查后 `git -C ~/src/qcom-for-next status --short` 为空。
-- `--dt-w1`、`--dt-baseline`、`--dt-timeout`、`--jobs`、`--dtc` 参数齐（`:1478-1494`）；`dt_binding_check` 缺 `dt-doc-validate` → `[SKIP] G1` core（`:870-872`）。
-- 报告 §2 的脚本行号索引逐条对得上（372/387/427/460/521/552/580/606/627/671/709/774/815、:74/:78/:84/:88）。
-- 索引门与孤儿门：`gen-scripts-index.py --check` rc=0（627 入口）、`reports-index.py --check` rc=0（1717 篇）、doctor 24/31/33 逐门 rc=0 FAIL=0；`git diff` 只含 `TASKS/README.md:67`(+1)、`scripts/README.md`、`reports/README.md` 与两个新增件，未改既有门禁脚本。
-- `scripts/gate-upstream-series.py` 可编译（`py_compile` OK）、可执行位在；selftest 夹具走 `_run_gate` 真子进程 + 临时 git 仓 `GIT_CONFIG_GLOBAL=/dev/null` + `finally: shutil.rmtree`（`:1186-1465`），零写仓库。
+### 依据与复核范围
+
+- 复核对象：`scripts/gate-upstream-series.py`（1656 行）、`reports/mainline-upstream-gate-scripts-20261219.md`（240 行，新增 §10）、`scripts/README.md`（重生成）、`TASKS/README.md:67`。
+- 依据：第一轮复核 `reports/review-mainline-upstream-gate-scripts-20261219.md` 的 P2-2..P2-6。
+- 执行约束：只读；未 commit、未联网、未碰设备；自造夹具/假树在 `/tmp/rv2`（已删），导入脚本生成的 `scripts/__pycache__/gate-upstream-series.cpython-314.pyc` 已删；`git status --short` 前后一致（4 个 M，无新增/修改）；`~/src/qcom-for-next` `git status --short` 为空。
+
+### Correct（已独立复核，非采信自报）
+
+- **worker 报数核对**：`--selftest` 35/35 rc=0（13 rc=0 / 17 rc=1 / 5 rc=2，总数 35 与报告 §0/§4 一致）；`--checklist` 74 行 / 15 项 rc=0；真实 series `patches/upstream/aw88461-followup-fix-20261213 --no-maintainer --tree ~/src/qcom-for-next` → `PASS=4 FAIL=0 WARN=2 SKIP=2 N/A=7` rc=0；`gen-scripts-index.py --check` rc=0（627 入口）；`reports-index.py --check` rc=0（1718 篇）；`check-doctor.sh --only 24/31/33` 逐门 rc=0 FAIL=0 WARN=0（1.171s / 0.112s / 5.389s，与 §8 报数在计时噪声内）。
+- **P2-2 已修**（`scripts/gate-upstream-series.py:77-95`、`:406-433`）：自造端到端样本 + `has_ai_ident` 直接对照 14 组全部符合预期；报告 §5.5 的 6 条 `has_ai_ident` 对照逐条复现一致。
+- **P2-3 已修**（`:795-824`、`:826-866`）：假树 3 板（elden/mtp/qrd）均 `#include "sm8750.dtsi"` → `[PASS] L3 …（qcom/sm8750-lenovo-elden.dtb,qcom/sm8750-mtp.dtb,qcom/sm8750-qrd.dtb）`；无 include 时回落 `BOARD_DTBS` 仍映射 elden；对真实主线树直调 `_boards_including_dtsi(tree,"arm64","qcom/sm8750.dtsi")` 返回 3 板（与 `grep -l` 一致）。
+- **P2-4 已修**（`:946-951`）：自造「binding + `arch/arm/boot/dts/vendor/foo.dts`（arch≠arm64）」同系列 → 输出同时含 `[WARN] L3 未映射`、`[PASS] G1 make dt_binding_check rc=0`、`[SKIP] L3 …` 且 rc=2，不再整块漏印 G1；纯 binding 样本 `[PASS] G1` rc=0；纯未映射 DT 样本无 G1（不适用）且 rc=2。
+- **P2-5 已修**：`scripts/gate-upstream-series.py:2-3` 两行 `#` 头注释；`scripts/README.md:162` 现为 `主线 Linux 上游化验收门禁（L/G 可机械检查项）`（引用 31，不再 `(无头注释)`）；根因核对：`gen-scripts-index.py:122,154` 只读 64 KiB，文件 79859 B > 65536 致 `ast.parse` 失败 → 回退 `comment_block`（`:159-166,172-196`），描述取第一条注释并剥掉 `名字 —` 前缀，与实际一致。
+- **P1 无回归**：`.dtsi` 无 `--dt-checks` → `[SKIP] L3/G1/G3 …系列触及 binding/DT`；缺 dtc → `[SKIP] L3/G1/G3` rc=2 且无 `[PASS] L3`；`Co-developed-by: Claude` 无披露 → `[WARN] G4`（不 PASS），有披露 → `[PASS] G4`；`Ai Zhang`/gmail → `[N/A] G4`。
+- 报告 §2/§10 行号与源码定义行逐条吻合（`AI_IDENT_RE`:77、`AI_NAME_RE`:84、`AI_NAME_CONTEXT_RE`:85、`has_ai_ident`:88、`AI_DISCLOSURE_RE`:97、`DUAL_LICENSE_RE`:103、`check_sob_and_ai`:406、`check_dt`:868、`_boards_including_dtsi`:795、`_dtbs_for_paths`:826 等）；§0「1656 行」与 `wc -l` 一致。
 
 ### Findings（全部 P2，report-only）
 
-**Finding: P2-1 — `TASKS/README.md:67` 指路行的 selftest 数字陈旧（17/17 vs 实测 30/30）**
-- 位置：`TASKS/README.md:67`（本轮新增行）：「…`--checklist` 人工清单，selftest 17/17 PASS）：`reports/mainline-upstream-gate-scripts-20261219.md`。」
-- 依据：我实跑 `SELFTEST: PASS=30 FAIL=0`；报告 §0/§4/§8 也写 30/30。该行是上一轮的旧数字，修订时未同步。
-- 最小修法：`17/17` → `30/30`（一字改动，不动索引门）。
+**Finding: P2-1 — `.dtsi` 只被另一 `.dtsi` include 时静默回落到无关板 `elden.dtb`，给出 `[PASS] L3` 假绿**
+- 位置：`scripts/gate-upstream-series.py:851-856`（`mapped = _boards_including_dtsi(...) or BOARD_DTBS.get(arch, ())`，回落无 WARN）。
+- 证据：自造假树（`sm8750-lenovo-elden.dts`→`sm8750.dtsi`；`msm8916-mtp.dts`→`msm8916-pm8916.dtsi`→`msm8916.dtsi`），补丁只改 `arch/arm64/boot/dts/qcom/msm8916.dtsi`，`--dt-checks --dtc /bin/true` → `[PASS] L3 dtbs_check 诊断 0 条 ≤ 基线 0（qcom/sm8750-lenovo-elden.dtb…）` rc=0，**无任何未映射 WARN**。真实主线树扫描有 28 个 dtsi 无直接板级 include（如 `pm8916.dtsi`、`sm7125.dtsi`、`sc7180-trogdor-detachable.dtsi`、`nord.dtsi`、`qcs404.dtsi`）。
+- 说明：非本轮回归（P2-3 之前所有 `.dtsi` 都固定映射 elden，§2/§6/§10 已披露回落口径），但新扫描使「有直接 include → 正确多板」与「无直接 include → 静默换板」形成不对称；若改的是他 SoC 的 dtsi，检查打在无关板（当前主线树会给假 FAIL 3 条或基线 3 时假 PASS）。
+- 最小修法：回落分支加一条 `out.warn("L3", "未扫到直接 include 该 .dtsi 的板级 .dts，回落 BOARD_DTBS", [...])`（或回落前校验目标板 `.dts` 文本含该 dtsi，否则 `out.skip("L3", ..., core=True)`）；较小增强是让 `_boards_including_dtsi` 递归展开中间 dtsi。
 
-**Finding: P2-2 — `AI_IDENT_RE` 对裸 `claude|gemini|codex` 有残留误伤（假 FAIL / 假 WARN）**
-- 位置：`scripts/gate-upstream-series.py:74-77`（`AI_IDENT_RE`）；使用点 `:395`（SoB→FAIL）、`:412`（marker→WARN）。
-- 依据（import 脚本直测 + 端到端自造补丁）：
-  - `Signed-off-by: Claude Dubois <claude.dubois@example.org>` → `AI_IDENT_RE.search` True，端到端输出 `[FAIL] G4 AI/agent 自加 Signed-off-by：1 处`（rc=1，**假 FAIL**）；`Signed-off-by: Gemini Liu <gem@example.com>` 同样 `[FAIL] G4`（我自造，见 c4 样本）。
-  - 主线真实平台名 `gemini`（`MAINTAINERS:2953 ARM/CORTINA SYSTEMS GEMINI ARM ARCHITECTURE`、`arch/arm/mach-gemini/`、`drivers/crypto/gemini/`）：提交正文写 `arm: gemini: convert to platform remove callback returning void` → `AI_IDENT_RE.search` True → 会给 `[WARN] G4 检出 AI 标识…无披露句`（**假 WARN**，不阻塞但误导）。
-  - 反向漏检：`Signed-off-by: CodexBot <bot@example.com>` → False（`\bcodex\b` 不吃粘连词），轻微。
-- 说明：方向是保守（假 FAIL/WARN，不是假 PASS），且报告 §2 只声称「不误伤 gmail/maintainer 与 Ai Zhang」（已实测成立）。故记 P2 而非 P1。
-- 最小修法：裸 `claude|gemini|codex` 仅在同时出现 AI 厂牌域（`anthropic.com|openai.com|gemini.google.com|…`）或 `agent|bot|assistant|model` 词时才判 ident；`marker` 扫描面收窄到 author+trailers（正文只看显式披露句/强标识），避免主线 `gemini` SoC 误 WARN。
+**Finding: P2-2 — 裸模型名 SoB 配非 AI 域时漏检（P2-2 修复的残留假阴性）**
+- 位置：`scripts/gate-upstream-series.py:84-95`（`has_ai_ident` 裸名字需同文本有 AI 上下文）。
+- 证据：直调 `has_ai_ident`：`Signed-off-by: Claude <claude@example.com>` / `Signed-off-by: Claude <noreply@example.com>` / `Signed-off-by: Gemini <gemini@example.com>` / `Signed-off-by: Codex <codex@example.com>` / `Co-developed-by: Claude <x@example.com>` 均 `False` → 这些会被判 `[N/A] G4` 而非 `[FAIL] G4`（`Claude <noreply@anthropic.com>`、`ChatGPT`、`GitHub Copilot` 仍 `True`）。
+- 说明：为躲开 `Claude Dubois`/`Gemini Liu` 假 FAIL 而做的取舍，方向是漏检（弱假阴性）；selftest 未覆盖此面。属边界，记 P2。
+- 最小修法：在 `check_sob_and_ai` 判 SoB 身份时，display name 为**单 token** 且等于 `claude|gemini|codex`（无姓氏，不看域）即判 AI；`Claude Dubois`/`Gemini Liu` 仍安全。或把该残留写进 §6 限制。
 
-**Finding: P2-3 — `.dtsi` 板级映射固定只映射 elden，主干 dtsi 的其它板漏检**
-- 位置：`scripts/gate-upstream-series.py:88`（`BOARD_DTBS = {"arm64": ("qcom/sm8750-lenovo-elden.dtb",)}`）、`:796-802`。
-- 依据：`~/src/qcom-for-next/arch/arm64/boot/dts/qcom` 下 `sm8750.dtsi` 被 **3** 块板 include：`sm8750-lenovo-elden.dts` / `sm8750-mtp.dts` / `sm8750-qrd.dts`（`grep -l "sm8750.dtsi" *.dts` 实测）。只映射 elden ⇒ mtp/qrd 上的 dtbs_check 诊断不计入 `--dt-baseline` 比较。
-- 说明：与 `scripts/gate-upstream-dtbs.sh:53` 同口径且报告 §6 已披露「固定为 BOARD_DTBS」，对本仓（唯一板 elden）可接受；属覆盖边界。
-- 最小修法（可选）：把固定元组换成「扫 `arch/<arch>/boot/dts/**.dts` 里 include 该 `.dtsi` 的板列表」，找不到再回落 `BOARD_DTBS`。
+**Finding: P2-3 — 报告 §0/§4 的 selftest rc=0 分项加总不等于 13**
+- 位置：`reports/mainline-upstream-gate-scripts-20261219.md:12`、`:131`：「13 例 rc=0 = 10 正例 + checklist + AI WARN 对照 + 2 例人名/平台名不误判」→ 10+1+1+2=14。
+- 证据：实测 rc=0 共 13 例（逐一核对 selftest 原始输出），其中正例类（不含 checklist、`neg/ai-marker-no-disclosure`）= 11 例（含新增 `pos/ai-human-names`、`pos/gemini-platform-name`、`good/dt-dtsi-include-scan`）。17+5+13=35 总数正确。
+- 最小修法：改为「13 例 rc=0 = 11 正例 + checklist + AI WARN 对照」（两处同改）。
 
-**Finding: P2-4 — `check_dt:854` 早退会整块跳过 G1（只印 L3 SKIP，不印 `[SKIP] G1`）**
-- 位置：`scripts/gate-upstream-series.py:853-857`（`if dt_paths and not dtbs: out.skip("L3", ...); return`）在 binding 检查（`:867-885`）**之前**。
-- 依据（自造样本：一枚补丁同时改 `Documentation/devicetree/bindings/foo/bar.yaml` + `arch/arm/boot/dts/vendor/foo.dts`，`--dt-checks --arch arm64` 于假树）：输出只有 `[SKIP] L3 DT 改动未映射…`，**完全没有 G1 行**（既不 PASS 也不 SKIP）。属「未核项不打印」的诚实性小缺口，非假 PASS。
-- 最小修法：把早退挪到 binding 块之后，或早退前补一行 `out.skip("G1", "同系列 DT 路径未映射，本次未跑 dt_binding_check", core=True)`。
+**Finding: P2-4 — §9 历史表的脚本行号与读数在修订后已过期**
+- 位置：`reports/mainline-upstream-gate-scripts-20261219.md:210-222`：`AI_IDENT_RE:74`/`AI_DISCLOSURE_RE:78`/`DUAL_LICENSE_RE:84`/`BOARD_DTBS:88`/`check_binding_license:521`/`_dtbs_for_paths:774`/`check_dt:815`/`main:1470`/`run_selftest:1186`/「selftest 30/30」。
+- 证据：现行定义行分别为 77/97/103/107/542/826/868/1579/1248，selftest = 35/35（§2/§10 已更新，§9 未动）。
+- 最小修法：§9 标题/首行加一句「（本节为第一轮修订时行号与读数；现行见 §2/§10）」，不必逐条重写。
 
-**Finding: P2-5 — 索引里新脚本描述为 `(无头注释)`**
-- 位置：`scripts/README.md:629`（`| scripts/gate-upstream-series.py | (无头注释) | 1 |`）；全表仅 3/627 条如此（另两条为 `bot-review-check.py`、`vk-identity.py`）。
-- 依据：`gen-scripts-index.py` 取 `#` 头注释，本脚本只有 docstring。
-- 最小修法（可选）：文件顶部补 1-2 行 `#` 注释（如 `# gate-upstream-series.py — 主线 L/G 门禁（L1/L2/L3/G1–G4/G6–G10/G13/G14）`），重生成索引。
+### 逐条核验表（本轮任务要求）
 
-**Finding: P2-6 — DT 系列不带 `--dt-checks` 的默认路径仍 rc=0 `VERDICT: PASS`（已文档化，沿用上一轮意见）**
-- 位置：`script:826-833`；报告 §6「默认路径提示」。
-- 依据：自造 `.dtsi` 样本不带 `--dt-checks` → rc=0、`PASS=6 FAIL=0 WARN=1 SKIP=2 N/A=8`、`VERDICT: PASS（含 SKIP 未核项 2 条）`，SKIP 文案含「投递前应补跑」。
-- 说明：符合本仓三态约定且报告已写明；如需更严可在调用侧检查输出是否含 `[SKIP] L3/G1/G3`。（仅登记，非新问题。）
-
-### 上一轮逐条核验表
-
-| 编号 | 上一轮结论 | 本轮复核 | 证据 |
+| 项 | 复核动作 | 结论 | 证据 |
 |---|---|---|---|
-| P1-1 | `--dt-checks` 正路径恒红（新 O= 无 `.config`），且未真跑 | **已修** | 真跑：新建 obj 41.7 s、rc=1、3 条既有诊断；缓存复跑 7.4 s 仍 3 条（不假绿）；`make dt_binding_check` 60 s 限时跑到 DTEX（G1 路径可行） |
-| P1-2 | 改 `.dtsi` 静默 N/A | **已修** | `_dtbs_for_paths`:774-813；自造 dtsi 样本 → `[PASS] L3`/`qcom/sm8750-lenovo-elden.dtb`；无 `--dt-checks` → SKIP；`--arch` 错→ SKIP rc=2 |
-| P1-3 | G4 披露/署名正则假 PASS + 假 FAIL | **已修** | `:74-81`；直测+端到端 4 组样本；残留 Claude/Gemini 误伤见 P2-2 |
-| P2-1 | 阴性计数错 / doctor WARN 时钟相关 | **已修** | 实测 30 = 10+16+4；doctor 复跑 FAIL=0 WARN=16 墙钟 16.101s，§8 已注明 17 的由来 |
-| P2-2 | 冷启全量 + 写死 ARCH/CROSS | **已修** | `--dt-obj`/`--arch`/`--cross-compile`（:1483-1487）、`:860-865`、`:788-793` 按 arch 过滤 |
-| P2-3 | `W=1` 口径 | **已修** | `:909` 默认不加、`--dt-w1` 开关；报告 §2/§6 注明 |
-| P2-4 | G2 只做子串（放过 `AND`） | **已修** | `DUAL_LICENSE_RE`:84-85 + `check_binding_license`:537；selftest `neg/binding-license-and` rc=1 |
-| P2-5 | selftest 死代码/弱断言、`--range`/dt 正例缺自证 | **已修** | 无 `replace("if","if")`；`good/range-mode`、4 个 dt 正例 + 5 个 dt 负例；`good/get-maintainer` 断言 `[PASS] G14`；§6 默认路径提示 |
+| selftest 35/35 | 独立复跑 | ✓ | `SELFTEST: PASS=35 FAIL=0` rc=0 |
+| `--checklist` | 独立复跑 | ✓ | 74 行 / 15 项 rc=0 |
+| 真实 series | 独立复跑 | ✓ | rc=0，`PASS=4 FAIL=0 WARN=2 SKIP=2 N/A=7` |
+| `gen-scripts-index.py --check` / `reports-index.py --check` | 独立复跑 | ✓ | 627 / 1718，均 rc=0 |
+| doctor `--only 24/31/33` | 独立复跑 | ✓ | 逐门 rc=0 FAIL=0 WARN=0 |
+| P2-2 | 14 组直调 + 6 组端到端自造 | 已修（残留 P2-2） | 见 Correct / Findings |
+| P2-3 | 自写假树 3 板 + 回落 + 真实树直调 | 已修（残留 P2-1） | 3 板全映射；回落生效 |
+| P2-4 | 自造 binding+未映射 DT 同系列 | 已修 | `[PASS] G1` + `[SKIP] L3` rc=2 |
+| P2-5 | 索引行 + 生成器根因核对 | 已修 | `scripts/README.md:162`；`gen-scripts-index.py:122,154-171` |
+| P1 不回归 | 3 项端到端 + selftest 原 30 例 | ✓ | 见 Correct |
+| 报告 §10 数字/覆盖声称 | 逐项对照实测 | 一致（除 P2-3 分项加总） | §10 本机读数列与实测逐项相同 |
+| 未实测声称 | 核对 §0/§6 未声称真跑全量 `dt_binding_check` | ✓ | 本轮也未声称；§10 只引 G1 假树正/负例 |
 
 ### 未执行 / 限制
-- 未跑全量 `make dt_binding_check`（只 60 s 限时观察到推进到 DTEX，O= 在 `/tmp`，主线树保持 clean）；未跑设备/联网/commit；未改任何仓内文件。
-- 我自造的 `/tmp` 样本、临时 obj（`/tmp/upstream-gate-dt-obj-rv`、`/tmp/rv-*`）已全部删除；`scripts/__pycache__/gate-upstream-series.cpython-314.pyc`（我 `py_compile` 生成，gitignored）已删除。
-- 建议 supervisor 提交前顺手：`TASKS/README.md:67` `17/17` → `30/30`；如需更稳可同轮做 P2-2/P2-4 的 2 行收紧。
 
-**Merge verdict: OK with notes**（P0=0、P1=0、P2=6；可提交）
+- 未跑真实主线树的 `make dt_binding_check` / `CHECK_DTBS=1`（本轮 P2 修订不触及该路径，且上一轮已真跑；我仅用自写假 make 树验证 G1 命令接口与打印）；`~/src/qcom-for-next` 保持 clean。
+- 未跑全量 `check-doctor.sh`（只跑任务指定的 24/31/33）；未联网、未碰设备、未 commit。
+- `/tmp/rv2` 夹具与 `scripts/__pycache__/gate-upstream-series.cpython-314.pyc` 已清理；仓内 `git status --short` 与开始时一致（4 个 M）。
+
+**Merge verdict: OK with notes**（P0=0、P1=0、P2=4；**可提交**；建议提交前顺手做 Finding P2-2 的 1 行判据收紧与 P2-3/P2-4 两处文档小改，均不阻塞）

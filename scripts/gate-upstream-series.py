@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# gate-upstream-series.py — 主线 Linux 上游化验收门禁（L/G 可机械检查项）
+# 三态退出码 0=PASS / 1=FAIL / 2=SKIP（--selftest / --checklist）
 """gate-upstream-series.py — 主线 Linux 内核上游化验收门禁（L/G 机械可检项，2026-12-19）。
 
 为什么有这个：`reports/denial-mainline-lessons-20261219.md` §2（L1–L10）+ §2.1（G1–G16）
@@ -69,12 +71,31 @@ DEFAULT_TREE = os.environ.get("MAINLINE_TREE") or os.path.expanduser("~/src/qcom
 
 EXIT_PASS, EXIT_FAIL, EXIT_SKIP = 0, 1, 2
 
-# AI 标识：只命中等宽/显式名字或「AI/LLM + agent/assistant/model/tool」，避免误伤普通姓名
-# （如 `Ai Zhang`）与常见词（如 `gmail` / `maintainer`）；均带词边界。
+# AI 标识强判据：显式 AI 厂牌/模型/域/粘连词（`CodexBot` 等），可在 author/trailer/正文任意面判定。
+# 裸 `claude|gemini|codex` 另行处理：只在搭配 AI 厂牌域（anthropic.com/openai.com/gemini.google.com…）
+# 或 agent/bot/assistant/model 上下文时才算，避免误伤 `Claude Dubois` / `Gemini Liu` 与主线 `gemini` 平台名。
 AI_IDENT_RE = re.compile(
-    r"(?i)(?:\bclaude\b|\bchatgpt\b|\bgpt-?\d[\w.-]*|\bopenai\b|\banthropic\b|\bcopilot\b|"
-    r"\bgemini\b|\bdeepseek\b|\bllm\b|\bcodex\b|\bai[- ](?:agent|assistant|model|tool)\b|"
-    r"\b(?:ai|a\.?i\.?)\s+(?:agent|assistant|model)\b)")
+    r"(?i)(?:\bchatgpt\b|\bgpt-?\d[\w.-]*|\bopenai\b|\banthropic\b|\bcopilot\b|"
+    r"\bdeepseek\b|\bllm\b|\bcodexbot\b|"
+    r"\b(?:claude|gemini|codex)[-_ ]?(?:bot|agent|assistant|model)\b|"
+    r"\bai[- ](?:agent|assistant|model|tool)\b|"
+    r"\b(?:ai|a\.?i\.?)\s+(?:agent|assistant|model)\b|"
+    r"anthropic\.com|openai\.com|gemini\.google\.com|claude\.ai|chatgpt\.com)")
+AI_NAME_RE = re.compile(r"(?i)\b(?:claude|gemini|codex)\b")
+AI_NAME_CONTEXT_RE = re.compile(r"(?i)\b(?:agent|bot|assistant|model|llm|ai)\b")
+# trailer 里 display name 恰为单 token 模型名（`Claude <x@y>`）时判 AI 自加，不依赖域/上下文。
+AI_SINGLE_NAME_RE = re.compile(r"(?i)^(?:claude|gemini|codex)(?:[-_ ]?\d+(?:\.\d+)?)?$")
+
+
+def has_ai_ident(text, strong_only=False):
+    """AI 身份/标识判据。strong_only=True（正文面）只认强标识，避免平台名/人名误伤。"""
+    if not text:
+        return False
+    if AI_IDENT_RE.search(text):
+        return True
+    if strong_only:
+        return False
+    return bool(AI_NAME_RE.search(text) and AI_NAME_CONTEXT_RE.search(text))
 AI_DISCLOSURE_RE = re.compile(
     r"(?i)(\bai[- ]?assist(?:ed|ance)?\b|\bassisted[- ]by\b|\bgenerated (?:with|by)\b|"
     r"\bprepared (?:with|by)\b|\bllm coding\b|\bai tools?\b|\bai[- ]?generated\b|"
@@ -392,7 +413,8 @@ def check_sob_and_ai(patches, effectives, out):
         if not sobs:
             missing.append(f"{p.label}: 无 Signed-off-by（DCO 必需，submitting-patches.rst:396-443）")
         for v in sobs:
-            if AI_IDENT_RE.search(v):
+            disp = re.sub(r"<[^>]*>", "", v).strip()
+            if has_ai_ident(v) or AI_SINGLE_NAME_RE.match(disp):
                 ai_sob.append(f"{p.label}: Signed-off-by: {v} — AI/agent 不得自加 SoB"
                               f"（coding-assistants.rst:34-41）")
     if missing:
@@ -407,9 +429,11 @@ def check_sob_and_ai(patches, effectives, out):
     marker = []
     disclosure = []
     for p in patches:
-        hay = "\n".join(([p.author] if p.author else []) +
-                        [f"{k}: {v}" for k, v in p.trailers] + p.body_lines)
-        if AI_IDENT_RE.search(hay):
+        # marker 扫描面：author + trailers 走完整判据；正文只看强标识（主线 `gemini` 等平台名不误 WARN）
+        head_text = "\n".join(([p.author] if p.author else []) +
+                              [f"{k}: {v}" for k, v in p.trailers])
+        body_text = "\n".join(p.body_lines)
+        if has_ai_ident(head_text) or has_ai_ident(body_text, strong_only=True):
             marker.append(p.label)
         if AI_DISCLOSURE_RE.search(p.message or ""):
             disclosure.append(p.label)
@@ -771,11 +795,42 @@ def _slot_drop(owner):
             pass
 
 
+def _boards_including_dtsi(tree, arch, rel_dtsi):
+    """扫 arch/<arch>/boot/dts/**.dts，返回 include 该 .dtsi 的板级 dtb（相对 dts 根）。
+
+    无显式 include 可查（小树/夹具）时返回空，由调用方回落到 BOARD_DTBS。
+    """
+    dts_root = os.path.join(tree or "", "arch", arch, "boot", "dts")
+    if not os.path.isdir(dts_root):
+        return []
+    want = os.path.normpath(rel_dtsi)
+    inc_re = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
+    boards = []
+    for dirpath, _dirnames, filenames in os.walk(dts_root):
+        board_rel = os.path.relpath(dirpath, dts_root)
+        for name in filenames:
+            if not name.endswith(".dts"):
+                continue
+            try:
+                with open(os.path.join(dirpath, name), encoding="utf-8",
+                          errors="replace") as fh:
+                    txt = fh.read()
+            except OSError:
+                continue
+            for inc in inc_re.findall(txt):
+                if want in (os.path.normpath(os.path.join(board_rel, inc)),
+                            os.path.normpath(inc)):
+                    boards.append(os.path.normpath(
+                        os.path.join(board_rel, name))[:-len(".dts")] + ".dtb")
+                    break
+    return sorted(set(boards))
+
+
 def _dtbs_for_paths(tree, effectives, arch, out):
     """把系列改动的 .dts/.dtsi 映射到受影响的 dtb 目标（相对 arch/<arch>/boot/dts/）。
 
-    `.dtsi` 没有自己的 dtb：按 BOARD_DTBS 的板级映射（与 gate-upstream-dtbs.sh:53 同口径），
-    树内无对应板级 .dts 源时不猜、交回 skip。
+    `.dtsi` 没有自己的 dtb：先扫树内 include 它的板级 .dts（可多板），找不到再回落
+    BOARD_DTBS（与 gate-upstream-dtbs.sh:53 同口径）；树内无对应板级 .dts 源时不猜、交回 skip。
     """
     dtbs, unmapped = [], []
     for p in effectives:
@@ -794,7 +849,12 @@ def _dtbs_for_paths(tree, effectives, arch, out):
             if not m or m.group(1) != arch:
                 unmapped.append(f"{path}（arch={m.group(1) if m else '?'} != --arch={arch}）")
                 continue
-            mapped = BOARD_DTBS.get(arch, ())
+            rel_dtsi = path[len(f"arch/{arch}/boot/dts/"):]
+            found = _boards_including_dtsi(tree, arch, rel_dtsi)
+            mapped = found or BOARD_DTBS.get(arch, ())
+            if not found and mapped:
+                out.warn("L3", f"{path} 未扫到直接 include 该 .dtsi 的板级 .dts，回落 BOARD_DTBS 映射",
+                         [f"arch/{arch}/boot/dts/{d[:-4]}.dts" for d in mapped])
             if not mapped:
                 unmapped.append(f"{path}（arch={arch} 无板级 dtb 映射）")
             else:
@@ -850,7 +910,8 @@ def check_dt(tree, effectives, out, opts):
     arch = opts.arch
     cross = opts.cross_compile
     dtbs, partial = _dtbs_for_paths(tree, effectives, arch, out)
-    if dt_paths and not dtbs:
+    dt_unmapped = bool(dt_paths) and not dtbs
+    if dt_unmapped and not binding_paths:
         out.skip("L3", f"DT 改动未映射到 --arch={arch} 的 dtb 目标，dtbs_check 未核，不给 PASS",
                  core=True)
         return
@@ -883,6 +944,11 @@ def check_dt(tree, effectives, out, opts):
                         out.pas("G1", f"make dt_binding_check rc=0（{len(binding_paths)} 个 binding 改动）")
                 except subprocess.TimeoutExpired:
                     out.fail("G1", f"make dt_binding_check 超时（{opts.dt_timeout}s）")
+        if dt_unmapped:
+            # 早退挪到 binding 检查之后：同系列有 binding 时 G1 仍真跑，不整块漏印 G1
+            out.skip("L3", f"DT 改动未映射到 --arch={arch} 的 dtb 目标，dtbs_check 未核，不给 PASS",
+                     core=True)
+            return
         if dtbs:
             # CHECK_DTBS=1 的 dtbs_prepare 链要求 .config（Makefile:898），先 defconfig。
             try:
@@ -1141,7 +1207,7 @@ FAKE_DT_MAKEFILE = (
     "dt_binding_check:\n"
     "\t@if [ \"$$FAKE_DT_MODE\" = \"binding-fail\" ]; then echo \"ERROR: fake binding failure\" >&2; exit 1; fi\n"
     "\t@echo \"  CHKDT   bindings\"\n"
-    "qcom/sm8750-lenovo-elden.dtb:\n"
+    "%.dtb:\n"
     "\t@if [ ! -f \"$(O)/.config\" ]; then echo 'Configuration file \".config\" not found!' >&2; exit 2; fi\n"
     "\t@if [ \"$$FAKE_DT_MODE\" = \"dtb-build-fail\" ]; then echo \"make: *** fake build failure\" >&2; exit 2; fi\n"
     "\t@if [ \"$$FAKE_DT_MODE\" = \"dtb-diag\" ]; then echo \"arch/arm64/boot/dts/$@: compatible: 'oneOf' conditional failed\"; exit 0; fi\n"
@@ -1149,14 +1215,17 @@ FAKE_DT_MAKEFILE = (
 )
 
 
-def _fake_dt_tree(root, with_board=True):
+def _fake_dt_tree(root, with_board=True, extra_boards=()):
     """假树：Makefile 模拟主线 `defconfig`/`dt_binding_check`/`CHECK_DTBS=1 <dtb>` 的接口。"""
     _write(root, "Makefile", FAKE_DT_MAKEFILE)
     _write(root, "arch/arm64/boot/dts/qcom/sm8750.dtsi",
            "// SPDX-License-Identifier: GPL-2.0-only\n/dts-v1/;\n")
+    board_body = ("// SPDX-License-Identifier: GPL-2.0-only\n/dts-v1/;\n"
+                  "#include \"sm8750.dtsi\"\n")
     if with_board:
-        _write(root, "arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts",
-               "// SPDX-License-Identifier: GPL-2.0-only\n/dts-v1/;\n")
+        _write(root, "arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts", board_body)
+    for board in extra_boards:
+        _write(root, f"arch/arm64/boot/dts/qcom/{board}.dts", board_body)
     return root
 
 
@@ -1233,6 +1302,14 @@ def run_selftest():
         _inject_trailers(d, ["Signed-off-by: Claude <noreply@anthropic.com>"])
         rc, out = _run_gate([d, "--tree", tree] + common)
         expect("neg/ai-sob", rc, out, 1, must=("[FAIL] G4", "不得自加 SoB"))
+
+        # 3b) 裸模型名单 token SoB（非 AI 域）→ 仍 FAIL G4（不得因躲人名误伤而漏检）
+        d = _make_fixture(os.path.join(tmp, "ai-sob-bare"), [
+            {"msg": "soc: foo: add driver\n\nAdd driver.",
+             "files": {"drivers/soc/foo.c": GOOD_DRIVER}}], cover=False, base=False)
+        _inject_trailers(d, ["Signed-off-by: Claude <claude@example.com>"])
+        rc, out = _run_gate([d, "--tree", tree] + common)
+        expect("neg/ai-sob-bare-model", rc, out, 1, must=("[FAIL] G4", "不得自加 SoB"))
 
         # 4) binding 未拆（同一枚里 binding + driver）→ FAIL L1
         d = _make_fixture(os.path.join(tmp, "bind-mixed"), [
@@ -1452,6 +1529,53 @@ def run_selftest():
         env = dict(os.environ, FAKE_DT_MODE="binding-fail")
         rc, out = _run_gate([d_bind, "--tree", fake_tree] + dt_common, env=env)
         expect("neg/dt-binding-check-fail", rc, out, 1, must=("[FAIL] G1",))
+
+        # 30) P2-2：人名 Claude Dubois / Gemini Liu 不得误判 AI 自加 SoB
+        d = _make_fixture(os.path.join(tmp, "ai-human-names"), [
+            {"msg": "soc: foo: add driver\n\nAdd driver.",
+             "files": {"drivers/soc/foo.c": GOOD_DRIVER}}], cover=False, base=False)
+        _inject_trailers(d, ["Signed-off-by: Claude Dubois <claude.dubois@example.org>",
+                             "Signed-off-by: Gemini Liu <gem@example.com>"])
+        rc, out = _run_gate([d, "--tree", tree] + common)
+        expect("pos/ai-human-names", rc, out, 0, must=("[N/A] G4",),
+               must_not=("[FAIL] G4", "[WARN] G4", "[PASS] G4"))
+
+        # 31) P2-2：主线平台名 gemini 在正文不得触发 G4 WARN
+        d = _make_fixture(os.path.join(tmp, "gemini-platform"), [
+            {"msg": "arm: gemini: convert to platform remove callback returning void\n\n"
+                    "The gemini platform uses a single clock and no remove callback.",
+             "files": {"drivers/soc/foo.c": GOOD_DRIVER}}], cover=False, base=False)
+        rc, out = _run_gate([d, "--tree", tree] + common)
+        expect("pos/gemini-platform-name", rc, out, 0, must=("[N/A] G4",),
+               must_not=("[WARN] G4", "[FAIL] G4"))
+
+        # 32) P2-2：粘连词 CodexBot 仍判 AI 自加 SoB → FAIL G4
+        d = _make_fixture(os.path.join(tmp, "ai-codexbot"), [
+            {"msg": "soc: foo: add driver\n\nAdd driver.",
+             "files": {"drivers/soc/foo.c": GOOD_DRIVER}}], cover=False, base=False)
+        _inject_trailers(d, ["Signed-off-by: CodexBot <bot@example.com>"])
+        rc, out = _run_gate([d, "--tree", tree] + common)
+        expect("neg/ai-glued-codexbot", rc, out, 1, must=("[FAIL] G4", "不得自加 SoB"))
+
+        # 33) P2-3：.dtsi 板级映射扫 include 它的全部板（非只 elden）
+        fake_tree_multi = _fake_dt_tree(os.path.join(tmp, "fake-dt-multi"),
+                                        extra_boards=("sm8750-mtp", "sm8750-qrd"))
+        rc, out = _run_gate([d_dtsi, "--tree", fake_tree_multi] + dt_common)
+        expect("good/dt-dtsi-include-scan", rc, out, 0,
+               must=("[PASS] L3", "qcom/sm8750-lenovo-elden.dtb",
+                     "qcom/sm8750-mtp.dtb", "qcom/sm8750-qrd.dtb"),
+               must_not=("[N/A] L3",))
+
+        # 34) P2-4：binding + 未映射 DT 同系列 → G1 仍真跑（不漏印 G1 行）
+        d_bind_unmapped = _make_fixture(os.path.join(tmp, "dt-bind-unmapped"), [
+            {"msg": "dt-bindings: foo: add bar device\n\nAdd binding.",
+             "files": {"Documentation/devicetree/bindings/foo/bar.yaml": GOOD_YAML}},
+            {"msg": "arm: dts: foo: add board node\n\nAdd node.",
+             "files": {"arch/arm/boot/dts/vendor/foo.dts":
+                       "// SPDX-License-Identifier: GPL-2.0-only\n/dts-v1/;\n"}}])
+        rc, out = _run_gate([d_bind_unmapped, "--tree", fake_tree] + dt_common)
+        expect("neg/dt-binding-unmapped-dts", rc, out, 2,
+               must=("[SKIP] L3", "[PASS] G1"))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
