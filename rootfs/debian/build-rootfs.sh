@@ -156,7 +156,7 @@ say "4 覆盖 stage-debian（固件/模块/用户态/单元/init）"
 #     `/lib -> usr/lib` 这个符号链接**替换成真目录** ⇒ `/lib/ld-linux-aarch64.so.1` 消失 ⇒
 #     此后 chroot 里所有 arm64 程序都跑不了（报 `qemu-aarch64: Could not open '/lib/ld-linux…'`）。
 #   --chown=root:root：overlay 是普通用户建的，`rsync -a` 会把属主原样带进目标根。
-rsync -aHAX --numeric-ids --keep-dirlinks "$STAGE/" "$ROOTDIR/" \
+rsync -aHAX --numeric-ids --chown=root:root --keep-dirlinks "$STAGE/" "$ROOTDIR/" \
 	|| die "rsync overlay 失败"
 # overlay/rsync without --delete leaves host-pointing build symlink in module tree; drop it
 find "$ROOTDIR/usr/lib/modules" -maxdepth 2 -name build -type l -delete 2>/dev/null || true

@@ -24,6 +24,8 @@
 | 主机 | `xuqianhui`（Ubuntu 26.04；旧文档里的 `5700g-x8664` 是历史名，2026-11 起不再使用），交叉链 gcc-15 / avbtool / mkbootimg / dtc 齐；设备地址 USB-NCM `192.168.7.1` |
 | 设备访问（2026-11-08 补全） | **两个账户都已装主机公钥（`~/.ssh/id_rsa`）** ⇒ 不会因「忘了用 root」误判设备离线：`ssh elden` = 用户 `xuqianhui1001`（属 `sudo`，`sudo -n` 免密）/ `ssh elden-root` = `root`（别名在主机 `~/.ssh/config`）。`sshd`：`PubkeyAuthentication yes`、`PasswordAuthentication yes`、`PermitRootLogin prohibit-password`。Android 槽时走 `adb`（`10AF5J0FHQ0039G`），Linux 槽跑 `sshd` |
 
+- 2026-12-19 事故：Denial 根的 setuid/setgid 被构建脚本 `chown -R` 清掉（`sudo` 报必须设 setuid 位），设备已按 tar 基线恢复、脚本加属性门 → `reports/denial-rootfs-suid-strip-20261219.md`。
+
 ### 1.1a 面板熄屏的 SSH 唤醒（2026-11-26 加）
 
 - **判据**：idle 熄屏时 `dpms=On` / `bl_power=0` / `status=connected` **三条 sysfs 全指向「亮」**，`adb screencap` 也可能返回成功图（140 KB）⇒ **唯一判据 = 合成器出帧**（`grim` 成功且 PNG > 60 KB）。详见 `PITFALLS #735`。

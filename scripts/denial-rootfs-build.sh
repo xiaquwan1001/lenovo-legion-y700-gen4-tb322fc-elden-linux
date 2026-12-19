@@ -24,6 +24,27 @@ REPO=$ROOT
 say() { printf '[denial-rootfs %s] %s\n' "$(date +%H:%M:%S)" "$*"; }
 die() { printf '[denial-rootfs] FATAL %s\n' "$*" >&2; exit 1; }
 
+# chown(2) 会清掉非目录文件的 SUID/SGID 位与 security.capability（即使是 root 对同主同组 chown，
+# 2026-12-19 在设备上实测：`chown root:root` 后 4755 → 0755）。对已有 rootfs/overlay 做 chown 时，
+# 先快照 s 位模式与 file caps，chown 后再原样恢复。
+chown_keep_bits() {
+	local owner=$1 dir=$2 snap capsnap mode p caps line
+	snap=$(mktemp) || return 1
+	capsnap=$(mktemp) || { rm -f "$snap"; return 1; }
+	find "$dir" -xdev ! -type l -perm /6000 -printf '%m\t%p\0' > "$snap" 2>/dev/null || true
+	getcap -r "$dir" 2>/dev/null > "$capsnap" || true
+	if ! chown -R "$owner" "$dir"; then rm -f "$snap" "$capsnap"; return 1; fi
+	while IFS=$'\t' read -r -d '' mode p; do
+		[ -e "$p" ] && chmod "$mode" "$p" 2>/dev/null || true
+	done < "$snap"
+	while IFS= read -r line; do
+		[ -n "$line" ] || continue
+		p=${line% *}; caps=${line##* }
+		[ -e "$p" ] && setcap "$caps" "$p" 2>/dev/null || true
+	done < "$capsnap"
+	rm -f "$snap" "$capsnap"
+}
+
 do_build() {
 	local from=${1:-0}
 	say "stage build: debootstrap trixie + apt install $(grep -c . "$APTLIST") pkgs (from=$from)"
@@ -37,7 +58,7 @@ do_build() {
 		cp -a "$SM/lib/." "$SM/usr/lib/" || die "merge lib failed"
 		rm -rf "$SM/lib"
 	fi
-	chown -R root:root "$SM" || die "chown stage failed"
+	chown_keep_bits root:root "$SM" || die "chown stage failed"
 	# /init truth = initramfs/init (MANIFEST files/init is stale)
 	cp -a "$ROOT/initramfs/init" "$SM/init" || die "copy init failed"
 	# drop build symlink pointing at host kernel tree (fails build gate)
@@ -265,6 +286,10 @@ EOF2
 	done
 	ln -sfn /usr/lib/systemd/system/greetd.service "$R/etc/systemd/system/display-manager.service"
 
+	# 非 root ping：Debian 靠 linux-sysctl-defaults 提供 ping_group_range；本根未装该包，直接落 sysctl.d
+	mkdir -p "$R/etc/sysctl.d"
+	printf 'net.ipv4.ping_group_range = 0 2147483647\n' > "$R/etc/sysctl.d/99-elden-ping.conf"
+
 	# drop host-specific state
 	rm -f "$R/etc/elden-soft-render"
 	chroot "$R" /bin/sh -c 'rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* /tmp/* /var/tmp/*' || true
@@ -273,18 +298,76 @@ EOF2
 }
 
 do_fixown() {
-	say "fix ownership: system files root:root, home user 1001"
+	say "fix ownership: overlay uid/gid 1000 -> root:root (keep suid/sgid/caps and system groups)"
 	[ -d "$R" ] || die "rootfs missing"
-	chown -R root:root "$R" || die "chown root files failed"
+	# 不能 `chown -R root:root "$R"`：会让 sudo/su/passwd/... 的 s 位全丢、清掉 gst-ptp-helper 的
+	# file caps，还会盖掉 shadow/mail/messagebus/_ssh/systemd-journal 等系统属组。
+	# 只修宿主 overlay 带进来的 uid/gid 1000；先快照全树 s 位与 caps，修完恢复。
+	local snap capsnap mode p caps line
+	snap=$(mktemp) || die "mktemp failed"
+	capsnap=$(mktemp) || die "mktemp failed"
+	find "$R" -xdev ! -type l -perm /6000 -printf '%m\t%p\0' > "$snap" 2>/dev/null || true
+	getcap -r "$R" 2>/dev/null > "$capsnap" || true
+	local -a bad=()
+	while IFS= read -r -d '' p; do bad+=("$p"); done < <(
+		find "$R" -xdev -path "$R/home" -prune -o \( -uid 1000 -o -gid 1000 \) -print0 2>/dev/null
+	)
+	if [ "${#bad[@]}" -gt 0 ]; then
+		chown root:root "${bad[@]}" || { rm -f "$snap" "$capsnap"; die "chown root files failed"; }
+	fi
 	if [ -d "$R/home/xuqianhui1001" ]; then chown -R 1001:1001 "$R/home/xuqianhui1001" || true; fi
 	# keep user-owned runtime dir if any
 	[ -d "$R/var/lib/elden-sensors-registry" ] && chown 1001:1001 "$R/var/lib/elden-sensors-registry" || true
+	while IFS=$'\t' read -r -d '' mode p; do
+		[ -e "$p" ] && chmod "$mode" "$p" 2>/dev/null || true
+	done < "$snap"
+	while IFS= read -r line; do
+		[ -n "$line" ] || continue
+		p=${line% *}; caps=${line##* }
+		[ -e "$p" ] && setcap "$caps" "$p" 2>/dev/null || true
+	done < "$capsnap"
+	rm -f "$snap" "$capsnap"
 }
 
 do_image() {
 	say "stage image"
 	local d
 	for d in proc sys dev/pts dev; do umount "$R/$d" 2>/dev/null || true; done
+	# 门：出镜像前核 setuid/setgid 与关键属组/模式（2026-12-19 实测被 chown 清过一轮）
+	local _bad=0 _spec _wm _wu _wg _rel _uid _gid _gm _gu _gg
+	uid_of() { awk -F: -v n="$1" '$1==n{print $3; exit}' "$R/etc/passwd"; }
+	gid_of() { awk -F: -v n="$1" '$1==n{print $3; exit}' "$R/etc/group"; }
+	for _spec in \
+		"4755 root root usr/bin/sudo" \
+		"4755 root root usr/bin/su" \
+		"4755 root root usr/bin/passwd" \
+		"4755 root root usr/bin/mount" \
+		"4755 root root usr/bin/umount" \
+		"4755 root root usr/bin/chsh" \
+		"4755 root root usr/bin/chfn" \
+		"4755 root root usr/bin/gpasswd" \
+		"4755 root root usr/bin/newgrp" \
+		"4755 root root usr/bin/fusermount3" \
+		"4755 root root usr/libexec/lxc/lxc-user-nic" \
+		"4755 root root usr/lib/polkit-1/polkit-agent-helper-1" \
+		"4755 root root usr/lib/openssh/ssh-keysign" \
+		"4754 root messagebus usr/lib/dbus-1.0/dbus-daemon-launch-helper" \
+		"2755 root shadow usr/bin/chage" \
+		"2755 root shadow usr/bin/expiry" \
+		"2755 root shadow usr/sbin/unix_chkpwd" \
+		"2755 root _ssh usr/bin/ssh-agent" \
+		"640 root shadow etc/shadow" \
+		"2775 root mail var/mail"; do
+		read -r _wm _wu _wg _rel <<<"$_spec"
+		[ -e "$R/$_rel" ] || continue
+		_uid=$(uid_of "$_wu"); _gid=$(gid_of "$_wg")
+		read -r _gm _gu _gg <<<"$(stat -c '%a %u %g' "$R/$_rel")"
+		if [ "$_gm" != "$_wm" ] || [ "$_gu" != "$_uid" ] || [ "$_gg" != "$_gid" ]; then
+			echo "[denial-rootfs] GATE-FAIL $_rel: $_gm $_gu:$_gg != $_wm $_uid:$_gid ($_wu:$_wg)" >&2
+			_bad=$((_bad + 1))
+		fi
+	done
+	[ "$_bad" = 0 ] || die "rootfs 属性门失败（$_bad 项）：查是否有 chown/rsync 吃掉 setuid/setgid/属组"
 	local used_mb img_mb img
 	used_mb=$(du -sm --exclude=proc --exclude=sys --exclude=dev "$R" | cut -f1)
 	# headroom 2 GiB, round up to 1 GiB, min 6 GiB

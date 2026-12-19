@@ -15,7 +15,13 @@
 > ③ **门禁拆分**：唯一子代理把单体门拆成 `gates/{a,b,c}.sh` + `_common.sh` + 薄调度器，`round-gate-split --check` rc=0、`--all` rc=0、删入口阴性对照 rc=1。
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-18 23:5x CST（**Denial Mobile 能力补回**；上一条 = 2026-12-18 19:2x CST Linux 根重建方案 + Denial 生态评估））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-19 09:0x CST（**Denial rootfs setuid 修复**；上一条 = 2026-12-18 23:5x CST Denial Mobile 能力补回））
+> **★ 2026-12-19 09:0x CST（Denial rootfs setuid/setgid 被 `chown -R` 清掉 → sudo 不可用）**：
+> 根因 = `scripts/denial-rootfs-build.sh` 的 `do_fixown` 全树 `chown -R root:root`（`chown` 清 s 位与 file caps，并盖掉 shadow/mail/messagebus 等属组）；
+> 设备 live 已按 21:20 tar 基线恢复 38 项（18 个 s 位 + 属组 + `/init`）+ gst-ptp-helper cap + ping sysctl drop-in；
+> 验收：`sudo -n id` uid=0、`ping` rc=0、suid=19、`systemctl --failed`=0。脚本已改安全 chown + `do_image` 20 项属性门；
+> `out/denial-rootfs/rootfs-denial-trixie-20261218.ext4.img` 已修补（sha `5d7af0fc…`，sparse `c4f32992…`）。报告 `reports/denial-rootfs-suid-strip-20261219.md`；
+> 余 = 主机 `/opt/elden/denial-rootfs` 树需 `sudo bash /tmp/fix-host-denial-rootfs.sh`（或全量重建）。
 > **★ 2026-12-18 23:5x CST（Denial Mobile 能力补回：传感器/中文输入法/Vulkan 根治/droidloom 67/x86-Steam）**：
 > ① **Vulkan 段错误根治**：根因 = Turnip `tu_memory_emit_report()` 在 `VK_EXT_device_memory_report` + lazy memory（`mem->bo==NULL`）解引用（`tu_device.cc:3570`）；自实现 backport（Mesa main 同源 `78f9b71d` / MR !42828）上机 PASS：`vulkan_frames=100 gles_frames=0`、`Outputs 1/1 active`、`grim` 3.5 MB、无 SIGSEGV；`/etc/denial/session.conf` 已去 `DENIAL_NO_VULKAN=1`。报告 `reports/denial-vulkan-fix-20261218.md`（前序 `reports/denial-vulkan-20261218.md`、补丁 `patches/userland/mesa-turnip-lazy-memory-report-20261218/`），已回帖 `denialwm/denial#392`（comment-7845672539，`upstream-gate check` rc=0）。
 > ② **中文输入法**：fcitx5 用户服务 + rime-luna-pinyin + profile `DefaultIM=rime`；uinput 真键盘 `nihao`→`你好`（`e4 bd a0 e5 a5 bd 0a`）；报告 `reports/denial-ime-20261218.md`（入口 `scripts/denial-ime-harden.sh`）。

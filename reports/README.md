@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1691
+- 报告总数：1692
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -40,11 +40,11 @@
 | `osk` | 13 | `osk-code-logic-r73-20261210.md` |
 | `sensors` | 13 | `sensors-path-r93-20261213.md` |
 | `comm` | 12 | `comm-monitor-r126-20261217.md` |
+| `denial` | 11 | `denial-rootfs-suid-strip-20261219.md` |
 | `dwc3` | 11 | `dwc3-v18-host-role-test-plan-20261218.md` |
 | `kernel` | 11 | `kernel-delta-r96-20261213.md` |
 | `send` | 11 | `send-gate-audit-20261212.md` |
 | `camera` | 10 | `camera-frame-r76-20261211.md` |
-| `denial` | 10 | `denial-droidloom-20261218.md` |
 | `m6` | 10 | `m6-merged-check-20261212.md` |
 | `t136` | 10 | `t136-anim-strategy-r122-20261217.md` |
 | `t84` | 10 | `t84-guido-r59-fork-corrupt-20261208.md` |
@@ -1331,6 +1331,20 @@
 - `comm-track-20261130.md` — D10 通信跟踪 · 2026-11-30（常设 lane，**只读一轮：零投递 / 零回帖 / 零 commit**）
 - `comm-triage-20261127.md` — 通信复扫 D10（2026-11-26T05:55Z → ≈22:0xZ）— 只读
 
+## `denial`（11）
+
+- `denial-rootfs-suid-strip-20261219.md` — Denial rootfs setuid/setgid 被 `chown -R` 吃掉：sudo 不可用（2026-12-19）
+- `denial-droidloom-20261218.md` — Denial Mobile 补装 droidloom 67（Debian trixie 根，2026-12-18）
+- `denial-ecosystem-findings-20261218.md` — Denial 生态调研与对本项目价值评估（2026-12-18）
+- `denial-ime-20261218.md` — Denial Mobile 中文输入法（IME）链路实测与打通（2026-12-18，lane I）
+- `denial-layout-20261218.md` — Denial 线分区布局与 label 规划（2026-12-18，已上机写入 · 含 Limbus 最小安卓保留）
+- `denial-line-elden-plan-20261218.md` — Denial 线：elden 按 Denial Mobile 形状重建与上游设备支持（2026-12-18 立）
+- `denial-mobile-elden-20261218.md` — Denial Mobile on elden：vk212 + Debian trixie 根会话/硬件验收与收尾（2026-12-18）
+- `denial-sensors-20261218.md` — Denial Mobile 传感器 / 自动旋转（lane S）— 2026-12-18
+- `denial-vulkan-20261218.md` — Denial Vulkan 段错误：取证（core/backtrace）+ 单变量缓解（2026-12-18）
+- `denial-vulkan-fix-20261218.md` — Denial Vulkan 段错误根治：Turnip lazy-memory + VK_EXT_device_memory_report 空指针（2026-12-18）
+- `denial-x86-20261218.md` — Denial Mobile x86/Steam 游戏通道安装与实测（2026-12-18）
+
 ## `dwc3`（11）
 
 - `dwc3-v18-host-role-test-plan-20261218.md` — dwc3 v18 host role 实测准备（2026-12-18）
@@ -1385,19 +1399,6 @@
 - `camera-linux-vk127-20261018.md` — Linux 侧相机在 7.3 vk127 上出流成功 + 冷起无桌面（greetd 崩）修复（2026-10-18）
 - `camera-ae-helper-20261017.md` — 相机 AE 上游正解落地：libcamera sensor helper（s5kjns / gc08a8）
 - `camera-vk127-20261017.md` — 相机在 vk127（M1-7.3 重放线）上跑通 + 容器侧 camera provider 缺口
-
-## `denial`（10）
-
-- `denial-droidloom-20261218.md` — Denial Mobile 补装 droidloom 67（Debian trixie 根，2026-12-18）
-- `denial-ecosystem-findings-20261218.md` — Denial 生态调研与对本项目价值评估（2026-12-18）
-- `denial-ime-20261218.md` — Denial Mobile 中文输入法（IME）链路实测与打通（2026-12-18，lane I）
-- `denial-layout-20261218.md` — Denial 线分区布局与 label 规划（2026-12-18，已上机写入 · 含 Limbus 最小安卓保留）
-- `denial-line-elden-plan-20261218.md` — Denial 线：elden 按 Denial Mobile 形状重建与上游设备支持（2026-12-18 立）
-- `denial-mobile-elden-20261218.md` — Denial Mobile on elden：vk212 + Debian trixie 根会话/硬件验收与收尾（2026-12-18）
-- `denial-sensors-20261218.md` — Denial Mobile 传感器 / 自动旋转（lane S）— 2026-12-18
-- `denial-vulkan-20261218.md` — Denial Vulkan 段错误：取证（core/backtrace）+ 单变量缓解（2026-12-18）
-- `denial-vulkan-fix-20261218.md` — Denial Vulkan 段错误根治：Turnip lazy-memory + VK_EXT_device_memory_report 空指针（2026-12-18）
-- `denial-x86-20261218.md` — Denial Mobile x86/Steam 游戏通道安装与实测（2026-12-18）
 
 ## `m6`（10）
 
