@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1702
+- 报告总数：1708
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -14,11 +14,11 @@
 | `droidloom` | 81 | `droidloom-67-land-r128-20261217.md` |
 | `upstream` | 60 | `upstream-clean-check-20261217.md` |
 | `atl` | 47 | `atl-desktop-r126-20261217.md` |
-| `phosh` | 35 | `phosh-1563-guidog-audit-20261218.md` |
+| `phosh` | 36 | `phosh-mobian-return-prep-20261219.md` |
 | `limbus` | 33 | `limbus-rootcap-baseline-r127-20261217.md` |
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
-| `android` | 28 | `android-aslot-process-regression-20261218.md` |
+| `android` | 29 | `android-line-history-retrospective-20261219.md` |
 | `mobian` | 26 | `mobian-7.3-quilt-pack-r73-20261210.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `device` | 24 | `device-tests-r133-20261218.md` |
@@ -31,6 +31,7 @@
 | `gunyah` | 20 | `gunyah-daily-line-20261126.md` |
 | `round` | 19 | `round-134-summary-20261219.md` |
 | `bot` | 16 | `bot-review-triage-r85-20261212.md` |
+| `denial` | 15 | `denial-issues-20261219.md` |
 | `m1` | 15 | `m1-u6-pas-dtbfw-leak-20261027.md` |
 | `aw88461` | 14 | `aw88461-h45-exec-r84-20261212.md` |
 | `ime` | 14 | `ime-candidates-sjd-20261202.md` |
@@ -40,7 +41,6 @@
 | `m3` | 13 | `m3-dts-merged-check-r79-20261211.md` |
 | `osk` | 13 | `osk-code-logic-r73-20261210.md` |
 | `sensors` | 13 | `sensors-path-r93-20261213.md` |
-| `denial` | 11 | `denial-rootfs-suid-strip-20261219.md` |
 | `dwc3` | 11 | `dwc3-v18-host-role-test-plan-20261218.md` |
 | `kernel` | 11 | `kernel-delta-r96-20261213.md` |
 | `send` | 11 | `send-gate-audit-20261212.md` |
@@ -712,8 +712,9 @@
 - `atl-pthread-0xd8-20261205.md` — ATL 残留 `fault addr 0xd8` 定因：libunity 的 swappy 记录空实现 → `bionic_pthread_mutex_lock` 读 `mutex->glibc`
 - `atl-vulkan-wsi-20261205.md` — ATL 真墙③ Vulkan WSI：定因到 file:line + `sample_unity` 跨过（2026-12-05，第十九轮 lane b）
 
-## `phosh`（35）
+## `phosh`（36）
 
+- `phosh-mobian-return-prep-20261219.md` — phosh+mobian 回归接续备料（2026-12-19，只读整理）
 - `phosh-1563-guidog-audit-20261218.md` — phosh !1563：guidog note 2969324 判读（「是否我们做错了」）— 2026-12-18
 - `phosh-gtk4-1563-ci-fix-20261218.md` — phosh !1563 fork 分支 `gtk4-1563-rebase`：失败 pipeline 修复 + 推送（2026-12-18）
 - `phosh-gtk4-route-map-20261218.md` — phosh GTK4：上游路线地图 + 选线预检（2026-12-18）
@@ -858,8 +859,9 @@
 - `t82-pure-upstream-gate-20261201.md` — T82 第一件：纯上游 schema 下板级 DTS 诊断数门（落地报告）
 - `t82-send-preflight-20261201.md` — T82 send-preflight 落地报告（2026-12-01）
 
-## `android`（28）
+## `android`（29）
 
+- `android-line-history-retrospective-20261219.md` — 安卓线历史复盘：为什么安卓线历史上多次出问题（2026-12-19，只读整理）
 - `android-aslot-process-regression-20261218.md` — 安卓 a 槽专线流程退化复盘（2026-12-18 三会话）
 - `android-aslot-rawdump-rootcause-20261218.md` — 安卓 a 槽崩溃真因：rawdump 内含完整 Android 内核 panic（2026-12-18 专线第一段落）
 - `android-linux-destroyed-20261218.md` — 平板现有 Linux 系统被安卓恢复会话破坏：证据汇总（2026-12-18）
@@ -1187,6 +1189,24 @@
 - `bot-review-backlog-triage-20261202.md` — 历史机器人评审清账（sashiko/lkp 未登记项三态判定）— 2026-12-02
 - `bot-review-check-fix-20261202.md` — `scripts/bot-review-check.py` 三处缺陷修复（2026-12-02）
 
+## `denial`（15）
+
+- `denial-issues-20261219.md` — Denial/Droidloom 体验反馈提 issue（2026-12-19）
+- `denial-k1-port-20261219.md` — Denial PR 线 K0/K1 进展：linux-perpetua elden 设备端口（2026-12-19）
+- `denial-pr-prep-20261219.md` — Denial（denialwm）elden 开箱即用支持：PR/issue 备料整理（2026-12-19）
+- `denial-rootfs-suid-strip-20261219.md` — Denial rootfs setuid/setgid 被 `chown -R` 吃掉：sudo 不可用（2026-12-19）
+- `denial-step2-r135-20261219.md` — Denial Step2 r135（2026-12-19 15:47–15:57 CST）：回滚到 vk212 + nohandoff 对照件上机（仍挂死）+ 下一批离线诊断件
+- `denial-droidloom-20261218.md` — Denial Mobile 补装 droidloom 67（Debian trixie 根，2026-12-18）
+- `denial-ecosystem-findings-20261218.md` — Denial 生态调研与对本项目价值评估（2026-12-18）
+- `denial-ime-20261218.md` — Denial Mobile 中文输入法（IME）链路实测与打通（2026-12-18，lane I）
+- `denial-layout-20261218.md` — Denial 线分区布局与 label 规划（2026-12-18，已上机写入 · 含 Limbus 最小安卓保留）
+- `denial-line-elden-plan-20261218.md` — Denial 线：elden 按 Denial Mobile 形状重建与上游设备支持（2026-12-18 立）
+- `denial-mobile-elden-20261218.md` — Denial Mobile on elden：vk212 + Debian trixie 根会话/硬件验收与收尾（2026-12-18）
+- `denial-sensors-20261218.md` — Denial Mobile 传感器 / 自动旋转（lane S）— 2026-12-18
+- `denial-vulkan-20261218.md` — Denial Vulkan 段错误：取证（core/backtrace）+ 单变量缓解（2026-12-18）
+- `denial-vulkan-fix-20261218.md` — Denial Vulkan 段错误根治：Turnip lazy-memory + VK_EXT_device_memory_report 空指针（2026-12-18）
+- `denial-x86-20261218.md` — Denial Mobile x86/Steam 游戏通道安装与实测（2026-12-18）
+
 ## `m1`（15）
 
 - `m1-u6-pas-dtbfw-leak-20261027.md` — U6 终审：`qcom_q6v5_pas` 的 DTB 固件在成功路径泄漏（D6 丢弃依据被推翻）
@@ -1335,20 +1355,6 @@
 - `sensors-ssc-restored-20261127.md` — ★ 传感器回来了：主线 Linux 上 SSC 三属性全 true + `ssccli` 出真值（2026-11-27 收口）
 - `sensors-692-backport-test-20261126.md` — 工单 S2 — fastrpc SENSORS_PD 回移试验核（传感器 #692 根因假设检验）· 2026-11-26
 - `sensors-hexagonrpcd-20261126.md` — 工单 S：`hexagonrpcd -s` 开机即硬崩的根因分析与落地路线（2026-11-26）
-
-## `denial`（11）
-
-- `denial-rootfs-suid-strip-20261219.md` — Denial rootfs setuid/setgid 被 `chown -R` 吃掉：sudo 不可用（2026-12-19）
-- `denial-droidloom-20261218.md` — Denial Mobile 补装 droidloom 67（Debian trixie 根，2026-12-18）
-- `denial-ecosystem-findings-20261218.md` — Denial 生态调研与对本项目价值评估（2026-12-18）
-- `denial-ime-20261218.md` — Denial Mobile 中文输入法（IME）链路实测与打通（2026-12-18，lane I）
-- `denial-layout-20261218.md` — Denial 线分区布局与 label 规划（2026-12-18，已上机写入 · 含 Limbus 最小安卓保留）
-- `denial-line-elden-plan-20261218.md` — Denial 线：elden 按 Denial Mobile 形状重建与上游设备支持（2026-12-18 立）
-- `denial-mobile-elden-20261218.md` — Denial Mobile on elden：vk212 + Debian trixie 根会话/硬件验收与收尾（2026-12-18）
-- `denial-sensors-20261218.md` — Denial Mobile 传感器 / 自动旋转（lane S）— 2026-12-18
-- `denial-vulkan-20261218.md` — Denial Vulkan 段错误：取证（core/backtrace）+ 单变量缓解（2026-12-18）
-- `denial-vulkan-fix-20261218.md` — Denial Vulkan 段错误根治：Turnip lazy-memory + VK_EXT_device_memory_report 空指针（2026-12-18）
-- `denial-x86-20261218.md` — Denial Mobile x86/Steam 游戏通道安装与实测（2026-12-18）
 
 ## `dwc3`（11）
 

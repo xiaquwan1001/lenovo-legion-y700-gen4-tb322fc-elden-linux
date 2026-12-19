@@ -1,0 +1,18 @@
+{
+  "label": "denial-step2-nohandoff-20261219",
+  "ts": "2026-12-19T07:56:20Z",
+  "vk": "",
+  "image": "out/denial-step2-20261219/boot_b-elden-step2-nohandoff-signed.img",
+  "image_sha256": "e5b6732174acd352451f522881d2cc70b55e1d0267910d94878d81c21f04c410",
+  "manifest": "",
+  "kernel_uts": "",
+  "kernel_payload_sha256": "",
+  "config_sha256": "",
+  "dtb_packed_sha256": "",
+  "reset_type": "cold",
+  "deploy": "none",
+  "probe": "none",
+  "verdict": "NOROUTE：仅背光；reboot 后 253s 内宿主机无任何 USB 枚举、SSH 不回（nohandoff 对照件仍挂死 ⇒ 挂点与 handoff own_tree/setup_fdt_handoff 换树路径无关）",
+  "log_dir": "out/denial-step2-20261219/r135",
+  "note": "设备软路径进 BL（9s）→ fastboot flash boot_b boot_b-elden-step2-nohandoff-signed.img sha e5b67321… 写入 OKAY → reboot；观察 253s usb 列表无 18d1/05c6/ACM，SSH 不通；同轮对照回滚件 vk212 21s SSH 上线；设备停挂在该件，需物理进 BL 后刷回滚件"
+}

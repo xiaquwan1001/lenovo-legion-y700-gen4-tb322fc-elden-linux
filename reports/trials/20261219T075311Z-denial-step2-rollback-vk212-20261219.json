@@ -1,0 +1,18 @@
+{
+  "label": "denial-step2-rollback-vk212-20261219",
+  "ts": "2026-12-19T07:53:11Z",
+  "vk": "vk212",
+  "image": "out/denial-step2-20261219/boot_b-rollback-vk212.img",
+  "image_sha256": "d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41",
+  "manifest": "",
+  "kernel_uts": "",
+  "kernel_payload_sha256": "",
+  "config_sha256": "",
+  "dtb_packed_sha256": "",
+  "reset_type": "cold",
+  "deploy": "none",
+  "probe": "none",
+  "verdict": "PASS：fastboot flash boot_b 回滚件 → reboot → 21s SSH 上线，uname 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb，读回 boot_b sha=d7265948…",
+  "log_dir": "out/denial-step2-20261219/r135",
+  "note": "回滚恢复；写前探针 product=elden_prc_wifi；写后读回 sha 与本地件一致（设备侧 dd iflag=direct）"
+}
