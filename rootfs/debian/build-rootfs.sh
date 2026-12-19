@@ -40,7 +40,7 @@ STAGE=${STAGE:-$ROOT/out/stage-debian}
 APTLIST=${APTLIST:-$ROOT/rootfs/debian/apt-list.txt}
 OUT=${OUT:-$ROOT/out/debian}
 # 最小档旋钮（空/0 = 老行为，桌面根）
-ROOTSPEC=${ROOTSPEC:-LABEL=linux17}          # /etc/fstab 的根设备写法（最小档用 LABEL=linux）
+ROOTSPEC=${ROOTSPEC:-LABEL=linux17}          # /etc/fstab 的根设备写法（最小档/denial 新布局必须显式 LABEL=linux）
 SKIP_DESKTOP=${SKIP_DESKTOP:-0}              # 1 = 不建桌面用户、不跑 daily-baseline
 GATE_MIN=${GATE_MIN:-0}                      # 1 = 最小档门禁（不要求桌面件）
 IMG_MIB=${IMG_MIB:-}                         # 非空 = 出 ext4 镜像（MiB），不出 tar
@@ -97,7 +97,7 @@ if [ "$MODE" = dry ]; then
   5 基线配置：/etc/fstab（$ROOTSPEC / ext4）· hostname=elden · hosts · ssh-keygen -A · authorized_keys($SSH_PUB)
   6 depmod -b $ROOTDIR $UTS
   7 瘦身：apt-get clean · 清 /var/lib/apt/lists · /tmp
-  8 门禁：$([ "$GATE_MIN" = 1 ] && echo '最小档（arch/usr-merge/systemd/模块树/vermagic/tplg/sshd/fstab/无内核包）' || echo '桌面档（含桌面件与 fstab=linux17）')
+  8 门禁：$([ "$GATE_MIN" = 1 ] && echo '最小档（arch/usr-merge/systemd/模块树/vermagic/tplg/sshd/fstab/无内核包）' || echo "桌面档（含桌面件与 fstab=$ROOTSPEC）")
   9 umount；$(if [ -n "$IMG_MIB" ]; then echo "mke2fs -d -L ${ROOTSPEC#LABEL=} → $OUT/rootfs-minbase-<日期>.ext4.img (${IMG_MIB} MiB)"; else echo "tar -I 'zstd -3 -T0' → $OUT/elden-rootfs-<日期>.tar.zst"; fi)
   设备侧（GPT-minimal P2）：qdl write 0/90504 <img> → 上台 resize2fs → 刷 boot_b（cmdline elden_root=$ROOTSPEC）
 EOF
@@ -313,10 +313,10 @@ vm=$(modinfo -F vermagic "$ROOTDIR/lib/modules/$UTS/kernel/drivers/net/wireless/
 	&& o "输入法自启已配置（environment.d + fcitx5 user unit）" || b "输入法基线缺失"
 find "$ROOTDIR/usr/share/fonts" -name 'NotoSansCJK*' -print -quit 2>/dev/null | grep -q . && o "CJK 字体在" || b "缺 CJK 字体（中文全是豆腐块）"
 [ -f "$ROOTDIR/usr/share/qcom/sm8750/LENOVO/TB322FC/sensors/sns_reg.conf" ] && o "传感器 DSP 树在" || b "缺传感器 DSP 树"
-# 判据看**活行**（注释里提到 linux18 是说明，不算违规）
-grep -vE '^[[:space:]]*#' "$ROOTDIR/etc/fstab" | grep -q 'LABEL=linux17' \
-	&& ! grep -vE '^[[:space:]]*#' "$ROOTDIR/etc/fstab" | grep -q 'linux18' \
-	&& o "fstab 只指向 linux17（活行里没有 linux18）" || b "fstab 有问题"
+# 判据看**活行**（注释里提到 linux18 是说明，不算违规）；根设备名由 ROOTSPEC 统一决定（新布局 denial 分区 = LABEL=linux）
+grep -vE '^[[:space:]]*#' "$ROOTDIR/etc/fstab" | grep -qF "$ROOTSPEC" \
+	&& ! grep -vE '^[[:space:]]*#' "$ROOTDIR/etc/fstab" | grep -qE 'LABEL=linux17|linux18' \
+	&& o "fstab 根 = $ROOTSPEC（活行里没有 linux17/linux18）" || b "fstab 有问题（根应为 $ROOTSPEC）"
 [ -L "$ROOTDIR/etc/systemd/system/multi-user.target.wants/qbootctl.service" ] && o "qbootctl 已 enable" || b "qbootctl 未 enable"
 [ -L "$ROOTDIR/etc/systemd/system/display-manager.service" ] && o "display-manager → greetd" || b "display-manager 缺失"
 dpkg-query --admindir="$ROOTDIR/var/lib/dpkg" -W linux-image-'*' 2>/dev/null | grep -q . && b "装进了 Debian 内核包" || o "未装任何 Debian 内核包"

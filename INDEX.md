@@ -16,6 +16,11 @@
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
 ## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-19 17:0x CST（离开 Denial Mobile：设备已刷回回滚件恢复 vk212（14 s SSH，`uname -r`=7.4.0-rc6-…g0c176e8fd5eb，boot_b 读回 sha=`d7265948…`）；主线可复用经验 10 条已逐条核验留档 `reports/denial-mainline-lessons-20261219.md`；Denial 线停止推进、保持未 push；未外发））
+> **★ 2026-12-19 17:4x CST（r140：Denial 进度入库 + 完整 mobian+phosh 前置）**：
+> ① Denial 线已记录（`reports/denial-mobile-line-progress-20261219.md`，commit `3cb03658b8`）；
+> ② 设备只读备份（用户口径：再生件不备份）`out/denial-rootfs/backup-20261219/denial-device-state-20261219.tar.zst` 59,566,902 B sha `cc8d0d53…`（1480 条，仅非再生状态面；3 个关键件 sha 与设备逐字节 MATCH；`/home` 11G 与 `/root` 4G 跳过）；
+> ③ `versions/phosh-inservice-manifest-20261219.tsv`（5 件 fork 件 + mesa + vk212 内核/模块/回滚件 sha 全量对齐；现设备实测 trixie 原件 phoc 0.46.0-1 / phosh 0.46.0-3+deb13u1）；
+> ④ `rootfs/debian/build-rootfs.sh` 桌面档 fstab 门禁参数化（`ROOTSPEC=LABEL=linux`），dry-run rc=0；根真重建需 sudo（hub 会话 `sudo_exec` 不可用）⇒ 待用户主终端跑一条后台命令（见报告 §3）；回滚点核对发现 `denial-layout` 所引 `rollback/` 不存在，真回退表 = canonical GPT + `pre-write-*.bin`；本轮零写盘/零外发。报告 `reports/mobian-phosh-rebuild-r140-20261219.md`。
 > **★ 2026-12-19 17:3x CST（Denial Mobile 线进度记录落盘）**：进度总账 `reports/denial-mobile-line-progress-20261219.md`（§0 现态：SSH 可通、vk212、`/etc/debian_version`=13.8、`/` 22G/380G、`systemctl --failed`=1 `kdump-load.service`；G-D1 ✅ / G-D2 🟡 Step2 挂死未过 / G-D3 🟡 设备等价落地+phonewave 草稿 / G-D4 issue 7/7 已提、PR 0 投递；资产 sha 重算；交接 = phosh+mobian，先只读备份 Denial 根增量再重建根）；线收束保持未 push；零设备写/零外发。
 > **★ 2026-12-19 17:0x CST（Denial 线收束：主线经验逐条核验 + 离开 Denial Mobile）**：
 > ① **主线可复用经验核验**（`reports/denial-mainline-lessons-20261219.md`）：候选 10 条对主线 `~/src/qcom-for-next`（7.4-rc1 `1745cacf8`）原文逐条核验 = 直接成立 2（L1 提交拆分、L10 SoB/DCO）/ 需改述后成立 8（L2–L9）；Denial 私有契约单列不带走；

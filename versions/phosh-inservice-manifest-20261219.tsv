@@ -1,0 +1,21 @@
+# phosh+mobian 在役基线 manifest（2026-12-19，P3）
+# 来源：`reports/phosh-mobian-return-prep-20261219.md` §2.2 的 5 件在役 fork 件 + 内核/启动件；本轮逐件再算 sha256。
+# 口径：主机文件是唯一真源；安装到新 phosh 根时，自编替换发行版同名包必须 dpkg-divert + apt-mark hold（PITFALLS #654），
+#       并登记 versions/local-bins.tsv。
+# 列：role	artifact	bytes	sha256	install_target	note
+role	artifact	bytes	sha256	install_target	note
+phosh-deb	out/phosh-abi21-r77/phosh_0.59.0-1+b1+elden8_arm64.deb	6591514	486811da066ec0f0e000b88011a9344ce03b6039ce17dbd310cf3ddee9138375	(dpkg 包)	phosh 0.59.0-1+b1+elden8；内含 /usr/libexec/phosh
+phosh-deb-common	out/phosh-abi21-r77/phosh-common_0.59.0-1+b1+elden8_all.deb	184134	221064675181c21377b8ed5457042906a17551d4474eb1bba923038451052981	(dpkg 包)	与 phosh 同版本配套
+phosh-bin	out/phosh-abi21-r77/phosh	-	daba31943afd16045933877c554a13ad5ab188845bf04d3c9f6771f869a38bbc	/usr/libexec/phosh	从 elden8 deb 解出的自编 phosh 二进制
+phoc-bin	out/t136-rot-anim-r119-20261216/phoc-r119-anim	843464	cc4052b782ef6a6e5c9ef3a62fe97bf05b30e8f1f404ea73ba7e86de2cba5117	/usr/bin/phoc	phoc r119（含 T136 旋转动画）；divert elden-phoc-059-override
+stevia-bin	out/stevia-d5d6-device-r117-20261216/phosh-osk-stevia.d5-r117	2304944	8b13616a04ace09d6a803a8e05c21097f11e45b4254874a202df092a3a7319ab	/usr/bin/phosh-osk-stevia	stevia D5/D6 分栏键盘；divert elden-stevia-059-override
+pms-bin	out/t138-pms/phosh-mobile-settings	4262904	861ec12acfbf319452d87eaddba1f252bef39bb076dad440d72da86eb4276189	/usr/bin/phosh-mobile-settings	T138 gcc-panels 自编件；divert local（登记 reports/t133-pms-adaptive-apps-20261213.md）
+mesa-vulkan	out/denial-vulkan-fix-20261218/libvulkan_freedreno.lazyfix.so	16508656	a468fe1261182ea619c222d38e29cf33aea76904540df3bcbd1e3f2a7658c771	/usr/lib/aarch64-linux-gnu/libvulkan_freedreno.so	Turnip lazy-memory 修复；divert elden-mesa-turnip-lazyfix（= out/mesa-a830-26.1.6/libvulkan_freedreno.so 同件? 见下）
+mesa-vulkan-26	out/mesa-a830-26.1.6/libvulkan_freedreno.so	-	a723c69b5b2d4754a873d46cbcbfb51e219f49e9720491a0d3149eedf984d64b	/usr/lib/aarch64-linux-gnu/libvulkan_freedreno.so	13-16 phosh 期 mesa 26.1.6 件（无 lazyfix）；Denial 线以 lazyfix 版覆盖
+mesa-gallium	out/mesa-a830-26.1.6/libgallium-26.1.6.so	-	e9d629bb010df05bfcca11b166093b4fcf1dcdd32949158e3592fc66250efc4f	/usr/lib/aarch64-linux-gnu/libgallium-26.1.6.so	mesa 26.1.6 配套
+kernel-boot	out/kernel-r102/boot-elden-adsp-heap-nomap.img	86257664	1718a8fe202389c42ed19ecc3f5e8bb9663610b33d1379980cdba519c697d1f4	(未签 boot.img / sign-boot-b.sh)	vk212 参考内核（header v2 内嵌 ramdisk）
+kernel-boot-signed	out/denial-step2-20261219/boot_b-rollback-vk212.img	100663296	d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41	boot_b	已签名 vk212 回滚件（设备现服役）
+kernel-modules	out/kernel-r102/bundle/modules-full-7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb.tar.gz	20877015	a68fed406b5c7cd6a82ba72623d72d5e857c0cde8cda36225b9c457fc4c1645b	/lib/modules/<UTS>/	整套模块（UTS=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb）
+denial-state-backup	out/denial-rootfs/backup-20261219/denial-device-state-20261219.tar.zst	59566902	cc8d0d530558c85e8f77fb92f931c63d34fe1fe351b48dea248dac53c8a48578	(主机备份)	2026-12-19 设备非再生状态面（/etc/denial、/usr/local、/opt、/var/lib/hrpcd-root*、/etc/droidloom、/etc/apt、/etc/greetd、/etc/systemd/system、~/.config、~/.local/share/fcitx5）；sha 与逐字节核验见 reports/mobian-phosh-rebuild-r140-20261219.md
+# 现设备（Denial 根）实测（2026-12-19 17:3x）：phoc 0.46.0-1 / phosh 0.46.0-3+deb13u1（trixie 原件，非上表 fork 件）；
+# /usr/lib/modules 有 7.3.7-devices1-elden 与 vk212 UTS 两棵树；/usr/bin/phoc sha e3ffcfcd…（trixie 原件）。

@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1719
+- 报告总数：1720
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -19,7 +19,7 @@
 | `q28` | 33 | `q28-ab-rig-20261116.md` |
 | `t82` | 33 | `t82-d07-dt-fallback-20261208.md` |
 | `android` | 32 | `android-gates-registration-20261219.md` |
-| `mobian` | 26 | `mobian-7.3-quilt-pack-r73-20261210.md` |
+| `mobian` | 27 | `mobian-phosh-rebuild-r140-20261219.md` |
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `device` | 24 | `device-tests-r133-20261218.md` |
 | `mail` | 24 | `mail-monitor-prep-20261218.md` |
@@ -894,8 +894,9 @@
 - `android-compat-20261026.md` — G2 安卓兼容调查（lane F）— 2026-10-26
 - `android-required-resources-audit-20261011.md` — 安卓侧「必须提取资源」审计（U2 · 2026-10-11）
 
-## `mobian`（26）
+## `mobian`（27）
 
+- `mobian-phosh-rebuild-r140-20261219.md` — 完整 mobian+phosh 回归：r140 前置与根重建启动（2026-12-19）
 - `mobian-7.3-quilt-pack-r73-20261210.md` — Mobian 7.3 投递形态改造（quilt + fragment 脚手架）— r73 2026-12-10
 - `mobian-7.3-rebase-preflight-r73-20261210.md` — Mobian sm8750 内核包 7.2.15 → 7.3.8 本地 rebase 预演（R73, lane b）
 - `mobian-upstream-survey-r73-20261210.md` — Mobian 上游现状盘点（qcom-linux @ salsa，第七十三轮，2026-12-10）
