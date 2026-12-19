@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1716
+- 报告总数：1718
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -23,8 +23,8 @@
 | `q24` | 25 | `q24-cam-on-retire-20261127.md` |
 | `device` | 24 | `device-tests-r133-20261218.md` |
 | `mail` | 24 | `mail-monitor-prep-20261218.md` |
+| `review` | 24 | `review-denial-mainline-lessons-20261219.md` |
 | `d10` | 23 | `d10-monitor-r78-20261211.md` |
-| `review` | 23 | `review-denial-mainline-lessons-20261219.md` |
 | `stevia` | 22 | `stevia-d5d6-device-r117-20261216.md` |
 | `phoc` | 21 | `phoc-rotation-transition-r113-20261215.md` |
 | `doc` | 20 | `doc-slim-r104-20261215.md` |
@@ -181,6 +181,7 @@
 | `lanes` | 2 | `lanes-consolidated-20261101.md` |
 | `lts` | 2 | `lts-738-s1-20261210.md` |
 | `mailctl` | 2 | `mailctl-search-fix-20261205.md` |
+| `mainline` | 2 | `mainline-upstream-gate-scripts-20261219.md` |
 | `mdss` | 2 | `mdss-v6-bot-triage-20261203.md` |
 | `mesa` | 2 | `mesa-egl-rebuild-20261130.md` |
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
@@ -312,7 +313,6 @@
 | `m4c` | 1 | `m4c-loic-reply-draft-20261201.md` |
 | `m5` | 1 | `m5-dm-default-key-20261013.md` |
 | `mailbox` | 1 | `mailbox-cleanup-20261102.md` |
-| `mainline` | 1 | `mainline-upstream-audit-20261122.md` |
 | `migration` | 1 | `migration-rebuild-audit-20261017.md` |
 | `misc` | 1 | `misc-20261117.md` |
 | `moonlight` | 1 | `moonlight-client-deploy-20261127.md` |
@@ -1005,6 +1005,33 @@
 - `mail-batch-20261031b-3replies-20261031.md` — 2026-10-31 13:27–13:29 上游三封回信已发 + wl2868c 现场证据（i2c10 实探）
 - `mail-lists-subscription-20261013.md` — 值得订阅/追踪的邮件列表与信息源 — elden 项目（2026-10-13）
 
+## `review`（24）
+
+- `review-denial-mainline-lessons-20261219.md` — 复核：`reports/denial-mainline-lessons-20261219.md`（只读二次核验 + 查漏补缺）
+- `review-mainline-upstream-gate-scripts-20261219.md` — 复核：主线上游化门禁脚本（第二轮 · 同一条门复跑）
+- `review-r134-20261219.md` — r134 独立复核报告（2026-12-19，reviewer，三 lane：A/B/C）
+- `review-r132-ACD-20261218.md` — 第 132 轮 A/C/D 三条 lane 独立复核（reviewer，只读）
+- `review-r132-B-20261218.md` — 第132轮 lane B 独立复核 — 邮件监控 + ping-01 预检（2026-12-18）
+- `review-r121-20261217.md` — 独立复核 — r121（3 lane，reviewer 只读；2026-12-17）
+- `review-r122-r123-20261217.md` — 独立复核 — r122 lane D/E/F + r123 lane G（2026-12-17，reviewer，只读）
+- `review-r125-20261217.md` — r125 独立复核（reviewer，只读）— lane I（P40 热点实测）与 lane J（UNIT-PACKAGING）
+- `review-r126-20261217.md` — r126 独立复核 — reviewer（只读，2026-12-17）
+- `review-r127-20261217.md` — 独立复核 · 第一百二十七轮（r127，2026-12-17）
+- `review-r116-20261216.md` — 第 116 轮独立复核（reviewer，2026-12-16，只读）
+- `review-r117-20261216.md` — 独立复核 — 第一百一十七轮（r117，2026-12-16）：分栏键盘 D5/D6 上机 + T136 旋转动画件设备窗
+- `review-r119-20261216.md` — r119 独立复核（reviewer，只读）— lane A · T136-BOTTOM-BLACK-FIX
+- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
+- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
+- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
+- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
+- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
+- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
+- `review-r111-android-20261215.md` — Review — r111 lane A · ANDROID-GPT-AUDIT（独立复核，2026-12-15）
+- `review-r111-mail-20261215.md` — 独立复核 — r111 lane MAIL-GJORGJI（来信 USTC seq 14094）
+- `review-r111-stevia-20261215.md` — 独立复核 — r111 lane B · STEVIA-MR350-REPLY（2026-12-15 19:0x +08:00）
+- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
+- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
+
 ## `d10`（23）
 
 - `d10-monitor-r78-20261211.md` — D10 通信监视 r78（lane D，常设，只读 / 零外发）— 2026-12-11
@@ -1030,32 +1057,6 @@
 - `d10-monitor-20261205-d.md` — D10 通信窗口监控（第二十一轮 lane c，2026-12-05，只读）
 - `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
 - `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
-
-## `review`（23）
-
-- `review-denial-mainline-lessons-20261219.md` — 复核：`reports/denial-mainline-lessons-20261219.md`（只读二次核验 + 查漏补缺）
-- `review-r134-20261219.md` — r134 独立复核报告（2026-12-19，reviewer，三 lane：A/B/C）
-- `review-r132-ACD-20261218.md` — 第 132 轮 A/C/D 三条 lane 独立复核（reviewer，只读）
-- `review-r132-B-20261218.md` — 第132轮 lane B 独立复核 — 邮件监控 + ping-01 预检（2026-12-18）
-- `review-r121-20261217.md` — 独立复核 — r121（3 lane，reviewer 只读；2026-12-17）
-- `review-r122-r123-20261217.md` — 独立复核 — r122 lane D/E/F + r123 lane G（2026-12-17，reviewer，只读）
-- `review-r125-20261217.md` — r125 独立复核（reviewer，只读）— lane I（P40 热点实测）与 lane J（UNIT-PACKAGING）
-- `review-r126-20261217.md` — r126 独立复核 — reviewer（只读，2026-12-17）
-- `review-r127-20261217.md` — 独立复核 · 第一百二十七轮（r127，2026-12-17）
-- `review-r116-20261216.md` — 第 116 轮独立复核（reviewer，2026-12-16，只读）
-- `review-r117-20261216.md` — 独立复核 — 第一百一十七轮（r117，2026-12-16）：分栏键盘 D5/D6 上机 + T136 旋转动画件设备窗
-- `review-r119-20261216.md` — r119 独立复核（reviewer，只读）— lane A · T136-BOTTOM-BLACK-FIX
-- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
-- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
-- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
-- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
-- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
-- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
-- `review-r111-android-20261215.md` — Review — r111 lane A · ANDROID-GPT-AUDIT（独立复核，2026-12-15）
-- `review-r111-mail-20261215.md` — 独立复核 — r111 lane MAIL-GJORGJI（来信 USTC seq 14094）
-- `review-r111-stevia-20261215.md` — 独立复核 — r111 lane B · STEVIA-MR350-REPLY（2026-12-15 19:0x +08:00）
-- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
-- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
 
 ## `stevia`（22）
 
@@ -2381,6 +2382,11 @@
 - `mailctl-search-fix-20261205.md` — mailctl.py `search` 修复（IMAP OR 二元运算符）— 2026-12-05 lane f
 - `mailctl-20261201.md` — mailctl-20261201 — 统一读信/查归档入口 scripts/mailctl.py
 
+## `mainline`（2）
+
+- `mainline-upstream-gate-scripts-20261219.md` — 主线 Linux 内核上游化验收门禁脚本（2026-12-19）
+- `mainline-upstream-audit-20261122.md` — 主线上游化审计与评估（四态总账 + 72h 投递顺序）2026-11-22
+
 ## `mdss`（2）
 
 - `mdss-v6-bot-triage-20261203.md` — `m8-mdss-v6` 两条 sashiko 处置 + 批量机检吞条目的工具缺陷（2026-12-03）
@@ -2934,10 +2940,6 @@
 ## `mailbox`（1）
 
 - `mailbox-cleanup-20261102.md` — 邮箱整理执行报告 2026-11-02（xiaqinghuan@mail.ustc.edu.cn @ mail.ustc.edu.cn:993）
-
-## `mainline`（1）
-
-- `mainline-upstream-audit-20261122.md` — 主线上游化审计与评估（四态总账 + 72h 投递顺序）2026-11-22
 
 ## `migration`（1）
 
