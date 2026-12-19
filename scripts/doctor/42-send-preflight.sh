@@ -52,7 +52,9 @@ fi
 _rc=0; _help=$(timeout 60 bash "$PRE" --help 2>&1) || _rc=$?
 MISSING=""
 for g in G1 G2 G3 G4 G5 G6; do
-  printf '%s' "$_help" | grep -q "^#   $g " || MISSING="$MISSING $g"
+  # 不用 `printf | grep -q`：_lib.sh 开了 pipefail，_help 超 4 KiB 时 grep -q 提前退出会让
+  # printf 吃 SIGPIPE(141)，并行负载下随机假阴性（2026-12-19 实测 8 并发 3/8 FAIL）。
+  grep -q "^#   $g " <<<"$_help" || MISSING="$MISSING $g"
 done
 if [ "$_rc" -eq 2 ] && [ -z "$MISSING" ]; then
   ok "--help 列出 G1–G6 六道门（usage rc=2 是脚本自身契约）"
