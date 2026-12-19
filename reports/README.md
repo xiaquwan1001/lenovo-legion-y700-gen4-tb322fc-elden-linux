@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1720
+- 报告总数：1721
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -177,6 +177,7 @@
 | `hw` | 2 | `hw-capability-drivers-20261127.md` |
 | `hygiene` | 2 | `hygiene-r67-20261209.md` |
 | `iio` | 2 | `iio-rate-and-phoc-inputbloat-20261212.md` |
+| `incident` | 2 | `incident-20261219-mobian-rootfs-mistake.md` |
 | `integrity` | 2 | `integrity-h2-20261111.md` |
 | `lanes` | 2 | `lanes-consolidated-20261101.md` |
 | `lts` | 2 | `lts-738-s1-20261210.md` |
@@ -296,7 +297,6 @@
 | `hide` | 1 | `hide-android-partitions-20261119.md` |
 | `hwdec` | 1 | `hwdec-iris-sm8750-feasibility-20261127.md` |
 | `in` | 1 | `in-device-stale-commands-audit-20261129.md` |
-| `incident` | 1 | `incident-accidental-m8-send-20261212.md` |
 | `init` | 1 | `init-systemd-vs-openrc-20261011.md` |
 | `input` | 1 | `input-sim-feasibility-r77-20261211.md` |
 | `joonhoe` | 1 | `joonhoe-kim-contact-20261019.md` |
@@ -2364,6 +2364,11 @@
 - `iio-rate-and-phoc-inputbloat-20261212.md` — iio-sensor-proxy 刷速 + phoc 输入表膨胀 核查 — 20261212（lane G5）
 - `iio-proxy-patches-20261128.md` — iio-sensor-proxy 3.9：claim 竞态 + ALS 抖动 两条补丁与 arm64 deb（2026-11-28，lane S2 后续）
 
+## `incident`（2）
+
+- `incident-20261219-mobian-rootfs-mistake.md` — 事故记录：2026-12-19 r140 phosh+mobian 根重建走错路（旧镜像 / EDL / 主机全量装）
+- `incident-accidental-m8-send-20261212.md` — 事故：M8 mdss v7 被误实发（2026-12-12T04:58:29Z）
+
 ## `integrity`（2）
 
 - `integrity-h2-20261111.md` — H2 完整性巡检报告 — 2026-11-11
@@ -2874,10 +2879,6 @@
 ## `in`（1）
 
 - `in-device-stale-commands-audit-20261129.md` — 在机（trixie）「过时/有害命令」审计 + 安全修正（lane C，2026-11-29 晚）
-
-## `incident`（1）
-
-- `incident-accidental-m8-send-20261212.md` — 事故：M8 mdss v7 被误实发（2026-12-12T04:58:29Z）
 
 ## `init`（1）
 

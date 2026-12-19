@@ -16,6 +16,10 @@
 > ④ 零外发（无邮件/MR/issue 评论）；设备动作仅只读 + 一次唤醒屏。
 
 ## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-19 17:0x CST（离开 Denial Mobile：设备已刷回回滚件恢复 vk212（14 s SSH，`uname -r`=7.4.0-rc6-…g0c176e8fd5eb，boot_b 读回 sha=`d7265948…`）；主线可复用经验 10 条已逐条核验留档 `reports/denial-mainline-lessons-20261219.md`；Denial 线停止推进、保持未 push；未外发））
+> **★ 2026-12-19 18:0x CST（事故记录与收尾：phosh+mobian 重建走错路；PITFALLS #948/#949/#950；本轮不再上机）**：
+> ① 错误：为绕 sudo 复用 11-19 旧 minbase 镜像（旧 UTS 7.3.1 / 旧包 / 6 GiB 旧布局，#948）；已证 fastboot 认识 `denial`（`partition-size:denial=0x60873FB000`）仍走 `fastboot oem edl` + `qdl write 0/22651904`（#949）；`qdl reset` 报 `Command aborted` 后设备无 18d1/05c6/USB-NCM/SSH，需用户物理进 fastboot；主机 qemu 全量装 151 包违反「先最小系统、平板原生装」且在 step 4 overlay 失败（`rsync … /lib: Too many levels of symbolic links`），残留 root 属主半成品 `/opt/elden/mobian-rootfs-20261219`（3.0 G 待清，#950）；
+> ② 保住的：Denial 根备份双份（本地 ext4 sha `5d7af0fc…` + 状态包 `cc8d0d53…` + WiFi 配置）与云盘包 `pan:backup/os-images-20261219/denial/`（7 对象，主件 863,834,692 B sha `1246c564…`，`rclone check` 0 diff）；`boot_b` 未动仍 `d7265948…`；GPT 未动；
+> ③ 正确恢复顺序与封存状态 = `reports/incident-20261219-mobian-rootfs-mistake.md`（新最小根用当轮 sid+stage-debian/vk212 → 写盘先试 `fastboot flash denial` → 平板原生装）；PITFALLS 条目 `PITFALLS/sessions/948-*`、`949-*`、`950-*`；本轮仅文档改动、**未触设备**。
 > **★ 2026-12-19 17:4x CST（r140：Denial 进度入库 + 完整 mobian+phosh 前置）**：
 > ① Denial 线已记录（`reports/denial-mobile-line-progress-20261219.md`，commit `3cb03658b8`）；
 > ② 设备只读备份（用户口径：再生件不备份）`out/denial-rootfs/backup-20261219/denial-device-state-20261219.tar.zst` 59,566,902 B sha `cc8d0d53…`（1480 条，仅非再生状态面；3 个关键件 sha 与设备逐字节 MATCH；`/home` 11G 与 `/root` 4G 跳过）；

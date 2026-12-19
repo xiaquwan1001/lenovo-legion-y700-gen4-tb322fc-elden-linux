@@ -1,5 +1,7 @@
 # 完整 mobian+phosh 回归：r140 前置与根重建启动（2026-12-19）
 
+> ⚠ **后续更正（2026-12-19 晚）**：本报告 §3 的主机全量重建命令与「写盘走 EDL」已作废；实际发生的事故（旧 minbase 镜像 / EDL / 主机 qemu 全量装）与正确恢复步骤见 `reports/incident-20261219-mobian-rootfs-mistake.md`，踩坑编号 PITFALLS **#948/#949/#950**。
+
 > 轮次：r140（用户指令：① 把 Denial Mobile 线的进度记录；② 继续走完整 mobian+phosh）。
 > 前序：`reports/denial-mobile-line-progress-20261219.md`（Denial 线收束记录）、`reports/phosh-mobian-return-prep-20261219.md`（回切备料 §2.3/§3.3 步骤 1–12）。
 > 约束：零外发；设备动作仅只读（SSH 备份采集）；**零设备写盘**（覆盖写 `denial` 须等 ① 根镜像就绪 ② L1 收口 + 用户授权）。

@@ -758,3 +758,6 @@
 | 725 | **#944** Mailman 非订阅信延迟审核放行：列表补投副本 = **新 UID + 旧 Date + 同 Message-ID**，按 Date 分诊会漏 | [944](sessions/944-Mailman非订阅信延迟审核放行-列表补投副本旧Date新UID-按Date分诊会漏.md) |
 | 726 | **#946** 上游路线选错：phosh!1563 重基投入 3 轮后才读到 tracker #65 / 维护者自推的 gtk!10010 | [946](sessions/946-上游GTK4路线预检-先看tracker与维护者在推MR再投陈旧Draft重基.md) |
 | 727 | **#947** 治属主的批量 `chown -R` 会静默洗掉 setuid/setgid 位和 file caps：sudo 在但报「必须设置 setuid 位」（与 #689 缺 sudo 配置区分） | [947](sessions/947-chown-R洗掉setuid与file-caps导致sudo报必须设setuid位.md) |
+| 728 | **#948** 重建根时为绕 sudo 复用旧 minbase 镜像：旧 UTS / 旧包 / 旧 6 GiB 布局，属退化 | [948](sessions/948-重建根绕sudo复用旧minbase镜像-旧UTS旧包旧6GiB布局.md) |
+| 729 | **#949** 能用 fastboot 写分区却绕 EDL：`fastboot getvar partition-size:denial` 已通仍走 `qdl write`，`qdl reset` aborted 后设备不可枚举 | [949](sessions/949-能用fastboot却进EDL写分区-qdl-reset-aborted后设备不可枚举.md) |
+| 730 | **#950** 主机 chroot/qemu 全量装 151 包违反「先起最小系统、平板原生装」；且 build-rootfs overlay 在 usr-merge `/lib` 上 rsync 失败留下根属主半成品 | [950](sessions/950-主机qemu全量apt违反先最小系统平板原生装-且overlay在usr-merge-lib失败留半成品.md) |
