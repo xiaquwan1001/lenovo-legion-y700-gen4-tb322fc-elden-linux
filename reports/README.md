@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：1692
+- 报告总数：1693
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -185,6 +185,7 @@
 | `modular` | 2 | `modular-driver-audit-20261026.md` |
 | `msg` | 2 | `msg-style-r246-r61-20261208.md` |
 | `n2` | 2 | `n2-patchwork-r65-20261208.md` |
+| `ping` | 2 | `ping-01-20261219-gate-red.md` |
 | `project` | 2 | `project-track-r80-20261211.md` |
 | `qemu` | 2 | `qemu-full-chain-20261113.md` |
 | `route` | 2 | `route-b-impl-20261108.md` |
@@ -334,7 +335,6 @@
 | `pcie` | 1 | `pcie-l2-static-20261020.md` |
 | `phosh2005` | 1 | `phosh2005-review-reply-20261201.md` |
 | `piliplus` | 1 | `piliplus-5679-flutter350-regression-20261202.md` |
-| `ping` | 1 | `ping-candidates-r37-20261206.md` |
 | `ping06` | 1 | `ping06-preflight-r79-20261211.md` |
 | `pinyin` | 1 | `pinyin-lexicon-enrich-20261203.md` |
 | `plans` | 1 | `plans-flatten-decoupling-20261212.md` |
@@ -2379,6 +2379,11 @@
 - `n2-patchwork-r65-20261208.md` — N2 — nt36536 panel v3 在 patchwork.freedesktop.org 的网页复核 r65（2026-12-08）
 - `n2-panel-replay-20261201.md` — N2 重放：nt36536 panel 4 枚 → v7.4-rc5（2026-12-01）
 
+## `ping`（2）
+
+- `ping-01-20261219-gate-red.md` — 2026-12-19 ping-01-a2-battmgr 当日执行：G10 红灯 → 顺延至 2026-12-24
+- `ping-candidates-r37-20261206.md` — Research: 「我方最后发言且静默 ≥7 天」候选的 ping 三道核对（R3 只读，2026-12-06T14:35Z 基准）
+
 ## `project`（2）
 
 - `project-track-r80-20261211.md` — 多项目进度跟踪 · r80 lane D（2026-12-11，零设备、零外发、只读 GET）
@@ -2998,10 +3003,6 @@
 ## `piliplus`（1）
 
 - `piliplus-5679-flutter350-regression-20261202.md` — PiliPlus arm64 Linux「启动后不创建窗口」回归定位报告
-
-## `ping`（1）
-
-- `ping-candidates-r37-20261206.md` — Research: 「我方最后发言且静默 ≥7 天」候选的 ping 三道核对（R3 只读，2026-12-06T14:35Z 基准）
 
 ## `ping06`（1）
 
