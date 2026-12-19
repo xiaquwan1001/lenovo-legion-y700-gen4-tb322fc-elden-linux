@@ -1,15 +1,21 @@
 # elden-sensorproxy-sync.service — 传感器出数后重启一次 iio-sensor-proxy（D16 开机竞态）
 # Why: iio-sensor-proxy(3.9 ssc) 先于 SSC attach 起来 ⇒ HasAccelerometer 恒 false；
 #      手工 restart 才恢复。本单元把「等到真出数再 restart」固化（2026-11-27 vk197 实测）。
-# 注意：故意不写 After=elden-sensorspd.service（那是跑常驻 daemon 的 oneshot，永不 start 完成）。
+# 2026-12-19 改（reports/sensorproxy-sync-boot-policy-20261219.md §4）：原注释「故意不写
+#   After=elden-sensorspd.service」已过时——#772 后 elden-sensorspd 是 Type=simple（start job 在
+#   fork 后即完成），After= 不再死等；After= 是**纯排序**（不 Wants/Requires），不会把 disabled
+#   的 sensorspd 拉起来。
+# 2026-12-19 改：Type=oneshot → Type=simple —— oneshot 会把 multi-user.target（进而 graphical.target，
+#   Requires+After multi-user）等本单元跑完；实测无 sensorspd 时阻塞 **240 s** 且以 timeout/failed 收场
+#   （boot -1 19:08:53→19:12:53，multi-user 恰在 kill 后 0.8 ms 达成）。simple 后 start job 在 fork 即完，
+#   不参与 boot 关键路径；运行时长由脚本挂钟预算封顶。TimeoutStartSec 对 simple 无意义，删。
 [Unit]
 Description=Restart iio-sensor-proxy once the SSC accelerometer streams (D16 boot race)
-After=local-fs.target
+After=local-fs.target elden-sensorspd.service
 
 [Service]
-Type=oneshot
+Type=simple
 ExecStart=/usr/local/sbin/elden-sensorproxy-sync.sh
-TimeoutStartSec=240
 
 [Install]
 WantedBy=multi-user.target

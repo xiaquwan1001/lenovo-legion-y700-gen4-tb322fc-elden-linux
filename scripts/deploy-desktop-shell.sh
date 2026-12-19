@@ -966,6 +966,8 @@ if [ -f "$SPS_SCRIPT" ] && [ -f "$SPS_UNIT" ]; then
 	_sps_sha=$("${SSH[@]}" "sha256sum $SPS_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
 	_sps_usha=$("${SSH[@]}" "sha256sum $SPS_UNIT_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
 	_sps_en=$("${SSH[@]}" 'systemctl is-enabled elden-sensorproxy-sync.service 2>/dev/null' 2>/dev/null || true)
+	_sps_type=$("${SSH[@]}" "systemctl show -p Type --value elden-sensorproxy-sync.service 2>/dev/null" 2>/dev/null || true)
+	_ssd_en=$("${SSH[@]}" 'systemctl is-enabled elden-sensorspd.service 2>/dev/null' 2>/dev/null || true)
 	_sps_acc=$("${SSH[@]}" "busctl get-property net.hadess.SensorProxy /net/hadess/SensorProxy net.hadess.SensorProxy HasAccelerometer 2>/dev/null | awk '{print \$2}'" 2>/dev/null || true)
 	if [ "$MODE" = check ]; then
 		[ "$_sps_sha" = "$SPS_SHA" ] && ok "elden-sensorproxy-sync.sh 与仓内一致" \
@@ -974,8 +976,15 @@ if [ -f "$SPS_SCRIPT" ] && [ -f "$SPS_UNIT" ]; then
 			|| no "elden-sensorproxy-sync.service 缺或与 units-extra 不一致（设备 ${_sps_usha:-缺}）⇒ 重跑本脚本"
 		[ "$_sps_en" = enabled ] && ok "elden-sensorproxy-sync enabled（重启后仍会跑）" \
 			|| no "elden-sensorproxy-sync 状态 = ${_sps_en:-?}（要 enabled）"
-		[ "$_sps_acc" = true ] && ok "HasAccelerometer=true（传感器链已在报数）" \
-			|| no "HasAccelerometer=${_sps_acc:-?}（要 true：查 elden-sensorspd / SSC attach / 本单元 journal）"
+		[ "$_sps_type" = simple ] && ok "sync Type=simple（不阻塞 multi-user/graphical 的 boot 队列）" \
+			|| no "sync Type=${_sps_type:-?}（要 simple：oneshot 会在无 sensorspd 的 boot 阻塞最多 240 s 并 failed）"
+		if [ "$_sps_acc" = true ]; then
+			ok "HasAccelerometer=true（传感器链已在报数）"
+		elif [ "$_ssd_en" = disabled ]; then
+			warn "HasAccelerometer=${_sps_acc:-?}（elden-sensorspd=disabled 安全态：手工 start 后才会出数，非 MISS）"
+		else
+			no "HasAccelerometer=${_sps_acc:-?}（要 true：查 elden-sensorspd / SSC attach / 本单元 journal）"
+		fi
 	else
 		if [ "$_sps_sha" != "$SPS_SHA" ]; then
 			"${SCP[@]}" "$SPS_SCRIPT" "$TAB:$SPS_DST" && "${SSH[@]}" "chmod 755 $SPS_DST" && fix "已装 $SPS_DST" || no "装 $SPS_DST 失败"
@@ -983,20 +992,28 @@ if [ -f "$SPS_SCRIPT" ] && [ -f "$SPS_UNIT" ]; then
 		if [ "$_sps_usha" != "$SPS_USHA" ]; then
 			"${SCP[@]}" "$SPS_UNIT" "$TAB:$SPS_UNIT_DST" && "${SSH[@]}" "chmod 644 $SPS_UNIT_DST; systemctl daemon-reload" && fix "已装 $SPS_UNIT_DST" || no "装 $SPS_UNIT_DST 失败"
 		fi
-		"${SSH[@]}" 'systemctl enable elden-sensorproxy-sync.service >/dev/null 2>&1; systemctl is-enabled elden-sensorproxy-sync.service' >/dev/null 2>&1 \
+		"${SSH[@]}" 'systemctl reset-failed elden-sensorproxy-sync.service 2>/dev/null; systemctl enable elden-sensorproxy-sync.service >/dev/null 2>&1; systemctl is-enabled elden-sensorproxy-sync.service' >/dev/null 2>&1 \
 			&& fix "elden-sensorproxy-sync 已 enabled（不 --now：本轮的 restart 会打断正在用的键盘/旋转）" \
 			|| no "enable elden-sensorproxy-sync 失败"
 		if [ "$_sps_acc" != true ]; then
-			"${SSH[@]}" 'systemctl start elden-sensorproxy-sync.service' >/dev/null 2>&1 \
+			"${SSH[@]}" 'systemctl start --wait --wait-timeout=180 elden-sensorproxy-sync.service' >/dev/null 2>&1 \
 				&& fix "已立即跑一次同步器（等到出数会自行 restart 代理）" || no "启动同步器失败"
 		fi
 		_sps_sha=$("${SSH[@]}" "sha256sum $SPS_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
 		_sps_usha=$("${SSH[@]}" "sha256sum $SPS_UNIT_DST 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
 		_sps_en=$("${SSH[@]}" 'systemctl is-enabled elden-sensorproxy-sync.service 2>/dev/null' 2>/dev/null || true)
+		_sps_type=$("${SSH[@]}" "systemctl show -p Type --value elden-sensorproxy-sync.service 2>/dev/null" 2>/dev/null || true)
+		_ssd_en=$("${SSH[@]}" 'systemctl is-enabled elden-sensorspd.service 2>/dev/null' 2>/dev/null || true)
 		_sps_acc=$("${SSH[@]}" "busctl get-property net.hadess.SensorProxy /net/hadess/SensorProxy net.hadess.SensorProxy HasAccelerometer 2>/dev/null | awk '{print \$2}'" 2>/dev/null || true)
-		{ [ "$_sps_sha" = "$SPS_SHA" ] && [ "$_sps_usha" = "$SPS_USHA" ] && [ "$_sps_en" = enabled ]; } \
-			&& ok "同步器就绪（两件 sha 一致 + enabled）" || no "装完仍不达标（${_sps_en:-?}）"
-		[ "$_sps_acc" = true ] && ok "HasAccelerometer=true" || no "HasAccelerometer=${_sps_acc:-?}（同步器要等 SSC 出数，最多 150 s）"
+		{ [ "$_sps_sha" = "$SPS_SHA" ] && [ "$_sps_usha" = "$SPS_USHA" ] && [ "$_sps_en" = enabled ] && [ "$_sps_type" = simple ]; } \
+			&& ok "同步器就绪（两件 sha 一致 + enabled + Type=simple）" || no "装完仍不达标（${_sps_en:-?}/${_sps_type:-?}）"
+		if [ "$_sps_acc" = true ]; then
+			ok "HasAccelerometer=true"
+		elif [ "$_ssd_en" = disabled ]; then
+			warn "HasAccelerometer=${_sps_acc:-?}（elden-sensorspd=disabled 安全态：手工 start 后才会出数，非 MISS）"
+		else
+			no "HasAccelerometer=${_sps_acc:-?}（同步器要等 SSC 出数，最多 150 s）"
+		fi
 	fi
 fi
 
@@ -1015,6 +1032,7 @@ if [ -f "$SSD_UNIT" ]; then
 	_ssd_rp=$("${SSH[@]}" "systemctl show -p RestartPreventExitStatus --value elden-sensorspd.service 2>/dev/null" 2>/dev/null || true)
 	_ssd_sub=$("${SSH[@]}" "systemctl show -p SubState --value elden-sensorspd.service 2>/dev/null" 2>/dev/null || true)
 	_ssd_nr=$("${SSH[@]}" "systemctl show -p NRestarts --value elden-sensorspd.service 2>/dev/null" 2>/dev/null || true)
+	_ssd_en=$("${SSH[@]}" 'systemctl is-enabled elden-sensorspd.service 2>/dev/null' 2>/dev/null || true)
 	_ssd_att=$("${SSH[@]}" 'journalctl -b -u elden-sensorspd.service --no-pager 2>/dev/null | grep -c "Could not attach to FastRPC node"' 2>/dev/null || true)
 	if [ "$MODE" = check ]; then
 		[ "$_ssd_sha" = "$SSD_SHA" ] && ok "elden-sensorspd.service 与仓内一致" \
@@ -1023,8 +1041,13 @@ if [ -f "$SSD_UNIT" ]; then
 			|| no "Type=${_ssd_type:-?}（要 simple：oneshot+TimeoutStartSec 会每 ~190 s 杀掉长驻 rpcd，PITFALLS #772）"
 		case " $_ssd_rp " in *" 4 "*) ok "RestartPreventExitStatus 含 4（ENOSPC 不重试）" ;;
 			*) no "RestartPreventExitStatus=${_ssd_rp:-?}（要含 4：DSP PD 耗尽时重试只会再漏一个 PD）" ;; esac
-		{ [ "$_ssd_sub" = running ] && [ "${_ssd_nr:-x}" = 0 ]; } && ok "SubState=running 且 NRestarts=0（没有静默重启 loop）" \
-			|| no "SubState=${_ssd_sub:-?} / NRestarts=${_ssd_nr:-?}（要 running / 0）"
+		if [ "$_ssd_sub" = running ] && [ "${_ssd_nr:-x}" = 0 ]; then
+			ok "SubState=running 且 NRestarts=0（没有静默重启 loop）"
+		elif [ "$_ssd_en" = disabled ] && [ "$_ssd_sub" = dead ] && [ "${_ssd_nr:-x}" = 0 ]; then
+			ok "sensorspd disabled 安全态：SubState=dead 且 NRestarts=0（手工 start 才会 running，非 MISS）"
+		else
+			no "SubState=${_ssd_sub:-?} / NRestarts=${_ssd_nr:-?}（要 running / 0，或 disabled 安全态的 dead / 0）"
+		fi
 		[ "${_ssd_att:-x}" = 0 ] && ok "本 boot 无 'Could not attach to FastRPC node'" \
 			|| no "本 boot 有 ${_ssd_att:-?} 条 attach 失败（ENOSPC ⇒ DSP PD 耗尽，只能 reboot，PITFALLS #773）"
 	else

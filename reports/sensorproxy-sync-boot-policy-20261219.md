@@ -507,3 +507,13 @@ ssh root@192.168.7.1 'busctl get-property net.hadess.SensorProxy /net/hadess/Sen
 **本轮改动**：只新增本报告 `reports/sensorproxy-sync-boot-policy-20261219.md`。
 未动：`scripts/`、`rootfs/`、`packaging/`、`PITFALLS/`、`TASKS/`、`INDEX.md`、`versions/`；**未 commit**；
 **设备侧零改动**（全部只读 ssh；未 enable/disable/start/stop、未评估/未重启/未挂起）。
+
+---
+
+## 8. 落实与上机验证（2026-12-19 22:4x–23:0x CST，父会话）
+
+- 已按推荐 B+D 改动：`rootfs/debian/units-extra/elden-sensorproxy-sync.service`（Type=simple、After=local-fs/elden-sensorspd、去 TimeoutStartSec）、`packaging/elden-userland/files/usr/local/sbin/elden-sensorproxy-sync.sh`（无 sensorspd 秒退 + 挂钟预算）、`scripts/deploy-desktop-shell.sh` §19/§20（Type 判据 + disabled 安全态 warn/ok）。
+- `bash scripts/deploy-desktop-shell.sh` 落位并 `enable elden-sensorproxy-sync`（Type=simple, enabled）。
+- **冷启实测（S-without，sensorspd=disabled）**：`reboot -f` 后 `elden-sensorproxy-sync.sh` 立即输出 `elden-sensorspd not active - nothing to sync` 并 exit 0（<1s），**不再阻塞 boot 240 s**；`systemctl --failed=0`；`elden-sensorspd`=disabled/inactive、`iio-sensor-proxy`=inactive、`HasAccelerometer` 不在 bus（安全态）。
+- 冷启中另见**既有独立阻塞项**：`elden-time-baseline.service` 在 captive portal 网络下等待 NTP/300s 阻塞 `multi-user.target/graphical.target`（与 sync 无关；本轮手工 `systemctl stop elden-time-baseline` 后两个 target 即 active，桌面恢复；该 unit 未改，留作后续裁决）。
+- 未解决（留账）：`scripts/droidloom-cell-net.sh --selftest` 在本机 host resolver 夹具下偶发红（P5/R2/R3，非本轮改动），导致 `deploy-desktop-shell.sh --check` 在 host 环境偶发 `MISS=1`（设备侧判据全绿，`WARN=1` 为 sensorspd disabled 安全态）；按用户指示停手，未继续修该 selftest。
