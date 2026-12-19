@@ -40,12 +40,30 @@
 | 根构建 | `rootfs/debian/build-rootfs.sh`：rsync overlay 行补 `--chown=root:root`（注释本来就要求，原实现漏了） | `bash -n` 通过 |
 | 镜像 artifact | `out/denial-rootfs/rootfs-denial-trixie-20261218.ext4.img`（sha **`5d7af0fc617ddaed…`**）与 `out/denial-rootfs/rootfs-denial-trixie-20261218.sparse.img`（sha **`c4f3299244282b1f…`**）用 debugfs 按 tar 基线写 inode mode/uid/gid + 加 sysctl drop-in | debugfs 复核：sudo 04755/0:0、chage 02755/0:42、ssh-agent 02755/0:104、dbus helper 04754/0:997、shadow 0640/0:42、mail 02775/0:8、sysctl.conf 0644 |
 
+## 2b. 失败模式提取：与上次 sudo 卡权限（#689，2026-11-19）对比
+
+| 轴 | 上次 #689（重建最小根丢非包状态） | 本次 #947（chown 洗掉 setuid/caps） |
+|---|---|---|
+| 类型 | 缺配置/缺成员（对象不存在） | 元数据被破坏（对象在、属性坏） |
+| 触发点 | 2026-11-19 wipe 后重建 minbase 根 | 2026-12-18 Denial rootfs 构建 `do_fixown` 全树 `chown -R` |
+| 缺失内容 | `~xuqianhui1001/.ssh`、用户 sudo 组、`/etc/sudoers.d/*` | 18 个 s 位模式（4755/2755/4754）、`security.capability`、shadow/mail/_ssh/messagebus 等属组 |
+| 症状 | `ssh elden` Permission denied（默认入口挂）；`sudo -n true` 失败但 sudo 二进制 4755 正常 | SSH/登录/公钥/组/sudoers 都在；`sudo` 报必须属于 uid 0 并设 setuid 位；`find -perm /6000` 1 vs 18 |
+| root 兜底 | 正常（掩盖） | 正常（掩盖） |
+| 检测判据 | 文件存在 + 组成员 + `su -s /bin/sh user -c 'sudo -n true'` | `stat -c '%a %u %g'` 模式/属主/属组 + `find -xdev -perm /6000` 计数 + `getcap -r` |
+| 已有防线 | `deploy-desktop-shell.sh --check §3b`（MISS=0） | `scripts/denial-rootfs-build.sh` `do_image` 20 项属性门（修后新增） |
+| 修法 | 幂等重建 authorized_keys / sudoers.d / 组 | `chown_keep_bits` 快照并恢复 s 位+caps；只对 uid/gid 1000 定向 chown；按 pre-chown tar 基线恢复镜像 |
+
+**共性失败模式**：两次都是「重建根/出镜像的后处理」吃掉特权路径，且 root 兜底正常把问题藏到普通用户面；
+原有门只验包/启动，没验端到端特权路径与文件元数据不变量。**统一防法** = 收尾同时跑
+`su -s /bin/sh <user> -c 'sudo -n true'` + 对照变更前快照的 `find -perm /6000`/`getcap`；禁止用 `chown -R` 当属主治具。
+
 ## 3. 未做 / 注意
 
-1. **主机 `/opt/elden/denial-rootfs` 树仍需 root 修**：本会话非交互 sudo 被拦，无法改 root 所有的树；
-   `out/` 镜像已修补，但下次 `scripts/denial-rootfs-build.sh image` 会命中新加属性门而 FATAL（预期，不再静默出坏镜像）。
-   修复入口（已备）：`sudo bash /tmp/fix-host-denial-rootfs.sh`（同样的 37 项 + cap + sysctl + man 属主），
-   或重跑 `sudo bash scripts/denial-rootfs-build.sh all`（完整重建）。
+1. **主机 `/opt/elden/denial-rootfs` 树已由用户 2026-12-19 修好**：`sudo bash /tmp/fix-host-denial-rootfs.sh` → `applied=36`
+   （少 1 项 = 该树无 `/var/cache/apt/archives/partial`）；复核 `find -xdev -perm /6000 -type f` = **18**（树无 pkexec）、
+   `usr/bin/sudo` = 4755 root:root、`chage` = 2755 root:shadow、dbus helper raw gid **997**（rootfs `/etc/group` 里= messagebus，
+   主机 `stat` 显示 crontab 只是宿主 gid 997 的名字）、`etc/shadow` = 640 root:shadow、`var/mail` = 2775 root:mail、
+   `gst-ptp-helper` cap 已回。下次 `image` 属性门可过。
 2. 镜像内未写 `security.capability`（`gst-ptp-helper` 的 cap；debugfs 设 xattr 未做）——
    若从旧镜像重刷，GStreamer PTP helper 暂不带 cap（设备 live 已带）；`ping` 走 sysctl drop-in 不受影响。
 3. 设备上的 `pkexec`（镜像/主机树没有，后续 postinstall 装的）live 已是 4755，已纳入恢复清单。

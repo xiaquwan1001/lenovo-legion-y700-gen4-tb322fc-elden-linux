@@ -757,3 +757,4 @@
 | 724 | **#945** phoc 在 Mali/panfrost 上只广告 `WL_SHM_FORMAT_XBGR8888` 的 shm 抓帧格式：`cursor-capture` 只认 ARGB8888/XRGB8888 ⇒ 真机抓帧 rc=6 | [945](sessions/945-phoc只广告XBGR8888-shm格式-cursor-capture需解码XBGR8888.md) |
 | 725 | **#944** Mailman 非订阅信延迟审核放行：列表补投副本 = **新 UID + 旧 Date + 同 Message-ID**，按 Date 分诊会漏 | [944](sessions/944-Mailman非订阅信延迟审核放行-列表补投副本旧Date新UID-按Date分诊会漏.md) |
 | 726 | **#946** 上游路线选错：phosh!1563 重基投入 3 轮后才读到 tracker #65 / 维护者自推的 gtk!10010 | [946](sessions/946-上游GTK4路线预检-先看tracker与维护者在推MR再投陈旧Draft重基.md) |
+| 727 | **#947** 治属主的批量 `chown -R` 会静默洗掉 setuid/setgid 位和 file caps：sudo 在但报「必须设置 setuid 位」（与 #689 缺 sudo 配置区分） | [947](sessions/947-chown-R洗掉setuid与file-caps导致sudo报必须设setuid位.md) |
