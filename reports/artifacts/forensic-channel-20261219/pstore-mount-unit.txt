@@ -1,0 +1,27 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+Warning: Permanently added '192.168.7.1' (ED25519) to the list of known hosts.
+none pstore rw,nosuid,nodev,noexec,relatime
+  dev-disk-by\x2ddiskseq-9\x2dpart15.device                                                                                                     loaded    active     plugged      KLUFG8RHKF-F0H1 pstoredump
+  dev-disk-by\x2ddiskseq-9\x2dpart18.device                                                                                                     loaded    active     plugged      KLUFG8RHKF-F0H1 pstoreblk
+  dev-disk-by\x2did-scsi\x2d2SAMSUNG\x2dpart15.device                                                                                           loaded    active     plugged      KLUFG8RHKF-F0H1 pstoredump
+  dev-disk-by\x2dpartlabel-pstoreblk.device                                                                                                     loaded    active     plugged      KLUFG8RHKF-F0H1 pstoreblk
+  dev-disk-by\x2dpartlabel-pstoredump.device                                                                                                    loaded    active     plugged      KLUFG8RHKF-F0H1 pstoredump
+  dev-disk-by\x2dpartuuid-2187997d\x2d3489\x2dd0bf\x2dfe0a\x2dcf543f52cc52.device                                                               loaded    active     plugged      KLUFG8RHKF-F0H1 pstoredump
+  dev-disk-by\x2dpartuuid-8c39a36f\x2df560\x2d4315\x2d90d2\x2d9fdd3c87dfff.device                                                               loaded    active     plugged      KLUFG8RHKF-F0H1 pstoreblk
+  dev-disk-by\x2dpath-platform\x2d1d84000.ufs\x2dscsi\x2d0:0:0:0\x2dpart-by\x2dpartlabel-pstoreblk.device                                       loaded    active     plugged      KLUFG8RHKF-F0H1 pstoreblk
+  dev-disk-by\x2dpath-platform\x2d1d84000.ufs\x2dscsi\x2d0:0:0:0\x2dpart-by\x2dpartlabel-pstoredump.device                                      loaded    active     plugged      KLUFG8RHKF-F0H1 pstoredump
+  dev-disk-by\x2dpath-platform\x2d1d84000.ufs\x2dscsi\x2d0:0:0:0\x2dpart-by\x2dpartnum-15.device                                                loaded    active     plugged      KLUFG8RHKF-F0H1 pstoredump
+  dev-disk-by\x2dpath-platform\x2d1d84000.ufs\x2dscsi\x2d0:0:0:0\x2dpart-by\x2dpartnum-18.device                                                loaded    active     plugged      KLUFG8RHKF-F0H1 pstoreblk
+  dev-disk-by\x2dpath-platform\x2d1d84000.ufs\x2dscsi\x2d0:0:0:0\x2dpart-by\x2dpartuuid-2187997d\x2d3489\x2dd0bf\x2dfe0a\x2dcf543f52cc52.device loaded    active     plugged      KLUFG8RHKF-F0H1 pstoredump
+  dev-disk-by\x2dpath-platform\x2d1d84000.ufs\x2dscsi\x2d0:0:0:0\x2dpart-by\x2dpartuuid-8c39a36f\x2df560\x2d4315\x2d90d2\x2d9fdd3c87dfff.device loaded    active     plugged      KLUFG8RHKF-F0H1 pstoreblk
+  dev-disk-by\x2dpath-platform\x2d1d84000.ufs\x2dscsi\x2d0:0:0:0\x2dpart15.device                                                               loaded    active     plugged      KLUFG8RHKF-F0H1 pstoredump
+  dev-disk-by\x2dpath-platform\x2d1d84000.ufs\x2dscsi\x2d0:0:0:0\x2dpart18.device                                                               loaded    active     plugged      KLUFG8RHKF-F0H1 pstoreblk
+  dev-sda15.device                                                                                                                              loaded    active     plugged      KLUFG8RHKF-F0H1 pstoredump
+  dev-sda18.device                                                                                                                              loaded    active     plugged      KLUFG8RHKF-F0H1 pstoreblk
+  sys-devices-platform-soc\x400-1d84000.ufs-host0-target0:0:0-0:0:0:0-block-sda-sda15.device                                                    loaded    active     plugged      KLUFG8RHKF-F0H1 pstoredump
+  sys-devices-platform-soc\x400-1d84000.ufs-host0-target0:0:0-0:0:0:0-block-sda-sda18.device                                                    loaded    active     plugged      KLUFG8RHKF-F0H1 pstoreblk
+  modprobe@efi_pstore.service                                                                                                                   loaded    inactive   dead         Load Kernel Module efi_pstore
+  pstore-catch.service                                                                                                                          loaded    inactive   dead         Attach pstore/blk (pstoreblk partition) and archive pstore records to /var/log/pstore at boot
+  systemd-pstore.service                                                                                                                        loaded    inactive   dead         Platform Persistent Storage Archival
+---
+No files found for sys-fs-pstore.mount.

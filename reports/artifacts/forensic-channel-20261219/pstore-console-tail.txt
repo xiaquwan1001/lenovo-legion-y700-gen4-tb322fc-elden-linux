@@ -1,0 +1,120 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+Warning: Permanently added '192.168.7.1' (ED25519) to the list of known hosts.
+== pstore archives
+总计 452
+drwxr-xr-x 2 root root   4096 12月19日 21:00 .
+drwxr-xr-x 9 root root   4096 12月19日 21:00 ..
+-rw-r--r-- 1 root root 234345 12月17日 23:55 20261217-235541-console-pstore_blk-0
+-rw-r--r-- 1 root root  85767 12月19日 19:08 20261219-190853-console-pstore_blk-0
+-rw-r--r-- 1 root root 127818 12月19日 21:00 20261219-210002-console-pstore_blk-0
+== /var/log/pstore/20261219-210002-console-pstore_blk-0 : lines=1395 bytes=127818
+-- head 3
+[    0.000000][    T0] Booting Linux on physical CPU 0x0000000000 [0x514f0014]
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46)
+[    0.000000][    T0] KASLR enabled
+-- grep adsp/qsh/panic/oops
+6
+-- tail 25
+[ 6681.820279][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6681.906942][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6683.451719][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6683.451744][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6850.143696][T184382] net-up: wireless iface detected: wlan0
+[ 6850.152823][T184382] net-up: wlan0 up via NM: inet 202.141.189.213
+[ 7030.725119][T189468] net-up: wireless iface detected: wlan0
+[ 7030.736897][T189468] net-up: wlan0 up via NM: inet 202.141.189.213
+[ 7061.628459][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 7071.367466][T114515] PDM: service 'qsh_process' crash: 'EX:qsh_process:0x4:sns_registry_4:0x74:PC=0xb228cdf8:LR=0'
+[ 7071.380183][  T131] qcom_q6v5_pas 6800000.remoteproc: fatal error received: err_qdi.c:1215:EX:qsh_process:0x4:sns_registry_4:0x74:PC=0xb228cdf8:LR=0xb20bc958
+[ 7071.380249][  T131] remoteproc remoteproc0: crash detected in adsp: type fatal error
+[ 7071.380368][T162730] remoteproc remoteproc0: handling crash #1 in adsp
+[ 7071.380385][T162730] remoteproc remoteproc0: recovering adsp
+[ 7071.384561][T146779] ucsi_glink.pmic_glink_ucsi pmic_glink.ucsi.0: failed to send UCSI write request: -5
+[ 7071.390299][  T475] dwc3-qcom a600000.usb: request 000000002b0fc43b was not queued to ep3in
+[ 7071.442661][T190252] qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: __pm_clk_enable: failed to enable clk 000000001bf0906f, error -5
+[ 7071.442672][T190252] qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: __pm_clk_enable: failed to enable clk 00000000ebd84d14, error -5
+[ 7071.442677][T190252] va_macro 7660000.codec: __pm_clk_enable: failed to enable clk 00000000fcdddb9e, error -5
+[ 7071.442682][T190252] va_macro 7660000.codec: __pm_clk_enable: failed to enable clk 00000000f9fed374, error -5
+[ 7071.442686][T190252] va_macro 7660000.codec: __pm_clk_enable: failed to enable clk 00000000040ebe10, error -5
+[ 7071.442702][T190252] tx_macro 6ae0000.codec: __pm_clk_enable: failed to enable clk 000000002fca4151, error -5
+[ 7071.442706][T190252] tx_macro 6ae0000.codec: __pm_clk_enable: failed to enable clk 0000000022726f8f, error -5
+[ 7071.442710][T190252] tx_macro 6ae0000.codec: __pm_clk_enable: failed to enable clk 000000005dd3dd1d, error -5
+[ 7071.442715][T190252] tx_macro 6ae0000.codec: __pm_clk_enable: failed to enable clk 000000007ab9c27d, error -5
+== /var/log/pstore/20261219-190853-console-pstore_blk-0 : lines=966 bytes=85767
+-- head 3
+[    0.000000][    T0] Booting Linux on physical CPU 0x0000000000 [0x514f0014]
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46)
+[    0.000000][    T0] KASLR enabled
+-- grep adsp/qsh/panic/oops
+3
+-- tail 25
+[  129.296682][ T2618] pstore_zone: registered pstore_blk as backend for kmsg(Oops,panic_write) pmsg console
+[  129.296739][ T2618] pstore: Using crash dump compression: deflate
+[  129.300467][ T2618] printk: legacy console [pstore_blk-1] enabled
+[  129.300958][ T2618] pstore: Registered pstore_blk as persistent store backend
+[  129.300962][ T2618] pstore_blk: attached /dev/sda18 (8388608) (no dedicated panic_write!)
+[  223.390487][  T584] net-up: NM did not bring up wlan0 in ~200s; leaving it to NM (no manual fallback)
+[  241.883164][  T523] systemd-journald[523]: Time jumped backwards, rotating.
+[  320.279568][   T97] ucsi_glink.pmic_glink_ucsi pmic_glink.ucsi.0: PPM init failed, stop trying
+[  648.051967][T17881] Bluetooth: MGMT ver 1.23
+[  648.056814][T17884] NET: Registered PF_ALG protocol family
+[  648.059927][   T93] Bluetooth: hci0: setting up wcn7850
+[  650.456308][   T93] Bluetooth: hci0: QCA Product ID   :0x00000021
+[  650.456364][   T93] Bluetooth: hci0: QCA SOC Version  :0x40210200
+[  650.456382][   T93] Bluetooth: hci0: QCA ROM Version  :0x00000200
+[  650.456398][   T93] Bluetooth: hci0: QCA Patch Version:0x00006d58
+[  650.456417][   T93] Bluetooth: hci0: QCA controller version 0x02000200
+[  650.456435][   T93] Bluetooth: hci0: QCA Downloading qca/brhbtfw20.tlv
+[  672.006303][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  674.003810][   T93] Bluetooth: hci0: QCA Downloading qca/brhbtnv20.bin
+[  674.339910][   T93] Bluetooth: hci0: QCA FW build version: BTFW.BRAHMA.2.0.0-00306-PATCHZ-1_DEF NVM_LABEL:BTFW.BRAHMA.2.0.0-00262-PATCHZ-1_DEF
+[  674.339978][   T93] Bluetooth: hci0: QCA setup on UART is completed
+[  674.339997][   T93] Bluetooth: hci0: HFP non-HCI data transport is supported
+[  829.590318][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  829.590378][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  894.832833][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+== journal -b -1 tail (adsp/panic)
+[ 7070.529484] elden systemd-logind[771]: Removed session 847.
+[ 7070.646944] elden sshd-session[190467]: Accepted publickey for root from 192.168.7.9 port 32900 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+[ 7070.649850] elden sshd-session[190467]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+[ 7070.651651] elden systemd-logind[771]: New session '848' of user 'root' with class 'user' and type 'tty'.
+[ 7070.676752] elden systemd[1]: Started session-848.scope - Session 848 of User root.
+[ 7070.679202] elden sshd-session[190467]: gkr-pam: couldn't unlock the login keyring.
+[ 7070.703561] elden sshd-session[190476]: Received disconnect from 192.168.7.9 port 32900:11: disconnected by user
+[ 7070.703589] elden sshd-session[190476]: Disconnected from user root 192.168.7.9 port 32900
+[ 7070.704110] elden sshd-session[190467]: pam_unix(sshd:session): session closed for user root
+[ 7070.705301] elden systemd[1]: session-848.scope: Deactivated successfully.
+[ 7070.706463] elden systemd-logind[771]: Session 848 logged out. Waiting for processes to exit.
+[ 7070.707044] elden systemd-logind[771]: Removed session 848.
+[ 7070.806473] elden sshd-session[190479]: Accepted publickey for root from 192.168.7.9 port 32908 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+[ 7070.810296] elden sshd-session[190479]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+[ 7070.811851] elden systemd-logind[771]: New session '849' of user 'root' with class 'user' and type 'tty'.
+[ 7070.832352] elden systemd[1]: Started session-849.scope - Session 849 of User root.
+[ 7070.833583] elden sshd-session[190479]: gkr-pam: couldn't unlock the login keyring.
+[ 7070.840623] elden sshd-session[190502]: Received disconnect from 192.168.7.9 port 32908:11: disconnected by user
+[ 7070.840683] elden sshd-session[190502]: Disconnected from user root 192.168.7.9 port 32908
+[ 7070.841027] elden sshd-session[190479]: pam_unix(sshd:session): session closed for user root
+[ 7070.842483] elden systemd-logind[771]: Session 849 logged out. Waiting for processes to exit.
+[ 7070.848250] elden systemd[1]: session-849.scope: Deactivated successfully.
+[ 7070.849995] elden systemd-logind[771]: Removed session 849.
+[ 7070.944940] elden sshd-session[190507]: Accepted publickey for root from 192.168.7.9 port 32914 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+[ 7070.947976] elden sshd-session[190507]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+== journal -b -1 grep
+5
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+Warning: Permanently added '192.168.7.1' (ED25519) to the list of known hosts.
+12月 19 21:23:18 elden elden-sensorspd-start[189139]: /usr/local/bin/hexagonrpcd-patched: error while loading shared libraries: libhexagonrpc.so.0.5: cannot open shared object file: No such file or dir
+12月 19 21:23:18 elden systemd[1]: elden-sensorspd.service: Main process exited, code=exited, status=127/n/a
+12月 19 21:23:18 elden systemd[1]: elden-sensorspd.service: Failed with result 'exit-code'.
+12月 19 21:23:28 elden systemd[1]: elden-sensorspd.service: Scheduled restart job, restart counter is at 2.
+12月 19 21:23:28 elden systemd[1]: Started elden-sensorspd.service - hexagonrpcd (patched: flat -R tree + write overlay) for elden SSC sensors.
+12月 19 21:23:28 elden elden-sensorspd-start[189389]: /usr/local/bin/hexagonrpcd-patched: error while loading shared libraries: libhexagonrpc.so.0.5: cannot open shared object file: No such file or dir
+12月 19 21:23:28 elden systemd[1]: elden-sensorspd.service: Main process exited, code=exited, status=127/n/a
+12月 19 21:23:28 elden systemd[1]: elden-sensorspd.service: Failed with result 'exit-code'.
+12月 19 21:23:33 elden iio-sensor-proxy[188603]: 'registry' sensor unavailable after 30s, is hexagonrpcd running?
+12月 19 21:23:39 elden systemd[1]: elden-sensorspd.service: Scheduled restart job, restart counter is at 3.
+12月 19 21:23:39 elden systemd[1]: elden-sensorspd.service: Start request repeated too quickly.
+12月 19 21:23:39 elden systemd[1]: elden-sensorspd.service: Failed with result 'start-limit-hit'.
+12月 19 21:23:39 elden systemd[1]: Failed to start elden-sensorspd.service - hexagonrpcd (patched: flat -R tree + write overlay) for elden SSC sensors.
+12月 19 21:24:02 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:24:04 elden iio-sensor-proxy[188603]: 'registry' sensor unavailable after 30s, is hexagonrpcd running?

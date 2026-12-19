@@ -1,0 +1,79 @@
+uptime=1765 uname=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+-- /sys/fs/pstore
+总计 0
+drwxr-x---  2 root root 0 12月19日 21:00 .
+drwxr-xr-x 12 root root 0 1970年 1月 4日 ..
+-- /var/log/pstore
+总计 452
+drwxr-xr-x 2 root root   4096 12月19日 21:00 .
+drwxr-xr-x 9 root root   4096 12月19日 21:00 ..
+-rw-r--r-- 1 root root 234345 12月17日 23:55 20261217-235541-console-pstore_blk-0
+-rw-r--r-- 1 root root  85767 12月19日 19:08 20261219-190853-console-pstore_blk-0
+-rw-r--r-- 1 root root 127818 12月19日 21:00 20261219-210002-console-pstore_blk-0
+-- /var/crash (kdump)
+ls: 无法访问 '/var/crash': 没有那个文件或目录
+-- kexec
+1
+805306368
+-- journal -b -1 grep panic/oops/adsp
+12月 19 20:43:48 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 20:45:24 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 20:45:25 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 20:46:26 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 20:46:29 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 20:48:02 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 20:49:04 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 20:49:04 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 20:56:00 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 20:58:06 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 20:58:41 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:01:52 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:02:55 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:03:59 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:05:31 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:05:31 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:07:37 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:10:51 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:11:23 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:12:26 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:12:26 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:12:56 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:12:58 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:12:58 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:15:02 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:17:42 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:17:42 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:17:44 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:17:44 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+12月 19 21:24:02 elden kernel: qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+-- dmesg grep panic/oops/adsp
+[  515.621553] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  515.621585] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  516.622516] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  516.622539] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  547.731688] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  547.731734] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  548.648375] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  548.733056] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  580.822069] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  675.076512] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  706.167214] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  832.563818] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  866.627717] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  928.876026] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  961.958972] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  994.970744] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1024.094307] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1026.053583] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1086.349635] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1087.396652] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1246.812646] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1246.812864] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1280.769095] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1310.997597] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1628.993390] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1660.859409] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1693.929504] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1723.315730] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1755.416609] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1755.416661] [      C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet

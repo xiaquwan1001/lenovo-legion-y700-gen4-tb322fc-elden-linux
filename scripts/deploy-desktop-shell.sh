@@ -1551,6 +1551,62 @@ printf '        首跑判据 = active (exited) + 日志「裸 IP 探针 2/2 绿�
 printf '        回退一条 = systemctl disable --now droidloom-cell-net.service && rm -f %s && systemctl daemon-reload（残留表另删：nft delete table ip dl_dns_redirect）\n' "$CN_DST_UNIT"
 printf '        本节**不判**（需上机）：unit 是否已装/active、nft 表与 dnat 目标、state 文件、DNS 探针红绿、换网时 [skip] 行为、真 reboot 后的时序（§12.6 残余风险 1/2/3）\n'
 
+echo "== 27) audio share 客户端常驻 + wireplumber 冷起自愈四件（清单·判据 = reports/audio-share-and-sync-prep-20261219.md §A）=="
+# 为什么有本节（2026-12-19）：12-18/19 重建 forky/sid 新根后，audio-share 客户端**整件丢失**
+#（`as-client-deploy.sh --check` = 10 MISS：包/as-client/GUI/.desktop/图标/user unit/config.json 全无）
+# 且冷起自愈四件（wait-alsa-card-ready + drop-in + selfheal 脚本 + unit）也全缺；两条都没有任何收敛门判。
+# 本节只**调用既有幂等入口**（不复制它们的逻辑）：
+#   · scripts/as-client-deploy.sh          —— 10 项体检（--check）/ 建 deb + dpkg -i + 写 config + enable 起服务
+#   · scripts/deploy-wireplumber-alsa-wait.sh —— 四件落位 + enable（--verify-only 自带判据）
+# 不写死 `~/forks` 路径：建件真源回落规则在 as-client-deploy.sh 里（现役真源 = rootfs/debian/audio-share/），
+# 可用 AS_DEB=<deb> / FORK_DIR=<fork> 覆盖。
+AS_DEPLOY=$ROOT/scripts/as-client-deploy.sh
+AS_HEAL_DEPLOY=$ROOT/scripts/deploy-wireplumber-alsa-wait.sh
+# 自愈四件（真源 = 仓内；落位路径 = deploy-wireplumber-alsa-wait.sh 头注口径，是 /usr/local/sbin 不是 bin）
+AS_HEAL_SRC=("$ROOT/scripts/wait-alsa-card-ready.sh" "$ROOT/scripts/wireplumber-alsa-selfheal.sh" "$ROOT/scripts/systemd/wireplumber-alsa-wait.conf" "$ROOT/scripts/systemd/wireplumber-alsa-selfheal.service")
+AS_HEAL_DST=(/usr/local/sbin/wait-alsa-card-ready.sh /usr/local/sbin/wireplumber-alsa-selfheal.sh /etc/systemd/user/wireplumber.service.d/50-wait-alsa.conf /etc/systemd/user/wireplumber-alsa-selfheal.service)
+AS_HEAL_SHA=($(sha256sum "${AS_HEAL_SRC[@]}" | awk '{print $1}'))
+AS_HEAL_MISS=0
+for _i in 0 1 2 3; do
+	_d=${AS_HEAL_DST[$_i]}
+	_dev=$("${SSH[@]}" "sha256sum $_d 2>/dev/null | cut -d' ' -f1" 2>/dev/null || true)
+	[ "$_dev" = "${AS_HEAL_SHA[$_i]:-}" ] || AS_HEAL_MISS=$((AS_HEAL_MISS + 1))
+done
+AS_HEAL_EN=$("${SSH[@]}" "runuser -u $DEV_USER -- env XDG_RUNTIME_DIR=/run/user/$DEV_UID systemctl --user is-enabled wireplumber-alsa-selfheal.service 2>/dev/null" 2>/dev/null || true)
+AS_CHECK_OUT=$(bash "$AS_DEPLOY" --check 2>&1 || true)
+AS_MISS=$( ( printf '%s\n' "$AS_CHECK_OUT" | grep -c '^MISS' ) || true )
+AS_MISS=${AS_MISS:-0}
+if [ "$MODE" = check ]; then
+	if [ "$AS_MISS" -eq 0 ]; then
+		ok "audio-share 客户端体检 0 MISS（as-client-deploy.sh --check：包/as-client/GUI/.desktop/图标/user unit/config/active/连接日志/pw-cat 流）"
+	else
+		no "audio-share 客户端体检 $AS_MISS MISS ⇒ $(printf '%s\n' "$AS_CHECK_OUT" | grep '^MISS' | head -3 | tr '\n' ';' | cut -c1-220)（修：bash scripts/as-client-deploy.sh）"
+	fi
+	[ "$AS_HEAL_MISS" -eq 0 ] && ok "wireplumber 冷起自愈四件与仓内一致（wait-alsa-card-ready / selfheal 脚本 / drop-in / unit）" \
+		|| no "wireplumber 冷起自愈缺件或与仓内不一致（$AS_HEAL_MISS/4 件）⇒ 修：bash scripts/deploy-wireplumber-alsa-wait.sh"
+	[ "$AS_HEAL_EN" = enabled ] && ok "wireplumber-alsa-selfheal.service is-enabled=enabled" \
+		|| no "wireplumber-alsa-selfheal.service 未 enabled（${AS_HEAL_EN:-未知}）⇒ 修：bash scripts/deploy-wireplumber-alsa-wait.sh"
+else
+	if [ "$AS_MISS" -eq 0 ]; then
+		ok "audio-share 客户端体检 0 MISS（无需重装）"
+	elif bash "$AS_DEPLOY" >/tmp/dds-as-deploy.log 2>&1; then
+		_as2=$( ( bash "$AS_DEPLOY" --check 2>&1 | grep -c '^MISS' ) || true)
+		[ "${_as2:-0}" -eq 0 ] && fix "audio-share 客户端已装回（as-client-deploy.sh；装前 $AS_MISS MISS 归 0）" \
+			|| no "装回后仍有 ${_as2:-?} MISS（/tmp/dds-as-deploy.log）"
+	else
+		no "as-client-deploy.sh 失败（/tmp/dds-as-deploy.log；建件真源缺就查 rootfs/debian/audio-share/ 或用 FORK_DIR=/AS_DEB= 覆盖）"
+	fi
+	if [ "$AS_HEAL_MISS" -ne 0 ] || [ "$AS_HEAL_EN" != enabled ]; then
+		if bash "$AS_HEAL_DEPLOY" >/tmp/dds-as-selfheal.log 2>&1; then
+			fix "wireplumber 自愈四件已装回并 enable（deploy-wireplumber-alsa-wait.sh；第 5 步会 restart wireplumber）"
+		else
+			no "deploy-wireplumber-alsa-wait.sh 失败（/tmp/dds-as-selfheal.log）"
+		fi
+	else
+		ok "wireplumber 冷起自愈四件与仓内一致 + unit enabled（无需重装）"
+	fi
+fi
+
 echo
 if [ "$WARN" -gt 0 ]; then echo "提醒: $WARN 条 WARN（不影响达标判定与退出码；多为需人看的代理判据）"; fi
 if [ "$missing" -eq 0 ]; then echo "结果: 达标（MISS=0）"; exit 0; fi

@@ -1,0 +1,22 @@
+ M patches-userland/wayland-nav-gdk-20261219/0001-gdk-wayland-add-wp-navigation-intent-v1.patch
+ M patches-userland/wayland-nav-gdk-20261219/README.md
+ M patches/upstream/wayland-navigation-intent-20261129/draft-20261219/mr-description.md
+ M reports/README.md
+ M scripts/README.md
+?? .pi/plans/2026-12-19-r142.gate.sh
+?? .pi/plans/2026-12-19-r142.md
+?? patches-userland/upstream-outreach-20261219/
+?? patches-userland/wayland-nav-gdk-20261219/preformat/
+?? patches-userland/wayland-nav-gdk-client-20261219/
+?? patches-userland/wayland-nav-toy-qt-20261219/
+?? patches/phoc-nav-v2-20261219/
+?? reports/android-clean-boot-route-20261219.md
+?? reports/artifacts/audio-share-restore-20261219/
+?? reports/artifacts/forensic-channel-20261219/
+?? reports/audio-share-and-sync-prep-20261219.md
+?? reports/forensic-channel-serial-ramoops-20261219.md
+?? reports/gtk-nav-client-upstreamize-20261219.md
+?? reports/phoc-nav-v2-20261219.md
+?? reports/qt-toy-nav-20261219.md
+?? reports/wayland-outreach-drafts-20261219.md
+?? scripts/forensic-channel.sh

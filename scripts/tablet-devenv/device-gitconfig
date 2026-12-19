@@ -1,0 +1,50 @@
+# ~/.gitconfig（设备侧，两账户各一份）
+# 真源：scripts/tablet-devenv/device-gitconfig（2026-12-19 入仓；部署入口 scripts/deploy-tablet-devenv.sh）
+# 出处：DEVICE/dev-terminal.md §2b / §5（「拷主机 .gitconfig 会带进主机专属 credential helper
+#       `-pifile`/`-keyring`/`-oauth-refresh`/`-glab`，路径在平板上不存在 ⇒ 必须删掉，
+#       只留 `!/usr/bin/gh auth git-credential` + 平板版 git-credential-glab」）。
+# 与主机 .gitconfig 的差量（只留平板真有的件）：
+#   * 没有 `[credential] helper = !~/bin/git-credential-pifile|-keyring|-oauth-refresh|-oauth-guarded`（主机专属）。
+#   * GitLab 五站 → /usr/local/bin/git-credential-glab（平板变体，读 $HOME/.config/pi-auto/tokens.env）。
+#   * GitHub → `!/usr/bin/gh auth git-credential`（apt 的 gh 在 /usr/bin/gh）。
+# 回退：删文件即回到 git 默认（无 helper、无 user）。
+
+[user]
+	name = Qianhui Xu
+	email = xiaqinghuan@mail.ustc.edu.cn
+
+[http]
+	postBuffer = 524288000
+	lowSpeedLimit = 1024
+	lowSpeedTime = 60
+
+[safe]
+	directory = *
+
+[credential "https://git.ustc.edu.cn"]
+	helper =
+	helper = /usr/local/bin/git-credential-glab
+
+[credential "https://gitlab.com"]
+	helper =
+	helper = /usr/local/bin/git-credential-glab
+
+[credential "https://gitlab.gnome.org"]
+	helper =
+	helper = /usr/local/bin/git-credential-glab
+
+[credential "https://salsa.debian.org"]
+	helper =
+	helper = /usr/local/bin/git-credential-glab
+
+[credential "https://gitlab.freedesktop.org"]
+	helper =
+	helper = /usr/local/bin/git-credential-glab
+
+[credential "https://github.com"]
+	helper =
+	helper = !/usr/bin/gh auth git-credential
+
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/usr/bin/gh auth git-credential

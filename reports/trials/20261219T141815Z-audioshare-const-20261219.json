@@ -1,0 +1,86 @@
+{
+  "label": "audioshare-const-20261219",
+  "ts": "2026-12-19T14:18:15Z",
+  "vk": "",
+  "image": "none（服务部署，无内核/镜像变更）",
+  "image_sha256": "(absent)",
+  "manifest": "",
+  "kernel_uts": "",
+  "kernel_payload_sha256": "",
+  "config_sha256": "",
+  "dtb_packed_sha256": "",
+  "reset_type": "warm",
+  "deploy": "dpkg -i audio-share-client_0.3.44_arm64.deb（as-client musl 静态 + GUI + wrapper + _desktop + 图标 + user unit）+ config.json + wireplumber 自愈四件",
+  "probe": "regression",
+  "verdict": "PASS：设备侧 audio-share 客户端常驻服务 + wireplumber 冷起自愈四件落地；as-client-deploy --check 10 MISS→0 MISS；systemctl --user enabled/active；Restart=always 实测 kill 后 3s 回 active(NRestarts 0→1)；日志 TCP connected+play session；pw-cat 流挂 Speaker playback[active]；usb0 rx 392973 B/s≈384 KiB/s 满速；audio-path-verdict --go PASS；device-regression audio PASS/failed-units=0（screenshot/topbar-color FAIL=屏熄既有）",
+  "log_dir": "reports/artifacts/audio-share-restore-20261219",
+  "note": "无复位（warm 仅占位：本轮未重启设备）；屏熄 ⇒ screenshot/topbar-color FAIL 属既有态；新增 device pulseaudio-utils（为 pactl 取数字 id）；regression 有 FAIL（probe_ok=false）—— verdict 仍由原判据决定，逐项见 probe_regression",
+  "probe_regression": {
+    "device": "TB322FC/elden",
+    "rc": 1,
+    "ok": false,
+    "logdir": "/home/xuqianhui/y700-elden/out/device-regression/20261219-221458",
+    "summary": {
+      "pass": 6,
+      "fail": 2,
+      "skip": 2
+    },
+    "checks": [
+      {
+        "name": "ssh",
+        "status": "PASS",
+        "detail": "ssh up（0s，root@192.168.7.1）"
+      },
+      {
+        "name": "session",
+        "status": "PASS",
+        "detail": "phoc=1 phosh=1 phosh-osk-stevia=1"
+      },
+      {
+        "name": "failed-units",
+        "status": "PASS",
+        "detail": "systemctl --failed = 0"
+      },
+      {
+        "name": "windows",
+        "status": "SKIP",
+        "detail": "0 个 toplevel ⇒ SKIP 不判 FAIL：空输出既不能证明「窗口在」，也不能证明「桌面坏了」"
+      },
+      {
+        "name": "screenshot",
+        "status": "FAIL",
+        "detail": "grab rc=1 bytes=0（阈值 20000；只证出帧，不证「桌面正常」）"
+      },
+      {
+        "name": "topbar-color",
+        "status": "FAIL",
+        "detail": "(2400,20) 既非无窗态 (6,73,93) 也非有窗态 (0,0,0)（tol=16 · 横屏）· device-ctl: 远端 grim 取帧失败（屏可能已熄：#464 DPMS Off；先 scripts/wake-screen.sh 或 device-ctl grab 唤醒）"
+      },
+      {
+        "name": "a11y",
+        "status": "PASS",
+        "detail": "phosh 动作节点 60 个 ≥ 5"
+      },
+      {
+        "name": "audio",
+        "status": "PASS",
+        "detail": "Sink 含 Speaker: 63. 内置音频 Speaker playback       [vol: 0.40]"
+      },
+      {
+        "name": "lock-state",
+        "status": "PASS",
+        "detail": "state=no（原始证据见 lock-state.log）"
+      },
+      {
+        "name": "ui-row",
+        "status": "SKIP",
+        "detail": "未跑（--ui 才跑；会开 cc、约 1–2 分钟）"
+      }
+    ]
+  },
+  "probe_regression_json": "reports/artifacts/audio-share-restore-20261219/18-regression.json",
+  "probe_pass": 6,
+  "probe_fail": 2,
+  "probe_skip": 2,
+  "probe_ok": false
+}

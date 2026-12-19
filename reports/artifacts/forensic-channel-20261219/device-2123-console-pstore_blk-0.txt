@@ -1,0 +1,1396 @@
+### /var/log/pstore/20261219-210002-console-pstore_blk-0 (127818 B)
+[    0.000000][    T0] Booting Linux on physical CPU 0x0000000000 [0x514f0014]
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026
+[    0.000000][    T0] KASLR enabled
+[    0.000000][    T0] random: crng init done
+[    0.000000][    T0] Machine model: Lenovo Legion Y700 Gen4
+[    0.000000][    T0] printk: debug: ignoring loglevel setting.
+[    0.000000][    T0] efi: UEFI not found.
+[    0.000000][    T0] [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+[    0.000000][    T0] Reserved memory: created DMA memory pool at 0x00000000f2c00000, size 12288 KiB
+[    0.000000][    T0] OF: reserved mem: initialized node adsp-rpc-remote-heap, compatible id shared-dma-pool
+[    0.000000][    T0] OF: reserved mem: 0x00000000f2c00000..0x00000000f37fffff (12288 KiB) nomap non-reusable adsp-rpc-remote-heap
+[    0.000000][    T0] OF: reserved mem: 0x0000000080000000..0x0000000080dfffff (14336 KiB) nomap non-reusable gunyah-hyp@80000000
+[    0.000000][    T0] OF: reserved mem: 0x0000000080e00000..0x0000000080e3ffff (256 KiB) nomap non-reusable cpusys-vm-mem@80e00000
+[    0.000000][    T0] OF: reserved mem: 0x0000000081200000..0x00000000813fffff (2048 KiB) nomap non-reusable cpucp@81200000
+[    0.000000][    T0] OF: reserved mem: 0x0000000081a00000..0x0000000081a3ffff (256 KiB) nomap non-reusable xbl-dtlog@81a00000
+[    0.000000][    T0] OF: reserved mem: 0x0000000081c00000..0x0000000081c5ffff (384 KiB) nomap non-reusable aop-image@81c00000
+[    0.000000][    T0] OF: reserved mem: 0x0000000081c60000..0x0000000081c7ffff (128 KiB) nomap non-reusable aop-cmd-db@81c60000
+[    0.000000][    T0] OF: reserved mem: 0x0000000081c80000..0x0000000081cf3fff (464 KiB) nomap non-reusable aop-tme-uefi-merged@81c80000
+[    0.000000][    T0] OF: reserved mem: 0x0000000081d00000..0x0000000081efffff (2048 KiB) nomap non-reusable smem@81d00000
+[    0.000000][    T0] OF: reserved mem: 0x0000000081f00000..0x0000000081ffffff (1024 KiB) nomap non-reusable pdp-ns-shared@81f00000
+[    0.000000][    T0] OF: reserved mem: 0x0000000082000000..0x000000008237ffff (3584 KiB) nomap non-reusable cpucp-scandump@82000000
+[    0.000000][    T0] OF: reserved mem: 0x0000000082380000..0x000000008239ffff (128 KiB) nomap non-reusable adsp-mhi@82380000
+[    0.000000][    T0] OF: reserved mem: 0x00000000823a0000..0x00000000823dffff (256 KiB) nomap non-reusable soccp-sdi@823a0000
+[    0.000000][    T0] OF: reserved mem: 0x00000000823e0000..0x000000008245ffff (512 KiB) nomap non-reusable pmic-minii-dump@823e0000
+[    0.000000][    T0] OF: reserved mem: 0x00000000824a0000..0x000000008259ffff (1024 KiB) nomap non-reusable pvmfw@824a0000
+[    0.000000][    T0] OF: reserved mem: 0x0000000082600000..0x00000000826fffff (1024 KiB) nomap non-reusable global-sync@82600000
+[    0.000000][    T0] OF: reserved mem: 0x0000000082700000..0x00000000827fffff (1024 KiB) nomap non-reusable tz-stat@82700000
+[    0.000000][    T0] OF: reserved mem: 0x0000000082800000..0x00000000847fffff (32768 KiB) nomap non-reusable qdss@82800000
+[    0.000000][    T0] OF: reserved mem: 0x0000000084a00000..0x00000000892fffff (74752 KiB) nomap non-reusable dsm-partition-1@84a00000
+[    0.000000][    T0] OF: reserved mem: 0x0000000089300000..0x0000000089d7ffff (10752 KiB) nomap non-reusable dsm-partition-2@89300000
+[    0.000000][    T0] OF: reserved mem: 0x000000008ba00000..0x000000009affffff (251904 KiB) nomap non-reusable mpss@8ba00000
+[    0.000000][    T0] OF: reserved mem: 0x000000009b000000..0x000000009b07ffff (512 KiB) nomap non-reusable q6-mpss-dtb@9b000000
+[    0.000000][    T0] OF: reserved mem: 0x000000009b080000..0x000000009b08ffff (64 KiB) nomap non-reusable ipa-fw@9b080000
+[    0.000000][    T0] OF: reserved mem: 0x000000009b090000..0x000000009b099fff (40 KiB) nomap non-reusable ipa-gsi@9b090000
+[    0.000000][    T0] OF: reserved mem: 0x000000009b09a000..0x000000009b09bfff (8 KiB) nomap non-reusable gpu-micro-code@9b09a000
+[    0.000000][    T0] OF: reserved mem: 0x000000009b0a0000..0x000000009b27ffff (1920 KiB) nomap non-reusable spss@9b0a0000
+[    0.000000][    T0] OF: reserved mem: 0x000000009b280000..0x000000009b2bffff (256 KiB) nomap non-reusable spu-tz-shared@9b280000
+[    0.000000][    T0] OF: reserved mem: 0x000000009b2c0000..0x000000009b2fffff (256 KiB) nomap non-reusable spu-modem-shared@9b2c0000
+[    0.000000][    T0] OF: reserved mem: 0x000000009b300000..0x000000009bafffff (8192 KiB) nomap non-reusable camera@9b300000
+[    0.000000][    T0] OF: reserved mem: 0x000000009bb00000..0x000000009c2fffff (8192 KiB) nomap non-reusable camera-2@9bb00000
+[    0.000000][    T0] OF: reserved mem: 0x000000009c300000..0x000000009cafffff (8192 KiB) nomap non-reusable video@9c300000
+[    0.000000][    T0] OF: reserved mem: 0x000000009cb00000..0x000000009d1fffff (7168 KiB) nomap non-reusable cvp@9cb00000
+[    0.000000][    T0] OF: reserved mem: 0x000000009d200000..0x000000009eafffff (25600 KiB) nomap non-reusable cdsp@9d200000
+[    0.000000][    T0] OF: reserved mem: 0x000000009eb00000..0x000000009eb7ffff (512 KiB) nomap non-reusable q6-cdsp-dtb@9eb00000
+[    0.000000][    T0] OF: reserved mem: 0x000000009ec00000..0x000000009ed7ffff (1536 KiB) nomap non-reusable soccp@9ec00000
+[    0.000000][    T0] OF: reserved mem: 0x000000009ed80000..0x000000009edfffff (512 KiB) nomap non-reusable q6-adsp-dtb@9ed80000
+[    0.000000][    T0] OF: reserved mem: 0x000000009ee00000..0x00000000a287ffff (59904 KiB) nomap non-reusable adspslpi@9ee00000
+[    0.000000][    T0] OF: reserved mem: 0x00000000b8000000..0x00000000b81bffff (1792 KiB) nomap non-reusable xbl-ramdump@b8000000
+[    0.000000][    T0] OF: reserved mem: 0x00000000d4e23000..0x00000000d50fffff (2932 KiB) nomap non-reusable hwfence-shbuf@d4e23000
+[    0.000000][    T0] OF: reserved mem: 0x00000000d8000000..0x00000000d85fffff (6144 KiB) nomap non-reusable tz-merged@d8000000
+[    0.000000][    T0] OF: reserved mem: 0x00000000f3800000..0x00000000f7bfffff (69632 KiB) nomap non-reusable trust-ui-vm@f3800000
+[    0.000000][    T0] OF: reserved mem: 0x00000000f7c00000..0x00000000fc7fffff (77824 KiB) nomap non-reusable oem-vm@f7c00000
+[    0.000000][    T0] OF: reserved mem: 0x00000000ff800000..0x00000000ffffffff (8192 KiB) nomap non-reusable llcc-lpi@ff800000
+[    0.000000][    T0] OF: reserved mem: 0x00000000fc800000..0x00000000ff2fffff (44032 KiB) nomap non-reusable splash_region
+[    0.000000][    T0] NUMA: Faking a node at [mem 0x0000000081960000-0x0000000bffffffff]
+[    0.000000][    T0] NODE_DATA(0) allocated [mem 0xbfe0fbb80-0xbfe0fe37f]
+[    0.000000][    T0] cma: Reserved 32 MiB at 0x00000000f0c00000
+[    0.000000][    T0] crashkernel low memory reserved: 0xe8c00000 - 0xf0c00000 (128 MB)
+[    0.000000][    T0] crashkernel reserved: 0x0000000bd6000000 - 0x0000000bfe000000 (640 MB)
+[    0.000000][    T0] psci: probing for conduit method from DT.
+[    0.000000][    T0] psci: PSCIv1.1 detected in firmware.
+[    0.000000][    T0] psci: Using standard PSCI v0.2 function IDs
+[    0.000000][    T0] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000][    T0] psci: SMC Calling Convention v1.3
+[    0.000000][    T0] psci: OSI mode supported.
+[    0.000000][    T0] Zone ranges:
+[    0.000000][    T0]   DMA      [mem 0x0000000081960000-0x00000000ffffffff]
+[    0.000000][    T0]   DMA32    empty
+[    0.000000][    T0]   Normal   [mem 0x0000000100000000-0x0000000bffffffff]
+[    0.000000][    T0] Movable zone start for each node
+[    0.000000][    T0] Early memory node ranges
+[    0.000000][    T0]   node   0: [mem 0x0000000081960000-0x00000000819fffff]
+[    0.000000][    T0]   node   0: [mem 0x0000000081a40000-0x0000000081bfffff]
+[    0.000000][    T0]   node   0: [mem 0x0000000081cf4000-0x0000000081cfffff]
+[    0.000000][    T0]   node   0: [mem 0x0000000082460000-0x000000008249ffff]
+[    0.000000][    T0]   node   0: [mem 0x0000000084800000-0x00000000849fffff]
+[    0.000000][    T0]   node   0: [mem 0x0000000089d80000-0x000000008b9fffff]
+[    0.000000][    T0]   node   0: [mem 0x000000009b09c000-0x000000009b09ffff]
+[    0.000000][    T0]   node   0: [mem 0x000000009eb80000-0x000000009ebfffff]
+[    0.000000][    T0]   node   0: [mem 0x00000000a2880000-0x00000000b7ffffff]
+[    0.000000][    T0]   node   0: [mem 0x00000000b81c0000-0x00000000d4e22fff]
+[    0.000000][    T0]   node   0: [mem 0x00000000d5100000-0x00000000d7ffffff]
+[    0.000000][    T0]   node   0: [mem 0x00000000e3720000-0x00000000f2bfffff]
+[    0.000000][    T0]   node   0: [mem 0x00000000f2c00000-0x00000000f37fffff]
+[    0.000000][    T0]   node   0: [mem 0x00000000ff300000-0x00000000ff7fffff]
+[    0.000000][    T0]   node   0: [mem 0x0000000880000000-0x00000008af6fffff]
+[    0.000000][    T0]   node   0: [mem 0x00000008b0000000-0x00000008b54fffff]
+[    0.000000][    T0]   node   0: [mem 0x00000008c0000000-0x0000000bffffffff]
+[    0.000000][    T0] Initmem setup node 0 [mem 0x0000000081960000-0x0000000bffffffff]
+[    0.000000][    T0] On node 0, zone DMA: 6496 pages in unavailable ranges
+[    0.000000][    T0] On node 0, zone DMA: 64 pages in unavailable ranges
+[    0.000000][    T0] On node 0, zone DMA: 244 pages in unavailable ranges
+[    0.000000][    T0] On node 0, zone DMA: 1888 pages in unavailable ranges
+[    0.000000][    T0] On node 0, zone DMA: 9056 pages in unavailable ranges
+[    0.000000][    T0] On node 0, zone DMA: 21376 pages in unavailable ranges
+[    0.000000][    T0] On node 0, zone DMA: 30364 pages in unavailable ranges
+[    0.000000][    T0] On node 0, zone DMA: 15072 pages in unavailable ranges
+[    0.000000][    T0] On node 0, zone DMA: 15488 pages in unavailable ranges
+[    0.000000][    T0] On node 0, zone DMA: 448 pages in unavailable ranges
+[    0.000000][    T0] On node 0, zone DMA: 733 pages in unavailable ranges
+[    0.000000][    T0] On node 0, zone DMA: 14112 pages in unavailable ranges
+[    0.000000][    T0] On node 0, zone DMA: 47872 pages in unavailable ranges
+[    0.000000][    T0] On node 0, zone Normal: 2048 pages in unavailable ranges
+[    0.000000][    T0] On node 0, zone Normal: 2304 pages in unavailable ranges
+[    0.000000][    T0] On node 0, zone Normal: 11008 pages in unavailable ranges
+[    0.000000][    T0] percpu: Embedded 33 pages/cpu s97048 r8192 d29928 u135168
+[    0.000000][    T0] pcpu-alloc: s97048 r8192 d29928 u135168 alloc=33*4096
+[    0.000000][    T0] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000][    T0] CPU features: detected: Address authentication (architected QARMA5 algorithm)
+[    0.000000][    T0] CPU features: detected: GICv3 CPU interface
+[    0.000000][    T0] CPU features: detected: Spectre-v4
+[    0.000000][    T0] CPU features: detected: Spectre-BHB
+[    0.000000][    T0] CPU features: detected: Broken CNTVOFF_EL2
+[    0.000000][    T0] alternatives: applying boot alternatives
+[    0.000000][    T0] Kernel command line: console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal androidboot.force_normal_boot=1 silent_boot.mode=nonsilent
+[    0.000000][    T0] Unknown kernel command line parameters "elden_root=LABEL=linux", will be passed to user space.
+[    0.000000][    T0] printk: log buffer data + meta data: 1048576 + 3670016 = 4718592 bytes
+[    0.000000][    T0] Dentry cache hash table entries: 2097152 (order: 12, 16777216 bytes, linear)
+[    0.000000][    T0] Inode-cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000][    T0] software IO TLB: area num 8.
+[    0.000000][    T0] software IO TLB: mapped [mem 0x00000000e4c00000-0x00000000e8c00000] (64MB)
+[    0.000000][    T0] Fallback order for Node 0: 0 
+[    0.000000][    T0] Built 1 zonelists, mobility grouping on.  Total pages: 3917427
+[    0.000000][    T0] Policy zone: Normal
+[    0.000000][    T0] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000][    T0] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000][    T0] ftrace: allocating 83247 entries in 326 pages
+[    0.000000][    T0] ftrace: allocated 326 pages with 4 groups
+[    0.000000][    T0] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000][    T0] rcu: 	RCU event tracing is enabled.
+[    0.000000][    T0] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=8.
+[    0.000000][    T0] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000][    T0] 	Rude variant of Tasks RCU enabled.
+[    0.000000][    T0] 	Tracing variant of Tasks RCU enabled.
+[    0.000000][    T0] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000][    T0] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+[    0.000000][    T0] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000][    T0] RCU Tasks Rude: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000][    T0] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000][    T0] GICv3: 988 SPIs implemented
+[    0.000000][    T0] GICv3: 1024 Extended SPIs implemented
+[    0.000000][    T0] Root IRQ handler: gic_handle_irq
+[    0.000000][    T0] GICv3: GICv3 features: 16 PPIs, DirectLPI
+[    0.000000][    T0] GICv3: GICD_CTLR.DS=1, SCR_EL3.FIQ=0
+[    0.000000][    T0] GICv3: Enabling SGIs without active state
+[    0.000000][    T0] GICv3: CPU0: found redistributor 0 region 0:0x0000000016080000
+[    0.000000][    T0] ITS [mem 0x16040000-0x1607ffff]
+[    0.000000][    T0] ITS@0x0000000016040000: Devices Table too large, reduce ids 32->19
+[    0.000000][    T0] ITS@0x0000000016040000: Devices too large, reduce ITS pages 1024->256
+[    0.000000][    T0] ITS@0x0000000016040000: allocated 131072 Devices @880800000 (indirect, esz 8, psz 4K, shr 1)
+[    0.000000][    T0] ITS@0x0000000016040000: allocated 4096 Interrupt Collections @8802fe000 (flat, esz 1, psz 4K, shr 1)
+[    0.000000][    T0] GICv3: using LPI property table @0x0000000880310000
+[    0.000000][    T0] GICv3: CPU0: using allocated LPI pending table @0x0000000880320000
+[    0.000000][    T0] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000][    T0] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000][    T0] arch_timer: cp15 timer running at 19.20MHz (virt).
+[    0.000000][    T0] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+[    0.000000][    T0] sched_clock: 56 bits at 19MHz, resolution 52ns, wraps every 4398046511078ns
+[    0.000078][    T0] arm-pv: using stolen time PV
+[    0.000173][    T0] Console: colour dummy device 80x25
+[    0.000175][    T0] printk: legacy console [tty0] enabled
+[    0.000540][    T0] Calibrating delay loop (skipped), value calculated using timer frequency.. 38.40 BogoMIPS (lpj=76800)
+[    0.000546][    T0] pid_max: default: 32768 minimum: 301
+[    0.000661][    T0] VFS: Disk quotas dquot_6.6.0
+[    0.000665][    T0] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+[    0.000685][    T0] Mount-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.000698][    T0] Mountpoint-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.000782][    T0] VFS: Finished mounting rootfs on nullfs
+[    0.001280][    T1] rcu: Hierarchical SRCU implementation.
+[    0.001283][    T1] rcu: 	Max phase no-delay instances is 1000.
+[    0.001328][    T1] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.003482][    T1] EFI services will not be available.
+[    0.003553][    T1] smp: Bringing up secondary CPUs ...
+[    0.003811][    T0] GICv3: CPU1: found redistributor 100 region 0:0x00000000160c0000
+[    0.003882][    T0] GICv3: CPU1: using allocated LPI pending table @0x0000000880330000
+[    0.003973][    T0] CPU1: Booted secondary processor 0x0000000100 [0x514f0014]
+[    0.004619][    T0] GICv3: CPU2: found redistributor 200 region 0:0x0000000016100000
+[    0.004691][    T0] GICv3: CPU2: using allocated LPI pending table @0x0000000880340000
+[    0.004781][    T0] CPU2: Booted secondary processor 0x0000000200 [0x514f0014]
+[    0.005403][    T0] GICv3: CPU3: found redistributor 300 region 0:0x0000000016140000
+[    0.005473][    T0] GICv3: CPU3: using allocated LPI pending table @0x0000000880350000
+[    0.005562][    T0] CPU3: Booted secondary processor 0x0000000300 [0x514f0014]
+[    0.006204][    T0] GICv3: CPU4: found redistributor 400 region 0:0x0000000016180000
+[    0.006273][    T0] GICv3: CPU4: using allocated LPI pending table @0x0000000880360000
+[    0.006362][    T0] CPU4: Booted secondary processor 0x0000000400 [0x514f0014]
+[    0.006979][    T0] GICv3: CPU5: found redistributor 500 region 0:0x00000000161c0000
+[    0.007048][    T0] GICv3: CPU5: using allocated LPI pending table @0x0000000880370000
+[    0.007137][    T0] CPU5: Booted secondary processor 0x0000000500 [0x514f0014]
+[    0.009227][    T0] GICv3: CPU6: found redistributor 10000 region 0:0x0000000016200000
+[    0.009345][    T0] GICv3: CPU6: using allocated LPI pending table @0x0000000880380000
+[    0.009515][    T0] CPU6: Booted secondary processor 0x0000010000 [0x513f0014]
+[    0.010310][    T0] GICv3: CPU7: found redistributor 10100 region 0:0x0000000016240000
+[    0.010410][    T0] GICv3: CPU7: using allocated LPI pending table @0x0000000880390000
+[    0.010567][    T0] CPU7: Booted secondary processor 0x0000010100 [0x513f0014]
+[    0.010648][    T1] smp: Brought up 1 node, 8 CPUs
+[    0.010697][    T1] SMP: Total of 8 processors activated.
+[    0.010699][    T1] CPU: All CPU(s) started at EL1
+[    0.010702][    T1] CPU features: detected: Branch Target Identification
+[    0.010705][    T1] CPU features: detected: ARMv8.4 Translation Table Level
+[    0.010708][    T1] CPU features: detected: Instruction cache invalidation not required for I/D coherence
+[    0.010712][    T1] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.010716][    T1] CPU features: detected: Common not Private translations
+[    0.010719][    T1] CPU features: detected: CRC32 instructions
+[    0.010721][    T1] CPU features: detected: Data independent timing control (DIT)
+[    0.010724][    T1] CPU features: detected: E0PD
+[    0.010727][    T1] CPU features: detected: Enhanced Counter Virtualization
+[    0.010729][    T1] CPU features: detected: Enhanced Counter Virtualization (CNTPOFF)
+[    0.010733][    T1] CPU features: detected: Enhanced Privileged Access Never
+[    0.010735][    T1] CPU features: detected: Enhanced Virtualization Traps
+[    0.010738][    T1] CPU features: detected: Fine Grained Traps
+[    0.010741][    T1] CPU features: detected: Generic authentication (architected QARMA5 algorithm)
+[    0.010745][    T1] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.010747][    T1] CPU features: detected: LSE atomic instructions
+[    0.010750][    T1] CPU features: detected: Privileged Access Never
+[    0.010753][    T1] CPU features: detected: PMUv3
+[    0.010755][    T1] CPU features: detected: RAS Extension Support
+[    0.010758][    T1] CPU features: detected: RASv1p1 Extension Support
+[    0.010761][    T1] CPU features: detected: Random Number Generator
+[    0.010763][    T1] CPU features: detected: Speculation barrier (SB)
+[    0.010766][    T1] CPU features: detected: Stage-2 Force Write-Back
+[    0.010769][    T1] CPU features: detected: TLB range maintenance instructions
+[    0.010772][    T1] CPU features: detected: XNX
+[    0.010775][    T1] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.010829][    T1] alternatives: applying system-wide alternatives
+[    0.014090][    T1] CPU features: detected: Activity Monitors Unit (AMU) on CPU0-7
+[    0.014096][    T1] CPU features: detected: Hardware dirty bit management on CPU0-7
+[    0.014515][    T1] Memory: 14313784K/15669708K available (27968K kernel code, 11096K rwdata, 19876K rodata, 4736K init, 2695K bss, 1308380K reserved, 32768K cma-reserved)
+[    0.014636][    T1] devtmpfs: initialized
+[    0.020428][    T1] posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.020454][    T1] futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.020533][    T1] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.020536][    T1] 0 pages in range for non-PLT usage
+[    0.020537][    T1] 507632 pages in range for PLT usage
+[    0.022090][    T1] DMI: not present or invalid.
+[    0.023083][    T1] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.023482][    T1] DMA: preallocated 2048 KiB GFP_KERNEL pool for atomic allocations
+[    0.023699][    T1] DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.023707][    T1] audit: initializing netlink subsys (disabled)
+[    0.023738][   T64] audit: type=2000 audit(0.020:1): state=initialized audit_enabled=0 res=1
+[    0.025227][    T1] thermal_sys: Registered thermal governor 'step_wise'
+[    0.025228][    T1] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.025249][    T1] cpuidle: using governor menu
+[    0.025289][    T1] NET: Registered PF_QIPCRTR protocol family
+[    0.025343][    T1] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.025413][    T1] ASID allocator initialised with 65536 entries
+[    0.026279][    T1] Serial: AMBA PL011 UART driver
+[    0.027400][    T1] CPUidle PSCI: Initialized CPU PM domain topology using OSI mode
+[    0.033164][    T1] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.033172][    T1] /soc@0/display-subsystem@ae00000/phy@ae95000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.033179][    T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae95000
+[    0.033189][    T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.033199][    T1] /soc@0/display-subsystem@ae00000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.033205][    T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    0.033211][    T1] /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    0.033222][    T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0
+[    0.033233][    T1] /soc@0/display-subsystem@ae00000/phy@ae97000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.033239][    T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae97000
+[    0.033249][    T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae95000
+[    0.033259][    T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.033269][    T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    0.033276][    T1] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae96000
+[    0.033297][    T1] /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae96000
+[    0.033307][    T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0
+[    0.033326][    T1] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    0.033336][    T1] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.033347][    T1] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    0.033354][    T1] /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    0.033362][    T1] /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.033371][    T1] /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.033381][    T1] /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    0.033388][    T1] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@af54000
+[    0.033396][    T1] /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.033406][    T1] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    0.033519][    T1] /soc@0/isp@ad27000: Fixed dependency cycle(s) with /soc@0/cci@ac7b000/i2c-bus@0/camera@56
+[    0.033529][    T1] /soc@0/cci@ac7b000/i2c-bus@0/camera@56: Fixed dependency cycle(s) with /soc@0/isp@ad27000
+[    0.033548][    T1] /soc@0/isp@ad27000: Fixed dependency cycle(s) with /soc@0/cci@ac7c000/i2c-bus@0/camera@31
+[    0.033563][    T1] /soc@0/cci@ac7c000/i2c-bus@0/camera@31: Fixed dependency cycle(s) with /soc@0/isp@ad27000
+[    0.033658][    T1] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@af54000
+[    0.033667][    T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    0.033716][    T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    0.034587][    T1] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae95000
+[    0.034922][    T1] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae97000
+[    0.035252][    T1] /soc@0/tmc@1004f000: Fixed dependency cycle(s) with /soc@0/ctcu@10001000
+[    0.035257][    T1] /soc@0/tmc@10048000: Fixed dependency cycle(s) with /soc@0/ctcu@10001000
+[    0.035263][    T1] /soc@0/replicator@1004e000: Fixed dependency cycle(s) with /soc@0/tmc@10048000
+[    0.035291][    T1] /soc@0/tmc@1004f000: Fixed dependency cycle(s) with /soc@0/replicator@1004e000
+[    0.035297][    T1] /soc@0/ctcu@10001000: Fixed dependency cycle(s) with /soc@0/tmc@1004f000
+[    0.035303][    T1] /soc@0/replicator@1004e000: Fixed dependency cycle(s) with /soc@0/tmc@1004f000
+[    0.035330][    T1] /soc@0/tmc@10048000: Fixed dependency cycle(s) with /soc@0/replicator@1004e000
+[    0.035336][    T1] /soc@0/ctcu@10001000: Fixed dependency cycle(s) with /soc@0/tmc@10048000
+[    0.035354][    T1] /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/stm@10002000
+[    0.035374][    T1] /soc@0/stm@10002000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+[    0.035392][    T1] /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/tpda@10004000
+[    0.035411][    T1] /soc@0/tpda@10004000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+[    0.035416][    T1] /soc@0/tpdm@1000f000: Fixed dependency cycle(s) with /soc@0/tpda@10004000
+[    0.035422][    T1] /soc@0/tpda@10004000: Fixed dependency cycle(s) with /soc@0/tpdm@1000f000
+[    0.035463][    T1] /soc@0/funnel@10b04000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+[    0.035472][    T1] /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/funnel@10b04000
+[    0.035479][    T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+[    0.035498][    T1] /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.035510][    T1] /soc@0/replicator@1004e000: Fixed dependency cycle(s) with /soc@0/replicator@10046000
+[    0.035516][    T1] /soc@0/replicator@10046000: Fixed dependency cycle(s) with /soc@0/replicator@1004e000
+[    0.035521][    T1] /soc@0/replicator@10b06000: Fixed dependency cycle(s) with /soc@0/replicator@10046000
+[    0.035548][    T1] /soc@0/replicator@10046000: Fixed dependency cycle(s) with /soc@0/replicator@10b06000
+[    0.035710][    T1] /soc@0/tpda@10803000: Fixed dependency cycle(s) with /soc@0/tpdm@10800000
+[    0.035715][    T1] /soc@0/tpdm@10800000: Fixed dependency cycle(s) with /soc@0/tpda@10803000
+[    0.035747][    T1] /soc@0/funnel@10804000: Fixed dependency cycle(s) with /soc@0/tpda@10803000
+[    0.035752][    T1] /soc@0/tpda@10803000: Fixed dependency cycle(s) with /soc@0/funnel@10804000
+[    0.035783][    T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/funnel@10804000
+[    0.035790][    T1] /soc@0/funnel@10804000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.035819][    T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@1082c000
+[    0.035831][    T1] /soc@0/tpdm@1082c000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.035856][    T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@10841000
+[    0.035868][    T1] /soc@0/tpdm@10841000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.035900][    T1] /soc@0/tpda@10851000: Fixed dependency cycle(s) with /soc@0/tpdm@1084e000
+[    0.035905][    T1] /soc@0/tpdm@1084e000: Fixed dependency cycle(s) with /soc@0/tpda@10851000
+[    0.035937][    T1] /soc@0/tpda@10851000: Fixed dependency cycle(s) with /soc@0/tpdm@1084f000
+[    0.035943][    T1] /soc@0/tpdm@1084f000: Fixed dependency cycle(s) with /soc@0/tpda@10851000
+[    0.035973][    T1] /soc@0/tpda@10851000: Fixed dependency cycle(s) with /soc@0/tpdm@10850000
+[    0.035980][    T1] /soc@0/tpdm@10850000: Fixed dependency cycle(s) with /soc@0/tpda@10851000
+[    0.036010][    T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpda@10851000
+[    0.036015][    T1] /soc@0/tpda@10851000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036051][    T1] /soc@0/tpda@10986000: Fixed dependency cycle(s) with /soc@0/tpdm@10980000
+[    0.036057][    T1] /soc@0/tpdm@10980000: Fixed dependency cycle(s) with /soc@0/tpda@10986000
+[    0.036088][    T1] /soc@0/funnel@10987000: Fixed dependency cycle(s) with /soc@0/tpda@10986000
+[    0.036093][    T1] /soc@0/tpda@10986000: Fixed dependency cycle(s) with /soc@0/funnel@10987000
+[    0.036122][    T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/funnel@10987000
+[    0.036132][    T1] /soc@0/funnel@10987000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036157][    T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a3000
+[    0.036173][    T1] /soc@0/tpdm@109a3000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036194][    T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a4000
+[    0.036210][    T1] /soc@0/tpdm@109a4000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036233][    T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a5000
+[    0.036247][    T1] /soc@0/tpdm@109a5000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036270][    T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a6000
+[    0.036284][    T1] /soc@0/tpdm@109a6000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036307][    T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a7000
+[    0.036321][    T1] /soc@0/tpdm@109a7000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036342][    T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a8000
+[    0.036359][    T1] /soc@0/tpdm@109a8000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036378][    T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a9000
+[    0.036396][    T1] /soc@0/tpdm@109a9000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036415][    T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109aa000
+[    0.036433][    T1] /soc@0/tpdm@109aa000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036459][    T1] /soc@0/tpdm@109d0000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036464][    T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109d0000
+[    0.036519][    T1] /soc@0/tmc@10b05000: Fixed dependency cycle(s) with /soc@0/funnel@10b04000
+[    0.036525][    T1] /soc@0/funnel@10b04000: Fixed dependency cycle(s) with /soc@0/tmc@10b05000
+[    0.036546][    T1] /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/funnel@10b04000
+[    0.036555][    T1] /soc@0/funnel@10b04000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+[    0.036568][    T1] /soc@0/replicator@10b06000: Fixed dependency cycle(s) with /soc@0/tmc@10b05000
+[    0.036573][    T1] /soc@0/tmc@10b05000: Fixed dependency cycle(s) with /soc@0/replicator@10b06000
+[    0.036652][    T1] /soc@0/tpdm@10b0d000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+[    0.036658][    T1] /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b0d000
+[    0.036663][    T1] /soc@0/tpdm@10b0c000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+[    0.036668][    T1] /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b0c000
+[    0.036674][    T1] /soc@0/tpdm@10b0b000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+[    0.036679][    T1] /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b0b000
+[    0.036684][    T1] /soc@0/tpdm@10b0a000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+[    0.036690][    T1] /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b0a000
+[    0.036695][    T1] /soc@0/tpdm@10b09000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+[    0.036700][    T1] /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b09000
+[    0.036847][    T1] /soc@0/interrupt-controller@16000000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@16000000
+[    0.036874][    T1] /soc@0/ufs@1d84000: Fixed dependency cycle(s) with /soc@0/phy@1d80000
+[    0.036881][    T1] /soc@0/phy@1d80000: Fixed dependency cycle(s) with /soc@0/ufs@1d84000
+[    0.052511][    T1] /tpdm-cdsp-llm: Fixed dependency cycle(s) with /soc@0/tpda@10986000
+[    0.052517][    T1] /soc@0/tpda@10986000: Fixed dependency cycle(s) with /tpdm-cdsp-llm
+[    0.052651][    T1] /tpdm-cdsp-llm2: Fixed dependency cycle(s) with /soc@0/tpda@10986000
+[    0.052656][    T1] /soc@0/tpda@10986000: Fixed dependency cycle(s) with /tpdm-cdsp-llm2
+[    0.052789][    T1] /tpdm-modem1: Fixed dependency cycle(s) with /soc@0/tpda@10803000
+[    0.052794][    T1] /soc@0/tpda@10803000: Fixed dependency cycle(s) with /tpdm-modem1
+[    0.053443][    T1] /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@43: Fixed dependency cycle(s) with /pmic-glink/connector@0
+[    0.053452][    T1] /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@43
+[    0.053524][    T1] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /pmic-glink/connector@0
+[    0.053532][    T1] /soc@0/usb@a600000: Fixed dependency cycle(s) with /pmic-glink/connector@0
+[    0.053543][    T1] /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.053630][    T1] /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    0.053644][    T1] /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@42: Fixed dependency cycle(s) with /pmic-glink/connector@1
+[    0.053652][    T1] /pmic-glink/connector@1: Fixed dependency cycle(s) with /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@42
+[    0.053659][    T1] /soc@0/usb@a600000: Fixed dependency cycle(s) with /pmic-glink/connector@1
+[    0.053807][    T1] /pmic-glink/connector@1: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    0.054795][    T1] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.054799][    T1] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.054802][    T1] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.054805][    T1] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.054808][    T1] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.054811][    T1] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.054814][    T1] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.054817][    T1] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.055265][    T1] raid6: using neon recovery algorithm
+[    0.057222][    T1] iommu: Default domain type: Translated
+[    0.057226][    T1] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.058269][    T1] SCSI subsystem initialized
+[    0.058306][    T1] libata version 3.00 loaded.
+[    0.058410][    T1] usbcore: registered new interface driver usbfs
+[    0.058420][    T1] usbcore: registered new interface driver hub
+[    0.058433][    T1] usbcore: registered new device driver usb
+[    0.058892][    T1] pps_core: LinuxPPS API ver. 1 registered
+[    0.058895][    T1] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.058900][    T1] PTP clock support registered
+[    0.058952][    T1] EDAC MC: Ver: 3.0.0
+[    0.059473][    T1] scmi_core: SCMI protocol bus registered
+[    0.059936][    T1] FPGA manager framework
+[    0.059956][    T1] Advanced Linux Sound Architecture Driver Initialized.
+[    0.060129][    T1] Bluetooth: Core ver 2.22
+[    0.060136][    T1] NET: Registered PF_BLUETOOTH protocol family
+[    0.060139][    T1] Bluetooth: HCI device and connection manager initialized
+[    0.060143][    T1] Bluetooth: HCI socket layer initialized
+[    0.060146][    T1] Bluetooth: L2CAP socket layer initialized
+[    0.060150][    T1] Bluetooth: SCO socket layer initialized
+[    0.060299][    T1] vgaarb: loaded
+[    0.060425][    T1] clocksource: Switched to clocksource arch_sys_counter
+[    0.061937][    T1] NET: Registered PF_INET protocol family
+[    0.062013][    T1] IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.065053][    T1] tcp_listen_portaddr_hash hash table entries: 8192 (order: 5, 131072 bytes, linear)
+[    0.065139][    T1] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.065146][    T1] TCP established hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.065804][    T1] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.067074][    T1] TCP: Hash tables configured (established 131072 bind 65536)
+[    0.067095][    T1] UDP hash table entries: 8192 (order: 7, 524288 bytes, linear)
+[    0.067499][    T1] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.067668][    T1] RPC: Registered named UNIX socket transport module.
+[    0.067671][    T1] RPC: Registered udp transport module.
+[    0.067673][    T1] RPC: Registered tcp transport module.
+[    0.067676][    T1] RPC: Registered tcp-with-tls transport module.
+[    0.067678][    T1] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.068033][    T1] PCI: CLS 0 bytes, default 64
+[    0.068049][    T1] NET: Registered PF_INET6 protocol family
+[    0.068282][    T1] Segment Routing with IPv6
+[    0.068290][    T1] In-situ OAM (IOAM) with IPv6
+[    0.068364][   T76] Unpacking initramfs...
+[    0.072932][    T1] Initialise system trusted keyrings
+[    0.073137][    T1] workingset: timestamp_bits=42 (anon: 37) max_order=22 bucket_order=0 (anon: 0)
+[    0.073245][    T1] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.073275][    T1] Key type nfs_keyring registered
+[    0.073441][    T1] NFS: Registering the id_resolver key type
+[    0.073448][    T1] Key type id_resolver registered
+[    0.073451][    T1] Key type id_legacy registered
+[    0.073458][    T1] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.073462][    T1] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.073987][    T1] Key type asymmetric registered
+[    0.073991][    T1] Asymmetric key parser 'x509' registered
+[    0.074001][    T1] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 241)
+[    0.074005][    T1] io scheduler mq-deadline registered
+[    0.074008][    T1] io scheduler kyber registered
+[    0.074019][    T1] io scheduler bfq registered
+[    0.074090][    T1] xor: measuring software checksum speed
+[    0.074450][    T1]    eor3            : 36738 MB/sec
+[    0.075048][    T1]    32regs          : 22028 MB/sec
+[    0.075645][    T1]    8regs           : 22034 MB/sec
+[    0.075647][    T1] xor: using function: eor3 (36738 MB/sec)
+[    0.082413][    T1] raid6: int64x1  gen()  3879 MB/s
+[    0.087646][    T1] raid6: int64x2  gen()  5012 MB/s
+[    0.092147][    T1] raid6: int64x4  gen()  5828 MB/s
+[    0.098205][    T1] raid6: int64x8  gen()  4374 MB/s
+[    0.102263][    T1] raid6: neonx1   gen()  6484 MB/s
+[    0.105067][    T1] raid6: neonx2   gen()  9369 MB/s
+[    0.107410][    T1] raid6: neonx4   gen() 11207 MB/s
+[    0.109719][    T1] raid6: neonx8   gen() 11375 MB/s
+[    0.109723][    T1] raid6: using algorithm neonx8 gen() 11375 MB/s
+[    0.111136][    T1] raid6: .... xor() 9313 MB/s, rmw enabled
+[    0.124515][    T1] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.153742][    T1] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    0.155808][    T1] msm_serial: driver initialized
+[    0.156194][    T1] SuperH (H)SCI(F) driver initialized
+[    0.156384][    T1] STM32 USART driver initialized
+[    0.163717][    T1] loop: module loaded
+[    0.164338][    T1] megasas: 07.734.00.00-rc1
+[    0.167471][    T1] spmi_pmic_arb c400000.spmi: PMIC arbiter version v7 (0x70020000)
+[    0.189300][    T1] tun: Universal TUN/TAP device driver, 1.6
+[    0.189735][    T1] VFIO - User Level meta-driver version: 0.3
+[    0.192862][    T1] usbcore: registered new interface driver usb-storage
+[    0.204788][    T1] mousedev: PS/2 mouse device common for all mice
+[    0.206125][    T1] rtc-pm8xxx c400000.spmi:pmic@0:rtc@6100: registered as rtc0
+[    0.206163][    T1] rtc-pm8xxx c400000.spmi:pmic@0:rtc@6100: setting system clock to 1970-01-04T03:26:38 UTC (271598)
+[    0.206789][    T1] i2c_dev: i2c /dev entries driver
+[    0.209744][    T1] pm8941-pwrkey c400000.spmi:pmic@0:pon@1300:pwrkey: elden: pon reason1=0x0 reason2=0x0 reason3=0x0 warm_reset=0x0 fault1=0x0 fault2=0x0 pmic=poff:unknown
+[    0.209755][    T1] pm8941-pwrkey c400000.spmi:pmic@0:pon@1300:pwrkey: elden: pon regs base=0x1300 subtype=0x9 layout=gen23 s3_reset=0x0 rt_sts=0x10 err=0
+[    0.210048][    T1] input: pmic_pwrkey as /devices/platform/soc@0/c400000.spmi/spmi-0/0-00/c400000.spmi:pmic@0:pon@1300/c400000.spmi:pmic@0:pon@1300:pwrkey/input/input0
+[    0.210832][    T1] input: pmic_resin as /devices/platform/soc@0/c400000.spmi/spmi-0/0-00/c400000.spmi:pmic@0:pon@1300/c400000.spmi:pmic@0:pon@1300:resin/input/input1
+[    0.228454][    T1] Bluetooth: HCI UART driver ver 2.3
+[    0.228460][    T1] Bluetooth: HCI UART protocol H4 registered
+[    0.228469][    T1] Bluetooth: HCI UART protocol LL registered
+[    0.228537][    T1] Bluetooth: HCI UART protocol Broadcom registered
+[    0.228546][    T1] Bluetooth: HCI UART protocol QCA registered
+[    0.228555][    T1] Bluetooth: HCI UART protocol Marvell registered
+[    0.234053][    T1] arm-scmi arm-scmi.1.auto: Using scmi_mailbox_transport
+[    0.234060][    T1] arm-scmi arm-scmi.1.auto: SCMI max-rx-timeout: 30ms / max-msg-size: 104bytes / max-msg: 20
+[    0.234254][    T1] arm-scmi arm-scmi.1.auto: SCMI Notifications - Core Enabled.
+[    0.234590][    T1] arm-scmi arm-scmi.1.auto: SCMI Protocol v2.0 'Qualcomm:' Firmware version 0x20000
+[    0.234651][    T1] arm-scmi arm-scmi.1.auto: Enabling SCMI Quirk [quirk_perf_level_get_fc_force]
+[    0.234730][    T1] arm-scmi arm-scmi.1.auto: Enabling SCMI Quirk [quirk_clock_rates_triplet_out_of_spec]
+[    0.241517][    T1] scmi-perf-domain scmi_dev.3: Initialized 2 performance domains
+[    0.242080][    T1] cpu cpu0: EM: OPP:384000 is inefficient
+[    0.242195][    T1] cpu cpu0: EM: created perf domain
+[    0.258058][    T1] cpu cpu6: EM: created perf domain
+[    0.263408][    T1] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    0.263634][    T1] clocksource: arch_mmio_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+[    0.263636][    T1] arch-timer-mmio 16800000.timer: mmio timer running at 19.20MHz (virt)
+[    0.263678][    T1] hid: raw HID events driver (C) Jiri Kosina
+[    0.263739][    T1] usbcore: registered new interface driver usbhid
+[    0.263740][    T1] usbhid: USB HID core driver
+[    0.265319][    T1] hw perfevents: enabled with armv8_pmuv3 PMU driver, 13 (0,80000fff) counters available
+[    0.265435][   T51] watchdog: NMI not fully supported
+[    0.265436][   T51] watchdog: Hard watchdog permanently disabled
+[    0.267420][    T1] Initializing XFRM netlink socket
+[    0.267432][    T1] NET: Registered PF_PACKET protocol family
+[    0.267433][    T1] Bluetooth: HIDP (Human Interface Emulation) ver 1.2
+[    0.267436][    T1] Bluetooth: HIDP socket layer initialized
+[    0.267454][    T1] Key type dns_resolver registered
+[    0.270394][    T1] registered taskstats version 1
+[    0.270434][    T1] Loading compiled-in X.509 certificates
+[    0.271332][    T1] Demotion targets for Node 0: null
+[    0.271473][    T1] Btrfs loaded, zoned=no, fsverity=no
+[    0.275550][  T102] /soc@0/rsc@16500000/regulators-0: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-0/bob2
+[    0.275556][  T102] /soc@0/rsc@16500000/regulators-0: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-0/bob1
+[    0.275718][  T102] /soc@0/rsc@16500000/regulators-1: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-1/smps1
+[    0.276167][  T102] /soc@0/rsc@16500000/regulators-3: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-3/smps3
+[    0.276393][  T102] /soc@0/rsc@16500000/regulators-1: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-4/smps7
+[    0.276399][  T102] /soc@0/rsc@16500000/regulators-4: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-1/smps1
+[    0.276405][  T102] /soc@0/rsc@16500000/regulators-4: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-4/smps7
+[    0.276821][  T123] vreg_s7i_1p2: Setting 1224000-1340000uV
+[    0.277047][  T123] vreg_s8i_0p9: Setting 900000-972000uV
+[    0.277198][  T123] vreg_l1i_1p2: Setting 1200000-1200000uV
+[    0.277342][  T123] vreg_l2i_1p2: Setting 1200000-1200000uV
+[    0.295642][   T77] vreg_s1d_0p97: Setting 880000-1100000uV
+[    0.295799][   T77] vreg_s3d_1p2: Setting 1200000-1300000uV
+[    0.296035][   T77] vreg_s4d_0p85: Setting 500000-1036000uV
+[    0.296269][   T77] vreg_l2d_0p88: Setting 880000-912000uV
+[    0.296391][   T77] vreg_l3d_0p88: Setting 880000-920000uV
+[    0.296799][  T102] qcom_scm: convention: smc arm 64
+[    0.296809][   T75] vreg_s2j_1p1: Setting 1000000-1100000uV
+[    0.297031][   T75] vreg_s3j_1p1: Setting 1000000-1100000uV
+[    0.299096][  T102] qcom_scm firmware:scm: qseecom: found qseecom with version 0x1402000
+[    0.299101][  T102] qcom_scm firmware:scm: qseecom: untested machine, skipping
+[    0.300807][  T102] qcom-ice 1d88000.crypto: Found QC Inline Crypto Engine (ICE) v4.0.3
+[    0.300811][  T102] qcom-ice 1d88000.crypto: QC Hardware Key Manager (HWKM) version v2
+[    0.300863][  T102] qcom-ice 1d88000.crypto: Not using HWKM. Supporting raw keys only.
+[    0.301326][  T102] arm-smmu 3da0000.iommu: probing hardware configuration...
+[    0.301328][  T102] arm-smmu 3da0000.iommu: SMMUv2 with:
+[    0.301359][  T102] arm-smmu 3da0000.iommu: 	stage 1 translation
+[    0.301361][  T102] arm-smmu 3da0000.iommu: 	coherent table walk
+[    0.301363][  T102] arm-smmu 3da0000.iommu: 	stream matching with 24 register groups
+[    0.301388][  T102] arm-smmu 3da0000.iommu: 	21 context banks (0 stage-2 only)
+[    0.301413][  T102] arm-smmu 3da0000.iommu: 	Supported page sizes: 0x61311000
+[    0.301415][  T102] arm-smmu 3da0000.iommu: 	Stage-1: 48-bit VA -> 36-bit IPA
+[    0.301473][  T102] arm-smmu 3da0000.iommu: 	preserved 0 boot mappings
+[    0.303430][  T102] platform 3d00000.gpu: Adding to iommu group 0
+[    0.303516][  T102] platform 3d6c000.gmu: Adding to iommu group 1
+[    0.305108][  T102] arm-smmu 15000000.iommu: probing hardware configuration...
+[    0.305111][  T102] arm-smmu 15000000.iommu: SMMUv2 with:
+[    0.305122][  T102] arm-smmu 15000000.iommu: 	stage 1 translation
+[    0.305124][  T102] arm-smmu 15000000.iommu: 	coherent table walk
+[    0.305125][  T102] arm-smmu 15000000.iommu: 	stream matching with 132 register groups
+[    0.305135][  T102] arm-smmu 15000000.iommu: 	83 context banks (0 stage-2 only)
+[    0.307171][  T102] arm-smmu 15000000.iommu: 	Supported page sizes: 0x61311000
+[    0.307173][  T102] arm-smmu 15000000.iommu: 	Stage-1: 36-bit VA -> 36-bit IPA
+[    0.307229][  T102] arm-smmu 15000000.iommu: 	preserved SMR mask width 0x7fff
+[    0.307278][  T102] platform 800000.dma-controller: Adding to iommu group 2
+[    0.307319][  T102] platform 8c0000.geniqup: Adding to iommu group 3
+[    0.307358][  T102] platform a00000.dma-controller: Adding to iommu group 4
+[    0.307397][  T102] platform ac0000.geniqup: Adding to iommu group 5
+[    0.307457][  T102] platform 1dc4000.dma-controller: Adding to iommu group 6
+[    0.307506][  T102] platform 1dfa000.crypto: Adding to iommu group 6
+[    0.307549][  T102] platform 8804000.mmc: Adding to iommu group 7
+[    0.307583][  T102] platform a600000.usb: Adding to iommu group 8
+[    0.307648][  T102] platform aa00000.video-codec: Adding to iommu group 9
+[    0.307692][  T102] platform ad27000.isp: Adding to iommu group 10
+[    0.307732][  T102] platform 1d84000.ufs: Adding to iommu group 11
+[    0.309207][  T102] amba 10048000.tmc: Adding to iommu group 12
+[    0.309248][  T102] amba 1004f000.tmc: Adding to iommu group 13
+[    0.338966][  T102] DSI PLL(0) lock failed, status=0x00000000
+[    0.338970][  T102] PLL(0) lock failed
+[    0.338978][  T102] disp_cc_mdss_pclk1_clk_src: orphan reparent failed: -110
+[    0.344120][  T102] DSI PLL(0) lock failed, status=0x00000000
+[    0.344122][  T102] PLL(0) lock failed
+[    0.344129][  T102] disp_cc_mdss_pclk0_clk_src: orphan reparent failed: -110
+[    0.349267][  T102] DSI PLL(0) lock failed, status=0x00000000
+[    0.349269][  T102] PLL(0) lock failed
+[    0.349276][  T102] disp_cc_mdss_byte1_clk_src: orphan reparent failed: -110
+[    0.354415][  T102] DSI PLL(0) lock failed, status=0x00000000
+[    0.354417][  T102] PLL(0) lock failed
+[    0.354423][  T102] disp_cc_mdss_byte0_clk_src: orphan reparent failed: -110
+[    0.355284][  T102] platform ae01000.display-controller: Adding to iommu group 14
+[    0.355441][  T102] platform ae01000.display-controller: boot framebuffer mapped before SID switch: iova=0x00000000fc800000 size=2b00000 translated=0x00000000fc800000
+[    0.360495][  T102] remoteproc remoteproc0: adsp is available
+[    0.361714][  T143] remoteproc remoteproc0: powering up adsp
+[    0.361829][  T102] remoteproc remoteproc1: cdsp is available
+[    0.361835][  T142] remoteproc remoteproc1: powering up cdsp
+[    0.365322][   T75] vreg_s1g_0p5: Setting 300000-700000uV
+[    0.365446][   T75] vreg_s3g_1p8: Setting 1856000-2000000uV
+[    0.365581][   T75] vreg_s4g_0p75: Setting 300000-900000uV
+[    0.365702][   T75] vreg_l1g_0p91: Setting 912000-936000uV
+[    0.365807][   T75] vreg_l2g_1p8: Setting 1200000-1856000uV
+[    0.366978][  T102] geni_i2c 884000.i2c: Bus frequency not specified, default to 100kHz.
+[    0.589597][   T76] Freeing initrd memory: 63080K
+[    0.589676][  T143] remoteproc remoteproc0: Booting fw image qcom/sm8750/adsp.mdt, size 8364
+[    0.589728][  T142] remoteproc remoteproc1: Booting fw image qcom/sm8750/cdsp.mdt, size 5084
+[    0.669869][  T102] geni_i2c 888000.i2c: Bus frequency not specified, default to 100kHz.
+[    0.676390][  T102] 898000.serial: ttyHS1 MMIO:0x0000000000898000 (irq = 211, base_baud = 0) is a MSM
+[    0.676426][  T102] serial serial0: tty port ttyHS1 registered
+[    0.677713][  T102] geni_i2c a94000.i2c: Bus frequency not specified, default to 100kHz.
+[    0.678182][  T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0042 for /pmic-glink/connector@1
+[    0.678210][  T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0043 for /pmic-glink/connector@0
+[    0.678506][  T102] geni_i2c a98000.i2c: Bus frequency not specified, default to 100kHz.
+[    0.773774][  T142] remoteproc remoteproc1: remote processor cdsp is now up
+[    1.228249][  T143] remoteproc remoteproc0: remote processor adsp is now up
+[    1.286110][  T156] PDR: Indication received from msm/adsp/charger_pd, state: 0x1fffffff, trans-id: 1
+[    1.295745][   T13] PDR: Indication received from msm/adsp/audio_pd, state: 0x1fffffff, trans-id: 1
+[    1.295791][  T159] qcom,apr 6800000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:3
+[    2.196557][  T102] input: aw86927-haptics as /devices/platform/soc@0/ac0000.geniqup/a98000.i2c/i2c-6/6-005a/input/input2
+[    3.829025][  T102] input: aw86927-haptics as /devices/platform/soc@0/ac0000.geniqup/a98000.i2c/i2c-6/6-005b/input/input3
+[    3.839504][   T75] vreg_bob1: Setting 3032000-3992000uV
+[    3.839832][   T76] vreg_s5f_0p5: Setting 500000-1000000uV
+[    3.839963][  T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 88e8000.phy for /pmic-glink/connector@0
+[    3.840062][   T76] vreg_l1f_0p88: Setting 880000-920000uV
+[    3.840184][   T76] vreg_l2f_1p2: Setting 1200000-1200000uV
+[    3.840395][   T75] vreg_bob2: Setting 3000000-3000000uV
+[    3.841099][   T75] vreg_l1b_1p8: Setting 1800000-1800000uV
+[    3.841252][  T102] novatek-nvt36xxx-spi spi0.0: stock SPI CS setup/hold delays: 300 ns
+[    3.841270][   T75] vreg_l2b_3p0: Setting 3008000-3048000uV
+[    3.841450][  T102] input: NVTCapacitiveTouchScreen as /devices/platform/soc@0/ac0000.geniqup/a90000.spi/spi_master/spi0/spi0.0/input/input4
+[    3.841488][   T75] vreg_l5b_3p1: Setting 3104000-3144000uV
+[    3.841499][  T102] novatek-nvt36xxx-spi spi0.0: registered NVT36xxx touchscreen as panel follower
+[    3.841698][   T75] vreg_l6b_1p8: Setting 1800000-3008000uV
+[    3.841870][   T75] vreg_l7b_1p8: Setting 1800000-3008000uV
+[    3.842347][   T75] vreg_l15b_1p8: Setting 1800000-1800000uV
+[    3.844696][  T102] ufshcd-qcom 1d84000.ufs: freq-table-hz property not specified
+[    3.844699][  T102] ufshcd-qcom 1d84000.ufs: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    3.844716][  T102] ufshcd-qcom 1d84000.ufs: ufshcd_populate_vreg: Unable to find vccq2-supply regulator, assuming enabled
+[    3.853394][  T102] ufshcd-qcom 1d84000.ufs: MCQ resource not found in device tree
+[    3.853398][  T102] ufshcd-qcom 1d84000.ufs: MCQ mode is disabled, err=-19
+[    3.853402][  T102] scsi host0: ufshcd
+[    3.884513][   T77] scsi 0:0:0:49488: Well-known LUN    SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    3.884641][   T75] sdhci_msm 8804000.mmc: Got CD GPIO
+[    3.885177][   T77] scsi 0:0:0:49476: Well-known LUN    SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    3.885815][   T77] scsi 0:0:0:49456: Well-known LUN    SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    3.886521][   T77] scsi 0:0:0:0: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    3.887188][   T76] sd 0:0:0:0: [sda] 123871232 4096-byte logical blocks: (507 GB/473 GiB)
+[    3.887208][   T77] scsi 0:0:0:1: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    3.888162][   T93] Bluetooth: hci0: setting up wcn7850
+[    3.888217][   T76] sd 0:0:0:0: [sda] Write Protect is off
+[    3.888220][   T76] sd 0:0:0:0: [sda] Mode Sense: 00 32 00 10
+[    3.888395][   T66] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    3.888408][   T66] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    3.888428][   T66] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    3.888433][   T66] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    3.888445][   T66] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    3.890257][   T76] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    3.890283][   T76] sd 0:0:0:0: [sda] Preferred minimum I/O size 524288 bytes
+[    3.890285][   T76] sd 0:0:0:0: [sda] Optimal transfer size 524288 bytes
+[    3.890793][   T77] scsi 0:0:0:2: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    3.890809][  T208] sd 0:0:0:1: [sdb] 5120 4096-byte logical blocks: (21.0 MB/20.0 MiB)
+[    3.891825][  T208] sd 0:0:0:1: [sdb] Write Protect is off
+[    3.891827][  T208] sd 0:0:0:1: [sdb] Mode Sense: 00 32 00 10
+[    3.894866][  T208] sd 0:0:0:1: [sdb] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    3.895893][  T208] sd 0:0:0:1: [sdb] Preferred minimum I/O size 524288 bytes
+[    3.895895][  T208] sd 0:0:0:1: [sdb] Optimal transfer size 524288 bytes
+[    3.898445][   T77] scsi 0:0:0:3: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    3.898453][  T209] sd 0:0:0:2: [sdc] 5120 4096-byte logical blocks: (21.0 MB/20.0 MiB)
+[    3.900474][  T209] sd 0:0:0:2: [sdc] Write Protect is off
+[    3.900476][  T209] sd 0:0:0:2: [sdc] Mode Sense: 00 32 00 10
+[    3.903519][  T209] sd 0:0:0:2: [sdc] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    3.903561][  T209] sd 0:0:0:2: [sdc] Preferred minimum I/O size 524288 bytes
+[    3.903563][  T209] sd 0:0:0:2: [sdc] Optimal transfer size 524288 bytes
+[    3.904047][  T207] sd 0:0:0:3: [sdd] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+[    3.904063][   T77] scsi 0:0:0:4: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    3.905097][  T207] sd 0:0:0:3: [sdd] Write Protect is off
+[    3.905100][  T207] sd 0:0:0:3: [sdd] Mode Sense: 00 32 00 10
+[    3.907177][  T207] sd 0:0:0:3: [sdd] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    3.908204][  T207] sd 0:0:0:3: [sdd] Preferred minimum I/O size 524288 bytes
+[    3.908207][  T207] sd 0:0:0:3: [sdd] Optimal transfer size 524288 bytes
+[    3.913849][   T77] scsi 0:0:0:5: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    3.913980][  T206] sd 0:0:0:4: [sde] 1048576 4096-byte logical blocks: (4.29 GB/4.00 GiB)
+[    3.914994][  T206] sd 0:0:0:4: [sde] Write Protect is off
+[    3.914996][  T206] sd 0:0:0:4: [sde] Mode Sense: 00 32 00 10
+[    3.915079][   T76]  sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15 sda16 sda17 sda18
+[    3.915472][   T76] sd 0:0:0:0: [sda] Attached SCSI disk
+[    3.916660][   T75] mmc0: SDHCI controller on 8804000.mmc [8804000.mmc] using ADMA 64-bit
+[    3.917091][  T206] sd 0:0:0:4: [sde] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    3.917291][  T206] sd 0:0:0:4: [sde] Preferred minimum I/O size 524288 bytes
+[    3.917295][  T206] sd 0:0:0:4: [sde] Optimal transfer size 524288 bytes
+[    3.917590][  T208]  sdb: sdb1 sdb2 sdb3 sdb4 sdb5
+[    3.917768][  T208] sd 0:0:0:1: [sdb] Attached SCSI disk
+[    3.917809][   T58] sd 0:0:0:5: [sdf] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+[    3.918825][   T58] sd 0:0:0:5: [sdf] Write Protect is off
+[    3.918828][   T58] sd 0:0:0:5: [sdf] Mode Sense: 00 32 00 10
+[    3.920620][  T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier a600000.usb for /pmic-glink/connector@1
+[    3.920630][  T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier a600000.usb for /pmic-glink/connector@0
+[    3.921850][   T58] sd 0:0:0:5: [sdf] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    3.922853][   T58] sd 0:0:0:5: [sdf] Preferred minimum I/O size 524288 bytes
+[    3.922855][   T58] sd 0:0:0:5: [sdf] Optimal transfer size 524288 bytes
+[    3.927458][  T209]  sdc: sdc1 sdc2 sdc3 sdc4 sdc5
+[    3.927643][  T209] sd 0:0:0:2: [sdc] Attached SCSI disk
+[    3.934251][    T1] input: gpio-keys as /devices/platform/gpio-keys/input/input5
+[    3.934509][    T1] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    3.935358][    T1] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    3.935513][    T1] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    3.935552][    T1] clk: Not disabling unused clocks
+[    3.935555][    T1] PM: genpd: Not disabling unused power domains
+[    3.935575][    T1] ALSA device list:
+[    3.935578][    T1]   No soundcards found.
+[    3.935645][   T51] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    3.935654][   T51] cfg80211: failed to load regulatory.db
+[    3.937174][  T207]  sdd: sdd1 sdd2 sdd3
+[    3.937347][  T207] sd 0:0:0:3: [sdd] Attached SCSI disk
+[    3.950368][   T58]  sdf: sdf1 sdf2 sdf3 sdf4 sdf5
+[    3.950562][   T58] sd 0:0:0:5: [sdf] Attached SCSI disk
+[    3.952875][  T206]  sde: sde1 sde2 sde3 sde4 sde5 sde6 sde7 sde8 sde9 sde10 sde11 sde12 sde13 sde14 sde15 sde16 sde17 sde18 sde19 sde20 sde21 sde22 sde23 sde24 sde25 sde26 sde27 sde28 sde29 sde30 sde31 sde32 sde33 sde34 sde35 sde36 sde37 sde38 sde39 sde40 sde41 sde42 sde43 sde44 sde45 sde46 sde47 sde48 sde49 sde50 sde51 sde52 sde53 sde54 sde55 sde56 sde57 sde58 sde59 sde60 sde61 sde62 sde63 sde64 sde65 sde66 sde67 sde68 sde69 sde70 sde71 sde72 sde73 sde74 sde75 sde76 sde77 sde78
+[    3.954174][  T206] sd 0:0:0:4: [sde] Attached SCSI disk
+[    3.994689][  T164] mmc0: new high speed SDXC card at address b368
+[    3.994854][  T164] mmcblk0: mmc0:b368 CBADS 58.6 GiB
+[    3.995737][  T164]  mmcblk0: p1
+[    4.210475][   T66] qcom-pcie 1c00000.pcie: iATU: unroll T, 8 ob, 8 ib, align 4K, limit 1024G
+[    4.408653][   T66] qcom-pcie 1c00000.pcie: PCIe Gen.3 x2 link up
+[    4.409043][   T66] qcom-pcie 1c00000.pcie: PCI host bridge to bus 0000:00
+[    4.409061][   T66] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    4.409076][   T66] pci_bus 0000:00: root bus resource [io  0x0000-0xfffff]
+[    4.409090][   T66] pci_bus 0000:00: root bus resource [mem 0x40300000-0x63ffffff]
+[    4.409103][   T66] pci_bus 0000:00: root bus resource [mem 0x400000000-0x6ffffffff]
+[    4.409201][   T66] pci 0000:00:00.0: [17cb:011c] type 01 class 0x060400 PCIe Root Port
+[    4.409236][   T66] pci 0000:00:00.0: BAR 0 [mem 0x00000000-0x00000fff]
+[    4.409252][   T66] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    4.409268][   T66] pci 0000:00:00.0:   bridge window [io  0x0000-0x0fff]
+[    4.409281][   T66] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+[    4.409300][   T66] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+[    4.409375][   T66] pci 0000:00:00.0: PME# supported from D0 D3hot D3cold
+[    4.410486][   T66] pci 0000:00:00.0: Adding to iommu group 15
+[    4.417692][   T66] pci 0000:01:00.0: [17cb:110e] type 00 class 0x028000 PCIe Endpoint
+[    4.418099][   T66] pci 0000:01:00.0: BAR 0 [mem 0x00000000-0x001fffff 64bit]
+[    4.418135][   T66] pci 0000:01:00.0: BAR 2 [mem 0x00000000-0x00007fff 64bit]
+[    4.418991][   T66] pci 0000:01:00.0: PME# supported from D0 D3hot D3cold
+[    4.419933][   T66] pci 0000:01:00.0: Adding to iommu group 15
+[    4.424652][   T66] pci 0000:01:00.0: ASPM: default states L0s L1
+[    4.424865][   T66] pci 0000:00:00.0: bridge window [io  0x1000-0x0fff] to [bus 01-ff] add_size 1000
+[    4.424888][   T66] pci 0000:00:00.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 01-ff] add_size 200000 add_align 100000
+[    4.424918][   T66] pci 0000:00:00.0: bridge window [mem 0x40300000-0x405fffff]: assigned
+[    4.424935][   T66] pci 0000:00:00.0: bridge window [mem 0x400000000-0x4001fffff 64bit pref]: assigned
+[    4.424950][   T66] pci 0000:00:00.0: BAR 0 [mem 0x40600000-0x40600fff]: assigned
+[    4.424967][   T66] pci 0000:00:00.0: bridge window [io  0x1000-0x1fff]: assigned
+[    4.424986][   T66] pci 0000:01:00.0: BAR 0 [mem 0x40400000-0x405fffff 64bit]: assigned
+[    4.425111][   T66] pci 0000:01:00.0: BAR 2 [mem 0x40300000-0x40307fff 64bit]: assigned
+[    4.425230][   T66] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    4.425242][   T66] pci 0000:00:00.0:   bridge window [io  0x1000-0x1fff]
+[    4.425256][   T66] pci 0000:00:00.0:   bridge window [mem 0x40300000-0x405fffff]
+[    4.425270][   T66] pci 0000:00:00.0:   bridge window [mem 0x400000000-0x4001fffff 64bit pref]
+[    4.425288][   T66] pci_bus 0000:00: resource 4 [io  0x0000-0xfffff]
+[    4.425299][   T66] pci_bus 0000:00: resource 5 [mem 0x40300000-0x63ffffff]
+[    4.425311][   T66] pci_bus 0000:00: resource 6 [mem 0x400000000-0x6ffffffff]
+[    4.425323][   T66] pci_bus 0000:01: resource 0 [io  0x1000-0x1fff]
+[    4.425333][   T66] pci_bus 0000:01: resource 1 [mem 0x40300000-0x405fffff]
+[    4.425345][   T66] pci_bus 0000:01: resource 2 [mem 0x400000000-0x4001fffff 64bit pref]
+[    4.443613][   T66] pcieport 0000:00:00.0: PME: Signaling with IRQ 234
+[    4.443986][   T66] pcieport 0000:00:00.0: AER: enabled with IRQ 234
+[    4.445510][   T66] ath12k_wifi7_pci 0000:01:00.0: BAR 0 [mem 0x40400000-0x405fffff 64bit]: assigned
+[    4.445633][   T66] ath12k_wifi7_pci 0000:01:00.0: enabling device (0000 -> 0002)
+[    4.445731][   T66] ath12k_wifi7_pci 0000:01:00.0: Wi-Fi 7 Hardware name: peach hw2.0
+[    4.448309][   T66] ath12k_wifi7_pci 0000:01:00.0: MSI vectors: 32
+[    4.505200][   T66] mhi mhi0: Requested to power ON
+[    4.505237][   T66] mhi mhi0: Power on setup success
+[    4.584665][  T205] mhi mhi0: Wait for device to enter SBL or Mission mode
+[    6.368537][  T159] qcom-apm gprsvc:service:2:3: CMD timeout for [1001021] opcode
+[    6.369509][  T159] platform 6800000.remoteproc:glink-edge:gpr:service@3:dais: Adding to iommu group 16
+[    6.370101][  T159] qcom,apr 6800000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:7
+[    6.410725][   T93] Bluetooth: hci0: QCA Product ID   :0x00000021
+[    6.410740][   T93] Bluetooth: hci0: QCA SOC Version  :0x40210200
+[    6.410749][   T93] Bluetooth: hci0: QCA ROM Version  :0x00000200
+[    6.410756][   T93] Bluetooth: hci0: QCA Patch Version:0x00006d58
+[    6.410765][   T93] Bluetooth: hci0: QCA controller version 0x02000200
+[    6.410774][   T93] Bluetooth: hci0: QCA Downloading qca/brhbtfw20.tlv
+[    6.419735][   T58] qcom-soundwire 7630000.soundwire: dout-ports (0) mismatch with controller (1)
+[    6.420483][   T58] wcd939x_codec audio-codec: bound sdw:2:0:0217:010e:00:4 (ops wcd_sdw_component_ops)
+[    6.420511][   T58] wcd939x_codec audio-codec: bound sdw:3:0:0217:010e:00:3 (ops wcd_sdw_component_ops)
+[    6.426650][   T58] snd-sc8280xp sound: ASoC: Parent card not yet available, widget card binding deferred
+[    6.464996][   T58] ALSA: Control name 'stream0.vol_ctrl0 MultiMedia1 Playback Volume' truncated to 'stream0.vol_ctrl0 MultiMedia1 Playback Volu'
+[    6.465066][   T58] ALSA: Control name 'stream1.vol_ctrl1 MultiMedia2 Playback Volume' truncated to 'stream1.vol_ctrl1 MultiMedia2 Playback Volu'
+[    6.467833][   T58] input: Lenovo-Y700-Gen4 Headset Jack as /devices/platform/sound/sound/card0/input6
+[    7.653927][   T66] ath12k_wifi7_pci 0000:01:00.0: failed to set mhi state: POWER_ON(2)
+[    7.653950][   T66] ath12k_wifi7_pci 0000:01:00.0: failed to start mhi: -110
+[    7.653957][   T66] ath12k_wifi7_pci 0000:01:00.0: failed to power up :-110
+[    7.657786][   T66] ath12k_wifi7_pci 0000:01:00.0: failed to create soc 0 core: -110
+[    7.657807][   T66] ath12k_wifi7_pci 0000:01:00.0: unable to create hw group
+[    7.657815][   T66] ath12k_wifi7_pci 0000:01:00.0: failed to init core: -110
+[    7.665423][   T66] ath12k_wifi7_pci 0000:01:00.0: probe with driver ath12k_wifi7_pci failed with error -110
+[    7.670896][    T1] Freeing unused kernel memory: 4736K
+[    7.728491][    T1] Checked W+X mappings: passed, no W+X pages found
+[    7.728501][    T1] Run /init as init process
+[    7.728503][    T1]   with arguments:
+[    7.728505][    T1]     /init
+[    7.728507][    T1]   with environment:
+[    7.728509][    T1]     HOME=/
+[    7.728511][    T1]     TERM=linux
+[    7.728513][    T1]     elden_root=LABEL=linux
+[    7.775632][    T1] [init] root fs type=tmpfs on_initramfs=1
+[    7.777476][    T1] [init] sleep policy: mem_sleep=[s2idle] deep
+[    7.778338][    T1] [init] disk root requested: LABEL=linux
+[    8.084928][    T1] [init] resolved LABEL=linux -> /dev/sda17
+[    8.086385][    T1] [init] root fstype: ext4
+[    8.086411][    T1] [init] DBG mount start: dev=/dev/sda17 fstype=ext4 target=/newroot cmdline_elden_root=LABEL=linux
+[    8.091023][  T290] EXT4-fs (sda17): mounted filesystem f00ac2ea-259b-4021-9c22-973fd1f9de4b r/w with ordered data mode. Quota mode: none.
+[    8.094860][    T1] [init] DBG mount ok: 13 mounts; newroot has 20 entries
+[    8.096906][    T1] [init] trace fd opened on newroot/var/tmp/elden-init-trace.log
+[    8.096940][    T1] [init] switching root to /dev/sda17 (/init)
+[    8.098585][    T1] [init] DBG newinit: /init size=35482 sha=09357417fbd3 shebang=#!/bin/sh
+[    8.125880][    T1] [init] root fs type=ext2/ext3 on_initramfs=0
+[    8.132994][    T1] [init] sleep policy: mem_sleep=[s2idle] deep
+[    8.505315][  T359] [camera] loaded system_heap
+[    8.512086][  T359] [camera] loaded camcc-sm8750
+[    8.515513][  T359] [camera] loaded cambistmclkcc-sm8750
+[    8.523870][  T359] [camera] loaded i2c-qcom-cci
+[    8.528862][  T400] camera_ldo1: Bringing 1200000uV into 1128000-1128000uV
+[    8.532831][  T400] camera_ldo2: Bringing 1200000uV into 1288000-1288000uV
+[    8.536795][  T400] camera_ldo3: Bringing 2800000uV into 2816000-2816000uV
+[    8.541206][  T400] camera_ldo4: Bringing 2800000uV into 2824000-2824000uV
+[    8.545427][  T400] camera_ldo5: Bringing 2800000uV into 2808000-2808000uV
+[    8.551349][  T400] camera_ldo7: Bringing 2800000uV into 1800000-1800000uV
+[    8.555806][  T359] [camera] loaded wl2868c-regulator
+[    8.559857][  T407] mc: Linux media interface: v0.10
+[    8.562603][  T407] videodev: Linux video capture interface: v2.00
+[    8.570481][  T359] [camera] loaded qcom-camss
+[    8.578396][  T359] [camera] loaded leds-qcom-flash
+[    8.581613][  T359] [camera] loaded gt9764
+[    8.632635][  T359] [camera] loaded s5kjns
+[    8.686447][  T359] [camera] loaded gc08a8
+[    8.690332][  T359] [camera] done: 1 media, 17 video nodes
+[    8.695294][    T1] [init] Alpine rootfs up, kernel 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+[    8.710453][  T470] printk: legacy console [ttyGS0] enabled
+[    8.713421][  T450] configfs-gadget.g1 gadget.0 usb0: HOST MAC 02:1e:5e:ed:e1:02
+[    8.713429][  T450] configfs-gadget.g1 gadget.0 usb0: MAC 02:1e:5e:ed:e1:01
+[    8.739798][  T450] [usb-gadget] bound to a600000.usb
+[    8.748292][  T448] [init] usb0 up: 192.168.7.1, ssh root@192.168.7.1 (no password)
+[    8.749420][    T1] [init] systemd mode: handing PID1 to /sbin/init
+[    8.774188][    T1] systemd[1]: System time advanced to built-in epoch: Thu 2026-12-17 23:53:41 CST
+[    8.777607][    T1] systemd[1]: systemd 263-1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +LIBARCHIVE +EXPERIMENTAL-ENVVAR)
+[    8.777630][    T1] systemd[1]: Detected architecture arm64.
+[    8.825663][    T1] systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+[    8.911931][    T1] systemd[1]: Queued start job for default target graphical.target.
+[    8.940897][    T1] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[    8.941386][    T1] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[    8.941815][    T1] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[    8.942174][    T1] systemd[1]: Created slice user.slice - User and Session Slice.
+[    8.942260][    T1] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[    8.942335][    T1] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[    8.942415][    T1] systemd[1]: proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point skipped, unmet condition check ConditionPathExists=/proc/sys/fs/binfmt_misc
+[    8.942451][    T1] systemd[1]: Expecting device dev-ttyGS0.device - /dev/ttyGS0...
+[    8.942501][    T1] systemd[1]: Reached target imports.target - Image Downloads.
+[    8.942563][    T1] systemd[1]: Reached target paths.target - Path Units.
+[    8.942601][    T1] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[    8.942639][    T1] systemd[1]: Reached target slices.target - Slice Units.
+[    8.942685][    T1] systemd[1]: Reached target swap.target - Swaps.
+[    8.943734][    T1] systemd[1]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+[    8.944608][    T1] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[    8.945798][    T1] systemd[1]: Listening on systemd-factory-reset.socket - Factory Reset Management.
+[    8.946827][    T1] systemd[1]: Listening on systemd-firstboot.socket - First Boot Settings Service Socket.
+[    8.946986][    T1] systemd[1]: Listening on systemd-hostnamed.socket - Hostname Service Socket.
+[    8.947134][    T1] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[    8.947266][    T1] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[    8.948541][    T1] systemd[1]: Listening on systemd-mute-console.socket - Console Output Muting Service Socket.
+[    8.948673][    T1] systemd[1]: Listening on systemd-resolved-monitor.socket - Resolve Monitor Varlink Socket.
+[    8.948784][    T1] systemd[1]: Listening on systemd-resolved-varlink.socket - Resolve Service Varlink Socket.
+[    8.949681][    T1] systemd[1]: Listening on systemd-sysinstall.socket - System Install Tool.
+[    8.949789][    T1] systemd[1]: Listening on systemd-timedated.socket - Time & Date Service Socket.
+[    8.949882][    T1] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    8.950019][    T1] systemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.
+[    8.951269][    T1] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[    8.951767][    T1] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[    8.952249][    T1] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[    8.952890][    T1] systemd[1]: Starting fake-hwclock-load.service - Restore the current clock...
+[    8.955425][    T1] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[    8.955473][    T1] systemd[1]: modprobe@configfs.service - Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[    8.955500][    T1] systemd[1]: modprobe@drm.service - Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[    8.955525][    T1] systemd[1]: modprobe@efi_pstore.service - Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore
+[    8.956075][    T1] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[    8.956143][    T1] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    8.958211][    T1] systemd[1]: Starting systemd-journald.service - Journal Service...
+[    8.959805][    T1] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[    8.960142][    T1] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[    8.960494][    T1] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    8.963912][    T1] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[    8.964911][  T551] fuse: init (API version 7.47)
+[    8.970520][    T1] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[    8.970573][    T1] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[    8.970619][    T1] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[    8.970719][    T1] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    8.970827][    T1] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[    8.971723][    T1] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[    8.972293][    T1] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[    8.972592][    T1] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[    8.972956][  T553] systemd-journald[553]: Collecting audit messages is disabled.
+[    8.973156][    T1] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[    8.974824][    T1] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[    8.975149][    T1] systemd[1]: fake-hwclock-load.service: Deactivated successfully.
+[    8.975275][    T1] systemd[1]: Finished fake-hwclock-load.service - Restore the current clock.
+[    8.975516][    T1] systemd[1]: systemd-fsck-root.service - File System Check on Root Device skipped, unmet condition check ConditionPathIsReadWrite=!/
+[    8.975879][    T1] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[    8.976103][    T1] systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[    8.978809][    T1] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[    8.983137][    T1] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[    8.992580][    T1] systemd[1]: Started systemd-journald.service - Journal Service.
+[    9.008532][  T568] EXT4-fs (sda17): re-mounted f00ac2ea-259b-4021-9c22-973fd1f9de4b.
+[    9.015494][  T553] systemd-journald[553]: Received client request to flush runtime journal.
+[    9.028163][  T553] systemd-journald[553]: /var/log/journal/13733ab7d2534b818964b6fe383eb11c/system.journal: Realtime clock jumped backwards relative to last journal entry, rotating.
+[    9.028174][  T553] systemd-journald[553]: Rotating system journal.
+[    9.651434][  T602]  cs_system_cfg: CoreSight Configuration manager initialised
+[    9.660336][  T614] coresight cti_sys0: CTI initialized
+[    9.660382][  T619] coresight stm0: STM32 initialized
+[    9.661689][  T614] coresight cti_sys1: CTI initialized
+[    9.691507][  T606] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@1: Adding to iommu group 17
+[    9.692515][  T610] qcomtee: QTEE version 5.2.0
+[    9.698592][  T707] ath12k-retry: started (pid 707)
+[    9.711527][  T606] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@2: Adding to iommu group 18
+[    9.712408][  T606] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 19
+[    9.713162][  T606] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 20
+[    9.713903][  T606] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@5: Adding to iommu group 21
+[    9.714723][  T606] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@6: Adding to iommu group 22
+[    9.715391][  T606] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@7: Adding to iommu group 23
+[    9.735132][  T606] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@8: Adding to iommu group 24
+[    9.736343][  T606] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@13: Adding to iommu group 25
+[    9.742049][  T606] qcom,fastrpc 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: reserved memory is beyond device's set DMA address range
+[    9.742062][  T606] qcom,fastrpc 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned reserved memory node adsp-rpc-remote-heap
+[    9.744844][  T774] pstore_zone: registered pstore_blk as backend for kmsg(Oops,panic_write) pmsg console
+[    9.744892][  T774] pstore: Using crash dump compression: deflate
+[    9.746058][  T606] platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 26
+[    9.754600][  T606] platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 27
+[    9.755865][  T606] platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@5: Adding to iommu group 28
+[    9.782393][  T615] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0042 for /pmic-glink/connector@1
+[    9.783497][  T606] platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@6: Adding to iommu group 29
+[    9.790174][  T606] platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@7: Adding to iommu group 30
+[    9.790449][  T615] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0043 for /pmic-glink/connector@0
+[    9.792819][  T606] platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@8: Adding to iommu group 31
+[    9.798331][  T774] printk: legacy console [pstore_blk-1] enabled
+[    9.798652][  T123] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops)
+[    9.798659][  T123] msm_dpu ae01000.display-controller: bound ae96000.dsi (ops dsi_ops)
+[    9.798769][  T774] pstore: Registered pstore_blk as persistent store backend
+[    9.798772][  T774] pstore_blk: attached /dev/disk/by-partlabel/pstoreblk (8388608) (no dedicated panic_write!)
+[    9.800460][  T123] msm_dpu ae01000.display-controller: bound af54000.displayport-controller (ops msm_dp_display_comp_ops)
+[    9.800855][  T123] adreno 3d00000.gpu: supply vdd not found, using dummy regulator
+[    9.804117][  T123] adreno 3d00000.gpu: supply vddcx not found, using dummy regulator
+[    9.837779][  T123] msm_dpu ae01000.display-controller: bound 3d00000.gpu (ops a3xx_ops)
+[    9.837809][  T123] msm_dpu ae01000.display-controller: [drm] Using Transparent Hugepage
+[    9.839052][  T123] [drm:dpu_kms_hw_init:1173] dpu hardware revision:0xc0000000
+[    9.839326][  T123] msm_dpu ae01000.display-controller: boot framebuffer mapped before SID switch: iova=0x00000000fc800000 size=2b00000 translated=0x00000000fc800000
+[    9.839618][  T123] msm_dpu ae01000.display-controller: [drm] reserved boot framebuffer IOVA 0xfc800000+0x2b00000
+[    9.872144][  T123] [drm] Initialized msm 1.13.0 for ae01000.display-controller on minor 0
+[    9.873210][  T123] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/gen80000_sqe.fw from new location
+[    9.874449][  T123] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/gen80000_gmu.bin from new location
+[    9.874670][  T123] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/gen80000_aqe.fw from new location
+[    9.878291][  T123] [drm] Loaded GMU firmware v5.1.25
+[    9.928024][ T1117] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[    9.928048][ T1117] qcom-iris aa00000.video-codec: firmware download failed -2
+[    9.928228][ T1117] qcom-iris aa00000.video-codec: video hw is power on
+[    9.928812][ T1117] qcom-iris aa00000.video-codec: core init failed
+[    9.931014][ T1118] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[    9.931056][ T1118] qcom-iris aa00000.video-codec: firmware download failed -2
+[    9.931338][ T1118] qcom-iris aa00000.video-codec: video hw is power on
+[    9.932082][ T1118] qcom-iris aa00000.video-codec: core init failed
+[    9.946414][  T123] msm_dsi ae94000.dsi: timing 1904x3040@165Hz clk=1064606 htot=2068 vtot=3120 -> h_total=336 ha=[32..286] v_total=3120 (bonded=1 dsc=1 wide=1)
+[    9.946687][  T123] msm_dsi ae96000.dsi: timing 1904x3040@165Hz clk=1064606 htot=2068 vtot=3120 -> h_total=336 ha=[32..286] v_total=3120 (bonded=1 dsc=1 wide=1)
+[   10.021605][   T66] ucsi_glink.pmic_glink_ucsi pmic_glink.ucsi.0: PPM init succeeded after 4 attempts
+[   10.168450][  T123] novatek-nvt36xxx-spi spi0.0: panel prepared: scheduling firmware upload
+[   10.169398][   T56] novatek-nvt36xxx-spi spi0.0: host-downloading 4 partitions with cascade auto-copy
+[   10.169401][   T56] novatek-nvt36xxx-spi spi0.0: NT36536 identification: engineering reset
+[   10.169737][  T123] Console: switching to colour frame buffer device 119x95
+[   10.188192][   T56] novatek-nvt36xxx-spi spi0.0: trim ID 15 0e 00 23 65 03
+[   10.188354][   T56] novatek-nvt36xxx-spi spi0.0: NT36536 hardware cascade=1 strap=02
+[   10.188483][  T123] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[   10.188533][   T56] novatek-nvt36xxx-spi spi0.0: chip identified: starting firmware download
+[   10.208352][ T1150] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[   10.208388][ T1150] qcom-iris aa00000.video-codec: firmware download failed -2
+[   10.208596][ T1150] qcom-iris aa00000.video-codec: video hw is power on
+[   10.209906][ T1150] qcom-iris aa00000.video-codec: core init failed
+[   10.214103][ T1158] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[   10.214489][ T1158] qcom-iris aa00000.video-codec: firmware download failed -2
+[   10.214685][ T1158] qcom-iris aa00000.video-codec: video hw is power on
+[   10.216239][ T1158] qcom-iris aa00000.video-codec: core init failed
+[   10.383625][   T56] novatek-nvt36xxx-spi spi0.0: firmware SRAM transfer complete
+[   10.383893][   T56] novatek-nvt36xxx-spi spi0.0: cascade auto-copy complete
+[   10.384271][   T56] novatek-nvt36xxx-spi spi0.0: firmware boot-ready asserted
+[   10.395863][   T56] novatek-nvt36xxx-spi spi0.0: firmware version 1a.01 event protocol f1 PID 6097
+[   10.756595][ T1239]  MultiMedia2 Playback: ASoC: no backend DAIs enabled for MultiMedia2 Playback, possibly missing ALSA mixer-based routing or UCM profile
+[   10.821077][ T1239] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[   10.821096][ T1239] qcom-iris aa00000.video-codec: firmware download failed -2
+[   10.821275][ T1239] qcom-iris aa00000.video-codec: video hw is power on
+[   10.821768][ T1239] qcom-iris aa00000.video-codec: core init failed
+[   10.823194][ T1239] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[   10.823201][ T1239] qcom-iris aa00000.video-codec: firmware download failed -2
+[   10.823373][ T1239] qcom-iris aa00000.video-codec: video hw is power on
+[   10.823899][ T1239] qcom-iris aa00000.video-codec: core init failed
+[   12.619592][ T1949] rfkill: input handler disabled
+[   12.746146][ T2331] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[   12.746169][ T2331] qcom-iris aa00000.video-codec: firmware download failed -2
+[   12.746669][ T2331] qcom-iris aa00000.video-codec: video hw is power on
+[   12.747733][ T2331] qcom-iris aa00000.video-codec: core init failed
+[   12.748908][ T2331] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[   12.748950][ T2331] qcom-iris aa00000.video-codec: firmware download failed -2
+[   12.749132][ T2331] qcom-iris aa00000.video-codec: video hw is power on
+[   12.749630][ T2331] qcom-iris aa00000.video-codec: core init failed
+[   19.936595][   T51] qnoc-sm8750 interconnect-1: sync_state() pending due to 1dfa000.crypto
+[   19.936613][   T51] qnoc-sm8750 1700000.interconnect: sync_state() pending due to 1dfa000.crypto
+[   19.936617][   T51] gxclkctl-kaanapali 3d64000.clock-controller: sync_state() pending due to 3d6c000.gmu
+[   19.936620][   T51] gcc-sm8750 100000.clock-controller: sync_state() pending due to 3d6c000.gmu
+[   19.936623][   T51] sm8750-gpucc 3d90000.clock-controller: sync_state() pending due to 3d6c000.gmu
+[   21.699757][  T707] ath12k-retry: awake, starting re-probe loop
+[   21.699875][  T707] ath12k-retry: binding unbound device (try 1)
+[   21.700149][  T707] ath12k_wifi7_pci 0000:01:00.0: BAR 0 [mem 0x40400000-0x405fffff 64bit]: assigned
+[   21.700337][  T707] ath12k_wifi7_pci 0000:01:00.0: Wi-Fi 7 Hardware name: peach hw2.0
+[   21.703827][  T707] ath12k_wifi7_pci 0000:01:00.0: MSI vectors: 32
+[   21.762381][  T707] mhi mhi0: Requested to power ON
+[   21.762394][  T707] mhi mhi0: Power on setup success
+[   21.850382][  T159] mhi mhi0: Wait for device to enter SBL or Mission mode
+[   22.256611][  T707] ath12k-retry: bind write ok (try 1)
+[   22.274069][ T3379] ath12k_wifi7_pci 0000:01:00.0: chip_id 0x2 chip_family 0x4 board_id 0xff soc_id 0x40210200
+[   22.274097][ T3379] ath12k_wifi7_pci 0000:01:00.0: fw_version 0x100effff fw_build_timestamp 2025-05-29 06:58 fw_build_id QC_IMAGE_VERSION_STRING=WLAN.GNG.1.0-03869-QCAGNGSWPL_V1.0_V2.0_SILICONZ-1.108007.3.112099.4
+[   22.274101][ T3379] ath12k_wifi7_pci 0000:01:00.0: fw_caps 0xf
+[   22.289489][ T3379] ath12k_wifi7_pci 0000:01:00.0: qmi TME-L power-on hardware-restricted (stock-compatible, continuing)
+[   22.331249][ T3379] ath12k_wifi7_pci 0000:01:00.0: qmi AUX_UC request succeeded
+[   22.338267][ T3379] ath12k_wifi7_pci 0000:01:00.0: qmi FW_INIT_DONE received: hang_offset_valid=0 hang_offset=0 hang_length_valid=0 hang_length=0 soft_sku_valid=1 soft_sku=0x1
+[   23.930968][ T1065] net-up: wireless iface detected: wlan0
+[   27.259347][  T707] ath12k-retry: phy0 up (try 2)
+[   29.221617][   T93] Bluetooth: hci0: QCA Downloading qca/brhbtnv20.bin
+[   29.572895][   T93] Bluetooth: hci0: QCA FW build version: BTFW.BRAHMA.2.0.0-00306-PATCHZ-1_DEF NVM_LABEL:BTFW.BRAHMA.2.0.0-00262-PATCHZ-1_DEF
+[   29.573581][   T93] Bluetooth: hci0: QCA setup on UART is completed
+[   29.573628][   T93] Bluetooth: hci0: HFP non-HCI data transport is supported
+[   29.610934][  T713] Bluetooth: MGMT ver 1.23
+[   29.615172][ T3636] NET: Registered PF_ALG protocol family
+[   72.138263][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[   72.138299][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[   72.138315][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  103.322314][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  103.322357][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  135.324704][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  135.324727][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  135.426148][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  224.259848][ T1065] net-up: NM did not bring up wlan0 in ~200s; leaving it to NM (no manual fallback)
+[  263.056625][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  263.056648][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  263.056654][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  263.056663][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  294.205140][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  326.398067][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  390.592734][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  422.683202][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  503.458524][ T1247] msm_dsi ae94000.dsi: timing 1904x3040@165Hz clk=1064606 htot=2068 vtot=3120 -> h_total=336 ha=[32..286] v_total=3120 (bonded=1 dsc=1 wide=1)
+[  503.458761][ T1247] msm_dsi ae96000.dsi: timing 1904x3040@165Hz clk=1064606 htot=2068 vtot=3120 -> h_total=336 ha=[32..286] v_total=3120 (bonded=1 dsc=1 wide=1)
+[  503.682365][ T1247] novatek-nvt36xxx-spi spi0.0: panel prepared: scheduling firmware upload
+[  503.683554][  T155] novatek-nvt36xxx-spi spi0.0: host-downloading 4 partitions with cascade auto-copy
+[  503.683570][  T155] novatek-nvt36xxx-spi spi0.0: chip identified: starting firmware download
+[  503.902269][  T155] novatek-nvt36xxx-spi spi0.0: firmware SRAM transfer complete
+[  503.903052][  T155] novatek-nvt36xxx-spi spi0.0: cascade auto-copy complete
+[  503.903960][  T155] novatek-nvt36xxx-spi spi0.0: firmware boot-ready asserted
+[  503.916060][  T155] novatek-nvt36xxx-spi spi0.0: firmware version 1a.01 event protocol f1 PID 6097
+[  512.363097][  T892] wlan0: authenticate with 30:5f:77:13:2d:e2 (local address=00:03:7f:12:df:cd)
+[  512.363139][  T892] wlan0: send auth to 30:5f:77:13:2d:e2 (try 1/3)
+[  512.368284][  T124] wlan0: authenticated
+[  512.376550][T10337] wlan0: associate with 30:5f:77:13:2d:e2 (try 1/3)
+[  512.389191][  T124] wlan0: RX AssocResp from 30:5f:77:13:2d:e2 (capab=0x8001 status=0 aid=2)
+[  512.405918][  T124] wlan0: associated
+[  518.026071][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  580.326054][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  643.196718][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  644.570074][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  644.570093][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  644.570099][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  644.570569][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  676.675902][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  740.951488][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  740.951529][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  803.174240][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  803.174259][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  803.174265][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  821.017577][ T1247] msm_dsi ae94000.dsi: timing 1904x3040@165Hz clk=1064606 htot=2068 vtot=3120 -> h_total=336 ha=[32..286] v_total=3120 (bonded=1 dsc=1 wide=1)
+[  821.017836][ T1247] msm_dsi ae96000.dsi: timing 1904x3040@165Hz clk=1064606 htot=2068 vtot=3120 -> h_total=336 ha=[32..286] v_total=3120 (bonded=1 dsc=1 wide=1)
+[  821.238365][ T1247] novatek-nvt36xxx-spi spi0.0: panel prepared: scheduling firmware upload
+[  821.239533][T16460] novatek-nvt36xxx-spi spi0.0: host-downloading 4 partitions with cascade auto-copy
+[  821.239549][T16460] novatek-nvt36xxx-spi spi0.0: chip identified: starting firmware download
+[  821.434416][T16460] novatek-nvt36xxx-spi spi0.0: firmware SRAM transfer complete
+[  821.434768][T16460] novatek-nvt36xxx-spi spi0.0: cascade auto-copy complete
+[  821.435314][T16460] novatek-nvt36xxx-spi spi0.0: firmware boot-ready asserted
+[  821.446955][T16460] novatek-nvt36xxx-spi spi0.0: firmware version 1a.01 event protocol f1 PID 6097
+[  992.209201][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  992.209402][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  994.958271][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[  994.958297][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1057.270160][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1057.270184][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1057.270200][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1089.416893][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1089.416934][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1089.416955][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1151.688994][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1185.757411][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1215.839835][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1247.934325][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1280.078765][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1310.097699][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1311.179615][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1342.251039][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1343.292254][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1343.292274][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1375.429916][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1406.427452][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1407.580659][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1407.580680][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1438.523589][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1468.595352][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1534.793879][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1535.069255][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1535.069465][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1629.233776][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1629.346188][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1661.306263][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1691.307586][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1693.556599][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1787.556919][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1789.709661][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1805.224570][  T892] wlan0: deauthenticating from 30:5f:77:13:2d:e2 by local choice (Reason: 3=DEAUTH_LEAVING)
+[ 1805.537613][T48573] PM: suspend entry (s2idle)
+[ 1805.569999][T16960] Filesystems sync: 0.030 seconds
+[ 1805.576579][T48573] Freezing user space processes
+[ 1805.583869][T48573] Freezing user space processes completed (elapsed 0.007 seconds)
+[ 1805.583875][T48573] OOM killer disabled.
+[ 1805.583878][T48573] Freezing remaining freezable tasks
+[ 1805.584452][T48573] Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[ 1805.584455][T48573] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1805.598278][T48573] dwc3-qcom a600000.usb: request 00000000250d90f7 was not queued to ep3in
+[ 1805.598562][T48573] dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 1805.746526][T48573] qcom-pcie 1c00000.pcie: Timeout waiting for L2 entry! LTSSM: 0x12
+[ 1806.105885][T48573] qcom-pcie 1c00000.pcie: PCIe Gen.3 x2 link up
+[ 1806.165427][T10337] mhi mhi0: Requested to power ON
+[ 1806.165440][T10337] mhi mhi0: Power on setup success
+[ 1806.233893][   T93] mhi mhi0: Wait for device to enter SBL or Mission mode
+[ 1806.663189][T16960] ath12k_wifi7_pci 0000:01:00.0: chip_id 0x2 chip_family 0x4 board_id 0xff soc_id 0x40210200
+[ 1806.663199][T16960] ath12k_wifi7_pci 0000:01:00.0: fw_version 0x100effff fw_build_timestamp 2025-05-29 06:58 fw_build_id QC_IMAGE_VERSION_STRING=WLAN.GNG.1.0-03869-QCAGNGSWPL_V1.0_V2.0_SILICONZ-1.108007.3.112099.4
+[ 1806.663203][T16960] ath12k_wifi7_pci 0000:01:00.0: fw_caps 0xf
+[ 1806.678151][T16960] ath12k_wifi7_pci 0000:01:00.0: qmi TME-L power-on hardware-restricted (stock-compatible, continuing)
+[ 1806.719373][T16960] ath12k_wifi7_pci 0000:01:00.0: qmi AUX_UC request succeeded
+[ 1806.726198][T16960] ath12k_wifi7_pci 0000:01:00.0: qmi FW_INIT_DONE received: hang_offset_valid=0 hang_offset=0 hang_length_valid=0 hang_length=0 soft_sku_valid=1 soft_sku=0x1
+[ 1806.982450][T16960] hwmon hwmon59: PM: parent phy0 should not be sleeping
+[ 1806.993005][T48573] OOM killer enabled.
+[ 1806.993015][T48573] Restarting tasks: Starting
+[ 1806.993775][T48573] Restarting tasks: Done
+[ 1806.999027][T48573] PM: suspend exit
+[ 1807.653374][ T1247] msm_dsi ae94000.dsi: timing 1904x3040@165Hz clk=1064606 htot=2068 vtot=3120 -> h_total=336 ha=[32..286] v_total=3120 (bonded=1 dsc=1 wide=1)
+[ 1807.653574][ T1247] msm_dsi ae96000.dsi: timing 1904x3040@165Hz clk=1064606 htot=2068 vtot=3120 -> h_total=336 ha=[32..286] v_total=3120 (bonded=1 dsc=1 wide=1)
+[ 1807.879586][ T1247] novatek-nvt36xxx-spi spi0.0: panel prepared: scheduling firmware upload
+[ 1807.880171][   T56] novatek-nvt36xxx-spi spi0.0: host-downloading 4 partitions with cascade auto-copy
+[ 1807.880179][   T56] novatek-nvt36xxx-spi spi0.0: chip identified: starting firmware download
+[ 1808.069964][   T56] novatek-nvt36xxx-spi spi0.0: firmware SRAM transfer complete
+[ 1808.070222][   T56] novatek-nvt36xxx-spi spi0.0: cascade auto-copy complete
+[ 1808.071964][   T56] novatek-nvt36xxx-spi spi0.0: firmware boot-ready asserted
+[ 1808.083436][   T56] novatek-nvt36xxx-spi spi0.0: firmware version 1a.01 event protocol f1 PID 6097
+[ 1812.871782][  T892] wlan0: authenticate with 30:5f:77:13:2d:e2 (local address=00:03:7f:12:df:cd)
+[ 1812.871796][  T892] wlan0: send auth to 30:5f:77:13:2d:e2 (try 1/3)
+[ 1812.876788][   T59] wlan0: authenticated
+[ 1812.877877][   T66] wlan0: associate with 30:5f:77:13:2d:e2 (try 1/3)
+[ 1812.883169][   T59] wlan0: RX AssocResp from 30:5f:77:13:2d:e2 (capab=0x8001 status=0 aid=1)
+[ 1812.899832][   T59] wlan0: associated
+[ 1944.411267][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 1977.496585][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2010.613815][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2010.613833][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2105.900879][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2136.994378][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2199.186384][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2232.308924][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2264.424725][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2264.424970][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2294.570430][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2393.818418][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2456.078923][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2486.180443][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2516.193972][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2582.411340][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2613.496644][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2643.539762][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2646.590103][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2647.548929][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2647.548953][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2678.684359][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2707.712059][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2709.760621][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2739.798340][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2739.798550][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2742.839525][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2773.872028][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 2900.343865][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3057.838399][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3089.934075][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3091.938684][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3280.498409][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3280.498451][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3314.605731][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3376.800290][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3406.818539][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3408.894442][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3421.164508][ T1247] msm_dsi ae94000.dsi: timing 1904x3040@165Hz clk=1064606 htot=2068 vtot=3120 -> h_total=336 ha=[32..286] v_total=3120 (bonded=1 dsc=1 wide=1)
+[ 3421.164762][ T1247] msm_dsi ae96000.dsi: timing 1904x3040@165Hz clk=1064606 htot=2068 vtot=3120 -> h_total=336 ha=[32..286] v_total=3120 (bonded=1 dsc=1 wide=1)
+[ 3421.391814][ T1247] novatek-nvt36xxx-spi spi0.0: panel prepared: scheduling firmware upload
+[ 3421.393014][T12285] novatek-nvt36xxx-spi spi0.0: host-downloading 4 partitions with cascade auto-copy
+[ 3421.393030][T12285] novatek-nvt36xxx-spi spi0.0: chip identified: starting firmware download
+[ 3421.593416][T12285] novatek-nvt36xxx-spi spi0.0: firmware SRAM transfer complete
+[ 3421.593629][T12285] novatek-nvt36xxx-spi spi0.0: cascade auto-copy complete
+[ 3421.594363][T12285] novatek-nvt36xxx-spi spi0.0: firmware boot-ready asserted
+[ 3421.606361][T12285] novatek-nvt36xxx-spi spi0.0: firmware version 1a.01 event protocol f1 PID 6097
+[ 3442.979531][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3503.277945][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3503.277987][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3537.381979][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3631.774430][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3631.774473][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3724.834975][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3724.835122][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3788.021266][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 3823.450358][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 4046.085459][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 4076.089958][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 4236.673551][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 4332.984152][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 4395.166719][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 4647.781059][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 4743.125326][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 4744.332485][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 4805.306987][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 4808.527477][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 4901.499351][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 4963.512828][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 4963.512854][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 5379.854762][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 5505.271299][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 5540.772637][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 5731.886399][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 5795.019891][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 5858.730637][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 5870.609707][ T1949] rfkill: input handler enabled
+[ 5870.623102][T148215] msm_dsi ae94000.dsi: timing 1904x3040@165Hz clk=1064606 htot=2068 vtot=3120 -> h_total=336 ha=[32..286] v_total=3120 (bonded=1 dsc=1 wide=1)
+[ 5870.623291][T148215] msm_dsi ae96000.dsi: timing 1904x3040@165Hz clk=1064606 htot=2068 vtot=3120 -> h_total=336 ha=[32..286] v_total=3120 (bonded=1 dsc=1 wide=1)
+[ 5870.842067][T148215] novatek-nvt36xxx-spi spi0.0: panel prepared: scheduling firmware upload
+[ 5870.842884][T134671] novatek-nvt36xxx-spi spi0.0: host-downloading 4 partitions with cascade auto-copy
+[ 5870.842889][T134671] novatek-nvt36xxx-spi spi0.0: chip identified: starting firmware download
+[ 5870.947975][T148277] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 5870.948010][T148277] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 5870.948202][T148277] qcom-iris aa00000.video-codec: video hw is power on
+[ 5870.948740][T148277] qcom-iris aa00000.video-codec: core init failed
+[ 5870.965603][T148317] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 5870.967989][T148317] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 5870.968220][T148317] qcom-iris aa00000.video-codec: video hw is power on
+[ 5870.969226][T148317] qcom-iris aa00000.video-codec: core init failed
+[ 5870.984297][ T1239] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 5870.984337][ T1239] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 5870.984530][ T1239] qcom-iris aa00000.video-codec: video hw is power on
+[ 5870.985013][ T1239] qcom-iris aa00000.video-codec: core init failed
+[ 5870.986140][ T1239] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 5870.986174][ T1239] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 5870.986365][ T1239] qcom-iris aa00000.video-codec: video hw is power on
+[ 5870.986842][ T1239] qcom-iris aa00000.video-codec: core init failed
+[ 5871.032810][T134671] novatek-nvt36xxx-spi spi0.0: firmware SRAM transfer complete
+[ 5871.032944][T134671] novatek-nvt36xxx-spi spi0.0: cascade auto-copy complete
+[ 5871.033219][T134671] novatek-nvt36xxx-spi spi0.0: firmware boot-ready asserted
+[ 5871.044557][T134671] novatek-nvt36xxx-spi spi0.0: firmware version 1a.01 event protocol f1 PID 6097
+[ 5871.518808][T148430] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 5871.518879][T148430] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 5871.519092][T148430] qcom-iris aa00000.video-codec: video hw is power on
+[ 5871.520785][T148430] qcom-iris aa00000.video-codec: core init failed
+[ 5871.521972][T148429] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 5871.522009][T148429] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 5871.522233][T148429] qcom-iris aa00000.video-codec: video hw is power on
+[ 5871.524699][T148429] qcom-iris aa00000.video-codec: core init failed
+[ 5876.809143][T148643] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 5876.809187][T148643] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 5876.809384][T148643] qcom-iris aa00000.video-codec: video hw is power on
+[ 5876.809989][T148643] qcom-iris aa00000.video-codec: core init failed
+[ 5876.811468][T148645] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 5876.811507][T148645] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 5876.811701][T148645] qcom-iris aa00000.video-codec: video hw is power on
+[ 5876.812905][T148645] qcom-iris aa00000.video-codec: core init failed
+[ 5877.483053][T148804] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 5877.483073][T148804] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 5877.483249][T148804] qcom-iris aa00000.video-codec: video hw is power on
+[ 5877.483724][T148804] qcom-iris aa00000.video-codec: core init failed
+[ 5877.485547][T148804] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 5877.485557][T148804] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 5877.485733][T148804] qcom-iris aa00000.video-codec: video hw is power on
+[ 5877.486220][T148804] qcom-iris aa00000.video-codec: core init failed
+[ 5877.771841][T149360] rfkill: input handler disabled
+[ 5877.824553][T149730] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 5877.824565][T149730] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 5877.824757][T149730] qcom-iris aa00000.video-codec: video hw is power on
+[ 5877.825322][T149730] qcom-iris aa00000.video-codec: core init failed
+[ 5877.826075][T149730] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 5877.826085][T149730] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 5877.826283][T149730] qcom-iris aa00000.video-codec: video hw is power on
+[ 5877.826743][T149730] qcom-iris aa00000.video-codec: core init failed
+[ 5892.607209][T150944] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 5892.607225][T150944] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 5892.607407][T150944] qcom-iris aa00000.video-codec: video hw is power on
+[ 5892.607963][T150944] qcom-iris aa00000.video-codec: core init failed
+[ 5892.609963][T150944] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 5892.609977][T150944] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 5892.610160][T150944] qcom-iris aa00000.video-codec: video hw is power on
+[ 5892.610708][T150944] qcom-iris aa00000.video-codec: core init failed
+[ 5950.612448][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 5950.612482][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6076.778615][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6271.021370][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6302.170092][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6365.388453][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6365.388478][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6395.970123][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6397.490049][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6397.490066][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6465.970375][T149360] rfkill: input handler enabled
+[ 6465.974859][T170532] msm_dsi ae94000.dsi: timing 1904x3040@165Hz clk=1064606 htot=2068 vtot=3120 -> h_total=336 ha=[32..286] v_total=3120 (bonded=1 dsc=1 wide=1)
+[ 6465.975045][T170532] msm_dsi ae96000.dsi: timing 1904x3040@165Hz clk=1064606 htot=2068 vtot=3120 -> h_total=336 ha=[32..286] v_total=3120 (bonded=1 dsc=1 wide=1)
+[ 6466.194094][T170532] novatek-nvt36xxx-spi spi0.0: panel prepared: scheduling firmware upload
+[ 6466.194927][T144057] novatek-nvt36xxx-spi spi0.0: host-downloading 4 partitions with cascade auto-copy
+[ 6466.194932][T144057] novatek-nvt36xxx-spi spi0.0: chip identified: starting firmware download
+[ 6466.239474][T170609] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 6466.239517][T170609] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 6466.239713][T170609] qcom-iris aa00000.video-codec: video hw is power on
+[ 6466.241173][T170609] qcom-iris aa00000.video-codec: core init failed
+[ 6466.242634][T170610] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 6466.248408][T170610] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 6466.248614][T170610] qcom-iris aa00000.video-codec: video hw is power on
+[ 6466.249720][T170610] qcom-iris aa00000.video-codec: core init failed
+[ 6466.269047][T150944] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 6466.269136][T150944] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 6466.269333][T150944] qcom-iris aa00000.video-codec: video hw is power on
+[ 6466.269819][T150944] qcom-iris aa00000.video-codec: core init failed
+[ 6466.271001][T150944] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 6466.271033][T150944] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 6466.271232][T150944] qcom-iris aa00000.video-codec: video hw is power on
+[ 6466.271709][T150944] qcom-iris aa00000.video-codec: core init failed
+[ 6466.392654][T144057] novatek-nvt36xxx-spi spi0.0: firmware SRAM transfer complete
+[ 6466.392786][T144057] novatek-nvt36xxx-spi spi0.0: cascade auto-copy complete
+[ 6466.393064][T144057] novatek-nvt36xxx-spi spi0.0: firmware boot-ready asserted
+[ 6466.404445][T144057] novatek-nvt36xxx-spi spi0.0: firmware version 1a.01 event protocol f1 PID 6097
+[ 6466.955012][T170757] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 6466.955050][T170757] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 6466.955258][T170757] qcom-iris aa00000.video-codec: video hw is power on
+[ 6466.957354][T170757] qcom-iris aa00000.video-codec: core init failed
+[ 6466.959301][T170756] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 6466.959325][T170756] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 6466.959508][T170756] qcom-iris aa00000.video-codec: video hw is power on
+[ 6466.961624][T170756] qcom-iris aa00000.video-codec: core init failed
+[ 6472.055864][T170971] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 6472.055926][T170971] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 6472.056200][T170971] qcom-iris aa00000.video-codec: video hw is power on
+[ 6472.056879][T170971] qcom-iris aa00000.video-codec: core init failed
+[ 6472.059014][T170968] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 6472.059050][T170968] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 6472.059258][T170968] qcom-iris aa00000.video-codec: video hw is power on
+[ 6472.059953][T170968] qcom-iris aa00000.video-codec: core init failed
+[ 6472.830705][T171169] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 6472.830718][T171169] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 6472.830895][T171169] qcom-iris aa00000.video-codec: video hw is power on
+[ 6472.831525][T171169] qcom-iris aa00000.video-codec: core init failed
+[ 6472.832696][T171169] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 6472.832708][T171169] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 6472.832921][T171169] qcom-iris aa00000.video-codec: video hw is power on
+[ 6472.833396][T171169] qcom-iris aa00000.video-codec: core init failed
+[ 6473.062914][T171694] rfkill: input handler disabled
+[ 6473.111041][T172000] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 6473.111061][T172000] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 6473.111238][T172000] qcom-iris aa00000.video-codec: video hw is power on
+[ 6473.111706][T172000] qcom-iris aa00000.video-codec: core init failed
+[ 6473.112172][T172000] qcom-iris aa00000.video-codec: Direct firmware load for qcom/vpu/vpu35_p4.mbn failed with error -2
+[ 6473.112179][T172000] qcom-iris aa00000.video-codec: firmware download failed -2
+[ 6473.112355][T172000] qcom-iris aa00000.video-codec: video hw is power on
+[ 6473.112818][T172000] qcom-iris aa00000.video-codec: core init failed
+[ 6521.339540][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6681.820279][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6681.906942][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6683.451719][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6683.451744][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6850.143696][T184382] net-up: wireless iface detected: wlan0
+[ 6850.152823][T184382] net-up: wlan0 up via NM: inet 202.141.189.213
+[ 7030.725119][T189468] net-up: wireless iface detected: wlan0
+[ 7030.736897][T189468] net-up: wlan0 up via NM: inet 202.141.189.213
+[ 7061.628459][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 7071.367466][T114515] PDM: service 'qsh_process' crash: 'EX:qsh_process:0x4:sns_registry_4:0x74:PC=0xb228cdf8:LR=0'
+[ 7071.380183][  T131] qcom_q6v5_pas 6800000.remoteproc: fatal error received: err_qdi.c:1215:EX:qsh_process:0x4:sns_registry_4:0x74:PC=0xb228cdf8:LR=0xb20bc958
+[ 7071.380249][  T131] remoteproc remoteproc0: crash detected in adsp: type fatal error
+[ 7071.380368][T162730] remoteproc remoteproc0: handling crash #1 in adsp
+[ 7071.380385][T162730] remoteproc remoteproc0: recovering adsp
+[ 7071.384561][T146779] ucsi_glink.pmic_glink_ucsi pmic_glink.ucsi.0: failed to send UCSI write request: -5
+[ 7071.390299][  T475] dwc3-qcom a600000.usb: request 000000002b0fc43b was not queued to ep3in
+[ 7071.442661][T190252] qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: __pm_clk_enable: failed to enable clk 000000001bf0906f, error -5
+[ 7071.442672][T190252] qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: __pm_clk_enable: failed to enable clk 00000000ebd84d14, error -5
+[ 7071.442677][T190252] va_macro 7660000.codec: __pm_clk_enable: failed to enable clk 00000000fcdddb9e, error -5
+[ 7071.442682][T190252] va_macro 7660000.codec: __pm_clk_enable: failed to enable clk 00000000f9fed374, error -5
+[ 7071.442686][T190252] va_macro 7660000.codec: __pm_clk_enable: failed to enable clk 00000000040ebe10, error -5
+[ 7071.442702][T190252] tx_macro 6ae0000.codec: __pm_clk_enable: failed to enable clk 000000002fca4151, error -5
+[ 7071.442706][T190252] tx_macro 6ae0000.codec: __pm_clk_enable: failed to enable clk 0000000022726f8f, error -5
+[ 7071.442710][T190252] tx_macro 6ae0000.codec: __pm_clk_enable: failed to enable clk 000000005dd3dd1d, error -5
+[ 7071.442715][T190252] tx_macro 6ae0000.codec: __pm_clk_enable: failed to enable clk 000000007ab9c27d, error -5

@@ -1,0 +1,165 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+Warning: Permanently added '192.168.7.1' (ED25519) to the list of known hosts.
+== uname/uptime
+Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+ 21:20:23 up 20 min,  3 users,  load average: 0.02, 0.09, 0.15
+2026年 12月 19日 星期六 21:20:23 CST
+== cmdline
+console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal androidboot.force_normal_boot=1 silent_boot.mode=nonsilent
+== /sys/fs/pstore
+总计 0
+drwxr-x---  2 root root 0 12月19日 21:00 .
+drwxr-xr-x 12 root root 0 1970年 1月 4日 ..
+none /sys/fs/pstore pstore rw,nosuid,nodev,noexec,relatime 0 0
+== /var/log/pstore
+总计 452
+drwxr-xr-x 2 root root   4096 12月19日 21:00 .
+drwxr-xr-x 9 root root   4096 12月19日 21:00 ..
+-rw-r--r-- 1 root root 234345 12月17日 23:55 20261217-235541-console-pstore_blk-0
+-rw-r--r-- 1 root root  85767 12月19日 19:08 20261219-190853-console-pstore_blk-0
+-rw-r--r-- 1 root root 127818 12月19日 21:00 20261219-210002-console-pstore_blk-0
+== kexec_crash_loaded/size
+1
+805306368
+== /var/lib/kdump
+总计 64884
+drwxr-xr-x  2 root root     4096 12月19日 21:09 .
+drwxr-xr-x 43 root root     4096 12月19日 21:09 ..
+-rw-r--r--  1 root root      102 12月19日 21:09 elden-kdump.cmdline
+-rw-r--r--  1 root root       36 12月19日 21:09 elden-kdump.initrd
+-rw-r--r--  1 root root       76 12月19日 21:09 elden-kdump.kernel
+-rw-r--r--  1 root root 65364480 12月19日 21:09 Image-7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+-rw-r--r--  1 root root  1052305 12月19日 21:09 initrd-kdump.cpio.gz
+== /var/crash
+ls: 无法访问 '/var/crash/': 没有那个文件或目录
+== dt reserved-memory
+#address-cells
+adsp-mhi@82380000
+adsp-rpc-remote-heap
+adspslpi@9ee00000
+aop-cmd-db@81c60000
+aop-image@81c00000
+aop-tme-uefi-merged@81c80000
+camera-2@9bb00000
+camera@9b300000
+cdsp@9d200000
+cpucp@81200000
+cpucp-scandump@82000000
+cpusys-vm-mem@80e00000
+cvp@9cb00000
+dsm-partition-1@84a00000
+dsm-partition-2@89300000
+global-sync@82600000
+gpu-micro-code@9b09a000
+gunyah-hyp@80000000
+hwfence-shbuf@d4e23000
+ipa-fw@9b080000
+ipa-gsi@9b090000
+llcc-lpi@ff800000
+mpss@8ba00000
+name
+oem-vm@f7c00000
+pdp-ns-shared@81f00000
+pmic-minii-dump@823e0000
+pvmfw@824a0000
+q6-adsp-dtb@9ed80000
+q6-cdsp-dtb@9eb00000
+q6-mpss-dtb@9b000000
+qdss@82800000
+ramoops@c2000000
+ranges
+#size-cells
+smem@81d00000
+soccp@9ec00000
+soccp-sdi@823a0000
+splash_region
+spss@9b0a0000
+spu-modem-shared@9b2c0000
+spu-tz-shared@9b280000
+trust-ui-vm@f3800000
+tz-merged@d8000000
+tz-stat@82700000
+video@9c300000
+xbl-dtlog@81a00000
+xbl-ramdump@b8000000
+== ramoops node
+-- /proc/device-tree/reserved-memory/ramoops@c2000000
+compatible
+console-size
+name
+no-map
+pmsg-size
+record-size
+reg
+status
+compatible= 72 61 6d 6f 6f 70 73 00
+console-size= 00 20 00 00
+name= 72 61 6d 6f 6f 70 73 00
+no-map=pmsg-size= 00 10 00 00
+record-size= 00 10 00 00
+reg= 00 00 00 00 c2 00 00 00 00 00 00 00 00 40 00 00
+status= 64 69 73 61 62 6c 65 64 00
+== dmesg pstore/ramoops
+[    0.000000] [      T0] Reserved memory: created DMA memory pool at 0x00000000f2c00000, size 12288 KiB
+[    0.000000] [      T0] crashkernel low memory reserved: 0xe8c00000 - 0xf0c00000 (128 MB)
+[    0.000000] [      T0] crashkernel reserved: 0x0000000bd6000000 - 0x0000000bfe000000 (640 MB)
+[    0.000000] [      T0] Kernel command line: console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal androidboot.force_normal_boot=1 silent_boot.mode=nonsilent
+[    9.247079] [      T1] systemd[1]: modprobe@efi_pstore.service - Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore
+[    9.932751] [    T706] pstore_zone: registered pstore_blk as backend for kmsg(Oops,panic_write) pmsg console
+[    9.932798] [    T706] pstore: Using crash dump compression: deflate
+[    9.938081] [    T706] printk: legacy console [pstore_blk-1] enabled
+[    9.938526] [    T706] pstore: Registered pstore_blk as persistent store backend
+[    9.938531] [    T706] pstore_blk: attached /dev/disk/by-partlabel/pstoreblk (8388608) (no dedicated panic_write!)
+[   10.138063] [    T580] qcom,fastrpc 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: reserved memory is beyond device's set DMA address range
+[   10.138167] [    T580] qcom,fastrpc 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned reserved memory node adsp-rpc-remote-heap
+== config
+# CONFIG_PRINTK_INDEX is not set
+CONFIG_PRINTK=y
+CONFIG_KEXEC_CORE=y
+# CONFIG_KEXEC is not set
+CONFIG_KEXEC_FILE=y
+# CONFIG_KEXEC_SIG is not set
+# CONFIG_KEXEC_HANDOVER is not set
+CONFIG_PSTORE=y
+CONFIG_PSTORE_DEFAULT_KMSG_BYTES=10240
+CONFIG_PSTORE_COMPRESS=y
+CONFIG_PSTORE_CONSOLE=y
+CONFIG_PSTORE_PMSG=y
+# CONFIG_PSTORE_FTRACE is not set
+CONFIG_PSTORE_RAM=y
+CONFIG_PSTORE_ZONE=m
+CONFIG_PSTORE_BLK=m
+CONFIG_PSTORE_BLK_BLKDEV="/dev/disk/by-partlabel/pstoreblk"
+CONFIG_PSTORE_BLK_KMSG_SIZE=256
+CONFIG_PSTORE_BLK_MAX_REASON=2
+CONFIG_PSTORE_BLK_PMSG_SIZE=1024
+CONFIG_PSTORE_BLK_CONSOLE_SIZE=2048
+CONFIG_PRINTK_TIME=y
+CONFIG_PRINTK_CALLER=y
+CONFIG_MAGIC_SYSRQ=y
+CONFIG_MAGIC_SYSRQ_DEFAULT_ENABLE=0x1
+CONFIG_MAGIC_SYSRQ_SERIAL=y
+CONFIG_MAGIC_SYSRQ_SERIAL_SEQUENCE=""
+CONFIG_PANIC_ON_OOPS=y
+== services
+inactive
+inactive
+inactive
+enabled
+enabled
+disabled
+== modprobe conf
+# pstore/blk 后端参数（device-side；唯一真源 = packaging/elden-userland/files/etc/modprobe.d/pstore_blk.conf）
+#
+# 为什么 best_effort=Y：普通块设备没有 dedicated panic_write，pstore/blk 只有
+#   best-effort 写入路径（fs/pstore/blk.c `__best_effort_init`）；不加这一项，
+#   modprobe 成功但**什么都没注册**（无 dmesg、/sys/fs/pstore 空）。
+# 为什么 blkdev 用 by-partlabel：`=m` 时驱动走 filp_open(blkdev)，PARTUUID 只在
+#   内建（=y）时才经 early_lookup_bdev 解析（实测 =m + PARTUUID ⇒ failed to open -2）。
+#   分区见 .pi/plans/2026-12-14-pstore-blk/PLAN.md §2.1（8 MiB，PARTUUID 8c39a36f-…）。
+options pstore_blk best_effort=Y blkdev=/dev/disk/by-partlabel/pstoreblk
+pstore_blk             12288  0
+pstore_zone            28672  1 pstore_blk
+== serial tty
+crw------- 1 root tty 508, 0 12月19日 21:01 /dev/ttyGS0
+ttyGS0 tty0

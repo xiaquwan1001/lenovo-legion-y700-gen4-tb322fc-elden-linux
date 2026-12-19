@@ -1,0 +1,68 @@
+# scripts/tablet-devenv/manifest.tsv — 平板开发环境（12-08/12-11 那一套）判据清单
+#
+# 消费者：scripts/deploy-tablet-devenv.sh --check / 落位（唯一入口）。
+# 列（TAB 分隔）：id  tier  kind  spec  desc
+#   tier : A = D3 最小档（读码/改文/提 PR/传文件 + 出站身份 + 代理判据）；
+#          cred = 凭据面（**只有 --apply-creds 才动**；判据照常计入 MISS）；
+#          B = D3 对等档（pi agent 面；**本清单只登记、不计 MISS**，D3 未裁）。
+#   kind : file  → spec = /abs/path[:mode]（存在 + 权限位）
+#          tool  → spec = 逗号分隔命令名（全部要在）
+#          unit  → spec = 内建判据名（实现在 deploy-tablet-devenv.sh 的 case 里）
+#          note  → 仅登记（不判、不计 MISS）
+# 出处：reports/audio-share-and-sync-prep-20261219.md §3 B1–B6 + DEVICE/dev-terminal.md §1/§2/§2b/§4。
+# 纪律：本清单与真源文件都不含任何 token/私钥/口令（全局规则 2/27）。
+
+# --- B1 SSH 出站身份（两账户各一套；私钥来自宿主 ~/.ssh/id_rsa，同一把） ---
+ssh-id-rsa-root	A	unit	idrsa_root	root 私钥在 + 600 + sha256 与宿主一致（同一把）
+ssh-id-rsa-user	A	unit	idrsa_user	1001 私钥在 + 600 + sha256 与宿主一致
+ssh-id-pub-root	A	unit	idpub_root	root 公钥指纹 == 宿主公钥指纹
+ssh-id-pub-user	A	unit	idpub_user	1001 公钥指纹 == 宿主公钥指纹
+ssh-config-root	A	unit	ssh_config_root	root ~/.ssh/config 含 Host pc/pc-campus/git.ustc.edu.cn
+ssh-config-user	A	unit	ssh_config_user	1001 ~/.ssh/config 含 Host pc/pc-campus/git.ustc.edu.cn
+ssh-known-root	A	file	/root/.ssh/known_hosts:600	root known_hosts（宿主合并）
+ssh-known-user	A	file	/home/xuqianhui1001/.ssh/known_hosts:600	1001 known_hosts（宿主合并）
+ssh-authkeys-root	A	unit	authkeys_root	/root/.ssh/authorized_keys 未被动过（入站授权）
+ssh-authkeys-user	A	unit	authkeys_user	1001 authorized_keys 未被动过（入站授权）
+
+# --- B6 统一 env（POSIX sh；真源在 packaging/elden-userland/extra/etc/profile.d/） ---
+profile-elden-dev	A	unit	profile_elden_dev	/etc/profile.d/elden-dev.sh 在 + sh -n rc=0 + source 后 PATH 含 $HOME/.local/bin
+profile-zz-proxy	A	unit	profile_zz_proxy	/etc/profile.d/zz-proxy.sh 在 + sh -n rc=0（7890 不通时不 export）
+profile-zz-fnm	A	unit	profile_zz_fnm	/etc/profile.d/zz-fnm.sh 在 + sh -n rc=0（fnm 未装时 no-op）
+
+# --- B3 最小档工具链（apt；禁 apt nodejs/npm） ---
+tools-core	A	tool	git,gh,glab	git/gh/glab（读码 · 提 PR）
+tools-search	A	tool	rg,fdfind,fzf,batcat,tree	搜索/浏览四件套
+tools-remote	A	tool	mosh,autossh,socat,nc	连接韧性（WiFi 抖动/代理 ProxyCommand 靠 nc）
+tools-dev	A	tool	gcc,cmake,ninja,pip3,gdb,aria2c,git-lfs	编译/调试/下载
+guard-no-apt-nodejs	A	unit	guard_no_apt_nodejs	反例守卫：apt 的 nodejs/npm 不得在（与 fnm 抢 PATH）
+
+# --- B5 配置面（平板变体，删掉主机专属 helper） ---
+gitconfig-root	A	unit	gitconfig_root	root ~/.gitconfig 有 5 站 git-credential-glab + github gh helper
+gitconfig-user	A	unit	gitconfig_user	1001 ~/.gitconfig 同上
+cred-glab-helper	A	file	/usr/local/bin/git-credential-glab:755	平板变体 credential helper（无 keyring）
+
+# --- B2 出网与代理（D4=A：宿主代理 192.168.7.9:7890） ---
+apt-host-proxy	A	file	/etc/apt/apt.conf.d/99host-proxy	apt 走宿主代理
+outbound-proxy-http	A	unit	outbound_proxy_http	经宿主代理访问 mirrors.ustc.edu.cn 返回 200/301/302
+
+# --- B1 出站/反向通道判据（§B1 验收命令） ---
+ssh-outbound-ustc	A	unit	ssh_outbound_ustc	ssh -o BatchMode=yes git@git.ustc.edu.cn 握手（Welcome to GitLab）
+ssh-outbound-pc	A	unit	ssh_outbound_pc	ssh -o BatchMode=yes pc hostname 回宿主名
+
+# --- B4 工作项目落点（D5 建议落点；只建目录，clone 属 B-3 lane / D5 待裁） ---
+dir-repos	A	unit	dir_repos	/home/xuqianhui1001/repos 在且属 1001
+
+# --- 凭据面（照报告 §B5/§2b 复用宿主既有件；只有 --apply-creds 才动；本清单不记任何值） ---
+cred-tokens-root	cred	file	/root/.config/pi-auto/tokens.env:600	tokens.env（0600，宿主拷贝）
+cred-tokens-user	cred	file	/home/xuqianhui1001/.config/pi-auto/tokens.env:600	tokens.env（0600，宿主拷贝）
+cred-glab-config-root	cred	unit	glab_config_root	glab 配置（宿主拷贝）：600 + 带 token 行 + 含 git.ustc.edu.cn
+cred-glab-config-user	cred	unit	glab_config_user	同上（1001）
+cred-gh-auth-root	cred	unit	gh_auth_root	gh auth status（root）已登录
+cred-gh-auth-user	cred	unit	gh_auth_user	gh auth status（1001）已登录
+
+# --- D3 对等档（B/C；本清单只登记，不计 MISS —— 待用户裁 D3） ---
+tierB-node-pi	B	note	-	node + pi agent（fnm arm64 / pi 1.9.1 / ~/.pi/agent 对等面）
+tierB-pi-config	B	note	-	~/.pi/agent/{settings.json,mcp.json,models.json,auth.json}（绝对路径改写 + deviceId 重生成）
+tierC-keyring-websearch	B	note	-	keyring 7 条 web-search 凭据（无口令明文密钥环；需用户放行）
+tierC-litellm-pihub	B	note	-	litellm + ustc-litellm.service + pi-hub（D3=C）
+tierC-android-flutter	B	note	-	flutter/JDK/Android SDK（aapt2 只有 x86_64，arm64 风险未决）

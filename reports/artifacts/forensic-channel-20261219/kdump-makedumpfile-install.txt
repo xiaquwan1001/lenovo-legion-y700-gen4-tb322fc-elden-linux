@@ -1,0 +1,19 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+Warning: Permanently added '192.168.7.1' (ED25519) to the list of known hosts.
+获取:2 http://mirrors.ustc.edu.cn/debian sid/main arm64 makedumpfile arm64 1:1.8.0-1 [138 kB]
+已下载 4,540 kB，耗时 5秒 (870 kB/s)
+正在选中未选择的软件包 crash。
+(正在读取数据库 ... (正在读取数据库 ... 5%(正在读取数据库 ... 10%(正在读取数据库 ... 15%(正在读取数据库 ... 20%(正在读取数据库 ... 25%(正在读取数据库 ... 30%(正在读取数据库 ... 35%(正在读取数据库 ... 40%(正在读取数据库 ... 45%(正在读取数据库 ... 50%(正在读取数据库 ... 55%(正在读取数据库 ... 60%(正在读取数据库 ... 65%(正在读取数据库 ... 70%(正在读取数据库 ... 75%(正在读取数据库 ... 80%(正在读取数据库 ... 85%(正在读取数据库 ... 90%(正在读取数据库 ... 95%(正在读取数据库 ... 100%(正在读取数据库 ... 系统当前共安装有 45247 个文件和目录。)
+准备解压 .../crash_9.0.3+~16.3-1_arm64.deb  ...
+正在解压 crash (9.0.3+~16.3-1) ...
+正在选中未选择的软件包 makedumpfile。
+准备解压 .../makedumpfile_1%3a1.8.0-1_arm64.deb  ...
+正在解压 makedumpfile (1:1.8.0-1) ...
+正在设置 crash (9.0.3+~16.3-1) ...
+正在设置 makedumpfile (1:1.8.0-1) ...
+正在处理用于 man-db (2.13.3-1) 的触发器 ...
+---
+/usr/bin/makedumpfile
+makedumpfile: unrecognized option '--version'
+Commandline parameter is invalid.
+drwxr-xr-x 2 root root 4096 12月19日 21:31 /var/crash

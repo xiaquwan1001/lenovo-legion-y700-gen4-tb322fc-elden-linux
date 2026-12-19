@@ -1,0 +1,49 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+Warning: Permanently added '192.168.7.1' (ED25519) to the list of known hosts.
+== pmsg dev
+c-w--w---- 1 root root 503, 0 12月19日 21:00 /dev/pmsg0
+== before
+总计 0
+drwxr-x---  2 root root 0 12月19日 21:00 .
+drwxr-xr-x 12 root root 0 1970年 1月 4日 ..
+-- write elden-pstore-probe-1797686542
+write_rc=0
+总计 0
+drwxr-x---  2 root root 0 12月19日 21:00 .
+drwxr-xr-x 12 root root 0 1970年 1月 4日 ..
+-- read back
+cat: /sys/fs/pstore/pmsg-pstore_blk-0: 没有那个文件或目录
+
+-- sizes
+stat: 对 '/sys/fs/pstore/pmsg-pstore_blk-0' 调用 statx 失败: 没有那个文件或目录
+-- unlink
+rm_rc=0
+-- after
+总计 0
+drwxr-x---  2 root root 0 12月19日 21:00 .
+drwxr-xr-x 12 root root 0 1970年 1月 4日 ..
+-- dmesg pmsg
+[    9.247079] [      T1] systemd[1]: modprobe@efi_pstore.service - Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore
+[    9.932751] [    T706] pstore_zone: registered pstore_blk as backend for kmsg(Oops,panic_write) pmsg console
+[    9.932798] [    T706] pstore: Using crash dump compression: deflate
+[    9.938081] [    T706] printk: legacy console [pstore_blk-1] enabled
+[    9.938526] [    T706] pstore: Registered pstore_blk as persistent store backend
+[    9.938531] [    T706] pstore_blk: attached /dev/disk/by-partlabel/pstoreblk (8388608) (no dedicated panic_write!)
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+Warning: Permanently added '192.168.7.1' (ED25519) to the list of known hosts.
+== mount state
+(not mounted)
+== remount pstore fs (files are enumerated at mount time)
+TARGET         SOURCE FSTYPE OPTIONS
+/sys/fs/pstore none   pstore rw,relatime
+== records present after mount
+总计 0
+drwxr-x---  2 root root 0 12月19日 21:00 .
+drwxr-xr-x 12 root root 0 1970年 1月 4日 ..
+== contents
+== unlink probe records (erase)
+== remount to confirm erase
+总计 0
+drwxr-x---  2 root root 0 12月19日 21:00 .
+drwxr-xr-x 12 root root 0 1970年 1月 4日 ..
+== done

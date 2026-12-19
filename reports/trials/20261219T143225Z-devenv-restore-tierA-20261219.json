@@ -1,0 +1,18 @@
+{
+  "label": "devenv-restore-tierA-20261219",
+  "ts": "2026-12-19T14:32:26Z",
+  "vk": "",
+  "image": "",
+  "image_sha256": "(absent)",
+  "manifest": "",
+  "kernel_uts": "",
+  "kernel_payload_sha256": "",
+  "config_sha256": "",
+  "dtb_packed_sha256": "",
+  "reset_type": "warm",
+  "deploy": "scripts/deploy-tablet-devenv.sh --apply-creds（tier A：ssh id_rsa+config+known_hosts 两账户 / profile.d×3 / git-credential-glab / .gitconfig / ~/repos / apt 最小档 82 包 / tokens.env+glab config+gh --with-token）",
+  "probe": "none",
+  "verdict": "PASS：deploy-tablet-devenv.sh --check 32/32 PASS（阴性对照动手前 MISS 23/32）；SSH 出站（Welcome to GitLab @xqh / Hi xiaquwan1001）、反向 ssh pc hostname=xuqianhui、git ls-remote USTC 906d0cb4 + GitHub 2bc11e95 均通",
+  "log_dir": "",
+  "note": "D3=A D4=A；无重启、无刷写、未碰 boot_b/GPT/内核/传感器/audio-share；--check 幂等复跑 MISS 0；device-regression --quick 6P/2F(screenshot+topbar-color 屏熄)/2S"
+}

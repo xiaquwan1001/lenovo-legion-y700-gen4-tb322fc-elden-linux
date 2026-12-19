@@ -1,0 +1,9 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+内核           : 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+crashkernel 预留: 805306368 B  (cmdline: 1 项)
+崩溃内核已装载  : 1
+  -rw-r--r-- 1 root root 65364480 12月19日 21:09 /var/lib/kdump/Image-7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+  -rw-r--r-- 1 root root  1052305 12月19日 21:09 /var/lib/kdump/initrd-kdump.cpio.gz
+makedumpfile   : /usr/bin/makedumpfile
+落盘目录       : /var/crash
+已有 dump 件   : 0 个

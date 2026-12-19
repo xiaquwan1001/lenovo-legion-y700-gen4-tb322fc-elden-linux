@@ -1,0 +1,63 @@
+# ~/.ssh/config（设备侧，两账户各一份）
+# 真源：scripts/tablet-devenv/device-ssh-config.in（2026-12-19 入仓；部署入口 scripts/deploy-tablet-devenv.sh）
+# 出处：DEVICE/dev-terminal.md §2b（12-08 从主机整体同步）+ reports/tablet-agent-parity-20261211.md §7（反向别名 pc/pc-campus）
+#
+# 单一密钥策略（照抄主机）：全站只用 ~/.ssh/id_rsa（RSA4096，与主机同一把，已登记 5 站）。
+# 出网口径 D4=A：设备 WiFi 是 captive portal，**直连外网 TCP 不通**（2026-12-19 实测
+#   `nc -z git.ustc.edu.cn 22` FAIL），外部 SSH 一律经宿主代理 @ELDEN_PROXY@（实测两站 banner 均出）。
+#   宿主断电时代理不通 ⇒ 这些 Host 会快速失败，属预期（当时只能用 pc/pc-campus 等本地链路）。
+# 回退：删掉本文件即回到「默认直连 + 默认密钥」行为。
+
+# --- 反向通道：设备 → 主机（USB-NCM 直连，不经代理）---
+Host pc
+    HostName 192.168.7.9
+    User xuqianhui
+    IdentityFile ~/.ssh/id_rsa
+    IdentitiesOnly yes
+    ServerAliveInterval 30
+
+Host pc-campus
+    HostName 114.214.195.61
+    User xuqianhui
+    IdentityFile ~/.ssh/id_rsa
+    IdentitiesOnly yes
+    ServerAliveInterval 30
+
+# --- USTC GitLab（正路：git over SSH；12-11 定为唯一同步通道）---
+Host git.ustc.edu.cn
+    User git
+    IdentityFile ~/.ssh/id_rsa
+    IdentitiesOnly yes
+    ProxyCommand /usr/bin/nc -X connect -x @ELDEN_PROXY@ %h %p
+
+# --- GitHub over SSH：22/443 都通，钉 443 + 走宿主代理 ---
+Host github.com
+    HostName ssh.github.com
+    Port 443
+    User git
+    IdentityFile ~/.ssh/id_rsa
+    IdentitiesOnly yes
+    ProxyCommand /usr/bin/nc -X connect -x @ELDEN_PROXY@ %h %p
+
+# --- GNOME GitLab：SSH 端点与网页域名不同 ---
+Host gitlab.gnome.org ssh.gitlab.gnome.org
+    HostName ssh.gitlab.gnome.org
+    Port 22
+    User git
+    IdentityFile ~/.ssh/id_rsa
+    IdentitiesOnly yes
+    ProxyCommand /usr/bin/nc -X connect -x @ELDEN_PROXY@ %h %p
+
+Host gitlab.com
+    User git
+    IdentityFile ~/.ssh/id_rsa
+    IdentitiesOnly yes
+    ProxyCommand /usr/bin/nc -X connect -x @ELDEN_PROXY@ %h %p
+
+# 注：gitlab.freedesktop.org 的 22 端口在宿主网络即 CLOSED（只能 HTTPS+token）⇒ 不列 SSH 条目。
+
+Host salsa.debian.org
+    User git
+    IdentityFile ~/.ssh/id_rsa
+    IdentitiesOnly yes
+    ProxyCommand /usr/bin/nc -X connect -x @ELDEN_PROXY@ %h %p

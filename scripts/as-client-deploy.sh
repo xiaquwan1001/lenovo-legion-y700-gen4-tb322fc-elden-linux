@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 # as-client-deploy.sh — 把 Audio Share 的 Linux 客户端（deb 包：as-client + GUI + 图标 + user unit）装到平板
 #
-# 现状（2026-11-24 起）：客户端以 **deb 包** 交付，源码在**上游 fork** `xiaquwan1001/audio-share`
-# 的 `linux-client/`（本仓 `rootfs/debian/audio-share/as-client.c` 只是镜像）。本脚本 =
-# 主机交叉编 deb → 推到平板 → `dpkg -i` → 写配置 → 起 user unit。
+# 现状（2026-12-19）：**建件真源已收进仓内** `rootfs/debian/audio-share/`（= 上游 fork
+# `xiaquwan1001/audio-share` 的 `linux-client/`，取件提交 99d206e0；12-18/19 重建根后
+# `~/forks/audio-share` 已不存在）。本脚本 = 主机交叉编 deb → 推到平板 → `dpkg -i` → 写配置 → 起 user unit。
+# 建件真源解析顺序：`$FORK_DIR/linux-client`（若在）→ 仓内 `rootfs/debian/audio-share/`；
+# 产物 deb 落 `$AS_DIST_DIR`（默认 `<repo>/out/audio-share-dist`，已 gitignore）。
+# 也可 `AS_DEB=<现成 deb>` 直接装（不建件）。
 #
 #   包内容：/usr/bin/as-client（musl 静态，零运行时库）
 #           /usr/bin/audio-share-gui（GTK3 + python3-gi，桌面图标点开即用）
@@ -31,10 +34,12 @@
 #      后重启 audio-share-server。上游未修。
 #
 # 用法：
+# 用法（2026-12-19 修订：设备写走 device-ctl put / 持 device-lock；AS_DEB 可直接装）：
 #   scripts/as-client-deploy.sh --check        # 只读体检（包/入口/GUI/单元/运行值/端到端）
 #   scripts/as-client-deploy.sh               # 真装（建 deb → scp → dpkg -i → 配置 → 起服务）
 #   AS_HOST=192.168.7.9 AS_PORT=65530 TAB=root@192.168.7.1 scripts/as-client-deploy.sh
 #   FORK_DIR=~/forks/audio-share SKIP_BUILD=1 scripts/as-client-deploy.sh   # 复用现成 deb
+#   AS_DEB=out/audio-share-dist/audio-share-client_0.3.44_arm64.deb SKIP_BUILD=1 scripts/as-client-deploy.sh
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 TAB=${TAB:-root@192.168.7.1}
@@ -45,6 +50,19 @@ DEV_UID=${DEV_UID:-1001}
 FORK_DIR=${FORK_DIR:-$HOME/forks/audio-share}
 PKG=audio-share-client
 MODE=apply
+# 建件真源（2026-12-19）：上游 fork 优先，不在则用仓内 `rootfs/debian/audio-share/`（现役真源）。
+SRC_DIR=""
+if [ -d "$FORK_DIR/linux-client" ]; then
+	SRC_DIR=$FORK_DIR/linux-client
+elif [ -f "$ROOT/rootfs/debian/audio-share/deb/build-deb.sh" ]; then
+	SRC_DIR=$ROOT/rootfs/debian/audio-share
+fi
+AS_DIST_DIR=${AS_DIST_DIR:-$ROOT/out/audio-share-dist}
+
+# 设备是单一串行资源（lib-device-lock）：已持锁的调用方（deploy-desktop-shell.sh）自动跳过。
+. "$ROOT/scripts/lib-device-lock.sh"
+device_lock_acquire
+
 
 case "${1:-}" in
 --check) MODE=check ;;
@@ -90,18 +108,25 @@ if [ "$MODE" = check ]; then
 fi
 
 if [ "${SKIP_BUILD:-0}" != 1 ]; then
-	[ -d "$FORK_DIR/linux-client" ] || { echo "缺 fork：$FORK_DIR（设 FORK_DIR=…）" >&2; exit 1; }
-	echo "== 1) 建 deb（arm64，musl 静态 as-client + GTK GUI）"
-	(cd "$FORK_DIR/linux-client" && ./deb/build-deb.sh) | tail -3
+	[ -n "$SRC_DIR" ] || { echo "缺建件真源：$FORK_DIR/linux-client 不在，仓内 rootfs/debian/audio-share/ 也没有（设 FORK_DIR=…）" >&2; exit 1; }
+	echo "== 1) 建 deb（arm64，musl 静态 as-client + GTK GUI）from $SRC_DIR"
+	(cd "$SRC_DIR" && OUT="$AS_DIST_DIR" ./deb/build-deb.sh) | tail -3
 fi
-DEB=$(ls -t "$FORK_DIR"/dist/${PKG}_*_arm64.deb 2>/dev/null | head -1)
-[ -n "${DEB:-}" ] && [ -f "$DEB" ] || { echo "找不到 deb（$FORK_DIR/dist）" >&2; exit 1; }
+DEB=${AS_DEB:-}
+if [ -z "$DEB" ]; then
+	DEB=$(ls -t "$AS_DIST_DIR"/${PKG}_*_arm64.deb 2>/dev/null | head -1 || true)
+	[ -n "$DEB" ] || DEB=$(ls -t "$FORK_DIR"/dist/${PKG}_*_arm64.deb 2>/dev/null | head -1 || true)
+fi
+[ -n "${DEB:-}" ] && [ -f "$DEB" ] || { echo "找不到 deb（看了 $AS_DIST_DIR 、$FORK_DIR/dist 、AS_DEB=${AS_DEB:-未设}）" >&2; exit 1; }
+DEB_VER=$(dpkg-deb -f "$DEB" Version 2>/dev/null || echo '?')
+echo "== deb: $DEB (Version=$DEB_VER)"
 
 echo "== 2) 推包 + dpkg -i"
 timeout -k 3 120 scp -o BatchMode=yes -q "$DEB" "$TAB:/tmp/"
 "${SSH[@]}" "dpkg -i /tmp/$(basename "$DEB") 2>&1 | tail -4"
 
 echo "== 3) 迁到包内单元（清旧覆盖）+ 写配置"
+# 配置一律走 device-ctl put（PITFALLS #800：`ssh 'cat > f'` 静默写空；put = scp→sha256→原子 mv）。
 "${SSH[@]}" "set -e
 if [ -f /etc/systemd/user/audio-share-client.service ]; then
   mv /etc/systemd/user/audio-share-client.service /root/audio-share-client.service.pre-deb
@@ -109,9 +134,12 @@ fi
 if [ -f /usr/local/bin/as-client ]; then
   mv /usr/local/bin/as-client /root/as-client.pre-deb
 fi
-install -d -o $DEV_USER -g $DEV_USER /home/$DEV_USER/.config/audio-share-client
-printf '{\n  \"host\": \"%s\",\n  \"port\": %s,\n  \"target\": \"\",\n  \"latency\": \"\",\n  \"autostart\": true\n}\n' '$AS_HOST' '$AS_PORT' > /home/$DEV_USER/.config/audio-share-client/config.json
-chown $DEV_USER:$DEV_USER /home/$DEV_USER/.config/audio-share-client/config.json"
+install -d -o $DEV_USER -g $DEV_USER /home/$DEV_USER/.config/audio-share-client"
+CFG_TMP=$(mktemp "${TMPDIR:-/tmp}/as-cfg.XXXXXX")
+printf '{\n  "host": "%s",\n  "port": %s,\n  "target": "",\n  "latency": "",\n  "autostart": true\n}\n' "$AS_HOST" "$AS_PORT" > "$CFG_TMP"
+bash "$ROOT/scripts/device-ctl" put "$CFG_TMP" "/home/$DEV_USER/.config/audio-share-client/config.json" --mode 644 --owner $DEV_USER:$DEV_USER || { rm -f "$CFG_TMP"; echo "写 config.json 失败（device-ctl put）" >&2; exit 1; }
+rm -f "$CFG_TMP"
+
 
 echo "== 4) 以桌面用户启用（PipeWire 在同一 user manager 里）"
 userctl daemon-reload >/dev/null

@@ -1,0 +1,25 @@
+[ 6681.820279][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6681.906942][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6683.451719][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6683.451744][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 6850.143696][T184382] net-up: wireless iface detected: wlan0
+[ 6850.152823][T184382] net-up: wlan0 up via NM: inet 202.141.189.213
+[ 7030.725119][T189468] net-up: wireless iface detected: wlan0
+[ 7030.736897][T189468] net-up: wlan0 up via NM: inet 202.141.189.213
+[ 7061.628459][    C0] qcom_smd_qrtr 6800000.remoteproc:glink-edge.IPCRTR.-1.-1: invalid ipcrouter packet
+[ 7071.367466][T114515] PDM: service 'qsh_process' crash: 'EX:qsh_process:0x4:sns_registry_4:0x74:PC=0xb228cdf8:LR=0'
+[ 7071.380183][  T131] qcom_q6v5_pas 6800000.remoteproc: fatal error received: err_qdi.c:1215:EX:qsh_process:0x4:sns_registry_4:0x74:PC=0xb228cdf8:LR=0xb20bc958
+[ 7071.380249][  T131] remoteproc remoteproc0: crash detected in adsp: type fatal error
+[ 7071.380368][T162730] remoteproc remoteproc0: handling crash #1 in adsp
+[ 7071.380385][T162730] remoteproc remoteproc0: recovering adsp
+[ 7071.384561][T146779] ucsi_glink.pmic_glink_ucsi pmic_glink.ucsi.0: failed to send UCSI write request: -5
+[ 7071.390299][  T475] dwc3-qcom a600000.usb: request 000000002b0fc43b was not queued to ep3in
+[ 7071.442661][T190252] qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: __pm_clk_enable: failed to enable clk 000000001bf0906f, error -5
+[ 7071.442672][T190252] qcom-sm8650-lpass-lpi-pinctrl 7760000.pinctrl: __pm_clk_enable: failed to enable clk 00000000ebd84d14, error -5
+[ 7071.442677][T190252] va_macro 7660000.codec: __pm_clk_enable: failed to enable clk 00000000fcdddb9e, error -5
+[ 7071.442682][T190252] va_macro 7660000.codec: __pm_clk_enable: failed to enable clk 00000000f9fed374, error -5
+[ 7071.442686][T190252] va_macro 7660000.codec: __pm_clk_enable: failed to enable clk 00000000040ebe10, error -5
+[ 7071.442702][T190252] tx_macro 6ae0000.codec: __pm_clk_enable: failed to enable clk 000000002fca4151, error -5
+[ 7071.442706][T190252] tx_macro 6ae0000.codec: __pm_clk_enable: failed to enable clk 0000000022726f8f, error -5
+[ 7071.442710][T190252] tx_macro 6ae0000.codec: __pm_clk_enable: failed to enable clk 000000005dd3dd1d, error -5
+[ 7071.442715][T190252] tx_macro 6ae0000.codec: __pm_clk_enable: failed to enable clk 000000007ab9c27d, error -5

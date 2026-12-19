@@ -1,0 +1,5 @@
+serial_slice_bytes=72
+serial_arm_token_hits=1
+serial_panic_hits=0
+serial_boot_headers=0
+pstore_archive_lines=1396

@@ -1,0 +1,34 @@
+# Audio Share client — 用户会话内常驻（把 PC 的声音收到这台机器上用 PipeWire 播放）
+#
+# 落位：/usr/lib/systemd/user/audio-share-client.service（deb 包内；由 scripts/as-client-deploy.sh 装）
+# 定稿口径 = reports/audio-share-and-sync-prep-20261219.md §A2（2026-12-19 落进仓内建件）：
+#   ① 依赖只写 `pipewire.service`（Wants= + After=）。**不写** `After=wireplumber.service`、
+#      **不写** `PartOf=`：同 scripts/systemd/wireplumber-alsa-selfheal.service 头注的三条实测坑
+#      （After=wireplumber ⇒ 启动 4 ms 被 TERM；PartOf= ⇒ start-limit-hit）。
+#      也不写 `After=network-online.target`：user manager 里没有这个 target（写了是空转），
+#      而 as-client 链路断了自己每 3 s 重连（as-client.c 头注：link loss reconnects forever）。
+#   ② `ExecStartPre` 只「等真 sink」、**只等不报错**（口径抄 scripts/wait-alsa-card-ready.sh
+#      「不扰动被测量对象」）：冷起时 ADSP 音频图/声卡注册晚，wpctl 的 Sink 先只有虚拟输出；
+#      最多等 30 s，超时也放行（放行后由 wireplumber-alsa-selfheal 兜自愈，不由本 unit 报错）。
+#   ③ `Restart=always` + `RestartSec=3` 只覆盖**进程死**；链路断由 as-client 自己重连，
+#      unit 不承担重连（否则会与服务端 5 s 心跳踢人叠加）。
+#   ④ `StartLimitBurst` 不写 = 保持 systemd 默认 5 次/10 s（写成 0 会变成无限重启打转）。
+#   ⑤ `TimeoutStartSec` 有界（ExecStartPre 最长 30 s + 余量）。
+#   ⑥ grep 的 `Speaker playback` 与既有判据同口径（scripts/deploy-desktop-shell.sh §10 的
+#      Sink 名含 Speaker、scripts/device-regression.sh 的 audio 项）。
+[Unit]
+Description=Audio Share client (receive PC audio and play it on this machine)
+Documentation=https://github.com/xiaquwan1001/audio-share
+After=pipewire.service
+Wants=pipewire.service
+
+[Service]
+Type=simple
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 30); do /usr/bin/timeout 5 wpctl status 2>/dev/null | grep -q "Speaker playback" && exit 0; sleep 1; done; exit 0'
+ExecStart=/usr/bin/audio-share-client-run
+Restart=always
+RestartSec=3
+TimeoutStartSec=45
+
+[Install]
+WantedBy=default.target

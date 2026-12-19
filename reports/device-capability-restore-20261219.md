@@ -36,6 +36,10 @@
 
 ## 3. 事故记录：启动 `elden-sensorspd` 导致设备整机重启
 
+> **【2026-12-19 22:0x 更正/补证】**：串口 + pstore/blk 取证已采到现场（见 `reports/forensic-channel-serial-ramoops-20261219.md`）；根因见 `reports/hexagonrpcd-692-investigation-20261219.md`：
+> 本次整机复位 = ADSP 侧断言 `PDM: service 'qsh_process' crash: 'EX:qsh_process:0x4:sns_registry_4:0x74:PC=0xb228cdf8'` → `crash detected in adsp: type fatal error` → 板级复位（非 APSS panic/oops）。
+> 直接原因 = 本次恢复误用了 9 B 测试桩 `sns_reg.conf`（sha `e4f056fd…`，应为 271 B vendor 文件 sha `577bae86…`）+ registry 嵌套布局（应为 0.5.0 扁平）+ 推了动态链入件而非 12-18 静态件。不是 #692 新故障，是已知链复发；当前安全态（sensorspd/sync disabled、hexagonrpcd* masked、failed=0）不变。
+
 - 21:23 补上 `fastrpc` 用户、`hexagonrpcd-patched`、`libhexagonrpc.so.0.5`、`/var/lib/hrpcd-root`（345 个 registry 文件）后启动 `elden-sensorspd`，SSH 随即超时；设备 21:24 左右整机重启（新 boot uptime 0 min，`graphical.target` 重新爬起）。
 - 处置（安全态）：`systemctl disable --now elden-sensorspd`、`systemctl disable elden-sensorproxy-sync`（后者启用时会阻塞 `multi-user/ graphical` 最长 240 s）；`systemctl reset-failed` 后 `--failed=0`、`graphical.target=active`、SSH/桌面正常。
 - 判据：重启前后 `journalctl -b -1` 最后为正常 ssh 会话无 panic 行；`elden-sensorspd` 启用时 `HasAccelerometer` 未转 true 即失联 ⇒ 归因高度指向 hexagonrpcd attach 硬崩面（PITFALLS #692/#732）。复启前置 = 先建取证通道（串口/ramoops），保持 masked/disabled。
