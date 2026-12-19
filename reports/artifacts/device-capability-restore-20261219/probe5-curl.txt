@@ -1,0 +1,39 @@
+=== DNS ===
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs should typically not access this file directly, but only
+# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+# different way, replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search ustc.edu.cn
+--- getent ---
+2001:da8:d800:95::110 mirrors.ustc.edu.cn
+2a04:4e42:8c::644 debian.map.fastlydns.net deb.debian.org
+=== TCP connects ===
+--- http://mirrors.ustc.edu.cn/debian/dists/sid/Release
+http=200 ip=202.38.95.110 err=
+--- http://deb.debian.org/debian/dists/sid/Release
+http=200 ip=146.75.114.132 err=
+--- https://mirrors.ustc.edu.cn/debian/dists/sid/Release
+curl: (28) Connection timed out after 8001 milliseconds
+http=000 ip= err=Connection timed out after 8001 milliseconds
+--- http://202.141.189.1/
+http=200 ip=202.141.189.1 err=
+--- http://www.ustc.edu.cn/
+http=200 ip=202.38.64.246 err=

@@ -1,0 +1,23 @@
+=== ip -6 r ===
+2001:da8:d800:195::/64 dev wlan0 proto ra metric 600 pref medium
+fe80::/64 dev usb0 proto kernel metric 256 pref medium
+fe80::/64 dev wlan0 proto kernel metric 1024 pref medium
+default via fe80::8261:6cff:fef5:5601 dev wlan0 proto ra metric 600 pref medium
+--- resolvectl ---
+Link 3 (wlan0)
+    Current Scopes: DNS LLMNR/IPv4 LLMNR/IPv6
+         Protocols: +DefaultRoute +LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 202.141.180.1
+       DNS Servers: 202.141.180.1 202.141.176.1
+        DNS Domain: ustc.edu.cn
+     Default Route: yes
+--- NM state ---
+wlan0:connected:ustc-guest
+p2p-dev-wlan0:disconnected:
+usb0:unmanaged:
+lo:unmanaged:
+ustc-guest:yes
+=== direct deb fetch ===
+http=200 size=416 ip=202.38.95.110 time=0.211937
+-rw-r--r-- 1 root root 416 12月19日 20:27 /tmp/t.deb
+b77460d88119911303fb010724be681be79ca210f3d70527cf07d4914715a86e  /tmp/t.deb

@@ -1,0 +1,19 @@
+=== device curl tests ===
+http://mirrors.ustc.edu.cn/debian/dists/sid/Release -> 200 389 202.38.95.110
+<html><head> <title>redirecting to http://202.141.180.1</title> </head><body> <h1>redirect
+http://deb.debian.org/debian/dists/sid/Release -> 200 385 146.75.114.132
+<html><head> <title>redirecting to http://202.141.180.1</title> </head><body> <h1>redirect
+--- host proxy reachability from device:
+192.168.7.9:7890 OPEN
+192.168.7.9:7897 closed
+--- nmcli wifi:
+ustc-guest:802-11-wireless:wlan0
+--- available wifi:
+Xiaomi 15 Ultra:92
+ustcnet:85
+eduroam:80
+ustcnet:80
+eduroam:80
+ustc-guest:79
+:59
+ustcnet:57

@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Server: redir_url by james@ustc.edu.cn
+Content-Type: text/html; charset=iso-8859-1
+Cache-Control: no-cache, must-revalidate
+Pragma: no-cache
+Connection: close
+
+=== body ===
+<html><head>
+<title>redirecting to http://202.141.180.1</title>
+</head><body>
+<h1>redirecting to http://202.141.180.1</h1>
+<script language="javascript">window.location.href = "http://202.141.180.1/cgi-bin/ip?url=http://mirrors.ustc.edu.cn/debian/pool/main/d/dbus/dbus-x11_1.16.6-2_arm64.deb&dip=202.38.95.110";</script><p>redirecting to <a href="http://202.141.180.1/">http://202.141.180.1/</a>.</p>
+</body></html>

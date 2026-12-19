@@ -1,0 +1,13 @@
+=== ip r ===
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+usb0             UP             192.168.7.1/24 fe80::1e:5eff:feed:e101/64 
+wlan0            UP             202.141.189.213/24 2001:da8:d800:195:5e48:bcbd:fae3:8f67/64 fe80::6d64:d021:d12a:2685/64 
+--- routes ---
+default via 202.141.189.1 dev wlan0 proto dhcp src 202.141.189.213 metric 600 
+192.168.7.0/24 dev usb0 proto kernel scope link src 192.168.7.1 
+202.141.189.0/24 dev wlan0 proto kernel scope link src 202.141.189.213 metric 600 
+--- mtu ---
+3: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DORMANT group default qlen 1000
+    link/ether 00:03:7f:12:df:cd brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 256 maxmtu 2304 netns-immutable addrgenmode none numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 parentbus pci parentdev 0000:01:00.0 
+2: usb0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
+    link/ether 02:1e:5e:ed:e1:01 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 14 maxmtu 15412 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 parentbus gadget parentdev gadget.0 

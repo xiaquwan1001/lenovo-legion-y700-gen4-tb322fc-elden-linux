@@ -1,0 +1,15 @@
+=== systemctl --failed ===
+● ab-mark-successful.service     loaded failed failed Mark current A/B slot successful (elden; guards retry drain, PITFALLS #181/#697)
+● abl-dump.service               loaded failed failed Dump the ABL/PBL logfs partition to /var/log/elden-abl at every boot (hard-reset forensics, T134/PITFALLS #926)
+● elden-crash-rotate.service     loaded failed failed Rotate /var/crash kdump dumps: keep newest N groups (dmesg-kdump-*.txt / kdump-*.meta / vmcore*) + cap total apparent size (T134 ② 欠账①; --apply 才真删，否则 dry-run)
+● elden-resource-sample.service  loaded failed failed elden resource sampler (T9: procs/threads/mem/battery/suspend_stats trend)
+● elden-sensorproxy-sync.service loaded failed failed Restart iio-sensor-proxy once the SSC accelerometer streams (D16 boot race)
+● elden-time-baseline.service    loaded failed failed Elden time baseline self-heal (network up -> NTP on -> wait NTPSynchronized)
+● kdump-load.service             loaded failed failed Load the crash kernel into the crashkernel reservation at every boot (T134 ② panic capture; needs crashkernel= in boot.img cmdline + scripts/kdump-load.sh --deploy)
+● net-up.service                 loaded failed failed Bring up WiFi via NetworkManager (repo /init skips this in openrc mode)
+COUNT=8
+=== apt residue ===
+--- dpkg lock ---
+--- tmp apt logs ---
+-rw-r--r-- 1 root root  982 12月19日 19:27 /tmp/apt-dbus-x11.log
+-rw-r--r-- 1 root root 9093 12月19日 19:59 /tmp/apt-xwayland.log
