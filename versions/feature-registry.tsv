@@ -1,0 +1,59 @@
+# versions/feature-registry.tsv — 本仓已实现功能注册表（唯一真源；可考证 / 可脚本管理）
+#
+# 目的：把「我们实现了什么功能 → 对应的仓内代码产物 → 可复现验证/报告 → 引入该产物的 git 提交」逐条绑定，
+#       让功能清单可机械检查、可按大版本周期淘汰，同时退役条目仍可考证。
+#
+# 字段口径（9 列，制表符分隔；以 # 开头的行为注释）：
+#   id             唯一标识（小写字母/数字/._-，如 phoc-rotation-anim），一经登记不复用
+#   feature        功能名（人读；一行说清）
+#   major          所属大版本周期（YYYY.MM；本轮 = 2026.12；下一个周期 = 下一个 YYYY.MM）
+#   state          生命周期状态：active（在役）/ deprecated（已淘汰待退役）/ retired（已退役）
+#   code_artifacts 仓内代码产物的相对路径，多个用 ; 分隔；必须是真实存在的文件或目录（脚本强校验）
+#   verify_refs    可考证证据的相对路径（报告/判据脚本/trial JSON），多个用 ; 分隔；必须存在
+#   git_refs       引入/修改该 code_artifact 的真实 git commit hash（40 位），多个用 ; 分隔；
+#                  必须可被 `git rev-parse --verify <hash>^{commit}` 解析，且该提交至少改动一个 code_artifact
+#   upstream       上游状态/指针（如 local / MR/PR 编号 / cherry-pick hash；非空）
+#   notes          诚实边界、判据读数、仓外构建树/浅克隆限制等说明（非空）
+#
+# 大版本周期淘汰政策（major 周期轮换）：
+#   1) 每进入一个新大版本（新 major = YYYY.MM），先跑：
+#        python3 scripts/feature-registry.py --prune --major <新 major>            # 默认干跑，只列候选
+#        python3 scripts/feature-registry.py --prune --major <新 major> --apply    # 旧 major 的 active 行置 deprecated
+#   2) 对 deprecated 行逐条复核：本周期仍在用则把 major 更新为当前大版本并重新验证；确认不再用/被取代则：
+#        python3 scripts/feature-registry.py --retire <id> --apply                 # 置 retired
+#   3) 退役（retired）行保留在表中，不删行、不改 id、不抹 git_refs，确保可考证；
+#      若确需归档（archived）到历史表，必须保留原 id 与 git_refs 并在 notes 写明归档位置，本表留指针行。
+#   4) 淘汰判据（满足任一即 deprecated/retired 候选；须人工复核后 --apply）：
+#      a. 所属旧大版本已过轮换期且本周期无验证读数；b. 被本仓/上游新实现取代（notes 记替代 id/上游版本）；
+#      c. 目标硬件/路线已退役（如路线裁决变更）；d. code_artifacts 在本仓消失或迁移（先修正路径，或转 retired 并注明）。
+#   5) 任何状态变更后必须重跑 `python3 scripts/feature-registry.py --check` 且 rc=0；假绿/坏行不得入表。
+#
+# 机器检查（只做能机检的部分，不装作能判语义）：
+#   python3 scripts/feature-registry.py --check      # 字段完整 / id 唯一 / 路径存在 / commit 可解析且关联 / state 合法
+#   python3 scripts/feature-registry.py --selftest   # 阳性+阴性夹具（临时目录，不污染仓库）
+#   python3 scripts/feature-registry.py --list       # 列功能
+#   python3 scripts/feature-registry.py --show <id>  # 看单条
+#
+# 诚实边界：仓外构建树（out/、~/elden-cache/wt/、设备侧件）不入表，只在 notes 说明；code_artifacts 必须是
+#   本仓 tracked 路径（脚本只看路径存在；是否 tracked 由报告人工复核）。本轮全部行 = active，轮换前不自动删行。
+#
+id	feature	major	state	code_artifacts	verify_refs	git_refs	upstream	notes
+phoc-rotation-anim	phoc 旋转过渡动画（r119 damage 坐标修复）	2026.12	active	patches-userland/phoc-rotation-anim-r119-20261216	reports/phoc-rotation-transition-r113-20261215.md;reports/review-r117-20261216.md	d9a18337503833198bd4918c0cb740daa8745d78	local	T136 旋转过渡动画；r119 修底部 1/3 黑带（damage 改原生 buffer 坐标）并目视验收；构建树/安装件在仓外 out/ 与设备，仓内可考证件=补丁目录+报告。
+phoc-extkbd-isolation	phoc 物理键盘检测（排除 uinput 虚拟键盘）	2026.12	active	patches-userland/phoc-extkbd-virtual-kbd-20261211	reports/phoc-extkbd-isolation-r77-20261211.md	21c7b34488c6fec15509c648b75fee6f0f78e9ce	local	隔离验证通过（PITFALLS #904 事故后改先判 is_keyboard 再问 udev）；真机 H42 未做，边界见报告；仓内=补丁+README。
+stevia-split-kbd	stevia 分栏键盘 D5/D6	2026.12	active	patches-userland/stevia-split-kbd-r117-20261216	reports/stevia-split-kbd-d5d6-r116-20261216.md;reports/stevia-mr350-r111-20261215.md	e264d25e09a4b08411bc62a3149646e3304b315f	stevia MR350	分栏键盘 D5/D6 上机 PASS；输入法源码树/构建产物在仓外，仓内=补丁+rollback-d5.sh+报告。
+pms-applications-panel	PMS Applications 面板与 gcc-panels 自适应	2026.12	active	patches-userland/pms-applications-panel-26	reports/t138-pms-gcc-panels-20261217.md	6d3e3bfc8a9ef5acf981d004abaa7a0626634f0f	proj-audit pms#26	T138 gcc-panels + T133 Applications 面板 G1–G4 PASS；仓内=补丁与回复件；上游 issue 草稿见报告。
+zh-ime-rime	中文输入法栈（Rime + OSK stub）	2026.12	active	patches-userland/zh-ime-rime-20261123;patches-userland/zh-ime	reports/ux-ime-line-r72-20261210.md	c1ce61461c70100d59d5657bdcba6f06f9173a94	local	RIME 后端 A/B + OSK 震动/方向键/退格补丁；输入法源码与构建产物多在仓外 out/，仓内=上述补丁目录。
+camera-frame-gate	相机取帧门（后摄真帧 15.6MB）	2026.12	active	scripts/camera-frame-gate.sh;patches-userland/camera-gralloc-20261028	reports/camera-frame-r76-20261211.md	62d084f877487270f314cd18a02200b4fffb3d2b	local	真机后摄取帧 15.6MB；链路/帧文件在设备或仓外 out/，仓内可考证=取帧门脚本+gralloc 补丁+报告。
+aw88461-codec	AW88461 扬声器 codec 驱动/上游系列	2026.12	active	patches/upstream/aw88461-followup-fix-20261213	reports/aw88461-v2-0003-fix-r78-20261211.md;reports/aw88461-v2-review-verify-20261212.md	8c84336abcb367dc6882762fb13db4d6accd4469	broonie/sound for-7.5 accepted	驱动已入上游 for-7.5（2f1e8c7f7cd3 + e316e097ee60）；本仓保留 follow-up/v2 备料与审查记录，合入后抬基线回收本地件。
+sensors-autorotate	自动旋转/ALS（iio-sensor-proxy 补丁）	2026.12	active	patches-userland/iio-sensor-proxy-20261128	reports/sensor-autorotate-r71-20261209.md	31dbf1f9d6f944b4ae0fc62f0bcf5f1d5d91755a	local	iio-sensor-proxy 3.9 claim 竞态/deadband/ALS 平滑三补丁 + arm64 deb；root 定因见报告；仓内=补丁+构建脚本+artifacts。
+droidloom-67	droidloom Android 容器（v0.1.0-67 打包与升级）	2026.12	active	scripts/droidloom-67-upgrade.sh;packaging/debian	reports/droidloom-67-land-r128-20261217.md	3668b3752769ed9fc8b91445c9aa21d5be756077	none (用户态容器，独立于内核上游)	droidloom 66→67 升级上机；runtime/rootfs/image 在仓外或 out/，仓内=升级脚本+packaging/debian 打包定义+报告。
+limbus-rootcap	Limbus rootcap/appsealing 主机侧取证工具	2026.12	active	patches-userland/limbus-rootcap-r127-20261217	reports/limbus-rootcap-baseline-r127-20261217.md	eadce2989eb4a173ac170b93b07d97a7c5f241a9	local	主机侧 rootcap/appsealing 取证工具链（host-u345-classify.py 等）；设备侧 U 系列基线与真机读数在仓外/设备，notes 诚实标注。
+atl-webview-bridge	ATL WebView JS 桥（上游 MR !376）	2026.12	active	patches-userland/atl-webview-bridge-r116-20261216;scripts/atl-webview-bridge.sh	reports/atl-func-r116-20261216.md	e2f02e11409384aec86da9161439e5f0a2781723	proj-audit MR !376	WebView JS 桥补丁+探针 APK 源码；APK/运行树在仓外 out/，仓内=补丁目录+scripts/atl-webview-bridge.sh+报告。
+atl-opensles-audio	ATL OpenSLES 音频 shim（真出声）	2026.12	active	patches-userland/atl-opensles-audio-20261205;scripts/atl-opensles-shim.sh	reports/atl-audio-r24-20261205.md	1fa7b0a66cc9202665ec2a81c32073972e8f0771	local	OpenSLES shim 真实现机判 audible；shim 源在补丁目录、运行脚本在 scripts/；ATL 运行树在仓外。
+uefi-indirect-boot	UEFI 间接引导（EDK2-Mu/bootshim 补丁集）	2026.12	active	patches/uefi;scripts/uefi-build-variant.sh	reports/trials/20261108T150553Z-uefi-p60-r63-both-fixed.json;scripts/uefi-build-variant.sh	927b01d16f123196713b875fa1f191181e174206	local	EDK2-Mu/bootshim 补丁集与构建脚本在仓内；EFI 构建树与固件镜像在仓外 out/（大件/部分浅克隆不入库），以补丁+报告+脚本可考证。
+kernel-vk212-adsp-nomap	内核 vk212：ADSP remote heap no-map（夜间硬复位修复）	2026.12	active	patches/local/adsp-heap-nomap-20261216;versions/vk-registry.tsv	reports/abrupt-reset-adsp-remote-heap-thp-20261216.md;versions/vk-kernel-identity.tsv	d9aab412ec34c44495a5d81855a4bfec1d2bea84	cherry-pick 730aae8cf388	构建树 out/kernel-r102/wt 是仓外未跟踪树（大件/浅克隆），仓内保留 patch+台账；vk212 上机读数见报告与 ledger。
+turnip-vulkan-a830	Turnip/Mesa Adreno 830 chip-id 修复	2026.12	active	patches-userland/mesa-a830-20261203;patches-userland/gpu-rc4-20261203	reports/turnip-upstream-r71-20261209.md;reports/t89-turnip-upstream-prep-20261208.md	f47f569e50795b9f9a4b589b26f615471bd7a3d1	upstream main/26.3 已收；本机 26.2 载体内待抬	830v1 chip-id 与 GPU clk/DT 补丁；自编 Mesa 二进制在仓外 out/，仓内=补丁+报告；上游已收后按抬基线口径回收。
+phosh-reclaim-rotation	phosh 旋转状态回收（SensorProxy 重启后）	2026.12	active	patches-userland/phosh-reclaim-20261128	reports/phosh-reclaim-reinstall-r71-20261209.md	62f83745cea41ddd5a9e0bd8521ed7b06ba5480e	local (phosh fork patch)	phosh rotation manager 在 SensorProxy 重启后回收旋转状态；构建源码树在仓外 out/，仓内=补丁目录+BUILD.md+报告。
+droidloom-sensors-hal	droidloom 传感器 HAL（T131）	2026.12	active	patches-userland/droidloom-sensors-hal-20261213	reports/droidloom-sensors-project-r89-20261212.md;reports/sensors-path-r93-20261213.md	2d4917658c3d4c74b64d22a2ea35e772f0dc804b	local	T131 传感器 HAL 声明面收窄与桩持久化；AIDL 生成件与运行镜像在仓外，仓内=补丁/构建脚本+README+报告。
+audio-tplg	AudioReach TPLG/UCM（Y700 Gen4 音频拓扑）	2026.12	active	scripts/audio-tplg;scripts/audio-ucm	reports/audioreach-tplg-pr99-20261211.md	1f02feea7eecbf7bca9fe25e0d0c65a3ed588d08	audioreach-topology PR #99	Y700 Gen4 AudioReach topology/UCM；源码 m4 与 UCM 为权威，tplg.bin 为生成物；PR #99 已提。
+phosh-docked-osk	phosh docked 模式保留屏幕键盘（elden8 补丁）	2026.12	active	patches-userland/phosh-osk-swipe-r77-20261211	reports/phosh-elden8-r77-20261211.md	b3da55bf78d53ffde6a8a896817100d0e8b1e06b	local	docked 仅在 dock 真带键盘时撤屏幕键盘（elden8 补丁之一）；构建/安装件在仓外与设备，仓内=补丁+上机报告。

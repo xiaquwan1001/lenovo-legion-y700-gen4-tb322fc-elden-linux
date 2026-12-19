@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：574
+- 报告总数：579
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -13,10 +13,10 @@
 | `atl` | 47 | `atl-desktop-r126-20261217.md` |
 | `droidloom` | 33 | `droidloom-67-land-r128-20261217.md` |
 | `limbus` | 24 | `limbus-rootcap-baseline-r127-20261217.md` |
+| `review` | 24 | `review-mainline-upstream-gate-scripts-20261219.md` |
 | `d10` | 23 | `d10-monitor-r78-20261211.md` |
-| `review` | 23 | `review-mainline-upstream-gate-scripts-20261219.md` |
 | `round` | 19 | `round-134-summary-20261219.md` |
-| `phosh` | 17 | `phosh-mobian-return-prep-20261219.md` |
+| `phosh` | 18 | `phosh-mobian-return-prep-20261219.md` |
 | `stevia` | 13 | `stevia-d5d6-device-r117-20261216.md` |
 | `android` | 12 | `android-gates-registration-20261219.md` |
 | `aw88461` | 12 | `aw88461-h45-exec-r84-20261212.md` |
@@ -24,13 +24,13 @@
 | `comm` | 11 | `comm-monitor-fdo-face-20261219.md` |
 | `t136` | 10 | `t136-anim-strategy-r122-20261217.md` |
 | `bot` | 9 | `bot-review-triage-r85-20261212.md` |
+| `device` | 9 | `device-state-check-restore-20261219.md` |
 | `doc` | 9 | `doc-slim-r104-20261215.md` |
 | `repo` | 9 | `repo-slim-r104-20261215.md` |
 | `upstream` | 9 | `upstream-clean-check-20261217.md` |
 | `ux` | 9 | `ux-capture-harness-r77-20261211.md` |
 | `wcn7861` | 9 | `wcn7861-krzysztof-thread-r70-20261209.md` |
 | `ath12k` | 8 | `ath12k-assoc-retune-20261217.md` |
-| `device` | 8 | `device-tests-r133-20261218.md` |
 | `phoc` | 8 | `phoc-rotation-transition-r113-20261215.md` |
 | `send` | 7 | `send-gate-audit-20261212.md` |
 | `reboot` | 6 | `reboot-investigation-20261215-b.md` |
@@ -56,6 +56,7 @@
 | `osk` | 3 | `osk-code-logic-r73-20261210.md` |
 | `r35` | 3 | `r35-reset-audit-laneA-timeline-20261206.md` |
 | `t127` | 3 | `t127-e3-r93-20261213.md` |
+| `wayland` | 3 | `wayland-343-draft-mr-prep-20261219.md` |
 | `abrupt` | 2 | `abrupt-reset-adsp-remote-heap-thp-20261216.md` |
 | `backlog` | 2 | `backlog-consistency-r65-20261208.md` |
 | `deploy` | 2 | `deploy-check-green-r48-20261207.md` |
@@ -79,7 +80,6 @@
 | `t134` | 2 | `t134-fstrim-20261216.md` |
 | `t138` | 2 | `t138-pms-gcc-panels-20261217.md` |
 | `tablet` | 2 | `tablet-dev-workstation-20261212.md` |
-| `wayland` | 2 | `wayland-343-draft-mr-prep-20261219.md` |
 | `a11y` | 1 | `a11y-click-r44-20261207.md` |
 | `abl` | 1 | `abl-dump-auto-20261214.md` |
 | `acceptance` | 1 | `acceptance-automation-r28-20261206.md` |
@@ -96,6 +96,7 @@
 | `domain` | 1 | `domain-check-and-sessions-archive-20261212.md` |
 | `dts` | 1 | `dts-delta-prep-20261205.md` |
 | `dual` | 1 | `dual-push-audit-20261211.md` |
+| `feature` | 1 | `feature-registry-20261219.md` |
 | `firefox` | 1 | `firefox-touch-injection-r74-20261210.md` |
 | `g` | 1 | `g-e3a-gtk3-text-input-upstream-20261208.md` |
 | `g138` | 1 | `g138-breakpoint-attribution-20261208.md` |
@@ -285,6 +286,33 @@
 - `limbus-syscall-r24-20261205.md` — limbus AppSealing「非属性通道 / syscall 面」只读取证（第二十四轮 lane a，2026-12-05）
 - `limbus-t57-next-20261205.md` — T57 第十八轮 lane d — limbus AppSealing 启动调查（属性面 / maps 面 / 子进程面，只读取证 + 单变量实验设计）
 
+## `review`（24）
+
+- `review-mainline-upstream-gate-scripts-20261219.md` — review-mainline-upstream-gate-scripts
+- `review-r134-20261219.md` — r134 独立复核报告（2026-12-19，reviewer，三 lane：A/B/C）
+- `review-r141-20261219.md` — 第 141 轮独立复核（reviewer，2026-12-19）
+- `review-r132-ACD-20261218.md` — 第 132 轮 A/C/D 三条 lane 独立复核（reviewer，只读）
+- `review-r132-B-20261218.md` — 第132轮 lane B 独立复核 — 邮件监控 + ping-01 预检（2026-12-18）
+- `review-r121-20261217.md` — 独立复核 — r121（3 lane，reviewer 只读；2026-12-17）
+- `review-r122-r123-20261217.md` — 独立复核 — r122 lane D/E/F + r123 lane G（2026-12-17，reviewer，只读）
+- `review-r125-20261217.md` — r125 独立复核（reviewer，只读）— lane I（P40 热点实测）与 lane J（UNIT-PACKAGING）
+- `review-r126-20261217.md` — r126 独立复核 — reviewer（只读，2026-12-17）
+- `review-r127-20261217.md` — 独立复核 · 第一百二十七轮（r127，2026-12-17）
+- `review-r116-20261216.md` — 第 116 轮独立复核（reviewer，2026-12-16，只读）
+- `review-r117-20261216.md` — 独立复核 — 第一百一十七轮（r117，2026-12-16）：分栏键盘 D5/D6 上机 + T136 旋转动画件设备窗
+- `review-r119-20261216.md` — r119 独立复核（reviewer，只读）— lane A · T136-BOTTOM-BLACK-FIX
+- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
+- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
+- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
+- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
+- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
+- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
+- `review-r111-android-20261215.md` — Review — r111 lane A · ANDROID-GPT-AUDIT（独立复核，2026-12-15）
+- `review-r111-mail-20261215.md` — 独立复核 — r111 lane MAIL-GJORGJI（来信 USTC seq 14094）
+- `review-r111-stevia-20261215.md` — 独立复核 — r111 lane B · STEVIA-MR350-REPLY（2026-12-15 19:0x +08:00）
+- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
+- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
+
 ## `d10`（23）
 
 - `d10-monitor-r78-20261211.md` — D10 通信监视 r78（lane D，常设，只读 / 零外发）— 2026-12-11
@@ -311,32 +339,6 @@
 - `d10-monitor-20261205-e.md` — D10 通信只读巡检 · 2026-12-05 第五轮（第二十四轮 lane e）
 - `d10-monitor-20261205.md` — D10 通信只读巡检 · 2026-12-05（第十五轮 lane a）
 
-## `review`（23）
-
-- `review-mainline-upstream-gate-scripts-20261219.md` — review-mainline-upstream-gate-scripts
-- `review-r134-20261219.md` — r134 独立复核报告（2026-12-19，reviewer，三 lane：A/B/C）
-- `review-r132-ACD-20261218.md` — 第 132 轮 A/C/D 三条 lane 独立复核（reviewer，只读）
-- `review-r132-B-20261218.md` — 第132轮 lane B 独立复核 — 邮件监控 + ping-01 预检（2026-12-18）
-- `review-r121-20261217.md` — 独立复核 — r121（3 lane，reviewer 只读；2026-12-17）
-- `review-r122-r123-20261217.md` — 独立复核 — r122 lane D/E/F + r123 lane G（2026-12-17，reviewer，只读）
-- `review-r125-20261217.md` — r125 独立复核（reviewer，只读）— lane I（P40 热点实测）与 lane J（UNIT-PACKAGING）
-- `review-r126-20261217.md` — r126 独立复核 — reviewer（只读，2026-12-17）
-- `review-r127-20261217.md` — 独立复核 · 第一百二十七轮（r127，2026-12-17）
-- `review-r116-20261216.md` — 第 116 轮独立复核（reviewer，2026-12-16，只读）
-- `review-r117-20261216.md` — 独立复核 — 第一百一十七轮（r117，2026-12-16）：分栏键盘 D5/D6 上机 + T136 旋转动画件设备窗
-- `review-r119-20261216.md` — r119 独立复核（reviewer，只读）— lane A · T136-BOTTOM-BLACK-FIX
-- `review-r104-20261215.md` — 第104轮（2026-12-15）独立复核 — reviewer
-- `review-r105-20261215.md` — 独立复核 — 第105轮（2026-12-15）清理（lane E + lane F）
-- `review-r106-20261215.md` — r106 独立复核报告（reviewer，2026-12-15）
-- `review-r108-20261215.md` — r108 独立复核（REVIEW-R108-AD）— 2026-12-15 14:0x CST
-- `review-r109-20261215.md` — 复核报告 — r109 独立复核（2026-12-15）
-- `review-r110-20261215.md` — 复核报告 — r110 独立复核（reviewer，2026-12-15）
-- `review-r111-android-20261215.md` — Review — r111 lane A · ANDROID-GPT-AUDIT（独立复核，2026-12-15）
-- `review-r111-mail-20261215.md` — 独立复核 — r111 lane MAIL-GJORGJI（来信 USTC seq 14094）
-- `review-r111-stevia-20261215.md` — 独立复核 — r111 lane B · STEVIA-MR350-REPLY（2026-12-15 19:0x +08:00）
-- `review-r91-20261213.md` — 第九十一轮（r91）L0–L4 独立只读复核 — 2026-12-13
-- `review-r93-20261213.md` — r93 L4 独立复核 —— 四条 lane 逐条复跑矩阵（2026-12-13 17:4x）
-
 ## `round`（19）
 
 - `round-134-summary-20261219.md` — 第 134 轮一页（2026-12-19，主机侧零外发三 lane）
@@ -359,9 +361,10 @@
 - `round-70-summary-20261209.md` — 第七十轮一页读数（2026-12-09）
 - `round-gate-split-20261205.md` — 门禁拆分工具化报告（2026-12-05，第十五轮 lane c）
 
-## `phosh`（17）
+## `phosh`（18）
 
 - `phosh-mobian-return-prep-20261219.md` — phosh+mobian 回归接续备料（2026-12-19，只读整理）
+- `phosh-pr-polish-20261219.md` — phosh 家族在飞 PR/MR 内容打磨建议书（第 141 轮 lane A，2026-12-19）
 - `phosh-1563-guidog-audit-20261218.md` — phosh !1563：guidog note 2969324 判读（「是否我们做错了」）— 2026-12-18
 - `phosh-gtk4-1563-ci-fix-20261218.md` — phosh !1563 fork 分支 `gtk4-1563-rebase`：失败 pipeline 修复 + 推送（2026-12-18）
 - `phosh-gtk4-route-map-20261218.md` — phosh GTK4：上游路线地图 + 选线预检（2026-12-18）
@@ -479,6 +482,18 @@
 - `bot-review-sweep-20261205-r24-c.md` — 机器人评审全扫 · 2026-12-05 第四轮（第二十四轮 lane e，只读常设全扫）
 - `bot-review-sweep-20261205.md` — 机器人评审全扫 · 2026-12-05（第十五轮 lane b，只读常设全扫）
 
+## `device`（9）
+
+- `device-state-check-restore-20261219.md` — 平板现态检查与「恢复历史最优」尝试（2026-12-19 19:2x–19:4x CST）
+- `device-tests-r133-20261218.md` — 2026-12-18 设备在机待测项（非安卓）：H14 / H5 / H53 / H55
+- `device-tidy-r126-20261217.md` — r126 lane B — DEVICE-TIDY-R125-T127：r125 unit 对齐 + T127 尾项（cursor-capture 上机 / OSK0.Visible 采样）
+- `device-r86-20261212.md` — lane P（r86 上机只读取证，零设备写）— 20261212
+- `device-net-dns-r63-20261208.md` — 设备网络（#3）：github 类域名被劫持到黑洞 IP —— 判据、证据、已落修法
+- `device-piliplus-bg-and-heat-r63-20261208.md` — PiliPlus 后台播放「杀不掉」与「发热」取证（r63，2026-12-08）
+- `device-reboot-hang-r63-20261208.md` — 2026-12-08「重启卡在只剩一个光标的空白屏 / 关不掉机」取证（r63，只读取证）
+- `device-regression-r39-20261207.md` — 上机回归 lane（2026-12-07 第三十九轮 lane b）
+- `device-reboot-verify-20261205.md` — 双 DM 修复后首次重启复验（lane d）— 2026-12-05 06:0x
+
 ## `doc`（9）
 
 - `doc-slim-r104-20261215.md` — r104 lane D — 文档精简拆分报告（2026-12-15）
@@ -549,17 +564,6 @@
 - `ath12k-vht-ab-r66-20261209.md` — ath12k VHT-only 降级：A/B 上机（第六十六轮，2026-12-09 10:00–10:15）
 - `ath12k-vht-ab-r67-20261209.md` — ath12k VHT-only 降级：判据修复 + 重编 + 零写盘上机（第六十七轮，2026-12-09 10:34–10:55）
 - `ath12k-vht-only-r65-20261208.md` — ath12k VHT-only BSS 降级 — 第六十五轮 lane f
-
-## `device`（8）
-
-- `device-tests-r133-20261218.md` — 2026-12-18 设备在机待测项（非安卓）：H14 / H5 / H53 / H55
-- `device-tidy-r126-20261217.md` — r126 lane B — DEVICE-TIDY-R125-T127：r125 unit 对齐 + T127 尾项（cursor-capture 上机 / OSK0.Visible 采样）
-- `device-r86-20261212.md` — lane P（r86 上机只读取证，零设备写）— 20261212
-- `device-net-dns-r63-20261208.md` — 设备网络（#3）：github 类域名被劫持到黑洞 IP —— 判据、证据、已落修法
-- `device-piliplus-bg-and-heat-r63-20261208.md` — PiliPlus 后台播放「杀不掉」与「发热」取证（r63，2026-12-08）
-- `device-reboot-hang-r63-20261208.md` — 2026-12-08「重启卡在只剩一个光标的空白屏 / 关不掉机」取证（r63，只读取证）
-- `device-regression-r39-20261207.md` — 上机回归 lane（2026-12-07 第三十九轮 lane b）
-- `device-reboot-verify-20261205.md` — 双 DM 修复后首次重启复验（lane d）— 2026-12-05 06:0x
 
 ## `phoc`（8）
 
@@ -745,6 +749,12 @@
 - `t127-d1-tools-r78-20261211.md` — T127 D1 出件：`ds-probe` + `uhid-kbd`（r78 lane A，L0 复核后补写）
 - `t127-e5-calibration-r78-20261211.md` — T127 D2 E5 触摸落点三点标定 + D4 指针源（r78 lane B，2026-12-11）
 
+## `wayland`（3）
+
+- `wayland-343-draft-mr-prep-20261219.md` — wayland-protocols #343：本地 Draft MR 备料包（r134 lane C，2026-12-19）
+- `wayland-343-reconcile-toolkit-plan-20261219.md` — wayland-protocols #343：内部口径收口 + GTK / Qt 下一步规划（2026-12-19）
+- `wayland-toolkit-design-20261219.md` — Wayland 协议 / GTK / Qt 进一步设计路线与任务分拣（2026-12-19，r141 lane B）
+
 ## `abrupt`（2）
 
 - `abrupt-reset-adsp-remote-heap-thp-20261216.md` — 平板夜间硬复位根因：ADSP remote heap 标 reusable 被 THP 清零触碰 → synchronous external abort（2026-12-16）
@@ -860,11 +870,6 @@
 - `tablet-dev-workstation-20261212.md` — 平板当 dev 工作站：部署读数（2026-12-12 00:0x CST）
 - `tablet-agent-parity-20261211.md` — 平板成为第二台 agent 机（与 PC 对等）— 2026-12-11
 
-## `wayland`（2）
-
-- `wayland-343-draft-mr-prep-20261219.md` — wayland-protocols #343：本地 Draft MR 备料包（r134 lane C，2026-12-19）
-- `wayland-343-reconcile-toolkit-plan-20261219.md` — wayland-protocols #343：内部口径收口 + GTK / Qt 下一步规划（2026-12-19）
-
 ## `a11y`（1）
 
 - `a11y-click-r44-20261207.md` — device-ctl a11y-click 统一入口（extents→tap 中转）+ 上机正负控 — 第四十四轮 lane a（2026-12-07）
@@ -928,6 +933,10 @@
 ## `dual`（1）
 
 - `dual-push-audit-20261211.md` — 双推审计与修补（2026-12-11 晚，平板侧改走 USTC GitLab 的前置）
+
+## `feature`（1）
+
+- `feature-registry-20261219.md` — 功能注册表（feature-registry）落地与自证 — 第 141 轮 lane C（2026-12-19）
 
 ## `firefox`（1）
 
