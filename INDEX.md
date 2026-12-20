@@ -9,21 +9,21 @@
 > **📚 2026-12-05 全天轮次的逐轮叙事已逐字下沉**（原 `INDEX.md` 77–145 行）→ `archive/topics/INDEX-§0-20261205-轮次下沉.md`
 > （本仓内简称 **`INK-§0-20261205-轮次下沉`**＝第二十六轮 lane b 门 B4 的 grep 串，改名请同步 `gates/_common.sh`）；零删改，抽段区间 / sha 对 / 回滚见 `reports/doc-trim4-20261205.md`。当日读数查那里，**不要据此判现状**。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-20（12:3x CST 核验））
+## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-20（CST 晚，第 145 轮））
 
 > **进度总览（按路线，2026-12-20；细节与证据 = `reports/progress-consolidated-20261220.md`）**
-> ① **设备/根**：在线（Linux）**vk212**（`uname -r`=`7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`）；根 = Debian **forky/sid**（`/dev/sda17` 189G/7.5G，**1082** 包；`systemctl --failed`=**0**）；桌面 = sid 官方 phoc/phosh 0.59.0（fork 5 件 manifest 未覆盖）；传感器安全态 disabled、`hexagonrpcd*` masked、`iio-sensor-proxy` inactive；`qcom/vpu/vpu35_p4.mbn` 已恢复（firmware-audit **120/120**）；`adb` 仅他人机 P40、fastboot 空。新根来源/构建记录 `[未证实]`。
+> ① **设备/根**：在线（Linux）**vk212**（`uname -r`=`7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`）；根 = Debian **forky/sid**（`/dev/sda17` 189G/7.5G，**1082** 包；`systemctl --failed`=**0**）；桌面 = sid 官方 phoc/phosh 0.59.0（fork 5 件 manifest 未覆盖）；**传感器 12-20 已恢复**（G4/G5 PASS，`elden-sensorspd` active、三属性 true）但 `iio-sensor-proxy` 18:56 **SEGV**（待办 B34）、`hexagonrpcd*` masked；`qcom/vpu/vpu35_p4.mbn` 已恢复（firmware-audit **120/120**）；`adb` 仅他人机 P40、fastboot 空。新根来源/构建记录 `[未证实]`。
 > ② **G1 主线 Linux + 上游化**：G1 封账快照 **36/38**（2026-12-08 历史）；已合入/取件 = M3-DTS 板 DTS+binding、M6 DSI-PHY v3、M10 ADSP non-secure、P3 gamma LUT、aw88461 v3、coresight modules；在飞 = aw88461 v2（12-20 **12/12 已发**）、wcn7861-bt v5、M8 mdss v9（备料复核 P1=1 待修）、dwc3 v18（host-role 实测 **PASS**，待投）、elden-dts v13（排 **12-21**）、q6apm（**12-22**）、pstore ping（**12-23**）、battmgr ping（**12-24**）、aw86927 v5、T140 复核 OK-with-notes（P1=3 待修）；撤回/已裁见 `TASKS/UPSTREAM.md` §7。
 > ③ **G2 安卓容器 / 安卓线**：droidloom 67 曾在旧 Denial 根通过；现根未装 droidloom（`droidloomd`=inactive、无 package）。安卓 a 槽 E-H 根因 = 原厂 super 内 `com.android.ondevicepersonalization.capex` 损坏 → 下一步 E-I 换完好 capex（未做）；Limbus root 目标仍卡 a 槽；五条 E 门 = plan-only（cpg 41/41 登记，生产接线 **0**）。
 > ④ **G3 x86/Steam**：现无可用运行环境；历史 Alpine PoC / Debian sid 原生 Steam 到登录界面 / Denial box64 0.3.4 到 `WaitingForCredentials` 均已存档；Steam 登录 = 人工门。
-> ⑤ **phosh+mobian 桌面**：12-19 晚已建 Debian sid 新根（开发环境 32/32、failed=0）；待办 = fork 5 件 manifest 覆盖、`topbar-color` 标定、传感器取证窗（需用户）、主机半成品 `/opt/elden/mobian-rootfs-20261219` 3.0G 待 sudo 清；上游 = phosh!2005 已 rebase 推 `80d0a9aa` 但被 guidog **unapproved**（12-20 11:37Z，因改已批准 MR 未说明）、pms #26 已开 Draft MR **!418**（guidog 12-20 09:10Z 9 条初评，peer 处理）、phosh#1378 已开但 guidog 反对回退方向（口径=方案①开 pms 面板）、stevia#131 被否（pipe 仅实验用途）、phoc!829 等 #437/#343、phosh!1563 已停（诚实快照=`reports/upstream-guidog-feedback-20261220.md`）。
+> ⑤ **phosh+mobian 桌面**：12-19 晚已建 Debian sid 新根（开发环境 32/32、failed=0）；待办 = fork 5 件 manifest 覆盖、`topbar-color` 标定（**取证窗已建、3.0G 半成品已不存在**，见 `reports/human-decisions-20261220.md`）；上游 = phosh!2005 推 `80d0a9aa` 被 guidog **unapproved**（12-20 11:37Z）⇒ **已回帖 note `2972021`、不回退**、pms #26 已开 Draft MR **!418**（guidog 9 条初评，peer 处理）、phosh#1378 **走正路（方案①）已撤回追加评论**、stevia#131 **已由 guidog 自关 + 我方回帖 `2972063`**、phoc!829 等 #437/#343、phosh!1563 已停（诚实快照=`reports/upstream-guidog-feedback-20261220.md`）。
 > ⑥ **Denial Mobile 线**：12-19 17:0x 收束停止推进（未 push）；Step2 挂死已排除 handoff/pstore/arm-smmu 单因；Denial 根备份双份存档；7 issues 已提、PR 备料本地留档。
 > ⑦ **用户态上游/其他**：wayland-protocols #343 已在 issue 留极短评论 `3869271` + 最小 draft patch 附件（fork 被 fd.o `projects_limit=0` 阻塞）；scanner 已本地升 1.26.0；GTK GDK nav 补丁本地；ATL !376/!377、droidloom v67、hexagonrpc PR #31（12-20 两修上机验证）、audioreach-topology PR #99、Mobian #61 现态见 `reports/maintainer-mail-userland-20261220.md`；内核维护者新回复见 `reports/maintainer-mail-kernel-20261220.md`。
 > ⑧ **外发/邮件线**：12-20 aw88461 v2 已发（P02→done）；12-21 elden-dts v13 / 12-22 q6apm / 12-23 ping-08 / 12-24 ping-01 已排期（当日重跑 check→request→approve→send）；M8 v9 与 T140 最早 12-25 冲突待选日/批准；dwc3 v18 待批。
-> ⑨ **治理/门禁**：五条 E 门 plan-only 未接线；下轮开工先跑 `scripts/check-doctor.sh` 看现态。
+> ⑨ **治理/门禁**：五条 E 门 plan-only 未接线；**管理层简化单一 设计草案已出**（`reports/management-layer-simplification-draft-20261220.md`，状态/叙述分离 + 单源库 + 生成视图 + 锚点门）；下轮开工先跑 `scripts/check-doctor.sh` 看现态。
 >
 > **📚 历史明细（2026-12-07 → 2026-12-19 原 §0 全部轮次块）已逐字下沉** → `TASKS/sessions/2026-12-20-INDEX-s0历史下沉.md`（零删改；`doc-sink-verify.py --negctl` rc=0）。
-> **只有人能做/能放行的事 → `TASKS/HUMAN.md`**（现办 = H29/H53/H8/H10/H11）；**未到期外发排期 = `out/mail-20261209/CALENDAR.tsv`**。
+> **只有人能做/能放行的事 → `TASKS/HUMAN.md`**（现办 = H10/H11）；**未到期外发排期 = `out/mail-20261209/CALENDAR.tsv`**。
 
 > **📚 2026-12-12 四段 ★ 逐字下沉** → `TASKS/sessions/2026-12-15-INDEX-s0-1212下沉.md`（零删改）；**更早各轮（2026-12-09 → 2026-12-11 的 17 段 ★ + 仓库重整 / 第二十六轮 / 最近一轮摘要）** → `TASKS/sessions/2026-12-12-INDEX-s0轮次下沉.md`（本节只留最近 3 天 = 2026-12-13 → 2026-12-15；更早的 §0 沿革见文末指针；2026-12-12 的「设备现态」一行留在上条）
 
