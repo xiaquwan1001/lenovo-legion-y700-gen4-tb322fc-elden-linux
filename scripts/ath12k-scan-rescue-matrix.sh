@@ -1,4 +1,5 @@
 #!/bin/sh
+# RETIRED 2026-12-20：零活引用/一次性或已取代（见 reports/doc-script-audit-20261220.md）
 # ath12k-scan-rescue-matrix.sh — 设备侧：缩小「关联后全频段 scan 救活 5 GHz 热点」的触发面
 #
 # 背景（reports/ath12k-vht-p40-20261216.md §5）：

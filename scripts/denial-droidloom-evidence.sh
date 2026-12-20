@@ -1,4 +1,5 @@
 #!/bin/bash
+# RETIRED 2026-12-20：零活引用/一次性或已取代（见 reports/doc-script-audit-20261220.md）
 # denial-droidloom-evidence.sh — droidloom 67 在 Denial 根上的上机取证（只读 + 启一个内置应用 + 截图）
 # 用法：
 #   scripts/device-lock.sh -w 600 bash scripts/denial-droidloom-evidence.sh            # 全部

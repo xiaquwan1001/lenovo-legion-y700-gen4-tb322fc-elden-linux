@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：606
+- 报告总数：611
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | `atl` | 47 | `atl-desktop-r126-20261217.md` |
 | `droidloom` | 33 | `droidloom-67-land-r128-20261217.md` |
-| `review` | 26 | `review-m8v9-20261220.md` |
+| `review` | 27 | `review-m8v9-20261220.md` |
 | `limbus` | 24 | `limbus-rootcap-baseline-r127-20261217.md` |
 | `d10` | 23 | `d10-monitor-r78-20261211.md` |
 | `round` | 19 | `round-134-summary-20261219.md` |
@@ -23,10 +23,10 @@
 | `mail` | 12 | `mail-monitor-prep-20261218.md` |
 | `comm` | 11 | `comm-monitor-fdo-face-20261219.md` |
 | `device` | 11 | `device-capability-restore-20261219.md` |
+| `doc` | 10 | `doc-script-audit-20261220.md` |
 | `t136` | 10 | `t136-anim-strategy-r122-20261217.md` |
 | `upstream` | 10 | `upstream-shape-preferences-20261219.md` |
 | `bot` | 9 | `bot-review-triage-r85-20261212.md` |
-| `doc` | 9 | `doc-slim-r104-20261215.md` |
 | `phoc` | 9 | `phoc-nav-v2-20261219.md` |
 | `repo` | 9 | `repo-slim-r104-20261215.md` |
 | `ux` | 9 | `ux-capture-harness-r77-20261211.md` |
@@ -73,6 +73,7 @@
 | `incident` | 2 | `incident-20261219-mobian-rootfs-mistake.md` |
 | `iris` | 2 | `iris-framemd5-s274-20261211.md` |
 | `lts` | 2 | `lts-738-s1-20261210.md` |
+| `maintainer` | 2 | `maintainer-mail-kernel-20261220.md` |
 | `msg` | 2 | `msg-style-r246-r61-20261208.md` |
 | `ping` | 2 | `ping-01-20261219-gate-red.md` |
 | `pstore` | 2 | `pstore-blk-console-storm-20261214.md` |
@@ -137,6 +138,7 @@
 | `plans` | 1 | `plans-flatten-decoupling-20261212.md` |
 | `plugin` | 1 | `plugin-exec-acceptance-gaps-20261218.md` |
 | `pon` | 1 | `pon-reason-export-20261214.md` |
+| `progress` | 1 | `progress-consolidated-20261220.md` |
 | `project` | 1 | `project-track-r80-20261211.md` |
 | `promise` | 1 | `promise-checkpoint-20261216.md` |
 | `q6apm` | 1 | `q6apm-send-prep-r81-20261211.md` |
@@ -270,9 +272,10 @@
 - `droidloom-61-base-diff-20261205.md` — droidloom「61 包 + base-49」vs 在机 55 组合三路只读比对（第二十四轮 lane c，2026-12-05）
 - `droidloom-61-device-20261205.md` — droidloom 61 上机（第二十二轮 lane c）：61 与 57/58/59 同困——base-49 上 Android boot 不完成 ⇒ 自动/手动回滚，设备停 55（2026-12-05）
 
-## `review`（26）
+## `review`（27）
 
 - `review-m8v9-20261220.md` — 只读复核：M8 mdss v9 备料包（20261220）
+- `review-t140-20261220.md` — T140 独立复核 — Konrad 12-16 v10 板 DTS 三点（reply + elden-dts-boot-draft 备料）
 - `review-mainline-upstream-gate-scripts-20261219.md` — review-mainline-upstream-gate-scripts
 - `review-r134-20261219.md` — r134 独立复核报告（2026-12-19，reviewer，三 lane：A/B/C）
 - `review-r141-20261219.md` — 第 141 轮独立复核（reviewer，2026-12-19）
@@ -486,6 +489,19 @@
 - `device-regression-r39-20261207.md` — 上机回归 lane（2026-12-07 第三十九轮 lane b）
 - `device-reboot-verify-20261205.md` — 双 DM 修复后首次重启复验（lane d）— 2026-12-05 06:0x
 
+## `doc`（10）
+
+- `doc-script-audit-20261220.md` — 文档/脚本精简审计（只读）— 2026-12-20
+- `doc-slim-r104-20261215.md` — r104 lane D — 文档精简拆分报告（2026-12-15）
+- `doc-drift4-20261208.md` — 现态更正审计（批次 4 · lane C，2026-12-08，只读）
+- `doc-trim6-20261207.md` — 文档下沉第 6 刀（2026-12-07，第四十轮 lane b）——`TASKS/dim/D10.md` 早期轮次读数
+- `doc-trim7-20261207.md` — 文档下沉第 7 刀：`TASKS/NEXT.md` §4.0a 已收口长行（2026-12-07，第四十一轮 lane d）
+- `doc-trim8-20261207.md` — 文档下沉第 8 刀：`TASKS/dim/D10.md` 早期读数表行（2026-12-07，第四十三轮 lane a）
+- `doc-trim5-20261206.md` — doc-trim5（2026-12-06 第三十八轮 lane DOC）— `TASKS/UPSTREAM.md` §7 一次性增量叙事逐字下沉
+- `doc-verify-t106-r36-20261206.md` — 文档核实 + 精简（第三十六轮 lane：T106 Mobian CI 复核 + `TASKS/next/README.md` 索引去漂移）
+- `doc-trim4-20261205.md` — doc-trim4（2026-12-05 第二十六轮 lane b）— 12-05 轮次叙事从 `INDEX.md` §0 / `TASKS/NEXT.md` §4 逐字下沉
+- `doc-verify-20261205.md` — 文档核实报告 — 2026-12-05 第十八轮 lane b（只读）
+
 ## `t136`（10）
 
 - `t136-anim-strategy-r122-20261217.md` — T136 · phoc 输出过渡动画策略调整（r122 lane E · ANIM-STRATEGY，2026-12-17）
@@ -523,18 +539,6 @@
 - `bot-review-unverified-close-r36-20261206.md` — 机器人评审「未核」收口（第三十六轮，2026-12-06）：33 → 20，另把 10 条「未投递」从「未核」里摘出来
 - `bot-review-sweep-20261205-r24-c.md` — 机器人评审全扫 · 2026-12-05 第四轮（第二十四轮 lane e，只读常设全扫）
 - `bot-review-sweep-20261205.md` — 机器人评审全扫 · 2026-12-05（第十五轮 lane b，只读常设全扫）
-
-## `doc`（9）
-
-- `doc-slim-r104-20261215.md` — r104 lane D — 文档精简拆分报告（2026-12-15）
-- `doc-drift4-20261208.md` — 现态更正审计（批次 4 · lane C，2026-12-08，只读）
-- `doc-trim6-20261207.md` — 文档下沉第 6 刀（2026-12-07，第四十轮 lane b）——`TASKS/dim/D10.md` 早期轮次读数
-- `doc-trim7-20261207.md` — 文档下沉第 7 刀：`TASKS/NEXT.md` §4.0a 已收口长行（2026-12-07，第四十一轮 lane d）
-- `doc-trim8-20261207.md` — 文档下沉第 8 刀：`TASKS/dim/D10.md` 早期读数表行（2026-12-07，第四十三轮 lane a）
-- `doc-trim5-20261206.md` — doc-trim5（2026-12-06 第三十八轮 lane DOC）— `TASKS/UPSTREAM.md` §7 一次性增量叙事逐字下沉
-- `doc-verify-t106-r36-20261206.md` — 文档核实 + 精简（第三十六轮 lane：T106 Mobian CI 复核 + `TASKS/next/README.md` 索引去漂移）
-- `doc-trim4-20261205.md` — doc-trim4（2026-12-05 第二十六轮 lane b）— 12-05 轮次叙事从 `INDEX.md` §0 / `TASKS/NEXT.md` §4 逐字下沉
-- `doc-verify-20261205.md` — 文档核实报告 — 2026-12-05 第十八轮 lane b（只读）
 
 ## `phoc`（9）
 
@@ -860,6 +864,11 @@
 - `lts-738-s1-20261210.md` — S1：内核基座 7.3.6 → stable 7.3.8（重放 13 枚 + 双向保留门）
 - `lts-74-s2-20261210.md` — S2：内核基座 7.3.8 → 7.4-rc6（按上游新形状重贴）— 进行中读数
 
+## `maintainer`（2）
+
+- `maintainer-mail-kernel-20261220.md` — 内核上游「维护者/邮件列表新回复」现查报告（2026-12-20 04:1x–04:3x UTC）
+- `maintainer-mail-userland-20261220.md` — 用户态上游/forge 维护者回复与状态现查（2026-12-20 04:2x UTC）
+
 ## `msg`（2）
 
 - `msg-style-r246-r61-20261208.md` — 第六十一轮 lane I —— R2/R4/R6 三条风格规则做进 `scripts/msg-style-check.py`（2026-12-08）
@@ -1124,6 +1133,10 @@
 ## `pon`（1）
 
 - `pon-reason-export-20261214.md` — PON 复位原因导出（T134 第①件）— 出件报告 2026-12-14
+
+## `progress`（1）
+
+- `progress-consolidated-20261220.md` — 各路线进度总览 + 文档/脚本精简 + 维护者邮件现查（2026-12-20）
 
 ## `project`（1）
 

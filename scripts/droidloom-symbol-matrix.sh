@@ -1,4 +1,5 @@
 #!/bin/sh
+# RETIRED 2026-12-20：零活引用/一次性或已取代（见 reports/doc-script-audit-20261220.md）
 # droidloom runtime/bin ↔ runtime/lib64 的按名符号矩阵（第三十二轮定因工具）
 #
 # 背景：composer3-service.droidloom 是**独立二进制**，用 DT_NEEDED 动态链接

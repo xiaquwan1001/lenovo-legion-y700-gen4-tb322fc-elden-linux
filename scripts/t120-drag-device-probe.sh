@@ -1,4 +1,5 @@
 #!/bin/bash
+# RETIRED 2026-12-20：零活引用/一次性或已取代（见 reports/doc-script-audit-20261220.md）
 # t120-drag-device-probe.sh — T120（phosh home 展开态可拖拽）真机三态探针
 #
 # 注入方式：设备侧 uinput 虚拟相对定位鼠标（/dev/uinput，EV_REL/REL_X/REL_Y +

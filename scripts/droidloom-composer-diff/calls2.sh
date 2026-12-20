@@ -1,4 +1,5 @@
 #!/bin/bash
+# RETIRED 2026-12-20：零活引用/一次性或已取代（见 reports/doc-script-audit-20261220.md）
 # 调用集合差分（保留 +0xNN：只有 delta=0 才是真正的函数入口调用）
 set -u
 [ -s /tmp/common.txt ] || exit 1

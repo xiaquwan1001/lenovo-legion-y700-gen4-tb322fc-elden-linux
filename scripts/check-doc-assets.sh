@@ -51,6 +51,8 @@ default_files() {
 	[ -f TASKS/sessions/2026-12-08-INDEX轮次日志下沉.md ] && printf '%s\n' TASKS/sessions/2026-12-08-INDEX轮次日志下沉.md
 	# 2026-12-12「精简管理层」：`INDEX.md` §0 的 2026-12-09–12-11 轮次段下沉件（同上口径：正文离开 INDEX 后资产路径不失校验面）。
 	[ -f TASKS/sessions/2026-12-12-INDEX-s0轮次下沉.md ] && printf '%s\n' TASKS/sessions/2026-12-12-INDEX-s0轮次下沉.md
+	# 2026-12-20：`INDEX.md` §0 的 2026-12-07–12-19 轮次块下沉件（同上口径）。
+	[ -f TASKS/sessions/2026-12-20-INDEX-s0历史下沉.md ] && printf '%s\n' TASKS/sessions/2026-12-20-INDEX-s0历史下沉.md
 }
 
 if [ "${1:-}" = "--list" ]; then

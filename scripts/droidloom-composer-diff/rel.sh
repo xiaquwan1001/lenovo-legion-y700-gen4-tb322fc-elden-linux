@@ -1,4 +1,5 @@
 #!/bin/bash
+# RETIRED 2026-12-20：零活引用/一次性或已取代（见 reports/doc-script-audit-20261220.md）
 # emit "reloff: insn" with branch targets as function-relative offsets
 so=$1; sym=$2; out=$3
 start=$(aarch64-linux-gnu-nm -D --defined-only "$so" | awk -v s="$sym" '$3==s{print "0x"$1}')

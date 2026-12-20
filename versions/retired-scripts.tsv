@@ -43,3 +43,9 @@ scripts/t5-q24-capture.sh	2026-11-27	none（一次性取证件，结论/配方�
 scripts/uefi-ddr-trial.sh	2026-11-27	unknown（archive/20261219-reports-old/doc-slim-20261102.md）	archive/20261219-reports-old/doc-slim-20261102.md
 scripts/wd-c1-noworkaround.dev.sh	2026-11-27	none（一次性取证件，结论/配方见 archive/20261219-reports-old/c1-noworkaround-20261013.md）	archive/20261219-reports-old/c1-noworkaround-20261013.md
 scripts/wd-c1-verify.dev.sh	2026-11-27	none（一次性取证件，结论/配方见 archive/20261219-reports-old/stale-alpine-audit-scripts-20261119.md）	archive/20261219-reports-old/stale-alpine-audit-scripts-20261119.md
+scripts/t120-drag-device-probe.sh	2026-12-20	none（一次性取证件，T120 已收口/被 T125 取代；见 reports/doc-script-audit-20261220.md）	reports/doc-script-audit-20261220.md
+scripts/denial-droidloom-evidence.sh	2026-12-20	none（一次性取证件，结论/产物见 out/denial-droidloom-20261218）	reports/doc-script-audit-20261220.md
+scripts/ath12k-scan-rescue-matrix.sh	2026-12-20	scripts/wifi-assoc-scan-rescue.sh（r125/r126 PASS）+ 驱动内候选 patches/local/ath12k-assoc-retune-20261217/	reports/doc-script-audit-20261220.md
+scripts/droidloom-composer-diff/calls2.sh	2026-12-20	none（一次性分析助手，r31；同目录 run.sh 不调用）	reports/doc-script-audit-20261220.md
+scripts/droidloom-composer-diff/rel.sh	2026-12-20	none（一次性分析助手，r31；同目录 run.sh 不调用）	reports/doc-script-audit-20261220.md
+scripts/droidloom-symbol-matrix.sh	2026-12-20	none（一次性定因工具，第三十二轮；droidloom 已到 67）	reports/doc-script-audit-20261220.md
