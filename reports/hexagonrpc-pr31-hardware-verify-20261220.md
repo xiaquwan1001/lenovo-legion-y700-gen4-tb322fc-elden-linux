@@ -30,5 +30,5 @@
 ## 2. 保留/未做
 
 - 未 enable `elden-sensorspd`、未 unmask `hexagonrpcd*`、未 `remoteproc stop`、未改 any unit/内核/DT。
-- 设备当前 `failed=1` 为 `ath12k-retry.service`（与本次测试无关的既有网络单元；未动）。
+- 设备 `failed=1` 为 `ath12k-retry.service` 只在 boot `4e02424c`（11:07–11:11 的 v18 测试核 RAM 镜像；该核 PCIe 端点未枚举、无 `wlan0`）出现；11:11:42 重启回生产核 vk189 后 `systemctl --failed` = **0**、ath12k-retry try2 成功、`wlan0` UP（12-20 11:14 实测）。
 - 设备已回到安全态（sensorspd 停、旧二进制/旧树/旧 overlay）；新增验证静态件留在宿主 `out/hexagonrpc-pr31-20261220/` 备复查。
