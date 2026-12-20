@@ -9,7 +9,7 @@ thinking: high
 **第一条命令**：`cd /home/xuqianhui/y700-elden && git rev-parse --show-toplevel`，不符立即零改动退出。
 
 ## 先读
-`.pi/ORCHESTRATION.md` → `.pi/AGENT-OPS.md` §3（研发纪律：上游化三问门/归因分层/一次正反判断）
+`AGENTS.md` §6 → `AGENTS.md` §3（研发纪律：上游化三问门/归因分层/一次正反判断）
 → `archive/20261219-reports-old/upstream-policy-20261013.md`（红线框架表/违例清单/下游隔离）
 → `TASKS/README.md` §7（M 行）与派工单指定的 `patches/`、`reports/`。
 

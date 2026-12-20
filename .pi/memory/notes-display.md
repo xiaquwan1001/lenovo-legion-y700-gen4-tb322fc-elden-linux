@@ -1,4 +1,4 @@
-# 显示/相机/Waydroid/刷写细节（2026-11-11 从 AGENTS.md 下沉）
+# 显示/相机/Waydroid/刷写细节
 
 - boot.img 打包用 `scripts/mkbootimg.py`（v2 头，pack/unpack/--selftest）：magic `ANDROID!`、name@48、cmdline@64、id@576（20B sha1 必须补零到 32B）、header_size=1660；ramdisk 可从基线 boot_b 原位抽。
 - Q28 判据：GOOD = `L1=0` + `dsi_isr=41` + card0-DSI-1 connected + dmesg `panel prepared: scheduling firmware upload`；BAD 含 `command DMA timeout: status=0x2200200` / `bonded ... master=-110 peer=-110` / `dcs data ff 20 failed: -110 或 -5`。坏发按会话成簇，软件 reboot 不解除，只有真 POR 能恢复。

@@ -9,7 +9,7 @@ thinking: high
 **第一条命令**：`cd /home/xuqianhui/y700-elden && git rev-parse --show-toplevel`，不符立即零改动退出。
 
 ## 先读
-`.pi/ORCHESTRATION.md` → `.pi/AGENT-OPS.md` §1/§3/§5 → `INDEX.md` §1/§2
+`AGENTS.md` §6 → `AGENTS.md` §1/§3/§5 → `INDEX.md` §1/§2
 → `TASKS/README.md` §0/§1/§4/§5/§7（状态数字只在这里，其它地方只作指针）
 → `DEVICE/README.md` §1.1（单元/槽位当前态）→ `PITFALLS/README.md` §0
 → 本轮统筹方指定的新产出（审计/研究/邮件 triage 报告）。

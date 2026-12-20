@@ -1,9 +1,9 @@
 # GPT 最小化设计（TB322FC / `elden`）：分区表「少而可控」+ 逐分区理由 + 最小 Debian 刷机清单
 
-> 目标（用户口径，2026-11-17）：**精简掉不必要分区，降低调试负担**；只要 **Debian 派系最小系统**（无 Phosh 等桌面用户态）；
+> 目标：**精简掉不必要分区，降低调试负担**；只要 **Debian 派系最小系统**（无 Phosh 等桌面用户态）；
 > 从 **EDL/fastboot 冷启**能复现到「持久化 Linux」。
 > 工具：`scripts/gpt-minimal-build.py`（生成表，`--lun 0|4`）+ `scripts/gpt-audit-tb322fc.py`（逐字节对账）+ `scripts/linux-state-audit.sh`（体检）。
-> 复现步骤 = `RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md`；本文件只讲「表怎么简化」「每项为什么不能删」「要备哪些件」。
+> 复现步骤 = `RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md`。
 
 ---
 
@@ -221,9 +221,9 @@ chroot /mnt/rootfs apt install -y iwd systemd-resolved rfkill
 
 | 阶段 | 动作 | 判据（全绿才进下一步） | 回退 |
 |---|---|---|---|
-| **P0** | ✅ **已完成（2026-11-17 22:0x）**：原厂 Android 16 在线复核 + EDL 只读 dump 六 LUN 主备表（`backup/HA2EXB0E-16+512/edl-20261118/`，12 件 + `SHA256SUMS.txt`；主备条目逐字节相等、头/条目 CRC 全 OK） | `linux-state-audit.sh --device` = 1 DRIFT / 2 WARN；`gpt-audit` 退出码 1（仅 LUN0 17 字节差异：`userdata` 延到 LBA 123871226） | — |
+| **P0** | ✅ **已完成**：原厂 Android 16 在线复核 + EDL 只读 dump 六 LUN 主备表（`backup/HA2EXB0E-16+512/edl-20261118/`，12 件 + `SHA256SUMS.txt`；主备条目逐字节相等、头/条目 CRC 全 OK） | `linux-state-audit.sh --device` = 1 DRIFT / 2 WARN；`gpt-audit` 退出码 1（仅 LUN0 17 字节差异：`userdata` 延到 LBA 123871226） | — |
 | **P1** | 写 LUN0 最小表（`--lun 0`）：**表已生成** `out/gpt-minimal-20261118/lun0_{main0,backup0}.bin`（10 项、`linux` = LBA 90504..123871226 = 472.19 GiB，双表 CRC 自检通过） | 仍能进 fastboot；EDL 读回 `gpt-audit` 显示「9 项 + linux」 | 写回 `backup/HA2EXB0E-16+512/edl-20261118/gpt0-{primary,backup}.bin`（4 KiB 扇区：主表 LBA0..5、备表 LBA 123871227+5） |
-| **P2** | ✅ **前置件已齐（2026-11-18 11:29）**：① 镜像 `out/p2-minbase-20261118/rootfs-minbase-20261118.ext4.img`（6 GiB 稀疏、实占 2.1 G、label=`linux`、sha256 `d22c6a00d5c27c71…`）② `out/p2-minbase-20261118/boot-minbase-labellinux.img`（同 vk192 核/DTB/initrd，唯一差异 = cmdline `elden_root=LABEL=linux`，sha `7ea9370b…`）③ `out/dtbo-dummy.img` ④ `backup/vbmeta_b-20261110.img` ⑤ 两张最小表。动作 = `qdl -s ufs $L write 0/90504 <img>` → 上台 `resize2fs /dev/disk/by-label/linux` → 刷 `boot_b`/`dtbo_b`/`vbmeta_b` | **冷起进 Debian + `ssh` 通 + `findmnt /` = `LABEL=linux`** | ⚠️ **不是** `fastboot --set-active=a`（本行旧口径作废）：`linux` 起点 LBA 90504 = 原 `super` 起点，P2 写入的头 6 GiB 会覆盖 `super` ⇒ **P2 之后 Android a 槽不再可起**。真回退 = 写回 `edl-20261118/gpt0-*` 旧表 **+ 重刷官方 `super`**（`backup/official-rom-15.10.259`；2026-11-17 已实测走通一次，~20 min）。「删条目 ≠ 删数据」在这里**不成立**（数据已被 P2 覆盖） |
+| **P2** | ✅ **前置件已齐**：① 镜像 `out/p2-minbase-20261118/rootfs-minbase-20261118.ext4.img`（6 GiB 稀疏、实占 2.1 G、label=`linux`、sha256 `d22c6a00d5c27c71…`）② `out/p2-minbase-20261118/boot-minbase-labellinux.img`（同 vk192 核/DTB/initrd，唯一差异 = cmdline `elden_root=LABEL=linux`，sha `7ea9370b…`）③ `out/dtbo-dummy.img` ④ `backup/vbmeta_b-20261110.img` ⑤ 两张最小表。动作 = `qdl -s ufs $L write 0/90504 <img>` → 上台 `resize2fs /dev/disk/by-label/linux` → 刷 `boot_b`/`dtbo_b`/`vbmeta_b` | **冷起进 Debian + `ssh` 通 + `findmnt /` = `LABEL=linux`** | ⚠️ **不是** `fastboot --set-active=a`（本行旧口径作废）：`linux` 起点 LBA 90504 = 原 `super` 起点，P2 写入的头 6 GiB 会覆盖 `super` ⇒ **P2 之后 Android a 槽不再可起**。真回退 = 写回 `edl-20261118/gpt0-*` 旧表 **+ 重刷官方 `super`**（`backup/official-rom-15.10.259`；2026-11-17 已实测走通一次，~20 min）。「删条目 ≠ 删数据」在这里**不成立**（数据已被 P2 覆盖） |
 | **P3** | 写 LUN4 最小表（`--lun 4`，删 4 项）：**表已生成** `out/gpt-minimal-20261118/lun4_{main4,backup4}.bin`（74 项） | 冷起仍进 Debian；`fastboot continue` 无 `Device Error` | 写回 `edl-20261118/gpt4-{primary,backup}.bin` |
 | **P4** | `slot-attr.py mark-successful b`（+`--set-active=b`） | 连起 8 次仍在 `_b`（`#181` 的 7 次耗尽线） | `--set-active=a` |
 | **P5**（可选） | 单槽化（腾 a 槽固件） | — **不做**：1.6 GiB 换一整条退路 | — |
@@ -259,5 +259,5 @@ chroot /mnt/rootfs apt install -y iwd systemd-resolved rfkill
 
 1. **`linux-gpt-apply.sh`**：EDL 直写双表（自动算 `backup_lba`）+ 写后读回对账（现在分两步手工）。
 2. **rootfs 归档缺失**（唯一硬缺口）：最小系统定型后产出 `out/rootfs-debian-minbase-<date>.tar.zst` 并入账。
-3. ~~**LUN4 备表 dump** 未入库~~ → **已完成（2026-11-17 22:0x）**：`backup/HA2EXB0E-16+512/edl-20261118/gpt4-backup.bin`（LBA 1048571+5，条目与主表逐字节相等）。
+3. ~~**LUN4 备表 dump** 未入库~~ → **已完成**：`backup/HA2EXB0E-16+512/edl-20261118/gpt4-backup.bin`（LBA 1048571+5，条目与主表逐字节相等）。
 4. **`minimal-v2` 的逐项判据表**（每项：预期影响 / 观测命令 / 通过标准）——等 v1 稳定后再写。

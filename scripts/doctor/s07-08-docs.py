@@ -25,14 +25,13 @@ root = _root_from_argv or (_sys.argv[1] if len(_sys.argv) > 1 and not _sys.argv[
 
 # ---- 7. 入口文档：围栏闭合 + 截断哨兵 + 机器指针泄漏 ----
 # 受管入口文件（人类/agent 的第一落点）；改动此清单需同步 INDEX.md §2。
-ENTRY = ['INDEX.md', 'AGENTS.md', 'README.md', 'PROGRESS.md',
-         '.pi/AGENT-OPS.md', '.pi/README.md', '.pi/ORCHESTRATION.md',
+ENTRY = ['INDEX.md', 'AGENTS.md', 'README.md',
          'TASKS/README.md', 'TASKS/G1.md', 'TASKS/G2.md', 'TASKS/NEXT.md',
          'TASKS/GAPS.md', 'TASKS/ANDROID-COMPAT.md', 'TASKS/UPSTREAM.md',
          'TASKS/dim/README.md',
          'PITFALLS/README.md', 'DEVICE/README.md',
          'RESOURCES/README.md', 'RUNBOOK-BRINGUP/README.md',
-         'SESSIONS/README.md', 'HISTORY/README.md']
+         'SESSIONS/README.md']
 fence, leak, tail = [], [], []
 for rel in ENTRY:
     p = os.path.join(root, rel)

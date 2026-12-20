@@ -6,7 +6,7 @@
 > 机械迁出的**一次性快照**，此后不再增补（§1/§2/§3 三张表永久停在快照值）。
 >
 > - **要检索会话** → 一律用 **pi 原生会话**：`.pi/sessions/*.jsonl`（`scripts/sess.sh` / `/resume`）。
->   这是**唯一权威**，也**不要求**任何人手抄索引表（口径见 `INDEX.md` §2 / `.pi/AGENT-OPS.md` §4）。
+>   这是**唯一权威**，也**不要求**任何人手抄索引表（口径见 `INDEX.md` §2 / `AGENTS.md` §4）。
 > - **要知道任务状态** → `../TASKS/README.md` §0。
 > - **要看逐提交史** → `../HISTORY/`（由 `scripts/gen-history.sh` 再生）。
 > - **本目录为何还留着**：它是 `scripts/check-sessions.sh` 的逐字节校验基准（对
@@ -17,7 +17,7 @@
 
 > **角度**：本项目（TB322FC / elden）**逐会话的索引与档案**。
 > **SSOT 声明**：本目录（`README.md` + `sessions/*.md`）是**会话视角的快照视图**；
-> 提交视角（谁在什么时候提交了什么）见 [`../HISTORY/`](../HISTORY/README.md)，两者互补、不互相覆盖。
+> 提交视角（谁在什么时候提交了什么）见 [`../HISTORY/days/`](../HISTORY/days/)，两者互补、不互相覆盖。
 > 任务状态 / 完成度 / 未解项**不在此维护**，以 `../TASKS/README.md` §0 为准。
 > 生成：`scripts/gen-sessions.py`；源快照：`git show d8ae437:RESOURCES.md` §4 会话索引。
 
@@ -40,7 +40,6 @@
   `ls .pi/sessions/*.jsonl | wc -l`（顶层会话数）、`du -sh .pi/sessions`（体积）、`ls SESSIONS/sessions/*.md | wc -l`（本目录档案数）。
   §1/§2/§3 的「162 / 171」是 **2026-10-14 快照值**，永不更新，不得当作当前数字引用。
 - **缺口**：2026-10-13 的 **Waydroid 马达透传 C10** 无 §3 行/档案（快照冻结后新增），其内容见 `../PITFALLS/README.md` §29/§30；
-  已完成子功能合并账见 `COMPLETED-FEATURES.md`。
 
 ---
 
@@ -322,7 +321,6 @@ scripts/gen-sessions.py --check    # ① 文件数 == 快照表行数 ② §1/§
 
 ## 6. 已完成子功能合并账
 
-见 [`COMPLETED-FEATURES.md`](COMPLETED-FEATURES.md)：按子系统把「结论 ↔ 会话档案 ↔ 关键提交」并成一张账，
 收敛同一完成功能的分散描述并标出缺口（本目录 §3 为 2026-10-14 冻结快照；该账为本轮整理产物，随新完成项增补）。
 
 ---

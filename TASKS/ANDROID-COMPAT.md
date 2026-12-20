@@ -2,10 +2,10 @@
 
 ### 0. 结论先行
 
-**★2026-11-28 用户裁决：Waydroid（R1）路线收益低，不再当主力考虑 ⇒ 主路线改为 R3 droidloom，Waydroid 降「冷备」（资产留仓、不常驻、不追版本）；备选 = 虚拟机（R2，低优先），R1' redroid 随 R1 一起降级。三条都不依赖 a 槽常驻。**
+**Waydroid（R1）路线收益低，不再当主力考虑 ⇒ 主路线改为 R3 droidloom，Waydroid 降「冷备」（资产留仓、不常驻、不追版本）；备选 = 虚拟机（R2，低优先），R1' redroid 随 R1 一起降级。三条都不依赖 a 槽常驻。**
 
 > 裁决依据（数字与推翻条件）= `../archive/20261219-reports-old/android-compat-route-decision-20261128.md`：我方 droidloom 层 **6 patch / +366 −121 行** vs Waydroid 层 **~2 700 行 C/AIDL + ~1 070 行 shell + 11 项固化配置**；
-> 上游 `0.1.0-52` 的 `b30e8d8`（2026-11-27T11:25Z）已修掉我方 `#763` 的 image 侧缺陷 ⇒「要重编 AOSP」不是持续成本；两条路线的身份天花板相同（PI 三档全不满足、Widevine 只有 ClearKey）；
+> 上游 `0.1.0-52` 的 `b30e8d8`已修掉我方 `#763` 的 image 侧缺陷 ⇒「要重编 AOSP」不是持续成本；两条路线的身份天花板相同（PI 三档全不满足、Widevine 只有 ClearKey）；
 > 设备上 Waydroid 实测**未初始化**（`waydroid status`）。下表「定位」列保留拆分前的原文，加 ⬇ 标注现行定位。
 
 | 路线 | 形态 | 与"无安卓"前提 | 本地现成度 | 定位 |
@@ -16,7 +16,7 @@
 | **R3 原生** | droidloom（Wayland 直出窗口，shared-kernel；Denial 合成器同栈） | ✅ 形态最优雅 | 🟡 aarch64 产品已一等（OnePlus Pad 4 真机跑通）且**2026-11-08 起有 aarch64 发布包**（修订 27–30，`0.1.0-30`）；**新增硬门槛：宿主合成器需 `linux-dmabuf` v4 feedback + `linux-drm-syncobj`**（Phosh 不满足）；更早的阻碍是 R1 本身未受阻 | **⬇ 2026-11-28 起 = G2 主路线**（跟上游 `main` 发版 + 我方 `patches/local/` 6 条上限；`linux-dmabuf` v4 + `linux-drm-syncobj` 前置**已由 phoc 补丁解决**） |
 | （相邻）| Win-x86 转译 Box64+Wine | ✅ | ✅ **PoC 已成功** | 已交付，与 R1 共用 chroot/防护范式 |
 
-> **为什么容器当初优先**（2026-11-28 前的口径，保留作沿革）：它是唯一"不重启、不离开 Linux、能用我们自己的 GPU 驱动栈、可单独卸载"的形态；
+> **为什么容器当初优先**：它是唯一"不重启、不离开 Linux、能用我们自己的 GPU 驱动栈、可单独卸载"的形态；
 > 且社区在**纯 Linux 宿主**上把 GMS/Widevine 做进容器的先例最多（`../RESOURCES/README.md` §1.3）。
 > **2026-11-28 改判的核心理由**：容器的 4 项优势（相机/音频/传感器/GMS 登录）来自**我们自编的 ~3.8 k 行**（属于继续背债，不是白拿），
 > 而它的形态是「一个全屏 Android 窗口」，与「Android 应用进 Phosh 桌面」的项目目标相反；droidloom 这一侧的缺陷集中在宿主用户态可修层，且上游活跃（2 天一版）。
@@ -29,7 +29,7 @@
 | 维度 | R1 Waydroid | R1' redroid | R2 VM | R3 原生 |
 |---|---|---|---|---|
 | C1 功能兼容（App 能装能跑，含厂商 App/游戏） | 4 | 4 | 4 | 3 |
-| C2 身份兼容（GMS 登录、Play Integrity、Widevine） | **2**（GMS 登录+连通 ✅；PI ≤ BASIC/DEVICE 且**需伪装、不可承诺**；DRM **无**）→ `archive/20261219-reports-old/c3-pi-tiers-closeout-20261110.md` | **★2026-12-09 第六十九轮（droidloom cell 只读现查）**：GMS 包 **0/139**（`com.google.android.gms` 不存在）、`dumpsys media.drm` 服务不存在、DRM HAL 仅 `android.hardware.drm.IDrmFactory/clearkey` ⇒ 在本形态下 PI 的「可测」这一档**直接判否**、Widevine 判否定（不是 L3 的问题）；取证面与命令 = `reports/limbus-g2-integrity-r69-20261209.md`（§4b 回填）、设备读数 = `out/dl-rot-r69/06-integrity-readings.txt` **★2026-12-09 第六十九轮 lane g（用户授权装 GApps，已回滚）**：GApps **装得上**（LiteGapps arm64 17.0 official v5.1 → `droidloom-gapps` add-on，哈希绑定通过、GMS 26.15.32 / Phonesky 50.7.34 在 cell 内），PI 从「不可测」推进到「**请求已入 Finsky IntegrityService**」，回包 −17 的两个硬阻断 = **无 TEE 证明锚（key attestation ProviderException）** + **cell→Google 无通路（DroidGuard 60 s 超时，本网 GFW、cell 无代理）**；`deviceRecognitionVerdict` 仍无读数；Widevine 仍 ClearKey-only（`media.drm` 服务不存在）⇒ 详见 `reports/droidloom-gapps-r69b-20261209.md`、决策项 = `TASKS/next/T113.md` **★2026-12-09 第七十轮 T113 收口（真读数）**：阻断②已打掉 —— cell→`droidguard.googleapis.com:443` 通（TLS 1.3 实测），SPIC 回 **`deviceRecognitionVerdict: []`**（`MEETS_*`=0、`NO_INTEGRITY`；logcat `requestIntegrityToken() finished`），即 **有读数、但 Google 对本环境判空**，与阻断①（无 TEE 证明锚）一致；Widevine 仍 ClearKey-only。⇒ C2 的 PI 一档由「无读数」升为「**有真实读数 = `[]`**」，等级不变（仍不可承诺 DEVICE/BASIC）；报告 `reports/t113-egress-r70-20261209.md` | 同 R1（同栈，净增益 0） | 0（无 TEE 给 guest） | 0（上游明确免责） |
+| C2 身份兼容（GMS 登录、Play Integrity、Widevine） | **2**（GMS 登录+连通 ✅；PI ≤ BASIC/DEVICE 且**需伪装、不可承诺**；DRM **无**）→ `archive/20261219-reports-old/c3-pi-tiers-closeout-20261110.md` | **★2026-12-09 第六十九轮（droidloom cell 只读现查）**：GMS 包 **0/139**（`com.google.android.gms` 不存在）、`dumpsys media.drm` 服务不存在、DRM HAL 仅 `android.hardware.drm.IDrmFactory/clearkey` ⇒ 在本形态下 PI 的「可测」这一档**直接判否**、Widevine 判否定（不是 L3 的问题）；取证面与命令 = `reports/limbus-g2-integrity-r69-20261209.md`（§4b 回填）、设备读数 = `out/dl-rot-r69/06-integrity-readings.txt` **★2026-12-09 第六十九轮 lane g**：GApps **装得上**（LiteGapps arm64 17.0 official v5.1 → `droidloom-gapps` add-on，哈希绑定通过、GMS 26.15.32 / Phonesky 50.7.34 在 cell 内），PI 从「不可测」推进到「**请求已入 Finsky IntegrityService**」，回包 −17 的两个硬阻断 = **无 TEE 证明锚（key attestation ProviderException）** + **cell→Google 无通路（DroidGuard 60 s 超时，本网 GFW、cell 无代理）**；`deviceRecognitionVerdict` 仍无读数；Widevine 仍 ClearKey-only（`media.drm` 服务不存在）⇒ 详见 `reports/droidloom-gapps-r69b-20261209.md`、决策项 = `TASKS/next/T113.md` **★2026-12-09 第七十轮 T113 收口（真读数）**：阻断②已打掉 —— cell→`droidguard.googleapis.com:443` 通（TLS 1.3 实测），SPIC 回 **`deviceRecognitionVerdict: []`**（`MEETS_*`=0、`NO_INTEGRITY`；logcat `requestIntegrityToken() finished`），即 **有读数、但 Google 对本环境判空**，与阻断①（无 TEE 证明锚）一致；Widevine 仍 ClearKey-only。⇒ C2 的 PI 一档由「无读数」升为「**有真实读数 = `[]`**」，等级不变（仍不可承诺 DEVICE/BASIC）；报告 `reports/t113-egress-r70-20261209.md` | 同 R1（同栈，净增益 0） | 0（无 TEE 给 guest） | 0（上游明确免责） |
 | C3 性能（GPU/帧率/内存） | 4（freedreno 直驱） | 3–4（GSI + binder GPU HAL） | 2–4（图形最不确定） | 4 |
 | C4 系统集成（窗口/输入/**传感器**/音频/相机/文件） | 3（传感器、相机是短板） | 3 | 2 | 4 |
 | C5 可逆与风险（可卸载、不触信任根） | 5（删容器即净） | 5 | 4 | 5 |
@@ -72,7 +72,7 @@
 | 风险 | 影响 | 对冲 |
 |---|---|---|
 | 放弃 Android = 失去"100% 兼容兜底"，兼容度完全取决于 R1/R1' | 强检测 App / 银行类 / L1 DRM 场景可能整体不可用 | 保留 `backup/stock-259/` + EDL 全量包 + `restore-259/` 流程；**恢复只需一次 EDL**（不是不可逆） |
-| 一旦 a 槽被覆盖，无法再"用真 Android 校准" | 无法对照真机行为 | **已对冲（2026-10-11 采自 U2 a 槽）**；产物与剩余项指针 = §5 Q5 |
+| 一旦 a 槽被覆盖，无法再"用真 Android 校准" | 无法对照真机行为 | **已对冲**；产物与剩余项指针 = §5 Q5 |
 | 手术回收 Android 分区（`super_a/b` 等）扩大 Linux 空间 | 更彻底不可逆 | 只在 G1 稳定后做，做前 EDL 备份 + 读回校验；分区表脚本化 |
 | 无 Android ⇒ AVF 路线（需 Android 宿主）自动失效 | VM 路线只剩高成本方案 | 所以 VM 定为"调研不承诺"（C8）；若将来需要，任一台单元刷回 stock Android 即可（等价原则保证可换机） |
 
@@ -102,7 +102,7 @@
 | U9 | 多窗口/freeform | 2 窗口并排不崩；焦点切换正常 | — | |
 | U10 | 休眠唤醒 + 切槽回退 | 熄屏唤醒不丢容器会话；a/b 往返后容器数据完好 | C7 | |
 
-### 6. 版本基线与「自编 / 预制」账（2026-10-06 裁决）
+### 6. 版本基线与「自编 / 预制」账
 
 **A. 容器 Android 版本：维持 LineageOS 20（Android 13），不追新版本。**
 换版本本身不是编译问题（社区有现成镜像），且**不解决 G2 的两个真瓶颈**（arm64 Widevine L3 无库、GMS/PI 认证）；
@@ -129,7 +129,7 @@
 
 > 配套：`../RESOURCES/README.md` §2.5 P3「AOSP 工作树整树删」一栏据此**裁决保留**（Mesa 偶发重编需要它，与换不换安卓版本无关）。
 
-**C. GPU 栈的编译量（2026-10-06 核账）**
+**C. GPU 栈的编译量**
 
 | 层 | 组件 | 编？ |
 |---|---|---|
@@ -145,14 +145,14 @@
 **结论：宿主用户态 GPU 编译量 = 0；Android 用户态 GPU = 1 组 11 库（已完）；剩下只有偶发 mesa 重编与可选 vendorimage。**
 
 
-## 指针（2026-12-02）
+## 指针
 - 不依赖 AOSP 的兼容层调研：`archive/20261219-reports-old/android-compat-no-aosp-research-20261202.md`；Limbus 的 app-sealing/root 绕过取证：`archive/20261219-reports-old/limbus-appsealing-root-bypass-20261202.md`。
 
-## 指针（2026-12-02 晚，forky 迁移后）
+## 指针
 - **droidloom 在 forky 上起不来**（G2 线新增观测，未定位）：`systemctl --user status droidloom` 报
   `droidloomctl: validate direct host Android storage: unsafe Android storage parent: /`，随后 `start-limit-hit`。
   已排除：mesa 版本符号（`libgallium-26.2.7-1.so not found` 已随 T89 修掉）、GPU 渲染（现为 `Adreno 830v1`）。
   未查：`/var/lib/droidloom/users/1001/data`（root:root 700）与 `/etc/droidloom/cell.json` 的 `data_dir` 校验路径；
   `/` 属主已由 1000 改为 root（`PITFALLS #819`），与本报错可能有因果，需单独取证。
 
-- **不编译 AOSP 的可行性量化（2026-12-02，lane E）**：六条路线按「零自建 / 少量自建 / 一改就回 AOSP」三档打标，含推荐排序与推翻条件 = `archive/20261219-reports-old/android-without-aosp-20261202.md`；与 `archive/20261219-reports-old/android-compat-no-aosp-research-20261202.md`（同日另一 lane，覆盖内核契约面）互补，不重复。
+- **不编译 AOSP 的可行性量化**：六条路线按「零自建 / 少量自建 / 一改就回 AOSP」三档打标，含推荐排序与推翻条件 = `archive/20261219-reports-old/android-without-aosp-20261202.md`；与 `archive/20261219-reports-old/android-compat-no-aosp-research-20261202.md`（同日另一 lane，覆盖内核契约面）互补，不重复。

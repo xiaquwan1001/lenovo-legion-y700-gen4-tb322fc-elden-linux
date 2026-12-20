@@ -309,3 +309,7 @@ reports/artifacts/**/cache/
 /archive/pi-sessions/*.tar.zst
 # r95：deploy.sh 的设备锁（运行时产物，不入库）
 patches-userland/*/.deploy.lock
+
+# 内核工作区缓存（不入库）
+/kernel/cache/
+/kernel/tmp/

@@ -10,7 +10,7 @@
 > 本角度文件夹的策展 SSOT（`README.md`）；`sessions/` 存以会话为单位的进度。标准见 `INDEX.md` §2。
 > **适用 = 任一 TB322FC / elden / SM8750(P) 单元**（台账 `../DEVICE/README.md` §2.2）。它们**物理等价**，
 > 唯一差异 = 容量 → GPT 数值；所有容量相关值**运行时读实际 GPT**。
-> （文件历史：原 `BRINGUP-NEW-TABLET-2026-10-02.md`——**件已删，仓内不存在**（2026-11-20 批二标注）；“新机接力/旧机留 Android”的角色划分已作废。）
+> （文件历史：原 `BRINGUP-NEW-TABLET-2026-10-02.md`——**件已删，仓内不存在**；“新机接力/旧机留 Android”的角色划分已作废。）
 >
 > 目标：把一个单元做到 **b 槽直启 mainline + 持久根**（G1 地基）。
 > **默认策略（v3）**：Phase 0–3 **不动 a 槽**（零风险拿数据）；a 槽与 Android 专属分区**可事后回收**给 Linux
@@ -79,7 +79,7 @@ nmcli connection add type ethernet ifname enx021e5eede102 con-name elden-usb-gad
 
 ## 0.5 Phase −1 — BL 解锁（**仅未解锁单元**，先于 Phase 0）
 
-### ★ 权威顺序（2026-10-03 定稿；先读这段，下面的 A/A3/B/D 均为备选/历史）
+### ★ 权威顺序
 
 **解锁不是目标，是 fastboot 迭代便利**：写分区/写 GPT/自签 boot 走 EDL（`qdl`）**不需要解锁**；
 只有 `fastboot boot`（零写盘 RAM 验收）/ 切槽 / 高频迭代 boot_b 才需要解锁（**备份不靠解锁**：本 ABL 无 `fastboot fetch`，见 §2.1）。
@@ -104,7 +104,7 @@ nmcli connection add type ethernet ifname enx021e5eede102 con-name elden-usb-gad
 4) fastboot flashing unlock_critical（又出一次菜单；`flashing unlock` 此 ABL 不认）
 5) 校验 + 回填：getvar unlocked=yes / oem device-info 两个 true；flash.locked=0、verifiedbootstate=orange；
                重测 Widevine 回填 GAPS Q1/Q5
-停手条件（任一即停，**不重复刷**）：Download is not allowed on locked devices / Unlock command not allowed /
+停手条件：Download is not allowed on locked devices / Unlock command not allowed /
    `oem unlock-go` 报 OKAY 但 getvar unlocked 仍 no（= 中了 .120 类 trap）
 ```
 
@@ -126,7 +126,7 @@ nmcli connection add type ethernet ifname enx021e5eede102 con-name elden-usb-gad
 | **A 自造解锁 blob** | 模板改字段：**A1** `0x2048` 写 `ro.serialno`（三代工具箱原法）· **A2** 改 `Bootloader_SN Part1+Part2`（= 本机 `ro.boot.bootload_sn` 两段 32 hex；本技能早前记录法，见 `PITFALLS` #83） | 零成本、失败不改设备状态；**四代 1.5.x 已实测无效**（ABL 换 key + 高固件不开放解锁命令） | ⛔ **已判死**（仅对 ≤1.1.11.073 或三代机有意义） |
 | **A3 第三方签名 blob** | `backup/HA2EXB0E-16+512/sn-neko-zuxos.img`（356 B，`lenovobl.neko.ink` 选 **ZUX OS** + 本机 64 位 `Bootloader_SN`）→ `flash unlock` → `oem unlock` | 结构自洽、SN 绑定正确，但 **2026-10-03 实测 `oem unlock` 在 259 上被拒**（离线 18 组合验签全败 ⇒ 四代 ABL 换 key）。取证 §5 | ⛔ **已判死**（不再买/不再求） |
 | **B 官网 `sn.img`** | 见 ② | 要账号/大陆邮箱/审核；1 号·年 3 台；**与 A3 同一道门 ⇒ 1.5.x 上同样无用** | ⚪ 仅旧固件（≤.073/.076）才值得申请 |
-| **C 不解锁，走 EDL** | `~/edl/qdl/build/qdl` + `xbl_s_devprg_ns.melf`（`fastboot oem edl` 进 9008） | 写分区/写 GPT 不受 lock 位限制；AVB 用 testkey 自签即被接受。**管线已就绪（2026-10-03 验证全绿）**：`scripts/build-locked-chain.sh`（从本单元 stock dump 自动读参数 → testkey 重打全链：vbmeta_b 顶层 2597c218 + chain boot:3 + recovery:1/vbmeta_system:2 原样 + 14 条原厂 props；`--follow_chain_partitions` 验证全绿）。⚠ **现有 `bootslot-b/` 的 fc1e3b33 自造密钥链不适用 locked**（green 态过不了 root-of-trust），必须用本管线重新生成 | ✅ **保留资产**（locked 单元/回锁场景；U2 已不需要） |
+| **C 不解锁，走 EDL** | `~/edl/qdl/build/qdl` + `xbl_s_devprg_ns.melf`（`fastboot oem edl` 进 9008） | 写分区/写 GPT 不受 lock 位限制；AVB 用 testkey 自签即被接受。**管线已就绪**：`scripts/build-locked-chain.sh`（从本单元 stock dump 自动读参数 → testkey 重打全链：vbmeta_b 顶层 2597c218 + chain boot:3 + recovery:1/vbmeta_system:2 原样 + 14 条原厂 props；`--follow_chain_partitions` 验证全绿）。⚠ **现有 `bootslot-b/` 的 fc1e3b33 自造密钥链不适用 locked**（green 态过不了 root-of-trust），必须用本管线重新生成 | ✅ **保留资产**（locked 单元/回锁场景；U2 已不需要） |
 | D 社区「免解重签包」 | `restore-259/重签包/`（**第三方改过的 `abl`**，与原厂差 229109 B） | 引第三方闭源引导器，与「只用自己引导链」冲突；只给 root 不给 fastboot 写权限 | ⛔ 应急 |
 
 > ★ **2026-10-03 实测结论（U2/HA2EXB0E）：实际走通的是「降级路」——第 5 条**。
@@ -261,7 +261,7 @@ scp root@192.168.7.1:/tmp/gpt-new-backup.bin  "$BAK"/gpt_backup0.bin
 
 ## 3. Phase 2 — b 槽直启（首次上机，零写盘）
 
-> ⛔ **作废（2026-11-19）：本节件已不在盘、且属 Alpine/label `linux17` 世代。** 下方 `bootslot-b/boot_b_vk40-ram.img`、
+> ⛔ **作废：本节件已不在盘、且属 Alpine/label `linux17` 世代。** 下方 `bootslot-b/boot_b_vk40-ram.img`、
 > `bootslot-b/boot_b_vk40.img` 与 `out/modules-7.2.0-*.tar.gz` 全部 `ls` 不到 ⇒ 照跑必失败。
 > **替代件（现役现盘）= `bootslot-b/boot_b-minbase-labellinux-20261119.img`（vk192 核/DTB/initrd，cmdline `elden_root=LABEL=linux`）**；
 > 手册改读 `LINUX-STATE-REPRO.md`（S1–S9 现链）与 `ZERO-TO-DESKTOP.md`。以下原文仅存档。
@@ -283,7 +283,7 @@ fastboot reboot
 `findmnt /` = `rootfs`（RAM）。此时 `dmesg | head` 应显示 Adreno/NT36536 等。
 
 > ⚠️ **`fastboot boot` 跳过 flash 时会卡 logo**：stock `dtbo_a/b` 含 76 个 Android overlay，`fastboot boot` 时 ABL 会把它合并进内核 DT → 模型/面板不匹配 → 卡联想 logo 后回 fastboot。
-> 所以**要么按上面刷 blank `dtbo_b`，要么先用 `fastboot flash dtbo_b out/dtbo-dummy.img`**（2026-10-03 U2 实测）。
+> 所以**要么按上面刷 blank `dtbo_b`，要么先用 `fastboot flash dtbo_b out/dtbo-dummy.img`**。
 > ⚠️ 每次 b 槽启动失败 ABL 会把 `boot_b` 的 `tries_remaining` 扣 1（`scripts/slot-attr.py show`）；扣到 0 则 b 被标 UNBOOTABLE。b 槽能稳定启动后跑一次 **`python3 scripts/slot-attr.py mark-successful b`**（把 `succ=1`/`retry=7` 写回 GPT），否则反复调试会把 b 槽试到不可启动。
 
 **失败**（回 fastboot，不是砖）→ 回退：
@@ -400,7 +400,7 @@ fastboot reboot
 ## 8. 迭代快环（kexec / 模块热载 / Linux→fastboot）
 
 > 2026-10-04 起。目标：把「改一行驱动 → 重启 → fastboot」从 20–40 min 压到 30 s–2 min。
-> 统一入口 **`scripts/iterate.sh`**。~~（根目录 `build.sh`/`pack.sh`/`cycle.sh` 为兼容保留）~~ —— **作废（2026-11-20 批二标注）**：这三个旧 cd 包装脚本已删除，不再存在（`INDEX.md` §4）。
+> 统一入口 **`scripts/iterate.sh`**。~~（根目录 `build.sh`/`pack.sh`/`cycle.sh` 为兼容保留）~~ —— **作废**：这三个旧 cd 包装脚本已删除，不再存在（`INDEX.md` §4）。
 
 | 环 | 命令 | 何时用 | 代价 |
 |---|---|---|---|
@@ -435,7 +435,7 @@ bash scripts/iterate.sh kernel --boot       # 全量重编一次；此后驱动�
 
 **Linux → fastboot**（必要时）：
 - **主路径 = `ssh elden-root 'sync; systemctl reboot --reboot-argument=bootloader'`**（★2026-11-24 实机：systemd 257 移除了 reboot 位置参数，旧写法 `Too many arguments.` 且不动设备）（`PITFALLS` #712，2026-11-23 同启动内对照实测：**不需要** vendor-reset 钩子，无钩子的 vk192 上 ~21 s 进 fastboot）。唯一实现 = `scripts/lib-soft-bootloader.sh`（`scripts/to-fastboot.sh`、`slot-switch.sh`、`q26-recheck.sh`、`arm-window-hunt.sh`、`n5b-vk64-death-rate.sh` 都 source 它）。
-- ⛔ **作废（2026-11-24，`PITFALLS` #712）**：2026-11-19 那条「现役 vk192 无 vendor RESTART2 钩子 ⇒ 软路径不存在、白等 90 s」是**错的**（旧判据只看 kallsyms 静态事实 + 工具 fail-closed 从未真发命令）。仍成立的两小点：`cycle.sh --soft`（sysrq-b 暖复位）不落 fastboot、`cycle.sh --fastboot`（misc BCB）ABL 不认（`PITFALLS` #65/#66）；`eldroid-bootctl` 已随 Alpine 根退场（现役根无 python3）。
+- ⛔ **作废**：2026-11-19 那条「现役 vk192 无 vendor RESTART2 钩子 ⇒ 软路径不存在、白等 90 s」是**错的**（旧判据只看 kallsyms 静态事实 + 工具 fail-closed 从未真发命令）。仍成立的两小点：`cycle.sh --soft`（sysrq-b 暖复位）不落 fastboot、`cycle.sh --fastboot`（misc BCB）ABL 不认（`PITFALLS` #65/#66）；`eldroid-bootctl` 已随 Alpine 根退场（现役根无 python3）。
 - **软路径真失败 ⇒ 手工**：长按电源 10 s 断电 → 音量下 + 电源进 fastboot。
 - `scripts/to-fastboot.sh --flash <img>` 仍可用（先在 Linux 内 `dd` 写 boot_b 再重启，无需主机 fastboot 参与写盘）；`--boot` 不推荐。
 

@@ -1,4 +1,4 @@
-# 真机交互抽检（常驻 lane，2026-12-10 用户交办）
+# 真机交互抽检
 
 > **为什么有它**：UX 缺陷（输入法收起/候选词、外接键鼠、电源键熄屏、传感器、桌面壳、文本选择）分散在
 > 内核 / phoc / phosh / stevia / GTK 五层，靠「想起来才看」必漏；且很多是**回归型**——
@@ -28,7 +28,7 @@
 | U3 | 干净英文模式 | 关 word 补全 → 打 `hello` | 候选全英文，无中文词 | T116 |
 | U4 | 中文候选上屏 | 点两个中文候选 | 上屏无空格 | T117 |
 | U5 | 外接键盘输入法 | 插键盘打字（英文/中文来回切） | 出候选栏但 OSK 不占屏；状态栏有语言指示 | T118 |
-| U6 | Alt+Tab 切换器 | 插键盘按 Alt+Tab（口径已由 `scripts/ux-keybindings.sh apply` 设好）；**无键盘时**用 `scripts/t115-alt-tab-probe.sh`（wtype + 截图判据） | 与底部栏下拉的 switcher 是同一套；连按能在窗口间步进（2026-12-10 探针 PASS=5/0，待真键盘复核） | T115 |
+| U6 | Alt+Tab 切换器 | 插键盘按 Alt+Tab（口径已由 `scripts/ux-keybindings.sh apply` 设好）；**无键盘时**用 `scripts/t115-alt-tab-probe.sh`（wtype + 截图判据） | 与底部栏下拉的 switcher 是同一套；连按能在窗口间步进 | T115 |
 | U7 | 鼠标手势 | 鼠标从顶栏下拉、拖底 bar | 都能展开/切换 | T120 |
 | U8 | 键盘快捷键 | Esc 关页面 / Alt+F4 关窗 | 都生效 | T120 |
 | U9 | 电源键熄屏 | 按电源键、再按一次 | 熄屏/点亮（不锁死、不重启） | T121 |
@@ -38,12 +38,12 @@
 
 ## 4. 机检判据清单（`scripts/ux-probe.sh`，2026-12-10 首次实测值）
 
-| 判据 | 内容 | 首次实测（2026-12-10 09:1xCST） |
+| 判据 | 内容 | 首次实测 |
 |---|---|---|
 | S1 | SensorProxy `HasAccelerometer` / `HasAmbientLight` | PASS（true/true；**IIO sysfs 只有 1 个 PMIC ADC 属预期**，见 #887） |
 | S2 | `iio-sensor-proxy` = active | PASS |
 | S3 | `/dev/fastrpc-*` 在 | PASS（adsp/cdsp/cdsp-secure） |
-| S5 | 本 boot 是否出现过 `orientation changed`（方向算出过） | **FAIL 0 次**（accel 有数但方向从未算出 ⇒ 自动旋转不可用，2026-12-10 用户报） |
+| S5 | 本 boot 是否出现过 `orientation changed`（方向算出过） | **FAIL 0 次** |
 | S4 | `AccelerometerOrientation`（**信息行**） | SKIP：当前 `undefined` = 平放/未倾斜 35° 的正常初值（r71 已定因+用户实测旋转正常），**不是故障** |
 | H1/H2 | DSI-1 `dpms=On`、`status=connected` | PASS / PASS |
 | H3 | 背光可读 | PASS（1024 / 4095） |
@@ -71,6 +71,6 @@
 
 ## 6. 指针
 
-- 条目：`TASKS/next/` 下的 T114–T122（九条，逐条一个文件；本轮用户交办）
+- 条目：`TASKS/next/` 下的 T114–T122
 - 脚本：`scripts/ux-probe.sh`（`--selftest` 自证；`--tick` 留档）；定时器：`scripts/ux-probe-timer.sh`
 - 同族既有 lane：D3（输入法与桌面体验）、D13（侧滑返回手势）、D18（键盘设置 GUI）

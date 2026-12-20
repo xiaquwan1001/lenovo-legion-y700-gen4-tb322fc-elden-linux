@@ -1,5 +1,5 @@
 #!/bin/bash
-# 53-device-job.sh — §53 设备窗事务门（`.pi/AGENT-OPS.md` §2「设备窗 = 一笔事务」的机器面）。
+# 53-device-job.sh — §53 设备窗事务门（`AGENTS.md` §2「设备窗 = 一笔事务」的机器面）。
 #
 # 立此节的原因（2026-12-08 门禁机械化盘点 reports/reorg-gates-20261208.md §1.1④）：
 #   设备动作是全项目最高风险面，runner（`scripts/device-job.sh`）的契约是「不自造设备通道、

@@ -11,10 +11,7 @@ zone	path	vcs	note
 entry	AGENTS.md	track	项目身份：机型唯一性、G1–G3 目标与优先级、核心原则
 entry	INDEX.md	track	唯一入口：入口阶梯/布局/路由/§0 现状摘要/快速命令
 entry	REPOS.md	track	上游化面边界：内核/用户态/一次性三面、每棵树归属与可写性（机检 versions/repo-boundaries.tsv）
-entry	MIGRATED.md	track	通用 ARM Linux 组件分仓总表（6 个 armlinux-* 新仓 + 旧路径指针；2026-12-18）
 entry	README.md	track	公开门面（面向 GitHub 读者）
-entry	PROGRESS.md	track	公开时间线（诚实进度叙事，非权威数字）
-entry	LICENSE	track	许可
 doc	DEVICE/	track	设备状态与描述（规格/固件/驱动矩阵/单元台账/存储策略）
 doc	TASKS/	track	唯一任务台账 + 进度权威（§0 总览 / §5 未解 / §7 上游化）
 doc	RESOURCES/	track	外部参考 + 本地资源 + 文件与资产台账（§3）
@@ -40,8 +37,6 @@ src	net/	track	网络小资产
 src	waydroid-ota/	track	Waydroid OTA 小资产
 src	restore-259/	track	恢复说明（二进制不入库）
 src	.githooks/	track	提交钩子（core.hooksPath=.githooks）
-src	cycle.sh	track	软回 fastboot 快环脚本
-src	elden-net.sh	track	USB 网络（RNDIS/ssh 通道）
 src	.gitignore	track	版本控制边界
 # ---- 已移除条目（2026-11-19 磁盘清理；不在盘 ⇒ 不能留在表体，否则 check-layout 判「登记但磁盘不存在」）----
 # 删除：build/（37 G 内核树/worktree，删前导出脏改动 reports/build-m3v2-7.3rc7-dirty-20261119.patch，提交 0c98d793）
@@ -66,4 +61,5 @@ cache	dl-cam/	ignore	相机 provider 交叉编译工作区（物理大件 = `~/e
 work	wt/	ignore	lane git worktree（scripts/lane.sh WT_ROOT）
 cache	external/	ignore	外部构建工作区/第三方克隆（物理 = `~/elden-cache/src/external`；跨项目可共享；$HOME 的 LTBox/alpine-sysroot/aosp-vndk33/ext-repos/lc-cross/mesa-out/phoc-work 七条软链指向此处的子目录）
 cache	Y700-elden-linux/	ignore	旧迭代上游 clone（物理 = `~/elden-cache/src/Y700-elden-linux`；可删，重取即可）
-ai	.pi/	track	AI 大脑：行为规范/并发/编排/技能/记忆/会话（分工见 .pi/README.md）
+ai	.pi/	track	AI 大脑：行为规范/并发/编排/技能/记忆/会话（规则见 AGENTS.md §6）
+src	kernel/	track	内核相关全集：patches/ = 内核补丁/config（原 patches/ 迁入，旧路径 symlink 兼容）；cache/、tmp/ 项目内忽略

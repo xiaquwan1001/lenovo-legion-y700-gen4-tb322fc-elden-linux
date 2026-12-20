@@ -2,11 +2,11 @@
 
 > **★镜像件口径（2026-11-11 回填，`archive/20261219-reports-old/project-audit-20261111.md` §1）**：本节各历史块里提到的
 > `out/r21-sbstop-p*/uefi-preamble*-r1.img` 等件**已于 2026-11-10「发送清理」会话删除**（释放 7.39 GiB），
-> 同批 `out/boot-elden-*.img` 多数只剩同名 `.manifest`（2026-11-05 `out/` 归档 + 11-10 清理）
+> 同批 `out/boot-elden-*.img` 多数只剩同名 `.manifest`
 > ⇒ 这些路径一律以「`out/<件名>.manifest` + `versions/vk-kernel-identity.tsv` + 对应会话记录」为证据，
 > 配方/补丁在 `patches/`（UEFI 系在 `patches/uefi/`）。别再按块内原路径找件。
 
-### 沿革索引（2026-10-30 → 2026-11-10；49 个历史块，原文已全部下沉）
+### 沿革索引
 
 > **块号约定**：`NN` ⇔ `sessions/2026-11-13-TASKS5沿革-NN.md`（37 块，一块一文件）；其余块在表内直写路径。
 > **2026-11-19 搬家**（`archive/20261219-reports-old/doc-slim-plan-20261118.md` §3 C3）：最后 12 个仍带**内联正文**的块逐字搬到 `sessions/2026-11-19-TASKS5内联块下沉.md`；下方表只留「日期 → 要点 → 全文」。
@@ -23,7 +23,7 @@
 | 2026-11-04 | 29、30 + 4 块 | 路线 D（FV 内 `LinuxLoader` 没人启动）；DXE 全走完/UFS 枚举成功但无 ESP；ramoops 主机可读判据；DxeCore 真进场 / 从未被启动；载荷被执行 → PrePi → DXE | `sessions/2026-11-13-TASKS5沿革-{29,30}.md` + `sessions/2026-11-04-UEFI-DXE走完到BDS之后的handoff.md` + `sessions/2026-11-04-UEFI载荷首次被执行.md` + `sessions/2026-11-19-TASKS5内联块下沉.md` |
 | 2026-11-02 | 31 | UEFI「载荷到底有没有被执行」四臂判别，全部为 0 + 更正一条错判 | `sessions/2026-11-13-TASKS5沿革-31.md` |
 | 2026-11-01 | 归档 §1–§3 | 判据纠正（「交棒条件」是 header 产物、7 发载荷从未执行）；槽位正常启动 → 只进 fastboot；EDL `peek` 本机不可用（改切断回落+回读） | `sessions/2026-11-02-UEFI历史块归档.md` §1–§3 |
-| 2026-10-31 | 归档 §4–§8、32–36 | 暂停深入（用户裁决）；控制组+R2 / R1 / 四通道 / 2×2 补全（多数已按 `PITFALLS #480–#482` 作废）；启动提速 net-selfheal；三封回信 + wl2868c v4；四 lane 轮（vk183）；阻塞项 lane | `sessions/2026-11-02-UEFI历史块归档.md` §4–§8 + `sessions/2026-11-13-TASKS5沿革-{32..36}.md` + `sessions/2026-11-19-TASKS5内联块下沉.md` |
+| 2026-10-31 | 归档 §4–§8、32–36 | 暂停深入；控制组+R2 / R1 / 四通道 / 2×2 补全（多数已按 `PITFALLS #480–#482` 作废）；启动提速 net-selfheal；三封回信 + wl2868c v4；四 lane 轮（vk183）；阻塞项 lane | `sessions/2026-11-02-UEFI历史块归档.md` §4–§8 + `sessions/2026-11-13-TASKS5沿革-{32..36}.md` + `sessions/2026-11-19-TASKS5内联块下沉.md` |
 | 2026-10-30 | 37 | 新增待办与并行安排 | `sessions/2026-11-13-TASKS5沿革-37.md` |
 
 ### 1. 待调查（Open questions，按优先级）
@@ -43,14 +43,14 @@
 | **Q31** | ✅ 已结（原文逐字下沉 → `TASKS/sessions/2026-12-15-§5已结Q行下沉.md`；证据/报告指针随原文） | — | — | — |
 | **Q1** | **容器内的 GMS 身份 / Play Integrity / Widevine 能做到哪一级**（不作猜测，先取证） | 决定 G2 兼容上限与是否需要 VM/换路线 | 复现三条社区做法各一次（只变一个变量）：① Waydroid + GApps；② 未认证设备注册；③ Widevine L3 注入。**本机取证**：GMS 登录 ✅、Google 连通 ✅、**Widevine 不存在**（只有 ClearKey）、`build=test-keys/userdebug` ⇒ 不加对策 PI device 必失败；STRONG **结构性否证**（无 TEE、keymaster 4.0 软实现）。**★2026-11-10 书面收口 = `archive/20261219-reports-old/c3-pi-tiers-closeout-20261110.md`**（三档结论 / 结构性否证三条 / 换路线净增益 0 / 唯一剩余动作 = 一次 SPIC 回包） | **C3**；社区侧与逐轮证据 → `TASKS/sessions/2026-11-14-TASKS-5-Q行沿革下沉.md` §Q1、`TASKS/sessions/2026-11-06-TASKS行411-Q1.md` |
 | Q2 | ✅ 已结（原文逐字下沉 → `TASKS/sessions/2026-12-15-§5已结Q行下沉.md`；证据/报告指针随原文） | — | — | — |
-| Q3 | **droidloom**（Linux 原生跑 Android 应用，Wayland 直出窗口）在 arm64 宿主是否可用 | 形态优于容器（无需 Android 镜像） | **结论：维持「只跟踪」**（2026-11-11 口径，三次复核逐版收窄）：① 上游自修订 27 起**有 aarch64 包**（最新 `0.1.0-30`）⇒ 自构建不再是唯一路径；② 合成器门槛只剩 `wp_linux_drm_syncobj_manager_v1`（phoc 补丁 + aarch64 二进制已在 `out/phoc-syncobj-arm64-20261111/phoc`）；③ 内核前置已通（`vk187b` 上机 nftables，`ready=True blockers=0`）；④ **L1–L4 全绿**（`vk187b` 上 applications 列出 2 个 Android 应用、Settings 上屏 = 用户目视）；⑤ 身份/完整性上游明确免责 ⇒ 对 G2 硬验收**无净增益**（五维：可用性 1/5、图形 2/5、输入 2/5、音频 3/5、身份 0/5）。复启判据 = R1 受阻或需要「无 Android 镜像」形态 | 逐轮证据 → `TASKS/sessions/2026-11-14-TASKS-5-Q行沿革下沉.md` §Q3、`archive/20261219-reports-old/droidloom-feasibility-20261108.md`、`archive/20261219-reports-old/droidloom-l2-phoc-syncobj-20261111.md`、`TASKS/sessions/2026-11-11-droidloom-L3-上机打通.md`；**C12** |
+| Q3 | **droidloom**（Linux 原生跑 Android 应用，Wayland 直出窗口）在 arm64 宿主是否可用 | 形态优于容器（无需 Android 镜像） | **结论：维持「只跟踪」**：① 上游自修订 27 起**有 aarch64 包**（最新 `0.1.0-30`）⇒ 自构建不再是唯一路径；② 合成器门槛只剩 `wp_linux_drm_syncobj_manager_v1`（phoc 补丁 + aarch64 二进制已在 `out/phoc-syncobj-arm64-20261111/phoc`）；③ 内核前置已通（`vk187b` 上机 nftables，`ready=True blockers=0`）；④ **L1–L4 全绿**（`vk187b` 上 applications 列出 2 个 Android 应用、Settings 上屏 = 用户目视）；⑤ 身份/完整性上游明确免责 ⇒ 对 G2 硬验收**无净增益**（五维：可用性 1/5、图形 2/5、输入 2/5、音频 3/5、身份 0/5）。复启判据 = R1 受阻或需要「无 Android 镜像」形态 | 逐轮证据 → `TASKS/sessions/2026-11-14-TASKS-5-Q行沿革下沉.md` §Q3、`archive/20261219-reports-old/droidloom-feasibility-20261108.md`、`archive/20261219-reports-old/droidloom-l2-phoc-syncobj-20261111.md`、`TASKS/sessions/2026-11-11-droidloom-L3-上机打通.md`；**C12** |
 | Q4 | **无 KVM 前提下 VM 路线值不值得投**（**书面评估已完成 2026-10-02**，结论见 TASKS C8） | 决定要不要开第二条腿 | 结论：**维持低优先**。① 设备侧 KVM 不可达（XBL 在 secure-boot 链内加载 hyp，主线 `-el2.dtb` overlay 只适用 Qualcomm dev kit，ABL 重签救不了——hyp 加载点在 ABL 上一级）；② 独立 gunyah 驱动（v17）未进主线（本地 7.2 树 `drivers/virt/` 无 gunyah 目录）；③ 唯一新路线 = KVM-in-EL1+Gunyah backend（RFC 00/34，Linaro，2025-04，配 `qemu-for-gunyah`），WIP（pinned pages/无 guest_memfd/禁 swap）。**决定性上机实验**：vk40 起机后 `dmesg \| grep -i gunyah`（本地 qcom_scm 已带 gunyah UUID 探测）——通则路线第一步成立，败则归档 | **C8**（🟡 书面结论已出；**2026-10-25 终结 = 不可行，见 §4 N2 终局裁决与 `archive/20261219-reports-old/gunyah-decision-20261025.md`**） |
-| **Q5** | **真 Android 对照基线**（一旦覆盖 a 槽就不可复得）：GMS 属性 8 段、Widevine 级别、7 颗传感器读数曲线、目标 App 行为 | 兼容层的"标准答案"，也是判定容器是否等价的尺子 | ✅ **主体已采（2026-10-11，U2 a 槽 stock，报告 `archive/20261219-reports-old/c0-android-baseline-20261011.md`）**：`getprop` 全量、Widevine **L1**（`dumpsys IDrmFactory/widevine`）、42 传感器清单、分区/包、AVF apex、账号（0）。**剩**：30 s 传感器 CSV、5 App 录屏（均为 App 行为项，与 root 无关）。**PI 判定不属本基线**（对象 = Waydroid 容器 → §2 C3）。U1 a 槽（stock+root）可另采；root 专属项已判定无产出、不补采（2026-10-13） | **G2/C0**；`backup/HA2EXB0E-16+512/c0-baseline/` |
-| Q6 | 兼容层验收的**量化判据**——**已定稿（2026-10-02，A15）**：10 条用例+阈值见 `README.md §6` §5 | 避免"看起来能用"的自欺 | 上机后按用例表逐条实测打分（打分模板同处） | **C9**（模板就绪） |
+| **Q5** | **真 Android 对照基线**（一旦覆盖 a 槽就不可复得）：GMS 属性 8 段、Widevine 级别、7 颗传感器读数曲线、目标 App 行为 | 兼容层的"标准答案"，也是判定容器是否等价的尺子 | ✅ **主体已采（2026-10-11，U2 a 槽 stock，报告 `archive/20261219-reports-old/c0-android-baseline-20261011.md`）**：`getprop` 全量、Widevine **L1**（`dumpsys IDrmFactory/widevine`）、42 传感器清单、分区/包、AVF apex、账号（0）。**剩**：30 s 传感器 CSV、5 App 录屏（均为 App 行为项，与 root 无关）。**PI 判定不属本基线**（对象 = Waydroid 容器 → §2 C3）。U1 a 槽（stock+root）可另采；root 专属项已判定无产出、不补采 | **G2/C0**；`backup/HA2EXB0E-16+512/c0-baseline/` |
+| Q6 | 兼容层验收的**量化判据**——**已定稿**：10 条用例+阈值见 `README.md §6` §5 | 避免"看起来能用"的自欺 | 上机后按用例表逐条实测打分（打分模板同处） | **C9**（模板就绪） |
 | Q7 | ✅ 已结（原文逐字下沉 → `TASKS/sessions/2026-12-15-§5已结Q行下沉.md`；证据/报告指针随原文） | — | — | — |
 | Q8 | ✅ 已结（原文逐字下沉 → `TASKS/sessions/2026-12-15-§5已结Q行下沉.md`；证据/报告指针随原文） | — | — | — |
 | Q9 | ✅ 已结（原文逐字下沉 → `TASKS/sessions/2026-12-15-§5已结Q行下沉.md`；证据/报告指针随原文） | — | — | — |
-| **Q15** | **解锁 U2 的两个不可逆代价**：① Widevine **L1→L3**（现 `sys.lenovo.widevine_security_level=L1`，属 TEE 内密钥，社区主流案例为永久降级）——它正是 Q1/Q5 容器侧 DRM 上限的「标准答案」；② 保修 + FOTA。**两台单元现均已解锁**（U1 2026-08-16 / U2 2026-10-03；U2 实机现 `flash.locked=0`） | 先拍基线再解锁，否则事后无法对照；且影响 G2 的 U5 用例上限 | ✅ **已执行（2026-10-03）**：`scripts/bl-preunlock-evidence.sh HA2EXB0E` → `backup/HA2EXB0E-16+512/pre-unlock/`（getprop 全量/by-name/传感器清单/settings/Widevine=L1 + SHA256SUMS）；解锁后重测同一项做对照 | **G1-0**、Q1/Q5 |
+| **Q15** | **解锁 U2 的两个不可逆代价**：① Widevine **L1→L3**（现 `sys.lenovo.widevine_security_level=L1`，属 TEE 内密钥，社区主流案例为永久降级）——它正是 Q1/Q5 容器侧 DRM 上限的「标准答案」；② 保修 + FOTA。**两台单元现均已解锁**（U1 2026-08-16 / U2 2026-10-03；U2 实机现 `flash.locked=0`） | 先拍基线再解锁，否则事后无法对照；且影响 G2 的 U5 用例上限 | ✅ **已执行**：`scripts/bl-preunlock-evidence.sh HA2EXB0E` → `backup/HA2EXB0E-16+512/pre-unlock/`（getprop 全量/by-name/传感器清单/settings/Widevine=L1 + SHA256SUMS）；解锁后重测同一项做对照 | **G1-0**、Q1/Q5 |
 | **Q32** | ✅ 已结（原文逐字下沉 → `TASKS/sessions/2026-12-15-§5已结Q行下沉.md`；证据/报告指针随原文） | — | — | — |
 | ~~**Q16**~~ | ✅ 已结（原文逐字下沉 → `TASKS/sessions/2026-12-15-§5已结Q行下沉.md`；证据/报告指针随原文） | — | — | — |
 | ~~**Q18**~~ | ✅ 已结（原文逐字下沉 → `TASKS/sessions/2026-12-15-§5已结Q行下沉.md`；证据/报告指针随原文） | — | — | — |
@@ -80,10 +80,10 @@
 | 缺口 | 类别 | 补救路径 | 关联 |
 |---|---|---|---|
 | ~~TF 卡间歇写丢失~~ | ✅ 已定性（新卡 3 轮零错误；旧卡废置） | 无（`patches/candidate-tf-*.patch` 保留备查，不实施） | G1-6 / Q10（已收口） |
-| 熄屏 × 相机共存 | ~~DT 电源域耦合~~ **更正：RPMh rail retention 档**（2026-10-23，已指名） | **已由上游 `skip retention by default` 解决（7.3 含）；日常线无需本地补丁、无需规避** | G1-33 / Q24 |
-| 进 GUI 后整机卡死（PITFALLS #106，10-05 两次 + 今日 1 次） | 未定性；**非 Q28 专属**（卡死那次桌面显示正常，用户 2026-10-09 确认）；APSS 硬看门狗被永久禁用 ⇒ 死挂不自复位，故一直抓不到栈 | **已常驻装弹**：`/etc/sysctl.d/99-freeze-trace.conf`（softlockup_panic+all_cpu_backtrace+panic=20+sysrq）+ `pstore-catch`（开机把 ramoops 归档到 `/var/log/pstore/`）⇒ 真实使用/压测中命中即自动 panic→暖复位→带回全 CPU 栈；压力器 `scripts/gui-stress.sh`（PATHCHECK=mdss vsync 增量，实测 6 s +319 才算有效样本）；首轮 60 轮合成负载压测**未复现**（峰值 66.1 ℃、load 1.8）⇒ 改靠常驻装弹在日常使用中等它自己撞 | — |
+| 熄屏 × 相机共存 | ~~DT 电源域耦合~~ **更正：RPMh rail retention 档** | **已由上游 `skip retention by default` 解决（7.3 含）；日常线无需本地补丁、无需规避** | G1-33 / Q24 |
+| 进 GUI 后整机卡死（PITFALLS #106，10-05 两次 + 今日 1 次） | 未定性；**非 Q28 专属**；APSS 硬看门狗被永久禁用 ⇒ 死挂不自复位，故一直抓不到栈 | **已常驻装弹**：`/etc/sysctl.d/99-freeze-trace.conf`（softlockup_panic+all_cpu_backtrace+panic=20+sysrq）+ `pstore-catch`（开机把 ramoops 归档到 `/var/log/pstore/`）⇒ 真实使用/压测中命中即自动 panic→暖复位→带回全 CPU 栈；压力器 `scripts/gui-stress.sh`（PATHCHECK=mdss vsync 增量，实测 6 s +319 才算有效样本）；首轮 60 轮合成负载压测**未复现**（峰值 66.1 ℃、load 1.8）⇒ 改靠常驻装弹在日常使用中等它自己撞 | — |
 | 面板 init 间歇失败（只有背光） | 收窄：**只有开机首次 modeset 触发**（80 轮 DPMS 上电循环 0 命中）；机制候选=首次上电被吞错 + ABL 遗留态（`research-q28-dpu-powerup-race` / `2026-10-09-Q28-密集复现与vk74`） | ~~温启跑 vk74~~ **已作废（2026-11-13 对账：Q28 已结项、运营线 vk152 起 8/8 无坏发 ⇒ 本行不作待办）**；历史二分见 `archive/topics/` | Q28 |
-| WiFi 到可用 | ✅ 已关闭（2026-10-10 用户确认正常） | —（历史假设：版本/DTB 增量，见 Q26） | Q26 ✅ |
+| WiFi 到可用 | ✅ 已关闭 | —（历史假设：版本/DTB 增量，见 Q26） | Q26 ✅ |
 | SLPI 7 传感器（Linux 侧原生） | AP 侧无总线，需 QRTR + `qcom_smgr` 栈 | 可选自研（路线见 G1-34，未开工）；**G2 侧不等它**——走容器虚拟传感器（§6 §2①） | G1-34 |
 | 温控 OEM 层（`lenovo,sys-temp`/BCL/QMI cooling） | 厂商私有 | 通用 thermal 框架已给 4 级 trip；长负载（≥2 h）复核壳温/限频层级 | G1-8 / Q12 |
 | TEE/SPU/hw-fence/Gunyah/PMIH010x/BCL/FM/ST54 | 私有或无源码 | 明确不投入 | ✗ 结案 |
@@ -108,12 +108,12 @@
 
 | 风险 | 概率/影响 | 缓解 |
 |---|---|---|
-| ~~解锁 U2 = 永久失去 Widevine L1 / 保修 / FOTA（全项目唯一 locked 单元）~~ **已解锁（2026-10-03），本条关闭**；残余 = 新单元若在 1.5.x 上试解锁会白跑一轮 | 低 / 中 | 解锁前 locked 基线已入库（`backup/HA2EXB0E-16+512/pre-unlock/`，Widevine=L1 已记）；G2 的 U5 用例按 L3 上限做预期 |
-| 1.5.10.259 屏蔽解锁指令导致白跑一轮 | ~~低/低~~ **已发生（2026-10-03）** | 已由全量降级 1.1.11.073 解决（G1-0 已关闭）；**以后新单元直接判版本门→降级，不再在 1.5.x 上试解锁**（`RUNBOOK` §0.5）。注：U2 现态已回 **259 + unlocked**（2026-10-03 实机核验） |
+| ~~解锁 U2 = 永久失去 Widevine L1 / 保修 / FOTA（全项目唯一 locked 单元）~~ **已解锁，本条关闭**；残余 = 新单元若在 1.5.x 上试解锁会白跑一轮 | 低 / 中 | 解锁前 locked 基线已入库（`backup/HA2EXB0E-16+512/pre-unlock/`，Widevine=L1 已记）；G2 的 U5 用例按 L3 上限做预期 |
+| 1.5.10.259 屏蔽解锁指令导致白跑一轮 | ~~低/低~~ **已发生** | 已由全量降级 1.1.11.073 解决（G1-0 已关闭）；**以后新单元直接判版本门→降级，不再在 1.5.x 上试解锁**（`RUNBOOK` §0.5）。注：U2 现态已回 **259 + unlocked** |
 | 覆盖 a 槽后强检测/银行类 App 完全不可用 | 中 / 中 | Q5 先取证；保留 stock + EDL 恢复；容器不行就换路线而不是硬扛 |
 | GPT 手术/回收分区写坏 LUN0 | 低 / **高** | 手术前**分区镜像备份（三选一：设备侧 `dd` / 线刷包解出 / **EDL 读回**；本 ABL 无 `fastboot fetch`，#290；**EDL 工具链与 loader 见 `RESOURCES/README.md` §2.1（其能力限制：本机 loader 不放行 `peek`，`PITFALLS #486`）**）** + GPT 双表 dump + EDL 包在手；只写主/备表两处；写后读回校验 |
 | 设备热失控（曾 103 °C） | 低 / 高 | 分级 trips 已在线；压测必带 `thermal-watch`，超 90 °C 自动降级 |
-| ~~空闲熄屏→重启（U2 实测）~~ **已关闭（2026-10-24 用户裁决：不值得取证）**：日常线（7.3 血统）免疫，Q24 只读 §5 | 低 / 低 | 禁止空闲熄屏（`idle-delay=0` 或 phosh caffeine 常开）作为临时规避，并把它写进 `start-desktop.sh`（已删）/rootfs 归档；根治前 **不要**在不可回滚的持久系统上做熄屏实验（详见 `archive/topics/复盘-2026-10-03-持久化与睡眠.md`） |
+| ~~空闲熄屏→重启（U2 实测）~~ **已关闭**：日常线（7.3 血统）免疫，Q24 只读 §5 | 低 / 低 | 禁止空闲熄屏（`idle-delay=0` 或 phosh caffeine 常开）作为临时规避，并把它写进 `start-desktop.sh`（已删）/rootfs 归档；根治前 **不要**在不可回滚的持久系统上做熄屏实验（详见 `archive/topics/复盘-2026-10-03-持久化与睡眠.md`） |
 | **未验证内核增量（vk34 之后）** | 已发生 / 中（风险已降级） | 2026-10-03 二分只能说明「vk34→vk40 叠加体内有回归」；**熄屏复位的真因后续定为单模块 `cambistmclkcc-sm8750` × DT 电源域（不在那 5 文件内）**，见 Q24。残留风险 = vblank/PPM 计数回归未复核（G1-23）|
 | 边充边跑掉电（PMIC 默认 100 mA） | 中 / 中 | 上机前 `charge-ctl.sh`（已删） 拉满输入电流；长任务挂充电器并监控 |
 | 单一路线依赖（只押 Waydroid） | 中 / 中 | 保留 redroid 作 R1' 备胎（本文 §6 §0） |

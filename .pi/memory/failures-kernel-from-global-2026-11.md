@@ -1,4 +1,4 @@
-# y700-elden — 从全局记忆下沉的内核/设备条目（2026-11-28 审查 lane M2）
+# y700-elden — 从全局记忆下沉的内核/设备条目
 
 > 来源：`~/.pi/agent/memory/failures-{build,gateway,git}.md` 中判定为 y700 内核/设备专属的条目，2026-11-28 原样（或合并后）搬到此处；全局文件原位只留指针。
 > 目标仓已有等价记录的条目（vermagic / UTS / kexec / cdsp / boot.img）未重复搬入，只搬判据不重复的。
@@ -24,11 +24,11 @@
 
 ---
 
-内核模块交叉编译铁律（指针，2026-12-03 跨文件去重）：`make modules_prepare` / `make <module>.ko` 必须带 `ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-`（或 source `scripts/env-build.sh`）；漏了按 HOST x86 跑，**静默**把 `.config` 覆盖为 x86 默认（sha a383cdb9→5dee2b27、`asm/compiler.h` 缺失、后续模块编译全废）。完整条目（含恢复法与 vk81/82/83 历史教训）在 `failures-kernel-misc.md`，本文件不再重复正文。
+内核模块交叉编译铁律（指针，2026-12-03 跨文件去重）：`make modules_prepare` / `make <module>.ko` 必须带 `ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-`（或 source `scripts/env-build.sh`）；漏了按 HOST x86 跑，**静默**把 `.config` 覆盖为 x86 默认（sha a383cdb9→5dee2b27、`asm/compiler.h` 缺失、后续模块编译全废）。完整条目（含恢复法与 vk81/82/83 历史教训）在 `failures-kernel-misc.md`正文。
 
 ---
 
-→ 「CONFIG_ARCH_QCOM 守卫是否过时」两说已实测合一，正文在 `failures-kernel-misc.md` 同名条（2026-12-03）：实测否定「本树该符号不存在/已改名、守卫误报」——现役日常树 `build/replay-20261129/pristine-7.3.6` 里 `arch/arm64/Kconfig.platforms:326` 有唯一 1 处定义、`.config:380` = `CONFIG_ARCH_QCOM=y`，`scripts/build-kernel.sh:124` 守卫正常通过；「olddefconfig 会丢 QCOM 子树」是真的（2026-10-07 实测 + vk81/82/83 死内核 + `apply-kernel-fragment.sh` 的 repin/回滚守卫）。判据命令、恢复源（`config-before-fragment-*.bak` / 与 manifest `config_sha256` 对齐的 `.config.old` / 镜像 `extract-ikconfig`）与 `LOCALVERSION` 中缀细节见该条，本文件不重复正文。 — Failed: 原「守卫 grep 过期，误判合法 config 为损坏」的定性已被 2026-12-03 实测推翻（见 `failures-kernel-misc.md`）
+→ 「CONFIG_ARCH_QCOM 守卫是否过时」两说已实测合一，正文在 `failures-kernel-misc.md` 同名条：实测否定「本树该符号不存在/已改名、守卫误报」——现役日常树 `build/replay-20261129/pristine-7.3.6` 里 `arch/arm64/Kconfig.platforms:326` 有唯一 1 处定义、`.config:380` = `CONFIG_ARCH_QCOM=y`，`scripts/build-kernel.sh:124` 守卫正常通过；「olddefconfig 会丢 QCOM 子树」是真的（2026-10-07 实测 + vk81/82/83 死内核 + `apply-kernel-fragment.sh` 的 repin/回滚守卫）。判据命令、恢复源（`config-before-fragment-*.bak` / 与 manifest `config_sha256` 对齐的 `.config.old` / 镜像 `extract-ikconfig`）与 `LOCALVERSION` 中缀细节见该条正文。 — Failed: 原「守卫 grep 过期，误判合法 config 为损坏」的定性已被 2026-12-03 实测推翻（见 `failures-kernel-misc.md`）
 ---
 
 内核探针写 `pll->pll_base` 会编译失败：`struct dsi_pll_7nm` 没有 `pll_base` 成员（3.93s 即 `error: 'struct dsi_pll_7nm' has no member named 'pll_base'`，只影响 dsi_phy_7nm.o）。正确写法 `pll->phy->pll_base`（`dsi_7nm_phy_enable()` 里只有 `phy`/`base`）。改完需 `--amend` 重提交再增量构建，否则 UTS 带 -dirty。
@@ -43,7 +43,7 @@ kernel 构建脚本里 `git checkout <branch>` 后直接 `git apply <patch>` 会
 
 ---
 
-构建配对的「单变量」内核臂时，三条约束缺任一条结果即不可信（2026-10-11 实锤）：① config 必须 pin 到指定 sha（build 前 `cp patches/config-before-fragment-20261004-155410.bak linux/.config` 并校验 sha256；否则 .config 漂移如 c1 fragment 会混入）；② patch 必须 commit 到独立分支（工作树留未提交改动会让 setlocalversion 追加 `-dirty`，vermagic 不匹配）；③ `git checkout <branch>` 前先 `git checkout -- .` 清残留 tracked 改动，否则 patch apply 失败。另有 ccache 陷阱：`scripts/env-build.sh` 必须 source 不能执行（历史教训：各 build 脚本各自设 CROSS_COMPILE 导致「装了 ccache 但 0 GiB 缓存」）。
+构建配对的「单变量」内核臂时，三条约束缺任一条结果即不可信：① config 必须 pin 到指定 sha（build 前 `cp patches/config-before-fragment-20261004-155410.bak linux/.config` 并校验 sha256；否则 .config 漂移如 c1 fragment 会混入）；② patch 必须 commit 到独立分支（工作树留未提交改动会让 setlocalversion 追加 `-dirty`，vermagic 不匹配）；③ `git checkout <branch>` 前先 `git checkout -- .` 清残留 tracked 改动，否则 patch apply 失败。另有 ccache 陷阱：`scripts/env-build.sh` 必须 source 不能执行（历史教训：各 build 脚本各自设 CROSS_COMPILE 导致「装了 ccache 但 0 GiB 缓存」）。
 
 ---
 
@@ -57,7 +57,7 @@ kernel 构建脚本里 `git checkout <branch>` 后直接 `git apply <patch>` 会
 
 ---
 
-mdt_loader 的单文件 vs split 固件格式差异（2026-10-07 分析）：单文件 cdsp_dtb.mbn（36664 B）与 vendor split 合并（37900 B）不同——ELF 的 metadata segment（ph2，3896 B 起始）内容不同（first diff at 200），且单文件 ph1 载荷比 split b01 多 104 字节。ELF header 层（phnum/phoff/phdr）两者一致。⇒ 单文件版与 split 版非同一构建的等同物，判 PAS id 时不能默认二者互换。
+mdt_loader 的单文件 vs split 固件格式差异：单文件 cdsp_dtb.mbn（36664 B）与 vendor split 合并（37900 B）不同——ELF 的 metadata segment（ph2，3896 B 起始）内容不同（first diff at 200），且单文件 ph1 载荷比 split b01 多 104 字节。ELF header 层（phnum/phoff/phdr）两者一致。⇒ 单文件版与 split 版非同一构建的等同物，判 PAS id 时不能默认二者互换。
 
 ---
 
@@ -65,7 +65,7 @@ mdt_loader 的单文件 vs split 固件格式差异（2026-10-07 分析）：单
 
 ---
 
-WiFi 掉线归因纪律（2026-10-06 验证，两条合并）：① 第一现场是 `iw station dump` 的 `beacon rx` 与 `connected time`；只看 `lost`/`deauthenticating` 计数会误判已修复——关掉驱动 connection_loss_work 的拆链路径后 `lost` 归零，但 mac80211 的 AP-probe 超时立刻接手（该路径不发 deauth、不打印 lost），掉线节奏与关联寿命不变。② 排查同 UTS 串的候选内核是否真启动，必须看 `uname -v` 的编译时间戳（`#2 SMP PREEMPT Tue Oct  6 19:18:07 CST 2026`），`uname -r` 相同不代表跑同一构建。③ `debug_mask=2` 会把 ring buffer 冲爆、差分计数变负。④ 被动扫描（passive scan）可定案 AP 无辜：黑屏窗口内 P40 命中 1、扫描 0 BSS / rc=240 ⇒ 射频路径本身在坏。⑤ PS on/off、持续流量、换 AP（ustcnet 开放 AP 仍复现）、清掉全部 interloper 单变量均已排除。 — Failed: 归因与证据纪律
+WiFi 掉线归因纪律：① 第一现场是 `iw station dump` 的 `beacon rx` 与 `connected time`；只看 `lost`/`deauthenticating` 计数会误判已修复——关掉驱动 connection_loss_work 的拆链路径后 `lost` 归零，但 mac80211 的 AP-probe 超时立刻接手（该路径不发 deauth、不打印 lost），掉线节奏与关联寿命不变。② 排查同 UTS 串的候选内核是否真启动，必须看 `uname -v` 的编译时间戳（`#2 SMP PREEMPT Tue Oct  6 19:18:07 CST 2026`），`uname -r` 相同不代表跑同一构建。③ `debug_mask=2` 会把 ring buffer 冲爆、差分计数变负。④ 被动扫描（passive scan）可定案 AP 无辜：黑屏窗口内 P40 命中 1、扫描 0 BSS / rc=240 ⇒ 射频路径本身在坏。⑤ PS on/off、持续流量、换 AP（ustcnet 开放 AP 仍复现）、清掉全部 interloper 单变量均已排除。 — Failed: 归因与证据纪律
 
 ---
 
@@ -99,7 +99,7 @@ build-manifest.sh 的 `kernel_sha256`/`kernel=` 记录的是 linux/ 树的 Image
 
 ---
 
-C0 真 Android 基线的 root 专属项（backup/HA2EXB0E-16+512/c0-baseline/，U2 a 槽未 root）实测现状：`/proc/partitions` = Permission denied（但 `/dev/block/by-name/` 120 项可采，已作块设备证据）；`dumpsys drm` = Can't find service: drm；`sensor-list.txt` 可采（42 传感器，含 icm4x6xa 等）；packages.txt 322 行、getprop-all.txt 1052 行已采。（2026-12-03 核：原文「⇒ U1（stock+root）补采的候选项 = /proc/partitions 全表 + 受保护 dumpsys（drm 等）」已过时——root 专属项于 2026-10-13 裁决**不补采**，见 `archive/20261219-reports-old/c0-android-baseline-20261011.md` 第 4 条（块设备映射由 by-name.txt 120 条覆盖、dumpsys drm 实测无服务对象、原厂件可离线取自 backup/stock-259/、含 /persist 的 21 个设备独有分区已由 EDL 提取）；C0 剩余项只有 30s 传感器 CSV 与 5 个目标 App 录屏。本条只保留采集现状数字作参考，勿再当待办。）
+C0 真 Android 基线的 root 专属项（backup/HA2EXB0E-16+512/c0-baseline/，U2 a 槽未 root）实测现状：`/proc/partitions` = Permission denied（但 `/dev/block/by-name/` 120 项可采，已作块设备证据）；`dumpsys drm` = Can't find service: drm；`sensor-list.txt` 可采（42 传感器，含 icm4x6xa 等）；packages.txt 322 行、getprop-all.txt 1052 行已采。补采的候选项 = /proc/partitions 全表 + 受保护 dumpsys（drm 等）」已过时——root 专属项于 2026-10-13 裁决**不补采**，见 `archive/20261219-reports-old/c0-android-baseline-20261011.md` 第 4 条（块设备映射由 by-name.txt 120 条覆盖、dumpsys drm 实测无服务对象、原厂件可离线取自 backup/stock-259/、含 /persist 的 21 个设备独有分区已由 EDL 提取）；C0 剩余项只有 30s 传感器 CSV 与 5 个目标 App 录屏。本条只保留采集现状数字作参考，勿再当待办。）
 
 ---
 
@@ -111,7 +111,7 @@ C0 真 Android 基线的 root 专属项（backup/HA2EXB0E-16+512/c0-baseline/，
 
 ---
 
-在浅克隆（.git/shallow）的内核仓里不能 push/fetch bundle 或远端 refs（报 `shallow update not allowed`），但可以从本地 worktree fetch：`git fetch <worktree路径> refs/heads/<b>:refs/heads/replay/<b>` + tag。需要旧 tag 树时直接 `git worktree add build/<name> <tag>` 起本地工作树做差分，不必 push。取新 tag/ref 时另有形态：`拒绝 refs/tags/vkNN 因为浅克隆的根不允许被更新`。要真解浅化用 `git fetch --unshallow`（远端需允许）。项目内 `geekidos-linux` 的同类坑（worktree 差分实例）见 `failures-kernel-misc.md` 同名条目（2026-12-03 加互指）。
+在浅克隆（.git/shallow）的内核仓里不能 push/fetch bundle 或远端 refs（报 `shallow update not allowed`），但可以从本地 worktree fetch：`git fetch <worktree路径> refs/heads/<b>:refs/heads/replay/<b>` + tag。需要旧 tag 树时直接 `git worktree add build/<name> <tag>` 起本地工作树做差分，不必 push。取新 tag/ref 时另有形态：`拒绝 refs/tags/vkNN 因为浅克隆的根不允许被更新`。要真解浅化用 `git fetch --unshallow`（远端需允许）。项目内 `geekidos-linux` 的同类坑（worktree 差分实例）见 `failures-kernel-misc.md` 同名条目。
 
 ---
 
@@ -121,7 +121,7 @@ C0 真 Android 基线的 root 专属项（backup/HA2EXB0E-16+512/c0-baseline/，
 
 ---
 
-主机自编 HIDL/AIDL external camera service 的工具链坑（2026-10-18 实测，两条合并）：① `hidl-gen`（Ubuntu 包 10.0.0+r36-3.1build1）不能直接用 —— 动态依赖 android-lib{base,log,utils,cutils}，须把 .deb 解到同一 prefix（如 `~/.local/hidlgen`）并设 `LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu/android`；`-r` 必须写 `<pkg>:<path>`（android.hardware:hw-interfaces + android.hidl:libhidl/transport），否则报 'must contain :'；含图形/相机两个包时**只能一个 android.hardware 根**（拆成 android.hardware + android.hardware.graphics 报 conflicting package roots）；生成的头要循环跑到数量不再增长（本次 195 个）。② AIDL 必须用 AOSP prebuilts 的 `linux-x86/bin/aidl`（Debian 包太旧不认 `@VintfStability`，prebuilt 缺 libc++.so 时需自带），参数 `--structured --stability vintf`，生成头须落在 `aidl/` 子目录下（源码写 `#include <aidl/android/...>`）否则找不到。③ include 路径分片：`libhidl/base/include`（hidl/）、`libhidl/transport/include`（hidl/LegacySupport.h、HidlBinderSupport.h）、`system/libhwbinder/include`（hwbinder/）、`libfmq/base` + `libfmq/include`（fmq/）、`frameworks-native/libs/gralloc/types/include`（gralloctypes/Gralloc4.h）、`system-core/private/camera/include`（camera_metadata_hidden.h）、`frameworks/native/libs/{utils,nativebase,binder,ui,sync}`。④ 编译用 NDK r25c 的 clang（`--target=aarch64-linux-android33 -std=gnu++17 -fPIC`）；NDK zip 首次解压 bad CRC = 下载不完整，重下后 `unzip -t` 干净。⑤ 产出 = 5 个 aarch64 .so + external-service（17184 B）于 dl-cam/out-cam。⑥ 本机 PATH 里的 `d8` 是 D8 v0.0.1 假货（`d8 --version` 现查），编 dex 要用 AOSP build-tools 的。 — Failed: 自编 camera HAL 期间每一条都真实挡住过编译
+主机自编 HIDL/AIDL external camera service 的工具链坑：① `hidl-gen`（Ubuntu 包 10.0.0+r36-3.1build1）不能直接用 —— 动态依赖 android-lib{base,log,utils,cutils}，须把 .deb 解到同一 prefix（如 `~/.local/hidlgen`）并设 `LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu/android`；`-r` 必须写 `<pkg>:<path>`（android.hardware:hw-interfaces + android.hidl:libhidl/transport），否则报 'must contain :'；含图形/相机两个包时**只能一个 android.hardware 根**（拆成 android.hardware + android.hardware.graphics 报 conflicting package roots）；生成的头要循环跑到数量不再增长（本次 195 个）。② AIDL 必须用 AOSP prebuilts 的 `linux-x86/bin/aidl`（Debian 包太旧不认 `@VintfStability`，prebuilt 缺 libc++.so 时需自带），参数 `--structured --stability vintf`，生成头须落在 `aidl/` 子目录下（源码写 `#include <aidl/android/...>`）否则找不到。③ include 路径分片：`libhidl/base/include`（hidl/）、`libhidl/transport/include`（hidl/LegacySupport.h、HidlBinderSupport.h）、`system/libhwbinder/include`（hwbinder/）、`libfmq/base` + `libfmq/include`（fmq/）、`frameworks-native/libs/gralloc/types/include`（gralloctypes/Gralloc4.h）、`system-core/private/camera/include`（camera_metadata_hidden.h）、`frameworks/native/libs/{utils,nativebase,binder,ui,sync}`。④ 编译用 NDK r25c 的 clang（`--target=aarch64-linux-android33 -std=gnu++17 -fPIC`）；NDK zip 首次解压 bad CRC = 下载不完整，重下后 `unzip -t` 干净。⑤ 产出 = 5 个 aarch64 .so + external-service（17184 B）于 dl-cam/out-cam。⑥ 本机 PATH 里的 `d8` 是 D8 v0.0.1 假货（`d8 --version` 现查），编 dex 要用 AOSP build-tools 的。 — Failed: 自编 camera HAL 期间每一条都真实挡住过编译
 
 ---
 

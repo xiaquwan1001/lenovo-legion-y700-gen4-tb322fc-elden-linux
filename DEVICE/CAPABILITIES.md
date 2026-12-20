@@ -2,7 +2,7 @@
 
 > **口径**：一行 = 一个**硬件块**；五桶 = ①无驱动 ②有驱动未部署（CONFIG/DT/服务） ③未模块化（=m/=y 之争） ④未上游化（树外/未投） ⑤已达成。
 > **最后核实**：2026-11-27（vk189 / `7.3.1-debug-vk189-suspend` / Debian 13 磁盘根 + systemd）。
-> **真源（细节与逐条证据只在报告里，本文件不复述）**：
+> **真源（细节与逐条证据只在报告里）**：
 > - 驱动/DT 面 = `archive/20261219-reports-old/hw-capability-drivers-20261127.md`（vendor DT 枚举 × 主线对照 × 五桶）
 > - 固件面 = `archive/20261219-reports-old/hw-capability-firmware-20261127.md`（27 条请求路径 × 本机 × linux-firmware × 可否分发）
 > - 单元/镜像状态 = `DEVICE/README.md` §1.1/§1.2；任务台账 = `TASKS/GAPS.md`（Q34/Q36…）
@@ -75,7 +75,7 @@
 |---|---|
 | 相机被 `cam-mode-off` 主动卸载、`/dev/video*`=0 | **相机栈常驻**：cam 模块 10 个在 `lsmod`、17 video + 1 media、服务 disabled |
 | 「树内没有 st21nfca 驱动」 | **驱动在树**（`drivers/nfc/st21nfca/` 7 文件），缺的是 CONFIG + DT |
-| `aw99706` / `phy-nxp-ptn3222` 未上游 | **均已在 torvalds master**（2026-11-27 现取 200），④ 只剩本地 delta |
+| `aw99706` / `phy-nxp-ptn3222` 未上游 | **均已在 torvalds master**，④ 只剩本地 delta |
 | Q36「`/dev/video*` 零个 ⇒ 无硬件解码」 | 17 个 video **全是相机**；`dmesg\|grep -ci iris`=0 ⇒ iris 仍不可用，但**判据要换成 DT status + iris 日志** |
 | lane A 把 NFC 记为「桶② 有驱动未部署」 | **推翻**：本机**无 NFC 硬件**（`TASKS/G1.md` G1-10 = ❌，五条取证 + `PITFALLS #108`；vendor DT 里 `st21nfc` 是**总线 disabled 的共用模板**）⇒ 该行改 ❌，桶② 计数 7→6 |
 | CAPABILITIES 曾把 QCE 记为「桶② 未开 CONFIG」 | **降级**：上游 `CRYPTO_DEV_QCE` 明确 `depends on (BROKEN && ARCH_QCOM)`（`drivers/crypto/Kconfig:529`，注释写与 secure world 抢硬件）⇒ **真机开不出来**，属上游 BROKEN，不是我们的缺口（`archive/20261219-reports-old/capbatch-vk194-20261127.md` §0） |
@@ -112,6 +112,6 @@ bash scripts/check-doctor.sh
 | **SOCCOP remoteproc（`a3380000`）** | vendor 节点 `ok`，主线 `q6v5_pas` 只匹配 kaanapali/glymur | 无任何消费方（vendor 仅自用），投入产出为零 | 出现需要 SOCCOP 的用例 |
 | **vendor `bl@11`（i2c-backlight）/ `bias@3e`** | 两 compatible 在任何树都无匹配驱动 | 用途未知（无原理图/无用户），且背光实际走 `aw99706` 已工作 | 拿到原理图定位用途 |
 | **双口「长边数据 + 短边快充」** | 物理可行（短边 PD 单独插时 12.2 A / ≈46 W） | **被 ADSP 选口策略挡住**，AP 侧无控制面（`TASKS/GAPS.md` Q35 = 已判定不再投入） | ADSP 侧出现选口接口（vendor 新固件/上游 charger 链） |
-| **suspend 掉电率量化** | — | 2026-10-28 用户裁决：**最低优先、暂不排期**（不是否定可行性，是排序） | 有独立窗口时按 Q/T9 历史口径恢复 |
+| **suspend 掉电率量化** | — | **最低优先、暂不排期**（不是否定可行性，是排序） | 有独立窗口时按 Q/T9 历史口径恢复 |
 | **SLPI 传感器原生栈（G1-34）** | AP 侧无私有 I2C 总线，需 QRTR + `qcom_smgr` | 「可选自研、未开工」；**G2 不等它**（容器走虚拟传感器）。注：传感器出数已于 2026-11-27 用 ADSP SSC 路线拿到，本项只剩「原生栈」形态 | 真要脱离 ADSP 固件栈时 |
 | **温控 OEM 层（`lenovo,sys-temp`/BCL/QMI cooling）** | 厂商私有 | 通用 thermal 框架已给 4 级 trip（55 zone 在跑），只需长负载复核壳温 | 长负载实测出现限频/过热问题 |

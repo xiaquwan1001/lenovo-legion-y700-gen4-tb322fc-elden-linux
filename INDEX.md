@@ -1,249 +1,77 @@
-# 工作区索引 — TB322FC "elden"（SM8750P）固件与驱动研究
+# 工作区索引 — TB322FC "elden"（SM8750P）
 
-> **入口。** 新会话：**§0（现在一页）→ §2「入口阶梯」**（含时间序权重）→ 需要细节再进对应文档/专题档案。
-> **唯一入口 = 本文件**；根目录 = 入口 `INDEX.md` + 项目身份 `AGENTS.md` + 公开 `README`/`PROGRESS`（**公开门面，agent 默认不读**），**7 个角度文件夹**（`DEVICE/` `TASKS/` `RESOURCES/` `RUNBOOK-BRINGUP/` `PITFALLS/` `SESSIONS/` `HISTORY/`），各自 `README.md`（策展 SSOT）+ `sessions/`（会话进度）；标准见 §2。
-> 2026-10-03：git 纳管 + 文档收敛（12→6）；自检 `scripts/check-doctor.sh`；不再有 SQLite/生成物。
+新会话入口：先读 [`README.md`](README.md) → 本文件 §0「现在一页」→ 按需进角度文档。
 
-> **历次轮次日志（2026-11-29 → 2026-12-19）逐字下沉** → `TASKS/sessions/2026-12-08-INDEX轮次日志下沉.md` §A + `TASKS/sessions/2026-12-20-INDEX-s0历史下沉.md`（本文件 §0 只留 2026-12-20 进度总览；更早各轮不再进本文件）
+## 0. 现在一页
 
-> **📚 2026-12-05 全天轮次的逐轮叙事已逐字下沉**（原 `INDEX.md` 77–145 行）→ `archive/topics/INDEX-§0-20261205-轮次下沉.md`
-> （本仓内简称 **`INK-§0-20261205-轮次下沉`**＝第二十六轮 lane b 门 B4 的 grep 串，改名请同步 `gates/_common.sh`）；零删改，抽段区间 / sha 对 / 回滚见 `reports/doc-trim4-20261205.md`。当日读数查那里，**不要据此判现状**。
+核对日期：2026-12-20。细节与证据见 [`reports/progress-consolidated-20261220.md`](reports/progress-consolidated-20261220.md)。
 
-## 0. 现在一页（**唯一的状态入口**；核对日期：2026-12-20（CST 晚，第 145 轮））
-
-> **进度总览（按路线，2026-12-20；细节与证据 = `reports/progress-consolidated-20261220.md`）**
-> ① **设备/根**：在线（Linux）**vk212**（`uname -r`=`7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`）；根 = Debian **forky/sid**（`/dev/sda17` 189G/7.5G，**1082** 包；`systemctl --failed`=**0**）；桌面 = sid 官方 phoc/phosh 0.59.0（fork 5 件 manifest 未覆盖）；**传感器 12-20 已恢复**（G4/G5 PASS，`elden-sensorspd` active、三属性 true）但 `iio-sensor-proxy` 18:56 **SEGV**（待办 B34）、`hexagonrpcd*` masked；`qcom/vpu/vpu35_p4.mbn` 已恢复（firmware-audit **120/120**）；`adb` 仅他人机 P40、fastboot 空。新根来源/构建记录 `[未证实]`。
-> ② **G1 主线 Linux + 上游化**：G1 封账快照 **36/38**（2026-12-08 历史）；已合入/取件 = M3-DTS 板 DTS+binding、M6 DSI-PHY v3、M10 ADSP non-secure、P3 gamma LUT、aw88461 v3、coresight modules；在飞 = aw88461 v2（12-20 **12/12 已发**）、wcn7861-bt v5、M8 mdss v9（备料复核 P1=1 待修）、dwc3 v18（host-role 实测 **PASS**，待投）、elden-dts v13（排 **12-21**）、q6apm（**12-22**）、pstore ping（**12-23**）、battmgr ping（**12-24**）、aw86927 v5、T140 复核 OK-with-notes（P1=3 待修）；撤回/已裁见 `TASKS/UPSTREAM.md` §7。
-> ③ **G2 安卓容器 / 安卓线**：droidloom 67 曾在旧 Denial 根通过；现根未装 droidloom（`droidloomd`=inactive、无 package）。安卓 a 槽 E-H 根因 = 原厂 super 内 `com.android.ondevicepersonalization.capex` 损坏 → 下一步 E-I 换完好 capex（未做）；Limbus root 目标仍卡 a 槽；五条 E 门 = plan-only（cpg 41/41 登记，生产接线 **0**）。
-> ④ **G3 x86/Steam**：现无可用运行环境；历史 Alpine PoC / Debian sid 原生 Steam 到登录界面 / Denial box64 0.3.4 到 `WaitingForCredentials` 均已存档；Steam 登录 = 人工门。
-> ⑤ **phosh+mobian 桌面**：12-19 晚已建 Debian sid 新根（开发环境 32/32、failed=0）；待办 = fork 5 件 manifest 覆盖、`topbar-color` 标定（**取证窗已建、3.0G 半成品已不存在**，见 `reports/human-decisions-20261220.md`）；上游 = phosh!2005 推 `80d0a9aa` 被 guidog **unapproved**（12-20 11:37Z）⇒ **已回帖 note `2972021`、不回退**、pms #26 已开 Draft MR **!418**（guidog 9 条初评，peer 处理）、phosh#1378 **走正路（方案①）已撤回追加评论**、stevia#131 **已由 guidog 自关 + 我方回帖 `2972063`**、phoc!829 等 #437/#343、phosh!1563 已停（诚实快照=`reports/upstream-guidog-feedback-20261220.md`）。
-> ⑥ **Denial Mobile 线**：12-19 17:0x 收束停止推进（未 push）；Step2 挂死已排除 handoff/pstore/arm-smmu 单因；Denial 根备份双份存档；7 issues 已提、PR 备料本地留档。
-> ⑦ **用户态上游/其他**：wayland-protocols #343 已在 issue 留极短评论 `3869271` + 最小 draft patch 附件（fork 被 fd.o `projects_limit=0` 阻塞）；scanner 已本地升 1.26.0；GTK GDK nav 补丁本地；ATL !376/!377、droidloom v67、hexagonrpc PR #31（12-20 两修上机验证）、audioreach-topology PR #99、Mobian #61 现态见 `reports/maintainer-mail-userland-20261220.md`；内核维护者新回复见 `reports/maintainer-mail-kernel-20261220.md`。
-> ⑧ **外发/邮件线**：12-20 aw88461 v2 已发（P02→done）；12-21 elden-dts v13 / 12-22 q6apm / 12-23 ping-08 / 12-24 ping-01 已排期（当日重跑 check→request→approve→send）；M8 v9 与 T140 最早 12-25 冲突待选日/批准；dwc3 v18 待批。
-> ⑨ **治理/门禁**：五条 E 门 plan-only 未接线；**管理层简化单一 设计草案已出**（`reports/management-layer-simplification-draft-20261220.md`，状态/叙述分离 + 单源库 + 生成视图 + 锚点门）；下轮开工先跑 `scripts/check-doctor.sh` 看现态。
->
-> **📚 历史明细（2026-12-07 → 2026-12-19 原 §0 全部轮次块）已逐字下沉** → `TASKS/sessions/2026-12-20-INDEX-s0历史下沉.md`（零删改；`doc-sink-verify.py --negctl` rc=0）。
-> **只有人能做/能放行的事 → `TASKS/HUMAN.md`**（现办 = H10/H11）；**未到期外发排期 = `out/mail-20261209/CALENDAR.tsv`**。
-
-> **📚 2026-12-12 四段 ★ 逐字下沉** → `TASKS/sessions/2026-12-15-INDEX-s0-1212下沉.md`（零删改）；**更早各轮（2026-12-09 → 2026-12-11 的 17 段 ★ + 仓库重整 / 第二十六轮 / 最近一轮摘要）** → `TASKS/sessions/2026-12-12-INDEX-s0轮次下沉.md`（本节只留最近 3 天 = 2026-12-13 → 2026-12-15；更早的 §0 沿革见文末指针；2026-12-12 的「设备现态」一行留在上条）
-
-> **只有人能做/能放行的事 → `TASKS/HUMAN.md`**（放行 / 真手指验收 / 等外部回复三类；agent 可自推的不进该文件）。
-> **📚 2026-12-02 版的 §0**（原第二个 `## 0.` 块，208–356 行）已于 2026-12-05 逐字下沉 → `archive/topics/INDEX-§0-沿革-20261202.md`（第十八轮 lane b 查出「双 §0」，父代理执行）。
-
----
-
-## 1. 使命与范围（3 行；目标定义只在一处）
-
-- **机型唯一**：只研究 **TB322FC / elden / SM8750(P)**，不做别的机型移植；研究面 = 让本机在主线 Linux 上功能完整（固件/驱动为主，刷写只是手段）。
-- **G1 / G2 / G3 / 拓展 / 核心原则（设备等价 / 存储 / 构建并发 / 上游发信授权）= 唯一正文在 `AGENTS.md`**（每轮自动注入，此处不复述）。
-- **术语**：设备称 **U1 / U2**；备份目录 `backup/<SN>-<容量档>/`；禁用 `new-tablet` 与「两轨分机」旧口径；容量裁定见 `DEVICE/README.md` §3。
-
----
-
-## 2. ★ 文档结构（文件夹＝角度；会话进度进 sessions/）
-
-> **文档 v2（2026-10-14 起）**：每个**角度** = 一个**文件夹**，内含 `README.md`（该角度**策展 SSOT 正文**，唯一维护面）+ `sessions/`（**以会话为单位**的进度文件）。
-> **会话进度文件**：命名 `YYYY-MM-DD-<主题>.md`（同日多主题加 `-2`）；文件头记 日期 / pi 会话 id / 主题 / 结论 / 证据指针 / **★SSOT 待并入**。
-> **记录时的区分度**（取代自检脚本的计数/索引）：写入时就靠 文件夹(角度) + 文件名(日期+主题) + pi 会话 id 区分。
-> **会话检索** = pi 原生项目会话（`.pi/sessions/*.jsonl`，项目级 `sessionDir`）：`scripts/sess.sh` / `/resume`；不手抄索引表。
-> **SSOT**：数字/结论只在该角度 `README.md` 维护，其余用链接；跨会话新增先落 `sessions/`，由宿主择机并入 `README.md`。
-> **阅读顺序只在一处声明**：唯一路径 = 下面「入口阶梯」（按新鲜度加权；与 `.pi/AGENT-OPS.md` §0 开工三件事是同一阶梯）。
-
-### ★ 会话结束时写什么（唯一规则，8 条）
-
-> 目标：**增量记录**——每次会话只新增文件，不改旧文件；状态数字只有一处出口。
-
-1. **只写 1 个新文件**：`<角度>/sessions/YYYY-MM-DD-<主题>.md`；同一会话多主题加 `-2`。**不新建目录、不改已存在的 sessions 文件、不建索引表**。
-2. **可用角度 5 个**：`TASKS/`（任务/进度/未解）、`PITFALLS/`（踩坑）、`DEVICE/`（单元/镜像状态）、`RESOURCES/`（资产/资源）、`RUNBOOK-BRINGUP/`（bringup 流程与相变记录）。
-   `SESSIONS/` **冻结不写**；`HISTORY/` 由脚本生成**不手写**；`RUNBOOK-BRINGUP/` 已有正文（Phase −1…9 + `sessions/`），属可写角度。跨角度时写**主角度**一个文件，其余角度补一行指针。
-3. 文件头只写 6 个字段：`日期 / pi 会话 id / 主题 / 结论 / 证据指针 / ★SSOT 待并入`。`pi 会话 id` 取 `$PI_SESSION_ID`。
-4. **状态数字只改一处**：`TASKS/README.md` §0（总览）/ `TASKS/GAPS.md` §5（Q 行）。任务行状态标记在 `TASKS/G1.md`/`G2.md`（2026-11-26 拆分，README 留路由表）。其它任何地方**不写状态数字**，只写指针。
-5. **会话全文不复述、不复制**——它就在 `.pi/sessions/*.jsonl`；文件里只放「结论 + 指向证据的路径/命令」。
-6. **索引只放一句话主题**：`PITFALLS/README.md` 的索引行 ≤800 B，结论/命令/数字一律在正文。超长会被 `check-doctor §8` 判 FAIL。
-7. **不写死计数**：任何「共 N 条 / N 个文件 / N 个提交」都必须现查（`scripts/gen-history.sh --stats`、`ls`、`check-doctor §8`）。写死必漂，且漂了没人发现。
-8. **收尾判据**（`.pi/AGENT-OPS.md` §5）：产物落盘 + SSOT 同步 + `check-doctor.sh` **FAIL=0** + `git commit` + 工作区干净。
-
-
-### ★ 时间序裁决（同一事实出现多个说法时的**唯一**规则）
-
-> 目的：文档里**不准并列两说**。历史上多次出现「旧结论 + 勘误 + 再勘误」同时躺在正文里，
-> 新会话无法判断哪个算数 —— 实测代价 = 每轮开工先花几十分钟考古。
-
-1. **同一事实只允许一个「当前口径」**，写在**离它职责最近的那一份 SSOT** 里（状态 → 本文件 §0 / `TASKS`；设备事实 → `DEVICE`；经验 → `PITFALLS`；行为 → `.pi/AGENT-OPS.md`）。
-2. **胜负判定 = 证据强度优先，其次日期**：会话内**实测证据（命令 + 原始输出）** > 带日期的报告（`reports/*.md`）> 文档叙述；同类证据取**日期更新**者。无日期、无证据的叙述直接输。
-3. **输了的那条只有两种待遇**：① 与现状无沿革价值 → **删**（commit 信息写明「删除旧口径 + 依据」）；② 有沿革价值（曾被当真、影响过判断）→ 就地改成一行 `~~旧说法~~ **作废（YYYY-MM-DD，真因 + 指针）**`，**不得**在别处再复述一遍旧的。
-4. **改口径必须同轮改完所有引用点**（grep 旧结论的关键词），并在提交信息里写「口径更正（YYYY-MM-DD）：旧 X → 新 Y（证据）」。发现新的实测证据与本文件 §0 冲突时，**先改本文件 §0 的结论与核对日期**，再改下游文档。
-5. **本节自身有门**：`scripts/check-doctor.sh` §15 做两项比对（落后就 WARN、矛盾就 FAIL）：
-   §0「核对日期」vs **最新会话证据日期**；以及 **§0 写的「在机 `vkNN`」必须出现在 `DEVICE` §1.1 首条**
-   （§1.1 只允许一个 `★★` 权威行 —— 2026-11-14 之前那里同时挂着 vk190/vk191 两套说法，就是本节的实测代价反例）。
-
-### ★ 入口阶梯（**唯一**路径；数字越小越权威，冲突时上位胜 —— 这就是时间序权重）
-
-| # | 读什么 | 为什么它在这个位置 |
+| 路线 | 当前状态 | 卡点 / 下一步 |
 |---|---|---|
-| 0 | 本文件 **§0 现在一页**（做到哪 / 卡什么 / 下一步） | 最新会话证据的摘要，标题带核对日期 |
-| 1 | **`scripts/recent-sessions.sh 3`** + `*/sessions/` 最新 2 篇的「结论 / ★SSOT 待并入」 | **比任何 README 新**：本轮及上两轮的实测结论 |
-| 2 | **`.pi/AGENT-OPS.md` §0**（开工三件事）→ §1–§5 | 行为唯一入口；§0 直接要求先做第 1 行 |
-| 3 | **`PITFALLS/README.md` §0**（零号纪律）+ 索引 | 动手前必查的既有结论 |
-| 4 | **`TASKS/README.md`**（索引：§0 数字 + 章节路由）→ `TASKS/{G1,G2,NEXT,GAPS,ANDROID-COMPAT,UPSTREAM}.md` | 状态数字与台账的唯一出处；§1–§7 正文在章文件，`§N` 旧写法按 README 路由表解析（2026-11-26 拆分） |
-| 5 | `DEVICE` §1.1（在机）/ `RESOURCES` §3（资产）/ `RUNBOOK-BRINGUP`（步骤） | 按需展开 |
-| 5b | **`RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md`**（＋`scripts/linux-state-audit.sh`） | **设备状态被改后重建 Linux 的唯一入口**：8 项清单 / S0–S9 步骤 / 卡 BL 误判防护 / 反向回 Android |
-| 5b2 | **`RUNBOOK-BRINGUP/ZERO-TO-DESKTOP.md`**（＋`scripts/deploy-desktop-shell.sh`） | **EDL/fastboot → 可用桌面的端到端链路（2026-11-19 实测）**：S1–S12 每步命令/判据/失败形态/回退 + 一页速查 + 溯源表 |
-| 5c | **`RUNBOOK-BRINGUP/GPT-MINIMAL-DESIGN.md`**（＋`scripts/gpt-minimal-build.py`） | **分区表如何简化 + 最小 Debian 刷机件清单**（LUN0 18→10 项、单 `linux` 472 GiB）；与 5b 是同一目标的两层 |
-| 6 | `reports/*.md`（按日期）→ `archive/` · `SESSIONS/` · `PROGRESS.md` · `HISTORY/` | **只作沿革与证据，不得当「当前结论」引用** |
+| 设备/根 | 在线 Linux，Debian forky/sid，phosh 0.59 | 传感器已恢复；`iio-sensor-proxy` SEGV（B34）待办 |
+| G1 主线 + 上游化 | 封账快照 36/38（历史）；多项在飞 | aw88461 v2 已发；elden-dts v13 排 12-21；q6apm 12-22；M8 v9 / T140 待修 P1 |
+| G2 安卓容器 | 主链路已通 | 开放项见 `TASKS/GAPS.md` §5 |
+| G3 x86 模拟 | PoC 已失效；Steam 原生客户端曾到登录界面，当前不可复现 | 端到端未上机 |
+| 拓展 UEFI | 两种形态都通 | 菜单交互目视、冷起回归非阻塞 |
 
-> `reports/` 内部查全用 **`reports/README.md`**（机器生成目录，`scripts/reports-index.py` 产；`--check` 过期即 rc=1。**篇数不写死**：现查 `ls reports/*.md | wc -l`）。
-> 它**不是入口**，不承载结论，只解决「reports 里到底有什么、哪篇没人引用」——2026-11-15 实测有 135 个报告/台账文件名全仓只出现 1 次（**快照，已过时；现数以本文件顶部报告总数与 `scripts/reports-index.py` 重跑为准**）。
+**开放项**：见 [`TASKS/README.md`](TASKS/README.md) §5。
+**只有人能做/能放行的事**：见 [`TASKS/HUMAN.md`](TASKS/HUMAN.md)。
+**仓库/子树边界（谁可改谁只读）**：见 [`REPOS.md`](REPOS.md)。
 
-> **权重规则（硬）**：第 1 行（最近会话）与第 4–6 行冲突时，**先按会话读**，并在**同一提交**内把下行文档改成一致；
-> 不允许「两边都写着，读者自己判」。`README.md` / `PROGRESS.md` 是**公开门面**，agent 默认不读（不占入口位）。
+## 1. 入口阶梯
 
-### ★ 根目录四文件的职责边界（单一事实源；2026-10-15 收敛）
-
-> 收敛前：机型规格出现 4 处、G1–G3 目标在 4 个文件各复述一遍 ⇒ 必然漂移（实测 `README.md`
-> 的机型表与 `AGENTS.md` 重复、目标段与 `INDEX.md` §1 重复）。现按「一条事实只有一个正文位置」
-> 收敛如下，**其余位置一律只给链接**：
-
-| 文件 | 唯一职责（正文位置） | 不得复述 |
+| # | 读什么 | 说明 |
 |---|---|---|
-| **`AGENTS.md`** | **项目身份**：机型唯一性、G1–G3 目标定义与优先级、核心原则（设备等价/存储/SSOT） | 不写进度数字 |
-| **`INDEX.md`**（本文件） | **路由**：入口阶梯（含时间序权重）、文件夹地图与 SSOT 口径、§0 现状摘要、快速命令 | 不写状态数字（指向 `TASKS` §0）、不复述目标（指向 `AGENTS`） |
-| **`README.md`** | **公开门面**：面向 GitHub 读者的定位、免责/许可、快速开始 | 机型表/目标只留速查副本 + 指向 `DEVICE`/`AGENTS` |
-| **`PROGRESS.md`** | **公开时间线**：诚实进度叙事（含被推翻的结论） | 不写权威台账（指向 `TASKS`） |
+| 0 | 本文件 §0 | 最新状态摘要 |
+| 2 | [`AGENTS.md`](AGENTS.md) §0 | 开工两件事与行为规范 |
+| 3 | [`PITFALLS/README.md`](PITFALLS/README.md) §0 | 动手前必查 |
+| 4 | [`TASKS/README.md`](TASKS/README.md) | 任务台账与进度数字唯一出处 |
+| 5 | `DEVICE/` `RESOURCES/` `RUNBOOK-BRINGUP/` | 按需展开 |
+| 6 | `reports/` `archive/` `SESSIONS/` `HISTORY/` | 只作证据/沿革，不当当前结论 |
 
-细节（机型规格、分区、单元台账）以 `DEVICE/README.md` 为准；状态数字以 `TASKS/README.md` §0 为准。
-
-### 规范入口（agent 行为唯一入口）
-
-| 入口 | 文件（权威） | 装什么 |
-|---|---|---|
-| **行为/规范** | **`.pi/AGENT-OPS.md`** | agent **自主优先**、物理干预边界、设备安全纪律、研发纪律、文档写入权限、汇报/时间盒；并发细则见 `.pi/CONCURRENCY.md`，三层编排见 `.pi/ORCHESTRATION.md` |
-
-> 项目描述（机型/目标/设备等价）在 `AGENTS.md`；各角度 `README.md` 不再复述规范与经验。
-> （原「1 分钟版」三步已于 2026-11-14 并入上方「入口阶梯」第 0/2/3 行，不再单列。）
-
-### 角度文件夹（`README.md` = 权威正文；子目录 = 以会话/单元为单位的记录）
+## 2. 角度文件夹
 
 | 角度 | 文件夹 | 装什么 |
 |---|---|---|
-| **设备状态 + 设备描述** | **`DEVICE/`** | 机型规格、固件清单与通路、驱动矩阵、单元台账 U1/U2、状态→任务分派、GPT 参数、**§3 Linux 容量策略**、**`CAPABILITIES.md` = 硬件能力集合五桶表（缺什么/为什么/下一步）** |
-| **任务 / 进度 / 未解 / 方案** | **`TASKS/`** | **唯一任务台账 + 进度权威**（§0）；G1/C/A 任务（§1–4）；**§5 查漏补缺（GAPS，Q 编号以表内为准）**；**§6 G2 安卓兼容方案**；**§7 上游化（M 系列，以 §7 为准）** |
-| **资源 / 资产 / 会话** | **`RESOURCES/`** | §1 外部参考 · §2 本地资源 · **§3 文件与资产台账（git 边界/可清理）** · §4 会话检索（pi 原生） |
-| **上机手册** | **`RUNBOOK-BRINGUP/`** | 任一单元从原厂状态做到 b 槽直启 + 持久根的 Phase −1…9 |
-| **开发经验 / 踩坑** | **`PITFALLS/`** | **开发经验唯一入口**：`README.md` = §0 零号纪律 + 索引表（条数以该表实际行数为准，勿在此写死）；正文在 `sessions/NN-*.md`（含 **§15 过时/废弃登记**） |
-| **会话档案（逐会话）** | **`SESSIONS/`** | ⚠ **已冻结的历史快照（2026-10-15 起不再增补）**：`README.md` = 索引表/统计/内核时间线 + `sessions/YYYY-MM-DD-<名称>.md`。**新会话一律不进本目录**；会话身份与全文检索 = pi 原生会话（`scripts/sess.sh` / `/resume`）。此处保留仅为档案 + `check-sessions.sh` 校验基准 |
-| **git 提交史（逐提交）** | **`HISTORY/`** | 提交视角权威：`README.md` = 规范/查询入口（**不写死数字**）+ `days/YYYY-MM-DD.md`（机械生成）。统计现查 `scripts/gen-history.sh --stats` |
+| 设备状态/描述 | `DEVICE/` | 机型、固件、驱动矩阵、单元台账、存储策略 |
+| 任务/进度/未解 | `TASKS/` | 唯一任务台账与进度权威；GAPS、UPSTREAM、ANDROID-COMPAT |
+| 资源/资产 | `RESOURCES/` | 外部参考、本地资源、资产台账、会话检索 |
+| 上机手册 | `RUNBOOK-BRINGUP/` | 从原厂到 b 槽直启 + 持久根 |
+| 踩坑经验 | `PITFALLS/` | 开发经验唯一入口 |
+| 会话档案 | `SESSIONS/` | 已冻结历史快照，新会话不进 |
+| 提交史 | `HISTORY/` | 机械生成的逐提交记录 |
 
-### 顶层布局（5 区 + AI 大脑；**逐项 = 机器表**）
+## 2b. 顶层布局（机读真源 = `versions/layout.tsv`；门 = `scripts/check-layout.sh`）
 
-> **机器真源 = `versions/layout.tsv`**（人读 `scripts/check-layout.sh --list`），门 = `check-layout.sh`（`check-doctor.sh` §14：
-> **每条路径必须在本节出现且磁盘存在**）。规则：**根目录新增条目先登记 `versions/layout.tsv`**，未登记即 FAIL。
-> 本节只回答「这个目录能不能删、要不要入库」的**分区级**口径；逐条职责/删除风险读 `RESOURCES/README.md` §3。
+| 区 | 顶层条目 |
+|---|---|
+| 入口 | `AGENTS.md` `INDEX.md` `REPOS.md` `README.md` |
+| 角度文档 | `DEVICE/` `TASKS/` `RESOURCES/` `RUNBOOK-BRINGUP/` `PITFALLS/` `SESSIONS/` `HISTORY/` `archive/` |
+| 证据/备份 | `reports/` `backup/` `assets/` |
+| 源码/补丁/工具 | `scripts/` `tools/` `patches/` `patches-userland/` `reference/` `versions/` `packaging/` `initramfs/` `rootfs/` `probes/` `net/` `waydroid-ota/` `restore-259/` `.githooks/` `.gitignore` |
+| 工作区（可再生成） | `linux` `out/` `logs/` `runs/` `bootslot-b/` `env-pass/` `wt/` `kernel/` |
+| 缓存（可再生） | `build/` `geekidos-linux/` `dl-cam/` `external/` `Y700-elden-linux/` |
+| AI 大脑 | `.pi/` |
 
-| 区 | 顶层条目（与 `layout.tsv` 同源） | 版本控制 |
-|---|---|---|
-| 入口 | `AGENTS.md` `INDEX.md` `README.md` `PROGRESS.md` `LICENSE` `REPOS.md` `MIGRATED.md` | track |
-| 角度文档 | `DEVICE/` `TASKS/` `RESOURCES/` `RUNBOOK-BRINGUP/` `PITFALLS/` `SESSIONS/` `HISTORY/` `archive/` | track |
-| 源码/补丁/工具 | `scripts/` `tools/` `patches/` `patches-userland/` `reference/` `versions/` `packaging/` `initramfs/` `rootfs/` `probes/` `net/` `waydroid-ota/` `restore-259/` `cycle.sh` `elden-net.sh` `.githooks/` `.gitignore` | track |
-| 证据/备份 | `reports/`（md 入库，大件 ignore）· `backup/`（**不可再生**：删前必须云盘或 bundle 兜底）· `assets/`（原厂安卓资产提取树，2026-11-19 起；专有、仅本机用、不入库，脚本可重建） | track / ignore |
-| 工作区（**可再生成**） | `out/` `logs/` `runs/` `bootslot-b/` `env-pass/` `dl-cam/` `wt/` + 软链 `linux` | ignore（`runs/` = lane 实跑回执工作区，2026-11-20 起） |
-| **缓存（可再生 / 同机可共享；物理在 `~/elden-cache/`）** | `build/`（36 G 内核树）· `geekidos-linux/`（6.4 G 上游克隆）· `Y700-elden-linux/`（28 M 旧克隆）· `external/`（895 M 第三方工作区）· `dl-cam/`（630 M 相机交叉编译，仓库内只留 231 纳管源件 + 12 软链） | ignore（**台账 = `versions/cache-ledger.tsv`**：逐条「能不能删 / 能不能共享 / 怎么重建」；门 = `scripts/cache-audit.sh --check`） |
-| ↳ **现状（2026-11-26）** | ① 11-19 清理掉的内核树与上游克隆已于 11-21 恢复（恢复配方见 `versions/layout.tsv` 表头）；② **11-26 缓存搬家**：上表五个缓存目录物理移到 `~/elden-cache/`，仓库只留软链 ⇒ 仓库目录 123 G → **80 G**；逐条判读 = `versions/cache-ledger.tsv` | — |
-| AI 大脑 | `.pi/`（规范/并发/编排/技能/记忆/会话；分工见 `.pi/README.md`） | track |
-
-
-### 证据层（`archive/`，追加为主）
-
-> 专题档案＝**过程证据**；结论一律以领域层为准，archive 不得被引用为「当前结论」。
-> **追加为主**；允许为更正错误 / 回填结果做带日期的最小修订（不改写既有结论口径，权威恒在领域层）。
-
-### 机器可查（无 SQLite，无生成物）
-
-> **项目资产归属（2026-11-02）**：记忆/技能/会话全在仓库内——`.pi/memory/`（记忆 SSOT，`~/.pi/agent/projects-memory/y700-elden` 只是软链，自检 `scripts/check-project-memory.sh`）、
-> `.pi/skills/`（项目技能，Pi 按工作目录叠加加载）、`.pi/sessions/`（会话轨迹，ignore）。lane 工作树在 `../wt/`、外部工作区在 `../external/`（均 ignore，`scripts/lane.sh` 默认 `WT_ROOT=<repo>/wt`）。
-
-- 文本搜索：`rg` / `grep`（`PITFALLS/README.md` 找踩坑、`RESOURCES/README.md` 找资源、`TASKS/README.md` 找任务）。
-- 会话回忆：pi 原生会话选择器（`/resume`）/ `scripts/sess.sh`；**逐会话快照** `SESSIONS/`、**逐提交史** `HISTORY/`（`scripts/gen-sessions.py` / `gen-history.sh` 再生）。
-- 机器账自检：`scripts/check-doctor.sh`（退场入口 / vk 版本账 §5+§5d / manifest §5e / **§5f ABI 敏感项一致性（`.config`↔模块树）** / 静态卫生 /
-  **§7 入口文档完整性（围栏·截断·证据指针泄漏）** / **§8 索引↔磁盘对账（编号撞车·索引行超长）** /
-  **§9 SESSIONS 快照** / **§10 HISTORY 对账** / **§11 提交钩子生效性** / **§14 顶层布局注册表** /
-  **§15 时间序健康（§0 核对日期 vs 最新会话证据；见 §2「时间序裁决」）**）。
-  顶层布局真源 = **`versions/layout.tsv`**（项数现查 `scripts/check-layout.sh --list | wc -l`；5 区：入口/文档 · 源码/补丁 · 证据/备份 · 工作区 · 缓存（`~/elden-cache/`，台账 `versions/cache-ledger.tsv`）；人读面 = 本节「顶层布局」表，门 = `scripts/check-layout.sh`）。
-  **入库前门已接线**（`core.hooksPath=.githooks`）：`pre-commit` 跑 `--staged-fast`（§7/§8/§9/§10/§11/§13/§14，实测亚秒级（量级见 `archive/20261219-reports-old/script-audit-20261105.md`）；§12 内核 config 门不在这一档）。
-  全量 `scripts/check-doctor.sh` 现为**并发子门**（`scripts/doctor/`），稳态 **~1.4 s**（旧版单体串行 12.5 s）；口径与实测见 `archive/20261219-reports-old/script-audit-20261105.md`。
-  > 2026-11-27 复测现值：30 子门规模下旧数已失效；同日门禁改造后争用口径（同机另有 lane）full **14.5 s**（load1=35）／`--staged-fast` **3.0 s**；idle: not-measured。逐子门秒数 + 软阈值 WARN（fast>5 s/full>10 s）已打进 doctor 输出与 `--json`（`secs`/`total`）。
-- **打包前门**：`scripts/assert-kernel-sane.sh`（config 锚点 / System.map 符号 / UTS 对齐 / 非陈旧 / **§1b ABI 敏感项**，后者调 `scripts/check-abi-config.sh` 比对 SSOT config 的 27 项）。
-- 版本对账：**`versions/vk-kernel-identity.tsv`**（构建号 ↔ 内核二进制 ↔ 源提交，含每个镜像的失真标记）。
-  它是本目录**唯一入 git 的派生表**（破例理由：兼作版本欠账账本）；由 `scripts/vk-identity.py` 重生成，
-  `check-doctor` §5d 强新鲜度（过期即 FAIL）。“vkN 是什么”的口径见 `PITFALLS` #135。
-
----
-
-## 3. 去哪读（**细节指针**；本节不写状态、不写结论）
-
-> 本文件 §0 = 唯一状态入口；数字 = `TASKS/README.md` §0；设备/镜像 = `DEVICE/README.md` §1.1/§2.2。
-> 本节只回答「某个细节去哪找」，不重复任何结论。
+## 3. 去哪读
 
 | 要查什么 | 去哪 |
 |---|---|
-| 任务台账 / 未解（Q 表）/ 待办 / 上游化（M 系列） | `TASKS/README.md`（§0 + 路由表）→ `TASKS/G1.md`、`G2.md`、`NEXT.md`(§4)、`GAPS.md`(§5)、`UPSTREAM.md`(§7)、`ANDROID-COMPAT.md`(§6) |
-| 上游投递现状（当前一页） | `archive/20261219-reports-old/upstream-status-20261125.md` |
-| 在机内核 / 槽位 / 单元台账 / 存储策略 | `DEVICE/README.md` §1.1 / §2.2 / §3 |
+| 任务台账 / 未解 / 上游化 | `TASKS/README.md` → `G1.md` `G2.md` `GAPS.md` `UPSTREAM.md` |
+| 在机内核 / 槽位 / 存储 | `DEVICE/README.md` §1.1 / §2.2 / §3 |
 | 动手前的坑 | `PITFALLS/README.md` §0 + 索引 |
-| 从原厂到 b 槽直启的操作步骤 | `RUNBOOK-BRINGUP/README.md`（Phase −1…9） |
-| 换机缺口 / 资产与 git 边界 | `RESOURCES/README.md` §3.5 / §3 |
-| 文档去重执行账 / 审计依据 | `archive/20261219-reports-old/docs-slim-20261114.md`（本轮：入口收敛二轮）、`archive/20261219-reports-old/docs-slim-20261113.md`、`archive/20261219-reports-old/doc-dedup-audit-20261112.md` |
+| 从原厂到桌面 | `RUNBOOK-BRINGUP/README.md` |
+| 资产 / git 边界 | `RESOURCES/README.md` §3 |
+| 人做/放行事项 | `TASKS/HUMAN.md` |
 
-**已定不做 / 搁置（勿重推）**：正文只在 `TASKS` §4「本轮不投入」+ §1 各 ID 行（`G1-26/27/28` 已出列、`G1-10` 无 NFC 硬件、
-`G1-30` slim initramfs）与 `RUNBOOK` §0.5（BL 解锁已定稿关闭）；`kexec` 定位见 `TASKS` §4「迭代通道」条。
-**两条不变的硬约束**（内核必须自编 / 传感器栈要 forky-sid 级 `iio-sensor-proxy`+`libssc2`）= 正文在 `DEVICE/README.md` §1.1 末条。
+## 4. 快速命令
 
+```bash
+scripts/check-doctor.sh                 # 收尾自检
+python3 scripts/vk-identity.py --gate   # 内核身份对账
+scripts/device-lock.sh --status         # 谁占着设备
+scripts/iterate.sh mod <driver-dir>     # 模块热载
+scripts/iterate.sh kernel VERSION=vkNN  # 全量重编
 
-**保留但需知道的旧账**：换机缺口（`RESOURCES` §3.5 + `versions/migration-gaps-2026-10-17.tsv`）、
-宿主 rootfs 方向（Alpine → Debian/Mobian，2026-10-26 用户定，`archive/20261219-reports-old/mobian-migration-plan-20261021.md` + `TASKS` T14（T17 已随 sessions 下沉））、
-单元台账（`DEVICE` §1）。
+```
 ---
-
-## 4. 快速入口命令
-
-```bash
-cd ~/y700-elden          # ★ 启动入口即此（旧 cd 包装与根目录兼容包装 build.sh/iterate.sh/pack.sh 均已移除 → PITFALLS §15.1）
-# 【收尾自检】退场入口 / vk 版本账与内核身份 / manifest 完整性 / 静态卫生（全绿再收工）
-scripts/check-doctor.sh
-# 【版本对账】“这个 boot.img 里到底是哪个内核” / 重生成对齐表
-python3 scripts/vk-identity.py --gate                    # 只看命名/溯源规则结果
-python3 scripts/vk-identity.py > versions/vk-kernel-identity.tsv   # 重生成（随后连表一起提交）
-# 【脚本账】全量可执行入口清单（live / hist-only / unreferenced；整理轮用，勿手改表）
-python3 scripts/static-scan.py --inventory | sed '1d' > versions/scripts-inventory.tsv
-# 【动手前 30 秒】引导链类问题（解锁/AVB/降级/GPT/EDL）先查本地既有结论（PITFALLS #87）
-grep -rn -iE "unlock|解锁|sn\.img|rollback|testkey|073" \
-  .pi/skills/*/references/*.md *.md archive/topics/*.md | grep -v '^Binary'
-```
-
-```bash
-# 目标形态：b 槽直启 Linux（~5–9 s 进 Phosh），日常不需 fastboot
-sudo bash elden-net.sh && ssh -o StrictHostKeyChecking=no root@192.168.7.1
-# 内核迭代＝统一入口 scripts/iterate.sh（四档环，细则 RUNBOOK §迭代）
-scripts/iterate.sh mod <driver-dir>              # 环0：=m 模块热载 ~30s 不重启（需先应用 fragment-modular）
-#   成功判据 = build-id 匹配（脚本会自己打印 ✅/❌ 并在未确认时 rc=1；见 PITFALLS #447）
-LOCALVERSION=-debug-vkNN scripts/mod-loop.sh <driver-dir> --reload <mod-name>
-#   设备 UTS 与本树 KV 不一致时脚本会 REFUSING；跨 KV 只能用 --bootstrap 或 --allow-mismatch
-scripts/iterate.sh kernel VERSION=vkNN           # 全量重编（零写盘快环：kexec 可用，但目标无显示/USB，见 §4「迭代通道」条）
-scripts/iterate.sh kernel --flash VERSION=vkNN   # 写回 boot_b（设备写：按 .pi/AGENT-OPS.md 先备份后执行）
-scripts/device-lock.sh --status                  # 谁占着设备；并发子代理写操作前必查
-# ★ 绝不跑 olddefconfig（会删 CONFIG_ARCH_QCOM → 死内核，PITFALLS #162）
-ssh elden-root 'sync; reboot bootloader'   # 唯一软路径进 fastboot（PITFALLS #650）
-#   ⛔ 作废（2026-11-19）：`./cycle.sh --soft`（sysrq-b 暖复位，到不了 ABL）与 `eldroid-bootctl` 均不可用（PITFALLS #690）
-fastboot boot bootslot-b/boot_b-minbase-labellinux-20261119.img  # 零写盘·持久变体（vk192 核/DTB/initrd + 磁盘根，cmdline LABEL=linux），功能测试用（PITFALLS #93）
-#   历史：boot_b-f2fs-root.img 的 cmdline = LABEL=linux18，而 linux18 已于 2026-10-31 删除 ⇒ 该件永久起不来，勿用
-fastboot boot <img>                        # 零写盘·纯RAM变体（无桌面/服务）仅内核/引导级验证；先 blank 活跃槽 dtbo 否则卡 logo（PITFALLS #1/#10）
-# 新单元开工三件套（先写台账，再备份，再手术）
-fastboot getvar serialno; adb shell getprop ro.boot.hwboardid   # → 写进 DEVICE/README.md §2.2
-sh scripts/gpt-dump.sh                                          # 打印本单元 backup_lba（禁跨容量档复用）
-# b 槽三件套备份：本 ABL **无 fastboot fetch**（实测与报错全文见 PITFALLS #290）
-ssh root@192.168.7.1 'dd if=/dev/disk/by-partlabel/boot_b of=/tmp/boot_b.img'  # 再取回；或从官方线刷包解出
-python3 scripts/slot-attr.py show                               # 槽位属性（在 GPT attribute，非 misc）
-# 设备侧三态判据（显示问题）：NOCARD / STORM / GOOD
-scripts/q28-devprobe2.sh          # 在设备上跑（SSH 读全 dmesg + 查 card0）
-scripts/trial.sh                  # 一次设备实验 = 一条机器可读记录（reports/trials/，--reset 必填）
-```

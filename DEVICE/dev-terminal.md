@@ -33,14 +33,14 @@ systemctl stop mihomo && /usr/share/Bettbox/Bettbox &
 - 非登录 shell / GUI 程序不走这段，需要显式 `https_proxy=http://127.0.0.1:7890`。
 - 订阅更新：GUI 里手动更新 profile；或从主机重拷 `profiles/*.yaml` → `/etc/mihomo/config.yaml`（拷完 `mihomo -t -d /etc/mihomo` 验一次）。
 
-## 2b. SSH 密钥与 config（2026-12-08 从主机整体同步）
+## 2b. SSH 密钥与 config
 
 - **单一密钥策略照抄主机**：全站只用 `~/.ssh/id_rsa`（RSA4096），同步到 `/root/.ssh` 与 `/home/xuqianhui1001/.ssh` 两处（600 / 目录 700）。
 - 同步内容：`id_rsa(.pub)`、`config`、`known_hosts`（主机条目在前 + 设备原有条目去重合并，旧文件留 `.bak-*`）、`pi-tunnel(.pub)`、`vlab-vm14838.pem`。
 - **`authorized_keys` 未动**（设备原有的入站授权保持原样）。
-- 实测（2026-12-08，走 mihomo 代理）：`ssh -T` 五个站点全绿 —— github.com=`xiaquwan1001`、gitlab.com=`xiaquwan1001`、gitlab.gnome.org=`xuqianhui1001`、git.ustc.edu.cn=`xqh`、salsa.debian.org=`xuqianhui`；`git ls-remote` 实测 github / salsa / gitlab.gnome.org(`World/Phosh/phosh.git`、`GNOME/libadwaita.git`) 均出 SHA。
+- 实测：`ssh -T` 五个站点全绿 —— github.com=`xiaquwan1001`、gitlab.com=`xiaquwan1001`、gitlab.gnome.org=`xuqianhui1001`、git.ustc.edu.cn=`xqh`、salsa.debian.org=`xuqianhui`；`git ls-remote` 实测 github / salsa / gitlab.gnome.org(`World/Phosh/phosh.git`、`GNOME/libadwaita.git`) 均出 SHA。
 - **glab**：`~/.config/glab-cli/{config.yml,aliases.yml}` 已同步（两账户），版本与主机一致 1.53.0，`git_protocol` 保持 **https**（与主机同口径）。
-- **git 的 GitLab 凭据（2026-12-08 补）**：`/usr/local/bin/git-credential-glab` = **平板变体**（主机版只服务 `git.ustc.edu.cn`，其余实例在主机上走 keyring 系列 helper；平板无 keyring ⇒ 变体按 `host → tokens.env 键` 映射，覆盖不了再退回 `glab auth git-credential` 并套硬超时）。`.gitconfig` 里 `git.ustc.edu.cn`/`gitlab.com`/`gitlab.gnome.org`/`salsa.debian.org`/`gitlab.freedesktop.org` 五个主机都挂这个 helper（root + 1001 两账户），GitHub 仍走 `gh auth git-credential`。
+- **git 的 GitLab 凭据**：`/usr/local/bin/git-credential-glab` = **平板变体**（主机版只服务 `git.ustc.edu.cn`，其余实例在主机上走 keyring 系列 helper；平板无 keyring ⇒ 变体按 `host → tokens.env 键` 映射，覆盖不了再退回 `glab auth git-credential` 并套硬超时）。`.gitconfig` 里 `git.ustc.edu.cn`/`gitlab.com`/`gitlab.gnome.org`/`salsa.debian.org`/`gitlab.freedesktop.org` 五个主机都挂这个 helper（root + 1001 两账户），GitHub 仍走 `gh auth git-credential`。
 - **token 真源与真假警报**：`~/.config/pi-auto/tokens.env`（0600，从主机同步）里的 token 实测**全部有效** —— `glab auth status` 报的 `Invalid token provided in configuration file` 是 **glab 1.53 状态探测的假警报**（三个站点 `glab api --hostname <host> /user` 都返回正常 JSON，`printf 'protocol=https\nhost=<host>\n\n' | git credential fill` 也都出 token）；别据此重建 PAT。
 - `glab api` 写法的坑：`glab api user` / `glab api /user` 都报 `unknown command`，必须 `glab api --hostname <host> /user`（`-h` 在部分子命令里是 help）。
 
@@ -50,7 +50,7 @@ systemctl stop mihomo && /usr/share/Bettbox/Bettbox &
 |---|---|---|
 | **ustcnet**（校园） | 5 GHz 5805 | 连通、`beacon rx` ≈6/s 正常；**但节点全是黑洞**（`curl https://api.github.com` 超时、`ping 223.5.5.5` 通）⇒ 只能当无代理出口 |
 | **P40 Pro 热点（5 GHz 模式）** | 5745（11ac/**VHT-only，无 HE Operation**） | **不可用**：关联成功但 6 s 内 BEACON-LOSS、4-way 未完成、`beacon rx` 恒 = 1、每 10–15 s 拆链、200 s 内从不拿到 IPv4。关 `powersave` 无效；**客户端强制 20/40 MHz 仍失败**（`disable_vht=1` / +`disable_ht40=1`），空口抓包证明 AP beacon 正常、固件报 `BEACON_MISS` ⇒ 判 **Y700/ath12k 侧**（不是频段问题：ustcnet 5805/40 MHz、vivo 5180 均正常）。证据 = `archive/topics/WIFI-BMISS-2026-10-06.md` §15。`connection.autoconnect` 已置 no |
-| **P40 Pro 热点（2.4 GHz 模式）** | 2457（20 MHz，11n） | **可用**（2026-12-08 实测）：秒连、`beacon rx` 9.8/s、秒拿 `192.168.43.167/24`、DHCP 正常。⇒ 同一热点换 2.4 GHz 即好，失败只落在其 5 GHz 模式 |
+| **P40 Pro 热点（2.4 GHz 模式）** | 2457（20 MHz，11n） | **可用**：秒连、`beacon rx` 9.8/s、秒拿 `192.168.43.167/24`、DHCP 正常。⇒ 同一热点换 2.4 GHz 即好，失败只落在其 5 GHz 模式 |
 | **vivo X200 Ultra 热点** | 手机热点 | **可用**：约 15 s 拿到 IPv4、`beacon rx` ≈6/s、github 直连 4 s / 走代理 0.8 s。`autoconnect=yes priority=10`（ustcnet 优先级 0） |
 
 ## 4. 验收命令（换机/重装后按顺序跑）

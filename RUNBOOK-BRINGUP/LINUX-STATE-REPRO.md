@@ -6,7 +6,7 @@
 >
 > 与 `RUNBOOK-BRINGUP/README.md` 的分工：那篇 = **首次上机全流程**（Phase −1…6，假设是从未动过的新机）；
 > 本文件 = **状态复现 / 迁移 / 事故恢复**（3 种入口状态 → 同一目标态），所有命令都经过实机验证或 dry-run。
-> 判据纪律的权威出处 = `.pi/AGENT-OPS.md`；坑 = `PITFALLS/`；本次事故全账 = `archive/20261219-reports-old/bl-stuck-20261118-forensics.md`。
+> 判据纪律的权威出处 = `AGENTS.md`；坑 = `PITFALLS/`；本次事故全账 = `archive/20261219-reports-old/bl-stuck-20261118-forensics.md`。
 
 ---
 
@@ -41,7 +41,7 @@
 
 > 判读口诀：**A/B/C/D/E/F 是「内容」，G 是「计数器」，H 是「后悔药」**。任何一项没读到，就不算「已核对」。
 >
-> **⚠ 第 9 项（2026-11-19 补）：「包 + 桌面」≠ 「能用的设备」——rootfs 重建会静默丢「非包状态」**：
+> **⚠ 第 9 项：「包 + 桌面」≠ 「能用的设备」——rootfs 重建会静默丢「非包状态」**：
 > 最小根的 165 包与桌面壳可以全绿（`deploy-desktop-shell.sh --check` MISS=0），而下面三类**不属于包**的状态全空，
 > 表现却是「设备丢了 / ssh 不通 / 没有 WiFi」：
 > | 丢的东西 | 成因 | 症状 | 判据 / 修法 |
@@ -142,7 +142,7 @@ $Q -s ufs "$L" reset
 adb devices | grep HA2EXB0E && adb -s HA2EXB0E reboot fastboot
 fastboot -s HA2EXB0E -w && fastboot -s HA2EXB0E reboot
 ```
-- **`-R` 是必须的**：同一台机的第二次 `qdl` 调用前，上一发默认会发 reset 把设备踢出 EDL ⇒ `SAHARA: failed to read request`（2026-11-17 踩过）。
+- **`-R` 是必须的**：同一台机的第二次 `qdl` 调用前，上一发默认会发 reset 把设备踢出 EDL ⇒ `SAHARA: failed to read request`。
 - **一条命令版**：`bash scripts/t2-stock-lun45.sh`（已把上述 ①②③ + reset + 120 s 轮询封好，日志落 `reports/artifacts/bl-stuck-20261118/flash/T2.log`；2026-11-17 用它的变体实际恢复成功）。
 - 期望：约 3 min 后 `adb devices` 出现 `HA2EXB0E device`，`getprop sys.boot_completed` = 1。
 - 失败分支：仍回 recovery ⇒ `fastboot -w` 再 reboot；仍落 fastboot ⇒ 回 S1，别猜硬件。
@@ -225,7 +225,7 @@ scripts/phoc-install.sh                               # 自编件必须 divert +
 ```sh
 # 只读先看（主备双表）：
 python3 scripts/slot-attr.py show --sn $SN
-# 设备无 python3 ⇒ 由主机 dd 出 LUN4 主备 GPT → 打补丁 → 写回（2026-11-19 实走路径，#677/#678）
+# 设备无 python3 ⇒ 由主机 dd 出 LUN4 主备 GPT → 打补丁 → 写回
 python3 scripts/slot-attr.py --image back4.bin mark-successful b     # 改两份表里的 byte[6]
 # 写完必须回读复核：主备 byte[6] 都含 0x40，且 `fastboot getvar slot-successful:b` = yes
 ```
@@ -312,17 +312,17 @@ bash scripts/linux-state-audit.sh --snapshot versions/state-$(date +%Y%m%d-%H%M)
 
 - **rootfs 无全量归档**（唯一硬缺口）：`F` 项的恢复依赖设备上 `linux17` 分区本体；一旦该分区的数据被真正覆盖（写 super/userdata 落到该 LBA 区间），只能重装。
   ⇒ 两次铁律：① **任何会落刀到 `linux17` 的写操作前，先确认它的 start/size 台账**；② 每次改 GPT 后立刻把新的 LUN0 dump 归入 `backup/<SN>-16+512/` 并更新 `SHA256SUMS`。
-- S3 的「EDL 直写 GPT」已完成主机侧自动化（2026-11-18）：`scripts/linux-gpt-apply.sh --gpt <main> --backup <backup>`
+- S3 的「EDL 直写 GPT」已完成主机侧自动化：`scripts/linux-gpt-apply.sh --gpt <main> --backup <backup>`
   从主表头取 `alt_lba` 算 `backup_lba`，**写前校验双表 header/entries CRC、互指、entries 一致**，写主备双表后读回逐字节对账；
   默认即 dry-run，`--dry-run` 可显式写。**未上机**（设备不在线）；判据 = 真机一次写表读回 sha 相等。
-- S5 ESP 组装已自动化（2026-11-18）：`scripts/esp-apply.sh --esp-dir <dir> --gpt <LUN0 主表 dump>`
+- S5 ESP 组装已自动化：`scripts/esp-apply.sh --esp-dir <dir> --gpt <LUN0 主表 dump>`
   = 查分区 LBA → 必需件校验 → mkfs.fat + mtools 组 FAT32 → `mtype` 逐文件 sha 自查 → qdl 写 + 读回对账；
   默认 dry-run，`--build-only` 离线自测，`--apply` 才写。**未上机**。细节/自测证据：`archive/20261219-reports-old/esp-gpt-apply-automation-20261118.md`。
 - 这两条落地的判据：**在 U2 上从「原厂 Android」一口气跑到「Linux 登入」全程无手工步骤**（当前需 2 次人工）。
 
 ---
 
-## 8. 过时条目审计（2026-11-19，Alpine 期遗留）
+## 8. 过时条目审计
 
 换了根（Alpine → Debian trixie）之后，仓里大量「可执行步骤」仍按 Alpine 写；审计做了两轮（文档层/脚本层，子代理 + 父代理抽检）：
 

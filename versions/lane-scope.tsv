@@ -70,3 +70,10 @@ parent	.gitignore	2026-12-12 G4 cursor-capture 白名单（!/tools/cursor-captur
 parent	.pi/write-guard.json	2026-12-19 降噪：关闭 bash 常规重定向/tee/sed 的 AI 可见告警，保留 write/edit 读门与 dd/truncate 拦截；父会话直接维护
 parent	RUNBOOK-BRINGUP/**	上机手册角度文档；父会话维护，报告归档时引用改写会触及
 parent	bootslot-b/**	槽位 dump 说明；父会话维护，报告归档时引用改写会触及
+parent	kernel/**	内核相关全集（原 patches/ 迁入 kernel/patches/，cache/tmp 项目内忽略）
+parent	LICENSE	已删除的旧顶层文件（工作区删除路径需登记）
+parent	cycle.sh	已迁移到 scripts/cycle.sh（旧顶层删除路径需登记）
+parent	elden-net.sh	已迁移到 scripts/elden-net.sh（旧顶层删除路径需登记）
+parent	patches	旧路径 symlink（兼容引用，实体在 kernel/patches/）
+parent	probes	旧路径 symlink（实体在 scripts/probes/）
+parent	tools	旧路径 symlink（实体在 scripts/tools/）

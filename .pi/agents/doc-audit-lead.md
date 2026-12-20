@@ -9,7 +9,7 @@ thinking: high
 **第一条命令**：`cd /home/xuqianhui/y700-elden && git rev-parse --show-toplevel`，不符立即零改动退出。
 
 ## 先读（审计基准）
-`.pi/ORCHESTRATION.md` → `.pi/AGENT-OPS.md` §4/§5 → `INDEX.md` §2（会话 8 条规则）
+`AGENTS.md` → `INDEX.md` §0 → `TASKS/README.md` §0/§4/§5/§7
 → `TASKS/README.md` §0/§4/§5/§7 → `PITFALLS/README.md`（索引 + 正文编号）
 → `reports/` 最近 40 篇、各角度 `sessions/` 最近 20 篇。分角度细则可派既有叶卡 `doc-audit`。
 

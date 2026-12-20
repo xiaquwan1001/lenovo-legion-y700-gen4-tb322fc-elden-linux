@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 """apk_install.py — droidloom APK 安装 MVP 第 1–3 步（plan / install / verify）。
 
-设计约束（见 archive/20261219-reports-old/native-apk-install-feasibility-20261128.md §3）：
+设计约束（见 reports/native-apk-install-feasibility-20261128.md §3）：
   * 纯标准库；宿主机没有 aapt/aapt2/apksigner（实测），所以自带二进制
     AndroidManifest.xml(AXML) 解析器，从包里读 package / versionCode / versionName /
     split / minSdk / targetSdk / ABI。
