@@ -10,10 +10,14 @@ After=network-online.target chrony.service
 ConditionPathExists=/usr/sbin/chronyd
 
 [Service]
-Type=oneshot
+# 2026-12-19：Type=oneshot → simple。oneshot 的 start job 要等脚本退出，而 WantedBy=multi-user.target
+# 会把它并进 boot 事务 ⇒ NTP 不可达（captive portal / UDP/123 被拦）时阻塞 200–380 s
+# （设备实测：boot 0 等 200 s 锁，multi-user/graphical 同一秒 22:03:21 才达成；boot -2 等 180 s 且 failed）。
+# simple 在 fork 后 start job 即完成，不参与 boot 关键路径；脚本内轮询 ≤180 s、无锁/超时都 exit 0，
+# 另以 RuntimeMaxSec=300 对后台进程做挂钟封顶（取代原来只约束 oneshot 的 TimeoutStartSec）。
+Type=simple
 ExecStart=/usr/local/sbin/elden-time-baseline.sh
-# 内部等待上限 180 s + set-ntp/enable 开销，300 s 留余量
-TimeoutStartSec=300
+RuntimeMaxSec=300
 
 [Install]
 WantedBy=multi-user.target

@@ -1,0 +1,122 @@
+[lock] acquired（1 pid=747314）
+ac2dfcd2-abdd-4147-922b-ea8c9bdda4e7
+2026-12-20 10:39:11
+2026-12-20T10:39:40+08:00
+=== failed ===
+=== targets ===
+2026-12-20T10:39:21+08:00 elden systemd[1]: modprobe@fuse.service: Deactivated successfully.
+2026-12-20T10:39:21+08:00 elden systemd[1]: fake-hwclock-load.service: Deactivated successfully.
+2026-12-20T10:39:21+08:00 elden systemd[1]: fake-hwclock-load.service: Deactivated successfully.
+2026-12-20T10:39:21+08:00 elden systemd[1]: abl-dump.service: Deactivated successfully.
+2026-12-20T10:39:21+08:00 elden systemd[1]: camera-modules.service: Deactivated successfully.
+2026-12-20T10:39:21+08:00 elden systemd[1]: e2scrub_reap.service: Deactivated successfully.
+2026-12-20T10:39:21+08:00 elden systemd[1]: elden-bootlog.service: Deactivated successfully.
+2026-12-20T10:39:21+08:00 elden systemd[1]: elden-crash-rotate.service: Deactivated successfully.
+2026-12-20T10:39:21+08:00 elden systemd[1]: kdump-load.service: Deactivated successfully.
+2026-12-20T10:39:21+08:00 elden systemd[1]: pstore-catch.service: Deactivated successfully.
+2026-12-20T10:39:21+08:00 elden systemd[1]: bt-alias.service: Deactivated successfully.
+2026-12-20T10:39:21+08:00 elden systemd[1]: elden-sensorproxy-sync.service: Deactivated successfully.
+2026-12-20T10:39:21+08:00 elden systemd[1]: Started time-sync.service - Set the wall clock once the network is up.
+2026-12-20T10:39:21+08:00 elden systemd[1]: elden-time-baseline.service: Deactivated successfully.
+2026-12-20T10:39:23+08:00 elden systemd[1]: session-2.scope: Deactivated successfully.
+2026-12-20T10:39:26+08:00 elden systemd[1]: systemd-rfkill.service: Deactivated successfully.
+2026-12-20T10:39:31+08:00 elden systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+2026-12-20T10:39:34+08:00 elden systemd[1]: user@0.service: Deactivated successfully.
+2026-12-20T10:39:34+08:00 elden systemd[1]: run-user-0.mount: Deactivated successfully.
+2026-12-20T10:39:34+08:00 elden systemd[1]: user-runtime-dir@0.service: Deactivated successfully.
+2026-12-20T10:39:38+08:00 elden systemd[1]: ath12k-retry.service: Deactivated successfully.
+2026-12-20T10:39:38+08:00 elden systemd[1]: systemd-rfkill.service: Deactivated successfully.
+=== blame head ===
+17.569s ath12k-retry.service
+ 2.011s ab-mark-successful.service
+  495ms dev-sda17.device
+  472ms systemd-udev-trigger.service
+  470ms systemd-journal-flush.service
+  428ms user@1001.service
+  381ms user@0.service
+  335ms iio-sensor-proxy.service
+  317ms bluetooth.service
+  307ms alsa-restore.service
+=== baseline unit ===
+SubState=dead
+Type=simple
+RuntimeMaxUSec=5min
+Result=success
+ExecMainStatus=0
+2026-12-20T10:39:21+08:00 elden systemd[1]: Started elden-time-baseline.service - Elden time baseline self-heal (network up -> NTP on -> wait NTPSynchronized).
+2026-12-20T10:39:21+08:00 elden systemd[1]: elden-time-baseline.service: Deactivated successfully.
+=== baseline log ===
+2026-12-20T02:39:21Z [time-baseline] time-sync.sh 正持锁 → 立即让位 exit 0（chronyd 由对方收尾）
+=== time-sync ===
+active
+SubState=running
+Type=simple
+Result=success
+=== sensors safety ===
+disabled
+enabled
+inactive
+inactive
+active
+=== ntp ===
+no
+[lock] acquired（1 pid=747534）
+2026-12-20T10:39:23+08:00 elden systemd[1828]: Startup finished in 373ms.
+2026-12-20T10:39:26+08:00 elden systemd[1233]: Startup finished in 5.488s.
+2026-12-20T10:39:40+08:00 elden systemd[3908]: Startup finished in 377ms.
+===
+===
+Bootup is not yet finished (org.freedesktop.systemd1.Manager.FinishTimestampMonotonic=0).
+Please try again later.
+Hint: Use 'systemctl list-jobs' to see active jobs
+2026-12-20T10:39:21+08:00 elden systemd[1]: Started time-sync.service - Set the wall clock once the network is up.
+===
+[time-sync] 2026年 12月 20日 星期日 02:39:42 UTC default route after ~20s
+2026-12-20T02:39:44Z chronyd version 4.9 starting (+CMDMON +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +NTS +SECHASH +IPV6 -DEBUG)
+[lock] acquired（1 pid=748153）
+2026-12-20T10:40:14+08:00
+ 10:40:14 up 1 min,  2 users,  load average: 0.84, 0.31, 0.11
+active
+active
+===
+Startup finished in 8.817s (kernel) + 31.466s (userspace) = 40.284s 
+graphical.target reached after 31.454s in userspace.
+===
+2026-12-20T10:39:23+08:00 elden systemd[1828]: Startup finished in 373ms.
+2026-12-20T10:39:26+08:00 elden systemd[1233]: Startup finished in 5.488s.
+2026-12-20T10:39:40+08:00 elden systemd[3908]: Startup finished in 377ms.
+2026-12-20T10:39:51+08:00 elden systemd[1]: Reached target multi-user.target - Multi-User System.
+2026-12-20T10:39:51+08:00 elden systemd[1]: Reached target graphical.target - Graphical Interface.
+2026-12-20T10:39:51+08:00 elden systemd[1]: Startup finished in 8.817s (kernel) + 31.466s (userspace) = 40.284s.
+2026-12-20T10:40:14+08:00 elden systemd[5023]: Startup finished in 341ms.
+===
+2026-12-20T10:39:21+08:00 elden systemd[1]: Started time-sync.service - Set the wall clock once the network is up.
+2026-12-20T10:39:21+08:00 elden systemd[1]: Started elden-time-baseline.service - Elden time baseline self-heal (network up -> NTP on -> wait NTPSynchronized).
+2026-12-20T10:39:21+08:00 elden systemd[1]: elden-time-baseline.service: Deactivated successfully.
+===
+[time-sync] 2026年 12月 20日 星期日 02:39:42 UTC default route after ~20s
+2026-12-20T02:39:44Z chronyd version 4.9 starting (+CMDMON +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +NTS +SECHASH +IPV6 -DEBUG)
+2026-12-20T02:40:04Z chronyd exiting
+2026-12-20T02:40:09Z chronyd version 4.9 starting (+CMDMON +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +NTS +SECHASH +IPV6 -DEBUG)
+===
+[lock] acquired（1 pid=758130）
+2026-12-20T10:42:18+08:00
+inactive
+active
+SubState=dead
+Result=success
+ExecMainStatus=0
+2026-12-20T10:39:21+08:00 elden systemd[1]: Started time-sync.service - Set the wall clock once the network is up.
+2026-12-20T10:42:04+08:00 elden systemd[1]: time-sync.service: Deactivated successfully.
+===
+2026-12-20T02:40:29Z chronyd exiting
+2026-12-20T02:40:34Z chronyd version 4.9 starting (+CMDMON +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +NTS +SECHASH +IPV6 -DEBUG)
+2026-12-20T02:40:54Z chronyd exiting
+2026-12-20T02:40:59Z chronyd version 4.9 starting (+CMDMON +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +NTS +SECHASH +IPV6 -DEBUG)
+2026-12-20T02:41:19Z chronyd exiting
+2026-12-20T02:41:24Z chronyd version 4.9 starting (+CMDMON +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +NTS +SECHASH +IPV6 -DEBUG)
+2026-12-20T02:41:44Z chronyd exiting
+[time-sync] after step: 2026年 12月 20日 星期日 02:41:49 UTC (tries=5 ntp_ok=1)
+===
+===
+0

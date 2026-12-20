@@ -37,20 +37,23 @@ else
 	pkill -x chronyd 2>/dev/null || true
 fi
 # 重试（2026-11-19 加）：冷起时默认路由可能晚于本脚本就绪（实测：开机 90 s 内没网 ⇒
-# 一次失败就永久错时钟，之后 apt 的 TLS 全 `certificate verify failed`）。最多 12 次 × 20 s。
+# 一次失败就永久错时钟，之后 apt 的 TLS 全 `certificate verify failed`）。最多 12 次。
 # 判据用 **chronyd -q 的退出码**（失败=没网/没源），不用 `date +%Y` 之类日期阈值——
 # 本机 RTC 冷起会给「镜像构建日 2026-04-13」而不是 1970，日期阈值判不出来（实测踩到）。
-try=0; ntp_ok=1
+# 2026-12-19 改：加挂钟上限 120 s（每轮 timeout 20 + sleep 5）。旧 12×(90+20)=~22 min 空转并一直
+#   占着 /run/time-sync.lock；captive portal / 只拦 UDP/123 时 DNS 可解析，旧离线判据不生效，
+#   实测 boot 0 的 time-sync 跑了 22m37s，把 elden-time-baseline 拖到 200 s 锁等待。超时后走 HTTP Date 兜底。
+try=0; ntp_ok=1; ts_start=$(date +%s)
 while [ $try -lt 12 ]; do
-	if timeout 90 chronyd -q "pool ntp.aliyun.com iburst" >>"$LOG" 2>&1; then ntp_ok=0; break; fi
+	[ $(( $(date +%s) - ts_start )) -ge 120 ] && break
+	if timeout 20 chronyd -q "pool ntp.aliyun.com iburst" >>"$LOG" 2>&1; then ntp_ok=0; break; fi
 	try=$((try + 1))
-	# 离线（无 DNS/外网）时不再空转 12 次（最长 ~22 min 占着 chrony pid）：交给后面的 HTTP 兜底，
-	# chronyd 保持/恢复运行，联网后自动校时。2026-12-18 新重建根实测。
+	# 离线（无 DNS/外网）时不再空转：交给后面的 HTTP 兜底，chronyd 保持/恢复运行，联网后自动校时。
 	if ! timeout 5 getent hosts ntp.aliyun.com >/dev/null 2>&1; then
 		echo "[time-sync] no DNS for ntp.aliyun.com (offline) — stop retrying at try=$try" >>"$LOG"
 		break
 	fi
-	sleep 20
+	sleep 5
 done
 echo "[time-sync] after step: $(date -u) (tries=$try ntp_ok=$ntp_ok)" >>"$LOG"
 

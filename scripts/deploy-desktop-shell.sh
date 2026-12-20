@@ -1554,9 +1554,11 @@ if [ "$CN_OK" = 1 ]; then
 		no "缺 $CN_REPORT（§12.5 的安装/回退命令唯一入口；本节拒绝凭空打印安装命令）"
 	fi
 	# ⑧ 内容自检：跑脚本自带的离线夹具（假 adb/nft/探针 ⇒ **不碰设备、不碰内核、不建 nft 表**）。
-	#    默认 DL_WAIT_EGRESS=300 会让这一条挂在「等出网」上 ⇒ 压到 1 s（只是让自检能跑完，不改任何语义）。
+	#    --selftest 自带 hermetic 隔离（2026-12-19）：不吃调用方 DL_* 控制变量，夹具默认预算
+	#    30s/poll 1s ⇒ 本节直接裸调即可（原先传 DL_WAIT_EGRESS=1 会把未显式设预算的用例压到 1s，
+	#    高负载下随机红；报告 reports/artifacts/selftest-flake-20261219/）。
 	if [ -x "$CN_SRC" ]; then
-		if DL_WAIT_EGRESS=1 DL_EGRESS_POLL=1 timeout -k 5 240 "$CN_SRC" --selftest >/tmp/elden-cn-selftest.log 2>&1; then
+		if timeout -k 5 240 "$CN_SRC" --selftest >/tmp/elden-cn-selftest.log 2>&1; then
 			ok "脚本 --selftest 绿（$(grep -c '✓' /tmp/elden-cn-selftest.log) 通过 / $(grep -c '✗' /tmp/elden-cn-selftest.log) 失败；假 adb/nft 夹具，零设备访问）"
 		else
 			no "脚本 --selftest 红 ⇒ $(grep -E '✗|SELFTEST FAIL' /tmp/elden-cn-selftest.log | head -2 | tr '\n' ' ' | cut -c1-200)（内容坏了 ⇒ 部署它没有意义，先修两件再谈落位）"

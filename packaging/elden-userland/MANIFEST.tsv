@@ -72,7 +72,7 @@ dst	kind	sha256	size	mode	repo_src
 /usr/local/sbin/elden-powerlog-mark.sh	script	b935b179eea5315c86899823f750d29853a774b1f3a5875510782b44a02fd505	1107	755	files/usr/local/sbin/elden-powerlog-mark.sh
 /usr/local/sbin/elden-powerlog.initd	script	cbb0bff806333d4ce7db22780bba7e727f4232577714884e722a091c655e686b	1039	755	files/usr/local/sbin/elden-powerlog.initd
 /usr/local/sbin/elden-reap-session-worker.sh	script	a3a23db508c5bfd69f6aeca179eaef7e76beee6c2121f0d413d1a03be2434b01	1943	755	files/usr/local/sbin/elden-reap-session-worker.sh
-/usr/local/sbin/elden-sensorproxy-sync.sh	script	3ddfaa2fec9e1e0fa6296a5d0bfc2a6a388cdc06f70ddc54492cc621ad918349	1844	755	files/usr/local/sbin/elden-sensorproxy-sync.sh
+/usr/local/sbin/elden-sensorproxy-sync.sh	script	188f4c2f84d667956106645ce288b4ea0bbce3f0c7ef887048beb8ee283db515	2464	755	files/usr/local/sbin/elden-sensorproxy-sync.sh
 /usr/local/sbin/elden-sensorspd-start	script	f453885d8f4e5141839bc5efa3e898c3337be422126ac5b068f928ddf38d8860	570	755	files/usr/local/sbin/elden-sensorspd-start
 /usr/local/sbin/elden-session-root	script	1190def52f4942b50bdc5c69811c21ff8303c324635677a6899d0008d10927e7	552	755	files/usr/local/sbin/elden-session-root
 /usr/local/sbin/elden-session-user	script	015fbb3ba59619bbc40968464c380f2a27119a878b589045038c36331d98abf9	3704	755	files/usr/local/sbin/elden-session-user
@@ -94,7 +94,7 @@ dst	kind	sha256	size	mode	repo_src
 /usr/local/sbin/sleep-cumulative.sh	script	53323d290be8c2929c22e5d38e2cc5a54a56db656de41c0f3f53ff0f68e3e3d2	2764	644	files/usr/local/sbin/sleep-cumulative.sh
 /usr/local/sbin/slot-attr.py	python	a9bd30ed1bce67a3ba2d3da25b4754cb52b3feb458999989740c01b649205ff4	21829	755	files/usr/local/sbin/slot-attr.py
 /usr/local/sbin/start-desktop.sh	script	0986a8bb942ca9956ab8060bfc118b3ca7e451c14e77f4f4e6891b4d1e9fd74f	5381	755	files/usr/local/sbin/start-desktop.sh
-/usr/local/sbin/time-sync.sh	script	b6d30ce54f6687a99b05a8608ac92a691468b5c93ca99bc9115cad8687f17fdd	3784	755	files/usr/local/sbin/time-sync.sh
+/usr/local/sbin/time-sync.sh	script	ce2aa16a131d1b4ef8573b999b9fa8b3ece68e79b6ad9cea0b659c466ab956cc	4127	755	files/usr/local/sbin/time-sync.sh
 /usr/local/sbin/usb-gadget	script	c95ff928ed354ed4263537bb44b7fc630bb2bddfb6c9c90ddf75cc54c9233c29	3188	755	files/usr/local/sbin/usb-gadget
 /usr/local/sbin/waydroid-ipv6	script	38dedcbbdd59b37830916feb13312d6072f9b28ee944fb6034e3dabd1abeee8c	2046	755	files/usr/local/sbin/waydroid-ipv6
 /usr/local/sbin/waydroid-session.sh	script	2eb901dbe4b81cd45835fceebafd2228ebaf834651883dd14bd3a0fb324f8026	2337	755	files/usr/local/sbin/waydroid-session.sh

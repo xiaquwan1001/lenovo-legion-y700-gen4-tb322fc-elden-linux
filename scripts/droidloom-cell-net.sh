@@ -30,7 +30,7 @@
 #   scripts/droidloom-cell-net.sh apply      # 幂等：有界等 cell adb + **裸 IP** 探针 → 建表/复位 → 收尾 check
 #   scripts/droidloom-cell-net.sh check      # ① 默认路由（main + table wlan0）② 出网探针 ③ adb device
 #   scripts/droidloom-cell-net.sh revert     # 删独立 nft 表（没建也幂等）；cell 侧无写入
-#   scripts/droidloom-cell-net.sh --selftest # 离线自检（假 adb/nft/探测夹具，不碰设备）
+#   scripts/droidloom-cell-net.sh --selftest # 离线自检（假 adb/nft/探测夹具，不碰设备；自带 hermetic 隔离，不吃 DL_* 环境）
 #   DL_SELFTEST_FULL=1 …--selftest           # 额外跑「adb = sleep 200 + 预算 300s」的保真尺度负例（~5 min）
 #
 # check 的两个正确用法（cell 的 10.177.0.2:5555 只在平板自己的网络里可达）：
@@ -729,6 +729,25 @@ FX
 
 selftest() {
 	local rc out t0 t1
+	# hermetic 隔离（2026-12-19）：--selftest 不吃调用方环境里的 DL_* 控制变量。
+	# 反例：deploy-desktop-shell.sh §26 曾用 `DL_WAIT_EGRESS=1 DL_EGRESS_POLL=1 … --selftest`，
+	# 未显式设预算的用例继承 1 s 预算 ⇒ 高负载下首轮 call_limit 就归零 ⇒ wait_cell_egress
+	# 立刻「等满 1s」⇒ skip_boot ⇒ P5/R2/R3/R6 等随机红。故先清掉 DL_*，再把进程内已派生
+	# 变量复位到生产默认，最后给夹具探测一套够用的默认预算（30s / poll 1s）。
+	# 用例内显式 `DL_*=… "$0" apply` 仍然覆盖这组默认（前缀赋值优先于 export）。
+	unset DL_WAIT_EGRESS DL_EGRESS_POLL DL_WAIT_RESOLVER DL_RESOLVER_POLL \
+		DL_RESOLVER DL_RESOLVECTL DL_RESOLV_CONF DL_HOST_UPLINK DL_IP_SHOW \
+		DL_ADB DL_NFT DL_ADB_USER DL_ADB_TIMEOUT DL_NFT_TIMEOUT DL_CMD_TIMEOUT \
+		DL_CONNECT_TRIES DL_CONNECT_WAIT DL_DNS_REDIRECT DL_STATE_FILE \
+		DL_IFACE DL_CELL_IP DL_SERIAL DL_SSID DL_SECURITY DL_CELL_HOST_MARKER
+	IFACE=dlh1001 CELL_IP=10.177.0.2 SERIAL=10.177.0.2:5555 SSID=Droidloom SECURITY=open
+	ADB=adb NFT=nft RESOLVECTL=resolvectl RESOLV_CONF=/etc/resolv.conf ADB_USER=xuqianhui1001
+	CONNECT_TRIES=3 CONNECT_WAIT=5 DNS_REDIRECT=0
+	STATE_FILE=/run/droidloom-cell-net.state HOST_UPLINK=wlan0 IP_SHOW=ip
+	ADB_TIMEOUT=15 NFT_TIMEOUT=10 CMD_TIMEOUT=5
+	# 夹具默认预算：假 adb/nft 首轮就该绿，30s 只是 8 并发/高负载下的余量（不是真等出网）。
+	EGRESS_WAIT=30 EGRESS_POLL=1 WAIT_RESOLVER=30 RESOLVER_POLL=1
+	export DL_WAIT_EGRESS="$EGRESS_WAIT" DL_EGRESS_POLL="$EGRESS_POLL"
 	ST_TMP=$(mktemp -d) || { echo "mktemp 失败" >&2; return 2; }
 	trap 'rm -rf "$ST_TMP"' EXIT
 	local tmp=$ST_TMP
@@ -918,8 +937,10 @@ FX
 	# ---- 2026-12-03 重 boot FAIL 的回归组（R*）：把 `>&2` 去掉就会红 ----
 	# ---- 2026-12-03 重 boot FAIL 的回归组（R*）：去掉 `>&2` / 加回未验证兜底 / 把 skip 改回 rc=1 都会红 ----
 	st_begin "R1 回归（主 bug）：detect_resolver 的 stdout 只允许单个已验证 IPv4，诊断不得进 stdout"
-	out=$(DL_TCP53_PROBE="$tmp/probe-ok" DL_DNS_ANSWER_PROBE="$tmp/probe-ok" \
-		DL_RESOLVECTL="$tmp/resolvectl-real" DL_RESOLV_CONF="$tmp/resolv-ok" \
+	# 注意：detect_resolver 是**进程内函数**，读的是 shell 变量 $RESOLVECTL/$RESOLV_CONF（不是 DL_*），
+	# 所以这里必须直接以变量名前缀钉住夹具——否则它会去问宿主机真 resolvectl（本机首项 202.38.64.56 ⇒ 随机红）。
+	out=$(RESOLVECTL="$tmp/resolvectl-real" RESOLV_CONF="$tmp/resolv-ok" \
+		DL_TCP53_PROBE="$tmp/probe-ok" DL_DNS_ANSWER_PROBE="$tmp/probe-ok" \
 		WAIT_RESOLVER=0 detect_resolver 2>"$tmp/r1.err")
 	rc=$?
 	st_expect_rc "R1 detect_resolver（可达 ⇒ 给取值）" 0 "$rc"
@@ -928,8 +949,8 @@ FX
 	st_expect_grep "R1 取值 = Current DNS Server" '^202\.38\.64\.18$' "$tmp/r1.out"
 	st_expect_grep_rev "R1 stdout 无 warn 字样" 'warn' "$tmp/r1.out"
 	st_expect_grep_rev "R1 stdout 无 [ 字符" '\[' "$tmp/r1.out"
-	out=$(DL_TCP53_PROBE="$tmp/probe-down" DL_DNS_ANSWER_PROBE="$tmp/probe-down" \
-		DL_RESOLVECTL="$tmp/resolvectl-real" DL_RESOLV_CONF="$tmp/resolv-ok" \
+	out=$(RESOLVECTL="$tmp/resolvectl-real" RESOLV_CONF="$tmp/resolv-ok" \
+		DL_TCP53_PROBE="$tmp/probe-down" DL_DNS_ANSWER_PROBE="$tmp/probe-down" \
 		WAIT_RESOLVER=0 detect_resolver 2>"$tmp/r1b.err")
 	rc=$?
 	st_expect_rc "R1b 全不通过 ⇒ rc=1（不再给未验证取值）" 1 "$rc"
@@ -1169,7 +1190,7 @@ FX
 		rm -f "$tmp/nftstate" "$tmp/state"
 		t0=$(date +%s)
 		DL_ADB="$tmp/adb-sleep200" DL_NFT="$tmp/nft" DL_ADB_USER='' \
-			DL_CELL_HOST_MARKER="$tmp/cellhost" \
+			DL_WAIT_EGRESS=300 DL_CELL_HOST_MARKER="$tmp/cellhost" \
 			FAKE_ADB_SCENARIO=ok FAKE_NFT_STATE="$tmp/nftstate" \
 			timeout -k 2 400 "$0" apply >"$tmp/t1b" 2>&1
 		rc=$?

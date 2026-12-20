@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：590
+- 报告总数：599
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -17,18 +17,18 @@
 | `d10` | 23 | `d10-monitor-r78-20261211.md` |
 | `round` | 19 | `round-134-summary-20261219.md` |
 | `phosh` | 18 | `phosh-mobian-return-prep-20261219.md` |
-| `android` | 13 | `android-clean-boot-route-20261219.md` |
+| `android` | 14 | `android-line-history-followup-20261220.md` |
 | `stevia` | 13 | `stevia-d5d6-device-r117-20261216.md` |
 | `aw88461` | 12 | `aw88461-h45-exec-r84-20261212.md` |
 | `mail` | 12 | `mail-monitor-prep-20261218.md` |
 | `comm` | 11 | `comm-monitor-fdo-face-20261219.md` |
-| `device` | 10 | `device-capability-restore-20261219.md` |
+| `device` | 11 | `device-capability-restore-20261219.md` |
 | `t136` | 10 | `t136-anim-strategy-r122-20261217.md` |
+| `upstream` | 10 | `upstream-shape-preferences-20261219.md` |
 | `bot` | 9 | `bot-review-triage-r85-20261212.md` |
 | `doc` | 9 | `doc-slim-r104-20261215.md` |
 | `phoc` | 9 | `phoc-nav-v2-20261219.md` |
 | `repo` | 9 | `repo-slim-r104-20261215.md` |
-| `upstream` | 9 | `upstream-clean-check-20261217.md` |
 | `ux` | 9 | `ux-capture-harness-r77-20261211.md` |
 | `wcn7861` | 9 | `wcn7861-krzysztof-thread-r70-20261209.md` |
 | `ath12k` | 8 | `ath12k-assoc-retune-20261217.md` |
@@ -59,6 +59,7 @@
 | `t127` | 3 | `t127-e3-r93-20261213.md` |
 | `tablet` | 3 | `tablet-devenv-restore-20261219.md` |
 | `abrupt` | 2 | `abrupt-reset-adsp-remote-heap-thp-20261216.md` |
+| `audio` | 2 | `audio-share-and-sync-prep-20261219.md` |
 | `backlog` | 2 | `backlog-consistency-r65-20261208.md` |
 | `deploy` | 2 | `deploy-check-green-r48-20261207.md` |
 | `dpu` | 2 | `dpu-hang-evidence-20261212.md` |
@@ -85,7 +86,6 @@
 | `abl` | 1 | `abl-dump-auto-20261214.md` |
 | `acceptance` | 1 | `acceptance-automation-r28-20261206.md` |
 | `agent` | 1 | `agent-degradation-audit-20261219.md` |
-| `audio` | 1 | `audio-share-and-sync-prep-20261219.md` |
 | `audioreach` | 1 | `audioreach-tplg-pr99-20261211.md` |
 | `bt` | 1 | `bt-a2dp-sbc-r69c-20261209.md` |
 | `cache` | 1 | `cache-cleanup-r105-20261215.md` |
@@ -127,6 +127,7 @@
 | `n2` | 1 | `n2-patchwork-r65-20261208.md` |
 | `n4` | 1 | `n4-tplg-r65-20261208.md` |
 | `n5` | 1 | `n5-gmu-dt-20261205.md` |
+| `nav` | 1 | `nav-intent-community-scan-20261219.md` |
 | `outbound` | 1 | `outbound-r68-lanea-20261209.md` |
 | `paradigm` | 1 | `paradigm-migration-inventory-20261208.md` |
 | `ping06` | 1 | `ping06-preflight-r79-20261211.md` |
@@ -145,6 +146,9 @@
 | `reports` | 1 | `reports-archive-old-r141-20261219.md` |
 | `reviewer` | 1 | `reviewer-style-matrix-r71-20261209.md` |
 | `s2` | 1 | `s2-74-device-20261211.md` |
+| `selftest` | 1 | `selftest-flake-investigation-20261219.md` |
+| `sensorproxy` | 1 | `sensorproxy-sync-boot-policy-20261219.md` |
+| `sensorspd` | 1 | `sensorspd-safety-state-recheck-20261219.md` |
 | `session` | 1 | `session-abort-forensics-r72-20261210.md` |
 | `stale` | 1 | `stale-cmd-r104-20261215.md` |
 | `suspend` | 1 | `suspend-fail-20261218.md` |
@@ -165,6 +169,7 @@
 | `t89` | 1 | `t89-turnip-upstream-prep-20261208.md` |
 | `taskboard` | 1 | `taskboard-wire-20261217.md` |
 | `tb322fc` | 1 | `tb322fc-r2-kernel-public-build-audit-20261207.md` |
+| `time` | 1 | `time-baseline-captive-portal-investigation-20261219.md` |
 | `todo` | 1 | `todo-sweep-20261212.md` |
 | `touch` | 1 | `touch-feature-proposal-r91-20261213.md` |
 | `trim` | 1 | `trim-20261205.md` |
@@ -386,8 +391,9 @@
 - `phosh-phoc-follow-r69-20261209.md` — phosh/phoc 只读跟进（lane b，2026-12-09 第六十九轮）
 - `phosh-reclaim-reinstall-r71-20261209.md` — phosh reclaim 件装回 r71（2026-12-09）— P0/P1 完成，P2 阻塞上报
 
-## `android`（13）
+## `android`（14）
 
+- `android-line-history-followup-20261220.md` — 安卓线历史调研续篇：12-19 事故复现与门禁落地核对 + phosh+mobian 状态更新（2026-12-20）
 - `android-clean-boot-route-20261219.md` — 安卓「干净尝试启动」路线（2026-12-19，只读规划）
 - `android-gates-registration-20261219.md` — 安卓线五条 E 门：登记入 `cross-project-gate` 门禁登记表（2026-12-19）
 - `android-line-evidence-audit-20261219.md` — 安卓线证据归因复核（对 r135 只读复盘的对抗式回查，2026-12-19）
@@ -462,9 +468,10 @@
 - `comm-lane-r34-20261206.md` — 通信只读 lane · 第三十四轮（2026-12-06）
 - `comm-triage-r37-20261206.md` — R2 外部回复巡检（第三十七轮，2026-12-06T14:0xZ 现查，零外发 / 零投递 / 零回帖）
 
-## `device`（10）
+## `device`（11）
 
 - `device-capability-restore-20261219.md` — 平板能力补充（2026-12-19 20:2x–21:1x CST）
+- `device-nav-intent-test-20261219.md` — 真机验证：phoc v2 `wp_navigation_intent_v1` 原型在 TB322FC/elden 上（r143 lane A，2026-12-19）
 - `device-state-check-restore-20261219.md` — 平板现态检查与「恢复历史最优」尝试（2026-12-19 19:2x–19:4x CST）
 - `device-tests-r133-20261218.md` — 2026-12-18 设备在机待测项（非安卓）：H14 / H5 / H53 / H55
 - `device-tidy-r126-20261217.md` — r126 lane B — DEVICE-TIDY-R125-T127：r125 unit 对齐 + T127 尾项（cursor-capture 上机 / OSK0.Visible 采样）
@@ -487,6 +494,19 @@
 - `t136-rot-anim-device-r117-20261216.md` — T136 · 旋转过渡动画件（render_pass 快照）构建 + 设备窗验收（r117 lane B，2026-12-16）
 - `t136-rot-anim-r116-20261216.md` — T136 · 旋转过渡动画 WIP GPU lockup 根因 + 纯 wlroots render_pass 快照草案（r116，2026-12-16）
 - `t136-upstream-draft-20261216.md` — T136 上游化草案（phoc 旋转过渡动画）— 查重、意图 issue、MR patch 规划
+
+## `upstream`（10）
+
+- `upstream-shape-preferences-20261219.md` — 上游三对象「贡献形状偏好」调研 + 本地草稿修订（第 143 轮 lane B）
+- `upstream-clean-check-20261217.md` — 干净上游补丁门（upstream-clean-check）— 机制落地（2026-12-17，r127 lane A）
+- `upstream-r91-20261213.md` — 上游 M 线 2026-12-13 当日备料与日历对账（r91）
+- `upstream-r93-20261213.md` — 上游 M 线 —— r93 状态与 M8 v8 核实报告（2026-12-13）
+- `upstream-replacement-inventory-20261211.md` — 非上游改动 → 上游替代清单（2026-12-11，只读盘点）
+- `upstream-divergence-plan-20261210.md` — 分叉度量与基线对齐方案（内核 7.3.6 → 上游）
+- `upstream-batch-20261209-20261205.md` — 上游 12-09 批次备料（第十九轮 lane d，2026-12-05，只读）
+- `upstream-recheck-20261205.md` — 上游到期复核（第二十一轮 lane c，2026-12-05，只读）
+- `upstream-status-20261205.md` — 上游化当前一页（2026-12-05，第二十二轮 lane d）
+- `upstream-target-audit-20261205.md` — 上游落点审计（2026-12-05，第二十三轮 lane d）——为「明日是否重发 12-09 ping」供料
 
 ## `bot`（9）
 
@@ -535,18 +555,6 @@
 - `repo-slim-r28-20261206.md` — 仓库精简（第二十八轮 lane a，2026-12-06）：out/ 同 sha256 大件硬链接去重
 - `repo-slim2-r29-20261206.md` — 仓库精简第二刀（第二十九轮 lane b，2026-12-06）：`reports/artifacts/` 去重 + 老证据件 zstd 压缩
 - `repo-slim3-r30-20261206.md` — 仓库精简第三刀（第三十轮 lane c，2026-12-06）：`reports/artifacts` 已无可压件 + `SESSIONS/archive` 出仓**否决**
-
-## `upstream`（9）
-
-- `upstream-clean-check-20261217.md` — 干净上游补丁门（upstream-clean-check）— 机制落地（2026-12-17，r127 lane A）
-- `upstream-r91-20261213.md` — 上游 M 线 2026-12-13 当日备料与日历对账（r91）
-- `upstream-r93-20261213.md` — 上游 M 线 —— r93 状态与 M8 v8 核实报告（2026-12-13）
-- `upstream-replacement-inventory-20261211.md` — 非上游改动 → 上游替代清单（2026-12-11，只读盘点）
-- `upstream-divergence-plan-20261210.md` — 分叉度量与基线对齐方案（内核 7.3.6 → 上游）
-- `upstream-batch-20261209-20261205.md` — 上游 12-09 批次备料（第十九轮 lane d，2026-12-05，只读）
-- `upstream-recheck-20261205.md` — 上游到期复核（第二十一轮 lane c，2026-12-05，只读）
-- `upstream-status-20261205.md` — 上游化当前一页（2026-12-05，第二十二轮 lane d）
-- `upstream-target-audit-20261205.md` — 上游落点审计（2026-12-05，第二十三轮 lane d）——为「明日是否重发 12-09 ping」供料
 
 ## `ux`（9）
 
@@ -775,6 +783,11 @@
 - `abrupt-reset-adsp-remote-heap-thp-20261216.md` — 平板夜间硬复位根因：ADSP remote heap 标 reusable 被 THP 清零触碰 → synchronous external abort（2026-12-16）
 - `abrupt-reset-20261211-2244.md` — 平板整机卡死 ~25 s 后自动复位（2026-12-11 22:44:50，vk205，APSS 零痕迹）
 
+## `audio`（2）
+
+- `audio-share-and-sync-prep-20261219.md` — audio share 常驻服务 + 平板工作项目与环境同步 — 子代理准备清单
+- `audio-share-restore-20261219.md` — audio share 客户端常驻服务补完 + wireplumber 自愈四件落位（设备写 lane）
+
 ## `backlog`（2）
 
 - `backlog-consistency-r65-20261208.md` — 台账/文档口径一致性（第六十五轮 lane e，2026-12-08）
@@ -900,10 +913,6 @@
 ## `agent`（1）
 
 - `agent-degradation-audit-20261219.md` — Agent 执行退化审计：误导/干扰源清单与处置建议（2026-12-19）
-
-## `audio`（1）
-
-- `audio-share-and-sync-prep-20261219.md` — audio share 常驻服务 + 平板工作项目与环境同步 — 子代理准备清单
 
 ## `audioreach`（1）
 
@@ -1069,6 +1078,10 @@
 
 - `n5-gmu-dt-20261205.md` — N5 `gmu@3d37000` 节点形态取证（2026-12-05，第二十三轮 lane b）
 
+## `nav`（1）
+
+- `nav-intent-community-scan-20261219.md` — 导航意图（navigation intent）/返回手势 社区动向扫描（2026-12-19，第 143 轮 lane C）
+
 ## `outbound`（1）
 
 - `outbound-r68-lanea-20261209.md` — r68 lane a — 外发就绪（B14 五门 + B15/B17 就绪核对 + D10 分诊）· 2026-12-09
@@ -1140,6 +1153,18 @@
 ## `s2`（1）
 
 - `s2-74-device-20261211.md` — S2 上机读数（7.4-rc6 重贴）— vk203 → vk205
+
+## `selftest`（1）
+
+- `selftest-flake-investigation-20261219.md` — `droidloom-cell-net.sh --selftest` 偶发红（P5/P6/R2/R3/R6）—— 根因、修复与复验
+
+## `sensorproxy`（1）
+
+- `sensorproxy-sync-boot-policy-20261219.md` — `elden-sensorproxy-sync` 开机策略 —— 收敛门（enabled）与「无 sensorspd 不阻塞 boot」两全
+
+## `sensorspd`（1）
+
+- `sensorspd-safety-state-recheck-20261219.md` — sensorspd 安全态与阶段二复验前置 —— 只读复核（2026-12-20 10:29–10:31 CST）
 
 ## `session`（1）
 
@@ -1220,6 +1245,10 @@
 ## `tb322fc`（1）
 
 - `tb322fc-r2-kernel-public-build-audit-20261207.md` — 审计：`xiaquwan1001/tb322fc-r2-kernel-public-build`（2026-12-07，只读）
+
+## `time`（1）
+
+- `time-baseline-captive-portal-investigation-20261219.md` — elden-time-baseline.service 阻塞 boot：机理、实测与修法调查（2026-12-20 只读）
 
 ## `todo`（1）
 

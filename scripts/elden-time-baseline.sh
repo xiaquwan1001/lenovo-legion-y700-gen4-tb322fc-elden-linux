@@ -12,7 +12,9 @@
 #     /usr/lib/systemd/ntp-units.d/50-chrony.list 注册 chrony.service，systemd ≥252
 #     的 timedated 由此发现第三方 NTP；失败兜底 systemctl enable --now chrony.service）
 #   → 等 NTPSynchronized=yes（≤180 s）
-#   → 超时 exit 1（单元进 systemctl --failed，失败可见；不静默吞）。
+#   → 超时只记录、exit 0（不判失败：离线 / captive portal / UDP/123 被拦时
+#     NTPSynchronized 可长期为 no；chrony 保持启用，联网后自动校时）。
+#   → 与 time-sync.sh 共用 /run/time-sync.lock：拿不到锁立即让位（flock -n，不排队干等）。
 #
 # 用法：
 #   elden-time-baseline.sh                          # 运行（rootfs/debian/units-extra/elden-time-baseline.service 调用）
@@ -124,12 +126,13 @@ if ! command -v systemctl >/dev/null 2>&1; then
 fi
 # 与 time-sync.sh 互斥：两者都会启/停 chronyd，并发会把 chrony.service 打成 failed
 # （2026-12-18 实测：time-sync 的 `chronyd -q` 与 timedated 启动的 chrony.service 抢 pid 文件）。
-# 先到者持锁；后到者最多等 200 s，仍被占就让位（对方跑完会自己起 chronyd）。
+# 先到者持锁；后到者**立即让位**（2026-12-19 改：原 `flock -w 200` 在 boot 0 实测干等 200 s，
+# 而 time-sync.sh 是 Type=simple、持锁全程最长 22 min ⇒ 200 s 锁等待直接顶住 multi-user/graphical）。
 if [ -e /run/time-sync.lock ] || [ -d /run ]; then
 	exec 9>/run/time-sync.lock 2>/dev/null || true
 	if command -v flock >/dev/null 2>&1; then
-		if ! flock -w 200 9 2>/dev/null; then
-			log "time-sync.sh 仍持锁（>200 s）→ 让位 exit 0（chronyd 由对方收尾）"
+		if ! flock -n 9 2>/dev/null; then
+			log "time-sync.sh 正持锁 → 立即让位 exit 0（chronyd 由对方收尾）"
 			exit 0
 		fi
 	fi
@@ -143,18 +146,20 @@ else
 	systemctl enable --now chrony.service >>"$LOG" 2>&1 \
 		|| log "兜底 enable --now chrony.service 也失败（继续等同步判据）"
 fi
-# 2) 等 NTPSynchronized=yes（≤180 s；单元 TimeoutStartSec=300 留余量）
+# 2) 等 NTPSynchronized=yes（≤180 s；单元 Type=simple，不再阻塞 boot；RuntimeMaxSec=300 兜底）
 i=0; s=no
 while [ "$i" -lt 60 ]; do
 	s=$(timedatectl show -p NTPSynchronized --value 2>/dev/null || echo no)
 	[ "$s" = yes ] && { log "NTPSynchronized=yes（等待约 $((i * 3)) s）"; exit 0; }
 	sleep 3; i=$((i + 1))
 done
-# 离线态（无外网/DNS：新根未配 WiFi 凭据或宿主 NAT 未开）不把一次正常启动打成 failed；
-# chrony 仍保持启用，联网后会自动校时。有外网却 180 s 未同步才是真问题 ⇒ exit 1。
-if ! timeout 5 getent hosts deb.debian.org >/dev/null 2>&1; then
-	log "超时 180 s 未同步且无外网/DNS（离线态）→ exit 0；chrony 保持启用，联网后自动同步"
-	exit 0
+# 超时：只记录、不判失败（2026-12-19 改）。旧逻辑用 DNS 判「外网可达」→ exit 1：
+#   captive portal / 只拦 UDP/123 时 DNS 能解析但 NTP 永远不同步（设备 boot -2 实测等满
+#   180 s 后 exit 1 进 --failed；当前网络同样 DNS/HTTP 通但 chronyc 8 源全 Reach 0）。
+# chrony 仍保持启用，联网后会自动校时。
+if timeout 5 getent hosts deb.debian.org >/dev/null 2>&1; then
+	log "超时 180 s 仍未同步（NTPSynchronized=$s；DNS 可解析=在线/受限网）→ exit 0；chrony 保持启用，联网后自动同步"
+else
+	log "超时 180 s 未同步且无 DNS（离线态）→ exit 0；chrony 保持启用，联网后自动同步"
 fi
-log "超时 180 s 仍未同步（NTPSynchronized=$s，外网可达）→ exit 1（单元进 --failed，失败可见）"
-exit 1
+exit 0
