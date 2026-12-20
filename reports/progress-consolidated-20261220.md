@@ -18,7 +18,7 @@
 
 | 路线 | 现状（可指回的读数） | 下一步 / 阻塞 |
 |---|---|---|
-| **设备 / 根** | 在线 vk212；Debian forky/sid；1082 包；failed=0；fork 5 件 manifest 未覆盖；传感器安全态；`qcom/vpu/vpu35_p4.mbn` 已恢复（firmware-audit 120/120，`reports/fw-vpu35-p4-restore-20261220.md`）；新根来源/构建记录 `[未证实]`（`reports/android-line-history-followup-20261220.md` §4） | fork manifest 5 件覆盖；`topbar-color` 标定；传感器恢复需取证窗 + 用户；主机半成品 `/opt/elden/mobian-rootfs-20261219`（3.0G）待 sudo 清 |
+| **设备 / 根** | 在线 vk212；Debian forky/sid；1082 包；failed=0；fork 5 件 manifest 未覆盖；传感器安全态；`qcom/vpu/vpu35_p4.mbn` 已恢复（firmware-audit 120/120，`reports/fw-vpu35-p4-restore-20261220.md`）；新根来源/构建记录 `[未证实]`（`reports/android-line-history-followup-20261220.md` §4） | fork manifest 5 件覆盖；`topbar-color` 标定；传感器恢复需取证通道已就绪（12-19）+ 用户裁决/在场；主机半成品 `/opt/elden/mobian-rootfs-20261219`（3.0G）**2026-12-20 复核已不存在**（见 `reports/human-decisions-20261220.md` §2） |
 | **G1 主线 Linux + 上游化** | G1 封账快照 **36/38**（2026-12-08 历史）；已合入/取件 = M3-DTS 板 DTS+binding（`qcom-arm64-for-7.5-2`）、M6 DSI-PHY v3（`ad98aa1f1119e3`）、M10 ADSP non-secure（`6b032524be16`）、P3 gamma LUT（`85ed774d`）、aw88461 v3（`2f1e8c7f7cd3`+`e316e097ee60`）、coresight modules；在飞 = aw88461 v2（12-20 **12/12 实发** + lore 12/12 在档 + sashiko 3 封待 triage）、WCN7861 BT v6（12-17 实发）、M8 mdss v9 备料（复核 P1=1 待修 cover 文案）、dwc3 v18（12-20 host-role 双口 PASS，`reports/dwc3-v18-host-role-result-20261220.md`；门禁态）、elden-dts v13（排 12-21）、q6apm（排 12-22）、pstore ping（12-23）、battmgr ping（12-24）、T140 reply+boot-draft（复核 OK-with-notes P1=3）；撤回❌ = camss v3（重复）、M9 等；aw86927 v5 等 Dmitry | 逐日排期执行：12-21 v13 / 12-22 q6apm / 12-23 ping-08 / 12-24 ping-01（当日重跑 check→request→approve→send）；M8 v9 与 T140 最早 12-25 冲突待选日+批；dwc3 v18 待批；aw88461 v2 sashiko 3 封先只读 triage（v3 与否待裁） |
 | **G2 安卓容器 / 安卓 a 槽** | G2 封账 **10/13**（历史）；droidloom 67 曾在旧 Denial 根通过（现根未装）；安卓 a 槽 E-H 定因 = 原厂 super `com.android.ondevicepersonalization.capex` 损坏 → zygote `NoClassDefFoundError`（`reports/android-aslot-rawdump-rootcause-20261218.md`）；下一步 E-I = 换同版本完好 capex（未做）；Limbus root 目标仍卡 a 槽；五条 E 门 plan-only（cpg 41/41 登记，生产接线 0，`reports/android-line-history-followup-20261220.md`） | E-I 换 capex（需 userdata/super 写盘窗口与备份）；E 门按最小顺序接线；Waydroid 冷备不动 |
 | **G3 x86 / Steam** | 现无可用运行环境（新根未装 droidloom/box64/Steam）；历史证据：Alpine Box64+Wine PoC、Debian sid 原生 Steam 到登录界面、Denial box64 0.3.4 过 busybox + Steam ARM64 到 `WaitingForCredentials`（存档） | 重新搭环境才会推进；Steam 登录 = 人工门 |
@@ -71,7 +71,7 @@
 3. **aw88461 v2 sashiko 3 封 triage**（先只读判 Medium 是否成立；是否出 v3 待裁，不抢 12-21/22 日位）。
 4. **M8 mdss v9 vs T140 reply+boot-draft**：最早同为 12-25，需二选一（并批 boot-draft 两枚、修 v9 cover P1 文案）。
 5. **dwc3 v18**：host-role 实测已 PASS（`reports/dwc3-v18-host-role-result-20261220.md`），待 `send-gate check/request` 与批准；回信/cover 措辞需人工过一遍（Thinh 12-18 点名）。
-6. **设备/主机人工项**：传感器取证窗（D22 仍挂起，需用户在场）；`/opt/elden/mobian-rootfs-20261219` 3.0G 待用户主终端 sudo 清；H29 pipewire issue 浏览器点 Create；H53 三指手势真手指验收。
+6. **设备/主机人工项**：传感器取证窗**已建并 PASS（12-19）**，现只剩用户裁决重开 D22 + 在场 + 清 `/var/lib/hexagonrpc` overlay；`/opt/elden/mobian-rootfs-20261219` 3.0G **2026-12-20 复核已不存在**（幂等脚本 `scripts/clean-mobian-rootfs-20261219.sh`）；H29 pipewire issue 浏览器点 Create（已裁定重复作废）；H53 三指手势真手指验收（已裁定不排期）。
 
 ---
 
@@ -90,4 +90,4 @@
 - `scripts/check-doc-assets.sh`：**checked=2217 / missing=0 / PASS**（注：命令 = `bash scripts/check-doc-assets.sh`）；`reports-orphan-check.py --check`：**611 篇 / 0 孤儿**；`reports-index.py --check` 最新。
 - `scripts/doctor/04-retired.sh` 口径：`versions/retired-scripts.tsv` **47 行**，6 件新退役均带 `# RETIRED 2026-12-20` 头；`scripts/README.md` 结构指纹最新（616 入口）。
 - `scripts/human-ledger-check.py --check`：**在办 5 条**（H8/H10/H11/H29/H53）、A/B 违例 0；`promise-check`：P01/P02 done。
-- 全量 `scripts/check-doctor.sh`：除 1 条 **peer 未提交文件** `reports/review-t140-20261220.md` 的 §60 S3 自述误报（正文有「Result: 250」干跑示意而自称零外发；按用户「不要干涉 peer 工作」未改该文件）外，**FAIL=0**；其余 WARN=18 为既有 out sha 未登记与 HISTORY days 未刷新。
+- 全量 `scripts/check-doctor.sh`：除 1 条 **peer 未提交文件** `reports/review-t140-20261220.md` 的 §60 S3 自述误报（正文有「Result: 250」干跑示意而自称本轮无外发动作；按用户「不要干涉 peer 工作」未改该文件）外，**FAIL=0**；其余 WARN=18 为既有 out sha 未登记与 HISTORY days 未刷新。

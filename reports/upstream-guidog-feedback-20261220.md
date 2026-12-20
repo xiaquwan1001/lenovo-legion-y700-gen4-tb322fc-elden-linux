@@ -27,6 +27,7 @@
 3. **phosh #1378**：`2971992`（10:57:40Z，早于我方 11:45Z 评论）：
    "If you want to deviate from the correct Phosh setup you have to adjust, there's no point in having this combinatorial explosion of features upstream. … This can't be true. Debian patches to use the right panels. If you don't use the default setup you have to adjust your sources. The correct way is to enable the p-m-s panels."
    → 上游口径 = **方案①（开启 p-m-s 的 gcc-panels）**，拒绝 phosh 回退方向。我方证据：Debian `0.59.0-1` 的 `debian/rules` 本轮现查未传 `-Dgcc-panels=true`（sources.debian.org），设备原件也无 g-c-c 面板。
+   → **★2026-12-20 晚用户裁定：走正路（方案①）**；用户已**撤回追加评论**（note `2972012`）；**不再回帖、不关 issue**；**重开条件 = 正路实证不通**（预计不会发生）。落盘 = `TASKS/next/T138.md` 顶注 + `reports/human-decisions-20261220.md`。
 
 ## 3. 其他状态
 
@@ -39,7 +40,7 @@
 
 ## 4. 下一轮开工待裁（均为外发，需用户放行）
 
-1. !2005 是否回帖（说明 rebase 原因与 commit message 改动、致歉/问后续），以及是否需要任何恢复动作（当前 unapproved）。
-2. #1378 如何收口：回帖对齐（附 Debian `debian/rules` 证据、接受「开面板才是正路」）或关 issue；T138 落点是否改走方案①。
-3. stevia#131 回帖接受并关闭，或只记录。
-4. wayland #343 等 agx/维护者回复；fork 权限门需用户向 fd.o 提配额或继续走评论路线。
+1. !2005 是否回帖（说明 rebase 原因与 commit message 改动、致歉/问后续），以及是否需要任何恢复动作（当前 unapproved）。（**待用户裁；按用户「一次只给一条供评审」节奏，本轮只给讲解**）
+2. ~~#1378 如何收口~~ ⇒ **✅ 2026-12-20 晚已裁**：撤回追加评论 `2972012`；走正路（方案① 开 p-m-s gcc-panels）；不再回帖/不关 issue；重开 = 正路实证不通。
+3. stevia#131 回帖接受并关闭，或只记录。（**待用户裁**）
+4. ~~wayland #343 等 agx/维护者回复；fork 权限门需用户向 fd.o 提配额或继续走评论路线~~ ⇒ **✅ 2026-12-20 晚已裁**：用户判断**很可能没有 MR 权限**（fd.o `projects_limit=0`）⇒ **不开 Draft MR**，维持「issue 评论 + 最小 draft patch 附件」路线（note `3869271`），等 agx/维护者。

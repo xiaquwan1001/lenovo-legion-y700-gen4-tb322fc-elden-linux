@@ -14,7 +14,7 @@
 2. **五条 E 门：草案 selftest 本轮重跑 5/5 rc=0，合计 47 cases（10/10/7/7/13）；`cross-project-gate` 登记 41/41 PASS；生产接线命中数 = 0**（`grep -rn` 五门脚本名覆盖 `scripts/`、`.githooks/` 无命中；doctor 子门亦未引用）。即仍为 **plan-only**。
 3. **规则层已补齐文本、机械门仍缺**：12-18/12-19 之后 `AGENTS.md:30,55` 与 `.pi/AGENT-OPS.md:41,64` 已写入「fastboot 优先不进 EDL」「权限缺口不得用旧镜像/旧产物/降级通道绕过」；但无脚本/钩子在写盘前强制读它们（本轮 `grep` 未见 948/949/950 或 E 门进入执行链）。
 4. **phosh+mobian 线程状态已大幅前移**（PREP 写于 12-19 15:5x）：设备从「无可用 Linux」→ 12-19 19:20 实测在线 vk212 + Debian forky/sid 新根（`/dev/sda17` 189G、959 包）→ 21:14 `systemctl --failed` 0、`deploy-desktop-shell --check` MISS 56→3（仅传感器安全态）、`--quick` 5P/3F/2S→7P/1F/2S；开发环境 `deploy-tablet-devenv --check` 32/32 PASS（包数 1010→1079）；HEAD 已改 `elden-sensorproxy-sync` 不阻塞 boot + disabled 安全态口径。
-5. **仍缺**：fork 在役件 5 件未覆盖到新根（现为 sid 官方 phoc/phosh 0.59.0-1，非 fork manifest）；传感器三 MISS 为安全态（需取证窗 + 用户）/`topbar-color` 标定漂移；`/opt/elden/mobian-rootfs-20261219` 3.0G 半成品待 sudo 清；PREP §1 的 17 条上游未收口项本轮**未联网复查**（沿用 12-19 台账）。
+5. **仍缺**：fork 在役件 5 件未覆盖到新根（现为 sid 官方 phoc/phosh 0.59.0-1，非 fork manifest）；传感器三 MISS 为安全态（**取证通道已于 12-19 建成并 PASS**；现只需用户裁决重开 D22 + 在场）/`topbar-color` 标定漂移；~~`/opt/elden/mobian-rootfs-20261219` 3.0G 半成品待 sudo 清~~ ⇒ **2026-12-20 复核已不存在**（见 `reports/human-decisions-20261220.md` §2）；PREP §1 的 17 条上游未收口项本轮**未联网复查**（沿用 12-19 台账）。
 
 ---
 
@@ -73,12 +73,12 @@ PREP 写于 12-19 15:5x；其后按时间发生（均有报告/commit 证据）�
 | 传感器 | 曾 active（12-18） | 21:23 启 sensorspd 触发 ADSP 断言整机复位（误用 9 B 测试桩配置，非 #692 新故障）→ 安全态 disabled/masked | 保持安全态；boot 不再被 sync 阻塞（HEAD 修改） | `device-capability-restore:26-34`；`sensorproxy-sync-boot-policy-20261219.md:23-38,177-184` |
 | 开发环境 | — | 21:3x 恢复，`deploy-tablet-devenv --check` 32/32 PASS | 32/32；apt 走宿主代理 192.168.7.9:7890 | `tablet-devenv-restore:13-28` |
 | 事故/踩坑 | — | #948/#949/#950 已入 PITFALLS 与事故报告 | 规则文本已补（`AGENTS.md:55`、`AGENT-OPS:41`） | `incident:1-4`；`PITFALLS/README.md:761-763` |
-| 主机半成品 | — | `/opt/elden/mobian-rootfs-20261219`（root:root 3.0G）待清 | 文档仍记待清（本轮未跑 sudo） | `incident:39` |
+| 主机半成品 | — | ~~`/opt/elden/mobian-rootfs-20261219`（root:root 3.0G）待清~~ | **作废（2026-12-20 复核已不存在）**；幂等入口 `scripts/clean-mobian-rootfs-20261219.sh` | `incident:39`、`reports/human-decisions-20261220.md` §2 |
 | 上游 17 项 | 10 在飞 / 3 待裁 / 4 设备侧 | — | 本轮未联网复查，沿用 `TASKS/UPSTREAM.md §7` 与 PREP §1 | PREP §1 |
 
 **判读**（`[推断]`）：
 - PREP §2.3 的「路线 A 覆盖写 `denial`」已部分被 12-19 晚事实改写：设备现已是 Debian sid 新根（非 Denial/Arch），因此「回切 phosh+mobian」不再是覆盖 Denial 根，而是**收敛/补齐新根**：覆盖 fork 件 manifest + 修 `topbar-color` 标定 + 传感器（等取证窗）+ 清主机半成品；PREP §2.2 的「phosh 根镜像」与 §3.3 步骤 4–8（造根/写盘）是否仍需执行，取决于现根是否即为目标基线（文档未明确该新根来源与是否可作长期基线，`[未证实]`，下一轮应先核对根来源与构建记录，再决定是否需要 `out/debian-mobian-20261219`）。
-- 仍有 5 项与 PREP 时一致的真实缺口：fork 件未覆盖、传感器安全态恢复前置（串口/ramoops + 用户）、`lidump/hrpcd` 相关配置不可在无取证窗时启用、主机半成品待清、上游 17 条未复查。
+- 仍有 5 项与 PREP 时一致的真实缺口：fork 件未覆盖、传感器安全态恢复前置（**取证通道已建**，现为 D22 重开裁决 + 用户在场）、`lidump/hrpcd` 相关配置不可在无取证窗时启用（**取证窗已就绪**）、~~主机半成品待清~~（**复核已不存在**）、上游 17 条未复查。
 
 ---
 
