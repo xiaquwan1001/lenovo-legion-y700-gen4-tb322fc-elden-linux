@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：599
+- 报告总数：606
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | `atl` | 47 | `atl-desktop-r126-20261217.md` |
 | `droidloom` | 33 | `droidloom-67-land-r128-20261217.md` |
-| `review` | 25 | `review-mainline-upstream-gate-scripts-20261219.md` |
+| `review` | 26 | `review-m8v9-20261220.md` |
 | `limbus` | 24 | `limbus-rootcap-baseline-r127-20261217.md` |
 | `d10` | 23 | `d10-monitor-r78-20261211.md` |
 | `round` | 19 | `round-134-summary-20261219.md` |
@@ -32,12 +32,12 @@
 | `ux` | 9 | `ux-capture-harness-r77-20261211.md` |
 | `wcn7861` | 9 | `wcn7861-krzysztof-thread-r70-20261209.md` |
 | `ath12k` | 8 | `ath12k-assoc-retune-20261217.md` |
+| `dwc3` | 7 | `dwc3-v18-host-role-ready-20261220.md` |
 | `send` | 7 | `send-gate-audit-20261212.md` |
 | `reboot` | 6 | `reboot-investigation-20261215-b.md` |
 | `t82` | 6 | `t82-d07-dt-fallback-20261208.md` |
 | `t84` | 6 | `t84-guido-r59-fork-corrupt-20261208.md` |
 | `MOVED` | 5 | `MOVED-TO-armlinux-atl.md` |
-| `dwc3` | 5 | `dwc3-v18-host-role-test-plan-20261218.md` |
 | `m8` | 5 | `m8-v8-sashiko-triage-20261218.md` |
 | `reorg` | 5 | `reorg-comm-monitor-20261208.md` |
 | `aw86927` | 4 | `aw86927-v5-bot-triage-r72-20261210.md` |
@@ -55,6 +55,7 @@
 | `g1` | 3 | `g1-38-osk-autoshow-relay-20261206.md` |
 | `m` | 3 | `m-series-open-items-20261212.md` |
 | `osk` | 3 | `osk-code-logic-r73-20261210.md` |
+| `pms` | 3 | `pms-26-mr-20261220.md` |
 | `r35` | 3 | `r35-reset-audit-laneA-timeline-20261206.md` |
 | `t127` | 3 | `t127-e3-r93-20261213.md` |
 | `tablet` | 3 | `tablet-devenv-restore-20261219.md` |
@@ -74,7 +75,6 @@
 | `lts` | 2 | `lts-738-s1-20261210.md` |
 | `msg` | 2 | `msg-style-r246-r61-20261208.md` |
 | `ping` | 2 | `ping-01-20261219-gate-red.md` |
-| `pms` | 2 | `pms-26-row-comment-20261218.md` |
 | `pstore` | 2 | `pstore-blk-console-storm-20261214.md` |
 | `qt` | 2 | `qt-nav-hook-surface-20261219.md` |
 | `sensor` | 2 | `sensor-autorotate-r71-20261209.md` |
@@ -101,6 +101,7 @@
 | `feature` | 1 | `feature-registry-20261219.md` |
 | `firefox` | 1 | `firefox-touch-injection-r74-20261210.md` |
 | `forensic` | 1 | `forensic-channel-serial-ramoops-20261219.md` |
+| `fw` | 1 | `fw-vpu35-p4-restore-20261220.md` |
 | `g` | 1 | `g-e3a-gtk3-text-input-upstream-20261208.md` |
 | `g138` | 1 | `g138-breakpoint-attribution-20261208.md` |
 | `g3` | 1 | `g3-x86-rebuild-r91-20261213.md` |
@@ -113,6 +114,7 @@
 | `h49` | 1 | `h49-h50-land-r88-20261212.md` |
 | `h53` | 1 | `h53-t132-swipe-diagnosis-20261215.md` |
 | `h9` | 1 | `h9-qcom-61-freshness-r54-20261208.md` |
+| `hexagonrpc` | 1 | `hexagonrpc-pr31-hardware-verify-20261220.md` |
 | `hexagonrpcd` | 1 | `hexagonrpcd-692-investigation-20261219.md` |
 | `iio` | 1 | `iio-rate-and-phoc-inputbloat-20261212.md` |
 | `input` | 1 | `input-sim-feasibility-r77-20261211.md` |
@@ -130,6 +132,7 @@
 | `nav` | 1 | `nav-intent-community-scan-20261219.md` |
 | `outbound` | 1 | `outbound-r68-lanea-20261209.md` |
 | `paradigm` | 1 | `paradigm-migration-inventory-20261208.md` |
+| `pending` | 1 | `pending-upstream-mail-20261220.md` |
 | `ping06` | 1 | `ping06-preflight-r79-20261211.md` |
 | `plans` | 1 | `plans-flatten-decoupling-20261212.md` |
 | `plugin` | 1 | `plugin-exec-acceptance-gaps-20261218.md` |
@@ -267,8 +270,9 @@
 - `droidloom-61-base-diff-20261205.md` — droidloom「61 包 + base-49」vs 在机 55 组合三路只读比对（第二十四轮 lane c，2026-12-05）
 - `droidloom-61-device-20261205.md` — droidloom 61 上机（第二十二轮 lane c）：61 与 57/58/59 同困——base-49 上 Android boot 不完成 ⇒ 自动/手动回滚，设备停 55（2026-12-05）
 
-## `review`（25）
+## `review`（26）
 
+- `review-m8v9-20261220.md` — 只读复核：M8 mdss v9 备料包（20261220）
 - `review-mainline-upstream-gate-scripts-20261219.md` — review-mainline-upstream-gate-scripts
 - `review-r134-20261219.md` — r134 独立复核报告（2026-12-19，reviewer，三 lane：A/B/C）
 - `review-r141-20261219.md` — 第 141 轮独立复核（reviewer，2026-12-19）
@@ -591,6 +595,16 @@
 - `ath12k-vht-ab-r67-20261209.md` — ath12k VHT-only 降级：判据修复 + 重编 + 零写盘上机（第六十七轮，2026-12-09 10:34–10:55）
 - `ath12k-vht-only-r65-20261208.md` — ath12k VHT-only BSS 降级 — 第六十五轮 lane f
 
+## `dwc3`（7）
+
+- `dwc3-v18-host-role-ready-20261220.md` — dwc3 v18 host role 上机前检查单与方案核算（只读准备，2026-12-20）
+- `dwc3-v18-host-role-result-20261220.md` — dwc3 v18 host role 实测结果（2026-12-20）
+- `dwc3-v18-host-role-test-plan-20261218.md` — dwc3 v18 host role 实测准备（2026-12-18）
+- `dwc3-v18-hwtest-incident-20261216.md` — dwc3 v18 Tier-2 硬件测试现象记录（2026-12-16，给交接会话）
+- `dwc3-v18-hwtest-plan-20261216.md` — dwc3 双连接器（G7）硬件验收可行性与计划（v18 备料，2026-12-16）
+- `dwc3-v18-rework-20261216.md` — dwc3 v18 rework — Thinh 2026-12-15 评审后的本地实现（2026-12-16）
+- `dwc3-v18-thinh-correspondence-20261216.md` — dwc3 v18 — Thinh Nguyen 往来邮件与评审历史（只读调查，2026-12-16）
+
 ## `send`（7）
 
 - `send-gate-audit-20261212.md` — aw88461 v2 发送门审计（只读复核）
@@ -635,14 +649,6 @@
 - `MOVED-TO-armlinux-ime.md` — 已迁出：armlinux-ime
 - `MOVED-TO-armlinux-phosh.md` — 已迁出：armlinux-phosh
 - `MOVED-TO-armlinux-waydroid.md` — 已迁出：armlinux-waydroid
-
-## `dwc3`（5）
-
-- `dwc3-v18-host-role-test-plan-20261218.md` — dwc3 v18 host role 实测准备（2026-12-18）
-- `dwc3-v18-hwtest-incident-20261216.md` — dwc3 v18 Tier-2 硬件测试现象记录（2026-12-16，给交接会话）
-- `dwc3-v18-hwtest-plan-20261216.md` — dwc3 双连接器（G7）硬件验收可行性与计划（v18 备料，2026-12-16）
-- `dwc3-v18-rework-20261216.md` — dwc3 v18 rework — Thinh 2026-12-15 评审后的本地实现（2026-12-16）
-- `dwc3-v18-thinh-correspondence-20261216.md` — dwc3 v18 — Thinh Nguyen 往来邮件与评审历史（只读调查，2026-12-16）
 
 ## `m8`（5）
 
@@ -760,6 +766,12 @@
 - `osk-repro-stock-r73-20261210-lane.md` — OSK 复现诚实复盘（r73）— 干净基线（发行版原件）vs T98 vs T114 — **现状：面 A 矩阵未完成（SKIP），设备已交还总管接手**
 - `osk-repro-stock-r73-20261210.md` — OSK 复现 A/B/C 三面实测（r73 接管版，2026-12-10 18:08–18:13 CST）
 
+## `pms`（3）
+
+- `pms-26-mr-20261220.md` — pms #26 — 累计修复整理为 Draft MR !418（2026-12-20）
+- `pms-26-row-comment-20261218.md` — pms #26 — guido 2026-12-17T16:47Z 细节回复处置（2026-12-18）
+- `pms-26-review-r96-20261213.md` — pms #26 — guido 四条评审改实现（r96，2026-12-13）
+
 ## `r35`（3）
 
 - `r35-reset-audit-laneA-timeline-20261206.md` — lane A — 2026-12-06 16:13 复位：时间线与并发重建（只读审计）
@@ -857,11 +869,6 @@
 
 - `ping-01-20261219-gate-red.md` — 2026-12-19 ping-01-a2-battmgr 当日执行：G10 红灯 → 顺延至 2026-12-24
 - `ping-candidates-r37-20261206.md` — Research: 「我方最后发言且静默 ≥7 天」候选的 ping 三道核对（R3 只读，2026-12-06T14:35Z 基准）
-
-## `pms`（2）
-
-- `pms-26-row-comment-20261218.md` — pms #26 — guido 2026-12-17T16:47Z 细节回复处置（2026-12-18）
-- `pms-26-review-r96-20261213.md` — pms #26 — guido 四条评审改实现（r96，2026-12-13）
 
 ## `pstore`（2）
 
@@ -974,6 +981,10 @@
 
 - `forensic-channel-serial-ramoops-20261219.md` — 串口 / ramoops 取证通道 — 盘点 + 落地（2026-12-19）
 
+## `fw`（1）
+
+- `fw-vpu35-p4-restore-20261220.md` — `qcom/vpu/vpu35_p4.mbn` 价值判定与恢复落盘（20261220）
+
 ## `g`（1）
 
 - `g-e3a-gtk3-text-input-upstream-20261208.md` — G-E3a 定因（研究面）：GTK3 不调 `show_input_panel()`，上游怎么看
@@ -1021,6 +1032,10 @@
 ## `h9`（1）
 
 - `h9-qcom-61-freshness-r54-20261208.md` — H9（`qcom-linux#61` 催问稿）新鲜度复核 + 一页决策单 — 2026-12-08（第五十四轮 lane B）
+
+## `hexagonrpc`（1）
+
+- `hexagonrpc-pr31-hardware-verify-20261220.md` — hexagonrpc PR #31 复核两修上机验证（TB322FC，2026-12-20 11:07 CST）
 
 ## `hexagonrpcd`（1）
 
@@ -1089,6 +1104,10 @@
 ## `paradigm`（1）
 
 - `paradigm-migration-inventory-20261208.md` — 范式迁移全量盘点：`TASKS/dim/D##` + `TASKS/next/T##` + G1/G2 未完成行
+
+## `pending`（1）
+
+- `pending-upstream-mail-20261220.md` — 上游内核邮件待投递盘点（2026-12-20 02:5x UTC）
 
 ## `ping06`（1）
 

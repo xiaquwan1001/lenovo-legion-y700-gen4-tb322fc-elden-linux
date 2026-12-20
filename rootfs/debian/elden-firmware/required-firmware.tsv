@@ -28,7 +28,7 @@ qcom/sm8750/gen80000_zap.mbn	DT	GPU	yes	yes	WHENCE :7348 v0.02；不同 build �
 qcom/gen80000_gmu.bin	DRIVER_CODE	GPU	yes	yes	上游同 sha 1ad8175e（WHENCE :7342-7346）	yes	上游同源可分发；注意驱动只读 qcom/<name>，legacy 回退是裸 <name>
 qcom/gen80000_sqe.fw	DRIVER_CODE	GPU	yes	yes	上游同 sha 30ee3301（WHENCE :7342-7346）	yes	同上；qcom/sm8750/ 下另一份同名旧版驱动不读（§3.5）
 qcom/gen80000_aqe.fw	DRIVER_CODE	GPU	yes	yes	上游同 sha 67562ad5（WHENCE :7342-7346）	yes	同上
-qcom/vpu/vpu35_p4.mbn	DRIVER_CODE	iris	yes	yes	上游 vpu35_p4_s7.mbn + Link: qcom/vpu/vpu35_p4.mbn，VIDEO.VPU.3.5-0040	yes	本机件是 vendor vpu35_4v.mbn 改名（rel0030），建议换上游更新版再上机验
+qcom/vpu/vpu35_p4.mbn	DRIVER_CODE	iris	yes	yes	上游 vpu35_p4_s7.mbn + Link: qcom/vpu/vpu35_p4.mbn，VIDEO.VPU.3.5-0040	no	本机是 vendor vpu35_4v 改名（rel0030 签名件）；上游 _s7 是 test-key 件，2026-12-08 实测 TZ -22 不可换；见 reports/fw-vpu35-p4-restore-20261220.md
 qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin	USERSPACE	audio	yes	no	上游仅 SM8750-MTP/QRD-tplg.bin，非本板音路	yes	自编（scripts/audio-tplg）；包内副本为旧版，重打包前须 re-stage（§3.7）
 ath12k/PEACH/hw2.0/amss.bin	DRIVER_CODE	WiFi	yes	no	上游无 ath12k/PEACH 目录（只有 IPQ5424/QCC2072/QCN9274/WCN7850）	no	stock modem_a/image/peach amss20.bin 改名；厂商签名不可分发
 ath12k/PEACH/hw2.0/m3.bin	DRIVER_CODE	WiFi	yes	no	同上	no	stock phy_ucode20.elf 改名；厂商件

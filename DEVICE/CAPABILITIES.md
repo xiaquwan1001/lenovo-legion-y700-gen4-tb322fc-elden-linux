@@ -27,7 +27,7 @@
 | # | 硬件块 | 驱动/部署现状 | 固件 | 上游化 | 桶 |
 |---|---|---|---|---|---|
 | 1 | 相机整栈（CAMSS+2×CCI+CSIPHY+s5kjns/gc08a8/gt9764+wl2868c+闪光灯+camcc） | 已绑定，17 `/dev/video*` + 1 media，`cam-mode-off.service` disabled | 无 | camss sm8750 树外（M4 系列） | ⑤+④ |
-| 2 | 硬件视频解码 iris（`video-codec@aa00000`） | `CONFIG_VIDEO_QCOM_IRIS=m` 在位；**DT `status=disabled`** | `qcom/vpu/vpu35_p4.mbn` 在位（本机 rel0030，上游 `VIDEO.VPU.3.5-0040` 同名可替） | 板级 DTS 未提交 | **②+④** |
+| 2 | 硬件视频解码 iris（`video-codec@aa00000`） | `CONFIG_VIDEO_QCOM_IRIS=m`；Q36 已解（backport 1222157 → `/dev/video17/18`，framemd5 90/90）；板级 `&iris{okay}` 随 elden-dts v13（N3，排 12-21）投 | `qcom/vpu/vpu35_p4.mbn` 在位（= vendor `vpu35_4v.mbn` 改名，sha `9f6352d5…`；**不可换**上游 `_s7` test-key 件，实测 TZ `-22`；见 `reports/fw-vpu35-p4-restore-20261220.md`） | 板级 DTS 未提交（N3） | **②+④** |
 | 3 | GPU（adreno + GMU `3d37000.gmu`） | 已绑定（GMU 由 adreno 消费，无独立 driver 属设计） | `qcom/gen80000_{gmu,sqe,aqe}` 与上游同 sha | 本板 `gmu@3d37000/0x68000` 与上游 `3d6c000` 不同（跟随 vendor，未证） | ⑤ |
 | 4 | 显示（MDSS/DPU/DSI×2/PHY×2/panel/背光） | `card0-DSI-1=connected`，`aw99706-backlight` | 无 | — | ⑤（Q28 坏发为既有风险，见 `archive/20261219-reports-old/q28-DOSSIER.md`） |
 | 5 | 触屏 novatek NT36536 | `spi0.0→novatek-nvt36xxx-spi`，`event4` | `novatek_ts_csot_3k_fw.bin`（厂商批次件，不可分发） | 驱动/binding 上游 404 ⇒ 扩展主线 `novatek-nvt-ts` | ⑤+④ |
@@ -64,7 +64,7 @@
 - **上游化（新增，两行宏 + 一行 DT）**：`coresight-tpda` / `coresight-ctcu` 补 `MODULE_DEVICE_TABLE`；`sm8750.dtsi`（与 kaanapali 同族）的 `tn@` 补 `arm,primecell-periphid`。草稿已在 `patches/upstream/coresight-moduletable-20261127/`。
   ⚠ 先 `make olddefconfig` 再读符号：在机 `build/daily/.config` 是 **11-16** 生成的，而 `st21nfca` 文件 **11-25** 才进树 ⇒ 现在跑 `grep ST21NFCA .config` 是 `(absent)`，属于「config 早于树内容」而不是「树里没驱动」（`scripts/capability-audit.sh` 已把这两种成因分开提示）。
 - ~~NFC~~：**不投入** —— 本机无 NFC 硬件（G1-10 已取消）。别再因为「DT 里有 `nfc@8` 节点」去开 CONFIG（那是多 SKU 共用模板，且 `&i2c0` 使能曾致硬关机 `PITFALLS #108`）。
-- **iris**：把工作树里 `&iris{okay}` 的板级覆盖提交进 DTS 系列，并换用上游 `vpu35_p4.mbn`（同文件名）后做一次上机验 TZ 签名（Q36 三件套的 ③）。
+- **iris**：`&iris{okay}` 板级覆盖随 `elden-dts` v13（N3，排 2026-12-21）投；固件保持 vendor 签名件 `/lib/firmware/qcom/vpu/vpu35_p4.mbn`（**不可换**上游 `vpu35_p4_s7.mbn` test-key 件，TZ `-22` 已实测）；价值判定/恢复/防误判 = `reports/fw-vpu35-p4-restore-20261220.md`。
 - **iris 解码取证链（Q36）**：vk197 单变量上机（DT + 签名固件已活、真解码仍红）= `archive/20261219-reports-old/dt-vk197-adsp-iris-20261127.md`；静态代码判读（根因层 = 驱动 DRC / 首帧前 IPSC，非 inst ERROR）= `archive/20261219-reports-old/iris-decode-static-20261127.md`。
 - **固件门禁（已落地 2026-11-27）**：A2 曾因默认 `KDIR=build/vk151` 消失而**静默失效**（覆盖面 3/27）⇒ 现为 `MODULE_FIRMWARE ∪ required-firmware.tsv`（31 条），KDIR 三级解析、失败打 **`SKIP A2`**（不再假装通过），三态 `ok / MISS / MISS(vendor)`；门有牙齿已自测（删 `qca/tmel_peach_20.elf` ⇒ 恰好 1 条 MISS、rc=1）。清单 = `rootfs/debian/elden-firmware/required-firmware.tsv`（加硬件只改它），报告 `archive/20261219-reports-old/firmware-gate-a2-20261127.md`。
 - **不投入（已有裁决，逐项理由与重开条件见 §5）**：TEE/SPU、Gunyah、PMIH010x、FM/ST54、NFC、Modem、SOCCOP、vendor `bl@11`/`bias@3e`、双口快充选口、suspend 掉电率量化。
