@@ -40,3 +40,14 @@
 - 回应 guido note `2969476`（2026-12-17T16:47:20Z）：应用行打印应用名 + `Comment`，不打印 desktop id。
 - 正文真源：`out/pms-26-row-comment-20261218/reply-body.txt`（已投，含 AI 披露）；回读 note id `2969970`。
 - 代码/构建/产物/回退：`reports/pms-26-row-comment-20261218.md`；补丁 `patches-userland/pms-26-row-comment-20261218/`。
+
+## Draft MR !418 — 累计全部修复（2026-12-20）
+
+- 上游 MR：<https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/merge_requests/418>
+  （`Draft: applications-panel: Add Applications panel`，source `xuqianhui1001/phosh-mobile-settings:applications-panel-26` → `main`）
+- 本地树：`~/src/pms-133-adaptive` 分支 `pms-26-mr`，rebase 到 `origin/main@86aabfc`；单提交 `67b43419`
+  （含 r96 四条评审 + 行 Comment + dialog 标题 Comment；补 `po/POTFILES.in`；去掉自写 `strv_contains` 改用 `g_strv_contains`）。
+- 门禁：`upstream-gate check` rc=0（FAIL=0 WARN=2，draft sha256 `c8e98d15…`），receipt
+  `~/.pi/agent/state/upstream-gate/receipts/latest.json`；探针/查重/频率证据 `/tmp/pms26-{probe,dedup,flood}.json`（临时件）。
+- 构建/单测：`elden-chroot-build --name pms-133 --test force-adaptive --test application-sections` ⇒ 384/384 ninja，
+  `2/2 meson test OK`（13 条）；CI pipeline `1168934`（fork 项目）跑中，`sanity` 已 PASS。
