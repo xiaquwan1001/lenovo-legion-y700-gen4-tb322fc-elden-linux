@@ -1,4 +1,4 @@
-From 620f39314f2e817a547e1f3406864e7de1a9a61b Mon Sep 17 00:00:00 2001
+From 70010ccc9d96095c3f47039f9be95316ed895b92 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Fri, 27 Nov 2026 11:00:50 +0800
 Subject: [PATCH 1/7] interface/apps_std: declare the file methods the sensors
@@ -17,17 +17,18 @@ call fail with 'Method invoked with less arguments than expected'.
 This change was prepared with AI assistance (pi); the author reviewed the code,
 reproduced the measurements on the hardware and takes responsibility for it.
 
+Assisted-by: pi
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
- hexagonrpcd/interface/apps_std.c | 78 ++++++++++++++++++++++++++++++++
- hexagonrpcd/interface/apps_std.h |  8 ++++
- 2 files changed, 86 insertions(+)
+ hexagonrpcd/interface/apps_std.c | 77 ++++++++++++++++++++++++++++++++
+ hexagonrpcd/interface/apps_std.h |  7 +++
+ 2 files changed, 84 insertions(+)
 
 diff --git a/hexagonrpcd/interface/apps_std.c b/hexagonrpcd/interface/apps_std.c
-index 67b3ace..9ccb2b2 100644
+index 67b3ace..7c633fa 100644
 --- a/hexagonrpcd/interface/apps_std.c
 +++ b/hexagonrpcd/interface/apps_std.c
-@@ -75,6 +75,84 @@ const struct hrpc_method_def_interp4 apps_std_fread_def = {
+@@ -75,6 +75,83 @@ const struct hrpc_method_def_interp4 apps_std_fread_def = {
  	.inner_types = NULL,
  };
  
@@ -103,7 +104,6 @@ index 67b3ace..9ccb2b2 100644
 +
 +#define W	{ HRPC_ARG_WORD, sizeof(uint32_t) }
 +#define S	{ HRPC_ARG_BLOB_SEQ, sizeof(char) }
-+#define O	{ HRPC_ARG_OUT_BLOB, sizeof(uint32_t) }
 +
 +APPS_STD_SIMPLE_DEF(apps_std_fsync, 23, W);
 +APPS_STD_SIMPLE_DEF(apps_std_fremove, 24, S);
@@ -113,7 +113,7 @@ index 67b3ace..9ccb2b2 100644
  	{ HRPC_ARG_WORD, sizeof(uint32_t) },
  	{ HRPC_ARG_WORD, sizeof(uint32_t) },
 diff --git a/hexagonrpcd/interface/apps_std.h b/hexagonrpcd/interface/apps_std.h
-index b80a1ca..a6b49f5 100644
+index b80a1ca..a49f148 100644
 --- a/hexagonrpcd/interface/apps_std.h
 +++ b/hexagonrpcd/interface/apps_std.h
 @@ -28,6 +28,7 @@ extern struct hrpc_method_def_interp4 apps_std_freopen_def;
@@ -124,13 +124,12 @@ index b80a1ca..a6b49f5 100644
  extern struct hrpc_method_def_interp4 apps_std_fseek_def;
  extern struct hrpc_method_def_interp4 apps_std_fopen_with_env_def;
  extern struct hrpc_method_def_interp4 apps_std_opendir_def;
-@@ -35,5 +36,12 @@ extern struct hrpc_method_def_interp4 apps_std_closedir_def;
+@@ -35,5 +36,11 @@ extern struct hrpc_method_def_interp4 apps_std_closedir_def;
  extern struct hrpc_method_def_interp4 apps_std_readdir_def;
  extern struct hrpc_method_def_interp4 apps_std_mkdir_def;
  extern struct hrpc_method_def_interp4 apps_std_stat_def;
 +extern struct hrpc_method_def_interp4 apps_std_fsync_def;
 +extern struct hrpc_method_def_interp4 apps_std_fremove_def;
-+extern struct hrpc_method_def_interp4 apps_std_mkdir_def;
 +extern struct hrpc_method_def_interp4 apps_std_frename_def;
 +extern struct hrpc_method_def_interp4 apps_std_fopen_fd_def;
 +extern struct hrpc_method_def_interp4 apps_std_fclose_fd_def;

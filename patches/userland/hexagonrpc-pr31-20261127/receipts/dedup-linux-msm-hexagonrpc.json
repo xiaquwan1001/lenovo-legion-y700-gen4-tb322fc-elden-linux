@@ -1,0 +1,237 @@
+{
+ "schema": "upstream-gate/dedup/1",
+ "generated_at": "2026-12-20T02:44:59Z",
+ "forge": "github",
+ "backend": "gh api search/issues (state=all, issues+pulls)",
+ "repo": "linux-msm/hexagonrpc",
+ "keywords": [
+  "writable overlay",
+  "registry write",
+  "sensors PD",
+  "fwrite",
+  "apps_std",
+  "copy-up"
+ ],
+ "state": "all",
+ "all_time": true,
+ "scope": [
+  "issues",
+  "pulls",
+  "branches"
+ ],
+ "hits": [
+  {
+   "number": 31,
+   "title": "hexagonrpcd: serve the write side of the file service from a copy-up overlay",
+   "state": "open",
+   "isPullRequest": true,
+   "updatedAt": "2026-12-19T23:27:18Z",
+   "_kw": [
+    "writable overlay",
+    "registry write",
+    "sensors PD",
+    "fwrite",
+    "apps_std",
+    "copy-up"
+   ]
+  },
+  {
+   "number": 29,
+   "title": "hexagonrpcd: read-only registry makes the sensors PD abort and crashes the whole ADSP on X1P42100",
+   "state": "open",
+   "isPullRequest": false,
+   "updatedAt": "2026-11-27T01:18:43Z",
+   "_kw": [
+    "writable overlay",
+    "registry write",
+    "sensors PD",
+    "fwrite",
+    "apps_std",
+    "copy-up"
+   ]
+  },
+  {
+   "number": 19,
+   "title": "Support opening files for writing",
+   "state": "open",
+   "isPullRequest": false,
+   "updatedAt": "2026-11-06T22:17:31Z",
+   "_kw": [
+    "writable overlay",
+    "registry write",
+    "fwrite",
+    "apps_std"
+   ]
+  },
+  {
+   "number": 21,
+   "title": "Stub support for fwrite, fremove, fclose_fd, fopen_with_env_fd",
+   "state": "open",
+   "isPullRequest": true,
+   "updatedAt": "2026-11-27T02:28:33Z",
+   "_kw": [
+    "registry write",
+    "fwrite"
+   ]
+  },
+  {
+   "number": 27,
+   "title": "Support for writing files",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2026-09-21T10:34:48Z",
+   "_kw": [
+    "registry write",
+    "fwrite",
+    "apps_std"
+   ]
+  },
+  {
+   "number": 26,
+   "title": "Support for writing files",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2026-09-21T09:09:52Z",
+   "_kw": [
+    "registry write",
+    "fwrite",
+    "apps_std"
+   ]
+  },
+  {
+   "number": 13,
+   "title": "Support for more methods, new error API, unit test in libhexagonrpc",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2026-08-24T21:40:30Z",
+   "_kw": [
+    "fwrite"
+   ]
+  }
+ ],
+ "branches_scanned": true,
+ "branch_hits": [],
+ "files_fetched": true,
+ "pulls": [
+  {
+   "number": 31,
+   "state": "open",
+   "head_ref": "writable-overlay",
+   "files": [
+    "hexagonrpcd/apps_std.c",
+    "hexagonrpcd/hexagonfs.c",
+    "hexagonrpcd/hexagonfs.h",
+    "hexagonrpcd/hexagonfs_mapped.c",
+    "hexagonrpcd/hexagonfs_virt_dir.c",
+    "hexagonrpcd/hexagonrpcd.1",
+    "hexagonrpcd/interface/apps_std.c",
+    "hexagonrpcd/interface/apps_std.h",
+    "hexagonrpcd/listener.c",
+    "hexagonrpcd/rpcd.c",
+    "hexagonrpcd/rpcd_builder.c",
+    "tests/meson.build",
+    "tests/test_overlay.c"
+   ]
+  },
+  {
+   "number": 21,
+   "state": "open",
+   "head_ref": "apps_std_fwrite",
+   "files": [
+    ".editorconfig",
+    "hexagonrpcd/apps_std.c",
+    "hexagonrpcd/interfaces/apps_std.def",
+    "hexagonrpcd/listener.c",
+    "hexagonrpcd/rpcd_builder.c"
+   ]
+  },
+  {
+   "number": 27,
+   "state": "closed",
+   "head_ref": "sp11-sensors",
+   "files": [
+    "hexagonrpcd/apps_std.c",
+    "hexagonrpcd/hexagonfs.c",
+    "hexagonrpcd/hexagonfs.h",
+    "hexagonrpcd/hexagonfs_mapped.c",
+    "hexagonrpcd/interface/adsp_listener.c",
+    "hexagonrpcd/interface/adsp_listener.h",
+    "hexagonrpcd/interface/apps_std.c",
+    "hexagonrpcd/interface/apps_std.h",
+    "hexagonrpcd/iobuffer.c",
+    "hexagonrpcd/listener.c",
+    "hexagonrpcd/rpcd_builder.c"
+   ]
+  },
+  {
+   "number": 26,
+   "state": "closed",
+   "head_ref": "sp11-sensors",
+   "files": [
+    "hexagonrpcd/apps_std.c",
+    "hexagonrpcd/hexagonfs.c",
+    "hexagonrpcd/hexagonfs.h",
+    "hexagonrpcd/hexagonfs_mapped.c",
+    "hexagonrpcd/interface/adsp_listener.c",
+    "hexagonrpcd/interface/adsp_listener.h",
+    "hexagonrpcd/interface/apps_std.c",
+    "hexagonrpcd/interface/apps_std.h",
+    "hexagonrpcd/iobuffer.c",
+    "hexagonrpcd/listener.c",
+    "hexagonrpcd/rpcd_builder.c"
+   ]
+  },
+  {
+   "number": 13,
+   "state": "closed",
+   "head_ref": "rdacayan/big-api-change",
+   "files": [
+    "chrecd/interface/chre_slpi.c",
+    "chrecd/interface/chre_slpi.h",
+    "chrecd/interfaces/chre_slpi.def",
+    "chrecd/main.c",
+    "chrecd/meson.build",
+    "hexagonrpcd/apps_mem.c",
+    "hexagonrpcd/apps_std.c",
+    "hexagonrpcd/interface/adsp_default_listener.c",
+    "hexagonrpcd/interface/adsp_default_listener.h",
+    "hexagonrpcd/interface/adsp_listener.c",
+    "hexagonrpcd/interface/adsp_listener.h",
+    "hexagonrpcd/interface/apps_mem.c",
+    "hexagonrpcd/interface/apps_mem.h",
+    "hexagonrpcd/interface/apps_std.c",
+    "hexagonrpcd/interface/apps_std.h",
+    "hexagonrpcd/interfaces.c",
+    "hexagonrpcd/interfaces/adsp_default_listener.def",
+    "hexagonrpcd/interfaces/adsp_listener.def",
+    "hexagonrpcd/interfaces/apps_mem.def",
+    "hexagonrpcd/interfaces/apps_std.def",
+    "hexagonrpcd/iobuffer.c",
+    "hexagonrpcd/iobuffer.h",
+    "hexagonrpcd/listener.c",
+    "hexagonrpcd/listener.h",
+    "hexagonrpcd/localctl.c",
+    "hexagonrpcd/meson.build",
+    "hexagonrpcd/rpcd.c",
+    "include/libhexagonrpc/error.h",
+    "include/libhexagonrpc/fastrpc.h",
+    "include/libhexagonrpc/handle.h",
+    "include/libhexagonrpc/hexagonrpc.h",
+    "include/libhexagonrpc/interface.h",
+    "include/libhexagonrpc/interface/remotectl.h",
+    "include/libhexagonrpc/interfaces/remotectl.def",
+    "libhexagonrpc/context.c",
+    "libhexagonrpc/error.c",
+    "libhexagonrpc/fastrpc.c",
+    "libhexagonrpc/handle.c",
+    "libhexagonrpc/hexagonrpc.c",
+    "libhexagonrpc/interface/remotectl.c",
+    "libhexagonrpc/meson.build",
+    "tests/meson.build",
+    "tests/test_hexagonfs.c",
+    "tests/test_hexagonrpc.c",
+    "tests/test_iobuffer.c"
+   ]
+  }
+ ]
+}

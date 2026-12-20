@@ -1,4 +1,4 @@
-From 7e5f067cccc4ded3db1886c81b7b0a648c14c05c Mon Sep 17 00:00:00 2001
+From 6f2c09bf59845b395d8d784021fc621bd4cedeb6 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Fri, 27 Nov 2026 11:00:50 +0800
 Subject: [PATCH 3/7] hexagonrpcd: serve DSP writes from a copy-up overlay
@@ -25,17 +25,18 @@ open-for-write case to the HexagonFS.  Without -O, opening a file for
 writing fails with the same error as before and the write side stays off.
 
 Verified on a TB322FC (SM8750P) with the sensors PD: the DSP writes its
-registry for real (~18 KiB cam_registry_dump.txt, ~14 KiB fstempfile,
+registry for real (~18 KiB cam_registry_dump.txt, ~6.8 KiB fstempfile,
 sns_reg_version) and iio-sensor-proxy then reports a working accelerometer,
 ambient light and proximity sensor.
 
 This change was prepared with AI assistance (pi); the author reviewed the code,
 reproduced the measurements on the hardware and takes responsibility for it.
 
+Assisted-by: pi
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
- hexagonrpcd/apps_std.c           | 253 ++++++++++++++++++++-------
- hexagonrpcd/hexagonfs.c          | 286 ++++++++++++++++++++++++++++++-
+ hexagonrpcd/apps_std.c           | 257 ++++++++++++++++++++-------
+ hexagonrpcd/hexagonfs.c          | 288 ++++++++++++++++++++++++++++++-
  hexagonrpcd/hexagonfs.h          |  20 +++
  hexagonrpcd/hexagonfs_mapped.c   |   2 +-
  hexagonrpcd/hexagonfs_overlay.c  | 164 ++++++++++++++++++
@@ -44,13 +45,13 @@ Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
  hexagonrpcd/overlay.c            | 174 +++++++++++++++++++
  hexagonrpcd/overlay.h            |  32 ++++
  tests/meson.build                |   2 +
- 10 files changed, 864 insertions(+), 73 deletions(-)
+ 10 files changed, 870 insertions(+), 73 deletions(-)
  create mode 100644 hexagonrpcd/hexagonfs_overlay.c
  create mode 100644 hexagonrpcd/overlay.c
  create mode 100644 hexagonrpcd/overlay.h
 
 diff --git a/hexagonrpcd/apps_std.c b/hexagonrpcd/apps_std.c
-index 7172bf0..ddd39c4 100644
+index 7172bf0..88da605 100644
 --- a/hexagonrpcd/apps_std.c
 +++ b/hexagonrpcd/apps_std.c
 @@ -20,6 +20,7 @@
@@ -61,7 +62,7 @@ index 7172bf0..ddd39c4 100644
  #include <libhexagonrpc/error.h>
  #include <stdio.h>
  #include <stdint.h>
-@@ -120,6 +121,120 @@ static uint32_t apps_std_fread(void *data,
+@@ -120,6 +121,124 @@ static uint32_t apps_std_fread(void *data,
  	return 0;
  }
  
@@ -84,8 +85,8 @@ index 7172bf0..ddd39c4 100644
 +			      inbufs[1].p);
 +	if (ret < 0) {
 +		/*
-+		 * Without a writable overlay there is nothing to write to; the
-+		 * firmware is happy as long as the write is accepted.
++		 * Virtual files cannot be written; the firmware is happy as
++		 * long as the write is accepted.
 +		 */
 +		if (ret == -ENOSYS) {
 +			first_out->written = first_in->buf_size;
@@ -148,6 +149,10 @@ index 7172bf0..ddd39c4 100644
 +	char rw_mode;
 +	int dirfd, fd;
 +
++	/*
++	 * Write modes were only observed through fopen_with_env (method 19);
++	 * this method stays read-only.
++	 */
 +	rw_mode = ((const char *) inbufs[3].p)[0];
 +	if (rw_mode == 'w' || rw_mode == 'a')
 +		fprintf(stderr, "Opening %s for writing (writes are discarded)\n",
@@ -182,7 +187,7 @@ index 7172bf0..ddd39c4 100644
  static uint32_t apps_std_fseek(void *data,
  			       const struct fastrpc_io_buffer *inbufs,
  			       struct fastrpc_io_buffer *outbufs)
-@@ -167,9 +282,28 @@ static uint32_t apps_std_fopen_with_env(void *data,
+@@ -167,9 +286,28 @@ static uint32_t apps_std_fopen_with_env(void *data,
  
  	rw_mode = ((const char *) inbufs[4].p)[0];
  	if (rw_mode == 'w' || rw_mode == 'a') {
@@ -214,7 +219,7 @@ index 7172bf0..ddd39c4 100644
  	}
  
  	if (!strcmp(inbufs[1].p, "ADSP_LIBRARY_PATH")) {
-@@ -405,70 +539,63 @@ void fastrpc_apps_std_deinit(struct fastrpc_interface *iface)
+@@ -405,70 +543,63 @@ void fastrpc_apps_std_deinit(struct fastrpc_interface *iface)
  	free(iface);
  }
  
@@ -339,7 +344,7 @@ index 7172bf0..ddd39c4 100644
  	.procs = apps_std_procs,
  };
 diff --git a/hexagonrpcd/hexagonfs.c b/hexagonrpcd/hexagonfs.c
-index bd9f353..369eebd 100644
+index bd9f353..c8b870a 100644
 --- a/hexagonrpcd/hexagonfs.c
 +++ b/hexagonrpcd/hexagonfs.c
 @@ -20,14 +20,18 @@
@@ -403,11 +408,13 @@ index bd9f353..369eebd 100644
  
  	ret = root->ops->from_dirent(root->u.ptr, true, &fd->data);
  	if (ret)
-@@ -135,28 +155,93 @@ int hexagonfs_open_root(struct hexagonfs_fd **fds, struct hexagonfs_dirent *root
+@@ -135,28 +155,95 @@ int hexagonfs_open_root(struct hexagonfs_fd **fds, struct hexagonfs_dirent *root
  	return ret;
  
  err:
 -	destroy_file_descriptor(fd);
++	if (fd->data != NULL)
++		fd->ops->close(fd->data);
 +	free(fd->vpath);
 +err_free_fd:
 +	free(fd);
@@ -503,7 +510,7 @@ index bd9f353..369eebd 100644
  	while (*curr != '\0' && !ret) {
  		segment = copy_segment_and_advance(curr, &expect_dir, &curr);
  		if (segment == NULL) {
-@@ -168,8 +253,26 @@ int hexagonfs_openat(struct hexagonfs_fd **fds, int rootfd, int dirfd, const cha
+@@ -168,8 +255,26 @@ int hexagonfs_openat(struct hexagonfs_fd **fds, int rootfd, int dirfd, const cha
  			goto next;
  		} else if (!strcmp(segment, "..")) {
  			fd = pop_dir(fd, fds[rootfd]);
@@ -531,7 +538,7 @@ index bd9f353..369eebd 100644
  		}
  
  	next:
-@@ -191,6 +294,103 @@ err:
+@@ -191,6 +296,103 @@ err:
  	return ret;
  }
  
@@ -635,7 +642,7 @@ index bd9f353..369eebd 100644
  int hexagonfs_close(struct hexagonfs_fd **fds, int fileno)
  {
  	struct hexagonfs_fd *fd;
-@@ -277,3 +477,73 @@ int hexagonfs_fstat(struct hexagonfs_fd **fds, int fileno, struct stat *stats)
+@@ -277,3 +479,73 @@ int hexagonfs_fstat(struct hexagonfs_fd **fds, int fileno, struct stat *stats)
  
  	return fd->ops->stat(fd, stats);
  }

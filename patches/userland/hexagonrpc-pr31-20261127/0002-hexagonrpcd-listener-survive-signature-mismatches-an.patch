@@ -1,4 +1,4 @@
-From 63d872ad8ca6cb343881823d5bba4e80b68767ff Mon Sep 17 00:00:00 2001
+From 4808b99f06bd9d7038492e1f4d04608ecc5e6f99 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Fri, 27 Nov 2026 11:00:50 +0800
 Subject: [PATCH 2/7] hexagonrpcd: listener: survive signature mismatches and
@@ -19,16 +19,17 @@ Two changes that were needed to get the sensors PD attached:
 This change was prepared with AI assistance (pi); the author reviewed the code,
 reproduced the measurements on the hardware and takes responsibility for it.
 
+Assisted-by: pi
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
- hexagonrpcd/listener.c | 44 ++++++++++++++++++++++++++++++++++++------
- 1 file changed, 38 insertions(+), 6 deletions(-)
+ hexagonrpcd/listener.c | 46 ++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 40 insertions(+), 6 deletions(-)
 
 diff --git a/hexagonrpcd/listener.c b/hexagonrpcd/listener.c
-index 3414974..3465c2b 100644
+index 3414974..ba3552a 100644
 --- a/hexagonrpcd/listener.c
 +++ b/hexagonrpcd/listener.c
-@@ -24,6 +24,7 @@
+@@ -24,12 +24,15 @@
  #include <libhexagonrpc/hexagonrpc.h>
  #include <stddef.h>
  #include <stdint.h>
@@ -36,17 +37,24 @@ index 3414974..3465c2b 100644
  #include <stdio.h>
  
  #include "interface/adsp_listener.h"
-@@ -425,7 +426,8 @@ static int return_for_next_invoke(int fd,
+ #include "iobuffer.h"
+ #include "listener.h"
+ 
++#define HRPC_INBUFS_MAX (512 * 1024)
++
+ static int count_sizes_in_type4(const struct hrpc_inner_type_def_interp4 *type,
+ 				const struct fastrpc_io_buffer **curr_inbuf,
+ 				const struct fastrpc_io_buffer *inbufs_end,
+@@ -425,7 +428,7 @@ static int return_for_next_invoke(int fd,
  				  struct fastrpc_io_buffer **decoded)
  {
  	struct fastrpc_decoder_context *ctx;
 -	char inbufs[256];
-+#define HRPC_INBUFS_MAX (512 * 1024)
 +	char *inbufs = NULL;
  	char *outbufs = NULL;
  	uint32_t inbufs_len;
  	uint32_t outbufs_len;
-@@ -443,11 +445,18 @@ static int return_for_next_invoke(int fd,
+@@ -443,11 +446,18 @@ static int return_for_next_invoke(int fd,
  		outbufs_encode(REMOTE_SCALARS_OUTBUFS(*sc), returned, outbufs);
  	}
  
@@ -66,7 +74,7 @@ index 3414974..3465c2b 100644
  	if (ret) {
  		if (ret == -1)
  			perror("Could not fetch next FastRPC message");
-@@ -457,8 +466,9 @@ static int return_for_next_invoke(int fd,
+@@ -457,8 +467,9 @@ static int return_for_next_invoke(int fd,
  		goto err_free_outbufs;
  	}
  
@@ -78,7 +86,7 @@ index 3414974..3465c2b 100644
  		ret = -1;
  		goto err_free_outbufs;
  	}
-@@ -486,6 +496,7 @@ static int return_for_next_invoke(int fd,
+@@ -486,6 +497,7 @@ static int return_for_next_invoke(int fd,
  
  err_free_outbufs:
  	free(outbufs);
@@ -86,7 +94,7 @@ index 3414974..3465c2b 100644
  	return ret;
  }
  
-@@ -542,9 +553,30 @@ static int invoke_requested_procedure(size_t n_ifaces,
+@@ -542,9 +554,31 @@ static int invoke_requested_procedure(size_t n_ifaces,
  	ret = count_sizes4(impl->def, REMOTE_SCALARS_INBUFS(sc),
  			   REMOTE_SCALARS_OUTBUFS(sc), decoded);
  	if (ret) {
@@ -102,7 +110,8 @@ index 3414974..3465c2b 100644
 +		fprintf(stderr, "Method %u invoked with %u/%u buffers, signature mismatch\n",
 +				method, REMOTE_SCALARS_INBUFS(sc), n_out);
 +
-+		*returned = calloc(n_out, sizeof(struct fastrpc_io_buffer));
++		*returned = calloc(n_out ? n_out : 1,
++				   sizeof(struct fastrpc_io_buffer));
 +		if (*returned == NULL) {
 +			*result = AEE_ENOMEMORY;
 +			return 1;

@@ -1,6 +1,6 @@
-From a23886a1e4b5b62de30b20cf78740af99e360c67 Mon Sep 17 00:00:00 2001
+From 096dcab32c5b2b4a6602e34eccdd008063b5d270 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Date: Sun, 29 Nov 2026 08:26:30 +0800
+Date: Sun, 20 Dec 2026 10:39:45 +0800
 Subject: [PATCH 7/7] hexagonrpcd: serve the overlay through the existing
  mapped file type
 
@@ -18,30 +18,37 @@ Fill the gap in the existing hexagonfs_mapped_ops instead:
 * the writable overlay is then just a second physical location: copy the -R
   file up into -O, open the overlay copy with hexagonfs_mapped_open(), and
   serve reads of overlaid files the same way.  No separate file type.
+* hexagonfs_openat_write() creates missing parent directories in the overlay
+  before opening a new file, so that creating a file before any copy-up works.
 
 The overlay path/copy-up helpers move into hexagonfs.c, so overlay.c,
-overlay.h and hexagonfs_overlay.c are gone.  Behaviour is unchanged: the
-existing overlay test (copy-up, overlay-first read-back, rename, remove,
--EPERM for -R-only files) still passes, the build is warning-free and the
-aarch64 cross build produces the same code paths.
+overlay.h and hexagonfs_overlay.c are gone.  Behaviour is unchanged otherwise:
+the overlay test (copy-up, overlay-first read-back, new file with missing
+overlay parent directories, rename, remove, -EPERM for -R-only files) still
+passes, the build is warning-free and the aarch64 cross build produces the
+same code paths.
 
+This change was prepared with AI assistance (pi); the author reviewed the code,
+reproduced the measurements on the hardware and takes responsibility for it.
+
+Assisted-by: pi
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
- hexagonrpcd/hexagonfs.c         | 191 +++++++++++++++++++++++++++++++-
+ hexagonrpcd/hexagonfs.c         | 195 +++++++++++++++++++++++++++++++-
  hexagonrpcd/hexagonfs.h         |   5 +-
  hexagonrpcd/hexagonfs_mapped.c  |  76 +++++++++++++
  hexagonrpcd/hexagonfs_overlay.c | 164 ---------------------------
  hexagonrpcd/meson.build         |   2 -
- hexagonrpcd/overlay.c           | 174 -----------------------------
+ hexagonrpcd/overlay.c           | 174 ----------------------------
  hexagonrpcd/overlay.h           |  32 ------
- tests/meson.build               |   4 -
- 8 files changed, 266 insertions(+), 382 deletions(-)
+ tests/meson.build               |   6 -
+ 8 files changed, 270 insertions(+), 384 deletions(-)
  delete mode 100644 hexagonrpcd/hexagonfs_overlay.c
  delete mode 100644 hexagonrpcd/overlay.c
  delete mode 100644 hexagonrpcd/overlay.h
 
 diff --git a/hexagonrpcd/hexagonfs.c b/hexagonrpcd/hexagonfs.c
-index 369eebd..ce28257 100644
+index c8b870a..2872e87 100644
 --- a/hexagonrpcd/hexagonfs.c
 +++ b/hexagonrpcd/hexagonfs.c
 @@ -31,7 +31,6 @@
@@ -231,7 +238,7 @@ index 369eebd..ce28257 100644
  int hexagonfs_open_root(struct hexagonfs_fd **fds, struct hexagonfs_dirent *root)
  {
  	struct hexagonfs_fd *fd;
-@@ -194,6 +354,23 @@ static void path_pop(char *path)
+@@ -196,6 +356,23 @@ static void path_pop(char *path)
  		*slash = '\0';
  }
  
@@ -255,7 +262,7 @@ index 369eebd..ce28257 100644
  /*
   * Files written by the DSP live in the overlay; if one of them is opened for
   * reading, serve the overlay copy instead of the read-only tree.
-@@ -207,7 +384,7 @@ static int open_maybe_overlaid(struct hexagonfs_fd *dir, const char *vpath,
+@@ -209,7 +386,7 @@ static int open_maybe_overlaid(struct hexagonfs_fd *dir, const char *vpath,
  
  	if (!expect_dir && overlay_enabled()
  	    && overlay_stat(vpath, &st) == 0 && S_ISREG(st.st_mode)) {
@@ -264,15 +271,19 @@ index 369eebd..ce28257 100644
  		if (ret)
  			return ret;
  
-@@ -378,10 +555,16 @@ int hexagonfs_openat_write(struct hexagonfs_fd **fds, int rootfd, int dirfd,
+@@ -380,10 +557,20 @@ int hexagonfs_openat_write(struct hexagonfs_fd **fds, int rootfd, int dirfd,
  	if (ret)
  		return ret;
  
 -	ret = hexagonfs_overlay_open(vpath, O_RDWR | O_CREAT | flags, &fd);
-+	ret = overlay_open_file(vpath, O_RDWR | O_CREAT | flags, &fd);
++	ret = overlay_mkdir_parents(vpath);
  	if (ret)
  		return ret;
  
++	ret = overlay_open_file(vpath, O_RDWR | O_CREAT | flags, &fd);
++	if (ret)
++		return ret;
++
 +	fd->vpath = strdup(vpath);
 +	if (fd->vpath == NULL) {
 +		destroy_file_descriptor(fd);
@@ -816,7 +827,7 @@ index ae5b2b4..0000000
 -
 -#endif /* OVERLAY_H */
 diff --git a/tests/meson.build b/tests/meson.build
-index b30796b..a3de79e 100644
+index 0e3587a..8c52249 100644
 --- a/tests/meson.build
 +++ b/tests/meson.build
 @@ -20,8 +20,6 @@ test_hexagonfs = executable('test_hexagonfs',
@@ -837,6 +848,16 @@ index b30796b..a3de79e 100644
    c_args : cflags,
    include_directories : include,
  )
+@@ -40,9 +36,7 @@ test_rpcd_builder = executable('test_rpcd_builder',
+   'test_rpcd_builder.c',
+   '../hexagonrpcd/hexagonfs.c',
+   '../hexagonrpcd/hexagonfs_mapped.c',
+-  '../hexagonrpcd/hexagonfs_overlay.c',
+   '../hexagonrpcd/hexagonfs_virt_dir.c',
+-  '../hexagonrpcd/overlay.c',
+   '../hexagonrpcd/rpcd_builder.c',
+   c_args : cflags,
+   include_directories : include,
 -- 
 2.53.0
 

@@ -1,4 +1,4 @@
-From be972b8b7b1e5fc1ebe41179724d0f59b448c79e Mon Sep 17 00:00:00 2001
+From 4e435de6a63690668f4a7dbbdf021261e40810b5 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Fri, 27 Nov 2026 11:00:50 +0800
 Subject: [PATCH 4/7] hexagonrpcd: add -O DIR for the writable overlay
@@ -10,29 +10,31 @@ files that only exist below -R cannot be removed or renamed.
 This change was prepared with AI assistance (pi); the author reviewed the code,
 reproduced the measurements on the hardware and takes responsibility for it.
 
+Assisted-by: pi
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
- hexagonrpcd/hexagonrpcd.1 | 14 ++++++++++++++
+ hexagonrpcd/hexagonrpcd.1 | 15 +++++++++++++++
  hexagonrpcd/rpcd.c        | 14 +++++++++++++-
- 2 files changed, 27 insertions(+), 1 deletion(-)
+ 2 files changed, 28 insertions(+), 1 deletion(-)
 
 diff --git a/hexagonrpcd/hexagonrpcd.1 b/hexagonrpcd/hexagonrpcd.1
-index 05add18..56f15c6 100644
+index 05add18..7e9f3fc 100644
 --- a/hexagonrpcd/hexagonrpcd.1
 +++ b/hexagonrpcd/hexagonrpcd.1
-@@ -25,6 +25,11 @@ Run client program with shared file descriptor
+@@ -25,6 +25,12 @@ Run client program with shared file descriptor
  \fB\-R \fIDIR\fP
  Root directory of served files (default: /usr/share/qcom/)
  .TP
 +\fB\-O \fIDIR\fP
-+Writable overlay directory for files the DSP opens for writing
-+(default: writes are accepted but discarded)\&. The directory must exist
-+and be writable by the user hexagonrpcd runs as\&.
++Writable overlay directory for files the DSP opens for writing\&. The
++directory is created if missing, but must be creatable and writable by
++the user hexagonrpcd runs as\&. Without this option, opening a file for
++writing is refused\&.
 +.TP
  \fB\-s\fP
  Attach to sensorspd
  .TP
-@@ -55,6 +60,15 @@ socinfo                 /sys/devices/soc0
+@@ -55,6 +61,15 @@ socinfo                 /sys/devices/soc0
  These files and directories should be populated with files from your device's
  Android firmware.
  
@@ -42,8 +44,8 @@ index 05add18..56f15c6 100644
 +serves the write there instead\&. Files that exist in the overlay are then
 +also served for reading, so the DSP sees what it wrote; files that only exist
 +below \fB-R\fP are still read from there\&. A file that exists only below
-+\fB-R\fP cannot be removed or renamed\&. Without \fB-O\fP writes are
-+reported as successful but not persisted\&.
++\fB-R\fP cannot be removed or renamed\&. Without \fB-O\fP opening a file
++for writing fails with AEE_EUNSUPPORTED\&.
 +
  If you can pass the -R option, the convention is to pass -R
  /usr/share/qcom/SOC/VENDOR/DEVICE, where SOC is the SoC name in lowercase,
