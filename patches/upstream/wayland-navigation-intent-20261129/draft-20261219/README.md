@@ -24,7 +24,7 @@ Design recap: pure per-surface `wp_navigation_intent_v1` object on
 | `meson-entry.txt` | `meson.build` dictionary entries for both paths (experimental `'xx-navigation-intent'` / staging `'navigation-intent'`). |
 | `mechanical-rename.md` | exact line-by-line `wp_` → `xx_` list, upstream naming checks, and the staging-vs-experimental disclaimer text swap. |
 | `commit-message.txt` | Subject + body draft (experimental subject primary; staging subject alternative), `Signed-off-by`, AI disclosure sentence. |
-| `mr-description.md` | Draft MR title(s) + body (1165 chars / 24 lines, inside the 1200/30 hard line). |
+| `mr-description.md` | Draft MR title(s) + body (1200 chars / 22 lines, inside the 1200/30 hard line; r143 lane B revised from 1199/22, title now `Draft: xx-navigation-intent-v1: add navigation intent protocol` + staging alt). |
 | `issue-343-description-amendment.md` | checked §1.6 replacement text for the #343 description, list of inconsistencies found and the fixed ready-to-paste 4-paragraph text. |
 
 Scanner outputs and sha256 manifests live in `out/wayland-343-20261219/`;

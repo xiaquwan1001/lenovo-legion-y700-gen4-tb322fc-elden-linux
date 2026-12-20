@@ -3,27 +3,31 @@
 - 落点：GNOME/gtk（GitLab）**新 issue**（不是 MR；libadwaita 被其 CONTRIBUTING 的 LLM 禁令排除）
 - 状态：**未发送 / 待批准**。发送前需用户批准 + `upstream-gate check --kind issue --channel gitlab --repo GNOME/gtk` receipt（4h TTL）；本轮零外发、不登录、不写凭据
 - 账号：GNOME GitLab `xuqianhui1001` 已登录（r134 现查，无需新账号/邮件列表）
-- 正文字符数 / 行数：**1582 chars / 14 lines**（硬线 ≤1600 chars / ≤40 lines；只计下方「Issue 正文」，不含本头部与非正文段）
+- 正文字符数 / 行数：**1592 chars / 16 lines**（硬线 ≤1600 chars / ≤40 lines；只计下方「Issue 正文」，不含本头部与非正文段）。r143 lane B 修订前为 1582 chars / 14 lines
 - GTK 政策遵循（`GNOME/gtk CONTRIBUTING.md`「AI Contribution Policy」，r134 现查）：**LLM 使用披露写在 issue 正文**（不是 commit message）；commit message **不得**加任何 AI 署名 trailer（`Co-authored-by` / AI 署名类均禁）；**不得**把评审反馈喂给 LLM 再生成回复（后续回帖需人工手写）；**不**向 issue 附 diff/patch（GTK CONTRIBUTING 明文要求，patch 只能走 MR）
 
 ## 建议标题
 
-Wayland: compositor navigation intent (back/forward) — which layer should own it?
+Wayland: compositor navigation intent (back/forward) is not exposed in GDK
 
-## Issue 正文（提交内容：1582 chars / 14 lines）
+（备选疑问式：`Wayland: compositor navigation intent (back/forward) — which layer should own it?`。GNOME/gtk 2026-12-19 现查 100 条 opened issue 里仅 1 条标题含 `?`（且为括号内），前缀写法以 `Wayland:` / `GTK4:` / `X11:` / `GtkTextView:` 等为主 ⇒ 主标题改陈述式 + `Wayland:` 前缀）
 
-Context: wayland-protocols issue #343 proposes wp_navigation_intent_v1: the compositor recognises a back/forward request (hardware key, mouse button, edge gesture) and sends intent(direction) to a per-wl_surface object; the client answers set_availability(direction, available) so the compositor can close the view instead. I have a small GDK prototype and toy client; glad to hear guidance on shape first.
+## Issue 正文（提交内容：1592 chars / 16 lines）
 
-Questions:
-1. Which layer should own this in GTK: (A) a new GdkEvent type, (B) a GdkSurface signal plus gdk_surface_set_navigation_availability(), or (C) leave it to GtkWindow/libadwaita above GDK?
-2. Should availability be per GdkSurface (matches the wl_surface object; multi-surface views would broadcast) or aggregated on GdkToplevel?
-3. Should this live in core GTK at all, or in libadwaita? (Asking here because libadwaita CONTRIBUTING bans LLM-assisted issues.)
+Goal: let a compositor tell an app the user asked for back or forward (back key, mouse back button, edge gesture), and let the app say whether it can honour that, so the compositor can fall back to closing the window.
 
-Where it hooks in gdk/wayland: registry binding gdk/wayland/gdkdisplay-wayland.c:512; per-surface create gdk/wayland/gdksurface-wayland.c:1088, teardown :1152; state gdk/wayland/gdksurface-wayland-private.h:27; meson.build proto_sources. Event types: gdk/gdkevents.h:104.
+Protocol: wayland-protocols issue #343 proposes wp_navigation_intent_v1, a per-wl_surface object with intent(direction) S->C and set_availability(direction, available) C->S.
 
-Prior art: libadwaita AdwNavigationView holds the back stack; GTK core has only KEY_Back (gtk/gtkaccelgroup.c:1536). Checked issues and MRs for navigation intent, back gesture, edge swipe: no duplicate.
+Prior art: libadwaita AdwNavigationView holds the back stack; GTK core only has KEY_Back (gtk/gtkaccelgroup.c:1536). KWin !10590 adds a private back/forward touchscreen action with no client availability; mutter #5261 shows a claimed gesture never sends wl_touch.cancel.
 
-I have a ~347-line local GDK patch and a toy GTK client (not attached, per CONTRIBUTING); happy to open a Draft MR once the layer question is answered.
+GDK hooks (4.25.2): registry gdk/wayland/gdkdisplay-wayland.c:512; per-surface create gdk/wayland/gdksurface-wayland.c:1088, teardown :1152; state gdk/wayland/gdksurface-wayland-private.h:27; gdk/wayland/meson.build proto_sources; gdk/gdkevents.h:104.
+
+Questions (checked issues and MRs for navigation intent, back gesture, edge swipe: no duplicate):
+1. Which layer: (A) a new GdkEvent, (B) a GdkSurface signal plus gdk_surface_set_navigation_availability(), or (C) GtkWindow/libadwaita above GDK?
+2. Availability per GdkSurface (matches the protocol's wl_surface object) or aggregated on GdkToplevel?
+3. Core GTK or libadwaita? (Asking here because libadwaita CONTRIBUTING bans LLM-assisted issues.)
+
+I have a ~347-line local GDK patch and a toy client (not attached, per CONTRIBUTING); happy to open a Draft MR once the layer question is answered.
 
 This issue was written with an LLM coding agent and reviewed by the author.
 
@@ -37,6 +41,15 @@ This issue was written with an LLM coding agent and reviewed by the author.
 - 既有事件类型：`gdk/gdkevents.h:104-115`（`GDK_TOUCH_CANCEL` 先例 `:203`）
 - 协议注册表：`gdk/wayland/meson.build` `proto_sources`
 - 现有 back 语义：`gtk/gtkaccelgroup.c:1536`（全树仅 `KEY_Back`，无导航栈 API）
+
+### 形状依据（r143 lane B，2026-12-19 只读现查；原始 JSON `out/upstream-shape-20261219/`、报告 `reports/upstream-shape-preferences-20261219.md`）
+- GTK CONTRIBUTING「Features and enhancements」要求 actionable proposal 列三项：① what you're trying to achieve ② prior art, in other toolkits or applications ③ design and theming changes ⇒ 正文首段改 `Goal:`、`Prior art:` 段补 KWin !10590 与 mutter #5261（跨 toolkit/application 先例）。
+- GTK CONTRIBUTING：`Do not attach a diff or a patch file to a GitLab issue`（原文 `Important:` 段）⇒ 正文只写「not attached, per CONTRIBUTING」。
+- GTK 只有两套 issue 模板（`.gitlab/issue_templates/{Bug,Crash}.md`，均 `## Steps to reproduce` 类 bug 模板，无 feature 模板）⇒ feature 提案走自由格式，保持短段 + 编号问题。
+- GNOME/gtk 现查 100 条 opened issue：标题中位 78.5 chars，`Wayland:`/`GTK4:`/`GTK3:`/`X11:`/`GtkTextView:` 等组件前缀是主流写法，仅 1 条含 `?`；正文长度中位 2174 chars（p25=1225, p75=4908）⇒ 我们的 ≤1600 chars 硬线是自加更严约束，非上游限制。
+- GTK 项目有 `LLM Assisted` label：2026-12-19 查 `labels=LLM Assisted` 得 15 条 issue（最新 #8599 2026-12-05）；维护者会给 LLM 协助的 issue 打该标签 ⇒ 正文末行披露与 label 预期一致（发送后若维护者加 label，属正常流程）。
+- GTK commit message 明令不得加任何 AI 署名 trailer（CONTRIBUTING 原文举两类 trailer 字面量）⇒ 本文件全文不出现任何 AI 署名 trailer。
+- AI 披露写在 issue 正文（CONTRIBUTING「Always disclose the use of LLM/GenAI tools when creating an issue or a merge request」）；且「Do NOT feed the review feedback to an LLM/GenAI tool」⇒ 回帖需人工手写。
 
 ### 本地补丁 / toy 证据
 - 补丁：`patches-userland/wayland-nav-gdk-20261219/0001-gdk-wayland-add-wp-navigation-intent-v1.patch`（10 文件 +347/-0：代码 9 文件 +161、vendored XML +186）
