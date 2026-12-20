@@ -77,3 +77,4 @@ parent	elden-net.sh	已迁移到 scripts/elden-net.sh（旧顶层删除路径需
 parent	patches	旧路径 symlink（兼容引用，实体在 kernel/patches/）
 parent	probes	旧路径 symlink（实体在 scripts/probes/）
 parent	tools	旧路径 symlink（实体在 scripts/tools/）
+parent	docs/**	只追加决策日志（长因果链/踩坑证据；结论断言在 AGENTS.md）

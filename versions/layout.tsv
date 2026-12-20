@@ -12,11 +12,12 @@ entry	AGENTS.md	track	项目身份：机型唯一性、G1–G3 目标与优先�
 entry	INDEX.md	track	唯一入口：入口阶梯/布局/路由/§0 现状摘要/快速命令
 entry	REPOS.md	track	上游化面边界：内核/用户态/一次性三面、每棵树归属与可写性（机检 versions/repo-boundaries.tsv）
 entry	README.md	track	公开门面（面向 GitHub 读者）
+doc	docs/	track	决策日志（只追加；含历史踩坑档案 decisions/pitfalls/，旧 PITFALLS/ 为兼容软链）
 doc	DEVICE/	track	设备状态与描述（规格/固件/驱动矩阵/单元台账/存储策略）
 doc	TASKS/	track	唯一任务台账 + 进度权威（§0 总览 / §5 未解 / §7 上游化）
 doc	RESOURCES/	track	外部参考 + 本地资源 + 文件与资产台账（§3）
 doc	RUNBOOK-BRINGUP/	track	上机手册（Phase −1…9）
-doc	PITFALLS/	track	开发经验唯一入口（§0 纪律 + 分类正文）
+doc	PITFALLS/	track	兼容软链 → docs/decisions/pitfalls/（历史踩坑档案，非日常入口）
 doc	SESSIONS/	track	逐会话档案（2026-10-15 起冻结，只读）
 doc	HISTORY/	track	逐提交史（scripts/gen-history.sh 机械生成，不手写）
 doc	archive/	track	过程证据（追加为主；不得作为当前结论引用）

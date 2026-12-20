@@ -37,7 +37,7 @@
 | 任务/进度/未解 | `TASKS/` | 唯一任务台账与进度权威；GAPS、UPSTREAM、ANDROID-COMPAT |
 | 资源/资产 | `RESOURCES/` | 外部参考、本地资源、资产台账、会话检索 |
 | 上机手册 | `RUNBOOK-BRINGUP/` | 从原厂到 b 槽直启 + 持久根 |
-| 踩坑经验 | `PITFALLS/` | 开发经验唯一入口 |
+| 踩坑经验 | `PITFALLS/` | 兼容软链 → `docs/decisions/pitfalls/`（历史档案） |
 | 会话档案 | `SESSIONS/` | 已冻结历史快照，新会话不进 |
 | 提交史 | `HISTORY/` | 机械生成的逐提交记录 |
 
@@ -46,7 +46,7 @@
 | 区 | 顶层条目 |
 |---|---|
 | 入口 | `AGENTS.md` `INDEX.md` `REPOS.md` `README.md` |
-| 角度文档 | `DEVICE/` `TASKS/` `RESOURCES/` `RUNBOOK-BRINGUP/` `PITFALLS/` `SESSIONS/` `HISTORY/` `archive/` |
+| 角度文档 | `docs/` `DEVICE/` `TASKS/` `RESOURCES/` `RUNBOOK-BRINGUP/` `PITFALLS/` `SESSIONS/` `HISTORY/` `archive/` |
 | 证据/备份 | `reports/` `backup/` `assets/` |
 | 源码/补丁/工具 | `scripts/` `tools/` `patches/` `patches-userland/` `reference/` `versions/` `packaging/` `initramfs/` `rootfs/` `probes/` `net/` `waydroid-ota/` `restore-259/` `.githooks/` `.gitignore` `kernel/` |
 | 工作区（可再生成） | `linux` `out/` `logs/` `runs/` `bootslot-b/` `env-pass/` `wt/` |
@@ -59,7 +59,7 @@
 |---|---|
 | 任务台账 / 未解 / 上游化 | `TASKS/README.md` → `G1.md` `G2.md` `GAPS.md` `UPSTREAM.md` |
 | 在机内核 / 槽位 / 存储 | `DEVICE/README.md` §1.1 / §2.2 / §3 |
-| 动手前的坑 | `PITFALLS/README.md` §0 + 索引 |
+| 动手前的坑 | `AGENTS.md`「禁止项与硬断言」（细节按编号查 `docs/decisions/pitfalls/`） |
 | 从原厂到桌面 | `RUNBOOK-BRINGUP/README.md` |
 | 资产 / git 边界 | `RESOURCES/README.md` §3 |
 | 人做/放行事项 | `TASKS/HUMAN.md` |

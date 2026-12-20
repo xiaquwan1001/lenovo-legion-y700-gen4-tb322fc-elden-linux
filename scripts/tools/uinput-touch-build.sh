@@ -4,7 +4,7 @@
 # 默认交叉编 aarch64（设备用），--host 编本机 x86_64（仅 --help/自检用）。
 # 产物：out/tools/uinput-touch（或 uinput-touch-host）。与 uinput-back-build.sh 同约定。
 set -eu
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 mkdir -p out/tools
 CC=${CC:-aarch64-linux-gnu-gcc}
 OUT=out/tools/uinput-touch

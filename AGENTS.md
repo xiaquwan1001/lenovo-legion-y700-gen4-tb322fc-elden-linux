@@ -37,6 +37,28 @@
 - **自编件替发行版同名包的二进制，只 `install` 会被 apt 静默冲刷**（实测 phoc 被换回原件）⇒ 必须 `dpkg-divert --divert <bin>.dpkg-dist` + `apt-mark hold`；脚本 `scripts/phoc-install.sh`，细则 `PITFALLS #654`。
 - **权限/交互终端缺口 = 人工门**（`sudo_exec` 报 requires an interactive session、命令不在 NOPASSWD、需密码/交互终端）⇒ 立即停并上报；**不得用旧镜像/旧产物/旧报告命令/降级通道绕过**。→ §1
 
+## 禁止项与硬断言（踩坑结论；每条可判真假）
+
+> 只写可判真假的约束；长因果链与证据在 `docs/decisions/pitfalls/`（按编号查，不必读）。可机械化的项由 `scripts/check-doctor.sh` 等门禁守，不在此重复。
+
+- 禁止在设备侧用 `pgrep -x`/`pkill -x` 判进程（busybox 语义相反）⇒ 用 `ps -eo comm | grep -cx <comm>`。
+- 禁止用 `ssh 'cat > f'` 写设备文件 ⇒ 用 `scripts/device-ctl put <src> <dst>`，读回用 `get`。
+- 禁止在归档 `.img` 上原地跑 `fsck.f2fs -l` 等改写工具 ⇒ 先复制副本再操作。
+- 禁止裸 `make` 构建内核（会按宿主 x86 重写 `.config`）⇒ 只走 `scripts/build-kernel.sh` / `kbuild()`。
+- 禁止在本机平板上编译（慢且会热复位）。
+- 禁止跳过 QEMU 直接做需烧设备/看屏的验证 ⇒ 先跑 `scripts/qemu-full-chain-smoke.sh` 对照；QEMU 判不了的面显式写「需上机」。
+- 禁止无设备证据写「已修复/已解决」；间歇性故障单次样本无效。
+- 禁止同一失败第 3 次仍原样重试 ⇒ 改缓解措施或停下复盘。
+- 禁止在 `:0` 建可见窗口/抢焦点/抢屏幕 ⇒ 一律走 `vscreen`；键鼠注入用 `desktop-input-injection`。
+- 禁止把密钥/token/凭据写进记忆文件或提交仓库；凭据问题直接上报用户。
+- 禁止未备份就写分区/GPT/boot 槽/固件（先 dump 将覆盖分区 + GPT 双表 + 记回滚路径）；写后读回校验。
+- 禁止跨容量档复用 GPT 二进制 ⇒ 每单元现 dump 再手术。
+- 禁止用 `fastboot fetch` 备份（本机 ABL 不支持）⇒ 设备侧 `dd`/EDL 读回。
+- 禁止设备侧脚本用 bashism ⇒ 一律 POSIX sh，整文件 `scp` 到 `/tmp` 再 `sh`。
+- 禁止用 `reboot2 bootloader`/裸 `systemctl reboot --reboot-argument` 假定形态 ⇒ 只走 `scripts/lib-soft-bootloader.sh` 探测。
+- 禁止无 `check-doctor.sh` FAIL=0 就收尾；禁止手工改生成物（`scripts/README.md`、`versions/scripts-inventory.tsv`、`HISTORY/days/`）。
+- 新踩坑先问「能否机械化」：能 ⇒ 加门禁/测试；不能 ⇒ 在本节加一行断言，因果链放 `docs/decisions/`。
+
 ---
 
 # 附录 A：行为规范
@@ -129,7 +151,7 @@
 - **并发上限 / 递归深度**读 `~/.pi/agent/settings.json` 的 `subagents` 段 + `.pi/settings.json`（改后 `/reload`）。
 - **派工单**：可以要求子代理回执摘要；但仍优先要求**产物落盘 + 最小回执字段（路径 + 关键数字 + 复现命令）**，避免只回一段话而无文件。
 - 子代理的**行为标准一律以本文件为准**；`.pi/agents/*.md` 只写角色专属补充，不另行定义自主/授权边界。
-- **子代理模型路由**按全局 `rules/cross-project.md`（一律 ustc 池）；工具面一律 `inherit`。
+- **子代理模型路由**一律走 `custom.ustc-pool/*`；工具面一律 `inherit`。
 
 ## 7. 外发审批与常设授权
 

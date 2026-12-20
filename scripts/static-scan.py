@@ -59,7 +59,7 @@ def corpus(root):
         r = git(root, 'ls-files', '-z', *extra, '--', *spec)
         if r.returncode != 0:
             continue
-        files += [p for p in r.stdout.split('\0') if p.endswith(TEXT_EXT)]
+        files += [p for p in r.stdout.split('\0') if p.endswith(TEXT_EXT) and os.path.exists(os.path.join(root, p))]
     return sorted(set(files) - set(SELF_OUTPUT))
 
 
@@ -201,9 +201,11 @@ def main(argv):
     cfiles = corpus(root)
     if mode == 'inventory':
         spec = ('scripts/*.sh', 'scripts/*.py', 'scripts/*/*.sh', 'scripts/*/*.py',
+                'scripts/*/*/*.sh', 'scripts/*/*/*.py',
+                'scripts/*/*/*/*.sh', 'scripts/*/*/*/*.py',
                 'initramfs/*.sh', 'rootfs/*.sh', 'rootfs/*.py', 'rootfs/*/*.sh', 'rootfs/*/*.py',
-                'tools/*.py', 'tools/*/*.sh', 'tools/*/*.py', 'packaging/*/*/*.sh')
-        alls = [p for p in git(root, 'ls-files', '-z', '--', *spec).stdout.split('\0') if p]
+                'packaging/*/*/*.sh')
+        alls = [p for p in git(root, 'ls-files', '-z', '--', *spec).stdout.split('\0') if p and os.path.exists(os.path.join(root, p))]
         print('path\text\tlines\tbytes\tlive\thist\tverdict')
         for r in inventory(root, alls, cfiles):
             print('\t'.join(str(x) for x in r))

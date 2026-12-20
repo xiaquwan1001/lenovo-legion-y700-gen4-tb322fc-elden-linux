@@ -43,7 +43,7 @@ scripts/qemu-kdump-initrd-rehearse.sh	.sh	95	4856	0	4	HIST-ONLY
 scripts/qemu-kdump-initrd-smoke.sh	.sh	68	3806	0	3	HIST-ONLY
 scripts/reports-archive-old.py	.py	301	13203	0	3	HIST-ONLY
 scripts/serial-console.sh	.sh	129	5063	0	7	HIST-ONLY
-scripts/tools/uinput-touch-build.sh	.sh	14	771	0	3	HIST-ONLY
+scripts/tools/uinput-touch-build.sh	.sh	14	774	0	3	HIST-ONLY
 scripts/trim2-20261205-rollback.sh	.sh	28	1004	0	18	HIST-ONLY
 initramfs/probe-device.sh	.sh	20	1363	2	4	LIVE
 packaging/elden-userland/build/all.sh	.sh	33	1364	2	10	LIVE
@@ -254,7 +254,7 @@ scripts/charge-watch.sh	.sh	245	12099	11	29	LIVE
 scripts/check-abi-config.sh	.sh	131	5558	8	21	LIVE
 scripts/check-device-deployed.py	.py	396	19740	2	8	LIVE
 scripts/check-doc-assets.sh	.sh	122	6383	2	77	LIVE
-scripts/check-doctor.sh	.sh	433	33751	42	368	LIVE
+scripts/check-doctor.sh	.sh	433	33751	43	368	LIVE
 scripts/check-init.sh	.sh	150	5526	2	4	LIVE
 scripts/check-layout.sh	.sh	80	3933	6	18	LIVE
 scripts/check-modular-config.sh	.sh	213	11629	9	18	LIVE
@@ -331,7 +331,7 @@ scripts/doctor/26-vbmeta-b-chain.sh	.sh	70	2921	2	4	LIVE
 scripts/doctor/27-bootimg-cmdline.sh	.sh	86	4521	2	5	LIVE
 scripts/doctor/28-soft-bl-selftest.sh	.sh	53	3278	2	5	LIVE
 scripts/doctor/29-out-candidate-sha.sh	.sh	37	2039	2	5	LIVE
-scripts/doctor/30-tasks-routing.py	.py	250	11503	2	17	LIVE
+scripts/doctor/30-tasks-routing.py	.py	249	11413	2	17	LIVE
 scripts/doctor/31-reports-index.sh	.sh	55	2768	2	10	LIVE
 scripts/doctor/32-userland-mirror.sh	.sh	42	2099	3	8	LIVE
 scripts/doctor/33-reports-orphan.sh	.sh	83	5391	3	10	LIVE
@@ -437,7 +437,7 @@ scripts/gate-upstream-series.py	.py	1671	80998	1	2	LIVE
 scripts/gen-history.sh	.sh	97	5149	88	39	LIVE
 scripts/gen-pinyin-lexicon.py	.py	391	19039	2	7	LIVE
 scripts/gen-scripts-index.py	.py	509	22660	4	75	LIVE
-scripts/gen-sessions.py	.py	341	15461	2	183	LIVE
+scripts/gen-sessions.py	.py	334	15067	2	183	LIVE
 scripts/gesture-apk-flows-fs-cases.sh	.sh	85	5063	1	3	LIVE
 scripts/gesture-apk-flows-fs-ipc.py	.py	72	2643	2	1	LIVE
 scripts/gesture-apk-flows-selftest.sh	.sh	872	46441	1	4	LIVE
@@ -643,7 +643,7 @@ scripts/slot-attr.py	.py	463	21829	36	135	LIVE
 scripts/slot-switch.sh	.sh	188	9791	7	43	LIVE
 scripts/slotboot-run.sh	.sh	67	3694	1	10	LIVE
 scripts/start-desktop.sh	.sh	121	5381	20	31	LIVE
-scripts/static-scan.py	.py	228	10481	2	18	LIVE
+scripts/static-scan.py	.py	230	10635	2	18	LIVE
 scripts/stress/host-mem-build-stress.sh	.sh	239	10062	2	8	LIVE
 scripts/style-calibration.py	.py	360	17031	1	3	LIVE
 scripts/suspend-boot-panic-capture.sh	.sh	199	10151	1	9	LIVE
@@ -681,7 +681,7 @@ scripts/tools/ime-text-input-capture.sh	.sh	659	36295	1	3	LIVE
 scripts/tools/l2-extract/dump-super.sh	.sh	17	598	4	11	LIVE
 scripts/tools/l2-extract/lp_tool.py	.py	122	5947	2	13	LIVE
 scripts/tools/stevia-osk-alternatives-align.sh	.sh	104	7148	1	3	LIVE
-scripts/tools/uinput-back-build.sh	.sh	31	1307	2	1	LIVE
+scripts/tools/uinput-back-build.sh	.sh	31	1310	2	1	LIVE
 scripts/tools/voice-stt/voice-stt.sh	.sh	194	10701	1	10	LIVE
 scripts/touch-calib.sh	.sh	163	9676	3	8	LIVE
 scripts/tree-lease.sh	.sh	511	24347	11	18	LIVE

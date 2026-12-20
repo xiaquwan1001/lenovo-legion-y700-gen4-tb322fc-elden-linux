@@ -4,7 +4,7 @@
 #   --host 用本机 gcc；产物落 out/tools/。
 #   用法: tools/uinput-back-build.sh [--host]
 set -eu
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 SRC=tools/uinput-back.c
 mkdir -p out/tools
 
