@@ -19,7 +19,11 @@
    去掉 `apps_std.h` 重复声明与未用 `#define O`；每枚提交加 `Assisted-by: pi`。
 4. 验证：每枚提交单独 `meson setup && ninja && meson test` 全绿（前 5 枚 3/3、后 2 枚 5/5）；
    HEAD `meson test` **5/5**；`aarch64-linux-gnu-gcc` 交叉构建 46 目标 **0 warning**。
-   **复核两修未重新上机**（PR 描述已写明 "The two review fixes are unit-tested only"）。
+   **复核两修已上机**（2026-12-20，TB322FC，静态件 sha `42ebf2a5…`）：空 overlay + 移走 `-R` 的 `DIR`/`sns_reg_version`，
+   单次手工 attach（sensorspd 保持 disabled）无复位、journal 无两条 open 错误与 `DIR for writing` 错误；overlay 自动建目录并写
+   `DIR 3 B`/`sns_reg_version 9 B`（另 `cam_registry_dump 18628`、`parsed_file_list 15719`、`fstempfile 15719`）；
+   三属性 true、ssccli Z≈9.7、failed=0；测后已恢复旧二进制/旧树/旧 overlay/安全态。证据见
+   `reports/hexagonrpc-pr31-hardware-verify-20261220.md` 与 `out/hexagonrpc-pr31-20261220/device-test/`。
 
 ## 与旧草稿（0001+0002）的区别
 

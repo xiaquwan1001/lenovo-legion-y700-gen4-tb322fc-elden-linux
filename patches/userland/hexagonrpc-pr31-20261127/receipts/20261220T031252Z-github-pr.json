@@ -1,0 +1,135 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-20T03:12:52Z",
+ "profile": "",
+ "channel": "github",
+ "kind": "pr",
+ "repo": "linux-msm/hexagonrpc",
+ "draft": "/tmp/pr31-body.md",
+ "draft_sha256": "70bf419fd560f2e359df42846aef2ea3a2938aa5789ae413f774607d8cff91fa",
+ "inputs_sha256": "70bf419fd560f2e359df42846aef2ea3a2938aa5789ae413f774607d8cff91fa",
+ "ttl_until": "2026-12-20T07:12:52Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 18,
+  "warn": 3,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "linux-msm/hexagonrpc 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "WARN",
+   "msg": "落点组件名 'hexagonrpcd/hexagonfs + apps_std' 未出现在草稿正文（确认读者能看出放哪）"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：sensors PD registry writes otherwise fail, making the DSP assert and reset the device"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：hexagonfs_mapped_ops / hexagonfs_openat (existing mapped file type, no new file type)"
+  },
+  {
+   "id": "U4",
+   "level": "WARN",
+   "msg": "查重命中 7 条，选择另起一线：new: this is the existing PR #31 being updated; related lines are issues #19/#29 and stub…（确认已说明为何不能贴入）"
+  },
+  {
+   "id": "U20",
+   "level": "PASS",
+   "msg": "文件级撞车 5 处，已给决策：new: this is the existing PR #31 being updated; related lines are issues #19/#2…"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（8 行 / 1189 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：real-device"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：Qianhui Xu"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：linux-msm/hexagonrpc main 3702396; TB322FC (SM8750P), mainline 7.3.1"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：meson test 5/5; TB322FC 2026-12-20: empty overlay + DIR/sns_reg_version removed from -R -…"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U18",
+   "level": "PASS",
+   "msg": "改动面已声明：apps_std file methods + copy-up overlay in hexagonfs, -O option, registry mappings, tests"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

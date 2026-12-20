@@ -30,3 +30,12 @@
 - 本轮**未上机、未重启设备、未改任何设备文件**；两处复核修以单测覆盖，PR 描述已注明 "unit-tested only"。
 - 本地验证：`meson test` 5/5；7 枚提交逐枚编译+测试全绿；aarch64 交叉 46 目标 0 warning。
 - 无凭据写入仓库；无其他上游投递。
+
+
+## 2026-12-20 硬件复核后修订描述（cst 11:0x–11:1x）
+
+- 上机验证：见 `reports/hexagonrpc-pr31-hardware-verify-20261220.md`；新静态件 sha `42ebf2a56d38045873a9ccea461408d09a387bdf878db966ad3d9b476a391d1a`（PR head `096dcab`）。
+- 结果：空 overlay + `-R` 移走 `DIR`/`sns_reg_version` 后单次手工 attach：**无复位**；journal `Could not open .../sns_reg_version`=0、`.../parsed_file_list.csv`=0、`.../DIR for writing`=0；overlay 自动建目录并写 `DIR 3 B`、`sns_reg_version 9 B`、`cam_registry_dump.txt 18628 B`、`parsed_file_list.csv 15719 B`、`fstempfile 15719 B`；三属性 true、ssccli Z≈9.7、failed=0。测试窗口后由外部/并发会话发生一次干净 `systemd-reboot`（无 PDM/crash/panic）；boot 0 已恢复基线（旧二进制 `55ac86a0…`、旧 -R 树 manifest 140/140、旧 overlay 4 件、sensorspd disabled/inactive、hexagonrpcd masked）。
+- **PR 描述已再编辑**（`gh pr edit 31 --body-file pr-body.md`）：1188 字符 / 8 行；替换 `unit-tested only` 句為 2026-12-20 上机验证；sha256 `70bf419fd560f2e359df42846aef2ea3a2938aa5789ae413f774607d8cff91fa`；gate rc=0（PASS=18 WARN=3 FAIL=0）。
+- **回帖已编辑**（`gh api --method PATCH .../issues/comments/7879353442 -F body=@reply-beebono-20261220.md`，同一 URL）：836 字符 / 8 行；sha256 `afd4bd0dc4d4b01554004372ba2717da39b0f9f822ba92600049d2df2321587d`；gate rc=0（PASS=19 WARN=3 FAIL=0）。
+- 两条均回读逐字节一致；新 receipts 存本目录 `receipts/20261220T031252Z-github-{pr,reply}.json`。
