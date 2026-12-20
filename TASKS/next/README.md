@@ -10,6 +10,7 @@
 | **T136** | 🟡 **2026-12-15 r112 立项（下一轮优先）**：屏幕旋转过渡动画（当前旋转是黑屏瞬切）——只写目标/判据/切入点，待只读调查 + 方案 | `TASKS/next/T136.md` |
 | **T137** | ✅ **2026-12-16 上机 vk212；2026-12-17 09:01 CST 跨夜复核闭合**：无新 kdump、abort=0、tainted=0、failed=0、THP=`[always]`、DT `no-map`/无 `reusable`、fastrpc/sensorspd/droidloomd active（前一次 20:50 clean systemd-reboot，非硬复位） | `TASKS/next/T137.md` |
 | **T138** | ✅ **2026-12-17 收口**：PMS `-Dgcc-panels=true` 构建 PASS（sha `861ec12a…`）并上机；下拉→Wi-Fi→Wi-Fi Settings 进入内嵌 Wi-Fi 面板，Connectivity 六面板齐、Applications 不回归；issue 草稿未外发（待裁落点） | `TASKS/next/T138.md` |
+| **T139** | 🟡 **2026-12-20 用户立项**：stevia #120 外接键盘中文输入 grab 缺口——先写只读设计笔记（行号证据 + 投/不投建议），不写代码不提 MR | `TASKS/next/T139.md` |
 | **T127** | 🟡 2026-12-11 r78：**D2/D4 已收口**（E5 标定 620× 判据、`ux-capture` 换 `wlrctl pointer`）；**D1 已出件**（`ds-probe`/`uhid-kbd` 装设备，读数 `reports/t127-d1-tools-r78-20261211.md`）；余 = E3（停/起 `ydotoold` A/B，需授权）+ `cursor-capture` | `TASKS/next/T127.md` |
 | **T125** | ✅ 2026-12-11 r77 收口（用户 H40「验收通过」：鼠标拖抽屉可停中间态、短按仍开关、OSK 可拖收起、触屏零回归）；Esc 仍只出草案 | `TASKS/next/T125.md` |
 | **T126** | ⛔ 2026-12-11 r78 **用户裁决停止下游改动**：A（鼠标上滑稳定关进程）**作废**（上游 hover ❌ 已覆盖）；B 保留在役不追改；C **不上机**（H42 取消）；余 = H41 三条验收；改判判据 = `reports/ux-upstream-vs-downstream-r78-20261211.md` | `TASKS/next/T126.md` |

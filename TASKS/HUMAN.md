@@ -18,15 +18,12 @@
 
 
 
-| **H29** | **pipewire 新 issue：请在浏览器点一次 Create**（API 被反垃圾拦，`409 needs_captcha_response`）：`gitlab.freedesktop.org/pipewire/pipewire` → New issue **（2026-12-15 已给操作步骤：打开 `/pipewire/pipewire/-/issues/new`，标题=首行去 `# `，正文=其余全文，提交；见 `reports/human-decisions-20261215.md`）** | 标题 = `patches-userland/pipewire-sbc-channel-mode-20261209/issue-draft.md` 首行去 `# `；正文 = 其余全文（含 AI 披露行，已按 upstream-pr-etiquette 写：短文、无机型名、可复现空口证据、根因文件:行、提案与被否退路） | 你创建后我回读 iid/URL 记进 `TASKS/next/T112.md` 与本目录 README；若你想改措辞直接改 issue-draft.md | `reports/bt-a2dp-sbc-r69c-20261209.md`、`TASKS/next/T112.md` |
 > 本节已归档 10 条（H36/H1/H2/H3/H18/H21/H17/H25/H35/H37，均 ✅ 或已评估 HOLD）→ §D。
 
 
 ## B. 真手指 / 现场目视类（设备在机时一次做完，顺序我排）
 | # | 动作 | 用时 | 判据 | 指针 |
 |---|---|---|---|---|
-| **H53** | **【2026-12-15 晚用户裁定：优先级下调；音效/动画等缺失后续补全；21:00 复测仍始终不成功（不是 19:33 那次），怀疑与自动旋转有关——类似侧边边缘滑动返回，需方向判定，前置条件未清晰定义】r96 件 `ac514cf3…` 已在机（改存 `~/图片/Screenshots/` + 发通知）；待重排排查自动旋转/方向条件。原步骤：**在役件 = `ac514cf3…`（r96）**；前两代（`591b8d1b…`）首测只触发手势不出图（空 filename = 剪贴板模式）且连划会被拒 ⇒ 已修⇒ **C7**：顶栏 25% 带内**三指下滑** ⇒ `~/图片/Screenshots/` 新增 PNG（`ls -t "$(xdg-user-dir PICTURES)/Screenshots/" \| head -1`）+ 页面/列表**不滚动**；**C8 阴性对照**：单指/双指下滑**零变化**、单指侧滑仍只关窗（D13 零回归）。不过就回滚：`install -m0755 /root/phoc-current-r94 /usr/bin/phoc && systemctl stop greetd && sleep 10 && systemctl start greetd` | ~2 min | 同上（真手指，注入验不了手势 = `PITFALLS #760`） | `TASKS/next/T132.md` §0b、`reports/phoc-touch-swipe-20261213.md` §5.7；**2026-12-18 复测仍不生效（用户真手指，Screenshots 无新文件）** = `reports/device-tests-r133-20261218.md` |
-| **H8** | **物理重启许可**（每次需要时） | — | 动作 = 每次物理重启前向用户口头要一次许可（历史结论见文末「已完成」H8） | 本文件末「已完成」H8 |
 
 > 本节已归档 13 条（H30/H31/H32/H41/H42/H40/H6/H20/H39/H48/H9 + H33/H34，均 ✅ 或 ⛔）→ §D。
 
@@ -140,3 +137,9 @@
 | **H9** | Mobian 维护者 | `#61` 里选定 7.2/7.3 基线与先后顺序 | **✅ 2026-12-08 已发（用户会话内放行「h9 可以现在发」）**：note `843512` @ `2026-12-07T12:52:19Z`，`https://salsa.debian.org/Mobian-team/devices/kernels/qcom-linux/-/issues/61#note_843512`；正文 4724 字符、回读逐字一致（`server==local.rstrip()` True）；数字已按第五十四轮现查订正（`5 commits` / CI `1495 modules`）⇒ 现只等维护者回复；报备 = `out/gitlab-20261208-r51/SENT.md` |
 | **H14** | ✅ **2026-12-18 已完成（PASS）**：16:14 EDL reset 后新 boot（`24e132b4…`，uptime 2170 s 时现查）—— `wlan0 mtu 1400`、`/etc/NetworkManager/dispatcher.d/50-net-selfheal` 在位、`net-selfheal.sh --check` `problems=0` rc=0、`systemctl --failed` 空；读数 = `reports/device-tests-r133-20261218.md` | `reports/g1-39-pmtu-rootcause-r36-20261206.md` §8 |
 | **H5** | ✅ **2026-12-18 已完成（PASS）**：设备装 `evtest` 后监听 `event4=NVTCapacitiveTouchScreen`，用户真手指点按/滑动 → 1888 事件、`BTN_TOUCH` down 20 ↔ up 20、`ABS_MT_TRACKING_ID` 0..41、X 7880..16320 / Y 3440..30399；日志 = `out/h5-touch-20261218/evtest-event4.log`、读数 = `reports/device-tests-r133-20261218.md` | `TASKS/next/T86.md` |
+
+> **2026-12-20 追加归档 3 行**：H29（用户确认重复，划掉作废）/ H8（用户裁定已过时，丢弃）/ H53（用户裁定不排期，除非 wayland 手势协议有突破）。
+
+| **H29** | ~~pipewire 新 issue：请在浏览器点一次 Create~~ | — | **⛔ 2026-12-20 用户确认重复，划掉作废**（不再投） | — |
+| **H53** | **【⛔ 2026-12-20 用户裁定：不排期，除非 wayland 手势协议有突破】【2026-12-15 晚用户裁定：优先级下调；音效/动画等缺失后续补全；21:00 复测仍始终不成功（不是 19:33 那次），怀疑与自动旋转有关——类似侧边边缘滑动返回，需方向判定，前置条件未清晰定义】r96 件 `ac514cf3…` 已在机（改存 `~/图片/Screenshots/` + 发通知）；待重排排查自动旋转/方向条件。原步骤：**在役件 = `ac514cf3…`（r96）**；前两代（`591b8d1b…`）首测只触发手势不出图（空 filename = 剪贴板模式）且连划会被拒 ⇒ 已修⇒ **C7**：顶栏 25% 带内**三指下滑** ⇒ `~/图片/Screenshots/` 新增 PNG（`ls -t "$(xdg-user-dir PICTURES)/Screenshots/" \| head -1`）+ 页面/列表**不滚动**；**C8 阴性对照**：单指/双指下滑**零变化**、单指侧滑仍只关窗（D13 零回归）。不过就回滚：`install -m0755 /root/phoc-current-r94 /usr/bin/phoc && systemctl stop greetd && sleep 10 && systemctl start greetd` | ~2 min | 同上（真手指，注入验不了手势 = `PITFALLS #760`） | `TASKS/next/T132.md` §0b、`reports/phoc-touch-swipe-20261213.md` §5.7；**2026-12-18 复测仍不生效（用户真手指，Screenshots 无新文件）** = `reports/device-tests-r133-20261218.md` |
+| **H8** | ~~物理重启许可~~ | — | **⛔ 2026-12-20 用户裁定：已过时，丢弃** | — |
