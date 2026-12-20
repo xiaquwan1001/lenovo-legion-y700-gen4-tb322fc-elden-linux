@@ -14,14 +14,15 @@ This is v9 of the MDSS block-reset series.  It supersedes v8
 the comments on the v8 patches:
 
 - 1/3 also limits qcom,sm7250-mdss.yaml to one reset; that binding is in
-  drm-msm-next, so all other 29 consumers are capped.  The commit message
-  no longer claims SM8750 is the only SoC whose dispcc defines a second
-  MDSS core reset: the series converts SM8750 only and leaves the other
-  platforms' bindings at one reset.
+  drm-msm-next, so the other 29 platforms are each capped (28 to one reset,
+  SM8750 to two).  The commit message no longer claims SM8750 is the only
+  SoC whose dispcc defines a second MDSS core reset: the series converts
+  SM8750 only and leaves the other platforms' bindings at one reset.
 - 2/3 releases the reset control array right after the reset pulse with
   reset_control_put(), keeping the one-shot behavior: the resets are no
   longer pinned by devres until unbind.
-- 3/3 is unchanged and keeps its three Reviewed-by tags.
+- 3/3's diff is unchanged; its commit message now states why RSCC is not
+  part of the MDSS reset list, and it keeps its three Reviewed-by tags.
 
 
 Qianhui Xu (3):

@@ -16,6 +16,11 @@ mappings are functional, and the upstream one is kept.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  I
+reviewed every line, checked every quoted claim against the tree, and
+take responsibility for the content.
+
  arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 4 ++++
  1 file changed, 4 insertions(+)
 
