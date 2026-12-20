@@ -13,4 +13,4 @@
 # id 不复用；结果就地改 state（不删行）。
 id	promised_at	to	evidence	artifact	scheduled	state	sent_evidence	escalation
 P01	2026-12-15	Krzysztof Kozlowski <krzk@kernel.org>	out/mail-r108-mdss/reply-krzk-mdss.txt:25,out/mail-r108-mdss/reply-krzk-mdss.body.txt:12,out/mail-r114-krzk-mdss-20261216/reply-krzk-mdss.txt:19	patches/upstream/m8-mdss-v8-20261213	2026-12-18	done	patches/upstream/m8-mdss-v8-20261213/SENT.md:11	human:H58
-P02	2026-12-12	Marco Giunta <marco_giunta@outlook.it>	out/mail-r82/reply-marco-20261212.txt:65,out/mail-r82/reply-marco-20261212.txt:71	patches/upstream/aw88461-v2-20261220	2026-12-20	open	-	user:2026-12-12:用户 H45/H46 裁定留 12-20（不提前）
+P02	2026-12-12	Marco Giunta <marco_giunta@outlook.it>	out/mail-r82/reply-marco-20261212.txt:65,out/mail-r82/reply-marco-20261212.txt:71	patches/upstream/aw88461-v2-20261220	2026-12-20	done	patches/upstream/aw88461-v2-20261220/SENT.md:5	user:2026-12-12:用户 H45/H46 裁定留 12-20（不提前）
