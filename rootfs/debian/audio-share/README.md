@@ -3,9 +3,11 @@
 > **本目录在 y700-elden 仓内的口径（2026-12-19）**：`rootfs/debian/audio-share/` = 本客户端的**唯一建件真源**
 > （上游 fork `xiaquwan1001/audio-share` 的 `linux-client/`，取件提交 `99d206e0`；12-18/19 重建根后
 > `~/forks/audio-share` 已不存在，故收进仓内）。与上游的差异只有三处：
-> ① `deb/build-deb.sh` 的 `OUT` 默认改成 `<repo>/out/audio-share-dist`、`VER` 默认 `0.3.44`；
+> ① `deb/build-deb.sh` 的 `OUT` 默认改成 `<repo>/out/audio-share-dist`、`VER` 默认 `0.3.45`；
 > ② `deb/audio-share-client.service` 改成 §A2 定稿（不写 `After=wireplumber.service`，`ExecStartPre` 等真 sink）；
-> ③ 顶层 `audio-share-client.service` 是指向 `deb/` 那份的符号链接（防两份漂开）。
+> ③ 顶层 `audio-share-client.service` 是指向 `deb/` 那份的符号链接（防两份漂开）；
+> ④ `as-client.c`（0.3.45，2026-12-20）加 f32 抖动缓冲 + 自适应线性重采样（修「几分钟后连续爆音」：
+>    64 KiB pipe 被一次 >170 ms 卡顿抽空后永久欠载；详见下方 Notes）。
 > 部署入口 = `scripts/as-client-deploy.sh`（`--check` / 默认 apply）。
 
 Upstream Audio Share ships a server (`as-cmd`, Windows + Linux with PipeWire)
@@ -141,15 +143,18 @@ starts playback, waits for the throughput counter, saves a screenshot
 | connects, plays nothing | `pw-cat` missing (`pipewire-bin`) or a different `PIPEWIRE_REMOTE` than the session's PipeWire. Try `pw-cat --playback --raw -` manually. |
 | audio plays on the PC's speakers instead of this box | target the sink explicitly with `--target` (`wpctl status` lists sinks). |
 | drops every ~3 s | heartbeat never arrives → TCP path broken/NAT; check the port is not blocking TCP+UDP. |
+| 连续爆音/卡顿几十秒后一直不好，重启服务短暂恢复 | 旧版（≤0.3.44）把 PCM 直灌 pw-cat 的 64 KiB pipe：一次 >170 ms 的来源/网络卡顿把 pipe 抽空后，两端平均速率相同导致 pipe 永远填不回，pw-cat 此后每个 quantum 都欠载。0.3.45 起有抖动缓冲（80 ms ring + pipe）与低水位自动重整缓冲/自适应重采样，卡顿后约 0.25 s 静音即恢复，不会再长期爆音。 |
 | window says 后台服务正在播放 | the boot unit is active (that is why there is sound); press 停止后台播放 to take over manually. |
 
 ## Notes
 
 * `pw-cat` is respawned per session, so a server restart or a PipeWire restart
   is handled without touching the unit.
-* The playback pipe is non-blocking: if the sink stalls, PCM is dropped instead
-  of blocking the receive loop — otherwise a stalled player would starve the
-  TCP heartbeat and the server would kick the session every few seconds.
+* Playback goes through an adaptive jitter buffer (80 ms ring + the pw-cat
+  pipe, ~250 ms total) that keeps the level at target by tiny linear
+  resampling (<=0.3%) and rebuffers cleanly after a real stall.  The pipe write
+  stays non-blocking so a stalled player never starves the TCP heartbeat
+  (otherwise the server would kick the session every few seconds).
 * Volume is multiplicative across: PC system volume × player volume × this
   box's PipeWire sink volume. The client does no volume processing (resolution
   is unaffected; raw PCM is forwarded bit-exactly).

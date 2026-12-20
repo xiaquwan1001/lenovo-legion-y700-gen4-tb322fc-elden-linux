@@ -28,7 +28,9 @@
  *     4) Heartbeat: srv sends CMD_HEARTBEAT(3) on TCP every 3 s, client must
  *        echo 3; a peer silent for 5 s is dropped by the server. This client
  *        treats 10 s without a heartbeat as a dead link and reconnects.
- *   Playback: PCM is piped straight into `pw-cat --playback --raw -` (PipeWire).
+ *   Playback: decoded f32 PCM is kept in an adaptive jitter buffer and fed to
+ *        `pw-cat --playback --raw -` (PipeWire); see the jb block below for why
+ *        a fixed pipe alone ends in permanent underrun (crackle) after a stall.
  *
  * Usage: as-client <host> [port] [--target <sink>] [--latency <ms>] [-v]
  * Exit status: non-zero only on bad arguments; link loss reconnects forever.
@@ -343,6 +345,166 @@ static void player_stop(struct player *p)
 	p->pid = -1;
 }
 
+/* ---- jitter buffer + adaptive linear resampler (f32 streams) ----
+ *
+ * Why: the server's 48 kHz capture clock and the local playback clock are
+ * independent.  Handing UDP datagrams straight to pw-cat over a 64 KiB pipe
+ * only worked while that pipe stayed full: one >170 ms stall (network hiccup,
+ * PC sink idle/suspend, PipeWire reconfigure) drained it, and because the two
+ * clocks run at almost the same average rate it never refilled — pw-cat then
+ * underran every graph quantum forever (audible crackle until restart).
+ *
+ * Keep TARGET_MS of PCM buffered and stretch/consume the stream by a tiny
+ * adaptive ratio (<=0.3%) so the level stays at target.  After a real stall,
+ * stop feeding pw-cat until the ring holds target + one pipe worth again,
+ * so playback resumes clean instead of stuck in permanent underrun.
+ */
+#define JB_TARGET_MS 80
+#define JB_LOW_MS 15
+#define JB_KP 0.01
+#define JB_MAX_DEV 0.003
+#define JB_CHUNK_BYTES 4096
+
+struct jb {
+	float *frames;      /* cap * ch interleaved samples */
+	size_t cap;         /* capacity in frames */
+	size_t ch;
+	size_t target;      /* steady-state ring occupancy (frames) */
+	size_t low;         /* starvation threshold (frames) */
+	size_t rebuf;       /* resume threshold = target + pipe capacity */
+	uint64_t wr;        /* total frames appended */
+	uint64_t rd;        /* integer read frame index */
+	double frac;        /* fractional read position in [0,1) */
+	double step;        /* input frames consumed per output frame */
+	int buffering;
+	uint64_t starved;   /* rebuffer events */
+	uint64_t overruns;  /* frames dropped on overflow */
+	uint8_t out[JB_CHUNK_BYTES];
+	size_t outlen, outpos;
+};
+
+static double jb_occ(const struct jb *jb)
+{
+	return (double)(jb->wr - jb->rd) - jb->frac;
+}
+
+static int jb_init(struct jb *jb, const struct audio_format *fmt, int wfd)
+{
+	memset(jb, 0, sizeof *jb);
+	jb->ch = fmt->channels;
+	size_t frame_bytes = jb->ch * sizeof(float);
+	if (frame_bytes == 0)
+		return -1;
+	size_t pipe_bytes = 65536;
+#ifdef F_GETPIPE_SZ
+	int psz = fcntl(wfd, F_GETPIPE_SZ);
+	if (psz > 0)
+		pipe_bytes = (size_t)psz;
+#endif
+	size_t pipe_frames = pipe_bytes / frame_bytes;
+	jb->target = (size_t)fmt->sample_rate * JB_TARGET_MS / 1000;
+	jb->low = (size_t)fmt->sample_rate * JB_LOW_MS / 1000;
+	jb->rebuf = jb->target + pipe_frames + 2;
+	jb->cap = jb->rebuf + (size_t)fmt->sample_rate;
+	if (jb->cap < (size_t)fmt->sample_rate * 2)
+		jb->cap = (size_t)fmt->sample_rate * 2;
+	jb->frames = malloc(jb->cap * jb->ch * sizeof(float));
+	if (!jb->frames)
+		return -1;
+	jb->step = 1.0;
+	jb->buffering = 1;
+	return 0;
+}
+
+static void jb_free(struct jb *jb)
+{
+	free(jb->frames);
+	jb->frames = NULL;
+}
+
+static void jb_append(struct jb *jb, const uint8_t *pcm, size_t bytes)
+{
+	size_t frame_bytes = jb->ch * sizeof(float);
+	size_t n = bytes / frame_bytes;
+	if (n == 0)
+		return;
+	if (jb->wr - jb->rd + n > jb->cap) {
+		uint64_t drop = (jb->wr - jb->rd + n) - jb->cap + 1;
+		if (drop > jb->wr - jb->rd)
+			drop = jb->wr - jb->rd;
+		jb->rd += drop;
+		jb->overruns += drop;
+		if (jb->rd > jb->wr) {
+			jb->rd = jb->wr;
+			jb->frac = 0;
+		}
+	}
+	for (size_t i = 0; i < n; i++) {
+		size_t idx = (size_t)((jb->wr + i) % jb->cap);
+		memcpy(&jb->frames[idx * jb->ch], pcm + i * frame_bytes, frame_bytes);
+	}
+	jb->wr += n;
+}
+
+static void jb_maybe_resume(struct jb *jb)
+{
+	if (jb->buffering && jb_occ(jb) >= (double)jb->rebuf)
+		jb->buffering = 0;
+}
+
+/* Fill jb->out with up to max_out frames; returns producer frames consumed. */
+static size_t jb_fill(struct jb *jb, size_t max_out)
+{
+	jb->outlen = jb->outpos = 0;
+	if (jb->buffering) {
+		if (jb_occ(jb) < (double)jb->rebuf)
+			return 0;
+		jb->buffering = 0;
+	}
+	double occ = jb_occ(jb);
+	if (occ < (double)jb->low) {
+		jb->buffering = 1;
+		jb->starved++;
+		return 0;
+	}
+	double err = (occ - (double)jb->target) / (double)jb->target;
+	double step = 1.0 + JB_KP * err;
+	if (step < 1.0 - JB_MAX_DEV)
+		step = 1.0 - JB_MAX_DEV;
+	if (step > 1.0 + JB_MAX_DEV)
+		step = 1.0 + JB_MAX_DEV;
+	jb->step = step;
+	float *out = (float *)jb->out;
+	size_t max_frames = JB_CHUNK_BYTES / (jb->ch * sizeof(float));
+	if (max_frames < max_out)
+		max_out = max_frames;
+	size_t n = 0;
+	while (n < max_out) {
+		if (jb->wr < jb->rd + 2)
+			break;
+		size_t i0 = (size_t)(jb->rd % jb->cap);
+		size_t i1 = (size_t)((jb->rd + 1) % jb->cap);
+		double f = jb->frac;
+		for (size_t c = 0; c < jb->ch; c++) {
+			float s0 = jb->frames[i0 * jb->ch + c];
+			float s1 = jb->frames[i1 * jb->ch + c];
+			out[n * jb->ch + c] = (float)(s0 * (1.0 - f) + s1 * f);
+		}
+		n++;
+		double adv = jb->frac + jb->step;
+		uint64_t di = (uint64_t)adv;
+		jb->rd += di;
+		jb->frac = adv - (double)di;
+		if (jb->rd > jb->wr) {
+			jb->rd = jb->wr;
+			jb->frac = 0;
+			break;
+		}
+	}
+	jb->outlen = n * jb->ch * sizeof(float);
+	return n;
+}
+
 /* One session: handshake, then receive PCM until the link dies. */
 static void run_session(const char *host, int port)
 {
@@ -478,11 +640,26 @@ static void run_session(const char *host, int port)
 		return;
 	}
 
+	/* f32 gets the jitter buffer/resampler; other encodings keep the direct
+	 * byte path (all current as-cmd builds send f32). */
+	int use_jb = (fmt.encoding == 1 && fmt.channels > 0);
+	struct jb jb;
+	if (use_jb && jb_init(&jb, &fmt, pl.wfd)) {
+		logmsg("cannot allocate jitter buffer (%u ch @ %u Hz)",
+		       fmt.channels, fmt.sample_rate);
+		player_stop(&pl);
+		close(ufd);
+		close(tfd);
+		return;
+	}
+
 	int64_t last_hb = now_ms();
 	int64_t last_stat = last_hb, bytes = 0;
 	size_t dropped = 0;
 	uint8_t *pcm = malloc(65536);
 	if (!pcm) {
+		if (use_jb)
+			jb_free(&jb);
 		player_stop(&pl);
 		close(ufd);
 		close(tfd);
@@ -491,8 +668,17 @@ static void run_session(const char *host, int port)
 
 	while (1) {
 		if (g_verbose && now_ms() - last_stat >= 2000) {
-			logmsg("received %lld bytes of PCM%s", (long long)bytes,
-			       dropped ? " (dropped: player back-pressure)" : "");
+			if (use_jb) {
+				double occ_ms = jb_occ(&jb) * 1000.0 / (double)fmt.sample_rate;
+				logmsg("received %lld bytes of PCM (buffer %.0f ms, %s, step %.5f, starved %llu, overflow %llu)",
+				       (long long)bytes, occ_ms,
+				       jb.buffering ? "rebuffering" : "playing",
+				       jb.step, (unsigned long long)jb.starved,
+				       (unsigned long long)jb.overruns);
+			} else {
+				logmsg("received %lld bytes of PCM%s", (long long)bytes,
+				       dropped ? " (dropped: player back-pressure)" : "");
+			}
 			last_stat = now_ms();
 		}
 		if (now_ms() - last_hb > HEARTBEAT_TIMEOUT_MS) {
@@ -500,11 +686,31 @@ static void run_session(const char *host, int port)
 			       (double)(now_ms() - last_hb) / 1000.0);
 			break;
 		}
-		struct pollfd pfds[2] = {
+		int want_write = 0;
+		if (pl.wfd >= 0) {
+			if (use_jb) {
+				if (jb.outpos < jb.outlen)
+					want_write = 1;
+				else if (!jb.buffering && jb.wr >= jb.rd + 2)
+					want_write = 1;
+			} else {
+				want_write = 1;
+			}
+		}
+		struct pollfd pfds[3] = {
 			{ .fd = tfd, .events = POLLIN },
 			{ .fd = ufd, .events = POLLIN },
+			{ .fd = -1, .events = 0 },
 		};
-		int pr = poll(pfds, 2, 500);
+		int nfds = 2;
+		int w_idx = -1;
+		if (want_write) {
+			w_idx = nfds;
+			pfds[nfds].fd = pl.wfd;
+			pfds[nfds].events = POLLOUT;
+			nfds++;
+		}
+		int pr = poll(pfds, (nfds_t)nfds, 500);
 		if (pr < 0) {
 			if (errno == EINTR)
 				continue;
@@ -536,6 +742,10 @@ static void run_session(const char *host, int port)
 			ssize_t n = recvfrom(ufd, pcm, 65536, 0, (struct sockaddr *)&from, &fl);
 			if (n > 0 && from.sin_addr.s_addr == srv.sin_addr.s_addr) {
 				bytes += n;
+				if (use_jb) {
+					jb_append(&jb, pcm, (size_t)n);
+					jb_maybe_resume(&jb);
+				} else {
 				/* Best effort: if the player cannot keep up, drop audio
 				 * rather than block the receive loop (keeps heartbeats). */
 				size_t off = 0;
@@ -554,6 +764,24 @@ static void run_session(const char *host, int port)
 						goto session_done;
 					}
 				}
+				}
+			}
+		}
+		if (w_idx >= 0 && (pfds[w_idx].revents & (POLLOUT | POLLERR | POLLHUP))) {
+			if (use_jb && jb.outpos >= jb.outlen) {
+				jb.outpos = jb.outlen = 0;
+				jb_fill(&jb, JB_CHUNK_BYTES / (jb.ch * sizeof(float)));
+			}
+			if (use_jb && jb.outpos < jb.outlen) {
+				ssize_t w = write(pl.wfd, jb.out + jb.outpos, jb.outlen - jb.outpos);
+				if (w > 0) {
+					jb.outpos += (size_t)w;
+				} else if (w < 0 && (errno == EINTR || errno == EAGAIN || errno == EWOULDBLOCK)) {
+					/* retry on next POLLOUT */
+				} else if (w < 0) {
+					logmsg("write to pw-cat failed: %s", strerror(errno));
+					goto session_done;
+				}
 			}
 		}
 	}
@@ -562,6 +790,8 @@ session_done:
 	if (g_verbose)
 		logmsg("session ended after %lld bytes", (long long)bytes);
 	free(pcm);
+	if (use_jb)
+		jb_free(&jb);
 	player_stop(&pl);
 	close(ufd);
 	close(tfd);
