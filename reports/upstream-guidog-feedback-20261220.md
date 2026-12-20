@@ -21,6 +21,7 @@
 1. **phosh!2005**：`2972007` **unapproved**（11:37:50Z）+ `2972008`：
    "Please don't change approved MRs, especially not without noting what you did, as this just makes them drop back to the queue as they need a new review round."
    → 我方 rebase+force-push 触发重新评审；当前 head `80d0a9aa`、**unapproved**；上一轮「可立即合入」的预判错误。
+   → **★2026-12-20 晚已处置（用户选方案 B）**：不回退，回帖说明 —— note **`2972021`**（12:34:21Z，`POST` 201、回读 strip 相等）；只发这一条，未改 MR/未再 push。等 guidog 重新评审/approve。账 = `patches-userland/phosh-2005-review-20261218/SENT-reply-20261220.md`（原始 json = `out/gitlab-2005-rebase-20261220/`）。
 2. **stevia #131**：`2972009`：
    "The pipe completer is for experimentation only. Is it not meant for actual use, everything else would need a more complete protocol, see e.g. #57"
    → 方向被否；未投补丁/MR，issue opened。

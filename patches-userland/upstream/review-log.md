@@ -110,3 +110,9 @@ curl -s --proxy http://$P -H "PRIVATE-TOKEN: $TOKEN" \
 - 全量证据与频次：`archive/20261219-reports-old/upstream-context-mining-20261130.md`
 - 本轮逐条归档数字结论与建议：`archive/20261219-reports-old/t79-reply-archive-20261201.md`
 - 分类脚本：`scripts/upstream-context-mining.py`（`--self-notes <iid>` 可回放单 MR 全部维护者原话）
+
+## 回帖逐条归档（追加，最新在下）
+
+| 日期 | MR | 类别 | 维护者原话片段 | 我们改了什么 |
+|---|---|---|---|---|
+| 2026-12-20 | `phosh!2005` | 流程（approved MR 纪律） | "Please don't change approved MRs, especially not without noting what you did, as this just makes them drop back to the queue as they need a new review round." | 回帖说明：rebase 到 main（无冲突、range-diff 两枚 `=`），仅去 commit message 一行；承诺不再未说明改动（note `2972021`） |
