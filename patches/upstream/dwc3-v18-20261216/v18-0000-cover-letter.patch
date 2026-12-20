@@ -19,7 +19,8 @@ Changes since v17:
 
 Testing: both connectors were exercised in device role on hardware; a
 same-role connector switch only moved the mux and did not reinitialise the
-controller.  @@HOST_ROLE_TEST@@
+controller.  In host role, a device enumerated through xHCI on each
+connector (SuperSpeed on one, high-speed on the other).
 
 Qianhui Xu (3):
   dt-bindings: usb: add USB HS connector mux binding
