@@ -15,9 +15,10 @@ for f in flashing eacndev lob-remake; do
 done
 
 # ── 退役脚本台账（2026-12-08 仓库重整 lane C B0）──────────────────────────────
-# 口径（实测定的，不是猜的）：本项目「RETIRED」= **保留文件 + 头注释标记**，不是删文件。
-#   因此判据不是「文件不得存在」，而是两条：
-#     R1 每条账行对应的脚本**必须仍带 `# RETIRED` 头标记**（标记被抹掉 = 静默复活）；
+# 口径：退役件默认已归档到 archive/2026-12-21-retired-scripts/（git mv，MANIFEST.tsv 逐件 sha）；
+#   台账 versions/retired-scripts.tsv 保留全部账行（第 5 列 archived_to）。若仍有退役件留在 scripts/ 原位，
+#   判据照旧是两条：
+#     R1 原位文件**必须仍带 `# RETIRED` 头标记**（标记被抹掉 = 静默复活）；
 #     R2 退役件**不得被别的脚本的非注释行引用**（真调用会重新激活它；注释里的历史引用不算）。
 #   静默退役的反向判据（自报 RETIRED 必须有账行）在 §24。
 RETIRED_TSV="$ROOT/versions/retired-scripts.tsv"

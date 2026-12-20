@@ -36,4 +36,4 @@ QEMU virt 上既没有 `ttyGS0` 也没有面板 ⇒ **内核起来了但一个�
 
 ## 索引回填（编号 213）：556 x86 发行版没有 arm64 GRUB 模块但模块只是数据
 
-**#213** 取 ubuntu-ports 的 `grub-efi-arm64-bin_*_arm64.deb` 解包 + `grub-mkstandalone -O arm64-efi -d <解包目录>` 即交叉可用。连带：`efidisk.mod` 不存在（先 `ls` 模块目录再写名单）；含中文嵌入 cfg 不能用 `strings|grep` 验（按字节搜 ASCII 令牌）；无 mtools 用 `qemu -drive file=fat:rw:<dir>` 当 ESP。
+**#213** 同 **#556**（2026-12-21 去重：重复正文已删，权威见 #556）。

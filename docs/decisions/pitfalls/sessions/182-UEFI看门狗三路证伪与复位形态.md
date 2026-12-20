@@ -30,4 +30,4 @@
 
 ## 索引回填（编号 209）：552 交棒后 ~4 s 硬复位三路证伪
 
-**#209** UEFI 标准 `SetTimerPeriod(0)` 关成功没用；TZ `TZ_SECURE_WDOG_DISABLE_ID` 被 TZ 拒（`TzStatus=0xFFFFFFFE`）；把 `QcomWDogDxe` 摘出 FV 也没变化。同轮反证：fault handler 自旋 15 min 未被复位 ⇒ 不存在「无人喂必咬」的独立定时器；`HW Wdog Setting from PCD : Enabled` 是 **ABL 自己**的 log，不能算到 Mu UEFI 头上。
+**#209** 同 **#552**（2026-12-21 去重：重复正文已删，权威见 #552）。

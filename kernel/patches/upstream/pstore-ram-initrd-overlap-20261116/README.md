@@ -40,7 +40,7 @@ DT 里的保留区只存在于内核（固件读不到），所以「谁是受�
 | apply-check（mainline 基线） | `git worktree add --detach wt/pstore-master gh/master` + `git apply --check` ×2 | **2/2 rc=0**（并在该 worktree 里实际 `git apply` 成功） |
 | checkpatch | `scripts/checkpatch.pl --no-tree --strict 0001/0002` | **0 error**；`0002` 有 1 WARNING（`LINUX_VERSION_CODE`，是**被缩进的既有行**）+ 1 CHECK（对齐，同一既有行）；`0001` 只有 1 CHECK（头文件 `extern`，与 `initrd.h` 既有风格一致）→ `logs/00-checkpatch.log` |
 | 构建（本地线） | `JOBS=26 scripts/build-kernel.sh Image.gz dtbs` | **0 error / 0 warning**，符号守卫 OK（`gcc_sm8750` / DSI bonded / `rpmh`）→ `logs/10-build.log` |
-| QEMU A/B（守卫版） | `scripts/qemu-ramoops-initrd-ab.sh` | `ignoring console zone = 2`、`Run /init = 2`、`unpack failed = 0`、`panic/oops = 0` ⇒ **PASS(guard)** → `logs/{20,21}` |
+| QEMU A/B（守卫版） | `archive/2026-12-21-retired-scripts/qemu-ramoops-initrd-ab.sh` | `ignoring console zone = 2`、`Run /init = 2`、`unpack failed = 0`、`panic/oops = 0` ⇒ **PASS(guard)** → `logs/{20,21}` |
 | QEMU A/B（无守卫版） | `scripts/qemu-ramoops-initrd-ab.sh --expect-fail <旧 Image>` | `unpack failed = 98`、`panic/oops = 294`（`ramoops-1` console 注册后立刻写坏）⇒ **PASS(expect-fail)** → `logs/{22,23}` |
 | **投递** | `git send-email`（USTC，To Kees/Tony/Guilherme，Cc lkml + linux-arm-msm） | 3 × `Result: 250`；lore `/lkml/` 与 `/linux-arm-msm/` 均命中 0/2（归档时刻 2026-11-16T04:01:14Z）→ `logs/40-sent.txt` |
 | **真机（UEFI/GRUB 路径）** | `set_active a` → Mu UEFI → 自打嵌入菜单 GRUB(`cc6391b3…`) → `elden.dtb`（含 ramoops）→ `/boot/Image`(本轮核) + 64 MB initrd | initrd `0xc1ab0000-0xc584a5e0` **整段盖住** ramoops 8 MB；三段 zone 逐条 `ignoring … overlaps the initrd`、`ramoops disabled for this boot`；`Unpacking initramfs…` → `Run /init` → **60 s 起进 SSH** ⇒ **PASS** → `logs/{30,31}`、全文 `reports/artifacts/uefi-pstoreguard-20261116/` |

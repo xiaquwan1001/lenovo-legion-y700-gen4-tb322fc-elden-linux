@@ -52,4 +52,4 @@ LinuxLoader"的证据。
 
 ## 索引回填（编号 187）：525 reboot bootloader 卡死与 ABL 自己写 retry
 
-**#187** Linux→ABL 的 `eldroid-bootctl reboot bootloader`（Alpine 期件，现根已无此件/无 `python3`）偶发卡死关机路径；UEFI 载荷失败后 **ABL 自己会写槽位 retry**（实测 `boot_b` 7→6）⇒「零写盘」只对 agent 动作成立，每轮崩后核槽位并补 retry。现执行：设备侧只读 `qbootctl`；改属性/补 retry 用主机侧 `python3 scripts/slot-attr.py --image … set-retry 7 b`（#677）。
+**#187** 同 **#525**（2026-12-21 去重：重复正文已删，权威见 #525）。

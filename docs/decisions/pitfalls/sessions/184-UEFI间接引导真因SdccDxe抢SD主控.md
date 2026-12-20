@@ -28,4 +28,4 @@
 
 ## 索引回填（编号 211）：554 交棒后 ~4 s 硬复位真因 = SdccDxe 抢 SD 主控
 
-**#211** `SdccDxe` 在 `fastboot boot` 路径上初始化了 `8804000.mmc` 却没在交棒前收尾 ⇒ 内核接手后 `mmc0: ADMA error`（`ADMA Ptr: 0x0000000ffffff224`）⇒ 硬复位；摘掉后 `mmcblk0 58.6 GiB` 正常一路到用户态。摘 DXE 件三处清单都要动（`APRIORI.inc`/`DXE.inc`/`DXE.dsc.inc`），只注 `DXE.inc` 会被 APRIORI 拉回 ⇒ 假阴性。
+**#211** 同 **#554**（2026-12-21 去重：重复正文已删，权威见 #554）。

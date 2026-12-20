@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：624
+- 报告总数：625
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -129,6 +129,7 @@
 | `m6` | 1 | `m6-merged-check-20261212.md` |
 | `mailctl` | 1 | `mailctl-search-fix-20261205.md` |
 | `mainline` | 1 | `mainline-upstream-gate-scripts-20261219.md` |
+| `maintenance` | 1 | `maintenance-pressure-audit-20261221.md` |
 | `management` | 1 | `management-layer-simplification-draft-20261220.md` |
 | `n2` | 1 | `n2-patchwork-r65-20261208.md` |
 | `n4` | 1 | `n4-tplg-r65-20261208.md` |
@@ -1110,6 +1111,10 @@
 ## `mainline`（1）
 
 - `mainline-upstream-gate-scripts-20261219.md` — 主线 Linux 内核上游化验收门禁脚本（2026-12-19）
+
+## `maintenance`（1）
+
+- `maintenance-pressure-audit-20261221.md` — AI 维护压力统计与过时内容删除（2026-12-21）
 
 ## `management`（1）
 

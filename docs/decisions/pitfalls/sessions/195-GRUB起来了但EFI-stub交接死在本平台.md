@@ -27,4 +27,4 @@
 
 ## 索引回填（编号 257）：558 GRUB→EFI-stub 交接在本平台 EBS 后即死（四通道齐默）
 
-**#257** 内核 PE 被 `LoadImage` 了但 EBS 后立即死，四条取证通道同时静默（面板无输出：`CONFIG_SYSFB_SIMPLEFB` 未开；SSH 90 s 不起；ramoops 注册在 0.08 s；`ConOut` 是 no-op）。平台差异 = `PlatformMemoryMapLib.c` 只把 DXE Heap（≈469 MiB）标 Conv ⇒ EFI 路径内核只看见几百 MiB。纪律：菜单出来/内核被 LoadImage 都不能当交接成功。
+**#257** 同 **#558**（2026-12-21 去重：重复正文已删，权威见 #558）。

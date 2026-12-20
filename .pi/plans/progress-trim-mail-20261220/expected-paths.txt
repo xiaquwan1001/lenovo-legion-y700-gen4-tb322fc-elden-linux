@@ -17,7 +17,7 @@ scripts/denial-droidloom-evidence.sh
 scripts/ath12k-scan-rescue-matrix.sh
 scripts/droidloom-composer-diff/calls2.sh
 scripts/droidloom-composer-diff/rel.sh
-scripts/droidloom-symbol-matrix.sh
+archive/2026-12-21-retired-scripts/droidloom-symbol-matrix.sh
 .pi/plans/progress-trim-mail-20261220/PLAN.md
 .pi/plans/progress-trim-mail-20261220/expected-paths.txt
 .pi/plans/progress-trim-mail-20261220/gate.sh
