@@ -75,3 +75,6 @@
 - 第 132 轮与 129 轮收口记录、外发预检和任务板接线说明：`reports/round-132-summary-20261218.md`、`reports/mail-monitor-prep-20261218.md`、`reports/round-r129-20261217.md`、`reports/taskboard-wire-20261217.md`。
 - 待人/待放行 = `TASKS/HUMAN.md`；未到期外发排期 = `out/mail-20261209/CALENDAR.tsv`；待办台账 = `.pi/pending/ledger.jsonl`；上游 M 系列 = `TASKS/UPSTREAM.md`。
 - Agent 执行退化/干扰审计（2026-12-19：噪音、规则矛盾、插件干扰清单与已执行清理）：`reports/agent-degradation-audit-20261219.md`。
+- 2026-12-20 路线 3 主机侧排线与执行（硬件解码 iris / GPU / 传感器；含 D22 阶段二 G4/G5 PASS）：`reports/route-plan-20261220-hw.md`、`reports/route-plan-20261220-zuxos.md`、`reports/hw-route3-exec-20261220.md`。
+- 2026-12-20 pstore 取证修复与复核、dwc3 v18 复核：`reports/forensic-channel-pstore-fix-20261220.md`、`reports/review-forensic-pstore-20261220.md`、`reports/review-dwc3v18-20261220.md`。
+- 2026-12-20 外发草稿复核、pms!418 评审、wayland scanner/#343 备件：`reports/review-external-drafts-20261220.md`、`reports/review-external-drafts-ime-20261220.md`、`reports/pms-mr418-guido-review-20261220.md`、`reports/wayland-343-scanner-upgrade-20261220.md`。

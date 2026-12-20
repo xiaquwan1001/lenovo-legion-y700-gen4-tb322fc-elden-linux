@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：611
+- 报告总数：624
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | `atl` | 47 | `atl-desktop-r126-20261217.md` |
 | `droidloom` | 33 | `droidloom-67-land-r128-20261217.md` |
-| `review` | 27 | `review-m8v9-20261220.md` |
+| `review` | 31 | `review-dwc3v18-20261220.md` |
 | `limbus` | 24 | `limbus-rootcap-baseline-r127-20261217.md` |
 | `d10` | 23 | `d10-monitor-r78-20261211.md` |
 | `round` | 19 | `round-134-summary-20261219.md` |
@@ -23,9 +23,9 @@
 | `mail` | 12 | `mail-monitor-prep-20261218.md` |
 | `comm` | 11 | `comm-monitor-fdo-face-20261219.md` |
 | `device` | 11 | `device-capability-restore-20261219.md` |
+| `upstream` | 11 | `upstream-guidog-feedback-20261220.md` |
 | `doc` | 10 | `doc-script-audit-20261220.md` |
 | `t136` | 10 | `t136-anim-strategy-r122-20261217.md` |
-| `upstream` | 10 | `upstream-shape-preferences-20261219.md` |
 | `bot` | 9 | `bot-review-triage-r85-20261212.md` |
 | `phoc` | 9 | `phoc-nav-v2-20261219.md` |
 | `repo` | 9 | `repo-slim-r104-20261215.md` |
@@ -40,22 +40,23 @@
 | `MOVED` | 5 | `MOVED-TO-armlinux-atl.md` |
 | `m8` | 5 | `m8-v8-sashiko-triage-20261218.md` |
 | `reorg` | 5 | `reorg-comm-monitor-20261208.md` |
+| `wayland` | 5 | `wayland-343-scanner-upgrade-20261220.md` |
 | `aw86927` | 4 | `aw86927-v5-bot-triage-r72-20261210.md` |
 | `camss` | 4 | `camss-v3-duplicate-20261218.md` |
 | `gtk` | 4 | `gtk-nav-client-upstreamize-20261219.md` |
 | `kernel` | 4 | `kernel-delta-r96-20261213.md` |
 | `konrad` | 4 | `konrad-lkml-style-r61-20261208.md` |
 | `mobian` | 4 | `mobian-phosh-rebuild-r140-20261219.md` |
+| `pms` | 4 | `pms-26-mr-20261220.md` |
 | `tmp` | 4 | `tmp-cleanup-l-20261209.md` |
 | `tree` | 4 | `tree-lease-migration-20261209.md` |
 | `warn` | 4 | `warn-cleanup-and-index-slim-20261212.md` |
-| `wayland` | 4 | `wayland-343-draft-mr-prep-20261219.md` |
 | `camera` | 3 | `camera-frame-r76-20261211.md` |
 | `cleanup` | 3 | `cleanup-r105-20261215.md` |
 | `g1` | 3 | `g1-38-osk-autoshow-relay-20261206.md` |
+| `human` | 3 | `human-decisions-20261220.md` |
 | `m` | 3 | `m-series-open-items-20261212.md` |
 | `osk` | 3 | `osk-code-logic-r73-20261210.md` |
-| `pms` | 3 | `pms-26-mr-20261220.md` |
 | `r35` | 3 | `r35-reset-audit-laneA-timeline-20261206.md` |
 | `t127` | 3 | `t127-e3-r93-20261213.md` |
 | `tablet` | 3 | `tablet-devenv-restore-20261219.md` |
@@ -65,10 +66,10 @@
 | `deploy` | 2 | `deploy-check-green-r48-20261207.md` |
 | `dpu` | 2 | `dpu-hang-evidence-20261212.md` |
 | `elden` | 2 | `elden-dts-v13-prep-r67-20261209.md` |
+| `forensic` | 2 | `forensic-channel-pstore-fix-20261220.md` |
 | `g2` | 2 | `g2-func-r87-20261212.md` |
 | `gate` | 2 | `gate-d3-sent-leg-r84-20261212.md` |
 | `h20` | 2 | `h20-phosh-1165-draft-r52-20261208.md` |
-| `human` | 2 | `human-decisions-20261215.md` |
 | `hygiene` | 2 | `hygiene-r67-20261209.md` |
 | `incident` | 2 | `incident-20261219-mobian-rootfs-mistake.md` |
 | `iris` | 2 | `iris-framemd5-s274-20261211.md` |
@@ -78,6 +79,7 @@
 | `ping` | 2 | `ping-01-20261219-gate-red.md` |
 | `pstore` | 2 | `pstore-blk-console-storm-20261214.md` |
 | `qt` | 2 | `qt-nav-hook-surface-20261219.md` |
+| `route` | 2 | `route-plan-20261220-hw.md` |
 | `sensor` | 2 | `sensor-autorotate-r71-20261209.md` |
 | `sensors` | 2 | `sensors-path-r93-20261213.md` |
 | `t120` | 2 | `t120-deploy-r76-20261211.md` |
@@ -101,7 +103,6 @@
 | `dual` | 1 | `dual-push-audit-20261211.md` |
 | `feature` | 1 | `feature-registry-20261219.md` |
 | `firefox` | 1 | `firefox-touch-injection-r74-20261210.md` |
-| `forensic` | 1 | `forensic-channel-serial-ramoops-20261219.md` |
 | `fw` | 1 | `fw-vpu35-p4-restore-20261220.md` |
 | `g` | 1 | `g-e3a-gtk3-text-input-upstream-20261208.md` |
 | `g138` | 1 | `g138-breakpoint-attribution-20261208.md` |
@@ -117,6 +118,7 @@
 | `h9` | 1 | `h9-qcom-61-freshness-r54-20261208.md` |
 | `hexagonrpc` | 1 | `hexagonrpc-pr31-hardware-verify-20261220.md` |
 | `hexagonrpcd` | 1 | `hexagonrpcd-692-investigation-20261219.md` |
+| `hw` | 1 | `hw-route3-exec-20261220.md` |
 | `iio` | 1 | `iio-rate-and-phoc-inputbloat-20261212.md` |
 | `input` | 1 | `input-sim-feasibility-r77-20261211.md` |
 | `kbd` | 1 | `kbd-grid-dedup-r45-20261207.md` |
@@ -127,6 +129,7 @@
 | `m6` | 1 | `m6-merged-check-20261212.md` |
 | `mailctl` | 1 | `mailctl-search-fix-20261205.md` |
 | `mainline` | 1 | `mainline-upstream-gate-scripts-20261219.md` |
+| `management` | 1 | `management-layer-simplification-draft-20261220.md` |
 | `n2` | 1 | `n2-patchwork-r65-20261208.md` |
 | `n4` | 1 | `n4-tplg-r65-20261208.md` |
 | `n5` | 1 | `n5-gmu-dt-20261205.md` |
@@ -272,8 +275,12 @@
 - `droidloom-61-base-diff-20261205.md` — droidloom「61 包 + base-49」vs 在机 55 组合三路只读比对（第二十四轮 lane c，2026-12-05）
 - `droidloom-61-device-20261205.md` — droidloom 61 上机（第二十二轮 lane c）：61 与 57/58/59 同困——base-49 上 Android boot 不完成 ⇒ 自动/手动回滚，设备停 55（2026-12-05）
 
-## `review`（27）
+## `review`（31）
 
+- `review-dwc3v18-20261220.md` — dwc3 v18 只读复核（2026-12-20）
+- `review-external-drafts-20261220.md` — 外发文稿独立审核记录（2026-12-20）
+- `review-external-drafts-ime-20261220.md` — 独立审核：armlinux-ime 外发草案（pipe 选词协议，N2/N3/N1）— 2026-12-20
+- `review-forensic-pstore-20261220.md` — 独立复核：forensic-channel pstore 检测口径修复 — 2026-12-20
 - `review-m8v9-20261220.md` — 只读复核：M8 mdss v9 备料包（20261220）
 - `review-t140-20261220.md` — T140 独立复核 — Konrad 12-16 v10 板 DTS 三点（reply + elden-dts-boot-draft 备料）
 - `review-mainline-upstream-gate-scripts-20261219.md` — review-mainline-upstream-gate-scripts
@@ -489,6 +496,20 @@
 - `device-regression-r39-20261207.md` — 上机回归 lane（2026-12-07 第三十九轮 lane b）
 - `device-reboot-verify-20261205.md` — 双 DM 修复后首次重启复验（lane d）— 2026-12-05 06:0x
 
+## `upstream`（11）
+
+- `upstream-guidog-feedback-20261220.md` — 2026-12-20 用户态上游现状与 guidog 回执（诚实快照，留给下一轮）
+- `upstream-shape-preferences-20261219.md` — 上游三对象「贡献形状偏好」调研 + 本地草稿修订（第 143 轮 lane B）
+- `upstream-clean-check-20261217.md` — 干净上游补丁门（upstream-clean-check）— 机制落地（2026-12-17，r127 lane A）
+- `upstream-r91-20261213.md` — 上游 M 线 2026-12-13 当日备料与日历对账（r91）
+- `upstream-r93-20261213.md` — 上游 M 线 —— r93 状态与 M8 v8 核实报告（2026-12-13）
+- `upstream-replacement-inventory-20261211.md` — 非上游改动 → 上游替代清单（2026-12-11，只读盘点）
+- `upstream-divergence-plan-20261210.md` — 分叉度量与基线对齐方案（内核 7.3.6 → 上游）
+- `upstream-batch-20261209-20261205.md` — 上游 12-09 批次备料（第十九轮 lane d，2026-12-05，只读）
+- `upstream-recheck-20261205.md` — 上游到期复核（第二十一轮 lane c，2026-12-05，只读）
+- `upstream-status-20261205.md` — 上游化当前一页（2026-12-05，第二十二轮 lane d）
+- `upstream-target-audit-20261205.md` — 上游落点审计（2026-12-05，第二十三轮 lane d）——为「明日是否重发 12-09 ping」供料
+
 ## `doc`（10）
 
 - `doc-script-audit-20261220.md` — 文档/脚本精简审计（只读）— 2026-12-20
@@ -514,19 +535,6 @@
 - `t136-rot-anim-device-r117-20261216.md` — T136 · 旋转过渡动画件（render_pass 快照）构建 + 设备窗验收（r117 lane B，2026-12-16）
 - `t136-rot-anim-r116-20261216.md` — T136 · 旋转过渡动画 WIP GPU lockup 根因 + 纯 wlroots render_pass 快照草案（r116，2026-12-16）
 - `t136-upstream-draft-20261216.md` — T136 上游化草案（phoc 旋转过渡动画）— 查重、意图 issue、MR patch 规划
-
-## `upstream`（10）
-
-- `upstream-shape-preferences-20261219.md` — 上游三对象「贡献形状偏好」调研 + 本地草稿修订（第 143 轮 lane B）
-- `upstream-clean-check-20261217.md` — 干净上游补丁门（upstream-clean-check）— 机制落地（2026-12-17，r127 lane A）
-- `upstream-r91-20261213.md` — 上游 M 线 2026-12-13 当日备料与日历对账（r91）
-- `upstream-r93-20261213.md` — 上游 M 线 —— r93 状态与 M8 v8 核实报告（2026-12-13）
-- `upstream-replacement-inventory-20261211.md` — 非上游改动 → 上游替代清单（2026-12-11，只读盘点）
-- `upstream-divergence-plan-20261210.md` — 分叉度量与基线对齐方案（内核 7.3.6 → 上游）
-- `upstream-batch-20261209-20261205.md` — 上游 12-09 批次备料（第十九轮 lane d，2026-12-05，只读）
-- `upstream-recheck-20261205.md` — 上游到期复核（第二十一轮 lane c，2026-12-05，只读）
-- `upstream-status-20261205.md` — 上游化当前一页（2026-12-05，第二十二轮 lane d）
-- `upstream-target-audit-20261205.md` — 上游落点审计（2026-12-05，第二十三轮 lane d）——为「明日是否重发 12-09 ping」供料
 
 ## `bot`（9）
 
@@ -670,6 +678,14 @@
 - `reorg-mgmt-20261208.md` — 管理面去重盘点（2026-12-08，批次 1 · lane A）
 - `reorg-obsolete-20261208.md` — 废弃隔离盘点（2026-12-08，只读 lane C）
 
+## `wayland`（5）
+
+- `wayland-343-scanner-upgrade-20261220.md` — wayland-scanner 升到 1.26.0 + wayland-protocols #343 Draft MR 备料包终版复核（2026-12-20）
+- `wayland-343-draft-mr-prep-20261219.md` — wayland-protocols #343：本地 Draft MR 备料包（r134 lane C，2026-12-19）
+- `wayland-343-reconcile-toolkit-plan-20261219.md` — wayland-protocols #343：内部口径收口 + GTK / Qt 下一步规划（2026-12-19）
+- `wayland-outreach-drafts-20261219.md` — Wayland 外发草稿备料（GNOME/gtk issue + QTBUG Suggestion + MR 描述 related-work）— 第 142 轮 lane C
+- `wayland-toolkit-design-20261219.md` — Wayland 协议 / GTK / Qt 进一步设计路线与任务分拣（2026-12-19，r141 lane B）
+
 ## `aw86927`（4）
 
 - `aw86927-v5-bot-triage-r72-20261210.md` — aw86927 v5 — sashiko-bot 8 条未处理结论判读（r72，只读零外发）
@@ -712,6 +728,13 @@
 - `mobian-7.3-rebase-preflight-r73-20261210.md` — Mobian sm8750 内核包 7.2.15 → 7.3.8 本地 rebase 预演（R73, lane b）
 - `mobian-upstream-survey-r73-20261210.md` — Mobian 上游现状盘点（qcom-linux @ salsa，第七十三轮，2026-12-10）
 
+## `pms`（4）
+
+- `pms-26-mr-20261220.md` — pms #26 — 累计修复整理为 Draft MR !418（2026-12-20）
+- `pms-mr418-guido-review-20261220.md` — pms !418 — guidog 首轮评审分析与下一步规划（2026-12-20）
+- `pms-26-row-comment-20261218.md` — pms #26 — guido 2026-12-17T16:47Z 细节回复处置（2026-12-18）
+- `pms-26-review-r96-20261213.md` — pms #26 — guido 四条评审改实现（r96，2026-12-13）
+
 ## `tmp`（4）
 
 - `tmp-cleanup-l-20261209.md` — /tmp 第三轮回收（lane d，2026-12-09 10:3x–10:4x CST，r67）
@@ -733,13 +756,6 @@
 - `warn-triage-20261212.md` — check-doctor WARN 逐条归类 + §49 A3 三态（T129 方案 B）— 2026-12-12 第八十八轮 lane G1
 - `warn-triage-r90-20261212.md` — check-doctor WARN 逐条归类 — 2026-12-12（r90，主会话）
 
-## `wayland`（4）
-
-- `wayland-343-draft-mr-prep-20261219.md` — wayland-protocols #343：本地 Draft MR 备料包（r134 lane C，2026-12-19）
-- `wayland-343-reconcile-toolkit-plan-20261219.md` — wayland-protocols #343：内部口径收口 + GTK / Qt 下一步规划（2026-12-19）
-- `wayland-outreach-drafts-20261219.md` — Wayland 外发草稿备料（GNOME/gtk issue + QTBUG Suggestion + MR 描述 related-work）— 第 142 轮 lane C
-- `wayland-toolkit-design-20261219.md` — Wayland 协议 / GTK / Qt 进一步设计路线与任务分拣（2026-12-19，r141 lane B）
-
 ## `camera`（3）
 
 - `camera-frame-r76-20261211.md` — 相机出图判据门（r76 lane C，2026-12-11）
@@ -758,6 +774,12 @@
 - `g1-39-pmtu-rootcause-r36-20261206.md` — G1-39 r36：PMTU 黑洞的根治点在**内核 TCP 黑洞检测**，但只治上行一半（2026-12-06）
 - `g1-39-tcp-mtu-probing-20261206.md` — G1-39 根治面：`tcp_mtu_probing=1` 能在确定性 PMTU 黑洞下自愈（2026-12-06）
 
+## `human`（3）
+
+- `human-decisions-20261220.md` — 人工待办裁定与文档漂移倒查（2026-12-20 晚，用户窗内）
+- `human-decisions-20261215.md` — 人工待办裁定落实（2026-12-15 晚，r111 后续）
+- `human-entries-audit-20261212.md` — 「人工待办」多入口盘点 + 陈旧项归档 — 2026-12-12（r90）
+
 ## `m`（3）
 
 - `m-series-open-items-20261212.md` — 上游化 M 系列「未结项」清点 + 本周动作（2026-12-12，只读）
@@ -769,12 +791,6 @@
 - `osk-code-logic-r73-20261210.md` — OSK「拖拽滚动反复弹起」代码逻辑对照 —— 回应 guidog 的质疑（r73 lane g2，2026-12-10）
 - `osk-repro-stock-r73-20261210-lane.md` — OSK 复现诚实复盘（r73）— 干净基线（发行版原件）vs T98 vs T114 — **现状：面 A 矩阵未完成（SKIP），设备已交还总管接手**
 - `osk-repro-stock-r73-20261210.md` — OSK 复现 A/B/C 三面实测（r73 接管版，2026-12-10 18:08–18:13 CST）
-
-## `pms`（3）
-
-- `pms-26-mr-20261220.md` — pms #26 — 累计修复整理为 Draft MR !418（2026-12-20）
-- `pms-26-row-comment-20261218.md` — pms #26 — guido 2026-12-17T16:47Z 细节回复处置（2026-12-18）
-- `pms-26-review-r96-20261213.md` — pms #26 — guido 四条评审改实现（r96，2026-12-13）
 
 ## `r35`（3）
 
@@ -824,6 +840,11 @@
 - `elden-dts-v13-prep-r67-20261209.md` — elden 板 DTS v13 备料（第六十七轮 lane c，第二次派发，2026-12-09）
 - `elden-dts-v13-send-r68-20261209.md` — B21 板 DTS v13 投递件（第六十八轮 lane c，2026-12-09）—— **只备件，不实发，不 `--request`**
 
+## `forensic`（2）
+
+- `forensic-channel-pstore-fix-20261220.md` — forensic-channel pstore 检测口径修复 — 2026-12-20
+- `forensic-channel-serial-ramoops-20261219.md` — 串口 / ramoops 取证通道 — 盘点 + 落地（2026-12-19）
+
 ## `g2`（2）
 
 - `g2-func-r87-20261212.md` — G2 功能面回归 · Rust binder 在役（第八十七轮 lane G，2026-12-12，设备只读）
@@ -838,11 +859,6 @@
 
 - `h20-phosh-1165-draft-r52-20261208.md` — H20 — phosh#1165 回帖稿（r52 lane A，2026-12-08）
 - `h20-phosh-1165-draft-r54-20261208.md` — H20（phosh#1165）回帖稿 v2 —— 加 AOSP「旋转建议」平台先例（第五十四轮 lane A）
-
-## `human`（2）
-
-- `human-decisions-20261215.md` — 人工待办裁定落实（2026-12-15 晚，r111 后续）
-- `human-entries-audit-20261212.md` — 「人工待办」多入口盘点 + 陈旧项归档 — 2026-12-12（r90）
 
 ## `hygiene`（2）
 
@@ -888,6 +904,11 @@
 
 - `qt-nav-hook-surface-20261219.md` — Qt 侧 wp_navigation_intent_v1 挂点实证（2026-12-19，本地，未外发）
 - `qt-toy-nav-20261219.md` — Qt 6 toy client wp_navigation_intent_v1（r142 lane D，2026-12-19，本地未外发）
+
+## `route`（2）
+
+- `route-plan-20261220-hw.md` — 路线 3 主机侧排线与报告：硬件解码 / GPU 版本与装载 / 传感器部署（2026-12-20）
+- `route-plan-20261220-zuxos.md` — 路线 6 主机侧调研：原厂安卓分区 ZUXOS 部署方案考察与上机实证计划（2026-12-20）
 
 ## `sensor`（2）
 
@@ -986,10 +1007,6 @@
 
 - `firefox-touch-injection-r74-20261210.md` — Firefox「触摸完全无响应」查清：是本脚本坐标映射漏了镜像，不是 Firefox 的问题（r74，2026-12-10）
 
-## `forensic`（1）
-
-- `forensic-channel-serial-ramoops-20261219.md` — 串口 / ramoops 取证通道 — 盘点 + 落地（2026-12-19）
-
 ## `fw`（1）
 
 - `fw-vpu35-p4-restore-20261220.md` — `qcom/vpu/vpu35_p4.mbn` 价值判定与恢复落盘（20261220）
@@ -1050,6 +1067,10 @@
 
 - `hexagonrpcd-692-investigation-20261219.md` — hexagonrpcd attach 硬崩面 #692 —— 2026-12-19 21:24 事故根因分析 + 安全复验方案
 
+## `hw`（1）
+
+- `hw-route3-exec-20261220.md` — 路线 3 设备侧执行记录（G1 → G2 → G4 → G5）— 2026-12-20
+
 ## `iio`（1）
 
 - `iio-rate-and-phoc-inputbloat-20261212.md` — iio-sensor-proxy 刷速 + phoc 输入表膨胀 核查 — 20261212（lane G5）
@@ -1089,6 +1110,10 @@
 ## `mainline`（1）
 
 - `mainline-upstream-gate-scripts-20261219.md` — 主线 Linux 内核上游化验收门禁脚本（2026-12-19）
+
+## `management`（1）
+
+- `management-layer-simplification-draft-20261220.md` — 管理层简化与单一化 —— 设计草案（2026-12-20）
 
 ## `n2`（1）
 
