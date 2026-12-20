@@ -1,0 +1,22 @@
+  ok    好样本 → 通道绿（rc=0）
+  ok    好样本读数非空：含 backend
+  ok    好样本读数非空：含 attach 计数
+  ok    好样本读数非空：含归档份数
+  ok    好样本判绿行是 [ok]
+  ok    回绕夹具（dmesg=0/journal=1）→ 绿（rc=0）
+  ok    回绕夹具判 [ok]
+  ok    回绕夹具注明环已回绕
+  ok    真缺失夹具（未挂载/无 backend）→ 红（rc=1）
+  ok    真缺失判 [FAIL]
+  ok    无 attach 且 journal 可读 → 红（rc=1）
+  ok    无 attach 判 [FAIL] 并说明真未 attach
+  ok    journal 不可读 → SKIP（rc=3，不判 PASS）（rc=3）
+  ok    journal 不可读判 [skip]
+  ok    journal 不可读不是 [ok]
+  ok    空夹具 judge → SKIP（rc=3）（rc=3）
+  ok    空夹具 judge 判 SKIP
+  ok    空夹具 check_device 非 PASS（rc=1）
+  ok    空夹具 pstore 行是 [skip]
+  ok    坏值夹具（非数字 attach）→ 红，不误绿（rc=1）
+selftest: 20/20 ok
+selftest rc=0

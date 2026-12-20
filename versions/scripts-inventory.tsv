@@ -399,7 +399,7 @@ scripts/fix-fstab-samsung.sh	.sh	31	1230	0	0	UNREFERENCED
 scripts/fix-logind-poweroff.sh	.sh	58	2843	0	0	UNREFERENCED
 scripts/flash-b.sh	.sh	115	6887	0	0	UNREFERENCED
 scripts/flash-recovery.sh	.sh	66	3313	0	0	UNREFERENCED
-scripts/forensic-channel.sh	.sh	231	12087	0	0	UNREFERENCED
+scripts/forensic-channel.sh	.sh	398	21340	0	0	UNREFERENCED
 scripts/forensics/detect-memory-corruption.py	.py	280	10097	0	0	UNREFERENCED
 scripts/forensics/verify-tree-integrity.py	.py	175	6756	0	0	UNREFERENCED
 scripts/g1-22-dpms-test.sh	.sh	69	2638	0	0	UNREFERENCED

@@ -1,0 +1,12 @@
+pstore_mounted=1
+blkdev=/dev/disk/by-partlabel/pstoreblk
+journalctl_ok=1
+attached_dmesg=0
+attached_journal=1
+sysfs_pstore_n=0
+archive_n=8
+archive_last=20261220-111142-console-pstore_blk-0
+kexec_loaded=1
+crash_size=805306368
+ramoops_status=disabled
+uptime=14976

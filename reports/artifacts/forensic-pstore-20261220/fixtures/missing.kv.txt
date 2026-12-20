@@ -1,0 +1,12 @@
+pstore_mounted=0
+blkdev=none
+journalctl_ok=1
+attached_dmesg=0
+attached_journal=0
+sysfs_pstore_n=0
+archive_n=0
+archive_last=
+kexec_loaded=1
+crash_size=805306368
+ramoops_status=disabled
+uptime=100

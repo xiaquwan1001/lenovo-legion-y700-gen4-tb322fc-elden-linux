@@ -1,0 +1,10 @@
+== forensic channel check（只读；设备访问经 device-lock） ==
+  [ok]   serial: elden-serial-logger.service active
+  [ok]   serial: 日志新鲜 /var/log/elden-serial/ttyACM0.log (1151065 B, 9s 前)
+  [ok]   serial: serial-fanout.sh 进程在
+  [ok]   serial: 最近一次开流之后采到过内核启动头（跨过一次启动）
+  [ok]   pstore: 挂载 ok / backend=/dev/disk/by-partlabel/pstoreblk / attach 命中 dmesg=1 journalctl -k -b=1 / sysfs_files=0 / 归档 8 份（最新 20261220-153141-console-pstore_blk-0）
+  [ok]   kdump: kexec_crash_loaded=1 / crash_size=805306368 B（panic 落盘通道已装载；真落盘=重启级操作）
+  [ok]   ramoops: DT status=disabled（按设计禁用；物理区跨复位 34% 字节被改坏，见 reports/ramoops-panic-20261214.md）
+VERDICT: PASS（三通道就绪；ramoops 按设计禁用）
+rc=0
