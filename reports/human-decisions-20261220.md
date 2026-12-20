@@ -9,6 +9,7 @@
 |---|---|---|
 | **phosh #1378** | 用户**已撤回追加评论**（note `2972012`）；口径 = **走正路**（按 guidog，开 p-m-s 的 gcc-panels / 方案①），**不再回帖、不关 issue**；**重开条件 = 正路实证不通**（预计不会发生） | `reports/upstream-guidog-feedback-20261220.md` §2.3/§4.2、`TASKS/next/T138.md` |
 | **wayland-protocols #343** | 用户判断**我们很可能没有 MR 权限**（fork 被 fd.o `projects_limit=0` 挡）⇒ **不开 Draft MR**，维持「issue 评论 + 最小 draft patch 附件」路线，等 agx/维护者 | `reports/upstream-guidog-feedback-20261220.md` §4.4、`TASKS/UPSTREAM.md` #343 行 |
+| **stevia #131（已收口）** | 用户选 **①（回帖接受并关闭）**：issue 已由 guidog **自关**（`closed_at=11:40:02Z`）；我方回帖 **note `2972063`**（12:50:35Z，`POST` 201、回读 strip 相等）接受口径，不再投 pipe 草稿补丁 | `~/projects/armlinux-ime/patches-userland/zh-ime-pipe-selection-20261220/SENT.md`、`reports/upstream-guidog-feedback-20261220.md` §2.2 |
 | **phoc #436** | 讲解按「**一次只给一条供用户评审**」节奏，不批量丢出 | 本会话回复 |
 | **phosh!2005（方案 B 已执行）** | 用户选 **B（不回退、回帖说明）** ⇒ 已实发回帖 **note `2972021`**（12:34:21Z，`POST` 201、回读 strip 相等）；只发这一条，未改 MR/未再 push；保持 head `80d0a9aa`，等 guidog 重评 | `patches-userland/phosh-2005-review-20261218/SENT-reply-20261220.md`、`reports/upstream-guidog-feedback-20261220.md` §2.1、`patches-userland/upstream/review-log.md` |
 | **传感器取证窗（过时）** | **确认过时**：取证通道已于 **2026-12-19 建成**（串口 logger + pstore/blk + kdump；`forensic-channel.sh --check` rc=0；12-20 15:27 `--arm sensorspd-r1` token 命中）。未更新原因见 §1；现只剩人工门 = 用户裁决重开 D22 + 在场 + 清 overlay | `TASKS/dim/D22.md` 顶行、`reports/progress-consolidated-20261220.md` §4.6 |

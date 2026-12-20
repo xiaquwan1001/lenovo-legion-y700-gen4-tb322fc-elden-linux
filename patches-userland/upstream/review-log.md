@@ -116,3 +116,4 @@ curl -s --proxy http://$P -H "PRIVATE-TOKEN: $TOKEN" \
 | 日期 | MR | 类别 | 维护者原话片段 | 我们改了什么 |
 |---|---|---|---|---|
 | 2026-12-20 | `phosh!2005` | 流程（approved MR 纪律） | "Please don't change approved MRs, especially not without noting what you did, as this just makes them drop back to the queue as they need a new review round." | 回帖说明：rebase 到 main（无冲突、range-diff 两枚 `=`），仅去 commit message 一行；承诺不再未说明改动（note `2972021`） |
+| 2026-12-20 | `stevia#131` | 归属/范围（route） | "The pipe completer is for experimentation only. … everything else would need a more complete protocol, see e.g. #57" | 接受口径（回帖 note `2972063`）；不投 pipe 草稿补丁；issue 由 guidog 自关 |
