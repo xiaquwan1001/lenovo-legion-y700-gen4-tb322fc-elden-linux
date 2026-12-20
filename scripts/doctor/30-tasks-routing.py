@@ -36,8 +36,7 @@ README = 'TASKS/README.md'
 REQUIRED = [1, 2, 3, 4, 5, 6, 7]
 
 # 活面 = 人/agent 会照着找东西的地方（历史 sessions 与 archive 不扫：它们是沿革，不改写）
-LIVE_FILES = ['INDEX.md', 'README.md', 'AGENTS.md', 'PROGRESS.md',
-              '.pi/AGENT-OPS.md', '.pi/ORCHESTRATION.md', '.pi/README.md',
+LIVE_FILES = ['INDEX.md', 'README.md', 'AGENTS.md',
               README, 'PITFALLS/README.md', 'DEVICE/README.md', 'RESOURCES/README.md',
               'RUNBOOK-BRINGUP/README.md']
 LIVE_DIRS = [('.pi', ('.md',)), ('scripts', ('.sh', '.py')),

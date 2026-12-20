@@ -8,7 +8,7 @@
 
 `reports/pending-approvals-*.md` 里有大量**日期触发器**（「12-09 起且线程仍无人类回就 ping」）。
 散文台账的判据是「人有没有记得重读」，本台账的判据是 `python3 scripts/pending-queue.py --due`。
-本脚本**不发信、不建 MR、不改任何文件**：到期只代表「该做」，执行仍走 `.pi/AGENT-OPS.md` 的人工闸
+本脚本**不发信、不建 MR、不改任何文件**：到期只代表「该做」，执行仍走 `AGENTS.md` 的人工闸
 （补丁/信件 = `scripts/send-approval.sh --request/--approve`；issue 评论按现口径允许但必须报备）。
 
 ## schema（一行一条 JSON）

@@ -48,8 +48,8 @@
 | 入口 | `AGENTS.md` `INDEX.md` `REPOS.md` `README.md` |
 | 角度文档 | `DEVICE/` `TASKS/` `RESOURCES/` `RUNBOOK-BRINGUP/` `PITFALLS/` `SESSIONS/` `HISTORY/` `archive/` |
 | 证据/备份 | `reports/` `backup/` `assets/` |
-| 源码/补丁/工具 | `scripts/` `tools/` `patches/` `patches-userland/` `reference/` `versions/` `packaging/` `initramfs/` `rootfs/` `probes/` `net/` `waydroid-ota/` `restore-259/` `.githooks/` `.gitignore` |
-| 工作区（可再生成） | `linux` `out/` `logs/` `runs/` `bootslot-b/` `env-pass/` `wt/` `kernel/` |
+| 源码/补丁/工具 | `scripts/` `tools/` `patches/` `patches-userland/` `reference/` `versions/` `packaging/` `initramfs/` `rootfs/` `probes/` `net/` `waydroid-ota/` `restore-259/` `.githooks/` `.gitignore` `kernel/` |
+| 工作区（可再生成） | `linux` `out/` `logs/` `runs/` `bootslot-b/` `env-pass/` `wt/` |
 | 缓存（可再生） | `build/` `geekidos-linux/` `dl-cam/` `external/` `Y700-elden-linux/` |
 | AI 大脑 | `.pi/` |
 

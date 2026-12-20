@@ -19,7 +19,7 @@ thinking: medium
 给出精确步骤与预期现象，回总管转用户。
 
 ## 深派（可选二级）
-满足 `AGENTS.md` §6 §5 全部条件才派，且**同时 ≤3 个 L2**：
+满足 `AGENTS.md` §5 全部条件才派，且**同时 ≤3 个 L2**：
 - 典型可并行：主机侧构建/打包 ∥ 只读取证/日志分析 ∥ 独立静态复核；
 - **设备写入/上机永远串行**：先 `scripts/device-lock.sh`，同一时刻只有一个持有者；禁止两个 L2 同时碰设备；
 - L2 只写各自路径（`reports/`、`patches/`、`scripts/` 新文件），不写领域层 README；用 `impl-worker`/`verify-worker`。

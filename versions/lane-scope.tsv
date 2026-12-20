@@ -1,7 +1,7 @@
 # versions/lane-scope.tsv — lane 写者边界的唯一真值（判据 = scripts/lane-scope-check.py，门 = scripts/doctor/55-lane-scope.sh）
 #
 # 为什么有这张表（2026-12-08 仓库重整，reports/reorg-gates-20261208.md §1.2 ⑨）：
-#   `.pi/CONCURRENCY.md` §1「单写者／文件归属不重叠」此前只被 10+ 个派发轮各写一份手写正则守着，
+#   ``AGENTS.md` §6 单写者／文件归属不重叠此前只被 10+ 个派发轮各写一份手写正则守着，
 #   互相不一致、轮次一归档就无人守（`scripts/lane.sh` 至今 0 处越界检查）。本表把「谁能写哪里」
 #   从散文+正则变成一张可机械比对的表，判据本身由 lane-scope-check.py 实现一次。
 #
@@ -9,9 +9,9 @@
 #
 # lane 列三态（机械语义，实现见 scripts/lane-scope-check.py 的 classify()）：
 #   ssot    = 硬禁区。领域层 SSOT／入口契约／提交纪律：只有父会话能写，**任何 `--allow` 都开不了**。
-#             子 lane 需要动到这里 ⇒ 回父会话协调（CONCURRENCY §1 第 2 条「跨路径需求 ⇒ 回父会话」）。
+#             子 lane 需要动到这里 ⇒ 回父会话协调（`AGENTS.md` §6「跨路径需求 ⇒ 回父会话」）。
 #   parent  = 父会话默认归属（软）。父会话直接写；lane 只有在派单 `--allow` 里显式列出时才可写。
-#   <角色>  = 该角色的常设可写区（派单点名即可写）。角色名取 `.pi/ORCHESTRATION.md` §2/§4 的常驻卡与二级卡：
+#   <角色>  = 该角色的常设可写区（派单点名即可写）。角色名取 `AGENTS.md` §6 与 `.pi/agents/` 的常驻卡与二级卡：
 #             physical-exec / doc-audit-lead / mail-io / code-boundary / impl-worker / verify-worker。
 #
 # 判据（对每条改动路径，按顺序取第一条命中的行）：
@@ -28,13 +28,13 @@ ssot	DEVICE/**	设备现态唯一记录（SN/hwboardid/容量/分区/GPT），�
 ssot	RESOURCES/**	资源与资产台账，仓库瘦身与清理的唯一依据
 ssot	PITFALLS/**	踩坑经验唯一入口（违反即事故的判据来源）
 ssot	.githooks/**	提交信息 trailer 强校验，改它等于改提交纪律本身
-ssot	versions/**	vk 号/台账唯一真源；CONCURRENCY §3：lane 不提交 registry，父在 merge 时一并提交
-ssot	.pi/*.md	agent 行为/编排/并发契约（AGENT-OPS/ORCHESTRATION/CONCURRENCY/README），派工前提
+ssot	versions/**	vk 号/台账唯一真源；`AGENTS.md` §6：lane 不提交 registry，父在 merge 时一并提交
+ssot	.pi/*.md	agent 行为/编排/并发契约（规则见 `AGENTS.md` 附录 A），派工前提
 ssot	.pi/settings.json	子代理与模型闸位真值，改错会让派发静默降级
 ssot	.pi/agents/**	角色卡即提示词（派工单的执行口径），改了等于改所有人的行为
 ssot	.pi/skills/**	技能语料（评审风格/设备纪律等），跨轮复用
 ssot	.pi/memory/**	失败模式与迁移记忆，收尾要拿它对照「是否重犯」
-ssot	.pi/pending/**	待批台账真值（AGENT-OPS §5），每天被 host-queue 读
+ssot	.pi/pending/**	待批台账真值（`AGENTS.md` §5），每天被 host-queue 读
 ssot	.pi/host-queue/**	只读巡检队列真值（timer 每 15 min 无人值守跑）
 ssot	.pi/device-jobs/**	设备窗事务队列真值，写错会串行化失效
 parent	.pi/plans/**	计划目录：父会话建与归档；轮次内 gate.sh/gates/*.sh 属**报告类一次性件**（丢弃无损失），故默认父会话、派单可用 --allow 打开；长期结论请写 reports/ 而不是计划目录
