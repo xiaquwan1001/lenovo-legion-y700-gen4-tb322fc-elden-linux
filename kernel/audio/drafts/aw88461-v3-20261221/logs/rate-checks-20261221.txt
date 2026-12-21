@@ -1,0 +1,48 @@
+# generated 2026-12-21 (UTC) — rate.py --check, series aw88461-followup-v3-20261221
+
+### rate.py --check --no-pace --date 2026-12-21
+❌ 拒发：3 个频率键在 2026-12-21 已用满（devicetree@vger.kernel.org, kernel.org, linux-kernel@vger.kernel.org）
+   维护者口径：“you were told multiple times you send too many versions the same day” ⇒ 同一天不给同一域/同一列表/同一系列族发第二个版本；等下一个 UTC 日。
+send-rate: 判定日 2026-12-21（UTC）· 类别 series · 上限 1 次/天 · 收件人 11 个 · 键 9 个
+  devicetree@vger.kernel.org                 BLOCKED        2026-12-21T08:13:50Z(elden-dts-v13-20261209)
+  family:aw88461-followup                    clear          
+  gmail.com                                  clear          
+  kernel.org                                 BLOCKED        2026-12-21T08:13:50Z(elden-dts-v13-20261209)
+  linux-kernel@vger.kernel.org               BLOCKED        2026-12-21T08:13:50Z(elden-dts-v13-20261209)
+  linux-sound@vger.kernel.org                clear          
+  outlook.it                                 clear          
+  perex.cz                                   clear          
+  suse.com                                   clear          
+rc=1
+
+### rate.py --check --no-pace --date 2026-12-22
+send-rate: 判定日 2026-12-22（UTC）· 类别 series · 上限 1 次/天 · 收件人 11 个 · 键 9 个
+  devicetree@vger.kernel.org                 clear          
+  family:aw88461-followup                    clear          
+  gmail.com                                  clear          
+  kernel.org                                 clear          
+  linux-kernel@vger.kernel.org               clear          
+  linux-sound@vger.kernel.org                clear          
+  outlook.it                                 clear          
+  perex.cz                                   clear          
+  suse.com                                   clear          
+rc=0
+
+### rate.py --check --date 2026-12-22
+  PACE  family:aw88461-followup：同系列族 aw88461-followup-v2-20261220 已发过（2026-12-20T03:05:39Z）⇒ 两版间隔 ≥2 天（Marco 口径：给人类时间）
+  PACE  广播列表不计频率（devicetree/dri-devel/linux-arm-kernel/linux-arm-msm/linux-kernel）：5 张。
+❌ 拒发：1 个频率键在 2026-12-22 已用满（family:aw88461-followup）
+   节奏层（Marco 口径，INBOX 12052）：同一目标列表 7 天内 ≤2 次、同系列族间隔 ≥2 天。
+   要么等窗口滑过/间隔够了，要么 --override-reason 写明对方要求加快或急修。
+send-rate: 判定日 2026-12-22（UTC）· 类别 series · 上限 1 次/天 · 收件人 11 个 · 键 9 个
+           节奏层：7 天内同一目标列表 ≤2 次（广播列表不计）；同系列族两版间隔 ≥2 天
+  devicetree@vger.kernel.org                 clear          
+  family:aw88461-followup                    PACE-BLOCKED   
+  gmail.com                                  clear          
+  kernel.org                                 clear          
+  linux-kernel@vger.kernel.org               clear          
+  linux-sound@vger.kernel.org                窗口 1/2         2026-12-20T03:05:39Z(aw88461-followup-v2-20261220)
+  outlook.it                                 clear          
+  perex.cz                                   clear          
+  suse.com                                   clear          
+rc=1

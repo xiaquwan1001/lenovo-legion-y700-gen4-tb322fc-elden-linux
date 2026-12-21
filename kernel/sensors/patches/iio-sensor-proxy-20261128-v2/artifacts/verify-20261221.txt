@@ -1,0 +1,61 @@
+# iio-sensor-proxy 3.9-4elden verification (2026-12-21)
+
+## artifacts
+-rwxrwxr-x 1 xuqianhui xuqianhui 156664 Dec 21 16:38 artifacts/iio-sensor-proxy-3.9-4elden-arm64.bin
+-rw-r--r-- 1 xuqianhui xuqianhui  47472 Dec 21 16:38 artifacts/iio-sensor-proxy_3.9-4elden_arm64.deb
+8e201755de38299b2c4d78057192f9b948f3aa268fcf80c8ee1e844852dbb8b2  artifacts/iio-sensor-proxy_3.9-4elden_arm64.deb
+45d42e5c275bfe2b0cdcec7daf1705536b03daef965c71d8fde3f553bd813ffc  artifacts/iio-sensor-proxy-3.9-4elden-arm64.bin
+
+## file
+artifacts/iio-sensor-proxy-3.9-4elden-arm64.bin: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=fb318b90eedc22cc2d56becfe28dc4ecac90263d, for GNU/Linux 3.7.0, not stripped
+
+## NEEDED
+  NEEDED               libgio-2.0.so.0
+  NEEDED               libgobject-2.0.so.0
+  NEEDED               libglib-2.0.so.0
+  NEEDED               libgudev-1.0.so.0
+  NEEDED               libm.so.6
+  NEEDED               libpolkit-gobject-1.so.0
+  NEEDED               libssc.so.2
+  NEEDED               libc.so.6
+  NEEDED               ld-linux-aarch64.so.1
+
+## max GLIBC symbol
+GLIBC_2.17
+GLIBC_2.34
+GLIBC_2.38
+
+## deb content
+drwxrwxr-x 0 ./
+drwxrwxr-x 0 ./usr/
+drwxrwxr-x 0 ./usr/bin/
+-rwxr-xr-x 72112 ./usr/bin/monitor-sensor
+drwxrwxr-x 0 ./usr/lib/
+drwxrwxr-x 0 ./usr/lib/systemd/
+drwxrwxr-x 0 ./usr/lib/systemd/system/
+-rw-r--r-- 435 ./usr/lib/systemd/system/iio-sensor-proxy.service
+drwxrwxr-x 0 ./usr/lib/udev/
+drwxrwxr-x 0 ./usr/lib/udev/rules.d/
+-rw-r--r-- 2167 ./usr/lib/udev/rules.d/80-iio-sensor-proxy.rules
+drwxrwxr-x 0 ./usr/libexec/
+-rwxr-xr-x 156664 ./usr/libexec/iio-sensor-proxy
+drwxrwxr-x 0 ./usr/share/
+drwxrwxr-x 0 ./usr/share/dbus-1/
+drwxrwxr-x 0 ./usr/share/dbus-1/system.d/
+-rw-r--r-- 1261 ./usr/share/dbus-1/system.d/net.hadess.SensorProxy.conf
+drwxrwxr-x 0 ./usr/share/lintian/
+drwxrwxr-x 0 ./usr/share/lintian/overrides/
+-rw-rw-r-- 64 ./usr/share/lintian/overrides/iio-sensor-proxy
+drwxrwxr-x 0 ./usr/share/polkit-1/
+drwxrwxr-x 0 ./usr/share/polkit-1/actions/
+-rw-r--r-- 686 ./usr/share/polkit-1/actions/net.hadess.SensorProxy.policy
+
+## gate-1 static guard (negative control: 3.9-3elden sources)
+unguarded '", error->message);' in src/drv-ssc-*.c: 11
+same check on 3.9-4elden sources: 0
+
+## gate-2 -Werror build (patched tree)
+meson setup -Dwerror=true -> compile rc=0 (log: /tmp/b34-fix/werror.log, 44 lines)
+
+## gate-3 ABI parity vs in-device 3.9-1 (dbe9ee03...)
+NEEDED 9/9 identical to device binary (see ../iio-sensor-proxy-20261128/README.md); max GLIBC 2.38 <= device glibc 2.41

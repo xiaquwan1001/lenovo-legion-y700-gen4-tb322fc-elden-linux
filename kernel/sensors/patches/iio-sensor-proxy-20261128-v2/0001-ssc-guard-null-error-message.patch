@@ -1,0 +1,137 @@
+From 9c1ec07578e45f1cf9cb2450d96de3f90b072961 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Mon, 21 Dec 2026 16:25:29 +0800
+Subject: [PATCH 1/2] ssc: do not dereference error->message when the GError is
+ NULL
+
+ssc_*_*_sync() can return FALSE/NULL without setting *error: the libssc 0.4.4 per-sensor ready callbacks complete the GTask with g_task_return_boolean(task, FALSE) and drop the GError they received, so the sync wrapper's g_task_propagate_boolean() leaves error == NULL. iio-sensor-proxy then logs error->message unconditionally in drv-ssc-{accel,light,compass,proximity}.c, a NULL pointer dereference on any failed open/close. Upstream libssc #129 fixed the propagation, but Debian trixie ships libssc 0.4.4-2.1, which predates it.
+
+Use the guard already present in drv-ssc-proximity.c for the remaining 11 sites.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Assisted-by: pi coding agent (LLM)
+---
+ src/drv-ssc-accel.c     | 6 +++---
+ src/drv-ssc-compass.c   | 6 +++---
+ src/drv-ssc-light.c     | 6 +++---
+ src/drv-ssc-proximity.c | 4 ++--
+ 4 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/src/drv-ssc-accel.c b/src/drv-ssc-accel.c
+index 4130657..2628466 100644
+--- a/src/drv-ssc-accel.c
++++ b/src/drv-ssc-accel.c
+@@ -84,7 +84,7 @@ ssc_accelerometer_open (GUdevDevice *device)
+ 	drv_data = (DrvData *) sensor_device->priv;
+ 	drv_data->sensor = ssc_sensor_accelerometer_new_sync (NULL, &error);
+ 	if (!drv_data->sensor)
+-		g_warning ("Creating SSC accelerometer sensor failed: %s", error->message);
++		g_warning ("Creating SSC accelerometer sensor failed: %s", error ? error->message : "UNKNOWN");
+ 	else
+ 		g_object_get (drv_data->sensor,
+ 		              SSC_SENSOR_NAME, &sensor_device->name,
+@@ -114,7 +114,7 @@ ssc_accelerometer_set_polling (SensorDevice *sensor_device, gboolean state)
+ 							     sensor_device);
+ 		/* Enable sensor */
+ 		if (!ssc_sensor_accelerometer_open_sync (drv_data->sensor, NULL, &error)) {
+-			g_warning ("Opening SSC accelerometer sensor failed: %s", error->message);
++			g_warning ("Opening SSC accelerometer sensor failed: %s", error ? error->message : "UNKNOWN");
+ 			return;
+ 		}
+ 	} else {
+@@ -126,7 +126,7 @@ ssc_accelerometer_set_polling (SensorDevice *sensor_device, gboolean state)
+ 
+ 		/* Disable sensor */
+ 		if (!ssc_sensor_accelerometer_close_sync (drv_data->sensor, NULL, &error))
+-			g_warning ("Closing SSC accelerometer sensor failed: %s", error->message);
++			g_warning ("Closing SSC accelerometer sensor failed: %s", error ? error->message : "UNKNOWN");
+ 	}
+ }
+ 
+diff --git a/src/drv-ssc-compass.c b/src/drv-ssc-compass.c
+index 3b1a5c1..70c75dd 100644
+--- a/src/drv-ssc-compass.c
++++ b/src/drv-ssc-compass.c
+@@ -68,7 +68,7 @@ ssc_compass_open (GUdevDevice *device)
+ 	drv_data = (DrvData *) sensor_device->priv;
+ 	drv_data->sensor = ssc_sensor_compass_new_sync (NULL, &error);
+ 	if (!drv_data->sensor)
+-		g_warning ("Creating SSC compass sensor failed: %s", error->message);
++		g_warning ("Creating SSC compass sensor failed: %s", error ? error->message : "UNKNOWN");
+ 	else {
+ 	  g_object_get (drv_data->sensor,
+ 			SSC_SENSOR_NAME, &sensor_device->name,
+@@ -95,7 +95,7 @@ ssc_compass_set_polling (SensorDevice *sensor_device, gboolean state)
+ 
+ 		/* Enable sensor */
+ 		if (!ssc_sensor_compass_open_sync (drv_data->sensor, NULL, &error))
+-			g_warning ("Opening SSC compass sensor failed: %s", error->message);
++			g_warning ("Opening SSC compass sensor failed: %s", error ? error->message : "UNKNOWN");
+ 	} else {
+ 		if (!drv_data->measurement_id)
+ 			return;
+@@ -105,7 +105,7 @@ ssc_compass_set_polling (SensorDevice *sensor_device, gboolean state)
+ 
+ 		/* Disable sensor */
+ 		if (!ssc_sensor_compass_close_sync (drv_data->sensor, NULL, &error))
+-			g_warning ("Closing SSC compass sensor failed: %s", error->message);
++			g_warning ("Closing SSC compass sensor failed: %s", error ? error->message : "UNKNOWN");
+ 	}
+ }
+ 
+diff --git a/src/drv-ssc-light.c b/src/drv-ssc-light.c
+index 27c819f..c09fdd4 100644
+--- a/src/drv-ssc-light.c
++++ b/src/drv-ssc-light.c
+@@ -68,7 +68,7 @@ ssc_light_open (GUdevDevice *device)
+ 	drv_data = (DrvData *) sensor_device->priv;
+ 	drv_data->sensor = ssc_sensor_light_new_sync (NULL, &error);
+ 	if (!drv_data->sensor)
+-		g_warning ("Creating SSC light sensor failed: %s", error->message);
++		g_warning ("Creating SSC light sensor failed: %s", error ? error->message : "UNKNOWN");
+ 	else
+ 		g_object_get (drv_data->sensor,
+ 		              SSC_SENSOR_NAME, &sensor_device->name,
+@@ -92,7 +92,7 @@ ssc_light_set_polling (SensorDevice *sensor_device, gboolean state)
+ 							     sensor_device);
+ 		/* Enable sensor */
+ 		if (!ssc_sensor_light_open_sync (drv_data->sensor, NULL, &error))
+-			g_warning ("Opening SSC light sensor failed: %s", error->message);
++			g_warning ("Opening SSC light sensor failed: %s", error ? error->message : "UNKNOWN");
+ 	} else {
+ 		if (!drv_data->measurement_id)
+ 			return;
+@@ -102,7 +102,7 @@ ssc_light_set_polling (SensorDevice *sensor_device, gboolean state)
+ 
+ 		/* Disable sensor */
+ 		if (!ssc_sensor_light_close_sync (drv_data->sensor, NULL, &error))
+-			g_warning ("Closing SSC light sensor failed: %s", error->message);
++			g_warning ("Closing SSC light sensor failed: %s", error ? error->message : "UNKNOWN");
+ 	}
+ }
+ 
+diff --git a/src/drv-ssc-proximity.c b/src/drv-ssc-proximity.c
+index fbb4482..5c6f485 100644
+--- a/src/drv-ssc-proximity.c
++++ b/src/drv-ssc-proximity.c
+@@ -70,7 +70,7 @@ ssc_proximity_open (GUdevDevice *device)
+ 	drv_data = (DrvData *) sensor_device->priv;
+ 	drv_data->sensor = ssc_sensor_proximity_new_sync (NULL, &error);
+ 	if (!drv_data->sensor)
+-		g_warning ("Creating SSC proximity sensor failed: %s", error->message);
++		g_warning ("Creating SSC proximity sensor failed: %s", error ? error->message : "UNKNOWN");
+ 	else
+ 		g_object_get (drv_data->sensor,
+ 		              SSC_SENSOR_NAME, &sensor_device->name,
+@@ -105,7 +105,7 @@ ssc_proximity_set_polling (SensorDevice *sensor_device, gboolean state)
+ 		g_clear_signal_handler (&drv_data->measurement_id, drv_data->sensor);
+ 		/* Disable sensor */
+ 		if (!ssc_sensor_proximity_close_sync (drv_data->sensor, NULL, &error))
+-			g_warning ("Closing SSC proximity sensor failed: %s", error->message);
++			g_warning ("Closing SSC proximity sensor failed: %s", error ? error->message : "UNKNOWN");
+ 	}
+ }
+ 
+-- 
+2.53.0
+

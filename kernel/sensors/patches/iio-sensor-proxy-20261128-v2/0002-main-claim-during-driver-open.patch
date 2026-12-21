@@ -1,0 +1,65 @@
+From 3483162b6027b17a1bf607fe417648f6ea176a40 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Mon, 21 Dec 2026 16:26:59 +0800
+Subject: [PATCH 2/2] main: handle Claim() that lands while a driver is still
+ opening
+
+A Claim() can be dispatched re-entrantly while name_acquired_handler() is inside an earlier type's blocking driver_open(): libssc's synchronous wrappers pump the default GMainContext, so a D-Bus method call for a type that find_sensors() already recorded but whose driver_open() has not returned yet is handled with DEVICE_FOR_TYPE(type) == NULL.
+
+driver_set_polling() then hits its 'sensor_device' assertion and returns, the invocation stays queued in sensor_startup_dbus_invocations_delayed[] but polling is never started, so the client never gets its first reading and retries. Guard the two driver_set_polling() calls against a NULL device, and after driver_open() returns start polling when clients already claimed that type (same handling as upstream issue #441).
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Assisted-by: pi coding agent (LLM)
+---
+ src/iio-sensor-proxy.c | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
+
+diff --git a/src/iio-sensor-proxy.c b/src/iio-sensor-proxy.c
+index 1a868ea..8fe4411 100644
+--- a/src/iio-sensor-proxy.c
++++ b/src/iio-sensor-proxy.c
+@@ -478,7 +478,11 @@ client_release (SensorData            *data,
+ 	if (driver_type_exists (data, driver_type) &&
+ 	    g_hash_table_size (ht) == 0) {
+ 		SensorDevice *sensor_device = DEVICE_FOR_TYPE(driver_type);
+-		driver_set_polling (sensor_device, FALSE);
++
++		/* The driver may still be opening during startup discovery;
++		 * there is nothing to stop yet. */
++		if (sensor_device != NULL)
++			driver_set_polling (sensor_device, FALSE);
+ 	}
+ }
+ 
+@@ -718,7 +722,13 @@ handle_generic_method_call (SensorData            *data,
+ 				g_ptr_array_add (data->sensor_startup_dbus_invocations_delayed[driver_type],
+ 						 invocation);
+ 
+-				driver_set_polling (sensor_device, TRUE);
++				/* The sensor type was discovered but its driver_open() has
++				 * not returned yet: sensor_device is still NULL because a
++				 * Claim() was dispatched from inside a blocking libssc sync
++				 * wait of an earlier type. Polling is started once
++				 * driver_open() completes in name_acquired_handler(). */
++				if (sensor_device != NULL)
++					driver_set_polling (sensor_device, TRUE);
+ 			} else if (data->sensor_startup_dbus_invocations_delayed[driver_type]->len > 0 ||
+ 				   data->sensor_startup_dbus_event_delayed[driver_type]) {
+ 				/* Client added while the sensor is still starting up, add it to
+@@ -967,6 +977,13 @@ name_acquired_handler (GDBusConnection *connection,
+ 		}
+ 
+ 		DEVICE_FOR_TYPE(i) = sensor_device;
++
++		/* A Claim() may have been dispatched while this driver was still
++		 * opening (libssc's sync wait pumps the main context): the claim was
++		 * queued without starting polling, so start it now to give the
++		 * delayed invocation its first reading. */
++		if (g_hash_table_size (data->clients[i]) > 0)
++			driver_set_polling (sensor_device, TRUE);
+ 	}
+ 
+ 	if (!any_sensors_left (data))
+-- 
+2.53.0
+

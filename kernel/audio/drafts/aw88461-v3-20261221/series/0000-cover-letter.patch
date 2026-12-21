@@ -1,0 +1,54 @@
+From 9579606da8c977fa817cdc3346c7d2fb3f86ab03 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Mon, 21 Dec 2026 16:33:48 +0800
+Subject: [PATCH v3 00/11] ASoC: aw88461: fixes and cleanups on top of the applied series
+
+Board test: same tree and .config as the running kernel, booted from RAM
+so nothing is written to storage.  Both amplifiers probe, and with no
+dvdd-supply node the log says "supply dvdd not found, using dummy
+regulator" instead of failing.  Two playbacks over hw:0,0 returned 0;
+dmesg had no start, PLL-lock or fault messages.
+
+What changed since v2:
+- reset recovery without RSTN: aw88461_recover() no longer returns early,
+  so the software reset and profile replay in aw88461_apply_seq() and the
+  I2S format restore still run when there is no reset GPIO.
+- probe reset sequence: the reset pulse and its two delays now sit in
+  aw88461_hw_reset(), which returns early without a reset GPIO, and the
+  devm reset action is only registered when the descriptor exists.
+- the volume control patch carries Fixes: e316e097ee60; the delays are
+  named after the step they belong to and the usleep_range() slack is
+  named too.  Values are unchanged.
+
+Not in this series: profile get/set and a "Playback Switch" control,
+full rate/format support, set_tdm_slot(), the 48fs I2SBCK mapping for
+24-bit slots and CCO_MUX.  Moving start/stop off the trigger work item
+needs a hardware check on PLL lock vs BCK start from DAPM alone.
+
+Qianhui Xu (11):
+  ASoC: dt-bindings: awinic,aw88395: drop unneeded AW88461 constraints
+  ASoC: codecs: aw88461: fix the I2SCTRL1 field writes
+  ASoC: codecs: aw88461: support boards without an RSTN line
+  ASoC: codecs: aw88461: fall back to a default ACF file name
+  ASoC: codecs: aw88461: enable the DVDD supply
+  ASoC: codecs: aw88461: give the volume control a TLV and the usual
+    name
+  ASoC: codecs: aw88461: use named delays and poll timeouts
+  ASoC: codecs: aw88461: simplify the profile loader
+  ASoC: codecs: aw88461: use dev_err_probe() in the probe path
+  ASoC: codecs: aw88461: keep the stop error paths uniform
+  ASoC: codecs: aw88461: name registers and masks consistently
+
+ .../bindings/sound/awinic,aw88395.yaml        |  20 +-
+ sound/soc/codecs/aw88461.c                    | 385 ++++++++++--------
+ 2 files changed, 224 insertions(+), 181 deletions(-)
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This series was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted below; the design decisions and any errors are the
+author's.
+
+2.53.0

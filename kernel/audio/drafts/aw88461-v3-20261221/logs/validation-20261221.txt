@@ -1,0 +1,36 @@
+aw88461 v3 local gates — 2026-12-21 UTC
+worktree: kernel/cache/trees/active/aw88461-v3-20261221 (branch aw88461-v3-20261221)
+base: f8943fa8851c (sound-for-7.5 proxy: broonie/sound for-7.5 + 2f1e8c7f7cd3 + e316e097ee60)
+
+G1 git am (fresh detached worktree /tmp/aw88461-v3-amtest @ f8943fa8851c):
+  series/0001..0011 with `git am --keep-cr` -> rc=0, 11 commits
+  HEAD^{tree}=c217a5d46f063d81106bd85ec6400bc5276ee4a0 == branch HEAD^{tree}
+
+G2 checkpatch --strict (absolute paths; --no-tree):
+  with --ignore=UNKNOWN_COMMIT_ID: 12/12 total: 0 errors, 0 warnings, 0 checks
+  raw (no ignore): 0001/0002/0003/0004/0006 each 1 WARNING: Unknown commit id
+    (2f1e8c7f7cd3 / e316e097ee60 absent from local shallow proxy tree)
+  negative control: 0003 copy with one trailing space added ->
+    ERROR: trailing whitespace / total: 1 errors, 0 warnings, 0 checks
+
+G3 W=1 compile:
+  make O=/tmp/aw88461-v3-build ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- defconfig
+  scripts/config --file /tmp/aw88461-v3-build/.config -m SND_SOC_AW88461
+  make ... olddefconfig
+  make ... W=1 sound/soc/codecs/aw88461.o -> rc=0, CC [M] sound/soc/codecs/aw88461.o
+  grep warning:/error: build log -> 0 hits
+
+G4 dt_binding_check:
+  PATH=$HOME/.local/bin:$PATH make O=/tmp/aw88461-v3-build ARCH=arm64 ... dt_binding_check \
+    DT_SCHEMA_FILES=Documentation/devicetree/bindings/sound/awinic,aw88395.yaml -> rc=0
+
+G5 msg-style-check.py series/ -> 12/12 OK, VERDICT: GREEN
+G6 SoB per patch (before first ---): 12/12 = 1
+G7 AI-assistance disclosure line > first --- line: 12/12 OK
+G8 non-ASCII bytes in series/0*.patch: 0
+G9 git mailinfo per patch: 12/12 extracted Author/Email/Subject/Date
+
+G10 0007 numeric preservation:
+  v2 vs v3 expanded usleep_range/poll_timeout value tuples identical at all call sites;
+  call count 12 -> 10 only because probe/recover now share aw88461_hw_reset()
+  (probe's two sleeps are skipped when no reset GPIO).

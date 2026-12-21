@@ -1,0 +1,200 @@
+From 11ae55d797677ba0d5a26d41ae179abede1cab15 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Mon, 21 Dec 2026 16:36:00 +0800
+Subject: [PATCH 2/3] sensor: propagate GError from open/close ready callbacks
+
+The per-sensor <type>_open_ready() and <type>_close_ready() wrappers
+check the result of the parent's open_finish()/close_finish(), and on
+failure complete the task with g_task_return_boolean (task, FALSE),
+dropping the GError they received in the local g_autoptr (GError) error.
+The sync wrapper then returns FALSE from
+g_task_propagate_boolean(), with *error left NULL (the task did not
+fail with an error, it just returned FALSE).
+
+iio-sensor-proxy 3.9 treats a FALSE sync return as "error is set" and
+logs error->message, which is a NULL pointer dereference. Propagate the
+GError when there is one, keeping the boolean FALSE fallback if an
+implementation returns FALSE without an error.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Assisted-by: pi coding agent (LLM)
+---
+ src/libssc-sensor-accelerometer.c | 10 ++++++++--
+ src/libssc-sensor-compass.c       | 10 ++++++++--
+ src/libssc-sensor-gyroscope.c     | 10 ++++++++--
+ src/libssc-sensor-light.c         | 10 ++++++++--
+ src/libssc-sensor-magnetometer.c  | 10 ++++++++--
+ src/libssc-sensor-proximity.c     | 10 ++++++++--
+ 6 files changed, 48 insertions(+), 12 deletions(-)
+
+diff --git a/src/libssc-sensor-accelerometer.c b/src/libssc-sensor-accelerometer.c
+index a4102ea..af58db5 100644
+--- a/src/libssc-sensor-accelerometer.c
++++ b/src/libssc-sensor-accelerometer.c
+@@ -116,7 +116,10 @@ accelerometer_close_ready (SSCSensor *sensor, GAsyncResult *result, gpointer use
+ 	g_autoptr (GError) error = NULL;
+ 
+ 	if (!SSC_SENSOR_CLASS (ssc_sensor_accelerometer_parent_class)->close_finish (sensor, result, &error)) {
+-		g_task_return_boolean (task, FALSE);
++		if (error != NULL)
++			g_task_return_error (task, g_steal_pointer (&error));
++		else
++			g_task_return_boolean (task, FALSE);
+ 		g_object_unref (task);
+ 		return;
+ 	}
+@@ -180,7 +183,10 @@ accelerometer_open_ready (SSCSensor *sensor, GAsyncResult *result, gpointer user
+ 	g_autoptr (GError) error = NULL;
+ 
+ 	if (!SSC_SENSOR_CLASS (ssc_sensor_accelerometer_parent_class)->open_finish (sensor, result, &error)) {
+-		g_task_return_boolean (task, FALSE);
++		if (error != NULL)
++			g_task_return_error (task, g_steal_pointer (&error));
++		else
++			g_task_return_boolean (task, FALSE);
+ 		g_object_unref (task);
+ 		return;
+ 	}
+diff --git a/src/libssc-sensor-compass.c b/src/libssc-sensor-compass.c
+index 332d8ca..accd3af 100644
+--- a/src/libssc-sensor-compass.c
++++ b/src/libssc-sensor-compass.c
+@@ -143,7 +143,10 @@ compass_close_ready (SSCSensor *sensor, GAsyncResult *result, gpointer user_data
+ 	g_autoptr (GError) error = NULL;
+ 
+ 	if (!SSC_SENSOR_CLASS (ssc_sensor_compass_parent_class)->close_finish (sensor, result, &error)) {
+-		g_task_return_boolean (task, FALSE);
++		if (error != NULL)
++			g_task_return_error (task, g_steal_pointer (&error));
++		else
++			g_task_return_boolean (task, FALSE);
+ 		g_object_unref (task);
+ 		return;
+ 	}
+@@ -207,7 +210,10 @@ compass_open_ready (SSCSensor *sensor, GAsyncResult *result, gpointer user_data)
+ 	g_autoptr (GError) error = NULL;
+ 
+ 	if (!SSC_SENSOR_CLASS (ssc_sensor_compass_parent_class)->open_finish (sensor, result, &error)) {
+-		g_task_return_boolean (task, FALSE);
++		if (error != NULL)
++			g_task_return_error (task, g_steal_pointer (&error));
++		else
++			g_task_return_boolean (task, FALSE);
+ 		g_object_unref (task);
+ 		return;
+ 	}
+diff --git a/src/libssc-sensor-gyroscope.c b/src/libssc-sensor-gyroscope.c
+index 1b45d32..8ca4241 100644
+--- a/src/libssc-sensor-gyroscope.c
++++ b/src/libssc-sensor-gyroscope.c
+@@ -111,7 +111,10 @@ gyroscope_close_ready (SSCSensor *sensor, GAsyncResult *result, gpointer user_da
+ 	g_autoptr (GError) error = NULL;
+ 
+ 	if (!SSC_SENSOR_CLASS (ssc_sensor_gyroscope_parent_class)->close_finish (sensor, result, &error)) {
+-		g_task_return_boolean (task, FALSE);
++		if (error != NULL)
++			g_task_return_error (task, g_steal_pointer (&error));
++		else
++			g_task_return_boolean (task, FALSE);
+ 		g_object_unref (task);
+ 		return;
+ 	}
+@@ -175,7 +178,10 @@ gyroscope_open_ready (SSCSensor *sensor, GAsyncResult *result, gpointer user_dat
+ 	g_autoptr (GError) error = NULL;
+ 
+ 	if (!SSC_SENSOR_CLASS (ssc_sensor_gyroscope_parent_class)->open_finish (sensor, result, &error)) {
+-		g_task_return_boolean (task, FALSE);
++		if (error != NULL)
++			g_task_return_error (task, g_steal_pointer (&error));
++		else
++			g_task_return_boolean (task, FALSE);
+ 		g_object_unref (task);
+ 		return;
+ 	}
+diff --git a/src/libssc-sensor-light.c b/src/libssc-sensor-light.c
+index e0bd99a..4d2061e 100644
+--- a/src/libssc-sensor-light.c
++++ b/src/libssc-sensor-light.c
+@@ -106,7 +106,10 @@ light_close_ready (SSCSensor *sensor, GAsyncResult *result, gpointer user_data)
+ 	g_autoptr (GError) error = NULL;
+ 
+ 	if (!SSC_SENSOR_CLASS (ssc_sensor_light_parent_class)->close_finish (sensor, result, &error)) {
+-		g_task_return_boolean (task, FALSE);
++		if (error != NULL)
++			g_task_return_error (task, g_steal_pointer (&error));
++		else
++			g_task_return_boolean (task, FALSE);
+ 		g_object_unref (task);
+ 		return;
+ 	}
+@@ -172,7 +175,10 @@ light_open_ready (SSCSensor *sensor, GAsyncResult *result, gpointer user_data)
+ 
+ 
+ 	if (!SSC_SENSOR_CLASS (ssc_sensor_light_parent_class)->open_finish (sensor, result, &error)) {
+-		g_task_return_boolean (task, FALSE);
++		if (error != NULL)
++			g_task_return_error (task, g_steal_pointer (&error));
++		else
++			g_task_return_boolean (task, FALSE);
+ 		g_object_unref (task);
+ 		return;
+ 	}
+diff --git a/src/libssc-sensor-magnetometer.c b/src/libssc-sensor-magnetometer.c
+index 4517f08..a7d5d90 100644
+--- a/src/libssc-sensor-magnetometer.c
++++ b/src/libssc-sensor-magnetometer.c
+@@ -111,7 +111,10 @@ magnetometer_close_ready (SSCSensor *sensor, GAsyncResult *result, gpointer user
+ 	g_autoptr (GError) error = NULL;
+ 
+ 	if (!SSC_SENSOR_CLASS (ssc_sensor_magnetometer_parent_class)->close_finish (sensor, result, &error)) {
+-		g_task_return_boolean (task, FALSE);
++		if (error != NULL)
++			g_task_return_error (task, g_steal_pointer (&error));
++		else
++			g_task_return_boolean (task, FALSE);
+ 		g_object_unref (task);
+ 		return;
+ 	}
+@@ -175,7 +178,10 @@ magnetometer_open_ready (SSCSensor *sensor, GAsyncResult *result, gpointer user_
+ 	g_autoptr (GError) error = NULL;
+ 
+ 	if (!SSC_SENSOR_CLASS (ssc_sensor_magnetometer_parent_class)->open_finish (sensor, result, &error)) {
+-		g_task_return_boolean (task, FALSE);
++		if (error != NULL)
++			g_task_return_error (task, g_steal_pointer (&error));
++		else
++			g_task_return_boolean (task, FALSE);
+ 		g_object_unref (task);
+ 		return;
+ 	}
+diff --git a/src/libssc-sensor-proximity.c b/src/libssc-sensor-proximity.c
+index fc46408..5aafea0 100644
+--- a/src/libssc-sensor-proximity.c
++++ b/src/libssc-sensor-proximity.c
+@@ -157,7 +157,10 @@ proximity_close_ready (SSCSensor *sensor, GAsyncResult *result, gpointer user_da
+ 	g_autoptr (GError) error = NULL;
+ 
+ 	if (!SSC_SENSOR_CLASS (ssc_sensor_proximity_parent_class)->close_finish (sensor, result, &error)) {
+-		g_task_return_boolean (task, FALSE);
++		if (error != NULL)
++			g_task_return_error (task, g_steal_pointer (&error));
++		else
++			g_task_return_boolean (task, FALSE);
+ 		g_object_unref (task);
+ 		return;
+ 	}
+@@ -220,7 +223,10 @@ proximity_open_ready (SSCSensor *sensor, GAsyncResult *result, gpointer user_dat
+ 	g_autoptr (GError) error = NULL;
+ 
+ 	if (!SSC_SENSOR_CLASS (ssc_sensor_proximity_parent_class)->open_finish (sensor, result, &error)) {
+-		g_task_return_boolean (task, FALSE);
++		if (error != NULL)
++			g_task_return_error (task, g_steal_pointer (&error));
++		else
++			g_task_return_boolean (task, FALSE);
+ 		g_object_unref (task);
+ 		return;
+ 	}
+-- 
+2.53.0
+

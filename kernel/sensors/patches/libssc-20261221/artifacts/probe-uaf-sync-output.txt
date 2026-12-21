@@ -1,0 +1,80 @@
+=================================================================
+==1033114==ERROR: AddressSanitizer: heap-use-after-free on address 0x70ed087e1318 at pc 0x5b929929979e bp 0x7fff55cdb7c0 sp 0x7fff55cdb7b0
+READ of size 8 at 0x70ed087e1318 thread T0
+    #0 0x5b929929979d in trigger /tmp/b34-fix/probe/uaf-sync.c:27
+    #1 0x74cd0992da70  (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0+0x62a70) (BuildId: c26be71d508a6b587a225d9356be78f100e34815)
+    #2 0x74cd0992bc1a  (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0+0x60c1a) (BuildId: c26be71d508a6b587a225d9356be78f100e34815)
+    #3 0x74cd0992d256  (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0+0x62256) (BuildId: c26be71d508a6b587a225d9356be78f100e34815)
+    #4 0x74cd0992d442 in g_main_context_iteration (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0+0x62442) (BuildId: c26be71d508a6b587a225d9356be78f100e34815)
+    #5 0x5b929929988a in main /tmp/b34-fix/probe/uaf-sync.c:37
+    #6 0x74cd0962a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #7 0x74cd0962a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #8 0x5b9299299324 in _start (/tmp/b34-fix/probe/uaf-sync+0x1324) (BuildId: 00b3294e1fc659aa3b3d8bcdd1ba0428814520c6)
+
+0x70ed087e1318 is located 8 bytes inside of 16-byte region [0x70ed087e1310,0x70ed087e1320)
+freed by thread T0 here:
+    #0 0x74cd09d2a3ff in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:51
+    #1 0x74cd09911ca5 in g_error_free (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0+0x46ca5) (BuildId: c26be71d508a6b587a225d9356be78f100e34815)
+    #2 0x5b9299299525 in child_cb /tmp/b34-fix/probe/uaf-sync.c:14
+    #3 0x74cd09adb5ea  (/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0+0xb85ea) (BuildId: a9791477ead64658f8936bdcc9e63a5d3f02a4f0)
+    #4 0x74cd09ae0d8f  (/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0+0xbdd8f) (BuildId: a9791477ead64658f8936bdcc9e63a5d3f02a4f0)
+    #5 0x5b92992996f0 in trigger /tmp/b34-fix/probe/uaf-sync.c:24
+    #6 0x74cd0992da70  (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0+0x62a70) (BuildId: c26be71d508a6b587a225d9356be78f100e34815)
+    #7 0x74cd0992bc1a  (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0+0x60c1a) (BuildId: c26be71d508a6b587a225d9356be78f100e34815)
+    #8 0x74cd0992d256  (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0+0x62256) (BuildId: c26be71d508a6b587a225d9356be78f100e34815)
+    #9 0x74cd0992d442 in g_main_context_iteration (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0+0x62442) (BuildId: c26be71d508a6b587a225d9356be78f100e34815)
+    #10 0x5b929929988a in main /tmp/b34-fix/probe/uaf-sync.c:37
+    #11 0x74cd0962a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #12 0x74cd0962a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #13 0x5b9299299324 in _start (/tmp/b34-fix/probe/uaf-sync+0x1324) (BuildId: 00b3294e1fc659aa3b3d8bcdd1ba0428814520c6)
+
+previously allocated by thread T0 here:
+    #0 0x74cd09d2b60f in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:67
+    #1 0x74cd099326f9 in g_malloc (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0+0x676f9) (BuildId: c26be71d508a6b587a225d9356be78f100e34815)
+    #2 0x74cd09950fd4 in g_slice_alloc0 (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0+0x85fd4) (BuildId: c26be71d508a6b587a225d9356be78f100e34815)
+    #3 0x74cd0991179a  (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0+0x4679a) (BuildId: c26be71d508a6b587a225d9356be78f100e34815)
+    #4 0x74cd09911efe in g_error_new_valist (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0+0x46efe) (BuildId: c26be71d508a6b587a225d9356be78f100e34815)
+    #5 0x74cd0991213e in g_set_error (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0+0x4713e) (BuildId: c26be71d508a6b587a225d9356be78f100e34815)
+    #6 0x5b929929969b in trigger /tmp/b34-fix/probe/uaf-sync.c:23
+    #7 0x74cd0992da70  (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0+0x62a70) (BuildId: c26be71d508a6b587a225d9356be78f100e34815)
+    #8 0x74cd0992bc1a  (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0+0x60c1a) (BuildId: c26be71d508a6b587a225d9356be78f100e34815)
+    #9 0x74cd0992d256  (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0+0x62256) (BuildId: c26be71d508a6b587a225d9356be78f100e34815)
+    #10 0x74cd0992d442 in g_main_context_iteration (/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0+0x62442) (BuildId: c26be71d508a6b587a225d9356be78f100e34815)
+    #11 0x5b929929988a in main /tmp/b34-fix/probe/uaf-sync.c:37
+    #12 0x74cd0962a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #13 0x74cd0962a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #14 0x5b9299299324 in _start (/tmp/b34-fix/probe/uaf-sync+0x1324) (BuildId: 00b3294e1fc659aa3b3d8bcdd1ba0428814520c6)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /tmp/b34-fix/probe/uaf-sync.c:27 in trigger
+Shadow bytes around the buggy address:
+  0x70ed087e1080: fa fa 00 00 fa fa fd fd fa fa 00 fa fa fa 00 00
+  0x70ed087e1100: fa fa fd fd fa fa fd fd fa fa 00 fa fa fa fd fd
+  0x70ed087e1180: fa fa fd fa fa fa 00 00 fa fa 00 fa fa fa 00 00
+  0x70ed087e1200: fa fa fd fd fa fa fd fd fa fa fd fa fa fa fd fd
+  0x70ed087e1280: fa fa 00 fa fa fa 00 00 fa fa 00 fa fa fa 00 00
+=>0x70ed087e1300: fa fa fd[fd]fa fa fa fa fa fa fa fa fa fa fa fa
+  0x70ed087e1380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x70ed087e1400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x70ed087e1480: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x70ed087e1500: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x70ed087e1580: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1033114==ABORTING

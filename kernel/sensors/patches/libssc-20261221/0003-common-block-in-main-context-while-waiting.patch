@@ -1,0 +1,51 @@
+From f767855303b70d7d9a28893c911697399c446cc9 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Mon, 21 Dec 2026 16:36:27 +0800
+Subject: [PATCH 3/3] common: block in the main context while waiting for a
+ sync reply
+
+ssc_common_wait_sync_context() pumps the default GMainContext with
+g_main_context_iteration (..., FALSE), i.e. may_block=FALSE. When the
+async reply does not arrive, the condition is never set and every
+iteration performs a zero-timeout ppoll(), so the caller spins at ~100%
+of one CPU core indefinitely (all 20 *_sync wrappers go through it).
+
+Observed on SM8750P with libssc 0.4.4-2.1 (iio-sensor-proxy 3.9,
+proximity enable never answered): strace -c shows 186,605 ppoll calls in
+3.08 s (393,021 in 11.05 s), 99.99% of syscall time; a daemon instance
+consumed 3h24m25.853s CPU over 3h24m52.940s wall clock before it died.
+
+With may_block=TRUE the wait blocks in the context poll until a source
+is dispatched (an SSC reply, a D-Bus call, ...) and then re-checks
+ctx->finished, so the semantics (never return before completion) are
+unchanged while the idle busy-loop disappears.
+
+This does not add a timeout: returning early would leave the stack
+allocated SyncContext reachable from a still-pending async callback.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Assisted-by: pi coding agent (LLM)
+---
+ src/libssc-common.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/src/libssc-common.c b/src/libssc-common.c
+index 3648f47..c6fd4ea 100644
+--- a/src/libssc-common.c
++++ b/src/libssc-common.c
+@@ -53,7 +53,11 @@ ssc_common_wait_sync_context (SyncContext *ctx) {
+ 	g_mutex_lock (&ctx->mutex);
+ 	while (!ctx->finished) {
+ 		g_mutex_unlock (&ctx->mutex);
+-		g_main_context_iteration (g_main_context_default (), FALSE);
++		/* Block until something is dispatched instead of polling with a
++		 * zero timeout: may_block=FALSE turns this into a tight loop of
++		 * zero-timeout ppoll() calls (100% of one CPU core) for as long as
++		 * the async reply has not arrived yet. */
++		g_main_context_iteration (g_main_context_default (), TRUE);
+ 		g_mutex_lock (&ctx->mutex);
+ 	}
+ 	g_mutex_unlock (&ctx->mutex);
+-- 
+2.53.0
+
