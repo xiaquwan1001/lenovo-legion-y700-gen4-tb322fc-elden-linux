@@ -1,0 +1,96 @@
+# send-preflight receipt
+series: elden-dts-v14-20261221
+date_utc: 20261221T122931Z
+baseline_tag: ca0eb21c2777
+tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-ca0eb21c2777
+patches: 1
+  v14-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-video.patch
+
+--G1 mode: single
+===== v14-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-video.patch =====
+--G1 git apply --check
+$ git -C /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-ca0eb21c2777 apply --check /home/xuqianhui/y700-elden/kernel/dts/drafts/elden-dts-v14-20261221/v14-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-video.patch
+[ok]   G1 applies clean on ca0eb21c2777
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/dts/drafts/elden-dts-v14-20261221/v14-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-video.patch --tree /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-ca0eb21c2777
+== patch-claim-check: v14-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-video.patch
+== pristine tree: /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-ca0eb21c2777
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /home/xuqianhui/elden-cache/trees/active/send-preflight-apply-ca0eb21c2777/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/dts/drafts/elden-dts-v14-20261221/v14-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-video.patch
+total: 0 errors, 0 warnings, 0 checks, 12 lines checked
+
+"[PATCH v2] arm64: dts: qcom: sm8750-lenovo-elden: enable iris video" has no obvious style problems and is ready for submission.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/dts/drafts/elden-dts-v14-20261221/v14-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-video.patch
+== /home/xuqianhui/y700-elden/kernel/dts/drafts/elden-dts-v14-20261221/v14-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-video.patch
+   subject: arm64: dts: qcom: sm8750-lenovo-elden: enable iris video
+   长度: 正文 5 行(不含 2 行 trailer) / 最长行 73 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight /home/xuqianhui/y700-elden/kernel/dts/drafts/elden-dts-v14-20261221
+== 系列 elden-dts-v14-20261221：SEND.sh = ../dts/drafts/elden-dts-v14-20261221/SEND.sh
+== 0 个列表收件人（只发给个人维护者）⇒ 无订阅要求
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G8 send-rate（每域/列表/系列族 每天 ≤1；目标列表 7 天 ≤2；同族间隔 ≥2 天）=====
+$ python3 scripts/send/rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+backfill: 新事件 36，跳过 13，台账 /home/xuqianhui/y700-elden/kernel/upstream/versions/send-log.tsv（dry-run，--write 才落盘）
+  + 2026-12-01T06:03:08Z  aw88461-20261201-v3  keys=alsa-project.org,awinic.com,devicetree@vger.kernel.org,family:aw88461,gmail.com,kernel.org,linux-kernel@vger.kernel.org,linux-sound@vger.kernel.org,perex.cz,suse.com  n_msg=3
+  + 2026-12-11T03:58:26Z  aw88461-followup-20261210  keys=devicetree@vger.kernel.org,family:aw88461-followup,gmail.com,kernel.org,linux-kernel@vger.kernel.org,linux-sound@vger.kernel.org,perex.cz,suse.com  n_msg=11
+$ python3 scripts/send/rate.py --check --from-send-sh 
+send-rate: 没有收件人可判（给 --to/--cc 或 --from-send-sh）
+[warn] G8 rc=2（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核
+
+===== G9 upstream-clean-check（干净上游补丁门）=====
+$ python3 scripts/upstream-clean-check.py --name elden-dts-v14-20261221 --patch /home/xuqianhui/y700-elden/kernel/dts/drafts/elden-dts-v14-20261221/v14-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-video.patch
+upstream-clean-check: elden-dts-v14-20261221
+  patch v14-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-video. class=FEAT  prep=no fix=no feat=yes
+   WARN: [narr-test-env] v14-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-video.patch: 缺测试环境（板/内核版本/defconfig/qemu/构建命令）
+   WARN: [narr-test-results] v14-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-video.patch: 缺测试结果（命令+数字；缺 数字+命令/过程）
+   WARN: [narr-rollback] v14-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-video.patch: 缺回退/降级策略
+counts: red=0 warn=3
+VERDICT: WARN
+[warn] G9 upstream-clean-check 仅 warn（必填叙述项缺项；不判红，--clean-strict 可判红）；warn 项：
+       WARN: [narr-test-env] v14-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-video.patch: 缺测试环境（板/内核版本/defconfig/qemu/构建命令）
+       WARN: [narr-test-results] v14-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-video.patch: 缺测试结果（命令+数字；缺 数字+命令/过程）
+       WARN: [narr-rollback] v14-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-video.patch: 缺回退/降级策略
+
+===== G11 upstream-dup-check（维护者树 + lore 函数名查重）=====
+$ python3 scripts/upstream-dup-check.py --name elden-dts-v14-20261221 --patch /home/xuqianhui/y700-elden/kernel/dts/drafts/elden-dts-v14-20261221/v14-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-video.patch
+== upstream-dup-check: elden-dts-v14-20261221 (1 patch)
+   paths: arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+   symbols: vpu35_4v
+   second token: （无）
+   WARN: no maintainer-tree mapping for touched paths (device/versions/dup-check-trees.tsv)
+VERDICT: WARN
+[warn] G11 upstream-dup-check rc=2（无维护者树映射/网络不可达/无函数符号：未判定，不计入 verdict，人工复核）；未判定项：
+       WARN: no maintainer-tree mapping for touched paths (device/versions/dup-check-trees.tsv)
+
+===== G10 cross-project-gate（跨项目通用门禁）=====
+$ /home/xuqianhui/.pi/agent/bin/cpg upstream check --profile y700-kernel --channel kernel-mail --kind patch --exit-style cpg --json --receipt-file /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/elden-dts-v14-20261221-crossgate-20261221T122931Z.json --series /home/xuqianhui/y700-elden/kernel/dts/drafts/elden-dts-v14-20261221
+       {
+        "schema": "upstream-gate/receipt/1",
+        "schema_rev": 2,
+        "engine": "cpg",
+        "generated_at": "2026-12-21T12:29:32Z",
+        "profile": "y700-kernel",
+        "channel": "kernel-mail",
+        "kind": "patch",
+        "repo": "",
+        "series": "/home/xuqianhui/y700-elden/kernel/dts/drafts/elden-dts-v14-20261221",
+        "series_sha256": "d2eb7b0c0044c32e57ca5626dcc3df2c8fe7c9356611f31dbc4a2a05549fa31f",
+        "inputs_sha256": "d2eb7b0c0044c32e57ca5626dcc3df2c8fe7c9356611f31dbc4a2a05549fa31f",
+[ok]   G10 cross-project-gate 绿
+CROSSGATE_RESULT: PASS
+cross_gate: /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/elden-dts-v14-20261221-crossgate-20261221T122931Z.json cf4e0e4861a604fe244a9f11e07fa5535145f5508cf95a9b1726c3255035d80c
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 94fa77fe280b2b46bf155399ae1f2e53b9b2014bbc873e202dc8aa23e937d867
+PREFLIGHT_OK elden-dts-v14-20261221 /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/elden-dts-v14-20261221-20261221T122931Z.txt 20261221T122931Z 94fa77fe280b2b46bf155399ae1f2e53b9b2014bbc873e202dc8aa23e937d867

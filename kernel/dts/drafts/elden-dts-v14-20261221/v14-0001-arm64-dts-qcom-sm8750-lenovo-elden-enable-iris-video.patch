@@ -1,0 +1,41 @@
+From 25fdc2796b9f4175851c8aee44df5fbc1ceb4f92 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Mon, 21 Dec 2026 20:25:09 +0800
+Subject: [PATCH v2] arm64: dts: qcom: sm8750-lenovo-elden: enable iris video
+ codec
+
+The iris video codec is wired on this board and the signed firmware
+(vpu35_4v.mbn) is available from the stock firmware.  Enable the node and
+point firmware-name at a board-specific path, so a shared rootfs carries
+one firmware image per board instead of relying on the driver default.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  I
+reviewed every line, checked every quoted claim against the tree, and
+take responsibility for the content.
+---
+ arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+index 73f4452f46120..c25e80f39987b 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -61,6 +61,12 @@ &gpi_dma2 {
+ 	status = "okay";
+ };
+ 
++&iris {
++	firmware-name = "qcom/sm8750/LENOVO/elden/vpu35_4v.mbn";
++
++	status = "okay";
++};
++
+ &qupv3_2 {
+ 	status = "okay";
+ };
+-- 
+2.53.0
+
