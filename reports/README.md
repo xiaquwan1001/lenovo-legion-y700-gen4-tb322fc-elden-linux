@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：627
+- 报告总数：628
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -55,6 +55,7 @@
 | `camera` | 3 | `camera-frame-r76-20261211.md` |
 | `cleanup` | 3 | `cleanup-r105-20261215.md` |
 | `g1` | 3 | `g1-38-osk-autoshow-relay-20261206.md` |
+| `hexagonrpc` | 3 | `hexagonrpc-pr31-device-prep-20261221.md` |
 | `human` | 3 | `human-decisions-20261220.md` |
 | `m` | 3 | `m-series-open-items-20261212.md` |
 | `osk` | 3 | `osk-code-logic-r73-20261210.md` |
@@ -70,7 +71,6 @@
 | `g2` | 2 | `g2-func-r87-20261212.md` |
 | `gate` | 2 | `gate-d3-sent-leg-r84-20261212.md` |
 | `h20` | 2 | `h20-phosh-1165-draft-r52-20261208.md` |
-| `hexagonrpc` | 2 | `hexagonrpc-pr31-dotdot-fix-20261221.md` |
 | `hygiene` | 2 | `hygiene-r67-20261209.md` |
 | `incident` | 2 | `incident-20261219-mobian-rootfs-mistake.md` |
 | `iris` | 2 | `iris-framemd5-s274-20261211.md` |
@@ -782,6 +782,12 @@
 - `g1-39-pmtu-rootcause-r36-20261206.md` — G1-39 r36：PMTU 黑洞的根治点在**内核 TCP 黑洞检测**，但只治上行一半（2026-12-06）
 - `g1-39-tcp-mtu-probing-20261206.md` — G1-39 根治面：`tcp_mtu_probing=1` 能在确定性 PMTU 黑洞下自愈（2026-12-06）
 
+## `hexagonrpc`（3）
+
+- `hexagonrpc-pr31-device-prep-20261221.md` — hexagonrpc PR #31 overlay `..` 逃逸修复：上机实验待办 + 主机侧备料（2026-12-21）
+- `hexagonrpc-pr31-dotdot-fix-20261221.md` — hexagonrpc PR #31：overlay `..` 路径逃逸修复（2026-12-21）
+- `hexagonrpc-pr31-hardware-verify-20261220.md` — hexagonrpc PR #31 复核两修上机验证（TB322FC，2026-12-20 11:07 CST）
+
 ## `human`（3）
 
 - `human-decisions-20261220.md` — 人工待办裁定与文档漂移倒查（2026-12-20 晚，用户窗内）
@@ -861,11 +867,6 @@
 
 - `h20-phosh-1165-draft-r52-20261208.md` — H20 — phosh#1165 回帖稿（r52 lane A，2026-12-08）
 - `h20-phosh-1165-draft-r54-20261208.md` — H20（phosh#1165）回帖稿 v2 —— 加 AOSP「旋转建议」平台先例（第五十四轮 lane A）
-
-## `hexagonrpc`（2）
-
-- `hexagonrpc-pr31-dotdot-fix-20261221.md` — hexagonrpc PR #31：overlay `..` 路径逃逸修复（2026-12-21）
-- `hexagonrpc-pr31-hardware-verify-20261220.md` — hexagonrpc PR #31 复核两修上机验证（TB322FC，2026-12-20 11:07 CST）
 
 ## `hygiene`（2）
 
