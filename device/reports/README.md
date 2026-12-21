@@ -406,13 +406,11 @@
 - `phosh-phoc-follow-r69-20261209.md` — phosh/phoc 只读跟进（lane b，2026-12-09 第六十九轮）
 - `phosh-reclaim-reinstall-r71-20261209.md` — phosh reclaim 件装回 r71（2026-12-09）— P0/P1 完成，P2 阻塞上报
 
-## `android`（14）
+## `android`（12）
 
 - `android-line-history-followup-20261220.md` — 安卓线历史调研续篇：12-19 事故复现与门禁落地核对 + phosh+mobian 状态更新（2026-12-20）
 - `android-clean-boot-route-20261219.md` — 安卓「干净尝试启动」路线（2026-12-19，只读规划）
-- `android-gates-registration-20261219.md` — 安卓线五条 E 门：登记入 `cross-project-gate` 门禁登记表（2026-12-19）
 - `android-line-evidence-audit-20261219.md` — 安卓线证据归因复核（对 r135 只读复盘的对抗式回查，2026-12-19）
-- `android-line-gate-drafts-20261219.md` — 安卓线五条 E 门：最小可评审草案（2026-12-19）
 - `android-line-history-retrospective-20261219.md` — 安卓线历史复盘：为什么安卓线历史上多次出问题（2026-12-19，只读整理）
 - `android-aslot-process-regression-20261218.md` — 安卓 a 槽专线流程退化复盘（2026-12-18 三会话）
 - `android-aslot-rawdump-rootcause-20261218.md` — 安卓 a 槽崩溃真因：rawdump 内含完整 Android 内核 panic（2026-12-18 专线第一段落）

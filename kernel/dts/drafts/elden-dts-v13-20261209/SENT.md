@@ -30,8 +30,8 @@
 
 | 项 | 读数 | 判据 |
 |---|---|---|
-| lore 归档 | 待复核（发后 probe） | `t.mbox.gz` 状态码（页面状态码不作判据） |
-| 邮件认证 spf/dkim/dmarc | 待复核 | lore mbox 头 `ARC-Authentication-Results` |
+| lore 归档 | ✓ 已复核：`lore-fetch-raw.py all 20261221081350.822168-1-xiaqinghuan@mail.ustc.edu.cn` 取回 1 封 6,215 B，Subject 逐字相符 | `t.mbox.gz` 状态码（页面状态码不作判据） |
+| 邮件认证 spf/dkim/dmarc | ✓ `ARC-Authentication-Results`: dmarc=pass / spf=pass / dkim=pass（header.from=mail.ustc.edu.cn） | lore mbox 头 `ARC-Authentication-Results` |
 | patchwork 系列/patch 状态 | 待复核 | `api/1.2/patches/?project=92&q=elden` |
 | 机器人回复（sashiko 等） | 待观察（INBOX） | INBOX + `versions/bot-review-handled.tsv` 登记 |
 | 频率台账 | ✓ 已记 2026-12-21T08:13:50Z 行（`send-rate.py --record`） | `versions/send-log.tsv` 新增 1 行 |
