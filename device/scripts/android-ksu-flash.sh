@@ -121,12 +121,12 @@ cat <<EOF
    #   boot_a 的 byte6 若含 0x80（UNBOOTABLE），先清标志再刷，否则 ABL 直接拒绝尝试
 EOF
 
-say "2b) GPT 护栏（Denial + Limbus 最小安卓布局；表被换回原厂 = 拒刷）"
-# 2026-12-18 事故 = 原厂全量线刷换回 LUN0 GPT、吞并 Linux 根。现 canonical 表在
-# device/docs/DEVICE/gpt-denial-limbus64/（16 项）；fastboot 可零写直查分区大小，先当护栏/提醒。
-# 期望值（4096B 扇区）：denial=101217275 扇区=0x60873FB000；userdata=64 GiB=0x1000000000；pstoreblk=8 MiB=0x800000
+say "2b) GPT 护栏（18 项双轨布局：linux17 必须原地不动；表被换回原厂/Denial = 拒刷）"
+# 2026-12-18 事故 = 原厂全量线刷换回 LUN0 GPT、吞并 Linux 根。2026-12-21 现盘 = 18 项双轨表
+# （linux17 193 GiB 与 super/userdata 物理隔离）；fastboot 可零写直查分区大小，先当护栏/提醒。
+# 期望值（当前 18 项布局）：linux17=0x3040000000；userdata=0x402fe53000；super=0x580000000；pstoreblk=0x800000
 GPT_GUARD_OK=1
-for _spec in "denial:0x60873FB000" "userdata:0x1000000000" "pstoreblk:0x800000"; do
+for _spec in "linux17:0x3040000000" "userdata:0x402fe53000" "super:0x580000000" "pstoreblk:0x800000"; do
   _p=${_spec%%:*}; _want=${_spec##*:}
   _got=$(timeout -k 3 8 $FB getvar partition-size:$_p 2>&1 | sed -n "s/^partition-size:$_p: *//p" | head -1 | tr -d '\r')
   if [ "$_got" = "$_want" ]; then
@@ -137,13 +137,27 @@ for _spec in "denial:0x60873FB000" "userdata:0x1000000000" "pstoreblk:0x800000";
   fi
 done
 if [ "$GPT_GUARD_OK" != 1 ]; then
-  echo "   !! LUN0 GPT 不是 Denial 布局（很可能被原厂/恢复线刷换回）：" >&2
-  echo "      先跑 device/scripts/elden-gpt-guard.py restore --enter-edl --apply 写回 canonical（先备份现表）；" >&2
+  echo "   !! LUN0 GPT 不是 18 项双轨布局（linux17 几何被改或被换回原厂/Denial 表）：" >&2
+  echo "      先只读对账 LUN0 GPT（device/scripts/linux-gpt-dump.sh）并人工裁决；" >&2
   echo "      写回前不要刷任何分区，更不要 fastboot -w。" >&2
   [ "$APPLY" = 1 ] && { echo "!! APPLY=1 且 GPT 护栏失败 ⇒ 停" >&2; exit 3; }
 fi
 if [ "$MODE" != backup ] && [ "$APPLY" = 1 ] && [ "$GPT_GUARD_OK" = 1 ]; then
   echo "   GPT 护栏通过；继续刷 a 槽两件（不触碰 b 槽/GPT）"
+fi
+
+if [ "$MODE" != backup ] && [ "$APPLY" = 1 ]; then
+  say "2c) fastboot 前置硬门（channel/slot/product 任一不符 = 停，不刷）"
+  _fb_val() {
+    timeout -k 3 8 $FB getvar "$1" 2>&1 | sed -n "s/^$1: *//p" | head -1 | tr -d '\r'
+  }
+  _slot=$(_fb_val current-slot); _unl=$(_fb_val unlocked); _prod=$(_fb_val product)
+  echo "   current-slot=${_slot:-<none>} unlocked=${_unl:-<none>} product=${_prod:-<none>}"
+  if [ "$_slot" != a ] || [ "$_unl" != yes ] || [ "$_prod" != TB322FC ]; then
+    echo "   !! 前置门失败：要求 current-slot=a / unlocked=yes / product=TB322FC" >&2
+    echo "      不要用 fastboot --set-active 去改槽；先回 Linux 用 qbootctl 处理/对账。" >&2
+    exit 4
+  fi
 fi
 
 say "3) 校验本地件指纹（不信手里的文件，先对 SHA256SUMS）"
