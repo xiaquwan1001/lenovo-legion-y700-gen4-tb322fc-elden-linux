@@ -6,11 +6,11 @@
 
 - 旧树 HEAD（`436493c216`）跟踪文件：**12805**
 - `/tmp/reorg_plan.py` 映射核对：
-  - 映射到新路径且磁盘落点存在：**11632**（其中 11629 统计为重命名，3 项根文件保留：README.md / AGENTS.md / .gitignore）
-  - 运维/任务板/会话等元数据移出仓库（落 `~/backup/y700-meta-20261221`，只读备份）：**1169**
+  - 映射到新路径且磁盘落点存在：**11631**（其中 11628 统计为重命名：11627 R100 + 1 R097；3 项根文件保留修改：README.md / AGENTS.md / .gitignore）
+  - 运维/任务板/会话等元数据移出仓库（落 `~/backup/y700-meta-20261221`，只读备份）：**1168**
   - 根符号链退场（`PITFALLS`、`patches`、`probes`、`tools`）：**4**
-  - 目标碰撞：**0**；旧跟踪文件无对应落点：**0**（4 个符号链除外，均按计划退场）
-- 工作区未跟踪文件（`--untracked-files=all`）：整理前 **211746** 条（含 GB 级产物目录）→ 适配 `.gitignore` 后非忽略未跟踪 = **0**（除 1 个新增报告 `ime/reports/tablet-mobian-phosh-ime-20261221.md`，已随本次入库）。
+  - 目标碰撞：**0**；旧跟踪文件无对应落点：**0**（4 个符号链按计划退场；另 2 条 `kernel/patches/*` 属改名，内容仍在：`kernel/patches/README.md`→`kernel/README.md`、`kernel/patches/out-of-tree-dm-default-key/tests/.gitkeep`→`kernel/build/patches/out-of-tree-dm-default-key/tests/.gitkeep`）
+- 工作区未跟踪文件（`--untracked-files=all`）：整理前 **211746** 条（整理时点记录，不可复现；含 GB 级产物目录）→ 适配 `.gitignore` 后非忽略未跟踪 = **0**（除 1 个新增报告 `ime/reports/tablet-mobian-phosh-ime-20261221.md`，已随本次入库）。
 - 新树跟踪文件：**11640**（12805 − 1174 删除（含 `.pi/taskboard-pointer.md` 仅 `git rm --cached`，磁盘不动）+ 9 新增/改写）。
 
 ## 2. `.gitignore` 调整（适配新布局）
@@ -35,5 +35,5 @@
 
 ## 5. 边界与未动项
 
-- 未移动/删除/替换 `.pi` 目录与 `.pi/sessions` 软链；未碰 `~/.config/pi-hub`；`~/backup/y700-meta-20261221` 与 `~/backup/y700-elden-pre-reorg-20261221.bundle` 未改动。
+- 未移动/删除/替换 `.pi` 目录与 `.pi/sessions` 软链；未碰 `~/.config/pi-hub`（"未碰"为整理时点记录，不可从仓库复现）；`~/backup/y700-meta-20261221` 与 `~/backup/y700-elden-pre-reorg-20261221.bundle` 未改动。
 - 未改设备/内核代码内容；未动 `~/backup` 原件；未执行 `git push --force`。
