@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A9 静态门 — 分栏键盘 D5：q 行 hint 只画，不做长按候选（r116，2026-12-16）。
 
-背景（reports/stevia-split-kbd-decisions-r96-20261213.md D5）：
+背景（phosh/archive/2026-12-21-decisions/stevia-split-kbd-decisions-r96-20261213.md D5）：
   v3 的 `us-split.json` 用数组式 `["q","1"]` 给 q 行加数字 hint；`parse_symbols()`
   把下标 1..N 全部收进 `PosOskKey:symbols`，于是 `1` 既是右上角 hint 又是长按弹窗
   候选（`q` 这种无变音键长按会弹一个只有 `1` 的弹窗）。

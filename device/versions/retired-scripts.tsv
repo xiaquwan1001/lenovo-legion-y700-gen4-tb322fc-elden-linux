@@ -1,5 +1,5 @@
 # 退役脚本台账（2026-12-08 仓库重整 lane C B0 建；机器判据见 scripts/doctor/04-retired.sh 与 24-scripts-index.sh）
-# 2026-12-21：台账 47 行对应脚本原 git mv 至 archive/2026-12-21-retired-scripts/；该归档目录已随备份 ~/backup/y700-meta-20261221 被用户删除（仓内不存在），故 archived_to 统一改记为 removed（不恢复档案，账行仅作追溯）；R1 仅对仍在 scripts/ 原位的文件核 RETIRED 头。
+# 2026-12-21：台账 47 行对应脚本原退役移出（其归档目录已随备份 ~/backup/y700-meta-20261221 被用户删除，见 git 历史），故 archived_to 统一改记为 removed（不恢复档案，账行仅作追溯）；R1 仅对仍在 scripts/ 原位的文件核 RETIRED 头。
 # 纳入判据：scripts/*.sh|*.py 里出现行首 `# RETIRED <date>` 注释 ⇒ 必须在此有行（全文件扫，不只看头 8 行）。
 # superseded_by = 现役取代者路径；一次性取证件写 `none（一次性取证件，结论/配方见 <报告>）`；未查明写 unknown。改账时保留行，只改值。
 path	retired_date	superseded_by	evidence	archived_to

@@ -1,7 +1,7 @@
 # phoc 三指下滑截图手势（r93 L2，2026-12-13）
 
 基座：phoc 0.59.0（`git describe` 基 = `0edc953 desktop: Advertise linux-drm-syncobj-v1`）
-规格：`reports/touch-feature-proposal-r91-20261213.md` §3.2（正解 = 新写 `PhocGestureTouchSwipe`，动作出口 B = GDBus 调 phosh 截图）
+规格：`phosh/archive/2026-12-21-decisions/touch-feature-proposal-r91-20261213.md` §3.2（正解 = 新写 `PhocGestureTouchSwipe`，动作出口 B = GDBus 调 phosh 截图）
 报告：`reports/phoc-touch-swipe-20261213.md`
 
 ## 0. 件与 sha256

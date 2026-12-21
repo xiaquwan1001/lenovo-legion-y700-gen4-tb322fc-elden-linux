@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """D6 静态/离线检查 — 竖屏（Transform 0）触摸坐标换算 + 竖屏分栏逐键回放计划（r116）。
 
-背景（reports/stevia-split-kbd-decisions-r96-20261213.md D6）：
+背景（phosh/archive/2026-12-21-decisions/stevia-split-kbd-decisions-r96-20261213.md D6）：
   `scripts/device-ctl touch_native()` 在 r78 之后只保留 Transform 270 一条公式，其它
   transform（含竖屏 Transform 0）直接 rc=1 ⇒ 竖屏 `tap` 不可用。
 根因（源码级）：
