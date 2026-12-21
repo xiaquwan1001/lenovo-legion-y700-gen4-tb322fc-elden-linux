@@ -1,0 +1,130 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-21T05:52:26Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "issue",
+ "repo": "hadess/iio-sensor-proxy",
+ "draft": "kernel/sensors/patches/iio-sensor-proxy-20261128/reply-441-20261221.md",
+ "draft_sha256": "929bf9c74ef459a117d3b0eeb512cafd7bb0080b682b22bd7fac8fda1fefb4cd",
+ "inputs_sha256": "929bf9c74ef459a117d3b0eeb512cafd7bb0080b682b22bd7fac8fda1fefb4cd",
+ "ttl_until": "2026-12-21T09:52:26Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 16,
+  "warn": 4,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "hadess/iio-sensor-proxy 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "WARN",
+   "msg": "落点组件名 'iio-sensor-proxy #441 SSC Claim/discovery hang issue 回帖' 未出现在草稿正文（确认读者能看出放哪）"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：给 #441 补第三方设备同症状的量化读数与版本差"
+  },
+  {
+   "id": "U3",
+   "level": "WARN",
+   "msg": "未给 --reuse（bugfix 可接受；若能指出复用点更好）"
+  },
+  {
+   "id": "U4",
+   "level": "PASS",
+   "msg": "查重命中 3 条，选择贴入已有线：attach:#441"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（9 行 / 1178 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：file:line，register/hex"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "给了 --issue 441 但正文没有 Fixes/Closes/#441"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：parent-session"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：TB322FC/SM8750P Debian trixie iio-sensor-proxy 3.9-1 libssc2 0.4.4-2.1 SSC backend mainli…"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：systemd instance starts at boot; signal 11 after 3h24m; live spin strace/gdb/coredump; re…"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}
