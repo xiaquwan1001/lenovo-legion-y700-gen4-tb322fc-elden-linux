@@ -38,7 +38,7 @@ say "== B34 snapshot mode=$MODE pid=$PID ts=$TS =="
 say "# systemctl show iio-sensor-proxy.service" >>"$OUT/meta.txt"
 timeout -k 3 10 systemctl show iio-sensor-proxy.service \
 	-p Id -p ActiveState -p SubState -p Result -p MainPID -p ExecMainCode -p ExecMainStatus \
-	-p ActiveEnterTimestamp -p ExecMainStartTimestamp -p NRestarts -p LimitCore -p Type >>"$OUT/meta.txt" 2>&1 || true
+	-p ActiveEnterTimestamp -p ExecMainStartTimestamp -p NRestarts -p LimitCORE -p Type >>"$OUT/meta.txt" 2>&1 || true
 say "# busctl props" >>"$OUT/meta.txt"
 for p in HasAccelerometer HasAmbientLight HasProximity AccelerometerTilt; do
 	printf '%s=' "$p" >>"$OUT/meta.txt"

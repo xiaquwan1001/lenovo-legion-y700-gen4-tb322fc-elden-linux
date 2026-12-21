@@ -18,13 +18,14 @@
 set -uo pipefail
 
 SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-DC=${DEVICE_CTL:-$ROOT/scripts/device-ctl}
-OUTROOT=${IIO_B34_OUT:-$ROOT/out/iio-b34}
-MONITOR_SRC=$ROOT/scripts/iio-b34-monitor.sh
-SNAPSHOT_SRC=$ROOT/scripts/iio-b34-snapshot.sh
-UNIT_SRC=$ROOT/scripts/iio-b34-monitor.service
-TIMER_SRC=$ROOT/scripts/iio-b34-monitor.timer
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
+DC=${DEVICE_CTL:-$ROOT/device/scripts/device-ctl}
+OUTROOT=${IIO_B34_OUT:-$ROOT/device/out/iio-b34}
+SCRIPTS_SRC=$ROOT/kernel/sensors/scripts
+MONITOR_SRC=$SCRIPTS_SRC/iio-b34-monitor.sh
+SNAPSHOT_SRC=$SCRIPTS_SRC/iio-b34-snapshot.sh
+UNIT_SRC=$SCRIPTS_SRC/iio-b34-monitor.service
+TIMER_SRC=$SCRIPTS_SRC/iio-b34-monitor.timer
 TS=$(date +%Y%m%d-%H%M%S)
 DRY=0
 PKG_DIR=""
@@ -32,8 +33,8 @@ PKG_DIR=""
 usage() { sed -n '2,18p' "$SELF" | sed 's/^# \{0,1\}//'; }
 die() { echo "iio-b34: $*" >&2; exit 2; }
 
-dctl() { timeout -k 5 "${BOX:-60}" "$DC" "$@"; }
-dssh() { timeout -k 5 "${BOX:-60}" "$DC" ssh "$1"; }
+dctl() { S_TIMEOUT="${BOX:-60}" timeout -k 5 "${BOX:-60}" "$DC" "$@"; }
+dssh() { S_TIMEOUT="${BOX:-60}" timeout -k 5 "${BOX:-60}" "$DC" ssh "$1"; }
 
 # ------------------------------------------------------------------ selftest
 selftest() {
@@ -149,7 +150,7 @@ echo "uname=$(uname -r 2>/dev/null)"
 echo "uptime=$(cut -d" " -f1 /proc/uptime 2>/dev/null)"
 echo "date=$(date -Is 2>/dev/null)"
 echo "--- iio unit ---"
-systemctl show iio-sensor-proxy.service -p Id -p ActiveState -p SubState -p Result -p MainPID -p ExecMainCode -p ExecMainStatus -p ActiveEnterTimestamp -p ExecMainStartTimestamp -p NRestarts -p LimitCore -p Type 2>&1
+systemctl show iio-sensor-proxy.service -p Id -p ActiveState -p SubState -p Result -p MainPID -p ExecMainCode -p ExecMainStatus -p ActiveEnterTimestamp -p ExecMainStartTimestamp -p NRestarts -p LimitCORE -p Type 2>&1
 echo "--- failed units ---"
 systemctl --failed --no-legend 2>&1 | wc -l
 echo "--- props ---"
@@ -234,7 +235,7 @@ cmd_arm() {
 			exit 0
 		fi
 		echo "=== [1/8] 前置只读检查 ==="
-		dssh 'echo "boot_id=$(cat /proc/sys/kernel/random/boot_id)"; echo "sensorspd=$(systemctl is-active elden-sensorspd)"; echo "iio=$(systemctl is-active iio-sensor-proxy)"; echo "core_pattern=$(cat /proc/sys/kernel/core_pattern)"; echo "limitcore=$(systemctl show iio-sensor-proxy -p LimitCore --value)"; echo "ptrace_scope=$(cat /proc/sys/kernel/yama/ptrace_scope 2>/dev/null || echo n/a)"; echo "perf_paranoid=$(cat /proc/sys/kernel/perf_event_paranoid 2>/dev/null || echo n/a)"' || exit 1
+		dssh 'echo "boot_id=$(cat /proc/sys/kernel/random/boot_id)"; echo "sensorspd=$(systemctl is-active elden-sensorspd)"; echo "iio=$(systemctl is-active iio-sensor-proxy)"; echo "core_pattern=$(cat /proc/sys/kernel/core_pattern)"; echo "limitcore=$(systemctl show iio-sensor-proxy -p LimitCORE --value)"; echo "ptrace_scope=$(cat /proc/sys/kernel/yama/ptrace_scope 2>/dev/null || echo n/a)"; echo "perf_paranoid=$(cat /proc/sys/kernel/perf_event_paranoid 2>/dev/null || echo n/a)"' || exit 1
 
 		echo "=== [2/8] 安装取证工具（systemd-coredump/gdb/strace）==="
 		if [ -n "$PKG_DIR" ]; then
@@ -262,7 +263,7 @@ cmd_arm() {
 		echo "=== [3/8] 确保 coredump 捕获链路生效（正/负对照）==="
 		local orig_core orig_limit
 		orig_core=$(dssh 'cat /proc/sys/kernel/core_pattern') || exit 1
-		orig_limit=$(dssh 'systemctl show iio-sensor-proxy -p LimitCore --value' 2>/dev/null || echo unknown)
+		orig_limit=$(dssh 'systemctl show iio-sensor-proxy -p LimitCORE --value' 2>/dev/null || echo unknown)
 		BOX=60 dssh 'systemctl enable --now systemd-coredump.socket 2>/dev/null || true; if ! grep -q systemd-coredump /proc/sys/kernel/core_pattern; then sysctl -w "kernel.core_pattern=|/lib/systemd/systemd-coredump %P %u %g %s %t %c %h"; fi; echo "core_pattern_now=$(cat /proc/sys/kernel/core_pattern)"' || exit 1
 		# LimitCore：若不是 infinity，加 drop-in（不改 Restart/语义）
 		local need_dropin=0
@@ -273,14 +274,16 @@ cmd_arm() {
 			timeout -k 5 60 "$DC" put "$OUTROOT/10-b34-core.conf" /etc/systemd/system/iio-sensor-proxy.service.d/10-b34-core.conf || exit 1
 			BOX=60 dssh 'systemctl daemon-reload' || exit 1
 		fi
-		# 正对照（LimitCORE=infinity 的 dummy SEGV 应产出 1 条 coredump）；负对照（LimitCORE=0 不应新增）
+		# 正对照（LimitCORE=infinity 的 dummy SEGV 应在 /var/lib/systemd/coredump 落 1 个 core 文件）；负对照（LimitCORE=0 不落 core 文件；systemd-coredump 仍会记 "none" 记录，故按文件数判）
+		printf '#!/bin/sh\nkill -SEGV $$\n' >"$OUTROOT/b34-segv.sh"
+		BOX=30 "$DC" put "$OUTROOT/b34-segv.sh" /tmp/b34-segv.sh --mode 755 || exit 1
 		local n0 n1 n2
-		n0=$(dssh 'coredumpctl list --no-pager --no-legend 2>/dev/null | wc -l') || n0=0
-		BOX=60 dssh 'systemd-run --unit=b34-core-probe-pos --collect --wait -p LimitCORE=infinity /bin/sh -c "kill -SEGV \$\$" >/dev/null 2>&1 || true; sleep 2; echo pos_done' || exit 1
-		n1=$(dssh 'coredumpctl list --no-pager --no-legend 2>/dev/null | wc -l') || n1=0
-		BOX=60 dssh 'systemd-run --unit=b34-core-probe-neg --collect --wait -p LimitCORE=0 /bin/sh -c "kill -SEGV \$\$" >/dev/null 2>&1 || true; sleep 2; echo neg_done' || exit 1
-		n2=$(dssh 'coredumpctl list --no-pager --no-legend 2>/dev/null | wc -l') || n2=0
-		echo "coredump counts: before=$n0 after_pos=$n1 after_neg=$n2"
+		n0=$(dssh 'ls -1 /var/lib/systemd/coredump 2>/dev/null | wc -l') || n0=0
+		BOX=60 dssh 'systemd-run --unit=b34-core-probe-pos --collect --wait -p LimitCORE=infinity /tmp/b34-segv.sh >/dev/null 2>&1 || true; sleep 2; echo pos_done' || exit 1
+		n1=$(dssh 'ls -1 /var/lib/systemd/coredump 2>/dev/null | wc -l') || n1=0
+		BOX=60 dssh 'systemd-run --unit=b34-core-probe-neg --collect --wait -p LimitCORE=0 /tmp/b34-segv.sh >/dev/null 2>&1 || true; sleep 2; echo neg_done' || exit 1
+		n2=$(dssh 'ls -1 /var/lib/systemd/coredump 2>/dev/null | wc -l') || n2=0
+		echo "coredump core-file counts: before=$n0 after_pos=$n1 after_neg=$n2"
 		if [ "$n1" -le "$n0" ]; then echo "  [FAIL] 正对照未产出 coredump（core_pattern/LimitCORE/systemd-coredump 不通）" >&2; exit 1; fi
 		if [ "$n2" -ne "$n1" ]; then echo "  [FAIL] 负对照（LimitCORE=0）仍产出 coredump ⇒ 判据不可信" >&2; exit 1; fi
 		echo "  [PASS] coredump 正对照 +1 / 负对照 0"
@@ -334,7 +337,7 @@ rm -rf /var/lib/iio-b34/self-test /var/lib/iio-b34/self-test2
 
 		echo "=== [7/8] 受控重启 iio-sensor-proxy（启动即忙等复现探针）==="
 		if [ "$(dssh 'systemctl is-active elden-sensorspd')" = active ]; then
-			BOX=60 dssh 'systemctl reset-failed iio-sensor-proxy.service 2>/dev/null || true; systemctl restart iio-sensor-proxy.service; sleep 15; echo "active=$(systemctl is-active iio-sensor-proxy) pid=$(systemctl show iio-sensor-proxy -p MainPID --value) result=$(systemctl show iio-sensor-proxy -p Result --value)"; for p in HasAccelerometer HasAmbientLight HasProximity; do printf "%s=" "$p"; timeout -k 3 8 busctl --system get-property net.hadess.SensorProxy /net/hadess/SensorProxy net.hadess.SensorProxy "$p"; done; tail -5 /var/lib/iio-b34/monitor.log' || exit 1
+			BOX=180 dssh 'systemctl reset-failed iio-sensor-proxy.service 2>/dev/null || true; systemctl restart iio-sensor-proxy.service; sleep 15; echo "active=$(systemctl is-active iio-sensor-proxy) pid=$(systemctl show iio-sensor-proxy -p MainPID --value) result=$(systemctl show iio-sensor-proxy -p Result --value)"; for p in HasAccelerometer HasAmbientLight HasProximity; do printf "%s=" "$p"; timeout -k 3 8 busctl --system get-property net.hadess.SensorProxy /net/hadess/SensorProxy net.hadess.SensorProxy "$p"; done; tail -5 /var/lib/iio-b34/monitor.log' || exit 1
 		else
 			echo "  [warn] elden-sensorspd 非 active ⇒ 跳过重启代理（保持现状）"
 		fi
@@ -357,7 +360,7 @@ cmd_status() {
 		dssh '
 echo "date=$(date -Is 2>/dev/null) uptime=$(cut -d" " -f1 /proc/uptime)"
 echo "--- iio unit ---"
-systemctl show iio-sensor-proxy.service -p ActiveState -p SubState -p Result -p MainPID -p ExecMainStartTimestamp -p NRestarts -p LimitCore
+systemctl show iio-sensor-proxy.service -p ActiveState -p SubState -p Result -p MainPID -p ExecMainStartTimestamp -p NRestarts -p LimitCORE
 PID=$(systemctl show iio-sensor-proxy.service -p MainPID --value)
 if [ "${PID:-0}" -gt 0 ] && [ -r "/proc/$PID/stat" ]; then
   sed "s/^.*) //" "/proc/$PID/stat" | awk -v hz=$(getconf CLK_TCK) -v up=$(cut -d" " -f1 /proc/uptime) -v pid="$PID" "{t=\$12+\$13; el=up-\$20/hz; printf \"pid=%s elapsed=%.0fs ticks=%s lifetime_cpu=%.1f%%\n\", pid, el, t, (el>0?t*100/(el*hz):0)}"

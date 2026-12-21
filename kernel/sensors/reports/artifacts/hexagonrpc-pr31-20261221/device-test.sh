@@ -7,8 +7,8 @@
 set -uo pipefail
 
 DIR=$(cd "$(dirname "$0")" && pwd)
-ROOT=$(cd "$DIR/../../.." && pwd)
-OUT="$ROOT/out/hexagonrpc-pr31-20261221"
+ROOT=$(cd "$DIR/../../../../.." && pwd)
+OUT="$ROOT/device/out/hexagonrpc-pr31-20261221"
 BIN="$OUT/hexagonrpcd-patched.static"
 TESTBIN="$OUT/test_overlay.aarch64.static"
 DEVSCR="$DIR/device-device.sh"
@@ -66,7 +66,7 @@ if [ "$APPLY" != 1 ]; then
 fi
 
 if [ "${DEVICE_LOCK_HELD:-0}" != 1 ]; then
-	exec "$ROOT/scripts/device-lock.sh" "${BASH_SOURCE[0]}" --apply "$PHASE"
+	exec "$ROOT/device/scripts/device-lock.sh" "${BASH_SOURCE[0]}" --apply "$PHASE"
 fi
 
 TS=$(date +%Y%m%dT%H%M%S)
@@ -83,7 +83,7 @@ run_log() { # run_log <name> <cmd...>
 	printf 'rc=%s log=%s\n' "$rc" "$RUN/$name.log" | tee -a "$LOG"
 	return $rc
 }
-dctl() { "$ROOT/scripts/device-ctl" "$@"; }
+dctl() { "$ROOT/device/scripts/device-ctl" "$@"; }
 
 AUTO_RESTORE=0
 DID_PREP=0

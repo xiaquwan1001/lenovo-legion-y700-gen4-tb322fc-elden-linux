@@ -64,6 +64,9 @@ phase_prep() {
 	[ "$(cat /sys/class/remoteproc/remoteproc0/state 2>/dev/null)" = "running" ] || die "remoteproc0 not running"
 	[ -e /dev/fastrpc-adsp ] || die "missing /dev/fastrpc-adsp (wrong kernel/DT?)"
 	[ -e "$OVL" ] && [ ! -d "$OVL" ] && die "$OVL exists but is not a directory (inspect manually)"
+	# 2026-12-21 实测：boot 后 iio-sensor-proxy 会先于 attach 自起并在 90s 后自行退出；
+	# 若它在 attach 窗口内仍活着，会抢在 sync 之前开传感器导致 HasProximity=false（B35 首跑仅此项红）。
+	! svc_active iio-sensor-proxy.service || die "iio-sensor-proxy already active before prep (wait for boot-time instance to exit or stop it)"
 	if journalctl -b -u elden-sensorspd.service --no-pager -q 2>/dev/null | grep -q .; then
 		die "elden-sensorspd already has journal entries this boot: same-boot second attach forbidden (#741); reboot or use next boot"
 	fi
