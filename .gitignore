@@ -8,36 +8,19 @@
 
 # ---- 上游 clone / 可重下（含巨大构建产物）----
 # geekidos-linux = 上游 GEEKiDoS/linux（13G，含构建产物）；内核进度以 patches/ 为准
-/geekidos-linux
+/kernel/geekidos-linux
 # 软链 linux -> geekidos-linux（2026-11-21 恢复源树时重建；勿入库）
-/linux
-/Y700-elden-linux
+/kernel/linux
+/kernel/Y700-elden-linux
 /stock-src/
 /qdl/
-# /tools 用 /* 而非整目录忽略（同 /out 的理由）：整目录忽略会让 `!` 复活失效。
-# 2026-11-06：原 `/tools/` 档口使 tools/mkbootimg 换机后全丢（.pi/memory/MEMORY.md 2026-10-17 条）。
-# 现纳管「小体积 / 自研 / 上游取件成本高」的文本工具，只挡构建产物与二进制。
-/scripts/tools/*
-!/scripts/tools/avbtool.py
-!/scripts/tools/l2-extract/
-!/scripts/scripts/tools/gunyah-modules/
-!/scripts/tools/uinput-back.c
-!/scripts/tools/uimdrag.c
-!/scripts/tools/uinput-back-build.sh
-!/scripts/tools/uinput-touch.c
-!/scripts/tools/elden-unblank
-!/scripts/tools/elden-unblank.service
-!/scripts/tools/uinput-touch-build.sh
-!/scripts/tools/voice-stt/
-!/scripts/tools/apk-install/
-!/scripts/tools/ime-text-input-capture.sh
-!/scripts/tools/ime-bind-version-probe.py
-!/scripts/tools/cursor-capture.c
-/scripts/tools/gunyah-modules/*/*.dtb
-/scripts/tools/gunyah-modules/*/*.bin
-/scripts/tools/gunyah-modules/*/vmmtest
-/scripts/tools/gunyah-modules/*/rmtest
-/scripts/tools/gunyah-modules/*/hypprobe
+# 工具目录（原 /scripts/tools 已按主题分发到 <topic>/scripts/tools）
+# 只挡 gunyah-modules 下的构建产物；其余工具文本全部纳管（2026-12-21 分仓）
+**/scripts/tools/gunyah-modules/*/*.dtb
+**/scripts/tools/gunyah-modules/*/*.bin
+**/scripts/tools/gunyah-modules/*/vmmtest
+**/scripts/tools/gunyah-modules/*/rmtest
+**/scripts/tools/gunyah-modules/*/hypprobe
 /edk2-gunyah/
 /edk2-gunyah-qemu/
 # G1-29 资源：SM8750/TB322FC UEFI 设备包 + 原厂 DXE 备份（2026-10-05 落盘，见 RESOURCES §1.6/§3）
@@ -48,16 +31,18 @@
 # /build = 2026-10-10 起内核构建目录（scripts/build-kernel.sh 工作区，~4G 可再生）
 /build
 # 2026-11-02 起 lane 工作树与外部工作区归项目内（不再散落 $HOME）
-/wt/
-/external
+/device/wt/
+/device/external
 # /out 用 /* 而非整目录忽略：否则 `!` 无法复活子文件（git 规则）；manifest 是可复现指纹，要入库
-/out/*
-!/out/*.manifest
+/device/out/*
+!/device/out/*.manifest
+# 根 out/ 仅剩 host-queue 运行时状态（2026-12-21 分仓后残留）；仓库外产物仍在 device/out/
+/out/
 /bootslot-b-u2/
-/logs/
+/device/logs/
 # /runs = lane 实跑回执工作区（2026-11-20 起；runs/<lane>/REPORT.md + 原始日志/取证件，含 pstoredump 一类百 MB 件）
 # 与 /logs/ 同类：可再生成/体量大 ⇒ 整目录不入库；要长期留存的结论写进 reports/ 或 patches/ 下的 runs/
-/runs/
+/device/runs/
 /pkgs/
 /pkgs-phosh/
 /pkgs-x86/
@@ -65,35 +50,35 @@
 /twrp/
 /y700四代工具/
 /flashing-bundle/
-/rootfs/alpine/
-/rootfs/dl/
-/rootfs/debs/
+/device/rootfs/alpine/
+/device/rootfs/dl/
+/device/rootfs/debs/
 
 # ---- 大目录但保留少量文本 ----
-/env-pass/*
-!/env-pass/scripts/
-!/env-pass/tools/
+/device/env-pass/*
+!/device/env-pass/scripts/
+!/device/env-pass/tools/
 
-/bootslot-b/*
-!/bootslot-b/README.md
+/device/bootslot-b/*
+!/device/bootslot-b/README.md
 
-/backup/*
-!/backup/fw/
-/backup/fw/*
-!/backup/fw/README.md
+/device/backup/*
+!/device/backup/fw/
+/device/backup/fw/*
+!/device/backup/fw/README.md
 
 # 保留证据文本（分区列表 / getvar / pre-unlock 基线 / dmesg）
-!/backup/elden-dump.txt
-!/backup/HA2EXB0E-16+512/
-/backup/HA2EXB0E-16+512/*
-!/backup/HA2EXB0E-16+512/*.txt
-!/backup/HA2EXB0E-16+512/SHA256SUMS.unlock
-!/backup/HA2EXB0E-16+512/pre-unlock/
-!/backup/HA2EXB0E-16+512/pre-unlock/*.txt
-!/backup/HA2EXB0E-16+512/pre-unlock/SHA256SUMS
+!/device/backup/elden-dump.txt
+!/device/backup/HA2EXB0E-16+512/
+/device/backup/HA2EXB0E-16+512/*
+!/device/backup/HA2EXB0E-16+512/*.txt
+!/device/backup/HA2EXB0E-16+512/SHA256SUMS.unlock
+!/device/backup/HA2EXB0E-16+512/pre-unlock/
+!/device/backup/HA2EXB0E-16+512/pre-unlock/*.txt
+!/device/backup/HA2EXB0E-16+512/pre-unlock/SHA256SUMS
 
-/restore-259/*
-!/restore-259/*.md
+/device/restore-259/*
+!/device/restore-259/*.md
 
 # ---- 归档快照（内容已在别处；清理见 RESOURCES §2.5 P2）----
 /y700-elden-docs-*.tar.gz
@@ -106,10 +91,12 @@
 /l2
 
 # ---- 运行时状态 ----
+# 运维/任务板/会话目录不入库（2026-12-21 分仓：.pi 内容已移至仓库外备份）
+/.pi/
 /.pi/sessions/
 # lane 运行时协调状态（worktree 元数据，机器本地）与 vk 分配锁；台账本体 versions/ 入库
 /.pi/lanes/
-versions/*.lock
+**/versions/*.lock
 # 已退场插件 pi-messenger-swarm 的运行时状态（2026-10-04 归档 archive/2026-10-04-retired-entrypoints/）；规则保留以防重装时污染 git status
 /.pi/messenger/
 # pi-fabric（子代理/编排，2026-10-12 取代 pi-subagents）的运行时状态：mcp 缓存 + mesh state
@@ -128,92 +115,92 @@ __pycache__/
 
 # 根目录散件归档（2026-10-04）：4MB 迁移包不入库，可由 pack.sh 重打
 /archive/2026-10-04-root-strays/flashing-bundle-*.tar.gz
-/patches/*.bak
+**/patches/*.bak
 
 # 并发会话 clone 的上游仓库（2026-10-05 用户移走）：忽略
 /edk2-aarch64-gunyah/
 
 # 2026-10-18 相机 HAL 交叉编译工作区（NDK/AOSP 克隆 + 中间产物，可重建；配方见 TASKS/sessions 与 dl-cam/build-cam-provider.sh）
-/dl-cam/ndk/
-/dl-cam/aosp/
-/dl-cam/hw-interfaces/
-/dl-cam/libhidl/
-/dl-cam/gen/
-/dl-cam/gen-aidl/
-/dl-cam/gen-aidl-src/
-/dl-cam/sysroot/
-/dl-cam/vdump/
-/dl-cam/stage/
-/dl-cam/out-cam/
-/dl-cam/*.zip
-/dl-cam/*.dat
-/dl-cam/*.img
-/dl-cam/.venv/
+/kernel/camera/dl-cam/ndk/
+/kernel/camera/dl-cam/aosp/
+/kernel/camera/dl-cam/hw-interfaces/
+/kernel/camera/dl-cam/libhidl/
+/kernel/camera/dl-cam/gen/
+/kernel/camera/dl-cam/gen-aidl/
+/kernel/camera/dl-cam/gen-aidl-src/
+/kernel/camera/dl-cam/sysroot/
+/kernel/camera/dl-cam/vdump/
+/kernel/camera/dl-cam/stage/
+/kernel/camera/dl-cam/out-cam/
+/kernel/camera/dl-cam/*.zip
+/kernel/camera/dl-cam/*.dat
+/kernel/camera/dl-cam/*.img
+/kernel/camera/dl-cam/.venv/
 
 # 2026-10-18 补全 dl-cam 工作区（除上面已列，剩余中间物/下载件一并 ignore；
 # 规范副本已入库 patches/waydroid-camera-64bit-20261018/）
-/dl-cam/*.br
-/dl-cam/*.list
-/dl-cam/*.tgz
-/dl-cam/*.log
-/dl-cam/*.txt
-/dl-cam/*.py
-/dl-cam/*.sh
-/dl-cam/*.cpp
-/dl-cam/*.xml
-/dl-cam/META-INF/
-/dl-cam/aidl-root/
-/dl-cam/camx/
-/dl-cam/donor/
-/dl-cam/t1/
-/dl-cam/t1s/
+/kernel/camera/dl-cam/*.br
+/kernel/camera/dl-cam/*.list
+/kernel/camera/dl-cam/*.tgz
+/kernel/camera/dl-cam/*.log
+/kernel/camera/dl-cam/*.txt
+/kernel/camera/dl-cam/*.py
+/kernel/camera/dl-cam/*.sh
+/kernel/camera/dl-cam/*.cpp
+/kernel/camera/dl-cam/*.xml
+/kernel/camera/dl-cam/META-INF/
+/kernel/camera/dl-cam/aidl-root/
+/kernel/camera/dl-cam/camx/
+/kernel/camera/dl-cam/donor/
+/kernel/camera/dl-cam/t1/
+/kernel/camera/dl-cam/t1s/
 # 2026-10-18 C5 工具链 deb（装过即可；重下方法见 patches/waydroid-camera-64bit-20261018/README.md）
 /*.deb
 
 # --- 大体积试验产物不入 git（2026-10-24：一条 2.8 GB 串口 delta 曾把 GitHub 推送打回）
 # trials 里只保留小而可读的判据；原始串口 delta/抓包按需留在磁盘，不入库。
-reports/trials/*/serial-delta.log
-reports/trials/*/*.pcap
-reports/trials/*/*.bin
+**/reports/trials/*/serial-delta.log
+**/reports/trials/*/*.pcap
+**/reports/trials/*/*.bin
 
 # ---- Gunyah 驱动代次参照集（2026-10-25）----
 # 只保留源码切片（1.3 M），排除 clone 残留与解码中间产物
-/reference/gunyah-refs/*/.git/
-/reference/gunyah-refs/**/*.b64
+**/reference/gunyah-refs/*/.git/
+**/reference/gunyah-refs/**/*.b64
 
 # 96 MiB 签名槽位镜像不入库（可重建）
 # ---- reports/artifacts/ 统一口径（2026-11-26 整理轮 T10 收敛；原 173 条逐目录规则合并为此块）----
 # 判据：artifacts 只入库「可读证据」（md/txt/清单/patch/diff/小图）。
 # 日志（.log/.out/.err）与二进制一律不入库 —— 个别需要入库的日志用 `git add -f` 显式放行。
 # 已入库的历史件保持 tracked（gitignore 不追溯）；新增件按本块判定；旧逐目录规则见 git 历史。
-reports/artifacts/**
-!reports/artifacts/
-!reports/artifacts/**/
-!reports/artifacts/**/*.md
-!reports/artifacts/**/*.txt
-!reports/artifacts/**/*.tsv
-!reports/artifacts/**/*.json
-!reports/artifacts/**/*.sha256
-!reports/artifacts/**/*.sums
-!reports/artifacts/**/*.diff
-!reports/artifacts/**/*.patch
-!reports/artifacts/**/*.dts
-!reports/artifacts/**/*.dtsi
-!reports/artifacts/**/*.c
-!reports/artifacts/**/*.h
-!reports/artifacts/**/*.sh
-!reports/artifacts/**/*.cfg
-!reports/artifacts/**/*.conf
-!reports/artifacts/**/*.ini
-!reports/artifacts/**/*.csv
-!reports/artifacts/**/*.yaml
-!reports/artifacts/**/*.yml
-!reports/artifacts/**/*.png
-!reports/artifacts/**/*.jpg
-!reports/artifacts/**/*.jpeg
-!reports/artifacts/**/*.svg
+**/reports/artifacts/**
+!**/reports/artifacts/
+!**/reports/artifacts/**/
+!**/reports/artifacts/**/*.md
+!**/reports/artifacts/**/*.txt
+!**/reports/artifacts/**/*.tsv
+!**/reports/artifacts/**/*.json
+!**/reports/artifacts/**/*.sha256
+!**/reports/artifacts/**/*.sums
+!**/reports/artifacts/**/*.diff
+!**/reports/artifacts/**/*.patch
+!**/reports/artifacts/**/*.dts
+!**/reports/artifacts/**/*.dtsi
+!**/reports/artifacts/**/*.c
+!**/reports/artifacts/**/*.h
+!**/reports/artifacts/**/*.sh
+!**/reports/artifacts/**/*.cfg
+!**/reports/artifacts/**/*.conf
+!**/reports/artifacts/**/*.ini
+!**/reports/artifacts/**/*.csv
+!**/reports/artifacts/**/*.yaml
+!**/reports/artifacts/**/*.yml
+!**/reports/artifacts/**/*.png
+!**/reports/artifacts/**/*.jpg
+!**/reports/artifacts/**/*.jpeg
+!**/reports/artifacts/**/*.svg
 # 抓取缓存（patchwork/lore 原始 JSON，可重抓）不入库 —— 放在白名单之后，最后匹配优先
-reports/artifacts/**/cache/
+**/reports/artifacts/**/cache/
 # 2026-11-03：UEFI 切断回落实验的 96 MiB boot_b 备份同样不入库（唯一账 = 该目录 SHA256SUMS.img）
 
 # EDL 只读取证件：二进制本体不入库（README + SHA256SUMS 是唯一账，33 MB 可由 SHA 对账重抓）
@@ -281,24 +268,24 @@ reports/artifacts/**/cache/
 # B17 分诊取证：patchwork/cgit 原始响应用缓存目录（9 MB，可用 artifacts/b17-20261117/fetch_pw.py 重下）
 
 # 原厂安卓资产提取树（319 MB 专有固件资产，仅本机个人使用，不再分发；scripts/android-assets-extract-20261119.py 可完全重建）
-/assets/android-20261119/
+/device/assets/android-20261119/
 
 # 相机取证单帧（MIPI RAW10 打包，前 9.5 MB / 后 15 MB；体积大且是逐位原始数据 ⇒ 只在盘上留档，不入库）
 
 # 2026-11-26 缓存搬家：可再生的大件物理位置移到 ~/elden-cache/（见 versions/cache-ledger.tsv）
 # 仓库里只留软链；下面用「无尾斜杠」形式才能匹配软链（带 / 的 pattern 只匹配真目录）
-/dl-cam/aosp
-/dl-cam/donor
-/dl-cam/gen
-/dl-cam/gen-aidl
-/dl-cam/gen-aidl-src
-/dl-cam/gen-aidl.sh
-/dl-cam/hw-interfaces
-/dl-cam/libhidl
-/dl-cam/out-cam
-/dl-cam/sysroot
-/dl-cam/vdump
-/dl-cam/vendor-cam-l1d.img
+/kernel/camera/dl-cam/aosp
+/kernel/camera/dl-cam/donor
+/kernel/camera/dl-cam/gen
+/kernel/camera/dl-cam/gen-aidl
+/kernel/camera/dl-cam/gen-aidl-src
+/kernel/camera/dl-cam/gen-aidl.sh
+/kernel/camera/dl-cam/hw-interfaces
+/kernel/camera/dl-cam/libhidl
+/kernel/camera/dl-cam/out-cam
+/kernel/camera/dl-cam/sysroot
+/kernel/camera/dl-cam/vdump
+/kernel/camera/dl-cam/vendor-cam-l1d.img
 
 # 旧会话归档（session-archive.py 产物：mv+SHA256SUMS+ROLLBACK；本机证据不入 git）
 /SESSIONS/archive/
@@ -308,7 +295,7 @@ reports/artifacts/**/cache/
 # 逐件账 mess MANIFEST-*.tsv 与 ARCHIVES.tsv 入库可查）
 /archive/pi-sessions/*.tar.zst
 # r95：deploy.sh 的设备锁（运行时产物，不入库）
-patches-userland/*/.deploy.lock
+**/patches/*/.deploy.lock
 
 # 内核工作区缓存（不入库）
 /kernel/cache/
