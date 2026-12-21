@@ -51,3 +51,10 @@
   - `upstream-gate check --kind reply --issue 31`：**rc=0 / FAIL=0 WARN=5**；receipt `receipts/20261221T0237Z-github-reply.json`
 - 投前证据：`receipts/dedup-linux-msm-hexagonrpc-20261221.json`（10 命中，attach:#31）、`receipts/flood-linux-msm-hexagonrpc-20261221.json`（prs_24h=0 comments_24h=1）
 - 本地验证：阴性对照修前 `write with '..' was not rejected: fd=1`；修后 `meson test` 5/5、aarch64 交叉 46 目标 rc=0（改动文件 0 warning）；未上机、未动设备。
+
+## 2026-12-21 13:30 CST 7eeb885 真机验证回帖
+
+- 回帖：https://github.com/linux-msm/hexagonrpc/pull/31#issuecomment-7902989428
+  - 草稿 `reply-device-verify-20261221.md`（757 B；回读 `match True`）
+  - `upstream-gate check --kind reply --issue 31`：**rc=0 / FAIL=0 WARN=4 SKIP=1**；receipt `receipts/20261221T1330Z-github-reply.json`
+- 内容：TB322FC 真机 aarch64 `test_overlay` rc=0（含 `..` 三条），fresh-boot 单次 attach NRestarts=0、7 条反例串 0、overlay 5 文件、三属性 true、accel 5 行、manifest 491/491 还原；详见 `kernel/sensors/reports/hexagonrpc-pr31-device-run-20261221.md`。

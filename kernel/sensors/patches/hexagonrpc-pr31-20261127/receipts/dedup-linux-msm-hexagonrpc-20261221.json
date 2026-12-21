@@ -1,14 +1,15 @@
 {
  "schema": "upstream-gate/dedup/1",
- "generated_at": "2026-12-21T02:36:48Z",
+ "generated_at": "2026-12-21T05:49:02Z",
  "forge": "github",
  "backend": "gh api search/issues (state=all, issues+pulls)",
  "repo": "linux-msm/hexagonrpc",
  "keywords": [
   "overlay",
-  "writable overlay",
-  "hexagonfs",
-  "apps_std_fwrite"
+  "dotdot",
+  "path traversal",
+  "hexagonrpcd",
+  "write side"
  ],
  "state": "all",
  "all_time": true,
@@ -23,11 +24,12 @@
    "title": "hexagonrpcd: serve the write side of the file service from a copy-up overlay",
    "state": "open",
    "isPullRequest": true,
-   "updatedAt": "2026-12-20T23:21:07Z",
+   "updatedAt": "2026-12-21T02:37:37Z",
    "_kw": [
     "overlay",
-    "writable overlay",
-    "hexagonfs"
+    "dotdot",
+    "hexagonrpcd",
+    "write side"
    ]
   },
   {
@@ -38,8 +40,8 @@
    "updatedAt": "2026-11-27T01:18:43Z",
    "_kw": [
     "overlay",
-    "writable overlay",
-    "hexagonfs"
+    "hexagonrpcd",
+    "write side"
    ]
   },
   {
@@ -49,7 +51,8 @@
    "isPullRequest": true,
    "updatedAt": "2026-11-27T02:28:33Z",
    "_kw": [
-    "overlay"
+    "overlay",
+    "hexagonrpcd"
    ]
   },
   {
@@ -60,9 +63,17 @@
    "updatedAt": "2026-11-06T22:17:31Z",
    "_kw": [
     "overlay",
-    "writable overlay",
-    "hexagonfs",
-    "apps_std_fwrite"
+    "hexagonrpcd"
+   ]
+  },
+  {
+   "number": 32,
+   "title": "meson.options: add option to set default hexagonrpcd root directory",
+   "state": "open",
+   "isPullRequest": true,
+   "updatedAt": "2026-12-12T22:14:18Z",
+   "_kw": [
+    "hexagonrpcd"
    ]
   },
   {
@@ -72,7 +83,7 @@
    "isPullRequest": false,
    "updatedAt": "2024-10-15T16:11:52Z",
    "_kw": [
-    "hexagonfs"
+    "hexagonrpcd"
    ]
   },
   {
@@ -82,7 +93,7 @@
    "isPullRequest": false,
    "updatedAt": "2026-04-21T15:13:07Z",
    "_kw": [
-    "hexagonfs"
+    "hexagonrpcd"
    ]
   },
   {
@@ -92,7 +103,27 @@
    "isPullRequest": true,
    "updatedAt": "2026-12-04T22:00:14Z",
    "_kw": [
-    "hexagonfs"
+    "hexagonrpcd"
+   ]
+  },
+  {
+   "number": 11,
+   "title": "Splitting interface declarations/definitions and compatibility with older FastRPC code",
+   "state": "open",
+   "isPullRequest": false,
+   "updatedAt": "2025-03-14T02:12:30Z",
+   "_kw": [
+    "hexagonrpcd"
+   ]
+  },
+  {
+   "number": 28,
+   "title": "[Retracted]",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2026-10-17T12:32:57Z",
+   "_kw": [
+    "hexagonrpcd"
    ]
   },
   {
@@ -102,7 +133,8 @@
    "isPullRequest": true,
    "updatedAt": "2026-09-21T10:34:48Z",
    "_kw": [
-    "hexagonfs"
+    "hexagonrpcd",
+    "write side"
    ]
   },
   {
@@ -112,7 +144,28 @@
    "isPullRequest": true,
    "updatedAt": "2026-09-21T09:09:52Z",
    "_kw": [
-    "hexagonfs"
+    "hexagonrpcd",
+    "write side"
+   ]
+  },
+  {
+   "number": 23,
+   "title": "Local interface sns_registry is missing",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2026-04-04T09:32:57Z",
+   "_kw": [
+    "hexagonrpcd"
+   ]
+  },
+  {
+   "number": 18,
+   "title": "data: Add systemd system services",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2025-11-21T02:10:19Z",
+   "_kw": [
+    "hexagonrpcd"
    ]
   },
   {
@@ -122,7 +175,47 @@
    "isPullRequest": true,
    "updatedAt": "2025-08-19T02:50:42Z",
    "_kw": [
-    "hexagonfs"
+    "hexagonrpcd"
+   ]
+  },
+  {
+   "number": 10,
+   "title": "Support for FastRPC shell and dynamically loaded remote interfaces",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2025-05-09T23:37:21Z",
+   "_kw": [
+    "hexagonrpcd"
+   ]
+  },
+  {
+   "number": 3,
+   "title": "Add man page for hexagonrpcd",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2024-10-21T23:09:45Z",
+   "_kw": [
+    "hexagonrpcd"
+   ]
+  },
+  {
+   "number": 9,
+   "title": "Error when trying to execute with sdm845 phone",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2024-11-25T18:10:10Z",
+   "_kw": [
+    "hexagonrpcd"
+   ]
+  },
+  {
+   "number": 4,
+   "title": "Suport rootfs targeting multiple devices",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2024-11-09T13:21:26Z",
+   "_kw": [
+    "hexagonrpcd"
    ]
   }
  ],

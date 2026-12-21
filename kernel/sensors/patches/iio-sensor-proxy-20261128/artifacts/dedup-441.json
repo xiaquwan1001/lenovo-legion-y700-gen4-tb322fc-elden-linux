@@ -1,0 +1,17 @@
+{
+ "schema": "upstream-gate/dedup/1",
+ "generated_at": "2026-12-21T05:55:00Z",
+ "forge": "gitlab",
+ "backend": "glab api projects/5287/issues?search=...&state=all",
+ "repo": "hadess/iio-sensor-proxy",
+ "keywords": ["SSC", "spins", "SIGSEGV", "Claim", "proximity", "busy loop"],
+ "state": "all",
+ "all_time": true,
+ "scope": ["issues", "pulls", "branches"],
+ "hits": [
+  {"number": 441, "title": "SSC backend: Claim() during startup discovery crashes/hangs daemon (NULL delayed array / device)", "state": "opened", "isPullRequest": false, "updatedAt": "2026-12-15T00:00:00Z", "_kw": ["SSC", "spins", "Claim", "proximity"]},
+  {"number": 437, "title": "[patch] Fix for race condition affecting SSC-backed sensors and early claims", "state": "opened", "isPullRequest": false, "updatedAt": "2026-08-12T00:00:00Z", "_kw": ["SSC", "Claim"]}
+ ],
+ "branches_scanned": true,
+ "branch_hits": [{"name": "github/fork/agx/proximity", "kw": ["proximity"]}]
+}
