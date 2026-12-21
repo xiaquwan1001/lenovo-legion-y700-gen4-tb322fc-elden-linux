@@ -22,7 +22,9 @@ VER=${VER:-0.58.0}
 DEBVER=${DEBVER:-0.58.0-1}
 SUITE=${SUITE:-sid}
 REPO=$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
-PATCH=$REPO/patches-userland/upstream/0001-monitor-keep-power-save-state-consistent.patch
+# 补丁源：单个 .patch 或一个系列目录（按文件名序全套）。phosh !2005 现形（原单枚
+# 0001-monitor-keep-power-save-state-consistent.patch 已不在）：phosh/drafts/phosh-2005-review-20261218/
+PATCH=${PATCH:-$REPO/phosh/drafts/phosh-2005-review-20261218}
 STAMP=$(date +%Y%m%d)
 OUT=$REPO/device/out/phosh-arm64-$STAMP
 WORK=$REPO/kernel/cache/build/phosh-src-$VER
@@ -31,7 +33,13 @@ SRC_CACHE=${SRC_CACHE:-/opt/elden/arm64-sid/build-phosh}
 
 say() { printf '\n=== %s\n' "$*"; }
 [ "$(id -u)" = 0 ] || { echo "需要 root（chroot 构建）：sudo bash $0" >&2; exit 1; }
-[ -f "$PATCH" ] || { echo "缺补丁：$PATCH" >&2; exit 1; }
+PATCHES=()
+if [ -d "$PATCH" ]; then
+  while IFS= read -r p; do PATCHES+=("$p"); done < <(ls -1 "$PATCH"/*.patch 2>/dev/null | sort)
+else
+  PATCHES=("$PATCH")
+fi
+[ "${#PATCHES[@]}" -gt 0 ] && [ -f "${PATCHES[0]}" ] || { echo "缺补丁：$PATCH" >&2; exit 1; }
 
 say "1/6 取源码（USTC Debian pool）"
 mkdir -p "$WORK"; cd "$WORK"
@@ -77,7 +85,11 @@ mkdir -p "$D"
 rsync -a --delete "$WORK/$SRC_TREE/" "$D/phosh/"
 [ -d "$WORK/debian-x/debian" ] && SRC_DEB="$WORK/debian-x/debian/" || SRC_DEB="$WORK/debian-x/"
 rsync -a --delete "$SRC_DEB" "$D/debian/"
-cp "$PATCH" "$D/0001-powermode.patch"
+cp_count=0
+for p in "${PATCHES[@]}"; do
+  cp_count=$((cp_count + 1))
+  cp "$p" "$D/$(printf '%04d' "$cp_count")-powermode.patch"
+done
 chroot "$CHROOT_DIR" /bin/sh -c "
   set -e
   cd /$SRCDIR/phosh
@@ -85,7 +97,7 @@ chroot "$CHROOT_DIR" /bin/sh -c "
   if [ -f ../debian/patches/Apply-upstream-patches.patch ]; then
     patch -p1 -l < ../debian/patches/Apply-upstream-patches.patch
   fi
-  patch -p1 -l < ../0001-powermode.patch
+  for f in ../0*-powermode.patch; do patch -p1 -l < "\$f"; done
 "
 
 say "4/6 meson 配置（不建 introspection/vapi，只要能跑）"

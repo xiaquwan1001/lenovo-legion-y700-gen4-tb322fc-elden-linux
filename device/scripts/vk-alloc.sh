@@ -9,7 +9,7 @@
 #   是项目特产，原生没有 ⇒ 只把这半留成独立入口。
 #
 # usage:
-#   device/scripts/vk-alloc.sh install              # 指向本仓 .githooks（幂等）+ 内核树同样装 commit-msg
+#   device/scripts/vk-alloc.sh install              # 安装提交钩子（.githooks 已退役，缺则明确 SKIP；见下）+ 建台账
 #   device/scripts/vk-alloc.sh alloc [lane] [note]  # 原子保留下一个 vkN（flock），打印 `vk<N>`
 #
 # Env: KERNEL_REPO（默认 <main>/geekidos-linux）
@@ -28,13 +28,24 @@ die() { echo "vk-alloc.sh: $*" >&2; exit 1; }
 cmd_install() {
 	mkdir -p "$ROOT/kernel/build/versions" "$LANES"
 	[ -f "$REGISTRY" ] || printf '# vk-registry.tsv — global monotonic version ledger (SSOT for vkN)\n# vk\tlane\tdate\tnote\n' > "$REGISTRY"
-	# absolute path: relative hooksPath breaks inside linked worktrees (resolves to worktree root)
-	git -C "$ROOT" config core.hooksPath "$ROOT/.githooks"
-	echo "[vk] main repo core.hooksPath=$ROOT/.githooks"
-	if [ -d "$KERNEL_REPO/.git" ]; then
-		cp "$ROOT/.githooks/commit-msg" "$KERNEL_REPO/.git/hooks/commit-msg"
-		chmod +x "$KERNEL_REPO/.git/hooks/commit-msg"
-		echo "[vk] kernel commit-msg hook installed"
+	# 绝对路径：相对 hooksPath 在 linked worktree 里会解到 worktree 根
+	# 2026-12-21：`.githooks/` 已随分仓移出仓库（备份 = ~/backup/y700-meta-20261221/.githooks），
+	# 其 pre-commit 依赖的 `scripts/check-doctor.sh` 也已不在 ⇒ 钩子链路退役；缺目录时
+	# **明确 SKIP**（不静默假成功，不把 core.hooksPath 指到空目录）。
+	if [ -d "$ROOT/.githooks" ]; then
+		git -C "$ROOT" config core.hooksPath "$ROOT/.githooks"
+		echo "[vk] main repo core.hooksPath=$ROOT/.githooks"
+		if [ -d "$KERNEL_REPO/.git" ]; then
+			cp "$ROOT/.githooks/commit-msg" "$KERNEL_REPO/.git/hooks/commit-msg"
+			chmod +x "$KERNEL_REPO/.git/hooks/commit-msg"
+			echo "[vk] kernel commit-msg hook installed"
+		fi
+	else
+		echo "[vk] SKIP hooks：$ROOT/.githooks 不在盘（2026-12-21 分仓已退役，原件在 ~/backup/y700-meta-20261221/.githooks）" >&2
+		cur=$(git -C "$ROOT" config --get core.hooksPath 2>/dev/null || true)
+		if [ -n "$cur" ] && [ ! -d "$cur" ] && [ ! -d "$ROOT/$cur" ]; then
+			echo "[vk] 注意：core.hooksPath=$cur 指向不存在的目录（git 静默不加载钩子；建议 git config --unset core.hooksPath）" >&2
+		fi
 	fi
 	echo "[vk] registry: $REGISTRY"
 }

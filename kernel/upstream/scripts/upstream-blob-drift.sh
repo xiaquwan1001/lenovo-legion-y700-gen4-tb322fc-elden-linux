@@ -29,7 +29,8 @@
 #   kernel/upstream/scripts/upstream-blob-drift.sh --self-test
 #
 #   --check
-#     默认扫 patches/upstream/ 下所有含 index 记录的系列目录；`--series` 可多次给，
+#     默认扫各主题 drafts/ 下所有含 index 记录的系列目录（分仓后旧 patches/upstream/ 已拆到
+#     <topic>/drafts/<系列>/ 与 <topic>/drafts/upstream/<系列>/；SERIES_ROOTS 可显式覆盖）；`--series` 可多次给，
 #     给定时只跑这几枚（在飞清单由 TASKS/UPSTREAM.md 台账维护，本脚本不猜「在飞」）。
 #     输出：首行表头 + 每（系列, 文件）一行 tsv
 #       series <TAB> file <TAB> tree_ref <TAB> recorded <TAB> current <TAB> verdict
@@ -61,7 +62,18 @@ set -uo pipefail
 
 SELF="$(readlink -f "$0")"
 ROOT="$(cd "$(dirname "$SELF")/../../.." && pwd)"
-SERIES_ROOT="$ROOT/patches/upstream"
+# 分仓后上游系列散在各主题 drafts/ 下（18 个根）⇒ 系列根是多根的；`SERIES_ROOTS`
+# （空格/冒号分隔）可覆盖默认发现。
+series_roots() {
+	if [ -n "${SERIES_ROOTS:-}" ]; then
+		printf '%s' "$SERIES_ROOTS" | tr ':' ' ' | tr ' ' '\n' | sed '/^$/d'
+		return 0
+	fi
+	local d
+	for d in "$ROOT"/*/drafts "$ROOT"/kernel/*/drafts; do
+		[ -d "$d" ] && printf '%s\n' "$d"
+	done
+}
 
 # cgit 树表：tree 名 -> 仓库 URL。只收本项目实际用到的树（12-03 报告 §R0–R12 出现过的那几棵）。
 # `drm-misc` = gitlab `-/raw`，URL 必须带仓库段 `/drm/misc/kernel/-/raw`：少写 `kernel`
@@ -411,33 +423,37 @@ emit_row() {
 
 # ---------------------------------------------------------------- --check
 
-# 系列标签：仓内目录用相对 $SERIES_ROOT 的路径（depth=2 的不然会跟同名件串台），
+# 系列标签：仓内目录用相对 $ROOT 的路径（同名系列不串台；`drafts/upstream/<名>` 两层也保留），
 # 仓外（--series 指到 /tmp 之类）用 basename。
 series_label() {
 	case "$1" in
-		"$SERIES_ROOT"/*) printf '%s\n' "${1#"$SERIES_ROOT"/}" ;;
-		*)                printf '%s\n' "$(basename "$1")" ;;
+		"$ROOT"/*) printf '%s\n' "${1#"$ROOT"/}" ;;
+		*)         printf '%s\n' "$(basename "$1")" ;;
 	esac
 }
 
 collect_series() {
-	local d
+	local d r seen=" "
 	if [ "${#EXPLICIT_SERIES[@]}" -gt 0 ]; then
 		for d in "${EXPLICIT_SERIES[@]}"; do
 			[ -d "$d" ] || die_env "--series 给的目录不存在: $d"
 			SERIES_LIST+=("$(readlink -f "$d")")
-		done
+			done
 		return 0
 	fi
-	[ -d "$SERIES_ROOT" ] || die_env "系列根目录不存在: $SERIES_ROOT"
-	# 深度 1 与 2 两层都算：`rebase-20261201/<件>/` 这种「重做备料」目录里的补丁才是现役
-	# 副本（12-03 报告 §R1/§R15 就是按这套副本核的），只扫 depth=1 会把它整批漏掉。
-	# 只收「真有 *.patch 或 BASELINE.tsv」的目录，空壳目录（只剩 README 的存根）不算系列。
-	while IFS= read -r d; do
-		if [ -n "$(find "$d" -maxdepth 1 \( -name '*.patch' -o -name 'BASELINE.tsv' \) -print -quit)" ]; then
-			SERIES_LIST+=("$d")
-		fi
-	done < <(find "$SERIES_ROOT" -mindepth 1 -maxdepth 2 -type d | sort)
+	# 深度 1 与 2 两层都算：`<topic>/drafts/upstream/<系列>/` 这种嵌套里的补丁才是现役副本，
+	# 只扫 depth=1 会把它整批漏掉。只收「真有 *.patch 或 BASELINE.tsv」的目录：空壳不算系列。
+	while IFS= read -r r; do
+		[ -n "$r" ] || continue
+		while IFS= read -r d; do
+			case "$seen" in *" $d "*) continue ;; esac
+			seen="$seen$d "
+			if [ -n "$(find "$d" -maxdepth 1 \( -name '*.patch' -o -name 'BASELINE.tsv' \) -print -quit)" ]; then
+				SERIES_LIST+=("$d")
+			fi
+		done < <(find "$r" -mindepth 1 -maxdepth 2 -type d | sort)
+	done < <(series_roots)
+	[ "${#SERIES_LIST[@]}" -gt 0 ] || die_env "系列根下没有找到任何系列目录（找过的根: $(series_roots | paste -sd '、' -)）"
 }
 
 check() {
@@ -446,7 +462,7 @@ check() {
 	mkdir -p "$DOWNLOAD_DIR"
 	hr
 	say "上游件基线漂移门（recorded vs 目标树当前 blob）"
-	say " 系列根: $SERIES_ROOT   默认树: $DEFAULT_TREE   总超时: ${MAX_SECONDS}s"
+	say " 系列根: $(series_roots | paste -sd '、' -)   默认树: $DEFAULT_TREE   总超时: ${MAX_SECONDS}s"
 	hr
 	tsv "$(printf 'series\tfile\ttree_ref\trecorded\tcurrent\tverdict')"
 	local d name n_rec=0

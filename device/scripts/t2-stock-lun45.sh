@@ -4,7 +4,7 @@
 #   入口；它是 2026-11-17/18 那次**真恢复成功**的现场驱动程序（不可重建的一次性经验）。
 #   ❗ 再启用硬约束（qdl 全 LUN 覆写是全仓最高危动作之一）：必须先过 `device/scripts/rawprogram-preflight.py`
 #   + 写前六 LUN GPT dump（本件的 `-R`/rc 判据只解决会话生命周期，**不**解决「拿错包/拿错单元」）。
-#     旧日志 = reports/artifacts/bl-stuck-20261118/flash/T2.log；坑见 PITFALLS #674/#675。
+#     旧日志 = device/reports/artifacts/bl-stuck-20261118/flash/T2.log；坑见 PITFALLS #674/#675。
 #
 # T2: 按 LUN 刷原厂（LUN4 全套 + LUN0 全套），日志到 artifacts/bl-stuck-20261118/flash/T2.log
 # 由 agent 2026-11-17 19:4x 驱动；用户口径「先做前两步，只有推到 T3 全量线刷才告知用户」。
@@ -21,7 +21,7 @@ SER=${SER:-HA2EXB0E}
 PKG=$HOME/y700-elden/device/backup/official-rom-15.10.259
 L=$HOME/y700-elden/device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf
 Q=$HOME/edl/qdl/build/qdl
-O=/home/xuqianhui/y700-elden/reports/artifacts/bl-stuck-20261118/flash
+O=/home/xuqianhui/y700-elden/device/reports/artifacts/bl-stuck-20261118/flash
 LOG=$O/T2.log
 say() { echo "[$(date +%H:%M:%S)] $*" | tee -a "$LOG"; }
 

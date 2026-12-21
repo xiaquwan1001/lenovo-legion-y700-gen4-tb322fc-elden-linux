@@ -15,7 +15,7 @@
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 MAIN=${GESTURE_APK_FLOWS_MAIN:-$HERE/gesture-apk-flows.sh}
-REAL_APK_TOOL=${APK_INSTALL_TOOL:-$HERE/../tools/apk-install/apk_install.py}
+REAL_APK_TOOL=${APK_INSTALL_TOOL:-$HERE/../../device/scripts/tools/apk-install/apk_install.py}
 [ -f "$MAIN" ] || { echo "gesture-apk-flows-selftest: 缺 $MAIN" >&2; exit 2; }
 [ -f "$REAL_APK_TOOL" ] || { echo "gesture-apk-flows-selftest: 缺 $REAL_APK_TOOL" >&2; exit 2; }
 

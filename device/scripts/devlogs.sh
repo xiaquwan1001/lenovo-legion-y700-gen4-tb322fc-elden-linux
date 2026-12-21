@@ -50,17 +50,17 @@ cmd_pull() {
 	out="device/logs/devlogs-${tag}-${ts}"
 	mkdir -p "$out"
 	echo "[devlogs] -> $out"
-	if ! _remote_snapshot >"$device/out/device-snapshot.txt" 2>"$device/out/ssh.err"; then
-		echo "[devlogs] SSH snapshot failed:"; cat "$device/out/ssh.err" >&2; return 1
+	if ! _remote_snapshot >"$out/device-snapshot.txt" 2>"$out/ssh.err"; then
+		echo "[devlogs] SSH snapshot failed:"; cat "$out/ssh.err" >&2; return 1
 	fi
 	# Split out the big ones for convenience.
-	awk '/^### dmesg$/{f=1;next} /^### /{f=0} f' "$device/out/device-snapshot.txt" >"$device/out/dmesg.txt"
-	grep -E '^### (uname|uptime|boot_id|power/state|power/mem_sleep)$' -A1 "$device/out/device-snapshot.txt" >"$device/out/summary.txt"
+	awk '/^### dmesg$/{f=1;next} /^### /{f=0} f' "$out/device-snapshot.txt" >"$out/dmesg.txt"
+	grep -E '^### (uname|uptime|boot_id|power/state|power/mem_sleep)$' -A1 "$out/device-snapshot.txt" >"$out/summary.txt"
 	# Raw phosh/elogind, extracted from the snapshot.
-	sed -n '/^### \/run\/phosh\.log$/,/^### \/run\//p' "$device/out/device-snapshot.txt" | sed '$d' >"$device/out/phosh.log"
-	sed -n '/^### \/run\/elogind\.log$/,/^### \/run\//p' "$device/out/device-snapshot.txt" | sed '$d' >"$device/out/elogind.log"
-	printf 'boot_id:  '; sed -n '/^### boot_id$/{n;p}' "$device/out/summary.txt"
-	printf 'dmesg:    '; wc -l <"$device/out/dmesg.txt"; printf 'phosh:    '; wc -l <"$device/out/phosh.log"
+	sed -n '/^### \/run\/phosh\.log$/,/^### \/run\//p' "$out/device-snapshot.txt" | sed '$d' >"$out/phosh.log"
+	sed -n '/^### \/run\/elogind\.log$/,/^### \/run\//p' "$out/device-snapshot.txt" | sed '$d' >"$out/elogind.log"
+	printf 'boot_id:  '; sed -n '/^### boot_id$/{n;p}' "$out/summary.txt"
+	printf 'dmesg:    '; wc -l <"$out/dmesg.txt"; printf 'phosh:    '; wc -l <"$out/phosh.log"
 }
 
 cmd_pstore() {

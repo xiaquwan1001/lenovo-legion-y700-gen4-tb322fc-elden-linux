@@ -50,17 +50,17 @@ src	.gitignore	track	版本控制边界
 #   git clone --filter=blob:none backup/git-slim-20261113/geekidos-all-20261113.bundle geekidos-linux
 #   git -C geekidos-linux remote add torvalds https://github.com/GEEKiDoS/linux   # pristine 历史按需取 blob
 #   ln -sfn geekidos-linux linux
-cache	build/	ignore	内核构建树（物理 = `~/elden-cache/build/`；可再生：源码+config 重编 ~30–60 min；2026-11-26 搬出仓库，见 versions/cache-ledger.tsv）
-cache	geekidos-linux/	ignore	上游 GEEKiDoS/linux 源树（物理 = `~/elden-cache/src/geekidos-linux`；同机可共享的只读克隆；恢复配方见本文件表头；供 vk 版本账/DTB 指纹反查，构建用 build/）
+cache	kernel/cache/build/	ignore	内核构建树（物理 = `~/y700-elden/kernel/cache/build/`；可再生：源码+config 重编 ~30–60 min；2026-12-21 分仓后已落 kernel/cache，见 kernel/build/versions/cache-ledger.tsv）
+cache	kernel/cache/src/geekidos-linux/	ignore	上游 GEEKiDoS/linux 源树（物理 = `~/y700-elden/kernel/cache/src/geekidos-linux`；同机可共享的只读克隆；供 vk 版本账/DTB 指纹反查，构建用 kernel/cache/build/）
 work	linux	ignore	软链 linux -> geekidos-linux（git 化约定，勿入库）
 work	out/	ignore	构建产物（*.manifest 入库）
 work	logs/	ignore	串口/构建/agent 日志
 work	runs/	ignore	lane 实跑回执工作区（2026-11-20 起：runs/<lane>/ = REPORT.md + 原始日志/取证件；与 logs/ 同类工作区，大件不入库，需要入库的结论写进 reports/ 或 patches/ 同名 runs/）
 work	bootslot-b/	ignore	自签 b 槽包（含 avb 私钥，禁止入库）
 work	env-pass/	ignore	过环境里程碑件
-cache	dl-cam/	ignore	相机 provider 交叉编译工作区（物理大件 = `~/elden-cache/src/dl-cam/`，仓库内只保留 231 个纳管源件 + 12 条软链；见 versions/cache-ledger.tsv）
+cache	kernel/camera/dl-cam/	ignore	相机 provider 交叉编译工作区（物理大件 = `~/elden-cache/src/dl-cam/`，仓库内只保留 231 个纳管源件 + 12 条软链；见 kernel/build/versions/cache-ledger.tsv）
 work	wt/	ignore	lane git worktree（scripts/lane.sh WT_ROOT）
-cache	external/	ignore	外部构建工作区/第三方克隆（物理 = `~/elden-cache/src/external`；跨项目可共享；$HOME 的 LTBox/alpine-sysroot/aosp-vndk33/ext-repos/lc-cross/mesa-out/phoc-work 七条软链指向此处的子目录）
-cache	Y700-elden-linux/	ignore	旧迭代上游 clone（物理 = `~/elden-cache/src/Y700-elden-linux`；可删，重取即可）
+cache	kernel/cache/src/external/	ignore	外部构建工作区/第三方克隆（物理 = `~/y700-elden/kernel/cache/src/external`；跨项目可共享；$HOME 的 LTBox/alpine-sysroot/aosp-vndk33/ext-repos/lc-cross/mesa-out/phoc-work 七条软链指向此处的子目录）
+cache	kernel/cache/src/Y700-elden-linux/	ignore	旧迭代上游 clone（物理 = `~/y700-elden/kernel/cache/src/Y700-elden-linux`；可删，重取即可）
 ai	.pi/	track	AI 大脑：行为规范/并发/编排/技能/记忆/会话（规则见 AGENTS.md §6）
 src	kernel/	track	内核相关全集：patches/ = 内核补丁/config（原 patches/ 迁入，旧路径 symlink 兼容）；cache/、tmp/ 项目内忽略

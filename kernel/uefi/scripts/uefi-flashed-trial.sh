@@ -75,7 +75,7 @@ IMG=$(cd "$(dirname "$IMG")" && pwd)/$(basename "$IMG")
 IMGSHA=$(sha_direct "$IMG") || exit 90
 [ -n "$IMGSHA" ] || { echo "REFUSE: $IMG 读不到 sha（O_DIRECT 硬门）" >&2; exit 90; }
 IMGSZ=$(stat -c %s "$IMG")
-OUTDIR=${OUTDIR:-$ROOT/reports/artifacts/uefi-flashed-$(date +%Y%m%d-%H%M%S)-$LABEL}
+OUTDIR=${OUTDIR:-$ROOT/kernel/uefi/reports/artifacts/uefi-flashed-$(date +%Y%m%d-%H%M%S)-$LABEL}
 mkdir -p "$OUTDIR"
 LOG=$OUTDIR/run.log
 exec > >( exec 9>&-; tee -a "$LOG" ) 2>&1
@@ -221,7 +221,7 @@ case "$PART" in
 	esac
 
 say "== [0/6] 设备健康门（slot 属性留档；失败路径也进日志）"
-bash "$ROOT/scripts/trial.sh" gate --slot "${PART#boot_}" 2>&1 | tee "$OUTDIR/gate-pre.txt" | tail -3
+bash "$ROOT/device/scripts/trial.sh" gate --slot "${PART#boot_}" 2>&1 | tee "$OUTDIR/gate-pre.txt" | tail -3
 
 say "== [1/6] 前置态（Linux 侧只读）"
 ensure_slot_attr

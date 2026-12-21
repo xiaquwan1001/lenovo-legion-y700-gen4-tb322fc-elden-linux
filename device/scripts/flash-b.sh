@@ -52,7 +52,7 @@ done
 [ -n "$IN" ] || { echo "usage: $0 <in.img> [--reboot]" >&2; exit 1; }
 
 echo "[flash-b] signing $IN"
-./scripts/sign-boot-b.sh "$IN" >/dev/null
+./device/scripts/sign-boot-b.sh "$IN" >/dev/null
 # #513 硬门：本地件身份不吃 buffered 读（拿不到 O_DIRECT 直接 rc=90，不冒险刷）
 SHA=$(sha_direct device/bootslot-b/boot_b.img) || exit 90
 [ -n "$SHA" ] || { echo "[flash-b] 读不到 device/bootslot-b/boot_b.img 的 sha（O_DIRECT 硬门）" >&2; exit 1; }

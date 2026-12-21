@@ -91,7 +91,7 @@ WT_ROOT="${GATE_PURE_WT_ROOT:-$ACTIVE_DIR}"              # 树根（默认 activ
 WORK_ROOT="${GATE_PURE_WORK_ROOT:-$TREES_ROOT/gate-pure}" # obj/日志（不是 worktree，不占 active/）
 # tree-lease：树根 = active/ 时建树/收尾都走租约（owner=y700-elden:gate-board-dts-pure）。
 # TTL 0 = 不自动回收（--keep 的缓存树跨轮复用）；不 keep 时 cleanup 会 release。
-TREE_LEASE="${GATE_PURE_TREE_LEASE:-$ROOT/scripts/tree-lease.sh}"
+TREE_LEASE="${GATE_PURE_TREE_LEASE:-$ROOT/kernel/build/scripts/tree-lease.sh}"
 LEASE_TTL="${GATE_PURE_LEASE_TTL:-0}"
 LEASE_ID=""
 TSV="${GATE_PURE_TSV:-$ROOT/kernel/dts/versions/dt-pure-upstream-baseline.tsv}"
@@ -281,7 +281,7 @@ setup_worktree() {
 		git -C "$TREE" worktree prune >/dev/null 2>&1 || true
 		if lease_ready; then
 			say " worktree: tree-lease take $tag（新建 $WT）"
-			lease_take "$tag" || die_env "tree-lease take 失败（tag=$tag，看 scripts/tree-lease.sh list）"
+			lease_take "$tag" || die_env "tree-lease take 失败（tag=$tag，看 kernel/build/scripts/tree-lease.sh list）"
 		else
 			say " worktree: 新建 $WT（树根不在 active/ ⇒ 不登记租约）"
 			timeout -k 10 900 git -C "$TREE" worktree add --detach "$WT" HEAD \

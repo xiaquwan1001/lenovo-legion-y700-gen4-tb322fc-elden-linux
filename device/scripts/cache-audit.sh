@@ -8,7 +8,8 @@
 #
 # 判据（--check，任一 FAIL 即 rc=1）：
 #   * 每个 `path` 在仓库里存在（`-e`，含软链）；
-#   * physical 以 `~/` 开头时，软链必须解析到该路径（`readlink -f` 比对）；
+#   * physical 以 `~/` 开头时，软链必须解析到该路径（`readlink -f` 比对；旧名 `~/elden-cache/*`、
+#     现名 `~/y700-elden/kernel/cache/*` 与仓库外盘如 `~/backup/.../.pi/sessions` 同一口径）；
 #   * physical = `仓库内` 的条目必须**不是**软链；
 #   * 台账里出现、但仓库顶层没有的 path ⇒ FAIL；仓库顶层的 `cache` zone 条目未登记 ⇒ FAIL。
 #
@@ -56,7 +57,7 @@ while IFS=$'\t' read -r p ph cl sz rg sh nt; do
 		echo "FAIL: 台账登记但磁盘不存在：$p"; fail=1; continue
 	fi
 	case "$ph" in
-	'~/y700-elden/kernel/cache/'*)
+	'~/'*)
 		want="$HOME/${ph#\~/}"; want=${want%/}
 		got=$(readlink -f "$pc" 2>/dev/null)
 		if [ "$got" != "$want" ]; then

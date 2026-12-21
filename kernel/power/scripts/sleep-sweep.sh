@@ -42,9 +42,11 @@ printf '%s\n' $CONF > /tmp/sleepsweep.conf
 S 'cat > /etc/modules-load.d/camera.conf' < /tmp/sleepsweep.conf
 
 # ---- 前置健康门（PITFALLS #152）：succ=0 时每次真开机倒计时 → 先止血 -------
-TS="$(dirname "$0")/trial.sh"
+TS="${TRIAL_SH:-$(cd "$(dirname "$0")/../../.." && pwd)/device/scripts/trial.sh}"
 if [ -x "$TS" ]; then
 	bash "$TS" gate --fix || echo "[sleep-sweep] ⚠️ 槽位门返回非 0，继续但风险自负" >&2
+else
+	echo "[sleep-sweep] ⚠️ 缺设备健康门：$TS（不静默跳过，先确认 trial.sh 在盘）" >&2
 fi
 RUNKV=$(S 'uname -r' | tr -d '\r')
 

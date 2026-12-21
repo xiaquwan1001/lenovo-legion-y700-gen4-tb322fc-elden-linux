@@ -153,12 +153,12 @@ if [ -n "$GEN" ]; then
 	# 重建分支永远进不去，随后只会报「变体目录不存在」（PITFALLS #590 同族：错模式静默）。
 	# 现在 --rebuild 时**不**预置 BUILD_DIR，让 build_variant() 去重建。
 	if [ "${REBUILD:-0}" != 1 ]; then
-		[ -n "${BUILD_DIR:-}" ] || BUILD_DIR=$ROOT/reports/artifacts/$_bd
+		[ -n "${BUILD_DIR:-}" ] || BUILD_DIR=$ROOT/kernel/uefi/reports/artifacts/$_bd
 	fi
 	[ -n "$_kept" ] && { [ -n "${KEPT_EXPLICIT:-}" ] || KEPT=$ROOT/$_kept; }
 	# 无指纹的代次：清掉可能残留的 p7 指纹，否则会拿 p7 件去比而误报 FAIL
 	[ -z "$_kept" ] && [ -z "${KEPT_EXPLICIT:-}" ] && KEPT=/dev/null
-	[ -n "${BUILD_ARCHIVE:-}" ] || BUILD_ARCHIVE=$ROOT/reports/artifacts/$_bd
+	[ -n "${BUILD_ARCHIVE:-}" ] || BUILD_ARCHIVE=$ROOT/kernel/uefi/reports/artifacts/$_bd
 	# 2026-11-10R70：`_out` 此前**从未**被用上，`--gen p69` 的件默默落进 `device/out/r21-sbstop/`（p7 目录），
 	# 与 `p7-*` 件混在一起（错模式静默，PITFALLS #590 同族）。现在默认按世代分目录。
 	[ -n "${OUTDIR_EXPLICIT:-}" ] || OUTDIR=$ROOT/device/out/$_out
@@ -187,8 +187,8 @@ build_variant() {
 	note "构建变体 → $out"
 	# 注意：uefi-build-variant.sh 自己会往 stdout 打 sha256 清单 ⇒ 必须改道 stderr，
 	# 否则 build_variant 的「回传路径」会被污染（2026-11-06 实测踩到，见 PITFALLS #520 同族问题）。
-	bash "$ROOT/kernel/uefi/scripts/uefi-build-variant.sh" "$out" "${args[@]}" --clean >&2 || die "构建失败（见 $device/out/build.log）"
-	[ -f "$device/out/SM8750_EFI.fd" ] || die "构建无产物 SM8750_EFI.fd"
+	bash "$ROOT/kernel/uefi/scripts/uefi-build-variant.sh" "$out" "${args[@]}" --clean >&2 || die "构建失败（见 $out/build.log）"
+	[ -f "$out/SM8750_EFI.fd" ] || die "构建无产物 SM8750_EFI.fd"
 	BUILT_DIR=$out
 }
 
@@ -202,10 +202,10 @@ repack_preamble() {
 	# 未给且默认件不存在时自动退回「上一代 preamble」（同基座、only-kernel-differs 断言会替我们把关）。
 	if [ -n "${REPACK_BASE:-}" ]; then
 		extra+=(--base "$REPACK_BASE")
-	elif [ ! -f "$ROOT/reports/artifacts/uefi-posctrl-20261103/boot_b-live.img" ]; then
+	elif [ ! -f "$ROOT/kernel/uefi/reports/artifacts/uefi-posctrl-20261103/boot_b-live.img" ]; then
 		local fb
 		fb=$ROOT/device/out/r21-sbstop-p61/uefi-preamble61-r1.img
-		[ -f "$fb" ] || fb=$(ls -1 "$ROOT"/out/r21-sbstop-p*/uefi-preamble*-r1.img 2>/dev/null | sort -V | tail -1)
+		[ -f "$fb" ] || fb=$(ls -1 "$ROOT"/device/out/r21-sbstop-p*/uefi-preamble*-r1.img 2>/dev/null | sort -V | tail -1)
 		[ -n "$fb" ] || die "repack 缺 --base：默认 boot_b-live.img 不存在，且 device/out/ 下没有可用的 preamble 件（设 REPACK_BASE=…）"
 		note "repack --base 退回上一代件：$fb"
 		extra+=(--base "$fb")

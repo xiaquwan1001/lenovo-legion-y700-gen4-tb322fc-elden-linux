@@ -19,7 +19,7 @@ set -euo pipefail
 
 REPO=${REPO:-$HOME/y700-elden/kernel/cache/build/uefi-woa-prep/repos/7-mu-lenovo}
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
-ART=$ROOT/reports/artifacts
+ART=$ROOT/kernel/uefi/reports/artifacts
 UEFI_BASE=${UEFI_BASE:-0xff300000}
 UEFI_SIZE=${UEFI_SIZE:-0x400000}
 

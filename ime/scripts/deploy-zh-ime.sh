@@ -18,7 +18,7 @@
 # 用法：bash ime/scripts/deploy-zh-ime.sh [--no-verify]
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-SRC=${SRC:-$HERE/../patches-userland/zh-ime}
+SRC=${SRC:-$HERE/../patches/zh-ime}
 TAB=${TAB:-root@192.168.7.1}
 VERIFY=1
 [ "${1:-}" = "--no-verify" ] && VERIFY=0

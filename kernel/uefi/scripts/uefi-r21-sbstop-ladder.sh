@@ -76,7 +76,7 @@ die()  { echo "[$(date +%H:%M:%S)] FATAL: $*" >&2; exit 1; }
 SRC=$(cd "$(dirname "$SRC")" && pwd)/$(basename "$SRC")
 SRC_SHA=$(sha256sum "$SRC" | awk '{print $1}')
 
-OUTDIR=${OUTDIR:-$ROOT/reports/artifacts/uefi-r21-sbstop-$(date +%Y%m%dT%H%M%SZ)}
+OUTDIR=${OUTDIR:-$ROOT/kernel/uefi/reports/artifacts/uefi-r21-sbstop-$(date +%Y%m%dT%H%M%SZ)}
 # 镜像（67 MB/件）落 device/out/（.gitignore，按 out 归档策略管理）；记录/判据落 reports/artifacts（入库）
 # 变体镜像放 device/out/ 的**子目录**：`vk-identity.py` 扫的是 `device/out/*.img`，顶层放 UEFI 实验件会把
 # kernel/build/versions/vk-kernel-identity.tsv 判成过期（check-doctor §5d FAIL）。子目录不进该 glob。

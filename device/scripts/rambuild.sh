@@ -20,7 +20,7 @@
 #
 # Env：ROOT RAM_ROOT KREPO JOBS MIN_AVAIL_GIB RAMBUILD_LEASE_ROOT RAMBUILD_LEASE_TTL
 #
-# 树一律经 scripts/tree-lease.sh 登记（owner=elden:rambuild，收尾见 lease_free），不再裸
+# 树一律经 kernel/build/scripts/tree-lease.sh 登记（owner=elden:rambuild，收尾见 lease_free），不再裸
 # `git worktree add`。树根**留在 RAM_ROOT**（本脚本要的就是 tmpfs 树，不搬去
 # ~/y700-elden/kernel/cache/trees/active/），租约根随树根 ⇒ 树与租约同生灭；换根 = RAMBUILD_LEASE_ROOT。
 set -euo pipefail
@@ -34,7 +34,7 @@ unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY \
 ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
 RAM_ROOT=${RAM_ROOT:-/dev/shm/elden}
 KREPO=${KREPO:-$ROOT/kernel/geekidos-linux}
-TREE_LEASE=${RAMBUILD_TREE_LEASE:-$ROOT/scripts/tree-lease.sh}
+TREE_LEASE=${RAMBUILD_TREE_LEASE:-$ROOT/kernel/build/scripts/tree-lease.sh}
 LEASE_ROOT=${RAMBUILD_LEASE_ROOT:-$RAM_ROOT}
 LEASE_TTL=${RAMBUILD_LEASE_TTL:-7200}   # 同 CPU 槽位量级：RAM 树跨轮用几小时，不是 7 天
 SNAP_ROOT=${SNAP_ROOT:-$ROOT/.pi/rambuild}

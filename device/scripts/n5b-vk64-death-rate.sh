@@ -404,7 +404,7 @@ for i in $(seq 1 "$N"); do	echo
 			echo "  pstore 空（Q24 常规：无痕硬复位 #197）"
 		fi
 	fi
-	bash "$ROOT/scripts/trial.sh" record --label "n5b-vk64-round$i" --image "device:vk64" \
+	bash "$ROOT/device/scripts/trial.sh" record --label "n5b-vk64-round$i" --image "device:vk64" \
 		--reset cold --verdict "$V" --logdir "$LOG" \
 		--note "N5b vk64 7.2-lineage full-stack+blank round$i phase=$PHASE Q28sig=$Q28 mods=$MODS" >/dev/null 2>&1 || true
 done

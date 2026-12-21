@@ -107,6 +107,7 @@ __pycache__/
 *.pyc
 *.o
 *.ko
+*.cmd
 *.tmp
 .DS_Store
 

@@ -15,7 +15,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 LOG=device/logs/poweroff-snapshot.log
-mkdir -p logs .pi/handoff
+mkdir -p device/logs .pi/handoff
 snap() {
   local ts head now f
   now=$(date '+%F %T %Z'); ts=$(date '+%Y%m%d-%H%M')
@@ -41,10 +41,7 @@ snap() {
     echo
     echo "## 2. lane 产物（存在即列）"
     echo
-    for pat in reports/t82-r65-*.md reports/phoc-stack-r65-*.md reports/stevia-draft-r65-*.md \
-               reports/n4-tplg-r65-*.md reports/n2-patchwork-r65-*.md reports/d10-monitor-r65-*.md \
-               reports/backlog-consistency-r65-*.md reports/backlog-inventory-r65-*.tsv \
-               reports/ath12k-vht-only-r65-*.md; do
+    for pat in */reports/*-r65-*.md */reports/*-r65-*.tsv; do
       for p in $pat; do [ -e "$p" ] && echo "- \`$p\` ($(wc -c <"$p") B)"; done
     done
     for d in kernel/dts/patches/local/binding-r65-20261208 kernel/wifi-bt/patches/local/ath12k-vht-only-20261208 \

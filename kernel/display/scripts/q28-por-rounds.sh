@@ -3,7 +3,7 @@
 #
 # 与 q28-coldboot-collect.sh 的区别：
 #   · 连续取 N 轮（默认 2），每轮之间**等用户下一次断电**，不用手工重跑；
-#   · 每轮同时落三样东西：clkdiag 全量、devprobe v2 判定（L1/L2 分开）、`reports/trials/*.json` 记录；
+#   · 每轮同时落三样东西：clkdiag 全量、devprobe v2 判定（L1/L2 分开）、`kernel/display/reports/trials/*.json` 记录；
 #   · 判据口径固定在 `kernel/display/archive/20261219-reports-old/q28-dpu-intf-next-20261023.md` §2（4 个数）。
 #
 # 用法：
@@ -15,9 +15,9 @@
 #   · **暖复位不算**（`reboot2 bootloader` 会粘 Q28 坏态，PITFALLS #166）。
 #
 # 产出：
-#   reports/artifacts/q28-clkdiag-r<N>-<bootid8>.txt
-#   reports/trials/<UTC>-q28por-r<N>/（probe.txt / dmesg.txt / env.txt）
-#   reports/trials/<UTC>-q28por-r<N>.json（trial 记录，verdict 来自 devprobe）
+#   kernel/display/reports/artifacts/q28-clkdiag-r<N>-<bootid8>.txt
+#   kernel/display/reports/trials/<UTC>-q28por-r<N>/（probe.txt / dmesg.txt / env.txt）
+#   kernel/display/reports/trials/<UTC>-q28por-r<N>.json（trial 记录，verdict 来自 devprobe）
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 N=${1:-2}
@@ -25,7 +25,7 @@ WAIT=${2:-900}
 R0=${3:-1}
 SSH="ssh -o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=4"
 IMAGE=${IMAGE:?需 IMAGE=<boot.img>（旧默认 vk152 已随 out 清理删除）}
-TDIR="$ROOT/reports/trials"
+TDIR="$ROOT/kernel/display/reports/trials"
 
 pick_target() {
 	$SSH ${TAB:-root@192.168.7.1} true 2>/dev/null && { echo ${TAB:-root@192.168.7.1}; return 0; }
@@ -79,13 +79,13 @@ for k in $(seq 0 $((N - 1))); do
 	echo "[POR] uptime=${up}s → 取证"
 
 	# ---- 1) clkdiag 全量（只读）----
-	OUT_REL="reports/artifacts/q28-clkdiag-r$R-$B8.txt"
+	OUT_REL="kernel/display/reports/artifacts/q28-clkdiag-r$R-$B8.txt"
 	$SSH "$T" 'bash -s' < "$ROOT/kernel/display/scripts/q28-clkdiag.sh" >/dev/null 2>&1
 	$SSH "$T" "cat /var/tmp/q28-clkdiag-$B8.txt" > "$ROOT/$OUT_REL" 2>/dev/null
 	[ -s "$ROOT/$OUT_REL" ] || echo "  ⚠ clkdiag 产物为空：$OUT_REL" >&2
 
 	# ---- 1b) Q32 证据（复位深度 + 固件活显示），与同一发样本绑定 ----
-	Q32_REL="reports/artifacts/q32-boot-$B8.txt"
+	Q32_REL="kernel/display/reports/artifacts/q32-boot-$B8.txt"
 	$SSH "$T" 'RESET_DECLARED=por sh -s' < "$ROOT/device/scripts/q32-boot-evidence.sh" >/dev/null 2>&1
 	$SSH "$T" "cat /var/tmp/q32-boot-$B8.txt" > "$ROOT/$Q32_REL" 2>/dev/null
 	[ -s "$ROOT/$Q32_REL" ] || echo "  ⚠ q32 证据为空：$Q32_REL" >&2
@@ -118,7 +118,7 @@ for k in $(seq 0 $((N - 1))); do
 	# ---- 3) trial 记录（与其它冷起样本同表，便于事后统计）----
 	if [ "$VERDICT" = INVALID-PROBE ]; then
 		echo "  ⚠ 本发不计入样本（probe 无效）；原始件留在 $LOGDIR 供排查" >&2
-	elif ! TAB="$T" bash "$ROOT/scripts/trial.sh" record --label "q28por-r$R" --image "$IMAGE" \
+	elif ! TAB="$T" TRIALS_DIR="$TDIR" bash "$ROOT/device/scripts/trial.sh" record --label "q28por-r$R" --image "$IMAGE" \
 		--reset por --deploy none --probe none --verdict "$VERDICT" --logdir "$LOGDIR" \
 		--note "Q28 真 POR 同口径样本（boot_id=$B8，clkdiag=$OUT_REL，devprobe=v2）" >/dev/null 2>&1; then
 		echo "  ⚠ trial 记录失败（继续）" >&2
@@ -138,8 +138,8 @@ echo
 echo "[POR] 完成 $N 发。汇总（本轮新增）:"
 for k in $(seq 0 $((N - 1))); do
 	R=$((R0 + k))
-	f=$(ls -t "$ROOT"/reports/artifacts/q28-clkdiag-r$R-*.txt 2>/dev/null | head -1)
+	f=$(ls -t "$ROOT"/kernel/display/reports/artifacts/q28-clkdiag-r$R-*.txt 2>/dev/null | head -1)
 	[ -n "$f" ] || continue
-	v=$(awk 'match($0,/VERDICT=[A-Z][A-Z-]*/){print substr($0,RSTART+8,RLENGTH-8); exit}' "$ROOT/reports/trials/"*"q28por-r$R/probe.txt" 2>/dev/null)
+	v=$(awk 'match($0,/VERDICT=[A-Z][A-Z-]*/){print substr($0,RSTART+8,RLENGTH-8); exit}' "$ROOT/kernel/display/reports/trials/"*"q28por-r$R/probe.txt" 2>/dev/null)
 	printf '  r%s  %-14s %s\n' "$R" "${v:-?}" "$(basename "$f")"
 done

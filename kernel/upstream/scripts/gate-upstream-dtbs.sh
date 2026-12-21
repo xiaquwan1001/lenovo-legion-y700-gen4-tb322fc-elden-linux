@@ -57,7 +57,7 @@ WORK_ROOT=${GATE_DTBS_WORK_ROOT:-${TREE_LEASE_ROOT:-$HOME/y700-elden/kernel/cach
 SELFTEST_OUT=/tmp/gate-dtbs-selftest
 # tree-lease：树根 = active/ 时建树/收尾都走租约（owner=y700-elden:gate-upstream-dtbs）。
 # TTL 0 = 不自动回收：本门的树本来就是 --keep 跨轮复用的缓存；不 keep 时 cleanup 会 release。
-TREE_LEASE=${GATE_DTBS_TREE_LEASE:-$ROOT/scripts/tree-lease.sh}
+TREE_LEASE=${GATE_DTBS_TREE_LEASE:-$ROOT/kernel/build/scripts/tree-lease.sh}
 TREES_ROOT=${TREE_LEASE_ROOT:-$HOME/y700-elden/kernel/cache/trees}
 ACTIVE_DIR=$TREES_ROOT/active
 LEASE_TTL=${GATE_DTBS_LEASE_TTL:-0}
@@ -221,7 +221,7 @@ setup_worktree() {
 		git -C "$KREPO" worktree prune >/dev/null 2>&1 || true
 		if lease_ready; then
 			say " worktree: tree-lease take $name（新建 $WT）"
-			lease_take "$name" "$BASE" || die_env "tree-lease take 失败（tag=$name，看 scripts/tree-lease.sh list）"
+			lease_take "$name" "$BASE" || die_env "tree-lease take 失败（tag=$name，看 kernel/build/scripts/tree-lease.sh list）"
 		else
 			say " worktree: 新建 $WT（树根不在 active/ ⇒ 不登记租约）"
 			timeout -k 10 900 git -C "$KREPO" worktree add --detach "$WT" "$BASE" \

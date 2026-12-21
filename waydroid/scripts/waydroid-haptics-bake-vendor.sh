@@ -36,7 +36,7 @@ done
 
 if [ "$VERIFY_ONLY" = 0 ]; then
   echo "[bake] 1/4 同步源码 + 打产品配置补丁（幂等）"
-  python3 "$OLDPWD/scripts/waydroid-haptics-bake-patch.py" 2>/dev/null || python3 waydroid/scripts/waydroid-haptics-bake-patch.py
+  python3 waydroid/scripts/waydroid-haptics-bake-patch.py
 
   echo "[bake] 2/4 m vendorimage"
   ( cd "$WB"

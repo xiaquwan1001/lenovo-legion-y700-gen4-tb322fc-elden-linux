@@ -33,7 +33,7 @@ unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY \
 SELF="$(readlink -f "$0")"
 PASS=0; FAIL=0; WARN=0
 
-TREE_LEASE="${CSSC_TREE_LEASE:-$(dirname "$SELF")/tree-lease.sh}"
+TREE_LEASE="${CSSC_TREE_LEASE:-$(cd "$(dirname "$SELF")/../../build/scripts" && pwd)/tree-lease.sh}"
 LEASE_TTL="${CSSC_LEASE_TTL:-1800}"
 LEASE_ROOT="${CSSC_TREE_LEASE_ROOT:-}"   # 空 = 用 tree-lease 的默认根（--self-test 会指到临时目录）
 LEASE_ID=""                             # 本轮租约（全局：EXIT/INT/TERM trap 用）
@@ -58,7 +58,7 @@ release_lease() {
 	LEASE_ID=""
 	if [ -e "$root/.leases/$tag.lease" ]; then
 		cssc_lease release "$tag" >/dev/null 2>&1 \
-			|| say "WARN  tree-lease release $tag 失败（可手动 scripts/tree-lease.sh release $tag）" >&2
+			|| say "WARN  tree-lease release $tag 失败（可手动 kernel/build/scripts/tree-lease.sh release $tag）" >&2
 	elif [ -d "$root/active/$tag" ]; then
 		rm -rf "$root/active/$tag"
 	fi
