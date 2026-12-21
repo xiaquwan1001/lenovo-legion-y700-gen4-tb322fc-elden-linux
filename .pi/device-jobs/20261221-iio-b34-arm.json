@@ -1,0 +1,19 @@
+{
+  "id": "20261221-iio-b34-arm",
+  "title": "B34 iio-sensor-proxy 取证布设：coredump+采样 timer+正负对照+受控重启",
+  "needs_device": true,
+  "box_total": 1200,
+  "pre": [
+    {"name": "who", "argv": ["scripts/device-ctl", "who"], "box": 60}
+  ],
+  "steps": [
+    {"name": "check", "argv": ["scripts/iio-b34.sh", "check"], "box": 120},
+    {"name": "arm", "argv": ["scripts/iio-b34.sh", "arm", "--yes"], "box": 900}
+  ],
+  "judge": [
+    {"name": "timer-active", "argv": ["scripts/device-ctl", "ssh", "systemctl is-active elden-iio-b34-monitor.timer"], "box": 60, "expect_rc": 0},
+    {"name": "monitor-log", "argv": ["scripts/device-ctl", "ssh", "test -s /var/lib/iio-b34/monitor.log && tail -1 /var/lib/iio-b34/monitor.log"], "box": 60, "expect_rc": 0},
+    {"name": "armed-file", "argv": ["scripts/device-ctl", "ssh", "test -s /var/lib/iio-b34/ARMED.txt"], "box": 60, "expect_rc": 0}
+  ],
+  "note": "写设备但低风险：put 采样脚本/unit、装 systemd-coredump/gdb/strace、写 LimitCore drop-in（不改 Restart）、受控重启 iio-sensor-proxy 一次。回滚 = scripts/iio-b34.sh disarm --yes + /var/lib/iio-b34/ARMED.txt 内原 core_pattern/LimitCore。详见 reports/iio-b34-evidence-plan-20261221.md。"
+}

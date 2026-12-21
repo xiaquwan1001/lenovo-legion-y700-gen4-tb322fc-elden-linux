@@ -1,0 +1,14 @@
+[Unit]
+Description=elden iio-sensor-proxy evidence sampler (B34, read-only /proc)
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/iio-b34-monitor --once
+TimeoutStartSec=120
+Nice=5
+StandardOutput=null
+StandardError=journal
+
+# 采样器只读观察；不重启也不修改 iio-sensor-proxy.service。
+# 由 elden-iio-b34-monitor.timer 每 10 s 触发。

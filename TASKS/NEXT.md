@@ -11,6 +11,8 @@
 > `CALENDAR.tsv` ping-01 → 2026-12-24（当日 `rate.py --check --date 2026-12-24` rc=0）；根因/修法台账 = **T141**（回复型 ping 的 G10/K1 接线）；一页 = `reports/ping-01-20261219-gate-red.md`。注：T140 boot-draft 原最早 12-24，现最早 12-25。
 > **★2026-12-19 09:3x CST（T141 已修，方案①）**：cpg 增 `--waive K1=<理由>`（白名单 K1、理由非空、写 receipt `waivers`）；preflight `--allow-verbose` 同源接 G10 K1。自测 cpg 52/52 + preflight 8/8；ping-01 v17 阴控 G10 RED（rc=1）→ 带豁免 `PREFLIGHT_OK`（rc=0）。台账 T141=done；12-24 仍当日三闸现跑。
 
+> **★2026-12-21 B34 iio-sensor-proxy 取证方案（未上机，等设备窗）**：设备侧采样 timer + coredump 正/负对照 + 忙等现场快照 + 受控重启 + collect 离线分析；入口 `scripts/iio-b34.sh`（selftest 9/9）与 `.pi/device-jobs/20261221-iio-b34-arm.json`；设计见 `reports/iio-b34-evidence-plan-20261221.md`。
+
 > **★2026-11-21（全天增量）①–⑨ 过程叙事已逐字下沉** → `TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md` §E。
 
 > **当前口径**

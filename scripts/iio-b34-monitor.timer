@@ -1,0 +1,11 @@
+[Unit]
+Description=elden iio-sensor-proxy evidence sampler timer (B34)
+
+[Timer]
+OnBootSec=20s
+OnUnitActiveSec=10s
+AccuracySec=1s
+Unit=elden-iio-b34-monitor.service
+
+[Install]
+WantedBy=timers.target
