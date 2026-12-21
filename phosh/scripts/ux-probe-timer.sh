@@ -87,13 +87,13 @@ run-now)
 	SC start "$UNIT.service"; rc=$?
 	echo "run-now: start $UNIT.service rc=$rc"
 	SC show "$UNIT.service" -p Result 2>/dev/null
-	ls -1t "$ROOT"/logs/ux-ticks/*.txt 2>/dev/null | head -1
+	ls -1t "$ROOT"/device/logs/ux-ticks/*.txt 2>/dev/null | head -1
 	;;
 status)
 	echo "== unit（$SCOPE）=="
 	SC show "$UNIT.timer" -p ActiveState -p NextElapseUSecRealtime -p LastTriggerUSec 2>/dev/null || echo "（timer 未安装）"
 	echo "== 最近留档 =="
-	ls -1t "$ROOT"/logs/ux-ticks/*.txt 2>/dev/null | head -3 || echo "（无留档）"
+	ls -1t "$ROOT"/device/logs/ux-ticks/*.txt 2>/dev/null | head -3 || echo "（无留档）"
 	;;
 *)
 	sed -n '3,22p' "$0"; exit 2 ;;

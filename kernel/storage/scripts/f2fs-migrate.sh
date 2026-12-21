@@ -104,7 +104,7 @@ PY
 	echo "  RAM root 里会用「只读挂 ext4 → 拷 resize2fs 出来 → umount → 缩容」的方式取工具（无需网络）"
 
 	say "4. 已有 GPT 双表备份"
-	ls -l "$ROOT"/backup/*/gpt-20261025/*.bin 2>/dev/null || warn "缺 GPT 备份（先跑 rescue 之前用 dd 抓一份）"
+	ls -l "$ROOT"/device/backup/*/gpt-20261025/*.bin 2>/dev/null || warn "缺 GPT 备份（先跑 rescue 之前用 dd 抓一份）"
 
 	say "5. 计划（按顺序）"
 	cat <<EOF

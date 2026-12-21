@@ -36,7 +36,7 @@ WBD=${WAYDROID_BUILD_DIR:-"/mnt/Samsung/waydroid-build"}
 # ---- 单元目录发现（设备等价：身份 = (SN, hwboardid, 容量)，目录名 = device/backup/<SN>-<容量档>/）----
 # 只认「<SN>-<容量档>」形状（必须含 '+'，如 HA2EXB0E-16+512）；其余 device/backup/ 子目录不是单元
 UNIT_DIRS=()
-for d in "$ROOT"/backup/*+*/; do
+for d in "$ROOT"/device/backup/*+*/; do
 	[ -d "$d" ] || continue
 	_u=${d#"$ROOT"/}; UNIT_DIRS+=("${_u%/}")
 done
