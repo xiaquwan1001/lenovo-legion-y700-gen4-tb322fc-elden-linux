@@ -14,7 +14,7 @@
      `cat > /tmp/x.sh` 读空 ⇒ **目标文件被截成 0 字节**（`ls -l` 立刻可见 `0`，属主还变成 uid 1000）。
      即「把脚本和数据塞进同一个 stdin 管道」必然互相偷数据。
 - 正确做法：
-  - **部署一律取暂存产物**：`out/stage-debian/usr/local/libexec/elden/<hook>`（或走 `install-overlay.sh`），
+  - **部署一律取暂存产物**：`out/stage-debian/usr/local/libexec/elden/<hook>`（或走 `device/archive/2026-12-21-maintenance-next/rootfs/debian/install-overlay.sh`，2026-12-21 归档），
     不要从仓库 `hooks/` 源文件直接推。推完立刻 `head -1` 验 shebang、`ls -l` 验非 0 字节与 0755。
   - 传输与执行分两条通道：`cat file | ssh host 'cat > dest'`（数据），
     `ssh host 'sh -s' < script`（脚本）——**不要串在一条管道里**。

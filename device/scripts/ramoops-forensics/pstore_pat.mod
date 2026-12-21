@@ -1,1 +1,0 @@
-./pstore_pat.o

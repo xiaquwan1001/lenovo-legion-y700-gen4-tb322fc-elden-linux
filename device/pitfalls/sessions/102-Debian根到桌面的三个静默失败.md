@@ -20,7 +20,7 @@ chroot: failed to run command '/bin/sh': No such file or directory
 - 现象极具误导性：`ls -l /bin/sh` 正常、`/usr/bin/dash` 也在，**只有执行才炸**；先怀疑的是 loader 版本、musl/glibc 混用。
 - 判据：`ls -ld <root>/lib` 显示 `drwx...`（而不是 `lrwxrwxrwx -> usr/lib`）即已中招。
 - **修法**：`tar --keep-directory-symlink`（GNU tar，跟进去而不是替换）+ 解完断言 `/bin /sbin /lib` 仍是链接。
-  已固化为 **`rootfs/debian/install-overlay.sh`**（psuh→解包→断言 usr-merge→报 `INSTALL-OK`）。
+  已固化为 **`device/archive/2026-12-21-maintenance-next/rootfs/debian/install-overlay.sh`**（2026-12-21 归档）（psuh→解包→断言 usr-merge→报 `INSTALL-OK`）。
 - 手工修复路径（本次实际做的）：把真目录里的 `firmware/`、`modules/` 并回 `usr/lib/`，`rmdir lib`，再 `ln -s usr/lib lib`。
 
 ## #424 systemd 单元引用 `ExecStartPre=/usr/local/libexec/elden/<svc>.pre`，但**没人安装那个文件**
@@ -71,7 +71,7 @@ qbootctl[433]: No slots found, is this an A/B device?
 
 - `archive/20261219-reports-old/m6-switch-root-breakpoint-resolved-20261026.md` §8
 - `linux17:/var/log/journal/*/system.journal`（可 `chroot <root> journalctl -D /var/log/journal` 读）
-- `rootfs/debian/stage.sh`（门禁 D2/I）、`rootfs/debian/install-overlay.sh`（#423 固化）
+- `rootfs/debian/stage.sh`（门禁 D2/I）、`device/archive/2026-12-21-maintenance-next/rootfs/debian/install-overlay.sh`（#423 固化；2026-12-21 归档）
 - `packaging/elden-userland/hooks/greetd.pre`、`files/usr/local/sbin/{net-up.sh,qbootctl-mark.sh}`
 
 

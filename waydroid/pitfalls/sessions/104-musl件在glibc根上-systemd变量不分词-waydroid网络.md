@@ -33,7 +33,7 @@ bash scripts/deploy-sensord-routec-debian.sh      # 幂等：装依赖 → 编�
 加速计读数 `1.42,0.51,9.50` 与 `ssccli --sensor accelerometer` 逐位一致。
 
 **排查口径**：跨发行版搬任何 `/usr/local/bin` 件，先 `readelf -l … | grep interpreter` 看是不是
-`ld-musl-*`；import 脚本（`rootfs/debian/import-waydroid.sh` [C] 段）现在会对 musl 件单独告警并指名修法。
+`ld-musl-*`；import 脚本（`device/archive/2026-12-21-maintenance-next/rootfs/debian/import-waydroid.sh` [C] 段（2026-12-21 归档））现在会对 musl 件单独告警并指名修法。
 
 ## #432 systemd `ExecStart` 里 `${VAR}` **不分词**（`$VAR` 才分）
 
