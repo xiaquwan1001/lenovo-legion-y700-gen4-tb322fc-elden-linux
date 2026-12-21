@@ -1,7 +1,7 @@
 # G-E3a 定因（研究面）：GTK3 不调 `show_input_panel()`，上游怎么看
 
 > 性质：**只读研究**（lane Q，2026-12-08）。零代码改动、零台账改动、零外发、零设备操作。
-> 输入 = 仓库既有取证 `reports/g1-38-osk-autoshow-relay-20261206.md` §2/§7、
+> 输入 = 仓库既有取证 `archive/2026-12-21-old-reports/g1-38-osk-autoshow-relay-20261206.md` §2/§7、
 > `reports/g138-breakpoint-attribution-20261208.md`、`PITFALLS/sessions/270-OSK不弹是phoc版本门.md`（#615）。
 > 本轮取证的源码/协议文件与行号全部现取（URL 见 §6），**行号以 §6 列出的 ref 为准**。
 >
@@ -207,7 +207,7 @@ v2 客户端靠 `show_input_panel`）落在裁量范围内；代价是 v2 客户
 
 | 事实 | 出处 | 冲突 |
 |---|---|---|
-| 2026-12-06 抓包：「GTK3（`zenity --entry`）bind `zwp_text_input_manager_v3` **2**」 | `reports/g1-38-osk-autoshow-relay-20261206.md:109` | 与下一行冲突 |
+| 2026-12-06 抓包：「GTK3（`zenity --entry`）bind `zwp_text_input_manager_v3` **2**」 | `archive/2026-12-21-old-reports/g1-38-osk-autoshow-relay-20261206.md:109` | 与下一行冲突 |
 | 上游 GTK3 **硬编码 bind 1**（3.24.41/3.24.49/gtk-3-24 HEAD 三处一致），且二进制里无 `show_input_panel` | 本文 §2.1 | 同上 |
 | **zenity 4.x 是 libadwaita/GTK4**："1st stable release of Zenity based on libadwaita/gtk4"（NEWS 4.0/4.2.0） | §6 | 冲突的可能解释 |
 

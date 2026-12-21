@@ -269,7 +269,7 @@ timeout -k 60 3000 scripts/camera-frame-gate.sh --check --sensor gc08a8
 | 3 | braun 是否有可获取的上游源码/包 | 只确认"Debian 无包"与上游 issue #119 的措辞（Phonewave 专属）；**未**查 Phonewave 仓库里 braun 是否开源，也未确认其依赖是 libcamera 还是 pipewire |
 | 4 | compass / magnetometer 真机是否存在 | 需 `ssccli --sensor magnetometer --timeout 5`（会 claim，属于**要数据的动作**），本轮按只读边界不做；gyro 侧基本可判"无"（libssc/ssccli 都不支持） |
 | 5 | 传感器 AIDL 版本门槛（SDK 37 是否强制 V3 / HIDL 是否彻底不可用） | 检索只拿到 AOSP 文档级口径（AIDL 13+；multihal shim 仍可转 HIDL），**未**在 SDK 37 树里核实 sensorservice 是否还带 HIDL 分支 |
-| 6 | vendor.raw.img 能否本地重打 | 本轮只确认"镜像来自发布包 + 仓内只有解包比对链"（`reports/droidloom-61-base-diff-20261205.md`）；本地重打 vendor.raw.img 的可行性**未验**，这是传感器立项成本的主要不确定性 |
+| 6 | vendor.raw.img 能否本地重打 | 本轮只确认"镜像来自发布包 + 仓内只有解包比对链"（`archive/2026-12-21-old-reports/droidloom-61-base-diff-20261205.md`）；本地重打 vendor.raw.img 的可行性**未验**，这是传感器立项成本的主要不确定性 |
 | 7 | 桩 `Connect()` 失败时 provider 是否仍报 1 台 | `list_cameras()` 只看 `CameraList`（`main.rs:134`）⇒ **[解释]** 应仍报 1；但"应用点开相机后崩/报 CAMERA_DISCONNECTED"是预期行为，未实测 |
 | 8 | 本轮未跑 `scripts/device-regression.sh` | 只读 lane，且设备未做任何改动；无回归面可跑 |
 

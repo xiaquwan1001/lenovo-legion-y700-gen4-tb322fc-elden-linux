@@ -267,7 +267,7 @@ Step 0 的证伪条件**没有触发**：镜像面可本地重打、可对账、
 
 `TASKS/next/T131.md`(c)（前置决策点 P1）· `reports/droidloom-sensors-project-r89-20261212.md` §0/§3 Step 0 ·
 `reports/droidloom-cam-sensor-feasibility-r87-20261212.md` §1.2/§2.2/§5 #6 ·
-`reports/droidloom-61-base-diff-20261205.md`（仓内既有"只读解包比对"链，本轮把它升级成"可写重打+对账"）·
+`archive/2026-12-21-old-reports/droidloom-61-base-diff-20261205.md`（仓内既有"只读解包比对"链，本轮把它升级成"可写重打+对账"）·
 `reports/droidloom-64-land-r89-20261212.md` §0（设备现处 61）·
 `patches-userland/droidloom-vendor-probe-20261213/{probe.sh,README.md,payload/droidloom-probe}` ·
 `~/src/droidloom` @ `v0.1.0-61-2-g4fd8fc3`：`runtime/droidloom-supervisor/src/development.rs:32-34/173-185/803/1041-1058`、

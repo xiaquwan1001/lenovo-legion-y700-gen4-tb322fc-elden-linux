@@ -15,7 +15,7 @@
 | 2 | 同文件 M6 DSI-PHY 行 | 「无排期外发」 | CALENDAR `ping-06` = **2026-12-12** | 行内已写「ping-06 已排 2026-12-12」 | M6 行不含「无排期外发」（`grep -c '无排期外发' TASKS/UPSTREAM.md` ⇒ 1，命中行 = **N2** 行，N2 确实无排期，非 M6） |
 | 3 | 同文件 G-E2 aw86937 行（:`111`） | 「12-08 发 v4 ping … 到期 2026-12-08」 | ledger `B12` + CALENDAR 该行 `rc=CANCELLED` | 改为 **CANCELLED**（引 ledger B12 / CALENDAR `rc=CANCELLED`）并**指向 v5 测试者回信 = 台账 `B15`**（稿 `reply-testers.txt`，按 CALENDAR 尾注 **12-10**，到期改 2026-12-10） | `grep -c '12-08 发 v4 ping' TASKS/UPSTREAM.md` ⇒ **0** |
 | 4 | M2 行 + `TASKS/HUMAN.md` H13 | 12-09 / 12-15（单日口径） | CALENDAR：A2 = **12-11**、P3 = **12-13**、pstore = **12-17** | M2 行早已写 12-11/12-13（CALENDAR）；H13 已写「已定 2026-12-17」；H16 改期注里**「12-09 发 aw86927 测试者回信」改为「12-09/12-10 两名额被回信占用」（12-09 = 回 Loic、12-10 = B15 测试者回信，引 CALENDAR 尾注）** | `grep -cE '12-09 发\|ping 12-09' TASKS/{UPSTREAM,HUMAN,NEXT}.md` ⇒ **0/0/0** |
-| 5 | `TASKS/NEXT.md` T86 行 + `TASKS/HUMAN.md` H6 | T86「余 = 真手指 evtest」/ H6 自标「处置待裁决」 | G1-38 正文（断点 = phoc input-method relay）+ 2026-12-08 L0 裁定 | H6 **已是「作废（2026-12-08 L0 裁定）：无对象」并带 G1-38 指针**（`TASKS/G1.md` G1-38 行 · `reports/g1-38-osk-autoshow-relay-20261206.md` · `PITFALLS #653`）；T86 行补明「= H5（设备窗项）」+「OSK 四类样本 H6 已作废」并给同一指针 | `grep -c '待裁决' TASKS/HUMAN.md` ⇒ **0**；`grep -c '已作废' TASKS/HUMAN.md` ⇒ ≥1（H6 行） |
+| 5 | `TASKS/NEXT.md` T86 行 + `TASKS/HUMAN.md` H6 | T86「余 = 真手指 evtest」/ H6 自标「处置待裁决」 | G1-38 正文（断点 = phoc input-method relay）+ 2026-12-08 L0 裁定 | H6 **已是「作废（2026-12-08 L0 裁定）：无对象」并带 G1-38 指针**（`TASKS/G1.md` G1-38 行 · `archive/2026-12-21-old-reports/g1-38-osk-autoshow-relay-20261206.md` · `PITFALLS #653`）；T86 行补明「= H5（设备窗项）」+「OSK 四类样本 H6 已作废」并给同一指针 | `grep -c '待裁决' TASKS/HUMAN.md` ⇒ **0**；`grep -c '已作废' TASKS/HUMAN.md` ⇒ ≥1（H6 行） |
 
 命令（照抄可复跑）：
 

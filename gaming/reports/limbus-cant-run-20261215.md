@@ -47,8 +47,8 @@
 
 判定体在加密载荷里，而**能读到的检测面已逐条阴性或不可达**：
 
-- **属性面**：`ro.product.name`、`ro.build.fingerprint` 前两段、`ro.build.flavor`、`ro.product.device`、`ro.build.version.incremental`、`ro.bootimage.build.fingerprint` **逐键单变量全阴性**；uprobe 7 入口 93 279 事件证 `foreach=0` ⇒「全表枚举找可疑属性」在 API 层否证 [既有实证：`TASKS/next/T57.md` r19/r20/r22/r28/r30 段、`reports/limbus-singlekey-bootimage-r30-20261206.md`]。
-- **内核串面**：`CONFIG_LOCALVERSION` A/B 两臂都 kill（`KERNEL_VER` 后缀段非判据）[既有实证：`reports/limbus-r36-localversion-ab-20261206.md`]。
+- **属性面**：`ro.product.name`、`ro.build.fingerprint` 前两段、`ro.build.flavor`、`ro.product.device`、`ro.build.version.incremental`、`ro.bootimage.build.fingerprint` **逐键单变量全阴性**；uprobe 7 入口 93 279 事件证 `foreach=0` ⇒「全表枚举找可疑属性」在 API 层否证 [既有实证：`TASKS/next/T57.md` r19/r20/r22/r28/r30 段、`archive/2026-12-21-old-reports/limbus-singlekey-bootimage-r30-20261206.md`]。
+- **内核串面**：`CONFIG_LOCALVERSION` A/B 两臂都 kill（`KERNEL_VER` 后缀段非判据）[既有实证：`archive/2026-12-21-old-reports/limbus-r36-localversion-ab-20261206.md`]。
 - **mounts 文本面**：切片把 `grep -c droidloom /proc/self/mounts` 92→31、总行 327→316，仍在 +87 ms 被杀 [既有实证：`archive/20261219-reports-old/t57-r1-mounts-20261130.md`]。
 - **SELinux**：宿主内核没编 `CONFIG_SECURITY_SELINUX`、`selinux_compat.c` 的 `getenforce` 恒 0；R0 kprobe 两轮 SELinux 面 **0 命中** ⇒ 结构不可达，外观版 SELinux 无收益 [既有实证：`TASKS/next/T57.md`、`archive/20261219-reports-old/t57-r0-selinux-refuted-20261130.md`]。
 - **maps / hosts / 其他**：静态确认 `/proc/self/maps` 只按库名找基址、不读内容不哈希；`/system/etc/hosts` 与 AOSP 原版逐字节相同；`/data/adb` 单变量与 USB 调试已证伪；`libbinder` 等长中性化会让 cell 起不来 [既有实证：`reports/limbus-appsealing-static-r49-20261208.md`、`reports/limbus-hosts-r50-20261208.md`、`TASKS/next/T57.md`]。

@@ -248,5 +248,5 @@ $ timeout -k 5 90 gh search issues -R denialwm/droidloom 'sensor' --limit 20
 
 `TASKS/next/T131.md`（立项卡）· `reports/droidloom-cam-sensor-feasibility-r87-20261212.md`（判词底座）·
 `patches-userland/droidloom-sensors-20261212/UPSTREAM-NOTE.md`（issue 草稿，DRAFT）·
-`reports/sensor-autorotate-r71-20261209.md` §E2 · `reports/droidloom-61-base-diff-20261205.md` §2（vendor 比对链现状）·
+`reports/sensor-autorotate-r71-20261209.md` §E2 · `archive/2026-12-21-old-reports/droidloom-61-base-diff-20261205.md` §2（vendor 比对链现状）·
 `scripts/droidloom-64-upgrade.sh`（整包升级链，非重打链）· `TASKS/next/T110.md`（droidloom 下游补丁台账）

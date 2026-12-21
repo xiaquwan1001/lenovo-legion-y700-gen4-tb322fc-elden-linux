@@ -70,7 +70,7 @@ In-Reply-To: <20261207052222.211349-1-xiaqinghuan@mail.ustc.edu.cn>
 | S1 | **commit message 里不写构建/测试命令** | 「Do not put to commit msgs obvious things, like that you built some C code or run completely standard and expected process like checking bindings with dtschema.」（K-1 `/all/cdf8bf24-…/`）＋「Why are you adding to commit msg obvious build commands?」（K-3） | 机器规则 **R3**：`scripts/msg-style-check.py:47-51`（`dt_binding_check|checkpatch|dtbs_check … passes` → WARN），落地 commit `b7f8029254`（2026-12-07T15:01Z）。回放：v4 → `WARN: R3 …:11`；v2 → `WARN: R3 …:15`；**v5 → GREEN** |
 | S2 | **只发代码与理由**，不要「我做了哪些流程」的自我叙述 | 「Can you send code without building it? No, you cannot.」（K-3）＋「Drop this part, irrelevant.」（K-1） | v5 正文 **8 行 / 3 段 / 74 列**（`msg-style-check` 读数），只剩「为什么是 fallback（2 行）」+「为什么 firmware-name 要两条（3 行）」 |
 | S3 | **无关背景段直接删**（schema 校验/regulator 未检查 ≠ 硬件事实） | 「Drop this part, irrelevant.」（K-1 ②） | v2/v3 的 `0001:9-10` 整段在 v4 起随「不新建 yaml」一起消失；v5 无该句 |
-| S4 | **fallback 必须论证到「同驱动」层** | 「why it cannot use same fallback since driver code is THE SAME?」（K-1 ①） | v5 把这条答成「我们确实用同一个 fallback」：`0001-*.patch:40-47`（`oneOf` → `items: [qcom,wcn7861-bt, qcom,wcn7850-bt]`）+ `:7-8`。论证素材（`qca_device_data` 4 字段、`of_match_device()` 顺序匹配、`qcom,wcn6755-bt` 先例）= `reports/wcn7861-reply-draft-r34-20261206.md` §1.2–1.4 |
+| S4 | **fallback 必须论证到「同驱动」层** | 「why it cannot use same fallback since driver code is THE SAME?」（K-1 ①） | v5 把这条答成「我们确实用同一个 fallback」：`0001-*.patch:40-47`（`oneOf` → `items: [qcom,wcn7861-bt, qcom,wcn7850-bt]`）+ `:7-8`。论证素材（`qca_device_data` 4 字段、`of_match_device()` 顺序匹配、`qcom,wcn6755-bt` 先例）= `archive/2026-12-21-old-reports/wcn7861-reply-draft-r34-20261206.md` §1.2–1.4 |
 | S5 | **发版频率**：同日同系列只给一版 | 「v1 was sent three hours before… too many versions the same day.」（K-2）；旁证（**别的系列**）：nt36536-ts 线程 2026-12-02T11:15:26Z「Five versions sent within one day. **Slow down, I drop your patches from DT Patchwork.**」（patchwork patch `15045552` comments；仓内指针 `archive/20261219-reports-old/upstream-status-refresh-20261204.md:30`）——注意：这句**不是**本系列的话，别混引 | `send-rate.py` 硬门；12-09 现查 7 键已满（`reply-loic` 03:23Z 等），12-10 现查 7 键 clear；v5 = 12-15 |
 | S6 | **「Same comments as before」= 上一版每条都要关掉，并用代码回答，不用邮件解释** | K-3 第一句 | 本轮把 K-1 三条做成可核关闭表（§2 第三列，全部指到 diff 行/正文行）；v5 正文不含任何「我们会改流程」的承诺句 |
 | S7 | **回信形状**：短、引用被答句、逐段交错、`Best regards,` 收尾；不客套不澄清流程 | 他自己的 3 封全是这个形状（引用块 + 1–3 段 + 「Best regards, Krzysztof」）；对照我方 12-05 两封：小写、无引用、`Re: Re:`、只讲流程 | `scripts/msg-style-check.py --reply` 的 R7–R10；本报告 §6① 草案按 R10 写了「交错版」，实测 **6 行自有正文 / GREEN** |
@@ -82,7 +82,7 @@ instead of being skipped as unmatched」。v5 无 cover（单补丁），所以�
 
 **必须说清的一条**（防止编造）：**binding 形状（`oneOf`/`items` vs `enum`）在本线程没有他的原话**。
 v5 用 `oneOf`+`items` 的依据是树内先例 `qcom,wcn6750-bt.yaml` 对 `qcom,wcn6755-bt` 的写法
-（`reports/wcn7861-reply-draft-r34-20261206.md` §1.4 贴了原文），**不是**他的偏好。
+（`archive/2026-12-21-old-reports/wcn7861-reply-draft-r34-20261206.md` §1.4 贴了原文），**不是**他的偏好。
 反方向还有 sashiko 的 `[Medium]`（`versions/bot-review-handled.tsv:182`）引 `writing-bindings.rst`
 「DON'T add fake fallback compatibles」——这条冲突就是未决的 **H19**，别写成「他已经同意 oneOf」。
 
@@ -202,7 +202,7 @@ Next post 2026-12-15, no other change.
 （正文后按 §5.2 残留 A 的披露段收尾；**不写**道歉、不写「以后会改流程」——`reports/mail-style-audit-20261208.md:363` 模式⑤。）
 
 **若不回**（用户可裁）：条件 = 12-15 投出 v5 后 **48 h 内**必须跟进一次，否则同一句
-「ignoring our feedback」会有第三份记录（前两份 = K-2 与 12-05 的 `reports/comm-lane-r34-20261206.md:78`）。
+「ignoring our feedback」会有第三份记录（前两份 = K-2 与 12-05 的 `archive/2026-12-21-old-reports/comm-lane-r34-20261206.md:78`）。
 
 ### ② 12-15（B17）实发前必改项（文件 + 行）
 
@@ -230,7 +230,7 @@ Next post 2026-12-15, no other change.
 | # | 旧结论 | 实测 | 证据 |
 |---|---|---|---|
 | 1 | `scripts/read-mail-ustc.py`（派单写的收信入口） | **不存在**；等价入口 = `scripts/mailctl.py`（`inbox/show/lore/lore-search`） | `ls scripts/` |
-| 2 | 「12-05 两封回信 `To:` 只给 Krzysztof、**无 Cc 列表 ⇒ 列表侧无档**」 | **错**。实际头有全 Cc（Marcel/Luiz/4 列表/…），且两封**都在 lore**：`/all/10d5f287…/`、`/all/678ca3bd…/` | `comm-lane-r34-20261206.md:78`、`wcn7861-reply-draft-r34-20261206.md:239` vs `out/wcn7861-krzysztof-r70/lore/ours-20261205-reply-*.eml` + lore 现查 |
+| 2 | 「12-05 两封回信 `To:` 只给 Krzysztof、**无 Cc 列表 ⇒ 列表侧无档**」 | **错**。实际头有全 Cc（Marcel/Luiz/4 列表/…），且两封**都在 lore**：`/all/10d5f287…/`、`/all/678ca3bd…/` | `archive/2026-12-21-old-reports/comm-lane-r34-20261206.md:78`、`archive/2026-12-21-old-reports/wcn7861-reply-draft-r34-20261206.md:239` vs `out/wcn7861-krzysztof-r70/lore/ours-20261205-reply-*.eml` + lore 现查 |
 | 3 | 「不另发答 Krzysztof 的回信（**v5** 的 commit message 即答案）」 | 原文是 **v4**；且该裁决的前提已被 12-09 的信否证 | `TASKS/UPSTREAM.md:159`、`v4/SENT.md:33` |
 | 4 | 派单要求读 `TASKS/dim/D2.md` 的 WCN7861 段 | D2 **没有** WCN7861 条目（`grep -in wcn7861 TASKS/dim/D2.md` = 0 命中）；WCN7861 的开放项目前只在 `TASKS/UPSTREAM.md` 与 `versions/bot-review-handled.tsv` | 现查 |
 

@@ -1,6 +1,6 @@
 # G1-38 断点归属判定（2026-12-08，范式迁移 §5-B-2 裁决执行）
 
-> 性质：**只读收束**——2026-12-06 第二十七轮 lane e 的两轮上机取证（`reports/g1-38-osk-autoshow-relay-20261206.md`、
+> 性质：**只读收束**——2026-12-06 第二十七轮 lane e 的两轮上机取证（`archive/2026-12-21-old-reports/g1-38-osk-autoshow-relay-20261206.md`、
 > `TASKS/next/T98.md` ★2026-12-06 两节）已经把证据链跑完，本报告只把盘点报告的三候选问题收敛成单一归属。
 > 本轮零新实验、零外发；派发史 = 子代理三次启动均败于网关瞬断（connection×2 / headers-timeout×1，网关本身
 > 200=260/0 错），按全局规则 21 由父代理自己做。
@@ -16,7 +16,7 @@
 1. 协议层断点确认：GTK3 客户端（`WAYLAND_DEBUG=1 zenity --entry`）确实发出
    `zwp_text_input_v3.enable()+set_content_type+commit()`；stevia 侧只收到
    `deactivate()+text_change_cause(0)+done()`，`activate()` 零次
-   （`reports/g1-38-osk-autoshow-relay-20261206.md` §2 (a)(b) 两段原始日志）。
+   （`archive/2026-12-21-old-reports/g1-38-osk-autoshow-relay-20261206.md` §2 (a)(b) 两段原始日志）。
 2. 渲染面/判据面对照正常：`sm.puri.OSK0.SetVisible true` 立即出完整键盘、`false` 收起
    （同报告 §2 对照段）——排除 stevia 与 D-Bus 链。
 3. **在役 phoc 源码定位**：`src/input-method-relay.c:270-291`（树 `~/elden-cache/wt/phoc-059-rebase-20261202`）
@@ -34,7 +34,7 @@
 
 - **主案（A 类，UPSTREAM 新行）**：`GTK3 text-input-v3 v2 客户端不发 show_input_panel()`——上游 GTK 缺陷
   面候选；阶段 = **缺口**（未调查上游是否已有 issue/已修，动因 = 先查 GTK GitLab 再定投递，符合「能力缺口默认上游化」）。
-  源指针 = 本报告 + `reports/g1-38-osk-autoshow-relay-20261206.md`。
+  源指针 = 本报告 + `archive/2026-12-21-old-reports/g1-38-osk-autoshow-relay-20261206.md`。
 - **备选（B 类，本地兼容分支）**：phoc 加「v2 收到 enable 后短期内无 show_input_panel 也 activate」兼容分支
   （2026-12-06 报告三修法之①）；只作上游未动作前的本地手段，不替代立项（项目原则：规避不替代立项）。
 - **並行可用**：修法③「只推 GTK4 版样本」不依赖任何上游动作，G1-38 的四类样本验收可先用 GTK4 走通。

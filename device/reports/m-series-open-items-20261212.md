@@ -2,7 +2,7 @@
 
 > 现查时刻：**2026-12-12T04:1xZ / 12:1xCST**。本文件**只读**：未发信、未用 send-email、未改订阅、
 > 未改 `TASKS/**`、未改 `out/mail-*/CALENDAR.tsv`、未推 patchwork state、未碰设备。唯一的写面 = 本文件。
-> 真源优先级：`TASKS/UPSTREAM.md` §7 行内文（权威）＞ `reports/upstream-status-20261205.md`（一页基线，已过期处逐条标）
+> 真源优先级：`TASKS/UPSTREAM.md` §7 行内文（权威）＞ `archive/2026-12-21-old-reports/upstream-status-20261205.md`（一页基线，已过期处逐条标）
 > ＞ `out/mail-20261209/CALENDAR.tsv`（发信日历，只增不改）＞ `.pi/pending/ledger.jsonl`（B 号待办）。
 > 阶段词表严格用 §7 的 7 态：`缺口`/`备料`/`门禁`/`在飞`/`等回复(ping 到期日)`/`合入✅`/`撤回❌`。
 
@@ -181,7 +181,7 @@ aw88461-series 12-13 BLOCK(family-gap) | 12-14..12-21 全 OK
   与内容版本号不一致，发信时 Subject 需按 v7 写。
 - **R4（§7 G-E2 行过期）**：行内「改走 v5 测试者回信 = B15（按 CALENDAR 尾注排 2026-12-20）」——
   B15 已于 **12-09T06:07:26Z 实发**（`CALENDAR.tsv:24-25`），该到期日已失效；当前 G-E2 的真实欠项是 **v6**。
-- **R5（§7 M2 行口径）**：`reports/upstream-status-20261205.md:§2` 仍写 A2「第二封 ping 12-09 被政策挡」，
+- **R5（§7 M2 行口径）**：`archive/2026-12-21-old-reports/upstream-status-20261205.md:§2` 仍写 A2「第二封 ping 12-09 被政策挡」，
   政策已于 12-06 解除、ping 现排 12-19（`CALENDAR.tsv:5`）⇒ 旧页只作基线，不覆盖 §7。
 - **R6（patchwork state 噪声）**：本轮 arm-msm / devicetree 侧我方件几乎全被标 `handled-elsewhere`
   （跨 project 自动标记），linux-usb / bluetooth / alsa-devel 侧仍是 `new` ⇒ **同族两套 state 并存**，

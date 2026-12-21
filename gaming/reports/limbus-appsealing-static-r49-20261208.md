@@ -53,17 +53,17 @@
 | 7 | `/proc/self/mounts` | `.so` 0 字面；运行期 6 次读（kprobe） | `archive/20261219-reports-old/t57-r1-mounts-20261130.md` §2.6（92→31 行仍杀） | **已阴性** |
 | 8 | `/proc/self/mountstats` | `.so` 0 字面；运行期 4 次读 | `archive/20261219-reports-old/limbus-syscall-20261129.md:55`（未中性化） | **架构性不可达**（内核按 superblock 生成） |
 | 9 | `/proc/self/environ` + `LD_PRELOAD` + `DROIDLOOM_CELL` | **`.so` 0 命中**：`/proc/self/environ` 无、`LD_PRELOAD` 无、`DROIDLOOM_CELL` 无；`environ` 仅在 dynstr `@0x4bf0`（导入符号名） | `archive/20261219-reports-old/limbus-appsealing-root-bypass-20261202.md` F1#3（当时把此面列为「唯一便宜且未被否证」） | **须重建 image**（要动 cell init/zygote 派生面；且静态前提已被本轮削弱） |
-| 10 | `/proc/self/maps`：**按名找注入库/自身基址** | func `0xb7b34`：`/proc/self/maps @0xb7c0c`、`sscanf "%zx-%zx %s %lx …"` `@0xb7cac`、`strstr libcovault-appsec.so @0xb7cec`、`base.apk @0xb7d00`、`libil2cpp.so @0xb7d58`；另有 `0x8f920`（`com.ProjectMoon.LimbusCompany`/`ASBA:%p`） | `reports/limbus-maps-content-20261205.md`（上轮判「不可判定」） | **已阴性**（判据=「按名」而非「按内容」，见 ⑨ 专项②） |
+| 10 | `/proc/self/maps`：**按名找注入库/自身基址** | func `0xb7b34`：`/proc/self/maps @0xb7c0c`、`sscanf "%zx-%zx %s %lx …"` `@0xb7cac`、`strstr libcovault-appsec.so @0xb7cec`、`base.apk @0xb7d00`、`libil2cpp.so @0xb7d58`；另有 `0x8f920`（`com.ProjectMoon.LimbusCompany`/`ASBA:%p`） | `archive/2026-12-21-old-reports/limbus-maps-content-20261205.md`（上轮判「不可判定」） | **已阴性**（判据=「按名」而非「按内容」，见 ⑨ 专项②） |
 | 11 | `/proc/self/maps`：**读内容/比对签名** | **不存在**：`0xa88f0` 只 `open/read/sscanf` 首部（`%zx-%zx %s %*x %*s %*d %s`），无 read 后哈希/比对的调用序列（无 `crc32/inflate/memcmp` 紧随） | 同上 | **已阴性**（本轮新增否证） |
-| 12 | maps → `app_process` 身份校验 | func `0x42484`：`app_process @0x43140`、`/system/bin/ @0x43184`、`"%s: Not verified app process" @0x447e4` | —（本轮新增） | **已阴性**（cell 内 zygote/app 都是真 `app_process64`，`reports/limbus-syscall-r24-20261205.md` §2 进程族可对照） |
-| 13 | `getuid()/geteuid()` 是否为 0 | `0xd1174 / 0xd117c`（func `0xd1100` 入口，最早两处） | `reports/limbus-syscall-r24-20261205.md` §2（app uid 10105 / ip_service 90000） | **已阴性**（非 root uid） |
-| 14 | 调试器：`TracerPid` / `ptrace` | `ptrace@plt` 3 处：func `0x1ab50`（`ptrace+waitpid`）、`0x1abf0`；调用者自瞄 own fork 子进程 | `reports/limbus-syscall-r24-20261205.md` §4 | **已阴性**（H2：`TracerPid=0`） |
+| 12 | maps → `app_process` 身份校验 | func `0x42484`：`app_process @0x43140`、`/system/bin/ @0x43184`、`"%s: Not verified app process" @0x447e4` | —（本轮新增） | **已阴性**（cell 内 zygote/app 都是真 `app_process64`，`archive/2026-12-21-old-reports/limbus-syscall-r24-20261205.md` §2 进程族可对照） |
+| 13 | `getuid()/geteuid()` 是否为 0 | `0xd1174 / 0xd117c`（func `0xd1100` 入口，最早两处） | `archive/2026-12-21-old-reports/limbus-syscall-r24-20261205.md` §2（app uid 10105 / ip_service 90000） | **已阴性**（非 root uid） |
+| 14 | 调试器：`TracerPid` / `ptrace` | `ptrace@plt` 3 处：func `0x1ab50`（`ptrace+waitpid`）、`0x1abf0`；调用者自瞄 own fork 子进程 | `archive/2026-12-21-old-reports/limbus-syscall-r24-20261205.md` §4 | **已阴性**（H2：`TracerPid=0`） |
 | 15 | 表驱动 `access()` 路径检查 | func `0xd1100`：`access @0xd152c`；路径来自运行期表（16 B stride 循环 `0xd1490`，`ldr w1,[x23+x2]`），**非字面** | `archive/20261219-reports-old/limbus-syscall-20261129.md:57` | **架构性不可达**（路径在密文/运期表，静态取不出） |
-| 16 | 目录遍历 + `readlink` 抹链 | `0xd1100`：`lstat @0xd3360`、`readlink @0xd3388`、`readdir @0xd34a8`、`closedir @0xd3a2c`；`0x45078`：`readdir @0x46588`、`lstat @0x46778`、`readlink @0x467a0`、`access @0x46de8` | `reports/limbus-syscall-r24-20261205.md`（`/proc/self/fd` 全表枚举 3270 `readlinkat`） | **架构性不可达** |
+| 16 | 目录遍历 + `readlink` 抹链 | `0xd1100`：`lstat @0xd3360`、`readlink @0xd3388`、`readdir @0xd34a8`、`closedir @0xd3a2c`；`0x45078`：`readdir @0x46588`、`lstat @0x46778`、`readlink @0x467a0`、`access @0x46de8` | `archive/2026-12-21-old-reports/limbus-syscall-r24-20261205.md`（`/proc/self/fd` 全表枚举 3270 `readlinkat`） | **架构性不可达** |
 | 17 | Emulator / Houdini | func `0xd640c`：`Emulator_Detection @0xd6b04`、`Emulator_ProductName @0xd6b10`、`HoudiniSystem @0xd6aa8`、`/data/ @0xd543c` | `archive/20261219-reports-old/limbus-hkr-fields-20261129.md`（`.hkr` `Emulator_*` 全空） | **已阴性** |
 | 18 | USB 调试 / 开发者选项 | 文案 `0x14db90`（USB debugging）/`0x14dc30`（Developer Options）；判定文案槽在 §2 同表 | `archive/20261219-reports-old/limbus-logo-exit-20261129.md` §H1（`adb_enabled 0` 无效） | **已阴性** |
 | 19 | `/system/etc/hosts` 被改（Payment Bypass 位） | `.so` 0 字面（`open/fopen` 25 次是运行期观测，路径来自密文面） | **2026-12-08 第五十轮已补内容比对**：`reports/limbus-hosts-r50-20261208.md`（镜像侧 `sha256 425c3e71…1ff4`、2 行 / 56 B，与 AOSP 原版**逐字节 diff=0**；override 表无 hosts） | **已阴性**（原版，未被改；r50 实测推翻本行旧判「未否证」） |
-| 20 | `ro.*` 属性面 | **`.so` 无 `__system_property_get` 导入**（`13-nm-D-undefined.txt` 全表核过）；仅 `ro.build.version.sdk=` `0x14d060` 与 `/system/build.prop` `0x14d078`（xunwind 取 SDK 用） | `archive/20261219-reports-old/limbus-prop-experiment-20261129.md`、`reports/limbus-singlekey-bootimage-r30-20261206.md`（三键全阴性） | **已阴性** |
+| 20 | `ro.*` 属性面 | **`.so` 无 `__system_property_get` 导入**（`13-nm-D-undefined.txt` 全表核过）；仅 `ro.build.version.sdk=` `0x14d060` 与 `/system/build.prop` `0x14d078`（xunwind 取 SDK 用） | `archive/20261219-reports-old/limbus-prop-experiment-20261129.md`、`archive/2026-12-21-old-reports/limbus-singlekey-bootimage-r30-20261206.md`（三键全阴性） | **已阴性** |
 | 21 | 自身完整性 / sealed dex 自校验 | `25ea0`（`%s/sealed%d.obk` `0x154458` 族）、`7667c`（`%s/appsealing.dex`、`seal eh.bdc`）、`0x3ca78`（`%s/%s.ehk`）、`0x600c0` | `archive/20261219-reports-old/limbus-appsealing-20261129.md` §5（止损条件：不改 APK） | **架构性不可达**（改它就是越界 patch/hook） |
 | 22 | 加密检测载荷本体 | `assets/AppSealing/` 21 件：`di` 87936 B H=8.00、`si` 194933 B H=7.05、`0.t/1.t/2.t/5.t` H=7.99、`hr` 7776 B H=7.98（均含 ~12 B 明文头后即随机） | —（本轮新增） | **架构性不可达**（静态不可读） |
 | 23 | 反注入：`scan_maps_for_name` + `FAST_SEARCH_MAPS` | `FAST_SEARCH_MAPS__ @0x154950` / `..._SYMBOL__ @0x154968`（func `0x40d48`）；`8f920` 的 `scan` 语义与 [外证] 的 `scan_maps_for_name("libcovault-appsec.so")` 对齐 | —（本轮新增） | **须重建 image**（droidloom 的 interposer 只影响 maps 行，改它=换 image 形态） |
@@ -109,7 +109,7 @@ $ grep -inP '\b0x4e5b\b' out/limbus-static-r49-20261208/30-disasm.txt
   - 按名（进程身份）：`0x42484` 找 `app_process` + `/system/bin/` 算基址，失败打 `"%s: Not verified app process"`。
   - 只解析不比对：`0xa88f0`（`/proc/self/maps @0xa8938`）`open→read→sscanf`，之后即 `close`；无哈希/`memcmp`。
   - 反证项：全 `.so` 无 `/proc/self/maps` + `crc32/inflate/memcmp` 的组合（`0xa88f0` 的 PLT 面只有 `open/lseek/read/sscanf/close/usleep`）。
-  ⇒ 与 `reports/limbus-maps-content-20261205.md` 的「内容面不可判定」相比，本轮把**明文面**收了：**明文不读 maps 内容**；
+  ⇒ 与 `archive/2026-12-21-old-reports/limbus-maps-content-20261205.md` 的「内容面不可判定」相比，本轮把**明文面**收了：**明文不读 maps 内容**；
   若运行期真读内容，那也在 #22 的密文载荷里（[推断]）。
 
 ---

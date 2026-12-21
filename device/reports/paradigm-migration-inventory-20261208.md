@@ -24,7 +24,7 @@
 | 源 | 现状一句话 | 判类 | 迁移目标 | 依据/指针 |
 |---|---|---|---|---|
 | `TASKS/dim/D1.md` | ✅ 已日用（vk189 在机、桌面/音频/触觉全 ok）；开放项 5 条全为设备日常边角 | **B** | `.pi/plans/lane-device-daily/PLAN.md`；＋C 片（plymouth mask「未实施、需你拍板」）→ HUMAN 新建行 | D1.md L7 开放项①②④⑤；追加指针节 `archive/20261219-reports-old/apt-upgrade-feasibility-20261129.md` |
-| `TASKS/dim/D2.md` | 「已进树 1 系列；SENT 8 系列；可投 4 件」；dwc3 v17 / elden DTS delta / awqz 类在飞 | **A** | `UPSTREAM.md` §7 现有行 **M2 / M3 / M3-DTS / M6 / M8**（不新建） | D2.md L7 全文；§7「2026-11-26 投递」表；`reports/upstream-status-20261205.md` |
+| `TASKS/dim/D2.md` | 「已进树 1 系列；SENT 8 系列；可投 4 件」；dwc3 v17 / elden DTS delta / awqz 类在飞 | **A** | `UPSTREAM.md` §7 现有行 **M2 / M3 / M3-DTS / M6 / M8**（不新建） | D2.md L7 全文；§7「2026-11-26 投递」表；`archive/2026-12-21-old-reports/upstream-status-20261205.md` |
 | `TASKS/dim/D3.md` | ✅ 拼音/单栈可用；余 ①a 源码正解需重编 osk-stub、①b「屏上长句连续选词 = 需真人判读」、③④ | **B** | `.pi/plans/lane-ime-desktop/PLAN.md`；＋C 片（①b 真人）→ HUMAN 新建行 | D3.md L7 开放项①a/①b/③；`archive/20261219-reports-old/d3-rime-ondevice-20261124.md` |
 | `TASKS/dim/D4.md` | 共存契约冻结；开放项 = 三个最小单变量实验 / KSU 件未上机 / slim v3 / Waydroid C5+C8+C9 | **B** | `.pi/plans/lane-android-coexist/PLAN.md`（与 G2 C5/C9 合并，见 §3） | D4.md L7 开放项①②③④ |
 | `TASKS/dim/D5.md` | ✅「**本维度已收口（2026-11-24 对账）**…现无开放项」 | **D** | 归档（不迁） | D5.md L7 首句 + 开放项全部删除线 |
@@ -125,8 +125,8 @@
 
 | 源 | 现状一句话 | 判类 | 迁移目标 | 依据/指针 |
 |---|---|---|---|---|
-| `TASKS/G1.md` G1-38 | 🟡 主链已通；**2026-12-06 上机把「四类边角样本」改写成一条链路段**：断点 = compositor 发给 stevia 只有 `deactivate()+done()`，`activate()` 一次没发 | **B** | `.pi/plans/lane-osk-autoshow/PLAN.md`；＋A 片（若判为 phoc input-method-relay 上游缺陷）→ 尾节裁决 | G1.md **L38**（★2026-12-06 段）；`reports/g1-38-osk-autoshow-relay-20261206.md`；HUMAN 现有 **H6** 已过期（文件自述「不再是需真人做四类样本」） |
-| `TASKS/G1.md` G1-39 | 🟡 PMTU 黑洞：`tcp_mtu_probing=1` 三臂 A/B/C 已验并持久化；**未验**真实热点失败率、**未决** `mtu 1400` 是否降级为「仅热点」 | **B** | `.pi/plans/lane-net-selfheal/PLAN.md`；＋C 片（一次计划内重启验持久化）= HUMAN 现有 **H14** | G1.md **L39**（★2026-12-06 根治面已验段）；`reports/g1-39-tcp-mtu-probing-20261206.md` |
+| `TASKS/G1.md` G1-38 | 🟡 主链已通；**2026-12-06 上机把「四类边角样本」改写成一条链路段**：断点 = compositor 发给 stevia 只有 `deactivate()+done()`，`activate()` 一次没发 | **B** | `.pi/plans/lane-osk-autoshow/PLAN.md`；＋A 片（若判为 phoc input-method-relay 上游缺陷）→ 尾节裁决 | G1.md **L38**（★2026-12-06 段）；`archive/2026-12-21-old-reports/g1-38-osk-autoshow-relay-20261206.md`；HUMAN 现有 **H6** 已过期（文件自述「不再是需真人做四类样本」） |
+| `TASKS/G1.md` G1-39 | 🟡 PMTU 黑洞：`tcp_mtu_probing=1` 三臂 A/B/C 已验并持久化；**未验**真实热点失败率、**未决** `mtu 1400` 是否降级为「仅热点」 | **B** | `.pi/plans/lane-net-selfheal/PLAN.md`；＋C 片（一次计划内重启验持久化）= HUMAN 现有 **H14** | G1.md **L39**（★2026-12-06 根治面已验段）；`archive/2026-12-21-old-reports/g1-39-tcp-mtu-probing-20261206.md` |
 | `TASKS/G1.md` G1-22 | 🟢 根因已指名、停止采样；已按判据实测并改默认（相机常驻 10 min18 s 零复位） | **D** | 归档 | G1.md **L23** |
 | `TASKS/G1.md` G1-30 | ❌ 口径更正：slim 不作日常启动（vk60 外设全不可用，归因 initramfs 非驱动） | **D** | 归档 | G1.md **L30** |
 | `TASKS/G1.md` G1-33 | 🟢 已随根因指名结项（与 G1-22 同一条 bug，历史双 ID） | **D** | 归档 | G1.md **L33** |

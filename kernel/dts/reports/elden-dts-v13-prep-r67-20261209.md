@@ -1,7 +1,7 @@
 # elden 板 DTS v13 备料（第六十七轮 lane c，第二次派发，2026-12-09）
 
 > 输入件：`patches/upstream/elden-dts-v12-20261201/`（README+GATES+唯一 patch，未投递）、
-> `TASKS/UPSTREAM.md` §N3/N5 行、`reports/n5-gmu-dt-20261205.md`、门脚本
+> `TASKS/UPSTREAM.md` §N3/N5 行、`archive/2026-12-21-old-reports/n5-gmu-dt-20261205.md`、门脚本
 > `scripts/gate-upstream-dtbs.sh`、风格门 `scripts/msg-style-check.py` + upstream-kernel-style SKILL。
 
 ## 0. 开工落盘（先读后动）

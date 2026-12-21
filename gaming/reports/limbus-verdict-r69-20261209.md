@@ -46,7 +46,7 @@
 | `TASKS/next/T57.md` 第四十轮收口 | 属性面（5 键）/内核串面/mounts 切片/SELinux/syscall 面**全阴性或不可达**；状态 = 🟢 收口（取证完成、无可行过法） | R-a/R-b 的「已否证」底账 |
 | `TASKS/next/T57.md` r28/r30/r36 段 | r28 uprobe：判定线程读取集 = fingerprint×2 / build.product×2 / incremental×1 / `ro.bootimage.build.fingerprint`×2；r30 该键单变量**阴性**⇒属性面结案；r36 内核 `CONFIG_LOCALVERSION` A/B 两臂都杀 | R-a 的「可读键已穷尽」依据 |
 | `TASKS/next/T57.md` r18（五维取证）/r19/r20/r21 | 6 键同改 ⇒ **limbus launcher 在 PM 层不可解析**（功能性副作用先例）；单键 4 档全阴性；`libbinder` 等长中性化 ⇒ cell 起不来 | R-a 的风险底账 |
-| `reports/limbus-channels-r26-20261205.md` | 14 行通道矩阵 = 6 in-window / 7 out-of-window / 1 undecided；phoc 阴性对照 hits 0 | 「通道命中 ≠ 判据」，不再投采集窗 |
+| `archive/2026-12-21-old-reports/limbus-channels-r26-20261205.md` | 14 行通道矩阵 = 6 in-window / 7 out-of-window / 1 undecided；phoc 阴性对照 hits 0 | 「通道命中 ≠ 判据」，不再投采集窗 |
 | `archive/20261219-reports-old/android-compat-route-decision-20261128.md` §1.2 #26 | limbic 反作弊 = **(c) 形态固有**，不是可修缺陷 | 与 R-d 一致 |
 | `archive/20261219-reports-old/c3-pi-tiers-closeout-20261110.md` + `archive/20261219-reports-old/c3-spic-verdict-20261115.md` | PI 三档：BASIC/DEVICE「不加对策必失败」、STRONG **结构性不可达**；Waydroid 实测 `deviceRecognitionVerdict=[]`；Widevine **连 L3 库都没有** | R-c 的天花板 |
 | `archive/20261219-reports-old/droidloom-feasibility-plan-20261030.md:129,142` | droidloom 分配器**拒绝 protected allocation**；vendor `mediadrm/` 只有 ClearKey | R-c 在 droidloom 上**比 Waydroid 更窄**（不是更宽） |

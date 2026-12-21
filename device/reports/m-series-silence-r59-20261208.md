@@ -19,7 +19,7 @@
 | **M6** DSI-PHY v3 | Dmitry Baryshkov（R-b） | 2026-11-27 20:26:47Z（+0200） | **9.77 d** | `…/linux-arm-msm/20261126052049.1544229-1-xiaqinghuan@mail.ustc.edu.cn`（mbox 2 封） | 「9；无外发、等取件」 | 一致（口径=整数天，9 vs 9.77 ✓） |
 | **M8** mdss v6 | sashiko 机器人 | 2026-12-02 09:22:34Z | **5.24 d** | `…/dri-devel/20261202090933.3989092-1-xiaqinghuan@mail.ustc.edu.cn`（mbox 6 封：4 我方 + 2 机器人） | 「6；下一轮只读复查线程末封」 | 一致（ceil ✓）；本报告即该「只读复查」的结果：末封机器人、无人类新言 |
 | **M11** pstore v1 | 我方（首封 ping） | 2026-11-25 09:07:09Z（+0800） | **12.25 d** | `…/lkml/20261116040049.434247-1-xiaqinghuan@mail.ustc.edu.cn`（mbox 4 封全我方） | 「13」 | 一致（ceil ✓） |
-| M10 ADSP fastrpc | —（已 Applied `6b032524be16`） | — | — | 台账/`reports/upstream-status-20261205.md` | 合入✅ | 一致，结项不查 |
+| M10 ADSP fastrpc | —（已 Applied `6b032524be16`） | — | — | 台账/`archive/2026-12-21-old-reports/upstream-status-20261205.md` | 合入✅ | 一致，结项不查 |
 | M9 / M9-收口 / M3-6 / M5 / M7 / M12 | 撤回❌ / 已裁 | — | — | 台账 | — | 一致，结项不查 |
 
 （`Date` 头为发件人本地时区，换算 UTC 已逐条核；「一致」按台账列口径「→2026-12-08 取整」评。）

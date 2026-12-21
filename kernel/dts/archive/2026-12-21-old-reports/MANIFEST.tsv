@@ -1,0 +1,5 @@
+orig_path	archive_path	bytes	sha256
+kernel/dts/reports/d12-dts-v7-v10-20261205.md	kernel/dts/archive/2026-12-21-old-reports/d12-dts-v7-v10-20261205.md	21210	6ee9dc4fff74f1b46105877dc10efef87cfe822931cc2b274358325fb2a1ab3f
+kernel/dts/reports/dts-delta-prep-20261205.md	kernel/dts/archive/2026-12-21-old-reports/dts-delta-prep-20261205.md	5966	1f0b3404ad4784d7b4af44e15a9bbd636c8d9ce82b915c062e4359a657a53aba
+kernel/dts/reports/n5-gmu-dt-20261205.md	kernel/dts/archive/2026-12-21-old-reports/n5-gmu-dt-20261205.md	9186	eb8c09f9bf0a3c2d7b252b9bb1549b29575d4b0500b98794cbb39107256724ed
+kernel/dts/reports/t82-binding-batch-r24-20261205.md	kernel/dts/archive/2026-12-21-old-reports/t82-binding-batch-r24-20261205.md	18660	5957237dc8dd6a01644650d2dfa1630970463b0bbd54323e0ed336bc753d89cd

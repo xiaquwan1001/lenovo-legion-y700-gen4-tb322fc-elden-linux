@@ -241,7 +241,7 @@ checkpatch `0 errors / 0 warnings / 0 checks`（§3 G2、§5.3 G3 两条独立�
 | 「照 `sm8750-mtp.dts` 的写法」 | `arch/arm64/boot/dts/qcom/sm8750-mtp.dts:982-984` = `&iris { status = "okay"; };` | 成立（逐字节同款） |
 | 「驱动默认固件名即 `vpu35_p4.mbn`，无需 override」 | `drivers/media/platform/qcom/iris/iris_platform_vpu3x.c:50` `.fwname = "qcom/vpu/vpu35_p4.mbn"`；`sm8750.dtsi` 的 iris 节点**无** `firmware-name`（grep 0 命中） | 成立 |
 | 「固件在 stock firmware 里可得」 | `DEVICE/CAPABILITIES.md` 桶② 行：`qcom/vpu/vpu35_p4.mbn` 在位（本机 rel0030，上游 `VIDEO.VPU.3.5-0040` 同名可替） | 成立（仓内既有取证） |
-| 「a6xx gmu 驱动由 GPU 基址推导 mmio offset ⇒ 两种映射都可用」 | `drivers/gpu/drm/msm/adreno/a6xx_gmu.c:2286`（及 `:2446`）`/* Identify gmu base offset from gpu base address */ gmu->mmio_offset = (u32)(start - res->start);`（`res` = GPU 的 `kgsl_3d0_reg_memory`）+ `a6xx_gmu.h:139` `GMU_BYTE_OFFSET(gmu, offset) (((offset) << 2) - (gmu)->mmio_offset)` ⇒ 绝对地址 = GPU 基址 + offset×4，与 gmu reg 基址无关 | 成立（与 `reports/n5-gmu-dt-20261205.md` §58-67 同判） |
+| 「a6xx gmu 驱动由 GPU 基址推导 mmio offset ⇒ 两种映射都可用」 | `drivers/gpu/drm/msm/adreno/a6xx_gmu.c:2286`（及 `:2446`）`/* Identify gmu base offset from gpu base address */ gmu->mmio_offset = (u32)(start - res->start);`（`res` = GPU 的 `kgsl_3d0_reg_memory`）+ `a6xx_gmu.h:139` `GMU_BYTE_OFFSET(gmu, offset) (((offset) << 2) - (gmu)->mmio_offset)` ⇒ 绝对地址 = GPU 基址 + offset×4，与 gmu reg 基址无关 | 成立（与 `archive/2026-12-21-old-reports/n5-gmu-dt-20261205.md` §58-67 同判） |
 
 两个**边界项**（不改件，交 L0 定；改了必须重跑 §3–§7 全部并重算 sha）：
 
