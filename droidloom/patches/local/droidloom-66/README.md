@@ -1,7 +1,7 @@
 # patches/local/droidloom-66 — 我方 2 条 local 提交在 v0.1.0-66 上的重打
 
 **来源**：`patches/local/droidloom-64/`（64 代工作副本，**原件保留不动**），其源头 = `patches/local/droidloom-58/`。
-树 = `build/droidloom-66-src`（`git -C ~/src/droidloom archive v0.1.0-66` 解出，66 = `fbf986d`）。
+树 = `build/droidloom-66-src`（`git -C ~/y700-elden/droidloom/external/src/droidloom archive v0.1.0-66` 解出，66 = `fbf986d`）。
 
 | 件 | 64 现状 | 66 现状 | 处理 |
 |---|---|---|---|
@@ -20,7 +20,7 @@
 重打方法（可复现）：
 
 ```sh
-git -C ~/src/droidloom archive v0.1.0-66 | tar -x -C build/droidloom-66-src
+git -C ~/y700-elden/droidloom/external/src/droidloom archive v0.1.0-66 | tar -x -C build/droidloom-66-src
 cd build/droidloom-66-src
 git apply <本目录>/0002-*.patch <本目录>/0003-*.patch
 ```

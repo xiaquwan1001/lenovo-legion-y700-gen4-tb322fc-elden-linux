@@ -13,7 +13,7 @@
 | `pipewire/pipewire` | 无代码补丁；SBC channel-mode 是 issue 提案（推荐暴露 `bluez5.a2dp.sbc.channel-mode`） | **issue #5659 已开**（作者 `xuqianhui`，created 2026-12-15，updated 2026-12-21T03:11:42Z，`notes=0`），正文与本地 draft 一致（仅排版/AI 披露格式微差） | **否（本轮无 patch 可投）** | 等维护者回应；若接受再按方案 (a) 写 pipewire 代码补丁（目前只有 issue，不能伪造补丁/测试读数） |
 | `mesa/mesa` | 两处 26.1.6 本地回移：a830 chip-id、turnip lazy-memory 空指针 | **已上游化**：`2061a5ee`（a830 chip-id，26.3 起）与 `78f9b71d` / MR `!42828`（merged 2026-10-02） | **否（无需投）** | 仅剩可选动作：提名 `2061a5ee` backport 到 `26.2`（`kernel/general/drafts/mesa-turnip-830-44050001-20261208/README.md` §3，需用户批准，未做） |
 | `wayland/wayland` | **无本地改动**（`~/src/wayland-1.26.0` 干净，tag `1.26.0` = `87cc8a8`，只用于构建 `wayland-scanner 1.26.0`） | — | **否** | 无 |
-| 其他 fd.o 项目（`feedbackd` / `libinput` / `libdrm` / `weston` / `xdg-desktop-portal` 等） | **无上游投递向本地补丁**（扫描 `*.patch` + 报告，无对应改动）。注 1：`libssc` 上游已迁 Codeberg（fd.o `mobile-linux/libssc` 404），不属本清单。注 2：`~/src/droidloom/android/aosp-patches/` 有 37 枚 Android AOSP 补丁，其中若干 `*-mesa-*` / `libdrm-*` 属 droidloom/Android 专属构建改动，非 freedesktop 上游可投格式，未纳入。 | — | **否** | 无 |
+| 其他 fd.o 项目（`feedbackd` / `libinput` / `libdrm` / `weston` / `xdg-desktop-portal` 等） | **无上游投递向本地补丁**（扫描 `*.patch` + 报告，无对应改动）。注 1：`libssc` 上游已迁 Codeberg（fd.o `mobile-linux/libssc` 404），不属本清单。注 2：`~/y700-elden/droidloom/external/src/droidloom/android/aosp-patches/` 有 37 枚 Android AOSP 补丁，其中若干 `*-mesa-*` / `libdrm-*` 属 droidloom/Android 专属构建改动，非 freedesktop 上游可投格式，未纳入。 | — | **否** | 无 |
 
 > 「可投」= 已有干净 base 的 `git format-patch` 补丁、无同题重复、无产品特例，且本轮外发批准未被裁决为「不投」。
 > 各项目的完整判据/证据指针/待办见子目录 `INDEX.md`；只读接口读数摘录见 `EVIDENCE/readonly-checks-20261221.md`。

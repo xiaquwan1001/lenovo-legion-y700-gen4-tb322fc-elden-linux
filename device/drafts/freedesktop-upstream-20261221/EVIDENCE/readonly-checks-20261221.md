@@ -81,4 +81,4 @@
 
 - `~/projects/armlinux-phosh/patches-userland/`、`y700-elden`、`~/src` 内 `*.patch` 与报告按项目名扫描（`feedbackd/libinput/libdrm/weston/xdg-desktop-portal/wayland-protocols/pipewire/wlroots/iio-sensor-proxy/mesa`）：除本包 6 组外未发现其它 fd.o 项目的上游投递向本地补丁。
 - `libssc` 上游不在 fd.o（`gitlab.freedesktop.org/mobile-linux/libssc` 404；现址 Codeberg，见 `kernel/sensors/archive/20261219-reports-old/sensor-libssc-prep-20261126.md`）。
-- `~/src/droidloom/android/aosp-patches/`（37 枚）含 Android 专属 mesa/libdrm 补丁，属 droidloom 构建面，未纳入。
+- `~/y700-elden/droidloom/external/src/droidloom/android/aosp-patches/`（37 枚）含 Android 专属 mesa/libdrm 补丁，属 droidloom 构建面，未纳入。

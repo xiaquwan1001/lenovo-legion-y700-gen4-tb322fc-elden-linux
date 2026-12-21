@@ -30,7 +30,7 @@ readonly SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 if [[ -f $SCRIPT_DIR/../arch/version.json ]]; then
     default_source=$(cd "$SCRIPT_DIR/../.." && pwd)
 else
-    default_source=${DROIDLOOM_SOURCE:-/home/xuqianhui/src/droidloom}
+    default_source=${DROIDLOOM_SOURCE:-/home/xuqianhui/y700-elden/droidloom/external/src/droidloom}
 fi
 
 # The host programs every package carries, with the output paths they own.
@@ -86,7 +86,7 @@ usage() {
 
 Options:
   --source DIR    Droidloom source checkout (default: this tree, else
-                  $DROIDLOOM_SOURCE, else /home/xuqianhui/src/droidloom)
+                  $DROIDLOOM_SOURCE, else /home/xuqianhui/y700-elden/droidloom/external/src/droidloom)
   --sysroot DIR   ARM64 sysroot for --arch arm64 (debian/cross-arm64.sh)
   --payload DIR   staged payload (runtime/, image/, base/) to pack
   --arch ARCH     amd64 (x86_64) or arm64 (aarch64); default: host

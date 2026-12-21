@@ -23,7 +23,7 @@ pkg-config exited with status code 1
 ## 真因
 
 `PKG_CONFIG_LIBDIR` 与 `PKG_CONFIG_SYSROOT_DIR` 都是**相对路径**，而 `cargo build` 的 cwd 是 **Droidloom 源码仓**
-（这里 `~/src/droidloom`，由 `--source`/`DROIDLOOM_SOURCE` 决定），不是脚本所在目录 ⇒ pkg-config 从错误的
+（这里 `~/y700-elden/droidloom/external/src/droidloom`，由 `--source`/`DROIDLOOM_SOURCE` 决定），不是脚本所在目录 ⇒ pkg-config 从错误的
 基准目录找 `.pc`。同理 `RUSTFLAGS` 里的 `-L native=`、`link-arg=-Wl,-rpath-link=` 也一起错。
 
 ## 处置

@@ -4,10 +4,10 @@
 
 基线 = 上游 `denialwm/droidloom` `origin/main` HEAD **`250fe9d`「Package release 58」**（2026-12-03T21:23Z
 发布 `droidloom-runtime-0.1.0-58-aarch64`）。
-本地分支 `~/src/droidloom` 的 **`elden-rebase-58`** = `250fe9d` + 3 个 `local:` 提交。
+本地分支 `~/y700-elden/droidloom/external/src/droidloom` 的 **`elden-rebase-58`** = `250fe9d` + 3 个 `local:` 提交。
 
 ```console
-$ git -C ~/src/droidloom log --oneline elden-rebase-58 -4
+$ git -C ~/y700-elden/droidloom/external/src/droidloom log --oneline elden-rebase-58 -4
 493b8f5 local: route keys to the task whose surface holds the text input
 90f3877 local: keep the host text input enabled while Android restarts its IME
 bb87c30 local: lease the host's resolvers to the cell
@@ -84,10 +84,10 @@ $ strings out/droidloom-58/runtime-bins/droidloomd | grep -c '/run/systemd/resol
 ## 4 应用与回退
 
 ```sh
-git -C ~/src/droidloom checkout -b elden-rebase-58 origin/main   # origin/main 须已 fetch 到 250fe9d
-git -C ~/src/droidloom am /path/to/patches/local/droidloom-58/000*.patch
+git -C ~/y700-elden/droidloom/external/src/droidloom checkout -b elden-rebase-58 origin/main   # origin/main 须已 fetch 到 250fe9d
+git -C ~/y700-elden/droidloom/external/src/droidloom am /path/to/patches/local/droidloom-58/000*.patch
 # 回退
-git -C ~/src/droidloom checkout origin/main && git -C ~/src/droidloom branch -D elden-rebase-58
+git -C ~/y700-elden/droidloom/external/src/droidloom checkout origin/main && git -C ~/y700-elden/droidloom/external/src/droidloom branch -D elden-rebase-58
 ```
 
 补丁按 0001→0002→0003 顺序 `git am`（三者互不依赖，但 `0003` 的上下文在 `0002` 之后的行号更省 fuzz）。

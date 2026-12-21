@@ -19,7 +19,7 @@
 
 ## 另见（非本清单投递项）
 
-- `~/src/droidloom/android/aosp-patches/` 有 Android AOSP 补丁集（含 `0007-minigbm-amdgpu-platform`、`0011-mesa-zink-kgsl`、`0014-mesa-background-cpu-placement`、`0016-mesa-turnip-hwui-queues`、`0018-mesa-ir3-alias-array-sources`、`0019-mesa-turnip-a722-no-bv`、`0022-mesa-monotonic-gl-names`、`0024-mesa-ir3-cache-source-identity`、`0028-mesa-android-app-shader-cache`、`0042-mesa-panfrost-g78-g710`、`0015-libdrm-empty-version-strings`、`0036-libdrm-2.4.134`、`0037-drm-ffi-syncobj-point` 等），属 droidloom/Android 构建树改动（AOSP 补丁格式、依赖 Android 分支/Soong），不是 freedesktop 上游可投格式，未纳入本整理包。
+- `~/y700-elden/droidloom/external/src/droidloom/android/aosp-patches/` 有 Android AOSP 补丁集（含 `0007-minigbm-amdgpu-platform`、`0011-mesa-zink-kgsl`、`0014-mesa-background-cpu-placement`、`0016-mesa-turnip-hwui-queues`、`0018-mesa-ir3-alias-array-sources`、`0019-mesa-turnip-a722-no-bv`、`0022-mesa-monotonic-gl-names`、`0024-mesa-ir3-cache-source-identity`、`0028-mesa-android-app-shader-cache`、`0042-mesa-panfrost-g78-g710`、`0015-libdrm-empty-version-strings`、`0036-libdrm-2.4.134`、`0037-drm-ffi-syncobj-point` 等），属 droidloom/Android 构建树改动（AOSP 补丁格式、依赖 Android 分支/Soong），不是 freedesktop 上游可投格式，未纳入本整理包。
 
 ## 证据指针
 

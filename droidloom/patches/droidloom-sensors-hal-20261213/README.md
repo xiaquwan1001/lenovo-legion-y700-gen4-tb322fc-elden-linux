@@ -105,6 +105,6 @@ BASE=$HOME/elden-cache/…/vendor.raw.img ./repack.sh   # ⇒ vendor-r94-sensors
 
 1. **跨重启验证**（唯一未验项）：整机重启后核 `systemctl is-active droidloom-sensors-stub` + cell 内 3 台传感器（与 H14 同批）。
 2. **正统端点（可选、非阻塞）**：把「稳定投影目录」换成 droidloom `devices` 端点（协议块 112–127 + `Endpoint::Sensors` + `sensors.rs` + socket 一条 + supervisor 白名单），
-   形状 = `reports/sensors-path-r93-20261213.md` §1.5 B-i；代价 = 改 `~/src/droidloom` Rust 侧 + 重编，属上游 PR 面。
+   形状 = `reports/sensors-path-r93-20261213.md` §1.5 B-i；代价 = 改 `~/y700-elden/droidloom/external/src/droidloom` Rust 侧 + 重编，属上游 PR 面。
 3. **上游化**：本件形状 = 「镜像 5 件 + 自编 HAL」，可作为 droidloom 上游 PR 的实物依据（`Android.bp` 需要加 `rust_binary`/`cc_binary`）。
 4. **参考实现版（10 台合成）的定位 = 离线探针件**：不部署、不作验收基线；用途见 `TASKS/next/T131.md`「r95 裁决」。
