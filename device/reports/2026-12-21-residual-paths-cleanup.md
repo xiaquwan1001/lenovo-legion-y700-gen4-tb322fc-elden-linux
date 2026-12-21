@@ -1,6 +1,6 @@
 # 2026-12-21 分仓遗留旧路径与产物噪声收口（第三批）
 
-**结论**：复核列出的 9 项全部收口——2 个被误移出的服役脚本（`tree-lease.sh` / `trial.sh`）已从 `~/backup/y700-meta-20261221/scripts/` 恢复进主题 `scripts/` 并改好调用方；仓库根旧路径（`$ROOT/reports/*`、`$ROOT/patches/upstream`、`$ROOT/.githooks`）与 2 处功能性断链已改对；11 个误入库的 kbuild `.cmd` 产物清出索引并加 `.gitignore` 规则；缓存台账迁到 `kernel/*` 新布局，`device/scripts/cache-audit.sh --check` 实测 **PASS**（20 条已核对，cache zone = 5 项）。附带修掉上一轮批量改写引入的 2 处 `$out`→`$device/out` 变量破坏与 2 处功能性断链（`gesture-apk-flows-selftest.sh` 177/177 PASS）。本轮**功能性旧根路径残留 = 0**。
+**结论**：复核列出的 9 项全部收口——2 个被误移出的服役脚本（`tree-lease.sh` / `trial.sh`）已从 `~/backup/y700-meta-20261221/scripts/` 恢复进主题 `scripts/` 并改好调用方；仓库根旧路径（`$ROOT/reports/*`、`$ROOT/patches/upstream`、`$ROOT/.githooks`）与 2 处功能性断链已改对；11 个误入库的 kbuild `.cmd` 产物清出索引并加 `.gitignore` 规则；缓存台账迁到 `kernel/*` 新布局，`device/scripts/cache-audit.sh --check` 实测 **PASS**（20 条已核对，cache zone = 5 项）。附带修掉上一轮批量改写引入的 2 处 `$out`→`$device/out` 变量破坏与 2 处功能性断链（`gesture-apk-flows-selftest.sh` 177/177 PASS）。本轮收口后经复核又补了 **2 条 P1 + 1 条 P2**（§15）：3 个漏改旧根脚本（`"$ROOT"/backup` / `"$ROOT"/logs` 引号提前闭合写法）与 `cross-project-gate` 侧 5 个发信链实件路径已同步到分仓布局；动态复核口径下功能性旧根残留 **28 → 8 → 4**（余 4 行无害，逐条见 §12）。
 
 ## 1. `tree-lease.sh`（备份有原件 → 恢复）
 
@@ -110,7 +110,7 @@
 | 跟踪的 `.cmd` 产物 | 11 | 0（+ `.gitignore` `*.cmd`） |
 | `cache-audit --check` FAIL 行 | 15 | **0（PASS）** |
 | 本轮改动文件 | — | **38 个**（25 M + 11 D + 2 A；含新恢复 2 脚本） |
-| 语法检查（改动脚本） | — | **22/22 通过，0 错** |
+| 语法检查（改动 .sh） | — | **24/24 通过，0 错**（实测 `3c86ff067e` 改动 .sh 共 24 个） |
 
 ## 11. 验证
 
@@ -126,18 +126,20 @@
 | `bash device/scripts/vk-alloc.sh install` | 打印 `SKIP hooks …` + 悬空告警（不假成功） |
 | `bash phosh/scripts/gesture-apk-flows-selftest.sh` | 177/177 PASS（修复后） |
 | `bash device/scripts/env-build-slot-selftest.sh` | 16/16 PASS（回归） |
-| `bash -n` 22 个改动脚本 | 0 错 |
+| `bash -n` 24 个改动 `.sh`（`3c86ff067e`） | 24/24 通过，0 错 |
 
 ## 12. 剩余功能性旧路径引用计数
 
 扫描面：25 个在役 `*/scripts` 目录下受跟踪 `.sh/.py`（475 个，HEAD a1e2e61fd8）。
 
-- **功能性旧根路径**（`$ROOT/$REPO/$OLDPWD` + 旧根 `scripts|reports|patches/upstream|patches-userland|.githooks|out|logs|runs|wt|assets|backup`，或 `./scripts/`，或 `patches-userland`，非注释行）：**前 27 行 → 后 4 行**。这 4 行逐条判定：
-  1. `device/scripts/vk-alloc.sh:39` — `$ROOT/.githooks/commit-msg`，在 `if [ -d "$ROOT/.githooks" ]` 显式 SKIP 分支内（非默认路径）；
-  2. `device/scripts/apply-kernel-fragment.sh:73` — `cd "$K"` 后的**上游内核树** `./scripts/kconfig/merge_config.sh`（非仓库根）；
-  3. `kernel/upstream/scripts/style-calibration.py:6` — 文档字符串；
-  4. `waydroid/scripts/waydroid-haptics-bake-patch.py:4` — 文档字符串。
-  ⇒ **真·功能性残留 = 0**。
+- **功能性旧根路径**（`$ROOT/$REPO/$OLDPWD` 或 `./` 开头的旧根 `scripts|reports|patches/upstream|patches-userland|.githooks|out|logs|runs|wt|assets|backup`，含引号提前闭合变体 `"$ROOT"/backup`，或裸 `patches-userland/`；非注释行；扫描面 = 在役 25 个 `*/scripts` 目录下受跟踪 `.sh/.py`，软链指向仓外者不重复计）：**复核实测 28 行 → 收口后 8 行 → 本轮 P1-A 修后 4 行**（三次实测：`a1e2e61fd8` 28 行；`bda81f0df7` 8 行；本轮工作树 4 行）。
+  - 收口后遗留的 8 行中，**4 行是漏网功能性残留**（本轮 P1-A 已修，见 §15）：
+    `device/scripts/pack-cloud-backup.sh:39`、`kernel/storage/scripts/f2fs-migrate.sh:107`、`phosh/scripts/ux-probe-timer.sh:90,96`。
+  - 余下 **4 行无害**，逐条判定（本轮修后仅剩这 4 行）：
+    1. `device/scripts/vk-alloc.sh:39` — `$ROOT/.githooks/commit-msg`，在 `if [ -d "$ROOT/.githooks" ]` 显式 SKIP 分支内（非默认路径）；
+    2. `device/scripts/apply-kernel-fragment.sh:73` — `cd "$K"` 后的**上游内核树** `./scripts/kconfig/merge_config.sh`（非仓库根）；
+    3. `kernel/upstream/scripts/style-calibration.py:6` — 文档字符串；
+    4. `waydroid/scripts/waydroid-haptics-bake-patch.py:4` — 文档字符串。
 - 裸旧词行数（`(^|[^/alnum._-])<词>`，全行 / 非注释行；口径与上轮报告不同，不直接对比）：
 
 | 词 | 前（全部/非注释） | 后（全部/非注释） |
@@ -160,3 +162,46 @@
 - 主提交：`refactor(cleanup): 收口分仓遗留旧路径与产物噪声`（下见 `git show --stat`）。
 - 报告提交：`docs(reports): 落盘分仓遗留旧路径与产物噪声收口报告`。
 - 同轮推送 `github`（`xiaquwan1001/lenovo-legion-y700-gen4-tb322fc-elden-linux`）与 `origin`（`git.ustc.edu.cn:xqh/y700-elden`）的 `main`，无 force、无 `--no-verify`。（推送结果见本轮回执/提交注记。）
+
+
+## 15. 复核补丁（P1-A / P1-B / P2，2026-12-21）
+
+### P1-A：3 个漏改旧根路径（引号提前闭合写法）
+
+| 文件 | 行 | 前 → 后 |
+|---|---|---|
+| `device/scripts/pack-cloud-backup.sh` | 39 | `"$ROOT"/backup/*+*/` → `"$ROOT"/device/backup/*+*/` |
+| `kernel/storage/scripts/f2fs-migrate.sh` | 107 | `"$ROOT"/backup/*/gpt-20261025/*.bin` → `"$ROOT"/device/backup/*/gpt-20261025/*.bin` |
+| `phosh/scripts/ux-probe-timer.sh` | 90, 96 | `"$ROOT"/logs/ux-ticks/*.txt` → `"$ROOT"/device/logs/ux-ticks/*.txt` |
+
+- 全量重扫（复核口径，见 §12）：`a1e2e61fd8` 28 → `bda81f0df7` 8 → 本轮修后 **4**（余 4 行即上述无害项）。
+- 语法：3 个脚本 `bash -n` **3/3 通过**。
+- 干跑证据：
+  - `bash device/scripts/pack-cloud-backup.sh --list` → rc=0，清单列出 `device/backup/HA2EXB0E-16+512/*`（匹配 15 行：`unique`/`pre-unlock`/`c0-baseline`/`current-259`/`stock`/boot 备份/gpt 等），无「没找到任何 device/backup/<SN>-<容量档>/ 目录」告警。
+  - `bash phosh/scripts/ux-probe-timer.sh status` → rc=0，`== 最近留档 ==` 读到 `device/logs/ux-ticks/` 下 3 份最新 `.txt`（与 `ls -1t device/logs/ux-ticks/*.txt` 一致）。
+  - `f2fs-migrate.sh` 目标核对：`device/backup/HA2EXB0E-16+512/gpt-20261025/{main0,backup0}.bin` 实存。
+
+### P1-B：发信链脚本在分仓布局下硬失败（`cross-project-gate` 真件）
+
+- 仓内 `kernel/upstream/scripts/send/{preflight,approval,gate,selftest,rate}.{sh,py}` 等是软链 → 真件在 `/home/xuqianhui/cross-project-gate/projects/y700/scripts/send/`；本轮在 cross-project-gate **本地提交 `fa5fc5f`**（`fix(y700): 发信链脚本同步分仓新布局路径`，该仓无 remote），**5 个文件**改动（39 insertions / 35 deletions）：
+  - `preflight.sh`：`CLAIM_CHECK`→`kernel/build/scripts/patch-claim-check.sh`；`RCPT_CHECK`/`MSG_STYLE`/`CLEAN_CHECK`/`DRIFT_CHECK`/`SUB_CHECK`/`DUP_CHECK`→`kernel/upstream/scripts/*`；`TREE_LEASE`→`kernel/build/scripts/tree-lease.sh`；`RECEIPT_DIR`→`device/reports/artifacts/send-preflight`；自测夹具 `S`/`S5`/`S7` 与 send-gate receipt 目录跟随新布局。
+  - `approval.sh`：`LEDGER`→`kernel/upstream/versions/send-approvals.tsv`；申请单输出→`device/out/mail-<UTC日期>/`；receipt 搜索→`device/reports/artifacts/send-{preflight,gate}`；自测夹具同步。
+  - `gate.sh`：`GATE_RECEIPT_DIR`→`device/reports/artifacts/send-gate`（含 `logs/`）；`SEND_LOG_LEDGER`→`kernel/upstream/versions/send-log.tsv`。
+  - `selftest.sh`：真台账 sha 基线→`kernel/upstream/versions/{send-log,send-approvals}.tsv`；夹具 receipt/sent 日志→`device/reports/artifacts/send-gate/`。
+  - `rate.py`（额外同类修复）：默认台账→`kernel/upstream/versions/{send-log,send-log-overrides}.tsv`（否则 G8 频率门读空台账恒绿）；`mail-rcpt-check.py` 回退路径→`y700-elden/kernel/upstream/scripts/`；`discover_logs` 的 `--backfill` 扫描模式改为 `<topic>/drafts/**` + `*/archive/topics/patches-upstream/**` + `device/out/mail-*`（自测夹具同步）。
+- 实测（全部只读/干跑，未发信、未写真实 approval 台账）：
+  - `bash kernel/upstream/scripts/send/preflight.sh --series kernel/audio/drafts/aw88461-20261201-v3 --no-rcpt` → **rc=0**，末行 `PREFLIGHT_OK aw88461-20261201-v3 ...`（G1/G2/G3/G5/G6/G8/G9/G10/G11 全跑；G8 backfill 从新布局日志认出 36 条未记事件，dry-run 不落盘）。
+  - `bash kernel/upstream/scripts/send/preflight.sh --self-test` → **8/8 + G11 6/6，rc=0**。
+  - `bash kernel/upstream/scripts/send/selftest.sh` → **pass=20 fail=0，rc=0**（本地 SMTP sink，真台账 sha256 前后未变）。
+  - `bash kernel/upstream/scripts/send/approval.sh --selftest` → **pass=11 fail=0，rc=0**。
+  - `python3 kernel/upstream/scripts/send/rate.py --self-test` → **PASS=47 FAIL=0，rc=0**。
+  - `bash kernel/upstream/scripts/send/gate.sh status --series kernel/audio/drafts/aw88461-v2-20261220` → rc=0（读到新台账 `family:aw88461-followup` 记录并按节奏层报 PACE-BLOCKED）。
+  - `bash kernel/upstream/scripts/send/gate.sh check --series kernel/audio/drafts/aw88461-v2-20261220` → rc=1（预期：该系列 2026-12-20 已发，节奏层拒；receipt 正常写到 `device/reports/artifacts/send-gate/`）。
+- 副产物清理：上述验证产生的 `device/reports/artifacts/send-preflight/{aw88461-*,selftest-*}-20261221T07*`（含 `-crossgate-*.json`）、`device/reports/artifacts/send-gate/` 已删除，`device/reports/artifacts/send-preflight/latest.json` 已 `git checkout` 复原；`device/reports/artifacts/send-preflight` 文件数回到 174。
+- 已知残余（**未改**）：真实批准台账 `kernel/upstream/versions/send-approvals.tsv` 里既有行的 artifacts 列仍是分仓前相对路径（如 `patches/upstream/aw88461-v2-20261220/series/...`），故对已发系列 `approval --status` 会报 `stale / 投出件缺失`；这是历史数据，不属本轮路径修复范围，重发前需重新 `request/approve`。
+
+### P2：报告数字勘误
+
+- 语法计数：22/22 → **24/24**（实测 `3c86ff067e` 改动 `.sh` 共 24 个，全过）。
+- 旧根残留计数：27→4 → 按复核口径实测 **28 → 8**，本轮 P1-A 修后 **4**（均无害，见 §12）。
+- 删除不实结论「真·功能性残留 = 0」，改为上列实测与逐条判定。
