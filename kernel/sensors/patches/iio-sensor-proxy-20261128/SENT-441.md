@@ -1,7 +1,9 @@
-# SENT / 未发 — iio-sensor-proxy #441 回帖（2026-12-21）
+# SENT — iio-sensor-proxy #441 回帖（2026-12-21）
 
 - 目标：`https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/issues/441`（GitLab project 5287, issue iid 441）
-- 状态：**草稿已过门禁，未发出**：`glab api projects/5287/issues/441/notes -X POST` 返回 **401 Unauthorized**（gitlab.freedesktop.org 当前 token 只读/无写权限）⇒ 凭据/权限人工门，待用户处理后再发。
+- 状态：**已发出**（2026-12-21T09:13:28Z）：`POST /api/v4/projects/5287/issues/441/notes` → **HTTP 201**，note id `3870789`（author `xuqianhui`）；发前 receipt 有效（ttl 09:52:26Z，draft sha256 `929bf9c7…` 与文件一致）。前次 401 = 请求头重复/工具配置问题，非 token 只读；token 实际含 `api` + `write_repository` 且能写。
+- **MR 尝试（2026-12-21，用户交办）**：SSH key `pc`（id `23582`，2026-11-29 已登记）经 `ssh.gitlab.freedesktop.org:22` 认证成功（`Welcome to GitLab, @xuqianhui!`），但**开 MR 仍被实例侧限住**：`GET /api/v4/user` = `projects_limit: 0, can_create_project: false`；`POST /projects/5287/fork` → **HTTP 409** {"message":["Limit reached You cannot create projects in your personal namespace. Contact your GitLab administrator."]}；`git push --dry-run` 到 upstream → `ERROR: You are not allowed to push code to this project.`；`/groups` 为空、`owned=true` 项目 0 ⇒ 无可用 fork 路径，需管理员解除项目额度或维护者加人。
+- 目标核对：MR !415（#437 老修法）与 #441 的 `driver_open` 窗口重叠但未并入；本仓 v2/0002 = #441 剩余 hunk（未投）。
 - 草稿：`reply-441-20261221.md`（9 行 / 1178 字符）
 - 门禁：`upstream-gate check --channel gitlab --kind issue --repo hadess/iio-sensor-proxy --issue 441 ...` ⇒ **rc=0 / FAIL=0 WARN=4 SKIP=0**；receipt `artifacts/20261221T1355Z-gitlab-issue-reply.json`
 - 证据：`artifacts/probe-441.json`、`artifacts/dedup-441.json`（命中 #441/#437，attach:#441）、`artifacts/flood-441.json`
