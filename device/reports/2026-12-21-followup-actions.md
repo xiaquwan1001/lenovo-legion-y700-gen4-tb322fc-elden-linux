@@ -57,5 +57,5 @@
 
 ## 8. 仍待人工/后续
 
-- iio #441 回帖**已发出**（2026-12-21T09:13:28Z，note id `3870789`，HTTP 201；前次 401 = 请求头重复/工具配置，非 token 只读）；MR 仍被实例侧限住：SSH key 认证成功但 `projects_limit=0`，fork → HTTP 409 `Limit reached`，push → `not allowed`（需管理员/维护者）。外发新补丁（aw88461 v3 / iio v2 / libssc）前仍需 send-gate 三闸。
+- iio #441 数据回帖**已发出**（2026-12-21T09:13:28Z，note id `3870789`，HTTP 201）。fork 已由用户申请成功（`xuqianhui/iio-sensor-proxy` id 29553），但核查后**判为已重复：不开 MR、不再发新评论**——#441 已附等价的 4 hunks/+21/-4 最小补丁（h4rm00n），MR !415（+40/-35，D-Bus 延后到发现后，维护者偏好）仍 open；我们的 `v2/0002`（+19/-3 叠 0001）无独立差异。外发新补丁（aw88461 v3 / iio v2 / libssc）前仍需 send-gate 三闸。
 - B34 补丁上机部署（iio deb + 重打 libssc deb）未做，需设备窗/放行。
