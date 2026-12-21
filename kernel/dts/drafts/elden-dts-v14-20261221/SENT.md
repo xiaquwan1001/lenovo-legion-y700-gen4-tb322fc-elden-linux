@@ -2,6 +2,9 @@
 
 > 备件轮 2026-12-21：只备件，不实发、不 `--request`。真 MID 只认 `--send` stdout，发出后回填。
 > 频率门：同系列族两版间隔 ≥2 天 ⇒ 最早可投 **2026-12-23 08:13:50Z** 之后（v13 实发 2026-12-21 08:13:50Z）。
+> 发信列表：用户 2026-12-21「允许进入发信列表」⇒ 已写入 `device/out/mail-20261209/CALENDAR.tsv`，排 **2026-12-28**（12-22..12-27 已占满）；
+> 当日必须重跑 `send-gate.sh check` / `request` / `approve`（12-21 当天 request 被频率门拒，未落台账）。
+> pitfall 口径：`kernel/dts/pitfalls/sessions/951-板级使能必须写板级firmware-name-共享rootfs.md`（索引 #951）。
 
 ## 已发件
 
@@ -43,6 +46,8 @@
 - sashiko（`<sashiko-outbox-281211@kernel.org>`）：同两条（Medium firmware-name / Low GMU 段），无其他 finding。
 
 ## 本版（v14）改动
+
+- 2026-12-21 用户指示：允许进入发信列表（CALENDAR 2026-12-28 行）；当日 request 因频率门拒未写 approvals 台账。
 
 - `&iris` 增 `firmware-name = "qcom/sm8750/LENOVO/elden/vpu35_4v.mbn";`（板级命名同本板参考 DTS 的
   `qcom/sm8750/LENOVO/elden/` 前缀与 x1e80100 Lenovo 板 `LENOVO/<model>/` 口径；文件名为厂商签名件原名）。
